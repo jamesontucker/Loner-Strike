@@ -1,5 +1,5 @@
 {
-  "aToZ": "A do Š",
+  "aToZ": "A do Ž",
   "added": "Dodato",
   "addedNext": "Dodato: {{name}}. Učitava se na sledećoj mapi.",
   "adding": "Dodavanje…",
@@ -69,7 +69,7 @@
   "lastStand": "Poslednji otpor",
   "lostTrack": "Ne zna se šta je bilo. Ponovo učitaj ovu stranicu da vidiš da li je završeno.",
   "match5v5": "Meč (5v5)",
-  "modeInfo": "Mod igre menja kako se cela igra igra, a između modova se prebacuješ. Dodatak, kao kuka za penjanje, radi povrh bilo kog uključenog moda.",
+  "modeInfo": "Mod igre menja ceo način igranja, a između modova se prebacuješ. Dodatak, kao kuka za penjanje, radi povrh bilo kog uključenog moda.",
   "modesFirst": "Prvo modovi",
   "mods": "Modovi",
   "noGame": {
@@ -125,8 +125,8 @@
   "removingOne": "Uklanjanje: {{name}}…",
   "repair": "Popravi",
   "repairAll": "Popravi Loner-Strike",
-  "repairNote": "Nema botova ili aplikacija ne može da se poveže? Ovo vraća botove, Meni modova i ono na čemu rade u igru {{game}}. Tvoja podešavanja i modovi ostaju. Linije koje si ručno dodao u Loner-Strike-ove fajlove modova (kao laststand.cfg ili mappresets.ini) zamenjuje ažuriranje ili popravka; tvoja verzija se čuva u „Podešavanja“, „Kopije i podrazumevano“.",
-  "repairNoteServer": "Nema botova ili aplikacija ne može da se poveže? Ovo vraća botove, Meni modova i ono na čemu rade na ovaj server. Tvoja podešavanja i modovi ostaju. Linije koje si ručno dodao u Loner-Strike-ove fajlove modova (kao laststand.cfg ili mappresets.ini) zamenjuje ažuriranje ili popravka; tvoja verzija se čuva u „Podešavanja“, „Kopije i podrazumevano“.",
+  "repairNote": "Nema botova ili aplikacija ne može da se poveže? Ovo vraća botove, Meni modova i ono na čemu rade u igru {{game}}. Tvoja podešavanja i modovi ostaju. Ručno dodate linije u Loner-Strike-ovim fajlovima modova (kao laststand.cfg ili mappresets.ini) zamenjuje ažuriranje ili popravka; tvoja verzija se čuva u „Podešavanja > Kopije i podrazumevano“.",
+  "repairNoteServer": "Nema botova ili aplikacija ne može da se poveže? Ovo vraća botove, Meni modova i ono na čemu rade na ovaj server. Tvoja podešavanja i modovi ostaju. Ručno dodate linije u Loner-Strike-ovim fajlovima modova (kao laststand.cfg ili mappresets.ini) zamenjuje ažuriranje ili popravka; tvoja verzija se čuva u „Podešavanja > Kopije i podrazumevano“.",
   "repaired": "Popravljeno.",
   "repairedRestart": "Popravljeno. Restartuj igru da se učita.",
   "repairing": "Popravka…",
@@ -150,7 +150,7 @@
   "catalog": {
     "addon-dice": "Kucaj /rtd jednom po rundi za nasumični bonus ili kletvu; botovi takođe bacaju",
     "addon-gore": "Ultimate Gore - više krvi, komada i prskanja",
-    "addon-hook": "Kuka za penjanje - bajnduj taster na +hook i ljuljaj se po mapi",
+    "addon-hook": "Kuka za penjanje - bindaj taster na +hook i ljuljaj se po mapi",
     "addon-parachute": "Padobran - drži skok dok padaš (ili taster bajndovan na +parachute) da lebdiš dole; botovi otvaraju svoj na dugim padovima",
     "addon-roundmusic": "Klasična muzika kao na javnim serverima za tim koji pobedi na kraju runde (ubaci svoje mp3 u sound/roundsound)",
     "mode-basebuilder": "Ljudi grade bazu od blokova, pa se puštaju zombiji (meniji su na poljskom)",

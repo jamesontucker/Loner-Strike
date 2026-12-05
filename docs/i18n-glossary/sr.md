@@ -304,3 +304,61 @@ compass letters N/NE/E… kept (Serbian S/Z clash with the zone marker) · RC_PL
   igrača“). Perks keep the game file's names (Žilav, Brze ruke, Double tap, Quick revive, Lake noge).
 - Kept in English inside node choices: CS radio lines (the game's voice is English), Half-Life soundtrack track names,
   Unreal's Spawn Collision Handling names in parentheses, curve names Ease In/Out.
+
+## Settled by the validation (2026-12)
+
+- **Gender-neutral user wording, in practice**: "you made / added / installed / had" becomes a noun or
+  passive („tvoje objave“, „instalirane stavke“, „ručno dodate mape“, „prethodni sprej“, „po tvom izboru“,
+  „Ono što je ovde ukucano“); "yourself" = „ručno“ / „samostalno“ / „po svom“ (never „sam“); "Are you
+  sure?" = „Sigurno?“; "You're up to date" = „Sve je ažurno“; "Not signed in" = „Nema prijave“; "so you
+  can host" = „da možeš da hostuješ“ (never „da bi hostovao“); "Made by X" = „Autor: X“; "alone" in the
+  tagline = „solo“; greetings „Zdravo, %s“ (never „Dobrodošao“). Other players: present tense or nouns
+  („ulazi“, „pogiba“, „prvi dolazak“, „Odluka: X“, „donacija 5 $“).
+- Names with a noun in front: „mapa {{name}}“, „mod {{mode}}“, „server {{server}}“, „igra {{game}}“,
+  „tip {{name}}“, „kreacija {{name}}“, „fajl {{name}}“, „Ime {{full}} je zauzeto“; in the game file
+  „Mapa %s je …“, colon forms „Zatvoreno: %s“, „Kraj igre (%s): …“.
+- "Leave empty for none" = „Ostavi prazno ako ne želiš lozinku / prefiks“ / „ako ga ne želiš“ (never „za bez“).
+- "X's own" = „podrazumevano za mod X“ / „kao na serveru“ / „kao u tipu“; "remix of X" = „remiks mape /
+  kreacije X“, label „Remiks: X“ (never „od“ for possession: „Polja strukture X“, „Tip kolone X“,
+  „pinovi noda „X““, „svojstvo entiteta X“). "Loner-Strike's defaults" = „podrazumevano iz Loner-Strike-a“.
+- Menu paths quoted as one item even in parentheses: („Prikaz > Paneli“), „Pomoć > Vodič za prvu mapu“.
+- Numbers without plural keys: „jed.“, „px“, „s“, „×“ („Guranje/vučenje: {{units}} jed.“, „%d s“ in game lines).
+- Directions: „ka istoku (+X)“, „nagore (+Z)“, „gleda ka istoku“, „pokazuje ka severu“.
+- Alphabet sort: „A do Ž“ / „Ž do A“.
+
+| English | Srpski | Notes |
+|---|---|---|
+| Opacity | Neprozirnost | „providnost“ is transparency, the opposite |
+| Browse… (file picker) | Pregledaj… | „Pretraži“ is Search |
+| Latency (server list) | Ping | |
+| Feed (players tab) | Dešavanja | |
+| Test run (Studio) | Test | Playtest stays „Probna igra“ |
+| Key set (editor) | šema tastera | |
+| First map tour | Vodič za prvu mapu | |
+| Float (panel) | Odvoji / lebdi | |
+| game server | server igre | never "game server" in prose |
+| official server | zvaničan server | |
+| bind (a key) | bindaj / bindovati | |
+| dodgeball (JB duel) | Graničar | |
+| announcer | spiker | |
+| headshot | headshot | never „hedšot“; headshotovi |
+| flashbang / smoke grenade (lists) | Flash (zaslepljujuća) / Smoke (dimna) | never „Flešbeng“, „Dimna bomba“ |
+| cooldown | cooldown | cooldownovi; never „kuldaun“ |
+| pickup (Studio power-up) | bonus | „Ispusti bonus“, „Bonus pokupljen“; „pikap“ is a pickup truck |
+| map maker | maper | single p |
+| Hype kid | Hajpovani klinac | „napaljen“ reads sexual |
+| Half asleep | Polupospan | |
+| Unkillable | Besmrtan | |
+| Team Limit (mp_limitteams) | Razlika u timovima | |
+| Viewer (the one player who sees an icon) | Gledalac | „Posmatrač“ is spectator |
+| Rate (sound import) | Frekvencija | |
+
+Studio short labels are per node: sound Volume „Jačina“ (trigger volume stays „Zona“); rotation Pitch
+„Pitch“ (sound pitch „Visina tona“); array Item/Items „Stavka/Stavke“ (game item „Predmet“); multiplier
+Times „Množilac“ („Množilac heltija“, „Množilac broja“), but timer~repeat's count „Puta“; Forward (distance)
+„Napred“, timeline Forward „Unapred“; status icon Cross „Krstić (helti)“, vector cross „Vektorski“; team
+Score „Rezultat“, player score „Skor“; timeline Stop „Zaustavi“. Action titles are imperatives with the
+object after the verb („Pošalji stvorenje do“, „Zaustavi NPC-a“, „Okreni NPC-a ka“, „Pošalji bota do“,
+„Uključi obaranje“); "Bots: X" titles use nouns („Botovi: bez kupovine“, „Botovi: borba sa stvorenjima“);
+events keep the subject („Igrač ušao u zonu mape“, „Igrač sleteo“, „Oružje napunjeno“); checks „Da li …“.
+Pin names inside help text are quoted when they are everyday words („Zatim“, „Svaki“, „Do“, „Gotovo“).

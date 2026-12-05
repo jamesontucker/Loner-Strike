@@ -14,7 +14,7 @@
     "title": "Ažuriranja",
     "available": "Dostupna je verzija {{version}}.",
     "whatsNew": "Šta je novo",
-    "upToDateSince": "Ažuran si prema poslednjoj proveri.",
+    "upToDateSince": "Sve je ažurno prema poslednjoj proveri.",
     "notChecked": "Još nije provereno.",
     "latest": "Imaš najnoviju verziju.",
     "installOnComputer": "Instaliraj je na računaru na kom radi Loner-Strike.",
@@ -46,7 +46,7 @@
     "macFirewall": "Ako je Mac pitao da li Loner-Strike sme da prima dolazne veze, izaberi Allow. Da to kasnije promeniš: System Settings, Network, Firewall.",
     "loadFailed": "Učitavanje pristupa sa telefona nije uspelo.",
     "signOutAll": "Odjavi sve telefone",
-    "signOutAllNote": "Za izgubljen telefon ili kod koji si greškom podelio. Svaki telefon mora da skenira novi kod.",
+    "signOutAllNote": "Za izgubljen telefon ili greškom podeljen kod. Svaki telefon mora da skenira novi kod.",
     "signOut": "Odjavi telefone",
     "signingOut": "Odjavljivanje…",
     "signingOutAll": "Odjavljivanje svih telefona…",
@@ -95,7 +95,7 @@
   },
   "serversDir": {
     "title": "Folder servera",
-    "note": "Gde idu novi namenski serveri. Serveri koje si već napravio ostaju gde jesu.",
+    "note": "Gde idu novi namenski serveri. Već napravljeni serveri ostaju gde jesu.",
     "unknown": "Nije poznato dok se igra ne podesi",
     "change": "Promeni",
     "usual": "Koristi uobičajeno mesto",
@@ -117,7 +117,7 @@
     "removing": "Uklanjanje…",
     "removeEverything": "Ukloni sve",
     "removeAsk": "Ukloniti Loner-Strike iz igre {{game}} i vratiti njene originalne fajlove? Prvo zatvori igru. Tvoja podešavanja, admini i statistika se čuvaju, za slučaj da ga ponovo podesiš.",
-    "removeAskOther": "Ukloniti Loner-Strike iz igre {{game}} i vratiti njene originalne fajlove? Prvo zatvori igru. {{other}} ostaje netaknut: prebaci se na nju i ukloni ga i tamo ako želiš. Tvoja podešavanja, admini i statistika se čuvaju, za slučaj da ga ponovo podesiš.",
+    "removeAskOther": "Ukloniti Loner-Strike iz igre {{game}} i vratiti njene originalne fajlove? Prvo zatvori igru. Igra {{other}} ostaje netaknuta: prebaci se na nju i ukloni Loner-Strike i tamo ako želiš. Tvoja podešavanja, admini i statistika se čuvaju, za slučaj da ga ponovo podesiš.",
     "removingFrom": "Uklanjanje Loner-Strike-a iz igre {{game}}. Aplikacija se restartuje kad se završi.",
     "removingFromBusy": "Uklanjanje Loner-Strike-a iz igre {{game}}…",
     "lostTrack": "Ne zna se šta je bilo sa uklanjanjem. Proveri na stranici „Modovi“ da li je završeno, pa restartuj Loner-Strike.",
@@ -187,7 +187,7 @@
   },
   "about": {
     "title": "O aplikaciji",
-    "text": "Igraj Counter-Strike kao da je 2004, sam ili sa drugarima koje nemaš. Nije povezano sa Valve-om. <site>lonerstrike.com</site>, <discord>naš Discord</discord> i <github>izvorni kod i zasluge na GitHub-u</github>. Napravio <maker>nanoshrine</maker>. <terms>Uslovi</terms> · <privacy>Privatnost</privacy>"
+    "text": "Igraj Counter-Strike kao da je 2004, solo ili sa drugarima koje nemaš. Nije povezano sa Valve-om. <site>lonerstrike.com</site>, <discord>naš Discord</discord> i <github>izvorni kod i zasluge na GitHub-u</github>. Autor: <maker>nanoshrine</maker>. <terms>Uslovi</terms> · <privacy>Privatnost</privacy>"
   },
   "nuke": {
     "title": "Ukloni sve",

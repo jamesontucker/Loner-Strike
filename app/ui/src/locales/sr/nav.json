@@ -43,7 +43,7 @@
   },
   "mine": {
     "head": "Moja igra",
-    "title": "Ove stranice su za tvoju igru, ne za {{server}}",
+    "title": "Ove stranice su za tvoju igru, ne za server {{server}}",
     "titleGame": "Ove stranice su za tvoju igru ({{game}}), ne za {{server}}",
     "theServer": "server"
   },
@@ -59,7 +59,7 @@
   },
   "update": {
     "checkFailed": "Provera ažuriranja nije uspela.",
-    "outInstall": "Izašao je Loner-Strike {{version}}. Instaliraj ga u Podešavanjima.",
+    "outInstall": "Izašao je Loner-Strike {{version}}. Instaliraj ga na stranici „Podešavanja“.",
     "latest": "Imaš najnoviju verziju.",
     "checking": "Provera ažuriranja…",
     "didntInstall": "Ažuriranje se nije instaliralo.",
@@ -79,7 +79,7 @@
     "settings": "Ažuriranja za Loner-Strike: {{n}}"
   },
   "splash": {
-    "signedOut": "Nisi prijavljen",
+    "signedOut": "Nema prijave",
     "notAnswering": "Loner-Strike ne odgovara",
     "serverDidntStart": "Server same aplikacije se nije pokrenuo. Restartuj Loner-Strike.",
     "cantReachComputer": "Nema veze sa tvojim računarom. Proveri da je uključen i na istom Wi-Fi-ju kao ovaj telefon.",
@@ -95,7 +95,7 @@
   "foot": {
     "website": "Sajt",
     "docs": "Dokumentacija",
-    "madeBy": "Napravio <link>nanoshrine</link>"
+    "madeBy": "Autor: <link>nanoshrine</link>"
   },
   "more": {
     "tab": "Još",
@@ -143,7 +143,7 @@
     "bots_few": "({{count}} bota)",
     "bots_other": "({{count}} botova)",
     "left": "još {{time}}",
-    "next": "sledeća {{map}}",
+    "next": "sledeća mapa: {{map}}",
     "paused": "Pauzirano",
     "recording": "Snimanje",
     "scoreRounds": "Dobijene runde: T {{t}}, CT {{ct}}",

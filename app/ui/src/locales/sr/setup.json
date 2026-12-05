@@ -15,7 +15,7 @@
     "install": "Instalacija"
   },
   "welcome": {
-    "tagline": "Igraj Counter-Strike kao da je 2004,<br/>sam ili sa drugarima koje nemaš.",
+    "tagline": "Igraj Counter-Strike kao da je 2004,<br/>solo ili sa drugarima koje nemaš.",
     "intro": "Instalacija dodaje botove koji igraju kao ljudi, 22 klasična moda zajednice, Poslednji otpor i Battle Royale. Ova aplikacija pravi i mape i modove igre. Za sve što menja pravi se kopija i sve može ponovo da se ukloni.",
     "closeGame": "Zatvori Counter-Strike pre nego što počneš.",
     "start": "Podesi",
@@ -44,7 +44,7 @@
     "howMuch": "Koliko",
     "everything": "Sve ({{count}})",
     "basicsOnly": "Samo osnove",
-    "pick": "Pusti me da biram",
+    "pick": "Ja biram",
     "basicsNote": "Osnove su uvek uključene: {{basics}}. Bilo šta možeš kasnije da dodaš ili ukloniš na stranici „Modovi“.",
     "selected": "Izabrano: <b>{{count}}</b> od {{total}}",
     "selectAll": "Izaberi sve",
@@ -95,12 +95,12 @@
     "mapsKey": "Mape",
     "maps": "Većina mapa dolazi spremna za botove. Novu im treba nekoliko minuta da nauče.",
     "makeKey": "Pravi",
-    "make": "Pravi mape i modove igre ili hostuj server, u „Alati“ i „Serveri“.",
+    "make": "Pravi mape i modove igre ili hostuj server na stranicama „Alati“ i „Serveri“.",
     "phoneKey": "Telefon",
     "phone": "Upravljaj svim odavde ili sa telefona (vidi „Koristi na telefonu“ u Podešavanjima).",
     "gamesKey": "Igre",
     "games": "Dve igre: prebacuj između njih dugmićima CS 1.6 i CZ na vrhu.",
-    "failedCompiles": "Ovo se nije kompajliralo, pa se neće učitati: {{list}}. Ponovo pokreni kompletnu instalaciju iz Podešavanja da probaš opet. Ako i dalje ne uspeva, koristi „Kopiraj dijagnostiku“ u „Podešavanja“, „Pomoć“.",
+    "failedCompiles": "Ovo se nije kompajliralo, pa se neće učitati: {{list}}. Ponovo pokreni kompletnu instalaciju iz Podešavanja da probaš opet. Ako i dalje ne uspeva, koristi „Kopiraj dijagnostiku“ u „Podešavanja > Pomoć“.",
     "start": "Počni da igraš",
     "opening": "Otvaranje…",
     "links": "Nađi ekipu za igru na <discord>našem Discordu</discord>, a novosti na <site>lonerstrike.com</site>."
@@ -111,7 +111,7 @@
     "done": "Gotovo.",
     "replacing": "Zamena server koda…",
     "label": "{{game}}: server kod",
-    "title": "{{game}}: botovi neće imati Loner-Strike mozak.",
+    "title": "{{game}}: botovi neće imati mozak Loner-Strike-a.",
     "text": "Ova igra je već imala drugi ReGameDLL (server kod), pa ga je instalacija zadržala. Botovi igraju na stari način dok se ne zameni Loner-Strike-ovim. Za postojeći se prvo pravi kopija.",
     "use": "Koristi Loner-Strike-ov",
     "busy": "Zamena…"

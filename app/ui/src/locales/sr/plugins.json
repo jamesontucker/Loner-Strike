@@ -145,7 +145,7 @@
   "deleteNote": "Obriši",
   "myPlugins": "Moji pluginovi",
   "ctrlSSavesCtrl": "Ctrl/⌘+S čuva, Ctrl/⌘+Enter kompajlira. Pređi mišem preko funkcije da vidiš šta radi; kucaj da dobiješ predloge.",
-  "smaFilePostYourself": ".sma fajl, da ga sam objaviš",
+  "smaFilePostYourself": ".sma fajl, da ga objaviš samostalno",
   "emptyPlugin": "Prazan plugin",
   "basicsNamePluginInit": "Samo osnove: ime i plugin_init.",
   "newGameMode": "Novi mod igre",
@@ -182,7 +182,7 @@
   },
   "barInfo": "Čuvanje zadržava prethodnu verziju (Istorija). „Kompajliraj“ proverava; „Probaj u mojoj igri“ ga stavlja u igru i restartuje mapu. Ctrl/⌘+S čuva, Ctrl/⌘+Enter kompajlira.",
   "noHistory": "Još nema ranijih verzija: čuvaju se od prvog čuvanja fajla ovde.",
-  "communityShareNote": "Zajednica ne prima pluginove. Da podeliš jedan, sam objavi njegov .sma na GameBanani ili AlliedModders ({{show}} pod „Još“). Da ovde podeliš mod, napravi ga u <studio>Studiju modova</studio>.",
+  "communityShareNote": "Zajednica ne prima pluginove. Da podeliš jedan, samostalno objavi njegov .sma na GameBanani ili AlliedModders ({{show}} pod „Još“). Da ovde podeliš mod, napravi ga u <studio>Studiju modova</studio>.",
   "wholePlugin": "ceo plugin",
   "fromTemplate": "iz šablona",
   "guideWhat": {

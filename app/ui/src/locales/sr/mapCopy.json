@@ -57,7 +57,7 @@
     "copyMaps_other": "Kopiraj {{count}} mapa"
   },
   "copyNote": {
-    "playersDownloadEachMapThe": "Igrači preuzimaju svaku mapu kad se prvi put igra. Velike kolekcije se sporo preuzimaju osim ako server nema brza preuzimanja („Rotacija i dodaci“, „Brza preuzimanja“)."
+    "playersDownloadEachMapThe": "Igrači preuzimaju svaku mapu kad se prvi put igra. Velike kolekcije se sporo preuzimaju osim ako server nema brza preuzimanja („Rotacija i dodaci > Brza preuzimanja“)."
   },
   "cats": {
     "recentlyPlayed": "Nedavno igrane",

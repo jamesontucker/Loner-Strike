@@ -52,7 +52,7 @@
     "firstTime": "Prvi put kad uđeš preuzimaju se moje mape, što može da potraje minut."
   },
   "copied": "Kopirano",
-  "copyFailed": "Kopiranje nije uspelo. Označi tekst i kopiraj ga sam.",
+  "copyFailed": "Kopiranje nije uspelo. Označi tekst i kopiraj ga ručno.",
   "noAddress": "Mrežna adresa ovog računara nije nađena.",
   "which": {
     "title": "Tvoja igra ili namenski server",
@@ -103,7 +103,7 @@
     "stop": "Zaustavi",
     "stopping": "Zaustavljanje…",
     "start": "Pokreni",
-    "asking": "Pitanje za ruter…",
+    "asking": "Slanje upita ruteru…",
     "shared": "Tvoja internet veza deli adresu sa drugim korisnicima (često kod mobilnog i nekih optičkih provajdera), pa drugari ne mogu direktno do tebe. Koristi playit.gg.",
     "send": "Pošalji drugarima svoju adresu",
     "sendNoteWho": "To je internet adresa tvog doma, pa je deli samo sa drugarima. Postavi lozinku za ulaz u „Ko može da uđe“.",
@@ -138,7 +138,7 @@
     "starting": "Pokretanje…"
   },
   "tailscale": {
-    "intro": "Prvo pokreni Tailscale i prijavi se na mrežu koju sam podelio sa tobom (tailscale.com/download).",
+    "intro": "Prvo pokreni Tailscale i prijavi se na mrežu koju delim sa tobom (tailscale.com/download).",
     "install": "Instaliraj Tailscale na ovaj računar",
     "installInfo": "Tailscale je privatna mreža za tvoje uređaje i drugare koje pozoveš. Samo ljudi na njoj mogu do tvoje igre; svaki drugar takođe instalira Tailscale.",
     "installed": "Instalirano.",
@@ -180,7 +180,7 @@
   "sendThis": "Pošalji ovo drugarima",
   "copyMessage": "Kopiraj poruku",
   "note": "Treba im Counter-Strike na Steamu. Izaberi kako se povezuju.",
-  "noteServer": "Drugari ulaze na {{name}}. Treba im Counter-Strike na Steamu. Izaberi kako se povezuju.",
+  "noteServer": "Drugari ulaze na server {{name}}. Treba im Counter-Strike na Steamu. Izaberi kako se povezuju.",
   "lanOnly": "Ovaj server pušta samo ljude sa tvoje mreže. Da ovo koristiš, izaberi „Svako sa adresom“ ili „Na Steam listi“ u „Ko može da uđe“, pa sačuvaj.",
   "how": "Kako se drugari povezuju",
   "cantGetIn": "Drugari ne mogu da uđu? <link>Šta proveriti</link>.",

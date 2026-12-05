@@ -23,7 +23,7 @@
     "itsOffFillInThe": "Isključen je. Popuni podešavanja i pritisni „Instaliraj“.",
     "runningOnTheServerIt": "Radi na serveru. Šalje Discord poruke. Dodaj adresu za brza preuzimanja, zajedničko upravljanje za pomoćnike i tvoj sajt.",
     "game": "Igra",
-    "thePageWorksTheGame": "Stranica radi. Game server joj trenutno ne odgovara, pa ga tvoj sajt prikazuje kao offline.",
+    "thePageWorksTheGame": "Stranica radi. Server igre joj trenutno ne odgovara, pa ga tvoj sajt prikazuje kao offline.",
     "statusPageAddress": "Adresa statusne stranice",
     "visitCounterAddress": "Adresa brojača poseta",
     "fastDownloads": "Brza preuzimanja",

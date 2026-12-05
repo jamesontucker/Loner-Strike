@@ -34,8 +34,8 @@
     "forever": "Ban zauvek: {{name}}"
   },
   "banNote": {
-    "lift": "Admin ili vlasnik može da ga skine u „Moderacija“, „Banovi“.",
-    "liftYou": "Možeš da ga skineš u „Moderacija“, „Banovi“.",
+    "lift": "Admin ili vlasnik može da ga skine u „Moderacija > Banovi“.",
+    "liftYou": "Možeš da ga skineš u „Moderacija > Banovi“.",
     "timed": "Vremenski ban se završava i ako se igra ili server restartuje."
   },
   "banning": "Banovanje…",
@@ -58,7 +58,7 @@
     "send": "Slanje: {{name}}…"
   },
   "everyone": "Svi",
-  "feed": "Fid",
+  "feed": "Dešavanja",
   "feedNone": "Još ništa. Fragovi i čet se pojavljuju ovde kako se dešavaju.",
   "feedNote": "Fragovi, čet i rezultati rundi sa ove mape, najnovije prvo.",
   "freezing": "Zamrzavanje…",
@@ -95,7 +95,7 @@
     "bring": "Dovedi do mene",
     "copySteamId": "Kopiraj SteamID",
     "goTo": "Idi do igrača",
-    "heal": "HP i pancir",
+    "heal": "Izleči i daj pancir",
     "help": "Pomoć i zabava",
     "money": "Daj 16.000 $",
     "team": "Promeni tim",
@@ -128,7 +128,7 @@
   "noclipOff": "Noclip isključen",
   "players": "Igrači",
   "removeRole": "Ukloni ulogu",
-  "removeRoleAsk": "Oduzeti ulogu {{role}} igraču {{name}}? Vraća se na običnog igrača.",
+  "removeRoleAsk": "Oduzeti ulogu {{role}} igraču {{name}}? Ponovo postaje običan igrač.",
   "removing": "Uklanjanje…",
   "respawning": "Respawnovanje…",
   "roleAdmin": "Admin",
@@ -180,9 +180,9 @@
   "you": "Ti",
   "role": {
     "nowAdmin": "{{name}} je sada admin",
-    "vipFor_one": "{{name}} je VIP {{count}} dan",
-    "vipFor_few": "{{name}} je VIP {{count}} dana",
-    "vipFor_other": "{{name}} je VIP {{count}} dana",
+    "vipFor_one": "{{name}} je VIP na {{count}} dan",
+    "vipFor_few": "{{name}} je VIP na {{count}} dana",
+    "vipFor_other": "{{name}} je VIP na {{count}} dana",
     "nowVip": "{{name}} je sada VIP",
     "makingAdmin": "Davanje admina: {{name}}…",
     "makingVip": "Davanje VIP-a: {{name}}…",
@@ -205,7 +205,7 @@
     "warden": "upravnik"
   },
   "killFeed": {
-    "died": "poginuo",
+    "died": "pogiba",
     "headshot": "headshot",
     "team": "(tim)"
   },

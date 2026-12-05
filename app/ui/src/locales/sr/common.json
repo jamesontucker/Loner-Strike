@@ -92,7 +92,7 @@
   "shared": {
     "onComputerOnly": "To uradi na računaru na kom radi Loner-Strike.",
     "setupOnComputer": "Podesi to na računaru na kom radi Loner-Strike.",
-    "signedOut": "Ovaj telefon više nije prijavljen. Skeniraj QR kod u Podešavanjima na računaru.",
+    "signedOut": "Ovaj telefon više nije prijavljen. Skeniraj QR kod na stranici „Podešavanja“ na računaru.",
     "unsafeValue": "Ta vrednost ne može da se pošalje igri.",
     "gameUnreachable": "Nema veze sa igrom.",
     "gameRefused": "Igra to nije prihvatila.",

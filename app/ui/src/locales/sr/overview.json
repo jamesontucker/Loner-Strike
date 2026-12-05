@@ -46,7 +46,7 @@
   "overviewFileMissing": "Fajl overview-a fali",
   "overviewMade": "Overview napravljen ovde",
   "pickMapMakeOverview": "Izaberi mapu da napraviš njen overview",
-  "putBackOverviewBefore": "Vratiti overview koji je {{map}} ranije imala? Onaj napravljen ovde se zamenjuje.",
+  "putBackOverviewBefore": "Vratiti overview koji je mapa {{map}} ranije imala? Onaj napravljen ovde se zamenjuje.",
   "putBack": "Vrati",
   "putOldOneBack": "Vrati stari",
   "putOldOverviewBack": "Vrati stari overview.",

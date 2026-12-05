@@ -2,7 +2,7 @@
   "aiAgents": "AI agenti",
   "changeFailed": "Promena tog podešavanja nije uspela.",
   "changes": {
-    "ask": "Dozvoliti AI agentima da menjaju stvari? Tada mogu da uređuju mape i navove u alatima i da pokreću, zaustavljaju i menjaju tvoje servere. Ovde te pita pre svega što prepisuje fajl ili prekida ljude koji igraju.",
+    "ask": "Dozvoliti AI agentima da menjaju stvari? Tada mogu da uređuju mape i navove u alatima i da pokreću, zaustavljaju i menjaju tvoje servere. Aplikacija te ovde pita pre svega što prepisuje fajl ili prekida ljude koji igraju.",
     "label": "Dozvoli AI agentima da menjaju stvari",
     "note": "Uređivanje mapa i navova, pokretanje i zaustavljanje servera. Pita te pre svega što prepisuje fajl ili prekida ljude koji igraju.",
     "title": "Dozvoli izmene"
@@ -22,7 +22,7 @@
   "intro": "Dozvoli agentima za kodiranje kao što je Claude Code da koriste Loner-Strike Alate (Beta): čitaju mape, proveravaju ih za botove, grade u editoru mapa, popravljaju navove, upravljaju tvojim serverima. Mogu da se povežu samo programi na ovom računaru koji imaju token.",
   "limits": {
     "secrets": "Lozinke, tokeni i ključevi se nikad ne prikazuju agentima.",
-    "text": "Agenti mogu da rade ono što ti možeš u aplikaciji, po pravilima istih stranica. Ovde te prvo pita pre svega što briše, uklanja, kikuje ili banuje, zaustavlja server na kom su ljudi, zatvara tvoju igru ili ide javno ili online. Ovo ostaje samo tvoje:",
+    "text": "Agenti mogu da rade ono što ti možeš u aplikaciji, po pravilima istih stranica. Aplikacija te ovde prvo pita pre svega što briše, uklanja, kikuje ili banuje, zaustavlja server na kom su ljudi, zatvara tvoju igru ili ide javno ili online. Ovo ostaje samo tvoje:",
     "title": "Šta agenti ne mogu"
   },
   "loadFailed": "Učitavanje ovog podešavanja nije uspelo.",

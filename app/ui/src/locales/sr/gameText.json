@@ -31,7 +31,7 @@
     "laststand": "Brani bazu od talasa stvorenja",
     "br": "Pokupi opremu, preživi zonu, budi poslednji",
     "br_duo": "Battle Royale u parovima: kad te obore, partner te podiže",
-    "br_squads": "Battle Royale u timovima od četiri: spoji se u lobiju"
+    "br_squads": "Battle Royale u timovima od četiri: napravi tim u lobiju"
   },
   "modeNames": {
     "classic": "Klasični",
@@ -70,7 +70,7 @@
   "addons": {
     "hook": {
       "name": "Kuka",
-      "desc": "Bajnduj taster na +hook"
+      "desc": "Bindaj taster na +hook"
     },
     "quakesounds": {
       "name": "Quake zvuci",

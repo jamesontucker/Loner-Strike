@@ -37,8 +37,8 @@
     "saveFailed": "Čuvanje tog podešavanja nije uspelo.",
     "title": "Podešavanja moda",
     "what": "podešavanja moda",
-    "infoServer": "Postavio autor moda da ih hostovi menjaju. Ovaj server čuva svoje vrednosti; mod ih koristi od sledeće mape ili runde. Admini ih nalaze i u meniju modova u igri (opcije).",
-    "infoGame": "Postavio autor moda da ih hostovi menjaju. Ova igra čuva svoje vrednosti; mod ih koristi od sledeće mape. Admini ih nalaze i u meniju modova u igri (opcije).",
+    "infoServer": "Ova podešavanja autor moda ostavlja hostovima da ih menjaju. Ovaj server čuva svoje vrednosti; mod ih koristi od sledeće mape ili runde. Admini ih nalaze i u meniju modova u igri (opcije).",
+    "infoGame": "Ova podešavanja autor moda ostavlja hostovima da ih menjaju. Ova igra čuva svoje vrednosti; mod ih koristi od sledeće mape. Admini ih nalaze i u meniju modova u igri (opcije).",
     "saving": "Čuvanje…",
     "resetAll": "Vrati sve na podrazumevano moda (izmenjeno: {{count}})",
     "notDefault": "Nije podrazumevano moda ({{value}})",
@@ -68,7 +68,7 @@
     "unbuiltTitle": "{{name}}: završeno, ali nije sve kompajlirano",
     "stopped": "Zaustavljeno: {{name}}",
     "unbuilt": "Ovo se nije kompajliralo, pa se neće učitati: {{names}}.",
-    "unbuiltRetry": "Pokušaj ponovo; ako i dalje ne uspeva, koristi „Kopiraj dijagnostiku“ u „Podešavanja“, „Pomoć“.",
+    "unbuiltRetry": "Pokušaj ponovo; ako i dalje ne uspeva, koristi „Kopiraj dijagnostiku“ u „Podešavanja > Pomoć“.",
     "lost": "Ne zna se šta je bilo. Aplikacija je prestala da odgovara; proveri stranicu servera da vidiš da li je završeno.",
     "gettingReady": "Priprema…",
     "retry": "Pokušaj ponovo",
@@ -101,8 +101,8 @@
       "voice": "Glas",
       "both": "Čet i glas"
     },
-    "mutedFor": "{{name}} je utišan na {{time}}",
-    "mutedUntil": "{{name}} je utišan dok ne skineš utišavanje",
+    "mutedFor": "Utišano na {{time}}: {{name}}",
+    "mutedUntil": "Utišano dok ne skineš utišavanje: {{name}}",
     "howLong": "Koliko dugo utišati {{name}}",
     "what": "Šta utišati",
     "mute": "Utišaj",
@@ -203,7 +203,7 @@
     "previewTitle": "Pregled",
     "sampleServer": "Petkom uveče fragovi",
     "starter": {
-      "greeting": "Dobrodošao, {player}. Igra se {mode} na mapi {map}.",
+      "greeting": "Zdravo, {player}! Igra se mod {mode} na mapi {map}.",
       "rule": "Bez čitovanja, bez kampovanja na spawnu",
       "rtv": "Napiši <b>rtv</b> da glasaš za novu mapu"
     }
@@ -286,7 +286,7 @@
     "test": "Test",
     "stopTest": "Zaustavi test",
     "testNote": "Reci nešto: traka treba da se pomera. Botovi ništa ne čuju tokom testa.",
-    "heard": "Čuo:",
+    "heard": "Prepoznato:",
     "askFirst": "Uključiti glasovne komande botovima? Dok hostuješ igru sa stranice „Igraj“, Loner-Strike sluša tvoj mikrofon i pretvara ono što kažeš u tekst na ovom računaru. Zvuk se nigde ne čuva niti šalje, i razume se samo tvoj glas.",
     "askFirstPtt": "Push-to-talk stavlja bind tastera u tvoj userconfig.cfg.",
     "askInstall": "Prvo mu trebaju modeli za govor ({{size}}), instalirani jednom za ovaj računar i deljeni sa glasom tvojih servera.",

@@ -37,7 +37,7 @@
     }
   },
   "bot_join_team": {
-    "name": "Botovi ulaze u",
+    "name": "Tim botova",
     "options": {
       "0": "Bilo koji",
       "1": "Teroristi",
@@ -249,7 +249,7 @@
     }
   },
   "gm_hb_showoff": {
-    "name": "Botovi se šminkaju",
+    "name": "Botovi se prave važni",
     "options": {
       "0": "Uklj.",
       "1": "Isklj."
@@ -1399,9 +1399,9 @@
     }
   },
   "gg_kills_botmod": {
-    "name": "Fragovi na botove",
+    "name": "Frag na bota vredi",
     "options": {
-      "0": "Puni",
+      "0": "Ceo",
       "1": "Pola"
     }
   },

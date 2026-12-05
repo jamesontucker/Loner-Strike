@@ -178,13 +178,13 @@
     "linkYourSteamAccountTo": "Poveži Steam nalog sa Discordom",
     "onAnyLonerStrikeServer": "Na bilo kom Loner-Strike serveru napiši <b>/link</b> u čet igre. Dobijaš kod kao <code>ABCD-EFGH</code>, važi 10 minuta.",
     "inTheDiscord": "Na <link>Loner-Strike Discord</link> serveru ukucaj <code>/link code:ABCD-EFGH</code> u bilo kom kanalu (ne u DM botu). Samo ti vidiš odgovor.",
-    "thatTiesYourDiscordAccount": "To vezuje tvoj Discord nalog za tvoj SteamID, jedan na jedan. Treba za VIP podržavalaca i prijavu za moderatora servera. <code>/link</code> sam na Discordu kaže sa čim si povezan; <code2>/unlink</code2> to poništava. Server koji nije preuzet, ili čiji je vlasnikov Loner-Strike zatvoren, ne može da pravi kodove: tada koristi oficijelni server. Da moderiraš oficijelni server, poveži se na oficijelnom serveru."
+    "thatTiesYourDiscordAccount": "To vezuje tvoj Discord nalog za tvoj SteamID, jedan na jedan. Treba za VIP podržavalaca i prijavu za moderatora servera. <code>/link</code> sam na Discordu kaže sa čim je nalog povezan; <code2>/unlink</code2> to poništava. Server koji nije preuzet, ili čiji je vlasnikov Loner-Strike zatvoren, ne može da pravi kodove: tada koristi zvanični server. Da moderiraš zvanični server, poveži se na zvaničnom serveru."
   },
   "rolesCard": {
     "claimedFinishItInThe": "Preuzeto. Završi na Loner-Strike Discordu kodom ispod.",
     "claimingTheServer": "Preuzimanje servera…",
     "makingACode": "Pravljenje koda…",
-    "unclaimOpenApplicationsCloseAnd": "Osloboditi {{name}}? Otvorene prijave se zatvaraju i igrači ovde ne mogu da prave kodove za povezivanje. Moderatori koje si dodao zadržavaju pristup dok ih ne ukloniš u „Ko može da upravlja njime“.",
+    "unclaimOpenApplicationsCloseAnd": "Osloboditi {{name}}? Otvorene prijave se zatvaraju i igrači ovde ne mogu da prave kodove za povezivanje. Dodati moderatori zadržavaju pristup dok ih ne ukloniš u „Ko može da upravlja njime“.",
     "unclaim": "Oslobodi",
     "isUnclaimed": "{{name}} je oslobođen.",
     "unclaiming": "Oslobađanje…",
@@ -192,7 +192,7 @@
     "couldntCopyIt": "Kopiranje nije uspelo.",
     "lonerStrikeRoles": "Loner-Strike uloge",
     "claimed": "Preuzet",
-    "officialServer": "Oficijelni server",
+    "officialServer": "Zvanični server",
     "playersLinkTheirSteamAccount": "Igrači ovde povezuju Steam nalog sa Discordom preko <b>/link</b>, prijavljuju se za moderatora na Loner-Strike Discordu, a podržavaoci mogu da dobiju svoj VIP. Preuzimanje dokazuje da vodiš ovaj server: Loner-Strike lista čita podešavanje koje tvoja aplikacija na trenutak stavi na njega.",
     "reading": "Čitanje…",
     "claimThisServer": "Preuzmi ovaj server",
@@ -209,9 +209,9 @@
     "takeModeratorApplications": "Primaj prijave za moderatora",
     "playersCanApplyToModerate": "Igrači mogu da se prijave za moderatora ovog servera sa Loner-Strike Discorda.",
     "letLonerStrikeDiscordModerators": "Pusti Loner-Strike Discord moderatore da odlučuju",
-    "applicationsAlsoGoToThe": "Prijave idu i moderatorima Discorda, koji mogu da ih odobre ili odbiju. Uvek možeš i sam da odlučiš.",
-    "honorLonerStrikeSupporters": "Priznaj Loner-Strike podržavaoce",
-    "supportersOnThisServerGet": "Podržavaoci na ovom serveru dobijaju VIP podržavalaca (Admini › VIP i donacije). Tvoja aplikacija pita samo za igrače koji su trenutno na njemu."
+    "applicationsAlsoGoToThe": "Prijave idu i moderatorima Discorda, koji mogu da ih odobre ili odbiju. Odluka je uvek i na tebi.",
+    "honorLonerStrikeSupporters": "Nagradi podržavaoce Loner-Strike-a",
+    "supportersOnThisServerGet": "Podržavaoci na ovom serveru dobijaju VIP podržavalaca („Admini › VIP i donacije“). Tvoja aplikacija pita samo za igrače koji su trenutno na njemu."
   },
   "applications": {
     "hasDiscordDmsClosedCopy": "{{discord_name}} ima zatvorene DM-ove na Discordu. Kopiraj pozivnicu i pošalji je drugačije.",
@@ -234,7 +234,7 @@
     "readingApplications": "Čitanje prijava…",
     "noApplicationsYet": "Još nema prijava.",
     "someone": "Neko",
-    "linkedOnAnOfficialServer": "Povezan na oficijelnom serveru",
+    "linkedOnAnOfficialServer": "Povezan na zvaničnom serveru",
     "linkedOn": "Povezan na {{linked_on}}",
     "aLinkMadeOnA": "Veza napravljena na serveru nekog hosta dokazuje samo ono što je taj server video.",
     "revoke": "Oduzmi",
@@ -242,7 +242,7 @@
     "waitingForThemToAccept": "Čeka se da prihvati; pozivnica ističe {{when}}.",
     "waitingForThemToAccept2": "Čeka se da prihvati.",
     "theirLastInviteRanOut": "Poslednja pozivnica je istekla neiskorišćena. Možeš da napraviš novu.",
-    "decidedBy": "Odlučio: {{decided_by}}.",
+    "decidedBy": "Odluka: {{decided_by}}.",
     "theirDiscordDmsAreClosed": "DM-ovi na Discordu su zatvoreni: pošalji drugačije. Radi jednom, za njegov SteamID, 24 sata.",
     "theirApplication": "Prijava",
     "whenTheyreAround": "Kad je tu"
@@ -252,10 +252,10 @@
     "theSupportersVipSettingsDidnt": "Podešavanja VIP-a podržavalaca se nisu učitala",
     "lonerStrikeDidntAnswerIf": "Loner-Strike nije odgovorio. Ako se još pokreće, sačekaj trenutak, pa pokušaj ponovo.",
     "lonerStrikeSupporters": "Loner-Strike podržavaoci",
-    "peopleWhoSupportLonerStrike": "Ljudi koji podržavaju Loner-Strike dobijaju kozmetički VIP na oficijelnim serverima. Možeš to da priznaš i na svojim: tvoja aplikacija pita Loner-Strike samo za igrače koji su trenutno na serveru. Nikad ne daje admin ovlašćenja, opremu, pare ni sposobnosti.",
+    "peopleWhoSupportLonerStrike": "Ljudi koji podržavaju Loner-Strike dobijaju kozmetički VIP na zvaničnim serverima. Možeš to da priznaš i na svojim: tvoja aplikacija pita Loner-Strike samo za igrače koji su trenutno na serveru. Nikad ne daje admin ovlašćenja, opremu, pare ni sposobnosti.",
     "offUnlessYouTurnIt": "Isključeno dok ga ne uključiš.",
     "claimTheServerFirstUnder": "Prvo preuzmi server, u „Zajedničko upravljanje › Loner-Strike uloge“.",
-    "thisIsAnOfficialServer": "Ovo je oficijelni server: podržavaoci ovde uvek dobijaju svoj VIP.",
+    "thisIsAnOfficialServer": "Ovo je zvanični server: podržavaoci ovde uvek dobijaju svoj VIP.",
     "vipTag": "Tag [VIP]",
     "inChatInFrontOf": "U četu, ispred imena.",
     "scoreboardMark": "Oznaka na tabeli",
@@ -264,7 +264,7 @@
     "reservedSlotsKeptFreeFor": "Rezervisani slotovi <span>Drže se slobodnim za podržavaoce i tvoje VIP-ove. Neko drugi ko zauzme jedan se premešta, ili bot izlazi da napravi mesta.</span>",
     "reservedSlots": "Rezervisani slotovi",
     "none": "Bez",
-    "joinMessageExample": "„Ušao je <ime>, Loner-Strike podržavalac.“",
+    "joinMessageExample": "„<ime>, Loner-Strike podržavalac, ulazi na server.“",
     "supportersLabel": "Podržavaoci: {{label}}"
   },
   "timeLeft": {

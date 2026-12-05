@@ -1,7 +1,7 @@
 {
   "decal": "· decal",
   "pictureBecomesTextureWad": "Slika postaje tekstura u tvom WAD-u u folderu cstrike, spremna za mape koje praviš. Počni ime sa { da njeni prazni delovi budu providni.",
-  "wadMadeNewOne": "WAD koji si ovde napravio, ili novi",
+  "wadMadeNewOne": "WAD napravljen ovde, ili novi",
   "addModel": "Dodaj model…",
   "addWad": "Dodaj WAD…",
   "addOwn": "Dodaj svoje",
@@ -99,7 +99,7 @@
   "triangles": "Trouglovi",
   "n15LettersDigits": "Do 15 slova, cifara, _ ili -",
   "updatingPreview": "Osvežavanje pregleda",
-  "used": "Koristi",
+  "used": "Koriste je",
   "wadSave": "WAD za čuvanje",
   "water": "Voda",
   "whereFrom": "Odakle",

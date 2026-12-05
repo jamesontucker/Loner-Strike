@@ -9,7 +9,7 @@
   "czAlsoPlays_few": "Condition Zero pušta i {{count}} numere iz foldera Counter-Strike 1.6.",
   "czAlsoPlays_other": "Condition Zero pušta i {{count}} numera iz foldera Counter-Strike 1.6.",
   "formats": "mp3 radi najbolje. wav mora biti mono, 8 ili 16-bitni, na 11025 ili 22050 Hz. Prihvataju se numere do {{size}}.",
-  "friendsDownload": "Drugari ih preuzimaju kad uđu, pa mp3 ispod {{size}} po numeri drži to brzim.",
+  "friendsDownload": "Drugari ih preuzimaju kad uđu, pa neka mp3 numere budu ispod {{size}} da to ide brzo.",
   "getSounds": "Preuzmi zvukove",
   "gettingReady": "Priprema…",
   "install": "Instaliraj",
@@ -48,7 +48,7 @@
   "overLimit_other": "Uključeno je {{count}} numera; igra koristi nasumičnih {{limit}} na svakoj mapi.",
   "own": {
     "none": "Još ništa. Preuzmi neke sa GameBanane dugmetom iznad.",
-    "note": "Zvuci koje si preuzeo sa GameBanane. Zamenjuju originalne, a uklanjanje ih vraća.",
+    "note": "Zvuci preuzeti sa GameBanane. Zamenjuju originalne, a uklanjanje ih vraća.",
     "title": "Tvoji preuzeti zvuci"
   },
   "packs": {
