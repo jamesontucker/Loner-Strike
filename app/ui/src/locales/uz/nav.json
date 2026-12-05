@@ -1,0 +1,183 @@
+{
+  "sections": "Bo‘limlar",
+  "section": {
+    "play": "O‘ynash",
+    "bots": "Botlar",
+    "match": "Qoidalar",
+    "fun": "Effektlar",
+    "addons": "Qo‘shimchalar",
+    "extras": "Rotatsiya va qo‘shimcha",
+    "players": "O‘yinchilar",
+    "community": "Moderatsiya",
+    "stats": "Statistika",
+    "admins": "Adminlar",
+    "welcome": "Kutib olish sahifasi",
+    "friends": "Do‘stlar bilan o‘ynash",
+    "browser": "Server topish",
+    "maps": "Kartalar",
+    "mods": "Modlar",
+    "skins": "Skinlar va modellar",
+    "sounds": "Ovozlar",
+    "more": "Ko‘proq kontent",
+    "servers": "Serverlar",
+    "tools": "Vositalar",
+    "settings": "Sozlamalar"
+  },
+  "group": {
+    "game": "O‘yin",
+    "people": "Odamlar",
+    "online": "Onlayn",
+    "library": "Kutubxonam",
+    "hosting": "Xosting",
+    "tools": "Vositalar",
+    "app": "Ilova"
+  },
+  "beta": "Beta",
+  "funTitle": "Qiziqarli va effektlar",
+  "needsHostedGame": "Siz ochgan o‘yin kerak",
+  "needsGame": "O‘yin kerak",
+  "yourGame": "Sizning o‘yiningiz",
+  "gameSwitch": {
+    "back": "O‘yiningizga qaytish",
+    "backThenSwitch": "O‘yiningizga qaytib, {{game}} o‘yiniga o‘tish"
+  },
+  "mine": {
+    "head": "Mening o‘yinim",
+    "title": "Bu sahifalar {{server}} emas, sizning o‘z o‘yiningiz",
+    "titleGame": "Bu sahifalar {{server}} emas, sizning o‘z o‘yiningiz ({{game}})",
+    "theServer": "server"
+  },
+  "switchGame": {
+    "unsaved": "O‘zgarishlarni saqlamasdan o‘yinni almashtirasizmi?",
+    "ok": "Almashtirish",
+    "whileOpen": "{{game}} o‘yiniga o‘tasizmi? Ochiq o‘yin ishlashda davom etadi, lekin ilova siz qaytguningizcha {{game}} o‘yinini ko‘rsatadi.",
+    "busy": "{{game}} o‘yiniga o‘tilmoqda…"
+  },
+  "leave": {
+    "unsaved": "O‘zgarishlarni saqlamasdan chiqasizmi?",
+    "ok": "Chiqish"
+  },
+  "update": {
+    "checkFailed": "Yangilanishlarni tekshirib bo‘lmadi.",
+    "outInstall": "Loner-Strike {{version}} chiqdi. Uni «Sozlamalar» bo‘limidan o‘rnating.",
+    "latest": "Sizda eng so‘nggi versiya.",
+    "checking": "Yangilanishlar tekshirilmoqda…",
+    "didntInstall": "Yangilanish o‘rnatilmadi.",
+    "installedRestarting": "O‘rnatildi. Qayta ishga tushirilmoqda…",
+    "installingVersion": "Loner-Strike {{version}} o‘rnatilmoqda…",
+    "out": "Loner-Strike {{version}} chiqdi",
+    "details": "Batafsil",
+    "install": "O‘rnatish",
+    "restarting": "Qayta ishga tushirilmoqda…",
+    "installing": "O‘rnatilmoqda…",
+    "hide": "Keyingi yangilanishgacha yashirish"
+  },
+  "attention": {
+    "servers": "Ko‘rib chiqish kerak: {{n}}. Yangilanish kutayotgan, javob bermayotgan, qulab to‘xtagan, sozlanishi tugamagan yoki qayta ishga tushirishni kutayotgan serverlar",
+    "mods": "Yangilash kerak: {{n}}. Loner-Strike qismlari uchun yangilanishlar kutmoqda",
+    "community": "O‘qish kerak: {{n}}. Hali hech kim ko‘rmagan o‘yinchi shikoyatlari",
+    "settings": "Loner-Strike uchun yangilanish: {{n}}"
+  },
+  "splash": {
+    "signedOut": "Ulanmagan",
+    "notAnswering": "Loner-Strike javob bermayapti",
+    "serverDidntStart": "Ilovaning o‘z serveri ishga tushmadi. Loner-Strike ilovasini qayta ishga tushiring.",
+    "cantReachComputer": "Kompyuteringizga ulanib bo‘lmayapti. U yoqilganini va shu telefon bilan bir Wi-Fi tarmog‘ida ekanini tekshiring.",
+    "loading": "Yuklanmoqda…",
+    "cantReach": "Loner-Strike ilovasiga ulanib bo‘lmayapti"
+  },
+  "phoneSetup": {
+    "title": "Sozlashni kompyuteringizda yakunlang",
+    "text": "Loner-Strike hali sozlanmagan. Uni o‘yin o‘rnatilgan kompyuterda oching va o‘sha yerda sozlang, shunda bu sahifa to‘ladi.",
+    "checkAgain": "Qayta tekshirish",
+    "useAnyway": "Baribir ishlatish"
+  },
+  "foot": {
+    "website": "Sayt",
+    "docs": "Hujjatlar",
+    "madeBy": "Muallif: <link>nanoshrine</link>"
+  },
+  "more": {
+    "tab": "Yana",
+    "toLookAt": "Ko‘rish kerak: {{n}}",
+    "sheet": "Boshqa bo‘limlar",
+    "mine": "Bular {{server}} emas, sizning o‘z o‘yiningizni ochadi."
+  },
+  "serverState": {
+    "unreachable": "ulanib bo‘lmayapti",
+    "running": "ishlayapti",
+    "settingUp": "sozlanmoqda",
+    "failed": "tugallanmagan",
+    "crashed": "qulagan",
+    "stopped": "to‘xtatilgan"
+  },
+  "servers": {
+    "all": "Barcha serverlar",
+    "allCount": "Barcha serverlar ({{n}})",
+    "shared": "Ulashilgan",
+    "sharedWithYou": "siz bilan ulashilgan",
+    "admin": "Admin",
+    "moderator": "Moderator",
+    "new": "Yangi server"
+  },
+  "tools": {
+    "overview": "Umumiy ko‘rinish",
+    "updatesReady_one": "{{count}} ta yangilanish tayyor",
+    "updatesReady_other": "{{count}} ta yangilanish tayyor",
+    "communityUpdatesReady_one": "Hamjamiyatdan {{count}} ta yangilanish tayyor",
+    "communityUpdatesReady_other": "Hamjamiyatdan {{count}} ta yangilanish tayyor"
+  },
+  "working": {
+    "more": "(yana +{{n}})"
+  },
+  "strip": {
+    "cantReach": "Ulanib bo‘lmayapti",
+    "notHosting": "Server ochilmagan",
+    "notRunning": "Ishlamayapti",
+    "players_one": "{{n}}/{{max}} o‘yinchi",
+    "players_other": "{{n}}/{{max}} o‘yinchi",
+    "bots_one": "({{count}} ta bot)",
+    "bots_other": "({{count}} ta bot)",
+    "left": "{{time}} qoldi",
+    "next": "keyingisi: {{map}}",
+    "paused": "Pauza",
+    "recording": "Yozilmoqda",
+    "scoreRounds": "Yutilgan raundlar: T {{t}}, CT {{ct}}",
+    "scoreKills": "O‘ldirishlar: T {{t}}, CT {{ct}}",
+    "scoreKillsByTeam": "Jamoalar bo‘yicha o‘ldirishlar: T {{t}}, CT {{ct}}",
+    "rounds": "raund",
+    "kills": "frag",
+    "updating": "Yangilanmoqda…",
+    "healthTab": "Uning «Holat» varag‘i",
+    "updateWaiting": "Yangilanish kutmoqda",
+    "reconnecting": "Qayta ulanmoqda…",
+    "live": "Jonli"
+  },
+  "uptime": {
+    "justStarted": "hozirgina ishga tushdi",
+    "min": "{{m}} daq ishlayapti",
+    "hours": "{{h}} soat {{m}} daq ishlayapti",
+    "days": "{{d}} kun {{h}} soat ishlayapti"
+  },
+  "where": {
+    "server": "Server: <b>{{name}}</b>",
+    "sharedAdmin": "siz bilan admin sifatida ulashilgan",
+    "sharedModerator": "siz bilan moderator sifatida ulashilgan",
+    "back": "O‘yinimga qaytish",
+    "yourGame": "Sizning o‘yiningiz"
+  },
+  "waiting": {
+    "gameOpenComputer": "Bu siz ochgan o‘yinda ishlaydi. {{game}} ochiq, lekin unda o‘yin ochilmagan: uning New Game menyusidan o‘yin boshlang yoki «O‘ynash» sahifasida tanlang, Loner-Strike uni qayta ishga tushiradi.",
+    "gameOpenPhone": "Bu siz ochgan o‘yinda ishlaydi. {{game}} ochiq, lekin unda o‘yin ochilmagan: uning New Game menyusidan o‘yin boshlang yoki uni kompyuterda yopib, «O‘ynash» sahifasidan boshlang.",
+    "start": "Bu siz ochgan o‘yinda ishlaydi. «O‘ynash» sahifasidan o‘yin boshlang, shunda bu sahifa to‘ladi.",
+    "goToPlay": "«O‘ynash» sahifasiga o‘tish",
+    "startGame": "O‘yin boshlash",
+    "notSetUp": "Loner-Strike bu o‘yinda hali sozlanmagan, shuning uchun boshqaradigan narsa yo‘q.",
+    "setUp": "Sozlash"
+  },
+  "homeHint": {
+    "ios": "Loner-Strike ilovasini bosh ekranga qo‘ying: <b>Share</b> (Ulashish) tugmasini, so‘ng <b>Add to Home Screen</b> (Bosh ekranga qo‘shish) bandini bosing. U ilova kabi ochiladi.",
+    "android": "Loner-Strike ilovasini bosh ekranga qo‘ying: <b>⋮</b> tugmasini, so‘ng <b>Bosh ekranga qo‘shish</b> bandini bosing.",
+    "gotIt": "Tushunarli"
+  }
+}
