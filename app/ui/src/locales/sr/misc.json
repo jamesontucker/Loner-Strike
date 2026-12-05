@@ -111,7 +111,7 @@
   },
   "botCommands": {
     "title": "Šta možeš da kažeš botovima",
-    "note": "Radi svaka formulacija slična ovima, u timskom četu, sa uključenim „Botovi odgovaraju na čet“. Botovi razumeju samo komande na engleskom. Počni imenom bota da pitaš samo njega. Svaki bot odlučuje prema ličnosti: lurker može da ignoriše poziv, bogat može da ti kupi taj AWP, a uglavnom neko odgovori.",
+    "note": "Radi svaka formulacija slična ovima, u timskom četu, sa uključenim „Botovi odgovaraju na čet“. Botovi razumeju naredbe na srpskom (i na engleskom). Počni imenom bota da pitaš samo njega. Svaki bot odlučuje prema ličnosti: lurker može da ignoriše poziv, bogat može da ti kupi taj AWP, a uglavnom neko odgovori.",
     "group": {
       "moving": "Kretanje",
       "buying": "Kupovina",
@@ -122,13 +122,13 @@
       "fun": "Samo za zezanje"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
-      "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
-      "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "moving": "idi b, rašujemo a, split a, svi mid, b polako, fejk b, povlačimo se, čuvaj bok, prati me, osveti me, dođi ovamo, čekaj ovde, nema veze",
+      "buying": "eko, forsujemo, full buy, neka mi neko kupi awp, baci mi kalaš, daj mi bombu",
+      "grenades": "flešuj mi, fleš long, dim na mid, baci bombu na njih",
+      "callouts": "dvojica long, awp mid, svi su na b, bomba b, jedan šort jedva živ",
+      "bomb": "plentuj b, plentuj ovde, idi defuzuj, gde je bomba",
+      "questions": "pare?, koje oružje?, hp?, koliko fragova?, imaš pancir?, koliko ih je ostalo?, gde su?, gde si?, ko ima awp?, jesu na eko?",
+      "fun": "skačite, čučaj, sprejuj taj zid"
     }
   },
   "docs": {
