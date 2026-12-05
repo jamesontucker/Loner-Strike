@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "Zneškodnenie bomby a záchrana rukojemníkov",
+    "csdm": "Tímy, okamžitý respawn, výber zbraní",
+    "csdm_ffa": "Každý sám za seba, okamžitý respawn",
+    "gungame": "Zabíjaj a postupuj cez zbrane",
+    "gungame_team": "Tím má spoločný level",
+    "gungame_solo": "Dva tímy, každý postupuje sám",
+    "zombie": "Preži nákazu",
+    "match": "Scrimy: /ready, nožové kolo, MR15, výmena strán v polčase",
+    "knife": "Len nože",
+    "pistols": "Bez hlavných zbraní",
+    "deagle": "Deagle zadarmo pri každom spawne",
+    "awp": "AWP zadarmo pri každom spawne",
+    "scoutz": "Scouty, nízka gravitácia, ovládanie vo vzduchu",
+    "grenadewar": "Len granáty HE: po každom hode nový",
+    "surf": "Ovládanie vo vzduchu, zbrane zadarmo, dlhé kolá",
+    "war3": "Rasy, schopnosti, predmety a ultimáty; XP sa ukladá",
+    "hns": "T sa skrývajú, CT hľadajú s nožmi",
+    "paintball": "Jeden zásah a si von, späť, keď vypadne tvoj vrah",
+    "kreedz": "Sólo lezenie: časovač, checkpointy, top 15",
+    "deathrun": "Jeden spúšťa pasce, ostatní bežia trať",
+    "jailbreak": "Väzni a dozorcovia: rozkazy veliteľa, rebeli, posledné priania",
+    "fun": "Fun mapy: vlastné tlačidlá mapy, teleporty, arény a zbrane",
+    "basebuilder": "Postav základňu, preži zombie",
+    "soccerjam": "Futbal s nožmi: kopni loptu do súperovej bránky",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor a ďalšie",
+    "ze": "Ľudia utekajú k úniku, zombie ich lovia",
+    "race": "Motokárové a pretekárske mapy: do cieľa alebo na kolá, poradie v HUD",
+    "shero": "Leveluj a vyber si superhrdinov; XP sa ukladá",
+    "laststand": "Ubráň základňu proti vlnám tvorov",
+    "br": "Lootuj, preži zmenšujúcu sa zónu, buď posledný na nohách",
+    "br_duo": "Battle Royale vo dvojiciach: keď ťa zrazia, parťák ťa zdvihne",
+    "br_squads": "Battle Royale v štvorčlenných squadoch: spojte sa v lobby"
+  },
+  "modeNames": {
+    "classic": "Klasický",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Každý sám za seba",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (tímy)",
+    "gungame_solo": "Gun Game (sólo)",
+    "zombie": "Zombie Plague",
+    "match": "Zápas (5v5)",
+    "knife": "Nožová aréna",
+    "pistols": "Len pištole",
+    "deagle": "Len Deagle",
+    "awp": "Len AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Granátová vojna",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Schovávačka",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (lezenie)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Zábava",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Preteky",
+    "shero": "SuperHero",
+    "laststand": "Posledný odpor",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: Dvojice",
+    "br_squads": "Battle Royale: Squady"
+  },
+  "addons": {
+    "hook": {
+      "name": "Hák (hook)",
+      "desc": "Nabinduj klávesu na +hook"
+    },
+    "quakesounds": {
+      "name": "Zvuky z Quaku",
+      "desc": "First blood, multi kill..."
+    },
+    "gore": {
+      "name": "Ultimate gore",
+      "desc": "Krv, kusy tiel a špliechance"
+    },
+    "dice": {
+      "name": "Hod kockou",
+      "desc": "Napíš /rtd pre náhodný buff alebo kliatbu"
+    },
+    "parachute": {
+      "name": "Padák",
+      "desc": "Pri páde drž skok"
+    },
+    "roundmusic": {
+      "name": "Hudba na konci kola",
+      "desc": "Hudba pri výhre, mp3 daj do sound/roundsound"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "Súťažný 5v5",
+      "desc": "Boti Expert, štart s $800, krátke kolá"
+    },
+    "arcade": {
+      "name": "Arkádový chaos",
+      "desc": "Deathmatch, lasery, čísla poškodenia, bunnyhop"
+    },
+    "sniperduel": {
+      "name": "Sniperský duel",
+      "desc": "AWP, len headshoty, traja boti Expert"
+    },
+    "moonknife": {
+      "name": "Nožová bitka na Mesiaci",
+      "desc": "Nože, gravitácia ako v scoutzknivez, bunnyhop"
+    },
+    "zombienight": {
+      "name": "Zombie noc",
+      "desc": "Zombie Plague v tme, plný server"
+    },
+    "surf": {
+      "name": "Surfovačka",
+      "desc": "surf_ski_2 s ovládaním vo vzduchu a zbraňami zadarmo"
+    },
+    "practice": {
+      "name": "Pohodový tréning",
+      "desc": "Ľahkí boti, $16000, nekonečné náboje"
+    }
+  }
+}
