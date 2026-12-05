@@ -1664,7 +1664,7 @@
         "pickWhichFunctionCall": "Pilih fungsi yang hendak dipanggil (tambah node Fungsi dahulu).",
         "pickWhichFunctionCall2": "Pilih fungsi yang hendak dipanggil.",
         "pickWhichMacroUse": "Pilih macro yang hendak digunakan.",
-        "pickWhichTimerStop": "Pilih timer yang hendak dihentikan.",
+        "pickWhichTimerStop": "Pilih pemasa yang hendak dihentikan.",
         "timelinePerPlayerTooBusy_other": "Timeline ini berjalan sekali bagi setiap pemain (sehingga 32 salinan), {{rate}} update sesaat setiap satu: sehingga {{updates}} update sesaat, setiap satu menjalankan {{count}} node. Naikkan Tick-nya (0.2 s masih nampak lancar), pendekkan Update, atau mainkan satu Timeline untuk semua orang.",
         "timelineTooBusy_other": "Timeline ini menjalankan {{updates}} update sesaat, setiap satu menjalankan {{count}} node. Naikkan Tick-nya (0.2 s masih nampak lancar), pendekkan Update, atau mainkan satu Timeline untuk semua orang."
       },
