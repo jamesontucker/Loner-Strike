@@ -1116,6 +1116,7 @@
     },
     "timer~stop_all": {
       "title": "Parar temporizadores",
+      "help": "Para todos os «Esperar», «Repetir» e «Contagem decrescente» deste modo.",
       "example": "Quando uma ronda começa, «Parar temporizadores» é executado.",
       "in": {
         "exec": {
@@ -1130,6 +1131,8 @@
     },
     "player~give_weapon": {
       "title": "Dar arma",
+      "help": "Dá uma arma e balas de reserva a um jogador vivo. Não faz nada a um jogador morto, nem a um que já tenha essa arma (o debugger assinala isso). O nome da arma pode vir por um fio (de uma tabela de dados, por exemplo): ak47, deagle, knife...",
+      "more": "Dá a arma com munição de reserva. Um jogador que já tenha uma nesse slot também a recebe; usa «Tirar armas» antes para um equipamento limpo.",
       "example": "Quando um jogador faz spawn, «Dar arma» é executado.",
       "in": {
         "exec": {
@@ -1193,6 +1196,8 @@
     },
     "player~strip": {
       "title": "Tirar armas",
+      "help": "Tira as armas a um jogador (podes deixar-lhe a faca).",
+      "more": "Tira todas as armas; deixa a faca quando «Manter a faca» está ligado.",
       "example": "Quando um jogador faz spawn, «Tirar armas» é executado.",
       "in": {
         "exec": {
@@ -1217,6 +1222,7 @@
     },
     "player~set_health": {
       "title": "Definir vida",
+      "help": "Define a vida de um jogador vivo.",
       "example": "Quando um jogador faz spawn, «Definir vida» é executado.",
       "in": {
         "exec": {
@@ -1245,6 +1251,7 @@
     },
     "player~set_armor": {
       "title": "Definir colete",
+      "help": "Define o colete de um jogador vivo: colete e capacete, ou só colete.",
       "example": "Quando um jogador faz spawn, «Definir colete» é executado.",
       "in": {
         "exec": {
@@ -1281,6 +1288,7 @@
     },
     "player~set_team": {
       "title": "Definir equipa",
+      "help": "Muda um jogador de equipa de imediato, sem o matar; o modelo de jogador muda no próximo spawn.",
       "example": "Quando um jogador faz spawn, «Definir equipa» é executado.",
       "in": {
         "exec": {
@@ -1313,6 +1321,8 @@
     },
     "player~set_speed": {
       "title": "Definir velocidade",
+      "help": "Define a velocidade a que um jogador corre (250 é o normal) até trocar de arma.",
+      "more": "O jogo volta a definir a velocidade quando um jogador troca de arma, por isso define-a depois de «Mudar para a arma», ou num «Repetir», para a manter.",
       "example": "Quando um jogador faz spawn, «Definir velocidade» é executado.",
       "in": {
         "exec": {
@@ -1341,6 +1351,7 @@
     },
     "player~teleport": {
       "title": "Teletransportar",
+      "help": "Move um jogador vivo para uma entidade: a ligada a «Para», ou a que tem este nome.",
       "example": "Quando um jogador faz spawn, «Teletransportar» é executado.",
       "in": {
         "exec": {
@@ -1369,6 +1380,8 @@
     },
     "msg~broadcast": {
       "title": "Mostrar mensagem",
+      "help": "Mostra uma mensagem grande no meio do ecrã, a um jogador ou a todos (sem «Jogador»).",
+      "more": "Mostra uma mensagem grande no meio do ecrã.",
       "example": "Quando uma ronda começa, «Mostrar mensagem» é executado.",
       "in": {
         "exec": {
@@ -1397,6 +1410,8 @@
     },
     "msg~hud": {
       "title": "Mostrar texto no HUD",
+      "help": "Mostra texto num espaço do HUD, a um jogador ou a todos (sem «Jogador»). Um «Valor» ligado aparece a seguir ao texto.",
+      "more": "Mostra uma linha de texto no ecrã do jogador (no de todos quando não há jogador ligado) durante alguns segundos. Cada um dos quatro espaços guarda uma linha, por isso uma mensagem nova no mesmo espaço substitui a anterior.",
       "example": "Quando uma ronda começa, «Mostrar texto no HUD» é executado.",
       "in": {
         "exec": {
@@ -1407,7 +1422,8 @@
           "help": "O jogador. Opcional."
         },
         "value": {
-          "label": "Valor"
+          "label": "Valor",
+          "help": "O valor. Opcional."
         }
       },
       "out": {
@@ -1438,6 +1454,7 @@
     },
     "score~end_round": {
       "title": "Terminar ronda",
+      "help": "Termina já a ronda com um vencedor (nenhuma equipa: empate). A ronda seguinte começa depois da curta espera habitual.",
       "example": "Quando uma ronda começa, «Terminar ronda» é executado.",
       "in": {
         "exec": {
@@ -1462,10 +1479,12 @@
     },
     "comp~find": {
       "title": "Encontrar componente",
+      "help": "O componente (ou qualquer entidade) com este nome.",
       "example": "Quando uma ronda começa, «Encontrar componente» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade."
         }
       },
       "params": {
@@ -1477,6 +1496,8 @@
     },
     "comp~create": {
       "title": "Criar componente",
+      "help": "Cria um componente numa entidade (ligada a «Na entidade», ou a que tem este nome), com keys como radius=160 capture_secs=8. Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): Criar sempre, ignorar colisões (o Always Spawn do Unreal: pode encravar); Tentar um lugar perto, mas criar sempre (Adjust If Possible But Always Spawn); Tentar um lugar perto, não criar se continuar ocupado (Adjust If Possible But Don't Spawn If Colliding); Não criar se estiver ocupado (Do Not Spawn); ou Tentar de novo a cada N segundos, até M vezes (0: até ficar livre). Perto quer dizer dentro de «Distância máx. para um lugar perto»; «Movido» indica que houve deslocação. Saídas: «Depois» continua logo; «Criado» quando já existe, «Falhou» quando desiste (com novas tentativas, podem chegar mais tarde); «Entidade», «Sucesso», «Movido» e «Motivo da falha» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam-te tentar uma alternativa, como outro lugar. Onde: «Na entidade» (o lugar dela, deslocado por «Deslocamento local» ao longo da frente, direita e cima da própria entidade; com «Mesma orientação que a entidade» ligado, fica virado como a entidade, rodado por «Deslocamento da rotação») ou «Na posição». «Rotação» (pitch, yaw, roll) define a orientação diretamente (sem velocidade nem escala: um componente é uma zona).",
+      "risk": "Cada componente é uma entidade; remove os que já não precisas.",
       "example": "Quando uma ronda começa, «Criar componente» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -1512,10 +1533,12 @@
           "help": "Entidade: uma entidade de componente (um handle de componente)."
         },
         "spawned": {
-          "label": "Criado"
+          "label": "Criado",
+          "help": "Executado quando já existe (com novas tentativas, talvez mais tarde)."
         },
         "failed": {
-          "label": "Falhou"
+          "label": "Falhou",
+          "help": "Executado quando desiste."
         },
         "ok": {
           "label": "Sucesso",
@@ -1560,7 +1583,8 @@
           "help": "Um nome, tal como o mapa ou o jogo o conhece (letras, algarismos, _ . -)."
         },
         "keys": {
-          "label": "Keys"
+          "label": "Keys",
+          "help": "Definições do componente, como pares key=value."
         },
         "blocked": {
           "label": "Se o lugar estiver ocupado",
@@ -1586,13 +1610,14 @@
           "help": "Um número de 0 a 1000."
         },
         "copy_rot": {
-          "label": "Virar para onde a entidade «Na entidade» está virada",
+          "label": "Mesma orientação que a entidade",
           "help": "Ligado ou desligado."
         }
       }
     },
     "comp~zone_set": {
       "title": "Definir zona",
+      "help": "Define o raio de uma zona segura (liga a «Zona segura», ou a «Zona que encolhe» que a controla) e move o centro para uma entidade ligada a «Centro» ou para a que tem este nome (sem nome: fica onde está).",
       "example": "Quando uma ronda começa, «Definir zona» é executado.",
       "in": {
         "exec": {
@@ -1629,6 +1654,7 @@
     },
     "comp~zone_shrink": {
       "title": "Encolher zona",
+      "help": "Encolhe uma zona segura (ou a de uma «Zona que encolhe») durante alguns segundos até um novo raio, à volta de uma entidade ligada a «Centro» ou da que tem este nome (sem nome: o centro mantém-se).",
       "example": "Quando uma ronda começa, «Encolher zona» é executado.",
       "in": {
         "exec": {
@@ -1669,6 +1695,7 @@
     },
     "comp~crate_open": {
       "title": "Abrir caixa",
+      "help": "Abre um contentor de loot para um jogador.",
       "example": "Quando um jogador faz spawn, «Abrir caixa» é executado.",
       "in": {
         "exec": {
@@ -1691,6 +1718,7 @@
     },
     "comp~wave_start": {
       "title": "Iniciar vaga",
+      "help": "Inicia uma vaga (0: a seguinte).",
       "example": "Quando uma ronda começa, «Iniciar vaga» é executado.",
       "in": {
         "exec": {
@@ -1715,6 +1743,7 @@
     },
     "comp~wave_stop": {
       "title": "Parar vagas",
+      "help": "Para as vagas.",
       "example": "Quando uma ronda começa, «Parar vagas» é executado.",
       "in": {
         "exec": {
@@ -1729,6 +1758,7 @@
     },
     "comp~extract_open": {
       "title": "Abrir extração",
+      "help": "Abre ou fecha um ponto de extração.",
       "example": "Quando uma ronda começa, «Abrir extração» é executado.",
       "in": {
         "exec": {
@@ -1757,6 +1787,7 @@
     },
     "comp~door": {
       "title": "Porta",
+      "help": "Abre ou fecha uma porta temporizada.",
       "example": "Quando uma ronda começa, «Porta» é executado.",
       "in": {
         "exec": {
@@ -1785,6 +1816,7 @@
     },
     "comp~barricade_set_hp": {
       "title": "Definir vida da barricada",
+      "help": "Define a vida de uma barricada (0 destrói-a; acima de 0 volta a erguê-la).",
       "example": "Quando uma ronda começa, «Definir vida da barricada» é executado.",
       "in": {
         "exec": {
@@ -1813,6 +1845,7 @@
     },
     "comp~barricade_repair": {
       "title": "Reparar barricada",
+      "help": "Repara uma barricada por completo, ou um passo como se o «Jogador» ligado mantivesse USAR premido sobre ela.",
       "example": "Quando uma ronda começa, «Reparar barricada» é executado.",
       "in": {
         "exec": {
@@ -1835,6 +1868,7 @@
     },
     "comp~loot_roll": {
       "title": "Sortear loot",
+      "help": "Sorteia um item de uma tabela de loot (configs/gamemodes/loot.ini), só itens deste tier ou inferior (0: qualquer).",
       "example": "Quando uma ronda começa, «Sortear loot» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -1871,6 +1905,7 @@
     },
     "comp~zone_skip": {
       "title": "Próxima fase da zona já",
+      "help": "Uma «Zona que encolhe» passa já para a fase seguinte.",
       "example": "Quando uma ronda começa, «Próxima fase da zona já» é executado.",
       "in": {
         "exec": {
@@ -1889,6 +1924,7 @@
     },
     "comp~trap_fire": {
       "title": "Ativar armadilha",
+      "help": "Ativa uma armadilha.",
       "example": "Quando uma ronda começa, «Ativar armadilha» é executado.",
       "in": {
         "exec": {
@@ -1907,6 +1943,7 @@
     },
     "comp~capture_lock": {
       "title": "Bloquear ponto",
+      "help": "Bloqueia um ponto de captura durante alguns segundos.",
       "example": "Quando uma ronda começa, «Bloquear ponto» é executado.",
       "in": {
         "exec": {
@@ -1935,6 +1972,7 @@
     },
     "comp~reset": {
       "title": "Repor componentes",
+      "help": "Põe todos os componentes como estavam no início do mapa.",
       "example": "Quando uma ronda começa, «Repor componentes» é executado.",
       "in": {
         "exec": {
@@ -1949,6 +1987,7 @@
     },
     "creature~health": {
       "title": "Vida da criatura",
+      "help": "A vida atual de uma criatura (0 quando já não existe).",
       "example": "Quando uma ronda começa, «Vida da criatura» é lido e mostrado na consola do servidor.",
       "in": {
         "in": {
@@ -1965,6 +2004,7 @@
     },
     "creature~spawn": {
       "title": "Criar criatura",
+      "help": "Cria uma criatura deste tipo numa entidade (ligada a «Na entidade», ou a que tem este nome). Precisa do cérebro dos bots do Loner-Strike com criaturas (o debugger avisa se não estiver). Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): Criar sempre, ignorar colisões (o Always Spawn do Unreal: pode encravar); Tentar um lugar perto, mas criar sempre (Adjust If Possible But Always Spawn); Tentar um lugar perto, não criar se continuar ocupado (Adjust If Possible But Don't Spawn If Colliding); Não criar se estiver ocupado (Do Not Spawn); ou Tentar de novo a cada N segundos, até M vezes (0: até ficar livre). Perto quer dizer dentro de «Distância máx. para um lugar perto»; «Movido» indica que houve deslocação. Saídas: «Depois» continua logo; «Criado» quando já existe, «Falhou» quando desiste (com novas tentativas, podem chegar mais tarde); «Entidade», «Sucesso», «Movido» e «Motivo da falha» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam-te tentar uma alternativa, como outro lugar. Onde: «Na entidade» (o lugar dela, deslocado por «Deslocamento local» ao longo da frente, direita e cima da própria entidade; com «Mesma orientação que a entidade» ligado, fica virado como a entidade, rodado por «Deslocamento da rotação») ou «Na posição». «Rotação» (pitch, yaw, roll) define a orientação diretamente; «Velocidade» põe-no em movimento (uma coisa parada cai e desliza); «Escala» dimensiona modelos e sprites.",
       "example": "Quando uma ronda começa, «Criar criatura» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -2016,10 +2056,12 @@
           "help": "Entidade: uma entidade criatura (um handle de criatura)."
         },
         "spawned": {
-          "label": "Criado"
+          "label": "Criado",
+          "help": "Executado quando já existe (com novas tentativas, talvez mais tarde)."
         },
         "failed": {
-          "label": "Falhou"
+          "label": "Falhou",
+          "help": "Executado quando desiste."
         },
         "ok": {
           "label": "Sucesso",
@@ -2085,7 +2127,7 @@
           "help": "Um número de 0 a 1000."
         },
         "copy_rot": {
-          "label": "Virar para onde a entidade «Na entidade» está virada",
+          "label": "Mesma orientação que a entidade",
           "help": "Ligado ou desligado."
         },
         "scale": {
@@ -2096,6 +2138,9 @@
     },
     "event~player_hurt": {
       "title": "Jogador ferido",
+      "help": "Executado quando um jogador sofre dano, com a vida que perdeu (o dano bloqueado não conta). «Posição do acerto»: onde uma bala ou a faca acertou (senão o meio da vítima); «Direção»: para onde ia o golpe (a partir do atacante). Usa «Obter transform» na vítima/no atacante para saber onde estavam.",
+      "more": "Corre depois de o dano ser feito, com o que foi realmente tirado: nada quando foi bloqueado, menos quando o colete absorveu parte. Para mudar o dano antes de chegar, usa «Jogador vai ser ferido».",
+      "cost": "Corre a cada acerto, muitas vezes várias por segundo num tiroteio. Mantém pequeno o que vem a seguir.",
       "example": "«Jogador ferido» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -2110,19 +2155,24 @@
           "help": "Atacante: um jogador."
         },
         "damage": {
-          "label": "Dano"
+          "label": "Dano",
+          "help": "Vida tirada por este acerto."
         },
         "headshot": {
-          "label": "Headshot"
+          "label": "Headshot",
+          "help": "Sim quando uma bala ou a faca acertou na cabeça."
         },
         "left": {
-          "label": "Vida restante"
+          "label": "Vida restante",
+          "help": "Vida que fica depois (0 ou menos: o acerto matou-o)."
         },
         "hitgroup": {
-          "label": "Onde acertou"
+          "label": "Onde acertou",
+          "help": "Onde a bala acertou: cabeça, peito, estômago, braço, perna; corpo para tudo o resto (granadas, quedas)."
         },
         "weapon": {
-          "label": "Arma"
+          "label": "Arma",
+          "help": "A arma que o fez: a arma ou a faca do atacante, hegrenade para uma granada, vazio quando não foi um jogador."
         },
         "hit_pos": {
           "label": "Posição do acerto",
@@ -2140,6 +2190,7 @@
     },
     "event~team_changed": {
       "title": "Mudou de equipa",
+      "help": "Executado uma vez quando um jogador entra numa equipa ou muda de equipa (espectador é «nenhuma equipa»).",
       "example": "«Mudou de equipa» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -2157,6 +2208,7 @@
     },
     "event~map_started": {
       "title": "Mapa começou",
+      "help": "Executado uma vez quando o mapa acabou de carregar (antes da primeira ronda): carrega packs do mapa, prepara as coisas.",
       "out": {
         "then": {
           "help": "Continua quando termina."
@@ -2165,6 +2217,8 @@
     },
     "event~new_round": {
       "title": "Nova ronda",
+      "help": "Executado quando uma nova ronda é preparada (começa o freeze time), antes de «Ronda começou».",
+      "more": "Corre enquanto a nova ronda está a ser preparada, antes do freeze time. Os jogadores estão a fazer respawn, por isso o trabalho por jogador fica melhor em «Jogador fez spawn».",
       "out": {
         "then": {
           "help": "Continua quando termina."
@@ -2173,6 +2227,7 @@
     },
     "event~chat_command": {
       "title": "Comando no chat",
+      "help": "Executado quando um jogador escreve /comando ou !comando no chat (shop para /shop e !shop); «Argumentos» é o resto da linha (\"/give 5\": 5).",
       "example": "«Comando no chat» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -2183,7 +2238,8 @@
           "help": "O jogador."
         },
         "args": {
-          "label": "Argumentos"
+          "label": "Argumentos",
+          "help": "O que foi escrito depois do comando: para /give 5, o texto 5."
         }
       },
       "params": {
@@ -2195,6 +2251,7 @@
     },
     "func~define": {
       "title": "Função",
+      "help": "Um pedaço de grafo que podes executar de qualquer lado com «Chamar função». Recebe um «Jogador» e um «Número» da chamada.",
       "out": {
         "then": {
           "help": "Continua quando termina."
@@ -2204,7 +2261,8 @@
           "help": "O jogador."
         },
         "number": {
-          "label": "Número"
+          "label": "Número",
+          "help": "O número."
         }
       },
       "params": {
@@ -2216,6 +2274,7 @@
     },
     "func~call": {
       "title": "Chamar função",
+      "help": "Executa uma função, passando-lhe um «Jogador» e um «Número», e depois continua.",
       "in": {
         "exec": {
           "help": "Executa este node."
@@ -2225,7 +2284,8 @@
           "help": "O jogador. Opcional."
         },
         "number": {
-          "label": "Número"
+          "label": "Número",
+          "help": "O número. Deixa vazio para usar o valor definido no node."
         }
       },
       "out": {
@@ -2246,34 +2306,43 @@
     },
     "flow~for_each_player": {
       "title": "Para cada jogador",
+      "help": "Executa «A cada vez» uma vez por cada jogador que corresponde, depois «Depois». «Quem» e «Equipa» podem vir por fio (uma variável, um «Selecionar»); «Só estes» percorre antes uma lista de jogadores («Jogadores no raio»...). «Interromper» para mais cedo. Para uma lista tua, usa «Arrays > Para cada».",
+      "more": "Executa «A cada vez» uma vez por cada jogador que corresponde, depois «Depois». O pin «Jogador» é o atual dentro de «A cada vez». «Quem» usa a definição até lhe ligares alguma coisa (uma variável do enum «Quem», um «Selecionar»); «Equipa», quando ligada, decide em vez dele. Para uma lista feita por ti, usa «Arrays > Para cada».",
+      "cost": "No máximo 32 jogadores, por isso é leve. Dentro de um «Repetir» que dispara muitas vezes, vai somando.",
       "example": "Quando uma ronda começa, «Para cada jogador» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
           "help": "Executa este node."
         },
         "break": {
-          "label": "Interromper"
+          "label": "Interromper",
+          "help": "Para o ciclo depois do jogador atual («Depois» corre na mesma)."
         },
         "who": {
-          "label": "Quem"
+          "label": "Quem",
+          "help": "Que jogadores, como o enum «Quem» de origem (liga uma variável ou um «Selecionar»). Sem fio: a definição «Quem»."
         },
         "team": {
-          "label": "Equipa (substitui «Quem»)"
+          "label": "Equipa (substitui «Quem»)",
+          "help": "Só os jogadores desta equipa (ligados, vivos ou não). Ligado, decide em vez de «Quem»."
         },
         "only": {
-          "label": "Só estes"
+          "label": "Só estes",
+          "help": "Percorre estes jogadores em vez de procurar (de «Jogadores no raio», de uma variável...). Os jogadores que saíram são saltados."
         }
       },
       "out": {
         "each": {
-          "label": "A cada vez"
+          "label": "A cada vez",
+          "help": "Executado uma vez por cada elemento."
         },
         "player": {
           "label": "Jogador",
           "help": "O jogador."
         },
         "index": {
-          "label": "Índice"
+          "label": "Índice",
+          "help": "Quantos jogadores vieram antes deste (0 para o primeiro)."
         },
         "then": {
           "label": "Depois",
@@ -2300,30 +2369,38 @@
     },
     "flow~for_each_entity": {
       "title": "Para cada entidade",
+      "help": "Executa «A cada vez» uma vez por cada entidade de um tipo ou com um nome (no máximo 512), depois «Depois». O tipo ou nome pode vir por fio; «Só estes» percorre antes uma lista de entidades. «Interromper» para mais cedo. Para uma lista tua, usa «Arrays > Para cada».",
+      "cost": "Procura no mapa inteiro sempre que corre. Não há problema no início de uma ronda; num «Repetir» rápido pode tornar o servidor lento.",
       "example": "Quando uma ronda começa, «Para cada entidade» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
           "help": "Executa este node."
         },
         "break": {
-          "label": "Interromper"
+          "label": "Interromper",
+          "help": "Para o ciclo depois da entidade atual («Depois» corre na mesma)."
         },
         "name": {
-          "label": "Tipo ou nome"
+          "label": "Tipo ou nome",
+          "help": "O tipo (classname) ou nome a procurar, conforme a definição «Quais». Sem fio: a definição «Tipo ou nome»."
         },
         "only": {
-          "label": "Só estes"
+          "label": "Só estes",
+          "help": "Percorre estas entidades em vez de procurar (de «Encontrar entidades», «Entidades no raio»...). As removidas são saltadas."
         }
       },
       "out": {
         "each": {
-          "label": "A cada vez"
+          "label": "A cada vez",
+          "help": "Executado uma vez por cada elemento."
         },
         "entity": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade."
         },
         "index": {
-          "label": "Índice"
+          "label": "Índice",
+          "help": "Quantas entidades vieram antes desta (0 para a primeira)."
         },
         "then": {
           "label": "Depois",
@@ -2347,27 +2424,33 @@
     },
     "flow~pick_player": {
       "title": "Escolher jogador aleatório",
+      "help": "Escolhe ao acaso um jogador que corresponde («Encontrado»), ou executa «Nenhum». «Quem» e «Equipa» podem vir por fio; «Só estes» escolhe antes de uma lista de jogadores.",
       "example": "Quando uma ronda começa, «Escolher jogador aleatório» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
           "help": "Executa este node."
         },
         "who": {
-          "label": "Quem"
+          "label": "Quem",
+          "help": "Que jogadores, como o enum «Quem» de origem (liga uma variável ou um «Selecionar»). Sem fio: a definição «Quem»."
         },
         "team": {
-          "label": "Equipa (substitui «Quem»)"
+          "label": "Equipa (substitui «Quem»)",
+          "help": "Só os jogadores desta equipa. Ligado, decide em vez de «Quem»."
         },
         "only": {
-          "label": "Só estes"
+          "label": "Só estes",
+          "help": "Escolhe entre estes jogadores em vez de procurar (os jogadores que saíram são saltados)."
         }
       },
       "out": {
         "then": {
-          "label": "Encontrado"
+          "label": "Encontrado",
+          "help": "Executado com o jogador escolhido."
         },
         "none": {
-          "label": "Nenhum"
+          "label": "Nenhum",
+          "help": "Executado quando não se encontrou nada."
         },
         "player": {
           "label": "Jogador",
@@ -2394,27 +2477,33 @@
     },
     "flow~pick_entity": {
       "title": "Escolher entidade aleatória",
+      "help": "Escolhe ao acaso uma entidade de um tipo ou com um nome («Encontrado»), ou executa «Nenhum». O tipo ou nome pode vir por fio; «Só estes» escolhe antes de uma lista de entidades.",
       "example": "Quando uma ronda começa, «Escolher entidade aleatória» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
           "help": "Executa este node."
         },
         "name": {
-          "label": "Tipo ou nome"
+          "label": "Tipo ou nome",
+          "help": "O tipo (classname) ou nome a procurar, conforme a definição «Quais». Sem fio: a definição «Tipo ou nome»."
         },
         "only": {
-          "label": "Só estes"
+          "label": "Só estes",
+          "help": "Escolhe entre estas entidades em vez de procurar."
         }
       },
       "out": {
         "then": {
-          "label": "Encontrado"
+          "label": "Encontrado",
+          "help": "Executado com a entidade escolhida."
         },
         "none": {
-          "label": "Nenhum"
+          "label": "Nenhum",
+          "help": "Executado quando não se encontrou nada."
         },
         "entity": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade."
         }
       },
       "params": {
@@ -2434,10 +2523,12 @@
     },
     "text~equals": {
       "title": "Texto é igual?",
+      "help": "O texto é igual a este (maiúsculas não contam)?",
       "example": "Quando uma ronda começa, «Texto é igual?» é lido e mostrado na consola do servidor.",
       "in": {
         "a": {
-          "label": "Texto"
+          "label": "Texto",
+          "help": "O texto. Precisa de um fio."
         },
         "b": {
           "label": "Igual a",
@@ -2459,6 +2550,7 @@
     },
     "timer~stop": {
       "title": "Parar temporizador",
+      "help": "Para um «Esperar», «Repetir» ou «Contagem decrescente».",
       "in": {
         "exec": {
           "help": "Executa este node."
@@ -2478,6 +2570,7 @@
     },
     "player~add_money": {
       "title": "Dar dinheiro",
+      "help": "Dá (ou tira, com um menos) dinheiro; fica sempre entre 0 e 16000.",
       "example": "Quando um jogador faz spawn, «Dar dinheiro» é executado.",
       "in": {
         "exec": {
@@ -2506,6 +2599,7 @@
     },
     "player~get_money": {
       "title": "Dinheiro do jogador",
+      "help": "Quanto dinheiro tem um jogador.",
       "example": "Quando um jogador faz spawn, «Dinheiro do jogador» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -2522,6 +2616,7 @@
     },
     "player~add_frags": {
       "title": "Somar pontos",
+      "help": "Soma à pontuação (frags) de um jogador na tabela de pontuação (um menos subtrai).",
       "example": "Quando um jogador faz spawn, «Somar pontos» é executado.",
       "in": {
         "exec": {
@@ -2550,6 +2645,7 @@
     },
     "player~get_frags": {
       "title": "Pontos do jogador",
+      "help": "A pontuação (frags) de um jogador.",
       "example": "Quando um jogador faz spawn, «Pontos do jogador» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -2566,6 +2662,7 @@
     },
     "player~get_deaths": {
       "title": "Mortes do jogador",
+      "help": "Quantas vezes um jogador morreu.",
       "example": "Quando um jogador faz spawn, «Mortes do jogador» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -2582,6 +2679,7 @@
     },
     "player~give_item": {
       "title": "Dar item",
+      "help": "Dá a um jogador vivo colete, um kit de desarmamento ou visão noturna.",
       "example": "Quando um jogador faz spawn, «Dar item» é executado.",
       "in": {
         "exec": {
@@ -2612,6 +2710,7 @@
     },
     "player~drop_weapon": {
       "title": "Largar arma",
+      "help": "Faz um jogador vivo largar a arma que tem na mão.",
       "example": "Quando um jogador faz spawn, «Largar arma» é executado.",
       "in": {
         "exec": {
@@ -2630,6 +2729,7 @@
     },
     "player~set_gravity": {
       "title": "Definir gravidade do jogador",
+      "help": "A força com que um jogador cai (1 é o normal, 0.5 metade).",
       "example": "Quando um jogador faz spawn, «Definir gravidade do jogador» é executado.",
       "in": {
         "exec": {
@@ -2658,6 +2758,7 @@
     },
     "player~set_glow": {
       "title": "Definir brilho",
+      "help": "Faz um jogador brilhar numa cor (ou deixar de brilhar).",
       "example": "Quando um jogador faz spawn, «Definir brilho» é executado.",
       "in": {
         "exec": {
@@ -2668,7 +2769,8 @@
           "help": "O jogador. Precisa de um fio."
         },
         "color": {
-          "label": "Cor (tem prioridade sobre a definição)"
+          "label": "Cor (tem prioridade sobre a definição)",
+          "help": "Uma cor a usar em vez da opção «Cor»: liga um node «Cor» (escolhe-a com o seletor), «Criar cor» ou uma variável de cor. Sem fio: a opção «Cor»."
         }
       },
       "out": {
@@ -2693,6 +2795,7 @@
     },
     "player~set_model": {
       "title": "Definir modelo",
+      "help": "Veste um jogador como uma das personagens do jogo (ou volta ao modelo dele).",
       "example": "Quando um jogador faz spawn, «Definir modelo» é executado.",
       "in": {
         "exec": {
@@ -2728,6 +2831,8 @@
     },
     "player~respawn": {
       "title": "Dar respawn",
+      "help": "Traz de volta um jogador morto num ponto de spawn.",
+      "more": "Traz de volta um jogador morto num ponto de spawn. Não acontece nada se estiver vivo ou for espectador.",
       "example": "Quando um jogador faz spawn, «Dar respawn» é executado.",
       "in": {
         "exec": {
@@ -2746,6 +2851,8 @@
     },
     "player~kill": {
       "title": "Matar",
+      "help": "Mata um jogador vivo.",
+      "more": "Mata o jogador como suicídio («Jogador morto» vê «Suicídio»).",
       "example": "Quando um jogador faz spawn, «Matar» é executado.",
       "in": {
         "exec": {
@@ -2764,6 +2871,7 @@
     },
     "player~freeze": {
       "title": "Congelar",
+      "help": "Congela um jogador no sítio (ou deixa-o mexer-se outra vez).",
       "example": "Quando um jogador faz spawn, «Congelar» é executado.",
       "in": {
         "exec": {
@@ -2792,6 +2900,7 @@
     },
     "player~set_role": {
       "title": "Definir papel",
+      "help": "Dá a um jogador um papel neste modo (traidor, médico...).",
       "example": "Quando um jogador faz spawn, «Definir papel» é executado.",
       "in": {
         "exec": {
@@ -2816,6 +2925,7 @@
     },
     "player~is_role": {
       "title": "Tem o papel?",
+      "help": "O jogador tem este papel?",
       "example": "Quando um jogador faz spawn, «Tem o papel?» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -2838,6 +2948,7 @@
     },
     "game~count_role": {
       "title": "Contar papel",
+      "help": "Quantos jogadores vivos têm este papel.",
       "example": "Quando uma ronda começa, «Contar papel» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -2854,6 +2965,7 @@
     },
     "msg~chat": {
       "title": "Mensagem no chat",
+      "help": "Uma linha no chat, a um jogador ou a todos (sem «Jogador»). Um «Valor» ligado aparece a seguir ao texto.",
       "example": "Quando uma ronda começa, «Mensagem no chat» é executado.",
       "in": {
         "exec": {
@@ -2864,7 +2976,8 @@
           "help": "O jogador. Opcional."
         },
         "value": {
-          "label": "Valor"
+          "label": "Valor",
+          "help": "O valor. Opcional."
         }
       },
       "out": {
@@ -2881,6 +2994,7 @@
     },
     "msg~bar": {
       "title": "Barra de progresso",
+      "help": "Mostra a barra de progresso do jogo a encher durante alguns segundos.",
       "example": "Quando uma ronda começa, «Barra de progresso» é executado.",
       "in": {
         "exec": {
@@ -2905,6 +3019,7 @@
     },
     "msg~menu": {
       "title": "Menu",
+      "help": "Mostra um menu a um jogador; a opção que ele escolher executa a saída correspondente (mais tarde, quando escolher).",
       "example": "Quando um jogador faz spawn, «Menu» é executado.",
       "in": {
         "exec": {
@@ -2920,16 +3035,20 @@
           "help": "Continua quando termina."
         },
         "c1": {
-          "label": "1"
+          "label": "1",
+          "help": "Executado quando escolhe a opção 1."
         },
         "c2": {
-          "label": "2"
+          "label": "2",
+          "help": "Executado quando escolhe a opção 2."
         },
         "c3": {
-          "label": "3"
+          "label": "3",
+          "help": "Executado quando escolhe a opção 3."
         },
         "c4": {
-          "label": "4"
+          "label": "4",
+          "help": "Executado quando escolhe a opção 4."
         }
       },
       "params": {
@@ -2957,6 +3076,7 @@
     },
     "game~play_sound": {
       "title": "Tocar som",
+      "help": "Toca um dos sons do jogo a um jogador ou a todos. Substituído por «Tocar som 2D» (volume, tom, alcance); este continua a funcionar.",
       "example": "Quando uma ronda começa, «Tocar som» é executado.",
       "in": {
         "exec": {
@@ -2993,6 +3113,9 @@
     },
     "game~set_cvar": {
       "title": "Alterar definição",
+      "help": "Altera já uma das definições do jogo.",
+      "more": "Uma definição alterada até ao fim do mapa. Para definições que o modo quer sempre, junta-as antes em «Definições do jogo» deste modo (aplicadas em todos os mapas).",
+      "risk": "Algumas definições são repostas pelo game.cfg do próprio jogo depois das do modo, por isso não ficam: a bomba para os Terroristas (mp_give_player_c4) é uma delas. Em vez disso, tira a bomba com «Remover arma» (c4) em «Ronda começou».",
       "example": "Quando uma ronda começa, «Alterar definição» é executado.",
       "in": {
         "exec": {
@@ -3037,6 +3160,7 @@
     },
     "entity~use": {
       "title": "Usar entidade",
+      "help": "Carrega em (usa) todas as entidades com este nome: uma porta, um botão, um trigger.",
       "example": "Quando uma ronda começa, «Usar entidade» é executado.",
       "in": {
         "exec": {
@@ -3057,6 +3181,7 @@
     },
     "up~mod": {
       "title": "Definir modificador do jogador",
+      "help": "Multiplica algo de um jogador até ele morrer: vida máxima, velocidade, tempo de recarga ou de troca (0.6 = 40 % mais rápido), dano, tempo de reanimação, cadência de tiro (1.25 = 25 % mais rápido). Os perks multiplicam por cima.",
       "example": "Quando um jogador faz spawn, «Definir modificador do jogador» é executado.",
       "in": {
         "exec": {
@@ -3098,6 +3223,7 @@
     },
     "up~mod_get": {
       "title": "Modificador do jogador",
+      "help": "O modificador atual de um jogador (o do modo vezes o dos perks).",
       "example": "Quando um jogador faz spawn, «Modificador do jogador» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -3129,6 +3255,7 @@
     },
     "up~perk_give": {
       "title": "Dar perk",
+      "help": "Dá um perk a um jogador (perde-o ao cair ou morrer).",
       "example": "Quando um jogador faz spawn, «Dar perk» é executado.",
       "in": {
         "exec": {
@@ -3160,6 +3287,7 @@
     },
     "up~perk_buy": {
       "title": "Comprar perk",
+      "help": "Um jogador compra um perk pelo preço dele (1500 + 1000 por cada perk que já tem, no máximo 4); «Comprado» diz se resultou.",
       "example": "Quando um jogador faz spawn, «Comprar perk» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -3195,6 +3323,7 @@
     },
     "up~perk_has": {
       "title": "Tem o perk?",
+      "help": "O jogador tem este perk?",
       "example": "Quando um jogador faz spawn, «Tem o perk?» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -3224,6 +3353,7 @@
     },
     "up~perk_count": {
       "title": "Número de perks",
+      "help": "Quantos perks tem um jogador.",
       "example": "Quando um jogador faz spawn, «Número de perks» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -3240,6 +3370,7 @@
     },
     "up~weapon_level": {
       "title": "Nível da arma",
+      "help": "O nível da arma na mão do jogador (1, 2 Mk II, 3 Mk III).",
       "example": "Quando um jogador faz spawn, «Nível da arma» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -3256,6 +3387,7 @@
     },
     "up~bench": {
       "title": "Melhorar arma",
+      "help": "Melhora a arma na mão do jogador aos preços da bancada (ou 5000 / 9000).",
       "example": "Quando um jogador faz spawn, «Melhorar arma» é executado.",
       "in": {
         "exec": {
@@ -3274,6 +3406,7 @@
     },
     "up~box": {
       "title": "Rodar caixa mistério",
+      "help": "O jogador roda a caixa mistério (a que está ativa, ou a ligada) pelo preço dela.",
       "example": "Quando um jogador faz spawn, «Rodar caixa mistério» é executado.",
       "in": {
         "exec": {
@@ -3296,6 +3429,7 @@
     },
     "up~pickup": {
       "title": "Largar pickup",
+      "help": "Larga um pickup numa entidade; quem passar por cima apanha-o («Pickup apanhado» diz o que era). Um tipo como resupply, doublepay, onehit, airstrike, ou qualquer coisa que trates tu.",
       "example": "Quando uma ronda começa, «Largar pickup» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -3340,6 +3474,7 @@
     },
     "up~on_perk": {
       "title": "Perk comprado",
+      "help": "Um jogador comprou um perk (numa máquina, numa loja ou com «Comprar perk»).",
       "example": "«Perk comprado» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -3361,6 +3496,7 @@
     },
     "up~on_upgraded": {
       "title": "Arma melhorada",
+      "help": "A arma de um jogador subiu de nível.",
       "example": "«Arma melhorada» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -3382,6 +3518,7 @@
     },
     "up~on_box": {
       "title": "Caixa mistério deu",
+      "help": "A caixa mistério deu uma arma a um jogador.",
       "example": "«Caixa mistério deu» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -3399,6 +3536,7 @@
     },
     "up~on_pickup": {
       "title": "Pickup apanhado",
+      "help": "Um jogador apanhou um pickup.",
       "example": "«Pickup apanhado» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -3420,6 +3558,7 @@
     },
     "up~on_creature_hurt": {
       "title": "Criatura ferida",
+      "help": "Uma criatura sofreu dano («Headshot» quando o acerto foi na cabeça). «Posição do acerto»: onde uma bala ou a faca acertou (senão o meio dela); «Direção»: para onde ia o golpe. Usa «Obter transform da entidade» na criatura, ou «Obter transform» no atacante, para saber onde estavam.",
       "example": "«Criatura ferida» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -3453,6 +3592,7 @@
     },
     "kd~enable": {
       "title": "Ativar jogadores derrubados",
+      "help": "Ligado: um acerto que mataria um jogador (de uma equipa, ou qualquer um) derruba-o em vez disso: rasteja e sangra até morrer ao fim de alguns segundos; um colega de equipa (um colega de squad, com squads) a manter USAR premido durante 4 s levanta-o com 50 de vida. Desligado: mais ninguém é derrubado.",
       "example": "Quando uma ronda começa, «Ativar jogadores derrubados» é executado.",
       "in": {
         "exec": {
@@ -3490,6 +3630,7 @@
     },
     "kd~is": {
       "title": "Está derrubado?",
+      "help": "O jogador está derrubado?",
       "example": "Quando um jogador faz spawn, «Está derrubado?» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -3506,6 +3647,7 @@
     },
     "kd~left": {
       "title": "Tempo até sangrar",
+      "help": "Segundos que restam a um jogador derrubado (0 quando não está derrubado).",
       "example": "Quando um jogador faz spawn, «Tempo até sangrar» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -3522,6 +3664,7 @@
     },
     "kd~down": {
       "title": "Derrubar",
+      "help": "Derruba já um jogador.",
       "example": "Quando um jogador faz spawn, «Derrubar» é executado.",
       "in": {
         "exec": {
@@ -3540,6 +3683,7 @@
     },
     "kd~revive": {
       "title": "Levantar",
+      "help": "Levanta um jogador derrubado (pelo jogador ligado, ou por ninguém).",
       "example": "Quando um jogador faz spawn, «Levantar» é executado.",
       "in": {
         "exec": {
@@ -3562,6 +3706,7 @@
     },
     "kd~on_down": {
       "title": "Jogador derrubado",
+      "help": "Um jogador foi derrubado.",
       "example": "«Jogador derrubado» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -3579,6 +3724,7 @@
     },
     "kd~on_up": {
       "title": "Jogador levantou-se",
+      "help": "Um jogador derrubado voltou a levantar-se («Por»: quem ajudou; o próprio com «Reanimação rápida»; ninguém quando foi o modo).",
       "example": "«Jogador levantou-se» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -3596,6 +3742,7 @@
     },
     "kd~on_bled_out": {
       "title": "Sangrou até morrer",
+      "help": "Um jogador derrubado sangrou até morrer (morre logo a seguir).",
       "example": "«Sangrou até morrer» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -3609,6 +3756,7 @@
     },
     "shop~menu": {
       "title": "Abrir menu da loja",
+      "help": "Mostra o menu da loja a um jogador.",
       "example": "Quando um jogador faz spawn, «Abrir menu da loja» é executado.",
       "in": {
         "exec": {
@@ -3631,6 +3779,7 @@
     },
     "shop~open": {
       "title": "Abrir ou fechar loja",
+      "help": "Abre a loja ao público, ou fecha-a.",
       "example": "Quando uma ronda começa, «Abrir ou fechar loja» é executado.",
       "in": {
         "exec": {
@@ -3659,6 +3808,7 @@
     },
     "shop~price": {
       "title": "Preço na loja",
+      "help": "O preço atual de um item (pelo nome ou pelo que dá); -1 se a loja não o vender.",
       "example": "Quando uma ronda começa, «Preço na loja» é lido e mostrado na consola do servidor.",
       "in": {
         "shop": {
@@ -3681,6 +3831,7 @@
     },
     "shop~on_buy": {
       "title": "Compra na loja",
+      "help": "Um jogador comprou alguma coisa numa loja (um @item é para o modo dar aqui).",
       "example": "«Compra na loja» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -3706,6 +3857,7 @@
     },
     "npc~on_talk": {
       "title": "Falou com NPC",
+      "help": "Executado quando um jogador carrega em USAR num NPC (depois da saudação). Deixa o nome vazio para qualquer NPC.",
       "example": "«Falou com NPC» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -3729,6 +3881,7 @@
     },
     "npc~on_use": {
       "title": "Usou objeto interativo",
+      "help": "Executado quando um jogador usa um objeto interativo (uma alavanca, um bilhete, um terminal); os alvos dele no mapa também disparam. Deixa o nome vazio para qualquer um.",
       "example": "«Usou objeto interativo» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -3752,6 +3905,7 @@
     },
     "npc~choose": {
       "title": "Dizer e escolher",
+      "help": "O NPC (ou um narrador, se nenhum estiver ligado) diz uma fala e o jogador escolhe uma resposta; cada resposta executa a sua saída (mais tarde, quando escolher), e «Escolha» diz qual (1-6; 0 nenhuma). «Tempo esgotado»: não escolheu a tempo. «Afastou-se»: foi-se embora, morreu, saiu ou fechou. Todos os textos podem vir por fio (uma variável, uma célula de tabela), por isso um só node pode conduzir uma conversa inteira a partir de uma tabela de dados; «Respostas» define quantas são oferecidas (as vazias ficam de fora). Uma conversa por jogador: uma nova termina a anterior (como «Afastou-se»).",
       "example": "Quando um jogador faz spawn, «Dizer e escolher» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -3808,28 +3962,36 @@
       },
       "out": {
         "r1": {
-          "label": "Resposta 1"
+          "label": "Resposta 1",
+          "help": "Executado quando escolhe a resposta 1."
         },
         "r2": {
-          "label": "Resposta 2"
+          "label": "Resposta 2",
+          "help": "Executado quando escolhe a resposta 2."
         },
         "r3": {
-          "label": "Resposta 3"
+          "label": "Resposta 3",
+          "help": "Executado quando escolhe a resposta 3."
         },
         "r4": {
-          "label": "Resposta 4"
+          "label": "Resposta 4",
+          "help": "Executado quando escolhe a resposta 4."
         },
         "r5": {
-          "label": "Resposta 5"
+          "label": "Resposta 5",
+          "help": "Executado quando escolhe a resposta 5."
         },
         "r6": {
-          "label": "Resposta 6"
+          "label": "Resposta 6",
+          "help": "Executado quando escolhe a resposta 6."
         },
         "timeout": {
-          "label": "Tempo esgotado"
+          "label": "Tempo esgotado",
+          "help": "Executado quando não se escolheu nenhuma resposta a tempo."
         },
         "away": {
-          "label": "Afastou-se"
+          "label": "Afastou-se",
+          "help": "Executado quando se afastou."
         },
         "picked": {
           "label": "Escolha",
@@ -3881,6 +4043,7 @@
     },
     "npc~say": {
       "title": "Dizer",
+      "help": "O NPC (ou um narrador, se nenhum estiver ligado) diz uma fala a um jogador, ou a todos sem «Jogador».",
       "example": "Quando uma ronda começa, «Dizer» é executado.",
       "in": {
         "exec": {
@@ -3921,6 +4084,7 @@
     },
     "npc~behave": {
       "title": "Definir comportamento do NPC",
+      "help": "O que um NPC faz sozinho: fica parado, vagueia perto do sítio dele, patrulha os alvos dele, ou segue um jogador (ligado a «Seguir») durante algum tempo.",
       "example": "Quando uma ronda começa, «Definir comportamento do NPC» é executado.",
       "in": {
         "exec": {
@@ -3955,6 +4119,7 @@
     },
     "npc~look_at": {
       "title": "NPC: olhar para",
+      "help": "Vira um NPC para um jogador ou uma entidade.",
       "example": "Quando uma ronda começa, «NPC: olhar para» é executado.",
       "in": {
         "exec": {
@@ -3977,6 +4142,7 @@
     },
     "npc~spawn": {
       "title": "Criar NPC",
+      "help": "Cria um NPC numa entidade (ligada a «Na entidade»), num ponto, ou na entidade com este nome. O modelo é carregado com o mapa (models/...mdl). Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): Criar sempre, ignorar colisões (o Always Spawn do Unreal: pode encravar); Tentar um lugar perto, mas criar sempre (Adjust If Possible But Always Spawn); Tentar um lugar perto, não criar se continuar ocupado (Adjust If Possible But Don't Spawn If Colliding); Não criar se estiver ocupado (Do Not Spawn); ou Tentar de novo a cada N segundos, até M vezes (0: até ficar livre). Perto quer dizer dentro de «Distância máx. para um lugar perto»; «Movido» indica que houve deslocação. Saídas: «Depois» continua logo; «Criado» quando já existe, «Falhou» quando desiste (com novas tentativas, podem chegar mais tarde); «Entidade», «Sucesso», «Movido» e «Motivo da falha» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam-te tentar uma alternativa, como outro lugar. Onde: «Na entidade» (o lugar dela, deslocado por «Deslocamento local» ao longo da frente, direita e cima da própria entidade; com «Mesma orientação que a entidade» ligado, fica virado como a entidade, rodado por «Deslocamento da rotação») ou «Na posição». «Rotação» (pitch, yaw, roll) define a orientação diretamente; «Velocidade» põe-no em movimento (uma coisa parada cai e desliza); «Escala» dimensiona modelos e sprites.",
       "example": "Quando uma ronda começa, «Criar NPC» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -4011,7 +4177,8 @@
           "help": "Escala: um número. Deixa vazio para usar o valor definido no node."
         },
         "model": {
-          "label": "Modelo"
+          "label": "Modelo",
+          "help": "O modelo. Deixa vazio para usar o valor definido no node."
         }
       },
       "out": {
@@ -4023,10 +4190,12 @@
           "help": "Entidade: uma entidade NPC (um handle de NPC)."
         },
         "spawned": {
-          "label": "Criado"
+          "label": "Criado",
+          "help": "Executado quando já existe (com novas tentativas, talvez mais tarde)."
         },
         "failed": {
-          "label": "Falhou"
+          "label": "Falhou",
+          "help": "Executado quando desiste."
         },
         "ok": {
           "label": "Sucesso",
@@ -4094,7 +4263,7 @@
           "help": "Um número de 0 a 1000."
         },
         "copy_rot": {
-          "label": "Virar para onde a entidade «Na entidade» está virada",
+          "label": "Mesma orientação que a entidade",
           "help": "Ligado ou desligado."
         },
         "scale": {
@@ -4105,6 +4274,7 @@
     },
     "npc~spawn_use": {
       "title": "Criar objeto interativo",
+      "help": "Cria um objeto interativo numa entidade (ligada a «Na entidade»), num ponto, ou na entidade com este nome: um modelo que os jogadores usam (E), com um aviso quando olham para ele. «Uma vez por ronda»: só pode ser usado uma vez por ronda. Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): Criar sempre, ignorar colisões (o Always Spawn do Unreal: pode encravar); Tentar um lugar perto, mas criar sempre (Adjust If Possible But Always Spawn); Tentar um lugar perto, não criar se continuar ocupado (Adjust If Possible But Don't Spawn If Colliding); Não criar se estiver ocupado (Do Not Spawn); ou Tentar de novo a cada N segundos, até M vezes (0: até ficar livre). Perto quer dizer dentro de «Distância máx. para um lugar perto»; «Movido» indica que houve deslocação. Saídas: «Depois» continua logo; «Criado» quando já existe, «Falhou» quando desiste (com novas tentativas, podem chegar mais tarde); «Entidade», «Sucesso», «Movido» e «Motivo da falha» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam-te tentar uma alternativa, como outro lugar. Onde: «Na entidade» (o lugar dela, deslocado por «Deslocamento local» ao longo da frente, direita e cima da própria entidade; com «Mesma orientação que a entidade» ligado, fica virado como a entidade, rodado por «Deslocamento da rotação») ou «Na posição». «Rotação» (pitch, yaw, roll) define a orientação diretamente; «Velocidade» põe-no em movimento (uma coisa parada cai e desliza); «Escala» dimensiona modelos e sprites.",
       "example": "Quando uma ronda começa, «Criar objeto interativo» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -4139,7 +4309,8 @@
           "help": "Escala: um número. Deixa vazio para usar o valor definido no node."
         },
         "model": {
-          "label": "Modelo"
+          "label": "Modelo",
+          "help": "O modelo. Deixa vazio para usar o valor definido no node."
         }
       },
       "out": {
@@ -4151,10 +4322,12 @@
           "help": "Entidade: uma entidade de componente (um handle de componente)."
         },
         "spawned": {
-          "label": "Criado"
+          "label": "Criado",
+          "help": "Executado quando já existe (com novas tentativas, talvez mais tarde)."
         },
         "failed": {
-          "label": "Falhou"
+          "label": "Falhou",
+          "help": "Executado quando desiste."
         },
         "ok": {
           "label": "Sucesso",
@@ -4218,7 +4391,7 @@
           "help": "Um número de 0 a 1000."
         },
         "copy_rot": {
-          "label": "Virar para onde a entidade «Na entidade» está virada",
+          "label": "Mesma orientação que a entidade",
           "help": "Ligado ou desligado."
         },
         "scale": {
@@ -4229,6 +4402,7 @@
     },
     "proj~spawn": {
       "title": "Criar projétil",
+      "help": "Dispara um modelo ou sprite (carregado com o mapa). De onde: «Na posição», senão «Na entidade» (os olhos de um jogador) deslocado por «Deslocamento local» ao longo da frente, direita e cima da própria entidade (16 para a frente quando nada está ligado aí), senão os olhos do dono. Para onde: «Direção», senão «Rotação», senão para onde «Na entidade» (ou o dono) está virado quando «Mesma orientação que a entidade» está ligado, rodado por «Deslocamento da rotação»; «Velocidade», quando ligada, define o movimento diretamente. Gravidade 0 voa a direito; 1 cai como uma granada. Ressaltos: nas paredes antes de parar. Dano: ao que atinge, ou a tudo dentro do raio (menos mais longe, com «Queda»). As kills contam para o dono. «Ao acertar» corre mais tarde só para este projétil, com o que atingiu (também em cada ressalto); «Ao expirar» quando o tempo acaba. No máximo 64 a voar; uma nova ronda limpa-os. Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): Criar sempre, ignorar colisões (o Always Spawn do Unreal: pode encravar); Tentar um lugar perto, mas criar sempre (Adjust If Possible But Always Spawn); Tentar um lugar perto, não criar se continuar ocupado (Adjust If Possible But Don't Spawn If Colliding); Não criar se estiver ocupado (Do Not Spawn); ou Tentar de novo a cada N segundos, até M vezes (0: até ficar livre). Perto quer dizer dentro de «Distância máx. para um lugar perto»; «Movido» indica que houve deslocação. Saídas: «Depois» continua logo; «Criado» quando já existe, «Falhou» quando desiste (com novas tentativas, podem chegar mais tarde); «Entidade», «Sucesso», «Movido» e «Motivo da falha» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam-te tentar uma alternativa, como outro lugar.",
       "example": "Quando uma ronda começa, «Criar projétil» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -4279,7 +4453,8 @@
           "help": "Escala: um número. Deixa vazio para usar o valor definido no node."
         },
         "model": {
-          "label": "Modelo ou sprite"
+          "label": "Modelo ou sprite",
+          "help": "O modelo ou sprite. Deixa vazio para usar o valor definido no node."
         }
       },
       "out": {
@@ -4291,10 +4466,12 @@
           "help": "Entidade: uma entidade projétil (um handle de projétil)."
         },
         "on_hit": {
-          "label": "Ao acertar"
+          "label": "Ao acertar",
+          "help": "Executado quando acerta em alguma coisa."
         },
         "on_expire": {
-          "label": "Ao expirar"
+          "label": "Ao expirar",
+          "help": "Executado quando o tempo acaba."
         },
         "hit_pos": {
           "label": "Posição do acerto",
@@ -4325,10 +4502,12 @@
           "help": "Dono: um jogador."
         },
         "spawned": {
-          "label": "Criado"
+          "label": "Criado",
+          "help": "Executado quando já existe (com novas tentativas, talvez mais tarde)."
         },
         "failed": {
-          "label": "Falhou"
+          "label": "Falhou",
+          "help": "Executado quando desiste."
         },
         "ok": {
           "label": "Sucesso",
@@ -4349,7 +4528,7 @@
           "help": "Escolhido entre as peças deste modo. Um fio ligado ao pin com o mesmo nome tem prioridade."
         },
         "copy_rot": {
-          "label": "Virar para onde a entidade «Na entidade» está virada",
+          "label": "Mesma orientação que a entidade",
           "help": "Ligado ou desligado."
         },
         "speed": {
@@ -4427,13 +4606,15 @@
     },
     "proj~on_hit": {
       "title": "Projétil acertou",
+      "help": "Executado quando um projétil acerta em alguma coisa: onde, a normal da superfície nesse ponto, o que atingiu («Mundo»: uma parede ou o chão) e o hitgroup de um jogador (1 cabeça, 2 peito, 3 estômago, 4-5 braços, 6-7 pernas; 0 desconhecido).",
       "example": "«Projétil acertou» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
           "help": "Continua quando termina."
         },
         "proj": {
-          "label": "Projétil"
+          "label": "Projétil",
+          "help": "O projétil."
         },
         "owner": {
           "label": "Dono",
@@ -4467,6 +4648,7 @@
     },
     "proj~remove": {
       "title": "Remover projétil",
+      "help": "Retira já um projétil (sem acerto, sem dano).",
       "example": "Quando uma ronda começa, «Remover projétil» é executado.",
       "in": {
         "exec": {
@@ -4485,6 +4667,7 @@
     },
     "proj~velocity": {
       "title": "Velocidade do projétil",
+      "help": "A rapidez e a direção com que um projétil voa (unidades por segundo).",
       "example": "Quando uma ronda começa, «Velocidade do projétil» é lido e mostrado na consola do servidor.",
       "in": {
         "proj": {
@@ -4501,6 +4684,7 @@
     },
     "proj~set_velocity": {
       "title": "Definir velocidade do projétil",
+      "help": "Lança um projétil com uma nova velocidade (a orientação acompanha).",
       "example": "Quando uma ronda começa, «Definir velocidade do projétil» é executado.",
       "in": {
         "exec": {
@@ -4523,6 +4707,7 @@
     },
     "br~heal_give": {
       "title": "Dar item de cura",
+      "help": "Dá a um jogador ligaduras (+15 até 75), kits médicos (vida cheia) ou bebidas (+40 em 10 s), até ao limite que pode levar.",
       "example": "Quando um jogador faz spawn, «Dar item de cura» é executado.",
       "in": {
         "exec": {
@@ -4560,6 +4745,7 @@
     },
     "br~heal_count": {
       "title": "Itens de cura",
+      "help": "Quantos itens de cura um jogador leva.",
       "example": "Quando um jogador faz spawn, «Itens de cura» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -4576,6 +4762,7 @@
     },
     "br~armor": {
       "title": "Definir níveis de colete",
+      "help": "Define os níveis de colete e capacete de um jogador (Nível 1 a 3, Nenhum, ou Manter: como estão).",
       "example": "Quando um jogador faz spawn, «Definir níveis de colete» é executado.",
       "in": {
         "exec": {
@@ -4618,6 +4805,7 @@
     },
     "br~crate": {
       "title": "Criar caixa",
+      "help": "Cria uma caixa numa entidade com estes itens (itens de loot: ak47@30@60 bandage:2 vest2).",
       "example": "Quando uma ronda começa, «Criar caixa» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -4639,19 +4827,22 @@
       },
       "params": {
         "items": {
-          "label": "Itens"
+          "label": "Itens",
+          "help": "Definições do componente, como pares key=value."
         }
       }
     },
     "br~glow": {
       "title": "Brilho de raridade",
+      "help": "Faz uma entidade brilhar na cor de uma raridade (0 nenhuma, 1 branco, 2 verde, 3 azul, 4 roxo, 5 dourado).",
       "example": "Quando uma ronda começa, «Brilho de raridade» é executado.",
       "in": {
         "exec": {
           "help": "Executa este node."
         },
         "ent": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         },
         "tier": {
           "label": "Raridade",
@@ -4672,6 +4863,7 @@
     },
     "br~hud": {
       "title": "HUD da partida",
+      "help": "Liga ou desliga o HUD da partida (jogadores restantes, kills, o relógio da zona, colete, itens de cura, o kill feed e o squad).",
       "example": "Quando uma ronda começa, «HUD da partida» é executado.",
       "in": {
         "exec": {
@@ -4692,13 +4884,15 @@
     },
     "br~hud_text": {
       "title": "Texto do HUD da partida",
+      "help": "O texto do modo no HUD da partida em vez do relógio da zona (vazio: a zona outra vez).",
       "example": "Quando uma ronda começa, «Texto do HUD da partida» é executado.",
       "in": {
         "exec": {
           "help": "Executa este node."
         },
         "text": {
-          "label": "Texto"
+          "label": "Texto",
+          "help": "O texto. Deixa vazio para usar o valor definido no node."
         }
       },
       "out": {
@@ -4715,13 +4909,15 @@
     },
     "br~feed": {
       "title": "Linha no feed da partida",
+      "help": "Junta uma linha de texto ao feed do HUD da partida do Battle Royale (eliminações, notícias da zona). Não é o aviso de kill no canto superior direito: esse é «Linha no kill feed» (Mensagens).",
       "example": "Quando uma ronda começa, «Linha no feed da partida» é executado.",
       "in": {
         "exec": {
           "help": "Executa este node."
         },
         "text": {
-          "label": "Texto"
+          "label": "Texto",
+          "help": "O texto. Deixa vazio para usar o valor definido no node."
         }
       },
       "out": {
@@ -4738,6 +4934,7 @@
     },
     "br~kills": {
       "title": "Kills na partida",
+      "help": "As kills de um jogador nesta ronda (contadas enquanto o HUD da partida está ligado).",
       "example": "Quando um jogador faz spawn, «Kills na partida» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -4754,6 +4951,7 @@
     },
     "br~drop_in": {
       "title": "Largar do ar",
+      "help": "Larga um jogador do alto sobre um ponto (uma entidade ligada a «Em», senão um ponto de aterragem espalhado: os marcadores br_drop do mapa); cai devagar e não sofre dano até aterrar.",
       "example": "Quando um jogador faz spawn, «Largar do ar» é executado.",
       "in": {
         "exec": {
@@ -4776,6 +4974,7 @@
     },
     "br~on_landed": {
       "title": "Aterrou",
+      "help": "Um jogador que foi largado do ar chegou ao chão.",
       "example": "«Aterrou» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -4789,6 +4988,7 @@
     },
     "br~lobby": {
       "title": "Lobby de squads",
+      "help": "Um lobby de alguns segundos em que as pessoas formam equipas (escrevem /squad); depois os squads são preenchidos («Lobby terminou»). 0: preenche-os já.",
       "example": "Quando uma ronda começa, «Lobby de squads» é executado.",
       "in": {
         "exec": {
@@ -4813,6 +5013,7 @@
     },
     "br~squad_size": {
       "title": "Tamanho do squad",
+      "help": "Define o tamanho do squad: 1 solo, 2 duplas, 4 squads...",
       "example": "Quando uma ronda começa, «Tamanho do squad» é executado.",
       "in": {
         "exec": {
@@ -4837,6 +5038,7 @@
     },
     "br~on_lobby_end": {
       "title": "Lobby terminou",
+      "help": "O lobby de squads acabou e os squads estão preenchidos.",
       "example": "«Lobby terminou» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -4850,6 +5052,7 @@
     },
     "br~squads_alive": {
       "title": "Lados com vivos",
+      "help": "Quantos lados têm alguém vivo (squads, e jogadores sem squad).",
       "example": "Quando uma ronda começa, «Lados com vivos» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -4860,6 +5063,7 @@
     },
     "wave~table": {
       "title": "Ligar tabela de rondas",
+      "help": "A partir de agora, cada «Iniciar vaga» planeia uma ronda de sobrevivência zombie nos spawners de vagas do mapa: quantas criaturas (por ronda e tamanho da equipa), que tipos (desbloqueados por ronda, com substitutos), a vida delas, bosses, bandos, pesadas, tiers, quantas vivas ao mesmo tempo. Uma secção do waves.ini substitui a mistura de origem. Criaturas caçam jogadores: ligado, vão atrás dos defensores de qualquer lado; desligado, cada tipo mantém a sua agressividade (um cão só luta com o que se aproxima). Fugir quando muito feridas: Nunca, continuam a vir; O da criatura, cada tipo foge no seu próprio limite. Uma secção do waves.ini (hunt =, flee =) ou a linha de uma vaga (hunt=0 flee=own) pode ainda dizer outra coisa para as suas vagas.",
       "example": "Quando uma ronda começa, «Ligar tabela de rondas» é executado.",
       "in": {
         "exec": {
@@ -4904,6 +5108,7 @@
     },
     "wave~table_off": {
       "title": "Desligar tabela de rondas",
+      "help": "As vagas voltam às definições dos próprios spawners.",
       "example": "Quando uma ronda começa, «Desligar tabela de rondas» é executado.",
       "in": {
         "exec": {
@@ -4918,6 +5123,7 @@
     },
     "wave~scale": {
       "title": "Dificuldade da ronda",
+      "help": "Multiplica as quantidades e a vida da tabela de rondas (a dificuldade do modo).",
       "example": "Quando uma ronda começa, «Dificuldade da ronda» é executado.",
       "in": {
         "exec": {
@@ -4950,6 +5156,7 @@
     },
     "wave~cap": {
       "title": "Limite de vivos",
+      "help": "Quantas criaturas ao mesmo tempo (0: 16 + 2 por defensor, 20-48; nunca acima do limite do próprio jogo).",
       "example": "Quando uma ronda começa, «Limite de vivos» é executado.",
       "in": {
         "exec": {
@@ -4974,6 +5181,7 @@
     },
     "wave~tiers": {
       "title": "Tiers de criaturas",
+      "help": "Tiers ligados (amarelo a partir da ronda 15, vermelho-alaranjado a partir da 20) ou desligados.",
       "example": "Quando uma ronda começa, «Tiers de criaturas» é executado.",
       "in": {
         "exec": {
@@ -4994,6 +5202,7 @@
     },
     "wave~info": {
       "title": "Esta ronda",
+      "help": "O plano desta ronda: quantas, quantas criadas até agora, o multiplicador da vida, se é ronda de boss ou de bando (e o tipo).",
       "example": "Quando uma ronda começa, «Esta ronda» é lido e mostrado na consola do servidor.",
       "out": {
         "planned": {
@@ -5024,6 +5233,7 @@
     },
     "wave~type_pay": {
       "title": "Pagamento por kill",
+      "help": "O que a tabela de rondas paga por matar este tipo de criatura.",
       "example": "Quando uma ronda começa, «Pagamento por kill» é lido e mostrado na consola do servidor.",
       "in": {
         "type": {
@@ -5040,6 +5250,7 @@
     },
     "wave~creatures_ok": {
       "title": "Criaturas funcionam?",
+      "help": "Passa a «Não» quando as criaturas não podem fazer spawn neste servidor (a tabela passou a usar jogadores mortos).",
       "example": "Quando uma ronda começa, «Criaturas funcionam?» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5050,6 +5261,7 @@
     },
     "turret~setup": {
       "title": "Torretas",
+      "help": "Torretas: criaturas amigas que disparam contra a horda. Um kit («Dar kit de torreta», ou uma linha da loja com give=turret) é colocado com USAR onde o jogador olha; aos bots são oferecidos lugares para torretas a este preço. Preço 0: desligado.",
       "example": "Quando uma ronda começa, «Torretas» é executado.",
       "in": {
         "exec": {
@@ -5086,6 +5298,7 @@
     },
     "turret~give": {
       "title": "Dar kit de torreta",
+      "help": "Dá a um jogador kits de torreta para colocar.",
       "example": "Quando um jogador faz spawn, «Dar kit de torreta» é executado.",
       "in": {
         "exec": {
@@ -5114,6 +5327,7 @@
     },
     "turret~place": {
       "title": "Colocar torreta",
+      "help": "Coloca uma torreta onde o jogador olha: de um kit, ou paga ao preço das torretas.",
       "example": "Quando um jogador faz spawn, «Colocar torreta» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -5142,6 +5356,7 @@
     },
     "turret~kits": {
       "title": "Kits de torreta",
+      "help": "Quantos kits de torreta tem um jogador.",
       "example": "Quando um jogador faz spawn, «Kits de torreta» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -5158,6 +5373,7 @@
     },
     "turret~count": {
       "title": "Torretas colocadas",
+      "help": "Quantas torretas um jogador tem colocadas.",
       "example": "Quando um jogador faz spawn, «Torretas colocadas» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -5174,6 +5390,7 @@
     },
     "turret~on_placed": {
       "title": "Torreta colocada",
+      "help": "Foi colocada uma torreta.",
       "example": "«Torreta colocada» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -5191,6 +5408,7 @@
     },
     "game~map_name": {
       "title": "Nome do mapa atual",
+      "help": "O mapa que está a ser jogado (de_dust2).",
       "example": "Quando uma ronda começa, «Nome do mapa atual» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5201,6 +5419,7 @@
     },
     "game~next_map": {
       "title": "Próximo mapa",
+      "help": "O mapa para onde o servidor vai a seguir (do ciclo de mapas ou da votação); vazio se não souber.",
       "example": "Quando uma ronda começa, «Próximo mapa» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5211,6 +5430,7 @@
     },
     "game~server_name": {
       "title": "Nome do servidor",
+      "help": "O nome do servidor (hostname).",
       "example": "Quando uma ronda começa, «Nome do servidor» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5221,6 +5441,7 @@
     },
     "game~max_players": {
       "title": "Máximo de jogadores",
+      "help": "Quantos jogadores o servidor aceita.",
       "example": "Quando uma ronda começa, «Máximo de jogadores» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5231,6 +5452,7 @@
     },
     "game~player_count": {
       "title": "Número de jogadores",
+      "help": "Quantos jogadores há: todos, pessoas, bots, uma equipa ou espectadores.",
       "example": "Quando uma ronda começa, «Número de jogadores» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5256,6 +5478,7 @@
     },
     "game~time": {
       "title": "Tempo de jogo",
+      "help": "Segundos desde que o mapa começou (para medir tempos: guarda-o numa variável, compara depois).",
       "example": "Quando uma ronda começa, «Tempo de jogo» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5266,10 +5489,12 @@
     },
     "game~clock": {
       "title": "Data e hora reais",
+      "help": "A data e a hora do computador do servidor, como texto (2026-11-13, 21:30, sexta-feira) e como segundos desde 1970.",
       "example": "Quando uma ronda começa, «Data e hora reais» é lido e mostrado na consola do servidor.",
       "out": {
         "text": {
-          "label": "Texto"
+          "label": "Texto",
+          "help": "O texto."
         },
         "unix": {
           "label": "Segundos desde 1970",
@@ -5292,6 +5517,7 @@
     },
     "game~mode_id": {
       "title": "Modo atual",
+      "help": "O ID deste modo (como o Menu de modos e o modes.ini o conhecem).",
       "example": "Quando uma ronda começa, «Modo atual» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5302,6 +5528,7 @@
     },
     "game~round_number": {
       "title": "Número da ronda",
+      "help": "Que ronda é esta neste mapa (1 para a primeira).",
       "example": "Quando uma ronda começa, «Número da ronda» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5312,6 +5539,7 @@
     },
     "game~team_score": {
       "title": "Pontuação da equipa",
+      "help": "As rondas ganhas por uma equipa neste mapa (como mostra a tabela de pontuação).",
       "example": "Quando uma ronda começa, «Pontuação da equipa» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5332,6 +5560,7 @@
     },
     "game~freeze_time": {
       "title": "É freeze time?",
+      "help": "Está no freeze time do início da ronda (ninguém se pode mexer)?",
       "example": "Quando uma ronda começa, «É freeze time?» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5342,13 +5571,16 @@
     },
     "game~get_setting": {
       "title": "Obter definição",
+      "help": "Lê uma definição do servidor (uma cvar), como número e como texto: o contrário de «Alterar definição». Palavras-passe e afins não podem ser lidas.",
       "example": "Quando uma ronda começa, «Obter definição» é lido e mostrado na consola do servidor.",
       "out": {
         "num": {
-          "label": "Número"
+          "label": "Número",
+          "help": "O número."
         },
         "text": {
-          "label": "Texto"
+          "label": "Texto",
+          "help": "O texto."
         }
       },
       "params": {
@@ -5360,6 +5592,8 @@
     },
     "game~change_map": {
       "title": "Mudar de mapa",
+      "help": "Muda o mapa (se o servidor o tiver). O modo só muda também se o preset do próximo mapa o disser. Pergunta primeiro quando é um agente a fazê-lo.",
+      "risk": "Acaba o jogo neste mapa para todos. Só são permitidos mapas que o servidor tem.",
       "example": "Quando uma ronda começa, «Mudar de mapa» é executado.",
       "in": {
         "exec": {
@@ -5380,6 +5614,8 @@
     },
     "game~restart_round": {
       "title": "Reiniciar ronda",
+      "help": "Reinicia já a ronda (as pontuações mantêm-se).",
+      "risk": "Reinicia a ronda para todos, como sv_restartround.",
       "example": "Quando uma ronda começa, «Reiniciar ronda» é executado.",
       "in": {
         "exec": {
@@ -5394,6 +5630,8 @@
     },
     "game~run_command": {
       "title": "Executar comando do servidor",
+      "help": "Executa um comando na consola do servidor, como sv_gravity 400 ou mp_restartgame 1. Comandos que mexem em palavras-passe, ficheiros, plugins ou que fecham o servidor são recusados, e só um comando de cada vez (sem ; ). Os modos da comunidade que o usam mostram «Executa comandos do servidor».",
+      "risk": "Só são permitidas definições de jogo e uma lista curta de comandos seguros; tudo o resto é recusado e «Executado» fica «Não». Um modo da comunidade que tenha isto mostra «Executa comandos do servidor».",
       "example": "Quando uma ronda começa, «Executar comando do servidor» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -5422,6 +5660,8 @@
     },
     "game~amx_command": {
       "title": "Executar comando AMX",
+      "help": "Executa um comando de admin do AMX Mod X (amx_slay, amx_slap...). amx_rcon, amx_cvar sobre palavras-passe, carregar plugins, bans e alterações de admins são recusados.",
+      "risk": "Só passam slap, slay, kick, comandos de say, mudanças para mapas reais e definições permitidas. Um modo da comunidade com isto mostra «Executa comandos do AMX Mod X».",
       "example": "Quando uma ronda começa, «Executar comando AMX» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -5450,6 +5690,7 @@
     },
     "world~gravity": {
       "title": "Gravidade",
+      "help": "A força com que todos caem (800 normal). (sv_gravity)",
       "example": "Quando uma ronda começa, «Gravidade» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5460,6 +5701,7 @@
     },
     "world~set_gravity": {
       "title": "Definir gravidade",
+      "help": "Define a força com que todos caem (800 normal). (sv_gravity)",
       "example": "Quando uma ronda começa, «Definir gravidade» é executado.",
       "in": {
         "exec": {
@@ -5484,6 +5726,7 @@
     },
     "world~friction": {
       "title": "Atrito",
+      "help": "A rapidez com que os jogadores deixam de deslizar (4 normal). (sv_friction)",
       "example": "Quando uma ronda começa, «Atrito» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5494,6 +5737,7 @@
     },
     "world~set_friction": {
       "title": "Definir atrito",
+      "help": "Define a rapidez com que os jogadores deixam de deslizar (4 normal). (sv_friction)",
       "example": "Quando uma ronda começa, «Definir atrito» é executado.",
       "in": {
         "exec": {
@@ -5518,6 +5762,7 @@
     },
     "world~max_speed": {
       "title": "Velocidade máxima",
+      "help": "A velocidade máxima a que alguém pode correr (320 normal). (sv_maxspeed)",
       "example": "Quando uma ronda começa, «Velocidade máxima» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5528,6 +5773,7 @@
     },
     "world~set_max_speed": {
       "title": "Definir velocidade máxima",
+      "help": "Define a velocidade máxima a que alguém pode correr (320 normal). (sv_maxspeed)",
       "example": "Quando uma ronda começa, «Definir velocidade máxima» é executado.",
       "in": {
         "exec": {
@@ -5552,6 +5798,7 @@
     },
     "world~round_time": {
       "title": "Tempo da ronda",
+      "help": "Minutos que dura uma ronda. (mp_roundtime)",
       "example": "Quando uma ronda começa, «Tempo da ronda» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5562,6 +5809,7 @@
     },
     "world~set_round_time": {
       "title": "Definir tempo da ronda",
+      "help": "Define quantos minutos dura uma ronda. (mp_roundtime)",
       "example": "Quando uma ronda começa, «Definir tempo da ronda» é executado.",
       "in": {
         "exec": {
@@ -5586,6 +5834,7 @@
     },
     "world~freeze_time": {
       "title": "Freeze time",
+      "help": "Segundos congelados no início de uma ronda. (mp_freezetime)",
       "example": "Quando uma ronda começa, «Freeze time» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5596,6 +5845,7 @@
     },
     "world~set_freeze_time": {
       "title": "Definir freeze time",
+      "help": "Define quantos segundos todos ficam congelados no início de uma ronda. (mp_freezetime)",
       "example": "Quando uma ronda começa, «Definir freeze time» é executado.",
       "in": {
         "exec": {
@@ -5620,6 +5870,7 @@
     },
     "world~buy_time": {
       "title": "Tempo de compra",
+      "help": "Minutos em que se pode comprar depois de a ronda começar. (mp_buytime)",
       "example": "Quando uma ronda começa, «Tempo de compra» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5630,6 +5881,7 @@
     },
     "world~set_buy_time": {
       "title": "Definir tempo de compra",
+      "help": "Define quantos minutos se pode comprar depois de a ronda começar. (mp_buytime)",
       "example": "Quando uma ronda começa, «Definir tempo de compra» é executado.",
       "in": {
         "exec": {
@@ -5654,6 +5906,7 @@
     },
     "world~friendly_fire": {
       "title": "Fogo amigo",
+      "help": "Os colegas de equipa podem ferir-se uns aos outros? (mp_friendlyfire)",
       "example": "Quando uma ronda começa, «Fogo amigo» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5664,6 +5917,7 @@
     },
     "world~set_friendly_fire": {
       "title": "Definir fogo amigo",
+      "help": "Deixa os colegas de equipa ferirem-se uns aos outros (ligado) ou não (desligado). (mp_friendlyfire)",
       "example": "Quando uma ronda começa, «Definir fogo amigo» é executado.",
       "in": {
         "exec": {
@@ -5688,6 +5942,7 @@
     },
     "world~team_balance": {
       "title": "Equilíbrio das equipas",
+      "help": "O jogo muda jogadores de equipa para equilibrar as equipas? (mp_autoteambalance)",
       "example": "Quando uma ronda começa, «Equilíbrio das equipas» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5698,6 +5953,7 @@
     },
     "world~set_team_balance": {
       "title": "Definir equilíbrio das equipas",
+      "help": "Deixa o jogo mudar jogadores de equipa para equilibrar as equipas (ligado) ou não (desligado). (mp_autoteambalance)",
       "example": "Quando uma ronda começa, «Definir equilíbrio das equipas» é executado.",
       "in": {
         "exec": {
@@ -5722,6 +5978,7 @@
     },
     "world~team_limit": {
       "title": "Limite de equipas",
+      "help": "Quantos jogadores a mais uma equipa pode ter (0: sem limite). (mp_limitteams)",
       "example": "Quando uma ronda começa, «Limite de equipas» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5732,6 +5989,7 @@
     },
     "world~set_team_limit": {
       "title": "Definir limite de equipas",
+      "help": "Define quantos jogadores a mais uma equipa pode ter (0: sem limite). (mp_limitteams)",
       "example": "Quando uma ronda começa, «Definir limite de equipas» é executado.",
       "in": {
         "exec": {
@@ -5756,6 +6014,7 @@
     },
     "world~start_money": {
       "title": "Dinheiro inicial",
+      "help": "Dinheiro no início. (mp_startmoney)",
       "example": "Quando uma ronda começa, «Dinheiro inicial» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5766,6 +6025,7 @@
     },
     "world~set_start_money": {
       "title": "Definir dinheiro inicial",
+      "help": "Define o dinheiro com que os jogadores começam. (mp_startmoney)",
       "example": "Quando uma ronda começa, «Definir dinheiro inicial» é executado.",
       "in": {
         "exec": {
@@ -5790,6 +6050,7 @@
     },
     "world~c4_timer": {
       "title": "Temporizador da C4",
+      "help": "Segundos até uma bomba plantada explodir. (mp_c4timer)",
       "example": "Quando uma ronda começa, «Temporizador da C4» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5800,6 +6061,7 @@
     },
     "world~set_c4_timer": {
       "title": "Definir temporizador da C4",
+      "help": "Define quantos segundos uma bomba plantada demora a explodir. (mp_c4timer)",
       "example": "Quando uma ronda começa, «Definir temporizador da C4» é executado.",
       "in": {
         "exec": {
@@ -5824,6 +6086,7 @@
     },
     "world~fall_damage": {
       "title": "Dano de queda",
+      "help": "As quedas magoam (realista) ou não. (mp_falldamage)",
       "example": "Quando uma ronda começa, «Dano de queda» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5834,6 +6097,7 @@
     },
     "world~set_fall_damage": {
       "title": "Definir dano de queda",
+      "help": "Faz as quedas magoarem (ligado, realista) ou não (desligado). (mp_falldamage)",
       "example": "Quando uma ronda começa, «Definir dano de queda» é executado.",
       "in": {
         "exec": {
@@ -5858,6 +6122,7 @@
     },
     "world~footsteps": {
       "title": "Passos",
+      "help": "Os passos ouvem-se? (mp_footsteps)",
       "example": "Quando uma ronda começa, «Passos» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5868,6 +6133,7 @@
     },
     "world~set_footsteps": {
       "title": "Definir passos",
+      "help": "Faz os passos ouvirem-se (ligado) ou ficarem silenciosos (desligado). (mp_footsteps)",
       "example": "Quando uma ronda começa, «Definir passos» é executado.",
       "in": {
         "exec": {
@@ -5892,6 +6158,7 @@
     },
     "world~alltalk": {
       "title": "All talk",
+      "help": "Todos ouvem a voz de todos? (sv_alltalk)",
       "example": "Quando uma ronda começa, «All talk» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5902,6 +6169,7 @@
     },
     "world~set_alltalk": {
       "title": "Definir all talk",
+      "help": "Deixa todos ouvirem a voz de todos (ligado), ou só a da própria equipa (desligado). (sv_alltalk)",
       "example": "Quando uma ronda começa, «Definir all talk» é executado.",
       "in": {
         "exec": {
@@ -5926,6 +6194,7 @@
     },
     "world~time_limit": {
       "title": "Limite de tempo",
+      "help": "Minutos até o mapa mudar (0: nenhum). (mp_timelimit)",
       "example": "Quando uma ronda começa, «Limite de tempo» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5936,6 +6205,7 @@
     },
     "world~set_time_limit": {
       "title": "Definir limite de tempo",
+      "help": "Define quantos minutos até o mapa mudar (0: nenhum). (mp_timelimit)",
       "example": "Quando uma ronda começa, «Definir limite de tempo» é executado.",
       "in": {
         "exec": {
@@ -5960,6 +6230,7 @@
     },
     "world~win_limit": {
       "title": "Limite de vitórias",
+      "help": "Rondas ganhas até o mapa mudar (0: nenhum). (mp_winlimit)",
       "example": "Quando uma ronda começa, «Limite de vitórias» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -5970,6 +6241,7 @@
     },
     "world~set_win_limit": {
       "title": "Definir limite de vitórias",
+      "help": "Define quantas rondas uma equipa ganha até o mapa mudar (0: nenhum). (mp_winlimit)",
       "example": "Quando uma ronda começa, «Definir limite de vitórias» é executado.",
       "in": {
         "exec": {
@@ -5994,6 +6266,7 @@
     },
     "world~frag_limit": {
       "title": "Limite de frags",
+      "help": "Kills até o mapa mudar (0: nenhum). (mp_fraglimit)",
       "example": "Quando uma ronda começa, «Limite de frags» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -6004,6 +6277,7 @@
     },
     "world~set_frag_limit": {
       "title": "Definir limite de frags",
+      "help": "Define quantas kills até o mapa mudar (0: nenhum). (mp_fraglimit)",
       "example": "Quando uma ronda começa, «Definir limite de frags» é executado.",
       "in": {
         "exec": {
@@ -6028,6 +6302,7 @@
     },
     "player~armor": {
       "title": "Colete do jogador",
+      "help": "Os pontos de colete de um jogador.",
       "example": "Quando um jogador faz spawn, «Colete do jogador» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -6044,6 +6319,7 @@
     },
     "player~has_helmet": {
       "title": "Tem capacete?",
+      "help": "O jogador tem capacete?",
       "example": "Quando um jogador faz spawn, «Tem capacete?» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -6060,6 +6336,7 @@
     },
     "player~weapon_held": {
       "title": "Arma na mão",
+      "help": "A arma na mão do jogador (ak47, knife...).",
       "example": "Quando um jogador faz spawn, «Arma na mão» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -6080,6 +6357,7 @@
     },
     "player~ammo": {
       "title": "Munição do jogador",
+      "help": "As balas no carregador da arma na mão, e as de reserva.",
       "example": "Quando um jogador faz spawn, «Munição do jogador» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -6100,6 +6378,7 @@
     },
     "player~has_weapon": {
       "title": "Tem a arma?",
+      "help": "O jogador tem esta arma?",
       "example": "Quando um jogador faz spawn, «Tem a arma?» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -6149,6 +6428,7 @@
     },
     "player~is_admin": {
       "title": "É admin?",
+      "help": "O jogador é admin (os admins da app: direitos de kick do AMX Mod X)?",
       "example": "Quando um jogador faz spawn, «É admin?» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -6165,6 +6445,7 @@
     },
     "player~is_vip": {
       "title": "É VIP?",
+      "help": "O jogador é VIP (um slot reservado)?",
       "example": "Quando um jogador faz spawn, «É VIP?» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -6181,6 +6462,7 @@
     },
     "player~ping": {
       "title": "Ping",
+      "help": "O ping do jogador em milissegundos.",
       "example": "Quando um jogador faz spawn, «Ping» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -6197,6 +6479,7 @@
     },
     "player~steam_id": {
       "title": "SteamID",
+      "help": "O SteamID do jogador (STEAM_0:1:2345): o mesmo em cada visita, para guardar coisas por jogador. Bots e jogadores LAN não têm (vazio).",
       "example": "Quando um jogador faz spawn, «SteamID» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -6213,6 +6496,7 @@
     },
     "player~is_spectator": {
       "title": "É espectador?",
+      "help": "O jogador está a ver (sem equipa)?",
       "example": "Quando um jogador faz spawn, «É espectador?» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -6229,6 +6513,7 @@
     },
     "player~time_connected": {
       "title": "Tempo ligado",
+      "help": "Segundos desde que o jogador entrou.",
       "example": "Quando um jogador faz spawn, «Tempo ligado» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -6245,6 +6530,7 @@
     },
     "player~by_steam": {
       "title": "Jogador por SteamID",
+      "help": "O jogador ligado com este SteamID (STEAM_0:1:2345, como o dá «SteamID»), ou nenhum; «Encontrado» diz qual. Maiúsculas e o algarismo STEAM_0 / STEAM_1 não contam (é o mesmo jogador). Bots e jogadores LAN não têm SteamID.",
       "example": "Quando uma ronda começa, «Jogador por SteamID» é lido e mostrado na consola do servidor.",
       "in": {
         "id": {
@@ -6254,7 +6540,8 @@
       },
       "out": {
         "out": {
-          "label": "Jogador"
+          "label": "Jogador",
+          "help": "O jogador."
         },
         "found": {
           "label": "Encontrado",
@@ -6270,6 +6557,7 @@
     },
     "player~is_supporter": {
       "title": "É apoiante?",
+      "help": "O jogador tem o cargo de apoiante do Loner-Strike (do Discord do Loner-Strike, sincronizado pela app: flag de acesso s)? Não é o mesmo que «É VIP?» (um slot reservado neste servidor). Bots: não.",
       "example": "Quando um jogador faz spawn, «É apoiante?» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -6286,6 +6574,7 @@
     },
     "player~by_name": {
       "title": "Jogador por nome",
+      "help": "O jogador cujo nome contém este texto (nenhum: sem jogador).",
       "example": "Quando uma ronda começa, «Jogador por nome» é lido e mostrado na consola do servidor.",
       "in": {
         "name": {
@@ -6295,7 +6584,8 @@
       },
       "out": {
         "out": {
-          "label": "Jogador"
+          "label": "Jogador",
+          "help": "O jogador."
         }
       },
       "params": {
@@ -6307,6 +6597,7 @@
     },
     "player~by_index": {
       "title": "Jogador por índice",
+      "help": "O jogador neste slot (de 1 a «Máximo de jogadores»; nenhum se estiver vazio).",
       "example": "Quando uma ronda começa, «Jogador por índice» é lido e mostrado na consola do servidor.",
       "in": {
         "i": {
@@ -6316,7 +6607,8 @@
       },
       "out": {
         "out": {
-          "label": "Jogador"
+          "label": "Jogador",
+          "help": "O jogador."
         }
       },
       "params": {
@@ -6328,6 +6620,7 @@
     },
     "player~gravity": {
       "title": "Gravidade do jogador",
+      "help": "A gravidade própria de um jogador (1 normal; «Definir gravidade do jogador» altera-a).",
       "example": "Quando um jogador faz spawn, «Gravidade do jogador» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -6344,6 +6637,7 @@
     },
     "player~speed": {
       "title": "Velocidade do jogador",
+      "help": "A velocidade máxima atual de um jogador («Definir velocidade» altera-a).",
       "example": "Quando um jogador faz spawn, «Velocidade do jogador» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -6360,6 +6654,7 @@
     },
     "player~model": {
       "title": "Modelo do jogador",
+      "help": "O modelo de um jogador («Definir modelo» altera-o).",
       "example": "Quando um jogador faz spawn, «Modelo do jogador» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -6376,6 +6671,7 @@
     },
     "player~transform": {
       "title": "Obter transform",
+      "help": "Onde está um jogador, para onde olha (pitch, yaw), a que velocidade se move e se está no chão ou agachado.",
       "example": "Quando um jogador faz spawn, «Obter transform» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -6385,7 +6681,8 @@
       },
       "out": {
         "pos": {
-          "label": "Posição"
+          "label": "Posição",
+          "help": "A posição."
         },
         "angles": {
           "label": "Rotação",
@@ -6404,12 +6701,14 @@
           "help": "Agachado: sim ou não."
         },
         "transform": {
-          "label": "Transform"
+          "label": "Transform",
+          "help": "O transform."
         }
       }
     },
     "player~set_transform": {
       "title": "Definir transform",
+      "help": "Move um jogador, roda-lhe a vista (pitch, yaw) e define a velocidade dele de uma vez (as partes sem fio mantêm-se).",
       "example": "Quando um jogador faz spawn, «Definir transform» é executado.",
       "in": {
         "exec": {
@@ -6420,7 +6719,8 @@
           "help": "O jogador. Precisa de um fio."
         },
         "pos": {
-          "label": "Posição"
+          "label": "Posição",
+          "help": "A posição. Opcional."
         },
         "angles": {
           "label": "Rotação",
@@ -6443,6 +6743,7 @@
     },
     "player~set_rotation": {
       "title": "Definir rotação",
+      "help": "Roda a vista de um jogador (pitch, yaw).",
       "example": "Quando um jogador faz spawn, «Definir rotação» é executado.",
       "in": {
         "exec": {
@@ -6465,6 +6766,7 @@
     },
     "player~look_at": {
       "title": "Olhar para",
+      "help": "Vira a vista de um jogador para uma entidade ou uma posição.",
       "example": "Quando um jogador faz spawn, «Olhar para» é executado.",
       "in": {
         "exec": {
@@ -6479,7 +6781,8 @@
           "help": "Em: uma entidade (algo no mapa). Opcional."
         },
         "pos": {
-          "label": "Posição"
+          "label": "Posição",
+          "help": "A posição. Opcional."
         }
       },
       "out": {
@@ -6490,6 +6793,7 @@
     },
     "player~slap": {
       "title": "Slap",
+      "help": "Dá um slap num jogador: algum dano e um empurrão.",
       "example": "Quando um jogador faz spawn, «Slap» é executado.",
       "in": {
         "exec": {
@@ -6518,6 +6822,7 @@
     },
     "player~fade": {
       "title": "Escurecer ecrã",
+      "help": "Enche o ecrã do jogador com uma cor durante alguns segundos (branco: encandeado).",
       "example": "Quando um jogador faz spawn, «Escurecer ecrã» é executado.",
       "in": {
         "exec": {
@@ -6528,7 +6833,8 @@
           "help": "O jogador. Precisa de um fio."
         },
         "color": {
-          "label": "Cor (tem prioridade sobre a definição)"
+          "label": "Cor (tem prioridade sobre a definição)",
+          "help": "Uma cor a usar em vez da opção «Cor»: liga um node «Cor» (escolhe-a com o seletor), «Criar cor» ou uma variável de cor. Sem fio: a opção «Cor»."
         }
       },
       "out": {
@@ -6559,6 +6865,7 @@
     },
     "player~shake": {
       "title": "Abanar ecrã",
+      "help": "Abana o ecrã do jogador.",
       "example": "Quando um jogador faz spawn, «Abanar ecrã» é executado.",
       "in": {
         "exec": {
@@ -6587,6 +6894,7 @@
     },
     "player~godmode": {
       "title": "Modo Deus",
+      "help": "Nada fere o jogador (ou volta ao normal).",
       "example": "Quando um jogador faz spawn, «Modo Deus» é executado.",
       "in": {
         "exec": {
@@ -6611,6 +6919,7 @@
     },
     "player~noclip": {
       "title": "Noclip",
+      "help": "O jogador voa através das paredes (ou volta ao normal).",
       "example": "Quando um jogador faz spawn, «Noclip» é executado.",
       "in": {
         "exec": {
@@ -6635,6 +6944,7 @@
     },
     "player~render": {
       "title": "Definir visibilidade",
+      "help": "Como um jogador é desenhado: normal, transparente (com uma intensidade) ou invisível.",
       "example": "Quando um jogador faz spawn, «Definir visibilidade» é executado.",
       "in": {
         "exec": {
@@ -6668,6 +6978,7 @@
     },
     "player~set_ammo": {
       "title": "Definir munição",
+      "help": "Define o carregador e as balas de reserva da arma na mão.",
       "example": "Quando um jogador faz spawn, «Definir munição» é executado.",
       "in": {
         "exec": {
@@ -6704,6 +7015,7 @@
     },
     "player~give_ammo": {
       "title": "Dar munição",
+      "help": "Junta balas de reserva para a arma na mão (um menos tira-as).",
       "example": "Quando um jogador faz spawn, «Dar munição» é executado.",
       "in": {
         "exec": {
@@ -6732,6 +7044,8 @@
     },
     "player~take_weapon": {
       "title": "Remover arma",
+      "help": "Tira uma arma a um jogador (as outras ficam).",
+      "more": "Tira uma arma; a opção C4 tira a bomba (um modo sem bombsites deve fazê-lo em «Ronda começou»: a bomba não se desliga com uma definição).",
       "example": "Quando um jogador faz spawn, «Remover arma» é executado.",
       "in": {
         "exec": {
@@ -6784,6 +7098,7 @@
     },
     "player~switch_weapon": {
       "title": "Mudar para a arma",
+      "help": "Faz o jogador sacar esta arma (se a tiver).",
       "example": "Quando um jogador faz spawn, «Mudar para a arma» é executado.",
       "in": {
         "exec": {
@@ -6836,6 +7151,7 @@
     },
     "player~set_frags": {
       "title": "Definir kills",
+      "help": "Define as kills de um jogador na tabela de pontuação.",
       "example": "Quando um jogador faz spawn, «Definir kills» é executado.",
       "in": {
         "exec": {
@@ -6864,6 +7180,7 @@
     },
     "player~set_deaths": {
       "title": "Definir mortes",
+      "help": "Define as mortes de um jogador na tabela de pontuação.",
       "example": "Quando um jogador faz spawn, «Definir mortes» é executado.",
       "in": {
         "exec": {
@@ -6892,6 +7209,8 @@
     },
     "player~to_spectators": {
       "title": "Mover para espectadores",
+      "help": "Tira um jogador do jogo para ficar a ver.",
+      "more": "Passa o jogador para os espectadores. Para voltar, tem de escolher equipa outra vez.",
       "example": "Quando um jogador faz spawn, «Mover para espectadores» é executado.",
       "in": {
         "exec": {
@@ -6910,6 +7229,8 @@
     },
     "player~kick": {
       "title": "Kick",
+      "help": "Dá kick a um jogador do servidor com um motivo. Pergunta primeiro quando é um agente a fazê-lo; os modos da comunidade que o usam mostram «Pode dar kick a jogadores». (Os bans ficam com os admins da app: usa «Avisar admins».)",
+      "risk": "Tira o jogador do servidor. Um modo da comunidade com isto mostra «Pode dar kick a jogadores», por isso usa-o só quando o modo precisa.",
       "example": "Quando um jogador faz spawn, «Kick» é executado.",
       "in": {
         "exec": {
@@ -6934,6 +7255,7 @@
     },
     "player~mute": {
       "title": "Silenciar voz",
+      "help": "A voz do jogador não se ouve durante alguns segundos (0: até o mapa acabar).",
       "example": "Quando um jogador faz spawn, «Silenciar voz» é executado.",
       "in": {
         "exec": {
@@ -6958,6 +7280,7 @@
     },
     "player~gag": {
       "title": "Gag no chat",
+      "help": "O chat do jogador não aparece durante alguns segundos (0: até o mapa acabar).",
       "example": "Quando um jogador faz spawn, «Gag no chat» é executado.",
       "in": {
         "exec": {
@@ -6982,13 +7305,15 @@
     },
     "msg~team_chat": {
       "title": "Chat da equipa",
+      "help": "Uma linha no chat que só uma equipa vê.",
       "example": "Quando uma ronda começa, «Chat da equipa» é executado.",
       "in": {
         "exec": {
           "help": "Executa este node."
         },
         "value": {
-          "label": "Valor"
+          "label": "Valor",
+          "help": "O valor. Opcional."
         }
       },
       "out": {
@@ -7013,13 +7338,15 @@
     },
     "msg~notify_admins": {
       "title": "Avisar admins",
+      "help": "Uma linha no chat que só os admins veem (para coisas que um modo não pode fazer sozinho, como um ban).",
       "example": "Quando uma ronda começa, «Avisar admins» é executado.",
       "in": {
         "exec": {
           "help": "Executa este node."
         },
         "value": {
-          "label": "Valor"
+          "label": "Valor",
+          "help": "O valor. Opcional."
         }
       },
       "out": {
@@ -7036,10 +7363,12 @@
     },
     "ent~class": {
       "title": "Classe da entidade",
+      "help": "A classe de uma entidade (func_door, ls_creature...).",
       "example": "Quando uma ronda começa, «Classe da entidade» é lido e mostrado na consola do servidor.",
       "in": {
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
@@ -7051,10 +7380,12 @@
     },
     "ent~name": {
       "title": "Nome da entidade",
+      "help": "O nome de uma entidade (targetname) tal como o mapa o define.",
       "example": "Quando uma ronda começa, «Nome da entidade» é lido e mostrado na consola do servidor.",
       "in": {
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
@@ -7066,6 +7397,8 @@
     },
     "ent~find_all": {
       "title": "Encontrar entidades",
+      "help": "Todas as entidades de uma classe ou com um nome, como array (no máximo 512). Procura no mapa inteiro: guarda o resultado numa variável em vez de o fazer num ciclo.",
+      "cost": "Procura no mapa inteiro. Procura uma vez (no início de uma ronda) e guarda a lista numa variável em vez de procurar vezes sem conta.",
       "out": {
         "out": {
           "label": "Entidades",
@@ -7089,6 +7422,9 @@
     },
     "ent~spawn_prop": {
       "title": "Criar prop",
+      "help": "Um modelo (models/...mdl, carregado com o mapa) no lugar de uma entidade; sólido ou não. Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): Criar sempre, ignorar colisões (o Always Spawn do Unreal: pode encravar); Tentar um lugar perto, mas criar sempre (Adjust If Possible But Always Spawn); Tentar um lugar perto, não criar se continuar ocupado (Adjust If Possible But Don't Spawn If Colliding); Não criar se estiver ocupado (Do Not Spawn); ou Tentar de novo a cada N segundos, até M vezes (0: até ficar livre). Perto quer dizer dentro de «Distância máx. para um lugar perto»; «Movido» indica que houve deslocação. Saídas: «Depois» continua logo; «Criado» quando já existe, «Falhou» quando desiste (com novas tentativas, podem chegar mais tarde); «Entidade», «Sucesso», «Movido» e «Motivo da falha» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam-te tentar uma alternativa, como outro lugar. Onde: «Na entidade» (o lugar dela, deslocado por «Deslocamento local» ao longo da frente, direita e cima da própria entidade; com «Mesma orientação que a entidade» ligado, fica virado como a entidade, rodado por «Deslocamento da rotação») ou «Na posição». «Rotação» (pitch, yaw, roll) define a orientação diretamente; «Velocidade» põe-no em movimento (uma coisa parada cai e desliza); «Escala» dimensiona modelos e sprites. Colisão: Como diz «Sólido» (uma caixa de 32 unidades), Nenhuma (atravessa-se), Caixa, só jogadores, ou Caixa, jogadores e balas: uma caixa do tamanho do próprio modelo. Durante o jogo, ambas as caixas também param balas (o motor não tem um sólido só para jogadores numa entidade; no editor de mapas, só jogadores é um brush CLIP invisível).",
+      "more": "Põe um modelo no mundo no lugar de uma entidade. O modelo é carregado quando o mapa carrega, por isso tem de ser um ficheiro que o servidor e os jogadores tenham.",
+      "risk": "Cada prop é uma entidade; o jogo tem um limite (cerca de 900). Remove os props de que já não precisas.",
       "example": "Quando uma ronda começa, «Criar prop» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -7123,7 +7459,8 @@
           "help": "Escala: um número. Deixa vazio para usar o valor definido no node."
         },
         "model": {
-          "label": "Modelo"
+          "label": "Modelo",
+          "help": "O modelo. Deixa vazio para usar o valor definido no node."
         }
       },
       "out": {
@@ -7131,13 +7468,16 @@
           "help": "Continua quando termina."
         },
         "out": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade."
         },
         "spawned": {
-          "label": "Criado"
+          "label": "Criado",
+          "help": "Executado quando já existe (com novas tentativas, talvez mais tarde)."
         },
         "failed": {
-          "label": "Falhou"
+          "label": "Falhou",
+          "help": "Executado quando desiste."
         },
         "ok": {
           "label": "Sucesso",
@@ -7185,7 +7525,7 @@
           "help": "Um número de 0 a 1000."
         },
         "copy_rot": {
-          "label": "Virar para onde a entidade «Na entidade» está virada",
+          "label": "Mesma orientação que a entidade",
           "help": "Ligado ou desligado."
         },
         "scale": {
@@ -7206,13 +7546,16 @@
     },
     "ent~remove": {
       "title": "Remover entidade",
+      "help": "Remove uma entidade (nunca um jogador).",
+      "risk": "Remover entidades do mapa de que o jogo precisa (spawns, bombsites, zonas de compra) pode estragar uma ronda.",
       "example": "Quando uma ronda começa, «Remover entidade» é executado.",
       "in": {
         "exec": {
           "help": "Executa este node."
         },
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
@@ -7223,16 +7566,19 @@
     },
     "ent~set_position": {
       "title": "Definir posição da entidade",
+      "help": "Move uma entidade.",
       "example": "Quando uma ronda começa, «Definir posição da entidade» é executado.",
       "in": {
         "exec": {
           "help": "Executa este node."
         },
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         },
         "pos": {
-          "label": "Posição"
+          "label": "Posição",
+          "help": "A posição. Precisa de um fio."
         }
       },
       "out": {
@@ -7243,13 +7589,15 @@
     },
     "ent~set_angles": {
       "title": "Definir rotação da entidade",
+      "help": "Roda uma entidade (pitch, yaw, roll).",
       "example": "Quando uma ronda começa, «Definir rotação da entidade» é executado.",
       "in": {
         "exec": {
           "help": "Executa este node."
         },
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         },
         "angles": {
           "label": "Rotação",
@@ -7264,13 +7612,15 @@
     },
     "ent~set_visible": {
       "title": "Definir visibilidade da entidade",
+      "help": "Mostra ou oculta uma entidade.",
       "example": "Quando uma ronda começa, «Definir visibilidade da entidade» é executado.",
       "in": {
         "exec": {
           "help": "Executa este node."
         },
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
@@ -7287,16 +7637,20 @@
     },
     "fx~explosion": {
       "title": "Explosão",
+      "help": "Uma explosão numa posição: o aspeto e o som, e dano aos jogadores dentro do raio (0: nenhum).",
+      "risk": "Com dano, pode matar jogadores, e essas mortes contam como mortes pelo mundo.",
       "example": "Quando uma ronda começa, «Explosão» é executado.",
       "in": {
         "exec": {
           "help": "Executa este node."
         },
         "pos": {
-          "label": "Posição"
+          "label": "Posição",
+          "help": "A posição. Precisa de um fio."
         },
         "dmg": {
-          "label": "Dano"
+          "label": "Dano",
+          "help": "Quanto fere os jogadores perto (0: só o aspeto e o som)."
         }
       },
       "out": {
@@ -7317,6 +7671,7 @@
     },
     "fx~beam": {
       "title": "Feixe",
+      "help": "Um feixe de luz de uma posição para outra durante alguns segundos.",
       "example": "Quando uma ronda começa, «Feixe» é executado.",
       "in": {
         "exec": {
@@ -7331,7 +7686,8 @@
           "help": "Para: uma posição ou direção (X, Y, Z). Precisa de um fio."
         },
         "color": {
-          "label": "Cor (tem prioridade sobre a definição)"
+          "label": "Cor (tem prioridade sobre a definição)",
+          "help": "Uma cor a usar em vez da opção «Cor»: liga um node «Cor» (escolhe-a com o seletor), «Criar cor» ou uma variável de cor. Sem fio: a opção «Cor»."
         }
       },
       "out": {
@@ -7359,16 +7715,19 @@
     },
     "fx~sound_at": {
       "title": "Tocar som numa posição (antigo)",
+      "help": "Um som (sound/...wav, carregado com o mapa) ouvido à volta de uma posição. Substituído por «Tocar som num local» (volume, tom, alcance); este continua a funcionar.",
       "example": "Quando uma ronda começa, «Tocar som numa posição (antigo)» é executado.",
       "in": {
         "exec": {
           "help": "Executa este node."
         },
         "pos": {
-          "label": "Posição"
+          "label": "Posição",
+          "help": "A posição. Precisa de um fio."
         },
         "sound": {
-          "label": "Som"
+          "label": "Som",
+          "help": "O som. Deixa vazio para usar o valor definido no node."
         }
       },
       "out": {
@@ -7385,6 +7744,7 @@
     },
     "fx~sound_to": {
       "title": "Tocar som para jogador",
+      "help": "Um som que só um jogador ouve (dos sons do próprio jogo). Substituído por «Tocar som 2D» (volume, tom, alcance); este continua a funcionar.",
       "example": "Quando um jogador faz spawn, «Tocar som para jogador» é executado.",
       "in": {
         "exec": {
@@ -7395,7 +7755,8 @@
           "help": "O jogador. Precisa de um fio."
         },
         "sound": {
-          "label": "Som"
+          "label": "Som",
+          "help": "O som. Deixa vazio para usar o valor definido no node."
         }
       },
       "out": {
@@ -7412,6 +7773,8 @@
     },
     "fx~lights": {
       "title": "Definir estilo de luz",
+      "help": "A luminosidade do mapa inteiro: normal, escuro, muito escuro, claro ou a piscar.",
+      "more": "Muda a luz do mapa inteiro para todos, até voltar a «Normal» ou o mapa mudar.",
       "example": "Quando uma ronda começa, «Definir estilo de luz» é executado.",
       "in": {
         "exec": {
@@ -7439,6 +7802,7 @@
     },
     "msg~status_icon": {
       "title": "Ícone de estado",
+      "help": "Mostra, faz piscar ou oculta um dos ícones de estado do HUD do próprio jogo (o carrinho da zona de compra, a C4, o kit de desarmamento, a zona de resgate...) para um jogador ou para todos (sem «Jogador»), numa cor. Só os ícones que o jogo de todos os jogadores tem (o hud.txt): para imagens tuas usa «Marcador de objetivo» ou «Mostrar texto no HUD». «Até morrer»: desaparece quando morre ou sai.",
       "example": "Quando uma ronda começa, «Ícone de estado» é executado.",
       "in": {
         "exec": {
@@ -7449,7 +7813,8 @@
           "help": "O jogador. Opcional."
         },
         "color": {
-          "label": "Cor (tem prioridade sobre a definição)"
+          "label": "Cor (tem prioridade sobre a definição)",
+          "help": "Uma cor a usar em vez das definições «Vermelho», «Verde» e «Azul»: liga um node «Cor» (escolhe-a com o seletor), «Criar cor» ou uma variável de cor. Sem fio: as definições «Vermelho», «Verde» e «Azul»."
         }
       },
       "out": {
@@ -7518,6 +7883,7 @@
     },
     "fx~marker": {
       "title": "Marcador de objetivo",
+      "help": "Um sprite que flutua sobre uma entidade (ligada a «Seguir»: um jogador, um NPC, um objeto interativo, um componente; segue-a) ou numa posição, para todos, uma equipa ou um jogador. O sprite é um dos do jogo (sprites/arrow1.spr) ou um teu (sprites/...spr: vai com o modo, como os outros ficheiros dele). Remove-o com «Remover marcador»; desaparece sozinho quando aquilo que segue deixa de existir.",
       "example": "Quando uma ronda começa, «Marcador de objetivo» é executado.",
       "in": {
         "exec": {
@@ -7528,17 +7894,20 @@
           "help": "Seguir: uma entidade (algo no mapa)."
         },
         "pos": {
-          "label": "Posição"
+          "label": "Posição",
+          "help": "A posição. Opcional."
         },
         "player": {
           "label": "Jogador (só para um jogador)",
           "help": "Jogador (só para um jogador): um jogador. Opcional."
         },
         "color": {
-          "label": "Cor (tem prioridade sobre a definição)"
+          "label": "Cor (tem prioridade sobre a definição)",
+          "help": "Uma cor a usar em vez das definições «Vermelho», «Verde» e «Azul»: liga um node «Cor» (escolhe-a com o seletor), «Criar cor» ou uma variável de cor. Sem fio: as definições «Vermelho», «Verde» e «Azul»."
         },
         "sprite": {
-          "label": "Sprite"
+          "label": "Sprite",
+          "help": "O sprite. Deixa vazio para usar o valor definido no node."
         }
       },
       "out": {
@@ -7593,13 +7962,15 @@
     },
     "fx~marker_remove": {
       "title": "Remover marcador",
+      "help": "Retira um «Marcador de objetivo» (o ligado, ou todos se nenhum estiver ligado).",
       "example": "Quando uma ronda começa, «Remover marcador» é executado.",
       "in": {
         "exec": {
           "help": "Executa este node."
         },
         "marker": {
-          "label": "Marcador"
+          "label": "Marcador",
+          "help": "O «Marcador de objetivo» a retirar (um handle de marcador de objetivo). Sem fio: todos."
         }
       },
       "out": {
@@ -7610,6 +7981,7 @@
     },
     "msg~killfeed": {
       "title": "Linha no kill feed",
+      "help": "Uma linha no kill feed do canto superior direito para todos: «Quem matou» (ou nenhum: o mundo), o ícone da arma, «Vítima» e a marca de headshot. Só o feed: ninguém morre, nada é contado («Jogador morto» não corre).",
       "example": "Quando um jogador faz spawn, «Linha no kill feed» é executado.",
       "in": {
         "exec": {
@@ -7645,6 +8017,7 @@
     },
     "fun~burn": {
       "title": "Pegar fogo",
+      "help": "Pega fogo a um jogador vivo durante alguns segundos: dano a cada segundo («Incendiado por» fica com a kill), chamas no corpo. A água ou o fim do tempo apagam-no; também «Apagar fogo», a morte ou uma nova ronda.",
       "example": "Quando um jogador faz spawn, «Pegar fogo» é executado.",
       "in": {
         "exec": {
@@ -7677,6 +8050,7 @@
     },
     "fun~extinguish": {
       "title": "Apagar fogo",
+      "help": "Apaga o fogo de um jogador a quem se usou «Pegar fogo».",
       "example": "Quando um jogador faz spawn, «Apagar fogo» é executado.",
       "in": {
         "exec": {
@@ -7695,6 +8069,7 @@
     },
     "fun~trail": {
       "title": "Rasto",
+      "help": "Um rasto colorido atrás de um jogador ou de uma entidade enquanto se move (ligado), ou nenhum (desligado). Volta depois de um respawn e quando começa a mexer-se outra vez.",
       "example": "Quando uma ronda começa, «Rasto» é executado.",
       "in": {
         "exec": {
@@ -7705,7 +8080,8 @@
           "help": "Em: uma entidade (algo no mapa). Precisa de um fio."
         },
         "color": {
-          "label": "Cor (tem prioridade sobre a definição)"
+          "label": "Cor (tem prioridade sobre a definição)",
+          "help": "Uma cor a usar em vez das definições «Vermelho», «Verde» e «Azul»: liga um node «Cor» (escolhe-a com o seletor), «Criar cor» ou uma variável de cor. Sem fio: as definições «Vermelho», «Verde» e «Azul»."
         }
       },
       "out": {
@@ -7742,6 +8118,7 @@
     },
     "fun~burst": {
       "title": "Rajada de efeitos",
+      "help": "Uma rajada numa posição ou numa entidade: faíscas, fumo, sangue, fogo de artifício, uma implosão, uma explosão de alcatrão, um clarão de teletransporte, um salpico de lava ou um clarão colorido. «Quantidade» repete-a (até 10); «Cor» é para o fogo de artifício e o clarão.",
       "example": "Quando uma ronda começa, «Rajada de efeitos» é executado.",
       "in": {
         "exec": {
@@ -7752,10 +8129,12 @@
           "help": "Em: uma entidade (algo no mapa)."
         },
         "pos": {
-          "label": "Posição"
+          "label": "Posição",
+          "help": "A posição. Opcional."
         },
         "color": {
-          "label": "Cor (tem prioridade sobre a definição)"
+          "label": "Cor (tem prioridade sobre a definição)",
+          "help": "Uma cor a usar em vez das definições «Vermelho», «Verde» e «Azul»: liga um node «Cor» (escolhe-a com o seletor), «Criar cor» ou uma variável de cor. Sem fio: as definições «Vermelho», «Verde» e «Azul»."
         }
       },
       "out": {
@@ -7799,6 +8178,7 @@
     },
     "fun~swap": {
       "title": "Trocar de lugar",
+      "help": "Dois jogadores vivos trocam de lugar, de orientação e de velocidade. Não acontece se algum deles ficar preso numa parede («Trocados» fica «Não»).",
       "example": "Quando um jogador faz spawn, «Trocar de lugar» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -7825,6 +8205,7 @@
     },
     "fun~bury": {
       "title": "Enterrar",
+      "help": "Enterra um jogador vivo no chão até ao peito; não pode andar, mas pode olhar à volta e disparar. «Desenterrar» tira-o (também a morte e uma nova ronda).",
       "example": "Quando um jogador faz spawn, «Enterrar» é executado.",
       "in": {
         "exec": {
@@ -7843,6 +8224,7 @@
     },
     "fun~unbury": {
       "title": "Desenterrar",
+      "help": "Tira um jogador enterrado do chão, pondo-o em cima dele (nunca dentro de uma parede).",
       "example": "Quando um jogador faz spawn, «Desenterrar» é executado.",
       "in": {
         "exec": {
@@ -7861,6 +8243,7 @@
     },
     "fun~camera": {
       "title": "Definir câmara",
+      "help": "A vista de um jogador: 3.ª pessoa (por trás), de volta à 1.ª pessoa, ou a outra das duas. «Voltar à 1.ª pessoa ao morrer/fazer respawn»: ligado, a morte acaba com ela; desligado, mantém a 3.ª pessoa através de mortes e respawns. Sair acaba sempre com ela.",
       "example": "Quando um jogador faz spawn, «Definir câmara» é executado.",
       "in": {
         "exec": {
@@ -7894,6 +8277,7 @@
     },
     "fun~is_third": {
       "title": "Está em 3.ª pessoa?",
+      "help": "A vista do jogador está em 3.ª pessoa («Definir câmara»)?",
       "example": "Quando um jogador faz spawn, «Está em 3.ª pessoa?» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -7910,6 +8294,7 @@
     },
     "fun~view_from": {
       "title": "Ver a partir de",
+      "help": "Uma vista cinematográfica: os jogadores escolhidos (o ligado, uma equipa ou todos; cada um tem a sua câmara) veem a partir de uma posição e ângulos, ou de uma entidade (a segui-la, «Altura acima» dela), durante alguns segundos (0: até «Devolver vista»). «Olhar para»: uma entidade ou posição para onde continua a apontar (os ângulos são calculados, por cima de «Ângulos»). «Mover para»: desliza até lá durante «Tempo do movimento». «Enquadrar uma conversa»: com o jogador ligado e um NPC em «Olhar para», a câmara fica ao lado dos dois, a olhar para o NPC (para «Dizer e escolher»); «Até a conversa acabar» devolve a vista quando ela acaba. A morte, sair e uma nova ronda devolvem a vista sozinhas. Congelar: não se podem mexer nem disparar entretanto. O trigger_camera do próprio mapa continua a funcionar.",
       "example": "Quando uma ronda começa, «Ver a partir de» é executado.",
       "in": {
         "exec": {
@@ -7924,7 +8309,8 @@
           "help": "Da entidade: uma entidade (algo no mapa). Opcional."
         },
         "pos": {
-          "label": "Posição"
+          "label": "Posição",
+          "help": "A posição. Opcional."
         },
         "angles": {
           "label": "Ângulos",
@@ -7991,6 +8377,7 @@
     },
     "fun~view_return": {
       "title": "Devolver vista",
+      "help": "Devolve a vista normal (1.ª ou 3.ª pessoa, como «Definir câmara» a deixou) depois de «Ver a partir de»: ao jogador ligado, ou a todos os que estão a ver.",
       "example": "Quando uma ronda começa, «Devolver vista» é executado.",
       "in": {
         "exec": {
@@ -8009,6 +8396,7 @@
     },
     "fun~drunk": {
       "title": "Vista de bêbado",
+      "help": "Faz a vista de um jogador ondular durante alguns segundos, de leve (1) a descontrolado (10); para de forma limpa (também ao morrer).",
       "example": "Quando um jogador faz spawn, «Vista de bêbado» é executado.",
       "in": {
         "exec": {
@@ -8037,47 +8425,57 @@
     },
     "cast~player": {
       "title": "Como jogador",
+      "help": "Casting: esta entidade é um jogador (um slot 1-32 ligado, bots incluídos)? «Sucesso» com ela como «Jogador», senão «Falhou». Usa-o quando um fio de «Entidade» tem de ir para um pin de «Jogador».",
       "example": "Quando uma ronda começa, «Como jogador» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
           "help": "Executa este node."
         },
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
         "ok": {
-          "label": "Sucesso"
+          "label": "Sucesso",
+          "help": "Executado quando é."
         },
         "fail": {
-          "label": "Falhou"
+          "label": "Falhou",
+          "help": "Executado quando não é."
         },
         "out": {
-          "label": "Jogador"
+          "label": "Jogador",
+          "help": "O jogador."
         }
       }
     },
     "cast~creature": {
       "title": "Como criatura",
+      "help": "Casting: esta entidade é uma das criaturas do cérebro dos bots? «Sucesso» com ela como «Criatura» (e o tipo dela), senão «Falhou».",
       "example": "Quando uma ronda começa, «Como criatura» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
           "help": "Executa este node."
         },
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
         "ok": {
-          "label": "Sucesso"
+          "label": "Sucesso",
+          "help": "Executado quando é."
         },
         "fail": {
-          "label": "Falhou"
+          "label": "Falhou",
+          "help": "Executado quando não é."
         },
         "out": {
-          "label": "Criatura"
+          "label": "Criatura",
+          "help": "A criatura."
         },
         "type": {
           "label": "Tipo",
@@ -8087,10 +8485,12 @@
     },
     "ent~is_npc": {
       "title": "É NPC?",
+      "help": "Casting: a entidade é um NPC (ls_npc)?",
       "example": "Quando uma ronda começa, «É NPC?» é lido e mostrado na consola do servidor.",
       "in": {
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Opcional."
         }
       },
       "out": {
@@ -8102,10 +8502,12 @@
     },
     "ent~is_interactable": {
       "title": "É objeto interativo?",
+      "help": "Casting: a entidade é um objeto interativo (ls_interactable, um ponto ou um brush)?",
       "example": "Quando uma ronda começa, «É objeto interativo?» é lido e mostrado na consola do servidor.",
       "in": {
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Opcional."
         }
       },
       "out": {
@@ -8117,9 +8519,11 @@
     },
     "ent~kind_of": {
       "title": "Tipo de entidade",
+      "help": "Casting: o que a entidade é, como o enum de origem «Tipo de entidade»: Jogador, Bot, Criatura, NPC, Objeto interativo, Componente, Prop (de «Criar prop»), Entidade do mapa ou Nenhum. Liga-o a «Switch de enum»: uma saída por tipo, nada para escrever.",
       "in": {
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Opcional."
         }
       },
       "out": {
@@ -8131,23 +8535,28 @@
     },
     "ent~comp_kind": {
       "title": "Tipo de componente",
+      "help": "Casting: que tipo de componente de modo de jogo é a entidade, como o enum de origem «Tipo de componente» (ponto de captura, loja, barricada, porta temporizada...), ou Nenhum. Liga-o a «Switch de enum» para uma saída por tipo.",
       "in": {
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Opcional."
         }
       },
       "out": {
         "out": {
-          "label": "Tipo de componente"
+          "label": "Tipo de componente",
+          "help": "O tipo de componente."
         }
       }
     },
     "ent~is_component": {
       "title": "É componente?",
+      "help": "Casting: a entidade é um componente de modo de jogo (qualquer um, ou de um tipo: um ponto de captura, uma loja, uma barricada...)?",
       "example": "Quando uma ronda começa, «É componente?» é lido e mostrado na consola do servidor.",
       "in": {
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Opcional."
         }
       },
       "out": {
@@ -8193,6 +8602,8 @@
     },
     "amx~call": {
       "title": "Chamar função de plugin",
+      "help": "Chama uma função pública noutro plugin do AMX Mod X (pelo ficheiro, como gm_components.amxx) com até dois números; «Resultado» é o que devolve. Os modos da comunidade que o usam mostram «chama outros plugins».",
+      "risk": "Chama outro plugin. Se esse plugin ou função não existir, «Chamada feita» fica «Não» e nada acontece. Um modo da comunidade com isto mostra «chama outros plugins».",
       "example": "Quando uma ronda começa, «Chamar função de plugin» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -8250,6 +8661,7 @@
     },
     "amx~plugin_running": {
       "title": "Plugin está a correr?",
+      "help": "Este plugin do AMX Mod X está carregado e a correr?",
       "example": "Quando uma ronda começa, «Plugin está a correr?» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -8266,6 +8678,7 @@
     },
     "amx~fire": {
       "title": "Disparar evento personalizado",
+      "help": "Envia um evento com um nome e dois números que outros plugins (e outros modos do Estúdio, com «Ao receber evento personalizado») podem ouvir (forward ls_studio_event(name[], a, b)).",
       "example": "Quando uma ronda começa, «Disparar evento personalizado» é executado.",
       "in": {
         "exec": {
@@ -8302,6 +8715,7 @@
     },
     "amx~on_event": {
       "title": "Ao receber evento personalizado",
+      "help": "Executado quando este modo ou outro plugin dispara um evento personalizado com este nome.",
       "example": "«Ao receber evento personalizado» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -8325,6 +8739,8 @@
     },
     "event~player_said": {
       "title": "Jogador disse",
+      "help": "Executado quando um jogador escreve no chat (qualquer coisa; «Só equipa» é sim no chat da equipa).",
+      "cost": "Corre a cada linha do chat. Não há problema para algumas verificações.",
       "example": "«Jogador disse» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -8335,7 +8751,8 @@
           "help": "O jogador."
         },
         "text": {
-          "label": "Texto"
+          "label": "Texto",
+          "help": "O texto."
         },
         "team": {
           "label": "Só equipa",
@@ -8345,6 +8762,7 @@
     },
     "event~freeze_ended": {
       "title": "Freeze time terminou",
+      "help": "Executado quando o freeze time acaba e os jogadores se podem mexer.",
       "out": {
         "then": {
           "help": "Continua quando termina."
@@ -8353,6 +8771,7 @@
     },
     "event~map_ending": {
       "title": "Mapa a terminar",
+      "help": "Executado quando o mapa acaba (aparece a tabela de pontuação), mesmo antes do mapa seguinte.",
       "out": {
         "then": {
           "help": "Continua quando termina."
@@ -8361,6 +8780,8 @@
     },
     "event~weapon_fired": {
       "title": "Arma disparada",
+      "help": "Executado quando um jogador dispara (no máximo 10 vezes por segundo por jogador). Frequente: mantém o fluxo curto.",
+      "cost": "Corre a cada tiro (no máximo dez vezes por segundo por jogador). Mantém pequeno o que vem a seguir, senão um servidor cheio fica lento.",
       "example": "«Arma disparada» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -8378,6 +8799,7 @@
     },
     "event~reloaded": {
       "title": "Recarregou",
+      "help": "Executado quando um jogador começa a recarregar.",
       "example": "«Recarregou» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -8395,6 +8817,7 @@
     },
     "event~hostage_rescued": {
       "title": "Refém resgatado",
+      "help": "Executado quando um jogador resgata um refém.",
       "example": "«Refém resgatado» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -8408,6 +8831,7 @@
     },
     "event~vip_escaped": {
       "title": "VIP escapou",
+      "help": "Executado quando o VIP escapa.",
       "example": "«VIP escapou» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -8421,6 +8845,7 @@
     },
     "bots~phase": {
       "title": "Bots: fase",
+      "help": "Diz aos bots em que fase do jogo estão: Loot (ninguém é inimigo: equipam-se e mantêm-se afastados), Luta, ou voltar ao normal. Influência da personalidade: 0 obedecem à risca; 50 como de costume; 100 decidem a personalidade e a habilidade de cada bot (um cauteloso pode recusar uma tarefa arriscada, um lento começa mais tarde).",
       "example": "Quando uma ronda começa, «Bots: fase» é executado.",
       "in": {
         "exec": {
@@ -8454,6 +8879,7 @@
     },
     "bots~no_buy": {
       "title": "Bots: não comprar",
+      "help": "Os bots não compram (saem logo do tempo de compra e seguem com o modo), ou voltam a comprar.",
       "example": "Quando uma ronda começa, «Bots: não comprar» é executado.",
       "in": {
         "exec": {
@@ -8478,6 +8904,7 @@
     },
     "bots~friends": {
       "title": "Bots: amigos",
+      "help": "Torna dois grupos amigos para os bots (não se atacam e podem andar juntos), ou não. A tag define-se com «Bots: tag».",
       "example": "Quando uma ronda começa, «Bots: amigos» é executado.",
       "in": {
         "exec": {
@@ -8540,6 +8967,7 @@
     },
     "bots~tag": {
       "title": "Bots: tag",
+      "help": "Dá uma tag a um jogador (um squad, uma tarefa) para que outros nodes de bots os possam nomear todos de uma vez.",
       "example": "Quando um jogador faz spawn, «Bots: tag» é executado.",
       "in": {
         "exec": {
@@ -8564,6 +8992,7 @@
     },
     "bots~layer": {
       "title": "Bots: camada preferida",
+      "help": "Os bots procuram loot e seguram posição nesta camada do mapa: em baixo (túneis, caves), à superfície, ou no alto (telhados, cumes); ou outra vez à escolha deles. Influência da personalidade: 0 obedecem à risca; 50 como de costume; 100 decidem a personalidade e a habilidade de cada bot (um cauteloso pode recusar uma tarefa arriscada, um lento começa mais tarde).",
       "example": "Quando uma ronda começa, «Bots: camada preferida» é executado.",
       "in": {
         "exec": {
@@ -8617,6 +9046,7 @@
     },
     "bots~creature_enemies": {
       "title": "Bots: lutar contra criaturas",
+      "help": "Os bots tratam as criaturas do modo como inimigas (ligado por predefinição onde as criaturas atacam), ou não.",
       "example": "Quando uma ronda começa, «Bots: lutar contra criaturas» é executado.",
       "in": {
         "exec": {
@@ -8641,6 +9071,7 @@
     },
     "bots~goal": {
       "title": "Bots: objetivo",
+      "help": "Dá aos bots algo para fazer numa entidade: defendê-la ou capturá-la, usá-la (manter USAR premido), saqueá-la, ou ir lá e segurar posição, com uma prioridade (0-100), durante alguns segundos, dentro de um raio. Influência da personalidade: 0 obedecem à risca; 50 como de costume; 100 decidem a personalidade e a habilidade de cada bot (um cauteloso pode recusar uma tarefa arriscada, um lento começa mais tarde).",
       "example": "Quando uma ronda começa, «Bots: objetivo» é executado.",
       "in": {
         "exec": {
@@ -8720,6 +9151,7 @@
     },
     "bots~goal_clear": {
       "title": "Bots: limpar objetivos",
+      "help": "Retira objetivos dados com «Bots: objetivo» (todos, ou de um tipo).",
       "example": "Quando uma ronda começa, «Bots: limpar objetivos» é executado.",
       "in": {
         "exec": {
@@ -8767,6 +9199,7 @@
     },
     "bots~offer": {
       "title": "Bots: oferta",
+      "help": "Diz aos bots que algo aqui pode ser comprado ou usado por um preço (um perk, uma bancada de melhorias, uma caixa mistério, uma armadilha, um lugar para torreta); aproveitam-no como uma pessoa faria, quando têm dinheiro e está calmo. Influência da personalidade: 0 obedecem à risca; 50 como de costume; 100 decidem a personalidade e a habilidade de cada bot (um cauteloso pode recusar uma tarefa arriscada, um lento começa mais tarde).",
       "example": "Quando uma ronda começa, «Bots: oferta» é executado.",
       "in": {
         "exec": {
@@ -8839,6 +9272,7 @@
     },
     "bots~offer_clear": {
       "title": "Bots: limpar oferta",
+      "help": "Retira uma oferta (foi comprada ou gasta), ou todas.",
       "example": "Quando uma ronda começa, «Bots: limpar oferta» é executado.",
       "in": {
         "exec": {
@@ -8878,6 +9312,7 @@
     },
     "bot~goto": {
       "title": "Bot: ir para",
+      "help": "Manda um bot para a entidade com este nome (continua a lutar pelo caminho), durante alguns segundos (0: até ser libertado).",
       "example": "Quando um jogador faz spawn, «Bot: ir para» é executado.",
       "in": {
         "exec": {
@@ -8906,6 +9341,7 @@
     },
     "bot~hold": {
       "title": "Bot: segurar posição",
+      "help": "Faz um bot segurar a posição onde está durante alguns segundos.",
       "example": "Quando um jogador faz spawn, «Bot: segurar posição» é executado.",
       "in": {
         "exec": {
@@ -8934,6 +9370,7 @@
     },
     "bot~follow": {
       "title": "Bot: seguir",
+      "help": "Faz um bot seguir um jogador durante alguns segundos. Influência da personalidade: 0 obedecem à risca; 50 como de costume; 100 decidem a personalidade e a habilidade de cada bot (um cauteloso pode recusar uma tarefa arriscada, um lento começa mais tarde).",
       "example": "Quando um jogador faz spawn, «Bot: seguir» é executado.",
       "in": {
         "exec": {
@@ -8970,6 +9407,7 @@
     },
     "bot~skill": {
       "title": "Natureza do bot",
+      "help": "A natureza de um bot, tal como o cérebro dos bots a joga: Habilidade, Agressividade, Jogo de equipa e Ganância (0-100) e o estilo de jogo (rusher, lurker, cauteloso, camper...). Para pessoas dá 0 e vazio.",
       "example": "Quando um jogador faz spawn, «Natureza do bot» é lido e mostrado na consola do servidor.",
       "in": {
         "bot": {
@@ -9002,6 +9440,7 @@
     },
     "bot~trait": {
       "title": "Traço do bot",
+      "help": "O bot é ousado, cauteloso, jogador de equipa, solitário, ganancioso, habilidoso ou novato (segundo o cérebro dos bots)? «Não» para pessoas.",
       "example": "Quando um jogador faz spawn, «Traço do bot» é lido e mostrado na consola do servidor.",
       "in": {
         "bot": {
@@ -9033,6 +9472,7 @@
     },
     "bot~release": {
       "title": "Bot: libertar",
+      "help": "Deixa um bot voltar a fazer o que quiser.",
       "example": "Quando um jogador faz spawn, «Bot: libertar» é executado.",
       "in": {
         "exec": {
@@ -9051,6 +9491,7 @@
     },
     "comp~load_pack": {
       "title": "Carregar pack do mapa",
+      "help": "Carrega o pack de mapa de outro modo para este mapa (configs/gamemodes/components/<map>.<pack>.ini): br, laststand...",
       "example": "Quando uma ronda começa, «Carregar pack do mapa» é executado.",
       "in": {
         "exec": {
@@ -9071,6 +9512,7 @@
     },
     "comp~start": {
       "title": "Iniciar componente",
+      "help": "Inicia um componente que espera ser iniciado (uma zona que encolhe com start_delay -1).",
       "example": "Quando uma ronda começa, «Iniciar componente» é executado.",
       "in": {
         "exec": {
@@ -9089,6 +9531,7 @@
     },
     "comp~stop": {
       "title": "Parar componente",
+      "help": "Para um componente.",
       "example": "Quando uma ronda começa, «Parar componente» é executado.",
       "in": {
         "exec": {
@@ -9107,6 +9550,7 @@
     },
     "comp~barricade_hp": {
       "title": "Vida da barricada",
+      "help": "A vida atual de uma barricada.",
       "example": "Quando uma ronda começa, «Vida da barricada» é lido e mostrado na consola do servidor.",
       "in": {
         "barricade": {
@@ -9123,6 +9567,7 @@
     },
     "comp~zone_stage": {
       "title": "Fase da zona",
+      "help": "A fase da zona que encolhe (a zona ou o que a encolhe); 0 antes da primeira.",
       "example": "Quando uma ronda começa, «Fase da zona» é lido e mostrado na consola do servidor.",
       "in": {
         "zone": {
@@ -9139,6 +9584,7 @@
     },
     "comp~zone_next": {
       "title": "Próximo movimento da zona",
+      "help": "Quando a zona se move a seguir: segundos até começar (ou, enquanto fecha, até parar), o próximo raio, e se está a fechar agora. «Segundos» é -1 quando nada está planeado.",
       "example": "Quando uma ronda começa, «Próximo movimento da zona» é lido e mostrado na consola do servidor.",
       "in": {
         "zone": {
@@ -9163,6 +9609,7 @@
     },
     "comp~in_zone": {
       "title": "Está na zona?",
+      "help": "O jogador está dentro da zona?",
       "example": "Quando um jogador faz spawn, «Está na zona?» é lido e mostrado na consola do servidor.",
       "in": {
         "zone": {
@@ -9183,6 +9630,7 @@
     },
     "comp~respawn_at": {
       "title": "Respawn no ponto",
+      "help": "Traz de volta um jogador morto num ponto de respawn (ls_respawn_point), ou leva lá um vivo.",
       "example": "Quando um jogador faz spawn, «Respawn no ponto» é executado.",
       "in": {
         "exec": {
@@ -9201,6 +9649,7 @@
     },
     "comp~drop_call": {
       "title": "Chamar drop de abastecimentos",
+      "help": "Chama um drop de abastecimentos para uma entidade (ligada a «Em», ou a que tem este nome).",
       "example": "Quando uma ronda começa, «Chamar drop de abastecimentos» é executado.",
       "in": {
         "exec": {
@@ -9225,6 +9674,7 @@
     },
     "creature~count": {
       "title": "Criaturas vivas",
+      "help": "Quantas criaturas estão vivas.",
       "example": "Quando uma ronda começa, «Criaturas vivas» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -9235,6 +9685,9 @@
     },
     "event~player_about_hurt": {
       "title": "Jogador vai ser ferido",
+      "help": "Executado mesmo antes de um jogador sofrer dano. Bloqueia, multiplica ou define o dano aqui (acontece logo a seguir a este fluxo).",
+      "more": "Corre antes de o dano chegar, por isso os nodes de dano a seguir podem multiplicá-lo ou bloqueá-lo.",
+      "cost": "Corre a cada acerto. Mantém pequeno o que vem a seguir.",
       "example": "«Jogador vai ser ferido» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -9276,6 +9729,7 @@
     },
     "dmg~block": {
       "title": "Bloquear dano",
+      "help": "O dano não acontece. Só num fluxo de «Jogador vai ser ferido».",
       "example": "Quando um jogador vai ser ferido, «Bloquear dano» é executado.",
       "in": {
         "exec": {
@@ -9290,6 +9744,7 @@
     },
     "dmg~scale": {
       "title": "Multiplicar dano",
+      "help": "Multiplica o dano (0.5 corta-o para metade). Só num fluxo de «Jogador vai ser ferido».",
       "example": "Quando um jogador vai ser ferido, «Multiplicar dano» é executado.",
       "in": {
         "exec": {
@@ -9314,6 +9769,7 @@
     },
     "dmg~set": {
       "title": "Definir dano",
+      "help": "Define o dano como este valor. Só num fluxo de «Jogador vai ser ferido».",
       "example": "Quando um jogador vai ser ferido, «Definir dano» é executado.",
       "in": {
         "exec": {
@@ -9338,6 +9794,7 @@
     },
     "player~no_fall": {
       "title": "Sem dano de queda",
+      "help": "Evita que um jogador sofra dano de queda: sempre, ou só na próxima aterragem (uma largada do ar).",
       "example": "Quando um jogador faz spawn, «Sem dano de queda» é executado.",
       "in": {
         "exec": {
@@ -9367,6 +9824,7 @@
     },
     "player~down": {
       "title": "Deixar caído",
+      "help": "Um jogador que acabou de morrer fica caído onde tombou: um colega de equipa (ou de squad) a manter USAR premido sobre ele durante alguns segundos trá-lo de volta; se ninguém o fizer a tempo, fica de fora. Os bots vêm ajudar.",
       "example": "Quando um jogador faz spawn, «Deixar caído» é executado.",
       "in": {
         "exec": {
@@ -9399,6 +9857,7 @@
     },
     "comp~revive_pay": {
       "title": "Pagamento por reanimar",
+      "help": "Dinheiro por levantar um colega de equipa (os jogadores caídos dos componentes: Last Stand, Battle Royale), uma vez por queda, nunca por te levantares a ti próprio; os bots também recebem. 0: desligado.",
       "example": "Quando uma ronda começa, «Pagamento por reanimar» é executado.",
       "in": {
         "exec": {
@@ -9423,6 +9882,7 @@
     },
     "player~is_downed": {
       "title": "Está caído?",
+      "help": "O jogador está caído (à espera de ser reanimado)?",
       "example": "Quando um jogador faz spawn, «Está caído?» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -9439,6 +9899,7 @@
     },
     "event~player_revived": {
       "title": "Jogador reanimado",
+      "help": "Executado quando um jogador caído é trazido de volta.",
       "example": "«Jogador reanimado» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -9456,6 +9917,7 @@
     },
     "event~down_timeout": {
       "title": "Jogador caído ficou de fora",
+      "help": "Executado quando ninguém reanimou a tempo um jogador caído.",
       "example": "«Jogador caído ficou de fora» mostra na consola do servidor o que devolve.",
       "out": {
         "then": {
@@ -9469,6 +9931,7 @@
     },
     "squad~set": {
       "title": "Definir squad",
+      "help": "Põe um jogador num squad (1 a 32; 0 nenhum). Os colegas de squad estão do mesmo lado para os bots, e não se podem ferir a não ser que o fogo amigo no squad esteja ligado.",
       "example": "Quando um jogador faz spawn, «Definir squad» é executado.",
       "in": {
         "exec": {
@@ -9497,6 +9960,7 @@
     },
     "squad~get": {
       "title": "Squad do jogador",
+      "help": "O squad em que um jogador está (0 nenhum).",
       "example": "Quando um jogador faz spawn, «Squad do jogador» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -9513,6 +9977,7 @@
     },
     "squad~alive": {
       "title": "Squads restantes",
+      "help": "Quantos squads ainda têm alguém vivo (um jogador vivo sem squad conta como um).",
       "example": "Quando uma ronda começa, «Squads restantes» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -9523,6 +9988,7 @@
     },
     "squad~friendly_fire": {
       "title": "Fogo amigo no squad",
+      "help": "Se os colegas de squad se podem ferir uns aos outros.",
       "example": "Quando uma ronda começa, «Fogo amigo no squad» é executado.",
       "in": {
         "exec": {
@@ -9547,6 +10013,7 @@
     },
     "buy~where": {
       "title": "Compras",
+      "help": "Onde os jogadores podem comprar: em qualquer lado, só nas zonas de compra, ou em lado nenhum.",
       "example": "Quando uma ronda começa, «Compras» é executado.",
       "in": {
         "exec": {
@@ -9572,6 +10039,7 @@
     },
     "buy~allow": {
       "title": "Permitir compras",
+      "help": "Deixa os jogadores comprar só algumas coisas (ou tudo outra vez).",
       "example": "Quando uma ronda começa, «Permitir compras» é executado.",
       "in": {
         "exec": {
@@ -9602,6 +10070,7 @@
     },
     "save~get": {
       "title": "Valor guardado",
+      "help": "Um número guardado para este jogador entre mapas, reinícios e crashes (0 até ser definido). Cada modo tem o seu ficheiro.",
       "example": "Quando um jogador faz spawn, «Valor guardado» é lido e mostrado na consola do servidor.",
       "in": {
         "player": {
@@ -9624,6 +10093,7 @@
     },
     "save~set": {
       "title": "Guardar valor",
+      "help": "Guarda um número para este jogador entre mapas e reinícios.",
       "example": "Quando um jogador faz spawn, «Guardar valor» é executado.",
       "in": {
         "exec": {
@@ -9656,6 +10126,7 @@
     },
     "save~add": {
       "title": "Somar ao guardado",
+      "help": "Soma a um número guardado (um menos subtrai).",
       "example": "Quando um jogador faz spawn, «Somar ao guardado» é executado.",
       "in": {
         "exec": {
@@ -9688,6 +10159,7 @@
     },
     "clock~set": {
       "title": "Definir relógio da ronda",
+      "help": "Põe a correr o relógio de ronda próprio do modo: estes segundos, mostrados no relógio da ronda de todos. Quando chega a 0, corre «Tempo da ronda acabou» (o limite de tempo do próprio jogo fica desligado enquanto corre).",
       "example": "Quando uma ronda começa, «Definir relógio da ronda» é executado.",
       "in": {
         "exec": {
@@ -9712,6 +10184,7 @@
     },
     "clock~add": {
       "title": "Somar tempo à ronda",
+      "help": "Soma segundos ao relógio de ronda do modo (um menos subtrai).",
       "example": "Quando uma ronda começa, «Somar tempo à ronda» é executado.",
       "in": {
         "exec": {
@@ -9736,6 +10209,7 @@
     },
     "clock~pause": {
       "title": "Pausar relógio da ronda",
+      "help": "Para ou retoma o relógio de ronda do modo.",
       "example": "Quando uma ronda começa, «Pausar relógio da ronda» é executado.",
       "in": {
         "exec": {
@@ -9760,6 +10234,7 @@
     },
     "clock~left": {
       "title": "Tempo restante da ronda",
+      "help": "Segundos que faltam no relógio de ronda do modo (0 quando não está a correr).",
       "example": "Quando uma ronda começa, «Tempo restante da ronda» é lido e mostrado na consola do servidor.",
       "out": {
         "out": {
@@ -9770,6 +10245,7 @@
     },
     "player~launch": {
       "title": "Lançar para cima",
+      "help": "Atira um jogador vivo diretamente para cima (com gravidade baixa e «Sem dano de queda», uma largada do céu).",
       "example": "Quando um jogador faz spawn, «Lançar para cima» é executado.",
       "in": {
         "exec": {
@@ -9798,6 +10274,7 @@
     },
     "event~time_up": {
       "title": "Tempo da ronda acabou",
+      "help": "Executado quando o relógio de ronda do modo chega a 0.",
       "out": {
         "then": {
           "help": "Continua quando termina."
@@ -9806,6 +10283,7 @@
     },
     "fn~entry": {
       "title": "Entrada da função",
+      "help": "Onde uma função começa. As saídas dela são as entradas da função (adiciona-as em «Detalhes»).",
       "out": {
         "then": {
           "help": "Continua quando termina."
@@ -9814,6 +10292,7 @@
     },
     "fn~return": {
       "title": "Node de retorno",
+      "help": "Termina a função e devolve as saídas dela (adiciona-as em «Detalhes»).",
       "in": {
         "exec": {
           "help": "Executa este node."
@@ -9822,6 +10301,7 @@
     },
     "fn~call": {
       "title": "Chamar",
+      "help": "Executa uma função (com o grafo dela) e depois continua com as saídas.",
       "in": {
         "exec": {
           "help": "Executa este node."
@@ -9841,6 +10321,7 @@
     },
     "fn~call_pure": {
       "title": "Chamar pura",
+      "help": "Calcula as saídas de uma função pura onde são usadas (sem pins de fluxo).",
       "params": {
         "func": {
           "label": "Função",
@@ -9849,13 +10330,16 @@
       }
     },
     "macro~entry": {
-      "title": "Entrada da macro"
+      "title": "Entrada da macro",
+      "help": "Onde uma macro começa: as entradas dela (fluxo e valores)."
     },
     "macro~exit": {
-      "title": "Saída da macro"
+      "title": "Saída da macro",
+      "help": "Onde uma macro acaba: as saídas dela (fluxo e valores)."
     },
     "macro~use": {
       "title": "Macro",
+      "help": "O grafo de uma macro, copiado para aqui quando o modo é criado.",
       "params": {
         "macro": {
           "label": "Macro",
@@ -9865,6 +10349,8 @@
     },
     "flow~sequence": {
       "title": "Sequência",
+      "help": "Executa cada saída por ordem, de cima para baixo.",
+      "more": "Até 32 saídas: carrega em «+ Adicionar pin» no node (ou define «Saídas» em «Detalhes»); o menos ao lado tira a última quando nada lhe está ligado.",
       "example": "Quando uma ronda começa, «Sequência» é executado.",
       "in": {
         "exec": {
@@ -9873,10 +10359,12 @@
       },
       "out": {
         "then0": {
-          "label": "Depois 0"
+          "label": "Depois 0",
+          "help": "Executado por ordem, depois das saídas acima."
         },
         "then1": {
-          "label": "Depois 1"
+          "label": "Depois 1",
+          "help": "Executado por ordem, depois das saídas acima."
         }
       },
       "params": {
@@ -9888,13 +10376,15 @@
     },
     "flow~do_once": {
       "title": "Fazer uma vez",
+      "help": "Deixa passar o fluxo só da primeira vez, até «Repor».",
       "example": "Quando uma ronda começa, «Fazer uma vez» é executado.",
       "in": {
         "exec": {
           "help": "Executa este node."
         },
         "reset": {
-          "label": "Repor"
+          "label": "Repor",
+          "help": "Deixa-o correr outra vez."
         }
       },
       "out": {
@@ -9912,16 +10402,19 @@
     },
     "flow~do_n": {
       "title": "Fazer N vezes",
+      "help": "Deixa passar o fluxo N vezes, até «Repor».",
       "example": "Quando uma ronda começa, «Fazer N vezes» é executado e o resultado é mostrado.",
       "in": {
         "exec": {
           "help": "Executa este node."
         },
         "reset": {
-          "label": "Repor"
+          "label": "Repor",
+          "help": "Deixa-o correr outra vez."
         },
         "n": {
-          "label": "N"
+          "label": "N",
+          "help": "Quantas vezes deixa passar o fluxo. Deixa vazio para usar o valor definido no node."
         }
       },
       "out": {
@@ -9943,6 +10436,7 @@
     },
     "flow~gate": {
       "title": "Portão",
+      "help": "O fluxo que entra em «Entrar» só passa enquanto o portão está aberto.",
       "example": "Quando uma ronda começa, «Portão» é executado.",
       "in": {
         "exec": {
@@ -9950,7 +10444,8 @@
           "help": "Executa este node."
         },
         "open": {
-          "label": "Aberta"
+          "label": "Aberta",
+          "help": "Abre o portão."
         },
         "close": {
           "label": "Fechar"
@@ -10367,7 +10862,8 @@
       },
       "out": {
         "each": {
-          "label": "A cada vez"
+          "label": "A cada vez",
+          "help": "Executado uma vez por cada elemento."
         },
         "creature": {
           "label": "Criatura",
@@ -10842,7 +11338,8 @@
       },
       "out": {
         "each": {
-          "label": "A cada vez"
+          "label": "A cada vez",
+          "help": "Executado uma vez por cada elemento."
         },
         "row": {
           "label": "Linha",
@@ -11004,7 +11501,8 @@
           "help": "Executa este node."
         },
         "value": {
-          "label": "Valor"
+          "label": "Valor",
+          "help": "O valor. Opcional."
         }
       },
       "out": {
@@ -11108,7 +11606,8 @@
       "example": "Quando uma ronda começa, «É jogador?» é lido e mostrado na consola do servidor.",
       "in": {
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Opcional."
         }
       },
       "out": {
@@ -11123,7 +11622,8 @@
       "example": "Quando uma ronda começa, «É criatura?» é lido e mostrado na consola do servidor.",
       "in": {
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Opcional."
         }
       },
       "out": {
@@ -11377,7 +11877,8 @@
       "example": "Quando uma ronda começa, «Contém texto?» é lido e mostrado na consola do servidor.",
       "in": {
         "a": {
-          "label": "Texto"
+          "label": "Texto",
+          "help": "O texto. Precisa de um fio."
         },
         "b": {
           "label": "Procurar",
@@ -11402,7 +11903,8 @@
       "example": "Quando uma ronda começa, «Comprimento do texto» é lido e mostrado na consola do servidor.",
       "in": {
         "a": {
-          "label": "Texto"
+          "label": "Texto",
+          "help": "O texto. Precisa de um fio."
         }
       },
       "out": {
@@ -11417,7 +11919,8 @@
       "example": "Quando uma ronda começa, «Texto para número» é lido e mostrado na consola do servidor.",
       "in": {
         "a": {
-          "label": "Texto"
+          "label": "Texto",
+          "help": "O texto. Precisa de um fio."
         }
       },
       "out": {
@@ -11460,7 +11963,8 @@
           "help": "Marcador: uma entidade (algo no mapa)."
         },
         "pos": {
-          "label": "Posição"
+          "label": "Posição",
+          "help": "A posição."
         },
         "found": {
           "label": "Encontrado",
@@ -11504,10 +12008,12 @@
       },
       "out": {
         "text": {
-          "label": "Texto"
+          "label": "Texto",
+          "help": "O texto."
         },
         "num": {
-          "label": "Número"
+          "label": "Número",
+          "help": "O número."
         }
       },
       "params": {
@@ -11526,7 +12032,8 @@
       },
       "out": {
         "each": {
-          "label": "A cada vez"
+          "label": "A cada vez",
+          "help": "Executado uma vez por cada elemento."
         },
         "entity": {
           "label": "Marcador",
@@ -11772,12 +12279,14 @@
       "example": "Quando uma ronda começa, «Obter transform da entidade» é lido e mostrado na consola do servidor.",
       "in": {
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
         "pos": {
-          "label": "Posição"
+          "label": "Posição",
+          "help": "A posição."
         },
         "angles": {
           "label": "Rotação",
@@ -11804,7 +12313,8 @@
           "help": "No chão: sim ou não."
         },
         "transform": {
-          "label": "Transform"
+          "label": "Transform",
+          "help": "O transform."
         }
       }
     },
@@ -11813,7 +12323,8 @@
       "example": "Quando uma ronda começa, «Obter posição da entidade» é lido e mostrado na consola do servidor.",
       "in": {
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
@@ -11827,7 +12338,8 @@
       "example": "Quando uma ronda começa, «Obter rotação da entidade» é lido e mostrado na consola do servidor.",
       "in": {
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
@@ -11898,7 +12410,8 @@
       "example": "Quando uma ronda começa, «Posição da entidade» é lido e mostrado na consola do servidor.",
       "in": {
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
@@ -11919,7 +12432,8 @@
           "help": "O jogador. Precisa de um fio."
         },
         "at": {
-          "label": "Posição"
+          "label": "Posição",
+          "help": "A posição. Precisa de um fio."
         }
       },
       "out": {
@@ -13545,7 +14059,8 @@
           "help": "O jogador. Precisa de um fio."
         },
         "text": {
-          "label": "Texto"
+          "label": "Texto",
+          "help": "O texto. Deixa vazio para usar o valor definido no node."
         }
       },
       "out": {
@@ -13590,7 +14105,8 @@
           "help": "Executa este node."
         },
         "value": {
-          "label": "Número"
+          "label": "Número",
+          "help": "O número. Deixa vazio para usar o valor definido no node."
         },
         "text": {
           "label": "Texto"
@@ -13629,7 +14145,8 @@
       },
       "out": {
         "each": {
-          "label": "A cada vez"
+          "label": "A cada vez",
+          "help": "Executado uma vez por cada elemento."
         },
         "rank": {
           "label": "Classificação"
@@ -13665,12 +14182,14 @@
       "example": "Quando uma ronda começa, «Obter posição do osso» é lido e mostrado na consola do servidor.",
       "in": {
         "ent": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
         "pos": {
-          "label": "Posição"
+          "label": "Posição",
+          "help": "A posição."
         },
         "angles": {
           "label": "Ângulos"
@@ -13694,12 +14213,14 @@
       "example": "Quando uma ronda começa, «Obter posição do attachment» é lido e mostrado na consola do servidor.",
       "in": {
         "ent": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
         "pos": {
-          "label": "Posição"
+          "label": "Posição",
+          "help": "A posição."
         },
         "angles": {
           "label": "Ângulos",
@@ -13761,7 +14282,8 @@
           "help": "Executa este node."
         },
         "ent": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
@@ -13793,7 +14315,8 @@
           "help": "Executa este node."
         },
         "ent": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
@@ -13840,7 +14363,8 @@
           "help": "Executa este node."
         },
         "ent": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
@@ -13864,7 +14388,8 @@
       "example": "Quando uma ronda começa, «Vida da entidade» é lido e mostrado na consola do servidor.",
       "in": {
         "ent": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
@@ -13882,7 +14407,8 @@
           "help": "Executa este node."
         },
         "ent": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         },
         "hp": {
           "label": "Vida",
@@ -13912,7 +14438,8 @@
           "help": "Executa este node."
         },
         "pos": {
-          "label": "Posição"
+          "label": "Posição",
+          "help": "A posição."
         },
         "angles": {
           "label": "Rotação",
@@ -13932,10 +14459,12 @@
           "help": "Continua quando termina."
         },
         "spawned": {
-          "label": "Criado"
+          "label": "Criado",
+          "help": "Executado quando já existe (com novas tentativas, talvez mais tarde)."
         },
         "failed": {
-          "label": "Falhou"
+          "label": "Falhou",
+          "help": "Executado quando desiste."
         },
         "out": {
           "label": "Entidade",
@@ -14017,7 +14546,8 @@
           "help": "Volume: uma entidade (algo no mapa). Precisa de um fio."
         },
         "ent": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
@@ -14081,7 +14611,8 @@
           "help": "Continua quando termina."
         },
         "entity": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade."
         },
         "other": {
           "label": "Outro",
@@ -14150,7 +14681,8 @@
           "help": "Executa este node."
         },
         "pos": {
-          "label": "Posição"
+          "label": "Posição",
+          "help": "A posição."
         },
         "at_ent": {
           "label": "Na entidade",
@@ -14308,7 +14840,8 @@
       "example": "Quando uma ronda começa, «Obter propriedade da entidade» é lido e mostrado na consola do servidor.",
       "in": {
         "ent": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
@@ -14350,7 +14883,8 @@
           "help": "Executa este node."
         },
         "ent": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         },
         "value": {
           "label": "Valor",
@@ -14446,7 +14980,8 @@
           "help": "Jogador (vazio: todos): um jogador. Opcional."
         },
         "value": {
-          "label": "Valor"
+          "label": "Valor",
+          "help": "O valor. Opcional."
         }
       },
       "out": {
@@ -14506,7 +15041,8 @@
           "help": "Jogador (vazio: todos): um jogador. Opcional."
         },
         "value": {
-          "label": "Valor"
+          "label": "Valor",
+          "help": "O valor. Opcional."
         },
         "of": {
           "label": "Cor de",
@@ -14708,7 +15244,8 @@
           "help": "Tipo: texto."
         },
         "pos": {
-          "label": "Posição"
+          "label": "Posição",
+          "help": "A posição."
         }
       },
       "params": {
@@ -14744,7 +15281,8 @@
           "help": "Tipo: texto."
         },
         "pos": {
-          "label": "Posição"
+          "label": "Posição",
+          "help": "A posição."
         }
       },
       "params": {
@@ -14796,7 +15334,8 @@
           "help": "Executa este node."
         },
         "ent": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         },
         "number": {
           "label": "Número da sequência",
@@ -14839,7 +15378,8 @@
           "help": "Executa este node."
         },
         "ent": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         },
         "to": {
           "label": "Pai",
@@ -14881,7 +15421,8 @@
           "help": "Executa este node."
         },
         "ent": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
@@ -14908,7 +15449,8 @@
           "help": "Nome da entidade: texto."
         },
         "entity": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade."
         },
         "activator": {
           "label": "Ativador",
@@ -15293,7 +15835,8 @@
           "label": "Chegou"
         },
         "failed": {
-          "label": "Falhou"
+          "label": "Falhou",
+          "help": "Executado quando desiste."
         }
       },
       "params": {
@@ -15338,7 +15881,8 @@
           "label": "Terminou"
         },
         "failed": {
-          "label": "Falhou"
+          "label": "Falhou",
+          "help": "Executado quando desiste."
         }
       },
       "params": {
@@ -15835,7 +16379,8 @@
           "help": "Em: uma entidade (algo no mapa). Opcional."
         },
         "pos": {
-          "label": "Posição"
+          "label": "Posição",
+          "help": "A posição. Opcional."
         }
       },
       "out": {
@@ -15892,7 +16437,8 @@
           "help": "Em: uma entidade (algo no mapa). Opcional."
         },
         "pos": {
-          "label": "Posição"
+          "label": "Posição",
+          "help": "A posição. Opcional."
         },
         "viewer": {
           "label": "Quem vê",
@@ -16308,7 +16854,8 @@
           "help": "Tom: um número. Deixa vazio para usar o valor definido no node."
         },
         "sound": {
-          "label": "Som"
+          "label": "Som",
+          "help": "O som. Deixa vazio para usar o valor definido no node."
         }
       },
       "out": {
@@ -16365,7 +16912,8 @@
           "help": "Tom: um número. Deixa vazio para usar o valor definido no node."
         },
         "sound": {
-          "label": "Som"
+          "label": "Som",
+          "help": "O som. Deixa vazio para usar o valor definido no node."
         }
       },
       "out": {
@@ -16418,7 +16966,8 @@
           "help": "Tom: um número. Deixa vazio para usar o valor definido no node."
         },
         "sound": {
-          "label": "Som"
+          "label": "Som",
+          "help": "O som. Deixa vazio para usar o valor definido no node."
         }
       },
       "out": {
@@ -16492,7 +17041,8 @@
           "help": "Tocar de novo a cada (segundos): um número. Deixa vazio para usar o valor definido no node."
         },
         "sound": {
-          "label": "Som"
+          "label": "Som",
+          "help": "O som. Deixa vazio para usar o valor definido no node."
         }
       },
       "out": {
@@ -16545,7 +17095,8 @@
           "help": "Handle do loop: uma entidade (algo no mapa). Opcional."
         },
         "ent": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Opcional."
         },
         "player": {
           "label": "Jogador",
@@ -16623,13 +17174,16 @@
           "help": "Continua quando termina."
         },
         "out": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade."
         },
         "spawned": {
-          "label": "Criado"
+          "label": "Criado",
+          "help": "Executado quando já existe (com novas tentativas, talvez mais tarde)."
         },
         "failed": {
-          "label": "Falhou"
+          "label": "Falhou",
+          "help": "Executado quando desiste."
         },
         "ok": {
           "label": "Sucesso",
@@ -16679,7 +17233,7 @@
           "help": "Escolhida entre as peças deste modo."
         },
         "copy_rot": {
-          "label": "Virar para onde a entidade «Na entidade» está virada",
+          "label": "Mesma orientação que a entidade",
           "help": "Ligado ou desligado."
         },
         "scale": {
@@ -16770,13 +17324,16 @@
           "help": "Continua quando termina."
         },
         "out": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade."
         },
         "spawned": {
-          "label": "Criado"
+          "label": "Criado",
+          "help": "Executado quando já existe (com novas tentativas, talvez mais tarde)."
         },
         "failed": {
-          "label": "Falhou"
+          "label": "Falhou",
+          "help": "Executado quando desiste."
         },
         "ok": {
           "label": "Sucesso",
@@ -16837,7 +17394,7 @@
           "help": "Um número de 0 a 600. Um fio ligado ao pin com o mesmo nome tem prioridade."
         },
         "copy_rot": {
-          "label": "Virar para onde a entidade «Na entidade» está virada",
+          "label": "Mesma orientação que a entidade",
           "help": "Ligado ou desligado."
         },
         "scale": {
@@ -16926,7 +17483,8 @@
       },
       "out": {
         "out": {
-          "label": "Jogador"
+          "label": "Jogador",
+          "help": "O jogador."
         },
         "dist": {
           "label": "Distância",
@@ -17010,7 +17568,8 @@
       },
       "out": {
         "out": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade."
         },
         "dist": {
           "label": "Distância",
@@ -17333,7 +17892,8 @@
       "title": "Dividir texto",
       "in": {
         "a": {
-          "label": "Texto"
+          "label": "Texto",
+          "help": "O texto. Precisa de um fio."
         },
         "sep": {
           "label": "Separador",
@@ -17358,7 +17918,8 @@
       "example": "Quando uma ronda começa, «Substituir texto» é lido e mostrado na consola do servidor.",
       "in": {
         "a": {
-          "label": "Texto"
+          "label": "Texto",
+          "help": "O texto. Precisa de um fio."
         },
         "find": {
           "label": "Procurar",
@@ -17390,7 +17951,8 @@
       "example": "Quando uma ronda começa, «Excerto do texto» é lido e mostrado na consola do servidor.",
       "in": {
         "a": {
-          "label": "Texto"
+          "label": "Texto",
+          "help": "O texto. Precisa de um fio."
         },
         "start": {
           "label": "Início",
@@ -17422,7 +17984,8 @@
       "example": "Quando uma ronda começa, «Maiúsculas» é lido e mostrado na consola do servidor.",
       "in": {
         "a": {
-          "label": "Texto"
+          "label": "Texto",
+          "help": "O texto. Precisa de um fio."
         }
       },
       "out": {
@@ -17436,7 +17999,8 @@
       "example": "Quando uma ronda começa, «Minúsculas» é lido e mostrado na consola do servidor.",
       "in": {
         "a": {
-          "label": "Texto"
+          "label": "Texto",
+          "help": "O texto. Precisa de um fio."
         }
       },
       "out": {
@@ -17450,7 +18014,8 @@
       "example": "Quando uma ronda começa, «Aparar texto» é lido e mostrado na consola do servidor.",
       "in": {
         "a": {
-          "label": "Texto"
+          "label": "Texto",
+          "help": "O texto. Precisa de um fio."
         }
       },
       "out": {
@@ -17464,7 +18029,8 @@
       "example": "Quando uma ronda começa, «Começa por» é lido e mostrado na consola do servidor.",
       "in": {
         "a": {
-          "label": "Texto"
+          "label": "Texto",
+          "help": "O texto. Precisa de um fio."
         },
         "b": {
           "label": "Início",
@@ -17489,7 +18055,8 @@
       "example": "Quando uma ronda começa, «Termina em» é lido e mostrado na consola do servidor.",
       "in": {
         "a": {
-          "label": "Texto"
+          "label": "Texto",
+          "help": "O texto. Precisa de um fio."
         },
         "b": {
           "label": "Fim",
@@ -18087,13 +18654,15 @@
     },
     "flow~multi_gate": {
       "title": "Portão múltiplo",
+      "more": "Até 32 saídas: carrega em «+ Adicionar pin» no node (ou define «Saídas» em «Detalhes»); o menos ao lado tira a última quando nada lhe está ligado.",
       "example": "Quando uma ronda começa, «Portão múltiplo» é executado.",
       "in": {
         "exec": {
           "help": "Executa este node."
         },
         "reset": {
-          "label": "Repor"
+          "label": "Repor",
+          "help": "Deixa-o correr outra vez."
         }
       },
       "out": {
@@ -18131,7 +18700,8 @@
           "help": "Executa este node."
         },
         "reset": {
-          "label": "Repor"
+          "label": "Repor",
+          "help": "Deixa-o correr outra vez."
         },
         "reset_player": {
           "label": "Repor jogador"
@@ -18288,7 +18858,8 @@
           "help": "Executa este node."
         },
         "pos": {
-          "label": "Posição"
+          "label": "Posição",
+          "help": "A posição. Precisa de um fio."
         }
       },
       "out": {
@@ -18328,7 +18899,8 @@
           "help": "Executa este node."
         },
         "text": {
-          "label": "Texto"
+          "label": "Texto",
+          "help": "O texto. Deixa vazio para usar o valor definido no node."
         }
       },
       "out": {
@@ -18458,15 +19030,18 @@
           "help": "Executa este node."
         },
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
         "ok": {
-          "label": "Sucesso"
+          "label": "Sucesso",
+          "help": "Executado quando é."
         },
         "fail": {
-          "label": "Falhou"
+          "label": "Falhou",
+          "help": "Executado quando não é."
         },
         "out": {
           "label": "NPC",
@@ -18482,15 +19057,18 @@
           "help": "Executa este node."
         },
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
         "ok": {
-          "label": "Sucesso"
+          "label": "Sucesso",
+          "help": "Executado quando é."
         },
         "fail": {
-          "label": "Falhou"
+          "label": "Falhou",
+          "help": "Executado quando não é."
         },
         "out": {
           "label": "Projétil"
@@ -18505,15 +19083,18 @@
           "help": "Executa este node."
         },
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
         "ok": {
-          "label": "Sucesso"
+          "label": "Sucesso",
+          "help": "Executado quando é."
         },
         "fail": {
-          "label": "Falhou"
+          "label": "Falhou",
+          "help": "Executado quando não é."
         },
         "out": {
           "label": "Trigger volume"
@@ -18528,15 +19109,18 @@
           "help": "Executa este node."
         },
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
         "ok": {
-          "label": "Sucesso"
+          "label": "Sucesso",
+          "help": "Executado quando é."
         },
         "fail": {
-          "label": "Falhou"
+          "label": "Falhou",
+          "help": "Executado quando não é."
         },
         "out": {
           "label": "Marcador de objetivo"
@@ -18551,15 +19135,18 @@
           "help": "Executa este node."
         },
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         }
       },
       "out": {
         "ok": {
-          "label": "Sucesso"
+          "label": "Sucesso",
+          "help": "Executado quando é."
         },
         "fail": {
-          "label": "Falhou"
+          "label": "Falhou",
+          "help": "Executado quando não é."
         },
         "out": {
           "label": "Componente"
@@ -18573,7 +19160,8 @@
           "help": "Executa este node."
         },
         "in": {
-          "label": "Entidade"
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
         },
         "transform": {
           "label": "Transform"
