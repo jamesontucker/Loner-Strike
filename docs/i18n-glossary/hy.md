@@ -268,3 +268,37 @@ infinitive («Սահմանել առողջությունը», «Տալ զենք»
 «Ոչ», Each «Յուրաքանչյուրի համար», Done «Ավարտված», Result «Արդյունք», Value «Արժեք». Programming
 keywords stay (For, While, Switch, Lerp, sin/cos). Radio lines and Half-Life track names stay
 English. Bot command examples (go b, rush a) stay English.
+
+## Settled while translating (2026-12-05)
+
+| English | Հայերեն | Notes |
+|---|---|---|
+| demo recording / record | գրանցում / գրանցել | not ձայնագրում (that is audio: voice, announcer takes) |
+| Rules option names in sentences | quoted as the option shows | Ֆիքսված, Լրացնել սերվերը, Ամեն մարդու համար, Նվազագույն, Միայն ռադիո, Թունավոր, Ընկերական, Պարզ, Յուրովի, Հիմնականում, Միշտ, Թաքնված / Խառը / Բացահայտ (hack level), Ինչպես հավելվածում |
+| Bots answer your chat / Welcome screen | Բոտերը պատասխանում են քո չաթին / Ողջույնի էկրան | setting names (GMS_*) |
+| Who can join / Anyone with the address / Listed on Steam | Ով կարող է միանալ / Հասցեն ունեցող ցանկացածը / Steam-ի ցուցակում | |
+| Website, downloads & Discord (tab) | Կայք, ներբեռնումներ և Discord | |
+| Spectators & demos (tab) / Health / Overview | Հանդիսատեսներ և դեմոներ / Վիճակ / Ակնարկ | |
+| Rotation & extras | Ռոտացիա և այլն | sidebar and server tab |
+| Push to talk / Always on | Սեղմիր և խոսիր / Միշտ միացված | |
+| Play (audio preview) | Նվագարկել | |
+| activity log lines | 3rd person past: Գործարկեց սերվերը, Բան տվեց… | |
+| claim (roles) | հաստատում / հաստատել | |
+| checksum / sharing certificate | ստուգիչ գումար / կիսման վկայագիր | |
+| grappling hook / parachute | կեռիկ / պարաշյուտ | |
+| spawn gear / reserved slot | սկզբնական հանդերձանք / ամրագրված սլոթ | |
+| key (entity key/value) | բանալի / արժեք | keyboard key = ստեղն |
+| Inspector / Outline / Content browser | Ինսպեկտոր / Կառուցվածք / Բովանդակության դիտարկիչ | editor panels |
+| Hollow / Carve / Merge (brush ops) | Դատարկել / Փորել / Միավորել | |
+| dock / float (panels) | ամրացնել / առանձնացնել | |
+| shear | թեքել (shear) | |
+| Timer (Studio pin/type) | ժամաչափ | Countdown Հետհաշվարկ, Delay Ուշացում |
+| trigger | թրիգեր | trigger volume թրիգերի գոտի |
+| cast nodes (As Player) | Որպես խաղացող | |
+| Rotation (transform) | Կողմնորոշում | yaw stays պտույտ |
+| pickup | բոնուս | |
+| Ease In / Ease Out / Linear | Սահուն սկիզբ / Սահուն ավարտ / Գծային | |
+| Radar (overview picture) | ռադար (overview) | Radar maker Ռադարի ստեղծիչ |
+| Crosshair builder words | կրոսհեյր, զգայունություն, net graph, rate (kept) | |
+| units in game settings | 5 վրկ, 10 րոպ, «… անց» for "after" | |
+| AWP whore / AWPer | AWP-ամոլ / AWP-շնիկ | pub slang kept, not sanitized |
