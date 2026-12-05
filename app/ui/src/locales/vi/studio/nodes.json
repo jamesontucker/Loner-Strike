@@ -10637,7 +10637,7 @@
           "help": "Chạy một lần cho mỗi bước."
         },
         "item": {
-          "label": "Món đồ",
+          "label": "Phần tử",
           "help": "Phần tử: kiểu đặt ở Chứa."
         },
         "index": {
@@ -11048,7 +11048,7 @@
           "help": "Một cái tên, đúng như map hoặc game biết nó (chữ cái, chữ số, _ . -)."
         },
         "then": {
-          "label": "Tiếp",
+          "label": "Sau đó",
           "help": "Chọn một: Canh giữ ở đó, Săn tiếp.",
           "choices": {
             "guard": "Canh giữ ở đó",
@@ -11411,7 +11411,7 @@
           "help": "Hàng: một số."
         },
         "key": {
-          "label": "Key",
+          "label": "Khóa",
           "help": "Khóa: giá trị bất kỳ."
         },
         "then": {
@@ -12112,9 +12112,9 @@
       }
     },
     "marker~get": {
-      "title": "Key của điểm đánh dấu",
-      "help": "Một key mà map đặt trên điểm đánh dấu (mặc định của bộ kit nếu map bỏ trống), dạng văn bản và dạng số.",
-      "example": "Khi một round bắt đầu, “Key của điểm đánh dấu” được đọc và in ra console của server.",
+      "title": "Khóa của điểm đánh dấu",
+      "help": "Một khóa mà map đặt trên điểm đánh dấu (mặc định của bộ kit nếu map bỏ trống), dạng văn bản và dạng số.",
+      "example": "Khi một round bắt đầu, “Khóa của điểm đánh dấu” được đọc và in ra console của server.",
       "in": {
         "in": {
           "label": "Điểm đánh dấu",
@@ -12133,7 +12133,7 @@
       },
       "params": {
         "key": {
-          "label": "Key",
+          "label": "Khóa",
           "help": "Một cái tên, đúng như map hoặc game biết nó (chữ cái, chữ số, _ . -)."
         }
       }
@@ -12772,7 +12772,7 @@
           "help": "Mảng: một danh sách thuộc kiểu đặt ở Chứa. Cần nối dây."
         },
         "item": {
-          "label": "Món đồ",
+          "label": "Phần tử",
           "help": "Phần tử: kiểu đặt ở Chứa. Không bắt buộc."
         }
       },
@@ -12804,7 +12804,7 @@
           "help": "Mảng: một danh sách thuộc kiểu đặt ở Chứa. Cần nối dây."
         },
         "item": {
-          "label": "Món đồ",
+          "label": "Phần tử",
           "help": "Phần tử: kiểu đặt ở Chứa. Không bắt buộc."
         },
         "at": {
@@ -12840,7 +12840,7 @@
           "help": "Mảng: một danh sách thuộc kiểu đặt ở Chứa. Cần nối dây."
         },
         "item": {
-          "label": "Món đồ",
+          "label": "Phần tử",
           "help": "Phần tử: kiểu đặt ở Chứa. Không bắt buộc."
         }
       },
@@ -12908,7 +12908,7 @@
           "help": "Chỉ số: một số. Để trống để dùng thiết lập của node."
         },
         "item": {
-          "label": "Món đồ",
+          "label": "Phần tử",
           "help": "Phần tử: kiểu đặt ở Chứa. Không bắt buộc."
         }
       },
@@ -13069,7 +13069,7 @@
           "help": "Mảng: một danh sách thuộc kiểu đặt ở Chứa. Cần nối dây."
         },
         "item": {
-          "label": "Món đồ",
+          "label": "Phần tử",
           "help": "Phần tử: kiểu đặt ở Chứa. Không bắt buộc."
         }
       },
@@ -13095,7 +13095,7 @@
           "help": "Mảng: một danh sách thuộc kiểu đặt ở Chứa. Cần nối dây."
         },
         "item": {
-          "label": "Món đồ",
+          "label": "Phần tử",
           "help": "Phần tử: kiểu đặt ở Chứa. Không bắt buộc."
         }
       },
@@ -13142,11 +13142,11 @@
           "help": "Chạy node này."
         },
         "map": {
-          "label": "Map",
+          "label": "Bảng ánh xạ",
           "help": "Bảng ánh xạ. Cần nối dây."
         },
         "key": {
-          "label": "Key",
+          "label": "Khóa",
           "help": "Khóa. Không bắt buộc."
         },
         "value": {
@@ -13183,11 +13183,11 @@
           "help": "Chạy node này."
         },
         "map": {
-          "label": "Map",
+          "label": "Bảng ánh xạ",
           "help": "Bảng ánh xạ. Cần nối dây."
         },
         "key": {
-          "label": "Key",
+          "label": "Khóa",
           "help": "Khóa. Không bắt buộc."
         }
       },
@@ -13220,7 +13220,7 @@
           "help": "Chạy node này."
         },
         "map": {
-          "label": "Map",
+          "label": "Bảng ánh xạ",
           "help": "Bảng ánh xạ. Cần nối dây."
         }
       },
@@ -13250,11 +13250,11 @@
       "help": "Giá trị dưới một khóa, và khóa đó có tồn tại không.",
       "in": {
         "map": {
-          "label": "Map",
+          "label": "Bảng ánh xạ",
           "help": "Bảng ánh xạ. Cần nối dây."
         },
         "key": {
-          "label": "Key",
+          "label": "Khóa",
           "help": "Khóa. Không bắt buộc."
         }
       },
@@ -13289,11 +13289,11 @@
       "help": "Khóa có trong bảng ánh xạ không?",
       "in": {
         "map": {
-          "label": "Map",
+          "label": "Bảng ánh xạ",
           "help": "Bảng ánh xạ. Cần nối dây."
         },
         "key": {
-          "label": "Key",
+          "label": "Khóa",
           "help": "Khóa. Không bắt buộc."
         }
       },
@@ -13324,7 +13324,7 @@
       "help": "Một bảng ánh xạ có bao nhiêu khóa.",
       "in": {
         "map": {
-          "label": "Map",
+          "label": "Bảng ánh xạ",
           "help": "Bảng ánh xạ. Cần nối dây."
         }
       },
@@ -13355,13 +13355,13 @@
       "help": "Một mảng gồm các khóa của bảng ánh xạ (người chơi đã rời đi bị bỏ qua).",
       "in": {
         "map": {
-          "label": "Map",
+          "label": "Bảng ánh xạ",
           "help": "Bảng ánh xạ. Cần nối dây."
         }
       },
       "out": {
         "out": {
-          "label": "Các key",
+          "label": "Các khóa",
           "help": "Khóa: một danh sách thuộc kiểu khóa đặt ở Khóa."
         }
       },
@@ -13386,7 +13386,7 @@
       "help": "Một mảng gồm các giá trị của bảng ánh xạ.",
       "in": {
         "map": {
-          "label": "Map",
+          "label": "Bảng ánh xạ",
           "help": "Bảng ánh xạ. Cần nối dây."
         }
       },
@@ -13692,7 +13692,7 @@
       },
       "params": {
         "tag": {
-          "label": "Thẻ",
+          "label": "Nhãn",
           "help": "Chọn một: Không có (theo game), VIP, Bom, Chết.",
           "choices": {
             "none": "Không có (theo game)",
@@ -13836,7 +13836,7 @@
           }
         },
         "loop": {
-          "label": "Lặp lại",
+          "label": "Lặp",
           "help": "Bật hoặc tắt."
         }
       }
@@ -13983,7 +13983,7 @@
       },
       "params": {
         "key": {
-          "label": "Key",
+          "label": "Phím",
           "help": "Một cái tên, đúng như map hoặc game biết nó (chữ cái, chữ số, _ . -)."
         },
         "command": {
@@ -14662,6 +14662,7 @@
     "col~takes_damage": {
       "title": "Entity nhận sát thương",
       "help": "Một prop hoặc NPC có thể bị thương (bật) hay không (tắt). Không dùng cho người chơi (“Bất tử” là của họ).",
+      "example": "Khi một round bắt đầu, “Entity nhận sát thương” chạy và kết quả được in ra.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -14682,11 +14683,15 @@
       },
       "params": {
         "on": {
+          "label": "Nhận sát thương",
           "help": "Bật hoặc tắt."
         }
       }
     },
     "col~health": {
+      "title": "Máu entity",
+      "help": "Máu của một entity (prop, NPC, sinh vật, người chơi).",
+      "example": "Khi một round bắt đầu, “Máu entity” được đọc và in ra console của server.",
       "in": {
         "ent": {
           "label": "Entity",
@@ -14701,6 +14706,9 @@
       }
     },
     "col~set_health": {
+      "title": "Đặt máu entity",
+      "help": "Đặt máu cho một prop hoặc NPC (tối thiểu 1; muốn phá nó thì dùng sát thương hoặc xóa). Không dùng cho người chơi (“Đặt máu” là của họ).",
+      "example": "Khi một round bắt đầu, “Đặt máu entity” chạy và kết quả được in ra.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -14725,11 +14733,15 @@
       },
       "params": {
         "hp": {
-          "label": "Máu"
+          "label": "Máu",
+          "help": "Một số từ 1 đến 1e+06. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         }
       }
     },
     "vol~spawn": {
+      "title": "Tạo khối trigger",
+      "help": "Một hộp hoặc khối cầu vô hình cho biết ai đi vào và đi ra (“Bắt đầu chồng lấn”, “Kết thúc chồng lấn”). Vị trí: một Vị trí, hoặc Tại entity cộng Độ lệch cục bộ (X tiến, Y phải, Z lên theo hướng của nó) - khi gắn vào, nó đi theo entity và xoay cùng entity. Góc xoay (ngẩng, hướng, nghiêng) xoay hộp; khối cầu bỏ qua nó. Kích thước là thiết lập riêng; Vận tốc và Tỉ lệ không áp dụng (khối không tự di chuyển). Ai được tính: người chơi, sinh vật hoặc bất kỳ thứ gì. Kiểm tra mười lần mỗi giây (mỗi khối một lượt tìm). Đặt tên để “Người chơi chạm trigger” và các sự kiện chồng lấn nhận ra nó. Tiếp chạy ngay dù có chuyện gì; Đã tạo hoặc Thất bại cho biết kết quả, và Lý do thất bại cho biết vì sao (hết slot entity; chạm giới hạn: “Số khối trigger cùng lúc” trong Giới hạn; hoặc đầu vào sai: Tại entity không còn và không có Vị trí). Nó không đặc, nên không bao giờ kiểm tra chỗ đặt.",
+      "example": "Khi một round bắt đầu, “Tạo khối trigger” chạy và kết quả được in ra.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -14745,6 +14757,10 @@
         "at_ent": {
           "label": "Tại entity",
           "help": "Tại entity: một entity (một vật trong map). Không bắt buộc."
+        },
+        "offset": {
+          "label": "Độ lệch cục bộ",
+          "help": "Độ lệch cục bộ: một vị trí hoặc hướng (X, Y, Z). Không bắt buộc."
         }
       },
       "out": {
@@ -14760,7 +14776,8 @@
           "help": "Chạy khi nó bỏ cuộc."
         },
         "out": {
-          "label": "Entity"
+          "label": "Entity",
+          "help": "Entity: một entity khối trigger (handle Khối trigger)."
         },
         "ok": {
           "label": "Thành công",
@@ -14772,6 +14789,39 @@
         }
       },
       "params": {
+        "shape": {
+          "label": "Hình dạng",
+          "help": "Chọn một: Hộp, Khối cầu.",
+          "choices": {
+            "box": "Hộp",
+            "sphere": "Khối cầu"
+          }
+        },
+        "sx": {
+          "label": "Rộng (hộp)",
+          "help": "Một số từ 8 đến 8192."
+        },
+        "sy": {
+          "label": "Sâu (hộp)",
+          "help": "Một số từ 8 đến 8192."
+        },
+        "sz": {
+          "label": "Cao (hộp)",
+          "help": "Một số từ 8 đến 8192."
+        },
+        "radius": {
+          "label": "Bán kính (khối cầu)",
+          "help": "Một số từ 8 đến 4096."
+        },
+        "filter": {
+          "label": "Ai được tính",
+          "help": "Chọn một: Người chơi, Sinh vật, Bất kỳ thứ gì.",
+          "choices": {
+            "players": "Người chơi",
+            "creatures": "Sinh vật",
+            "any": "Bất kỳ thứ gì"
+          }
+        },
         "name": {
           "label": "Tên",
           "help": "Một cái tên, đúng như map hoặc game biết nó (chữ cái, chữ số, _ . -)."
@@ -14779,9 +14829,16 @@
       }
     },
     "vol~remove": {
+      "title": "Xóa khối trigger",
+      "help": "Xóa một khối trigger (ai đang ở trong sẽ nhận “Kết thúc chồng lấn”).",
+      "example": "Khi một round bắt đầu, “Xóa khối trigger” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
+        },
+        "volume": {
+          "label": "Khối",
+          "help": "Khối: một entity (một vật trong map). Cần nối dây."
         }
       },
       "out": {
@@ -14791,44 +14848,78 @@
       }
     },
     "vol~is_overlapping": {
+      "title": "Đang chồng lấn?",
+      "help": "Entity này (người chơi, sinh vật...) có đang ở trong khối trigger ngay lúc này không (và thuộc loại bộ lọc của khối tính)?",
+      "example": "Khi một round bắt đầu, “Đang chồng lấn?” được đọc và in ra console của server.",
       "in": {
+        "volume": {
+          "label": "Khối",
+          "help": "Khối: một entity (một vật trong map). Cần nối dây."
+        },
         "ent": {
           "label": "Entity",
           "help": "Entity. Cần nối dây."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Đang chồng lấn",
+          "help": "Đang chồng lấn: có hoặc không."
+        }
       }
     },
     "vol~on_begin": {
+      "title": "Bắt đầu chồng lấn",
+      "help": "Chạy khi thứ mà bộ lọc của khối tính đi vào một khối trigger (“Tạo khối trigger”). Tên: chỉ các khối có tên này (trống: bất kỳ).",
+      "example": "“Bắt đầu chồng lấn” in ra console của server những gì nó trả về.",
       "out": {
         "then": {
           "help": "Chạy tiếp khi xong."
         },
+        "volume": {
+          "label": "Khối",
+          "help": "Khối: một entity (một vật trong map)."
+        },
         "who": {
-          "label": "Ai"
+          "label": "Ai",
+          "help": "Ai: một entity (một vật trong map)."
         }
       },
       "params": {
         "name": {
+          "label": "Tên khối",
           "help": "Một cái tên, đúng như map hoặc game biết nó (chữ cái, chữ số, _ . -)."
         }
       }
     },
     "vol~on_end": {
+      "title": "Kết thúc chồng lấn",
+      "help": "Chạy khi có thứ rời khỏi một khối trigger (hoặc khối bị xóa, hoặc nó chết hay rời server khi đang ở trong). Tên: chỉ các khối có tên này (trống: bất kỳ).",
+      "example": "“Kết thúc chồng lấn” in ra console của server những gì nó trả về.",
       "out": {
         "then": {
           "help": "Chạy tiếp khi xong."
         },
+        "volume": {
+          "label": "Khối",
+          "help": "Khối: một entity (một vật trong map)."
+        },
         "who": {
-          "label": "Ai"
+          "label": "Ai",
+          "help": "Ai: một entity (một vật trong map)."
         }
       },
       "params": {
         "name": {
+          "label": "Tên khối",
           "help": "Một cái tên, đúng như map hoặc game biết nó (chữ cái, chữ số, _ . -)."
         }
       }
     },
     "col~on_touch": {
+      "title": "Entity bị chạm",
+      "help": "Chạy khi một entity chạm vào một entity khác (prop, vật thể bay, NPC, sinh vật, người chơi; không tính tường và sàn của map). Tên: chỉ entity có tên này (trống: bất kỳ). Chỉ lần chạm đầu tiên mỗi N giây cho mỗi entity (người chơi đứng trên prop sẽ chạm nó mỗi khung hình).",
+      "example": "“Entity bị chạm” in ra console của server những gì nó trả về.",
       "out": {
         "then": {
           "help": "Chạy tiếp khi xong."
@@ -14836,23 +14927,37 @@
         "entity": {
           "label": "Entity",
           "help": "Entity."
+        },
+        "other": {
+          "label": "Vật kia",
+          "help": "Vật kia: một entity (một vật trong map)."
         }
       },
       "params": {
         "name": {
+          "label": "Tên entity",
           "help": "Một cái tên, đúng như map hoặc game biết nó (chữ cái, chữ số, _ . -)."
         },
         "secs": {
+          "label": "Chỉ lần chạm đầu tiên mỗi (giây)",
           "help": "Một số từ 0,1 đến 60."
         }
       }
     },
     "col~on_bullet": {
+      "title": "Đạn trúng",
+      "help": "Chạy ở chỗ phát bắn trúng: người bắn, vị trí trúng, pháp tuyến của bề mặt, thứ bị trúng (một entity, hoặc Môi trường), vũ khí và, nếu trúng người chơi, trúng chỗ nào (đầu, ngực...). Tối đa một lần cho mỗi người bắn mỗi N giây (súng tự động và shotgun sẽ làm ngập nó).",
+      "example": "“Đạn trúng” in ra console của server những gì nó trả về.",
       "out": {
         "then": {
           "help": "Chạy tiếp khi xong."
         },
+        "shooter": {
+          "label": "Người bắn",
+          "help": "Người bắn: một người chơi."
+        },
         "pos": {
+          "label": "Vị trí trúng",
           "help": "Vị trí trúng: một vị trí hoặc hướng (X, Y, Z)."
         },
         "normal": {
@@ -14860,9 +14965,11 @@
           "help": "Pháp tuyến: một vị trí hoặc hướng (X, Y, Z)."
         },
         "hit": {
+          "label": "Entity bị trúng",
           "help": "Entity bị trúng: một entity (một vật trong map)."
         },
         "world": {
+          "label": "Trúng môi trường",
           "help": "Trúng môi trường: có hoặc không."
         },
         "weapon": {
@@ -14873,9 +14980,18 @@
           "label": "Trúng chỗ nào",
           "help": "Trúng chỗ nào: văn bản."
         }
+      },
+      "params": {
+        "secs": {
+          "label": "Tối đa một lần cho mỗi người bắn mỗi (giây)",
+          "help": "Một số từ 0,05 đến 10."
+        }
       }
     },
     "bots~avoid": {
+      "title": "Bot tránh khu vực",
+      "help": "Đánh dấu một chỗ bot tránh xa: một Vị trí với bán kính, hoặc Tại entity (đi theo nó: người mang đồ, người chơi đang cháy, một khối trigger; kết thúc khi thứ đó không còn). Độ mạnh 1-10: từ 5 trở lên bot không đứng trong đó, thấp hơn thì chỉ tìm đường vòng quanh. Số giây: 0 là đến khi “Bot thôi tránh”. Bot nào: mọi bot, hoặc bot của một đội (đội của chính người mang có thể được loại ra). Cùng thẻ đó lần nữa sẽ dời hoặc đổi nó. Bộ não bot giữ tối đa 32 vùng cùng lúc.",
+      "example": "Khi một round bắt đầu, “Bot tránh khu vực” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -14900,17 +15016,22 @@
           "help": "Một cái tên, đúng như map hoặc game biết nó (chữ cái, chữ số, _ . -)."
         },
         "radius": {
-          "label": "Bán kính"
+          "label": "Bán kính",
+          "help": "Một số từ 16 đến 4096."
         },
         "strength": {
           "label": "Độ mạnh",
           "help": "Một số từ 1 đến 10."
         },
         "secs": {
+          "label": "Số giây (0: đến khi dừng)",
           "help": "Một số từ 0 đến 3600."
         },
         "team": {
+          "label": "Bot nào",
+          "help": "Chọn một: Mọi bot, Bot Khủng bố, Bot Chống khủng bố.",
           "choices": {
+            "all": "Mọi bot",
             "t": "Bot Khủng bố",
             "ct": "Bot Chống khủng bố"
           }
@@ -14918,6 +15039,9 @@
       }
     },
     "bots~avoid_stop": {
+      "title": "Bot thôi tránh",
+      "help": "Bot thôi tránh chỗ có thẻ này (“Bot tránh khu vực”).",
+      "example": "Khi một round bắt đầu, “Bot thôi tránh” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -14936,6 +15060,9 @@
       }
     },
     "col~on_landed": {
+      "title": "Người chơi tiếp đất",
+      "help": "Chạy khi một người chơi tiếp đất sau khi rơi: họ rơi nhanh cỡ nào (unit mỗi giây; trên 580 là mất máu) và sát thương rơi mà game gây ra (0 nếu có “Không mất máu khi rơi”, hoặc khi tắt sát thương khi rơi). Những cú nhảy nhỏ không tính.",
+      "example": "“Người chơi tiếp đất” in ra console của server những gì nó trả về.",
       "out": {
         "then": {
           "help": "Chạy tiếp khi xong."
@@ -14944,6 +15071,10 @@
           "label": "Người chơi",
           "help": "Người chơi."
         },
+        "speed": {
+          "label": "Tốc độ rơi",
+          "help": "Tốc độ rơi: một số."
+        },
         "damage": {
           "label": "Sát thương",
           "help": "Sát thương: một số."
@@ -14951,11 +15082,15 @@
       },
       "params": {
         "min": {
+          "label": "Chỉ cú rơi nhanh hơn",
           "help": "Một số từ 0 đến 2000."
         }
       }
     },
     "damage~deal": {
+      "title": "Gây sát thương",
+      "help": "Gây sát thương cho một người chơi hoặc bất kỳ entity nào có thể bị thương (vật phá được, NPC, sinh vật) theo Lượng, như thể Kẻ tấn công gây ra: kill, kill feed, điểm và “Người chơi bị thương” / “Người chơi bị hạ” vẫn tính như thường. Không có Kẻ tấn công: do môi trường. Loại là kiểu sát thương được tính (cháy, rơi...); Vùng trúng là trúng chỗ nào (trúng đầu hiện headshot trên kill feed; lượng sát thương không bị nhân). Giáp đỡ phần của nó trừ khi bật “Bỏ qua giáp”.",
+      "example": "Khi một round bắt đầu, “Gây sát thương” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -14965,7 +15100,8 @@
           "help": "Mục tiêu: một entity (một vật trong map). Cần nối dây."
         },
         "attacker": {
-          "label": "Kẻ tấn công"
+          "label": "Kẻ tấn công",
+          "help": "Kẻ tấn công: một người chơi. Không bắt buộc."
         },
         "amount": {
           "label": "Lượng",
@@ -14983,17 +15119,45 @@
           "help": "Một số từ 0 đến 10000. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
         "kind": {
-          "label": "Loại"
+          "label": "Loại",
+          "help": "Chọn một: Chung, Đạn, Chém (dao), Cháy, Nổ, Rơi, Điện giật, Đè bẹp, Độc, Đóng băng.",
+          "choices": {
+            "generic": "Chung",
+            "bullet": "Đạn",
+            "slash": "Chém (dao)",
+            "burn": "Cháy",
+            "blast": "Nổ",
+            "fall": "Rơi",
+            "shock": "Điện giật",
+            "crush": "Đè bẹp",
+            "poison": "Độc",
+            "freeze": "Đóng băng"
+          }
         },
         "zone": {
-          "label": "Vùng trúng"
+          "label": "Vùng trúng",
+          "help": "Chọn một: Bất kỳ đâu (chung), Đầu, Ngực, Bụng, Tay trái, Tay phải, Chân trái, Chân phải.",
+          "choices": {
+            "generic": "Bất kỳ đâu (chung)",
+            "head": "Đầu",
+            "chest": "Ngực",
+            "stomach": "Bụng",
+            "leftarm": "Tay trái",
+            "rightarm": "Tay phải",
+            "leftleg": "Chân trái",
+            "rightleg": "Chân phải"
+          }
         },
         "armor": {
+          "label": "Bỏ qua giáp",
           "help": "Bật hoặc tắt."
         }
       }
     },
     "ent~prop_get": {
+      "title": "Lấy thuộc tính entity",
+      "help": "Đọc một thuộc tính của bất kỳ entity nào (prop, NPC, entity của map, người chơi): chế độ render, hiệu ứng, màu, mức render, skin, body, tỉ lệ, trọng lực, kiểu di chuyển, va chạm, máu hoặc tốc độ hoạt ảnh. Giá trị là con số game lưu (chế độ render và tương tự được đánh số như trong trình sửa map); Màu là đỏ, xanh lá, xanh dương.",
+      "example": "Khi một round bắt đầu, “Lấy thuộc tính entity” được đọc và in ra console của server.",
       "in": {
         "ent": {
           "label": "Entity",
@@ -15006,11 +15170,35 @@
           "help": "Giá trị: một số."
         },
         "color": {
-          "label": "Màu"
+          "label": "Màu",
+          "help": "Màu: một vị trí hoặc hướng (X, Y, Z)."
+        }
+      },
+      "params": {
+        "field": {
+          "label": "Thuộc tính",
+          "help": "Chọn một: Chế độ render, Hiệu ứng render, Màu, Mức render (0-255), Skin, Body (submodel), Tỉ lệ (sprite, model), Trọng lực, Kiểu di chuyển, Va chạm, Máu, Tốc độ hoạt ảnh.",
+          "choices": {
+            "rendermode": "Chế độ render",
+            "renderfx": "Hiệu ứng render",
+            "color": "Màu",
+            "amount": "Mức render (0-255)",
+            "skin": "Skin",
+            "body": "Body (submodel)",
+            "scale": "Tỉ lệ (sprite, model)",
+            "gravity": "Trọng lực",
+            "movetype": "Kiểu di chuyển",
+            "solid": "Va chạm",
+            "health": "Máu",
+            "framerate": "Tốc độ hoạt ảnh"
+          }
         }
       }
     },
     "ent~prop_set": {
+      "title": "Đặt thuộc tính entity",
+      "help": "Đổi một thuộc tính của bất kỳ entity nào: chế độ render, hiệu ứng và màu (để prop và NPC phát sáng hoặc mờ dần), mức render, skin, body, tỉ lệ, trọng lực, kiểu di chuyển, va chạm, máu hoặc tốc độ hoạt ảnh. Giá trị dành cho thuộc tính dạng số; Chọn dành cho thuộc tính có tên (chế độ render, hiệu ứng, kiểu di chuyển, va chạm); Màu cho màu. Người chơi: render, màu, skin, body, trọng lực và máu dùng được ở đây; kiểu di chuyển và va chạm thì giữ nguyên của họ (dùng “Noclip”, “Đóng băng”).",
+      "example": "Khi một round bắt đầu, “Đặt thuộc tính entity” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -15024,7 +15212,8 @@
           "help": "Giá trị: một số. Để trống để dùng thiết lập của node."
         },
         "color": {
-          "label": "Màu"
+          "label": "Màu",
+          "help": "Màu: một vị trí hoặc hướng (X, Y, Z). Không bắt buộc."
         }
       },
       "out": {
@@ -15033,8 +15222,58 @@
         }
       },
       "params": {
+        "field": {
+          "label": "Thuộc tính",
+          "help": "Chọn một: Chế độ render, Hiệu ứng render, Màu, Mức render (0-255), Skin, Body (submodel), Tỉ lệ (sprite, model), Trọng lực, Kiểu di chuyển, Va chạm, Máu, Tốc độ hoạt ảnh.",
+          "choices": {
+            "rendermode": "Chế độ render",
+            "renderfx": "Hiệu ứng render",
+            "color": "Màu",
+            "amount": "Mức render (0-255)",
+            "skin": "Skin",
+            "body": "Body (submodel)",
+            "scale": "Tỉ lệ (sprite, model)",
+            "gravity": "Trọng lực",
+            "movetype": "Kiểu di chuyển",
+            "solid": "Va chạm",
+            "health": "Máu",
+            "framerate": "Tốc độ hoạt ảnh"
+          }
+        },
         "value": {
-          "label": "Giá trị"
+          "label": "Giá trị",
+          "help": "Một số từ -10000 đến 10000. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
+        "pick": {
+          "label": "Chọn",
+          "help": "Chọn một: Chế độ render: Bình thường, Chế độ render: Màu, Chế độ render: Texture (trong suốt), Chế độ render: Phát sáng (sprite), Chế độ render: Đặc (cắt viền), Chế độ render: Cộng sáng (sáng, trong suốt), Hiệu ứng: Không, Hiệu ứng: Nhịp sáng, Hiệu ứng: Nhịp sáng nhanh, Hiệu ứng: Mờ dần chậm, Hiệu ứng: Nhấp nháy nhanh, Hiệu ứng: Chập chờn và 13 mục khác.",
+          "choices": {
+            "normal": "Chế độ render: Bình thường",
+            "color": "Chế độ render: Màu",
+            "texture": "Chế độ render: Texture (trong suốt)",
+            "glow": "Chế độ render: Phát sáng (sprite)",
+            "solid": "Chế độ render: Đặc (cắt viền)",
+            "additive": "Chế độ render: Cộng sáng (sáng, trong suốt)",
+            "fx_none": "Hiệu ứng: Không",
+            "fx_pulse": "Hiệu ứng: Nhịp sáng",
+            "fx_pulsefast": "Hiệu ứng: Nhịp sáng nhanh",
+            "fx_fadeslow": "Hiệu ứng: Mờ dần chậm",
+            "fx_strobe": "Hiệu ứng: Nhấp nháy nhanh",
+            "fx_flicker": "Hiệu ứng: Chập chờn",
+            "fx_hologram": "Hiệu ứng: Hologram",
+            "fx_glowshell": "Hiệu ứng: Vỏ phát sáng",
+            "fx_distort": "Hiệu ứng: Méo hình",
+            "mv_none": "Kiểu di chuyển: Không (đứng yên)",
+            "mv_toss": "Kiểu di chuyển: Rơi",
+            "mv_bounce": "Kiểu di chuyển: Rơi và nảy",
+            "mv_fly": "Kiểu di chuyển: Bay (không trọng lực)",
+            "mv_flymissile": "Kiểu di chuyển: Bay, va vào vật",
+            "mv_noclip": "Kiểu di chuyển: Xuyên tường",
+            "mv_step": "Kiểu di chuyển: Bước trên sàn",
+            "so_not": "Va chạm: Không đặc",
+            "so_trigger": "Va chạm: Chỉ cảm nhận chạm",
+            "so_box": "Va chạm: Đặc"
+          }
         },
         "r": {
           "label": "Đỏ",
@@ -15051,6 +15290,9 @@
       }
     },
     "msg~big_hud": {
+      "title": "Chữ HUD lớn",
+      "help": "Chữ lớn trên màn hình (director HUD: lớn hơn chữ HUD, có ô riêng), cho một người chơi hoặc mọi người, tại một vị trí (X và Y từ 0 đến 1; -1 là canh giữa), theo một màu, kèm hiệu ứng, trong vài giây. Giá trị nối dây vào sẽ đứng sau chữ.",
+      "example": "Khi một round bắt đầu, “Chữ HUD lớn” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -15074,6 +15316,14 @@
           "label": "Văn bản",
           "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường."
         },
+        "x": {
+          "label": "X (-1: giữa)",
+          "help": "Một số từ -1 đến 1."
+        },
+        "y": {
+          "label": "Y (-1: giữa)",
+          "help": "Một số từ -1 đến 1."
+        },
         "r": {
           "label": "Đỏ",
           "help": "Một số từ 0 đến 255."
@@ -15086,12 +15336,25 @@
           "label": "Xanh dương",
           "help": "Một số từ 0 đến 255."
         },
+        "effect": {
+          "label": "Hiệu ứng",
+          "help": "Chọn một: Hiện dần và mờ dần, Chập chờn, Gõ từng chữ.",
+          "choices": {
+            "fade": "Hiện dần và mờ dần",
+            "flicker": "Chập chờn",
+            "type": "Gõ từng chữ"
+          }
+        },
         "seconds": {
-          "label": "Số giây"
+          "label": "Số giây",
+          "help": "Một số từ 0,5 đến 30."
         }
       }
     },
     "msg~color_chat": {
+      "title": "Chat có màu",
+      "help": "Một dòng chat có màu, cho một người chơi hoặc mọi người: Thẻ màu xanh lá đứng trước (trống: không có), rồi chữ theo màu đội (đỏ, xanh dương, xám, hoặc màu của người chơi nối vào “Màu của”), xanh lá, hoặc màu vàng thường lệ. Giá trị nối dây vào sẽ đứng sau chữ; mã màu trong tên hoặc chữ của người chơi không bao giờ lọt qua.",
+      "example": "Khi một round bắt đầu, “Chat có màu” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -15103,6 +15366,10 @@
         "value": {
           "label": "Giá trị",
           "help": "Giá trị. Không bắt buộc."
+        },
+        "of": {
+          "label": "Màu của",
+          "help": "Màu của: một người chơi. Không bắt buộc."
         }
       },
       "out": {
@@ -15121,13 +15388,22 @@
         },
         "color": {
           "label": "Màu",
+          "help": "Chọn một: Màu đội của họ, Đỏ (Khủng bố), Xanh dương (Chống khủng bố), Xám, Xanh lá, Vàng (bình thường).",
           "choices": {
-            "green": "Xanh lá"
+            "team": "Màu đội của họ",
+            "red": "Đỏ (Khủng bố)",
+            "blue": "Xanh dương (Chống khủng bố)",
+            "gray": "Xám",
+            "green": "Xanh lá",
+            "normal": "Vàng (bình thường)"
           }
         }
       }
     },
     "player~move_state": {
+      "title": "Trạng thái di chuyển",
+      "help": "Người chơi đang làm gì với đôi chân: trên mặt đất, đang ngồi, dưới nước (và sâu cỡ nào: 0 khô, 1 tới chân, 2 tới hông, 3 ngập), trên thang, và nhanh cỡ nào (theo mặt đất, và lên hoặc xuống: đang rơi là số âm).",
+      "example": "Khi một người chơi spawn, “Trạng thái di chuyển” được đọc và in ra console của server.",
       "in": {
         "player": {
           "label": "Người chơi",
@@ -15143,13 +15419,32 @@
           "label": "Đang ngồi",
           "help": "Đang ngồi: có hoặc không."
         },
+        "water": {
+          "label": "Dưới nước",
+          "help": "Dưới nước: có hoặc không."
+        },
+        "level": {
+          "label": "Mực nước",
+          "help": "Mực nước: một số."
+        },
+        "ladder": {
+          "label": "Trên thang",
+          "help": "Trên thang: có hoặc không."
+        },
         "speed": {
           "label": "Tốc độ",
           "help": "Tốc độ: một số."
+        },
+        "vspeed": {
+          "label": "Tốc độ dọc",
+          "help": "Tốc độ dọc: một số."
         }
       }
     },
     "player~push": {
+      "title": "Đẩy",
+      "help": "Đẩy một người chơi hoặc một entity: theo hướng họ ngắm, hướng họ quay mặt (phẳng), theo Hướng được nối dây, ra xa một Điểm, hoặc thẳng lên, theo Độ mạnh (unit mỗi giây). Cộng thêm giữ tốc độ hiện có và cộng vào; Thay thế thì đặt lại. Nâng lên thêm một chút lực đẩy lên để người đứng trên mặt đất không bị ma sát giữ lại. Bệ nhảy, lướt, đẩy lùi.",
+      "example": "Khi một round bắt đầu, “Đẩy” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -15162,8 +15457,13 @@
           "label": "Hướng",
           "help": "Hướng: một vị trí hoặc hướng (X, Y, Z). Không bắt buộc."
         },
+        "point": {
+          "label": "Ra xa điểm",
+          "help": "Ra xa điểm: một vị trí hoặc hướng (X, Y, Z). Không bắt buộc."
+        },
         "strength": {
-          "label": "Độ mạnh"
+          "label": "Độ mạnh",
+          "help": "Độ mạnh: một số. Để trống để dùng thiết lập của node."
         }
       },
       "out": {
@@ -15172,18 +15472,39 @@
         }
       },
       "params": {
+        "along": {
+          "label": "Theo",
+          "help": "Chọn một: Hướng họ ngắm, Hướng họ quay mặt (phẳng), Theo Hướng, Ra xa Điểm, Thẳng lên.",
+          "choices": {
+            "aim": "Hướng họ ngắm",
+            "facing": "Hướng họ quay mặt (phẳng)",
+            "dir": "Theo Hướng",
+            "away": "Ra xa Điểm",
+            "up": "Thẳng lên"
+          }
+        },
         "strength": {
-          "label": "Độ mạnh"
+          "label": "Độ mạnh",
+          "help": "Một số từ 0 đến 3000. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
         "lift": {
+          "label": "Nâng lên",
           "help": "Một số từ 0 đến 1000."
         },
         "how": {
-          "label": "Cách"
+          "label": "Cách",
+          "help": "Chọn một: Cộng thêm vào tốc độ, Thay thế tốc độ.",
+          "choices": {
+            "add": "Cộng thêm vào tốc độ",
+            "replace": "Thay thế tốc độ"
+          }
         }
       }
     },
     "player~jump_rules": {
+      "title": "Luật nhảy",
+      "help": "Luật nhảy cho một người chơi (hoặc mọi người): chặn nhảy hoặc ngồi, nhảy thêm trên không (nhảy đôi và hơn nữa), và bhop tự động (giữ phím nhảy để nhảy liên tục không bị chậm). Game của họ tự đoán trước các động tác gốc, nên cú nhảy bị chặn có thể trông như một cú nhún nhỏ trên màn hình của họ.",
+      "example": "Khi một round bắt đầu, “Luật nhảy” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -15200,29 +15521,50 @@
       },
       "params": {
         "nojump": {
+          "label": "Chặn nhảy",
           "help": "Bật hoặc tắt."
         },
         "noduck": {
+          "label": "Chặn ngồi",
           "help": "Bật hoặc tắt."
         },
         "air": {
+          "label": "Số lần nhảy thêm trên không",
           "help": "Một số từ 0 đến 10."
         },
+        "power": {
+          "label": "Lực nhảy trên không",
+          "help": "Một số từ 100 đến 1000."
+        },
         "bhop": {
+          "label": "Bhop tự động",
           "help": "Bật hoặc tắt."
         },
         "reset_death": {
+          "label": "Về bình thường khi chết",
           "help": "Bật hoặc tắt."
         },
         "reset_round": {
+          "label": "Về bình thường khi sang round mới",
           "help": "Bật hoặc tắt."
         }
       }
     },
     "event~grenade_thrown": {
+      "title": "Đã ném lựu đạn",
+      "help": "Chạy khi một người chơi ném lựu đạn: ai ném, quả lựu đạn (một entity: “Đặt ngòi lựu đạn”, “Đẩy”, “Xóa entity” dùng được với nó), loại nào và ở đâu. Loại: chỉ loại đó.",
+      "example": "“Đã ném lựu đạn” in ra console của server những gì nó trả về.",
       "out": {
         "then": {
           "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Người ném",
+          "help": "Người ném: một người chơi."
+        },
+        "grenade": {
+          "label": "Lựu đạn",
+          "help": "Lựu đạn: một entity (một vật trong map)."
         },
         "kind": {
           "label": "Loại",
@@ -15235,14 +15577,32 @@
       },
       "params": {
         "type": {
-          "label": "Loại"
+          "label": "Loại",
+          "help": "Chọn một: Lựu đạn bất kỳ, Lựu đạn HE, Flash, Lựu đạn khói.",
+          "choices": {
+            "any": "Lựu đạn bất kỳ",
+            "he": "Lựu đạn HE",
+            "flash": "Flash",
+            "smoke": "Lựu đạn khói"
+          }
         }
       }
     },
     "event~grenade_exploded": {
+      "title": "Lựu đạn đã nổ",
+      "help": "Chạy khi một quả lựu đạn đã ném phát nổ (lựu đạn khói thì khi bắt đầu tỏa khói): ai ném, quả lựu đạn, loại nào và ở đâu. Loại: chỉ loại đó.",
+      "example": "“Lựu đạn đã nổ” in ra console của server những gì nó trả về.",
       "out": {
         "then": {
           "help": "Chạy tiếp khi xong."
+        },
+        "player": {
+          "label": "Người ném",
+          "help": "Người ném: một người chơi."
+        },
+        "grenade": {
+          "label": "Lựu đạn",
+          "help": "Lựu đạn: một entity (một vật trong map)."
         },
         "kind": {
           "label": "Loại",
@@ -15255,14 +15615,28 @@
       },
       "params": {
         "type": {
-          "label": "Loại"
+          "label": "Loại",
+          "help": "Chọn một: Lựu đạn bất kỳ, Lựu đạn HE, Flash, Lựu đạn khói.",
+          "choices": {
+            "any": "Lựu đạn bất kỳ",
+            "he": "Lựu đạn HE",
+            "flash": "Flash",
+            "smoke": "Lựu đạn khói"
+          }
         }
       }
     },
     "ent~grenade_fuse": {
+      "title": "Đặt ngòi lựu đạn",
+      "help": "Bao nhiêu giây nữa, tính từ lúc này, thì quả lựu đạn đã ném phát nổ (0: nổ ngay). Thứ gì không phải lựu đạn đã ném thì không bị đụng tới.",
+      "example": "Khi một round bắt đầu, “Đặt ngòi lựu đạn” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
+        },
+        "grenade": {
+          "label": "Lựu đạn",
+          "help": "Lựu đạn: một entity (một vật trong map). Cần nối dây."
         },
         "secs": {
           "label": "Giây",
@@ -15276,11 +15650,15 @@
       },
       "params": {
         "secs": {
-          "label": "Giây"
+          "label": "Giây",
+          "help": "Một số từ 0 đến 60. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         }
       }
     },
     "ent~play_anim": {
+      "title": "Phát hoạt ảnh",
+      "help": "Phát một hoạt ảnh (một sequence của model, theo tên hoặc số) trên một prop, một NPC hoặc bất kỳ entity model nào, theo một tốc độ (1 là bình thường), từ đầu hoặc không; Lặp phát lại hoạt ảnh một lần sau mỗi Độ dài giây (hoạt ảnh vốn lặp thì tự lặp). Người chơi, sinh vật và NPC đang đi được game tạo hoạt ảnh và sẽ đổi lại.",
+      "example": "Khi một round bắt đầu, “Phát hoạt ảnh” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -15288,6 +15666,10 @@
         "ent": {
           "label": "Entity",
           "help": "Entity. Cần nối dây."
+        },
+        "number": {
+          "label": "Số sequence",
+          "help": "Số sequence: một số. Không bắt buộc."
         }
       },
       "out": {
@@ -15297,24 +15679,31 @@
       },
       "params": {
         "sequence": {
+          "label": "Tên sequence",
           "help": "Một cái tên, đúng như map hoặc game biết nó (chữ cái, chữ số, _ . -)."
         },
         "rate": {
+          "label": "Tốc độ",
           "help": "Một số từ 0 đến 10."
         },
         "restart": {
+          "label": "Từ đầu",
           "help": "Bật hoặc tắt."
         },
         "loop": {
-          "label": "Lặp lại",
+          "label": "Lặp",
           "help": "Bật hoặc tắt."
         },
         "length": {
+          "label": "Độ dài (giây, cho Lặp)",
           "help": "Một số từ 0,1 đến 60."
         }
       }
     },
     "ent~attach": {
+      "title": "Gắn vào",
+      "help": "Cho một entity (prop, sprite, NPC) đi theo một người chơi hoặc entity khác, giữ một độ lệch (X tiến là theo thế giới, không theo hướng họ quay) hoặc, tại một điểm gắn trên model của họ (0 đến 3), đi theo điểm đó. Nó được thả ra khi “Tháo ra” chạy, khi vật mẹ bị xóa hoặc chết (nếu chọn), hoặc khi vật được gắn bị xóa.",
+      "example": "Khi một round bắt đầu, “Gắn vào” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -15322,6 +15711,14 @@
         "ent": {
           "label": "Entity",
           "help": "Entity. Cần nối dây."
+        },
+        "to": {
+          "label": "Vật mẹ",
+          "help": "Vật mẹ: một entity (một vật trong map). Cần nối dây."
+        },
+        "offset": {
+          "label": "Độ lệch",
+          "help": "Độ lệch: một vị trí hoặc hướng (X, Y, Z). Không bắt buộc."
         }
       },
       "out": {
@@ -15330,12 +15727,27 @@
         }
       },
       "params": {
+        "point": {
+          "label": "Đi theo",
+          "help": "Chọn một: Vị trí của nó (và hướng quay), Điểm gắn 0, Điểm gắn 1, Điểm gắn 2, Điểm gắn 3.",
+          "choices": {
+            "origin": "Vị trí của nó (và hướng quay)",
+            "a0": "Điểm gắn 0",
+            "a1": "Điểm gắn 1",
+            "a2": "Điểm gắn 2",
+            "a3": "Điểm gắn 3"
+          }
+        },
         "on_death": {
+          "label": "Thả ra khi vật mẹ chết",
           "help": "Bật hoặc tắt."
         }
       }
     },
     "ent~detach": {
+      "title": "Tháo ra",
+      "help": "Thả một entity đã gắn bằng “Gắn vào”; nó ở yên chỗ đó (hoặc rơi xuống, nếu bật Rơi).",
+      "example": "Khi một round bắt đầu, “Tháo ra” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -15352,27 +15764,47 @@
       },
       "params": {
         "fall": {
+          "label": "Rơi",
           "help": "Bật hoặc tắt."
         }
       }
     },
     "event~map_fired": {
+      "title": "Khi entity của map kích hoạt",
+      "help": "Chạy khi một entity có tên của map được kích hoạt (bởi nút, trigger, bộ hẹn giờ hoặc entity khác) hoặc được dùng: tên của nó, entity đó, ai gây ra (một người chơi, hoặc không ai) và entity đã kích hoạt nó. Tên: chỉ entity đó (trống: bất kỳ entity có tên nào). Logic của map điều khiển chế độ mà không cần ls_event.",
+      "example": "“Khi entity của map kích hoạt” in ra console của server những gì nó trả về.",
       "out": {
         "then": {
           "help": "Chạy tiếp khi xong."
         },
+        "name": {
+          "label": "Tên entity",
+          "help": "Tên entity: văn bản."
+        },
         "entity": {
           "label": "Entity",
           "help": "Entity."
+        },
+        "activator": {
+          "label": "Người kích hoạt",
+          "help": "Người kích hoạt: một người chơi."
+        },
+        "caller": {
+          "label": "Vật gọi",
+          "help": "Vật gọi: một entity (một vật trong map)."
         }
       },
       "params": {
         "name": {
+          "label": "Tên entity",
           "help": "Một cái tên, đúng như map hoặc game biết nó (chữ cái, chữ số, _ . -)."
         }
       }
     },
     "game~remove_objectives": {
+      "title": "Gỡ mục tiêu của map",
+      "help": "Gỡ bỏ các mục tiêu của map (đánh dấu cái nào): khu mua đồ, điểm đặt bom, con tin, khu giải cứu con tin, khu an toàn VIP, khu thoát. Game nhận ra ở round sau (không phát bom, không có con tin để cứu); khu mua đồ bị gỡ không chuyển sang mua đồ ở chỗ spawn. Tốt nhất là ở “Map bắt đầu”.",
+      "example": "Khi một round bắt đầu, “Gỡ mục tiêu của map” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -15385,34 +15817,62 @@
       },
       "params": {
         "buy": {
+          "label": "Khu mua đồ",
           "help": "Bật hoặc tắt."
         },
         "bomb": {
+          "label": "Điểm đặt bom",
           "help": "Bật hoặc tắt."
         },
         "hostages": {
+          "label": "Con tin",
           "help": "Bật hoặc tắt."
         },
         "rescue": {
+          "label": "Khu giải cứu",
           "help": "Bật hoặc tắt."
         },
         "vip": {
+          "label": "Khu an toàn VIP",
           "help": "Bật hoặc tắt."
         },
         "escape": {
+          "label": "Khu thoát",
           "help": "Bật hoặc tắt."
         }
       }
     },
     "game~map_type": {
+      "title": "Loại map",
+      "help": "Map hiện tại thuộc loại nào: bom (de_), con tin (cs_), VIP (as_), trốn thoát (es_) hoặc khác, dựa trên những gì nó có; và từng loại dạng có hoặc không.",
+      "example": "Khi một round bắt đầu, “Loại map” được đọc và in ra console của server.",
       "out": {
         "type": {
           "label": "Loại",
           "help": "Loại: văn bản."
+        },
+        "bomb": {
+          "label": "Có điểm đặt bom",
+          "help": "Có điểm đặt bom: có hoặc không."
+        },
+        "hostage": {
+          "label": "Có con tin",
+          "help": "Có con tin: có hoặc không."
+        },
+        "vip": {
+          "label": "Có khu VIP",
+          "help": "Có khu VIP: có hoặc không."
+        },
+        "escape": {
+          "label": "Có khu thoát",
+          "help": "Có khu thoát: có hoặc không."
         }
       }
     },
     "event~weapon_switched": {
+      "title": "Đã đổi vũ khí",
+      "help": "Chạy khi một người chơi rút một vũ khí ra (đổi súng, nhặt lên và cầm luôn, lúc spawn): người chơi, vũ khí mới và vũ khí trước đó (tên ngắn: ak47, knife; trống nếu không có), và entity vũ khí.",
+      "example": "“Đã đổi vũ khí” in ra console của server những gì nó trả về.",
       "out": {
         "then": {
           "help": "Chạy tiếp khi xong."
@@ -15420,10 +15880,25 @@
         "player": {
           "label": "Người chơi",
           "help": "Người chơi."
+        },
+        "new": {
+          "label": "Vũ khí mới",
+          "help": "Vũ khí mới: văn bản."
+        },
+        "old": {
+          "label": "Vũ khí cũ",
+          "help": "Vũ khí cũ: văn bản."
+        },
+        "weapon": {
+          "label": "Entity vũ khí",
+          "help": "Entity vũ khí: một entity (một vật trong map)."
         }
       }
     },
     "game~voice_rules": {
+      "title": "Luật mic",
+      "help": "Ai nghe được ai khi nói mic: mọi người, chỉ đồng đội, người chết chỉ nghe người chết và người sống chỉ nghe người sống, hoặc chỉ những ai trong một khoảng cách (0: mọi khoảng cách, cùng các luật khác). Người xem nghe người xem. “Ghi đè mic” đổi luật cho một người chơi; “Cấm mic” vẫn cấm mic.",
+      "example": "Khi một round bắt đầu, “Luật mic” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -15436,13 +15911,26 @@
       },
       "params": {
         "who": {
+          "label": "Ai nghe",
+          "help": "Chọn một: Mọi người nghe nhau; Chỉ đồng đội; Chết với chết, sống với sống; Đồng đội, và chết với chết; Chỉ trong khoảng cách.",
           "choices": {
-            "team": "Chỉ đồng đội"
+            "all": "Mọi người nghe nhau",
+            "team": "Chỉ đồng đội",
+            "life": "Chết với chết, sống với sống",
+            "team_life": "Đồng đội, và chết với chết",
+            "near": "Chỉ trong khoảng cách"
           }
+        },
+        "dist": {
+          "label": "Trong phạm vi (unit, 0: bất kỳ)",
+          "help": "Một số từ 0 đến 8192."
         }
       }
     },
     "player~voice_override": {
+      "title": "Ghi đè mic",
+      "help": "Đổi “Luật mic” cho một người chơi: mọi người nghe được họ, không ai nghe được, họ nghe được mọi người, hoặc trở về theo luật.",
+      "example": "Khi một người chơi spawn, “Ghi đè mic” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -15456,9 +15944,24 @@
         "then": {
           "help": "Chạy tiếp khi xong."
         }
+      },
+      "params": {
+        "how": {
+          "label": "Ghi đè",
+          "help": "Chọn một: Mọi người nghe họ, Không ai nghe họ, Họ nghe mọi người, Trở về theo luật.",
+          "choices": {
+            "heard": "Mọi người nghe họ",
+            "silent": "Không ai nghe họ",
+            "hears": "Họ nghe mọi người",
+            "rules": "Trở về theo luật"
+          }
+        }
       }
     },
     "msg~radio": {
+      "title": "Phát radio",
+      "help": "Phát một câu radio hoặc lời phát thanh của game cho một người chơi, một đội hoặc mọi người, kèm chữ radio trong chat (dưới tên Từ, nếu nối một người chơi). Chỉ dùng âm thanh có sẵn của game: không cần tải gì.",
+      "example": "Khi một round bắt đầu, “Phát radio” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -15468,7 +15971,8 @@
           "help": "Người chơi. Không bắt buộc."
         },
         "from": {
-          "label": "Từ"
+          "label": "Từ",
+          "help": "Từ: một người chơi. Không bắt buộc."
         }
       },
       "out": {
@@ -15477,29 +15981,83 @@
         }
       },
       "params": {
+        "line": {
+          "label": "Câu",
+          "help": "Chọn một: Go go go!, Team, fall back!, Stick together, team., Get in position and wait., Storm the front!, Report in, team., Affirmative / Roger that., Roger that., Enemy spotted., Need backup., Sector clear., I'm in position. và 20 câu khác.",
+          "choices": {
+            "go": "Go go go!",
+            "fallback": "Team, fall back!",
+            "sticktog": "Stick together, team.",
+            "getinpos": "Get in position and wait.",
+            "stormfront": "Storm the front!",
+            "reportin": "Report in, team.",
+            "affirm": "Affirmative / Roger that.",
+            "roger": "Roger that.",
+            "enemyspot": "Enemy spotted.",
+            "backup": "Need backup.",
+            "clear": "Sector clear.",
+            "inpos": "I'm in position.",
+            "reportingin": "Reporting in.",
+            "blow": "Get out of there, it's gonna blow!",
+            "negative": "Negative.",
+            "enemydown": "Enemy down.",
+            "coverme": "Cover me!",
+            "takepoint": "You take the point.",
+            "position": "Hold this position.",
+            "regroup": "Regroup, team.",
+            "followme": "Follow me.",
+            "takingfire": "Taking fire, need assistance!",
+            "fireinhole": "Fire in the hole!",
+            "a_terwin": "Phát thanh: Terrorists win!",
+            "a_ctwin": "Phát thanh: Counter-Terrorists win!",
+            "a_draw": "Phát thanh: Round draw.",
+            "a_bombpl": "Phát thanh: The bomb has been planted.",
+            "a_bombdef": "Phát thanh: The bomb has been defused.",
+            "a_rescued": "Phát thanh: All hostages have been rescued.",
+            "a_letsgo": "Phát thanh: Let's go! (đầu round)",
+            "a_locknload": "Phát thanh: Lock and load.",
+            "a_moveout": "Phát thanh: Move out."
+          }
+        },
         "to": {
           "label": "Tới",
+          "help": "Chọn một: Mọi người (hoặc Người chơi), Khủng bố, Chống khủng bố.",
           "choices": {
+            "all": "Mọi người (hoặc Người chơi)",
             "t": "Khủng bố",
             "ct": "Chống khủng bố"
           }
         },
         "text": {
+          "label": "Hiện chữ radio",
           "help": "Bật hoặc tắt."
         }
       }
     },
     "player~in_zone": {
+      "title": "Trong khu của map?",
+      "help": "Người chơi có đang ở trong một khu của map không: khu mua đồ, điểm đặt bom, khu giải cứu con tin, khu thoát hoặc khu an toàn VIP (khu có sẵn của map, như game nhìn nhận).",
+      "example": "Khi một người chơi spawn, “Trong khu của map?” được đọc và in ra console của server.",
       "in": {
         "player": {
           "label": "Người chơi",
           "help": "Người chơi. Cần nối dây."
         }
       },
+      "out": {
+        "out": {
+          "label": "Ở trong",
+          "help": "Ở trong: có hoặc không."
+        }
+      },
       "params": {
         "zone": {
           "label": "Vùng",
+          "help": "Chọn một: Khu mua đồ, Điểm đặt bom, Khu giải cứu con tin, Khu thoát, Khu an toàn VIP.",
           "choices": {
+            "buy": "Khu mua đồ",
+            "bomb": "Điểm đặt bom",
+            "rescue": "Khu giải cứu con tin",
             "escape": "Khu thoát",
             "vip": "Khu an toàn VIP"
           }
@@ -15507,6 +16065,9 @@
       }
     },
     "event~zone_enter": {
+      "title": "Vào khu của map",
+      "help": "Chạy khi một người chơi còn sống đi vào một khu của map (kiểm tra bốn lần mỗi giây).",
+      "example": "“Vào khu của map” in ra console của server những gì nó trả về.",
       "out": {
         "then": {
           "help": "Chạy tiếp khi xong."
@@ -15519,7 +16080,11 @@
       "params": {
         "zone": {
           "label": "Vùng",
+          "help": "Chọn một: Khu mua đồ, Điểm đặt bom, Khu giải cứu con tin, Khu thoát, Khu an toàn VIP.",
           "choices": {
+            "buy": "Khu mua đồ",
+            "bomb": "Điểm đặt bom",
+            "rescue": "Khu giải cứu con tin",
             "escape": "Khu thoát",
             "vip": "Khu an toàn VIP"
           }
@@ -15527,6 +16092,9 @@
       }
     },
     "event~zone_leave": {
+      "title": "Rời khu của map",
+      "help": "Chạy khi một người chơi còn sống đi ra khỏi một khu của map (kiểm tra bốn lần mỗi giây).",
+      "example": "“Rời khu của map” in ra console của server những gì nó trả về.",
       "out": {
         "then": {
           "help": "Chạy tiếp khi xong."
@@ -15539,7 +16107,11 @@
       "params": {
         "zone": {
           "label": "Vùng",
+          "help": "Chọn một: Khu mua đồ, Điểm đặt bom, Khu giải cứu con tin, Khu thoát, Khu an toàn VIP.",
           "choices": {
+            "buy": "Khu mua đồ",
+            "bomb": "Điểm đặt bom",
+            "rescue": "Khu giải cứu con tin",
             "escape": "Khu thoát",
             "vip": "Khu an toàn VIP"
           }
@@ -15547,6 +16119,9 @@
       }
     },
     "msg~info_window": {
+      "title": "Hiện cửa sổ thông tin",
+      "help": "Mở cửa sổ thông tin của game (cửa sổ mà thông điệp trong ngày của server dùng) cho một người chơi, với tiêu đề và nội dung: Văn bản ở đây, rồi đến Văn bản được nối dây vào (từ bảng dữ liệu hoặc “Định dạng văn bản”). [br] xuống dòng, [b]...[b] in đậm chữ. Chỉ văn bản thuần: không bao giờ là trang web hay link.",
+      "example": "Khi một người chơi spawn, “Hiện cửa sổ thông tin” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -15556,6 +16131,7 @@
           "help": "Người chơi. Cần nối dây."
         },
         "more": {
+          "label": "Văn bản",
           "help": "Văn bản. Không bắt buộc."
         }
       },
@@ -15576,6 +16152,9 @@
       }
     },
     "npc~move_to": {
+      "title": "NPC đi tới",
+      "help": "Cho một NPC đi bộ (hoặc chạy) tới một entity hoặc một điểm ngay, theo lưới di chuyển của bot trên map (đi thẳng nếu map không có), quay mặt theo hướng đi. Đã tới chạy khi nó tới nơi, Thất bại khi không tới được (không có đường, bị kẹt, hoặc quá lâu). Sau đó nó quay lại việc đang làm, hoặc ở lại đó.",
+      "example": "Khi một round bắt đầu, “NPC đi tới” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -15587,11 +16166,19 @@
         "to": {
           "label": "Tới entity",
           "help": "Tới entity: một entity (một vật trong map). Không bắt buộc."
+        },
+        "pos": {
+          "label": "Hoặc điểm",
+          "help": "Hoặc điểm: một vị trí hoặc hướng (X, Y, Z)."
         }
       },
       "out": {
         "then": {
           "help": "Chạy tiếp khi xong."
+        },
+        "arrived": {
+          "label": "Đã tới",
+          "help": "Chạy khi nó tới nơi."
         },
         "failed": {
           "label": "Thất bại",
@@ -15600,14 +16187,23 @@
       },
       "params": {
         "speed": {
-          "label": "Tốc độ"
+          "label": "Tốc độ",
+          "help": "Chọn một: Đi bộ, Chạy.",
+          "choices": {
+            "walk": "Đi bộ",
+            "run": "Chạy"
+          }
         },
         "stay": {
+          "label": "Ở lại đó sau khi tới",
           "help": "Bật hoặc tắt."
         }
       }
     },
     "npc~follow_path": {
+      "title": "NPC đi theo đường",
+      "help": "Cho một NPC đi qua các điểm theo thứ tự: một mảng vị trí, hoặc chuỗi path_track của map theo tên đầu tiên. Tại điểm chạy ở mỗi điểm, Kết thúc khi tới cuối (không bao giờ khi bật Lặp), Thất bại khi không vào đường được. Sau đó nó quay lại việc đang làm, hoặc ở lại đó.",
+      "example": "Khi một round bắt đầu, “NPC đi theo đường” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -15615,11 +16211,19 @@
         "npc": {
           "label": "NPC",
           "help": "NPC: một entity (một vật trong map). Cần nối dây."
+        },
+        "points": {
+          "label": "Các điểm",
+          "help": "Các điểm: một danh sách vị trí hoặc hướng (X, Y, Z). Không bắt buộc."
         }
       },
       "out": {
         "then": {
           "help": "Chạy tiếp khi xong."
+        },
+        "point": {
+          "label": "Tại điểm",
+          "help": "Chạy tại mỗi điểm nó tới."
         },
         "finished": {
           "label": "Kết thúc",
@@ -15632,21 +16236,31 @@
       },
       "params": {
         "track": {
+          "label": "Hoặc path_track (tên đầu tiên)",
           "help": "Một cái tên, đúng như map hoặc game biết nó (chữ cái, chữ số, _ . -)."
         },
         "speed": {
-          "label": "Tốc độ"
+          "label": "Tốc độ",
+          "help": "Chọn một: Đi bộ, Chạy.",
+          "choices": {
+            "walk": "Đi bộ",
+            "run": "Chạy"
+          }
         },
         "loop": {
-          "label": "Lặp lại",
+          "label": "Lặp",
           "help": "Bật hoặc tắt."
         },
         "stay": {
+          "label": "Ở lại ở cuối đường",
           "help": "Bật hoặc tắt."
         }
       }
     },
     "npc~stop": {
+      "title": "NPC dừng lại",
+      "help": "Dừng “NPC đi tới” hoặc “NPC đi theo đường” của một NPC ngay tại chỗ (cả Đã tới lẫn Thất bại đều không chạy); nó quay lại việc đang làm, hoặc ở yên.",
+      "example": "Khi một round bắt đầu, “NPC dừng lại” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -15663,11 +16277,15 @@
       },
       "params": {
         "stay": {
+          "label": "Ở yên đó",
           "help": "Bật hoặc tắt."
         }
       }
     },
     "game~round_end_rules": {
+      "title": "Luật kết thúc round",
+      "help": "Không cho round tự kết thúc: khi một đội bị diệt sạch, khi hết giờ, hoặc cả hai (khi đó “Kết thúc round” là cách duy nhất để kết thúc round). “Kết thúc như thường” hoàn tác điều này; chế độ mới bắt đầu như thường.",
+      "example": "Khi một round bắt đầu, “Luật kết thúc round” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -15677,9 +16295,24 @@
         "then": {
           "help": "Chạy tiếp khi xong."
         }
+      },
+      "params": {
+        "rule": {
+          "label": "Round không kết thúc khi",
+          "help": "Chọn một: (Kết thúc như thường), Một đội bị diệt sạch, Hết giờ, Cả hai (chỉ “Kết thúc round” mới kết thúc).",
+          "choices": {
+            "normal": "(Kết thúc như thường)",
+            "elim": "Một đội bị diệt sạch",
+            "time": "Hết giờ",
+            "both": "Cả hai (chỉ “Kết thúc round” mới kết thúc)"
+          }
+        }
       }
     },
     "player~has_flag": {
+      "title": "Có cờ admin?",
+      "help": "Người chơi có cờ admin này không (từ danh sách admin của server): kick, ban, đổi map, cấp tùy chỉnh và các quyền khác.",
+      "example": "Khi một người chơi spawn, “Có cờ admin?” được đọc và in ra console của server.",
       "in": {
         "player": {
           "label": "Người chơi",
@@ -15691,9 +16324,41 @@
           "label": "Có",
           "help": "Có: có hoặc không."
         }
+      },
+      "params": {
+        "flag": {
+          "label": "Cờ",
+          "help": "Chọn một: Miễn trừ (a), Slot giữ chỗ (b), Kick (c), Ban (d), Slay và slap (e), Đổi map (f), Đổi thiết lập (g), Config server (h), Chat admin (i), Mở vote (j), Mật khẩu server (k), RCON (l) và 9 mục khác.",
+          "choices": {
+            "a": "Miễn trừ (a)",
+            "b": "Slot giữ chỗ (b)",
+            "c": "Kick (c)",
+            "d": "Ban (d)",
+            "e": "Slay và slap (e)",
+            "f": "Đổi map (f)",
+            "g": "Đổi thiết lập (g)",
+            "h": "Config server (h)",
+            "i": "Chat admin (i)",
+            "j": "Mở vote (j)",
+            "k": "Mật khẩu server (k)",
+            "l": "RCON (l)",
+            "m": "Cấp tùy chỉnh A (m)",
+            "n": "Cấp tùy chỉnh B (n)",
+            "o": "Cấp tùy chỉnh C (o)",
+            "p": "Cấp tùy chỉnh D (p)",
+            "q": "Cấp tùy chỉnh E (q)",
+            "r": "Cấp tùy chỉnh F (r)",
+            "s": "Cấp tùy chỉnh G (s)",
+            "t": "Cấp tùy chỉnh H (t)",
+            "u": "Menu (u)"
+          }
+        }
       }
     },
     "game~start_vote": {
+      "title": "Mở vote",
+      "help": "Hỏi mọi người (hoặc một đội, hoặc người còn sống) một câu hỏi với 2 đến 8 đáp án trong vài giây; rồi chạy đầu ra của đáp án thắng, Hòa, hoặc Không có phiếu. Bot vote ngẫu nhiên nếu bật “Bot vote”. Mỗi lần chỉ một cuộc vote, và không bao giờ chen vào vote map hoặc vote chế độ của server (khi đó Không có phiếu chạy). “Số phiếu” đọc kết quả.",
+      "example": "Khi một round bắt đầu, “Mở vote” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -15702,55 +16367,147 @@
       "out": {
         "then": {
           "help": "Chạy tiếp khi xong."
+        },
+        "w1": {
+          "label": "1",
+          "help": "Chạy khi đáp án 1 thắng."
+        },
+        "w2": {
+          "label": "2",
+          "help": "Chạy khi đáp án 2 thắng."
+        },
+        "w3": {
+          "label": "3",
+          "help": "Chạy khi đáp án 3 thắng."
+        },
+        "w4": {
+          "label": "4",
+          "help": "Chạy khi đáp án 4 thắng."
+        },
+        "w5": {
+          "label": "5",
+          "help": "Chạy khi đáp án 5 thắng."
+        },
+        "w6": {
+          "label": "6",
+          "help": "Chạy khi đáp án 6 thắng."
+        },
+        "w7": {
+          "label": "7",
+          "help": "Chạy khi đáp án 7 thắng."
+        },
+        "w8": {
+          "label": "8",
+          "help": "Chạy khi đáp án 8 thắng."
+        },
+        "tie": {
+          "label": "Hòa",
+          "help": "Chạy khi các đáp án dẫn đầu bằng phiếu nhau."
+        },
+        "none": {
+          "label": "Không có phiếu",
+          "help": "Chạy khi không ai vote, hoặc khi đang có một cuộc vote khác."
         }
       },
       "params": {
         "question": {
+          "label": "Câu hỏi",
           "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường."
         },
+        "count": {
+          "label": "Số đáp án",
+          "help": "Một số từ 2 đến 8."
+        },
         "o1": {
+          "label": "Đáp án 1",
           "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường."
         },
         "o2": {
+          "label": "Đáp án 2",
           "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường."
         },
         "o3": {
+          "label": "Đáp án 3",
           "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường."
         },
         "o4": {
+          "label": "Đáp án 4",
           "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường."
         },
         "o5": {
+          "label": "Đáp án 5",
           "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường."
         },
         "o6": {
+          "label": "Đáp án 6",
           "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường."
         },
         "o7": {
+          "label": "Đáp án 7",
           "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường."
         },
         "o8": {
+          "label": "Đáp án 8",
           "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường."
         },
         "secs": {
-          "label": "Giây"
+          "label": "Giây",
+          "help": "Một số từ 5 đến 60."
         },
         "who": {
+          "label": "Ai được vote",
+          "help": "Chọn một: Tất cả, Khủng bố, Chống khủng bố, Người còn sống.",
           "choices": {
             "all": "Tất cả",
             "t": "Khủng bố",
-            "ct": "Chống khủng bố"
+            "ct": "Chống khủng bố",
+            "alive": "Người còn sống"
           }
         },
         "bots": {
+          "label": "Bot vote",
           "help": "Bật hoặc tắt."
         }
       }
     },
+    "game~vote_count": {
+      "title": "Số phiếu",
+      "help": "Một đáp án được bao nhiêu phiếu trong lần “Mở vote” gần nhất (0: tổng số phiếu).",
+      "example": "Khi một round bắt đầu, “Số phiếu” được đọc và in ra console của server.",
+      "in": {
+        "option": {
+          "label": "Đáp án",
+          "help": "Đáp án: một số. Để trống để dùng thiết lập của node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Số phiếu",
+          "help": "Số phiếu: một số."
+        }
+      },
+      "params": {
+        "option": {
+          "label": "Đáp án (0: tất cả)",
+          "help": "Một số từ 0 đến 8. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        }
+      }
+    },
     "hostage~follow": {
+      "title": "Con tin đi theo",
+      "help": "Bắt một con tin đi theo một người chơi (như thể họ đã nhấn USE vào con tin), đội nào cũng được.",
+      "example": "Khi một người chơi spawn, “Con tin đi theo” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
+        },
+        "hostage": {
+          "label": "Con tin",
+          "help": "Con tin: một entity (một vật trong map). Cần nối dây."
+        },
+        "player": {
+          "label": "Người dẫn",
+          "help": "Người dẫn: một người chơi. Cần nối dây."
         }
       },
       "out": {
@@ -15760,9 +16517,16 @@
       }
     },
     "hostage~stop": {
+      "title": "Con tin dừng lại",
+      "help": "Bắt một con tin thôi đi theo và đứng chờ tại chỗ.",
+      "example": "Khi một round bắt đầu, “Con tin dừng lại” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
+        },
+        "hostage": {
+          "label": "Con tin",
+          "help": "Con tin: một entity (một vật trong map). Cần nối dây."
         }
       },
       "out": {
@@ -15771,12 +16535,37 @@
         }
       }
     },
+    "hostage~is_following": {
+      "title": "Đang đi theo?",
+      "help": "Con tin có đang đi theo ai không, và là ai.",
+      "example": "Khi một round bắt đầu, “Đang đi theo?” được đọc và in ra console của server.",
+      "in": {
+        "hostage": {
+          "label": "Con tin",
+          "help": "Con tin: một entity (một vật trong map). Cần nối dây."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Đang đi theo",
+          "help": "Đang đi theo: có hoặc không."
+        },
+        "leader": {
+          "label": "Người dẫn",
+          "help": "Người dẫn: một người chơi."
+        }
+      }
+    },
     "botctl~add": {
+      "title": "Thêm bot",
+      "help": "Thêm bot bằng lệnh riêng của bộ não bot: bao nhiêu, vào đội nào, giỏi cỡ nào (chỉ với bot mới). Không bao giờ vượt quá số slot trống (một slot được để dành cho người thật). Số bot của chủ phòng trở lại ở map sau.",
+      "example": "Khi một round bắt đầu, “Thêm bot” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
         },
         "count": {
+          "label": "Số lượng",
           "help": "Số lượng: một số. Để trống để dùng thiết lập của node."
         }
       },
@@ -15786,21 +16575,42 @@
         }
       },
       "params": {
+        "count": {
+          "label": "Số lượng",
+          "help": "Một số từ 1 đến 31. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
         "team": {
           "label": "Đội",
+          "help": "Chọn một: Đội nào cũng được (game tự cân bằng), Khủng bố, Chống khủng bố.",
           "choices": {
+            "any": "Đội nào cũng được (game tự cân bằng)",
             "t": "Khủng bố",
             "ct": "Chống khủng bố"
+          }
+        },
+        "skill": {
+          "label": "Độ khó",
+          "help": "Chọn một: Theo thiết lập của chủ phòng, Dễ, Thường, Khó, Chuyên gia.",
+          "choices": {
+            "host": "Theo thiết lập của chủ phòng",
+            "0": "Dễ",
+            "1": "Thường",
+            "2": "Khó",
+            "3": "Chuyên gia"
           }
         }
       }
     },
     "botctl~remove": {
+      "title": "Gỡ bot",
+      "help": "Đưa bot ra khỏi server (của một đội, hoặc bất kỳ), giảm số bot để chúng không quay lại trong map này. Số bot của chủ phòng trở lại ở map sau.",
+      "example": "Khi một round bắt đầu, “Gỡ bot” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
         },
         "count": {
+          "label": "Số lượng",
           "help": "Số lượng: một số. Để trống để dùng thiết lập của node."
         }
       },
@@ -15810,9 +16620,15 @@
         }
       },
       "params": {
+        "count": {
+          "label": "Số lượng",
+          "help": "Một số từ 1 đến 31. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
         "team": {
           "label": "Đội",
+          "help": "Chọn một: Đội bất kỳ, Khủng bố, Chống khủng bố.",
           "choices": {
+            "any": "Đội bất kỳ",
             "t": "Khủng bố",
             "ct": "Chống khủng bố"
           }
@@ -15820,15 +16636,21 @@
       }
     },
     "fx~beam_ents": {
+      "title": "Tia sáng giữa các entity",
+      "help": "Một tia sáng từ một người chơi hoặc entity tới cái khác, đi theo cả hai khi chúng di chuyển, trong vài giây. Hiệu ứng bị bỏ qua (và debugger sẽ báo) khi quá 24 trong một khung hình server, nên nhiều tia cùng lúc không làm ngập game của người chơi.",
+      "risk": "Mỗi tia sáng là một hiệu ứng tạm trong game của mọi người chơi, vốn có giới hạn chung; quá 24 hiệu ứng trong một khung hình server thì phần còn lại bị bỏ qua.",
+      "example": "Khi một round bắt đầu, “Tia sáng giữa các entity” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
         },
         "a": {
-          "label": "Từ"
+          "label": "Từ",
+          "help": "Từ: một entity (một vật trong map). Cần nối dây."
         },
         "b": {
-          "label": "Tới"
+          "label": "Tới",
+          "help": "Tới: một entity (một vật trong map). Cần nối dây."
         }
       },
       "out": {
@@ -15853,14 +16675,20 @@
           "help": "Một số từ 0,1 đến 25."
         },
         "width": {
-          "label": "Độ rộng"
+          "label": "Độ rộng",
+          "help": "Một số từ 1 đến 100."
         },
         "noise": {
+          "label": "Độ rung",
           "help": "Một số từ 0 đến 100."
         }
       }
     },
     "fx~icon_over": {
+      "title": "Biểu tượng trên đầu",
+      "help": "Một sprite lơ lửng trên đầu người chơi (có sẵn của game, như sprites/iplayervip.spr, hoặc của riêng bạn), trong vài giây hoặc đến khi bị gỡ (0), cho mọi người, một đội hoặc chỉ Người xem thấy. Gỡ sẽ bỏ các biểu tượng khỏi người chơi đó.",
+      "more": "Biểu tượng đi theo đầu người chơi trên màn hình của mọi người thấy nó. Một đội thấy nghĩa là đội vào lúc nó được hiện. File sprite không có trên server sẽ bị bỏ qua (không hiện gì).",
+      "example": "Khi một người chơi spawn, “Biểu tượng trên đầu” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -15868,6 +16696,10 @@
         "player": {
           "label": "Người chơi",
           "help": "Người chơi. Cần nối dây."
+        },
+        "viewer": {
+          "label": "Người xem",
+          "help": "Người xem: một người chơi. Không bắt buộc."
         }
       },
       "out": {
@@ -15877,29 +16709,41 @@
       },
       "params": {
         "do": {
-          "label": "Thao tác"
+          "label": "Thao tác",
+          "help": "Chọn một: Hiện, Gỡ.",
+          "choices": {
+            "show": "Hiện",
+            "remove": "Gỡ"
+          }
         },
         "sprite": {
           "label": "Sprite",
           "help": "Chọn từ các phần riêng của chế độ này."
         },
         "secs": {
+          "label": "Số giây (0: đến khi bị gỡ)",
           "help": "Một số từ 0 đến 600."
         },
         "height": {
-          "label": "Độ cao phía trên"
+          "label": "Độ cao phía trên",
+          "help": "Một số từ 0 đến 200."
         },
         "who": {
           "label": "Ai thấy",
+          "help": "Chọn một: Tất cả, Khủng bố, Chống khủng bố, Chỉ Người xem.",
           "choices": {
             "all": "Tất cả",
             "t": "Khủng bố",
-            "ct": "Chống khủng bố"
+            "ct": "Chống khủng bố",
+            "player": "Chỉ Người xem"
           }
         }
       }
     },
     "fx~sprite_at": {
+      "title": "Sprite tại",
+      "help": "Hiện một sprite một lần tại một vị trí hoặc một entity (có sẵn của game hoặc của riêng bạn), với kích thước và độ sáng.",
+      "example": "Khi một round bắt đầu, “Sprite tại” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -15928,11 +16772,15 @@
           "help": "Một số từ 0,1 đến 25."
         },
         "bright": {
+          "label": "Độ sáng",
           "help": "Một số từ 0 đến 255."
         }
       }
     },
     "fx~tracer": {
+      "title": "Vệt đạn",
+      "help": "Một vệt đạn bay từ vị trí này tới vị trí khác.",
+      "example": "Khi một round bắt đầu, “Vệt đạn” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -15953,6 +16801,10 @@
       }
     },
     "hud~radar_blip": {
+      "title": "Chấm radar",
+      "help": "Một chấm trên radar của người chơi tại một vị trí hoặc một entity (của mọi người, một đội hoặc chỉ Người xem), hoặc gỡ nó đi. Chấm con tin: bốn slot, mỗi slot một chấm (con tin có sẵn của map con tin dùng chung chấm của game). Chấm bom: một, chấm bom bị rơi (game dời nó khi bom thật bị rơi hoặc được nhặt).",
+      "more": "Radar chỉ có chỗ cho vài chấm: bốn chấm con tin (slot 1 đến 4) và một chấm bom bị rơi. Trên map con tin, con tin thật dùng cùng loại chấm. Game vẽ lại chấm bom khi bom thật bị rơi hoặc được nhặt.",
+      "example": "Khi một round bắt đầu, “Chấm radar” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -15964,6 +16816,10 @@
         "pos": {
           "label": "Vị trí",
           "help": "Vị trí. Không bắt buộc."
+        },
+        "viewer": {
+          "label": "Người xem",
+          "help": "Người xem: một người chơi. Không bắt buộc."
         }
       },
       "out": {
@@ -15973,22 +16829,49 @@
       },
       "params": {
         "do": {
-          "label": "Thao tác"
+          "label": "Thao tác",
+          "help": "Chọn một: Hiện, Gỡ đi.",
+          "choices": {
+            "show": "Hiện",
+            "clear": "Gỡ đi"
+          }
+        },
+        "kind": {
+          "label": "Chấm",
+          "help": "Chọn một: Chấm con tin, Chấm bom.",
+          "choices": {
+            "hostage": "Chấm con tin",
+            "bomb": "Chấm bom"
+          }
+        },
+        "slot": {
+          "label": "Slot (chấm con tin)",
+          "help": "Chọn một: 1, 2, 3, 4."
         },
         "who": {
           "label": "Ai thấy",
+          "help": "Chọn một: Tất cả, Khủng bố, Chống khủng bố, Chỉ Người xem.",
           "choices": {
             "all": "Tất cả",
             "t": "Khủng bố",
-            "ct": "Chống khủng bố"
+            "ct": "Chống khủng bố",
+            "player": "Chỉ Người xem"
           }
         }
       }
     },
     "hud~team_score": {
+      "title": "Hiện điểm đội",
+      "help": "Hiện điểm của một đội trên bảng điểm của mọi người (chỉ con số: số round thắng mà game tự đếm không đổi và sẽ hiện lại khi round sau kết thúc).",
+      "more": "Chỉ con số được hiện: game giữ số round thắng của riêng nó và hiện lại khi round sau kết thúc.",
+      "example": "Khi một round bắt đầu, “Hiện điểm đội” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
+        },
+        "score": {
+          "label": "Điểm",
+          "help": "Điểm: một số. Để trống để dùng thiết lập của node."
         }
       },
       "out": {
@@ -16004,10 +16887,18 @@
             "t": "Khủng bố",
             "ct": "Chống khủng bố"
           }
+        },
+        "score": {
+          "label": "Điểm",
+          "help": "Một số từ 0 đến 32767. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         }
       }
     },
     "world~weather": {
+      "title": "Đặt thời tiết",
+      "help": "Mưa, tuyết hoặc trời quang cho mọi người hoặc một người chơi, giữ nguyên qua các lần hồi sinh (Counter-Strike 1.6 và Condition Zero có vẽ nó; nhiều ít tùy thiết lập của người chơi).",
+      "more": "Người chơi tắt hiệu ứng thời tiết trong tùy chọn sẽ không thấy gì; chỉ là hình ảnh (không có âm thanh, không làm chậm).",
+      "example": "Khi một round bắt đầu, “Đặt thời tiết” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -16021,9 +16912,25 @@
         "then": {
           "help": "Chạy tiếp khi xong."
         }
+      },
+      "params": {
+        "kind": {
+          "label": "Thời tiết",
+          "help": "Chọn một: Quang đãng, Mưa, Tuyết.",
+          "choices": {
+            "none": "Quang đãng",
+            "rain": "Mưa",
+            "snow": "Tuyết"
+          }
+        }
       }
     },
     "world~fog": {
+      "title": "Đặt sương mù",
+      "help": "Sương mù theo một màu và độ dày cho mọi người hoặc một người chơi (độ dày 0: không có), giữ nguyên qua các lần hồi sinh. Tùy renderer của người chơi: OpenGL có vẽ, chế độ software thì không.",
+      "more": "OpenGL vẽ sương mù; renderer software thì không. Độ dày 0,001 đến 0,005 là sương nhẹ; từ 0,02 trở lên che mất mọi thứ ở cách không xa.",
+      "risk": "Sương mù dày che người chơi khỏi mắt người thật nhưng không che được khỏi bot.",
+      "example": "Khi một round bắt đầu, “Đặt sương mù” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -16050,13 +16957,24 @@
         "b": {
           "label": "Xanh dương",
           "help": "Một số từ 0 đến 255."
+        },
+        "density": {
+          "label": "Độ dày",
+          "help": "Một số từ 0 đến 0,05."
         }
       }
     },
     "fx~dlight": {
+      "title": "Ánh sáng động",
+      "help": "Một nguồn sáng làm sáng khu xung quanh trong chốc lát: tại một vị trí, hoặc đi theo một entity (người chơi, vật thể bay) trong số giây cho trước. Mờ dần làm nó tối đi theo thời gian (unit mỗi giây; 0 giữ sáng đến cuối). Người chơi thấy nó trong game của chính họ.",
+      "example": "Khi một round bắt đầu, “Ánh sáng động” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
+        },
+        "follow": {
+          "label": "Đi theo (không bắt buộc)",
+          "help": "Đi theo (không bắt buộc): một entity (một vật trong map). Không bắt buộc."
         },
         "pos": {
           "label": "Tại vị trí",
@@ -16067,7 +16985,12 @@
           "help": "Bán kính: một số. Để trống để dùng thiết lập của node."
         },
         "life": {
+          "label": "Số giây",
           "help": "Giây: một số. Để trống để dùng thiết lập của node."
+        },
+        "decay": {
+          "label": "Mờ dần (unit mỗi giây)",
+          "help": "Mờ dần (unit mỗi giây): một số. Để trống để dùng thiết lập của node."
         }
       },
       "out": {
@@ -16089,14 +17012,38 @@
           "help": "Một số từ 0 đến 255."
         },
         "radius": {
-          "label": "Bán kính"
+          "label": "Bán kính",
+          "help": "Một số từ 10 đến 2550. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
+        "life": {
+          "label": "Số giây",
+          "help": "Một số từ 0,1 đến 25. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
+        "decay": {
+          "label": "Mờ dần (unit mỗi giây)",
+          "help": "Một số từ 0 đến 2550. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         }
       }
     },
     "fx~decal": {
+      "title": "Đặt decal",
+      "help": "Đặt một decal (vết cháy, máu, lỗ đạn...) lên bề mặt gần một vị trí nhất: nó nhìn sáu hướng từ điểm đó trong phạm vi Tầm với và vẽ lên tường, sàn hoặc trần gần nhất, hoặc cánh cửa mà nó chạm phải. Decal có sẵn của game; chúng mờ dần như mọi decal.",
+      "example": "Khi một round bắt đầu, “Đặt decal” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
+        },
+        "pos": {
+          "label": "Gần vị trí",
+          "help": "Gần vị trí: một vị trí hoặc hướng (X, Y, Z). Cần nối dây."
+        },
+        "reach": {
+          "label": "Tầm với",
+          "help": "Tầm với: một số. Để trống để dùng thiết lập của node."
+        },
+        "decal": {
+          "label": "Decal",
+          "help": "Decal. Để trống để dùng thiết lập của node."
         }
       },
       "out": {
@@ -16106,13 +17053,29 @@
       },
       "params": {
         "decal": {
+          "label": "Decal",
+          "help": "Chọn một: Lỗ đạn, Lỗ đạn lớn, Vết cháy, Vết cháy nhỏ, Máu, Máu vàng, Kính vỡ, Lambda. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây.",
           "choices": {
-            "blood": "Máu"
+            "shot": "Lỗ đạn",
+            "bigshot": "Lỗ đạn lớn",
+            "scorch": "Vết cháy",
+            "smscorch": "Vết cháy nhỏ",
+            "blood": "Máu",
+            "yblood": "Máu vàng",
+            "break": "Kính vỡ",
+            "lambda": "Lambda"
           }
+        },
+        "reach": {
+          "label": "Tầm với",
+          "help": "Một số từ 8 đến 512. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         }
       }
     },
     "fx~gibs": {
+      "title": "Vỡ thành mảnh",
+      "help": "Các mảnh văng ra từ một vị trí hoặc giữa một entity, như khi có thứ gì vỡ: gỗ, kính, kim loại, đá, thịt, hoặc các phần của model riêng của bạn (Model tùy chỉnh). Chất liệu là âm thanh chúng phát ra. Kích thước là độ lớn của khoảng không mà chúng văng ra từ đó.",
+      "example": "Khi một round bắt đầu, “Vỡ thành mảnh” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -16125,16 +17088,25 @@
           "label": "Tại vị trí",
           "help": "Tại vị trí: một vị trí hoặc hướng (X, Y, Z). Không bắt buộc."
         },
+        "count": {
+          "label": "Số mảnh",
+          "help": "Số mảnh: một số. Để trống để dùng thiết lập của node."
+        },
         "speed": {
           "label": "Tốc độ",
           "help": "Tốc độ: một số. Để trống để dùng thiết lập của node."
         },
         "life": {
+          "label": "Số giây",
           "help": "Giây: một số. Để trống để dùng thiết lập của node."
         },
         "size": {
-          "label": "Cỡ",
+          "label": "Kích thước",
           "help": "Cỡ: một số. Để trống để dùng thiết lập của node."
+        },
+        "custom": {
+          "label": "Model tùy chỉnh (trống: model ở trên)",
+          "help": "Model tùy chỉnh (trống: model ở trên): một file model (.mdl). Để trống để dùng thiết lập của node."
         }
       },
       "out": {
@@ -16144,20 +17116,57 @@
       },
       "params": {
         "model": {
-          "label": "Model"
+          "label": "Model",
+          "help": "Chọn một: Tấm gỗ, Mảnh kính, Tấm kim loại, Mảng bê tông, Tấm trần, Linh kiện máy tính, Đá, Thịt.",
+          "choices": {
+            "wood": "Tấm gỗ",
+            "glass": "Mảnh kính",
+            "metal": "Tấm kim loại",
+            "cinder": "Mảng bê tông",
+            "ceiling": "Tấm trần",
+            "computer": "Linh kiện máy tính",
+            "rock": "Đá",
+            "flesh": "Thịt"
+          }
         },
         "custom": {
+          "label": "Model tùy chỉnh (trống: model ở trên)",
           "help": "Chọn từ các phần riêng của chế độ này. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
+        "material": {
+          "label": "Âm thanh chất liệu",
+          "help": "Chọn một: Không có, Kính, Kim loại, Thịt, Gỗ, Bê tông.",
+          "choices": {
+            "none": "Không có",
+            "glass": "Kính",
+            "metal": "Kim loại",
+            "flesh": "Thịt",
+            "wood": "Gỗ",
+            "concrete": "Bê tông"
+          }
+        },
+        "count": {
+          "label": "Số mảnh",
+          "help": "Một số từ 1 đến 255. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
         "speed": {
-          "label": "Tốc độ"
+          "label": "Tốc độ",
+          "help": "Một số từ 0 đến 2000. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
+        "life": {
+          "label": "Số giây",
+          "help": "Một số từ 0,1 đến 25. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
         "size": {
-          "label": "Cỡ"
+          "label": "Kích thước",
+          "help": "Một số từ 1 đến 512. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         }
       }
     },
     "fx~ring": {
+      "title": "Vòng sáng",
+      "help": "Một vòng tròn lan rộng ra từ một điểm, như sóng xung kích: bán kính, màu, kéo dài bao lâu và dày cỡ nào.",
+      "example": "Khi một round bắt đầu, “Vòng sáng” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -16175,10 +17184,12 @@
           "help": "Bán kính: một số. Để trống để dùng thiết lập của node."
         },
         "life": {
+          "label": "Số giây",
           "help": "Giây: một số. Để trống để dùng thiết lập của node."
         },
         "width": {
-          "label": "Độ rộng"
+          "label": "Độ rộng",
+          "help": "Độ rộng: một số. Để trống để dùng thiết lập của node."
         }
       },
       "out": {
@@ -16200,14 +17211,23 @@
           "help": "Một số từ 0 đến 255."
         },
         "radius": {
-          "label": "Bán kính"
+          "label": "Bán kính",
+          "help": "Một số từ 8 đến 4096. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
+        "life": {
+          "label": "Số giây",
+          "help": "Một số từ 0,1 đến 25. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
         "width": {
-          "label": "Độ rộng"
+          "label": "Độ rộng",
+          "help": "Một số từ 1 đến 255. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         }
       }
     },
     "snd~play_2d": {
+      "title": "Phát âm thanh 2D",
+      "help": "Một âm thanh nghe nguyên vẹn, không phát ra từ chỗ nào: cho một người chơi, một đội hoặc mọi người. Âm thanh bất kỳ: có sẵn của game hoặc của bạn. Âm lượng 0 đến 1, cao độ 50 đến 255 (100 là bình thường). Dùng file .wav mono: file stereo sẽ nghe như ở trong đầu người chơi, không phát ra từ chỗ nó phát. Âm thanh của riêng bạn (sound/custom/...wav) được tải cùng map và đi kèm chế độ khi bạn đăng nó.",
+      "example": "Khi một round bắt đầu, “Phát âm thanh 2D” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -16215,6 +17235,14 @@
         "player": {
           "label": "Người chơi",
           "help": "Người chơi. Không bắt buộc."
+        },
+        "volume": {
+          "label": "Âm lượng",
+          "help": "Âm lượng: một số. Để trống để dùng thiết lập của node."
+        },
+        "pitch": {
+          "label": "Cao độ",
+          "help": "Cao độ: một số. Để trống để dùng thiết lập của node."
         },
         "sound": {
           "label": "Âm thanh",
@@ -16228,8 +17256,11 @@
       },
       "params": {
         "who": {
+          "label": "Ai nghe",
+          "help": "Chọn một: Tất cả, Người chơi, Khủng bố, Chống khủng bố.",
           "choices": {
             "all": "Tất cả",
+            "player": "Người chơi",
             "t": "Khủng bố",
             "ct": "Chống khủng bố"
           }
@@ -16237,10 +17268,21 @@
         "sound": {
           "label": "Âm thanh",
           "help": "Chọn từ các phần riêng của chế độ này. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
+        "volume": {
+          "label": "Âm lượng",
+          "help": "Một số từ 0 đến 1. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
+        "pitch": {
+          "label": "Cao độ",
+          "help": "Một số từ 50 đến 255. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         }
       }
     },
     "snd~play_at": {
+      "title": "Phát âm thanh tại vị trí",
+      "help": "Một âm thanh phát ra từ một chỗ (một vị trí, hoặc chỗ một entity đang ở), nghe to hơn khi ở gần. Nghe được là âm thanh vang xa cỡ nào. Âm lượng 0 đến 1, cao độ 50 đến 255 (100 là bình thường). Dùng file .wav mono: file stereo sẽ nghe như ở trong đầu người chơi, không phát ra từ chỗ nó phát. Âm thanh của riêng bạn (sound/custom/...wav) được tải cùng map và đi kèm chế độ khi bạn đăng nó.",
+      "example": "Khi một round bắt đầu, “Phát âm thanh tại vị trí” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -16253,6 +17295,14 @@
           "label": "Tại vị trí",
           "help": "Tại vị trí: một vị trí hoặc hướng (X, Y, Z). Không bắt buộc."
         },
+        "volume": {
+          "label": "Âm lượng",
+          "help": "Âm lượng: một số. Để trống để dùng thiết lập của node."
+        },
+        "pitch": {
+          "label": "Cao độ",
+          "help": "Cao độ: một số. Để trống để dùng thiết lập của node."
+        },
         "sound": {
           "label": "Âm thanh",
           "help": "Âm thanh. Để trống để dùng thiết lập của node."
@@ -16268,17 +17318,45 @@
           "label": "Âm thanh",
           "help": "Chọn từ các phần riêng của chế độ này. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
+        "volume": {
+          "label": "Âm lượng",
+          "help": "Một số từ 0 đến 1. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
+        "pitch": {
+          "label": "Cao độ",
+          "help": "Một số từ 50 đến 255. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
         "falloff": {
+          "label": "Nghe được",
+          "help": "Chọn một: Mọi nơi, Xa (rộng), Bình thường, Gần (hẹp).",
           "choices": {
-            "normal": "Bình thường"
+            "everywhere": "Mọi nơi",
+            "large": "Xa (rộng)",
+            "normal": "Bình thường",
+            "small": "Gần (hẹp)"
           }
         }
       }
     },
     "snd~play_on": {
+      "title": "Phát âm thanh trên entity",
+      "help": "Một âm thanh phát ra từ một entity hoặc người chơi và di chuyển theo nó, trên một kênh (âm thanh mới cùng kênh thay cho âm thanh trước). Âm lượng 0 đến 1, cao độ 50 đến 255 (100 là bình thường). Dùng file .wav mono: file stereo sẽ nghe như ở trong đầu người chơi, không phát ra từ chỗ nó phát. Âm thanh của riêng bạn (sound/custom/...wav) được tải cùng map và đi kèm chế độ khi bạn đăng nó.",
+      "example": "Khi một round bắt đầu, “Phát âm thanh trên entity” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
+        },
+        "ent": {
+          "label": "Entity hoặc người chơi",
+          "help": "Entity hoặc người chơi: một entity (một vật trong map). Cần nối dây."
+        },
+        "volume": {
+          "label": "Âm lượng",
+          "help": "Âm lượng: một số. Để trống để dùng thiết lập của node."
+        },
+        "pitch": {
+          "label": "Cao độ",
+          "help": "Cao độ: một số. Để trống để dùng thiết lập của node."
         },
         "sound": {
           "label": "Âm thanh",
@@ -16295,21 +17373,66 @@
           "label": "Âm thanh",
           "help": "Chọn từ các phần riêng của chế độ này. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
-        "falloff": {
+        "channel": {
+          "label": "Kênh",
+          "help": "Chọn một: Kênh trống bất kỳ, Vũ khí, Giọng nói, Vật phẩm, Thân, Stream, Tĩnh.",
           "choices": {
-            "normal": "Bình thường"
+            "auto": "Kênh trống bất kỳ",
+            "weapon": "Vũ khí",
+            "voice": "Giọng nói",
+            "item": "Vật phẩm",
+            "body": "Thân",
+            "stream": "Stream",
+            "static": "Tĩnh"
+          }
+        },
+        "volume": {
+          "label": "Âm lượng",
+          "help": "Một số từ 0 đến 1. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
+        "pitch": {
+          "label": "Cao độ",
+          "help": "Một số từ 50 đến 255. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
+        "falloff": {
+          "label": "Nghe được",
+          "help": "Chọn một: Mọi nơi, Xa (rộng), Bình thường, Gần (hẹp).",
+          "choices": {
+            "everywhere": "Mọi nơi",
+            "large": "Xa (rộng)",
+            "normal": "Bình thường",
+            "small": "Gần (hẹp)"
           }
         }
       }
     },
     "snd~loop": {
+      "title": "Phát âm thanh lặp",
+      "help": "Một âm thanh phát liên tục tại một chỗ, hoặc đi theo một entity, cho đến khi “Dừng âm thanh” nhận Handle của nó (hoặc round kết thúc cùng entity). File .wav có điểm lặp sẽ tự lặp; với file không có, hãy đặt “Phát lại mỗi (giây)”. Số âm thanh phát cùng lúc là một thiết lập của chế độ (Giới hạn: “Số âm thanh lặp cùng lúc”, mặc định 16). Dùng file .wav mono: file stereo sẽ nghe như ở trong đầu người chơi, không phát ra từ chỗ nó phát. Âm thanh của riêng bạn (sound/custom/...wav) được tải cùng map và đi kèm chế độ khi bạn đăng nó.",
+      "example": "Khi một round bắt đầu, “Phát âm thanh lặp” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
         },
+        "on": {
+          "label": "Trên entity",
+          "help": "Trên entity: một entity (một vật trong map). Không bắt buộc."
+        },
         "pos": {
           "label": "Tại vị trí",
           "help": "Tại vị trí: một vị trí hoặc hướng (X, Y, Z). Không bắt buộc."
+        },
+        "volume": {
+          "label": "Âm lượng",
+          "help": "Âm lượng: một số. Để trống để dùng thiết lập của node."
+        },
+        "pitch": {
+          "label": "Cao độ",
+          "help": "Cao độ: một số. Để trống để dùng thiết lập của node."
+        },
+        "every": {
+          "label": "Phát lại mỗi (giây)",
+          "help": "Phát lại mỗi (giây): một số. Để trống để dùng thiết lập của node."
         },
         "sound": {
           "label": "Âm thanh",
@@ -16319,6 +17442,10 @@
       "out": {
         "then": {
           "help": "Chạy tiếp khi xong."
+        },
+        "out": {
+          "label": "Handle",
+          "help": "Handle: một âm thanh lặp (handle Âm thanh lặp, để dừng sau này)."
         }
       },
       "params": {
@@ -16326,17 +17453,41 @@
           "label": "Âm thanh",
           "help": "Chọn từ các phần riêng của chế độ này. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
+        "volume": {
+          "label": "Âm lượng",
+          "help": "Một số từ 0 đến 1. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
+        "pitch": {
+          "label": "Cao độ",
+          "help": "Một số từ 50 đến 255. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
         "falloff": {
+          "label": "Nghe được",
+          "help": "Chọn một: Mọi nơi, Xa (rộng), Bình thường, Gần (hẹp).",
           "choices": {
-            "normal": "Bình thường"
+            "everywhere": "Mọi nơi",
+            "large": "Xa (rộng)",
+            "normal": "Bình thường",
+            "small": "Gần (hẹp)"
           }
+        },
+        "every": {
+          "label": "Phát lại mỗi (giây; 0: tự lặp)",
+          "help": "Một số từ 0 đến 600. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         }
       }
     },
     "snd~stop": {
+      "title": "Dừng âm thanh",
+      "help": "Dừng một “Phát âm thanh lặp” (theo Handle của nó), những gì đang phát trên một kênh của entity, hoặc mọi âm thanh một người chơi đang nghe.",
+      "example": "Khi một round bắt đầu, “Dừng âm thanh” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
+        },
+        "loop": {
+          "label": "Handle âm thanh lặp",
+          "help": "Handle âm thanh lặp: một entity (một vật trong map). Không bắt buộc."
         },
         "ent": {
           "label": "Entity",
@@ -16351,9 +17502,36 @@
         "then": {
           "help": "Chạy tiếp khi xong."
         }
+      },
+      "params": {
+        "what": {
+          "label": "Dừng",
+          "help": "Chọn một: Một âm thanh lặp (Handle), Một kênh của entity, Mọi thứ người chơi đang nghe.",
+          "choices": {
+            "loop": "Một âm thanh lặp (Handle)",
+            "entity": "Một kênh của entity",
+            "player": "Mọi thứ người chơi đang nghe"
+          }
+        },
+        "channel": {
+          "label": "Kênh",
+          "help": "Chọn một: Kênh trống bất kỳ, Vũ khí, Giọng nói, Vật phẩm, Thân, Stream, Tĩnh.",
+          "choices": {
+            "auto": "Kênh trống bất kỳ",
+            "weapon": "Vũ khí",
+            "voice": "Giọng nói",
+            "item": "Vật phẩm",
+            "body": "Thân",
+            "stream": "Stream",
+            "static": "Tĩnh"
+          }
+        }
       }
     },
     "ent~spawn_entity": {
+      "title": "Tạo entity",
+      "help": "Tạo một entity của game với các key của bạn (cặp key=value như trong map, ngăn cách bằng |: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Chỉ liệt kê các class an toàn để tạo khi game đang chạy: hiệu ứng, âm thanh, điểm đánh dấu, relay, đồ nhặt. Không bao giờ có người chơi, worldspawn, các điều khiển server game_* hay thứ gì chạy lệnh. File mà các key nhắc tới được tải cùng map; nếu một file không có trên server thì bị bỏ qua, không bao giờ crash. Vị trí: Tại entity (chỗ của nó, dời theo Độ lệch cục bộ dọc hướng trước, phải và lên của chính nó; nó quay theo hướng của entity nếu bật “Quay theo hướng của Tại entity”, xoay thêm theo Độ lệch góc xoay) hoặc Tại vị trí. Góc xoay (ngẩng, hướng, nghiêng) đặt hướng quay trực tiếp; Vận tốc làm nó bắt đầu di chuyển (vật đứng yên sẽ rơi và trượt); Tỉ lệ chỉnh kích thước model và sprite. Nếu chỗ đó bị chắn (Spawn Collision Handling của Unreal): Luôn tạo, bỏ qua va chạm (Always Spawn của Unreal: có thể bị kẹt); Thử chỗ gần đó, nhưng luôn tạo (Adjust If Possible But Always Spawn); Thử chỗ gần đó, không tạo nếu vẫn bị chắn (Adjust If Possible But Don't Spawn If Colliding); Không tạo nếu bị chắn (Do Not Spawn); hoặc Thử lại mỗi N giây, tối đa M lần (0: đến khi trống chỗ). Gần đó nghĩa là trong phạm vi Khoảng cách tối đa; Đã dời cho biết nó đã bị dời đi. Đầu ra: Tiếp chạy tiếp ngay; Đã tạo khi nó tồn tại, Thất bại khi nó bỏ cuộc (Thử lại có thể khiến chúng đến muộn hơn); Entity, Thành công, Đã dời và Lý do thất bại (bị chắn, hết slot entity, chạm giới hạn, thiếu file, hết lượt thử lại, đầu vào sai) giúp thử phương án dự phòng, như một chỗ khác. Va chạm (class dạng model: cycler_sprite, cycler): Theo class, Không (đi xuyên qua), Hộp, chỉ chặn người chơi, hoặc Hộp, chặn người chơi và đạn: hộp bằng đúng kích thước model. Khi chạy thật cả hai loại hộp đều chặn đạn (engine không có kiểu chỉ chặn người chơi cho entity; trong trình sửa map, chỉ chặn người chơi là một brush CLIP vô hình).",
+      "example": "Khi một round bắt đầu, “Tạo entity” chạy và kết quả được in ra.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -16417,7 +17595,37 @@
         }
       },
       "params": {
+        "class": {
+          "label": "Class",
+          "help": "Chọn một: Sprite (env_sprite: model=sprites/...spr), Quầng sáng (env_glow: model=sprites/...spr), Sprite hoặc model động (cycler_sprite: model=...), Tia lửa (env_spark), Vụ nổ (env_explosion: iMagnitude=100), Rung màn hình (env_shake), Phủ màu màn hình (env_fade), Bộ đổi render (env_render), Phun máu (env_blood), Phễu hạt (env_funnel), Máng lon nước ngọt (env_beverage), Máy bắn model (env_shooter: shootmodel=models/...mdl) và 11 mục khác.",
+          "choices": {
+            "env_sprite": "Sprite (env_sprite: model=sprites/...spr)",
+            "env_glow": "Quầng sáng (env_glow: model=sprites/...spr)",
+            "cycler_sprite": "Sprite hoặc model động (cycler_sprite: model=...)",
+            "env_spark": "Tia lửa (env_spark)",
+            "env_explosion": "Vụ nổ (env_explosion: iMagnitude=100)",
+            "env_shake": "Rung màn hình (env_shake)",
+            "env_fade": "Phủ màu màn hình (env_fade)",
+            "env_render": "Bộ đổi render (env_render)",
+            "env_blood": "Phun máu (env_blood)",
+            "env_funnel": "Phễu hạt (env_funnel)",
+            "env_beverage": "Máng lon nước ngọt (env_beverage)",
+            "env_shooter": "Máy bắn model (env_shooter: shootmodel=models/...mdl)",
+            "gibshooter": "Máy bắn mảnh (gibshooter)",
+            "env_beam": "Tia sáng (env_beam: texture=sprites/laserbeam.spr)",
+            "env_laser": "Laser (env_laser: texture=sprites/laserbeam.spr)",
+            "ambient_generic": "Âm thanh (ambient_generic: message=ambience/x.wav)",
+            "info_target": "Điểm mục tiêu (info_target)",
+            "path_corner": "Điểm dừng đường đi (path_corner)",
+            "trigger_relay": "Relay (trigger_relay)",
+            "multi_manager": "Multi manager (multi_manager)",
+            "armoury_entity": "Vũ khí dưới đất (armoury_entity: item=0..29)",
+            "item_healthkit": "Hộp cứu thương (item_healthkit)",
+            "item_battery": "Pin (item_battery)"
+          }
+        },
         "keys": {
+          "label": "Key (key=value, ngăn cách bằng |)",
           "help": "Chọn từ các phần riêng của chế độ này."
         },
         "copy_rot": {
@@ -16453,7 +17661,9 @@
         },
         "collision": {
           "label": "Va chạm",
+          "help": "Chọn một: Theo class; Không (đi xuyên qua); Hộp, chỉ chặn người chơi; Hộp, chặn người chơi và đạn.",
           "choices": {
+            "class": "Theo class",
             "none": "Không (đi xuyên qua)",
             "box": "Hộp, chỉ chặn người chơi",
             "box_bullets": "Hộp, chặn người chơi và đạn"
@@ -16462,6 +17672,9 @@
       }
     },
     "ent~spawn_weapon": {
+      "title": "Tạo vũ khí dưới đất",
+      "help": "Một vũ khí hoặc món đồ nằm dưới đất, nhặt được như đồ có sẵn của map: mọi súng, lựu đạn, giáp của Counter-Strike hoặc khiên (khiên và các súng sau M249 trong danh sách cần game DLL của Loner-Strike). Đạn dự trữ được cho kèm khi nhặt (-1: như thường lệ của game). Xuất hiện lại sau đưa nó trở lại bấy nhiêu giây sau khi bị lấy (0: ở round sau, như game vẫn làm). Vị trí: Tại entity (chỗ của nó, dời theo Độ lệch cục bộ dọc hướng trước, phải và lên của chính nó; nó quay theo hướng của entity nếu bật “Quay theo hướng của Tại entity”, xoay thêm theo Độ lệch góc xoay) hoặc Tại vị trí. Góc xoay (ngẩng, hướng, nghiêng) đặt hướng quay trực tiếp; Vận tốc làm nó bắt đầu di chuyển (vật đứng yên sẽ rơi và trượt); Tỉ lệ chỉnh kích thước model và sprite. Nếu chỗ đó bị chắn (Spawn Collision Handling của Unreal): Luôn tạo, bỏ qua va chạm (Always Spawn của Unreal: có thể bị kẹt); Thử chỗ gần đó, nhưng luôn tạo (Adjust If Possible But Always Spawn); Thử chỗ gần đó, không tạo nếu vẫn bị chắn (Adjust If Possible But Don't Spawn If Colliding); Không tạo nếu bị chắn (Do Not Spawn); hoặc Thử lại mỗi N giây, tối đa M lần (0: đến khi trống chỗ). Gần đó nghĩa là trong phạm vi Khoảng cách tối đa; Đã dời cho biết nó đã bị dời đi. Đầu ra: Tiếp chạy tiếp ngay; Đã tạo khi nó tồn tại, Thất bại khi nó bỏ cuộc (Thử lại có thể khiến chúng đến muộn hơn); Entity, Thành công, Đã dời và Lý do thất bại (bị chắn, hết slot entity, chạm giới hạn, thiếu file, hết lượt thử lại, đầu vào sai) giúp thử phương án dự phòng, như một chỗ khác.",
+      "example": "Khi một round bắt đầu, “Tạo vũ khí dưới đất” chạy và kết quả được in ra.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -16493,6 +17706,14 @@
         "scale": {
           "label": "Tỉ lệ",
           "help": "Tỉ lệ: một số. Để trống để dùng thiết lập của node."
+        },
+        "ammo": {
+          "label": "Đạn dự trữ",
+          "help": "Đạn dự trữ: một số. Để trống để dùng thiết lập của node."
+        },
+        "respawn": {
+          "label": "Xuất hiện lại sau (giây)",
+          "help": "Xuất hiện lại sau (giây): một số. Để trống để dùng thiết lập của node."
         }
       },
       "out": {
@@ -16526,6 +17747,8 @@
       },
       "params": {
         "item": {
+          "label": "Vũ khí hoặc món đồ",
+          "help": "Chọn một: MP5, TMP, P90, MAC-10, AK-47, SG 552, M4A1, AUG, Scout, G3SG1, AWP, Shotgun M3 và 18 món khác.",
           "choices": {
             "mp5navy": "MP5",
             "tmp": "TMP",
@@ -16536,15 +17759,19 @@
             "m4a1": "M4A1",
             "aug": "AUG",
             "scout": "Scout",
+            "g3sg1": "G3SG1",
             "awp": "AWP",
             "m3": "Shotgun M3",
             "xm1014": "Shotgun XM1014",
             "m249": "M249",
             "flashbang": "Flash",
             "hegrenade": "Lựu đạn HE",
+            "kevlar": "Giáp",
             "assault": "Giáp và mũ",
             "smokegrenade": "Lựu đạn khói",
+            "shield": "Khiên chiến thuật",
             "famas": "FAMAS",
+            "sg550": "SG 550",
             "galil": "Galil",
             "ump45": "UMP 45",
             "glock18": "Glock",
@@ -16554,6 +17781,14 @@
             "p228": "P228",
             "deagle": "Desert Eagle"
           }
+        },
+        "ammo": {
+          "label": "Đạn dự trữ (-1: như thường lệ của game)",
+          "help": "Một số từ -1 đến 1000. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
+        "respawn": {
+          "label": "Xuất hiện lại sau (giây; 0: round sau)",
+          "help": "Một số từ 0 đến 600. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
         "copy_rot": {
           "label": "Quay theo hướng của Tại entity",
@@ -16589,7 +17824,17 @@
       }
     },
     "spatial~players_in_radius": {
+      "title": "Người chơi trong bán kính",
+      "help": "Mọi người chơi trong phạm vi Bán kính quanh một điểm hoặc một entity, dạng mảng (entity được nối vào thì không tính chính nó).",
       "in": {
+        "pos": {
+          "label": "Quanh điểm",
+          "help": "Quanh điểm: một vị trí hoặc hướng (X, Y, Z). Không bắt buộc."
+        },
+        "to": {
+          "label": "Quanh entity",
+          "help": "Quanh entity: một entity (một vật trong map)."
+        },
         "radius": {
           "label": "Bán kính",
           "help": "Bán kính: một số. Để trống để dùng thiết lập của node."
@@ -16603,14 +17848,18 @@
       },
       "params": {
         "radius": {
-          "label": "Bán kính"
+          "label": "Bán kính",
+          "help": "Một số từ 1 đến 8192. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
         "alive": {
+          "label": "Chỉ người còn sống",
           "help": "Bật hoặc tắt."
         },
         "team": {
           "label": "Đội",
+          "help": "Chọn một: Đội bất kỳ, Khủng bố, Chống khủng bố.",
           "choices": {
+            "any": "Đội bất kỳ",
             "t": "Khủng bố",
             "ct": "Chống khủng bố"
           }
@@ -16618,30 +17867,70 @@
       }
     },
     "spatial~nearest_player": {
+      "title": "Người chơi gần nhất",
+      "help": "Người chơi gần nhất với một điểm hoặc một entity (không tính chính entity đó), trong phạm vi Khoảng cách tối đa; không có ai nếu không tìm thấy.",
+      "example": "Khi một round bắt đầu, “Người chơi gần nhất” được đọc và in ra console của server.",
+      "in": {
+        "pos": {
+          "label": "Quanh điểm",
+          "help": "Quanh điểm: một vị trí hoặc hướng (X, Y, Z). Không bắt buộc."
+        },
+        "to": {
+          "label": "Quanh entity",
+          "help": "Quanh entity: một entity (một vật trong map)."
+        }
+      },
       "out": {
         "out": {
           "label": "Người chơi",
           "help": "Người chơi."
         },
         "dist": {
+          "label": "Khoảng cách",
           "help": "Khoảng cách: một số."
         }
       },
       "params": {
+        "max": {
+          "label": "Khoảng cách tối đa",
+          "help": "Một số từ 1 đến 16384."
+        },
         "alive": {
+          "label": "Chỉ người còn sống",
           "help": "Bật hoặc tắt."
         },
         "team": {
           "label": "Đội",
+          "help": "Chọn một: Đội bất kỳ, Khủng bố, Chống khủng bố.",
           "choices": {
+            "any": "Đội bất kỳ",
             "t": "Khủng bố",
             "ct": "Chống khủng bố"
+          }
+        },
+        "bots": {
+          "label": "Ai",
+          "help": "Chọn một: Bot và người thật, Chỉ người thật, Chỉ bot.",
+          "choices": {
+            "all": "Bot và người thật",
+            "humans": "Chỉ người thật",
+            "bots": "Chỉ bot"
           }
         }
       }
     },
     "spatial~entities_in_radius": {
+      "title": "Entity trong bán kính",
+      "help": "Các entity trong phạm vi Bán kính quanh một điểm hoặc một entity, thuộc một class hoặc bất kỳ, dạng mảng (tối đa theo thiết lập Giới hạn của chế độ, ban đầu là 64). Người chơi không được liệt kê (dùng “Người chơi trong bán kính”).",
       "in": {
+        "pos": {
+          "label": "Quanh điểm",
+          "help": "Quanh điểm: một vị trí hoặc hướng (X, Y, Z). Không bắt buộc."
+        },
+        "to": {
+          "label": "Quanh entity",
+          "help": "Quanh entity: một entity (một vật trong map)."
+        },
         "radius": {
           "label": "Bán kính",
           "help": "Bán kính: một số. Để trống để dùng thiết lập của node."
@@ -16655,40 +17944,66 @@
       },
       "params": {
         "radius": {
-          "label": "Bán kính"
+          "label": "Bán kính",
+          "help": "Một số từ 1 đến 32768. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
         "class": {
+          "label": "Class (trống: bất kỳ)",
           "help": "Một cái tên, đúng như map hoặc game biết nó (chữ cái, chữ số, _ . -)."
         }
       }
     },
     "spatial~nearest_entity": {
+      "title": "Entity gần nhất",
+      "help": "Entity thuộc một class gần nhất với một điểm hoặc một entity, trong phạm vi Khoảng cách tối đa; không có gì nếu không tìm thấy. Người chơi không được tính.",
+      "example": "Khi một round bắt đầu, “Entity gần nhất” được đọc và in ra console của server.",
+      "in": {
+        "pos": {
+          "label": "Quanh điểm",
+          "help": "Quanh điểm: một vị trí hoặc hướng (X, Y, Z). Không bắt buộc."
+        },
+        "to": {
+          "label": "Quanh entity",
+          "help": "Quanh entity: một entity (một vật trong map)."
+        }
+      },
       "out": {
         "out": {
           "label": "Entity",
           "help": "Entity."
         },
         "dist": {
+          "label": "Khoảng cách",
           "help": "Khoảng cách: một số."
         }
       },
       "params": {
         "class": {
+          "label": "Class",
           "help": "Một cái tên, đúng như map hoặc game biết nó (chữ cái, chữ số, _ . -)."
+        },
+        "max": {
+          "label": "Khoảng cách tối đa",
+          "help": "Một số từ 1 đến 32768."
         }
       }
     },
     "spatial~line_of_sight": {
+      "title": "Tầm nhìn thẳng",
+      "help": "Giữa A và B (mỗi cái là một entity hoặc một điểm) có đường nhìn thông thoáng không? Entity được nối vào không tự chắn (dùng mắt của người chơi). Vị trí trúng là chỗ có vật cản.",
+      "example": "Khi một round bắt đầu, “Tầm nhìn thẳng” được đọc và in ra console của server.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: một entity (một vật trong map)."
         },
         "a_pos": {
           "label": "Hoặc điểm A",
           "help": "Hoặc điểm A: một vị trí hoặc hướng (X, Y, Z). Không bắt buộc."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: một entity (một vật trong map)."
         },
         "b_pos": {
           "label": "Hoặc điểm B",
@@ -16696,27 +18011,67 @@
         }
       },
       "out": {
+        "clear": {
+          "label": "Thông thoáng",
+          "help": "Thông thoáng: có hoặc không."
+        },
         "hit": {
+          "label": "Vị trí trúng",
           "help": "Vị trí trúng: một vị trí hoặc hướng (X, Y, Z)."
         }
       },
       "params": {
         "monsters": {
+          "label": "Sinh vật và người chơi chắn tầm nhìn",
           "help": "Bật hoặc tắt."
         }
       }
     },
     "random~chance": {
+      "title": "Xác suất ngẫu nhiên",
+      "help": "Có trong Phần trăm % số lần (tung lại mỗi lần được tính).",
+      "example": "Khi một round bắt đầu, “Xác suất ngẫu nhiên” được đọc và in ra console của server.",
+      "in": {
+        "pct": {
+          "label": "Phần trăm",
+          "help": "Phần trăm: một số. Để trống để dùng thiết lập của node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Có",
+          "help": "Có: có hoặc không."
+        }
+      },
       "params": {
         "pct": {
+          "label": "Phần trăm",
           "help": "Một số từ 0 đến 100. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         }
       }
     },
+    "random~bool": {
+      "title": "Có/Không ngẫu nhiên",
+      "help": "Có hoặc không, mỗi cái một nửa số lần.",
+      "example": "Khi một round bắt đầu, “Có/Không ngẫu nhiên” được đọc và in ra console của server.",
+      "out": {
+        "out": {
+          "label": "Có",
+          "help": "Có: có hoặc không."
+        }
+      }
+    },
     "random~weighted": {
+      "title": "Chọn ngẫu nhiên theo trọng số",
+      "help": "Chọn một chỉ số từ mảng trọng số (trọng số 3 được chọn nhiều gấp ba lần trọng số 1); khi nối Các phần tử, cho ra cả phần tử ở chỉ số đó. -1 khi mọi trọng số đều là 0.",
       "in": {
+        "weights": {
+          "label": "Trọng số",
+          "help": "Trọng số: một danh sách số. Cần nối dây."
+        },
         "items": {
-          "label": "Các món"
+          "label": "Các phần tử",
+          "help": "Các phần tử: một danh sách thuộc kiểu đặt ở Chứa. Không bắt buộc."
         }
       },
       "out": {
@@ -16725,7 +18080,7 @@
           "help": "Chỉ số: một số."
         },
         "item": {
-          "label": "Món đồ",
+          "label": "Phần tử",
           "help": "Phần tử: kiểu đặt ở Chứa."
         }
       },
@@ -16737,10 +18092,29 @@
       }
     },
     "math~map_range": {
+      "title": "Ánh xạ khoảng",
+      "help": "Một giá trị từ khoảng này chuyển sang khoảng khác: Vào Min..Vào Max thành Ra Min..Ra Max (Kẹp giữ nó ở bên trong).",
+      "example": "Khi một round bắt đầu, “Ánh xạ khoảng” được đọc và in ra console của server.",
       "in": {
         "a": {
           "label": "Giá trị",
           "help": "Giá trị: một số. Để trống để dùng thiết lập của node."
+        },
+        "in_min": {
+          "label": "Vào Min",
+          "help": "Vào Min: một số. Để trống để dùng thiết lập của node."
+        },
+        "in_max": {
+          "label": "Vào Max",
+          "help": "Vào Max: một số. Để trống để dùng thiết lập của node."
+        },
+        "out_min": {
+          "label": "Ra Min",
+          "help": "Ra Min: một số. Để trống để dùng thiết lập của node."
+        },
+        "out_max": {
+          "label": "Ra Max",
+          "help": "Ra Max: một số. Để trống để dùng thiết lập của node."
         }
       },
       "out": {
@@ -16755,23 +18129,37 @@
           "help": "Một số từ -100000 đến 100000. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
         "in_min": {
+          "label": "Vào Min",
           "help": "Một số từ -100000 đến 100000. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
         "in_max": {
+          "label": "Vào Max",
           "help": "Một số từ -100000 đến 100000. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
         "out_min": {
+          "label": "Ra Min",
           "help": "Một số từ -100000 đến 100000. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
         "out_max": {
+          "label": "Ra Max",
           "help": "Một số từ -100000 đến 100000. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
         "clamp": {
+          "label": "Kẹp",
           "help": "Bật hoặc tắt."
         }
       }
     },
     "math~trig": {
+      "title": "Sin / Cos / Tan",
+      "help": "Sin, cos hoặc tan của một góc (độ, hoặc radian).",
+      "example": "Khi một round bắt đầu, “Sin / Cos / Tan” được đọc và in ra console của server.",
+      "in": {
+        "a": {
+          "label": "Góc",
+          "help": "Góc: một số. Để trống để dùng thiết lập của node."
+        }
+      },
       "out": {
         "out": {
           "label": "Kết quả",
@@ -16780,14 +18168,32 @@
       },
       "params": {
         "a": {
+          "label": "Góc",
           "help": "Một số từ -100000 đến 100000. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
         "op": {
-          "label": "Phép tính"
+          "label": "Phép tính",
+          "help": "Chọn một: Sin, Cos, Tan.",
+          "choices": {
+            "sin": "Sin",
+            "cos": "Cos",
+            "tan": "Tan"
+          }
+        },
+        "unit": {
+          "label": "Đơn vị góc",
+          "help": "Chọn một: Độ, Radian.",
+          "choices": {
+            "deg": "Độ",
+            "rad": "Radian"
+          }
         }
       }
     },
     "math~atan2": {
+      "title": "Atan2",
+      "help": "Góc của hướng X, Y (tính từ trục X, -180..180 độ, hoặc radian).",
+      "example": "Khi một round bắt đầu, “Atan2” được đọc và in ra console của server.",
       "in": {
         "y": {
           "label": "Y",
@@ -16798,6 +18204,12 @@
           "help": "X: một số. Để trống để dùng thiết lập của node."
         }
       },
+      "out": {
+        "out": {
+          "label": "Góc",
+          "help": "Góc: một số."
+        }
+      },
       "params": {
         "y": {
           "label": "Y",
@@ -16806,10 +18218,27 @@
         "x": {
           "label": "X",
           "help": "Một số từ -100000 đến 100000. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
+        "unit": {
+          "label": "Đơn vị góc",
+          "help": "Chọn một: Độ, Radian.",
+          "choices": {
+            "deg": "Độ",
+            "rad": "Radian"
+          }
         }
       }
     },
     "math~angle_convert": {
+      "title": "Độ / Radian",
+      "help": "Độ sang radian hoặc radian sang độ.",
+      "example": "Khi một round bắt đầu, “Độ / Radian” được đọc và in ra console của server.",
+      "in": {
+        "a": {
+          "label": "Góc",
+          "help": "Góc: một số. Để trống để dùng thiết lập của node."
+        }
+      },
       "out": {
         "out": {
           "label": "Kết quả",
@@ -16818,14 +18247,23 @@
       },
       "params": {
         "a": {
+          "label": "Góc",
           "help": "Một số từ -100000 đến 100000. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
         "op": {
-          "label": "Phép tính"
+          "label": "Phép tính",
+          "help": "Chọn một: Độ sang radian, Radian sang độ.",
+          "choices": {
+            "to_rad": "Độ sang radian",
+            "to_deg": "Radian sang độ"
+          }
         }
       }
     },
     "flow~nearly_equal": {
+      "title": "Gần bằng",
+      "help": "A và B có chênh nhau trong phạm vi Dung sai không (cho các số ra từ phép tính, vốn hiếm khi bằng nhau tuyệt đối)?",
+      "example": "Khi một round bắt đầu, “Gần bằng” được đọc và in ra console của server.",
       "in": {
         "a": {
           "label": "A",
@@ -16834,6 +18272,16 @@
         "b": {
           "label": "B",
           "help": "B: một số. Để trống để dùng thiết lập của node."
+        },
+        "tol": {
+          "label": "Dung sai",
+          "help": "Dung sai: một số. Để trống để dùng thiết lập của node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Gần bằng",
+          "help": "Gần bằng: có hoặc không."
         }
       },
       "params": {
@@ -16846,31 +18294,53 @@
           "help": "Một số từ -100000 đến 100000. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
         "tol": {
+          "label": "Dung sai",
           "help": "Một số từ 0 đến 100000. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         }
       }
     },
     "text~split": {
+      "title": "Tách văn bản",
+      "help": "Văn bản được cắt ở mỗi Dấu phân cách, dạng mảng văn bản (tối đa 64 đoạn; giữ cả đoạn trống).",
       "in": {
         "a": {
           "label": "Văn bản",
           "help": "Văn bản. Cần nối dây."
+        },
+        "sep": {
+          "label": "Dấu phân cách",
+          "help": "Dấu phân cách: văn bản. Để trống để dùng thiết lập của node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Các đoạn",
+          "help": "Các đoạn: một danh sách đoạn văn bản."
         }
       },
       "params": {
         "sep": {
+          "label": "Dấu phân cách",
           "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         }
       }
     },
     "text~replace": {
+      "title": "Thay văn bản",
+      "help": "Văn bản với mọi chỗ Tìm được thay bằng Thay bằng (phân biệt hoa thường).",
+      "example": "Khi một round bắt đầu, “Thay văn bản” được đọc và in ra console của server.",
       "in": {
         "a": {
           "label": "Văn bản",
           "help": "Văn bản. Cần nối dây."
         },
         "find": {
+          "label": "Tìm",
           "help": "Tìm: văn bản. Để trống để dùng thiết lập của node."
+        },
+        "with": {
+          "label": "Thay bằng",
+          "help": "Thay bằng: văn bản. Để trống để dùng thiết lập của node."
         }
       },
       "out": {
@@ -16881,18 +18351,31 @@
       },
       "params": {
         "find": {
+          "label": "Tìm",
           "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
         "with": {
+          "label": "Thay bằng",
           "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         }
       }
     },
     "text~substring": {
+      "title": "Chuỗi con",
+      "help": "Một phần của văn bản: Độ dài ký tự tính từ Bắt đầu (ký tự đầu là 0).",
+      "example": "Khi một round bắt đầu, “Chuỗi con” được đọc và in ra console của server.",
       "in": {
         "a": {
           "label": "Văn bản",
           "help": "Văn bản. Cần nối dây."
+        },
+        "start": {
+          "label": "Bắt đầu",
+          "help": "Bắt đầu: một số. Để trống để dùng thiết lập của node."
+        },
+        "len": {
+          "label": "Độ dài",
+          "help": "Độ dài: một số. Để trống để dùng thiết lập của node."
         }
       },
       "out": {
@@ -16900,9 +18383,22 @@
           "label": "Văn bản",
           "help": "Văn bản."
         }
+      },
+      "params": {
+        "start": {
+          "label": "Bắt đầu",
+          "help": "Một số từ 0 đến 127. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
+        "len": {
+          "label": "Độ dài",
+          "help": "Một số từ 0 đến 127. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        }
       }
     },
     "text~upper": {
+      "title": "Chữ hoa",
+      "help": "VĂN BẢN VIẾT HOA.",
+      "example": "Khi một round bắt đầu, “Chữ hoa” được đọc và in ra console của server.",
       "in": {
         "a": {
           "label": "Văn bản",
@@ -16917,6 +18413,9 @@
       }
     },
     "text~lower": {
+      "title": "Chữ thường",
+      "help": "văn bản viết thường.",
+      "example": "Khi một round bắt đầu, “Chữ thường” được đọc và in ra console của server.",
       "in": {
         "a": {
           "label": "Văn bản",
@@ -16931,6 +18430,9 @@
       }
     },
     "text~trim": {
+      "title": "Cắt khoảng trắng",
+      "help": "Văn bản không còn dấu cách ở đầu và cuối.",
+      "example": "Khi một round bắt đầu, “Cắt khoảng trắng” được đọc và in ra console của server.",
       "in": {
         "a": {
           "label": "Văn bản",
@@ -16945,32 +18447,72 @@
       }
     },
     "text~starts_with": {
+      "title": "Bắt đầu bằng?",
+      "help": "Văn bản có bắt đầu bằng đoạn này không (không phân biệt hoa thường)?",
+      "example": "Khi một round bắt đầu, “Bắt đầu bằng?” được đọc và in ra console của server.",
       "in": {
         "a": {
           "label": "Văn bản",
           "help": "Văn bản. Cần nối dây."
+        },
+        "b": {
+          "label": "Đầu",
+          "help": "Đầu: văn bản. Để trống để dùng thiết lập của node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Bắt đầu bằng",
+          "help": "Bắt đầu bằng: có hoặc không."
         }
       },
       "params": {
         "b": {
+          "label": "Đầu",
           "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         }
       }
     },
     "text~ends_with": {
+      "title": "Kết thúc bằng?",
+      "help": "Văn bản có kết thúc bằng đoạn này không (không phân biệt hoa thường)?",
+      "example": "Khi một round bắt đầu, “Kết thúc bằng?” được đọc và in ra console của server.",
       "in": {
         "a": {
           "label": "Văn bản",
           "help": "Văn bản. Cần nối dây."
+        },
+        "b": {
+          "label": "Cuối",
+          "help": "Cuối: văn bản. Để trống để dùng thiết lập của node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Kết thúc bằng",
+          "help": "Kết thúc bằng: có hoặc không."
         }
       },
       "params": {
         "b": {
+          "label": "Cuối",
           "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         }
       }
     },
     "text~join": {
+      "title": "Nối mảng",
+      "help": "Các văn bản của một mảng gộp thành một, có Dấu phân cách ở giữa (tối đa vừa 127 ký tự).",
+      "in": {
+        "array": {
+          "label": "Các văn bản",
+          "help": "Các văn bản: một danh sách đoạn văn bản. Cần nối dây."
+        },
+        "sep": {
+          "label": "Dấu phân cách",
+          "help": "Dấu phân cách: văn bản. Để trống để dùng thiết lập của node."
+        }
+      },
       "out": {
         "out": {
           "label": "Văn bản",
@@ -16979,14 +18521,19 @@
       },
       "params": {
         "sep": {
+          "label": "Dấu phân cách",
           "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         }
       }
     },
     "text~format_time": {
+      "title": "Định dạng thời gian",
+      "help": "Số giây dạng đồng hồ: 1:05, hoặc 1:02:05 (Tự động: chỉ hiện giờ khi có).",
+      "example": "Khi một round bắt đầu, “Định dạng thời gian” được đọc và in ra console của server.",
       "in": {
         "secs": {
-          "label": "Giây"
+          "label": "Giây",
+          "help": "Giây: một số. Cần nối dây."
         }
       },
       "out": {
@@ -16994,9 +18541,29 @@
           "label": "Văn bản",
           "help": "Văn bản."
         }
+      },
+      "params": {
+        "style": {
+          "label": "Kiểu",
+          "help": "Chọn một: Tự động, m:ss, h:mm:ss.",
+          "choices": {
+            "auto": "Tự động",
+            "ms": "m:ss",
+            "hms": "h:mm:ss"
+          }
+        }
       }
     },
     "text~format_number": {
+      "title": "Định dạng số",
+      "help": "Một số dạng văn bản với số chữ số thập phân cố định, và phân cách hàng nghìn bằng dấu phẩy nếu muốn (12,345.6).",
+      "example": "Khi một round bắt đầu, “Định dạng số” được đọc và in ra console của server.",
+      "in": {
+        "a": {
+          "label": "Số",
+          "help": "Con số. Cần nối dây."
+        }
+      },
       "out": {
         "out": {
           "label": "Văn bản",
@@ -17005,15 +18572,45 @@
       },
       "params": {
         "decimals": {
+          "label": "Số chữ số thập phân",
           "help": "Một số từ 0 đến 4."
         },
         "thousands": {
+          "label": "Phân cách hàng nghìn",
           "help": "Bật hoặc tắt."
         }
       }
     },
-    "array~min": {
+    "array~sum": {
+      "title": "Tổng",
+      "help": "Tổng của tất cả các số (0 với mảng trống).",
+      "in": {
+        "array": {
+          "label": "Các số",
+          "help": "Các số: một danh sách số. Cần nối dây."
+        }
+      },
       "out": {
+        "out": {
+          "label": "Tổng",
+          "help": "Tổng: một số."
+        }
+      }
+    },
+    "array~min": {
+      "title": "Min của mảng",
+      "help": "Số nhỏ nhất, và chỉ số của nó (-1 với mảng trống).",
+      "in": {
+        "array": {
+          "label": "Các số",
+          "help": "Các số: một danh sách số. Cần nối dây."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Min",
+          "help": "Min: một số."
+        },
         "index": {
           "label": "Chỉ số",
           "help": "Chỉ số: một số."
@@ -17021,6 +18618,14 @@
       }
     },
     "array~max": {
+      "title": "Max của mảng",
+      "help": "Số lớn nhất, và chỉ số của nó (-1 với mảng trống).",
+      "in": {
+        "array": {
+          "label": "Các số",
+          "help": "Các số: một danh sách số. Cần nối dây."
+        }
+      },
       "out": {
         "out": {
           "label": "Tối đa",
@@ -17032,7 +18637,25 @@
         }
       }
     },
+    "array~average": {
+      "title": "Trung bình",
+      "help": "Giá trị trung bình của các số (0 với mảng trống).",
+      "in": {
+        "array": {
+          "label": "Các số",
+          "help": "Các số: một danh sách số. Cần nối dây."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Trung bình",
+          "help": "Trung bình: một số."
+        }
+      }
+    },
     "array~reverse": {
+      "title": "Đảo ngược",
+      "help": "Đảo ngược một mảng: phần tử cuối lên đầu.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -17055,13 +18678,20 @@
       }
     },
     "array~slice": {
+      "title": "Cắt mảng",
+      "help": "Một mảng mới gồm Số lượng phần tử tính từ Bắt đầu (phần tử đầu là 0).",
       "in": {
         "array": {
           "label": "Mảng",
           "help": "Mảng: một danh sách thuộc kiểu đặt ở Chứa. Cần nối dây."
         },
+        "start": {
+          "label": "Bắt đầu",
+          "help": "Bắt đầu: một số. Để trống để dùng thiết lập của node."
+        },
         "count": {
-          "label": "Số lần"
+          "label": "Số lượng",
+          "help": "Số lượng: một số. Để trống để dùng thiết lập của node."
         }
       },
       "out": {
@@ -17076,15 +18706,19 @@
           "help": "Loại giá trị nó chứa."
         },
         "start": {
+          "label": "Bắt đầu",
           "help": "Một số từ 0 đến 10000. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
         "count": {
-          "label": "Số lần",
+          "label": "Số lượng",
           "help": "Một số từ 0 đến 10000. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         }
       }
     },
     "vec~dot": {
+      "title": "Tích vô hướng",
+      "help": "A·B: hai hướng cùng chiều với nhau đến mức nào (khi cả hai có độ dài 1: 1 là cùng chiều, 0 là vuông góc, -1 là ngược chiều).",
+      "example": "Khi một round bắt đầu, “Tích vô hướng” được đọc và in ra console của server.",
       "in": {
         "a": {
           "label": "A",
@@ -17093,10 +18727,19 @@
         "b": {
           "label": "B",
           "help": "B: một vị trí hoặc hướng (X, Y, Z). Cần nối dây."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Tích vô hướng",
+          "help": "Tích vô hướng: một số."
         }
       }
     },
     "vec~cross": {
+      "title": "Tích có hướng",
+      "help": "A×B: hướng vuông góc với cả hai (độ dài của nó cho biết chúng lệch hướng nhau bao nhiêu).",
+      "example": "Khi một round bắt đầu, “Tích có hướng” được đọc và in ra console của server.",
       "in": {
         "a": {
           "label": "A",
@@ -17106,26 +18749,65 @@
           "label": "B",
           "help": "B: một vị trí hoặc hướng (X, Y, Z). Cần nối dây."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Tích có hướng",
+          "help": "Tích có hướng: một vị trí hoặc hướng (X, Y, Z)."
+        }
       }
     },
     "vec~random_in_radius": {
+      "title": "Điểm ngẫu nhiên trong bán kính",
+      "help": "Một điểm ngẫu nhiên trong phạm vi Bán kính quanh Tâm: trên hình tròn phẳng (2D, giữ nguyên Z) hoặc trong khối cầu (3D).",
+      "example": "Khi một round bắt đầu, “Điểm ngẫu nhiên trong bán kính” được đọc và in ra console của server.",
       "in": {
+        "c": {
+          "label": "Tâm",
+          "help": "Tâm: một vị trí hoặc hướng (X, Y, Z). Cần nối dây."
+        },
         "radius": {
           "label": "Bán kính",
           "help": "Bán kính: một số. Để trống để dùng thiết lập của node."
         }
       },
+      "out": {
+        "out": {
+          "label": "Điểm",
+          "help": "Điểm: một vị trí hoặc hướng (X, Y, Z)."
+        }
+      },
       "params": {
         "radius": {
-          "label": "Bán kính"
+          "label": "Bán kính",
+          "help": "Một số từ 0 đến 8192. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
+        "mode": {
+          "label": "Hình dạng",
+          "help": "Chọn một: Hình tròn (2D), Khối cầu (3D).",
+          "choices": {
+            "2d": "Hình tròn (2D)",
+            "3d": "Khối cầu (3D)"
+          }
         }
       }
     },
     "vec~rotate": {
+      "title": "Xoay vector",
+      "help": "Xoay một vector quanh trục đứng theo Góc hướng (độ) (và lên hoặc xuống theo Góc ngẩng).",
+      "example": "Khi một round bắt đầu, “Xoay vector” được đọc và in ra console của server.",
       "in": {
         "a": {
           "label": "Vector",
           "help": "Vector: một vị trí hoặc hướng (X, Y, Z). Cần nối dây."
+        },
+        "yaw": {
+          "label": "Góc hướng",
+          "help": "Góc hướng: một số. Để trống để dùng thiết lập của node."
+        },
+        "pitch": {
+          "label": "Góc ngẩng",
+          "help": "Cao độ: một số. Để trống để dùng thiết lập của node."
         }
       },
       "out": {
@@ -17133,9 +18815,22 @@
           "label": "Kết quả",
           "help": "Kết quả: một vị trí hoặc hướng (X, Y, Z)."
         }
+      },
+      "params": {
+        "yaw": {
+          "label": "Góc hướng",
+          "help": "Một số từ -360 đến 360. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
+        "pitch": {
+          "label": "Góc ngẩng",
+          "help": "Một số từ -90 đến 90. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        }
       }
     },
     "vec~lerp": {
+      "title": "Lerp vector",
+      "help": "Một điểm nằm giữa A và B: Alpha 0 là A, 1 là B, 0,5 là ở giữa.",
+      "example": "Khi một round bắt đầu, “Lerp vector” được đọc và in ra console của server.",
       "in": {
         "a": {
           "label": "A",
@@ -17164,13 +18859,32 @@
       }
     },
     "vec~to_angles": {
+      "title": "Hướng sang góc",
+      "help": "Một hướng dưới dạng góc (ngẩng, hướng, 0), để ngắm và tính toán cho “Nhìn về”.",
+      "example": "Khi một round bắt đầu, “Hướng sang góc” được đọc và in ra console của server.",
+      "in": {
+        "a": {
+          "label": "Hướng",
+          "help": "Hướng: một vị trí hoặc hướng (X, Y, Z). Cần nối dây."
+        }
+      },
       "out": {
         "out": {
+          "label": "Góc",
           "help": "Góc: các góc tính bằng độ (ngẩng, hướng, nghiêng)."
         }
       }
     },
     "vec~forward": {
+      "title": "Góc sang vector phía trước",
+      "help": "Góc (ngẩng, hướng, nghiêng) dưới dạng hướng mà chúng quay về, độ dài 1.",
+      "example": "Khi một round bắt đầu, “Góc sang vector phía trước” được đọc và in ra console của server.",
+      "in": {
+        "a": {
+          "label": "Góc",
+          "help": "Góc: các góc tính bằng độ (ngẩng, hướng, nghiêng). Cần nối dây."
+        }
+      },
       "out": {
         "out": {
           "label": "Hướng",
@@ -17179,75 +18893,172 @@
       }
     },
     "rel~to_local": {
+      "title": "Sang không gian cục bộ",
+      "help": "Một vị trí trong thế giới nhìn từ một người chơi hoặc entity: X phía trước, Y bên phải, Z phía trên (theo hướng nó quay; với người chơi là góc hướng của góc nhìn).",
+      "example": "Khi một round bắt đầu, “Sang không gian cục bộ” được đọc và in ra console của server.",
       "in": {
         "thing": {
           "label": "Người chơi hoặc entity",
           "help": "Người chơi hoặc entity: một entity (một vật trong map). Cần nối dây."
+        },
+        "pos": {
+          "label": "Vị trí thế giới",
+          "help": "Vị trí thế giới: một vị trí hoặc hướng (X, Y, Z). Cần nối dây."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Độ lệch cục bộ",
+          "help": "Độ lệch cục bộ: một vị trí hoặc hướng (X, Y, Z)."
         }
       }
     },
     "rel~to_world": {
+      "title": "Sang không gian thế giới",
+      "help": "Một độ lệch tính từ người chơi hoặc entity (X phía trước, Y bên phải, Z phía trên, theo hướng nó quay) dưới dạng vị trí trong thế giới.",
+      "example": "Khi một round bắt đầu, “Sang không gian thế giới” được đọc và in ra console của server.",
       "in": {
         "thing": {
           "label": "Người chơi hoặc entity",
           "help": "Người chơi hoặc entity: một entity (một vật trong map). Cần nối dây."
+        },
+        "off": {
+          "label": "Độ lệch cục bộ",
+          "help": "Độ lệch cục bộ: một vị trí hoặc hướng (X, Y, Z). Cần nối dây."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Vị trí thế giới",
+          "help": "Vị trí thế giới: một vị trí hoặc hướng (X, Y, Z)."
         }
       }
     },
     "rel~position_of": {
+      "title": "Vị trí tương đối của",
+      "help": "B ở phía trước, bên phải và phía trên A bao xa (theo hướng A quay; phía sau và bên trái là số âm).",
+      "example": "Khi một round bắt đầu, “Vị trí tương đối của” được đọc và in ra console của server.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: một entity (một vật trong map). Cần nối dây."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: một entity (một vật trong map). Cần nối dây."
         }
       },
       "out": {
         "forward": {
-          "label": "Chiều tới"
+          "label": "Chiều tới",
+          "help": "Phía trước: một số."
+        },
+        "right": {
+          "label": "Bên phải",
+          "help": "Bên phải: một số."
+        },
+        "up": {
+          "label": "Phía trên",
+          "help": "Phía trên: một số."
         }
       }
     },
     "rel~angle_to": {
+      "title": "Góc tới",
+      "help": "A cần xoay bao nhiêu để quay mặt về B: chênh lệch góc hướng, -180..180 độ (dương: sang trái).",
+      "example": "Khi một round bắt đầu, “Góc tới” được đọc và in ra console của server.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: một entity (một vật trong map). Cần nối dây."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: một entity (một vật trong map). Cần nối dây."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Góc",
+          "help": "Góc: một số."
         }
       }
     },
     "rel~is_in_front": {
+      "title": "Ở phía trước?",
+      "help": "B có ở phía trước A không, trong một hình nón rộng bấy nhiêu độ quanh hướng A quay mặt?",
+      "example": "Khi một round bắt đầu, “Ở phía trước?” được đọc và in ra console của server.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: một entity (một vật trong map). Cần nối dây."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: một entity (một vật trong map). Cần nối dây."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ở phía trước",
+          "help": "Ở phía trước: có hoặc không."
+        }
+      },
+      "params": {
+        "cone": {
+          "label": "Hình nón (độ)",
+          "help": "Một số từ 1 đến 360."
         }
       }
     },
     "rel~is_behind": {
+      "title": "Ở phía sau?",
+      "help": "B có ở phía sau A không, trong một hình nón rộng bấy nhiêu độ quanh lưng A (đâm sau lưng, đi lén)?",
+      "example": "Khi một round bắt đầu, “Ở phía sau?” được đọc và in ra console của server.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: một entity (một vật trong map). Cần nối dây."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: một entity (một vật trong map). Cần nối dây."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ở phía sau",
+          "help": "Ở phía sau: có hoặc không."
+        }
+      },
+      "params": {
+        "cone": {
+          "label": "Hình nón (độ)",
+          "help": "Một số từ 1 đến 360."
         }
       }
     },
     "aim~eye_pos": {
+      "title": "Vị trí mắt",
+      "help": "Mắt của người chơi ở đâu (vị trí của họ cộng chiều cao tầm nhìn).",
+      "example": "Khi một người chơi spawn, “Vị trí mắt” được đọc và in ra console của server.",
       "in": {
         "player": {
           "label": "Người chơi",
           "help": "Người chơi. Cần nối dây."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Mắt",
+          "help": "Mắt: một vị trí hoặc hướng (X, Y, Z)."
+        }
       }
     },
     "aim~dir": {
+      "title": "Hướng ngắm",
+      "help": "Người chơi đang ngắm về hướng nào, độ dài 1 (theo góc nhìn của họ).",
+      "example": "Khi một người chơi spawn, “Hướng ngắm” được đọc và in ra console của server.",
       "in": {
         "player": {
           "label": "Người chơi",
@@ -17262,6 +19073,9 @@
       }
     },
     "aim~point": {
+      "title": "Điểm ngắm",
+      "help": "Người chơi đang ngắm vào đâu, tới Khoảng cách tối đa: chỗ đường thẳng từ mắt họ chạm tới, entity bị trúng, pháp tuyến của bề mặt, và có trúng gì không (bỏ qua chính người chơi).",
+      "example": "Khi một người chơi spawn, “Điểm ngắm” được đọc và in ra console của server.",
       "in": {
         "player": {
           "label": "Người chơi",
@@ -17273,13 +19087,31 @@
           "label": "Vị trí trúng",
           "help": "Vị trí trúng: một vị trí hoặc hướng (X, Y, Z)."
         },
+        "ent": {
+          "label": "Entity bị trúng",
+          "help": "Entity bị trúng: một entity (một vật trong map)."
+        },
+        "normal": {
+          "label": "Pháp tuyến chỗ trúng",
+          "help": "Pháp tuyến chỗ trúng: một vị trí hoặc hướng (X, Y, Z)."
+        },
         "hit": {
-          "label": "Trúng"
+          "label": "Trúng",
+          "help": "Trúng: có hoặc không."
+        }
+      },
+      "params": {
+        "max": {
+          "label": "Khoảng cách tối đa",
+          "help": "Một số từ 16 đến 32768."
         }
       }
     },
     "flow~multi_gate": {
+      "title": "Cổng nhiều lối",
+      "help": "Mỗi lần luồng đi vào, nó đi ra đầu ra tiếp theo (theo thứ tự, hoặc ngẫu nhiên); sau đầu ra cuối thì dừng, hoặc bắt đầu lại nếu bật Lặp. Đặt lại sẽ bắt đầu lại từ Chỉ số bắt đầu.",
       "more": "Tối đa 32 đầu ra: nhấn “+ Thêm chân” trên node (hoặc đặt Số đầu ra trong Chi tiết); dấu trừ bên cạnh bỏ đầu ra cuối cùng khi không có gì nối vào nó.",
+      "example": "Khi một round bắt đầu, “Cổng nhiều lối” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -17289,21 +19121,39 @@
           "help": "Cho nó chạy lại."
         }
       },
+      "out": {
+        "then0": {
+          "label": "Ra 0",
+          "help": "Chạy khi tới lượt đầu ra này."
+        },
+        "then1": {
+          "label": "Ra 1",
+          "help": "Chạy khi tới lượt đầu ra này."
+        }
+      },
       "params": {
         "count": {
           "label": "Số đầu ra",
           "help": "Một số từ 1 đến 32."
         },
         "random": {
+          "label": "Ngẫu nhiên",
           "help": "Bật hoặc tắt."
         },
         "loop": {
-          "label": "Lặp lại",
+          "label": "Lặp",
           "help": "Bật hoặc tắt."
+        },
+        "start": {
+          "label": "Chỉ số bắt đầu",
+          "help": "Một số từ 0 đến 7."
         }
       }
     },
     "flow~do_once_per_player": {
+      "title": "Chạy một lần mỗi người chơi",
+      "help": "Cho luồng đi qua một lần cho mỗi người chơi, cho đến khi Đặt lại (mọi người) hoặc Đặt lại người chơi (người chơi được nối dây lúc đó).",
+      "example": "Khi một người chơi spawn, “Chạy một lần mỗi người chơi” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -17311,6 +19161,10 @@
         "reset": {
           "label": "Đặt lại",
           "help": "Cho nó chạy lại."
+        },
+        "reset_player": {
+          "label": "Đặt lại người chơi",
+          "help": "Chạy Đặt lại người chơi."
         },
         "player": {
           "label": "Người chơi",
@@ -17325,6 +19179,8 @@
       }
     },
     "var~toggle": {
+      "title": "Đảo biến",
+      "help": "Đảo một biến có/không (có thành không, không thành có); Giá trị mới là giá trị hiện tại của nó. Biến theo người chơi cần một Người chơi, biến theo đội cần một Đội.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -17341,6 +19197,10 @@
       "out": {
         "then": {
           "help": "Chạy tiếp khi xong."
+        },
+        "value": {
+          "label": "Giá trị mới",
+          "help": "Giá trị mới: có hoặc không."
         }
       },
       "params": {
@@ -17351,13 +19211,29 @@
       }
     },
     "event~on_tick": {
+      "title": "Mỗi tick",
+      "help": "Chạy đi chạy lại, mỗi Khoảng cách giây (0,1: mười lần mỗi giây; 0: dày nhất mà thiết lập Giới hạn của chế độ cho phép, ban đầu là 100 lần mỗi giây), suốt cả map. Delta là số giây kể từ lần trước.",
+      "example": "“Mỗi tick” in ra console của server những gì nó trả về.",
       "out": {
         "then": {
           "help": "Chạy tiếp khi xong."
+        },
+        "delta": {
+          "label": "Delta",
+          "help": "Delta: một số."
+        }
+      },
+      "params": {
+        "interval": {
+          "label": "Khoảng cách (giây)",
+          "help": "Một số từ 0 đến 60."
         }
       }
     },
     "debug~draw_line": {
+      "title": "Vẽ đường debug",
+      "help": "Vẽ một đường từ A tới B trong vài giây, để xem mọi thứ ở đâu. Chỉ hiện khi đang thử nghiệm (Chơi thử và Chạy thử); chế độ hoàn chỉnh không vẽ gì.",
+      "example": "Khi một round bắt đầu, “Vẽ đường debug” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -17379,12 +19255,14 @@
       "params": {
         "color": {
           "label": "Màu",
+          "help": "Chọn một: Đỏ, Xanh lá, Xanh dương, Vàng, Trắng, Cam, Tím.",
           "choices": {
             "red": "Đỏ",
             "green": "Xanh lá",
             "blue": "Xanh dương",
             "yellow": "Vàng",
             "white": "Trắng",
+            "orange": "Cam",
             "purple": "Tím"
           }
         },
@@ -17395,9 +19273,20 @@
       }
     },
     "debug~draw_box": {
+      "title": "Vẽ hộp debug",
+      "help": "Vẽ một hộp giữa hai góc đối diện trong vài giây. Chỉ hiện khi đang thử nghiệm (Chơi thử và Chạy thử); chế độ hoàn chỉnh không vẽ gì.",
+      "example": "Khi một round bắt đầu, “Vẽ hộp debug” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
+        },
+        "a": {
+          "label": "Góc",
+          "help": "Góc: một vị trí hoặc hướng (X, Y, Z). Cần nối dây."
+        },
+        "b": {
+          "label": "Góc đối diện",
+          "help": "Góc đối diện: một vị trí hoặc hướng (X, Y, Z). Cần nối dây."
         }
       },
       "out": {
@@ -17408,12 +19297,14 @@
       "params": {
         "color": {
           "label": "Màu",
+          "help": "Chọn một: Đỏ, Xanh lá, Xanh dương, Vàng, Trắng, Cam, Tím.",
           "choices": {
             "red": "Đỏ",
             "green": "Xanh lá",
             "blue": "Xanh dương",
             "yellow": "Vàng",
             "white": "Trắng",
+            "orange": "Cam",
             "purple": "Tím"
           }
         },
@@ -17424,6 +19315,9 @@
       }
     },
     "debug~draw_point": {
+      "title": "Vẽ điểm debug",
+      "help": "Vẽ một hộp nhỏ quanh một điểm trong vài giây. Chỉ hiện khi đang thử nghiệm (Chơi thử và Chạy thử); chế độ hoàn chỉnh không vẽ gì.",
+      "example": "Khi một round bắt đầu, “Vẽ điểm debug” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -17441,12 +19335,14 @@
       "params": {
         "color": {
           "label": "Màu",
+          "help": "Chọn một: Đỏ, Xanh lá, Xanh dương, Vàng, Trắng, Cam, Tím.",
           "choices": {
             "red": "Đỏ",
             "green": "Xanh lá",
             "blue": "Xanh dương",
             "yellow": "Vàng",
             "white": "Trắng",
+            "orange": "Cam",
             "purple": "Tím"
           }
         },
@@ -17455,11 +19351,15 @@
           "help": "Một số từ 0,1 đến 60."
         },
         "size": {
-          "label": "Cỡ"
+          "label": "Kích thước",
+          "help": "Một số từ 1 đến 256."
         }
       }
     },
     "debug~log_line": {
+      "title": "Ghi dòng log",
+      "help": "Ghi một dòng vào log của AMX Mod X (addons/amxmodx/logs), tối đa “Nhiều nhất mỗi giây” (số dòng theo thiết lập đó) từ node này; phần còn lại được đếm vào dòng tiếp theo.",
+      "example": "Khi một round bắt đầu, “Ghi dòng log” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -17478,10 +19378,17 @@
         "text": {
           "label": "Văn bản",
           "help": "Văn bản: chữ cái, chữ số, dấu cách và dấu câu thông thường. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
+        "most": {
+          "label": "Nhiều nhất mỗi giây",
+          "help": "Một số từ 1 đến 100."
         }
       }
     },
     "math~bitwise": {
+      "title": "Phép toán bit",
+      "help": "Các bit của số nguyên (phần thập phân bị bỏ): And, Or, Xor, Not (của A), hoặc A dịch trái hay phải B bit. Chính xác tới 16.777.216.",
+      "example": "Khi một round bắt đầu, “Phép toán bit” được đọc và in ra console của server.",
       "in": {
         "a": {
           "label": "A",
@@ -17508,11 +19415,29 @@
           "help": "Một số từ -100000 đến 100000. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
         "op": {
-          "label": "Phép tính"
+          "label": "Phép tính",
+          "help": "Chọn một: And (&), Or (|), Xor (^), Not (~A), Dịch trái (<<), Dịch phải (>>).",
+          "choices": {
+            "and": "And (&)",
+            "or": "Or (|)",
+            "xor": "Xor (^)",
+            "not": "Not (~A)",
+            "shl": "Dịch trái (<<)",
+            "shr": "Dịch phải (>>)"
+          }
         }
       }
     },
     "spatial~free_spot": {
+      "title": "Tìm chỗ trống gần",
+      "help": "Một chỗ gần một điểm mà người chơi (hoặc khối bao bạn chọn) đứng vừa: chính điểm đó nếu trống, nếu không thì chỗ trống gần nhất theo các vòng quanh nó, tới Khoảng cách tối đa (tối đa số lần thử theo thiết lập Giới hạn của chế độ, ban đầu là 64). Tìm thấy là không khi không có chỗ nào (khi đó Vị trí là chính điểm đó).",
+      "example": "Khi một round bắt đầu, “Tìm chỗ trống gần” được đọc và in ra console của server.",
+      "in": {
+        "pos": {
+          "label": "Gần",
+          "help": "Gần: một vị trí hoặc hướng (X, Y, Z). Cần nối dây."
+        }
+      },
       "out": {
         "found": {
           "label": "Tìm thấy",
@@ -17522,17 +19447,55 @@
           "label": "Vị trí",
           "help": "Vị trí."
         }
+      },
+      "params": {
+        "hull": {
+          "label": "Kích thước",
+          "help": "Chọn một: Người chơi đứng, Người chơi ngồi, Lớn (sinh vật to), Một điểm.",
+          "choices": {
+            "stand": "Người chơi đứng",
+            "duck": "Người chơi ngồi",
+            "large": "Lớn (sinh vật to)",
+            "point": "Một điểm"
+          }
+        },
+        "max": {
+          "label": "Khoảng cách tối đa",
+          "help": "Một số từ 0 đến 4096."
+        }
       }
     },
     "player~language": {
+      "title": "Ngôn ngữ người chơi",
+      "help": "Ngôn ngữ của một người chơi: của AMX Mod X cho họ (thiết lập lang của họ, nếu không thì của server, như en), hoặc của game họ (cl_language, như english: trống với bot, và trong chốc lát cho đến khi game của họ trả lời).",
+      "example": "Khi một người chơi spawn, “Ngôn ngữ người chơi” được đọc và in ra console của server.",
       "in": {
         "player": {
           "label": "Người chơi",
           "help": "Người chơi. Cần nối dây."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Ngôn ngữ",
+          "help": "Ngôn ngữ: văn bản."
+        }
+      },
+      "params": {
+        "source": {
+          "label": "Lấy từ",
+          "help": "Chọn một: AMX Mod X (en, de...), Game (english...).",
+          "choices": {
+            "amxx": "AMX Mod X (en, de...)",
+            "game": "Game (english...)"
+          }
+        }
       }
     },
     "cast~npc": {
+      "title": "Ép kiểu NPC",
+      "help": "Ép kiểu: entity này có phải NPC (ls_npc, gm_components) không? Thành công với nó dưới dạng loại đó, nếu không thì Thất bại. Cách sửa một cú nhấp khi dây Entity đi vào chân thuộc loại đó.",
+      "example": "Khi một round bắt đầu, “Ép kiểu NPC” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -17552,74 +19515,15 @@
           "help": "Chạy khi không phải loại đó."
         },
         "out": {
-          "label": "NPC"
+          "label": "NPC",
+          "help": "NPC: một entity NPC (handle NPC)."
         }
       }
     },
     "cast~projectile": {
-      "in": {
-        "exec": {
-          "help": "Chạy node này."
-        },
-        "in": {
-          "label": "Entity",
-          "help": "Entity. Cần nối dây."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Thành công",
-          "help": "Chạy khi đúng là loại đó."
-        },
-        "fail": {
-          "label": "Thất bại",
-          "help": "Chạy khi không phải loại đó."
-        }
-      }
-    },
-    "cast~volume": {
-      "in": {
-        "exec": {
-          "help": "Chạy node này."
-        },
-        "in": {
-          "label": "Entity",
-          "help": "Entity. Cần nối dây."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Thành công",
-          "help": "Chạy khi đúng là loại đó."
-        },
-        "fail": {
-          "label": "Thất bại",
-          "help": "Chạy khi không phải loại đó."
-        }
-      }
-    },
-    "cast~objmarker": {
-      "in": {
-        "exec": {
-          "help": "Chạy node này."
-        },
-        "in": {
-          "label": "Entity",
-          "help": "Entity. Cần nối dây."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Thành công",
-          "help": "Chạy khi đúng là loại đó."
-        },
-        "fail": {
-          "label": "Thất bại",
-          "help": "Chạy khi không phải loại đó."
-        }
-      }
-    },
-    "cast~component": {
+      "title": "Ép kiểu vật thể bay",
+      "help": "Ép kiểu: entity này có phải vật thể bay (của “Tạo vật thể bay”) không? Thành công với nó dưới dạng loại đó, nếu không thì Thất bại. Cách sửa một cú nhấp khi dây Entity đi vào chân thuộc loại đó.",
+      "example": "Khi một round bắt đầu, “Ép kiểu vật thể bay” chạy.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -17639,11 +19543,98 @@
           "help": "Chạy khi không phải loại đó."
         },
         "out": {
-          "label": "Thành phần"
+          "label": "Vật thể bay",
+          "help": "Vật thể bay."
+        }
+      }
+    },
+    "cast~volume": {
+      "title": "Ép kiểu khối trigger",
+      "help": "Ép kiểu: entity này có phải khối trigger (của “Tạo khối trigger”) không? Thành công với nó dưới dạng loại đó, nếu không thì Thất bại. Cách sửa một cú nhấp khi dây Entity đi vào chân thuộc loại đó.",
+      "example": "Khi một round bắt đầu, “Ép kiểu khối trigger” chạy.",
+      "in": {
+        "exec": {
+          "help": "Chạy node này."
+        },
+        "in": {
+          "label": "Entity",
+          "help": "Entity. Cần nối dây."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Thành công",
+          "help": "Chạy khi đúng là loại đó."
+        },
+        "fail": {
+          "label": "Thất bại",
+          "help": "Chạy khi không phải loại đó."
+        },
+        "out": {
+          "label": "Khối trigger",
+          "help": "Khối trigger."
+        }
+      }
+    },
+    "cast~objmarker": {
+      "title": "Ép kiểu dấu mục tiêu",
+      "help": "Ép kiểu: entity này có phải dấu mục tiêu không? Thành công với nó dưới dạng loại đó, nếu không thì Thất bại. Cách sửa một cú nhấp khi dây Entity đi vào chân thuộc loại đó.",
+      "example": "Khi một round bắt đầu, “Ép kiểu dấu mục tiêu” chạy.",
+      "in": {
+        "exec": {
+          "help": "Chạy node này."
+        },
+        "in": {
+          "label": "Entity",
+          "help": "Entity. Cần nối dây."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Thành công",
+          "help": "Chạy khi đúng là loại đó."
+        },
+        "fail": {
+          "label": "Thất bại",
+          "help": "Chạy khi không phải loại đó."
+        },
+        "out": {
+          "label": "Dấu mục tiêu",
+          "help": "Dấu mục tiêu."
+        }
+      }
+    },
+    "cast~component": {
+      "title": "Ép kiểu thành phần",
+      "help": "Ép kiểu: entity này có phải một thành phần của gm_components (loại bất kỳ) không? Thành công với nó dưới dạng loại đó, nếu không thì Thất bại. Cách sửa một cú nhấp khi dây Entity đi vào chân thuộc loại đó.",
+      "example": "Khi một round bắt đầu, “Ép kiểu thành phần” chạy.",
+      "in": {
+        "exec": {
+          "help": "Chạy node này."
+        },
+        "in": {
+          "label": "Entity",
+          "help": "Entity. Cần nối dây."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Thành công",
+          "help": "Chạy khi đúng là loại đó."
+        },
+        "fail": {
+          "label": "Thất bại",
+          "help": "Chạy khi không phải loại đó."
+        },
+        "out": {
+          "label": "Thành phần",
+          "help": "Thành phần."
         }
       }
     },
     "ent~set_transform": {
+      "title": "Đặt transform entity",
+      "help": "Đặt một entity theo một Transform: Vị trí, Góc xoay, Tỉ lệ (prop và sprite; người chơi không đổi kích thước được) và Vận tốc của nó.",
       "in": {
         "exec": {
           "help": "Chạy node này."
@@ -17653,7 +19644,8 @@
           "help": "Entity. Cần nối dây."
         },
         "transform": {
-          "label": "Transform"
+          "label": "Transform",
+          "help": "Transform. Cần nối dây."
         }
       },
       "out": {
@@ -17663,25 +19655,46 @@
       }
     },
     "color~literal": {
+      "title": "Màu",
+      "help": "Một màu chọn bằng bảng chọn màu (và độ đục: alpha).",
+      "out": {
+        "out": {
+          "label": "Màu",
+          "help": "Màu."
+        }
+      },
       "params": {
         "value": {
+          "label": "Màu",
           "help": "Chọn từ các phần riêng của chế độ này."
         }
       }
     },
     "color~make": {
+      "title": "Tạo màu",
+      "help": "Một màu từ đỏ, xanh lá, xanh dương và alpha (mỗi cái từ 0 đến 255).",
       "in": {
         "r": {
-          "label": "Đỏ"
+          "label": "Đỏ",
+          "help": "Đỏ: một số. Để trống để dùng thiết lập của node."
         },
         "g": {
-          "label": "Xanh lá"
+          "label": "Xanh lá",
+          "help": "Xanh lá: một số. Để trống để dùng thiết lập của node."
         },
         "b": {
-          "label": "Xanh dương"
+          "label": "Xanh dương",
+          "help": "Xanh dương: một số. Để trống để dùng thiết lập của node."
         },
         "a": {
+          "label": "Alpha",
           "help": "Alpha: một số. Để trống để dùng thiết lập của node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Màu",
+          "help": "Màu."
         }
       },
       "params": {
@@ -17698,63 +19711,164 @@
           "help": "Một số từ 0 đến 255. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         },
         "a": {
+          "label": "Alpha",
           "help": "Một số từ 0 đến 255. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         }
       }
     },
     "color~break": {
+      "title": "Tách màu",
+      "help": "Đỏ, xanh lá, xanh dương và alpha của một màu (mỗi cái từ 0 đến 255).",
+      "in": {
+        "in": {
+          "label": "Màu",
+          "help": "Màu. Cần nối dây."
+        }
+      },
       "out": {
         "r": {
-          "label": "Đỏ"
+          "label": "Đỏ",
+          "help": "Đỏ: một số."
         },
         "g": {
-          "label": "Xanh lá"
+          "label": "Xanh lá",
+          "help": "Xanh lá: một số."
         },
         "b": {
-          "label": "Xanh dương"
+          "label": "Xanh dương",
+          "help": "Xanh dương: một số."
+        },
+        "a": {
+          "label": "Alpha",
+          "help": "Alpha: một số."
         }
       }
     },
     "color~lerp": {
+      "title": "Pha màu",
+      "help": "Nằm giữa màu A (Mức 0) và màu B (Mức 1): 0,5 là ở giữa.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: một màu (node “Màu” với bảng chọn màu, “Tạo màu” hoặc biến Màu). Cần nối dây."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: một màu (node “Màu” với bảng chọn màu, “Tạo màu” hoặc biến Màu). Cần nối dây."
         },
         "t": {
+          "label": "Mức",
           "help": "Lượng: một số. Để trống để dùng thiết lập của node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Màu",
+          "help": "Màu."
+        }
+      },
+      "params": {
+        "t": {
+          "label": "Mức",
+          "help": "Một số từ 0 đến 1. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        }
+      }
+    },
+    "color~hsv": {
+      "title": "Màu từ sắc độ",
+      "help": "Một màu từ sắc độ (0 đến 360: đỏ, vàng, xanh lá, lục lam, xanh dương, đỏ tím), độ bão hòa và độ sáng (0 đến 1).",
+      "in": {
+        "h": {
+          "label": "Sắc độ",
+          "help": "Sắc độ: một số. Để trống để dùng thiết lập của node."
+        },
+        "s": {
+          "label": "Độ bão hòa",
+          "help": "Độ bão hòa: một số. Để trống để dùng thiết lập của node."
+        },
+        "v": {
+          "label": "Độ sáng",
+          "help": "Độ sáng: một số. Để trống để dùng thiết lập của node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Màu",
+          "help": "Màu."
+        }
+      },
+      "params": {
+        "h": {
+          "label": "Sắc độ",
+          "help": "Một số từ 0 đến 360. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
+        "s": {
+          "label": "Độ bão hòa",
+          "help": "Một số từ 0 đến 1. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
+        },
+        "v": {
+          "label": "Độ sáng",
+          "help": "Một số từ 0 đến 1. Nếu chân cùng tên có dây nối thì dùng giá trị từ dây."
         }
       }
     },
     "asset~model": {
+      "title": "Model",
+      "help": "Một file model (models/....mdl), được tải cùng map. File được chọn, không bao giờ tạo từ văn bản: game tải mọi file chế độ có thể dùng trước khi map bắt đầu. Giữ nó trong biến, mảng hoặc đầu vào của Hàm như mọi giá trị khác.",
       "out": {
         "out": {
-          "label": "Model"
+          "label": "Model",
+          "help": "Model."
         }
       },
       "params": {
         "file": {
+          "label": "Model",
           "help": "Chọn từ các phần riêng của chế độ này."
         }
       }
     },
     "asset~sprite": {
+      "title": "Sprite",
+      "help": "Một file sprite (sprites/....spr), được tải cùng map. File được chọn, không bao giờ tạo từ văn bản: game tải mọi file chế độ có thể dùng trước khi map bắt đầu. Giữ nó trong biến, mảng hoặc đầu vào của Hàm như mọi giá trị khác.",
+      "out": {
+        "out": {
+          "label": "Sprite",
+          "help": "Sprite."
+        }
+      },
       "params": {
         "file": {
+          "label": "Sprite",
           "help": "Chọn từ các phần riêng của chế độ này."
         }
       }
     },
     "asset~sound": {
+      "title": "Âm thanh",
+      "help": "Một file âm thanh (file .wav trong sound/), được tải cùng map. File được chọn, không bao giờ tạo từ văn bản: game tải mọi file chế độ có thể dùng trước khi map bắt đầu. Giữ nó trong biến, mảng hoặc đầu vào của Hàm như mọi giá trị khác.",
+      "out": {
+        "out": {
+          "label": "Âm thanh",
+          "help": "Âm thanh."
+        }
+      },
       "params": {
         "file": {
+          "label": "Âm thanh",
           "help": "Chọn từ các phần riêng của chế độ này."
         }
       }
     },
     "asset~file_name": {
+      "title": "Tên file của",
+      "help": "Tên file của một Model, Sprite hoặc Âm thanh dạng văn bản (models/....mdl; âm thanh tính từ trong sound/), để hiện hoặc ghi log. Trống khi không có.",
+      "in": {
+        "file": {
+          "label": "File",
+          "help": "File: giá trị bất kỳ. Cần nối dây."
+        }
+      },
       "out": {
         "out": {
           "label": "Tên",
@@ -17763,10 +19877,27 @@
       }
     },
     "asset~decal": {
+      "title": "Decal",
+      "help": "Một loại decal trong decals.wad của game (lỗ đạn, vết cháy, máu...): giữ nó trong biến hoặc mảng, và nối vào “Đặt decal”, node sẽ chọn một decal thuộc loại đó.",
+      "out": {
+        "out": {
+          "label": "Decal",
+          "help": "Decal."
+        }
+      },
       "params": {
         "decal": {
+          "label": "Decal",
+          "help": "Chọn một: Lỗ đạn, Lỗ đạn lớn, Vết cháy, Vết cháy nhỏ, Máu, Máu vàng, Kính vỡ, Lambda.",
           "choices": {
-            "blood": "Máu"
+            "shot": "Lỗ đạn",
+            "bigshot": "Lỗ đạn lớn",
+            "scorch": "Vết cháy",
+            "smscorch": "Vết cháy nhỏ",
+            "blood": "Máu",
+            "yblood": "Máu vàng",
+            "break": "Kính vỡ",
+            "lambda": "Lambda"
           }
         }
       }
