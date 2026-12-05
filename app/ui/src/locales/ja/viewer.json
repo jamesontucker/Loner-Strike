@@ -1,0 +1,18 @@
+{
+  "anglesWatched": "警戒する角度",
+  "sees": "見える範囲",
+  "corners": "角",
+  "areas_other": "エリア{{count}}個",
+  "hp": "{{name}} · HP {{hp}}",
+  "likeGameLightColors": "ゲームと同じ：光、色、スカイ、水、透ける部分をCounter-Strikeと同じように、ゲームの明るさとガンマ設定で描画します。明るい：同じ描画を明るくして、暗い隅も見やすくします。",
+  "look": "見た目",
+  "openAround": "周囲の開け具合",
+  "reading": "{{map}}を読み込み中…",
+  "preparedNewerLonerStrike": "これは新しいLoner-Strikeで作成されています。表示するにはアプリを更新してください。",
+  "unitsAverage": "平均{{round}}ユニット",
+  "damagedMap": "このマップの3Dデータを読み込めませんでした。マップファイルが破損している可能性があります。",
+  "navArea": "navエリア{{id}}",
+  "navAreaPlace": "navエリア{{id}} · {{place}}",
+  "lookGame": "ゲームと同じ",
+  "lookBright": "明るい"
+}
