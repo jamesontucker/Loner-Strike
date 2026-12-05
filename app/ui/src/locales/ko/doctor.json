@@ -28,7 +28,7 @@
   "checksPassedMapEverything_other": "검사 {{count}}개 통과: 이 맵에 필요한 건 다 있어요",
   "copy_other": "파일 {{count}}개 복사",
   "copying": "복사하는 중…",
-  "copyingTextureFilesBrings": "텍스처 파일을 복사하면 {{fixable}}개가 돌아와요.",
+  "copyingTextureFilesBrings": "텍스처 파일을 복사하면 텍스처 {{fixable}}개가 돌아와요.",
   "couldntCheck": "{{map}} 맵을 검사하지 못했어요",
   "couldntCheckMap": "그 맵을 검사하지 못했어요.",
   "couldntCheckOverview": "오버뷰를 검사하지 못했어요",
