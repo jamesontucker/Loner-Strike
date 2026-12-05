@@ -271,3 +271,36 @@ overrun „Baza pada“ · BR squad tim · loot oprema / pljačkati · zone zona
 rarity Običan/Neobičan/Redak/Epski/Legendaran (O N R E L) · perks Žilav, Brze ruke, Double tap, Quick revive, Lake noge ·
 compass letters N/NE/E… kept (Serbian S/Z clash with the zone marker) · RC_PLACE „%d.“ · ready (match) kept
 („%s potvrđuje ready“) · Bots understand English chat/voice commands only, so example commands stay English.
+
+## Studio node titles (studio/nodes.json, settled)
+
+- **Events** (something happened): subject + past participle or short past form, headline style: „Runda počela“,
+  „Igrač ubijen“, „Igrač se spawnovao“, „Igrač ušao“ / „Igrač izašao“, „Bomba postavljena“ / „defuzovana“ /
+  „eksplodirala“, „Tačka zauzeta“, „Talas očišćen“, „Perk kupljen“, „Granata bačena“, „Igrač oboren“ / „podignut“ /
+  „iskrvario“, „Igrač će biti povređen“ (Player About To Be Hurt), „Na svaki tik“ (On Tick), „Na sopstveni događaj“.
+- **Actions**: imperative like buttons: „Daj oružje“, „Postavi helti“, „Završi rundu“, „Spawnuj stvorenje“, „Promeni
+  mapu“, „Teleportuj“, „Respawnuj“, „Ubij“, „Izbaci sa servera“ (Kick; bare „Baci oružje“ is Drop Weapon). Set X =
+  „Postavi X“; Get X = „Pročitaj X“ (Get Variable „Pročitaj promenljivu“, Get Transform „Pročitaj transformaciju“).
+  Make/Break = „Napravi“ / „Rastavi“; Call = „Pozovi“; Set Timer by X = „Postavi tajmer za X“.
+- **Getters** „X Of“ = „X igrača“ („Helti igrača“, „Tim igrača“, „Novac igrača“, „Skor igrača“, „Smrti igrača“); plain
+  values stay nouns („Vreme runde“, „Gravitacija“, „Broj igrača“, „Početni novac“).
+- **Checks** Is/Has = „Da li …“ („Da li je živ“, „Da li je bot“, „Da li je u timu“, „Da li ima perk“, „Da li leži“,
+  „Da li je važeći“).
+- **Flow**: Branch „Grananje“, Sequence „Sekvenca“ (pins „Zatim 0…“), Delay „Kašnjenje“, Retriggerable Delay
+  „Ponovljivo kašnjenje“, Repeat „Ponavljaj“, Countdown „Odbrojavanje“, Do Once / Do N „Uradi jednom“ / „Uradi N puta“,
+  Gate „Kapija“, Multi Gate „Višestruka kapija“ (pins „Izlaz 0…“), Flip Flop kept, For Each Player „Za svakog igrača“,
+  For Each Entity „Za svaki entitet“, Arrays > For Each „Nizovi > Za svaki“, For Loop / While Loop „For petlja“ / „While
+  petlja“, Switch on X „Switch po X“, Compare „Uporedi“, Math „Računanje“, And / Or „I / Ili“, Not „Negacija“, Select
+  „Izbor“, Pick Random Player „Nasumičan igrač“, Random Number „Nasumičan broj“, Print String „Ispiši tekst“.
+- Casting nodes: „Kao igrač“, „Kao stvorenje“, „Kao NPC“… (help text says „Cast:“).
+- Pins/labels: Then „Zatim“, Each „Svaki“, Break (loop) „Prekid“, Completed „Završeno“, True/False „Tačno“/„Netačno“,
+  Who „Ko“, Only these „Samo ovi“, At entity „Kod entiteta“, At position „Na položaju“, Local offset „Lokalni pomak“,
+  Rotation offset „Pomak rotacije“, Holds „Sadrži“, handle „referenca“, Trigger Volume „Trigger zona“, Objective Marker
+  „Marker cilja“, Sound Loop „Zvuk u petlji“, Personality influence „Uticaj ličnosti“.
+- Repeated help patterns: „Ostavi prazno da se koristi podešavanje.“ · „Treba veza.“ · „Opciono.“ · „Ako je veza
+  uključena u istoimeni pin, koristi se ona.“ · „Broj od A do B.“ (decimal comma) · examples „Kad runda počne,
+  pokreće se „X“.“ / „„X“ se čita i ispisuje u konzolu servera.“ / „„X“ ispisuje u konzolu servera ono što daje.“
+- Squad (BR) = „tim“; where it would clash with Team in Studio it is „tim (squad)“ („Postavi tim (squad)“, „Tim (squad)
+  igrača“). Perks keep the game file's names (Žilav, Brze ruke, Double tap, Quick revive, Lake noge).
+- Kept in English inside node choices: CS radio lines (the game's voice is English), Half-Life soundtrack track names,
+  Unreal's Spawn Collision Handling names in parentheses, curve names Ease In/Out.

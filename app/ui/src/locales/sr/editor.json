@@ -791,7 +791,7 @@
     "setOff": "Aktivira ga",
     "help": {
       "angle": "U kom smeru gleda (0 = istok, 90 = sever).",
-      "rendermode": "0 normal, 1 color, 2 texture, 4 solid, 5 additive.",
+      "rendermode": "0 normalno, 1 boja, 2 tekstura, 4 čvrsto, 5 aditivno.",
       "health": "Koliko štete prima pre lomljenja (0 = nelomljivo).",
       "pitch": "Koliko strmo sija sunce (negativno = odozgo)."
     },

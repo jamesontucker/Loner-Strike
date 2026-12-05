@@ -3592,7 +3592,7 @@
     },
     "kd~enable": {
       "title": "Obaranje uključeno",
-      "help": "Uključeno: pogodak koji bi ubio igrača (jednog tima ili bilo koga) umesto toga ga obara: puzi i iskrvari tokom nekoliko sekundi; saigrač (član squada, uz squadove) koji drži USE 4 s podiže ga sa 50 heltija. Isključeno: niko novi ne pada.",
+      "help": "Uključeno: pogodak koji bi ubio igrača (jednog tima ili bilo koga) umesto toga ga obara: puzi i iskrvari tokom nekoliko sekundi; saigrač (član tima, uz timove) koji drži USE 4 s podiže ga sa 50 heltija. Isključeno: niko novi ne pada.",
       "example": "Kad runda počne, pokreće se „Obaranje uključeno“.",
       "in": {
         "exec": {
