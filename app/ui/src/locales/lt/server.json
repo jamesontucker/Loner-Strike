@@ -140,7 +140,7 @@
     "couldntReachLonerStrike": "Nepavyko pasiekti Loner-Strike serverių sąrašo.",
     "couldntReachTheLonerStrike": "Nepavyko pasiekti Loner-Strike serverių sąrašo. Patikrink interneto ryšį.",
     "couldntSaveWhy": "Nepavyko išsaugoti ({{reason}}).",
-    "keepItToFavorites": "Mėgstamiausių gali būti ne daugiau kaip {{max}}.",
+    "keepItToFavorites": "Mėgstamiausių gali būti daugiausia {{max}}.",
     "lonerStrikeHitAnInternal": "Loner-Strike susidūrė su vidine klaida. Bandyk dar kartą.",
     "passwordsCanUseLettersNumbers": "Slaptažodyje gali būti raidės, skaičiai, - ir _ (iki 24).",
     "serverListSentSomething": "Serverių sąrašas atsiuntė kažką netikėto. Bandyk po minutės.",
@@ -194,7 +194,7 @@
     "couldntWriteCommunityCfg": "Nepavyko įrašyti community.cfg ({{reason}}).",
     "couldntWriteTheWordList": "Nepavyko įrašyti žodžių sąrašo ({{reason}}).",
     "isntSteamidLooksLike": "Tai nėra SteamID. Jis atrodo taip: STEAM_0:1:12345. Botų ir LAN žaidėjų iš čia nutildyti negalima.",
-    "keepTheListToWords": "Sąraše gali būti ne daugiau kaip {{max}} žodž.",
+    "keepTheListToWords": "Žodžių sąraše gali būti daugiausia {{max}}.",
     "pickChatVoiceOrBoth": "Pasirink čatą, balsą arba abu.",
     "startTheServerToReset": "Paleisk serverį, kad atstatytum jo statistiką: jis ją išvalo pats, kai keičiasi žemėlapis.",
     "statsClearWhenTheMap": "Statistika išvaloma, kai keičiasi žemėlapis.",
@@ -289,7 +289,7 @@
     "sharingCertificateFileDamaged": "Bendrinimo sertifikato failas sugadintas.",
     "sharingSettingsFileDamaged": "Bendrinimo nustatymų failas sugadintas.",
     "thatsAlreadyUndone": "Tai jau atšaukta.",
-    "thereAreAlreadyUnused": "Šiam serveriui jau yra nepanaudotų pakvietimų: {{max}}. Palauk, kol jie bus panaudoti arba baigs galioti (per parą).",
+    "thereAreAlreadyUnused": "Nepanaudotų pakvietimų šiam serveriui jau yra {{max}}. Palauk, kol jie bus panaudoti arba baigs galioti (per parą).",
     "theresNothingUndo": "Nėra ką atšaukti.",
     "theyDontHaveAccess": "Jis nebeturi prieigos.",
     "yourRoutersInternetAddress": "Tavo maršrutizatoriaus interneto adresą ({{ip}}) interneto tiekėjas dalija su kitais (CGNAT), todėl draugai iš išorės jo nepasieks. Naudok virtualų LAN arba tunelį."
@@ -527,8 +527,8 @@
     "dedicatedServersRestartSchedule": "Pagal grafiką iš naujo pasileidžia tik dedikuoti serveriai.",
     "downloadAddressStartHttp": "Atsisiuntimo adresas turi prasidėti http:// arba https://, be tarpų ir kabučių.",
     "keepAtLeastOneMap": "Rotacijoje palik bent vieną žemėlapį.",
-    "keepItToMessages": "Žinučių gali būti ne daugiau kaip {{max}}.",
-    "keepTheRotationToMaps": "Rotacijoje gali būti ne daugiau kaip {{max}} žemėl.",
+    "keepItToMessages": "Žinučių gali būti daugiausia {{max}}.",
+    "keepTheRotationToMaps": "Žemėlapių rotacijoje gali būti daugiausia {{max}}.",
     "lonerStrikeHitAnInternal": "Loner-Strike susidūrė su vidine klaida. Bandyk dar kartą, o jei kartojasi, nukopijuok diagnostiką iš „Nustatymai“.",
     "pickATimeLike": "Pasirink laiką, pvz., 05:00.",
     "pickFolderOutsideGames": "Pasirink aplanką už žaidimo aplanko ribų.",
@@ -1052,7 +1052,7 @@
       "theNewNavDidntRead": "Nepavyko nuskaityti naujo nav failo ({{reason}}). Niekas neišsaugota."
     },
     "community": {
-      "atMostScreenshots": "Daugiausia {{max}} ekrano kopijų.",
+      "atMostScreenshots": "Ekrano kopijų gali būti daugiausia {{max}}.",
       "bringsSharedCreaturesThose": "Jame yra bendrinamų būtybių, o jos diegiamos tik iš Loner-Strike bendruomenės sąrašo (jo ten nėra arba sąrašo nepavyko pasiekti). Neįdiegta.",
       "communityListCouldntRead": "Nepavyko nuskaityti bendruomenės sąrašo.",
       "confirmFirst": "Pirmiausia patvirtink.",
@@ -1396,7 +1396,7 @@
       "folderCantUsed": "Šio aplanko naudoti negalima.",
       "importexport": {
         "fileCantCopied": "Šio failo nukopijuoti negalima.",
-        "importMostFilesOnce": "Vienu metu importuok daugiausia {{max}} failų.",
+        "importMostFilesOnce": "Vienu metu importuojamų failų gali būti daugiausia {{max}}.",
         "importedFiles_one": "Importuotas {{count}} failas.",
         "importedFiles_few": "Importuoti {{count}} failai.",
         "importedFiles_other": "Importuota {{count}} failų.",
@@ -1542,7 +1542,7 @@
       "couldntMakeTheMapsFolder": "Nepavyko sukurti žemėlapių aplanko ({{reason}}).",
       "couldntRemoveTheHintsFile": "Nepavyko pašalinti užuominų failo ({{reason}}).",
       "couldntSaveTheHints": "Nepavyko išsaugoti užuominų ({{reason}}).",
-      "mapHints": "Žemėlapyje gali būti daugiausia {{max}} užuom.",
+      "mapHints": "Užuominų žemėlapyje gali būti daugiausia {{max}}.",
       "savedHints_one": "Žemėlapiui {{name}} išsaugota {{count}} užuomina.",
       "savedHints_few": "Žemėlapiui {{name}} išsaugotos {{count}} užuominos.",
       "savedHints_other": "Žemėlapiui {{name}} išsaugota {{count}} užuominų.",
@@ -1678,7 +1678,7 @@
     },
     "requirements": {
       "aLinkIsAGamebanana": "Nuoroda – tai GameBanana Mod ar Spray puslapis.",
-      "atMostRecommendedMaps": "Daugiausia {{max}} rekomenduojamų žemėlapių.",
+      "atMostRecommendedMaps": "Rekomenduojamų žemėlapių gali būti daugiausia {{max}}.",
       "couldntSaveTheRequirements": "Nepavyko išsaugoti reikalavimų ({{reason}}).",
       "linkNeedsPagesNumber": "Nuorodai reikia puslapio numerio.",
       "noGraphId": "Grafo tokiu ID nėra.",
@@ -1820,7 +1820,7 @@
       "snippetTooBig": "Fragmentas per didelis.",
       "snippetsId224": "Fragmento ID – nuo 2 iki 24 mažųjų raidžių, skaitmenų ar _.",
       "tables": {
-        "modeMostDataTables": "Režimas gali turėti daugiausia {{max}} duomenų lent.",
+        "modeMostDataTables": "Duomenų lentelių režime gali būti daugiausia {{max}}.",
         "theDataTablesHaveCells": "Duomenų lentelėse iš viso langelių: {{cells}}; režimas talpina daugiausia {{max}}. Padalyk duomenis arba palik mažiau eilučių."
       },
       "testrun": {
@@ -1869,7 +1869,7 @@
     "couldntTurnTheStatusPage": "Nepavyko išjungti būsenos puslapio serveryje.",
     "discordAnsweredHttpDiscordMay": "Discord atsakė HTTP {{status}}. Discord gali turėti problemų: patikrink po kelių minučių.",
     "discordSaysWebhookDeleted": "Discord sako, kad šis webhookas ištrintas. Sukurk naują ir įklijuok čia.",
-    "enterAtMostSites": "Įvesk daugiausia {{max}} svetain.",
+    "enterAtMostSites": "Svetainių gali būti daugiausia {{max}}.",
     "everyPortStatusService": "Visi prievadai, kuriuos būsenos paslauga gali naudoti šioje mašinoje, užimti.",
     "fastDownloadsNeedAnAddress": "Greitiems atsisiuntimams reikia adreso, pvz., files.example.com. Žaidėjų žaidimai siunčiasi iš jo.",
     "nothingSetPasteDiscord": "Kol kas nėra ką nustatyti. Įklijuok Discord webhooką arba įvesk greitų atsisiuntimų ar svetainės adresą.",
@@ -1888,8 +1888,8 @@
   },
   "welcome": {
     "enterWebAddressStarts": "Įvesk žiniatinklio adresą, prasidedantį https://.",
-    "keepTheMessageUnderCharacters": "Žinutė turi būti trumpesnė nei {{max}} simb.",
-    "pageBytesGameShows": "Puslapis užima {{html}} baitų, o žaidimas rodo tik {{max}}. Sutrumpink jį arba hostink kaip žiniatinklio puslapį.",
+    "keepTheMessageUnderCharacters": "Žinutės ilgis turi būti mažesnis nei {{max}} simb.",
+    "pageBytesGameShows": "Puslapio dydis {{html}} B, o žaidimas rodo tik {{max}} B. Sutrumpink jį arba hostink kaip žiniatinklio puslapį.",
     "thatWebAddressDoesntLook": "Šis žiniatinklio adresas atrodo netinkamas.",
     "unknownStyle": "Nežinomas stilius.",
     "writePageFirstPick": "Pirmiausia parašyk puslapį arba pasirink integruotą."
