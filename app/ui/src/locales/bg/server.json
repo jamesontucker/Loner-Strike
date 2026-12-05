@@ -416,7 +416,7 @@
       "cylinderNeedsBetweenSides": "Цилиндърът има нужда от 3 до 64 страни.",
       "faceCantGoFar": "Стената не може да отиде толкова далеч: бръшът ще се обърне наопаки.",
       "faceCantGoThatFar": "Стената не може да отиде толкова далеч.",
-      "hollowingLeftNothing": "След изкухването не остана нищо.",
+      "hollowingLeftNothing": "След изпразването не остана нищо.",
       "pickAtLeastTwoBrushes": "Избери поне два бръша за сливане.",
       "roundingBentTheCylinder": "Закръглянето огъна цилиндъра.",
       "roundingMergedTwoCorners": "Закръглянето сля два върха.",
@@ -484,9 +484,9 @@
       "tubeNeedsBetweenSides": "Тръбата има нужда от 3 до 32 страни."
     },
     "shear": {
-      "pickEdgeSelectionShear": "Избери ръб на селекцията, по който да се скоси.",
-      "thatShearIsntANumber": "Това скосяване не е число.",
-      "thatsTooSteepToShear": "Твърде стръмно за скосяване (повече от {{max}} единици по дължина на всяка единица напряко). Скоси по-малко или завърти бръша."
+      "pickEdgeSelectionShear": "Избери ръб на селекцията, по който да се изкриви.",
+      "thatShearIsntANumber": "Това изкривяване не е число.",
+      "thatsTooSteepToShear": "Твърде стръмно за изкривяване (повече от {{max}} единици по дължина на всяка единица напряко). Изкриви по-малко или завърти бръша."
     },
     "vertex": {
       "cornerIsntBrushAny": "Този връх вече не е на бръша.",
@@ -1383,7 +1383,7 @@
       "pickSomethingToDeleteFirst": "Първо избери какво да се изтрие.",
       "pickSomethingToGroupFirst": "Първо избери какво да се групира.",
       "pickSomethingToMoveFirst": "Първо избери какво да се премести.",
-      "pickSomethingToShearFirst": "Първо избери какво да се скоси.",
+      "pickSomethingToShearFirst": "Първо избери какво да се изкриви.",
       "pointOutsideMap": "Тази точка е извън картата.",
       "prefabs": {
         "couldntKeepTheUpdate": "Обновлението не можа да се запази ({{reason}}).",

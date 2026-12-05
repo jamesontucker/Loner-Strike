@@ -330,7 +330,7 @@ nouns („Здраве на играча“), questions end with „?“ („Ж�
 | Quick add node titles | Разклонение (Branch), Забавяне (Delay), N пъти (Do N), Веднъж (Do Once), За всеки играч (For Each Player), Цикъл For, Порта (Gate), Изведи низ (Print String), Повтаряй (Repeat), Последователност (Sequence), Цикъл While | must match studio/nodes.json titles |
 | editor tools | Избор, Местене, Завъртане, Мащаб, Върхове, Кутия, Разрязване, Ентити, Текстура, Линийка, Подсказка | |
 | set off (trigger) | задейства; Sets off „Задейства“, Set off by „Задейства се от“ | |
-| hollow / carve / extrude / shear | изкухи / изрежи (carve) / изтегли / скоси | |
+| hollow / carve / extrude / shear | изпразни / издълбай / изтегли / изкриви | |
 | playtest | тест в играта | |
 | frame (camera verb) | покажи | |
 | dock / float | закачи / откачи | |
