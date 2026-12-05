@@ -12045,14 +12045,14 @@ model_parse(bot)
 		// (round 3) not sure enough, but its words say yes to the very order the person's line asks
 		// for ("b is wide open" -> "<do:b> ok going b"): two checks that agree, so it's taken
 		new bool:confirmed
-		if (tag[0] && close + 1 < strlen(said) && sure < get_pcvar_float(g_pAiOrderP) && model_tag_ok(bot, tag))
+		if (tag[0] && close + 1 < strlen(said) && sure < model_order_gate() && model_tag_ok(bot, tag))
 		{
 			new ptag[12]
 			confirmed = model_promise_yes(bot, said[close + 1], ptag, charsmax(ptag)) == 2 && equal(ptag, tag)
 			if (confirmed)
 				formatex(g_AiFirst[bot], charsmax(g_AiFirst[]), "confirmed (p %.2f)", sure)
 		}
-		if (!tag[0] || !model_tag_ok(bot, tag) || banned(g_AiAsked[bot], hcat, charsmax(hcat)) || (sure < get_pcvar_float(g_pAiOrderP) && !confirmed))
+		if (!tag[0] || !model_tag_ok(bot, tag) || banned(g_AiAsked[bot], hcat, charsmax(hcat)) || (sure < model_order_gate() && !confirmed))
 		{
 			formatex(g_AiFirst[bot], charsmax(g_AiFirst[]), "%s (p %.2f)", said, sure)
 			model_done(bot, "", "badtag")
@@ -12137,6 +12137,17 @@ model_parse(bot)
 		return
 	}
 	model_done(bot, said, "model")
+}
+
+// The confidence an order needs (gm_ai_model_order_p). Run 9 (fmt 9) is a little less sure of its
+// orders than run 8: 0.8 there gives what 0.7 gives run 8 (26/32 odd orders in a busy chat, 2 of 358
+// false); a value set by hand is used as it is
+Float:model_order_gate()
+{
+	new Float:p = get_pcvar_float(g_pAiOrderP)
+	if (model_fmt() >= 9 && floatabs(p - 0.7) < 0.001)
+		return 0.8
+	return p
 }
 
 // How sure the model was of the order it wrote: the chance of its first token ("<") times the
