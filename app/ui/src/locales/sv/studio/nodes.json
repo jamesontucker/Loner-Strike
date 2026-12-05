@@ -9858,7 +9858,7 @@
     },
     "comp~revive_pay": {
       "title": "Återupplivningsbelöning",
-      "help": "Pengar för att hjälpa upp en lagkamrat (komponenternas nedslagna spelare: Last Stand, Battle Royale), en gång per nedslagning, aldrig för att ta sig upp själv; bottar får dem också. 0: av.",
+      "help": "Pengar för att hjälpa upp en lagkamrat (komponenternas nedslagna spelare: Sista striden, Battle Royale), en gång per nedslagning, aldrig för att ta sig upp själv; bottar får dem också. 0: av.",
       "example": "När en rond startar körs ”Återupplivningsbelöning”.",
       "in": {
         "exec": {
