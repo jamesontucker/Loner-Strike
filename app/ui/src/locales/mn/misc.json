@@ -121,13 +121,13 @@
       "fun": "Зүгээр л хөгжилд"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
-      "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
-      "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "moving": "б рүү яв, а раш, а сплит, бүгд мид рүү, б рүү аажуу, б фэйк, ухар, фланг хар, намайг дага, намайг трейд, наашаа ир, энд хүлээ, мартчих",
+      "buying": "эко, форс, фул бай, хэн нэг нь авп аваад өг, надад ак хаяач, бөмбөгөө өг",
+      "grenades": "флэш шидээч, лонг флэш, мид смок, гранат шид",
+      "callouts": "лонг дээр хоёр, мид авп, бүгд б дээр, бөмбөг б, шорт дээр нэг хп бага",
+      "bomb": "б дээр тавь, энд тавь, дефьюз хий, бөмбөг хаана",
+      "questions": "мөнгө хэд?, ямар буутай?, хп хэд?, хэдэн алалттай?, бронтой юу?, хэд үлдсэн?, тэд хаана?, чи хаана?, авп хэнд байна?, тэд эко юу?",
+      "fun": "үсэр, сууж бос, энд спрей хий"
     }
   },
   "docs": {
