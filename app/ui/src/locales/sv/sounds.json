@@ -22,13 +22,13 @@
     "forBoth": "Spelas för det lag som vinner, blandat med lagets egna låtar.",
     "forCT": "Spelas när antiterroristerna vinner ronden.",
     "forT": "Spelas när terroristerna vinner ronden.",
-    "freeTracks": "Det följer med åtta gratis låtar att börja med, och du kan lägga till egna.",
+    "freeTracks": "Åtta gratislåtar följer med från början, och du kan lägga till egna.",
     "install": "Installera musik vid rondslut",
     "installStopped": "Installationen stoppades.",
     "installed": "Musik vid rondslut är installerad. Den startar på nästa bana.",
     "installingLong": "Installerar musik vid rondslut…",
     "intro": "En kort låt för det vinnande laget i slutet av varje rond. Vem som helst kan skriva /music i chatten för att stänga av den för sig själv.",
-    "lostTrack": "Tappade bort installationen. Titta under ”Moddar” för att se om den blev klar.",
+    "lostTrack": "Kan inte längre följa installationen. Titta under ”Moddar” för att se om den blev klar.",
     "noTracks": "Inga låtar än.",
     "ownerInstalls": "Serverns ägare installerar den (”Moddar” i deras Loner-Strike).",
     "tooBig": "Det är mycket att ladda ner: vänner får vänta längre när de ansluter. Stäng av några eller använd mindre filer."
@@ -58,7 +58,7 @@
     "tracksDeleted": "Dess låtar raderas.",
     "about": {
       "14773": "Sex Rammstein-klipp på ungefär 20 sekunder (2010): tre för varje lags vinst. Ungefär 0,5 MB styck.",
-      "82836": "Sex musikstötar på 8 sekunder, tre för varje lag. Ungefär 0,3 MB styck.",
+      "82836": "Sex korta musikjinglar på 8 sekunder, tre för varje lag. Ungefär 0,3 MB styck.",
       "57946": "Fem låtar som inte hör till ett lag, så de spelas för båda sidor. Ungefär 0,5 MB styck.",
       "90672": "Utropare i Unreal Tournament-stil. Ersätter de Quake-ljud som spelet redan har med samma namn: first blood, double kill, killing spree, rampage, monster kill, godlike och headshot.",
       "36543": "Ersätter radions repliker ”Counter-Terrorists win” och ”Terrorists win” med CS:GO:s musik vid rondslut.",
@@ -82,8 +82,8 @@
   },
   "quakeIntro": "Utroparen från de gamla pubservrarna: First blood, Headshot, Double kill, Killing spree, Monster kill, Godlike med mera.",
   "quakeNextMap": "En ändring gäller från nästa bana.",
-  "quakeSetUp": "De följer med Loner-Strikes grunder; installera dem för att få dem.",
-  "quakeSetUpServer": "De följer med Loner-Strikes grunder; installera dem från fliken ”Moddar” på den här servern för att få dem.",
+  "quakeSetUp": "De följer med Loner-Strikes grunder; installera Loner-Strike för att få dem.",
+  "quakeSetUpServer": "De följer med Loner-Strikes grunder; installera Loner-Strike från fliken ”Moddar” på den här servern för att få dem.",
   "quakeSounds": "Quake-ljud",
   "remove": "Ta bort",
   "removePackAsk": "Ta bort {{name}}? {{what}}",
@@ -135,6 +135,6 @@
   "pool": {
     "t": "Terroristerna vinner",
     "ct": "Antiterroristerna vinner",
-    "any": "Vilket lag som helst"
+    "any": "Båda lagen"
   }
 }

@@ -110,8 +110,8 @@
   "moreActions": "Fler åtgärder för {{name}}",
   "moving": "Flyttar…",
   "mute": {
-    "hour": "Muta chatten i 1 timme",
-    "map": "Muta chatten resten av banan",
+    "hour": "Stäng av chatten i 1 timme",
+    "map": "Stäng av chatten resten av banan",
     "mapDone": "{{name}} kan inte chatta förrän banan är slut",
     "hourDone": "{{name}} kan inte chatta på en timme",
     "busy": "Mutar {{name}}…"

@@ -12,7 +12,7 @@
   },
   "updates": {
     "title": "Uppdateringar",
-    "available": "Version {{version}} finns.",
+    "available": "Version {{version}} finns tillgänglig.",
     "whatsNew": "Nyheter",
     "upToDateSince": "Du var uppdaterad vid senaste kontrollen.",
     "notChecked": "Inte kontrollerat än.",
@@ -42,7 +42,7 @@
     "scan": "Skanna med mobilens kamera.",
     "orOpen": "Eller öppna den här adressen på mobilen och lägg till den på hemskärmen:",
     "firstVisit": "Första besöket kräver koden (den finns i QR-koden). Sedan förblir mobilen inloggad.",
-    "windowsPrivate": "Om mobilen inte kan öppna den kan Windows tro att det här wifi-nätverket är offentligt: under ”Inställningar > Nätverk och Internet”, öppna ditt wifi och välj ”Privat nätverk”.",
+    "windowsPrivate": "Om mobilen inte kan öppna den kan Windows tro att det här wifi-nätverket är offentligt: öppna ditt wifi under ”Inställningar > Nätverk och Internet” och välj ”Privat nätverk”.",
     "macFirewall": "Om din Mac frågade om Loner-Strike får ta emot inkommande anslutningar, välj ”Tillåt”. För att ändra det senare: ”Systeminställningar > Nätverk > Brandvägg”.",
     "loadFailed": "Kunde inte ladda mobilåtkomsten.",
     "signOutAll": "Logga ut alla mobiler",
@@ -120,7 +120,7 @@
     "removeAskOther": "Ta bort Loner-Strike från {{game}} och återställa originalfilerna? Stäng spelet först. {{other}} påverkas inte: byt till det och ta bort det där också om du vill. Dina inställningar, admins och din statistik sparas, ifall du installerar det igen.",
     "removingFrom": "Tar bort Loner-Strike från {{game}}. Appen startar om när det är klart.",
     "removingFromBusy": "Tar bort Loner-Strike från {{game}}…",
-    "lostTrack": "Tappade bort borttagningen. Kolla under ”Moddar” om den blev klar och starta sedan om Loner-Strike.",
+    "lostTrack": "Kan inte längre följa borttagningen. Kolla under ”Moddar” om den blev klar och starta sedan om Loner-Strike.",
     "removeFailed": "Kunde inte ta bort allt. Inget startades om."
   },
   "backup": {
@@ -206,7 +206,7 @@
     "data": "Dess inställningar, serverlista, banregister, cache och nedladdningar raderas, liksom statistiken, admins och XP som en vanlig borttagning behåller. Sedan avslutas appen.",
     "afterMac": "Själva appen finns kvar. Dra sedan Loner-Strike till papperskorgen.",
     "afterWindows": "Själva appen finns kvar. Avinstallera den sedan under ”Inställningar > Appar” i Windows.",
-    "away": "Servrar på andra maskiner påverkas inte och fortsätter köra: {{servers}}. För att ta ner en av dem också, radera den under ”Servrar” först.",
+    "away": "Servrar på andra maskiner påverkas inte och fortsätter köra: {{servers}}. Vill du ta ner en av dem också raderar du den under ”Servrar” först.",
     "sure": "Jag förstår att det här inte kan ångras",
     "cancel": "Avbryt"
   }

@@ -52,7 +52,7 @@
     "theresACloudflareTunnelOn": "Det finns en Cloudflare Tunnel på den här maskinen, men den körs inte. Starta den igen över SSH med sudo systemctl start cloudflared, eller klistra in en token nedan för att skapa en ny.",
     "inCloudflareOpenZeroTrust": "Öppna Zero Trust i Cloudflare, sedan Networks och Tunnels, och skapa en tunnel av typen Cloudflared.",
     "addAPublicHostnameWith": "Lägg till ett public hostname: {{domain}}, med tjänsten <code>{{service}}</code>.",
-    "onTheInstallConnectorPage": "På sidan Install connector, kopiera token (den långa texten efter cloudflared service install) och klistra in den här.",
+    "onTheInstallConnectorPage": "Kopiera token på sidan Install connector (den långa texten efter cloudflared service install) och klistra in den här.",
     "tunnelToken": "Tunneltoken",
     "keptOnThisComputerAnd": "Sparas på den här datorn och på servern, läsbar bara för deras administratörer. Den visas inte igen efter att den har sparats.",
     "saved": "Sparad",
@@ -81,8 +81,8 @@
     "off": "Av",
     "turningOffBusy": "Stänger av…",
     "settingUpInstallsService": "Konfigurationen kan ta en minut eller två första gången, medan tjänsten installeras.",
-    "dnsRecordAt": "Lägg till en DNS-post för {{domain}}: typ A, som pekar på {{ip}}. Med Cloudflare, använd det gråa molnet (DNS only), eller det orange molnet med SSL/TLS-läget satt till Full.",
-    "dnsRecordAtServer": "Lägg till en DNS-post för {{domain}}: typ A, som pekar på serverns IP-adress. Med Cloudflare, använd det gråa molnet (DNS only), eller det orange molnet med SSL/TLS-läget satt till Full.",
+    "dnsRecordAt": "Lägg till en DNS-post för {{domain}}: typ A, som pekar på {{ip}}. Med Cloudflare använder du det grå molnet (DNS only) eller det orange molnet med SSL/TLS-läget satt till Full.",
+    "dnsRecordAtServer": "Lägg till en DNS-post för {{domain}}: typ A, som pekar på serverns IP-adress. Med Cloudflare använder du det grå molnet (DNS only) eller det orange molnet med SSL/TLS-läget satt till Full.",
     "pasteStatusAndCounter": "Klistra in statussidans adress där din webbplats frågar efter den. Räknarens adress hamnar där den frågar efter en besöksräknare."
   },
   "hookField": {

@@ -5,13 +5,13 @@
     "entity": "Entitet",
     "team": "Lag",
     "number": "Tal",
-    "bool": "Ja/Nej",
+    "bool": "Ja/nej",
     "text": "Text",
     "vector": "Vektor",
     "timer": "Timer",
     "enum": "Enum",
     "struct": "Struct",
-    "any": "Valfritt",
+    "any": "Vad som helst",
     "model": "Modell",
     "sprite": "Sprite",
     "sound": "Ljud",
@@ -177,7 +177,7 @@
       }
     },
     "event~bomb_exploded": {
-      "title": "Bomb exploderad",
+      "title": "Bomb exploderade",
       "help": "Körs när bomben smäller.",
       "out": {
         "then": {
@@ -186,9 +186,9 @@
       }
     },
     "event~player_used": {
-      "title": "Spelare använde",
+      "title": "Spelare använde knapp",
       "help": "Körs när en spelare trycker på en knapp (func_button) med det här namnet. Lämna namnet tomt för vilken knapp som helst.",
-      "example": "”Spelare använde” skriver ut det den ger till serverkonsolen.",
+      "example": "”Spelare använde knapp” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
@@ -210,10 +210,10 @@
       }
     },
     "event~player_touched": {
-      "title": "Spelare nuddade",
+      "title": "Spelare i trigger",
       "help": "Körs när en spelare går in i en trigger (trigger_multiple) med det här namnet, högst en gång i sekunden per spelare. Tomt namn: vilken som helst.",
       "cost": "Körs högst en gång i sekunden per spelare, så en trigger kan inte dränka läget.",
-      "example": "”Spelare nuddade” skriver ut det den ger till serverkonsolen.",
+      "example": "”Spelare i trigger” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
@@ -347,9 +347,9 @@
       }
     },
     "comp~on_wave_spawn": {
-      "title": "Våg spawnade en",
-      "help": "En vågs spawnare ska just ta in en fiende. ”Spawnare” är vågens spawnare, inte fienden (den finns inte än): för att göra något med dess fiender, använd ”För varje varelse” (en stund senare) eller ”Varelse dödad”.",
-      "example": "”Våg spawnade en” skriver ut det den ger till serverkonsolen.",
+      "title": "Våg spawnar fiende",
+      "help": "En vågs spawnare ska strax ta in en fiende. ”Spawnare” är vågens spawnare, inte fienden (den finns inte än): använd ”För varje varelse” (en stund senare) eller ”Varelse dödad” för att göra något med dess fiender.",
+      "example": "”Våg spawnar fiende” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
@@ -1132,7 +1132,7 @@
     "player~give_weapon": {
       "title": "Ge vapen",
       "help": "Ger en levande spelare ett vapen och reservkulor. Gör inget för en död spelare, eller en som redan har vapnet (felsökaren markerar det). Ett vapennamn kan kopplas in (från en datatabell till exempel): ak47, deagle, knife…",
-      "more": "Ger vapnet med reservammo. En spelare som redan har ett vapen i den platsen får det också; kör ”Ta vapen” först för en ren utrustning.",
+      "more": "Ger vapnet med reservammo. En spelare som redan har ett vapen på den platsen får det också; kör ”Avväpna” först för en ren utrustning.",
       "example": "När en spelare spawnar körs ”Ge vapen”.",
       "in": {
         "exec": {
@@ -1195,10 +1195,10 @@
       }
     },
     "player~strip": {
-      "title": "Ta vapen",
-      "help": "Tar en spelares vapen (kniven kan få vara kvar).",
-      "more": "Tar alla vapen; kniven blir kvar när ”Behåll kniven” är på.",
-      "example": "När en spelare spawnar körs ”Ta vapen”.",
+      "title": "Avväpna",
+      "help": "Tar bort en spelares vapen (kniven kan få vara kvar).",
+      "more": "Tar bort alla vapen; kniven blir kvar när ”Behåll kniven” är på.",
+      "example": "När en spelare spawnar körs ”Avväpna”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -2139,7 +2139,7 @@
     "event~player_hurt": {
       "title": "Spelare skadad",
       "help": "Körs när en spelare tar skada, med den hälsa som försvann (blockerad skada räknas inte). ”Träffposition”: där en kula eller kniven träffade (annars mitten av offret); ”Riktning”: åt vilket håll träffen gick (från angriparen). Använd ”Hämta transform” på offret/angriparen för att se var de var.",
-      "more": "Körs efter att skadan är gjord, med det som verkligen togs: inget när den blockerades, mindre när rustningen tog en del. För att ändra skadan innan den landar, använd ”Spelare ska just skadas”.",
+      "more": "Körs efter att skadan är gjord, med det som verkligen togs: inget när den blockerades, mindre när rustningen tog en del. Använd ”Innan spelare skadas” för att ändra skadan innan den landar.",
       "cost": "Körs vid varje träff, ofta många gånger i sekunden i en eldstrid. Håll det som följer litet.",
       "example": "”Spelare skadad” skriver ut det den ger till serverkonsolen.",
       "out": {
@@ -2227,7 +2227,7 @@
     },
     "event~chat_command": {
       "title": "Chattkommando",
-      "help": "Körs när en spelare skriver /kommando eller !kommando i chatten (shop för /shop och !shop); ”Argument” är resten av raden (\"/give 5\": 5).",
+      "help": "Körs när en spelare skriver /kommando eller !kommando i chatten (shop för /shop och !shop); ”Argument” är resten av raden (”/give 5”: 5).",
       "example": "”Chattkommando” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
@@ -2306,8 +2306,8 @@
     },
     "flow~for_each_player": {
       "title": "För varje spelare",
-      "help": "Kör ”Varje gång” en gång för varje spelare som passar, sedan ”Sedan”. ”Vem” och ”Lag” kan kopplas in (en variabel, en ”Välj”); ”Bara dessa” går i stället igenom en lista med spelare (”Spelare inom radie”…). ”Bryt” avslutar i förtid. För en egen lista, använd ”Arrayer > För varje”.",
-      "more": "Kör ”Varje gång” en gång för varje spelare som matchar, sedan ”Sedan”. Stiftet ”Spelare” är den aktuella inne i ”Varje gång”. ”Vem” är inställningen tills något kopplas in (en variabel av enumen ”Vem”, en ”Välj”); ”Lag” bestämmer i stället när det är inkopplat. För en lista du har gjort själv, använd ”Arrayer > För varje”.",
+      "help": "Kör ”Varje gång” en gång för varje spelare som passar, sedan ”Sedan”. ”Vem” och ”Lag” kan kopplas in (en variabel, en ”Välj”); ”Bara dessa” går i stället igenom en lista med spelare (”Spelare inom radie”…). ”Bryt” avslutar i förtid. Använd ”Arrayer > För varje” för en egen lista.",
+      "more": "Kör ”Varje gång” en gång för varje spelare som matchar, sedan ”Sedan”. Stiftet ”Spelare” är den aktuella inne i ”Varje gång”. ”Vem” är inställningen tills något kopplas in (en variabel av enumen ”Vem”, en ”Välj”); ”Lag” bestämmer i stället när det är inkopplat. Använd ”Arrayer > För varje” för en lista du har gjort själv.",
       "cost": "Högst 32 spelare, så den är billig. Inne i en ”Upprepa” som tickar ofta blir det mycket till slut.",
       "example": "När en rond startar körs ”För varje spelare” och dess resultat skrivs ut.",
       "in": {
@@ -2369,7 +2369,7 @@
     },
     "flow~for_each_entity": {
       "title": "För varje entitet",
-      "help": "Kör ”Varje gång” en gång för varje entitet av en typ eller med ett namn (högst 512), sedan ”Sedan”. Typen eller namnet kan kopplas in; ”Bara dessa” går i stället igenom en lista med entiteter. ”Bryt” avslutar i förtid. För en egen lista, använd ”Arrayer > För varje”.",
+      "help": "Kör ”Varje gång” en gång för varje entitet av en typ eller med ett namn (högst 512), sedan ”Sedan”. Typen eller namnet kan kopplas in; ”Bara dessa” går i stället igenom en lista med entiteter. ”Bryt” avslutar i förtid. Använd ”Arrayer > För varje” för en egen lista.",
       "cost": "Söker igenom hela banan varje gång den körs. Helt okej vid rondstart; i en snabb ”Upprepa” kan den göra servern seg.",
       "example": "När en rond startar körs ”För varje entitet” och dess resultat skrivs ut.",
       "in": {
@@ -2831,8 +2831,8 @@
     },
     "player~respawn": {
       "title": "Respawna",
-      "help": "Tar tillbaka en död spelare vid en spawnpunkt.",
-      "more": "Tar tillbaka en död spelare vid en spawnpunkt. Inget händer om spelaren lever eller är åskådare.",
+      "help": "Respawnar en död spelare vid en spawnpunkt.",
+      "more": "Respawnar en död spelare vid en spawnpunkt. Inget händer om spelaren lever eller är åskådare.",
       "example": "När en spelare spawnar körs ”Respawna”.",
       "in": {
         "exec": {
@@ -3387,7 +3387,7 @@
     },
     "up~bench": {
       "title": "Uppgradera vapen",
-      "help": "Uppgraderar vapnet i spelarens hand till bänkens priser (eller 5000 / 9000).",
+      "help": "Uppgraderar vapnet i spelarens hand för bänkens priser (eller 5000 / 9000).",
       "example": "När en spelare spawnar körs ”Uppgradera vapen”.",
       "in": {
         "exec": {
@@ -3779,7 +3779,7 @@
     },
     "shop~open": {
       "title": "Öppna eller stäng butik",
-      "help": "Öppnar butiken för affärer, eller stänger den.",
+      "help": "Öppnar butiken eller stänger den.",
       "example": "När en rond startar körs ”Öppna eller stäng butik”.",
       "in": {
         "exec": {
@@ -5063,7 +5063,7 @@
     },
     "wave~table": {
       "title": "Rondtabell på",
-      "help": "Varje ”Starta våg” från och med nu planerar en zombieöverlevnadsrond på banans vågspawnare: hur många (efter rond och lagstorlek), vilka varelsetyper (upplåsta efter rond, med ersättare), deras hälsa, bossar, flockar, tunga, nivåer, hur många levande samtidigt. En sektion i waves.ini ersätter den inbyggda mixen. ”Varelser jagar spelare”: på, de går på försvararna var de än är; av, varje typ behåller sin egen aggressivitet (en hund slåss bara mot det som kommer nära). ”Fly när svårt skadad”: ”Aldrig”, de fortsätter komma; ”Varelsens egen”, varje typ flyr vid sin egen flyktgräns. En sektion i waves.ini (hunt =, flee =) eller en vågs rad (hunt=0 flee=own) kan fortfarande bestämma annat för sina vågor.",
+      "help": "Varje ”Starta våg” från och med nu planerar en zombieöverlevnadsrond på banans vågspawnare: hur många (efter rond och lagstorlek), vilka varelsetyper (upplåsta efter rond, med ersättare), deras hälsa, bossar, flockar, tunga varelser, nivåer, hur många levande samtidigt. En sektion i waves.ini ersätter den inbyggda mixen. ”Varelser jagar spelare”: på, de går på försvararna var de än är; av, varje typ behåller sin egen aggressivitet (en hund slåss bara mot det som kommer nära). ”Fly när svårt skadad”: ”Aldrig”, de fortsätter komma; ”Varelsens egen”, varje typ flyr vid sin egen flyktgräns. En sektion i waves.ini (hunt =, flee =) eller en vågs rad (hunt=0 flee=own) kan fortfarande bestämma annat för sina vågor.",
       "example": "När en rond startar körs ”Rondtabell på”.",
       "in": {
         "exec": {
@@ -5916,9 +5916,9 @@
       }
     },
     "world~set_friendly_fire": {
-      "title": "Sätt Friendly fire",
+      "title": "Sätt friendly fire",
       "help": "Låter lagkamrater skada varandra (på) eller inte (av). (mp_friendlyfire)",
-      "example": "När en rond startar körs ”Sätt Friendly fire”.",
+      "example": "När en rond startar körs ”Sätt friendly fire”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -6168,9 +6168,9 @@
       }
     },
     "world~set_alltalk": {
-      "title": "Sätt All talk",
+      "title": "Sätt all talk",
       "help": "Låter alla höra allas röst (på), eller bara det egna lagets (av). (sv_alltalk)",
-      "example": "När en rond startar körs ”Sätt All talk”.",
+      "example": "När en rond startar körs ”Sätt all talk”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -7304,9 +7304,9 @@
       }
     },
     "msg~team_chat": {
-      "title": "Chatta till lag",
+      "title": "Skriv i lagchatten",
       "help": "En chattrad som bara ett lag ser.",
-      "example": "När en rond startar körs ”Chatta till lag”.",
+      "example": "När en rond startar körs ”Skriv i lagchatten”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -7802,7 +7802,7 @@
     },
     "msg~status_icon": {
       "title": "Statusikon",
-      "help": "Visar, blinkar eller döljer en av spelets egna statusikoner i HUD:en (köpzonens kundvagn, C4, defusekitet, räddningszonen…) för en spelare eller alla (ingen ”Spelare”), i en färg. Bara ikonerna som allas spel har (dess hud.txt): för egna bilder, använd ”Målmarkör” eller ”Visa HUD-text”. Tills döden: den försvinner när spelaren dör eller lämnar.",
+      "help": "Visar, blinkar eller döljer en av spelets egna statusikoner i HUD:en (köpzonens kundvagn, C4, defusekitet, räddningszonen…) för en spelare eller alla (ingen ”Spelare”), i en färg. Bara ikonerna som allas spel har (dess hud.txt): använd ”Målmarkör” eller ”Visa HUD-text” för egna bilder. ”Tills spelaren dör”: den försvinner när spelaren dör eller lämnar.",
       "example": "När en rond startar körs ”Statusikon”.",
       "in": {
         "exec": {
@@ -7876,7 +7876,7 @@
           "help": "Ett tal från 0 till 255."
         },
         "death": {
-          "label": "Tills döden",
+          "label": "Tills spelaren dör",
           "help": "På eller av."
         }
       }
@@ -8018,7 +8018,7 @@
     },
     "fun~burn": {
       "title": "Sätt i brand",
-      "help": "Sätter en levande spelare i brand i några sekunder: skada varje sekund (”Tänd av” får killen), lågor på spelaren. Vatten eller att tiden tar slut släcker; det gör också ”Släck eld”, döden eller en ny rond.",
+      "help": "Sätter en levande spelare i brand i några sekunder: skada varje sekund (”Antänd av” får fraggen), lågor på spelaren. Vatten eller att tiden tar slut släcker elden; det gör också ”Släck eld”, döden eller en ny rond.",
       "example": "När en spelare spawnar körs ”Sätt i brand”.",
       "in": {
         "exec": {
@@ -8029,8 +8029,8 @@
           "help": "Spelaren. Behöver en koppling."
         },
         "by": {
-          "label": "Tänd av",
-          "help": "Tänd av: en spelare. Valfritt."
+          "label": "Antänd av",
+          "help": "Antänd av: en spelare. Valfritt."
         }
       },
       "out": {
@@ -8396,9 +8396,9 @@
       }
     },
     "fun~drunk": {
-      "title": "Full vy",
+      "title": "Berusad vy",
       "help": "Får en spelares vy att gunga i några sekunder, från försiktigt (1) till vilt (10); den slutar snyggt (även vid död).",
-      "example": "När en spelare spawnar körs ”Full vy”.",
+      "example": "När en spelare spawnar körs ”Berusad vy”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -8781,7 +8781,7 @@
     },
     "event~weapon_fired": {
       "title": "Vapen avfyrat",
-      "help": "Körs när en spelare skjuter (högst 10 gånger i sekunden per spelare). Ofta: håll flödet kort.",
+      "help": "Körs när en spelare skjuter (högst 10 gånger i sekunden per spelare). Körs ofta, så håll flödet kort.",
       "cost": "Körs vid varje skott (högst tio gånger i sekunden per spelare). Håll det som följer litet, annars blir en full server seg.",
       "example": "”Vapen avfyrat” skriver ut det den ger till serverkonsolen.",
       "out": {
@@ -8799,9 +8799,9 @@
       }
     },
     "event~reloaded": {
-      "title": "Laddar om",
+      "title": "Laddade om",
       "help": "Körs när en spelare börjar ladda om.",
-      "example": "”Laddar om” skriver ut det den ger till serverkonsolen.",
+      "example": "”Laddade om” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
@@ -9492,7 +9492,7 @@
     },
     "comp~load_pack": {
       "title": "Ladda banpaket",
-      "help": "Laddar ett annat lägets banpaket för den här banan (configs/gamemodes/components/<map>.<pack>.ini): br, laststand…",
+      "help": "Laddar ett annat läges banpaket för den här banan (configs/gamemodes/components/<map>.<pack>.ini): br, laststand…",
       "example": "När en rond startar körs ”Ladda banpaket”.",
       "in": {
         "exec": {
@@ -9631,7 +9631,7 @@
     },
     "comp~respawn_at": {
       "title": "Respawna vid punkt",
-      "help": "Tar tillbaka en död spelare vid en respawnpunkt (ls_respawn_point), eller flyttar dit en levande.",
+      "help": "Respawnar en död spelare vid en respawnpunkt (ls_respawn_point), eller flyttar dit en levande.",
       "example": "När en spelare spawnar körs ”Respawna vid punkt”.",
       "in": {
         "exec": {
@@ -9685,11 +9685,11 @@
       }
     },
     "event~player_about_hurt": {
-      "title": "Spelare ska just skadas",
+      "title": "Innan spelare skadas",
       "help": "Körs precis innan en spelare tar skada. Blockera, skala eller sätt skadan här (den sker direkt efter det här flödet).",
       "more": "Körs innan skadan landar, så skadenoder efter den kan skala eller blockera den.",
       "cost": "Körs vid varje träff. Håll det som följer litet.",
-      "example": "”Spelare ska just skadas” skriver ut det den ger till serverkonsolen.",
+      "example": "”Innan spelare skadas” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
@@ -9730,8 +9730,8 @@
     },
     "dmg~block": {
       "title": "Blockera skada",
-      "help": "Skadan sker inte. Bara i ett flöde från ”Spelare ska just skadas”.",
-      "example": "När en spelare ska just skadas körs ”Blockera skada”.",
+      "help": "Skadan sker inte. Bara i ett flöde från ”Innan spelare skadas”.",
+      "example": "När en spelare just ska skadas körs ”Blockera skada”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -9745,8 +9745,8 @@
     },
     "dmg~scale": {
       "title": "Skala skada",
-      "help": "Multiplicerar skadan (0,5 halverar den). Bara i ett flöde från ”Spelare ska just skadas”.",
-      "example": "När en spelare ska just skadas körs ”Skala skada”.",
+      "help": "Multiplicerar skadan (0,5 halverar den). Bara i ett flöde från ”Innan spelare skadas”.",
+      "example": "När en spelare just ska skadas körs ”Skala skada”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -9770,8 +9770,8 @@
     },
     "dmg~set": {
       "title": "Sätt skada",
-      "help": "Sätter skadan till det här. Bara i ett flöde från ”Spelare ska just skadas”.",
-      "example": "När en spelare ska just skadas körs ”Sätt skada”.",
+      "help": "Sätter skadan till det här. Bara i ett flöde från ”Innan spelare skadas”.",
+      "example": "När en spelare just ska skadas körs ”Sätt skada”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -9825,7 +9825,7 @@
     },
     "player~down": {
       "title": "Gör nedslagen",
-      "help": "En spelare som just dog ligger nere där den föll: en lagkamrat (eller squadkamrat) som håller USE på spelaren i några sekunder tar tillbaka den; gör ingen det i tid är spelaren ute. Bottar kommer och hjälper.",
+      "help": "En spelare som just dog ligger nere där den föll: en lagkamrat (eller squadkamrat) som håller USE på spelaren i några sekunder återupplivar den; gör ingen det i tid är spelaren ute. Bottar kommer och hjälper.",
       "example": "När en spelare spawnar körs ”Gör nedslagen”.",
       "in": {
         "exec": {
@@ -9900,7 +9900,7 @@
     },
     "event~player_revived": {
       "title": "Spelare återupplivad",
-      "help": "Körs när en nedslagen spelare tas tillbaka.",
+      "help": "Körs när en nedslagen spelare återupplivas.",
       "example": "”Spelare återupplivad” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
@@ -10628,7 +10628,7 @@
         },
         "array": {
           "label": "Array",
-          "help": "Array: en lista av typen som är vald under ”Innehåller”. Behöver en koppling."
+          "help": "Array: en lista av typen som är vald under ”Värdetyp”. Behöver en koppling."
         }
       },
       "out": {
@@ -10638,7 +10638,7 @@
         },
         "item": {
           "label": "Element",
-          "help": "Element: typen som är vald under ”Innehåller”."
+          "help": "Element: typen som är vald under ”Värdetyp”."
         },
         "index": {
           "label": "Index",
@@ -10651,7 +10651,7 @@
       },
       "params": {
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         }
       }
@@ -10870,7 +10870,7 @@
     },
     "event~call": {
       "title": "Anropa egen händelse",
-      "help": "Kör en egen händelse nu, med de här värdena (varje nod för den egna händelsen, i graferna ordning).",
+      "help": "Kör en egen händelse nu, med de här värdena (varje nod för den egna händelsen, i grafernas ordning).",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -10979,9 +10979,9 @@
       }
     },
     "creature~idle_for": {
-      "title": "Stilla i",
+      "title": "Tid stilla",
       "help": "Sekunder som en varelse har stått still (rört sig mindre än 32 enheter). Räknas en gång i sekunden.",
-      "example": "När en rond startar läses ”Stilla i” och skrivs ut till serverkonsolen.",
+      "example": "När en rond startar läses ”Tid stilla” och skrivs ut till serverkonsolen.",
       "in": {
         "creature": {
           "label": "Varelse",
@@ -11318,8 +11318,8 @@
           "help": "Varelse: en entitet (en sak på banan)."
         },
         "secs": {
-          "label": "Stilla i",
-          "help": "Stilla i: ett tal."
+          "label": "Tid stilla",
+          "help": "Tid stilla: ett tal."
         }
       },
       "params": {
@@ -11615,11 +11615,11 @@
       "in": {
         "a": {
           "label": "A",
-          "help": "A: typen som är vald under ”Innehåller”. Behöver en koppling."
+          "help": "A: typen som är vald under ”Värdetyp”. Behöver en koppling."
         },
         "b": {
           "label": "B",
-          "help": "B: typen som är vald under ”Innehåller”. Behöver en koppling."
+          "help": "B: typen som är vald under ”Värdetyp”. Behöver en koppling."
         }
       },
       "out": {
@@ -11630,7 +11630,7 @@
       },
       "params": {
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         },
         "op": {
@@ -11653,22 +11653,22 @@
         },
         "a": {
           "label": "A",
-          "help": "A: typen som är vald under ”Innehåller”. Valfritt."
+          "help": "A: typen som är vald under ”Värdetyp”. Valfritt."
         },
         "b": {
           "label": "B",
-          "help": "B: typen som är vald under ”Innehåller”. Valfritt."
+          "help": "B: typen som är vald under ”Värdetyp”. Valfritt."
         }
       },
       "out": {
         "out": {
           "label": "Resultat",
-          "help": "Resultat: typen som är vald under ”Innehåller”."
+          "help": "Resultat: typen som är vald under ”Värdetyp”."
         }
       },
       "params": {
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         },
         "cond": {
@@ -11845,7 +11845,7 @@
     },
     "math~in_range": {
       "title": "Inom intervall",
-      "help": "Är talet från ”Min” till ”Max”?",
+      "help": "Ligger talet mellan ”Min” och ”Max”?",
       "example": "När en rond startar läses ”Inom intervall” och skrivs ut till serverkonsolen.",
       "in": {
         "a": {
@@ -11950,19 +11950,19 @@
       "in": {
         "a0": {
           "label": "[0]",
-          "help": "[0]: valfritt värde. Valfritt."
+          "help": "[0]: vilket värde som helst. Valfritt."
         },
         "a1": {
           "label": "[1]",
-          "help": "[1]: valfritt värde. Valfritt."
+          "help": "[1]: vilket värde som helst. Valfritt."
         },
         "a2": {
           "label": "[2]",
-          "help": "[2]: valfritt värde. Valfritt."
+          "help": "[2]: vilket värde som helst. Valfritt."
         },
         "a3": {
           "label": "[3]",
-          "help": "[3]: valfritt värde. Valfritt."
+          "help": "[3]: vilket värde som helst. Valfritt."
         }
       },
       "out": {
@@ -12045,7 +12045,7 @@
       "in": {
         "a": {
           "label": "Värde",
-          "help": "Värde: typen som är vald under ”Innehåller”. Behöver en koppling."
+          "help": "Värde: typen som är vald under ”Värdetyp”. Behöver en koppling."
         }
       },
       "out": {
@@ -12056,7 +12056,7 @@
       },
       "params": {
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         }
       }
@@ -12713,18 +12713,18 @@
       "in": {
         "i": {
           "label": "Element",
-          "help": "Element: typen som är vald under ”Innehåller”. Valfritt."
+          "help": "Element: typen som är vald under ”Värdetyp”. Valfritt."
         }
       },
       "out": {
         "out": {
           "label": "Array",
-          "help": "Array: en lista av typen som är vald under ”Innehåller”."
+          "help": "Array: en lista av typen som är vald under ”Värdetyp”."
         }
       },
       "params": {
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         },
         "count": {
@@ -12769,11 +12769,11 @@
         },
         "array": {
           "label": "Array",
-          "help": "Array: en lista av typen som är vald under ”Innehåller”. Behöver en koppling."
+          "help": "Array: en lista av typen som är vald under ”Värdetyp”. Behöver en koppling."
         },
         "item": {
           "label": "Element",
-          "help": "Element: typen som är vald under ”Innehåller”. Valfritt."
+          "help": "Element: typen som är vald under ”Värdetyp”. Valfritt."
         }
       },
       "out": {
@@ -12787,7 +12787,7 @@
       },
       "params": {
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         }
       }
@@ -12801,11 +12801,11 @@
         },
         "array": {
           "label": "Array",
-          "help": "Array: en lista av typen som är vald under ”Innehåller”. Behöver en koppling."
+          "help": "Array: en lista av typen som är vald under ”Värdetyp”. Behöver en koppling."
         },
         "item": {
           "label": "Element",
-          "help": "Element: typen som är vald under ”Innehåller”. Valfritt."
+          "help": "Element: typen som är vald under ”Värdetyp”. Valfritt."
         },
         "at": {
           "label": "Index",
@@ -12819,7 +12819,7 @@
       },
       "params": {
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         },
         "at": {
@@ -12837,11 +12837,11 @@
         },
         "array": {
           "label": "Array",
-          "help": "Array: en lista av typen som är vald under ”Innehåller”. Behöver en koppling."
+          "help": "Array: en lista av typen som är vald under ”Värdetyp”. Behöver en koppling."
         },
         "item": {
           "label": "Element",
-          "help": "Element: typen som är vald under ”Innehåller”. Valfritt."
+          "help": "Element: typen som är vald under ”Värdetyp”. Valfritt."
         }
       },
       "out": {
@@ -12855,7 +12855,7 @@
       },
       "params": {
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         }
       }
@@ -12869,7 +12869,7 @@
         },
         "array": {
           "label": "Array",
-          "help": "Array: en lista av typen som är vald under ”Innehåller”. Behöver en koppling."
+          "help": "Array: en lista av typen som är vald under ”Värdetyp”. Behöver en koppling."
         },
         "at": {
           "label": "Index",
@@ -12883,7 +12883,7 @@
       },
       "params": {
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         },
         "at": {
@@ -12901,7 +12901,7 @@
         },
         "array": {
           "label": "Array",
-          "help": "Array: en lista av typen som är vald under ”Innehåller”. Behöver en koppling."
+          "help": "Array: en lista av typen som är vald under ”Värdetyp”. Behöver en koppling."
         },
         "at": {
           "label": "Index",
@@ -12909,7 +12909,7 @@
         },
         "item": {
           "label": "Element",
-          "help": "Element: typen som är vald under ”Innehåller”. Valfritt."
+          "help": "Element: typen som är vald under ”Värdetyp”. Valfritt."
         }
       },
       "out": {
@@ -12919,7 +12919,7 @@
       },
       "params": {
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         },
         "at": {
@@ -12937,7 +12937,7 @@
         },
         "array": {
           "label": "Array",
-          "help": "Array: en lista av typen som är vald under ”Innehåller”. Behöver en koppling."
+          "help": "Array: en lista av typen som är vald under ”Värdetyp”. Behöver en koppling."
         }
       },
       "out": {
@@ -12947,7 +12947,7 @@
       },
       "params": {
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         }
       }
@@ -12961,7 +12961,7 @@
         },
         "array": {
           "label": "Array",
-          "help": "Array: en lista av typen som är vald under ”Innehåller”. Behöver en koppling."
+          "help": "Array: en lista av typen som är vald under ”Värdetyp”. Behöver en koppling."
         }
       },
       "out": {
@@ -12971,7 +12971,7 @@
       },
       "params": {
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         }
       }
@@ -12985,7 +12985,7 @@
         },
         "array": {
           "label": "Array",
-          "help": "Array: en lista av typen som är vald under ”Innehåller”. Behöver en koppling."
+          "help": "Array: en lista av typen som är vald under ”Värdetyp”. Behöver en koppling."
         }
       },
       "out": {
@@ -12995,7 +12995,7 @@
       },
       "params": {
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         },
         "order": {
@@ -13014,7 +13014,7 @@
       "in": {
         "array": {
           "label": "Array",
-          "help": "Array: en lista av typen som är vald under ”Innehåller”. Behöver en koppling."
+          "help": "Array: en lista av typen som är vald under ”Värdetyp”. Behöver en koppling."
         },
         "at": {
           "label": "Index",
@@ -13024,12 +13024,12 @@
       "out": {
         "out": {
           "label": "Element",
-          "help": "Element: typen som är vald under ”Innehåller”."
+          "help": "Element: typen som är vald under ”Värdetyp”."
         }
       },
       "params": {
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         },
         "at": {
@@ -13044,7 +13044,7 @@
       "in": {
         "array": {
           "label": "Array",
-          "help": "Array: en lista av typen som är vald under ”Innehåller”. Behöver en koppling."
+          "help": "Array: en lista av typen som är vald under ”Värdetyp”. Behöver en koppling."
         }
       },
       "out": {
@@ -13055,7 +13055,7 @@
       },
       "params": {
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         }
       }
@@ -13066,11 +13066,11 @@
       "in": {
         "array": {
           "label": "Array",
-          "help": "Array: en lista av typen som är vald under ”Innehåller”. Behöver en koppling."
+          "help": "Array: en lista av typen som är vald under ”Värdetyp”. Behöver en koppling."
         },
         "item": {
           "label": "Element",
-          "help": "Element: typen som är vald under ”Innehåller”. Valfritt."
+          "help": "Element: typen som är vald under ”Värdetyp”. Valfritt."
         }
       },
       "out": {
@@ -13081,7 +13081,7 @@
       },
       "params": {
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         }
       }
@@ -13092,11 +13092,11 @@
       "in": {
         "array": {
           "label": "Array",
-          "help": "Array: en lista av typen som är vald under ”Innehåller”. Behöver en koppling."
+          "help": "Array: en lista av typen som är vald under ”Värdetyp”. Behöver en koppling."
         },
         "item": {
           "label": "Element",
-          "help": "Element: typen som är vald under ”Innehåller”. Valfritt."
+          "help": "Element: typen som är vald under ”Värdetyp”. Valfritt."
         }
       },
       "out": {
@@ -13107,7 +13107,7 @@
       },
       "params": {
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         }
       }
@@ -13118,18 +13118,18 @@
       "in": {
         "array": {
           "label": "Array",
-          "help": "Array: en lista av typen som är vald under ”Innehåller”. Behöver en koppling."
+          "help": "Array: en lista av typen som är vald under ”Värdetyp”. Behöver en koppling."
         }
       },
       "out": {
         "out": {
           "label": "Element",
-          "help": "Element: typen som är vald under ”Innehåller”."
+          "help": "Element: typen som är vald under ”Värdetyp”."
         }
       },
       "params": {
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         }
       }
@@ -13151,7 +13151,7 @@
         },
         "value": {
           "label": "Värde",
-          "help": "Värde: typen som är vald under ”Innehåller”. Valfritt."
+          "help": "Värde: typen som är vald under ”Värdetyp”. Valfritt."
         }
       },
       "out": {
@@ -13170,7 +13170,7 @@
           }
         },
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         }
       }
@@ -13207,7 +13207,7 @@
           }
         },
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         }
       }
@@ -13240,7 +13240,7 @@
           }
         },
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         }
       }
@@ -13261,7 +13261,7 @@
       "out": {
         "out": {
           "label": "Värde",
-          "help": "Värde: typen som är vald under ”Innehåller”."
+          "help": "Värde: typen som är vald under ”Värdetyp”."
         },
         "found": {
           "label": "Hittad",
@@ -13279,7 +13279,7 @@
           }
         },
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         }
       }
@@ -13314,7 +13314,7 @@
           }
         },
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         }
       }
@@ -13345,7 +13345,7 @@
           }
         },
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         }
       }
@@ -13376,7 +13376,7 @@
           }
         },
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         }
       }
@@ -13393,7 +13393,7 @@
       "out": {
         "out": {
           "label": "Värden",
-          "help": "Värden: en lista av typen som är vald under ”Innehåller”."
+          "help": "Värden: en lista av typen som är vald under ”Värdetyp”."
         }
       },
       "params": {
@@ -13407,7 +13407,7 @@
           }
         },
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         }
       }
@@ -13616,7 +13616,7 @@
     },
     "eng~nightvision": {
       "title": "Mörkerseende",
-      "help": "Ger en spelare mörkerseende eller tar det, eller slår på eller av det (ger det först om det behövs). Samma i Counter-Strike och Condition Zero.",
+      "help": "Ger en spelare mörkerseende eller tar bort det, eller slår på eller av det (ger det först om det behövs). Samma i Counter-Strike och Condition Zero.",
       "example": "När en spelare spawnar körs ”Mörkerseende”.",
       "in": {
         "exec": {
@@ -13635,10 +13635,10 @@
       "params": {
         "do": {
           "label": "Gör",
-          "help": "Välj en: ge mörkerseende, ta mörkerseende, slå på, slå av.",
+          "help": "Välj en: ge mörkerseende, ta bort mörkerseende, slå på, slå av.",
           "choices": {
             "give": "Ge mörkerseende",
-            "take": "Ta mörkerseende",
+            "take": "Ta bort mörkerseende",
             "on": "Slå på",
             "off": "Slå av"
           }
@@ -13710,7 +13710,7 @@
     "eng~score_color": {
       "title": "Lagfärg på scoreboard",
       "help": "Visar en spelare som terrorist, antiterrorist eller åskådare i allas spel (namnfärg, del av scoreboarden) utan att flytta spelaren: det riktiga laget, spawnar och regler står kvar. ”Visa som: riktigt lag” ställer tillbaka det. Bieffekter: radarn och namnskyltarna följer det som visas, och det gör även spelarens egen köpmeny och lag-HUD.",
-      "more": "Bara hur spelaren visas ändras. Spelet behandlar fortfarande spelaren som sitt riktiga lag för skada, spawnar, köp och vinst. Allas radar och namnskyltar följer det visade laget, och spelarens egen klient gör det också (köpmenyn visar det lagets vapen, som spelaren inte kan köpa).",
+      "more": "Bara hur spelaren visas ändras. Spelet behandlar fortfarande spelaren som en del av det riktiga laget när det gäller skada, spawnar, köp och vinst. Allas radar och namnskyltar följer det visade laget, och spelarens egen klient gör det också (köpmenyn visar det lagets vapen, som spelaren inte kan köpa).",
       "risk": "Spelare kan bli förvirrade över vem som är i vilket lag; skriv det i lägets beskrivning.",
       "example": "När en spelare spawnar körs ”Lagfärg på scoreboard”.",
       "in": {
@@ -13742,7 +13742,7 @@
     },
     "eng~spectate": {
       "title": "Tvinga åskådning",
-      "help": "Får en död spelare eller en åskådare att titta genom ”Mål”s ögon och håller kvar dem på målet tills ”Släpp” (eller målet lämnar). En levande spelare nekas.",
+      "help": "Får en död spelare eller en åskådare att titta genom målets ögon (”Mål”) och håller kvar spelaren på målet tills ”Släpp” (eller målet lämnar). En levande spelare nekas.",
       "more": "Tittaren ser genom målets ögon och kan inte byta bort medan det varar. När målet dör fortsätter tittaren att titta på kroppen tills ”Släpp” eller ett nytt mål.",
       "example": "När en spelare spawnar körs ”Tvinga åskådning”.",
       "in": {
@@ -13844,7 +13844,7 @@
     "in~pressed": {
       "title": "Spelare tryckte på knapp",
       "help": "Körs när en spelare trycker på (eller släpper) en knapp som spelet känner till: skjut, högerklick, använd, hoppa, ducka, ladda om, smyg eller en rörelseknapp. Det kommer fram med spelarens ping, som allt spelaren gör. ”Bara den här spelaren”: koppla in en spelare (från en variabel) för att bara lyssna på en spelare. ”Ta med bottar”: bottar trycker också på knappar.",
-      "more": "Fungerar likadant i ditt eget spel, på en listen-server och på en dedikerad Linux-server: servern ser en knapp när spelarens spel skickar den, så den kommer fram med spelarens ping (en spelare med 100 ms syns ungefär 100 ms efter trycket). Bara knappar som spelet självt har: skjut, högerklick, använd, hoppa, ducka, ladda om, smyg och rörelseknapparna. För andra tangenter, använd ”Spelarkommando” (spelare binder tangenten till det). ”Ta med bottar”: bottar trycker också på knappar (på som standard); kryssa ur för något som bara människor ska kunna utlösa.",
+      "more": "Fungerar likadant i ditt eget spel, på en listen-server och på en dedikerad Linux-server: servern ser en knapp när spelarens spel skickar den, så den kommer fram med spelarens ping (en spelare med 100 ms syns ungefär 100 ms efter trycket). Bara knappar som spelet självt har: skjut, högerklick, använd, hoppa, ducka, ladda om, smyg och rörelseknapparna. Använd ”Spelarkommando” för andra tangenter (spelare binder tangenten till det). ”Ta med bottar”: bottar trycker också på knappar (på som standard); kryssa ur för något som bara människor ska kunna utlösa.",
       "cost": "En kontroll av varje spelares knappar varje serverframe, bara när ett läge har den här noden; flödet körs bara vid ett tryck.",
       "example": "”Spelare tryckte på knapp” skriver ut det den ger till serverkonsolen.",
       "in": {
@@ -14707,7 +14707,7 @@
     },
     "col~set_health": {
       "title": "Sätt entitetens hälsa",
-      "help": "Sätter en props eller en NPC:s hälsa (minst 1; för att förstöra den, använd dess egen skada eller borttagning). Inte för spelare (”Sätt hälsa” är deras).",
+      "help": "Sätter en props eller en NPC:s hälsa (minst 1; använd dess egen skada eller borttagning för att förstöra den). Inte för spelare (”Sätt hälsa” är deras).",
       "example": "När en rond startar körs ”Sätt entitetens hälsa” och dess resultat skrivs ut.",
       "in": {
         "exec": {
@@ -14740,7 +14740,7 @@
     },
     "vol~spawn": {
       "title": "Spawna triggervolym",
-      "help": "En osynlig låda eller sfär som talar om vem som går in och ut (”Överlappning börjar”, ”Överlappning slutar”). Var: en ”Position”, eller ”Vid entitet” plus en ”Lokal förskjutning” (X framåt, Y höger, Z upp enligt dess riktning) – fäst följer den entiteten och vrider sig med den. ”Rotation (pitch, yaw, roll)” vrider en låda; en sfär ignorerar den. Storleken är en egen inställning; ”Hastighetsvektor” och ”Skala” gäller inte (en volym rör sig inte av sig själv). ”Vem räknas”: spelare, varelser eller vad som helst. Kontrolleras tio gånger i sekunden (en sökning per volym). Ett namn låter ”Spelare nuddade” och överlappningshändelserna peka ut den. ”Sedan” körs direkt vad som än hände; ”Spawnad” eller ”Misslyckades” säger vilket, och ”Felorsak” varför (slut på entitetsplatser, gränsen nådd: ”Triggervolymer samtidigt” under ”Gränser”, eller felaktig indata: ”Vid entitet” är borta och det finns ingen ”Position”). Den är inte solid, så den kontrollerar aldrig platsen.",
+      "help": "En osynlig låda eller sfär som talar om vem som går in och ut (”Överlappning börjar”, ”Överlappning slutar”). Var: en ”Position”, eller ”Vid entitet” plus en ”Lokal förskjutning” (X framåt, Y höger, Z upp enligt dess riktning) – fäst följer den entiteten och vrider sig med den. ”Rotation (pitch, yaw, roll)” vrider en låda; en sfär ignorerar den. Storleken är en egen inställning; ”Hastighetsvektor” och ”Skala” gäller inte (en volym rör sig inte av sig själv). ”Vem räknas”: spelare, varelser eller vad som helst. Kontrolleras tio gånger i sekunden (en sökning per volym). Ett namn låter ”Spelare i trigger” och överlappningshändelserna peka ut den. ”Sedan” körs direkt vad som än hände; ”Spawnad” eller ”Misslyckades” säger vilket, och ”Felorsak” varför (slut på entitetsplatser, gränsen nådd: ”Triggervolymer samtidigt” under ”Gränser”, eller felaktig indata: ”Vid entitet” är borta och det finns ingen ”Position”). Den är inte solid, så den kontrollerar aldrig platsen.",
       "example": "När en rond startar körs ”Spawna triggervolym” och dess resultat skrivs ut.",
       "in": {
         "exec": {
@@ -15493,9 +15493,9 @@
         },
         "how": {
           "label": "Hur",
-          "help": "Välj en: lägg till farten, ersätt farten.",
+          "help": "Välj en: lägg till på farten, ersätt farten.",
           "choices": {
-            "add": "Lägg till farten",
+            "add": "Lägg till på farten",
             "replace": "Ersätt farten"
           }
         }
@@ -15589,9 +15589,9 @@
       }
     },
     "event~grenade_exploded": {
-      "title": "Granat exploderad",
+      "title": "Granat exploderade",
       "help": "Körs när en kastad granat smäller (en smoke när den börjar ryka): vem som kastade den, granaten, vilken sort och var. Typ: bara den sorten.",
-      "example": "”Granat exploderad” skriver ut det den ger till serverkonsolen.",
+      "example": "”Granat exploderade” skriver ut det den ger till serverkonsolen.",
       "out": {
         "then": {
           "help": "Fortsätter när den är klar."
@@ -16304,7 +16304,7 @@
             "normal": "(Slutar som vanligt)",
             "elim": "Ett lag är utslaget",
             "time": "Tiden tar slut",
-            "both": "Något av dem (bara Avsluta rond avslutar dem)"
+            "both": "Något av dem (bara ”Avsluta rond” avslutar dem)"
           }
         }
       }
@@ -16357,7 +16357,7 @@
     },
     "game~start_vote": {
       "title": "Starta omröstning",
-      "help": "Ställer en fråga till alla (eller ett lag, eller de levande) med 2 till 8 svar i några sekunder; kör sedan det vinnande svarets utgång, ”Oavgjort” eller ”Inga röster”. Bottar röstar slumpvis om ”Bottar röstar” är på. Bara en omröstning åt gången, och aldrig över serverns ban- eller lägesomröstning (då körs ”Inga röster”). ”Rösträkning” läser resultatet.",
+      "help": "Ställer en fråga till alla (eller ett lag, eller de levande) med 2 till 8 svar i några sekunder; kör sedan det vinnande svarets utgång, ”Oavgjort” eller ”Inga röster”. Bottar röstar slumpvis om ”Bottar röstar” är på. Bara en omröstning åt gången, och aldrig över serverns ban- eller lägesomröstning (då körs ”Inga röster”). ”Antal röster” läser resultatet.",
       "example": "När en rond startar körs ”Starta omröstning”.",
       "in": {
         "exec": {
@@ -16471,9 +16471,9 @@
       }
     },
     "game~vote_count": {
-      "title": "Rösträkning",
+      "title": "Antal röster",
       "help": "Hur många röster ett svar fick i den senaste ”Starta omröstning” (0: alla röster).",
-      "example": "När en rond startar läses ”Rösträkning” och skrivs ut till serverkonsolen.",
+      "example": "När en rond startar läses ”Antal röster” och skrivs ut till serverkonsolen.",
       "in": {
         "option": {
           "label": "Svar",
@@ -16966,7 +16966,7 @@
     },
     "fx~dlight": {
       "title": "Dynamiskt ljus",
-      "help": "Ett ljus som lyser upp omgivningen en stund: vid en position, eller följande en entitet (en spelare, en projektil) i de angivna sekunderna. ”Toning” dämpar det över tid (enheter per sekund; 0 lyser starkt till slutet). Spelarna ser det i sitt eget spel.",
+      "help": "Ett ljus som lyser upp omgivningen en stund: vid en position, eller så följer det en entitet (en spelare, en projektil) under de angivna sekunderna. ”Toning” dämpar det över tid (enheter per sekund; 0 lyser starkt till slutet). Spelarna ser det i sitt eget spel.",
       "example": "När en rond startar körs ”Dynamiskt ljus”.",
       "in": {
         "exec": {
@@ -17479,7 +17479,7 @@
     },
     "snd~stop": {
       "title": "Stoppa ljud",
-      "help": "Stoppar en ”Loopa ljud” (dess ”Handtag”), det som spelas på en entitets kanal, eller alla ljud en spelare hör just nu.",
+      "help": "Stoppar ett ljud från ”Loopa ljud” (dess ”Handtag”), det som spelas på en entitets kanal, eller alla ljud en spelare hör just nu.",
       "example": "När en rond startar körs ”Stoppa ljud”.",
       "in": {
         "exec": {
@@ -17506,9 +17506,9 @@
       "params": {
         "what": {
           "label": "Stoppa",
-          "help": "Välj en: en Loopa ljud (handtag), en entitets kanal, allt en spelare hör.",
+          "help": "Välj en: ett loopat ljud (handtag), en entitets kanal, allt en spelare hör.",
           "choices": {
-            "loop": "En Loopa ljud (handtag)",
+            "loop": "Ett loopat ljud (handtag)",
             "entity": "En entitets kanal",
             "player": "Allt en spelare hör"
           }
@@ -17673,7 +17673,7 @@
     },
     "ent~spawn_weapon": {
       "title": "Spawna vapen på marken",
-      "help": "Ett vapen eller föremål som ligger på marken och plockas upp som banans egna: vilket Counter-Strike-vapen som helst, granat, rustning eller skölden (skölden och vapnen efter M249 i listan kräver Loner-Strikes spel-DLL). Reservammo ges med vid upplockning (-1: spelets vanliga). ”Tillbaka efter” tar tillbaka det så många sekunder efter att det tagits (0: vid nästa rond, som spelet gör). Var: ”Vid entitet” (dess plats, flyttad med ”Lokal förskjutning” längs dess egen framåt, höger och upp; den riktas som entiteten om ”Samma riktning som entiteten” är på, vriden med ”Rotationsförskjutning”) eller ”Vid position”. ”Rotation (pitch, yaw, roll)” sätter riktningen direkt; ”Hastighetsvektor” sätter den i rörelse (en stillastående sak faller sedan och glider); ”Skala” ändrar storleken på modeller och sprites. Om platsen är blockerad (Unreals Spawn Collision Handling): ”Spawna alltid, ignorera kollisioner” (Unreals Always Spawn: den kan fastna); ”Försök med en plats i närheten, men spawna alltid” (Adjust If Possible But Always Spawn); ”Försök med en plats i närheten, spawna inte om det fortfarande är blockerat” (Adjust If Possible But Don't Spawn If Colliding); ”Spawna inte om det är blockerat” (Do Not Spawn); eller ”Försök igen var N:e sekund, högst M gånger” (0: tills det är fritt). I närheten betyder inom maxavståndet; ”Flyttad” säger att den flyttades. Utgångar: ”Sedan” fortsätter direkt; ”Spawnad” när den finns, ”Misslyckades” när den ger upp (”Försök igen” kan göra att de kommer senare); ”Entitet”, ”Lyckades”, ”Flyttad” och ”Felorsak” (blockerad, slut på entitetsplatser, gränsen nådd, fil saknas, försöken slut, felaktig indata) låter dig prova en reservplan, som en annan plats.",
+      "help": "Ett vapen eller föremål som ligger på marken och plockas upp som banans egna: vilket Counter-Strike-vapen som helst, granat, rustning eller skölden (skölden och vapnen efter M249 i listan kräver Loner-Strikes spel-DLL). Reservammo ges med vid upplockning (-1: spelets vanliga). ”Tillbaka efter” får det att dyka upp igen så många sekunder efter att det tagits (0: vid nästa rond, som spelet gör). Var: ”Vid entitet” (dess plats, flyttad med ”Lokal förskjutning” längs dess egen framåt, höger och upp; den riktas som entiteten om ”Samma riktning som entiteten” är på, vriden med ”Rotationsförskjutning”) eller ”Vid position”. ”Rotation (pitch, yaw, roll)” sätter riktningen direkt; ”Hastighetsvektor” sätter den i rörelse (en stillastående sak faller sedan och glider); ”Skala” ändrar storleken på modeller och sprites. Om platsen är blockerad (Unreals Spawn Collision Handling): ”Spawna alltid, ignorera kollisioner” (Unreals Always Spawn: den kan fastna); ”Försök med en plats i närheten, men spawna alltid” (Adjust If Possible But Always Spawn); ”Försök med en plats i närheten, spawna inte om det fortfarande är blockerat” (Adjust If Possible But Don't Spawn If Colliding); ”Spawna inte om det är blockerat” (Do Not Spawn); eller ”Försök igen var N:e sekund, högst M gånger” (0: tills det är fritt). I närheten betyder inom maxavståndet; ”Flyttad” säger att den flyttades. Utgångar: ”Sedan” fortsätter direkt; ”Spawnad” när den finns, ”Misslyckades” när den ger upp (”Försök igen” kan göra att de kommer senare); ”Entitet”, ”Lyckades”, ”Flyttad” och ”Felorsak” (blockerad, slut på entitetsplatser, gränsen nådd, fil saknas, försöken slut, felaktig indata) låter dig prova en reservplan, som en annan plats.",
       "example": "När en rond startar körs ”Spawna vapen på marken” och dess resultat skrivs ut.",
       "in": {
         "exec": {
@@ -18071,7 +18071,7 @@
         },
         "items": {
           "label": "Element",
-          "help": "Element: en lista av typen som är vald under ”Innehåller”. Valfritt."
+          "help": "Element: en lista av typen som är vald under ”Värdetyp”. Valfritt."
         }
       },
       "out": {
@@ -18081,12 +18081,12 @@
         },
         "item": {
           "label": "Element",
-          "help": "Element: typen som är vald under ”Innehåller”."
+          "help": "Element: typen som är vald under ”Värdetyp”."
         }
       },
       "params": {
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         }
       }
@@ -18662,7 +18662,7 @@
         },
         "array": {
           "label": "Array",
-          "help": "Array: en lista av typen som är vald under ”Innehåller”. Behöver en koppling."
+          "help": "Array: en lista av typen som är vald under ”Värdetyp”. Behöver en koppling."
         }
       },
       "out": {
@@ -18672,7 +18672,7 @@
       },
       "params": {
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         }
       }
@@ -18683,7 +18683,7 @@
       "in": {
         "array": {
           "label": "Array",
-          "help": "Array: en lista av typen som är vald under ”Innehåller”. Behöver en koppling."
+          "help": "Array: en lista av typen som är vald under ”Värdetyp”. Behöver en koppling."
         },
         "start": {
           "label": "Start",
@@ -18697,12 +18697,12 @@
       "out": {
         "out": {
           "label": "Array",
-          "help": "Array: en lista av typen som är vald under ”Innehåller”."
+          "help": "Array: en lista av typen som är vald under ”Värdetyp”."
         }
       },
       "params": {
         "of": {
-          "label": "Innehåller",
+          "label": "Värdetyp",
           "help": "Vilken sorts värden den innehåller."
         },
         "start": {
@@ -19357,9 +19357,9 @@
       }
     },
     "debug~log_line": {
-      "title": "Loggrad",
+      "title": "Skriv till logg",
       "help": "Skriver en rad till AMX Mod X-loggen (addons/amxmodx/logs), upp till ”Högst per sekund” (inställningens antal rader) från den här noden; resten räknas i nästa rad.",
-      "example": "När en rond startar körs ”Loggrad”.",
+      "example": "När en rond startar körs ”Skriv till logg”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."
@@ -19451,10 +19451,10 @@
       "params": {
         "hull": {
           "label": "Storlek",
-          "help": "Välj en: spelare stående, spelare duckande, stor (stora varelser), en punkt.",
+          "help": "Välj en: stående spelare, duckande spelare, stor (stora varelser), en punkt.",
           "choices": {
-            "stand": "Spelare stående",
-            "duck": "Spelare duckande",
+            "stand": "Stående spelare",
+            "duck": "Duckande spelare",
             "large": "Stor (stora varelser)",
             "point": "En punkt"
           }
@@ -19634,7 +19634,7 @@
     },
     "ent~set_transform": {
       "title": "Sätt entitetens transform",
-      "help": "Placerar en entitet där en transform säger: dess ”Position”, ”Rotation”, ”Skala” (props och sprites; spelare kan inte ändra storlek) och ”Hastighetsvektor”.",
+      "help": "Placerar en entitet där en transform säger: dess ”Position”, ”Rotation”, ”Skala” (props och sprites; spelares storlek kan inte ändras) och ”Hastighetsvektor”.",
       "in": {
         "exec": {
           "help": "Kör den här noden."

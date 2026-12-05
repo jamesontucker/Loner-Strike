@@ -11,7 +11,7 @@
     "opening": "Öppnar {{game}}…",
     "closeAsk": "{{game}} är öppet (i menyn eller på en annan server). Stänga det och starta spelet?",
     "closeAskMap": "{{game}} är öppet (i menyn eller på en annan server). Stänga det och starta på banan {{map}}?",
-    "restartAndStart": "Starta om och starta",
+    "restartAndStart": "Starta om och spela",
     "starting": "Startar {{game}}…",
     "startingOn": "Startar {{game}} på banan {{map}}…",
     "restarting": "Startar om {{game}}…",
@@ -27,7 +27,7 @@
   "notSetUp": {
     "title": "Inte installerat än",
     "text": "Loner-Strike lägger till bottarna, lägena och lägesmenyn i {{game}}. Installationen tar oftast 2 till 8 minuter beroende på vad du väljer, och allt den ändrar säkerhetskopieras.",
-    "setUp": "Ställ in",
+    "setUp": "Installera",
     "stillNotOpen": "Öppnas det inte? <start>Starta det igen</start>.",
     "startWithout": "Eller <start>starta {{game}} utan det</start>.",
     "starting": "Startar {{game}}…"
@@ -62,7 +62,7 @@
     "map": "Bana",
     "mapInfo": "Nyligen spelade banor och favoriter kommer först, sedan banor gjorda för det här läget. Öppna listan och skriv för att söka.",
     "timeLimit": "Tidsgräns",
-    "timeLimitInfo": "Hur länge en bana pågår innan nästa. ”Ingen” spelar tills du byter.",
+    "timeLimitInfo": "Hur länge en bana pågår innan nästa. Med ”Ingen” spelas banan tills du byter.",
     "asMode": "Som läget har det",
     "none": "Ingen",
     "noBots": "Inga",

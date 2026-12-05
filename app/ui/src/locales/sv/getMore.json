@@ -6,7 +6,7 @@
   "all": "Alla",
   "allMaps": "Alla banor",
   "cantOpen": "Kan inte öppna den här typen av fil",
-  "changedNext": "{{name}} ändrat. Det gäller från nästa bana.",
+  "changedNext": "Ändrat: {{name}}. Det gäller från nästa bana.",
   "checkedAfter": "Innehållet kontrolleras efter nedladdningen.",
   "close": "Stäng",
   "computerOnly": "Använd datorn där Loner-Strike körs för att ta bort något.",

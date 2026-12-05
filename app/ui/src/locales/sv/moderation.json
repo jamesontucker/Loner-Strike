@@ -12,8 +12,8 @@
     "isBanned": "{{player}} är bannad",
     "banning": "Bannar {{player}}…",
     "aTimedBanAlsoEnds": "En tidsbegränsad ban upphör också om servern startar om.",
-    "banWeek": "Banna {{player}} i en vecka? Kickas direkt vid pågående spel. {{note}}",
-    "banGood": "Banna {{player}} permanent? Kickas direkt vid pågående spel. {{note}}"
+    "banWeek": "Banna {{player}} i en vecka? Är spelaren inne just nu kickas den direkt. {{note}}",
+    "banGood": "Banna {{player}} permanent? Är spelaren inne just nu kickas den direkt. {{note}}"
   },
   "banButton": {
     "banning": "Bannar…",
@@ -33,7 +33,7 @@
     "searchNamesOrSteamids": "Sök namn eller SteamID",
     "searchPlayers": "Sök spelare",
     "sortBy": "Sortera efter",
-    "rankIsTheOrderRank": "Rank är ordningen som /rank och /top15 använder: kills minus deaths och teamkills. HS är andelen kills som var headshots, Träff. andelen skott som träffade.",
+    "rankIsTheOrderRank": "Rank är ordningen som /rank och /top15 använder: kills minus deaths och teamkills. HS är andelen kills som var headshots, Acc. andelen skott som träffade.",
     "nobodyMatchesThat": "Ingen matchar det.",
     "noRankedPlayersYetStats": "Inga rankade spelare än. Statistiken räknas när någon har spelat en rond.",
     "noStatsYetTheyShow": "Ingen statistik än. Den visas när en bana är slut, eller när du trycker på ”Uppdatera” medan spelet körs.",
@@ -43,7 +43,7 @@
     "deaths": "Deaths",
     "kD": "K/D",
     "hs": "HS",
-    "acc": "Träff.",
+    "acc": "Acc.",
     "played": "Spelat",
     "showMoreLeft_one": "Visa fler ({{count}} kvar)",
     "showMoreLeft_other": "Visa fler ({{count}} kvar)",
@@ -117,7 +117,7 @@
     "unmute2": "Avmuta",
     "canTalkAgain": "{{player}} kan prata igen",
     "unmuting": "Avmutar {{player}}…",
-    "isTooShortOrToo": "”{{word}}” är för kort eller för långt. Ord är 2 till 31 bokstäver.",
+    "isTooShortOrToo": "”{{word}}” är för kort eller för långt. Ord ska vara 2–31 bokstäver.",
     "wordListSaved": "Ordlistan är sparad",
     "mutedPlayers": "Mutade spelare",
     "aMutedPlayerCantUse": "En mutad spelare kan inte använda chatten, rösten eller båda tills det går ut, även om spelaren lämnar och kommer tillbaka. Kommandon som /rtv fungerar fortfarande. Bottar mutas aldrig.",
@@ -173,7 +173,7 @@
     "linkYourSteamAccountTo": "Koppla ditt Steam-konto till Discord",
     "onAnyLonerStrikeServer": "Skriv <b>/link</b> i spelchatten på valfri Loner-Strike-server. Du får en kod som <code>ABCD-EFGH</code>, giltig i 10 minuter.",
     "inTheDiscord": "Skriv <code>/link code:ABCD-EFGH</code> i valfri kanal på <link>Loner-Strikes Discord</link>-server (inte i ett DM till boten). Bara du ser svaret.",
-    "thatTiesYourDiscordAccount": "Det knyter ditt Discord-konto till ditt SteamID, ett till ett. Supporter-VIP och ansökan om att moderera en server kräver det. <code>/link</code> ensamt i Discord visar vad du är kopplad till; <code2>/unlink</code2> tar bort kopplingen. En server som ingen har gjort anspråk på, eller vars ägares Loner-Strike är stängt, kan inte skapa koder: använd då en officiell server. För att moderera en officiell server, koppla på en officiell server."
+    "thatTiesYourDiscordAccount": "Det knyter ditt Discord-konto till ditt SteamID, ett till ett. Supporter-VIP och ansökan om att moderera en server kräver det. <code>/link</code> ensamt i Discord visar vad du är kopplad till; <code2>/unlink</code2> tar bort kopplingen. En server som ingen har gjort anspråk på, eller vars ägares Loner-Strike är stängt, kan inte skapa koder: använd då en officiell server. Vill du moderera en officiell server kopplar du på en officiell server."
   },
   "rolesCard": {
     "claimedFinishItInThe": "Anspråk gjort. Slutför det på Loner-Strikes Discord med koden nedan.",
@@ -205,7 +205,7 @@
     "playersCanApplyToModerate": "Spelare kan ansöka om att moderera den här servern från Loner-Strikes Discord.",
     "letLonerStrikeDiscordModerators": "Låt moderatorerna på Loner-Strikes Discord bestämma",
     "applicationsAlsoGoToThe": "Ansökningar går också till Discord-serverns moderatorer, som kan godkänna eller neka dem. Du kan alltid bestämma själv.",
-    "honorLonerStrikeSupporters": "Hylla Loner-Strike-supporters",
+    "honorLonerStrikeSupporters": "Ge Loner-Strike-supporters deras VIP",
     "supportersOnThisServerGet": "Supporters på den här servern får supporter-VIP (”Admins › VIP & donationer”). Din app frågar bara om spelarna som är inne just nu."
   },
   "applications": {
@@ -247,7 +247,7 @@
     "theSupportersVipSettingsDidnt": "Inställningarna för supporter-VIP lästes inte in",
     "lonerStrikeDidntAnswerIf": "Loner-Strike svarade inte. Om det fortfarande startar, vänta en stund och försök igen.",
     "lonerStrikeSupporters": "Loner-Strike-supporters",
-    "peopleWhoSupportLonerStrike": "Folk som stöttar Loner-Strike får en kosmetisk VIP på de officiella servrarna. Du kan hylla den på dina också: din app frågar Loner-Strike bara om spelarna som är på servern just nu. Den ger aldrig adminbefogenheter, utrustning, pengar eller förmågor.",
+    "peopleWhoSupportLonerStrike": "Folk som stöttar Loner-Strike får en kosmetisk VIP på de officiella servrarna. Du kan låta den gälla på dina också: din app frågar Loner-Strike bara om spelarna som är på servern just nu. Den ger aldrig adminbefogenheter, utrustning, pengar eller förmågor.",
     "offUnlessYouTurnIt": "Av om du inte slår på den.",
     "claimTheServerFirstUnder": "Gör först anspråk på servern, under ”Delad kontroll › Loner-Strike-roller”.",
     "thisIsAnOfficialServer": "Det här är en officiell server: supporters får alltid sin VIP här.",

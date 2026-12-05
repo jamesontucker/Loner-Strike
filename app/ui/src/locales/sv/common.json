@@ -55,7 +55,7 @@
   "n11KhzSmall": "11 kHz (liten)",
   "n22Khz": "22 kHz",
   "n441Khz": "44,1 kHz",
-  "n8BitSmall": "8 bitar (liten)",
+  "n8BitSmall": "8-bitars (liten)",
   "name": "Namn",
   "newName": "Nytt namn",
   "noPicturesYet": "Inga bilder än",
@@ -91,7 +91,7 @@
   "seeThroughColor": "Genomskinlig färg",
   "shared": {
     "onComputerOnly": "Gör det på datorn där Loner-Strike körs.",
-    "setupOnComputer": "Ställ in det på datorn där Loner-Strike körs.",
+    "setupOnComputer": "Installera det på datorn där Loner-Strike körs.",
     "signedOut": "Den här mobilen är inte inloggad längre. Skanna QR-koden under ”Inställningar” på datorn.",
     "unsafeValue": "Det värdet kan inte skickas till spelet.",
     "gameUnreachable": "Kunde inte nå spelet.",

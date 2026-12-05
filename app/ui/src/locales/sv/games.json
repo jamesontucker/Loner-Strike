@@ -33,7 +33,7 @@
     "7": "Allt på max. Nästan varje kula nära dig är en headshot"
   },
   "botsNote": {
-    "waiting": "Bottarna ansluter när någon annan gör det",
+    "waiting": "Bottarna ansluter när en spelare gör det",
     "playing": "{{bots}} av {{target}} spelar"
   }
 }

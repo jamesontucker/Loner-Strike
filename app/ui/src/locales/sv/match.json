@@ -36,8 +36,8 @@
   "matchOver": "Matchen är slut",
   "missing": {
     "askOwner": "Be serverns ägare att lägga till det (serverns flik ”Moddar”, ”Reparera”).",
-    "repairServer": "För att lägga till det, öppna serverns flik ”Moddar” och klicka på ”Reparera”. Dess inställningar, admins och banor finns kvar.",
-    "runSetup": "För att lägga till det, använd ”Kör fullständig installation” under ”Moddar”."
+    "repairServer": "Öppna serverns flik ”Moddar” och klicka på ”Reparera” för att lägga till det. Dess inställningar, admins och banor finns kvar.",
+    "runSetup": "Använd ”Kör fullständig installation” under ”Moddar” för att lägga till det."
   },
   "noMatchGame": "Det här spelet har inte matchläge än.",
   "noMatchServer": "Den här servern har inte matchläge än.",
@@ -72,7 +72,7 @@
   "settings": {
     "botsNote": "På: bottarna spelar enligt dina botinställningar (hur många, och ”Fast”, ”Fyll servern” eller ”Per människa”), som i alla andra lägen, och räknas alltid som redo. Av: bara människor. Ändras direkt.",
     "kept": "Dina inställningar här sparas tills dess.",
-    "knifeNote": "Bara knivar före matchen. Vinnarna röstar om att stanna eller byta sida.",
+    "knifeNote": "Bara knivar före matchen. Vinnarna röstar om de ska stanna eller byta sida.",
     "lengthNote": "Först till 16 (MR15) eller först till 13 (MR12). Lagen byter sida vid halvtid.",
     "mr12": "MR12, 24 ronder",
     "note": "De här gäller från nästa match. Rondtid, startpengar, freezetime och friendly fire är lägets egna inställningar, som i alla andra lägen: $800, 1:45 och friendly fire på från början.",
@@ -82,7 +82,7 @@
     "pauses": "Pauser per lag",
     "pausesNote": "Taktiska pauser som en kapten kan begära under en match. Admins kan alltid pausa.",
     "playersNote": "Båda lagen tillsammans. Med bottar på startar matchen när alla som spelar är redo (bottar är alltid det), upp till så här många.",
-    "playersToStart": "Spelare för att starta",
+    "playersToStart": "Spelare som krävs för start",
     "saving": "Sparar matchinställningar…",
     "title": "Matchinställningar",
     "mr15": "MR15, 30 ronder",
@@ -105,8 +105,8 @@
     "confirm": "Byt och starta om",
     "done": "Byter till matchläge. Banan laddas om."
   },
-  "switchAskPlayers_one": "Byta till matchläge? Banan startar om för den enda spelaren på den ({{count}}).",
-  "switchAskPlayers_other": "Byta till matchläge? Banan startar om för de {{count}} spelarna på den.",
+  "switchAskPlayers_one": "Byta till matchläge? Banan startar om för spelaren som är inne.",
+  "switchAskPlayers_other": "Byta till matchläge? Banan startar om för de {{count}} spelarna som är inne.",
   "switching": "Byter…",
   "terrorists": "Terrorister",
   "tsPicking": "Terroristerna vann knivronden och väljer sida",
@@ -119,7 +119,7 @@
   "roundSecondHalf": "Rond {{round}} av {{max}}, andra halvlek",
   "roundOvertime": "Rond {{round}} av {{max}}, övertid",
   "scoreLabel": "CT {{ct}}, T {{t}}",
-  "watching": "Tittar: {{names}}",
+  "watching": "Åskådare: {{names}}",
   "dateOvertime": "{{date}}, övertid",
   "teamCaptain": "Lag {{name}}",
   "teamNumber": "Lag {{n}}"

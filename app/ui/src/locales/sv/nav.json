@@ -88,7 +88,7 @@
   },
   "phoneSetup": {
     "title": "Slutför installationen på datorn",
-    "text": "Loner-Strike är inte installerat än. Öppna det på datorn där spelet finns, ställ in det där, så fylls den här sidan i.",
+    "text": "Loner-Strike är inte installerat än. Öppna det på datorn där spelet finns och installera det där, så fylls den här sidan i.",
     "checkAgain": "Kontrollera igen",
     "useAnyway": "Använd ändå"
   },
@@ -148,7 +148,7 @@
     "rounds": "ronder",
     "kills": "kills",
     "updating": "Uppdaterar…",
-    "healthTab": "Dess flik ”Hälsa”",
+    "healthTab": "Fliken ”Hälsa”",
     "updateWaiting": "Uppdatering väntar",
     "reconnecting": "Återansluter…",
     "live": "Live"
@@ -173,7 +173,7 @@
     "goToPlay": "Gå till Spela",
     "startGame": "Starta ett spel",
     "notSetUp": "Loner-Strike är inte installerat i det här spelet än, så det finns inget att styra.",
-    "setUp": "Ställ in"
+    "setUp": "Installera"
   },
   "homeHint": {
     "ios": "Lägg Loner-Strike på hemskärmen: tryck på <b>Dela</b> och sedan <b>Lägg till på hemskärmen</b>. Det öppnas som en app.",

@@ -23,7 +23,7 @@
     "options": {
       "0": "Alla",
       "1": "Pistoler",
-      "2": "Prickskyttegevär",
+      "2": "Snipers",
       "3": "Knivar"
     }
   },
@@ -305,7 +305,7 @@
     }
   },
   "gm_bf_salute": {
-    "name": "Bottar hälsar på lagkamrater",
+    "name": "Bottar gör honnör åt lagkamrater",
     "options": {
       "0": "På",
       "1": "Av"
@@ -495,7 +495,7 @@
     "name": "Raser",
     "options": {
       "0": "Standard 8",
-      "1": "Plus Chameleon"
+      "1": "Med Chameleon"
     }
   },
   "wc3_ult_cooldown": {
@@ -531,7 +531,7 @@
     }
   },
   "zp_starting_ammo_packs": {
-    "name": "Ammo packs i start",
+    "name": "Ammo packs vid start",
     "options": {
       "0": "5",
       "1": "20",
@@ -578,7 +578,7 @@
     }
   },
   "kz_hook_prize": {
-    "name": "Hake efter målgång",
+    "name": "Änterhake efter målgång",
     "options": {
       "0": "På",
       "1": "Av"
@@ -1057,7 +1057,7 @@
     }
   },
   "bot_allow_snipers": {
-    "name": "Bottar använder prickskyttegevär",
+    "name": "Bottar använder snipers",
     "options": {
       "0": "Ja",
       "1": "Nej"
@@ -1078,7 +1078,7 @@
     }
   },
   "bot_walk": {
-    "name": "Bottar bara går",
+    "name": "Bottar går bara",
     "options": {
       "0": "Av",
       "1": "På"
@@ -1088,7 +1088,7 @@
     "name": "Egensinniga bottar",
     "options": {
       "0": "Några",
-      "1": "Ingen"
+      "1": "Inga"
     }
   },
   "bot_quota_mode": {
@@ -1322,7 +1322,7 @@
       "0": "Allt",
       "1": "Gevär",
       "2": "SMG & hagelgevär",
-      "3": "Prickskyttegevär",
+      "3": "Snipers",
       "4": "Bara pistoler"
     }
   },

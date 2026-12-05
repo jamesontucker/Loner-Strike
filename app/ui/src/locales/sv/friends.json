@@ -57,7 +57,7 @@
   "which": {
     "title": "Ditt spel eller en dedikerad server",
     "yours": "Kompisarna ansluter till spelet du spelar: ditt spel är servern. När du avslutar, byter spel eller ditt spel kraschar, åker alla ut.",
-    "dedicated": "För ett större gäng eller en hel kväll, kör en dedikerad server: den rullar vidare på egen hand, på den här datorn eller en hyrd maskin, medan du spelar som alla andra.",
+    "dedicated": "Är ni ett större gäng eller ska ni spela hela kvällen? Kör en dedikerad server: den rullar vidare på egen hand, på den här datorn eller en hyrd maskin, medan du spelar som alla andra.",
     "make": "Skapa en dedikerad server",
     "which": "Vilken ska jag använda?"
   },
@@ -79,9 +79,9 @@
     "seeLan": "På samma {{app}}-nätverk ser kompisarna din server under fliken <b>LAN</b> i <b>Find Servers</b>, eller så använder de adressen nedan.",
     "zerotierHint": "Skapa ett gratis nätverk på my.zerotier.com, gå med i det från ZeroTier-appen med dess Network ID och skicka ID:t till kompisarna. Godkänn dem i nätverkets medlemslista när de går med.",
     "radminMac": "Radmin VPN körs bara på Windows, så det fungerar inte från en Mac.",
-    "radminHint": "I Radmin VPN, välj ”Create network” i menyn ”Network”, ge det ett namn och lösenord, och skicka båda till kompisarna så att de kan gå med.",
+    "radminHint": "Välj ”Create network” i menyn ”Network” i Radmin VPN, ge nätverket ett namn och ett lösenord och skicka båda till kompisarna så att de kan gå med.",
     "hamachiFree": "Gratisplanen tillåter 5 personer per nätverk.",
-    "hamachiHint": "I Hamachi, skapa ett nytt nätverk med ett ID och lösenord, och skicka båda till kompisarna så att de kan gå med i det."
+    "hamachiHint": "Skapa ett nytt nätverk med ett ID och ett lösenord i Hamachi och skicka båda till kompisarna så att de kan gå med i det."
   },
   "lan": {
     "same": "Få alla på samma nätverk",
@@ -89,15 +89,15 @@
     "startServer": "Starta servern",
     "startGame": "Starta ditt spel",
     "mac": "Första gången en kompis ansluter kan din Mac fråga om inkommande anslutningar ska tillåtas för spelet (CrossOver): klicka på ”Tillåt”.",
-    "windows": "Första gången kan Windows fråga om spelet får passera brandväggen: tillåt det på privata nätverk. Om kompisarna fortfarande inte ser det kan Windows tro att det här wifi-nätverket är offentligt: under ”Inställningar > Nätverk och Internet”, öppna ditt wifi och välj ”Privat nätverk”.",
+    "windows": "Första gången kan Windows fråga om spelet får passera brandväggen: tillåt det på privata nätverk. Om kompisarna fortfarande inte ser det kan Windows tro att det här wifi-nätverket är offentligt: öppna ditt wifi under ”Inställningar > Nätverk och Internet” och välj ”Privat nätverk”.",
     "join": "Kompisarna ansluter från LAN-fliken",
-    "joinNote": "I Counter-Strike, öppna <b>Find Servers</b> och fliken <b>LAN</b>, så finns din server där.",
-    "joinNoteNamed": "I Counter-Strike, öppna <b>Find Servers</b> och fliken <b>LAN</b>, så finns din server där som ”{{name}}”."
+    "joinNote": "Öppna <b>Find Servers</b> och fliken <b>LAN</b> i Counter-Strike, så finns din server där.",
+    "joinNoteNamed": "Öppna <b>Find Servers</b> och fliken <b>LAN</b> i Counter-Strike, så finns din server där som ”{{name}}”."
   },
   "direct": {
     "open": "Öppna porten på din router",
     "openInfo": "Kompisarna ansluter direkt till din dator, så pingen blir så låg som möjligt. Kräver att UPnP är påslaget i routern, och fungerar inte om din internetleverantör delar en adress mellan flera kunder.",
-    "note": "Loner-Strike ber din router att skicka speltrafiken till den här datorn (UPnP) och stänger den igen när du stoppar eller avslutar.",
+    "note": "Loner-Strike ber din router att skicka speltrafiken till den här datorn (UPnP) och stänger porten igen när du stoppar eller avslutar.",
     "elsewhereServer": "Direkt är öppet för port {{port}} just nu. Startar du det här flyttas det till den här servern.",
     "elsewhereGame": "Direkt är öppet för port {{port}} just nu. Startar du det här flyttas det till det här spelet.",
     "stop": "Stoppa",
@@ -138,7 +138,7 @@
     "starting": "Startar…"
   },
   "tailscale": {
-    "intro": "Ha Tailscale igång och var inloggad i nätverket jag delade med dig först (tailscale.com/download).",
+    "intro": "Ha Tailscale igång och logga först in i nätverket som jag delade med dig (tailscale.com/download).",
     "install": "Installera Tailscale på den här datorn",
     "installInfo": "Tailscale är ett privat nätverk för dina enheter och kompisarna du bjuder in. Bara de som är med i det kan nå ditt spel; varje kompis installerar också Tailscale.",
     "installed": "Installerat.",
@@ -181,7 +181,7 @@
   "copyMessage": "Kopiera meddelandet",
   "note": "De behöver Counter-Strike på Steam. Välj hur de ansluter.",
   "noteServer": "Kompisarna ansluter till {{name}}. De behöver Counter-Strike på Steam. Välj hur de ansluter.",
-  "lanOnly": "Den här servern släpper bara in folk på ditt nätverk. För att använda det här, välj ”Alla med adressen” eller ”Listad på Steam” under ”Vem som får ansluta” och spara.",
+  "lanOnly": "Den här servern släpper bara in folk på ditt nätverk. Vill du använda det här väljer du ”Alla med adressen” eller ”Listad på Steam” under ”Vem som får ansluta” och sparar.",
   "how": "Hur kompisar ansluter",
   "cantGetIn": "Kommer kompisarna inte in? <link>Vad du ska kontrollera</link>.",
   "startGame": "Starta spelet så kan kompisarna ansluta",

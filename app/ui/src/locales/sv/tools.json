@@ -89,15 +89,15 @@
     },
     "navfix": {
       "label": "Navfixare",
-      "blurb": "Fixa var bottar kan gå: lägg till balkar och avsatser de missade, länka ytor, markera drops."
+      "blurb": "Fixa var bottar kan gå: lägg till balkar och avsatser de missade, länka areor, markera drops."
     },
     "callouts": {
       "label": "Callouts",
-      "blurb": "Namnge platser på en bana, så att bottar säger var de är och förstår vart du menar."
+      "blurb": "Namnge platser på en bana, så att bottar säger var de är och förstår var du menar."
     },
     "radar": {
       "label": "Radarskapare",
-      "blurb": "Gör en banas overview: bilden ovanifrån som åskådare och HLTV-tittare ser, ritad från banan."
+      "blurb": "Gör en banas översikt: bilden ovanifrån som åskådare och HLTV-tittare ser, ritad från banan."
     },
     "playercfg": {
       "label": "Crosshair & config",
@@ -105,7 +105,7 @@
     },
     "people": {
       "label": "Botfolk",
-      "blurb": "Bestäm vilka bottarna är: sorters folk, hur de spelar och pratar, och stammisarnas namn."
+      "blurb": "Bestäm vilka bottarna är: vilka typer av folk, hur de spelar och pratar, och stammisarnas namn."
     },
     "spray": {
       "label": "Sprayskapare",
@@ -144,7 +144,7 @@
   "fileIsntGame": "Filen {{wads}} finns inte i ditt spel.",
   "texturesMissingList_one": "{{count}} textur saknas: {{list}}{{more}}. Den visas som magentarutor.",
   "texturesMissingList_other": "{{count}} texturer saknas: {{list}}{{more}}. De visas som magentarutor.",
-  "testRoomNoNav": "Testrummet har ingen nav.",
+  "testRoomNoNav": "Testrummet har inget nav.",
   "testRoomNoKnowledge": "Testrummet har ingen kunskap om banan.",
   "filesArentGame": "De här filerna finns inte i ditt spel: {{list}}.",
   "mapFileNoSurfaces": "Banfilen har inga ytor att rita. Den kan vara ofärdig eller skadad.",
@@ -153,7 +153,7 @@
   "tools": "Verktyg",
   "toolsWorkComputerRunning": "Verktygen fungerar på datorn där Loner-Strike körs.",
   "wasdMoveShiftFaster": "WASD för att röra dig · Skift snabbare · Klicka för att välja · Esc för att släppa",
-  "cameraGameUnitsX": "Var kameran är, i speltenheter (x y z), och åt vilket håll den är vänd",
+  "cameraGameUnitsX": "Var kameran är, i spelenheter (x y z), och åt vilket håll den är vänd",
   "botThoughts": " · med bottankar",
   "computersGraphicsStoppedDrawing": "Datorns grafik slutade rita banan. Det kan hända efter viloläge eller en drivrutinsuppdatering.",
   "systemCantShow3d": "Ditt system kan inte visa 3D",

@@ -18,7 +18,7 @@
     "startedTheServer": "Startade servern",
     "stoppedTheServer": "Stoppade servern",
     "restartedTheServer": "Startade om servern",
-    "liftedTheBanOn": "Hävde bannet på {{player}}",
+    "liftedTheBanOn": "Hävde ban för {{player}}",
     "liftedABan": "Hävde en ban",
     "kickedAPlayer": "Kickade en spelare",
     "unmutedAPlayer": "Avmutade en spelare",
@@ -120,7 +120,7 @@
     "inviteSomeone": "Bjud in någon",
     "theirRole": "Roll",
     "theirSteamidRecommended": "Personens SteamID (rekommenderas)",
-    "makesThemAnInGame": "Gör personen till admin i spelet på den här servern också, med samma befogenheter, och hindrar moderatorer från att banna, muta eller kicka personen. Det ser ut som STEAM_0:1:12345: man hittar det genom att skriva status i spelets konsol.",
+    "makesThemAnInGame": "Gör personen till admin i spelet på den här servern också, med samma befogenheter, och hindrar moderatorer från att banna, muta eller kicka personen. Det ser ut som STEAM_0:1:12345: personen hittar det genom att skriva status i spelets konsol.",
     "steam0112345": "STEAM_0:1:12345",
     "whereFriendsReachThisComputer": "Var vänner når den här datorn",
     "theirLonerStrikeConnectsTo": "Deras Loner-Strike ansluter till den här datorn på TCP-port {{port}}. Använd din internetadress (med den porten vidarebefordrad i din router), en virtuell LAN-adress som ni båda har (ZeroTier, Radmin VPN, Hamachi) eller en tunnels https://-adress. Flera, åtskilda med kommatecken, provas i tur och ordning.",
@@ -140,7 +140,7 @@
     "friendsReachThisComputerWhile": "Vänner når den här datorn medan Loner-Strike är öppet. Windows kan fråga om Loner-Strike får gå igenom brandväggen första gången: tillåt det, annars kan deras app inte ansluta. Bjud bara in folk du litar på.",
     "makeAnInvite": "Skapa en inbjudan",
     "making": "Skapar…",
-    "sendItToThemHowever": "Skicka den på valfritt sätt. Den fungerar en gång, för en person, i 24 timmar. Mottagaren klistrar in den under ”Servrar”, ”Lägg till en delad server”. Den visas bara nu: om den kommer ut, dra tillbaka den nedan.",
+    "sendItToThemHowever": "Skicka den på valfritt sätt. Den fungerar en gång, för en person, i 24 timmar. Mottagaren klistrar in den under ”Servrar > Lägg till en delad server”. Den visas bara nu: läcker den ut kan du dra tillbaka den nedan.",
     "invitesNotUsedYet": "Oanvända inbjudningar",
     "madeByRunsOut": "skapad av {{by}} · går ut {{until}}",
     "canceling": "Drar tillbaka…",
@@ -177,7 +177,7 @@
     "asAnAdminYouCan": "Som admin kan du ta in moderatorer som hjälper till: kicka, banna (upp till 7 dagar), muta och stänga av chatten för spelare, byta eller starta om banan och se konsolen och chatten. Ägaren ser vilka du bjuder in och kan ta bort dem.",
     "makesThemAnInGame": "Gör personen till moderator i spelet på den här servern också, och hindrar andra moderatorer från att banna, muta eller kicka personen. Det ser ut som STEAM_0:1:12345.",
     "steam0112345": "STEAM_0:1:12345",
-    "itWorksOnceForOne": "Den fungerar en gång, för en person, i 24 timmar. Mottagaren klistrar in den under ”Servrar”, ”Lägg till en delad server”. Om den kommer ut, be ägaren att dra tillbaka den."
+    "itWorksOnceForOne": "Den fungerar en gång, för en person, i 24 timmar. Mottagaren klistrar in den under ”Servrar > Lägg till en delad server”. Om den läcker ut, be ägaren att dra tillbaka den."
   },
   "listName": {
     "admins": "Admins och VIP:ar",
@@ -205,7 +205,7 @@
   "shareList": {
     "nowShares": "{{name}} delar nu ”{{label}}”",
     "sharingWith": "Delar ”{{label}}” med {{name}}…",
-    "keepsOwn": "{{name}} har nu sin egen ”{{label}}”",
+    "keepsOwn": "{{name}} har nu sin egen lista ”{{label}}”",
     "stopping": "Slutar dela ”{{list}}”…",
     "stoppingWith": "Slutar dela ”{{label}}” med {{name}}…",
     "stopped": "Slutade dela ”{{list}}”",
@@ -253,7 +253,7 @@
     "match": "5v5-match:"
   },
   "noSteam": {
-    "inviteWithoutTheirSteamidWithout": "Bjuda in utan personens SteamID? Utan det kan servern inte känna igen personen i spelet, så en moderator skulle kunna banna, muta eller kicka personen. Man hittar det genom att skriva status i spelets konsol."
+    "inviteWithoutTheirSteamidWithout": "Bjuda in utan personens SteamID? Utan det kan servern inte känna igen personen i spelet, så en moderator skulle kunna banna, muta eller kicka personen. Personen hittar det genom att skriva status i spelets konsol."
   },
   "roleName": {
     "admin": "Admin",

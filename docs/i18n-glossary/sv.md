@@ -99,7 +99,8 @@ soundtrack names, bot command examples (go b, rush a…), mode names players typ
 | personality | personlighet | |
 | tilt | tilta, tiltad | |
 | learn a map / teach bots a map | lära sig banan / lära bottarna banan | builds the .nav |
-| nav / navigation mesh | nav (nav-fil, .nav) / navigationsnät | |
+| nav / navigation mesh | nav (nav-fil, .nav) / navigationsnät | neuter: ett nav, navet, inget nav, ett annat nav, bot-navet |
+| nav area | area, arean, areor, areorna; Nav-area {{id}} | never „yta“ or „område“ for a nav area (yta = brush face) |
 | waypoint | waypoint, waypoints | other bot programs' paths |
 | hint (map tool) | markering, markeringar | camp/sniper marks for bots |
 | team / teammate | lag / lagkamrat | |
@@ -298,7 +299,7 @@ tangentbordet). In sentences: „Ctrl+Z ångrar“, „håll Skift“.
 | player history | spelarhistorik | |
 | stats & ranks | statistik & rankningar | K/D, HS stay |
 | claim / unclaim | göra anspråk på / släppa anspråket | |
-| supporter (VIP) | supporter | |
+| supporter (VIP) | supporter, supporters (never „supportrar“) | honor supporters = „ge supporters deras VIP“, „låta den gälla“ (never „hylla“) |
 | application (moderator) | ansökan | |
 | VIP perks / spawn gear | VIP-förmåner / spawnutrustning | |
 | abilities | förmågor | dubbelhopp, änterhake, noclip, god mode |
@@ -375,7 +376,7 @@ element (array) vs föremål/item (game)).
 |---|---|
 | Game Mode Studio / Studio | Spellägesstudio(n) / Studio(n) |
 | Creature Studio / Plugin Studio | Varelsestudio / Pluginstudio |
-| Game Mode Menu (in game) | lägesmenyn |
+| Game Mode Menu (in game) | lägesmenyn (never the English name in sentences) |
 | Tools | Verktyg |
 | Map viewer / Radar maker / Spray maker / Nav fixer | Banvisare / Radarskapare / Sprayskapare / Navfixare |
 | Callouts | **Callouts** (kept) |
@@ -471,3 +472,30 @@ In game (loner_sv.txt):
 - Match: „Värden“ (the host, sentence subject), LIVE stays, gl hf = „Lycka till och ha kul“.
 - RC_PLACE = „plats %d“ (works in „%s gick i mål på plats 3“ and „I mål: plats 3“).
 - Units in values: „5 s“, „0,5 s“, „1,5x“, „10 min“.
+
+## Settled by the validation (2026-12-05)
+
+- Word order: no English „fronted phrase, imperative“. Write „Öppna X i Counter-Strike“, „Kör du
+  Parallels använder du …“, „Vill du titta öppnar du …“, „Använd X för att …“; „annars kan du …“.
+- Set it up (install Loner-Strike) = „Installera“ (never bare „Ställ in“, it also means cancel).
+- Lost track of X = „Kan inte längre följa X.“ Go in (updates) = „installeras“; new version
+  „börjar användas“. Brings back (respawn) = „respawnar“ / „återupplivar“, never „tar tillbaka“.
+- Vote for (rtv) = „rösta fram“ (never „rösta om“ = re-vote); vote out = „röstas ut“.
+- Solid (not see-through) = „ogenomskinlig“ (radar, crosshair), paint/spray „täckande“; never
+  „heltäckande“. Medium (size) = „Medel“. Old-timer = „Gamling“. pub = „pubserver“.
+- Take out (lines, plugins) = „Ta bort“, „Borttaget.“ Toasts in neuter: „Tillagt.“, „Återställt.“
+- Esc in key hints = „Esc avbryter“; F = „F riktar vyn mot den“. Console key = „§“ („tangenten §
+  under Esc“) on Swedish keyboards.
+- snipers (weapon class) = „snipers“; deaths in chat = „deaths“ (K/D); salute = „göra honnör“;
+  grappling hook = „änterhake“ everywhere; overrun (base) = „basen faller/föll“.
+- The game's own menu: „Options“ in quotes („under ”Options” i spelet“).
+- Overview / radar picture = „översikt“ (never „overview“, never „karta“).
+- Studio: wildcard pin type Anything = „Vad som helst“ (Valfritt = Optional); Holds = „Värdetyp“;
+  Set Timer by = „Sätt timer med …“; Looping = „Upprepas“; Arrays = „Arrayer“; Handle = „handtag“
+  (kept); Strip Weapons = „Avväpna“; Player About To Be Hurt = „Innan spelare skadas“; Drunk View =
+  „Berusad vy“; Launch Up = „Slunga upp“; Log Line = „Skriv till logg“; Vote Count = „Antal
+  röster“; Idle For = „Tid stilla“; event titles past tense („Laddade om“, „Bomb exploderade“).
+- Selection everywhere (editor, Studio, tools) = „det markerade“; Hold point = „Försvarsplats“;
+  Avoid zone = „Zon att undvika“; Duck (hint) = „Duckning“.
+- Inserted names never take an article or agreement: „Namnet {{from}} var upptaget“, „En nyare
+  version av {{name}}“, „Ändrat: {{name}}“, „Läget ”{{name}}” är ditt nu“.

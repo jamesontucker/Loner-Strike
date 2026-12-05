@@ -112,7 +112,7 @@
     "pickUnknown": "Välj de som bottarna inte kan",
     "relearn": "Lär om banor som bottarna redan kan",
     "relearnNote": "Bottarna lär sig de valda banorna igen även om de redan kan dem, och det ersätter det de lärt sig tidigare. Bra när bottar fastnar på en bana.",
-    "start": "Börja lära",
+    "start": "Starta inlärningen",
     "stopNote": "Banan som pågår lämnas ofärdig. Banor som redan är inlärda sparas.",
     "title": "Lär bottarna banor"
   },

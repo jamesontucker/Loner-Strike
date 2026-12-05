@@ -17,7 +17,7 @@
     "restartNow": "Starta om nu",
     "restarting": "Startar om…",
     "thisServersFolderDoesntHave": "Den här serverns mapp har inte HLTV. Lägg till HLTV i mappen (det följer med Valves serverfiler) och starta sedan om servern.",
-    "thisServersFolderDoesntHave2": "Den här serverns mapp har inte HLTV. För att få det, öppna <TabLink>Hälsa</TabLink> och klicka på ”Uppdatera” bredvid ”Uppdatera Valves serverfiler”.",
+    "thisServersFolderDoesntHave2": "Den här serverns mapp har inte HLTV. Öppna <TabLink>Hälsa</TabLink> och klicka på ”Uppdatera” bredvid ”Uppdatera Valves serverfiler” för att få det.",
     "health": "Hälsa",
     "broadcast": "Sändning",
     "running": "Körs",
@@ -76,7 +76,7 @@
   "addresses": {
     "copied": "Kopierat",
     "couldntCopySelectTheText": "Kunde inte kopiera. Markera texten i stället.",
-    "toWatchOpenTheGames": "För att titta, öppna spelets konsol och skriv:",
+    "toWatchOpenTheGames": "Vill du titta öppnar du spelets konsol och skriver:",
     "copy": "Kopiera",
     "setupOpenedUdp27015To": "Installationen öppnade UDP 27015 till 27020 på maskinen. Om din leverantör har en egen brandvägg, öppna port {{port}} där också.",
     "fromTheInternet": "från internet",
@@ -106,7 +106,7 @@
     "download": "Ladda ner",
     "delete": "Radera",
     "copyToMyGamePuts": "”Kopiera till mitt spel” lägger en demo i ditt spels mapp. Skriv sedan viewdemo följt av dess namn i konsolen.",
-    "toWatchOnePutIt": "För att titta på en, lägg den i ditt spels mapp {{game}} och skriv viewdemo följt av dess namn i konsolen.",
+    "toWatchOnePutIt": "Vill du titta på en lägger du den i ditt spels mapp {{game}} och skriver viewdemo följt av dess namn i konsolen.",
     "deletingBusy": "Raderar…"
   },
   "wholeNumber": "{{what}}: ett heltal från {{min}} till {{max}}.",

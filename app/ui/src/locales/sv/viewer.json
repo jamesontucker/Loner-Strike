@@ -5,15 +5,15 @@
   "areas_one": "{{count}} area",
   "areas_other": "{{count}} areor",
   "hp": "{{name}} · {{hp}} hp",
-  "likeGameLightColors": "Som spelet: ljuset, färgerna, himlen, vattnet och genomskinliga delar som Counter-Strike ritar dem, med ditt spels egna inställningar för ljusstyrka och gamma. Ljus: samma sak, uppljusat, för att se in i mörka hörn.",
+  "likeGameLightColors": "Som spelet: ljuset, färgerna, himlen, vattnet och genomskinliga delar som Counter-Strike ritar dem, med ditt spels egna inställningar för ljusstyrka och gamma. Ljusare: samma sak fast ljusare, för att se in i mörka hörn.",
   "look": "Utseende",
-  "openAround": "Öppenhet runt",
+  "openAround": "Öppet runtom",
   "reading": "Läser {{map}}…",
-  "preparedNewerLonerStrike": "Det här förbereddes av en nyare Loner-Strike. Uppdatera appen för att visa det.",
+  "preparedNewerLonerStrike": "Det här gjordes med en nyare version av Loner-Strike. Uppdatera appen för att visa det.",
   "unitsAverage": "{{round}} enheter i snitt",
   "damagedMap": "Banans 3D-data gick inte att läsa. Banfilen kan vara skadad.",
-  "navArea": "Nav-yta {{id}}",
-  "navAreaPlace": "Nav-yta {{id}} · {{place}}",
+  "navArea": "Nav-area {{id}}",
+  "navAreaPlace": "Nav-area {{id}} · {{place}}",
   "lookGame": "Som spelet",
-  "lookBright": "Ljus"
+  "lookBright": "Ljusare"
 }

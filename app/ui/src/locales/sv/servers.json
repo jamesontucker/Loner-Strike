@@ -22,9 +22,9 @@
     "updatesWaitingTheirTurnAnother": "Uppdateringar väntar på sin tur: en annan servers uppdateringar installeras nu.",
     "updatesWaiting": "Uppdateringar väntar: {{what}}. ",
     "automaticUpdatesAreOffFor": "Automatiska uppdateringar är avstängda för den här servern.",
-    "theyDidntGoInBy": "De gick inte in av sig själva efter 3 försök, så de väntar på ”Uppdatera nu”.",
-    "theyGoInByThemselves": "De går in av sig själva när ingen spelar.",
-    "uploadsOtherThanItsSettings": " Uppladdningar (utom inställningarna) väntar tills uppdateringen har gått in.",
+    "theyDidntGoInBy": "De installerades inte automatiskt efter 3 försök, så de väntar på ”Uppdatera nu”.",
+    "theyGoInByThemselves": "De installeras automatiskt när ingen spelar.",
+    "uploadsOtherThanItsSettings": " Uppladdningar (utom inställningarna) väntar tills uppdateringen är installerad.",
     "updateNow": "Uppdatera nu",
     "botBrain": "bothjärna",
     "part": {
@@ -161,7 +161,7 @@
     "thatStoppedTheBarShows": "Det avbröts. Fältet visar varför.",
     "checkingWhetherTheServerIs": "Kontrollerar om servern körs…",
     "thisNeedsTheServerRunning": "Det här kräver att servern körs, och {{host}} svarar inte.",
-    "thisNeedsTheServerRunning2": "Det här kräver att servern körs. Ägaren eller en admin startar den.",
+    "thisNeedsTheServerRunning2": "Det här kräver att servern körs. Ägaren eller en admin kan starta den.",
     "thisNeedsTheServerRunning3": "Det här kräver att servern körs.",
     "connectingToTheServer": "Ansluter till servern…",
     "theServerIsntAnsweringYet": "Servern svarar inte än.",
@@ -189,11 +189,11 @@
   },
   "addLoner": {
     "addingLonerStrikeTo": "Lägger till Loner-Strike på {{name}}…",
-    "addLonerStrikeToThis": "Lägga till Loner-Strike på den här servern? Det installerar Metamod-P, AMX Mod X, ReGameDLL och Game Mode Menu. Varje fil som ersätts säkerhetskopieras, och tar du bort det under ”Moddar” läggs de tillbaka.",
+    "addLonerStrikeToThis": "Lägga till Loner-Strike på den här servern? Det installerar Metamod-P, AMX Mod X, ReGameDLL och lägesmenyn. Varje fil som ersätts säkerhetskopieras, och tar du bort det under ”Moddar” läggs de tillbaka.",
     "addLonerStrike": "Lägg till Loner-Strike",
     "addingLonerStrike": "Lägger till Loner-Strike…",
     "lonerStrikeIsOnThe": "Loner-Strike finns på servern",
-    "addingLonerStrikeStoppedThe": "Tillägget av Loner-Strike avbröts. Fältet visar varför.",
+    "addingLonerStrikeStoppedThe": "Installationen av Loner-Strike avbröts. Fältet visar varför.",
     "thisServerDoesntHaveLoner": "Den här servern har inte Loner-Strike än, så här kan du bara starta den, stoppa den och hantera admins. Lägg till Loner-Strike för att få lägen, bottar och resten.",
     "adding": "Lägger till…",
     "stopTheServerFirst": "Stoppa servern först."
@@ -274,8 +274,8 @@
     "saving": "Sparar…",
     "updates": "Uppdateringar",
     "itsLonerStrikePluginsAnd": "Dess Loner-Strike-plugins och bothjärna är uppdaterade.",
-    "updateByItselfWhenNobodys": "Uppdatera av sig själv när ingen spelar<span>När du har uppdaterat Loner-Strike får servern sina nya plugins och sin nya bothjärna så fort den är tom (bottar räknas inte). Av: bara när du trycker på ”Uppdatera nu”</span>",
-    "updateByItselfWhenNobodys2": "Uppdatera av sig själv när ingen spelar",
+    "updateByItselfWhenNobodys": "Uppdatera automatiskt när ingen spelar<span>När du har uppdaterat Loner-Strike får servern sina nya plugins och sin nya bothjärna så fort den är tom (bottar räknas inte). Av: bara när du trycker på ”Uppdatera nu”</span>",
+    "updateByItselfWhenNobodys2": "Uppdatera automatiskt när ingen spelar",
     "updateValvesServerFiles": "Uppdatera Valves serverfiler",
     "getsTheLatestVersionOf": "Hämtar den senaste versionen av servern från Valve. Dina moddar och inställningar finns kvar.",
     "stopTheServerFirst": " Stoppa servern först.",
@@ -295,7 +295,7 @@
     "showing": "Visar…",
     "orTypeYourOwn8": "Eller skriv ett eget (8 till 32 tecken)",
     "set": "Ange",
-    "setting": "Anger…"
+    "setting": "Ändrar…"
   },
   "copyMods": {
     "alreadyHasEverythingHas": "{{server}} har redan allt som {{source}} har.",
@@ -430,11 +430,11 @@
     "connecting": "Ansluter…",
     "fillInTheAddressUser": "Fyll i adress, användare och nyckel först.",
     "matchesWhatThisComputersSsh": "Stämmer med det som den här datorns SSH har sparat för {{host}}.",
-    "firstTimeFingerprint": "Första gången den här datorn ser {{host}}. För att vara säker på att det är din maskin, jämför med vad maskinen visar för <code>{{command}}</code> (din leverantörs webbkonsol kan köra det): en av raderna ska stämma.",
+    "firstTimeFingerprint": "Första gången den här datorn ser {{host}}. Kontrollera att det är din maskin: jämför med vad maskinen visar för <code>{{command}}</code> (din leverantörs webbkonsol kan köra det). En av raderna ska stämma.",
     "port": "Port",
     "thePortPlayersConnectTo": "Porten som spelare ansluter till. Varje server på en maskin behöver en egen, från 27015 till 27019 (27020 är för HLTV). Installationen kontrollerar att den är ledig på maskinen innan något ändras.",
     "usedOnThisMachine": "Används på den här maskinen: {{ports}}.",
-    "nothingElseOfYoursRuns": "Inget annat av dina körs på den här maskinen, så det blir vanliga 27015.",
+    "nothingElseOfYoursRuns": "Du kör inget annat på den här maskinen, så det blir den vanliga 27015.",
     "pickAFreePortFrom": " Välj en ledig port från 27015 till 27019.",
     "name": "Namn",
     "likeFridayNightFrags": "T.ex. Fredagsfrags",
@@ -470,14 +470,14 @@
     "bansMapsAndYourPlugins": "Bans, banor och dina plugins förblir som de är",
     "serverFolder": "Servermapp",
     "browse": "Bläddra",
-    "onAMacTheFolder": "På en Mac måste mappen ligga i en CrossOver-flaska för att kunna köras. För en server på en Linux-VPS, använd ”Ny server” i stället.",
+    "onAMacTheFolder": "På en Mac måste mappen ligga i en CrossOver-flaska för att kunna köras. För en server på en Linux-VPS använder du ”Ny server” i stället.",
     "addServer": "Lägg till server",
     "cancel": "Avbryt",
     "addedMoved_one": "Tillagd. {{count}} admin eller VIP flyttades till sidan ”Admins”.",
     "addedMoved_other": "Tillagd. {{count}} admins och VIP:ar flyttades till sidan ”Admins”."
   },
   "goodPractice": {
-    "runningAServerWell": "Att driva en server väl",
+    "runningAServerWell": "Så driver du en server bra",
     "keepingItSafeLettingThe": "Håll den säker, släpp in rätt folk, dela på jobbet",
     "runningAServer": "att driva en server",
     "keepItSafe": "Håll den säker",
@@ -488,13 +488,13 @@
     "letTheRightPeopleIn": "Släpp in rätt folk",
     "thisNetworkOnlyYourWi": "Det här nätverket: bara ditt wifi eller LAN. Alla med adressen: vänner du skickar den till. Listad på Steam: vem som helst, och serverns adress visas offentligt (för en server på din PC är det din hemadress).",
     "friendsOutsideYourNetworkNeed": "Vänner utanför ditt nätverk behöver en väg in: vidarebefordra serverns UDP-port i din router, eller spela alla över ett virtuellt LAN (ZeroTier, Radmin VPN, Tailscale). Se serverns flik ”Vem som får ansluta”.",
-    "onWindowsAllowLonerStrike": "På Windows, tillåt Loner-Strike och servern genom brandväggen när den frågar, annars kan folk inte ansluta. Klickade du på ”Avbryt”? ”Windows-säkerhet › Tillåt en app genom brandväggen › hlds.exe”: kryssa i ”Privat” och ”Offentlig”.",
+    "onWindowsAllowLonerStrike": "På Windows: tillåt Loner-Strike och servern genom brandväggen när den frågar, annars kan folk inte ansluta. Klickade du på ”Avbryt”? ”Windows-säkerhet › Tillåt en app genom brandväggen › hlds.exe”: kryssa i ”Privat” och ”Offentlig”.",
     "shareTheWorkSharedControl": "Dela på jobbet (Delad kontroll)",
     "inviteOnlyPeopleYouTrust": "Bjud bara in folk du litar på, och börja med att göra dem till moderatorer: kicka, muta, korta bans och byta bana räcker de flesta kvällar.",
     "makeSomeoneAnAdminWhen": "Gör någon till admin när den behöver ändra inställningar, lägen, banor och göra omstarter. Vem som får ansluta, lösenord, maskinen och radering stannar hos dig.",
     "lookAtWhatPeopleChanged": "Titta på ”Vad folk har ändrat” då och då; ”Ångra” återställer inställningar och häver bans. Ta bort åtkomsten så fort någon slutar hjälpa till, och byt anslutningslösenordet om personen ska hållas ute.",
     "friendsReachYourAppOn": "Vänner når din app på en TCP-port (27030 om du inte ändrar den): öppna den i din router med knappen, eller använd ett virtuellt LAN. Din app måste vara öppen för dem. På en Linux-server når hjälparna själva servern på dess adress (”Webbplats, nedladdningar & Discord”), så din dator kan vara avstängd.",
-    "keepItRunningSmoothly": "Håll det rullande",
+    "keepItRunningSmoothly": "Håll servern igång utan strul",
     "backUpAServerBefore": "Säkerhetskopiera en server före stora ändringar (”Hälsa”, ”Säkerhetskopiera den här servern”) och spara en kopia någon annanstans. ”Inställningar”, ”Säkerhetskopiering & återställning” sparar allt på en gång.",
     "botsCostCpuOnA": "Bottar kostar CPU: på en liten maskin, färre bottar eller inga alls när ingen spelar (”Bottar spelar på en tom server”).",
     "aDailyRestartKeepsA": "En daglig omstart håller en server som körs länge fräsch (”Hälsa”, ”Daglig omstart”).",
@@ -591,7 +591,7 @@
     "justStarted": "nyss startad"
   },
   "crashText": {
-    "lastMarks": "sista markeringar:",
+    "lastMarks": "senaste markörer:",
     "lastLogLines": "sista loggrader:"
   },
   "game": {
@@ -678,7 +678,7 @@
     "buyAnUbuntuPlanOpen": "Köp ett Ubuntu-abonnemang, öppna UDP-portarna 27015–27020 i dess brandvägg och lägg sedan till den här: ”Ny server”, ”En Linux-server (VPS)”.",
     "thisComputer": "Den här datorn",
     "free": "Gratis",
-    "aSparePcAtHome": "En ledig PC hemma",
+    "aSparePcAtHome": "En extra PC hemma",
     "freeCloudServers": "Gratis molnservrar",
     "monthly": "Per månad",
     "rentedServer": "En hyrd server (VPS)"
@@ -714,7 +714,7 @@
     },
     "fail2ban": {
       "label": "fail2ban bromsar inloggningsgissningar",
-      "why": "Bottar försöker logga in via SSH hela dagarna. fail2ban blockerar en adress efter några misslyckanden."
+      "why": "Automatiska skript försöker logga in via SSH hela dagarna. fail2ban blockerar en adress efter några misslyckanden."
     },
     "reboot": {
       "label": "Ingen omstart väntar",
