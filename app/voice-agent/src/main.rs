@@ -281,6 +281,8 @@ struct Ear {
     state: whisper_rs::WhisperState,
     threads: i32,
     lang: &'static str,
+    /// the prompt's form (lang::hint_as): "full" except when testing others
+    hint: String,
 }
 
 impl Ear {
@@ -293,12 +295,12 @@ impl Ear {
             return Err(format!("the model {} knows English only, not {}", how.model, how.lang));
         }
         let state = ctx.create_state().map_err(|e| format!("can't start the model: {e:?}"))?;
-        Ok(Ear { _ctx: ctx, state, threads: how.threads, lang: how.lang })
+        Ok(Ear { _ctx: ctx, state, threads: how.threads, lang: how.lang, hint: "full".into() })
     }
 
     /// What Whisper hears in a line (16 kHz mono), as it wrote it.
     fn hear(&mut self, audio: &[f32], names: &[String]) -> Result<String, String> {
-        let hint = lang::hint(self.lang, names);
+        let hint = lang::hint_as(self.lang, names, &self.hint);
         let mut p = whisper_rs::FullParams::new(whisper_rs::SamplingStrategy::Greedy { best_of: 1 });
         p.set_n_threads(self.threads);
         p.set_language(Some(self.lang));
@@ -423,7 +425,7 @@ pub(crate) fn hear(rx: mpsc::Receiver<Clip>, how: Hearing, console: game::Game, 
 }
 
 /// `ls-voice --files --model <ggml> [--language <code>] [--threads <n>] [--names "Derek S.,Gill"]
-/// [--map de_dust2] [--intent <ls-intent> --intent-model <gguf> [--intent-any]] <wav>...`: each
+/// [--map de_dust2] [--hint full|terms|none] [--intent <ls-intent> --intent-model <gguf> [--intent-any]] <wav>...`: each
 /// recording heard as a line from the game would be, one tab-separated line each: the file, how
 /// long hearing it took (ms, Whisper then the understanding model), Whisper's words, the cleaned
 /// line, what would go to the bots ("-" for a line dropped as junk) and the understanding model's
@@ -433,6 +435,7 @@ fn files(v: &[String]) {
         (String::new(), String::new(), 4, String::new(), String::new(), String::new(), String::new());
     let mut wavs = Vec::new();
     let mut any = false;
+    let mut hint = "full".to_string();
     let mut i = 0;
     while i < v.len() {
         let val = v.get(i + 1).cloned().unwrap_or_default();
@@ -449,6 +452,7 @@ fn files(v: &[String]) {
             "--intent-model" => intent_model = val,
             "--names" => bots = val,
             "--map" => map = val,
+            "--hint" => hint = val,
             f => {
                 wavs.push(f.to_string());
                 i += 1;
@@ -466,6 +470,7 @@ fn files(v: &[String]) {
         eprintln!("ls-voice: {e}");
         std::process::exit(1);
     });
+    ear.hint = hint;
     let names = clean::name_parts(&bots.split(',').map(|b| b.trim().to_string()).filter(|b| !b.is_empty()).collect::<Vec<_>>());
     for w in wavs {
         let Some((pcm, rate)) = std::fs::read(&w).ok().and_then(|b| segment::read_wav(&b)) else {

@@ -22,26 +22,43 @@ pub fn whisper(code: &str) -> &'static str {
 /// What Whisper is told before each line: that it's Counter-Strike team voice, who's playing,
 /// and the words players use (place names and guns stay as players say them, in English).
 pub fn hint(lang: &str, names: &[String]) -> String {
+    hint_as(lang, names, "full")
+}
+
+/// The prompt in one of the forms the tests compare (ls-voice --files --hint): "full" (with a
+/// few example orders in the language), "terms" (without them), "none".
+pub fn hint_as(lang: &str, names: &[String], how: &str) -> String {
+    if how == "none" {
+        return String::new();
+    }
     let n = names.join(", ");
     let places = "A, B, long, short, mid, catwalk, tunnels, CT spawn, T spawn, ramp, banana, apartments, heaven, vents";
     let guns = "AWP, AK, M4, deagle, eco, force, rush, flash, smoke";
-    match lang {
-        "de" => format!("Counter-Strike Team-Voice. Spieler: {n}. Orte: {places}. {guns}. Kommt her, folgt mir, rush B, wartet hier."),
-        "es" => format!("Voz de equipo de Counter-Strike. Jugadores: {n}. Lugares: {places}. {guns}. Ven aquí, seguidme, rush B, esperad aquí."),
-        "lv" => format!("Counter-Strike komandas balss. Spēlētāji: {n}. Vietas: {places}. {guns}. Nāc šurp, sekojiet man, rush B, gaidiet šeit."),
-        "pl" => format!("Głos drużyny w Counter-Strike. Gracze: {n}. Miejsca: {places}. {guns}. Chodź tu, chodźcie za mną, rush B, czekajcie tu."),
-        "pt" => format!("Voz do time no Counter-Strike. Jogadores: {n}. Lugares: {places}. {guns}. Vem aqui, me sigam, rush B, esperem aqui."),
-        "ru" => format!("Голосовой чат команды в Counter-Strike. Игроки: {n}. Места: {places}. {guns}. Иди сюда, все за мной, раш Б, ждите здесь."),
-        "tr" => format!("Counter-Strike takım sesi. Oyuncular: {n}. Yerler: {places}. {guns}. Buraya gel, herkes beni takip etsin, rush B, burada bekleyin."),
-        "uk" => format!("Голосовий чат команди в Counter-Strike. Гравці: {n}. Місця: {places}. {guns}. Іди сюди, всі за мною, раш Б, чекайте тут."),
+    // (what it is, "players", "places", a few orders said the way players say them)
+    let (what, players, at, orders) = match lang {
+        "de" => ("Counter-Strike Team-Voice.", "Spieler", "Orte", "Kommt her, folgt mir, rush B, wartet hier."),
+        "es" => ("Voz de equipo de Counter-Strike.", "Jugadores", "Lugares", "Ven aquí, seguidme, rush B, esperad aquí."),
+        "lv" => ("Counter-Strike komandas balss.", "Spēlētāji", "Vietas", "Nāc šurp, sekojiet man, rush B, gaidiet šeit."),
+        "pl" => ("Głos drużyny w Counter-Strike.", "Gracze", "Miejsca", "Chodź tu, chodźcie za mną, rush B, czekajcie tu."),
+        "pt" => ("Voz do time no Counter-Strike.", "Jogadores", "Lugares", "Vem aqui, me sigam, rush B, esperem aqui."),
+        "ru" => ("Голосовой чат команды в Counter-Strike.", "Игроки", "Места", "Иди сюда, все за мной, раш Б, ждите здесь."),
+        "tr" => ("Counter-Strike takım sesi.", "Oyuncular", "Yerler", "Buraya gel, herkes beni takip etsin, rush B, burada bekleyin."),
+        "uk" => ("Голосовий чат команди в Counter-Strike.", "Гравці", "Місця", "Іди сюди, всі за мною, раш Б, чекайте тут."),
         // (in Simplified Chinese, so Whisper writes that and not Traditional)
-        "zh" => format!("反恐精英团队语音。玩家：{n}。地点：A点、B点、中路、长廊、短廊、CT出生点、T出生点。{guns}。过来，大家跟我走，冲B，在这里等。"),
-        _ => format!(
-            "Counter-Strike team voice. Players: {n}. Places: A site, B site, long, short, mid, catwalk, tunnels, ct spawn, t spawn, \
-             ramp, connector, banana, apartments, pit, heaven, vents, hostages. AWP, AK, M4, deagle, rotate, plant, defuse, rush, \
-             eco, force, save, flash, smoke."
-        ),
-    }
+        "zh" => {
+            let o = if how == "full" { "过来，大家跟我走，冲B，在这里等。" } else { "" };
+            return format!("反恐精英团队语音。玩家：{n}。地点：A点、B点、中路、长廊、短廊、CT出生点、T出生点。{guns}。{o}");
+        }
+        _ => {
+            return format!(
+                "Counter-Strike team voice. Players: {n}. Places: A site, B site, long, short, mid, catwalk, tunnels, ct spawn, t spawn, \
+                 ramp, connector, banana, apartments, pit, heaven, vents, hostages. AWP, AK, M4, deagle, rotate, plant, defuse, rush, \
+                 eco, force, save, flash, smoke."
+            )
+        }
+    };
+    let orders = if how == "full" { format!(" {orders}") } else { String::new() };
+    format!("{what} {players}: {n}. {at}: {places}. {guns}.{orders}")
 }
 
 /// Lines Whisper writes on silence and noise in each language (from the subtitles it learned
