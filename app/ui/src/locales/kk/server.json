@@ -1114,7 +1114,7 @@
       "thisServerHasNoGame": "Бұл серверде әлі режимдер мәзірі жоқ. Алдымен оны орнат («Модтар»)."
     },
     "compile": {
-      "addCordonBoxFirst": "Алдымен кордон коробкасын қос.",
+      "addCordonBoxFirst": "Алдымен кордон қорабын қос.",
       "compileMapFirst": "Алдымен картаны компиляцияла.",
       "compiledMapIsntThere": "Компиляцияланған карта енді жоқ. Оны қайта компиляцияла.",
       "compilerDidntMakeBsp": "Компилятор .bsp жасамады. Не тапқанын лог айтады.",
@@ -1323,7 +1323,7 @@
         "thereAreNoComponentsLs": "Картада сақтайтын компонент (ls_ энтитилері) жоқ. Біразын «Компоненттер» бөлімінен сүйреп әкел.",
         "theresNoComponentFile": "Бұл картаға әлі компонент файлы жоқ."
       },
-      "cordonBoxTooSmall": "Кордон коробкасы тым кішкентай не тым алыс.",
+      "cordonBoxTooSmall": "Кордон қорабы тым кішкентай не тым алыс.",
       "couldntMakeAutosaveFolder": "Автосақтау бумасы жасалмады.",
       "couldntWriteAutosave": "Автосақтау жазылмады.",
       "couldntWriteFilePick": "Файлды онда жазу мүмкін болмады. Басқа буманы таңда.",
@@ -1425,12 +1425,12 @@
       "thatsTooManyCorners": "Бір мезетте төбелер тым көп.",
       "thatsTooManyFaces": "Бір мезетте жақтар тым көп.",
       "thatsTooManyVisibility": "Көріну жиындары тым көп.",
-      "theBoxIsTooThin": "Коробка тым жіңішке: үлкенірек етіп сүйре.",
+      "theBoxIsTooThin": "Қорап тым жіңішке: үлкенірек етіп сүйре.",
       "theClipboardDoesntHoldMap": "Алмасу буферінде карта бөліктері жоқ. Алдымен бірнеше браш не энтити көшір.",
       "theIsOutOfRange": "Мән ауқымнан тыс: {{what}}.",
       "theresNothingRecover": "Қалпына келтіретін ештеңе жоқ.",
       "thoseClipPointsAre": "Бұл кесу нүктелері бір сызықта: бір-бірінен алысырақ нүктелер таңда.",
-      "useMost32Cordon": "Ең көбі 32 кордон коробкасын қолдан.",
+      "useMost32Cordon": "Ең көбі 32 кордон қорабын қолдан.",
       "what": {
         "addHeight": "қосымша биіктік",
         "angle": "бұрыш",
@@ -1673,7 +1673,7 @@
     "studio": {
       "couldntDeleteGraph": "Граф жойылмады ({{reason}}).",
       "couldntDeleteLibraryItem": "Кітапхана элементі жойылмады ({{reason}}).",
-      "couldntDeleteSnippet": "Сниппет жойылмады ({{reason}}).",
+      "couldntDeleteSnippet": "Үзінді жойылмады ({{reason}}).",
       "couldntGetDebuggerReady": "Жөндеушіні дайындау мүмкін болмады ({{reason}}).",
       "couldntInstallMode": "Режим орнатылмады ({{reason}}).",
       "couldntInstallPlugin": "Плагин орнатылмады ({{reason}}).",
@@ -1683,7 +1683,7 @@
       "couldntRemoveMode": "Режим алынбады ({{reason}}).",
       "couldntSaveGraph": "Граф сақталмады ({{reason}}).",
       "couldntSaveLibrary": "Кітапханаға сақталмады ({{reason}}).",
-      "couldntSaveSnippet": "Сниппет сақталмады ({{reason}}).",
+      "couldntSaveSnippet": "Үзінді сақталмады ({{reason}}).",
       "couldntWriteCode": "Код жазылмады ({{reason}}).",
       "couldntWritePlugin": "Плагин жазылмады ({{reason}}).",
       "debug": {
@@ -1729,10 +1729,10 @@
       "history": {
         "couldntKeepTheVersionHistory": "Нұсқалар тарихы сақталмады ({{reason}})."
       },
-      "isntGameModeStudio": "Бұл Режимдер студиясының сниппеті емес.",
+      "isntGameModeStudio": "Бұл Режимдер студиясының үзіндісі емес.",
       "isntGameModeStudio2": "Бұл Режимдер студиясының кітапхана элементі емес (немесе жаңарақ қолданбадан).",
       "isntLibraryItem": "Бұл кітапхана элементі емес.",
-      "isntSnippet": "Бұл сниппет емес.",
+      "isntSnippet": "Бұл үзінді емес.",
       "kit": {
         "couldntKeepTheModesMap": "Режимнің карта жинағы сақталмады ({{reason}}).",
         "modeMapKitIsnt": "Бұл режимнің карта жинағын бұл қолданба қолдана алмайды: маркер өрістері оқылмайды.",
@@ -1760,10 +1760,10 @@
         "thisModeHasNoSetting": "Бұл режимде {{take}} деген баптау жоқ.",
         "tooManySettingsAtOnce": "Бір мезетте баптаулар тым көп."
       },
-      "snippetHasProblem": "Бұл сниппетте мәселе бар: {{reason}}",
-      "snippetNeedsNameUp": "Сниппетке атау (40-қа дейін әріп, сан, бос орын не қарапайым тыныс белгілері) және қысқа сипаттама керек.",
-      "snippetTooBig": "Бұл сниппет тым үлкен.",
-      "snippetsId224": "Сниппеттің id-і — 2–24 кіші әріп, сан не _.",
+      "snippetHasProblem": "Бұл үзіндіде мәселе бар: {{reason}}",
+      "snippetNeedsNameUp": "Үзіндіге атау (40-қа дейін әріп, сан, бос орын не қарапайым тыныс белгілері) және қысқа сипаттама керек.",
+      "snippetTooBig": "Бұл үзінді тым үлкен.",
+      "snippetsId224": "Үзіндінің id-і — 2–24 кіші әріп, сан не _.",
       "tables": {
         "modeMostDataTables": "Режимде ең көбі {{max}} деректер кестесі болуы мүмкін.",
         "theDataTablesHaveCells": "Деректер кестелерінде бірге {{cells}} ұяшық бар; режим ең көбі {{max}} сыйғыза алады. Деректерді бөл немесе жолдарды азайт."

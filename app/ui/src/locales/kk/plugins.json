@@ -102,7 +102,7 @@
   "showFinder": "Finder-де көрсету",
   "showFolder": "Бумада көрсету",
   "showingSLinesAmx": "AMX Mod X логтарындағы {{name}} жолдары келген сайын көрсетілуде.",
-  "snippetsTemplatesDocsType": "Сниппеттер, үлгілер және құжаттама (немесе жол басында / жаз)",
+  "snippetsTemplatesDocsType": "Үзінділер, үлгілер және құжаттама (немесе жол басында / жаз)",
   "start": "Негізі",
   "suggestionsAndDocsArenT": "Ұсыныстар мен құжаттама қолжетімсіз: {{message}}",
   "take": "Алып тастау",
@@ -250,7 +250,7 @@
     "fromFile": "қайдан: {{file}}",
     "f12OpensIt": "F12 оны сол жерде ашады",
     "openInDocs": "AMX Mod X құжаттамасында ашу",
-    "snippet": "сниппет",
+    "snippet": "үзінді",
     "searchEveryFunction": "әр функцияны іздеу",
     "definedOnLine": "Осы файлдың {{line}}-жолында анықталған."
   }
