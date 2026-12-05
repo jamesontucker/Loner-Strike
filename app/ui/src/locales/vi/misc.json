@@ -109,7 +109,7 @@
   },
   "botCommands": {
     "title": "Những gì bạn có thể bảo bot",
-    "note": "Cách nói gần giống các câu này đều được, trong chat đội, khi bật “Bot trả lời chat của bạn”. Bắt đầu bằng tên một bot để chỉ hỏi bot đó. Mỗi bot quyết định theo tính cách: lurker có thể lờ đi, bot nhiều tiền có thể mua cho bạn khẩu AWP, và thường sẽ có bot trả lời. Bot hiện chỉ hiểu chat tiếng Anh.",
+    "note": "Cách nói gần giống các câu này đều được, trong chat đội, khi bật “Bot trả lời chat”. Bắt đầu bằng tên một bot để chỉ hỏi bot đó. Mỗi bot quyết định theo tính cách: lurker có thể lờ đi, bot nhiều tiền có thể mua cho bạn khẩu AWP, và thường sẽ có bot trả lời. Bot hiện chỉ hiểu chat tiếng Anh.",
     "group": {
       "moving": "Di chuyển",
       "buying": "Mua đồ",
