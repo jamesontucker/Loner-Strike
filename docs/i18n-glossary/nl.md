@@ -8,6 +8,8 @@ with Dutch articles, plurals and verb endings, and don't force dictionary Dutch 
 says it. Write neutral standard Dutch that reads naturally in both countries (no
 Hollandisms like „effe“, no Flemish-only words like „gsm“ in UI text).
 
+(In this file Dutch examples are cited in „…“ for readability; in the app the quotes are “…”, inner ‘…’.)
+
 ## Tone
 
 - **„je/jij/jouw“, informal**, lowercase. Loner-Strike talks like a teammate; Dutch and
