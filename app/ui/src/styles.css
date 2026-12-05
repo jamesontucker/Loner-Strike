@@ -65,6 +65,11 @@ html:lang(zh-CN) { --text: "Barlow Semi Condensed", "PingFang SC", "Microsoft Ya
 html:is(:lang(ar), :lang(fa)) { --text: "Barlow Semi Condensed", "SF Arabic", "Geeza Pro", "Segoe UI", "Tahoma", "Vazirmatn", "Noto Sans Arabic UI", "Noto Sans Arabic", "DejaVu Sans", sans-serif; }
 html:lang(he) { --text: "Barlow Semi Condensed", "SF Hebrew", "Arial Hebrew", "Segoe UI", "Noto Sans Hebrew", "DejaVu Sans", sans-serif; }
 html:is(:lang(ka), :lang(hy), :lang(th), :lang(hi), :lang(ja), :lang(ko), :lang(zh), :lang(ar), :lang(fa), :lang(he)) :is(h1, h2, .game-title) { font-family: var(--text); font-weight: 700; }
+/* Small labels set in capitals with letter spacing (sidebar groups, tags): Arabic and Persian
+   letters must stay joined and Devanagari's headline unbroken, so no extra spacing; Georgian
+   would turn into Mtavruli capitals, which its UI text doesn't use */
+html:is(:lang(ar), :lang(fa), :lang(hi)) * { letter-spacing: normal; }
+html:lang(ka) * { text-transform: none; }
 
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; }

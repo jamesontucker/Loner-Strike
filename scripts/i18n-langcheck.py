@@ -160,7 +160,7 @@ def problems(lang, text, en):
         if lang == "ar" and PERSIAN_ONLY & set(plain):
             return f"Persian letters in Arabic ({''.join(sorted(PERSIAN_ONLY & set(plain)))})"
         if lang in ("fa", "ar") and EASTERN_DIGITS.search(plain):
-            return "Eastern Arabic digits (the app writes 0-9: docs/i18n-notes)"
+            return "Eastern Arabic digits (the app writes 0-9: docs/i18n-glossary/<lang>.md)"
         others = [n for l, (n, r) in SCRIPT.items() if l != lang and r.search(plain) and r is not rx and not (lang in ("fa", "ar") and l in ("fa", "ar")) and not (lang == "ja" and l == "zh-TW")]
         if others and lang not in ("zh-TW",):
             return f"{others[0]} in {lang}"
