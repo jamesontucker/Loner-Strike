@@ -392,6 +392,48 @@
       "3": "Luôn luôn"
     }
   },
+  "gm_botlang": {
+    "name": "Ngôn ngữ của bot",
+    "options": {
+      "0": "Giống app",
+      "1": "Tiếng Anh",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
+  "gm_botlang_mix": {
+    "name": "Bot từ nơi khác",
+    "options": {
+      "0": "Không",
+      "1": "Vài bot",
+      "2": "Một số",
+      "3": "Nhiều",
+      "4": "Một nửa"
+    }
+  },
+  "gm_botlang_other": {
+    "name": "Ngôn ngữ của họ",
+    "options": {
+      "0": "Tiếng Anh",
+      "1": "Bất kỳ",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
   "gm_clans": {
     "name": "Clan đi cùng nhau",
     "options": {

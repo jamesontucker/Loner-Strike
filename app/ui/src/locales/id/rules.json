@@ -80,7 +80,10 @@
     "gm_modevote": "Pemain mengetik rtv atau rtm di chat untuk vote mode lain. Kalau lolos, mereka memilih mode, lalu map untuk mode itu.",
     "gm_modevote_every": "Tiap beberapa map, mode berganti menjelang akhir map: lewat vote atau rotasi, sesuai setting di bawah.",
     "gm_moderotate": "Dengan “Pemain vote”, vote memilih mode lalu map untuknya (vote mode harus aktif). Dengan “Berikutnya di daftar” atau “Acak dari daftar”, mode berganti sendiri, bahkan saat tidak ada yang main, ke salah satu mode di vote dengan map yang cocok. Rock the vote tetap jalan di atasnya.",
-    "sh_maxbinds": "Berapa banyak hero dengan kekuatan yang dipicu tombol yang bisa dipilih tiap pemain. Hero lainnya bekerja sendiri."
+    "sh_maxbinds": "Berapa banyak hero dengan kekuatan yang dipicu tombol yang bisa dipilih tiap pemain. Hero lainnya bekerja sendiri.",
+    "gm_botlang": "Bahasa yang diketik dan dipahami bot di chat. “Sama dengan app” mengikuti bahasa yang dipakai app (dedicated server memakai pengaturannya sendiri). Bot menjawabmu dalam bahasa yang kamu ketik kalau ia bisa, kalau tidak dalam bahasanya sendiri, sesekali dalam bahasa Inggris yang patah-patah.",
+    "gm_botlang_mix": "Sebagian bot berasal dari tempat lain, seperti server publik campuran sungguhan: mereka chat dalam bahasa sendiri dan beberapa bisa sedikit-sedikit bahasa Inggris.",
+    "gm_botlang_other": "Bahasa yang dipakai bot dari tempat lain. “Bebas” mencampur bahasa, sekitar separuhnya bahasa Inggris."
   },
   "thisMode": "mode ini",
   "savedFor": "Disimpan untuk {{mode}}.",

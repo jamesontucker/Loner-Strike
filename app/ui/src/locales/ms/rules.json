@@ -80,7 +80,10 @@
     "gm_modevote": "Pemain taip rtv atau rtm dalam chat untuk undi mode lain. Kalau lulus mereka pilih mode, kemudian map untuknya.",
     "gm_modevote_every": "Setiap beberapa map, mode bertukar menjelang hujung map: melalui undi atau putaran, seperti yang ditetapkan di bawah.",
     "gm_moderotate": "Dengan “Pemain undi”, undian memilih mode kemudian map untuknya (perlu undi mode dihidupkan). Dengan “Seterusnya dalam senarai” atau “Rawak dari senarai”, mode bertukar sendiri, walaupun tiada orang, ke salah satu mode dalam undian dengan map yang sesuai. Rock the vote tetap berfungsi di atasnya.",
-    "sh_maxbinds": "Berapa banyak hero dengan kuasa yang diaktifkan dengan kekunci boleh dipilih setiap pemain. Hero lain mereka berfungsi sendiri."
+    "sh_maxbinds": "Berapa banyak hero dengan kuasa yang diaktifkan dengan kekunci boleh dipilih setiap pemain. Hero lain mereka berfungsi sendiri.",
+    "gm_botlang": "Bahasa yang bot taip dan faham dalam chat. “Sama seperti aplikasi” mengikut bahasa yang ditetapkan pada aplikasi (dedicated server guna tetapannya sendiri). Bot menjawab anda dalam bahasa yang anda taip jika ia tahu bahasa itu, jika tidak dalam bahasanya sendiri, sekali-sekala dalam bahasa Inggeris yang berterabur.",
+    "gm_botlang_mix": "Sebahagian bot datang dari tempat lain, macam server awam yang bercampur betul-betul: mereka chat dalam bahasa sendiri dan ada yang boleh cakap sikit-sikit bahasa Inggeris.",
+    "gm_botlang_other": "Bahasa yang dituturkan bot dari tempat lain. “Mana-mana” mencampurkan bahasa, lebih kurang separuh bahasa Inggeris."
   },
   "thisMode": "mode ini",
   "savedFor": "Disimpan untuk {{mode}}.",

@@ -1748,6 +1748,7 @@
     "stillSettingUp": "Suara masih sedang disediakan di server. Tunggu sehingga siap.",
     "theVoiceProgramDidntArrive": "Program suara tidak sampai sepenuhnya di server ({{details}}). Cuba lagi.",
     "turnOffFailed": "Gagal mematikan suara di server ({{reason}}). Cuba lagi; jika masih gagal, semak panel “Keselamatan dan kesihatan” server.",
+    "unknownLanguage": "Arahan suara tidak mengenali bahasa itu.",
     "voiceDidntStartTryTurning": "Suara tidak bermula ({{reason}}). Cuba matikan dan hidupkan semula, atau “Buang” dan pasang semula.",
     "voiceOnALinuxServer": "Suara di server Linux disediakan dari halaman server itu."
   },

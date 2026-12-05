@@ -1804,6 +1804,7 @@
     "stillSettingUp": "Sine-set up pa ang voice sa server. Hintaying matapos iyon.",
     "theVoiceProgramDidntArrive": "Hindi buong nakarating sa server ang voice program ({{details}}). Subukan ulit.",
     "turnOffFailed": "Hindi ma-off ang voice sa server ({{reason}}). Subukan ulit; kung paulit-ulit itong pumapalya, tingnan ang panel na “Security at health” ng server.",
+    "unknownLanguage": "Hindi alam ng voice command ang wikang iyan.",
     "voiceDidntStartTryTurning": "Hindi nagsimula ang voice ({{reason}}). Subukang i-off at i-on ulit, o Alisin at i-install ulit.",
     "voiceOnALinuxServer": "Sa page nito sine-set up ang voice sa Linux server."
   },

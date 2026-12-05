@@ -80,7 +80,10 @@
     "gm_modevote": "Người chơi gõ rtv hoặc rtm trong chat để vote đổi chế độ. Nếu thông qua, họ chọn chế độ, rồi chọn map cho chế độ đó.",
     "gm_modevote_every": "Cứ vài map, chế độ sẽ đổi gần cuối map: bằng vote hoặc theo xoay vòng, như cài đặt bên dưới.",
     "gm_moderotate": "Với “Người chơi vote”, một cuộc vote chọn chế độ rồi chọn map cho nó (cần bật vote chế độ). Với “Tiếp theo trong danh sách” hoặc “Ngẫu nhiên trong danh sách”, chế độ tự đổi, kể cả khi không có ai, sang một chế độ trong danh sách “Chế độ trong vote”, với map hợp với nó. Vote đổi map (rtv) vẫn dùng được song song.",
-    "sh_maxbinds": "Mỗi người chơi được chọn bao nhiêu hero có sức mạnh kích hoạt bằng phím. Các hero còn lại tự hoạt động."
+    "sh_maxbinds": "Mỗi người chơi được chọn bao nhiêu hero có sức mạnh kích hoạt bằng phím. Các hero còn lại tự hoạt động.",
+    "gm_botlang": "Ngôn ngữ bot gõ và hiểu trong chat. “Giống app” đi theo ngôn ngữ đang đặt cho app (dedicated server dùng ngôn ngữ riêng của nó). Bot trả lời bạn bằng ngôn ngữ bạn gõ nếu nó biết, không thì bằng tiếng của nó, thỉnh thoảng bằng tiếng Anh bập bõm.",
+    "gm_botlang_mix": "Một phần bot đến từ nơi khác, như một server công cộng lẫn lộn thật sự: chúng chat bằng tiếng của mình và vài bot nói được dăm câu tiếng Anh.",
+    "gm_botlang_other": "Ngôn ngữ mà bot từ nơi khác nói. “Bất kỳ” trộn nhiều ngôn ngữ, khoảng một nửa là tiếng Anh."
   },
   "thisMode": "chế độ này",
   "savedFor": "Đã lưu cho {{mode}}.",

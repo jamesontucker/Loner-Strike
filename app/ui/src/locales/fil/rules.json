@@ -80,7 +80,10 @@
     "gm_modevote": "Nagta-type ang mga player ng rtv o rtm sa chat para bumoto ng ibang mode. Kapag pumasa, pipili sila ng mode, tapos ng map para dito.",
     "gm_modevote_every": "Bawat ilang map, nagpapalit ang mode malapit sa dulo ng map: sa botohan o sa rotation, ayon sa setting sa ibaba.",
     "gm_moderotate": "Sa “Botohan ng player”, isang botohan ang pumipili ng mode at saka ng map para dito (kailangang naka-on ang botohan ng mode). Sa “Susunod sa listahan” o “Random sa listahan”, kusang nagpapalit ang mode, kahit walang tao, sa isa sa mga mode sa botohan, may map na bagay dito. Gumagana pa rin ang rock the vote.",
-    "sh_maxbinds": "Ilang hero na may kapangyarihang pinapagana gamit ang key ang pwedeng piliin ng bawat player. Kusang gumagana ang iba pa nilang hero."
+    "sh_maxbinds": "Ilang hero na may kapangyarihang pinapagana gamit ang key ang pwedeng piliin ng bawat player. Kusang gumagana ang iba pa nilang hero.",
+    "gm_botlang": "Ang wikang tina-type at naiintindihan ng mga bot sa chat. Sinusunod ng “Kapareho ng app” ang wikang naka-set sa app (sariling setting ang gamit ng dedicated server). Sinasagot ka ng bot sa wikang tina-type mo kung alam niya ito, kung hindi ay sa sarili niyang wika, at paminsan-minsan sa baluktot na English.",
+    "gm_botlang_mix": "Ilang bot na galing sa ibang lugar, parang totoong halo-halong pub: nagcha-chat sila sa sarili nilang wika at may ilang nakakaraos sa English.",
+    "gm_botlang_other": "Ang wikang sinasalita ng mga bot na galing sa iba. Hinahalo ng “Kahit ano” ang mga wika, mga kalahati ay English."
   },
   "thisMode": "mode na ito",
   "savedFor": "Na-save para sa {{mode}}.",

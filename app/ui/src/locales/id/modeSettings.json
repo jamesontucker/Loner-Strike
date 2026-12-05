@@ -392,6 +392,48 @@
       "3": "Selalu"
     }
   },
+  "gm_botlang": {
+    "name": "Bahasa bot",
+    "options": {
+      "0": "Sama dengan app",
+      "1": "Inggris",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
+  "gm_botlang_mix": {
+    "name": "Bot dari tempat lain",
+    "options": {
+      "0": "Tidak ada",
+      "1": "Sedikit",
+      "2": "Beberapa",
+      "3": "Banyak",
+      "4": "Separuh"
+    }
+  },
+  "gm_botlang_other": {
+    "name": "Bahasa mereka",
+    "options": {
+      "0": "Inggris",
+      "1": "Bebas",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
   "gm_clans": {
     "name": "Clan tetap bersama",
     "options": {

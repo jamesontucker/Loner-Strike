@@ -244,7 +244,9 @@
       "models": "Memuat turun model ke server… {{pct}}% daripada {{size}}",
       "start": "Memulakan suara di server…",
       "off": "Membuang suara dari server…"
-    }
+    },
+    "outdated": "Suara di server ini masih guna bahasa atau model percakapan yang dipilih sebelum ini.",
+    "update": "Kemas kini server"
   },
   "playVoice": {
     "use": "Bercakap dengan bot",
@@ -286,6 +288,21 @@
     "askFirstPtt": "“Tekan untuk cakap” meletakkan bind kekunci dalam userconfig.cfg anda.",
     "askInstall": "Ia perlukan model percakapan dulu ({{size}}), dipasang sekali untuk komputer ini dan dikongsi dengan suara server anda.",
     "turnOn": "Hidupkan"
+  },
+  "voiceChoice": {
+    "language": "Bahasa yang anda tuturkan",
+    "languageInfo": "Arahan suara memahami bahasa ini. “Automatik” mengikut bahasa aplikasi. Ia ditetapkan, bukan diteka untuk setiap ayat, kerana tekaan daripada beberapa patah perkataan selalunya salah. Satu pilihan untuk game anda sendiri dan server anda di komputer ini; server Linux mendapatnya apabila suara disediakan di sana.",
+    "auto": "Automatik ({{name}})",
+    "asSaid": "Ayat dalam bahasa ini sampai kepada bot sama seperti yang anda sebut.",
+    "model": "Model percakapan",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Pantas: menangkap ayat pendek dalam masa kurang daripada sesaat pada kebanyakan komputer, dan muat turunnya lebih kecil. Pilihan yang sesuai untuk kebanyakan pemain.",
+    "smallInfo": "Lebih tepat, terutamanya dengan bunyi game di latar dan dalam bahasa yang Base selalu salah dengar, tetapi lebih kurang tiga kali lebih perlahan dan muat turunnya lebih besar. Untuk komputer yang berkuasa.",
+    "smallSlow": "Pada komputer ini Small mungkin ambil beberapa saat untuk menangkap setiap ayat. Base lebih pantas.",
+    "recommended": "Disyorkan untuk PC ini",
+    "downloaded": "Dimuat turun",
+    "notDownloaded": "Dimuat turun bila dipilih"
   },
   "files": {
     "parts_other": "{{count}} bahagian",
