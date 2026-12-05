@@ -1,0 +1,73 @@
+{
+  "post": {
+    "couldntReachTheApp": "앱에 연결하지 못했어요."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "복사 진행 상황을 확인할 수 없어요. 서버의 맵을 확인해서 무엇이 도착했는지 보세요.",
+    "copied": "복사했어요.",
+    "couldntCopyThoseMaps": "그 맵들을 복사하지 못했어요.",
+    "stopping": "중지하는 중…"
+  },
+  "copyProgress": {
+    "copyingMaps": "맵 복사하는 중…",
+    "stop": "중지",
+    "mapsAlreadyCopiedStayOn": "이미 복사한 맵은 서버에 남아요."
+  },
+  "copyToServers": {
+    "copyToAServer": "{{map}} 맵을 서버로 복사",
+    "theMapGoesWithWhat": "맵에 필요한 것(텍스처, 하늘, 모델, 사운드, 봇 파일)도 함께 가요. 서버에 이미 있는 파일은 그대로 둬요.",
+    "lookingAtYourServers": "내 서버 확인 중…",
+    "youHaveNoServersThat": "아직 설정을 마친 서버가 없어요.",
+    "servers": "서버",
+    "hasIt": "있음",
+    "notInYourGame": "게임에 없음",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}}: Condition Zero 맵이에요. 보통 CS 1.6에서도 돌아가지만 로드되는지 확인하세요.",
+    "copy": "복사",
+    "close": "닫기",
+    "copyToServers_other": "서버 {{count}}개로 복사"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "{{name}} 서버로 맵 복사하는 중…",
+    "copyMapsFromYourGame": "내 게임에서 맵 복사",
+    "mapsInYourGameThat": "내 게임에는 있고 서버 {{name}}에는 아직 없는 맵이에요. 맵마다 필요한 것도 함께 가고, 서버에 이미 있는 파일은 그대로 둬요.",
+    "lookingAtYourMaps": "내 맵 확인 중…",
+    "hasEveryMapYourGame": "서버 {{name}}에 내 게임의 맵이 모두 있어요.",
+    "searchYourMaps": "내 맵 검색",
+    "searchMaps": "맵 검색",
+    "mapType": "맵 종류",
+    "selectAll": "모두 선택",
+    "clear": "선택 해제",
+    "noMapsPickedYet": "아직 고른 맵이 없어요",
+    "yourMaps": "내 맵",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "일치하는 맵이 없어요.",
+    "conditionZeroMapsUsuallyWork": "Condition Zero 맵은 보통 CS 1.6에서도 돌아가지만 로드되는지 확인하세요.",
+    "copy": "복사",
+    "copying": "복사하는 중…",
+    "close": "닫기",
+    "pickedSize_other": "맵 {{count}}개, {{size}}",
+    "copyMaps_other": "맵 {{count}}개 복사"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "플레이어는 맵이 처음 돌아갈 때 내려받아요. 서버에 빠른 다운로드(‘로테이션과 추가 기능 > 빠른 다운로드’)가 없으면 큰 맵 모음은 느리게 받아져요."
+  },
+  "cats": {
+    "recentlyPlayed": "최근 플레이",
+    "bombDefusal": "폭탄 해체",
+    "hostageRescue": "인질 구출",
+    "jailbreak": "탈옥",
+    "zombie": "좀비",
+    "racing": "레이싱",
+    "arenaFun": "아레나와 펀",
+    "all": "전체",
+    "favorites": "즐겨찾기",
+    "objectives": "목표",
+    "surf": "서핑",
+    "other": "기타"
+  },
+  "busy": {
+    "copyingMap": "{{map}} 맵 복사하는 중…"
+  }
+}
