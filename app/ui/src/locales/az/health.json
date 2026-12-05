@@ -63,6 +63,7 @@
   "noBotCame": "{{round}} {{round2}}: bura heç bir bot gəlməyib",
   "nobodyWentTo": "Heç kim getmədi: {{join}}.",
   "noneYetRunSimulation": "Hələ yoxdur. Yuxarıda simulyasiya işə salın, onun hesabatı burada Təkrar baxışda izləyə biləcəyiniz yazı ilə görünəcək.",
+  "loaded": "Yüklənib",
   "notLoaded": "Yüklənməyib",
   "nothingRecordedLayerReport": "Bu qat üçün heç nə yazılmayıb (bu qat əlavə olunmazdan əvvəlki hesabat və ya döyüş yoxdur).",
   "of": "{{botsSeen}} / {{botsWanted}}",

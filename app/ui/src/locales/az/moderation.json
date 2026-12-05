@@ -160,6 +160,175 @@
     "madeAModeratorInviteFor": "Moderator dəvəti yaradıldı: {{who}}",
     "changedTheLonerStrikeRoles": "Loner-Strike rolları ayarları dəyişdirildi",
     "claimedTheServerForLoner": "Server Loner-Strike rolları üçün sahiblənildi",
-    "unclaimedTheServer": "Server sahiblikdən çıxarıldı"
-  }
+    "unclaimedTheServer": "Server sahiblikdən çıxarıldı",
+    "madeANewDiscordOwner": "Yeni Discord sahib kodu yaradıldı",
+    "anApplicant": "namizəd",
+    "aModerator": "moderator",
+    "removedApplication": "Silindi: {{who}} (müraciət)"
+  },
+  "get": {
+    "couldntReachTheApp": "Tətbiqə qoşulmaq alınmadı."
+  },
+  "linkHelp": {
+    "linkYourSteamAccountTo": "Steam hesabınızı Discord-a bağlayın",
+    "onAnyLonerStrikeServer": "İstənilən Loner-Strike serverində oyun çatında <b>/link</b> yazın. 10 dəqiqə etibarlı <code>ABCD-EFGH</code> kimi kod alacaqsınız.",
+    "inTheDiscord": "<link>Loner-Strike Discord</link> serverində istənilən kanalda (bota DM-də yox) <code>/link code:ABCD-EFGH</code> yazın. Cavabı yalnız siz görürsünüz.",
+    "thatTiesYourDiscordAccount": "Bu, Discord hesabınızı SteamID-nizə birə-bir bağlayır. Dəstəkçi VIP-i və serveri moderasiya etmək üçün müraciət üçün lazımdır. Discord-da tək <code>/link</code> nəyə bağlı olduğunuzu deyir; <code2>/unlink</code2> bunu ləğv edir. Sahiblənilməmiş və ya sahibinin Loner-Strike-ı bağlı olan server kod yarada bilməz: onda rəsmi serverdən istifadə edin. Rəsmi serveri moderasiya etmək üçün rəsmi serverdə bağlayın."
+  },
+  "rolesCard": {
+    "claimedFinishItInThe": "Sahiblənildi. Aşağıdakı kodla Loner-Strike Discord serverində bitirin.",
+    "claimingTheServer": "Server sahiblənilir…",
+    "makingACode": "Kod yaradılır…",
+    "unclaimOpenApplicationsCloseAnd": "{{name}} sahiblikdən çıxarılsın? Açıq müraciətlər bağlanır və oyunçular burada bağlama kodu yarada bilməz. Əlavə etdiyiniz moderatorlar onları «İdarə edə bilən insanlar» bölməsində silənə qədər girişlərini saxlayır.",
+    "unclaim": "Sahiblikdən çıxar",
+    "isUnclaimed": "{{name}} sahiblikdən çıxarıldı.",
+    "unclaiming": "Sahiblikdən çıxarılır…",
+    "copiedPasteItInThe": "Kopyalandı. Loner-Strike Discord serverinə yapışdırın.",
+    "couldntCopyIt": "Kopyalamaq alınmadı.",
+    "lonerStrikeRoles": "Loner-Strike rolları",
+    "claimed": "Sahiblənilib",
+    "officialServer": "Rəsmi server",
+    "playersLinkTheirSteamAccount": "Oyunçular burada <b>/link</b> ilə Steam hesablarını Discord-a bağlayır, Loner-Strike Discord serverində onu moderasiya etmək üçün müraciət edir, dəstəkçilər isə VIP-lərini ala bilər. Sahiblənmək bu serveri sizin idarə etdiyinizi sübut edir: Loner-Strike siyahısı tətbiqinizin ona qısa müddətə qoyduğu ayarı oxuyur.",
+    "reading": "Oxunur…",
+    "claimThisServer": "Bu serveri sahiblən",
+    "claiming": "Sahiblənilir…",
+    "theServerHasToBe": "Server işləməli və internetdən əlçatan olmalıdır (yalnız LAN yox).",
+    "oneMoreStep": "<b>Daha bir addım:</b> müraciətlər sizə DM ilə gəlsin deyə <link>Loner-Strike Discord</link> serverində aşağıdakı sətri yazın.",
+    "copy": "Kopyala",
+    "worksOnceEnds": "Bir dəfə işləyir, bitir: {{when}}.",
+    "worksOnceFor10Minutes": "Bir dəfə, 10 dəqiqə ərzində işləyir.",
+    "newCode": "Yeni kod",
+    "making": "Yaradılır…",
+    "getACode": "Kod al",
+    "yourDiscordAccountIsLinked": "Discord hesabınız sahib kimi bağlanıb: müraciətlər sizə DM ilə gəlir.",
+    "takeModeratorApplications": "Moderator müraciətlərini qəbul et",
+    "playersCanApplyToModerate": "Oyunçular Loner-Strike Discord serverindən bu serveri moderasiya etmək üçün müraciət edə bilər.",
+    "letLonerStrikeDiscordModerators": "Qərarı Loner-Strike Discord moderatorlarına da ver",
+    "applicationsAlsoGoToThe": "Müraciətlər Discord moderatorlarına da gedir, onlar təsdiqləyə və ya rədd edə bilər. Siz həmişə özünüz qərar verə bilərsiniz.",
+    "honorLonerStrikeSupporters": "Loner-Strike dəstəkçilərini tanı",
+    "supportersOnThisServerGet": "Bu serverdəki dəstəkçilər dəstəkçi VIP-i alır («Adminlər > VIP və ianələr»). Tətbiqiniz yalnız hazırda serverdə olan oyunçular barədə soruşur."
+  },
+  "applications": {
+    "hasDiscordDmsClosedCopy": "{{discord_name}} Discord DM-lərini bağlayıb. Dəvəti kopyalayıb başqa yolla göndərin.",
+    "inviteSentToOnDiscord": "Dəvət Discord-da göndərildi: {{discord_name}}.",
+    "sendingInvite": "Dəvət göndərilir…",
+    "removeAsAModeratorTheir": "{{discord_name}} moderatorluqdan çıxarılsın? Tətbiq girişi və oyundaxili rolu dərhal, Discord rolu da götürüləcək.",
+    "cancelSInviteItStops": "{{discord_name}} üçün dəvət ləğv edilsin? İşləməyi dayandıracaq.",
+    "remove": "Çıxar",
+    "cancelTheInvite": "Dəvəti ləğv et",
+    "isntAModeratorAnyMore": "{{discord_name}} artıq moderator deyil.",
+    "inviteCanceled": "Dəvət ləğv edildi.",
+    "revoking": "Geri alınır…",
+    "moderatorApplications": "Moderator müraciətləri",
+    "moderatorApplications2": "moderator müraciətləri",
+    "checkAgain": "Yenidən yoxla",
+    "checking": "Yoxlanılır…",
+    "checkingApplications": "Müraciətlər yoxlanılır…",
+    "peopleWhoAppliedInThe": "Loner-Strike Discord serverində bu serveri moderasiya etmək üçün müraciət edənlər. Biri təsdiqlənəndə <b>Moderator dəvəti yarat</b> onun SteamID-si üçün moderator dəvəti yaradır (birdəfəlik, 24 saat), Discord botu da ona göndərir.",
+    "createModeratorInvite": "Moderator dəvəti yarat",
+    "readingApplications": "Müraciətlər oxunur…",
+    "noApplicationsYet": "Hələ müraciət yoxdur.",
+    "someone": "Kimsə",
+    "linkedOnAnOfficialServer": "Rəsmi serverdə bağlanıb",
+    "linkedOn": "Bağlandığı yer: {{linked_on}}",
+    "aLinkMadeOnA": "Hostun serverində edilmiş bağlama yalnız həmin serverin gördüyünü sübut edir.",
+    "revoke": "Geri al",
+    "cancelInvite": "Dəvəti ləğv et",
+    "waitingForThemToAccept": "Qəbul etməsi gözlənilir; dəvət bitir: {{when}}.",
+    "waitingForThemToAccept2": "Qəbul etməsi gözlənilir.",
+    "theirLastInviteRanOut": "Son dəvəti istifadə olunmadan bitib. Yenisini yarada bilərsiniz.",
+    "decidedBy": "Qərar verən: {{decided_by}}.",
+    "theirDiscordDmsAreClosed": "Onun Discord DM-ləri bağlıdır: başqa yolla göndərin. Bir dəfə, onun SteamID-si üçün, 24 saat işləyir.",
+    "theirApplication": "Onun müraciəti",
+    "whenTheyreAround": "Nə vaxt olur"
+  },
+  "supporterVip": {
+    "savingSupporterVip": "Dəstəkçi VIP-i yadda saxlanılır…",
+    "theSupportersVipSettingsDidnt": "Dəstəkçilərin VIP ayarları yüklənmədi",
+    "lonerStrikeDidntAnswerIf": "Loner-Strike cavab vermədi. Hələ başlayırsa, bir az gözləyin, sonra yenidən cəhd edin.",
+    "lonerStrikeSupporters": "Loner-Strike dəstəkçiləri",
+    "peopleWhoSupportLonerStrike": "Loner-Strike-ı dəstəkləyənlər rəsmi serverlərdə kosmetik VIP alır. Siz də öz serverinizdə bunu tanıya bilərsiniz: tətbiqiniz Loner-Strike-dan yalnız hazırda serverdə olan oyunçular barədə soruşur. Heç vaxt admin səlahiyyəti, təchizat, pul və ya qabiliyyət vermir.",
+    "offUnlessYouTurnIt": "Siz açmasanız, bağlıdır.",
+    "claimTheServerFirstUnder": "Əvvəlcə serveri «Ortaq idarə > Loner-Strike rolları» bölməsində sahiblənin.",
+    "thisIsAnOfficialServer": "Bu, rəsmi serverdir: dəstəkçilər burada həmişə VIP-lərini alır.",
+    "vipTag": "[VIP] teqi",
+    "inChatInFrontOf": "Çatda adlarının qarşısında.",
+    "scoreboardMark": "Hesab cədvəlində işarə",
+    "theScoreboardsVipColumn": "Hesab cədvəlinin VIP sütunu.",
+    "joinMessage": "Qoşulma mesajı",
+    "reservedSlotsKeptFreeFor": "Rezerv slotlar <span>Dəstəkçilər və öz VIP-ləriniz üçün boş saxlanılır. Birini tutan başqası çıxarılır və ya yer açmaq üçün bot çıxır.</span>",
+    "reservedSlots": "Rezerv slotlar",
+    "none": "Yoxdur",
+    "joinMessageExample": "«<name>, Loner-Strike dəstəkçisi, qoşuldu.»",
+    "supportersLabel": "Dəstəkçilər: {{label}}"
+  },
+  "timeLeft": {
+    "min": "{{minutes}} dəq qalıb",
+    "hMin": "{{hours}} saat {{minutes}} dəq qalıb",
+    "days_one": "{{count}} gün qalıb",
+    "days_other": "{{count}} gün qalıb"
+  },
+  "left": {
+    "untilRemoved": "götürülənə qədər"
+  },
+  "previewInvite": {
+    "aServer": "server"
+  },
+  "modTabs": {
+    "chatLog": "Çat jurnalı",
+    "mutesFilter": "Mute-lar və filtr",
+    "playerHistory": "Oyunçu tarixçəsi",
+    "reports": "Şikayətlər",
+    "bans": "Banlar"
+  },
+  "head": {
+    "playerReportsTheChatLog": "Oyunçu şikayətləri, çat jurnalı, mute-lar və söyüş filtri, banlar və qoşulan hər kəs.",
+    "playerStatsAndRanksAnd": "Oyunçu statistikası və reytinqi, həmçinin 5v5 matçlar.",
+    "playerReportsTheChatLog2": "Oyunçu şikayətləri, çat jurnalı, mute-lar və söyüş filtri, banlar, qoşulan hər kəs, statistika və reytinq, həmçinin 5v5 matçlar.",
+    "moderation": "Moderasiya",
+    "stats": "Statistika"
+  },
+  "saving": {
+    "savingTheSwearFilter": "Söyüş filtri yadda saxlanılır…",
+    "savingTheWordList": "Söz siyahısı yadda saxlanılır…",
+    "savingTheChatLogSetting": "Çat jurnalı ayarı yadda saxlanılır…",
+    "savingTheReportsSetting": "Şikayət ayarı yadda saxlanılır…",
+    "savingTheStatsSetting": "Statistika ayarı yadda saxlanılır…"
+  },
+  "sorts": {
+    "timePlayed": "Oyun vaxtı",
+    "rank": "Reytinq",
+    "kills": "Öldürmələr",
+    "headshots": "Headshot-lar",
+    "accuracy": "Dəqiqlik"
+  },
+  "ownerOnly": {
+    "onlyTheServersOwnerAnd": "Bunu yalnız serverin sahibi və adminlər dəyişə bilər."
+  },
+  "stateWord": {
+    "waitingForADecision": "Qərar gözlənilir",
+    "inviteSent": "Dəvət göndərilib",
+    "approved": "Təsdiqlənib",
+    "denied": "Rədd edilib",
+    "moderator": "Moderator",
+    "removed": "Çıxarılıb"
+  },
+  "status": {
+    "wordsStarredOut": "sözlər ulduzla gizlədilib",
+    "notSentSwearing": "göndərilmədi: söyüş",
+    "mutedNotSent": "mute, göndərilmədi",
+    "report": "şikayət"
+  },
+  "time": {
+    "inMinutes_one": "{{count}} dəqiqədən sonra",
+    "inMinutes_other": "{{count}} dəqiqədən sonra",
+    "inHours_one": "{{count}} saatdan sonra",
+    "inHours_other": "{{count}} saatdan sonra"
+  },
+  "labels": {
+    "banPlayer": "Ban et: {{player}}",
+    "removeWord": "Sil: {{word}}"
+  },
+  "savedUntilThen": "O vaxta qədər ayarlarınız burada saxlanılır, amma oyun onları işlətmir.",
+  "sectionsOf": "Bölmələr: {{area}}"
 }
