@@ -1,0 +1,1990 @@
+{
+  "nodes": {
+    "event~round_started": {
+      "title": "Runda počela"
+    },
+    "event~round_ended": {
+      "title": "Runda završila"
+    },
+    "event~player_killed": {
+      "title": "Igrač ubijen"
+    },
+    "event~player_spawned": {
+      "title": "Igrač spawnan"
+    },
+    "event~player_joined": {
+      "title": "Igrač ušao"
+    },
+    "event~player_left": {
+      "title": "Igrač izašao"
+    },
+    "event~bomb_planted": {
+      "title": "Bomba postavljena"
+    },
+    "event~bomb_defused": {
+      "title": "Bomba deaktivirana"
+    },
+    "event~bomb_exploded": {
+      "title": "Bomba eksplodirala"
+    },
+    "event~player_used": {
+      "title": "Igrač koristio"
+    },
+    "event~player_touched": {
+      "title": "Igrač dodirnuo"
+    },
+    "comp~on_capture": {
+      "title": "Točka zauzeta"
+    },
+    "comp~on_capture_lost": {
+      "title": "Točka izgubljena"
+    },
+    "comp~on_zone_stage": {
+      "title": "Faza zone počela"
+    },
+    "comp~on_zone_tick": {
+      "title": "Zona ozlijedila igrača"
+    },
+    "comp~on_extract": {
+      "title": "Igrač evakuiran"
+    },
+    "comp~on_wave_start": {
+      "title": "Val počeo"
+    },
+    "comp~on_wave_spawn": {
+      "title": "Val spawnao jedno"
+    },
+    "comp~on_wave_cleared": {
+      "title": "Val očišćen"
+    },
+    "comp~on_loot": {
+      "title": "Sanduk otvoren"
+    },
+    "comp~on_checkpoint": {
+      "title": "Checkpoint dosegnut"
+    },
+    "comp~on_barricade_damaged": {
+      "title": "Barikada oštećena"
+    },
+    "comp~on_barricade_repaired": {
+      "title": "Barikada popravljena"
+    },
+    "comp~on_drop_landed": {
+      "title": "Paket opskrbe sletio"
+    },
+    "comp~on_barricade_broken": {
+      "title": "Barikada probijena"
+    },
+    "comp~on_meeting_end": {
+      "title": "Sastanak završio"
+    },
+    "creature~on_killed": {
+      "title": "Stvorenje ubijeno"
+    },
+    "cond~is_team": {
+      "title": "Je li tim"
+    },
+    "flow~branch": {
+      "title": "Grananje"
+    },
+    "math~compare": {
+      "title": "Usporedi"
+    },
+    "logic~and_or": {
+      "title": "I / Ili"
+    },
+    "logic~not": {
+      "title": "Ne"
+    },
+    "math~op": {
+      "title": "Matematika"
+    },
+    "math~random": {
+      "title": "Nasumični broj"
+    },
+    "player~get_health": {
+      "title": "Zdravlje igrača"
+    },
+    "player~get_team": {
+      "title": "Tim igrača"
+    },
+    "player~is_alive": {
+      "title": "Je li živ"
+    },
+    "player~is_bot": {
+      "title": "Je li bot"
+    },
+    "player~get_name": {
+      "title": "Ime igrača"
+    },
+    "game~count_alive": {
+      "title": "Broj živih"
+    },
+    "var~get": {
+      "title": "Dohvati varijablu"
+    },
+    "var~set": {
+      "title": "Postavi varijablu"
+    },
+    "var~add": {
+      "title": "Dodaj varijabli"
+    },
+    "timer~delay": {
+      "title": "Odgoda"
+    },
+    "timer~repeat": {
+      "title": "Ponavljaj"
+    },
+    "timer~countdown": {
+      "title": "Odbrojavanje"
+    },
+    "timer~stop_all": {
+      "title": "Zaustavi timere"
+    },
+    "player~give_weapon": {
+      "title": "Daj oružje"
+    },
+    "player~strip": {
+      "title": "Oduzmi oružja"
+    },
+    "player~set_health": {
+      "title": "Postavi zdravlje"
+    },
+    "player~set_armor": {
+      "title": "Postavi oklop"
+    },
+    "player~set_team": {
+      "title": "Postavi tim"
+    },
+    "player~set_speed": {
+      "title": "Postavi brzinu"
+    },
+    "player~teleport": {
+      "title": "Teleportiraj"
+    },
+    "msg~broadcast": {
+      "title": "Prikaži poruku"
+    },
+    "msg~hud": {
+      "title": "Prikaži HUD tekst"
+    },
+    "score~end_round": {
+      "title": "Završi rundu"
+    },
+    "comp~find": {
+      "title": "Pronađi komponentu"
+    },
+    "comp~create": {
+      "title": "Stvori komponentu"
+    },
+    "comp~zone_set": {
+      "title": "Postavi zonu"
+    },
+    "comp~zone_shrink": {
+      "title": "Smanji zonu"
+    },
+    "comp~crate_open": {
+      "title": "Otvori sanduk"
+    },
+    "comp~wave_start": {
+      "title": "Pokreni val"
+    },
+    "comp~wave_stop": {
+      "title": "Zaustavi valove"
+    },
+    "comp~extract_open": {
+      "title": "Otvori evakuaciju"
+    },
+    "comp~door": {
+      "title": "Vrata"
+    },
+    "comp~barricade_set_hp": {
+      "title": "Postavi zdravlje barikade"
+    },
+    "comp~barricade_repair": {
+      "title": "Popravi barikadu"
+    },
+    "comp~loot_roll": {
+      "title": "Izvuci plijen"
+    },
+    "comp~zone_skip": {
+      "title": "Odmah sljedeća faza zone"
+    },
+    "comp~trap_fire": {
+      "title": "Aktiviraj zamku"
+    },
+    "comp~capture_lock": {
+      "title": "Zaključaj točku"
+    },
+    "comp~reset": {
+      "title": "Resetiraj komponente"
+    },
+    "creature~health": {
+      "title": "Zdravlje stvorenja"
+    },
+    "creature~spawn": {
+      "title": "Spawnaj stvorenje"
+    },
+    "event~player_hurt": {
+      "title": "Igrač ozlijeđen"
+    },
+    "event~team_changed": {
+      "title": "Tim promijenjen"
+    },
+    "event~map_started": {
+      "title": "Mapa pokrenuta"
+    },
+    "event~new_round": {
+      "title": "Nova runda"
+    },
+    "event~chat_command": {
+      "title": "Chat naredba"
+    },
+    "func~define": {
+      "title": "Funkcija"
+    },
+    "func~call": {
+      "title": "Pozovi funkciju"
+    },
+    "flow~for_each_player": {
+      "title": "Za svakog igrača"
+    },
+    "flow~for_each_entity": {
+      "title": "Za svaki entitet"
+    },
+    "flow~pick_player": {
+      "title": "Nasumični igrač"
+    },
+    "flow~pick_entity": {
+      "title": "Nasumični entitet"
+    },
+    "text~equals": {
+      "title": "Tekst je"
+    },
+    "timer~stop": {
+      "title": "Zaustavi timer"
+    },
+    "player~add_money": {
+      "title": "Daj novac"
+    },
+    "player~get_money": {
+      "title": "Novac igrača"
+    },
+    "player~add_frags": {
+      "title": "Dodaj bodove"
+    },
+    "player~get_frags": {
+      "title": "Bodovi igrača"
+    },
+    "player~get_deaths": {
+      "title": "Smrti igrača"
+    },
+    "player~give_item": {
+      "title": "Daj predmet"
+    },
+    "player~drop_weapon": {
+      "title": "Baci oružje"
+    },
+    "player~set_gravity": {
+      "title": "Postavi gravitaciju igrača"
+    },
+    "player~set_glow": {
+      "title": "Postavi sjaj"
+    },
+    "player~set_model": {
+      "title": "Postavi model"
+    },
+    "player~respawn": {
+      "title": "Respawnaj"
+    },
+    "player~kill": {
+      "title": "Ubij"
+    },
+    "player~freeze": {
+      "title": "Zamrzni"
+    },
+    "player~set_role": {
+      "title": "Postavi ulogu"
+    },
+    "player~is_role": {
+      "title": "Je li uloga"
+    },
+    "game~count_role": {
+      "title": "Broj uloge"
+    },
+    "msg~chat": {
+      "title": "Chat poruka"
+    },
+    "msg~bar": {
+      "title": "Traka napretka"
+    },
+    "msg~menu": {
+      "title": "Izbornik"
+    },
+    "game~play_sound": {
+      "title": "Pusti zvuk"
+    },
+    "game~set_cvar": {
+      "title": "Postavi postavku"
+    },
+    "entity~use": {
+      "title": "Koristi entitet"
+    },
+    "up~mod": {
+      "title": "Postavi modifikator igrača"
+    },
+    "up~mod_get": {
+      "title": "Modifikator igrača"
+    },
+    "up~perk_give": {
+      "title": "Daj perk"
+    },
+    "up~perk_buy": {
+      "title": "Kupi perk"
+    },
+    "up~perk_has": {
+      "title": "Ima perk"
+    },
+    "up~perk_count": {
+      "title": "Broj perkova"
+    },
+    "up~weapon_level": {
+      "title": "Razina oružja"
+    },
+    "up~bench": {
+      "title": "Nadogradi oružje"
+    },
+    "up~box": {
+      "title": "Zavrti misteriozni sanduk"
+    },
+    "up~pickup": {
+      "title": "Ispusti pickup"
+    },
+    "up~on_perk": {
+      "title": "Perk kupljen"
+    },
+    "up~on_upgraded": {
+      "title": "Oružje nadograđeno"
+    },
+    "up~on_box": {
+      "title": "Misteriozni sanduk dao"
+    },
+    "up~on_pickup": {
+      "title": "Pickup pokupljen"
+    },
+    "up~on_creature_hurt": {
+      "title": "Stvorenje ozlijeđeno"
+    },
+    "kd~enable": {
+      "title": "Rušenje uključeno"
+    },
+    "kd~is": {
+      "title": "Je li srušen"
+    },
+    "kd~left": {
+      "title": "Iskrvari za"
+    },
+    "kd~down": {
+      "title": "Sruši"
+    },
+    "kd~revive": {
+      "title": "Ustani"
+    },
+    "kd~on_down": {
+      "title": "Srušen"
+    },
+    "kd~on_up": {
+      "title": "Ustao"
+    },
+    "kd~on_bled_out": {
+      "title": "Iskrvario"
+    },
+    "shop~menu": {
+      "title": "Otvori izbornik trgovine"
+    },
+    "shop~open": {
+      "title": "Otvori ili zatvori trgovinu"
+    },
+    "shop~price": {
+      "title": "Cijena u trgovini"
+    },
+    "shop~on_buy": {
+      "title": "Kupnja u trgovini"
+    },
+    "npc~on_talk": {
+      "title": "Razgovor s NPC-om"
+    },
+    "npc~on_use": {
+      "title": "Interaktivni objekt korišten"
+    },
+    "npc~choose": {
+      "title": "Reci i odaberi"
+    },
+    "npc~say": {
+      "title": "Reci"
+    },
+    "npc~behave": {
+      "title": "Postavi ponašanje NPC-a"
+    },
+    "npc~look_at": {
+      "title": "NPC gleda u"
+    },
+    "npc~spawn": {
+      "title": "Spawnaj NPC-a"
+    },
+    "npc~spawn_use": {
+      "title": "Spawnaj interaktivni objekt"
+    },
+    "proj~spawn": {
+      "title": "Spawnaj projektil"
+    },
+    "proj~on_hit": {
+      "title": "Projektil pogodio"
+    },
+    "proj~remove": {
+      "title": "Ukloni projektil"
+    },
+    "proj~velocity": {
+      "title": "Brzina projektila"
+    },
+    "proj~set_velocity": {
+      "title": "Postavi brzinu projektila"
+    },
+    "br~heal_give": {
+      "title": "Daj predmet za liječenje"
+    },
+    "br~heal_count": {
+      "title": "Predmeti za liječenje"
+    },
+    "br~armor": {
+      "title": "Postavi razine oklopa"
+    },
+    "br~crate": {
+      "title": "Napravi sanduk"
+    },
+    "br~glow": {
+      "title": "Sjaj rijetkosti"
+    },
+    "br~hud": {
+      "title": "HUD meča"
+    },
+    "br~hud_text": {
+      "title": "Riječi HUD-a meča"
+    },
+    "br~feed": {
+      "title": "Redak feeda meča"
+    },
+    "br~kills": {
+      "title": "Killovi u meču"
+    },
+    "br~drop_in": {
+      "title": "Spuštanje"
+    },
+    "br~on_landed": {
+      "title": "Sletio"
+    },
+    "br~lobby": {
+      "title": "Lobby ekipa"
+    },
+    "br~squad_size": {
+      "title": "Veličina ekipe"
+    },
+    "br~on_lobby_end": {
+      "title": "Lobby završio"
+    },
+    "br~squads_alive": {
+      "title": "Strane na životu"
+    },
+    "wave~table": {
+      "title": "Tablica rundi uklj."
+    },
+    "wave~table_off": {
+      "title": "Tablica rundi isklj."
+    },
+    "wave~scale": {
+      "title": "Težina runde"
+    },
+    "wave~cap": {
+      "title": "Ograničenje živih"
+    },
+    "wave~tiers": {
+      "title": "Razine stvorenja"
+    },
+    "wave~info": {
+      "title": "Ova runda"
+    },
+    "wave~type_pay": {
+      "title": "Plaća za kill"
+    },
+    "wave~creatures_ok": {
+      "title": "Stvorenja rade"
+    },
+    "turret~setup": {
+      "title": "Turreti"
+    },
+    "turret~give": {
+      "title": "Daj kit turreta"
+    },
+    "turret~place": {
+      "title": "Postavi turret"
+    },
+    "turret~kits": {
+      "title": "Kitovi turreta"
+    },
+    "turret~count": {
+      "title": "Postavljeni turreti"
+    },
+    "turret~on_placed": {
+      "title": "Turret postavljen"
+    },
+    "game~map_name": {
+      "title": "Naziv trenutne mape"
+    },
+    "game~next_map": {
+      "title": "Sljedeća mapa"
+    },
+    "game~server_name": {
+      "title": "Naziv servera"
+    },
+    "game~max_players": {
+      "title": "Maks. igrača"
+    },
+    "game~player_count": {
+      "title": "Broj igrača"
+    },
+    "game~time": {
+      "title": "Vrijeme igre"
+    },
+    "game~clock": {
+      "title": "Stvarni datum i vrijeme"
+    },
+    "game~mode_id": {
+      "title": "Trenutni način"
+    },
+    "game~round_number": {
+      "title": "Broj runde"
+    },
+    "game~team_score": {
+      "title": "Rezultat tima"
+    },
+    "game~freeze_time": {
+      "title": "Je li freeze time"
+    },
+    "game~get_setting": {
+      "title": "Dohvati postavku"
+    },
+    "game~change_map": {
+      "title": "Promijeni mapu"
+    },
+    "game~restart_round": {
+      "title": "Ponovno pokreni rundu"
+    },
+    "game~run_command": {
+      "title": "Pokreni naredbu servera"
+    },
+    "game~amx_command": {
+      "title": "Pokreni AMX naredbu"
+    },
+    "world~gravity": {
+      "title": "Gravitacija"
+    },
+    "world~set_gravity": {
+      "title": "Postavi gravitaciju"
+    },
+    "world~friction": {
+      "title": "Trenje"
+    },
+    "world~set_friction": {
+      "title": "Postavi trenje"
+    },
+    "world~max_speed": {
+      "title": "Maks. brzina"
+    },
+    "world~set_max_speed": {
+      "title": "Postavi maks. brzinu"
+    },
+    "world~round_time": {
+      "title": "Trajanje runde"
+    },
+    "world~set_round_time": {
+      "title": "Postavi trajanje runde"
+    },
+    "world~freeze_time": {
+      "title": "Freeze time"
+    },
+    "world~set_freeze_time": {
+      "title": "Postavi freeze time"
+    },
+    "world~buy_time": {
+      "title": "Vrijeme kupovine"
+    },
+    "world~set_buy_time": {
+      "title": "Postavi vrijeme kupovine"
+    },
+    "world~friendly_fire": {
+      "title": "Friendly fire"
+    },
+    "world~set_friendly_fire": {
+      "title": "Postavi friendly fire"
+    },
+    "world~team_balance": {
+      "title": "Balans timova"
+    },
+    "world~set_team_balance": {
+      "title": "Postavi balans timova"
+    },
+    "world~team_limit": {
+      "title": "Ograničenje tima"
+    },
+    "world~set_team_limit": {
+      "title": "Postavi ograničenje tima"
+    },
+    "world~start_money": {
+      "title": "Početni novac"
+    },
+    "world~set_start_money": {
+      "title": "Postavi početni novac"
+    },
+    "world~c4_timer": {
+      "title": "C4 timer"
+    },
+    "world~set_c4_timer": {
+      "title": "Postavi C4 timer"
+    },
+    "world~fall_damage": {
+      "title": "Šteta od pada"
+    },
+    "world~set_fall_damage": {
+      "title": "Postavi štetu od pada"
+    },
+    "world~footsteps": {
+      "title": "Koraci"
+    },
+    "world~set_footsteps": {
+      "title": "Postavi korake"
+    },
+    "world~alltalk": {
+      "title": "All Talk"
+    },
+    "world~set_alltalk": {
+      "title": "Postavi All Talk"
+    },
+    "world~time_limit": {
+      "title": "Vremensko ograničenje"
+    },
+    "world~set_time_limit": {
+      "title": "Postavi vremensko ograničenje"
+    },
+    "world~win_limit": {
+      "title": "Ograničenje pobjeda"
+    },
+    "world~set_win_limit": {
+      "title": "Postavi ograničenje pobjeda"
+    },
+    "world~frag_limit": {
+      "title": "Ograničenje fragova"
+    },
+    "world~set_frag_limit": {
+      "title": "Postavi ograničenje fragova"
+    },
+    "player~armor": {
+      "title": "Oklop igrača"
+    },
+    "player~has_helmet": {
+      "title": "Ima kacigu"
+    },
+    "player~weapon_held": {
+      "title": "Oružje u ruci"
+    },
+    "player~ammo": {
+      "title": "Streljivo igrača"
+    },
+    "player~has_weapon": {
+      "title": "Ima oružje"
+    },
+    "player~is_admin": {
+      "title": "Je li admin"
+    },
+    "player~is_vip": {
+      "title": "Je li VIP"
+    },
+    "player~ping": {
+      "title": "Ping"
+    },
+    "player~steam_id": {
+      "title": "Steam ID"
+    },
+    "player~is_spectator": {
+      "title": "Je li gledatelj"
+    },
+    "player~time_connected": {
+      "title": "Vrijeme spojenosti"
+    },
+    "player~by_steam": {
+      "title": "Igrač po Steam ID-u"
+    },
+    "player~is_supporter": {
+      "title": "Je li podržavatelj"
+    },
+    "player~by_name": {
+      "title": "Igrač po imenu"
+    },
+    "player~by_index": {
+      "title": "Igrač po indeksu"
+    },
+    "player~gravity": {
+      "title": "Gravitacija igrača"
+    },
+    "player~speed": {
+      "title": "Brzina igrača"
+    },
+    "player~model": {
+      "title": "Model igrača"
+    },
+    "player~transform": {
+      "title": "Dohvati transformaciju"
+    },
+    "player~set_transform": {
+      "title": "Postavi transformaciju"
+    },
+    "player~set_rotation": {
+      "title": "Postavi rotaciju"
+    },
+    "player~look_at": {
+      "title": "Pogledaj u"
+    },
+    "player~slap": {
+      "title": "Ošamari"
+    },
+    "player~fade": {
+      "title": "Zatamnjenje ekrana"
+    },
+    "player~shake": {
+      "title": "Tresenje ekrana"
+    },
+    "player~godmode": {
+      "title": "God mode"
+    },
+    "player~noclip": {
+      "title": "Noclip"
+    },
+    "player~render": {
+      "title": "Postavi vidljivost"
+    },
+    "player~set_ammo": {
+      "title": "Postavi streljivo"
+    },
+    "player~give_ammo": {
+      "title": "Daj streljivo"
+    },
+    "player~take_weapon": {
+      "title": "Ukloni oružje"
+    },
+    "player~switch_weapon": {
+      "title": "Prebaci na oružje"
+    },
+    "player~set_frags": {
+      "title": "Postavi killove"
+    },
+    "player~set_deaths": {
+      "title": "Postavi smrti"
+    },
+    "player~to_spectators": {
+      "title": "Premjesti u gledatelje"
+    },
+    "player~kick": {
+      "title": "Kickaj"
+    },
+    "player~mute": {
+      "title": "Utišaj glas"
+    },
+    "player~gag": {
+      "title": "Zabrani chat"
+    },
+    "msg~team_chat": {
+      "title": "Chat timu"
+    },
+    "msg~notify_admins": {
+      "title": "Obavijesti admine"
+    },
+    "ent~class": {
+      "title": "Klasa entiteta"
+    },
+    "ent~name": {
+      "title": "Naziv entiteta"
+    },
+    "ent~find_all": {
+      "title": "Pronađi entitete"
+    },
+    "ent~spawn_prop": {
+      "title": "Spawnaj prop"
+    },
+    "ent~remove": {
+      "title": "Ukloni entitet"
+    },
+    "ent~set_position": {
+      "title": "Postavi položaj entiteta"
+    },
+    "ent~set_angles": {
+      "title": "Postavi rotaciju entiteta"
+    },
+    "ent~set_visible": {
+      "title": "Postavi vidljivost entiteta"
+    },
+    "fx~explosion": {
+      "title": "Eksplozija"
+    },
+    "fx~beam": {
+      "title": "Zraka"
+    },
+    "fx~sound_at": {
+      "title": "Pusti zvuk na položaju (staro)"
+    },
+    "fx~sound_to": {
+      "title": "Pusti zvuk igraču"
+    },
+    "fx~lights": {
+      "title": "Postavi stil svjetla"
+    },
+    "msg~status_icon": {
+      "title": "Ikona statusa"
+    },
+    "fx~marker": {
+      "title": "Oznaka cilja"
+    },
+    "fx~marker_remove": {
+      "title": "Ukloni oznaku"
+    },
+    "msg~killfeed": {
+      "title": "Redak kill feeda"
+    },
+    "fun~burn": {
+      "title": "Zapali"
+    },
+    "fun~extinguish": {
+      "title": "Ugasi vatru"
+    },
+    "fun~trail": {
+      "title": "Trag"
+    },
+    "fun~burst": {
+      "title": "Prasak efekta"
+    },
+    "fun~swap": {
+      "title": "Zamijeni mjesta"
+    },
+    "fun~bury": {
+      "title": "Zakopaj"
+    },
+    "fun~unbury": {
+      "title": "Otkopaj"
+    },
+    "fun~camera": {
+      "title": "Postavi kameru"
+    },
+    "fun~is_third": {
+      "title": "Je li treće lice"
+    },
+    "fun~view_from": {
+      "title": "Pogled iz"
+    },
+    "fun~view_return": {
+      "title": "Vrati pogled"
+    },
+    "fun~drunk": {
+      "title": "Pijani pogled"
+    },
+    "cast~player": {
+      "title": "Kao igrač"
+    },
+    "cast~creature": {
+      "title": "Kao stvorenje"
+    },
+    "ent~is_npc": {
+      "title": "Je li NPC"
+    },
+    "ent~is_interactable": {
+      "title": "Je li interaktivan"
+    },
+    "ent~kind_of": {
+      "title": "Vrsta od"
+    },
+    "ent~comp_kind": {
+      "title": "Vrsta komponente od"
+    },
+    "ent~is_component": {
+      "title": "Je li komponenta"
+    },
+    "amx~call": {
+      "title": "Pozovi funkciju plugina"
+    },
+    "amx~plugin_running": {
+      "title": "Plugin radi"
+    },
+    "amx~fire": {
+      "title": "Pokreni vlastiti događaj"
+    },
+    "amx~on_event": {
+      "title": "Na vlastiti događaj"
+    },
+    "event~player_said": {
+      "title": "Igrač rekao"
+    },
+    "event~freeze_ended": {
+      "title": "Freeze time završio"
+    },
+    "event~map_ending": {
+      "title": "Mapa završava"
+    },
+    "event~weapon_fired": {
+      "title": "Oružje opalilo"
+    },
+    "event~reloaded": {
+      "title": "Napunjeno"
+    },
+    "event~hostage_rescued": {
+      "title": "Talac spašen"
+    },
+    "event~vip_escaped": {
+      "title": "VIP pobjegao"
+    },
+    "bots~phase": {
+      "title": "Botovi: faza"
+    },
+    "bots~no_buy": {
+      "title": "Botovi: ne kupuj"
+    },
+    "bots~friends": {
+      "title": "Botovi: prijatelji"
+    },
+    "bots~tag": {
+      "title": "Botovi: oznaka"
+    },
+    "bots~layer": {
+      "title": "Botovi: preferiraj sloj"
+    },
+    "bots~creature_enemies": {
+      "title": "Botovi: bori se sa stvorenjima"
+    },
+    "bots~goal": {
+      "title": "Botovi: cilj"
+    },
+    "bots~goal_clear": {
+      "title": "Botovi: očisti ciljeve"
+    },
+    "bots~offer": {
+      "title": "Botovi: ponuda"
+    },
+    "bots~offer_clear": {
+      "title": "Botovi: očisti ponudu"
+    },
+    "bot~goto": {
+      "title": "Bot idi na"
+    },
+    "bot~hold": {
+      "title": "Bot drži"
+    },
+    "bot~follow": {
+      "title": "Bot prati"
+    },
+    "bot~skill": {
+      "title": "Narav bota"
+    },
+    "bot~trait": {
+      "title": "Osobina bota"
+    },
+    "bot~release": {
+      "title": "Oslobodi bota"
+    },
+    "comp~load_pack": {
+      "title": "Učitaj paket mape"
+    },
+    "comp~start": {
+      "title": "Pokreni komponentu"
+    },
+    "comp~stop": {
+      "title": "Zaustavi komponentu"
+    },
+    "comp~barricade_hp": {
+      "title": "Zdravlje barikade"
+    },
+    "comp~zone_stage": {
+      "title": "Faza zone"
+    },
+    "comp~zone_next": {
+      "title": "Sljedeća zona"
+    },
+    "comp~in_zone": {
+      "title": "Je li u zoni"
+    },
+    "comp~respawn_at": {
+      "title": "Respawn na točki"
+    },
+    "comp~drop_call": {
+      "title": "Pozovi paket opskrbe"
+    },
+    "creature~count": {
+      "title": "Živa stvorenja"
+    },
+    "event~player_about_hurt": {
+      "title": "Igrač će biti ozlijeđen"
+    },
+    "dmg~block": {
+      "title": "Blokiraj štetu"
+    },
+    "dmg~scale": {
+      "title": "Skaliraj štetu"
+    },
+    "dmg~set": {
+      "title": "Postavi štetu"
+    },
+    "player~no_fall": {
+      "title": "Bez štete od pada"
+    },
+    "player~down": {
+      "title": "Sruši igrača"
+    },
+    "comp~revive_pay": {
+      "title": "Plaća za oživljavanje"
+    },
+    "player~is_downed": {
+      "title": "Je li srušen igrač"
+    },
+    "event~player_revived": {
+      "title": "Igrač oživljen"
+    },
+    "event~down_timeout": {
+      "title": "Srušeni igrač ispao"
+    },
+    "squad~set": {
+      "title": "Postavi ekipu"
+    },
+    "squad~get": {
+      "title": "Ekipa igrača"
+    },
+    "squad~alive": {
+      "title": "Preostale ekipe"
+    },
+    "squad~friendly_fire": {
+      "title": "Friendly fire u ekipi"
+    },
+    "buy~where": {
+      "title": "Kupovina"
+    },
+    "buy~allow": {
+      "title": "Dopusti kupovinu"
+    },
+    "save~get": {
+      "title": "Spremljena vrijednost"
+    },
+    "save~set": {
+      "title": "Spremi vrijednost"
+    },
+    "save~add": {
+      "title": "Dodaj spremljenom"
+    },
+    "clock~set": {
+      "title": "Postavi sat runde"
+    },
+    "clock~add": {
+      "title": "Dodaj vrijeme runde"
+    },
+    "clock~pause": {
+      "title": "Pauziraj sat runde"
+    },
+    "clock~left": {
+      "title": "Preostalo vrijeme runde"
+    },
+    "player~launch": {
+      "title": "Lansiraj gore"
+    },
+    "event~time_up": {
+      "title": "Vrijeme runde isteklo"
+    },
+    "fn~entry": {
+      "title": "Ulaz funkcije"
+    },
+    "fn~return": {
+      "title": "Povratni čvor"
+    },
+    "fn~call": {
+      "title": "Poziv"
+    },
+    "fn~call_pure": {
+      "title": "Poziv Pure"
+    },
+    "macro~entry": {
+      "title": "Ulaz makroa"
+    },
+    "macro~exit": {
+      "title": "Izlaz makroa"
+    },
+    "macro~use": {
+      "title": "Makro"
+    },
+    "flow~sequence": {
+      "title": "Slijed"
+    },
+    "flow~do_once": {
+      "title": "Učini jednom"
+    },
+    "flow~do_n": {
+      "title": "Učini N puta"
+    },
+    "flow~gate": {
+      "title": "Prolaz"
+    },
+    "flow~flipflop": {
+      "title": "Flip Flop"
+    },
+    "flow~for_loop": {
+      "title": "Petlja For"
+    },
+    "flow~for_loop_break": {
+      "title": "Petlja For s prekidom"
+    },
+    "flow~while": {
+      "title": "Petlja While"
+    },
+    "flow~for_each_array": {
+      "title": "Za svaki"
+    },
+    "flow~switch_num": {
+      "title": "Switch po broju"
+    },
+    "flow~switch_text": {
+      "title": "Switch po tekstu"
+    },
+    "flow~switch_enum": {
+      "title": "Switch po enumu"
+    },
+    "flow~if_valid": {
+      "title": "Ako je valjan"
+    },
+    "timer~retrigger": {
+      "title": "Ponovljiva odgoda"
+    },
+    "timer~by_function": {
+      "title": "Postavi timer funkcijom"
+    },
+    "timer~by_event": {
+      "title": "Postavi timer događajem"
+    },
+    "event~custom": {
+      "title": "Vlastiti događaj"
+    },
+    "event~call": {
+      "title": "Pozovi vlastiti događaj"
+    },
+    "creature~for_each": {
+      "title": "Za svako stvorenje"
+    },
+    "creature~of_type": {
+      "title": "Stvorenja vrste"
+    },
+    "creature~nearest": {
+      "title": "Najbliže stvorenje"
+    },
+    "creature~type": {
+      "title": "Vrsta stvorenja"
+    },
+    "creature~idle_for": {
+      "title": "Neaktivno već"
+    },
+    "creature~can_see": {
+      "title": "Vidi li"
+    },
+    "creature~go_to": {
+      "title": "Stvorenje idi na"
+    },
+    "creature~attack": {
+      "title": "Stvorenje napadni"
+    },
+    "creature~hold": {
+      "title": "Stvorenje drži"
+    },
+    "creature~resume": {
+      "title": "Stvorenje nastavi AI"
+    },
+    "creature~state": {
+      "title": "Stanje stvorenja"
+    },
+    "creature~target": {
+      "title": "Meta stvorenja"
+    },
+    "creature~set_speed": {
+      "title": "Postavi brzinu stvorenja"
+    },
+    "creature~set_tier": {
+      "title": "Postavi razinu stvorenja"
+    },
+    "creature~flee_to": {
+      "title": "Stvorenje bježi do"
+    },
+    "creature~set_health": {
+      "title": "Postavi zdravlje stvorenja"
+    },
+    "creature~remove": {
+      "title": "Ukloni stvorenje"
+    },
+    "creature~on_idle": {
+      "title": "Stvorenje neaktivno"
+    },
+    "table~get_row": {
+      "title": "Dohvati redak"
+    },
+    "table~get_cell": {
+      "title": "Dohvati ćeliju"
+    },
+    "table~for_each": {
+      "title": "Za svaki redak"
+    },
+    "table~find": {
+      "title": "Pronađi retke"
+    },
+    "table~count": {
+      "title": "Broj redaka"
+    },
+    "table~keys": {
+      "title": "Ključevi redaka"
+    },
+    "timeline~play": {
+      "title": "Timeline"
+    },
+    "timer~clear": {
+      "title": "Očisti timer"
+    },
+    "timer~is_active": {
+      "title": "Je li timer aktivan"
+    },
+    "debug~print": {
+      "title": "Ispiši tekst"
+    },
+    "logic~equal": {
+      "title": "Jednako"
+    },
+    "logic~select": {
+      "title": "Odaberi"
+    },
+    "cond~is_valid": {
+      "title": "Je li valjan"
+    },
+    "player~is_player": {
+      "title": "Je li igrač"
+    },
+    "creature~is": {
+      "title": "Je li stvorenje"
+    },
+    "math~fn": {
+      "title": "Matematička funkcija"
+    },
+    "math~clamp": {
+      "title": "Ograniči"
+    },
+    "math~lerp": {
+      "title": "Lerp"
+    },
+    "math~in_range": {
+      "title": "U rasponu"
+    },
+    "math~number": {
+      "title": "Broj"
+    },
+    "text~literal": {
+      "title": "Tekst"
+    },
+    "text~append": {
+      "title": "Nadoveži"
+    },
+    "text~format": {
+      "title": "Formatiraj tekst"
+    },
+    "text~contains": {
+      "title": "Sadrži tekst"
+    },
+    "text~length": {
+      "title": "Duljina teksta"
+    },
+    "text~to_number": {
+      "title": "Tekst u broj"
+    },
+    "text~from": {
+      "title": "U tekst"
+    },
+    "marker~find": {
+      "title": "Pronađi oznaku"
+    },
+    "marker~count": {
+      "title": "Broj oznaka"
+    },
+    "marker~get": {
+      "title": "Ključ oznake"
+    },
+    "marker~for_each": {
+      "title": "Za svaku oznaku"
+    },
+    "vec~make": {
+      "title": "Napravi vektor"
+    },
+    "vec~break": {
+      "title": "Rastavi vektor"
+    },
+    "vec~op": {
+      "title": "Vektorska matematika"
+    },
+    "vec~scale": {
+      "title": "Skaliraj vektor"
+    },
+    "vec~length": {
+      "title": "Duljina vektora"
+    },
+    "vec~distance": {
+      "title": "Udaljenost"
+    },
+    "vec~direction": {
+      "title": "Smjer"
+    },
+    "vec~normalize": {
+      "title": "Normaliziraj"
+    },
+    "vec~player": {
+      "title": "Položaj igrača"
+    },
+    "ent~transform": {
+      "title": "Dohvati transformaciju entiteta"
+    },
+    "ent~position": {
+      "title": "Dohvati položaj entiteta"
+    },
+    "ent~rotation": {
+      "title": "Dohvati rotaciju entiteta"
+    },
+    "ent~distance": {
+      "title": "Udaljenost između"
+    },
+    "ent~direction": {
+      "title": "Smjer prema"
+    },
+    "vec~entity": {
+      "title": "Položaj entiteta"
+    },
+    "player~set_position": {
+      "title": "Postavi položaj"
+    },
+    "player~set_velocity": {
+      "title": "Postavi brzinu kretanja"
+    },
+    "struct~make": {
+      "title": "Napravi strukturu"
+    },
+    "struct~break": {
+      "title": "Rastavi strukturu"
+    },
+    "struct~set_field": {
+      "title": "Postavi polje"
+    },
+    "enum~value": {
+      "title": "Vrijednost enuma"
+    },
+    "enum~to_number": {
+      "title": "Enum u broj"
+    },
+    "array~make": {
+      "title": "Napravi niz"
+    },
+    "array~players": {
+      "title": "Niz igrača"
+    },
+    "array~add": {
+      "title": "Dodaj"
+    },
+    "array~insert": {
+      "title": "Umetni"
+    },
+    "array~remove": {
+      "title": "Ukloni stavku"
+    },
+    "array~remove_index": {
+      "title": "Ukloni indeks"
+    },
+    "array~set": {
+      "title": "Postavi stavku niza"
+    },
+    "array~clear": {
+      "title": "Očisti"
+    },
+    "array~shuffle": {
+      "title": "Promiješaj"
+    },
+    "array~sort": {
+      "title": "Poredaj"
+    },
+    "array~get": {
+      "title": "Dohvati"
+    },
+    "array~length": {
+      "title": "Duljina"
+    },
+    "array~contains": {
+      "title": "Sadrži"
+    },
+    "array~find": {
+      "title": "Pronađi"
+    },
+    "array~random": {
+      "title": "Nasumična stavka"
+    },
+    "map~add": {
+      "title": "Mapa: dodaj"
+    },
+    "map~remove": {
+      "title": "Mapa: ukloni"
+    },
+    "map~clear": {
+      "title": "Mapa: očisti"
+    },
+    "map~find": {
+      "title": "Mapa: pronađi"
+    },
+    "map~contains": {
+      "title": "Mapa: sadrži"
+    },
+    "map~length": {
+      "title": "Mapa: duljina"
+    },
+    "map~keys": {
+      "title": "Mapa: ključevi"
+    },
+    "map~values": {
+      "title": "Mapa: vrijednosti"
+    },
+    "flow~reroute": {
+      "title": "Preusmjeravanje"
+    },
+    "eng~hide_hud": {
+      "title": "Sakrij dijelove HUD-a"
+    },
+    "eng~fov": {
+      "title": "Postavi vidno polje"
+    },
+    "eng~view_model": {
+      "title": "Postavi view model oružja"
+    },
+    "eng~flashlight": {
+      "title": "Svjetiljka"
+    },
+    "eng~nightvision": {
+      "title": "Noćni vid"
+    },
+    "eng~footsteps": {
+      "title": "Tihi koraci"
+    },
+    "eng~score_tag": {
+      "title": "Oznaka na tablici"
+    },
+    "eng~score_color": {
+      "title": "Boja tima na tablici"
+    },
+    "eng~spectate": {
+      "title": "Prisilno gledanje"
+    },
+    "eng~soundtrack": {
+      "title": "Pusti glazbu"
+    },
+    "in~pressed": {
+      "title": "Igrač pritisnuo tipku"
+    },
+    "in~holding": {
+      "title": "Drži li tipku"
+    },
+    "in~command": {
+      "title": "Naredba igrača"
+    },
+    "in~tell_bind": {
+      "title": "Reci igraču da binda"
+    },
+    "cd~start": {
+      "title": "Pokreni cooldown"
+    },
+    "cd~ready": {
+      "title": "Je li spreman"
+    },
+    "cd~left": {
+      "title": "Preostali cooldown"
+    },
+    "cd~reset": {
+      "title": "Resetiraj cooldown"
+    },
+    "item~picked_up": {
+      "title": "Pokupljeno"
+    },
+    "item~dropped": {
+      "title": "Bačeno"
+    },
+    "wpn~infinite_ammo": {
+      "title": "Beskonačno streljivo"
+    },
+    "wpn~fire_rate": {
+      "title": "Brzina paljbe"
+    },
+    "wpn~recoil": {
+      "title": "Trzaj"
+    },
+    "save~text_get": {
+      "title": "Spremljeni tekst"
+    },
+    "save~text_set": {
+      "title": "Spremi tekst"
+    },
+    "save~server_get": {
+      "title": "Vrijednost servera"
+    },
+    "save~server_set": {
+      "title": "Postavi vrijednost servera"
+    },
+    "save~top": {
+      "title": "Najbolji igrači"
+    },
+    "ent~bone_pos": {
+      "title": "Dohvati položaj kosti"
+    },
+    "ent~attachment_pos": {
+      "title": "Dohvati položaj attachmenta"
+    },
+    "col~semiclip": {
+      "title": "Igrači prolaze jedni kroz druge"
+    },
+    "col~set_solid": {
+      "title": "Postavi koliziju entiteta"
+    },
+    "col~set_size": {
+      "title": "Postavi veličinu entiteta"
+    },
+    "col~takes_damage": {
+      "title": "Entitet prima štetu"
+    },
+    "col~health": {
+      "title": "Zdravlje entiteta"
+    },
+    "col~set_health": {
+      "title": "Postavi zdravlje entiteta"
+    },
+    "vol~spawn": {
+      "title": "Spawnaj trigger volumen"
+    },
+    "vol~remove": {
+      "title": "Ukloni trigger volumen"
+    },
+    "vol~is_overlapping": {
+      "title": "Preklapa li se"
+    },
+    "vol~on_begin": {
+      "title": "Početak preklapanja"
+    },
+    "vol~on_end": {
+      "title": "Kraj preklapanja"
+    },
+    "col~on_touch": {
+      "title": "Entitet dodirnut"
+    },
+    "col~on_bullet": {
+      "title": "Metak pogodio"
+    },
+    "bots~avoid": {
+      "title": "Botovi izbjegavaju područje"
+    },
+    "bots~avoid_stop": {
+      "title": "Botovi prestaju izbjegavati"
+    },
+    "col~on_landed": {
+      "title": "Igrač doskočio"
+    },
+    "damage~deal": {
+      "title": "Nanesi štetu"
+    },
+    "ent~prop_get": {
+      "title": "Dohvati svojstvo entiteta"
+    },
+    "ent~prop_set": {
+      "title": "Postavi svojstvo entiteta"
+    },
+    "msg~big_hud": {
+      "title": "Veliki HUD tekst"
+    },
+    "msg~color_chat": {
+      "title": "Chat u boji"
+    },
+    "player~move_state": {
+      "title": "Stanje kretanja igrača"
+    },
+    "player~push": {
+      "title": "Gurni"
+    },
+    "player~jump_rules": {
+      "title": "Pravila skakanja"
+    },
+    "event~grenade_thrown": {
+      "title": "Granata bačena"
+    },
+    "event~grenade_exploded": {
+      "title": "Granata eksplodirala"
+    },
+    "ent~grenade_fuse": {
+      "title": "Postavi upaljač granate"
+    },
+    "ent~play_anim": {
+      "title": "Pusti animaciju"
+    },
+    "ent~attach": {
+      "title": "Pričvrsti na"
+    },
+    "ent~detach": {
+      "title": "Odvoji"
+    },
+    "event~map_fired": {
+      "title": "Entitet mape aktiviran"
+    },
+    "game~remove_objectives": {
+      "title": "Ukloni ciljeve mape"
+    },
+    "game~map_type": {
+      "title": "Vrsta mape"
+    },
+    "event~weapon_switched": {
+      "title": "Oružje promijenjeno"
+    },
+    "game~voice_rules": {
+      "title": "Pravila glasa"
+    },
+    "player~voice_override": {
+      "title": "Nadjačavanje glasa"
+    },
+    "msg~radio": {
+      "title": "Pusti radio"
+    },
+    "player~in_zone": {
+      "title": "U zoni mape"
+    },
+    "event~zone_enter": {
+      "title": "Ušao u zonu mape"
+    },
+    "event~zone_leave": {
+      "title": "Izašao iz zone mape"
+    },
+    "msg~info_window": {
+      "title": "Prikaži prozor s informacijama"
+    },
+    "npc~move_to": {
+      "title": "NPC idi na"
+    },
+    "npc~follow_path": {
+      "title": "NPC prati put"
+    },
+    "npc~stop": {
+      "title": "NPC stani"
+    },
+    "game~round_end_rules": {
+      "title": "Pravila kraja runde"
+    },
+    "player~has_flag": {
+      "title": "Ima admin zastavicu"
+    },
+    "game~start_vote": {
+      "title": "Pokreni glasanje"
+    },
+    "game~vote_count": {
+      "title": "Broj glasova"
+    },
+    "hostage~follow": {
+      "title": "Talac prati"
+    },
+    "hostage~stop": {
+      "title": "Talac stani"
+    },
+    "hostage~is_following": {
+      "title": "Prati li"
+    },
+    "botctl~add": {
+      "title": "Dodaj botove"
+    },
+    "botctl~remove": {
+      "title": "Ukloni botove"
+    },
+    "fx~beam_ents": {
+      "title": "Zraka između entiteta"
+    },
+    "fx~icon_over": {
+      "title": "Ikona iznad igrača"
+    },
+    "fx~sprite_at": {
+      "title": "Sprite na"
+    },
+    "fx~tracer": {
+      "title": "Tracer"
+    },
+    "hud~radar_blip": {
+      "title": "Točka na radaru"
+    },
+    "hud~team_score": {
+      "title": "Prikaži rezultat tima"
+    },
+    "world~weather": {
+      "title": "Postavi vrijeme"
+    },
+    "world~fog": {
+      "title": "Postavi maglu"
+    },
+    "fx~dlight": {
+      "title": "Dinamičko svjetlo"
+    },
+    "fx~decal": {
+      "title": "Postavi decal"
+    },
+    "fx~gibs": {
+      "title": "Razbij u komade"
+    },
+    "fx~ring": {
+      "title": "Prsten zrake"
+    },
+    "snd~play_2d": {
+      "title": "Pusti zvuk 2D"
+    },
+    "snd~play_at": {
+      "title": "Pusti zvuk na lokaciji"
+    },
+    "snd~play_on": {
+      "title": "Pusti zvuk na entitetu"
+    },
+    "snd~loop": {
+      "title": "Zvuk u petlji"
+    },
+    "snd~stop": {
+      "title": "Zaustavi zvuk"
+    },
+    "ent~spawn_entity": {
+      "title": "Spawnaj entitet"
+    },
+    "ent~spawn_weapon": {
+      "title": "Spawnaj oružje na tlu"
+    },
+    "spatial~players_in_radius": {
+      "title": "Igrači u radijusu"
+    },
+    "spatial~nearest_player": {
+      "title": "Najbliži igrač"
+    },
+    "spatial~entities_in_radius": {
+      "title": "Entiteti u radijusu"
+    },
+    "spatial~nearest_entity": {
+      "title": "Najbliži entitet"
+    },
+    "spatial~line_of_sight": {
+      "title": "Linija pogleda"
+    },
+    "random~chance": {
+      "title": "Nasumična šansa"
+    },
+    "random~bool": {
+      "title": "Nasumično da/ne"
+    },
+    "random~weighted": {
+      "title": "Ponderirani nasumični odabir"
+    },
+    "math~map_range": {
+      "title": "Preslikaj raspon"
+    },
+    "math~trig": {
+      "title": "Sin / Cos / Tan"
+    },
+    "math~atan2": {
+      "title": "Atan2"
+    },
+    "math~angle_convert": {
+      "title": "Stupnjevi / radijani"
+    },
+    "flow~nearly_equal": {
+      "title": "Približno jednako"
+    },
+    "text~split": {
+      "title": "Podijeli tekst"
+    },
+    "text~replace": {
+      "title": "Zamijeni tekst"
+    },
+    "text~substring": {
+      "title": "Podniz"
+    },
+    "text~upper": {
+      "title": "Velika slova"
+    },
+    "text~lower": {
+      "title": "Mala slova"
+    },
+    "text~trim": {
+      "title": "Obreži tekst"
+    },
+    "text~starts_with": {
+      "title": "Počinje s"
+    },
+    "text~ends_with": {
+      "title": "Završava s"
+    },
+    "text~join": {
+      "title": "Spoji niz"
+    },
+    "text~format_time": {
+      "title": "Formatiraj vrijeme"
+    },
+    "text~format_number": {
+      "title": "Formatiraj broj"
+    },
+    "array~sum": {
+      "title": "Zbroj"
+    },
+    "array~min": {
+      "title": "Minimum niza"
+    },
+    "array~max": {
+      "title": "Maksimum niza"
+    },
+    "array~average": {
+      "title": "Prosjek"
+    },
+    "array~reverse": {
+      "title": "Obrni"
+    },
+    "array~slice": {
+      "title": "Isječak niza"
+    },
+    "vec~dot": {
+      "title": "Skalarni produkt"
+    },
+    "vec~cross": {
+      "title": "Vektorski produkt"
+    },
+    "vec~random_in_radius": {
+      "title": "Nasumična točka u radijusu"
+    },
+    "vec~rotate": {
+      "title": "Rotiraj vektor"
+    },
+    "vec~lerp": {
+      "title": "Lerp vektora"
+    },
+    "vec~to_angles": {
+      "title": "Smjer u kutove"
+    },
+    "vec~forward": {
+      "title": "Kutovi u vektor naprijed"
+    },
+    "rel~to_local": {
+      "title": "U lokalni prostor"
+    },
+    "rel~to_world": {
+      "title": "U prostor svijeta"
+    },
+    "rel~position_of": {
+      "title": "Relativni položaj od"
+    },
+    "rel~angle_to": {
+      "title": "Kut prema"
+    },
+    "rel~is_in_front": {
+      "title": "Je li ispred"
+    },
+    "rel~is_behind": {
+      "title": "Je li iza"
+    },
+    "aim~eye_pos": {
+      "title": "Položaj očiju"
+    },
+    "aim~dir": {
+      "title": "Smjer nišana"
+    },
+    "aim~point": {
+      "title": "Točka nišana"
+    },
+    "flow~multi_gate": {
+      "title": "Višestruki prolaz"
+    },
+    "flow~do_once_per_player": {
+      "title": "Učini jednom po igraču"
+    },
+    "var~toggle": {
+      "title": "Prebaci varijablu"
+    },
+    "event~on_tick": {
+      "title": "Na tick"
+    },
+    "debug~draw_line": {
+      "title": "Nacrtaj debug liniju"
+    },
+    "debug~draw_box": {
+      "title": "Nacrtaj debug kutiju"
+    },
+    "debug~draw_point": {
+      "title": "Nacrtaj debug točku"
+    },
+    "debug~log_line": {
+      "title": "Zapiši redak u log"
+    },
+    "math~bitwise": {
+      "title": "Bitovne operacije"
+    },
+    "spatial~free_spot": {
+      "title": "Pronađi slobodno mjesto blizu"
+    },
+    "player~language": {
+      "title": "Jezik igrača"
+    },
+    "cast~npc": {
+      "title": "Kao NPC"
+    },
+    "cast~projectile": {
+      "title": "Kao projektil"
+    },
+    "cast~volume": {
+      "title": "Kao trigger volumen"
+    },
+    "cast~objmarker": {
+      "title": "Kao oznaka cilja"
+    },
+    "cast~component": {
+      "title": "Kao komponenta"
+    },
+    "ent~set_transform": {
+      "title": "Postavi transformaciju entiteta"
+    },
+    "color~literal": {
+      "title": "Boja"
+    },
+    "color~make": {
+      "title": "Napravi boju"
+    },
+    "color~break": {
+      "title": "Rastavi boju"
+    },
+    "color~lerp": {
+      "title": "Pomiješaj boje"
+    },
+    "color~hsv": {
+      "title": "Boja iz nijanse"
+    },
+    "asset~model": {
+      "title": "Model"
+    },
+    "asset~sprite": {
+      "title": "Sprite"
+    },
+    "asset~sound": {
+      "title": "Zvuk"
+    },
+    "asset~file_name": {
+      "title": "Naziv datoteke od"
+    },
+    "asset~decal": {
+      "title": "Decal"
+    }
+  }
+}
