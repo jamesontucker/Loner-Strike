@@ -194,7 +194,7 @@ a dictionary. Started 2026-12-05 (batch 3); terms settled by the first translato
 | Play with friends | بازی با دوستان | |
 | Servers / Maps / Sounds | سرورها / نقشه‌ها / صداها | |
 | My library | کتابخانهٔ من | |
-| AI agent | دستیار هوش مصنوعی | |
+| AI agent | ایجنت هوش مصنوعی | not «دستیار» (that is a Shared control helper) |
 | AI Conversation | گفت‌وگوی هوش مصنوعی | feature name (feature-names.md); was "Smarter chat" |
 | AI & voice (server tab) | هوش مصنوعی و صدا | |
 | console | کنسول | |
@@ -486,3 +486,56 @@ Scoutz & Knivez. Translated: کلاسیک, همه علیه همه (Free for all)
 (Knife Arena), فقط کمری (Pistols Only), فقط دیگل, فقط AWP, جنگ نارنجک, سرگرمی (Fun), مسابقهٔ
 سرعت (Racing), آخرین مقاومت (Last Stand), قایم‌باشک (Hide and Seek), دونفره (Duos), اسکوادها
 (Squads), (تیمی) / (تکی) for (Teams) / (Solo).
+
+## Settled while translating (2026-12-05)
+
+| English | فارسی | Notes |
+|---|---|---|
+| aim (noun) | ایم | «ایم و رگبار انسانی», aimbot = ایم‌بات |
+| tactical pause (Match) | وقفه (وقفهٔ تاکتیکی) | |
+| Match mode | حالت مسابقه | |
+| Peaceful bots | بات‌های بی‌آزار | |
+| Welcome screen (setting) | صفحهٔ خوش‌آمد | |
+| Bots answer you / your chat | بات‌ها جوابت را می‌دهند | GMS name and every mention |
+| Same as the app (bot language) | مثل برنامه | |
+| LAN party (bot style) | گیم‌نت | |
+| Map doctor / Map simulator | عیب‌یاب نقشه / شبیه‌ساز نقشه | |
+| Bot people | آدم‌های بات | |
+| Add a shared server / Restore a backup (Servers) | افزودن سرور مشترک / بازیابی یک پشتیبان | |
+| Backups & defaults (Settings) | پشتیبان‌ها و پیش‌فرض‌ها | |
+| push to talk / always on | فشار برای صحبت / همیشه روشن | |
+| voice chat | ویس‌چت | |
+| net graph | نت‌گراف | |
+| quick switch | کوئیک سوییچ | |
+| sensitivity / zoomed sensitivity | حساسیت / حساسیت در زوم | |
+| Couldn't reach X | X در دسترس نیست / به X دسترسی نداریم | |
+| character (text limit) | نویسه / کاراکتر | |
+| install record | سابقهٔ نصب | |
+| start options | گزینه‌های شروع | |
+| track (music) | آهنگ / قطعه | |
+| thumbnail | تصویر بندانگشتی | |
+| unban / unmute | برداشتن بن / برداشتن بی‌صدایی | |
+| Handled (report) | رسیدگی‌شده | |
+| badges | باید رفع شود، ارزش نگاه دارد، با بات‌ها کار می‌کند، بررسی‌شده با بات‌ها، ویژه | |
+| people archetypes | پای ثابت، تیلتی، شاکی، خونسرد، نوب، ترای‌هارد، ادمین‌نما، مربی مفتی | |
+| creatures | باس، سطح، خشمگین، جایگزین (stand-in)، پرخاشگری، موج‌ساز | |
+| sticker / design / template | برچسب / طرح / قالب | spray maker |
+| one color / full color | تک‌رنگ / تمام‌رنگ | |
+| downed (revive wait) vs knocked down | افتاده vs زمین‌گیر | Studio |
+| cooldown / ability | کول‌داون / توانایی | |
+| Loop (label) / Volume (sound) / Pitch (sound) | تکرار / بلندی صدا / زیر و بمی | per-key overrides in nodes.json: a later `put` of the shared English must not undo them |
+| array nodes | افزودن به آرایه، درج در آرایه، حذف عضو، طول آرایه، عضو تصادفی… | |
+| Map (collection) nodes | افزودن به Map، پیدا کردن در Map، کلیدهای Map… | never «نقشه» |
+| Get Row / Row (Studio) | گرفتن سطر / سطر | table UI rows elsewhere: ردیف |
+| nav fixer | پرتگاه (drop)، یک‌طرفه / دوطرفه، بررسی دسترسی، جای قایم شدن | |
+| editor seal / cordon / leak | بستن (با آسمان/سیاه) / محدوده / نشتی | |
+| example modes | جایزهٔ رایفل، پادشاه تپه، یک گلوله، مأموریت‌دهنده | |
+
+Also settled:
+- In-game text examples the game itself draws (sample chat adverts, the sample server name
+  "Friday night frags") stay English: the client can't draw Persian. Welcome page HTML
+  (shown in the game's browser) is translated.
+- Bot command examples (botCommands.lines) and radio/announcer lines stay English.
+- Never glue a Persian suffix to a Latin word or a quoted UI name (not «SteamID‌ات», not
+  «مادها»ی): «SteamID خودت», «در زبانهٔ «مادها» در صفحهٔ سرور».
+- External-link arrow ↗ stays as is; → in prose becomes ←.
