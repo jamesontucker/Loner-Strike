@@ -1,0 +1,414 @@
+# Belarusian (be) glossary
+
+Locale `be`, AMX Mod X code `be`. Cyrillic, official orthography (наркамаўка, akanne written
+out) as Belarusian software, Wikipedia-be and the Belarusian Windows/Android/Firefox
+translations use it. Read this before translating anything into Belarusian, and add to it
+when you settle a new term.
+
+## Readers
+
+CS 1.6 / CZ players in Belarus. On servers and in Discord they often switch to Russian, and
+the gaming words come from that shared slang. The UI is real Belarusian (never Russian or
+Ukrainian words or letters), while the gaming terms are the ones players actually say:
+бот, мапа, раўнд, фраг, рэспаўн, спаўн, кэмпер, раш, хэдшот, клатч, эка, дэфьюз.
+
+- Letters: і ў ё ы э and the apostrophe '. Never и щ ъ ї є ґ (Russian/Ukrainian letters).
+  ў after a vowel (у ўсіх, і ўвесь, Не ўдалося, на ўсё); "у" at the start after a consonant
+  or pause.
+- Akanne: unstressed о → а, е → я in the syllable before the stress, as written Belarusian
+  does: «абнаўленне», «налады», «рэдактар», «каманда», «праграма», «звычайна». Foreign
+  words: э after hard consonants (бэта, рэплэй, прэсэт, тэкстура, рэдактар), but «сервер»,
+  «тэрмінал»; дз/ц for soft д/т (дзень, цела; «дыск» stays).
+- Apostrophe: ASCII ' (as Belarusian keyboards type it): камп'ютар, аб'ект, з'яўляецца,
+  аб'яднаць, пад'ехаць.
+
+## Tone
+
+- **ты, not вы.** Loner-Strike talks like a teammate. Imperatives: «Выберы мапу»,
+  «Паспрабуй зноў», «Націсні F3», «Адкрый налады», «Правер, ці ўключаны камп'ютар».
+- **Buttons, menu items, tabs: infinitive or noun**, as Belarusian software does:
+  «Захаваць», «Скасаваць», «Ужыць», «Перазапусціць», «Выдаліць мапу».
+- **Busy labels**: verbal noun + «…», never a first-person verb: «Захаванне…»,
+  «Загрузка…», «Пошук…», «Чытанне мапы…», «Праверка сервераў…», «Даданне…». With a name:
+  «Кік: {{name}}…», «Уключэнне: {{name}}…», «Выдача: {{weapon}} → {{name}}…». The same in
+  game («Пераключэнне на %s…»).
+- **Results**: impersonal or passive: «Захавана.», «Выдалена: {{name}}», «Не ўдалося
+  падключыцца да гульні.» "Couldn't X" = «Не ўдалося X» (never «Не мог»).
+- **No gendered forms for the user or another player** (past tense, «адзін/адна»,
+  «упэўнены», «рады»): use the present tense («{{name}} выходзіць з гульні»), impersonal
+  forms («Цябе забілі», «Табе выдалі AWP»), nouns or colon forms («Выйшаў з гульні:
+  {{name}}» → better «Выхад з гульні: {{name}}»). Masculine agreement with a noun is fine
+  («Гулец зайшоў», «Бот загінуў»): that's grammar of the word гулец/бот, not the person.
+- **Inserted names** ({{name}} {{map}} {{game}} {{mode}}, %s) are never declined and
+  nothing agrees with them: put a noun in front («мапа {{map}}», «на мапе {{map}}», «гульня
+  {{game}}», «рэжым {{mode}}», «гулец {{name}}») or use a colon («Выдалена: {{name}}»).
+- **UI names and paths in sentences** in «…»; paths «Налады > Праграма > Мова»
+  (`&gt;` in markup texts), with a noun in front so the quoted name stays in the
+  nominative: «у раздзеле «Мадэрацыя > Баны»», «на ўкладцы «Агляд»», «кнопка «Захаваць»».
+- Quotes «…» (inner „…“). Ellipsis «…». Dash « — » with spaces. Decimal comma (44,1 кГц,
+  0,5 с). Thousands: non-breaking space (16 000) in prose; keep $16,000 where it's the game's
+  own money display.
+- Sentence case only («Рэжым гульні», not «Рэжым Гульні»).
+- Belarusian runs ~25% longer than English: on tabs, sidebar and buttons pick the shortest
+  common word («Налады», «Яшчэ», «Боты»).
+- `common:listSep`-style separators: «, »; «і» before the last item where a sentence lists.
+
+## Plurals
+
+CLDR be: one (1, 21, 31… not 11), few (2-4, 22-24…), many (0, 5-20, 25-30…, 11-14), other
+(fractions: 1,5). Write all four; `_other` uses the genitive singular like fractions.
+
+| one | few | many | other |
+|---|---|---|---|
+| 1 бот | 2 боты | 5 ботаў | 1,5 бота |
+| 1 гулец | 2 гульцы | 5 гульцоў | 1,5 гульца |
+| 1 мапа | 2 мапы | 5 мап | 1,5 мапы |
+| 1 раўнд | 2 раўнды | 5 раўндаў | 1,5 раўнда |
+| 1 сервер | 2 серверы | 5 сервераў | 1,5 сервера |
+| 1 файл | 2 файлы | 5 файлаў | 1,5 файла |
+| 1 секунда | 2 секунды | 5 секунд | 1,5 секунды |
+| 1 хвіліна | 2 хвіліны | 5 хвілін | 1,5 хвіліны |
+| 1 гадзіна | 2 гадзіны | 5 гадзін | 1,5 гадзіны |
+| 1 дзень | 2 дні | 5 дзён | 1,5 дня |
+| 1 фраг | 2 фрагі | 5 фрагаў | 1,5 фрага |
+| 1 вузел | 2 вузлы | 5 вузлоў | 1,5 вузла |
+| 1 змена | 2 змены | 5 змен | 1,5 змены |
+
+- `_one` also covers 21, 31…: keep {{count}} in it and don't start a follow-up sentence with
+  «Ён / Яна / Гэты» pointing back at the counted noun.
+- `_many` predicates in the neuter singular: «5 абнаўленняў гатова».
+- Numbers with no plural key: no declined noun after them; use a unit abbreviation or a
+  colon form («Боты: {{count}}», «{{count}} с»).
+- Ordinals: no suffix forms; write `key_ordinal_other` only («кожная {{count}}-я хваля»).
+  In game RC_PLACE = «%d-е» (месца).
+
+## Units and keys
+
+h / min / sec / d / ms = гадз / хв / с / д / мс; KB/MB/GB = КБ/МБ/ГБ; kHz = кГц; Hz = Гц;
+units (map) = юніты, short «юн.»; u/s stays; HP stays HP.
+Belarusian keyboards print Latin key labels: Ctrl, Shift, Alt, Tab, Esc, Enter, Delete,
+Backspace, Page Up/Down, Home, End stay. Space = Прабел; arrows = Уверх / Уніз / Улева /
+Управа; mouse = левая / правая / сярэдняя кнопка мышы, колца мышы.
+
+## Names (never translated)
+
+Loner-Strike, Counter-Strike, CS 1.6, Condition Zero, CZ, Tour of Duty, Steam, CrossOver,
+Wine, AMX Mod X, AMXX, Metamod, ReGameDLL, ReHLDS, GameBanana, Discord, GitHub, YaPB, PODBot,
+SyPB, E-Bot, HLTV, RCON, playit.gg, Tailscale, ZeroTier, map names (de_dust2), chat commands
+(/rtv, /menu), console commands, cvars, file names, F-keys.
+
+## CS gameplay
+
+| English | Belarusian | Notes |
+|---|---|---|
+| round | раўнд | раўнды, раўндаў |
+| match | матч | |
+| game (a running game; also CS itself) | гульня | "your game" = твая гульня |
+| play (the game) | гуляць | Play page/button = «Гуляць» |
+| map | мапа | gen. pl. «мап»; map names unchanged |
+| map rotation / next map | ратацыя мап / наступная мапа | |
+| mode, game mode | рэжым, рэжым гульні | «мод» only for something installed |
+| bot / bots | бот / боты | |
+| bot difficulty | складанасць ботаў | Лёгкая / Звычайная / Складаная / Эксперт |
+| bot style | стыль ботаў | names under "Bot styles" |
+| player | гулец | гульца, гульцы, гульцоў |
+| human (not a bot) | жывы гулец / чалавек | «жывы» also means alive: use «чалавек» where ambiguous |
+| team / side | каманда / бок | |
+| Terrorists / Counter-Terrorists | тэрарысты / контртэрарысты (спецназ) | short T / CT stay Latin |
+| spectator(s) | глядач / гледачы | |
+| bomb / C4 | бомба (C4) | |
+| plant / defuse | закласці (паставіць) / абясшкодзіць (дэфьюз) | «дэфьюз» in casual lines |
+| bomb site | пункт закладкі (A/B); short «пункт A» | «плэнт» only in chat flavor |
+| defuse kit | набор сапёра | kit = набор |
+| hostage | закладнік | rescue = выратаваць |
+| VIP | VIP | |
+| frag / kill | фраг / забойства | stat "kills" = забойствы |
+| death(s) | смерць / смерці | |
+| headshot | хэдшот | |
+| knife / knife round | нож / нажавы раўнд | |
+| AWP, AK-47, M4A1, Deagle, Scout | unchanged | weapon names as the game shows them |
+| grenade, HE / flash / smoke | граната, HE / флэшка / смок | |
+| spawn / respawn | спаўн / рэспаўн (verb: адрадзіць, адрадзіцца) | spawn protection = абарона пасля спаўну |
+| revive (downed) | падняць / рэанімаваць | not рэспаўн |
+| buy / buy menu / buy time | закупка, купіць / меню закупкі / час закупкі | |
+| money / start money | грошы / стартавыя грошы | |
+| friendly fire | агонь па сваіх | |
+| time limit / round time / freeze time | ліміт часу / час раўнду / час замарозкі | |
+| win / loss / draw | перамога / параза / нічыя | |
+| score / scoreboard | лік / табліца ліку | |
+| clutch, eco, rush, camp | клатч, эка, раш, кэмпіць (кэмп) | camper = кэмпер |
+| sniper spot / camp spot | снайперская пазіцыя / кэмп-пазіцыя | |
+| warmup / overtime / half-time | размінка / авертайм / змена бакоў (палова) | |
+| scrim / pick-up game | скрым / мікс | |
+| captain / tactical pause | капітан / тактычная паўза | |
+| ping / lag / FPS | пінг / лаг / FPS | |
+| slot / reserved slot | слот / зарэзерваваны слот | |
+| HUD / crosshair / radar | HUD / прыцэл / радар | |
+| nav / navigation mesh | nav, nav-файл / навігацыйная сетка | |
+| waypoint(s) | вэйпойнт(ы) | other bot programs' paths |
+| hint (bot hint) | падказка | |
+| bunnyhop | банігоп / бхоп | |
+| teabag | тыбэг | |
+| AFK | AFK | |
+| pub server | паблік | |
+| lobby | лобі | |
+| regulars | пастаянныя гульцы / боты | |
+| teammate | тымэйт | |
+| gravity | гравітацыя | |
+| zombie / human (ZP) | зомбі / чалавек (людзі) | |
+| vote / rock the vote / nominate | галасаванне / галасаванне RTV (rtv) / намінаваць | typed words rtv, rtm stay |
+| God mode / Noclip | Рэжым бога / Noclip | |
+| kick / ban / mute | кік, кікнуць / бан, забаніць / мут, замуціць | muted = «у муце», «гульцы з мутам»; never «замучаны» |
+| slay / slap / freeze | забіць / аплявуха / замарозіць | |
+| report (player) | скарга | |
+
+## Game modes
+
+Kept (names players know worldwide): Deathmatch, Gun Game, Zombie Plague (Advanced), Zombie
+Escape, Zombie, Surf, Warcraft 3, Paintball, Kreedz, Deathrun, Jailbreak, Base Builder,
+SoccerJam, SuperHero, Battle Royale, Scoutz & Knivez.
+
+Translated (descriptive): Classic «Класіка», Free for all «Кожны сам за сябе», (Teams) /
+(Solo) «(каманды) / (сола)», Match (5v5) «Матч (5 на 5)», Knife Arena «Нажавая арэна»,
+Pistols Only «Толькі пісталеты», Deagle Only «Толькі Deagle», AWP Only «Толькі AWP», Knives
+only «Толькі нажы», Grenade War «Гранатная вайна», Fun «Фан», Racing «Гонкі», Last Stand
+«Апошні рубеж» (in sentences in «…»), Hide and Seek «Хованкі», Duos «дуэты», Squads «атрады»
+(Battle Royale: дуэты / атрады), Quake sounds «гукі Quake».
+Presets: Competitive 5v5 «Спаборніцкі 5 на 5», Arcade chaos «Аркадны хаос», Sniper duel
+«Снайперская дуэль», Knife fight on the Moon «Нажавы бой на Месяцы», Zombie night «Ноч
+зомбі», Surf session «Сёрф-сесія», Chill practice «Спакойная трэніроўка».
+
+## Feature names (from feature-names.md)
+
+Nothing of Loner-Strike's own stays in Latin letters (Belarusian players read Cyrillic slang
+the way ru/uk do).
+
+| English | Belarusian | Notes |
+|---|---|---|
+| Game Mode Studio / Studio | Студыя рэжымаў / Студыя | у Студыі рэжымаў, адкрыць Студыю рэжымаў |
+| Creature Studio / Plugin Studio | Студыя істот / Студыя плагінаў | |
+| Game Mode Menu | меню рэжымаў; title «Меню рэжымаў» | меню is indeclinable |
+| Tools | Інструменты | |
+| Map viewer | Прагляд мап | |
+| Radar maker / Spray maker | Канструктар радара / Канструктар спрэяў | |
+| Nav fixer | Выпраўленне nav | neuter: у «Выпраўленні nav» |
+| Callouts | Колаўты | |
+| Crosshair & config | Прыцэл і канфіг | |
+| Replay (tool) | Рэплэй | |
+| Demo / Demos | дэма (indeclinable) / tool «Дэма» | |
+| Timeline / Custom Event / Event Graph | Таймлайн (m.) / Свая падзея / Граф падзей | |
+| Community / Add-ons / Presets | Супольнасць / Дапаўненні / Прэсэты | |
+| Kit | набор | defuse kit = набор сапёра |
+| Badges / Beta | Значкі / Бэта | |
+| Effects, Rotation, Overview, Mods, Skins | Эфекты, Ратацыя, Агляд, Моды, Скіны | |
+| AI Conversation | «Размовы з ШІ» | declined in «»: уключэнне «Размоў з ШІ» |
+
+## App terms
+
+| English | Belarusian | Notes |
+|---|---|---|
+| app | праграма | |
+| computer / phone | камп'ютар / тэлефон | phone panel = панэль на тэлефоне |
+| Play / Bots / Rules / Mods / Get more | Гуляць / Боты / Правілы / Моды / Больш кантэнту | Rules = match settings |
+| Settings | Налады | Settings, App, Language = «Налады > Праграма > Мова» |
+| Servers / Find servers | Серверы / Пошук сервераў | |
+| Community / Moderation | Супольнасць / Мадэрацыя | |
+| setup (the install job) / set up | усталёўка / наладзіць | Run full setup = «Поўная ўсталёўка» |
+| install / reinstall / uninstall | усталяваць / пераўсталяваць / выдаліць | |
+| Repair | Паправіць | |
+| update | абнаўленне / абнавіць | |
+| server / dedicated server | сервер / выдзелены сервер | |
+| host / hosting | хосціць / хостынг | |
+| machine (VPS / computer a server runs on) | машына | never «сервер» |
+| admin / moderator / owner / helper | адмін / мадэратар / уладальнік / памочнік | |
+| role | роля | |
+| preset / plugin / add-on | прэсэт / плагін / дапаўненне | |
+| mod (installed content) | мод | |
+| editor / map editor | рэдактар / рэдактар мап | |
+| sprite / spray | спрайт / спрэй | |
+| skin / player model | скін / мадэль гульца | |
+| sound pack / texture pack | гукавы пак / пак тэкстур | |
+| backup / restore | рэзервовая копія (бэкап) / аднавіць | |
+| defaults | стандартныя (налады) / па змаўчанні | Restore defaults = «Скінуць да стандартных» |
+| friends / invite | сябры / запрасіць, запрашэнне | |
+| agent / AI agents | агент / ШІ-агенты | |
+| console / log | кансоль / журнал | |
+| download / upload | спампаваць, спампоўка / запампаваць (адправіць) | |
+| folder / file | тэчка / файл | |
+| beta | бэта | |
+| preview | папярэдні прагляд / прагляд | |
+| favorite / hidden | абранае / схаваныя | |
+| token / port / router / firewall / relay | токен / порт / роўтар / брандмаўэр / рэтранслятар | |
+| bridge | мост | |
+| sharing (playit.gg) | доступ (адкрыць / закрыць доступ) | |
+| Shared control | Агульнае кіраванне | |
+| Shared with you / shared server | Даступныя табе / агульны сервер | |
+| Who can join / This network / Anyone with the address / Listed on Steam | Хто можа зайсці / Гэтая сетка / Любы, хто ведае адрас / У спісе Steam | |
+| On the Loner-Strike server list | У спісе сервераў Loner-Strike | |
+| Join (a server) | Зайсці (busy: Падключэнне…) | |
+| join password / console password | пароль для ўваходу / пароль кансолі (RCON) | |
+| Overview / Health (tabs) | Агляд / Стан | |
+| Spectators & demos | Гледачы і дэма | |
+| Website, downloads & Discord | Сайт, спампоўкі і Discord | |
+| Fast downloads / mirror | Хуткія спампоўкі / люстэрка | |
+| Wipe and rebuild / Reinstall | Сцерці і перасабраць / Пераўсталяваць | |
+| Valve's server files | серверныя файлы Valve | |
+| bot brain | мозг ботаў | |
+| tick rate | цікрэйт | |
+| crash | збой | |
+| start options | параметры запуску | |
+| webhook / service | вэбхук / служба | |
+| Daily restart | Штодзённы перазапуск | |
+| swear filter | фільтр мату | |
+| chat log | журнал чату | |
+| claim | замацаваць, замацаванне | |
+| supporter | падтрымальнік | |
+| perk / ability | перк / здольнасць | |
+| report (creation) | скарга / паскардзіцца | |
+| catalog | каталог | |
+| compile / compiler / build | кампіляваць / кампілятар / сабраць | |
+| source (.sma) | зыходны код | |
+| include file | include-файл | |
+| creation / package / remix / credits | твор / пакет / рэмікс / аўтарства | by {{author}} = «аўтар — {{author}}» |
+| publish / unlist | апублікаваць / схаваць з пошуку | |
+| Browse / Installed / Yours (tabs) | Агляд / Усталяваныя / Тваё | |
+| click / double click / right click | клік, Націсні / Клікні; падвойны клік; правы клік | |
+| drag | перацягнуць | |
+| screenshot | скрыншот | |
+| simulation / recorder | сімуляцыя / рэкордэр | |
+| Bot style names | Арыгінал, Лобі навічкоў, Паблік, Змешанае лобі, LAN-паці, Матчмэйкінг, Олды, Ветэраны, У патоку, Багі, Чытэры | `games:botStyle.*` |
+| Personality (bots) | Характар: Нейтральны / Мяккі / Звычайны / Моцны / Перабольшаны | |
+| Old-timer (trait) | Олд | |
+| kinds of people / trait | тыпы людзей / рыса | |
+| salty / tilty / chill | злуецца / тылтуе / спакойны | |
+| rusher, roamer, lurker | рашэр, роўмер, луркер | |
+
+## UI verbs and words
+
+| English | Belarusian |
+|---|---|
+| Save / Saving… / Saved | Захаваць / Захаванне… / Захавана |
+| Cancel / Close / Back / OK | Скасаваць / Закрыць / Назад / ОК |
+| Apply / Reset / Refresh | Ужыць / Скінуць / Абнавіць |
+| Restart | Перазапусціць |
+| Remove / Delete | Прыбраць (from a list) / Выдаліць (gone for good) |
+| Add / Edit / Rename | Дадаць / Змяніць (Рэдагаваць) / Перайменаваць |
+| Open / Show / Hide | Адкрыць / Паказаць / Схаваць |
+| Start / Stop | Запусціць / Спыніць |
+| Undo / Redo | Адрабіць / Паўтарыць |
+| Try again / Look again | Паспрабаваць зноў / Шукаць зноў |
+| Copy / Paste / Cut | Капіяваць / Уставіць / Выразаць |
+| Import / Export | Імпарт / Экспарт |
+| Enable / Disable; On / Off | Уключыць / Выключыць; Укл. / Выкл. |
+| Loading… / Working… | Загрузка… / Выкананне… |
+| Search / Show all / More | Пошук / Паказаць усё / Яшчэ |
+| Default | Па змаўчанні |
+| Unsaved changes | Незахаваныя змены |
+| Pick / choose | выбраць / выбраны; "Pick something first" = Спачатку выберы нешта |
+| Leave (page) / Leave them (unsaved) | Выйсці / Не захоўваць |
+
+## Option labels in game (GMS_*; quoted in the app)
+
+| English | Belarusian |
+|---|---|
+| Fixed / Fill server / Per human | Фіксавана / Запаўняць сервер / На кожнага чалавека |
+| Normal / Minimal / Radio / Off (bot_chatter) | Звычайна / Мінімум / Радыё / Выкл. |
+| Keep / Remove (map weapons) | Пакінуць / Прыбраць |
+| Players vote / Next on the list / Random from the list | Галасаванне гульцоў / Наступная ў спісе / Выпадковая са спісу |
+| Friendly / Normal / Toxic (lobby mood) | Сяброўскі / Звычайны / Таксічны |
+| Closet / Mixed / Rage | Схаваны / Змешаны / Рэйдж |
+| Rarely / Their own way / Mostly / Always | Рэдка / Па-свойму / Пераважна / Заўсёды |
+| Bots can be rude / Bots answer you | Боты могуць грубіяніць / Боты адказваюць табе |
+| Spawn protection / Welcome screen | Абарона пасля спаўну / Экран прывітання |
+| Normal (option value) | agree with the setting, or «Як звычайна»; never a bare «Звычайна» where it would read "usually" |
+
+## Map editor (`editor`)
+
+| English | Belarusian | Notes |
+|---|---|---|
+| brush / face / entity | браш / грань / энтыці | энтыці is indeclinable, neuter |
+| world brushes / brush entity / point entity | сусветныя брашы / браш-энтыці / кропкавае энтыці | |
+| vertex / edge | вяршыня / рабро | |
+| key / value (entity) | ключ / значэнне | keyboard key = клавіша |
+| texture / WAD / prefab | тэкстура / WAD / прэфаб | |
+| grid / snap to grid | сетка / прывязка да сеткі | |
+| view: 3D / Top / Front / Side | 3D-выгляд / Зверху / Спераду / Збоку | |
+| Edit / View menus | Праўка / Выгляд | |
+| Inspect / Outline / Content | Інспектар / Структура / Кантэнт | |
+| Checks / Problem / Warning / Note | Праверкі / Праблема / Папярэджанне / Заўвага | |
+| compile / Playtest / Publish | кампіляцыя / Плэйтэст / Апублікаваць | |
+| leak / pointfile | лік (дзірка) / pointfile | |
+| cordon | кардон | |
+| Hollow / Carve / Clip | Пустата (зрабіць полым) / Выразаць / Разрэз | |
+| tool names | Вылучэнне, Рух, Паварот, Маштаб, Вяршыні, Скрыня, Разрэз, Энтыці, Тэкстура, Вымярэнне, Падказка | |
+| render modes | Тэкстуры, Плоска, Каркас, Калізія | |
+| roll / pitch / yaw | крэн / тангаж / рыск (рысканне) | |
+| units | юніты, «юн.» | |
+| frame (camera) | паказаць | Frame selection = Паказаць вылучанае |
+| select / selection | вылучыць / вылучанае | |
+| breakable | ломкі («Ломкае», «ломкія аб'екты») | |
+
+## Game Mode Studio (`studio`, `studio/nodes`, `toolsCommon`)
+
+| English | Belarusian | Notes |
+|---|---|---|
+| node / pin / wire / flow | вузел / пін / сувязь / паток | |
+| event / variable / local variable | падзея / зменная / лакальная зменная | |
+| Function / Pure Function / Macro | функцыя / чыстая функцыя / макрас | |
+| struct / enum / array / map (collection) | структура / пералік / масіў / слоўнік | |
+| array item vs game item | элемент vs прадмет | |
+| canvas / minimap / comment / breakpoint | палатно / мінімапа / каментарый / кропка спынення | |
+| reroute | кропка перанакіравання | |
+| cooldown | кулдаўн | |
+| handle | спасылка | |
+| debugger | адладчык | |
+| Compile / Test run / Playtest / Install | Кампіляваць / Тэставы запуск (Тэст) / Плэйтэст / Усталяваць | |
+
+Node titles: sentence case, short, no final period.
+- Events: a short past statement: Round Started «Раўнд пачаўся», Player Killed «Гульца
+  забіта», Player Spawned «Гулец заспаўніўся», Player Joined / Left «Гулец зайшоў / выйшаў»,
+  Bomb Planted «Бомбу закладзена», Player Hurt «Гульца паранена».
+- Actions: infinitive. Set X «Задаць X» (never «Усталяваць» = install), Give «Даць», Spawn
+  «Заспаўніць», Remove «Прыбраць», Find «Знайсці», Make/Create «Стварыць», Start/Stop
+  «Пачаць/Спыніць», Show «Паказаць», Play Sound «Прайграць гук», Respawn «Адрадзіць», Revive
+  «Падняць», Kill «Забіць».
+- Getters "X Of": «Здароўе гульца», «Каманда гульца»; "Get X" «Атрымаць X».
+- Questions: «Жывы?», «Бот?», «Мае зброю?», «Існуе?».
+- Flow: Branch «Разгалінаванне», Delay «Затрымка», Sequence «Паслядоўнасць», Do Once «Адзін
+  раз», Do N «N разоў», Gate «Шлюз», Flip Flop «Перамыкач», For Loop «Цыкл For», While Loop
+  «Цыкл While», For Each «Для кожнага», Switch on X «Switch па X», Then «Далей», Done
+  «Гатова», True / False «Так» / «Не», Completed «Завершана», Loop Body «Цела цыкла».
+- Short labels: Round (math) «Акругліць» vs round «раўнд»; Volume (sound) «Гучнасць» vs
+  trigger volume «зона-трыгер»; Pitch (sound) «Вышыня» vs pitch (rotation) «Тангаж»; Dot «A·B»,
+  Cross «A×B»; Clear «Ачысціць»; Item «Элемент» (array) / «Прадмет» (game).
+- Help pins: "Runs this node." «Запускае гэты вузел.»; "Goes on when it's done." «Ідзе далей,
+  калі гатова.»; "Needs a wire." «Патрэбна сувязь.»; "Optional." «Неабавязкова.»; Who «Хто»,
+  Value «Значэнне», Amount «Колькасць», Seconds «Секунды», Result «Вынік».
+- Units in labels: «(с)», not «(секунд)».
+
+## In game (`loner_be.txt`)
+
+| English | Belarusian | Notes |
+|---|---|---|
+| warden / prisoner / guard | наглядчык / вязень / ахоўнік | Jailbreak |
+| freeday / freekill / rebel | фрыдэй / фрыкіл / бунтар | |
+| last request | апошняе жаданне | /lr stays |
+| squad / solo / duos | атрад / сола / дуэты | |
+| loot / crate | лут / скрыня | |
+| down / out / revive | ляжыць / выбыў / падняць | |
+| wave | хваля | |
+| perk / upgrade / mystery box | перк / апгрэйд / таямнічая скрыня | |
+| rarity | Звычайнае, Незвычайнае, Рэдкае, Эпічнае, Легендарнае | |
+| compass N NE E SE S SW W NW | Пн ПнУ У ПдУ Пд ПдЗ З ПнЗ | |
+| GO! | НАПЕРАД! | |
+
+Bytes: Cyrillic letters are 2 bytes; chat ~190 bytes ≈ 85 letters, toasts 128 bytes ≈ 55
+letters. Be concise in game. Radio lines, Quake announcer words, Half-Life soundtrack names
+and bot command examples (go b, rush a) stay English.
+
+Cheats (bot people, mode settings): ВХ (волхак), аімбот, трыгербот, спінбот, без аддачы,
+антыфлэш, прастрэлы, бхоп, без раскіду, бэктрэк.
+
+## Settled while translating
+
+(Add new terms here.)
