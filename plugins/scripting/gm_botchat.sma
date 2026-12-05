@@ -545,7 +545,7 @@ public task_follow_up(const data[], who)
 	// (fmt 9) at gm_botchat 3 the model reacts to the very thing said (run 9's banter), one new exchange
 	// every few seconds and not while it's busy; else the written lines ("lol", "true")
 	if (equal(sec, "r_banter") && model_on() && model_fmt() >= 9 && get_pcvar_num(g_pLevel) >= 3 && is_user_bot(who) && !g_AiState[who]
-		&& now - g_ModelBanterAt > 5.0 && model_busy() < 3)
+		&& now - g_ModelBanterAt > 8.0 && model_busy() == 0)
 	{
 		g_ModelBanterAt = now
 		g_BanterDepth[who] = 1
@@ -4708,7 +4708,7 @@ public task_banter_back(const data[])
 		return
 	// (a thread going on: not when the model is swamped, and it counts toward the chat's rate cap)
 	new Float:now = get_gametime()
-	if ((str_to_num(d) > 1 && model_busy() >= 4) || rate_capped(now))
+	if ((str_to_num(d) > 1 && model_busy() >= 2) || rate_capped(now))
 		return
 	cap_count(now)
 	g_BanterDepth[bot] = max(str_to_num(d), 1)
@@ -5836,7 +5836,10 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 	// with gm_ai_url set the model writes it (the written line is the fallback); a second
 	// bot chiming in ("gg") keeps to the written lines
 	g_AiQuiet[bot] = quiet
-	if (ok && (!quiet || g_SecondModel) && !factual(section) && !equal(section, "r_distress") && ai_ask(bot, human, text, section, team, extra, thread))
+	// (fmt 9: a bot joining in, a heckle or a bot-to-bot line keeps to the written lines while two asks
+	// are already out: on 2 CPU threads every extra ask slows the answer the person is waiting for)
+	new bool:extra_ok = !g_SecondModel || !model_on() || model_fmt() < 9 || model_busy() < 2
+	if (ok && (!quiet || g_SecondModel) && extra_ok && !factual(section) && !equal(section, "r_distress") && ai_ask(bot, human, text, section, team, extra, thread))
 	{
 		clear_state()
 		return true
@@ -10560,7 +10563,7 @@ public task_story_heckle(const data[])
 	parse(data, a, charsmax(a), b, charsmax(b), c, charsmax(c))
 	new teller = str_to_num(a), bool:team = str_to_num(b) == 1, asker = str_to_num(c)
 	new Float:now = get_gametime()
-	if (!is_user_connected(teller) || !is_user_connected(asker) || !model_on() || model_busy() >= 3 || rate_capped(now))
+	if (!is_user_connected(teller) || !is_user_connected(asker) || !model_on() || model_busy() >= 2 || rate_capped(now))
 		return
 	cap_count(now)
 	// (the bots already answering a line to everyone stay skipped)
