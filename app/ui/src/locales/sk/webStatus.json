@@ -1,0 +1,141 @@
+{
+  "post": {
+    "couldntReachTheApp": "Nepodarilo sa spojiť s aplikáciou."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "Služba sa presunula na port {{port}}. V Cloudflare nasmeruj hostname na http://localhost:{{port}}.",
+    "theServiceIsUpdated": "Služba je aktualizovaná",
+    "theServiceIsSetUp": "Služba je nastavená. Certifikát HTTPS môže trvať minútu.",
+    "theServiceIsSetUp2": "Služba je nastavená",
+    "updatingTheServiceOn": "Aktualizácia služby na serveri {{name}}…",
+    "settingUpTheServiceOn": "Nastavovanie služby na serveri {{name}}…",
+    "turnOffTheServiceFast": "Vypnúť službu? Prestanú fungovať aj rýchle sťahovanie, správy na Discorde a Spoločná správa pre pomocníkov.",
+    "turnItOff": "Vypnúť",
+    "theServiceIsOffYour": "Služba je vypnutá. Tvoje ostatné zmeny ešte nie sú uložené.",
+    "theServiceIsOff": "Služba je vypnutá",
+    "turningOffTheServiceOn": "Vypínanie služby na serveri {{name}}…",
+    "settingUp": "Nastavuje sa",
+    "turningOff": "Vypína sa",
+    "notAnswering": "Neodpovedá",
+    "aSmallServiceOnThe": "Malá služba na serveri. Sama osebe posiela na Discord, kto hrá. S adresou na doméne, ktorú vlastníš, dáva hráčom aj rýchle sťahovanie, umožní pomocníkom používať Spoločnú správu, keď je tvoj počítač vypnutý, a povie tvojmu webu názov servera, mapu a hráčov.",
+    "cantReachTheAppShowing": "Nepodarilo sa spojiť s aplikáciou. Zobrazuje sa posledný hlásený stav.",
+    "service": "Služba",
+    "itsOffFillInThe": "Je vypnutá. Vyplň nastavenia a stlač „Nainštalovať“.",
+    "runningOnTheServerIt": "Beží na serveri. Posiela správy na Discord. Pridaj adresu pre rýchle sťahovanie, Spoločnú správu pre pomocníkov a tvoj web.",
+    "game": "Hra",
+    "thePageWorksTheGame": "Stránka funguje. Herný server jej teraz neodpovedá, takže tvoj web ho ukazuje ako offline.",
+    "statusPageAddress": "Adresa stránky stavu",
+    "visitCounterAddress": "Adresa počítadla návštev",
+    "fastDownloads": "Rýchle sťahovanie",
+    "pasteTheStatusPageAddress": "Vlož adresu stránky stavu tam, kde ju tvoj web pýta.",
+    "checkedFromThisComputerEvery": "Kontroluje sa z tohto počítača každých 15 sekúnd.",
+    "turnOff": "Vypnúť",
+    "settings": "Nastavenia",
+    "discord": "Discord",
+    "keepsAMessageInA": "Udržiava v kanáli aktuálnu správu o tom, kto hrá, a dá vedieť, keď ľudia prídu hrať, najviac raz za hodinu. Funguje aj bez adresy. {{hookHowto}}",
+    "setAPublicAddressFor": "Najprv nastav serveru verejnú adresu na karte <TabLink>Kto sa môže pripojiť</TabLink>, aby správy mohli povedať, ako sa pripojiť.",
+    "liveStatusMessage": "Živá správa o stave",
+    "theChannelForTheLive": "kanál pre živú správu",
+    "whenPeopleComeOn": "Keď ľudia prídu hrať",
+    "theChannelPeopleChatIn": "kanál, kde ľudia četujú",
+    "address": "Adresa",
+    "aNameOnADomain": "Názov na doméne, ktorú vlastníš, iný než ten, na ktorý sa pripájajú hráči. Ak chceš len správy na Discorde, nechaj prázdne.",
+    "neededForFastDownloadsShared": "Treba pre rýchle sťahovanie, Spoločnú správu pre pomocníkov a tvoj web. Pre Discord netreba.",
+    "howItsReached": "Ako sa k nej pristupuje",
+    "itsOwnHttpsCaddy": "Vlastné HTTPS (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare prenesie adresu na server cez tunel, takže sa neotvárajú žiadne porty.",
+    "theServerAnswersOnIts": "Server odpovedá sám, s bezplatným certifikátom HTTPS. Otvorí TCP porty 80 a 443.",
+    "theAppOpensTcp80": "Aplikácia otvorí na stroji TCP 80 a 443. Ak má tvoj poskytovateľ vlastný firewall (napríklad Cloud Firewall od Hetzneru), povoľ TCP 80 a 443 aj tam. Caddy získa certifikát sám, keď bude názov smerovať na server.",
+    "usingTheCloudflareTunnelAlready": "Používa sa Cloudflare Tunnel, ktorý už na tomto stroji je.",
+    "inCloudflareTheTunnelsPublic": "V Cloudflare by mal verejný hostname tunela {{domain}} smerovať na <code>{{service}}</code>.",
+    "theresACloudflareTunnelOn": "Na tomto stroji je Cloudflare Tunnel, ale nebeží. Spusti ho znova cez SSH príkazom sudo systemctl start cloudflared alebo vlož nižšie token a vytvor nový.",
+    "inCloudflareOpenZeroTrust": "V Cloudflare otvor Zero Trust, potom Networks, potom Tunnels a vytvor tunel typu Cloudflared.",
+    "addAPublicHostnameWith": "Pridaj verejný hostname: {{domain}}, so službou <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "Na stránke Install connector skopíruj token (dlhý text za cloudflared service install) a vlož ho sem.",
+    "tunnelToken": "Token tunela",
+    "keptOnThisComputerAnd": "Uchováva sa na tomto počítači a na serveri, čitateľný len pre ich správcov. Po uložení sa už nezobrazí.",
+    "saved": "Uložené",
+    "pasteTheToken": "Vlož token",
+    "playersGetMissingMapsSounds": "Hráči odtiaľto dostanú chýbajúce mapy, zvuky a modely za pár sekúnd, nie pomaly z hry. Nastaví za teba adresu sťahovania servera",
+    "playersGetMissingMapsSounds2": "Hráči dostanú chýbajúce mapy, zvuky a modely za pár sekúnd, nie pomaly z hry. Najprv zadaj adresu vyššie",
+    "sitesThatMayShowIt": "Weby, ktoré ho môžu zobrazovať (voliteľné)",
+    "yourSitesAddressBrowsersOnly": "Adresa tvojho webu. Prehliadače dovolia čítať živý stav servera len týmto webom. Jedna na riadok.",
+    "enterAnAddressAboveFirst": "Najprv zadaj adresu vyššie",
+    "sitesThatMayShowIt2": "Weby, ktoré ho môžu zobrazovať",
+    "onlyForShowingTheServers": "Len na zobrazenie názvu servera, mapy a hráčov na tvojom vlastnom webe. Ak žiadny nemáš, nechaj prázdne.",
+    "visitCounterCountsEachVisit": "Počítadlo návštev<span>Počíta každú návštevu tvojho webu. Neuchováva adresy a nenastavuje cookies. Potrebuje web vyššie</span>",
+    "visitCounter": "Počítadlo návštev",
+    "savedTokensAndLinksShow": "Uložené tokeny a odkazy sa zobrazujú na počítači, kde beží Loner-Strike. Tu ich môžeš nahradiť.",
+    "saveAndUpdate": "Uložiť a aktualizovať",
+    "install": "Nainštalovať",
+    "updatingTheService": "Aktualizácia služby…",
+    "settingUpTheService": "Nastavovanie služby…",
+    "unsavedChanges": "Neuložené zmeny",
+    "settingUpInstalls": "Nastavenie môže prvýkrát trvať minútu či dve, kým sa nainštaluje {{name}}.",
+    "playingOn": "{{name}}, hrá {{players}} z {{max_players}} na mape {{map}}",
+    "playingOnBots_one": "{{name}}, hrá {{players}} z {{max_players}} na mape {{map}} ({{count}} bot)",
+    "playingOnBots_few": "{{name}}, hrá {{players}} z {{max_players}} na mape {{map}} ({{count}} boti)",
+    "playingOnBots_other": "{{name}}, hrá {{players}} z {{max_players}} na mape {{map}} ({{count}} botov)",
+    "yourAddress": "tvoja adresa",
+    "running": "Beží",
+    "off": "Vyp.",
+    "turningOffBusy": "Vypínanie…",
+    "settingUpInstallsService": "Nastavenie môže prvýkrát trvať minútu či dve, kým sa nainštaluje služba.",
+    "dnsRecordAt": "Pridaj DNS záznam pre {{domain}}: typ A, smerujúci na {{ip}}. S Cloudflare použi sivý obláčik (DNS only) alebo oranžový obláčik s režimom SSL/TLS nastaveným na Full.",
+    "dnsRecordAtServer": "Pridaj DNS záznam pre {{domain}}: typ A, smerujúci na IP adresu servera. S Cloudflare použi sivý obláčik (DNS only) alebo oranžový obláčik s režimom SSL/TLS nastaveným na Full.",
+    "pasteStatusAndCounter": "Vlož adresu stránky stavu tam, kde ju tvoj web pýta. Adresa počítadla ide tam, kde pýta počítadlo návštev."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Odstráni sa pri uložení",
+    "saved": "Uložené",
+    "webhookUrlFor": "URL webhooku pre {{what}}",
+    "keep": "Ponechať",
+    "remove": "Odstrániť"
+  },
+  "secretInput": {
+    "hide": "Skryť",
+    "show": "Zobraziť"
+  },
+  "portNote": {
+    "portInUse": "Port {{usualPort}} sa na tomto stroji už používa, takže tento server používa port {{port}}. V Cloudflare použi <code>http://localhost:{{port}}</code>."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Pridať náhľady Cloudflare Pages",
+    "pagesProjectName": "Názov projektu Pages",
+    "add": "Pridať",
+    "cancel": "Zrušiť"
+  },
+  "health": {
+    "sharedControl": "Spoločná správa",
+    "fastDownloads": "Rýchle sťahovanie",
+    "discordLiveMessage": "Živá správa na Discorde",
+    "discordPosts": "Príspevky na Discorde",
+    "checkingTheRestFromOutside": "Kontrola zvyšku zvonku…",
+    "working": "Funguje",
+    "notWorking": "Nefunguje: {{why}}",
+    "checkAgain": "Skontrolovať znova",
+    "checking": "Kontrola…"
+  },
+  "copyRow": {
+    "copied": "Skopírované",
+    "couldntCopySelectTheText": "Kopírovanie zlyhalo. Označ text.",
+    "copy": "Kopírovať"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Uchováva sa na tomto počítači a na serveri, čitateľné len pre ich správcov. Po uložení sa už nezobrazí."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Web, sťahovanie a Discord"
+  },
+  "secretShow": {
+    "token": "Zobraziť token tunela",
+    "live": "Zobraziť živú správu o stave",
+    "busy": "Zobraziť „Keď ľudia prídu hrať“"
+  },
+  "secretHide": {
+    "token": "Skryť token tunela",
+    "live": "Skryť živú správu o stave",
+    "busy": "Skryť „Keď ľudia prídu hrať“"
+  }
+}
