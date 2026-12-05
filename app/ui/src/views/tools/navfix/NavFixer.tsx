@@ -568,7 +568,8 @@ function CursorHint({ st, mode, linkFrom, oneWay }: { st: FixState; mode: Mode; 
     const there = !!a?.conns.flat().includes(area);
     const back = !!st.nav.areas[st.nav.index.get(area) ?? -1]?.conns.flat().includes(linkFrom);
     const one = oneWay || shift;
-    text = there && (one ? !back : back) ? tx("alreadyLinked", { linkFrom, area }) : tx("text2", { linkFrom, arrow: one ? "→" : "↔", area, direction: one ? tx("oneWayDropAlt") : tx("bothWaysAlt") });
+    // (in right-to-left text the two area numbers read right to left: the one-way arrow points left)
+    text = there && (one ? !back : back) ? tx("alreadyLinked", { linkFrom, area }) : tx("text2", { linkFrom, arrow: one ? (document.documentElement.dir === "rtl" ? "←" : "→") : "↔", area, direction: one ? tx("oneWayDropAlt") : tx("bothWaysAlt") });
     tone = one ? "out" : "link";
   }
   const host = document.querySelector(".navfix-canvas")?.getBoundingClientRect();
