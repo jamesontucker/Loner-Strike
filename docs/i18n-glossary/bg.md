@@ -70,7 +70,7 @@ Backspace stay English. Space „Интервал“. Arrows „Стрелка �
 ### In game (`loner_bg.txt`)
 
 Cyrillic letters are 2 bytes in UTF-8: a chat line (~190 bytes) holds ~85 letters, a toast (128
-bytes) ~55, so in-game lines are short and use slang where it's shorter („респаун“, „кикнат“, „HP“).
+bytes) ~55, so in-game lines are short and use slang where it's shorter („респаун“, „кик“, „HP“).
 Player actions in present tense („%s заложи бомбата“ is past: prefer „%s залага бомбата“).
 
 ## Names that stay as they are
@@ -350,7 +350,7 @@ nouns („Здраве на играча“), questions end with „?“ („Ж�
 | warday / hide and seek day | ден на войната / ден на криеницата | |
 | armory / control room / vent | арсенал / пулт / отдушник | |
 | down / out (revive) | повален / вън | |
-| squad / loot up / crate / supply drop | отряд / лутвай / сандък / груз | |
+| squad / loot up / crate / supply drop | отряд / лутвай / сандък / еърдроп | „груз“ reads Russian |
 | rarity | Обикновен / Необичаен / Рядък / Епичен / Легендарен (О Н Р Е Л) | |
 | compass | С СИ И ЮИ Ю ЮЗ З СЗ; zone „Зн“ | |
 | place (race) | `RC_PLACE = №%d` | |
@@ -390,3 +390,55 @@ b." „Избери: a, b.“ · "On or off." „Вкл. или изкл.“ · 
 | snippet | фрагмент | |
 | Pitch (sound) / Volume | височина / сила | |
 | Radio lines, soundtrack track names | kept in English | the game's radio VO is English; „Говорител:“ prefix for announcer lines |
+
+## Settled by the validator review
+
+| English | Bulgarian | Note |
+|---|---|---|
+| shotgun / auto shotgun | помпа / автоматична помпа | „пушка“ reads as any rifle; M3 „Помпа M3“, XM1014 „Автоматична помпа XM1014“ |
+| panic (bots) | се паникьосват | never „панират“ (that's breading food) |
+| rebel | се бунтуват | reflexive |
+| hound | хрътка | |
+| zombie | зомби (neuter) | „първото зомби“, „едно зомби“, „зомбитата“ |
+| smoke grenade | смоук | not „Димка“ |
+| rock the vote (verb) | пусни rtv | never an English verb phrase in a Bulgarian sentence |
+| bind a key to X | биндни клавиш на X | verb, not „бинд на клавиш към“ |
+| Welcome page (the app page) | Приветствие | short for the sidebar; in-game setting stays „Екран за добре дошли“ |
+| Welcome, %s / Welcome | Здравей, %s / Добре дошли | not „Добре дошъл“ |
+| UI card | rephrase („при всеки режим“), view toggle „Плочки“ | „карта“ means a game map |
+| Not affiliated with | Не е свързан с | „Няма връзка с“ is the network-error wording |
+| isn't listening (network) | не приема връзки | not „не слуша“ |
+| friends reach this computer | приятелите се свързват с този компютър | |
+| stays with the owner / you | остава само при собственика / при теб | „остава за“ = is left for |
+| Update by itself (switch) | Автоматично обновяване | not the imperative „Обновявай сам“ |
+| Ban X? They're kicked | Бан за X? Веднага получава и кик / Ако играе, получава и кик | no „Кикнат е“ |
+| X was kicked / moved / is down (in game) | X получи кик / X отива при зрителите / X падна | no participles agreeing with a player name |
+| copy it yourself | копирай ръчно | no „сам“ for the user |
+| You're asked before it installs | Преди инсталиране ще се поиска потвърждение | |
+| bans (plural) / ban (verb) | банове / банна, баннеш, банне | never „бани“ |
+| kick (verb, imperfective) | киква, кикват | not „кика“ |
+| announcer | говорител | not „коментатор“ |
+| compiled away | изчезват при компилирането | |
+| leak (sentence) | картата има теч (leak) | not „картата тече“ |
+| Sore loser / Lagger | Не може да губи / Лагващ | |
+| Viewer (pin) | Гледащ, „Само гледащия“ | „Зрител“ stays Spectator |
+| NPC | neuter (NPC-то) | |
+| weather | атмосферно време | „време“ alone clashes with time |
+| render amount / glow | непрозрачност (renderamt) / светене | |
+| Holds (collection type) / Item(s) (array) | Съдържа / Елемент(и) | |
+| Key (keyboard) / key (data) | клавиш / ключ | |
+| Map (key→value) | Речник | on map~ nodes |
+| refused | се отхвърля | not „се отказва“ (gives up) |
+| clear line (between points) | пряка видимост | |
+| scope / armory | оптика / арсенал | |
+| Gag Chat / God Mode | Гагни в чата / God mode (безсмъртие) | |
+| choices | варианти (named options); FGD „възможни стойности (choices)“ | never „избори“ (elections) |
+| tier | ниво | „тир“ reads as a truck |
+| hosts (people) / map makers | хостове / мапъри | |
+| spawner | спаунер (спаунери) | |
+| precache | предзареждане | |
+| alt fire (+attack2) | алтернативна стрелба | |
+| wallbang / one tap | уолбенг (стрелба през стени) / уан тап | |
+| texture across / down | хоризонтално / вертикално | |
+| spiral staircase | вито стълбище | |
+| Discard changes | „Не ги запазвай“; question „Да отхвърлиш…“ | |

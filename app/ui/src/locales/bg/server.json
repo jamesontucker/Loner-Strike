@@ -1,6 +1,6 @@
 {
   "admins": {
-    "bansForASetTime": "Баните за определено време искат играта да работи. Перманентният бан работи винаги.",
+    "bansForASetTime": "Временните банове искат играта да работи. Перманентният бан работи винаги.",
     "couldntRead": "Не можа да се прочете {{kind}} ({{reason}}).",
     "couldntReadTheServersUsers": "Не можа да се прочете users.ini на сървъра ({{reason}}).",
     "couldntSaveTheAdminList": "Списъкът с админи не можа да се запази ({{reason}}).",
@@ -8,14 +8,14 @@
     "couldntWriteUsersIni": "Не можа да се запише users.ini ({{reason}}).",
     "donateLinkWebAddress": "Линкът за дарения трябва да е уеб адрес, започващ с https:// (без кавички и интервали).",
     "isntSteamidIpAddress": "Това не е SteamID или IP адрес.",
-    "isntSteamidLooksLike": "Това не е SteamID. Изглежда така: STEAM_0:1:12345. LAN и бот ID-та не могат да се ползват.",
-    "isntSteamidLooksLikeSteam": "Това не е SteamID. Изглежда така: STEAM_0:1:12345. LAN и бот ID-та не могат да се банват.",
+    "isntSteamidLooksLike": "Това не е SteamID. Трябва да е от вида STEAM_0:1:12345. LAN и бот ID-та не могат да се ползват.",
+    "isntSteamidLooksLikeSteam": "Това не е SteamID. Трябва да е от вида STEAM_0:1:12345. LAN и бот ID-та не могат да се банват.",
     "noGameFound": "Не е намерена игра.",
-    "noGameRunning": "Не работи игра.",
+    "noGameRunning": "Няма пусната игра.",
     "someoneSteamidAlreadyList": "Някой с този SteamID вече е в списъка.",
     "supportersCanHonoredYour": "Поддръжниците могат да бъдат отличени на сървърите ти, след като ги регистрираш („Общо управление“ › „Роли в Loner-Strike“).",
     "supportersOnALinuxServer": "Поддръжниците на Linux сървър идват от собствената му услуга за общо управление.",
-    "thatEndDateIsntA": "Тази крайна дата не е истинска дата.",
+    "thatEndDateIsntA": "Тази крайна дата не е валидна.",
     "thatHasCharactersTheGames": "Това съдържа знаци, които конзолата на играта не приема.",
     "theGameDidntAcceptLoner": "Играта не прие паролата за конзолата на Loner-Strike. Рестартирай картата веднъж."
   },
@@ -193,10 +193,10 @@
     "wordCantStart": "Дума не може да започва с ;."
   },
   "connect": {
-    "routerDidntAnswerUpnp": "Рутерът ти не отговори. Може UPnP да е изключен в настройките му: пренасочи порта сам или използвай виртуална LAN мрежа.",
+    "routerDidntAnswerUpnp": "Рутерът ти не отговори. Може UPnP да е изключен в настройките му: пренасочи порта ръчно или използвай виртуална LAN мрежа.",
     "routerDidntSayInternet": "Рутерът ти не каза какъв е интернет адресът му. Пробвай playit.gg.",
     "routerDidntSayInternetAddress": "Рутерът ти не каза какъв е интернет адресът му.",
-    "routerRefusedOpenPort": "Рутерът ти отказа да отвори порта ({{reason}}). Пренасочи TCP {{port}} към този компютър сам или използвай виртуална LAN мрежа.",
+    "routerRefusedOpenPort": "Рутерът ти отказа да отвори порта ({{reason}}). Пренасочи ръчно TCP {{port}} към този компютър или използвай виртуална LAN мрежа.",
     "yourRouterDidntAnswerUpnp": "Рутерът ти не отговори. Може UPnP да е изключен в настройките му или да не се поддържа. Пробвай playit.gg.",
     "yourRouterRefusedToOpen": "Рутерът ти отказа да отвори порта ({{reason}}). Пробвай playit.gg."
   },
@@ -251,12 +251,12 @@
     "inviteWasAlreadyUsed": "Тази покана вече е използвана, отменена или е изтекла.",
     "ipv6AddressesCantUsed": "IPv6 адреси още не могат да се ползват за споделяне. Използвай IPv4 адрес, име на хост или https:// адрес на тунел.",
     "isntSteamIDLooksLike": "Това не е SteamID. Изглежда така: STEAM_0:1:12345.",
-    "lonerStrikeIsntListening": "Loner-Strike не слуша.",
+    "lonerStrikeIsntListening": "Loner-Strike не приема връзки.",
     "moderatorsCantKickUnknown": "Модераторите не могат да кикнат играч, чийто SteamID още не е известен. Опитай пак след малко или помоли админ.",
     "ownerHasntSetPublic": "Собственикът не е задал публичен адрес за играта. Помоли го да зададе („Преглед“, „Публичен адрес“).",
     "ownersLonerStrikeAnswered": "Loner-Strike на собственика отговори странно.",
     "ownersLonerStrikeRefused": "Loner-Strike на собственика отказа.",
-    "ownersLonerStrikeSent": "Loner-Strike на собственика прати адрес, който не е адрес.",
+    "ownersLonerStrikeSent": "Loner-Strike на собственика прати невалиден адрес.",
     "ownersLonerStrikeSent2": "Loner-Strike на собственика прати парола, която играта не може да ползва.",
     "pickAdminModerator": "Избери админ или модератор.",
     "pickPort102465535": "Избери порт от 1024 до 65535, който не е игрови порт (27015 до 27020).",
@@ -267,12 +267,12 @@
       "moderatorsKickSlapAndSlay": "Тук модераторите кикват, шамаросват и убиват по SteamID (STEAM_0:1:12345). За играч в играта използвай страницата „Играчи“.",
       "moderatorsSendCommandsWithoutQuotes": "Модераторите пращат команди без кавички.",
       "oneCommandAtATime": "По една команда наведнъж (без ;).",
-      "passwordsKeysStayServers": "Паролите и ключовете остават за собственика на сървъра.",
+      "passwordsKeysStayServers": "Паролите и ключовете остават само при собственика на сървъра.",
       "plainLettersNumbersSymbols": "Могат да се пращат само обикновени букви, цифри и символи.",
       "startWithTheCommandsPlain": "Започни с името на командата (без кавички).",
       "thatCommandCantBeSent": "Тази команда не може да се прати."
     },
-    "sayWhereFriendsReach": "Първо кажи откъде приятелите стигат до този компютър.",
+    "sayWhereFriendsReach": "Първо попълни „Как приятелите се свързват с този компютър“.",
     "serverDidntAnswerRunning": "Сървърът не отговори. Провери дали работи.",
     "serverIsntSetUp": "Сървърът още не е инсталиран.",
     "sharingCertificateDamaged": "Сертификатът за споделяне е повреден ({{reason}}).",
@@ -378,7 +378,7 @@
       "lineExpectedTextQuotes": "Ред {{line}}: очаква се текст в кавички.",
       "lineExpectedTheKeysType": "Ред {{line}}: очаква се типът на ключа.",
       "lineFlagMustNumber": "Ред {{line}}: флагът трябва да е число.",
-      "listChoicesNeverClosed": "Списък с избори никъде не е затворен."
+      "listChoicesNeverClosed": "Списък с възможни стойности (choices) никъде не е затворен."
     },
     "history": {
       "fileCalledAlready": "Там вече има файл с име {{file}}.",
@@ -412,7 +412,7 @@
       "thisMapFileIsToo": "Този .map файл е твърде голям за отваряне."
     },
     "ops": {
-      "aFaceCollapsed": "Една стена се срина.",
+      "aFaceCollapsed": "Една стена се сви до нула.",
       "cylinderNeedsBetweenSides": "Цилиндърът има нужда от 3 до 64 страни.",
       "faceCantGoFar": "Стената не може да отиде толкова далеч: бръшът ще се обърне наопаки.",
       "faceCantGoThatFar": "Стената не може да отиде толкова далеч.",
@@ -528,7 +528,7 @@
     "unknownServer": "Непознат сървър."
   },
   "game": {
-    "offline": "Няма заредена игра. Пусни една от „Играй“.",
+    "offline": "Няма заредена игра. Пусни игра от „Играй“.",
     "serverUsingGamesPort": "Сървърът „{{name}}“ ползва порта на твоята игра ({{port}}). Спри го, за да хостваш от играта си.",
     "theGameIsRunningBut": "Играта работи, но Loner-Strike не отговаря в нея. Рестартирай картата; ако не помогне, отвори „Модове“ и натисни „Поправи“."
   },
@@ -647,7 +647,7 @@
     "pickAnAmxModX": "Избери плъгин за AMX Mod X: .amxx файл или изходния му .sma код.",
     "pluginIsntOneAdded": "Този плъгин не е добавен от теб.",
     "renameTheFileToUse": "Първо преименувай файла само с букви, цифри, - и _.",
-    "theresAlreadyAPluginCalled": "Вече има плъгин {{name}}.amxx, който не си добавил тук. Преименувай твоя, за да го добавиш."
+    "theresAlreadyAPluginCalled": "Вече има плъгин {{name}}.amxx, който не е добавен от теб. Преименувай твоя, за да го добавиш."
   },
   "prefs": {
     "badAddress": "Този адрес не може да се отвори.",
@@ -660,8 +660,8 @@
     "unknownSection": "Непознат раздел."
   },
   "remote": {
-    "appsSetupScriptMissing": "На инсталационния скрипт на приложението му липсва част.",
-    "couldntConnectCheckMachine": "Не можа да се свърже с {{host}} ({{reason}}). Провери дали машината работи.",
+    "appsSetupScriptMissing": "В инсталационния скрипт на приложението липсва част.",
+    "couldntConnectCheckMachine": "Няма връзка с {{host}} ({{reason}}). Провери дали машината работи.",
     "couldntFind": "{{host}} не е намерен.",
     "couldntFindCheckTheAddress": "{{host}} не е намерен. Провери адреса.",
     "couldntKeepCopyFixed": "Не можа да се запази копие на поправения Ham Sandwich ({{details}}).",
@@ -773,7 +773,7 @@
     "folderIsntThere": "Тази папка я няма.",
     "gameIsntCrossOverBottle": "Играта не е в бутилка на CrossOver.",
     "gameIsntInstalled": "Тази игра не е инсталирана.",
-    "gameServerCantUse": "Игровият сървър не може да ползва папка, в чийто път има ударения или други специални букви. Избери такава с обикновени латински букви, например C:\\Loner-Strike.",
+    "gameServerCantUse": "Игровият сървър не може да ползва папка, в чийто път има кирилица, ударения или други специални знаци. Избери такава само с латински букви, например C:\\Loner-Strike.",
     "gamesOwnFilesCouldnt": "Собствените файлове на играта не можаха да се прочетат.",
     "giveServerName": "Дай име на сървъра.",
     "isntServerFolderLoner": "Това не е папка на сървър, която Loner-Strike може да ползва.",
@@ -784,7 +784,7 @@
     "macServersHaveInside": "На Mac сървърите трябва да са в същата бутилка на CrossOver като играта (в нейната папка drive_c).",
     "machineCounterStrikeServer": "Тази машина е {{arch}}. Сървърът на Counter-Strike работи само на x86 машини (AMD или Intel).",
     "noCounterStrike1": "Там няма папка на Counter-Strike 1.6 или Condition Zero.",
-    "onlyServerWhoseSetup": "Нов опит може само за сървър, чиято инсталация не е завършила.",
+    "onlyServerWhoseSetup": "Нов опит е възможен само за сървър, чиято инсталация не е завършила.",
     "peopleArePlayingRestart": "На него играят хора. Рестартирай машината, когато излязат.",
     "pickCS16": "Избери CS 1.6 или Condition Zero.",
     "pickCounterStrike1": "Избери Counter-Strike 1.6 или Condition Zero.",
@@ -855,20 +855,20 @@
       "lonerStrikesFilesAreIncomplete": "Файловете на Loner-Strike са непълни ({{file}}: {{reason}}).",
       "lonerStrikesFilesIncomplete": "Файловете на Loner-Strike са непълни (quake звуци: {{reason}}).",
       "theCompilerStoppedPartWay": "Компилаторът спря по средата на {{path}}; нов опит.",
-      "unknownAnnouncer": "Непознат коментатор.",
+      "unknownAnnouncer": "Непознат говорител.",
       "yourChangesToWereReplaced": "Промените ти в {{path}} са заменени с версията от това издание; твоята се пази в „Настройки“, „Резервни копия и версии по подразбиране“."
     },
     "couldntMakeWorkFolder": "Работната папка не можа да се създаде ({{reason}}).",
     "fetch": {
       "couldntMakeTheDownloadFolder": "Папката за изтегляне {{cache}} не можа да се създаде ({{reason}}).",
-      "downloadIsntFileLoner": "Изтегленото {{what}} не е файлът, с който е тестван Loner-Strike, затова инсталацията спря, за да пази играта ти. Провери за обновление на Loner-Strike в „Настройки“ или опитай пак по-късно.",
+      "downloadIsntFileLoner": "Изтегленият файл за {{what}} не е този, с който е тестван Loner-Strike, затова инсталацията спря, за да пази играта ти. Провери за обновление на Loner-Strike в „Настройки“ или опитай пак по-късно.",
       "downloading": "Изтегляне на {{what}}",
       "downloadingMb": "Изтегляне на {{what}} ({{done}} МБ)",
       "downloadingOfMb": "Изтегляне на {{what}} ({{done}} от {{size}} МБ)",
       "downloadingTryingAgain": "Изтегляне на {{what}} (нов опит)"
     },
     "foundation": {
-      "theDownloadIsMissingA": "В изтегления {{what}} липсва файл, нужен на Loner-Strike ({{file}}).",
+      "theDownloadIsMissingA": "В изтеглянето на {{what}} липсва файл, нужен на Loner-Strike ({{file}}).",
       "unpacking": "Разархивиране на {{what}}"
     },
     "gameIsntHalfLife": "Тази игра я няма в тази папка на Half-Life.",
@@ -928,11 +928,11 @@
       "couldntMakeFolderWhy": "Папката за {{what}} не можа да се създаде ({{reason}}).",
       "couldntStartLlamaServer": "llama-server не можа да се стартира ({{reason}}).",
       "couldntUnpackLlamaCpp": "llama.cpp не можа да се разархивира ({{reason}}).",
-      "downloadIsntFileLoner": "Изтегленото {{what}} не е файлът, който Loner-Strike очаква (променен е при източника), затова не е запазено.",
+      "downloadIsntFileLoner": "Изтегленият файл за {{what}} не е този, който Loner-Strike очаква (променен е при източника), затова не е запазен.",
       "llamaCppDownloadMissing": "В изтегления llama.cpp липсва llama-server."
     },
     "smarterChatDoesntRun": "„Разговор с ИИ“ още не работи на такъв компютър.",
-    "tooSlowSoAWritten": "Твърде бавно, затова би се ползвала написана реплика.",
+    "tooSlowSoAWritten": "Твърде бавно – ще се ползва готова реплика.",
     "typeSomethingFirst": "Първо напиши нещо."
   },
   "sounds": {
@@ -958,7 +958,7 @@
   },
   "tools": {
     "assetimport": {
-      "addedToYourGame": "{{next}} е добавен в играта ти.",
+      "addedToYourGame": "Добавено в играта ти: {{next}}.",
       "couldntReadTheFile": "Файлът не можа да се прочете ({{reason}}).",
       "fileIsntMore": "Този файл вече го няма.",
       "fileIsntProjectsFolder": "Този файл не е в папката на проекта.",
@@ -1015,7 +1015,7 @@
       "savedAreaNames_other": "Запазени {{count}} имена на области.",
       "thatsPlacesNavHold": "Това са {{places}} места; nav файлът побира {{max}}.",
       "theNavCouldntBeSaved": "Nav файлът не можа да се запази в папката с карти ({{reason}}).",
-      "theNewNavDidntCome": "Новият nav не се прочете обратно същият. Нищо не е запазено.",
+      "theNewNavDidntCome": "Новият nav не излезе същият при повторното прочитане. Нищо не е запазено.",
       "theNewNavDidntRead": "Новият nav не се прочете обратно ({{reason}}). Нищо не е запазено."
     },
     "community": {
@@ -1052,12 +1052,12 @@
       "noFileAppCanInstall": "На страницата няма файл, който приложението може да инсталира.",
       "noneOfThePagesFiles": "Нито един от файловете на страницата не е пакетът, който приложението създаде. Качи този zip (непроменен), изчакай GameBanana да го провери и опитай пак.",
       "onGamebananasTechnicalTabUnder": "В раздела Technical на GameBanana, под Tags, добави Custom Tag със стойност {{tag}} (заглавието може да остане празно), после натисни + и запази. След това опитай пак.",
-      "onlyOwnPrefabs": "Могат да се публикуват само префаби, които си направил (или добавил).",
+      "onlyOwnPrefabs": "Могат да се публикуват само префаби, направени (или добавени) от теб.",
       "pageDoesntCarryLoner": "Тази страница няма етикета на Loner-Strike, затова не се инсталира оттук. Използвай „Още съдържание“.",
       "pasteLinkGamebananaPage": "Постави линка към страницата си в GameBanana (gamebanana.com/mods/…).",
       "pickMapsProjectEditable": "Избери проекта на картата за редактируемия ѝ изходник (или го изключи).",
       "pickWhatsWrong": "Избери какво не е наред.",
-      "prefabsMadeAddedPublished": "Могат да се публикуват само префаби, които си направил (или добавил), не стартовите.",
+      "prefabsMadeAddedPublished": "Могат да се публикуват само префаби, направени (или добавени) от теб, не стартовите.",
       "remixFolderCouldntFound": "Папката на ремикса не е намерена.",
       "sayMadeGamebananaName": "Кажи кой го е направил (името ти в GameBanana).",
       "shotDamaged": "Скрийншотът е повреден.",
@@ -1134,7 +1134,7 @@
       "couldntWriteMapCompiler": "Картата не можа да се запише за компилатора ({{reason}}).",
       "crossoverIsntInstalledInApplications": "CrossOver не е инсталиран в „Програми“. Компилаторът работи през него, като играта.",
       "mapHasNoBrushes": "Картата още няма бръшове. Първо начертай стая.",
-      "mapLeaksSoCant": "Картата тече, затова не може да се довърши. Затвори дупката, през която минава червената линия, и компилирай пак.",
+      "mapLeaksSoCant": "Картата има теч (leak), затова не може да се довърши. Затвори дупката, през която минава червената линия, и компилирай пак.",
       "sdhltDownloadIsntFile": "Изтегленият SDHLT не е файлът, с който е тестван Loner-Strike, затова не е използван. Опитай пак по-късно.",
       "sdhltsLinuxDownloadMissing": "В изтегления SDHLT за Linux липсват някои програми, затова не е използван.",
       "sdhltsLinuxProgramsDidnt": "Linux програмите на SDHLT не съвпаднаха с файла, с който е тестван Loner-Strike, затова не са използвани. Опитай пак по-късно.",
@@ -1149,7 +1149,7 @@
       "couldntNoteWhereItCame": "Не можа да се отбележи откъде идва ({{reason}}).",
       "couldntSaveThePreview": "Прегледът не можа да се запази ({{reason}}).",
       "downloadHasNoCreature": "В това изтегляне няма същество (creatures/creatures.ini).",
-      "madeOwnCopyShare": "Създадено е {{name}}, твое копие на {{name2}}. Сподели го, когато го направиш свое.",
+      "madeOwnCopyShare": "Създадено: {{name}} – твое копие на {{name2}}. Сподели го, когато го направиш свое.",
       "noTypeCalledCreatures": "Сред съществата ти няма тип с име {{name}}. Първо го запази в Студиото за същества."
     },
     "creaturepack": {
@@ -1217,7 +1217,7 @@
       "isntGameFolder": "Това не е папка на игра.",
       "isntPageFileNote": "Това не е страница или файл за отбелязване.",
       "mapIsntComputer": "Тази карта не е на този компютър.",
-      "sayHowYouGotPermission": "Кажи как си получил разрешение (кой е казал да, къде, кога)."
+      "sayHowYouGotPermission": "Кажи как получи разрешение (кой каза „да“, къде, кога)."
     },
     "demos": {
       "couldntCopyDemoGame": "Демото не можа да се копира в играта ти ({{reason}}).",
@@ -1226,7 +1226,7 @@
       "couldntRenameWhy": "Не можа да се преименува ({{reason}}).",
       "couldntShowTheFolder": "Папката не можа да се покаже ({{reason}}).",
       "deleted": "Изтрито: {{name}}.",
-      "demoRecordedIsntGame": "Това демо е записано на {{map}}, която я няма в играта ти. Първо вземи картата („Карти“ или „Още съдържание“), после го гледай.",
+      "demoRecordedIsntGame": "Това демо е записано на картата {{map}}, която липсва в играта ти. Първо вземи картата („Карти“ или „Още съдържание“), после го гледай.",
       "demosNameMapCant": "Името или картата на това демо не може да се ползва за файл.",
       "gameAlreadyDifferentDemo": "Играта ти вече има друго демо с име {{name}}. Първо преименувай едното.",
       "hltvMayStillBeRecording": "Може HLTV още да записва това демо. Първо спри HLTV на сървъра.",
@@ -1289,7 +1289,7 @@
         "brushes_other": "{{class}} #{{entity}} ({{count}} бръша)",
         "clipnodesFix": "Покрий детайлните обекти с CLIP бръш и ги направи func_illusionary (или func_detail със zhlt_noclip 1); опрости наклонените и кръглите бръшове, които играчите докосват.",
         "edictsName": "Едикти в началото (оценка)",
-        "edictsWhat": "ентитита, които живеят в играта (светлините без име и func_detail се компилират), плюс 32 играчи",
+        "edictsWhat": "ентитита, които остават в играта (светлините без име и func_detail изчезват при компилирането), плюс 32 играчи",
         "entitiesFix": "По-малко ентитита или по-къси ключове.",
         "entitiesName": "Ентитита",
         "entitiesWhat": "всяко ентити в картата, заедно със света",
@@ -1299,13 +1299,13 @@
         "geometryFix": "Вържи малките детайли към func_detail, за да не разделят листата на света; по-малко страни на кръглите форми; NULL на стените, които никой не вижда.",
         "lightingFix": "По-голям мащаб на текстурата на големите стени (по-малко семпли в lightmap); NULL или SKY на стените, които никой не вижда.",
         "liveEdictsFix": "По-малко живи ентитита: светлините без име, func_detail и func_group не се броят; env_sprite, cycler_sprite и ambient_generic се броят всяко.",
-        "liveEntitiesFix": "Светлините без име се компилират; ползвай по-малко помощници info_ и env_ или един multi_manager за много цели.",
+        "liveEntitiesFix": "Светлините без име изчезват при компилирането; ползвай по-малко помощници info_ и env_ или един multi_manager за много цели.",
         "liveModelsFix": "Слей func_wall-овете, които никога не се движат и не се променят, в един (или ги направи func_detail); всяка врата, тригер и чупещ се обект е един модел.",
         "liveTexturesFix": "Замени рядко ползваните текстури с такива, които вече са в картата („Редактиране“ > „Намери и замени“).",
         "modelsFix": "Слей func_wall-овете, които никога не се движат и не се променят, в един или ги направи func_detail.",
         "modelsName": "Бръш ентитита (модели)",
         "modelsWhat": "всяко бръш ентити е модел, плюс светът (func_detail и func_group не са)",
-        "texinfoFix": "По-малко различни подравнявания на текстури: „Прилепи към мрежата“ и еднакъв мащаб на съседните стени.",
+        "texinfoFix": "По-малко различни подравнявания на текстури: „Прилепи към мрежата“ и еднакъв мащаб на стените с еднаква текстура.",
         "texturesFix": "По-малко различни текстури или по-малки; не слагай големи WAD файлове с wadinclude.",
         "texturesName": "Различни текстури",
         "texturesWhat": "всяка текстура, ползвана от стена, броена веднъж",
@@ -1339,7 +1339,7 @@
         "mapStillUsesPlacesDelete_other": "Картата още ползва {{file}} ({{count}} места). Да се изтрие ли въпреки това?",
         "otherProjectsFolderMayUse_one": "{{count}} друг проект в тази папка може също да го ползва; обновен е само отвореният.",
         "otherProjectsFolderMayUse_other": "{{count}} други проекта в тази папка може също да го ползват; обновен е само отвореният.",
-        "thatOneIsYoursAlready": "Той вече е твой.",
+        "thatOneIsYoursAlready": "Това вече е твое.",
         "thatsWhereItIsAlready": "Вече е там.",
         "theGameHasItsOwn": "Играта има собствен {{file}}: избери друго име.",
         "theresAAlreadyPickAnother": "Вече има {{name}}. Избери друго име.",
@@ -1642,7 +1642,7 @@
       "drawnSprayWasntPNG": "Нарисуваният спрей не беше PNG.",
       "nothingToSave": "Няма какво да се запази.",
       "savedDesignsTakeMb": "Запазените ти дизайни заемат {{maxMb}} МБ – максимумът. Първо изтрий някои.",
-      "sprayInstalledPressGame": "Спреят е инсталиран. Натисни T в играта, за да го пръснеш.",
+      "sprayInstalledPressGame": "Спреят е инсталиран. Натисни T в играта, за да го спрейнеш.",
       "thatDesignsFileIsDamaged": "Файлът на този дизайн е повреден.",
       "thatPictureIsTooBig": "Тази картинка е твърде голяма ({{size}} МБ). Избери такава под {{maxMb}} МБ.",
       "theDrawnSprayIsToo": "Нарисуваният спрей е твърде голям.",
@@ -1662,7 +1662,7 @@
       "aPictureCouldntBeRead": "Една картинка не можа да се прочете.",
       "clearColorIsntColor": "Прозрачният цвят не е цвят (#rrggbb).",
       "colorIsntColorRrggbb": "Цветът не е цвят (#rrggbb).",
-      "isntPictureSpriteMaker": "Това не е картинка, която създаването на спрайтове чете. Използвай PNG, JPEG, BMP, TGA или WebP.",
+      "isntPictureSpriteMaker": "Това не е картинка, която „Създаване на спрайтове“ може да прочете. Използвай PNG, JPEG, BMP, TGA или WebP.",
       "pickARenderFormatNormal": "Избери формат на рендиране: normal, additive, index alpha или alpha test.",
       "pickHowFaces": "Избери накъде гледа: от 0 до 4.",
       "pickHowPicturesFitContain": "Избери как се побират картинките: contain, cover или stretch.",
@@ -1673,7 +1673,7 @@
     "studio": {
       "couldntDeleteGraph": "Графът не можа да се изтрие ({{reason}}).",
       "couldntDeleteLibraryItem": "Елементът от библиотеката не можа да се изтрие ({{reason}}).",
-      "couldntDeleteSnippet": "Сниппетът не можа да се изтрие ({{reason}}).",
+      "couldntDeleteSnippet": "Фрагментът не можа да се изтрие ({{reason}}).",
       "couldntGetDebuggerReady": "Дебъгерът не можа да се подготви ({{reason}}).",
       "couldntInstallMode": "Режимът не можа да се инсталира ({{reason}}).",
       "couldntInstallPlugin": "Плъгинът не можа да се инсталира ({{reason}}).",
@@ -1683,7 +1683,7 @@
       "couldntRemoveMode": "Режимът не можа да се премахне ({{reason}}).",
       "couldntSaveGraph": "Графът не можа да се запази ({{reason}}).",
       "couldntSaveLibrary": "Не можа да се запази в библиотеката ({{reason}}).",
-      "couldntSaveSnippet": "Сниппетът не можа да се запази ({{reason}}).",
+      "couldntSaveSnippet": "Фрагментът не можа да се запази ({{reason}}).",
       "couldntWriteCode": "Кодът не можа да се запише ({{reason}}).",
       "couldntWritePlugin": "Плъгинът не можа да се запише ({{reason}}).",
       "debug": {
@@ -1729,10 +1729,10 @@
       "history": {
         "couldntKeepTheVersionHistory": "Историята на версиите не можа да се запази ({{reason}})."
       },
-      "isntGameModeStudio": "Това не е сниппет от Студиото за режими.",
+      "isntGameModeStudio": "Това не е фрагмент от Студиото за режими.",
       "isntGameModeStudio2": "Това не е елемент от библиотеката на Студиото за режими (или е от по-ново приложение).",
       "isntLibraryItem": "Това не е елемент от библиотеката.",
-      "isntSnippet": "Това не е сниппет.",
+      "isntSnippet": "Това не е фрагмент.",
       "kit": {
         "couldntKeepTheModesMap": "Комплектът карти на режима не можа да се запази ({{reason}}).",
         "modeMapKitIsnt": "Този комплект карти на режим не може да се ползва от това приложение: полетата на един маркер не могат да се прочетат.",
@@ -1760,10 +1760,10 @@
         "thisModeHasNoSetting": "Този режим няма настройка с име {{take}}.",
         "tooManySettingsAtOnce": "Твърде много настройки наведнъж."
       },
-      "snippetHasProblem": "Този сниппет има проблем: {{reason}}",
-      "snippetNeedsNameUp": "Сниппетът има нужда от име (до 40 букви, цифри, интервали или обикновена пунктуация) и кратко описание.",
-      "snippetTooBig": "Този сниппет е твърде голям.",
-      "snippetsId224": "ID на сниппет е от 2 до 24 малки букви, цифри или _.",
+      "snippetHasProblem": "Този фрагмент има проблем: {{reason}}",
+      "snippetNeedsNameUp": "Фрагментът има нужда от име (до 40 букви, цифри, интервали или обикновена пунктуация) и кратко описание.",
+      "snippetTooBig": "Този фрагмент е твърде голям.",
+      "snippetsId224": "ID на фрагмент е от 2 до 24 малки букви, цифри или _.",
       "tables": {
         "modeMostDataTables": "Режимът може да има най-много {{max}} таблици с данни.",
         "theDataTablesHaveCells": "Таблиците с данни имат общо {{cells}} клетки; режимът побира най-много {{max}}. Раздели данните или дръж по-малко редове."

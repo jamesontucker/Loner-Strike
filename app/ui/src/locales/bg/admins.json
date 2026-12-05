@@ -99,15 +99,15 @@
     "aTimedBanAlsoEnds": " Временният бан изтича и ако сървърът се рестартира.",
     "ban": "Бан",
     "banned": "Банат",
-    "banForMinutes_one": "Бан за {{player}} за {{count}} минута? Кикнат е, ако играе.",
-    "banForMinutes_other": "Бан за {{player}} за {{count}} минути? Кикнат е, ако играе.",
-    "banForHours_one": "Бан за {{player}} за {{count}} час? Кикнат е, ако играе.",
-    "banForHours_other": "Бан за {{player}} за {{count}} часа? Кикнат е, ако играе.",
-    "banForDays_one": "Бан за {{player}} за {{count}} ден? Кикнат е, ако играе.",
-    "banForDays_other": "Бан за {{player}} за {{count}} дни? Кикнат е, ако играе.",
-    "banForWeeks_one": "Бан за {{player}} за {{count}} седмица? Кикнат е, ако играе.",
-    "banForWeeks_other": "Бан за {{player}} за {{count}} седмици? Кикнат е, ако играе.",
-    "banForGood": "Перманентен бан за {{player}}? Кикнат е, ако играе."
+    "banForMinutes_one": "Бан за {{player}} за {{count}} минута? Ако играе, получава и кик.",
+    "banForMinutes_other": "Бан за {{player}} за {{count}} минути? Ако играе, получава и кик.",
+    "banForHours_one": "Бан за {{player}} за {{count}} час? Ако играе, получава и кик.",
+    "banForHours_other": "Бан за {{player}} за {{count}} часа? Ако играе, получава и кик.",
+    "banForDays_one": "Бан за {{player}} за {{count}} ден? Ако играе, получава и кик.",
+    "banForDays_other": "Бан за {{player}} за {{count}} дни? Ако играе, получава и кик.",
+    "banForWeeks_one": "Бан за {{player}} за {{count}} седмица? Ако играе, получава и кик.",
+    "banForWeeks_other": "Бан за {{player}} за {{count}} седмици? Ако играе, получава и кик.",
+    "banForGood": "Перманентен бан за {{player}}? Ако играе, получава и кик."
   },
   "banList": {
     "bans": "Банове",
@@ -124,7 +124,7 @@
     "unban": "Махни бана",
     "unbanning": "Махане на бана…",
     "unban2": "Да махнеш бана на {{player}}?",
-    "nobodyIsBannedForGood": "Никой не е банат завинаги.",
+    "nobodyIsBannedForGood": "Няма перманентни банове.",
     "bansForASetTime": "Временните банове траят, докато изтекат или сървърът се рестартира, затова не са изредени тук. За да махнеш някой по-рано, рестартирай играта или сървъра.",
     "moderatorsBanForUpTo": " Модераторите банват до седмица; админ или собственикът маха перманентните банове.",
     "unbanned": "Банът е махнат"
@@ -149,10 +149,10 @@
     "whoHasJoinedIsKept": "Кой е влизал се пази от Loner-Strike на собственика, който не го споделя тук.",
     "nobodyHasJoinedYetPeople": "Още никой не е влизал. Хората се появяват тук първия път, когато се свържат.",
     "onlyPeopleJoiningThroughSteam": "Само хората, които влизат през Steam, имат SteamID. В LAN или офлайн игра се показват като STEAM_ID_LAN и не могат да се изреждат, да получават роли или да се банват тук.",
-    "joined_one": " · влязъл {{ago}} · {{count}} посещение",
-    "joined_other": " · влязъл {{ago}} · {{count}} посещения",
-    "lastSeen_one": " · последно видян {{ago}} · {{count}} посещение",
-    "lastSeen_other": " · последно видян {{ago}} · {{count}} посещения"
+    "joined_one": " · влизане {{ago}} · {{count}} посещение",
+    "joined_other": " · влизане {{ago}} · {{count}} посещения",
+    "lastSeen_one": " · последно: {{ago}} · {{count}} посещение",
+    "lastSeen_other": " · последно: {{ago}} · {{count}} посещения"
   },
   "vip": {
     "forDays_one": "{{name}} е VIP за {{count}} ден",
@@ -178,7 +178,7 @@
     "theArmorDefuseKitGrenades": "Бронята, дефюз китът, гранатите и парите, настроени във „VIP и дарения“.",
     "givenAutomatically": "Дава се автоматично",
     "shootsARopeAndPulls": "Изстрелва въже и го дърпа там, където се цели.",
-    "bindAKeyToHook": "Бинд на клавиш към +hook",
+    "bindAKeyToHook": "Биндни клавиш на +hook",
     "oneMoreJumpInMid": "Още един скок във въздуха.",
     "pressJumpAgainInThe": "Натисни скок пак във въздуха",
     "comeBackOnceARound": "Връщане веднъж на рунд след смърт.",

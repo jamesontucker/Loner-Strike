@@ -1,9 +1,9 @@
 {
   "aBot": "Бот",
   "actionsNote": "Кик, бан и мют са на всеки ред.",
-  "aka": "Играл е и като {{names}}.",
-  "akaMore_one": "Играл е и като {{names}} и още {{count}}.",
-  "akaMore_other": "Играл е и като {{names}} и още {{count}}.",
+  "aka": "Други имена: {{names}}.",
+  "akaMore_one": "Други имена: {{names}} и още {{count}}.",
+  "akaMore_other": "Други имена: {{names}} и още {{count}}.",
   "all": {
     "heal": "Излекувай всички",
     "healing": "Лекуване на всички…",
@@ -21,10 +21,10 @@
     "forever": "Перманентен бан"
   },
   "banAsk": {
-    "hour": "Бан за {{name}} за 1 час? Кикнат е веднага. {{more}}",
-    "day": "Бан за {{name}} за 1 ден? Кикнат е веднага. {{more}}",
-    "week": "Бан за {{name}} за 1 седмица? Кикнат е веднага. {{more}}",
-    "forever": "Перманентен бан за {{name}}? Кикнат е веднага. {{more}}"
+    "hour": "Бан за {{name}} за 1 час? Веднага получава и кик. {{more}}",
+    "day": "Бан за {{name}} за 1 ден? Веднага получава и кик. {{more}}",
+    "week": "Бан за {{name}} за 1 седмица? Веднага получава и кик. {{more}}",
+    "forever": "Перманентен бан за {{name}}? Веднага получава и кик. {{more}}"
   },
   "banned": {
     "hour": "Бан за 1 час: {{name}}",
@@ -93,7 +93,7 @@
   "menu": {
     "bring": "Доведи при мен",
     "copySteamId": "Копирай SteamID",
-    "goTo": "Отиди при него",
+    "goTo": "Отиди при играча",
     "heal": "Здраве и броня",
     "help": "Помощ и забава",
     "money": "Дай $16,000",
@@ -141,8 +141,8 @@
   "rolesNotSetUp": "Loner-Strike още не е инсталиран за тази игра, затова ролите нищо не правят.",
   "saveFailed": "Не можа да се запази. Опитай пак.",
   "saving": "Запазване…",
-  "seen_one": "Виждан {{count}} път, за първи път на {{date}}.",
-  "seen_other": "Виждан {{count}} пъти, за първи път на {{date}}.",
+  "seen_one": "{{count}} посещение, първото на {{date}}.",
+  "seen_other": "{{count}} посещения, първото на {{date}}.",
   "selectNote": "Избери някого за god mode, оръжия и телепортиране. Кик, бан, роли и останалото са под … на реда му.",
   "sending": "Пращане…",
   "show": "Покажи",
@@ -168,7 +168,7 @@
   "weapon": "Оръжие",
   "weapons": {
     "armor": "Кевлар и каска",
-    "autoShotgun": "Автоматична пушка",
+    "autoShotgun": "Автоматична помпа",
     "deagle": "Desert Eagle",
     "elites": "Dual Elites",
     "grenades": "Пакет гранати"
@@ -186,8 +186,8 @@
     "removed": "{{name}} пак е обикновен играч",
     "removing": "Махане на ролята на {{name}}…"
   },
-  "copySteamIdFailed": "Не можа да се копира. SteamID-то му е {{steamid}}",
-  "kickedName": "Кикнат: {{name}}",
+  "copySteamIdFailed": "Не можа да се копира. SteamID: {{steamid}}",
+  "kickedName": "Кик: {{name}}",
   "kickingName": "Кик: {{name}}…",
   "banningName": "Бан: {{name}}…",
   "banName": "Бан за {{name}}",

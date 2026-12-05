@@ -2,18 +2,18 @@
   "community": {
     "leaveWithoutSavingYourChanges": "Да излезеш, без да запазиш промените в списъка с думи?",
     "leave": "Излез",
-    "thisGameIsMissingThe": "На тази игра ѝ липсва плъгинът на Loner-Strike за статистика и модерация."
+    "thisGameIsMissingThe": "В тази игра липсва плъгинът на Loner-Strike за статистика и модерация."
   },
   "useBan": {
     "onlyPlayersWithASteamid": "Могат да се банват само играчи със SteamID. LAN играчите и ботовете не могат.",
     "anAdminOrTheOwner": "Админ или собственикът може да го махне в „Банове“.",
     "youCanLiftItUnder": "Можеш да го махнеш в „Банове“.",
     "ban": "Бан",
-    "isBanned": "{{player}} е банат",
+    "isBanned": "{{player}} има бан",
     "banning": "Бан: {{player}}…",
     "aTimedBanAlsoEnds": "Временният бан изтича и ако сървърът се рестартира.",
-    "banWeek": "Бан за {{player}} за седмица? Кикнат е, ако играе. {{note}}",
-    "banGood": "Перманентен бан за {{player}}? Кикнат е, ако играе. {{note}}"
+    "banWeek": "Бан за {{player}} за седмица? Ако играе, получава и кик. {{note}}",
+    "banGood": "Перманентен бан за {{player}}? Ако играе, получава и кик. {{note}}"
   },
   "banButton": {
     "banning": "Банване…",
@@ -49,7 +49,7 @@
     "showMoreLeft_other": "Покажи още (остават {{count}})",
     "updated": "Обновено {{time}}. ",
     "ranksGoByPlayerName": " Ранговете вървят по името на играча, така че смяна на името започва нов запис.",
-    "countGamesAgainstBots": "Броене на игрите срещу ботове",
+    "countGamesAgainstBots": "Игрите срещу ботове се броят",
     "killsAndDeathsAgainstBots": "Убийствата и смъртите срещу ботове се броят в статистиката на всички. Изключи го, за да се класират само игрите между хора. От следващата карта.",
     "startOverClearsEveryPlayers": "Започни отначало<span>Изчиства статистиката и ранга на всеки играч, тук и в /rank и /top15 в играта.</span>",
     "resetting": "Нулиране…",
@@ -76,7 +76,7 @@
   },
   "chatTab": {
     "chatLog": "Лог на чата",
-    "whatPeopleSaidNewestFirst": "Какво са писали хората, най-новото първо, с часа и SteamID-то им. Избери ред, за да мютнеш или банеш автора му.",
+    "whatPeopleSaidNewestFirst": "Какво са писали хората, най-новото първо, с часа и SteamID-то им. Избери ред, за да мютнеш или баннеш автора му.",
     "keepAChatLog": "Води лог на чата",
     "everyChatLineIsKept": "Всеки ред от чата се пази. Най-старите редове отпадат, когато логът расте.",
     "searchNamesSteamidsOrWords": "Търси имена, SteamID или думи",
@@ -95,7 +95,7 @@
     "markingTheReportHandled": "Отбелязване на доклада като обработен…",
     "reopeningTheReport": "Отваряне на доклада пак…",
     "reports": "Доклади",
-    "playersReportSomeoneWithReport": "Играчите докладват някого с /report <name> <какво е станало>. Всеки доклад се показва и като известие на компютъра, на който работи Loner-Strike.",
+    "playersReportSomeoneWithReport": "Играчите докладват някого с /report <име> <какво е станало>. Всеки доклад се показва и като известие на компютъра, на който работи Loner-Strike.",
     "letPlayersReport": "Позволи на играчите да докладват",
     "sayReportInTheGame": "С /report в играта. По един доклад в минута на играч. Админите, които играят, също ги виждат.",
     "noReports": "Няма доклади.",
@@ -173,7 +173,7 @@
     "linkYourSteamAccountTo": "Свържи Steam акаунта си с Discord",
     "onAnyLonerStrikeServer": "На всеки сървър с Loner-Strike напиши <b>/link</b> в чата на играта. Получаваш код като <code>ABCD-EFGH</code>, валиден 10 минути.",
     "inTheDiscord": "В сървъра <link>Discord на Loner-Strike</link> напиши <code>/link code:ABCD-EFGH</code> във всеки канал (не в лично съобщение до бота). Само ти виждаш отговора.",
-    "thatTiesYourDiscordAccount": "Това свързва Discord акаунта ти със SteamID-то ти, едно към едно. Трябва за VIP на поддръжник и за кандидатстване за модератор на сървър. <code>/link</code> самостоятелно в Discord казва с какво си свързан; <code2>/unlink</code2> го отменя. Сървър, който не е регистриран или чийто собственик е затворил Loner-Strike, не може да прави кодове: тогава използвай официален сървър. За да модерираш официален сървър, свържи се на официален сървър."
+    "thatTiesYourDiscordAccount": "Това свързва Discord акаунта ти със SteamID-то ти, едно към едно. Трябва за VIP на поддръжник и за кандидатстване за модератор на сървър. <code>/link</code> самостоятелно в Discord казва с какво си свързан; <code2>/unlink</code2> го отменя. Сървър, който не е регистриран или чийто собственик е затворил Loner-Strike, не може да прави кодове: тогава използвай официален сървър. За да модерираш официален сървър, направи /link на официален сървър."
   },
   "rolesCard": {
     "claimedFinishItInThe": "Регистрирано. Довърши го в Discord-а на Loner-Strike с кода отдолу.",
@@ -204,7 +204,7 @@
     "takeModeratorApplications": "Приемай кандидатури за модератор",
     "playersCanApplyToModerate": "Играчите могат да кандидатстват за модератор на този сървър от Discord-а на Loner-Strike.",
     "letLonerStrikeDiscordModerators": "Нека модераторите в Discord-а на Loner-Strike решават",
-    "applicationsAlsoGoToThe": "Кандидатурите отиват и при модераторите в Discord, които могат да ги одобрят или откажат. Винаги можеш да решиш и сам.",
+    "applicationsAlsoGoToThe": "Кандидатурите отиват и при модераторите в Discord, които могат да ги одобрят или откажат. Винаги можеш да решиш и ти.",
     "honorLonerStrikeSupporters": "Отличавай поддръжниците на Loner-Strike",
     "supportersOnThisServerGet": "Поддръжниците на този сървър получават VIP на поддръжник („Админи“ › „VIP и дарения“). Приложението ти пита само за играчите, които са на него в момента."
   },
@@ -240,14 +240,14 @@
     "decidedBy": "Решено от {{decided_by}}.",
     "theirDiscordDmsAreClosed": "Личните му съобщения в Discord са затворени: прати я по друг начин. Работи веднъж, за неговия SteamID, 24 часа.",
     "theirApplication": "Кандидатурата му",
-    "whenTheyreAround": "Кога е наоколо"
+    "whenTheyreAround": "Кога е на линия"
   },
   "supporterVip": {
     "savingSupporterVip": "Запазване на VIP за поддръжници…",
     "theSupportersVipSettingsDidnt": "Настройките за VIP на поддръжниците не се заредиха",
     "lonerStrikeDidntAnswerIf": "Loner-Strike не отговори. Ако още стартира, изчакай малко и опитай пак.",
     "lonerStrikeSupporters": "Поддръжници на Loner-Strike",
-    "peopleWhoSupportLonerStrike": "Хората, които подкрепят Loner-Strike, получават козметичен VIP на официалните сървъри. Можеш да го признаеш и на твоите: приложението ти пита Loner-Strike само за играчите, които са на сървъра в момента. Никога не дава админ права, екипировка, пари или способности.",
+    "peopleWhoSupportLonerStrike": "Хората, които подкрепят Loner-Strike, получават козметичен VIP на официалните сървъри. Можеш да го даваш и на твоите сървъри: приложението ти пита Loner-Strike само за играчите, които са на сървъра в момента. Никога не дава админ права, екипировка, пари или способности.",
     "offUnlessYouTurnIt": "Изключено, докато не го включиш.",
     "claimTheServerFirstUnder": "Първо регистрирай сървъра в „Общо управление“ › „Роли в Loner-Strike“.",
     "thisIsAnOfficialServer": "Това е официален сървър: поддръжниците винаги получават своя VIP тук.",
@@ -259,7 +259,7 @@
     "reservedSlotsKeptFreeFor": "Резервирани слотове <span>Пазят се свободни за поддръжници и твоите VIP-ове. Ако друг заеме такъв, бива преместен или бот излиза, за да направи място.</span>",
     "reservedSlots": "Резервирани слотове",
     "none": "Без",
-    "joinMessageExample": "„<name>, поддръжник на Loner-Strike, влезе.“",
+    "joinMessageExample": "„<име>, поддръжник на Loner-Strike, влезе.“",
     "supportersLabel": "Поддръжници: {{label}}"
   },
   "timeLeft": {

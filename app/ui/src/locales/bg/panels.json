@@ -192,7 +192,7 @@
   "hp": " · {{hp}} HP",
   "dead": " · мъртъв",
   "attacking": " (атакува)",
-  "dropped": " · хвърли {{drop}}",
+  "dropped": " · падна от {{drop}} ед.",
   "placeNamesNone": "Имена на места (няма)",
   "areaCount_one": "{{count}} област",
   "areaCount_other": "{{count}} области",
