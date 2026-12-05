@@ -30,6 +30,7 @@
 #include <fakemeta>
 #include <hamsandwich>
 #include <ls_lang>
+#include <ls_motd>
 
 // gm_community: true for chat that never shows (muted player, filtered out)
 native gm_chat_blocked(id, const text[])
@@ -51,6 +52,7 @@ native gm_chat_blocked(id, const text[])
 #define TASK_MONEY       4500
 #define TASK_EDICTS   4900
 #define TASK_PAUSE    5000
+#define TASK_RECLAIM  5100
 
 // Help pages are shown as an HTML MOTD: the page's text, escaped, between these (kept in step
 // with scripts/help-pages-check.py, which checks every page fits the MOTD in every language)
@@ -460,6 +462,10 @@ new g_NoFitMode[32]               // ... that mode
 new g_NavPolls
 
 new g_CfgDir[128], g_DataDir[128]
+// the Owner's claim from their own copy of the game (claim_owner)
+#define OWNER_FLAGS "abcdefghijklmnopqrstu"
+#define CLAIM_SECS 900
+new bool:g_Claimed[MAX_PLAYERS + 1]
 new g_pWeapons, g_pBotWeapons, g_pInfAmmo, g_pHsOnly, g_pLoadout
 new g_pGGOrder, g_pZPSpecials, g_pNoBomb, g_pImpacts, g_pNadeTrail
 new bool:g_Recording, g_DemoName[64]
@@ -2758,10 +2764,88 @@ public fw_prethink(id)
 public client_putinserver(id)
 {
 	g_God[id] = g_Noclip[id] = false
+	ls_motd_putinserver(id)
+	// (admin.amxx may have set this player's access again since the claim)
+	if (g_Claimed[id])
+		set_user_flags(id, read_flags(OWNER_FLAGS))
 	if (!is_user_bot(id))
 		set_task(8.0, "task_hint", id + TASK_HINT)
 	else if (!g_BotHams && get_cvar_pointer("bot_quota"))
 		set_task(0.1, "task_bot_hams", id)
+}
+
+// ---------------------------------------------------------------------------
+// The Owner's claim from their own copy of the game (no SteamID the app knows): the app writes
+// a one-time code to owner_claim.txt and starts the game joining with it (setinfo _lsclaim,
+// which only the server sees). Taken once, within 15 minutes, from a VALVE_ ID that Reunion made
+// from the copy's own hardware key (never one made from an address, which others behind it share,
+// and never a STEAM_ one). That player gets the Owner's access now; owner_claimed.txt tells the
+// app, which makes the ID Owner on the admin list at the next start. Without a valid claim, a
+// VALVE_ ID never gets the Owner's access (the app lists no other).
+// ---------------------------------------------------------------------------
+
+// Reunion's word on where the player's ID came from: their own hardware key (an emulator's
+// ticket, Xash3D's RevEmu2013) and not their address, Steam or HLTV
+bool:id_from_hardware(id)
+{
+	new p = get_cvar_pointer("dp_r_id_provider")
+	if (!p)
+		return false
+	server_cmd("dp_clientinfo %d", id)
+	server_exec()
+	switch (get_pcvar_num(p))
+	{
+		case 3, 4, 5, 7, 8, 10: return true
+	}
+	return false
+}
+
+claim_owner(id)
+{
+	g_Claimed[id] = false
+	new code[32]
+	get_user_info(id, "_lsclaim", code, charsmax(code))
+	if (strlen(code) < 16)
+		return
+	new auth[40]
+	get_user_authid(id, auth, charsmax(auth))
+	if (!equal(auth, "VALVE_", 6) || equal(auth, "VALVE_ID", 8))
+		return
+	new path[192], want[40]
+	formatex(path, charsmax(path), "%s/owner_claim.txt", g_DataDir)
+	if (!file_exists(path))
+		return
+	if (get_systime() - GetFileTime(path, FileTime_LastChange) > CLAIM_SECS)
+	{
+		delete_file(path)
+		return
+	}
+	read_data_line("owner_claim.txt", want, charsmax(want))
+	if (strlen(want) < 16 || !equal(want, code) || !id_from_hardware(id))
+		return
+	// once
+	delete_file(path)
+	new name[32]
+	get_user_name(id, name, charsmax(name))
+	replace_all(name, charsmax(name), "^t", " ")
+	write_data_line("owner_claimed.txt", fmt("%s^t%s", auth, name))
+	g_Claimed[id] = true
+	set_user_flags(id, read_flags(OWNER_FLAGS))
+	log_amx("Owner claimed in game by %s", auth)
+}
+
+// (a name change makes admin.amxx look the player's access up again)
+public client_infochanged(id)
+{
+	if (g_Claimed[id])
+		set_task(0.2, "task_reclaim", id + TASK_RECLAIM)
+}
+
+public task_reclaim(taskid)
+{
+	new id = taskid - TASK_RECLAIM
+	if (is_user_connected(id) && g_Claimed[id])
+		set_user_flags(id, read_flags(OWNER_FLAGS))
 }
 
 // Who joined, for the app's Players list (the app folds seen.log into its own list).
@@ -2769,6 +2853,7 @@ public client_authorized(id)
 {
 	if (is_user_bot(id) || is_user_hltv(id))
 		return
+	claim_owner(id)
 	new auth[40], name[32]
 	get_user_authid(id, auth, charsmax(auth))
 	// real SteamIDs only: not STEAM_ID_LAN / STEAM_ID_PENDING / BOT
@@ -2801,6 +2886,9 @@ public task_bot_hams(id)
 
 public client_disconnected(id)
 {
+	g_Claimed[id] = false
+	ls_motd_disconnected(id)
+	remove_task(id + TASK_RECLAIM)
 	// per-player tasks must not carry over to whoever takes the slot next
 	remove_task(id + TASK_HINT)
 	remove_task(id + TASK_LOADOUT)
@@ -3344,7 +3432,7 @@ show_help(id, const page[])
 	fclose(f)
 	html[len] = 0
 	add(html, charsmax(html), HELP_TAIL)
-	show_motd(id, html, fmt("%L", id, "GM_HELP_TITLE"))
+	ls_show_motd(id, html, fmt("%L", id, "GM_HELP_TITLE"))
 }
 
 // F3's Help: this mode's page, the general one, add-ons, and Tour of Duty in Condition Zero

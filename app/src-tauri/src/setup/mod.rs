@@ -126,12 +126,12 @@ pub fn shipped_version(res: &Path, id: &str) -> String {
     v
 }
 
-/// The foundation's version: our ReGameDLL and (for servers) ReHLDS, so a new release of
-/// either fork is an update. 0.1.2 and earlier noted it as the number 1, with the original
+/// The foundation's version: our ReGameDLL and (for servers) ReHLDS and Reunion, so a new
+/// release of either fork (or Reunion) is an update. 0.1.2 and earlier noted it as the number 1, with the original
 /// ReGameDLL in: outdated on purpose, so those games and servers get the fork once (after
 /// that, this string is noted and nothing is flagged until a fork changes).
 pub fn foundation_version() -> String {
-    format!("{}{}", &foundation::REGAMEDLL.sha256[..8], &foundation::REHLDS.sha256[..8])
+    format!("{}{}{}", &foundation::REGAMEDLL.sha256[..8], &foundation::REHLDS.sha256[..8], &foundation::REUNION.sha256[..8])
 }
 
 /// Installed parts whose shipped files have changed since they were put in.
@@ -273,7 +273,7 @@ pub fn scan(res: &Path) -> Value {
         .into_iter()
         .map(|i| {
             let games: Vec<Value> = GAMES.iter().filter(|(g, _)| i.games.iter().any(|x| x == g)).map(|(g, _)| game_status(&i, g)).collect();
-            json!({"hl": i.hl, "kind": i.kind, "bottle": i.bottle, "games": games})
+            json!({"hl": i.hl, "kind": i.kind, "bottle": i.bottle, "games": games, "steam": crate::steam::via_steam(&i.hl), "build": crate::steam::engine_build(&i.hl)})
         })
         .collect();
     let catalog = catalog_summary(res).unwrap_or_default();

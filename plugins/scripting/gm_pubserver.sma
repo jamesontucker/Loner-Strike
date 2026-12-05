@@ -43,6 +43,7 @@
 
 #include <amxmodx>
 #include <ls_lang>
+#include <ls_motd>
 #include <amxmisc>
 #include <fakemeta>
 #include <cstrike>
@@ -1007,6 +1008,7 @@ rock(id, bool:modeWord = false)
 
 public client_disconnected(id)
 {
+	ls_motd_disconnected(id)
 	g_Rocked[id] = false
 	// a person who never picked a team: the bot that was going for them stays after all
 	release_leaver(id)
@@ -2570,6 +2572,7 @@ public menu_team(id, key)
 // ---------------------------------------------------------------------------
 public client_putinserver(id)
 {
+	ls_motd_putinserver(id)
 	g_Leaving[id] = false
 	g_LeaverFor[id] = 0
 	if (is_user_bot(id))
@@ -2777,9 +2780,10 @@ show_welcome(id)
 			players++
 	new bool:admin = bool:(get_user_flags(id) & ADMIN_CFG)
 	g_WelcomeFor = id
-	if (custom_welcome(hostesc, pesc, map, mode, players, html, charsmax(html)))
+	// (a web address is no use to a client that only draws text: it gets the built-in page)
+	if (custom_welcome(hostesc, pesc, map, mode, players, html, charsmax(html)) && !(ls_motd_plain(id) && containi(html, "://") != -1 && containi(html, "<") == -1))
 	{
-		show_motd(id, html, hostesc[0] ? host : fmt("%L", id, "PB_WELCOME_TITLE"))
+		ls_show_motd(id, html, hostesc[0] ? host : fmt("%L", id, "PB_WELCOME_TITLE"))
 		return
 	}
 
@@ -2808,5 +2812,5 @@ show_welcome(id)
 	len += formatex(html[len], charsmax(html) - len,
 		"<tr><td><b>/welcome</b></td><td>%L</td></tr></table><p class=d>%s</p></body></html>",
 		id, "PB_WELCOME_AGAIN", welcome_note(note, charsmax(note)) ? note : fmt("%L", id, "PB_WELCOME_DEFAULT_NOTE"))
-	show_motd(id, html, hostesc[0] ? host : fmt("%L", id, "PB_WELCOME_TITLE"))
+	ls_show_motd(id, html, hostesc[0] ? host : fmt("%L", id, "PB_WELCOME_TITLE"))
 }

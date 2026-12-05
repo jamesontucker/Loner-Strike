@@ -1280,7 +1280,7 @@ async fn api_shared_join(State(st): State<Shared>, UrlPath(id): UrlPath<String>,
         if pw.as_deref().is_some_and(|p| p.starts_with('-') || !p.chars().all(|c| c.is_ascii_alphanumeric() || "_-".contains(c))) {
             return Err(crate::i18n::Msg::new("control.ownersLonerStrikeSent2", "The owner's Loner-Strike sent a password the game can't use.").en().into());
         }
-        crate::servers::launch_join(&st, v["game"].as_str().unwrap_or("cstrike"), address, pw, v["unlisted"].as_bool().unwrap_or(false), restart, true)
+        crate::servers::launch_join(&st, v["game"].as_str().unwrap_or("cstrike"), address, pw, v["unlisted"].as_bool().unwrap_or(false), restart, true, Vec::new())
     })
     .await
 }
@@ -1417,12 +1417,12 @@ async fn api_port(State(st): State<Shared>, headers: HeaderMap, on: Option<Exten
     r
 }
 
-/// You: your Steam name, to fill in when you accept an invite.
+/// You: your Steam name (the name in your game, for your own copy), to fill in when you accept an invite.
 async fn api_whoami(on: Option<Extension<OnComputer>>) -> Reply {
     if on.is_none() {
         return forbidden();
     }
-    blocking(|| Ok(json!({"name": crate::steam::persona_name()}))).await
+    blocking(|| Ok(json!({"name": crate::steam::player_name()}))).await
 }
 
 /// The app window's endpoints: the owner's, and yours for servers shared with you.

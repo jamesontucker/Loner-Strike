@@ -1424,11 +1424,14 @@ fn remote_of(req: &NewRemote) -> Result<crate::remote::RemoteInfo, String> {
 
 /// What of this computer's copy goes up to the machine: Loner-Strike's plugins, configs,
 /// data and content. Not the Windows engine files (the machine has its own Linux ones),
-/// the plugin sources, or the game's own liblist.gam (set up there for Metamod).
+/// the plugin sources, the game's own liblist.gam (set up there for Metamod), or Reunion's
+/// settings (the machine's own salt: its players' IDs).
 fn upload_filter(rel: &Path) -> bool {
     let p = rel.to_string_lossy().replace('\\', "/").to_lowercase();
     !(p.starts_with("dlls/")
         || p.starts_with("addons/metamod/")
+        || p.starts_with("addons/reunion/")
+        || p == "reunion.cfg"
         || p.starts_with("addons/amxmodx/dlls/")
         || p.starts_with("addons/amxmodx/modules/")
         || p.starts_with("addons/amxmodx/scripting/")
@@ -2266,7 +2269,7 @@ pub fn update_files(e: Entry, res: Option<PathBuf>) -> Result<String, String> {
 
 /// Loner-Strike's server engine on a dedicated server on this computer: our ReHLDS (Valve's
 /// engine with ReHLDS's fixes, and it tells the bots who is talking on voice), ReAPI for
-/// plugins. The Valve files it replaces are kept in .valve-engine the first time, to go back to.
+/// plugins, Reunion (players' own copies of the game, reunion.rs). The Valve files it replaces are kept in .valve-engine the first time, to go back to.
 /// relocalizebugfix, which earlier versions put in, is taken out of Metamod's list: it was
 /// built for ReHLDS API 2 and never loads on ours (API 3; `meta list` shows it as "fail"). The
 /// bot brain does its job now ('#' in chat drawn as a fullwidth sign; '%' and '#' in names).
@@ -2306,10 +2309,21 @@ fn install_engine(job: &dyn setup::Progress, dir: &Path, game: &str) -> Result<(
     let reapi = if crate::gamebin::LINUX { "addons/amxmodx/modules/reapi_amxx_i386.so" } else { "addons/amxmodx/modules/reapi_amxx.dll" };
     copy(&ra.join(reapi), &gdir.join(reapi))?;
 
+    // Reunion: copies of the game started without Steam get in, under VALVE_ IDs (reunion.rs)
+    let linux = crate::gamebin::LINUX;
+    let reu = get(&setup::foundation::REUNION, "reunion")?;
+    copy(&reu.join(crate::reunion::dll(linux)), &gdir.join(crate::reunion::dll(linux)))?;
+    let cfg = gdir.join(crate::reunion::CFG);
+    if let Some(text) = crate::reunion::cfg_to_write(std::fs::read_to_string(&cfg).ok().as_deref()) {
+        sys::write_atomic(&cfg, text.as_bytes()).map_err(|e| e.to_string())?;
+    }
+
     let ini = gdir.join("addons/metamod/plugins.ini");
     // as bytes: the file may not be UTF-8, and its other lines must stay as they are
     if let Ok(text) = std::fs::read(&ini) {
-        if let Some(out) = without_relocalizebugfix(&text) {
+        let out = without_relocalizebugfix(&text).unwrap_or_else(|| text.clone());
+        let out = crate::reunion::with_plugins_line(&out, linux).unwrap_or(out);
+        if out != text {
             sys::write_atomic(&ini, &out).map_err(|e| e.to_string())?;
         }
     }
@@ -2803,11 +2817,15 @@ pub fn start(id: &str) -> Result<(), String> {
     if !e.ready {
         return Err(crate::i18n::Msg::new("servers.serverIsntFinishedSetting", "This server isn't finished setting up.").en().into());
     }
-    // whoever runs Loner-Strike is Owner on their own server (their Steam account here)
-    if let Some(steam) = crate::steam::own_steamid(None) {
-        if let Some(g) = game_for(id, || None) {
+    // whoever runs Loner-Strike is Owner on their own server (their Steam account here, when
+    // the game here goes through Steam; with their own copy, the ID they claimed in game)
+    if let Some(g) = game_for(id, || None) {
+        let own_copy = crate::navs::local_hl().is_some_and(|hl| !crate::steam::via_steam(&hl));
+        let steam = if own_copy { None } else { crate::steam::own_steamid(None) };
+        if let Some(steam) = steam {
             let _ = crate::admins::ensure_owner(&g, &steam, &crate::steam::persona_name().unwrap_or_default());
         }
+        claimed_owner(&g);
     }
     // whether bots play on an empty server and whether it's listed (friends.cfg runs after every map)
     let bots_changed = write_bots_line(&e).unwrap_or(false);
@@ -3701,10 +3719,62 @@ async fn api_change(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option
 /// Starts this computer's game joining a server: told by Steam when the game is open
 /// (closed and started again for an unlisted server once `restart` says so), else started
 /// with the address. Your own servers' Join and a shared server's (control::client::join).
-pub(crate) fn launch_join(st: &Shared, game: &str, address: &str, password: Option<String>, unlisted: bool, restart: bool, on_computer: bool) -> Result<Value, String> {
+/// File (in the game folder) with a one-time owner claim code: the app writes it on a server
+/// of its own just before this computer's game joins it with the code (setinfo _lsclaim, which
+/// the server sees and other players don't). gamemodes.sma takes it once, within 15 minutes,
+/// from a player with a hardware-based VALVE_ ID (Reunion's, for a copy of the game started
+/// without Steam), gives them the Owner's access for that visit and writes OWNER_CLAIMED.
+/// The next start makes that ID Owner for good. A code seen by another server is no use: it is
+/// only valid on this one, once, and only for that while.
+pub(crate) const OWNER_CLAIM: &str = "addons/amxmodx/data/gamemodes/owner_claim.txt";
+/// The ID (and name) a claim gave the Owner's access to: "VALVE_1:0:1234\tName"
+pub(crate) const OWNER_CLAIMED: &str = "addons/amxmodx/data/gamemodes/owner_claimed.txt";
+
+/// The game's arguments that claim the Owner role on our own server `e` (its code written on
+/// it first), when this computer's game is the player's own copy (not started through Steam,
+/// so without a SteamID the app knows). Nothing when the game here goes through Steam, or the
+/// code couldn't be written (joining still works).
+pub(crate) fn owner_claim_args(e: &Entry) -> Vec<String> {
+    let Some(hl) = crate::navs::local_hl() else { return Vec::new() };
+    if crate::steam::via_steam(&hl) {
+        return Vec::new();
+    }
+    let Some(g) = game_for(&e.id, || None) else { return Vec::new() };
+    let code: String = {
+        use rand::Rng;
+        const CHARS: &[u8] = b"ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+        let mut rng = rand::thread_rng();
+        (0..24).map(|_| CHARS[rng.gen_range(0..CHARS.len())] as char).collect()
+    };
+    match crate::remote::put_game_file(&g, OWNER_CLAIM, code.as_bytes()) {
+        Ok(()) => vec!["+setinfo".into(), "_lsclaim".into(), code],
+        Err(why) => {
+            crate::diagnostics::log_error("owner claim", &why);
+            Vec::new()
+        }
+    }
+}
+
+/// A claimed Owner (OWNER_CLAIMED) made Owner on the server's admin list, and the file removed.
+fn claimed_owner(g: &Game) {
+    let Ok(Some(bytes)) = crate::remote::game_file(g, OWNER_CLAIMED) else { return };
+    let text = crate::rcon::latin1(&bytes);
+    let mut parts = text.lines().next().unwrap_or_default().splitn(2, '\t');
+    let id = parts.next().unwrap_or_default().trim().to_string();
+    let name = parts.next().unwrap_or_default().trim().to_string();
+    match crate::admins::ensure_claimed_owner(g, &id, &name) {
+        Ok(_) => {
+            let _ = crate::remote::put_game_file(g, OWNER_CLAIMED, b"");
+        }
+        Err(why) => crate::diagnostics::log_error("owner claim", &why),
+    }
+}
+
+pub(crate) fn launch_join(st: &Shared, game: &str, address: &str, password: Option<String>, unlisted: bool, restart: bool, on_computer: bool, claim: Vec<String>) -> Result<Value, String> {
     let client = client(st).ok_or_else(|| crate::i18n::Msg::new("servers.couldntFindGameJoin", "Couldn't find the game to join with.").en())?;
     // the game already open: Steam tells it to join; otherwise it starts joining
-    if sys::game_running() && unlisted {
+    // (a copy started without Steam can't be told: it starts again with the address, too)
+    if sys::game_running() && (unlisted || !crate::steam::via_steam(&client.hl)) {
         // an unlisted server doesn't answer the game's lookups, so the open game
         // can't be told to join it: it has to start again with the address
         if !restart {
@@ -3726,6 +3796,7 @@ pub(crate) fn launch_join(st: &Shared, game: &str, address: &str, password: Opti
     if let Some(p) = password {
         args.extend(["+password".to_string(), p]);
     }
+    args.extend(claim);
     args.extend(["+connect".to_string(), address.to_string()]);
     let appid = if game == "cstrike" { "10" } else { "80" };
     crate::steam::launch(&client.hl, appid, &args).map(|_| json!({"ok": true}))
@@ -3804,7 +3875,11 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
             "join" => {
                 let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
                 let pw = Some(join_password(&e)).filter(|p| !p.is_empty());
-                launch_join(&st2, &e.game, &e.join_address(), pw, e.visibility == "unlisted", body["restart"].as_bool().unwrap_or(false), on_computer)
+                let restart = body["restart"].as_bool().unwrap_or(false);
+                // (the code only when the game will really start with it, not for the "close it first?" answer)
+                let starts = !sys::game_running() || restart;
+                let claim = if starts && on_computer { owner_claim_args(&e) } else { Vec::new() };
+                launch_join(&st2, &e.game, &e.join_address(), pw, e.visibility == "unlisted", restart, on_computer, claim)
             }
             "rebuild" => {
                 // a server on another machine, wiped and set up again with the same details
@@ -4998,6 +5073,14 @@ mod tests {
         }
         assert!(dir.join("cstrike/addons/amxmodx/modules/reapi_amxx.dll").is_file());
         assert!(!std::fs::read_to_string(dir.join("cstrike/addons/metamod/plugins.ini")).unwrap_or_default().contains("relocalizebugfix"));
+        // Reunion: its library, loaded first, and a salted reunion.cfg kept from then on
+        let linux = crate::gamebin::LINUX;
+        assert!(dir.join("cstrike").join(crate::reunion::dll(linux)).is_file());
+        assert!(std::fs::read_to_string(dir.join("cstrike/addons/metamod/plugins.ini")).unwrap().starts_with(&crate::reunion::plugins_line(linux)));
+        let cfg = std::fs::read_to_string(dir.join("cstrike/reunion.cfg")).unwrap();
+        let salt = crate::reunion::salt_in(&cfg).unwrap();
+        install_engine(&setup::Quiet, &dir, "cstrike").unwrap();
+        assert_eq!(crate::reunion::salt_in(&std::fs::read_to_string(dir.join("cstrike/reunion.cfg")).unwrap()), Some(salt), "the same salt: the same IDs");
     }
 
     #[test]

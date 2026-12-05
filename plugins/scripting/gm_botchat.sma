@@ -2211,12 +2211,12 @@ memory_key(bot, human, key[], len)
 	formatex(key, len, "%s|%s", a, b)
 }
 
-// How a person is remembered (gm_people's memory_name): their Steam ID, or on a LAN (no real
+// How a person is remembered (gm_people's memory_name): their Steam ID (or VALVE_ ID), or on a LAN (no real
 // Steam ID) "h:" and their name without its tag
 person_key(id, out[], len)
 {
 	get_user_authid(id, out, len)
-	if (equal(out, "STEAM_", 6) && !equal(out, "STEAM_ID_", 9))
+	if ((equal(out, "STEAM_", 6) && !equal(out, "STEAM_ID_", 9)) || (equal(out, "VALVE_", 6) && !equal(out, "VALVE_ID_", 9)))
 		return
 	new bare[32]
 	bare_of(id, bare, charsmax(bare))
