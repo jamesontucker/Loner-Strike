@@ -110,7 +110,7 @@
   },
   "botCommands": {
     "title": "Ano ang pwede mong sabihin sa mga bot",
-    "note": "Gumagana ang kahit anong salitang malapit dito, sa team chat, kapag naka-on ang “Sumasagot ang mga bot sa chat mo”. Magsimula sa pangalan ng bot para siya lang ang tanungin. Bawat bot ay nagdedesisyon ayon sa personalidad nito: baka hindi pansinin ng lurker ang call, baka bilhan ka ng AWP ng mayaman, at kadalasan may sumasagot. Naiintindihan lang ng mga bot ang English sa ngayon.",
+    "note": "Gumagana ang kahit anong salitang malapit dito, sa team chat, kapag naka-on ang “Sumasagot ang mga bot sa chat mo”. Magsimula sa pangalan ng bot para siya lang ang tanungin. Bawat bot ay nagdedesisyon ayon sa personalidad nito: baka hindi pansinin ng lurker ang call, baka bilhan ka ng AWP ng mayaman, at kadalasan may sumasagot. Naiintindihan ng mga bot ang utos sa Tagalog/Taglish (at sa English din).",
     "group": {
       "moving": "Paggalaw",
       "buying": "Pagbili",
@@ -121,13 +121,13 @@
       "fun": "Katuwaan lang"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
-      "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
-      "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "moving": "tara b, sugod a, hati tayo a, lahat mid, b dahan dahan, kunwari b, atras, bantay flank, sundan mo ko, trade mo ko, halika dito, hintay dito, wag na",
+      "buying": "eco, force, full buy, sino bibili sakin ng awp, pa-drop ng ak, akin na bomba",
+      "grenades": "pa-flash, flash mo long, smoke mo mid, nade mo sila",
+      "callouts": "dalawa long, awp sa mid, lahat sila b, bomba sa b, isa short low na",
+      "bomb": "plant mo b, plant mo dito, defuse mo na, asan bomba",
+      "questions": "pera mo?, anong baril mo?, hp mo?, ilan kill mo?, may armor ka?, ilan pa sila?, asan sila?, asan ka?, sino may awp?, eco ba sila?",
+      "fun": "talon kayo, crouch spam, spray mo yung pader"
     }
   },
   "docs": {

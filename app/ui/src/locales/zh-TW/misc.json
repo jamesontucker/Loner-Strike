@@ -120,13 +120,13 @@
       "fun": "純粹好玩"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
-      "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
-      "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "moving": "走b，衝a，分a，大家走中路，摸b，假打b，撤退，看後路，跟我，補我，過來，在這等，算了",
+      "buying": "這局省，強買，全買，誰幫我買狙，丟把ak給我，炸彈給我",
+      "grenades": "幫我丟閃，閃a大，封中路，丟手榴彈",
+      "callouts": "a大兩個，中路有狙，全在b，c4在b，a小一個 他殘了",
+      "bomb": "b裝c4，這裡裝c4，去拆彈，炸彈在哪",
+      "questions": "多少錢？，什麼槍？，幾滴血？，殺了幾個？，有甲嗎？，還剩幾個？，人在哪？，你在哪？，誰有狙？，他們eco嗎？",
+      "fun": "跳，狂蹲，噴那面牆"
     }
   },
   "docs": {
