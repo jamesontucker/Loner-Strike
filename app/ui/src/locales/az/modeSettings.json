@@ -409,11 +409,11 @@
     }
   },
   "gm_botlang_mix": {
-    "name": "Başqa yerlərdən botlar",
+    "name": "Başqa yerlərdən gələn botlar",
     "options": {
       "0": "Yox",
       "1": "Az",
-      "2": "Bir qədər",
+      "2": "Bir neçə",
       "3": "Çox",
       "4": "Yarısı"
     }
