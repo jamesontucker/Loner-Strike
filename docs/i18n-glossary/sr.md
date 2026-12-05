@@ -214,4 +214,34 @@ knocked down oboren · overview overview (radar) · hint (bot map hint) oznaka �
 
 ## Settled while translating (keep consistent)
 
-(added as terms are settled)
+Loner-Strike as a subject is treated as masculine (program): „Loner-Strike je ažuriran“, genitive
+„Loner-Strike-a“ („kopija Loner-Strike-a“, „Loner-Strike-ovi fajlovi“); prefer „aplikacija Loner-Strike“
+where a case ending would look odd.
+
+Option labels quoted in notes (keep identical wherever they appear, app and game file):
+bot_quota_mode: Fixed „Fiksno“ · Fill server „Popuni server“ · Per human „Po čoveku“ · bot_chatter:
+Minimal „Minimalno“ · Radio „Radio“ · None „Bez“ · Remove „Ukloni“ · gm_moderotate: Players vote „Igrači
+glasaju“ · Next on the list „Sledeći sa liste“ · Random from the list „Nasumično sa liste“ · gm_mood: Toxic
+„Toksično“ · Friendly „Prijateljski“ · personality Plain „Obična“ (Mild Blaga, Normal Normalna, Strong Jaka,
+Exaggerated Preterana) · "Bots can be rude" „Botovi mogu biti bezobrazni“ · "Spawn protection" „Zaštita na
+spawnu“ · gm_botchat_obey: Their own way „Na svoj način“ · Mostly „Uglavnom“ · Always „Uvek“ · gm_hack_level:
+Closet „Prikriveni“ · Mixed „Mešoviti“ · Rage „Rage“ · Random „Nasumično“ · How blatant „Koliko očigledno“.
+
+Pages and labels: Health tab „Stanje“ · Overview „Pregled“ · Shared control „Zajedničko upravljanje“ · Who can
+join „Ko može da uđe“ · Backups & defaults „Kopije i podrazumevano“ · Backup & restore „Kopija i vraćanje“ ·
+Run full setup „Pokreni kompletnu instalaciju“ · Use on your phone „Koristi na telefonu“ · Phone access
+„Pristup sa telefona“ · Copy diagnostics „Kopiraj dijagnostiku“ · Play with friends „Igraj sa drugarima“ · Find
+servers „Nađi servere“ · Welcome page „Stranica dobrodošlice“ · Skins & models „Skinovi i modeli“ · Rotation &
+extras „Rotacija i dodaci“ · Spectators & demos „Posmatrači i demoi“ · Website, downloads & Discord „Sajt,
+preuzimanja i Discord“ · Security and health „Bezbednost i stanje“ · Join password „Lozinka za ulaz“ · Console
+password „Lozinka konzole“ · Wipe and rebuild „Obriši i izgradi ponovo“ · Keep running after I close
+Loner-Strike „Nastavi da radi kad zatvorim Loner-Strike“ · Valve's server files „Valve-ovi server fajlovi“ · bot
+brain „mozak botova“ · hidden server „skriveni server“ · CrossOver bottle „CrossOver flaša“ · New Game menu (the
+game's) „New Game“ (CS has no Serbian UI) · Learn this map „Nauči botove ovu mapu“ · Teach bots maps „Nauči
+botove mape“ · Re-learn „Nauči ponovo“ · Kill all / Kick all „Ubij sve“ / „Izbaci sve“ · claim (server)
+preuzeti / preuzimanje · supporter podržavalac · invite pozivnica · sample server name „Petkom uveče fragovi“.
+Windows/macOS menu names stay English (no Serbian macOS; most Serbian Windows installs are English).
+Mode map kit „komplet moda za mape“ · creature stvorenje · Creature Studio „Studio stvorenja“ · snippet snippet ·
+library item stavka biblioteke · debugger debager · Sprite maker „Kreator sprajtova“ · Bot people „Ljudi-botovi“ ·
+kinds of people „vrste ljudi“ · trait osobina · regular stalni igrač · busy labels with a name: „Brisanje: {{name}}…“.
+
