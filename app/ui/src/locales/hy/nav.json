@@ -141,7 +141,7 @@
     "left": "Մնաց՝ {{time}}",
     "next": "հաջորդը՝ {{map}}",
     "paused": "Դադար",
-    "recording": "Ձայնագրվում է",
+    "recording": "Գրանցվում է",
     "scoreRounds": "Հաղթած ռաունդներ՝ T {{t}}, CT {{ct}}",
     "scoreKills": "Սպանություններ՝ T {{t}}, CT {{ct}}",
     "scoreKillsByTeam": "Սպանություններ ըստ թիմի՝ T {{t}}, CT {{ct}}",
