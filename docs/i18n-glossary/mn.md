@@ -355,3 +355,45 @@ GameBanana UI labels, programming keywords in node titles (For, While, Switch, L
 | creatures (Half-Life) | хэдкраб, гарг, гонарх, хаунд, снарк, вортигонт | |
 | UI name + ending | never «Name»-ийг: put the ending on a helper noun («Засах» товчийг, «Тоглох» хуудсанд) or inside the tag (<terms>Үйлчилгээний нөхцөлийг</terms>) | |
 | cheat names in bot people (asAHacker list) | wallhack, aimbot, triggerbot… kept English | people context note |
+| Tour of Duty | Tour of Duty | no Mongolian CZ localization, kept |
+| Simon Says (JB game) | Симон хэлэв | JB_SIMON_* start with these words |
+| Red light, green light | Улаан гэрэл, ногоон гэрэл | |
+| warday / hide and seek day | дайны өдөр / нуугдах өдөр | |
+| kill on sight (KOS) | харсан даруй ал(на) / KOS | |
+| the ring (JB) | цагираг | |
+| armory / control room | зэвсгийн агуулах / удирдлагын өрөө | |
+| cells (JB) | камер | |
+| shotgun | шотган | |
+| wave (Last Stand) | долгион | «%d-р долгион» |
+| power-up | бонус | |
+| extraction | гарц | |
+| meeting (vote out) | хурал | |
+| rarity tags C U R E L | Э Хх Х Эп Д | |
+| sprite frame | кадр | |
+| frame (camera fit verb) | харагдацад багтаах | |
+| hint (map hints) | тэмдэг | «Тэмдэг хадгалах» |
+| nav area | бүс | «Nav бүс {{id}}» |
+| link (nav) / one way / both ways | холбоос / нэг чиглэлтэй / хоёр чиглэлд | |
+| drop (nav) | үсрэлт | |
+| reach check | хүрэх шалгалт | |
+| bot knowledge | ботын мэдлэг | |
+| Map doctor / Map simulator / Bot people / Textures & models | Мап эмч / Мап симулятор / Бот хүмүүс / Текстур ба модель | as in existing files |
+| click (shortcut sheet) | товших | «B + товших» |
+| focus mode | фокус горим | |
+| Content browser / Content drawer | Контент хөтөч / Контент шургуулга | «Контент хөтөч» самбарт |
+| key (entity key) | түлхүүр | as in server.json |
+| set off / sets off / set off by | идэвхжүүлэх / Идэвхжүүлдэг / Идэвхжүүлэгч | |
+| world brush | world браш | |
+| hollow / carve / merge / clip | хөндийлөх / сийлэх / нэгтгэх / огтлох | |
+| extrude | сугалах | as in server.json |
+| shear | хазайлгах | |
+| seal (cordon) | битүүмж | |
+| pane (layout) | хэсэг | |
+| dock / float | бэхлэх / хөвүүлэх | |
+| Inspect / Outline (panels) | Инспектор / Тойм | |
+| remix | ремикс | |
+| tour | аялал | «Анхны мапын аялал» |
+| torus | торус | not «тор» (grid) |
+| Mine (content tree) | Миний | |
+| Budget (editor panel) | «Ачаалал» | kept apart from the Studio's Limits «Хязгаар» |
+| Hacker cheat (no flash / smoke) | Флаш, смок нөлөөлөхгүй | GMS_GM_HACK_NOFLASH |
