@@ -8,7 +8,7 @@ import { getJson, postJson, useActions } from "../api";
 import type { ServerInfo } from "../types";
 import { Info, LoadError, SectionHead, Skeleton, useToast } from "../ui";
 import { serverText, tr } from "../i18n";
-import { AiConvPanel, LocalModel, ModelLine, Progress, TryIt, modelInUse, size, useDownloadDone, useDownloadThenOn, useSmartChat, waitsForDownload, type Line, type ScInfo } from "./SmarterChat";
+import { AiConvPanel, LocalModel, ModelChoice, ModelLine, Progress, TryIt, modelInUse, size, useDownloadDone, useDownloadThenOn, useSmartChat, waitsForDownload, type Choice, type Line, type ScInfo } from "./SmarterChat";
 
 type LocalState = { state: "off" | "waiting" | "starting" | "ready" | "failed"; reason: string | null };
 /** A Linux server's setup while it runs: the script's step and the model download's percent. */
@@ -21,6 +21,10 @@ type Status = {
   running: boolean;
   model: string | null;
   model_size?: number | null;
+  /** this computer: the model this server picked (downloaded or not) */
+  model_id?: string;
+  /** Light or Full for this server (only both once both are offered) */
+  choice?: Choice;
   credit?: string;
   page?: string;
   /** Linux: one slot per bot */
@@ -47,7 +51,7 @@ function linuxLine(st: Status, saving: boolean): Line {
 function localLine(st: Status, d: ScInfo, pending: boolean): Line {
   if (pending) return { text: tr("bots:smartChat.turnsOnAfter"), tone: "", spin: true };
   if (!st.enabled) return { text: tr("bots:serverChat.off"), tone: "" };
-  if (!modelInUse(d).downloaded) return { text: tr("bots:serverChat.onNoModel"), tone: "err" };
+  if (!modelInUse(d, st.model_id).downloaded) return { text: tr("bots:serverChat.onNoModel"), tone: "err" };
   const s = st.status;
   if (s?.state === "failed") return { text: tr("bots:smartChat.notWorking", { reason: s.reason ?? "" }), tone: "err" };
   if (!st.running) return { text: tr("bots:serverChat.localStopped"), tone: "" };
@@ -149,6 +153,16 @@ export function ServerChatty({ server }: { server: ServerInfo }) {
       }
       await load();
     }, on ? (st.linux ? tr("bots:serverChat.settingUp") : tr("bots:smartChat.turningOn")) : tr("bots:smartChat.turningOff"));
+  // Light or Full for this server (a Linux server with it on is set up again with the new one)
+  const pickKey = `chatty-pick:${server.id}`;
+  const pick = (tier: string) =>
+    run(pickKey, async () => {
+      const r = await postJson<Reply>(`/api/servers/${server.id}/chatty`, { enabled: st.enabled, model: tier }).catch((): Reply => ({ error: tr("bots:smartChat.unreachable") }));
+      if (r.error) toast(serverText(r), true);
+      else if (r.enabled !== undefined) setSt(r as Status);
+      await load();
+      await sc.refetch();
+    }, tr("bots:smartChat.switching"));
   const checkFailed = failed && <p className="muted small-note">{tr("bots:serverChat.checkFailed")}</p>;
 
   if (st.linux) {
@@ -165,12 +179,15 @@ export function ServerChatty({ server }: { server: ServerInfo }) {
           onSwitch={save}
           status={linuxLine(st, saving)}
           model={
+            <>
+            <ModelChoice choice={st.choice} target={server.id} machine busy={busy(pickKey)} disabled={!!setup} onPick={pick} />
             <ModelLine name={st.model ?? ""} bytes={bytes} credit={st.credit} page={st.page} side={here ? <span className="tag ok">{tr("bots:serverChat.onServer")}</span> : null}>
               {setup && <Progress percent={setup.step === "model" ? setup.percent ?? 0 : null} text={stepText(setup, bytes)} />}
               <p className="muted small-note">
                 {tr("bots:serverChat.linuxWhere")} <Info text={tr("bots:serverChat.linuxInfo")} />
               </p>
             </ModelLine>
+            </>
           }
           footer={checkFailed}
         />
@@ -179,9 +196,9 @@ export function ServerChatty({ server }: { server: ServerInfo }) {
   }
 
   const info = d!;
-  const m = modelInUse(info);
+  const m = modelInUse(info, st.model_id);
   const pending = waitsForDownload(info, server.id);
-  const toggle = (on: boolean) => (on && !m.downloaded ? downloadThenOn(info, server.id) : save(on));
+  const toggle = (on: boolean) => (on && !m.downloaded ? downloadThenOn(info, server.id, st.model_id) : save(on));
   return (
     <section>
       {head}
@@ -191,7 +208,7 @@ export function ServerChatty({ server }: { server: ServerInfo }) {
         switchDisabled={pending || saving || busy(`smartchat:dl:${server.id}`)}
         onSwitch={toggle}
         status={localLine(st, info, pending)}
-        model={<LocalModel d={info} />}
+        model={<LocalModel d={info} id={st.model_id} choice={<ModelChoice choice={st.choice} target={server.id} download={info.download} busy={busy(pickKey)} onPick={pick} />} />}
         footer={
           <>
             <div className="row between setting-line">

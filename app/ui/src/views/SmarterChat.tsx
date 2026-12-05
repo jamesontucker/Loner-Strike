@@ -1,19 +1,24 @@
 // AI Conversation (experimental): a small model on this computer writes bots' replies.
 // One block, the same everywhere it's switched on: your own game (the Bots page, here) and each
-// server's Bots tab (ServerChatty.tsx). The block holds the switch, the model (with its download
-// and progress right there), the status, and Try it. Nothing sends you to another page.
+// server's Bots tab (ServerChatty.tsx). The block holds the switch, the Light/Full choice (with
+// the one recommended for this PC), the model (with its download and progress right there), the
+// status, and Try it. Nothing sends you to another page.
 
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import { queryClient } from "../queries";
-import { BusyButton, Info, SectionHead, Sheet, Switch, useConfirm, useToast } from "../ui";
+import { BusyButton, Info, OptionsInfo, SectionHead, Sheet, Switch, useConfirm, useToast } from "../ui";
 import { serverText, tr, fmtFixed } from "../i18n";
 
-export type Model = { id: string; name: string; size: number; speed: string; good_at: string; credit: string; page: string; mode: string; downloaded: boolean };
-export type Download = { id: string; percent: number; got?: number; total?: number; done: boolean; error: string | null; turn_on?: string[] } | null;
+export type Model = { id: string; name: string; size: number; speed: string; good_at: string; credit: string; page: string; mode: string; downloaded: boolean; tier?: string; local?: boolean };
+export type Download = { id: string; percent: number; got?: number; total?: number; done: boolean; error: string | null; turn_on?: string[]; choose?: string[] } | null;
 export type Status = { state: "off" | "waiting" | "starting" | "ready" | "failed"; reason: string | null; running: string | null; trial: boolean };
-export type ScInfo = { enabled: boolean; model: string | null; models: Model[]; servers?: string[]; supported: boolean; download: Download; status: Status; error?: string };
+/** One of the two models to pick from: Light or Full. */
+export type TierOption = { tier: "light" | "full"; model: string; name: string; size: number; downloaded: boolean; recommended: boolean; slow: boolean };
+/** The Light/Full choice for one place (your game, a server): only shown with both there. */
+export type Choice = { current: string; tiers: TierOption[]; cores?: number; ram?: number };
+export type ScInfo = { enabled: boolean; model: string | null; models: Model[]; servers?: string[]; supported: boolean; download: Download; status: Status; choice?: Choice; error?: string };
 type Reply = { bot: string; persona: string; mood: string; text?: string | null; rejected?: string | null; ms?: number; error?: string };
 export type Line = { text: string; tone: "" | "ok" | "err"; spin?: boolean };
 
@@ -34,8 +39,55 @@ export function useSmartChat(fast = false, enabled = true) {
 
 export const size = (b: number) => (b >= 1e9 ? tr("common:units.gb", { n: fmtFixed(b / 1e9, 1) }) : tr("common:units.mb", { n: Math.round(b / 1e6) }));
 
-/** The model this computer uses (one is offered; the list can hold more). */
-export const modelInUse = (d: ScInfo) => d.models.find((m) => m.id === d.model) ?? d.models[0];
+/** The model your game uses, or the one with this id (a server's pick). */
+export const modelInUse = (d: ScInfo, id?: string | null) => d.models.find((m) => m.id === (id ?? d.model)) ?? d.models.find((m) => m.id === d.model) ?? d.models[0];
+
+const tierName = (t: string) => (t === "full" ? tr("bots:smartChat.tierFull") : tr("bots:smartChat.tierLight"));
+const tierNote = (t: string) => (t === "full" ? tr("bots:smartChat.tierFullInfo") : tr("bots:smartChat.tierLightInfo"));
+
+/** Light or Full for one place (`target`: "play" or a server's id), the one recommended for this
+ *  PC tagged, with an (i) that says what each is. Picking one that isn't downloaded downloads it
+ *  (its progress here) and switches when that's done; `busy` while a pick is being saved.
+ *  Nothing when only one model is offered. `machine`: a Linux server's tag says "this server". */
+export function ModelChoice({ choice, target, download, busy, disabled, machine, onPick }: { choice?: Choice; target: string; download?: Download; busy?: boolean; disabled?: boolean; machine?: boolean; onPick: (tier: string) => void }) {
+  if (!choice || choice.tiers.length < 2) return null;
+  const dl = download && !download.done && download.choose?.includes(target) ? download : null;
+  const waiting = dl ? choice.tiers.find((t) => t.model === dl.id) : undefined;
+  const selected = waiting?.tier ?? choice.current;
+  const cur = choice.tiers.find((t) => t.tier === selected);
+  const label = tr("bots:smartChat.modelChoice");
+  const head = `sc-choice-${target}`;
+  return (
+    <div className="sc-choice">
+      <div className="sc-choice-head">
+        <b id={head}>{label}</b>
+        <OptionsInfo name={label} options={choice.tiers.map((t) => ({ value: t.tier, label: tierName(t.tier), note: tierNote(t.tier) }))} current={selected} />
+      </div>
+      <div className="sc-choice-list" role="radiogroup" aria-labelledby={head}>
+        {choice.tiers.map((t) => (
+          <label key={t.tier} className={`sc-choice-opt${t.tier === selected ? " on" : ""}`}>
+            <input type="radio" name={head} value={t.tier} checked={t.tier === selected} disabled={disabled || busy || !!dl} onChange={() => onPick(t.tier)} />
+            <span className="sc-choice-body">
+              <span className="sc-choice-title">
+                <b>{tierName(t.tier)}</b> <span className="muted">{size(t.size)}</span>
+              </span>
+              {t.recommended && <span className="tag ok">{machine ? tr("bots:smartChat.recommendedServer") : tr("bots:smartChat.recommended")}</span>}
+              <small className="muted">{t.downloaded ? tr("bots:smartChat.downloadedTag") : tr("bots:smartChat.notDownloaded")}</small>
+            </span>
+          </label>
+        ))}
+      </div>
+      {busy && (
+        <p className="sc-status" aria-live="polite">
+          <span className="spinner" aria-hidden="true" />
+          {tr("bots:smartChat.switching")}
+        </p>
+      )}
+      {dl && waiting && <Progress percent={dl.percent} text={tr("bots:smartChat.switchesAfter", { name: tierName(waiting.tier), pct: dl.percent, size: size(waiting.size) })} />}
+      {!busy && cur?.tier === "full" && cur.slow && <p className="sc-status warn">{machine ? tr("bots:smartChat.fullSlowServer") : tr("bots:smartChat.fullSlow")}</p>}
+    </div>
+  );
+}
 
 /** Whether `target` ("play" or a server's id) is waiting for the download to switch it on. */
 export const waitsForDownload = (d: ScInfo | undefined, target: string) => downloading(d) && !!d?.download?.turn_on?.includes(target);
@@ -110,13 +162,14 @@ export function Progress({ percent, text }: { percent: number | null; text: stri
   );
 }
 
-/** The model on this computer, for your game and local servers alike: Download with its
- *  progress when it isn't here yet, Remove (at the computer) when it is. */
-export function LocalModel({ d }: { d: ScInfo }) {
+/** The model on this computer, for your game and local servers alike (`id`: a server's pick):
+ *  Download with its progress when it isn't here yet, Remove (at the computer) when it is.
+ *  `choice` (Light or Full) goes above it. */
+export function LocalModel({ d, id, choice }: { d: ScInfo; id?: string | null; choice?: ReactNode }) {
   const toast = useToast();
   const ask = useConfirm();
   const { run: act, busy } = useActions();
-  const m = modelInUse(d);
+  const m = modelInUse(d, id);
   const dl = d.download && d.download.id === m.id ? d.download : null;
   const going = !!dl && !dl.done;
   const download = () =>
@@ -135,8 +188,10 @@ export function LocalModel({ d }: { d: ScInfo }) {
     }, tr("bots:smartChat.removing", { name: m.name }));
   };
   const side = m.downloaded ? (
-    // (removing it is done at the computer)
-    ON_THIS_COMPUTER ? (
+    // (a test build's own file stays; removing one is done at the computer)
+    m.local ? (
+      <span className="tag">{tr("bots:smartChat.localFile")}</span>
+    ) : ON_THIS_COMPUTER ? (
       <BusyButton className="btn danger small" busy={busy(`smartchat:rm:${m.id}`)} label={tr("bots:smartChat.remove")} busyLabel={tr("bots:smartChat.removingShort")} onClick={remove} />
     ) : (
       <span className="tag ok">{tr("bots:smartChat.downloadedTag")}</span>
@@ -145,7 +200,9 @@ export function LocalModel({ d }: { d: ScInfo }) {
     <BusyButton className="btn primary small" busy={busy("smartchat:dl")} label={tr("bots:smartChat.downloadSize", { size: size(m.size) })} busyLabel={tr("bots:smartChat.starting")} onClick={download} />
   );
   return (
-    <ModelLine name={m.name} bytes={m.size} credit={m.credit} page={m.page} side={side}>
+    <>
+    {choice}
+    <ModelLine name={m.name} bytes={m.size} needs={m.tier === "full" ? tr("bots:smartChat.needsFull") : undefined} credit={m.credit} page={m.page} side={side}>
       {going && <Progress percent={dl!.percent} text={tr("bots:smartChat.downloadingOf", { pct: dl!.percent, size: size(m.size) })} />}
       {dl?.done && dl.error && !m.downloaded && <p className="sc-status err">{tr("bots:smartChat.downloadFailed", { reason: serverText(dl) })}</p>}
       <p className="muted small-note">
@@ -153,6 +210,7 @@ export function LocalModel({ d }: { d: ScInfo }) {
         {m.downloaded && !ON_THIS_COMPUTER && <> {tr("bots:smartChat.removeOnComputer")}</>}
       </p>
     </ModelLine>
+    </>
   );
 }
 
@@ -178,8 +236,8 @@ export function useDownloadThenOn() {
   const toast = useToast();
   const ask = useConfirm();
   const { run: act } = useActions();
-  return async (d: ScInfo, target: string) => {
-    const m = modelInUse(d);
+  return async (d: ScInfo, target: string, id?: string | null) => {
+    const m = modelInUse(d, id);
     // (already downloading: it only adds this one to what turns on after)
     if (!downloading(d) && !(await ask(tr("bots:smartChat.askDownload", { name: m.name, size: size(m.size) }), { ok: tr("bots:smartChat.downloadAndTurnOn") }))) return;
     await act(`smartchat:dl:${target}`, async () => {
@@ -243,6 +301,14 @@ export function SmarterChat({ embedded = false }: { embedded?: boolean }) {
   const pending = waitsForDownload(d, "play");
   const status: Line = pending ? { text: tr("bots:smartChat.turnsOnAfter"), tone: "", spin: true } : statusLine(d.status, d.enabled);
 
+  const pick = (tier: string) =>
+    act("smartchat:pick", async () => {
+      const r = await postJson<ScInfo>("/api/smartchat/set", { model: tier });
+      if (r.error) toast(serverText(r), true);
+      else queryClient.setQueryData(KEY, r);
+      await reload();
+    }, tr("bots:smartChat.switching"));
+
   const toggle = (v: boolean) => {
     if (v && !m.downloaded) return downloadThenOn(d, "play");
     act("smartchat:on", async () => {
@@ -261,7 +327,7 @@ export function SmarterChat({ embedded = false }: { embedded?: boolean }) {
         switchDisabled={pending || busy("smartchat:on") || busy("smartchat:dl:play")}
         onSwitch={toggle}
         status={status}
-        model={<LocalModel d={d} />}
+        model={<LocalModel d={d} choice={<ModelChoice choice={d.choice} target="play" download={d.download} busy={busy("smartchat:pick")} onPick={pick} />} />}
         footer={
           <div className="row between setting-line">
             <p className="muted small-note">

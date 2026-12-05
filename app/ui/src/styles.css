@@ -1764,6 +1764,21 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
 .settings-group > .small-note { margin: 0 0 8px; }
 .settings + .settings-group, .settings-group + .settings { margin-top: 18px; }
 .sc-embedded { margin-top: 14px; }
+.sc-status.warn { color: var(--warn); }
+/* Light or Full: two cards side by side (stacked on a phone), the picked one raised and lit */
+.sc-choice { border-top: 1px solid var(--bevel-lo); padding-top: 10px; display: grid; gap: 8px; }
+.sc-choice-head { display: flex; align-items: center; gap: 6px; }
+.sc-choice-head .options-info-btn { margin-inline-start: 0; }
+.sc-choice-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sc-choice-opt { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; cursor: pointer; min-width: 0; }
+.sc-choice-opt.on { background: var(--panel-2); box-shadow: var(--raised), inset 3px 0 0 var(--signal); }
+.sc-choice-opt input { margin: 3px 0 0; flex: none; accent-color: var(--signal); }
+.sc-choice-opt:has(input:disabled) { cursor: default; }
+.sc-choice-opt:has(input:focus-visible) { outline: 2px solid var(--signal); outline-offset: 2px; }
+.sc-choice-body { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.sc-choice-title { overflow-wrap: anywhere; }
+.sc-choice-body .tag { white-space: normal; }
+.sc-choice-body .tag.ok { color: var(--ok); }
 .sc-sub-head h4 { margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .sc-sub-head p { margin: 2px 0 8px; }
 .sc-model-block { border-top: 1px solid var(--bevel-lo); padding-top: 10px; }
@@ -1785,6 +1800,7 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
 .sc-rejected { display: block; margin-top: 4px; color: var(--bone-faint); overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .sc-replies { grid-template-columns: 1fr; }
+  .sc-choice-list { grid-template-columns: 1fr; }
   .sc-model { flex-direction: column; gap: 8px; }
 }
 

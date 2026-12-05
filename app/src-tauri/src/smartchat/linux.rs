@@ -32,6 +32,10 @@ use serde_json::{json, Value};
 pub struct Settings {
     /// The bots chat with Loner-Strike's trained model on this server's machine
     pub enabled: bool,
+    /// Light or Full ("light"/"full"); None: this computer's pick (a server here) or Light (a
+    /// Linux server)
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub model: Option<String>,
 }
 
 /// llama.cpp's Linux CPU builds, same release as the app's (catalog::LLAMA_CPP_TAG):
@@ -55,9 +59,11 @@ pub fn port(e: &Entry) -> u16 {
     e.port.saturating_add(PORT_OFFSET)
 }
 
-/// The model it runs: the catalog's trained one.
-pub fn model() -> &'static Model {
-    catalog::trained()
+/// The model a Linux server runs: its pick (Light or Full) among the models on the mirror,
+/// Light when nothing's picked.
+pub fn model_for(e: &Entry) -> &'static Model {
+    let t = catalog::tier_of(e.chatty.model.as_deref()).unwrap_or(catalog::Tier::Light);
+    catalog::for_tier(t, true).or_else(|| catalog::for_tier(catalog::Tier::Light, true)).unwrap_or_else(catalog::trained)
 }
 
 /// One slot per bot: everyone but one person, 4 to 12.
@@ -84,7 +90,7 @@ pub fn remote_sh(e: &Entry, on: bool) -> String {
             off = off_now_sh(&u, &cfg)
         );
     }
-    let m = model();
+    let m = model_for(e);
     let rt: String = LINUX_RUNTIMES.iter().map(|(arch, url, sha)| format!("  {arch}) RT_URL=\"{url}\"; RT_SHA=\"{sha}\" ;;\n")).collect();
     let server = remote::unit(&e.id);
     let slots = slots(e);
@@ -118,7 +124,7 @@ if [ "$(sha256sum "$M" 2>/dev/null | cut -c1-64)" != "{sha}" ]; then
   [ "$(sha256sum "$M.part" | cut -c1-64)" = "{sha}" ] || {{ rm -f "$M.part"; fail "The chat model didn't download whole."; }}
   mv -f "$M.part" "$M"
 fi
-{threads}sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
+{threads}{full_threads}sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
 [Unit]
 # {rev}
 Description=Loner-Strike AI Conversation model {id}
@@ -184,13 +190,16 @@ fi
 systemctl is-active --quiet {server} || sudo systemctl stop {u}
 # (the game reads it at every map start)
 mkdir -p "$(dirname "$HOME/{cfg}")"
-printf 'gm_ai_model_fmt 8\ngm_ai_model_slots {slots}\ngm_ai_model_warm_gap %s\ngm_ai_model "127.0.0.1:{port}"\n' "$GAP" > "$HOME/{cfg}"
+printf 'gm_ai_model_fmt {fmt}\ngm_ai_model_order_p {order_p}\ngm_ai_model_slots {slots}\ngm_ai_model_warm_gap %s\ngm_ai_model "127.0.0.1:{port}"\n' "$GAP" > "$HOME/{cfg}"
 echo "@@STEP ready"
 "#,
         dir = DIR,
         tag = catalog::LLAMA_CPP_TAG,
         libs = LIBS_SH,
         threads = THREADS_SH,
+        full_threads = if m.tier == catalog::Tier::Full { FULL_THREADS_SH } else { "" },
+        fmt = m.fmt,
+        order_p = m.order_p,
         file = format!("{}.gguf", m.id),
         sha = m.sha256,
         url = m.url,
@@ -199,7 +208,8 @@ echo "@@STEP ready"
         id = e.id,
         wait = HEALTH_WAIT_S,
         args = super::runtime::server_args(PromptMode::Trained, slots, 2, 0).join(" ").replace("-t 2 -tb 0", "-t $T -tb $TB"),
-        mem = 900 + 70 * slots,
+        // (Full's weights are 1.3 GB to Light's 0.55)
+        mem = if m.tier == catalog::Tier::Full { 1700 } else { 900 } + 70 * slots,
     )
 }
 
@@ -232,6 +242,11 @@ const THREADS_SH: &str = r#"N="$(nproc)"; T=2; TB=2; GAP=1
 [ "$N" -ge 8 ] && TB=4
 [ "$N" -le 4 ] && { T=1; GAP=4; }
 [ "$N" -le 2 ] && TB=1
+"#;
+
+/// Full (after THREADS_SH): twice Light's work per token, so 4 generating and 8 reading the
+/// prompt on 16+ logical cores, less below (as on this computer, runtime::threads).
+const FULL_THREADS_SH: &str = r#"if [ "$N" -ge 16 ]; then T=4; TB=8; elif [ "$N" -ge 12 ]; then T=4; TB=6; elif [ "$N" -ge 8 ]; then T=3; TB=4; fi
 "#;
 
 /// Takes the service off and tells the game (chatty.cfg) it's gone; one line.
@@ -358,13 +373,16 @@ fn status(e: &Entry) -> Value {
         // on this computer: the app's own llama-server, with the model chosen on the Bots page
         // (the model and its download are /api/smartchat's: one copy on this computer, shared
         // with your game and the other local servers)
-        let chosen = super::chosen();
+        let m = super::server_model(e, &crate::app_api::load_settings());
+        let chosen = Some(m).filter(|m| super::runtime::has_model(m));
         return json!({"enabled": e.chatty.enabled, "linux": false, "supported": catalog::runtime().is_some(),
-                      "model": chosen.map(|m| m.name), "model_size": chosen.map(|m| m.size),
-                      "status": super::status_json(), "running": crate::servers::running(&e.id)});
+                      "model": chosen.map(|m| m.name), "model_size": chosen.map(|m| m.size), "model_id": m.id,
+                      "choice": super::tiers_json(m, super::machine(), false),
+                      "status": super::status_for(m, e.chatty.enabled), "running": crate::servers::running(&e.id)});
     }
-    let base = json!({"enabled": e.chatty.enabled, "linux": true, "slots": slots(e), "port": port(e), "model": model().name, "model_size": model().size,
-                      "credit": model().credit, "page": model().page,
+    let m = model_for(e);
+    let base = json!({"enabled": e.chatty.enabled, "linux": true, "slots": slots(e), "port": port(e), "model": m.name, "model_size": m.size,
+                      "credit": m.credit, "page": m.page, "choice": super::tiers_json(m, machine_of(e), true),
                       // (an object, so its "error" gets its translation key like any reply's)
                       "setup_failed": setup_error(&e.id).map(|why| json!({"error": why}))});
     // being set up: its step, without asking the machine (the setup holds its connection)
@@ -377,9 +395,37 @@ fn status(e: &Entry) -> Value {
     v
 }
 
+/// A Linux server's machine (logical cores, memory), asked once per server for the Light/Full
+/// recommendation; unknown (0 cores: Light) until it answers.
+fn machine_of(e: &Entry) -> catalog::Machine {
+    static SEEN: std::sync::Mutex<Option<std::collections::HashMap<String, catalog::Machine>>> = std::sync::Mutex::new(None);
+    if let Some(m) = SEEN.lock().unwrap_or_else(|x| x.into_inner()).get_or_insert_with(Default::default).get(&e.id) {
+        return *m;
+    }
+    let Some(r) = e.remote.as_ref() else { return catalog::Machine { cores: 0, ram: 0 } };
+    let got = remote::exec_quick(r, "echo \"$(nproc) $(awk '/^MemTotal:/{print $2}' /proc/meminfo)\"").ok().and_then(|(code, out)| {
+        let mut it = out.split_whitespace().map(|v| v.parse::<u64>().ok());
+        match (code, it.next().flatten(), it.next().flatten()) {
+            (0, Some(c), Some(kb)) => Some(catalog::Machine { cores: c as usize, ram: kb * 1024 }),
+            _ => None,
+        }
+    });
+    match got {
+        Some(m) => {
+            SEEN.lock().unwrap_or_else(|x| x.into_inner()).get_or_insert_with(Default::default).insert(e.id.clone(), m);
+            m
+        }
+        None => catalog::Machine { cores: 0, ram: 0 },
+    }
+}
+
 #[derive(Deserialize)]
 struct SaveReq {
     enabled: bool,
+    /// "light" or "full": a server on this computer downloads it first if it isn't here; a Linux
+    /// server's machine gets it at the next setup (now, if it's on)
+    #[serde(default)]
+    model: Option<String>,
 }
 
 fn entry(id: &str) -> Result<Entry, String> {
@@ -403,7 +449,18 @@ async fn api_save(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
     }
     blocking(move || {
-        let e = entry(&id)?;
+        let mut e = entry(&id)?;
+        let pick = match req.model.as_deref() {
+            Some(k) => Some(catalog::Tier::from_key(k).ok_or_else(|| crate::i18n::Msg::new("smartchat.modelIsntList", "That model isn't in the list.").en())?),
+            None => None,
+        };
+        // a server on this computer: its pick, downloaded first if it isn't here yet
+        if let (Some(t), None) = (pick, &e.remote) {
+            super::pick_for_server(&id, t.key())?;
+        }
+        if let (Some(t), Some(_)) = (pick, &e.remote) {
+            e.chatty.model = Some(t.key().to_string());
+        }
         // (a Linux server's machine first: if it can't be reached nothing changes, and trying
         // again works; a server on this computer uses the app's own llama-server)
         if e.remote.is_some() {
@@ -429,6 +486,9 @@ async fn api_save(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         servers::edit(|l| {
             if let Some(x) = l.iter_mut().find(|x| x.id == id) {
                 x.chatty.enabled = req.enabled;
+                if e.remote.is_some() && pick.is_some() {
+                    x.chatty.model = e.chatty.model.clone();
+                }
             }
         })?;
         if e.remote.is_none() {
@@ -484,9 +544,9 @@ mod tests {
         assert!(on.contains("lonerstrike-a-chatty.service") && on.contains("PartOf=lonerstrike-a.service"));
         assert!(on.contains("--host 127.0.0.1 --port 27717 -c 5120 -np 10 --cache-ram 0 -ctxcp 2 -t $T -tb $TB --no-webui"), "{on}");
         assert!(on.contains(THREADS_SH) && on.contains("CPUWeight=20"));
-        assert!(on.contains(model().sha256) && on.contains(model().url) && on.contains("llama-b12858-bin-ubuntu-x64.tar.gz"));
+        assert!(on.contains(model_for(&e).sha256) && on.contains(model_for(&e).url) && on.contains("llama-b12858-bin-ubuntu-x64.tar.gz"));
         // the model download says how far it got, for the server's Bots tab
-        assert!(on.contains(&format!("* 100 / {} ))\"; sleep 1; done", model().size)) && on.contains("wait \"$CP\" || fail"), "{on}");
+        assert!(on.contains(&format!("* 100 / {} ))\"; sleep 1; done", model_for(&e).size)) && on.contains("wait \"$CP\" || fail"), "{on}");
         assert!(on.contains("IPAddressAllow=localhost") && on.contains("IPAddressDeny=any") && on.contains("# loner-strike chatty unit 2"));
         assert!(on.contains("gm_ai_model_slots 10\\ngm_ai_model_warm_gap %s\\ngm_ai_model \"127.0.0.1:27717\"\\n' \"$GAP\""), "{on}");
         assert!(on.contains("loner-strike/servers/a/cstrike/addons/amxmodx/data/gamemodes/chatty.cfg"), "{on}");
@@ -570,6 +630,35 @@ mod tests {
             let Some(got) = bash(&format!("nproc() {{ echo {n}; }}\n{THREADS_SH}echo \"$T $TB $GAP\"")) else { return };
             assert_eq!(got.trim(), want, "{n} cores");
         }
+    }
+
+    /// Full's threads by core count (after Light's), run through bash where there is one.
+    #[test]
+    fn full_threads_by_cores() {
+        for (n, want) in [(4, "1 2 4"), (8, "3 4 1"), (12, "4 6 1"), (16, "4 8 1"), (32, "4 8 1")] {
+            let Some(got) = bash(&format!("nproc() {{ echo {n}; }}\n{THREADS_SH}{FULL_THREADS_SH}echo \"$T $TB $GAP\"")) else { return };
+            assert_eq!(got.trim(), want, "{n} cores");
+        }
+    }
+
+    /// A pick of Full on a Linux server: only once Full is on the mirror (Light until then); the
+    /// script then carries Full's file, threads, memory cap, layout and order gate.
+    #[test]
+    fn linux_full_pick() {
+        let mut e = server("a", 27017, 11);
+        e.chatty.model = Some("full".into());
+        let m = model_for(&e);
+        let on = remote_sh(&e, true);
+        assert!(on.contains(m.sha256) && on.contains(&format!("gm_ai_model_fmt {}\\ngm_ai_model_order_p {}", m.fmt, m.order_p)), "{on}");
+        if m.tier == catalog::Tier::Full {
+            assert!(on.contains(FULL_THREADS_SH) && on.contains(&format!("MemoryMax={}M", 1700 + 70 * 10)));
+        } else {
+            assert!(!catalog::model("loner-chatty-full-10").unwrap().uploaded());
+            assert!(!on.contains(FULL_THREADS_SH) && on.contains(&format!("MemoryMax={}M", 900 + 70 * 10)));
+        }
+        // an old servers.json without the field still loads, and saves without it
+        let v = serde_json::to_value(Settings { enabled: true, model: None }).unwrap();
+        assert_eq!(v, json!({"enabled": true}));
     }
 
     /// The library check through bash with a fake ldd and apt-get: libgomp missing gets apt,
