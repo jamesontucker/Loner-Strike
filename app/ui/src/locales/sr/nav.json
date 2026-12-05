@@ -1,0 +1,187 @@
+{
+  "sections": "Odeljci",
+  "section": {
+    "play": "Igraj",
+    "bots": "Botovi",
+    "match": "Pravila",
+    "fun": "Efekti",
+    "addons": "Dodaci",
+    "extras": "Rotacija i dodaci",
+    "players": "Igrači",
+    "community": "Moderacija",
+    "stats": "Statistika",
+    "admins": "Admini",
+    "welcome": "Stranica dobrodošlice",
+    "friends": "Igraj sa drugarima",
+    "browser": "Nađi servere",
+    "maps": "Mape",
+    "mods": "Modovi",
+    "skins": "Skinovi i modeli",
+    "sounds": "Zvukovi",
+    "more": "Preuzmi još",
+    "servers": "Serveri",
+    "tools": "Alati",
+    "settings": "Podešavanja"
+  },
+  "group": {
+    "game": "Igra",
+    "people": "Ljudi",
+    "online": "Online",
+    "library": "Moja biblioteka",
+    "hosting": "Hosting",
+    "tools": "Alati",
+    "app": "Aplikacija"
+  },
+  "beta": "Beta",
+  "funTitle": "Zabava i efekti",
+  "needsHostedGame": "Potrebna je igra koju hostuješ",
+  "needsGame": "Potrebna je igra",
+  "yourGame": "Tvoja igra",
+  "gameSwitch": {
+    "back": "Nazad na tvoju igru",
+    "backThenSwitch": "Nazad na tvoju igru, pa prebacivanje na {{game}}"
+  },
+  "mine": {
+    "head": "Moja igra",
+    "title": "Ove stranice su za tvoju igru, ne za {{server}}",
+    "titleGame": "Ove stranice su za tvoju igru ({{game}}), ne za {{server}}",
+    "theServer": "server"
+  },
+  "switchGame": {
+    "unsaved": "Promeniti igru bez čuvanja izmena?",
+    "ok": "Promeni",
+    "whileOpen": "Prebaciti na {{game}}? Otvorena igra nastavlja da radi, ali aplikacija prikazuje {{game}} dok ne prebaciš nazad.",
+    "busy": "Prebacivanje na {{game}}…"
+  },
+  "leave": {
+    "unsaved": "Izaći bez čuvanja izmena?",
+    "ok": "Izađi"
+  },
+  "update": {
+    "checkFailed": "Provera ažuriranja nije uspela.",
+    "outInstall": "Izašao je Loner-Strike {{version}}. Instaliraj ga u Podešavanjima.",
+    "latest": "Imaš najnoviju verziju.",
+    "checking": "Provera ažuriranja…",
+    "didntInstall": "Ažuriranje se nije instaliralo.",
+    "installedRestarting": "Instalirano. Restartovanje…",
+    "installingVersion": "Instaliranje: Loner-Strike {{version}}…",
+    "out": "Izašao je Loner-Strike {{version}}",
+    "details": "Detalji",
+    "install": "Instaliraj",
+    "restarting": "Restartovanje…",
+    "installing": "Instaliranje…",
+    "hide": "Sakrij do sledećeg ažuriranja"
+  },
+  "attention": {
+    "servers": "Za proveru: {{n}} – serveri sa ažuriranjima na čekanju, koji ne odgovaraju, koje je zaustavio pad, sa nezavršenim podešavanjem ili koji čekaju restart",
+    "mods": "Za ažuriranje: {{n}} – delovi Loner-Strike-a sa ažuriranjima na čekanju",
+    "community": "Za čitanje: {{n}} – prijave igrača koje još niko nije pogledao",
+    "settings": "Ažuriranja za Loner-Strike: {{n}}"
+  },
+  "splash": {
+    "signedOut": "Nisi prijavljen",
+    "notAnswering": "Loner-Strike ne odgovara",
+    "serverDidntStart": "Server same aplikacije se nije pokrenuo. Restartuj Loner-Strike.",
+    "cantReachComputer": "Nema veze sa tvojim računarom. Proveri da je uključen i na istom Wi-Fi-ju kao ovaj telefon.",
+    "loading": "Učitavanje…",
+    "cantReach": "Nema veze sa aplikacijom Loner-Strike"
+  },
+  "phoneSetup": {
+    "title": "Završi podešavanje na računaru",
+    "text": "Loner-Strike još nije podešen. Otvori ga na računaru na kom je igra, podesi ga tamo i ova stranica će se popuniti.",
+    "checkAgain": "Proveri ponovo",
+    "useAnyway": "Ipak koristi"
+  },
+  "foot": {
+    "website": "Sajt",
+    "docs": "Dokumentacija",
+    "madeBy": "Napravio <link>nanoshrine</link>"
+  },
+  "more": {
+    "tab": "Još",
+    "toLookAt": "Za proveru: {{n}}",
+    "sheet": "Još odeljaka",
+    "mine": "Ovo otvara tvoju igru, ne {{server}}."
+  },
+  "serverState": {
+    "unreachable": "nedostupan",
+    "running": "radi",
+    "settingUp": "podešava se",
+    "failed": "nije završen",
+    "crashed": "pao",
+    "stopped": "zaustavljen"
+  },
+  "servers": {
+    "all": "Svi serveri",
+    "allCount": "Svi serveri ({{n}})",
+    "shared": "Deljeni",
+    "sharedWithYou": "deljen sa tobom",
+    "admin": "Admin",
+    "moderator": "Moderator",
+    "new": "Novi server"
+  },
+  "tools": {
+    "overview": "Pregled",
+    "updatesReady_one": "{{count}} ažuriranje spremno",
+    "updatesReady_few": "{{count}} ažuriranja spremna",
+    "updatesReady_other": "{{count}} ažuriranja spremno",
+    "communityUpdatesReady_one": "{{count}} ažuriranje iz zajednice spremno",
+    "communityUpdatesReady_few": "{{count}} ažuriranja iz zajednice spremna",
+    "communityUpdatesReady_other": "{{count}} ažuriranja iz zajednice spremno"
+  },
+  "working": {
+    "more": "(+još {{n}})"
+  },
+  "strip": {
+    "cantReach": "Nedostupan",
+    "notHosting": "Ne hostuje",
+    "notRunning": "Ne radi",
+    "players_one": "{{n}}/{{max}} igrač",
+    "players_few": "{{n}}/{{max}} igrača",
+    "players_other": "{{n}}/{{max}} igrača",
+    "bots_one": "({{count}} bot)",
+    "bots_few": "({{count}} bota)",
+    "bots_other": "({{count}} botova)",
+    "left": "još {{time}}",
+    "next": "sledeća {{map}}",
+    "paused": "Pauzirano",
+    "recording": "Snimanje",
+    "scoreRounds": "Dobijene runde: T {{t}}, CT {{ct}}",
+    "scoreKills": "Ubistva: T {{t}}, CT {{ct}}",
+    "scoreKillsByTeam": "Ubistva po timu: T {{t}}, CT {{ct}}",
+    "rounds": "runde",
+    "kills": "fragovi",
+    "updating": "Ažuriranje…",
+    "healthTab": "Njegova kartica „Stanje“",
+    "updateWaiting": "Ažuriranje čeka",
+    "reconnecting": "Ponovno povezivanje…",
+    "live": "Uživo"
+  },
+  "uptime": {
+    "justStarted": "upravo pokrenut",
+    "min": "radi {{m}} min",
+    "hours": "radi {{h}} h {{m}} min",
+    "days": "radi {{d}} d {{h}} h"
+  },
+  "where": {
+    "server": "Server: <b>{{name}}</b>",
+    "sharedAdmin": "deljen sa tobom kao adminom",
+    "sharedModerator": "deljen sa tobom kao moderatorom",
+    "back": "Nazad na moju igru",
+    "yourGame": "Tvoja igra"
+  },
+  "waiting": {
+    "gameOpenComputer": "Ovo radi u igri koju hostuješ. Igra {{game}} je otvorena, ali ne hostuje: pokreni igru iz njenog menija „New Game“ ili izaberi jednu na stranici „Igraj“ i Loner-Strike će je restartovati.",
+    "gameOpenPhone": "Ovo radi u igri koju hostuješ. Igra {{game}} je otvorena, ali ne hostuje: pokreni igru iz njenog menija „New Game“ ili je zatvori na računaru i pokreni igru sa stranice „Igraj“.",
+    "start": "Ovo radi u igri koju hostuješ. Pokreni je sa stranice „Igraj“ i ova stranica će se popuniti.",
+    "goToPlay": "Idi na „Igraj“",
+    "startGame": "Pokreni igru",
+    "notSetUp": "Loner-Strike još nije podešen za ovu igru, pa nema čime da se upravlja.",
+    "setUp": "Podesi"
+  },
+  "homeHint": {
+    "ios": "Stavi Loner-Strike na početni ekran: dodirni <b>Deli</b>, pa <b>Dodaj na početni ekran</b>. Otvara se kao aplikacija.",
+    "android": "Stavi Loner-Strike na početni ekran: dodirni <b>⋮</b>, pa <b>Dodaj na početni ekran</b>.",
+    "gotIt": "Važi"
+  }
+}
