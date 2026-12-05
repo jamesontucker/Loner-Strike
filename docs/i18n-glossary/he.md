@@ -98,6 +98,7 @@ forums, not a dictionary. Started 2026-12-05 (batch 3); terms settled by the fir
 | frag / kill | פראג / הריגה (קיל) | stats: הריגות; K/D kept |
 | death | מוות / מיתות | stats column מוות |
 | headshot | הדשוט (HS) | |
+| aim (noun) / to aim | איים / לכוון | "skill & aim" = סקיל ואיים; crosshair is כוונת |
 | health / HP | חיים / HP | |
 | armor / Kevlar / helmet | שריון / וסט / קסדה | |
 | spawn / respawn | ספאון / ריספאון | spawn point נקודת ספאון; Revive (a downed teammate) = החייאה, never ריספאון |
