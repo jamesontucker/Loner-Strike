@@ -377,3 +377,19 @@ these words; the native alternatives read like a textbook).
 - Switch labels Off / On = O‘chiq / Yoqiq; busy turning on/off = yoqilmoqda… / o‘chirilmoqda….
 - Storage (settings) = Xotira; Downloads (cache) = Yuklanmalar; Clear = Tozalash.
 - sign out (phones) = uzish; signed in = ulangan.
+- **Setting option labels** (GMS_*_V in game, quoted in rules notes, must match): Fixed = Doimiy,
+  Fill server = Serverni to‘ldirish, Per human = Har bir odamga, Minimal = Minimal, Radio only =
+  Faqat radio, None = Yo‘q, Some = Ba’zilari, Keep / Remove = Qoldirish / Olib tashlash, Players
+  vote = O‘yinchilar ovoz beradi, Next on the list = Ro‘yxatdagi keyingisi, Random from the list =
+  Ro‘yxatdan tasodifiy, Friendly / Normal / Toxic = Do‘stona / Oddiy / Toksik, Plain = Sodda,
+  Closet / Mixed / Rage = Yashirin / Aralash / Ochiqchasiga, Rarely / Their own way / Mostly /
+  Always = Kamdan-kam / O‘z bilganicha / Ko‘pincha / Doim, Random (spawns) = Tasodifiy, Off / On =
+  O‘chiq / Yoqiq. Setting names: "Bots can be rude" = «Botlar qo‘pol bo‘lishi mumkin», "Spawn
+  protection" = «Spawn himoyasi», "Welcome screen" = «Kutib olish ekrani», Lobby mood = Lobbi
+  kayfiyati, How blatant = Qanchalik ochiq, Hackers = Chiterlar.
+- **Bot styles**: Asl, Yangi o‘yinchilar lobbisi, Pablik server, Aralash lobbi, LAN party,
+  Matchmaking, Faxriylar (Old-timers), Veteranlar, To‘liq fokusda (Locked in), Xudolar (Gods),
+  Chiterlar (Hackers).
+- Trait/people words: personality = xarakter; show-off = maqtanchoq; salty = asabiy; tilty = tiltga
+  moyil; regular = doimiy (o‘yinchi); old-timer = faxriy; newbie = yangi o‘yinchi; caller =
+  kollerchi; weight = vazn.
