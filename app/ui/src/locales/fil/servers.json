@@ -237,8 +237,8 @@
     "saveChanges": "I-save ang mga binago",
     "unsavedChanges": "May hindi pa naka-save",
     "giveTheServerAName": "Bigyan ng pangalan ang server.",
-    "visibilityChange": "{{visibility}}. Palitan ito, ang password at ang address sa <TabLink>Sino ang makakasali</TabLink>.",
-    "visibilityPasswordChange": "{{visibility}}, may password sa pagsali. Palitan ito, ang password at ang address sa <TabLink>Sino ang makakasali</TabLink>."
+    "visibilityChange": "{{visibility}}. Palitan ito, ang password at ang address sa <TabLink>Sino ang pwedeng sumali</TabLink>.",
+    "visibilityPasswordChange": "{{visibility}}, may password sa pagsali. Palitan ito, ang password at ang address sa <TabLink>Sino ang pwedeng sumali</TabLink>."
   },
   "joinSettings": {
     "savedButIsntOnThe": "Na-save, pero wala pa sa listahan ng server ang {{server}}: {{error}}",
@@ -406,7 +406,7 @@
     "giveItAName": "Bigyan ito ng pangalan.",
     "newServer": "Bagong server",
     "whereItRuns": "Saan ito tatakbo",
-    "thisComputerALinuxServer": "Computer na ito: tumatakbo ito habang bukas ang Loner-Strike, o kahit nag-quit ka na kung i-on mo ang “Tuloy ang takbo kahit isara ko ang Loner-Strike” sa tab na Overview nito. Ang Linux server ay machine na nirerentahan mo (isang VPS, gaya ng free tier ng Oracle) na tumatakbo palagi; ise-set up ito ng app sa SSH gamit ang key mo.",
+    "thisComputerALinuxServer": "Computer na ito: tumatakbo ito habang bukas ang Loner-Strike, o kahit nag-quit ka na kung i-on mo ang “Tuloy ang takbo kahit isara ko ang Loner-Strike” sa tab na “Overview” nito. Ang Linux server ay machine na nirerentahan mo (isang VPS, gaya ng free tier ng Oracle) na tumatakbo palagi; ise-set up ito ng app sa SSH gamit ang key mo.",
     "thisComputer": "Computer na ito",
     "aLinuxServerVps": "Linux server (VPS)",
     "dontHaveAMachineOr": "Wala ka pang machine o SSH key? <button>Tingnan ang guide</button>",
@@ -441,9 +441,9 @@
     "shownInTheServerBrowser": "Ipinapakita sa server browser at sa welcome page.",
     "game": "Game",
     "setItUpLike": "I-set up gaya ng",
-    "whatTheNewServerStarts": "Ang laman ng bagong server pagsimula. Pwede kang magdagdag o mag-alis ng mode mamaya sa tab na Mods nito.",
+    "whatTheNewServerStarts": "Ang laman ng bagong server pagsimula. Pwede kang magdagdag o mag-alis ng mode mamaya sa tab na “Mods” nito.",
     "youCanChangeItLater": "{{note}}. Pwede mo itong palitan mamaya.",
-    "friendsOutsideYourHomeNetwork": " Kailangan ng daan papasok ng barkada na nasa labas ng network sa bahay mo: kapag nagawa na, i-on ang Direct sa tab na “Sino ang makakasali” nito, o buksan ang port nito sa router mo.",
+    "friendsOutsideYourHomeNetwork": " Kailangan ng daan papasok ng barkada na nasa labas ng network sa bahay mo: kapag nagawa na, i-on ang “Direkta” sa tab na “Sino ang pwedeng sumali” nito, o buksan ang port nito sa router mo.",
     "joinPassword": "Password sa pagsali",
     "playersTypeThisToGet": "Ito ang tina-type ng mga player para makapasok. Iwanang blangko kung walang password. Pwede mo itong palitan mamaya sa page ng server.",
     "none": "Wala",
@@ -487,11 +487,11 @@
     "onlyInstallModsMapsAnd": "Mag-install lang ng mod, map at plugin mula sa mga lugar na pinagkakatiwalaan mo: tumatakbo ang plugin sa computer o machine mo.",
     "letTheRightPeopleIn": "Papasukin ang tamang tao",
     "thisNetworkOnlyYourWi": "Network na ito: Wi-Fi o LAN mo lang. Kahit sino na may address: mga kaibigang pinadalhan mo nito. Nakalista sa Steam: kahit sino, at ipinapakita nito sa publiko ang address ng server (para sa server sa PC mo, iyan ang address ng bahay mo).",
-    "friendsOutsideYourNetworkNeed": "Kailangan ng daan papasok ng barkada na nasa labas ng network mo: i-forward ang UDP port ng server sa router mo, o maglaro kayong lahat sa virtual LAN (ZeroTier, Radmin VPN, Tailscale). Tingnan ang tab na “Sino ang makakasali” ng server.",
+    "friendsOutsideYourNetworkNeed": "Kailangan ng daan papasok ng barkada na nasa labas ng network mo: i-forward ang UDP port ng server sa router mo, o maglaro kayong lahat sa virtual LAN (ZeroTier, Radmin VPN, Tailscale). Tingnan ang tab na “Sino ang pwedeng sumali” ng server.",
     "onWindowsAllowLonerStrike": "Sa Windows, payagan ang Loner-Strike at ang server sa firewall kapag nagtanong ito, kung hindi ay hindi makakakonekta ang mga tao. Na-click mo ang Cancel? “Windows Security › Allow an app through firewall › hlds.exe”: i-check ang Private at Public.",
     "shareTheWorkSharedControl": "Hatiin ang trabaho (Shared control)",
     "inviteOnlyPeopleYouTrust": "Imbitahin lang ang mga taong pinagkakatiwalaan mo, at gawin muna silang Moderator: sapat na ang pag-kick, pag-mute, maikling ban at pagpalit ng map sa karamihan ng gabi.",
-    "makeSomeoneAnAdminWhen": "Gawing Admin ang isang tao kapag kailangan niyang baguhin ang settings, mode, map at mga restart. Sa iyo lang ang “Sino ang makakasali”, mga password, ang machine at pag-delete.",
+    "makeSomeoneAnAdminWhen": "Gawing Admin ang isang tao kapag kailangan niyang baguhin ang settings, mode, map at mga restart. Sa iyo lang ang “Sino ang pwedeng sumali”, mga password, ang machine at pag-delete.",
     "lookAtWhatPeopleChanged": "Tingnan paminsan-minsan ang “Ano ang binago ng mga tao”; ibinabalik ng “I-undo” ang settings at inaalis ang mga ban. Bawiin agad ang access kapag tumigil nang tumulong ang isang tao, at palitan ang password sa pagsali kung hindi na siya dapat makapasok.",
     "friendsReachYourAppOn": "Naaabot ng barkada ang app mo sa isang TCP port (27030 maliban kung papalitan mo): buksan ito sa router mo gamit ang button, o gumamit ng virtual LAN. Dapat bukas ang app mo para sa kanila. Sa Linux server, naaabot ng mga helper ang mismong server sa address nito (Website, downloads at Discord), kaya pwedeng naka-off ang computer mo.",
     "keepItRunningSmoothly": "Panatilihing maayos ang takbo",
@@ -618,13 +618,13 @@
     "tryingAgainRebuildingAndDeleting": "Ang pagsubok ulit, pagbuo ulit at pag-delete ay ginagawa sa computer na nagpapatakbo ng Loner-Strike."
   },
   "runsWhile": {
-    "aServerOnThisComputer": "Tumatakbo ang server sa computer na ito habang bukas ang Loner-Strike, o kahit nag-quit ka na kung i-on mo ang “Tuloy ang takbo kahit isara ko ang Loner-Strike” sa tab na Overview nito."
+    "aServerOnThisComputer": "Tumatakbo ang server sa computer na ito habang bukas ang Loner-Strike, o kahit nag-quit ka na kung i-on mo ang “Tuloy ang takbo kahit isara ko ang Loner-Strike” sa tab na “Overview” nito."
   },
   "publicAddressInfo": {
     "aDomainNameThatPoints": "Domain name na nakaturo sa server na ito. Ipinapakita ito ng app kapalit ng IP: sa mga imbitasyon, sa HLTV address at sa mga join link. Ituro ang pangalan sa IP ng server sa DNS provider mo; sa Cloudflare, gawin itong DNS only (gray cloud), dahil hindi makakadaan sa proxy nito ang traffic ng game."
   },
   "whoCanJoin": {
-    "thisNetworkOnlyPeopleOn": "Network na ito: mga tao lang sa Wi-Fi mo. Kahit sino na may address: sasali ang barkada gamit ang address na ipapadala mo, hindi ito mahahanap ng hindi kakilala. Nakalista sa Steam: mahahanap ito ng kahit sino sa tab na Internet."
+    "thisNetworkOnlyPeopleOn": "Network na ito: mga tao lang sa Wi-Fi mo. Kahit sino na may address: sasali ang barkada gamit ang address na ipapadala mo, hindi ito mahahanap ng hindi kakilala. Nakalista sa Steam: mahahanap ito ng kahit sino sa tab na “Internet”."
   },
   "actionLabel": {
     "settingUp": "Sine-set up ang {{name}}…",
@@ -639,7 +639,7 @@
   },
   "tabs": {
     "overview": "Overview",
-    "whoCanJoin": "Sino ang makakasali",
+    "whoCanJoin": "Sino ang pwedeng sumali",
     "health": "Kalusugan",
     "rotationExtras": "Rotation at extras",
     "spectatorsDemos": "Spectators at demo",
@@ -668,10 +668,10 @@
     "aiVoice": "AI at boses"
   },
   "hosts": {
-    "makeAServerHereFriends": "Gumawa ng server dito. Tumatakbo ito habang bukas ang Loner-Strike, o kahit nag-quit ka na kung i-on mo ang “Tuloy ang takbo kahit isara ko ang Loner-Strike” sa tab na Overview nito. Nakakapasok ang barkada na nasa labas ng network mo gamit ang Direct, playit.gg o virtual LAN (tingnan ang “Maglaro kasama ang barkada”).",
+    "makeAServerHereFriends": "Gumawa ng server dito. Tumatakbo ito habang bukas ang Loner-Strike, o kahit nag-quit ka na kung i-on mo ang “Tuloy ang takbo kahit isara ko ang Loner-Strike” sa tab na “Overview” nito. Nakakapasok ang barkada na nasa labas ng network mo gamit ang Direkta, playit.gg o virtual LAN (tingnan ang “Maglaro kasama ang barkada”).",
     "nothingExtra": "Walang dagdag.",
     "anOldWindowsPcOr": "Lumang Windows PC o laptop na laging naka-on. I-install doon ang Loner-Strike at Steam na may Counter-Strike, tapos doon gawin ang server.",
-    "leaveItOnAndOpen": "Iwanang naka-on, at buksan ang UDP port ng server sa router mo (27016 para sa unang server), o gamitin ang Direct.",
+    "leaveItOnAndOpen": "Iwanang naka-on, at buksan ang UDP port ng server sa router mo (27016 para sa unang server), o gamitin ang Direkta.",
     "oracleCloudsAlwaysFreeTier": "Kasama sa Always Free tier ng Oracle Cloud ang dalawang maliit na AMD server, sapat para sa mga 10 player na may ilang bot. Piliin ang AMD: hindi kayang patakbuhin ng libreng Arm server ang game. Nagbibigay ang AWS at Azure ng maliit na server nang libre sa loob ng 12 buwan. Masyadong kaunti ang traffic na pinapayagan ng free tier ng Google.",
     "signUpACardIs": "Mag-sign up (kailangan ng card), gumawa ng AMD Ubuntu server na may public IP, buksan ang UDP ports 27015-27020 sa firewall nito, tapos idagdag ito dito: “Bagong server”, “Linux server (VPS)”.",
     "hetznerDigitaloceanVultrAndOvh": "Gumagana lahat ang Hetzner, DigitalOcean, Vultr at OVH; may kasamang DDoS protection ang OVH. Pumili ng plan na may IPv4 address at x86 (AMD o Intel) na CPU, hindi Arm.",
