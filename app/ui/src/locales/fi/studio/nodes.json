@@ -13938,8 +13938,8 @@
     },
     "in~command": {
       "title": "Pelaajan konsolikomento",
-      "help": "Käynnistyy, kun pelaaja käyttää tilan nimeämää konsolikomentoa (ls_ ja kirjaimia, kuten ls_dash): hän voi bindata siihen minkä tahansa näppäimen (bind f \"ls_dash\"). Argumentit on loput rivistä, vain tekstinä: sitä ei koskaan suoriteta. Kukin pelaaja voi käyttää sitä enintään muutaman kerran sekunnissa (”Pelaajan konsolikomentoja sekunnissa” tilan Rajat-asetuksissa).",
-      "more": "Näppäin, jolle pelissä ei ole omaa toimintoa (F, G, hiiren painike), voi silti käynnistää kulun: nimeä komento (ls_ ja kirjaimia, kuten ls_dash), ja pelaajat bindaavat näppäimen siihen konsolissaan (bind f \"ls_dash\"); ”Neuvo pelaajaa bindaamaan” näyttää heille rivin. Argumentit on mitä tahansa komennon jälkeen tuli, vain tekstinä: tila voi lukea sen, mutta sitä ei koskaan suoriteta komentona. ”Pelaajan konsolikomentoja sekunnissa” (pelaajaa kohden) estää pohjassa pidettyä tai skriptattua näppäintä tukkimasta palvelinta: asetus tilan Rajat-ryhmässä, aluksi 5 (tarkistukset varoittavat yli 20:stä).",
+      "help": "Käynnistyy, kun pelaaja käyttää tilan nimeämää konsolikomentoa (ls_ ja kirjaimia, kuten ls_dash): hän voi bindata siihen minkä tahansa näppäimen (bind f \"ls_dash\"). Argumentit on loput rivistä, vain tekstinä: sitä ei koskaan suoriteta. Kukin pelaaja voi käyttää sitä enintään muutaman kerran sekunnissa (”Pelaajakomennon käyttöjä sekunnissa” tilan Rajat-asetuksissa).",
+      "more": "Näppäin, jolle pelissä ei ole omaa toimintoa (F, G, hiiren painike), voi silti käynnistää kulun: nimeä komento (ls_ ja kirjaimia, kuten ls_dash), ja pelaajat bindaavat näppäimen siihen konsolissaan (bind f \"ls_dash\"); ”Neuvo pelaajaa bindaamaan” näyttää heille rivin. Argumentit on mitä tahansa komennon jälkeen tuli, vain tekstinä: tila voi lukea sen, mutta sitä ei koskaan suoriteta komentona. ”Pelaajakomennon käyttöjä sekunnissa” (pelaajaa kohden) estää pohjassa pidettyä tai skriptattua näppäintä tukkimasta palvelinta: asetus tilan Rajat-ryhmässä, aluksi 5 (tarkistukset varoittavat yli 20:stä).",
       "risk": "Turvallinen suunnittelultaan: komennon nimi voi olla vain ls_ ja kirjaimia (ei koskaan pelin oma), eikä argumentteja koskaan suoriteta.",
       "example": "Solmu ”Pelaajan konsolikomento” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
@@ -14269,6 +14269,9 @@
     },
     "wpn~recoil": {
       "title": "Rekyyli",
+      "help": "Skaalaa, kuinka paljon pelaajan näkymä potkaisee hänen ampuessaan: 0 ei yhtään, 0,5 puolet, 1 normaali, 2 kaksinkertainen. Nollaa kuollessa: takaisin 1:een, kun hän kuolee.",
+      "more": "Skaalaa jokaisen laukauksen näkymäpotkua. Hajonta (mihin luodit menevät) on pelin oma eikä muutu.",
+      "example": "Kun pelaaja spawnaa, solmu ”Rekyyli” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -14299,6 +14302,9 @@
       }
     },
     "save~text_get": {
+      "title": "Tallennettu teksti",
+      "help": "Tälle pelaajalle säilytetty teksti, joka säilyy karttojen, uudelleenkäynnistysten ja kaatumisten yli (tyhjä, kunnes asetettu). Jokaisella tilalla on oma tiedostonsa.",
+      "example": "Kun pelaaja spawnaa, solmun ”Tallennettu teksti” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "player": {
           "label": "Pelaaja",
@@ -14319,6 +14325,10 @@
       }
     },
     "save~text_set": {
+      "title": "Tallenna teksti",
+      "help": "Säilyttää tekstin tälle pelaajalle karttojen ja uudelleenkäynnistysten yli (enintään 63 merkkiä).",
+      "more": "Säilytetään tilan omassa tiedostossa solmun ”Tallennettu arvo” tietojen vieressä (kirjoitetaan 5 sekunnin sisällä ja kartan lopussa; kaatuminen jättää yhden ehjän tiedoston). Pelaajat tunnistetaan SteamID:n perusteella, botit ja LAN-pelaajat nimen perusteella.",
+      "example": "Kun pelaaja spawnaa, solmu ”Tallenna teksti” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -14349,12 +14359,18 @@
       }
     },
     "save~server_get": {
+      "title": "Palvelimen arvo",
+      "help": "Koko palvelimelle (ei pelaajakohtaisesti) säilytetty arvo karttojen ja uudelleenkäynnistysten yli: luku ja teksti (kumpikin 0 tai tyhjä, kunnes asetettu).",
+      "more": "Asioille, jotka kuuluvat palvelimelle eivätkä pelaajalle: ennätysaika ja sen tekijä, karttojen yli pelattujen kierrosten laskuri.",
+      "example": "Kun kierros alkaa, solmun ”Palvelimen arvo” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "out": {
         "out": {
-          "label": "Luku"
+          "label": "Luku",
+          "help": "Tallennettu luku (0, kunnes asetettu)."
         },
         "text": {
-          "label": "Teksti"
+          "label": "Teksti",
+          "help": "Tallennettu teksti (tyhjä, kunnes asetettu)."
         }
       },
       "params": {
@@ -14365,6 +14381,9 @@
       }
     },
     "save~server_set": {
+      "title": "Aseta palvelimen arvo",
+      "help": "Säilyttää luvun tai tekstin koko palvelimelle karttojen ja uudelleenkäynnistysten yli.",
+      "example": "Kun kierros alkaa, solmu ”Aseta palvelimen arvo” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -14374,7 +14393,8 @@
           "help": "Luku. Jätä tyhjäksi, niin käytetään asetusta."
         },
         "text": {
-          "label": "Teksti"
+          "label": "Teksti",
+          "help": "Teksti. Valinnainen."
         }
       },
       "out": {
@@ -14387,12 +14407,26 @@
           "label": "Nimi",
           "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
         },
+        "what": {
+          "label": "Säilytä",
+          "help": "Valitse: luku, teksti.",
+          "choices": {
+            "number": "Luku",
+            "text": "Teksti"
+          }
+        },
         "value": {
-          "label": "Luku"
+          "label": "Luku",
+          "help": "Luku väliltä -1e+08…1e+08. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         }
       }
     },
     "save~top": {
+      "title": "Parhaat pelaajat",
+      "help": "Parhaat pelaajat tallennetun arvon (solmun ”Tallennettu arvo” nimi) mukaan, suurin tai pienin ensin, myös offline-pelaajat (tallennustiedosto säilyttää heidän nimensä): Joka kerta suoritetaan kerran sijaa kohden Sijoituksen, Nimen ja Arvon kanssa, sitten Sitten. Montako sijaa: ”Parhaiden pelaajien sijoja” tilan Rajat-asetuksissa (aluksi 10).",
+      "more": "Lukee jokaisen pelaajan arvon yhdestä tallennetusta arvosta (sen nimellä) tallennustiedostosta, joten myös palvelimella olemattomat pelaajat lasketaan, sillä nimellä, jolla heidät viimeksi nähtiin. Joka kerta suoritetaan kerran sijaa kohden, paras ensin. Sijojen määrä on ”Parhaiden pelaajien sijoja”, asetus tilan Rajat-ryhmässä, aluksi 10 (tarkistukset varoittavat yli 50:stä).",
+      "cost": "Käy koko tallennustiedoston läpi joka suorituskerralla: suorita sitä silloin tällöin (kierroksen alussa, chat-komennolla), ei joka tikillä.",
+      "example": "Kun kierros alkaa, solmu ”Parhaat pelaajat” suoritetaan ja sen tulos tulostetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -14403,11 +14437,17 @@
           "label": "Joka kerta",
           "help": "Suoritetaan kerran jokaiselle alkiolle."
         },
+        "rank": {
+          "label": "Sijoitus",
+          "help": "Sija: 1 parhaalle."
+        },
         "name": {
-          "label": "Nimi"
+          "label": "Nimi",
+          "help": "Nimi viimeksi nähtynä (botit ja LAN-pelaajat: nimi, jolla heidät tallennettiin)."
         },
         "value": {
-          "label": "Arvo"
+          "label": "Arvo",
+          "help": "Tallennettu arvo."
         },
         "then": {
           "label": "Sitten",
@@ -14416,14 +14456,24 @@
       },
       "params": {
         "key": {
+          "label": "Tallennettu arvo",
           "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
         },
         "order": {
-          "label": "Järjestysnumero"
+          "label": "Järjestysnumero",
+          "help": "Valitse: suurin ensin, pienin ensin.",
+          "choices": {
+            "high": "Suurin ensin",
+            "low": "Pienin ensin"
+          }
         }
       }
     },
     "ent~bone_pos": {
+      "title": "Hae luun sijainti",
+      "help": "Missä pelaajan tai minkä tahansa malli-entiteetin luurangon luu nyt on (kuten Bip01 R Hand tai Bip01 Head) ja mihin se osoittaa. Malli on vain luulistaa varten; luu haetaan nimellä mallista, joka entiteetillä oikeasti on, ja Löytyi on Ei, kun sillä ei ole sellaista luuta. Sijainnit seuraavat palvelimen animaatiota: lähellä, ei pikselintarkka.",
+      "more": "Luu haetaan nimellä entiteetin omasta mallista joka kerta (pelaaja on palvelimella models/player.mdl, mitä skiniä hänellä onkin), joten yksi solmu toimii kaikille pelaajille. Palvelin asettaa mallin asennon omasta animaatiostaan, mikä on lähellä sitä, mitä pelaajat näkevät, mutta ei tarkka.",
+      "example": "Kun kierros alkaa, solmun ”Hae luun sijainti” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "ent": {
           "label": "Entiteetti",
@@ -14436,19 +14486,30 @@
           "help": "Sijainti."
         },
         "angles": {
-          "label": "Kulmat"
+          "label": "Kulmat",
+          "help": "Luun nyökkäys, kääntö ja kallistus."
         },
         "found": {
-          "label": "Löytyi"
+          "label": "Löytyi",
+          "help": "Ei, kun entiteetin mallissa ei ole sennimistä luuta tai se ei ole studio-malli."
         }
       },
       "params": {
+        "model": {
+          "label": "Malli (listaa varten)",
+          "help": "Tiedosto pelikansiossa, kuten models/w_c4.mdl tai ambience/thunder_clap.wav."
+        },
         "bone": {
+          "label": "Luu",
           "help": "Valitaan tämän tilan omista osista."
         }
       }
     },
     "ent~attachment_pos": {
+      "title": "Hae kiinnityspisteen sijainti",
+      "help": "Missä entiteetin mallin kiinnityspiste nyt on (aseen suu, käsi; mallit numeroivat ne 0–3) ja sen kulmat. Malli on vain listaa varten; Löytyi on Ei, kun entiteetin oikeassa mallissa ei ole sellaista kiinnityspistettä. Sijainnit seuraavat palvelimen animaatiota: lähellä, ei pikselintarkka.",
+      "more": "Kiinnityspisteet ovat mallin kiinteitä pisteitä (aseen suu ja hylsynpoisto, käsi): useimmilla ei ole nimeä, joten lista näyttää kunkin numeron ja luun, jolla se on.",
+      "example": "Kun kierros alkaa, solmun ”Hae kiinnityspisteen sijainti” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "ent": {
           "label": "Entiteetti",
@@ -14461,22 +14522,36 @@
           "help": "Sijainti."
         },
         "angles": {
-          "label": "Kulmat"
+          "label": "Kulmat",
+          "help": "Kulmat: kulmat asteina (nyökkäys, kääntö, kallistus)."
         },
         "found": {
-          "label": "Löytyi"
+          "label": "Löytyi",
+          "help": "Ei, kun entiteetin mallissa on vähemmän kiinnityspisteitä tai se ei ole studio-malli."
         }
       },
       "params": {
+        "model": {
+          "label": "Malli (listaa varten)",
+          "help": "Tiedosto pelikansiossa, kuten models/w_c4.mdl tai ambience/thunder_clap.wav."
+        },
         "attachment": {
+          "label": "Kiinnityspiste",
           "help": "Valitaan tämän tilan omista osista."
         }
       }
     },
     "col~semiclip": {
+      "title": "Pelaajat kulkevat toistensa läpi",
+      "help": "Antaa pelaajien kävellä toistensa läpi (semiclip): ei kukaan, kaikki, vain joukkuetoverit tai valitut pelaajat (jokainen johdolla tuotu pelaaja päälle tai pois; valittu pelaaja kulkee kaikkien läpi). Luodit osuvat yhä. Pois kytkeminen tönäisee toisen sisään jääneet vapaiksi. Botit reitittävät tavalliseen tapaan.",
+      "example": "Kun kierros alkaa, solmu ”Pelaajat kulkevat toistensa läpi” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
+        },
+        "player": {
+          "label": "Pelaaja (valitut pelaajat)",
+          "help": "Pelaaja (valitut pelaajat): pelaaja. Valinnainen."
         }
       },
       "out": {
@@ -14486,16 +14561,25 @@
       },
       "params": {
         "mode": {
+          "label": "Ketkä",
+          "help": "Valitse: ei kukaan (pois), kaikki, vain joukkuetoverit, valitut pelaajat.",
           "choices": {
-            "all": "Kaikki"
+            "off": "Ei kukaan (pois)",
+            "all": "Kaikki",
+            "team": "Vain joukkuetoverit",
+            "chosen": "Valitut pelaajat"
           }
         },
         "on": {
+          "label": "Tämä pelaaja kulkee läpi (valitut pelaajat)",
           "help": "Päällä tai pois."
         }
       }
     },
     "col~set_solid": {
+      "title": "Aseta entiteetin törmäys",
+      "help": "Miten propsi, NPC tai spawnattu asia törmää: kiinteä (estää ja ottaa osumia), trigger (asiat kulkevat läpi, se tuntee silti kosketukset) tai läpikäytävä (ei mitään). Ei pelaajille (heille on ”Pelaajat kulkevat toistensa läpi”).",
+      "example": "Kun kierros alkaa, solmu ”Aseta entiteetin törmäys” suoritetaan ja sen tulos tulostetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -14508,10 +14592,28 @@
       "out": {
         "then": {
           "help": "Jatkaa, kun valmis."
+        },
+        "ok": {
+          "label": "Tehty",
+          "help": "Tehty: kyllä tai ei."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Törmäys",
+          "help": "Valitse: kiinteä, trigger, läpikäytävä.",
+          "choices": {
+            "solid": "Kiinteä",
+            "trigger": "Trigger",
+            "none": "Läpikäytävä"
+          }
         }
       }
     },
     "col~set_size": {
+      "title": "Aseta entiteetin koko",
+      "help": "Laatikko, jonka entiteetti vie, minimeinä ja maksimeina sen origosta (kukin min. maks.-arvoaan pienempi). Ei pelaajille: heidän laatikkonsa on pelin oma.",
+      "example": "Kun kierros alkaa, solmu ”Aseta entiteetin koko” suoritetaan ja sen tulos tulostetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -14524,10 +14626,43 @@
       "out": {
         "then": {
           "help": "Jatkaa, kun valmis."
+        },
+        "ok": {
+          "label": "Tehty",
+          "help": "Tehty: kyllä tai ei."
+        }
+      },
+      "params": {
+        "minx": {
+          "label": "Min. X",
+          "help": "Luku väliltä -4096…4096."
+        },
+        "miny": {
+          "label": "Min. Y",
+          "help": "Luku väliltä -4096…4096."
+        },
+        "minz": {
+          "label": "Min. Z",
+          "help": "Luku väliltä -4096…4096."
+        },
+        "maxx": {
+          "label": "Maks. X",
+          "help": "Luku väliltä -4096…4096."
+        },
+        "maxy": {
+          "label": "Maks. Y",
+          "help": "Luku väliltä -4096…4096."
+        },
+        "maxz": {
+          "label": "Maks. Z",
+          "help": "Luku väliltä -4096…4096."
         }
       }
     },
     "col~takes_damage": {
+      "title": "Entiteetti ottaa vahinkoa",
+      "help": "Voiko propsia tai NPC:tä vahingoittaa (päällä) vai ei (pois). Ei pelaajille (heille on ”Kuolemattomuus”).",
+      "example": "Kun kierros alkaa, solmu ”Entiteetti ottaa vahinkoa” suoritetaan ja sen tulos tulostetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -14540,15 +14675,23 @@
       "out": {
         "then": {
           "help": "Jatkaa, kun valmis."
+        },
+        "ok": {
+          "label": "Tehty",
+          "help": "Tehty: kyllä tai ei."
         }
       },
       "params": {
         "on": {
+          "label": "Ottaa vahinkoa",
           "help": "Päällä tai pois."
         }
       }
     },
     "col~health": {
+      "title": "Entiteetin terveys",
+      "help": "Entiteetin terveys (propsi, NPC, olento, pelaaja).",
+      "example": "Kun kierros alkaa, solmun ”Entiteetin terveys” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "ent": {
           "label": "Entiteetti",
@@ -14563,6 +14706,9 @@
       }
     },
     "col~set_health": {
+      "title": "Aseta entiteetin terveys",
+      "help": "Asettaa propsin tai NPC:n terveyden (vähintään 1; tuhoamiseen käytä sen omaa vahinkoa tai poistoa). Ei pelaajille (heille on ”Aseta terveys”).",
+      "example": "Kun kierros alkaa, solmu ”Aseta entiteetin terveys” suoritetaan ja sen tulos tulostetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -14579,15 +14725,23 @@
       "out": {
         "then": {
           "help": "Jatkaa, kun valmis."
+        },
+        "ok": {
+          "label": "Tehty",
+          "help": "Tehty: kyllä tai ei."
         }
       },
       "params": {
         "hp": {
-          "label": "Terveys"
+          "label": "Terveys",
+          "help": "Luku väliltä 1–1e+06. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         }
       }
     },
     "vol~spawn": {
+      "title": "Spawnaa laukaisualue",
+      "help": "Näkymätön laatikko tai pallo, joka kertoo, kuka menee sisään ja ulos (”Alueelle tultiin”, ”Alueelta poistuttiin”). Sijainti: Sijainti tai Entiteetin kohdalla plus Paikallinen siirtymä (X eteen, Y oikealle, Z ylös sen suunnan mukaan) – kiinnitettynä se seuraa entiteettiä ja kääntyy sen mukana. Kierto (nyökkäys, kääntö, kallistus) kääntää laatikkoa; pallo jättää sen huomiotta. Koko on oma asetuksensa; Nopeus ja Mittakaava eivät koske sitä (alue ei liiku itsestään). Ketkä lasketaan: pelaajat, olennot tai mikä tahansa. Tarkistetaan kymmenen kertaa sekunnissa (yksi hakukierros aluetta kohden). Nimen avulla ”Pelaaja kosketti” ja alueen tapahtumat voivat poimia sen. Sitten suoritetaan heti, tapahtui mitä tahansa; Spawnattu tai Epäonnistui kertoo kumpi, ja Epäonnistumisen syy miksi (entiteettipaikat loppu, raja täynnä: ”Laukaisualueita kerralla” Rajoissa, tai virheellinen syöte: Entiteetin kohdalla on poissa eikä Sijaintia ole). Se ei ole kiinteä, joten se ei koskaan tarkista paikkaa.",
+      "example": "Kun kierros alkaa, solmu ”Spawnaa laukaisualue” suoritetaan ja sen tulos tulostetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -14603,6 +14757,10 @@
         "at_ent": {
           "label": "Entiteetin kohdalla",
           "help": "Entiteetin kohdalla: entiteetti (kartan objekti). Valinnainen."
+        },
+        "offset": {
+          "label": "Paikallinen siirtymä",
+          "help": "Paikallinen siirtymä: sijainti tai suunta (X, Y, Z). Valinnainen."
         }
       },
       "out": {
@@ -14618,7 +14776,8 @@
           "help": "Suoritetaan, kun se luovuttaa."
         },
         "out": {
-          "label": "Entiteetti"
+          "label": "Entiteetti",
+          "help": "Entiteetti: laukaisualue-entiteetti (laukaisualueen kahva)."
         },
         "ok": {
           "label": "Onnistui",
@@ -14630,6 +14789,39 @@
         }
       },
       "params": {
+        "shape": {
+          "label": "Muoto",
+          "help": "Valitse: laatikko, pallo.",
+          "choices": {
+            "box": "Laatikko",
+            "sphere": "Pallo"
+          }
+        },
+        "sx": {
+          "label": "Leveys (laatikko)",
+          "help": "Luku väliltä 8–8192."
+        },
+        "sy": {
+          "label": "Syvyys (laatikko)",
+          "help": "Luku väliltä 8–8192."
+        },
+        "sz": {
+          "label": "Korkeus (laatikko)",
+          "help": "Luku väliltä 8–8192."
+        },
+        "radius": {
+          "label": "Säde (pallo)",
+          "help": "Luku väliltä 8–4096."
+        },
+        "filter": {
+          "label": "Ketkä lasketaan",
+          "help": "Valitse: pelaajat, olennot, mikä tahansa.",
+          "choices": {
+            "players": "Pelaajat",
+            "creatures": "Olennot",
+            "any": "Mikä tahansa"
+          }
+        },
         "name": {
           "label": "Nimi",
           "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
@@ -14637,9 +14829,16 @@
       }
     },
     "vol~remove": {
+      "title": "Poista laukaisualue",
+      "help": "Poistaa laukaisualueen (sisällä olleet saavat tapahtuman ”Alueelta poistuttiin”).",
+      "example": "Kun kierros alkaa, solmu ”Poista laukaisualue” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
+        },
+        "volume": {
+          "label": "Laukaisualue",
+          "help": "Laukaisualue: entiteetti (kartan objekti). Tarvitsee johdon."
         }
       },
       "out": {
@@ -14649,44 +14848,78 @@
       }
     },
     "vol~is_overlapping": {
+      "title": "Onko laukaisualueella",
+      "help": "Onko tämä entiteetti (pelaaja, olento…) laukaisualueen sisällä juuri nyt (ja sellainen, jonka sen suodatin laskee)?",
+      "example": "Kun kierros alkaa, solmun ”Onko laukaisualueella” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
+        "volume": {
+          "label": "Laukaisualue",
+          "help": "Laukaisualue: entiteetti (kartan objekti). Tarvitsee johdon."
+        },
         "ent": {
           "label": "Entiteetti",
           "help": "Entiteetti. Tarvitsee johdon."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Alueella",
+          "help": "Alueella: kyllä tai ei."
+        }
       }
     },
     "vol~on_begin": {
+      "title": "Alueelle tultiin",
+      "help": "Käynnistyy, kun jokin sen suodattimen laskema menee laukaisualueelle (”Spawnaa laukaisualue”). Nimi: vain tämännimiset alueet (tyhjä: mikä tahansa).",
+      "example": "Solmu ”Alueelle tultiin” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
         "then": {
           "help": "Jatkaa, kun valmis."
         },
+        "volume": {
+          "label": "Laukaisualue",
+          "help": "Laukaisualue: entiteetti (kartan objekti)."
+        },
         "who": {
-          "label": "Ketkä"
+          "label": "Ketkä",
+          "help": "Kuka: entiteetti (kartan objekti)."
         }
       },
       "params": {
         "name": {
+          "label": "Alueen nimi",
           "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
         }
       }
     },
     "vol~on_end": {
+      "title": "Alueelta poistuttiin",
+      "help": "Käynnistyy, kun jokin poistuu laukaisualueelta (tai alue poistetaan, tai se kuoli tai poistui palvelimelta sisällä ollessaan). Nimi: vain tämännimiset alueet (tyhjä: mikä tahansa).",
+      "example": "Solmu ”Alueelta poistuttiin” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
         "then": {
           "help": "Jatkaa, kun valmis."
         },
+        "volume": {
+          "label": "Laukaisualue",
+          "help": "Laukaisualue: entiteetti (kartan objekti)."
+        },
         "who": {
-          "label": "Ketkä"
+          "label": "Ketkä",
+          "help": "Kuka: entiteetti (kartan objekti)."
         }
       },
       "params": {
         "name": {
+          "label": "Alueen nimi",
           "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
         }
       }
     },
     "col~on_touch": {
+      "title": "Entiteettiä kosketettu",
+      "help": "Käynnistyy, kun entiteetti koskettaa toista (propsit, ammukset, NPC:t, olennot, pelaajat; ei maailman seinät ja lattiat). Nimi: vain tämänniminen entiteetti (tyhjä: mikä tahansa). Ensimmäinen kosketus N sekunnin aikana kullekin entiteetille (propsin päällä seisovat pelaajat koskettaisivat sitä joka ruudulla).",
+      "example": "Solmu ”Entiteettiä kosketettu” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
         "then": {
           "help": "Jatkaa, kun valmis."
@@ -14694,23 +14927,37 @@
         "entity": {
           "label": "Entiteetti",
           "help": "Entiteetti."
+        },
+        "other": {
+          "label": "Toinen",
+          "help": "Toinen: entiteetti (kartan objekti)."
         }
       },
       "params": {
         "name": {
+          "label": "Entiteetin nimi",
           "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
         },
         "secs": {
+          "label": "Vain ensimmäinen kosketus aikana (sekuntia)",
           "help": "Luku väliltä 0,1–60."
         }
       }
     },
     "col~on_bullet": {
+      "title": "Luoti osui",
+      "help": "Käynnistyy, kun laukaus osuu: ampuja, osumakohta, pinnan normaali, mihin se osui (entiteetti tai Maailma), ase ja pelaajaan osuessa mihin (pää, rinta…). Enintään kerran ampujaa kohden N sekunnin välein (automaattiaseet ja haulikot tukkisivat sen).",
+      "example": "Solmu ”Luoti osui” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
         "then": {
           "help": "Jatkaa, kun valmis."
         },
+        "shooter": {
+          "label": "Ampuja",
+          "help": "Ampuja: pelaaja."
+        },
         "pos": {
+          "label": "Osumakohta",
           "help": "Osumakohta: sijainti tai suunta (X, Y, Z)."
         },
         "normal": {
@@ -14718,9 +14965,11 @@
           "help": "Normaali: sijainti tai suunta (X, Y, Z)."
         },
         "hit": {
+          "label": "Osuttu entiteetti",
           "help": "Osuttu entiteetti: entiteetti (kartan objekti)."
         },
         "world": {
+          "label": "Osui maailmaan",
           "help": "Osui maailmaan: kyllä tai ei."
         },
         "weapon": {
@@ -14731,9 +14980,18 @@
           "label": "Osuman kohta",
           "help": "Osuman kohta: teksti."
         }
+      },
+      "params": {
+        "secs": {
+          "label": "Enintään kerran ampujaa kohden (sekunnin välein)",
+          "help": "Luku väliltä 0,05–10."
+        }
       }
     },
     "bots~avoid": {
+      "title": "Botit välttävät aluetta",
+      "help": "Merkitsee paikan, josta botit pysyvät poissa: Sijainti säteellä tai Entiteetin kohdalla (se kulkee mukana: kantaja, palava pelaaja, laukaisualue; päättyy, kun se on poissa). Voimakkuus 1–10: 5:stä ylöspäin ne eivät seiso siinä, sen alle ne vain kiertävät sen. Sekunnit: 0 solmuun ”Botit lopettavat välttelyn” asti. Mitkä botit: kaikki botit tai yhden joukkueen (kantajan oma joukkue voidaan jättää pois). Sama tunniste uudelleen siirtää tai muuttaa sitä. Bottiaivot pitävät 32 kerrallaan.",
+      "example": "Kun kierros alkaa, solmu ”Botit välttävät aluetta” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -14758,17 +15016,22 @@
           "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
         },
         "radius": {
-          "label": "Säde"
+          "label": "Säde",
+          "help": "Luku väliltä 16–4096."
         },
         "strength": {
           "label": "Voimakkuus",
           "help": "Luku väliltä 1–10."
         },
         "secs": {
+          "label": "Sekunnit (0: kunnes lopetetaan)",
           "help": "Luku väliltä 0–3600."
         },
         "team": {
+          "label": "Mitkä botit",
+          "help": "Valitse: kaikki botit, terroristibotit, vastaterroristibotit.",
           "choices": {
+            "all": "Kaikki botit",
             "t": "Terroristibotit",
             "ct": "Vastaterroristibotit"
           }
@@ -14776,6 +15039,9 @@
       }
     },
     "bots~avoid_stop": {
+      "title": "Botit lopettavat välttelyn",
+      "help": "Botit lakkaavat välttelemästä tällä tunnisteella merkittyä paikkaa (”Botit välttävät aluetta”).",
+      "example": "Kun kierros alkaa, solmu ”Botit lopettavat välttelyn” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -14794,6 +15060,9 @@
       }
     },
     "col~on_landed": {
+      "title": "Pelaaja tömähti maahan",
+      "help": "Käynnistyy, kun pelaaja laskeutuu putoamisen jälkeen: kuinka nopeasti hän putosi (yksikköä sekunnissa; yli 580 satuttaa) ja pelin siitä antama putoamisvahinko (0 solmun ”Ei putoamisvahinkoa” kanssa tai kun putoamisvahinko on pois). Pienet hypyt eivät lasketa.",
+      "example": "Solmu ”Pelaaja tömähti maahan” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
         "then": {
           "help": "Jatkaa, kun valmis."
@@ -14802,6 +15071,10 @@
           "label": "Pelaaja",
           "help": "Pelaaja."
         },
+        "speed": {
+          "label": "Putoamisnopeus",
+          "help": "Putoamisnopeus: luku."
+        },
         "damage": {
           "label": "Vahinko",
           "help": "Vahinko: luku."
@@ -14809,11 +15082,15 @@
       },
       "params": {
         "min": {
+          "label": "Vain putoamiset nopeampia kuin",
           "help": "Luku väliltä 0–2000."
         }
       }
     },
     "damage~deal": {
+      "title": "Tee vahinkoa",
+      "help": "Vahingoittaa pelaajaa tai mitä tahansa vahingoitettavaa entiteettiä (rikottava, NPC, olento) Määrän verran, kuin Hyökkääjä olisi tehnyt sen: tapot, tappolista, pisteet sekä ”Pelaaja sai vahinkoa” / ”Pelaaja tapettu” lasketaan tavalliseen tapaan. Ei hyökkääjää: maailma teki sen. Laji on se, miksi se lasketaan (palovamma, putoaminen…); Osuma-alue on mihin (pääosuma näkyy tappolistassa headshottina; määrää ei kerrota). Panssari ottaa osuutensa, ellei Ohita panssari.",
+      "example": "Kun kierros alkaa, solmu ”Tee vahinkoa” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -14823,7 +15100,8 @@
           "help": "Kohde: entiteetti (kartan objekti). Tarvitsee johdon."
         },
         "attacker": {
-          "label": "Hyökkääjä"
+          "label": "Hyökkääjä",
+          "help": "Hyökkääjä: pelaaja. Valinnainen."
         },
         "amount": {
           "label": "Määrä",
@@ -14841,17 +15119,45 @@
           "help": "Luku väliltä 0–10000. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "kind": {
-          "label": "Tyyppi"
+          "label": "Tyyppi",
+          "help": "Valitse: yleinen, luoti, viilto (puukko), palovamma, räjähdys, putoaminen, sähköisku, murskaus, myrkky, jäätyminen.",
+          "choices": {
+            "generic": "Yleinen",
+            "bullet": "Luoti",
+            "slash": "Viilto (puukko)",
+            "burn": "Palovamma",
+            "blast": "Räjähdys",
+            "fall": "Putoaminen",
+            "shock": "Sähköisku",
+            "crush": "Murskaus",
+            "poison": "Myrkky",
+            "freeze": "Jäätyminen"
+          }
         },
         "zone": {
-          "label": "Osuma-alue"
+          "label": "Osuma-alue",
+          "help": "Valitse: mihin tahansa (yleinen), pää, rinta, vatsa, vasen käsi, oikea käsi, vasen jalka, oikea jalka.",
+          "choices": {
+            "generic": "Mihin tahansa (yleinen)",
+            "head": "Pää",
+            "chest": "Rinta",
+            "stomach": "Vatsa",
+            "leftarm": "Vasen käsi",
+            "rightarm": "Oikea käsi",
+            "leftleg": "Vasen jalka",
+            "rightleg": "Oikea jalka"
+          }
         },
         "armor": {
+          "label": "Ohita panssari",
           "help": "Päällä tai pois."
         }
       }
     },
     "ent~prop_get": {
+      "title": "Hae entiteetin ominaisuus",
+      "help": "Lukee minkä tahansa entiteetin (propsi, NPC, karttaentiteetti, pelaaja) ominaisuuden: renderöintitila, efekti, väri, määrä, skini, runko, mittakaava, painovoima, liike, törmäys, terveys tai animaation nopeus. Arvo on pelin säilyttämä luku (renderöintitilat ja vastaavat numeroidaan kuten karttaeditorissa); Väri on punainen, vihreä, sininen.",
+      "example": "Kun kierros alkaa, solmun ”Hae entiteetin ominaisuus” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "ent": {
           "label": "Entiteetti",
@@ -14864,11 +15170,35 @@
           "help": "Arvo: luku."
         },
         "color": {
-          "label": "Väri"
+          "label": "Väri",
+          "help": "Väri: sijainti tai suunta (X, Y, Z)."
+        }
+      },
+      "params": {
+        "field": {
+          "label": "Ominaisuus",
+          "help": "Valitse: renderöintitila, renderöintiefekti, väri, renderöintimäärä (0–255), skini, runko (alimalli), mittakaava (spritet, mallit), painovoima, liike, törmäys, terveys, animaation nopeus.",
+          "choices": {
+            "rendermode": "Renderöintitila",
+            "renderfx": "Renderöintiefekti",
+            "color": "Väri",
+            "amount": "Renderöintimäärä (0–255)",
+            "skin": "Skini",
+            "body": "Runko (alimalli)",
+            "scale": "Mittakaava (spritet, mallit)",
+            "gravity": "Painovoima",
+            "movetype": "Liike",
+            "solid": "Törmäys",
+            "health": "Terveys",
+            "framerate": "Animaation nopeus"
+          }
         }
       }
     },
     "ent~prop_set": {
+      "title": "Aseta entiteetin ominaisuus",
+      "help": "Muuttaa minkä tahansa entiteetin ominaisuutta: renderöintitila, efekti ja väri (jotta propsit ja NPC:t voivat hehkua tai häipyä), määrä, skini, runko, mittakaava, painovoima, liike, törmäys, terveys tai animaation nopeus. Arvo on lukuominaisuuksille; Valinta nimetyille (renderöintitila, efekti, liike, törmäys); Väri värille. Pelaajat: renderöinti, väri, skini, runko, painovoima ja terveys toimivat tässä; liike ja törmäys pysyvät heidän omanaan (käytä solmuja ”Noclip”, ”Jäädytä”).",
+      "example": "Kun kierros alkaa, solmu ”Aseta entiteetin ominaisuus” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -14882,7 +15212,8 @@
           "help": "Arvo: luku. Jätä tyhjäksi, niin käytetään asetusta."
         },
         "color": {
-          "label": "Väri"
+          "label": "Väri",
+          "help": "Väri: sijainti tai suunta (X, Y, Z). Valinnainen."
         }
       },
       "out": {
@@ -14891,8 +15222,58 @@
         }
       },
       "params": {
+        "field": {
+          "label": "Ominaisuus",
+          "help": "Valitse: renderöintitila, renderöintiefekti, väri, renderöintimäärä (0–255), skini, runko (alimalli), mittakaava (spritet, mallit), painovoima, liike, törmäys, terveys, animaation nopeus.",
+          "choices": {
+            "rendermode": "Renderöintitila",
+            "renderfx": "Renderöintiefekti",
+            "color": "Väri",
+            "amount": "Renderöintimäärä (0–255)",
+            "skin": "Skini",
+            "body": "Runko (alimalli)",
+            "scale": "Mittakaava (spritet, mallit)",
+            "gravity": "Painovoima",
+            "movetype": "Liike",
+            "solid": "Törmäys",
+            "health": "Terveys",
+            "framerate": "Animaation nopeus"
+          }
+        },
         "value": {
-          "label": "Arvo"
+          "label": "Arvo",
+          "help": "Luku väliltä -10000…10000. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
+        "pick": {
+          "label": "Valinta",
+          "help": "Valitse: Renderöintitila: normaali, Renderöintitila: väri, Renderöintitila: tekstuuri (läpikuultava), Renderöintitila: hehku (spritet), Renderöintitila: kiinteä (leikattu), Renderöintitila: additiivinen (kirkas, läpikuultava), Efekti: ei mitään, Efekti: syke, Efekti: nopea syke, Efekti: hidas häivytys, Efekti: stroboskooppi, Efekti: välkyntä ja 13 muuta.",
+          "choices": {
+            "normal": "Renderöintitila: normaali",
+            "color": "Renderöintitila: väri",
+            "texture": "Renderöintitila: tekstuuri (läpikuultava)",
+            "glow": "Renderöintitila: hehku (spritet)",
+            "solid": "Renderöintitila: kiinteä (leikattu)",
+            "additive": "Renderöintitila: additiivinen (kirkas, läpikuultava)",
+            "fx_none": "Efekti: ei mitään",
+            "fx_pulse": "Efekti: syke",
+            "fx_pulsefast": "Efekti: nopea syke",
+            "fx_fadeslow": "Efekti: hidas häivytys",
+            "fx_strobe": "Efekti: stroboskooppi",
+            "fx_flicker": "Efekti: välkyntä",
+            "fx_hologram": "Efekti: hologrammi",
+            "fx_glowshell": "Efekti: hehkukuori",
+            "fx_distort": "Efekti: vääristymä",
+            "mv_none": "Liike: ei mitään (pysyy paikallaan)",
+            "mv_toss": "Liike: putoaa",
+            "mv_bounce": "Liike: putoaa ja pomppii",
+            "mv_fly": "Liike: lentää (ei painovoimaa)",
+            "mv_flymissile": "Liike: lentää, osuu asioihin",
+            "mv_noclip": "Liike: seinien läpi",
+            "mv_step": "Liike: askeltaa lattialla",
+            "so_not": "Törmäys: ei kiinteä",
+            "so_trigger": "Törmäys: vain kosketus",
+            "so_box": "Törmäys: kiinteä"
+          }
         },
         "r": {
           "label": "Punainen",
@@ -14909,6 +15290,9 @@
       }
     },
     "msg~big_hud": {
+      "title": "Iso HUD-teksti",
+      "help": "Isoa tekstiä ruudulla (director-HUD: suurempi kuin HUD-teksti, omat paikkansa) yhdelle pelaajalle tai kaikille, sijainnissa (X ja Y 0:sta 1:een; -1 keskittää), värillä, efektillä, muutaman sekunnin ajan. Johdolla tuotu Arvo tulee tekstin perään.",
+      "example": "Kun kierros alkaa, solmu ”Iso HUD-teksti” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -14932,6 +15316,14 @@
           "label": "Teksti",
           "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä."
         },
+        "x": {
+          "label": "X (-1: keskellä)",
+          "help": "Luku väliltä -1…1."
+        },
+        "y": {
+          "label": "Y (-1: keskellä)",
+          "help": "Luku väliltä -1…1."
+        },
         "r": {
           "label": "Punainen",
           "help": "Luku väliltä 0–255."
@@ -14944,12 +15336,25 @@
           "label": "Sininen",
           "help": "Luku väliltä 0–255."
         },
+        "effect": {
+          "label": "Efekti",
+          "help": "Valitse: häivytys sisään ja ulos, välkyntä, kirjoitetaan esiin.",
+          "choices": {
+            "fade": "Häivytys sisään ja ulos",
+            "flicker": "Välkyntä",
+            "type": "Kirjoitetaan esiin"
+          }
+        },
         "seconds": {
-          "label": "Sekunnit"
+          "label": "Sekunnit",
+          "help": "Luku väliltä 0,5–30."
         }
       }
     },
     "msg~color_chat": {
+      "title": "Värillinen chat",
+      "help": "Värillinen chat-rivi yhdelle pelaajalle tai kaikille: ensin vihreä Tunniste (tyhjä: ei mitään), sitten teksti joukkueen värillä (punainen, sininen, harmaa tai liittimeen Kenen väri tuodun pelaajan väri), vihreänä tai tavallisena keltaisena. Johdolla tuotu Arvo tulee tekstin perään; pelaajan nimessä tai tekstissä olevat värikoodit eivät koskaan mene läpi.",
+      "example": "Kun kierros alkaa, solmu ”Värillinen chat” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -14961,6 +15366,10 @@
         "value": {
           "label": "Arvo",
           "help": "Arvo. Valinnainen."
+        },
+        "of": {
+          "label": "Kenen väri",
+          "help": "Kenen väri: pelaaja. Valinnainen."
         }
       },
       "out": {
@@ -14979,13 +15388,22 @@
         },
         "color": {
           "label": "Väri",
+          "help": "Valitse: joukkueen väri, punainen (terroristi), sininen (vastaterroristi), harmaa, vihreä, keltainen (normaali).",
           "choices": {
-            "green": "Vihreä"
+            "team": "Joukkueen väri",
+            "red": "Punainen (terroristi)",
+            "blue": "Sininen (vastaterroristi)",
+            "gray": "Harmaa",
+            "green": "Vihreä",
+            "normal": "Keltainen (normaali)"
           }
         }
       }
     },
     "player~move_state": {
+      "title": "Pelaajan liiketila",
+      "help": "Mitä pelaaja tekee jaloillaan: maassa, kyykyssä, vedessä (ja kuinka syvällä: 0 kuiva, 1 jalat, 2 vyötärö, 3 pinnan alla), tikkailla ja kuinka nopeasti (maata pitkin sekä ylös tai alas: putoaminen on negatiivinen).",
+      "example": "Kun pelaaja spawnaa, solmun ”Pelaajan liiketila” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "player": {
           "label": "Pelaaja",
@@ -15001,13 +15419,32 @@
           "label": "Kyykyssä",
           "help": "Kyykyssä: kyllä tai ei."
         },
+        "water": {
+          "label": "Vedessä",
+          "help": "Vedessä: kyllä tai ei."
+        },
+        "level": {
+          "label": "Veden syvyys",
+          "help": "Veden syvyys: luku."
+        },
+        "ladder": {
+          "label": "Tikkailla",
+          "help": "Tikkailla: kyllä tai ei."
+        },
         "speed": {
           "label": "Nopeus",
           "help": "Nopeus: luku."
+        },
+        "vspeed": {
+          "label": "Pystynopeus",
+          "help": "Pystynopeus: luku."
         }
       }
     },
     "player~push": {
+      "title": "Tönäise",
+      "help": "Tönäisee pelaajaa tai entiteettiä: tähtäyssuuntaan, katsesuuntaan (vaakatasossa), johdolla tuotuun Suuntaan, poispäin Pisteestä tai suoraan ylös, Voimakkuuden verran (yksikköä sekunnissa). Lisää säilyttää nopeuden ja lisää siihen; Korvaa asettaa sen. Nosto lisää vähän ylöspäin suuntautuvaa työntöä, jotta kitka ei pidä maassa olevia paikallaan. Hyppyalustat, syöksyt, takaisku.",
+      "example": "Kun kierros alkaa, solmu ”Tönäise” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -15020,8 +15457,13 @@
           "label": "Suunta",
           "help": "Suunta: sijainti tai suunta (X, Y, Z). Valinnainen."
         },
+        "point": {
+          "label": "Poispäin pisteestä",
+          "help": "Poispäin pisteestä: sijainti tai suunta (X, Y, Z). Valinnainen."
+        },
         "strength": {
-          "label": "Voimakkuus"
+          "label": "Voimakkuus",
+          "help": "Voimakkuus: luku. Jätä tyhjäksi, niin käytetään asetusta."
         }
       },
       "out": {
@@ -15030,18 +15472,39 @@
         }
       },
       "params": {
+        "along": {
+          "label": "Suunta",
+          "help": "Valitse: tähtäyssuuntaan, katsesuuntaan (vaakatasossa), Suuntaan, poispäin Pisteestä, suoraan ylös.",
+          "choices": {
+            "aim": "Tähtäyssuuntaan",
+            "facing": "Katsesuuntaan (vaakatasossa)",
+            "dir": "Suuntaan",
+            "away": "Poispäin Pisteestä",
+            "up": "Suoraan ylös"
+          }
+        },
         "strength": {
-          "label": "Voimakkuus"
+          "label": "Voimakkuus",
+          "help": "Luku väliltä 0–3000. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "lift": {
+          "label": "Nosto",
           "help": "Luku väliltä 0–1000."
         },
         "how": {
-          "label": "Miten"
+          "label": "Miten",
+          "help": "Valitse: lisää nopeuteen, korvaa nopeus.",
+          "choices": {
+            "add": "Lisää nopeuteen",
+            "replace": "Korvaa nopeus"
+          }
         }
       }
     },
     "player~jump_rules": {
+      "title": "Hyppysäännöt",
+      "help": "Pelaajan (tai kaikkien) hyppysäännöt: estä hyppääminen tai kyykistyminen, lisähypyt ilmassa (tuplahyppy ja enemmän) ja automaattinen bunnyhop (pidä hyppyä pohjassa hyppiäksesi hidastumatta). Pelaajan oma peli ennustaa vakioliikkeet, joten estetty hyppy voi näyttää hänen ruudullaan pieneltä hypähdykseltä.",
+      "example": "Kun kierros alkaa, solmu ”Hyppysäännöt” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -15058,29 +15521,50 @@
       },
       "params": {
         "nojump": {
+          "label": "Estä hyppääminen",
           "help": "Päällä tai pois."
         },
         "noduck": {
+          "label": "Estä kyykistyminen",
           "help": "Päällä tai pois."
         },
         "air": {
+          "label": "Lisähypyt ilmassa",
           "help": "Luku väliltä 0–10."
         },
+        "power": {
+          "label": "Ilmahypyn voimakkuus",
+          "help": "Luku väliltä 100–1000."
+        },
         "bhop": {
+          "label": "Automaattinen bunnyhop",
           "help": "Päällä tai pois."
         },
         "reset_death": {
+          "label": "Normaaliksi kuollessa",
           "help": "Päällä tai pois."
         },
         "reset_round": {
+          "label": "Normaaliksi uudella kierroksella",
           "help": "Päällä tai pois."
         }
       }
     },
     "event~grenade_thrown": {
+      "title": "Kranaatti heitetty",
+      "help": "Käynnistyy, kun pelaaja heittää kranaatin: kuka, kranaatti (entiteetti: ”Aseta kranaatin sytytin”, ”Tönäise” ja ”Poista entiteetti” toimivat siihen), mikä laji ja missä. Tyyppi: vain se laji.",
+      "example": "Solmu ”Kranaatti heitetty” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
         "then": {
           "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Heittäjä",
+          "help": "Heittäjä: pelaaja."
+        },
+        "grenade": {
+          "label": "Kranaatti",
+          "help": "Kranaatti: entiteetti (kartan objekti)."
         },
         "kind": {
           "label": "Tyyppi",
@@ -15093,14 +15577,32 @@
       },
       "params": {
         "type": {
-          "label": "Tyyppi"
+          "label": "Tyyppi",
+          "help": "Valitse: mikä tahansa kranaatti, HE-kranaatti, flash, savukranaatti.",
+          "choices": {
+            "any": "Mikä tahansa kranaatti",
+            "he": "HE-kranaatti",
+            "flash": "Flash",
+            "smoke": "Savukranaatti"
+          }
         }
       }
     },
     "event~grenade_exploded": {
+      "title": "Kranaatti räjähti",
+      "help": "Käynnistyy, kun heitetty kranaatti laukeaa (savukranaatti, kun se alkaa savuttaa): kuka sen heitti, kranaatti, mikä laji ja missä. Tyyppi: vain se laji.",
+      "example": "Solmu ”Kranaatti räjähti” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
         "then": {
           "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Heittäjä",
+          "help": "Heittäjä: pelaaja."
+        },
+        "grenade": {
+          "label": "Kranaatti",
+          "help": "Kranaatti: entiteetti (kartan objekti)."
         },
         "kind": {
           "label": "Tyyppi",
@@ -15113,14 +15615,28 @@
       },
       "params": {
         "type": {
-          "label": "Tyyppi"
+          "label": "Tyyppi",
+          "help": "Valitse: mikä tahansa kranaatti, HE-kranaatti, flash, savukranaatti.",
+          "choices": {
+            "any": "Mikä tahansa kranaatti",
+            "he": "HE-kranaatti",
+            "flash": "Flash",
+            "smoke": "Savukranaatti"
+          }
         }
       }
     },
     "ent~grenade_fuse": {
+      "title": "Aseta kranaatin sytytin",
+      "help": "Montako sekuntia tästä hetkestä heitetyn kranaatin laukeamiseen (0: heti). Kaikki muu kuin heitetty kranaatti jätetään rauhaan.",
+      "example": "Kun kierros alkaa, solmu ”Aseta kranaatin sytytin” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
+        },
+        "grenade": {
+          "label": "Kranaatti",
+          "help": "Kranaatti: entiteetti (kartan objekti). Tarvitsee johdon."
         },
         "secs": {
           "label": "Sekunnit",
@@ -15134,11 +15650,15 @@
       },
       "params": {
         "secs": {
-          "label": "Sekunnit"
+          "label": "Sekunnit",
+          "help": "Luku väliltä 0–60. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         }
       }
     },
     "ent~play_anim": {
+      "title": "Toista animaatio",
+      "help": "Toistaa animaation (mallin sekvenssi nimellä tai numerolla) propsille, NPC:lle tai mille tahansa mallientiteetille, nopeudella (1 normaali), alusta tai ei; Silmukka toistaa kertaluonteisen animaation uudelleen Pituuden sekunnin välein (silmukkana kulkevat toistuvat itsestään). Peli animoi kävelevät pelaajat, olennot ja NPC:t, ja ne vaihtavat takaisin.",
+      "example": "Kun kierros alkaa, solmu ”Toista animaatio” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -15146,6 +15666,10 @@
         "ent": {
           "label": "Entiteetti",
           "help": "Entiteetti. Tarvitsee johdon."
+        },
+        "number": {
+          "label": "Sekvenssin numero",
+          "help": "Sekvenssin numero: luku. Valinnainen."
         }
       },
       "out": {
@@ -15155,12 +15679,15 @@
       },
       "params": {
         "sequence": {
+          "label": "Sekvenssin nimi",
           "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
         },
         "rate": {
+          "label": "Nopeus",
           "help": "Luku väliltä 0–10."
         },
         "restart": {
+          "label": "Alusta",
           "help": "Päällä tai pois."
         },
         "loop": {
@@ -15168,11 +15695,15 @@
           "help": "Päällä tai pois."
         },
         "length": {
+          "label": "Pituus (sekuntia, silmukalle)",
           "help": "Luku väliltä 0,1–60."
         }
       }
     },
     "ent~attach": {
+      "title": "Kiinnitä",
+      "help": "Saa entiteetin (propsi, sprite, NPC) seuraamaan pelaajaa tai toista entiteettiä siirtymä säilyttäen (X eteen on maailman suunnassa, ei heidän katsesuunnassaan) tai heidän mallinsa kiinnityspisteessä (0–3) seuraten sitä pistettä. Se irrotetaan, kun ”Irrota” suoritetaan, isäntä poistetaan tai kuolee (pyydettäessä) tai kiinnitetty poistetaan.",
+      "example": "Kun kierros alkaa, solmu ”Kiinnitä” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -15180,6 +15711,14 @@
         "ent": {
           "label": "Entiteetti",
           "help": "Entiteetti. Tarvitsee johdon."
+        },
+        "to": {
+          "label": "Isäntä",
+          "help": "Isäntä: entiteetti (kartan objekti). Tarvitsee johdon."
+        },
+        "offset": {
+          "label": "Siirtymä",
+          "help": "Siirtymä: sijainti tai suunta (X, Y, Z). Valinnainen."
         }
       },
       "out": {
@@ -15188,12 +15727,27 @@
         }
       },
       "params": {
+        "point": {
+          "label": "Seuraa",
+          "help": "Valitse: sen sijainti (ja kääntyminen), kiinnityspiste 0, kiinnityspiste 1, kiinnityspiste 2, kiinnityspiste 3.",
+          "choices": {
+            "origin": "Sen sijainti (ja kääntyminen)",
+            "a0": "Kiinnityspiste 0",
+            "a1": "Kiinnityspiste 1",
+            "a2": "Kiinnityspiste 2",
+            "a3": "Kiinnityspiste 3"
+          }
+        },
         "on_death": {
+          "label": "Irrota, kun isäntä kuolee",
           "help": "Päällä tai pois."
         }
       }
     },
     "ent~detach": {
+      "title": "Irrota",
+      "help": "Irrottaa solmulla ”Kiinnitä” kiinnitetyn entiteetin; se jää paikalleen (tai putoaa, jos Putoa on päällä).",
+      "example": "Kun kierros alkaa, solmu ”Irrota” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -15210,27 +15764,47 @@
       },
       "params": {
         "fall": {
+          "label": "Putoa",
           "help": "Päällä tai pois."
         }
       }
     },
     "event~map_fired": {
+      "title": "Karttaentiteetti laukesi",
+      "help": "Käynnistyy, kun kartan nimetty entiteetti laukaistaan (napista, triggeristä, ajastimesta tai toisesta entiteetistä) tai sitä käytetään: sen nimi, entiteetti, kuka sen laukaisi (pelaaja tai ei kukaan) ja entiteetti, joka laukaisi sen. Nimi: vain se entiteetti (tyhjä: mikä tahansa nimetty). Kartan logiikka ohjaa tilaa ilman ls_eventiä.",
+      "example": "Solmu ”Karttaentiteetti laukesi” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
         "then": {
           "help": "Jatkaa, kun valmis."
         },
+        "name": {
+          "label": "Entiteetin nimi",
+          "help": "Entiteetin nimi: teksti."
+        },
         "entity": {
           "label": "Entiteetti",
           "help": "Entiteetti."
+        },
+        "activator": {
+          "label": "Aktivoija",
+          "help": "Aktivoija: pelaaja."
+        },
+        "caller": {
+          "label": "Kutsuja",
+          "help": "Kutsuja: entiteetti (kartan objekti)."
         }
       },
       "params": {
         "name": {
+          "label": "Entiteetin nimi",
           "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
         }
       }
     },
     "game~remove_objectives": {
+      "title": "Poista kartan tavoitteet",
+      "help": "Poistaa kartan tavoitteet (valitse mitkä): ostoalueet, pommipaikat, panttivangit, panttivankien pelastusalueet, VIP:n turva-alueet, pakoalueet. Peli huomaa sen seuraavalla kierroksella (pommia ei anneta, ei pelastettavia panttivankeja); poistetut ostoalueet eivät vaihdu ostamiseen spawnissa. Parhaiten solmussa ”Kartta alkoi”.",
+      "example": "Kun kierros alkaa, solmu ”Poista kartan tavoitteet” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -15243,34 +15817,62 @@
       },
       "params": {
         "buy": {
+          "label": "Ostoalueet",
           "help": "Päällä tai pois."
         },
         "bomb": {
+          "label": "Pommipaikat",
           "help": "Päällä tai pois."
         },
         "hostages": {
+          "label": "Panttivangit",
           "help": "Päällä tai pois."
         },
         "rescue": {
+          "label": "Pelastusalueet",
           "help": "Päällä tai pois."
         },
         "vip": {
+          "label": "VIP:n turva-alueet",
           "help": "Päällä tai pois."
         },
         "escape": {
+          "label": "Pakoalueet",
           "help": "Päällä tai pois."
         }
       }
     },
     "game~map_type": {
+      "title": "Kartan tyyppi",
+      "help": "Millainen kartta tämä nyt on: pommi (de_), panttivanki (cs_), VIP (as_), pako (es_) tai muu sen sisällön perusteella; ja kukin kyllä- tai ei-arvona.",
+      "example": "Kun kierros alkaa, solmun ”Kartan tyyppi” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "out": {
         "type": {
           "label": "Tyyppi",
           "help": "Tyyppi: teksti."
+        },
+        "bomb": {
+          "label": "On pommipaikkoja",
+          "help": "On pommipaikkoja: kyllä tai ei."
+        },
+        "hostage": {
+          "label": "On panttivankeja",
+          "help": "On panttivankeja: kyllä tai ei."
+        },
+        "vip": {
+          "label": "On VIP-alue",
+          "help": "On VIP-alue: kyllä tai ei."
+        },
+        "escape": {
+          "label": "On pakoalue",
+          "help": "On pakoalue: kyllä tai ei."
         }
       }
     },
     "event~weapon_switched": {
+      "title": "Ase vaihdettu",
+      "help": "Käynnistyy, kun pelaaja ottaa aseen esiin (vaihto, käteen menevä poiminta, spawni): pelaaja, uusi ase ja edellinen (lyhyet nimet: ak47, knife; tyhjä, jos sellaista ei ollut) sekä aseentiteetti.",
+      "example": "Solmu ”Ase vaihdettu” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
         "then": {
           "help": "Jatkaa, kun valmis."
@@ -15278,10 +15880,25 @@
         "player": {
           "label": "Pelaaja",
           "help": "Pelaaja."
+        },
+        "new": {
+          "label": "Uusi ase",
+          "help": "Uusi ase: teksti."
+        },
+        "old": {
+          "label": "Vanha ase",
+          "help": "Vanha ase: teksti."
+        },
+        "weapon": {
+          "label": "Aseentiteetti",
+          "help": "Aseentiteetti: entiteetti (kartan objekti)."
         }
       }
     },
     "game~voice_rules": {
+      "title": "Äänisäännöt",
+      "help": "Kuka kuulee kenet äänichatissa: kaikki, vain joukkuetoverit, kuolleet vain kuolleet ja elävät vain elävät, tai vain tietyn etäisyyden sisällä olevat (0: mikä tahansa etäisyys, muiden sääntöjen kanssa). Katsojat kuulevat katsojat. ”Äänipoikkeus” muuttaa sen yhdelle pelaajalle; ”Mykistä ääni” mykistää yhä.",
+      "example": "Kun kierros alkaa, solmu ”Äänisäännöt” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -15291,9 +15908,29 @@
         "then": {
           "help": "Jatkaa, kun valmis."
         }
+      },
+      "params": {
+        "who": {
+          "label": "Kuka kuulee",
+          "help": "Valitse: kaikki kuulevat kaikki; vain joukkuetoverit; kuolleet kuolleiden, elävät elävien kanssa; joukkuetoverit ja kuolleet kuolleiden kanssa; vain etäisyyden sisällä.",
+          "choices": {
+            "all": "Kaikki kuulevat kaikki",
+            "team": "Vain joukkuetoverit",
+            "life": "Kuolleet kuolleiden, elävät elävien kanssa",
+            "team_life": "Joukkuetoverit ja kuolleet kuolleiden kanssa",
+            "near": "Vain etäisyyden sisällä"
+          }
+        },
+        "dist": {
+          "label": "Etäisyys (yksikköä, 0: mikä tahansa)",
+          "help": "Luku väliltä 0–8192."
+        }
       }
     },
     "player~voice_override": {
+      "title": "Äänipoikkeus",
+      "help": "Muuttaa äänisääntöjä yhdelle pelaajalle: kaikki kuulevat hänet, kukaan ei kuule, hän kuulee kaikki, tai takaisin sääntöihin.",
+      "example": "Kun pelaaja spawnaa, solmu ”Äänipoikkeus” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -15307,9 +15944,24 @@
         "then": {
           "help": "Jatkaa, kun valmis."
         }
+      },
+      "params": {
+        "how": {
+          "label": "Poikkeus",
+          "help": "Valitse: kaikki kuulevat hänet, kukaan ei kuule häntä, hän kuulee kaikki, takaisin sääntöihin.",
+          "choices": {
+            "heard": "Kaikki kuulevat hänet",
+            "silent": "Kukaan ei kuule häntä",
+            "hears": "Hän kuulee kaikki",
+            "rules": "Takaisin sääntöihin"
+          }
+        }
       }
     },
     "msg~radio": {
+      "title": "Toista radioviesti",
+      "help": "Toistaa yhden pelin radioviesteistä tai kuuluttajan sanoista pelaajalle, joukkueelle tai kaikille, radiotekstin kanssa chatissa (lähettäjänä, jos pelaaja on tuotu johdolla). Vain pelin omat äänet: ei mitään ladattavaa.",
+      "example": "Kun kierros alkaa, solmu ”Toista radioviesti” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -15319,7 +15971,8 @@
           "help": "Pelaaja. Valinnainen."
         },
         "from": {
-          "label": "Mistä"
+          "label": "Mistä",
+          "help": "Lähettäjä: pelaaja. Valinnainen."
         }
       },
       "out": {
@@ -15328,29 +15981,83 @@
         }
       },
       "params": {
+        "line": {
+          "label": "Viesti",
+          "help": "Valitse: Go go go!, Team, fall back!, Stick together, team., Get in position and wait., Storm the front!, Report in, team., Affirmative / Roger that., Roger that., Enemy spotted., Need backup., Sector clear., I'm in position. ja 20 muuta.",
+          "choices": {
+            "go": "Go go go!",
+            "fallback": "Team, fall back!",
+            "sticktog": "Stick together, team.",
+            "getinpos": "Get in position and wait.",
+            "stormfront": "Storm the front!",
+            "reportin": "Report in, team.",
+            "affirm": "Affirmative / Roger that.",
+            "roger": "Roger that.",
+            "enemyspot": "Enemy spotted.",
+            "backup": "Need backup.",
+            "clear": "Sector clear.",
+            "inpos": "I'm in position.",
+            "reportingin": "Reporting in.",
+            "blow": "Get out of there, it's gonna blow!",
+            "negative": "Negative.",
+            "enemydown": "Enemy down.",
+            "coverme": "Cover me!",
+            "takepoint": "You take the point.",
+            "position": "Hold this position.",
+            "regroup": "Regroup, team.",
+            "followme": "Follow me.",
+            "takingfire": "Taking fire, need assistance!",
+            "fireinhole": "Fire in the hole!",
+            "a_terwin": "Kuuluttaja: Terrorists win!",
+            "a_ctwin": "Kuuluttaja: Counter-Terrorists win!",
+            "a_draw": "Kuuluttaja: Round draw.",
+            "a_bombpl": "Kuuluttaja: The bomb has been planted.",
+            "a_bombdef": "Kuuluttaja: The bomb has been defused.",
+            "a_rescued": "Kuuluttaja: All hostages have been rescued.",
+            "a_letsgo": "Kuuluttaja: Let's go! (kierroksen alku)",
+            "a_locknload": "Kuuluttaja: Lock and load.",
+            "a_moveout": "Kuuluttaja: Move out."
+          }
+        },
         "to": {
           "label": "Kohde",
+          "help": "Valitse: kaikki (tai pelaaja), terroristit, vastaterroristit.",
           "choices": {
+            "all": "Kaikki (tai pelaaja)",
             "t": "Terroristit",
             "ct": "Vastaterroristit"
           }
         },
         "text": {
+          "label": "Näytä radioteksti",
           "help": "Päällä tai pois."
         }
       }
     },
     "player~in_zone": {
+      "title": "Kartan alueella",
+      "help": "Onko pelaaja nyt jollakin kartan alueella: ostoalue, pommipaikka, panttivankien pelastusalue, pakoalue tai VIP:n turva-alue (kartan omat, sellaisina kuin peli ne näkee).",
+      "example": "Kun pelaaja spawnaa, solmun ”Kartan alueella” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "player": {
           "label": "Pelaaja",
           "help": "Pelaaja. Tarvitsee johdon."
         }
       },
+      "out": {
+        "out": {
+          "label": "Alueella",
+          "help": "Alueella: kyllä tai ei."
+        }
+      },
       "params": {
         "zone": {
           "label": "Alue",
+          "help": "Valitse: ostoalue, pommipaikka, panttivankien pelastusalue, pakoalue, VIP:n turva-alue.",
           "choices": {
+            "buy": "Ostoalue",
+            "bomb": "Pommipaikka",
+            "rescue": "Panttivankien pelastusalue",
             "escape": "Pakoalue",
             "vip": "VIP:n turva-alue"
           }
@@ -15358,6 +16065,9 @@
       }
     },
     "event~zone_enter": {
+      "title": "Kartan alueelle tultiin",
+      "help": "Käynnistyy, kun elossa oleva pelaaja kävelee jollekin kartan alueelle (tarkistetaan neljä kertaa sekunnissa).",
+      "example": "Solmu ”Kartan alueelle tultiin” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
         "then": {
           "help": "Jatkaa, kun valmis."
@@ -15370,7 +16080,11 @@
       "params": {
         "zone": {
           "label": "Alue",
+          "help": "Valitse: ostoalue, pommipaikka, panttivankien pelastusalue, pakoalue, VIP:n turva-alue.",
           "choices": {
+            "buy": "Ostoalue",
+            "bomb": "Pommipaikka",
+            "rescue": "Panttivankien pelastusalue",
             "escape": "Pakoalue",
             "vip": "VIP:n turva-alue"
           }
@@ -15378,6 +16092,9 @@
       }
     },
     "event~zone_leave": {
+      "title": "Kartan alueelta poistuttiin",
+      "help": "Käynnistyy, kun elossa oleva pelaaja kävelee pois jostakin kartan alueesta (tarkistetaan neljä kertaa sekunnissa).",
+      "example": "Solmu ”Kartan alueelta poistuttiin” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
         "then": {
           "help": "Jatkaa, kun valmis."
@@ -15390,7 +16107,11 @@
       "params": {
         "zone": {
           "label": "Alue",
+          "help": "Valitse: ostoalue, pommipaikka, panttivankien pelastusalue, pakoalue, VIP:n turva-alue.",
           "choices": {
+            "buy": "Ostoalue",
+            "bomb": "Pommipaikka",
+            "rescue": "Panttivankien pelastusalue",
             "escape": "Pakoalue",
             "vip": "VIP:n turva-alue"
           }
@@ -15398,6 +16119,9 @@
       }
     },
     "msg~info_window": {
+      "title": "Näytä infoikkuna",
+      "help": "Avaa pelaajalle pelin infoikkunan (jota palvelimen päivän viesti käyttää) otsikon ja tekstin kera: Teksti täältä, sitten johdolla tuotu Teksti (datataulukosta tai solmusta ”Muotoile teksti”). [br] aloittaa uuden rivin, [b]...[b] lihavoi sanat. Vain pelkkää tekstiä: ei koskaan verkkosivua tai linkkiä.",
+      "example": "Kun pelaaja spawnaa, solmu ”Näytä infoikkuna” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -15405,6 +16129,10 @@
         "player": {
           "label": "Pelaaja",
           "help": "Pelaaja. Tarvitsee johdon."
+        },
+        "more": {
+          "label": "Teksti",
+          "help": "Teksti. Valinnainen."
         }
       },
       "out": {
@@ -15424,6 +16152,9 @@
       }
     },
     "npc~move_to": {
+      "title": "NPC: mene kohteeseen",
+      "help": "Lähettää NPC:n kävelemään (tai juoksemaan) entiteetin tai pisteen luo heti, kartan bottinavigaatiota pitkin (suoraan, jos kartassa ei ole sitä), katsoen kulkusuuntaan. Saapui suoritetaan, kun se pääsee perille, Epäonnistui, kun se ei pääse (ei reittiä, jumissa tai liian pitkään). Sitten se palaa aiempaan tekemiseensä tai jää sinne.",
+      "example": "Kun kierros alkaa, solmu ”NPC: mene kohteeseen” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -15435,11 +16166,19 @@
         "to": {
           "label": "Entiteettiin",
           "help": "Entiteettiin: entiteetti (kartan objekti). Valinnainen."
+        },
+        "pos": {
+          "label": "Tai piste",
+          "help": "Tai piste: sijainti tai suunta (X, Y, Z)."
         }
       },
       "out": {
         "then": {
           "help": "Jatkaa, kun valmis."
+        },
+        "arrived": {
+          "label": "Saapui",
+          "help": "Suoritetaan, kun se pääsee perille."
         },
         "failed": {
           "label": "Epäonnistui",
@@ -15448,14 +16187,23 @@
       },
       "params": {
         "speed": {
-          "label": "Nopeus"
+          "label": "Nopeus",
+          "help": "Valitse: kävele, juokse.",
+          "choices": {
+            "walk": "Kävele",
+            "run": "Juokse"
+          }
         },
         "stay": {
+          "label": "Jää sinne jälkeenpäin",
           "help": "Päällä tai pois."
         }
       }
     },
     "npc~follow_path": {
+      "title": "NPC: seuraa reittiä",
+      "help": "Lähettää NPC:n pisteiden kautta järjestyksessä: sijaintitaulukko tai kartan path_track-ketju sen ensimmäisen nimen mukaan. Pisteessä suoritetaan jokaisessa, Päättyi lopussa (ei koskaan silmukalla), Epäonnistui, kun se ei pääse reitille. Sitten se palaa aiempaan tekemiseensä tai jää sinne.",
+      "example": "Kun kierros alkaa, solmu ”NPC: seuraa reittiä” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -15463,11 +16211,19 @@
         "npc": {
           "label": "NPC",
           "help": "NPC: entiteetti (kartan objekti). Tarvitsee johdon."
+        },
+        "points": {
+          "label": "Pisteet",
+          "help": "Pisteet: lista sijainteja tai suuntia (X, Y, Z). Valinnainen."
         }
       },
       "out": {
         "then": {
           "help": "Jatkaa, kun valmis."
+        },
+        "point": {
+          "label": "Pisteessä",
+          "help": "Suoritetaan jokaisessa pisteessä, johon se saapuu."
         },
         "finished": {
           "label": "Päättyi",
@@ -15480,21 +16236,31 @@
       },
       "params": {
         "track": {
+          "label": "Tai path_track (ensimmäinen nimi)",
           "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
         },
         "speed": {
-          "label": "Nopeus"
+          "label": "Nopeus",
+          "help": "Valitse: kävele, juokse.",
+          "choices": {
+            "walk": "Kävele",
+            "run": "Juokse"
+          }
         },
         "loop": {
           "label": "Silmukka",
           "help": "Päällä tai pois."
         },
         "stay": {
+          "label": "Jää loppuun",
           "help": "Päällä tai pois."
         }
       }
     },
     "npc~stop": {
+      "title": "NPC: pysähdy",
+      "help": "Pysäyttää solmun ”NPC: mene kohteeseen” tai ”NPC: seuraa reittiä” liikkeen paikalleen (Saapui tai Epäonnistui ei suoritu); se palaa aiempaan tekemiseensä tai jää.",
+      "example": "Kun kierros alkaa, solmu ”NPC: pysähdy” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -15511,11 +16277,15 @@
       },
       "params": {
         "stay": {
+          "label": "Jää sinne",
           "help": "Päällä tai pois."
         }
       }
     },
     "game~round_end_rules": {
+      "title": "Kierroksen loppumisen säännöt",
+      "help": "Estää kierroksia päättymästä itsestään: kun joukkue on pyyhitty pois, kun aika loppuu tai kummassakin tapauksessa (”Lopeta kierros” on silloin ainoa tapa päättää kierros). Päättyy tavalliseen tapaan kumoaa sen; uusi tila alkaa tavalliseen tapaan.",
+      "example": "Kun kierros alkaa, solmu ”Kierroksen loppumisen säännöt” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -15525,9 +16295,24 @@
         "then": {
           "help": "Jatkaa, kun valmis."
         }
+      },
+      "params": {
+        "rule": {
+          "label": "Kierros ei pääty, kun",
+          "help": "Valitse: (päättyy tavalliseen tapaan), joukkue on pyyhitty pois, aika loppuu, kumpi tahansa (vain ”Lopeta kierros” päättää ne).",
+          "choices": {
+            "normal": "(Päättyy tavalliseen tapaan)",
+            "elim": "Joukkue on pyyhitty pois",
+            "time": "Aika loppuu",
+            "both": "Kumpi tahansa (vain ”Lopeta kierros” päättää ne)"
+          }
+        }
       }
     },
     "player~has_flag": {
+      "title": "Onko admin-lippu",
+      "help": "Onko pelaajalla tämä admin-lippu (palvelimen admin-listalta): kick, bänni, kartan vaihto, oma taso ja niin edelleen.",
+      "example": "Kun pelaaja spawnaa, solmun ”Onko admin-lippu” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "player": {
           "label": "Pelaaja",
@@ -15539,9 +16324,41 @@
           "label": "On",
           "help": "On: kyllä tai ei."
         }
+      },
+      "params": {
+        "flag": {
+          "label": "Lippu",
+          "help": "Valitse: immuniteetti (a), varattu paikka (b), kick (c), bänni (d), slay ja slap (e), kartan vaihto (f), asetusten muutos (g), palvelimen konffi (h), admin-chat (i), äänestysten aloitus (j), palvelimen salasana (k), RCON (l) ja 9 muuta.",
+          "choices": {
+            "a": "Immuniteetti (a)",
+            "b": "Varattu paikka (b)",
+            "c": "Kick (c)",
+            "d": "Bänni (d)",
+            "e": "Slay ja slap (e)",
+            "f": "Kartan vaihto (f)",
+            "g": "Asetusten muutos (g)",
+            "h": "Palvelimen konffi (h)",
+            "i": "Admin-chat (i)",
+            "j": "Äänestysten aloitus (j)",
+            "k": "Palvelimen salasana (k)",
+            "l": "RCON (l)",
+            "m": "Oma taso A (m)",
+            "n": "Oma taso B (n)",
+            "o": "Oma taso C (o)",
+            "p": "Oma taso D (p)",
+            "q": "Oma taso E (q)",
+            "r": "Oma taso F (r)",
+            "s": "Oma taso G (s)",
+            "t": "Oma taso H (t)",
+            "u": "Valikot (u)"
+          }
+        }
       }
     },
     "game~start_vote": {
+      "title": "Aloita äänestys",
+      "help": "Kysyy kaikilta (tai joukkueelta tai eläviltä) kysymyksen 2–8 vastausvaihtoehdolla muutaman sekunnin ajan; suorittaa sitten voittaneen vastauksen lähdön, Tasan tai Ei ääniä. Botit äänestävät satunnaisesti, jos Botit äänestävät on päällä. Vain yksi äänestys kerrallaan, eikä koskaan palvelimen kartta- tai tila-äänestyksen päälle (silloin suoritetaan Ei ääniä). ”Äänimäärä” lukee tuloksen.",
+      "example": "Kun kierros alkaa, solmu ”Aloita äänestys” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -15550,55 +16367,147 @@
       "out": {
         "then": {
           "help": "Jatkaa, kun valmis."
+        },
+        "w1": {
+          "label": "1",
+          "help": "Suoritetaan, kun vastaus 1 voittaa."
+        },
+        "w2": {
+          "label": "2",
+          "help": "Suoritetaan, kun vastaus 2 voittaa."
+        },
+        "w3": {
+          "label": "3",
+          "help": "Suoritetaan, kun vastaus 3 voittaa."
+        },
+        "w4": {
+          "label": "4",
+          "help": "Suoritetaan, kun vastaus 4 voittaa."
+        },
+        "w5": {
+          "label": "5",
+          "help": "Suoritetaan, kun vastaus 5 voittaa."
+        },
+        "w6": {
+          "label": "6",
+          "help": "Suoritetaan, kun vastaus 6 voittaa."
+        },
+        "w7": {
+          "label": "7",
+          "help": "Suoritetaan, kun vastaus 7 voittaa."
+        },
+        "w8": {
+          "label": "8",
+          "help": "Suoritetaan, kun vastaus 8 voittaa."
+        },
+        "tie": {
+          "label": "Tasan",
+          "help": "Suoritetaan, kun eniten ääniä saaneet vastaukset ovat tasan."
+        },
+        "none": {
+          "label": "Ei ääniä",
+          "help": "Suoritetaan, kun kukaan ei äänestänyt tai toinen äänestys oli jo käynnissä."
         }
       },
       "params": {
         "question": {
+          "label": "Kysymys",
           "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä."
         },
+        "count": {
+          "label": "Vastaukset",
+          "help": "Luku väliltä 2–8."
+        },
         "o1": {
+          "label": "Vastaus 1",
           "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä."
         },
         "o2": {
+          "label": "Vastaus 2",
           "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä."
         },
         "o3": {
+          "label": "Vastaus 3",
           "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä."
         },
         "o4": {
+          "label": "Vastaus 4",
           "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä."
         },
         "o5": {
+          "label": "Vastaus 5",
           "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä."
         },
         "o6": {
+          "label": "Vastaus 6",
           "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä."
         },
         "o7": {
+          "label": "Vastaus 7",
           "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä."
         },
         "o8": {
+          "label": "Vastaus 8",
           "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä."
         },
         "secs": {
-          "label": "Sekunnit"
+          "label": "Sekunnit",
+          "help": "Luku väliltä 5–60."
         },
         "who": {
+          "label": "Kuka äänestää",
+          "help": "Valitse: kaikki, terroristit, vastaterroristit, elävät.",
           "choices": {
             "all": "Kaikki",
             "t": "Terroristit",
-            "ct": "Vastaterroristit"
+            "ct": "Vastaterroristit",
+            "alive": "Elävät"
           }
         },
         "bots": {
+          "label": "Botit äänestävät",
           "help": "Päällä tai pois."
         }
       }
     },
+    "game~vote_count": {
+      "title": "Äänimäärä",
+      "help": "Montako ääntä vastaus sai viimeisimmässä solmun ”Aloita äänestys” äänestyksessä (0: kaikki äänet).",
+      "example": "Kun kierros alkaa, solmun ”Äänimäärä” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "in": {
+        "option": {
+          "label": "Vastaus",
+          "help": "Vastaus: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Äänet",
+          "help": "Äänet: luku."
+        }
+      },
+      "params": {
+        "option": {
+          "label": "Vastaus (0: kaikki)",
+          "help": "Luku väliltä 0–8. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        }
+      }
+    },
     "hostage~follow": {
+      "title": "Panttivanki seuraa",
+      "help": "Saa panttivangin seuraamaan pelaajaa (kuin tämä olisi painanut USE-näppäintä sen kohdalla), mistä joukkueesta tahansa.",
+      "example": "Kun pelaaja spawnaa, solmu ”Panttivanki seuraa” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
+        },
+        "hostage": {
+          "label": "Panttivanki",
+          "help": "Panttivanki: entiteetti (kartan objekti). Tarvitsee johdon."
+        },
+        "player": {
+          "label": "Johtaja",
+          "help": "Johtaja: pelaaja. Tarvitsee johdon."
         }
       },
       "out": {
@@ -15608,9 +16517,16 @@
       }
     },
     "hostage~stop": {
+      "title": "Panttivanki pysähtyy",
+      "help": "Saa panttivangin lopettamaan seuraamisen ja odottamaan paikallaan.",
+      "example": "Kun kierros alkaa, solmu ”Panttivanki pysähtyy” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
+        },
+        "hostage": {
+          "label": "Panttivanki",
+          "help": "Panttivanki: entiteetti (kartan objekti). Tarvitsee johdon."
         }
       },
       "out": {
@@ -15619,12 +16535,37 @@
         }
       }
     },
+    "hostage~is_following": {
+      "title": "Seuraako",
+      "help": "Seuraako panttivanki jotakuta, ja ketä.",
+      "example": "Kun kierros alkaa, solmun ”Seuraako” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "in": {
+        "hostage": {
+          "label": "Panttivanki",
+          "help": "Panttivanki: entiteetti (kartan objekti). Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Seuraa",
+          "help": "Seuraa: kyllä tai ei."
+        },
+        "leader": {
+          "label": "Johtaja",
+          "help": "Johtaja: pelaaja."
+        }
+      }
+    },
     "botctl~add": {
+      "title": "Lisää botteja",
+      "help": "Lisää botteja bottiaivojen omilla komennoilla: montako, mihin joukkueeseen, kuinka hyviä (vain uudet botit). Ei koskaan enempää kuin vapaita paikkoja (yksi pidetään auki ihmiselle). Isännän bottimäärä palaa seuraavalla kartalla.",
+      "example": "Kun kierros alkaa, solmu ”Lisää botteja” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
         },
         "count": {
+          "label": "Montako",
           "help": "Montako: luku. Jätä tyhjäksi, niin käytetään asetusta."
         }
       },
@@ -15634,21 +16575,42 @@
         }
       },
       "params": {
+        "count": {
+          "label": "Montako",
+          "help": "Luku väliltä 1–31. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
         "team": {
           "label": "Joukkue",
+          "help": "Valitse: kumpi tahansa (peli tasaa), terroristit, vastaterroristit.",
           "choices": {
+            "any": "Kumpi tahansa (peli tasaa)",
             "t": "Terroristit",
             "ct": "Vastaterroristit"
+          }
+        },
+        "skill": {
+          "label": "Vaikeustaso",
+          "help": "Valitse: isännän asetus, helppo, normaali, vaikea, asiantuntija.",
+          "choices": {
+            "host": "Isännän asetus",
+            "0": "Helppo",
+            "1": "Normaali",
+            "2": "Vaikea",
+            "3": "Asiantuntija"
           }
         }
       }
     },
     "botctl~remove": {
+      "title": "Poista botteja",
+      "help": "Poistaa botteja palvelimelta (joukkueesta tai mistä tahansa) ja pienentää bottimäärää, jotta ne eivät palaa tällä kartalla. Isännän bottimäärä palaa seuraavalla kartalla.",
+      "example": "Kun kierros alkaa, solmu ”Poista botteja” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
         },
         "count": {
+          "label": "Montako",
           "help": "Montako: luku. Jätä tyhjäksi, niin käytetään asetusta."
         }
       },
@@ -15658,9 +16620,15 @@
         }
       },
       "params": {
+        "count": {
+          "label": "Montako",
+          "help": "Luku väliltä 1–31. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
         "team": {
           "label": "Joukkue",
+          "help": "Valitse: mikä tahansa joukkue, terroristit, vastaterroristit.",
           "choices": {
+            "any": "Mikä tahansa joukkue",
             "t": "Terroristit",
             "ct": "Vastaterroristit"
           }
@@ -15668,15 +16636,21 @@
       }
     },
     "fx~beam_ents": {
+      "title": "Säde entiteettien välillä",
+      "help": "Säde pelaajasta tai entiteetistä toiseen, joka seuraa molempia niiden liikkuessa, muutaman sekunnin ajan. Efektit ohitetaan (ja debuggeri kertoo siitä) yli 24:n jälkeen yhdellä palvelinruudulla, jotta monta kerralla ei voi tukkia pelaajien pelejä.",
+      "risk": "Jokainen säde on väliaikainen efekti jokaisen pelaajan pelissä, jolla on yhteinen raja; yli 24 efektin jälkeen yhdellä palvelinruudulla loput ohitetaan.",
+      "example": "Kun kierros alkaa, solmu ”Säde entiteettien välillä” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
         },
         "a": {
-          "label": "Mistä"
+          "label": "Mistä",
+          "help": "Mistä: entiteetti (kartan objekti). Tarvitsee johdon."
         },
         "b": {
-          "label": "Mihin"
+          "label": "Mihin",
+          "help": "Mihin: entiteetti (kartan objekti). Tarvitsee johdon."
         }
       },
       "out": {
@@ -15701,14 +16675,20 @@
           "help": "Luku väliltä 0,1–25."
         },
         "width": {
-          "label": "Leveys"
+          "label": "Leveys",
+          "help": "Luku väliltä 1–100."
         },
         "noise": {
+          "label": "Huojunta",
           "help": "Luku väliltä 0–100."
         }
       }
     },
     "fx~icon_over": {
+      "title": "Kuvake pelaajan yllä",
+      "help": "Pelaajan pään yllä leijuva sprite (pelin oma, kuten sprites/iplayervip.spr, tai oma) muutaman sekunnin ajan tai poistamiseen asti (0), kaikkien, joukkueen tai vain Kenelle näkyy -pelaajan nähtävänä. Poista vie kuvakkeet siltä pelaajalta.",
+      "more": "Kuvake seuraa pelaajan päätä jokaisen sen näkevän ruudulla. Joukkueen nähtävänä tarkoittaa joukkuetta sillä hetkellä, kun se näytetään. Sprite-tiedosto, jota palvelimella ei ole, jätetään pois (mitään ei näy).",
+      "example": "Kun pelaaja spawnaa, solmu ”Kuvake pelaajan yllä” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -15716,6 +16696,10 @@
         "player": {
           "label": "Pelaaja",
           "help": "Pelaaja. Tarvitsee johdon."
+        },
+        "viewer": {
+          "label": "Kenelle näkyy",
+          "help": "Kenelle näkyy: pelaaja. Valinnainen."
         }
       },
       "out": {
@@ -15725,29 +16709,41 @@
       },
       "params": {
         "do": {
-          "label": "Toiminto"
+          "label": "Toiminto",
+          "help": "Valitse: näytä, poista.",
+          "choices": {
+            "show": "Näytä",
+            "remove": "Poista"
+          }
         },
         "sprite": {
           "label": "Sprite",
           "help": "Valitaan tämän tilan omista osista."
         },
         "secs": {
+          "label": "Sekunnit (0: poistamiseen asti)",
           "help": "Luku väliltä 0–600."
         },
         "height": {
-          "label": "Korkeus yläpuolella"
+          "label": "Korkeus yläpuolella",
+          "help": "Luku väliltä 0–200."
         },
         "who": {
           "label": "Kuka näkee",
+          "help": "Valitse: kaikki, terroristit, vastaterroristit, vain Kenelle näkyy.",
           "choices": {
             "all": "Kaikki",
             "t": "Terroristit",
-            "ct": "Vastaterroristit"
+            "ct": "Vastaterroristit",
+            "player": "Vain Kenelle näkyy"
           }
         }
       }
     },
     "fx~sprite_at": {
+      "title": "Sprite kohdassa",
+      "help": "Näyttää spriten kerran sijainnissa tai entiteetin kohdalla (pelin oma tai oma) tietyllä koolla ja kirkkaudella.",
+      "example": "Kun kierros alkaa, solmu ”Sprite kohdassa” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -15776,11 +16772,15 @@
           "help": "Luku väliltä 0,1–25."
         },
         "bright": {
+          "label": "Kirkkaus",
           "help": "Luku väliltä 0–255."
         }
       }
     },
     "fx~tracer": {
+      "title": "Valojuova",
+      "help": "Luodin valojuova sijainnista toiseen.",
+      "example": "Kun kierros alkaa, solmu ”Valojuova” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -15801,6 +16801,10 @@
       }
     },
     "hud~radar_blip": {
+      "title": "Tutkapiste",
+      "help": "Piste pelaajien tutkalla sijainnissa tai entiteetin kohdalla (kaikkien, joukkueen tai vain Kenelle näkyy -pelaajan), tai poistaa sen. Panttivankipisteet: neljä paikkaa, kussakin yksi piste (panttivankikartan omat panttivangit jakavat pelin pisteet). Pommipiste: yksi, pudotetun pommin piste (peli siirtää sitä, kun oikea pommi pudotetaan tai poimitaan).",
+      "more": "Tutkalla on tilaa vain muutamalle pisteelle: neljä panttivankipistettä (paikat 1–4) ja yksi pudotetun pommin piste. Panttivankikartalla oikeat panttivangit käyttävät samanlaisia pisteitä. Peli piirtää pommipisteen uudelleen, kun oikea pommi pudotetaan tai poimitaan.",
+      "example": "Kun kierros alkaa, solmu ”Tutkapiste” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -15812,6 +16816,10 @@
         "pos": {
           "label": "Sijainti",
           "help": "Sijainti. Valinnainen."
+        },
+        "viewer": {
+          "label": "Kenelle näkyy",
+          "help": "Kenelle näkyy: pelaaja. Valinnainen."
         }
       },
       "out": {
@@ -15821,22 +16829,49 @@
       },
       "params": {
         "do": {
-          "label": "Toiminto"
+          "label": "Toiminto",
+          "help": "Valitse: näytä, poista.",
+          "choices": {
+            "show": "Näytä",
+            "clear": "Poista"
+          }
+        },
+        "kind": {
+          "label": "Piste",
+          "help": "Valitse: panttivankipiste, pommipiste.",
+          "choices": {
+            "hostage": "Panttivankipiste",
+            "bomb": "Pommipiste"
+          }
+        },
+        "slot": {
+          "label": "Paikka (panttivankipisteet)",
+          "help": "Valitse: 1, 2, 3, 4."
         },
         "who": {
           "label": "Kuka näkee",
+          "help": "Valitse: kaikki, terroristit, vastaterroristit, vain Kenelle näkyy.",
           "choices": {
             "all": "Kaikki",
             "t": "Terroristit",
-            "ct": "Vastaterroristit"
+            "ct": "Vastaterroristit",
+            "player": "Vain Kenelle näkyy"
           }
         }
       }
     },
     "hud~team_score": {
+      "title": "Näytä joukkueen tulos",
+      "help": "Näyttää joukkueen tuloksen kaikkien tulostaululla (vain luku: pelin oma voitettujen kierrosten laskuri ei muutu ja näytetään taas, kun seuraava kierros päättyy).",
+      "more": "Vain näytetty luku: peli pitää oman laskurinsa voitetuista kierroksista ja näyttää sen taas seuraavan kierroksen lopussa.",
+      "example": "Kun kierros alkaa, solmu ”Näytä joukkueen tulos” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
+        },
+        "score": {
+          "label": "Tulos",
+          "help": "Tulos: luku. Jätä tyhjäksi, niin käytetään asetusta."
         }
       },
       "out": {
@@ -15852,10 +16887,18 @@
             "t": "Terroristit",
             "ct": "Vastaterroristit"
           }
+        },
+        "score": {
+          "label": "Tulos",
+          "help": "Luku väliltä 0–32767. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         }
       }
     },
     "world~weather": {
+      "title": "Aseta sää",
+      "help": "Sade, lumi tai selkeä sää kaikille tai yhdelle pelaajalle, säilyy respawnien yli (Counter-Strike 1.6 ja Condition Zero piirtävät sen; määrä riippuu pelaajan asetuksista).",
+      "more": "Pelaajat, joilla sääefektit ovat pois asetuksissa, eivät näe mitään; se on vain ulkonäköä (ei ääniä, ei hidastusta).",
+      "example": "Kun kierros alkaa, solmu ”Aseta sää” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -15869,9 +16912,25 @@
         "then": {
           "help": "Jatkaa, kun valmis."
         }
+      },
+      "params": {
+        "kind": {
+          "label": "Sää",
+          "help": "Valitse: selkeä, sade, lumi.",
+          "choices": {
+            "none": "Selkeä",
+            "rain": "Sade",
+            "snow": "Lumi"
+          }
+        }
       }
     },
     "world~fog": {
+      "title": "Aseta sumu",
+      "help": "Tietyn värinen ja paksuinen sumu kaikille tai yhdelle pelaajalle (paksuus 0: ei sumua), säilyy respawnien yli. Riippuu pelaajan renderöijästä: OpenGL piirtää sen, ohjelmistotila ei.",
+      "more": "OpenGL piirtää sumun; ohjelmistorenderöijä ei. Paksuus 0,001–0,005 on kevyt usva; 0,02 ja enemmän piilottaa asiat jo lyhyen matkan päässä.",
+      "risk": "Paksu sumu piilottaa pelaajat ihmisiltä, mutta ei boteilta.",
+      "example": "Kun kierros alkaa, solmu ”Aseta sumu” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -15898,13 +16957,24 @@
         "b": {
           "label": "Sininen",
           "help": "Luku väliltä 0–255."
+        },
+        "density": {
+          "label": "Paksuus",
+          "help": "Luku väliltä 0–0,05."
         }
       }
     },
     "fx~dlight": {
+      "title": "Dynaaminen valo",
+      "help": "Valo, joka kirkastaa ympäristöään hetken: sijainnissa tai entiteettiä (pelaaja, ammus) seuraten annettujen sekuntien ajan. Häivytys himmentää sitä ajan kuluessa (yksikköä sekunnissa; 0 pysyy kirkkaana loppuun asti). Pelaajat näkevät sen omassa pelissään.",
+      "example": "Kun kierros alkaa, solmu ”Dynaaminen valo” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
+        },
+        "follow": {
+          "label": "Seuraa (valinnainen)",
+          "help": "Seuraa (valinnainen): entiteetti (kartan objekti). Valinnainen."
         },
         "pos": {
           "label": "Sijainnissa",
@@ -15915,7 +16985,12 @@
           "help": "Säde: luku. Jätä tyhjäksi, niin käytetään asetusta."
         },
         "life": {
+          "label": "Sekunnit",
           "help": "Sekunnit: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "decay": {
+          "label": "Häivytys (yksikköä sekunnissa)",
+          "help": "Häivytys (yksikköä sekunnissa): luku. Jätä tyhjäksi, niin käytetään asetusta."
         }
       },
       "out": {
@@ -15937,14 +17012,38 @@
           "help": "Luku väliltä 0–255."
         },
         "radius": {
-          "label": "Säde"
+          "label": "Säde",
+          "help": "Luku väliltä 10–2550. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
+        "life": {
+          "label": "Sekunnit",
+          "help": "Luku väliltä 0,1–25. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
+        "decay": {
+          "label": "Häivytys (yksikköä sekunnissa)",
+          "help": "Luku väliltä 0–2550. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         }
       }
     },
     "fx~decal": {
+      "title": "Aseta decal",
+      "help": "Laittaa decalin (palojälki, veri, luodinreikä…) sijaintia lähimmälle pinnalle: se katsoo kuuteen suuntaan pisteestä Ulottuvuuden sisällä ja maalaa lähimmän seinän, lattian tai katon tai oven, johon osuu. Pelin omat decalit; ne häviävät kuten mikä tahansa decal.",
+      "example": "Kun kierros alkaa, solmu ”Aseta decal” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
+        },
+        "pos": {
+          "label": "Lähellä sijaintia",
+          "help": "Lähellä sijaintia: sijainti tai suunta (X, Y, Z). Tarvitsee johdon."
+        },
+        "reach": {
+          "label": "Ulottuvuus",
+          "help": "Ulottuvuus: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "decal": {
+          "label": "Decal",
+          "help": "Decal. Jätä tyhjäksi, niin käytetään asetusta."
         }
       },
       "out": {
@@ -15954,13 +17053,29 @@
       },
       "params": {
         "decal": {
+          "label": "Decal",
+          "help": "Valitse: luodinreikä, iso luodinreikä, palojälki, pieni palojälki, veri, keltainen veri, rikkoutunut lasi, lambda. Jos samannimiseen liittimeen tulee johto, käytetään sitä.",
           "choices": {
-            "blood": "Veri"
+            "shot": "Luodinreikä",
+            "bigshot": "Iso luodinreikä",
+            "scorch": "Palojälki",
+            "smscorch": "Pieni palojälki",
+            "blood": "Veri",
+            "yblood": "Keltainen veri",
+            "break": "Rikkoutunut lasi",
+            "lambda": "Lambda"
           }
+        },
+        "reach": {
+          "label": "Ulottuvuus",
+          "help": "Luku väliltä 8–512. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         }
       }
     },
     "fx~gibs": {
+      "title": "Hajota kappaleiksi",
+      "help": "Kappaleita lentää sijainnista tai entiteetin keskeltä, kuin jokin hajoaisi: puuta, lasia, metallia, kiviä, lihaa tai oman mallisi osia (Oma malli). Materiaali on niiden ääni. Koko on sen tilan koko, josta ne lentävät.",
+      "example": "Kun kierros alkaa, solmu ”Hajota kappaleiksi” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -15973,16 +17088,25 @@
           "label": "Sijainnissa",
           "help": "Sijainnissa: sijainti tai suunta (X, Y, Z). Valinnainen."
         },
+        "count": {
+          "label": "Kappaleet",
+          "help": "Kappaleet: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
         "speed": {
           "label": "Nopeus",
           "help": "Nopeus: luku. Jätä tyhjäksi, niin käytetään asetusta."
         },
         "life": {
+          "label": "Sekunnit",
           "help": "Sekunnit: luku. Jätä tyhjäksi, niin käytetään asetusta."
         },
         "size": {
           "label": "Koko",
           "help": "Koko: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "custom": {
+          "label": "Oma malli (tyhjä: yllä oleva)",
+          "help": "Oma malli (tyhjä: yllä oleva): mallitiedosto (.mdl). Jätä tyhjäksi, niin käytetään asetusta."
         }
       },
       "out": {
@@ -15992,20 +17116,57 @@
       },
       "params": {
         "model": {
-          "label": "Malli"
+          "label": "Malli",
+          "help": "Valitse: puulankut, lasinsirut, metallilevyt, betonimurikat, kattolaatat, tietokoneen osat, kivet, liha.",
+          "choices": {
+            "wood": "Puulankut",
+            "glass": "Lasinsirut",
+            "metal": "Metallilevyt",
+            "cinder": "Betonimurikat",
+            "ceiling": "Kattolaatat",
+            "computer": "Tietokoneen osat",
+            "rock": "Kivet",
+            "flesh": "Liha"
+          }
         },
         "custom": {
+          "label": "Oma malli (tyhjä: yllä oleva)",
           "help": "Valitaan tämän tilan omista osista. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
+        "material": {
+          "label": "Materiaalin ääni",
+          "help": "Valitse: ei mitään, lasi, metalli, liha, puu, betoni.",
+          "choices": {
+            "none": "Ei mitään",
+            "glass": "Lasi",
+            "metal": "Metalli",
+            "flesh": "Liha",
+            "wood": "Puu",
+            "concrete": "Betoni"
+          }
+        },
+        "count": {
+          "label": "Kappaleet",
+          "help": "Luku väliltä 1–255. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
         "speed": {
-          "label": "Nopeus"
+          "label": "Nopeus",
+          "help": "Luku väliltä 0–2000. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
+        "life": {
+          "label": "Sekunnit",
+          "help": "Luku väliltä 0,1–25. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "size": {
-          "label": "Koko"
+          "label": "Koko",
+          "help": "Luku väliltä 1–512. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         }
       }
     },
     "fx~ring": {
+      "title": "Sädekehä",
+      "help": "Pisteestä laajeneva rengas kuin paineaalto: säde, väri, kesto ja paksuus.",
+      "example": "Kun kierros alkaa, solmu ”Sädekehä” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -16023,10 +17184,12 @@
           "help": "Säde: luku. Jätä tyhjäksi, niin käytetään asetusta."
         },
         "life": {
+          "label": "Sekunnit",
           "help": "Sekunnit: luku. Jätä tyhjäksi, niin käytetään asetusta."
         },
         "width": {
-          "label": "Leveys"
+          "label": "Leveys",
+          "help": "Leveys: luku. Jätä tyhjäksi, niin käytetään asetusta."
         }
       },
       "out": {
@@ -16048,14 +17211,23 @@
           "help": "Luku väliltä 0–255."
         },
         "radius": {
-          "label": "Säde"
+          "label": "Säde",
+          "help": "Luku väliltä 8–4096. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
+        "life": {
+          "label": "Sekunnit",
+          "help": "Luku väliltä 0,1–25. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "width": {
-          "label": "Leveys"
+          "label": "Leveys",
+          "help": "Luku väliltä 1–255. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         }
       }
     },
     "snd~play_2d": {
+      "title": "Toista ääni 2D",
+      "help": "Ääni kuultuna sellaisenaan, ei mistään paikasta: yhdelle pelaajalle, joukkueelle tai kaikille. Mikä tahansa ääni: pelin oma tai omasi. Äänenvoimakkuus 0–1, sävelkorkeus 50–255 (100 normaali). Käytä mono-.wav-tiedostoja: stereotiedosto kuuluu pelaajan pään sisällä, ei soittopaikasta. Omat äänesi (sound/custom/...wav) ladataan kartan mukana ja kulkevat tilan mukana, kun julkaiset sen.",
+      "example": "Kun kierros alkaa, solmu ”Toista ääni 2D” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -16063,6 +17235,14 @@
         "player": {
           "label": "Pelaaja",
           "help": "Pelaaja. Valinnainen."
+        },
+        "volume": {
+          "label": "Laukaisualue",
+          "help": "Äänenvoimakkuus: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "pitch": {
+          "label": "Sävelkorkeus",
+          "help": "Sävelkorkeus: luku. Jätä tyhjäksi, niin käytetään asetusta."
         },
         "sound": {
           "label": "Ääni",
@@ -16076,8 +17256,11 @@
       },
       "params": {
         "who": {
+          "label": "Kuka kuulee",
+          "help": "Valitse: kaikki, pelaaja, terroristit, vastaterroristit.",
           "choices": {
             "all": "Kaikki",
+            "player": "Pelaaja",
             "t": "Terroristit",
             "ct": "Vastaterroristit"
           }
@@ -16085,10 +17268,21 @@
         "sound": {
           "label": "Ääni",
           "help": "Valitaan tämän tilan omista osista. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
+        "volume": {
+          "label": "Laukaisualue",
+          "help": "Luku väliltä 0–1. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
+        "pitch": {
+          "label": "Sävelkorkeus",
+          "help": "Luku väliltä 50–255. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         }
       }
     },
     "snd~play_at": {
+      "title": "Toista ääni paikassa",
+      "help": "Ääni paikasta (sijainti tai entiteetin nykyinen paikka), joka kuuluu lähellä kovempana. Kuuluvuus on, kuinka kauas se kantaa. Äänenvoimakkuus 0–1, sävelkorkeus 50–255 (100 normaali). Käytä mono-.wav-tiedostoja: stereotiedosto kuuluu pelaajan pään sisällä, ei soittopaikasta. Omat äänesi (sound/custom/...wav) ladataan kartan mukana ja kulkevat tilan mukana, kun julkaiset sen.",
+      "example": "Kun kierros alkaa, solmu ”Toista ääni paikassa” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -16101,6 +17295,14 @@
           "label": "Sijainnissa",
           "help": "Sijainnissa: sijainti tai suunta (X, Y, Z). Valinnainen."
         },
+        "volume": {
+          "label": "Laukaisualue",
+          "help": "Äänenvoimakkuus: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "pitch": {
+          "label": "Sävelkorkeus",
+          "help": "Sävelkorkeus: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
         "sound": {
           "label": "Ääni",
           "help": "Ääni. Jätä tyhjäksi, niin käytetään asetusta."
@@ -16116,17 +17318,45 @@
           "label": "Ääni",
           "help": "Valitaan tämän tilan omista osista. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
+        "volume": {
+          "label": "Laukaisualue",
+          "help": "Luku väliltä 0–1. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
+        "pitch": {
+          "label": "Sävelkorkeus",
+          "help": "Luku väliltä 50–255. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
         "falloff": {
+          "label": "Kuuluvuus",
+          "help": "Valitse: kaikkialla, kauas (laaja), normaali, lähelle (pieni).",
           "choices": {
-            "normal": "Normaali"
+            "everywhere": "Kaikkialla",
+            "large": "Kauas (laaja)",
+            "normal": "Normaali",
+            "small": "Lähelle (pieni)"
           }
         }
       }
     },
     "snd~play_on": {
+      "title": "Toista ääni entiteetissä",
+      "help": "Ääni, joka tulee entiteetistä tai pelaajasta ja liikkuu sen mukana, kanavalla (uusi ääni samalla kanavalla korvaa edellisen). Äänenvoimakkuus 0–1, sävelkorkeus 50–255 (100 normaali). Käytä mono-.wav-tiedostoja: stereotiedosto kuuluu pelaajan pään sisällä, ei soittopaikasta. Omat äänesi (sound/custom/...wav) ladataan kartan mukana ja kulkevat tilan mukana, kun julkaiset sen.",
+      "example": "Kun kierros alkaa, solmu ”Toista ääni entiteetissä” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
+        },
+        "ent": {
+          "label": "Entiteetti tai pelaaja",
+          "help": "Entiteetti tai pelaaja: entiteetti (kartan objekti). Tarvitsee johdon."
+        },
+        "volume": {
+          "label": "Laukaisualue",
+          "help": "Äänenvoimakkuus: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "pitch": {
+          "label": "Sävelkorkeus",
+          "help": "Sävelkorkeus: luku. Jätä tyhjäksi, niin käytetään asetusta."
         },
         "sound": {
           "label": "Ääni",
@@ -16143,21 +17373,66 @@
           "label": "Ääni",
           "help": "Valitaan tämän tilan omista osista. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
-        "falloff": {
+        "channel": {
+          "label": "Kanava",
+          "help": "Valitse: mikä tahansa vapaa kanava, ase, ääni, esine, keho, virta, staattinen.",
           "choices": {
-            "normal": "Normaali"
+            "auto": "Mikä tahansa vapaa kanava",
+            "weapon": "Ase",
+            "voice": "Ääni",
+            "item": "Esine",
+            "body": "Keho",
+            "stream": "Virta",
+            "static": "Staattinen"
+          }
+        },
+        "volume": {
+          "label": "Laukaisualue",
+          "help": "Luku väliltä 0–1. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
+        "pitch": {
+          "label": "Sävelkorkeus",
+          "help": "Luku väliltä 50–255. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
+        "falloff": {
+          "label": "Kuuluvuus",
+          "help": "Valitse: kaikkialla, kauas (laaja), normaali, lähelle (pieni).",
+          "choices": {
+            "everywhere": "Kaikkialla",
+            "large": "Kauas (laaja)",
+            "normal": "Normaali",
+            "small": "Lähelle (pieni)"
           }
         }
       }
     },
     "snd~loop": {
+      "title": "Toista silmukkana",
+      "help": "Ääni, joka soi jatkuvasti paikassa tai entiteetin mukana, kunnes ”Pysäytä ääni” saa sen Kahvan (tai kierros päättyy entiteetin kanssa). Silmukkapisteillä varustettu .wav toistuu itsestään; jos niitä ei ole, aseta Toista uudelleen välein (sekuntia). Montako soi kerralla on tilan asetus (Rajat: ”Silmukkaääniä kerralla”, aluksi 16). Käytä mono-.wav-tiedostoja: stereotiedosto kuuluu pelaajan pään sisällä, ei soittopaikasta. Omat äänesi (sound/custom/...wav) ladataan kartan mukana ja kulkevat tilan mukana, kun julkaiset sen.",
+      "example": "Kun kierros alkaa, solmu ”Toista silmukkana” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
         },
+        "on": {
+          "label": "Entiteetissä",
+          "help": "Entiteetissä: entiteetti (kartan objekti). Valinnainen."
+        },
         "pos": {
           "label": "Sijainnissa",
           "help": "Sijainnissa: sijainti tai suunta (X, Y, Z). Valinnainen."
+        },
+        "volume": {
+          "label": "Laukaisualue",
+          "help": "Äänenvoimakkuus: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "pitch": {
+          "label": "Sävelkorkeus",
+          "help": "Sävelkorkeus: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "every": {
+          "label": "Toista uudelleen välein (sekuntia)",
+          "help": "Toista uudelleen välein (sekuntia): luku. Jätä tyhjäksi, niin käytetään asetusta."
         },
         "sound": {
           "label": "Ääni",
@@ -16167,6 +17442,10 @@
       "out": {
         "then": {
           "help": "Jatkaa, kun valmis."
+        },
+        "out": {
+          "label": "Kahva",
+          "help": "Kahva: silmukkaääni (äänisilmukan kahva, sen pysäyttämiseen myöhemmin)."
         }
       },
       "params": {
@@ -16174,17 +17453,41 @@
           "label": "Ääni",
           "help": "Valitaan tämän tilan omista osista. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
+        "volume": {
+          "label": "Laukaisualue",
+          "help": "Luku väliltä 0–1. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
+        "pitch": {
+          "label": "Sävelkorkeus",
+          "help": "Luku väliltä 50–255. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
         "falloff": {
+          "label": "Kuuluvuus",
+          "help": "Valitse: kaikkialla, kauas (laaja), normaali, lähelle (pieni).",
           "choices": {
-            "normal": "Normaali"
+            "everywhere": "Kaikkialla",
+            "large": "Kauas (laaja)",
+            "normal": "Normaali",
+            "small": "Lähelle (pieni)"
           }
+        },
+        "every": {
+          "label": "Toista uudelleen välein (sekuntia; 0: toistuu itsestään)",
+          "help": "Luku väliltä 0–600. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         }
       }
     },
     "snd~stop": {
+      "title": "Pysäytä ääni",
+      "help": "Pysäyttää silmukkaäänen (sen Kahvan), mitä tahansa entiteetin kanavalla soi, tai kaikki äänet, joita pelaaja nyt kuulee.",
+      "example": "Kun kierros alkaa, solmu ”Pysäytä ääni” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
+        },
+        "loop": {
+          "label": "Silmukan kahva",
+          "help": "Silmukan kahva: entiteetti (kartan objekti). Valinnainen."
         },
         "ent": {
           "label": "Entiteetti",
@@ -16199,9 +17502,36 @@
         "then": {
           "help": "Jatkaa, kun valmis."
         }
+      },
+      "params": {
+        "what": {
+          "label": "Pysäytä",
+          "help": "Valitse: silmukkaääni (Kahva), entiteetin kanava, kaikki mitä pelaaja kuulee.",
+          "choices": {
+            "loop": "Silmukkaääni (Kahva)",
+            "entity": "Entiteetin kanava",
+            "player": "Kaikki mitä pelaaja kuulee"
+          }
+        },
+        "channel": {
+          "label": "Kanava",
+          "help": "Valitse: mikä tahansa vapaa kanava, ase, ääni, esine, keho, virta, staattinen.",
+          "choices": {
+            "auto": "Mikä tahansa vapaa kanava",
+            "weapon": "Ase",
+            "voice": "Ääni",
+            "item": "Esine",
+            "body": "Keho",
+            "stream": "Virta",
+            "static": "Staattinen"
+          }
+        }
       }
     },
     "ent~spawn_entity": {
+      "title": "Spawnaa entiteetti",
+      "help": "Luo yhden pelin entiteeteistä omilla avaimillasi (avain=arvo-pareja kuten kartassa, välissä |: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Listalla ovat vain luokat, jotka on turvallista luoda pelin aikana: efektit, äänet, merkit, releet, poimittavat. Ei koskaan pelaajia, worldspawnia, game_*-palvelinohjaimia tai mitään komentoja suorittavaa. Avainten nimeämät tiedostot ladataan kartan mukana; jos jotain ei ole palvelimella, se ohitetaan, ei koskaan kaatumista. Sijainti: Entiteetin kohdalla (sen paikka, siirrettynä Paikallisella siirtymällä sen omaan eteen-, oikea- ja ylösuuntaan; se katsoo samaan suuntaan kuin entiteetti, jos Katso kuin entiteetti on päällä, käännettynä Kierron siirtymällä) tai Sijainnissa. Kierto (nyökkäys, kääntö, kallistus) asettaa suunnan suoraan; Nopeus panee sen liikkeelle (paikallaan oleva putoaa ja liukuu); Mittakaava muuttaa mallien ja spritejen kokoa. Jos paikka on tukossa (Unrealin Spawn Collision Handling): Spawnaa aina, ohita törmäykset (Unrealin Always Spawn: voi jäädä jumiin); Kokeile lähellä olevaa paikkaa, mutta spawnaa aina (Adjust If Possible But Always Spawn); Kokeile lähellä olevaa paikkaa, älä spawnaa, jos yhä tukossa (Adjust If Possible But Don't Spawn If Colliding); Älä spawnaa, jos tukossa (Do Not Spawn); tai Yritä uudelleen N sekunnin välein, enintään M kertaa (0: kunnes tila vapautuu). Lähellä tarkoittaa etäisyyden Maks. etäisyys sisällä; Siirretty kertoo, että sitä siirrettiin. Lähdöt: Sitten jatkaa heti; Spawnattu, kun se on olemassa, Epäonnistui, kun se luovuttaa (uudelleenyritys voi viivästää näitä); Entiteetti, Onnistui, Siirretty ja Epäonnistumisen syy (tukossa, entiteettipaikat loppu, raja täynnä, tiedosto puuttuu, yritykset loppu, virheellinen syöte) antavat kokeilla varasuunnitelmaa, kuten toista paikkaa. Törmäys (malliluokka: cycler_sprite, cycler): Kuten luokka tekee, Ei mitään (läpikäveltävä), Laatikko, vain pelaajat tai Laatikko, pelaajat ja luodit: mallin oman kokoinen laatikko. Pelin aikana molemmat laatikot pysäyttävät myös luodit (pelimoottorissa ei ole entiteetille vain pelaajat pysäyttävää kiinteyttä; karttaeditorissa vain pelaajat on näkymätön CLIP-brush).",
+      "example": "Kun kierros alkaa, solmu ”Spawnaa entiteetti” suoritetaan ja sen tulos tulostetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -16265,7 +17595,37 @@
         }
       },
       "params": {
+        "class": {
+          "label": "Luokka",
+          "help": "Valitse: sprite (env_sprite: model=sprites/...spr), hehku (env_glow: model=sprites/...spr), animoitu sprite tai malli (cycler_sprite: model=...), kipinät (env_spark), räjähdys (env_explosion: iMagnitude=100), ruudun tärinä (env_shake), ruudun häivytys (env_fade), renderöinnin muuttaja (env_render), veriroiske (env_blood), hiukkassuppilo (env_funnel), limsatölkkiautomaatti (env_beverage), mallinampuja (env_shooter: shootmodel=models/...mdl) ja 11 muuta.",
+          "choices": {
+            "env_sprite": "Sprite (env_sprite: model=sprites/...spr)",
+            "env_glow": "Hehku (env_glow: model=sprites/...spr)",
+            "cycler_sprite": "Animoitu sprite tai malli (cycler_sprite: model=...)",
+            "env_spark": "Kipinät (env_spark)",
+            "env_explosion": "Räjähdys (env_explosion: iMagnitude=100)",
+            "env_shake": "Ruudun tärinä (env_shake)",
+            "env_fade": "Ruudun häivytys (env_fade)",
+            "env_render": "Renderöinnin muuttaja (env_render)",
+            "env_blood": "Veriroiske (env_blood)",
+            "env_funnel": "Hiukkassuppilo (env_funnel)",
+            "env_beverage": "Limsatölkkiautomaatti (env_beverage)",
+            "env_shooter": "Mallinampuja (env_shooter: shootmodel=models/...mdl)",
+            "gibshooter": "Kappaleampuja (gibshooter)",
+            "env_beam": "Säde (env_beam: texture=sprites/laserbeam.spr)",
+            "env_laser": "Laser (env_laser: texture=sprites/laserbeam.spr)",
+            "ambient_generic": "Ääni (ambient_generic: message=ambience/x.wav)",
+            "info_target": "Kohdepiste (info_target)",
+            "path_corner": "Reitin pysähdys (path_corner)",
+            "trigger_relay": "Rele (trigger_relay)",
+            "multi_manager": "Monihallinta (multi_manager)",
+            "armoury_entity": "Ase maassa (armoury_entity: item=0..29)",
+            "item_healthkit": "Ensiapupakkaus (item_healthkit)",
+            "item_battery": "Akku (item_battery)"
+          }
+        },
         "keys": {
+          "label": "Avaimet (avain=arvo, välissä |)",
           "help": "Valitaan tämän tilan omista osista."
         },
         "copy_rot": {
@@ -16301,7 +17661,9 @@
         },
         "collision": {
           "label": "Törmäys",
+          "help": "Valitse: Kuten luokka tekee; Ei mitään (läpikäveltävä); Laatikko, vain pelaajat; Laatikko, pelaajat ja luodit.",
           "choices": {
+            "class": "Kuten luokka tekee",
             "none": "Ei mitään (läpikäveltävä)",
             "box": "Laatikko, vain pelaajat",
             "box_bullets": "Laatikko, pelaajat ja luodit"
@@ -16310,6 +17672,9 @@
       }
     },
     "ent~spawn_weapon": {
+      "title": "Spawnaa ase maahan",
+      "help": "Maassa makaava ase tai esine, joka poimitaan kuten kartan omat: mikä tahansa Counter-Striken ase, kranaatti, panssari tai kilpi (kilpi ja listalla M249:n jälkeen tulevat aseet vaativat Loner-Striken peli-DLL:n). Vara-ammukset annetaan poimittaessa (-1: pelin tavallinen). Palaa jälkeen tuo sen takaisin niin monen sekunnin päästä poimimisesta (0: seuraavalla kierroksella, kuten peli tekee). Sijainti: Entiteetin kohdalla (sen paikka, siirrettynä Paikallisella siirtymällä sen omaan eteen-, oikea- ja ylösuuntaan; se katsoo samaan suuntaan kuin entiteetti, jos Katso kuin entiteetti on päällä, käännettynä Kierron siirtymällä) tai Sijainnissa. Kierto (nyökkäys, kääntö, kallistus) asettaa suunnan suoraan; Nopeus panee sen liikkeelle (paikallaan oleva putoaa ja liukuu); Mittakaava muuttaa mallien ja spritejen kokoa. Jos paikka on tukossa (Unrealin Spawn Collision Handling): Spawnaa aina, ohita törmäykset (Unrealin Always Spawn: voi jäädä jumiin); Kokeile lähellä olevaa paikkaa, mutta spawnaa aina (Adjust If Possible But Always Spawn); Kokeile lähellä olevaa paikkaa, älä spawnaa, jos yhä tukossa (Adjust If Possible But Don't Spawn If Colliding); Älä spawnaa, jos tukossa (Do Not Spawn); tai Yritä uudelleen N sekunnin välein, enintään M kertaa (0: kunnes tila vapautuu). Lähellä tarkoittaa etäisyyden Maks. etäisyys sisällä; Siirretty kertoo, että sitä siirrettiin. Lähdöt: Sitten jatkaa heti; Spawnattu, kun se on olemassa, Epäonnistui, kun se luovuttaa (uudelleenyritys voi viivästää näitä); Entiteetti, Onnistui, Siirretty ja Epäonnistumisen syy (tukossa, entiteettipaikat loppu, raja täynnä, tiedosto puuttuu, yritykset loppu, virheellinen syöte) antavat kokeilla varasuunnitelmaa, kuten toista paikkaa.",
+      "example": "Kun kierros alkaa, solmu ”Spawnaa ase maahan” suoritetaan ja sen tulos tulostetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -16341,6 +17706,14 @@
         "scale": {
           "label": "Mittakaava",
           "help": "Mittakaava: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "ammo": {
+          "label": "Vara-ammukset",
+          "help": "Vara-ammukset: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "respawn": {
+          "label": "Palaa jälkeen (sekuntia)",
+          "help": "Palaa jälkeen (sekuntia): luku. Jätä tyhjäksi, niin käytetään asetusta."
         }
       },
       "out": {
@@ -16374,6 +17747,8 @@
       },
       "params": {
         "item": {
+          "label": "Ase tai esine",
+          "help": "Valitse: MP5, TMP, P90, MAC-10, AK-47, SG 552, M4A1, AUG, Scout, G3SG1, AWP, M3-haulikko ja 18 muuta.",
           "choices": {
             "mp5navy": "MP5",
             "tmp": "TMP",
@@ -16384,15 +17759,19 @@
             "m4a1": "M4A1",
             "aug": "AUG",
             "scout": "Scout",
+            "g3sg1": "G3SG1",
             "awp": "AWP",
             "m3": "M3-haulikko",
             "xm1014": "XM1014-haulikko",
             "m249": "M249",
             "flashbang": "Flash",
             "hegrenade": "HE-kranaatti",
+            "kevlar": "Kevlar",
             "assault": "Kevlar ja kypärä",
             "smokegrenade": "Savukranaatti",
+            "shield": "Taktinen kilpi",
             "famas": "FAMAS",
+            "sg550": "SG 550",
             "galil": "Galil",
             "ump45": "UMP 45",
             "glock18": "Glock",
@@ -16402,6 +17781,14 @@
             "p228": "P228",
             "deagle": "Desert Eagle"
           }
+        },
+        "ammo": {
+          "label": "Vara-ammukset (-1: pelin tavallinen)",
+          "help": "Luku väliltä -1…1000. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
+        "respawn": {
+          "label": "Palaa jälkeen (sekuntia; 0: seuraava kierros)",
+          "help": "Luku väliltä 0–600. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "copy_rot": {
           "label": "Katso kuin entiteetti",
@@ -16437,7 +17824,17 @@
       }
     },
     "spatial~players_in_radius": {
+      "title": "Pelaajat säteellä",
+      "help": "Kaikki pelaajat Säteen sisällä pisteestä tai entiteetistä taulukkona (johdolla tuotua entiteettiä itseään ei lasketa).",
       "in": {
+        "pos": {
+          "label": "Pisteen ympärillä",
+          "help": "Pisteen ympärillä: sijainti tai suunta (X, Y, Z). Valinnainen."
+        },
+        "to": {
+          "label": "Entiteetin ympärillä",
+          "help": "Entiteetin ympärillä: entiteetti (kartan objekti)."
+        },
         "radius": {
           "label": "Säde",
           "help": "Säde: luku. Jätä tyhjäksi, niin käytetään asetusta."
@@ -16451,14 +17848,18 @@
       },
       "params": {
         "radius": {
-          "label": "Säde"
+          "label": "Säde",
+          "help": "Luku väliltä 1–8192. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "alive": {
+          "label": "Vain elossa olevat",
           "help": "Päällä tai pois."
         },
         "team": {
           "label": "Joukkue",
+          "help": "Valitse: mikä tahansa joukkue, terroristit, vastaterroristit.",
           "choices": {
+            "any": "Mikä tahansa joukkue",
             "t": "Terroristit",
             "ct": "Vastaterroristit"
           }
@@ -16466,30 +17867,70 @@
       }
     },
     "spatial~nearest_player": {
+      "title": "Lähin pelaaja",
+      "help": "Pelaaja, joka on lähimpänä pistettä tai entiteettiä (ei entiteetti itse), Maks. etäisyyden sisällä; ei kukaan, jos ei ole.",
+      "example": "Kun kierros alkaa, solmun ”Lähin pelaaja” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "in": {
+        "pos": {
+          "label": "Pisteen ympärillä",
+          "help": "Pisteen ympärillä: sijainti tai suunta (X, Y, Z). Valinnainen."
+        },
+        "to": {
+          "label": "Entiteetin ympärillä",
+          "help": "Entiteetin ympärillä: entiteetti (kartan objekti)."
+        }
+      },
       "out": {
         "out": {
           "label": "Pelaaja",
           "help": "Pelaaja."
         },
         "dist": {
+          "label": "Etäisyys",
           "help": "Etäisyys: luku."
         }
       },
       "params": {
+        "max": {
+          "label": "Maks. etäisyys",
+          "help": "Luku väliltä 1–16384."
+        },
         "alive": {
+          "label": "Vain elossa olevat",
           "help": "Päällä tai pois."
         },
         "team": {
           "label": "Joukkue",
+          "help": "Valitse: mikä tahansa joukkue, terroristit, vastaterroristit.",
           "choices": {
+            "any": "Mikä tahansa joukkue",
             "t": "Terroristit",
             "ct": "Vastaterroristit"
+          }
+        },
+        "bots": {
+          "label": "Ketkä",
+          "help": "Valitse: botit ja ihmiset, vain ihmiset, vain botit.",
+          "choices": {
+            "all": "Botit ja ihmiset",
+            "humans": "Vain ihmiset",
+            "bots": "Vain botit"
           }
         }
       }
     },
     "spatial~entities_in_radius": {
+      "title": "Entiteetit säteellä",
+      "help": "Entiteetit Säteen sisällä pisteestä tai entiteetistä, tiettyä luokkaa tai mitä tahansa, taulukkona (tilan Rajat-asetukseen asti, aluksi 64). Pelaajia ei listata (käytä solmua ”Pelaajat säteellä”).",
       "in": {
+        "pos": {
+          "label": "Pisteen ympärillä",
+          "help": "Pisteen ympärillä: sijainti tai suunta (X, Y, Z). Valinnainen."
+        },
+        "to": {
+          "label": "Entiteetin ympärillä",
+          "help": "Entiteetin ympärillä: entiteetti (kartan objekti)."
+        },
         "radius": {
           "label": "Säde",
           "help": "Säde: luku. Jätä tyhjäksi, niin käytetään asetusta."
@@ -16503,40 +17944,66 @@
       },
       "params": {
         "radius": {
-          "label": "Säde"
+          "label": "Säde",
+          "help": "Luku väliltä 1–32768. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "class": {
+          "label": "Luokka (tyhjä: mikä tahansa)",
           "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
         }
       }
     },
     "spatial~nearest_entity": {
+      "title": "Lähin entiteetti",
+      "help": "Tietyn luokan entiteetti, joka on lähimpänä pistettä tai entiteettiä, Maks. etäisyyden sisällä; ei mitään, jos ei ole. Pelaajia ei lasketa.",
+      "example": "Kun kierros alkaa, solmun ”Lähin entiteetti” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "in": {
+        "pos": {
+          "label": "Pisteen ympärillä",
+          "help": "Pisteen ympärillä: sijainti tai suunta (X, Y, Z). Valinnainen."
+        },
+        "to": {
+          "label": "Entiteetin ympärillä",
+          "help": "Entiteetin ympärillä: entiteetti (kartan objekti)."
+        }
+      },
       "out": {
         "out": {
           "label": "Entiteetti",
           "help": "Entiteetti."
         },
         "dist": {
+          "label": "Etäisyys",
           "help": "Etäisyys: luku."
         }
       },
       "params": {
         "class": {
+          "label": "Luokka",
           "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
+        },
+        "max": {
+          "label": "Maks. etäisyys",
+          "help": "Luku väliltä 1–32768."
         }
       }
     },
     "spatial~line_of_sight": {
+      "title": "Näköyhteys",
+      "help": "Onko A:n ja B:n (kumpikin entiteetti tai piste) välillä esteetön linja? Johdolla tuodut entiteetit eivät estä sitä (pelaajan silmiä käytetään). Osumakohta on se, missä jokin tuli tielle.",
+      "example": "Kun kierros alkaa, solmun ”Näköyhteys” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: entiteetti (kartan objekti)."
         },
         "a_pos": {
           "label": "Tai piste A",
           "help": "Tai piste A: sijainti tai suunta (X, Y, Z). Valinnainen."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: entiteetti (kartan objekti)."
         },
         "b_pos": {
           "label": "Tai piste B",
@@ -16544,27 +18011,67 @@
         }
       },
       "out": {
+        "clear": {
+          "label": "Esteetön",
+          "help": "Esteetön: kyllä tai ei."
+        },
         "hit": {
+          "label": "Osumakohta",
           "help": "Osumakohta: sijainti tai suunta (X, Y, Z)."
         }
       },
       "params": {
         "monsters": {
+          "label": "Olennot ja pelaajat estävät",
           "help": "Päällä tai pois."
         }
       }
     },
     "random~chance": {
+      "title": "Satunnainen todennäköisyys",
+      "help": "Kyllä Prosentti % ajasta (uusi arvonta joka kerta, kun se lasketaan).",
+      "example": "Kun kierros alkaa, solmun ”Satunnainen todennäköisyys” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "in": {
+        "pct": {
+          "label": "Prosentti",
+          "help": "Prosentti: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Kyllä",
+          "help": "Kyllä: kyllä tai ei."
+        }
+      },
       "params": {
         "pct": {
+          "label": "Prosentti",
           "help": "Luku väliltä 0–100. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         }
       }
     },
+    "random~bool": {
+      "title": "Satunnainen kyllä/ei",
+      "help": "Kyllä tai ei, kumpikin puolet ajasta.",
+      "example": "Kun kierros alkaa, solmun ”Satunnainen kyllä/ei” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "out": {
+        "out": {
+          "label": "Kyllä",
+          "help": "Kyllä: kyllä tai ei."
+        }
+      }
+    },
     "random~weighted": {
+      "title": "Painotettu satunnaisvalinta",
+      "help": "Valitsee indeksin painojen taulukosta (paino 3 valitaan kolme kertaa niin usein kuin 1); jos Alkiot on tuotu johdolla, myös sen indeksin alkion. -1, kun jokainen paino on 0.",
       "in": {
+        "weights": {
+          "label": "Painot",
+          "help": "Painot: lista lukuja. Tarvitsee johdon."
+        },
         "items": {
-          "label": "Esineet"
+          "label": "Esineet",
+          "help": "Alkiot: lista Sisältää-kohdassa asetettua tyyppiä. Valinnainen."
         }
       },
       "out": {
@@ -16585,10 +18092,29 @@
       }
     },
     "math~map_range": {
+      "title": "Muunna väli",
+      "help": "Arvo siirrettynä välistä toiseen: Sisään min…Sisään maks. muuttuu välille Ulos min…Ulos maks. (Rajaa pitää sen sisällä).",
+      "example": "Kun kierros alkaa, solmun ”Muunna väli” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "a": {
           "label": "Arvo",
           "help": "Arvo: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "in_min": {
+          "label": "Sisään min.",
+          "help": "Sisään min.: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "in_max": {
+          "label": "Sisään maks.",
+          "help": "Sisään maks.: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "out_min": {
+          "label": "Ulos min.",
+          "help": "Ulos min.: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "out_max": {
+          "label": "Ulos maks.",
+          "help": "Ulos maks.: luku. Jätä tyhjäksi, niin käytetään asetusta."
         }
       },
       "out": {
@@ -16603,23 +18129,37 @@
           "help": "Luku väliltä -100000…100000. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "in_min": {
+          "label": "Sisään min.",
           "help": "Luku väliltä -100000…100000. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "in_max": {
+          "label": "Sisään maks.",
           "help": "Luku väliltä -100000…100000. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "out_min": {
+          "label": "Ulos min.",
           "help": "Luku väliltä -100000…100000. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "out_max": {
+          "label": "Ulos maks.",
           "help": "Luku väliltä -100000…100000. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "clamp": {
+          "label": "Rajaa",
           "help": "Päällä tai pois."
         }
       }
     },
     "math~trig": {
+      "title": "Sin / Cos / Tan",
+      "help": "Kulman sini, kosini tai tangentti (asteina tai radiaaneina).",
+      "example": "Kun kierros alkaa, solmun ”Sin / Cos / Tan” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "in": {
+        "a": {
+          "label": "Kulma",
+          "help": "Kulma: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        }
+      },
       "out": {
         "out": {
           "label": "Tulos",
@@ -16628,14 +18168,32 @@
       },
       "params": {
         "a": {
+          "label": "Kulma",
           "help": "Luku väliltä -100000…100000. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "op": {
-          "label": "Toimitus"
+          "label": "Toimitus",
+          "help": "Valitse: Sin, Cos, Tan.",
+          "choices": {
+            "sin": "Sin",
+            "cos": "Cos",
+            "tan": "Tan"
+          }
+        },
+        "unit": {
+          "label": "Kulmat",
+          "help": "Valitse: asteet, radiaanit.",
+          "choices": {
+            "deg": "Asteet",
+            "rad": "Radiaanit"
+          }
         }
       }
     },
     "math~atan2": {
+      "title": "Atan2",
+      "help": "Suunnan X, Y kulma (X-akselista, -180…180 astetta tai radiaaneina).",
+      "example": "Kun kierros alkaa, solmun ”Atan2” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "y": {
           "label": "Y",
@@ -16646,6 +18204,12 @@
           "help": "X: luku. Jätä tyhjäksi, niin käytetään asetusta."
         }
       },
+      "out": {
+        "out": {
+          "label": "Kulma",
+          "help": "Kulma: luku."
+        }
+      },
       "params": {
         "y": {
           "label": "Y",
@@ -16654,10 +18218,27 @@
         "x": {
           "label": "X",
           "help": "Luku väliltä -100000…100000. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
+        "unit": {
+          "label": "Kulmat",
+          "help": "Valitse: asteet, radiaanit.",
+          "choices": {
+            "deg": "Asteet",
+            "rad": "Radiaanit"
+          }
         }
       }
     },
     "math~angle_convert": {
+      "title": "Asteet / radiaanit",
+      "help": "Asteet radiaaneiksi tai radiaanit asteiksi.",
+      "example": "Kun kierros alkaa, solmun ”Asteet / radiaanit” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "in": {
+        "a": {
+          "label": "Kulma",
+          "help": "Kulma: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        }
+      },
       "out": {
         "out": {
           "label": "Tulos",
@@ -16666,14 +18247,23 @@
       },
       "params": {
         "a": {
+          "label": "Kulma",
           "help": "Luku väliltä -100000…100000. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "op": {
-          "label": "Toimitus"
+          "label": "Toimitus",
+          "help": "Valitse: asteet radiaaneiksi, radiaanit asteiksi.",
+          "choices": {
+            "to_rad": "Asteet radiaaneiksi",
+            "to_deg": "Radiaanit asteiksi"
+          }
         }
       }
     },
     "flow~nearly_equal": {
+      "title": "Lähes yhtä suuri",
+      "help": "Ovatko A ja B Toleranssin päässä toisistaan (laskutoimituksista tulleille luvuille, jotka ovat harvoin täsmälleen yhtä suuria)?",
+      "example": "Kun kierros alkaa, solmun ”Lähes yhtä suuri” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "a": {
           "label": "A",
@@ -16682,6 +18272,16 @@
         "b": {
           "label": "B",
           "help": "B: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "tol": {
+          "label": "Toleranssi",
+          "help": "Toleranssi: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Lähes yhtä suuri",
+          "help": "Lähes yhtä suuri: kyllä tai ei."
         }
       },
       "params": {
@@ -16694,31 +18294,53 @@
           "help": "Luku väliltä -100000…100000. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "tol": {
+          "label": "Toleranssi",
           "help": "Luku väliltä 0–100000. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         }
       }
     },
     "text~split": {
+      "title": "Pilko teksti",
+      "help": "Teksti pilkottuna jokaisen Erottimen kohdalta tekstitaulukoksi (enintään 64 palaa; tyhjät palat säilytetään).",
       "in": {
         "a": {
           "label": "Teksti",
           "help": "Teksti. Tarvitsee johdon."
+        },
+        "sep": {
+          "label": "Erotin",
+          "help": "Erotin: teksti. Jätä tyhjäksi, niin käytetään asetusta."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Palat",
+          "help": "Palat: lista tekstinpaloja."
         }
       },
       "params": {
         "sep": {
+          "label": "Erotin",
           "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         }
       }
     },
     "text~replace": {
+      "title": "Korvaa teksti",
+      "help": "Teksti, jossa jokainen Etsi korvataan Millä-tekstillä (isoilla kirjaimilla on väliä).",
+      "example": "Kun kierros alkaa, solmun ”Korvaa teksti” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "a": {
           "label": "Teksti",
           "help": "Teksti. Tarvitsee johdon."
         },
         "find": {
+          "label": "Etsi",
           "help": "Etsi: teksti. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "with": {
+          "label": "Millä",
+          "help": "Millä: teksti. Jätä tyhjäksi, niin käytetään asetusta."
         }
       },
       "out": {
@@ -16729,18 +18351,31 @@
       },
       "params": {
         "find": {
+          "label": "Etsi",
           "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "with": {
+          "label": "Millä",
           "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         }
       }
     },
     "text~substring": {
+      "title": "Osateksti",
+      "help": "Osa tekstistä: Pituuden verran merkkejä Alusta alkaen (ensimmäinen on 0).",
+      "example": "Kun kierros alkaa, solmun ”Osateksti” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "a": {
           "label": "Teksti",
           "help": "Teksti. Tarvitsee johdon."
+        },
+        "start": {
+          "label": "Alku",
+          "help": "Alku: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "len": {
+          "label": "Pituus",
+          "help": "Pituus: luku. Jätä tyhjäksi, niin käytetään asetusta."
         }
       },
       "out": {
@@ -16748,9 +18383,22 @@
           "label": "Teksti",
           "help": "Teksti."
         }
+      },
+      "params": {
+        "start": {
+          "label": "Alku",
+          "help": "Luku väliltä 0–127. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
+        "len": {
+          "label": "Pituus",
+          "help": "Luku väliltä 0–127. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        }
       }
     },
     "text~upper": {
+      "title": "Isot kirjaimet",
+      "help": "TEKSTI ISOILLA KIRJAIMILLA.",
+      "example": "Kun kierros alkaa, solmun ”Isot kirjaimet” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "a": {
           "label": "Teksti",
@@ -16765,6 +18413,9 @@
       }
     },
     "text~lower": {
+      "title": "Pienet kirjaimet",
+      "help": "teksti pienillä kirjaimilla.",
+      "example": "Kun kierros alkaa, solmun ”Pienet kirjaimet” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "a": {
           "label": "Teksti",
@@ -16779,6 +18430,9 @@
       }
     },
     "text~trim": {
+      "title": "Siisti teksti",
+      "help": "Teksti ilman välilyöntejä alussa ja lopussa.",
+      "example": "Kun kierros alkaa, solmun ”Siisti teksti” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "a": {
           "label": "Teksti",
@@ -16793,32 +18447,72 @@
       }
     },
     "text~starts_with": {
+      "title": "Alkaa tekstillä",
+      "help": "Alkaako teksti tällä (isoilla kirjaimilla ei ole väliä)?",
+      "example": "Kun kierros alkaa, solmun ”Alkaa tekstillä” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "a": {
           "label": "Teksti",
           "help": "Teksti. Tarvitsee johdon."
+        },
+        "b": {
+          "label": "Alku",
+          "help": "Alku: teksti. Jätä tyhjäksi, niin käytetään asetusta."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Alkaa",
+          "help": "Alkaa: kyllä tai ei."
         }
       },
       "params": {
         "b": {
+          "label": "Alku",
           "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         }
       }
     },
     "text~ends_with": {
+      "title": "Päättyy tekstiin",
+      "help": "Päättyykö teksti tähän (isoilla kirjaimilla ei ole väliä)?",
+      "example": "Kun kierros alkaa, solmun ”Päättyy tekstiin” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "a": {
           "label": "Teksti",
           "help": "Teksti. Tarvitsee johdon."
+        },
+        "b": {
+          "label": "Loppu",
+          "help": "Loppu: teksti. Jätä tyhjäksi, niin käytetään asetusta."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Päättyy",
+          "help": "Päättyy: kyllä tai ei."
         }
       },
       "params": {
         "b": {
+          "label": "Loppu",
           "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         }
       }
     },
     "text~join": {
+      "title": "Yhdistä taulukko",
+      "help": "Taulukon tekstit yhdeksi, Erotin niiden välissä (niin paljon kuin mahtuu 127 merkkiin).",
+      "in": {
+        "array": {
+          "label": "Tekstit",
+          "help": "Tekstit: lista tekstinpaloja. Tarvitsee johdon."
+        },
+        "sep": {
+          "label": "Erotin",
+          "help": "Erotin: teksti. Jätä tyhjäksi, niin käytetään asetusta."
+        }
+      },
       "out": {
         "out": {
           "label": "Teksti",
@@ -16827,14 +18521,19 @@
       },
       "params": {
         "sep": {
+          "label": "Erotin",
           "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         }
       }
     },
     "text~format_time": {
+      "title": "Muotoile aika",
+      "help": "Sekunnit kellona: 1:05 tai 1:02:05 (Auto: tunnit vain, jos niitä on).",
+      "example": "Kun kierros alkaa, solmun ”Muotoile aika” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "secs": {
-          "label": "Sekunnit"
+          "label": "Sekunnit",
+          "help": "Sekunnit: luku. Tarvitsee johdon."
         }
       },
       "out": {
@@ -16842,9 +18541,29 @@
           "label": "Teksti",
           "help": "Teksti."
         }
+      },
+      "params": {
+        "style": {
+          "label": "Tyyli",
+          "help": "Valitse: Auto, m:ss, h:mm:ss.",
+          "choices": {
+            "auto": "Auto",
+            "ms": "m:ss",
+            "hms": "h:mm:ss"
+          }
+        }
       }
     },
     "text~format_number": {
+      "title": "Muotoile luku",
+      "help": "Luku tekstinä tietyllä desimaalimäärällä, ja halutessasi tuhannet pilkuilla erotettuina (12,345.6).",
+      "example": "Kun kierros alkaa, solmun ”Muotoile luku” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "in": {
+        "a": {
+          "label": "Luku",
+          "help": "Luku. Tarvitsee johdon."
+        }
+      },
       "out": {
         "out": {
           "label": "Teksti",
@@ -16853,15 +18572,45 @@
       },
       "params": {
         "decimals": {
+          "label": "Desimaalit",
           "help": "Luku väliltä 0–4."
         },
         "thousands": {
+          "label": "Tuhaterotin",
           "help": "Päällä tai pois."
         }
       }
     },
-    "array~min": {
+    "array~sum": {
+      "title": "Summa",
+      "help": "Kaikki luvut yhteenlaskettuina (tyhjälle taulukolle 0).",
+      "in": {
+        "array": {
+          "label": "Luvut",
+          "help": "Luvut: lista lukuja. Tarvitsee johdon."
+        }
+      },
       "out": {
+        "out": {
+          "label": "Summa",
+          "help": "Summa: luku."
+        }
+      }
+    },
+    "array~min": {
+      "title": "Taulukon pienin",
+      "help": "Pienin luku ja sen indeksi (tyhjälle taulukolle -1).",
+      "in": {
+        "array": {
+          "label": "Luvut",
+          "help": "Luvut: lista lukuja. Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Min.",
+          "help": "Min.: luku."
+        },
         "index": {
           "label": "Indeksi",
           "help": "Indeksi: luku."
@@ -16869,6 +18618,14 @@
       }
     },
     "array~max": {
+      "title": "Taulukon suurin",
+      "help": "Suurin luku ja sen indeksi (tyhjälle taulukolle -1).",
+      "in": {
+        "array": {
+          "label": "Luvut",
+          "help": "Luvut: lista lukuja. Tarvitsee johdon."
+        }
+      },
       "out": {
         "out": {
           "label": "Maks.",
@@ -16880,7 +18637,25 @@
         }
       }
     },
+    "array~average": {
+      "title": "Keskiarvo",
+      "help": "Lukujen keskiarvo (tyhjälle taulukolle 0).",
+      "in": {
+        "array": {
+          "label": "Luvut",
+          "help": "Luvut: lista lukuja. Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Keskiarvo",
+          "help": "Keskiarvo: luku."
+        }
+      }
+    },
     "array~reverse": {
+      "title": "Käännä järjestys",
+      "help": "Kääntää taulukon: viimeinen alkio ensin.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -16903,13 +18678,20 @@
       }
     },
     "array~slice": {
+      "title": "Viipale",
+      "help": "Uusi taulukko, jossa Määrän verran alkioita Alusta alkaen (ensimmäinen on 0).",
       "in": {
         "array": {
           "label": "Taulukko",
           "help": "Taulukko: lista Sisältää-kohdassa asetettua tyyppiä. Tarvitsee johdon."
         },
+        "start": {
+          "label": "Alku",
+          "help": "Alku: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
         "count": {
-          "label": "Määrä"
+          "label": "Määrä",
+          "help": "Määrä: luku. Jätä tyhjäksi, niin käytetään asetusta."
         }
       },
       "out": {
@@ -16924,6 +18706,7 @@
           "help": "Millaisia arvoja se sisältää."
         },
         "start": {
+          "label": "Alku",
           "help": "Luku väliltä 0–10000. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "count": {
@@ -16933,6 +18716,9 @@
       }
     },
     "vec~dot": {
+      "title": "Pistetulo",
+      "help": "A·B: kuinka paljon kaksi suuntaa osoittaa samaan suuntaan (molemmat pituudeltaan 1: 1 sama, 0 kohtisuora, -1 vastakkainen).",
+      "example": "Kun kierros alkaa, solmun ”Pistetulo” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "a": {
           "label": "A",
@@ -16941,10 +18727,19 @@
         "b": {
           "label": "B",
           "help": "B: sijainti tai suunta (X, Y, Z). Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Pistetulo",
+          "help": "Pistetulo: luku."
         }
       }
     },
     "vec~cross": {
+      "title": "Ristitulo",
+      "help": "A×B: suunta, joka on kohtisuorassa molempiin (sen pituus kertoo, kuinka eri suuntiin ne osoittavat).",
+      "example": "Kun kierros alkaa, solmun ”Ristitulo” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "a": {
           "label": "A",
@@ -16954,26 +18749,65 @@
           "label": "B",
           "help": "B: sijainti tai suunta (X, Y, Z). Tarvitsee johdon."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Ristitulo",
+          "help": "Ristitulo: sijainti tai suunta (X, Y, Z)."
+        }
       }
     },
     "vec~random_in_radius": {
+      "title": "Satunnainen piste säteellä",
+      "help": "Satunnainen piste Säteen sisällä Keskipisteestä: tasaisella ympyrällä (2D, Z säilyy) tai pallossa (3D).",
+      "example": "Kun kierros alkaa, solmun ”Satunnainen piste säteellä” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
+        "c": {
+          "label": "Keskipiste",
+          "help": "Keskipiste: sijainti tai suunta (X, Y, Z). Tarvitsee johdon."
+        },
         "radius": {
           "label": "Säde",
           "help": "Säde: luku. Jätä tyhjäksi, niin käytetään asetusta."
         }
       },
+      "out": {
+        "out": {
+          "label": "Piste",
+          "help": "Piste: sijainti tai suunta (X, Y, Z)."
+        }
+      },
       "params": {
         "radius": {
-          "label": "Säde"
+          "label": "Säde",
+          "help": "Luku väliltä 0–8192. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
+        "mode": {
+          "label": "Muoto",
+          "help": "Valitse: ympyrä (2D), pallo (3D).",
+          "choices": {
+            "2d": "Ympyrä (2D)",
+            "3d": "Pallo (3D)"
+          }
         }
       }
     },
     "vec~rotate": {
+      "title": "Kierrä vektoria",
+      "help": "Kääntää vektoria pystyakselin ympäri Käännön asteiden verran (ja ylös tai alas Nyökkäyksen verran).",
+      "example": "Kun kierros alkaa, solmun ”Kierrä vektoria” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "a": {
           "label": "Vektori",
           "help": "Vektori: sijainti tai suunta (X, Y, Z). Tarvitsee johdon."
+        },
+        "yaw": {
+          "label": "Kääntö",
+          "help": "Kääntö: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "pitch": {
+          "label": "Sävelkorkeus",
+          "help": "Sävelkorkeus: luku. Jätä tyhjäksi, niin käytetään asetusta."
         }
       },
       "out": {
@@ -16981,9 +18815,22 @@
           "label": "Tulos",
           "help": "Tulos: sijainti tai suunta (X, Y, Z)."
         }
+      },
+      "params": {
+        "yaw": {
+          "label": "Kääntö",
+          "help": "Luku väliltä -360…360. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
+        "pitch": {
+          "label": "Sävelkorkeus",
+          "help": "Luku väliltä -90…90. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        }
       }
     },
     "vec~lerp": {
+      "title": "Lerp vektori",
+      "help": "Piste A:n ja B:n väliltä: Alfa 0 on A, 1 on B, 0,5 puolivälissä.",
+      "example": "Kun kierros alkaa, solmun ”Lerp vektori” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "a": {
           "label": "A",
@@ -17011,7 +18858,33 @@
         }
       }
     },
+    "vec~to_angles": {
+      "title": "Suunta kulmiksi",
+      "help": "Suunta kulmina (nyökkäys, kääntö, 0) tähtäämiseen ja ”Katso kohti” -laskuihin.",
+      "example": "Kun kierros alkaa, solmun ”Suunta kulmiksi” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "in": {
+        "a": {
+          "label": "Suunta",
+          "help": "Suunta: sijainti tai suunta (X, Y, Z). Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Kulmat",
+          "help": "Kulmat: kulmat asteina (nyökkäys, kääntö, kallistus)."
+        }
+      }
+    },
     "vec~forward": {
+      "title": "Kulmat eteenpäin-vektoriksi",
+      "help": "Kulmat (nyökkäys, kääntö, kallistus) suuntana, johon ne osoittavat, pituus 1.",
+      "example": "Kun kierros alkaa, solmun ”Kulmat eteenpäin-vektoriksi” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "in": {
+        "a": {
+          "label": "Kulmat",
+          "help": "Kulmat: kulmat asteina (nyökkäys, kääntö, kallistus). Tarvitsee johdon."
+        }
+      },
       "out": {
         "out": {
           "label": "Suunta",
@@ -17020,75 +18893,172 @@
       }
     },
     "rel~to_local": {
+      "title": "Paikalliseen avaruuteen",
+      "help": "Maailman sijainti pelaajan tai entiteetin näkökulmasta: X eteen, Y oikealle, Z ylös (sen suunnan mukaan; pelaajalla katseen kääntö).",
+      "example": "Kun kierros alkaa, solmun ”Paikalliseen avaruuteen” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "thing": {
           "label": "Pelaaja tai entiteetti",
           "help": "Pelaaja tai entiteetti: entiteetti (kartan objekti). Tarvitsee johdon."
+        },
+        "pos": {
+          "label": "Maailman sijainti",
+          "help": "Maailman sijainti: sijainti tai suunta (X, Y, Z). Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Paikallinen siirtymä",
+          "help": "Paikallinen siirtymä: sijainti tai suunta (X, Y, Z)."
         }
       }
     },
     "rel~to_world": {
+      "title": "Maailman avaruuteen",
+      "help": "Siirtymä pelaajasta tai entiteetistä (X eteen, Y oikealle, Z ylös, sen suunnan mukaan) maailman sijaintina.",
+      "example": "Kun kierros alkaa, solmun ”Maailman avaruuteen” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "thing": {
           "label": "Pelaaja tai entiteetti",
           "help": "Pelaaja tai entiteetti: entiteetti (kartan objekti). Tarvitsee johdon."
+        },
+        "off": {
+          "label": "Paikallinen siirtymä",
+          "help": "Paikallinen siirtymä: sijainti tai suunta (X, Y, Z). Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Maailman sijainti",
+          "help": "Maailman sijainti: sijainti tai suunta (X, Y, Z)."
         }
       }
     },
     "rel~position_of": {
+      "title": "Suhteellinen sijainti",
+      "help": "Kuinka kaukana B on A:n edessä, oikealla ja yläpuolella (A:n suunnan mukaan; takana ja vasemmalla ovat negatiivisia).",
+      "example": "Kun kierros alkaa, solmun ”Suhteellinen sijainti” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: entiteetti (kartan objekti). Tarvitsee johdon."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: entiteetti (kartan objekti). Tarvitsee johdon."
         }
       },
       "out": {
         "forward": {
-          "label": "Eteenpäin"
+          "label": "Eteenpäin",
+          "help": "Eteenpäin: luku."
+        },
+        "right": {
+          "label": "Oikealle",
+          "help": "Oikealle: luku."
+        },
+        "up": {
+          "label": "Ylös",
+          "help": "Ylös: luku."
         }
       }
     },
     "rel~angle_to": {
+      "title": "Kulma kohteeseen",
+      "help": "Kuinka paljon A:n pitäisi kääntyä katsoakseen B:tä: käännön ero, -180…180 astetta (positiivinen: vasemmalle).",
+      "example": "Kun kierros alkaa, solmun ”Kulma kohteeseen” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: entiteetti (kartan objekti). Tarvitsee johdon."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: entiteetti (kartan objekti). Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Kulma",
+          "help": "Kulma: luku."
         }
       }
     },
     "rel~is_in_front": {
+      "title": "Onko edessä",
+      "help": "Onko B A:n edessä, näin monen asteen kartion sisällä A:n katsesuunnan ympärillä?",
+      "example": "Kun kierros alkaa, solmun ”Onko edessä” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: entiteetti (kartan objekti). Tarvitsee johdon."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: entiteetti (kartan objekti). Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Edessä",
+          "help": "Edessä: kyllä tai ei."
+        }
+      },
+      "params": {
+        "cone": {
+          "label": "Kartio (asteina)",
+          "help": "Luku väliltä 1–360."
         }
       }
     },
     "rel~is_behind": {
+      "title": "Onko takana",
+      "help": "Onko B A:n takana, näin monen asteen kartion sisällä A:n selän ympärillä (selkään puukotukset, hiiviskely)?",
+      "example": "Kun kierros alkaa, solmun ”Onko takana” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: entiteetti (kartan objekti). Tarvitsee johdon."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: entiteetti (kartan objekti). Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Takana",
+          "help": "Takana: kyllä tai ei."
+        }
+      },
+      "params": {
+        "cone": {
+          "label": "Kartio (asteina)",
+          "help": "Luku väliltä 1–360."
         }
       }
     },
     "aim~eye_pos": {
+      "title": "Silmien sijainti",
+      "help": "Missä pelaajan silmät ovat (hänen sijaintinsa plus katsekorkeus).",
+      "example": "Kun pelaaja spawnaa, solmun ”Silmien sijainti” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "player": {
           "label": "Pelaaja",
           "help": "Pelaaja. Tarvitsee johdon."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Silmät",
+          "help": "Silmät: sijainti tai suunta (X, Y, Z)."
+        }
       }
     },
     "aim~dir": {
+      "title": "Tähtäyssuunta",
+      "help": "Mihin suuntaan pelaaja tähtää, pituus 1 (katsekulmista).",
+      "example": "Kun pelaaja spawnaa, solmun ”Tähtäyssuunta” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "player": {
           "label": "Pelaaja",
@@ -17103,6 +19073,9 @@
       }
     },
     "aim~point": {
+      "title": "Tähtäyspiste",
+      "help": "Mihin pelaaja tähtää, Maks. etäisyyteen asti: missä linja hänen silmistään osuu, osuttu entiteetti, pinnan normaali ja osuiko se mihinkään (pelaajaa itseään ei huomioida).",
+      "example": "Kun pelaaja spawnaa, solmun ”Tähtäyspiste” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "player": {
           "label": "Pelaaja",
@@ -17114,13 +19087,31 @@
           "label": "Osumakohta",
           "help": "Osumakohta: sijainti tai suunta (X, Y, Z)."
         },
+        "ent": {
+          "label": "Osuttu entiteetti",
+          "help": "Osuttu entiteetti: entiteetti (kartan objekti)."
+        },
+        "normal": {
+          "label": "Osuman normaali",
+          "help": "Osuman normaali: sijainti tai suunta (X, Y, Z)."
+        },
         "hit": {
-          "label": "Osuttu"
+          "label": "Osuttu",
+          "help": "Osuttu: kyllä tai ei."
+        }
+      },
+      "params": {
+        "max": {
+          "label": "Maks. etäisyys",
+          "help": "Luku väliltä 16–32768."
         }
       }
     },
     "flow~multi_gate": {
+      "title": "Moniportti",
+      "help": "Joka kerta, kun kulku tulee sisään, menee ulos seuraavasta lähdöstä (järjestyksessä tai satunnaisesti); viimeisen jälkeen se pysähtyy tai aloittaa alusta Silmukan kanssa. Nollaa aloittaa taas Aloitusindeksistä.",
       "more": "Enintään 32 lähtöä: paina solmun ”+ Lisää liitin” (tai aseta Lähdöt Tiedoissa); sen vieressä oleva miinus poistaa viimeisen, kun siihen ei ole kytketty mitään.",
+      "example": "Kun kierros alkaa, solmu ”Moniportti” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -17130,21 +19121,39 @@
           "help": "Antaa sen suorittua uudelleen."
         }
       },
+      "out": {
+        "then0": {
+          "label": "Ulos 0",
+          "help": "Suoritetaan, kun on tämän lähdön vuoro."
+        },
+        "then1": {
+          "label": "Ulos 1",
+          "help": "Suoritetaan, kun on tämän lähdön vuoro."
+        }
+      },
       "params": {
         "count": {
           "label": "Lähdöt",
           "help": "Luku väliltä 1–32."
         },
         "random": {
+          "label": "Satunnainen",
           "help": "Päällä tai pois."
         },
         "loop": {
           "label": "Silmukka",
           "help": "Päällä tai pois."
+        },
+        "start": {
+          "label": "Aloitusindeksi",
+          "help": "Luku väliltä 0–7."
         }
       }
     },
     "flow~do_once_per_player": {
+      "title": "Kerran pelaajaa kohden",
+      "help": "Päästää kulun läpi kerran kullekin pelaajalle, kunnes Nollaa (kaikki) tai Nollaa pelaaja (silloin johdolla tuotu pelaaja).",
+      "example": "Kun pelaaja spawnaa, solmu ”Kerran pelaajaa kohden” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -17152,6 +19161,10 @@
         "reset": {
           "label": "Nollaa",
           "help": "Antaa sen suorittua uudelleen."
+        },
+        "reset_player": {
+          "label": "Nollaa pelaaja",
+          "help": "Suorittaa toiminnon Nollaa pelaaja."
         },
         "player": {
           "label": "Pelaaja",
@@ -17166,6 +19179,8 @@
       }
     },
     "var~toggle": {
+      "title": "Käännä muuttuja",
+      "help": "Kääntää kyllä/ei-muuttujan (kyllä muuttuu eiksi, ei kylläksi); Uusi arvo on sen nykyinen arvo. Pelaajakohtainen tarvitsee pelaajan, joukkuekohtainen joukkueen.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -17182,6 +19197,10 @@
       "out": {
         "then": {
           "help": "Jatkaa, kun valmis."
+        },
+        "value": {
+          "label": "Uusi arvo",
+          "help": "Uusi arvo: kyllä tai ei."
         }
       },
       "params": {
@@ -17192,13 +19211,29 @@
       }
     },
     "event~on_tick": {
+      "title": "Joka tikillä",
+      "help": "Käynnistyy yhä uudelleen Välin sekunnin välein (0,1: kymmenen kertaa sekunnissa; 0: niin usein kuin tilan Rajat-asetus sallii, aluksi 100 sekunnissa) koko kartan ajan. Delta on sekunnit edellisestä kerrasta.",
+      "example": "Solmu ”Joka tikillä” tulostaa antamansa arvot palvelimen konsoliin.",
       "out": {
         "then": {
           "help": "Jatkaa, kun valmis."
+        },
+        "delta": {
+          "label": "Delta",
+          "help": "Delta: luku."
+        }
+      },
+      "params": {
+        "interval": {
+          "label": "Väli (sekuntia)",
+          "help": "Luku väliltä 0–60."
         }
       }
     },
     "debug~draw_line": {
+      "title": "Piirrä debug-viiva",
+      "help": "Piirtää viivan A:sta B:hen muutamaksi sekunniksi, jotta näet, missä asiat ovat. Näkyy vain testatessa (Testipeli ja Testiajo); valmis tila ei piirrä mitään.",
+      "example": "Kun kierros alkaa, solmu ”Piirrä debug-viiva” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -17220,12 +19255,14 @@
       "params": {
         "color": {
           "label": "Väri",
+          "help": "Valitse: punainen, vihreä, sininen, keltainen, valkoinen, oranssi, violetti.",
           "choices": {
             "red": "Punainen",
             "green": "Vihreä",
             "blue": "Sininen",
             "yellow": "Keltainen",
             "white": "Valkoinen",
+            "orange": "Oranssi",
             "purple": "Violetti"
           }
         },
@@ -17236,9 +19273,20 @@
       }
     },
     "debug~draw_box": {
+      "title": "Piirrä debug-laatikko",
+      "help": "Piirtää laatikon kahden vastakkaisen kulman väliin muutamaksi sekunniksi. Näkyy vain testatessa (Testipeli ja Testiajo); valmis tila ei piirrä mitään.",
+      "example": "Kun kierros alkaa, solmu ”Piirrä debug-laatikko” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
+        },
+        "a": {
+          "label": "Kulma",
+          "help": "Kulma: sijainti tai suunta (X, Y, Z). Tarvitsee johdon."
+        },
+        "b": {
+          "label": "Vastakkainen kulma",
+          "help": "Vastakkainen kulma: sijainti tai suunta (X, Y, Z). Tarvitsee johdon."
         }
       },
       "out": {
@@ -17249,12 +19297,14 @@
       "params": {
         "color": {
           "label": "Väri",
+          "help": "Valitse: punainen, vihreä, sininen, keltainen, valkoinen, oranssi, violetti.",
           "choices": {
             "red": "Punainen",
             "green": "Vihreä",
             "blue": "Sininen",
             "yellow": "Keltainen",
             "white": "Valkoinen",
+            "orange": "Oranssi",
             "purple": "Violetti"
           }
         },
@@ -17265,6 +19315,9 @@
       }
     },
     "debug~draw_point": {
+      "title": "Piirrä debug-piste",
+      "help": "Piirtää pienen laatikon pisteen ympärille muutamaksi sekunniksi. Näkyy vain testatessa (Testipeli ja Testiajo); valmis tila ei piirrä mitään.",
+      "example": "Kun kierros alkaa, solmu ”Piirrä debug-piste” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -17282,12 +19335,14 @@
       "params": {
         "color": {
           "label": "Väri",
+          "help": "Valitse: punainen, vihreä, sininen, keltainen, valkoinen, oranssi, violetti.",
           "choices": {
             "red": "Punainen",
             "green": "Vihreä",
             "blue": "Sininen",
             "yellow": "Keltainen",
             "white": "Valkoinen",
+            "orange": "Oranssi",
             "purple": "Violetti"
           }
         },
@@ -17296,11 +19351,15 @@
           "help": "Luku väliltä 0,1–60."
         },
         "size": {
-          "label": "Koko"
+          "label": "Koko",
+          "help": "Luku väliltä 1–256."
         }
       }
     },
     "debug~log_line": {
+      "title": "Lokirivi",
+      "help": "Kirjoittaa rivin AMX Mod X -lokiin (addons/amxmodx/logs), enintään Enintään sekunnissa -asetuksen verran rivejä sekunnissa tästä solmusta; loput lasketaan seuraavalle riville.",
+      "example": "Kun kierros alkaa, solmu ”Lokirivi” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -17319,10 +19378,17 @@
         "text": {
           "label": "Teksti",
           "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
+        "most": {
+          "label": "Enintään sekunnissa",
+          "help": "Luku väliltä 1–100."
         }
       }
     },
     "math~bitwise": {
+      "title": "Bittioperaatio",
+      "help": "Kokonaislukujen bitit (desimaalit pudotetaan): And, Or, Xor, Not (A:sta) tai A siirrettynä vasemmalle tai oikealle B bitin verran. Tarkka 16 777 216:een asti.",
+      "example": "Kun kierros alkaa, solmun ”Bittioperaatio” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "a": {
           "label": "A",
@@ -17349,11 +19415,29 @@
           "help": "Luku väliltä -100000…100000. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "op": {
-          "label": "Toimitus"
+          "label": "Toimitus",
+          "help": "Valitse: And (&), Or (|), Xor (^), Not (~A), siirto vasemmalle (<<), siirto oikealle (>>).",
+          "choices": {
+            "and": "And (&)",
+            "or": "Or (|)",
+            "xor": "Xor (^)",
+            "not": "Not (~A)",
+            "shl": "Siirto vasemmalle (<<)",
+            "shr": "Siirto oikealle (>>)"
+          }
         }
       }
     },
     "spatial~free_spot": {
+      "title": "Etsi vapaa paikka läheltä",
+      "help": "Paikka pisteen lähellä, johon pelaaja (tai valitsemasi runko) mahtuu: piste itse, jos se on vapaa, muuten lähin vapaa sen ympärillä kehinä, Maks. etäisyyteen asti (enintään tilan Rajat-asetuksen verran yrityksiä, aluksi 64). Löytyi on ei, kun sellaista ei ole (Sijainti on silloin piste).",
+      "example": "Kun kierros alkaa, solmun ”Etsi vapaa paikka läheltä” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "in": {
+        "pos": {
+          "label": "Lähellä",
+          "help": "Lähellä: sijainti tai suunta (X, Y, Z). Tarvitsee johdon."
+        }
+      },
       "out": {
         "found": {
           "label": "Löytyi",
@@ -17363,17 +19447,55 @@
           "label": "Sijainti",
           "help": "Sijainti."
         }
+      },
+      "params": {
+        "hull": {
+          "label": "Koko",
+          "help": "Valitse: seisova pelaaja, kyykkyvä pelaaja, iso (isot olennot), piste.",
+          "choices": {
+            "stand": "Seisova pelaaja",
+            "duck": "Kyykkyvä pelaaja",
+            "large": "Iso (isot olennot)",
+            "point": "Piste"
+          }
+        },
+        "max": {
+          "label": "Maks. etäisyys",
+          "help": "Luku väliltä 0–4096."
+        }
       }
     },
     "player~language": {
+      "title": "Pelaajan kieli",
+      "help": "Pelaajan kieli: AMX Mod X:n kieli hänelle (hänen lang-asetuksensa, muuten palvelimen, kuten en) tai hänen pelinsä kieli (cl_language, kuten english: tyhjä boteille ja hetken, kunnes hänen pelinsä vastaa).",
+      "example": "Kun pelaaja spawnaa, solmun ”Pelaajan kieli” arvo luetaan ja tulostetaan palvelimen konsoliin.",
       "in": {
         "player": {
           "label": "Pelaaja",
           "help": "Pelaaja. Tarvitsee johdon."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Kieli",
+          "help": "Kieli: teksti."
+        }
+      },
+      "params": {
+        "source": {
+          "label": "Lähde",
+          "help": "Valitse: AMX Mod X (en, de…), peli (english…).",
+          "choices": {
+            "amxx": "AMX Mod X (en, de…)",
+            "game": "Peli (english…)"
+          }
+        }
       }
     },
     "cast~npc": {
+      "title": "Muunna NPC:ksi",
+      "help": "Tyyppimuunnos (cast): onko tämä entiteetti NPC (ls_npc, gm_components)? Onnistui, jolloin se on sitä tyyppiä, muuten Epäonnistui. Yhden klikkauksen korjaus, kun Entiteetti-johto menee sentyyppiseen liittimeen.",
+      "example": "Kun kierros alkaa, solmu ”Muunna NPC:ksi” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -17393,74 +19515,15 @@
           "help": "Suoritetaan, kun se ei ole sitä tyyppiä."
         },
         "out": {
-          "label": "NPC"
+          "label": "NPC",
+          "help": "NPC: NPC-entiteetti (NPC:n kahva)."
         }
       }
     },
     "cast~projectile": {
-      "in": {
-        "exec": {
-          "help": "Suorittaa tämän solmun."
-        },
-        "in": {
-          "label": "Entiteetti",
-          "help": "Entiteetti. Tarvitsee johdon."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Onnistui",
-          "help": "Suoritetaan, kun se on sitä tyyppiä."
-        },
-        "fail": {
-          "label": "Epäonnistui",
-          "help": "Suoritetaan, kun se ei ole sitä tyyppiä."
-        }
-      }
-    },
-    "cast~volume": {
-      "in": {
-        "exec": {
-          "help": "Suorittaa tämän solmun."
-        },
-        "in": {
-          "label": "Entiteetti",
-          "help": "Entiteetti. Tarvitsee johdon."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Onnistui",
-          "help": "Suoritetaan, kun se on sitä tyyppiä."
-        },
-        "fail": {
-          "label": "Epäonnistui",
-          "help": "Suoritetaan, kun se ei ole sitä tyyppiä."
-        }
-      }
-    },
-    "cast~objmarker": {
-      "in": {
-        "exec": {
-          "help": "Suorittaa tämän solmun."
-        },
-        "in": {
-          "label": "Entiteetti",
-          "help": "Entiteetti. Tarvitsee johdon."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Onnistui",
-          "help": "Suoritetaan, kun se on sitä tyyppiä."
-        },
-        "fail": {
-          "label": "Epäonnistui",
-          "help": "Suoritetaan, kun se ei ole sitä tyyppiä."
-        }
-      }
-    },
-    "cast~component": {
+      "title": "Muunna ammukseksi",
+      "help": "Tyyppimuunnos (cast): onko tämä entiteetti ammus (solmun ”Spawnaa ammus” luoma)? Onnistui, jolloin se on sitä tyyppiä, muuten Epäonnistui. Yhden klikkauksen korjaus, kun Entiteetti-johto menee sentyyppiseen liittimeen.",
+      "example": "Kun kierros alkaa, solmu ”Muunna ammukseksi” suoritetaan.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -17480,11 +19543,98 @@
           "help": "Suoritetaan, kun se ei ole sitä tyyppiä."
         },
         "out": {
-          "label": "Komponentti"
+          "label": "Ammus",
+          "help": "Ammus."
+        }
+      }
+    },
+    "cast~volume": {
+      "title": "Muunna laukaisualueeksi",
+      "help": "Tyyppimuunnos (cast): onko tämä entiteetti laukaisualue (solmun ”Spawnaa laukaisualue” luoma)? Onnistui, jolloin se on sitä tyyppiä, muuten Epäonnistui. Yhden klikkauksen korjaus, kun Entiteetti-johto menee sentyyppiseen liittimeen.",
+      "example": "Kun kierros alkaa, solmu ”Muunna laukaisualueeksi” suoritetaan.",
+      "in": {
+        "exec": {
+          "help": "Suorittaa tämän solmun."
+        },
+        "in": {
+          "label": "Entiteetti",
+          "help": "Entiteetti. Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Onnistui",
+          "help": "Suoritetaan, kun se on sitä tyyppiä."
+        },
+        "fail": {
+          "label": "Epäonnistui",
+          "help": "Suoritetaan, kun se ei ole sitä tyyppiä."
+        },
+        "out": {
+          "label": "Laukaisualue",
+          "help": "Laukaisualue."
+        }
+      }
+    },
+    "cast~objmarker": {
+      "title": "Muunna tavoitemerkiksi",
+      "help": "Tyyppimuunnos (cast): onko tämä entiteetti tavoitemerkki? Onnistui, jolloin se on sitä tyyppiä, muuten Epäonnistui. Yhden klikkauksen korjaus, kun Entiteetti-johto menee sentyyppiseen liittimeen.",
+      "example": "Kun kierros alkaa, solmu ”Muunna tavoitemerkiksi” suoritetaan.",
+      "in": {
+        "exec": {
+          "help": "Suorittaa tämän solmun."
+        },
+        "in": {
+          "label": "Entiteetti",
+          "help": "Entiteetti. Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Onnistui",
+          "help": "Suoritetaan, kun se on sitä tyyppiä."
+        },
+        "fail": {
+          "label": "Epäonnistui",
+          "help": "Suoritetaan, kun se ei ole sitä tyyppiä."
+        },
+        "out": {
+          "label": "Tavoitemerkki",
+          "help": "Tavoitemerkki."
+        }
+      }
+    },
+    "cast~component": {
+      "title": "Muunna komponentiksi",
+      "help": "Tyyppimuunnos (cast): onko tämä entiteetti yksi gm_componentsin komponenteista (mitä tahansa lajia)? Onnistui, jolloin se on sitä tyyppiä, muuten Epäonnistui. Yhden klikkauksen korjaus, kun Entiteetti-johto menee sentyyppiseen liittimeen.",
+      "example": "Kun kierros alkaa, solmu ”Muunna komponentiksi” suoritetaan.",
+      "in": {
+        "exec": {
+          "help": "Suorittaa tämän solmun."
+        },
+        "in": {
+          "label": "Entiteetti",
+          "help": "Entiteetti. Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Onnistui",
+          "help": "Suoritetaan, kun se on sitä tyyppiä."
+        },
+        "fail": {
+          "label": "Epäonnistui",
+          "help": "Suoritetaan, kun se ei ole sitä tyyppiä."
+        },
+        "out": {
+          "label": "Komponentti",
+          "help": "Komponentti."
         }
       }
     },
     "ent~set_transform": {
+      "title": "Aseta entiteetin muunnos",
+      "help": "Asettaa entiteetin muunnoksen mukaan: sen Sijainti, Kierto, Mittakaava (propsit ja spritet; pelaajien kokoa ei voi muuttaa) ja Nopeus.",
       "in": {
         "exec": {
           "help": "Suorittaa tämän solmun."
@@ -17494,7 +19644,8 @@
           "help": "Entiteetti. Tarvitsee johdon."
         },
         "transform": {
-          "label": "Muunnos"
+          "label": "Muunnos",
+          "help": "Muunnos. Tarvitsee johdon."
         }
       },
       "out": {
@@ -17504,25 +19655,46 @@
       }
     },
     "color~literal": {
+      "title": "Väri",
+      "help": "Värivalitsimella valittu väri (ja sen peittävyys: alfa).",
+      "out": {
+        "out": {
+          "label": "Väri",
+          "help": "Väri."
+        }
+      },
       "params": {
         "value": {
+          "label": "Väri",
           "help": "Valitaan tämän tilan omista osista."
         }
       }
     },
     "color~make": {
+      "title": "Luo väri",
+      "help": "Väri punaisesta, vihreästä, sinisestä ja alfasta (kukin 0–255).",
       "in": {
         "r": {
-          "label": "Punainen"
+          "label": "Punainen",
+          "help": "Punainen: luku. Jätä tyhjäksi, niin käytetään asetusta."
         },
         "g": {
-          "label": "Vihreä"
+          "label": "Vihreä",
+          "help": "Vihreä: luku. Jätä tyhjäksi, niin käytetään asetusta."
         },
         "b": {
-          "label": "Sininen"
+          "label": "Sininen",
+          "help": "Sininen: luku. Jätä tyhjäksi, niin käytetään asetusta."
         },
         "a": {
+          "label": "Alfa",
           "help": "Alfa: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Väri",
+          "help": "Väri."
         }
       },
       "params": {
@@ -17539,63 +19711,164 @@
           "help": "Luku väliltä 0–255. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         },
         "a": {
+          "label": "Alfa",
           "help": "Luku väliltä 0–255. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         }
       }
     },
     "color~break": {
+      "title": "Pura väri",
+      "help": "Värin punainen, vihreä, sininen ja alfa (kukin 0–255).",
+      "in": {
+        "in": {
+          "label": "Väri",
+          "help": "Väri. Tarvitsee johdon."
+        }
+      },
       "out": {
         "r": {
-          "label": "Punainen"
+          "label": "Punainen",
+          "help": "Punainen: luku."
         },
         "g": {
-          "label": "Vihreä"
+          "label": "Vihreä",
+          "help": "Vihreä: luku."
         },
         "b": {
-          "label": "Sininen"
+          "label": "Sininen",
+          "help": "Sininen: luku."
+        },
+        "a": {
+          "label": "Alfa",
+          "help": "Alfa: luku."
         }
       }
     },
     "color~lerp": {
+      "title": "Sekoita värit",
+      "help": "Värin A (Määrä 0) ja värin B (Määrä 1) väliltä: 0,5 on puolivälissä.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: väri (solmu ”Väri” värivalitsimineen, ”Luo väri” tai Väri-muuttuja). Tarvitsee johdon."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: väri (solmu ”Väri” värivalitsimineen, ”Luo väri” tai Väri-muuttuja). Tarvitsee johdon."
         },
         "t": {
+          "label": "Määrä",
           "help": "Määrä: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Väri",
+          "help": "Väri."
+        }
+      },
+      "params": {
+        "t": {
+          "label": "Määrä",
+          "help": "Luku väliltä 0–1. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        }
+      }
+    },
+    "color~hsv": {
+      "title": "Väri sävystä",
+      "help": "Väri sävystä (0–360: punainen, keltainen, vihreä, syaani, sininen, magenta), kylläisyydestä ja kirkkaudesta (0–1).",
+      "in": {
+        "h": {
+          "label": "Sävy",
+          "help": "Sävy: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "s": {
+          "label": "Kylläisyys",
+          "help": "Kylläisyys: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "v": {
+          "label": "Kirkkaus",
+          "help": "Kirkkaus: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Väri",
+          "help": "Väri."
+        }
+      },
+      "params": {
+        "h": {
+          "label": "Sävy",
+          "help": "Luku väliltä 0–360. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
+        "s": {
+          "label": "Kylläisyys",
+          "help": "Luku väliltä 0–1. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
+        "v": {
+          "label": "Kirkkaus",
+          "help": "Luku väliltä 0–1. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
         }
       }
     },
     "asset~model": {
+      "title": "Malli",
+      "help": "Mallitiedosto (models/....mdl), ladataan kartan mukana. Tiedostot valitaan, niitä ei koskaan luoda tekstistä: peli lataa jokaisen tiedoston, jota tila voi käyttää, ennen kartan alkua. Säilytä sitä muuttujassa, taulukossa tai funktion syötteessä kuten mitä tahansa arvoa.",
       "out": {
         "out": {
-          "label": "Malli"
+          "label": "Malli",
+          "help": "Malli."
         }
       },
       "params": {
         "file": {
+          "label": "Malli",
           "help": "Valitaan tämän tilan omista osista."
         }
       }
     },
     "asset~sprite": {
+      "title": "Sprite",
+      "help": "Sprite-tiedosto (sprites/....spr), ladataan kartan mukana. Tiedostot valitaan, niitä ei koskaan luoda tekstistä: peli lataa jokaisen tiedoston, jota tila voi käyttää, ennen kartan alkua. Säilytä sitä muuttujassa, taulukossa tai funktion syötteessä kuten mitä tahansa arvoa.",
+      "out": {
+        "out": {
+          "label": "Sprite",
+          "help": "Sprite."
+        }
+      },
       "params": {
         "file": {
+          "label": "Sprite",
           "help": "Valitaan tämän tilan omista osista."
         }
       }
     },
     "asset~sound": {
+      "title": "Ääni",
+      "help": "Äänitiedosto (.wav sound/-kansion sisältä), ladataan kartan mukana. Tiedostot valitaan, niitä ei koskaan luoda tekstistä: peli lataa jokaisen tiedoston, jota tila voi käyttää, ennen kartan alkua. Säilytä sitä muuttujassa, taulukossa tai funktion syötteessä kuten mitä tahansa arvoa.",
+      "out": {
+        "out": {
+          "label": "Ääni",
+          "help": "Ääni."
+        }
+      },
       "params": {
         "file": {
+          "label": "Ääni",
           "help": "Valitaan tämän tilan omista osista."
         }
       }
     },
     "asset~file_name": {
+      "title": "Tiedoston nimi",
+      "help": "Mallin, spriten tai äänen tiedostonimi tekstinä (models/....mdl; ääni sound/-kansion sisältä) näyttämistä tai lokiin kirjaamista varten. Tyhjä, kun sitä ei ole.",
+      "in": {
+        "file": {
+          "label": "Tiedosto",
+          "help": "Tiedosto: mikä tahansa arvo. Tarvitsee johdon."
+        }
+      },
       "out": {
         "out": {
           "label": "Nimi",
@@ -17604,10 +19877,27 @@
       }
     },
     "asset~decal": {
+      "title": "Decal",
+      "help": "Decal-laji pelin decals.wad-tiedostosta (luodinreikä, palojälki, veri…): säilytä sitä muuttujassa tai taulukossa ja tuo se johdolla solmuun ”Aseta decal”, joka valitsee yhden sen lajin decaleista.",
+      "out": {
+        "out": {
+          "label": "Decal",
+          "help": "Decal."
+        }
+      },
       "params": {
         "decal": {
+          "label": "Decal",
+          "help": "Valitse: luodinreikä, iso luodinreikä, palojälki, pieni palojälki, veri, keltainen veri, rikkoutunut lasi, lambda.",
           "choices": {
-            "blood": "Veri"
+            "shot": "Luodinreikä",
+            "bigshot": "Iso luodinreikä",
+            "scorch": "Palojälki",
+            "smscorch": "Pieni palojälki",
+            "blood": "Veri",
+            "yblood": "Keltainen veri",
+            "break": "Rikkoutunut lasi",
+            "lambda": "Lambda"
           }
         }
       }
