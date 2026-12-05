@@ -12772,7 +12772,7 @@
           "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
         },
         "item": {
-          "label": "Objet",
+          "label": "Élément",
           "help": "Élément : du type choisi dans « Contient ». Facultatif."
         }
       },
@@ -12804,7 +12804,7 @@
           "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
         },
         "item": {
-          "label": "Objet",
+          "label": "Élément",
           "help": "Élément : du type choisi dans « Contient ». Facultatif."
         },
         "at": {
@@ -12840,7 +12840,7 @@
           "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
         },
         "item": {
-          "label": "Objet",
+          "label": "Élément",
           "help": "Élément : du type choisi dans « Contient ». Facultatif."
         }
       },
@@ -12908,7 +12908,7 @@
           "help": "Index : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         },
         "item": {
-          "label": "Objet",
+          "label": "Élément",
           "help": "Élément : du type choisi dans « Contient ». Facultatif."
         }
       },
@@ -13069,7 +13069,7 @@
           "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
         },
         "item": {
-          "label": "Objet",
+          "label": "Élément",
           "help": "Élément : du type choisi dans « Contient ». Facultatif."
         }
       },
@@ -13095,7 +13095,7 @@
           "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
         },
         "item": {
-          "label": "Objet",
+          "label": "Élément",
           "help": "Élément : du type choisi dans « Contient ». Facultatif."
         }
       },
@@ -13692,7 +13692,7 @@
       },
       "params": {
         "tag": {
-          "label": "Étiquette",
+          "label": "Tag",
           "help": "Au choix : Aucun (celui du jeu), VIP, Bombe, Mort.",
           "choices": {
             "none": "Aucun (celui du jeu)",
@@ -13983,7 +13983,7 @@
       },
       "params": {
         "key": {
-          "label": "Clé",
+          "label": "Touche",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         },
         "command": {
@@ -15379,7 +15379,7 @@
       },
       "params": {
         "tag": {
-          "label": "Étiquette",
+          "label": "Tag",
           "help": "Texte : lettres, chiffres, espaces et ponctuation simple."
         },
         "text": {
@@ -18080,7 +18080,7 @@
           "help": "Index : un nombre."
         },
         "item": {
-          "label": "Objet",
+          "label": "Élément",
           "help": "Élément : du type choisi dans « Contient »."
         }
       },
@@ -18607,6 +18607,10 @@
         }
       },
       "out": {
+        "out": {
+          "label": "Min",
+          "help": "Min : un nombre."
+        },
         "index": {
           "label": "Index",
           "help": "Index : un nombre."
@@ -18615,6 +18619,7 @@
     },
     "array~max": {
       "title": "Maximum du tableau",
+      "help": "Le plus grand nombre, et son index (-1 pour un tableau vide).",
       "in": {
         "array": {
           "label": "Nombres",
@@ -18634,15 +18639,23 @@
     },
     "array~average": {
       "title": "Moyenne",
+      "help": "La moyenne des nombres (0 pour un tableau vide).",
       "in": {
         "array": {
           "label": "Nombres",
           "help": "Nombres : une liste de nombres. Nécessite un câble."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Moyenne",
+          "help": "Moyenne : un nombre."
+        }
       }
     },
     "array~reverse": {
       "title": "Inverser",
+      "help": "Retourne un tableau : le dernier élément en premier.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -18666,6 +18679,7 @@
     },
     "array~slice": {
       "title": "Tranche",
+      "help": "Un nouveau tableau avec « Nombre » éléments à partir de « Début » (le premier est 0).",
       "in": {
         "array": {
           "label": "Tableau",
@@ -18676,7 +18690,8 @@
           "help": "Début : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         },
         "count": {
-          "label": "Nombre"
+          "label": "Nombre",
+          "help": "Nombre : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -18702,6 +18717,8 @@
     },
     "vec~dot": {
       "title": "Produit scalaire",
+      "help": "A·B : à quel point deux directions pointent dans le même sens (toutes deux de longueur 1 : 1 même sens, 0 à angle droit, -1 opposées).",
+      "example": "Quand un round commence, « Produit scalaire » est lu et affiché dans la console du serveur.",
       "in": {
         "a": {
           "label": "A",
@@ -18710,11 +18727,19 @@
         "b": {
           "label": "B",
           "help": "B : une position ou une direction (X, Y, Z). Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Produit scalaire",
+          "help": "Produit scalaire : un nombre."
         }
       }
     },
     "vec~cross": {
       "title": "Produit vectoriel",
+      "help": "A×B : la direction perpendiculaire aux deux (sa longueur indique à quel point elles divergent).",
+      "example": "Quand un round commence, « Produit vectoriel » est lu et affiché dans la console du serveur.",
       "in": {
         "a": {
           "label": "A",
@@ -18724,32 +18749,65 @@
           "label": "B",
           "help": "B : une position ou une direction (X, Y, Z). Nécessite un câble."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Produit vectoriel",
+          "help": "Produit vectoriel : une position ou une direction (X, Y, Z)."
+        }
       }
     },
     "vec~random_in_radius": {
       "title": "Point au hasard dans un rayon",
+      "help": "Un point au hasard dans « Rayon » autour de « Centre » : sur un cercle à plat (2D, Z conservé) ou dans une boule (3D).",
+      "example": "Quand un round commence, « Point au hasard dans un rayon » est lu et affiché dans la console du serveur.",
       "in": {
+        "c": {
+          "label": "Centre",
+          "help": "Centre : une position ou une direction (X, Y, Z). Nécessite un câble."
+        },
         "radius": {
           "label": "Rayon",
           "help": "Rayon : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
+      "out": {
+        "out": {
+          "label": "Point",
+          "help": "Point : une position ou une direction (X, Y, Z)."
+        }
+      },
       "params": {
         "radius": {
-          "label": "Rayon"
+          "label": "Rayon",
+          "help": "Un nombre de 0 à 8192. Un câble branché sur le pin du même nom est prioritaire."
+        },
+        "mode": {
+          "label": "Forme",
+          "help": "Au choix : Cercle (2D), Boule (3D).",
+          "choices": {
+            "2d": "Cercle (2D)",
+            "3d": "Boule (3D)"
+          }
         }
       }
     },
     "vec~rotate": {
       "title": "Tourner le vecteur",
+      "help": "Tourne un vecteur autour de la verticale de « Yaw » degrés (et vers le haut ou le bas de « Pitch »).",
+      "example": "Quand un round commence, « Tourner le vecteur » est lu et affiché dans la console du serveur.",
       "in": {
         "a": {
           "label": "Vecteur",
           "help": "Vecteur : une position ou une direction (X, Y, Z). Nécessite un câble."
         },
+        "yaw": {
+          "label": "Yaw",
+          "help": "Yaw : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        },
         "pitch": {
-          "label": "Hauteur",
-          "help": "Hauteur : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+          "label": "Pitch",
+          "help": "Pitch : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -18759,13 +18817,20 @@
         }
       },
       "params": {
+        "yaw": {
+          "label": "Yaw",
+          "help": "Un nombre de -360 à 360. Un câble branché sur le pin du même nom est prioritaire."
+        },
         "pitch": {
-          "label": "Hauteur"
+          "label": "Pitch",
+          "help": "Un nombre de -90 à 90. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "vec~lerp": {
       "title": "Interpoler des vecteurs",
+      "help": "Un point entre A et B : « Alpha » 0 donne A, 1 donne B, 0.5 à mi-chemin.",
+      "example": "Quand un round commence, « Interpoler des vecteurs » est lu et affiché dans la console du serveur.",
       "in": {
         "a": {
           "label": "A",
@@ -18795,14 +18860,31 @@
     },
     "vec~to_angles": {
       "title": "Direction en angles",
+      "help": "Une direction sous forme d'angles (pitch, yaw, 0), pour viser et pour les calculs de « Regarder vers ».",
+      "example": "Quand un round commence, « Direction en angles » est lu et affiché dans la console du serveur.",
+      "in": {
+        "a": {
+          "label": "Direction",
+          "help": "Direction : une position ou une direction (X, Y, Z). Nécessite un câble."
+        }
+      },
       "out": {
         "out": {
+          "label": "Angles",
           "help": "Angles : des angles en degrés (pitch, yaw, roll)."
         }
       }
     },
     "vec~forward": {
       "title": "Angles en vecteur avant",
+      "help": "Des angles (pitch, yaw, roll) sous forme de la direction vers laquelle ils pointent, de longueur 1.",
+      "example": "Quand un round commence, « Angles en vecteur avant » est lu et affiché dans la console du serveur.",
+      "in": {
+        "a": {
+          "label": "Angles",
+          "help": "Angles : des angles en degrés (pitch, yaw, roll). Nécessite un câble."
+        }
+      },
       "out": {
         "out": {
           "label": "Direction",
@@ -18812,46 +18894,87 @@
     },
     "rel~to_local": {
       "title": "Vers l'espace local",
+      "help": "Une position du monde vue depuis un joueur ou une entité : X vers l'avant, Y à droite, Z vers le haut (selon son orientation ; le yaw de la vue pour un joueur).",
+      "example": "Quand un round commence, « Vers l'espace local » est lu et affiché dans la console du serveur.",
       "in": {
         "thing": {
           "label": "Joueur ou entité",
           "help": "Joueur ou entité : une entité (un élément de la map). Nécessite un câble."
+        },
+        "pos": {
+          "label": "Position dans le monde",
+          "help": "Position dans le monde : une position ou une direction (X, Y, Z). Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Décalage local",
+          "help": "Décalage local : une position ou une direction (X, Y, Z)."
         }
       }
     },
     "rel~to_world": {
       "title": "Vers l'espace monde",
+      "help": "Un décalage depuis un joueur ou une entité (X vers l'avant, Y à droite, Z vers le haut, selon son orientation) converti en position dans le monde.",
+      "example": "Quand un round commence, « Vers l'espace monde » est lu et affiché dans la console du serveur.",
       "in": {
         "thing": {
           "label": "Joueur ou entité",
           "help": "Joueur ou entité : une entité (un élément de la map). Nécessite un câble."
+        },
+        "off": {
+          "label": "Décalage local",
+          "help": "Décalage local : une position ou une direction (X, Y, Z). Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Position dans le monde",
+          "help": "Position dans le monde : une position ou une direction (X, Y, Z)."
         }
       }
     },
     "rel~position_of": {
       "title": "Position relative",
+      "help": "À quelle distance B se trouve devant, à droite et au-dessus de A (selon l'orientation de A ; derrière et à gauche sont négatifs).",
+      "example": "Quand un round commence, « Position relative » est lu et affiché dans la console du serveur.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A : une entité (un élément de la map). Nécessite un câble."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B : une entité (un élément de la map). Nécessite un câble."
         }
       },
       "out": {
         "forward": {
-          "label": "En avant"
+          "label": "Avant",
+          "help": "Avant : un nombre."
+        },
+        "right": {
+          "label": "Droite",
+          "help": "Droite : un nombre."
+        },
+        "up": {
+          "label": "Haut",
+          "help": "Haut : un nombre."
         }
       }
     },
     "rel~angle_to": {
       "title": "Angle vers",
+      "help": "De combien A devrait tourner pour faire face à B : la différence de yaw, de -180 à 180 degrés (positif : vers la gauche).",
+      "example": "Quand un round commence, « Angle vers » est lu et affiché dans la console du serveur.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A : une entité (un élément de la map). Nécessite un câble."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B : une entité (un élément de la map). Nécessite un câble."
         }
       },
       "out": {
@@ -18863,37 +18986,79 @@
     },
     "rel~is_in_front": {
       "title": "Est devant ?",
+      "help": "B est-il devant A, dans un cône de ce nombre de degrés autour de l'orientation de A ?",
+      "example": "Quand un round commence, « Est devant ? » est lu et affiché dans la console du serveur.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A : une entité (un élément de la map). Nécessite un câble."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B : une entité (un élément de la map). Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Devant",
+          "help": "Devant : oui ou non."
+        }
+      },
+      "params": {
+        "cone": {
+          "label": "Cône (degrés)",
+          "help": "Un nombre de 1 à 360."
         }
       }
     },
     "rel~is_behind": {
       "title": "Est derrière ?",
+      "help": "B est-il derrière A, dans un cône de ce nombre de degrés autour du dos de A (coups de couteau dans le dos, infiltration) ?",
+      "example": "Quand un round commence, « Est derrière ? » est lu et affiché dans la console du serveur.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A : une entité (un élément de la map). Nécessite un câble."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B : une entité (un élément de la map). Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Derrière",
+          "help": "Derrière : oui ou non."
+        }
+      },
+      "params": {
+        "cone": {
+          "label": "Cône (degrés)",
+          "help": "Un nombre de 1 à 360."
         }
       }
     },
     "aim~eye_pos": {
       "title": "Position des yeux",
+      "help": "Où sont les yeux d'un joueur (sa position plus la hauteur de vue).",
+      "example": "Quand un joueur apparaît, « Position des yeux » est lu et affiché dans la console du serveur.",
       "in": {
         "player": {
           "label": "Joueur",
           "help": "Le joueur. Nécessite un câble."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Yeux",
+          "help": "Yeux : une position ou une direction (X, Y, Z)."
+        }
       }
     },
     "aim~dir": {
       "title": "Direction de visée",
+      "help": "La direction dans laquelle un joueur vise, de longueur 1 (d'après les angles de sa vue).",
+      "example": "Quand un joueur apparaît, « Direction de visée » est lu et affiché dans la console du serveur.",
       "in": {
         "player": {
           "label": "Joueur",
@@ -18909,6 +19074,8 @@
     },
     "aim~point": {
       "title": "Point visé",
+      "help": "Ce qu'un joueur vise, jusqu'à « Distance max » : là où la ligne partant de ses yeux touche, l'entité touchée, la normale de la surface, et si elle a touché quelque chose (le joueur est ignoré).",
+      "example": "Quand un joueur apparaît, « Point visé » est lu et affiché dans la console du serveur.",
       "in": {
         "player": {
           "label": "Joueur",
@@ -18920,19 +19087,31 @@
           "label": "Position de l'impact",
           "help": "Position de l'impact : une position ou une direction (X, Y, Z)."
         },
+        "ent": {
+          "label": "Entité touchée",
+          "help": "Entité touchée : une entité (un élément de la map)."
+        },
+        "normal": {
+          "label": "Normale de l'impact",
+          "help": "Normale de l'impact : une position ou une direction (X, Y, Z)."
+        },
         "hit": {
-          "label": "Touché"
+          "label": "Touché",
+          "help": "Touché : oui ou non."
         }
       },
       "params": {
         "max": {
-          "label": "Distance max"
+          "label": "Distance max",
+          "help": "Un nombre de 16 à 32768."
         }
       }
     },
     "flow~multi_gate": {
       "title": "Multi-porte",
+      "help": "Chaque fois que du flux arrive, sort par la sortie suivante (dans l'ordre, ou au hasard) ; après la dernière, il s'arrête, ou recommence avec « En boucle ». « Réinitialiser » repart de « Index de départ ».",
       "more": "Jusqu'à 32 sorties : clique sur « + Ajouter un pin » sur le nœud (ou règle « Sorties » dans « Détails ») ; le moins à côté retire la dernière quand rien n'y est branché.",
+      "example": "Quand un round commence, « Multi-porte » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -18940,6 +19119,16 @@
         "reset": {
           "label": "Réinitialiser",
           "help": "Permet de l'exécuter de nouveau."
+        }
+      },
+      "out": {
+        "then0": {
+          "label": "Sortie 0",
+          "help": "S'exécute quand c'est le tour de cette sortie."
+        },
+        "then1": {
+          "label": "Sortie 1",
+          "help": "S'exécute quand c'est le tour de cette sortie."
         }
       },
       "params": {
@@ -18948,16 +19137,23 @@
           "help": "Un nombre de 1 à 32."
         },
         "random": {
+          "label": "Aléatoire",
           "help": "Activé ou désactivé."
         },
         "loop": {
           "label": "En boucle",
           "help": "Activé ou désactivé."
+        },
+        "start": {
+          "label": "Index de départ",
+          "help": "Un nombre de 0 à 7."
         }
       }
     },
     "flow~do_once_per_player": {
       "title": "Faire une fois par joueur",
+      "help": "Laisse passer le flux une fois pour chaque joueur, jusqu'à « Réinitialiser » (tout le monde) ou « Réinitialiser le joueur » (le joueur branché à ce moment-là).",
+      "example": "Quand un joueur apparaît, « Faire une fois par joueur » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -18965,6 +19161,10 @@
         "reset": {
           "label": "Réinitialiser",
           "help": "Permet de l'exécuter de nouveau."
+        },
+        "reset_player": {
+          "label": "Réinitialiser le joueur",
+          "help": "Exécute « Réinitialiser le joueur »."
         },
         "player": {
           "label": "Joueur",
@@ -18980,6 +19180,7 @@
     },
     "var~toggle": {
       "title": "Inverser la variable",
+      "help": "Inverse une variable oui/non (oui devient non, non devient oui) ; « Nouvelle valeur » est sa valeur actuelle. Une variable par joueur a besoin d'un « Joueur », une par équipe d'une « Équipe ».",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -18996,6 +19197,10 @@
       "out": {
         "then": {
           "help": "Continue une fois terminé."
+        },
+        "value": {
+          "label": "Nouvelle valeur",
+          "help": "Nouvelle valeur : oui ou non."
         }
       },
       "params": {
@@ -19007,14 +19212,28 @@
     },
     "event~on_tick": {
       "title": "À chaque tick",
+      "help": "S'exécute encore et encore, toutes les « Intervalle » secondes (0.1 : dix fois par seconde ; 0 : aussi souvent que le paramètre « Limites » du mode le permet, 100 fois par seconde au départ), pendant toute la map. « Delta » est le nombre de secondes depuis la dernière fois.",
+      "example": "« À chaque tick » affiche dans la console du serveur ce qu'il renvoie.",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
+        },
+        "delta": {
+          "label": "Delta",
+          "help": "Delta : un nombre."
+        }
+      },
+      "params": {
+        "interval": {
+          "label": "Intervalle (secondes)",
+          "help": "Un nombre de 0 à 60."
         }
       }
     },
     "debug~draw_line": {
       "title": "Dessiner une ligne de debug",
+      "help": "Dessine une ligne de A à B pendant quelques secondes, pour voir où sont les choses. Affichée uniquement pendant les tests (« Tester en jeu » et « Essai ») ; un mode terminé ne dessine rien.",
+      "example": "Quand un round commence, « Dessiner une ligne de debug » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -19036,12 +19255,14 @@
       "params": {
         "color": {
           "label": "Couleur",
+          "help": "Au choix : Rouge, Vert, Bleu, Jaune, Blanc, Orange, Violet.",
           "choices": {
             "red": "Rouge",
             "green": "Vert",
             "blue": "Bleu",
             "yellow": "Jaune",
             "white": "Blanc",
+            "orange": "Orange",
             "purple": "Violet"
           }
         },
@@ -19053,9 +19274,19 @@
     },
     "debug~draw_box": {
       "title": "Dessiner une boîte de debug",
+      "help": "Dessine une boîte entre deux coins opposés pendant quelques secondes. Affichée uniquement pendant les tests (« Tester en jeu » et « Essai ») ; un mode terminé ne dessine rien.",
+      "example": "Quand un round commence, « Dessiner une boîte de debug » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "a": {
+          "label": "Coin",
+          "help": "Coin : une position ou une direction (X, Y, Z). Nécessite un câble."
+        },
+        "b": {
+          "label": "Coin opposé",
+          "help": "Coin opposé : une position ou une direction (X, Y, Z). Nécessite un câble."
         }
       },
       "out": {
@@ -19066,12 +19297,14 @@
       "params": {
         "color": {
           "label": "Couleur",
+          "help": "Au choix : Rouge, Vert, Bleu, Jaune, Blanc, Orange, Violet.",
           "choices": {
             "red": "Rouge",
             "green": "Vert",
             "blue": "Bleu",
             "yellow": "Jaune",
             "white": "Blanc",
+            "orange": "Orange",
             "purple": "Violet"
           }
         },
@@ -19083,6 +19316,8 @@
     },
     "debug~draw_point": {
       "title": "Dessiner un point de debug",
+      "help": "Dessine une petite boîte autour d'un point pendant quelques secondes. Affichée uniquement pendant les tests (« Tester en jeu » et « Essai ») ; un mode terminé ne dessine rien.",
+      "example": "Quand un round commence, « Dessiner un point de debug » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -19100,12 +19335,14 @@
       "params": {
         "color": {
           "label": "Couleur",
+          "help": "Au choix : Rouge, Vert, Bleu, Jaune, Blanc, Orange, Violet.",
           "choices": {
             "red": "Rouge",
             "green": "Vert",
             "blue": "Bleu",
             "yellow": "Jaune",
             "white": "Blanc",
+            "orange": "Orange",
             "purple": "Violet"
           }
         },
@@ -19114,12 +19351,15 @@
           "help": "Un nombre de 0.1 à 60."
         },
         "size": {
-          "label": "Taille"
+          "label": "Taille",
+          "help": "Un nombre de 1 à 256."
         }
       }
     },
     "debug~log_line": {
       "title": "Écrire dans le journal",
+      "help": "Écrit une ligne dans le journal d'AMX Mod X (addons/amxmodx/logs), au plus « Max par seconde » (le nombre de lignes de ce réglage) depuis ce nœud ; les autres sont comptées dans la ligne suivante.",
+      "example": "Quand un round commence, « Écrire dans le journal » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -19140,12 +19380,15 @@
           "help": "Texte : lettres, chiffres, espaces et ponctuation simple. Un câble branché sur le pin du même nom est prioritaire."
         },
         "most": {
+          "label": "Max par seconde",
           "help": "Un nombre de 1 à 100."
         }
       }
     },
     "math~bitwise": {
       "title": "Opérations bit à bit",
+      "help": "Les bits de nombres entiers (les décimales sont supprimées) : Et, Ou, Xor, Non (de A), ou A décalé à gauche ou à droite de B bits. Exact jusqu'à 16 777 216.",
+      "example": "Quand un round commence, « Opérations bit à bit » est lu et affiché dans la console du serveur.",
       "in": {
         "a": {
           "label": "A",
@@ -19172,12 +19415,29 @@
           "help": "Un nombre de -100000 à 100000. Un câble branché sur le pin du même nom est prioritaire."
         },
         "op": {
-          "label": "Opération"
+          "label": "Opération",
+          "help": "Au choix : Et (&), Ou (|), Xor (^), Non (~A), Décalage à gauche (<<), Décalage à droite (>>).",
+          "choices": {
+            "and": "Et (&)",
+            "or": "Ou (|)",
+            "xor": "Xor (^)",
+            "not": "Non (~A)",
+            "shl": "Décalage à gauche (<<)",
+            "shr": "Décalage à droite (>>)"
+          }
         }
       }
     },
     "spatial~free_spot": {
       "title": "Place libre près de",
+      "help": "Un endroit près d'un point où un joueur (ou la taille choisie) tient : le point lui-même s'il est libre, sinon le plus proche qui l'est, en cercles autour, jusqu'à « Distance max » (au plus le nombre d'essais du paramètre « Limites » du mode, 64 au départ). « Trouvé » vaut non quand il n'y en a pas (« Position » est alors le point).",
+      "example": "Quand un round commence, « Place libre près de » est lu et affiché dans la console du serveur.",
+      "in": {
+        "pos": {
+          "label": "Près de",
+          "help": "Près de : une position ou une direction (X, Y, Z). Nécessite un câble."
+        }
+      },
       "out": {
         "found": {
           "label": "Trouvé",
@@ -19189,22 +19449,53 @@
         }
       },
       "params": {
+        "hull": {
+          "label": "Taille",
+          "help": "Au choix : Joueur debout, Joueur accroupi, Grande (grosses créatures), Un point.",
+          "choices": {
+            "stand": "Joueur debout",
+            "duck": "Joueur accroupi",
+            "large": "Grande (grosses créatures)",
+            "point": "Un point"
+          }
+        },
         "max": {
-          "label": "Distance max"
+          "label": "Distance max",
+          "help": "Un nombre de 0 à 4096."
         }
       }
     },
     "player~language": {
       "title": "Langue du joueur",
+      "help": "La langue d'un joueur : celle d'AMX Mod X pour lui (son réglage lang, sinon celle du serveur, comme en), ou celle de son jeu (cl_language, comme english : vide pour les bots, et pendant un instant tant que son jeu n'a pas répondu).",
+      "example": "Quand un joueur apparaît, « Langue du joueur » est lu et affiché dans la console du serveur.",
       "in": {
         "player": {
           "label": "Joueur",
           "help": "Le joueur. Nécessite un câble."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Langue",
+          "help": "Langue : du texte."
+        }
+      },
+      "params": {
+        "source": {
+          "label": "Source",
+          "help": "Au choix : AMX Mod X (en, de...), Le jeu (english...).",
+          "choices": {
+            "amxx": "AMX Mod X (en, de...)",
+            "game": "Le jeu (english...)"
+          }
+        }
       }
     },
     "cast~npc": {
       "title": "En tant que PNJ",
+      "help": "Casting : cette entité est-elle un PNJ (ls_npc, gm_components) ? « Réussite » avec elle sous ce type, sinon « Échec ». La correction en un clic quand un câble Entité va dans un pin de ce type.",
+      "example": "Quand un round commence, « En tant que PNJ » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -19224,78 +19515,15 @@
           "help": "S'exécute quand ce n'en est pas un."
         },
         "out": {
-          "label": "PNJ"
+          "label": "PNJ",
+          "help": "PNJ : une entité PNJ (un handle de PNJ)."
         }
       }
     },
     "cast~projectile": {
       "title": "En tant que projectile",
-      "in": {
-        "exec": {
-          "help": "Exécute ce nœud."
-        },
-        "in": {
-          "label": "Entité",
-          "help": "L'entité. Nécessite un câble."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Réussite",
-          "help": "S'exécute quand c'en est un."
-        },
-        "fail": {
-          "label": "Échec",
-          "help": "S'exécute quand ce n'en est pas un."
-        }
-      }
-    },
-    "cast~volume": {
-      "title": "En tant que volume de déclenchement",
-      "in": {
-        "exec": {
-          "help": "Exécute ce nœud."
-        },
-        "in": {
-          "label": "Entité",
-          "help": "L'entité. Nécessite un câble."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Réussite",
-          "help": "S'exécute quand c'en est un."
-        },
-        "fail": {
-          "label": "Échec",
-          "help": "S'exécute quand ce n'en est pas un."
-        }
-      }
-    },
-    "cast~objmarker": {
-      "title": "En tant que marqueur d'objectif",
-      "in": {
-        "exec": {
-          "help": "Exécute ce nœud."
-        },
-        "in": {
-          "label": "Entité",
-          "help": "L'entité. Nécessite un câble."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Réussite",
-          "help": "S'exécute quand c'en est un."
-        },
-        "fail": {
-          "label": "Échec",
-          "help": "S'exécute quand ce n'en est pas un."
-        }
-      }
-    },
-    "cast~component": {
-      "title": "En tant que composant",
+      "help": "Casting : cette entité est-elle un projectile (de « Créer un projectile ») ? « Réussite » avec elle sous ce type, sinon « Échec ». La correction en un clic quand un câble Entité va dans un pin de ce type.",
+      "example": "Quand un round commence, « En tant que projectile » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -19315,12 +19543,98 @@
           "help": "S'exécute quand ce n'en est pas un."
         },
         "out": {
-          "label": "Composant"
+          "label": "Projectile",
+          "help": "Le projectile."
+        }
+      }
+    },
+    "cast~volume": {
+      "title": "En tant que volume de déclenchement",
+      "help": "Casting : cette entité est-elle un volume de déclenchement (de « Créer un volume de déclenchement ») ? « Réussite » avec elle sous ce type, sinon « Échec ». La correction en un clic quand un câble Entité va dans un pin de ce type.",
+      "example": "Quand un round commence, « En tant que volume de déclenchement » s'exécute.",
+      "in": {
+        "exec": {
+          "help": "Exécute ce nœud."
+        },
+        "in": {
+          "label": "Entité",
+          "help": "L'entité. Nécessite un câble."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Réussite",
+          "help": "S'exécute quand c'en est un."
+        },
+        "fail": {
+          "label": "Échec",
+          "help": "S'exécute quand ce n'en est pas un."
+        },
+        "out": {
+          "label": "Volume de déclenchement",
+          "help": "Le volume de déclenchement."
+        }
+      }
+    },
+    "cast~objmarker": {
+      "title": "En tant que marqueur d'objectif",
+      "help": "Casting : cette entité est-elle un marqueur d'objectif ? « Réussite » avec elle sous ce type, sinon « Échec ». La correction en un clic quand un câble Entité va dans un pin de ce type.",
+      "example": "Quand un round commence, « En tant que marqueur d'objectif » s'exécute.",
+      "in": {
+        "exec": {
+          "help": "Exécute ce nœud."
+        },
+        "in": {
+          "label": "Entité",
+          "help": "L'entité. Nécessite un câble."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Réussite",
+          "help": "S'exécute quand c'en est un."
+        },
+        "fail": {
+          "label": "Échec",
+          "help": "S'exécute quand ce n'en est pas un."
+        },
+        "out": {
+          "label": "Marqueur d'objectif",
+          "help": "Le marqueur d'objectif."
+        }
+      }
+    },
+    "cast~component": {
+      "title": "En tant que composant",
+      "help": "Casting : cette entité est-elle un des composants de gm_components (de n'importe quel type) ? « Réussite » avec elle sous ce type, sinon « Échec ». La correction en un clic quand un câble Entité va dans un pin de ce type.",
+      "example": "Quand un round commence, « En tant que composant » s'exécute.",
+      "in": {
+        "exec": {
+          "help": "Exécute ce nœud."
+        },
+        "in": {
+          "label": "Entité",
+          "help": "L'entité. Nécessite un câble."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Réussite",
+          "help": "S'exécute quand c'en est un."
+        },
+        "fail": {
+          "label": "Échec",
+          "help": "S'exécute quand ce n'en est pas un."
+        },
+        "out": {
+          "label": "Composant",
+          "help": "Le composant."
         }
       }
     },
     "ent~set_transform": {
       "title": "Définir la transformation de l'entité",
+      "help": "Place une entité selon une transformation : sa « Position », sa « Rotation », son « Échelle » (props et sprites ; les joueurs ne peuvent pas être redimensionnés) et sa « Vélocité ».",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -19330,7 +19644,8 @@
           "help": "L'entité. Nécessite un câble."
         },
         "transform": {
-          "label": "Transformation"
+          "label": "Transformation",
+          "help": "La transformation. Nécessite un câble."
         }
       },
       "out": {
@@ -19341,26 +19656,45 @@
     },
     "color~literal": {
       "title": "Couleur",
+      "help": "Une couleur choisie avec le sélecteur de couleur (et son opacité : alpha).",
+      "out": {
+        "out": {
+          "label": "Couleur",
+          "help": "La couleur."
+        }
+      },
       "params": {
         "value": {
+          "label": "Couleur",
           "help": "À choisir parmi les éléments de ce mode."
         }
       }
     },
     "color~make": {
       "title": "Créer une couleur",
+      "help": "Une couleur à partir de rouge, vert, bleu et alpha (de 0 à 255 chacun).",
       "in": {
         "r": {
-          "label": "Rouge"
+          "label": "Rouge",
+          "help": "Rouge : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         },
         "g": {
-          "label": "Vert"
+          "label": "Vert",
+          "help": "Vert : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         },
         "b": {
-          "label": "Bleu"
+          "label": "Bleu",
+          "help": "Bleu : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         },
         "a": {
+          "label": "Alpha",
           "help": "Alpha : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Couleur",
+          "help": "La couleur."
         }
       },
       "params": {
@@ -19377,85 +19711,164 @@
           "help": "Un nombre de 0 à 255. Un câble branché sur le pin du même nom est prioritaire."
         },
         "a": {
+          "label": "Alpha",
           "help": "Un nombre de 0 à 255. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "color~break": {
       "title": "Décomposer la couleur",
+      "help": "Le rouge, le vert, le bleu et l'alpha d'une couleur (de 0 à 255 chacun).",
+      "in": {
+        "in": {
+          "label": "Couleur",
+          "help": "La couleur. Nécessite un câble."
+        }
+      },
       "out": {
         "r": {
-          "label": "Rouge"
+          "label": "Rouge",
+          "help": "Rouge : un nombre."
         },
         "g": {
-          "label": "Vert"
+          "label": "Vert",
+          "help": "Vert : un nombre."
         },
         "b": {
-          "label": "Bleu"
+          "label": "Bleu",
+          "help": "Bleu : un nombre."
+        },
+        "a": {
+          "label": "Alpha",
+          "help": "Alpha : un nombre."
         }
       }
     },
     "color~lerp": {
       "title": "Mélanger des couleurs",
+      "help": "Entre la couleur A (« Quantité » 0) et la couleur B (« Quantité » 1) : 0.5 est à mi-chemin.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A : une couleur (un nœud « Couleur » avec son sélecteur, « Créer une couleur » ou une variable Couleur). Nécessite un câble."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B : une couleur (un nœud « Couleur » avec son sélecteur, « Créer une couleur » ou une variable Couleur). Nécessite un câble."
         },
         "t": {
+          "label": "Quantité",
           "help": "Montant : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Couleur",
+          "help": "La couleur."
         }
       },
       "params": {
         "t": {
+          "label": "Quantité",
           "help": "Un nombre de 0 à 1. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "color~hsv": {
       "title": "Couleur par teinte",
-      "params": {
+      "help": "Une couleur à partir de la teinte (de 0 à 360 : rouge, jaune, vert, cyan, bleu, magenta), de la saturation et de la luminosité (de 0 à 1).",
+      "in": {
+        "h": {
+          "label": "Teinte",
+          "help": "Teinte : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        },
         "s": {
+          "label": "Saturation",
+          "help": "Saturation : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        },
+        "v": {
+          "label": "Luminosité",
+          "help": "Luminosité : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Couleur",
+          "help": "La couleur."
+        }
+      },
+      "params": {
+        "h": {
+          "label": "Teinte",
+          "help": "Un nombre de 0 à 360. Un câble branché sur le pin du même nom est prioritaire."
+        },
+        "s": {
+          "label": "Saturation",
           "help": "Un nombre de 0 à 1. Un câble branché sur le pin du même nom est prioritaire."
         },
         "v": {
+          "label": "Luminosité",
           "help": "Un nombre de 0 à 1. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "asset~model": {
       "title": "Modèle",
+      "help": "Un fichier de modèle (models/....mdl), chargé avec la map. Les fichiers se choisissent, ils ne sont jamais créés à partir de texte : le jeu charge chaque fichier qu'un mode peut utiliser avant le début de la map. Garde-le dans une variable, un tableau ou une entrée de fonction comme n'importe quelle valeur.",
       "out": {
         "out": {
-          "label": "Modèle"
+          "label": "Modèle",
+          "help": "Le modèle."
         }
       },
       "params": {
         "file": {
+          "label": "Modèle",
           "help": "À choisir parmi les éléments de ce mode."
         }
       }
     },
     "asset~sprite": {
       "title": "Sprite",
+      "help": "Un fichier sprite (sprites/....spr), chargé avec la map. Les fichiers se choisissent, ils ne sont jamais créés à partir de texte : le jeu charge chaque fichier qu'un mode peut utiliser avant le début de la map. Garde-le dans une variable, un tableau ou une entrée de fonction comme n'importe quelle valeur.",
+      "out": {
+        "out": {
+          "label": "Sprite",
+          "help": "Le sprite."
+        }
+      },
       "params": {
         "file": {
+          "label": "Sprite",
           "help": "À choisir parmi les éléments de ce mode."
         }
       }
     },
     "asset~sound": {
       "title": "Son",
+      "help": "Un fichier son (un .wav dans sound/), chargé avec la map. Les fichiers se choisissent, ils ne sont jamais créés à partir de texte : le jeu charge chaque fichier qu'un mode peut utiliser avant le début de la map. Garde-le dans une variable, un tableau ou une entrée de fonction comme n'importe quelle valeur.",
+      "out": {
+        "out": {
+          "label": "Son",
+          "help": "Le son."
+        }
+      },
       "params": {
         "file": {
+          "label": "Son",
           "help": "À choisir parmi les éléments de ce mode."
         }
       }
     },
     "asset~file_name": {
       "title": "Nom de fichier",
+      "help": "Le nom de fichier d'un modèle, d'un sprite ou d'un son en texte (models/....mdl ; un son dans sound/), pour l'afficher ou l'écrire dans le journal. Vide quand il n'y en a pas.",
+      "in": {
+        "file": {
+          "label": "Fichier",
+          "help": "Fichier : n'importe quelle valeur. Nécessite un câble."
+        }
+      },
       "out": {
         "out": {
           "label": "Nom",
@@ -19465,9 +19878,17 @@
     },
     "asset~decal": {
       "title": "Decal",
+      "help": "Un type de decal du decals.wad du jeu (impact de balle, brûlure, sang...) : garde-le dans une variable ou un tableau, et branche-le sur « Poser un decal », qui en choisit un de ce type.",
+      "out": {
+        "out": {
+          "label": "Decal",
+          "help": "Le decal."
+        }
+      },
       "params": {
         "decal": {
           "label": "Decal",
+          "help": "Au choix : Impact de balle, Gros impact de balle, Trace de brûlure, Petite brûlure, Sang, Sang jaune, Verre brisé, Lambda.",
           "choices": {
             "shot": "Impact de balle",
             "bigshot": "Gros impact de balle",
