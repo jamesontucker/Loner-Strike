@@ -13887,23 +13887,39 @@
         },
         "when": {
           "label": "Kedy",
-          "help": "Vyber jedno: Stlačené, Pustené."
+          "help": "Vyber jedno: Stlačené, Pustené.",
+          "choices": {
+            "pressed": "Stlačené",
+            "released": "Pustené"
+          }
         },
         "bots": {
+          "label": "Vrátane botov",
           "help": "Zapnuté alebo vypnuté."
         }
       }
     },
     "in~holding": {
+      "title": "Drží tlačidlo",
+      "help": "Drží hráč práve teraz toto tlačidlo? (To, čo dorazilo na server: zaostáva za jeho obrazovkou o jeho ping.)",
+      "more": "To, čo dorazilo na server, takže to zaostáva za obrazovkou hráča o jeho ping. Použi to vnútri toku, ktorý už beží (časovač, „Pri ticku“), a zisti, či je práve držaná streľba alebo skrčenie.",
+      "example": "Keď sa hráč spawne, prečíta sa „Drží tlačidlo“ a vypíše sa do konzoly servera.",
       "in": {
         "player": {
           "label": "Hráč",
           "help": "Hráč. Potrebuje kábel."
         }
       },
+      "out": {
+        "out": {
+          "label": "Drží",
+          "help": "Drží: áno alebo nie."
+        }
+      },
       "params": {
         "button": {
           "label": "Tlačidlo",
+          "help": "Vyber jedno: Útok (streľba), Útok 2 (pravé tlačidlo), Použiť (E), Skok, Skrčiť sa, Prebiť, Chôdza (Shift), Dopredu, Dozadu, Doľava, Doprava.",
           "choices": {
             "attack": "Útok (streľba)",
             "attack2": "Útok 2 (pravé tlačidlo)",
@@ -13921,24 +13937,36 @@
       }
     },
     "in~command": {
+      "title": "Príkaz hráča",
+      "help": "Spustí sa, keď hráč použije príkaz konzoly, ktorý režim pomenuje (ls_ a písmená, napríklad ls_dash): môže si naň nabindovať akýkoľvek kláves (bind f \"ls_dash\"). Argumenty sú zvyšok riadku, len ako text: nikdy sa nespustia. Každý hráč ho môže použiť najviac párkrát za sekundu (Použitia „Príkazu hráča“ za sekundu, v nastaveniach Limity režimu).",
+      "more": "Aj kláves, pre ktorý hra nemá tlačidlo (F, G, tlačidlo myši), môže spustiť tok: pomenuj príkaz (ls_ a písmená, napríklad ls_dash) a hráči si naň v konzole nabindujú kláves (bind f \"ls_dash\"); „Povedať hráčovi, nech nabinduje“ im ukáže riadok. Argumenty sú čokoľvek za príkazom, len ako text: režim ich môže čítať, ale nikdy sa nespustia ako príkaz. Použitia „Príkazu hráča“ za sekundu (každý hráč) bránia drženým alebo skriptovaným klávesom zahltiť server: nastavenie v skupine Limity režimu, na začiatku 5 (kontroly varujú nad 20).",
+      "risk": "Bezpečné už z princípu: názov príkazu môže byť len ls_ a písmená (nikdy herný príkaz) a argumenty sa nikdy nespustia.",
+      "example": "Node „Príkaz hráča“ vypíše do konzoly servera, čo dáva.",
       "out": {
         "then": {
           "help": "Pokračuje, keď je hotovo."
         },
         "player": {
-          "label": "Hráč"
+          "label": "Hráč",
+          "help": "Kto príkaz použil."
         },
         "args": {
-          "label": "Argumenty"
+          "label": "Argumenty",
+          "help": "Zvyšok riadku ako text (prázdny, keď nič nebolo)."
         }
       },
       "params": {
         "command": {
+          "label": "Príkaz (ls_...)",
           "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
         }
       }
     },
     "in~tell_bind": {
+      "title": "Povedať hráčovi, nech nabinduje",
+      "help": "Ukáže, ako nabindovať kláves na „Príkaz hráča“: riadok, ktorý treba napísať do konzoly (bind f \"ls_dash\"). Nič sa mu nenabinduje: hra nikdy nedovolí serveru meniť hráčovi klávesy.",
+      "more": "Hra nikdy nedovolí serveru meniť hráčovi klávesy, takže toto mu len povie, čo napísať: ukáže riadok v chate. Nič sa mu nenabinduje.",
+      "example": "Keď sa začne kolo, spustí sa „Povedať hráčovi, nech nabinduje“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -13959,23 +13987,31 @@
           "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
         },
         "command": {
+          "label": "Príkaz (ls_...)",
           "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
         }
       }
     },
     "cd~start": {
+      "title": "Spustiť cooldown",
+      "help": "Spustí cooldown podľa názvu (napríklad dash) na Sekundy: pre každého hráča, každý tím alebo všetkých. „Je pripravené“ hovorí nie, kým neskončí.",
+      "more": "Jeden cooldown na názov schopnosti: pre každého hráča, každý tím alebo jeden pre všetkých. Spusti ho, keď sa schopnosť použije, a pred ďalším použitím skontroluj „Je pripravené“. Cooldowny hráča sa vynulujú, keď odíde; nová mapa vynuluje všetky.",
+      "example": "Keď sa začne kolo, spustí sa „Spustiť cooldown“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
         },
         "player": {
-          "label": "Hráč"
+          "label": "Hráč",
+          "help": "Čí cooldown (Pre: každý hráč)."
         },
         "team": {
-          "label": "Tím"
+          "label": "Tím",
+          "help": "Cooldown ktorého tímu (Pre: každý tím)."
         },
         "secs": {
-          "label": "Sekundy"
+          "label": "Sekundy",
+          "help": "Ako dlho, kým bude znova pripravené."
         }
       },
       "out": {
@@ -13985,14 +14021,28 @@
       },
       "params": {
         "name": {
+          "label": "Schopnosť",
           "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
         },
+        "scope": {
+          "label": "Pre",
+          "help": "Vyber jedno: Každý hráč, Každý tím, Všetci (jeden pre všetkých).",
+          "choices": {
+            "player": "Každý hráč",
+            "team": "Každý tím",
+            "global": "Všetci (jeden pre všetkých)"
+          }
+        },
         "secs": {
-          "label": "Sekundy"
+          "label": "Sekundy",
+          "help": "Číslo od 0 do 86400. Ak do rovnomenného pinu vedie kábel, použije sa ten."
         }
       }
     },
     "cd~ready": {
+      "title": "Je pripravené",
+      "help": "Skončil cooldown tejto schopnosti (alebo sa nikdy nezačal)?",
+      "example": "Keď sa začne kolo, prečíta sa „Je pripravené“ a vypíše sa do konzoly servera.",
       "in": {
         "player": {
           "label": "Hráč",
@@ -14003,13 +14053,33 @@
           "help": "Tím. Voliteľné."
         }
       },
+      "out": {
+        "out": {
+          "label": "Pripravené",
+          "help": "Pripravené: áno alebo nie."
+        }
+      },
       "params": {
         "name": {
+          "label": "Schopnosť",
           "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
+        },
+        "scope": {
+          "label": "Pre",
+          "help": "Vyber jedno: Každý hráč, Každý tím, Všetci (jeden pre všetkých).",
+          "choices": {
+            "player": "Každý hráč",
+            "team": "Každý tím",
+            "global": "Všetci (jeden pre všetkých)"
+          }
         }
       }
     },
     "cd~left": {
+      "title": "Zostávajúci cooldown",
+      "help": "Sekundy do konca cooldownu tejto schopnosti (0, keď je pripravená).",
+      "more": "Hodí sa na riadok v HUD (Dash pripravený o 3 s).",
+      "example": "Keď sa začne kolo, prečíta sa „Zostávajúci cooldown“ a vypíše sa do konzoly servera.",
       "in": {
         "player": {
           "label": "Hráč",
@@ -14028,11 +14098,24 @@
       },
       "params": {
         "name": {
+          "label": "Schopnosť",
           "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
+        },
+        "scope": {
+          "label": "Pre",
+          "help": "Vyber jedno: Každý hráč, Každý tím, Všetci (jeden pre všetkých).",
+          "choices": {
+            "player": "Každý hráč",
+            "team": "Každý tím",
+            "global": "Všetci (jeden pre všetkých)"
+          }
         }
       }
     },
     "cd~reset": {
+      "title": "Resetovať cooldown",
+      "help": "Hneď ukončí cooldown (schopnosť je znova pripravená).",
+      "example": "Keď sa začne kolo, spustí sa „Resetovať cooldown“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -14053,42 +14136,68 @@
       },
       "params": {
         "name": {
+          "label": "Schopnosť",
           "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
+        },
+        "scope": {
+          "label": "Pre",
+          "help": "Vyber jedno: Každý hráč, Každý tím, Všetci (jeden pre všetkých).",
+          "choices": {
+            "player": "Každý hráč",
+            "team": "Každý tím",
+            "global": "Všetci (jeden pre všetkých)"
+          }
         }
       }
     },
     "item~picked_up": {
+      "title": "Zobraté",
+      "help": "Spustí sa, keď hráč zoberie zbraň alebo predmet zo zeme (nie keď ho kúpi alebo mu ho dá režim). Predmet je jeho krátky názov: ak47, kevlar, hegrenade...",
+      "more": "Zbrane a granáty zo zeme (zahodené alebo zo zbrojnice mapy) a vesty zo zbrojnice mapy. Nie to, čo je kúpené, dané režimom alebo rozdané na spawne.",
+      "example": "Node „Zobraté“ vypíše do konzoly servera, čo dáva.",
       "out": {
         "then": {
           "help": "Pokračuje, keď je hotovo."
         },
         "player": {
-          "label": "Hráč"
+          "label": "Hráč",
+          "help": "Kto to zobral."
         },
         "item": {
-          "label": "Predmet"
+          "label": "Predmet",
+          "help": "Jeho krátky názov: ak47, deagle, hegrenade, kevlar."
         }
       }
     },
     "item~dropped": {
+      "title": "Zahodené",
+      "help": "Spustí sa, keď hráč zahodí zbraň (G, alebo ho k tomu prinúti režim). Pri smrti: aj keď vypadne zbraň umierajúcemu hráčovi.",
+      "example": "Node „Zahodené“ vypíše do konzoly servera, čo dáva.",
       "out": {
         "then": {
           "help": "Pokračuje, keď je hotovo."
         },
         "player": {
-          "label": "Hráč"
+          "label": "Hráč",
+          "help": "Kto ju zahodil."
         },
         "weapon": {
-          "label": "Zbraň"
+          "label": "Zbraň",
+          "help": "Jej krátky názov: ak47, deagle, c4."
         }
       },
       "params": {
         "death": {
+          "label": "Aj pri smrti",
           "help": "Zapnuté alebo vypnuté."
         }
       }
     },
     "wpn~infinite_ammo": {
+      "title": "Nekonečné náboje",
+      "help": "Drží hráčovi plné náboje: zásobník (bez prebíjania), náhradné náboje alebo oboje. Resetovať pri smrti: späť na normál, keď zomrie.",
+      "more": "Zásobník: každý výstrel guľku vráti, takže nikdy neprebíja. Náhradné náboje: doplnia sa na maximum, ktoré tá zbraň unesie, kedykoľvek sa zmenia. Funguje s každou zbraňou; granáty nie sú náboje.",
+      "example": "Keď sa hráč spawne, spustí sa „Nekonečné náboje“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -14108,12 +14217,27 @@
           "label": "Zapnuté",
           "help": "Zapnuté alebo vypnuté."
         },
+        "what": {
+          "label": "Držať plné",
+          "help": "Vyber jedno: Zásobník, Náhradné náboje, Oboje.",
+          "choices": {
+            "clip": "Zásobník",
+            "reserve": "Náhradné náboje",
+            "both": "Oboje"
+          }
+        },
         "reset": {
+          "label": "Resetovať pri smrti",
           "help": "Zapnuté alebo vypnuté."
         }
       }
     },
     "wpn~fire_rate": {
+      "title": "Kadencia",
+      "help": "Zbrane hráča budú strieľať rýchlejšie (2 = dvakrát rýchlejšie) alebo pomalšie (0,5 = polovičná). 1 je normálna. Resetovať pri smrti: späť na 1, keď zomrie.",
+      "more": "Mení čas medzi výstrelmi po každom výstrele, takže sa riadi vlastnou rýchlosťou každej zbrane (pri 2 strieľa AK-47 dvakrát rýchlejšie). Veľmi vysoké hodnoty môžu vyzerať čudne: animácie zostávajú pôvodné.",
+      "cost": "Hook na streľbu každej zbrane, len keď má režim node ladenia zbraní.",
+      "example": "Keď sa hráč spawne, spustí sa „Kadencia“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -14121,6 +14245,10 @@
         "player": {
           "label": "Hráč",
           "help": "Hráč. Potrebuje kábel."
+        },
+        "mult": {
+          "label": "Násobiteľ",
+          "help": "Násobiteľ: číslo. Nechaj prázdne a použije sa nastavenie."
         }
       },
       "out": {
@@ -14130,14 +14258,20 @@
       },
       "params": {
         "mult": {
+          "label": "Násobiteľ",
           "help": "Číslo od 0,1 do 10. Ak do rovnomenného pinu vedie kábel, použije sa ten."
         },
         "reset": {
+          "label": "Resetovať pri smrti",
           "help": "Zapnuté alebo vypnuté."
         }
       }
     },
     "wpn~recoil": {
+      "title": "Spätný ráz",
+      "help": "Násobí, ako veľmi hráčovi pri streľbe myká pohľadom: 0 vôbec, 0,5 polovičný, 1 normálny, 2 dvojnásobný. Resetovať pri smrti: späť na 1, keď zomrie.",
+      "more": "Násobí myknutie pohľadu pri každom výstrele. Rozptyl (kam letia guľky) je herný a nemení sa.",
+      "example": "Keď sa hráč spawne, spustí sa „Spätný ráz“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -14145,6 +14279,10 @@
         "player": {
           "label": "Hráč",
           "help": "Hráč. Potrebuje kábel."
+        },
+        "mult": {
+          "label": "Násobiteľ",
+          "help": "Násobiteľ: číslo. Nechaj prázdne a použije sa nastavenie."
         }
       },
       "out": {
@@ -14154,14 +14292,19 @@
       },
       "params": {
         "mult": {
+          "label": "Násobiteľ",
           "help": "Číslo od 0 do 5. Ak do rovnomenného pinu vedie kábel, použije sa ten."
         },
         "reset": {
+          "label": "Resetovať pri smrti",
           "help": "Zapnuté alebo vypnuté."
         }
       }
     },
     "save~text_get": {
+      "title": "Uložený text",
+      "help": "Text uchovaný pre tohto hráča naprieč mapami, reštartmi aj pádmi (prázdny, kým sa nenastaví). Každý režim má vlastný súbor.",
+      "example": "Keď sa hráč spawne, prečíta sa „Uložený text“ a vypíše sa do konzoly servera.",
       "in": {
         "player": {
           "label": "Hráč",
@@ -14182,6 +14325,10 @@
       }
     },
     "save~text_set": {
+      "title": "Uložiť text",
+      "help": "Uchová pre tohto hráča text naprieč mapami a reštartmi (najviac 63 znakov).",
+      "more": "Ukladá sa do vlastného súboru režimu vedľa „Uloženej hodnoty“ (zapíše sa do 5 sekúnd a na konci mapy; pád nechá jeden celý súbor). Hráči sa rozpoznávajú podľa Steam ID; boti a hráči z LAN podľa mena.",
+      "example": "Keď sa hráč spawne, spustí sa „Uložiť text“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -14212,12 +14359,18 @@
       }
     },
     "save~server_get": {
+      "title": "Hodnota servera",
+      "help": "Hodnota uchovaná pre celý server (nie pre hráča) naprieč mapami a reštartmi: číslo a text (každé 0 alebo prázdne, kým sa nenastaví).",
+      "more": "Pre veci, ktoré patria serveru, nie hráčovi: rekordný čas a kto ho zajazdil, počítadlo kôl odohraných naprieč mapami.",
+      "example": "Keď sa začne kolo, prečíta sa „Hodnota servera“ a vypíše sa do konzoly servera.",
       "out": {
         "out": {
-          "label": "Číslo"
+          "label": "Číslo",
+          "help": "Uložené číslo (0, kým sa nenastaví)."
         },
         "text": {
-          "label": "Text"
+          "label": "Text",
+          "help": "Uložený text (prázdny, kým sa nenastaví)."
         }
       },
       "params": {
@@ -14228,6 +14381,9 @@
       }
     },
     "save~server_set": {
+      "title": "Nastaviť hodnotu servera",
+      "help": "Uchová číslo alebo text pre celý server naprieč mapami a reštartmi.",
+      "example": "Keď sa začne kolo, spustí sa „Nastaviť hodnotu servera“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -14237,7 +14393,8 @@
           "help": "Číslo. Nechaj prázdne a použije sa nastavenie."
         },
         "text": {
-          "label": "Text"
+          "label": "Text",
+          "help": "Text. Voliteľné."
         }
       },
       "out": {
@@ -14250,12 +14407,26 @@
           "label": "Názov",
           "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
         },
+        "what": {
+          "label": "Uchovať",
+          "help": "Vyber jedno: Číslo, Text.",
+          "choices": {
+            "number": "Číslo",
+            "text": "Text"
+          }
+        },
         "value": {
-          "label": "Číslo"
+          "label": "Číslo",
+          "help": "Číslo od -1e+08 do 1e+08. Ak do rovnomenného pinu vedie kábel, použije sa ten."
         }
       }
     },
     "save~top": {
+      "title": "Najlepší hráči",
+      "help": "Najlepší hráči podľa uloženej hodnoty (názov z „Uložená hodnota“), od najvyššej alebo od najnižšej, aj offline hráči (súbor uloženia drží ich mená): Zakaždým sa spustí raz pre každé miesto s Poradím, Menom a Hodnotou, potom Potom. Koľko miest: Miesta v „Najlepší hráči“, v nastaveniach Limity režimu (na začiatku 10).",
+      "more": "Prečíta zo súboru uloženia hodnotu každého hráča pre jednu Uloženú hodnotu (podľa názvu), takže sa rátajú aj hráči, ktorí nie sú na serveri, s menom, pod ktorým boli naposledy videní. Zakaždým sa spustí raz pre každé miesto, od najlepšieho. Koľko miest určuje Miesta v „Najlepší hráči“, nastavenie v skupine Limity režimu, na začiatku 10 (kontroly varujú nad 50).",
+      "cost": "Pri každom spustení prejde celý súbor uloženia: spúšťaj to občas (začiatok kola, príkaz v chate), nie každý tick.",
+      "example": "Keď sa začne kolo, spustí sa „Najlepší hráči“ a vypíše sa jeho výsledok.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -14266,11 +14437,17 @@
           "label": "Zakaždým",
           "help": "Spustí sa raz pre každú položku."
         },
+        "rank": {
+          "label": "Poradie",
+          "help": "Miesto: 1 pre najlepšieho."
+        },
         "name": {
-          "label": "Názov"
+          "label": "Názov",
+          "help": "Ich meno, pod ktorým boli naposledy videní (boti a hráči z LAN: meno, pod ktorým boli uložení)."
         },
         "value": {
-          "label": "Hodnota"
+          "label": "Hodnota",
+          "help": "Ich uložená hodnota."
         },
         "then": {
           "label": "Potom",
@@ -14279,14 +14456,24 @@
       },
       "params": {
         "key": {
+          "label": "Uložená hodnota",
           "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
         },
         "order": {
-          "label": "Poradie"
+          "label": "Poradie",
+          "help": "Vyber jedno: Od najvyššej, Od najnižšej.",
+          "choices": {
+            "high": "Od najvyššej",
+            "low": "Od najnižšej"
+          }
         }
       }
     },
     "ent~bone_pos": {
+      "title": "Získať pozíciu kosti",
+      "help": "Kde je práve kosť kostry hráča alebo akejkoľvek entity s modelom (napríklad Bip01 R Hand alebo Bip01 Head) a kam mieri. Model je len pre zoznam kostí; kosť sa hľadá podľa názvu v modeli, ktorý entita naozaj má, a Nájdené je Nie, keď takú kosť nemá. Pozície sa riadia animáciou servera: približne, nie na pixel presne.",
+      "more": "Kosť sa zakaždým hľadá podľa názvu vo vlastnom modeli entity (hráč je na serveri models/player.mdl, nech nosí akýkoľvek skin), takže jeden node funguje pre každého hráča. Server pózuje model podľa vlastnej animácie, čo je blízko tomu, čo vidia hráči, ale nie presne.",
+      "example": "Keď sa začne kolo, prečíta sa „Získať pozíciu kosti“ a vypíše sa do konzoly servera.",
       "in": {
         "ent": {
           "label": "Entita",
@@ -14299,19 +14486,30 @@
           "help": "Pozícia."
         },
         "angles": {
-          "label": "Uhly"
+          "label": "Uhly",
+          "help": "Pitch, yaw a roll kosti."
         },
         "found": {
-          "label": "Nájdené"
+          "label": "Nájdené",
+          "help": "Nie, keď model entity nemá kosť s týmto názvom alebo to nie je studio model."
         }
       },
       "params": {
+        "model": {
+          "label": "Model (pre zoznam)",
+          "help": "Súbor v priečinku hry, napríklad models/w_c4.mdl alebo ambience/thunder_clap.wav."
+        },
         "bone": {
+          "label": "Kosť",
           "help": "Vyberá sa z vlastných častí tohto režimu."
         }
       }
     },
     "ent~attachment_pos": {
+      "title": "Získať pozíciu úchytu",
+      "help": "Kde je práve úchyt modelu entity (ústie zbrane, ruka; modely ich číslujú 0 až 3) a jeho uhly. Model je len pre zoznam; Nájdené je Nie, keď skutočný model entity taký úchyt nemá. Pozície sa riadia animáciou servera: približne, nie na pixel presne.",
+      "more": "Úchyty sú pevné body modelu (ústie zbrane a vyhadzovanie nábojníc, ruka): väčšina nemá názvy, takže zoznam ukazuje číslo každého a kosť, na ktorej sedí.",
+      "example": "Keď sa začne kolo, prečíta sa „Získať pozíciu úchytu“ a vypíše sa do konzoly servera.",
       "in": {
         "ent": {
           "label": "Entita",
@@ -14324,22 +14522,36 @@
           "help": "Pozícia."
         },
         "angles": {
-          "label": "Uhly"
+          "label": "Uhly",
+          "help": "Uhly: uhly v stupňoch (pitch, yaw, roll)."
         },
         "found": {
-          "label": "Nájdené"
+          "label": "Nájdené",
+          "help": "Nie, keď model entity má menej úchytov alebo to nie je studio model."
         }
       },
       "params": {
+        "model": {
+          "label": "Model (pre zoznam)",
+          "help": "Súbor v priečinku hry, napríklad models/w_c4.mdl alebo ambience/thunder_clap.wav."
+        },
         "attachment": {
+          "label": "Úchyt",
           "help": "Vyberá sa z vlastných častí tohto režimu."
         }
       }
     },
     "col~semiclip": {
+      "title": "Hráči prechádzajú cez seba",
+      "help": "Hráči môžu prechádzať cez seba (semiclip): nikto, všetci, len spoluhráči alebo vybraní hráči (každý zapojený hráč zap. alebo vyp.; vybraný hráč prechádza cez všetkých). Guľky stále zasahujú. Vypnutie vystrčí von každého, kto zostal vnútri niekoho iného. Boti hľadajú cestu ako obvykle.",
+      "example": "Keď sa začne kolo, spustí sa „Hráči prechádzajú cez seba“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
+        },
+        "player": {
+          "label": "Hráč (vybraní hráči)",
+          "help": "Hráč (vybraní hráči): hráč. Voliteľné."
         }
       },
       "out": {
@@ -14349,16 +14561,25 @@
       },
       "params": {
         "mode": {
+          "label": "Kto",
+          "help": "Vyber jedno: Nikto (vyp.), Všetci, Len spoluhráči, Vybraní hráči.",
           "choices": {
-            "all": "Všetci"
+            "off": "Nikto (vyp.)",
+            "all": "Všetci",
+            "team": "Len spoluhráči",
+            "chosen": "Vybraní hráči"
           }
         },
         "on": {
+          "label": "Tento hráč prechádza (vybraní hráči)",
           "help": "Zapnuté alebo vypnuté."
         }
       }
     },
     "col~set_solid": {
+      "title": "Nastaviť kolíziu entity",
+      "help": "Ako koliduje prop, NPC alebo spawnutá vec: pevná (blokuje a dá sa trafiť), trigger (veci prejdú, ale dotyky cíti) alebo priechodná (nič). Nie pre hráčov (pre nich je „Hráči prechádzajú cez seba“).",
+      "example": "Keď sa začne kolo, spustí sa „Nastaviť kolíziu entity“ a vypíše sa jeho výsledok.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -14371,10 +14592,28 @@
       "out": {
         "then": {
           "help": "Pokračuje, keď je hotovo."
+        },
+        "ok": {
+          "label": "Hotovo",
+          "help": "Hotovo: áno alebo nie."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Kolízia",
+          "help": "Vyber jedno: Pevná, Trigger, Priechodná.",
+          "choices": {
+            "solid": "Pevná",
+            "trigger": "Trigger",
+            "none": "Priechodná"
+          }
         }
       }
     },
     "col~set_size": {
+      "title": "Nastaviť veľkosť entity",
+      "help": "Kváder, ktorý entita zaberá, ako mins a maxs od jej originu (každé min pod svojím max). Nie pre hráčov: ich kváder je herný.",
+      "example": "Keď sa začne kolo, spustí sa „Nastaviť veľkosť entity“ a vypíše sa jeho výsledok.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -14387,10 +14626,43 @@
       "out": {
         "then": {
           "help": "Pokračuje, keď je hotovo."
+        },
+        "ok": {
+          "label": "Hotovo",
+          "help": "Hotovo: áno alebo nie."
+        }
+      },
+      "params": {
+        "minx": {
+          "label": "Min X",
+          "help": "Číslo od -4096 do 4096."
+        },
+        "miny": {
+          "label": "Min Y",
+          "help": "Číslo od -4096 do 4096."
+        },
+        "minz": {
+          "label": "Min Z",
+          "help": "Číslo od -4096 do 4096."
+        },
+        "maxx": {
+          "label": "Max X",
+          "help": "Číslo od -4096 do 4096."
+        },
+        "maxy": {
+          "label": "Max Y",
+          "help": "Číslo od -4096 do 4096."
+        },
+        "maxz": {
+          "label": "Max Z",
+          "help": "Číslo od -4096 do 4096."
         }
       }
     },
     "col~takes_damage": {
+      "title": "Entita dostáva poškodenie",
+      "help": "Či sa dá prop alebo NPC zraniť (zap.) alebo nie (vyp.). Nie pre hráčov (pre nich je God mode).",
+      "example": "Keď sa začne kolo, spustí sa „Entita dostáva poškodenie“ a vypíše sa jeho výsledok.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -14403,15 +14675,23 @@
       "out": {
         "then": {
           "help": "Pokračuje, keď je hotovo."
+        },
+        "ok": {
+          "label": "Hotovo",
+          "help": "Hotovo: áno alebo nie."
         }
       },
       "params": {
         "on": {
+          "label": "Dostáva poškodenie",
           "help": "Zapnuté alebo vypnuté."
         }
       }
     },
     "col~health": {
+      "title": "Zdravie entity",
+      "help": "Zdravie entity (prop, NPC, tvor, hráč).",
+      "example": "Keď sa začne kolo, prečíta sa „Zdravie entity“ a vypíše sa do konzoly servera.",
       "in": {
         "ent": {
           "label": "Entita",
@@ -14426,6 +14706,9 @@
       }
     },
     "col~set_health": {
+      "title": "Nastaviť zdravie entity",
+      "help": "Nastaví zdravie propu alebo NPC (aspoň 1; na zničenie použi jeho vlastné poškodenie alebo odstránenie). Nie pre hráčov (pre nich je „Nastaviť zdravie“).",
+      "example": "Keď sa začne kolo, spustí sa „Nastaviť zdravie entity“ a vypíše sa jeho výsledok.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -14442,15 +14725,23 @@
       "out": {
         "then": {
           "help": "Pokračuje, keď je hotovo."
+        },
+        "ok": {
+          "label": "Hotovo",
+          "help": "Hotovo: áno alebo nie."
         }
       },
       "params": {
         "hp": {
-          "label": "Zdravie"
+          "label": "Zdravie",
+          "help": "Číslo od 1 do 1e+06. Ak do rovnomenného pinu vedie kábel, použije sa ten."
         }
       }
     },
     "vol~spawn": {
+      "title": "Spawnúť Trigger Volume",
+      "help": "Neviditeľný kváder alebo guľa, ktorá ti hovorí, kto vchádza a vychádza (Začiatok prekrytia, Koniec prekrytia). Kde: Pozícia, alebo Pri entite plus Lokálny posun (X dopredu, Y doprava, Z nahor podľa jej natočenia) - pripojený nasleduje entitu a otáča sa s ňou. Otočenie (pitch, yaw, roll) otáča kváder; guľa ho ignoruje. Veľkosť je vlastné nastavenie; Rýchlosť a Mierka neplatia (volume sa sám nehýbe). Kto sa ráta: hráči, tvory alebo čokoľvek. Kontroluje sa desaťkrát za sekundu (jedno hľadanie na volume). Názov umožní „Hráč sa dotkol“ a udalostiam prekrytia ho vybrať. Potom sa spustí hneď, nech sa stalo čokoľvek; Spawnuté alebo Zlyhalo povie čo a Dôvod zlyhania prečo (Došli sloty entít, Dosiahnutý limit: Trigger volumes naraz v Limitoch, alebo Zlý vstup: Pri entite zmizla a nie je Pozícia). Nie je pevný, takže miesto nikdy nekontroluje.",
+      "example": "Keď sa začne kolo, spustí sa „Spawnúť Trigger Volume“ a vypíše sa jeho výsledok.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -14466,6 +14757,10 @@
         "at_ent": {
           "label": "Pri entite",
           "help": "Pri entite: entita (vec v mape). Voliteľné."
+        },
+        "offset": {
+          "label": "Lokálny posun",
+          "help": "Lokálny posun: pozícia alebo smer (X, Y, Z). Voliteľné."
         }
       },
       "out": {
@@ -14481,7 +14776,8 @@
           "help": "Spustí sa, keď sa to vzdá."
         },
         "out": {
-          "label": "Entita"
+          "label": "Entita",
+          "help": "Entita: entita trigger volume (odkaz typu Trigger Volume)."
         },
         "ok": {
           "label": "Úspech",
@@ -14493,6 +14789,39 @@
         }
       },
       "params": {
+        "shape": {
+          "label": "Tvar",
+          "help": "Vyber jedno: Kváder, Guľa.",
+          "choices": {
+            "box": "Kváder",
+            "sphere": "Guľa"
+          }
+        },
+        "sx": {
+          "label": "Šírka (kváder)",
+          "help": "Číslo od 8 do 8192."
+        },
+        "sy": {
+          "label": "Hĺbka (kváder)",
+          "help": "Číslo od 8 do 8192."
+        },
+        "sz": {
+          "label": "Výška (kváder)",
+          "help": "Číslo od 8 do 8192."
+        },
+        "radius": {
+          "label": "Polomer (guľa)",
+          "help": "Číslo od 8 do 4096."
+        },
+        "filter": {
+          "label": "Kto sa ráta",
+          "help": "Vyber jedno: Hráči, Tvory, Čokoľvek.",
+          "choices": {
+            "players": "Hráči",
+            "creatures": "Tvory",
+            "any": "Čokoľvek"
+          }
+        },
         "name": {
           "label": "Názov",
           "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
@@ -14500,9 +14829,16 @@
       }
     },
     "vol~remove": {
+      "title": "Odstrániť Trigger Volume",
+      "help": "Odstráni trigger volume (kto bol vnútri, dostane Koniec prekrytia).",
+      "example": "Keď sa začne kolo, spustí sa „Odstrániť Trigger Volume“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
+        },
+        "volume": {
+          "label": "Volume",
+          "help": "Volume: entita (vec v mape). Potrebuje kábel."
         }
       },
       "out": {
@@ -14512,44 +14848,78 @@
       }
     },
     "vol~is_overlapping": {
+      "title": "Prekrýva sa",
+      "help": "Je táto entita (hráč, tvor...) práve vnútri trigger volume (a ráta ju jeho filter)?",
+      "example": "Keď sa začne kolo, prečíta sa „Prekrýva sa“ a vypíše sa do konzoly servera.",
       "in": {
+        "volume": {
+          "label": "Volume",
+          "help": "Volume: entita (vec v mape). Potrebuje kábel."
+        },
         "ent": {
           "label": "Entita",
           "help": "Entita. Potrebuje kábel."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Prekrýva sa",
+          "help": "Prekrýva sa: áno alebo nie."
+        }
       }
     },
     "vol~on_begin": {
+      "title": "Začiatok prekrytia",
+      "help": "Spustí sa, keď niečo, čo jeho filter ráta, vojde do trigger volume („Spawnúť Trigger Volume“). Názov: len volume s týmto názvom (prázdne: akýkoľvek).",
+      "example": "Node „Začiatok prekrytia“ vypíše do konzoly servera, čo dáva.",
       "out": {
         "then": {
           "help": "Pokračuje, keď je hotovo."
         },
+        "volume": {
+          "label": "Volume",
+          "help": "Volume: entita (vec v mape)."
+        },
         "who": {
-          "label": "Kto"
+          "label": "Kto",
+          "help": "Kto: entita (vec v mape)."
         }
       },
       "params": {
         "name": {
+          "label": "Názov volume",
           "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
         }
       }
     },
     "vol~on_end": {
+      "title": "Koniec prekrytia",
+      "help": "Spustí sa, keď niečo opustí trigger volume (alebo je volume odstránený, alebo to vnútri zomrelo či opustilo server). Názov: len volume s týmto názvom (prázdne: akýkoľvek).",
+      "example": "Node „Koniec prekrytia“ vypíše do konzoly servera, čo dáva.",
       "out": {
         "then": {
           "help": "Pokračuje, keď je hotovo."
         },
+        "volume": {
+          "label": "Volume",
+          "help": "Volume: entita (vec v mape)."
+        },
         "who": {
-          "label": "Kto"
+          "label": "Kto",
+          "help": "Kto: entita (vec v mape)."
         }
       },
       "params": {
         "name": {
+          "label": "Názov volume",
           "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
         }
       }
     },
     "col~on_touch": {
+      "title": "Dotyk entity",
+      "help": "Spustí sa, keď sa entita dotkne inej (propy, projektily, NPC, tvory, hráči; nie steny a podlahy sveta). Názov: len entita s týmto názvom (prázdne: akákoľvek). Prvý dotyk za N sekúnd pri každej entite (hráči stojaci na prope by sa ho dotýkali každý snímok).",
+      "example": "Node „Dotyk entity“ vypíše do konzoly servera, čo dáva.",
       "out": {
         "then": {
           "help": "Pokračuje, keď je hotovo."
@@ -14557,23 +14927,37 @@
         "entity": {
           "label": "Entita",
           "help": "Entita."
+        },
+        "other": {
+          "label": "Druhá",
+          "help": "Druhá: entita (vec v mape)."
         }
       },
       "params": {
         "name": {
+          "label": "Názov entity",
           "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
         },
         "secs": {
+          "label": "Len prvý dotyk za (sekúnd)",
           "help": "Číslo od 0,1 do 60."
         }
       }
     },
     "col~on_bullet": {
+      "title": "Zásah guľkou",
+      "help": "Spustí sa tam, kam dopadne výstrel: strelec, pozícia zásahu, normála povrchu, čo zasiahol (entita alebo Svet), zbraň a pri hráčovi kam (hlava, hruď...). Najviac raz na strelca každých N sekúnd (automatické zbrane a brokovnice by to zahltili).",
+      "example": "Node „Zásah guľkou“ vypíše do konzoly servera, čo dáva.",
       "out": {
         "then": {
           "help": "Pokračuje, keď je hotovo."
         },
+        "shooter": {
+          "label": "Strelec",
+          "help": "Strelec: hráč."
+        },
         "pos": {
+          "label": "Pozícia zásahu",
           "help": "Pozícia zásahu: pozícia alebo smer (X, Y, Z)."
         },
         "normal": {
@@ -14581,9 +14965,11 @@
           "help": "Normála: pozícia alebo smer (X, Y, Z)."
         },
         "hit": {
+          "label": "Zasiahnutá entita",
           "help": "Zasiahnutá entita: entita (vec v mape)."
         },
         "world": {
+          "label": "Zasiahnutý svet",
           "help": "Zasiahnutý svet: áno alebo nie."
         },
         "weapon": {
@@ -14594,9 +14980,18 @@
           "label": "Kam zasiahnutý",
           "help": "Kam zasiahnutý: text."
         }
+      },
+      "params": {
+        "secs": {
+          "label": "Najviac raz na strelca každých (sekúnd)",
+          "help": "Číslo od 0,05 do 10."
+        }
       }
     },
     "bots~avoid": {
+      "title": "Boti sa vyhýbajú oblasti",
+      "help": "Označí miesto, ktorému sa boti vyhýbajú: Pozícia s polomerom alebo Pri entite (ide s ňou: nosič, horiaci hráč, trigger volume; skončí, keď zmizne). Sila 1-10: od 5 v ňom nebudú stáť, pod tým ho len obchádzajú. Sekundy: 0 až do „Boti sa prestanú vyhýbať“. Ktorí boti: všetci alebo boti jedného tímu (vlastný tím nosiča sa dá vynechať). Ten istý štítok znova ho presunie alebo zmení. Mozog botov drží 32 naraz.",
+      "example": "Keď sa začne kolo, spustí sa „Boti sa vyhýbajú oblasti“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -14621,17 +15016,22 @@
           "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
         },
         "radius": {
-          "label": "Polomer"
+          "label": "Polomer",
+          "help": "Číslo od 16 do 4096."
         },
         "strength": {
           "label": "Sila",
           "help": "Číslo od 1 do 10."
         },
         "secs": {
+          "label": "Sekundy (0: do zastavenia)",
           "help": "Číslo od 0 do 3600."
         },
         "team": {
+          "label": "Ktorí boti",
+          "help": "Vyber jedno: Všetci boti, Boti T, Boti CT.",
           "choices": {
+            "all": "Všetci boti",
             "t": "Boti T",
             "ct": "Boti CT"
           }
@@ -14639,6 +15039,9 @@
       }
     },
     "bots~avoid_stop": {
+      "title": "Boti sa prestanú vyhýbať",
+      "help": "Boti sa prestanú vyhýbať miestu s týmto štítkom („Boti sa vyhýbajú oblasti“).",
+      "example": "Keď sa začne kolo, spustí sa „Boti sa prestanú vyhýbať“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -14657,6 +15060,9 @@
       }
     },
     "col~on_landed": {
+      "title": "Hráč dopadol",
+      "help": "Spustí sa, keď hráč po páde dopadne: ako rýchlo padal (j./s; nad 580 to bolí) a poškodenie pádom, ktoré za to hra dá (0 s „Bez poškodenia pádom“ alebo keď je poškodenie pádom vypnuté). Malé poskoky sa nerátajú.",
+      "example": "Node „Hráč dopadol“ vypíše do konzoly servera, čo dáva.",
       "out": {
         "then": {
           "help": "Pokračuje, keď je hotovo."
@@ -14665,6 +15071,10 @@
           "label": "Hráč",
           "help": "Hráč."
         },
+        "speed": {
+          "label": "Rýchlosť pádu",
+          "help": "Rýchlosť pádu: číslo."
+        },
         "damage": {
           "label": "Poškodenie",
           "help": "Poškodenie: číslo."
@@ -14672,11 +15082,15 @@
       },
       "params": {
         "min": {
+          "label": "Len pády rýchlejšie ako",
           "help": "Číslo od 0 do 2000."
         }
       }
     },
     "damage~deal": {
+      "title": "Spôsobiť poškodenie",
+      "help": "Zraní hráča alebo akúkoľvek entitu, ktorú sa dá zraniť (rozbitná vec, NPC, tvor), o Množstvo, ako keby to urobil Útočník: fragy, kill feed, skóre a „Hráč zranený“ / „Hráč zabitý“ sa rátajú ako obvykle. Bez Útočníka: urobil to svet. Druh je to, za čo sa to ráta (popálenie, pád...); Zóna zásahu je kam (zásah do hlavy sa v kill feede ukáže ako headshot; množstvo sa nenásobí). Vesta si vezme svoj podiel, ak nie je zapnuté Ignorovať vestu.",
+      "example": "Keď sa začne kolo, spustí sa „Spôsobiť poškodenie“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -14686,7 +15100,8 @@
           "help": "Cieľ: entita (vec v mape). Potrebuje kábel."
         },
         "attacker": {
-          "label": "Útočník"
+          "label": "Útočník",
+          "help": "Útočník: hráč. Voliteľné."
         },
         "amount": {
           "label": "Množstvo",
@@ -14704,17 +15119,45 @@
           "help": "Číslo od 0 do 10000. Ak do rovnomenného pinu vedie kábel, použije sa ten."
         },
         "kind": {
-          "label": "Druh"
+          "label": "Druh",
+          "help": "Vyber jedno: Všeobecné, Guľka, Sek (nôž), Popálenie, Výbuch, Pád, Elektrina, Rozdrvenie, Jed, Mráz.",
+          "choices": {
+            "generic": "Všeobecné",
+            "bullet": "Guľka",
+            "slash": "Sek (nôž)",
+            "burn": "Popálenie",
+            "blast": "Výbuch",
+            "fall": "Pád",
+            "shock": "Elektrina",
+            "crush": "Rozdrvenie",
+            "poison": "Jed",
+            "freeze": "Mráz"
+          }
         },
         "zone": {
-          "label": "Zóna zásahu"
+          "label": "Zóna zásahu",
+          "help": "Vyber jedno: Kamkoľvek (všeobecné), Hlava, Hruď, Brucho, Ľavá ruka, Pravá ruka, Ľavá noha, Pravá noha.",
+          "choices": {
+            "generic": "Kamkoľvek (všeobecné)",
+            "head": "Hlava",
+            "chest": "Hruď",
+            "stomach": "Brucho",
+            "leftarm": "Ľavá ruka",
+            "rightarm": "Pravá ruka",
+            "leftleg": "Ľavá noha",
+            "rightleg": "Pravá noha"
+          }
         },
         "armor": {
+          "label": "Ignorovať vestu",
           "help": "Zapnuté alebo vypnuté."
         }
       }
     },
     "ent~prop_get": {
+      "title": "Získať vlastnosť entity",
+      "help": "Prečíta vlastnosť akejkoľvek entity (prop, NPC, entita mapy, hráč): režim vykresľovania, efekt, farbu, mieru, skin, body, mierku, gravitáciu, pohyb, kolíziu, zdravie alebo rýchlosť animácie. Hodnota je číslo, ktoré hra drží (režimy vykresľovania a podobne sú očíslované ako v editore máp); Farba je červená, zelená, modrá.",
+      "example": "Keď sa začne kolo, prečíta sa „Získať vlastnosť entity“ a vypíše sa do konzoly servera.",
       "in": {
         "ent": {
           "label": "Entita",
@@ -14727,11 +15170,35 @@
           "help": "Hodnota: číslo."
         },
         "color": {
-          "label": "Farba"
+          "label": "Farba",
+          "help": "Farba: pozícia alebo smer (X, Y, Z)."
+        }
+      },
+      "params": {
+        "field": {
+          "label": "Vlastnosť",
+          "help": "Vyber jedno: Režim vykresľovania, Efekt vykresľovania, Farba, Miera vykresľovania (0-255), Skin, Body (submodel), Mierka (sprity, modely), Gravitácia, Pohyb, Kolízia, Zdravie, Rýchlosť animácie.",
+          "choices": {
+            "rendermode": "Režim vykresľovania",
+            "renderfx": "Efekt vykresľovania",
+            "color": "Farba",
+            "amount": "Miera vykresľovania (0-255)",
+            "skin": "Skin",
+            "body": "Body (submodel)",
+            "scale": "Mierka (sprity, modely)",
+            "gravity": "Gravitácia",
+            "movetype": "Pohyb",
+            "solid": "Kolízia",
+            "health": "Zdravie",
+            "framerate": "Rýchlosť animácie"
+          }
         }
       }
     },
     "ent~prop_set": {
+      "title": "Nastaviť vlastnosť entity",
+      "help": "Zmení vlastnosť akejkoľvek entity: režim vykresľovania, efekt a farbu (aby propy a NPC mohli žiariť alebo miznúť), mieru, skin, body, mierku, gravitáciu, pohyb, kolíziu, zdravie alebo rýchlosť animácie. Hodnota je pre číselné vlastnosti; Výber pre pomenované (režim vykresľovania, efekt, pohyb, kolízia); Farba pre farbu. Hráči: vykresľovanie, farba, skin, body, gravitácia a zdravie tu fungujú; pohyb a kolízia im zostávajú (použi Noclip, Zmraziť).",
+      "example": "Keď sa začne kolo, spustí sa „Nastaviť vlastnosť entity“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -14745,7 +15212,8 @@
           "help": "Hodnota: číslo. Nechaj prázdne a použije sa nastavenie."
         },
         "color": {
-          "label": "Farba"
+          "label": "Farba",
+          "help": "Farba: pozícia alebo smer (X, Y, Z). Voliteľné."
         }
       },
       "out": {
@@ -14754,8 +15222,58 @@
         }
       },
       "params": {
+        "field": {
+          "label": "Vlastnosť",
+          "help": "Vyber jedno: Režim vykresľovania, Efekt vykresľovania, Farba, Miera vykresľovania (0-255), Skin, Body (submodel), Mierka (sprity, modely), Gravitácia, Pohyb, Kolízia, Zdravie, Rýchlosť animácie.",
+          "choices": {
+            "rendermode": "Režim vykresľovania",
+            "renderfx": "Efekt vykresľovania",
+            "color": "Farba",
+            "amount": "Miera vykresľovania (0-255)",
+            "skin": "Skin",
+            "body": "Body (submodel)",
+            "scale": "Mierka (sprity, modely)",
+            "gravity": "Gravitácia",
+            "movetype": "Pohyb",
+            "solid": "Kolízia",
+            "health": "Zdravie",
+            "framerate": "Rýchlosť animácie"
+          }
+        },
         "value": {
-          "label": "Hodnota"
+          "label": "Hodnota",
+          "help": "Číslo od -10000 do 10000. Ak do rovnomenného pinu vedie kábel, použije sa ten."
+        },
+        "pick": {
+          "label": "Výber",
+          "help": "Vyber jedno: Režim vykresľovania: Normálny, Režim vykresľovania: Farba, Režim vykresľovania: Textúra (priehľadná), Režim vykresľovania: Žiara (sprity), Režim vykresľovania: Pevný (výrez), Režim vykresľovania: Additive (jasný, priehľadný), Efekt: Žiadny, Efekt: Pulz, Efekt: Rýchly pulz, Efekt: Pomalé miznutie, Efekt: Stroboskop, Efekt: Blikanie a ďalšie (13).",
+          "choices": {
+            "normal": "Režim vykresľovania: Normálny",
+            "color": "Režim vykresľovania: Farba",
+            "texture": "Režim vykresľovania: Textúra (priehľadná)",
+            "glow": "Režim vykresľovania: Žiara (sprity)",
+            "solid": "Režim vykresľovania: Pevný (výrez)",
+            "additive": "Režim vykresľovania: Additive (jasný, priehľadný)",
+            "fx_none": "Efekt: Žiadny",
+            "fx_pulse": "Efekt: Pulz",
+            "fx_pulsefast": "Efekt: Rýchly pulz",
+            "fx_fadeslow": "Efekt: Pomalé miznutie",
+            "fx_strobe": "Efekt: Stroboskop",
+            "fx_flicker": "Efekt: Blikanie",
+            "fx_hologram": "Efekt: Hologram",
+            "fx_glowshell": "Efekt: Žiarivý obal",
+            "fx_distort": "Efekt: Skreslenie",
+            "mv_none": "Pohyb: Žiadny (zostane na mieste)",
+            "mv_toss": "Pohyb: Padá",
+            "mv_bounce": "Pohyb: Padá a odráža sa",
+            "mv_fly": "Pohyb: Lieta (bez gravitácie)",
+            "mv_flymissile": "Pohyb: Lieta, naráža do vecí",
+            "mv_noclip": "Pohyb: Cez steny",
+            "mv_step": "Pohyb: Kráča po podlahe",
+            "so_not": "Kolízia: Nepevná",
+            "so_trigger": "Kolízia: Len dotyk",
+            "so_box": "Kolízia: Pevná"
+          }
         },
         "r": {
           "label": "Červená",
@@ -14772,6 +15290,9 @@
       }
     },
     "msg~big_hud": {
+      "title": "Veľký text v HUD",
+      "help": "Veľký text na obrazovke (director HUD: väčší ako text v HUD, vlastné sloty), jednému hráčovi alebo všetkým, na pozícii (X a Y od 0 do 1; -1 na stred), vo farbe, s efektom, na niekoľko sekúnd. Zapojená Hodnota sa pridá za text.",
+      "example": "Keď sa začne kolo, spustí sa „Veľký text v HUD“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -14795,6 +15316,14 @@
           "label": "Text",
           "help": "Text: písmená, číslice, medzery a bežná interpunkcia."
         },
+        "x": {
+          "label": "X (-1: stred)",
+          "help": "Číslo od -1 do 1."
+        },
+        "y": {
+          "label": "Y (-1: stred)",
+          "help": "Číslo od -1 do 1."
+        },
         "r": {
           "label": "Červená",
           "help": "Číslo od 0 do 255."
@@ -14807,12 +15336,25 @@
           "label": "Modrá",
           "help": "Číslo od 0 do 255."
         },
+        "effect": {
+          "label": "Efekt",
+          "help": "Vyber jedno: Objavenie a zmiznutie, Blikanie, Písanie.",
+          "choices": {
+            "fade": "Objavenie a zmiznutie",
+            "flicker": "Blikanie",
+            "type": "Písanie"
+          }
+        },
         "seconds": {
-          "label": "Sekundy"
+          "label": "Sekundy",
+          "help": "Číslo od 0,5 do 30."
         }
       }
     },
     "msg~color_chat": {
+      "title": "Farebný chat",
+      "help": "Riadok do chatu vo farbe, jednému hráčovi alebo všetkým: najprv zelený Štítok (prázdne: žiadny), potom text vo farbe tímu (červená, modrá, sivá alebo farba hráča zapojeného do „Farba hráča“), zelenou alebo obvyklou žltou. Zapojená Hodnota sa pridá za text; farebné kódy v mene alebo texte hráča nikdy neprejdú.",
+      "example": "Keď sa začne kolo, spustí sa „Farebný chat“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -14824,6 +15366,10 @@
         "value": {
           "label": "Hodnota",
           "help": "Hodnota. Voliteľné."
+        },
+        "of": {
+          "label": "Farba hráča",
+          "help": "Farba hráča: hráč. Voliteľné."
         }
       },
       "out": {
@@ -14842,13 +15388,22 @@
         },
         "color": {
           "label": "Farba",
+          "help": "Vyber jedno: Farba jeho tímu, Červená (terorista), Modrá (protiterorista), Sivá, Zelená, Žltá (normálna).",
           "choices": {
-            "green": "Zelená"
+            "team": "Farba jeho tímu",
+            "red": "Červená (terorista)",
+            "blue": "Modrá (protiterorista)",
+            "gray": "Sivá",
+            "green": "Zelená",
+            "normal": "Žltá (normálna)"
           }
         }
       }
     },
     "player~move_state": {
+      "title": "Stav pohybu hráča",
+      "help": "Čo hráč robí nohami: na zemi, krčí sa, vo vode (a ako hlboko: 0 sucho, 1 nohy, 2 pás, 3 pod vodou), na rebríku, a ako rýchlo (po zemi a hore či dole: pád je záporný).",
+      "example": "Keď sa hráč spawne, prečíta sa „Stav pohybu hráča“ a vypíše sa do konzoly servera.",
       "in": {
         "player": {
           "label": "Hráč",
@@ -14864,13 +15419,32 @@
           "label": "Krčí sa",
           "help": "Krčí sa: áno alebo nie."
         },
+        "water": {
+          "label": "Vo vode",
+          "help": "Vo vode: áno alebo nie."
+        },
+        "level": {
+          "label": "Hĺbka vody",
+          "help": "Hĺbka vody: číslo."
+        },
+        "ladder": {
+          "label": "Na rebríku",
+          "help": "Na rebríku: áno alebo nie."
+        },
         "speed": {
           "label": "Rýchlosť",
           "help": "Rýchlosť: číslo."
+        },
+        "vspeed": {
+          "label": "Zvislá rýchlosť",
+          "help": "Zvislá rýchlosť: číslo."
         }
       }
     },
     "player~push": {
+      "title": "Strčiť",
+      "help": "Strčí hráča alebo entitu: kam mieri, kam sa pozerá (vodorovne), podľa zapojeného Smeru, od Bodu alebo kolmo nahor, Silou (j./s). Pridať zachová ich rýchlosť a pripočíta k nej; Nahradiť ju nastaví. Nadvihnutie pridá trochu ťahu nahor, aby ľudí na zemi nedržalo trenie. Jump pady, dashe, odhodenie.",
+      "example": "Keď sa začne kolo, spustí sa „Strčiť“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -14883,8 +15457,13 @@
           "label": "Smer",
           "help": "Smer: pozícia alebo smer (X, Y, Z). Voliteľné."
         },
+        "point": {
+          "label": "Od bodu",
+          "help": "Od bodu: pozícia alebo smer (X, Y, Z). Voliteľné."
+        },
         "strength": {
-          "label": "Sila"
+          "label": "Sila",
+          "help": "Sila: číslo. Nechaj prázdne a použije sa nastavenie."
         }
       },
       "out": {
@@ -14893,18 +15472,39 @@
         }
       },
       "params": {
+        "along": {
+          "label": "Smerom",
+          "help": "Vyber jedno: Kam mieri, Kam sa pozerá (vodorovne), Smer, Od Bodu, Kolmo nahor.",
+          "choices": {
+            "aim": "Kam mieri",
+            "facing": "Kam sa pozerá (vodorovne)",
+            "dir": "Smer",
+            "away": "Od Bodu",
+            "up": "Kolmo nahor"
+          }
+        },
         "strength": {
-          "label": "Sila"
+          "label": "Sila",
+          "help": "Číslo od 0 do 3000. Ak do rovnomenného pinu vedie kábel, použije sa ten."
         },
         "lift": {
+          "label": "Nadvihnutie",
           "help": "Číslo od 0 do 1000."
         },
         "how": {
-          "label": "Ako"
+          "label": "Ako",
+          "help": "Vyber jedno: Pridať k rýchlosti, Nahradiť rýchlosť.",
+          "choices": {
+            "add": "Pridať k rýchlosti",
+            "replace": "Nahradiť rýchlosť"
+          }
         }
       }
     },
     "player~jump_rules": {
+      "title": "Pravidlá skákania",
+      "help": "Pravidlá skákania pre hráča (alebo všetkých): zakázať skákanie alebo krčenie, skoky navyše vo vzduchu (double jump a viac) a automatický bunny hop (drž skok a skáčeš bez spomalenia). Ich vlastná hra predpovedá štandardné pohyby, takže zakázaný skok môže na ich obrazovke vyzerať ako malý poskok.",
+      "example": "Keď sa začne kolo, spustí sa „Pravidlá skákania“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -14921,29 +15521,50 @@
       },
       "params": {
         "nojump": {
+          "label": "Zakázať skákanie",
           "help": "Zapnuté alebo vypnuté."
         },
         "noduck": {
+          "label": "Zakázať krčenie",
           "help": "Zapnuté alebo vypnuté."
         },
         "air": {
+          "label": "Skoky navyše vo vzduchu",
           "help": "Číslo od 0 do 10."
         },
+        "power": {
+          "label": "Sila skoku vo vzduchu",
+          "help": "Číslo od 100 do 1000."
+        },
         "bhop": {
+          "label": "Automatický bunny hop",
           "help": "Zapnuté alebo vypnuté."
         },
         "reset_death": {
+          "label": "Späť na normál po smrti",
           "help": "Zapnuté alebo vypnuté."
         },
         "reset_round": {
+          "label": "Späť na normál v novom kole",
           "help": "Zapnuté alebo vypnuté."
         }
       }
     },
     "event~grenade_thrown": {
+      "title": "Granát hodený",
+      "help": "Spustí sa, keď hráč hodí granát: kto, granát (entita: funguje naň „Nastaviť roznetku granátu“, „Strčiť“, „Odstrániť entitu“), aký druh a kde. Typ: len ten druh.",
+      "example": "Node „Granát hodený“ vypíše do konzoly servera, čo dáva.",
       "out": {
         "then": {
           "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Kto hodil",
+          "help": "Kto hodil: hráč."
+        },
+        "grenade": {
+          "label": "Granát",
+          "help": "Granát: entita (vec v mape)."
         },
         "kind": {
           "label": "Druh",
@@ -14956,14 +15577,32 @@
       },
       "params": {
         "type": {
-          "label": "Typ"
+          "label": "Typ",
+          "help": "Vyber jedno: Akýkoľvek granát, Granát HE, Oslepujúci granát, Dymový granát.",
+          "choices": {
+            "any": "Akýkoľvek granát",
+            "he": "Granát HE",
+            "flash": "Oslepujúci granát",
+            "smoke": "Dymový granát"
+          }
         }
       }
     },
     "event~grenade_exploded": {
+      "title": "Granát vybuchol",
+      "help": "Spustí sa, keď hodený granát vybuchne (smoke, keď začne dymiť): kto ho hodil, granát, aký druh a kde. Typ: len ten druh.",
+      "example": "Node „Granát vybuchol“ vypíše do konzoly servera, čo dáva.",
       "out": {
         "then": {
           "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Kto hodil",
+          "help": "Kto hodil: hráč."
+        },
+        "grenade": {
+          "label": "Granát",
+          "help": "Granát: entita (vec v mape)."
         },
         "kind": {
           "label": "Druh",
@@ -14976,14 +15615,28 @@
       },
       "params": {
         "type": {
-          "label": "Typ"
+          "label": "Typ",
+          "help": "Vyber jedno: Akýkoľvek granát, Granát HE, Oslepujúci granát, Dymový granát.",
+          "choices": {
+            "any": "Akýkoľvek granát",
+            "he": "Granát HE",
+            "flash": "Oslepujúci granát",
+            "smoke": "Dymový granát"
+          }
         }
       }
     },
     "ent~grenade_fuse": {
+      "title": "Nastaviť roznetku granátu",
+      "help": "Za koľko sekúnd odteraz hodený granát vybuchne (0: hneď). Čokoľvek, čo nie je hodený granát, zostane bez zmeny.",
+      "example": "Keď sa začne kolo, spustí sa „Nastaviť roznetku granátu“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
+        },
+        "grenade": {
+          "label": "Granát",
+          "help": "Granát: entita (vec v mape). Potrebuje kábel."
         },
         "secs": {
           "label": "Sekundy",
@@ -14997,11 +15650,15 @@
       },
       "params": {
         "secs": {
-          "label": "Sekundy"
+          "label": "Sekundy",
+          "help": "Číslo od 0 do 60. Ak do rovnomenného pinu vedie kábel, použije sa ten."
         }
       }
     },
     "ent~play_anim": {
+      "title": "Prehrať animáciu",
+      "help": "Prehrá animáciu (sekvenciu jej modelu, podľa názvu alebo čísla) na prope, NPC alebo akejkoľvek entite s modelom, rýchlosťou (1 normálna), od začiatku alebo nie; Slučka prehrá jednorazovú animáciu znova každých Dĺžka sekúnd (slučkové sa opakujú samy). Hráčov, tvory a NPC, ktoré chodia, animuje hra a prepnú sa späť.",
+      "example": "Keď sa začne kolo, spustí sa „Prehrať animáciu“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -15009,6 +15666,10 @@
         "ent": {
           "label": "Entita",
           "help": "Entita. Potrebuje kábel."
+        },
+        "number": {
+          "label": "Číslo sekvencie",
+          "help": "Číslo sekvencie: číslo. Voliteľné."
         }
       },
       "out": {
@@ -15018,12 +15679,15 @@
       },
       "params": {
         "sequence": {
+          "label": "Názov sekvencie",
           "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
         },
         "rate": {
+          "label": "Rýchlosť",
           "help": "Číslo od 0 do 10."
         },
         "restart": {
+          "label": "Od začiatku",
           "help": "Zapnuté alebo vypnuté."
         },
         "loop": {
@@ -15031,11 +15695,15 @@
           "help": "Zapnuté alebo vypnuté."
         },
         "length": {
+          "label": "Dĺžka (sekúnd, pre Slučku)",
           "help": "Číslo od 0,1 do 60."
         }
       }
     },
     "ent~attach": {
+      "title": "Pripojiť k",
+      "help": "Entita (prop, sprite, NPC) bude nasledovať hráča alebo inú entitu, s posunom (X dopredu je podľa sveta, nie podľa ich natočenia), alebo na úchyte ich modelu (0 až 3) bude nasledovať ten bod. Pustí sa, keď prebehne „Odpojiť“, rodič je odstránený alebo zomrie (ak sa to požaduje) alebo je pripojená entita odstránená.",
+      "example": "Keď sa začne kolo, spustí sa „Pripojiť k“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -15043,6 +15711,14 @@
         "ent": {
           "label": "Entita",
           "help": "Entita. Potrebuje kábel."
+        },
+        "to": {
+          "label": "Rodič",
+          "help": "Rodič: entita (vec v mape). Potrebuje kábel."
+        },
+        "offset": {
+          "label": "Posun",
+          "help": "Posun: pozícia alebo smer (X, Y, Z). Voliteľné."
         }
       },
       "out": {
@@ -15051,12 +15727,27 @@
         }
       },
       "params": {
+        "point": {
+          "label": "Nasledovať",
+          "help": "Vyber jedno: Jeho pozícia (aj otáčanie), Úchyt 0, Úchyt 1, Úchyt 2, Úchyt 3.",
+          "choices": {
+            "origin": "Jeho pozícia (aj otáčanie)",
+            "a0": "Úchyt 0",
+            "a1": "Úchyt 1",
+            "a2": "Úchyt 2",
+            "a3": "Úchyt 3"
+          }
+        },
         "on_death": {
+          "label": "Pustiť, keď rodič zomrie",
           "help": "Zapnuté alebo vypnuté."
         }
       }
     },
     "ent~detach": {
+      "title": "Odpojiť",
+      "help": "Pustí entitu pripojenú cez „Pripojiť k“; zostane, kde je (alebo spadne, ak je zapnuté Spadnúť).",
+      "example": "Keď sa začne kolo, spustí sa „Odpojiť“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -15073,27 +15764,47 @@
       },
       "params": {
         "fall": {
+          "label": "Spadnúť",
           "help": "Zapnuté alebo vypnuté."
         }
       }
     },
     "event~map_fired": {
+      "title": "Pri spustení entity mapy",
+      "help": "Spustí sa, keď je pomenovaná entita mapy spustená (tlačidlom, triggerom, časovačom alebo inou entitou) alebo použitá: jej názov, entita, kto ju spustil (hráč alebo nikto) a entita, ktorá ju spustila. Názov: len tá entita (prázdne: akákoľvek pomenovaná). Logika mapy riadi režim bez ls_event.",
+      "example": "Node „Pri spustení entity mapy“ vypíše do konzoly servera, čo dáva.",
       "out": {
         "then": {
           "help": "Pokračuje, keď je hotovo."
         },
+        "name": {
+          "label": "Názov entity",
+          "help": "Názov entity: text."
+        },
         "entity": {
           "label": "Entita",
           "help": "Entita."
+        },
+        "activator": {
+          "label": "Aktivátor",
+          "help": "Aktivátor: hráč."
+        },
+        "caller": {
+          "label": "Volajúci",
+          "help": "Volajúci: entita (vec v mape)."
         }
       },
       "params": {
         "name": {
+          "label": "Názov entity",
           "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
         }
       }
     },
     "game~remove_objectives": {
+      "title": "Odstrániť ciele mapy",
+      "help": "Odstráni ciele mapy (zaškrtni ktoré): buy zóny, bombsity, rukojemníkov, záchranné zóny rukojemníkov, bezpečné zóny VIP, únikové zóny. Hra si to všimne v ďalšom kole (bomba sa nerozdá, žiadni rukojemníci na záchranu); odstránené buy zóny sa nevrátia k nákupu na spawne. Najlepšie v „Mapa sa začala“.",
+      "example": "Keď sa začne kolo, spustí sa „Odstrániť ciele mapy“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -15106,34 +15817,62 @@
       },
       "params": {
         "buy": {
+          "label": "Buy zóny",
           "help": "Zapnuté alebo vypnuté."
         },
         "bomb": {
+          "label": "Bombsity",
           "help": "Zapnuté alebo vypnuté."
         },
         "hostages": {
+          "label": "Rukojemníci",
           "help": "Zapnuté alebo vypnuté."
         },
         "rescue": {
+          "label": "Záchranné zóny",
           "help": "Zapnuté alebo vypnuté."
         },
         "vip": {
+          "label": "Bezpečné zóny VIP",
           "help": "Zapnuté alebo vypnuté."
         },
         "escape": {
+          "label": "Únikové zóny",
           "help": "Zapnuté alebo vypnuté."
         }
       }
     },
     "game~map_type": {
+      "title": "Typ mapy",
+      "help": "Aký druh mapy to teraz je: bomba (de_), rukojemníci (cs_), VIP (as_), útek (es_) alebo iný, podľa toho, čo v nej je; a každý ako áno alebo nie.",
+      "example": "Keď sa začne kolo, prečíta sa „Typ mapy“ a vypíše sa do konzoly servera.",
       "out": {
         "type": {
           "label": "Typ",
           "help": "Typ: text."
+        },
+        "bomb": {
+          "label": "Má bombsity",
+          "help": "Má bombsity: áno alebo nie."
+        },
+        "hostage": {
+          "label": "Má rukojemníkov",
+          "help": "Má rukojemníkov: áno alebo nie."
+        },
+        "vip": {
+          "label": "Má zónu VIP",
+          "help": "Má zónu VIP: áno alebo nie."
+        },
+        "escape": {
+          "label": "Má únikovú zónu",
+          "help": "Má únikovú zónu: áno alebo nie."
         }
       }
     },
     "event~weapon_switched": {
+      "title": "Zbraň prepnutá",
+      "help": "Spustí sa, keď hráč vytiahne zbraň (prepnutie, zobratie, ktoré ide do ruky, spawn): hráč, nová zbraň a tá predchádzajúca (krátke názvy: ak47, knife; prázdne, keď žiadna nebola) a entita zbrane.",
+      "example": "Node „Zbraň prepnutá“ vypíše do konzoly servera, čo dáva.",
       "out": {
         "then": {
           "help": "Pokračuje, keď je hotovo."
@@ -15141,10 +15880,25 @@
         "player": {
           "label": "Hráč",
           "help": "Hráč."
+        },
+        "new": {
+          "label": "Nová zbraň",
+          "help": "Nová zbraň: text."
+        },
+        "old": {
+          "label": "Stará zbraň",
+          "help": "Stará zbraň: text."
+        },
+        "weapon": {
+          "label": "Entita zbrane",
+          "help": "Entita zbrane: entita (vec v mape)."
         }
       }
     },
     "game~voice_rules": {
+      "title": "Pravidlá hlasu",
+      "help": "Kto koho počuje v hlasovom chate: všetci, len spoluhráči, mŕtvi len mŕtvych a živí len živých, alebo len tí do určitej vzdialenosti (0: akákoľvek vzdialenosť, s ostatnými pravidlami). Diváci počujú divákov. „Prepísanie hlasu“ to mení pre jedného hráča; „Umlčať hlas“ stále umlčí.",
+      "example": "Keď sa začne kolo, spustí sa „Pravidlá hlasu“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -15154,9 +15908,29 @@
         "then": {
           "help": "Pokračuje, keď je hotovo."
         }
+      },
+      "params": {
+        "who": {
+          "label": "Kto počuje",
+          "help": "Vyber jedno: Všetci počujú všetkých; Len spoluhráči; Mŕtvi s mŕtvymi, živí so živými; Spoluhráči a mŕtvi s mŕtvymi; Len do vzdialenosti.",
+          "choices": {
+            "all": "Všetci počujú všetkých",
+            "team": "Len spoluhráči",
+            "life": "Mŕtvi s mŕtvymi, živí so živými",
+            "team_life": "Spoluhráči a mŕtvi s mŕtvymi",
+            "near": "Len do vzdialenosti"
+          }
+        },
+        "dist": {
+          "label": "Do (j., 0: akákoľvek)",
+          "help": "Číslo od 0 do 8192."
+        }
       }
     },
     "player~voice_override": {
+      "title": "Prepísanie hlasu",
+      "help": "Zmení „Pravidlá hlasu“ pre jedného hráča: všetci ho počujú, nikto ho nepočuje, on počuje všetkých, alebo späť na pravidlá.",
+      "example": "Keď sa hráč spawne, spustí sa „Prepísanie hlasu“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -15170,9 +15944,24 @@
         "then": {
           "help": "Pokračuje, keď je hotovo."
         }
+      },
+      "params": {
+        "how": {
+          "label": "Prepísanie",
+          "help": "Vyber jedno: Všetci ho počujú, Nikto ho nepočuje, Počuje všetkých, Späť na pravidlá.",
+          "choices": {
+            "heard": "Všetci ho počujú",
+            "silent": "Nikto ho nepočuje",
+            "hears": "Počuje všetkých",
+            "rules": "Späť na pravidlá"
+          }
+        }
       }
     },
     "msg~radio": {
+      "title": "Prehrať rádio",
+      "help": "Prehrá jednu z rádiových hlášok alebo slov hlásateľa hry hráčovi, tímu alebo všetkým, s textom rádia v chate (ako Od, ak je zapojený hráč). Len vlastné zvuky hry: nič sa nenačítava.",
+      "example": "Keď sa začne kolo, spustí sa „Prehrať rádio“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -15182,7 +15971,8 @@
           "help": "Hráč. Voliteľné."
         },
         "from": {
-          "label": "Odkiaľ"
+          "label": "Odkiaľ",
+          "help": "Od: hráč. Voliteľné."
         }
       },
       "out": {
@@ -15191,29 +15981,83 @@
         }
       },
       "params": {
+        "line": {
+          "label": "Hláška",
+          "help": "Vyber jedno: Go go go!, Team, fall back!, Stick together, team., Get in position and wait., Storm the front!, Report in, team., Affirmative / Roger that., Roger that., Enemy spotted., Need backup., Sector clear., I'm in position. a ďalšie (20).",
+          "choices": {
+            "go": "Go go go!",
+            "fallback": "Team, fall back!",
+            "sticktog": "Stick together, team.",
+            "getinpos": "Get in position and wait.",
+            "stormfront": "Storm the front!",
+            "reportin": "Report in, team.",
+            "affirm": "Affirmative / Roger that.",
+            "roger": "Roger that.",
+            "enemyspot": "Enemy spotted.",
+            "backup": "Need backup.",
+            "clear": "Sector clear.",
+            "inpos": "I'm in position.",
+            "reportingin": "Reporting in.",
+            "blow": "Get out of there, it's gonna blow!",
+            "negative": "Negative.",
+            "enemydown": "Enemy down.",
+            "coverme": "Cover me!",
+            "takepoint": "You take the point.",
+            "position": "Hold this position.",
+            "regroup": "Regroup, team.",
+            "followme": "Follow me.",
+            "takingfire": "Taking fire, need assistance!",
+            "fireinhole": "Fire in the hole!",
+            "a_terwin": "Hlásateľ: Terrorists win!",
+            "a_ctwin": "Hlásateľ: Counter-Terrorists win!",
+            "a_draw": "Hlásateľ: Round draw.",
+            "a_bombpl": "Hlásateľ: The bomb has been planted.",
+            "a_bombdef": "Hlásateľ: The bomb has been defused.",
+            "a_rescued": "Hlásateľ: All hostages have been rescued.",
+            "a_letsgo": "Hlásateľ: Let's go! (začiatok kola)",
+            "a_locknload": "Hlásateľ: Lock and load.",
+            "a_moveout": "Hlásateľ: Move out."
+          }
+        },
         "to": {
           "label": "Kam",
+          "help": "Vyber jedno: Všetci (alebo Hráč), Teroristi, Protiteroristi.",
           "choices": {
+            "all": "Všetci (alebo Hráč)",
             "t": "Teroristi",
             "ct": "Protiteroristi"
           }
         },
         "text": {
+          "label": "Ukázať text rádia",
           "help": "Zapnuté alebo vypnuté."
         }
       }
     },
     "player~in_zone": {
+      "title": "V zóne mapy",
+      "help": "Je hráč práve v jednej zo zón mapy: buy zóna, bombsite, záchranná zóna rukojemníkov, úniková zóna alebo bezpečná zóna VIP (vlastné zóny mapy, ako ich vidí hra).",
+      "example": "Keď sa hráč spawne, prečíta sa „V zóne mapy“ a vypíše sa do konzoly servera.",
       "in": {
         "player": {
           "label": "Hráč",
           "help": "Hráč. Potrebuje kábel."
         }
       },
+      "out": {
+        "out": {
+          "label": "V nej",
+          "help": "V nej: áno alebo nie."
+        }
+      },
       "params": {
         "zone": {
           "label": "Zóna",
+          "help": "Vyber jedno: Buy zóna, Bombsite, Záchranná zóna rukojemníkov, Úniková zóna, Bezpečná zóna VIP.",
           "choices": {
+            "buy": "Buy zóna",
+            "bomb": "Bombsite",
+            "rescue": "Záchranná zóna rukojemníkov",
             "escape": "Úniková zóna",
             "vip": "Bezpečná zóna VIP"
           }
@@ -15221,6 +16065,9 @@
       }
     },
     "event~zone_enter": {
+      "title": "Vstup do zóny mapy",
+      "help": "Spustí sa, keď živý hráč vojde do jednej zo zón mapy (kontroluje sa štyrikrát za sekundu).",
+      "example": "Node „Vstup do zóny mapy“ vypíše do konzoly servera, čo dáva.",
       "out": {
         "then": {
           "help": "Pokračuje, keď je hotovo."
@@ -15233,7 +16080,11 @@
       "params": {
         "zone": {
           "label": "Zóna",
+          "help": "Vyber jedno: Buy zóna, Bombsite, Záchranná zóna rukojemníkov, Úniková zóna, Bezpečná zóna VIP.",
           "choices": {
+            "buy": "Buy zóna",
+            "bomb": "Bombsite",
+            "rescue": "Záchranná zóna rukojemníkov",
             "escape": "Úniková zóna",
             "vip": "Bezpečná zóna VIP"
           }
@@ -15241,6 +16092,9 @@
       }
     },
     "event~zone_leave": {
+      "title": "Odchod zo zóny mapy",
+      "help": "Spustí sa, keď živý hráč vyjde z jednej zo zón mapy (kontroluje sa štyrikrát za sekundu).",
+      "example": "Node „Odchod zo zóny mapy“ vypíše do konzoly servera, čo dáva.",
       "out": {
         "then": {
           "help": "Pokračuje, keď je hotovo."
@@ -15253,7 +16107,11 @@
       "params": {
         "zone": {
           "label": "Zóna",
+          "help": "Vyber jedno: Buy zóna, Bombsite, Záchranná zóna rukojemníkov, Úniková zóna, Bezpečná zóna VIP.",
           "choices": {
+            "buy": "Buy zóna",
+            "bomb": "Bombsite",
+            "rescue": "Záchranná zóna rukojemníkov",
             "escape": "Úniková zóna",
             "vip": "Bezpečná zóna VIP"
           }
@@ -15261,6 +16119,9 @@
       }
     },
     "msg~info_window": {
+      "title": "Ukázať informačné okno",
+      "help": "Otvorí hráčovi informačné okno hry (to, ktoré používa správa dňa servera), s nadpisom a textom: Text odtiaľto, potom akýkoľvek zapojený Text (z dátovej tabuľky alebo z „Formátovať text“). [br] začne nový riadok, [b]...[b] dá slová tučne. Len obyčajný text: nikdy webová stránka ani odkaz.",
+      "example": "Keď sa hráč spawne, spustí sa „Ukázať informačné okno“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -15268,6 +16129,10 @@
         "player": {
           "label": "Hráč",
           "help": "Hráč. Potrebuje kábel."
+        },
+        "more": {
+          "label": "Text",
+          "help": "Text. Voliteľné."
         }
       },
       "out": {
@@ -15287,6 +16152,9 @@
       }
     },
     "npc~move_to": {
+      "title": "NPC: Ísť k",
+      "help": "Pošle NPC hneď pešo (alebo behom) k entite alebo bodu, po navigácii botov mapy (rovno, keď ju mapa nemá), čelom tam, kam ide. Dorazilo sa spustí, keď tam dôjde, Zlyhalo, keď nemôže (žiadna cesta, zaseknutie alebo príliš dlho). Potom sa vráti k tomu, čo robilo, alebo tam zostane.",
+      "example": "Keď sa začne kolo, spustí sa „NPC: Ísť k“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -15298,11 +16166,19 @@
         "to": {
           "label": "K entite",
           "help": "K entite: entita (vec v mape). Voliteľné."
+        },
+        "pos": {
+          "label": "Alebo bod",
+          "help": "Alebo bod: pozícia alebo smer (X, Y, Z)."
         }
       },
       "out": {
         "then": {
           "help": "Pokračuje, keď je hotovo."
+        },
+        "arrived": {
+          "label": "Dorazilo",
+          "help": "Spustí sa, keď tam dôjde."
         },
         "failed": {
           "label": "Zlyhalo",
@@ -15311,14 +16187,23 @@
       },
       "params": {
         "speed": {
-          "label": "Rýchlosť"
+          "label": "Rýchlosť",
+          "help": "Vyber jedno: Chôdza, Beh.",
+          "choices": {
+            "walk": "Chôdza",
+            "run": "Beh"
+          }
         },
         "stay": {
+          "label": "Potom tam zostať",
           "help": "Zapnuté alebo vypnuté."
         }
       }
     },
     "npc~follow_path": {
+      "title": "NPC: Ísť po trase",
+      "help": "Pošle NPC po bodoch v poradí: pole pozícií alebo reťaz path_track mapy podľa jeho prvého názvu. Na bode sa spustí pri každom, Dokončené na konci (so Slučkou nikdy), Zlyhalo, keď sa na trasu nedostane. Potom sa vráti k tomu, čo robilo, alebo tam zostane.",
+      "example": "Keď sa začne kolo, spustí sa „NPC: Ísť po trase“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -15326,11 +16211,19 @@
         "npc": {
           "label": "NPC",
           "help": "NPC: entita (vec v mape). Potrebuje kábel."
+        },
+        "points": {
+          "label": "Body",
+          "help": "Body: zoznam pozícií alebo smerov (X, Y, Z). Voliteľné."
         }
       },
       "out": {
         "then": {
           "help": "Pokračuje, keď je hotovo."
+        },
+        "point": {
+          "label": "Na bode",
+          "help": "Spustí sa na každom bode, kam dôjde."
         },
         "finished": {
           "label": "Dokončené",
@@ -15343,21 +16236,31 @@
       },
       "params": {
         "track": {
+          "label": "Alebo path_track (prvý názov)",
           "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
         },
         "speed": {
-          "label": "Rýchlosť"
+          "label": "Rýchlosť",
+          "help": "Vyber jedno: Chôdza, Beh.",
+          "choices": {
+            "walk": "Chôdza",
+            "run": "Beh"
+          }
         },
         "loop": {
           "label": "Slučka",
           "help": "Zapnuté alebo vypnuté."
         },
         "stay": {
+          "label": "Zostať na konci",
           "help": "Zapnuté alebo vypnuté."
         }
       }
     },
     "npc~stop": {
+      "title": "NPC: Zastaviť",
+      "help": "Zastaví „NPC: Ísť k“ alebo „NPC: Ísť po trase“ tam, kde NPC je (nespustí sa Dorazilo ani Zlyhalo); vráti sa k tomu, čo robilo, alebo zostane.",
+      "example": "Keď sa začne kolo, spustí sa „NPC: Zastaviť“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -15374,11 +16277,15 @@
       },
       "params": {
         "stay": {
+          "label": "Zostať tam",
           "help": "Zapnuté alebo vypnuté."
         }
       }
     },
     "game~round_end_rules": {
+      "title": "Pravidlá konca kola",
+      "help": "Zabráni tomu, aby kolá končili samy od seba: keď je tím vyhladený, keď vyprší čas, alebo oboje („Ukončiť kolo“ je potom jediný spôsob, ako kolo skončí). Končiť ako obvykle to vráti; nový režim začína ako obvykle.",
+      "example": "Keď sa začne kolo, spustí sa „Pravidlá konca kola“.",
       "in": {
         "exec": {
           "help": "Spustí tento node."
@@ -15388,9 +16295,24 @@
         "then": {
           "help": "Pokračuje, keď je hotovo."
         }
+      },
+      "params": {
+        "rule": {
+          "label": "Kolá nekončia, keď",
+          "help": "Vyber jedno: (Končiť ako obvykle), Tím je vyhladený, Vyprší čas, Oboje (končí ich len „Ukončiť kolo“).",
+          "choices": {
+            "normal": "(Končiť ako obvykle)",
+            "elim": "Tím je vyhladený",
+            "time": "Vyprší čas",
+            "both": "Oboje (končí ich len „Ukončiť kolo“)"
+          }
+        }
       }
     },
     "player~has_flag": {
+      "title": "Má admin flag",
+      "help": "Má hráč tento admin flag (zo zoznamu adminov servera): kick, ban, zmena mapy, vlastná úroveň a tak ďalej.",
+      "example": "Keď sa hráč spawne, prečíta sa „Má admin flag“ a vypíše sa do konzoly servera.",
       "in": {
         "player": {
           "label": "Hráč",
@@ -15401,6 +16323,26 @@
         "out": {
           "label": "Má",
           "help": "Má: áno alebo nie."
+        }
+      },
+      "params": {
+        "flag": {
+          "label": "Flag",
+          "help": "Vyber jedno: Imunita (a), Rezervovaný slot (b), Kick (c), Ban (d), Slay a slap (e), Zmena mapy (f), Zmena nastavení (g), Config servera (h), Admin chat (i), Spúšťanie hlasovaní (j), Heslo servera (k), RCON (l) a ďalšie (9).",
+          "choices": {
+            "a": "Imunita (a)",
+            "b": "Rezervovaný slot (b)",
+            "c": "Kick (c)",
+            "d": "Ban (d)",
+            "e": "Slay a slap (e)",
+            "f": "Zmena mapy (f)",
+            "g": "Zmena nastavení (g)",
+            "h": "Config servera (h)",
+            "i": "Admin chat (i)",
+            "j": "Spúšťanie hlasovaní (j)",
+            "k": "Heslo servera (k)",
+            "l": "RCON (l)"
+          }
         }
       }
     },
@@ -15927,6 +16869,9 @@
           "label": "Hráč",
           "help": "Hráč. Voliteľné."
         },
+        "volume": {
+          "label": "Volume"
+        },
         "sound": {
           "label": "Zvuk",
           "help": "Zvuk. Nechaj prázdne a použije sa nastavenie."
@@ -15948,6 +16893,9 @@
         "sound": {
           "label": "Zvuk",
           "help": "Vyberá sa z vlastných častí tohto režimu. Ak do rovnomenného pinu vedie kábel, použije sa ten."
+        },
+        "volume": {
+          "label": "Volume"
         }
       }
     },
@@ -15964,6 +16912,9 @@
           "label": "Na pozícii",
           "help": "Na pozícii: pozícia alebo smer (X, Y, Z). Voliteľné."
         },
+        "volume": {
+          "label": "Volume"
+        },
         "sound": {
           "label": "Zvuk",
           "help": "Zvuk. Nechaj prázdne a použije sa nastavenie."
@@ -15978,6 +16929,9 @@
         "sound": {
           "label": "Zvuk",
           "help": "Vyberá sa z vlastných častí tohto režimu. Ak do rovnomenného pinu vedie kábel, použije sa ten."
+        },
+        "volume": {
+          "label": "Volume"
         },
         "falloff": {
           "choices": {
@@ -15991,6 +16945,9 @@
         "exec": {
           "help": "Spustí tento node."
         },
+        "volume": {
+          "label": "Volume"
+        },
         "sound": {
           "label": "Zvuk",
           "help": "Zvuk. Nechaj prázdne a použije sa nastavenie."
@@ -16005,6 +16962,9 @@
         "sound": {
           "label": "Zvuk",
           "help": "Vyberá sa z vlastných častí tohto režimu. Ak do rovnomenného pinu vedie kábel, použije sa ten."
+        },
+        "volume": {
+          "label": "Volume"
         },
         "falloff": {
           "choices": {
@@ -16022,6 +16982,9 @@
           "label": "Na pozícii",
           "help": "Na pozícii: pozícia alebo smer (X, Y, Z). Voliteľné."
         },
+        "volume": {
+          "label": "Volume"
+        },
         "sound": {
           "label": "Zvuk",
           "help": "Zvuk. Nechaj prázdne a použije sa nastavenie."
@@ -16036,6 +16999,9 @@
         "sound": {
           "label": "Zvuk",
           "help": "Vyberá sa z vlastných častí tohto režimu. Ak do rovnomenného pinu vedie kábel, použije sa ten."
+        },
+        "volume": {
+          "label": "Volume"
         },
         "falloff": {
           "choices": {
@@ -16871,6 +17837,13 @@
         "alpha": {
           "label": "Alfa",
           "help": "Číslo od -100 do 100. Ak do rovnomenného pinu vedie kábel, použije sa ten."
+        }
+      }
+    },
+    "vec~to_angles": {
+      "out": {
+        "out": {
+          "help": "Uhly: uhly v stupňoch (pitch, yaw, roll)."
         }
       }
     },
