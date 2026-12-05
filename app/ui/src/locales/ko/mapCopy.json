@@ -17,7 +17,7 @@
     "copyToAServer": "{{map}} 맵을 서버로 복사",
     "theMapGoesWithWhat": "맵에 필요한 것(텍스처, 하늘, 모델, 사운드, 봇 파일)도 함께 가요. 서버에 이미 있는 파일은 그대로 둬요.",
     "lookingAtYourServers": "내 서버 확인 중…",
-    "youHaveNoServersThat": "아직 설정을 마친 서버가 없어요.",
+    "youHaveNoServersThat": "아직 설치를 마친 서버가 없어요.",
     "servers": "서버",
     "hasIt": "있음",
     "notInYourGame": "게임에 없음",
@@ -51,7 +51,7 @@
     "copyMaps_other": "맵 {{count}}개 복사"
   },
   "copyNote": {
-    "playersDownloadEachMapThe": "플레이어는 맵이 처음 돌아갈 때 내려받아요. 서버에 빠른 다운로드(‘로테이션과 추가 기능 > 빠른 다운로드’)가 없으면 큰 맵 모음은 느리게 받아져요."
+    "playersDownloadEachMapThe": "플레이어는 맵이 처음 돌아갈 때 내려받아요. 서버에 빠른 다운로드(‘로테이션 & 기타 > 빠른 다운로드’)가 없으면 큰 맵 모음은 받는 데 오래 걸려요."
   },
   "cats": {
     "recentlyPlayed": "최근 플레이",

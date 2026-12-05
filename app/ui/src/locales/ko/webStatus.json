@@ -3,7 +3,7 @@
     "couldntReachTheApp": "앱에 연결할 수 없어요."
   },
   "webStatus": {
-    "theServiceMovedToPort": "서비스가 포트 {{port}}로 옮겨졌어요. Cloudflare에서 hostname이 http://localhost:{{port}}를 가리키게 하세요.",
+    "theServiceMovedToPort": "서비스가 {{port}}번 포트로 옮겨졌어요. Cloudflare에서 hostname이 http://localhost:{{port}} 주소를 가리키게 하세요.",
     "theServiceIsUpdated": "서비스를 업데이트했어요",
     "theServiceIsSetUp": "서비스를 설치했어요. HTTPS 인증서는 1분쯤 걸릴 수 있어요.",
     "theServiceIsSetUp2": "서비스를 설치했어요",
@@ -64,7 +64,7 @@
     "enterAnAddressAboveFirst": "먼저 위에 주소를 입력하세요",
     "sitesThatMayShowIt2": "표시할 수 있는 사이트",
     "onlyForShowingTheServers": "내 사이트에 서버 이름, 맵, 플레이어를 보여 줄 때만 써요. 사이트가 없으면 비워 두세요.",
-    "visitCounterCountsEachVisit": "방문자 카운터<span>내 사이트 방문을 하나하나 세요. 주소를 남기지 않고 쿠키도 쓰지 않아요. 위에 사이트가 필요해요</span>",
+    "visitCounterCountsEachVisit": "방문자 카운터<span>내 사이트 방문을 하나하나 집계해요. 주소를 남기지 않고 쿠키도 쓰지 않아요. 위에 사이트가 필요해요</span>",
     "visitCounter": "방문자 카운터",
     "savedTokensAndLinksShow": "저장된 토큰과 링크는 Loner-Strike를 실행 중인 컴퓨터에 나와요. 여기서는 바꿀 수 있어요.",
     "saveAndUpdate": "저장하고 업데이트",
@@ -87,7 +87,7 @@
   "hookField": {
     "removedWhenYouSave": "저장하면 제거돼요",
     "saved": "저장됨",
-    "webhookUrlFor": "웹훅 URL: {{what}}",
+    "webhookUrlFor": "웹후크 URL: {{what}}",
     "keep": "유지",
     "remove": "제거"
   },
@@ -96,7 +96,7 @@
     "show": "표시"
   },
   "portNote": {
-    "portInUse": "이 머신에서 포트 {{usualPort}}를 이미 쓰고 있어서 이 서버는 포트 {{port}}를 써요. Cloudflare에서는 <code>http://localhost:{{port}}</code>를 쓰세요."
+    "portInUse": "이 머신에서 {{usualPort}}번 포트를 이미 쓰고 있어서 이 서버는 {{port}}번 포트를 써요. Cloudflare에서는 <code>http://localhost:{{port}}</code> 주소를 쓰세요."
   },
   "pagesPreviews": {
     "addCloudflarePagesPreviews": "Cloudflare Pages 미리 보기 추가",

@@ -12,7 +12,7 @@
   "couldntListDemos": "데모 목록을 불러오지 못했어요.",
   "couldntLookInsideDemo": "이 데모 내용을 확인하지 못했어요.",
   "couldntReadDemo": "데모를 읽지 못했어요.",
-  "cutShort": "녹화 미완료",
+  "cutShort": "중간에 끊김",
   "delete": "{{name}} 삭제",
   "deleteAlt": "삭제",
   "deleteCantBroughtBack": "{{name}} 데모를 삭제할까요? 되돌릴 수 없어요.",

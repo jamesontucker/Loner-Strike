@@ -83,7 +83,7 @@
     "nothingUsable": "쓸 만한 답이 없어서 미리 작성된 대사를 쓰게 돼요.",
     "itWrote": "모델의 답: {{text}}",
     "experimental": "실험적",
-    "note": "AI 기반 대화: 봇이 실제 플레이어처럼 말대꾸하고 부탁을 알아들어요.",
+    "note": "AI 기반 대화: 봇이 실제 플레이어처럼 대답하고 부탁을 알아들어요.",
     "model": "모델",
     "done": "완료",
     "needsShort": "봇이 답하는 동안 약 1GB의 여유 메모리와 약간의 CPU가 필요해요.",
@@ -98,10 +98,10 @@
     "removeAskShared": "이 컴퓨터에서 {{name}} 모델을 제거할까요? 공간이 {{size}} 확보돼요. 다시 다운로드할 때까지 내 게임과 로컬 서버에서 AI 대화를 쓸 수 없어요.",
     "playNote": "여기서 플레이하는 게임용이에요. 서버마다 ‘AI & 음성’ 탭에 스위치가 따로 있어요.",
     "voiceNote": "봇 음성 명령은 바로 아래에 있어요.",
-    "messagePlaceholder": "너 봇이냐",
+    "messagePlaceholder": "너 봇임?",
     "modelChoice": "모델",
-    "tierLight": "가벼움",
-    "tierFull": "전체",
+    "tierLight": "라이트 버전",
+    "tierFull": "풀 버전",
     "tierLightInfo": "빠르고 대부분의 PC에서 돌아가요.",
     "tierFullInfo": "이야기와 대화가 더 좋지만 고사양 PC가 필요해요.",
     "recommended": "이 PC에 추천",
@@ -120,7 +120,7 @@
   "learningBatch_other": "봇이 {{map}} 맵을 학습하는 중… 남은 맵 {{count}}개.",
   "saving": "저장 중…",
   "serverChat": {
-    "note": "이 서버의 봇이 실제 플레이어처럼 말대꾸해요.",
+    "note": "이 서버의 봇이 실제 플레이어처럼 대답해요.",
     "use": "이 서버에서 AI 대화 사용",
     "off": "꺼짐",
     "linuxRunning_other": "실행 중. 봇 {{count}}명이 동시에 답할 수 있어요.",
@@ -148,7 +148,7 @@
   },
   "talking": {
     "title": "대화",
-    "note": "음성 콜은 소리로 말하는 것이고, 입력 채팅은 봇이 채팅창에 쓰는 것이에요."
+    "note": "음성 콜은 봇이 소리 내어 말하는 거고, 채팅은 봇이 채팅창에 치는 거예요."
   },
   "sections": {
     "style": "난이도 & 스타일",

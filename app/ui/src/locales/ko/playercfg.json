@@ -47,7 +47,7 @@
   "puttingBack": "되돌리는 중…",
   "rate": "레이트",
   "rateS": "rate {{rate}} · {{cl_updaterate}}/s",
-  "rawMouseInput": "로우 마우스 입력",
+  "rawMouseInput": "로우 인풋",
   "readingGamesSettings": "게임 설정 읽는 중…",
   "readsMouseDirectlyWithout": "시스템 가속 없이 마우스를 직접 읽어요",
   "replaces": "{{keyLabel}} 키를 바꿔요: {{commandWords}}.",

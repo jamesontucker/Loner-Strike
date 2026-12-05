@@ -12,7 +12,7 @@
   },
   "updates": {
     "title": "업데이트",
-    "available": "{{version}} 버전을 쓸 수 있어요.",
+    "available": "{{version}} 버전이 나왔어요.",
     "whatsNew": "새로운 기능",
     "upToDateSince": "마지막 확인 기준으로 최신 버전이에요.",
     "notChecked": "아직 확인하지 않았어요.",

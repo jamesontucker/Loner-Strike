@@ -1,5 +1,5 @@
 {
-  "aToZ": "가나다순",
+  "aToZ": "이름순",
   "added": "추가됨",
   "addedNext": "추가됨: {{name}}. 다음 맵부터 불러와요.",
   "adding": "추가하는 중…",
@@ -162,7 +162,7 @@
     "mode-shero": "레벨을 올려 슈퍼히어로(40명)를 고르세요. 봇도 히어로를 골라 능력을 써요. XP는 저장돼요",
     "mode-soccerjam": "칼 축구: 공을 상대 골대에 차 넣으세요 (봇도 공을 쫓아가 슛해요)",
     "mode-war3": "Warcraft 3: Frozen Throne - 종족, 스킬, 아이템, 궁극기. XP는 저장돼요 (SQLite)",
-    "mode-zombie": "Zombie Plague 4.3 - 인간이 감염에 맞서 버텨요. 네메시스, 서바이버, 스웜 라운드",
-    "mode-zp5": "Zombie Plague 5.0.8 - 스나이퍼, 어쌔신, 네메시스, 서바이버, 스웜, 플레이그, 아마겟돈 라운드. Zombie Escape도 포함 (ze_ 맵을 탈출 지점까지 달리기)"
+    "mode-zombie": "Zombie Plague 4.3 - 인간이 감염에 맞서 버텨요. Nemesis, Survivor, 스웜 라운드",
+    "mode-zp5": "Zombie Plague 5.0.8 - 스나이퍼, 어쌔신, Nemesis, Survivor, 스웜, 플레이그, 아마겟돈 라운드. Zombie Escape도 포함 (ze_ 맵을 탈출 지점까지 달리기)"
   }
 }

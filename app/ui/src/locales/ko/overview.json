@@ -1,7 +1,7 @@
 {
   "roofSeenAboveHides": "위에서 보면 지붕이 그 아래 방을 가려요. 봇 nav가 있으면 플레이어가 걷는 곳 위의 지붕은 빠져요. 없으면 높이를 고르세요. 그보다 높은 건 그리지 않아요.",
   "aroundMap": "맵 주변",
-  "autoTurnsPictureMap": "‘자동’은 맵이 그림을 가장 잘 채우도록 돌려요. 어느 쪽이든 게임에서는 바른 방향으로 보여요.",
+  "autoTurnsPictureMap": "‘자동’은 맵이 이미지를 가장 잘 채우도록 돌려요. 어느 쪽이든 게임에서는 바른 방향으로 보여요.",
   "black": "검정",
   "bombSites": "폭탄 설치 지점",
   "buyZones": "구매 구역",
@@ -67,7 +67,7 @@
   "newOverview": "{{map}} 맵의 새 오버뷰",
   "oldFilesKeptBak": "이전 파일은 보관되니(.bak) 되돌릴 수 있어요.",
   "overviewNow": "{{map}} 맵의 현재 오버뷰",
-  "topDownPictureSpectators": "관전자와 HLTV 시청자가 보는, 맵으로 그린 위에서 본 그림이에요.",
+  "topDownPictureSpectators": "관전자와 HLTV 시청자가 보는 탑뷰 이미지예요. 맵을 바탕으로 그려요.",
   "mapNoOverviewYet": "이 맵에는 아직 오버뷰가 없어요.",
   "putOldOverviewBackAlt": "이전 오버뷰를 되돌리려면: 아래 ‘더 보기’.",
   "turn": "방향",

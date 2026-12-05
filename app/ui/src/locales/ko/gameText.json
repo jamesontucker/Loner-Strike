@@ -69,7 +69,7 @@
   },
   "addons": {
     "hook": {
-      "name": "갈고리 훅",
+      "name": "갈고리",
       "desc": "키에 +hook 바인드"
     },
     "quakesounds": {

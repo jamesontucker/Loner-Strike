@@ -76,7 +76,7 @@ hosts, CS2 players trying the classic). Write what they say in game and on forum
 | ping | 핑 | |
 | AFK | 잠수 / AFK | |
 | cheater / hacker | 핵 사용자 / 핵쟁이 | casual 핵; wallhack 월핵, aimbot 에임핵 |
-| god mode / noclip | 무적 / noclip | |
+| god mode / noclip | 무적 / noclip | app menus keep noclip; in-game lines write 노클립 |
 | rock the vote / nominate | 맵 투표 (rtv) / 맵 추천 | rtm 모드 투표 |
 | demo | 데모 | record 데모 녹화 |
 
@@ -268,7 +268,8 @@ squad 스쿼드. rarity 일반 / 고급 / 희귀 / 영웅 / 전설. Cheats: 월�
 
 ## Key names
 
-Keys as Korean keyboards print them: Ctrl, Shift, Alt, Delete, Enter, Esc, Tab, Page Up kept; Space 스페이스바;
+Keys as Korean keyboards print them: Ctrl, Shift, Alt, Delete, Enter, Esc, Tab, Page Up kept; Space 스페이스바 (Shift+스페이스바;
+the studio namespace keeps the literal key name Space, see i18n-context/studio.md);
 mouse 마우스 왼쪽 / 오른쪽 / 가운데 버튼; wheel 마우스 휠.
 
 ## Settled while translating (2026-12-05)
@@ -318,3 +319,26 @@ Spray maker: one color / full color 단색 / 풀 컬러 · YOUR TAG 내 태그 �
 
 Not translated because a safety hook blocks shell commands containing the SSH folder path: three hostingGuide strings
 (`sshKeyBrowseToThe`, `yourSshKeyTheFile`, `trouble.notSupportedYetMakeA`) still need a Korean value.
+
+## Settled by the validation review (2026-12-05)
+
+- **Particles after placeholders**: put a noun between ("{{port}}번 포트를", "{{number}}번 카메라", "{{name}} 파일을",
+  "{{host}} 머신이", "“{{name}}” 변수를 삭제할까요?", "“{{name}}” 항목을…", cell errors "“{{text}}” 값은") or use a
+  colon form ("새 이름: {{name}}", "{{name}}: 이름이 비어 있어요."). 을(를)/이(가)/(으)로 only where nothing else reads.
+- **drag** 드래그 (드래그하세요, 드래그해서 놓기, 오른쪽 드래그). Not 끌기/끄세요/끈: they read as 끄다 "turn off".
+- **count** (the app tallies): 집계해요 / 쳐요 (counts as) / 갱신돼요. Never "세요" (reads as an order).
+- **picture / image file** 이미지 (이미지 추가, 레이더 이미지); take a picture 캡처 (캡처하기). 그림 not used.
+- Overview tab / Tools overview page 개요; **radar overview** 오버뷰 (오버뷰 있음, 오버뷰 파일).
+- host vs open: "{{game}} 게임은 켜져 있지만 아직 방을 만들지 않았어요"; the game you host 내가 방장인 게임.
+- talk back (bots) 대답하다 (not 말대꾸). Full / Light (AI model) 풀 버전 / 라이트 버전.
+- Hold USE "USE를 꾹 눌러" (press only: "USE를 눌러"). start money 시작 자금. wallbang 월뱅. grappling hook 갈고리.
+- supporter (Loner-Strike) 서포터; a server's own donors 후원자. webhook 웹후크. Cloudflare route 라우트 (its Path field stays "Path").
+- radio station 채널. Community "Try it" 바로 플레이. Take away access 권한 회수. Join (button) 참가 everywhere.
+- Direct (join method) ‘직접 연결’. progress bar 진행 표시줄. A to Z / Z to A 이름순 / 이름 역순.
+- Bot people: Ego 허세, Dry 시니컬 (Dry wit 시니컬 유머), New player 뉴비, bhop (cheat) 버니합 스크립트, AWP충 (suffix attached).
+- Studio nodes: Table 테이블 · Speed of a projectile 속력 (Velocity 속도, run speed 이동 속도) · Sparks 스파크 (불꽃 = flames) ·
+  At (entity pin) 기준 엔티티 · Keys (map key type) 키 타입 · Count (items) 개수, (times) 횟수 · Forward (distance) 앞, (Timeline
+  direction) 정방향 · Items (array) 항목 · Clear (line of sight) 막힘 없음 · "(1 on)" "(1 = 켜짐)" · On or off 켜짐 또는 꺼짐 ·
+  brand names in help text stay Latin (Counter-Strike, Condition Zero, Half-Life).
+- Lists inside one choice use · ("권총·방어구·수류탄"), since help texts list choices with commas.
+- Example lines said in game use curly “…”.

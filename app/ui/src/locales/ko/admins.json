@@ -95,9 +95,9 @@
     "couldntLoadTheBans": "밴 목록을 불러오지 못했어요."
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " 기간 밴은 서버가 재시작돼도 풀려요.",
+    "aTimedBanAlsoEnds": " 서버가 재시작되면 기간 밴도 풀려요.",
     "ban": "밴",
-    "banned": "밴함",
+    "banned": "밴됨",
     "banForMinutes_other": "{{player}} 님을 {{count}}분 밴할까요? 플레이 중이면 강퇴돼요.",
     "banForHours_other": "{{player}} 님을 {{count}}시간 밴할까요? 플레이 중이면 강퇴돼요.",
     "banForDays_other": "{{player}} 님을 {{count}}일 밴할까요? 플레이 중이면 강퇴돼요.",
@@ -178,7 +178,7 @@
     "flyThroughWallsEndsWhen": "벽을 통과해 날아다녀요. 죽거나 라운드가 재시작되면 끝나요.",
     "sayNoclipToSwitchIt": "/noclip으로 켜고 끄기",
     "nothingCanHurtThemEnds": "어떤 피해도 받지 않아요. 라운드가 재시작되면 끝나요.",
-    "sayGodToSwitchIt": "/god로 켜고 끄기",
+    "sayGodToSwitchIt": "/god으로 켜고 끄기",
     "saveASpotAndJump": "위치를 저장하고 그 맵에서 언제든 돌아가요.",
     "saySaveThenTp": "/save 다음 /tp 입력",
     "theirRoleInFrontOf": "채팅에서 이름 앞에 역할 표시: [VIP], [MOD], [ADMIN], [OWNER].",

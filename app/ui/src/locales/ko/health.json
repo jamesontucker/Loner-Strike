@@ -103,7 +103,7 @@
   "recordingIsntRecordingsFolder": "그 녹화가 더 이상 녹화 폴더에 없어요.",
   "mapAlt": "맵",
   "mapKilled_other": "{{placeOr}}: 맵이 봇 {{count}}명을 죽임",
-  "mapPictureIsntAvailable": "맵 그림을 쓸 수 없어요. 맵 파일이 이 컴퓨터에 더 이상 없거나 읽지 못했어요.",
+  "mapPictureIsntAvailable": "맵 이미지를 쓸 수 없어요. 맵 파일이 이 컴퓨터에 더 이상 없거나 읽지 못했어요.",
   "mapsOwnModePicked": "맵 전용 모드가 자동으로 선택돼요",
   "numbers": "수치",
   "simulationDidntFinish": "{{map}} 맵 시뮬레이션이 끝나지 않았어요.",

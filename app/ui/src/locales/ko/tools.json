@@ -22,11 +22,11 @@
       "blurb": "어떤 맵이든 봇과 플레이어용으로 준비해요: 빠진 것 고치기, 봇 학습, 장소 이름 붙이기, 레이더 만들기."
     },
     "personalize": {
-      "label": "개인 설정",
+      "label": "꾸미기",
       "blurb": "게임을 내 스타일로: 크로스헤어와 키, 봇 구성, 내 스프레이."
     },
     "watch": {
-      "label": "보기와 살펴보기",
+      "label": "보기 & 분석",
       "blurb": "맵을 둘러보고, 봇 경기와 데모를 보고, 텍스처와 모델을 살펴봐요."
     },
     "share": {
@@ -42,7 +42,7 @@
   "botsCount_other": "봇 {{n}}명",
   "playersCount_other": "플레이어 {{n}}명",
   "killsPart_other": " · {{n}}킬",
-  "noMapsMatch": "“{{query}}”와(과) 일치하는 맵이 없어요.",
+  "noMapsMatch": "“{{query}}” 검색 결과에 맞는 맵이 없어요.",
   "noMapsYet": "아직 맵이 없어요",
   "noRecordingsYet": "아직 녹화가 없어요",
   "notAvailable": "사용할 수 없어요.",
@@ -93,7 +93,7 @@
     },
     "radar": {
       "label": "레이더 제작기",
-      "blurb": "맵에서 바로 그려 개요를 만들어요: 관전자와 HLTV 시청자가 보는 위에서 본 그림."
+      "blurb": "맵에서 바로 그려 오버뷰를 만들어요: 관전자와 HLTV 시청자가 보는 탑뷰 이미지."
     },
     "playercfg": {
       "label": "크로스헤어 & 컨피그",
@@ -105,7 +105,7 @@
     },
     "spray": {
       "label": "스프레이 제작기",
-      "blurb": "그림, 글자, 스티커로 게임 스프레이를 만들고 게임에서 보이는 모습으로 확인해요."
+      "blurb": "이미지, 글자, 스티커로 게임 스프레이를 만들고 게임에서 보이는 모습으로 확인해요."
     },
     "map": {
       "label": "맵 뷰어",
@@ -153,9 +153,9 @@
   "computersGraphicsStoppedDrawing": "컴퓨터 그래픽이 맵 그리기를 멈췄어요. 절전 모드나 드라이버 업데이트 후에 그럴 수 있어요.",
   "systemCantShow3d": "시스템이 3D를 표시할 수 없어요",
   "lonerStrikeCouldntStart": "Loner-Strike가 이 컴퓨터에서 3D 그리기를 시작하지 못했어요. 시스템이나 그래픽 드라이버를 업데이트하면 대개 해결돼요.",
-  "dragTurnRightDrag": "끌기 회전 · 오른쪽 끌기 이동 · 스크롤 확대/축소 · 클릭 선택",
+  "dragTurnRightDrag": "드래그 회전 · 오른쪽 드래그 이동 · 스크롤 확대/축소 · 클릭 선택",
   "clickViewLookAround": "뷰를 클릭해서 둘러보기",
-  "dragMoveScrollZoom": "끌기 이동 · 스크롤 확대/축소 · 클릭 선택",
+  "dragMoveScrollZoom": "드래그 이동 · 스크롤 확대/축소 · 클릭 선택",
   "unknownMap": "알 수 없는 맵",
   "cameraOrbit": "궤도",
   "cameraFly": "비행",

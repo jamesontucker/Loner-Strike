@@ -1,6 +1,6 @@
 {
   "aBot": "봇",
-  "actionsNote": "강퇴, 밴, 음소거는 각 줄에 있어요.",
+  "actionsNote": "강퇴, 밴, 채팅 금지는 각 줄에 있어요.",
   "aka": "다른 이름: {{names}}.",
   "akaMore_other": "다른 이름: {{names}} 외 {{count}}개.",
   "all": {

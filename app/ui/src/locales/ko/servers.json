@@ -22,7 +22,7 @@
     "updatesWaitingTheirTurnAnother": "업데이트 차례 대기 중: 지금 다른 서버를 업데이트하고 있어요.",
     "updatesWaiting": "대기 중인 업데이트: {{what}}. ",
     "automaticUpdatesAreOffFor": "이 서버는 자동 업데이트가 꺼져 있어요.",
-    "theyDidntGoInBy": "3번 시도해도 자동으로 적용되지 않아서 이제 ‘업데이트’를 눌러야 해요.",
+    "theyDidntGoInBy": "3번 시도해도 자동으로 적용되지 않아서 이제 ‘지금 업데이트’를 눌러야 해요.",
     "theyGoInByThemselves": "아무도 플레이하지 않을 때 자동으로 적용돼요.",
     "uploadsOtherThanItsSettings": " 업로드(설정 제외)는 업데이트가 적용될 때까지 기다려요.",
     "updateNow": "지금 업데이트",
@@ -156,9 +156,9 @@
     "newStartOptionsAreSaved": "새 실행 옵션을 저장했어요. 재시작한 뒤 적용돼요.",
     "restartNow": "지금 재시작",
     "theServersSettingsWillBe": "서버 설정은 다음에 서버가 시작되기 전에 머신에 적용돼요.",
-    "thatStoppedTheBarShows": "중단됐어요. 이유는 바에 표시돼요.",
+    "thatStoppedTheBarShows": "중단됐어요. 이유는 진행 표시줄에 나와요.",
     "checkingWhetherTheServerIs": "서버가 실행 중인지 확인하는 중…",
-    "thisNeedsTheServerRunning": "서버가 실행 중이어야 하는데 {{host}}이(가) 응답하지 않아요.",
+    "thisNeedsTheServerRunning": "서버가 실행 중이어야 하는데 {{host}} 머신이 응답하지 않아요.",
     "thisNeedsTheServerRunning2": "서버가 실행 중이어야 해요. 소유자나 관리자가 시작할 수 있어요.",
     "thisNeedsTheServerRunning3": "서버가 실행 중이어야 해요.",
     "connectingToTheServer": "서버에 연결하는 중…",
@@ -189,7 +189,7 @@
     "addLonerStrike": "Loner-Strike 추가",
     "addingLonerStrike": "Loner-Strike 추가 중…",
     "lonerStrikeIsOnThe": "서버에 Loner-Strike가 설치됐어요",
-    "addingLonerStrikeStoppedThe": "Loner-Strike 추가가 중단됐어요. 이유는 바에 표시돼요.",
+    "addingLonerStrikeStoppedThe": "Loner-Strike 추가가 중단됐어요. 이유는 진행 표시줄에 나와요.",
     "thisServerDoesntHaveLoner": "이 서버에는 아직 Loner-Strike가 없어서 여기서는 시작, 중지, 관리자 관리만 할 수 있어요. 모드, 봇 등을 쓰려면 Loner-Strike를 추가하세요.",
     "adding": "추가하는 중…",
     "stopTheServerFirst": "먼저 서버를 중지하세요."
@@ -422,7 +422,7 @@
     "connecting": "연결하는 중…",
     "fillInTheAddressUser": "먼저 주소, 사용자, 키를 입력하세요.",
     "matchesWhatThisComputersSsh": "이 컴퓨터의 SSH에 기록된 {{host}} 정보와 일치해요.",
-    "firstTimeFingerprint": "이 컴퓨터가 {{host}}을(를) 처음 봐요. 내 머신이 맞는지 확인하려면 머신에서 <code>{{command}}</code>의 출력과 비교하세요 (호스팅 업체의 웹 콘솔에서 실행할 수 있어요). 그중 한 줄이 일치해야 해요.",
+    "firstTimeFingerprint": "이 컴퓨터는 {{host}} 머신에 처음 연결해요. 내 머신이 맞는지 확인하려면 머신에서 <code>{{command}}</code>의 출력과 비교하세요 (호스팅 업체의 웹 콘솔에서 실행할 수 있어요). 그중 한 줄이 일치해야 해요.",
     "port": "포트",
     "thePortPlayersConnectTo": "플레이어가 접속하는 포트예요. 머신의 서버마다 27015~27019 중 자기 포트가 필요해요 (27020은 HLTV용). 설치 전에 머신에서 비어 있는지 확인해요.",
     "usedOnThisMachine": "이 머신에서 사용 중: {{ports}}.",
@@ -435,7 +435,7 @@
     "setItUpLike": "구성 방식",
     "whatTheNewServerStarts": "새 서버의 초기 구성이에요. 나중에 ‘모드’ 탭에서 모드를 추가하거나 제거할 수 있어요.",
     "youCanChangeItLater": "{{note}}. 나중에 바꿀 수 있어요.",
-    "friendsOutsideYourHomeNetwork": " 집 네트워크 밖의 친구가 들어오려면 방법이 필요해요. 서버를 만든 뒤 ‘접속 허용 대상’ 탭에서 ‘직접’을 켜거나 공유기에서 포트를 여세요.",
+    "friendsOutsideYourHomeNetwork": " 집 네트워크 밖의 친구가 들어오려면 방법이 필요해요. 서버를 만든 뒤 ‘접속 허용 대상’ 탭에서 ‘직접 연결’을 켜거나 공유기에서 포트를 여세요.",
     "joinPassword": "접속 비밀번호",
     "playersTypeThisToGet": "플레이어가 들어올 때 입력하는 비밀번호예요. 비워 두면 비밀번호가 없어요. 나중에 서버 페이지에서 바꿀 수 있어요.",
     "none": "없음",
@@ -469,21 +469,21 @@
   },
   "goodPractice": {
     "runningAServerWell": "서버 잘 운영하기",
-    "keepingItSafeLettingThe": "안전하게 지키기, 맞는 사람 들이기, 일 나누기",
+    "keepingItSafeLettingThe": "안전하게 지키기, 들어올 사람만 들이기, 일 나누기",
     "runningAServer": "서버 운영",
     "keepItSafe": "안전하게 지키기",
     "updateLonerStrikeWhenIt": "Loner-Strike가 업데이트를 알리면 하세요. 수정 사항이 서버에도 적용되고, 공유하려면 양쪽 버전이 같아야 해요.",
     "neverGiveOutTheConsole": "콘솔(RCON) 비밀번호는 절대 알려 주지 마세요. 대신 ‘관리자’에서 SteamID로 게임 내 관리자를 주거나 ‘공동 관리’를 쓰세요.",
     "useAJoinPasswordFor": "비공개 게임에는 접속 비밀번호를 쓰세요. 더 이상 들어오면 안 되는 사람이 생기면 바꾸세요.",
     "onlyInstallModsMapsAnd": "모드, 맵, 플러그인은 믿을 수 있는 곳에서만 받으세요. 플러그인은 내 컴퓨터나 머신에서 실행돼요.",
-    "letTheRightPeopleIn": "맞는 사람 들이기",
+    "letTheRightPeopleIn": "들어올 사람만 들이기",
     "thisNetworkOnlyYourWi": "이 네트워크: 내 Wi-Fi나 LAN만. 주소를 아는 누구나: 주소를 보낸 친구들. Steam에 공개: 누구나, 그리고 서버 주소가 공개돼요 (내 PC의 서버라면 집 주소예요).",
     "friendsOutsideYourNetworkNeed": "네트워크 밖의 친구가 들어오려면 방법이 필요해요. 공유기에서 서버 UDP 포트를 포워딩하거나, 모두 가상 LAN(ZeroTier, Radmin VPN, Tailscale)으로 플레이하세요. 서버의 ‘접속 허용 대상’ 탭을 보세요.",
     "onWindowsAllowLonerStrike": "Windows에서는 물어볼 때 Loner-Strike와 서버를 방화벽에서 허용하세요. 안 그러면 접속할 수 없어요. ‘취소’를 눌렀다면 ‘Windows 보안 › 방화벽을 통해 앱 허용 › hlds.exe’에서 ‘개인’과 ‘공용’을 체크하세요.",
     "shareTheWorkSharedControl": "일 나누기 (공동 관리)",
     "inviteOnlyPeopleYouTrust": "믿을 수 있는 사람만 초대하고 운영자부터 시작하세요. 강퇴, 음소거, 짧은 밴, 맵 변경이면 대부분의 날은 충분해요.",
     "makeSomeoneAnAdminWhen": "설정, 모드, 맵, 재시작을 바꿔야 할 때 관리자로 올려 주세요. 접속 허용 대상, 비밀번호, 머신, 삭제는 내가 맡아요.",
-    "lookAtWhatPeopleChanged": "가끔 ‘사람들이 바꾼 내용’을 확인하세요. ‘실행 취소’로 설정을 되돌리고 밴을 풀 수 있어요. 도움을 그만두면 바로 권한을 빼고, 들어오면 안 되는 사람이면 접속 비밀번호를 바꾸세요.",
+    "lookAtWhatPeopleChanged": "가끔 ‘누가 무엇을 바꿨나’을 확인하세요. ‘되돌리기’로 설정을 되돌리고 밴을 풀 수 있어요. 도움을 그만두면 바로 권한을 빼고, 들어오면 안 되는 사람이면 접속 비밀번호를 바꾸세요.",
     "friendsReachYourAppOn": "친구들은 TCP 포트 하나(바꾸지 않았다면 27030)로 내 앱에 접속해요. 버튼으로 공유기에서 열거나 가상 LAN을 쓰세요. 내 앱이 열려 있어야 해요. Linux 서버에서는 도우미가 서버 주소로 서버에 직접 접속해서(‘웹사이트, 다운로드 & Discord’) 내 컴퓨터가 꺼져 있어도 돼요.",
     "keepItRunningSmoothly": "원활하게 돌리기",
     "backUpAServerBefore": "큰 변경 전에는 서버를 백업하고(‘상태 > 이 서버 백업’) 다른 곳에도 사본을 두세요. ‘설정 > 백업 & 복원’은 모든 걸 한 번에 저장해요.",
@@ -650,11 +650,11 @@
     "aiVoice": "AI & 음성"
   },
   "hosts": {
-    "makeAServerHereFriends": "여기서 서버를 만드세요. Loner-Strike가 열려 있는 동안 실행되고, ‘개요’ 탭에서 ‘Loner-Strike를 닫아도 계속 실행’을 켜면 앱을 끈 뒤에도 돌아가요. 네트워크 밖의 친구는 ‘직접’, playit.gg, 가상 LAN으로 들어와요 (‘친구와 플레이’ 참고).",
+    "makeAServerHereFriends": "여기서 서버를 만드세요. Loner-Strike가 열려 있는 동안 실행되고, ‘개요’ 탭에서 ‘Loner-Strike를 닫아도 계속 실행’을 켜면 앱을 끈 뒤에도 돌아가요. 네트워크 밖의 친구는 ‘직접 연결’, playit.gg, 가상 LAN으로 들어와요 (‘친구와 플레이’ 참고).",
     "nothingExtra": "추가로 필요한 것 없음.",
     "anOldWindowsPcOr": "계속 켜 둘 수 있는 오래된 Windows PC나 노트북. Loner-Strike와 Counter-Strike가 있는 Steam을 설치하고 거기서 서버를 만드세요.",
-    "leaveItOnAndOpen": "켜 둔 채로 공유기에서 서버 UDP 포트(첫 서버는 27016)를 열거나 ‘직접’을 쓰세요.",
-    "oracleCloudsAlwaysFreeTier": "Oracle Cloud의 Always Free 티어에는 작은 AMD 서버 2대가 있어서 봇 몇 개와 함께 약 10명이 플레이하기에 충분해요. AMD를 고르세요: 무료 Arm 서버로는 게임을 돌릴 수 없어요. AWS와 Azure는 작은 서버를 12개월 무료로 줘요. Google 무료 티어는 트래픽 허용량이 너무 적어요.",
+    "leaveItOnAndOpen": "켜 둔 채로 공유기에서 서버 UDP 포트(첫 서버는 27016)를 열거나 ‘직접 연결’을 쓰세요.",
+    "oracleCloudsAlwaysFreeTier": "Oracle Cloud의 Always Free 티어에는 작은 AMD 서버 2대가 있어서 봇 몇 명과 함께 약 10명이 플레이하기에 충분해요. AMD를 고르세요: 무료 Arm 서버로는 게임을 돌릴 수 없어요. AWS와 Azure는 작은 서버를 12개월 무료로 줘요. Google 무료 티어는 트래픽 허용량이 너무 적어요.",
     "signUpACardIs": "가입하고(카드 필요) 공인 IP가 있는 AMD Ubuntu 서버를 만든 다음, 방화벽에서 UDP 포트 27015-27020을 열고 여기서 추가하세요: ‘새 서버 > Linux 서버 (VPS)’.",
     "hetznerDigitaloceanVultrAndOvh": "Hetzner, DigitalOcean, Vultr, OVH 모두 돼요. OVH는 DDoS 방어가 포함돼요. IPv4 주소와 x86(AMD 또는 Intel) CPU가 있는 요금제를 고르세요. Arm은 안 돼요.",
     "buyAnUbuntuPlanOpen": "Ubuntu 요금제를 사고 방화벽에서 UDP 포트 27015-27020을 연 다음 여기서 추가하세요: ‘새 서버 > Linux 서버 (VPS)’.",
@@ -670,7 +670,7 @@
   },
   "busy": {
     "wiping": "{{name}} 지우는 중…",
-    "wrongArch": "이 머신은 {{arch}}예요. Counter-Strike 서버는 x86(AMD 또는 Intel) 머신에서만 실행돼요."
+    "wrongArch": "이 머신은 {{arch}} 아키텍처예요. Counter-Strike 서버는 x86(AMD 또는 Intel) 머신에서만 실행돼요."
   },
   "upMin": "가동 {{min}}분",
   "upHMin": "가동 {{h}}시간 {{min}}분",
@@ -710,7 +710,7 @@
       "why": "메모리가 거의 다 찼어요. 머신이 느려지거나 서버가 멈출 수 있어요. 이 머신의 봇이나 서버를 줄이거나 메모리가 더 많은 요금제를 쓰세요."
     },
     "cpu": {
-      "why": "머신이 프로세서가 감당할 수 있는 것보다 바빠서 플레이어가 렉을 느껴요. 봇이나 서버를 줄이거나 CPU가 더 많은 요금제를 쓰세요."
+      "why": "머신 부하가 CPU가 감당할 수 있는 수준을 넘어서 플레이어가 렉을 느껴요. 봇이나 서버를 줄이거나 CPU가 더 많은 요금제를 쓰세요."
     },
     "logs": {
       "label": "로그 관리됨",

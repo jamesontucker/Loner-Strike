@@ -1,6 +1,6 @@
 {
   "aPack": "팩",
-  "aToZ": "가나다순",
+  "aToZ": "이름순",
   "addAMapFile": "맵 파일 추가",
   "addToFavorites": "즐겨찾기에 추가",
   "addedByYou": "직접 추가함",
@@ -113,7 +113,7 @@
     "title": "봇에게 맵 학습시키기"
   },
   "unreachable": "앱에 연결할 수 없어요.",
-  "zToA": "역순",
+  "zToA": "이름 역순",
   "fav": {
     "removeNamed": "즐겨찾기에서 {{name}} 제거",
     "addNamed": "즐겨찾기에 {{name}} 추가",

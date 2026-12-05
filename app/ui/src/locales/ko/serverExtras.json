@@ -12,7 +12,7 @@
     "leaveWithoutSavingYourChanges": "이 로테이션의 변경 사항을 저장하지 않고 나갈까요?",
     "leave": "나가기",
     "rotationSavedItCountsFrom": "로테이션을 저장했어요. 다음 맵 변경부터 적용돼요.",
-    "removeSOwnListIt": "{{mode}} 모드의 자체 목록을 제거할까요? {{fallback}}으로 돌아가요.",
+    "removeSOwnListIt": "{{mode}} 모드의 자체 목록을 제거할까요? 그러면 다시 {{fallback}} 기준으로 돌아가요.",
     "remove": "제거",
     "removingSOwnRotation": "{{modeName}} 모드의 자체 로테이션 제거하는 중…",
     "mapRotation": "맵 로테이션",
@@ -44,7 +44,7 @@
     "useTheMainRotation": "메인 로테이션 사용",
     "removing": "제거하는 중…",
     "withRandomOrderOnThe": "‘무작위 순서’가 켜져 있으면 여기 순서는 상관없어요.",
-    "dragMapsToReorderThem": "맵을 끌어서 순서를 바꾸거나 버튼을 쓰세요.",
+    "dragMapsToReorderThem": "맵을 드래그해서 순서를 바꾸거나 버튼을 쓰세요.",
     "randomOrder": "무작위 순서",
     "theNextMapIsA": "최근에 한 맵은 빼고 목록에서 무작위로 다음 맵을 골라요.",
     "mapVotesUseTheRotation": "맵 투표에 로테이션 사용",
@@ -97,7 +97,7 @@
     "count_other": "메시지 {{count}}개."
   },
   "kickers": {
-    "youTheHostNeverAre": " 방장인 나도 절대 대상이 되지 않아요.",
+    "youTheHostNeverAre": " 방장인 나는 절대 대상이 되지 않아요.",
     "awayPing": "잠수 & 핑",
     "keepSlotsFreeForPeople": "실제로 플레이하는 사람을 위해 슬롯을 비워 둬요. 봇과 면책 권한이 있는 사람(소유자)은 절대 옮기거나 강퇴하지 않아요.{{host}}",
     "awayPlayers": "잠수 플레이어",
@@ -105,7 +105,7 @@
     "moveToSpectatorAfter": "관전자로 옮기기까지",
     "ofDoingNothingWhileAlive": "살아 있는 상태로 아무것도 안 한 시간이에요. 먼저 경고가 나가요.",
     "thenKickAfter": "그다음 강퇴까지",
-    "unlessTheyJoinATeam": "다시 팀에 들어오지 않으면요. 팀을 아예 고르지 않는 사람은 두 시간을 모두 기다려요.",
+    "unlessTheyJoinATeam": "다시 팀에 들어오지 않으면요. 팀을 아예 고르지 않는 사람은 두 단계 대기 시간을 모두 거쳐요.",
     "highPing": "높은 핑",
     "someoneWhoseConnectionStaysSlow": "연결이 계속 느린 사람은 경고를 받은 뒤 강퇴돼요. 맵을 불러오는 중이거나 막 접속했을 때는 안 해요.",
     "pingLimit": "핑 한도",
@@ -126,7 +126,7 @@
     "leaveOutBots": "봇 제외",
     "botsComeAndGoA": "봇은 자주 들락날락해요. 채팅을 조용히 하려면 켜 두세요.",
     "playerVotes": "플레이어 투표",
-    "playersSayVotekickOrVoteban": "플레이어가 /votekick이나 /voteban을 치고 메뉴에서 대상을 고르면 나머지가 20초 동안 투표해요. 면책 권한이 있는 소유자{{host}}와 HLTV(관전 중계)는 투표 대상이 될 수 없어요.",
+    "playersSayVotekickOrVoteban": "플레이어가 /votekick이나 /voteban을 치고 메뉴에서 대상을 고르면 나머지가 20초 동안 투표해요. 면책 권한이 있는 소유자{{host}}, HLTV(관전 중계)는 투표 대상이 될 수 없어요.",
     "voteKick": "투표 강퇴",
     "someoneKickedThisWayCan": "이렇게 강퇴된 사람은 바로 다시 들어올 수 있어요.",
     "voteBan": "투표 밴",
@@ -245,6 +245,6 @@
     "checks_other": "{{count}}회"
   },
   "savedUntilThen": "그때까지 설정은 여기 저장되지만 게임에서 쓰지는 않아요.",
-  "rotationBack": "{{mode}} 모드가 다시 {{back}}을 써요.",
+  "rotationBack": "{{mode}} 모드가 다시 {{back}} 기준으로 돌아갔어요.",
   "youHostSuffix": ", 나(방장)"
 }
