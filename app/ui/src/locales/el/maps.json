@@ -137,7 +137,7 @@
   "removingName": "Αφαίρεση: {{name}}…",
   "byAuthor": "από {{author}}",
   "notLearnedSuffix": " · Τα bots δεν έχουν μάθει ακόμα αυτό το map. Το μαθαίνουν την πρώτη φορά που παίζεται (μερικά λεπτά).",
-  "remixUpdated": "Remix του {{original}}. Το αρχικό ενημερώθηκε.",
+  "remixUpdated": "Remix του map {{original}}. Το αρχικό ενημερώθηκε.",
   "yourMapStays": "Το map σου μένει όπως είναι.",
   "playName": "Παίξε στο map {{name}}"
 }

@@ -298,7 +298,7 @@
     "setting": "Ορισμός…"
   },
   "copyMods": {
-    "alreadyHasEverythingHas": "Ο server {{server}} έχει ήδη ό,τι έχει ο {{source}}.",
+    "alreadyHasEverythingHas": "Ο server {{server}} έχει ήδη ό,τι έχει ο server {{source}}.",
     "copyingModsTo": "Αντιγραφή mods στον server {{name}}…",
     "copyModsFromAnotherServer": "Αντιγραφή mods από άλλον server",
     "installsTheModesAndAdd": "Εγκαθιστά τα modes και τα πρόσθετα που έχει ένας άλλος server και δεν έχει αυτός. Τίποτα δεν αφαιρείται από αυτόν τον server και οι ρυθμίσεις του μένουν.",
