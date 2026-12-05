@@ -5,7 +5,7 @@
     "note": "Add-on berfungsi dalam semua mode. Menghidupkan atau mematikannya perlukan restart map.",
     "restartMap": "Restart map",
     "restarting": "Memulakan semula…",
-    "restartingMap": "Restart map…",
+    "restartingMap": "Memulakan semula map…",
     "restartToApply": "Restart map untuk guna perubahan add-on anda.",
     "none": "Tiada add-on dipasang. Dapatkannya dari “Mod”.",
     "openMods": "Buka Mod",
@@ -92,12 +92,12 @@
       "60": "1 jam",
       "1440": "1 hari",
       "10080": "1 minggu",
-      "0": "Sehingga dibuang"
+      "0": "Sehingga di-unmute"
     },
     "kind": {
       "chat": "Chat",
-      "voice": "Voice",
-      "both": "Chat dan voice"
+      "voice": "Suara",
+      "both": "Chat dan suara"
     },
     "mutedFor": "{{name}} di-mute selama {{time}}",
     "mutedUntil": "{{name}} di-mute sehingga anda unmute",
@@ -160,7 +160,7 @@
       },
       "custom": {
         "name": "Halaman anda sendiri",
-        "blurb": "Tulis dalam HTML, dengan butiran langsung diisi"
+        "blurb": "Tulis dalam HTML, dengan butiran semasa diisi"
       },
       "url": {
         "name": "Halaman web",
@@ -183,7 +183,7 @@
     "message": "Mesej anda",
     "messagePlaceholder": "Main adil, enjoy. gl hf",
     "page": "Halaman",
-    "pageInfo": "HTML yang dipaparkan dalam tetingkap alu-aluan game. Cip di bawah menambah butiran langsung seperti {map}, yang game isi untuk setiap pemain.",
+    "pageInfo": "HTML yang dipaparkan dalam tetingkap alu-aluan game. Cip di bawah menambah butiran semasa seperti {map}, yang game isi untuk setiap pemain.",
     "example": "Mula dari contoh",
     "pageHtml": "HTML halaman",
     "preview": "Pratonton halaman alu-aluan",
@@ -194,8 +194,8 @@
     "savingShort": "Menyimpan…",
     "notSaved": "Belum disimpan",
     "messageNote_other": "Dipaparkan di bawah senarai arahan: peraturan anda, jemputan Discord, ucapan terima kasih kepada supporter. Tinggal {{count}} aksara.",
-    "size": "{{size}} daripada {{max}} bait.",
-    "sizeTooLong": "{{size}} daripada {{max}} bait. Game memotong halaman yang lebih panjang, jadi pendekkan, atau host sebagai halaman web.",
+    "size": "{{size}} daripada {{max}} byte.",
+    "sizeTooLong": "{{size}} daripada {{max}} byte. Game memotong halaman yang lebih panjang, jadi pendekkan, atau host sebagai halaman web.",
     "previewTitle": "Pratonton",
     "sampleServer": "Frag malam Jumaat",
     "starter": {
@@ -216,7 +216,7 @@
     "turningOn": "Menghidupkan suara…",
     "turningOff": "Mematikan suara…",
     "title": "Arahan suara bot",
-    "note": "Bot mendengar apa yang orang cakap dalam voice chat dan menjawab, sama seperti chat pasukan yang ditaip: \"rush b\", \"two long\", \"flash for me\", \"someone buy me an AWP\".",
+    "note": "Bot mendengar apa yang orang cakap dalam voice chat dan menjawab, sama seperti chat pasukan yang ditaip: “rush b”, “two long”, “flash for me”, “someone buy me an AWP”.",
     "privacy": "Percakapan ditukar jadi teks di komputer ini dan diberi kepada bot. Tiada audio disimpan atau dihantar ke mana-mana; ayat yang didengar masuk ke log server. Hanya suara rakan pasukan sampai kepada bot, sama seperti dalam game.",
     "privacyRemote": "Percakapan ditukar jadi teks di mesin server dan diberi kepada bot. Tiada audio disimpan atau dihantar ke mana-mana; ayat yang didengar masuk ke log server. Hanya suara rakan pasukan sampai kepada bot, sama seperti dalam game.",
     "downloading": "Memuat turun…",
@@ -248,7 +248,7 @@
   },
   "playVoice": {
     "use": "Bercakap dengan bot",
-    "note": "Bercakap dengan bot anda guna mikrofon, macam voice pasukan: \"rush b\", \"flash for me\", \"drop me an AWP\". Dengan Perbualan AI hidup, mereka akan membalas.",
+    "note": "Bercakap dengan bot anda guna mikrofon, macam voice pasukan: “rush b”, “flash for me”, “drop me an AWP”. Dengan “Perbualan AI” hidup, mereka akan membalas.",
     "privacy": "Semasa anda host game dari “Main”, Loner-Strike mendengar mikrofon anda dan menukar apa yang anda cakap jadi teks di komputer ini, kemudian memberinya kepada bot pasukan anda seperti chat pasukan yang ditaip. “Sentiasa hidup” hanya menghantar saat anda bercakap kepada model percakapan; “Tekan untuk cakap” hanya apa yang anda cakap semasa kekunci ditahan. Tiada bunyi disimpan atau dihantar ke mana-mana.",
     "off": "Mati",
     "always": "Sentiasa hidup",
@@ -256,7 +256,7 @@
     "hostOnly": "Hanya suara anda sendiri difahami di sini; untuk suara semua orang, guna dedicated server.",
     "stays": "Bunyi mikrofon anda kekal di komputer ini.",
     "waiting": "Hidup. Ia mendengar bila anda host game dari “Main”.",
-    "starting": "Mula mendengar…",
+    "starting": "Bersedia untuk mendengar…",
     "listening": "Mendengar",
     "hearing": "Mendengar anda…",
     "pttReady": "Sedia: tahan {{key}} untuk bercakap",
@@ -345,7 +345,7 @@
     "readds": "Menukarnya akan menambah semula bot",
     "theStyle": "gaya bot",
     "restartMap": "Restart map",
-    "restartingMap": "Restart map…",
+    "restartingMap": "Memulakan semula map…",
     "randomMap": "Map rawak",
     "changeMap": "Tukar map…",
     "favMap": "Map kegemaran",
@@ -376,7 +376,7 @@
     "recordInfo": "Merakam apa yang anda lihat ke fail demo dalam folder game anda. Untuk menontonnya, buka konsol game dan taip viewdemo dan nama fail itu.",
     "stoppingRec": "Menghentikan rakaman…",
     "startingRec": "Memulakan rakaman…",
-    "announce": "Umum",
+    "announce": "Umumkan",
     "stopRec": "● Henti rakam",
     "stopRecPlain": "Henti rakam",
     "record": "Rakam demo",
@@ -410,24 +410,24 @@
       "14": "Deep ambient dan muzik angkasa",
       "15": "Vaporwave, perlahan dan penuh angan",
       "16": "Synthwave santai",
-      "17": "Rock lembut, folk dan muzik dunia, dicampur dengan tangan",
+      "17": "Rock lembut, folk dan muzik dunia, dipilih sendiri oleh DJ",
       "18": "Remix peminat muzik video game",
       "19": "Chiptune dari konsol dan komputer lama",
       "20": "Muzik video game yang tenang"
     },
     "failed": "Stesen ini tidak menjawab. Cuba yang lain.",
     "title": "Radio",
-    "playing": "Sedang main {{name}}",
+    "playing": "Sedang memainkan {{name}}",
     "heading": "Radio Loner-Strike",
     "close": "Tutup radio",
     "state": {
       "stopped": "Dihentikan",
       "connecting": "Menyambung…",
-      "playing": "Sedang main",
+      "playing": "Sedang dimainkan",
       "error": "Dihentikan"
     },
     "prev": "Stesen sebelum",
-    "play": "Main",
+    "play": "Mainkan",
     "stop": "Henti",
     "next": "Stesen seterusnya",
     "random": "Stesen rawak",
@@ -435,7 +435,7 @@
     "stations": "Stesen",
     "chill": "Santai",
     "support": "Sokong SomaFM",
-    "live": "Langsung",
+    "live": "Live",
     "button": "Radio"
   }
 }

@@ -6,7 +6,7 @@
   "hp": "{{name}} · {{hp}} hp",
   "likeGameLightColors": "Macam dalam game: cahaya, warna, langit, air dan bahagian lut sinar seperti yang Counter-Strike lukis, dengan tetapan kecerahan dan gamma game anda sendiri. Terang: sama, tetapi dicerahkan, untuk melihat sudut yang gelap.",
   "look": "Rupa",
-  "openAround": "Terbuka di sekitar",
+  "openAround": "Ruang sekeliling",
   "reading": "Membaca {{map}}…",
   "preparedNewerLonerStrike": "Ini disediakan oleh Loner-Strike yang lebih baharu. Kemas kini aplikasi untuk melihatnya.",
   "unitsAverage": "Purata {{round}} unit",

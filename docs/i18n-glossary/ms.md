@@ -108,7 +108,7 @@ game says them), bot command examples (go b, rush a: the bots' parser reads Engl
 | match | perlawanan / match | "perlawanan" in UI and prose; Match mode = Kompetitif (5v5) |
 | game (a running session / the program) | game | "dalam game", "buka game", "mula game"; "permainan" only for the abstract word (gameplay = permainan) |
 | map | map | never "peta" in UI (peta = a real map); map names untranslated |
-| mode / game mode | mode / mode game | "mod" is only the Mods page (CS mods) |
+| mode / game mode | mode / mode game | "mod" is only the Mods page and CS mods; every other mode is "mode": mode render, mode debug, mode software, mode overview, mode SSL/TLS, Mode bilangan bot |
 | bot | bot | "semua bot", "5 bot" |
 | difficulty | tahap kesukaran | Easy Mudah · Normal Biasa · Hard Sukar · Expert Pakar |
 | Terrorists / T | Terrorist / T | team names as the game prints them; Malaysian players say T and CT |
@@ -120,7 +120,7 @@ game says them), bot command examples (go b, rush a: the bots' parser reads Engl
 | spawn / spawn point | spawn / titik spawn | spawn protection = perlindungan spawn |
 | respawn | respawn | verb "respawn" ("bot respawn selepas 3 saat") |
 | revive (teammate up) | hidupkan semula / dihidupkan semula | never "respawn" (different thing) |
-| bomb / C4 | bom / C4 | |
+| bomb / C4 | bom / C4 | defuse bom, never "jinak bom" |
 | plant | tanam bom / plant | "bom sudah ditanam" |
 | defuse | defuse | "defuse bom", "bom di-defuse"; defuse kit = defuse kit |
 | bomb site | bombsite / site | "site A", "site B" |
@@ -132,22 +132,30 @@ game says them), bot command examples (go b, rush a: the bots' parser reads Engl
 | round time / time limit | masa round / had masa | |
 | warmup | warmup | "memanaskan badan" never |
 | friendly fire | friendly fire (FF) | "tembak kawan" in explanations |
+| crouch / duck | crouch (key names, binds: "Crouch", "Lompat dan crouch serentak") / cangkung, mencangkung (sentences, JB calls "Cangkung!") | never "tunduk" (= bow the head) |
 | knife | pisau | knife round = round pisau; knife arena = Arena pisau |
 | AWP / Scout / Deagle / AK / M4 | AWP / Scout / Deagle / AK / M4 | weapon names as in game |
 | HE grenade / flashbang / smoke | grenade HE / flash / smoke | nade(s) = grenade |
-| Kevlar / helmet | armor / helmet | |
+| Kevlar / helmet | armor / helmet | also in Studio item choices: "Armor dan helmet", "Armor sahaja" |
 | primary / secondary weapon | senjata utama / pistol (senjata kedua) | |
 | bunnyhop / bhop | bhop | |
 | camp / camper | camp / camper | UI: "camping" |
 | rush / eco / force buy / clutch | rush / eco / force buy / clutch | |
 | spray (logo) / spray (bullets) | spray / spray | |
 | half-time / overtime | tukar belah (half-time) / overtime | |
+| live (a match or stream that's on) | Live / live | badges "Live"; "mesej status live", "status live server"; never "langsung" for live (reads as "directly" or "direct message"); real-time values = "semasa" (Nilai semasa) |
 | ready / pause | sedia / jeda | `/ready` kept; tactical pause = jeda taktikal |
 | scrim / mix | scrim / mix | |
 | draw | seri | |
 | scoreboard | papan skor | the TAB scoreboard |
 | spectate / spectator | tengok / penonton | spectator mode = mode penonton |
 | ping / FPS / lag | ping / FPS / lag | |
+| server browser (the game's list) | server browser | never "pelayar server"; the app's map list = senarai map |
+| announcer (Quake/UT voice, radio announcer) | announcer | "Announcer: Terrorists win!"; never juruhebah / pengumum |
+| escape zone (es_ / as_ maps) | zon escape / zon escape VIP | VIP Escaped = VIP melarikan diri; never "lolos" |
+| base (Last Stand, Base Builder) | base | never "pangkalan" (military base / database) |
+| extraction (point) | titik keluar | never "pengeluaran" (production, withdrawal) |
+| defenders (waves) | pasukan bertahan / pemain yang bertahan | never "pertahanan" (the defenses) |
 | AFK / lobby | AFK / lobi | |
 | teabag / trash talk / tilt | teabag / trash talk / tilt | "geram" in prose |
 | hacker / cheats | cheater / cheat | wallhack, aimbot, spinbot, triggerbot kept |
@@ -206,11 +214,12 @@ Mostly Kebanyakan masa · Their own way Ikut cara masing-masing.
 | download / upload | muat turun / muat naik | busy Memuat turun… / Memuat naik… |
 | Repair | Baiki | |
 | file / folder | fail / folder | never "map" for folder |
+| byte | byte | "{{count}} byte lagi", "pada byte {{byte}}"; never DBP "bait" |
 | log | log | game log = log game; activity log = log aktiviti |
 | backup / back up / restore | sandaran / sandarkan / pulihkan | "Backup & restore" = Sandaran & pulih |
 | defaults | lalai | "Restore defaults" = Pulihkan lalai |
 | Reset / Refresh | Set semula / Muat semula | never mix them |
-| Restart | Mula semula | busy Memulakan semula…; "restart map" in CS speech |
+| Restart | Mula semula | busy Memulakan semula… ("Memulakan semula map…"); "Restart map" only as the button |
 | Rules (page) | Peraturan | |
 | Mods (page) / mode | Mod / mode | |
 | Add-ons / plugin / preset | Add-on / plugin / preset (kept) | |
@@ -228,6 +237,15 @@ Mostly Kebanyakan masa · Their own way Ikut cara masing-masing.
 | pack (maps) | pek | "map pack" = pek map |
 | favorite / hidden | kegemaran / tersembunyi | |
 | Delete / Remove / Clear | Padam / Buang (from a list or server; keeps files) / Kosongkan | |
+| Duplicate (button) | Duplikat | "Duplikat pilihan", "Duplikat di tempat"; never the noun "Duplikasi" |
+| Recent (files, textures, maps) | Baru dibuka / Baru digunakan / Baru dimainkan | "terkini" only for up to date / latest version |
+| tour (onboarding) | panduan | "Panduan map pertama", "Ikuti panduan"; "lawatan" only for real visits (visit counter) |
+| Play (sound, animation, track) | Mainkan | "Mainkan {{name}}", "Mainkan atau jeda"; "Main" only for playing a game/map |
+| Unfreeze | Nyahbeku / Menyahbeku… | |
+| Shuffle | Rombak (rotation) / Rawakkan pasukan (teams) | never "kocok" |
+| right-drag / middle-drag | seret klik kanan / seret klik tengah | "seret kanan" reads as drag to the right |
+| space (character) | space | "huruf, digit, space dan tanda baca biasa" |
+| See-through / opaque | lut sinar (two words) / legap | collision solid = solid ("Tak solid", "Dinding solid"); never "pepejal" |
 | Save / Cancel / Close / Back | Simpan / Batal / Tutup / Kembali | |
 | Try again / Retry | Cuba lagi | |
 | Start / Stop | Mula / Henti | busy Memulakan… / Menghentikan… |
@@ -241,7 +259,15 @@ Mostly Kebanyakan masa · Their own way Ikut cara masing-masing.
 | Got it | Faham | |
 | Leave them (discard) | Buang perubahan | |
 | Loading… / Saving… / Working… | Memuatkan… / Menyimpan… / Memproses… | |
-| on / off (state) | hidup / mati | turn on/off = hidupkan / matikan; enabled = aktif |
+| on / off (state) | hidup / mati | turn on/off = hidupkan / matikan; enabled = aktif; next to creatures, kills, death or revive use aktif / tutup ("Mengamuk (tutup)", "jika aktif… jika tidak…") so it can't read as alive / dead |
+| ships (how Loner-Strike ships it) | asal Loner-Strike | "seperti asal Loner-Strike"; never "hantar / dihantar" |
+| and more (in a list) | dan lain-lain | never "dan lagi" |
+| in all (a total) | jumlah / kesemuanya | "jumlah {{size}}", "direkodkan kesemuanya"; never "X semuanya" |
+| N left | tinggal N | "Tunjuk lagi (tinggal {{count}})" |
+| Try again shortly | Cuba semula sebentar lagi / sekejap lagi | never "Cuba lagi … lagi" |
+| never (a rule or guarantee) | tidak akan / bukan | "Bot tidak akan di-kick", "Bukan selamanya"; "tidak pernah" only for "has never" or habits (Bot tak pernah berlari) and option labels "Tidak pernah" |
+| Like X (placeholder) | Contoh: X | always with the colon |
+| new / newest | baharu / terbaharu | app always "baharu", "terbaharu dahulu"; "baru" only as the adverb (baru sahaja, baru dibuka, baru-baru ini) and in idioms (budak baru) and the game file |
 | Welcome screen / page | Skrin alu-aluan / Halaman alu-aluan | |
 | Play with friends | Main dengan kawan | |
 | Who can join | Siapa boleh masuk | join = masuk / sertai (button "Sertai") |
@@ -254,6 +280,7 @@ Mostly Kebanyakan masa · Their own way Ikut cara masing-masing.
 | password | kata laluan | Join password = kata laluan masuk; console password (RCON) = kata laluan konsol; the game/server console is "konsol" |
 | link (URL) | pautan | |
 | CrossOver bottle | bottle CrossOver | |
+| graph (Studio) | graf | "Event Graph" and the game's "net graph" stay; YaPB .graph files stay |
 | sign in / sign out | log masuk / log keluar | |
 | invite | jemputan / jemput | |
 | browse (file picker) | Semak imbas | community browse = Terokai |
@@ -268,6 +295,9 @@ Mostly Kebanyakan masa · Their own way Ikut cara masing-masing.
 | run (server runs) | berjalan | badge "Berjalan"; keeps running = terus berjalan |
 | run (a program/command) | jalankan | |
 | listed / unlisted | tersenarai / tidak tersenarai | |
+| start options | pilihan permulaan | "Pilihan permulaan tambahan" |
+| listen address / not listening | alamat listen / tidak menerima sambungan | |
+| SSH key | key | "Fail key", "key OpenSSH"; keyboard key = kekunci, table key = kunci |
 | Shared control | Kawalan bersama | helper / owner = helper / pemilik ("pembantu" reads as maid) |
 | take away access | tarik balik akses | |
 | tick rate / bot brain | tick rate / otak bot | |
@@ -367,7 +397,7 @@ debugger · snippet · pustaka · kanvas · komen.
 | wave / barricade / power-up | gelombang / benteng / power-up | |
 | down / out (LST, BR) | tumbang / keluar | revive = hidupkan semula |
 | loot / crate / squad | loot / peti / skuad | |
-| rarity | Biasa, Luar biasa, Jarang, Epik, Legenda | |
+| rarity | Biasa, Kurang biasa, Jarang, Epik, Legenda | "Luar biasa" means amazing and would outrank Rare; the word "rarity" itself is kept (Cahaya rarity) |
 | compass | U, TL, T, TG, S, BD, B, BL | Utara, Timur Laut, Timur, Tenggara, Selatan, Barat Daya, Barat, Barat Laut |
 | race place | `ke-%d` | |
 
@@ -429,23 +459,23 @@ Why kept: Malaysian gamers write these in English on Facebook groups, Lowyat and
 ### Helper notes (raw)
 - guard (JB, CT) = pengawal; prisoner = banduan; warden = warden; rebel = pemberontak
 - Simon Says = Simon kata (JB_SIMON_* start with "Simon kata:"); Red light, green light = Lampu merah, lampu hijau
-- crouch / duck = tunduk (calls, key rows); stand up = berdiri; jump = lompat
+- crouch / duck = crouch (key rows) / cangkung (calls); stand up = berdiri; jump = lompat
 - out (eliminated in a game) = terkeluar; down (LST/BR) = tumbang
 - Hide and seek (JB game/day) = Sorok-sorok; warday / freeday / freekill / KOS / LR kept
 - Shot for shot = Tembak bergilir; Gun toss = Baling senjata; Russian roulette = Rolet Rusia
 - Closet (hacker level) = Senyap-senyap; Minimal (chatter) = Minimal
 - GM_PREFIX Game Mode (chat tag) = Mode game; Game Mode Menu = Menu mode
 - point (capture, CP_) = titik; take a point = rampas titik; contested = sedang direbut
-- extraction = pengeluaran; meeting (vote-out) = mesyuarat; perk = perk; upgrade = naik taraf
-- rarity tags = B, LB, J, E, L; compass U TL T TG S BD B BL
+- extraction = titik keluar; meeting (vote-out) = mesyuarat; perk = perk; upgrade = naik taraf
+- rarity tags = B, KB, J, E, L; compass U TL T TG S BD B BL
 - Barney/G-Man lines: casual Malay with G-Man's "..." pauses
 - seconds in game values = "5 s"; delay (HLTV) = delay
 - Lost track of X = Tidak dapat memantau X lagi
 - New (server/design) = baharu (matches servers.json "Server baharu")
 - overview (radar picture) = overview (kept); roof = bumbung; floor (storey) = tingkat
-- layer = lapisan; sticker = pelekat; template = templat; opacity = kelegapan; see-through = lutsinar; read-only kept
+- layer = lapisan; sticker = pelekat; template = templat; opacity = kelegapan; see-through = lut sinar; read-only kept
 - stand-in model = model ganti; tier = peringkat; enraged = mengamuk; flee = lari; home range = jarak dari tempat asal
-- announcer (Quake) = juruhebah; track (music) = lagu; round-end music = muzik hujung round
+- announcer (Quake) = announcer; track (music) = lagu; round-end music = muzik hujung round
 - push to talk = Tekan untuk cakap; Always on = Sentiasa hidup
 - AI agent = ejen AI; bridge = bridge (kept)
 - Runs when X = Berjalan apabila X
@@ -468,7 +498,7 @@ Why kept: Malaysian gamers write these in English on Facebook groups, Lowyat and
 - Spawn collision choices = Sentiasa spawn, abaikan perlanggaran / Cuba tempat berdekatan, tetapi sentiasa spawn / Cuba tempat berdekatan, jangan spawn jika masih terhalang / Jangan spawn jika terhalang / Cuba semula setiap N saat hingga M kali
 - Titles: Round Started = Round bermula · Round Ended = Round tamat · Player Killed = Pemain terbunuh · Player Spawned = Pemain spawn · Player Hurt = Pemain cedera · Player About To Be Hurt = Pemain akan cedera · Branch = Cabang · Compare = Banding · Delay = Tunggu · Repeat = Ulang · Countdown = Kira detik · For Each Player = Untuk setiap pemain · For Each Entity = Untuk setiap entity · Arrays > For Each = Array > Untuk setiap · Select = Pilih · Is Valid = Sah? · Get/Set Variable = Dapatkan/Tetapkan pemboleh ubah · Function = Fungsi · Call Function = Panggil fungsi · Get Transform = Dapatkan transform · Get Entity Transform = Dapatkan transform entity · Strip Weapons = Lucut senjata · Remove Weapon = Buang senjata · Switch To Weapon = Tukar ke senjata · Set Setting / Get Setting = Tetapkan / Dapatkan tetapan game · Make Color = Buat warna · Play Sound 2D = Mainkan bunyi 2D · Play Sound at Location = Mainkan bunyi di lokasi · Show HUD Text = Papar teks HUD · Kill Feed Line = Baris kill feed · Notify Admins = Beritahu admin · Find Entities = Cari entity · Players In Radius = Pemain dalam jejari · Entities In Radius = Entity dalam jejari
 - Knocked down = tumbang (Knock Down = Tumbangkan, Get Up = Bangunkan, Got Up = Bangun semula, Bled Out = Kehabisan darah)
-- barricade = benteng · crate = peti · loot container = bekas loot · wave = gelombang · pack (creatures) = kawanan · tier = peringkat · rarity = kelangkaan · capture point = titik tawan · shrinking zone = zon mengecil · interactable = objek interaktif · prompt = arahan · round table (waves) = jadual round · upgrade = upgrade · perk/pickup/turret/supply drop kept
+- barricade = benteng · crate = peti · loot container = bekas loot · wave = gelombang · pack (creatures) = kawanan · tier = peringkat · rarity = rarity · capture point = titik tawan · shrinking zone = zon mengecil · interactable = objek interaktif · prompt = arahan · round table (waves) = jadual round · upgrade = upgrade · perk/pickup/turret/supply drop kept
 - Normal (choice) = Biasa · Normal (vector) = Normal · Volume (sound) = Kelantangan · Pitch (sound) = Nada, (angle) = Pitch · Clear (array) = Kosongkan, (line of sight) = Jelas, (weather) = Cerah · Key (keyboard) = Kekunci, (map/table) = Kunci, (entity/marker) = Key · Item (array) = Elemen
 - Downed (components, revive) = terbaring · Knocked down (kd~) = tumbang · Out (downed) = tersingkir
 - Map (collection) titles = "Map: tambah / buang / kosongkan / cari / mengandungi? / panjang / kunci / nilai"
@@ -477,10 +507,10 @@ Why kept: Malaysian gamers write these in English on Facebook groups, Lowyat and
 - Do Once = Sekali sahaja · Do N = Buat N kali · Gate = Pintu pagar · Flip Flop = Flip flop · Multi Gate = Multi gate (Out 0 = Keluar 0) · Sequence = Urutan (Then 0 = Lepas itu 0) · For Loop = Gelung for · While Loop = Gelung while · Loop Body = Badan gelung · Completed = Selesai · Holds = Mengandungi
 - Spawn X = Spawn X (Spawn makhluk, Spawn NPC, Spawn prop, Spawn projektil, Spawn zon trigger, Spawn entity)
 - Trigger volume = zon trigger · Begin/End Overlap = Mula/Tamat bertindih
-- UI names referenced from other namespaces (please align with studio.json): Details = “Butiran”, Test run = “Uji jalan”, Problems panel = “Masalah”, + Add pin = “+ Tambah pin”, Game settings = “Tetapan game”, My mode = Mode saya
+- UI names referenced from other namespaces (please align with studio.json): Details = “Butiran”, Test run = “Larian ujian”, Problems panel = “Masalah”, + Add pin = “+ Tambah pin”, Game settings = “Tetapan game”, My mode = Mode saya
 - Limits names referenced: Player Command uses a second = “Penggunaan Arahan pemain sesaat”, Top Players places = “Tempat Pemain teratas”, Loop sounds at once = “Gelung bunyi serentak”, Trigger volumes at once = “Zon trigger serentak”
 - Community badges quoted: "Runs server commands" = “Menjalankan arahan server”, "Runs AMX Mod X commands" = “Menjalankan arahan AMX Mod X”, "Can kick players" = “Boleh kick pemain”, "calls other plugins" = “memanggil plugin lain”
-- Radio lines / soundtrack names stay English; "Announcer:" = "Pengumum:"
+- Radio lines / soundtrack names stay English; "Announcer:" stays "Announcer:"
 - hidden server = server tersembunyi
 - fixed Ham Sandwich = Ham Sandwich versi baiki
 - claim (roles) = tuntutan / tuntut; Loner-Strike roles = Peranan Loner-Strike
@@ -511,5 +541,14 @@ Why kept: Malaysian gamers write these in English on Facebook groups, Lowyat and
 - seal (cordon) = penutup; Teach bots = Ajar bot
 - Studio names used in studio.json (for nodes helper): Set Timer by {{name}} = Tetapkan pemasa melalui {{name}}; Switch on {{name}} = Switch pada {{name}}; Call {{name}} = Panggil {{name}}; Find Marker = Cari penanda; Custom Event = Event tersuai; Collapse to Function/Macro = Ringkaskan jadi fungsi/macro; Context Sensitive = Ikut konteks; Promote to Variable = Jadikan pemboleh ubah; Pure = tulen; local variable = pemboleh ubah setempat; Run pin = Jalankan; Looping = Berulang
 - bookmark (canvas view) = penanda halaman; Map advice = Saranan map; Details = Butiran
-- timer = pemasa (as nodes helper); Get Row = Dapatkan baris; Get Cell = Dapatkan sel; For Each Row = Untuk setiap baris; Make/Break = Buat/Pecahkan; Then N = Lepas itu N; Out N = Keluar N; Test run = Larian ujian; Quick/Full check = Semakan pantas/penuh; server cost = Beban server; Make it mine = Jadikan milik saya; Sequence = Berturutan (guess)
+- timer = pemasa (as nodes helper); Get Row = Dapatkan baris; Get Cell = Dapatkan sel; For Each Row = Untuk setiap baris; Make/Break = Buat/Pecahkan; Then N = Lepas itu N; Out N = Keluar N; Test run = Larian ujian; Quick/Full check = Semakan pantas/penuh; server cost = Beban server; Make it mine = Jadikan milik saya; Sequence = Urutan
 - Simulator map (Map simulator); Orang bot (Bot people); Larian ujian; Peribadikan (Personalize); Tonton & periksa
+
+### Settled by the validation (2026-12)
+- Friendly (a creature or NPC on the players' side) = **sekutu** ("Sekutu", "{{what}} sekutu"); "Peramah" / "mesra" only for personality (bot mood, warmth).
+- Studio struct fields = medan ("Tetapkan medan", "Tambah medan"); loops = gelung (“Gelung for”, "Langkah gelung", “Gelung bunyi serentak”).
+- Studio node words: Input / output for value pins (In, In Min… = Input, Min input…; "Masuk" only for Gate's Enter); Viewer = Pemerhati; Roll = rawak / cuba nasib (never "undi", that's vote); Prompt = Teks gesaan; Set Visibility = Tetapkan rupa; Set Entity Visibility = Tunjuk/sorok entity; Voice Override = Pengecualian suara; Player Said = Pemain chat; Player Used = Pemain guna butang map; Reloaded = Pemain reload; Player Extracted = Pemain sampai titik keluar; Set Timer by Event/Function = Tetapkan pemasa melalui event/fungsi; Defuser = Yang defuse; Find all By = Cari ikut.
+- Busy labels on English stems: Me-respawn…, Meng-unmute…, Men-snap…, Meng-compile…; joining = Menyertai…; hiding a thing = menyorokkan (menyorok = hide oneself).
+- Live is "Live"; Uncommon is "Kurang biasa"; the app writes "baharu" (see the tables above).
+- Invite messages to friends keep aku / kau on purpose (the user's own voice); the app itself always says "anda".
+- Jailbreak "kill on sight" stays English with a verb: "kena kill on sight" ("anda kena kill on sight", "yang kalah kena kill on sight").

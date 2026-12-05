@@ -44,8 +44,8 @@
     "kD": "K/D",
     "hs": "HS",
     "acc": "Tepat",
-    "played": "Dimainkan",
-    "showMoreLeft_other": "Tunjuk lagi ({{count}} lagi)",
+    "played": "Masa main",
+    "showMoreLeft_other": "Tunjuk lagi (tinggal {{count}})",
     "updated": "Dikemas kini {{time}}. ",
     "ranksGoByPlayerName": " Rank ikut nama pemain, jadi tukar nama memulakan entri baharu.",
     "countGamesAgainstBots": "Kira game melawan bot",
@@ -112,11 +112,11 @@
     "unmute": "Unmute {{player}}?",
     "unmute2": "Unmute",
     "canTalkAgain": "{{player}} boleh bercakap semula",
-    "unmuting": "Unmute {{player}}…",
+    "unmuting": "Meng-unmute {{player}}…",
     "isTooShortOrToo": "“{{word}}” terlalu pendek atau terlalu panjang. Perkataan 2 hingga 31 huruf.",
     "wordListSaved": "Senarai perkataan disimpan",
     "mutedPlayers": "Pemain yang di-mute",
-    "aMutedPlayerCantUse": "Pemain yang di-mute tidak boleh guna chat, suara atau kedua-duanya sehingga tamat, walaupun dia keluar dan masuk semula. Arahannya seperti /rtv masih berfungsi. Bot tidak pernah di-mute.",
+    "aMutedPlayerCantUse": "Pemain yang di-mute tidak boleh guna chat, suara atau kedua-duanya sehingga tamat, walaupun dia keluar dan masuk semula. Arahannya seperti /rtv masih berfungsi. Bot tidak akan di-mute.",
     "chatAndVoice": "Chat dan suara",
     "chat": "Chat",
     "voice": "Suara",
@@ -127,9 +127,9 @@
     "steamidLikeSteam01": "SteamID, contohnya STEAM_0:1:12345",
     "orSelectSomeoneOnThe": "Atau pilih seseorang di tab <TabLink>Pemain</TabLink>, dalam log chat atau dalam statistik.",
     "thatIsntASteamidYet": "Itu belum SteamID. Bentuknya seperti STEAM_0:1:12345.",
-    "adminsAndModeratorsInThe": "Admin dan moderator dalam game: <span>amx_gag &lt;nama&gt; &lt;minit&gt; [chat|voice|both]</span> dan <span2>amx_ungag &lt;nama&gt;</span2> dalam konsol. 0 minit bermakna sehingga dibuang.",
+    "adminsAndModeratorsInThe": "Admin dan moderator dalam game: <span>amx_gag &lt;nama&gt; &lt;minit&gt; [chat|voice|both]</span> dan <span2>amx_ungag &lt;nama&gt;</span2> dalam konsol. 0 minit bermakna sehingga di-unmute.",
     "swearFilter": "Penapis kata kesat",
-    "wordsThatGetStarredOut": "Perkataan yang ditukar jadi bintang, atau menghalang mesej. Satu perkataan juga menangkap perkataan lebih panjang yang bermula dengannya, jadi bodoh menangkap bodohnya. Arahan seperti /rtv tidak pernah disentuh.",
+    "wordsThatGetStarredOut": "Perkataan yang ditukar jadi bintang, atau menghalang mesej. Satu perkataan juga menangkap perkataan lebih panjang yang bermula dengannya, jadi bodoh menangkap bodohnya. Arahan seperti /rtv tidak akan disentuh.",
     "whenSomeoneSwears": "Bila seseorang mencarut",
     "starItOutStillSends": "“Tukar jadi bintang” tetap menghantar mesej, dengan perkataan itu disorok di sebalik bintang. “Jangan hantar” membuang seluruh mesej dan memberitahu penghantar sebabnya.",
     "addWordsBelowFirst": "Tambah perkataan di bawah dahulu.",
@@ -149,7 +149,7 @@
     "tapAWordToRemove": "Ketik satu perkataan untuk mengeluarkannya dari senarai. Perubahan dikira sebaik anda simpan, tak perlu tukar map.",
     "onList_other": "{{count}} perkataan dalam senarai.",
     "nothing": "Tiada",
-    "unmutingBusy": "Unmute…"
+    "unmutingBusy": "Meng-unmute…"
   },
   "describeRoles": {
     "madeAModeratorInviteFor": "Membuat jemputan Moderator untuk {{who}}",
@@ -168,7 +168,7 @@
     "linkYourSteamAccountTo": "Pautkan akaun Steam anda ke Discord",
     "onAnyLonerStrikeServer": "Di mana-mana server Loner-Strike, taip <b>/link</b> dalam chat game. Anda dapat kod seperti <code>ABCD-EFGH</code>, sah selama 10 minit.",
     "inTheDiscord": "Di server <link>Discord Loner-Strike</link>, taip <code>/link code:ABCD-EFGH</code> di mana-mana channel (bukan dalam DM kepada bot). Hanya anda yang nampak balasannya.",
-    "thatTiesYourDiscordAccount": "Itu mengikat akaun Discord anda kepada SteamID anda, satu lawan satu. VIP supporter dan memohon untuk moderate server memerlukannya. <code>/link</code> sahaja dalam Discord memberitahu anda dipautkan kepada apa; <code2>/unlink</code2> membatalkannya. Server yang belum dituntut, atau Loner-Strike pemiliknya ditutup, tidak boleh membuat kod: guna server rasmi. Untuk moderate server rasmi, pautkan di server rasmi."
+    "thatTiesYourDiscordAccount": "Itu mengikat akaun Discord anda kepada SteamID anda, satu akaun untuk satu SteamID. VIP supporter dan memohon menjadi moderator server memerlukannya. <code>/link</code> sahaja dalam Discord memberitahu anda dipautkan kepada apa; <code2>/unlink</code2> membatalkannya. Server yang belum dituntut, atau Loner-Strike pemiliknya ditutup, tidak boleh membuat kod: guna server rasmi. Untuk moderate server rasmi, pautkan di server rasmi."
   },
   "rolesCard": {
     "claimedFinishItInThe": "Dituntut. Selesaikan di Discord Loner-Strike dengan kod di bawah.",
@@ -183,7 +183,7 @@
     "lonerStrikeRoles": "Peranan Loner-Strike",
     "claimed": "Dituntut",
     "officialServer": "Server rasmi",
-    "playersLinkTheirSteamAccount": "Pemain pautkan akaun Steam mereka ke Discord dengan <b>/link</b> di sini, memohon untuk moderate di Discord Loner-Strike, dan supporter boleh dapat VIP mereka. Menuntut membuktikan anda yang menjalankan server ini: senarai Loner-Strike membaca satu tetapan yang aplikasi anda letak padanya sekejap.",
+    "playersLinkTheirSteamAccount": "Pemain pautkan akaun Steam mereka ke Discord dengan <b>/link</b> di sini, memohon menjadi moderator di Discord Loner-Strike, dan supporter boleh dapat VIP mereka. Menuntut membuktikan anda yang menjalankan server ini: senarai Loner-Strike membaca satu tetapan yang aplikasi anda letak padanya sekejap.",
     "reading": "Membaca…",
     "claimThisServer": "Tuntut server ini",
     "claiming": "Menuntut…",
@@ -197,7 +197,7 @@
     "getACode": "Dapatkan kod",
     "yourDiscordAccountIsLinked": "Akaun Discord anda dipautkan sebagai pemilik: permohonan sampai kepada anda melalui DM.",
     "takeModeratorApplications": "Terima permohonan moderator",
-    "playersCanApplyToModerate": "Pemain boleh memohon untuk moderate server ini dari Discord Loner-Strike.",
+    "playersCanApplyToModerate": "Pemain boleh memohon menjadi moderator server ini dari Discord Loner-Strike.",
     "letLonerStrikeDiscordModerators": "Biar moderator Discord Loner-Strike membuat keputusan",
     "applicationsAlsoGoToThe": "Permohonan juga dihantar kepada moderator Discord, yang boleh meluluskan atau menolaknya. Anda sentiasa boleh membuat keputusan sendiri.",
     "honorLonerStrikeSupporters": "Iktiraf supporter Loner-Strike",
@@ -219,7 +219,7 @@
     "checkAgain": "Semak semula",
     "checking": "Menyemak…",
     "checkingApplications": "Menyemak permohonan…",
-    "peopleWhoAppliedInThe": "Orang yang memohon di Discord Loner-Strike untuk moderate server ini. Bila satu diluluskan, <b>Buat jemputan moderator</b> membuat jemputan Moderator untuk SteamID-nya (sekali guna, 24 jam) dan bot Discord menghantarnya kepada mereka.",
+    "peopleWhoAppliedInThe": "Orang yang memohon di Discord Loner-Strike untuk menjadi moderator server ini. Bila satu diluluskan, <b>Buat jemputan moderator</b> membuat jemputan Moderator untuk SteamID-nya (sekali guna, 24 jam) dan bot Discord menghantarnya kepada mereka.",
     "createModeratorInvite": "Buat jemputan moderator",
     "readingApplications": "Membaca permohonan…",
     "noApplicationsYet": "Belum ada permohonan.",
@@ -242,7 +242,7 @@
     "theSupportersVipSettingsDidnt": "Tetapan VIP supporter gagal dimuatkan",
     "lonerStrikeDidntAnswerIf": "Loner-Strike tidak menjawab. Kalau masih bermula, tunggu sekejap, kemudian cuba lagi.",
     "lonerStrikeSupporters": "Supporter Loner-Strike",
-    "peopleWhoSupportLonerStrike": "Orang yang menyokong Loner-Strike dapat VIP kosmetik di server rasmi. Anda boleh iktiraf di server anda juga: aplikasi anda hanya bertanya kepada Loner-Strike tentang pemain yang ada di server sekarang. Ia tidak pernah memberi akses admin, kelengkapan, duit atau kebolehan.",
+    "peopleWhoSupportLonerStrike": "Orang yang menyokong Loner-Strike dapat VIP kosmetik di server rasmi. Anda boleh iktiraf di server anda juga: aplikasi anda hanya bertanya kepada Loner-Strike tentang pemain yang ada di server sekarang. Ia tidak akan memberi akses admin, kelengkapan, duit atau kebolehan.",
     "offUnlessYouTurnIt": "Mati kecuali anda hidupkan.",
     "claimTheServerFirstUnder": "Tuntut server dahulu, di “Kawalan bersama › Peranan Loner-Strike”.",
     "thisIsAnOfficialServer": "Ini server rasmi: supporter sentiasa dapat VIP mereka di sini.",
@@ -263,7 +263,7 @@
     "days_other": "{{count}} hari lagi"
   },
   "left": {
-    "untilRemoved": "sehingga dibuang"
+    "untilRemoved": "sehingga di-unmute"
   },
   "previewInvite": {
     "aServer": "satu server"

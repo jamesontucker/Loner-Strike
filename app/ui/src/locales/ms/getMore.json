@@ -85,7 +85,7 @@
   "whoSees": "Siapa nampak {{name}}",
   "replacesOne": "Menggantikan {{file}}. Disandarkan dahulu.",
   "replacesFew_other": "Menggantikan {{count}} fail game ({{list}}). Disandarkan dahulu.",
-  "replacesMore_other": "Menggantikan {{count}} fail game ({{list}} dan lagi). Disandarkan dahulu.",
+  "replacesMore_other": "Menggantikan {{count}} fail game ({{list}} dan lain-lain). Disandarkan dahulu.",
   "fromGameBanana": "Dari bahagian Counter-Strike 1.6 GameBanana. {{more}}",
   "addingFromFile": "Menambah {{what}} dari fail…",
   "gbUnreachable": "Tidak dapat menghubungi GameBanana. Semak sambungan internet anda.",

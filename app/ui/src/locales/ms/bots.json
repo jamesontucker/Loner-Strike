@@ -1,7 +1,7 @@
 {
   "title": "Bot",
   "countSaving": "Menyimpan bilangan bot…",
-  "learning": "Mula belajar map {{map}}…",
+  "learning": "Memulakan pembelajaran map {{map}}…",
   "resetAsk": "Set semula tetapan bot dan suka-suka? Ini mengembalikan semua tetapan bot dan suka-suka yang dikongsi semua mode kepada lalai. Bilangan bot kekal, begitu juga tetapan setiap mode.",
   "reset": "Set semula",
   "resetting": "Menetapkan semula…",
@@ -56,7 +56,7 @@
     "off": "Mati",
     "title": "Perbualan AI",
     "info": "Bila anda bercakap dengan bot, satu model kecil pada komputer ini menulis balasan mereka, dan juga perbualan pendek sesama mereka. Kill, kemenangan round dan event game lain masih guna ayat yang sudah ditulis. Bila anda suruh bot buat sesuatu, model itu juga boleh pilih tindakan daripada senarai pendek, disemak sama seperti arahan yang ditaip. Tiada apa yang keluar dari komputer anda. Kalau model lambat atau tulis benda pelik, bot guna ayat yang sudah ditulis.",
-    "loadFailed": "Gagal memuatkan Perbualan AI. Cuba lagi sekejap lagi.",
+    "loadFailed": "Gagal memuatkan Perbualan AI. Cuba semula sekejap lagi.",
     "loading": "Memuatkan…",
     "unsupported": "Perbualan AI belum boleh berjalan pada jenis komputer ini.",
     "downloaded": "Dimuat turun: {{name}}",

@@ -89,8 +89,8 @@
   "gameOpenShowsNext": "Jika game terbuka, ia dipaparkan mulai server seterusnya yang anda masuk.",
   "game": "Dalam game",
   "gameAlt": "{{width}}×{{height}} dalam game",
-  "gameSeeThroughShown": "Dalam game: lutsinar, seperti yang ditunjuk.",
-  "gameSolidNothingUnder": "Dalam game: pepejal di tempat tiada apa di bawahnya (50% atau lebih), hilang bawah 50%.",
+  "gameSeeThroughShown": "Dalam game: lut sinar, seperti yang ditunjuk.",
+  "gameSolidNothingUnder": "Dalam game: legap di tempat tiada apa di bawahnya (50% atau lebih), hilang bawah 50%.",
   "installAnyway": "Pasang juga",
   "install": "Pasang untuk",
   "installSpray": "Pasang spray",
@@ -110,7 +110,7 @@
   "locked": "Dikunci",
   "lookingFonts": "Mencari fon…",
   "madeReadWellGames": "Dibuat supaya mudah dibaca pada saiz spray game yang kecil",
-  "makesColorPicturesTop": "Menjadikan warna di sudut kiri atas gambar, dan warna yang hampir dengannya, lutsinar. Untuk logo atas latar belakang biasa.",
+  "makesColorPicturesTop": "Menjadikan warna di sudut kiri atas gambar, dan warna yang hampir dengannya, lut sinar. Untuk logo atas latar belakang biasa.",
   "makingSpray": "Membuat spray anda…",
   "moveDown": "Turunkan ([)",
   "move": "Naikkan (])",
@@ -182,7 +182,7 @@
   "gameMakesOnePick": "Game membuatnya bila anda pilih spray dalam Options",
   "gameMayReplaceOptions": "Game mungkin menggantikannya dari Options",
   "sprayGameDrawShrunk": "Spray seperti yang game akan lukis: dikecilkan ke saiz yang game terima, warnanya dikurangkan ke 255 warna game (atau satu warna), pada dinding mengikut skala dinding itu. Di tempat reka bentuk anda kosong, dinding akan kelihatan.",
-  "tickGameInstall": "Tanda game untuk dipasang",
+  "tickGameInstall": "Tanda game untuk pasang spray",
   "turn": "Putar",
   "undo": "Buat asal",
   "undoModZ": "Buat asal (Mod+Z)",
@@ -210,7 +210,7 @@
   "sandstone": "Batu pasir",
   "crate": "Peti",
   "fontsNotInstalled_other": "{{fonts}} tidak dipasang di komputer ini, jadi perkataan itu dipaparkan dalam {{fallback}}. Pilih fon lain dalam “Tulisan”, atau pasang fon itu.",
-  "fullColorKeepsDesigns": "Warna penuh mengekalkan warna reka bentuk anda (hingga 255); dalam game setiap piksel sama ada pepejal atau kosong, tidak pernah lutsinar. Satu warna mewarnakannya dengan satu warna sahaja, seperti spray asal game, dan di sini lutsinar memang wujud: gelapnya sesuatu bahagian menentukan tebalnya cat (hitam pepejal, kelabu membiarkan dinding kelihatan, putih kosong).",
+  "fullColorKeepsDesigns": "Warna penuh mengekalkan warna reka bentuk anda (hingga 255); dalam game setiap piksel sama ada legap atau kosong, tidak pernah lut sinar. Satu warna mewarnakannya dengan satu warna sahaja, seperti spray asal game, dan di sini lut sinar memang wujud: gelapnya sesuatu bahagian menentukan tebalnya cat (hitam legap, kelabu membiarkan dinding kelihatan, putih kosong).",
   "fineDotsGoodPhotos": "Titik halus; sesuai untuk foto, bukan logo",
   "saving": "Menyimpan…",
   "installing": "Memasang…",
@@ -284,8 +284,8 @@
   "barInfo": "“Simpan” menyimpan reka bentuk dalam folder Loner-Strike, untuk dibuka dan diubah kemudian (“Reka bentuk & templat”). “Pasang” membuat spray daripadanya dan meletakkannya dalam game (tempdecal.wad); spray lama anda disimpan dulu, untuk dikembalikan.",
   "replacesCanvas": "Membuka satu akan menggantikan kanvas. Anda akan ditanya dulu jika ada perubahan yang belum disimpan.",
   "opacityInfo": {
-    "fullColor": "Dalam spray warna penuh setiap piksel sama ada pepejal atau kosong: game tiada lutsinar untuknya. Bawah 100%, lapisan masih bercampur dengan lapisan di bawahnya, tetapi di tempat tiada apa di bawahnya, 50% atau lebih jadi pepejal dan bawah 50% hilang.",
-    "mono": "Spray satu warna memang lutsinar dalam game: dinding kelihatan sebanyak yang anda benarkan. Kelegapan lebih rendah bermakna lapisan cat lebih nipis."
+    "fullColor": "Dalam spray warna penuh setiap piksel sama ada legap atau kosong: game tiada lut sinar untuknya. Bawah 100%, lapisan masih bercampur dengan lapisan di bawahnya, tetapi di tempat tiada apa di bawahnya, 50% atau lebih jadi legap dan bawah 50% hilang.",
+    "mono": "Spray satu warna memang lut sinar dalam game: dinding kelihatan sebanyak yang anda benarkan. Kelegapan lebih rendah bermakna lapisan cat lebih nipis."
   },
   "busy": {
     "opening": "Membuka…"

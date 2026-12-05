@@ -63,7 +63,7 @@
   "slots": "Slot",
   "starting": "Memulakan…",
   "startingGame": "Memulakan game…",
-  "nameCantUsedUse": "Nama itu tidak boleh digunakan. Guna huruf, nombor, ruang dan - _ . ( ) [ ].",
+  "nameCantUsedUse": "Nama itu tidak boleh digunakan. Guna huruf, nombor, space dan - _ . ( ) [ ].",
   "first": ", 64 yang pertama",
   "gameToldPlayDemo": "Game hanya boleh disuruh main demo yang namanya ada huruf biasa, nombor dan - _ . ( ) [ ].",
   "gameOpenOpenConsole": "Game sedang terbuka. Buka konsolnya (kekunci ~) dan taip:",

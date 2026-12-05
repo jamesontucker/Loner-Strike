@@ -57,7 +57,7 @@
   "pickMapLookInside": "Pilih map untuk melihat isinya",
   "readingMap": "Membaca map…",
   "readingRecording": "Membaca rakaman…",
-  "recordingNewestFirstClickOne_other": "{{count}} rakaman, terbaru dahulu. Klik satu untuk menontonnya.",
+  "recordingNewestFirstClickOne_other": "{{count}} rakaman, terbaharu dahulu. Klik satu untuk menontonnya.",
   "registry": {
     "editor": {
       "label": "Editor map",
@@ -93,7 +93,7 @@
     },
     "radar": {
       "label": "Pembuat radar",
-      "blurb": "Buat overview map: gambar dari atas yang dilihat penonton dan penonton HLTV, dilukis daripada map."
+      "blurb": "Buat overview map: gambar dari atas yang dilihat oleh penonton dalam game dan di HLTV, dilukis daripada map."
     },
     "playercfg": {
       "label": "Crosshair & config",
@@ -130,7 +130,7 @@
   },
   "replaysComeMapSimulator": "Replay datang dari “Simulator map”: bot bermain di map dan anda tengok ke mana mereka pergi.",
   "searchMaps": "Cari map",
-  "showMoreLeft": "Tunjuk lagi ({{left}} berbaki)",
+  "showMoreLeft": "Tunjuk lagi (tinggal {{left}})",
   "somethingWentWrong": "Ada yang tak kena.",
   "somethingWentWrongReading": "Ada yang tak kena semasa membaca map ini.",
   "text": "{{players}} · {{mins}}{{thoughts}}",
@@ -153,7 +153,7 @@
   "computersGraphicsStoppedDrawing": "Grafik komputer anda berhenti melukis map. Ini boleh berlaku selepas sleep atau kemas kini driver.",
   "systemCantShow3d": "Sistem anda tidak dapat memaparkan 3D",
   "lonerStrikeCouldntStart": "Loner-Strike tidak dapat memulakan lukisan 3D di komputer ini. Mengemas kini sistem atau driver grafik anda biasanya membaikinya.",
-  "dragTurnRightDrag": "Seret untuk pusing · Seret kanan untuk bergerak · Scroll untuk zum · Klik untuk pilih",
+  "dragTurnRightDrag": "Seret untuk pusing · seret klik kanan untuk bergerak · Scroll untuk zum · Klik untuk pilih",
   "clickViewLookAround": "Klik paparan untuk melihat sekeliling",
   "dragMoveScrollZoom": "Seret untuk bergerak · Scroll untuk zum · Klik untuk pilih",
   "unknownMap": "map tidak diketahui",

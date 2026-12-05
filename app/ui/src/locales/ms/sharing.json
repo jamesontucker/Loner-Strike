@@ -21,7 +21,7 @@
     "liftedTheBanOn": "Menarik balik ban ke atas {{player}}",
     "liftedABan": "Menarik balik satu ban",
     "kickedAPlayer": "Meng-kick seorang pemain",
-    "unmutedAPlayer": "Unmute seorang pemain",
+    "unmutedAPlayer": "Meng-unmute seorang pemain",
     "installedADownloadFromGamebanana": "Memasang muat turun dari GameBanana",
     "removedAGamebananaDownload": "Membuang muat turun GameBanana",
     "changedTheRotationScheduleOr": "Mengubah putaran, jadual atau peraturan",
@@ -127,7 +127,7 @@
     "asking": "Bertanya…",
     "port": "Port",
     "tcp": "(TCP)",
-    "notListeningAnotherProgramMay": " · tidak mendengar: mungkin program lain sedang guna port ini. Tukar ke port lain.",
+    "notListeningAnotherProgramMay": " · tidak menerima sambungan: mungkin program lain sedang guna port ini. Tukar ke port lain.",
     "changePort": "Tukar port",
     "newPort": "Port baharu",
     "sharingPort": "Port perkongsian",
@@ -229,7 +229,7 @@
     "seeTheConsoleAndSend": "Lihat konsol dan hantar arahan Moderator"
   },
   "ownerOnly": {
-    "passwordsAndWebhooksTheMachine": "Kata laluan dan webhook, mesin dan failnya, pilihan mula, plugin anda sendiri, sandaran, dan memadam server sentiasa kekal di tangan anda."
+    "passwordsAndWebhooksTheMachine": "Kata laluan dan webhook, mesin dan failnya, pilihan permulaan, plugin anda sendiri, sandaran, dan memadam server sentiasa kekal di tangan anda."
   },
   "cmdWords": {
     "changedTheMapTo": "Menukar map ke",

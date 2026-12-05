@@ -28,7 +28,7 @@
     "couldntSaveSettingServer": "Gagal menyimpan tetapan di server ({{reason}}).",
     "couldntSwitchTheMode": "Gagal menukar mode ({{reason}}).",
     "doThatFromTheComputer": "Buat itu dari komputer yang menjalankan Loner-Strike.",
-    "lonerStrikeHitAnInternal": "Loner-Strike terkena ralat dalaman di tengah jalan. Mungkin ada yang tertinggal.",
+    "lonerStrikeHitAnInternal": "Loner-Strike terkena ralat dalaman separuh jalan. Mungkin ada yang tertinggal.",
     "somethingBeingSetRestored": "Ada sesuatu yang sedang disediakan atau dipulihkan. Tunggu sehingga siap, kemudian kemas kini.",
     "somethingBeingSetRestoredWait": "Ada sesuatu yang sedang disediakan atau dipulihkan. Tunggu sehingga siap, kemudian cuba lagi.",
     "startDedicatedServersServers": "Mula dedicated server dari tab “Server”.",
@@ -123,7 +123,7 @@
     "keepItToFavorites": "Hadkan kepada {{max}} kegemaran.",
     "lonerStrikeHitAnInternal": "Loner-Strike terkena ralat dalaman. Cuba lagi.",
     "passwordsCanUseLettersNumbers": "Kata laluan boleh guna huruf, nombor, - dan _ (sehingga 24).",
-    "serverListSentSomething": "Senarai server menghantar sesuatu yang tidak dijangka. Cuba lagi sebentar lagi.",
+    "serverListSentSomething": "Senarai server menghantar sesuatu yang tidak dijangka. Cuba semula sebentar lagi.",
     "serverListSentSomething2": "Senarai server menghantar sesuatu yang tidak dijangka.",
     "thatIsntAServerAddress": "Itu bukan alamat server.",
     "theServerDidntAnswer": "Server tidak menjawab.",
@@ -164,7 +164,7 @@
     }
   },
   "community": {
-    "aMuteCanLastA": "Mute paling lama setahun. Pilih “sehingga dibuang” untuk lebih lama.",
+    "aMuteCanLastA": "Mute paling lama setahun. Pilih “sehingga di-unmute” untuk lebih lama.",
     "couldntDeleteTheStatsFile": "Gagal memadam fail statistik ({{reason}}).",
     "couldntReadTheChatLog": "Gagal membaca log chat daripada server ({{reason}}).",
     "couldntReadTheMutes": "Gagal membaca senarai mute ({{reason}}).",
@@ -191,7 +191,7 @@
     "yourRouterRefusedToOpen": "Router anda enggan membuka port ({{reason}}). Cuba playit.gg."
   },
   "consolehints": {
-    "serverDidntListCommands": "Server tidak menyenaraikan arahannya. Cuba lagi sebentar lagi.",
+    "serverDidntListCommands": "Server tidak menyenaraikan arahannya. Cuba semula sebentar lagi.",
     "theServerDidntAnswerCheck": "Server tidak menjawab. Semak sama ada ia sedang berjalan."
   },
   "content": {
@@ -242,7 +242,7 @@
     "ipv6AddressesCantUsed": "Alamat IPv6 belum boleh digunakan untuk perkongsian. Gunakan alamat IPv4, nama host atau alamat https:// tunnel.",
     "isntSteamIDLooksLike": "Itu bukan SteamID. SteamID kelihatan begini: STEAM_0:1:12345.",
     "lonerStrikeIsntListening": "Loner-Strike tidak mendengar sambungan.",
-    "moderatorsCantKickUnknown": "Moderator tidak boleh kick pemain yang SteamID-nya belum diketahui. Cuba lagi sebentar lagi, atau minta tolong Admin.",
+    "moderatorsCantKickUnknown": "Moderator tidak boleh kick pemain yang SteamID-nya belum diketahui. Cuba semula sebentar lagi, atau minta tolong Admin.",
     "ownerHasntSetPublic": "Pemilik belum menetapkan alamat awam untuk game. Minta pemilik menetapkannya (“Ringkasan > Alamat awam”).",
     "ownersLonerStrikeAnswered": "Loner-Strike pemilik menjawab dengan pelik.",
     "ownersLonerStrikeRefused": "Loner-Strike pemilik menolak.",
@@ -278,7 +278,7 @@
     "couldntReadTheServersCrash": "Gagal membaca fail crash server ({{details}}).",
     "couldntSaveSettingWhy": "Gagal menyimpan tetapan ({{reason}}).",
     "couldntSaveTheSetting": "Gagal menyimpan tetapan.",
-    "linkThisServersDiscordChannel": "Pautkan saluran Discord server ini di “Laman web, muat turun & Discord”.",
+    "linkThisServersDiscordChannel": "Pautkan channel Discord server ini di “Laman web, muat turun & Discord”.",
     "serverIsntMore": "Server itu sudah tiada.",
     "thatDidntFinish": "Itu tidak selesai.",
     "theCheckDidntFinish": "Semakan tidak selesai.",
@@ -395,7 +395,7 @@
     "ops": {
       "aFaceCollapsed": "Ada face yang runtuh.",
       "cylinderNeedsBetweenSides": "Silinder perlukan antara 3 hingga 64 sisi.",
-      "faceCantGoFar": "Face tidak boleh pergi sejauh itu: brush akan terbalik dalam ke luar.",
+      "faceCantGoFar": "Face tidak boleh pergi sejauh itu: brush akan terbalik (bahagian dalam jadi luar).",
       "faceCantGoThatFar": "Face tidak boleh pergi sejauh itu.",
       "hollowingLeftNothing": "Hollow tidak meninggalkan apa-apa.",
       "pickAtLeastTwoBrushes": "Pilih sekurang-kurangnya dua brush untuk digabungkan.",
@@ -420,7 +420,7 @@
     "rmf": {
       "brushesCouldntReadClosed_other": "{{count}} brush tidak dapat dibaca sebagai bentuk tertutup dan ditinggalkan.",
       "curvedSurfacesJCK_other": "{{count}} permukaan melengkung (patch J.A.C.K.) tidak boleh digunakan dalam map GoldSrc dan ditinggalkan.",
-      "fileImpossibleTextLength": "Fail {{format}} ini ada panjang teks yang mustahil pada bait {{byte}}.",
+      "fileImpossibleTextLength": "Fail {{format}} ini ada panjang teks yang mustahil pada byte {{byte}}.",
       "isntHammerRmfFile": "Ini bukan fail .rmf Hammer (tiada tanda RMF).",
       "pathsBecamePathCornerPath_other": "{{count}} path ditukar menjadi entity path_corner/path_track yang dipautkan melalui target.",
       "rmfFileBrushThings": "Fail .rmf ini ada brush yang berisi objek lain di dalamnya, sesuatu yang tidak pernah ditulis oleh Hammer.",
@@ -429,8 +429,8 @@
       "rmfFileEditorCantRead": "Fail .rmf ini ada {{other}}, yang tidak boleh dibaca oleh editor ini.",
       "rmfFileInsideEntity": "Fail .rmf ini ada {{kind}} di dalam entity, yang tidak boleh dibaca oleh editor ini.",
       "rmfFileListsVisgroups": "Fail .rmf ini menyenaraikan {{count}} visgroup. Ia mungkin rosak.",
-      "thisFileHasABroken": "Fail {{format}} ini ada nombor rosak pada bait {{byte}}.",
-      "thisFileHasAnImpossible": "Fail {{format}} ini ada bilangan yang mustahil ({{count}}) pada bait {{byte}}.",
+      "thisFileHasABroken": "Fail {{format}} ini ada nombor rosak pada byte {{byte}}.",
+      "thisFileHasAnImpossible": "Fail {{format}} ini ada bilangan yang mustahil ({{count}}) pada byte {{byte}}.",
       "thisIsntAHammerRmf": "Ini bukan fail .rmf Hammer yang dikenali editor ini (versi {{version}}).",
       "thisIsntAJA": "Ini bukan fail .jmf J.A.C.K. (tiada tanda JHMF).",
       "thisJmfFileHasGroups": "Fail .jmf ini ada {{count}} kumpulan (lebih daripada {{max}}). Ia mungkin rosak.",
@@ -548,7 +548,7 @@
     "portAlreadyUsedMachine": "Port {{port}} sudah digunakan oleh program lain di mesin ini. Pilih port lain.",
     "portUseAnotherProgram": "Port {{port}} sedang digunakan oleh program lain. Pilih port HLTV lain.",
     "portUsedGameItself": "Port {{port}} digunakan oleh game itu sendiri. Pilih port HLTV lain.",
-    "serverDidntComeHltv": "Server tidak hidup, jadi HLTV tidak dimulakan.",
+    "serverDidntComeHltv": "Server tidak dapat dimulakan, jadi HLTV tidak dimulakan.",
     "serverHasInsideCrossOver": "Server mesti berada dalam pemacu C: bottle CrossOver.",
     "serversFolderDoesntHltv": "Folder server ini tiada HLTV. Untuk mendapatkannya, kemas kini fail server Valve di tab “Kesihatan” server.",
     "startTheServerFirstHltv": "Mula server dahulu. HLTV bermula bersamanya.",
@@ -569,7 +569,7 @@
   },
   "mcp": {
     "studio_tools": {
-      "aiAgentWantsWritePlace_other": "Ejen AI mahu menulis {{count}} nama tempat ke dalam nav map {{map}} (peta untuk bot). Nav lama disimpan dalam “Sejarah”. Benarkan?"
+      "aiAgentWantsWritePlace_other": "Ejen AI mahu menulis {{count}} nama tempat ke dalam nav map {{map}} (laluan yang bot guna). Nav lama disimpan dalam “Sejarah”. Benarkan?"
     }
   },
   "modevote": {
@@ -604,9 +604,9 @@
     "portBusy": "Program lain sedang menggunakan port {{port}}, mungkin salinan kedua Loner-Strike. Tutup program itu, kemudian matikan dan hidupkan semula “Akses telefon”."
   },
   "playvoice": {
-    "couldntSaveKey": "Gagal menyimpan kekunci push-to-talk dalam userconfig.cfg ({{reason}}).",
+    "couldntSaveKey": "Gagal menyimpan kekunci “Tekan untuk cakap” dalam userconfig.cfg ({{reason}}).",
     "didntStart": "Suara tidak bermula ({{reason}}).",
-    "keyCantBeBound": "Game tidak boleh guna kekunci itu untuk push to talk. Pilih kekunci lain.",
+    "keyCantBeBound": "Game tidak boleh guna kekunci itu untuk “Tekan untuk cakap”. Pilih kekunci lain.",
     "keyTaken": "Kekunci itu sudah digunakan (menembak, atau menu Loner-Strike sendiri). Pilih kekunci lain.",
     "noProgram": "Salinan Loner-Strike ini tiada program suara. Pasang semula aplikasi untuk membaikinya.",
     "stopped": "Suara berhenti ({{reason}})."
@@ -648,16 +648,16 @@
     "couldntSave": "Gagal menyimpan {{path}} ({{reason}}).",
     "couldntSeePortsUse": "Tidak dapat melihat port mana yang digunakan di mesin.",
     "couldntSend": "Gagal menghantar {{name}} ({{reason}}).",
-    "keyFileIsnt": "Fail kunci {{key}} tiada di situ.",
+    "keyFileIsnt": "Fail key {{key}} tiada di situ.",
     "serverCommandFailed": "Server tidak melakukannya ({{details}}).",
-    "serverDidntAcceptKey": "Server tidak menerima kunci itu.",
+    "serverDidntAcceptKey": "Server tidak menerima key itu.",
     "serverDidntIdentifyItself": "Server tidak memperkenalkan dirinya.",
     "serverDidntRestart": "Server tidak mula semula ({{details}}).",
     "serverDidntStart": "Server tidak bermula ({{details}}).",
     "serverDidntStop": "Server tidak berhenti ({{details}}).",
     "serversIdentityHasntBeen": "Identiti server belum disahkan.",
     "sshDidntStart": "SSH tidak bermula ({{reason}}).",
-    "thatsAPuttyKeyPpk": "Itu kunci PuTTY (.ppk). Eksport sebagai kunci OpenSSH dalam PuTTYgen (Conversions, kemudian Export OpenSSH key) dan pilih fail itu.",
+    "thatsAPuttyKeyPpk": "Itu key PuTTY (.ppk). Eksport sebagai key OpenSSH dalam PuTTYgen (Conversions, kemudian Export OpenSSH key) dan pilih fail itu.",
     "theConnectionToKeptStalling": "Sambungan ke {{host}} asyik tersekat semasa menghantar fail ({{reason}}). Laluan antara internet anda dan server mungkin bermasalah: cuba lagi nanti.",
     "theLogUpkeepDidntRun": "Penyelenggaraan log tidak berjalan ({{details}})."
   },
@@ -732,7 +732,7 @@
     "couldntMakeServersFolder": "Gagal mencipta folder server ({{reason}}).",
     "couldntNoteUpdateServers": "Gagal mencatat kemas kini dalam folder server ({{reason}}).",
     "couldntReadServersModes": "Gagal membaca mode server.",
-    "couldntReadTheServerList": "Gagal membaca senarai server ({{reason}}). Cuba lagi sebentar lagi.",
+    "couldntReadTheServerList": "Gagal membaca senarai server ({{reason}}). Cuba semula sebentar lagi.",
     "couldntSave": "Gagal menyimpan {{file}} ({{reason}}).",
     "couldntSetUpService": "Gagal menyediakan servis ({{failed}}).",
     "couldntSwapFreshServer": "Gagal menukar masuk muat turun server yang baharu ({{reason}}).",
@@ -828,7 +828,7 @@
       "lonerStrikesFilesAreDamaged": "Fail Loner-Strike rosak (bunyi Quake: {{reason}}).",
       "lonerStrikesFilesAreIncomplete": "Fail Loner-Strike tidak lengkap ({{file}}: {{reason}}).",
       "lonerStrikesFilesIncomplete": "Fail Loner-Strike tidak lengkap (bunyi Quake: {{reason}}).",
-      "theCompilerStoppedPartWay": "Compiler berhenti di tengah jalan semasa {{path}}; mencuba sekali lagi.",
+      "theCompilerStoppedPartWay": "Compiler berhenti separuh jalan semasa {{path}}; mencuba sekali lagi.",
       "unknownAnnouncer": "Announcer tidak dikenali.",
       "yourChangesToWereReplaced": "Perubahan anda pada {{path}} digantikan oleh fail versi ini; fail anda disimpan di “Tetapan > Sandaran & lalai”."
     },
@@ -855,7 +855,7 @@
       "refusedWriteOutsideGame": "Enggan menulis di luar folder game ({{path}})."
     },
     "removedMapDownloads_other": "{{count}} muat turun map dibuang",
-    "setupAlreadyWorkingSomething": "Persediaan sedang mengerjakan sesuatu. Tunggu sehingga siap."
+    "setupAlreadyWorkingSomething": "Persediaan sedang memproses sesuatu. Tunggu sehingga siap."
   },
   "setupApi": {
     "couldntLookForTheGame": "Gagal mencari game.",
@@ -909,7 +909,7 @@
   },
   "sounds": {
     "alreadyTrackName": "Sudah ada lagu dengan nama itu di situ.",
-    "anotherPackIsStillBeing": "Pek lain masih sedang ditambah. Cuba lagi sebentar lagi.",
+    "anotherPackIsStillBeing": "Pek lain masih sedang ditambah. Cuba semula sebentar lagi.",
     "couldntCopy": "Gagal menyalin {{file}} ({{reason}}).",
     "couldntMoveWhy": "Gagal mengalihkannya ({{reason}}).",
     "couldntReachTheServersMachine": "Tidak dapat menghubungi mesin server untuk menukarnya ({{reason}}).",
@@ -982,7 +982,7 @@
       "savedAreaNames_other": "{{count}} nama kawasan disimpan.",
       "thatsPlacesNavHold": "Itu {{places}} tempat; satu nav boleh menyimpan {{max}}.",
       "theNavCouldntBeSaved": "Nav tidak dapat disimpan dalam folder maps ({{reason}}).",
-      "theNewNavDidntCome": "Nav baharu tidak terbaca semula sama. Tiada apa-apa disimpan.",
+      "theNewNavDidntCome": "Nav baharu tidak sama bila dibaca semula. Tiada apa-apa disimpan.",
       "theNewNavDidntRead": "Nav baharu tidak dapat dibaca semula ({{reason}}). Tiada apa-apa disimpan."
     },
     "community": {
@@ -1004,13 +1004,13 @@
       "editableSourceUsesTexturesAren_other": "Sumber boleh sunting menggunakan {{count}} texture yang tiada dalam mana-mana fail texture di sini ({{textures}}): remix akan memaparkannya sebagai corak papan dam.",
       "fileIsntSomethingApp": "Fail itu bukan sesuatu yang boleh dipasang oleh aplikasi di sini (ia perlukan zip).",
       "fileListedIsntOnPage": "Fail yang disenaraikan oleh ciptaan ini sudah tiada di halaman GameBanana-nya (pembuat membuang atau menggantinya), atau GameBanana menandakannya.",
-      "gamebananaDidntSendTheFile": "GameBanana tidak menghantar fail. Cuba lagi sebentar lagi.",
-      "gamebananaSentSomethingTheApp": "GameBanana menghantar sesuatu yang tidak dapat dibaca oleh aplikasi. Cuba lagi sebentar lagi.",
+      "gamebananaDidntSendTheFile": "GameBanana tidak menghantar fail. Cuba semula sebentar lagi.",
+      "gamebananaSentSomethingTheApp": "GameBanana menghantar sesuatu yang tidak dapat dibaca oleh aplikasi. Cuba semula sebentar lagi.",
       "gamebananaStillCheckingPages": "GameBanana masih menyemak fail halaman itu. Cuba lagi dalam beberapa minit.",
       "giveItAName": "Beri nama.",
       "giveNameSayMade": "Beri nama dan nyatakan siapa pembuatnya (nama GameBanana anda).",
       "isntOneCreations": "Itu bukan salah satu ciptaan anda.",
-      "isntOneGameMode": "Itu bukan salah satu mode Studio mode game anda.",
+      "isntOneGameMode": "Itu bukan salah satu mode Studio anda.",
       "itBringsYourOwnCreatures": "Ia membawa makhluk anda sendiri: tambah pautan profil GameBanana anda supaya makhluk itu dinamakan untuk anda.",
       "keepTheNoteUnderCharacters": "Pastikan nota kurang daripada {{max}} aksara.",
       "makeThePackageFirstPublish": "Buat pakej dahulu (“Terbitkan”), muat naik, kemudian tampal pautannya.",
@@ -1172,7 +1172,7 @@
     },
     "creaturesend": {
       "modeServerLoadsEvery": "Mode itu di server sudah memuatkan semua jenis.",
-      "removedFromServers_other": "Dibuang dari {{count}} server. Server menggunakannya mulai map seterusnya.",
+      "removedFromServers_other": "Dibuang dari {{count}} server. Perubahan berkuat kuasa mulai map seterusnya di server itu.",
       "sentToServers_other": "Dihantar ke {{count}} server. Server menggunakannya mulai map seterusnya.",
       "serverIsntListMore": "Server itu sudah tiada dalam senarai anda."
     },
@@ -1411,7 +1411,7 @@
         "onlyFilesProjectsFolder": "Hanya fail dalam folder projek boleh dinamakan semula di sini.",
         "replacedPlaces_other": "Diganti di {{count}} tempat.",
         "theresAlreadyFileName": "Sudah ada fail dengan nama itu.",
-        "usePlainNameLetters": "Gunakan nama biasa: huruf, digit, ruang, - dan _ (tanpa garis miring)."
+        "usePlainNameLetters": "Gunakan nama biasa: huruf, digit, space, - dan _ (tanpa garis condong)."
       }
     },
     "health": {
@@ -1531,8 +1531,8 @@
       "amxModXIsntInstalled": "AMX Mod X belum dipasang dalam game anda. Pasang asasnya dahulu.",
       "compiledWarnings_other": "Siap di-compile, dengan {{count}} amaran.",
       "compilerDidntRunTook": "Compiler tidak berjalan, atau terlalu lama.",
-      "compilerStopped": "Compiler berhenti di tengah jalan. Cuba lagi.",
-      "compilerStoppedCrossover": "Compiler berhenti di tengah jalan (ini sekali-sekala berlaku di bawah CrossOver). Cuba lagi.",
+      "compilerStopped": "Compiler berhenti separuh jalan. Cuba lagi.",
+      "compilerStoppedCrossover": "Compiler berhenti separuh jalan (ini sekali-sekala berlaku di bawah CrossOver). Cuba lagi.",
       "couldntAdd": "Gagal menambah {{file}} ({{reason}}).",
       "couldntFindYourGames": "Tidak dapat mencari pemasangan game anda untuk menjalankan compiler. Sediakan game anda di halaman “Persediaan” dahulu.",
       "couldntMakeMyPlugins": "Gagal mencipta “Plugin saya” ({{reason}}).",
@@ -1607,7 +1607,7 @@
     },
     "spritemaker": {
       "aPictureCouldntBeRead": "Ada gambar yang tidak dapat dibaca.",
-      "clearColorIsntColor": "Warna lutsinar bukan warna (#rrggbb).",
+      "clearColorIsntColor": "Warna lut sinar bukan warna (#rrggbb).",
       "colorIsntColorRrggbb": "Warna itu bukan warna (#rrggbb).",
       "isntPictureSpriteMaker": "Itu bukan gambar yang boleh dibaca oleh Pembuat sprite. Gunakan PNG, JPEG, BMP, TGA atau WebP.",
       "pickARenderFormatNormal": "Pilih format render: normal, additive, index alpha atau alpha test.",
@@ -1637,7 +1637,7 @@
         "isntNumber": "Itu bukan nombor (sehingga 100000).",
         "onlyNumbersYesNoText": "Hanya nombor, ya/tidak, teks dan nilai enum boleh diubah semasa bermain.",
         "pickOneOfTheEnums": "Pilih salah satu nilai enum.",
-        "textUpToLettersDigits": "Teks: sehingga 60 huruf, digit, ruang dan tanda baca biasa.",
+        "textUpToLettersDigits": "Teks: sehingga 60 huruf, digit, space dan tanda baca biasa.",
         "yesNo": "Ya atau tidak sahaja."
       },
       "gameAlreadyHasModeId": "Game sudah ada mode bernama “{{id}}” yang bukan dibuat dalam Studio. Beri ID lain kepada mode ini.",
@@ -1660,7 +1660,7 @@
         "pickStructDetailsNew": "Pilih struct untuk “{{title}}” dalam “Butiran”-nya: “Struct baharu…”, atau + di sebelah “Struct” dalam panel “Mode saya” di kiri.",
         "pickTimelineDetailsNo": "Pilih Timeline untuk “{{title}}” dalam “Butiran”-nya (belum ada Timeline? Tekan + di sebelah “Timeline” dalam panel “Mode saya” di kiri).",
         "pickVariableDetailsNo": "Pilih pemboleh ubah untuk “{{title}}” dalam “Butiran”-nya (belum ada pemboleh ubah? Tekan + di sebelah “Pemboleh ubah” dalam panel “Mode saya” di kiri).",
-        "pickWhichFieldSets": "Pilih field yang ditetapkan oleh “{{title}}”.",
+        "pickWhichFieldSets": "Pilih medan yang ditetapkan oleh “{{title}}”.",
         "pickWhichFunctionCall": "Pilih fungsi yang hendak dipanggil (tambah node Fungsi dahulu).",
         "pickWhichFunctionCall2": "Pilih fungsi yang hendak dipanggil.",
         "pickWhichMacroUse": "Pilih macro yang hendak digunakan.",
@@ -1680,13 +1680,13 @@
       "isntSnippet": "Itu bukan snippet.",
       "kit": {
         "couldntKeepTheModesMap": "Gagal menyimpan kit map mode ({{reason}}).",
-        "modeMapKitIsnt": "Kit map mode itu tidak boleh digunakan oleh aplikasi ini: field penanda tidak dapat dibaca.",
+        "modeMapKitIsnt": "Kit map mode itu tidak boleh digunakan oleh aplikasi ini: medan penanda tidak dapat dibaca.",
         "thatModeMapKitIsnt": "Kit map mode itu tidak boleh digunakan oleh aplikasi ini: {{reason}}."
       },
       "libraryItemDoesntHold": "Item pustaka itu tidak mengandungi bahagian yang menjadi namanya.",
       "libraryItemFunctionMacro": "Item pustaka ialah fungsi, macro, struct atau enum.",
       "libraryItemHasProblem": "Item pustaka itu ada masalah: {{reason}}",
-      "libraryItemNeedsName": "Item pustaka perlukan nama (sehingga 40 huruf, digit, ruang atau tanda baca biasa), penerangan ringkas dan kategori.",
+      "libraryItemNeedsName": "Item pustaka perlukan nama (sehingga 40 huruf, digit, space atau tanda baca biasa), penerangan ringkas dan kategori.",
       "libraryItemOnlyHolds": "Item pustaka hanya mengandungi fungsi, macro, struct dan enum (tiada event).",
       "libraryItemTooBig": "Item pustaka itu terlalu besar.",
       "libraryItemsId2": "ID item pustaka mesti 2 hingga 24 huruf kecil, digit atau _.",
@@ -1706,7 +1706,7 @@
         "tooManySettingsAtOnce": "Terlalu banyak tetapan sekali gus."
       },
       "snippetHasProblem": "Snippet itu ada masalah: {{reason}}",
-      "snippetNeedsNameUp": "Snippet perlukan nama (sehingga 40 huruf, digit, ruang atau tanda baca biasa) dan penerangan ringkas.",
+      "snippetNeedsNameUp": "Snippet perlukan nama (sehingga 40 huruf, digit, space atau tanda baca biasa) dan penerangan ringkas.",
       "snippetTooBig": "Snippet itu terlalu besar.",
       "snippetsId224": "ID snippet mesti 2 hingga 24 huruf kecil, digit atau _.",
       "tables": {
@@ -1742,7 +1742,7 @@
     "installBotVoiceCommandsFirst": "Pasang arahan suara bot dahulu, dari tab ini.",
     "itsBeingInstalledAlready": "Ia sudah sedang dipasang.",
     "portComputerUseAnother": "Port {{port}} di komputer ini sedang digunakan oleh program lain, jadi suara tidak dapat bermula.",
-    "serverDidntComeVoice": "Server tidak hidup, jadi suara tidak dimulakan.",
+    "serverDidntComeVoice": "Server tidak dapat dimulakan, jadi suara tidak dimulakan.",
     "setUpFailed": "Gagal menyediakan suara di server ({{reason}}). Cuba lagi; jika masih gagal, semak panel “Keselamatan dan kesihatan” server.",
     "somethingWentWrongInstalling": "Ada yang tak kena semasa memasangnya. Cuba lagi.",
     "stillSettingUp": "Suara masih sedang disediakan di server. Tunggu sehingga siap.",
@@ -1777,7 +1777,7 @@
   "welcome": {
     "enterWebAddressStarts": "Masukkan alamat web yang bermula dengan https://.",
     "keepTheMessageUnderCharacters": "Pastikan mesej kurang daripada {{max}} aksara.",
-    "pageBytesGameShows": "Halaman itu {{html}} bait, dan game hanya memaparkan {{max}}. Pendekkan, atau host sebagai halaman web.",
+    "pageBytesGameShows": "Halaman itu {{html}} byte, dan game hanya memaparkan {{max}}. Pendekkan, atau host sebagai halaman web.",
     "thatWebAddressDoesntLook": "Alamat web itu nampaknya tidak betul.",
     "unknownStyle": "Gaya tidak dikenali.",
     "writePageFirstPick": "Tulis halaman dahulu, atau pilih halaman terbina dalam."

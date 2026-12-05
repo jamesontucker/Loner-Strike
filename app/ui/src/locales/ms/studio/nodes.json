@@ -171,8 +171,8 @@
           "help": "Diteruskan selepas siap."
         },
         "player": {
-          "label": "Pen-defuse",
-          "help": "Pen-defuse: pemain."
+          "label": "Yang defuse",
+          "help": "Yang defuse: pemain."
         }
       }
     },
@@ -186,9 +186,9 @@
       }
     },
     "event~player_used": {
-      "title": "Pemain tekan butang",
+      "title": "Pemain guna butang map",
       "help": "Berjalan apabila pemain menekan butang (func_button) dengan nama ini. Biarkan nama kosong untuk mana-mana butang.",
-      "example": "“Pemain tekan butang” mencetak apa yang diberinya ke konsol server.",
+      "example": "“Pemain guna butang map” mencetak apa yang diberinya ke konsol server.",
       "out": {
         "then": {
           "help": "Diteruskan selepas siap."
@@ -315,9 +315,9 @@
       }
     },
     "comp~on_extract": {
-      "title": "Pemain keluar dari map",
-      "help": "Pemain berjaya keluar di titik extraction.",
-      "example": "“Pemain keluar dari map” mencetak apa yang diberinya ke konsol server.",
+      "title": "Pemain sampai titik keluar",
+      "help": "Pemain berjaya keluar di titik keluar.",
+      "example": "“Pemain sampai titik keluar” mencetak apa yang diberinya ke konsol server.",
       "out": {
         "then": {
           "help": "Diteruskan selepas siap."
@@ -698,8 +698,8 @@
       "example": "Apabila round bermula, “Bukan” dibaca dan dicetak ke konsol server.",
       "in": {
         "a": {
-          "label": "Masuk",
-          "help": "Masuk: ya atau tidak. Perlu wayar."
+          "label": "Input",
+          "help": "Input: ya atau tidak. Perlu wayar."
         }
       },
       "out": {
@@ -904,7 +904,7 @@
     },
     "var~get": {
       "title": "Dapatkan pemboleh ubah",
-      "help": "Membaca salah satu pemboleh ubah mode ini (yang setiap pemain perlukan “Pemain”, yang setiap pasukan perlukan “Pasukan”).",
+      "help": "Membaca salah satu pemboleh ubah mode ini (pemboleh ubah setiap pemain perlukan “Pemain”, pemboleh ubah setiap pasukan perlukan “Pasukan”).",
       "in": {
         "player": {
           "label": "Pemain",
@@ -1034,7 +1034,7 @@
     "timer~repeat": {
       "title": "Ulang",
       "help": "Menjalankan “Setiap kali” setiap beberapa saat, beberapa kali (0: sehingga round tamat). “Lepas itu” berjalan serta-merta.",
-      "more": "Menjalankan “Setiap kali” setiap sekian saat, sebanyak “Kali” (0: sehingga round tamat atau anda hentikannya). “Lepas itu” berjalan serta-merta.",
+      "more": "Menjalankan “Setiap kali” setiap sekian saat, sebanyak “Bilangan kali” (0: sehingga round tamat atau anda hentikannya). “Lepas itu” berjalan serta-merta.",
       "cost": "Selang yang pendek dengan banyak benda selepas “Setiap kali” ialah punca paling biasa mode menjadi berat. Setengah saat atau lebih biasanya sudah cukup.",
       "example": "Apabila round bermula, “Ulang” berjalan.",
       "in": {
@@ -1052,7 +1052,7 @@
         },
         "tick": {
           "label": "Setiap kali",
-          "help": "Berjalan setiap kali pemasa berbunyi."
+          "help": "Berjalan setiap kali pemasa dicetuskan."
         },
         "handle": {
           "label": "Pemasa",
@@ -1065,7 +1065,7 @@
           "help": "Nombor dari 0.1 hingga 3600. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "times": {
-          "label": "Kali (0 = sehingga round tamat)",
+          "label": "Bilangan kali (0 = sehingga round tamat)",
           "help": "Nombor dari 0 hingga 10000."
         }
       }
@@ -1100,7 +1100,7 @@
         },
         "text": {
           "label": "Teks",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "slot": {
           "label": "Di mana",
@@ -1278,10 +1278,10 @@
         },
         "type": {
           "label": "Jenis",
-          "help": "Pilih satu: Kevlar dan helmet, Kevlar sahaja.",
+          "help": "Pilih satu: Armor dan helmet, Armor sahaja.",
           "choices": {
-            "vesthelm": "Kevlar dan helmet",
-            "vest": "Kevlar sahaja"
+            "vesthelm": "Armor dan helmet",
+            "vest": "Armor sahaja"
           }
         }
       }
@@ -1400,7 +1400,7 @@
       "params": {
         "text": {
           "label": "Teks",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "seconds": {
           "label": "Saat",
@@ -1434,7 +1434,7 @@
       "params": {
         "text": {
           "label": "Teks",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "slot": {
           "label": "Di mana",
@@ -1575,7 +1575,7 @@
             "ls_upgrade_bench": "Meja upgrade",
             "ls_mystery_box": "Kotak misteri",
             "ls_npc": "NPC (model=barney name=... behavior=stand)",
-            "ls_interactable": "Boleh diguna (prompt=... once=1)"
+            "ls_interactable": "Objek interaktif (prompt=... once=1)"
           }
         },
         "at": {
@@ -1758,7 +1758,7 @@
     },
     "comp~extract_open": {
       "title": "Buka extraction",
-      "help": "Membuka atau menutup titik extraction.",
+      "help": "Membuka atau menutup titik keluar.",
       "example": "Apabila round bermula, “Buka extraction” berjalan.",
       "in": {
         "exec": {
@@ -1867,9 +1867,9 @@
       }
     },
     "comp~loot_roll": {
-      "title": "Undi loot",
-      "help": "Mengundi satu item dari jadual loot (configs/gamemodes/loot.ini), hanya item peringkat ini atau lebih rendah (0: mana-mana).",
-      "example": "Apabila round bermula, “Undi loot” berjalan dan hasilnya dicetak.",
+      "title": "Rawak loot",
+      "help": "Memilih satu item secara rawak dari jadual loot (configs/gamemodes/loot.ini), hanya item peringkat ini atau lebih rendah (0: mana-mana).",
+      "example": "Apabila round bermula, “Rawak loot” berjalan dan hasilnya dicetak.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -2190,7 +2190,7 @@
     },
     "event~team_changed": {
       "title": "Pasukan bertukar",
-      "help": "Berjalan sekali apabila pemain masuk pasukan atau menukar pasukan (Spectator ialah Tiada pasukan).",
+      "help": "Berjalan sekali apabila pemain masuk pasukan atau menukar pasukan (penonton dikira “Tiada pasukan”).",
       "example": "“Pasukan bertukar” mencetak apa yang diberinya ke konsol server.",
       "out": {
         "then": {
@@ -2544,7 +2544,7 @@
       "params": {
         "b": {
           "label": "Sama dengan",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         }
       }
     },
@@ -2698,10 +2698,10 @@
       "params": {
         "item": {
           "label": "Item",
-          "help": "Pilih satu: Kevlar, Kevlar dan helmet, Defuse kit, Night vision.",
+          "help": "Pilih satu: Armor, Armor dan helmet, Defuse kit, Night vision.",
           "choices": {
-            "vest": "Kevlar",
-            "vesthelm": "Kevlar dan helmet",
+            "vest": "Armor",
+            "vesthelm": "Armor dan helmet",
             "defuser": "Defuse kit",
             "nvg": "Night vision"
           }
@@ -2988,7 +2988,7 @@
       "params": {
         "text": {
           "label": "Teks",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         }
       }
     },
@@ -3054,23 +3054,23 @@
       "params": {
         "title": {
           "label": "Tajuk",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "o1": {
           "label": "Pilihan 1",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "o2": {
           "label": "Pilihan 2",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "o3": {
           "label": "Pilihan 3",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "o4": {
           "label": "Pilihan 4",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         }
       }
     },
@@ -3405,9 +3405,9 @@
       }
     },
     "up~box": {
-      "title": "Undi kotak misteri",
-      "help": "Pemain mengundi kotak misteri (yang sedang keluar, atau yang diwayarkan) mengikut harganya.",
-      "example": "Apabila pemain spawn, “Undi kotak misteri” berjalan.",
+      "title": "Cuba nasib kotak misteri",
+      "help": "Pemain mencuba nasib di kotak misteri (yang sedang keluar, atau yang diwayarkan) dengan membayar harganya.",
+      "example": "Apabila pemain spawn, “Cuba nasib kotak misteri” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -3825,7 +3825,7 @@
       "params": {
         "item": {
           "label": "Item",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         }
       }
     },
@@ -4001,35 +4001,35 @@
       "params": {
         "speaker": {
           "label": "Penutur (kosong: NPC itu)",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "text": {
           "label": "Baris",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "o1": {
           "label": "Jawapan 1",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "o2": {
           "label": "Jawapan 2",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "o3": {
           "label": "Jawapan 3",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "o4": {
           "label": "Jawapan 4",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "o5": {
           "label": "Jawapan 5",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "o6": {
           "label": "Jawapan 6",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "count": {
           "label": "Jawapan",
@@ -4074,11 +4074,11 @@
       "params": {
         "speaker": {
           "label": "Penutur (kosong: NPC itu)",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "text": {
           "label": "Baris",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         }
       }
     },
@@ -4221,7 +4221,7 @@
         },
         "name": {
           "label": "Nama",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "yaw": {
           "label": "Arah hadap (darjah)",
@@ -4352,8 +4352,8 @@
           "help": "Dipilih daripada bahagian mode ini sendiri. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "prompt": {
-          "label": "Arahan",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "label": "Teks gesaan",
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "once": {
           "label": "Sekali setiap round",
@@ -4833,9 +4833,9 @@
       }
     },
     "br~glow": {
-      "title": "Cahaya kelangkaan",
-      "help": "Membuat entity bercahaya dengan warna kelangkaan (0 tiada, 1 putih, 2 hijau, 3 biru, 4 ungu, 5 emas).",
-      "example": "Apabila round bermula, “Cahaya kelangkaan” berjalan.",
+      "title": "Cahaya rarity",
+      "help": "Membuat entity bercahaya dengan warna rarity (0 tiada, 1 putih, 2 hijau, 3 biru, 4 ungu, 5 emas).",
+      "example": "Apabila round bermula, “Cahaya rarity” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -4845,8 +4845,8 @@
           "help": "Entity itu. Perlu wayar."
         },
         "tier": {
-          "label": "Kelangkaan",
-          "help": "Kelangkaan: nombor. Biarkan kosong untuk guna tetapan."
+          "label": "Rarity",
+          "help": "Rarity: nombor. Biarkan kosong untuk guna tetapan."
         }
       },
       "out": {
@@ -4856,7 +4856,7 @@
       },
       "params": {
         "tier": {
-          "label": "Kelangkaan",
+          "label": "Rarity",
           "help": "Nombor dari 0 hingga 5. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         }
       }
@@ -4903,7 +4903,7 @@
       "params": {
         "text": {
           "label": "Teks",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         }
       }
     },
@@ -4928,7 +4928,7 @@
       "params": {
         "text": {
           "label": "Teks",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         }
       }
     },
@@ -4951,7 +4951,7 @@
     },
     "br~drop_in": {
       "title": "Terjun masuk",
-      "help": "Menerjunkan pemain dari tempat tinggi di atas satu titik (entity yang diwayarkan ke “Pada”, jika tiada tempat mendarat yang berselerak: penanda br_drop map itu); dia jatuh perlahan dan tidak menerima kerosakan sehingga mendarat.",
+      "help": "Menerjunkan pemain dari tempat tinggi di atas satu titik (entity yang diwayarkan ke “Pada”; jika tiada, tempat mendarat yang berselerak: penanda br_drop map itu); dia jatuh perlahan dan tidak menerima kerosakan sehingga mendarat.",
       "example": "Apabila pemain spawn, “Terjun masuk” berjalan.",
       "in": {
         "exec": {
@@ -5063,7 +5063,7 @@
     },
     "wave~table": {
       "title": "Hidupkan jadual round",
-      "help": "Setiap “Mula gelombang” mulai sekarang merancang round zombie-survival pada spawner gelombang map: berapa banyak (ikut round dan saiz pasukan), jenis makhluk mana (dibuka ikut round, dengan pengganti), darahnya, bos, kawanan, makhluk berat, peringkat, berapa yang hidup serentak. Satu bahagian waves.ini menggantikan campuran terbina dalam. Makhluk memburu pemain: hidup, mereka menyerang pertahanan dari mana-mana; mati, setiap jenis mengikut keagresifannya sendiri (anjing hanya melawan apa yang mendekat). Lari apabila cedera teruk: Tidak pernah, mereka terus datang; Ikut makhluk, setiap jenis lari pada titik larinya sendiri. Satu bahagian waves.ini (hunt =, flee =) atau baris satu gelombang (hunt=0 flee=own) masih boleh menetapkan sebaliknya untuk gelombangnya.",
+      "help": "Setiap “Mula gelombang” mulai sekarang merancang round zombie-survival pada spawner gelombang map: berapa banyak (ikut round dan saiz pasukan), jenis makhluk mana (dibuka ikut round, dengan pengganti), darahnya, bos, kawanan, makhluk berat, peringkat, berapa yang hidup serentak. Satu bahagian waves.ini menggantikan campuran terbina dalam. Makhluk memburu pemain: jika aktif, mereka menyerang pasukan bertahan dari mana-mana; jika tidak, setiap jenis mengikut keagresifannya sendiri (anjing hanya melawan apa yang mendekat). Lari apabila cedera teruk: Tidak pernah, mereka terus datang; Ikut makhluk, setiap jenis lari pada titik larinya sendiri. Satu bahagian waves.ini (hunt =, flee =) atau baris satu gelombang (hunt=0 flee=own) masih boleh menetapkan sebaliknya untuk gelombangnya.",
       "example": "Apabila round bermula, “Hidupkan jadual round” berjalan.",
       "in": {
         "exec": {
@@ -5081,7 +5081,7 @@
           "help": "Nama, seperti yang dikenali map atau game (huruf, digit, _ . -)."
         },
         "team": {
-          "label": "Pertahanan",
+          "label": "Pasukan bertahan",
           "help": "Pilih satu: Counter-Terrorist, Terrorist.",
           "choices": {
             "2": "Counter-Terrorist",
@@ -5093,7 +5093,7 @@
           "help": "Hidup atau mati."
         },
         "hunt": {
-          "label": "Makhluk memburu pemain (mati: keagresifan setiap jenis)",
+          "label": "Makhluk memburu pemain (tidak aktif: keagresifan setiap jenis)",
           "help": "Hidup atau mati."
         },
         "flee": {
@@ -5156,7 +5156,7 @@
     },
     "wave~cap": {
       "title": "Had hidup serentak",
-      "help": "Berapa makhluk serentak (0: 16 + 2 bagi setiap pemain pertahanan, 20-48; tidak pernah melebihi had game sendiri).",
+      "help": "Berapa makhluk serentak (0: 16 + 2 bagi setiap pemain yang bertahan, 20-48; tidak pernah melebihi had game sendiri).",
       "example": "Apabila round bermula, “Had hidup serentak” berjalan.",
       "in": {
         "exec": {
@@ -5181,7 +5181,7 @@
     },
     "wave~tiers": {
       "title": "Peringkat makhluk",
-      "help": "Peringkat hidup (kuning dari round 15, merah-jingga dari 20) atau mati.",
+      "help": "Peringkat aktif (kuning dari round 15, merah-jingga dari 20) atau tidak.",
       "example": "Apabila round bermula, “Peringkat makhluk” berjalan.",
       "in": {
         "exec": {
@@ -5250,7 +5250,7 @@
     },
     "wave~creatures_ok": {
       "title": "Makhluk berfungsi",
-      "help": "Tidak sebaik sahaja makhluk tidak boleh spawn di server ini (jadual beralih kepada pemain yang mati).",
+      "help": "Menjadi “Tidak” sebaik sahaja makhluk tidak boleh spawn di server ini (jadual beralih kepada pemain yang mati).",
       "example": "Apabila round bermula, “Makhluk berfungsi” dibaca dan dicetak ke konsol server.",
       "out": {
         "out": {
@@ -5654,7 +5654,7 @@
       "params": {
         "cmd": {
           "label": "Arahan",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         }
       }
     },
@@ -5684,7 +5684,7 @@
       "params": {
         "cmd": {
           "label": "Arahan",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         }
       }
     },
@@ -5978,7 +5978,7 @@
     },
     "world~team_limit": {
       "title": "Had pasukan",
-      "help": "Berapa lebih pemain yang satu pasukan boleh ada (0: tiada had). (mp_limitteams)",
+      "help": "Berapa ramai pemain lebih yang boleh ada pada satu pasukan berbanding pasukan lain (0: tiada had). (mp_limitteams)",
       "example": "Apabila round bermula, “Had pasukan” dibaca dan dicetak ke konsol server.",
       "out": {
         "out": {
@@ -5989,7 +5989,7 @@
     },
     "world~set_team_limit": {
       "title": "Tetapkan had pasukan",
-      "help": "Menetapkan berapa lebih pemain yang satu pasukan boleh ada (0: tiada had). (mp_limitteams)",
+      "help": "Menetapkan berapa ramai pemain lebih yang boleh ada pada satu pasukan berbanding pasukan lain (0: tiada had). (mp_limitteams)",
       "example": "Apabila round bermula, “Tetapkan had pasukan” berjalan.",
       "in": {
         "exec": {
@@ -6551,7 +6551,7 @@
       "params": {
         "id": {
           "label": "Steam ID",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         }
       }
     },
@@ -6591,7 +6591,7 @@
       "params": {
         "name": {
           "label": "Nama mengandungi",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         }
       }
     },
@@ -6943,9 +6943,9 @@
       }
     },
     "player~render": {
-      "title": "Tetapkan kelihatan",
+      "title": "Tetapkan rupa",
       "help": "Bagaimana pemain dilukis: biasa, lut sinar (dengan kadar), atau halimunan.",
-      "example": "Apabila pemain spawn, “Tetapkan kelihatan” berjalan.",
+      "example": "Apabila pemain spawn, “Tetapkan rupa” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -7249,7 +7249,7 @@
       "params": {
         "reason": {
           "label": "Sebab",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         }
       }
     },
@@ -7332,7 +7332,7 @@
         },
         "text": {
           "label": "Teks",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         }
       }
     },
@@ -7357,7 +7357,7 @@
       "params": {
         "text": {
           "label": "Teks",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         }
       }
     },
@@ -7407,7 +7407,7 @@
       },
       "params": {
         "by": {
-          "label": "Oleh",
+          "label": "Cari ikut",
           "help": "Pilih satu: Kelas, Nama.",
           "choices": {
             "class": "Kelas",
@@ -7422,7 +7422,7 @@
     },
     "ent~spawn_prop": {
       "title": "Spawn prop",
-      "help": "Model (models/...mdl, dimuatkan bersama map) di tempat sebuah entity; pepejal atau tidak. Jika tempat itu terhalang (Spawn Collision Handling dalam Unreal): Sentiasa spawn, abaikan perlanggaran (Always Spawn dalam Unreal: ia mungkin tersangkut); Cuba tempat berdekatan, tetapi sentiasa spawn (Adjust If Possible But Always Spawn); Cuba tempat berdekatan, jangan spawn jika masih terhalang (Adjust If Possible But Don't Spawn If Colliding); Jangan spawn jika terhalang (Do Not Spawn); atau Cuba semula setiap N saat hingga M kali (0: sehingga kosong). Berdekatan bermaksud dalam lingkungan “Jarak maks”; “Dialihkan” memberitahu ia telah dialihkan. Output: “Lepas itu” diteruskan serta-merta; “Di-spawn” sebaik sahaja ia wujud, “Gagal” sebaik sahaja ia menyerah (“Cuba semula” boleh membuat ini datang kemudian); “Entity”, “Berjaya”, “Dialihkan” dan “Sebab gagal” (Terhalang, Slot entity habis, Had dicapai, Fail tiada, Cubaan semula habis, Input tidak sah) membolehkan anda mencuba pilihan sandaran, seperti tempat lain. Di mana: “Pada entity” (tempatnya, dianjak oleh “Ofset setempat” mengikut arah depan, kanan dan atasnya sendiri; ia menghadap arah yang sama dengan entity itu jika “Hadap arah Pada entity” dihidupkan, dipusing oleh “Ofset putaran”) atau “Pada kedudukan”. “Putaran (pitch, yaw, roll)” menetapkan arah hadapan secara terus; “Halaju” membuatnya mula bergerak (benda yang diam kemudian jatuh dan menggelongsor); “Skala” mengubah saiz model dan sprite. Perlanggaran: Ikut “Pepejal” (kotak 32 unit), Tiada (boleh dilalui), Kotak, pemain sahaja, atau Kotak, pemain dan peluru: kotak sebesar model itu sendiri. Semasa berjalan, kedua-dua kotak turut menahan peluru (enjin tiada pepejal untuk pemain sahaja bagi entity; dalam editor map, pemain sahaja ialah brush CLIP yang tidak kelihatan).",
+      "help": "Model (models/...mdl, dimuatkan bersama map) di tempat sebuah entity; solid atau tidak. Jika tempat itu terhalang (Spawn Collision Handling dalam Unreal): Sentiasa spawn, abaikan perlanggaran (Always Spawn dalam Unreal: ia mungkin tersangkut); Cuba tempat berdekatan, tetapi sentiasa spawn (Adjust If Possible But Always Spawn); Cuba tempat berdekatan, jangan spawn jika masih terhalang (Adjust If Possible But Don't Spawn If Colliding); Jangan spawn jika terhalang (Do Not Spawn); atau Cuba semula setiap N saat hingga M kali (0: sehingga kosong). Berdekatan bermaksud dalam lingkungan “Jarak maks”; “Dialihkan” memberitahu ia telah dialihkan. Output: “Lepas itu” diteruskan serta-merta; “Di-spawn” sebaik sahaja ia wujud, “Gagal” sebaik sahaja ia menyerah (“Cuba semula” boleh membuat ini datang kemudian); “Entity”, “Berjaya”, “Dialihkan” dan “Sebab gagal” (Terhalang, Slot entity habis, Had dicapai, Fail tiada, Cubaan semula habis, Input tidak sah) membolehkan anda mencuba pilihan sandaran, seperti tempat lain. Di mana: “Pada entity” (tempatnya, dianjak oleh “Ofset setempat” mengikut arah depan, kanan dan atasnya sendiri; ia menghadap arah yang sama dengan entity itu jika “Hadap arah Pada entity” dihidupkan, dipusing oleh “Ofset putaran”) atau “Pada kedudukan”. “Putaran (pitch, yaw, roll)” menetapkan arah hadapan secara terus; “Halaju” membuatnya mula bergerak (benda yang diam kemudian jatuh dan menggelongsor); “Skala” mengubah saiz model dan sprite. Perlanggaran: Ikut “Solid” (kotak 32 unit), Tiada (boleh dilalui), Kotak, pemain sahaja, atau Kotak, pemain dan peluru: kotak sebesar model itu sendiri. Semasa berjalan, kedua-dua kotak turut menahan peluru (enjin tiada solid untuk pemain sahaja bagi entity; dalam editor map, pemain sahaja ialah brush CLIP yang tidak kelihatan).",
       "more": "Meletakkan model di dunia di tempat sebuah entity. Model dimuatkan semasa map dimuatkan, jadi ia mesti fail yang server dan pemain ada.",
       "risk": "Setiap prop ialah entity; game ada had (kira-kira 900). Buang prop yang tidak diperlukan lagi.",
       "example": "Apabila round bermula, “Spawn prop” berjalan dan hasilnya dicetak.",
@@ -7498,7 +7498,7 @@
           "help": "Dipilih daripada bahagian mode ini sendiri. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "solid": {
-          "label": "Pepejal",
+          "label": "Solid",
           "help": "Hidup atau mati."
         },
         "blocked": {
@@ -7534,9 +7534,9 @@
         },
         "collision": {
           "label": "Perlanggaran",
-          "help": "Pilih satu: Ikut Pepejal (kotak 32 unit), Tiada (boleh dilalui), Kotak, pemain sahaja, Kotak, pemain dan peluru.",
+          "help": "Pilih satu: Ikut Solid (kotak 32 unit), Tiada (boleh dilalui), Kotak, pemain sahaja, Kotak, pemain dan peluru.",
           "choices": {
-            "solid": "Ikut Pepejal (kotak 32 unit)",
+            "solid": "Ikut Solid (kotak 32 unit)",
             "none": "Tiada (boleh dilalui)",
             "box": "Kotak, pemain sahaja",
             "box_bullets": "Kotak, pemain dan peluru"
@@ -7611,9 +7611,9 @@
       }
     },
     "ent~set_visible": {
-      "title": "Tetapkan kelihatan entity",
+      "title": "Tunjuk/sorok entity",
       "help": "Menunjuk atau menyorok entity.",
-      "example": "Apabila round bermula, “Tetapkan kelihatan entity” berjalan.",
+      "example": "Apabila round bermula, “Tunjuk/sorok entity” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -7825,13 +7825,13 @@
       "params": {
         "icon": {
           "label": "Ikon",
-          "help": "Pilih satu: Buy zone (troli), C4, Defuser, Zon penyelamatan, Zon lolos, Zon selamat VIP, Jam randik, Tengkorak, C4 kecil, VIP kecil, Tebusan, Tanda dolar, dan 13 lagi.",
+          "help": "Pilih satu: Buy zone (troli), C4, Defuser, Zon penyelamatan, Zon escape, Zon selamat VIP, Jam randik, Tengkorak, C4 kecil, VIP kecil, Tebusan, Tanda dolar, dan 13 lagi.",
           "choices": {
             "buyzone": "Buy zone (troli)",
             "c4": "C4",
             "defuser": "Defuser",
             "rescue": "Zon penyelamatan",
-            "escape": "Zon lolos",
+            "escape": "Zon escape",
             "vipsafety": "Zon selamat VIP",
             "stopwatch": "Jam randik",
             "smallskull": "Tengkorak",
@@ -7839,7 +7839,7 @@
             "smallvip": "VIP kecil",
             "hostage": "Tebusan",
             "dollar": "Tanda dolar",
-            "cross": "Pangkah",
+            "cross": "Palang",
             "item_healthkit": "Kit kesihatan",
             "item_battery": "Bateri",
             "item_longjump": "Long jump",
@@ -8244,7 +8244,7 @@
     },
     "fun~camera": {
       "title": "Tetapkan kamera",
-      "help": "Pandangan pemain: orang ketiga (dari belakang), kembali ke orang pertama, atau tukar antara keduanya. Kembali ke orang pertama bila mati/respawn: hidup, kematian menamatkannya; mati, dia kekal dalam orang ketiga melalui kematian dan respawn. Keluar dari server sentiasa menamatkannya.",
+      "help": "Pandangan pemain: orang ketiga (dari belakang), kembali ke orang pertama, atau tukar antara keduanya. Kembali ke orang pertama bila mati/respawn: jika aktif, kematian menamatkannya; jika tidak, dia kekal dalam orang ketiga walaupun mati dan respawn. Keluar dari server sentiasa menamatkannya.",
       "example": "Apabila pemain spawn, “Tetapkan kamera” berjalan.",
       "in": {
         "exec": {
@@ -8295,7 +8295,7 @@
     },
     "fun~view_from": {
       "title": "Pandang dari",
-      "help": "Pandangan sinematik: pemain yang dipilih (yang diwayarkan, satu pasukan atau semua orang; setiap seorang dapat kamera sendiri) melihat dari satu kedudukan dan sudut, atau dari sebuah entity (mengikutnya, “Ofset di atas”-nya), selama beberapa saat (0: sehingga “Kembalikan pandangan”). Pandang ke: entity atau kedudukan yang terus dihalakan (sudutnya dikira, mengatasi “Sudut”). Alih ke: ia meluncur ke sana dalam “Masa alih”. Bingkaikan perbualan: dengan pemain yang diwayarkan dan NPC dalam “Pandang ke”, kamera berdiri di sisi kedua-duanya, memandang NPC (untuk “Cakap dan pilih”); “Sehingga perbualan tamat” mengembalikan pandangan apabila perbualan tamat. Kematian, keluar dan round baharu mengembalikan pandangan dengan sendirinya. Beku: mereka tidak boleh bergerak atau menembak sementara itu. trigger_camera map itu sendiri masih berfungsi.",
+      "help": "Pandangan sinematik: pemain yang dipilih (yang diwayarkan, satu pasukan atau semua orang; setiap seorang dapat kamera sendiri) melihat dari satu kedudukan dan sudut, atau dari sebuah entity (mengikutnya, “Ofset di atas”-nya), selama beberapa saat (0: sehingga “Kembalikan pandangan”). Pandang ke: entity atau kedudukan yang terus dihalakan (sudutnya dikira, mengatasi “Sudut”). Alih ke: ia meluncur ke sana dalam “Masa alih”. Fokus pada perbualan: dengan pemain yang diwayarkan dan NPC dalam “Pandang ke”, kamera berdiri di sisi kedua-duanya, memandang NPC (untuk “Cakap dan pilih”); “Sehingga perbualan tamat” mengembalikan pandangan apabila perbualan tamat. Kematian, keluar dan round baharu mengembalikan pandangan dengan sendirinya. Beku: mereka tidak boleh bergerak atau menembak sementara itu. trigger_camera map itu sendiri masih berfungsi.",
       "example": "Apabila round bermula, “Pandang dari” berjalan.",
       "in": {
         "exec": {
@@ -8367,7 +8367,7 @@
           "help": "Hidup atau mati."
         },
         "frame": {
-          "label": "Bingkaikan perbualan",
+          "label": "Fokus pada perbualan",
           "help": "Hidup atau mati."
         },
         "talk": {
@@ -8739,10 +8739,10 @@
       }
     },
     "event~player_said": {
-      "title": "Pemain bercakap",
+      "title": "Pemain chat",
       "help": "Berjalan apabila pemain menaip dalam chat (apa sahaja; “Pasukan sahaja” ialah ya untuk chat pasukan).",
       "cost": "Berjalan pada setiap baris chat. Tidak mengapa untuk beberapa semakan.",
-      "example": "“Pemain bercakap” mencetak apa yang diberinya ke konsol server.",
+      "example": "“Pemain chat” mencetak apa yang diberinya ke konsol server.",
       "out": {
         "then": {
           "help": "Diteruskan selepas siap."
@@ -8799,9 +8799,9 @@
       }
     },
     "event~reloaded": {
-      "title": "Reload",
+      "title": "Pemain reload",
       "help": "Berjalan apabila pemain mula reload.",
-      "example": "“Reload” mencetak apa yang diberinya ke konsol server.",
+      "example": "“Pemain reload” mencetak apa yang diberinya ke konsol server.",
       "out": {
         "then": {
           "help": "Diteruskan selepas siap."
@@ -8831,9 +8831,9 @@
       }
     },
     "event~vip_escaped": {
-      "title": "VIP terlepas",
-      "help": "Berjalan apabila VIP berjaya lolos.",
-      "example": "“VIP terlepas” mencetak apa yang diberinya ke konsol server.",
+      "title": "VIP melarikan diri",
+      "help": "Berjalan apabila VIP berjaya melarikan diri.",
+      "example": "“VIP melarikan diri” mencetak apa yang diberinya ke konsol server.",
       "out": {
         "then": {
           "help": "Diteruskan selepas siap."
@@ -9858,7 +9858,7 @@
     },
     "comp~revive_pay": {
       "title": "Ganjaran hidupkan semula",
-      "help": "Duit kerana membangunkan rakan sepasukan (pemain terbaring komponen: Last Stand, Battle Royale), sekali bagi setiap kali terbaring, tidak sekali-kali kerana membangunkan diri sendiri; bot pun dapat. 0: mati.",
+      "help": "Duit kerana membangunkan rakan sepasukan (pemain terbaring komponen: Last Stand, Battle Royale), sekali bagi setiap kali terbaring, tidak sekali-kali kerana membangunkan diri sendiri; bot pun dapat. 0: dimatikan.",
       "example": "Apabila round bermula, “Ganjaran hidupkan semula” berjalan.",
       "in": {
         "exec": {
@@ -10160,7 +10160,7 @@
     },
     "clock~set": {
       "title": "Tetapkan jam round",
-      "help": "Menjalankan jam round mode sendiri: sebanyak ini saat, dipaparkan pada pemasa round semua orang. Apabila sampai 0, “Masa round habis” berjalan (had masa game sendiri dimatikan semasa ia berjalan).",
+      "help": "Menjalankan jam round mode sendiri: selama bilangan saat ini, dipaparkan pada pemasa round semua orang. Apabila sampai 0, “Masa round habis” berjalan (had masa game sendiri dimatikan semasa ia berjalan).",
       "example": "Apabila round bermula, “Tetapkan jam round” berjalan.",
       "in": {
         "exec": {
@@ -10586,7 +10586,7 @@
     "flow~while": {
       "title": "Gelung while",
       "help": "Menjalankan “Badan gelung” selagi syarat benar (disemak setiap kali; paling banyak sebanyak “Had”), kemudian “Selesai”.",
-      "more": "Mengulang badan gelung selagi syarat benar. “Had” menghentikannya selepas sebanyak itu, jadi syarat yang tidak pernah menjadi palsu tidak boleh membekukan server.",
+      "more": "Mengulang badan gelung selagi syarat benar. “Had” menghentikannya selepas sebanyak itu kali, jadi syarat yang sentiasa benar tidak boleh membekukan server.",
       "risk": "Gelung yang tidak pernah tamat dihentikan oleh “Had”; panel “Masalah” memberitahu bila ia berlaku.",
       "example": "Apabila round bermula, “Gelung while” berjalan.",
       "in": {
@@ -10782,7 +10782,7 @@
       }
     },
     "timer~by_function": {
-      "title": "Pemasa ikut fungsi",
+      "title": "Tetapkan pemasa melalui fungsi",
       "help": "Menjalankan fungsi (dengan grafnya sendiri) selepas beberapa saat, berulang kali jika “Berulang”. Inputnya tidak menerima apa-apa (0, kosong).",
       "in": {
         "exec": {
@@ -10818,7 +10818,7 @@
       }
     },
     "timer~by_event": {
-      "title": "Pemasa ikut event",
+      "title": "Tetapkan pemasa melalui event",
       "help": "Menjalankan event tersuai (tanpa input) selepas beberapa saat, berulang kali jika “Berulang”.",
       "in": {
         "exec": {
@@ -10855,7 +10855,7 @@
     },
     "event~custom": {
       "title": "Event tersuai",
-      "help": "Berjalan apabila sesuatu memanggil event tersuai ini (“Panggil event tersuai”, “Pemasa ikut event”, atau map: entity ls_event, atau info_target bernama lsev_ diikuti nama map-nya, apabila dicetuskan). Inputnya miliknya sendiri (Mode saya, Event tersuai).",
+      "help": "Berjalan apabila sesuatu memanggil event tersuai ini (“Panggil event tersuai”, “Tetapkan pemasa melalui event”, atau map: entity ls_event, atau info_target bernama lsev_ diikuti nama map-nya, apabila dicetuskan). Inputnya miliknya sendiri (Mode saya, Event tersuai).",
       "out": {
         "then": {
           "help": "Diteruskan selepas siap."
@@ -11307,7 +11307,7 @@
     },
     "creature~on_idle": {
       "title": "Makhluk diam",
-      "help": "Berjalan apabila makhluk sudah berdiri diam selama ini saat (dan, jika diminta, tidak nampak mana-mana pemain): hantar ia ke suatu tempat dengan “Makhluk pergi ke”. Berjalan lagi selepas tempoh yang sama jika ia masih tersangkut.",
+      "help": "Berjalan apabila makhluk sudah berdiri diam selama bilangan saat ini (dan, jika diminta, tidak nampak mana-mana pemain): hantar ia ke suatu tempat dengan “Makhluk pergi ke”. Berjalan lagi selepas tempoh yang sama jika ia masih tersangkut.",
       "example": "“Makhluk diam” mencetak apa yang diberinya ke konsol server.",
       "out": {
         "then": {
@@ -11335,8 +11335,8 @@
     },
     "table~get_row": {
       "title": "Dapatkan baris",
-      "help": "Mencari baris yang key-nya ini (lajur kunci jadual) dan memberi setiap selnya. “Jumpa” ialah Tidak jika tiada baris dengan kunci itu (sel-selnya kemudian 0, Tidak atau kosong).",
-      "more": "Jadual data (Mode saya > Jadual data) ialah grid nilai yang anda taip atau tampal dari spreadsheet: senarai senjata, harga, gelombang. “Dapatkan baris” mencari baris yang lajur kuncinya ada nilai ini dan memberi setiap selnya sebagai pin.",
+      "help": "Mencari baris yang kuncinya ini (lajur kunci jadual) dan memberi setiap selnya. “Jumpa” ialah Tidak jika tiada baris dengan kunci itu (sel-selnya kemudian 0, Tidak atau kosong).",
+      "more": "Jadual data (Mode saya > Jadual data) ialah grid nilai yang anda taip atau tampal dari hamparan: senarai senjata, harga, gelombang. “Dapatkan baris” mencari baris yang lajur kuncinya ada nilai ini dan memberi setiap selnya sebagai pin.",
       "in": {
         "key": {
           "label": "Kunci",
@@ -11487,12 +11487,12 @@
     },
     "timeline~play": {
       "title": "Timeline",
-      "help": "Memainkan Timeline (Mode saya, Timeline): nilai yang berubah mengikut masa (nombor, kedudukan, warna) dan event pada saat yang ditetapkan. “Update” berjalan setiap tick semasa ia dimainkan; “Tamat” di hujungnya. Dalam fungsi dengan input Pemain, setiap pemain ada Timeline sendiri. Klik dua kali untuk menyunting track-nya.",
-      "more": "Setiap key menentukan bagaimana track pergi ke key seterusnya: Linear, Constant (langkah), Ease In, Ease Out, Ease In-Out, atau Custom, di mana anda menyeret pemegang tangent key untuk membentuk lengkung (Alt menyeret satu sisi; Auto tangents mengembalikannya). Plugin mengira lengkung dengan beberapa pendaraban setiap tick, tanpa jadual.",
+      "help": "Memainkan Timeline (Mode saya, Timeline): nilai yang berubah mengikut masa (nombor, kedudukan, warna) dan event pada saat yang ditetapkan. “Update” berjalan setiap tick semasa ia dimainkan; “Tamat” di hujungnya. Dalam fungsi dengan input Pemain, setiap pemain ada Timeline sendiri. Klik dua kali untuk menyunting treknya.",
+      "more": "Setiap key menentukan bagaimana trek pergi ke key seterusnya: Linear, Constant (langkah), Ease In, Ease Out, Ease In-Out, atau Tersuai, di mana anda menyeret pemegang tangen key untuk membentuk lengkung (Alt menyeret satu sisi; “Tangen auto” mengembalikannya). Plugin mengira lengkung dengan beberapa pendaraban setiap tick, tanpa jadual.",
       "cost": "Timeline dalam fungsi dengan input Pemain berjalan sekali bagi setiap pemain: sehingga 32 salinan, setiap satu berdetik 20 kali sesaat pada Tick lalai.",
       "in": {
         "exec": {
-          "label": "Main",
+          "label": "Mainkan",
           "help": "Menjalankan node ini."
         },
         "play_start": {
@@ -11547,7 +11547,7 @@
     },
     "timer~clear": {
       "title": "Kosongkan pemasa",
-      "help": "Menghentikan pemasa: “Pemasa” daripada “Tunggu”, “Ulang”, “Kira detik”, “Pemasa ikut fungsi” atau “Pemasa ikut event”.",
+      "help": "Menghentikan pemasa: “Pemasa” daripada “Tunggu”, “Ulang”, “Kira detik”, “Tetapkan pemasa melalui fungsi” atau “Tetapkan pemasa melalui event”.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -11601,7 +11601,7 @@
       "params": {
         "text": {
           "label": "Teks",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "chat": {
           "label": "Juga dalam chat",
@@ -11730,12 +11730,12 @@
     },
     "math~fn": {
       "title": "Fungsi matematik",
-      "help": "Nilai mutlak, pembundaran, punca kuasa dua dan lagi; “Pangkas” membuang pecahan ke arah sifar (-2.7 menjadi -2, sedangkan “Bundarkan ke bawah” memberi -3).",
+      "help": "Nilai mutlak, pembundaran, punca kuasa dua dan lain-lain; “Pangkas” membuang pecahan ke arah sifar (-2.7 menjadi -2, sedangkan “Bundarkan ke bawah” memberi -3).",
       "example": "Apabila round bermula, “Fungsi matematik” dibaca dan dicetak ke konsol server.",
       "in": {
         "a": {
-          "label": "Masuk",
-          "help": "Masuk: nombor. Biarkan kosong untuk guna tetapan."
+          "label": "Input",
+          "help": "Input: nombor. Biarkan kosong untuk guna tetapan."
         }
       },
       "out": {
@@ -11746,7 +11746,7 @@
       },
       "params": {
         "a": {
-          "label": "Masuk",
+          "label": "Input",
           "help": "Nombor dari -100000 hingga 100000. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "op": {
@@ -11908,7 +11908,7 @@
       "params": {
         "value": {
           "label": "Teks",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         }
       }
     },
@@ -11935,11 +11935,11 @@
       "params": {
         "a": {
           "label": "A",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "b": {
           "label": "B",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         }
       }
     },
@@ -11974,7 +11974,7 @@
       "params": {
         "text": {
           "label": "Format",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         }
       }
     },
@@ -12001,7 +12001,7 @@
       "params": {
         "b": {
           "label": "Cari",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         }
       }
     },
@@ -13798,7 +13798,7 @@
           "label": "Tindakan",
           "help": "Pilih satu: Main, Henti.",
           "choices": {
-            "play": "Main",
+            "play": "Mainkan",
             "stop": "Henti"
           }
         },
@@ -13843,7 +13843,7 @@
     },
     "in~pressed": {
       "title": "Pemain tekan butang",
-      "help": "Berjalan apabila pemain menekan (atau melepaskan) butang yang game kenali: tembak, klik kanan, use, lompat, cangkung, reload, jalan atau kekunci gerak. Ia sampai bersama ping pemain, seperti semua yang dia buat. Hanya: wayarkan pemain (dari pemboleh ubah) untuk mendengar seorang pemain sahaja. Termasuk bot: bot juga menekan butang.",
+      "help": "Berjalan apabila pemain menekan (atau melepaskan) butang yang game kenali: tembak, klik kanan, use, lompat, cangkung, reload, jalan atau kekunci gerak. Ia sampai bersama ping pemain, seperti semua yang dia buat. “Pemain ini sahaja”: wayarkan pemain (dari pemboleh ubah) untuk mendengar seorang pemain sahaja. “Termasuk bot”: bot juga menekan butang.",
       "more": "Berfungsi sama dalam game anda sendiri, listen server dan dedicated server Linux: server nampak butang apabila game pemain menghantarnya, jadi ia sampai bersama ping mereka (tekanan pemain 100 ms muncul kira-kira 100 ms selepas dia menekan). Hanya butang yang game sendiri ada: tembak, klik kanan, use, lompat, cangkung, reload, jalan dan kekunci gerak. Untuk kekunci lain, guna “Arahan pemain” (pemain bind kekunci kepadanya). Termasuk bot: bot juga menekan butang (hidup secara lalai); nyahtanda untuk sesuatu yang hanya manusia patut cetuskan.",
       "cost": "Semakan butang setiap pemain setiap frame server, hanya apabila mode ada node ini; aliran hanya berjalan apabila ditekan.",
       "example": "“Pemain tekan butang” mencetak apa yang diberinya ke konsol server.",
@@ -14354,7 +14354,7 @@
         },
         "text": {
           "label": "Teks",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         }
       }
     },
@@ -14578,7 +14578,7 @@
     },
     "col~set_solid": {
       "title": "Tetapkan perlanggaran entity",
-      "help": "Bagaimana prop, NPC atau benda yang di-spawn berlanggar: pepejal (menghalang dan boleh dikena), trigger (benda boleh lalu, ia masih merasa sentuhan) atau tembus (tiada apa-apa). Bukan untuk pemain (“Pemain boleh tembus satu sama lain” untuk mereka).",
+      "help": "Bagaimana prop, NPC atau benda yang di-spawn berlanggar: solid (menghalang dan boleh dikena), trigger (benda boleh lalu, ia masih merasa sentuhan) atau tembus (tiada apa-apa). Bukan untuk pemain (“Pemain boleh tembus satu sama lain” untuk mereka).",
       "example": "Apabila round bermula, “Tetapkan perlanggaran entity” berjalan dan hasilnya dicetak.",
       "in": {
         "exec": {
@@ -14601,9 +14601,9 @@
       "params": {
         "kind": {
           "label": "Perlanggaran",
-          "help": "Pilih satu: Pepejal, Trigger, Tembus.",
+          "help": "Pilih satu: Solid, Trigger, Tembus.",
           "choices": {
-            "solid": "Pepejal",
+            "solid": "Solid",
             "trigger": "Trigger",
             "none": "Tembus"
           }
@@ -14740,7 +14740,7 @@
     },
     "vol~spawn": {
       "title": "Spawn zon trigger",
-      "help": "Kotak atau sfera tidak kelihatan yang memberitahu siapa masuk dan keluar (“Mula bertindih”, “Tamat bertindih”). Di mana: satu “Kedudukan”, atau “Pada entity” bersama “Ofset setempat” (X depan, Y kanan, Z atas ikut arah hadapnya) - bila dilekatkan, ia mengikut entity itu dan berpusing bersamanya. “Putaran (pitch, yaw, roll)” memusingkan kotak; sfera mengabaikannya. Saiz ialah tetapannya sendiri; “Halaju” dan “Skala” tidak terpakai (zon tidak bergerak sendiri). Siapa dikira: pemain, makhluk atau apa-apa. Disemak sepuluh kali sesaat (satu pusingan carian bagi setiap zon). Nama membolehkan “Pemain sentuh trigger” dan event bertindih memilihnya. “Lepas itu” berjalan serta-merta apa pun yang berlaku; “Di-spawn” atau “Gagal” memberitahu yang mana, dan “Sebab gagal” kenapa (Slot entity habis, Had dicapai: “Zon trigger serentak” dalam Had, atau Input tidak sah: “Pada entity” sudah tiada dan tiada “Kedudukan”). Ia tidak pepejal, jadi ia tidak pernah menyemak tempat itu.",
+      "help": "Kotak atau sfera tidak kelihatan yang memberitahu siapa masuk dan keluar (“Mula bertindih”, “Tamat bertindih”). Di mana: satu “Kedudukan”, atau “Pada entity” bersama “Ofset setempat” (X depan, Y kanan, Z atas ikut arah hadapnya) - bila dilekatkan, ia mengikut entity itu dan berpusing bersamanya. “Putaran (pitch, yaw, roll)” memusingkan kotak; sfera mengabaikannya. Saiz ialah tetapannya sendiri; “Halaju” dan “Skala” tidak terpakai (zon tidak bergerak sendiri). Siapa dikira: pemain, makhluk atau apa-apa. Disemak sepuluh kali sesaat (satu pusingan carian bagi setiap zon). Nama membolehkan “Pemain sentuh trigger” dan event bertindih memilihnya. “Lepas itu” berjalan serta-merta apa pun yang berlaku; “Di-spawn” atau “Gagal” memberitahu yang mana, dan “Sebab gagal” kenapa (Slot entity habis, Had dicapai: “Zon trigger serentak” dalam Had, atau Input tidak sah: “Pada entity” sudah tiada dan tiada “Kedudukan”). Ia tidak solid, jadi ia tidak pernah menyemak tempat itu.",
       "example": "Apabila round bermula, “Spawn zon trigger” berjalan dan hasilnya dicetak.",
       "in": {
         "exec": {
@@ -14802,7 +14802,7 @@
           "help": "Nombor dari 8 hingga 8192."
         },
         "sy": {
-          "label": "Dalam (kotak)",
+          "label": "Kedalaman (kotak)",
           "help": "Nombor dari 8 hingga 8192."
         },
         "sz": {
@@ -15156,7 +15156,7 @@
     },
     "ent~prop_get": {
       "title": "Dapatkan sifat entity",
-      "help": "Membaca sifat mana-mana entity (prop, NPC, entity map, pemain): mod render, kesan, warna, kadar, skin, body, skala, graviti, gerakan, perlanggaran, darah atau kelajuan animasi. “Nilai” ialah nombor yang game simpan (mod render dan seumpamanya bernombor seperti dalam editor map); “Warna” ialah merah, hijau, biru.",
+      "help": "Membaca sifat mana-mana entity (prop, NPC, entity map, pemain): mode render, kesan, warna, kadar, skin, body, skala, graviti, gerakan, perlanggaran, darah atau kelajuan animasi. “Nilai” ialah nombor yang game simpan (mode render dan seumpamanya bernombor seperti dalam editor map); “Warna” ialah merah, hijau, biru.",
       "example": "Apabila round bermula, “Dapatkan sifat entity” dibaca dan dicetak ke konsol server.",
       "in": {
         "ent": {
@@ -15177,9 +15177,9 @@
       "params": {
         "field": {
           "label": "Sifat",
-          "help": "Pilih satu: Mod render, Kesan render, Warna, Kadar render (0-255), Skin, Body (submodel), Skala (sprite, model), Graviti, Gerakan, Perlanggaran, Darah, Kelajuan animasi.",
+          "help": "Pilih satu: Mode render, Kesan render, Warna, Kadar render (0-255), Skin, Body (submodel), Skala (sprite, model), Graviti, Gerakan, Perlanggaran, Darah, Kelajuan animasi.",
           "choices": {
-            "rendermode": "Mod render",
+            "rendermode": "Mode render",
             "renderfx": "Kesan render",
             "color": "Warna",
             "amount": "Kadar render (0-255)",
@@ -15197,7 +15197,7 @@
     },
     "ent~prop_set": {
       "title": "Tetapkan sifat entity",
-      "help": "Mengubah sifat mana-mana entity: mod render, kesan dan warna (supaya prop dan NPC boleh bercahaya atau pudar), kadar, skin, body, skala, graviti, gerakan, perlanggaran, darah atau kelajuan animasi. “Nilai” untuk sifat nombor; “Pilihan” untuk yang bernama (mod render, kesan, gerakan, perlanggaran); “Warna” untuk warna. Pemain: render, warna, skin, body, graviti dan darah berfungsi di sini; gerakan dan perlanggaran kekal milik mereka (guna “Noclip”, “Bekukan”).",
+      "help": "Mengubah sifat mana-mana entity: mode render, kesan dan warna (supaya prop dan NPC boleh bercahaya atau pudar), kadar, skin, body, skala, graviti, gerakan, perlanggaran, darah atau kelajuan animasi. “Nilai” untuk sifat nombor; “Pilihan” untuk yang bernama (mode render, kesan, gerakan, perlanggaran); “Warna” untuk warna. Pemain: render, warna, skin, body, graviti dan darah berfungsi di sini; gerakan dan perlanggaran kekal milik mereka (guna “Noclip”, “Bekukan”).",
       "example": "Apabila round bermula, “Tetapkan sifat entity” berjalan.",
       "in": {
         "exec": {
@@ -15224,9 +15224,9 @@
       "params": {
         "field": {
           "label": "Sifat",
-          "help": "Pilih satu: Mod render, Kesan render, Warna, Kadar render (0-255), Skin, Body (submodel), Skala (sprite, model), Graviti, Gerakan, Perlanggaran, Darah, Kelajuan animasi.",
+          "help": "Pilih satu: Mode render, Kesan render, Warna, Kadar render (0-255), Skin, Body (submodel), Skala (sprite, model), Graviti, Gerakan, Perlanggaran, Darah, Kelajuan animasi.",
           "choices": {
-            "rendermode": "Mod render",
+            "rendermode": "Mode render",
             "renderfx": "Kesan render",
             "color": "Warna",
             "amount": "Kadar render (0-255)",
@@ -15246,14 +15246,14 @@
         },
         "pick": {
           "label": "Pilihan",
-          "help": "Pilih satu: Mod render: Biasa, Mod render: Warna, Mod render: Texture (lut sinar), Mod render: Glow (sprite), Mod render: Solid (potongan), Mod render: Additive (terang, lut sinar), Kesan: Tiada, Kesan: Berdenyut, Kesan: Berdenyut laju, Kesan: Pudar perlahan, Kesan: Strob, Kesan: Berkelip, dan 13 lagi.",
+          "help": "Pilih satu: Mode render: Biasa, Mode render: Warna, Mode render: Texture (lut sinar), Mode render: Glow (sprite), Mode render: Solid (potongan), Mode render: Additive (terang, lut sinar), Kesan: Tiada, Kesan: Berdenyut, Kesan: Berdenyut laju, Kesan: Pudar perlahan, Kesan: Strob, Kesan: Berkelip, dan 13 lagi.",
           "choices": {
-            "normal": "Mod render: Biasa",
-            "color": "Mod render: Warna",
-            "texture": "Mod render: Texture (lut sinar)",
-            "glow": "Mod render: Glow (sprite)",
-            "solid": "Mod render: Solid (potongan)",
-            "additive": "Mod render: Additive (terang, lut sinar)",
+            "normal": "Mode render: Biasa",
+            "color": "Mode render: Warna",
+            "texture": "Mode render: Texture (lut sinar)",
+            "glow": "Mode render: Glow (sprite)",
+            "solid": "Mode render: Solid (potongan)",
+            "additive": "Mode render: Additive (terang, lut sinar)",
             "fx_none": "Kesan: Tiada",
             "fx_pulse": "Kesan: Berdenyut",
             "fx_pulsefast": "Kesan: Berdenyut laju",
@@ -15270,9 +15270,9 @@
             "mv_flymissile": "Gerakan: Terbang, melanggar benda",
             "mv_noclip": "Gerakan: Tembus dinding",
             "mv_step": "Gerakan: Melangkah di lantai",
-            "so_not": "Perlanggaran: Tidak pepejal",
+            "so_not": "Perlanggaran: Tidak solid",
             "so_trigger": "Perlanggaran: Sentuhan sahaja",
-            "so_box": "Perlanggaran: Pepejal"
+            "so_box": "Perlanggaran: Solid"
           }
         },
         "r": {
@@ -15314,7 +15314,7 @@
       "params": {
         "text": {
           "label": "Teks",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "x": {
           "label": "X (-1: tengah)",
@@ -15380,11 +15380,11 @@
       "params": {
         "tag": {
           "label": "Tag",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "text": {
           "label": "Teks",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "color": {
           "label": "Warna",
@@ -15657,7 +15657,7 @@
     },
     "ent~play_anim": {
       "title": "Mainkan animasi",
-      "help": "Memainkan animasi (sequence modelnya, ikut nama atau nombor) pada prop, NPC atau mana-mana entity model, pada satu kelajuan (1 biasa), dari awal atau tidak; “Berulang” memainkan animasi sekali-jalan semula setiap “Panjang” saat (yang berulang akan berulang sendiri). Pemain, makhluk dan NPC yang sedang berjalan dianimasikan oleh game dan akan bertukar kembali.",
+      "help": "Memainkan animasi (sequence modelnya, ikut nama atau nombor) pada prop, NPC atau mana-mana entity model, pada satu kelajuan (1 biasa), dari awal atau tidak; “Berulang” memainkan semula animasi yang dimainkan sekali sahaja setiap “Panjang” saat (yang berulang akan berulang sendiri). Pemain, makhluk dan NPC yang sedang berjalan dianimasikan oleh game dan akan bertukar kembali.",
       "example": "Apabila round bermula, “Mainkan animasi” berjalan.",
       "in": {
         "exec": {
@@ -15803,7 +15803,7 @@
     },
     "game~remove_objectives": {
       "title": "Buang objektif map",
-      "help": "Membuang objektif map (tanda yang mana): buy zone, bombsite, tebusan, zon penyelamatan tebusan, zon selamat VIP, zon lolos. Game menyedarinya pada round seterusnya (bom tidak diberi, tiada tebusan untuk diselamatkan); buy zone yang dibuang tidak bertukar kepada membeli di spawn. Terbaik dalam “Map bermula”.",
+      "help": "Membuang objektif map (tanda yang mana): buy zone, bombsite, tebusan, zon penyelamatan tebusan, zon selamat VIP, zon escape. Game menyedarinya pada round seterusnya (bom tidak diberi, tiada tebusan untuk diselamatkan); buy zone yang dibuang tidak bertukar kepada membeli di spawn. Terbaik dalam “Map bermula”.",
       "example": "Apabila round bermula, “Buang objektif map” berjalan.",
       "in": {
         "exec": {
@@ -15837,14 +15837,14 @@
           "help": "Hidup atau mati."
         },
         "escape": {
-          "label": "Zon lolos",
+          "label": "Zon escape",
           "help": "Hidup atau mati."
         }
       }
     },
     "game~map_type": {
       "title": "Jenis map",
-      "help": "Jenis map ini sekarang: bom (de_), tebusan (cs_), VIP (as_), lolos (es_) atau lain-lain, berdasarkan kandungannya; dan setiap satu sebagai ya atau tidak.",
+      "help": "Jenis map ini sekarang: bom (de_), tebusan (cs_), VIP (as_), escape (es_) atau lain-lain, berdasarkan kandungannya; dan setiap satu sebagai ya atau tidak.",
       "example": "Apabila round bermula, “Jenis map” dibaca dan dicetak ke konsol server.",
       "out": {
         "type": {
@@ -15864,8 +15864,8 @@
           "help": "Ada zon VIP: ya atau tidak."
         },
         "escape": {
-          "label": "Ada zon lolos",
-          "help": "Ada zon lolos: ya atau tidak."
+          "label": "Ada zon escape",
+          "help": "Ada zon escape: ya atau tidak."
         }
       }
     },
@@ -15897,7 +15897,7 @@
     },
     "game~voice_rules": {
       "title": "Peraturan suara",
-      "help": "Siapa mendengar siapa dalam voice chat: semua orang, rakan sepasukan sahaja, yang mati dengan yang mati dan yang hidup dengan yang hidup, atau hanya dalam satu jarak (0: apa-apa jarak, bersama peraturan lain). Penonton mendengar penonton. “Ganti suara” mengubahnya untuk seorang pemain; “Mute suara” masih me-mute.",
+      "help": "Siapa mendengar siapa dalam voice chat: semua orang, rakan sepasukan sahaja, yang mati dengan yang mati dan yang hidup dengan yang hidup, atau hanya dalam satu jarak (0: apa-apa jarak, bersama peraturan lain). Penonton mendengar penonton. “Pengecualian suara” mengubahnya untuk seorang pemain; “Mute suara” masih me-mute.",
       "example": "Apabila round bermula, “Peraturan suara” berjalan.",
       "in": {
         "exec": {
@@ -15928,9 +15928,9 @@
       }
     },
     "player~voice_override": {
-      "title": "Ganti suara",
+      "title": "Pengecualian suara",
       "help": "Mengubah “Peraturan suara” untuk seorang pemain: semua orang mendengarnya, tiada siapa mendengarnya, dia mendengar semua orang, atau kembali ikut peraturan.",
-      "example": "Apabila pemain spawn, “Ganti suara” berjalan.",
+      "example": "Apabila pemain spawn, “Pengecualian suara” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -15947,7 +15947,7 @@
       },
       "params": {
         "how": {
-          "label": "Ganti",
+          "label": "Pengecualian",
           "help": "Pilih satu: Semua orang dengar dia, Tiada siapa dengar dia, Dia dengar semua orang, Kembali ikut peraturan.",
           "choices": {
             "heard": "Semua orang dengar dia",
@@ -15960,7 +15960,7 @@
     },
     "msg~radio": {
       "title": "Mainkan radio",
-      "help": "Memainkan salah satu baris radio atau perkataan pengumum game kepada seorang pemain, satu pasukan atau semua orang, dengan teks radio dalam chat (sebagai “Dari”, jika pemain diwayarkan). Bunyi game sendiri sahaja: tiada apa perlu dimuatkan.",
+      "help": "Memainkan salah satu baris radio atau perkataan announcer game kepada seorang pemain, satu pasukan atau semua orang, dengan teks radio dalam chat (sebagai “Dari”, jika pemain diwayarkan). Bunyi game sendiri sahaja: tiada apa perlu dimuatkan.",
       "example": "Apabila round bermula, “Mainkan radio” berjalan.",
       "in": {
         "exec": {
@@ -16008,15 +16008,15 @@
             "followme": "Follow me.",
             "takingfire": "Taking fire, need assistance!",
             "fireinhole": "Fire in the hole!",
-            "a_terwin": "Pengumum: Terrorists win!",
-            "a_ctwin": "Pengumum: Counter-Terrorists win!",
-            "a_draw": "Pengumum: Round draw.",
-            "a_bombpl": "Pengumum: The bomb has been planted.",
-            "a_bombdef": "Pengumum: The bomb has been defused.",
-            "a_rescued": "Pengumum: All hostages have been rescued.",
-            "a_letsgo": "Pengumum: Let's go! (permulaan round)",
-            "a_locknload": "Pengumum: Lock and load.",
-            "a_moveout": "Pengumum: Move out."
+            "a_terwin": "Announcer: Terrorists win!",
+            "a_ctwin": "Announcer: Counter-Terrorists win!",
+            "a_draw": "Announcer: Round draw.",
+            "a_bombpl": "Announcer: The bomb has been planted.",
+            "a_bombdef": "Announcer: The bomb has been defused.",
+            "a_rescued": "Announcer: All hostages have been rescued.",
+            "a_letsgo": "Announcer: Let's go! (permulaan round)",
+            "a_locknload": "Announcer: Lock and load.",
+            "a_moveout": "Announcer: Move out."
           }
         },
         "to": {
@@ -16036,7 +16036,7 @@
     },
     "player~in_zone": {
       "title": "Dalam zon map?",
-      "help": "Adakah pemain berada dalam salah satu zon map sekarang: buy zone, bombsite, zon penyelamatan tebusan, zon lolos atau zon selamat VIP (milik map sendiri, seperti yang game lihat).",
+      "help": "Adakah pemain berada dalam salah satu zon map sekarang: buy zone, bombsite, zon penyelamatan tebusan, zon escape atau zon selamat VIP (milik map sendiri, seperti yang game lihat).",
       "example": "Apabila pemain spawn, “Dalam zon map?” dibaca dan dicetak ke konsol server.",
       "in": {
         "player": {
@@ -16053,12 +16053,12 @@
       "params": {
         "zone": {
           "label": "Zon",
-          "help": "Pilih satu: Buy zone, Bombsite, Zon penyelamatan tebusan, Zon lolos, Zon selamat VIP.",
+          "help": "Pilih satu: Buy zone, Bombsite, Zon penyelamatan tebusan, Zon escape, Zon selamat VIP.",
           "choices": {
             "buy": "Buy zone",
             "bomb": "Bombsite",
             "rescue": "Zon penyelamatan tebusan",
-            "escape": "Zon lolos",
+            "escape": "Zon escape",
             "vip": "Zon selamat VIP"
           }
         }
@@ -16080,12 +16080,12 @@
       "params": {
         "zone": {
           "label": "Zon",
-          "help": "Pilih satu: Buy zone, Bombsite, Zon penyelamatan tebusan, Zon lolos, Zon selamat VIP.",
+          "help": "Pilih satu: Buy zone, Bombsite, Zon penyelamatan tebusan, Zon escape, Zon selamat VIP.",
           "choices": {
             "buy": "Buy zone",
             "bomb": "Bombsite",
             "rescue": "Zon penyelamatan tebusan",
-            "escape": "Zon lolos",
+            "escape": "Zon escape",
             "vip": "Zon selamat VIP"
           }
         }
@@ -16107,12 +16107,12 @@
       "params": {
         "zone": {
           "label": "Zon",
-          "help": "Pilih satu: Buy zone, Bombsite, Zon penyelamatan tebusan, Zon lolos, Zon selamat VIP.",
+          "help": "Pilih satu: Buy zone, Bombsite, Zon penyelamatan tebusan, Zon escape, Zon selamat VIP.",
           "choices": {
             "buy": "Buy zone",
             "bomb": "Bombsite",
             "rescue": "Zon penyelamatan tebusan",
-            "escape": "Zon lolos",
+            "escape": "Zon escape",
             "vip": "Zon selamat VIP"
           }
         }
@@ -16143,11 +16143,11 @@
       "params": {
         "title": {
           "label": "Tajuk",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "text": {
           "label": "Teks",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         }
       }
     },
@@ -16357,7 +16357,7 @@
     },
     "game~start_vote": {
       "title": "Mula undian",
-      "help": "Bertanya kepada semua orang (atau satu pasukan, atau yang hidup) satu soalan dengan 2 hingga 8 jawapan selama beberapa saat; kemudian menjalankan output jawapan yang menang, “Seri”, atau “Tiada undi”. Bot mengundi secara rawak jika “Bot mengundi” dihidupkan. Hanya satu undian pada satu masa, dan tidak sekali-kali di atas undian map atau mode server (ketika itu “Tiada undi” berjalan). “Kiraan undi” membaca keputusannya.",
+      "help": "Bertanya kepada semua orang (atau satu pasukan, atau yang hidup) satu soalan dengan 2 hingga 8 jawapan selama beberapa saat; kemudian menjalankan output jawapan yang menang, “Seri”, atau “Tiada undi”. Bot mengundi secara rawak jika “Bot mengundi” dihidupkan. Hanya satu undian pada satu masa, dan tidak sekali-kali bertindih dengan undian map atau mode server (ketika itu “Tiada undi” berjalan). “Kiraan undi” membaca keputusannya.",
       "example": "Apabila round bermula, “Mula undian” berjalan.",
       "in": {
         "exec": {
@@ -16412,7 +16412,7 @@
       "params": {
         "question": {
           "label": "Soalan",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "count": {
           "label": "Jawapan",
@@ -16420,35 +16420,35 @@
         },
         "o1": {
           "label": "Jawapan 1",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "o2": {
           "label": "Jawapan 2",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "o3": {
           "label": "Jawapan 3",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "o4": {
           "label": "Jawapan 4",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "o5": {
           "label": "Jawapan 5",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "o6": {
           "label": "Jawapan 6",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "o7": {
           "label": "Jawapan 7",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "o8": {
           "label": "Jawapan 8",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa."
         },
         "secs": {
           "label": "Saat",
@@ -16686,7 +16686,7 @@
     },
     "fx~icon_over": {
       "title": "Ikon atas pemain",
-      "help": "Sprite yang terapung di atas kepala pemain (milik game, seperti sprites/iplayervip.spr, atau milik anda), selama beberapa saat atau sehingga dibuang (0), dilihat oleh semua orang, satu pasukan atau “Penonton” sahaja. Buang mengeluarkan ikon dari pemain itu.",
+      "help": "Sprite yang terapung di atas kepala pemain (milik game, seperti sprites/iplayervip.spr, atau milik anda), selama beberapa saat atau sehingga dibuang (0), dilihat oleh semua orang, satu pasukan atau “Pemerhati” sahaja. Buang mengeluarkan ikon dari pemain itu.",
       "more": "Ikon mengikut kepala pemain di skrin semua yang melihatnya. Dilihat oleh satu pasukan bermaksud pasukan pada saat ia dipaparkan. Fail sprite yang tiada di server ditinggalkan (tiada apa dipaparkan).",
       "example": "Apabila pemain spawn, “Ikon atas pemain” berjalan.",
       "in": {
@@ -16698,8 +16698,8 @@
           "help": "Pemain itu. Perlu wayar."
         },
         "viewer": {
-          "label": "Penonton",
-          "help": "Penonton: pemain. Pilihan."
+          "label": "Pemerhati",
+          "help": "Pemerhati: pemain. Pilihan."
         }
       },
       "out": {
@@ -16730,12 +16730,12 @@
         },
         "who": {
           "label": "Dilihat oleh",
-          "help": "Pilih satu: Semua orang, Terrorist, Counter-Terrorist, Penonton sahaja.",
+          "help": "Pilih satu: Semua orang, Terrorist, Counter-Terrorist, Pemerhati sahaja.",
           "choices": {
             "all": "Semua orang",
             "t": "Terrorist",
             "ct": "Counter-Terrorist",
-            "player": "Penonton sahaja"
+            "player": "Pemerhati sahaja"
           }
         }
       }
@@ -16802,7 +16802,7 @@
     },
     "hud~radar_blip": {
       "title": "Titik radar",
-      "help": "Titik pada radar pemain di satu kedudukan atau entity (radar semua orang, satu pasukan atau “Penonton” sahaja), atau membuangnya. Titik tebusan: empat slot, setiap satu satu titik (tebusan asal map tebusan berkongsi titik game). Titik bom: satu, titik bom yang dijatuhkan (game mengalihkannya apabila bom sebenar dijatuhkan atau dikutip).",
+      "help": "Titik pada radar pemain di satu kedudukan atau entity (radar semua orang, satu pasukan atau “Pemerhati” sahaja), atau membuangnya. Titik tebusan: empat slot, setiap satu satu titik (tebusan asal map tebusan berkongsi titik game). Titik bom: satu, titik bom yang dijatuhkan (game mengalihkannya apabila bom sebenar dijatuhkan atau dikutip).",
       "more": "Radar hanya ada ruang untuk beberapa titik: empat titik tebusan (slot 1 hingga 4) dan satu titik bom yang dijatuhkan. Di map tebusan, tebusan sebenar menggunakan jenis titik yang sama. Game melukis semula titik bom apabila bom sebenar dijatuhkan atau dikutip.",
       "example": "Apabila round bermula, “Titik radar” berjalan.",
       "in": {
@@ -16818,8 +16818,8 @@
           "help": "Kedudukan itu. Pilihan."
         },
         "viewer": {
-          "label": "Penonton",
-          "help": "Penonton: pemain. Pilihan."
+          "label": "Pemerhati",
+          "help": "Pemerhati: pemain. Pilihan."
         }
       },
       "out": {
@@ -16927,7 +16927,7 @@
     },
     "world~fog": {
       "title": "Tetapkan kabus",
-      "help": "Kabus dengan satu warna dan ketebalan untuk semua orang atau seorang pemain (ketebalan 0: tiada), kekal melalui respawn. Ia bergantung pada renderer pemain: OpenGL melukisnya, mod software tidak.",
+      "help": "Kabus dengan satu warna dan ketebalan untuk semua orang atau seorang pemain (ketebalan 0: tiada), kekal melalui respawn. Ia bergantung pada renderer pemain: OpenGL melukisnya, mode software tidak.",
       "more": "OpenGL melukis kabus; renderer software tidak. Ketebalan 0.001 hingga 0.005 ialah jerebu nipis; 0.02 ke atas menyembunyikan benda tidak jauh.",
       "risk": "Kabus tebal menyembunyikan pemain daripada manusia tetapi tidak daripada bot.",
       "example": "Apabila round bermula, “Tetapkan kabus” berjalan.",
@@ -17530,7 +17530,7 @@
     },
     "ent~spawn_entity": {
       "title": "Spawn entity",
-      "help": "Mencipta salah satu entity game dengan key anda (pasangan key=value seperti dalam map, | di antaranya: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Hanya kelas yang selamat dicipta semasa game berjalan disenaraikan: kesan, bunyi, penanda, relay, pickup. Tidak sekali-kali pemain, worldspawn, kawalan server game_* atau apa-apa yang menjalankan arahan. Fail yang dinamakan key-nya dimuatkan bersama map; jika satu tiada di server ia dilangkau, tidak pernah crash. Di mana: “Pada entity” (tempatnya, dianjak oleh “Ofset setempat” mengikut arah depan, kanan dan atasnya sendiri; ia menghadap arah yang sama dengan entity itu jika “Hadap arah Pada entity” dihidupkan, dipusing oleh “Ofset putaran”) atau “Pada kedudukan”. “Putaran (pitch, yaw, roll)” menetapkan arah hadapan secara terus; “Halaju” membuatnya mula bergerak (benda yang diam kemudian jatuh dan menggelongsor); “Skala” mengubah saiz model dan sprite. Jika tempat itu terhalang (Spawn Collision Handling dalam Unreal): Sentiasa spawn, abaikan perlanggaran (Always Spawn dalam Unreal: ia mungkin tersangkut); Cuba tempat berdekatan, tetapi sentiasa spawn (Adjust If Possible But Always Spawn); Cuba tempat berdekatan, jangan spawn jika masih terhalang (Adjust If Possible But Don't Spawn If Colliding); Jangan spawn jika terhalang (Do Not Spawn); atau Cuba semula setiap N saat hingga M kali (0: sehingga kosong). Berdekatan bermaksud dalam lingkungan “Jarak maks”; “Dialihkan” memberitahu ia telah dialihkan. Output: “Lepas itu” diteruskan serta-merta; “Di-spawn” sebaik sahaja ia wujud, “Gagal” sebaik sahaja ia menyerah (“Cuba semula” boleh membuat ini datang kemudian); “Entity”, “Berjaya”, “Dialihkan” dan “Sebab gagal” (Terhalang, Slot entity habis, Had dicapai, Fail tiada, Cubaan semula habis, Input tidak sah) membolehkan anda mencuba pilihan sandaran, seperti tempat lain. Perlanggaran (kelas model: cycler_sprite, cycler): Ikut kelas, Tiada (boleh dilalui), Kotak, pemain sahaja, atau Kotak, pemain dan peluru: kotak sebesar model itu sendiri. Semasa berjalan, kedua-dua kotak turut menahan peluru (enjin tiada pepejal untuk pemain sahaja bagi entity; dalam editor map, pemain sahaja ialah brush CLIP yang tidak kelihatan).",
+      "help": "Mencipta salah satu entity game dengan key anda (pasangan key=value seperti dalam map, | di antaranya: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Hanya kelas yang selamat dicipta semasa game berjalan disenaraikan: kesan, bunyi, penanda, relay, pickup. Tidak sekali-kali pemain, worldspawn, kawalan server game_* atau apa-apa yang menjalankan arahan. Fail yang dinamakan key-nya dimuatkan bersama map; jika satu tiada di server ia dilangkau, tidak pernah crash. Di mana: “Pada entity” (tempatnya, dianjak oleh “Ofset setempat” mengikut arah depan, kanan dan atasnya sendiri; ia menghadap arah yang sama dengan entity itu jika “Hadap arah Pada entity” dihidupkan, dipusing oleh “Ofset putaran”) atau “Pada kedudukan”. “Putaran (pitch, yaw, roll)” menetapkan arah hadapan secara terus; “Halaju” membuatnya mula bergerak (benda yang diam kemudian jatuh dan menggelongsor); “Skala” mengubah saiz model dan sprite. Jika tempat itu terhalang (Spawn Collision Handling dalam Unreal): Sentiasa spawn, abaikan perlanggaran (Always Spawn dalam Unreal: ia mungkin tersangkut); Cuba tempat berdekatan, tetapi sentiasa spawn (Adjust If Possible But Always Spawn); Cuba tempat berdekatan, jangan spawn jika masih terhalang (Adjust If Possible But Don't Spawn If Colliding); Jangan spawn jika terhalang (Do Not Spawn); atau Cuba semula setiap N saat hingga M kali (0: sehingga kosong). Berdekatan bermaksud dalam lingkungan “Jarak maks”; “Dialihkan” memberitahu ia telah dialihkan. Output: “Lepas itu” diteruskan serta-merta; “Di-spawn” sebaik sahaja ia wujud, “Gagal” sebaik sahaja ia menyerah (“Cuba semula” boleh membuat ini datang kemudian); “Entity”, “Berjaya”, “Dialihkan” dan “Sebab gagal” (Terhalang, Slot entity habis, Had dicapai, Fail tiada, Cubaan semula habis, Input tidak sah) membolehkan anda mencuba pilihan sandaran, seperti tempat lain. Perlanggaran (kelas model: cycler_sprite, cycler): Ikut kelas, Tiada (boleh dilalui), Kotak, pemain sahaja, atau Kotak, pemain dan peluru: kotak sebesar model itu sendiri. Semasa berjalan, kedua-dua kotak turut menahan peluru (enjin tiada solid untuk pemain sahaja bagi entity; dalam editor map, pemain sahaja ialah brush CLIP yang tidak kelihatan).",
       "example": "Apabila round bermula, “Spawn entity” berjalan dan hasilnya dicetak.",
       "in": {
         "exec": {
@@ -17766,8 +17766,8 @@
             "m249": "M249",
             "flashbang": "Flashbang",
             "hegrenade": "Grenade HE",
-            "kevlar": "Kevlar",
-            "assault": "Kevlar dan helmet",
+            "kevlar": "Armor",
+            "assault": "Armor dan helmet",
             "smokegrenade": "Grenade smoke",
             "shield": "Tactical shield",
             "famas": "FAMAS",
@@ -18029,7 +18029,7 @@
     },
     "random~chance": {
       "title": "Peluang rawak",
-      "help": "Ya sebanyak “Peratus” % masa (undian baharu setiap kali ia dikira).",
+      "help": "Ya sebanyak “Peratus” % masa (nilai rawak baharu setiap kali ia dikira).",
       "example": "Apabila round bermula, “Peluang rawak” dibaca dan dicetak ke konsol server.",
       "in": {
         "pct": {
@@ -18093,7 +18093,7 @@
     },
     "math~map_range": {
       "title": "Petakan julat",
-      "help": "Nilai dari satu julat dipindahkan ke julat lain: Min masuk..Maks masuk menjadi Min keluar..Maks keluar (“Hadkan” mengekalkannya di dalam).",
+      "help": "Nilai dari satu julat dipindahkan ke julat lain: Min input..Maks input menjadi Min output..Maks output (“Hadkan” mengekalkannya di dalam).",
       "example": "Apabila round bermula, “Petakan julat” dibaca dan dicetak ke konsol server.",
       "in": {
         "a": {
@@ -18101,20 +18101,20 @@
           "help": "Nilai: nombor. Biarkan kosong untuk guna tetapan."
         },
         "in_min": {
-          "label": "Min masuk",
-          "help": "Min masuk: nombor. Biarkan kosong untuk guna tetapan."
+          "label": "Min input",
+          "help": "Min input: nombor. Biarkan kosong untuk guna tetapan."
         },
         "in_max": {
-          "label": "Maks masuk",
-          "help": "Maks masuk: nombor. Biarkan kosong untuk guna tetapan."
+          "label": "Maks input",
+          "help": "Maks input: nombor. Biarkan kosong untuk guna tetapan."
         },
         "out_min": {
-          "label": "Min keluar",
-          "help": "Min keluar: nombor. Biarkan kosong untuk guna tetapan."
+          "label": "Min output",
+          "help": "Min output: nombor. Biarkan kosong untuk guna tetapan."
         },
         "out_max": {
-          "label": "Maks keluar",
-          "help": "Maks keluar: nombor. Biarkan kosong untuk guna tetapan."
+          "label": "Maks output",
+          "help": "Maks output: nombor. Biarkan kosong untuk guna tetapan."
         }
       },
       "out": {
@@ -18129,19 +18129,19 @@
           "help": "Nombor dari -100000 hingga 100000. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "in_min": {
-          "label": "Min masuk",
+          "label": "Min input",
           "help": "Nombor dari -100000 hingga 100000. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "in_max": {
-          "label": "Maks masuk",
+          "label": "Maks input",
           "help": "Nombor dari -100000 hingga 100000. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "out_min": {
-          "label": "Min keluar",
+          "label": "Min output",
           "help": "Nombor dari -100000 hingga 100000. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "out_max": {
-          "label": "Maks keluar",
+          "label": "Maks output",
           "help": "Nombor dari -100000 hingga 100000. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "clamp": {
@@ -18321,7 +18321,7 @@
       "params": {
         "sep": {
           "label": "Pemisah",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         }
       }
     },
@@ -18352,11 +18352,11 @@
       "params": {
         "find": {
           "label": "Cari",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "with": {
           "label": "Dengan",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         }
       }
     },
@@ -18469,7 +18469,7 @@
       "params": {
         "b": {
           "label": "Awal",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         }
       }
     },
@@ -18496,7 +18496,7 @@
       "params": {
         "b": {
           "label": "Akhir",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         }
       }
     },
@@ -18522,7 +18522,7 @@
       "params": {
         "sep": {
           "label": "Pemisah",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         }
       }
     },
@@ -18731,8 +18731,8 @@
       },
       "out": {
         "out": {
-          "label": "Titik",
-          "help": "Titik: nombor."
+          "label": "Hasil darab titik",
+          "help": "Hasil darab titik: nombor."
         }
       }
     },
@@ -18752,8 +18752,8 @@
       },
       "out": {
         "out": {
-          "label": "Silang",
-          "help": "Silang: kedudukan atau arah (X, Y, Z)."
+          "label": "Hasil darab silang",
+          "help": "Hasil darab silang: kedudukan atau arah (X, Y, Z)."
         }
       }
     },
@@ -19180,7 +19180,7 @@
     },
     "var~toggle": {
       "title": "Togol pemboleh ubah",
-      "help": "Menterbalikkan pemboleh ubah ya/tidak (ya menjadi tidak, tidak menjadi ya); “Nilai baharu” ialah nilainya sekarang. Yang setiap pemain perlukan “Pemain”, yang setiap pasukan perlukan “Pasukan”.",
+      "help": "Menterbalikkan pemboleh ubah ya/tidak (ya menjadi tidak, tidak menjadi ya); “Nilai baharu” ialah nilainya sekarang. Pemboleh ubah setiap pemain perlukan “Pemain”, pemboleh ubah setiap pasukan perlukan “Pasukan”.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -19377,7 +19377,7 @@
       "params": {
         "text": {
           "label": "Teks",
-          "help": "Teks: huruf, digit, ruang dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
         },
         "most": {
           "label": "Paling banyak sesaat",

@@ -3,7 +3,7 @@
     "show": "Tunjuk mode",
     "playingNow": "Sedang dimainkan",
     "note": "Setiap mode ingat tetapannya sendiri. Setiap kad menunjukkan sejauh mana bot <nowrap>pandai memainkannya.</nowrap>",
-    "getMore": "Dapatkan lagi mode",
+    "getMore": "Dapatkan lebih banyak mode",
     "pick": "Pilih mode",
     "community": "Lagi mode dari Komuniti →"
   },
@@ -11,7 +11,7 @@
     "opening": "Membuka {{game}}…",
     "closeAsk": "{{game}} sedang dibuka (di menunya atau di server lain). Tutup dan mula game?",
     "closeAskMap": "{{game}} sedang dibuka (di menunya atau di server lain). Tutup dan mula di map {{map}}?",
-    "restartAndStart": "Mula semula dan mula",
+    "restartAndStart": "Mula semula & main",
     "starting": "Memulakan {{game}}…",
     "startingOn": "Memulakan {{game}} di map {{map}}…",
     "restarting": "Memulakan semula {{game}}…",
@@ -62,7 +62,7 @@
     "map": "Map",
     "mapInfo": "Map yang baru dimainkan dan kegemaran di atas, kemudian map yang dibuat untuk mode ini. Buka senarai dan taip untuk mencari.",
     "timeLimit": "Had masa",
-    "timeLimitInfo": "Berapa lama satu map berlangsung sebelum map seterusnya. “Tiada” bermain sehingga anda menukarnya.",
+    "timeLimitInfo": "Berapa lama satu map berlangsung sebelum map seterusnya. Dengan “Tiada”, map terus dimainkan sehingga anda menukarnya.",
     "asMode": "Ikut mode",
     "none": "Tiada",
     "noBots": "Tiada",
@@ -112,7 +112,7 @@
     "label": "Map",
     "noMatchGetMore": "Tiada map yang sepadan. Cari lagi di <link>Tambah kandungan</link>.",
     "favorite": "kegemaran",
-    "recentShort": "Terkini"
+    "recentShort": "Baru dimainkan"
   },
   "switch": {
     "noFavorites": "Belum ada map kegemaran. Bintangkan map di <link>halaman Map</link>.",

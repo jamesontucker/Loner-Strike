@@ -147,7 +147,7 @@
     "healthTab": "Tab Kesihatannya",
     "updateWaiting": "Kemas kini menunggu",
     "reconnecting": "Menyambung semula…",
-    "live": "Langsung"
+    "live": "Live"
   },
   "uptime": {
     "justStarted": "baru bermula",
@@ -173,7 +173,7 @@
   },
   "homeHint": {
     "ios": "Letak Loner-Strike di skrin utama: ketik <b>Kongsi</b>, kemudian <b>Tambah ke Skrin Utama</b>. Ia dibuka seperti aplikasi.",
-    "android": "Letak Loner-Strike di skrin utama: ketik <b>⋮</b>, kemudian <b>Tambah ke skrin Utama</b>.",
+    "android": "Letak Loner-Strike di skrin utama: ketik <b>⋮</b>, kemudian <b>Tambah ke skrin utama</b>.",
     "gotIt": "Faham"
   }
 }

@@ -36,7 +36,7 @@
     "sshKeyBrowseToThe": "SSH key: “Semak imbas” ke private key, iaitu fail tanpa .pub. Di Mac, tekan Cmd+Shift+G dalam pemilih fail dan taip <code>~/.ssh</code>.",
     "checkTheServerItShows": "“Semak mesin”. Ia tunjuk fingerprint mesin dan sama ada ia sepadan dengan known_hosts komputer anda. Untuk mesin baharu, bandingkan dengan apa yang <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> tunjuk dalam konsol web provider anda.",
     "pickANameTheGame": "Pilih nama, game, dan “Sediakan seperti”: “Game saya” atau “Mula dari kosong”.",
-    "whoCanJoinListedOn": "“Siapa boleh masuk”: “Tersenarai di Steam” memaparkannya dalam pelayar server; “Sesiapa yang ada alamat” memastikan ia tidak tersenarai. Kata laluan masuk menghalang orang asing dalam kedua-dua kes.",
+    "whoCanJoinListedOn": "“Siapa boleh masuk”: “Tersenarai di Steam” memaparkannya dalam server browser; “Sesiapa yang ada alamat” memastikan ia tidak tersenarai. Kata laluan masuk menghalang orang asing dalam kedua-dua kes.",
     "makeTheServer": "“Buat server”.",
     "setupTakes5To15": "Persediaan ambil masa 5 hingga 15 minit; biarkan Loner-Strike terbuka sehingga selesai. Server pertama berjalan di UDP 27015 sebagai servis bernama <code>lonerstrike-</code> diikuti nama pendek server (<code2>lsctl list</code2> menunjukkannya), terus berjalan walaupun aplikasi ditutup dan mula semula selepas crash atau reboot.",
     "n6JoinAndManageIt": "6. Masuk dan uruskan",

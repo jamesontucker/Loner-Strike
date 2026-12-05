@@ -35,7 +35,7 @@
     "notInstalled": "Tidak dipasang dalam Steam ini",
     "alreadySetUp": "Sudah disediakan; memilihnya akan mengemas kininya",
     "foreign": "Ada mod lain dipasang; Loner-Strike berfungsi bersamanya",
-    "ready": "Sedia untuk disediakan",
+    "ready": "Boleh disediakan",
     "same": "Kedua-duanya guna bot yang sama. Condition Zero menambah lebih banyak suara bot dan versi map sendiri.",
     "mac": "Di Mac, Counter-Strike berjalan melalui CrossOver (Steam Windows dalam bottle CrossOver), di situlah Loner-Strike jumpa game anda. Kalau guna Parallels, guna versi Windows Loner-Strike di dalam Windows."
   },
@@ -124,7 +124,7 @@
     "unreachable": "Tidak dapat menghubungi aplikasi.",
     "found": "Jumpa. Mencari semula…",
     "title": "Tiada game dijumpai",
-    "nativeMac": "Anda ada versi Mac Half-Life, yang mod tidak boleh berjalan. Pasang Steam versi Windows dalam CrossOver, pasang Counter-Strike 1.6 atau Condition Zero di situ, kemudian klik “Cari semula” (<how>caranya</how>). Dengan Parallels, guna versi Windows Loner-Strike di dalam Windows.",
+    "nativeMac": "Anda ada Half-Life versi Mac, yang tidak boleh menjalankan mod. Pasang Steam versi Windows dalam CrossOver, pasang Counter-Strike 1.6 atau Condition Zero di situ, kemudian klik “Cari semula” (<how>caranya</how>). Dengan Parallels, guna versi Windows Loner-Strike di dalam Windows.",
     "needsMac": "Loner-Strike perlukan Counter-Strike 1.6 atau Condition Zero dari Steam, dipasang melalui Steam dalam CrossOver (atau, dengan Parallels, guna versi Windows Loner-Strike di dalam Windows). Pasang salah satu, kemudian klik “Cari semula” (<how>caranya</how>).",
     "needs": "Loner-Strike perlukan Counter-Strike 1.6 atau Condition Zero dari Steam. Pasang salah satu, kemudian klik “Cari semula”.",
     "lookAgain": "Cari semula",

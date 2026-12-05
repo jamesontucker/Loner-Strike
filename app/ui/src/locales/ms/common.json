@@ -176,7 +176,7 @@
   "listLastSep": " dan ",
   "quoted": "“{{text}}”",
   "sentenceSep": ". ",
-  "charsLeft_other": "{{count}} bait lagi",
+  "charsLeft_other": "{{count}} byte lagi",
   "optionsInfo": {
     "label": "{{name}}: maksud setiap pilihan",
     "current": "Dipilih"

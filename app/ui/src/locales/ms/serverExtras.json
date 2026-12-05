@@ -11,7 +11,7 @@
   "rotation": {
     "leaveWithoutSavingYourChanges": "Keluar tanpa menyimpan perubahan anda pada putaran ini?",
     "leave": "Keluar",
-    "rotationSavedItCountsFrom": "Putaran disimpan. Ia dikira mulai map bertukar.",
+    "rotationSavedItCountsFrom": "Putaran disimpan. Ia berkuat kuasa mulai pertukaran map seterusnya.",
     "removeSOwnListIt": "Buang senarai sendiri {{mode}}? Ia kembali ke {{fallback}}.",
     "remove": "Buang",
     "removingSOwnRotation": "Membuang putaran sendiri {{modeName}}…",
@@ -25,7 +25,7 @@
     "ownList": " (senarai sendiri)",
     "playingNow": " (sedang dimainkan)",
     "whileIsOnTheNext": "Semasa {{modeName}} hidup, map seterusnya datang dari senarai ini dan bukan putaran utama.",
-    "picksMapsThatSuitIt": "{{modeName}} memilih map yang sesuai sendiri: yang datang bersamanya dan yang dinamakan untuknya (dan, kalau sedikit sahaja, beberapa map biasa). Beri senarai sendiri untuk memilihnya sendiri.",
+    "picksMapsThatSuitIt": "{{modeName}} memilih map yang sesuai sendiri: yang datang bersamanya dan yang dinamakan untuknya (dan, kalau sedikit sahaja, beberapa map biasa). Beri ia senarai sendiri kalau anda nak pilih map sendiri.",
     "usesTheMainRotationGive": "{{modeName}} guna putaran utama. Beri senarai sendiri untuk main map lain semasa ia hidup.",
     "usedByModesPlayedOn": "Digunakan oleh mode yang dimainkan di map biasa yang tiada senarai sendiri. Ini kitaran map game sendiri, jadi undi map dari menu admin pun menggunakannya.",
     "giveItsOwnList": "Beri {{modeName}} senarai sendiri",
@@ -38,7 +38,7 @@
     "noInstalledMapMatchesOr": "Tiada map dipasang yang sepadan, atau ia sudah ada dalam senarai.",
     "saveRotation": "Simpan putaran",
     "saving": "Menyimpan putaran…",
-    "shuffle": "Kocok",
+    "shuffle": "Rombak",
     "undoChanges": "Buat asal perubahan",
     "useTheMapsMadeFor": "Guna map yang dibuat untuknya",
     "useTheMainRotation": "Guna putaran utama",
@@ -75,7 +75,7 @@
     "random": "Rawak",
     "prefix": "Awalan",
     "server": "[Server]",
-    "shownInGreenBeforeEvery": "Ditunjukkan dalam warna hijau sebelum setiap mesej. Biarkan kosong untuk tiada.",
+    "shownInGreenBeforeEvery": "Ditunjukkan dalam warna hijau sebelum setiap mesej. Biarkan kosong jika tak mahu awalan.",
     "noMessagesYetStartFrom": "Belum ada mesej. Mula dari contoh, atau tulis sendiri.",
     "messages": "Mesej",
     "yourMessage": "Mesej anda",
@@ -84,7 +84,7 @@
     "moveMessageDown": "Alih mesej {{number}} ke bawah",
     "removeMessage": "Buang mesej {{number}}",
     "addAMessage": "Tambah mesej",
-    "fillIns": "Pengisi",
+    "fillIns": "Isian",
     "fillsIn": "Mengisi {{field}}",
     "clickOneToAdd": "Klik satu untuk menambahnya ke mesej yang anda edit. Game mengisinya bila mesej ditunjukkan.",
     "tapOneToAdd": "Ketik satu untuk menambahnya ke mesej yang anda edit. Game mengisinya bila mesej ditunjukkan.",
@@ -97,9 +97,9 @@
     "count_other": "{{count}} mesej."
   },
   "kickers": {
-    "youTheHostNeverAre": " Anda, host, tidak pernah.",
+    "youTheHostNeverAre": " Anda sebagai host pun tidak.",
     "awayPing": "AFK & ping",
-    "keepSlotsFreeForPeople": "Kosongkan slot untuk orang yang betul-betul bermain. Bot tidak pernah dipindah atau di-kick, begitu juga sesiapa yang ada imuniti (pemilik).{{host}}",
+    "keepSlotsFreeForPeople": "Kosongkan slot untuk orang yang betul-betul bermain. Bot tidak akan dipindah atau di-kick, begitu juga sesiapa yang ada imuniti (pemilik).{{host}}",
     "awayPlayers": "Pemain AFK",
     "someoneWhoDoesntPressA": "Sesiapa yang tak tekan kekunci atau gerakkan mouse untuk seketika dipindah ke penonton, kemudian boleh di-kick.",
     "moveToSpectatorAfter": "Pindah ke penonton selepas",
@@ -111,7 +111,7 @@
     "pingLimit": "Had ping",
     "theirAveragePingOverThe": "Purata ping mereka dalam 30 saat terakhir.",
     "kickAfter": "Kick selepas",
-    "checksInARowOver": "Semakan berturut-turut melebihi had, setiap 10 saat. Admin dan moderator tidak pernah di-kick kerana ping.",
+    "checksInARowOver": "Semakan berturut-turut melebihi had, setiap 10 saat. Admin dan moderator tidak akan di-kick kerana ping.",
     "never": "Tidak pernah"
   },
   "joinsVotes": {
@@ -130,7 +130,7 @@
     "voteKick": "Vote kick",
     "someoneKickedThisWayCan": "Orang yang di-kick cara ini boleh masuk semula serta-merta.",
     "voteBan": "Vote ban",
-    "keepsThemOutForA": "Menghalang mereka masuk untuk seketika. Tidak pernah selamanya: itu keputusan anda.",
+    "keepsThemOutForA": "Menghalang mereka masuk untuk seketika. Bukan selamanya: itu keputusan anda.",
     "yesVotesNeeded": "Undi “ya” diperlukan",
     "outOfEveryoneWhoCan": "Daripada semua yang boleh undi, tidak termasuk pemain yang diundi.",
     "playersNeeded": "Pemain diperlukan",
@@ -140,7 +140,7 @@
     "banLength": "Tempoh ban",
     "bySteamAccountOrBy": "Ikut akaun Steam, atau ikut alamat untuk pemain tanpa akaun.",
     "botsCanBeVoteKicked": "Bot boleh di-vote kick",
-    "handyWhenABotIs": "Berguna bila bot merosakkan game. Bilangan bot berkurang satu. Bot tidak pernah boleh di-ban.",
+    "handyWhenABotIs": "Berguna bila bot merosakkan game. Bilangan bot berkurang satu. Bot tidak boleh di-ban langsung.",
     "none": "Tiada"
   },
   "schedule": {

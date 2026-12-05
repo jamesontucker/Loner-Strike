@@ -53,7 +53,7 @@
   "doneEsc": "Siap <kbd>Esc</kbd>",
   "dragOnTheFloorCorners": "Seret di lantai. Bucu snap ke grid dan ke tepi kawasan sebelah (Alt: tanpa snap). Seret dengan klik {{button}} untuk menggerakkan paparan.",
   "dragFloorDragPans": "Seret di lantai · seret dengan klik {{button}} untuk pan · Alt: tanpa snap",
-  "dragFloorDrawArea": "Seret di lantai untuk melukis kawasan · seret kanan untuk pan · Alt: tanpa snap · Esc berhenti",
+  "dragFloorDrawArea": "Seret di lantai untuk melukis kawasan · seret klik kanan untuk pan · Alt: tanpa snap · Esc berhenti",
   "dragDrawArea": "Seret untuk melukis kawasan",
   "dragTurnRoundPoint": "Seret untuk berpusing sekeliling satu titik",
   "drawAreaAlt": "Lukis kawasan",
@@ -117,7 +117,7 @@
   "otherMap": "Map lain",
   "pickMapFixNav": "Pilih map untuk membaiki nav-nya",
   "pickAreaFirstF": "Pilih kawasan dahulu, kemudian F lihat padanya.",
-  "pickedLinksAreaUnder": "Dipilih: pautan kawasan di bawah mouse dan yang dipilih, terang dan dilukis menembusi dinding, serta setiap tempat jatuh sehala. Semua: setiap pautan dalam map (sesak di map besar).",
+  "pickedLinksAreaUnder": "Dipilih: pautan kawasan di bawah mouse dan yang dipilih, terang dan dilukis menembusi dinding, serta setiap tempat jatuh sehala. Semua: setiap pautan dalam map (berserabut di map besar).",
   "place": "Tempat",
   "placeName": "Nama tempat",
   "positionSize": "Kedudukan dan saiz",
@@ -160,7 +160,7 @@
   "botsWorkNavSightlines": "Apa yang bot kira dari nav: garis pandangan, perlindungan, sudut untuk dijaga, wallbang. Ia dibuat untuk satu nav yang tepat, jadi selepas kawasan ditambah, dialih atau dipadam ia perlu dibina semula. Menukar pautan, pergerakan atau tempat sahaja mengekalkannya.",
   "computersGraphicsStoppedDrawing": "Grafik komputer anda berhenti melukis map.",
   "systemCantShow3d": "Sistem anda tak boleh menunjukkan 3D",
-  "ladders": "Tangga",
+  "ladders": "Tangga panjat",
   "select": "Pilih",
   "link": "Paut",
   "hints": "Petunjuk",
@@ -191,7 +191,7 @@
     "marking": "Menanda…",
     "unmarking": "Membuang tanda…",
     "unlinking": "Menyahpaut…",
-    "snapping": "Snap…"
+    "snapping": "Men-snap…"
   },
   "viewTop": "Dari atas",
   "changes_other": "{{count}} perubahan",
@@ -205,7 +205,7 @@
   "linksAll": "Semua",
   "flyHint": {
     "select": "Klik kawasan untuk memilihnya · Shift-klik tambah lagi · F lihat padanya · scroll zum ke arah mouse · Tahan mouse kanan + WASD untuk terbang",
-    "draw": "Seret di lantai untuk melukis kawasan · seret tengah untuk pan · Alt: tanpa snap · Esc berhenti · Tahan mouse kanan + WASD untuk terbang",
+    "draw": "Seret di lantai untuk melukis kawasan · seret klik tengah untuk pan · Alt: tanpa snap · Esc berhenti · Tahan mouse kanan + WASD untuk terbang",
     "link": "Klik kawasan, kemudian kawasan yang ditujunya · Shift-klik untuk jatuh sehala · Esc berhenti · Tahan mouse kanan + WASD untuk terbang",
     "hints": "Klik map untuk meletak petunjuk · klik petunjuk untuk memilihnya · Del memadamnya · Esc berhenti · Tahan mouse kanan + WASD untuk terbang"
   },

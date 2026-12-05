@@ -48,8 +48,8 @@
     "signOutAll": "Log keluar semua telefon",
     "signOutAllNote": "Untuk telefon yang hilang, atau kod yang terkongsi secara tak sengaja. Setiap telefon perlu mengimbas kod baharu.",
     "signOut": "Log keluar telefon",
-    "signingOut": "Log keluar…",
-    "signingOutAll": "Log keluar semua telefon…",
+    "signingOut": "Sedang log keluar…",
+    "signingOutAll": "Sedang log keluar semua telefon…",
     "signOutAsk": "Log keluar semua telefon? Setiap telefon perlu mengimbas kod baharu untuk menyambung semula.",
     "signedOut": "Semua telefon sudah log keluar. Imbas kod baharu untuk menyambung semula.",
     "connected": "Telefon ini sudah bersambung",
@@ -70,8 +70,8 @@
   },
   "notifications": {
     "title": "Pemberitahuan",
-    "note": "Ditunjukkan pada komputer yang menjalankan Loner-Strike semasa aplikasi di latar belakang. Setiap dedicated server ada tetapannya sendiri: di tab Ringkasan (orang masuk) dan tab Kawalan bersama (helper). Laporan pemain (say /report) sentiasa memberitahu.",
-    "joins": "Beritahu saya bila ada orang masuk game anda",
+    "note": "Ditunjukkan pada komputer yang menjalankan Loner-Strike semasa aplikasi di latar belakang. Setiap dedicated server ada tetapannya sendiri: di tab Ringkasan (orang masuk) dan tab Kawalan bersama (helper). Laporan pemain (taip /report) sentiasa dimaklumkan.",
+    "joins": "Beritahu saya bila ada orang masuk game saya",
     "joinsNote": "Bila seseorang (bukan bot) masuk game yang anda host dari “Main”. Dedicated server yang tiada tetapan sendiri juga ikut tetapan ini.",
     "joinsLabel": "Beritahu saya bila ada orang masuk"
   },
@@ -104,7 +104,7 @@
     "info": "Mana-mana folder di komputer ini yang ada ruang untuk fail server (kira-kira 1 GB setiap satu).",
     "backToUsual": "Server baharu disimpan di tempat biasa semula",
     "picked": "Server baharu disimpan di folder itu",
-    "goingBack": "Kembali ke folder server biasa…"
+    "goingBack": "Menukar kembali ke folder server biasa…"
   },
   "setup": {
     "title": "Persediaan",
@@ -149,7 +149,7 @@
     "downloads": "Muat turun",
     "downloadsNote": "Mod dan map disimpan supaya pasang semula tidak memuat turunnya lagi.",
     "pictures": "Gambar map",
-    "picturesNote": "Tangkapan skrin untuk pelayar map. Ia diambil semula bila perlu.",
+    "picturesNote": "Tangkapan skrin untuk senarai map. Ia diambil semula bila perlu.",
     "clear": "Kosongkan",
     "clearing": "Mengosongkan…",
     "clearingDownloads": "Mengosongkan muat turun…",
@@ -192,7 +192,7 @@
     "deleting": "Memadam server dan data aplikasi…",
     "done": "Semuanya sudah dibuang. Loner-Strike sedang keluar.",
     "removing": "Membuang semuanya…",
-    "quitting": "Keluar…",
+    "quitting": "Menutup…",
     "left": "Semua yang lain sudah dibuang, tetapi yang ini tidak dapat dipadam. Padamkannya sendiri:",
     "thenTrash": "Kemudian seret Loner-Strike ke Trash.",
     "thenWindows": "Kemudian nyahpasang Loner-Strike dalam Windows Settings, Apps.",

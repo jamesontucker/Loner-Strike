@@ -97,7 +97,7 @@
     }
   },
   "gm_hack_level": {
-    "name": "Tahap ketara",
+    "name": "Berapa ketara",
     "options": {
       "0": "Senyap-senyap",
       "1": "Campur",
@@ -669,7 +669,7 @@
     }
   },
   "lst_lives": {
-    "name": "Nyawa mod Ngeri",
+    "name": "Nyawa tahap Ngeri",
     "options": {
       "0": "3",
       "1": "5",
@@ -713,7 +713,7 @@
     }
   },
   "dr_bot_trap_chance": {
-    "name": "Semangat perangkap bot",
+    "name": "Kekerapan perangkap bot",
     "options": {
       "0": "Rendah",
       "1": "Biasa",
@@ -747,7 +747,7 @@
     }
   },
   "sj_random": {
-    "name": "Kocok pasukan",
+    "name": "Rawakkan pasukan",
     "options": {
       "0": "Tidak",
       "1": "Ya"
@@ -858,7 +858,7 @@
     }
   },
   "gm_jb_game_streak": {
-    "name": "Permainan sama berturut",
+    "name": "Permainan sama berturut-turut",
     "options": {
       "0": "Hingga 1",
       "1": "Hingga 2",
@@ -1092,7 +1092,7 @@
     }
   },
   "bot_quota_mode": {
-    "name": "Mod bilangan bot",
+    "name": "Mode bilangan bot",
     "options": {
       "0": "Tetap",
       "1": "Penuhkan server",
@@ -1300,7 +1300,7 @@
     }
   },
   "gmdm_respawn_delay": {
-    "name": "Lengah respawn",
+    "name": "Masa tunggu respawn",
     "options": {
       "0": "0.5 s",
       "1": "1.5 s",
@@ -1348,7 +1348,7 @@
     }
   },
   "gg_dm_spawn_delay": {
-    "name": "Lengah respawn",
+    "name": "Masa tunggu respawn",
     "options": {
       "0": "0.5 s",
       "1": "1.5 s",
@@ -1437,7 +1437,7 @@
     }
   },
   "zp_spawn_delay": {
-    "name": "Lengah respawn",
+    "name": "Masa tunggu respawn",
     "options": {
       "0": "2 s",
       "1": "5 s",
