@@ -180,7 +180,7 @@
   "perfPart": "부분",
   "perfMsFrame": "프레임당 ms",
   "perfLongest": "최장(ms)",
-  "perfInSpikes": "스파이크 때 상위",
+  "perfInSpikes": "스파이크 주원인(횟수)",
   "simRunning": "맵 시뮬레이터가 실행 중이에요. 끝날 때까지 기다리거나 거기서 중지하세요.",
   "balanceRunning": "모드 밸런스 테스트가 실행 중이에요. 끝날 때까지 기다리거나 거기서 중지하세요.",
   "balTitle": "모드 밸런스 테스트",

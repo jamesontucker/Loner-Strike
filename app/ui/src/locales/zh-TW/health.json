@@ -180,7 +180,7 @@
   "perfPart": "部分",
   "perfMsFrame": "每影格 ms",
   "perfLongest": "最長（ms）",
-  "perfInSpikes": "尖峰時最多",
+  "perfInSpikes": "尖峰主因（次數）",
   "simRunning": "地圖模擬器正在執行。請等它完成，或到那裡停止它。",
   "balanceRunning": "模式平衡測試正在執行。請等它完成，或到那裡停止它。",
   "balTitle": "測試模式平衡",
