@@ -69,6 +69,9 @@ html:is(:lang(ka), :lang(hy), :lang(th), :lang(hi), :lang(ja), :lang(ko), :lang(
    letters must stay joined and Devanagari's headline unbroken, so no extra spacing; Georgian
    would turn into Mtavruli capitals, which its UI text doesn't use */
 html:is(:lang(ar), :lang(fa), :lang(hi)) * { letter-spacing: normal; }
+/* Korean wraps between words (at spaces), not inside one: keep-all; a word longer than its box
+   still breaks (overflow-wrap) */
+html:lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
 html:lang(ka) * { text-transform: none; }
 
 * { box-sizing: border-box; }
