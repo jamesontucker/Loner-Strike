@@ -236,7 +236,7 @@
     "heard": "Co usłyszało (log)",
     "removeOnComputer": "Żeby to usunąć, użyj komputera, na którym działa Loner-Strike.",
     "models": "Modele mowy i rozumienia",
-    "limits": "Na razie tylko po angielsku. Do botów dociera tylko głos twojej drużyny.",
+    "limits": "Do botów dociera tylko głos twojej drużyny.",
     "installSize": "Zainstaluj ({{size}})",
     "installingPct": "Instalowanie… {{pct}}% z {{size}}",
     "installedShort": "Komendy głosowe botów zainstalowane.",
@@ -250,7 +250,9 @@
       "models": "Pobieranie modeli na serwer… {{pct}}% z {{size}}",
       "start": "Uruchamianie głosu na serwerze…",
       "off": "Usuwanie głosu z serwera…"
-    }
+    },
+    "outdated": "Głos na tym serwerze nadal używa wcześniej wybranego języka lub modelu mowy.",
+    "update": "Zaktualizuj serwer"
   },
   "playVoice": {
     "use": "Mów do botów",
@@ -272,7 +274,6 @@
     "silentWindows": "Brak dźwięku z mikrofonu. Sprawdź, czy nie jest wyciszony i czy Windows pozwala aplikacjom go używać (Ustawienia > Prywatność > Mikrofon).",
     "unsupported": "Komendy głosowe z mikrofonu działają w aplikacjach na Windows i Maca.",
     "noProgram": "Ta kopia Loner-Strike nie ma programu głosowego. Ponowna instalacja aplikacji powinna pomóc.",
-    "englishOnly": "Na razie tylko po angielsku.",
     "key": "Klawisz mówienia",
     "keyIsVoice": "Twój klawisz voice w grze, żeby działało tak samo (dalej mówi też do innych graczy).",
     "keyOther": "Twój klawisz voice w grze to {{key}}; ten też mówi do innych graczy.",
@@ -293,6 +294,21 @@
     "askFirstPtt": "\"Naciśnij, aby mówić\" dodaje przypisanie klawisza w twoim userconfig.cfg.",
     "askInstall": "Najpierw potrzebne są modele mowy ({{size}}), instalowane raz dla tego komputera i wspólne z głosem twoich serwerów.",
     "turnOn": "Włącz"
+  },
+  "voiceChoice": {
+    "language": "Język, którym mówisz",
+    "languageInfo": "Komendy głosowe rozumieją ten język. Automatycznie oznacza język aplikacji. Jest ustawiony, a nie zgadywany przy każdej linijce, bo zgadywanie po kilku słowach często się myli. Jedno ustawienie dla twoich własnych gier i twoich serwerów na tym komputerze; serwer na Linuksie dostaje je przy konfiguracji głosu.",
+    "auto": "Automatycznie ({{name}})",
+    "asSaid": "Linijki w tym języku trafiają do botów tak, jak je mówisz.",
+    "model": "Model mowy",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Szybki: rozumie krótką linijkę w dużo mniej niż sekundę na większości komputerów, i mniejsze pobieranie. Dobry wybór dla większości graczy.",
+    "smallInfo": "Dokładniejszy, zwłaszcza z hałasem gry w tle i w językach, w których Base często się myli, ale mniej więcej trzy razy wolniejszy i większe pobieranie. Dla mocnych komputerów.",
+    "smallSlow": "Na tym komputerze Small może potrzebować kilku sekund na każdą linijkę. Base jest szybszy.",
+    "recommended": "Polecany dla tego PC",
+    "downloaded": "Pobrany",
+    "notDownloaded": "Pobiera się po wybraniu"
   },
   "files": {
     "parts_one": "{{count}} część",

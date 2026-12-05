@@ -247,9 +247,11 @@ jobs:
           RUSTFLAGS: "-C target-feature=+crt-static"
         run: |
           mkdir -p app/src-tauri/binaries
-          for p in voice intent; do
-            ( cd app/$p-agent && cargo build --release --locked && cp target/release/ls-$p.exe ../src-tauri/binaries/ls-$p-x86_64-pc-windows-msvc.exe )
-          done
+          # (whisper-rs-sys: the cmake crate fills CMAKE_<LANG>_FLAGS_RELEASE without /O2 for
+          # MSVC, so Whisper was built unoptimised and heard a 2 s line in ~3 s instead of
+          # ~0.4 s. Set here they're used as given; llama-cpp-sys gets /O2 by itself.)
+          ( cd app/voice-agent && CMAKE_C_FLAGS_RELEASE="/O2 /Ob2 /DNDEBUG" CMAKE_CXX_FLAGS_RELEASE="/O2 /Ob2 /DNDEBUG" cargo build --release --locked && cp target/release/ls-voice.exe ../src-tauri/binaries/ls-voice-x86_64-pc-windows-msvc.exe )
+          ( cd app/intent-agent && cargo build --release --locked && cp target/release/ls-intent.exe ../src-tauri/binaries/ls-intent-x86_64-pc-windows-msvc.exe )
 
       - name: Check ls-voice and ls-intent need no Visual C++ runtime (Windows)
         if: matrix.platform == 'windows-latest'

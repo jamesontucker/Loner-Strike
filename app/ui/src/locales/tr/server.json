@@ -1733,7 +1733,8 @@
     "turnOffFailed": "Ses sunucuda kapatılamadı ({{reason}}). Tekrar dene; hata sürerse sunucunun Güvenlik ve sağlık paneline bak.",
     "voiceDidntStartTryTurning": "Ses başlamadı ({{reason}}). Kapatıp tekrar açmayı dene ya da \"Kaldır\" ile kaldırıp yeniden kur.",
     "voiceOnALinuxServer": "Linux sunucuda ses, sunucunun kendi sayfasından kurulur.",
-    "stillSettingUp": "Ses sunucuda hâlâ kuruluyor. Bitmesini bekle."
+    "stillSettingUp": "Ses sunucuda hâlâ kuruluyor. Bitmesini bekle.",
+    "unknownLanguage": "Sesli komutlar bu dili bilmiyor."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Discord linki kaydedilemedi ({{reason}}).",

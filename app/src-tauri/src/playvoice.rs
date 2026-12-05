@@ -80,6 +80,11 @@ fn prefs() -> Prefs {
     crate::app_api::load_settings().play_voice
 }
 
+/// Play voice is switched on (it may not be running: no game hosting).
+pub fn is_on() -> bool {
+    prefs().mode() != "off"
+}
+
 fn edit(f: impl FnOnce(&mut Prefs)) -> Prefs {
     crate::app_api::edit_settings(|s| f(&mut s.play_voice)).play_voice
 }
@@ -375,11 +380,14 @@ fn plan(g: &crate::game::Game, p: &Prefs) -> Option<(PathBuf, Vec<String>, Strin
         if p.mode() == "ptt" { "ptt" } else { "always" }.into(),
         "--threads".into(),
         crate::voice::threads().to_string(),
+        "--language".into(),
+        crate::voice::prefs().lang().to_string(),
     ];
     if !p.mic.is_empty() {
         args.extend(["--device".into(), p.mic.clone()]);
     }
-    if let Some(i) = crate::voice::program("ls-intent", "intent-agent").filter(|_| crate::voice::intent_model().is_file()) {
+    // (the understanding model: English only)
+    if let Some(i) = crate::voice::program("ls-intent", "intent-agent").filter(|_| crate::voice::intent_model().is_file() && crate::voice::prefs().lang() == "en") {
         args.extend(["--intent".into(), s(&i), "--intent-model".into(), s(&crate::voice::intent_model())]);
     }
     // (a build from source: a recording in place of the microphone, for testing without one)
@@ -567,7 +575,8 @@ fn status(st: &Shared) -> Value {
         "installing": installing,
         "progress": progress,
         "install_error": install_error,
-        "model_bytes": crate::voice::MODEL_BYTES + crate::voice::INTENT_BYTES,
+        "model_bytes": crate::voice::model_bytes(),
+        "choice": crate::voice::choice_json(),
         "game": local.is_some(),
         "hosting": hosting,
         "running": running,

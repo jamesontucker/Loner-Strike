@@ -232,7 +232,7 @@
     "heard": "Was es gehört hat (sein Log)",
     "removeOnComputer": "Zum Entfernen nutze den Computer, auf dem Loner-Strike läuft.",
     "models": "Sprach- und Verständnismodelle",
-    "limits": "Vorerst nur Englisch. Nur die Stimmen deines Teams erreichen die Bots.",
+    "limits": "Nur die Stimmen deines Teams erreichen die Bots.",
     "installSize": "Installieren ({{size}})",
     "installingPct": "Wird installiert… {{pct}} % von {{size}}",
     "installedShort": "Bot-Sprachbefehle installiert.",
@@ -246,7 +246,9 @@
       "models": "Lade die Modelle auf den Server… {{pct}} % von {{size}}",
       "start": "Starte Sprache auf dem Server…",
       "off": "Entferne Sprache vom Server…"
-    }
+    },
+    "outdated": "Voice auf diesem Server nutzt noch die vorher gewählte Sprache oder das vorherige Sprachmodell.",
+    "update": "Server aktualisieren"
   },
   "playVoice": {
     "use": "Mit den Bots reden",
@@ -268,7 +270,6 @@
     "silentWindows": "Kein Ton vom Mikrofon. Prüf, dass es nicht stumm ist und Windows Apps den Zugriff erlaubt (Einstellungen > Datenschutz > Mikrofon).",
     "unsupported": "Sprachbefehle übers Mikrofon gibt es in den Apps für Windows und Mac.",
     "noProgram": "In dieser Loner-Strike-Kopie fehlt das Sprachprogramm. Die App neu zu installieren sollte helfen.",
-    "englishOnly": "Vorerst nur Englisch.",
     "key": "Push-to-Talk-Taste",
     "keyIsVoice": "Deine Voice-Taste im Spiel, damit es sich gleich anfühlt (sie spricht weiter auch mit anderen Spielern).",
     "keyOther": "Deine Voice-Taste im Spiel ist {{key}}; diese hier spricht auch mit anderen Spielern.",
@@ -289,6 +290,21 @@
     "askFirstPtt": "Push-to-Talk legt eine Tastenbelegung in deiner userconfig.cfg an.",
     "askInstall": "Dafür braucht es zuerst die Sprachmodelle ({{size}}), einmal für diesen Computer installiert und mit dem Voice deiner Server geteilt.",
     "turnOn": "Einschalten"
+  },
+  "voiceChoice": {
+    "language": "Sprache, die du sprichst",
+    "languageInfo": "Die Sprachbefehle verstehen diese Sprache. Automatisch folgt der Sprache der App. Sie wird festgelegt und nicht für jede Zeile geraten, weil ein Tipp aus wenigen Wörtern oft danebenliegt. Eine Einstellung für deine eigenen Spiele und deine Server auf diesem Computer; ein Linux-Server bekommt sie, wenn Voice dort eingerichtet wird.",
+    "auto": "Automatisch ({{name}})",
+    "asSaid": "Zeilen in dieser Sprache gehen so an die Bots, wie du sie sagst.",
+    "model": "Sprachmodell",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Schnell: versteht eine kurze Zeile auf den meisten Computern in deutlich unter einer Sekunde, und der kleinere Download. Die richtige Wahl für die meisten Spieler.",
+    "smallInfo": "Genauer, vor allem mit Spielgeräuschen im Hintergrund und in Sprachen, bei denen Base oft danebenliegt, aber etwa dreimal langsamer und ein größerer Download. Für starke Computer.",
+    "smallSlow": "Auf diesem Computer kann Small für jede Zeile ein paar Sekunden brauchen. Base ist schneller.",
+    "recommended": "Empfohlen für diesen PC",
+    "downloaded": "Heruntergeladen",
+    "notDownloaded": "Wird bei Auswahl geladen"
   },
   "files": {
     "parts_one": "{{count}} Teil",

@@ -37,11 +37,144 @@ use std::process::{Child, Stdio};
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
-/// The speech model: where it comes from, its sha256 and size (whisper.cpp's own copy)
-const MODEL_URL: &str = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin";
-const MODEL_SHA: &str = "a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002";
-const MODEL_FILE: &str = "ggml-base.en.bin";
-pub const MODEL_BYTES: u64 = 147_964_211;
+/// A speech model: where it comes from, its sha256 and size (whisper.cpp's own copies).
+/// English uses the English-only models (more accurate and as fast for English); every other
+/// language the multilingual ones, downloaded when that language is picked.
+#[derive(Debug, PartialEq)]
+pub struct Speech {
+    /// "base" or "small"
+    pub size: &'static str,
+    pub english: bool,
+    pub file: &'static str,
+    url: &'static str,
+    sha: &'static str,
+    pub bytes: u64,
+}
+
+const SPEECH: &[Speech] = &[
+    Speech { size: "base", english: true, file: "ggml-base.en.bin", url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin", sha: "a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002", bytes: 147_964_211 },
+    Speech { size: "base", english: false, file: "ggml-base.bin", url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin", sha: "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe", bytes: 147_951_465 },
+    Speech { size: "small", english: true, file: "ggml-small.en.bin", url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.en.bin", sha: "c6138d6d58ecc8322097e0f987c32f1be8bb0a18532a3f88f734d1bbf9c41e5d", bytes: 487_614_201 },
+    Speech { size: "small", english: false, file: "ggml-small.bin", url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin", sha: "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b", bytes: 487_601_967 },
+];
+
+/// The model for a language (Whisper's code) and size.
+pub fn speech_for(lang: &str, size: &str) -> &'static Speech {
+    let english = lang == "en";
+    let size = if size == "small" { "small" } else { "base" };
+    SPEECH.iter().find(|m| m.english == english && m.size == size).unwrap_or(&SPEECH[0])
+}
+
+/// The languages voice understands (Whisper's codes): the app's languages.
+pub const LANGS: &[&str] = &["en", "de", "es", "lv", "pl", "pt", "ru", "tr", "uk", "zh"];
+
+/// Whisper's code for one of the app's ("pt-BR" -> "pt", "zh-CN" -> "zh"); English for
+/// anything else.
+pub fn whisper_lang(code: &str) -> &'static str {
+    let c = code.trim().to_ascii_lowercase();
+    let base = c.split(['-', '_']).next().unwrap_or("");
+    let base = if base == "ua" { "uk" } else { base };
+    LANGS.iter().find(|l| **l == base).copied().unwrap_or("en")
+}
+
+/// One of the languages voice understands, by the app's code or Whisper's.
+pub fn known_lang(code: &str) -> bool {
+    let c = code.trim().to_ascii_lowercase();
+    let base = c.split(['-', '_']).next().unwrap_or("");
+    base == "ua" || LANGS.contains(&base)
+}
+
+/// Languages where base often gets short lines wrong in our tests (docs/notes/VOICE-LANGUAGES.md):
+/// small is recommended there on a computer that runs it in time.
+const BASE_POOR: &[&str] = &["lv"];
+
+/// The voice settings for this computer (the app's settings.json): what people talk in and
+/// the speech model's size. One choice for Play voice and every server's voice here; a Linux
+/// server gets it when voice is set up there.
+#[derive(Serialize, Deserialize, Clone, Debug, Default, PartialEq)]
+#[serde(default)]
+pub struct Prefs {
+    /// a language code, or "" / "auto": the app's language
+    pub lang: String,
+    /// the app's language as it last showed (the page tells it), for "auto"
+    pub app_lang: String,
+    /// "base" (or ""), or "small"
+    pub size: String,
+}
+
+impl Prefs {
+    /// The language Whisper is told (its code).
+    pub fn lang(&self) -> &'static str {
+        if self.lang.is_empty() || self.lang == "auto" {
+            whisper_lang(&self.app_lang)
+        } else {
+            whisper_lang(&self.lang)
+        }
+    }
+    pub fn size(&self) -> &'static str {
+        if self.size == "small" { "small" } else { "base" }
+    }
+    pub fn speech(&self) -> &'static Speech {
+        speech_for(self.lang(), self.size())
+    }
+    /// What a Linux server's setup is remembered by: a different one is out of date.
+    pub fn key(&self) -> String {
+        format!("{}:{}", self.lang(), self.size())
+    }
+}
+
+pub fn prefs() -> Prefs {
+    crate::app_api::load_settings().voice
+}
+
+/// Small or base for this computer and language: small on a strong computer (16+ threads: it
+/// hears a short line in about a second there), or from 8 threads for a language base is poor at.
+pub fn recommended(cores: usize, lang: &str) -> &'static str {
+    if cores >= 16 || (cores >= 8 && BASE_POOR.contains(&lang)) {
+        "small"
+    } else {
+        "base"
+    }
+}
+
+fn cores() -> usize {
+    std::thread::available_parallelism().map(|n| n.get()).unwrap_or(4)
+}
+
+/// The language and model choice, for the voice settings on the page.
+pub fn choice_json() -> Value {
+    let p = prefs();
+    let lang = p.lang();
+    let n = cores();
+    let rec = recommended(n, lang);
+    let sizes: Vec<Value> = ["base", "small"]
+        .iter()
+        .map(|sz| {
+            let m = speech_for(lang, sz);
+            json!({
+                "size": sz,
+                "bytes": m.bytes,
+                "downloaded": whole(&dir().join(m.file), m.bytes),
+                "recommended": *sz == rec,
+                // (below 8 threads small takes a few seconds a line)
+                "slow": *sz == "small" && n < 8,
+            })
+        })
+        .collect();
+    json!({
+        "lang": if p.lang.is_empty() { "auto" } else { p.lang.as_str() },
+        "app_lang": p.app_lang,
+        "effective": lang,
+        "size": p.size(),
+        "sizes": sizes,
+        "cores": n,
+    })
+}
+
+fn whole(path: &std::path::Path, bytes: u64) -> bool {
+    std::fs::metadata(path).map(|m| m.len() == bytes).unwrap_or(false)
+}
+
 /// The understanding model (ls-intent): Loner-Strike's fine-tune of Gemma 3 270M, on its mirror
 /// (models/GEMMA-NOTICE.txt beside it: Gemma's terms)
 const INTENT_URL: &str = "https://dl.lonerstrike.com/models/gemma3-270m-ls-intent-1-Q4_K_M.gguf";
@@ -57,6 +190,9 @@ const FEED_OFFSET: u16 = 600;
 pub struct Settings {
     /// The bots hear what people say on voice
     pub enabled: bool,
+    /// a Linux server: the language and model its voice was set up with (Prefs::key)
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub applied: String,
 }
 
 /// The add-on's folder on this computer.
@@ -64,18 +200,43 @@ fn dir() -> PathBuf {
     crate::localdata::dir("voice")
 }
 
+/// The speech model for the current choice.
 pub(crate) fn model() -> PathBuf {
-    dir().join(MODEL_FILE)
+    dir().join(prefs().speech().file)
 }
 
 pub(crate) fn intent_model() -> PathBuf {
     dir().join(INTENT_FILE)
 }
 
-/// Installed: both models are here, whole.
+/// What the current choice needs that isn't here yet: (url, sha256, what it is, where, bytes).
+/// The understanding model is for English only.
+fn missing(p: &Prefs) -> Vec<(&'static str, &'static str, &'static str, PathBuf, u64)> {
+    let m = p.speech();
+    let mut v = Vec::new();
+    if !whole(&dir().join(m.file), m.bytes) {
+        v.push((m.url, m.sha, "the speech model", dir().join(m.file), m.bytes));
+    }
+    if p.lang() == "en" && !whole(&intent_model(), INTENT_BYTES) {
+        v.push((INTENT_URL, INTENT_SHA, "the understanding model", intent_model(), INTENT_BYTES));
+    }
+    v
+}
+
+/// Installed: the models the current choice needs are here, whole.
 pub fn installed() -> bool {
-    std::fs::metadata(model()).map(|m| m.len() == MODEL_BYTES).unwrap_or(false)
-        && std::fs::metadata(intent_model()).map(|m| m.len() == INTENT_BYTES).unwrap_or(false)
+    missing(&prefs()).is_empty()
+}
+
+/// The download the page shows: what's still needed, or (installed) what the choice uses.
+pub fn model_bytes() -> u64 {
+    let p = prefs();
+    let left: u64 = missing(&p).iter().map(|m| m.4).sum();
+    if left > 0 {
+        left
+    } else {
+        p.speech().bytes + if p.lang() == "en" { INTENT_BYTES } else { 0 }
+    }
 }
 
 /// A helper program for this computer: next to the app (bundled like playit's agent), or the
@@ -117,11 +278,13 @@ fn args(e: &Entry) -> Vec<String> {
         model().to_string_lossy().into_owned(),
         "--threads".into(),
         threads().to_string(),
+        "--language".into(),
+        prefs().lang().to_string(),
     ]
     .into_iter()
-    // (the understanding model, when both it and its program are here)
+    // (the understanding model, when both it and its program are here: English only)
     .chain(match program("ls-intent", "intent-agent") {
-        Some(p) if intent_model().is_file() => vec![
+        Some(p) if intent_model().is_file() && prefs().lang() == "en" => vec![
             "--intent".to_string(),
             p.to_string_lossy().into_owned(),
             "--intent-model".to_string(),
@@ -140,10 +303,10 @@ const BIN: &str = "loner-strike/bin/ls-voice";
 const INTENT_RES: &str = "linux/ls-intent/ls-intent";
 const INTENT_BIN: &str = "loner-strike/bin/ls-intent";
 const REMOTE_INTENT: &str = "loner-strike/voice/gemma3-270m-ls-intent-1-Q4_K_M.gguf";
-/// The model on the machine, shared by its servers
-const REMOTE_MODEL: &str = "loner-strike/voice/ggml-base.en.bin";
+/// The models on the machine, shared by its servers
+const REMOTE_DIR: &str = "loner-strike/voice";
 /// Raised whenever the unit's text changes: a unit without it is written again
-const UNIT_REV: &str = "loner-strike voice unit 3";
+const UNIT_REV: &str = "loner-strike voice unit 4";
 
 pub fn unit(id: &str) -> String {
     format!("lonerstrike-{id}-voice")
@@ -184,8 +347,9 @@ fn send_program(r: &RemoteInfo, bin: &str, sha: &str, bytes: &[u8]) -> Result<()
     Ok(())
 }
 
-/// The model (downloaded there, checked), and the service: on with the server, or off.
-fn remote_sh(e: &Entry, on: bool) -> String {
+/// The models (downloaded there, checked), and the service: on with the server, or off. `p`:
+/// the language and model it hears with.
+fn remote_sh(e: &Entry, on: bool, p: &Prefs) -> String {
     let u = unit(&e.id);
     if !on {
         return format!(
@@ -193,12 +357,36 @@ fn remote_sh(e: &Entry, on: bool) -> String {
              sudo -n true 2>/dev/null || fail \"The user $(whoami) can't use sudo without a password, which this needs. Give it passwordless sudo, or connect as root.\"\n\
              sudo -n systemctl disable --now {u} >/dev/null 2>&1; sudo -n rm -f /etc/systemd/system/{u}.service; sudo -n systemctl daemon-reload\n\
              [ -e /etc/systemd/system/{u}.service ] && fail \"Its service couldn't be removed.\"\n\
-             # (the model goes when no server on the machine uses it)\n\
-             ls /etc/systemd/system/lonerstrike-*-voice.service >/dev/null 2>&1 || rm -f \"$HOME/{REMOTE_MODEL}\" \"$HOME/{REMOTE_INTENT}\"\necho \"@@STEP off\"\n"
+             # (the models go when no server on the machine uses them)\n\
+             ls /etc/systemd/system/lonerstrike-*-voice.service >/dev/null 2>&1 || rm -f \"$HOME/{REMOTE_DIR}/\"ggml-*.bin \"$HOME/{REMOTE_INTENT}\"\necho \"@@STEP off\"\n"
         );
     }
     let server = remote::unit(&e.id);
     let pw = format!("{}/{}/addons/amxmodx/data/gamemodes/panel_rcon.txt", remote::server_dir(&e.id), e.game);
+    let m = p.speech();
+    // (the understanding model: English only)
+    let english = p.lang() == "en";
+    let intent_sh = if english {
+        format!(
+            r#"I="$HOME/{intent}"
+if [ "$(sha256sum "$I" 2>/dev/null | cut -c1-64)" != "{isha}" ]; then
+  echo "@@STEP intent"
+  rm -f "$I.part"; curl -fsSL --retry 3 -o "$I.part" "{iurl}" & CP=$!
+  while kill -0 "$CP" 2>/dev/null; do echo "@@PCT $(( $(stat -c %s "$I.part" 2>/dev/null || echo 0) * 100 / {ibytes} ))"; sleep 1; done
+  wait "$CP" || fail "Couldn't download the understanding model."
+  [ "$(sha256sum "$I.part" | cut -c1-64)" = "{isha}" ] || {{ rm -f "$I.part"; fail "The understanding model didn't download whole."; }}
+  mv -f "$I.part" "$I"
+fi
+"#,
+            intent = REMOTE_INTENT,
+            isha = INTENT_SHA,
+            iurl = INTENT_URL,
+            ibytes = INTENT_BYTES,
+        )
+    } else {
+        String::new()
+    };
+    let intent_args = if english { format!(" --intent $HOME/{INTENT_BIN} --intent-model $I") } else { String::new() };
     format!(
         r#"set -eu
 fail() {{ echo "@@FAIL $*"; exit 3; }}
@@ -216,16 +404,7 @@ if [ "$(sha256sum "$M" 2>/dev/null | cut -c1-64)" != "{sha}" ]; then
   [ "$(sha256sum "$M.part" | cut -c1-64)" = "{sha}" ] || {{ rm -f "$M.part"; fail "The speech model didn't download whole."; }}
   mv -f "$M.part" "$M"
 fi
-I="$HOME/{intent}"
-if [ "$(sha256sum "$I" 2>/dev/null | cut -c1-64)" != "{isha}" ]; then
-  echo "@@STEP intent"
-  rm -f "$I.part"; curl -fsSL --retry 3 -o "$I.part" "{iurl}" & CP=$!
-  while kill -0 "$CP" 2>/dev/null; do echo "@@PCT $(( $(stat -c %s "$I.part" 2>/dev/null || echo 0) * 100 / {ibytes} ))"; sleep 1; done
-  wait "$CP" || fail "Couldn't download the understanding model."
-  [ "$(sha256sum "$I.part" | cut -c1-64)" = "{isha}" ] || {{ rm -f "$I.part"; fail "The understanding model didn't download whole."; }}
-  mv -f "$I.part" "$I"
-fi
-install -d -m 755 "$HOME/{vdir}"
+{intent_sh}install -d -m 755 "$HOME/{vdir}"
 sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
 [Unit]
 # {rev}
@@ -235,7 +414,7 @@ PartOf={server}.service
 
 [Service]
 User=$(whoami)
-ExecStart=$HOME/{bin} --feed {feed} --rcon-port {port} --rcon-password-file $HOME/{pw} --model $M --threads 2 --intent $HOME/{ibin} --intent-model $I
+ExecStart=$HOME/{bin} --feed {feed} --rcon-port {port} --rcon-password-file $HOME/{pw} --model $M --threads 2 --language {lang}{intent_args}
 Restart=always
 RestartSec=5
 Nice=10
@@ -275,9 +454,10 @@ sudo systemctl enable {u} >/dev/null 2>&1
 if systemctl is-active --quiet {server}; then sudo systemctl restart {u}; fi
 echo "@@STEP ready"
 "#,
-        model = REMOTE_MODEL,
-        sha = MODEL_SHA,
-        url = MODEL_URL,
+        model = format!("{REMOTE_DIR}/{}", m.file),
+        sha = m.sha,
+        url = m.url,
+        lang = p.lang(),
         rev = UNIT_REV,
         id = e.id,
         bin = BIN,
@@ -285,12 +465,9 @@ echo "@@STEP ready"
         port = e.port,
         pw = pw,
         vdir = format!("{}/{}/addons/amxmodx/data/gamemodes/lsvoice", remote::server_dir(&e.id), e.game),
-        intent = REMOTE_INTENT,
-        isha = INTENT_SHA,
-        iurl = INTENT_URL,
-        ibin = INTENT_BIN,
-        mbytes = MODEL_BYTES,
-        ibytes = INTENT_BYTES,
+        mbytes = m.bytes,
+        intent_sh = intent_sh,
+        intent_args = intent_args,
     )
 }
 
@@ -330,9 +507,10 @@ fn set_step(id: &str, step: &str) {
     });
 }
 
-/// One file's percent as the percent of both downloads (the speech model comes first).
-fn overall_percent(step: &str, pct: u64) -> u8 {
-    let (m, i) = (MODEL_BYTES as f64, INTENT_BYTES as f64);
+/// One file's percent as the percent of both downloads (the speech model comes first; no
+/// understanding model outside English).
+fn overall_percent(step: &str, pct: u64, p: &Prefs) -> u8 {
+    let (m, i) = (p.speech().bytes as f64, if p.lang() == "en" { INTENT_BYTES as f64 } else { 0.0 });
     let f = pct.min(100) as f64 / 100.0;
     let v = if step == "intent" { (m + f * i) / (m + i) } else { f * m / (m + i) };
     (v * 100.0).round().min(100.0) as u8
@@ -340,17 +518,20 @@ fn overall_percent(step: &str, pct: u64) -> u8 {
 
 /// Voice on or off for a server on a Linux machine.
 fn remote_apply(e: &Entry, on: bool, res: &std::path::Path) -> Result<(), String> {
+    let p = prefs();
     let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("servers.serverComputer", "That server is on this computer.").en())?;
     let id = e.id.clone();
     if on {
         set_step(&id, "program");
         let (sha, bytes) = shipped(res, RES)?;
         send_program(r, BIN, &sha, &bytes)?;
-        let (sha, bytes) = shipped(res, INTENT_RES)?;
-        send_program(r, INTENT_BIN, &sha, &bytes)?;
+        if p.lang() == "en" {
+            let (sha, bytes) = shipped(res, INTENT_RES)?;
+            send_program(r, INTENT_BIN, &sha, &bytes)?;
+        }
     }
     let mut last = String::new();
-    let code = remote::exec_stream(r, "bash -s", remote_sh(e, on).as_bytes(), |l| {
+    let code = remote::exec_stream(r, "bash -s", remote_sh(e, on, &p).as_bytes(), |l| {
         if let Some(why) = l.strip_prefix("@@FAIL ") {
             last = why.to_string();
         } else if let Some(step) = l.strip_prefix("@@STEP ") {
@@ -358,7 +539,7 @@ fn remote_apply(e: &Entry, on: bool, res: &std::path::Path) -> Result<(), String
         } else if let Some(pct) = l.strip_prefix("@@PCT ").and_then(|v| v.trim().parse::<u64>().ok()) {
             with_setup(|m| {
                 if let Some(s) = m.get_mut(&id) {
-                    s.percent = Some(overall_percent(&s.step, pct));
+                    s.percent = Some(overall_percent(&s.step, pct, &p));
                 }
             });
         } else if !l.starts_with("@@") && !l.trim().is_empty() {
@@ -658,8 +839,11 @@ fn status(e: &Entry) -> Value {
         "remote": e.remote.is_some(),
         "installing": INSTALLING.lock().unwrap().is_some(),
         "progress": *PROGRESS.lock().unwrap(),
-        "model_bytes": MODEL_BYTES + INTENT_BYTES,
+        "model_bytes": model_bytes(),
         "enabled": e.voice.enabled,
+        // (a Linux server set up with another language or model than the one picked now)
+        "outdated": e.remote.is_some() && e.voice.enabled && e.voice.applied != prefs().key(),
+        "choice": choice_json(),
         "supported": true,
         "running": running,
         "error": error,
@@ -729,6 +913,10 @@ fn start_install(turn_on: Option<String>) -> Result<(), String> {
         let ok = r.is_ok();
         *INSTALL_ERROR.lock().unwrap() = r.err();
         let waiting = std::mem::take(&mut *TURN_ON.lock().unwrap_or_else(|e| e.into_inner()));
+        // (a new language or model: the servers already hearing switch to it)
+        if ok {
+            restart_local(&waiting);
+        }
         if ok && !waiting.is_empty() {
             let _ = servers::edit(|l| {
                 for x in l.iter_mut().filter(|x| x.remote.is_none() && waiting.contains(&x.id)) {
@@ -748,13 +936,13 @@ fn start_install(turn_on: Option<String>) -> Result<(), String> {
 fn install() -> Result<(), String> {
     let result = (|| {
         std::fs::create_dir_all(dir()).map_err(|err| crate::i18n::Msg::new("voice.couldntMakeFolderModels", "Couldn't make a folder for the models ({{reason}}). Check there's free disk space and try again.").arg("reason", &err).en())?;
-        let whole = (MODEL_BYTES + INTENT_BYTES) as f64;
-        let speech = MODEL_BYTES as f64 / whole;
-        for (url, sha, what, to, from, share) in [
-            (MODEL_URL, MODEL_SHA, "the speech model", model(), 0.0, speech),
-            (INTENT_URL, INTENT_SHA, "the understanding model", intent_model(), speech, 1.0 - speech),
-        ] {
+        let need = missing(&prefs());
+        let whole = need.iter().map(|m| m.4).sum::<u64>().max(1) as f64;
+        let mut from = 0.0;
+        for (url, sha, what, to, bytes) in need {
+            let share = bytes as f64 / whole;
             let got = crate::setup::fetch::download(url, Some(sha), what, &Download { from, share })?;
+            from += share;
             // (moved, not copied: no second copy of a few hundred MB on the disk)
             if std::fs::rename(&got, &to).is_err() {
                 std::fs::copy(&got, &to).map_err(|err| crate::i18n::Msg::new("voice.couldntSave", "Couldn't save {{what}} ({{reason}}).").arg("what", &what).arg("reason", &err).en())?;
@@ -790,6 +978,88 @@ fn uninstall() -> Result<(), String> {
         Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(()),
         Err(err) => Err(crate::i18n::Msg::new("voice.couldntDeleteTheModelsStop", "Couldn't delete the models ({{reason}}). Stop any server using voice and try again.").arg("reason", &err).en()),
     }
+}
+
+/// Voice on the servers on this computer that are hearing now starts again with the current
+/// language and model (`except`: ones about to be started anyway).
+fn restart_local(except: &[String]) {
+    for e in servers::load().into_iter().filter(|e| e.remote.is_none() && e.voice.enabled && servers::running(&e.id) && !except.contains(&e.id)) {
+        stop(&e);
+        if let Err(err) = start(&e) {
+            with_runs(|r| r.errors.insert(e.id.clone(), err));
+        }
+    }
+}
+
+/// Something on this computer uses voice: Play voice, or a server here with it on.
+fn in_use() -> bool {
+    crate::playvoice::is_on() || servers::load().iter().any(|e| e.remote.is_none() && e.voice.enabled)
+}
+
+/// A change to the language or model: saved, and what it needs downloaded when voice is in
+/// use or was installed (otherwise it waits for voice to be turned on), the servers hearing
+/// now switched over (Play voice follows by itself: its command line changes).
+fn set_prefs(f: impl FnOnce(&mut Prefs)) -> Result<Value, String> {
+    let before = prefs();
+    let was = installed();
+    let after = crate::app_api::edit_settings(|s| f(&mut s.voice)).voice;
+    if after.key() != before.key() {
+        if !installed() && (was || in_use()) {
+            if INSTALLING.lock().unwrap().is_none() {
+                start_install(None)?;
+            }
+        } else if installed() {
+            restart_local(&[]);
+        }
+    }
+    Ok(choice_json())
+}
+
+#[derive(Deserialize, Default)]
+struct PrefsReq {
+    #[serde(default)]
+    lang: Option<String>,
+    #[serde(default)]
+    size: Option<String>,
+    /// the language the app shows (the page says it when it changes)
+    #[serde(default)]
+    app_lang: Option<String>,
+}
+
+async fn api_prefs_get() -> (StatusCode, Json<Value>) {
+    blocking(|| Ok(choice_json())).await
+}
+
+/// The language and model (the owner: the computer or their phone; only the computer's own
+/// page says the app's language).
+async fn api_prefs(headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, phone: Option<axum::Extension<crate::server::OnPhone>>, Json(req): Json<PrefsReq>) -> (StatusCode, Json<Value>) {
+    if !from_panel(&headers) || !crate::server::owner(&on, &phone) || (req.app_lang.is_some() && on.is_none()) {
+        return forbidden();
+    }
+    blocking(move || {
+        if let Some(l) = &req.lang {
+            if l != "auto" && !known_lang(l) {
+                return Err(crate::i18n::Msg::new("voice.unknownLanguage", "Voice commands don't know that language.").en());
+            }
+        }
+        if let Some(sz) = &req.size {
+            if sz != "base" && sz != "small" {
+                return Err(crate::i18n::Msg::new("community.unknownAction", "Unknown action.").en());
+            }
+        }
+        set_prefs(|p| {
+            if let Some(l) = req.lang {
+                p.lang = if l == "auto" { String::new() } else { l };
+            }
+            if let Some(sz) = req.size {
+                p.size = sz;
+            }
+            if let Some(a) = req.app_lang {
+                p.app_lang = a.chars().take(16).collect();
+            }
+        })
+    })
+    .await
 }
 
 // ---- the page ------------------------------------------------------------------------------
@@ -850,6 +1120,7 @@ async fn api_save(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
             servers::edit(|l| {
                 if let Some(x) = l.iter_mut().find(|x| x.id == id) {
                     x.voice.enabled = req.enabled;
+                    x.voice.applied = if req.enabled { prefs().key() } else { String::new() };
                 }
             })?;
             return Ok(status(&entry(&id)?));
@@ -915,6 +1186,7 @@ pub(crate) fn pretend_installing(on: bool) {
 pub fn routes() -> Router<Shared> {
     Router::new()
         .route("/api/servers/:id/voice", route_get(api_status).post(api_save))
+        .route("/api/voice/prefs", route_get(api_prefs_get).post(api_prefs))
         .route("/api/voice/:action", post(api_addon))
 }
 
@@ -938,18 +1210,56 @@ mod tests {
     fn linux_service() {
         let mut e = server("a", 27017);
         e.remote = serde_json::from_value(json!({"host": "203.0.113.5", "key": "/k"})).unwrap();
-        let on = remote_sh(&e, true);
+        let en = Prefs::default();
+        let base_en = speech_for("en", "base");
+        let on = remote_sh(&e, true, &en);
         assert!(on.contains("lonerstrike-a-voice.service") && on.contains("PartOf=lonerstrike-a.service"));
         assert!(on.contains("--feed 27617 --rcon-port 27017") && on.contains("IPAddressAllow=localhost") && on.contains("IPAddressDeny=any"));
-        assert!(on.contains(MODEL_SHA) && on.contains(INTENT_SHA) && on.contains("# loner-strike voice unit 3") && on.contains("ReadWritePaths=$HOME/loner-strike/servers/") && on.contains("/lsvoice"));
-        assert!(on.contains("--intent $HOME/loner-strike/bin/ls-intent --intent-model $I"));
+        assert!(on.contains(base_en.sha) && on.contains(INTENT_SHA) && on.contains("# loner-strike voice unit 4") && on.contains("ReadWritePaths=$HOME/loner-strike/servers/") && on.contains("/lsvoice"));
+        assert!(on.contains("--language en --intent $HOME/loner-strike/bin/ls-intent --intent-model $I"));
+        assert!(on.contains("loner-strike/voice/ggml-base.en.bin"));
         // both downloads say how far they got, for the AI & voice tab
-        assert!(on.contains(&format!("* 100 / {MODEL_BYTES} ))")) && on.contains(&format!("* 100 / {INTENT_BYTES} ))")), "{on}");
-        assert_eq!(overall_percent("model", 0), 0);
-        assert_eq!(overall_percent("intent", 100), 100);
-        assert!(overall_percent("intent", 0) > 20 && overall_percent("intent", 0) < 35);
-        let off = remote_sh(&e, false);
+        assert!(on.contains(&format!("* 100 / {} ))", base_en.bytes)) && on.contains(&format!("* 100 / {INTENT_BYTES} ))")), "{on}");
+        assert_eq!(overall_percent("model", 0, &en), 0);
+        assert_eq!(overall_percent("intent", 100, &en), 100);
+        assert!(overall_percent("intent", 0, &en) > 20 && overall_percent("intent", 0, &en) < 35);
+        let off = remote_sh(&e, false, &en);
         assert!(off.contains("disable --now lonerstrike-a-voice") && off.contains("rm -f /etc/systemd/system/lonerstrike-a-voice.service"));
+        assert!(off.contains("loner-strike/voice/\"ggml-*.bin"));
+        // another language: the multilingual model, told the language, no understanding model
+        let de = Prefs { lang: "de".into(), ..Default::default() };
+        let on = remote_sh(&e, true, &de);
+        assert!(on.contains("loner-strike/voice/ggml-base.bin") && on.contains(speech_for("de", "base").sha));
+        assert!(on.contains("--threads 2 --language de\n") && !on.contains(INTENT_SHA) && !on.contains("--intent"), "{on}");
+        assert_eq!(overall_percent("model", 100, &de), 100);
+        let small = Prefs { lang: "pt-BR".into(), size: "small".into(), ..Default::default() };
+        assert!(remote_sh(&e, true, &small).contains("ggml-small.bin") && remote_sh(&e, true, &small).contains("--language pt"));
+    }
+
+    #[test]
+    fn language_and_model_choice() {
+        // (auto: the app's language; codes the app uses)
+        assert_eq!(Prefs { app_lang: "zh-CN".into(), ..Default::default() }.lang(), "zh");
+        assert_eq!(Prefs { lang: "auto".into(), app_lang: "pt-BR".into(), ..Default::default() }.lang(), "pt");
+        assert_eq!(Prefs { lang: "uk".into(), app_lang: "de".into(), ..Default::default() }.lang(), "uk");
+        assert_eq!(Prefs::default().lang(), "en");
+        assert_eq!(Prefs { app_lang: "fr".into(), ..Default::default() }.lang(), "en");
+        // English: the English-only models; others: the multilingual ones
+        assert_eq!(Prefs::default().speech().file, "ggml-base.en.bin");
+        assert_eq!(Prefs { lang: "de".into(), ..Default::default() }.speech().file, "ggml-base.bin");
+        assert_eq!(Prefs { lang: "de".into(), size: "small".into(), ..Default::default() }.speech().file, "ggml-small.bin");
+        assert_eq!(Prefs { size: "small".into(), ..Default::default() }.speech().file, "ggml-small.en.bin");
+        assert_eq!(Prefs { size: "huge".into(), ..Default::default() }.size(), "base");
+        assert_ne!(Prefs { lang: "de".into(), ..Default::default() }.key(), Prefs::default().key());
+        assert!(known_lang("pt-BR") && known_lang("zh-CN") && known_lang("en") && !known_lang("fr") && !known_lang("auto"));
+        // small: strong computers, or a language base is poor at from 8 threads
+        assert_eq!(recommended(32, "de"), "small");
+        assert_eq!(recommended(8, "de"), "base");
+        assert_eq!(recommended(4, "en"), "base");
+        for l in BASE_POOR {
+            assert_eq!(recommended(8, l), "small");
+            assert_eq!(recommended(4, l), "base");
+        }
     }
 
     /// Off and on again while the first waiter still waits: only the newer one carries on.
@@ -982,5 +1292,6 @@ mod tests {
         // (as / on Windows too, where the joins put a \ in)
         assert!(a[5].replace('\\', "/").ends_with("cstrike/addons/amxmodx/data/gamemodes/panel_rcon.txt"));
         assert!(a[7].replace('\\', "/").ends_with("voice/ggml-base.en.bin"));
+        assert_eq!(&a[10..12], &["--language", "en"]);
     }
 }

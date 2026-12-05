@@ -230,7 +230,7 @@
     "heard": "Duydukları (logu)",
     "removeOnComputer": "Kaldırmak için Loner-Strike'ın çalıştığı bilgisayarı kullan.",
     "models": "Konuşma ve anlama modelleri",
-    "limits": "Şimdilik sadece İngilizce. Botlara sadece takım arkadaşlarının sesi ulaşır.",
+    "limits": "Botlara sadece takım arkadaşlarının sesi ulaşır.",
     "installSize": "Kur ({{size}})",
     "installingPct": "Kuruluyor… {{size}} içinden %{{pct}}",
     "installedShort": "Bot sesli komutları kuruldu.",
@@ -244,7 +244,9 @@
       "models": "Modeller sunucuya indiriliyor… {{size}} içinden %{{pct}}",
       "start": "Ses sunucuda başlatılıyor…",
       "off": "Ses sunucudan kaldırılıyor…"
-    }
+    },
+    "outdated": "Bu sunucudaki ses hâlâ önceden seçilen dili veya konuşma modelini kullanıyor.",
+    "update": "Sunucuyu güncelle"
   },
   "playVoice": {
     "use": "Botlarla konuş",
@@ -266,7 +268,6 @@
     "silentWindows": "Mikrofondan ses gelmiyor. Sessizde olmadığını ve Windows'un uygulamaların kullanmasına izin verdiğini kontrol et (Ayarlar > Gizlilik > Mikrofon).",
     "unsupported": "Mikrofonla sesli komutlar Windows ve Mac uygulamalarında çalışır.",
     "noProgram": "Bu Loner-Strike kopyasında ses programı yok. Uygulamayı yeniden kurmak bunu düzeltmeli.",
-    "englishOnly": "Şimdilik sadece İngilizce.",
     "key": "Bas konuş tuşu",
     "keyIsVoice": "Oyundaki ses tuşun, aynı hissettirsin diye (diğer oyunculara da konuşmaya devam eder).",
     "keyOther": "Oyundaki ses tuşun {{key}}; bu tuş da diğer oyunculara konuşur.",
@@ -287,6 +288,21 @@
     "askFirstPtt": "Bas konuş, userconfig.cfg dosyana bir tuş ataması ekler.",
     "askInstall": "Önce konuşma modelleri gerekiyor ({{size}}); bu bilgisayara bir kez kurulur ve sunucularının sesli komutlarıyla paylaşılır.",
     "turnOn": "Aç"
+  },
+  "voiceChoice": {
+    "language": "Konuştuğun dil",
+    "languageInfo": "Sesli komutlar bu dili anlar. Otomatik, uygulamanın dilini kullanır. Dil her cümle için tahmin edilmez, baştan seçilir; birkaç kelimeden yapılan tahmin çoğu zaman yanlış çıkar. Bu bilgisayardaki kendi oyunların ve sunucuların için tek bir ayar; bir Linux sunucusu bunu ses orada kurulurken alır.",
+    "auto": "Otomatik ({{name}})",
+    "asSaid": "Bu dildeki cümleler botlara söylediğin gibi gider.",
+    "model": "Konuşma modeli",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Hızlı: çoğu bilgisayarda kısa bir cümleyi bir saniyeden çok daha kısa sürede anlar ve indirmesi daha küçüktür. Çoğu oyuncu için doğru seçim.",
+    "smallInfo": "Daha isabetli, özellikle arkada oyun sesi varken ve Base'in sık yanıldığı dillerde, ama yaklaşık üç kat daha yavaş ve indirmesi daha büyük. Güçlü bilgisayarlar için.",
+    "smallSlow": "Bu bilgisayarda Small her cümleyi anlamak için birkaç saniye harcayabilir. Base daha hızlı.",
+    "recommended": "Bu PC için önerilen",
+    "downloaded": "İndirildi",
+    "notDownloaded": "Seçince iner"
   },
   "files": {
     "parts_other": "{{count}} parça",
