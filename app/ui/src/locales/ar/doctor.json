@@ -148,6 +148,7 @@
   "computer_few": "{{count}} ملفات غير موجودة على هذا الكمبيوتر",
   "computer_many": "{{count}} ملفًا غير موجود على هذا الكمبيوتر",
   "computer_other": "{{count}} ملف غير موجود على هذا الكمبيوتر",
+  "onThisComputerGettingThe_zero": "لا ملفات ناقصة على هذا الكمبيوتر. تنزيل الخريطة مجددًا {{source}} يجلب الملفات عادةً.",
   "onThisComputerGettingThe_one": "ملف واحد غير موجود على هذا الكمبيوتر. تنزيل الخريطة مجددًا {{source}} يجلبه عادةً.",
   "onThisComputerGettingThe_two": "ملفان غير موجودين على هذا الكمبيوتر. تنزيل الخريطة مجددًا {{source}} يجلبهما عادةً.",
   "onThisComputerGettingThe_few": "{{count}} ملفات غير موجودة على هذا الكمبيوتر. تنزيل الخريطة مجددًا {{source}} يجلبها عادةً.",
