@@ -468,3 +468,38 @@ ce nœud." · "Goes on when it's done." "Continue une fois terminé." · "Option
 | compass | N, NE, E, SE, S, SO, O, NO | |
 | race place / lap | `%de` / tour | checkpoint kept |
 | bot chatter / bot chat | voix des bots / chat des bots | |
+
+## Settled while translating (2026-12-05)
+
+| English | fr | Notes |
+|---|---|---|
+| teach bots a map / learn a map | apprendre la map aux bots / apprendre la map | busy « Apprentissage de la map aux bots… »; Re-learn = Réapprendre |
+| Playtest / Test run | Tester en jeu (noun: test en jeu) / Essai | |
+| Budget / Outline / Inspect / Compile (editor dock tabs) | Limites / Structure / Inspecteur / Compilation | button stays « Compiler » |
+| bookmark (view) | favori | |
+| nudge / box select | décaler / sélection par cadre | |
+| Delay / Retriggerable Delay (Studio) | Délai / Délai redéclenchable | |
+| Gate (Studio) / Door component | Porte / Porte minutée | |
+| knocked down (kd~) / downed (revive components) | à terre / au sol | Get Up = Remettre debout; Revive = relever |
+| Break X / Make X (Blueprint) | Décomposer X / Créer X | |
+| velocity / speed | vélocité / vitesse | kept apart in node names |
+| tier (creatures, waves) | niveau | « Niveau 2 » |
+| pickup / mystery box / supply drop | bonus / boîte mystère / largage | |
+| wave spawner / round table | générateur de vagues / table des rounds | |
+| stand-in model / home range | modèle de remplacement / rayon d'action | |
+| Half-Life creature names | kept | headcrab, houndeye, gonarch, snark, vortigaunt |
+| Bot people (tool) / kinds of people | Personnalités des bots / types de personnalités | |
+| regulars (bots) | habitués | |
+| hacker (cheating bot, in prose) | cheateur; the bot style name stays « Hackers » | |
+| How blatant (setting) | Discrétion: Discret / Mixte / Rage | |
+| Bots answer your chat | Les bots te répondent | |
+| report (Health, simulation) / report (player) | rapport / signalement | |
+| DM / gl hf | MP / gl hf | |
+| Backups & defaults (page) | Sauvegardes et valeurs par défaut | |
+| On the Loner-Strike server list | Dans la liste des serveurs Loner-Strike | |
+| Who can join / Listed on Steam / Anyone with the address | Qui peut rejoindre / Listé sur Steam / Toute personne ayant l'adresse | |
+| Fast downloads | Téléchargements rapides | |
+| Security and health (panel) | Sécurité et état | |
+| player kill feed "died" | meurt | present tense, gender-neutral |
+| Live / gl hf in game (SC_LIVE) | LIVE / Bonne chance, amusez-vous bien | |
+| bot command examples, radio and announcer lines | English | bot parser reads English |
