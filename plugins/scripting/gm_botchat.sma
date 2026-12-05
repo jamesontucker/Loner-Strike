@@ -4087,6 +4087,7 @@ public task_say(task)
 		fill(id, other, text, charsmax(text), g_PendSec[slot])
 		style_text(id, text)
 		decorate(id, text, charsmax(text))
+		g_FillLang = 0
 		// killed while typing: it hits enter on what it had ("nice sh")
 		new l = strlen(text)
 		if (g_PendAlive[slot] && !is_user_alive(id) && l > 8 && random_num(1, 3) == 1 && !equal(g_PendSec[slot], "r_distress"))
