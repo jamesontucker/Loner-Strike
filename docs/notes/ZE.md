@@ -1132,3 +1132,24 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   (x -3250..-3000, y 500..750, z 1600), 24 at 15-45 s, and next is the floor below it, (-2250 750 800), 12 at 45 s.
   Humans queue at the one invisible ladder and the first zombies catch them there. Next: spread the queue (the drop to
   the water beside it is now cut, so the ladder is the only way down here).
+
+## Round 45: fragile-floor cost, ladder queue
+
+- New general path cost: an area over a floor that breaks at a touch or a hit costs 6000 more while it stands, like a
+  standing gate (`bot_ls_ze_fragile_cost`, 0 off; the off bits are used up). ls-ze3 `3c94c6a`.
+  - On mario it doesn't change the route: the nav has no other way to the far side of the clip wall. Even a route to
+    the east end itself, (2775 3200 960), goes over the bridge and through the clip. The flood (it respects clips)
+    reaches that side, but not over any link the nav has. The teleport whose landing is out there (triggers at x
+    832..1344, y 896..1408, a thin floor at z 1152) isn't on any nav way; map I/O reports 2 teleports "not reached
+    from any floor". So c323bd4 still has no test there.
+  - Next for mario: how a body reaches that z 1152 teleport floor (from the flood's way, printed in full), and get
+    that way into the nav (a flood link, as in the round-28 flood-link pass).
+- New, general: a ladder queue. A human with a ladder in its next few path steps, near the ladder's end, waits back
+  from it with its gun the way it came while another human is on the ladder or closer to its end, for at most 12 s
+  (`bot_ls_ze_ladder_queue`, 0 off).
+- blackmesa (v171, two batches, 17 rounds, 0 wins):
+  - First-minute infections per round: 5.7 and 6.0, against 8.7 (v165) and 8.0 (v166). The queue held humans 508
+    times.
+  - Humans get further: furthest route points 13 and 11 (the catwalk gap is 12-13), with 9% of human time at (2338 1050).
+- Regression arm: glacial_dp 2/13 (v171), against 2/11.
+- No merge: no wins yet.
