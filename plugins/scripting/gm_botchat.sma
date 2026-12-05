@@ -1168,12 +1168,36 @@ new Array:g_Ord[LS_LANGS], Array:g_OrdWords[LS_LANGS]
 // a language whose distress lines are really caught (lang_guard): only those may go to the model
 new bool:g_LangGuard[LS_LANGS], g_LangGuardN[LS_LANGS]
 #define LANG_GUARD_MIN 8
-// the same phrases, sorted, apart (quicker to read one string than a whole entry)
-new Array:g_OrdFrom[LS_LANGS], Array:g_OrdTo[LS_LANGS]
-// each phrase's first two bytes as a key into a line's byte pairs (-1: always looked at), so the
-// 38 tables aren't all searched for every line
-new Array:g_OrdKey[LS_LANGS]
+// the same phrases, sorted, kept small (38 tables, some of thousands of phrases): a phrase of up to
+// ORD_SHORT bytes in g_OrdShort, a longer one in g_OrdLong, and its English once in g_OrdEng (the
+// tables share a few thousand English phrases); g_OrdKey has, for each phrase in order, its first
+// two bytes as a key into a line's byte pairs (PAIR_KEYS: always looked at, so the 38 tables
+// aren't all searched for every line), which array it's in and where, and g_OrdTo its English's index
+#define ORD_SHORT 20
+#define ORD_LONG  72
+#define ORD_ENG   48
+new Array:g_OrdShort[LS_LANGS], Array:g_OrdLong[LS_LANGS], Array:g_OrdTo[LS_LANGS], Array:g_OrdKey[LS_LANGS]
+new Array:g_OrdEng, Trie:g_OrdEngAt
 #define PAIR_KEYS 4096
+// (an entry of g_OrdKey: key in bits 0-12, long in bit 13, the index from bit 14)
+ord_count(l)
+{
+	return g_OrdKey[l] == Invalid_Array ? 0 : ArraySize(g_OrdKey[l])
+}
+ord_key(l, i)
+{
+	new k = ArrayGetCell(g_OrdKey[l], i) & 0x1FFF
+	return k == PAIR_KEYS ? -1 : k
+}
+ord_from(l, i, from[], len)
+{
+	new e = ArrayGetCell(g_OrdKey[l], i)
+	ArrayGetString((e & 0x2000) ? g_OrdLong[l] : g_OrdShort[l], e >>> 14, from, len)
+}
+ord_to(l, i, to[], len)
+{
+	ArrayGetString(g_OrdEng, ArrayGetCell(g_OrdTo[l], i), to, len)
+}
 pair_key(a, b)
 {
 	return ((a & 0xFF) * 131 + (b & 0xFF)) & (PAIR_KEYS - 1)
@@ -1207,6 +1231,13 @@ orders_load()
 		ArrayClear(g_Ord[l])
 		ArrayClear(g_OrdWords[l])
 	}
+	if (g_OrdEng == Invalid_Array)
+	{
+		g_OrdEng = ArrayCreate(ORD_ENG)
+		g_OrdEngAt = TrieCreate()
+	}
+	ArrayClear(g_OrdEng)
+	TrieClear(g_OrdEngAt)
 	new dir[160], file[64]
 	formatex(dir, charsmax(dir), "%s/gamemodes/orders", g_CfgDir)
 	new h = open_dir(dir, file, charsmax(file))
@@ -1232,13 +1263,15 @@ orders_load()
 	{
 		if (ArraySize(g_Ord[l]) > 1)
 			ArraySort(g_Ord[l], "order_longer")
-		if (g_OrdFrom[l] == Invalid_Array)
+		if (g_OrdKey[l] == Invalid_Array)
 		{
-			g_OrdFrom[l] = ArrayCreate(ORDER_LEN)
-			g_OrdTo[l] = ArrayCreate(ORDER_LEN)
+			g_OrdShort[l] = ArrayCreate(ORD_SHORT + 1)
+			g_OrdLong[l] = ArrayCreate(ORD_LONG)
+			g_OrdTo[l] = ArrayCreate()
 			g_OrdKey[l] = ArrayCreate()
 		}
-		ArrayClear(g_OrdFrom[l])
+		ArrayClear(g_OrdShort[l])
+		ArrayClear(g_OrdLong[l])
 		ArrayClear(g_OrdTo[l])
 		ArrayClear(g_OrdKey[l])
 		for (new i = 0; i < ArraySize(g_Ord[l]); i++)
@@ -1249,9 +1282,19 @@ orders_load()
 				from[k] = e[OE_FROM + k]
 				to[k] = e[OE_TO + k]
 			}
-			ArrayPushString(g_OrdFrom[l], from)
-			ArrayPushString(g_OrdTo[l], to)
-			ArrayPushCell(g_OrdKey[l], (from[0] == '#' || !from[1] || from[1] == '#') ? -1 : pair_key(from[0], from[1]))
+			from[ORD_LONG - 1] = 0
+			to[ORD_ENG - 1] = 0
+			new at
+			if (!TrieGetCell(g_OrdEngAt, to, at))
+			{
+				at = ArrayPushString(g_OrdEng, to)
+				TrieSetCell(g_OrdEngAt, to, at)
+			}
+			ArrayPushCell(g_OrdTo[l], at)
+			new bool:long = strlen(from) > ORD_SHORT
+			new idx = ArrayPushString(long ? g_OrdLong[l] : g_OrdShort[l], from)
+			new key = (from[0] == '#' || !from[1] || from[1] == '#') ? PAIR_KEYS : pair_key(from[0], from[1])
+			ArrayPushCell(g_OrdKey[l], key | (long ? 0x2000 : 0) | (idx << 14))
 		}
 		ArrayClear(g_Ord[l])
 	}
@@ -1270,15 +1313,15 @@ lang_guard()
 	{
 		g_LangGuard[l] = false
 		g_LangGuardN[l] = 0
-		if (g_OrdFrom[l] == Invalid_Array)
+		if (g_OrdKey[l] == Invalid_Array)
 			continue
 		new from[ORDER_LEN], to[ORDER_LEN], m[192], tried
-		for (new i = 0; i < ArraySize(g_OrdTo[l]); i++)
+		for (new i = 0; i < ord_count(l); i++)
 		{
-			ArrayGetString(g_OrdTo[l], i, to, charsmax(to))
+			ord_to(l, i, to, charsmax(to))
 			if (!distress_line(to))
 				continue
-			ArrayGetString(g_OrdFrom[l], i, from, charsmax(from))
+			ord_from(l, i, from, charsmax(from))
 			copy(m, charsmax(m), from)
 			tried++
 			if (understand(0, m, charsmax(m)) != l)
@@ -1429,7 +1472,7 @@ lang_hits(const msg[], l, const bool:pairs[PAIR_KEYS])
 {
 	new score, from[ORDER_LEN], num[8], mlen
 	static bool:none[256]
-	if (g_OrdFrom[l] == Invalid_Array)
+	if (g_OrdKey[l] == Invalid_Array)
 		return 0
 	// (Chinese, Japanese and Korean phrases can't be in a line without a three-byte letter)
 	if (l == 9 || l >= 35)
@@ -1441,13 +1484,13 @@ lang_hits(const msg[], l, const bool:pairs[PAIR_KEYS])
 		if (!wide)
 			return 0
 	}
-	new n = ArraySize(g_OrdFrom[l]), to[ORDER_LEN]
+	new n = ord_count(l), to[ORDER_LEN]
 	for (new i = 0; i < n; i++)
 	{
-		new key = ArrayGetCell(g_OrdKey[l], i)
+		new key = ord_key(l, i)
 		if (key >= 0 && !pairs[key])
 			continue
-		ArrayGetString(g_OrdFrom[l], i, from, charsmax(from))
+		ord_from(l, i, from, charsmax(from))
 		// (the quick test first; a phrase with a number only translates, it doesn't tell)
 		if (contain(msg, from) < 0)
 			continue
@@ -1455,7 +1498,7 @@ lang_hits(const msg[], l, const bool:pairs[PAIR_KEYS])
 		// it is)
 		if (utf8_chars(from) < 3 && (from[0] & 0xFF) < 0xE0)
 			continue
-		ArrayGetString(g_OrdTo[l], i, to, charsmax(to))
+		ord_to(l, i, to, charsmax(to))
 		if (equal(from, to) || word_in(to, from))
 			continue
 		if (order_find(msg, 0, from, none, mlen, num, charsmax(num)) >= 0)
@@ -1904,9 +1947,9 @@ bool:order_wordy(const s[], at)
 // phrases put in English
 orders_translate(msg[], len, l)
 {
-	if (l < 0 || l >= LS_LANGS || g_OrdFrom[l] == Invalid_Array)
+	if (l < 0 || l >= LS_LANGS || g_OrdKey[l] == Invalid_Array)
 		return
-	new n = ArraySize(g_OrdFrom[l])
+	new n = ord_count(l)
 	if (!n)
 		return
 	static bool:prot[256], bool:np[256]
@@ -1915,10 +1958,10 @@ orders_translate(msg[], len, l)
 	new from[ORDER_LEN], to[ORDER_LEN], out[256], num[8], mlen
 	for (new i = 0; i < n; i++)
 	{
-		ArrayGetString(g_OrdFrom[l], i, from, charsmax(from))
+		ord_from(l, i, from, charsmax(from))
 		if (contain(from, "#") < 0 && contain(msg, from) < 0)
 			continue
-		ArrayGetString(g_OrdTo[l], i, to, charsmax(to))
+		ord_to(l, i, to, charsmax(to))
 		new pos = 0, s
 		while ((s = order_find(msg, pos, from, prot, mlen, num, charsmax(num))) >= 0)
 		{
@@ -14559,7 +14602,9 @@ reply_lang(const text[])
 	utf8_fold(folded, charsmax(folded))
 	new l = detect_lang(0, low, folded)
 	// (with nothing to go by, detect_lang says English: only English words make it English)
-	if (l == 0 && lang_hits(low, 0) == 0)
+	static bool:pairs[PAIR_KEYS]
+	line_pairs(low, pairs)
+	if (l == 0 && lang_hits(low, 0, pairs) == 0)
 		return -1
 	return l
 }
