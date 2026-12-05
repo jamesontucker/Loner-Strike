@@ -128,7 +128,7 @@
     "note": "Hər şey bir faylda: oyununuzun rejim ayarları, hazır ayarlar, adminlər, banlar, xəritə rotasiyası, öz plaginləriniz və xəritələriniz, hansı modların olduğu; bütün serverlər; tətbiqin ayarları. Yenidən quraşdırmadan sonra və ya başqa kompüterə keçəndə lazımdır. Tək serverin ehtiyat nüsxəsi öz səhifəsindən çıxarılır.",
     "toFile": "Fayla ehtiyat nüsxə çıxar",
     "passwords": "Parollar yalnız ehtiyat nüsxəni öz parolunuzla kilidləsəniz daxil edilir.",
-    "everything": "Hər şeyin ehtiyat nüsxəsini çıxar",
+    "everything": "Tam ehtiyat nüsxə",
     "justGame": "Yalnız oyununuz",
     "restore": "Ehtiyat nüsxəni bərpa et",
     "restoreNote": "Ehtiyat nüsxə faylındakı hər şeyi və ya yalnız seçdiyiniz hissələri geri qaytarır.",
