@@ -160,7 +160,7 @@
     "mode-kreedz": "Kreedz: map panjat solo dengan timer, checkpoint dan rekor Top 15 lokal (tanpa bot)",
     "mode-paintball": "Paintball Elimination: senjata paintball, sekali kena kamu keluar sampai pembunuhmu juga kena; sprint dengan klik kanan",
     "mode-shero": "Naik level dan pilih superhero (40 hero); bot memilih hero dan memakai kekuatan; XP disimpan",
-    "mode-soccerjam": "Sepak bola pisau: tendang bola ke gawang lawan (bot mengejar dan menembak bola)",
+    "mode-soccerjam": "Sepak bola pisau: tendang bola ke gawang lawan (bot mengejar dan menendang bola ke gawang)",
     "mode-war3": "Warcraft 3: Frozen Throne - ras, skill, item dan ultimate; XP disimpan (SQLite)",
     "mode-zombie": "Zombie Plague 4.3 - manusia bertahan melawan infeksi; round nemesis, survivor dan swarm",
     "mode-zp5": "Zombie Plague 5.0.8 dengan round Sniper, Assassin, Nemesis, Survivor, Swarm, Plague dan Armageddon; juga Zombie Escape (lari di map ze_ menuju titik kabur)"

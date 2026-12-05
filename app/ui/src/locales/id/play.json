@@ -21,7 +21,7 @@
     "restartPlay": "Restart {{game}} & main di {{map}}",
     "playMode": "Main {{mode}} di {{map}}",
     "play": "Main di {{map}}",
-    "restartingShort": "Restart…",
+    "restartingShort": "Me-restart…",
     "startingShort": "Memulai…"
   },
   "notSetUp": {
@@ -43,7 +43,7 @@
   "start": {
     "title": "Mulai game",
     "openOnComputer": "{{game}} sedang terbuka di komputer. Mulai game dari menu New Game di sana, atau tutup lalu mulai dari sini.",
-    "openNotHosting": "{{game}} terbuka, tapi tidak sedang nge-host game. Atur semuanya di sini dan Loner-Strike akan me-restart-nya ke game kamu, atau mulai dari menu New Game-nya.",
+    "openNotHosting": "{{game}} terbuka, tapi tidak sedang meng-host game. Atur semuanya di sini dan Loner-Strike akan me-restart-nya ke game kamu, atau mulai dari menu New Game-nya.",
     "intro": "Pilih mode, map dan bot. Loner-Strike menjalankan game dan langsung terhubung sendiri.",
     "openMods": "Buka Mod",
     "stuck": "Masih belum terhubung? Perbaiki di “Mod”.",
@@ -73,7 +73,7 @@
     "on": "Aktif",
     "bots": "Bot",
     "botsInfo": "Berapa banyak bot yang main. Tiap bot memakai satu slot pemain, jadi sisakan tempat untuk teman.",
-    "difficulty": "Kesulitan bot",
+    "difficulty": "Tingkat kesulitan bot",
     "difficultyInfo": "Seberapa pintar bot: kewaspadaan, taktik, dan cara bergerak sebagai tim. Aim dan reaksinya ditentukan gaya bot. “Sulit” cocok untuk kebanyakan gaya bot.",
     "level": {
       "easy": "Mudah",
@@ -82,7 +82,7 @@
       "expert": "Ahli"
     },
     "style": "Gaya bot",
-    "styleInfo": "Cara bot nge-aim, bereaksi dan bertingkah: dari pemain baru sampai yang jagonya mencurigakan. “Lobi campuran” memberi tiap bot level sendiri, seperti server sungguhan."
+    "styleInfo": "Cara bot membidik, bereaksi dan bertingkah: dari pemain baru sampai yang jagonya mencurigakan. “Lobi campuran” memberi tiap bot level sendiri, seperti server sungguhan."
   },
   "jump": {
     "title": "Langsung main",
@@ -112,7 +112,7 @@
     "label": "Map",
     "noMatchGetMore": "Tidak ada map yang cocok. Cari lebih banyak di <link>Tambah konten</link>.",
     "favorite": "favorit",
-    "recentShort": "Terbaru"
+    "recentShort": "Terakhir"
   },
   "switch": {
     "noFavorites": "Belum ada map favorit. Beri bintang di <link>halaman Map</link>.",
@@ -129,6 +129,6 @@
     "noneForMode": "Belum ada map yang kelihatannya dibuat untuk mode ini, jadi ini semua map.",
     "noMatch": "Tidak ada map yang cocok dengan “{{q}}” di sini.",
     "changeTo": "Ganti ke {{map}}",
-    "changeToAny": "Ganti ke sebuah map"
+    "changeToAny": "Ganti map"
   }
 }

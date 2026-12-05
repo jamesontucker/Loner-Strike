@@ -20,7 +20,7 @@
     "restartedTheServer": "Me-restart server",
     "liftedTheBanOn": "Mencabut ban {{player}}",
     "liftedABan": "Mencabut ban",
-    "kickedAPlayer": "Nge-kick pemain",
+    "kickedAPlayer": "Meng-kick pemain",
     "unmutedAPlayer": "Meng-unmute pemain",
     "installedADownloadFromGamebanana": "Menginstal unduhan dari GameBanana",
     "removedAGamebananaDownload": "Menghapus unduhan GameBanana",
@@ -33,17 +33,17 @@
     "changedAMapsFavoriteOr": "Mengubah tanda favorit atau tersembunyi sebuah map",
     "acceptedAnInvite": "Menerima undangan",
     "madeAnInviteForA": "Membuat undangan untuk moderator",
-    "typedInTheConsole": "Mengetik di console: {{command}}",
+    "typedInTheConsole": "Mengetik di konsol: {{command}}",
     "changedTheModesInThe": "Mengubah mode di vote mode",
     "changedA5v5Match": "Mengubah match 5v5",
     "sent": "Mengirim {{cmd}}",
     "nothing": "tidak ada",
-    "bannedFor_other": "Nge-ban {{who}} selama {{count}} menit",
-    "bannedAPlayerFor_other": "Nge-ban pemain selama {{count}} menit",
-    "bannedForGood": "Nge-ban {{who}} permanen",
-    "bannedAPlayerForGood": "Nge-ban pemain permanen",
-    "muted": "Nge-mute {{who}}",
-    "mutedAPlayer": "Nge-mute pemain",
+    "bannedFor_other": "Mem-ban {{who}} selama {{count}} menit",
+    "bannedAPlayerFor_other": "Mem-ban pemain selama {{count}} menit",
+    "bannedForGood": "Mem-ban {{who}} permanen",
+    "bannedAPlayerForGood": "Mem-ban pemain permanen",
+    "muted": "Me-mute {{who}}",
+    "mutedAPlayer": "Me-mute pemain",
     "setFor": "Mengatur {{cvar}} ke {{value}} untuk {{mode}}",
     "setTo": "Mengatur {{cvar}} ke {{value}}",
     "changedAModeSetting": "Mengubah setting mode"
@@ -59,16 +59,16 @@
     "dragAbove": "Lalu seret ke atas route {{host}} yang tanpa path: Cloudflare memakai route pertama yang cocok."
   },
   "serverReach": {
-    "helpersConnectToTheServer": "Pembantu terhubung langsung ke server, jadi komputer ini boleh mati. Butuh alamat di domain milikmu: isi di tab “Website, unduhan & Discord” server ini.",
+    "helpersConnectToTheServer": "Helper terhubung langsung ke server, jadi komputer ini boleh mati. Butuh alamat di domain milikmu: isi di tab “Website, unduhan & Discord” server ini.",
     "setUpAnAddress": "Atur alamat",
     "reachable": "Terjangkau",
     "notReachableYet": "Belum terjangkau",
     "openWebsiteDownloadsDiscord": "Buka Website, unduhan & Discord",
     "theCloudflareRouteItUses": "Route Cloudflare yang dipakai",
     "onlyInvitePeopleYouTrust": "Undang cuma orang yang kamu percaya.",
-    "helpersConnectAt": "Pembantu terhubung langsung ke server di <code>{{url}}</code>, jadi komputer ini boleh mati.",
-    "cantReach": "App pembantu belum bisa menjangkaunya di sana. Cek tab “Website, unduhan & Discord”, lalu buka tab ini lagi.",
-    "cantReachWhy": "App pembantu belum bisa menjangkaunya di sana ({{error}}). Cek tab “Website, unduhan & Discord”, lalu buka tab ini lagi."
+    "helpersConnectAt": "Helper terhubung langsung ke server di <code>{{url}}</code>, jadi komputer ini boleh mati.",
+    "cantReach": "App helper belum bisa menjangkaunya di sana. Cek tab “Website, unduhan & Discord”, lalu buka tab ini lagi.",
+    "cantReachWhy": "App helper belum bisa menjangkaunya di sana ({{error}}). Cek tab “Website, unduhan & Discord”, lalu buka tab ini lagi."
   },
   "shareControl": {
     "addAtLeastOneAddress": "Tambahkan minimal satu alamat tempat teman menjangkau komputer ini.",
@@ -79,7 +79,7 @@
     "changingSRole": "Mengubah peran {{name}}…",
     "takeAwaySAccessTo": "Cabut akses {{helper}} ke {{server}}? App-nya langsung berhenti bekerja di server itu.",
     "takeAwayAccess": "Cabut akses",
-    "noLongerHasAccessStopped": "{{helper}} tidak punya akses lagi. {{server}} berhenti berbagi daftar ban dengan server kamu yang lain, jadi perubahan selama pembantu mengelolanya tetap di sana; aktifkan lagi berbagi di “Moderasi > Ban”.",
+    "noLongerHasAccessStopped": "{{helper}} tidak punya akses lagi. {{server}} berhenti berbagi daftar ban dengan server kamu yang lain, jadi perubahan selama helper mengelolanya tetap di sana; aktifkan lagi berbagi di “Moderasi > Ban”.",
     "noLongerHasAccess": "{{name}} tidak punya akses lagi",
     "takingAwaySAccess": "Mencabut akses {{name}}…",
     "changeSJoinPasswordToo": "Ganti juga password masuk {{server}}? Game {{helper}} mungkin masih menyimpan yang lama.",
@@ -104,7 +104,7 @@
     "friendsWhoHaveLonerStrike": "Teman yang punya Loner-Strike bisa membantu mengelola {{name}} dari app mereka sendiri, sebagai Admin atau Moderator. {{ownerOnlyNote}}",
     "peopleWhoCanRunIt": "Orang yang bisa mengelolanya",
     "sharedControl2": "kontrol bersama",
-    "tellMeWhenHelpersStart": "Kasih tahu saat pembantu memulai, menghentikan atau me-restart server, atau mengubah unduhan",
+    "tellMeWhenHelpersStart": "Kasih tahu saat helper memulai, menghentikan atau me-restart server, atau mengubah unduhan",
     "nobodyYetInviteSomeoneBelow": "Belum ada siapa-siapa. Undang seseorang di bawah.",
     "added": "ditambahkan {{date}}",
     "lastHere": "terakhir di sini {{ago}}",
@@ -118,7 +118,7 @@
     "inviteSomeone": "Undang seseorang",
     "theirRole": "Perannya",
     "theirSteamidRecommended": "SteamID-nya (disarankan)",
-    "makesThemAnInGame": "Juga menjadikannya admin di dalam game di server ini, dengan kuasa yang sama, dan mencegah moderator nge-ban, mute atau kick dia. Bentuknya seperti STEAM_0:1:12345: dia bisa menemukannya dengan mengetik status di console game.",
+    "makesThemAnInGame": "Juga menjadikannya admin di dalam game di server ini, dengan akses yang sama, dan mencegah Moderator ban, mute atau kick dia. Bentuknya seperti STEAM_0:1:12345: dia bisa menemukannya dengan mengetik status di konsol game.",
     "steam0112345": "STEAM_0:1:12345",
     "whereFriendsReachThisComputer": "Tempat teman menjangkau komputer ini",
     "theirLonerStrikeConnectsTo": "Loner-Strike mereka terhubung ke komputer ini di port TCP {{port}}. Pakai alamat internet kamu (dengan port itu diteruskan di router), alamat LAN virtual yang kalian berdua pakai (ZeroTier, Radmin VPN, Hamachi), atau alamat https:// dari tunnel. Beberapa alamat, dipisah koma, dicoba berurutan.",
@@ -151,11 +151,11 @@
   },
   "addShared": {
     "connectingToTheOwnersLoner": "Menghubungkan ke Loner-Strike milik pemilik…",
-    "joinAsModerator": "Gabung sebagai moderator",
+    "joinAsModerator": "Gabung sebagai Moderator",
     "joinAsAdmin": "Gabung sebagai Admin",
     "someoneWhoRunsAServer": "Seseorang yang menjalankan server dengan Loner-Strike mengirimimu undangan (mungkin lewat Discord Loner-Strike). Tempel di sini. Untuk server di komputernya sendiri, Loner-Strike miliknya harus terbuka.",
     "invite": "Undangan",
-    "thatDoesntLookLikeAn": "Itu tidak kelihatan seperti undangan. Undangan diawali LS1.",
+    "thatDoesntLookLikeAn": "Sepertinya itu bukan undangan. Undangan diawali LS1.",
     "yourName": "Namamu",
     "whatTheOwnerSeesIn": "Yang dilihat pemilik di daftar orangnya, dan di sebelah perubahan yang kamu buat.",
     "likeYourSteamName": "Misalnya nama Steam kamu",
@@ -172,15 +172,15 @@
   },
   "inviteModerator": {
     "inviteAModerator": "Undang Moderator",
-    "asAnAdminYouCan": "Sebagai Admin kamu bisa mengajak Moderator untuk membantu: kick, ban (sampai 7 hari), mute dan gag pemain, ganti atau restart map, dan melihat console dan chat. Pemilik melihat siapa yang kamu undang, dan bisa mengeluarkannya.",
-    "makesThemAnInGame": "Juga menjadikannya Moderator di dalam game di server ini, dan mencegah Moderator lain nge-ban, mute atau kick dia. Bentuknya seperti STEAM_0:1:12345.",
+    "asAnAdminYouCan": "Sebagai Admin kamu bisa mengajak Moderator untuk membantu: kick, ban (sampai 7 hari), mute dan gag pemain, ganti atau restart map, dan melihat konsol dan chat. Pemilik melihat siapa yang kamu undang, dan bisa mengeluarkannya.",
+    "makesThemAnInGame": "Juga menjadikannya Moderator di dalam game di server ini, dan mencegah Moderator lain ban, mute atau kick dia. Bentuknya seperti STEAM_0:1:12345.",
     "steam0112345": "STEAM_0:1:12345",
     "itWorksOnceForOne": "Berlaku sekali, untuk satu orang, selama 24 jam. Mereka menempelnya di “Server > Tambah server bersama”. Kalau bocor, minta pemilik membatalkannya."
   },
   "listName": {
     "admins": "Admin dan VIP",
     "bans": "Ban",
-    "filter": "Kata filter kasar",
+    "filter": "Daftar kata kasar",
     "welcome": "Halaman sambutan",
     "messages": "Pesan chat"
   },
@@ -215,7 +215,7 @@
   },
   "roleNote": {
     "settingsModesRulesAndBots": "Setting, mode, aturan dan bot, map dan suara, rotasi, restart, kick dan ban, dan mengundang Moderator",
-    "kickBanUpTo7": "Kick, ban (sampai 7 hari), mute dan gag pemain, ganti atau restart map, dan melihat console dan chat"
+    "kickBanUpTo7": "Kick, ban (sampai 7 hari), mute dan gag pemain, ganti atau restart map, dan melihat konsol dan chat"
   },
   "roleCan": {
     "changeTheSettingsModesRules": "Mengubah setting, mode, aturan dan bot",
@@ -226,7 +226,7 @@
     "kickPlayersAndBanOr": "Kick pemain, dan ban atau mute mereka sampai 7 hari",
     "readReportsTheChatLog": "Membaca laporan, log chat dan daftar ban",
     "changeOrRestartTheMap": "Ganti atau restart map",
-    "seeTheConsoleAndSend": "Melihat console dan mengirim perintah Moderator"
+    "seeTheConsoleAndSend": "Melihat konsol dan mengirim perintah Moderator"
   },
   "ownerOnly": {
     "passwordsAndWebhooksTheMachine": "Password dan webhook, mesin dan file-nya, opsi start, plugin buatanmu, backup, dan menghapus server selalu tetap di tanganmu."
@@ -249,7 +249,7 @@
     "match": "Match 5v5:"
   },
   "noSteam": {
-    "inviteWithoutTheirSteamidWithout": "Undang tanpa SteamID-nya? Tanpa itu server tidak bisa mengenalinya di game, jadi Moderator bisa nge-ban, mute atau kick dia. Dia bisa menemukannya dengan mengetik status di console game."
+    "inviteWithoutTheirSteamidWithout": "Undang tanpa SteamID-nya? Tanpa itu server tidak bisa mengenalinya di game, jadi Moderator bisa ban, mute atau kick dia. Dia bisa menemukannya dengan mengetik status di konsol game."
   },
   "roleName": {
     "admin": "Admin",

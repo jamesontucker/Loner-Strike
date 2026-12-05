@@ -15,7 +15,7 @@
     "install": "Instal"
   },
   "welcome": {
-    "tagline": "Main Counter-Strike seperti tahun 2004,<br/>sendirian atau bareng teman yang tidak kamu punya.",
+    "tagline": "Main Counter-Strike kayak tahun 2004,<br/>sendirian atau bareng teman… kalau punya.",
     "intro": "Setup menambahkan bot yang main seperti manusia, 22 mode komunitas klasik, Bertahan terakhir dan Battle Royale. App ini juga bisa membuat map dan mode game. Semua yang diubah di-backup dan bisa dihapus lagi.",
     "closeGame": "Tutup Counter-Strike sebelum mulai.",
     "start": "Siapkan",
@@ -35,7 +35,7 @@
     "notInstalled": "Tidak terinstal di Steam ini",
     "alreadySetUp": "Sudah disiapkan; memilihnya akan memperbaruinya",
     "foreign": "Ada mod lain yang terinstal; Loner-Strike bisa jalan berdampingan",
-    "ready": "Siap disiapkan",
+    "ready": "Siap di-setup",
     "same": "Keduanya memakai bot yang sama. Condition Zero menambah lebih banyak suara bot dan versi map-nya sendiri.",
     "mac": "Di Mac, Counter-Strike jalan lewat CrossOver (Steam versi Windows di dalam bottle CrossOver), dan di situlah Loner-Strike menemukan game kamu. Kalau pakai Parallels, gunakan Loner-Strike versi Windows di dalam Windows."
   },

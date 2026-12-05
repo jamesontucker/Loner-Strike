@@ -15,7 +15,7 @@
   },
   "copyToServers": {
     "copyToAServer": "Salin {{map}} ke server",
-    "theMapGoesWithWhat": "Map dikirim bersama yang dibutuhkannya (texture, sky, model, suara, file bot). File yang sudah dimiliki server tetap seperti apa adanya.",
+    "theMapGoesWithWhat": "Map dikirim bersama yang dibutuhkannya (texture, langit, model, suara, file bot). File yang sudah dimiliki server tetap seperti apa adanya.",
     "lookingAtYourServers": "Melihat server kamu…",
     "youHaveNoServersThat": "Kamu belum punya server yang sudah disiapkan.",
     "servers": "Server",
@@ -55,12 +55,12 @@
   },
   "cats": {
     "recentlyPlayed": "Baru dimainkan",
-    "bombDefusal": "Bom (defuse)",
+    "bombDefusal": "Defuse bom",
     "hostageRescue": "Penyelamatan sandera",
     "jailbreak": "Jailbreak",
     "zombie": "Zombie",
     "racing": "Balapan",
-    "arenaFun": "Arena & fun",
+    "arenaFun": "Arena & seru-seruan",
     "all": "Semua",
     "favorites": "Favorit",
     "objectives": "Objektif",

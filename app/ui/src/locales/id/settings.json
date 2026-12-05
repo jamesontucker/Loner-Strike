@@ -22,8 +22,8 @@
     "installing": "Menginstal…",
     "installingNamed": "Menginstal Loner-Strike {{version}}…",
     "installingUpdate": "Menginstal pembaruan Loner-Strike…",
-    "restarting": "Restart…",
-    "installed": "Terinstal. Restart…",
+    "restarting": "Me-restart…",
+    "installed": "Terinstal. Me-restart…",
     "notInstalled": "Pembaruan gagal diinstal.",
     "checkNow": "Cek sekarang",
     "checking": "Mengecek…",
@@ -48,8 +48,8 @@
     "signOutAll": "Logout semua HP",
     "signOutAllNote": "Untuk HP yang hilang, atau kode yang tidak sengaja kamu bagikan. Semua HP harus scan kode baru.",
     "signOut": "Logout HP",
-    "signingOut": "Logout…",
-    "signingOutAll": "Logout semua HP…",
+    "signingOut": "Me-logout…",
+    "signingOutAll": "Me-logout semua HP…",
     "signOutAsk": "Logout semua HP? Tiap HP harus scan kode baru untuk terhubung lagi.",
     "signedOut": "Semua HP sudah logout. Scan kode baru untuk terhubung lagi.",
     "connected": "HP ini terhubung",
@@ -70,7 +70,7 @@
   },
   "notifications": {
     "title": "Notifikasi",
-    "note": "Tampil di komputer yang menjalankan Loner-Strike saat app ada di latar belakang. Tiap dedicated server punya setting sendiri: di tab “Ringkasan” (pemain masuk) dan tab “Kontrol bersama” (pembantu). Laporan pemain (ketik /report) selalu memberi notifikasi.",
+    "note": "Tampil di komputer yang menjalankan Loner-Strike saat app ada di latar belakang. Tiap dedicated server punya setting sendiri: di tab “Ringkasan” (pemain masuk) dan tab “Kontrol bersama” (helper). Laporan pemain (ketik /report) selalu memberi notifikasi.",
     "joins": "Kasih tahu saat ada yang masuk ke game kamu",
     "joinsNote": "Saat seseorang (bukan bot) masuk ke game yang kamu host dari “Main”. Dedicated server tanpa setting sendiri juga ikut setting ini.",
     "joinsLabel": "Kasih tahu saat ada yang masuk"
@@ -183,14 +183,14 @@
   },
   "about": {
     "title": "Tentang",
-    "text": "Main Counter-Strike seperti tahun 2004, sendirian atau bareng teman yang tidak kamu punya. Tidak berafiliasi dengan Valve. <site>lonerstrike.com</site>, <discord>Discord kami</discord>, dan <github>source dan kredit di GitHub</github>. Dibuat oleh <maker>nanoshrine</maker>. <terms>Ketentuan</terms> · <privacy>Privasi</privacy>"
+    "text": "Main Counter-Strike kayak tahun 2004, sendirian atau bareng teman… kalau punya. Tidak berafiliasi dengan Valve. <site>lonerstrike.com</site>, <discord>Discord kami</discord>, dan <github>source dan kredit di GitHub</github>. Dibuat oleh <maker>nanoshrine</maker>. <terms>Ketentuan</terms> · <privacy>Privasi</privacy>"
   },
   "nuke": {
     "title": "Hapus semuanya",
     "removingFrom": "Menghapus dari {{game}}…",
     "removeFailed": "Gagal menghapus Loner-Strike dari {{game}}. Tidak ada yang lain yang dihapus.",
     "deleting": "Menghapus server dan data app…",
-    "done": "Semuanya sudah dihapus. Loner-Strike sedang keluar.",
+    "done": "Semuanya sudah dihapus. Loner-Strike akan ditutup.",
     "removing": "Menghapus semuanya…",
     "quitting": "Keluar…",
     "left": "Semua yang lain sudah dihapus, tapi yang ini gagal dihapus. Hapus manual:",

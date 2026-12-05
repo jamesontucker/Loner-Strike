@@ -27,14 +27,14 @@
   "downloaded": "Diunduh",
   "errors": {
     "unreachable": "Tidak bisa terhubung ke app.",
-    "somethingWrong": "Ada yang salah. Coba lagi."
+    "somethingWrong": "Ada yang error. Coba lagi."
   },
   "exitFocus": "Keluar dari mode fokus",
   "faces": "Sisi",
   "facing": "Arah hadap",
   "filters": "Filter",
   "finishRoute": "Selesaikan rute",
-  "fit": "Pas-kan",
+  "fit": "Paskan",
   "focus": "Fokus",
   "frames": "Frame",
   "go": "Pergi",
@@ -116,7 +116,7 @@
     "undo": "Urungkan",
     "undone": "Diurungkan.",
     "dismiss": "Tutup",
-    "undoSave": "Urungkan simpanan itu?"
+    "undoSave": "Urungkan yang barusan disimpan?"
   },
   "undo": "Urungkan",
   "undoChanges": "Urungkan perubahan",

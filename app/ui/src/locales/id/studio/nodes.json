@@ -99,7 +99,7 @@
         },
         "weapon_kind": {
           "label": "Jenis senjata",
-          "help": "Jenis senjata: sebuah senjata (ak47, awp, knife...)."
+          "help": "Jenis senjata: nama senjata (ak47, awp, knife...)."
         }
       }
     },
@@ -171,8 +171,8 @@
           "help": "Lanjut setelah selesai."
         },
         "player": {
-          "label": "Pen-defuse",
-          "help": "Pen-defuse: pemain."
+          "label": "Defuser",
+          "help": "Defuser: pemain."
         }
       }
     },
@@ -186,9 +186,9 @@
       }
     },
     "event~player_used": {
-      "title": "Pemain menekan tombol",
+      "title": "Pemain menekan tombol map",
       "help": "Berjalan saat pemain menekan tombol (func_button) dengan nama ini. Kosongkan nama untuk tombol apa saja.",
-      "example": "“Pemain menekan tombol” menampilkan apa yang diberikannya di konsol server.",
+      "example": "“Pemain menekan tombol map” menampilkan apa yang diberikannya di konsol server.",
       "out": {
         "then": {
           "help": "Lanjut setelah selesai."
@@ -236,7 +236,7 @@
     },
     "comp~on_capture": {
       "title": "Titik direbut",
-      "help": "Sebuah titik rebut sudah direbut.",
+      "help": "Titik rebut berhasil direbut.",
       "example": "“Titik direbut” menampilkan apa yang diberikannya di konsol server.",
       "out": {
         "then": {
@@ -258,7 +258,7 @@
     },
     "comp~on_capture_lost": {
       "title": "Titik lepas",
-      "help": "Sebuah tim kehilangan titik rebut.",
+      "help": "Satu tim kehilangan titik rebut.",
       "example": "“Titik lepas” menampilkan apa yang diberikannya di konsol server.",
       "out": {
         "then": {
@@ -315,9 +315,9 @@
       }
     },
     "comp~on_extract": {
-      "title": "Pemain diekstraksi",
+      "title": "Pemain berhasil keluar",
       "help": "Pemain berhasil keluar di titik ekstraksi.",
-      "example": "“Pemain diekstraksi” menampilkan apa yang diberikannya di konsol server.",
+      "example": "“Pemain berhasil keluar” menampilkan apa yang diberikannya di konsol server.",
       "out": {
         "then": {
           "help": "Lanjut setelah selesai."
@@ -536,7 +536,7 @@
     },
     "cond~is_team": {
       "title": "Tim ini?",
-      "help": "Mengecek tim seorang pemain. Kosong (penyerang yang kosong) tidak punya tim, jadi masuk ke “Tidak”.",
+      "help": "Mengecek tim pemain. Kosong (penyerang yang kosong) tidak punya tim, jadi masuk ke “Tidak”.",
       "example": "Saat pemain spawn, “Tim ini?” berjalan.",
       "in": {
         "exec": {
@@ -628,7 +628,7 @@
           "help": "Angka dari -100000 sampai 100000. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "op": {
-          "label": "Apakah",
+          "label": "Perbandingan",
           "help": "Pilih satu: > lebih dari, ≥ minimal, < kurang dari, ≤ maksimal, = sama dengan, ≠ tidak sama dengan.",
           "choices": {
             "gt": "> lebih dari",
@@ -698,8 +698,8 @@
       "example": "Saat round dimulai, “Bukan” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
-          "label": "Masuk",
-          "help": "Masuk: ya atau tidak. Butuh kabel."
+          "label": "Input",
+          "help": "Input: ya atau tidak. Butuh kabel."
         }
       },
       "out": {
@@ -791,7 +791,7 @@
     },
     "player~get_health": {
       "title": "Darah pemain",
-      "help": "Darah seorang pemain (0 kalau mati atau kosong).",
+      "help": "Darah pemain (0 kalau mati atau kosong).",
       "example": "Saat pemain spawn, “Darah pemain” dibaca dan ditampilkan di konsol server.",
       "in": {
         "player": {
@@ -808,7 +808,7 @@
     },
     "player~get_team": {
       "title": "Tim pemain",
-      "help": "Tim tempat seorang pemain berada.",
+      "help": "Tim tempat pemain berada.",
       "example": "Saat pemain spawn, “Tim pemain” dibaca dan ditampilkan di konsol server.",
       "in": {
         "player": {
@@ -859,7 +859,7 @@
     },
     "player~get_name": {
       "title": "Nama pemain",
-      "help": "Nama seorang pemain, sebagai teks.",
+      "help": "Nama pemain, sebagai teks.",
       "example": "Saat pemain spawn, “Nama pemain” dibaca dan ditampilkan di konsol server.",
       "in": {
         "player": {
@@ -1052,7 +1052,7 @@
         },
         "tick": {
           "label": "Tiap kali",
-          "help": "Berjalan setiap kali timer berbunyi."
+          "help": "Berjalan setiap kali timer terpicu."
         },
         "handle": {
           "label": "Timer",
@@ -1131,7 +1131,7 @@
     },
     "player~give_weapon": {
       "title": "Beri senjata",
-      "help": "Memberi pemain yang hidup sebuah senjata plus peluru cadangan. Tidak berpengaruh untuk pemain yang mati, atau yang sudah punya senjata itu (debugger menandainya). Nama senjata bisa dikabelkan (misalnya dari tabel data): ak47, deagle, knife...",
+      "help": "Memberi pemain yang hidup senjata plus peluru cadangan. Tidak berpengaruh untuk pemain yang mati, atau yang sudah punya senjata itu (debugger menandainya). Nama senjata bisa dikabelkan (misalnya dari tabel data): ak47, deagle, knife...",
       "more": "Memberi senjata dengan amunisi cadangan. Pemain yang sudah punya senjata di slot itu tetap mendapatkannya; pakai “Lucuti senjata” dulu untuk loadout yang bersih.",
       "example": "Saat pemain spawn, “Beri senjata” berjalan.",
       "in": {
@@ -1196,7 +1196,7 @@
     },
     "player~strip": {
       "title": "Lucuti senjata",
-      "help": "Mengambil semua senjata seorang pemain (pisau boleh disisakan).",
+      "help": "Mengambil semua senjata pemain (pisau boleh disisakan).",
       "more": "Mengambil semua senjata; pisau disisakan kalau “Sisakan pisau” aktif.",
       "example": "Saat pemain spawn, “Lucuti senjata” berjalan.",
       "in": {
@@ -1288,7 +1288,7 @@
     },
     "player~set_team": {
       "title": "Atur tim",
-      "help": "Memindahkan pemain ke sebuah tim saat itu juga, tanpa membunuhnya; model pemainnya berganti saat spawn berikutnya.",
+      "help": "Memindahkan pemain ke tim saat itu juga, tanpa membunuhnya; model pemainnya berganti saat spawn berikutnya.",
       "example": "Saat pemain spawn, “Atur tim” berjalan.",
       "in": {
         "exec": {
@@ -1351,7 +1351,7 @@
     },
     "player~teleport": {
       "title": "Teleport",
-      "help": "Memindahkan pemain yang hidup ke sebuah entity: yang dikabelkan ke “Ke”, atau yang punya nama ini.",
+      "help": "Memindahkan pemain yang hidup ke entity: yang dikabelkan ke “Ke”, atau yang punya nama ini.",
       "example": "Saat pemain spawn, “Teleport” berjalan.",
       "in": {
         "exec": {
@@ -1411,7 +1411,7 @@
     "msg~hud": {
       "title": "Tampilkan teks HUD",
       "help": "Menampilkan teks di slot HUD, ke satu pemain atau semua orang (tanpa “Pemain”). “Nilai” yang dikabelkan ditaruh setelah teksnya.",
-      "more": "Menampilkan satu baris teks di layar pemain (layar semua orang kalau tidak ada pemain yang dikabelkan) selama beberapa detik. Tiap slot dari empat slot memuat satu baris, jadi pesan baru di slot yang sama menggantikan yang lama.",
+      "more": "Menampilkan satu baris teks di layar pemain (layar semua orang kalau tidak ada pemain yang dikabelkan) selama beberapa detik. Keempat slot masing-masing memuat satu baris, jadi pesan baru di slot yang sama menggantikan yang lama.",
       "example": "Saat round dimulai, “Tampilkan teks HUD” berjalan.",
       "in": {
         "exec": {
@@ -1454,7 +1454,7 @@
     },
     "score~end_round": {
       "title": "Akhiri round",
-      "help": "Mengakhiri round sekarang dengan seorang pemenang (tanpa tim: seri). Round berikutnya dimulai setelah jeda singkat seperti biasa.",
+      "help": "Mengakhiri round sekarang dengan tim pemenang (tanpa tim: seri). Round berikutnya dimulai setelah jeda singkat seperti biasa.",
       "example": "Saat round dimulai, “Akhiri round” berjalan.",
       "in": {
         "exec": {
@@ -1496,8 +1496,8 @@
     },
     "comp~create": {
       "title": "Buat komponen",
-      "help": "Membuat komponen di sebuah entity (yang dikabelkan ke “Di entity”, atau yang punya nama ini), dengan key seperti radius=160 capture_secs=8. Kalau tempatnya terhalang (Spawn Collision Handling di Unreal): “Selalu spawn, abaikan tabrakan” (Always Spawn di Unreal: bisa nyangkut); “Coba tempat terdekat, tapi tetap spawn” (Adjust If Possible But Always Spawn); “Coba tempat terdekat, jangan spawn kalau masih terhalang” (Adjust If Possible But Don't Spawn If Colliding); “Jangan spawn kalau terhalang” (Do Not Spawn); atau “Coba lagi tiap N detik, sampai M percobaan” (0: sampai tempatnya kosong). Terdekat artinya dalam “Jarak maks untuk tempat terdekat”; “Dipindah” memberi tahu kalau posisinya digeser. Output: “Lalu” langsung lanjut; “Muncul” begitu bendanya ada, “Gagal” begitu node ini menyerah (dengan coba lagi, keduanya bisa datang belakangan); “Entity”, “Berhasil”, “Dipindah”, dan “Alasan gagal” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) bisa kamu pakai untuk rencana cadangan, misalnya tempat lain. Posisi: “Di entity” (di tempat entity itu, digeser oleh “Offset lokal” menurut arah depan, kanan, dan atas entity itu sendiri; menghadap searah entity itu kalau “Ikuti arah hadap entity” aktif, diputar oleh “Offset rotasi”) atau “Di posisi”. “Rotasi (pitch, yaw, roll)” langsung menentukan arah hadap (tanpa “Kecepatan” atau “Skala”: komponen adalah zona).",
-      "risk": "Tiap komponen adalah sebuah entity; hapus yang sudah tidak dipakai.",
+      "help": "Membuat komponen di entity (yang dikabelkan ke “Di entity”, atau yang punya nama ini), dengan key seperti radius=160 capture_secs=8. Kalau tempatnya terhalang (Spawn Collision Handling di Unreal): “Selalu spawn, abaikan tabrakan” (Always Spawn di Unreal: bisa nyangkut); “Coba tempat terdekat, tapi tetap spawn” (Adjust If Possible But Always Spawn); “Coba tempat terdekat, jangan spawn kalau masih terhalang” (Adjust If Possible But Don't Spawn If Colliding); “Jangan spawn kalau terhalang” (Do Not Spawn); atau “Coba lagi tiap N detik, sampai M percobaan” (0: sampai tempatnya kosong). Terdekat artinya dalam “Jarak maks untuk tempat terdekat”; “Dipindah” memberi tahu kalau posisinya digeser. Output: “Lalu” langsung lanjut; “Muncul” begitu bendanya ada, “Gagal” begitu node ini menyerah (dengan coba lagi, keduanya bisa datang belakangan); “Entity”, “Berhasil”, “Dipindah”, dan “Alasan gagal” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) bisa kamu pakai untuk rencana cadangan, misalnya tempat lain. Posisi: “Di entity” (di tempat entity itu, digeser oleh “Offset lokal” menurut arah depan, kanan, dan atas entity itu sendiri; menghadap searah entity itu kalau “Ikuti arah hadap entity” aktif, diputar oleh “Offset rotasi”) atau “Di posisi”. “Rotasi (pitch, yaw, roll)” langsung menentukan arah hadap (tanpa “Kecepatan” atau “Skala”: komponen adalah zona).",
+      "risk": "Tiap komponen adalah entity; hapus yang sudah tidak dipakai.",
       "example": "Saat round dimulai, “Buat komponen” berjalan dan hasilnya ditampilkan.",
       "in": {
         "exec": {
@@ -1695,7 +1695,7 @@
     },
     "comp~crate_open": {
       "title": "Buka peti",
-      "help": "Membuka wadah loot untuk seorang pemain.",
+      "help": "Membuka wadah loot untuk pemain.",
       "example": "Saat pemain spawn, “Buka peti” berjalan.",
       "in": {
         "exec": {
@@ -1718,7 +1718,7 @@
     },
     "comp~wave_start": {
       "title": "Mulai gelombang",
-      "help": "Memulai sebuah gelombang (0: gelombang berikutnya).",
+      "help": "Memulai gelombang (0: gelombang berikutnya).",
       "example": "Saat round dimulai, “Mulai gelombang” berjalan.",
       "in": {
         "exec": {
@@ -1904,9 +1904,9 @@
       }
     },
     "comp~zone_skip": {
-      "title": "Tahap zona berikutnya sekarang",
+      "title": "Lompat ke tahap zona berikutnya",
       "help": "“Zona menyusut” langsung masuk ke tahap berikutnya.",
-      "example": "Saat round dimulai, “Tahap zona berikutnya sekarang” berjalan.",
+      "example": "Saat round dimulai, “Lompat ke tahap zona berikutnya” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -2004,7 +2004,7 @@
     },
     "creature~spawn": {
       "title": "Spawn makhluk",
-      "help": "Membuat makhluk dengan jenis ini di sebuah entity (yang dikabelkan ke “Di entity”, atau yang punya nama ini). Butuh otak bot Loner-Strike dengan makhluk (debugger memberi tahu kalau belum ada). Kalau tempatnya terhalang (Spawn Collision Handling di Unreal): “Selalu spawn, abaikan tabrakan” (Always Spawn di Unreal: bisa nyangkut); “Coba tempat terdekat, tapi tetap spawn” (Adjust If Possible But Always Spawn); “Coba tempat terdekat, jangan spawn kalau masih terhalang” (Adjust If Possible But Don't Spawn If Colliding); “Jangan spawn kalau terhalang” (Do Not Spawn); atau “Coba lagi tiap N detik, sampai M percobaan” (0: sampai tempatnya kosong). Terdekat artinya dalam “Jarak maks untuk tempat terdekat”; “Dipindah” memberi tahu kalau posisinya digeser. Output: “Lalu” langsung lanjut; “Muncul” begitu bendanya ada, “Gagal” begitu node ini menyerah (dengan coba lagi, keduanya bisa datang belakangan); “Entity”, “Berhasil”, “Dipindah”, dan “Alasan gagal” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) bisa kamu pakai untuk rencana cadangan, misalnya tempat lain. Posisi: “Di entity” (di tempat entity itu, digeser oleh “Offset lokal” menurut arah depan, kanan, dan atas entity itu sendiri; menghadap searah entity itu kalau “Ikuti arah hadap entity” aktif, diputar oleh “Offset rotasi”) atau “Di posisi”. “Rotasi (pitch, yaw, roll)” langsung menentukan arah hadap; “Kecepatan” membuatnya langsung bergerak (benda yang diam lalu jatuh dan meluncur); “Skala” mengatur ukuran model dan sprite.",
+      "help": "Membuat makhluk dengan jenis ini di entity (yang dikabelkan ke “Di entity”, atau yang punya nama ini). Butuh otak bot Loner-Strike dengan makhluk (debugger memberi tahu kalau belum ada). Kalau tempatnya terhalang (Spawn Collision Handling di Unreal): “Selalu spawn, abaikan tabrakan” (Always Spawn di Unreal: bisa nyangkut); “Coba tempat terdekat, tapi tetap spawn” (Adjust If Possible But Always Spawn); “Coba tempat terdekat, jangan spawn kalau masih terhalang” (Adjust If Possible But Don't Spawn If Colliding); “Jangan spawn kalau terhalang” (Do Not Spawn); atau “Coba lagi tiap N detik, sampai M percobaan” (0: sampai tempatnya kosong). Terdekat artinya dalam “Jarak maks untuk tempat terdekat”; “Dipindah” memberi tahu kalau posisinya digeser. Output: “Lalu” langsung lanjut; “Muncul” begitu bendanya ada, “Gagal” begitu node ini menyerah (dengan coba lagi, keduanya bisa datang belakangan); “Entity”, “Berhasil”, “Dipindah”, dan “Alasan gagal” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) bisa kamu pakai untuk rencana cadangan, misalnya tempat lain. Posisi: “Di entity” (di tempat entity itu, digeser oleh “Offset lokal” menurut arah depan, kanan, dan atas entity itu sendiri; menghadap searah entity itu kalau “Ikuti arah hadap entity” aktif, diputar oleh “Offset rotasi”) atau “Di posisi”. “Rotasi (pitch, yaw, roll)” langsung menentukan arah hadap; “Kecepatan” membuatnya langsung bergerak (benda yang diam lalu jatuh dan meluncur); “Skala” mengatur ukuran model dan sprite.",
       "example": "Saat round dimulai, “Spawn makhluk” berjalan dan hasilnya ditampilkan.",
       "in": {
         "exec": {
@@ -2274,7 +2274,7 @@
     },
     "func~call": {
       "title": "Panggil fungsi",
-      "help": "Menjalankan sebuah fungsi, memberinya “Pemain” dan “Angka”, lalu lanjut.",
+      "help": "Menjalankan fungsi, memberinya “Pemain” dan “Angka”, lalu lanjut.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -2423,9 +2423,9 @@
       }
     },
     "flow~pick_player": {
-      "title": "Pemain acak",
+      "title": "Pilih pemain acak",
       "help": "Memilih satu pemain yang cocok secara acak (“Ketemu”), atau menjalankan “Tidak ada”. “Siapa” dan “Tim” bisa dikabelkan; “Hanya ini” memilih dari daftar pemain sebagai gantinya.",
-      "example": "Saat round dimulai, “Pemain acak” berjalan dan hasilnya ditampilkan.",
+      "example": "Saat round dimulai, “Pilih pemain acak” berjalan dan hasilnya ditampilkan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -2476,9 +2476,9 @@
       }
     },
     "flow~pick_entity": {
-      "title": "Entity acak",
+      "title": "Pilih entity acak",
       "help": "Memilih satu entity dari satu jenis atau dengan satu nama secara acak (“Ketemu”), atau menjalankan “Tidak ada”. Jenis atau nama bisa dikabelkan; “Hanya ini” memilih dari daftar entity sebagai gantinya.",
-      "example": "Saat round dimulai, “Entity acak” berjalan dan hasilnya ditampilkan.",
+      "example": "Saat round dimulai, “Pilih entity acak” berjalan dan hasilnya ditampilkan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -2662,7 +2662,7 @@
     },
     "player~get_deaths": {
       "title": "Kematian pemain",
-      "help": "Berapa kali seorang pemain sudah mati.",
+      "help": "Berapa kali pemain sudah mati.",
       "example": "Saat pemain spawn, “Kematian pemain” dibaca dan ditampilkan di konsol server.",
       "in": {
         "player": {
@@ -2769,7 +2769,7 @@
           "help": "Pemainnya. Butuh kabel."
         },
         "color": {
-          "label": "Warna (mengalahkan setting)",
+          "label": "Warna (menggantikan setting)",
           "help": "Warna yang dipakai sebagai ganti pilihan “Warna”: kabelkan node “Warna” (pilih lewat pemilihnya), “Buat warna”, atau variabel warna. Tanpa kabel: pilihan “Warna”."
         }
       },
@@ -2795,7 +2795,7 @@
     },
     "player~set_model": {
       "title": "Atur model",
-      "help": "Mendandani pemain sebagai salah satu karakter game (atau kembali ke miliknya sendiri).",
+      "help": "Mengganti model pemain jadi salah satu karakter game (atau kembali ke model miliknya sendiri).",
       "example": "Saat pemain spawn, “Atur model” berjalan.",
       "in": {
         "exec": {
@@ -2900,7 +2900,7 @@
     },
     "player~set_role": {
       "title": "Atur peran",
-      "help": "Memberi pemain sebuah peran di mode ini (traitor, medic...).",
+      "help": "Memberi pemain peran di mode ini (traitor, medic...).",
       "example": "Saat pemain spawn, “Atur peran” berjalan.",
       "in": {
         "exec": {
@@ -3181,7 +3181,7 @@
     },
     "up~mod": {
       "title": "Atur modifier pemain",
-      "help": "Mengalikan sesuatu pada pemain sampai dia mati: darah maks, kecepatan, waktu reload atau ganti senjata (0.6 = 40% lebih cepat), damage, waktu bangkitkan, kecepatan tembak (1.25 = 25% lebih cepat). Perk dikalikan lagi di atasnya.",
+      "help": "Mengalikan sesuatu pada pemain sampai dia mati: darah maks, kecepatan, waktu reload atau ganti senjata (0.6 = 40% lebih cepat), damage, waktu membangkitkan, kecepatan tembak (1.25 = 25% lebih cepat). Perk dikalikan lagi di atasnya.",
       "example": "Saat pemain spawn, “Atur modifier pemain” berjalan.",
       "in": {
         "exec": {
@@ -3204,14 +3204,14 @@
       "params": {
         "what": {
           "label": "Apa",
-          "help": "Pilih satu: Darah maks, Kecepatan, Waktu reload, Waktu ganti senjata, Damage, Waktu bangkitkan, Kecepatan tembak.",
+          "help": "Pilih satu: Darah maks, Kecepatan, Waktu reload, Waktu ganti senjata, Damage, Waktu membangkitkan, Kecepatan tembak.",
           "choices": {
             "health_max": "Darah maks",
             "speed": "Kecepatan",
             "reload": "Waktu reload",
             "deploy": "Waktu ganti senjata",
             "damage": "Damage",
-            "revive_time": "Waktu bangkitkan",
+            "revive_time": "Waktu membangkitkan",
             "fire_rate": "Kecepatan tembak"
           }
         },
@@ -3240,14 +3240,14 @@
       "params": {
         "what": {
           "label": "Apa",
-          "help": "Pilih satu: Darah maks, Kecepatan, Waktu reload, Waktu ganti senjata, Damage, Waktu bangkitkan, Kecepatan tembak.",
+          "help": "Pilih satu: Darah maks, Kecepatan, Waktu reload, Waktu ganti senjata, Damage, Waktu membangkitkan, Kecepatan tembak.",
           "choices": {
             "health_max": "Darah maks",
             "speed": "Kecepatan",
             "reload": "Waktu reload",
             "deploy": "Waktu ganti senjata",
             "damage": "Damage",
-            "revive_time": "Waktu bangkitkan",
+            "revive_time": "Waktu membangkitkan",
             "fire_rate": "Kecepatan tembak"
           }
         }
@@ -3255,7 +3255,7 @@
     },
     "up~perk_give": {
       "title": "Beri perk",
-      "help": "Memberi pemain sebuah perk (hilang saat tumbang atau mati).",
+      "help": "Memberi pemain perk (hilang saat tumbang atau mati).",
       "example": "Saat pemain spawn, “Beri perk” berjalan.",
       "in": {
         "exec": {
@@ -3274,12 +3274,12 @@
       "params": {
         "perk": {
           "label": "Perk",
-          "help": "Pilih satu: Tangguh (+50% darah), Tangan cepat (reload, ganti senjata), Double tap (+25% damage), Bangkitkan cepat, Kaki ringan (+10% kecepatan).",
+          "help": "Pilih satu: Tangguh (+50% darah), Tangan cepat (reload, ganti senjata), Double tap (+25% damage), Bangkit cepat, Kaki ringan (+10% kecepatan).",
           "choices": {
             "tough": "Tangguh (+50% darah)",
             "hands": "Tangan cepat (reload, ganti senjata)",
             "doubletap": "Double tap (+25% damage)",
-            "revive": "Bangkitkan cepat",
+            "revive": "Bangkit cepat",
             "feet": "Kaki ringan (+10% kecepatan)"
           }
         }
@@ -3310,12 +3310,12 @@
       "params": {
         "perk": {
           "label": "Perk",
-          "help": "Pilih satu: Tangguh (+50% darah), Tangan cepat (reload, ganti senjata), Double tap (+25% damage), Bangkitkan cepat, Kaki ringan (+10% kecepatan).",
+          "help": "Pilih satu: Tangguh (+50% darah), Tangan cepat (reload, ganti senjata), Double tap (+25% damage), Bangkit cepat, Kaki ringan (+10% kecepatan).",
           "choices": {
             "tough": "Tangguh (+50% darah)",
             "hands": "Tangan cepat (reload, ganti senjata)",
             "doubletap": "Double tap (+25% damage)",
-            "revive": "Bangkitkan cepat",
+            "revive": "Bangkit cepat",
             "feet": "Kaki ringan (+10% kecepatan)"
           }
         }
@@ -3340,12 +3340,12 @@
       "params": {
         "perk": {
           "label": "Perk",
-          "help": "Pilih satu: Tangguh (+50% darah), Tangan cepat (reload, ganti senjata), Double tap (+25% damage), Bangkitkan cepat, Kaki ringan (+10% kecepatan).",
+          "help": "Pilih satu: Tangguh (+50% darah), Tangan cepat (reload, ganti senjata), Double tap (+25% damage), Bangkit cepat, Kaki ringan (+10% kecepatan).",
           "choices": {
             "tough": "Tangguh (+50% darah)",
             "hands": "Tangan cepat (reload, ganti senjata)",
             "doubletap": "Double tap (+25% damage)",
-            "revive": "Bangkitkan cepat",
+            "revive": "Bangkit cepat",
             "feet": "Kaki ringan (+10% kecepatan)"
           }
         }
@@ -3429,7 +3429,7 @@
     },
     "up~pickup": {
       "title": "Jatuhkan pickup",
-      "help": "Menjatuhkan pickup di sebuah entity; siapa pun yang melewatinya mengambilnya (“Pickup diambil” memberi tahu apa isinya). Jenisnya seperti resupply, doublepay, onehit, airstrike, atau apa pun yang kamu urus sendiri.",
+      "help": "Menjatuhkan pickup di entity; siapa pun yang melewatinya mengambilnya (“Pickup diambil” memberi tahu apa isinya). Jenisnya seperti resupply, doublepay, onehit, airstrike, atau apa pun yang kamu urus sendiri.",
       "example": "Saat round dimulai, “Jatuhkan pickup” berjalan dan hasilnya ditampilkan.",
       "in": {
         "exec": {
@@ -3517,9 +3517,9 @@
       }
     },
     "up~on_box": {
-      "title": "Kotak misteri memberi",
-      "help": "Kotak misteri memberi pemain sebuah senjata.",
-      "example": "“Kotak misteri memberi” menampilkan apa yang diberikannya di konsol server.",
+      "title": "Kotak misteri memberi senjata",
+      "help": "Kotak misteri memberi pemain senjata.",
+      "example": "“Kotak misteri memberi senjata” menampilkan apa yang diberikannya di konsol server.",
       "out": {
         "then": {
           "help": "Lanjut setelah selesai."
@@ -3706,7 +3706,7 @@
     },
     "kd~on_down": {
       "title": "Pemain tumbang",
-      "help": "Seorang pemain tumbang.",
+      "help": "Pemain tumbang.",
       "example": "“Pemain tumbang” menampilkan apa yang diberikannya di konsol server.",
       "out": {
         "then": {
@@ -3724,7 +3724,7 @@
     },
     "kd~on_up": {
       "title": "Pemain bangun",
-      "help": "Pemain yang tumbang sudah bangun lagi (Oleh: siapa yang menolong; dirinya sendiri untuk “Bangkitkan cepat”; kosong kalau mode yang melakukannya).",
+      "help": "Pemain yang tumbang sudah bangun lagi (Oleh: siapa yang menolong; dirinya sendiri untuk “Bangkit cepat”; kosong kalau mode yang melakukannya).",
       "example": "“Pemain bangun” menampilkan apa yang diberikannya di konsol server.",
       "out": {
         "then": {
@@ -3756,7 +3756,7 @@
     },
     "shop~menu": {
       "title": "Buka menu toko",
-      "help": "Menampilkan menu toko ke seorang pemain.",
+      "help": "Menampilkan menu toko ke pemain.",
       "example": "Saat pemain spawn, “Buka menu toko” berjalan.",
       "in": {
         "exec": {
@@ -3808,7 +3808,7 @@
     },
     "shop~price": {
       "title": "Harga di toko",
-      "help": "Harga sebuah item saat ini (menurut namanya atau apa yang diberikannya); -1 kalau toko tidak menjualnya.",
+      "help": "Harga item saat ini (menurut namanya atau apa yang diberikannya); -1 kalau toko tidak menjualnya.",
       "example": "Saat round dimulai, “Harga di toko” dibaca dan ditampilkan di konsol server.",
       "in": {
         "shop": {
@@ -4043,7 +4043,7 @@
     },
     "npc~say": {
       "title": "Ucapkan",
-      "help": "NPC (atau narator, kalau tidak ada yang dikabelkan) mengucapkan satu kalimat ke seorang pemain, atau ke semua orang kalau tanpa “Pemain”.",
+      "help": "NPC (atau narator, kalau tidak ada yang dikabelkan) mengucapkan satu kalimat ke pemain, atau ke semua orang kalau tanpa “Pemain”.",
       "example": "Saat round dimulai, “Ucapkan” berjalan.",
       "in": {
         "exec": {
@@ -4119,7 +4119,7 @@
     },
     "npc~look_at": {
       "title": "NPC menatap",
-      "help": "Memutar NPC agar menghadap seorang pemain atau sebuah entity.",
+      "help": "Memutar NPC agar menghadap pemain atau entity.",
       "example": "Saat round dimulai, “NPC menatap” berjalan.",
       "in": {
         "exec": {
@@ -4142,7 +4142,7 @@
     },
     "npc~spawn": {
       "title": "Spawn NPC",
-      "help": "Membuat NPC di sebuah entity (yang dikabelkan ke “Di entity”), sebuah titik, atau entity dengan nama ini. Model-nya dimuat bersama map (models/...mdl). Kalau tempatnya terhalang (Spawn Collision Handling di Unreal): “Selalu spawn, abaikan tabrakan” (Always Spawn di Unreal: bisa nyangkut); “Coba tempat terdekat, tapi tetap spawn” (Adjust If Possible But Always Spawn); “Coba tempat terdekat, jangan spawn kalau masih terhalang” (Adjust If Possible But Don't Spawn If Colliding); “Jangan spawn kalau terhalang” (Do Not Spawn); atau “Coba lagi tiap N detik, sampai M percobaan” (0: sampai tempatnya kosong). Terdekat artinya dalam “Jarak maks untuk tempat terdekat”; “Dipindah” memberi tahu kalau posisinya digeser. Output: “Lalu” langsung lanjut; “Muncul” begitu bendanya ada, “Gagal” begitu node ini menyerah (dengan coba lagi, keduanya bisa datang belakangan); “Entity”, “Berhasil”, “Dipindah”, dan “Alasan gagal” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) bisa kamu pakai untuk rencana cadangan, misalnya tempat lain. Posisi: “Di entity” (di tempat entity itu, digeser oleh “Offset lokal” menurut arah depan, kanan, dan atas entity itu sendiri; menghadap searah entity itu kalau “Ikuti arah hadap entity” aktif, diputar oleh “Offset rotasi”) atau “Di posisi”. “Rotasi (pitch, yaw, roll)” langsung menentukan arah hadap; “Kecepatan” membuatnya langsung bergerak (benda yang diam lalu jatuh dan meluncur); “Skala” mengatur ukuran model dan sprite.",
+      "help": "Membuat NPC di entity (yang dikabelkan ke “Di entity”), titik, atau entity dengan nama ini. Model-nya dimuat bersama map (models/...mdl). Kalau tempatnya terhalang (Spawn Collision Handling di Unreal): “Selalu spawn, abaikan tabrakan” (Always Spawn di Unreal: bisa nyangkut); “Coba tempat terdekat, tapi tetap spawn” (Adjust If Possible But Always Spawn); “Coba tempat terdekat, jangan spawn kalau masih terhalang” (Adjust If Possible But Don't Spawn If Colliding); “Jangan spawn kalau terhalang” (Do Not Spawn); atau “Coba lagi tiap N detik, sampai M percobaan” (0: sampai tempatnya kosong). Terdekat artinya dalam “Jarak maks untuk tempat terdekat”; “Dipindah” memberi tahu kalau posisinya digeser. Output: “Lalu” langsung lanjut; “Muncul” begitu bendanya ada, “Gagal” begitu node ini menyerah (dengan coba lagi, keduanya bisa datang belakangan); “Entity”, “Berhasil”, “Dipindah”, dan “Alasan gagal” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) bisa kamu pakai untuk rencana cadangan, misalnya tempat lain. Posisi: “Di entity” (di tempat entity itu, digeser oleh “Offset lokal” menurut arah depan, kanan, dan atas entity itu sendiri; menghadap searah entity itu kalau “Ikuti arah hadap entity” aktif, diputar oleh “Offset rotasi”) atau “Di posisi”. “Rotasi (pitch, yaw, roll)” langsung menentukan arah hadap; “Kecepatan” membuatnya langsung bergerak (benda yang diam lalu jatuh dan meluncur); “Skala” mengatur ukuran model dan sprite.",
       "example": "Saat round dimulai, “Spawn NPC” berjalan dan hasilnya ditampilkan.",
       "in": {
         "exec": {
@@ -4274,7 +4274,7 @@
     },
     "npc~spawn_use": {
       "title": "Spawn benda interaktif",
-      "help": "Membuat benda interaktif di sebuah entity (yang dikabelkan ke “Di entity”), sebuah titik, atau entity dengan nama ini: model yang bisa dipakai pemain (E), dengan petunjuk saat mereka melihatnya. “Sekali per round”: hanya bisa dipakai sekali tiap round. Kalau tempatnya terhalang (Spawn Collision Handling di Unreal): “Selalu spawn, abaikan tabrakan” (Always Spawn di Unreal: bisa nyangkut); “Coba tempat terdekat, tapi tetap spawn” (Adjust If Possible But Always Spawn); “Coba tempat terdekat, jangan spawn kalau masih terhalang” (Adjust If Possible But Don't Spawn If Colliding); “Jangan spawn kalau terhalang” (Do Not Spawn); atau “Coba lagi tiap N detik, sampai M percobaan” (0: sampai tempatnya kosong). Terdekat artinya dalam “Jarak maks untuk tempat terdekat”; “Dipindah” memberi tahu kalau posisinya digeser. Output: “Lalu” langsung lanjut; “Muncul” begitu bendanya ada, “Gagal” begitu node ini menyerah (dengan coba lagi, keduanya bisa datang belakangan); “Entity”, “Berhasil”, “Dipindah”, dan “Alasan gagal” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) bisa kamu pakai untuk rencana cadangan, misalnya tempat lain. Posisi: “Di entity” (di tempat entity itu, digeser oleh “Offset lokal” menurut arah depan, kanan, dan atas entity itu sendiri; menghadap searah entity itu kalau “Ikuti arah hadap entity” aktif, diputar oleh “Offset rotasi”) atau “Di posisi”. “Rotasi (pitch, yaw, roll)” langsung menentukan arah hadap; “Kecepatan” membuatnya langsung bergerak (benda yang diam lalu jatuh dan meluncur); “Skala” mengatur ukuran model dan sprite.",
+      "help": "Membuat benda interaktif di entity (yang dikabelkan ke “Di entity”), titik, atau entity dengan nama ini: model yang bisa dipakai pemain (E), dengan petunjuk saat mereka melihatnya. “Sekali per round”: hanya bisa dipakai sekali tiap round. Kalau tempatnya terhalang (Spawn Collision Handling di Unreal): “Selalu spawn, abaikan tabrakan” (Always Spawn di Unreal: bisa nyangkut); “Coba tempat terdekat, tapi tetap spawn” (Adjust If Possible But Always Spawn); “Coba tempat terdekat, jangan spawn kalau masih terhalang” (Adjust If Possible But Don't Spawn If Colliding); “Jangan spawn kalau terhalang” (Do Not Spawn); atau “Coba lagi tiap N detik, sampai M percobaan” (0: sampai tempatnya kosong). Terdekat artinya dalam “Jarak maks untuk tempat terdekat”; “Dipindah” memberi tahu kalau posisinya digeser. Output: “Lalu” langsung lanjut; “Muncul” begitu bendanya ada, “Gagal” begitu node ini menyerah (dengan coba lagi, keduanya bisa datang belakangan); “Entity”, “Berhasil”, “Dipindah”, dan “Alasan gagal” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) bisa kamu pakai untuk rencana cadangan, misalnya tempat lain. Posisi: “Di entity” (di tempat entity itu, digeser oleh “Offset lokal” menurut arah depan, kanan, dan atas entity itu sendiri; menghadap searah entity itu kalau “Ikuti arah hadap entity” aktif, diputar oleh “Offset rotasi”) atau “Di posisi”. “Rotasi (pitch, yaw, roll)” langsung menentukan arah hadap; “Kecepatan” membuatnya langsung bergerak (benda yang diam lalu jatuh dan meluncur); “Skala” mengatur ukuran model dan sprite.",
       "example": "Saat round dimulai, “Spawn benda interaktif” berjalan dan hasilnya ditampilkan.",
       "in": {
         "exec": {
@@ -4478,8 +4478,8 @@
           "help": "Posisi kena: posisi atau arah (X, Y, Z)."
         },
         "hit_normal": {
-          "label": "Normal kena",
-          "help": "Normal kena: posisi atau arah (X, Y, Z)."
+          "label": "Normal permukaan",
+          "help": "Normal permukaan: posisi atau arah (X, Y, Z)."
         },
         "hit_player": {
           "label": "Pemain yang kena",
@@ -4707,7 +4707,7 @@
     },
     "br~heal_give": {
       "title": "Beri item penyembuh",
-      "help": "Memberi pemain perban (+15 sampai 75), medkit (darah penuh), atau minuman energi (+40 selama 10 dtk), sampai batas bawaan.",
+      "help": "Memberi pemain perban (+15 sampai 75), medkit (darah penuh), atau minuman energi (+40 selama 10 dtk), sampai batas yang bisa dibawa.",
       "example": "Saat pemain spawn, “Beri item penyembuh” berjalan.",
       "in": {
         "exec": {
@@ -4805,7 +4805,7 @@
     },
     "br~crate": {
       "title": "Buat peti",
-      "help": "Membuat peti di sebuah entity dengan item-item ini (item loot: ak47@30@60 bandage:2 vest2).",
+      "help": "Membuat peti di entity dengan item-item ini (item loot: ak47@30@60 bandage:2 vest2).",
       "example": "Saat round dimulai, “Buat peti” berjalan dan hasilnya ditampilkan.",
       "in": {
         "exec": {
@@ -4934,7 +4934,7 @@
     },
     "br~kills": {
       "title": "Kill di match",
-      "help": "Kill seorang pemain di round ini (dihitung selama HUD match aktif).",
+      "help": "Kill pemain di round ini (dihitung selama HUD match aktif).",
       "example": "Saat pemain spawn, “Kill di match” dibaca dan ditampilkan di konsol server.",
       "in": {
         "player": {
@@ -4951,7 +4951,7 @@
     },
     "br~drop_in": {
       "title": "Terjunkan",
-      "help": "Menerjunkan pemain dari ketinggian di atas sebuah titik (entity yang dikabelkan ke “Di”, kalau tidak titik pendaratan yang tersebar: penanda br_drop di map); dia jatuh pelan dan tidak kena damage sampai mendarat.",
+      "help": "Menerjunkan pemain dari ketinggian di atas titik (entity yang dikabelkan ke “Di”, kalau tidak titik pendaratan yang tersebar: penanda br_drop di map); dia jatuh pelan dan tidak kena damage sampai mendarat.",
       "example": "Saat pemain spawn, “Terjunkan” berjalan.",
       "in": {
         "exec": {
@@ -5390,7 +5390,7 @@
     },
     "turret~on_placed": {
       "title": "Turret dipasang",
-      "help": "Sebuah turret dipasang.",
+      "help": "Turret dipasang.",
       "example": "“Turret dipasang” menampilkan apa yang diberikannya di konsol server.",
       "out": {
         "then": {
@@ -5488,9 +5488,9 @@
       }
     },
     "game~clock": {
-      "title": "Tanggal dan jam asli",
+      "title": "Tanggal dan jam sekarang",
       "help": "Tanggal dan jam komputer server, sebagai teks (2026-11-13, 21:30, Jumat) dan sebagai detik sejak 1970.",
-      "example": "Saat round dimulai, “Tanggal dan jam asli” dibaca dan ditampilkan di konsol server.",
+      "example": "Saat round dimulai, “Tanggal dan jam sekarang” dibaca dan ditampilkan di konsol server.",
       "out": {
         "text": {
           "label": "Teks",
@@ -5539,7 +5539,7 @@
     },
     "game~team_score": {
       "title": "Skor tim",
-      "help": "Jumlah round yang dimenangkan sebuah tim di map ini (seperti di papan skor).",
+      "help": "Jumlah round yang dimenangkan tim di map ini (seperti di papan skor).",
       "example": "Saat round dimulai, “Skor tim” dibaca dan ditampilkan di konsol server.",
       "out": {
         "out": {
@@ -5978,7 +5978,7 @@
     },
     "world~team_limit": {
       "title": "Batas tim",
-      "help": "Berapa pemain lebih banyak yang boleh dimiliki satu tim (0: tanpa batas). (mp_limitteams)",
+      "help": "Selisih jumlah pemain maksimal satu tim dengan tim lain (0: tanpa batas). (mp_limitteams)",
       "example": "Saat round dimulai, “Batas tim” dibaca dan ditampilkan di konsol server.",
       "out": {
         "out": {
@@ -5989,7 +5989,7 @@
     },
     "world~set_team_limit": {
       "title": "Atur batas tim",
-      "help": "Mengatur berapa pemain lebih banyak yang boleh dimiliki satu tim (0: tanpa batas). (mp_limitteams)",
+      "help": "Mengatur selisih jumlah pemain maksimal satu tim dengan tim lain (0: tanpa batas). (mp_limitteams)",
       "example": "Saat round dimulai, “Atur batas tim” berjalan.",
       "in": {
         "exec": {
@@ -6302,7 +6302,7 @@
     },
     "player~armor": {
       "title": "Armor pemain",
-      "help": "Poin armor seorang pemain.",
+      "help": "Poin armor pemain.",
       "example": "Saat pemain spawn, “Armor pemain” dibaca dan ditampilkan di konsol server.",
       "in": {
         "player": {
@@ -6351,13 +6351,13 @@
         },
         "weapon": {
           "label": "Jenis senjata",
-          "help": "Jenis senjata: sebuah senjata (ak47, awp, knife...)."
+          "help": "Jenis senjata: nama senjata (ak47, awp, knife...)."
         }
       }
     },
     "player~ammo": {
       "title": "Amunisi pemain",
-      "help": "Peluru di magazen senjata yang dipegang, dan peluru cadangannya.",
+      "help": "Peluru di magasin senjata yang dipegang, dan peluru cadangannya.",
       "example": "Saat pemain spawn, “Amunisi pemain” dibaca dan ditampilkan di konsol server.",
       "in": {
         "player": {
@@ -6367,8 +6367,8 @@
       },
       "out": {
         "clip": {
-          "label": "Di magazen",
-          "help": "Di magazen: angka."
+          "label": "Di magasin",
+          "help": "Di magasin: angka."
         },
         "reserve": {
           "label": "Cadangan",
@@ -6620,7 +6620,7 @@
     },
     "player~gravity": {
       "title": "Gravitasi pemain",
-      "help": "Gravitasi milik seorang pemain (1 normal; “Atur gravitasi pemain” mengubahnya).",
+      "help": "Gravitasi milik pemain (1 normal; “Atur gravitasi pemain” mengubahnya).",
       "example": "Saat pemain spawn, “Gravitasi pemain” dibaca dan ditampilkan di konsol server.",
       "in": {
         "player": {
@@ -6654,7 +6654,7 @@
     },
     "player~model": {
       "title": "Model pemain",
-      "help": "Model seorang pemain (“Atur model” mengubahnya).",
+      "help": "Model pemain (“Atur model” mengubahnya).",
       "example": "Saat pemain spawn, “Model pemain” dibaca dan ditampilkan di konsol server.",
       "in": {
         "player": {
@@ -6731,8 +6731,8 @@
           "help": "Kecepatan: posisi atau arah (X, Y, Z). Opsional."
         },
         "transform": {
-          "label": "Transform (pin terpisah menang)",
-          "help": "Transform (pin terpisah menang): transform (posisi, sudut, dan skala). Opsional."
+          "label": "Transform (pin terpisah didahulukan)",
+          "help": "Transform (pin terpisah didahulukan): transform (posisi, sudut, dan skala). Opsional."
         }
       },
       "out": {
@@ -6766,7 +6766,7 @@
     },
     "player~look_at": {
       "title": "Arahkan pandangan",
-      "help": "Memutar pandangan pemain ke arah sebuah entity atau posisi.",
+      "help": "Memutar pandangan pemain ke arah entity atau posisi.",
       "example": "Saat pemain spawn, “Arahkan pandangan” berjalan.",
       "in": {
         "exec": {
@@ -6822,7 +6822,7 @@
     },
     "player~fade": {
       "title": "Warnai layar",
-      "help": "Mengisi layar pemain dengan sebuah warna selama beberapa detik (putih: silau).",
+      "help": "Mengisi layar pemain dengan warna selama beberapa detik (putih: silau).",
       "example": "Saat pemain spawn, “Warnai layar” berjalan.",
       "in": {
         "exec": {
@@ -6978,7 +6978,7 @@
     },
     "player~set_ammo": {
       "title": "Atur amunisi",
-      "help": "Mengatur isi magazen dan peluru cadangan senjata yang dipegang.",
+      "help": "Mengatur isi magasin dan peluru cadangan senjata yang dipegang.",
       "example": "Saat pemain spawn, “Atur amunisi” berjalan.",
       "in": {
         "exec": {
@@ -6989,8 +6989,8 @@
           "help": "Pemainnya. Butuh kabel."
         },
         "clip": {
-          "label": "Magazen",
-          "help": "Magazen: angka. Kosongkan untuk memakai setting node."
+          "label": "Magasin",
+          "help": "Magasin: angka. Kosongkan untuk memakai setting node."
         },
         "reserve": {
           "label": "Cadangan",
@@ -7004,7 +7004,7 @@
       },
       "params": {
         "clip": {
-          "label": "Magazen",
+          "label": "Magasin",
           "help": "Angka dari 0 sampai 200. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "reserve": {
@@ -7229,7 +7229,7 @@
     },
     "player~kick": {
       "title": "Kick",
-      "help": "Meng-kick pemain dari server dengan sebuah alasan. Minta izin dulu kalau dilakukan oleh agen; mode komunitas yang memakainya menampilkan “Bisa meng-kick pemain”. (Ban tetap urusan admin di app: pakai “Beri tahu admin”.)",
+      "help": "Meng-kick pemain dari server dengan alasan. Minta izin dulu kalau dilakukan oleh agen; mode komunitas yang memakainya menampilkan “Bisa meng-kick pemain”. (Ban tetap urusan admin di app: pakai “Beri tahu admin”.)",
       "risk": "Mengeluarkan pemain dari server. Mode komunitas yang punya node ini menampilkan “Bisa meng-kick pemain”, jadi pakai hanya kalau mode memang butuh.",
       "example": "Saat pemain spawn, “Kick” berjalan.",
       "in": {
@@ -7363,7 +7363,7 @@
     },
     "ent~class": {
       "title": "Kelas entity",
-      "help": "Kelas sebuah entity (func_door, ls_creature...).",
+      "help": "Kelas entity (func_door, ls_creature...).",
       "example": "Saat round dimulai, “Kelas entity” dibaca dan ditampilkan di konsol server.",
       "in": {
         "in": {
@@ -7422,8 +7422,8 @@
     },
     "ent~spawn_prop": {
       "title": "Spawn prop",
-      "help": "Sebuah model (models/...mdl, dimuat bersama map) di tempat sebuah entity; padat atau tidak. Kalau tempatnya terhalang (Spawn Collision Handling di Unreal): “Selalu spawn, abaikan tabrakan” (Always Spawn di Unreal: bisa nyangkut); “Coba tempat terdekat, tapi tetap spawn” (Adjust If Possible But Always Spawn); “Coba tempat terdekat, jangan spawn kalau masih terhalang” (Adjust If Possible But Don't Spawn If Colliding); “Jangan spawn kalau terhalang” (Do Not Spawn); atau “Coba lagi tiap N detik, sampai M percobaan” (0: sampai tempatnya kosong). Terdekat artinya dalam “Jarak maks untuk tempat terdekat”; “Dipindah” memberi tahu kalau posisinya digeser. Output: “Lalu” langsung lanjut; “Muncul” begitu bendanya ada, “Gagal” begitu node ini menyerah (dengan coba lagi, keduanya bisa datang belakangan); “Entity”, “Berhasil”, “Dipindah”, dan “Alasan gagal” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) bisa kamu pakai untuk rencana cadangan, misalnya tempat lain. Posisi: “Di entity” (di tempat entity itu, digeser oleh “Offset lokal” menurut arah depan, kanan, dan atas entity itu sendiri; menghadap searah entity itu kalau “Ikuti arah hadap entity” aktif, diputar oleh “Offset rotasi”) atau “Di posisi”. “Rotasi (pitch, yaw, roll)” langsung menentukan arah hadap; “Kecepatan” membuatnya langsung bergerak (benda yang diam lalu jatuh dan meluncur); “Skala” mengatur ukuran model dan sprite. Tabrakan: “Sesuai setting Padat (kotak 32 unit)”, “Tidak ada (bisa ditembus)”, “Kotak, hanya pemain”, atau “Kotak, pemain dan peluru”: kotak seukuran model itu sendiri. Saat game berjalan, kedua jenis kotak juga menahan peluru (engine tidak punya solid khusus pemain untuk entity; di editor map, “hanya pemain” adalah brush CLIP yang tak terlihat).",
-      "more": "Menaruh model di dunia di tempat sebuah entity. Model dimuat saat map dimuat, jadi harus berupa file yang dimiliki server dan para pemain.",
+      "help": "Model (models/...mdl, dimuat bersama map) di tempat entity; padat atau tidak. Kalau tempatnya terhalang (Spawn Collision Handling di Unreal): “Selalu spawn, abaikan tabrakan” (Always Spawn di Unreal: bisa nyangkut); “Coba tempat terdekat, tapi tetap spawn” (Adjust If Possible But Always Spawn); “Coba tempat terdekat, jangan spawn kalau masih terhalang” (Adjust If Possible But Don't Spawn If Colliding); “Jangan spawn kalau terhalang” (Do Not Spawn); atau “Coba lagi tiap N detik, sampai M percobaan” (0: sampai tempatnya kosong). Terdekat artinya dalam “Jarak maks untuk tempat terdekat”; “Dipindah” memberi tahu kalau posisinya digeser. Output: “Lalu” langsung lanjut; “Muncul” begitu bendanya ada, “Gagal” begitu node ini menyerah (dengan coba lagi, keduanya bisa datang belakangan); “Entity”, “Berhasil”, “Dipindah”, dan “Alasan gagal” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) bisa kamu pakai untuk rencana cadangan, misalnya tempat lain. Posisi: “Di entity” (di tempat entity itu, digeser oleh “Offset lokal” menurut arah depan, kanan, dan atas entity itu sendiri; menghadap searah entity itu kalau “Ikuti arah hadap entity” aktif, diputar oleh “Offset rotasi”) atau “Di posisi”. “Rotasi (pitch, yaw, roll)” langsung menentukan arah hadap; “Kecepatan” membuatnya langsung bergerak (benda yang diam lalu jatuh dan meluncur); “Skala” mengatur ukuran model dan sprite. Tabrakan: “Sesuai setting Padat (kotak 32 unit)”, “Tidak ada (bisa ditembus)”, “Kotak, hanya pemain”, atau “Kotak, pemain dan peluru”: kotak seukuran model itu sendiri. Saat game berjalan, kedua jenis kotak juga menahan peluru (engine tidak punya solid khusus pemain untuk entity; di editor map, “hanya pemain” adalah brush CLIP yang tak terlihat).",
+      "more": "Menaruh model di dunia di tempat entity. Model dimuat saat map dimuat, jadi harus berupa file yang dimiliki server dan para pemain.",
       "risk": "Tiap prop adalah entity; game punya batas (sekitar 900). Hapus prop yang sudah tidak dibutuhkan.",
       "example": "Saat round dimulai, “Spawn prop” berjalan dan hasilnya ditampilkan.",
       "in": {
@@ -7546,7 +7546,7 @@
     },
     "ent~remove": {
       "title": "Hapus entity",
-      "help": "Menghapus entity (tidak pernah pemain).",
+      "help": "Menghapus entity (pemain tidak bisa dihapus).",
       "risk": "Menghapus entity map yang dibutuhkan game (spawn, bombsite, buy zone) bisa merusak round.",
       "example": "Saat round dimulai, “Hapus entity” berjalan.",
       "in": {
@@ -7637,7 +7637,7 @@
     },
     "fx~explosion": {
       "title": "Ledakan",
-      "help": "Ledakan di sebuah posisi: tampilan dan suaranya, plus damage ke pemain dalam radius (0: tanpa damage).",
+      "help": "Ledakan di posisi: tampilan dan suaranya, plus damage ke pemain dalam radius (0: tanpa damage).",
       "risk": "Dengan damage, ledakan bisa membunuh pemain, dan kematian itu dihitung sebagai dibunuh dunia.",
       "example": "Saat round dimulai, “Ledakan” berjalan.",
       "in": {
@@ -7715,7 +7715,7 @@
     },
     "fx~sound_at": {
       "title": "Putar suara di posisi (lama)",
-      "help": "Suara (sound/...wav, dimuat bersama map) yang terdengar di sekitar sebuah posisi. Sudah digantikan “Putar suara di lokasi” (volume, nada, falloff); yang ini masih jalan.",
+      "help": "Suara (sound/...wav, dimuat bersama map) yang terdengar di sekitar posisi. Sudah digantikan “Putar suara di lokasi” (volume, nada, falloff); yang ini masih jalan.",
       "example": "Saat round dimulai, “Putar suara di posisi (lama)” berjalan.",
       "in": {
         "exec": {
@@ -7802,7 +7802,7 @@
     },
     "msg~status_icon": {
       "title": "Ikon status",
-      "help": "Menampilkan, mengedipkan, atau menyembunyikan salah satu ikon status HUD bawaan game (troli buy zone, C4, defuser, zona penyelamatan...) untuk satu pemain atau semua orang (tanpa “Pemain”), dengan sebuah warna. Hanya ikon yang dimiliki game semua pemain (hud.txt-nya): untuk gambarmu sendiri pakai “Penanda objektif” atau “Tampilkan teks HUD”. “Sampai mati”: hilang saat dia mati atau keluar.",
+      "help": "Menampilkan, mengedipkan, atau menyembunyikan salah satu ikon status HUD bawaan game (troli buy zone, C4, defuser, zona penyelamatan...) untuk satu pemain atau semua orang (tanpa “Pemain”), dengan warna. Hanya ikon yang dimiliki game semua pemain (hud.txt-nya): untuk gambarmu sendiri pakai “Penanda objektif” atau “Tampilkan teks HUD”. “Sampai mati”: hilang saat dia mati atau keluar.",
       "example": "Saat round dimulai, “Ikon status” berjalan.",
       "in": {
         "exec": {
@@ -7883,7 +7883,7 @@
     },
     "fx~marker": {
       "title": "Penanda objektif",
-      "help": "Sprite yang melayang di atas sebuah entity (yang dikabelkan ke “Ikuti”: pemain, NPC, benda interaktif, komponen; sprite-nya ikut bergerak) atau di sebuah posisi, untuk semua orang, satu tim, atau satu pemain. Sprite-nya bisa milik game (sprites/arrow1.spr) atau milikmu sendiri (sprites/...spr: ikut bersama mode, seperti file-file lainnya). Hapus dengan “Hapus penanda”; penanda hilang sendiri kalau yang diikutinya sudah tidak ada.",
+      "help": "Sprite yang melayang di atas entity (yang dikabelkan ke “Ikuti”: pemain, NPC, benda interaktif, komponen; sprite-nya ikut bergerak) atau di posisi, untuk semua orang, satu tim, atau satu pemain. Sprite-nya bisa milik game (sprites/arrow1.spr) atau milikmu sendiri (sprites/...spr: ikut bersama mode, seperti file-file lainnya). Hapus dengan “Hapus penanda”; penanda hilang sendiri kalau yang diikutinya sudah tidak ada.",
       "example": "Saat round dimulai, “Penanda objektif” berjalan.",
       "in": {
         "exec": {
@@ -8051,7 +8051,7 @@
     },
     "fun~extinguish": {
       "title": "Padamkan api",
-      "help": "Memadamkan pemain yang terkena “Bakar”.",
+      "help": "Memadamkan api pada pemain yang terkena “Bakar”.",
       "example": "Saat pemain spawn, “Padamkan api” berjalan.",
       "in": {
         "exec": {
@@ -8118,9 +8118,9 @@
       }
     },
     "fun~burst": {
-      "title": "Ledakan efek",
-      "help": "Semburan efek di sebuah posisi atau entity: percikan api, asap, darah, kembang api, implosi, ledakan tar, kilat teleport, cipratan lava, atau kilat berwarna. “Jumlah” mengulanginya (sampai 10); “Warna” untuk kembang api dan kilat.",
-      "example": "Saat round dimulai, “Ledakan efek” berjalan.",
+      "title": "Semburan efek",
+      "help": "Semburan efek di posisi atau entity: percikan api, asap, darah, kembang api, implosi, ledakan tar, kilat teleport, cipratan lava, atau kilat berwarna. “Jumlah” mengulanginya (sampai 10); “Warna” untuk kembang api dan kilat.",
+      "example": "Saat round dimulai, “Semburan efek” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -8295,7 +8295,7 @@
     },
     "fun~view_from": {
       "title": "Lihat dari",
-      "help": "Pandangan sinematik: pemain yang dipilih (yang dikabelkan, satu tim, atau semua; masing-masing dapat kamera sendiri) melihat dari sebuah posisi dan sudut, atau dari sebuah entity (mengikutinya, “Offset di atas” entity itu), selama beberapa detik (0: sampai “Kembalikan pandangan”). “Lihat ke”: entity atau posisi yang terus dituju kamera (sudutnya dihitung otomatis, menggantikan “Sudut”). “Pindah ke”: kamera meluncur ke sana selama “Waktu pindah”. “Bingkai percakapan”: dengan pemain yang dikabelkan dan NPC di “Lihat ke”, kamera berdiri di samping keduanya, menatap NPC (untuk “Ucap dan pilih”); “Sampai percakapan selesai” mengembalikan pandangan saat percakapan berakhir. Kematian, keluar, dan round baru mengembalikan pandangan dengan sendirinya. Bekukan: mereka tidak bisa bergerak atau menembak selama itu. trigger_camera milik map tetap jalan.",
+      "help": "Pandangan sinematik: pemain yang dipilih (yang dikabelkan, satu tim, atau semua; masing-masing dapat kamera sendiri) melihat dari posisi dan sudut, atau dari entity (mengikutinya, “Offset di atas” entity itu), selama beberapa detik (0: sampai “Kembalikan pandangan”). “Lihat ke”: entity atau posisi yang terus dituju kamera (sudutnya dihitung otomatis, menggantikan “Sudut”). “Pindah ke”: kamera meluncur ke sana selama “Waktu pindah”. “Arahkan ke percakapan”: dengan pemain yang dikabelkan dan NPC di “Lihat ke”, kamera berdiri di samping keduanya, menatap NPC (untuk “Ucap dan pilih”); “Sampai percakapan selesai” mengembalikan pandangan saat percakapan berakhir. Kematian, keluar, dan round baru mengembalikan pandangan dengan sendirinya. Bekukan: mereka tidak bisa bergerak atau menembak selama itu. trigger_camera milik map tetap jalan.",
       "example": "Saat round dimulai, “Lihat dari” berjalan.",
       "in": {
         "exec": {
@@ -8367,7 +8367,7 @@
           "help": "Aktif atau nonaktif."
         },
         "frame": {
-          "label": "Bingkai percakapan",
+          "label": "Arahkan ke percakapan",
           "help": "Aktif atau nonaktif."
         },
         "talk": {
@@ -8440,11 +8440,11 @@
       "out": {
         "ok": {
           "label": "Berhasil",
-          "help": "Berjalan kalau memang begitu."
+          "help": "Berjalan kalau entity-nya memang cocok."
         },
         "fail": {
           "label": "Gagal",
-          "help": "Berjalan kalau bukan."
+          "help": "Berjalan kalau entity-nya tidak cocok."
         },
         "out": {
           "label": "Pemain",
@@ -8468,11 +8468,11 @@
       "out": {
         "ok": {
           "label": "Berhasil",
-          "help": "Berjalan kalau memang begitu."
+          "help": "Berjalan kalau entity-nya memang cocok."
         },
         "fail": {
           "label": "Gagal",
-          "help": "Berjalan kalau bukan."
+          "help": "Berjalan kalau entity-nya tidak cocok."
         },
         "out": {
           "label": "Makhluk",
@@ -8799,9 +8799,9 @@
       }
     },
     "event~reloaded": {
-      "title": "Reload",
+      "title": "Pemain reload",
       "help": "Berjalan saat pemain mulai reload.",
-      "example": "“Reload” menampilkan apa yang diberikannya di konsol server.",
+      "example": "“Pemain reload” menampilkan apa yang diberikannya di konsol server.",
       "out": {
         "then": {
           "help": "Lanjut setelah selesai."
@@ -8831,9 +8831,9 @@
       }
     },
     "event~vip_escaped": {
-      "title": "VIP kabur",
-      "help": "Berjalan saat VIP berhasil kabur.",
-      "example": "“VIP kabur” menampilkan apa yang diberikannya di konsol server.",
+      "title": "VIP lolos",
+      "help": "Berjalan saat VIP berhasil lolos.",
+      "example": "“VIP lolos” menampilkan apa yang diberikannya di konsol server.",
       "out": {
         "then": {
           "help": "Lanjut setelah selesai."
@@ -8968,7 +8968,7 @@
     },
     "bots~tag": {
       "title": "Bot: tag",
-      "help": "Memberi pemain sebuah tag (skuad, tugas) supaya node Bot lain bisa menyebut mereka semua sekaligus.",
+      "help": "Memberi pemain tag (skuad, tugas) supaya node Bot lain bisa menyebut mereka semua sekaligus.",
       "example": "Saat pemain spawn, “Bot: tag” berjalan.",
       "in": {
         "exec": {
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Bot: tujuan",
-      "help": "Memberi bot sesuatu untuk dilakukan di sebuah entity: bertahan atau merebutnya, memakainya (tahan USE), menjarah isinya, atau pergi dan bertahan di sana, dengan prioritas (0-100), selama beberapa detik, dalam radius tertentu. Pengaruh kepribadian: 0 mereka patuh persis; 50 seperti biasa; 100 kepribadian dan skill tiap bot yang menentukan (bot yang hati-hati bisa menolak tugas berisiko, yang lambat mulai lebih belakangan).",
+      "help": "Memberi bot sesuatu untuk dilakukan di entity: bertahan atau merebutnya, memakainya (tahan USE), menjarah isinya, atau pergi dan bertahan di sana, dengan prioritas (0-100), selama beberapa detik, dalam radius tertentu. Pengaruh kepribadian: 0 mereka patuh persis; 50 seperti biasa; 100 kepribadian dan skill tiap bot yang menentukan (bot yang hati-hati bisa menolak tugas berisiko, yang lambat mulai lebih belakangan).",
       "example": "Saat round dimulai, “Bot: tujuan” berjalan.",
       "in": {
         "exec": {
@@ -9200,7 +9200,7 @@
     },
     "bots~offer": {
       "title": "Bot: tawaran",
-      "help": "Memberi tahu bot ada sesuatu di sini yang bisa dibeli atau dipakai dengan harga tertentu (perk, meja upgrade, kotak misteri, jebakan, titik turret); mereka mengambilnya seperti orang biasa, kalau uangnya cukup dan suasana tenang. Pengaruh kepribadian: 0 mereka patuh persis; 50 seperti biasa; 100 kepribadian dan skill tiap bot yang menentukan (bot yang hati-hati bisa menolak tugas berisiko, yang lambat mulai lebih belakangan).",
+      "help": "Memberi tahu bot ada sesuatu di sini yang bisa dibeli atau dipakai dengan harga tertentu (perk, meja upgrade, kotak misteri, jebakan, titik turret); mereka mengambilnya seperti pemain manusia, kalau uangnya cukup dan suasana tenang. Pengaruh kepribadian: 0 mereka patuh persis; 50 seperti biasa; 100 kepribadian dan skill tiap bot yang menentukan (bot yang hati-hati bisa menolak tugas berisiko, yang lambat mulai lebih belakangan).",
       "example": "Saat round dimulai, “Bot: tawaran” berjalan.",
       "in": {
         "exec": {
@@ -9273,7 +9273,7 @@
     },
     "bots~offer_clear": {
       "title": "Bot: hapus tawaran",
-      "help": "Menarik kembali sebuah tawaran (sudah dibeli atau habis), atau semuanya.",
+      "help": "Menarik kembali tawaran (sudah dibeli atau habis), atau semuanya.",
       "example": "Saat round dimulai, “Bot: hapus tawaran” berjalan.",
       "in": {
         "exec": {
@@ -9371,7 +9371,7 @@
     },
     "bot~follow": {
       "title": "Bot ikuti",
-      "help": "Membuat bot mengikuti seorang pemain selama beberapa detik. Pengaruh kepribadian: 0 mereka patuh persis; 50 seperti biasa; 100 kepribadian dan skill tiap bot yang menentukan (bot yang hati-hati bisa menolak tugas berisiko, yang lambat mulai lebih belakangan).",
+      "help": "Membuat bot mengikuti pemain selama beberapa detik. Pengaruh kepribadian: 0 mereka patuh persis; 50 seperti biasa; 100 kepribadian dan skill tiap bot yang menentukan (bot yang hati-hati bisa menolak tugas berisiko, yang lambat mulai lebih belakangan).",
       "example": "Saat pemain spawn, “Bot ikuti” berjalan.",
       "in": {
         "exec": {
@@ -9408,7 +9408,7 @@
     },
     "bot~skill": {
       "title": "Watak bot",
-      "help": "Watak bot, seperti yang dimainkan otak bot: Skill, Agresi, Kerja tim, dan Keserakahan (0-100) serta gaya mainnya (rusher, lurker, hati-hati, camper...). Manusia membaca 0 dan kosong.",
+      "help": "Watak bot, seperti yang dimainkan otak bot: Skill, Agresi, Kerja tim, dan Keserakahan (0-100) serta gaya mainnya (rusher, lurker, hati-hati, camper...). Untuk pemain manusia hasilnya 0 dan kosong.",
       "example": "Saat pemain spawn, “Watak bot” dibaca dan ditampilkan di konsol server.",
       "in": {
         "bot": {
@@ -9650,7 +9650,7 @@
     },
     "comp~drop_call": {
       "title": "Panggil supply drop",
-      "help": "Memanggil supply drop ke sebuah entity (yang dikabelkan ke “Di”, atau yang punya nama ini).",
+      "help": "Memanggil supply drop ke entity (yang dikabelkan ke “Di”, atau yang punya nama ini).",
       "example": "Saat round dimulai, “Panggil supply drop” berjalan.",
       "in": {
         "exec": {
@@ -9674,9 +9674,9 @@
       }
     },
     "creature~count": {
-      "title": "Makhluk hidup",
+      "title": "Jumlah makhluk hidup",
       "help": "Berapa makhluk yang masih hidup.",
-      "example": "Saat round dimulai, “Makhluk hidup” dibaca dan ditampilkan di konsol server.",
+      "example": "Saat round dimulai, “Jumlah makhluk hidup” dibaca dan ditampilkan di konsol server.",
       "out": {
         "out": {
           "label": "Hidup",
@@ -9857,9 +9857,9 @@
       }
     },
     "comp~revive_pay": {
-      "title": "Bayaran bangkitkan",
+      "title": "Bayaran membangkitkan",
       "help": "Uang untuk membangkitkan teman setim (pemain terkapar milik komponen: Last Stand, Battle Royale), sekali per terkapar, tidak pernah untuk membangkitkan diri sendiri; bot juga dapat. 0: nonaktif.",
-      "example": "Saat round dimulai, “Bayaran bangkitkan” berjalan.",
+      "example": "Saat round dimulai, “Bayaran membangkitkan” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -9932,7 +9932,7 @@
     },
     "squad~set": {
       "title": "Atur skuad",
-      "help": "Memasukkan pemain ke sebuah skuad (1 sampai 32; 0 tanpa skuad). Anggota skuad dianggap satu pihak oleh bot, dan tidak bisa saling melukai kecuali friendly fire skuad aktif.",
+      "help": "Memasukkan pemain ke skuad (1 sampai 32; 0 tanpa skuad). Anggota skuad dianggap satu pihak oleh bot, dan tidak bisa saling melukai kecuali friendly fire skuad aktif.",
       "example": "Saat pemain spawn, “Atur skuad” berjalan.",
       "in": {
         "exec": {
@@ -10126,9 +10126,9 @@
       }
     },
     "save~add": {
-      "title": "Tambah ke tersimpan",
+      "title": "Tambah ke nilai tersimpan",
       "help": "Menambah angka yang tersimpan (minus berarti mengurangi).",
-      "example": "Saat pemain spawn, “Tambah ke tersimpan” berjalan.",
+      "example": "Saat pemain spawn, “Tambah ke nilai tersimpan” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -10302,7 +10302,7 @@
     },
     "fn~call": {
       "title": "Panggil",
-      "help": "Menjalankan sebuah fungsi (dengan graph-nya sendiri), lalu lanjut dengan output-nya.",
+      "help": "Menjalankan fungsi (dengan graph-nya sendiri), lalu lanjut dengan output-nya.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -10340,7 +10340,7 @@
     },
     "macro~use": {
       "title": "Macro",
-      "help": "Graph sebuah macro, disalin ke sini saat mode dibuat.",
+      "help": "Graph macro, disalin ke sini saat mode dibuat.",
       "params": {
         "macro": {
           "label": "Macro",
@@ -10538,9 +10538,9 @@
       }
     },
     "flow~for_loop_break": {
-      "title": "Loop for dengan hentikan",
+      "title": "Loop for dengan break",
       "help": "“Loop for” yang berhenti lebih awal saat ada alur masuk ke “Hentikan”.",
-      "example": "Saat round dimulai, “Loop for dengan hentikan” berjalan dan hasilnya ditampilkan.",
+      "example": "Saat round dimulai, “Loop for dengan break” berjalan dan hasilnya ditampilkan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -10783,7 +10783,7 @@
     },
     "timer~by_function": {
       "title": "Atur timer lewat fungsi",
-      "help": "Menjalankan sebuah fungsi (dengan graph-nya sendiri) setelah beberapa detik, berulang-ulang kalau “Berulang” aktif. Input-nya tidak dapat apa-apa (0, kosong).",
+      "help": "Menjalankan fungsi (dengan graph-nya sendiri) setelah beberapa detik, berulang-ulang kalau “Berulang” aktif. Input-nya tidak dapat apa-apa (0, kosong).",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -10919,7 +10919,7 @@
       }
     },
     "creature~of_type": {
-      "title": "Makhluk berjenis",
+      "title": "Makhluk dari jenis",
       "help": "Semua makhluk hidup dari satu jenis (kosong: apa saja), sebagai array. Menelusuri semuanya tiap kali: simpan di variabel, jangan di dalam loop.",
       "out": {
         "out": {
@@ -10936,7 +10936,7 @@
     },
     "creature~nearest": {
       "title": "Makhluk terdekat",
-      "help": "Makhluk hidup yang paling dekat ke sebuah titik atau entity (pemain, gerbang), dari satu jenis atau apa saja; kosong kalau tidak ada.",
+      "help": "Makhluk hidup yang paling dekat ke titik atau entity (pemain, gerbang), dari satu jenis atau apa saja; kosong kalau tidak ada.",
       "example": "Saat round dimulai, “Makhluk terdekat” dibaca dan ditampilkan di konsol server.",
       "in": {
         "pos": {
@@ -10963,7 +10963,7 @@
     },
     "creature~type": {
       "title": "Jenis makhluk",
-      "help": "Jenis sebuah makhluk (zombie, runner...); kosong untuk yang lain.",
+      "help": "Jenis makhluk (zombie, runner...); kosong untuk yang lain.",
       "example": "Saat round dimulai, “Jenis makhluk” dibaca dan ditampilkan di konsol server.",
       "in": {
         "creature": {
@@ -10997,7 +10997,7 @@
     },
     "creature~can_see": {
       "title": "Bisa melihat?",
-      "help": "Apakah ada garis pandang bebas dari mata makhluk ke seorang pemain atau entity?",
+      "help": "Apakah ada garis pandang bebas dari mata makhluk ke pemain atau entity?",
       "example": "Saat round dimulai, “Bisa melihat?” dibaca dan ditampilkan di konsol server.",
       "in": {
         "creature": {
@@ -11018,7 +11018,7 @@
     },
     "creature~go_to": {
       "title": "Makhluk: pergi ke",
-      "help": "Menyuruh makhluk pergi ke sebuah tempat: entity yang dikabelkan (pemain, entity penanda), sebuah titik, atau entity dengan nama ini. Lalu: “Jaga di sana” (diam dan bertarung di sana) atau “Lanjut memburu” (kembali memburu setelah sampai).",
+      "help": "Menyuruh makhluk pergi ke tempat: entity yang dikabelkan (pemain, entity penanda), titik, atau entity dengan nama ini. Lalu: “Jaga di sana” (diam dan bertarung di sana) atau “Lanjut memburu” (kembali memburu setelah sampai).",
       "example": "Saat round dimulai, “Makhluk: pergi ke” berjalan.",
       "in": {
         "exec": {
@@ -11059,7 +11059,7 @@
     },
     "creature~attack": {
       "title": "Makhluk: serang",
-      "help": "Membuat makhluk mengejar seorang pemain atau entity (gerbang, turret) sampai sasarannya hilang.",
+      "help": "Membuat makhluk mengejar pemain atau entity (gerbang, turret) sampai sasarannya hilang.",
       "example": "Saat round dimulai, “Makhluk: serang” berjalan.",
       "in": {
         "exec": {
@@ -11216,7 +11216,7 @@
     },
     "creature~flee_to": {
       "title": "Makhluk: kabur ke",
-      "help": "Membuat makhluk lari ke sebuah tempat (entity yang dikabelkan, sebuah titik, atau entity dengan nama ini).",
+      "help": "Membuat makhluk lari ke tempat (entity yang dikabelkan, titik, atau entity dengan nama ini).",
       "example": "Saat round dimulai, “Makhluk: kabur ke” berjalan.",
       "in": {
         "exec": {
@@ -11488,7 +11488,7 @@
     "timeline~play": {
       "title": "Timeline",
       "help": "Memutar Timeline (“Mode-ku”, “Timeline”): nilai yang berubah seiring waktu (angka, posisi, warna) dan event pada saat tertentu. “Update” berjalan tiap tick selama diputar; “Selesai” di akhir. Di fungsi dengan input Pemain, tiap pemain punya Timeline sendiri. Klik dua kali untuk mengedit track-nya.",
-      "more": "Tiap key menentukan cara track menuju key berikutnya: Linear, Constant (loncat), Ease In, Ease Out, Ease In-Out, atau Custom, di mana kamu menyeret handle tangent key untuk membentuk kurvanya (Alt menyeret satu sisi; Auto tangents mengembalikannya). Plugin menghitung kurvanya dengan beberapa perkalian tiap tick, tanpa tabel.",
+      "more": "Tiap key menentukan cara track menuju key berikutnya: Linear, Constant (loncat), Ease In, Ease Out, Ease In-Out, atau Custom, yang kurvanya kamu bentuk dengan menyeret handle tangent key (Alt menyeret satu sisi; Auto tangents mengembalikannya). Plugin menghitung kurvanya dengan beberapa perkalian tiap tick, tanpa tabel.",
       "cost": "Timeline di fungsi dengan input Pemain berjalan sekali per pemain: sampai 32 salinan, masing-masing berdetak 20 kali per detik dengan Tick bawaan.",
       "in": {
         "exec": {
@@ -11735,7 +11735,7 @@
       "in": {
         "a": {
           "label": "Masuk",
-          "help": "Masuk: angka. Kosongkan untuk memakai setting node."
+          "help": "Input: angka. Kosongkan untuk memakai setting node."
         }
       },
       "out": {
@@ -11880,7 +11880,7 @@
     },
     "math~number": {
       "title": "Angka",
-      "help": "Sebuah angka.",
+      "help": "Angka.",
       "example": "Saat round dimulai, “Angka” dibaca dan ditampilkan di konsol server.",
       "out": {
         "out": {
@@ -12041,7 +12041,7 @@
     },
     "text~from": {
       "title": "Ke teks",
-      "help": "Sebuah nilai sebagai teks: angka, nama pemain, vektor, nama enum...",
+      "help": "Nilai sebagai teks: angka, nama pemain, vektor, nama enum...",
       "in": {
         "a": {
           "label": "Nilai",
@@ -12113,7 +12113,7 @@
     },
     "marker~get": {
       "title": "Key penanda",
-      "help": "Key yang diatur map pada sebuah penanda (bawaan kit kalau map tidak mengisinya), sebagai teks dan sebagai angka.",
+      "help": "Key yang diatur map pada penanda (bawaan kit kalau map tidak mengisinya), sebagai teks dan sebagai angka.",
       "example": "Saat round dimulai, “Key penanda” dibaca dan ditampilkan di konsol server.",
       "in": {
         "in": {
@@ -12212,7 +12212,7 @@
     },
     "vec~break": {
       "title": "Pecah vektor",
-      "help": "X, Y, dan Z sebuah vektor.",
+      "help": "X, Y, dan Z vektor.",
       "example": "Saat round dimulai, “Pecah vektor” dibaca dan ditampilkan di konsol server.",
       "in": {
         "in": {
@@ -12268,7 +12268,7 @@
     },
     "vec~scale": {
       "title": "Skalakan vektor",
-      "help": "Mengalikan vektor dengan sebuah angka (membuatnya lebih panjang atau pendek).",
+      "help": "Mengalikan vektor dengan angka (membuatnya lebih panjang atau pendek).",
       "example": "Saat round dimulai, “Skalakan vektor” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
@@ -12295,7 +12295,7 @@
     },
     "vec~length": {
       "title": "Panjang vektor",
-      "help": "Seberapa panjang sebuah vektor.",
+      "help": "Seberapa panjang vektor.",
       "example": "Saat round dimulai, “Panjang vektor” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
@@ -12446,7 +12446,7 @@
     },
     "ent~position": {
       "title": "Ambil posisi entity",
-      "help": "Di mana sebuah entity berada (pemain, makhluk, prop; tengah brush entity).",
+      "help": "Di mana entity berada (pemain, makhluk, prop; tengah brush entity).",
       "example": "Saat round dimulai, “Ambil posisi entity” dibaca dan ditampilkan di konsol server.",
       "in": {
         "in": {
@@ -12538,7 +12538,7 @@
     },
     "vec~entity": {
       "title": "Posisi entity",
-      "help": "Di mana sebuah entity berada (tengah brush entity).",
+      "help": "Di mana entity berada (tengah brush entity).",
       "example": "Saat round dimulai, “Posisi entity” dibaca dan ditampilkan di konsol server.",
       "in": {
         "in": {
@@ -12555,7 +12555,7 @@
     },
     "player~set_position": {
       "title": "Atur posisi",
-      "help": "Memindahkan pemain yang hidup ke sebuah posisi (pilih tempat yang muat).",
+      "help": "Memindahkan pemain yang hidup ke posisi (pilih tempat yang muat).",
       "example": "Saat pemain spawn, “Atur posisi” berjalan.",
       "in": {
         "exec": {
@@ -12620,7 +12620,7 @@
     },
     "struct~break": {
       "title": "Pecah struct",
-      "help": "Field-field sebuah struct, masing-masing satu nilai (angka, teks, warna, file, entity atau handle, enum...).",
+      "help": "Field-field struct, masing-masing satu nilai (angka, teks, warna, file, entity atau handle, enum...).",
       "in": {
         "in": {
           "label": "Struct",
@@ -12667,7 +12667,7 @@
     },
     "enum~value": {
       "title": "Nilai enum",
-      "help": "Salah satu nilai sebuah enum.",
+      "help": "Salah satu nilai enum.",
       "out": {
         "out": {
           "label": "Nilai",
@@ -12687,7 +12687,7 @@
     },
     "enum~to_number": {
       "title": "Enum ke angka",
-      "help": "Angka dari sebuah nilai enum (yang pertama 0).",
+      "help": "Angka dari nilai enum (yang pertama 0).",
       "in": {
         "in": {
           "label": "Nilai",
@@ -12794,7 +12794,7 @@
     },
     "array~insert": {
       "title": "Sisipkan",
-      "help": "Menyisipkan elemen di sebuah indeks (sisanya bergeser naik).",
+      "help": "Menyisipkan elemen di indeks (sisanya bergeser naik).",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -12862,7 +12862,7 @@
     },
     "array~remove_index": {
       "title": "Hapus indeks",
-      "help": "Mengeluarkan elemen di sebuah indeks.",
+      "help": "Mengeluarkan elemen di indeks.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -12894,7 +12894,7 @@
     },
     "array~set": {
       "title": "Atur elemen array",
-      "help": "Mengubah elemen di sebuah indeks (tidak terjadi apa-apa kalau lewat dari ujung).",
+      "help": "Mengubah elemen di indeks (tidak terjadi apa-apa kalau lewat dari ujung).",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -13010,7 +13010,7 @@
     },
     "array~get": {
       "title": "Ambil",
-      "help": "Elemen di sebuah indeks (kosong, 0, atau teks kosong kalau lewat dari ujung).",
+      "help": "Elemen di indeks (kosong, 0, atau teks kosong kalau lewat dari ujung).",
       "in": {
         "array": {
           "label": "Array",
@@ -13136,7 +13136,7 @@
     },
     "map~add": {
       "title": "Map: tambah",
-      "help": "Memasukkan nilai ke map (kunci → nilai) di bawah sebuah kunci (menggantikan yang sebelumnya).",
+      "help": "Memasukkan nilai ke map (kunci → nilai) di bawah kunci (menggantikan yang sebelumnya).",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -13177,7 +13177,7 @@
     },
     "map~remove": {
       "title": "Map: hapus",
-      "help": "Mengeluarkan sebuah kunci (dan nilainya) dari map (kunci → nilai).",
+      "help": "Mengeluarkan kunci (dan nilainya) dari map (kunci → nilai).",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -13247,7 +13247,7 @@
     },
     "map~find": {
       "title": "Map: cari",
-      "help": "Nilai di bawah sebuah kunci, dan apakah kuncinya ada.",
+      "help": "Nilai di bawah kunci, dan apakah kuncinya ada.",
       "in": {
         "map": {
           "label": "Map",
@@ -13428,7 +13428,7 @@
     },
     "eng~hide_hud": {
       "title": "Sembunyikan bagian HUD",
-      "help": "Menyembunyikan bagian HUD seorang pemain (atau semua orang): crosshair, uang, timer round, radar dengan darah dan armor (satu tombol di game), panel senjata dan amunisi, ikon senter. Kalau tidak ada yang dicentang, semuanya tampil lagi. Tetap bertahan walau game menggambar ulang HUD; “Kembali normal saat mati/respawn” mengakhirinya di saat itu.",
+      "help": "Menyembunyikan bagian HUD pemain (atau semua orang): crosshair, uang, timer round, radar dengan darah dan armor (satu saklar di game), panel senjata dan amunisi, ikon senter. Kalau tidak ada yang dicentang, semuanya tampil lagi. Tetap bertahan walau game menggambar ulang HUD; “Kembali normal saat mati/respawn” mengakhirinya di saat itu.",
       "more": "Memakai saklar HUD bawaan game (HideWeapon), jadi tidak ada biaya selama aktif. Radar, darah, dan armor adalah satu saklar di Counter-Strike. HUD milik penonton tidak disentuh.",
       "example": "Saat round dimulai, “Sembunyikan bagian HUD” berjalan.",
       "in": {
@@ -13478,7 +13478,7 @@
     },
     "eng~fov": {
       "title": "Atur FOV",
-      "help": "Seberapa lebar pandangan seorang pemain (atau semua orang): 90 itu normal, lebih kecil berarti zoom in, lebih besar jadi fish-eye. Scope sniper tetap bisa zoom lalu kembali ke nilai ini. “Kembali normal saat mati/respawn” mengembalikan 90 di saat itu.",
+      "help": "Seberapa lebar pandangan pemain (atau semua orang): 90 itu normal, lebih kecil berarti zoom in, lebih besar jadi fish-eye. Scope sniper tetap bisa zoom lalu kembali ke nilai ini. “Kembali normal saat mati/respawn” mengembalikan 90 di saat itu.",
       "more": "Scope tetap jalan: sniper zoom in lalu kembali ke FOV ini. Pandangan yang sangat lebar atau sangat sempit bisa bikin pusing; jaga di antara 60 dan 120 untuk main lama.",
       "example": "Saat round dimulai, “Atur FOV” berjalan.",
       "in": {
@@ -13844,7 +13844,7 @@
     "in~pressed": {
       "title": "Pemain menekan tombol game",
       "help": "Berjalan saat pemain menekan (atau melepas) tombol yang dikenal game: tembak, klik kanan, use, lompat, jongkok, reload, jalan, atau tombol gerak. Datang bersama ping pemain, seperti semua yang dia lakukan. “Hanya pemain ini”: kabelkan pemain (dari variabel) untuk mendengarkan satu pemain saja. “Termasuk bot”: bot juga menekan tombol.",
-      "more": "Bekerja sama di game kamu sendiri, listen server, dan dedicated server Linux: server melihat tombol saat game pemain mengirimnya, jadi datang bersama ping-nya (tekanan pemain dengan ping 100 ms muncul sekitar 100 ms setelah dia menekan). Hanya tombol yang dimiliki game: tembak, klik kanan, use, lompat, jongkok, reload, jalan, dan tombol gerak. Untuk tombol lain, pakai “Perintah pemain” (pemain mem-bind tombolnya ke perintah itu). “Termasuk bot”: bot juga menekan tombol (aktif secara bawaan); hapus centangnya untuk hal yang hanya boleh dipicu manusia.",
+      "more": "Cara kerjanya sama di game kamu sendiri, listen server, dan dedicated server Linux: server melihat tombol saat game pemain mengirimnya, jadi datang bersama ping-nya (tekanan pemain dengan ping 100 ms muncul sekitar 100 ms setelah dia menekan). Hanya tombol yang dimiliki game: tembak, klik kanan, use, lompat, jongkok, reload, jalan, dan tombol gerak. Untuk tombol lain, pakai “Perintah pemain” (pemain mem-bind tombolnya ke perintah itu). “Termasuk bot”: bot juga menekan tombol (aktif secara bawaan); hapus centangnya untuk hal yang hanya boleh dipicu manusia.",
       "cost": "Mengecek tombol tiap pemain tiap frame server, hanya kalau mode punya node ini; alurnya hanya berjalan saat ada tekanan.",
       "example": "“Pemain menekan tombol game” menampilkan apa yang diberikannya di konsol server.",
       "in": {
@@ -13940,7 +13940,7 @@
       "title": "Perintah pemain",
       "help": "Berjalan saat pemain memakai perintah konsol yang dinamai mode (ls_ dan huruf, seperti ls_dash): mereka bisa mem-bind tombol apa saja ke perintah itu (bind f \"ls_dash\"). “Argumen” adalah sisa barisnya, hanya sebagai teks: tidak pernah dijalankan. Tiap pemain paling banyak bisa memakainya beberapa kali per detik (“Pemakaian Perintah pemain per detik”, di setting “Batas” mode).",
       "more": "Tombol yang tidak dimiliki game (F, G, tombol mouse) tetap bisa memulai alur: beri nama perintah (ls_ dan huruf, seperti ls_dash), lalu pemain mem-bind tombol ke perintah itu di konsolnya (bind f \"ls_dash\"); “Suruh pemain bind” menunjukkan barisnya. “Argumen” adalah apa pun setelah perintah, hanya sebagai teks: mode bisa membacanya, tapi tidak pernah dijalankan sebagai perintah. “Pemakaian Perintah pemain per detik” (tiap pemain) mencegah tombol yang ditahan atau di-script membanjiri server: setting di grup “Batas” mode, mulai dari 5 (pemeriksaan memberi peringatan di atas 20).",
-      "risk": "Aman dari awal: nama perintah hanya bisa ls_ dan huruf (tidak pernah perintah bawaan game), dan argumennya tidak pernah dijalankan.",
+      "risk": "Aman secara desain: nama perintah hanya bisa ls_ dan huruf (tidak pernah perintah bawaan game), dan argumennya tidak pernah dijalankan.",
       "example": "“Perintah pemain” menampilkan apa yang diberikannya di konsol server.",
       "out": {
         "then": {
@@ -13983,7 +13983,7 @@
       },
       "params": {
         "key": {
-          "label": "Kunci",
+          "label": "Tombol",
           "help": "Nama, seperti yang dikenal map atau game (huruf, angka, _ . -)."
         },
         "command": {
@@ -14151,10 +14151,10 @@
       }
     },
     "item~picked_up": {
-      "title": "Diambil",
+      "title": "Item diambil",
       "help": "Berjalan saat pemain mengambil senjata atau item dari tanah (bukan saat membelinya atau diberi mode). “Item” adalah nama pendeknya: ak47, kevlar, hegrenade...",
       "more": "Senjata dan granat dari tanah (yang dijatuhkan, atau gudang senjata map), dan armor dari gudang senjata map. Bukan yang dibeli, diberi mode, atau dibagikan saat spawn.",
-      "example": "“Diambil” menampilkan apa yang diberikannya di konsol server.",
+      "example": "“Item diambil” menampilkan apa yang diberikannya di konsol server.",
       "out": {
         "then": {
           "help": "Lanjut setelah selesai."
@@ -14170,9 +14170,9 @@
       }
     },
     "item~dropped": {
-      "title": "Dijatuhkan",
+      "title": "Senjata dijatuhkan",
       "help": "Berjalan saat pemain menjatuhkan senjata (G, atau mode yang menyuruhnya). “Juga saat mati”: juga saat senjata pemain yang sekarat terjatuh.",
-      "example": "“Dijatuhkan” menampilkan apa yang diberikannya di konsol server.",
+      "example": "“Senjata dijatuhkan” menampilkan apa yang diberikannya di konsol server.",
       "out": {
         "then": {
           "help": "Lanjut setelah selesai."
@@ -14195,8 +14195,8 @@
     },
     "wpn~infinite_ammo": {
       "title": "Amunisi tak terbatas",
-      "help": "Menjaga amunisi pemain tetap penuh: magazen (tanpa reload), amunisi cadangan, atau keduanya. “Reset saat mati”: kembali normal saat dia mati.",
-      "more": "Magazen: tiap tembakan mengembalikan pelurunya, jadi tidak pernah reload. Amunisi cadangan: diisi sampai batas maksimal senjata itu tiap kali berubah. Jalan untuk semua senjata; granat bukan amunisi.",
+      "help": "Menjaga amunisi pemain tetap penuh: magasin (tanpa reload), amunisi cadangan, atau keduanya. “Reset saat mati”: kembali normal saat dia mati.",
+      "more": "Magasin: tiap tembakan mengembalikan pelurunya, jadi tidak pernah reload. Amunisi cadangan: diisi sampai batas maksimal senjata itu tiap kali berubah. Jalan untuk semua senjata; granat bukan amunisi.",
       "example": "Saat pemain spawn, “Amunisi tak terbatas” berjalan.",
       "in": {
         "exec": {
@@ -14219,9 +14219,9 @@
         },
         "what": {
           "label": "Jaga tetap penuh",
-          "help": "Pilih satu: Magazen, Amunisi cadangan, Keduanya.",
+          "help": "Pilih satu: Magasin, Amunisi cadangan, Keduanya.",
           "choices": {
-            "clip": "Magazen",
+            "clip": "Magasin",
             "reserve": "Amunisi cadangan",
             "both": "Keduanya"
           }
@@ -14423,9 +14423,9 @@
     },
     "save~top": {
       "title": "Pemain teratas",
-      "help": "Pemain terbaik menurut sebuah nilai tersimpan (nama di “Nilai tersimpan”), tertinggi dulu atau terendah dulu, termasuk pemain yang offline (file simpanan menyimpan namanya): “Tiap kali” berjalan sekali per peringkat dengan “Rank”, “Nama”, dan “Nilai”, lalu “Lalu”. Berapa peringkat: “Peringkat Pemain teratas”, di setting “Batas” mode (mulai dari 10).",
-      "more": "Membaca nilai tiap pemain untuk satu “Nilai tersimpan” (namanya) dari file simpanan, jadi pemain yang tidak ada di server juga ikut, dengan nama terakhir mereka. “Tiap kali” berjalan sekali per peringkat, terbaik dulu. Berapa peringkat diatur oleh “Peringkat Pemain teratas”, setting di grup “Batas” mode, mulai dari 10 (pemeriksaan memberi peringatan di atas 50).",
-      "cost": "Menelusuri seluruh file simpanan tiap kali berjalan: jalankan sesekali (awal round, perintah chat), jangan tiap tick.",
+      "help": "Pemain terbaik menurut nilai tersimpan (nama di “Nilai tersimpan”), tertinggi dulu atau terendah dulu, termasuk pemain yang offline (file data tersimpan menyimpan namanya): “Tiap kali” berjalan sekali per peringkat dengan “Rank”, “Nama”, dan “Nilai”, lalu “Lalu”. Berapa peringkat: “Peringkat Pemain teratas”, di setting “Batas” mode (mulai dari 10).",
+      "more": "Membaca nilai tiap pemain untuk satu “Nilai tersimpan” (namanya) dari file data tersimpan, jadi pemain yang tidak ada di server juga ikut, dengan nama terakhir mereka. “Tiap kali” berjalan sekali per peringkat, terbaik dulu. Berapa peringkat diatur oleh “Peringkat Pemain teratas”, setting di grup “Batas” mode, mulai dari 10 (pemeriksaan memberi peringatan di atas 50).",
+      "cost": "Menelusuri seluruh file data tersimpan tiap kali berjalan: jalankan sesekali (awal round, perintah chat), jangan tiap tick.",
       "example": "Saat round dimulai, “Pemain teratas” berjalan dan hasilnya ditampilkan.",
       "in": {
         "exec": {
@@ -14471,7 +14471,7 @@
     },
     "ent~bone_pos": {
       "title": "Ambil posisi bone",
-      "help": "Di mana sebuah bone dari kerangka pemain atau entity model apa pun berada sekarang (seperti Bip01 R Hand atau Bip01 Head), dan ke mana arahnya. “Model” hanya untuk daftar bone; bone dicari menurut nama di model yang benar-benar dipakai entity, dan “Ketemu” bernilai Tidak kalau bone itu tidak ada. Posisi mengikuti animasi di server: mendekati, tidak persis sampai piksel.",
+      "help": "Di mana bone dari kerangka pemain atau entity model apa pun berada sekarang (seperti Bip01 R Hand atau Bip01 Head), dan ke mana arahnya. “Model” hanya untuk daftar bone; bone dicari menurut nama di model yang benar-benar dipakai entity, dan “Ketemu” bernilai Tidak kalau bone itu tidak ada. Posisi mengikuti animasi di server: mendekati, tidak persis sampai piksel.",
       "more": "Bone dicari menurut nama di model milik entity itu sendiri tiap kali (pemain memakai models/player.mdl di server, apa pun skin-nya), jadi satu node bisa untuk semua pemain. Server mengatur pose model dari animasinya sendiri, yang mendekati apa yang dilihat pemain tapi tidak persis.",
       "example": "Saat round dimulai, “Ambil posisi bone” dibaca dan ditampilkan di konsol server.",
       "in": {
@@ -14507,8 +14507,8 @@
     },
     "ent~attachment_pos": {
       "title": "Ambil posisi attachment",
-      "help": "Di mana titik attachment model sebuah entity berada sekarang (moncong senjata, tangan; model menomorinya 0 sampai 3), dan sudutnya. “Model” hanya untuk daftar; “Ketemu” bernilai Tidak kalau model asli entity tidak punya attachment itu. Posisi mengikuti animasi di server: mendekati, tidak persis sampai piksel.",
-      "more": "Attachment adalah titik tetap sebuah model (moncong senjata dan lubang keluar selongsong, tangan): kebanyakan tidak bernama, jadi daftarnya menampilkan nomor tiap attachment dan bone tempatnya menempel.",
+      "help": "Di mana titik attachment model entity berada sekarang (moncong senjata, tangan; model menomorinya 0 sampai 3), dan sudutnya. “Model” hanya untuk daftar; “Ketemu” bernilai Tidak kalau model asli entity tidak punya attachment itu. Posisi mengikuti animasi di server: mendekati, tidak persis sampai piksel.",
+      "more": "Attachment adalah titik tetap model (moncong senjata dan lubang keluar selongsong, tangan): kebanyakan tidak bernama, jadi daftarnya menampilkan nomor tiap attachment dan bone tempatnya menempel.",
       "example": "Saat round dimulai, “Ambil posisi attachment” dibaca dan ditampilkan di konsol server.",
       "in": {
         "ent": {
@@ -14690,7 +14690,7 @@
     },
     "col~health": {
       "title": "Darah entity",
-      "help": "Darah sebuah entity (prop, NPC, makhluk, pemain).",
+      "help": "Darah entity (prop, NPC, makhluk, pemain).",
       "example": "Saat round dimulai, “Darah entity” dibaca dan ditampilkan di konsol server.",
       "in": {
         "ent": {
@@ -14740,7 +14740,7 @@
     },
     "vol~spawn": {
       "title": "Spawn volume trigger",
-      "help": "Kotak atau bola tak terlihat yang memberi tahu siapa yang masuk dan keluar (“Mulai overlap”, “Selesai overlap”). Posisi: sebuah “Posisi”, atau “Di entity” plus “Offset lokal” (X ke depan, Y ke kanan, Z ke atas sesuai arah hadapnya) - kalau menempel, volume ikut bergerak dan berputar bersama entity. “Rotasi (pitch, yaw, roll)” memutar kotak; bola mengabaikannya. Ukuran punya setting sendiri; “Kecepatan” dan “Skala” tidak berlaku (volume tidak bergerak sendiri). Yang dihitung: pemain, makhluk, atau apa saja. Dicek sepuluh kali per detik (satu pencarian per volume). Nama membuat “Pemain menyentuh trigger” dan event overlap bisa memilihnya. “Lalu” langsung berjalan apa pun yang terjadi; “Muncul” atau “Gagal” memberi tahu hasilnya, dan “Alasan gagal” sebabnya (Out of entity slots, Limit reached: “Volume trigger sekaligus” di “Batas”, atau Bad input: “Di entity” sudah tidak ada dan tidak ada “Posisi”). Volume tidak padat, jadi tidak pernah mengecek tempatnya.",
+      "help": "Kotak atau bola tak terlihat yang memberi tahu siapa yang masuk dan keluar (“Mulai overlap”, “Selesai overlap”). Posisi: “Posisi”, atau “Di entity” plus “Offset lokal” (X ke depan, Y ke kanan, Z ke atas sesuai arah hadapnya) - kalau menempel, volume ikut bergerak dan berputar bersama entity. “Rotasi (pitch, yaw, roll)” memutar kotak; bola mengabaikannya. Ukuran punya setting sendiri; “Kecepatan” dan “Skala” tidak berlaku (volume tidak bergerak sendiri). Yang dihitung: pemain, makhluk, atau apa saja. Dicek sepuluh kali per detik (satu pencarian per volume). Nama membuat “Pemain menyentuh trigger” dan event overlap bisa memilihnya. “Lalu” langsung berjalan apa pun yang terjadi; “Muncul” atau “Gagal” memberi tahu hasilnya, dan “Alasan gagal” sebabnya (Out of entity slots, Limit reached: “Volume trigger sekaligus” di “Batas”, atau Bad input: “Di entity” sudah tidak ada dan tidak ada “Posisi”). Volume tidak padat, jadi tidak pernah mengecek tempatnya.",
       "example": "Saat round dimulai, “Spawn volume trigger” berjalan dan hasilnya ditampilkan.",
       "in": {
         "exec": {
@@ -14837,8 +14837,8 @@
           "help": "Menjalankan node ini."
         },
         "volume": {
-          "label": "Volume",
-          "help": "Volume: entity (benda di map). Butuh kabel."
+          "label": "Volume trigger",
+          "help": "Volume trigger: entity (benda di map). Butuh kabel."
         }
       },
       "out": {
@@ -14878,7 +14878,7 @@
         },
         "volume": {
           "label": "Volume",
-          "help": "Volume: entity (benda di map)."
+          "help": "Volume trigger: entity (benda di map)."
         },
         "who": {
           "label": "Siapa",
@@ -14918,7 +14918,7 @@
     },
     "col~on_touch": {
       "title": "Entity disentuh",
-      "help": "Berjalan saat sebuah entity menyentuh yang lain (prop, proyektil, NPC, makhluk, pemain; bukan dinding dan lantai dunia). Nama: hanya entity dengan nama ini (kosong: apa saja). Sentuhan pertama per N detik untuk tiap entity (pemain yang berdiri di atas prop akan menyentuhnya tiap frame).",
+      "help": "Berjalan saat entity menyentuh yang lain (prop, proyektil, NPC, makhluk, pemain; bukan dinding dan lantai dunia). Nama: hanya entity dengan nama ini (kosong: apa saja). Sentuhan pertama per N detik untuk tiap entity (pemain yang berdiri di atas prop akan menyentuhnya tiap frame).",
       "example": "“Entity disentuh” menampilkan apa yang diberikannya di konsol server.",
       "out": {
         "then": {
@@ -14990,7 +14990,7 @@
     },
     "bots~avoid": {
       "title": "Bot: hindari area",
-      "help": "Menandai tempat yang dijauhi bot: sebuah “Posisi” dengan radius, atau “Di entity” (ikut bergerak: pembawa barang, pemain yang terbakar, volume trigger; berakhir kalau entity itu hilang). Kekuatan 1-10: 5 ke atas mereka tidak mau berdiri di situ, di bawahnya mereka hanya memutarinya. Detik: 0 sampai “Bot: berhenti menghindari”. Bot yang mana: semua bot, atau bot satu tim (tim si pembawa bisa dikecualikan). Tag yang sama lagi memindahkan atau mengubahnya. Otak bot menyimpan 32 sekaligus.",
+      "help": "Menandai tempat yang dijauhi bot: “Posisi” dengan radius, atau “Di entity” (ikut bergerak: pembawa barang, pemain yang terbakar, volume trigger; berakhir kalau entity itu hilang). Kekuatan 1-10: 5 ke atas mereka tidak mau berdiri di situ, di bawahnya mereka hanya memutarinya. Detik: 0 sampai “Bot: berhenti menghindari”. Bot yang mana: semua bot, atau bot satu tim (tim si pembawa bisa dikecualikan). Tag yang sama lagi memindahkan atau mengubahnya. Otak bot menyimpan 32 sekaligus.",
       "example": "Saat round dimulai, “Bot: hindari area” berjalan.",
       "in": {
         "exec": {
@@ -15089,7 +15089,7 @@
     },
     "damage~deal": {
       "title": "Beri damage",
-      "help": "Melukai pemain atau entity apa pun yang bisa dilukai (benda yang bisa hancur, NPC, makhluk) sebesar “Jumlah”, seolah-olah “Penyerang” yang melakukannya: kill, kill feed, skor, dan “Pemain terluka” / “Pemain terbunuh” dihitung seperti biasa. Tanpa Penyerang: dunia yang melakukannya. “Jenis” adalah dihitung sebagai apa (terbakar, jatuh...); “Zona kena” adalah di mana (kena kepala tampil sebagai headshot di kill feed; jumlahnya tidak dikalikan). Armor ikut menahan kecuali “Abaikan armor”.",
+      "help": "Melukai pemain atau entity apa pun yang bisa dilukai (benda yang bisa hancur, NPC, makhluk) sebesar “Jumlah”, seolah-olah “Penyerang” yang melakukannya: kill, kill feed, skor, dan “Pemain terluka” / “Pemain terbunuh” dihitung seperti biasa. Tanpa Penyerang: dunia yang melakukannya. “Jenis” menentukan damage-nya dihitung sebagai apa (terbakar, jatuh...); “Zona kena” menentukan bagian mana yang kena (kena kepala tampil sebagai headshot di kill feed; jumlahnya tidak dikalikan). Armor ikut menahan kecuali “Abaikan armor”.",
       "example": "Saat round dimulai, “Beri damage” berjalan.",
       "in": {
         "exec": {
@@ -15291,7 +15291,7 @@
     },
     "msg~big_hud": {
       "title": "Teks HUD besar",
-      "help": "Teks besar di layar (director HUD: lebih besar dari teks HUD, punya slot sendiri), ke satu pemain atau semua orang, di sebuah posisi (X dan Y dari 0 sampai 1; -1 di tengah), dengan warna, dengan efek, selama beberapa detik. “Nilai” yang dikabelkan ditaruh setelah teksnya.",
+      "help": "Teks besar di layar (director HUD: lebih besar dari teks HUD, punya slot sendiri), ke satu pemain atau semua orang, di posisi (X dan Y dari 0 sampai 1; -1 di tengah), dengan warna, dengan efek, selama beberapa detik. “Nilai” yang dikabelkan ditaruh setelah teksnya.",
       "example": "Saat round dimulai, “Teks HUD besar” berjalan.",
       "in": {
         "exec": {
@@ -15503,7 +15503,7 @@
     },
     "player~jump_rules": {
       "title": "Aturan lompat",
-      "help": "Aturan lompat untuk seorang pemain (atau semua orang): blokir lompat atau jongkok, lompatan tambahan di udara (double jump dan lebih), dan bunny hop otomatis (tahan lompat untuk hop tanpa melambat). Game milik pemain memprediksi gerakan bawaan, jadi lompat yang diblokir bisa terlihat seperti lompatan kecil di layarnya.",
+      "help": "Aturan lompat untuk pemain (atau semua orang): blokir lompat atau jongkok, lompatan tambahan di udara (double jump dan lebih), dan bunny hop otomatis (tahan lompat untuk hop tanpa melambat). Game milik pemain memprediksi gerakan bawaan, jadi lompat yang diblokir bisa terlihat seperti lompatan kecil di layarnya.",
       "example": "Saat round dimulai, “Aturan lompat” berjalan.",
       "in": {
         "exec": {
@@ -15552,7 +15552,7 @@
     },
     "event~grenade_thrown": {
       "title": "Granat dilempar",
-      "help": "Berjalan saat pemain melempar granat: siapa, granatnya (sebuah entity: “Atur sumbu granat”, “Dorong”, “Hapus entity” bisa dipakai padanya), jenisnya, dan di mana. Tipe: hanya jenis itu.",
+      "help": "Berjalan saat pemain melempar granat: siapa, granatnya (entity: “Atur sumbu granat”, “Dorong”, “Hapus entity” bisa dipakai padanya), jenisnya, dan di mana. Tipe: hanya jenis itu.",
       "example": "“Granat dilempar” menampilkan apa yang diberikannya di konsol server.",
       "out": {
         "then": {
@@ -15771,7 +15771,7 @@
     },
     "event~map_fired": {
       "title": "Saat entity map terpicu",
-      "help": "Berjalan saat entity map yang bernama dipicu (oleh tombol, trigger, timer, atau entity lain) atau dipakai: namanya, entity-nya, siapa yang memicunya (pemain, atau kosong), dan entity yang menembakkannya. Nama: hanya entity itu (kosong: entity bernama apa saja). Logika map menggerakkan mode tanpa ls_event.",
+      "help": "Berjalan saat entity map yang bernama dipicu (oleh tombol, trigger, timer, atau entity lain) atau dipakai: namanya, entity-nya, siapa yang memicunya (pemain, atau kosong), dan entity yang mengirim pemicunya. Nama: hanya entity itu (kosong: entity bernama apa saja). Logika map menggerakkan mode tanpa ls_event.",
       "example": "“Saat entity map terpicu” menampilkan apa yang diberikannya di konsol server.",
       "out": {
         "then": {
@@ -15960,7 +15960,7 @@
     },
     "msg~radio": {
       "title": "Putar radio",
-      "help": "Memutar salah satu baris radio atau kata penyiar game ke seorang pemain, satu tim, atau semua orang, dengan teks radio di chat (sebagai “Dari”, kalau ada pemain yang dikabelkan). Hanya suara bawaan game: tidak ada yang perlu dimuat.",
+      "help": "Memutar salah satu baris radio atau kata penyiar game ke pemain, satu tim, atau semua orang, dengan teks radio di chat (sebagai “Dari”, kalau ada pemain yang dikabelkan). Hanya suara bawaan game: tidak ada yang perlu dimuat.",
       "example": "Saat round dimulai, “Putar radio” berjalan.",
       "in": {
         "exec": {
@@ -16120,7 +16120,7 @@
     },
     "msg~info_window": {
       "title": "Tampilkan jendela info",
-      "help": "Membuka jendela info game (yang dipakai untuk message of the day server) untuk seorang pemain, dengan judul dan teks: teks dari sini, lalu “Teks” apa pun yang dikabelkan (dari tabel data atau “Format teks”). [br] memulai baris baru, [b]...[b] menebalkan kata. Hanya teks biasa: tidak pernah halaman web atau link.",
+      "help": "Membuka jendela info game (yang dipakai untuk message of the day server) untuk pemain, dengan judul dan teks: teks dari sini, lalu “Teks” apa pun yang dikabelkan (dari tabel data atau “Format teks”). [br] memulai baris baru, [b]...[b] menebalkan kata. Hanya teks biasa: tidak pernah halaman web atau link.",
       "example": "Saat pemain spawn, “Tampilkan jendela info” berjalan.",
       "in": {
         "exec": {
@@ -16153,7 +16153,7 @@
     },
     "npc~move_to": {
       "title": "NPC pindah ke",
-      "help": "Menyuruh NPC berjalan (atau berlari) ke sebuah entity atau titik sekarang, mengikuti navigasi bot map (lurus kalau map tidak punya), menghadap ke arah tujuannya. “Sampai” berjalan saat dia tiba, “Gagal” kalau tidak bisa (tidak ada jalan, nyangkut, atau terlalu lama). Lalu dia kembali ke kegiatannya, atau tetap di sana.",
+      "help": "Menyuruh NPC berjalan (atau berlari) ke entity atau titik sekarang, mengikuti navigasi bot map (lurus kalau map tidak punya), menghadap ke arah tujuannya. “Sampai” berjalan saat dia tiba, “Gagal” kalau tidak bisa (tidak ada jalan, nyangkut, atau terlalu lama). Lalu dia kembali ke kegiatannya, atau tetap di sana.",
       "example": "Saat round dimulai, “NPC pindah ke” berjalan.",
       "in": {
         "exec": {
@@ -16472,7 +16472,7 @@
     },
     "game~vote_count": {
       "title": "Jumlah vote",
-      "help": "Berapa vote yang didapat sebuah jawaban di “Mulai vote” terakhir (0: semua vote).",
+      "help": "Berapa vote yang didapat jawaban di “Mulai vote” terakhir (0: semua vote).",
       "example": "Saat round dimulai, “Jumlah vote” dibaca dan ditampilkan di konsol server.",
       "in": {
         "option": {
@@ -16495,7 +16495,7 @@
     },
     "hostage~follow": {
       "title": "Sandera ikuti",
-      "help": "Membuat sandera mengikuti seorang pemain (seolah-olah dia menekan USE padanya), tim mana pun.",
+      "help": "Membuat sandera mengikuti pemain (seolah-olah dia menekan USE padanya), tim mana pun.",
       "example": "Saat pemain spawn, “Sandera ikuti” berjalan.",
       "in": {
         "exec": {
@@ -16686,7 +16686,7 @@
     },
     "fx~icon_over": {
       "title": "Ikon di atas pemain",
-      "help": "Sprite yang melayang di atas kepala pemain (bawaan game, seperti sprites/iplayervip.spr, atau buatanmu), selama beberapa detik atau sampai dihapus (0), dilihat oleh semua orang, satu tim, atau hanya “Penglihat”. Hapus mengambil ikon dari pemain itu.",
+      "help": "Sprite yang melayang di atas kepala pemain (bawaan game, seperti sprites/iplayervip.spr, atau buatanmu), selama beberapa detik atau sampai dihapus (0), dilihat oleh semua orang, satu tim, atau hanya “Pengamat”. Hapus mengambil ikon dari pemain itu.",
       "more": "Ikon mengikuti kepala pemain di layar semua orang yang melihatnya. Dilihat satu tim berarti tim pada saat ikon ditampilkan. File sprite yang tidak ada di server dilewati (tidak ada yang tampil).",
       "example": "Saat pemain spawn, “Ikon di atas pemain” berjalan.",
       "in": {
@@ -16698,8 +16698,8 @@
           "help": "Pemainnya. Butuh kabel."
         },
         "viewer": {
-          "label": "Penglihat",
-          "help": "Penglihat: pemain. Opsional."
+          "label": "Pengamat",
+          "help": "Pengamat: pemain. Opsional."
         }
       },
       "out": {
@@ -16730,19 +16730,19 @@
         },
         "who": {
           "label": "Dilihat oleh",
-          "help": "Pilih satu: Semua, Teroris, Counter-Teroris, Hanya Penglihat.",
+          "help": "Pilih satu: Semua, Teroris, Counter-Teroris, Hanya pengamat.",
           "choices": {
             "all": "Semua",
             "t": "Teroris",
             "ct": "Counter-Teroris",
-            "player": "Hanya Penglihat"
+            "player": "Hanya pengamat"
           }
         }
       }
     },
     "fx~sprite_at": {
       "title": "Sprite di",
-      "help": "Menampilkan sprite sekali di sebuah posisi atau entity (bawaan game atau buatanmu), dengan ukuran dan kecerahan tertentu.",
+      "help": "Menampilkan sprite sekali di posisi atau entity (bawaan game atau buatanmu), dengan ukuran dan kecerahan tertentu.",
       "example": "Saat round dimulai, “Sprite di” berjalan.",
       "in": {
         "exec": {
@@ -16802,7 +16802,7 @@
     },
     "hud~radar_blip": {
       "title": "Titik radar",
-      "help": "Titik di radar pemain pada sebuah posisi atau entity (radar semua orang, satu tim, atau hanya “Penglihat”), atau menghapusnya. Titik sandera: empat slot, masing-masing satu titik (sandera asli di map sandera memakai titik yang sama dari game). Titik bom: satu, titik bom yang dijatuhkan (game memindahkannya saat bom asli dijatuhkan atau diambil).",
+      "help": "Titik di radar pemain pada posisi atau entity (radar semua orang, satu tim, atau hanya “Pengamat”), atau menghapusnya. Titik sandera: empat slot, masing-masing satu titik (sandera asli di map sandera memakai titik yang sama dari game). Titik bom: satu, titik bom yang dijatuhkan (game memindahkannya saat bom asli dijatuhkan atau diambil).",
       "more": "Radar hanya muat beberapa titik: empat titik sandera (slot 1 sampai 4) dan satu titik bom yang dijatuhkan. Di map sandera, sandera asli memakai jenis titik yang sama. Game menggambar ulang titik bom saat bom asli dijatuhkan atau diambil.",
       "example": "Saat round dimulai, “Titik radar” berjalan.",
       "in": {
@@ -16818,8 +16818,8 @@
           "help": "Posisinya. Opsional."
         },
         "viewer": {
-          "label": "Penglihat",
-          "help": "Penglihat: pemain. Opsional."
+          "label": "Pengamat",
+          "help": "Pengamat: pemain. Opsional."
         }
       },
       "out": {
@@ -16850,19 +16850,19 @@
         },
         "who": {
           "label": "Dilihat oleh",
-          "help": "Pilih satu: Semua, Teroris, Counter-Teroris, Hanya Penglihat.",
+          "help": "Pilih satu: Semua, Teroris, Counter-Teroris, Hanya pengamat.",
           "choices": {
             "all": "Semua",
             "t": "Teroris",
             "ct": "Counter-Teroris",
-            "player": "Hanya Penglihat"
+            "player": "Hanya pengamat"
           }
         }
       }
     },
     "hud~team_score": {
       "title": "Tampilkan skor tim",
-      "help": "Menampilkan skor sebuah tim di papan skor semua orang (hanya angkanya: hitungan round menang milik game tidak berubah dan tampil lagi saat round berikutnya berakhir).",
+      "help": "Menampilkan skor tim di papan skor semua orang (hanya angkanya: hitungan round menang milik game tidak berubah dan tampil lagi saat round berikutnya berakhir).",
       "more": "Hanya angka yang ditampilkan: game tetap menyimpan hitungan round menangnya sendiri dan menampilkannya lagi di akhir round berikutnya.",
       "example": "Saat round dimulai, “Tampilkan skor tim” berjalan.",
       "in": {
@@ -16966,7 +16966,7 @@
     },
     "fx~dlight": {
       "title": "Cahaya dinamis",
-      "help": "Cahaya yang menerangi sekitarnya sesaat: di sebuah posisi, atau mengikuti entity (pemain, proyektil) selama detik yang ditentukan. “Pudar” meredupkannya seiring waktu (unit per detik; 0 tetap terang sampai akhir). Pemain melihatnya di game mereka sendiri.",
+      "help": "Cahaya yang menerangi sekitarnya sesaat: di posisi, atau mengikuti entity (pemain, proyektil) selama detik yang ditentukan. “Pudar” meredupkannya seiring waktu (unit per detik; 0 tetap terang sampai akhir). Pemain melihatnya di game mereka sendiri.",
       "example": "Saat round dimulai, “Cahaya dinamis” berjalan.",
       "in": {
         "exec": {
@@ -17027,7 +17027,7 @@
     },
     "fx~decal": {
       "title": "Pasang decal",
-      "help": "Memasang decal (bekas terbakar, darah, lubang peluru...) di permukaan terdekat dari sebuah posisi: mencari ke enam arah dari titik itu dalam “Jangkauan” dan mewarnai dinding, lantai, atau langit-langit terdekat, atau pintu yang terkena. Decal bawaan game; memudar seperti decal biasa.",
+      "help": "Memasang decal (bekas terbakar, darah, lubang peluru...) di permukaan terdekat dari posisi: mencari ke enam arah dari titik itu dalam “Jangkauan” dan mewarnai dinding, lantai, atau langit-langit terdekat, atau pintu yang terkena. Decal bawaan game; memudar seperti decal biasa.",
       "example": "Saat round dimulai, “Pasang decal” berjalan.",
       "in": {
         "exec": {
@@ -17074,7 +17074,7 @@
     },
     "fx~gibs": {
       "title": "Pecah jadi serpihan",
-      "help": "Serpihan beterbangan dari sebuah posisi atau tengah entity, seperti saat sesuatu pecah: kayu, kaca, logam, batu, daging, atau bagian dari model buatanmu (“Model kustom”). “Suara material” adalah suara yang mereka buat. “Ukuran” adalah seberapa besar ruang asal serpihan beterbangan.",
+      "help": "Serpihan beterbangan dari posisi atau tengah entity, seperti saat sesuatu pecah: kayu, kaca, logam, batu, daging, atau bagian dari model buatanmu (“Model kustom”). “Suara material” adalah suara yang mereka buat. “Ukuran” adalah seberapa besar ruang asal serpihan beterbangan.",
       "example": "Saat round dimulai, “Pecah jadi serpihan” berjalan.",
       "in": {
         "exec": {
@@ -17165,7 +17165,7 @@
     },
     "fx~ring": {
       "title": "Cincin sinar",
-      "help": "Cincin yang membesar dari sebuah titik, seperti gelombang kejut: radius, warna, berapa lama, dan seberapa tebal.",
+      "help": "Cincin yang membesar dari titik, seperti gelombang kejut: radius, warna, berapa lama, dan seberapa tebal.",
       "example": "Saat round dimulai, “Cincin sinar” berjalan.",
       "in": {
         "exec": {
@@ -17281,7 +17281,7 @@
     },
     "snd~play_at": {
       "title": "Putar suara di lokasi",
-      "help": "Suara dari sebuah tempat (posisi, atau di mana entity berada sekarang), terdengar lebih keras di dekatnya. “Terdengar” adalah seberapa jauh suaranya sampai. Volume 0 sampai 1, nada 50 sampai 255 (100 normal). Pakai file .wav mono: file stereo terdengar di dalam kepala pemain, bukan dari tempat suara diputar. Suara buatanmu (sound/custom/...wav) dimuat bersama map dan ikut bersama mode saat kamu memublikasikannya.",
+      "help": "Suara dari tempat (posisi, atau di mana entity berada sekarang), terdengar lebih keras di dekatnya. “Terdengar” adalah seberapa jauh suaranya sampai. Volume 0 sampai 1, nada 50 sampai 255 (100 normal). Pakai file .wav mono: file stereo terdengar di dalam kepala pemain, bukan dari tempat suara diputar. Suara buatanmu (sound/custom/...wav) dimuat bersama map dan ikut bersama mode saat kamu memublikasikannya.",
       "example": "Saat round dimulai, “Putar suara di lokasi” berjalan.",
       "in": {
         "exec": {
@@ -17340,7 +17340,7 @@
     },
     "snd~play_on": {
       "title": "Putar suara di entity",
-      "help": "Suara yang datang dari entity atau pemain dan ikut bergerak bersamanya, di sebuah channel (suara baru di channel yang sama menggantikan yang terakhir). Volume 0 sampai 1, nada 50 sampai 255 (100 normal). Pakai file .wav mono: file stereo terdengar di dalam kepala pemain, bukan dari tempat suara diputar. Suara buatanmu (sound/custom/...wav) dimuat bersama map dan ikut bersama mode saat kamu memublikasikannya.",
+      "help": "Suara yang datang dari entity atau pemain dan ikut bergerak bersamanya, di channel (suara baru di channel yang sama menggantikan yang terakhir). Volume 0 sampai 1, nada 50 sampai 255 (100 normal). Pakai file .wav mono: file stereo terdengar di dalam kepala pemain, bukan dari tempat suara diputar. Suara buatanmu (sound/custom/...wav) dimuat bersama map dan ikut bersama mode saat kamu memublikasikannya.",
       "example": "Saat round dimulai, “Putar suara di entity” berjalan.",
       "in": {
         "exec": {
@@ -17407,9 +17407,9 @@
       }
     },
     "snd~loop": {
-      "title": "Suara berulang",
-      "help": "Suara yang terus diputar di sebuah titik, atau menempel di entity, sampai “Stop suara” mendapat “Handle”-nya (atau round berakhir bersama entity-nya). File .wav dengan titik loop berulang sendiri; untuk yang tidak punya, atur “Putar lagi tiap (detik)”. Berapa yang diputar sekaligus adalah setting mode (Batas: “Suara berulang sekaligus”, mulai dari 16). Pakai file .wav mono: file stereo terdengar di dalam kepala pemain, bukan dari tempat suara diputar. Suara buatanmu (sound/custom/...wav) dimuat bersama map dan ikut bersama mode saat kamu memublikasikannya.",
-      "example": "Saat round dimulai, “Suara berulang” berjalan.",
+      "title": "Putar suara berulang",
+      "help": "Suara yang terus diputar di titik, atau menempel di entity, sampai “Stop suara” mendapat “Handle”-nya (atau round berakhir bersama entity-nya). File .wav dengan titik loop berulang sendiri; untuk yang tidak punya, atur “Putar lagi tiap (detik)”. Berapa yang diputar sekaligus adalah setting mode (Batas: “Suara berulang sekaligus”, mulai dari 16). Pakai file .wav mono: file stereo terdengar di dalam kepala pemain, bukan dari tempat suara diputar. Suara buatanmu (sound/custom/...wav) dimuat bersama map dan ikut bersama mode saat kamu memublikasikannya.",
+      "example": "Saat round dimulai, “Putar suara berulang” berjalan.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -17479,7 +17479,7 @@
     },
     "snd~stop": {
       "title": "Stop suara",
-      "help": "Menghentikan “Suara berulang” (lewat “Handle”-nya), apa pun yang diputar di channel sebuah entity, atau semua suara yang sedang didengar seorang pemain.",
+      "help": "Menghentikan “Putar suara berulang” (lewat “Handle”-nya), apa pun yang diputar di channel entity, atau semua suara yang sedang didengar pemain.",
       "example": "Saat round dimulai, “Stop suara” berjalan.",
       "in": {
         "exec": {
@@ -17506,10 +17506,10 @@
       "params": {
         "what": {
           "label": "Hentikan",
-          "help": "Pilih satu: Suara berulang (Handle), Channel sebuah entity, Semua yang didengar pemain.",
+          "help": "Pilih satu: Suara berulang (Handle), Channel entity, Semua yang didengar pemain.",
           "choices": {
             "loop": "Suara berulang (Handle)",
-            "entity": "Channel sebuah entity",
+            "entity": "Channel entity",
             "player": "Semua yang didengar pemain"
           }
         },
@@ -17825,7 +17825,7 @@
     },
     "spatial~players_in_radius": {
       "title": "Pemain dalam radius",
-      "help": "Semua pemain dalam “Radius” dari sebuah titik atau entity, sebagai array (entity yang dikabelkan tidak ikut dihitung).",
+      "help": "Semua pemain dalam “Radius” dari titik atau entity, sebagai array (entity yang dikabelkan tidak ikut dihitung).",
       "in": {
         "pos": {
           "label": "Sekitar titik",
@@ -17868,7 +17868,7 @@
     },
     "spatial~nearest_player": {
       "title": "Pemain terdekat",
-      "help": "Pemain yang paling dekat ke sebuah titik atau entity (bukan entity itu sendiri), dalam “Jarak maks”; kosong kalau tidak ada.",
+      "help": "Pemain yang paling dekat ke titik atau entity (bukan entity itu sendiri), dalam “Jarak maks”; kosong kalau tidak ada.",
       "example": "Saat round dimulai, “Pemain terdekat” dibaca dan ditampilkan di konsol server.",
       "in": {
         "pos": {
@@ -17921,7 +17921,7 @@
     },
     "spatial~entities_in_radius": {
       "title": "Entity dalam radius",
-      "help": "Entity dalam “Radius” dari sebuah titik atau entity, dari satu kelas atau apa saja, sebagai array (sampai batas setting “Batas” mode, awalnya 64). Pemain tidak ikut (pakai “Pemain dalam radius”).",
+      "help": "Entity dalam “Radius” dari titik atau entity, dari satu kelas atau apa saja, sebagai array (sampai batas setting “Batas” mode, awalnya 64). Pemain tidak ikut (pakai “Pemain dalam radius”).",
       "in": {
         "pos": {
           "label": "Sekitar titik",
@@ -17955,7 +17955,7 @@
     },
     "spatial~nearest_entity": {
       "title": "Entity terdekat",
-      "help": "Entity dari satu kelas yang paling dekat ke sebuah titik atau entity, dalam “Jarak maks”; kosong kalau tidak ada. Pemain tidak dihitung.",
+      "help": "Entity dari satu kelas yang paling dekat ke titik atau entity, dalam “Jarak maks”; kosong kalau tidak ada. Pemain tidak dihitung.",
       "example": "Saat round dimulai, “Entity terdekat” dibaca dan ditampilkan di konsol server.",
       "in": {
         "pos": {
@@ -18029,7 +18029,7 @@
     },
     "random~chance": {
       "title": "Peluang acak",
-      "help": "Ya sebanyak “Persen”% dari waktu (undian baru tiap kali dihitung).",
+      "help": "“Ya” dengan peluang “Persen”% (diundi ulang tiap kali dihitung).",
       "example": "Saat round dimulai, “Peluang acak” dibaca dan ditampilkan di konsol server.",
       "in": {
         "pct": {
@@ -18070,7 +18070,7 @@
           "help": "Bobot: daftar angka. Butuh kabel."
         },
         "items": {
-          "label": "Item",
+          "label": "Elemen",
           "help": "Elemen: daftar dengan tipe yang diatur di “Berisi”. Opsional."
         }
       },
@@ -18080,7 +18080,7 @@
           "help": "Indeks: angka."
         },
         "item": {
-          "label": "Item",
+          "label": "Elemen",
           "help": "Elemen: tipe yang diatur di “Berisi”."
         }
       },
@@ -18093,7 +18093,7 @@
     },
     "math~map_range": {
       "title": "Petakan rentang",
-      "help": "Nilai dari satu rentang dipindah ke rentang lain: Min masuk..Maks masuk jadi Min keluar..Maks keluar (“Batasi” menjaganya tetap di dalam).",
+      "help": "Nilai dari satu rentang dipindah ke rentang lain: Min input..Maks input jadi Min output..Maks output (“Batasi” menjaganya tetap di dalam).",
       "example": "Saat round dimulai, “Petakan rentang” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
@@ -18101,20 +18101,20 @@
           "help": "Nilai: angka. Kosongkan untuk memakai setting node."
         },
         "in_min": {
-          "label": "Min masuk",
-          "help": "Min masuk: angka. Kosongkan untuk memakai setting node."
+          "label": "Min input",
+          "help": "Min input: angka. Kosongkan untuk memakai setting node."
         },
         "in_max": {
-          "label": "Maks masuk",
-          "help": "Maks masuk: angka. Kosongkan untuk memakai setting node."
+          "label": "Maks input",
+          "help": "Maks input: angka. Kosongkan untuk memakai setting node."
         },
         "out_min": {
-          "label": "Min keluar",
-          "help": "Min keluar: angka. Kosongkan untuk memakai setting node."
+          "label": "Min output",
+          "help": "Min output: angka. Kosongkan untuk memakai setting node."
         },
         "out_max": {
-          "label": "Maks keluar",
-          "help": "Maks keluar: angka. Kosongkan untuk memakai setting node."
+          "label": "Maks output",
+          "help": "Maks output: angka. Kosongkan untuk memakai setting node."
         }
       },
       "out": {
@@ -18152,7 +18152,7 @@
     },
     "math~trig": {
       "title": "Sin / Cos / Tan",
-      "help": "Sinus, kosinus, atau tangen sebuah sudut (derajat, atau radian).",
+      "help": "Sinus, kosinus, atau tangen sudut (derajat, atau radian).",
       "example": "Saat round dimulai, “Sin / Cos / Tan” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
@@ -18806,8 +18806,8 @@
           "help": "Yaw: angka. Kosongkan untuk memakai setting node."
         },
         "pitch": {
-          "label": "Nada",
-          "help": "Nada: angka. Kosongkan untuk memakai setting node."
+          "label": "Pitch",
+          "help": "Pitch: angka. Kosongkan untuk memakai setting node."
         }
       },
       "out": {
@@ -18822,7 +18822,7 @@
           "help": "Angka dari -360 sampai 360. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         },
         "pitch": {
-          "label": "Nada",
+          "label": "Pitch",
           "help": "Angka dari -90 sampai 90. Kalau ada kabel di pin dengan nama yang sama, kabel itu yang dipakai."
         }
       }
@@ -18860,7 +18860,7 @@
     },
     "vec~to_angles": {
       "title": "Arah ke sudut",
-      "help": "Sebuah arah sebagai sudut (pitch, yaw, 0), untuk membidik dan perhitungan “Arahkan pandangan”.",
+      "help": "Arah sebagai sudut (pitch, yaw, 0), untuk membidik dan perhitungan “Arahkan pandangan”.",
       "example": "Saat round dimulai, “Arah ke sudut” dibaca dan ditampilkan di konsol server.",
       "in": {
         "a": {
@@ -19092,12 +19092,12 @@
           "help": "Entity yang kena: entity (benda di map)."
         },
         "normal": {
-          "label": "Normal kena",
-          "help": "Normal kena: posisi atau arah (X, Y, Z)."
+          "label": "Normal permukaan",
+          "help": "Normal permukaan: posisi atau arah (X, Y, Z)."
         },
         "hit": {
-          "label": "Yang kena",
-          "help": "Yang kena: ya atau tidak."
+          "label": "Kena",
+          "help": "Kena: ya atau tidak."
         }
       },
       "params": {
@@ -19281,12 +19281,12 @@
           "help": "Menjalankan node ini."
         },
         "a": {
-          "label": "Sudut",
-          "help": "Sudut: posisi atau arah (X, Y, Z). Butuh kabel."
+          "label": "Pojok",
+          "help": "Pojok: posisi atau arah (X, Y, Z). Butuh kabel."
         },
         "b": {
-          "label": "Sudut seberang",
-          "help": "Sudut seberang: posisi atau arah (X, Y, Z). Butuh kabel."
+          "label": "Pojok seberang",
+          "help": "Pojok seberang: posisi atau arah (X, Y, Z). Butuh kabel."
         }
       },
       "out": {
@@ -19316,7 +19316,7 @@
     },
     "debug~draw_point": {
       "title": "Gambar titik debug",
-      "help": "Menggambar kotak kecil di sekitar sebuah titik selama beberapa detik. Hanya tampil saat pengujian (Playtest dan uji coba); mode yang sudah jadi tidak menggambar apa pun.",
+      "help": "Menggambar kotak kecil di sekitar titik selama beberapa detik. Hanya tampil saat pengujian (Playtest dan uji coba); mode yang sudah jadi tidak menggambar apa pun.",
       "example": "Saat round dimulai, “Gambar titik debug” berjalan.",
       "in": {
         "exec": {
@@ -19430,7 +19430,7 @@
     },
     "spatial~free_spot": {
       "title": "Cari tempat kosong terdekat",
-      "help": "Tempat di dekat sebuah titik yang muat untuk pemain (atau hull pilihanmu): titik itu sendiri kalau kosong, kalau tidak yang terdekat dalam lingkaran-lingkaran di sekitarnya, sampai “Jarak maks” (paling banyak sejumlah percobaan di setting “Batas” mode, awalnya 64). “Ketemu” bernilai tidak kalau tidak ada (“Posisi” lalu berisi titik itu).",
+      "help": "Tempat di dekat titik yang muat untuk pemain (atau hull pilihanmu): titik itu sendiri kalau kosong, kalau tidak yang terdekat dalam lingkaran-lingkaran di sekitarnya, sampai “Jarak maks” (paling banyak sejumlah percobaan di setting “Batas” mode, awalnya 64). “Ketemu” bernilai tidak kalau tidak ada (“Posisi” lalu berisi titik itu).",
       "example": "Saat round dimulai, “Cari tempat kosong terdekat” dibaca dan ditampilkan di konsol server.",
       "in": {
         "pos": {
@@ -19456,7 +19456,7 @@
             "stand": "Pemain berdiri",
             "duck": "Pemain jongkok",
             "large": "Besar (makhluk besar)",
-            "point": "Sebuah titik"
+            "point": "Titik"
           }
         },
         "max": {
@@ -19467,7 +19467,7 @@
     },
     "player~language": {
       "title": "Bahasa pemain",
-      "help": "Bahasa seorang pemain: milik AMX Mod X untuknya (setting lang-nya, kalau tidak milik server, seperti en), atau milik game-nya (cl_language, seperti english: kosong untuk bot, dan sebentar sampai game-nya menjawab).",
+      "help": "Bahasa pemain: milik AMX Mod X untuknya (setting lang-nya, kalau tidak milik server, seperti en), atau milik game-nya (cl_language, seperti english: kosong untuk bot, dan sebentar sampai game-nya menjawab).",
       "example": "Saat pemain spawn, “Bahasa pemain” dibaca dan ditampilkan di konsol server.",
       "in": {
         "player": {
@@ -19508,11 +19508,11 @@
       "out": {
         "ok": {
           "label": "Berhasil",
-          "help": "Berjalan kalau memang begitu."
+          "help": "Berjalan kalau entity-nya memang cocok."
         },
         "fail": {
           "label": "Gagal",
-          "help": "Berjalan kalau bukan."
+          "help": "Berjalan kalau entity-nya tidak cocok."
         },
         "out": {
           "label": "NPC",
@@ -19536,11 +19536,11 @@
       "out": {
         "ok": {
           "label": "Berhasil",
-          "help": "Berjalan kalau memang begitu."
+          "help": "Berjalan kalau entity-nya memang cocok."
         },
         "fail": {
           "label": "Gagal",
-          "help": "Berjalan kalau bukan."
+          "help": "Berjalan kalau entity-nya tidak cocok."
         },
         "out": {
           "label": "Proyektil",
@@ -19564,11 +19564,11 @@
       "out": {
         "ok": {
           "label": "Berhasil",
-          "help": "Berjalan kalau memang begitu."
+          "help": "Berjalan kalau entity-nya memang cocok."
         },
         "fail": {
           "label": "Gagal",
-          "help": "Berjalan kalau bukan."
+          "help": "Berjalan kalau entity-nya tidak cocok."
         },
         "out": {
           "label": "Volume trigger",
@@ -19592,11 +19592,11 @@
       "out": {
         "ok": {
           "label": "Berhasil",
-          "help": "Berjalan kalau memang begitu."
+          "help": "Berjalan kalau entity-nya memang cocok."
         },
         "fail": {
           "label": "Gagal",
-          "help": "Berjalan kalau bukan."
+          "help": "Berjalan kalau entity-nya tidak cocok."
         },
         "out": {
           "label": "Penanda objektif",
@@ -19620,11 +19620,11 @@
       "out": {
         "ok": {
           "label": "Berhasil",
-          "help": "Berjalan kalau memang begitu."
+          "help": "Berjalan kalau entity-nya memang cocok."
         },
         "fail": {
           "label": "Gagal",
-          "help": "Berjalan kalau bukan."
+          "help": "Berjalan kalau entity-nya tidak cocok."
         },
         "out": {
           "label": "Komponen",
@@ -19634,7 +19634,7 @@
     },
     "ent~set_transform": {
       "title": "Atur transform entity",
-      "help": "Menaruh entity sesuai sebuah transform: “Posisi”, “Rotasi”, “Skala” (prop dan sprite; ukuran pemain tidak bisa diubah), dan “Kecepatan”.",
+      "help": "Menaruh entity sesuai transform: “Posisi”, “Rotasi”, “Skala” (prop dan sprite; ukuran pemain tidak bisa diubah), dan “Kecepatan”.",
       "in": {
         "exec": {
           "help": "Menjalankan node ini."
@@ -19718,7 +19718,7 @@
     },
     "color~break": {
       "title": "Pecah warna",
-      "help": "Merah, hijau, biru, dan alpha sebuah warna (masing-masing 0 sampai 255).",
+      "help": "Merah, hijau, biru, dan alpha warna (masing-masing 0 sampai 255).",
       "in": {
         "in": {
           "label": "Warna",
@@ -19862,7 +19862,7 @@
     },
     "asset~file_name": {
       "title": "Nama file",
-      "help": "Nama file sebuah Model, Sprite, atau Suara sebagai teks (models/....mdl; suara dari dalam sound/), untuk ditampilkan atau dicatat di log. Kosong kalau tidak ada.",
+      "help": "Nama file Model, Sprite, atau Suara sebagai teks (models/....mdl; suara dari dalam sound/), untuk ditampilkan atau dicatat di log. Kosong kalau tidak ada.",
       "in": {
         "file": {
           "label": "File",

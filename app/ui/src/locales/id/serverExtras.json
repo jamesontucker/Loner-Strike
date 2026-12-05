@@ -52,8 +52,8 @@
     "savingMode": "Menyimpan rotasi {{mode}}…",
     "theMapsMadeForIt": "map yang dibuat untuknya",
     "theMainRotation": "rotasi utama",
-    "missing_other": "{{count}} map di daftar belum terinstal. Hapus sebelum menyimpan.",
-    "removeMissing_other": "Hapus {{count}} map yang belum terinstal",
+    "missing_other": "{{count}} map di daftar belum terinstal. Lepas dari daftar sebelum menyimpan.",
+    "removeMissing_other": "Lepas {{count}} map yang belum terinstal",
     "mapCount_other": "{{count}} map. Perubahan daftar disimpan saat kamu menekan “Simpan rotasi”; tombol di bawah langsung tersimpan."
   },
   "messages": {
@@ -97,7 +97,7 @@
     "count_other": "{{count}} pesan."
   },
   "kickers": {
-    "youTheHostNeverAre": " Kamu, sang host, tidak pernah.",
+    "youTheHostNeverAre": " Kamu sebagai host juga tidak pernah.",
     "awayPing": "AFK & ping",
     "keepSlotsFreeForPeople": "Sisakan slot untuk orang yang benar-benar main. Bot tidak pernah dipindah atau di-kick, begitu juga yang punya imunitas (pemilik).{{host}}",
     "awayPlayers": "Pemain AFK",
@@ -105,7 +105,7 @@
     "moveToSpectatorAfter": "Pindahkan ke penonton setelah",
     "ofDoingNothingWhileAlive": "Diam saja selama masih hidup. Mereka diperingatkan dulu.",
     "thenKickAfter": "Lalu kick setelah",
-    "unlessTheyJoinATeam": "Kecuali mereka masuk tim lagi. Orang yang tidak pernah memilih tim menunggu dua kali waktu itu.",
+    "unlessTheyJoinATeam": "Kecuali mereka masuk tim lagi. Orang yang tidak pernah memilih tim menunggu kedua waktu itu.",
     "highPing": "Ping tinggi",
     "someoneWhoseConnectionStaysSlow": "Orang yang koneksinya terus lambat dapat peringatan, lalu di-kick. Tidak saat map sedang dimuat, atau tepat setelah mereka masuk.",
     "pingLimit": "Batas ping",
@@ -180,10 +180,10 @@
     "fastDownloadsAreOff": "Unduhan cepat nonaktif",
     "savingTheFastDownloadAddress": "Menyimpan alamat unduhan cepat…",
     "copiedFilesMbUploadThat_other": "{{count}} file disalin ({{mb}} MB). Unggah isi folder itu ke web server kamu.",
-    "theresNoCustomContentTo": "Tidak ada konten custom untuk disalin: semua di sini bawaan game.",
+    "theresNoCustomContentTo": "Tidak ada konten kustom untuk disalin: semua di sini bawaan game.",
     "copyingFilesForYourWeb": "Menyalin file untuk web server kamu…",
     "fastDownloads": "Unduhan cepat",
-    "playersWhoDontHaveA": "Pemain yang tidak punya map, suara atau model custom mengunduhnya dari server game, dan itu lambat. Dengan unduhan cepat mereka mengambilnya dari web server kamu lewat HTTP, dalam hitungan detik. Folder di web server harus mirip folder game: <b>maps/</b>, <b2>sound/</b2>, <b3>models/</b3>, <b4>sprites/</b4> dan seterusnya.",
+    "playersWhoDontHaveA": "Pemain yang tidak punya map, suara atau model kustom mengunduhnya dari server game, dan itu lambat. Dengan unduhan cepat mereka mengambilnya dari web server kamu lewat HTTP, dalam hitungan detik. Folder di web server harus mirip folder game: <b>maps/</b>, <b2>sound/</b2>, <b3>models/</b3>, <b4>sprites/</b4> dan seterusnya.",
     "webAddressOfThatFolder": "Alamat web folder itu",
     "playersDownloadMissingMapsAnd": "Pemain mengunduh map dan suara yang kurang dari folder web ini, bukan dari server game. Hosting apa pun yang menyajikan file biasa bisa.",
     "leaveItEmptyToTurn": "Kosongkan untuk mematikan unduhan cepat.",
@@ -192,7 +192,7 @@
     "save": "Simpan",
     "copyFilesForYourWeb": "Salin file untuk web server kamu",
     "copying": "Menyalin…",
-    "copiesTheCustomMapsAnd": "Menyalin map custom dan kebutuhannya, plus suara dan model mode game kamu, ke folder pilihanmu, siap diunggah.",
+    "copiesTheCustomMapsAnd": "Menyalin map kustom dan kebutuhannya, plus suara dan model mode game kamu, ke folder pilihanmu, siap diunggah.",
     "setByFastDownloads": "Alamat ini diatur oleh “Unduhan cepat” di tab <tab>Website, unduhan & Discord</tab> server, yang menyajikan file dari server itu sendiri. Tidak ada yang perlu diunggah.",
     "thisServerIsOnA": "Server ini ada di mesin Linux, jadi tidak butuh web server sendiri. Aktifkan “Unduhan cepat” di tab “Website, unduhan & Discord”: server menyajikan file-nya dan mengisi alamat ini. Butuh alamat di domain milikmu, tapi tidak butuh website.",
     "setUpFastDownloads": "Siapkan unduhan cepat",
@@ -237,7 +237,7 @@
   "labels": {
     "moveMapUp": "Naikkan {{map}}",
     "moveMapDown": "Turunkan {{map}}",
-    "removeMap": "Hapus {{map}}",
+    "removeMap": "Lepas {{map}} dari rotasi",
     "message": "Pesan {{number}}"
   },
   "units": {
@@ -246,5 +246,5 @@
   },
   "savedUntilThen": "Sampai saat itu setting kamu disimpan di sini, tapi game tidak memakainya.",
   "rotationBack": "{{mode}} memakai {{back}} lagi.",
-  "youHostSuffix": ", kamu (sang host)"
+  "youHostSuffix": ", kamu (host)"
 }

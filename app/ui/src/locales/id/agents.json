@@ -19,10 +19,10 @@
   "copyFailed": "Gagal menyalin. Pilih teksnya dan salin manual.",
   "didnTWork": "Tidak berhasil",
   "done": "Selesai",
-  "intro": "Izinkan agen coding seperti Claude Code memakai Alat (Beta) Loner-Strike: membaca map, mengeceknya untuk bot, membangun di editor map, memperbaiki nav, menjalankan server kamu. Cuma program di komputer ini yang punya token yang bisa terhubung.",
+  "intro": "Izinkan agen coding seperti Claude Code memakai Alat (Beta) Loner-Strike: membaca map, mengecek apakah map cocok untuk bot, membangun di editor map, memperbaiki nav, menjalankan server kamu. Cuma program di komputer ini yang punya token yang bisa terhubung.",
   "limits": {
     "secrets": "Password, token dan key tidak pernah ditampilkan ke agen.",
-    "text": "Agen bisa melakukan apa yang bisa kamu lakukan di app, dengan aturan halaman yang sama. Kamu ditanya di sini dulu sebelum apa pun yang menghapus, mengeluarkan, nge-kick atau nge-ban, menghentikan server yang ada pemainnya, menutup game kamu, atau go public atau online. Ini tetap hakmu sendiri:",
+    "text": "Agen bisa melakukan apa yang bisa kamu lakukan di app, dengan aturan halaman yang sama. Kamu ditanya di sini dulu sebelum apa pun yang menghapus, melepas, kick atau ban pemain, menghentikan server yang ada pemainnya, menutup game kamu, atau membuat sesuatu jadi publik atau online. Ini tetap hanya bisa kamu lakukan:",
     "title": "Yang tidak bisa dilakukan agen"
   },
   "loadFailed": "Gagal memuat setting ini.",
@@ -36,13 +36,13 @@
   "saving": "Menyimpan setting…",
   "setup": {
     "agent": "Agen kamu",
-    "http": "Untuk agen yang tidak bisa menjalankan program, atau kalau kamu lebih suka HTTP. Alamat dan token-nya ada di setup: pertahankan token yang sama setelah restart di bawah, atau salin lagi setelah tiap restart.",
-    "movingPort": "Pindah ke port baru…",
+    "http": "Untuk agen yang tidak bisa menjalankan program, atau kalau kamu lebih suka HTTP. Alamat dan token-nya ada di setup: aktifkan “Pakai token yang sama setelah restart” di bawah, atau salin lagi setelah tiap restart.",
+    "movingPort": "Memindahkan ke port baru…",
     "note": "Siapkan sekali saja. Setup biasa menjalankan bridge Loner-Strike, yang menemukan app sendiri, jadi tetap jalan setelah restart.",
     "port": "Port untuk agen AI",
     "portRange": "Pilih port dari 1024 sampai 65535.",
     "title": "Hubungkan agen",
-    "httpInstead": "Hubungkan lewat HTTP dengan token saja"
+    "httpInstead": "Hubungkan lewat HTTP dengan token sebagai gantinya"
   },
   "token": {
     "keep": "Pakai token yang sama setelah restart",

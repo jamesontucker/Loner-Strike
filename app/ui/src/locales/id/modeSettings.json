@@ -326,7 +326,7 @@
     }
   },
   "gm_bf_breakables": {
-    "name": "Bot tembak barang pecah",
+    "name": "Bot tembak benda yang bisa hancur",
     "options": {
       "0": "Aktif",
       "1": "Nonaktif"
@@ -467,7 +467,7 @@
     }
   },
   "gm_atmo_spec": {
-    "name": "Bot duduk di spec",
+    "name": "Bot nonton di spec",
     "options": {
       "0": "Aktif",
       "1": "Nonaktif"
@@ -669,7 +669,7 @@
     }
   },
   "lst_lives": {
-    "name": "Nyawa mimpi buruk",
+    "name": "Nyawa (Mimpi buruk)",
     "options": {
       "0": "3",
       "1": "5",
@@ -713,7 +713,7 @@
     }
   },
   "dr_bot_trap_chance": {
-    "name": "Semangat bot pasang jebakan",
+    "name": "Semangat bot memicu jebakan",
     "options": {
       "0": "Rendah",
       "1": "Normal",
@@ -721,7 +721,7 @@
     }
   },
   "bb_build_time": {
-    "name": "Waktu bangun",
+    "name": "Waktu membangun",
     "options": {
       "0": "45 dtk",
       "1": "90 dtk",

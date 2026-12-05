@@ -67,8 +67,8 @@
   },
   "packsNote": "Beberapa pilihan dari suara Counter-Strike 1.6 di GameBanana. Yang diganti di-backup, dan menghapus paket akan mengembalikannya.",
   "packsNoteServer": "Beberapa pilihan dari suara Counter-Strike 1.6 di GameBanana. Paket yang mengganti suara game mengubah yang kamu dengar, jadi dipasang di game kamu sendiri; paket musik dipasang di server ini. Yang diganti di-backup, dan menghapus paket akan mengembalikannya.",
-  "pageNote": "Musik akhir round, suara Quake dan paket suara di game kamu. Pemain mengunduh suara custom saat pertama kali masuk.",
-  "pageNoteServer": "Musik akhir round, suara Quake dan paket suara di server ini. Pemain mengunduh suara custom saat pertama kali masuk.",
+  "pageNote": "Musik akhir round, suara Quake dan paket suara di game kamu. Pemain mengunduh suara kustom saat pertama kali masuk.",
+  "pageNoteServer": "Musik akhir round, suara Quake dan paket suara di server ini. Pemain mengunduh suara kustom saat pertama kali masuk.",
   "previewFailed": "Tidak bisa memutarnya di sini. Game mungkin tetap bisa.",
   "quake": {
     "announcerChanged": "Announcer diganti. Terdengar mulai map berikutnya.",

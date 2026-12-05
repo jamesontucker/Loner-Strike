@@ -1,6 +1,6 @@
 {
   "aPack": "sebuah paket",
-  "aToZ": "A ke Z",
+  "aToZ": "A–Z",
   "addAMapFile": "Tambah file map",
   "addToFavorites": "Tambah ke favorit",
   "addedByYou": "Ditambahkan olehmu",
@@ -27,7 +27,7 @@
   "copyFromGame": "Salin map dari game kamu",
   "copyToAServer": "Salin ke server",
   "downloaded": "Diunduh",
-  "downloadedFirst": "Yang diunduh duluan",
+  "downloadedFirst": "Diunduh duluan",
   "empty": {
     "game": "Loner-Strike tidak menemukan map apa pun di game kamu. Ambil dari “Tambah konten”, atau tambahkan file map.",
     "server": "Server ini tidak punya map. Ambil lewat “Ambil map”, atau cek file game server-nya."
@@ -113,7 +113,7 @@
     "title": "Ajari bot map"
   },
   "unreachable": "Tidak bisa terhubung ke app.",
-  "zToA": "Z ke A",
+  "zToA": "Z–A",
   "fav": {
     "removeNamed": "Hapus {{name}} dari favorit",
     "addNamed": "Tambah {{name}} ke favorit",

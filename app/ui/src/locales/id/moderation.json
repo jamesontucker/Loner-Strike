@@ -10,13 +10,13 @@
     "youCanLiftItUnder": "Kamu bisa mencabutnya di “Ban”.",
     "ban": "Ban",
     "isBanned": "{{player}} di-ban",
-    "banning": "Nge-ban {{player}}…",
+    "banning": "Mem-ban {{player}}…",
     "aTimedBanAlsoEnds": "Ban berwaktu juga berakhir kalau server di-restart.",
     "banWeek": "Ban {{player}} selama seminggu? Dia di-kick kalau sedang main. {{note}}",
     "banGood": "Ban {{player}} permanen? Dia di-kick kalau sedang main. {{note}}"
   },
   "banButton": {
-    "banning": "Nge-ban…",
+    "banning": "Mem-ban…",
     "ban": "Ban"
   },
   "statsTab": {
@@ -49,7 +49,7 @@
     "updated": "Diperbarui {{time}}. ",
     "ranksGoByPlayerName": " Rank mengikuti nama pemain, jadi ganti nama memulai entri baru.",
     "countGamesAgainstBots": "Hitung game melawan bot",
-    "killsAndDeathsAgainstBots": "Kill dan mati melawan bot ikut dihitung di statistik semua orang. Matikan untuk me-rank game antar manusia saja. Mulai map berikutnya.",
+    "killsAndDeathsAgainstBots": "Kill dan mati melawan bot ikut dihitung di statistik semua orang. Matikan supaya rank cuma dihitung dari game antar manusia. Berlaku mulai map berikutnya.",
     "startOverClearsEveryPlayers": "Mulai dari nol<span>Menghapus statistik dan rank semua pemain, di sini dan di /rank dan /top15 di game.</span>",
     "resetting": "Me-reset…",
     "botsLeftOut_other": ", {{count}} entri bot tidak dihitung",
@@ -127,7 +127,7 @@
     "steamidLikeSteam01": "SteamID, misalnya STEAM_0:1:12345",
     "orSelectSomeoneOnThe": "Atau pilih seseorang di tab <TabLink>Pemain</TabLink>, di log chat atau di statistik.",
     "thatIsntASteamidYet": "Itu belum SteamID. Bentuknya seperti STEAM_0:1:12345.",
-    "adminsAndModeratorsInThe": "Admin dan moderator di game: <span>amx_gag &lt;name&gt; &lt;minutes&gt; [chat|voice|both]</span> dan <span2>amx_ungag &lt;name&gt;</span2> di console. 0 menit berarti sampai dicabut.",
+    "adminsAndModeratorsInThe": "Admin dan moderator di game: <span>amx_gag &lt;nama&gt; &lt;menit&gt; [chat|voice|both]</span> dan <span2>amx_ungag &lt;nama&gt;</span2> di konsol. 0 menit berarti sampai dicabut.",
     "swearFilter": "Filter kata kasar",
     "wordsThatGetStarredOut": "Kata yang disensor dengan bintang, atau menghentikan pesannya. Satu kata juga menangkap kata lebih panjang yang diawali kata itu, jadi “anjing” juga kena “anjingnya”. Perintah seperti /rtv tidak pernah disentuh.",
     "whenSomeoneSwears": "Saat seseorang berkata kasar",
@@ -200,7 +200,7 @@
     "playersCanApplyToModerate": "Pemain bisa melamar jadi moderator server ini dari Discord Loner-Strike.",
     "letLonerStrikeDiscordModerators": "Biarkan moderator Discord Loner-Strike memutuskan",
     "applicationsAlsoGoToThe": "Lamaran juga dikirim ke moderator Discord, yang bisa menyetujui atau menolaknya. Kamu selalu bisa memutuskan sendiri.",
-    "honorLonerStrikeSupporters": "Hargai supporter Loner-Strike",
+    "honorLonerStrikeSupporters": "Berlakukan VIP supporter Loner-Strike",
     "supportersOnThisServerGet": "Supporter di server ini dapat VIP supporter (Admin › VIP & donasi). App kamu cuma bertanya tentang pemain yang sedang ada di sana."
   },
   "applications": {
@@ -242,7 +242,7 @@
     "theSupportersVipSettingsDidnt": "Setting VIP supporter gagal dimuat",
     "lonerStrikeDidntAnswerIf": "Loner-Strike tidak merespons. Kalau masih memulai, tunggu sebentar, lalu coba lagi.",
     "lonerStrikeSupporters": "Supporter Loner-Strike",
-    "peopleWhoSupportLonerStrike": "Orang yang mendukung Loner-Strike dapat VIP kosmetik di server resmi. Kamu juga bisa menghargainya di server kamu: app kamu cuma bertanya ke Loner-Strike tentang pemain yang sedang ada di server. Tidak pernah memberi kuasa admin, perlengkapan, uang atau kemampuan.",
+    "peopleWhoSupportLonerStrike": "Orang yang mendukung Loner-Strike dapat VIP kosmetik di server resmi. Kamu juga bisa memberlakukannya di server kamu: app kamu cuma bertanya ke Loner-Strike tentang pemain yang sedang ada di server. Tidak pernah memberi akses admin, perlengkapan, uang atau kemampuan.",
     "offUnlessYouTurnIt": "Nonaktif kecuali kamu mengaktifkannya.",
     "claimTheServerFirstUnder": "Klaim server dulu, di “Kontrol bersama › Peran Loner-Strike”.",
     "thisIsAnOfficialServer": "Ini server resmi: supporter selalu dapat VIP-nya di sini.",

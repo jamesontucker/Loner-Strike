@@ -26,7 +26,10 @@ kini" (→ perbarui / update), "muat turun / muat naik" (→ unduh / unggah), "f
 - **Buttons and menu items: a bare verb (base form, imperative), sentence case**: Simpan, Batal,
   Tutup, Kembali, Coba lagi, Instal, Hapus, Buka, Mulai, Stop, Main, Tambah, Salin.
 - **Busy labels: me- verb + "…"**: Menyimpan…, Memuat…, Menginstal…, Mengunduh…, Memeriksa…,
-  Memproses… (Working…). Where the code adds "…" itself, don't add it.
+  Memproses… (Working…). Where the code adds "…" itself, don't add it. English stems take a
+  hyphen and the right me- form: Mem-ban…, Meng-kick…, Me-mute…, Men-slap…, Men-slay…, Me-restart…,
+  Me-logout…, Meng-unban…. The same forms in activity-log lines ("Mem-ban pemain permanen").
+  Never "Nge-…" in UI text (chat lines only); in prose use the bare verb: "Moderator bisa ban".
 - **Errors**: "Gagal …" for a failed action ("Gagal menyimpan file ({{reason}})."), "Tidak bisa …"
   for can't ("Tidak bisa terhubung ke app."). The reason in parentheses stays at the end.
 - **Done / OK**: "Selesai." / "OK".
@@ -157,7 +160,7 @@ game says them), bot command examples (go b, rush a: the bots' parser reads Engl
 | radar / HUD | radar / HUD | |
 | nav / navigation mesh | nav / mesh navigasi (nav) | the bots' .nav file |
 | waypoint | waypoint | |
-| kick / ban / unban | kick / ban / unban | "nge-kick" only in chat lines; UI: "kick pemain" |
+| kick / ban / unban | kick / ban / unban | "nge-kick" only in chat lines; UI: "kick pemain"; busy Meng-kick… / Mem-ban… |
 | mute (voice) / gag (chat) | mute / gag | mute + gag = mute chat dan suara |
 | slay / slap / freeze | slay / slap / bekukan | AMXX command names kept |
 | admin / owner / moderator / VIP | admin / pemilik / moderator / VIP | never "mod" for moderator (Mod = Mods page) |
@@ -196,7 +199,7 @@ list Acak dari daftar · Always Selalu · Mostly Hampir selalu · Their own way 
 | Play (page / button) | Main | |
 | Servers / server | Server / server | never "peladen" (no player says it) |
 | dedicated server | dedicated server | |
-| host (person) / host a game | host / bikin server, nge-host | "a game you host" = game yang kamu host |
+| host (person) / host a game | host / bikin server, meng-host | "a game you host" = game yang kamu host; "nge-host" chat only |
 | machine (rented Linux) | mesin | |
 | Settings / setting | Pengaturan / setting | "a setting" = setting / opsi; mode settings = setting mode |
 | install / reinstall / uninstall | instal / instal ulang / uninstal | busy Menginstal… |
@@ -256,7 +259,7 @@ list Acak dari daftar · Always Selalu · Mostly Hampir selalu · Their own way 
 | AI Conversation | Obrolan AI | |
 | AI & voice (server tab) | AI & suara | |
 | token, QR code, port, router, firewall, relay | token, kode QR, port, router, firewall, relay | |
-| password | password | Join password = password masuk; console password (RCON) = password konsol |
+| password | password | Join password = password masuk; console password (RCON) = password konsol; the game/server console is always "konsol" (buka konsol (~), perintah konsol, konsol HLTV), never "console" |
 | CrossOver bottle | bottle CrossOver | |
 | Find servers | Cari server | |
 | sign out | keluar | |
@@ -272,7 +275,7 @@ list Acak dari daftar · Always Selalu · Mostly Hampir selalu · Their own way 
 | This network / Anyone with the address | Jaringan ini / Siapa pun yang punya alamatnya | |
 | Spectators & demos | Penonton & demo | |
 | Website, downloads & Discord | Website, unduhan & Discord | |
-| Shared control | Kontrol bersama | helper / owner = pembantu / pemilik |
+| Shared control | Kontrol bersama | helper / owner = helper / pemilik (never "pembantu": reads as house maid) |
 | take away access | cabut akses | |
 | start options | opsi start | |
 | tick rate | tick rate | |
@@ -320,7 +323,7 @@ list Acak dari daftar · Always Selalu · Mostly Hampir selalu · Their own way 
 | screenshot | screenshot | |
 | source (.sma) | source / kode sumber | editable source = source yang bisa diedit |
 | include (.inc) | include | |
-| brush / face / entity | brush / sisi (face) / entity | classname, key kept |
+| brush / face / entity | brush / face / entity | brush face = "face" everywhere (mappers say it); "sisi" only for sides of a shape (cylinder, tube) |
 | vertex | vertex | |
 | grid | grid | snap to grid = snap ke grid |
 | shear / extrude / hollow / carve / merge | miringkan / extrude / lubangi (hollow) / potong (carve) / gabungkan | |
@@ -357,7 +360,7 @@ list Acak dari daftar · Always Selalu · Mostly Hampir selalu · Their own way 
 | focus mode | mode fokus | |
 | spot / Go to / link | titik / Pergi ke / tautan (nav link = koneksi) | |
 | bookmark | bookmark | |
-| frame (sprite) / frame (camera, verb) | frame / bingkai (pas-kan kamera) | |
+| frame (sprite) / frame (camera, verb) | frame / fokuskan, fokus ke (Frame selection = Fokus ke pilihan; Frame the whole map = Tampilkan seluruh map; F: fokus) | never "bingkai" (picture frame); Fit = Paskan (no hyphen) |
 | hint kinds | Titik camp, Titik sniper, Titik bertahan, Tombol, Lompat, Jongkok, Hindari area, Rute pilihan | |
 | layers / heat map / hiding spot / cover | layer / heat map / tempat sembunyi / perlindungan | |
 | island / one-way link | pulau (terisolasi) / koneksi satu arah | |
@@ -563,3 +566,20 @@ Indonesian forms ("tayangan ulang", "rekaman demo", "prasetel", "pengaya") read 
 - Replay fall height: "jatuh dari ketinggian {{drop}}" (never "dijatuhkan")
 - Bot command example lines (misc botCommands.lines.*) stay English; the note says bots only understand English
 - Mac/Windows menu paths in Indonesian: “Pengaturan Sistem > Privasi & Keamanan > Mikrofon”, “Pengaturan > Jaringan & internet”, “Jaringan pribadi”, Tong Sampah, “Izinkan”
+
+### Settled by the validation (2026-12)
+- a save (saved version) = versi tersimpan / versi yang disimpan ("50 versi tersimpan terakhir", "sebelum terakhir kali disimpan"); never "simpanan" (savings / mistress)
+- Keep (button next to Remove/New name) = Pertahankan (Simpan is Save); Remove from game (Studio, keeps graph) = Keluarkan dari game
+- Heal (player action) = Isi darah (Mengisi darah…); "Pulihkan" stays the backup Restore
+- Admin powers = akses admin ("kuasa" reads supernatural); honor supporters' VIP = berlakukan
+- "The game has {{map}} loaded" = "Map {{map}} sedang terbuka di game" (never "sedang memuat" = still loading)
+- "doesn't look like a X" = "Sepertinya itu bukan X"; "Something went wrong" = "Ada yang error"; "Try again in a minute" = "Coba lagi dalam semenit"
+- Game Mode Studio mode = mode buatan Studio (never "mode Studio mode game")
+- paint a texture = pasang texture (never "warnai"); Callouts paint = Lukis; across / down (texture axes, align) = horizontal / vertikal
+- touching (box select) = bersentuhan; upstream/downstream wires = terhubung sebelumnya / sesudahnya; orphaned wires/settings = kabel menggantung / setting tak terpakai
+- Pitch (rotation) = Pitch; keyboard Key (bind) = Tombol; Corner (box) = Pojok; array Items = Elemen; Hit (yes/no) = Kena; Hit normal = Normal permukaan; In/Out value pins and ranges = Input/Output (flow pins stay Masuk/Keluar); Viewer = Pengamat; magazine = magasin
+- Quick revive = Bangkit cepat; revive time = waktu membangkitkan (no bare imperative after a noun)
+- no "sebuah"/"seorang" for English "a/an" in Studio help and choice labels
+- in game: meeting (Among Us style) = meeting; knocked down = tumbang / menumbangkan; wave held = berhasil ditahan / beres; cleared = beres / tersapu; Unfreeze = Lepas beku; footrace start = LARI!
+- prewritten bot lines = kalimat bawaan; Latency column = Ping; Friday night = Jumat malam; Laurel = daun laurel; clan = clan; Backseat gamer = Tukang ngatur; nerd = Maniak
+

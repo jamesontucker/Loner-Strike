@@ -63,12 +63,12 @@
     "latest": "Kamu sudah pakai versi terbaru.",
     "checking": "Mengecek pembaruan…",
     "didntInstall": "Pembaruan gagal diinstal.",
-    "installedRestarting": "Terinstal. Restart…",
+    "installedRestarting": "Terinstal. Me-restart…",
     "installingVersion": "Menginstal Loner-Strike {{version}}…",
     "out": "Loner-Strike {{version}} sudah rilis",
     "details": "Detail",
     "install": "Instal",
-    "restarting": "Restart…",
+    "restarting": "Me-restart…",
     "installing": "Menginstal…",
     "hide": "Sembunyikan sampai pembaruan berikutnya"
   },
@@ -130,7 +130,7 @@
   },
   "strip": {
     "cantReach": "Tidak terjangkau",
-    "notHosting": "Tidak nge-host",
+    "notHosting": "Tidak meng-host",
     "notRunning": "Tidak berjalan",
     "players_other": "{{n}}/{{max}} pemain",
     "bots_other": "({{count}} bot)",
@@ -151,9 +151,9 @@
   },
   "uptime": {
     "justStarted": "baru mulai",
-    "min": "jalan {{m}} mnt",
-    "hours": "jalan {{h}} jam {{m}} mnt",
-    "days": "jalan {{d}} hari {{h}} jam"
+    "min": "nyala {{m}} mnt",
+    "hours": "nyala {{h}} jam {{m}} mnt",
+    "days": "nyala {{d}} hari {{h}} jam"
   },
   "where": {
     "server": "Server: <b>{{name}}</b>",
@@ -163,9 +163,9 @@
     "yourGame": "Game kamu"
   },
   "waiting": {
-    "gameOpenComputer": "Ini bekerja di game yang kamu host. {{game}} terbuka, tapi tidak sedang nge-host game: mulai game dari menu New Game di game itu, atau pilih satu di “Main” dan Loner-Strike akan me-restart-nya.",
-    "gameOpenPhone": "Ini bekerja di game yang kamu host. {{game}} terbuka, tapi tidak sedang nge-host game: mulai game dari menu New Game di game itu, atau tutup game di komputer lalu mulai dari “Main”.",
-    "start": "Ini bekerja di game yang kamu host. Mulai game dari “Main” dan halaman ini akan terisi.",
+    "gameOpenComputer": "Ini hanya bisa dipakai di game yang kamu host. {{game}} terbuka, tapi tidak sedang meng-host game: mulai game dari menu New Game di game itu, atau pilih satu di “Main” dan Loner-Strike akan me-restart-nya.",
+    "gameOpenPhone": "Ini hanya bisa dipakai di game yang kamu host. {{game}} terbuka, tapi tidak sedang meng-host game: mulai game dari menu New Game di game itu, atau tutup game di komputer lalu mulai dari “Main”.",
+    "start": "Ini hanya bisa dipakai di game yang kamu host. Mulai game dari “Main” dan halaman ini akan terisi.",
     "goToPlay": "Ke “Main”",
     "startGame": "Mulai game",
     "notSetUp": "Loner-Strike belum disiapkan di game ini, jadi belum ada yang bisa dikontrol.",

@@ -29,9 +29,9 @@
   },
   "busy": {
     "connect": "Menghubungkan ke playit.gg…",
-    "disconnect": "Memutus playit.gg…",
+    "disconnect": "Memutuskan koneksi playit.gg…",
     "cancel": "Membatalkan…",
-    "start": "Mulai berbagi…",
+    "start": "Memulai berbagi…",
     "stop": "Menghentikan berbagi…",
     "server": "Menyimpan server kamu…",
     "method": "Mengganti cara teman terhubung…",
@@ -43,11 +43,11 @@
     "hamachi": "Hamachi adalah LAN virtual versi lama yang masih banyak dipakai untuk game. Semua orang bergabung ke jaringanmu lewat ID dan password-nya; jaringan gratis muat 5 orang."
   },
   "invite": {
-    "join": "Masuk ke game {{game}}-ku.",
-    "joinNamed": "Masuk ke game {{game}}-ku “{{name}}”.",
-    "lanTab": "Di dalam game, buka Find Servers, lalu LAN, dan masuk. Atau buka console (~) dan ketik:",
+    "join": "Ayo masuk ke game {{game}} punyaku.",
+    "joinNamed": "Ayo masuk ke game {{game}} punyaku, “{{name}}”.",
+    "lanTab": "Di dalam game, buka Find Servers, lalu LAN, dan masuk. Atau buka konsol (~) dan ketik:",
     "browser": "Tempel ini di address bar browser kamu dan Steam akan membuka game lalu langsung masuk:",
-    "console": "Atau di dalam game, buka console (~) dan ketik:",
+    "console": "Atau di dalam game, buka konsol (~) dan ketik:",
     "password": "Password: {{pw}}",
     "firstTime": "Pertama kali masuk, game akan mengunduh map-ku, bisa makan waktu semenit."
   },
@@ -138,7 +138,7 @@
     "starting": "Memulai…"
   },
   "tailscale": {
-    "intro": "Jalankan Tailscale dan login ke jaringan yang aku bagikan ke kamu dulu (tailscale.com/download).",
+    "intro": "Jalankan Tailscale dulu dan login ke jaringan yang aku bagikan ke kamu (tailscale.com/download).",
     "install": "Instal Tailscale di komputer ini",
     "installInfo": "Tailscale adalah jaringan pribadi untuk perangkatmu dan teman yang kamu undang. Cuma orang di jaringan itu yang bisa menjangkau game kamu; tiap teman juga menginstal Tailscale.",
     "installed": "Terinstal.",
@@ -190,7 +190,7 @@
   "fullBots": "Server penuh dengan bot, jadi tidak ada tempat untuk teman.",
   "makeRoom": "Kosongkan tempat",
   "makingRoom": "Mengosongkan tempat…",
-  "kicking": "Nge-kick bot untuk memberi tempat…",
+  "kicking": "Meng-kick bot supaya ada tempat…",
   "inGame": "Di game kamu: {{names}}",
   "inviteHere": "Undanganmu muncul di sini setelah teman bisa terhubung."
 }

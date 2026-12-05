@@ -18,7 +18,7 @@
   "deleteMyPluginsCant": "Hapus {{name}} dari “Plugin-ku”? Ini tidak bisa dibatalkan.",
   "deprecated": "Usang. {{deprecated}}",
   "docs": "Dokumentasi",
-  "earlierSavesFileCompare": "Simpanan lama file ini: bandingkan dan pulihkan",
+  "earlierSavesFileCompare": "Versi lama file ini: bandingkan dan pulihkan",
   "error": "Error",
   "errors": "Error: {{error}}",
   "everyTimeIsSavedThe": "Tiap kali {{file}} disimpan, versi sebelumnya disimpan (20 terakhir, dan selalu yang pertama). Memulihkan juga menyimpan file saat ini, jadi kamu selalu bisa kembali.",
@@ -86,7 +86,7 @@
   "resetLonerStrikesVersion": "Reset ke versi Loner-Strike…",
   "resetting": "Me-reset…",
   "restorePreviousVersion": "Pulihkan versi sebelumnya…",
-  "returns": "Mengembalikan",
+  "returns": "Return",
   "saveCopyMyPlugins": "Simpan salinan di “Plugin-ku” sebagai:",
   "saveCopyMyPluginsAlt": "Simpan salinan di “Plugin-ku”…",
   "saveCopy": "Simpan salinan",
@@ -172,7 +172,7 @@
     "game": "Plugin game",
     "include": "File include"
   },
-  "barInfo": "Menyimpan akan menyimpan versi sebelumnya (Riwayat). “Compile” mengeceknya; “Coba di game-ku” memasangnya di game kamu dan me-restart map. Ctrl/⌘+S menyimpan, Ctrl/⌘+Enter meng-compile.",
+  "barInfo": "Saat disimpan, versi sebelumnya tetap ada di Riwayat. “Compile” mengeceknya; “Coba di game-ku” memasangnya di game kamu dan me-restart map. Ctrl/⌘+S menyimpan, Ctrl/⌘+Enter meng-compile.",
   "noHistory": "Belum ada versi lama: disimpan mulai pertama kali file disimpan di sini.",
   "communityShareNote": "Komunitas tidak menerima plugin. Untuk membagikannya, posting .sma-nya sendiri di GameBanana atau AlliedModders ({{show}} di “Lainnya”). Untuk membagikan mode di sini, buat di <studio>Studio mode game</studio>.",
   "wholePlugin": "plugin utuh",
@@ -196,9 +196,9 @@
     "plugin_cfg": "Setelah config dijalankan: baca cvar-mu di sini",
     "plugin_end": "Map akan berakhir: simpan yang kamu perlukan",
     "cmd": "Perintah chat (/kata)",
-    "clcmd": "Perintah console untuk pemain (register_clcmd)",
+    "clcmd": "Perintah konsol untuk pemain (register_clcmd)",
     "concmd": "Perintah admin dengan flag akses (register_concmd + cmd_access, butuh amxmisc)",
-    "srvcmd": "Perintah console server (register_srvcmd)",
+    "srvcmd": "Perintah konsol server (register_srvcmd)",
     "putinserver": "Pemain masuk ke game (client_putinserver)",
     "disconnected": "Pemain keluar (client_disconnected)",
     "authorized": "Steam ID pemain sudah diketahui (client_authorized)",
@@ -228,7 +228,7 @@
     "for": "Loop for",
     "if": "If",
     "switch": "Switch",
-    "mode": "Daftarkan mode Menu mode (loner.inc)"
+    "mode": "Daftarkan mode ke Menu mode (loner.inc)"
   },
   "monaco": {
     "kind": {
@@ -240,7 +240,7 @@
       "enum": "enum"
     },
     "deprecated": "Usang.",
-    "returns": "Mengembalikan",
+    "returns": "Return",
     "note": "Catatan:",
     "errors": "Error:",
     "fromFile": "dari {{file}}",

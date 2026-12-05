@@ -23,7 +23,7 @@
     },
     "personalize": {
       "label": "Personalisasi",
-      "blurb": "Jadikan game milikmu: crosshair dan tombolmu, siapa bot-botnya, spray-mu."
+      "blurb": "Jadikan game milikmu: crosshair dan tombolmu, siapa bot-botnya, spray kamu."
     },
     "watch": {
       "label": "Tonton & periksa",
@@ -69,7 +69,7 @@
     },
     "creatures": {
       "label": "Studio makhluk",
-      "blurb": "Bikin makhluk yang dilempar mode ke arahmu: zombie, alien, turret dan bos, beserta gelombangnya."
+      "blurb": "Bikin makhluk yang dikirim mode untuk menyerangmu: zombie, alien, turret dan bos, beserta gelombangnya."
     },
     "plugins": {
       "label": "Studio plugin",
@@ -93,7 +93,7 @@
     },
     "radar": {
       "label": "Pembuat radar",
-      "blurb": "Bikin overview map: gambar dari atas yang dilihat penonton dan penonton HLTV, digambar dari map-nya."
+      "blurb": "Bikin overview map: gambar dari atas yang dilihat penonton, di server maupun lewat HLTV, digambar dari map-nya."
     },
     "playercfg": {
       "label": "Crosshair & config",
@@ -121,7 +121,7 @@
     },
     "assets": {
       "label": "Texture & model",
-      "blurb": "Lihat semua texture dan model di game kamu, tambahkan milikmu atau cari lagi."
+      "blurb": "Lihat semua texture dan model di game kamu, tambahkan milikmu atau ambil dari “Tambah konten”."
     },
     "community": {
       "label": "Komunitas",
@@ -130,7 +130,7 @@
   },
   "replaysComeMapSimulator": "Replay berasal dari Simulator map: bot memainkan map dan kamu menonton ke mana mereka pergi.",
   "searchMaps": "Cari map",
-  "showMoreLeft": "Tampilkan lagi ({{left}} tersisa)",
+  "showMoreLeft": "Tampilkan lebih banyak (sisa {{left}})",
   "somethingWentWrong": "Ada yang error.",
   "somethingWentWrongReading": "Ada yang error saat membaca map ini.",
   "text": "{{players}} · {{mins}}{{thoughts}}",
