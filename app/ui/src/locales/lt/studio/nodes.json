@@ -13983,7 +13983,7 @@
       },
       "params": {
         "key": {
-          "label": "Raktas",
+          "label": "Klavišas",
           "help": "Pavadinimas, kaip jį žino žemėlapis ar žaidimas (raidės, skaitmenys, _ . -)."
         },
         "command": {
