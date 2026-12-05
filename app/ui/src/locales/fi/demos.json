@@ -100,5 +100,8 @@
   "clipStopping": "Pysäytetään…",
   "clipSaved": "Tallennettu {{file}} ({{size}} MB)",
   "clipTooBig": "Yli Discordin 10 MB: valitse lyhyempi osa.",
-  "clipNoFfmpeg": "Klipit tarvitsevat ffmpegin, jota ei ole täällä. Asenna sovellus uudelleen."
+  "clipDownloading": "Ladataan ffmpeg… {{got}} / {{total}} MB",
+  "clipFirstTime": "Ensimmäinen klippi lataa ffmpegin (noin 30 MB) vain kerran.",
+  "clipRetry": "Yritä uudelleen",
+  "clipUsingInstalled": "Käytetään asentamaasi ffmpegiä."
 }

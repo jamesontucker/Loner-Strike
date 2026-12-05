@@ -1738,11 +1738,13 @@
       "closeTheGame": "Đóng game trước: clip được quay bởi game khi phát demo.",
       "gameDidntStart": "Game không khởi động. Hãy mở nó một lần từ Steam (có thể nó cần cập nhật), rồi thử lại.",
       "gone": "Clip đó không còn nữa.",
-      "noFfmpeg": "Không có ffmpeg ở đây nên không tạo được clip. Hãy cài lại app.",
       "noRoom": "Ổ đĩa của game không đủ chỗ cho các hình của clip (cần trống khoảng {{gb}} GB trong một lúc).",
       "nothingRecorded": "Game đã đóng mà không quay được clip. Hãy xem demo một lần để kiểm tra nó phát được, rồi thử lại.",
       "oneAtATime": "Đang có một clip được tạo. Hãy chờ nó xong, hoặc dừng nó.",
-      "tookTooLong": "Game mất quá lâu để phát demo nên đã bị đóng."
+      "tookTooLong": "Game mất quá lâu để phát demo nên đã bị đóng.",
+      "ffmpegUnpack": "Đã tải ffmpeg nhưng không giải nén được ({{reason}}). Hãy thử lại.",
+      "ffmpegWontRun": "Đã tải ffmpeg nhưng nó không chạy được trên máy tính này, nên không thể tạo clip.",
+      "noFfmpegHere": "Loại máy tính này chưa tạo được clip."
     }
   },
   "voice": {

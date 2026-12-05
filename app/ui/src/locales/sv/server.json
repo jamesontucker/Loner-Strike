@@ -1794,11 +1794,13 @@
       "closeTheGame": "Stäng spelet först: klippet spelas in av spelet som spelar upp demon.",
       "gameDidntStart": "Spelet startade inte. Starta det en gång från Steam (det kanske vill uppdateras) och försök igen.",
       "gone": "Det klippet finns inte kvar.",
-      "noFfmpeg": "ffmpeg saknas, så klipp kan inte skapas. Installera om appen.",
       "noRoom": "Det finns inte plats för klippets bilder på spelets enhet (det behöver ungefär {{gb}} GB ledigt en stund).",
       "nothingRecorded": "Spelet stängdes utan att spela in klippet. Titta på demon en gång för att se att den spelas upp och försök igen.",
       "oneAtATime": "Ett klipp skapas redan. Vänta på det, eller stoppa det.",
-      "tookTooLong": "Spelet tog för lång tid på sig att spela upp demon, så det stängdes."
+      "tookTooLong": "Spelet tog för lång tid på sig att spela upp demon, så det stängdes.",
+      "ffmpegUnpack": "ffmpeg laddades ner men kunde inte packas upp ({{reason}}). Försök igen.",
+      "ffmpegWontRun": "ffmpeg laddades ner men fungerar inte på den här datorn, så klipp kan inte skapas.",
+      "noFfmpegHere": "Klipp kan inte skapas på den här typen av dator än."
     }
   },
   "voice": {

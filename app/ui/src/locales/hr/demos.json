@@ -101,5 +101,8 @@
   "clipStopping": "Zaustavljanje…",
   "clipSaved": "Spremljeno {{file}} ({{size}} MB)",
   "clipTooBig": "Preko Discordovih 10 MB: odaberi kraći dio.",
-  "clipNoFfmpeg": "Isječci trebaju ffmpeg, kojeg ovdje nema. Ponovno instaliraj aplikaciju."
+  "clipDownloading": "Preuzimanje ffmpeg-a… {{got}} od {{total}} MB",
+  "clipFirstTime": "Prvi isječak jednom preuzima ffmpeg (oko 30 MB).",
+  "clipRetry": "Pokušaj ponovno",
+  "clipUsingInstalled": "Koristi se tvoj instalirani ffmpeg."
 }

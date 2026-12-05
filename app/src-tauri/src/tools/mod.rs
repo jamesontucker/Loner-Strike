@@ -25,6 +25,7 @@ pub mod shot;
 pub mod overview;
 pub mod demos;
 pub mod clip; // 1.1.1: Demo to clip (the game records, ffmpeg encodes)
+pub mod ffmpeg; // 1.1.1: ffmpeg for clips, downloaded on first use (sha256-pinned)
 pub mod plugins;
 pub mod compile;
 pub mod buildlog; // 1.0.1: the last compile and playtest logs of each map, and what bots know of it

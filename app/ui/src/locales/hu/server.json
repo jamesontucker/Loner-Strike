@@ -1794,11 +1794,13 @@
       "closeTheGame": "Előbb zárd be a játékot: a klipet a demót lejátszó játék veszi fel.",
       "gameDidntStart": "A játék nem indult el. Indítsd el egyszer Steamből (lehet, hogy frissíteni akar), aztán próbáld újra.",
       "gone": "Ez a klip már nincs meg.",
-      "noFfmpeg": "Az ffmpeg nincs itt, így nem lehet klipet készíteni. Telepítsd újra az appot.",
       "noRoom": "Nincs hely a klip képeinek a játék meghajtóján (egy ideig kb. {{gb}} GB szabad hely kell).",
       "nothingRecorded": "A játék felvétel nélkül bezárult. Nézd meg egyszer a demót, hogy lejátszódik-e, aztán próbáld újra.",
       "oneAtATime": "Már készül egy klip. Várd meg, vagy állítsd le.",
-      "tookTooLong": "A játék túl sokáig játszotta le a demót, ezért be lett zárva."
+      "tookTooLong": "A játék túl sokáig játszotta le a demót, ezért be lett zárva.",
+      "ffmpegUnpack": "Az ffmpeg letöltődött, de nem sikerült kicsomagolni ({{reason}}). Próbáld újra.",
+      "ffmpegWontRun": "Az ffmpeg letöltődött, de nem fut ezen a számítógépen, ezért nem készíthetők klipek.",
+      "noFfmpegHere": "Ezen a típusú számítógépen még nem készíthetők klipek."
     }
   },
   "voice": {

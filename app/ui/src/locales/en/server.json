@@ -1021,9 +1021,11 @@
     "clip": {
       "badRange": "Pick a part between 1 second and a minute long.",
       "closeTheGame": "Close the game first: the clip is recorded by the game playing the demo.",
+      "ffmpegUnpack": "ffmpeg downloaded but couldn't be unpacked ({{reason}}). Try again.",
+      "ffmpegWontRun": "ffmpeg downloaded but doesn't run on this computer, so clips can't be made.",
       "gameDidntStart": "The game didn't start. Start it once from Steam (it may want an update), then try again.",
       "gone": "That clip isn't there any more.",
-      "noFfmpeg": "ffmpeg isn't here, so clips can't be made. Reinstall the app.",
+      "noFfmpegHere": "Clips can't be made on this kind of computer yet.",
       "noRoom": "There isn't room for the clip's pictures on the game's drive (it needs about {{gb}} GB free for a while).",
       "nothingRecorded": "The game closed without recording the clip. Watch the demo once to check it plays, then try again.",
       "oneAtATime": "A clip is being made already. Wait for it, or stop it.",

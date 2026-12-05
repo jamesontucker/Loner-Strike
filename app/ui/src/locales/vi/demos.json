@@ -99,5 +99,8 @@
   "clipStopping": "Đang dừng…",
   "clipSaved": "Đã lưu {{file}} ({{size}} MB)",
   "clipTooBig": "Vượt quá 10 MB của Discord: hãy chọn đoạn ngắn hơn.",
-  "clipNoFfmpeg": "Tạo clip cần ffmpeg, mà ở đây không có. Hãy cài lại app."
+  "clipDownloading": "Đang tải ffmpeg… {{got}} / {{total}} MB",
+  "clipFirstTime": "Clip đầu tiên sẽ tải ffmpeg một lần (khoảng 30 MB).",
+  "clipRetry": "Thử lại",
+  "clipUsingInstalled": "Đang dùng ffmpeg bạn đã cài sẵn."
 }

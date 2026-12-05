@@ -1794,11 +1794,13 @@
       "closeTheGame": "Sulje peli ensin: klipin tallentaa demoa toistava peli.",
       "gameDidntStart": "Peli ei käynnistynyt. Käynnistä se kerran Steamistä (se voi haluta päivityksen) ja yritä uudelleen.",
       "gone": "Tuota klippiä ei enää ole.",
-      "noFfmpeg": "ffmpegiä ei ole täällä, joten klippejä ei voi tehdä. Asenna sovellus uudelleen.",
       "noRoom": "Pelin levyllä ei ole tilaa klipin kuville (tarvitsee hetkeksi noin {{gb}} GB vapaata).",
       "nothingRecorded": "Peli sulkeutui tallentamatta klippiä. Katso demo kerran varmistaaksesi, että se toistuu, ja yritä uudelleen.",
       "oneAtATime": "Klippiä tehdään jo. Odota sitä tai pysäytä se.",
-      "tookTooLong": "Peli toisti demoa liian kauan, joten se suljettiin."
+      "tookTooLong": "Peli toisti demoa liian kauan, joten se suljettiin.",
+      "ffmpegUnpack": "ffmpeg ladattiin, mutta sitä ei voitu purkaa ({{reason}}). Yritä uudelleen.",
+      "ffmpegWontRun": "ffmpeg ladattiin, mutta se ei toimi tällä tietokoneella, joten klippejä ei voi tehdä.",
+      "noFfmpegHere": "Klippejä ei voi vielä tehdä tällaisella tietokoneella."
     }
   },
   "voice": {

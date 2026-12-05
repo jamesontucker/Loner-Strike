@@ -100,5 +100,8 @@
   "clipStopping": "Γίνεται διακοπή…",
   "clipSaved": "Αποθηκεύτηκε το {{file}} ({{size}} MB)",
   "clipTooBig": "Πάνω από τα 10 MB του Discord: διάλεξε μικρότερο μέρος.",
-  "clipNoFfmpeg": "Τα clips χρειάζονται ffmpeg, που δεν υπάρχει εδώ. Επανεγκατέστησε την εφαρμογή."
+  "clipDownloading": "Λήψη του ffmpeg… {{got}} από {{total}} MB",
+  "clipFirstTime": "Το πρώτο clip κατεβάζει το ffmpeg (περίπου 30 MB) μία φορά.",
+  "clipRetry": "Δοκίμασε ξανά",
+  "clipUsingInstalled": "Χρησιμοποιείται το ffmpeg που έχεις ήδη εγκατεστημένο."
 }
