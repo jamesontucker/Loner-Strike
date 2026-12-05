@@ -15,7 +15,7 @@
     "install": "Inštalácia"
   },
   "welcome": {
-    "tagline": "Hraj Counter-Strike ako v roku 2004,<br/>sám alebo s kamošmi, ktorých nemáš.",
+    "tagline": "Hraj Counter-Strike ako v roku 2004,<br/>osamote alebo s kamošmi, ktorých nemáš.",
     "intro": "Inštalácia pridá botov, ktorí hrajú ako ľudia, 22 klasických komunitných režimov, Posledný odpor a Battle Royale. Táto aplikácia vie aj vytvárať mapy a herné režimy. Všetko, čo zmení, je zálohované a dá sa znova odobrať.",
     "closeGame": "Pred začatím zavri Counter-Strike.",
     "start": "Nastaviť",
