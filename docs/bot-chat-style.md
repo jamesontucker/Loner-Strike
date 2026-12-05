@@ -65,7 +65,7 @@ Conditions, space separated (all must hold; more of them = more specific = chose
 - traits: `warmth=cold|neutral|warm`, `ego=humble|normal|showoff`, `temper=chill|normal|tilty`,
   `talk=silent|quiet|normal|chatty|spammer`, `humor=none|dry|goofy|troll`,
   `age=kid|teen|adult|old`, `skill=newbie|average|good|pro`,
-  `role=regular|drifter|admin|clan|afk`, `region=us|uk|de|se|pl|ru|br|fr|nl|es|au|fi|dk`,
+  `role=regular|drifter|admin|clan|afk`, `region=us|uk|de|se|pl|ru|br|fr|nl|es|au|fi|dk|lv|tr|ua|cn` (a bot of another language is from where it's spoken), `lang=en|de|es|lv|pl|bp|ru|tr|ua|cn` (the language it types in),
   `style=rusher|roamer|lurker|careful|camper|awper|knifer|nader|ninja|objective|weirdgun`,
   `hobby=wc3|wow|halo|school|work|cars|music|lan|cz|source|awp|sleep|food|girlfriend|footy|metal`,
   `arch=<archetype name from people.ini>`; with >= <= != for the ordered ones
