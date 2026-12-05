@@ -1788,6 +1788,17 @@
       "theEBotWaypointFile": "E-Botin reittipistetiedosto on katkennut tai vioittunut.",
       "theWaypointFileIsCut": "Reittipistetiedosto on katkennut.",
       "theYapbGraphIsDamaged": "YaPB-graph on vioittunut tai versiosta, jota tämä ei osaa lukea."
+    },
+    "clip": {
+      "badRange": "Valitse osa, jonka pituus on 1 sekunnista minuuttiin.",
+      "closeTheGame": "Sulje peli ensin: klipin tallentaa demoa toistava peli.",
+      "gameDidntStart": "Peli ei käynnistynyt. Käynnistä se kerran Steamistä (se voi haluta päivityksen) ja yritä uudelleen.",
+      "gone": "Tuota klippiä ei enää ole.",
+      "noFfmpeg": "ffmpegiä ei ole täällä, joten klippejä ei voi tehdä. Asenna sovellus uudelleen.",
+      "noRoom": "Pelin levyllä ei ole tilaa klipin kuville (tarvitsee hetkeksi noin {{gb}} GB vapaata).",
+      "nothingRecorded": "Peli sulkeutui tallentamatta klippiä. Katso demo kerran varmistaaksesi, että se toistuu, ja yritä uudelleen.",
+      "oneAtATime": "Klippiä tehdään jo. Odota sitä tai pysäytä se.",
+      "tookTooLong": "Peli toisti demoa liian kauan, joten se suljettiin."
     }
   },
   "voice": {

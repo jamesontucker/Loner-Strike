@@ -51,3 +51,12 @@ export const deleteDemo = (d: Demo) => post<Done>("/api/tools/demos/delete", { a
 export const playDemo = (d: Demo) => post<Done & { gameOpen?: boolean; command?: string; copied?: boolean }>("/api/tools/demos/play", { at: d.at, name: d.name });
 export const demoToReplay = (d: Demo) => post<Done & { id?: string; map?: string }>("/api/tools/demos/replay", { at: d.at, name: d.name });
 export const revealDemo = (d: Demo) => post<Done>("/api/tools/demos/reveal", { at: d.at, name: d.name });
+
+/** Demo to clip (tools/clip.rs): phase while it runs, then done (file, size), failed or stopped. */
+export type ClipPhase = "preparing" | "starting" | "seeking" | "recording" | "encoding" | "done" | "failed" | "stopped";
+export type ClipJob = { demo: string; format: "mp4" | "gif"; phase: ClipPhase; frames: number; expected: number; error: string | null; file: string | null; size: number };
+export type ClipStatus = { clip: ClipJob | null; active: boolean; ffmpeg: boolean; maxSeconds: number; seconds: number; limit: number };
+export const clipStatus = (signal?: AbortSignal) => get<ClipStatus>("/api/tools/demos/clip", signal);
+export const makeClip = (d: Demo, req: { from?: number; to?: number; format: "mp4" | "gif" }) => post<Done>("/api/tools/demos/clip", { at: d.at, name: d.name, ...req });
+export const stopClip = () => post<Done>("/api/tools/demos/clip/cancel");
+export const revealClip = () => post<Done>("/api/tools/demos/clip/reveal");

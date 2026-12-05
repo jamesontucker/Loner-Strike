@@ -1844,6 +1844,17 @@
       "theEBotWaypointFile": "E-Bot datoteka waypointa je odrezana ili oštećena.",
       "theWaypointFileIsCut": "Datoteka waypointa je odrezana.",
       "theYapbGraphIsDamaged": "YaPB graf je oštećen ili iz verzije koju ovo ne čita."
+    },
+    "clip": {
+      "badRange": "Odaberi dio dug od 1 sekunde do minute.",
+      "closeTheGame": "Prvo zatvori igru: isječak snima igra koja reproducira demo.",
+      "gameDidntStart": "Igra se nije pokrenula. Pokreni je jednom iz Steama (možda traži ažuriranje), pa pokušaj ponovno.",
+      "gone": "Tog isječka više nema.",
+      "noFfmpeg": "ffmpeg-a nema, pa se isječci ne mogu napraviti. Ponovno instaliraj aplikaciju.",
+      "noRoom": "Na disku igre nema mjesta za slike isječka (nakratko treba oko {{gb}} GB slobodnog prostora).",
+      "nothingRecorded": "Igra se zatvorila bez snimanja isječka. Pogledaj demo jednom da provjeriš reproducira li se, pa pokušaj ponovno.",
+      "oneAtATime": "Isječak se već izrađuje. Pričekaj ga ili ga zaustavi.",
+      "tookTooLong": "Igri je reprodukcija dema trajala predugo, pa je zatvorena."
     }
   },
   "voice": {

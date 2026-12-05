@@ -19,6 +19,9 @@
 //! App window only (merged into tools::local_routes). Errors are `{error}` with status 200;
 //! POSTs need the panel header.
 
+pub mod balance;
+pub mod perf;
+
 use super::replay::{self, Recording};
 use crate::goldsrc::nav::Nav;
 use crate::server::Shared;
@@ -224,6 +227,9 @@ pub struct Report {
     pub verdict: String,
     /// the recording's file in the recordings folder (for Replay)
     pub recording: Option<String>,
+    /// frame times and the bot brain's costliest parts (its ls_perf lines); None from a brain
+    /// without them, and in reports made before 1.1.1
+    pub perf: Option<perf::Perf>,
 }
 
 /// What a run was asked for.
@@ -233,6 +239,9 @@ pub struct Asked {
     pub mode: String,
     pub bots: u32,
     pub minutes: u32,
+    /// bot_difficulty for every bot (0 Easy .. 3 Expert), auto difficulty off; None: the
+    /// server's own
+    pub skill: Option<u8>,
 }
 
 fn bad_line() -> &'static regex::Regex {
@@ -595,6 +604,7 @@ pub fn build_report(recs: &[Recording], console: &str, nav: Option<&Nav>, asked:
     r.fatal = con.fatal;
     r.plugin_errors = con.plugin_errors;
     r.plugin_error_list = con.by_plugin.into_iter().take(5).collect();
+    r.perf = perf::read(console);
     r.findings = findings(&r);
     r.verdict = verdict(&r.findings);
     r
@@ -950,6 +960,8 @@ const MARK: &str = ".loner-strike-health";
 #[derive(Debug, Clone, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 struct Run {
+    /// "sim" (the map simulator) or "balance" (the mode balance tester)
+    kind: &'static str,
     id: String,
     map: String,
     mode: String,
@@ -966,6 +978,10 @@ struct Run {
     playing_since: Option<u64>,
     error: Option<String>,
     report: Option<String>,
+    /// the balance tester: the run now (1-based) of how many, and its bot skill
+    step: u32,
+    steps: u32,
+    skill: Option<u8>,
 }
 
 impl Run {
@@ -1217,11 +1233,17 @@ fn configure(gdir: &Path, a: &Asked, password: &str) -> Result<(), String> {
     }
     write(&data.join("lastmap.txt"), &format!("{}\n", a.map))?;
     write(&data.join("panel_rcon.txt"), password)?;
-    let limits = "mp_timelimit 0\nmp_fraglimit 0\nmp_maxrounds 0\nmp_winlimit 0\n";
+    // (ls_perf: the brain's frame times and costliest parts in the log, for the performance report)
+    let skill = a.skill.map(|s| format!("bot_difficulty {}\ngm_autodiff 0\n", s.min(3))).unwrap_or_default();
+    let limits = format!("mp_timelimit 0\nmp_fraglimit 0\nmp_maxrounds 0\nmp_winlimit 0\nlog on\nls_perf {}\n{skill}", perf::WINDOW);
     // (run after every map, after ReGameDLL's game.cfg puts bot_join_after_player back)
     write(&data.join("friends.cfg"), &format!("// Loner-Strike health check\nhostname \"Loner-Strike health check\"\nsv_password \"\"\nsv_lan 1\nbot_join_after_player 0\n{limits}"))?;
     let global = crate::sys::read_latin1(&data.join("global.cfg")).unwrap_or_else(|_| "// Saved by the Game Mode Menu\n".into());
-    write(&data.join("global.cfg"), &set_cvar(&global, "bot_quota", &a.bots.to_string()))?;
+    let mut global = set_cvar(&global, "bot_quota", &a.bots.to_string());
+    if let Some(s) = a.skill {
+        global = set_cvar(&set_cvar(&global, "bot_difficulty", &s.min(3).to_string()), "gm_autodiff", "0");
+    }
+    write(&data.join("global.cfg"), &global)?;
     write(
         &gdir.join("health.cfg"),
         &format!("sv_lan 1\nbot_join_after_player 0\nbot_auto_vacate 0\nbot_quota_mode normal\nbot_quota {}\n{limits}", a.bots),
@@ -1570,8 +1592,8 @@ fn read_recording(p: &Path) -> Option<Recording> {
     replay::parse_recording(std::io::BufReader::new(f)).ok()
 }
 
-/// The whole run, on its own thread. The report's id when there is one.
-fn run(p: Plan) -> Result<Option<String>, String> {
+/// The hidden server made or brought up to date, with the map and the recorder: its game folder.
+fn prepare(p: &Plan) -> Result<PathBuf, String> {
     let gdir = p.hidden.join(&p.src.game);
     // a copy of another server goes, so nothing of it carries over
     let mark = p.hidden.join(MARK);
@@ -1594,13 +1616,21 @@ fn run(p: Plan) -> Result<Option<String>, String> {
         None => {}
     }
     update(|r| r.detail = format!("Copying {} and its nav", p.map.name));
-    copy_map(&p, &gdir)?;
+    copy_map(p, &gdir)?;
+    // (the copy leaves out logs; AMX Mod X doesn't make its folder and says so as an error)
+    let _ = std::fs::create_dir_all(gdir.join("addons/amxmodx/logs"));
     let install = crate::steam::Install { hl: p.hidden.clone(), kind: p.client.kind.clone(), bottle: p.client.bottle.clone(), games: vec![p.src.game.clone()], dedicated: true };
     update(|r| r.detail = "Getting the recorder ready".into());
     ensure_recorder(&install, &gdir.join("addons/amxmodx"), &p.src.name)?;
     if STOP.load(Ordering::SeqCst) {
         return Err(STOPPED.into());
     }
+    Ok(gdir)
+}
+
+/// The whole run, on its own thread. The report's id when there is one.
+fn run(p: Plan) -> Result<Option<String>, String> {
+    let gdir = prepare(&p)?;
     let (ended, recs, console) = play(&p, &gdir)?;
     let mut early = None;
     match &ended {
@@ -1641,6 +1671,107 @@ fn run(p: Plan) -> Result<Option<String>, String> {
     let biggest = parsed.iter().max_by_key(|(_, r)| r.cols.t.len()).map(|(f, _)| f.clone());
     rep.recording = biggest.and_then(|f| keep_recording(&p.id, &f, &p.hidden.join("lstrace.csv")));
     save_report(&dir, &rep)?;
+    Ok(Some(rep.id))
+}
+
+fn balance_dir() -> PathBuf {
+    crate::sys::app_dir().join("tools").join("balance")
+}
+
+/// Every saved balance test (damaged files skipped), newest first.
+fn load_balance(dir: &Path) -> Vec<balance::BalanceReport> {
+    let mut v: Vec<balance::BalanceReport> = std::fs::read_dir(dir)
+        .map(|d| {
+            d.flatten()
+                .filter(|e| e.path().extension().is_some_and(|x| x == "json"))
+                .filter(|e| e.metadata().map(|m| m.len() < 1 << 20).unwrap_or(false))
+                .filter_map(|e| serde_json::from_slice::<balance::BalanceReport>(&std::fs::read(e.path()).ok()?).ok())
+                .collect()
+        })
+        .unwrap_or_default();
+    v.sort_by(|a, b| b.when.cmp(&a.when).then(b.id.cmp(&a.id)));
+    v
+}
+
+fn save_balance(dir: &Path, r: &balance::BalanceReport) -> Result<(), String> {
+    let fail = |e: std::io::Error| crate::i18n::Msg::new("tools.health.couldntSaveTheReport", "Couldn't save the report ({{reason}}).").arg("reason", &e).en();
+    std::fs::create_dir_all(dir).map_err(fail)?;
+    let tmp = dir.join(format!("{}.json.part", r.id));
+    std::fs::write(&tmp, serde_json::to_vec_pretty(r).unwrap_or_default()).map_err(fail)?;
+    std::fs::rename(&tmp, dir.join(format!("{}.json", r.id))).map_err(fail)?;
+    for old in load_balance(dir).into_iter().skip(KEEP_REPORTS) {
+        let _ = std::fs::remove_file(dir.join(format!("{}.json", old.id)));
+    }
+    Ok(())
+}
+
+/// The balance tester, on its own thread: `runs` runs at each skill, one after another on the
+/// same hidden server, and who won the rounds. A test stopped (or failed) after a run finished
+/// still saves what it has.
+fn run_balance(mut p: Plan, skills: Vec<u8>, runs: u32) -> Result<Option<String>, String> {
+    let gdir = prepare(&p)?;
+    let mut rep = balance::BalanceReport {
+        id: p.id.clone(),
+        map: p.map.name.clone(),
+        mode: p.asked.mode.clone(),
+        mode_name: p.mode_name.clone(),
+        game: p.src.game.clone(),
+        server: p.src.name.clone(),
+        when: p.when,
+        minutes: p.asked.minutes,
+        bots: p.asked.bots,
+        runs,
+        ..Default::default()
+    };
+    let mut step = 0;
+    let mut early: Option<String> = None;
+    'all: for &skill in &skills {
+        let mut res = balance::SkillResult { skill, ..Default::default() };
+        balance::judge(&mut res);
+        for _ in 0..runs {
+            step += 1;
+            p.asked.skill = Some(skill);
+            update(|r| {
+                r.step = step;
+                r.skill = Some(skill);
+                r.phase = "starting";
+                r.playing_since = None;
+            });
+            let played = play(&p, &gdir);
+            let (ended, recs, console) = match played {
+                Ok(x) => x,
+                Err(e) => {
+                    early = Some(e);
+                    break 'all;
+                }
+            };
+            match ended {
+                Ended::Stopped => early = Some(STOPPED.into()),
+                Ended::Busy(why) => early = Some(why),
+                Ended::Done | Ended::Closed | Ended::NoStart => {}
+            }
+            let only: Vec<Recording> = recs.iter().filter_map(|f| read_recording(f)).collect();
+            if !only.is_empty() {
+                let r = build_report(&only, &console, None, &p.asked);
+                balance::add_run(&mut res, &r.rounds, r.t_kills, r.ct_kills);
+            } else if early.is_none() {
+                early = Some(read_console(&console).fatal.first().map(|l| format!("nothing was recorded on run {step} (the server said \u{201c}{l}\u{201d}).")).unwrap_or_else(|| format!("nothing was recorded on run {step}.")));
+            }
+            if early.is_some() {
+                if res.runs > 0 {
+                    rep.skills.push(res);
+                }
+                break 'all;
+            }
+        }
+        rep.skills.push(res);
+    }
+    if rep.skills.iter().all(|s| s.runs == 0) {
+        return Err(early.unwrap_or_else(|| "nothing was recorded.".into()));
+    }
+    rep.overall = balance::overall(&rep.skills);
+    rep.ended_early = early;
+    save_balance(&balance_dir(), &rep)?;
     Ok(Some(rep.id))
 }
 
@@ -1696,6 +1827,11 @@ struct StartReq {
     bots: Option<u32>,
     #[serde(default)]
     server: Option<String>,
+    /// the balance tester: runs at each skill, and the skills (0 Easy .. 3 Expert)
+    #[serde(default)]
+    runs: Option<u32>,
+    #[serde(default)]
+    skills: Vec<u8>,
 }
 
 /// Checks a start and makes its plan.
@@ -1738,6 +1874,7 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
             mode,
             bots: req.bots.unwrap_or(12).clamp(BOTS.0, BOTS.1),
             minutes: req.minutes.unwrap_or(5).clamp(MINUTES.0, MINUTES.1),
+            skill: None,
         },
         mode_name,
         client,
@@ -1752,7 +1889,8 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
     })
 }
 
-fn start(st: &Shared, req: StartReq) -> Result<Value, String> {
+fn start(st: &Shared, req: StartReq, balance: bool) -> Result<Value, String> {
+    let (skills, runs) = (balance::skills_asked(&req.skills), req.runs.unwrap_or(3).clamp(balance::RUNS.0, balance::RUNS.1));
     let p = plan(st, req)?;
     {
         let mut cur = RUN.lock().unwrap_or_else(|e| e.into_inner());
@@ -1760,6 +1898,10 @@ fn start(st: &Shared, req: StartReq) -> Result<Value, String> {
             return Err(crate::i18n::Msg::new("tools.health.aSimulationIsAlreadyRunning", "A simulation is already running. Wait for it, or stop it first.").en().into());
         }
         *cur = Some(Run {
+            kind: if balance { "balance" } else { "sim" },
+            step: 1,
+            steps: if balance { skills.len() as u32 * runs } else { 1 },
+            skill: balance.then(|| skills[0]),
             id: p.id.clone(),
             map: p.asked.map.clone(),
             mode: p.asked.mode.clone(),
@@ -1777,7 +1919,7 @@ fn start(st: &Shared, req: StartReq) -> Result<Value, String> {
     let id = p.id.clone();
     std::thread::spawn(move || {
         let (hidden, game, temporary) = (p.hidden.clone(), p.src.game.clone(), p.src.dir.is_none());
-        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run(p))).unwrap_or_else(|_| Err(INTERNAL.into()));
+        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| if balance { run_balance(p, skills, runs) } else { run(p) })).unwrap_or_else(|_| Err(INTERNAL.into()));
         pkill_hidden(&hidden);
         if temporary {
             // made from the game for this run: it goes (Valve's download in .base stays)
@@ -1816,20 +1958,23 @@ fn progress() -> Value {
     let elapsed = now.saturating_sub(r.started) / 1000;
     let total = r.minutes as u64 * 60;
     let played = r.playing_since.map(|t| now.saturating_sub(t) / 1000).unwrap_or(0);
+    // (the balance tester: the runs after this one, each about its time and a start)
+    let later = r.steps.saturating_sub(r.step.max(1)) as u64;
     let left = match r.phase {
         "preparing" => total + 60,
         "starting" => total + 30,
         "playing" => total.saturating_sub(played) + 10,
         "reading" => 5,
         _ => 0,
-    };
-    let fraction = match r.phase {
+    } + if r.active() { later * (total + 40) } else { 0 };
+    let one = match r.phase {
         "preparing" => 0.02,
         "starting" => 0.05,
         "playing" => 0.05 + 0.9 * (played as f64 / total.max(1) as f64).min(1.0),
         "reading" => 0.97,
         _ => 1.0,
     };
+    let fraction = if r.steps > 1 && r.active() { (r.step.max(1) as f64 - 1.0 + one) / r.steps as f64 } else { one };
     json!({"run": r, "active": r.active(), "elapsed": elapsed, "left": left, "fraction": fraction})
 }
 
@@ -1901,7 +2046,18 @@ async fn api_start(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Start
     if !crate::panel_api::from_panel(&h) {
         return forbidden();
     }
-    blocking(move || start(&st, req)).await
+    blocking(move || start(&st, req, false)).await
+}
+
+async fn api_balance_start(State(st): State<Shared>, h: HeaderMap, Json(req): Json<StartReq>) -> Response {
+    if !crate::panel_api::from_panel(&h) {
+        return forbidden();
+    }
+    blocking(move || start(&st, req, true)).await
+}
+
+async fn api_balance_reports() -> Response {
+    blocking(|| Ok(json!({"reports": load_balance(&balance_dir())}))).await
 }
 
 async fn api_progress() -> Response {
@@ -1946,6 +2102,8 @@ pub fn routes() -> Router<Shared> {
         .route("/api/tools/health/cancel", post(api_cancel))
         .route("/api/tools/health/reports", get(api_reports))
         .route("/api/tools/health/report/:id", get(api_report))
+        .route("/api/tools/balance/start", post(api_balance_start))
+        .route("/api/tools/balance/reports", get(api_balance_reports))
 }
 
 #[cfg(test)]
@@ -2042,7 +2200,7 @@ mod tests {
     }
 
     fn asked(mode: &str) -> Asked {
-        Asked { map: "cs_rats2".into(), mode: mode.into(), bots: 12, minutes: 1 }
+        Asked { map: "cs_rats2".into(), mode: mode.into(), bots: 12, minutes: 1, skill: None }
     }
 
     /// A nav of flat areas: (place, lo, hi) with the floor at lo.z.
@@ -2182,7 +2340,7 @@ R,95.50,end,2\nR,100.00,start\nR,104.00,end\n";
         let var = |k: &str| std::env::var(k).unwrap_or_else(|_| panic!("set {k}"));
         let rec = read_recording(Path::new(&var("LS_REPORT_REC"))).expect("a recording");
         let nav = std::env::var("LS_REPORT_NAV").ok().and_then(|p| Nav::parse(&std::fs::read(p).ok()?).ok());
-        let mut rep = build_report(&[rec], "", nav.as_ref(), &Asked { map: var("LS_REPORT_MAP"), mode: "classic".into(), bots: 12, minutes: 5 });
+        let mut rep = build_report(&[rec], "", nav.as_ref(), &Asked { map: var("LS_REPORT_MAP"), mode: "classic".into(), bots: 12, minutes: 5, skill: None });
         rep.id = format!("{}", now_ms());
         rep.when = now_ms() / 1000;
         rep.mode_name = "Classic".into();
@@ -2281,7 +2439,7 @@ R,95.50,end,2\nR,100.00,start\nR,104.00,end\n";
             text.push_str(&format!("S,{t:.1},2,2,150,150,36,0,0,0,0,0,1,1,16,12,0,100,0,99999,99999\n"));
         }
         let n = nav(&[("Tunnel", [0.0, 0.0, 0.0], [200.0, 200.0, 0.0]), ("", [200.0, 0.0, 0.0], [2000.0, 200.0, 0.0])]);
-        let rep = build_report(&[rec(&text)], "", Some(&n), &Asked { map: "x".into(), mode: "classic".into(), bots: 1, minutes: 1 });
+        let rep = build_report(&[rec(&text)], "", Some(&n), &Asked { map: "x".into(), mode: "classic".into(), bots: 1, minutes: 1, skill: None });
         assert_eq!(rep.stuck_spots.len(), 1);
         assert_eq!(rep.stuck_spots[0].place, "Tunnel");
         // (12 s, and the moment it took to walk out of the 160-unit circle)
@@ -2303,7 +2461,7 @@ R,95.50,end,2\nR,100.00,start\nR,104.00,end\n";
             let x = if t < 41.0 { 10.0 } else { (t - 41.0) * 20.0 };
             text.push_str(&format!("S,{t:.1},1,2,{x},0,36,0,0,0,0,0,0,1,16,12,0,100,1,500,99999\n"));
         }
-        let rep = build_report(&[rec(&text)], "", None, &Asked { map: "x".into(), mode: "classic".into(), bots: 1, minutes: 1 });
+        let rep = build_report(&[rec(&text)], "", None, &Asked { map: "x".into(), mode: "classic".into(), bots: 1, minutes: 1, skill: None });
         assert_eq!(rep.bot_rounds, 2);
         assert_eq!(rep.spawn_sitters, 1);
     }
@@ -2447,6 +2605,60 @@ Host_Error: PF_precache_model_I: Model 'models/barrel.mdl' failed to precache\n"
     }
 
     /// The whole W1-1 run of the rats2_v5 sweep with the fixed nav it ran with:
+    /// A real run on this computer (1.1.1, the performance report and the balance tester):
+    /// LS_SIM_HL (Half-Life), LS_SIM_SERVER (a server folder to copy; only read), LS_SIM_HIDDEN
+    /// (where the hidden copy goes: a folder named .health-check), LS_SIM_MAP, LS_SIM_MODE,
+    /// LS_SIM_MINUTES, LS_SIM_BOTS, and LS_SIM_BALANCE=<runs> for a balance test at Normal.
+    /// `cargo test real_run -- --ignored --nocapture` with LS_APP_DIR set.
+    #[test]
+    #[ignore]
+    fn real_run() {
+        let var = |k: &str| std::env::var(k).ok();
+        let Some(hl) = var("LS_SIM_HL").map(PathBuf::from) else { return };
+        let server = PathBuf::from(var("LS_SIM_SERVER").expect("LS_SIM_SERVER"));
+        let hidden = PathBuf::from(var("LS_SIM_HIDDEN").expect("LS_SIM_HIDDEN"));
+        assert_eq!(hidden.file_name().unwrap(), HIDDEN);
+        let map = var("LS_SIM_MAP").unwrap_or_else(|| "de_dust2".into());
+        let mode = var("LS_SIM_MODE").unwrap_or_else(|| "classic".into());
+        let num = |k: &str, d: u32| var(k).and_then(|v| v.parse().ok()).unwrap_or(d);
+        let game = "cstrike";
+        let mf = super::super::mapinfo::MapFile { name: map.clone(), bsp: hl.join(game).join("maps").join(format!("{map}.bsp")), game: game.into(), hl: hl.clone(), czero: false };
+        let (nav, lsv) = nav_files(&hl, &mf);
+        let kind = if cfg!(windows) { "windows" } else if cfg!(target_os = "macos") { "crossover" } else { "linux" };
+        let client = crate::steam::Install { hl: hl.clone(), kind: kind.into(), bottle: None, games: vec![game.into()], dedicated: false };
+        let p = Plan {
+            asked: Asked { map, mode, bots: num("LS_SIM_BOTS", 10), minutes: num("LS_SIM_MINUTES", 2), skill: None },
+            mode_name: "test".into(),
+            client,
+            src: Source { id: "test".into(), name: "test".into(), game: game.into(), dir: Some(server) },
+            res: None,
+            map: mf,
+            nav: nav.expect("the map has no nav"),
+            lsv,
+            hidden: hidden.clone(),
+            id: format!("{}", now_ms()),
+            when: now_ms() / 1000,
+        };
+        let balance = var("LS_SIM_BALANCE").and_then(|v| v.parse::<u32>().ok());
+        *RUN.lock().unwrap() = Some(Run { kind: if balance.is_some() { "balance" } else { "sim" }, phase: "preparing", step: 1, steps: balance.unwrap_or(1), ..Default::default() });
+        let id = p.id.clone();
+        let r = match balance {
+            Some(n) => run_balance(p, vec![1], n),
+            None => run(p),
+        };
+        pkill_hidden(&hidden);
+        tidy(&hidden, game);
+        println!("result: {r:?}");
+        if balance.is_some() {
+            let b = load_balance(&balance_dir()).into_iter().find(|b| b.id == id).expect("no balance report");
+            println!("{}", serde_json::to_string_pretty(&b).unwrap());
+        } else {
+            let rep = load_reports(&reports_dir()).into_iter().find(|b| b.id == id).expect("no report");
+            println!("rounds {:?}\nfindings {:?}", rep.rounds, rep.findings.iter().map(|f| &f.text).collect::<Vec<_>>());
+            println!("perf {}", serde_json::to_string_pretty(&rep.perf).unwrap());
+        }
+    }
+
     /// `LS_TEST_SIM=~/loner-strike-sim cargo test real_sweep -- --nocapture`.
     /// sweepreport.py said: 12/12 bots, 63 deaths, 14 to the world, 4 of 77 bot-rounds sat in spawn.
     #[test]
@@ -2463,7 +2675,7 @@ Host_Error: PF_precache_model_I: Model 'models/barrel.mdl' failed to precache\n"
             .collect();
         let console = std::fs::read_to_string(dir.join("console_W1-1_classic_cs_rats2_150726.log")).unwrap();
         let nav = Nav::parse(&std::fs::read(sim.join("navpack/fixes/cs_rats2.nav")).unwrap()).unwrap();
-        let rep = build_report(&recs, &console, Some(&nav), &Asked { map: "cs_rats2".into(), mode: "classic".into(), bots: 12, minutes: 10 });
+        let rep = build_report(&recs, &console, Some(&nav), &Asked { map: "cs_rats2".into(), mode: "classic".into(), bots: 12, minutes: 10, skill: None });
         println!("{}", serde_json::to_string_pretty(&rep).unwrap());
         assert_eq!(rep.bots_seen, 12);
         assert_eq!(rep.deaths, 63);

@@ -126,6 +126,10 @@
     "community": {
       "label": "Topluluk",
       "blurb": "Loner-Strike ile yapılmış harita, mod ve fazlasını bul, tek tıkla dene; kendi eserlerini yayınla."
+    },
+    "balance": {
+      "label": "Mod dengesi",
+      "blurb": "Botlar bir modu her zorlukta birkaç kez oynar; hangi tarafın daha çok ve ne kadar kazandığını gör."
     }
   },
   "replaysComeMapSimulator": "Tekrar izleme kayıtları Harita simülatöründen gelir: botlar bir haritayı oynar, sen de nereye gittiklerini izlersin.",

@@ -1732,6 +1732,17 @@
       "theEBotWaypointFile": "File waypoint E-Bot terpotong atau rusak.",
       "theWaypointFileIsCut": "File waypoint terpotong.",
       "theYapbGraphIsDamaged": "Graph YaPB rusak atau dari versi yang tidak bisa dibaca di sini."
+    },
+    "clip": {
+      "badRange": "Pilih bagian yang panjangnya antara 1 detik dan 1 menit.",
+      "closeTheGame": "Tutup game dulu: klip direkam oleh game yang memutar demo.",
+      "gameDidntStart": "Game tidak mau mulai. Jalankan sekali dari Steam (mungkin perlu update), lalu coba lagi.",
+      "gone": "Klip itu sudah tidak ada.",
+      "noFfmpeg": "ffmpeg tidak ada di sini, jadi klip tidak bisa dibuat. Pasang ulang aplikasi.",
+      "noRoom": "Tidak cukup ruang untuk gambar klip di drive game (butuh sekitar {{gb}} GB kosong untuk sementara).",
+      "nothingRecorded": "Game menutup tanpa merekam klip. Tonton demo sekali untuk memastikan bisa diputar, lalu coba lagi.",
+      "oneAtATime": "Sebuah klip sedang dibuat. Tunggu sampai selesai, atau hentikan.",
+      "tookTooLong": "Game terlalu lama memutar demo, jadi ditutup."
     }
   },
   "voice": {

@@ -130,6 +130,10 @@
     "community": {
       "label": "İcma",
       "blurb": "Loner-Strike ilə yaradılmış xəritələri, rejimləri və daha çoxunu tapın, bir kliklə sınayın; özünüzünkünü dərc edin."
+    },
+    "balance": {
+      "label": "Rejim balansı",
+      "blurb": "Botlar rejimi hər çətinlikdə bir neçə dəfə oynayır; hansı tərəfin daha çox və nə qədər qalib gəldiyinə baxın."
     }
   },
   "replaysComeMapSimulator": "Təkrar baxışlar Xəritə simulyatorundan gəlir: botlar xəritədə oynayır, siz isə hara getdiklərinə baxırsınız.",

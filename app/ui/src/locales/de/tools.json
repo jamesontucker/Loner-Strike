@@ -130,6 +130,10 @@
     "community": {
       "label": "Community",
       "blurb": "Finde mit Loner-Strike gemachte Maps, Modi und mehr und probier sie mit einem Klick aus; veröffentliche deine eigenen."
+    },
+    "balance": {
+      "label": "Modus-Balance",
+      "blurb": "Bots spielen einen Modus mehrmals bei jeder Stärke; du siehst, welche Seite öfter gewinnt und wie deutlich."
     }
   },
   "replaysComeMapSimulator": "Replays kommen aus dem Map-Simulator: Bots spielen eine Map und du siehst, wohin sie gingen.",

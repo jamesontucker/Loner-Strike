@@ -1788,6 +1788,17 @@
       "theEBotWaypointFile": "O ficheiro de waypoints do E-Bot está cortado ou danificado.",
       "theWaypointFileIsCut": "O ficheiro de waypoints está cortado.",
       "theYapbGraphIsDamaged": "O graph do YaPB está danificado ou é de uma versão que isto não lê."
+    },
+    "clip": {
+      "badRange": "Escolhe uma parte de 1 segundo a 1 minuto.",
+      "closeTheGame": "Fecha primeiro o jogo: o clip é gravado pelo jogo a reproduzir a demo.",
+      "gameDidntStart": "O jogo não iniciou. Abre-o uma vez pela Steam (pode querer uma atualização) e tenta de novo.",
+      "gone": "Esse clip já não está lá.",
+      "noFfmpeg": "O ffmpeg não está aqui, por isso não dá para criar clips. Reinstala a app.",
+      "noRoom": "Não há espaço para as imagens do clip no disco do jogo (precisa de cerca de {{gb}} GB livres durante um tempo).",
+      "nothingRecorded": "O jogo fechou sem gravar o clip. Vê a demo uma vez para confirmar que arranca e tenta de novo.",
+      "oneAtATime": "Já está a ser criado um clip. Espera por ele, ou pára-o.",
+      "tookTooLong": "O jogo demorou demasiado a reproduzir a demo e foi fechado."
     }
   },
   "voice": {

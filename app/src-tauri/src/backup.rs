@@ -2656,7 +2656,7 @@ pub const RESTORING_SERVER_BUSY: &str = "This server is being restored from a ba
 pub const RESTORING_GAME: &str = "The game is being restored from a backup. Play when that's finished.";
 
 /// Bytes free where `path` is (or its nearest folder that's there).
-fn free_space(path: &Path) -> Option<u64> {
+pub(crate) fn free_space(path: &Path) -> Option<u64> {
     let p = path.ancestors().find(|p| p.is_dir())?;
     #[cfg(windows)]
     {

@@ -138,6 +138,10 @@
     "community": {
       "label": "Społeczność",
       "blurb": "Znajdź mapy, tryby i więcej zrobione w Loner-Strike i odpal je jednym kliknięciem; opublikuj swoje."
+    },
+    "balance": {
+      "label": "Balans trybu",
+      "blurb": "Boty grają w tryb kilka razy na każdym poziomie; zobacz, która strona wygrywa częściej i o ile."
     }
   },
   "replaysComeMapSimulator": "Powtórki pochodzą z Symulatora map: boty grają na mapie, a ty oglądasz, gdzie chodziły.",

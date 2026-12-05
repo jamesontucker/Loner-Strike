@@ -134,6 +134,10 @@
     "community": {
       "label": "Zajednica",
       "blurb": "Nađi mape, modove i još toga napravljeno u Loner-Strike-u i probaj jednim klikom; objavi svoje."
+    },
+    "balance": {
+      "label": "Balans moda",
+      "blurb": "Botovi igraju mod nekoliko puta na svakoj težini; vidiš koja strana češće pobeđuje i za koliko."
     }
   },
   "replaysComeMapSimulator": "Replay snimci dolaze iz Simulatora mapa: botovi igraju mapu, a ti gledaš kuda su išli.",

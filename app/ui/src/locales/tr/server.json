@@ -1716,6 +1716,17 @@
     },
     "spray_fonts": {
       "fontFileHasChanged": "Bu font dosyası değişmiş. Fontları yeniden listelemek için Loner-Strike'ı yeniden başlat."
+    },
+    "clip": {
+      "badRange": "1 saniye ile bir dakika arası bir kısım seç.",
+      "closeTheGame": "Önce oyunu kapat: klibi demoyu oynatan oyun kaydeder.",
+      "gameDidntStart": "Oyun başlamadı. Steam'den bir kez başlat (güncelleme isteyebilir), sonra tekrar dene.",
+      "gone": "O klip artık yok.",
+      "noFfmpeg": "ffmpeg burada yok, bu yüzden klip yapılamıyor. Uygulamayı yeniden kur.",
+      "noRoom": "Oyunun diskinde klibin görüntüleri için yer yok (bir süre yaklaşık {{gb}} GB boş yer gerekir).",
+      "nothingRecorded": "Oyun klibi kaydetmeden kapandı. Demonun oynadığını kontrol etmek için bir kez izle, sonra tekrar dene.",
+      "oneAtATime": "Bir klip zaten yapılıyor. Bekle ya da durdur.",
+      "tookTooLong": "Oyun demoyu oynatmak için çok uzun sürdü, bu yüzden kapatıldı."
     }
   },
   "voice": {

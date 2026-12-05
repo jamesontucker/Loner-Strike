@@ -130,6 +130,10 @@
     "community": {
       "label": "Közösség",
       "blurb": "Találj a Loner-Strike-kal készült pályákat, módokat és egyebeket, próbáld ki őket egy kattintással, és tedd közzé a sajátodat."
+    },
+    "balance": {
+      "label": "Játékmód-egyensúly",
+      "blurb": "A botok többször lejátsszák a játékmódot minden szinten; nézd meg, melyik oldal nyer többet, és mennyivel."
     }
   },
   "replaysComeMapSimulator": "A visszajátszások a Pályaszimulátorból jönnek: a botok játszanak egy pályán, te pedig megnézed, merre mentek.",

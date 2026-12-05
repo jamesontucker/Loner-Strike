@@ -134,6 +134,10 @@
     "community": {
       "label": "Comunitate",
       "blurb": "Găsește hărți, moduri și altele făcute cu Loner-Strike și încearcă-le dintr-un click; publică-le pe ale tale."
+    },
+    "balance": {
+      "label": "Echilibrul modurilor",
+      "blurb": "Boții joacă un mod de câteva ori la fiecare nivel; vezi care echipă câștigă mai des și cu cât."
     }
   },
   "replaysComeMapSimulator": "Replay-urile vin din simulatorul de hărți: boții joacă o hartă și tu urmărești pe unde au mers.",

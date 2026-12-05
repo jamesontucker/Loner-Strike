@@ -1828,6 +1828,17 @@
     },
     "spray_fonts": {
       "fontFileHasChanged": "Šis fonta fails ir mainījies. Restartē Loner-Strike, lai fonti tiktu uzskaitīti no jauna."
+    },
+    "clip": {
+      "badRange": "Izvēlies daļu no 1 sekundes līdz minūtei.",
+      "closeTheGame": "Vispirms aizver spēli: klipu ieraksta spēle, kas atskaņo demo.",
+      "gameDidntStart": "Spēle nepalaidās. Palaid to vienreiz no Steam (tā var vēlēties atjauninājumu) un mēģini vēlreiz.",
+      "gone": "Tā klipa vairs nav.",
+      "noFfmpeg": "ffmpeg šeit nav, tāpēc klipus izveidot nevar. Pārinstalē lietotni.",
+      "noRoom": "Spēles diskā nav vietas klipa attēliem (uz laiku vajag ap {{gb}} GB brīvas vietas).",
+      "nothingRecorded": "Spēle aizvērās, neierakstot klipu. Noskaties demo vienreiz, lai redzētu, vai tas atskaņojas, un mēģini vēlreiz.",
+      "oneAtATime": "Klips jau tiek veidots. Pagaidi to vai aptur.",
+      "tookTooLong": "Spēle demo atskaņoja pārāk ilgi, tāpēc tā tika aizvērta."
     }
   },
   "voice": {

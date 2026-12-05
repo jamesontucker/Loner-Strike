@@ -126,6 +126,10 @@
     "community": {
       "label": "社区",
       "blurb": "找到用 Loner-Strike 做的地图、模式等内容，一键试玩；也发布你自己的。"
+    },
+    "balance": {
+      "label": "模式平衡",
+      "blurb": "机器人在每个难度下把一个模式玩几遍，看哪一方赢得更多，以及多多少。"
     }
   },
   "replaysComeMapSimulator": "回放来自地图模拟器：机器人玩一张地图，你来看它们去了哪里。",

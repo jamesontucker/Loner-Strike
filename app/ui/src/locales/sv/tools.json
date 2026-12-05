@@ -130,6 +130,10 @@
     "community": {
       "label": "Community",
       "blurb": "Hitta banor, lägen och mer som gjorts med Loner-Strike och prova dem med ett klick; publicera dina egna."
+    },
+    "balance": {
+      "label": "Lägesbalans",
+      "blurb": "Bottar spelar ett läge några gånger på varje nivå; se vilken sida som vinner oftare, och med hur mycket."
     }
   },
   "replaysComeMapSimulator": "Repriser kommer från bansimulatorn: bottar spelar en bana och du ser vart de gick.",
