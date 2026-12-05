@@ -1,0 +1,217 @@
+# Serbian (sr, Latin script) glossary
+
+AMX Mod X code: `sr` (file `loner_sr.txt`). App locale `sr`, `_meta.json` intl `sr-Latn`.
+Readers: CS 1.6 / CZ players from Serbia and the wider Balkan scene (old internet cafés,
+pub servers, clan servers, AMXX hosters, forums and Discord). Write the way they write in chat
+and on forums: a lot of English CS words with Serbian grammar on top (botovi, mape, runda,
+frag, respawn, kampovati, rušovati, banovati), but correct Serbian, never Croatian.
+
+## Script and language
+
+- **Latin script only** (abeceda) with č ć š ž đ dž; never Cyrillic, never "dj" for đ,
+  never "c" for č/ć. Ekavian (vreme, mesto, pesma, uslov, video), not ijekavian.
+- Serbian, not Croatian: hiljada (not tisuća), podešavanja (not postavke), fajl / folder
+  (not datoteka / mapa for a folder), preuzmi ("skini" only in casual chat), ažuriraj
+  (not nadogradi), tačka (not točka), uslov (not uvjet), račun, muzika (not glazba), voz,
+  bezbednost (not sigurnost where it means security), istorija (not povijest), sedmica /
+  nedelja, sekund / sekunda, "da + present" constructions (mogu da sačuvam) are fine.
+  Infinitive after modal verbs is also fine where shorter (možeš sačuvati).
+- "mapa" is always a CS map; a directory is "folder".
+
+## Tone and typography
+
+- Address the user as **ti** (informal 2nd person singular, lowercase), never Vi.
+- Buttons and menu items: imperative singular (Sačuvaj, Otkaži, Igraj, Obriši, Instaliraj,
+  Pokreni). Instructions in sentences: imperative too ("Izaberi mapu", "Pritisni F3").
+- Busy labels: verbal noun + "…" (Čuvanje…, Učitavanje…, Instaliranje…, Pokretanje…,
+  Čitanje…, Slanje…, Uvoz…). With a name: colon form "Brisanje: {{name}}…". Where code adds
+  "…" itself, don't.
+- **Gender-neutral for the user**: no past participle with gender ("sačuvao si / sačuvala si").
+  Use impersonal/passive forms (Sačuvano, Gotovo, Nije sačuvano), present/future ("Sačuvaćeš
+  to u…", "Možeš…"), or nouns ("Tvoj izbor: …"). Same for other people: "Igrač {{name}} je
+  ušao" is avoided as a past participle; use present ("%s ulazi na server") or colon form
+  ("Ušao/la" never; "Novi igrač: %s"). No "(a)" hacks.
+- "Couldn't X" = "Nije uspelo: X" / "<Verbal noun> nije uspelo" ("Čuvanje nije uspelo.",
+  "Dodavanje fajla nije uspelo."), "Couldn't reach X" = "Nema veze sa X" / "X nije dostupan".
+- "Lost track of X" = "Ne zna se šta je sa X." / "Nema više podataka o tom zadatku.";
+  "Lost touch with the compiler" = "Kompajler se više ne javlja." "and N more" = "i još N".
+- Quotes: „…“ (U+201E … U+201C), inner ‚…‘. Decimal comma (1,5 GB), thousands with a dot in
+  prose (16.000 $; keep "$16,000" where the game prints its own money). Space before units
+  (5 min, 12 MB, 30 s). `common:listSep` ", ", `listLastSep` " i ", `sentenceSep` ". ".
+- Sentence case for labels and headings (only the first word and names capitalized).
+- UI names inside sentences: quote them („Sačuvaj“ čuva…, izaberi „Svako sa adresom“) or put a
+  noun in front that takes the case (na stranici „Igraj“, u kartici „Tvoje“, u odeljku „Ko može
+  da uđe“, dugmetom „Novi plugin“, opcija „Obriši“). Menu paths always quoted:
+  u „Podešavanja > Kopije i podrazumevano“. A UI tab is „kartica“.
+- Inserted names ({{name}}, {{map}}, {{modeName}}, {{server}}, {{game}}): never decline them
+  and never make adjectives/verbs agree with them. Add a noun (mod {{modeName}}, na mapi {{map}},
+  na serveru {{server}}, igra {{game}}) or use the colon / parentheses form ("Brisanje: {{name}}…",
+  "Prijava (%s)").
+- Loner-Strike as a subject: "aplikacija Loner-Strike" or neutral constructions; never decline
+  "Loner-Strike" (u Loner-Strike-u is avoided: "u aplikaciji Loner-Strike"). {{game}} is
+  "igra {{game}}" when it needs agreement.
+- Plurals (CLDR sr): `_one` 1, 21, 31… (not 11): "1 bot", "21 bot"; `_few` 2-4, 22-24… (not
+  12-14): "2 bota", "3 mape", "4 fajla"; `_other` 0, 5-20, 25-30…: "5 botova", "11 mapa",
+  "0 fajlova". Write the three forms. Since `_one` also covers 21, 31, don't follow it with
+  "Taj/Ta" (singular pronoun) starting a new sentence.
+- A number with no plural key never gets a declined noun after it: colon form ("botova: {{n}}"
+  is avoided too; use "Botovi: {{n}}", "Šteta: {{damage}}") or unit abbreviations that fit any
+  number: s, min, h, d (dana), jed. (jedinice), jed./s, FPS, °, KB/MB/GB.
+- Ordinals: `_ordinal_other` only, number + dot ("svaki {{count}}. talas", "3. mesto").
+- Key names: Serbian keyboards print the English labels: Ctrl, Shift, Alt, Delete, Enter, Esc,
+  Tab, Backspace, Insert, Home, End, Page Up, Page Down, Caps Lock, Pause; Space = „Space“
+  (Serbian players say "space"/"spejs"; Windows' "razmaknica" reads like a manual). Arrows:
+  Strelica gore / dole / levo / desno. Mouse: Levi taster miša, Desni taster miša, Srednji
+  taster miša, Taster miša 4/5, Točkić gore / dole. Keypad: Numerička {{key}}.
+- In game: č ć š ž đ are 2 bytes in UTF-8; chat stops at ~190 bytes. Be concise.
+
+## CS gameplay
+
+| English | Srpski | Notes |
+|---|---|---|
+| round | runda | runde, 5 rundi |
+| match | meč | Match mode = Meč (5v5) |
+| map | mapa | names untranslated (de_dust2) |
+| game mode / mode | mod / mod igre | scene word ("zombie mod", "deathrun mod"); "režim" only where "mod" clashes with an installed mod in the same sentence |
+| mod (installed) | mod | Mods page = Modovi |
+| bot | bot | bota, botovi, botova; never "kompjuter" |
+| difficulty | težina | Easy Lako, Normal Normalno, Hard Teško, Expert Ekspert |
+| Terrorists / T | Teroristi / T | |
+| Counter-Terrorists / CT | Kontra-teroristi / CT | |
+| team / side | tim / strana | |
+| bomb / plant / defuse | bomba / postaviti (plant) / defuzovati | "plantovati", "defuz" in casual lines; settings: postavljanje / razminiranje bombe |
+| bomb site | bombsajt / sajt | "sajt A", "B sajt" |
+| hostage | taoc (taoca, taoci) | rescue = spasiti |
+| frag / kill | frag / ubistvo | frag in scores, ubiti/ubistvo in sentences |
+| death | smrt | deaths (column) = Smrti |
+| headshot | headshot / HS | "pogodak u glavu" only in explanations |
+| spawn / respawn | spawn / respawn | respawnovati (se), spawnovati; spawn protection = zaštita na spawnu |
+| buy / buy menu / buy time | kupovina / buy meni / vreme za kupovinu | |
+| money | pare / novac | pare casual, novac in settings |
+| freeze time | freezetime | "vreme zamrzavanja" in tooltips |
+| round time / time limit | vreme runde / vremensko ograničenje | |
+| friendly fire | friendly fire (FF) | |
+| knife | nož | knife round = runda na nož; Knife arena = Arena noževa |
+| AWP | AWP | |
+| Deagle | Deagle | |
+| HE / flash / smoke | HE / flash / smoke | in lists: HE granata, flash (zaslepljujuća), smoke (dimna) |
+| Kevlar / helmet | pancir / kaciga | |
+| bunnyhop | bhop / bunny hop | |
+| camp / camper | kampovati / kamper | |
+| rush | rush / rušovati | "rush B" |
+| eco / force / full buy | eco / force / full buy | |
+| clutch | clutch | |
+| spray (logo) | sprej | sprejevi; spraying bullets = sprejovanje |
+| warmup | zagrevanje | |
+| half-time / overtime | poluvreme / produžeci | |
+| ready | spreman | `/ready` kept; in UI "Spremni" (plural) / "Spremno" |
+| pause / tactical pause | pauza / taktička pauza | |
+| scrim | scrim / trening meč | |
+| draw | nerešeno | |
+| scoreboard | tabela | |
+| spectate / spectators | posmatraj / posmatrači (spec) | |
+| ping, AFK, lobby | ping, AFK, lobi | |
+| regular (player) | stalni igrač | |
+| hacker / cheater | čiter / haker | aimbot, wallhack (WH), spinbot, triggerbot kept; closet = prikriveni; rage = rage |
+| God mode / noclip | god mode / noclip | |
+| callouts | callouti | (gen. pl. callouta) Serbian suffixes on the English word |
+| rock the vote / rtv | glasanje za mapu (rtv) | rtm = glasanje za mod |
+| nominate | nominuj | |
+| next map / map restart | sledeća mapa / restart mape | |
+| demo | demo | pl. demoi; tool: Demo snimci |
+
+## The app
+
+| English | Srpski | Notes |
+|---|---|---|
+| Play | Igraj | |
+| Rules | Pravila | |
+| Fun / Fun & effects | Zabava / Zabava i efekti | |
+| Add-ons | Dodaci | |
+| plugin (AMXX) | plugin | pluginovi |
+| Get more | Preuzmi još | |
+| Community | Zajednica | |
+| Moderation | Moderacija | |
+| Players / Admins | Igrači / Admini | |
+| Servers / server | Serveri / server | |
+| dedicated server | namenski server | (HLDS) |
+| host / hosting | hostovati / hosting | |
+| machine (rented Linux) | mašina | |
+| setup | podešavanje / instalacija | Run full setup = Pokreni kompletnu instalaciju |
+| Repair | Popravi | |
+| settings | podešavanja | |
+| preset | preset | preseti |
+| rotation | rotacija | |
+| editor / map editor | editor / editor mapa | |
+| nav (file) | nav fajl (.nav) | |
+| learn a map | naučiti botove mapu | button: Nauči botove ovu mapu |
+| waypoint / sprite | waypoint / sprajt | |
+| skin / player model | skin / model igrača | |
+| texture pack / sound pack | paket tekstura / paket zvukova | |
+| backup / restore | rezervna kopija (kopija) / vrati | |
+| defaults | podrazumevano | Restore defaults = Vrati podrazumevano |
+| kick / ban / mute | izbaci (kick) / banuj / utišaj | unban = skini ban; unmute = ukloni utišavanje |
+| slay / slap / freeze | ubij / ošamari / zamrzni | |
+| roles Owner, Admin, Moderator, VIP | Vlasnik, Admin, Moderator, VIP | |
+| phone panel | panel na telefonu | |
+| update | ažuriranje / ažuriraj | |
+| download | preuzimanje / preuzmi | |
+| file / folder | fajl / folder | |
+| log | log | |
+| personality | ličnost | |
+| AI Conversation | AI razgovori | name, capitalized: "Uključi AI razgovore" |
+| AI & voice | AI i glas | |
+| port / router / firewall | port / ruter / firewall | |
+| relay | relej (relay) | |
+| invite | pozivnica / pozovi | |
+| player slots | slotovi | |
+| favorite | omiljena (mapa) | |
+| Save / Cancel / Close / Back | Sačuvaj / Otkaži / Zatvori / Nazad | |
+| Undo / Redo | Poništi / Ponovi | |
+| Try again | Pokušaj ponovo | |
+| Remove / Delete | Ukloni / Obriši | |
+| Install / Reinstall | Instaliraj / Instaliraj ponovo | |
+| Show / Sort / Search / Copy | Prikaži / Sortiraj / Pretraži / Kopiraj | |
+| Loading… / Saving… / Working… | Učitavanje… / Čuvanje… / Obrada… | |
+| Dismiss | Zatvori | |
+
+## Feature names
+
+Game Mode Studio Studio modova (u Studiju modova) · Studio Studio · Creature Studio Studio
+stvorenja · Plugin Studio Studio pluginova · Game Mode Menu Meni modova · Tools Alati · Map viewer
+Pregled mapa · Radar maker Kreator radara · Spray maker Kreator sprejeva · Nav fixer Popravka nava ·
+Callouts Callouti (kept with Serbian endings: players use the English word) · Crosshair & config
+Nišan i config (config kept: players say "config"/"cfg") · Replay **Replay** (kept: Serbian
+players say "replay"; in sentences with a noun: „u alatu Replay“) ·
+Demo / Demos demo / demoi (tool: Demo snimci) · Timeline Vremenska linija · Custom Event
+Sopstveni događaj · Community Zajednica · Add-ons Dodaci · Presets Preseti · Kit komplet (defuse
+kit = kit za defuz) · Badges Bedževi · Beta **Beta** (kept).
+
+## Mode names
+
+Classic Klasični · Deathmatch · Free for all Svako protiv svakog · Jailbreak · Surf · Racing Trke ·
+Fun Zabava · Last Stand Poslednji otpor · Battle Royale (Duos Parovi, Squads Timovi) · Match (5v5)
+Meč (5v5) · Knife arena Arena noževa · Grenade War Rat granatama · Pistols Only Samo pištolji ·
+Deagle Only Samo Deagle · AWP Only Samo AWP · Hide and Seek Žmurke · Kreedz (climb) Kreedz (penjanje) ·
+kept: Gun Game, Scoutz & Knivez, Zombie Plague, Zombie Escape, Deathrun, Base Builder, Paintball,
+SoccerJam, SuperHero, Warcraft 3, Kreedz, Nemesis, Survivor.
+
+## Bot styles
+
+Original Originalni · Newbie lobby Lobi za početnike · Pub server Javni server · Mixed lobby Mešoviti
+lobi · LAN party LAN žurka · Matchmaking Matchmaking · Old-timers Stara garda · Veterans Veterani ·
+Locked in Puna koncentracija · Gods Bogovi · Hackers Hakeri
+
+## Tools and Studio (settled terms)
+
+node nod (noda, nodovi, nodova) · pin pin · wire veza · flow tok · event događaj · Event Graph kept ·
+graph graf · canvas platno · Function Funkcija · Macro Makro · variable promenljiva · struct struktura ·
+enum enum · array niz · map (collection) mapa (kolekcija) · Timeline Vremenska linija · entity entitet ·
+brush brush (brushevi) · face strana · texture tekstura · grid mreža · vertex teme · prefab prefab ·
+compile kompajliraj (kompajler) · Playtest Probna igra · breakpoint breakpoint · creature stvorenje ·
+wave talas · turret kupola (turret) · perk perk · loot loot · crate sanduk · zone zona · revive podići ·
+knocked down oboren · overview overview (radar) · hint (bot map hint) oznaka · Quick add Brzo dodavanje.
+
+## Settled while translating (keep consistent)
+
+(added as terms are settled)
