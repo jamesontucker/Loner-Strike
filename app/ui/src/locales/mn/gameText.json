@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "Бөмбөг задлах, барьцаат аврах",
+    "csdm": "Баг, шууд респаун, буугаа сонго",
+    "csdm_ffa": "Хүн бүр өөрийнхөө төлөө, шууд респаун",
+    "gungame": "Алж бууны түвшин ахиул",
+    "gungame_team": "Баг нэг түвшинтэй",
+    "gungame_solo": "Хоёр баг, хүн бүр ганцаараа ахина",
+    "zombie": "Халдвараас амьд үлд",
+    "match": "Скрим: /ready, хутганы раунд, MR15, тайм солигдоно",
+    "knife": "Зөвхөн хутга",
+    "pistols": "Үндсэн буугүй",
+    "deagle": "Спаун бүрд үнэгүй deagle",
+    "awp": "Спаун бүрд үнэгүй AWP",
+    "scoutz": "Scout, бага таталцал, агаарт удирдлага",
+    "grenadewar": "Зөвхөн HE гранат: шидэх бүрд шинэ",
+    "surf": "Агаарт удирдлага, үнэгүй буу, урт раунд",
+    "war3": "Арьс угсаа, ур чадвар, эд зүйл, ultimate; XP хадгалагдана",
+    "hns": "T нуугдана, CT хутгаар хайна",
+    "paintball": "Нэг оногдвол гарна, алсан хүн чинь унахад буцна",
+    "kreedz": "Ганцаараа авирах: цаг, чекпойнт, топ 15",
+    "deathrun": "Нэг нь урхи идэвхжүүлнэ, бусад нь замыг гүйнэ",
+    "jailbreak": "Хоригдол ба харуул: даргын тушаал, босогч, сүүлчийн хүсэлт",
+    "fun": "Фан мапууд: мапын өөрийн товч, телепорт, арена, буу",
+    "basebuilder": "Бааз бариад зомбиас амьд үлд",
+    "soccerjam": "Хутгатай хөлбөмбөг: бөмбөгийг өрсөлдөгчийн хаалганд өшиглө",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor гэх мэт",
+    "ze": "Хүмүүс зугтахаар гүйнэ, зомбинууд агнана",
+    "race": "Карт, уралдааны мапууд: барианд хүрэх эсвэл тойрог, байр HUD дээр",
+    "shero": "Түвшин ахиулж супер баатар сонго; XP хадгалагдана",
+    "laststand": "Амьтдын долгионоос баазаа хамгаал",
+    "br": "Лут цуглуул, хумигдах бүсийг даван сүүлчийнх нь бол",
+    "br_duo": "Хосоор Battle Royale: унавал хамтрагч чинь босгоно",
+    "br_squads": "Дөрвөөр Battle Royale: лоббид баг бүрдүүл"
+  },
+  "modeNames": {
+    "classic": "Сонгодог",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Бүгд бүгдийн эсрэг",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (баг)",
+    "gungame_solo": "Gun Game (ганцаар)",
+    "zombie": "Zombie Plague",
+    "match": "Матч (5v5)",
+    "knife": "Хутганы талбай",
+    "pistols": "Зөвхөн гар буу",
+    "deagle": "Зөвхөн Deagle",
+    "awp": "Зөвхөн AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Гранатын дайн",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Нуугдаж тоглох",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (авиралт)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Фан",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Уралдаан",
+    "shero": "SuperHero",
+    "laststand": "Сүүлчийн хамгаалалт",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: Хосууд",
+    "br_squads": "Battle Royale: Багууд"
+  },
+  "addons": {
+    "hook": {
+      "name": "Дэгээ (hook)",
+      "desc": "Нэг товчийг +hook-д холбо"
+    },
+    "quakesounds": {
+      "name": "Quake дуунууд",
+      "desc": "First blood, multi kill..."
+    },
+    "gore": {
+      "name": "Ultimate gore",
+      "desc": "Цус, хэсэг бутархай, цацрал"
+    },
+    "dice": {
+      "name": "Шоо хаях",
+      "desc": "Санамсаргүй бафф эсвэл хараал авахын тулд /rtd бич"
+    },
+    "parachute": {
+      "name": "Шүхэр",
+      "desc": "Унаж байхдаа үсрэлтийг дарж бай"
+    },
+    "roundmusic": {
+      "name": "Раунд төгсгөлийн хөгжим",
+      "desc": "Ялалтын хөгжим, mp3-аа sound/roundsound-д хий"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "Өрсөлдөөнт 5v5",
+      "desc": "Мэргэжилтэн ботууд, $800 эхлэл, богино раунд"
+    },
+    "arcade": {
+      "name": "Аркад самуун",
+      "desc": "Deathmatch, лазер, гэмтлийн тоо, банихоп"
+    },
+    "sniperduel": {
+      "name": "Снайпер тулаан",
+      "desc": "AWP, зөвхөн хэдшот, гурван мэргэжилтэн бот"
+    },
+    "moonknife": {
+      "name": "Саран дээрх хутганы тулаан",
+      "desc": "Хутга, scoutzknivez таталцал, банихоп"
+    },
+    "zombienight": {
+      "name": "Зомбигийн шөнө",
+      "desc": "Харанхуйд Zombie Plague, дүүрэн сервер"
+    },
+    "surf": {
+      "name": "Сөрф сешн",
+      "desc": "surf_ski_2, агаарт удирдлага, үнэгүй буутай"
+    },
+    "practice": {
+      "name": "Тайван дасгал",
+      "desc": "Хялбар ботууд, $16000, хязгааргүй сум"
+    }
+  }
+}
