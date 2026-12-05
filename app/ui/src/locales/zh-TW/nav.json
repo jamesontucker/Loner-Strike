@@ -1,0 +1,179 @@
+{
+  "sections": "區塊",
+  "section": {
+    "play": "開始遊戲",
+    "bots": "機器人",
+    "match": "規則",
+    "fun": "特效",
+    "addons": "擴充功能",
+    "extras": "地圖輪替與額外",
+    "players": "玩家",
+    "community": "管理",
+    "stats": "統計",
+    "admins": "管理員",
+    "welcome": "歡迎頁面",
+    "friends": "和好友一起玩",
+    "browser": "尋找伺服器",
+    "maps": "地圖",
+    "mods": "模組",
+    "skins": "造型與模型",
+    "sounds": "聲音",
+    "more": "取得更多",
+    "servers": "伺服器",
+    "tools": "工具",
+    "settings": "設定"
+  },
+  "group": {
+    "game": "遊戲",
+    "people": "玩家",
+    "online": "線上",
+    "library": "我的資源庫",
+    "hosting": "架設",
+    "tools": "工具",
+    "app": "App"
+  },
+  "beta": "測試版",
+  "funTitle": "娛樂與特效",
+  "needsHostedGame": "需要你開的遊戲",
+  "needsGame": "需要開著遊戲",
+  "yourGame": "你的遊戲",
+  "gameSwitch": {
+    "back": "回到你的遊戲",
+    "backThenSwitch": "回到你的遊戲，再切換到 {{game}}"
+  },
+  "mine": {
+    "head": "我的遊戲",
+    "title": "這些頁面是你自己的遊戲，不是 {{server}}",
+    "titleGame": "這些頁面是你自己的遊戲（{{game}}），不是 {{server}}",
+    "theServer": "該伺服器"
+  },
+  "switchGame": {
+    "unsaved": "不儲存變更就切換遊戲嗎？",
+    "ok": "切換",
+    "whileOpen": "要切換到 {{game}} 嗎？已開啟的遊戲會繼續執行，但在你切回來之前，App 會顯示 {{game}}。",
+    "busy": "正在切換到 {{game}}…"
+  },
+  "leave": {
+    "unsaved": "不儲存變更就離開嗎？",
+    "ok": "離開"
+  },
+  "update": {
+    "checkFailed": "無法檢查更新。",
+    "outInstall": "Loner-Strike {{version}} 已推出，請到「設定」安裝。",
+    "latest": "你使用的已經是最新版本。",
+    "checking": "正在檢查更新…",
+    "didntInstall": "更新沒有安裝成功。",
+    "installedRestarting": "已安裝，正在重新啟動…",
+    "installingVersion": "正在安裝 Loner-Strike {{version}}…",
+    "out": "Loner-Strike {{version}} 已推出",
+    "details": "詳細資料",
+    "install": "安裝",
+    "restarting": "重新啟動中…",
+    "installing": "安裝中…",
+    "hide": "隱藏到下次更新"
+  },
+  "attention": {
+    "servers": "有 {{n}} 項要看：有更新待安裝、沒有回應、因當機而停止、尚未完成安裝或等待重新啟動的伺服器",
+    "mods": "有 {{n}} 項要更新：Loner-Strike 有更新待安裝的部分",
+    "community": "有 {{n}} 則要看：還沒人處理的玩家檢舉",
+    "settings": "Loner-Strike 有 {{n}} 個更新"
+  },
+  "splash": {
+    "signedOut": "尚未登入",
+    "notAnswering": "Loner-Strike 沒有回應",
+    "serverDidntStart": "App 自己的伺服器沒有啟動。請重新啟動 Loner-Strike。",
+    "cantReachComputer": "連不到你的電腦。請確認電腦已開機，而且和這支手機連在同一個 Wi-Fi。",
+    "loading": "載入中…",
+    "cantReach": "連不到 Loner-Strike"
+  },
+  "phoneSetup": {
+    "title": "請在電腦上完成安裝",
+    "text": "Loner-Strike 還沒安裝好。請在裝有遊戲的電腦上開啟它並完成安裝，這個頁面就會出現內容。",
+    "checkAgain": "再檢查一次",
+    "useAnyway": "仍要使用"
+  },
+  "foot": {
+    "website": "網站",
+    "docs": "文件",
+    "madeBy": "由 <link>nanoshrine</link> 製作"
+  },
+  "more": {
+    "tab": "更多",
+    "toLookAt": "{{n}} 項要看",
+    "sheet": "更多區塊",
+    "mine": "這些會開啟你自己的遊戲，不是 {{server}}。"
+  },
+  "serverState": {
+    "unreachable": "連不到",
+    "running": "執行中",
+    "settingUp": "安裝中",
+    "failed": "未完成",
+    "crashed": "已當機",
+    "stopped": "已停止"
+  },
+  "servers": {
+    "all": "所有伺服器",
+    "allCount": "所有伺服器（{{n}}）",
+    "shared": "共享",
+    "sharedWithYou": "與你共享",
+    "admin": "管理員",
+    "moderator": "協管",
+    "new": "新增伺服器"
+  },
+  "tools": {
+    "overview": "概覽",
+    "updatesReady_other": "{{count}} 個更新可安裝",
+    "communityUpdatesReady_other": "{{count}} 個社群更新可安裝"
+  },
+  "working": {
+    "more": "（還有 {{n}} 項）"
+  },
+  "strip": {
+    "cantReach": "連不到",
+    "notHosting": "未開伺服器",
+    "notRunning": "未執行",
+    "players_other": "{{n}}/{{max}} 名玩家",
+    "bots_other": "（{{count}} 個機器人）",
+    "left": "剩 {{time}}",
+    "next": "下一張 {{map}}",
+    "paused": "已暫停",
+    "recording": "錄影中",
+    "scoreRounds": "勝場回合：T {{t}}，CT {{ct}}",
+    "scoreKills": "擊殺：T {{t}}，CT {{ct}}",
+    "scoreKillsByTeam": "各隊擊殺：T {{t}}，CT {{ct}}",
+    "rounds": "回合",
+    "kills": "擊殺",
+    "updating": "更新中…",
+    "healthTab": "它的「運作狀態」分頁",
+    "updateWaiting": "有更新待安裝",
+    "reconnecting": "重新連線中…",
+    "live": "即時"
+  },
+  "uptime": {
+    "justStarted": "剛啟動",
+    "min": "已執行 {{m}} 分鐘",
+    "hours": "已執行 {{h}} 小時 {{m}} 分",
+    "days": "已執行 {{d}} 天 {{h}} 小時"
+  },
+  "where": {
+    "server": "伺服器：<b>{{name}}</b>",
+    "sharedAdmin": "以管理員身分與你共享",
+    "sharedModerator": "以協管身分與你共享",
+    "back": "回到我的遊戲",
+    "yourGame": "你的遊戲"
+  },
+  "waiting": {
+    "gameOpenComputer": "這需要你開的遊戲。{{game}} 已開啟，但沒有在開遊戲：請從遊戲的「新遊戲」選單開一局，或在「開始遊戲」選一個，Loner-Strike 會重新啟動遊戲。",
+    "gameOpenPhone": "這需要你開的遊戲。{{game}} 已開啟，但沒有在開遊戲：請從遊戲的「新遊戲」選單開一局，或在電腦上關掉遊戲，再從「開始遊戲」開一局。",
+    "start": "這需要你開的遊戲。從「開始遊戲」開一局，這個頁面就會出現內容。",
+    "goToPlay": "前往「開始遊戲」",
+    "startGame": "開一局遊戲",
+    "notSetUp": "Loner-Strike 還沒裝到這個遊戲上，所以沒有東西可以控制。",
+    "setUp": "安裝"
+  },
+  "homeHint": {
+    "ios": "把 Loner-Strike 放到主畫面：點一下<b>分享</b>，再點<b>加入主畫面</b>。它會像 App 一樣開啟。",
+    "android": "把 Loner-Strike 放到主畫面：點一下 <b>⋮</b>，再點<b>加到主畫面</b>。",
+    "gotIt": "知道了"
+  }
+}
