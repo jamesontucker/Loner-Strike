@@ -398,3 +398,38 @@ Nothing kept in Latin letters: Arab players write these words in Arabic letters 
 | Cut short (demo) | مقطوع | |
 | heat map / layers | خريطة حرارية / طبقات | |
 | fell / dropped height (replay) | ارتفاع السقوط | |
+
+## Settled during the translation (2026-12-05)
+
+| English | العربية | Notes |
+|---|---|---|
+| Plain (personality level) | محايدة | levels: محايدة / خفيفة / عادية / قوية / مبالغ فيها |
+| LAN party (bot style) | سهرة LAN | Newbie lobby لوبي المبتدئين, Pub server خادم عام |
+| Closet / Mixed / Rage (hackers) | متخفٍّ / مختلط / صريح | |
+| Their own way / Mostly / Always | على طريقتهم / غالبًا / دائمًا | |
+| Same as the app / Any (bot language) | مثل التطبيق / أي لغة | |
+| remix | ريمكس | everywhere (maps, editor, creatures) |
+| track (music) | مقطوعة | round-end music موسيقى نهاية الجولة |
+| announcer | المذيع | Quake / radio lines stay English |
+| warden / guards / prisoners | آمر السجن / الحراس / السجناء | freeday يوم حرية |
+| killer → victim (kill feed) | {{killer}} ← {{victim}} | no verb agreeing with a name |
+| Flow (pin type) / True / False | تدفق / صحيح / خطأ | |
+| Then / Completed / Loop Body | ثم / اكتمل / جسم الحلقة | |
+| Get X / Set X (nodes) | قراءة X / تعيين X | Make / Break Struct = صنع بنية / تفكيك بنية |
+| Do Once / Do N | مرة واحدة / N مرات | quick-add and help texts use the same titles |
+| For Loop / While Loop / Print String | حلقة For / حلقة While / طباعة نص | |
+| handle (entity) | مرجع | |
+| prop / interactable / trigger (map) | مجسّم / عنصر تفاعلي / مُفعِّل | Trigger Volume = حجم تفعيل |
+| perk / ability / cooldown | قدرة / القدرة / فترة التهدئة | |
+| knocked down / bleed out | مطروح أرضًا / الموت نزفًا | |
+| loot / crate / supply drop | غنيمة / صندوق / شحنة إمدادات | |
+| spawner / barricade / turret | مُظهِر / حاجز / برج | |
+| tick / On Tick | نبضة / كل نبضة | |
+| pitch / yaw / roll (rotation) | الميل / الانعراج / الالتفاف | editor inspector keeps Latin Pitch/Yaw/Roll |
+| interpolation / ease in-out | استيفاء / تنعيم البداية والنهاية | |
+| stand-in / home range / tier | البديل / مدى الموطن / المستوى | |
+| extrude / shear / gap | بثق / إمالة / ثغرة | |
+| Precache / Content drawer / Mine | التحميل المسبق / درج المحتوى / ملفاتي | |
+| drop (nav one-way) | نزول | |
+| arrows | → ← and ↗ ↖ are turned for RTL | `>` and `›` mirror by themselves |
+| Example modes | العدوى، ملك التل، رصاصة في المخزن، الجبّار، صاحب المهمة، مكافأة البندقية | |
