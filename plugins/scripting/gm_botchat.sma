@@ -9356,6 +9356,26 @@ strip_duration(msg[], len)
 		copy(part, min(end - at, charsmax(part)), msg[at])
 		if (order_secs(part) == 0.0)
 			continue
+		// ("everyone for 2 minutes follow me", from a language that says the time first: just
+		// "for 2 minutes" goes, the order after it stays)
+		if (k == 0)
+		{
+			new e = at + 5, bool:num
+			while (msg[e] == ' ' || msg[e] == ':' || isdigit(msg[e]))
+				if (isdigit(msg[e++]))
+					num = true
+			if (num)
+			{
+				while (msg[e] && msg[e] != ' ' && msg[e] != ',')
+					e++
+				if (e < end)
+				{
+					copy(part, min(e - at, charsmax(part)), msg[at])
+					if (order_secs(part) != 0.0)
+						end = e
+				}
+			}
+		}
 		copy(rest, charsmax(rest), msg[end])
 		msg[at] = 0
 		add(msg, len, rest)
