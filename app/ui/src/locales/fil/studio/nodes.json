@@ -4944,11 +4944,15 @@
       },
       "out": {
         "out": {
-          "label": "Mga kill"
+          "label": "Mga kill",
+          "help": "Mga kill: numero."
         }
       }
     },
     "br~drop_in": {
+      "title": "I-drop in",
+      "help": "Ibinababa ang player mula sa taas ng isang puwesto (entity na naka-wire sa “Sa”, kung wala ay isang hiwa-hiwalay na landing spot: ang mga br_drop marker ng map); dahan-dahan siyang babagsak at walang damage hanggang lumapag.",
+      "example": "Pag-spawn ng player, tatakbo ang “I-drop in”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -4958,7 +4962,8 @@
           "help": "Ang player. Kailangan ng wire."
         },
         "at": {
-          "label": "Sa"
+          "label": "Sa",
+          "help": "Sa: entity (isang bagay sa map). Opsyonal."
         }
       },
       "out": {
@@ -4968,6 +4973,9 @@
       }
     },
     "br~on_landed": {
+      "title": "Lumapag",
+      "help": "Nakalapag na sa lupa ang player na nag-drop in.",
+      "example": "Ipi-print ng “Lumapag” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
@@ -4979,6 +4987,9 @@
       }
     },
     "br~lobby": {
+      "title": "Squad lobby",
+      "help": "Lobby nang ilang segundo kung saan nagsasama-sama ang mga tao (i-type ang /squad); pagkatapos ay pupunuin ang mga squad (“Natapos ang lobby”). 0: punuin na ngayon.",
+      "example": "Pagsimula ng round, tatakbo ang “Squad lobby”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -5001,25 +5012,59 @@
       }
     },
     "br~squad_size": {
+      "title": "Laki ng squad",
+      "help": "Nagse-set ng laki ng squad: 1 solo, 2 duo, 4 squad...",
+      "example": "Pagsimula ng round, tatakbo ang “Laki ng squad”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "size": {
+          "label": "Laki",
+          "help": "Laki: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
         }
+      },
+      "params": {
+        "size": {
+          "label": "Laki",
+          "help": "Numero mula 1 hanggang 8. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
       }
     },
     "br~on_lobby_end": {
+      "title": "Natapos ang lobby",
+      "help": "Tapos na ang squad lobby at napuno na ang mga squad.",
+      "example": "Ipi-print ng “Natapos ang lobby” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
+        },
+        "squads": {
+          "label": "Mga squad",
+          "help": "Mga squad: numero."
+        }
+      }
+    },
+    "br~squads_alive": {
+      "title": "Mga side na may buhay",
+      "help": "Ilang side ang may buhay pa (mga squad, at mga player na walang squad).",
+      "example": "Pagsimula ng round, babasahin ang “Mga side na may buhay” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Mga side",
+          "help": "Mga side: numero."
         }
       }
     },
     "wave~table": {
+      "title": "Round table: on",
+      "help": "Bawat “Simulan ang wave” mula ngayon ay nagpaplano ng zombie-survival na round sa mga wave spawner ng map: ilan (ayon sa round at laki ng team), anong mga type ng creature (nabubuksan ayon sa round, may mga pamalit), ang HP nila, mga boss, pack, heavy, tier, ilan ang sabay na buhay. Pinapalitan ng isang section ng waves.ini ang built-in na halo. “Hinahabol ng creature ang player”: on, pupuntahan nila ang mga defender kahit saan; off, may sariling agresyon ang bawat type (lumalaban lang ang hound sa lumalapit). “Tumakas kapag malubha ang sugat”: Hindi kailanman, tuloy-tuloy silang susugod; Sariling ugali ng creature, tatakas ang bawat type sa sarili nitong flee point. Puwede pa ring iba ang sabihin ng isang section ng waves.ini (hunt =, flee =) o ng linya ng isang wave (hunt=0 flee=own) para sa mga wave nito.",
+      "example": "Pagsimula ng round, tatakbo ang “Round table: on”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -5032,23 +5077,39 @@
       },
       "params": {
         "section": {
+          "label": "Section ng waves.ini (blangko: built-in)",
           "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
         },
         "team": {
+          "label": "Mga defender",
+          "help": "Pumili ng isa: Counter-Terrorist, Terrorist.",
           "choices": {
             "2": "Counter-Terrorist",
             "1": "Terrorist"
           }
         },
         "creatures": {
+          "label": "Mga creature (hindi: babalik bilang kalaban ang mga patay na player)",
           "help": "On o off."
         },
         "hunt": {
+          "label": "Hinahabol ng creature ang player (off: sariling agresyon ng bawat type)",
           "help": "On o off."
+        },
+        "flee": {
+          "label": "Tumakas kapag malubha ang sugat",
+          "help": "Pumili ng isa: Hindi kailanman, Sariling ugali ng creature.",
+          "choices": {
+            "never": "Hindi kailanman",
+            "own": "Sariling ugali ng creature"
+          }
         }
       }
     },
     "wave~table_off": {
+      "title": "Round table: off",
+      "help": "Bumabalik ang mga wave sa sariling settings ng mga spawner.",
+      "example": "Pagsimula ng round, tatakbo ang “Round table: off”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -5061,9 +5122,20 @@
       }
     },
     "wave~scale": {
+      "title": "Hirap ng round",
+      "help": "Pinaparami ang bilang at HP ng round table (ang hirap ng mode).",
+      "example": "Pagsimula ng round, tatakbo ang “Hirap ng round”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "count": {
+          "label": "Multiplier ng bilang",
+          "help": "Multiplier ng bilang: numero. Iwanang blangko para gamitin ang setting ng node."
+        },
+        "hp": {
+          "label": "Multiplier ng HP",
+          "help": "Multiplier ng HP: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -5073,26 +5145,44 @@
       },
       "params": {
         "count": {
+          "label": "Multiplier ng bilang",
           "help": "Numero mula 0.1 hanggang 10. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         },
         "hp": {
+          "label": "Multiplier ng HP",
           "help": "Numero mula 0.1 hanggang 10. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
     "wave~cap": {
+      "title": "Limit ng sabay na buhay",
+      "help": "Ilang creature nang sabay (0: 16 + 2 bawat defender, 20-48; hindi lalampas sa sariling cap ng game).",
+      "example": "Pagsimula ng round, tatakbo ang “Limit ng sabay na buhay”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "n": {
+          "label": "Sabay",
+          "help": "Sabay: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
         }
+      },
+      "params": {
+        "n": {
+          "label": "Sabay",
+          "help": "Numero mula 0 hanggang 64. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
       }
     },
     "wave~tiers": {
+      "title": "Mga tier ng creature",
+      "help": "Naka-on ang mga tier (dilaw mula round 15, pula-kahel mula 20) o naka-off.",
+      "example": "Pagsimula ng round, tatakbo ang “Mga tier ng creature”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -5110,14 +5200,69 @@
         }
       }
     },
+    "wave~info": {
+      "title": "Ngayong round",
+      "help": "Plano ng round na ito: ilan, ilan na ang nagawa, ang multiplier ng HP, kung boss o pack round ito (at ang type).",
+      "example": "Pagsimula ng round, babasahin ang “Ngayong round” at ipi-print sa server console.",
+      "out": {
+        "planned": {
+          "label": "Planado",
+          "help": "Planado: numero."
+        },
+        "spawned": {
+          "label": "Nagawa na",
+          "help": "Nagawa na: numero."
+        },
+        "hp": {
+          "label": "Multiplier ng HP",
+          "help": "Multiplier ng HP: numero."
+        },
+        "boss": {
+          "label": "Boss round",
+          "help": "Boss round: oo o hindi."
+        },
+        "pack": {
+          "label": "Pack round",
+          "help": "Pack round: oo o hindi."
+        },
+        "type": {
+          "label": "Type ng boss o pack",
+          "help": "Type ng boss o pack: text."
+        }
+      }
+    },
     "wave~type_pay": {
+      "title": "Bayad sa kill",
+      "help": "Magkano ang ibinabayad ng round table sa pagpatay ng ganitong type ng creature.",
+      "example": "Pagsimula ng round, babasahin ang “Bayad sa kill” at ipi-print sa server console.",
       "in": {
         "type": {
-          "label": "Type"
+          "label": "Type",
+          "help": "Type: text. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Bayad",
+          "help": "Bayad: numero."
+        }
+      }
+    },
+    "wave~creatures_ok": {
+      "title": "Gumagana ang creature?",
+      "help": "Nagiging Hindi kapag hindi na makapag-spawn ng creature sa server na ito (bumalik ang table sa mga patay na player).",
+      "example": "Pagsimula ng round, babasahin ang “Gumagana ang creature?” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Gumagana",
+          "help": "Gumagana: oo o hindi."
         }
       }
     },
     "turret~setup": {
+      "title": "Mga turret",
+      "help": "Turrets: mga kakampi na creature na bumabaril sa horde. Ang kit (“Bigyan ng turret kit”, o linya sa shop na give=turret) ay inilalagay gamit ang USE kung saan nakatingin ang player; inaalok sa mga bot ang mga turret spot sa presyong ito. Presyo 0: off.",
+      "example": "Pagsimula ng round, tatakbo ang “Mga turret”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -5130,17 +5275,31 @@
       },
       "params": {
         "price": {
-          "label": "Presyo"
+          "label": "Presyo",
+          "help": "Numero mula 0 hanggang 100000."
+        },
+        "life": {
+          "label": "Tagal (segundo, 0: hanggang masira)",
+          "help": "Numero mula 0 hanggang 3600."
+        },
+        "per": {
+          "label": "Sabay bawat player",
+          "help": "Numero mula 1 hanggang 8."
         },
         "type": {
+          "label": "Type ng creature",
           "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
         },
         "bots": {
+          "label": "Bumibili ang mga bot",
           "help": "On o off."
         }
       }
     },
     "turret~give": {
+      "title": "Bigyan ng turret kit",
+      "help": "Binibigyan ang player ng mga turret kit na ilalagay.",
+      "example": "Pag-spawn ng player, tatakbo ang “Bigyan ng turret kit”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -5161,11 +5320,15 @@
       },
       "params": {
         "n": {
-          "label": "Ilan"
+          "label": "Ilan",
+          "help": "Numero mula 1 hanggang 8. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
     "turret~place": {
+      "title": "Maglagay ng turret",
+      "help": "Naglalagay ng turret kung saan nakatingin ang player: mula sa kit, o bayad sa presyo ng turret.",
+      "example": "Pag-spawn ng player, tatakbo ang “Maglagay ng turret” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -5178,34 +5341,64 @@
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
+        },
+        "out": {
+          "label": "Turret",
+          "help": "Turret: entity (isang bagay sa map)."
         }
       },
       "params": {
         "pay": {
+          "label": "Bayaran (hindi: gumamit ng kit)",
           "help": "On o off."
         }
       }
     },
     "turret~kits": {
+      "title": "Mga turret kit",
+      "help": "Ilang turret kit mayroon ang player.",
+      "example": "Pag-spawn ng player, babasahin ang “Mga turret kit” at ipi-print sa server console.",
       "in": {
         "player": {
           "label": "Player",
           "help": "Ang player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Mga kit",
+          "help": "Mga kit: numero."
         }
       }
     },
     "turret~count": {
+      "title": "Mga nakalabas na turret",
+      "help": "Ilang turret ang nakalabas ng player.",
+      "example": "Pag-spawn ng player, babasahin ang “Mga nakalabas na turret” at ipi-print sa server console.",
       "in": {
         "player": {
           "label": "Player",
           "help": "Ang player. Kailangan ng wire."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Mga turret",
+          "help": "Mga turret: numero."
+        }
       }
     },
     "turret~on_placed": {
+      "title": "Nailagay ang turret",
+      "help": "May nailagay na turret.",
+      "example": "Ipi-print ng “Nailagay ang turret” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
+        },
+        "turret": {
+          "label": "Turret",
+          "help": "Turret: entity (isang bagay sa map)."
         },
         "owner": {
           "label": "May-ari",
@@ -5213,7 +5406,32 @@
         }
       }
     },
+    "game~map_name": {
+      "title": "Pangalan ng kasalukuyang map",
+      "help": "Ang map na nilalaro (de_dust2).",
+      "example": "Pagsimula ng round, babasahin ang “Pangalan ng kasalukuyang map” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Map",
+          "help": "Map: text."
+        }
+      }
+    },
+    "game~next_map": {
+      "title": "Susunod na map",
+      "help": "Ang susunod na map ng server (mula sa map cycle o botohan); blangko kung hindi nito alam.",
+      "example": "Pagsimula ng round, babasahin ang “Susunod na map” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Map",
+          "help": "Map: text."
+        }
+      }
+    },
     "game~server_name": {
+      "title": "Pangalan ng server",
+      "help": "Pangalan ng server (hostname).",
+      "example": "Pagsimula ng round, babasahin ang “Pangalan ng server” at ipi-print sa server console.",
       "out": {
         "out": {
           "label": "Pangalan",
@@ -5221,19 +5439,47 @@
         }
       }
     },
+    "game~max_players": {
+      "title": "Max na player",
+      "help": "Ilang player ang kaya ng server.",
+      "example": "Pagsimula ng round, babasahin ang “Max na player” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Max",
+          "help": "Max: numero."
+        }
+      }
+    },
     "game~player_count": {
+      "title": "Bilang ng player",
+      "help": "Ilan ang player: lahat, mga tao, mga bot, isang team, o mga spectator.",
+      "example": "Pagsimula ng round, babasahin ang “Bilang ng player” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Mga player",
+          "help": "Mga player: numero."
+        }
+      },
       "params": {
         "which": {
           "label": "Sino",
+          "help": "Pumili ng isa: Lahat, Mga tao, Mga bot, Terrorist, Counter-Terrorist, Mga spectator, Buhay.",
           "choices": {
+            "all": "Lahat",
+            "humans": "Mga tao",
             "bots": "Mga bot",
             "t": "Terrorist",
-            "ct": "Counter-Terrorist"
+            "ct": "Counter-Terrorist",
+            "spec": "Mga spectator",
+            "alive": "Buhay"
           }
         }
       }
     },
     "game~time": {
+      "title": "Oras ng game",
+      "help": "Mga segundo mula nang magsimula ang map (para sa timing: itago sa variable, ikumpara mamaya).",
+      "example": "Pagsimula ng round, babasahin ang “Oras ng game” at ipi-print sa server console.",
       "out": {
         "out": {
           "label": "Segundo",
@@ -5242,13 +5488,59 @@
       }
     },
     "game~clock": {
+      "title": "Totoong petsa at oras",
+      "help": "Petsa at oras ng server computer, bilang text (2026-11-13, 21:30, Friday) at bilang segundo mula 1970.",
+      "example": "Pagsimula ng round, babasahin ang “Totoong petsa at oras” at ipi-print sa server console.",
       "out": {
         "text": {
-          "label": "Text"
+          "label": "Text",
+          "help": "Ang text."
+        },
+        "unix": {
+          "label": "Segundo mula 1970",
+          "help": "Segundo mula 1970: numero."
+        }
+      },
+      "params": {
+        "format": {
+          "label": "Bilang",
+          "help": "Pumili ng isa: Petsa at oras, Petsa, Oras, Araw ng linggo, Oras (0-23).",
+          "choices": {
+            "datetime": "Petsa at oras",
+            "date": "Petsa",
+            "time": "Oras",
+            "weekday": "Araw ng linggo",
+            "hour": "Oras (0-23)"
+          }
+        }
+      }
+    },
+    "game~mode_id": {
+      "title": "Kasalukuyang mode",
+      "help": "Ang id ng mode na ito (gaya ng alam ng “Menu ng mode” at ng modes.ini).",
+      "example": "Pagsimula ng round, babasahin ang “Kasalukuyang mode” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Id ng mode",
+          "help": "Id ng mode: text."
+        }
+      }
+    },
+    "game~round_number": {
+      "title": "Numero ng round",
+      "help": "Pang-ilang round na ito sa map na ito (1 para sa una).",
+      "example": "Pagsimula ng round, babasahin ang “Numero ng round” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Round",
+          "help": "Round: numero."
         }
       }
     },
     "game~team_score": {
+      "title": "Score ng team",
+      "help": "Mga round na naipanalo ng isang team sa map na ito (gaya ng nasa scoreboard).",
+      "example": "Pagsimula ng round, babasahin ang “Score ng team” at ipi-print sa server console.",
       "out": {
         "out": {
           "label": "Score",
@@ -5258,6 +5550,7 @@
       "params": {
         "team": {
           "label": "Team",
+          "help": "Pumili ng isa: Terrorist, Counter-Terrorist.",
           "choices": {
             "t": "Terrorist",
             "ct": "Counter-Terrorist"
@@ -5265,19 +5558,43 @@
         }
       }
     },
-    "game~get_setting": {
+    "game~freeze_time": {
+      "title": "Freeze time ba?",
+      "help": "Freeze time ba sa simula ng round (walang makagalaw)?",
+      "example": "Pagsimula ng round, babasahin ang “Freeze time ba?” at ipi-print sa server console.",
       "out": {
+        "out": {
+          "label": "Freeze time",
+          "help": "Freeze time: oo o hindi."
+        }
+      }
+    },
+    "game~get_setting": {
+      "title": "Kunin ang setting",
+      "help": "Binabasa ang isang server setting (cvar), bilang numero at bilang text: ang kapares ng “I-set ang setting”. Hindi mababasa ang mga password at katulad nito.",
+      "example": "Pagsimula ng round, babasahin ang “Kunin ang setting” at ipi-print sa server console.",
+      "out": {
+        "num": {
+          "label": "Numero",
+          "help": "Ang numero."
+        },
         "text": {
-          "label": "Text"
+          "label": "Text",
+          "help": "Ang text."
         }
       },
       "params": {
         "cvar": {
+          "label": "Setting (cvar)",
           "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
         }
       }
     },
     "game~change_map": {
+      "title": "Palitan ang map",
+      "help": "Pinapalitan ang map (kung mayroon nito ang server). Magpapalit lang din ang mode kung sinasabi ito ng preset ng susunod na map. Nagtatanong muna kapag isang agent ang gumawa.",
+      "risk": "Tinatapos ang game sa map na ito para sa lahat. Mga map lang na mayroon ang server ang puwede.",
+      "example": "Pagsimula ng round, tatakbo ang “Palitan ang map”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -5290,11 +5607,16 @@
       },
       "params": {
         "map": {
+          "label": "Map",
           "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
         }
       }
     },
     "game~restart_round": {
+      "title": "I-restart ang round",
+      "help": "Nire-restart agad ang round (nananatili ang score).",
+      "risk": "Nire-restart ang round para sa lahat, gaya ng sv_restartround.",
+      "example": "Pagsimula ng round, tatakbo ang “I-restart ang round”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -5307,45 +5629,86 @@
       }
     },
     "game~run_command": {
+      "title": "Patakbuhin ang server command",
+      "help": "Nagpapatakbo ng command sa server console, gaya ng sv_gravity 400 o mp_restartgame 1. Tinatanggihan ang mga command na gumagalaw sa password, file, plugin o nagsasara sa server, at isang command lang bawat beses (walang ; ). Ang mga community mode na gumagamit nito ay nagpapakita ng \"Runs server commands\".",
+      "risk": "Mga gameplay setting lang at maikling listahan ng ligtas na command ang puwede; tinatanggihan ang iba at Hindi ang “Tumakbo”. Ang community mode na may ganito ay nagpapakita ng \"Runs server commands\".",
+      "example": "Pagsimula ng round, tatakbo ang “Patakbuhin ang server command” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "cmd": {
+          "label": "Command",
+          "help": "Command: text. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
+        },
+        "ok": {
+          "label": "Tumakbo",
+          "help": "Tumakbo: oo o hindi."
         }
       },
       "params": {
         "cmd": {
+          "label": "Command",
           "help": "Text: mga letra, numero, space at simpleng bantas. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
     "game~amx_command": {
+      "title": "Patakbuhin ang AMX command",
+      "help": "Nagpapatakbo ng AMX Mod X admin command (amx_slay, amx_slap...). Tinatanggihan ang amx_rcon, amx_cvar sa mga password, pag-load ng plugin, ban at pag-edit ng admin.",
+      "risk": "Slap, slay, kick, say na mga command, pagpalit sa totoong map at mga pinapayagang setting lang ang pinapadaan. Ang community mode na may ganito ay nagpapakita ng \"Runs AMX Mod X commands\".",
+      "example": "Pagsimula ng round, tatakbo ang “Patakbuhin ang AMX command” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "cmd": {
+          "label": "Command",
+          "help": "Command: text. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
+        },
+        "ok": {
+          "label": "Tumakbo",
+          "help": "Tumakbo: oo o hindi."
         }
       },
       "params": {
         "cmd": {
+          "label": "Command",
           "help": "Text: mga letra, numero, space at simpleng bantas. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
+    "world~gravity": {
+      "title": "Gravity",
+      "help": "Gaano kalakas bumagsak ang lahat (800 normal). (sv_gravity)",
+      "example": "Pagsimula ng round, babasahin ang “Gravity” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Gravity",
+          "help": "Gravity: numero."
+        }
+      }
+    },
     "world~set_gravity": {
+      "title": "I-set ang gravity",
+      "help": "Nagse-set kung gaano kalakas bumagsak ang lahat (800 normal). (sv_gravity)",
+      "example": "Pagsimula ng round, tatakbo ang “I-set ang gravity”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
         },
         "v": {
+          "label": "Gravity",
           "help": "Gravity: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
@@ -5356,14 +5719,33 @@
       },
       "params": {
         "v": {
+          "label": "Gravity",
           "help": "Numero mula 0 hanggang 100000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "world~friction": {
+      "title": "Friction",
+      "help": "Gaano kabilis tumigil sa pag-slide ang mga player (4 normal). (sv_friction)",
+      "example": "Pagsimula ng round, babasahin ang “Friction” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Friction",
+          "help": "Friction: numero."
         }
       }
     },
     "world~set_friction": {
+      "title": "I-set ang friction",
+      "help": "Nagse-set kung gaano kabilis tumigil sa pag-slide ang mga player (4 normal). (sv_friction)",
+      "example": "Pagsimula ng round, tatakbo ang “I-set ang friction”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "v": {
+          "label": "Friction",
+          "help": "Friction: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -5373,14 +5755,33 @@
       },
       "params": {
         "v": {
+          "label": "Friction",
           "help": "Numero mula 0 hanggang 100000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "world~max_speed": {
+      "title": "Max speed",
+      "help": "Pinakamabilis na takbo ng kahit sino (320 normal). (sv_maxspeed)",
+      "example": "Pagsimula ng round, babasahin ang “Max speed” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Max speed",
+          "help": "Max speed: numero."
         }
       }
     },
     "world~set_max_speed": {
+      "title": "I-set ang max speed",
+      "help": "Nagse-set ng pinakamabilis na takbo ng kahit sino (320 normal). (sv_maxspeed)",
+      "example": "Pagsimula ng round, tatakbo ang “I-set ang max speed”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "v": {
+          "label": "Max speed",
+          "help": "Max speed: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -5390,14 +5791,33 @@
       },
       "params": {
         "v": {
+          "label": "Max speed",
           "help": "Numero mula 0 hanggang 100000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "world~round_time": {
+      "title": "Oras ng round",
+      "help": "Ilang minuto ang tagal ng round. (mp_roundtime)",
+      "example": "Pagsimula ng round, babasahin ang “Oras ng round” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Oras ng round",
+          "help": "Oras ng round: numero."
         }
       }
     },
     "world~set_round_time": {
+      "title": "I-set ang oras ng round",
+      "help": "Nagse-set kung ilang minuto ang tagal ng round. (mp_roundtime)",
+      "example": "Pagsimula ng round, tatakbo ang “I-set ang oras ng round”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "v": {
+          "label": "Oras ng round",
+          "help": "Oras ng round: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -5407,14 +5827,33 @@
       },
       "params": {
         "v": {
+          "label": "Oras ng round",
           "help": "Numero mula 0 hanggang 100000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "world~freeze_time": {
+      "title": "Freeze time",
+      "help": "Ilang segundong naka-freeze sa simula ng round. (mp_freezetime)",
+      "example": "Pagsimula ng round, babasahin ang “Freeze time” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Freeze time",
+          "help": "Freeze time: numero."
         }
       }
     },
     "world~set_freeze_time": {
+      "title": "I-set ang freeze time",
+      "help": "Nagse-set kung ilang segundong naka-freeze ang lahat sa simula ng round. (mp_freezetime)",
+      "example": "Pagsimula ng round, tatakbo ang “I-set ang freeze time”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "v": {
+          "label": "Freeze time",
+          "help": "Freeze time: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -5424,14 +5863,33 @@
       },
       "params": {
         "v": {
+          "label": "Freeze time",
           "help": "Numero mula 0 hanggang 100000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "world~buy_time": {
+      "title": "Buy time",
+      "help": "Ilang minutong puwedeng bumili ang mga player pagkasimula ng round. (mp_buytime)",
+      "example": "Pagsimula ng round, babasahin ang “Buy time” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Buy time",
+          "help": "Buy time: numero."
         }
       }
     },
     "world~set_buy_time": {
+      "title": "I-set ang buy time",
+      "help": "Nagse-set kung ilang minutong puwedeng bumili ang mga player pagkasimula ng round. (mp_buytime)",
+      "example": "Pagsimula ng round, tatakbo ang “I-set ang buy time”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "v": {
+          "label": "Buy time",
+          "help": "Buy time: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -5441,14 +5899,33 @@
       },
       "params": {
         "v": {
+          "label": "Buy time",
           "help": "Numero mula 0 hanggang 100000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "world~friendly_fire": {
+      "title": "Friendly fire",
+      "help": "Puwede bang masaktan ng magkakampi ang isa't isa? (mp_friendlyfire)",
+      "example": "Pagsimula ng round, babasahin ang “Friendly fire” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Friendly fire",
+          "help": "Friendly fire: oo o hindi."
         }
       }
     },
     "world~set_friendly_fire": {
+      "title": "I-set ang friendly fire",
+      "help": "Pinapayagang masaktan ng magkakampi ang isa't isa (on) o hindi (off). (mp_friendlyfire)",
+      "example": "Pagsimula ng round, tatakbo ang “I-set ang friendly fire”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "v": {
+          "label": "Friendly fire",
+          "help": "Friendly fire: oo o hindi. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -5458,14 +5935,33 @@
       },
       "params": {
         "v": {
+          "label": "Friendly fire",
           "help": "On o off. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "world~team_balance": {
+      "title": "Team balance",
+      "help": "Inililipat ba ng game ang mga player para pantayin ang mga team? (mp_autoteambalance)",
+      "example": "Pagsimula ng round, babasahin ang “Team balance” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Team balance",
+          "help": "Team balance: oo o hindi."
         }
       }
     },
     "world~set_team_balance": {
+      "title": "I-set ang team balance",
+      "help": "Pinapayagan ang game na ilipat ang mga player para pantayin ang mga team (on) o hindi (off). (mp_autoteambalance)",
+      "example": "Pagsimula ng round, tatakbo ang “I-set ang team balance”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "v": {
+          "label": "Team balance",
+          "help": "Team balance: oo o hindi. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -5475,14 +5971,33 @@
       },
       "params": {
         "v": {
+          "label": "Team balance",
           "help": "On o off. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "world~team_limit": {
+      "title": "Team limit",
+      "help": "Ilang player ang puwedeng ilamang ng isang team (0: walang limit). (mp_limitteams)",
+      "example": "Pagsimula ng round, babasahin ang “Team limit” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Team limit",
+          "help": "Team limit: numero."
         }
       }
     },
     "world~set_team_limit": {
+      "title": "I-set ang team limit",
+      "help": "Nagse-set kung ilang player ang puwedeng ilamang ng isang team (0: walang limit). (mp_limitteams)",
+      "example": "Pagsimula ng round, tatakbo ang “I-set ang team limit”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "v": {
+          "label": "Team limit",
+          "help": "Team limit: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -5492,14 +6007,33 @@
       },
       "params": {
         "v": {
+          "label": "Team limit",
           "help": "Numero mula 0 hanggang 100000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "world~start_money": {
+      "title": "Panimulang pera",
+      "help": "Pera sa simula. (mp_startmoney)",
+      "example": "Pagsimula ng round, babasahin ang “Panimulang pera” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Panimulang pera",
+          "help": "Panimulang pera: numero."
         }
       }
     },
     "world~set_start_money": {
+      "title": "I-set ang panimulang pera",
+      "help": "Nagse-set ng perang panimula ng mga player. (mp_startmoney)",
+      "example": "Pagsimula ng round, tatakbo ang “I-set ang panimulang pera”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "v": {
+          "label": "Panimulang pera",
+          "help": "Panimulang pera: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -5509,14 +6043,33 @@
       },
       "params": {
         "v": {
+          "label": "Panimulang pera",
           "help": "Numero mula 0 hanggang 100000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "world~c4_timer": {
+      "title": "C4 timer",
+      "help": "Mga segundo bago sumabog ang na-plant na bomba. (mp_c4timer)",
+      "example": "Pagsimula ng round, babasahin ang “C4 timer” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "C4 timer",
+          "help": "C4 timer: numero."
         }
       }
     },
     "world~set_c4_timer": {
+      "title": "I-set ang C4 timer",
+      "help": "Nagse-set kung ilang segundo bago sumabog ang na-plant na bomba. (mp_c4timer)",
+      "example": "Pagsimula ng round, tatakbo ang “I-set ang C4 timer”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "v": {
+          "label": "C4 timer",
+          "help": "C4 timer: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -5526,14 +6079,33 @@
       },
       "params": {
         "v": {
+          "label": "C4 timer",
           "help": "Numero mula 0 hanggang 100000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "world~fall_damage": {
+      "title": "Fall damage",
+      "help": "Masakit ang pagbagsak (realistic) o hindi. (mp_falldamage)",
+      "example": "Pagsimula ng round, babasahin ang “Fall damage” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Fall damage",
+          "help": "Fall damage: oo o hindi."
         }
       }
     },
     "world~set_fall_damage": {
+      "title": "I-set ang fall damage",
+      "help": "Pinapasakit ang pagbagsak (on, realistic) o hindi (off). (mp_falldamage)",
+      "example": "Pagsimula ng round, tatakbo ang “I-set ang fall damage”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "v": {
+          "label": "Fall damage",
+          "help": "Fall damage: oo o hindi. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -5543,14 +6115,33 @@
       },
       "params": {
         "v": {
+          "label": "Fall damage",
           "help": "On o off. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "world~footsteps": {
+      "title": "Yabag",
+      "help": "Naririnig ba ang yabag? (mp_footsteps)",
+      "example": "Pagsimula ng round, babasahin ang “Yabag” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Yabag",
+          "help": "Yabag: oo o hindi."
         }
       }
     },
     "world~set_footsteps": {
+      "title": "I-set ang yabag",
+      "help": "Pinaparinig ang yabag (on) o pinapatahimik (off). (mp_footsteps)",
+      "example": "Pagsimula ng round, tatakbo ang “I-set ang yabag”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "v": {
+          "label": "Yabag",
+          "help": "Yabag: oo o hindi. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -5560,14 +6151,33 @@
       },
       "params": {
         "v": {
+          "label": "Yabag",
           "help": "On o off. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "world~alltalk": {
+      "title": "All talk",
+      "help": "Naririnig ba ng lahat ang voice ng lahat? (sv_alltalk)",
+      "example": "Pagsimula ng round, babasahin ang “All talk” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "All talk",
+          "help": "All talk: oo o hindi."
         }
       }
     },
     "world~set_alltalk": {
+      "title": "I-set ang all talk",
+      "help": "Pinaparinig sa lahat ang voice ng lahat (on), o sa sariling team lang (off). (sv_alltalk)",
+      "example": "Pagsimula ng round, tatakbo ang “I-set ang all talk”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "v": {
+          "label": "All talk",
+          "help": "All talk: oo o hindi. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -5577,14 +6187,33 @@
       },
       "params": {
         "v": {
+          "label": "All talk",
           "help": "On o off. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
+    "world~time_limit": {
+      "title": "Time limit",
+      "help": "Ilang minuto bago magpalit ng map (0: wala). (mp_timelimit)",
+      "example": "Pagsimula ng round, babasahin ang “Time limit” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Time limit",
+          "help": "Time limit: numero."
+        }
+      }
+    },
     "world~set_time_limit": {
+      "title": "I-set ang time limit",
+      "help": "Nagse-set kung ilang minuto bago magpalit ng map (0: wala). (mp_timelimit)",
+      "example": "Pagsimula ng round, tatakbo ang “I-set ang time limit”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "v": {
+          "label": "Time limit",
+          "help": "Time limit: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -5594,14 +6223,33 @@
       },
       "params": {
         "v": {
+          "label": "Time limit",
           "help": "Numero mula 0 hanggang 100000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "world~win_limit": {
+      "title": "Win limit",
+      "help": "Mga round na maipapanalo bago magpalit ng map (0: wala). (mp_winlimit)",
+      "example": "Pagsimula ng round, babasahin ang “Win limit” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Win limit",
+          "help": "Win limit: numero."
         }
       }
     },
     "world~set_win_limit": {
+      "title": "I-set ang win limit",
+      "help": "Nagse-set kung ilang round ang maipanalo ng isang team bago magpalit ng map (0: wala). (mp_winlimit)",
+      "example": "Pagsimula ng round, tatakbo ang “I-set ang win limit”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "v": {
+          "label": "Win limit",
+          "help": "Win limit: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -5611,14 +6259,33 @@
       },
       "params": {
         "v": {
+          "label": "Win limit",
           "help": "Numero mula 0 hanggang 100000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
+    "world~frag_limit": {
+      "title": "Frag limit",
+      "help": "Mga kill bago magpalit ng map (0: wala). (mp_fraglimit)",
+      "example": "Pagsimula ng round, babasahin ang “Frag limit” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Frag limit",
+          "help": "Frag limit: numero."
+        }
+      }
+    },
     "world~set_frag_limit": {
+      "title": "I-set ang frag limit",
+      "help": "Nagse-set kung ilang kill bago magpalit ng map (0: wala). (mp_fraglimit)",
+      "example": "Pagsimula ng round, tatakbo ang “I-set ang frag limit”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "v": {
+          "label": "Frag limit",
+          "help": "Frag limit: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -5628,27 +6295,15 @@
       },
       "params": {
         "v": {
+          "label": "Frag limit",
           "help": "Numero mula 0 hanggang 100000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
     "player~armor": {
-      "in": {
-        "player": {
-          "label": "Player",
-          "help": "Ang player. Kailangan ng wire."
-        }
-      }
-    },
-    "player~has_helmet": {
-      "in": {
-        "player": {
-          "label": "Player",
-          "help": "Ang player. Kailangan ng wire."
-        }
-      }
-    },
-    "player~weapon_held": {
+      "title": "Armor ng player",
+      "help": "Armor points ng player.",
+      "example": "Pag-spawn ng player, babasahin ang “Armor ng player” at ipi-print sa server console.",
       "in": {
         "player": {
           "label": "Player",
@@ -5656,20 +6311,75 @@
         }
       },
       "out": {
-        "weapon": {
-          "help": "Uri ng weapon: isang weapon (ak47, awp, knife...)."
+        "out": {
+          "label": "Armor",
+          "help": "Armor: numero."
         }
       }
     },
-    "player~ammo": {
+    "player~has_helmet": {
+      "title": "May helmet ba?",
+      "help": "May helmet ba ang player?",
+      "example": "Pag-spawn ng player, babasahin ang “May helmet ba?” at ipi-print sa server console.",
       "in": {
         "player": {
           "label": "Player",
           "help": "Ang player. Kailangan ng wire."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Helmet",
+          "help": "Helmet: oo o hindi."
+        }
+      }
+    },
+    "player~weapon_held": {
+      "title": "Hawak na weapon",
+      "help": "Ang baril na hawak ng player (ak47, knife...).",
+      "example": "Pag-spawn ng player, babasahin ang “Hawak na weapon” at ipi-print sa server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        },
+        "weapon": {
+          "label": "Uri ng weapon",
+          "help": "Uri ng weapon: isang weapon (ak47, awp, knife...)."
+        }
+      }
+    },
+    "player~ammo": {
+      "title": "Bala ng player",
+      "help": "Bala sa magazine ng hawak na baril, at ang reserba.",
+      "example": "Pag-spawn ng player, babasahin ang “Bala ng player” at ipi-print sa server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "clip": {
+          "label": "Sa magazine",
+          "help": "Sa magazine: numero."
+        },
+        "reserve": {
+          "label": "Reserba",
+          "help": "Reserba: numero."
+        }
       }
     },
     "player~has_weapon": {
+      "title": "May weapon ba?",
+      "help": "Dala ba ng player ang weapon na ito?",
+      "example": "Pag-spawn ng player, babasahin ang “May weapon ba?” at ipi-print sa server console.",
       "in": {
         "player": {
           "label": "Player",
@@ -5685,6 +6395,7 @@
       "params": {
         "weapon": {
           "label": "Weapon",
+          "help": "Pumili ng isa: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10, at 13 pa.",
           "choices": {
             "ak47": "AK-47",
             "m4a1": "M4A1",
@@ -5716,46 +6427,94 @@
       }
     },
     "player~is_admin": {
+      "title": "Admin ba?",
+      "help": "Admin ba ang player (mga admin ng app: may kick rights sa AMX Mod X)?",
+      "example": "Pag-spawn ng player, babasahin ang “Admin ba?” at ipi-print sa server console.",
       "in": {
         "player": {
           "label": "Player",
           "help": "Ang player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Admin",
+          "help": "Admin: oo o hindi."
         }
       }
     },
     "player~is_vip": {
+      "title": "VIP ba?",
+      "help": "VIP ba ang player (may reserved slot)?",
+      "example": "Pag-spawn ng player, babasahin ang “VIP ba?” at ipi-print sa server console.",
       "in": {
         "player": {
           "label": "Player",
           "help": "Ang player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "VIP",
+          "help": "VIP: oo o hindi."
         }
       }
     },
     "player~ping": {
+      "title": "Ping",
+      "help": "Ping ng player sa millisecond.",
+      "example": "Pag-spawn ng player, babasahin ang “Ping” at ipi-print sa server console.",
       "in": {
         "player": {
           "label": "Player",
           "help": "Ang player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ping",
+          "help": "Ping: numero."
         }
       }
     },
     "player~steam_id": {
+      "title": "Steam ID",
+      "help": "Steam ID ng player (STEAM_0:1:2345): pareho tuwing bumibisita, para sa pag-iimbak ng mga bagay bawat player. Walang Steam ID ang mga bot at LAN player (blangko).",
+      "example": "Pag-spawn ng player, babasahin ang “Steam ID” at ipi-print sa server console.",
       "in": {
         "player": {
           "label": "Player",
           "help": "Ang player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Steam ID",
+          "help": "Steam ID: text."
         }
       }
     },
     "player~is_spectator": {
+      "title": "Spectator ba?",
+      "help": "Nanonood ba ang player (wala sa team)?",
+      "example": "Pag-spawn ng player, babasahin ang “Spectator ba?” at ipi-print sa server console.",
       "in": {
         "player": {
           "label": "Player",
           "help": "Ang player. Kailangan ng wire."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Spectator",
+          "help": "Spectator: oo o hindi."
+        }
       }
     },
     "player~time_connected": {
+      "title": "Tagal na naka-connect",
+      "help": "Mga segundo mula nang sumali ang player.",
+      "example": "Pag-spawn ng player, babasahin ang “Tagal na naka-connect” at ipi-print sa server console.",
       "in": {
         "player": {
           "label": "Player",
@@ -5770,57 +6529,36 @@
       }
     },
     "player~by_steam": {
+      "title": "Player ayon sa Steam ID",
+      "help": "Ang naka-connect na player na may ganitong Steam ID (STEAM_0:1:2345, gaya ng ibinibigay ng “Steam ID”), o wala; sinasabi ng “Nahanap” kung alin. Hindi mahalaga ang laki ng letra at ang digit ng STEAM_0 / STEAM_1 (iisang player pa rin). Walang Steam ID ang mga bot at LAN player.",
+      "example": "Pagsimula ng round, babasahin ang “Player ayon sa Steam ID” at ipi-print sa server console.",
+      "in": {
+        "id": {
+          "label": "Steam ID",
+          "help": "Steam ID: text. Iwanang blangko para gamitin ang setting ng node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Player",
+          "help": "Ang player."
+        },
+        "found": {
+          "label": "Nahanap",
+          "help": "Nahanap: oo o hindi."
+        }
+      },
       "params": {
         "id": {
+          "label": "Steam ID",
           "help": "Text: mga letra, numero, space at simpleng bantas. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
     "player~is_supporter": {
-      "in": {
-        "player": {
-          "label": "Player",
-          "help": "Ang player. Kailangan ng wire."
-        }
-      }
-    },
-    "player~by_name": {
-      "in": {
-        "name": {
-          "label": "Pangalan"
-        }
-      },
-      "params": {
-        "name": {
-          "help": "Text: mga letra, numero, space at simpleng bantas. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
-        }
-      }
-    },
-    "player~gravity": {
-      "in": {
-        "player": {
-          "label": "Player",
-          "help": "Ang player. Kailangan ng wire."
-        }
-      }
-    },
-    "player~speed": {
-      "in": {
-        "player": {
-          "label": "Player",
-          "help": "Ang player. Kailangan ng wire."
-        }
-      }
-    },
-    "player~model": {
-      "in": {
-        "player": {
-          "label": "Player",
-          "help": "Ang player. Kailangan ng wire."
-        }
-      }
-    },
-    "player~transform": {
+      "title": "Supporter ba?",
+      "help": "May supporter role ba ng Loner-Strike ang player (mula sa Discord ng Loner-Strike, sine-sync ng app: access flag s)? Iba ito sa “VIP ba?” (reserved slot sa server na ito). Mga bot: hindi.",
+      "example": "Pag-spawn ng player, babasahin ang “Supporter ba?” at ipi-print sa server console.",
       "in": {
         "player": {
           "label": "Player",
@@ -5828,13 +6566,150 @@
         }
       },
       "out": {
+        "out": {
+          "label": "Supporter",
+          "help": "Supporter: oo o hindi."
+        }
+      }
+    },
+    "player~by_name": {
+      "title": "Player ayon sa pangalan",
+      "help": "Ang player na may ganitong text sa pangalan (wala: walang player).",
+      "example": "Pagsimula ng round, babasahin ang “Player ayon sa pangalan” at ipi-print sa server console.",
+      "in": {
+        "name": {
+          "label": "Pangalan",
+          "help": "Pangalan: text. Iwanang blangko para gamitin ang setting ng node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Player",
+          "help": "Ang player."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "May sa pangalan",
+          "help": "Text: mga letra, numero, space at simpleng bantas. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "player~by_index": {
+      "title": "Player ayon sa index",
+      "help": "Ang player sa slot na ito (1 hanggang Max na player; wala kung bakante).",
+      "example": "Pagsimula ng round, babasahin ang “Player ayon sa index” at ipi-print sa server console.",
+      "in": {
+        "i": {
+          "label": "Slot",
+          "help": "Slot: numero. Iwanang blangko para gamitin ang setting ng node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Player",
+          "help": "Ang player."
+        }
+      },
+      "params": {
+        "i": {
+          "label": "Slot",
+          "help": "Numero mula 1 hanggang 32. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "player~gravity": {
+      "title": "Gravity ng player",
+      "help": "Sariling gravity ng player (1 normal; binabago ito ng “I-set ang gravity ng player”).",
+      "example": "Pag-spawn ng player, babasahin ang “Gravity ng player” at ipi-print sa server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Gravity",
+          "help": "Gravity: numero."
+        }
+      }
+    },
+    "player~speed": {
+      "title": "Speed ng player",
+      "help": "Top speed ng player ngayon (binabago ito ng “I-set ang speed”).",
+      "example": "Pag-spawn ng player, babasahin ang “Speed ng player” at ipi-print sa server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Speed",
+          "help": "Speed: numero."
+        }
+      }
+    },
+    "player~model": {
+      "title": "Model ng player",
+      "help": "Model ng player (binabago ito ng “I-set ang model”).",
+      "example": "Pag-spawn ng player, babasahin ang “Model ng player” at ipi-print sa server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Model",
+          "help": "Model: text."
+        }
+      }
+    },
+    "player~transform": {
+      "title": "Kunin ang transform",
+      "help": "Kung nasaan ang player, saan siya nakatingin (pitch, yaw), gaano kabilis siya gumagalaw, at kung nasa lupa siya o naka-duck.",
+      "example": "Pag-spawn ng player, babasahin ang “Kunin ang transform” at ipi-print sa server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon."
+        },
+        "angles": {
+          "label": "Rotation",
+          "help": "Rotation: mga anggulo sa degrees (pitch, yaw, roll)."
+        },
         "vel": {
           "label": "Velocity",
           "help": "Velocity: posisyon o direksyon (X, Y, Z)."
+        },
+        "ground": {
+          "label": "Nasa lupa",
+          "help": "Nasa lupa: oo o hindi."
+        },
+        "duck": {
+          "label": "Naka-duck",
+          "help": "Naka-duck: oo o hindi."
+        },
+        "transform": {
+          "label": "Transform",
+          "help": "Ang transform."
         }
       }
     },
     "player~set_transform": {
+      "title": "I-set ang transform",
+      "help": "Inililipat ang player, iniikot ang view niya (pitch, yaw) at sine-set ang velocity niya nang sabay (nananatili ang mga bahaging walang wire).",
+      "example": "Pag-spawn ng player, tatakbo ang “I-set ang transform”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -5843,9 +6718,21 @@
           "label": "Player",
           "help": "Ang player. Kailangan ng wire."
         },
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon. Opsyonal."
+        },
+        "angles": {
+          "label": "Rotation",
+          "help": "Rotation: mga anggulo sa degrees (pitch, yaw, roll). Opsyonal."
+        },
         "vel": {
           "label": "Velocity",
           "help": "Velocity: posisyon o direksyon (X, Y, Z). Opsyonal."
+        },
+        "transform": {
+          "label": "Transform (mas nananaig ang hiwalay na pin)",
+          "help": "Transform (mas nananaig ang hiwalay na pin): transform (posisyon, anggulo at scale). Opsyonal."
         }
       },
       "out": {
@@ -5855,6 +6742,9 @@
       }
     },
     "player~set_rotation": {
+      "title": "I-set ang rotation",
+      "help": "Iniikot ang view ng player (pitch, yaw).",
+      "example": "Pag-spawn ng player, tatakbo ang “I-set ang rotation”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -5862,6 +6752,10 @@
         "player": {
           "label": "Player",
           "help": "Ang player. Kailangan ng wire."
+        },
+        "angles": {
+          "label": "Rotation",
+          "help": "Rotation: mga anggulo sa degrees (pitch, yaw, roll). Kailangan ng wire."
         }
       },
       "out": {
@@ -5871,6 +6765,9 @@
       }
     },
     "player~look_at": {
+      "title": "Tumingin sa",
+      "help": "Iniikot ang view ng player papunta sa isang entity o posisyon.",
+      "example": "Pag-spawn ng player, tatakbo ang “Tumingin sa”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -5880,7 +6777,12 @@
           "help": "Ang player. Kailangan ng wire."
         },
         "at": {
-          "label": "Sa"
+          "label": "Sa",
+          "help": "Sa: entity (isang bagay sa map). Opsyonal."
+        },
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon. Opsyonal."
         }
       },
       "out": {
@@ -5890,6 +6792,9 @@
       }
     },
     "player~slap": {
+      "title": "I-slap",
+      "help": "Sina-slap ang player: kaunting damage at tulak.",
+      "example": "Pag-spawn ng player, tatakbo ang “I-slap”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -5899,6 +6804,7 @@
           "help": "Ang player. Kailangan ng wire."
         },
         "dmg": {
+          "label": "Damage",
           "help": "Damage: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
@@ -5906,9 +6812,18 @@
         "then": {
           "help": "Tutuloy kapag tapos na."
         }
+      },
+      "params": {
+        "dmg": {
+          "label": "Damage",
+          "help": "Numero mula 0 hanggang 100. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
       }
     },
     "player~fade": {
+      "title": "Screen fade",
+      "help": "Pinupuno ng kulay ang screen ng player nang ilang segundo (puti: nabulag).",
+      "example": "Pag-spawn ng player, tatakbo ang “Screen fade”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -5930,18 +6845,28 @@
       "params": {
         "colour": {
           "label": "Kulay",
+          "help": "Pumili ng isa: Puti, Itim, Pula, Berde.",
           "choices": {
             "white": "Puti",
+            "black": "Itim",
             "red": "Pula",
             "green": "Berde"
           }
         },
         "secs": {
-          "label": "Segundo"
+          "label": "Segundo",
+          "help": "Numero mula 0.1 hanggang 30."
+        },
+        "alpha": {
+          "label": "Lakas (0-255)",
+          "help": "Numero mula 0 hanggang 255."
         }
       }
     },
     "player~shake": {
+      "title": "Yanigin ang screen",
+      "help": "Niyayanig ang screen ng player.",
+      "example": "Pag-spawn ng player, tatakbo ang “Yanigin ang screen”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -5957,12 +6882,20 @@
         }
       },
       "params": {
+        "amp": {
+          "label": "Lakas ng yanig (1-16)",
+          "help": "Numero mula 1 hanggang 16."
+        },
         "secs": {
-          "label": "Segundo"
+          "label": "Segundo",
+          "help": "Numero mula 0.1 hanggang 30."
         }
       }
     },
     "player~godmode": {
+      "title": "God mode",
+      "help": "Walang nakakasakit sa player (o balik sa normal).",
+      "example": "Pag-spawn ng player, tatakbo ang “God mode”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -5985,6 +6918,9 @@
       }
     },
     "player~noclip": {
+      "title": "Noclip",
+      "help": "Lumilipad ang player at lumulusot sa pader (o balik sa normal).",
+      "example": "Pag-spawn ng player, tatakbo ang “Noclip”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6007,6 +6943,9 @@
       }
     },
     "player~render": {
+      "title": "I-set ang visibility",
+      "help": "Paano iginuguhit ang player: normal, see-through (may halaga), o invisible.",
+      "example": "Pag-spawn ng player, tatakbo ang “I-set ang visibility”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6019,10 +6958,28 @@
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
+        }
+      },
+      "params": {
+        "mode": {
+          "label": "Itsura",
+          "help": "Pumili ng isa: Normal, See-through, Invisible.",
+          "choices": {
+            "normal": "Normal",
+            "see": "See-through",
+            "invisible": "Invisible"
+          }
+        },
+        "amount": {
+          "label": "Halaga ng see-through (0-255)",
+          "help": "Numero mula 0 hanggang 255."
         }
       }
     },
     "player~set_ammo": {
+      "title": "I-set ang bala",
+      "help": "Nagse-set ng magazine at reserbang bala ng hawak na baril.",
+      "example": "Pag-spawn ng player, tatakbo ang “I-set ang bala”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6030,15 +6987,36 @@
         "player": {
           "label": "Player",
           "help": "Ang player. Kailangan ng wire."
+        },
+        "clip": {
+          "label": "Magazine",
+          "help": "Magazine: numero. Iwanang blangko para gamitin ang setting ng node."
+        },
+        "reserve": {
+          "label": "Reserba",
+          "help": "Reserba: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
+        }
+      },
+      "params": {
+        "clip": {
+          "label": "Magazine",
+          "help": "Numero mula 0 hanggang 200. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        },
+        "reserve": {
+          "label": "Reserba",
+          "help": "Numero mula 0 hanggang 255. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
     "player~give_ammo": {
+      "title": "Bigyan ng bala",
+      "help": "Nagdadagdag ng reserbang bala para sa hawak na baril (nagbabawas ang minus).",
+      "example": "Pag-spawn ng player, tatakbo ang “Bigyan ng bala”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6046,15 +7024,29 @@
         "player": {
           "label": "Player",
           "help": "Ang player. Kailangan ng wire."
+        },
+        "n": {
+          "label": "Bala",
+          "help": "Bala: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
         }
+      },
+      "params": {
+        "n": {
+          "label": "Bala",
+          "help": "Numero mula -255 hanggang 255. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
       }
     },
     "player~take_weapon": {
+      "title": "Alisin ang weapon",
+      "help": "Kinukuha ang isang weapon sa player (nananatili ang iba).",
+      "more": "Kinukuha ang isang weapon; ang choice na C4 ay kumukuha sa bomba (dapat itong gawin ng mode na walang bombsite, sa “Nagsimula ang round”: hindi mao-off ang bomba gamit ang setting).",
+      "example": "Pag-spawn ng player, tatakbo ang “Alisin ang weapon”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6072,6 +7064,7 @@
       "params": {
         "weapon": {
           "label": "Weapon",
+          "help": "Pumili ng isa: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10, at 14 pa.",
           "choices": {
             "ak47": "AK-47",
             "m4a1": "M4A1",
@@ -6097,12 +7090,16 @@
             "elite": "Dual Elites",
             "hegrenade": "HE grenade",
             "flashbang": "Flashbang",
-            "smokegrenade": "Smoke grenade"
+            "smokegrenade": "Smoke grenade",
+            "c4": "C4 (ang bomba)"
           }
         }
       }
     },
     "player~switch_weapon": {
+      "title": "Lumipat sa weapon",
+      "help": "Pinapalabas sa player ang weapon na ito (kung mayroon siya).",
+      "example": "Pag-spawn ng player, tatakbo ang “Lumipat sa weapon”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6120,6 +7117,7 @@
       "params": {
         "weapon": {
           "label": "Weapon",
+          "help": "Pumili ng isa: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10, at 14 pa.",
           "choices": {
             "ak47": "AK-47",
             "m4a1": "M4A1",
@@ -6145,12 +7143,16 @@
             "elite": "Dual Elites",
             "hegrenade": "HE grenade",
             "flashbang": "Flashbang",
-            "smokegrenade": "Smoke grenade"
+            "smokegrenade": "Smoke grenade",
+            "knife": "Knife"
           }
         }
       }
     },
     "player~set_frags": {
+      "title": "I-set ang kill",
+      "help": "Nagse-set ng kill ng player sa scoreboard.",
+      "example": "Pag-spawn ng player, tatakbo ang “I-set ang kill”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6158,15 +7160,28 @@
         "player": {
           "label": "Player",
           "help": "Ang player. Kailangan ng wire."
+        },
+        "n": {
+          "label": "Mga kill",
+          "help": "Mga kill: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
+        }
+      },
+      "params": {
+        "n": {
+          "label": "Mga kill",
+          "help": "Numero mula -1000 hanggang 10000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
     "player~set_deaths": {
+      "title": "I-set ang death",
+      "help": "Nagse-set ng death ng player sa scoreboard.",
+      "example": "Pag-spawn ng player, tatakbo ang “I-set ang death”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6174,15 +7189,29 @@
         "player": {
           "label": "Player",
           "help": "Ang player. Kailangan ng wire."
+        },
+        "n": {
+          "label": "Death",
+          "help": "Death: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
         }
+      },
+      "params": {
+        "n": {
+          "label": "Death",
+          "help": "Numero mula 0 hanggang 10000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
       }
     },
     "player~to_spectators": {
+      "title": "Ilipat sa spectator",
+      "help": "Inaalis ang player sa game para manood.",
+      "more": "Inililipat ang player sa mga spectator. Pipili ulit siya ng team para bumalik.",
+      "example": "Pag-spawn ng player, tatakbo ang “Ilipat sa spectator”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6199,6 +7228,10 @@
       }
     },
     "player~kick": {
+      "title": "I-kick",
+      "help": "Kini-kick ang player mula sa server na may dahilan. Nagtatanong muna kapag isang agent ang gumawa; ang mga community mode na gumagamit nito ay nagpapakita ng \"Can kick players\". (Nasa mga admin ng app ang ban: gamitin ang “Abisuhan ang mga admin”.)",
+      "risk": "Inaalis ang player sa server. Ang community mode na may ganito ay nagpapakita ng \"Can kick players\", kaya gamitin lang kapag kailangan ng mode.",
+      "example": "Pag-spawn ng player, tatakbo ang “I-kick”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6215,11 +7248,15 @@
       },
       "params": {
         "reason": {
+          "label": "Dahilan",
           "help": "Text: mga letra, numero, space at simpleng bantas."
         }
       }
     },
     "player~mute": {
+      "title": "I-mute ang voice",
+      "help": "Hindi naririnig ang voice ng player nang ilang segundo (0: hanggang matapos ang map).",
+      "example": "Pag-spawn ng player, tatakbo ang “I-mute ang voice”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6236,11 +7273,15 @@
       },
       "params": {
         "secs": {
-          "label": "Segundo"
+          "label": "Segundo",
+          "help": "Numero mula 0 hanggang 3600."
         }
       }
     },
     "player~gag": {
+      "title": "I-gag ang chat",
+      "help": "Hindi ipinapakita ang chat ng player nang ilang segundo (0: hanggang matapos ang map).",
+      "example": "Pag-spawn ng player, tatakbo ang “I-gag ang chat”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6257,11 +7298,15 @@
       },
       "params": {
         "secs": {
-          "label": "Segundo"
+          "label": "Segundo",
+          "help": "Numero mula 0 hanggang 3600."
         }
       }
     },
     "msg~team_chat": {
+      "title": "Chat sa team",
+      "help": "Chat line na isang team lang ang nakakakita.",
+      "example": "Pagsimula ng round, tatakbo ang “Chat sa team”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6279,6 +7324,7 @@
       "params": {
         "team": {
           "label": "Team",
+          "help": "Pumili ng isa: Terrorist, Counter-Terrorist.",
           "choices": {
             "t": "Terrorist",
             "ct": "Counter-Terrorist"
@@ -6291,6 +7337,9 @@
       }
     },
     "msg~notify_admins": {
+      "title": "Abisuhan ang mga admin",
+      "help": "Chat line na mga admin lang ang nakakakita (para sa mga hindi kayang gawin ng mode, gaya ng ban).",
+      "example": "Pagsimula ng round, tatakbo ang “Abisuhan ang mga admin”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6313,15 +7362,29 @@
       }
     },
     "ent~class": {
+      "title": "Class ng entity",
+      "help": "Class ng entity (func_door, ls_creature...).",
+      "example": "Pagsimula ng round, babasahin ang “Class ng entity” at ipi-print sa server console.",
       "in": {
         "in": {
+          "label": "Entity",
           "help": "Ang entity. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Class",
+          "help": "Class: text."
         }
       }
     },
     "ent~name": {
+      "title": "Pangalan ng entity",
+      "help": "Pangalan ng entity (targetname) gaya ng ibinigay ng map.",
+      "example": "Pagsimula ng round, babasahin ang “Pangalan ng entity” at ipi-print sa server console.",
       "in": {
         "in": {
+          "label": "Entity",
           "help": "Ang entity. Kailangan ng wire."
         }
       },
@@ -6333,21 +7396,42 @@
       }
     },
     "ent~find_all": {
+      "title": "Hanapin ang mga entity",
+      "help": "Lahat ng entity ng isang class o may pangalan, bilang array (hanggang 512). Hinahanap ang buong map: itago sa variable sa halip na sa loob ng loop.",
+      "cost": "Hinahanap ang buong map. Maghanap nang isang beses (sa simula ng round) at itago ang listahan sa variable sa halip na paulit-ulit na maghanap.",
+      "out": {
+        "out": {
+          "label": "Mga entity",
+          "help": "Mga entity: listahan ng mga entity (bagay sa map)."
+        }
+      },
       "params": {
         "by": {
-          "label": "Gawa ni"
+          "label": "Gawa ni",
+          "help": "Pumili ng isa: Class, Pangalan.",
+          "choices": {
+            "class": "Class",
+            "name": "Pangalan"
+          }
         },
         "name": {
+          "label": "Class o pangalan",
           "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
         }
       }
     },
     "ent~spawn_prop": {
+      "title": "I-spawn ang prop",
+      "help": "Model (models/...mdl, naka-load kasama ng map) sa puwesto ng isang entity; solid o hindi. Kapag may harang sa puwesto (Spawn Collision Handling ng Unreal): Laging i-spawn, huwag pansinin ang banggaan (Always Spawn ng Unreal: baka maipit ito); Subukan ang malapit na puwesto, pero laging i-spawn (Adjust If Possible But Always Spawn); Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin (Adjust If Possible But Don't Spawn If Colliding); Huwag i-spawn kung may harang (Do Not Spawn); o Subukan ulit bawat N segundo hanggang M beses (0: hanggang lumuwag). Ang “malapit” ay nasa loob ng Max distance; sinasabi ng “Nailipat” kung nailipat ito. Mga output: tumutuloy agad ang “Tapos”; “Na-spawn” kapag nandiyan na ito, “Pumalya” kapag sumuko na ito (puwedeng mahuli ang mga ito dahil sa Retry); sa Entity, “Tagumpay”, “Nailipat” at “Dahilan ng pagpalya” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) puwede kang sumubok ng fallback, gaya ng ibang puwesto. Saan: “Sa entity” (sa puwesto nito, iniusog ng “Local offset” ayon sa sarili nitong harap, kanan at taas; haharap ito kung saan nakaharap ang entity kapag naka-on ang “Humarap kung saan nakaharap ang Sa entity”, iniikot ng “Offset ng rotation”) o “Sa posisyon”. Ang Rotation (pitch, yaw, roll) ang direktang nagse-set ng harap; pinapagalaw ito ng Velocity (babagsak at dadausdos ang bagay na nakatigil); sine-size ng Scale ang mga model at sprite. Collision: Ayon sa Solid (32-unit na box), Wala (lulusot), Box, player lang, o Box, player at bala: box na kasing-laki ng model. Habang tumatakbo, parehong box ay pumipigil din ng bala (walang players-only na solid ang engine para sa entity; sa map editor, ang players only ay isang invisible na CLIP brush).",
+      "more": "Naglalagay ng model sa mundo sa puwesto ng isang entity. Nilo-load ang model kapag nag-load ang map, kaya dapat ay file ito na mayroon ang server at ang mga player.",
+      "risk": "Entity ang bawat prop; may limit ang game (mga 900). Alisin ang mga prop na hindi mo na kailangan.",
+      "example": "Pagsimula ng round, tatakbo ang “I-spawn ang prop” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
         },
         "at": {
+          "label": "Sa entity",
           "help": "Sa entity: entity (isang bagay sa map). Opsyonal."
         },
         "pos": {
@@ -6414,6 +7498,7 @@
           "help": "Pinili mula sa sariling mga piyesa ng mode na ito. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         },
         "solid": {
+          "label": "Solid",
           "help": "On o off."
         },
         "blocked": {
@@ -6446,15 +7531,30 @@
         "scale": {
           "label": "Scale",
           "help": "Numero mula 0.05 hanggang 10. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        },
+        "collision": {
+          "label": "Collision",
+          "help": "Pumili ng isa: Ayon sa Solid (32-unit na box), Wala (lulusot), Box, player lang, Box, player at bala.",
+          "choices": {
+            "solid": "Ayon sa Solid (32-unit na box)",
+            "none": "Wala (lulusot)",
+            "box": "Box, player lang",
+            "box_bullets": "Box, player at bala"
+          }
         }
       }
     },
     "ent~remove": {
+      "title": "Alisin ang entity",
+      "help": "Inaalis ang isang entity (hindi kailanman player).",
+      "risk": "Puwedeng masira ang round kapag inalis ang mga entity ng map na kailangan ng game (spawn, bombsite, buy zone).",
+      "example": "Pagsimula ng round, tatakbo ang “Alisin ang entity”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
         },
         "in": {
+          "label": "Entity",
           "help": "Ang entity. Kailangan ng wire."
         }
       },
@@ -6465,12 +7565,20 @@
       }
     },
     "ent~set_position": {
+      "title": "I-set ang posisyon ng entity",
+      "help": "Inililipat ang isang entity.",
+      "example": "Pagsimula ng round, tatakbo ang “I-set ang posisyon ng entity”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
         },
         "in": {
+          "label": "Entity",
           "help": "Ang entity. Kailangan ng wire."
+        },
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon. Kailangan ng wire."
         }
       },
       "out": {
@@ -6480,12 +7588,20 @@
       }
     },
     "ent~set_angles": {
+      "title": "I-set ang rotation ng entity",
+      "help": "Iniikot ang isang entity (pitch, yaw, roll).",
+      "example": "Pagsimula ng round, tatakbo ang “I-set ang rotation ng entity”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
         },
         "in": {
+          "label": "Entity",
           "help": "Ang entity. Kailangan ng wire."
+        },
+        "angles": {
+          "label": "Rotation",
+          "help": "Rotation: mga anggulo sa degrees (pitch, yaw, roll). Kailangan ng wire."
         }
       },
       "out": {
@@ -6495,11 +7611,15 @@
       }
     },
     "ent~set_visible": {
+      "title": "I-set ang visibility ng entity",
+      "help": "Ipinapakita o itinatago ang isang entity.",
+      "example": "Pagsimula ng round, tatakbo ang “I-set ang visibility ng entity”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
         },
         "in": {
+          "label": "Entity",
           "help": "Ang entity. Kailangan ng wire."
         }
       },
@@ -6510,14 +7630,27 @@
       },
       "params": {
         "on": {
+          "label": "Nakikita",
           "help": "On o off."
         }
       }
     },
     "fx~explosion": {
+      "title": "Pagsabog",
+      "help": "Pagsabog sa isang posisyon: ang itsura at tunog, at damage sa mga player sa loob ng radius (0: wala).",
+      "risk": "Kapag may damage, puwede itong pumatay ng player, at bibilangin iyon bilang pagkamatay dahil sa mundo.",
+      "example": "Pagsimula ng round, tatakbo ang “Pagsabog”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon. Kailangan ng wire."
+        },
+        "dmg": {
+          "label": "Damage",
+          "help": "Gaano nito kasakit ang mga player na malapit (0: itsura at tunog lang)."
         }
       },
       "out": {
@@ -6526,15 +7659,31 @@
         }
       },
       "params": {
+        "dmg": {
+          "label": "Damage",
+          "help": "Numero mula 0 hanggang 500. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        },
         "radius": {
-          "label": "Radius"
+          "label": "Radius",
+          "help": "Numero mula 16 hanggang 2000."
         }
       }
     },
     "fx~beam": {
+      "title": "Beam",
+      "help": "Sinag ng liwanag mula sa isang posisyon papunta sa iba nang ilang segundo.",
+      "example": "Pagsimula ng round, tatakbo ang “Beam”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "a": {
+          "label": "Mula",
+          "help": "Mula: posisyon o direksyon (X, Y, Z). Kailangan ng wire."
+        },
+        "b": {
+          "label": "Papunta",
+          "help": "Papunta: posisyon o direksyon (X, Y, Z). Kailangan ng wire."
         },
         "color": {
           "label": "Kulay (mas nananaig sa setting)",
@@ -6549,6 +7698,7 @@
       "params": {
         "colour": {
           "label": "Kulay",
+          "help": "Pumili ng isa: Pula, Berde, Asul, Puti, Ginto.",
           "choices": {
             "red": "Pula",
             "green": "Berde",
@@ -6558,17 +7708,26 @@
           }
         },
         "secs": {
-          "label": "Segundo"
+          "label": "Segundo",
+          "help": "Numero mula 0.1 hanggang 25."
         }
       }
     },
     "fx~sound_at": {
+      "title": "Magpatugtog ng sound sa posisyon (luma)",
+      "help": "Sound (sound/...wav, naka-load kasama ng map) na naririnig sa paligid ng isang posisyon. Pinalitan na ng “Magpatugtog ng sound sa lokasyon” (volume, pitch, falloff); gumagana pa rin ito.",
+      "example": "Pagsimula ng round, tatakbo ang “Magpatugtog ng sound sa posisyon (luma)”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
         },
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon. Kailangan ng wire."
+        },
         "sound": {
-          "label": "Sound"
+          "label": "Sound",
+          "help": "Ang sound. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -6584,6 +7743,9 @@
       }
     },
     "fx~sound_to": {
+      "title": "Magpatugtog ng sound sa player",
+      "help": "Sound na isang player lang ang nakakarinig (mula sa sariling mga sound ng game). Pinalitan na ng “Magpatugtog ng sound 2D” (volume, pitch, falloff); gumagana pa rin ito.",
+      "example": "Pag-spawn ng player, tatakbo ang “Magpatugtog ng sound sa player”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6593,7 +7755,8 @@
           "help": "Ang player. Kailangan ng wire."
         },
         "sound": {
-          "label": "Sound"
+          "label": "Sound",
+          "help": "Ang sound. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -6609,6 +7772,10 @@
       }
     },
     "fx~lights": {
+      "title": "I-set ang light style",
+      "help": "Gaano kaliwanag ang buong map: normal, madilim, pinakamadilim, maliwanag, o kumikislap.",
+      "more": "Binabago ang liwanag ng buong map para sa lahat, hanggang ibalik sa Normal o magpalit ng map.",
+      "example": "Pagsimula ng round, tatakbo ang “I-set ang light style”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6618,9 +7785,25 @@
         "then": {
           "help": "Tutuloy kapag tapos na."
         }
+      },
+      "params": {
+        "style": {
+          "label": "Liwanag",
+          "help": "Pumili ng isa: Normal, Madilim, Pinakamadilim, Maliwanag, Kumikislap.",
+          "choices": {
+            "normal": "Normal",
+            "dark": "Madilim",
+            "darkest": "Pinakamadilim",
+            "bright": "Maliwanag",
+            "flicker": "Kumikislap"
+          }
+        }
       }
     },
     "msg~status_icon": {
+      "title": "Status icon",
+      "help": "Ipinapakita, pinapakislap o itinatago ang isa sa sariling HUD status icon ng game (ang cart ng buy zone, C4, defuser, rescue zone...) para sa isang player o sa lahat (walang Player), sa isang kulay. Mga icon lang na nasa game ng bawat player (ang hud.txt nito): para sa sarili mong larawan, gamitin ang “Objective marker” o “Magpakita ng HUD text”. Hanggang mamatay: nawawala ito kapag namatay o umalis siya.",
+      "example": "Pagsimula ng round, tatakbo ang “Status icon”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6630,7 +7813,8 @@
           "help": "Ang player. Opsyonal."
         },
         "color": {
-          "label": "Kulay (mas nananaig sa setting)"
+          "label": "Kulay (mas nananaig sa setting)",
+          "help": "Kulay na gagamitin sa halip ng setting na Pula, Berde at Asul: mag-wire ng node na “Kulay” (piliin gamit ang picker nito), “Gumawa ng kulay” o variable na Color. Kapag walang wire: ang setting na Pula, Berde at Asul."
         }
       },
       "out": {
@@ -6639,47 +7823,154 @@
         }
       },
       "params": {
+        "icon": {
+          "label": "Icon",
+          "help": "Pumili ng isa: Buy zone (cart), C4, Defuser, Rescue zone, Escape zone, VIP safety zone, Stopwatch, Bungo, Maliit na C4, Maliit na VIP, Hostage, Dollar sign, at 13 pa.",
+          "choices": {
+            "buyzone": "Buy zone (cart)",
+            "c4": "C4",
+            "defuser": "Defuser",
+            "rescue": "Rescue zone",
+            "escape": "Escape zone",
+            "vipsafety": "VIP safety zone",
+            "stopwatch": "Stopwatch",
+            "smallskull": "Bungo",
+            "smallc4": "Maliit na C4",
+            "smallvip": "Maliit na VIP",
+            "hostage": "Hostage",
+            "dollar": "Dollar sign",
+            "cross": "Krus",
+            "item_healthkit": "Health kit",
+            "item_battery": "Baterya",
+            "item_longjump": "Long jump",
+            "dmg_poison": "Lason",
+            "dmg_bio": "Biohazard",
+            "dmg_chem": "Kemikal",
+            "dmg_drown": "Pagkalunod",
+            "dmg_gas": "Gas",
+            "dmg_cold": "Lamig",
+            "dmg_heat": "Init",
+            "dmg_rad": "Radiation",
+            "dmg_shock": "Kuryente"
+          }
+        },
+        "show": {
+          "label": "Ipakita",
+          "help": "Pumili ng isa: On, Kumikislap, Off.",
+          "choices": {
+            "on": "On",
+            "flash": "Kumikislap",
+            "off": "Off"
+          }
+        },
+        "r": {
+          "label": "Pula",
+          "help": "Numero mula 0 hanggang 255."
+        },
+        "g": {
+          "label": "Berde",
+          "help": "Numero mula 0 hanggang 255."
+        },
+        "b": {
+          "label": "Asul",
+          "help": "Numero mula 0 hanggang 255."
+        },
         "death": {
+          "label": "Hanggang mamatay",
           "help": "On o off."
         }
       }
     },
     "fx~marker": {
+      "title": "Objective marker",
+      "help": "Sprite na lumulutang sa ibabaw ng isang entity (naka-wire sa “Sundan”: player, NPC, interactable, component; sinusundan nito) o sa isang posisyon, para sa lahat, isang team o isang player. Isa ang sprite sa mga sprite ng game (sprites/arrow1.spr) o sarili mo (sprites/...spr: kasama ito ng mode, gaya ng iba pa nitong file). Alisin gamit ang “Alisin ang marker”; kusa itong nawawala kapag wala na ang sinusundan nito.",
+      "example": "Pagsimula ng round, tatakbo ang “Objective marker”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
         },
         "follow": {
-          "label": "Sundan"
+          "label": "Sundan",
+          "help": "Sundan: entity (isang bagay sa map)."
+        },
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon. Opsyonal."
+        },
+        "player": {
+          "label": "Player (para sa isang player)",
+          "help": "Player (para sa isang player): player. Opsyonal."
         },
         "color": {
-          "label": "Kulay (mas nananaig sa setting)"
+          "label": "Kulay (mas nananaig sa setting)",
+          "help": "Kulay na gagamitin sa halip ng setting na Pula, Berde at Asul: mag-wire ng node na “Kulay” (piliin gamit ang picker nito), “Gumawa ng kulay” o variable na Color. Kapag walang wire: ang setting na Pula, Berde at Asul."
+        },
+        "sprite": {
+          "label": "Sprite",
+          "help": "Ang sprite. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
+        },
+        "out": {
+          "label": "Marker",
+          "help": "Marker: objective marker (handle ng Objective marker)."
         }
       },
       "params": {
         "sprite": {
+          "label": "Sprite",
           "help": "Pinili mula sa sariling mga piyesa ng mode na ito. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         },
         "who": {
+          "label": "Nakikita ng",
+          "help": "Pumili ng isa: Lahat, Terrorist, Counter-Terrorist, Ang naka-wire na player.",
           "choices": {
+            "all": "Lahat",
             "t": "Terrorist",
-            "ct": "Counter-Terrorist"
+            "ct": "Counter-Terrorist",
+            "player": "Ang naka-wire na player"
           }
         },
+        "height": {
+          "label": "Taas sa ibabaw",
+          "help": "Numero mula 0 hanggang 512."
+        },
+        "scale": {
+          "label": "Laki",
+          "help": "Numero mula 0.05 hanggang 5."
+        },
+        "r": {
+          "label": "Pula",
+          "help": "Numero mula 0 hanggang 255."
+        },
+        "g": {
+          "label": "Berde",
+          "help": "Numero mula 0 hanggang 255."
+        },
+        "b": {
+          "label": "Asul",
+          "help": "Numero mula 0 hanggang 255."
+        },
         "pulse": {
+          "label": "Pulso",
           "help": "On o off."
         }
       }
     },
     "fx~marker_remove": {
+      "title": "Alisin ang marker",
+      "help": "Inaalis ang isang Objective marker (ang naka-wire, o lahat kapag walang naka-wire).",
+      "example": "Pagsimula ng round, tatakbo ang “Alisin ang marker”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "marker": {
+          "label": "Marker",
+          "help": "Ang Objective marker na aalisin (handle ng Objective marker). Kapag walang wire: lahat."
         }
       },
       "out": {
@@ -6689,15 +7980,24 @@
       }
     },
     "msg~killfeed": {
+      "title": "Linya sa kill feed",
+      "help": "Linya sa kill feed sa kanang itaas para sa lahat: Pumatay (o wala: ang mundo), icon ng weapon, Biktima, at ang marka ng headshot. Feed lang: walang mamamatay, walang bibilangin (hindi tatakbo ang “Napatay ang player”).",
+      "example": "Pag-spawn ng player, tatakbo ang “Linya sa kill feed”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
         },
         "killer": {
-          "label": "Pumatay"
+          "label": "Pumatay",
+          "help": "Pumatay: player. Opsyonal."
         },
         "victim": {
-          "label": "Biktima"
+          "label": "Biktima",
+          "help": "Biktima: player. Kailangan ng wire."
+        },
+        "hs": {
+          "label": "Headshot",
+          "help": "Headshot: oo o hindi. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -6706,12 +8006,20 @@
         }
       },
       "params": {
+        "weapon": {
+          "label": "Icon ng weapon",
+          "help": "Pumili ng isa: knife, ak47, m4a1, awp, deagle, usp, glock18, p228, fiveseven, elite, scout, g3sg1, at 16 pa."
+        },
         "hs": {
+          "label": "Headshot",
           "help": "On o off. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
     "fun~burn": {
+      "title": "Sunugin",
+      "help": "Sinusunog ang buhay na player nang ilang segundo: damage bawat segundo (sa “Sinindihan ni” ang kill), may apoy sa kanya. Napapatay ito ng tubig o ng pagkaubos ng oras; pati ng “Patayin ang apoy”, pagkamatay o bagong round.",
+      "example": "Pag-spawn ng player, tatakbo ang “Sunugin”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6719,6 +8027,10 @@
         "player": {
           "label": "Player",
           "help": "Ang player. Kailangan ng wire."
+        },
+        "by": {
+          "label": "Sinindihan ni",
+          "help": "Sinindihan ni: player. Opsyonal."
         }
       },
       "out": {
@@ -6730,10 +8042,17 @@
         "secs": {
           "label": "Segundo",
           "help": "Numero mula 1 hanggang 60."
+        },
+        "dps": {
+          "label": "Damage bawat segundo",
+          "help": "Numero mula 0 hanggang 100."
         }
       }
     },
     "fun~extinguish": {
+      "title": "Patayin ang apoy",
+      "help": "Pinapatay ang apoy sa player na tinamaan ng “Sunugin”.",
+      "example": "Pag-spawn ng player, tatakbo ang “Patayin ang apoy”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6750,12 +8069,20 @@
       }
     },
     "fun~trail": {
+      "title": "Trail",
+      "help": "Makulay na trail sa likod ng player o entity habang gumagalaw (on), o wala (off). Bumabalik ito pagkatapos ng respawn at kapag gumalaw ulit siya.",
+      "example": "Pagsimula ng round, tatakbo ang “Trail”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
         },
+        "ent": {
+          "label": "On",
+          "help": "On: entity (isang bagay sa map). Kailangan ng wire."
+        },
         "color": {
-          "label": "Kulay (mas nananaig sa setting)"
+          "label": "Kulay (mas nananaig sa setting)",
+          "help": "Kulay na gagamitin sa halip ng setting na Pula, Berde at Asul: mag-wire ng node na “Kulay” (piliin gamit ang picker nito), “Gumawa ng kulay” o variable na Color. Kapag walang wire: ang setting na Pula, Berde at Asul."
         }
       },
       "out": {
@@ -6767,40 +8094,120 @@
         "on": {
           "label": "On",
           "help": "On o off."
+        },
+        "r": {
+          "label": "Pula",
+          "help": "Numero mula 0 hanggang 255."
+        },
+        "g": {
+          "label": "Berde",
+          "help": "Numero mula 0 hanggang 255."
+        },
+        "b": {
+          "label": "Asul",
+          "help": "Numero mula 0 hanggang 255."
+        },
+        "width": {
+          "label": "Lapad",
+          "help": "Numero mula 1 hanggang 50."
+        },
+        "life": {
+          "label": "Haba (segundo)",
+          "help": "Numero mula 0.1 hanggang 25."
         }
       }
     },
     "fun~burst": {
+      "title": "Effect burst",
+      "help": "Burst sa isang posisyon o entity: spark, usok, dugo, firework, implosion, pagsabog ng tar, kislap ng teleport, talsik ng lava o makulay na kislap. Inuulit ito ng “Bilang” (hanggang 10); para sa firework at kislap ang Kulay.",
+      "example": "Pagsimula ng round, tatakbo ang “Effect burst”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
         },
         "at": {
-          "label": "Sa"
+          "label": "Sa",
+          "help": "Sa: entity (isang bagay sa map)."
+        },
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon. Opsyonal."
         },
         "color": {
-          "label": "Kulay (mas nananaig sa setting)"
+          "label": "Kulay (mas nananaig sa setting)",
+          "help": "Kulay na gagamitin sa halip ng setting na Pula, Berde at Asul: mag-wire ng node na “Kulay” (piliin gamit ang picker nito), “Gumawa ng kulay” o variable na Color. Kapag walang wire: ang setting na Pula, Berde at Asul."
         }
       },
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Effect",
+          "help": "Pumili ng isa: Spark, Usok, Dugo, Firework, Implosion, Pagsabog ng tar, Kislap ng teleport, Talsik ng lava, Makulay na kislap (liwanag).",
+          "choices": {
+            "sparks": "Spark",
+            "smoke": "Usok",
+            "blood": "Dugo",
+            "firework": "Firework",
+            "implosion": "Implosion",
+            "tar": "Pagsabog ng tar",
+            "teleport": "Kislap ng teleport",
+            "lava": "Talsik ng lava",
+            "flash": "Makulay na kislap (liwanag)"
+          }
+        },
+        "count": {
+          "label": "Bilang",
+          "help": "Numero mula 1 hanggang 10."
+        },
+        "r": {
+          "label": "Pula",
+          "help": "Numero mula 0 hanggang 255."
+        },
+        "g": {
+          "label": "Berde",
+          "help": "Numero mula 0 hanggang 255."
+        },
+        "b": {
+          "label": "Asul",
+          "help": "Numero mula 0 hanggang 255."
         }
       }
     },
     "fun~swap": {
+      "title": "Magpalit ng puwesto",
+      "help": "Nagpapalit ng puwesto ang dalawang buhay na player, pati harap at speed nila. Hindi kapag maiipit sa pader ang alinman (Hindi ang “Nagpalit” kapag ganoon).",
+      "example": "Pag-spawn ng player, tatakbo ang “Magpalit ng puwesto” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "a": {
+          "label": "Player A",
+          "help": "Player A: player. Kailangan ng wire."
+        },
+        "b": {
+          "label": "Player B",
+          "help": "Player B: player. Kailangan ng wire."
         }
       },
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
+        },
+        "ok": {
+          "label": "Nagpalit",
+          "help": "Nagpalit: oo o hindi."
         }
       }
     },
     "fun~bury": {
+      "title": "Ibaon",
+      "help": "Ibinabaon ang buhay na player sa sahig hanggang dibdib; hindi siya makakalakad, pero puwedeng tumingin-tingin at bumaril. Inilalabas siya ng “Hukayin” (pati ng pagkamatay at bagong round).",
+      "example": "Pag-spawn ng player, tatakbo ang “Ibaon”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6817,6 +8224,9 @@
       }
     },
     "fun~unbury": {
+      "title": "Hukayin",
+      "help": "Inilalabas ang nakabaong player mula sa sahig, paibabaw dito (hindi kailanman sa loob ng pader).",
+      "example": "Pag-spawn ng player, tatakbo ang “Hukayin”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6833,6 +8243,9 @@
       }
     },
     "fun~camera": {
+      "title": "I-set ang camera",
+      "help": "View ng player: third person (mula sa likod), balik sa first person, o ang kabila sa dalawa. “Balik sa first person kapag namatay/nag-respawn”: on, tinatapos ito ng pagkamatay; off, mananatili siyang third person kahit mamatay at mag-respawn. Laging tinatapos ito ng pag-alis.",
+      "example": "Pag-spawn ng player, tatakbo ang “I-set ang camera”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6848,20 +8261,42 @@
         }
       },
       "params": {
+        "view": {
+          "label": "View",
+          "help": "Pumili ng isa: Third person, First person, Palitan.",
+          "choices": {
+            "third": "Third person",
+            "first": "First person",
+            "toggle": "Palitan"
+          }
+        },
         "reset": {
+          "label": "Balik sa first person kapag namatay/nag-respawn",
           "help": "On o off."
         }
       }
     },
     "fun~is_third": {
+      "title": "Third person ba?",
+      "help": "Third person ba ang view ng player (“I-set ang camera”)?",
+      "example": "Pag-spawn ng player, babasahin ang “Third person ba?” at ipi-print sa server console.",
       "in": {
         "player": {
           "label": "Player",
           "help": "Ang player. Kailangan ng wire."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Third person",
+          "help": "Third person: oo o hindi."
+        }
       }
     },
     "fun~view_from": {
+      "title": "Tumingin mula sa",
+      "help": "Cinematic na view: ang mga piniling player (ang naka-wire, isang team o lahat; may sariling camera ang bawat isa) ay nakakakita mula sa isang posisyon at anggulo, o mula sa isang entity (sinusundan ito, may offset sa ibabaw nito), nang ilang segundo (0: hanggang “Ibalik ang view”). “Tingnan”: entity o posisyong patuloy nitong tinututukan (kinukuwenta ang anggulo, mas nananaig sa “Anggulo”). “Lumipat sa”: dadausdos ito roon sa loob ng “Oras ng paglipat”. “I-frame ang usapan”: kapag nasa “Tingnan” ang naka-wire na player at isang NPC, tatayo ang camera sa gilid ng dalawa, nakatingin sa NPC (para sa “Magsalita at pumili”); ibinabalik ng “Hanggang matapos ang usapan” ang view kapag natapos ito. Kusang ibinabalik ng pagkamatay, pag-alis at bagong round ang view. I-freeze: hindi sila makakagalaw o makakabaril habang nangyayari ito. Gumagana pa rin ang sariling trigger_camera ng map.",
+      "example": "Pagsimula ng round, tatakbo ang “Tumingin mula sa”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6869,6 +8304,34 @@
         "player": {
           "label": "Player",
           "help": "Ang player. Opsyonal."
+        },
+        "from": {
+          "label": "Mula sa entity",
+          "help": "Mula sa entity: entity (isang bagay sa map). Opsyonal."
+        },
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon. Opsyonal."
+        },
+        "angles": {
+          "label": "Anggulo",
+          "help": "Anggulo: mga anggulo sa degrees (pitch, yaw, roll). Opsyonal."
+        },
+        "to": {
+          "label": "Lumipat sa",
+          "help": "Lumipat sa: posisyon o direksyon (X, Y, Z). Opsyonal."
+        },
+        "to_angles": {
+          "label": "Anggulo sa paglipat",
+          "help": "Anggulo sa paglipat: mga anggulo sa degrees (pitch, yaw, roll). Opsyonal."
+        },
+        "look": {
+          "label": "Tingnan",
+          "help": "Tingnan: entity (isang bagay sa map). Opsyonal."
+        },
+        "look_pos": {
+          "label": "Tingnan ang posisyon",
+          "help": "Tingnan ang posisyon: posisyon o direksyon (X, Y, Z). Opsyonal."
         }
       },
       "out": {
@@ -6879,26 +8342,44 @@
       "params": {
         "who": {
           "label": "Sino",
+          "help": "Pumili ng isa: Ang naka-wire na player, Terrorist, Counter-Terrorist, Lahat.",
           "choices": {
+            "player": "Ang naka-wire na player",
             "t": "Terrorist",
-            "ct": "Counter-Terrorist"
+            "ct": "Counter-Terrorist",
+            "all": "Lahat"
           }
         },
+        "secs": {
+          "label": "Segundo (0: hanggang “Ibalik ang view”)",
+          "help": "Numero mula 0 hanggang 120."
+        },
+        "offset": {
+          "label": "Offset sa ibabaw (mula sa entity)",
+          "help": "Numero mula -256 hanggang 512."
+        },
         "move": {
+          "label": "Oras ng paglipat",
           "help": "Numero mula 0.1 hanggang 60."
         },
         "freeze": {
+          "label": "I-freeze ang player habang nanonood",
           "help": "On o off."
         },
         "frame": {
+          "label": "I-frame ang usapan",
           "help": "On o off."
         },
         "talk": {
+          "label": "Hanggang matapos ang usapan",
           "help": "On o off."
         }
       }
     },
     "fun~view_return": {
+      "title": "Ibalik ang view",
+      "help": "Ibinabalik ang normal na view (first o third person, ayon sa iniwan ng “I-set ang camera”) pagkatapos ng “Tumingin mula sa”: sa naka-wire na player, o sa lahat ng nanonood.",
+      "example": "Pagsimula ng round, tatakbo ang “Ibalik ang view”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6915,6 +8396,9 @@
       }
     },
     "fun~drunk": {
+      "title": "Lasing na view",
+      "help": "Pinapagewang ang view ng player nang ilang segundo, mahina (1) hanggang sobrang lakas (10); malinis itong tumitigil (pati sa pagkamatay).",
+      "example": "Pag-spawn ng player, tatakbo ang “Lasing na view”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -6933,68 +8417,206 @@
         "secs": {
           "label": "Segundo",
           "help": "Numero mula 1 hanggang 60."
+        },
+        "strength": {
+          "label": "Lakas",
+          "help": "Numero mula 1 hanggang 10."
         }
       }
     },
     "cast~player": {
+      "title": "Bilang player",
+      "help": "Casting: player ba ang entity na ito (naka-connect na slot 1-32, kasama ang mga bot)? “Tagumpay” kasama ito bilang Player, kung hindi ay “Pumalya”. Gamitin ito kung saan papasok ang Entity wire sa Player pin.",
+      "example": "Pagsimula ng round, tatakbo ang “Bilang player” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
         },
         "in": {
+          "label": "Entity",
           "help": "Ang entity. Kailangan ng wire."
         }
       },
       "out": {
         "ok": {
-          "label": "Tagumpay"
+          "label": "Tagumpay",
+          "help": "Tumatakbo kapag oo."
+        },
+        "fail": {
+          "label": "Pumalya",
+          "help": "Tumatakbo kapag hindi."
+        },
+        "out": {
+          "label": "Player",
+          "help": "Ang player."
         }
       }
     },
     "cast~creature": {
+      "title": "Bilang creature",
+      "help": "Casting: isa ba ang entity na ito sa mga creature ng utak ng bot? “Tagumpay” kasama ito bilang Creature (at ang type nito), kung hindi ay “Pumalya”.",
+      "example": "Pagsimula ng round, tatakbo ang “Bilang creature” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
         },
         "in": {
+          "label": "Entity",
           "help": "Ang entity. Kailangan ng wire."
         }
       },
       "out": {
         "ok": {
-          "label": "Tagumpay"
+          "label": "Tagumpay",
+          "help": "Tumatakbo kapag oo."
+        },
+        "fail": {
+          "label": "Pumalya",
+          "help": "Tumatakbo kapag hindi."
+        },
+        "out": {
+          "label": "Creature",
+          "help": "Ang creature."
         },
         "type": {
-          "label": "Type"
+          "label": "Type",
+          "help": "Type: text."
+        }
+      }
+    },
+    "ent~is_npc": {
+      "title": "NPC ba?",
+      "help": "Casting: NPC ba ang entity (ls_npc)?",
+      "example": "Pagsimula ng round, babasahin ang “NPC ba?” at ipi-print sa server console.",
+      "in": {
+        "in": {
+          "label": "Entity",
+          "help": "Ang entity. Opsyonal."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "NPC",
+          "help": "NPC: oo o hindi."
+        }
+      }
+    },
+    "ent~is_interactable": {
+      "title": "Interactable ba?",
+      "help": "Casting: interactable ba ang entity (ls_interactable, point o brush)?",
+      "example": "Pagsimula ng round, babasahin ang “Interactable ba?” at ipi-print sa server console.",
+      "in": {
+        "in": {
+          "label": "Entity",
+          "help": "Ang entity. Opsyonal."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Interactable",
+          "help": "Interactable: oo o hindi."
+        }
+      }
+    },
+    "ent~kind_of": {
+      "title": "Uri ng entity",
+      "help": "Casting: kung ano ang entity, bilang built-in na Entity Kind enum: Player, Bot, Creature, NPC, Interactable, Component, Prop (mula sa “I-spawn ang prop”), Map entity o None. I-wire ito sa “Switch sa enum”: isang output bawat uri, walang ita-type.",
+      "in": {
+        "in": {
+          "label": "Entity",
+          "help": "Ang entity. Opsyonal."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Uri",
+          "help": "Uri: uri ng entity (player, bot, creature, NPC...)."
+        }
+      }
+    },
+    "ent~comp_kind": {
+      "title": "Uri ng component",
+      "help": "Casting: kung anong uri ng game mode component ang entity, bilang built-in na Component Kind enum (capture point, shop, barikada, timed door...), o None. I-wire ito sa “Switch sa enum” para sa isang output bawat uri.",
+      "in": {
+        "in": {
+          "label": "Entity",
+          "help": "Ang entity. Opsyonal."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Uri ng component",
+          "help": "Ang uri ng component."
         }
       }
     },
     "ent~is_component": {
+      "title": "Component ba?",
+      "help": "Casting: game mode component ba ang entity (kahit ano, o ng isang uri: capture point, shop, barikada...)?",
+      "example": "Pagsimula ng round, babasahin ang “Component ba?” at ipi-print sa server console.",
+      "in": {
+        "in": {
+          "label": "Entity",
+          "help": "Ang entity. Opsyonal."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Component",
+          "help": "Component: oo o hindi."
+        }
+      },
       "params": {
         "kind": {
           "label": "Uri",
+          "help": "Pumili ng isa: Kahit anong component, Capture point, Extraction zone, Checkpoint, Shop, Barikada, Trap, Loot container, Supply drop, Supply crate, Perk machine, Upgrade bench, at 14 pa.",
           "choices": {
+            "any": "Kahit anong component",
             "ls_capture_point": "Capture point",
+            "ls_extraction_zone": "Extraction zone",
             "ls_checkpoint": "Checkpoint",
+            "ls_shop": "Shop",
+            "ls_barricade": "Barikada",
+            "ls_trigger_trap": "Trap",
             "ls_loot_container": "Loot container",
             "ls_supply_drop": "Supply drop",
+            "ls_supply_crate": "Supply crate",
             "ls_perk_machine": "Perk machine",
             "ls_upgrade_bench": "Upgrade bench",
             "ls_mystery_box": "Mystery box",
+            "ls_meeting_point": "Meeting point",
+            "ls_moving_platform": "Gumagalaw na platform",
+            "ls_timed_door": "Timed door",
             "ls_wave_spawner": "Wave spawner",
             "ls_safe_zone": "Safe zone",
             "ls_zone_shrinker": "Lumiliit na zone",
             "ls_damage_zone": "Damage zone",
             "ls_weapon_spawner": "Weapon spawner",
-            "ls_respawn_point": "Respawn point"
+            "ls_respawn_point": "Respawn point",
+            "ls_player_class": "Player class",
+            "ls_pickup": "Pickup",
+            "ls_npc": "NPC",
+            "ls_interactable": "Interactable"
           }
         }
       }
     },
     "amx~call": {
+      "title": "Tawagin ang plugin function",
+      "help": "Tumatawag ng public function sa ibang AMX Mod X plugin (ayon sa file nito, gaya ng gm_components.amxx) na may hanggang dalawang numero; ang “Resulta” ay ang ibinalik nito. Ang mga community mode na gumagamit nito ay nagpapakita ng \"calls other plugins\".",
+      "risk": "Tumatawag sa ibang plugin. Kung wala ang plugin o function na iyon, Hindi ang “Natawag” at walang mangyayari. Ang community mode na may ganito ay nagpapakita ng \"calls other plugins\".",
+      "example": "Pagsimula ng round, tatakbo ang “Tawagin ang plugin function” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "a": {
+          "label": "Argument 1",
+          "help": "Argument 1: numero. Iwanang blangko para gamitin ang setting ng node."
+        },
+        "b": {
+          "label": "Argument 2",
+          "help": "Argument 2: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -7004,10 +8626,15 @@
         "out": {
           "label": "Resulta",
           "help": "Resulta: numero."
+        },
+        "ok": {
+          "label": "Natawag",
+          "help": "Natawag: oo o hindi."
         }
       },
       "params": {
         "plugin": {
+          "label": "File ng plugin",
           "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
         },
         "func": {
@@ -7016,26 +8643,44 @@
         },
         "args": {
           "label": "Arguments",
+          "help": "Pumili ng isa: Wala, Isa, Dalawa.",
           "choices": {
-            "0": "Wala"
+            "0": "Wala",
+            "1": "Isa",
+            "2": "Dalawa"
           }
         },
         "a": {
+          "label": "Argument 1",
           "help": "Numero mula -100000 hanggang 100000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         },
         "b": {
+          "label": "Argument 2",
           "help": "Numero mula -100000 hanggang 100000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
     "amx~plugin_running": {
+      "title": "Tumatakbo ang plugin?",
+      "help": "Naka-load at tumatakbo ba ang AMX Mod X plugin na ito?",
+      "example": "Pagsimula ng round, babasahin ang “Tumatakbo ang plugin?” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Tumatakbo",
+          "help": "Tumatakbo: oo o hindi."
+        }
+      },
       "params": {
         "plugin": {
+          "label": "File ng plugin",
           "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
         }
       }
     },
     "amx~fire": {
+      "title": "I-fire ang custom event",
+      "help": "Nagpapadala ng event na may pangalan at dalawang numero na puwedeng pakinggan ng ibang plugin (at ng ibang Studio mode, gamit ang “Sa custom event”) (forward ls_studio_event(name[], a, b)).",
+      "example": "Pagsimula ng round, tatakbo ang “I-fire ang custom event”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -7056,6 +8701,7 @@
       },
       "params": {
         "name": {
+          "label": "Pangalan ng event",
           "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
         },
         "a": {
@@ -7069,24 +8715,34 @@
       }
     },
     "amx~on_event": {
+      "title": "Sa custom event",
+      "help": "Tumatakbo kapag nag-fire ang mode na ito o ang ibang plugin ng custom event na may ganitong pangalan.",
+      "example": "Ipi-print ng “Sa custom event” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
         },
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: numero."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: numero."
         }
       },
       "params": {
         "name": {
+          "label": "Pangalan ng event",
           "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
         }
       }
     },
     "event~player_said": {
+      "title": "Nag-chat ang player",
+      "help": "Tumatakbo kapag nag-chat ang player (kahit ano; Oo ang “Team lang” para sa team chat).",
+      "cost": "Tumatakbo sa bawat chat line. Ayos para sa ilang check.",
+      "example": "Ipi-print ng “Nag-chat ang player” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
@@ -7096,11 +8752,18 @@
           "help": "Ang player."
         },
         "text": {
-          "label": "Text"
+          "label": "Text",
+          "help": "Ang text."
+        },
+        "team": {
+          "label": "Team lang",
+          "help": "Team lang: oo o hindi."
         }
       }
     },
     "event~freeze_ended": {
+      "title": "Natapos ang freeze time",
+      "help": "Tumatakbo kapag natapos ang freeze time at puwede nang gumalaw ang mga player.",
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
@@ -7108,6 +8771,8 @@
       }
     },
     "event~map_ending": {
+      "title": "Patapos na ang map",
+      "help": "Tumatakbo kapag natapos ang map (lumalabas ang scoreboard), bago ang susunod na map.",
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
@@ -7115,6 +8780,10 @@
       }
     },
     "event~weapon_fired": {
+      "title": "Nagpaputok ng weapon",
+      "help": "Tumatakbo kapag bumaril ang player (hanggang 10 beses bawat segundo bawat player). Madalas: panatilihing maikli ang flow.",
+      "cost": "Tumatakbo sa bawat putok (hanggang sampung beses bawat segundo bawat player). Panatilihing maliit ang nakakabit pagkatapos nito, o babagal ang abalang server.",
+      "example": "Ipi-print ng “Nagpaputok ng weapon” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
@@ -7124,11 +8793,15 @@
           "help": "Ang player."
         },
         "weapon": {
-          "label": "Weapon"
+          "label": "Weapon",
+          "help": "Weapon: text."
         }
       }
     },
     "event~reloaded": {
+      "title": "Nag-reload",
+      "help": "Tumatakbo kapag nagsimulang mag-reload ang player.",
+      "example": "Ipi-print ng “Nag-reload” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
@@ -7138,11 +8811,15 @@
           "help": "Ang player."
         },
         "weapon": {
-          "label": "Weapon"
+          "label": "Weapon",
+          "help": "Weapon: text."
         }
       }
     },
     "event~hostage_rescued": {
+      "title": "Nailigtas ang hostage",
+      "help": "Tumatakbo kapag nakapagligtas ng hostage ang player.",
+      "example": "Ipi-print ng “Nailigtas ang hostage” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
@@ -7154,6 +8831,9 @@
       }
     },
     "event~vip_escaped": {
+      "title": "Nakatakas ang VIP",
+      "help": "Tumatakbo kapag nakatakas ang VIP.",
+      "example": "Ipi-print ng “Nakatakas ang VIP” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
@@ -7165,21 +8845,50 @@
       }
     },
     "bots~phase": {
+      "title": "Bot: phase",
+      "help": "Sinasabi sa mga bot kung anong bahagi ng game ito: Loot (walang kalaban: nag-iipon sila ng gamit at naghihiwa-hiwalay), Fight, o balik sa normal. Impluwensya ng personalidad: 0, susunod sila nang eksakto; 50, gaya ng dati; 100, ang personalidad at skill ng bawat bot ang magpapasya (puwedeng tanggihan ng maingat na bot ang delikadong trabaho, mas huling magsisimula ang mabagal).",
+      "example": "Pagsimula ng round, tatakbo ang “Bot: phase”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "influence": {
+          "label": "Impluwensya ng personalidad",
+          "help": "Impluwensya ng personalidad: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
         }
+      },
+      "params": {
+        "phase": {
+          "label": "Phase",
+          "help": "Pumili ng isa: Loot (walang kalaban), Fight, Normal.",
+          "choices": {
+            "loot": "Loot (walang kalaban)",
+            "fight": "Fight",
+            "off": "Normal"
+          }
+        },
+        "influence": {
+          "label": "Impluwensya ng personalidad (0-100)",
+          "help": "Numero mula 0 hanggang 100. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
       }
     },
     "bots~no_buy": {
+      "title": "Bot: huwag bumili",
+      "help": "Hindi na bumibili ang mga bot (umaalis agad sila sa buy time at itinutuloy ang mode), o bumibili ulit.",
+      "example": "Pagsimula ng round, tatakbo ang “Bot: huwag bumili”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "on": {
+          "label": "Huwag bumili",
+          "help": "Huwag bumili: oo o hindi. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -7189,14 +8898,30 @@
       },
       "params": {
         "on": {
+          "label": "Huwag bumili",
           "help": "On o off. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
     "bots~friends": {
+      "title": "Bot: magkakampi",
+      "help": "Ginagawang magkakampi ang dalawang grupo para sa mga bot (hindi sila magbabarilan at puwedeng magsama), o hindi. Sine-set ang tag gamit ang “Bot: tag”.",
+      "example": "Pagsimula ng round, tatakbo ang “Bot: magkakampi”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "a_player": {
+          "label": "Player A",
+          "help": "Player A: player. Opsyonal."
+        },
+        "b_player": {
+          "label": "Player B",
+          "help": "Player B: player. Opsyonal."
+        },
+        "on": {
+          "label": "Magkakampi",
+          "help": "Magkakampi: oo o hindi. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -7206,29 +8931,45 @@
       },
       "params": {
         "a": {
+          "label": "Grupo A",
+          "help": "Pumili ng isa: Lahat, Counter-Terrorist, Terrorist, Player A (naka-wire), May tag.",
           "choices": {
+            "all": "Lahat",
             "ct": "Counter-Terrorist",
-            "t": "Terrorist"
+            "t": "Terrorist",
+            "player": "Player A (naka-wire)",
+            "tag": "May tag"
           }
         },
         "a_tag": {
+          "label": "Tag ng A",
           "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
         },
         "b": {
+          "label": "Grupo B",
+          "help": "Pumili ng isa: Lahat, Counter-Terrorist, Terrorist, Player B (naka-wire), May tag.",
           "choices": {
+            "all": "Lahat",
             "ct": "Counter-Terrorist",
-            "t": "Terrorist"
+            "t": "Terrorist",
+            "player": "Player B (naka-wire)",
+            "tag": "May tag"
           }
         },
         "b_tag": {
+          "label": "Tag ng B",
           "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
         },
         "on": {
+          "label": "Magkakampi",
           "help": "On o off. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
     "bots~tag": {
+      "title": "Bot: tag",
+      "help": "Binibigyan ng tag ang player (squad, trabaho) para matawag silang lahat nang sabay ng ibang Bot node.",
+      "example": "Pag-spawn ng player, tatakbo ang “Bot: tag”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -7245,14 +8986,26 @@
       },
       "params": {
         "tag": {
+          "label": "Tag",
           "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
         }
       }
     },
     "bots~layer": {
+      "title": "Bot: gustong layer",
+      "help": "Naghahanap ng loot at nagbabantay ang mga bot sa layer na ito ng map: ilalim (tunnel, basement), surface, o mataas (bubong, tagaytay); o sariling pili ulit nila. Impluwensya ng personalidad: 0, susunod sila nang eksakto; 50, gaya ng dati; 100, ang personalidad at skill ng bawat bot ang magpapasya (puwedeng tanggihan ng maingat na bot ang delikadong trabaho, mas huling magsisimula ang mabagal).",
+      "example": "Pagsimula ng round, tatakbo ang “Bot: gustong layer”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: player. Opsyonal."
+        },
+        "influence": {
+          "label": "Impluwensya ng personalidad",
+          "help": "Impluwensya ng personalidad: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -7261,15 +9014,48 @@
         }
       },
       "params": {
+        "who": {
+          "label": "Aling mga bot",
+          "help": "Pumili ng isa: Lahat ng bot, Mga Counter-Terrorist na bot, Mga Terrorist na bot, Ang naka-wire na bot, Mga bot na may ganitong tag.",
+          "choices": {
+            "all": "Lahat ng bot",
+            "ct": "Mga Counter-Terrorist na bot",
+            "t": "Mga Terrorist na bot",
+            "player": "Ang naka-wire na bot",
+            "tag": "Mga bot na may ganitong tag"
+          }
+        },
         "tag": {
+          "label": "Tag",
           "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
+        },
+        "layer": {
+          "label": "Layer",
+          "help": "Pumili ng isa: Ilalim, Surface, Mataas, Sariling pili nila.",
+          "choices": {
+            "below": "Ilalim",
+            "surface": "Surface",
+            "high": "Mataas",
+            "-": "Sariling pili nila"
+          }
+        },
+        "influence": {
+          "label": "Impluwensya ng personalidad (0-100)",
+          "help": "Numero mula 0 hanggang 100. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
     "bots~creature_enemies": {
+      "title": "Bot: labanan ang creature",
+      "help": "Itinuturing ng mga bot na kalaban ang mga creature ng mode (naka-on bilang default kung saan umaatake ang creature), o hindi.",
+      "example": "Pagsimula ng round, tatakbo ang “Bot: labanan ang creature”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "on": {
+          "label": "Labanan sila",
+          "help": "Labanan sila: oo o hindi. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -7279,18 +9065,38 @@
       },
       "params": {
         "on": {
+          "label": "Labanan sila",
           "help": "On o off. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
     "bots~goal": {
+      "title": "Bot: goal",
+      "help": "Binibigyan ang mga bot ng gagawin sa isang entity: depensahan o i-capture ito, gamitin ito (i-hold ang USE), i-loot ito, o pumunta at magbantay doon, may priority (0-100), nang ilang segundo, sa loob ng isang radius. Impluwensya ng personalidad: 0, susunod sila nang eksakto; 50, gaya ng dati; 100, ang personalidad at skill ng bawat bot ang magpapasya (puwedeng tanggihan ng maingat na bot ang delikadong trabaho, mas huling magsisimula ang mabagal).",
+      "example": "Pagsimula ng round, tatakbo ang “Bot: goal”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
         },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: player. Opsyonal."
+        },
         "at": {
           "label": "Sa",
           "help": "Sa: entity (isang bagay sa map). Kailangan ng wire."
+        },
+        "prio": {
+          "label": "Priority",
+          "help": "Priority: numero. Iwanang blangko para gamitin ang setting ng node."
+        },
+        "secs": {
+          "label": "Nang (segundo)",
+          "help": "Nang (segundo): numero. Iwanang blangko para gamitin ang setting ng node."
+        },
+        "influence": {
+          "label": "Impluwensya ng personalidad",
+          "help": "Impluwensya ng personalidad: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -7299,18 +9105,61 @@
         }
       },
       "params": {
+        "who": {
+          "label": "Aling mga bot",
+          "help": "Pumili ng isa: Lahat ng bot, Mga Counter-Terrorist na bot, Mga Terrorist na bot, Ang naka-wire na bot, Mga bot na may ganitong tag.",
+          "choices": {
+            "all": "Lahat ng bot",
+            "ct": "Mga Counter-Terrorist na bot",
+            "t": "Mga Terrorist na bot",
+            "player": "Ang naka-wire na bot",
+            "tag": "Mga bot na may ganitong tag"
+          }
+        },
         "tag": {
+          "label": "Tag",
           "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
         },
+        "kind": {
+          "label": "Goal",
+          "choices": {
+            "defend": "Depensahan ito",
+            "capture": "I-capture ito",
+            "use": "Gamitin ito",
+            "loot": "I-loot ito",
+            "go_hold": "Pumunta at magbantay doon",
+            "hunt": "Habulin ito (player o creature, kahit saan pumunta)"
+          }
+        },
+        "prio": {
+          "label": "Priority",
+          "help": "Numero mula 0 hanggang 100. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        },
         "secs": {
+          "label": "Nang (segundo)",
           "help": "Numero mula 1 hanggang 3600. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        },
+        "radius": {
+          "label": "Sa loob ng (unit)",
+          "help": "Numero mula 8 hanggang 4000."
+        },
+        "influence": {
+          "label": "Impluwensya ng personalidad (0-100)",
+          "help": "Numero mula 0 hanggang 100. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
     "bots~goal_clear": {
+      "title": "Bot: i-clear ang mga goal",
+      "help": "Binabawi ang mga goal na ibinigay ng “Bot: goal” (lahat, o isang uri).",
+      "example": "Pagsimula ng round, tatakbo ang “Bot: i-clear ang mga goal”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: player. Opsyonal."
         }
       },
       "out": {
@@ -7319,19 +9168,58 @@
         }
       },
       "params": {
+        "who": {
+          "label": "Aling mga bot",
+          "help": "Pumili ng isa: Lahat ng bot, Mga Counter-Terrorist na bot, Mga Terrorist na bot, Ang naka-wire na bot, Mga bot na may ganitong tag.",
+          "choices": {
+            "all": "Lahat ng bot",
+            "ct": "Mga Counter-Terrorist na bot",
+            "t": "Mga Terrorist na bot",
+            "player": "Ang naka-wire na bot",
+            "tag": "Mga bot na may ganitong tag"
+          }
+        },
         "tag": {
+          "label": "Tag",
           "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
+        },
+        "kind": {
+          "label": "Mga goal",
+          "help": "Pumili ng isa: Lahat, Depensa, Capture, Gamitin, Loot, Pumunta at magbantay.",
+          "choices": {
+            "0": "Lahat",
+            "defend": "Depensa",
+            "capture": "Capture",
+            "use": "Gamitin",
+            "loot": "Loot",
+            "go_hold": "Pumunta at magbantay"
+          }
         }
       }
     },
     "bots~offer": {
+      "title": "Bot: offer",
+      "help": "Sinasabi sa mga bot na may mabibili o magagamit dito sa isang presyo (perk, upgrade bench, mystery box, trap, turret spot); kukunin nila ito gaya ng tao, kapag kaya nilang bayaran at tahimik ang paligid. Impluwensya ng personalidad: 0, susunod sila nang eksakto; 50, gaya ng dati; 100, ang personalidad at skill ng bawat bot ang magpapasya (puwedeng tanggihan ng maingat na bot ang delikadong trabaho, mas huling magsisimula ang mabagal).",
+      "example": "Pagsimula ng round, tatakbo ang “Bot: offer”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: player. Opsyonal."
         },
         "at": {
           "label": "Sa",
           "help": "Sa: entity (isang bagay sa map). Kailangan ng wire."
+        },
+        "cost": {
+          "label": "Presyo",
+          "help": "Presyo: numero. Iwanang blangko para gamitin ang setting ng node."
+        },
+        "influence": {
+          "label": "Impluwensya ng personalidad",
+          "help": "Impluwensya ng personalidad: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -7340,24 +9228,62 @@
         }
       },
       "params": {
+        "who": {
+          "label": "Aling mga bot",
+          "help": "Pumili ng isa: Lahat ng bot, Mga Counter-Terrorist na bot, Mga Terrorist na bot, Ang naka-wire na bot, Mga bot na may ganitong tag.",
+          "choices": {
+            "all": "Lahat ng bot",
+            "ct": "Mga Counter-Terrorist na bot",
+            "t": "Mga Terrorist na bot",
+            "player": "Ang naka-wire na bot",
+            "tag": "Mga bot na may ganitong tag"
+          }
+        },
         "tag": {
+          "label": "Tag",
           "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
         },
         "kind": {
-          "label": "Uri"
+          "label": "Uri",
+          "choices": {
+            "perk": "Perk",
+            "bench": "Upgrade bench",
+            "box": "Mystery box",
+            "trap": "Switch ng trap",
+            "turret": "Turret spot",
+            "use": "Interactable (pipindutin nila ang E dito)",
+            "pickup": "Pickup (dadaanan nila ito; ang Presyo ay ang bigat nito 0-100, Pagkakasunod 0 item, 1 weapon, 2 HP)"
+          }
         },
         "cost": {
+          "label": "Presyo",
           "help": "Numero mula 0 hanggang 100000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        },
+        "order": {
+          "label": "Pagkakasunod (perk: pinakamababa muna)",
+          "help": "Numero mula 0 hanggang 20."
+        },
+        "influence": {
+          "label": "Impluwensya ng personalidad (0-100)",
+          "help": "Numero mula 0 hanggang 100. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
     "bots~offer_clear": {
+      "title": "Bot: i-clear ang offer",
+      "help": "Binabawi ang isang offer (nabili o naubos na), o lahat.",
+      "example": "Pagsimula ng round, tatakbo ang “Bot: i-clear ang offer”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
         },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: player. Opsyonal."
+        },
         "at": {
-          "label": "Sa"
+          "label": "Sa",
+          "help": "Sa: entity (isang bagay sa map). Opsyonal."
         }
       },
       "out": {
@@ -7366,15 +9292,34 @@
         }
       },
       "params": {
+        "who": {
+          "label": "Aling mga bot",
+          "help": "Pumili ng isa: Lahat ng bot, Mga Counter-Terrorist na bot, Mga Terrorist na bot, Ang naka-wire na bot, Mga bot na may ganitong tag.",
+          "choices": {
+            "all": "Lahat ng bot",
+            "ct": "Mga Counter-Terrorist na bot",
+            "t": "Mga Terrorist na bot",
+            "player": "Ang naka-wire na bot",
+            "tag": "Mga bot na may ganitong tag"
+          }
+        },
         "tag": {
+          "label": "Tag",
           "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
         }
       }
     },
     "bot~goto": {
+      "title": "Papuntahin ang bot",
+      "help": "Pinapapunta ang bot sa entity na may ganitong pangalan (lumalaban pa rin ito sa daan), nang ilang segundo (0: hanggang pakawalan).",
+      "example": "Pag-spawn ng player, tatakbo ang “Papuntahin ang bot”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: player. Kailangan ng wire."
         }
       },
       "out": {
@@ -7386,13 +9331,24 @@
         "name": {
           "label": "Papunta sa entity na may pangalang",
           "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
+        },
+        "secs": {
+          "label": "Nang (segundo, 0 hanggang pakawalan)",
+          "help": "Numero mula 0 hanggang 600."
         }
       }
     },
     "bot~hold": {
+      "title": "Pabantayin ang bot",
+      "help": "Pinapabantay ang bot kung nasaan ito nang ilang segundo.",
+      "example": "Pag-spawn ng player, tatakbo ang “Pabantayin ang bot”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: player. Kailangan ng wire."
         },
         "secs": {
           "label": "Segundo",
@@ -7406,14 +9362,30 @@
       },
       "params": {
         "secs": {
-          "label": "Segundo"
+          "label": "Segundo",
+          "help": "Numero mula 1 hanggang 600. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
     "bot~follow": {
+      "title": "Pasundan ang bot",
+      "help": "Pinapasunod ang bot sa isang player nang ilang segundo. Impluwensya ng personalidad: 0, susunod sila nang eksakto; 50, gaya ng dati; 100, ang personalidad at skill ng bawat bot ang magpapasya (puwedeng tanggihan ng maingat na bot ang delikadong trabaho, mas huling magsisimula ang mabagal).",
+      "example": "Pag-spawn ng player, tatakbo ang “Pasundan ang bot”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: player. Kailangan ng wire."
+        },
+        "who": {
+          "label": "Sundan",
+          "help": "Sundan: player. Kailangan ng wire."
+        },
+        "influence": {
+          "label": "Impluwensya ng personalidad",
+          "help": "Impluwensya ng personalidad: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -7425,21 +9397,89 @@
         "secs": {
           "label": "Segundo",
           "help": "Numero mula 1 hanggang 600."
+        },
+        "influence": {
+          "label": "Impluwensya ng personalidad (0-100)",
+          "help": "Numero mula 0 hanggang 100. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "bot~skill": {
+      "title": "Ugali ng bot",
+      "help": "Ugali ng bot, ayon sa paglalaro ng utak ng bot: Skill, Aggression, Teamwork at Greed (0-100) at ang playstyle nito (rusher, lurker, careful, camper...). 0 at blangko ang nababasa sa mga tao.",
+      "example": "Pag-spawn ng player, babasahin ang “Ugali ng bot” at ipi-print sa server console.",
+      "in": {
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "skill": {
+          "label": "Skill",
+          "help": "Skill: numero."
+        },
+        "aggression": {
+          "label": "Aggression",
+          "help": "Aggression: numero."
+        },
+        "teamwork": {
+          "label": "Teamwork",
+          "help": "Teamwork: numero."
+        },
+        "greed": {
+          "label": "Greed",
+          "help": "Greed: numero."
+        },
+        "style": {
+          "label": "Playstyle",
+          "help": "Playstyle: text."
         }
       }
     },
     "bot~trait": {
+      "title": "Trait ng bot?",
+      "help": "Matapang, maingat, team player, loner, sakim, magaling o baguhan ba ang bot (ayon sa utak ng bot)? Hindi para sa mga tao.",
+      "example": "Pag-spawn ng player, babasahin ang “Trait ng bot?” at ipi-print sa server console.",
+      "in": {
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: player. Kailangan ng wire."
+        }
+      },
       "out": {
         "out": {
           "label": "Mayroon",
           "help": "Mayroon: oo o hindi."
         }
+      },
+      "params": {
+        "trait": {
+          "label": "Trait",
+          "help": "Pumili ng isa: Matapang, Maingat, Team player, Loner, Sakim, Magaling, Baguhan.",
+          "choices": {
+            "bold": "Matapang",
+            "cautious": "Maingat",
+            "team": "Team player",
+            "loner": "Loner",
+            "greedy": "Sakim",
+            "skilled": "Magaling",
+            "novice": "Baguhan"
+          }
+        }
       }
     },
     "bot~release": {
+      "title": "Pakawalan ang bot",
+      "help": "Hinahayaan ulit ang bot na gawin ang gusto nito.",
+      "example": "Pag-spawn ng player, tatakbo ang “Pakawalan ang bot”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: player. Kailangan ng wire."
         }
       },
       "out": {
@@ -7449,6 +9489,9 @@
       }
     },
     "comp~load_pack": {
+      "title": "I-load ang map pack",
+      "help": "Nilo-load ang map pack ng ibang mode para sa map na ito (configs/gamemodes/components/<map>.<pack>.ini): br, laststand...",
+      "example": "Pagsimula ng round, tatakbo ang “I-load ang map pack”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -7461,14 +9504,22 @@
       },
       "params": {
         "pack": {
+          "label": "Pack",
           "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
         }
       }
     },
     "comp~start": {
+      "title": "Simulan ang component",
+      "help": "Sinisimulan ang component na naghihintay na simulan (zone shrinker na may start_delay -1).",
+      "example": "Pagsimula ng round, tatakbo ang “Simulan ang component”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "comp": {
+          "label": "Component",
+          "help": "Component: entity (isang bagay sa map). Kailangan ng wire."
         }
       },
       "out": {
@@ -7478,9 +9529,16 @@
       }
     },
     "comp~stop": {
+      "title": "Ihinto ang component",
+      "help": "Hinihinto ang isang component.",
+      "example": "Pagsimula ng round, tatakbo ang “Ihinto ang component”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "comp": {
+          "label": "Component",
+          "help": "Component: entity (isang bagay sa map). Kailangan ng wire."
         }
       },
       "out": {
@@ -7490,6 +9548,9 @@
       }
     },
     "comp~barricade_hp": {
+      "title": "HP ng barikada",
+      "help": "HP ng barikada ngayon.",
+      "example": "Pagsimula ng round, babasahin ang “HP ng barikada” at ipi-print sa server console.",
       "in": {
         "barricade": {
           "label": "Barikada",
@@ -7504,6 +9565,9 @@
       }
     },
     "comp~zone_stage": {
+      "title": "Zone stage",
+      "help": "Ang stage ng lumiliit na zone (ang zone o ang shrinker nito); 0 bago ang una.",
+      "example": "Pagsimula ng round, babasahin ang “Zone stage” at ipi-print sa server console.",
       "in": {
         "zone": {
           "label": "Zone",
@@ -7512,11 +9576,15 @@
       },
       "out": {
         "out": {
+          "label": "Stage",
           "help": "Stage: numero."
         }
       }
     },
     "comp~zone_next": {
+      "title": "Susunod na zone",
+      "help": "Kailan susunod na gagalaw ang zone: mga segundo bago ito magsimula (o, habang sumasara, bago ito tumigil), ang susunod nitong radius, kung sumasara ito ngayon. -1 ang Segundo kapag walang nakaplano.",
+      "example": "Pagsimula ng round, babasahin ang “Susunod na zone” at ipi-print sa server console.",
       "in": {
         "zone": {
           "label": "Zone",
@@ -7527,10 +9595,21 @@
         "secs": {
           "label": "Segundo",
           "help": "Segundo: numero."
+        },
+        "radius": {
+          "label": "Susunod na radius",
+          "help": "Susunod na radius: numero."
+        },
+        "closing": {
+          "label": "Sumasara",
+          "help": "Sumasara: oo o hindi."
         }
       }
     },
     "comp~in_zone": {
+      "title": "Nasa zone ba?",
+      "help": "Nasa loob ba ng zone ang player?",
+      "example": "Pag-spawn ng player, babasahin ang “Nasa zone ba?” at ipi-print sa server console.",
       "in": {
         "zone": {
           "label": "Zone",
@@ -7540,9 +9619,18 @@
           "label": "Player",
           "help": "Ang player. Kailangan ng wire."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Nasa loob",
+          "help": "Nasa loob: oo o hindi."
+        }
       }
     },
     "comp~respawn_at": {
+      "title": "I-respawn sa point",
+      "help": "Binubuhay ulit ang patay na player sa isang respawn point (ls_respawn_point), o inililipat doon ang buhay.",
+      "example": "Pag-spawn ng player, tatakbo ang “I-respawn sa point”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -7559,9 +9647,16 @@
       }
     },
     "comp~drop_call": {
+      "title": "Tumawag ng supply drop",
+      "help": "Tumatawag ng supply drop papunta sa isang entity (naka-wire sa “Sa”, o ang may ganitong pangalan).",
+      "example": "Pagsimula ng round, tatakbo ang “Tumawag ng supply drop”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "at_ent": {
+          "label": "Sa",
+          "help": "Sa: entity (isang bagay sa map). Opsyonal."
         }
       },
       "out": {
@@ -7577,6 +9672,9 @@
       }
     },
     "creature~count": {
+      "title": "Mga buhay na creature",
+      "help": "Ilang creature ang buhay.",
+      "example": "Pagsimula ng round, babasahin ang “Mga buhay na creature” at ipi-print sa server console.",
       "out": {
         "out": {
           "label": "Buhay",
@@ -7585,6 +9683,11 @@
       }
     },
     "event~player_about_hurt": {
+      "title": "Masasaktan na ang player",
+      "help": "Tumatakbo bago ma-damage ang player. I-block, i-scale o i-set ang damage dito (mangyayari ito agad pagkatapos ng flow na ito).",
+      "more": "Tumatakbo bago tumama ang damage, kaya kayang i-scale o i-block ito ng mga Damage node pagkatapos nito.",
+      "cost": "Tumatakbo sa bawat tama. Panatilihing maliit ang nakakabit pagkatapos nito.",
+      "example": "Ipi-print ng “Masasaktan na ang player” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
@@ -7610,15 +9713,23 @@
           "help": "Headshot: oo o hindi."
         },
         "hitgroup": {
-          "label": "Saan tumama"
+          "label": "Saan tumama",
+          "help": "Saan tumama: text."
         },
         "zone": {
           "label": "Hit zone",
           "help": "Hit zone: kung saan tumama (head, chest, stomach...)."
+        },
+        "dmg_kind": {
+          "label": "Uri ng damage",
+          "help": "Uri ng damage: ang uri ng damage (shot, slash, blast, burn, fall...)."
         }
       }
     },
     "dmg~block": {
+      "title": "I-block ang damage",
+      "help": "Hindi mangyayari ang damage. Sa flow lang ng “Masasaktan na ang player”.",
+      "example": "Kapag masasaktan na ang player, tatakbo ang “I-block ang damage”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -7631,11 +9742,15 @@
       }
     },
     "dmg~scale": {
+      "title": "I-scale ang damage",
+      "help": "Pinaparami ang damage (hinahati ng 0.5). Sa flow lang ng “Masasaktan na ang player”.",
+      "example": "Kapag masasaktan na ang player, tatakbo ang “I-scale ang damage”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
         },
         "factor": {
+          "label": "Multiplier",
           "help": "Multiplier: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
@@ -7643,14 +9758,24 @@
         "then": {
           "help": "Tutuloy kapag tapos na."
         }
+      },
+      "params": {
+        "factor": {
+          "label": "Multiplier",
+          "help": "Numero mula 0 hanggang 100. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
       }
     },
     "dmg~set": {
+      "title": "I-set ang damage",
+      "help": "Sine-set ang damage sa ganito. Sa flow lang ng “Masasaktan na ang player”.",
+      "example": "Kapag masasaktan na ang player, tatakbo ang “I-set ang damage”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
         },
         "amount": {
+          "label": "Damage",
           "help": "Damage: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
@@ -7658,9 +9783,18 @@
         "then": {
           "help": "Tutuloy kapag tapos na."
         }
+      },
+      "params": {
+        "amount": {
+          "label": "Damage",
+          "help": "Numero mula 0 hanggang 10000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
       }
     },
     "player~no_fall": {
+      "title": "Walang fall damage",
+      "help": "Pinipigilan ang fall damage ng player: palagi, o sa susunod lang niyang paglapag (drop-in).",
+      "example": "Pag-spawn ng player, tatakbo ang “Walang fall damage”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -7674,9 +9808,23 @@
         "then": {
           "help": "Tutuloy kapag tapos na."
         }
+      },
+      "params": {
+        "mode": {
+          "label": "Kailan",
+          "help": "Pumili ng isa: Sa susunod na paglapag, Palagi, I-off ulit.",
+          "choices": {
+            "once": "Sa susunod na paglapag",
+            "on": "Palagi",
+            "off": "I-off ulit"
+          }
+        }
       }
     },
     "player~down": {
+      "title": "Gawing downed",
+      "help": "Ang player na kamamatay lang ay nakahandusay na downed kung saan siya bumagsak: ang kakampi (o kasama sa squad) na nag-hold ng USE sa kanya nang ilang segundo ang bubuhay sa kanya; kung walang gumawa sa oras, out na siya. Tumutulong ang mga bot.",
+      "example": "Pag-spawn ng player, tatakbo ang “Gawing downed”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -7693,17 +9841,30 @@
       },
       "params": {
         "secs": {
+          "label": "Out pagkalipas ng (segundo)",
           "help": "Numero mula 3 hanggang 300."
         },
         "hold": {
+          "label": "I-hold ang USE (segundo)",
           "help": "Numero mula 1 hanggang 20."
+        },
+        "health": {
+          "label": "HP pag-revive",
+          "help": "Numero mula 1 hanggang 255."
         }
       }
     },
     "comp~revive_pay": {
+      "title": "Bayad sa revive",
+      "help": "Pera sa pagpapatayo ng kakampi (mga downed player ng components: Last Stand, Battle Royale), isang beses bawat pagka-downed, hindi kailanman sa pagpapatayo sa sarili; nakakakuha rin ang mga bot. 0: off.",
+      "example": "Pagsimula ng round, tatakbo ang “Bayad sa revive”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "amount": {
+          "label": "Halaga ($)",
+          "help": "Halaga ($): numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -7713,19 +9874,32 @@
       },
       "params": {
         "amount": {
+          "label": "Halaga ($)",
           "help": "Numero mula 0 hanggang 16000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
     "player~is_downed": {
+      "title": "Downed ba?",
+      "help": "Downed ba ang player (naghihintay ng revive)?",
+      "example": "Pag-spawn ng player, babasahin ang “Downed ba?” at ipi-print sa server console.",
       "in": {
         "player": {
           "label": "Player",
           "help": "Ang player. Kailangan ng wire."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Downed",
+          "help": "Downed: oo o hindi."
+        }
       }
     },
     "event~player_revived": {
+      "title": "Na-revive ang player",
+      "help": "Tumatakbo kapag nabuhay ulit ang downed player.",
+      "example": "Ipi-print ng “Na-revive ang player” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
@@ -7733,10 +9907,17 @@
         "player": {
           "label": "Player",
           "help": "Ang player."
+        },
+        "by": {
+          "label": "Ni-revive ni",
+          "help": "Ni-revive ni: player."
         }
       }
     },
     "event~down_timeout": {
+      "title": "Out na ang downed player",
+      "help": "Tumatakbo kapag walang nag-revive sa downed player sa oras.",
+      "example": "Ipi-print ng “Out na ang downed player” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
@@ -7748,6 +9929,9 @@
       }
     },
     "squad~set": {
+      "title": "I-set ang squad",
+      "help": "Inilalagay ang player sa isang squad (1 hanggang 32; 0 wala). Nasa iisang side ang magkaka-squad para sa mga bot, at hindi nila masasaktan ang isa't isa maliban kung naka-on ang friendly fire sa squad.",
+      "example": "Pag-spawn ng player, tatakbo ang “I-set ang squad”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -7755,29 +9939,63 @@
         "player": {
           "label": "Player",
           "help": "Ang player. Kailangan ng wire."
+        },
+        "squad": {
+          "label": "Squad",
+          "help": "Squad: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
         }
+      },
+      "params": {
+        "squad": {
+          "label": "Squad",
+          "help": "Numero mula 0 hanggang 32. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
       }
     },
     "squad~get": {
+      "title": "Squad ng player",
+      "help": "Ang squad ng player (0 wala).",
+      "example": "Pag-spawn ng player, babasahin ang “Squad ng player” at ipi-print sa server console.",
       "in": {
         "player": {
           "label": "Player",
           "help": "Ang player. Kailangan ng wire."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Squad",
+          "help": "Squad: numero."
+        }
+      }
+    },
+    "squad~alive": {
+      "title": "Natitirang squad",
+      "help": "Ilang squad pa ang may buhay (bilang isa ang buhay na player na walang squad).",
+      "example": "Pagsimula ng round, babasahin ang “Natitirang squad” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Mga squad",
+          "help": "Mga squad: numero."
+        }
       }
     },
     "squad~friendly_fire": {
+      "title": "Friendly fire sa squad",
+      "help": "Kung puwedeng masaktan ng magkaka-squad ang isa't isa.",
+      "example": "Pagsimula ng round, tatakbo ang “Friendly fire sa squad”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
         },
         "on": {
-          "label": "On"
+          "label": "On",
+          "help": "On: oo o hindi. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -7793,6 +10011,9 @@
       }
     },
     "buy~where": {
+      "title": "Pagbili",
+      "help": "Kung saan puwedeng bumili ang mga player: kahit saan, sa buy zone lang, o wala.",
+      "example": "Pagsimula ng round, tatakbo ang “Pagbili”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -7801,6 +10022,11 @@
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
+        }
+      },
+      "params": {
+        "where": {
+          "label": "Saan"
         }
       }
     },
@@ -8388,6 +10614,7 @@
     "creature~nearest": {
       "out": {
         "out": {
+          "label": "Creature",
           "help": "Creature: entity (isang bagay sa map)."
         }
       },
@@ -8653,6 +10880,11 @@
       }
     },
     "table~get_row": {
+      "out": {
+        "found": {
+          "label": "Nahanap"
+        }
+      },
       "params": {
         "table": {
           "label": "Table",
@@ -8673,6 +10905,9 @@
         },
         "column": {
           "help": "Pinili mula sa sariling mga piyesa ng mode na ito."
+        },
+        "row": {
+          "help": "Numero mula 0 hanggang 255. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
@@ -8828,6 +11063,32 @@
       "params": {
         "cond": {
           "help": "On o off. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "player~is_player": {
+      "in": {
+        "in": {
+          "label": "Entity",
+          "help": "Ang entity. Opsyonal."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Player"
+        }
+      }
+    },
+    "creature~is": {
+      "in": {
+        "in": {
+          "label": "Entity",
+          "help": "Ang entity. Opsyonal."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Creature"
         }
       }
     },
@@ -9015,8 +11276,22 @@
       }
     },
     "marker~find": {
+      "out": {
+        "out": {
+          "label": "Marker"
+        },
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon."
+        },
+        "found": {
+          "label": "Nahanap",
+          "help": "Nahanap: oo o hindi."
+        }
+      },
       "params": {
         "marker": {
+          "label": "Marker",
           "help": "Pinili mula sa sariling mga piyesa ng mode na ito."
         }
       }
@@ -9030,6 +11305,7 @@
       },
       "params": {
         "marker": {
+          "label": "Marker",
           "help": "Pinili mula sa sariling mga piyesa ng mode na ito."
         }
       }
@@ -9037,7 +11313,12 @@
     "marker~get": {
       "out": {
         "text": {
-          "label": "Text"
+          "label": "Text",
+          "help": "Ang text."
+        },
+        "num": {
+          "label": "Numero",
+          "help": "Ang numero."
         }
       },
       "params": {
@@ -9064,6 +11345,7 @@
       },
       "params": {
         "marker": {
+          "label": "Marker",
           "help": "Pinili mula sa sariling mga piyesa ng mode na ito."
         }
       }
@@ -9134,8 +11416,12 @@
     },
     "vec~direction": {
       "in": {
+        "from": {
+          "help": "Mula: posisyon o direksyon (X, Y, Z). Kailangan ng wire."
+        },
         "to": {
-          "label": "Papunta"
+          "label": "Papunta",
+          "help": "Papunta: posisyon o direksyon (X, Y, Z). Kailangan ng wire."
         }
       },
       "out": {
@@ -9167,19 +11453,33 @@
     "ent~transform": {
       "in": {
         "in": {
+          "label": "Entity",
           "help": "Ang entity. Kailangan ng wire."
         }
       },
       "out": {
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon."
+        },
+        "angles": {
+          "label": "Rotation",
+          "help": "Rotation: mga anggulo sa degrees (pitch, yaw, roll)."
+        },
         "vel": {
           "label": "Velocity",
           "help": "Velocity: posisyon o direksyon (X, Y, Z)."
+        },
+        "transform": {
+          "label": "Transform",
+          "help": "Ang transform."
         }
       }
     },
     "ent~position": {
       "in": {
         "in": {
+          "label": "Entity",
           "help": "Ang entity. Kailangan ng wire."
         }
       }
@@ -9187,7 +11487,13 @@
     "ent~rotation": {
       "in": {
         "in": {
+          "label": "Entity",
           "help": "Ang entity. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "out": {
+          "help": "Rotation: mga anggulo sa degrees (pitch, yaw, roll)."
         }
       }
     },
@@ -9203,7 +11509,11 @@
     },
     "ent~direction": {
       "in": {
+        "a": {
+          "label": "Mula"
+        },
         "b": {
+          "label": "Papunta",
           "help": "Papunta: entity (isang bagay sa map). Opsyonal."
         }
       },
@@ -9216,6 +11526,7 @@
     "vec~entity": {
       "in": {
         "in": {
+          "label": "Entity",
           "help": "Ang entity. Kailangan ng wire."
         }
       }
@@ -9228,6 +11539,9 @@
         "player": {
           "label": "Player",
           "help": "Ang player. Kailangan ng wire."
+        },
+        "at": {
+          "help": "Ang posisyon. Kailangan ng wire."
         }
       },
       "out": {
@@ -9323,6 +11637,11 @@
       }
     },
     "array~players": {
+      "out": {
+        "out": {
+          "label": "Mga player"
+        }
+      },
       "params": {
         "which": {
           "label": "Sino",
@@ -9372,6 +11691,11 @@
         "then": {
           "help": "Tutuloy kapag tapos na."
         }
+      },
+      "params": {
+        "at": {
+          "help": "Numero mula 0 hanggang 10000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
       }
     },
     "array~remove": {
@@ -9399,6 +11723,11 @@
         "then": {
           "help": "Tutuloy kapag tapos na."
         }
+      },
+      "params": {
+        "at": {
+          "help": "Numero mula 0 hanggang 10000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
       }
     },
     "array~set": {
@@ -9413,6 +11742,11 @@
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
+        }
+      },
+      "params": {
+        "at": {
+          "help": "Numero mula 0 hanggang 10000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
@@ -9457,6 +11791,13 @@
         }
       }
     },
+    "array~get": {
+      "params": {
+        "at": {
+          "help": "Numero mula 0 hanggang 10000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
     "array~contains": {
       "in": {
         "item": {
@@ -9476,6 +11817,9 @@
         "exec": {
           "help": "Pinapatakbo ang node na ito."
         },
+        "map": {
+          "label": "Map"
+        },
         "value": {
           "label": "Value"
         }
@@ -9490,6 +11834,9 @@
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "map": {
+          "label": "Map"
         }
       },
       "out": {
@@ -9502,6 +11849,9 @@
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "map": {
+          "label": "Map"
         }
       },
       "out": {
@@ -9511,9 +11861,46 @@
       }
     },
     "map~find": {
+      "in": {
+        "map": {
+          "label": "Map"
+        }
+      },
       "out": {
         "out": {
           "label": "Value"
+        },
+        "found": {
+          "label": "Nahanap",
+          "help": "Nahanap: oo o hindi."
+        }
+      }
+    },
+    "map~contains": {
+      "in": {
+        "map": {
+          "label": "Map"
+        }
+      }
+    },
+    "map~length": {
+      "in": {
+        "map": {
+          "label": "Map"
+        }
+      }
+    },
+    "map~keys": {
+      "in": {
+        "map": {
+          "label": "Map"
+        }
+      }
+    },
+    "map~values": {
+      "in": {
+        "map": {
+          "label": "Map"
         }
       }
     },
@@ -9588,6 +11975,7 @@
         "weapon": {
           "label": "Weapon",
           "choices": {
+            "knife": "Knife",
             "ak47": "AK-47",
             "m4a1": "M4A1",
             "awp": "AWP",
@@ -9705,6 +12093,9 @@
         }
       },
       "params": {
+        "tag": {
+          "label": "Tag"
+        },
         "reset": {
           "help": "On o off."
         }
@@ -10143,6 +12534,18 @@
           "help": "Ang entity. Kailangan ng wire."
         }
       },
+      "out": {
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon."
+        },
+        "angles": {
+          "label": "Anggulo"
+        },
+        "found": {
+          "label": "Nahanap"
+        }
+      },
       "params": {
         "bone": {
           "help": "Pinili mula sa sariling mga piyesa ng mode na ito."
@@ -10154,6 +12557,18 @@
         "ent": {
           "label": "Entity",
           "help": "Ang entity. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon."
+        },
+        "angles": {
+          "label": "Anggulo"
+        },
+        "found": {
+          "label": "Nahanap"
         }
       },
       "params": {
@@ -10174,6 +12589,11 @@
         }
       },
       "params": {
+        "mode": {
+          "choices": {
+            "all": "Lahat"
+          }
+        },
         "on": {
           "help": "On o off."
         }
@@ -10275,6 +12695,14 @@
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon."
+        },
+        "angles": {
+          "label": "Rotation",
+          "help": "Rotation: mga anggulo sa degrees (pitch, yaw, roll). Opsyonal."
         },
         "at_ent": {
           "label": "Sa entity",
@@ -10400,10 +12828,12 @@
           "help": "Tumama sa mundo: oo o hindi."
         },
         "weapon": {
-          "label": "Weapon"
+          "label": "Weapon",
+          "help": "Weapon: text."
         },
         "hitgroup": {
-          "label": "Saan tumama"
+          "label": "Saan tumama",
+          "help": "Saan tumama: text."
         }
       }
     },
@@ -10411,6 +12841,10 @@
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon."
         },
         "at_ent": {
           "label": "Sa entity",
@@ -10424,10 +12858,24 @@
       },
       "params": {
         "tag": {
+          "label": "Tag",
           "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
         },
         "radius": {
           "label": "Radius"
+        },
+        "strength": {
+          "label": "Lakas",
+          "help": "Numero mula 1 hanggang 10."
+        },
+        "secs": {
+          "help": "Numero mula 0 hanggang 3600."
+        },
+        "team": {
+          "choices": {
+            "t": "Mga Terrorist na bot",
+            "ct": "Mga Counter-Terrorist na bot"
+          }
         }
       }
     },
@@ -10444,6 +12892,7 @@
       },
       "params": {
         "tag": {
+          "label": "Tag",
           "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
         }
       }
@@ -10492,7 +12941,8 @@
       },
       "params": {
         "amount": {
-          "label": "Halaga"
+          "label": "Halaga",
+          "help": "Numero mula 0 hanggang 10000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         },
         "kind": {
           "label": "Uri"
@@ -10546,6 +12996,18 @@
       "params": {
         "value": {
           "label": "Value"
+        },
+        "r": {
+          "label": "Pula",
+          "help": "Numero mula 0 hanggang 255."
+        },
+        "g": {
+          "label": "Berde",
+          "help": "Numero mula 0 hanggang 255."
+        },
+        "b": {
+          "label": "Asul",
+          "help": "Numero mula 0 hanggang 255."
         }
       }
     },
@@ -10569,6 +13031,18 @@
           "label": "Text",
           "help": "Text: mga letra, numero, space at simpleng bantas."
         },
+        "r": {
+          "label": "Pula",
+          "help": "Numero mula 0 hanggang 255."
+        },
+        "g": {
+          "label": "Berde",
+          "help": "Numero mula 0 hanggang 255."
+        },
+        "b": {
+          "label": "Asul",
+          "help": "Numero mula 0 hanggang 255."
+        },
         "seconds": {
           "label": "Segundo"
         }
@@ -10591,6 +13065,7 @@
       },
       "params": {
         "tag": {
+          "label": "Tag",
           "help": "Text: mga letra, numero, space at simpleng bantas."
         },
         "text": {
@@ -10613,8 +13088,17 @@
         }
       },
       "out": {
+        "ground": {
+          "label": "Nasa lupa",
+          "help": "Nasa lupa: oo o hindi."
+        },
+        "duck": {
+          "label": "Naka-duck",
+          "help": "Naka-duck: oo o hindi."
+        },
         "speed": {
-          "label": "Speed"
+          "label": "Speed",
+          "help": "Speed: numero."
         }
       }
     },
@@ -10626,6 +13110,9 @@
         "dir": {
           "label": "Direksyon",
           "help": "Direksyon: posisyon o direksyon (X, Y, Z). Opsyonal."
+        },
+        "strength": {
+          "label": "Lakas"
         }
       },
       "out": {
@@ -10634,6 +13121,9 @@
         }
       },
       "params": {
+        "strength": {
+          "label": "Lakas"
+        },
         "lift": {
           "help": "Numero mula 0 hanggang 1000."
         }
@@ -10679,6 +13169,10 @@
         "kind": {
           "label": "Uri",
           "help": "Uri: text."
+        },
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon."
         }
       },
       "params": {
@@ -10695,6 +13189,10 @@
         "kind": {
           "label": "Uri",
           "help": "Uri: text."
+        },
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon."
         }
       },
       "params": {
@@ -10850,7 +13348,8 @@
     "game~map_type": {
       "out": {
         "type": {
-          "label": "Type"
+          "label": "Type",
+          "help": "Type: text."
         }
       }
     },
@@ -10930,7 +13429,11 @@
       },
       "params": {
         "zone": {
-          "label": "Zone"
+          "label": "Zone",
+          "choices": {
+            "escape": "Escape zone",
+            "vip": "VIP safety zone"
+          }
         }
       }
     },
@@ -10946,7 +13449,11 @@
       },
       "params": {
         "zone": {
-          "label": "Zone"
+          "label": "Zone",
+          "choices": {
+            "escape": "Escape zone",
+            "vip": "VIP safety zone"
+          }
         }
       }
     },
@@ -10962,7 +13469,11 @@
       },
       "params": {
         "zone": {
-          "label": "Zone"
+          "label": "Zone",
+          "choices": {
+            "escape": "Escape zone",
+            "vip": "VIP safety zone"
+          }
         }
       }
     },
@@ -11145,6 +13656,7 @@
         },
         "who": {
           "choices": {
+            "all": "Lahat",
             "t": "Terrorist",
             "ct": "Counter-Terrorist"
           }
@@ -11230,6 +13742,12 @@
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "a": {
+          "label": "Mula"
+        },
+        "b": {
+          "label": "Papunta"
         }
       },
       "out": {
@@ -11240,6 +13758,7 @@
       "params": {
         "colour": {
           "label": "Kulay",
+          "help": "Pumili ng isa: Pula, Berde, Asul, Puti, Ginto.",
           "choices": {
             "red": "Pula",
             "green": "Berde",
@@ -11249,7 +13768,14 @@
           }
         },
         "secs": {
-          "label": "Segundo"
+          "label": "Segundo",
+          "help": "Numero mula 0.1 hanggang 25."
+        },
+        "width": {
+          "label": "Lapad"
+        },
+        "noise": {
+          "help": "Numero mula 0 hanggang 100."
         }
       }
     },
@@ -11273,10 +13799,19 @@
           "label": "Gawin"
         },
         "sprite": {
+          "label": "Sprite",
           "help": "Pinili mula sa sariling mga piyesa ng mode na ito."
         },
+        "secs": {
+          "help": "Numero mula 0 hanggang 600."
+        },
+        "height": {
+          "label": "Taas sa ibabaw"
+        },
         "who": {
+          "label": "Nakikita ng",
           "choices": {
+            "all": "Lahat",
             "t": "Terrorist",
             "ct": "Counter-Terrorist"
           }
@@ -11289,7 +13824,12 @@
           "help": "Pinapatakbo ang node na ito."
         },
         "at": {
-          "label": "Sa"
+          "label": "Sa",
+          "help": "Sa: entity (isang bagay sa map). Opsyonal."
+        },
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon. Opsyonal."
         }
       },
       "out": {
@@ -11299,7 +13839,15 @@
       },
       "params": {
         "sprite": {
+          "label": "Sprite",
           "help": "Pinili mula sa sariling mga piyesa ng mode na ito."
+        },
+        "scale": {
+          "label": "Laki",
+          "help": "Numero mula 0.1 hanggang 25."
+        },
+        "bright": {
+          "help": "Numero mula 0 hanggang 255."
         }
       }
     },
@@ -11308,8 +13856,12 @@
         "exec": {
           "help": "Pinapatakbo ang node na ito."
         },
+        "from": {
+          "help": "Mula: posisyon o direksyon (X, Y, Z). Kailangan ng wire."
+        },
         "to": {
-          "label": "Papunta"
+          "label": "Papunta",
+          "help": "Papunta: posisyon o direksyon (X, Y, Z). Kailangan ng wire."
         }
       },
       "out": {
@@ -11324,7 +13876,12 @@
           "help": "Pinapatakbo ang node na ito."
         },
         "at": {
-          "label": "Sa"
+          "label": "Sa",
+          "help": "Sa: entity (isang bagay sa map). Opsyonal."
+        },
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon. Opsyonal."
         }
       },
       "out": {
@@ -11337,7 +13894,9 @@
           "label": "Gawin"
         },
         "who": {
+          "label": "Nakikita ng",
           "choices": {
+            "all": "Lahat",
             "t": "Terrorist",
             "ct": "Counter-Terrorist"
           }
@@ -11358,6 +13917,7 @@
       "params": {
         "team": {
           "label": "Team",
+          "help": "Pumili ng isa: Terrorist, Counter-Terrorist.",
           "choices": {
             "t": "Terrorist",
             "ct": "Counter-Terrorist"
@@ -11387,6 +13947,20 @@
         "then": {
           "help": "Tutuloy kapag tapos na."
         }
+      },
+      "params": {
+        "r": {
+          "label": "Pula",
+          "help": "Numero mula 0 hanggang 255."
+        },
+        "g": {
+          "label": "Berde",
+          "help": "Numero mula 0 hanggang 255."
+        },
+        "b": {
+          "label": "Asul",
+          "help": "Numero mula 0 hanggang 255."
+        }
       }
     },
     "fx~dlight": {
@@ -11412,6 +13986,18 @@
         }
       },
       "params": {
+        "r": {
+          "label": "Pula",
+          "help": "Numero mula 0 hanggang 255."
+        },
+        "g": {
+          "label": "Berde",
+          "help": "Numero mula 0 hanggang 255."
+        },
+        "b": {
+          "label": "Asul",
+          "help": "Numero mula 0 hanggang 255."
+        },
         "radius": {
           "label": "Radius"
         }
@@ -11427,6 +14013,13 @@
         "then": {
           "help": "Tutuloy kapag tapos na."
         }
+      },
+      "params": {
+        "decal": {
+          "choices": {
+            "blood": "Dugo"
+          }
+        }
       }
     },
     "fx~gibs": {
@@ -11435,6 +14028,7 @@
           "help": "Pinapatakbo ang node na ito."
         },
         "at": {
+          "label": "Sa entity",
           "help": "Sa entity: entity (isang bagay sa map). Opsyonal."
         },
         "pos": {
@@ -11447,6 +14041,10 @@
         },
         "life": {
           "help": "Segundo: numero. Iwanang blangko para gamitin ang setting ng node."
+        },
+        "size": {
+          "label": "Laki",
+          "help": "Laki: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -11463,6 +14061,9 @@
         },
         "speed": {
           "label": "Speed"
+        },
+        "size": {
+          "label": "Laki"
         }
       }
     },
@@ -11472,6 +14073,7 @@
           "help": "Pinapatakbo ang node na ito."
         },
         "at": {
+          "label": "Sa entity",
           "help": "Sa entity: entity (isang bagay sa map). Opsyonal."
         },
         "pos": {
@@ -11484,6 +14086,9 @@
         },
         "life": {
           "help": "Segundo: numero. Iwanang blangko para gamitin ang setting ng node."
+        },
+        "width": {
+          "label": "Lapad"
         }
       },
       "out": {
@@ -11492,8 +14097,23 @@
         }
       },
       "params": {
+        "r": {
+          "label": "Pula",
+          "help": "Numero mula 0 hanggang 255."
+        },
+        "g": {
+          "label": "Berde",
+          "help": "Numero mula 0 hanggang 255."
+        },
+        "b": {
+          "label": "Asul",
+          "help": "Numero mula 0 hanggang 255."
+        },
         "radius": {
           "label": "Radius"
+        },
+        "width": {
+          "label": "Lapad"
         }
       }
     },
@@ -11507,7 +14127,8 @@
           "help": "Ang player. Opsyonal."
         },
         "sound": {
-          "label": "Sound"
+          "label": "Sound",
+          "help": "Ang sound. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -11518,6 +14139,7 @@
       "params": {
         "who": {
           "choices": {
+            "all": "Lahat",
             "t": "Terrorist",
             "ct": "Counter-Terrorist"
           }
@@ -11534,6 +14156,7 @@
           "help": "Pinapatakbo ang node na ito."
         },
         "at": {
+          "label": "Sa entity",
           "help": "Sa entity: entity (isang bagay sa map). Opsyonal."
         },
         "pos": {
@@ -11541,7 +14164,8 @@
           "help": "Sa posisyon: posisyon o direksyon (X, Y, Z). Opsyonal."
         },
         "sound": {
-          "label": "Sound"
+          "label": "Sound",
+          "help": "Ang sound. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -11553,6 +14177,11 @@
         "sound": {
           "label": "Sound",
           "help": "Pinili mula sa sariling mga piyesa ng mode na ito. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        },
+        "falloff": {
+          "choices": {
+            "normal": "Normal"
+          }
         }
       }
     },
@@ -11562,7 +14191,8 @@
           "help": "Pinapatakbo ang node na ito."
         },
         "sound": {
-          "label": "Sound"
+          "label": "Sound",
+          "help": "Ang sound. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -11574,6 +14204,11 @@
         "sound": {
           "label": "Sound",
           "help": "Pinili mula sa sariling mga piyesa ng mode na ito. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        },
+        "falloff": {
+          "choices": {
+            "normal": "Normal"
+          }
         }
       }
     },
@@ -11587,7 +14222,8 @@
           "help": "Sa posisyon: posisyon o direksyon (X, Y, Z). Opsyonal."
         },
         "sound": {
-          "label": "Sound"
+          "label": "Sound",
+          "help": "Ang sound. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -11599,6 +14235,11 @@
         "sound": {
           "label": "Sound",
           "help": "Pinili mula sa sariling mga piyesa ng mode na ito. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        },
+        "falloff": {
+          "choices": {
+            "normal": "Normal"
+          }
         }
       }
     },
@@ -11608,7 +14249,8 @@
           "help": "Pinapatakbo ang node na ito."
         },
         "ent": {
-          "label": "Entity"
+          "label": "Entity",
+          "help": "Ang entity. Opsyonal."
         },
         "player": {
           "label": "Player",
@@ -11718,6 +14360,14 @@
         "retry_tries": {
           "label": "Bilang ng retry (0: hanggang lumuwag)",
           "help": "Numero mula 0 hanggang 1000."
+        },
+        "collision": {
+          "label": "Collision",
+          "choices": {
+            "none": "Wala (lulusot)",
+            "box": "Box, player lang",
+            "box_bullets": "Box, player at bala"
+          }
         }
       }
     },
@@ -11855,6 +14505,11 @@
           "help": "Radius: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
+      "out": {
+        "out": {
+          "label": "Mga player"
+        }
+      },
       "params": {
         "radius": {
           "label": "Radius"
@@ -11872,6 +14527,12 @@
       }
     },
     "spatial~nearest_player": {
+      "out": {
+        "out": {
+          "label": "Player",
+          "help": "Ang player."
+        }
+      },
       "params": {
         "alive": {
           "help": "On o off."
@@ -11890,6 +14551,12 @@
         "radius": {
           "label": "Radius",
           "help": "Radius: numero. Iwanang blangko para gamitin ang setting ng node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Mga entity",
+          "help": "Mga entity: listahan ng mga entity (bagay sa map)."
         }
       },
       "params": {
@@ -11931,6 +14598,13 @@
       "params": {
         "monsters": {
           "help": "On o off."
+        }
+      }
+    },
+    "random~chance": {
+      "params": {
+        "pct": {
+          "help": "Numero mula 0 hanggang 100. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
@@ -12169,6 +14843,10 @@
     },
     "array~max": {
       "out": {
+        "out": {
+          "label": "Max",
+          "help": "Max: numero."
+        },
         "index": {
           "label": "Index"
         }
@@ -12183,6 +14861,22 @@
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
+        }
+      }
+    },
+    "array~slice": {
+      "in": {
+        "count": {
+          "label": "Bilang"
+        }
+      },
+      "params": {
+        "start": {
+          "help": "Numero mula 0 hanggang 10000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        },
+        "count": {
+          "label": "Bilang",
+          "help": "Numero mula 0 hanggang 10000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
     },
@@ -12394,6 +15088,14 @@
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "a": {
+          "label": "Mula",
+          "help": "Mula: posisyon o direksyon (X, Y, Z). Kailangan ng wire."
+        },
+        "b": {
+          "label": "Papunta",
+          "help": "Papunta: posisyon o direksyon (X, Y, Z). Kailangan ng wire."
         }
       },
       "out": {
@@ -12452,6 +15154,10 @@
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
+        },
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon. Kailangan ng wire."
         }
       },
       "out": {
@@ -12474,6 +15180,9 @@
         "secs": {
           "label": "Segundo",
           "help": "Numero mula 0.1 hanggang 60."
+        },
+        "size": {
+          "label": "Laki"
         }
       }
     },
@@ -12530,6 +15239,14 @@
         }
       }
     },
+    "spatial~free_spot": {
+      "out": {
+        "found": {
+          "label": "Nahanap",
+          "help": "Nahanap: oo o hindi."
+        }
+      }
+    },
     "player~language": {
       "in": {
         "player": {
@@ -12544,12 +15261,21 @@
           "help": "Pinapatakbo ang node na ito."
         },
         "in": {
+          "label": "Entity",
           "help": "Ang entity. Kailangan ng wire."
         }
       },
       "out": {
         "ok": {
-          "label": "Tagumpay"
+          "label": "Tagumpay",
+          "help": "Tumatakbo kapag oo."
+        },
+        "fail": {
+          "label": "Pumalya",
+          "help": "Tumatakbo kapag hindi."
+        },
+        "out": {
+          "label": "NPC"
         }
       }
     },
@@ -12559,12 +15285,18 @@
           "help": "Pinapatakbo ang node na ito."
         },
         "in": {
+          "label": "Entity",
           "help": "Ang entity. Kailangan ng wire."
         }
       },
       "out": {
         "ok": {
-          "label": "Tagumpay"
+          "label": "Tagumpay",
+          "help": "Tumatakbo kapag oo."
+        },
+        "fail": {
+          "label": "Pumalya",
+          "help": "Tumatakbo kapag hindi."
         }
       }
     },
@@ -12574,12 +15306,18 @@
           "help": "Pinapatakbo ang node na ito."
         },
         "in": {
+          "label": "Entity",
           "help": "Ang entity. Kailangan ng wire."
         }
       },
       "out": {
         "ok": {
-          "label": "Tagumpay"
+          "label": "Tagumpay",
+          "help": "Tumatakbo kapag oo."
+        },
+        "fail": {
+          "label": "Pumalya",
+          "help": "Tumatakbo kapag hindi."
         }
       }
     },
@@ -12589,12 +15327,18 @@
           "help": "Pinapatakbo ang node na ito."
         },
         "in": {
+          "label": "Entity",
           "help": "Ang entity. Kailangan ng wire."
         }
       },
       "out": {
         "ok": {
-          "label": "Tagumpay"
+          "label": "Tagumpay",
+          "help": "Tumatakbo kapag oo."
+        },
+        "fail": {
+          "label": "Pumalya",
+          "help": "Tumatakbo kapag hindi."
         }
       }
     },
@@ -12604,12 +15348,21 @@
           "help": "Pinapatakbo ang node na ito."
         },
         "in": {
+          "label": "Entity",
           "help": "Ang entity. Kailangan ng wire."
         }
       },
       "out": {
         "ok": {
-          "label": "Tagumpay"
+          "label": "Tagumpay",
+          "help": "Tumatakbo kapag oo."
+        },
+        "fail": {
+          "label": "Pumalya",
+          "help": "Tumatakbo kapag hindi."
+        },
+        "out": {
+          "label": "Component"
         }
       }
     },
@@ -12619,7 +15372,11 @@
           "help": "Pinapatakbo ang node na ito."
         },
         "in": {
+          "label": "Entity",
           "help": "Ang entity. Kailangan ng wire."
+        },
+        "transform": {
+          "label": "Transform"
         }
       },
       "out": {
@@ -12632,6 +15389,49 @@
       "params": {
         "value": {
           "help": "Pinili mula sa sariling mga piyesa ng mode na ito."
+        }
+      }
+    },
+    "color~make": {
+      "in": {
+        "r": {
+          "label": "Pula"
+        },
+        "g": {
+          "label": "Berde"
+        },
+        "b": {
+          "label": "Asul"
+        }
+      },
+      "params": {
+        "r": {
+          "label": "Pula",
+          "help": "Numero mula 0 hanggang 255. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        },
+        "g": {
+          "label": "Berde",
+          "help": "Numero mula 0 hanggang 255. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        },
+        "b": {
+          "label": "Asul",
+          "help": "Numero mula 0 hanggang 255. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        },
+        "a": {
+          "help": "Numero mula 0 hanggang 255. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "color~break": {
+      "out": {
+        "r": {
+          "label": "Pula"
+        },
+        "g": {
+          "label": "Berde"
+        },
+        "b": {
+          "label": "Asul"
         }
       }
     },
@@ -12649,6 +15449,11 @@
       }
     },
     "asset~model": {
+      "out": {
+        "out": {
+          "label": "Model"
+        }
+      },
       "params": {
         "file": {
           "help": "Pinili mula sa sariling mga piyesa ng mode na ito."
@@ -12674,6 +15479,15 @@
         "out": {
           "label": "Pangalan",
           "help": "Pangalan: text."
+        }
+      }
+    },
+    "asset~decal": {
+      "params": {
+        "decal": {
+          "choices": {
+            "blood": "Dugo"
+          }
         }
       }
     }
