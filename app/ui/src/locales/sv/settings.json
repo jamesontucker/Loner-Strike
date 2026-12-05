@@ -66,7 +66,8 @@
     "thisPhone": "Bara för den här mobilen.",
     "language": "Språk",
     "languageAuto": "Automatiskt ({{name}})",
-    "switching": "Byter språk…"
+    "switching": "Byter språk…",
+    "gameStaysEnglish": "Själva spelet visar sin text på engelska: Counter-Strike kan inte visa det här språkets bokstäver."
   },
   "notifications": {
     "title": "Aviseringar",

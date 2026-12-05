@@ -66,7 +66,8 @@
     "thisPhone": "只对这部手机生效。",
     "language": "语言",
     "languageAuto": "自动（{{name}}）",
-    "switching": "正在切换语言…"
+    "switching": "正在切换语言…",
+    "gameStaysEnglish": "游戏本身的文字会以英文显示：Counter-Strike 无法显示这种语言的文字。"
   },
   "notifications": {
     "title": "通知",

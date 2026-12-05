@@ -66,7 +66,8 @@
     "thisPhone": "Тек осы телефон үшін.",
     "language": "Тіл",
     "languageAuto": "Автоматты ({{name}})",
-    "switching": "Тіл ауыстырылуда…"
+    "switching": "Тіл ауыстырылуда…",
+    "gameStaysEnglish": "Ойынның өзі мәтінді ағылшынша көрсетеді: Counter-Strike бұл тілдің әріптерін көрсете алмайды."
   },
   "notifications": {
     "title": "Хабарландырулар",

@@ -66,7 +66,8 @@
     "thisPhone": "Jen pro tento telefon.",
     "language": "Jazyk",
     "languageAuto": "Automaticky ({{name}})",
-    "switching": "Přepínání jazyka…"
+    "switching": "Přepínání jazyka…",
+    "gameStaysEnglish": "Samotná hra zobrazuje texty anglicky: Counter-Strike neumí vykreslit písmena tohoto jazyka."
   },
   "notifications": {
     "title": "Upozornění",

@@ -66,7 +66,8 @@
     "thisPhone": "Só para este celular.",
     "language": "Idioma",
     "languageAuto": "Automático ({{name}})",
-    "switching": "Trocando o idioma…"
+    "switching": "Trocando o idioma…",
+    "gameStaysEnglish": "O jogo em si mostra os textos em inglês: o Counter-Strike não consegue exibir as letras deste idioma."
   },
   "notifications": {
     "title": "Notificações",

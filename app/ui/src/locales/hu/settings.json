@@ -66,7 +66,8 @@
     "thisPhone": "Csak erre a telefonra.",
     "language": "Nyelv",
     "languageAuto": "Automatikus ({{name}})",
-    "switching": "Nyelvváltás…"
+    "switching": "Nyelvváltás…",
+    "gameStaysEnglish": "Maga a játék angolul írja ki a szövegeit: a Counter-Strike nem tudja megjeleníteni ennek a nyelvnek a betűit."
   },
   "notifications": {
     "title": "Értesítések",

@@ -66,7 +66,8 @@
     "thisPhone": "Solo para este teléfono.",
     "language": "Idioma",
     "languageAuto": "Automático ({{name}})",
-    "switching": "Cambiando el idioma…"
+    "switching": "Cambiando el idioma…",
+    "gameStaysEnglish": "El juego en sí muestra sus textos en inglés: Counter-Strike no puede mostrar las letras de este idioma."
   },
   "notifications": {
     "title": "Notificaciones",
@@ -141,11 +142,11 @@
     "where": "Están en <code>{{dir}}</code> y se restauran como cualquier copia (en Restaurar una copia, elige el archivo).",
     "lessThanHour": "hace menos de una hora",
     "hoursAgo_one": "hace {{count}} hora",
-    "hoursAgo_other": "hace {{count}} horas",
     "hoursAgo_many": "hace {{count}} horas",
+    "hoursAgo_other": "hace {{count}} horas",
     "daysAgo_one": "hace {{count}} día",
-    "daysAgo_other": "hace {{count}} días",
-    "daysAgo_many": "hace {{count}} días"
+    "daysAgo_many": "hace {{count}} días",
+    "daysAgo_other": "hace {{count}} días"
   },
   "storage": {
     "title": "Almacenamiento",

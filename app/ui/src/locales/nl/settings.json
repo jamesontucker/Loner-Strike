@@ -66,7 +66,8 @@
     "thisPhone": "Alleen voor deze telefoon.",
     "language": "Taal",
     "languageAuto": "Automatisch ({{name}})",
-    "switching": "Taal wordt gewisseld…"
+    "switching": "Taal wordt gewisseld…",
+    "gameStaysEnglish": "Het spel zelf toont zijn tekst in het Engels: Counter-Strike kan de letters van deze taal niet weergeven."
   },
   "notifications": {
     "title": "Meldingen",
