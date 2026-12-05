@@ -1497,7 +1497,7 @@
     "comp~create": {
       "title": "Stvori komponentu",
       "help": "Pravi komponentu na entitetu (spojenom u Na entitetu ili onom s ovim nazivom), s ključevima poput radius=160 capture_secs=8. Ako je mjesto blokirano (Unrealov Spawn Collision Handling): Uvijek spawnaj, zanemari kolizije (Unrealov Always Spawn: može zapeti); Pokušaj obližnje mjesto, ali uvijek spawnaj (Adjust If Possible But Always Spawn); Pokušaj obližnje mjesto, ne spawnaj ako je i dalje blokirano (Adjust If Possible But Don't Spawn If Colliding); Ne spawnaj ako je blokirano (Do Not Spawn); ili Ponovi svakih N sekundi do M pokušaja (0: dok se ne oslobodi). Obližnje znači unutar Maks. udaljenosti; Pomaknuto kaže da je pomaknuto. Izlazi: Zatim nastavlja odmah; Spawnano kad postoji, Nije uspjelo kad odustane (Ponovi ih može odgoditi); Entitet, Uspjeh, Pomaknuto i Razlog neuspjeha (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) omogućuju rezervni plan, poput drugog mjesta. Gdje: Na entitetu (njegovo mjesto, pomaknuto za Lokalni pomak duž njegovog naprijed, desno i gore; gleda kamo i entitet ako je Gledaj kamo gleda entitet uključeno, okrenuto za Pomak rotacije) ili Na položaju. Rotacija (pitch, yaw, roll) izravno postavlja smjer (bez Brzine kretanja ili Skale: komponenta je zona).",
-      "risk": "Svaka komponenta je entitet; ukloni one s kojima si gotov.",
+      "risk": "Svaka komponenta je entitet; ukloni one koje ti više ne trebaju.",
       "example": "Kad runda počne, pokreće se Stvori komponentu i ispisuje se njegov rezultat.",
       "in": {
         "exec": {
@@ -2307,7 +2307,7 @@
     "flow~for_each_player": {
       "title": "Za svakog igrača",
       "help": "Pokreće Svaki jednom za svakog igrača koji odgovara, zatim Zatim. Tko i Tim mogu se spojiti (varijabla, Odaberi); Samo ovi umjesto toga prolazi kroz popis igrača (Igrači u radijusu...). Prekid zaustavlja ranije. Za bilo koji vlastiti popis koristi Nizovi > Za svaki.",
-      "more": "Pokreće Svaki jednom za svakog igrača koji odgovara, zatim Zatim. Pin Igrač je trenutni igrač unutar Svaki. Tko je postavka dok se nešto ne spoji u njega (varijabla enuma Tko, Odaberi); Tim, kad je spojen, odlučuje umjesto toga. Za popis koji si sam napravio koristi Nizovi > Za svaki.",
+      "more": "Pokreće Svaki jednom za svakog igrača koji odgovara, zatim Zatim. Pin Igrač je trenutni igrač unutar Svaki. Tko je postavka dok se nešto ne spoji u njega (varijabla enuma Tko, Odaberi); Tim, kad je spojen, odlučuje umjesto toga. Za vlastiti popis koristi Nizovi > Za svaki.",
       "cost": "Najviše 32 igrača, pa je jeftino. Unutar Ponavljaj koji često okida, zbraja se.",
       "example": "Kad runda počne, pokreće se Za svakog igrača i ispisuje se njegov rezultat.",
       "in": {

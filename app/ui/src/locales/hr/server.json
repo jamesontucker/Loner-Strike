@@ -57,7 +57,7 @@
     "backupMissing": "U kopiji nedostaje {{file}}.",
     "backupPasswordsWebhooksLocked": "Ova kopija ima lozinke i webhookove zaključane lozinkom. Upiši je ili vrati bez njih.",
     "backupRunsPickServer": "Ta kopija je za {{game}}, a {{name}} pokreće {{game2}}. Odaberi server za istu igru.",
-    "compiledPluginsBackupWerent_one": "{{count}} kompajlirani plugin iz kopije nije vraćen, kako si odabrao. Njegov izvorni kod (.sma) je vraćen ako je bio u kopiji: ponovno ga izgradi na stranici Modovi.",
+    "compiledPluginsBackupWerent_one": "{{count}} kompajlirani plugin iz kopije nije vraćen, po tvom izboru. Njegov izvorni kod (.sma) je vraćen ako je bio u kopiji: ponovno ga izgradi na stranici Modovi.",
     "compiledPluginsBackupWerent_few": "{{count}} kompajlirana plugina iz kopije nisu vraćena, po tvom izboru. Njihov izvorni kod (.sma) je vraćen ako je bio u kopiji: ponovno ih izgradi na stranici Modovi.",
     "compiledPluginsBackupWerent_other": "{{count}} kompajliranih plugina iz kopije nije vraćeno, po tvom izboru. Njihov izvorni kod (.sma) je vraćen ako je bio u kopiji: ponovno ih izgradi na stranici Modovi.",
     "copyBeforeUndoRestore": "Kopija onoga što je prije bilo nalazi se u {{saved}}. Za poništavanje vrati tu datoteku („Postavke > Kopija i vraćanje“; vraćaju se i njezine lozinke).",
@@ -671,9 +671,9 @@
     "didntCompile": "Nije se kompajliralo: {{errors}}",
     "didntCompileNoReason": "Nije se kompajliralo: kompajler nije naveo razlog",
     "pickAnAmxModX": "Odaberi AMX Mod X plugin: .amxx datoteku ili njezin .sma izvorni kod.",
-    "pluginIsntOneAdded": "Taj plugin nije jedan od onih koje si dodao.",
+    "pluginIsntOneAdded": "Taj plugin nije jedan od onih dodanih ovdje.",
     "renameTheFileToUse": "Prvo preimenuj datoteku tako da koristi samo slova, brojke, - i _.",
-    "theresAlreadyAPluginCalled": "Već postoji plugin {{name}}.amxx koji nisi dodao ovdje. Preimenuj svoj da ga dodaš."
+    "theresAlreadyAPluginCalled": "Već postoji plugin {{name}}.amxx koji nije dodan odavde. Preimenuj svoj da ga dodaš."
   },
   "prefs": {
     "badAddress": "Ta se adresa ne može otvoriti.",
@@ -1086,12 +1086,12 @@
       "noFileAppCanInstall": "Na stranici nema datoteke koju aplikacija može instalirati.",
       "noneOfThePagesFiles": "Nijedna datoteka stranice nije paket koji je aplikacija napravila. Prenesi taj zip (nepromijenjen), pričekaj da ga GameBanana provjeri, zatim pokušaj ponovno.",
       "onGamebananasTechnicalTabUnder": "Na kartici Technical na GameBanani, pod Tags, dodaj Custom Tag s vrijednošću {{tag}} (naslov može ostati prazan), zatim pritisni + i spremi. Onda pokušaj ponovno.",
-      "onlyOwnPrefabs": "Mogu se objaviti samo prefabi koje si napravio (ili dodao).",
+      "onlyOwnPrefabs": "Mogu se objaviti samo prefabi koje su tvoje (napravljene ili dodane).",
       "pageDoesntCarryLoner": "Ova stranica nema oznaku Loner-Strike, pa se ne instalira odavde. Koristi „Nabavi još“.",
       "pasteLinkGamebananaPage": "Zalijepi poveznicu svoje stranice na GameBanani (gamebanana.com/mods/…).",
       "pickMapsProjectEditable": "Odaberi projekt mape za njezin izvor za uređivanje (ili to isključi).",
       "pickWhatsWrong": "Odaberi što s njim ne valja.",
-      "prefabsMadeAddedPublished": "Mogu se objaviti samo prefabi koje si napravio (ili dodao), ne početni.",
+      "prefabsMadeAddedPublished": "Mogu se objaviti samo prefabi koje su tvoje (napravljene ili dodane), ne početni.",
       "remixFolderCouldntFound": "Folder remiksa nije pronađen.",
       "sayMadeGamebananaName": "Navedi tko ga je napravio (tvoje ime na GameBanani).",
       "shotDamaged": "Screenshot je oštećen.",
@@ -1135,7 +1135,7 @@
       "itsGraphCouldntBeRead": "Njegov graf nije se mogao pročitati.",
       "itsGraphIsTooBig": "Njegov graf je prevelik da bi bio graf.",
       "modesGraphCouldntRead": "Graf ovog načina nije se mogao pročitati.",
-      "newVersionCouldntInstalled": "Nova verzija nije se mogla instalirati ({{reason}}); i dalje imaš onu koju si imao.",
+      "newVersionCouldntInstalled": "Nova verzija nije se mogla instalirati ({{reason}}); i dalje imaš prethodnu.",
       "noEarlierVersionGo": "Nema ranije verzije na koju se možeš vratiti.",
       "onlyGameModeStudioModes": "Mogu se remiksati samo načini iz Studija načina igre.",
       "serverIsntSetMore": "Taj server (više) nije postavljen.",
@@ -1253,7 +1253,7 @@
       "isntGameFolder": "To nije folder igre.",
       "isntPageFileNote": "To nije stranica ni datoteka za bilježenje.",
       "mapIsntComputer": "Te mape nema na ovom računalu.",
-      "sayHowYouGotPermission": "Navedi kako si dobio dopuštenje (tko je pristao, gdje, kada)."
+      "sayHowYouGotPermission": "Navedi kako je dobiveno dopuštenje (tko je pristao, gdje, kada)."
     },
     "demos": {
       "couldntCopyDemoGame": "Kopiranje dema u tvoju igru nije uspjelo ({{reason}}).",
