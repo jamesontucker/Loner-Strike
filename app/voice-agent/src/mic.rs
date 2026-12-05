@@ -2,8 +2,8 @@
 //! server has no voice feed: that's in Loner-Strike's server engine only).
 //!
 //!   ls-voice --mic --data <game's data/gamemodes folder> --model <ggml model> [--listen always|ptt]
-//!            [--device <microphone name>] [--threads <n>] [--intent <ls-intent> --intent-model <gguf>]
-//!            [--wav <file>]
+//!            [--device <microphone name>] [--threads <n>] [--language <code>]
+//!            [--intent <ls-intent> --intent-model <gguf>] [--wav <file>]
 //!   ls-voice --mic-test [--device <name>]     the level only, for the settings' meter
 //!   ls-voice --list-mics                      the microphones, one per line ("*" before the default)
 //!
@@ -39,10 +39,12 @@ pub struct Args {
     pub intent: String,
     pub intent_model: String,
     pub wav: String,
+    /// what the host talks in (lang.rs); English when left out
+    pub language: String,
 }
 
 pub fn parse(v: &[String]) -> Result<Args, String> {
-    let mut a = Args { data: String::new(), model: String::new(), mode: Mode::Always, device: String::new(), threads: 2, intent: String::new(), intent_model: String::new(), wav: String::new() };
+    let mut a = Args { data: String::new(), model: String::new(), mode: Mode::Always, device: String::new(), threads: 2, intent: String::new(), intent_model: String::new(), wav: String::new(), language: String::new() };
     let mut i = 0;
     while i < v.len() {
         let val = v.get(i + 1).cloned().ok_or_else(|| format!("{} needs a value", v[i]))?;
@@ -61,6 +63,7 @@ pub fn parse(v: &[String]) -> Result<Args, String> {
             "--intent" => a.intent = val,
             "--intent-model" => a.intent_model = val,
             "--wav" => a.wav = val,
+            "--language" => a.language = val,
             other => return Err(format!("unknown option {other}")),
         }
         i += 2;
@@ -312,9 +315,8 @@ pub fn run(v: &[String]) {
     println!("ls-voice: listening to {name} ({} Hz), {}", rate, if a.mode == Mode::Always { "always on" } else { "push to talk" });
 
     let (tx, rx) = mpsc::channel::<Clip>();
-    let intent = (!a.intent.is_empty() && !a.intent_model.is_empty()).then(|| (a.intent.clone(), a.intent_model.clone()));
-    let (model, threads) = (a.model.clone(), a.threads);
-    let worker = std::thread::spawn(move || crate::hear(rx, &model, threads, game::Game::in_dir(&data), intent, true));
+    let how = crate::Hearing::new(&a.model, a.threads, &a.language, &a.intent, &a.intent_model);
+    let worker = std::thread::spawn(move || crate::hear(rx, how, game::Game::in_dir(&data), true));
 
     let mut seg = Segmenter::new(a.mode);
     let mut frames = Frames::new(rate);
@@ -383,6 +385,7 @@ mod tests {
         let a = parse(&["--data", "d", "--model", "m", "--listen", "ptt", "--device", "Mic (USB)", "--threads", "4"].map(String::from)).unwrap();
         assert_eq!((a.data.as_str(), a.model.as_str(), a.mode, a.device.as_str(), a.threads), ("d", "m", Mode::PushToTalk, "Mic (USB)", 4));
         assert_eq!(parse(&v("--data d --model m")).unwrap().mode, Mode::Always);
+        assert_eq!(parse(&v("--data d --model m --language pt-BR")).unwrap().language, "pt-BR");
         assert!(parse(&v("--listen sometimes")).is_err());
         assert!(parse(&v("--data")).is_err());
     }
