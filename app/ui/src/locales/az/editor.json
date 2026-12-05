@@ -1060,10 +1060,10 @@
     "dragOnEmptySpace": "Çərçivə ilə seçmək üçün boş yerdə dartın. Sürüşdürmək üçün sağ düymə ilə dartın, böyütmək üçün çarx.",
     "leave": "Saxlamadan keç",
     "untitled": "Adsız",
-    "recovered": "«{{name}}» üzərində yadda saxlanılmamış iş qorunub: {{brushes}}, {{entities}}. Redaktor yadda saxlamadan əvvəl bağlanmış ola bilər.",
-    "recoveredWhen": "«{{name}}» üzərində yadda saxlanılmamış iş qorunub ({{when}}): {{brushes}}, {{entities}}. Redaktor yadda saxlamadan əvvəl bağlanmış ola bilər.",
+    "recovered": "«{{name}}» üzərində yadda saxlanmamış iş qorunub: {{brushes}}, {{entities}}. Redaktor yadda saxlamadan əvvəl bağlanmış ola bilər.",
+    "recoveredWhen": "«{{name}}» üzərində yadda saxlanmamış iş qorunub ({{when}}): {{brushes}}, {{entities}}. Redaktor yadda saxlamadan əvvəl bağlanmış ola bilər.",
     "stillOpen": "«{{name}}» hələ açıqdır.",
-    "stillOpenDirty": "«{{name}}» hələ açıqdır (yadda saxlanılmamış dəyişikliklərlə).",
+    "stillOpenDirty": "«{{name}}» hələ açıqdır (yadda saxlanmamış dəyişikliklərlə).",
     "backTo": "Geri qayıt: {{name}}",
     "openName": "Aç: {{name}}"
   },
@@ -1086,7 +1086,7 @@
   },
   "menuBar": {
     "editorMenu": "Redaktor menyusu",
-    "unsavedChanges": "Yadda saxlanılmamış dəyişikliklər",
+    "unsavedChanges": "Yadda saxlanmamış dəyişikliklər",
     "findAnyCommandByName": "İstənilən əmri adına görə tap",
     "viewsLayout": "Görünüşlərin düzülüşü",
     "view": "Görünüş",
@@ -1116,7 +1116,7 @@
     "nPicked": "{{count}} seçilib",
     "compileItPut": "«Kompilyasiya» panelindəki ayarlarla kompilyasiya et, oyuna qoy və botlarla oyna",
     "changeItAnyTime": "İstənilən vaxt «Görünüş» menyusunda dəyişin. Düymələr cədvəli (?) hərəkətləri göstərir.",
-    "hasUnsavedChangesLeave": "«{{name}}» faylında yadda saxlanılmamış dəyişikliklər var. Onları saxlamadan «{{other}}» açılsın?",
+    "hasUnsavedChangesLeave": "«{{name}}» faylında yadda saxlanmamış dəyişikliklər var. Onları saxlamadan «{{other}}» açılsın?",
     "leave": "Saxlamadan keç",
     "menu": {
       "file": "Fayl",
@@ -1465,10 +1465,10 @@
     "theMapsModelsSprites": "Xəritənin modelləri, spraytları və səsləri",
     "setUpTheGame": "Tekstur fayllarını, səsləri və modelləri yoxlamaq üçün oyunu bu kompüterdə quraşdırın.",
     "deleteItsMoved": "{{label}} silinsin? O, birdəfəlik yox olmur, redaktorun silinmiş fayllar qovluğuna köçürülür.",
-    "hasUnsavedChangesLeave": "«{{name}}» faylında yadda saxlanılmamış dəyişikliklər var. Onları saxlamadan {{label}} açılsın?",
+    "hasUnsavedChangesLeave": "«{{name}}» faylında yadda saxlanmamış dəyişikliklər var. Onları saxlamadan {{label}} açılsın?",
     "renamed": "Yeni ad: {{name}}.",
     "leave": "Saxlamadan keç",
-    "nameHasUnsavedChanges": "«{{name}}» faylında yadda saxlanılmamış dəyişikliklər var. Onları saxlamadan {{other}} açılsın?",
+    "nameHasUnsavedChanges": "«{{name}}» faylında yadda saxlanmamış dəyişikliklər var. Onları saxlamadan {{other}} açılsın?",
     "label": "{{label}} üçün yeni ad:",
     "which": "Hansıları göstərilsin",
     "deletedName": "Silindi: {{name}}."
@@ -2154,8 +2154,8 @@
     "moveBy": "Sürüşdür: {{du}}, {{dv}}"
   },
   "unsaved": {
-    "newMap": "«{{name}}» faylında yadda saxlanılmamış dəyişikliklər var. Onları saxlamadan yeni xəritə başlansın?",
-    "openAnother": "«{{name}}» faylında yadda saxlanılmamış dəyişikliklər var. Onları saxlamadan başqası açılsın?"
+    "newMap": "«{{name}}» faylında yadda saxlanmamış dəyişikliklər var. Onları saxlamadan yeni xəritə başlansın?",
+    "openAnother": "«{{name}}» faylında yadda saxlanmamış dəyişikliklər var. Onları saxlamadan başqası açılsın?"
   },
   "ioGraph": {
     "fires": "işə salır",

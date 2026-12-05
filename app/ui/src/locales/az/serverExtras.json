@@ -11,7 +11,7 @@
   "rotation": {
     "leaveWithoutSavingYourChanges": "Bu rotasiyadakı dəyişiklikləri saxlamadan çıxılsın?",
     "leave": "Çıx",
-    "rotationSavedItCountsFrom": "Rotasiya yadda saxlandı. Növbəti xəritə dəyişməsindən sayılır.",
+    "rotationSavedItCountsFrom": "Rotasiya yadda saxlanıldı. Növbəti xəritə dəyişməsindən sayılır.",
     "removeSOwnListIt": "{{mode}} rejiminin öz siyahısı silinsin? O, buna qayıdır: {{fallback}}.",
     "remove": "Sil",
     "removingSOwnRotation": "{{modeName}} rejiminin öz rotasiyası silinir…",
@@ -60,7 +60,7 @@
     "mapCount_other": "{{count}} xəritə. Siyahıdakı dəyişikliklər «Rotasiyanı yadda saxla» basanda saxlanılır; aşağıdakı açarlar dərhal saxlanılır."
   },
   "messages": {
-    "messagesSaved": "Mesajlar yadda saxlandı",
+    "messagesSaved": "Mesajlar yadda saxlanıldı",
     "savingChatMessages": "Çat mesajları yadda saxlanılır…",
     "chatMessages": "Çat mesajları",
     "messagesThatShowUpIn": "Real serverdəki kimi bir neçə dəqiqədən bir çatda görünən mesajlar: Discord-unuz, qaydalar, ianə xatırlatması. Yalnız kimsə oynayanda.",
@@ -180,7 +180,7 @@
     "dailyRestart": "Gündəlik restart"
   },
   "fastDownloads": {
-    "savedItsUsedFromThe": "Yadda saxlandı. Növbəti xəritədən işlədilir.",
+    "savedItsUsedFromThe": "Yadda saxlanıldı. Növbəti xəritədən işlədilir.",
     "fastDownloadsAreOff": "Sürətli endirmə bağlıdır",
     "savingTheFastDownloadAddress": "Sürətli endirmə ünvanı yadda saxlanılır…",
     "copiedFilesMbUploadThat_one": "{{count}} fayl kopyalandı ({{mb}} MB). Həmin qovluğun məzmununu veb serverinizə yükləyin.",

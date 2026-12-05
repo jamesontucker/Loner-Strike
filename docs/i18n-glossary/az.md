@@ -375,4 +375,67 @@ Studio nodes, server.json and loner_az.txt.
 
 ## Added while translating
 
-(Terms settled during the work go here, one line each.)
+- Form of address check: Azerbaijani has no grammatical gender, so past tenses and "sure/alone" need no neutral rewording.
+- OS names: macOS has no Azerbaijani UI and most players run Windows in English or Russian, so OS menu paths stay English in quotes («System Settings > Network > Firewall», «Settings > Network & internet», «Allow», «Trash»). CS's own menus stay English («New Game», «Find Servers», «Options»).
+- Saved = "Yadda saxlanıldı" (never "saxlandı"); not saved = "yadda saxlanmayıb"/"yadda saxlanmamış".
+- Rotation & extras = «Rotasiya və digərləri» (not "əlavələr", which is Add-ons); Fast downloads = «Sürətli endirmə».
+- map knowledge = xəritə biliyi (bilik, never Turkish "bilgi").
+- sprite = sprayt (spraytlar); texture = tekstur (dative tekstura, teksturu); unit (game) = vahid; fall height = "hündürlük: N vahid" / "N vahidə qədər hündürlükdən".
+- mute: kept as players say it: "mute et", "Mute edilir…", unmute = "Mute-u götür"; gag kept.
+- Bot styles: Orijinal, Yeni başlayanlar lobbisi, Pablik server, Qarışıq lobbi, LAN-parti, Matchmaking, Köhnə oyunçular, Veteranlar, Tam fokus, Tanrılar, Çiterlər.
+- Setting labels: Fixed Sabit, Fill server Serveri doldur, Per human Hər insana, Minimal, Radio, None Yoxdur, Remove (map guns) Götür, Players vote Oyunçular səs verir, Next on the list Siyahıda növbəti, Random from the list Siyahıdan təsadüfi, Toxic Toksik, Friendly Mehriban, Plain Sadə, Closet/Mixed/Rage Gizli/Qarışıq/Rage, Mostly Əsasən, Always Həmişə, Their own way Öz bildiyi kimi, Bots can be rude «Botlar kobud ola bilər», Chameleon Buqələmun.
+- Personality levels: Sadə / Yüngül / Normal / Güclü / Şişirdilmiş. Announcer = Diktor. Roll the Dice = «Zər at».
+- People archetypes keep the bite of pub slang (AWP manyakı, Əsəbi veteran, Lagçı, Qumbara spamçısı); Lurker, Rusher, Tryhard, Ninja, Leetspeak, Troll (Trol) as players say them.
+- Spray template texts players say in English stay English: Nice try, Noob, One tap, GAME OVER; "YOUR TAG" = "SƏNİN TEQİN".
+
+### From the servers/game helper
+- quick actions (F4) = sürətli əmrlər
+- Tour of Duty = kept English (no Azerbaijani CZ localization)
+- KOS / kill on sight = görüldüyü yerdə vurulur; HUD "Vurulacaq: %s"
+- Simon Says = Simon deyir (JB_SIMON_* start with "Simon deyir:")
+- armory = cəbbəxana; control room = idarə otağı; vent = ventilyasiya; the ring = rinq
+- medkit = tibbi çanta; bandage = sarğı; vest / helmet = jilet / dəbilqə
+- extraction = evakuasiya; mystery box = sirli qutu; upgrade bench = təkmilləşdirmə dəzgahı
+- perks: Möhkəm, Cəld əllər, İkiqat atəş, Sürətli dirilmə, Yüngül addımlar (tags MÖH CƏ İA SD YA)
+- seconds in GMS values: "5 s"; decimals "1,5x", "0,5 s"
+- vote kick / vote ban = səsvermə ilə kik / ban
+- nominate = nominasiya etmək; rtv as verb "rtv etmək"
+- shopkeeper = satıcı; power-ups: Tam təchizat, İkiqat pul, Bir zərbəyə öldürmə, Hava zərbəsi
+- setting labels per coordinator: Friendly=Mehriban, Per human=Hər insana, Remove=Götür, Mostly=Əsasən, Their own way=Öz bildiyi kimi, Chameleon=Buqələmun, Pub server=Pablik server, LAN party=LAN-parti, Old-timers=Köhnə oyunçular
+- server tabs: Ümumi baxış, Kim qoşula bilər, Sağlamlıq, Rotasiya və digərləri, Tamaşaçılar və demolar, Sayt, endirmələr və Discord, Xoş gəlmisiniz səhifəsi, Skinlər və modellər, İcma məzmunu, AI və səs
+- visibility: Bu şəbəkə / Ünvanı olan hər kəs / Steam-də siyahıda; Direct = «Birbaşa»; Play with friends = «Dostlarla oyna»; Find servers = «Server tap»
+- activity log "What people changed" = «Kim nə dəyişdi»; log lines past tense without subject ("Serveri başlatdı"); cmdWords as label + colon ("Xəritəni dəyişdi:")
+- helper = köməkçi; take away access = girişi götürmək; claim = sahiblənmək; supporter VIP = dəstəkçi VIP
+- machine = maşın; public address = açıq ünvan; listen address = dinləmə ünvanı; start options = başlanğıc parametrləri; tick rate kept
+- hidden server = gizli server; map knowledge = xəritə biliyi; area (nav) = sahə; place name = yer adı; hints = işarələr
+- Wipe and rebuild = Sil və yenidən qur; Reinstall = Yenidən quraşdır; Repair = Təmir et; Daily restart = Gündəlik restart
+- mirror kept ("mirror-dan"); webhook / token / route / Hostname / Path kept (Cloudflare names)
+- CrossOver bottle = CrossOver bottle-ı; Applications folder = «Applications» qovluğu
+- snippet = parça; library item = kitabxana elementi; data table = məlumat cədvəli (matches studio.json); Tick = «Tik»
+- crash-prone module = çökməyə meyilli modul; fast downloads = sürətli endirmələr
+- reserved slot = rezerv slot; abilities = bacarıqlar; double jump = ikiqat tullanma; grappling hook = qarmaq (hook); spawn gear = spawn təchizatı
+- ban for good = həmişəlik ban; Owner (role) = Sahib; chat log = çat logu; star it out = «Ulduzla gizlət»; Don't send it = «Göndərmə»; Acc. = «Dəq.»
+
+### From the tools/editor helper
+- map marker = xəritə markeri (nişan is badge); map advice = xəritə tövsiyəsi; map kit = xəritə dəsti; snippet = snippet; Details = Təfərrüatlar; scope = əhatə
+- studio text uses node names: Get/Set/Add (variable) «Al»/«Təyin et»/«Əlavə et», Call «Çağır», Make/Break (struct) «Yarat»/«Ayır», Find Marker «Marker tap», Set Field «Sahəni təyin et» (check vs nodes.json titles)
+- exec pin Run «İşə sal», Then «Sonra»; Switch on X «Switch: X»; Set Timer by X «Taymer qur: X»; Call X «Çağır: X»; Collapse to Function «Funksiyaya yığ»; Context Sensitive «Kontekstə görə»; Cost (server) «Yük»
+- Test run «Sınaq oyunu», Playtest «Test oyunu», Quick check «Tez yoxlama», Full check «Tam yoxlama», data table «məlumat cədvəli», My library «Kitabxanam», My mode «Mənim rejimim», Favorites «Seçilmişlər»
+- Make it mine «Özümə götür»; Compile (toolbar) «Kompilyasiya»; Test run toolbar «Sınaq»; example Rifle Reward «Tüfəng mükafatı»
+- Timeline key = açar (keyframe «açar kadr»), track = trek, lane = zolaq, tick = tik, Loop «Dövrə»
+- type names: Trigger Volume «Trigger zonası», Objective Marker «Hədəf markeri», Sound Loop «Səs dövrəsi», Handles «Handle-lar», Decal «Dekal», Array of «Massiv:», Map from «Lüğət, açar:» to «→»; cast As Creature «Məxluq kimi»
+- nodeName get/set/make/break: «{{name}} al / təyin et / yarat / ayır»; Set Timer by Event «Hadisə ilə taymer qur»; Get Row «Sətri al», For Each Row «Hər sətir üçün», Get Cell «Xananı al»; For Loop/While Loop «For dövrəsi/While dövrəsi»; ease in/out «Yavaş başlanğıc/son»; examples: King of the Hill «Təpənin kralı», One in the Chamber «Lülədə bir güllə», The Quest Giver «Tapşırıq verən», Infection/Juggernaut/Gun Game Lite kept
+- editor: Content browser «Məzmun brauzeri», Budget «Büdcə», Precache kept, creature guard «məxluq qoruyucusu», world brush kept, unit «vahid», NULL/CLIP kept, Gameplay (group/menu) «Oyun prosesi», Mode kits «Rejim dəstləri», Made for «Nə üçün», key set «düymə dəsti»
+- Teach bots «Botlara öyrət» (busy «Botlara öyrədilir…»); remix «remiks»; leak line «sızma xətti»; core «nüvə»; map knowledge «xəritə biliyi»
+- Content drawer «Məzmun çəkməcəsi»; Mine «Mənimkilər»; Downloaded «Endirilənlər»; prefab «prefab»; props «dekor»; cordon «kordon»
+- dock «yerləşdir», float «sərbəst burax/qoy»; seal «bağlama» (sky/black seal «səma/qara bağlama»); menu View > Panels «Görünüş > Panellər»; entity definitions «entity təsvirləri»
+- editor panels: Content «Məzmun», Inspect «İnspektor», Outline «Struktur», Gameplay «Oyun prosesi», Checks «Yoxlamalar», Project «Layihə», History «Tarixçə», Hints «İşarələr»; set off «işə salmaq» (Sets off «İşə saldıqları», Set off by «İşə salanlar»); frame (camera) «kadra sal»; Move to world «World-ə köçür»; Transform «Transformasiya»; texture across/down «üfüqi/şaquli», shift «sürüşmə», justify «düzləndir», texture lock «tekstur kilidi»; Texture tool «Tekstur aləti»; Hint tool «İşarə aləti»
+- dir words as adverbs: yuxarı/aşağı/şərqə/qərbə/şimala/cənuba; Roll/Pitch/Yaw kept; wireframe «karkas»; orbit «fırlanmaq»; pane «görünüş»; leak «sızma», gap «boşluq», hole «dəlik»
+- editor menus: Fayl, Redaktə, Brush, Görünüş, Seçim, Xəritə, Alətlər, Kömək; box-pick «çərçivə ilə seçmək»; Leave them (unsaved) «Saxlamadan keç»
+- tool names: Box «Qutu», Entity «Entity», Hollow «İçini boşalt»; preview «önizləmə»; tags «teqlər»
+- Carve «Oy (carve)» / in sentences «Oy»; Group/Ungroup «Qrupla/Qrupu ayır»; Tie to entity «Entity-yə bağla»; Snap to grid «Tora bağla»; keys cheat sheet «Düymələr cədvəli»
+- toolbar tools: Seç, Köçür, Döndər, Miqyas, Təpə (vertex), Qutu, Clip, Entity, Tekstur, Ölç, İşarə; shapes: Silindr, Paz, Sünbül, Kürə, Tağ, Konus, Torus; Snap on/off «Bağlanma açıq/bağlı»
+- toolsCommon: focus mode «Fokus rejimi», button «Fokus»; Go to «Keç»; sprite frame «kadr»; History & restore versions «əvvəlki versiya»; route «marşrut»
+- nodes helper uses For/While Loop «For dövrü/While dövrü», Gate «Keçid», Do Once/Do N «Bir dəfə/N dəfə»; I guessed Print String «Mətni çap et» (check nodes.json)
+- hint kinds: camp spot «Kemp nöqtəsi», sniper spot «Snayper nöqtəsi», hold point «Müdafiə nöqtəsi», jump «Tullanma», duck «Çömbəlmə», avoid zone «Qaçınma zonası», preferred route «Üstün marşrut»; map knowledge «xəritə biliyi» (coordinator)
+- creatures: type «növ», tier «səviyyə», enraged «qəzəbli», aggression «aqressivlik», weight «çəki», mix «qarışıq», hunt/guard «Ov/Keşik», home range «ev ərazisi»; HL creature + template names kept (Headcrab, Hound, Gonarch, Brute, Runner, Assassin)

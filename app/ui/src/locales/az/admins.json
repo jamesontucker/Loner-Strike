@@ -5,7 +5,7 @@
     "couldntReachTheApp": "Tətbiqə çatmaq alınmadı.",
     "couldntSaveThatTryAgain": "Yadda saxlamaq alınmadı. Yenidən cəhd edin.",
     "admins": "Adminlər",
-    "savedTakesEffectRightAway": "Yadda saxlandı. İşləyən oyunda dərhal qüvvəyə minir.",
+    "savedTakesEffectRightAway": "Yadda saxlanıldı. İşləyən oyunda dərhal qüvvəyə minir.",
     "takeOffTheList": "{{player}} siyahıdan çıxarılsın?",
     "remove": "Çıxar",
     "savingVipPerks": "VIP imtiyazları yadda saxlanılır…",
@@ -64,7 +64,7 @@
     "asTheHostYoureCounted": "Host kimi spawn təchizatı və yuxarıdakı bacarıqlar üçün sahib sayılırsınız.",
     "toKeepThingsFairModes": "Ədalət üçün Zombie, Gizlənpaç, Deathrun, Kreedz və Bıçaq arenası kimi rejimlər spawn imtiyazlarını ötürür, deathmatch və tək silahlı rejimlər isə yalnız zireh və dəst verir. Dəyişikliklər işləyən oyuna dərhal çatır; rejim yoxlaması növbəti xəritədə olur.",
     "removed": "Çıxarıldı",
-    "saved": "Yadda saxlandı"
+    "saved": "Yadda saxlanıldı"
   },
   "editor": {
     "edit": "Redaktə: {{player}}",

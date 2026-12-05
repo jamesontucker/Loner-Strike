@@ -1,6 +1,6 @@
 {
   "decal": "· dekal",
-  "pictureBecomesTextureWad": "Şəkil cstrike qovluğundakı öz WAD-ınızda teksturə çevrilir, hazırladığınız xəritələr üçün hazır olur. Açıq rəngli hissələri şəffaf etmək üçün adı { ilə başlayın.",
+  "pictureBecomesTextureWad": "Şəkil cstrike qovluğundakı öz WAD-ınızda tekstura çevrilir, hazırladığınız xəritələr üçün hazır olur. Açıq rəngli hissələri şəffaf etmək üçün adı { ilə başlayın.",
   "wadMadeNewOne": "Burada hazırladığınız WAD və ya yenisi",
   "addModel": "Model əlavə et…",
   "addWad": "WAD əlavə et…",
@@ -14,7 +14,7 @@
   "choice": "Seçim {{number}}",
   "choosePicture": "Şəkil seç…",
   "chooseAnother": "Başqasını seç…",
-  "clickTextureSeeLarge": "Böyük görmək, ölçüsünü və hansı xəritələrinizin işlətdiyini bilmək üçün istənilən teksturə klikləyin.",
+  "clickTextureSeeLarge": "Böyük görmək, ölçüsünü və hansı xəritələrinizin işlətdiyini bilmək üçün istənilən tekstura klikləyin.",
   "close": "Bağla",
   "comes": "Nəticə: {{width}} × {{height}}",
   "couldntAdd": "Əlavə etmək alınmadı.",

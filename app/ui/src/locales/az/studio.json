@@ -859,7 +859,7 @@
     "fixTheQuickChecksErrors": "Əvvəlcə tez yoxlamanın xətalarını düzəldin (aşağıda, «Problemlər»).",
     "theCompilerFoundErrorsProblems": "Kompilyator xətalar tapdı (aşağıda, «Problemlər»).",
     "removedFromTheGame": "Oyundan çıxarıldı.",
-    "thisGraphHasChangesThat4": "Bu qrafda yadda saxlanılmamış dəyişikliklər var. Yenə də bağlansın?",
+    "thisGraphHasChangesThat4": "Bu qrafda yadda saxlanmamış dəyişikliklər var. Yenə də bağlansın?",
     "copied": "Kopyalandı.",
     "couldntCopy": "Kopyalamaq alınmadı.",
     "rifleReward": "Tüfəng mükafatı",
@@ -927,7 +927,7 @@
     "compileOnSaveCompile": "Saxlayanda kompilyasiya: hər yadda saxlamada arxa planda kompilyasiya et",
     "howManyBotsJoin": "Test oyununa neçə bot qoşulsun",
     "opensItReadOnly": "Onu Plagin studiyasında yalnız oxumaq üçün açır (öz plagininiz etmək üçün orada nüsxəsini saxlayın)",
-    "thisGraphHasChanges": "Bu qrafda yadda saxlanılmamış dəyişikliklər var. Yenə də başqası açılsın?",
+    "thisGraphHasChanges": "Bu qrafda yadda saxlanmamış dəyişikliklər var. Yenə də başqası açılsın?",
     "fixTheProblems": "Əvvəlcə düyünlərdəki problemləri düzəldin.",
     "compileAndAdd": "Kompilyasiya edib oyunun rejimlərinə əlavə et",
     "takesTheModeOut": "Rejimi oyundan çıxarır; qraf qalır",
@@ -935,8 +935,8 @@
     "installedPick": "«{{name}}» quraşdırıldı: onu «Oyna» səhifəsində və ya oyundakı rejim menyusunda seçin.",
     "removeTheMode": "«{{name}}» rejimi oyundan çıxarılsın? Qraf saxlanılır.",
     "runTheRealCompiler": "Bu rejim üçün əsl kompilyatoru işə sal, quraşdırmadan və oyunu başlatmadan ({{mod}}B və ya F7)",
-    "graphHasChanges": "Bu qrafda yadda saxlanılmamış dəyişikliklər var. Yenə də yenisi başlansın?",
-    "thisGraphHasChangesThatArent": "Bu qrafda yadda saxlanılmamış dəyişikliklər var. Yenə də nümunə açılsın?",
+    "graphHasChanges": "Bu qrafda yadda saxlanmamış dəyişikliklər var. Yenə də yenisi başlansın?",
+    "thisGraphHasChangesThatArent": "Bu qrafda yadda saxlanmamış dəyişikliklər var. Yenə də nümunə açılsın?",
     "crumb": "{{kind}}: {{name}}"
   },
   "tabBar": {
