@@ -406,7 +406,7 @@ stock LsPlural:ls_plural_form(const lang[], n)
 	return n == 1 ? LS_ONE : LS_OTHER	// en, de, es, tr, pt, it, nl, sv, fi, et, el (gr), hu, bg, kk (kz), az, uz, mn, ka and the rest
 }
 
-/* The key to use for a count: base + _ZERO/_ONE/_FEW/_MANY/_OTHER for the person's language,
+/* The key to use for a count: base + _ZERO/_ONE/_TWO/_FEW/_MANY/_OTHER for the person's language,
  * else base_OTHER, else the older base_1 (n == 1) / base_N. */
 stock ls_pkey(id, const base[], n)
 {
