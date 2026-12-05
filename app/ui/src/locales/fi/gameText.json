@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "Pommin purku ja panttivankien pelastus",
+    "csdm": "Joukkueet, välitön respawn, valitse aseesi",
+    "csdm_ffa": "Jokainen omillaan, välitön respawn",
+    "gungame": "Tapa ja nouse aseiden läpi",
+    "gungame_team": "Joukkueet jakavat tason",
+    "gungame_solo": "Kaksi joukkuetta, jokainen nousee yksin",
+    "zombie": "Selviä tartunnasta",
+    "match": "Scrimit: /ready, puukkokierros, MR15, puoliaikavaihto",
+    "knife": "Vain puukot",
+    "pistols": "Ei pääaseita",
+    "deagle": "Ilmainen deagle joka spawnissa",
+    "awp": "Ilmainen AWP joka spawnissa",
+    "scoutz": "Scoutit, matala painovoima, ilmaohjaus",
+    "grenadewar": "Vain HE-kranaatteja: uusi jokaisen heiton jälkeen",
+    "surf": "Ilmaohjaus, ilmaiset aseet, pitkät kierrokset",
+    "war3": "Rodut, taidot, esineet ja ultimatet; XP tallennetaan",
+    "hns": "T:t piiloutuvat, CT:t etsivät puukoilla",
+    "paintball": "Yksi osuma ja ulos, takaisin kun tappajasi on",
+    "kreedz": "Yksin kiipeily: ajastin, checkpointit, top 15",
+    "deathrun": "Yksi ansojen laukaisija, muut juoksevat radan",
+    "jailbreak": "Vangit ja vartijat: vanginvartijan käskyt, kapinalliset, viimeiset toiveet",
+    "fun": "Fun-kartat: kartan omat napit, teleportit, areenat ja aseet",
+    "basebuilder": "Rakenna tukikohta, selviä zombeista",
+    "soccerjam": "Puukkofutis: potkaise pallo vastustajan maaliin",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor ja muut",
+    "ze": "Ihmiset pakenevat, zombit jahtaavat",
+    "race": "Kartti- ja kilpakartat: maaliin tai kierroksia, järjestys HUDissa",
+    "shero": "Nouse tasoja ja valitse supersankareita; XP tallennetaan",
+    "laststand": "Puolusta tukikohtaa olentojen aaltoja vastaan",
+    "br": "Kerää varusteet, kestä kutistuva alue, ole viimeinen pystyssä",
+    "br_duo": "Battle Royale pareittain: kaaduttua pari nostaa sinut ylös",
+    "br_squads": "Battle Royale neljän ryhmissä: ryhmäydy lobbyssa"
+  },
+  "modeNames": {
+    "classic": "Klassinen",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "Kaikki vastaan kaikki",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (joukkueet)",
+    "gungame_solo": "Gun Game (yksin)",
+    "zombie": "Zombie Plague",
+    "match": "Ottelu (5v5)",
+    "knife": "Puukkoareena",
+    "pistols": "Vain pistoolit",
+    "deagle": "Vain Deagle",
+    "awp": "Vain AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "Kranaattisota",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "Piilosta",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (kiipeily)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "Hauskanpito",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "Kilpa-ajo",
+    "shero": "SuperHero",
+    "laststand": "Viimeinen puolustus",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: kaksin",
+    "br_squads": "Battle Royale: ryhmät"
+  },
+  "addons": {
+    "hook": {
+      "name": "Koukku",
+      "desc": "Sido näppäin komentoon +hook"
+    },
+    "quakesounds": {
+      "name": "Quake-äänet",
+      "desc": "First blood, multi kill..."
+    },
+    "gore": {
+      "name": "Ultimate gore",
+      "desc": "Verta, sisuskaluja ja roiskeita"
+    },
+    "dice": {
+      "name": "Roll the Dice",
+      "desc": "Kirjoita /rtd saadaksesi satunnaisen buffin tai kirouksen"
+    },
+    "parachute": {
+      "name": "Laskuvarjo",
+      "desc": "Pidä hyppy pohjassa pudotessa"
+    },
+    "roundmusic": {
+      "name": "Kierroksen lopun musiikki",
+      "desc": "Voittomusiikki, mp3:t kansioon sound/roundsound"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "Kilpapeli 5v5",
+      "desc": "Asiantuntijabotit, $800 alussa, lyhyet kierrokset"
+    },
+    "arcade": {
+      "name": "Arcade-kaaos",
+      "desc": "Deathmatch, laserit, vahinkonumerot, bunnyhop"
+    },
+    "sniperduel": {
+      "name": "Sniperien kaksintaistelu",
+      "desc": "AWP:t, vain headshotit, kolme asiantuntijabottia"
+    },
+    "moonknife": {
+      "name": "Puukkotappelu kuussa",
+      "desc": "Puukot, scoutzknivez-painovoima, bunnyhop"
+    },
+    "zombienight": {
+      "name": "Zombiyö",
+      "desc": "Zombie Plague pimeässä, täysi palvelin"
+    },
+    "surf": {
+      "name": "Surf-sessio",
+      "desc": "surf_ski_2 ilmaohjauksella ja ilmaisilla aseilla"
+    },
+    "practice": {
+      "name": "Rento harjoitus",
+      "desc": "Helpot botit, $16000, loputtomat ammukset"
+    }
+  }
+}
