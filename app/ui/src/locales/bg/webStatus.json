@@ -1,0 +1,140 @@
+{
+  "post": {
+    "couldntReachTheApp": "Няма връзка с приложението."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "Услугата се премести на порт {{port}}. В Cloudflare насочи hostname-а към http://localhost:{{port}}.",
+    "theServiceIsUpdated": "Услугата е обновена",
+    "theServiceIsSetUp": "Услугата е настроена. HTTPS сертификатът може да отнеме минута.",
+    "theServiceIsSetUp2": "Услугата е настроена",
+    "updatingTheServiceOn": "Обновяване на услугата на {{name}}…",
+    "settingUpTheServiceOn": "Настройване на услугата на {{name}}…",
+    "turnOffTheServiceFast": "Да изключиш услугата? Бързите изтегляния, съобщенията в Discord и общото управление за помощниците също спират да работят.",
+    "turnItOff": "Изключи я",
+    "theServiceIsOffYour": "Услугата е изключена. Другите ти промени още не са запазени.",
+    "theServiceIsOff": "Услугата е изключена",
+    "turningOffTheServiceOn": "Изключване на услугата на {{name}}…",
+    "settingUp": "Настройване",
+    "turningOff": "Изключване",
+    "notAnswering": "Не отговаря",
+    "aSmallServiceOnThe": "Малка услуга на сървъра. Сама по себе си пише в Discord кой играе. С адрес на твой домейн дава и бързи изтегляния на играчите, позволява на помощниците да ползват общото управление, докато компютърът ти е изключен, и казва на сайта ти името, картата и играчите на сървъра.",
+    "cantReachTheAppShowing": "Няма връзка с приложението. Показва се последното, което е докладвало.",
+    "service": "Услуга",
+    "itsOffFillInThe": "Изключена е. Попълни настройките и натисни „Инсталирай“.",
+    "runningOnTheServerIt": "Работи на сървъра. Праща съобщенията в Discord. Добави адрес за бързи изтегляния, общо управление за помощниците и сайта си.",
+    "game": "Игра",
+    "thePageWorksTheGame": "Страницата работи. Игровият сървър не ѝ отговаря в момента, затова сайтът ти го показва като офлайн.",
+    "statusPageAddress": "Адрес на страницата за статус",
+    "visitCounterAddress": "Адрес на брояча на посещения",
+    "fastDownloads": "Бързи изтегляния",
+    "pasteTheStatusPageAddress": "Постави адреса на страницата за статус там, където сайтът ти го иска.",
+    "checkedFromThisComputerEvery": "Проверява се от този компютър на всеки 15 секунди.",
+    "turnOff": "Изключи",
+    "settings": "Настройки",
+    "discord": "Discord",
+    "keepsAMessageInA": "Държи актуално съобщение в канал с това кой играе и пише, когато хора влязат да играят, най-много веднъж на час. Работи и без адрес. {{hookHowto}}",
+    "setAPublicAddressFor": "Първо задай публичен адрес на сървъра в <TabLink>Кой може да влиза</TabLink>, за да могат съобщенията да казват как се влиза.",
+    "liveStatusMessage": "Съобщение със статус на живо",
+    "theChannelForTheLive": "канала за съобщението на живо",
+    "whenPeopleComeOn": "Когато хора влязат",
+    "theChannelPeopleChatIn": "канала, в който хората пишат",
+    "address": "Адрес",
+    "aNameOnADomain": "Име на твой домейн, отделно от това, към което се свързват играчите. Остави празно, ако искаш само съобщенията в Discord.",
+    "neededForFastDownloadsShared": "Трябва за бързи изтегляния, общо управление за помощниците и сайта ти. Не трябва за Discord.",
+    "howItsReached": "Как се стига до него",
+    "itsOwnHttpsCaddy": "Собствен HTTPS (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare пренася адреса до сървъра през тунел, така че не се отварят портове.",
+    "theServerAnswersOnIts": "Сървърът отговаря сам, с безплатен HTTPS сертификат. Отваря TCP портове 80 и 443.",
+    "theAppOpensTcp80": "Приложението отваря TCP 80 и 443 на машината. Ако доставчикът ти има собствена защитна стена (например Cloud Firewall на Hetzner), разреши TCP 80 и 443 и там. Caddy взима сертификата сам, щом името сочи към сървъра.",
+    "usingTheCloudflareTunnelAlready": "Ползва се Cloudflare Tunnel, който вече е на тази машина.",
+    "inCloudflareTheTunnelsPublic": "В Cloudflare публичният hostname на тунела {{domain}} трябва да сочи към <code>{{service}}</code>.",
+    "theresACloudflareTunnelOn": "На тази машина има Cloudflare Tunnel, но не работи. Пусни го пак по SSH със sudo systemctl start cloudflared или постави токен отдолу, за да създадеш нов.",
+    "inCloudflareOpenZeroTrust": "В Cloudflare отвори Zero Trust, после Networks, после Tunnels и създай тунел от тип Cloudflared.",
+    "addAPublicHostnameWith": "Добави public hostname: {{domain}}, с услугата <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "На страницата Install connector копирай токена (дългия текст след cloudflared service install) и го постави тук.",
+    "tunnelToken": "Токен на тунела",
+    "keptOnThisComputerAnd": "Пази се на този компютър и на сървъра, четим само от администраторите им. Не се показва пак, след като се запази.",
+    "saved": "Запазено",
+    "pasteTheToken": "Постави токена",
+    "playersGetMissingMapsSounds": "Играчите взимат липсващите карти, звуци и модели оттук за секунди, вместо бавно от играта. Задава адреса за изтегляне на сървъра вместо теб",
+    "playersGetMissingMapsSounds2": "Играчите взимат липсващите карти, звуци и модели за секунди, вместо бавно от играта. Първо въведи адрес отгоре",
+    "sitesThatMayShowIt": "Сайтове, които могат да го показват (по желание)",
+    "yourSitesAddressBrowsersOnly": "Адресът на сайта ти. Браузърите позволяват само на тези сайтове да четат статуса на сървъра на живо. По един на ред.",
+    "enterAnAddressAboveFirst": "Първо въведи адрес отгоре",
+    "sitesThatMayShowIt2": "Сайтове, които могат да го показват",
+    "onlyForShowingTheServers": "Само за показване на името, картата и играчите на сървъра в собствения ти сайт. Остави празно, ако нямаш такъв.",
+    "visitCounterCountsEachVisit": "Брояч на посещения<span>Брои всяко посещение в сайта ти. Не пази адреси и не слага бисквитки. Трябва сайт отгоре</span>",
+    "visitCounter": "Брояч на посещения",
+    "savedTokensAndLinksShow": "Запазените токени и връзки се показват на компютъра, на който работи Loner-Strike. Тук можеш да ги замениш.",
+    "saveAndUpdate": "Запази и обнови",
+    "install": "Инсталирай",
+    "updatingTheService": "Обновяване на услугата…",
+    "settingUpTheService": "Настройване на услугата…",
+    "unsavedChanges": "Незапазени промени",
+    "settingUpInstalls": "Първия път настройването може да отнеме минута-две, докато инсталира {{name}}.",
+    "playingOn": "{{name}}, играят {{players}} от {{max_players}} на {{map}}",
+    "playingOnBots_one": "{{name}}, играят {{players}} от {{max_players}} на {{map}} ({{count}} бот)",
+    "playingOnBots_other": "{{name}}, играят {{players}} от {{max_players}} на {{map}} ({{count}} бота)",
+    "yourAddress": "твоя адрес",
+    "running": "Работи",
+    "off": "Изкл.",
+    "turningOffBusy": "Изключване…",
+    "settingUpInstallsService": "Първия път настройването може да отнеме минута-две, докато инсталира услугата.",
+    "dnsRecordAt": "Добави DNS запис за {{domain}}: тип A, сочещ към {{ip}}. При Cloudflare ползвай сивия облак (DNS only) или оранжевия облак с режим SSL/TLS на Full.",
+    "dnsRecordAtServer": "Добави DNS запис за {{domain}}: тип A, сочещ към IP адреса на сървъра. При Cloudflare ползвай сивия облак (DNS only) или оранжевия облак с режим SSL/TLS на Full.",
+    "pasteStatusAndCounter": "Постави адреса на страницата за статус там, където сайтът ти го иска. Адресът на брояча отива там, където иска брояч на посещения."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Маха се, когато запазиш",
+    "saved": "Запазено",
+    "webhookUrlFor": "Уебхук URL за {{what}}",
+    "keep": "Запази",
+    "remove": "Махни"
+  },
+  "secretInput": {
+    "hide": "Скрий",
+    "show": "Покажи"
+  },
+  "portNote": {
+    "portInUse": "Порт {{usualPort}} вече се ползва на тази машина, затова този сървър ползва порт {{port}}. Използвай <code>http://localhost:{{port}}</code> в Cloudflare."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Добави прегледи от Cloudflare Pages",
+    "pagesProjectName": "Име на проекта в Pages",
+    "add": "Добави",
+    "cancel": "Отказ"
+  },
+  "health": {
+    "sharedControl": "Общо управление",
+    "fastDownloads": "Бързи изтегляния",
+    "discordLiveMessage": "Съобщение на живо в Discord",
+    "discordPosts": "Публикации в Discord",
+    "checkingTheRestFromOutside": "Проверка на останалото отвън…",
+    "working": "Работи",
+    "notWorking": "Не работи: {{why}}",
+    "checkAgain": "Провери пак",
+    "checking": "Проверка…"
+  },
+  "copyRow": {
+    "copied": "Копирано",
+    "couldntCopySelectTheText": "Не можа да се копира. Маркирай текста ръчно.",
+    "copy": "Копирай"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Пази се на този компютър и на сървъра, четим само от администраторите им. Не се показва пак, след като се запази."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Сайт, изтегляния и Discord"
+  },
+  "secretShow": {
+    "token": "Покажи токена на тунела",
+    "live": "Покажи съобщението със статус на живо",
+    "busy": "Покажи „Когато хора влязат“"
+  },
+  "secretHide": {
+    "token": "Скрий токена на тунела",
+    "live": "Скрий съобщението със статус на живо",
+    "busy": "Скрий „Когато хора влязат“"
+  }
+}
