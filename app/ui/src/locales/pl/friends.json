@@ -171,7 +171,7 @@
     "saving": "Zapisywanie…"
   },
   "vps": {
-    "note": "{{name}} działa na {{host}}, więc znajomi łączą się prosto z nim. Potrzebują Counter-Strike na Steamie.",
+    "note": "{{name}} działa na {{host}}, więc znajomi łączą się prosto z nim. Potrzebują własnej kopii Counter-Strike.",
     "canJoin": "Znajomi mogą już dołączać",
     "startServer": "Uruchom serwer, a znajomi będą mogli dołączyć",
     "copyAddress": "Kopiuj adres",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Wyślij to znajomym",
   "copyMessage": "Kopiuj wiadomość",
-  "note": "Potrzebują Counter-Strike na Steamie. Wybierz, jak się połączą.",
-  "noteServer": "Znajomi dołączają do {{name}}. Potrzebują Counter-Strike na Steamie. Wybierz, jak się połączą.",
+  "note": "Potrzebują własnej kopii Counter-Strike. Wybierz, jak się połączą.",
+  "noteServer": "Znajomi dołączają do {{name}}. Potrzebują własnej kopii Counter-Strike. Wybierz, jak się połączą.",
   "lanOnly": "Ten serwer wpuszcza tylko osoby z twojej sieci. Żeby tego użyć, wybierz „Każdy z adresem” albo „Na liście Steam” w sekcji „Kto może dołączyć” i zapisz.",
   "how": "Jak łączą się znajomi",
   "cantGetIn": "Znajomi nie mogą wejść? <link>Co sprawdzić</link>.",

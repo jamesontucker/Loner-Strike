@@ -171,7 +171,7 @@
     "saving": "Salvataggio…"
   },
   "vps": {
-    "note": "{{name}} gira su {{host}}, quindi gli amici si connettono direttamente. Serve loro Counter-Strike su Steam.",
+    "note": "{{name}} gira su {{host}}, quindi gli amici si connettono direttamente. Serve loro la propria copia di Counter-Strike.",
     "canJoin": "Gli amici possono entrare ora",
     "startServer": "Avvia il server e gli amici possono entrare",
     "copyAddress": "Copia l'indirizzo",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Manda questo ai tuoi amici",
   "copyMessage": "Copia il messaggio",
-  "note": "Serve loro Counter-Strike su Steam. Scegli come si connettono.",
-  "noteServer": "Gli amici entrano in {{name}}. Serve loro Counter-Strike su Steam. Scegli come si connettono.",
+  "note": "Serve loro la propria copia di Counter-Strike. Scegli come si connettono.",
+  "noteServer": "Gli amici entrano in {{name}}. Serve loro la propria copia di Counter-Strike. Scegli come si connettono.",
   "lanOnly": "Questo server fa entrare solo chi è sulla tua rete. Per usare questo metodo, scegli «Chiunque abbia l'indirizzo» o «Visibile su Steam» in «Chi può entrare», poi salva.",
   "how": "Come si connettono gli amici",
   "cantGetIn": "Gli amici non riescono a entrare? <link>Cosa controllare</link>.",

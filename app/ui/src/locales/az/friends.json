@@ -171,7 +171,7 @@
     "saving": "Yadda saxlanılır…"
   },
   "vps": {
-    "note": "{{name}} bu maşında işləyir: {{host}}, ona görə dostlar birbaşa ona qoşulur. Onlara Steam-də Counter-Strike lazımdır.",
+    "note": "{{name}} bu maşında işləyir: {{host}}, ona görə dostlar birbaşa ona qoşulur. Onlara öz Counter-Strike nüsxəsi lazımdır.",
     "canJoin": "Dostlar indi qoşula bilər",
     "startServer": "Serveri başladın, dostlar qoşula bilsin",
     "copyAddress": "Ünvanı kopyala",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Bunu dostlarınıza göndərin",
   "copyMessage": "Mesajı kopyala",
-  "note": "Onlara Steam-də Counter-Strike lazımdır. Necə qoşulacaqlarını seçin.",
-  "noteServer": "Dostlar bu serverə qoşulur: {{name}}. Onlara Steam-də Counter-Strike lazımdır. Necə qoşulacaqlarını seçin.",
+  "note": "Onlara öz Counter-Strike nüsxəsi lazımdır. Necə qoşulacaqlarını seçin.",
+  "noteServer": "Dostlar bu serverə qoşulur: {{name}}. Onlara öz Counter-Strike nüsxəsi lazımdır. Necə qoşulacaqlarını seçin.",
   "lanOnly": "Bu server yalnız şəbəkənizdəki insanları buraxır. Bunu işlətmək üçün «Kim qoşula bilər» bölməsində «Ünvanı olan hər kəs» və ya «Steam-də siyahıda» seçin və yadda saxlayın.",
   "how": "Dostlar necə qoşulur",
   "cantGetIn": "Dostlar girə bilmir? <link>Nəyi yoxlamalı</link>.",

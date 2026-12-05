@@ -171,7 +171,7 @@
     "saving": "Kaydediliyor…"
   },
   "vps": {
-    "note": "{{name}}, {{host}} üzerinde çalışıyor, yani arkadaşlar doğrudan ona bağlanır. Steam'de Counter-Strike'a ihtiyaçları var.",
+    "note": "{{name}}, {{host}} üzerinde çalışıyor, yani arkadaşlar doğrudan ona bağlanır. Kendi Counter-Strike kopyalarına ihtiyaçları var.",
     "canJoin": "Arkadaşlar artık girebilir",
     "startServer": "Sunucuyu başlat, arkadaşlar girebilsin",
     "copyAddress": "Adresi kopyala",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Bunu arkadaşlarına gönder",
   "copyMessage": "Mesajı kopyala",
-  "note": "Steam'de Counter-Strike'a ihtiyaçları var. Nasıl bağlanacaklarını seç.",
-  "noteServer": "Arkadaşlar şu sunucuya girer: {{name}}. Steam'de Counter-Strike'a ihtiyaçları var. Nasıl bağlanacaklarını seç.",
+  "note": "Kendi Counter-Strike kopyalarına ihtiyaçları var. Nasıl bağlanacaklarını seç.",
+  "noteServer": "Arkadaşlar şu sunucuya girer: {{name}}. Kendi Counter-Strike kopyalarına ihtiyaçları var. Nasıl bağlanacaklarını seç.",
   "lanOnly": "Bu sunucu sadece senin ağındakileri içeri alır. Bunu kullanmak için \"Kimler girebilir\" altında \"Adresi olan herkes\" ya da \"Steam'de listelenir\" seçeneğini seç, sonra kaydet.",
   "how": "Arkadaşlar nasıl bağlanır",
   "cantGetIn": "Arkadaşlar giremiyor mu? <link>Neleri kontrol etmeli</link>.",

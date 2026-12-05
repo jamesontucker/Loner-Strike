@@ -171,7 +171,7 @@
     "saving": "Ukládání…"
   },
   "vps": {
-    "note": "{{name}} běží na {{host}}, takže se kamarádi připojují přímo k němu. Potřebují Counter-Strike na Steamu.",
+    "note": "{{name}} běží na {{host}}, takže se kamarádi připojují přímo k němu. Potřebují vlastní kopii Counter-Strike.",
     "canJoin": "Kamarádi se teď můžou připojit",
     "startServer": "Spusť server a kamarádi se můžou připojit",
     "copyAddress": "Kopírovat adresu",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Pošli tohle kamarádům",
   "copyMessage": "Kopírovat zprávu",
-  "note": "Potřebují Counter-Strike na Steamu. Vyber, jak se připojí.",
-  "noteServer": "Kamarádi se připojí na server {{name}}. Potřebují Counter-Strike na Steamu. Vyber, jak se připojí.",
+  "note": "Potřebují vlastní kopii Counter-Strike. Vyber, jak se připojí.",
+  "noteServer": "Kamarádi se připojí na server {{name}}. Potřebují vlastní kopii Counter-Strike. Vyber, jak se připojí.",
   "lanOnly": "Tenhle server pouští jen lidi z tvé sítě. Pro použití tohohle vyber v sekci „Kdo se může připojit“ volbu „Kdokoli s adresou“ nebo „Na seznamu Steamu“ a ulož.",
   "how": "Jak se kamarádi připojí",
   "cantGetIn": "Kamarádi se nedostanou dovnitř? <link>Co zkontrolovat</link>.",

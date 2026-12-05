@@ -171,7 +171,7 @@
     "saving": "Saglabā…"
   },
   "vps": {
-    "note": "{{name}} darbojas mašīnā {{host}}, tāpēc draugi pieslēdzas tieši tam. Viņiem vajag Counter-Strike no Steam.",
+    "note": "{{name}} darbojas mašīnā {{host}}, tāpēc draugi pieslēdzas tieši tam. Viņiem vajag savu Counter-Strike kopiju.",
     "canJoin": "Draugi var pievienoties tagad",
     "startServer": "Palaid serveri, un draugi varēs pievienoties",
     "copyAddress": "Kopēt adresi",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Nosūti šo draugiem",
   "copyMessage": "Kopēt ziņojumu",
-  "note": "Viņiem vajag Counter-Strike no Steam. Izvēlies, kā viņi pieslēgsies.",
-  "noteServer": "Draugi pievienojas serverim {{name}}. Viņiem vajag Counter-Strike no Steam. Izvēlies, kā viņi pieslēgsies.",
+  "note": "Viņiem vajag savu Counter-Strike kopiju. Izvēlies, kā viņi pieslēgsies.",
+  "noteServer": "Draugi pievienojas serverim {{name}}. Viņiem vajag savu Counter-Strike kopiju. Izvēlies, kā viņi pieslēgsies.",
   "lanOnly": "Šis serveris ielaiž tikai cilvēkus no tava tīkla. Lai to izmantotu, sadaļā „Kas var pievienoties” izvēlies „Ikviens ar adresi” vai „Steam sarakstā”, tad saglabā.",
   "how": "Kā draugi pieslēdzas",
   "cantGetIn": "Draugi netiek iekšā? <link>Ko pārbaudīt</link>.",
