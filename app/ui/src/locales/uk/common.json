@@ -179,5 +179,9 @@
   "charsLeft_one": "Залишився {{count}} байт",
   "charsLeft_few": "Залишилося {{count}} байти",
   "charsLeft_many": "Залишилося {{count}} байтів",
-  "charsLeft_other": "Залишилося {{count}} байта"
+  "charsLeft_other": "Залишилося {{count}} байта",
+  "optionsInfo": {
+    "label": "{{name}}: що означає кожен варіант",
+    "current": "Вибрано"
+  }
 }

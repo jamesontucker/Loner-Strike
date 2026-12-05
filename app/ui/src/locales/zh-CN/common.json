@@ -176,5 +176,9 @@
   "listLastSep": "和",
   "quoted": "“{{text}}”",
   "sentenceSep": "。",
-  "charsLeft_other": "还剩 {{count}} 字节"
+  "charsLeft_other": "还剩 {{count}} 字节",
+  "optionsInfo": {
+    "label": "{{name}}：每个选项是什么意思",
+    "current": "已选"
+  }
 }

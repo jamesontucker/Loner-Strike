@@ -179,5 +179,9 @@
   "charsLeft_one": "Został {{count}} bajt",
   "charsLeft_few": "Zostały {{count}} bajty",
   "charsLeft_many": "Zostało {{count}} bajtów",
-  "charsLeft_other": "Zostało {{count}} bajta"
+  "charsLeft_other": "Zostało {{count}} bajta",
+  "optionsInfo": {
+    "label": "{{name}}: co oznacza każda opcja",
+    "current": "Wybrane"
+  }
 }
