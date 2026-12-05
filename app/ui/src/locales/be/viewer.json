@@ -1,0 +1,21 @@
+{
+  "anglesWatched": "Куты, якія пасуць",
+  "sees": "Бачыць",
+  "corners": "Куты",
+  "areas_one": "{{count}} зона",
+  "areas_few": "{{count}} зоны",
+  "areas_many": "{{count}} зон",
+  "areas_other": "{{count}} зоны",
+  "hp": "{{name}} · {{hp}} HP",
+  "likeGameLightColors": "Як у гульні: святло, колеры, неба, вада і празрыстыя часткі так, як іх малюе Counter-Strike, з уласнымі наладамі яркасці і гамы тваёй гульні. «Ярка»: тое ж самае, але святлей, каб зазіраць у цёмныя куты.",
+  "look": "Выгляд",
+  "openAround": "Прастора вакол",
+  "reading": "Чытанне мапы {{map}}…",
+  "preparedNewerLonerStrike": "Гэта падрыхтавана навейшай версіяй Loner-Strike. Абнаві праграму, каб паглядзець.",
+  "unitsAverage": "{{round}} юн. у сярэднім",
+  "damagedMap": "Не ўдалося прачытаць 3D-даныя гэтай мапы. Магчыма, файл мапы пашкоджаны.",
+  "navArea": "Nav-зона {{id}}",
+  "navAreaPlace": "Nav-зона {{id}} · {{place}}",
+  "lookGame": "Як у гульні",
+  "lookBright": "Ярка"
+}
