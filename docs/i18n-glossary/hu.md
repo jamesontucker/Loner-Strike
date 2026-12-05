@@ -416,3 +416,38 @@ Backups & defaults „Mentések és alapértelmezések”, Run full setup „Tel
 Copy diagnostics „Diagnosztika másolása”, Use on your phone „Használat telefonon”, My plugins
 „Pluginjaim”, Website, downloads & Discord „Weboldal, letöltések és Discord”, Security and health
 „Biztonság és állapot”, AI & voice „MI és hang”.
+
+## Tool names and more settled terms (2026-12-04)
+
+| English | Hungarian |
+|---|---|
+| Map editor / Map doctor / Map simulator / Map viewer | Pályaszerkesztő / Pályadoktor / Pályaszimulátor / Pályanéző |
+| Radar maker / Spray maker / Sprite maker / Nav fixer | Radarkészítő / Spraykészítő / Sprite-készítő / Nav-javító |
+| Bot people / Textures & models | Botemberek / Textúrák és modellek |
+| My library (sidebar group) | Gyűjteményem |
+| My mode (Studio panel) / Your modes | Saját mód / Módjaid |
+| creature (Creature Studio) | lény, pl. lények |
+| prefab / snippet / library item | prefab / snippet / könyvtárelem |
+| Details (panel) | Részletek |
+| Timeline / Custom Event (in sentences) | idővonal / egyéni esemény (lowercase mid-sentence) |
+| map marker / map kit / mode map kit | pályajelölő / pályakészlet / mód-pályakészlet |
+| place name (nav) / area (nav) | helynév / terület |
+| hint (bot map mark) | jelölés |
+| leak line | leakvonal |
+| cover card (community) | borítókártya |
+| playtest | tesztjáték |
+| report (simulation) | jelentés |
+| bot-minute | botperc |
+| unit (map) | egység |
+| face (brush) | lap |
+| corner / vertex | csúcs |
+| busy “Working…” | Feldolgozás… |
+| Undone. / Done. | Visszavonva. / Kész. |
+| Lost track of X | Elvesztettük a(z) X nyomát. |
+| Couldn't reach the app. | Nem sikerült elérni az appot. |
+| Try again (button) | Újra |
+| … isn't there any more | … már nincs meg |
+
+Inserted names: „Pálya: {{map}}”, „{{name}} eltávolítása…” (the action noun after a name needs no
+suffix on the name), „Eltávolítod: {{name}}?”, „a(z) {{name}} szerveren”. Never „{{name}}-t”,
+„{{map}}-on”, „{{version}}-s”.
