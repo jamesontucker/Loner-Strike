@@ -83,7 +83,7 @@
     "sh_maxbinds": "Mitu klahviga käivitatava jõuga kangelast iga mängija valida saab. Ülejäänud kangelased töötavad ise.",
     "gm_botlang": "Mis keeles botid chatis kirjutavad ja aru saavad. „Sama mis rakendus“ järgib rakenduse keelt (dedikeeritud server kasutab enda oma). Bot vastab sulle keeles, milles kirjutad, kui ta seda räägib, muidu oma keeles, aeg-ajalt katkises inglise keeles.",
     "gm_botlang_mix": "Osa botte on mujalt, nagu päris segases pubiserveris: nad chativad oma keeles ja mõned saavad inglise keelega hakkama.",
-    "gm_botlang_other": "Mis keelt mujalt tulnud botid räägivad. „Suvaline“ segab keeli, umbes pooled inglise keeles."
+    "gm_botlang_other": "Mis keelt mujalt tulnud botid räägivad. „Suvaline“ segab keeli, umbes pooled räägivad inglise keelt."
   },
   "thisMode": "see režiim",
   "savedFor": "Salvestatud režiimile {{mode}}.",

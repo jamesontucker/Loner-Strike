@@ -393,7 +393,7 @@
     }
   },
   "gm_botlang": {
-    "name": "Taal van bots",
+    "name": "Taal van de bots",
     "options": {
       "0": "Zelfde als de app",
       "1": "Engels",
@@ -413,7 +413,7 @@
     "options": {
       "0": "Geen",
       "1": "Een paar",
-      "2": "Wat",
+      "2": "Een aantal",
       "3": "Veel",
       "4": "De helft"
     }

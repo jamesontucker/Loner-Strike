@@ -83,7 +83,7 @@
     "sh_maxbinds": "Hur många hjältar med en kraft som utlöses med en tangent varje spelare kan välja. Resten av hjältarna fungerar av sig själva.",
     "gm_botlang": "Vad bottarna skriver och förstår i chatten. ”Samma som appen” följer språket appen är inställd på (en dedikerad server använder sitt eget). En bot svarar dig på språket du skriver på om den kan det, annars på sitt eget, ibland på knackig engelska.",
     "gm_botlang_mix": "En andel bottar från annat håll, som på en riktig blandad pubserver: de chattar på sitt eget språk och några klarar sig på engelska.",
-    "gm_botlang_other": "Vilket språk bottarna från annat håll pratar. ”Valfritt” blandar språk, ungefär hälften engelska."
+    "gm_botlang_other": "Vilket språk bottarna från annat håll pratar. ”Alla” blandar språk, ungefär hälften engelska."
   },
   "thisMode": "det här läget",
   "savedFor": "Sparat för {{mode}}.",
