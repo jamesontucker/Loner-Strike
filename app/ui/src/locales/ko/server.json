@@ -13,7 +13,7 @@
     "noGameFound": "게임을 찾지 못했어요.",
     "noGameRunning": "실행 중인 게임이 없어요.",
     "someoneSteamidAlreadyList": "이 SteamID는 이미 목록에 있어요.",
-    "supportersCanHonoredYour": "서버를 인증하면(‘공동 관리 › Loner-Strike 역할’) 서버에서 후원자를 우대할 수 있어요.",
+    "supportersCanHonoredYour": "서버를 등록하면(‘공동 관리 › Loner-Strike 역할’) 서버에서 후원자를 우대할 수 있어요.",
     "supportersOnALinuxServer": "Linux 서버의 후원자는 그 서버의 공동 관리 서비스에서 가져와요.",
     "thatEndDateIsntA": "종료 날짜가 올바른 날짜가 아니에요.",
     "thatHasCharactersTheGames": "게임 콘솔이 받을 수 없는 문자가 들어 있어요.",
@@ -202,16 +202,16 @@
   "control": {
     "agent": {
       "couldntMakeSharedControlsFolder": "서버에 공동 관리 폴더를 만들지 못했어요 ({{details}}).",
-      "couldntRemoveClaimServer": "서버에서 소유 인증을 제거하지 못했어요 ({{details}}).",
-      "couldntSaveClaimServer": "서버에 소유 인증을 저장하지 못했어요 ({{details}}).",
+      "couldntRemoveClaimServer": "서버에서 등록을 제거하지 못했어요 ({{details}}).",
+      "couldntSaveClaimServer": "서버에 등록을 저장하지 못했어요 ({{details}}).",
       "couldntSaveSharedControlsSettings": "서버에 공동 관리 설정을 저장하지 못했어요 ({{details}}).",
       "couldntSetUpSharedControl": "서버에 공동 관리를 설정하지 못했어요 ({{reason}}).",
       "serverIsntLinuxMachine": "이 서버는 Linux 머신에 있지 않아요.",
       "sharedControlServerServers": "서버 측 공동 관리는 Linux 머신에 있는 서버용이에요.",
-      "thatIsntAClaimToken": "소유 인증 토큰이 아니에요.",
+      "thatIsntAClaimToken": "등록 토큰이 아니에요.",
       "theAppsCopyOfLs": "앱에 있는 ls-control의 체크섬이 맞지 않아요. 앱을 재설치하면 해결돼요."
     },
-    "applicantsSteamIDIsntOne": "신청자의 SteamID는 초대에 담을 수 없는 형식이에요.",
+    "applicantsSteamIDIsntOne": "지원자의 SteamID는 초대에 담을 수 없는 형식이에요.",
     "bothYouNeedSame": "서버를 공유하려면 두 사람 모두 같은 Loner-Strike 버전(앞의 두 숫자)이어야 해요. 소유자 버전: {{version}}.",
     "changeCantUndone": "이 변경은 되돌릴 수 없어요.",
     "changeIsntLogAny": "이 변경은 더 이상 기록에 없어요.",
@@ -601,12 +601,12 @@
   },
   "phone": {
     "noNetwork": "이 컴퓨터는 지금 네트워크에 연결돼 있지 않아요.",
-    "portBusy": "다른 프로그램(Loner-Strike가 하나 더 켜져 있을 수도 있어요)이 포트 {{port}}를 쓰고 있어요. 그 프로그램을 끈 다음 ‘휴대폰 접속’을 껐다가 다시 켜세요."
+    "portBusy": "다른 프로그램(Loner-Strike가 하나 더 켜져 있을 수도 있어요)이 포트 {{port}}를 쓰고 있어요. 그 프로그램을 끈 다음 ‘휴대폰 접근’을 껐다가 다시 켜세요."
   },
   "playvoice": {
-    "couldntSaveKey": "userconfig.cfg에 무전 키를 저장하지 못했어요 ({{reason}}).",
+    "couldntSaveKey": "userconfig.cfg에 누르고 말하기 키를 저장하지 못했어요 ({{reason}}).",
     "didntStart": "음성이 시작되지 않았어요 ({{reason}}).",
-    "keyCantBeBound": "게임에서 그 키를 무전 키로 쓸 수 없어요. 다른 키를 고르세요.",
+    "keyCantBeBound": "게임에서 그 키를 누르고 말하기 키로 쓸 수 없어요. 다른 키를 고르세요.",
     "keyTaken": "이미 쓰는 키예요 (사격 또는 Loner-Strike 메뉴). 다른 키를 고르세요.",
     "noProgram": "이 Loner-Strike에는 음성 프로그램이 없어요. 앱을 재설치하면 해결돼요.",
     "stopped": "음성이 멈췄어요 ({{reason}})."
@@ -662,12 +662,12 @@
     "theLogUpkeepDidntRun": "로그 정리 작업이 실행되지 않았어요 ({{details}})."
   },
   "roles": {
-    "applicationIsntServerAny": "그 신청은 더 이상 이 서버에 해당하지 않아요.",
-    "claimServerFirstShared": "먼저 이 서버를 소유 인증하세요(‘공동 관리 › Loner-Strike 역할’). 그러면 여기서 후원자를 우대할 수 있어요.",
+    "applicationIsntServerAny": "그 지원서는 더 이상 이 서버에 해당하지 않아요.",
+    "claimServerFirstShared": "먼저 이 서버를 등록하세요(‘공동 관리 › Loner-Strike 역할’). 그러면 여기서 후원자를 우대할 수 있어요.",
     "couldntReachLonerStrikes": "Loner-Strike 목록 서비스에 연결하지 못했어요. 인터넷 연결을 확인하세요.",
-    "couldntSaveTheClaim": "소유 인증을 저장하지 못했어요 ({{reason}}).",
+    "couldntSaveTheClaim": "등록을 저장하지 못했어요 ({{reason}}).",
     "helpersReachLinuxServer": "도우미는 Linux 서버의 상태 서비스를 통해 접속해요. 먼저 서버의 ‘웹사이트, 다운로드 & Discord’ 탭에서 설정하세요.",
-    "isntApplication": "신청이 아니에요.",
+    "isntApplication": "지원서가 아니에요.",
     "isntOneYourServers": "내 서버가 아니에요.",
     "listServiceSentSomething": "목록 서비스가 예상치 못한 응답을 보냈어요. 다시 시도하세요.",
     "serverDidntAnswerConsole": "서버가 콘솔에서 응답하지 않았어요. 실행 중인가요?",
