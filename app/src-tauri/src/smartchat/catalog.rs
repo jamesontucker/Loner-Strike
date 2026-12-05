@@ -72,6 +72,9 @@ pub struct Model {
     pub fmt: u32,
     /// The confidence an order it writes needs (gm_ai_model_order_p)
     pub order_p: f32,
+    /// The languages it writes well enough to answer in (gm_ai_model_langs, app language codes);
+    /// bots speaking any other language keep their written lines
+    pub langs: &'static [&'static str],
     /// For test builds: an environment variable naming a local .gguf (or a folder holding one)
     /// used instead of the download, so a model can be tried before it's uploaded
     pub local_env: Option<&'static str>,
@@ -95,41 +98,46 @@ pub const MODELS: &[Model] = &[
         tier: Tier::Light,
         fmt: 8,
         order_p: 0.7,
+        langs: &["en"],
         local_env: None,
     },
-    // Light (run 9b). TODO release: upload to the mirror, put its URL here (the sha256 is the file's).
-    // Once it has a URL it replaces run 8 as Light (the newest offered model of a tier is used).
+    // Light (run 11, multilingual; English as run 9b). TODO release: upload to the mirror, put its
+    // URL here (the sha256 is the file's). Once it has a URL it replaces run 8 as Light (the newest
+    // offered model of a tier is used). Only English is listed: its other languages aren't at the
+    // English bar yet (train-run11.md).
     Model {
-        id: "loner-chatty-light-9",
+        id: "loner-chatty-light-11",
         name: "Loner-Strike Conversation Light",
         size: 547_308_064,
         speed: "Fast",
         good_at: "Fast, works on most PCs.",
-        credit: "Loner-Strike's fine-tune (run 9b) of Qwen3.5 0.8B by Alibaba Cloud, Apache 2.0.",
+        credit: "Loner-Strike's fine-tune (run 11) of Qwen3.5 0.8B by Alibaba Cloud, Apache 2.0.",
         page: "https://huggingface.co/Qwen/Qwen3.5-0.8B",
-        url: NOT_UPLOADED, // "https://dl.lonerstrike.com/models/loner-chatty-run9b-dpo150-Q4_K_M.gguf"
-        sha256: "42779c32b9b5bd5b893afb3df3503fef265299ff3c0e40e4b04eacebf17886a5",
+        url: NOT_UPLOADED, // "https://dl.lonerstrike.com/models/loner-chatty-run11-light-dpo150-Q4_K_M.gguf"
+        sha256: "6655d2b986627b20f07ff977d542b624f2d8330f08524bb4901533d663f7d703",
         mode: PromptMode::Trained,
         tier: Tier::Light,
         fmt: 9,
         order_p: 0.8,
+        langs: &["en"],
         local_env: Some("LONER_STRIKE_AI_LIGHT_DIR"),
     },
-    // Full (run 10). TODO release: upload to the mirror and put its URL here.
+    // Full (run 11, multilingual). TODO release: upload to the mirror and put its URL here.
     Model {
-        id: "loner-chatty-full-10",
+        id: "loner-chatty-full-11",
         name: "Loner-Strike Conversation Full",
         size: 1_322_975_776,
         speed: "Medium",
         good_at: "Better stories and conversation, needs a strong PC.",
-        credit: "Loner-Strike's fine-tune (run 10) of Qwen3.5 2B by Alibaba Cloud, Apache 2.0.",
+        credit: "Loner-Strike's fine-tune (run 11) of Qwen3.5 2B by Alibaba Cloud, Apache 2.0.",
         page: "https://huggingface.co/Qwen/Qwen3.5-2B",
-        url: NOT_UPLOADED, // "https://dl.lonerstrike.com/models/loner-chatty-run10-dpo150-Q4_K_M.gguf"
-        sha256: "c7fab55dc3fbd07c71ba3e66f22c1c953cf2f196e846f57f8d2495153b0c02ab",
+        url: NOT_UPLOADED, // "https://dl.lonerstrike.com/models/loner-chatty-run11-full-dpo150-Q4_K_M.gguf"
+        sha256: "f144b2edd5ec453d053a2c80ff31393643b6811b5a7302b7d4fa703b843b6c93",
         mode: PromptMode::Trained,
         tier: Tier::Full,
         fmt: 9,
         order_p: 0.8,
+        langs: &["en", "zh-CN", "es", "pt-BR"],
         local_env: Some("LONER_STRIKE_AI_FULL_DIR"),
     },
 ];
@@ -312,6 +320,11 @@ mod tests {
                 // one not uploaded yet has no URL, and only a test build's local file offers it
                 assert!(m.url != NOT_UPLOADED || m.local_env.is_some(), "{} has no URL and no local file", m.id);
                 assert!([8, 9].contains(&m.fmt) && m.order_p > 0.5 && m.order_p < 1.0, "{}", m.id);
+                // English always; the others the plugin knows (ls_botlang.inc's codes as the app writes them)
+                assert!(m.langs.first() == Some(&"en"), "{}", m.id);
+                for l in m.langs {
+                    assert!(["en", "de", "es", "lv", "pl", "pt-BR", "ru", "tr", "uk", "zh-CN"].contains(l), "{} {l}", m.id);
+                }
                 assert!(m.page.starts_with("https://huggingface.co/"), "{}", m.page);
                 assert!(["Fast", "Medium", "Slower"].contains(&m.speed));
                 for s in [m.name, m.good_at, m.credit] {
@@ -345,7 +358,7 @@ mod tests {
         // Light always has a model; the shipped default stays run 8 until the newer ones have URLs
         let light = for_tier(Tier::Light, true).expect("an uploaded Light");
         assert!(light.uploaded() && light.tier == Tier::Light);
-        if !model("loner-chatty-light-9").unwrap().uploaded() && std::env::var_os("LONER_STRIKE_AI_LIGHT_DIR").is_none() {
+        if !model("loner-chatty-light-11").unwrap().uploaded() && std::env::var_os("LONER_STRIKE_AI_LIGHT_DIR").is_none() {
             assert_eq!(trained().id, "loner-chatty-8");
         }
         for m in MODELS.iter().filter(|m| m.tier == Tier::Full) {

@@ -190,7 +190,7 @@ fi
 systemctl is-active --quiet {server} || sudo systemctl stop {u}
 # (the game reads it at every map start)
 mkdir -p "$(dirname "$HOME/{cfg}")"
-printf 'gm_ai_model_fmt {fmt}\ngm_ai_model_order_p {order_p}\ngm_ai_model_slots {slots}\ngm_ai_model_warm_gap %s\ngm_ai_model "127.0.0.1:{port}"\n' "$GAP" > "$HOME/{cfg}"
+printf 'gm_ai_model_fmt {fmt}\ngm_ai_model_order_p {order_p}\ngm_ai_model_langs "{langs}"\ngm_ai_model_slots {slots}\ngm_ai_model_warm_gap %s\ngm_ai_model "127.0.0.1:{port}"\n' "$GAP" > "$HOME/{cfg}"
 echo "@@STEP ready"
 "#,
         dir = DIR,
@@ -200,6 +200,7 @@ echo "@@STEP ready"
         full_threads = if m.tier == catalog::Tier::Full { FULL_THREADS_SH } else { "" },
         fmt = m.fmt,
         order_p = m.order_p,
+        langs = m.langs.join(" "),
         file = format!("{}.gguf", m.id),
         sha = m.sha256,
         url = m.url,
@@ -649,11 +650,11 @@ mod tests {
         e.chatty.model = Some("full".into());
         let m = model_for(&e);
         let on = remote_sh(&e, true);
-        assert!(on.contains(m.sha256) && on.contains(&format!("gm_ai_model_fmt {}\\ngm_ai_model_order_p {}", m.fmt, m.order_p)), "{on}");
+        assert!(on.contains(m.sha256) && on.contains(&format!("gm_ai_model_fmt {}\\ngm_ai_model_order_p {}\\ngm_ai_model_langs \"{}\"", m.fmt, m.order_p, m.langs.join(" "))), "{on}");
         if m.tier == catalog::Tier::Full {
             assert!(on.contains(FULL_THREADS_SH) && on.contains(&format!("MemoryMax={}M", 1700 + 70 * 10)));
         } else {
-            assert!(!catalog::model("loner-chatty-full-10").unwrap().uploaded());
+            assert!(!catalog::model("loner-chatty-full-11").unwrap().uploaded());
             assert!(!on.contains(FULL_THREADS_SH) && on.contains(&format!("MemoryMax={}M", 900 + 70 * 10)));
         }
         // an old servers.json without the field still loads, and saves without it
