@@ -1,0 +1,140 @@
+{
+  "post": {
+    "couldntReachTheApp": "Қолданбаға қосылу мүмкін болмады."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "Қызмет {{port}} портына көшті. Cloudflare ішінде hostname-ді http://localhost:{{port}} мекенжайына бағытта.",
+    "theServiceIsUpdated": "Қызмет жаңартылды",
+    "theServiceIsSetUp": "Қызмет бапталды. HTTPS сертификатына бір минуттай кетуі мүмкін.",
+    "theServiceIsSetUp2": "Қызмет бапталды",
+    "updatingTheServiceOn": "Қызмет жаңартылуда: {{name}}…",
+    "settingUpTheServiceOn": "Қызмет бапталуда: {{name}}…",
+    "turnOffTheServiceFast": "Қызметті өшіресің бе? Жылдам жүктеулер, Discord хабарлары және көмекшілерге «Ортақ басқару» да жұмыс істемей қалады.",
+    "turnItOff": "Өшіру",
+    "theServiceIsOffYour": "Қызмет өшірулі. Басқа өзгерістерің әлі сақталмаған.",
+    "theServiceIsOff": "Қызмет өшірулі",
+    "turningOffTheServiceOn": "Қызмет өшірілуде: {{name}}…",
+    "settingUp": "Бапталуда",
+    "turningOff": "Өшірілуде",
+    "notAnswering": "Жауап бермейді",
+    "aSmallServiceOnThe": "Сервердегі шағын қызмет. Жалғыз өзі Discord-қа кім ойнап жатқанын жазады. Өзіңе тиесілі доменде мекенжай болса, ойыншыларға жылдам жүктеулер береді, компьютерің өшірулі кезде көмекшілерге «Ортақ басқаруды» қолдануға мүмкіндік береді және сайтыңа сервердің атауын, картасын және ойыншыларын хабарлайды.",
+    "cantReachTheAppShowing": "Қолданбаға қосылу мүмкін емес. Оның соңғы хабарлағаны көрсетілуде.",
+    "service": "Қызмет",
+    "itsOffFillInThe": "Ол өшірулі. Баптауларды толтырып, «Орнату» бас.",
+    "runningOnTheServerIt": "Серверде жұмыс істеп тұр. Discord хабарларын жібереді. Жылдам жүктеулер, көмекшілерге «Ортақ басқару» және сайтың үшін мекенжай қос.",
+    "game": "Ойын",
+    "thePageWorksTheGame": "Бет жұмыс істейді. Ойын сервері дәл қазір оған жауап бермей тұр, сондықтан сайтың оны офлайн деп көрсетеді.",
+    "statusPageAddress": "Күй бетінің мекенжайы",
+    "visitCounterAddress": "Кіру санауышының мекенжайы",
+    "fastDownloads": "Жылдам жүктеулер",
+    "pasteTheStatusPageAddress": "Күй бетінің мекенжайын сайтың сұраған жерге қой.",
+    "checkedFromThisComputerEvery": "Осы компьютерден әр 15 секунд сайын тексеріледі.",
+    "turnOff": "Өшіру",
+    "settings": "Баптаулар",
+    "discord": "Discord",
+    "keepsAMessageInA": "Арнадағы хабарды кім ойнап жатқанымен жаңартып отырады және адамдар ойнауға келгенде, сағатына ең көбі бір рет, жазады. Мекенжайсыз жұмыс істейді. {{hookHowto}}",
+    "setAPublicAddressFor": "Хабарлар қалай кіру керегін айта алуы үшін алдымен <TabLink>Кім кіре алады</TabLink> бөлімінде серверге ашық мекенжай қой.",
+    "liveStatusMessage": "Тікелей күй хабары",
+    "theChannelForTheLive": "тікелей хабарға арналған арна",
+    "whenPeopleComeOn": "Адамдар келгенде",
+    "theChannelPeopleChatIn": "адамдар сөйлесетін арна",
+    "address": "Мекенжай",
+    "aNameOnADomain": "Өзіңе тиесілі доменде, ойыншылар қосылатын мекенжайдан бөлек атау. Тек Discord хабарлары керек болса, бос қалдыр.",
+    "neededForFastDownloadsShared": "Жылдам жүктеулер, көмекшілерге «Ортақ басқару» және сайтың үшін керек. Discord үшін керек емес.",
+    "howItsReached": "Қалай қолжетімді",
+    "itsOwnHttpsCaddy": "Өз HTTPS-і (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare мекенжайды серверге туннель арқылы жеткізеді, сондықтан ешбір порт ашылмайды.",
+    "theServerAnswersOnIts": "Сервер тегін HTTPS сертификатымен өзі жауап береді. TCP 80 және 443 порттарын ашады.",
+    "theAppOpensTcp80": "Қолданба машинада TCP 80 мен 443 ашады. Провайдеріңнің өз брандмауэрі болса (мысалы, Hetzner Cloud Firewall), онда да TCP 80 мен 443 рұқсат ет. Атау серверге бағытталған соң Caddy сертификатты өзі алады.",
+    "usingTheCloudflareTunnelAlready": "Бұл машинадағы бар Cloudflare Tunnel қолданылуда.",
+    "inCloudflareTheTunnelsPublic": "Cloudflare ішінде туннельдің {{domain}} public hostname-і <code>{{service}}</code> мекенжайына бағытталуы керек.",
+    "theresACloudflareTunnelOn": "Бұл машинада Cloudflare Tunnel бар, бірақ жұмыс істемей тұр. Оны SSH арқылы sudo systemctl start cloudflared командасымен қайта іске қос немесе жаңасын жасау үшін төменге токен қой.",
+    "inCloudflareOpenZeroTrust": "Cloudflare ішінде Zero Trust, содан соң Networks, содан соң Tunnels ашып, Cloudflared түріндегі туннель жаса.",
+    "addAPublicHostnameWith": "Public hostname қос: {{domain}}, қызметі <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "Install connector бетінде токенді (cloudflared service install кейінгі ұзын мәтін) көшіріп, осында қой.",
+    "tunnelToken": "Туннель токені",
+    "keptOnThisComputerAnd": "Осы компьютерде және серверде сақталады, тек олардың әкімшілері оқи алады. Сақталған соң қайта көрсетілмейді.",
+    "saved": "Сақталды",
+    "pasteTheToken": "Токенді қой",
+    "playersGetMissingMapsSounds": "Ойыншылар жетіспейтін карталарды, дыбыстар мен модельдерді ойыннан баяу емес, осы жерден бірнеше секундта алады. Сервердің жүктеу мекенжайын сен үшін қояды",
+    "playersGetMissingMapsSounds2": "Ойыншылар жетіспейтін карталарды, дыбыстар мен модельдерді ойыннан баяу емес, бірнеше секундта алады. Алдымен жоғарыда мекенжай енгіз",
+    "sitesThatMayShowIt": "Оны көрсете алатын сайттар (міндетті емес)",
+    "yourSitesAddressBrowsersOnly": "Сайтыңның мекенжайы. Браузерлер сервердің тікелей күйін тек осы сайттарға оқытады. Әр жолға біреу.",
+    "enterAnAddressAboveFirst": "Алдымен жоғарыда мекенжай енгіз",
+    "sitesThatMayShowIt2": "Оны көрсете алатын сайттар",
+    "onlyForShowingTheServers": "Тек сервердің атауын, картасын және ойыншыларын өз сайтыңда көрсету үшін. Сайтың болмаса, бос қалдыр.",
+    "visitCounterCountsEachVisit": "Кіру санауышы<span>Сайтыңа әр кіруді санайды. Мекенжай сақтамайды және cookie қоймайды. Жоғарыда сайт керек</span>",
+    "visitCounter": "Кіру санауышы",
+    "savedTokensAndLinksShow": "Сақталған токендер мен сілтемелер Loner-Strike жұмыс істеп тұрған компьютерде көрінеді. Мұнда оларды ауыстыра аласың.",
+    "saveAndUpdate": "Сақтап, жаңарту",
+    "install": "Орнату",
+    "updatingTheService": "Қызмет жаңартылуда…",
+    "settingUpTheService": "Қызмет бапталуда…",
+    "unsavedChanges": "Сақталмаған өзгерістер",
+    "settingUpInstalls": "Алғашқы рет {{name}} орнатылып жатқанда баптау бір-екі минут алуы мүмкін.",
+    "playingOn": "{{name}}, {{map}} картасында {{max_players}} ішінен {{players}} ойнап жатыр",
+    "playingOnBots_one": "{{name}}, {{map}} картасында {{max_players}} ішінен {{players}} ойнап жатыр ({{count}} бот)",
+    "playingOnBots_other": "{{name}}, {{map}} картасында {{max_players}} ішінен {{players}} ойнап жатыр ({{count}} бот)",
+    "yourAddress": "сенің мекенжайың",
+    "running": "Жұмыс істеп тұр",
+    "off": "Өшірулі",
+    "turningOffBusy": "Өшірілуде…",
+    "settingUpInstallsService": "Алғашқы рет қызмет орнатылып жатқанда баптау бір-екі минут алуы мүмкін.",
+    "dnsRecordAt": "{{domain}} үшін DNS жазбасын қос: A түрі, {{ip}} мекенжайына бағытталған. Cloudflare болса, сұр бұлтты (DNS only) немесе SSL/TLS режимі Full болатын қызғылт сары бұлтты қолдан.",
+    "dnsRecordAtServer": "{{domain}} үшін DNS жазбасын қос: A түрі, сервердің IP мекенжайына бағытталған. Cloudflare болса, сұр бұлтты (DNS only) немесе SSL/TLS режимі Full болатын қызғылт сары бұлтты қолдан.",
+    "pasteStatusAndCounter": "Күй бетінің мекенжайын сайтың сұраған жерге қой. Санауыш мекенжайы кіру санауышын сұрайтын жерге барады."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Сақтағанда жойылады",
+    "saved": "Сақталды",
+    "webhookUrlFor": "Вебхук URL: {{what}}",
+    "keep": "Қалдыру",
+    "remove": "Жою"
+  },
+  "secretInput": {
+    "hide": "Жасыру",
+    "show": "Көрсету"
+  },
+  "portNote": {
+    "portInUse": "Бұл машинада {{usualPort}} порты бос емес, сондықтан бұл сервер {{port}} портын қолданады. Cloudflare ішінде <code>http://localhost:{{port}}</code> қолдан."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Cloudflare Pages алдын ала қарауларын қосу",
+    "pagesProjectName": "Pages жобасының атауы",
+    "add": "Қосу",
+    "cancel": "Болдырмау"
+  },
+  "health": {
+    "sharedControl": "Ортақ басқару",
+    "fastDownloads": "Жылдам жүктеулер",
+    "discordLiveMessage": "Discord тікелей хабары",
+    "discordPosts": "Discord жазбалары",
+    "checkingTheRestFromOutside": "Қалғаны сырттан тексерілуде…",
+    "working": "Жұмыс істейді",
+    "notWorking": "Жұмыс істемейді: {{why}}",
+    "checkAgain": "Қайта тексеру",
+    "checking": "Тексерілуде…"
+  },
+  "copyRow": {
+    "copied": "Көшірілді",
+    "couldntCopySelectTheText": "Көшіру мүмкін болмады. Оның орнына мәтінді белгіле.",
+    "copy": "Көшіру"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Осы компьютерде және серверде сақталады, тек олардың әкімшілері оқи алады. Сақталған соң қайта көрсетілмейді."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Сайт, жүктеулер және Discord"
+  },
+  "secretShow": {
+    "token": "Туннель токенін көрсету",
+    "live": "Тікелей күй хабарын көрсету",
+    "busy": "«Адамдар келгенде» көрсету"
+  },
+  "secretHide": {
+    "token": "Туннель токенін жасыру",
+    "live": "Тікелей күй хабарын жасыру",
+    "busy": "«Адамдар келгенде» жасыру"
+  }
+}
