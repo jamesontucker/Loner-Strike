@@ -392,6 +392,48 @@
       "3": "Uvijek"
     }
   },
+  "gm_botlang": {
+    "name": "Jezik botova",
+    "options": {
+      "0": "Isto kao aplikacija",
+      "1": "Engleski",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
+  "gm_botlang_mix": {
+    "name": "Botovi odnekud drugdje",
+    "options": {
+      "0": "Nijedan",
+      "1": "Nekoliko",
+      "2": "Neki",
+      "3": "Mnogo",
+      "4": "Pola"
+    }
+  },
+  "gm_botlang_other": {
+    "name": "Njihov jezik",
+    "options": {
+      "0": "Engleski",
+      "1": "Bilo koji",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
   "gm_clans": {
     "name": "Klanovi se drže zajedno",
     "options": {

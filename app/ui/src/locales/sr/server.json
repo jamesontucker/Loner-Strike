@@ -1860,6 +1860,7 @@
     "stillSettingUp": "Glas se još podešava na serveru. Sačekaj da se to završi.",
     "theVoiceProgramDidntArrive": "Program za glas nije stigao ceo na server ({{details}}). Pokušaj ponovo.",
     "turnOffFailed": "Isključivanje glasa na serveru nije uspelo ({{reason}}). Pokušaj ponovo; ako i dalje ne uspeva, proveri panel „Bezbednost i stanje“ servera.",
+    "unknownLanguage": "Glasovne komande ne znaju taj jezik.",
     "voiceDidntStartTryTurning": "Glas se nije pokrenuo ({{reason}}). Probaj da ga isključiš i ponovo uključiš, ili ga ukloni i ponovo instaliraj.",
     "voiceOnALinuxServer": "Glas na Linux serveru se podešava sa njegove stranice."
   },

@@ -392,6 +392,48 @@
       "3": "Mereu"
     }
   },
+  "gm_botlang": {
+    "name": "Limba boților",
+    "options": {
+      "0": "La fel ca aplicația",
+      "1": "Engleză",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
+  "gm_botlang_mix": {
+    "name": "Boți din alte părți",
+    "options": {
+      "0": "Deloc",
+      "1": "Câțiva",
+      "2": "Unii",
+      "3": "Mulți",
+      "4": "Jumătate"
+    }
+  },
+  "gm_botlang_other": {
+    "name": "Limba lor",
+    "options": {
+      "0": "Engleză",
+      "1": "Oricare",
+      "2": "Deutsch",
+      "3": "Español",
+      "4": "Latviešu",
+      "5": "Polski",
+      "6": "Português (BR)",
+      "7": "Русский",
+      "8": "Türkçe",
+      "9": "Українська",
+      "10": "中文"
+    }
+  },
   "gm_clans": {
     "name": "Clanurile stau împreună",
     "options": {

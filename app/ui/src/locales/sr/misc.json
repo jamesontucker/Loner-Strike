@@ -248,7 +248,9 @@
       "models": "Preuzimanje modela na server… {{pct}}% od {{size}}",
       "start": "Pokretanje glasa na serveru…",
       "off": "Uklanjanje glasa sa servera…"
-    }
+    },
+    "outdated": "Glas na ovom serveru i dalje koristi jezik ili model govora izabran ranije.",
+    "update": "Ažuriraj server"
   },
   "playVoice": {
     "use": "Pričaj sa botovima",
@@ -290,6 +292,21 @@
     "askFirstPtt": "Push-to-talk stavlja bind tastera u tvoj userconfig.cfg.",
     "askInstall": "Prvo mu trebaju modeli za govor ({{size}}), instalirani jednom za ovaj računar i deljeni sa glasom tvojih servera.",
     "turnOn": "Uključi"
+  },
+  "voiceChoice": {
+    "language": "Jezik kojim govoriš",
+    "languageInfo": "Glasovne komande razumeju ovaj jezik. „Automatski“ prati jezik aplikacije. Zadaje se unapred, a ne pogađa za svaku rečenicu, jer pogađanje iz par reči često omane. Jedan izbor za tvoje igre i tvoje servere na ovom računaru; Linux server ga dobija kad se glas tamo podesi.",
+    "auto": "Automatski ({{name}})",
+    "asSaid": "Rečenice na ovom jeziku idu botovima onako kako ih izgovoriš.",
+    "model": "Model govora",
+    "base": "Base",
+    "small": "Small",
+    "baseInfo": "Brz: kratku rečenicu čuje za znatno manje od sekunde na većini računara, a i manje se preuzima. Pravi izbor za većinu igrača.",
+    "smallInfo": "Precizniji, naročito uz buku igre u pozadini i na jezicima koje Base često pogreši, ali oko tri puta sporiji i veći za preuzimanje. Za jake računare.",
+    "smallSlow": "Na ovom računaru Small može da čuje svaku rečenicu tek posle nekoliko sekundi. Base je brži.",
+    "recommended": "Preporučeno za ovaj računar",
+    "downloaded": "Preuzeto",
+    "notDownloaded": "Preuzima se kad ga izabereš"
   },
   "files": {
     "parts_one": "{{count}} deo",
