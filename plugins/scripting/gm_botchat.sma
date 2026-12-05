@@ -17913,6 +17913,12 @@ public cmd_selftest()
 		{ "ja", "踊って", "dance" },
 		{ "ja", "爆弾はどこ", "bomb" },
 		{ "ja", "爆弾設置までここにいて", "" },
+		{ "ko", "따라와", "follow me" },
+		{ "ko", "다들 점프해", "everyone" },
+		{ "ko", "2분 동안 엄호해", "cover me" },
+		{ "ko", "춤춰", "dance" },
+		{ "ko", "폭탄 어디", "bomb" },
+		{ "ko", "폭탄 설치할 때까지 여기서 기다려", "" },
 		{ "zh-CN", "大家2分钟跟我", "follow me" } }
 		static const Float:LS[] = { 0.0, 0.0, 120.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0,
 			0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0,
@@ -17922,6 +17928,7 @@ public cmd_selftest()
 			0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0,
 			0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 0.0,
 			0.0, 0.0, 120.0, 0.0, 0.0, 0.0, 0.0, 0.0, 120.0, 0.0, 0.0, 120.0, 0.0, 0.0, 120.0, 0.0, 0.0, -3.0,
+			0.0, 0.0, 120.0, 0.0, 0.0, -3.0,
 			120.0 }
 		for (new i = 0; i < sizeof LT; i++)
 		{
@@ -17949,11 +17956,11 @@ public cmd_selftest()
 			"az", "lambı ələ sal", "uz", "lamb ni maqta", "vi", "khịa lamb", "id", "puji lamb",
 			"mn", "lamb-ийг шоолоорой", "el", "πες κάτι καλό για τον lamb", "nl", "roast lamb eens", "sv", "säg något snällt om lamb",
 			"fi", "dissaa lambia", "et", "ütle midagi ilusat lambi kohta", "be", "падсмаж lamb", "ms", "cakap benda baik pasal lamb",
-			"fil", "asarin mo si lamb", "zh-TW", "誇獎一下 lamb", "ja", "lamb をいじって" }
+			"fil", "asarin mo si lamb", "zh-TW", "誇獎一下 lamb", "ja", "lamb をいじって", "ko", "lamb 칭찬해줘" }
 		static const NI[] = { I_ROAST, I_PRAISE, I_SHOOT, I_ROAST, I_ROAST, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_ROAST, I_ROAST, I_PRAISE,
 			I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE,
 			I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE, I_ROAST, I_PRAISE,
-			I_ROAST, I_PRAISE, I_ROAST }
+			I_ROAST, I_PRAISE, I_ROAST, I_PRAISE }
 		for (new i = 0; i < sizeof NI; i++)
 		{
 			new m[192], list[3], args[3], places[3][32], targets[3][4], ntargets[3]
@@ -17972,7 +17979,7 @@ public cmd_selftest()
 			"noapte bună", "чао на всички", "vidimo se", "ajde bok", "nashledanou", "dovidenia", "viszlát", "iki visiems",
 			"bonne nuit tout le monde", "ci vediamo", "adeus pessoal", "сау болыңдар", "hələlik", "xayr hammaga", "tạm biệt mọi người", "dadaah semua",
 			"баяртай", "τα λέμε παιδιά", "doei allemaal", "hejdå allihop", "hyvää yötä", "head aega kõigile", "бывайце ўсе", "selamat tinggal semua",
-			"paalam sa lahat", "大家再見", "またね" }
+			"paalam sa lahat", "大家再見", "またね", "다들 ㅂㅂ" }
 		for (new i = 0; i < sizeof BY; i++)
 		{
 			new m[192], sec[24]
