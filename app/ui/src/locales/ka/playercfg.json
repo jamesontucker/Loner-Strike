@@ -118,7 +118,7 @@
   "weapons": "იარაღი",
   "lastWeapon": "ბოლო იარაღი",
   "swapsWeaponBeforeQuick": "გადართავს წინა იარაღზე (quick switch).",
-  "awpQuickSwitch": "AWP quick switch",
+  "awpQuickSwitch": "AWP-ის სწრაფი გადართვა",
   "knifeStraightBackSkip": "დანა და მაშინვე უკან, რომ AWP-ის ნელი ჩამკეტი გამოტოვო. საუკეთესოდ მუშაობს ჩართული „იარაღის სწრაფი გადართვით“.",
   "dropWeapon": "იარაღის დაგდება",
   "use": "გამოყენება",

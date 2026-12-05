@@ -1270,7 +1270,7 @@
     "entity0IsTheWorld": "ენთითი 0 სამყაროა: ბრაშის ნომერიც მიუთითე.",
     "entityBrushEGEntity": "ენთითი, ბრაში (მაგ. „Entity 0, Brush 12“ ან „3 1“)",
     "brushOrEntityNumberE": "ბრაშის ან ენთითის ნომერი (მაგ. „12“ ან „entity 4“)",
-    "entity0Brush12": "Entity 0, Brush 12",
+    "entity0Brush12": "ენთითი 0, ბრაში 12",
     "pointEntitiesKeepTheirPlace": "წერტილოვანი ენთითები ადგილს და გასაღებებს ინარჩუნებს; ბრაშები ბრაშ-ენთითს ებმის.",
     "kindsOfEntity": "ენთითის სახეობები",
     "matchUpperLowerCase": "დიდი/პატარა ასოების გათვალისწინება",
