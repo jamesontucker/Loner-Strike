@@ -43,7 +43,7 @@ LETTERS = {
     "hu": set("őű"),
     "lt": set("ėįų"),
     "az": set("ə"),
-    "vi": set("ơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹđ"),
+    "vi": set("ơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ"),
 }
 # letters a language uses itself, though another set above has them (Lithuanian ą ę ū, Azerbaijani
 # ğ ı ş, Estonian and Vietnamese õ, Vietnamese ă ã, Croatian/Serbian/Polish ć, Slovak ľ ĺ...)
