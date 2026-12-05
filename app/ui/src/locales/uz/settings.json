@@ -128,7 +128,7 @@
     "note": "Hammasi bitta faylda: o‘yiningiz rejim sozlamalari, presetlar, adminlar, banlar, kartalar rotatsiyasi, o‘z plaginlaringiz va kartalaringiz, qaysi modlar o‘rnatilgani; barcha serverlar; va ilova sozlamalari. Qayta o‘rnatishdan keyin yoki boshqa kompyuterga ko‘chish uchun. Bitta serverning zaxira nusxasi o‘z sahifasida olinadi.",
     "toFile": "Faylga zaxira nusxa olish",
     "passwords": "Parollar faqat zaxira nusxani o‘z parolingiz bilan qulflasangiz qo‘shiladi.",
-    "everything": "Hammasining zaxira nusxasini olish",
+    "everything": "Hammasini zaxiralash",
     "justGame": "Faqat o‘yiningiz",
     "restore": "Zaxira nusxadan tiklash",
     "restoreNote": "Zaxira fayldagi hamma narsani yoki faqat siz tanlagan qismlarini qaytaradi.",
