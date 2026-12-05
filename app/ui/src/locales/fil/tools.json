@@ -130,6 +130,10 @@
     "community": {
       "label": "Komunidad",
       "blurb": "Maghanap ng mga map, mode at iba pang gawa gamit ang Loner-Strike at subukan sila sa isang click; i-publish ang sa iyo."
+    },
+    "balance": {
+      "label": "Mode balance",
+      "blurb": "Nilalaro ng mga bot ang isang mode nang ilang beses sa bawat difficulty; tingnan kung aling side ang mas madalas manalo, at gaano kalayo."
     }
   },
   "replaysComeMapSimulator": "Galing sa Map simulator ang mga replay: naglalaro ang mga bot sa map at pinapanood mo kung saan sila pumunta.",

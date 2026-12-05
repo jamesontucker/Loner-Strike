@@ -130,6 +130,10 @@
     "community": {
       "label": "Community",
       "blurb": "Vind maps, modi en meer gemaakt met Loner-Strike en probeer ze met één klik; publiceer je eigen werk."
+    },
+    "balance": {
+      "label": "Modusbalans",
+      "blurb": "Bots spelen een modus een paar keer op elk niveau; zie welke kant vaker wint, en met hoeveel."
     }
   },
   "replaysComeMapSimulator": "Replays komen uit de Mapsimulator: bots spelen een map en jij ziet waar ze heen gingen.",

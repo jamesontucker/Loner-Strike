@@ -130,6 +130,10 @@
     "community": {
       "label": "Communauté",
       "blurb": "Trouve des maps, des modes et plus, créés avec Loner-Strike, essaie-les en un clic ; publie les tiens."
+    },
+    "balance": {
+      "label": "Équilibre des modes",
+      "blurb": "Les bots jouent un mode plusieurs fois à chaque niveau ; vois quel camp gagne le plus, et de combien."
     }
   },
   "replaysComeMapSimulator": "Les replays viennent du Simulateur de maps : des bots jouent une map et tu regardes où ils sont allés.",

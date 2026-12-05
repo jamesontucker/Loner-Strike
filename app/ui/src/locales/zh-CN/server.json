@@ -1716,6 +1716,17 @@
     },
     "spray_fonts": {
       "fontFileHasChanged": "这个字体文件已经变了。重启 Loner-Strike 以重新列出字体。"
+    },
+    "clip": {
+      "badRange": "请选择 1 秒到 1 分钟之间的片段。",
+      "closeTheGame": "请先关闭游戏：短片是由游戏播放录像时录制的。",
+      "gameDidntStart": "游戏没有启动。先从 Steam 启动一次（它可能需要更新），然后再试。",
+      "gone": "那个短片已经不在了。",
+      "noFfmpeg": "这里没有 ffmpeg，无法制作短片。请重新安装应用。",
+      "noRoom": "游戏所在的磁盘放不下短片的图片（暂时需要约 {{gb}} GB 空闲空间）。",
+      "nothingRecorded": "游戏关闭了，但没有录到短片。先看一遍录像确认它能播放，然后再试。",
+      "oneAtATime": "已经在制作一个短片了。请等它完成，或停止它。",
+      "tookTooLong": "游戏播放录像花了太长时间，已被关闭。"
     }
   },
   "voice": {

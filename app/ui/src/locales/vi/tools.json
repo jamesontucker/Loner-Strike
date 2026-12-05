@@ -126,6 +126,10 @@
     "community": {
       "label": "Cộng đồng",
       "blurb": "Tìm map, chế độ và nhiều thứ khác làm bằng Loner-Strike và thử chỉ bằng một cú nhấp; đăng tác phẩm của bạn."
+    },
+    "balance": {
+      "label": "Cân bằng chế độ",
+      "blurb": "Bot chơi một chế độ vài lần ở mỗi độ khó; xem phe nào thắng nhiều hơn và hơn bao nhiêu."
     }
   },
   "replaysComeMapSimulator": "Replay đến từ Mô phỏng map: bot chơi một map và bạn xem chúng đã đi đâu.",

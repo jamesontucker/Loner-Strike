@@ -134,6 +134,10 @@
     "community": {
       "label": "Komunita",
       "blurb": "Najdi mapy, režimy a další věci vytvořené v Loner-Strike a vyzkoušej je jedním kliknutím; publikuj svoje."
+    },
+    "balance": {
+      "label": "Vyváženost režimu",
+      "blurb": "Boti hrají režim několikrát na každé úrovni; uvidíš, která strana vyhrává častěji a o kolik."
     }
   },
   "replaysComeMapSimulator": "Záznamy pocházejí ze Simulátoru map: boti hrají mapu a ty sleduješ, kam chodili.",

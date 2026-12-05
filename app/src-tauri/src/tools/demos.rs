@@ -48,9 +48,9 @@ pub const HEADER_SIZE: usize = 544;
 const ENTRY_SIZE: usize = 92;
 const MAX_ENTRIES: i32 = 1024;
 /// A network frame's client state before its message length.
-const NET_STATE: usize = 464;
+pub(super) const NET_STATE: usize = 464;
 /// The biggest message a frame may carry (the engine's is 64 KB).
-const MAX_MSG: usize = 1 << 17;
+pub(super) const MAX_MSG: usize = 1 << 17;
 /// The biggest demo we look inside (a full match is 100-300 MB).
 const MAX_SCAN: u64 = 1 << 30;
 /// Player names kept.
@@ -58,10 +58,10 @@ const MAX_NAMES: usize = 64;
 /// Path samples a second for the Replay tool.
 const PATH_RATE: f32 = 10.0;
 
-const NO_GAME: &str = "Set up the game on this computer first.";
+pub(super) const NO_GAME: &str = "Set up the game on this computer first.";
 /// The one-line cfg the game runs to start a demo.
 const PLAY_CFG: &str = "ls_playdemo.cfg";
-const GONE: &str = "That demo isn't there any more.";
+pub(super) const GONE: &str = "That demo isn't there any more.";
 
 // ---- reading ------------------------------------------------------------------------------
 
@@ -423,7 +423,7 @@ pub fn places(hl: Option<&Path>) -> Vec<Place> {
     out
 }
 
-fn find(places: &[Place], at: &str, name: &str) -> Option<(Place, PathBuf)> {
+pub(super) fn find(places: &[Place], at: &str, name: &str) -> Option<(Place, PathBuf)> {
     if !safe_name(name) {
         return None;
     }
@@ -489,7 +489,7 @@ fn by_hltv(path: &Path) -> bool {
     v
 }
 
-fn header_of(path: &Path) -> Result<Header, String> {
+pub(super) fn header_of(path: &Path) -> Result<Header, String> {
     let mut f = std::fs::File::open(path).map_err(|e| e.to_string())?;
     let len = f.metadata().map(|m| m.len()).unwrap_or(0);
     read_header(&mut f, len)
@@ -740,7 +740,7 @@ fn to_replay(places: &[Place], at: &str, name: &str) -> Result<Value, String> {
 
 // ---- routes -------------------------------------------------------------------------------
 
-fn places_for(st: &Shared) -> Vec<Place> {
+pub(super) fn places_for(st: &Shared) -> Vec<Place> {
     places(st.local_game().as_deref().map(|g| g.hl.as_path()))
 }
 
@@ -775,7 +775,7 @@ async fn api_detail(State(st): State<Shared>, Query(q): Query<Which>) -> Respons
     json_answer(r)
 }
 
-async fn act(st: Shared, h: HeaderMap, f: impl FnOnce(&Shared, &[Place]) -> Result<Value, String> + Send + 'static) -> Response {
+pub(super) async fn act(st: Shared, h: HeaderMap, f: impl FnOnce(&Shared, &[Place]) -> Result<Value, String> + Send + 'static) -> Response {
     if !crate::panel_api::from_panel(&h) {
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"}))).into_response();
     }

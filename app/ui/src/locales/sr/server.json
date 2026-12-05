@@ -1844,6 +1844,17 @@
       "theEBotWaypointFile": "E-Bot waypoint fajl je prekinut ili oštećen.",
       "theWaypointFileIsCut": "Waypoint fajl je prekinut.",
       "theYapbGraphIsDamaged": "YaPB graf je oštećen ili iz verzije koju ovo ne čita."
+    },
+    "clip": {
+      "badRange": "Izaberi deo dug od 1 sekunde do jednog minuta.",
+      "closeTheGame": "Prvo zatvori igru: klip snima igra koja pušta demo.",
+      "gameDidntStart": "Igra se nije pokrenula. Jednom je pokreni iz Steama (možda traži ažuriranje) pa probaj ponovo.",
+      "gone": "Tog klipa više nema.",
+      "noFfmpeg": "Ovde nema ffmpeg-a, pa se klipovi ne mogu praviti. Ponovo instaliraj aplikaciju.",
+      "noRoom": "Na disku igre nema mesta za slike klipa (privremeno treba oko {{gb}} GB slobodnog).",
+      "nothingRecorded": "Igra se zatvorila bez snimanja klipa. Pogledaj demo jednom da proveriš da li se pušta, pa probaj ponovo.",
+      "oneAtATime": "Klip se već pravi. Sačekaj ga ili ga zaustavi.",
+      "tookTooLong": "Igra je predugo puštala demo, pa je zatvorena."
     }
   },
   "voice": {

@@ -1844,6 +1844,17 @@
       "theEBotWaypointFile": "E-Bot waypointų failas nukirstas arba sugadintas.",
       "theWaypointFileIsCut": "Waypointų failas nukirstas.",
       "theYapbGraphIsDamaged": "YaPB grafas sugadintas arba iš versijos, kurios šis įrankis neskaito."
+    },
+    "clip": {
+      "badRange": "Pasirink dalį nuo 1 sekundės iki minutės.",
+      "closeTheGame": "Pirmiausia uždaryk žaidimą: klipą įrašo demo atkuriantis žaidimas.",
+      "gameDidntStart": "Žaidimas nepasileido. Vieną kartą paleisk jį iš Steam (gali norėti atnaujinimo) ir bandyk dar kartą.",
+      "gone": "To klipo nebėra.",
+      "noFfmpeg": "ffmpeg čia nėra, todėl klipų sukurti negalima. Įdiek programą iš naujo.",
+      "noRoom": "Žaidimo diske nėra vietos klipo vaizdams (trumpam reikia apie {{gb}} GB laisvos vietos).",
+      "nothingRecorded": "Žaidimas užsidarė neįrašęs klipo. Vieną kartą peržiūrėk demo, ar jis groja, ir bandyk dar kartą.",
+      "oneAtATime": "Klipas jau kuriamas. Palauk jo arba sustabdyk.",
+      "tookTooLong": "Žaidimas per ilgai atkūrė demo, todėl buvo uždarytas."
     }
   },
   "voice": {

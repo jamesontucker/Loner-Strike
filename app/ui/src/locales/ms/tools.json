@@ -126,6 +126,10 @@
     "community": {
       "label": "Komuniti",
       "blurb": "Cari map, mode dan lain-lain yang dibuat dengan Loner-Strike dan cuba dengan satu klik; terbitkan ciptaan anda."
+    },
+    "balance": {
+      "label": "Keseimbangan mode",
+      "blurb": "Bot memainkan satu mode beberapa kali pada setiap tahap kesukaran; lihat belah mana yang lebih kerap menang, dan beza berapa."
     }
   },
   "replaysComeMapSimulator": "Replay datang dari “Simulator map”: bot bermain di map dan anda tengok ke mana mereka pergi.",

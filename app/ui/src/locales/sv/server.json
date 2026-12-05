@@ -1788,6 +1788,17 @@
       "theEBotWaypointFile": "E-Bot-filen med waypoints är avkortad eller skadad.",
       "theWaypointFileIsCut": "Waypoint-filen är avkortad.",
       "theYapbGraphIsDamaged": "YaPB-grafen är skadad eller från en version som det här inte läser."
+    },
+    "clip": {
+      "badRange": "Välj en del mellan 1 sekund och en minut lång.",
+      "closeTheGame": "Stäng spelet först: klippet spelas in av spelet som spelar upp demon.",
+      "gameDidntStart": "Spelet startade inte. Starta det en gång från Steam (det kanske vill uppdateras) och försök igen.",
+      "gone": "Det klippet finns inte kvar.",
+      "noFfmpeg": "ffmpeg saknas, så klipp kan inte skapas. Installera om appen.",
+      "noRoom": "Det finns inte plats för klippets bilder på spelets enhet (det behöver ungefär {{gb}} GB ledigt en stund).",
+      "nothingRecorded": "Spelet stängdes utan att spela in klippet. Titta på demon en gång för att se att den spelas upp och försök igen.",
+      "oneAtATime": "Ett klipp skapas redan. Vänta på det, eller stoppa det.",
+      "tookTooLong": "Spelet tog för lång tid på sig att spela upp demon, så det stängdes."
     }
   },
   "voice": {

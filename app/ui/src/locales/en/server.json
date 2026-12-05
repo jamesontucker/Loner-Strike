@@ -1018,6 +1018,17 @@
       "theNewNavDidntCome": "The new nav didn't come back the same. Nothing was saved.",
       "theNewNavDidntRead": "The new nav didn't read back ({{reason}}). Nothing was saved."
     },
+    "clip": {
+      "badRange": "Pick a part between 1 second and a minute long.",
+      "closeTheGame": "Close the game first: the clip is recorded by the game playing the demo.",
+      "gameDidntStart": "The game didn't start. Start it once from Steam (it may want an update), then try again.",
+      "gone": "That clip isn't there any more.",
+      "noFfmpeg": "ffmpeg isn't here, so clips can't be made. Reinstall the app.",
+      "noRoom": "There isn't room for the clip's pictures on the game's drive (it needs about {{gb}} GB free for a while).",
+      "nothingRecorded": "The game closed without recording the clip. Watch the demo once to check it plays, then try again.",
+      "oneAtATime": "A clip is being made already. Wait for it, or stop it.",
+      "tookTooLong": "The game took too long to play the demo, so it was closed."
+    },
     "community": {
       "atMostScreenshots": "At most {{max}} screenshots.",
       "bringsSharedCreaturesThose": "It brings shared creatures, and those only install from the Loner-Strike community list (it isn't listed there, or the list couldn't be reached). It wasn't installed.",

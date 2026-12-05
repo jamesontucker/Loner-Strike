@@ -134,6 +134,10 @@
     "community": {
       "label": "Bendruomenė",
       "blurb": "Rask su Loner-Strike sukurtus žemėlapius, režimus ir kita, išbandyk vienu spustelėjimu; paskelbk savo."
+    },
+    "balance": {
+      "label": "Režimo balansas",
+      "blurb": "Botai kelis kartus žaidžia režimą kiekvienu lygiu; pamatyk, kuri pusė laimi dažniau ir kiek."
     }
   },
   "replaysComeMapSimulator": "Pakartojimai gaunami iš žemėlapių simuliatoriaus: botai žaidžia žemėlapį, o tu žiūri, kur jie ėjo.",

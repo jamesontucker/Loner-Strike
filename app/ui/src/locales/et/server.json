@@ -1788,6 +1788,17 @@
       "theEBotWaypointFile": "E-Boti waypointide fail on katkenud või kahjustatud.",
       "theWaypointFileIsCut": "Waypointide fail on katkenud.",
       "theYapbGraphIsDamaged": "YaPB graaf on kahjustatud või versioonist, mida see ei loe."
+    },
+    "clip": {
+      "badRange": "Vali osa, mis on 1 sekundi kuni minuti pikkune.",
+      "closeTheGame": "Sulge kõigepealt mäng: klippi salvestab demot esitav mäng.",
+      "gameDidntStart": "Mäng ei käivitunud. Käivita see korra Steamist (võib tahta uuendust) ja proovi uuesti.",
+      "gone": "Seda klippi enam pole.",
+      "noFfmpeg": "ffmpeg'i pole siin, seega klippe teha ei saa. Installi rakendus uuesti.",
+      "noRoom": "Mängu draivil pole klipi piltide jaoks ruumi (see vajab mõneks ajaks umbes {{gb}} GB vaba ruumi).",
+      "nothingRecorded": "Mäng sulgus klippi salvestamata. Vaata demot korra, et näha, kas see mängib, ja proovi uuesti.",
+      "oneAtATime": "Üht klippi tehakse juba. Oota ära või peata see.",
+      "tookTooLong": "Mängul kulus demo esitamiseks liiga kaua, seega see suleti."
     }
   },
   "voice": {

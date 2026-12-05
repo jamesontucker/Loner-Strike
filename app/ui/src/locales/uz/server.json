@@ -1788,6 +1788,17 @@
       "theEBotWaypointFile": "E-Bot waypoint fayli chala yoki buzilgan.",
       "theWaypointFileIsCut": "Waypoint fayli chala.",
       "theYapbGraphIsDamaged": "YaPB grafi buzilgan yoki o‘qilmaydigan versiyadan."
+    },
+    "clip": {
+      "badRange": "1 soniyadan bir daqiqagacha bo‘lgan qismni tanlang.",
+      "closeTheGame": "Avval o‘yinni yoping: klipni demoni ijro etayotgan o‘yin yozadi.",
+      "gameDidntStart": "O‘yin ishga tushmadi. Uni Steam orqali bir marta ishga tushiring (yangilanish so‘rashi mumkin), keyin qayta urinib ko‘ring.",
+      "gone": "Bu klip endi yo‘q.",
+      "noFfmpeg": "ffmpeg yo‘q, shuning uchun klip yaratib bo‘lmaydi. Ilovani qayta o‘rnating.",
+      "noRoom": "O‘yin diskida klip rasmlari uchun joy yo‘q (bir muddat taxminan {{gb}} GB bo‘sh joy kerak).",
+      "nothingRecorded": "O‘yin klipni yozmasdan yopildi. Demo ijro etilishini tekshirish uchun uni bir marta ko‘ring, keyin qayta urinib ko‘ring.",
+      "oneAtATime": "Klip allaqachon yaratilmoqda. Kuting yoki to‘xtating.",
+      "tookTooLong": "O‘yin demoni ijro etishga juda ko‘p vaqt oldi, shuning uchun yopildi."
     }
   },
   "voice": {

@@ -92,3 +92,12 @@ th.dm-c-len, th.dm-c-size { text-align: right; }
 .dm-count { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 /* a Watch that can't be used looks it: no fill, faded (QA4-T1 L11) */
 .dm-panel-actions .btn.primary:disabled { opacity: .5; background: none; color: var(--bone-dim); box-shadow: inset 0 0 0 1px var(--bone-faint); cursor: default; }
+
+/* Demo to clip (ClipBox.tsx) */
+.dm-clip { display: grid; gap: 8px; justify-items: start; padding-top: 8px; border-top: 1px solid var(--bevel-lo); }
+.dm-clip-range { display: flex; gap: 10px; flex-wrap: wrap; }
+.dm-clip-range label { display: grid; gap: 2px; font-size: 13px; color: var(--bone-dim); }
+.dm-clip-range input { width: 80px; font-variant-numeric: tabular-nums; }
+.dm-clip-run, .dm-clip-done { display: grid; gap: 6px; justify-items: start; padding: 8px 10px; box-shadow: var(--sunken); border-radius: 2px; width: 100%; box-sizing: border-box; }
+.dm-clip-run .row { gap: 8px; align-items: center; font-weight: 600; }
+.dm-clip-done span:first-child { overflow-wrap: anywhere; }

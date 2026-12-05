@@ -130,6 +130,10 @@
     "community": {
       "label": "Kogukond",
       "blurb": "Leia Loner-Strike'iga tehtud kaarte, režiime ja muud ning proovi neid ühe klõpsuga; avalda enda omi."
+    },
+    "balance": {
+      "label": "Režiimi tasakaal",
+      "blurb": "Botid mängivad režiimi igal tasemel mitu korda; vaata, kumb pool võidab sagedamini ja kui palju."
     }
   },
   "replaysComeMapSimulator": "Kordused tulevad kaardisimulaatorist: botid mängivad kaarti ja sina vaatad, kuhu nad läksid.",

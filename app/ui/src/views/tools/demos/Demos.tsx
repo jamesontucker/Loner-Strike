@@ -15,6 +15,7 @@ import { matches, searchWords } from "../common/search";
 import type { ToolProps } from "../registry";
 import { deleteDemo, demoDetail, demoToReplay, listDemos, playDemo, renameDemo, revealDemo, type Demo } from "./demosApi";
 import "./demos.css";
+import { ClipBox } from "./ClipBox";
 import { fmtNumber, serverText, tr, Trans, type Vars } from "../../../i18n";
 import { agoText, fullDateTime } from "../common/when";
 const tx = (k: string, v?: Vars) => tr(k, v, "demos");
@@ -462,6 +463,8 @@ function Details({ demo, map, gameOpen, acts, command, onClose }: { demo: Demo; 
         </div>
       )}
       {d?.problem && d.problem !== demo.problem && <p className="muted small-note">{d.problem}</p>}
+
+      {!demo.error && !demo.problem && !d?.cutShort && <ClipBox demo={demo} gameOpen={gameOpen} folder={folder()} />}
 
       <div className="dm-panel-more">
         <BusyButton className="btn small" busy={mine === "rename"} disabled={off} label={tx("renameAlt")} busyLabel={tx("renaming")} onClick={() => acts.rename(demo)} />
