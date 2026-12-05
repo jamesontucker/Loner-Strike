@@ -417,3 +417,57 @@ SuperHero, Battle Royale, Scoutz & Knivez, Racing, Match (5v5), Duos, Squads.
 | race place | „Plats %d“ (RC_PLACE) | |
 | seconds | „5 s“, „0,5 s“; minutes „10 min“ | |
 | Bytes | å ä ö are 2 bytes each; keep chat lines short | |
+
+## Settled while translating (2026-12-05)
+
+App and tools:
+- „bana“ compounds that misread (bankunskap = banking): write „kunskap om banan“ (map
+  knowledge), never „bankunskap“. Fine: banbyte, banlista, banrotation, bannamn, banfil, banbild.
+- „Kul“ (Fun page) is never a compound head: „kul-“ reads as „bullet“ (kulspruta). Write
+  „inställningar för kul“, „Fun-banor“ (fun maps).
+- selection (editor): avoid the noun „markering“ (that is a bot hint); write „det markerade“;
+  Pick (button) = Markera. Map hints = banmarkeringar.
+- Content browser / drawer = innehållsbläddrare / innehållslåda; key set = tangentuppsättning;
+  leak line = läcklinje; Paste special = Klistra in special; set off / set off by = utlösa /
+  Utlöses av; component / mode kit = komponent / lägeskit; Map advice = Banråd.
+- face sheet: Shift/Scale/Turn/Fit/Align/Justify = Förskjut/Skala/Vrid/Anpassa/Rikta/Justera.
+- Teach bots (button) = „Lär bottarna banan“; Learn this map (bots) = „Lär bottarna banan“.
+- Bot style names (games, GMS_GM_BOTSTYLE_V): Original, Nybörjarlobby, Pubserver, Blandad lobby,
+  LAN-party, Matchmaking, Veteraner, Gamlingar, Fokuserade (Locked in), Gudar, Hackare.
+- Presets: Kompetitiv 5v5, Arkadkaos, Sniperduell, Knivfight på månen, Zombienatt, Surfsession,
+  Lugn träning.
+- Option „Radio only“ (bot_chatter) = „Bara radio“; „Their own way“ = „På sitt eget sätt“.
+- map simulator: bot-minute = botminut; fall height „fall på upp till {{drop}} enheter“; deaths =
+  „dödsfall“ (never „döda“ as a noun count); choke point = flaskhals.
+- AMX Mod X plugin terms native, forward, stock stay; debug mode = felsökningsläge.
+- invite message to friends: „Kom och spela {{game}} med mig.“
+- Game's own menu names stay English in quotes: ”New Game”, ”Find Servers”, ”LAN”.
+- Windows/macOS paths in Swedish: ”Inställningar > Nätverk och Internet”, ”Privat nätverk”,
+  ”Systeminställningar > Integritet och säkerhet > Mikrofon”, Utforskaren, papperskorgen.
+
+Game Mode Studio nodes (studio/nodes.json):
+- Stock phrases: „Kör den här noden.“ / „Fortsätter när den är klar.“ / „Lämna tomt för att
+  använda inställningen.“ / „En koppling till stiftet med samma namn används i stället.“ /
+  „Behöver en koppling.“ / „Valfritt.“ / „Välj en:“ / „På eller av.“ / „X: en entitet (en sak
+  på banan).“
+- Pins: Then Sedan, True/False Sant/Falskt, Each Varje gång, Done Klar, Result Resultat, Value
+  Värde, Condition Villkor, Victim/Attacker Offer/Angripare, Planter/Defuser Plantare/Defusare,
+  Velocity Hastighetsvektor (Speed Hastighet).
+- Titles: getters „X Of“ = „Spelarens X“; Branch Förgrening, Compare Jämför, Math Räkna, Delay
+  Fördröjning, Repeat Upprepa, Sequence Sekvens, For Each Player För varje spelare, For/While
+  Loop For-loop/While-loop, Call {{name}} Anropa {{name}}, Custom Event Egen händelse, Out {{n}}
+  Utgång {{n}}, On Tick Varje tick.
+- capture point = erövringspunkt; extraction = evakuering; supply drop = förrådsdropp; mystery
+  box, perk, turret stay („turret, turreten, turrets“); Item = Element (arrays) / Föremål (game).
+
+In game (loner_sv.txt):
+- Jailbreak: warden, freeday, freekill (freekilla), last request (LR), warday stay; kill on sight
+  = „skjuts på sikt“ (KOS stays in HUD); armory = vapenförrådet, control room = kontrollrummet,
+  vent = ventil; Simon Says = „Simon säger“ (JB_SIMON_* start with exactly that), Red light, green
+  light = „Rött ljus, grönt ljus“, hide and seek = „Kurragömma“, dodgeball = „Dödsboll (HE)“, gun
+  toss = „Vapenkast“, shot for shot = „Skott för skott“, Russian roulette = „Rysk roulette“.
+- Last Stand = Sista striden; armory/counter/supplies = vapenförråd / disk / förnödenheter;
+  power-ups: Full påfyllning, Dubbel lön, One-hit kills, Flyganfall; down/out = NERE / ute.
+- Match: „Värden“ (the host, sentence subject), LIVE stays, gl hf = „Lycka till och ha kul“.
+- RC_PLACE = „plats %d“ (works in „%s gick i mål på plats 3“ and „I mål: plats 3“).
+- Units in values: „5 s“, „0,5 s“, „1,5x“, „10 min“.
