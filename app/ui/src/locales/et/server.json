@@ -1729,10 +1729,10 @@
       "history": {
         "couldntKeepTheVersionHistory": "Versiooniajaloo säilitamine ebaõnnestus ({{reason}})."
       },
-      "isntGameModeStudio": "See pole Mängurežiimide stuudio lõik.",
+      "isntGameModeStudio": "See pole Mängurežiimide stuudio katkend.",
       "isntGameModeStudio2": "See pole Mängurežiimide stuudio kogu element (või on see uuemast rakendusest).",
       "isntLibraryItem": "See pole kogu element.",
-      "isntSnippet": "See pole lõik.",
+      "isntSnippet": "See pole katkend.",
       "kit": {
         "couldntKeepTheModesMap": "Režiimi kaardikomplekti säilitamine ebaõnnestus ({{reason}}).",
         "modeMapKitIsnt": "Seda režiimi kaardikomplekti see rakendus kasutada ei saa: markeri välju ei saa lugeda.",
@@ -1760,9 +1760,9 @@
         "thisModeHasNoSetting": "Sellel režiimil pole seadet nimega {{take}}.",
         "tooManySettingsAtOnce": "Korraga on liiga palju seadeid."
       },
-      "snippetHasProblem": "Selle lõiguga on probleem: {{reason}}",
+      "snippetHasProblem": "Selle katkendiga on probleem: {{reason}}",
       "snippetNeedsNameUp": "Lõigul peab olema nimi (kuni 40 tähte, numbrit, tühikut või lihtsat kirjavahemärki) ja lühike kirjeldus.",
-      "snippetTooBig": "See lõik on liiga suur.",
+      "snippetTooBig": "See katkend on liiga suur.",
       "snippetsId224": "Lõigu ID on 2–24 väiketähte, numbrit või _.",
       "tables": {
         "modeMostDataTables": "Režiimil võib olla kuni {{max}} andmetabelit.",

@@ -453,3 +453,15 @@ Estonian players call a config.
 | grappling hook | haakkonks |
 | Roll the Dice (add-on) | Viska täringut |
 | sentry turret / turret | valvetorn / kahurtorn |
+| helper / owner / Admin / Moderator | abiline / omanik / admin / moderaator |
+| Wipe and rebuild / Rebuild from scratch / Reinstall | Tühjenda ja ehita uuesti / Ehita nullist uuesti / Installi uuesti |
+| Security and health / Troubleshooting | Turvalisus ja seisund / Tõrkeotsing |
+| mirror (FastDL) / download list (.res) | peegel / allalaadimisloend (.res) |
+| Light / Everything included (backup) | Kerge / Kõik kaasas |
+| Bot people (tool, defaults area) | Bottide isiksused |
+| snippet (Studio) / library | katkend / teek |
+| reserved slot / Unban | reserveeritud koht / Eemalda bänn |
+| claim / unclaim (server, roles) | registreeri / tühista registreerimine |
+| supporter / official server / applicant | toetaja / ametlik server / taotleja |
+| swear filter / star it out / don't send it | ropendamisfilter / Tärnidega / Ära saada |
+| AI agents | TI-agendid |

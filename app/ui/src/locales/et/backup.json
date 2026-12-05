@@ -141,7 +141,7 @@
   "startingShort": "Alustamine…",
   "defaults": {
     "area": {
-      "people": "Bottide inimesed",
+      "people": "Bottide isiksused",
       "settings": "Seadete failid",
       "modes": "Mängurežiimid",
       "plugins": "Pluginad",

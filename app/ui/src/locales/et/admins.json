@@ -167,9 +167,9 @@
   },
   "roles": {
     "everythingIncludingServerSettingsConsole": "Kõik, sealhulgas serveri seaded, konsoolikäsud ja kogu Režiimimenüü (F3, F4). Silt [OWNER]. Teised adminid ei saa teda kickida.",
-    "kickBanSlayChangeMaps": "Kickimine, bännimine, tapmine, kaartide vahetamine, mängijate tiimide vahel liigutamine, hääletused, adminichat ja menüüd ning Režiimimenüü matšiosa (režiim, kaart, botid, matši seaded; F4 taaskäivitused, botid, respawn, hääletused). Hoitud koht ja silt [ADMIN]. Lisaks allpool valitud võimed.",
-    "kickSlayMovePlayersBetween": "Kickimine, tapmine, mängijate tiimide vahel liigutamine, hääletused, adminichat ja menüüd ning F4-st raundi taaskäivitus, bottide arv, rahumeelsed botid ja kaardi- või režiimihääletused. Hoitud koht ja silt [MOD]. Bänne ega sunnitud kaardivahetusi pole.",
-    "aReservedSlotTheVip": "Hoitud koht, VIP-sildid ja allpool valitud võimed. Admini õigusi pole.",
+    "kickBanSlayChangeMaps": "Kickimine, bännimine, tapmine, kaartide vahetamine, mängijate tiimide vahel liigutamine, hääletused, adminichat ja menüüd ning Režiimimenüü matšiosa (režiim, kaart, botid, matši seaded; F4 taaskäivitused, botid, respawn, hääletused). Reserveeritud koht ja silt [ADMIN]. Lisaks allpool valitud võimed.",
+    "kickSlayMovePlayersBetween": "Kickimine, tapmine, mängijate tiimide vahel liigutamine, hääletused, adminichat ja menüüd ning F4-st raundi taaskäivitus, bottide arv, rahumeelsed botid ja kaardi- või režiimihääletused. Reserveeritud koht ja silt [MOD]. Bänne ega sunnitud kaardivahetusi pole.",
+    "aReservedSlotTheVip": "Reserveeritud koht, VIP-sildid ja allpool valitud võimed. Admini õigusi pole.",
     "owner": "Omanik",
     "admin": "Admin",
     "moderator": "Moderaator"
