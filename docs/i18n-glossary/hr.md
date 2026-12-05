@@ -271,15 +271,43 @@ wave val · Shared control Zajedničko upravljanje · Health (tab) Stanje · Ove
   likes lajkovi · GameBanana UI words (Technical, Tags, Custom Tag, Authors, Credits, Prefabs, Skins) kept.
 - maps: favorite omiljena · hidden skrivena · pack paket · Re-learn Nauči ponovno · cover card naslovna
   kartica · overview overview (radar) · nav for bots nav za botove · map knowledge znanje o mapi.
-- editor: face ploha · corner/vertex vrh · brush brush (brushevi) · entity entitet · prefab prefab
-  (prefabi) · visgroup visgrupa · cordon box kordon okvir · leak leak · shear naginjanje · extrude
-  izvući · hollow izdubiti · grid mreža · snap poravnanje na mrežu · carve izrezati · merge spojiti ·
-  Line {{line}}: Redak {{line}}: · expected očekivano · compile kompajliraj / kompajler.
-- Studio: node čvor · Function Funkcija · Macro Makro · struct struktura · enum enum · data table tablica
-  podataka · variable varijabla · snippet isječak · library (Studio/prefabs) zbirka, library item
-  stavka zbirke · My mode (panel) Moj način · Details Detalji · Custom Event vlastiti događaj · Timeline
-  vremenska crta · map marker oznaka mape · map kit komplet za mape · debugger debugger · Tick Tick ·
-  Update (pin) Ažuriranje.
+- editor: face ploha · corner/vertex vrh · brush brush (brushevi) · entity entitet (point entity točkasti
+  entitet, brush entity brush entitet) · world brushes world brushevi · prefab prefab (prefabovi) ·
+  visgroup visgroupa · cordon cordon, cordon box cordon kutija, seal brtva · leak leak, leak line linija
+  leaka · shear iskošenje / Iskosi · extrude izvući · hollow Izdubi · grid mreža · snap poravnanje (na
+  mrežu) · carve Izreži · merge Spoji · tie to entity Veži uz entitet · frame (camera) Prikaži · pane
+  okno · dock usidriti, float plutati · pick odabrati, what's picked odabrano · key/value (entity)
+  ključ/vrijednost · set off pokrenuti · texture lock zaključavanje teksture · Content browser Preglednik
+  sadržaja, Content drawer Ladica sadržaja, Mine Moje · Budget Budžet, precache precache (Precacheani
+  modeli) · Inspect Inspektor, Outline Pregled · component komponenta, mode kit kit načina, map kit kit
+  mape · Line {{line}}: Redak {{line}}: · compile kompajlirati / kompajler · Playtest playtest
+  (playtestati) · Publish Objavi · Remix Remixaj · tour obilazak · flat views ravni prikazi · Top/Front/
+  Side Odozgo/Sprijeda/Sa strane.
+- Studio: node čvor · pin pin · wire žica · flow tok · Function funkcija (Pure Function pure funkcija) ·
+  Macro makro · Event Graph Graf događaja · Custom Event vlastiti događaj · struct struktura · enum enum ·
+  array niz · map (collection) mapa · data table tablica podataka · variable varijabla (local lokalna) ·
+  Promote to Variable Promoviraj u varijablu · Collapse to Function Sažmi u funkciju · snippet isječak ·
+  library zbirka (My library Moja zbirka, Starter library Početna zbirka) · My mode Moj način · Details
+  Detalji · Timeline Timeline (Timelineovi) · track traka · key (Timeline) ključ · map marker oznaka mape
+  · map advice savjeti za mape · reroute point točka preusmjeravanja · bookmark oznaka · breakpoint
+  breakpoint · Quick check Brza provjera · Full check Potpuna provjera · Test run Probno pokretanje ·
+  Install Instaliraj · Make it mine Učini mojim · cast/casting casting · handle referenca · canvas platno
+  · Tick Tick · Update (pin) Ažuriranje · Context Sensitive Ovisno o kontekstu.
+- Studio node titles (studio/nodes.json, used everywhere a node is named): Get X Dohvati X · Set X
+  Postavi X · Make X Napravi X · Break X Rastavi X · Is X Je li X · Has X Ima X · X Of → X igrača / X
+  entiteta (Health Of Zdravlje igrača) · events in past participle (Round Started Runda počela, Player
+  Killed Igrač ubijen) · Branch Grananje · Sequence Slijed · Delay Odgoda · Repeat Ponavljaj · Gate
+  Prolaz · Do Once Učini jednom · Do N Učini N puta · For Each Player Za svakog igrača · For Loop Petlja
+  For · While Loop Petlja While · Flip Flop kept · Switch on X Switch po X · Print String Ispiši tekst ·
+  Spawn X Spawnaj X · Bots: … Botovi: … · pins Then Zatim, Out N Izlaz N, In Ulaz.
+- Node help formulas: "Runs when…" Pokreće se kad… · "Goes on when it's done." Nastavlja kad je gotovo.
+  · "Needs a wire." Treba žicu. · "Optional." Neobavezno. · "Leave it empty to use the setting." Ostavi
+  prazno za korištenje postavke. · "A wire into the pin of the same name is used instead." Umjesto toga
+  koristi se žica spojena u istoimeni pin. · "Pick one:" Odaberi: · "On or off." Uključeno ili
+  isključeno. · "X prints what it gives to the server console." X ispisuje ono što daje u konzolu
+  servera. · Unreal's own option names in parentheses (Adjust If Possible But Always Spawn) stay English.
+- Radio lines and announcer words (msg~radio, play_sound) stay in English: they name the audio the game
+  plays. Prefix "Announcer:" Spiker:. Half-Life soundtrack track names stay English.
 - tools: Map doctor Doktor mapa · Map simulator Simulator mapa · Sprite maker Izrada spriteova · hidden
   server skriveni server · simulation simulacija · bot-minute bot-minuta · stuck zapeli · fall pad.
 - Plugin Studio: My plugins Moji plugini · include file include datoteka · native/forward/stock kept ·
@@ -288,7 +316,7 @@ wave val · Shared control Zajedničko upravljanje · Health (tab) Stanje · Ove
   together Nikad zajedno · archetype names masculine generic nouns (Kamper, Nožar, Stari mačak, AWP kurva).
 - Option labels (match GMS_* in the game file): bot_quota_mode Fiksno / Popuni server / Po čovjeku ·
   bot_chatter Minimalno / Radio / Bez · Remove Ukloni · gm_moderotate Igrači glasaju / Sljedeći s popisa /
-  Nasumično s popisa · gm_mood Toksično / Prijateljski · personality Obična (Blaga, Normalna, Jaka,
+  Nasumično s popisa · gm_mood Prijateljski / Normalni / Toksični · personality Obična (Blaga, Normalna, Jaka,
   Pretjerana) · „Botovi smiju biti bezobrazni“ · „Zaštita na spawnu“ · gm_botchat_obey Na svoj način /
   Uglavnom / Uvijek · gm_hack_level Prikriveno / Miješano / Rage · How blatant Koliko očito · Random
   (spawns) Nasumično.
@@ -297,3 +325,23 @@ wave val · Shared control Zajedničko upravljanje · Health (tab) Stanje · Ove
   Dopusti aplikaciji prolaz kroz vatrozid · Postavke sustava, Mreža, Vatrozid · Dopusti · Smeće (Trash) ·
   Postavke sustava Windows, Aplikacije · iOS: Dijeli, Dodaj na početni zaslon.
 - The game's own English menus stay English: New Game, Find Servers, LAN.
+
+## Settled while translating, batch 3 (tools, editor, Studio)
+
+- Tool names: Map editor Uređivač mapa · Game Mode Studio Studio načina igre · Creature Studio Studio
+  stvorenja · Plugin Studio Studio plugina · Map doctor Doktor mapa · Map simulator Simulator mapa · Nav
+  fixer Popravak nava · Callouts Callouti · Radar maker Izrada radara · Crosshair & config Nišan i config
+  · Bot people Ljudi botova · Spray maker Izrada sprayeva · Map viewer Preglednik mapa · Replay Replay ·
+  Demos Demo snimke · Textures & models Teksture i modeli · Community Zajednica.
+- toolsCommon: History & restore Povijest i vraćanje · focus mode način fokusa, Leave focus Izađi iz
+  fokusa · Go to Idi na · bookmark (camera) oznaka · sprite sprite (spriteovi) · frame (sprite) sličica ·
+  hint hint (hintovi) · waypoint waypoint · Space Razmaknica · click klik ("B + klik") · drag povlačenje,
+  right-drag povlačenje desnim · Got it Jasno · Loner-Strike's default zadano Loner-Strikea.
+- Map hint kinds: camp spot mjesto za kampiranje · sniper spot snajperska pozicija · hold point točka
+  obrane · button gumb · jump skok · duck čučanj · avoid zone zona za izbjegavanje · preferred route
+  preferirana ruta.
+- Nav fixer: area područje · link veza · one way (drop) jednosmjerno (skok) · both ways u oba smjera ·
+  reach check provjera dosega · hiding spot skrovište · precise precizno · bot knowledge znanje botova.
+- Game-unit sizes: "units" jedinice / jed. · hp HP.
+- Gender: the user is addressed without past-tense or adjective agreement (passives: "Ono što je ovdje
+  upisano", "po tvom izboru", "Dobrodošlica u…"); third-person players stay masculine generic (igrač).

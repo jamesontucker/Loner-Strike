@@ -472,7 +472,7 @@
       "rmfFileEditorCant": "Ova .rmf datoteka sadrži {{kind}}, što ovaj uređivač ne može pročitati.",
       "rmfFileEditorCantRead": "Ova .rmf datoteka sadrži {{other}}, što ovaj uređivač ne može pročitati.",
       "rmfFileInsideEntity": "Ova .rmf datoteka sadrži {{kind}} unutar entiteta, što ovaj uređivač ne može pročitati.",
-      "rmfFileListsVisgroups": "Ova .rmf datoteka navodi visgrupe: {{count}}. Možda je oštećena.",
+      "rmfFileListsVisgroups": "Ova .rmf datoteka navodi visgroupe: {{count}}. Možda je oštećena.",
       "thisFileHasABroken": "Ova {{format}} datoteka ima pokvaren broj na bajtu {{byte}}.",
       "thisFileHasAnImpossible": "Ova {{format}} datoteka ima nemoguć broj ({{count}}) na bajtu {{byte}}.",
       "thisIsntAHammerRmf": "Ovo nije Hammerova .rmf datoteka koju ovaj uređivač poznaje (verzija {{version}}).",
@@ -480,11 +480,11 @@
       "thisJmfFileHasGroups": "Ova .jmf datoteka ima grupa: {{count}} (više od {{max}}). Možda je oštećena.",
       "thisJmfFileHasToo": "Ova .jmf datoteka ima previše entiteta.",
       "thisJmfFileIsVersion": "Ova .jmf datoteka je verzije {{version}}; ovaj uređivač čita verzije 121 i 122.",
-      "thisJmfFileListsVisgroups": "Ova .jmf datoteka navodi visgrupe: {{count}}. Možda je oštećena.",
+      "thisJmfFileListsVisgroups": "Ova .jmf datoteka navodi visgroupe: {{count}}. Možda je oštećena.",
       "thisRmfFileDoesntStart": "Ova .rmf datoteka ne počinje svijetom.",
       "thisRmfFileHasGroups": "Ova .rmf datoteka ima grupe unutar grupa dublje od {{max}} razina, što nijedan uređivač ne zapisuje. Možda je oštećena.",
       "thisRmfFileHasMore": "Ova .rmf datoteka ima više od {{max}} grupa. Možda je oštećena.",
-      "thisRmfFileListsVisgroups": "Ova .rmf datoteka navodi visgrupe: {{count}}. Možda je oštećena."
+      "thisRmfFileListsVisgroups": "Ova .rmf datoteka navodi visgroupe: {{count}}. Možda je oštećena."
     },
     "shapes": {
       "aPieceOfTheRing": "Dio prstena ispao je ravan: povećaj ga ili koristi manje dijelova.",
@@ -507,8 +507,8 @@
     },
     "shear": {
       "pickEdgeSelectionShear": "Odaberi rub odabira duž kojeg se naginje.",
-      "thatShearIsntANumber": "To naginjanje nije broj.",
-      "thatsTooSteepToShear": "To je prestrmo za naginjanje (više od {{max}} jedinica uzduž za svaku jedinicu poprijeko). Nagni manje ili radije zarotiraj brush."
+      "thatShearIsntANumber": "To iskošenje nije broj.",
+      "thatsTooSteepToShear": "To je prestrmo za iskošenje (više od {{max}} jedinica uzduž za svaku jedinicu poprijeko). Iskosi manje ili radije zarotiraj brush."
     },
     "vertex": {
       "cornerIsntBrushAny": "Taj vrh više nije na brushu.",
@@ -874,7 +874,7 @@
       "couldntCompile": "Kompajliranje {{path}} nije uspjelo: {{reason}}",
       "couldntCompileCrossoverIsntInstalled": "Kompajliranje {{path}} nije uspjelo: CrossOver nije instaliran u Aplikacijama.",
       "couldntCompileTheCompilerDidnt": "Kompajliranje {{path}} nije uspjelo: kompajler se nije pokrenuo ili je predugo trajao.",
-      "couldntCopyTheModeMap": "Kopiranje kompleta načina za mape {{name}} nije uspjelo ({{reason}}).",
+      "couldntCopyTheModeMap": "Kopiranje kita mape načina {{name}} nije uspjelo ({{reason}}).",
       "couldntReadFromLonerStrikes": "Čitanje {{path}} iz datoteka Loner-Strikea nije uspjelo ({{reason}}).",
       "keptChangesVersionsBeside": "Tvoje promjene u {{path}} su zadržane. Datoteka ove verzije je pokraj nje kao {{path}}.new.",
       "lonerStrikesFilesAreDamaged": "Datoteke Loner-Strikea su oštećene (quake zvukovi: {{reason}}).",
@@ -1086,12 +1086,12 @@
       "noFileAppCanInstall": "Na stranici nema datoteke koju aplikacija može instalirati.",
       "noneOfThePagesFiles": "Nijedna datoteka stranice nije paket koji je aplikacija napravila. Prenesi taj zip (nepromijenjen), pričekaj da ga GameBanana provjeri, zatim pokušaj ponovno.",
       "onGamebananasTechnicalTabUnder": "Na kartici Technical na GameBanani, pod Tags, dodaj Custom Tag s vrijednošću {{tag}} (naslov može ostati prazan), zatim pritisni + i spremi. Onda pokušaj ponovno.",
-      "onlyOwnPrefabs": "Mogu se objaviti samo prefabi koje su tvoje (napravljene ili dodane).",
+      "onlyOwnPrefabs": "Mogu se objaviti samo tvoji prefabovi (napravljeni ili dodani).",
       "pageDoesntCarryLoner": "Ova stranica nema oznaku Loner-Strike, pa se ne instalira odavde. Koristi „Nabavi još“.",
       "pasteLinkGamebananaPage": "Zalijepi poveznicu svoje stranice na GameBanani (gamebanana.com/mods/…).",
       "pickMapsProjectEditable": "Odaberi projekt mape za njezin izvor za uređivanje (ili to isključi).",
       "pickWhatsWrong": "Odaberi što s njim ne valja.",
-      "prefabsMadeAddedPublished": "Mogu se objaviti samo prefabi koje su tvoje (napravljene ili dodane), ne početni.",
+      "prefabsMadeAddedPublished": "Mogu se objaviti samo tvoji prefabovi (napravljeni ili dodani), ne početni.",
       "remixFolderCouldntFound": "Folder remiksa nije pronađen.",
       "sayMadeGamebananaName": "Navedi tko ga je napravio (tvoje ime na GameBanani).",
       "shotDamaged": "Screenshot je oštećen.",
@@ -1148,7 +1148,7 @@
       "thisServerHasNoGame": "Ovaj server još nema Izbornik načina. Prvo ga postavi (Modovi)."
     },
     "compile": {
-      "addCordonBoxFirst": "Prvo dodaj kordon okvir.",
+      "addCordonBoxFirst": "Prvo dodaj cordon kutiju.",
       "compileMapFirst": "Prvo kompajliraj mapu.",
       "compiledMapIsntThere": "Kompajlirane mape više nema. Ponovno je kompajliraj.",
       "compilerDidntMakeBsp": "Kompajler nije napravio .bsp. Log navodi što je pronašao.",
@@ -1175,7 +1175,7 @@
       "thatAreaIsTooSmall": "To područje je premalo ili predaleko za kompajliranje.",
       "theMapCompilerNeedsA": "Kompajler mapa treba noviji Linux od ovog (treba glibc 2.29; ovaj sustav ima {{version}}): Ubuntu 20.04, Debian 11, Linux Mint 20 ili noviji.",
       "theSdhltDownloadIsMissing": "Preuzimanju SDHLT-a nedostaju neki programi, pa nije korišteno.",
-      "theresNoFreeFloor": "U kordonu nema slobodnog poda na kojem bi se igrač spawnao."
+      "theresNoFreeFloor": "U cordonu nema slobodnog poda na kojem bi se igrač spawnao."
     },
     "creaturekind": {
       "addPreviewPictureD": "Dodaj sliku pregleda (3D prikaz).",
@@ -1369,7 +1369,7 @@
         "thereAreNoComponentsLs": "Na mapi nema komponenti (ls_ entiteta) za spremanje. Povuci neke iz Komponenti.",
         "theresNoComponentFile": "Za tu mapu još nema datoteke komponenti."
       },
-      "cordonBoxTooSmall": "Kordon okvir je premalen ili predaleko.",
+      "cordonBoxTooSmall": "Cordon kutija je premalena ili predaleko.",
       "couldntMakeAutosaveFolder": "Izrada foldera za automatsko spremanje nije uspjela.",
       "couldntWriteAutosave": "Pisanje automatskog spremanja nije uspjelo.",
       "couldntWriteFilePick": "Datoteka se ondje nije mogla zapisati. Odaberi drugi folder.",
@@ -1409,16 +1409,16 @@
         "aCreatureNameIsntPlain": "Naziv stvorenja nije običan.",
         "componentNotAnLsClassname": "Komponenta „{{classname}}“: nije ls_ classname ili su min/max izvan raspona.",
         "itCouldntBeRead": "Nije se mogao pročitati.",
-        "itDoesntFollowTheKit": "Ne slijedi format kompleta ({{reason}}).",
+        "itDoesntFollowTheKit": "Ne slijedi format kita ({{reason}}).",
         "itHasTooManyMarkers": "Ima previše oznaka, komponenti ili stvorenja.",
-        "itIsntAModeMap": "To nije komplet načina za mapu.",
+        "itIsntAModeMap": "To nije kit mape načina.",
         "itIsntAPlainFile": "To nije obična datoteka.",
         "itIsntValidJson": "Nije ispravan JSON ({{reason}}).",
         "itsModeUidIsntA": "Njegov uid načina nije UUID.",
         "modeIdIsntZ": "Njegov ID načina nije 2–24 znaka a-z, 0-9 i _ koji počinje slovom.",
         "modeNameDescriptionNotes": "Naziv, opis ili napomene načina su predugi.",
-        "tooBigKit": "Prevelik je za komplet.",
-        "tooManyKits": "Previše kompleta."
+        "tooBigKit": "Prevelik je za kit.",
+        "tooManyKits": "Previše kitova."
       },
       "leak": {
         "fileCantRead": "Ta datoteka se ne može pročitati ({{reason}}).",
@@ -1432,7 +1432,7 @@
       "pickSomethingToDeleteFirst": "Prvo odaberi nešto za brisanje.",
       "pickSomethingToGroupFirst": "Prvo odaberi nešto za grupiranje.",
       "pickSomethingToMoveFirst": "Prvo odaberi nešto za pomicanje.",
-      "pickSomethingToShearFirst": "Prvo odaberi nešto za naginjanje.",
+      "pickSomethingToShearFirst": "Prvo odaberi nešto za iskošenje.",
       "pointOutsideMap": "Ta točka je izvan mape.",
       "prefabs": {
         "couldntKeepTheUpdate": "Ažuriranje se nije moglo zadržati ({{reason}}).",
@@ -1440,15 +1440,15 @@
         "givePrefabName": "Daj prefabu naziv.",
         "noneUsable": "U njemu nema prefaba (.map) koji uređivač može koristiti.",
         "noneUsableWhy": "U njemu nema prefaba (.map) koji uređivač može koristiti ({{reason}}).",
-        "onlyYourOwnPrefabs": "Mogu se zamijeniti samo tvoji prefabi.",
-        "onlyYourOwnPrefabs2": "Mogu se mijenjati samo tvoji prefabi. Prvo spremi kopiju.",
+        "onlyYourOwnPrefabs": "Mogu se zamijeniti samo tvoji prefabovi.",
+        "onlyYourOwnPrefabs2": "Mogu se mijenjati samo tvoji prefabovi. Prvo spremi kopiju.",
         "pickPrefabPackageZip": "Odaberi paket prefaba (.zip) ili .map datoteku.",
         "pickWhatGoesPrefab": "Prvo odaberi što ide u prefab.",
         "prefabIsntMore": "Tog prefaba više nema.",
         "prefabIsntYourLibrary": "Tog prefaba više nema u tvojoj zbirci.",
         "prefabReplaceIsntThere": "Prefaba za zamjenu više nema.",
         "prefabUpdatesIsntYour": "Prefab koji ažurira više nije u tvojoj zbirci.",
-        "starterPrefabsCantDeleted": "Početni prefabi ne mogu se izbrisati.",
+        "starterPrefabsCantDeleted": "Početni prefabovi ne mogu se izbrisati.",
         "thatUpdateCantBeChecked": "To ažuriranje se ne može provjeriti.",
         "thatUpdateCouldntBeRead": "To ažuriranje nije se moglo pročitati.",
         "thosePiecesArentMap": "Tih dijelova više nema na mapi.",
@@ -1479,7 +1479,7 @@
       "theIsOutOfRange": "{{what}}: vrijednost je izvan raspona.",
       "theresNothingRecover": "Nema ničega za oporavak.",
       "thoseClipPointsAre": "Te točke rezanja su u liniji: odaberi točke koje su dalje jedna od druge.",
-      "useMost32Cordon": "Koristi najviše 32 kordon okvira.",
+      "useMost32Cordon": "Koristi najviše 32 cordon kutije.",
       "what": {
         "addHeight": "dodatna visina",
         "angle": "kut",
@@ -1764,19 +1764,19 @@
         "pickOneChoices": "Odaberi jedan od izbora za „{{label}}“.",
         "pickOneEnumsValues": "Odaberi jednu od vrijednosti enuma za „{{title}}“.",
         "pickStructDetailsNew": "Odaberi strukturu za „{{title}}“ u njegovim Detaljima: „Nova struktura…“ ili + pokraj „Strukture“ u ploči Moj način lijevo.",
-        "pickTimelineDetailsNo": "Odaberi vremensku crtu za „{{title}}“ u njegovim Detaljima (još nemaš vremensku crtu? + pokraj „Vremenske crte“, u ploči Moj način lijevo).",
+        "pickTimelineDetailsNo": "Odaberi Timeline za „{{title}}“ u njegovim Detaljima (još nemaš Timeline? + pokraj „Timelineovi“, u panelu Moj način lijevo).",
         "pickVariableDetailsNo": "Odaberi varijablu za „{{title}}“ u njegovim Detaljima (još nemaš varijablu? + pokraj „Varijable“, u ploči Moj način lijevo).",
         "pickWhichFieldSets": "Odaberi koje polje „{{title}}“ postavlja.",
         "pickWhichFunctionCall": "Odaberi koju Funkciju pozvati (prvo dodaj čvor Funkcija).",
         "pickWhichFunctionCall2": "Odaberi koju Funkciju pozvati.",
         "pickWhichMacroUse": "Odaberi koji Makro koristiti.",
         "pickWhichTimerStop": "Odaberi koji timer zaustaviti.",
-        "timelinePerPlayerTooBusy_one": "Ova vremenska crta radi jednom po igraču (do 32 kopije), svaka {{rate}} ažuriranja u sekundi: do {{updates}} ažuriranja u sekundi, a svako izvodi {{count}} čvor. Povećaj njezin Tick (0,2 s i dalje izgleda glatko), drži „Ažuriranje“ kratkim ili pusti jednu vremensku crtu za sve.",
-        "timelinePerPlayerTooBusy_few": "Ova vremenska crta radi jednom po igraču (do 32 kopije), svaka {{rate}} ažuriranja u sekundi: do {{updates}} ažuriranja u sekundi, a svako izvodi {{count}} čvora. Povećaj njezin Tick (0,2 s i dalje izgleda glatko), drži „Ažuriranje“ kratkim ili pusti jednu vremensku crtu za sve.",
-        "timelinePerPlayerTooBusy_other": "Ova vremenska crta radi jednom po igraču (do 32 kopije), svaka {{rate}} ažuriranja u sekundi: do {{updates}} ažuriranja u sekundi, a svako izvodi {{count}} čvorova. Povećaj njezin Tick (0,2 s i dalje izgleda glatko), drži „Ažuriranje“ kratkim ili pusti jednu vremensku crtu za sve.",
-        "timelineTooBusy_one": "Ova vremenska crta radi {{updates}} ažuriranja u sekundi, a svako izvodi {{count}} čvor. Povećaj njezin Tick (0,2 s i dalje izgleda glatko), drži „Ažuriranje“ kratkim ili pusti jednu vremensku crtu za sve.",
-        "timelineTooBusy_few": "Ova vremenska crta radi {{updates}} ažuriranja u sekundi, a svako izvodi {{count}} čvora. Povećaj njezin Tick (0,2 s i dalje izgleda glatko), drži „Ažuriranje“ kratkim ili pusti jednu vremensku crtu za sve.",
-        "timelineTooBusy_other": "Ova vremenska crta radi {{updates}} ažuriranja u sekundi, a svako izvodi {{count}} čvorova. Povećaj njezin Tick (0,2 s i dalje izgleda glatko), drži „Ažuriranje“ kratkim ili pusti jednu vremensku crtu za sve."
+        "timelinePerPlayerTooBusy_one": "Ovaj Timeline radi jednom po igraču (do 32 kopije), svaka {{rate}} ažuriranja u sekundi: do {{updates}} ažuriranja u sekundi, a svako izvodi {{count}} čvor. Povećaj njegov Tick (0,2 s i dalje izgleda glatko), drži „Ažuriranje“ kratkim ili pusti jedan Timeline za sve.",
+        "timelinePerPlayerTooBusy_few": "Ovaj Timeline radi jednom po igraču (do 32 kopije), svaka {{rate}} ažuriranja u sekundi: do {{updates}} ažuriranja u sekundi, a svako izvodi {{count}} čvora. Povećaj njegov Tick (0,2 s i dalje izgleda glatko), drži „Ažuriranje“ kratkim ili pusti jedan Timeline za sve.",
+        "timelinePerPlayerTooBusy_other": "Ovaj Timeline radi jednom po igraču (do 32 kopije), svaka {{rate}} ažuriranja u sekundi: do {{updates}} ažuriranja u sekundi, a svako izvodi {{count}} čvorova. Povećaj njegov Tick (0,2 s i dalje izgleda glatko), drži „Ažuriranje“ kratkim ili pusti jedan Timeline za sve.",
+        "timelineTooBusy_one": "Ovaj Timeline radi {{updates}} ažuriranja u sekundi, a svako izvodi {{count}} čvor. Povećaj njegov Tick (0,2 s i dalje izgleda glatko), drži „Ažuriranje“ kratkim ili pusti jedan Timeline za sve.",
+        "timelineTooBusy_few": "Ovaj Timeline radi {{updates}} ažuriranja u sekundi, a svako izvodi {{count}} čvora. Povećaj njegov Tick (0,2 s i dalje izgleda glatko), drži „Ažuriranje“ kratkim ili pusti jedan Timeline za sve.",
+        "timelineTooBusy_other": "Ovaj Timeline radi {{updates}} ažuriranja u sekundi, a svako izvodi {{count}} čvorova. Povećaj njegov Tick (0,2 s i dalje izgleda glatko), drži „Ažuriranje“ kratkim ili pusti jedan Timeline za sve."
       },
       "graphFileTooBig": "Ta datoteka grafa je prevelika da bi bila graf.",
       "graphIsntThereAny": "Tog grafa više nema.",
@@ -1789,9 +1789,9 @@
       "isntLibraryItem": "To nije stavka zbirke.",
       "isntSnippet": "To nije isječak.",
       "kit": {
-        "couldntKeepTheModesMap": "Komplet načina za mapu nije se mogao zadržati ({{reason}}).",
-        "modeMapKitIsnt": "Taj komplet načina za mapu ova aplikacija ne može koristiti: polja oznake ne mogu se pročitati.",
-        "thatModeMapKitIsnt": "Taj komplet načina za mapu ova aplikacija ne može koristiti: {{reason}}."
+        "couldntKeepTheModesMap": "Kit mape načina nije se mogao zadržati ({{reason}}).",
+        "modeMapKitIsnt": "Taj kit mape načina ova aplikacija ne može koristiti: polja oznake ne mogu se pročitati.",
+        "thatModeMapKitIsnt": "Taj kit mape načina ova aplikacija ne može koristiti: {{reason}}."
       },
       "libraryItemDoesntHold": "Ta stavka zbirke ne sadrži dio po kojem je nazvana.",
       "libraryItemFunctionMacro": "Stavka zbirke je Funkcija, Makro, struktura ili enum.",
@@ -1829,7 +1829,7 @@
         "runTimeErrorsMode_other": "{{count}} grešaka tijekom izvođenja u načinu.",
         "theHiddenServerDidntCome": "Skriveni server se nije podigao na vrijeme."
       },
-      "theresNoMapKit": "Za taj način nema kompleta za mape.",
+      "theresNoMapKit": "Za taj način nema kita mape.",
       "underTestGameMode": "Pod testom Studio načina igre ne instalira u tvoju pravu igru. Za to usmjeri LS_TEST_GAME na kopiju (sim server).",
       "variableIsntMode": "Ta varijabla nije u načinu.",
       "versionIsntKeptAny": "Ta verzija se više ne čuva."
