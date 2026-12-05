@@ -1,0 +1,171 @@
+{
+  "mapGameDoesnt": "kartta, jota pelissäsi ei ole",
+  "recordingCsvFilePer": "Tallenne on yksi .csv-tiedosto ottelua kohden, jonka gm_simrec-plugin kirjoittaa simulaattorin pyöriessä. Avaa sellainen napilla ”Avaa tallenne…”.",
+  "recordingCsvFilePerFolder": "Tallenne on yksi .csv-tiedosto ottelua kohden, jonka gm_simrec-plugin kirjoittaa simulaattorin pyöriessä. Avaa sellainen napilla ”Avaa tallenne…” tai laita ne kansioon <folder>{{folder}}</folder>, niin ne näkyvät tässä.",
+  "backRecordings": "Takaisin tallenteisiin",
+  "beta": "Beta",
+  "camera": "Kamera",
+  "clickWatch": "{{file}}: katso napsauttamalla",
+  "couldntListRecordings": "Tallenteita ei voitu listata.",
+  "couldntOpen": "Karttaa {{map}} ei voitu avata",
+  "couldntOpenFile": "Tiedostoa ei voitu avata.",
+  "couldntOpenRecording": "Tallennetta ei voitu avata",
+  "facing": "{{xyz}} · suunta {{degrees}}°",
+  "getMap": "Hae kartta",
+  "groups": {
+    "create": {
+      "label": "Luo",
+      "blurb": "Rakenna omia karttoja, pelitiloja, olentoja ja pluginejä."
+    },
+    "mapTools": {
+      "label": "Karttatyökalut",
+      "blurb": "Valmistele mikä tahansa kartta boteille ja pelaajille: korjaa puuttuvat, opeta botit, nimeä paikat, tee sen tutkakuva."
+    },
+    "personalize": {
+      "label": "Personointi",
+      "blurb": "Tee pelistä omasi: tähtäimesi ja näppäimesi, kuka botit ovat, sprayasi."
+    },
+    "watch": {
+      "label": "Katso ja tutki",
+      "blurb": "Katsele karttoja, katso bottien otteluita ja demoja, selaa tekstuureja ja malleja."
+    },
+    "share": {
+      "label": "Jaa",
+      "blurb": "Löydä, mitä muut ovat tehneet Loner-Strikellä, ja jaa omasi."
+    }
+  },
+  "lonerStrikeCantFind": "Loner-Strike ei vielä löydä karttoja pelistäsi. Lisää niitä kohdasta ”Hae lisää” tai Kartat-sivulta ja tule sitten takaisin katsomaan niiden sisään.",
+  "makeOwnMapsModes": "Tee omia karttoja ja tiloja, valmistele mikä tahansa kartta boteille ja tee pelistä omasi. Karttaeditori ja studiot ovat betavaiheessa.",
+  "min": "{{round}} min",
+  "minS": "{{floor}} min {{sec}} s",
+  "sec": "{{sec}} s",
+  "botsCount_one": "{{n}} botti",
+  "botsCount_other": "{{n}} bottia",
+  "playersCount_one": "{{n}} pelaaja",
+  "playersCount_other": "{{n}} pelaajaa",
+  "killsPart_one": " · {{n}} tappo",
+  "killsPart_other": " · {{n}} tappoa",
+  "noMapsMatch": "Mikään kartta ei vastaa hakua ”{{query}}”.",
+  "noMapsYet": "Ei vielä karttoja",
+  "noRecordingsYet": "Ei vielä tallenteita",
+  "notAvailable": "Ei saatavilla.",
+  "nothingShow": "Ei näytettävää",
+  "computer": "Vain tietokoneella",
+  "openRecording": "Avaa tallenne…",
+  "openMapSimulator": "Avaa Karttasimulaattori",
+  "opening": "Avataan…",
+  "openingRecording": "Avataan tallennetta…",
+  "otherMap": "Muu kartta",
+  "otherRecording": "Muu tallenne",
+  "pickMapLookInside": "Valitse kartta, jonka sisään katsotaan",
+  "readingMap": "Luetaan karttaa…",
+  "readingRecording": "Luetaan tallennetta…",
+  "recordingNewestFirstClickOne_one": "{{count}} tallenne, uusin ensin. Katso se napsauttamalla.",
+  "recordingNewestFirstClickOne_other": "{{count}} tallennetta, uusin ensin. Katso yksi napsauttamalla.",
+  "registry": {
+    "editor": {
+      "label": "Karttaeditori",
+      "blurb": "Rakenna omia karttoja brusheista Hammerin tapaan yhdessä 3D-näkymässä."
+    },
+    "studio": {
+      "label": "Pelitilastudio",
+      "blurb": "Tee pelitila solmuista ja johdoista, testipelaa sitä bottien kanssa ja katso sen toimivan."
+    },
+    "creatures": {
+      "label": "Olentostudio",
+      "blurb": "Tee olennot, joita tilat heittävät päällesi: zombit, alienit, tykkitornit ja bossit aaltoineen."
+    },
+    "plugins": {
+      "label": "Pluginstudio",
+      "blurb": "Kirjoita AMX Mod X -pluginejä ehdotusten ja dokumentaation avulla ja kokeile niitä pelissäsi yhdellä napsautuksella."
+    },
+    "doctor": {
+      "label": "Karttalääkäri",
+      "blurb": "Löydä kartan puuttuvat tekstuurit, mallit, äänet, latauslista tai nav-tiedosto pelaamatta sitä, ja korjaa ne."
+    },
+    "health": {
+      "label": "Karttasimulaattori",
+      "blurb": "Botit pelaavat kartalla ottelun muutaman minuutin; raportti näyttää, missä ne taistelevat, putoavat, jäävät jumiin tai eivät koskaan käy."
+    },
+    "navfix": {
+      "label": "Nav-korjain",
+      "blurb": "Korjaa, missä botit voivat kulkea: lisää palkit ja reunat, jotka niiltä jäi huomaamatta, linkitä alueita, merkitse pudotukset."
+    },
+    "callouts": {
+      "label": "Calloutit",
+      "blurb": "Nimeä kartan paikat, jotta botit kertovat, missä ne ovat, ja ymmärtävät, mitä tarkoitat."
+    },
+    "radar": {
+      "label": "Tutkakuvaeditori",
+      "blurb": "Tee kartan tutkakuva: ylhäältä otettu kuva, jonka katsojat ja HLTV-katsojat näkevät, piirrettynä kartasta."
+    },
+    "playercfg": {
+      "label": "Tähtäin ja konffi",
+      "blurb": "Tee tähtäimesi, näppäimesi, hiiren ja yhteyden asetukset tähtäimen piirtyessä livenä."
+    },
+    "people": {
+      "label": "Bottien ihmiset",
+      "blurb": "Päätä, keitä botit ovat: ihmistyypit, miten ne pelaavat ja puhuvat, ja vakiopelaajien nimet."
+    },
+    "spray": {
+      "label": "Sprayeditori",
+      "blurb": "Tee pelin sprayesi kuvista, sanoista ja tarroista ja näe se niin kuin peli sen piirtää."
+    },
+    "map": {
+      "label": "Karttakatselin",
+      "blurb": "Kävele kartalla: spawnit, ovet, triggerit, bottien nav-tiedosto ja mitä ne ovat oppineet."
+    },
+    "replay": {
+      "label": "Uusinta",
+      "blurb": "Katso tallennettu bottiottelu: minne jokainen botti meni, miksi ja missä se putosi."
+    },
+    "demos": {
+      "label": "Demot",
+      "blurb": "Tallentamasi demot ja palvelimiesi HLTV-demot: mitä niissä on, nimeä uudelleen, poista, katso."
+    },
+    "assets": {
+      "label": "Tekstuurit ja mallit",
+      "blurb": "Selaa pelisi kaikkia tekstuureja ja malleja, lisää omia tai hae lisää."
+    },
+    "community": {
+      "label": "Yhteisö",
+      "blurb": "Löydä Loner-Strikellä tehtyjä karttoja, tiloja ja muuta ja kokeile niitä yhdellä napsautuksella; julkaise omasi."
+    }
+  },
+  "replaysComeMapSimulator": "Uusinnat tulevat Karttasimulaattorista: botit pelaavat kartan ja sinä katsot, minne ne menivät.",
+  "searchMaps": "Hae karttoja",
+  "showMoreLeft": "Näytä lisää ({{left}} jäljellä)",
+  "somethingWentWrong": "Jokin meni pieleen.",
+  "somethingWentWrongReading": "Kartan lukemisessa meni jokin pieleen.",
+  "text": "{{players}} · {{mins}}{{thoughts}}",
+  "mapIsntGameMore": "Karttaa ei ole enää pelissäsi.",
+  "mapIsntComputer": "Karttaa ei ole tällä tietokoneella",
+  "n3dViewStopped": "3D-näkymä pysähtyi",
+  "fileIsntGame": "Tiedostoa {{wads}} ei ole pelissäsi.",
+  "texturesMissingList_one": "{{count}} tekstuuri puuttuu: {{list}}{{more}}. Se näkyy magentana ruudukkona.",
+  "texturesMissingList_other": "{{count}} tekstuuria puuttuu: {{list}}{{more}}. Ne näkyvät magentana ruudukkona.",
+  "testRoomNoNav": "Testihuoneella ei ole nav-tiedostoa.",
+  "testRoomNoKnowledge": "Testihuoneella ei ole karttatuntemusta.",
+  "filesArentGame": "Näitä tiedostoja ei ole pelissäsi: {{list}}.",
+  "mapFileNoSurfaces": "Tässä karttatiedostossa ei ole piirrettäviä pintoja. Se voi olla keskeneräinen tai vioittunut.",
+  "mapsEntitiesCouldntRead": "Kartan entiteettejä ei voitu lukea, joten spawneja ja ovia ei näytetä.",
+  "recordingGetMapOpen": "Tämä tallenne on kartalta {{map}}. Hae kartta ja avaa tallenne sitten uudelleen.",
+  "tools": "Työkalut",
+  "toolsWorkComputerRunning": "Työkalut toimivat tietokoneella, jolla Loner-Strike on käynnissä.",
+  "wasdMoveShiftFaster": "WASD liikkuu · Vaihto nopeammin · Napsautus valitsee · Esc vapauttaa",
+  "cameraGameUnitsX": "Missä kamera on pelin yksikköinä (x y z) ja mihin se katsoo",
+  "botThoughts": " · bottien ajatuksineen",
+  "computersGraphicsStoppedDrawing": "Tietokoneesi grafiikka lakkasi piirtämästä karttaa. Näin voi käydä lepotilan tai ajuripäivityksen jälkeen.",
+  "systemCantShow3d": "Järjestelmäsi ei pysty näyttämään 3D:tä",
+  "lonerStrikeCouldntStart": "Loner-Strike ei voinut käynnistää 3D-piirtoa tällä tietokoneella. Järjestelmän tai näytönohjaimen ajureiden päivitys yleensä korjaa tämän.",
+  "dragTurnRightDrag": "Veto kääntää · Oikea veto siirtää · Rulla zoomaa · Napsautus valitsee",
+  "clickViewLookAround": "Napsauta näkymää katsellaksesi ympärillesi",
+  "dragMoveScrollZoom": "Veto siirtää · Rulla zoomaa · Napsautus valitsee",
+  "unknownMap": "tuntematon kartta",
+  "cameraOrbit": "Kierto",
+  "cameraFly": "Lento",
+  "cameraTop": "Ylhäältä",
+  "atPoint": "kohdassa {{point}}",
+  "damagedKnowledge": "Kartan karttatuntemustiedostoa ei voitu lukea. Se voi olla vioittunut; kartan pelaaminen bottien kanssa rakentaa sen uudelleen.",
+  "damagedRecording": "Tallennetta ei voitu lukea. Se voi olla katkennut tai vioittunut."
+}
