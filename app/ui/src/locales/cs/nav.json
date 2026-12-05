@@ -1,0 +1,187 @@
+{
+  "sections": "Sekce",
+  "section": {
+    "play": "Hrát",
+    "bots": "Boti",
+    "match": "Pravidla",
+    "fun": "Efekty",
+    "addons": "Doplňky",
+    "extras": "Rotace a doplňky",
+    "players": "Hráči",
+    "community": "Moderace",
+    "stats": "Statistiky",
+    "admins": "Admini",
+    "welcome": "Uvítací stránka",
+    "friends": "Hrát s přáteli",
+    "browser": "Najít servery",
+    "maps": "Mapy",
+    "mods": "Módy",
+    "skins": "Skiny a modely",
+    "sounds": "Zvuky",
+    "more": "Získat další",
+    "servers": "Servery",
+    "tools": "Nástroje",
+    "settings": "Nastavení"
+  },
+  "group": {
+    "game": "Hra",
+    "people": "Lidé",
+    "online": "Online",
+    "library": "Moje knihovna",
+    "hosting": "Hostování",
+    "tools": "Nástroje",
+    "app": "Aplikace"
+  },
+  "beta": "Beta",
+  "funTitle": "Zábava a efekty",
+  "needsHostedGame": "Vyžaduje hru, kterou hostuješ",
+  "needsGame": "Vyžaduje hru",
+  "yourGame": "Tvoje hra",
+  "gameSwitch": {
+    "back": "Zpět do tvé hry",
+    "backThenSwitch": "Zpět do tvé hry, pak přepnout na {{game}}"
+  },
+  "mine": {
+    "head": "Moje hra",
+    "title": "Tyhle stránky patří tvé vlastní hře, ne serveru {{server}}",
+    "titleGame": "Tyhle stránky patří tvé vlastní hře ({{game}}), ne serveru {{server}}",
+    "theServer": "server"
+  },
+  "switchGame": {
+    "unsaved": "Přepnout hru bez uložení změn?",
+    "ok": "Přepnout",
+    "whileOpen": "Přepnout na {{game}}? Otevřená hra poběží dál, ale aplikace bude ukazovat {{game}}, dokud nepřepneš zpět.",
+    "busy": "Přepínání na {{game}}…"
+  },
+  "leave": {
+    "unsaved": "Odejít bez uložení změn?",
+    "ok": "Odejít"
+  },
+  "update": {
+    "checkFailed": "Nepodařilo se zkontrolovat aktualizace.",
+    "outInstall": "Vyšel Loner-Strike {{version}}. Nainstaluj ho v Nastavení.",
+    "latest": "Máš nejnovější verzi.",
+    "checking": "Hledání aktualizací…",
+    "didntInstall": "Aktualizace se nenainstalovala.",
+    "installedRestarting": "Nainstalováno. Restartování…",
+    "installingVersion": "Instalace Loner-Strike {{version}}…",
+    "out": "Vyšel Loner-Strike {{version}}",
+    "details": "Podrobnosti",
+    "install": "Nainstalovat",
+    "restarting": "Restartování…",
+    "installing": "Instalace…",
+    "hide": "Skrýt do další aktualizace"
+  },
+  "attention": {
+    "servers": "Ke kontrole: {{n}} – servery s čekající aktualizací, servery, které neodpovídají, zastavené pádem, s nedokončenou instalací nebo čekající na restart",
+    "mods": "K aktualizaci: {{n}} – části Loner-Strike s čekající aktualizací",
+    "community": "K přečtení: {{n}} – hlášení hráčů, na která se ještě nikdo nepodíval",
+    "settings": "Aktualizace Loner-Strike: {{n}}"
+  },
+  "splash": {
+    "signedOut": "Nepřihlášeno",
+    "notAnswering": "Loner-Strike neodpovídá",
+    "serverDidntStart": "Vlastní server aplikace se nespustil. Restartuj Loner-Strike.",
+    "cantReachComputer": "Nedaří se spojit s tvým počítačem. Zkontroluj, že je zapnutý a na stejné Wi-Fi jako tenhle telefon.",
+    "loading": "Načítání…",
+    "cantReach": "Nedaří se spojit s Loner-Strike"
+  },
+  "phoneSetup": {
+    "title": "Dokonči instalaci na počítači",
+    "text": "Loner-Strike ještě není nastavený. Otevři ho na počítači, kde je hra, nastav ho tam a tahle stránka se naplní.",
+    "checkAgain": "Zkontrolovat znovu",
+    "useAnyway": "Přesto použít"
+  },
+  "foot": {
+    "website": "Web",
+    "docs": "Dokumentace",
+    "madeBy": "Vytvořil <link>nanoshrine</link>"
+  },
+  "more": {
+    "tab": "Další",
+    "toLookAt": "Ke kontrole: {{n}}",
+    "sheet": "Další sekce",
+    "mine": "Tohle otevírá tvou vlastní hru, ne server {{server}}."
+  },
+  "serverState": {
+    "unreachable": "nedostupný",
+    "running": "běží",
+    "settingUp": "instaluje se",
+    "failed": "nedokončený",
+    "crashed": "spadl",
+    "stopped": "zastavený"
+  },
+  "servers": {
+    "all": "Všechny servery",
+    "allCount": "Všechny servery ({{n}})",
+    "shared": "Sdílené",
+    "sharedWithYou": "sdílené s tebou",
+    "admin": "Admin",
+    "moderator": "Moderátor",
+    "new": "Nový server"
+  },
+  "tools": {
+    "overview": "Přehled",
+    "updatesReady_one": "{{count}} aktualizace připravena",
+    "updatesReady_few": "{{count}} aktualizace připraveny",
+    "updatesReady_other": "{{count}} aktualizací připraveno",
+    "communityUpdatesReady_one": "{{count}} aktualizace z komunity připravena",
+    "communityUpdatesReady_few": "{{count}} aktualizace z komunity připraveny",
+    "communityUpdatesReady_other": "{{count}} aktualizací z komunity připraveno"
+  },
+  "working": {
+    "more": "(+ další {{n}})"
+  },
+  "strip": {
+    "cantReach": "Nedostupný",
+    "notHosting": "Nehostuje",
+    "notRunning": "Neběží",
+    "players_one": "{{n}}/{{max}} hráč",
+    "players_few": "{{n}}/{{max}} hráči",
+    "players_other": "{{n}}/{{max}} hráčů",
+    "bots_one": "({{count}} bot)",
+    "bots_few": "({{count}} boti)",
+    "bots_other": "({{count}} botů)",
+    "left": "zbývá {{time}}",
+    "next": "další {{map}}",
+    "paused": "Pozastaveno",
+    "recording": "Nahrávání",
+    "scoreRounds": "Vyhraná kola: T {{t}}, CT {{ct}}",
+    "scoreKills": "Zabití: T {{t}}, CT {{ct}}",
+    "scoreKillsByTeam": "Zabití podle týmu: T {{t}}, CT {{ct}}",
+    "rounds": "kola",
+    "kills": "zabití",
+    "updating": "Aktualizace…",
+    "healthTab": "Jeho karta Stav",
+    "updateWaiting": "Čeká aktualizace",
+    "reconnecting": "Opětovné připojování…",
+    "live": "Živě"
+  },
+  "uptime": {
+    "justStarted": "právě spuštěn",
+    "min": "běží {{m}} min",
+    "hours": "běží {{h}} h {{m}} min",
+    "days": "běží {{d}} d {{h}} h"
+  },
+  "where": {
+    "server": "Server: <b>{{name}}</b>",
+    "sharedAdmin": "sdílený s tebou jako adminem",
+    "sharedModerator": "sdílený s tebou jako moderátorem",
+    "back": "Zpět do mé hry",
+    "yourGame": "Tvoje hra"
+  },
+  "waiting": {
+    "gameOpenComputer": "Tohle funguje ve hře, kterou hostuješ. Hra {{game}} je otevřená, ale nehostuje hru: spusť hru v jejím menu New Game, nebo ji vyber na stránce Hrát a Loner-Strike ji restartuje.",
+    "gameOpenPhone": "Tohle funguje ve hře, kterou hostuješ. Hra {{game}} je otevřená, ale nehostuje hru: spusť hru v jejím menu New Game, nebo ji na počítači zavři a spusť hru ze stránky Hrát.",
+    "start": "Tohle funguje ve hře, kterou hostuješ. Spusť ji ze stránky Hrát a tahle stránka se naplní.",
+    "goToPlay": "Přejít na Hrát",
+    "startGame": "Spustit hru",
+    "notSetUp": "Loner-Strike v téhle hře ještě není nastavený, takže není co ovládat.",
+    "setUp": "Nastavit"
+  },
+  "homeHint": {
+    "ios": "Dej si Loner-Strike na plochu: klepni na <b>Sdílet</b> a pak na <b>Přidat na plochu</b>. Otevře se jako aplikace.",
+    "android": "Dej si Loner-Strike na plochu: klepni na <b>⋮</b> a pak na <b>Přidat na plochu</b>.",
+    "gotIt": "Rozumím"
+  }
+}
