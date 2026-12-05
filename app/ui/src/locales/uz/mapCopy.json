@@ -1,0 +1,76 @@
+{
+  "post": {
+    "couldntReachTheApp": "Ilovaga ulanib bo‘lmadi."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Nusxalash kuzatuvi uzildi. Nima yetib kelganini ko‘rish uchun server kartalarini tekshiring.",
+    "copied": "Nusxalandi.",
+    "couldntCopyThoseMaps": "Bu kartalarni nusxalab bo‘lmadi.",
+    "stopping": "To‘xtatilmoqda…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Kartalar nusxalanmoqda…",
+    "stop": "To‘xtatish",
+    "mapsAlreadyCopiedStayOn": "Allaqachon nusxalangan kartalar serverda qoladi."
+  },
+  "copyToServers": {
+    "copyToAServer": "{{map}} kartasini serverga nusxalash",
+    "theMapGoesWithWhat": "Karta o‘ziga kerakli narsalar (teksturalar, osmon, modellar, ovozlar, botlar fayli) bilan birga ketadi. Serverda allaqachon bor fayllar o‘zgarishsiz qoladi.",
+    "lookingAtYourServers": "Serverlaringiz ko‘rib chiqilmoqda…",
+    "youHaveNoServersThat": "Sizda hali sozlangan server yo‘q.",
+    "servers": "Serverlar",
+    "hasIt": "Bor",
+    "notInYourGame": "O‘yiningizda yo‘q",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} — Condition Zero kartasi. Odatda CS 1.6 da ham ishlaydi, lekin yuklanishini tekshiring.",
+    "copy": "Nusxalash",
+    "close": "Yopish",
+    "copyToServers_one": "{{count}} ta serverga nusxalash",
+    "copyToServers_other": "{{count}} ta serverga nusxalash"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Kartalar nusxalanmoqda: {{name}}…",
+    "copyMapsFromYourGame": "O‘yiningizdan kartalarni nusxalash",
+    "mapsInYourGameThat": "O‘yiningizdagi, {{name}} serverida hali yo‘q kartalar. Har biri o‘ziga kerakli narsalar bilan ketadi; serverda allaqachon bor fayllar o‘zgarishsiz qoladi.",
+    "lookingAtYourMaps": "Kartalaringiz ko‘rib chiqilmoqda…",
+    "hasEveryMapYourGame": "{{name}} serverida o‘yiningizdagi barcha kartalar bor.",
+    "searchYourMaps": "Kartalaringizni qidirish",
+    "searchMaps": "Kartalarni qidirish",
+    "mapType": "Karta turi",
+    "selectAll": "Hammasini tanlash",
+    "clear": "Tozalash",
+    "noMapsPickedYet": "Hali karta tanlanmagan",
+    "yourMaps": "Kartalaringiz",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Mos karta yo‘q.",
+    "conditionZeroMapsUsuallyWork": "Condition Zero kartalari odatda CS 1.6 da ham ishlaydi, lekin yuklanishini tekshiring.",
+    "copy": "Nusxalash",
+    "copying": "Nusxalanmoqda…",
+    "close": "Yopish",
+    "pickedSize_one": "{{count}} ta karta, {{size}}",
+    "pickedSize_other": "{{count}} ta karta, {{size}}",
+    "copyMaps_one": "{{count}} ta kartani nusxalash",
+    "copyMaps_other": "{{count}} ta kartani nusxalash"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "O‘yinchilar har bir kartani birinchi marta o‘ynalganda yuklab oladi. Agar serverda tez yuklash (FastDL) yoqilmagan bo‘lsa, katta to‘plamlar sekin yuklanadi («Rotatsiya va qo‘shimcha» → «Tez yuklash»)."
+  },
+  "cats": {
+    "recentlyPlayed": "Yaqinda o‘ynalgan",
+    "bombDefusal": "Bombani zararsizlantirish",
+    "hostageRescue": "Garovdagilarni qutqarish",
+    "jailbreak": "Jailbreak",
+    "zombie": "Zombi",
+    "racing": "Poyga",
+    "arenaFun": "Arena va fan",
+    "all": "Hammasi",
+    "favorites": "Sevimlilar",
+    "objectives": "Vazifali",
+    "surf": "Surf",
+    "other": "Boshqa"
+  },
+  "busy": {
+    "copyingMap": "Nusxalanmoqda: {{map}}…"
+  }
+}
