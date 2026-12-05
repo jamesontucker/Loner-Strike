@@ -160,7 +160,8 @@ fn fix_names(text: &str, parts: &[String]) -> String {
             let hit = parts.iter().find(|p| {
                 let pl = p.to_lowercase();
                 pl.chars().next() == lw.chars().next()
-                    && (sound_key(&lw) == sound_key(p) || edits(&lw, &pl) <= if p.len() <= 5 { 1 } else { 2 })
+                    // (by sound only from 4 letters: Turkish "gel" sounds like Gill)
+                    && ((lw.chars().count() >= 4 && sound_key(&lw) == sound_key(p)) || edits(&lw, &pl) <= if p.len() <= 5 { 1 } else { 2 })
             });
             if let Some(p) = hit {
                 *w = w.replace(&core, p);
