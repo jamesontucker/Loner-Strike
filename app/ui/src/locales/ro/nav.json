@@ -1,0 +1,187 @@
+{
+  "sections": "Secțiuni",
+  "section": {
+    "play": "Joacă",
+    "bots": "Boți",
+    "match": "Reguli",
+    "fun": "Efecte",
+    "addons": "Addon-uri",
+    "extras": "Rotație și extra",
+    "players": "Jucători",
+    "community": "Moderare",
+    "stats": "Statistici",
+    "admins": "Admini",
+    "welcome": "Pagina de bun venit",
+    "friends": "Joacă cu prietenii",
+    "browser": "Caută servere",
+    "maps": "Hărți",
+    "mods": "Moduri",
+    "skins": "Skinuri și modele",
+    "sounds": "Sunete",
+    "more": "Descarcă mai mult",
+    "servers": "Servere",
+    "tools": "Instrumente",
+    "settings": "Setări"
+  },
+  "group": {
+    "game": "Joc",
+    "people": "Oameni",
+    "online": "Online",
+    "library": "Biblioteca mea",
+    "hosting": "Hosting",
+    "tools": "Instrumente",
+    "app": "Aplicație"
+  },
+  "beta": "Beta",
+  "funTitle": "Distracție și efecte",
+  "needsHostedGame": "Merge doar într-un joc pe care îl hostezi",
+  "needsGame": "Are nevoie de un joc",
+  "yourGame": "Jocul tău",
+  "gameSwitch": {
+    "back": "Înapoi la jocul tău",
+    "backThenSwitch": "Înapoi la jocul tău, apoi treci pe {{game}}"
+  },
+  "mine": {
+    "head": "Jocul meu",
+    "title": "Paginile astea sunt pentru jocul tău, nu pentru {{server}}",
+    "titleGame": "Paginile astea sunt pentru jocul tău ({{game}}), nu pentru {{server}}",
+    "theServer": "server"
+  },
+  "switchGame": {
+    "unsaved": "Schimbi jocul fără să salvezi modificările?",
+    "ok": "Schimbă",
+    "whileOpen": "Treci pe {{game}}? Jocul deschis merge mai departe, dar aplicația arată {{game}} până revii.",
+    "busy": "Se trece pe {{game}}…"
+  },
+  "leave": {
+    "unsaved": "Pleci fără să salvezi modificările?",
+    "ok": "Pleacă"
+  },
+  "update": {
+    "checkFailed": "Nu s-a putut verifica dacă există actualizări.",
+    "outInstall": "A apărut Loner-Strike {{version}}. Instalează-l din Setări.",
+    "latest": "Ai cea mai nouă versiune.",
+    "checking": "Se caută actualizări…",
+    "didntInstall": "Actualizarea nu s-a instalat.",
+    "installedRestarting": "Instalat. Se repornește…",
+    "installingVersion": "Se instalează Loner-Strike {{version}}…",
+    "out": "A apărut Loner-Strike {{version}}",
+    "details": "Detalii",
+    "install": "Instalează",
+    "restarting": "Se repornește…",
+    "installing": "Se instalează…",
+    "hide": "Ascunde până la următoarea actualizare"
+  },
+  "attention": {
+    "servers": "De verificat: {{n}} (servere cu actualizări în așteptare, care nu răspund, oprite de un crash, cu instalarea neterminată sau care așteaptă un restart)",
+    "mods": "De actualizat: {{n}} (părți din Loner-Strike cu actualizări în așteptare)",
+    "community": "De citit: {{n}} (reclamații de la jucători pe care nu le-a văzut nimeni)",
+    "settings": "Actualizări pentru Loner-Strike: {{n}}"
+  },
+  "splash": {
+    "signedOut": "Neconectat",
+    "notAnswering": "Loner-Strike nu răspunde",
+    "serverDidntStart": "Serverul intern al aplicației nu a pornit. Repornește Loner-Strike.",
+    "cantReachComputer": "Nu pot contacta calculatorul. Verifică dacă e pornit și pe același Wi-Fi ca telefonul.",
+    "loading": "Se încarcă…",
+    "cantReach": "Nu pot contacta Loner-Strike"
+  },
+  "phoneSetup": {
+    "title": "Termină instalarea pe calculator",
+    "text": "Loner-Strike nu e instalat încă. Deschide-l pe calculatorul pe care e jocul, instalează-l acolo și pagina asta se completează singură.",
+    "checkAgain": "Verifică din nou",
+    "useAnyway": "Folosește-l oricum"
+  },
+  "foot": {
+    "website": "Site",
+    "docs": "Documentație",
+    "madeBy": "Făcut de <link>nanoshrine</link>"
+  },
+  "more": {
+    "tab": "Mai mult",
+    "toLookAt": "De verificat: {{n}}",
+    "sheet": "Mai multe secțiuni",
+    "mine": "Astea deschid jocul tău, nu {{server}}."
+  },
+  "serverState": {
+    "unreachable": "nu răspunde",
+    "running": "pornit",
+    "settingUp": "se instalează",
+    "failed": "neterminat",
+    "crashed": "a dat crash",
+    "stopped": "oprit"
+  },
+  "servers": {
+    "all": "Toate serverele",
+    "allCount": "Toate serverele ({{n}})",
+    "shared": "Partajate",
+    "sharedWithYou": "partajat cu tine",
+    "admin": "Admin",
+    "moderator": "Moderator",
+    "new": "Server nou"
+  },
+  "tools": {
+    "overview": "Prezentare",
+    "updatesReady_one": "{{count}} actualizare gata",
+    "updatesReady_few": "{{count}} actualizări gata",
+    "updatesReady_other": "{{count}} de actualizări gata",
+    "communityUpdatesReady_one": "{{count}} actualizare din comunitate gata",
+    "communityUpdatesReady_few": "{{count}} actualizări din comunitate gata",
+    "communityUpdatesReady_other": "{{count}} de actualizări din comunitate gata"
+  },
+  "working": {
+    "more": "(+încă {{n}})"
+  },
+  "strip": {
+    "cantReach": "Nu răspunde",
+    "notHosting": "Nu hostezi",
+    "notRunning": "Oprit",
+    "players_one": "{{n}}/{{max}} jucător",
+    "players_few": "{{n}}/{{max}} jucători",
+    "players_other": "{{n}}/{{max}} jucători",
+    "bots_one": "({{count}} bot)",
+    "bots_few": "({{count}} boți)",
+    "bots_other": "({{count}} de boți)",
+    "left": "au rămas {{time}}",
+    "next": "urmează {{map}}",
+    "paused": "Pe pauză",
+    "recording": "Se înregistrează",
+    "scoreRounds": "Runde câștigate: T {{t}}, CT {{ct}}",
+    "scoreKills": "Kill-uri: T {{t}}, CT {{ct}}",
+    "scoreKillsByTeam": "Kill-uri pe echipe: T {{t}}, CT {{ct}}",
+    "rounds": "runde",
+    "kills": "kill-uri",
+    "updating": "Se actualizează…",
+    "healthTab": "Fila lui Stare",
+    "updateWaiting": "Actualizare în așteptare",
+    "reconnecting": "Se reconectează…",
+    "live": "Live"
+  },
+  "uptime": {
+    "justStarted": "abia pornit",
+    "min": "pornit de {{m}} min",
+    "hours": "pornit de {{h}} h {{m}} min",
+    "days": "pornit de {{d}} z {{h}} h"
+  },
+  "where": {
+    "server": "Server: <b>{{name}}</b>",
+    "sharedAdmin": "partajat cu tine ca admin",
+    "sharedModerator": "partajat cu tine ca moderator",
+    "back": "Înapoi la jocul meu",
+    "yourGame": "Jocul tău"
+  },
+  "waiting": {
+    "gameOpenComputer": "Asta merge într-un joc pe care îl hostezi. {{game}} e deschis, dar nu hostează niciun joc: pornește unul din meniul New Game sau alege unul pe pagina Joacă și Loner-Strike îl repornește.",
+    "gameOpenPhone": "Asta merge într-un joc pe care îl hostezi. {{game}} e deschis, dar nu hostează niciun joc: pornește unul din meniul New Game sau închide-l pe calculator și pornește unul de pe pagina Joacă.",
+    "start": "Asta merge într-un joc pe care îl hostezi. Pornește unul de pe pagina Joacă și pagina asta se completează.",
+    "goToPlay": "Mergi la Joacă",
+    "startGame": "Pornește un joc",
+    "notSetUp": "Loner-Strike nu e instalat încă pe jocul ăsta, deci nu ai ce controla.",
+    "setUp": "Instalează-l"
+  },
+  "homeHint": {
+    "ios": "Pune Loner-Strike pe ecranul principal: apasă <b>Distribuie</b>, apoi <b>Adaugă pe ecranul principal</b>. Se deschide ca o aplicație.",
+    "android": "Pune Loner-Strike pe ecranul principal: apasă <b>⋮</b>, apoi <b>Adaugă pe ecranul de pornire</b>.",
+    "gotIt": "Am înțeles"
+  }
+}
