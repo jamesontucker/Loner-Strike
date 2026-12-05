@@ -292,7 +292,7 @@ fn save(data: &Path, a: &Admins) -> Result<(), String> {
 /// The Loner-Strike block for users.ini (expired people left out).
 fn users_block(people: &[Person], today: &str, nl: &str) -> String {
     let mut out = vec![BEGIN.to_string()];
-    for p in people.iter().filter(|p| valid_steamid(&p.id) && !expired(p, today)) {
+    for p in people.iter().filter(|p| listed(p) && !expired(p, today)) {
         let label = clean_text(if p.name.is_empty() { &p.id } else { &p.name }, 40);
         let until = p.expires.as_deref().map(|e| format!(", until {e}")).unwrap_or_default();
         out.push(format!("; {label} ({}{until})", p.role.word()));
@@ -841,6 +841,41 @@ pub fn ensure_owner(g: &Game, steam: &str, name: &str) -> Result<bool, String> {
     Ok(true)
 }
 
+/// The note on the Owner entry a claim in game made (OWNER_CLAIMED in servers.rs)
+pub const CLAIMED_NOTE: &str = "You (claimed in game)";
+
+/// A VALVE_ ID as Reunion gives it to a client that has no SteamID
+/// ("VALVE_1:0:123456"): never a Steam account, so never matched by valid_steamid.
+pub fn valid_valveid(s: &str) -> bool {
+    s.strip_prefix("VALVE_").is_some_and(|rest| valid_steamid(&format!("STEAM_{rest}")))
+}
+
+/// Whose access users.ini gives: SteamIDs, and VALVE_ IDs only on the Owner entry a claim in
+/// game made (no other way puts a VALVE_ ID on the list).
+fn listed(p: &Person) -> bool {
+    valid_steamid(&p.id) || (valid_valveid(&p.id) && p.note == CLAIMED_NOTE)
+}
+
+/// The Owner who claimed this server in game with the one-time code (servers::owner_claim_args)
+/// with a VALVE_ ID: that ID added as Owner, like ensure_owner. A
+/// claimed ID that's already on the list keeps its role. Ok(true) when it added them.
+pub fn ensure_claimed_owner(g: &Game, id: &str, name: &str) -> Result<bool, String> {
+    let id = id.trim().to_uppercase();
+    if !valid_valveid(&id) {
+        return Ok(false);
+    }
+    if load(&g.data).people.iter().any(|p| p.id == id) {
+        return Ok(false);
+    }
+    change(g, |a| {
+        if !a.people.iter().any(|p| p.id == id) {
+            a.people.push(Person { id: id.clone(), name: clean_text(name, 32), role: Role::Owner, expires: None, note: CLAIMED_NOTE.into() });
+        }
+        Ok(())
+    })?;
+    Ok(true)
+}
+
 /// The note on admins shared control adds, so it only ever changes or removes its own
 pub const SHARED_NOTE: &str = "Shared control";
 
@@ -1233,6 +1268,17 @@ pub(crate) fn copy_bans(from: &Game, to: &Game) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn non_steam_ids_only_by_a_claim() {
+        assert!(valid_valveid("VALVE_1:0:123456") && !valid_valveid("STEAM_0:0:1") && !valid_valveid("VALVE_ID_LAN") && !valid_valveid("VALVE_1:0:1\""));
+        assert!(!valid_steamid("VALVE_1:0:123456"), "a VALVE_ ID is never a SteamID");
+        let claimed = Person { id: "VALVE_1:0:42".into(), name: "me".into(), role: Role::Owner, expires: None, note: CLAIMED_NOTE.into() };
+        let typed = Person { id: "VALVE_1:1:43".into(), name: "x".into(), role: Role::Owner, expires: None, note: String::new() };
+        let block = users_block(&[claimed, typed], "2026-12-05", "\n");
+        assert!(block.contains("\"VALVE_1:0:42\" \"\" \"abcdefghijklmnopqrstu\" \"ce\""));
+        assert!(!block.contains("VALVE_1:1:43"), "only a claim in game lists a VALVE_ ID");
+    }
 
     #[test]
     fn supporters_have_their_own_block() {

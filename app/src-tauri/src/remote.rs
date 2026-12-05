@@ -897,6 +897,16 @@ mkdir -p addons/metamod
 # (the line added if missing: other Metamod plugins the owner put in stay)
 touch addons/metamod/plugins.ini
 grep -qF addons/amxmodx/dlls/amxmodx_mm_i386.so addons/metamod/plugins.ini || printf 'linux %s\n' addons/amxmodx/dlls/amxmodx_mm_i386.so >> addons/metamod/plugins.ini
+# Reunion (other clients, under VALVE_ IDs: the app's reunion.rs), first in
+# Metamod's list; reunion.cfg with a salt of this server's own, made once and kept
+fetch "$REU_URL" reunion.zip "$REU_SHA"; unzip -o -q "$TMP/reunion.zip" "addons/reunion/reunion_mm_i386.so" -d .
+if [ ! -f reunion.cfg ] || { head -n1 reunion.cfg | grep -qF "$REU_MARK" && grep -q '^SteamIdHashSalt = @SALT@' reunion.cfg; }; then
+  SALT=$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 48)
+  printf '%s' "$REU_CFG" | base64 -d | sed "s/@SALT@/$SALT/" > reunion.cfg.new && mv -f reunion.cfg.new reunion.cfg
+fi
+if ! grep -v '^[[:space:]]*[;/]' addons/metamod/plugins.ini | grep -qF reunion_mm_i386.so; then
+  sed -i '1i linux addons/reunion/reunion_mm_i386.so' addons/metamod/plugins.ini
+fi
 # relocalizebugfix, which earlier versions put in, never loads on ReHLDS API 3 ("fail" in meta
 # list): out. The bot brain does its job ('#' in chat, '%' and '#' in names)
 sed -i '/relocalizebugfix/Id' addons/metamod/plugins.ini; rm -rf addons/relocalizebugfix
@@ -920,6 +930,9 @@ pub const FOUNDATION_ENV: &[(&str, &str)] = &[
     ("RH_SHA", crate::setup::foundation::REHLDS.sha256),
     ("REAPI_URL", crate::setup::foundation::REAPI.url),
     ("REAPI_SHA", crate::setup::foundation::REAPI.sha256),
+    ("REU_URL", crate::setup::foundation::REUNION.url),
+    ("REU_SHA", crate::setup::foundation::REUNION.sha256),
+    ("REU_MARK", crate::reunion::MARK),
     ("MIRROR", crate::setup::fetch::MIRROR),
 ];
 
@@ -1743,6 +1756,7 @@ sudo systemctl reload ssh 2>/dev/null || sudo systemctl reload sshd
 pub fn setup_env(id: &str, game: &str) -> String {
     let mut env = vec![format!("SRVDIR={}", shell_quote(&server_dir(id))), format!("GAME={}", shell_quote(game))];
     env.extend(FOUNDATION_ENV.iter().map(|(k, v)| format!("{k}={}", shell_quote(v))));
+    env.push(format!("REU_CFG={}", shell_quote(&crate::reunion::template_b64())));
     env.join(" ")
 }
 

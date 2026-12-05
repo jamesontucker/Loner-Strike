@@ -171,7 +171,7 @@
     "saving": "Saqlanmoqda…"
   },
   "vps": {
-    "note": "{{name}} {{host}} mashinasida ishlaydi, shuning uchun do‘stlar unga to‘g‘ridan-to‘g‘ri ulanadi. Ularga Steam’dagi Counter-Strike kerak.",
+    "note": "{{name}} {{host}} mashinasida ishlaydi, shuning uchun do‘stlar unga to‘g‘ridan-to‘g‘ri ulanadi. Ularga Counter-Strike’ning o‘z nusxasi kerak.",
     "canJoin": "Do‘stlar hozir kira oladi",
     "startServer": "Serverni ishga tushiring, do‘stlar kira oladi",
     "copyAddress": "Manzilni nusxalash",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Buni do‘stlaringizga yuboring",
   "copyMessage": "Xabarni nusxalash",
-  "note": "Ularga Steam’dagi Counter-Strike kerak. Qanday ulanishlarini tanlang.",
-  "noteServer": "Do‘stlar {{name}} serveriga kiradi. Ularga Steam’dagi Counter-Strike kerak. Qanday ulanishlarini tanlang.",
+  "note": "Ularga Counter-Strike’ning o‘z nusxasi kerak. Qanday ulanishlarini tanlang.",
+  "noteServer": "Do‘stlar {{name}} serveriga kiradi. Ularga Counter-Strike’ning o‘z nusxasi kerak. Qanday ulanishlarini tanlang.",
   "lanOnly": "Bu server faqat tarmog‘ingizdagi odamlarni kiritadi. Buni ishlatish uchun «Kim kira oladi» bo‘limida «Manzili bor har kim» yoki «Steam’da ro‘yxatda» variantini tanlab, saqlang.",
   "how": "Do‘stlar qanday ulanadi",
   "cantGetIn": "Do‘stlar kira olmayaptimi? <link>Nimani tekshirish kerak</link>.",

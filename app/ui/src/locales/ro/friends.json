@@ -171,7 +171,7 @@
     "saving": "Se salvează…"
   },
   "vps": {
-    "note": "{{name}} rulează pe {{host}}, așa că prietenii se conectează direct la el. Au nevoie de Counter-Strike pe Steam.",
+    "note": "{{name}} rulează pe {{host}}, așa că prietenii se conectează direct la el. Au nevoie de propria copie a Counter-Strike.",
     "canJoin": "Prietenii pot intra acum",
     "startServer": "Pornește serverul și prietenii pot intra",
     "copyAddress": "Copiază adresa",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Trimite asta prietenilor",
   "copyMessage": "Copiază mesajul",
-  "note": "Au nevoie de Counter-Strike pe Steam. Alege cum se conectează.",
-  "noteServer": "Prietenii intră pe {{name}}. Au nevoie de Counter-Strike pe Steam. Alege cum se conectează.",
+  "note": "Au nevoie de propria copie a Counter-Strike. Alege cum se conectează.",
+  "noteServer": "Prietenii intră pe {{name}}. Au nevoie de propria copie a Counter-Strike. Alege cum se conectează.",
   "lanOnly": "Serverul ăsta lasă să intre doar oamenii din rețeaua ta. Ca să folosești asta, alege „Oricine are adresa” sau „Listat pe Steam” la Cine poate intra, apoi salvează.",
   "how": "Cum se conectează prietenii",
   "cantGetIn": "Prietenii nu pot intra? <link>Ce să verifici</link>.",

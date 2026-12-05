@@ -171,7 +171,7 @@
     "saving": "Salvestamine…"
   },
   "vps": {
-    "note": "{{name}} töötab masinas {{host}}, seega sõbrad ühenduvad otse sellega. Neil on vaja Steamis Counter-Strike'i.",
+    "note": "{{name}} töötab masinas {{host}}, seega sõbrad ühenduvad otse sellega. Neil on vaja oma Counter-Strike'i koopiat.",
     "canJoin": "Sõbrad saavad nüüd liituda",
     "startServer": "Käivita server ja sõbrad saavad liituda",
     "copyAddress": "Kopeeri aadress",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Saada see sõpradele",
   "copyMessage": "Kopeeri sõnum",
-  "note": "Neil on vaja Steamis Counter-Strike'i. Vali, kuidas nad ühenduvad.",
-  "noteServer": "Sõbrad liituvad serveriga {{name}}. Neil on vaja Steamis Counter-Strike'i. Vali, kuidas nad ühenduvad.",
+  "note": "Neil on vaja oma Counter-Strike'i koopiat. Vali, kuidas nad ühenduvad.",
+  "noteServer": "Sõbrad liituvad serveriga {{name}}. Neil on vaja oma Counter-Strike'i koopiat. Vali, kuidas nad ühenduvad.",
   "lanOnly": "See server laseb sisse ainult sinu võrgu inimesi. Selle kasutamiseks vali jaotises „Kes saab liituda“ „Igaüks, kellel on aadress“ või „Steamis nähtav“ ja salvesta.",
   "how": "Kuidas sõbrad ühenduvad",
   "cantGetIn": "Sõbrad ei saa sisse? <link>Mida kontrollida</link>.",

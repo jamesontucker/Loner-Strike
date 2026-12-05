@@ -40,6 +40,7 @@ mod plugins;
 mod prefs;
 mod rcon;
 mod remote;
+mod reunion; // Reunion on our dedicated servers (ReHLDS): other clients, under VALVE_ IDs
 mod scrim;
 mod server;
 mod navs;

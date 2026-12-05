@@ -171,7 +171,7 @@
     "saving": "Saugoma…"
   },
   "vps": {
-    "note": "Serveris {{name}} veikia mašinoje {{host}}, tad draugai jungiasi tiesiai prie jo. Jiems reikia Counter-Strike iš Steam.",
+    "note": "Serveris {{name}} veikia mašinoje {{host}}, tad draugai jungiasi tiesiai prie jo. Jiems reikia savo Counter-Strike kopijos.",
     "canJoin": "Draugai jau gali prisijungti",
     "startServer": "Paleisk serverį, ir draugai galės prisijungti",
     "copyAddress": "Kopijuoti adresą",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Nusiųsk tai draugams",
   "copyMessage": "Kopijuoti žinutę",
-  "note": "Jiems reikia Counter-Strike iš Steam. Pasirink, kaip jie jungsis.",
-  "noteServer": "Draugai jungiasi prie serverio {{name}}. Jiems reikia Counter-Strike iš Steam. Pasirink, kaip jie jungsis.",
+  "note": "Jiems reikia savo Counter-Strike kopijos. Pasirink, kaip jie jungsis.",
+  "noteServer": "Draugai jungiasi prie serverio {{name}}. Jiems reikia savo Counter-Strike kopijos. Pasirink, kaip jie jungsis.",
   "lanOnly": "Šis serveris įleidžia tik tavo tinklo žmones. Norint tai naudoti, skiltyje „Kas gali prisijungti“ pasirink „Visi, turintys adresą“ arba „Steam sąraše“ ir išsaugok.",
   "how": "Kaip jungiasi draugai",
   "cantGetIn": "Draugai negali prisijungti? <link>Ką patikrinti</link>.",

@@ -171,7 +171,7 @@
     "saving": "Mentés…"
   },
   "vps": {
-    "note": "A(z) {{name}} itt fut: {{host}}, így a haverok közvetlenül hozzá csatlakoznak. Steames Counter-Strike kell nekik.",
+    "note": "A(z) {{name}} itt fut: {{host}}, így a haverok közvetlenül hozzá csatlakoznak. Saját Counter-Strike-példány kell nekik.",
     "canJoin": "A haverok már csatlakozhatnak",
     "startServer": "Indítsd el a szervert, és a haverok csatlakozhatnak",
     "copyAddress": "Cím másolása",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Küldd el ezt a haveroknak",
   "copyMessage": "Üzenet másolása",
-  "note": "Steames Counter-Strike kell nekik. Válaszd ki, hogyan csatlakoznak.",
-  "noteServer": "A haverok ide csatlakoznak: {{name}}. Steames Counter-Strike kell nekik. Válaszd ki, hogyan csatlakoznak.",
+  "note": "Saját Counter-Strike-példány kell nekik. Válaszd ki, hogyan csatlakoznak.",
+  "noteServer": "A haverok ide csatlakoznak: {{name}}. Saját Counter-Strike-példány kell nekik. Válaszd ki, hogyan csatlakoznak.",
   "lanOnly": "Ez a szerver csak a hálózatodon lévőket engedi be. Ehhez a „Ki csatlakozhat” részben válaszd a „Bárki a címmel” vagy a „Listázva a Steamen” lehetőséget, aztán ments.",
   "how": "Hogyan csatlakoznak a haverok",
   "cantGetIn": "A haverok nem tudnak bejönni? <link>Mit ellenőrizz</link>.",

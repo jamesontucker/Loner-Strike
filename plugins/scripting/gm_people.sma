@@ -1010,7 +1010,8 @@ today()
 	return get_systime() / 86400
 }
 
-// How a player is known: a person by their Steam ID (their name changes), a bot by its name
+// How a player is known: a person by their Steam ID or the VALVE_ ID a server with Reunion
+// gives them (their name changes), a bot by its name
 // without the clan tag. A person with no Steam ID (a LAN, no Steam) by their name, kept apart
 // from the bots' ("h:Dave"): a person who took a bot's name isn't that bot
 memory_name(id, out[], len)
@@ -1018,7 +1019,7 @@ memory_name(id, out[], len)
 	if (!is_user_bot(id))
 	{
 		get_user_authid(id, out, len)
-		if (equal(out, "STEAM_", 6) && !equal(out, "STEAM_ID_", 9))
+		if ((equal(out, "STEAM_", 6) && !equal(out, "STEAM_ID_", 9)) || (equal(out, "VALVE_", 6) && !equal(out, "VALVE_ID_", 9)))
 			return
 	}
 	new name[32], bare[32]
