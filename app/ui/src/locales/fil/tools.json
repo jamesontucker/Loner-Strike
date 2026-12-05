@@ -73,7 +73,7 @@
     },
     "creatures": {
       "label": "Creature Studio",
-      "blurb": "Gawin ang mga creature na ibinabato sa iyo ng mga mode: zombie, alien, turret at boss, kasama ang mga wave nila."
+      "blurb": "Gawin ang mga creature na kakalabanin mo sa mga mode: zombie, alien, turret at boss, kasama ang mga wave nila."
     },
     "plugins": {
       "label": "Plugin Studio",
@@ -142,10 +142,10 @@
   "mapIsntComputer": "Wala sa computer na ito ang map na iyon",
   "n3dViewStopped": "Huminto ang 3D view",
   "fileIsntGame": "Wala sa game mo ang file na {{wads}}.",
-  "texturesMissingList_one": "{{count}} texture ang nawawala: {{list}}{{more}}. Lumalabas sila bilang magenta na checker.",
-  "texturesMissingList_other": "{{count}} texture ang nawawala: {{list}}{{more}}. Lumalabas sila bilang magenta na checker.",
+  "texturesMissingList_one": "{{count}} texture ang nawawala: {{list}}{{more}}. Lumalabas ang mga ito bilang magenta na checker.",
+  "texturesMissingList_other": "{{count}} texture ang nawawala: {{list}}{{more}}. Lumalabas ang mga ito bilang magenta na checker.",
   "testRoomNoNav": "Walang nav ang test room.",
-  "testRoomNoKnowledge": "Walang kaalaman ang test room.",
+  "testRoomNoKnowledge": "Walang knowledge file ang test room.",
   "filesArentGame": "Wala sa game mo ang mga file na ito: {{list}}.",
   "mapFileNoSurfaces": "Walang surface na maiguguhit ang map file na ito. Baka hindi pa tapos o sira ito.",
   "mapsEntitiesCouldntRead": "Hindi mabasa ang mga entity ng map na ito, kaya hindi ipinapakita ang mga spawn at pinto.",
@@ -166,6 +166,6 @@
   "cameraFly": "Lipad",
   "cameraTop": "Top-down",
   "atPoint": "sa {{point}}",
-  "damagedKnowledge": "Hindi mabasa ang knowledge file ng map na ito. Baka sira ito; bubuuin itong ulit kapag nilaro ang map kasama ang mga bot.",
+  "damagedKnowledge": "Hindi mabasa ang knowledge file ng map na ito. Baka sira ito; bubuuin ulit ito kapag nilaro ang map kasama ang mga bot.",
   "damagedRecording": "Hindi mabasa ang recording na ito. Baka putol o sira ito."
 }

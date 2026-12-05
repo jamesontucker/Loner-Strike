@@ -24,7 +24,7 @@
     "unmutedAPlayer": "Na-unmute ang isang player",
     "installedADownloadFromGamebanana": "Nag-install ng download mula sa GameBanana",
     "removedAGamebananaDownload": "Nag-alis ng download mula sa GameBanana",
-    "changedTheRotationScheduleOr": "Binago ang rotation, schedule o rules",
+    "changedTheRotationScheduleOr": "Binago ang rotation, schedule o patakaran",
     "changedTheWelcomePage": "Binago ang welcome page",
     "changedTheSounds": "Binago ang mga sound",
     "changedTheSkinsAndModels": "Binago ang mga skin at model",
@@ -81,7 +81,7 @@
     "changingSRole": "Pinapalitan ang role ni {{name}}…",
     "takeAwaySAccessTo": "Bawiin ang access ni {{helper}} sa {{server}}? Agad na hindi na gagana dito ang app niya.",
     "takeAwayAccess": "Bawiin ang access",
-    "noLongerHasAccessStopped": "Wala nang access si {{helper}}. Itinigil ng {{server}} ang pag-share ng ban sa iba mong server, kaya naiiwan doon ang mga pagbabagong ginawa habang hawak ito ng mga helper; i-on ulit ang sharing sa Moderation, Bans.",
+    "noLongerHasAccessStopped": "Wala nang access si {{helper}}. Itinigil ng {{server}} ang pag-share ng ban sa iba mong server, kaya naiiwan doon ang mga pagbabagong ginawa habang hawak ito ng mga helper; i-on ulit ang sharing sa “Moderation > Mga ban”.",
     "noLongerHasAccess": "Wala nang access si {{name}}",
     "takingAwaySAccess": "Binabawi ang access ni {{name}}…",
     "changeSJoinPasswordToo": "Palitan din ang password sa pagsali ng {{server}}? Baka nasa game pa ni {{helper}} ang luma.",
@@ -108,7 +108,7 @@
     "sharedControl2": "shared control",
     "tellMeWhenHelpersStart": "Sabihan ako kapag sinimulan, inihinto o ni-restart ito ng mga helper, o binago ang mga download",
     "nobodyYetInviteSomeoneBelow": "Wala pa. Mag-imbita ng isa sa ibaba.",
-    "added": "naidagdag {{date}}",
+    "added": "idinagdag noong {{date}}",
     "lastHere": "huling nandito {{ago}}",
     "hasntConnectedYet": "hindi pa kumokonekta",
     "invitedByAnAdmin": "inimbitahan ng isang Admin",
@@ -129,7 +129,7 @@
     "asking": "Nagtatanong…",
     "port": "Port",
     "tcp": "(TCP)",
-    "notListeningAnotherProgramMay": " · hindi nakikinig: baka may ibang program na gumagamit ng port na ito. Palitan ito ng iba.",
+    "notListeningAnotherProgramMay": " · hindi bukas ang port: baka may ibang program na gumagamit nito. Palitan ito ng iba.",
     "changePort": "Palitan ang port",
     "newPort": "Bagong port",
     "sharingPort": "Sharing port",
@@ -215,14 +215,14 @@
   "ago": {
     "justNow": "kanina lang",
     "yesterday": "kahapon",
-    "never": "hindi pa kailanman"
+    "never": "hindi pa"
   },
   "roleNote": {
-    "settingsModesRulesAndBots": "Settings, mode, rules at bot, mga map at sound, ang rotation, mga restart, kick at ban, at pag-imbita ng Moderator",
+    "settingsModesRulesAndBots": "Settings, mode, patakaran at bot, mga map at sound, ang rotation, mga restart, kick at ban, at pag-imbita ng Moderator",
     "kickBanUpTo7": "Mag-kick, mag-ban (hanggang 7 araw), mag-mute at mag-gag ng player, magpalit o mag-restart ng map, at makita ang console at chat"
   },
   "roleCan": {
-    "changeTheSettingsModesRules": "Baguhin ang settings, mode, rules at bot",
+    "changeTheSettingsModesRules": "Baguhin ang settings, mode, patakaran at bot",
     "addMapsAndSoundsAnd": "Magdagdag ng map at sound, at itakda ang rotation ng map",
     "startStopAndRestartThe": "Simulan, ihinto at i-restart ang server",
     "kickBanAndMutePlayers": "Mag-kick, mag-ban at mag-mute ng player, at mag-alis ng ban",
@@ -241,7 +241,7 @@
     "restartedTheMap": "Ni-restart ang map",
     "saidToEveryone": "Sinabi sa lahat:",
     "changedTheBots": "Binago ang mga bot:",
-    "turnedAnAddOn": "Binago ang add-on:",
+    "turnedAnAddOn": "Ini-on/off ang add-on:",
     "loadedThePreset": "Ni-load ang preset:",
     "pausedOrUnpausedTheGame": "Ni-pause o ni-unpause ang game",
     "changedTeams": "Binago ang team:",

@@ -85,7 +85,7 @@
     "styleInfo": "Paano mag-aim, mag-react at kumilos ang mga bot: mula sa baguhan hanggang sa kahina-hinalang galing. Sa Halo-halong lobby, may sariling level ang bawat bot, parang totoong server."
   },
   "jump": {
-    "title": "Diretso laro na",
+    "title": "Diretso na sa laro",
     "note": "Magsisimula agad gamit ang settings sa itaas."
   },
   "live": {
@@ -119,7 +119,7 @@
     "noRecent": "Wala pang nilarong map.",
     "noMaps": "Wala pang map. Kumuha sa <link>Kumuha pa</link>.",
     "label": "Laruin ang {{mode}}",
-    "same": "Nilalaro mo na ang mode na ito. Pumili ng map na papalitan.",
+    "same": "Nilalaro mo na ang mode na ito. Pumili ng map na lilipatan.",
     "pick": "Piliin ang map kung saan ito lalaruin. May sariling settings ang mode.",
     "keep": "Panatilihin ang {{map}}",
     "keepOtherMode": "Panatilihin ang {{map}} (gawa para sa ibang mode)",

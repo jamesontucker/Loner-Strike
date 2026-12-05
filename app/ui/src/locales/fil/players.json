@@ -21,10 +21,10 @@
     "forever": "I-ban habambuhay"
   },
   "banAsk": {
-    "hour": "I-ban si {{name}} nang 1 oras? Kini-kick siya ngayon. {{more}}",
-    "day": "I-ban si {{name}} nang 1 araw? Kini-kick siya ngayon. {{more}}",
-    "week": "I-ban si {{name}} nang 1 linggo? Kini-kick siya ngayon. {{more}}",
-    "forever": "I-ban si {{name}} habambuhay? Kini-kick siya ngayon. {{more}}"
+    "hour": "I-ban si {{name}} nang 1 oras? Iki-kick siya agad. {{more}}",
+    "day": "I-ban si {{name}} nang 1 araw? Iki-kick siya agad. {{more}}",
+    "week": "I-ban si {{name}} nang 1 linggo? Iki-kick siya agad. {{more}}",
+    "forever": "I-ban si {{name}} habambuhay? Iki-kick siya agad. {{more}}"
   },
   "banned": {
     "hour": "Na-ban si {{name}} nang 1 oras",
@@ -40,8 +40,8 @@
   "banning": "Bina-ban…",
   "bringing": "Dinadala…",
   "busy": {
-    "god": "Pinapalitan ang god mode ni {{name}}…",
-    "noclip": "Pinapalitan ang noclip ni {{name}}…",
+    "god": "Ino-on/off ang god mode ni {{name}}…",
+    "noclip": "Ino-on/off ang noclip ni {{name}}…",
     "heal": "Hini-heal si {{name}}…",
     "money": "Binibigyan ng $16,000 si {{name}}…",
     "respawn": "Nire-respawn si {{name}}…",
@@ -199,7 +199,7 @@
     "god": "god",
     "noclip": "noclip",
     "frozen": "naka-freeze",
-    "warden": "warden"
+    "warden": "Simon"
   },
   "killFeed": {
     "died": "namatay",

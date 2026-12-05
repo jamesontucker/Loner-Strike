@@ -48,13 +48,13 @@
     "suggests": "Mungkahi ng gumawa ng mode: {{min}}-{{max}}",
     "reset": "I-reset",
     "limitsGroup": "Mga limit",
-    "limitHelp": "Komportableng limit (default {{value}}). Baka mag-lag ang server na maraming player kapag mas mataas."
+    "limitHelp": "Ligtas na limit (default {{value}}). Kapag mas mataas, baka mag-lag ang server na maraming player."
   },
   "job": {
     "downloading": "Dina-download ang {{done}} sa {{total}}",
     "copying": "Kinokopya ang {{done}} sa {{total}}",
     "uploading": "Ina-upload ang {{done}} sa {{total}}",
-    "underMinute": "wala nang isang minuto",
+    "underMinute": "wala pang isang minuto ang natitira",
     "minutesLeft_one": "mga {{count}} minuto pa",
     "minutesLeft_other": "mga {{count}} minuto pa",
     "bigBatches": "Ilang minuto ang malalaking batch.",
@@ -82,8 +82,8 @@
       "starting": "sinisimulan ulit",
       "working": "inaasikaso"
     },
-    "updates": "Inilalagay ang mga update ng Loner-Strike: {{what}}",
-    "restarts": "Magsisimula ulit ito kapag nailagay na sila."
+    "updates": "Ini-install ang mga update ng Loner-Strike: {{what}}",
+    "restarts": "Magsisimula ulit ito kapag tapos na ang install."
   },
   "mute": {
     "unreachable": "Hindi makakonekta sa app.",
@@ -199,10 +199,10 @@
     "size": "{{size}} sa {{max}} byte.",
     "sizeTooLong": "{{size}} sa {{max}} byte. Pinuputol ng game ang mas mahahabang page, kaya paikliin, o i-host ito bilang web page.",
     "previewTitle": "Preview",
-    "sampleServer": "Biyernes ng gabi frags",
+    "sampleServer": "Friday night frags",
     "starter": {
       "greeting": "Welcome, {player}. {mode} ang nilalaro sa {map}.",
-      "rule": "Bawal mandaya, bawal mag-spawn camp",
+      "rule": "Bawal mag-cheat, bawal mag-spawn camp",
       "rtv": "Sabihin ang <b>rtv</b> para bumoto ng bagong map"
     }
   },
@@ -270,8 +270,8 @@
     "noProgram": "Walang voice program ang kopyang ito ng Loner-Strike. Dapat itong maayos ng pag-reinstall ng app.",
     "englishOnly": "English lang sa ngayon.",
     "key": "Key ng push to talk",
-    "keyIsVoice": "Ang voice key mo sa game, para pareho ang pakiramdam (kinakausap pa rin nito ang ibang player).",
-    "keyOther": "{{key}} ang voice key mo sa game; kinakausap din nito ang ibang player.",
+    "keyIsVoice": "Ang voice key mo sa game, para pareho ang pakiramdam (naririnig ka pa rin ng ibang player).",
+    "keyOther": "{{key}} ang voice key mo sa game; naririnig ka rin ng ibang player dito.",
     "keyWhere": "Inilalagay ito ng Loner-Strike sa userconfig.cfg mo at inaalis ulit kapag naka-off ito.",
     "keyButton": "Key ng push to talk: {{key}}. I-click, tapos pumindot ng key o mouse button",
     "pressKey": "Pumindot ng key…",
@@ -336,7 +336,7 @@
     "modeVote": "Magsimula ng botohan ng mode",
     "startingVote": "Sinisimulan ang botohan ng mode…",
     "modeVoteInfo": "Boboto ang lahat ng susunod na mode, tapos ng map para dito",
-    "peaceful": "Payapang bot",
+    "peaceful": "Peaceful bots",
     "peacefulInfo": "Nakatayo lang ang mga bot at hindi bumabaril. I-off para lumaban ulit.",
     "allBots": "Lahat ng settings ng bot",
     "changing": "Binabago ang {{what}}…",
@@ -362,9 +362,9 @@
     "respawn": "I-respawn ako",
     "heal": "I-heal ako",
     "money": "Bigyan ako ng $16,000",
-    "savePos": "I-save ang puwesto ko",
-    "loadPos": "Bumalik sa puwesto ko",
-    "savePosFirst": "I-save muna ang puwesto mo",
+    "savePos": "I-save ang pwesto ko",
+    "loadPos": "Bumalik sa pwesto ko",
+    "savePosFirst": "I-save muna ang pwesto mo",
     "actions": "Mabilisang aksyon",
     "resuming": "Itinutuloy…",
     "pausing": "Pine-pause…",

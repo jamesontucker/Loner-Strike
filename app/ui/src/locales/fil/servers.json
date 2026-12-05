@@ -19,12 +19,12 @@
     "cantReach": "Hindi maabot"
   },
   "updateNote": {
-    "updatesWaitingTheirTurnAnother": "Naghihintay ng turn ang mga update: sa ibang server pa ipinapasok ngayon.",
+    "updatesWaitingTheirTurnAnother": "Naghihintay ng turn ang mga update: may ibang server pang ina-update ngayon.",
     "updatesWaiting": "Naghihintay na update: {{what}}. ",
     "automaticUpdatesAreOffFor": "Naka-off ang automatic update para sa server na ito.",
-    "theyDidntGoInBy": "Hindi sila kusang pumasok pagkatapos ng 3 subok, kaya hinihintay na nila ang “I-update”.",
-    "theyGoInByThemselves": "Kusa silang papasok kapag wala nang naglalaro.",
-    "uploadsOtherThanItsSettings": " Maghihintay ang mga upload (maliban sa settings nito) hanggang pumasok ang update nito.",
+    "theyDidntGoInBy": "Hindi sila kusang na-install pagkatapos ng 3 subok, kaya hinihintay na nila ang “I-update”.",
+    "theyGoInByThemselves": "Kusa silang mai-install kapag wala nang naglalaro.",
+    "uploadsOtherThanItsSettings": " Maghihintay ang mga upload (maliban sa settings nito) hanggang ma-install ang update nito.",
     "updateNow": "I-update ngayon",
     "botBrain": "utak ng bot",
     "part": {
@@ -151,7 +151,7 @@
     "tryAgain": "Subukan ulit",
     "yourServer": "server mo",
     "itsPlayingClassicNowPicking": "{{safemode}}. Klasiko ang nilalaro nito ngayon; mawawala ito kapag pumili ka ng mode.",
-    "itsLonerStrikeUpdatesAre": "Naghihintay ng turn ang mga update ng Loner-Strike nito: sa ibang server pa ipinapasok ngayon.",
+    "itsLonerStrikeUpdatesAre": "Naghihintay ng turn ang mga update ng Loner-Strike nito: may ibang server pang ina-update ngayon.",
     "whatYouCanDo": "Ano ang pwede mong gawin",
     "newFilesAndStartOptions": "Naka-save na ang mga bagong file at start options. Gagamitin sila pagkatapos ng restart.",
     "newFilesAreOnThe": "Nasa server na ang mga bagong file. Gagamitin sila pagkatapos ng restart (o sa susunod na map).",
@@ -169,7 +169,7 @@
     "onlyTheServersOwnerUses": "Ang may-ari lang ng server ang gumagamit nito.",
     "onlyTheServersOwnerAnd": "Ang may-ari lang ng server at ang mga Admin nito ang gumagamit nito.",
     "whatYouCanDo2": "Ano ang pwede mong gawin:",
-    "lonerStrikeUpdatesAreWaiting": "May naghihintay na update ng Loner-Strike para sa server na ito. Tingnan ang <TabLink>Kalusugan</TabLink>.",
+    "lonerStrikeUpdatesAreWaiting": "May naghihintay na update ng Loner-Strike para sa server na ito. Tingnan ang <TabLink>Health</TabLink>.",
     "getMaps": "Kumuha ng map",
     "backToMaps": "Bumalik sa mga map",
     "rules": "Patakaran",
@@ -189,7 +189,7 @@
   },
   "addLoner": {
     "addingLonerStrikeTo": "Idinadagdag ang Loner-Strike sa {{name}}…",
-    "addLonerStrikeToThis": "Idagdag ang Loner-Strike sa server na ito? Ii-install nito ang Metamod-P, AMX Mod X, ReGameDLL at ang Game Mode Menu. Naba-backup ang bawat file na papalitan nito, at ibabalik ang mga iyon kapag inalis mo ito sa Mods.",
+    "addLonerStrikeToThis": "Idagdag ang Loner-Strike sa server na ito? Ii-install nito ang Metamod-P, AMX Mod X, ReGameDLL at ang Menu ng mode. Naba-backup ang bawat file na papalitan nito, at ibabalik ang mga iyon kapag inalis mo ito sa Mods.",
     "addLonerStrike": "Idagdag ang Loner-Strike",
     "addingLonerStrike": "Idinadagdag ang Loner-Strike…",
     "lonerStrikeIsOnThe": "Nasa server na ang Loner-Strike",
@@ -264,7 +264,7 @@
     "unsavedChanges": "May hindi pa naka-save"
   },
   "healthTab": {
-    "health": "Kalusugan",
+    "health": "Health",
     "keepingTheServerUpTo": "Pinapanatiling updated, ligtas at naka-backup ang server, at inaayos ito kapag may sira.",
     "backingUpToAFile": "Ang pag-backup sa file, pag-restore ng backup, pag-aayos at pag-delete ng server ay ginagawa sa computer na nagpapatakbo ng Loner-Strike."
   },
@@ -331,7 +331,7 @@
     "restartingTheMachine": "Nire-restart ang machine…",
     "cleaningUpLogs": "Nililinis ang mga log…",
     "fixingItOnTheMachine": "Inaayos ito sa machine…",
-    "securityAndHealth": "Seguridad at kalusugan",
+    "securityAndHealth": "Security at health",
     "checkAgain": "Tingnan ulit",
     "isRestartingItsCheckedAgain": "Nire-restart ang {{host}}. Titingnan ulit ito pagkalipas ng dalawang minuto, o i-click ang “Tingnan ulit” kapag bumalik na ito.",
     "checkingTheMachine": "Tinitingnan ang machine…",
@@ -345,7 +345,7 @@
   },
   "maintenance": {
     "repairOrRemove": "Ayusin o alisin",
-    "itsLonerStrikeUpdatesAre": "Ipinapasok na ngayon ang mga update ng Loner-Strike nito.",
+    "itsLonerStrikeUpdatesAre": "Ini-install na ngayon ang mga update ng Loner-Strike nito.",
     "reinstallLonerStrikeAndIts": "I-reinstall ang Loner-Strike at ang mga mod nito",
     "reinstall": "I-reinstall",
     "reinstalling": "Ini-reinstall…",
@@ -419,7 +419,7 @@
     "user": "User",
     "theAccountYouLogIn": "Ang account na ginagamit mo sa pag-login sa SSH: ubuntu sa Oracle at AWS, root sa Hetzner, DigitalOcean at Vultr. Kailangang root ito o kayang gumamit ng sudo.",
     "ubuntuOrRoot": "ubuntu o root",
-    "worksTheGameServerThen": "Gagana. Tatakbo rin bilang root ang game server; ipinapakita ng buong guide sa GitHub kung paano magdagdag ng hiwalay na user kung ayaw mo noon.",
+    "worksTheGameServerThen": "Gagana. Tatakbo rin bilang root ang game server; ipinapakita ng buong guide sa GitHub kung paano magdagdag ng hiwalay na user kung ayaw mo niyon.",
     "sshKey": "SSH key",
     "thePrivateKeyYouLog": "Ang private key na ginagamit mo sa pag-login (ang file na walang .pub), kadalasan nasa folder na .ssh sa home folder mo. Nananatili ito sa computer na ito; ginagamit ito ng app para kumonekta.",
     "pickYourKeyFile": "Piliin ang key file mo",
@@ -430,14 +430,14 @@
     "connecting": "Kumokonekta…",
     "fillInTheAddressUser": "Punan muna ang address, user at key.",
     "matchesWhatThisComputersSsh": "Tugma sa nakatala sa SSH ng computer na ito para sa {{host}}.",
-    "firstTimeFingerprint": "Unang beses itong nakita ng computer na ito ang {{host}}. Para siguradong sa iyo ito, ikumpara sa ipinapakita ng machine para sa <code>{{command}}</code> (kaya itong patakbuhin ng web console ng provider mo): dapat may tumugma sa isa sa mga linyang iyon.",
+    "firstTimeFingerprint": "Unang beses na nakita ng computer na ito ang {{host}}. Para siguradong sa iyo ito, ikumpara sa ipinapakita ng machine para sa <code>{{command}}</code> (kaya itong patakbuhin ng web console ng provider mo): dapat may tumugma sa isa sa mga linyang iyon.",
     "port": "Port",
     "thePortPlayersConnectTo": "Ang port na kinokonektahan ng mga player. Kailangan ng bawat server sa isang machine ng sariling port, mula 27015 hanggang 27019 (para sa HLTV ang 27020). Tinitingnan ng setup kung bakante ito sa machine bago may baguhin.",
     "usedOnThisMachine": "Gamit na sa machine na ito: {{ports}}.",
     "nothingElseOfYoursRuns": "Wala ka pang ibang tumatakbo sa machine na ito, kaya ang karaniwang 27015.",
     "pickAFreePortFrom": " Pumili ng bakanteng port mula 27015 hanggang 27019.",
     "name": "Pangalan",
-    "likeFridayNightFrags": "Gaya ng Friday night frags",
+    "likeFridayNightFrags": "Hal. Friday night frags",
     "shownInTheServerBrowser": "Ipinapakita sa server browser at sa welcome page.",
     "game": "Game",
     "setItUpLike": "I-set up gaya ng",
@@ -467,7 +467,7 @@
     "pickTheFolderWithHlds": "Piliin ang folder na may hlds.exe. Walang ililipat o ide-delete. Dadalhin ng Loner-Strike:",
     "theServersNameAndPassword": "Ang pangalan at password ng server mula sa server.cfg",
     "adminsAndVipsListedBy": "Mga admin at VIP na nakalista ayon sa SteamID sa users.ini. Lilipat sila sa page na Mga admin; maiiwan ang mga lumang linya sa file bilang comment.",
-    "bansMapsAndYourPlugins": "Maiiwan kung ano sila ang mga ban, map at plugin mo",
+    "bansMapsAndYourPlugins": "Hindi gagalawin ang mga ban, map at plugin mo",
     "serverFolder": "Folder ng server",
     "browse": "Mag-browse",
     "onAMacTheFolder": "Sa Mac, dapat nasa loob ng CrossOver bottle ang folder para tumakbo ito. Para sa server sa Linux VPS, gamitin ang “Bagong server”.",
@@ -495,9 +495,9 @@
     "lookAtWhatPeopleChanged": "Tingnan paminsan-minsan ang “Ano ang binago ng mga tao”; ibinabalik ng “I-undo” ang settings at inaalis ang mga ban. Bawiin agad ang access kapag tumigil nang tumulong ang isang tao, at palitan ang password sa pagsali kung hindi na siya dapat makapasok.",
     "friendsReachYourAppOn": "Naaabot ng barkada ang app mo sa isang TCP port (27030 maliban kung papalitan mo): buksan ito sa router mo gamit ang button, o gumamit ng virtual LAN. Dapat bukas ang app mo para sa kanila. Sa Linux server, naaabot ng mga helper ang mismong server sa address nito (Website, downloads at Discord), kaya pwedeng naka-off ang computer mo.",
     "keepItRunningSmoothly": "Panatilihing maayos ang takbo",
-    "backUpAServerBefore": "I-backup ang server bago ang malalaking pagbabago (Kalusugan, “I-backup ang server na ito”), at magtabi ng kopya sa ibang lugar. Sine-save ng “Settings, Backup at restore” ang lahat nang sabay.",
+    "backUpAServerBefore": "I-backup ang server bago ang malalaking pagbabago (Health, “I-backup ang server na ito”), at magtabi ng kopya sa ibang lugar. Sine-save ng “Settings, Backup at restore” ang lahat nang sabay.",
     "botsCostCpuOnA": "Malakas sa CPU ang mga bot: sa maliit na machine, mas kaunting bot o wala habang walang naglalaro (“Naglalaro ang mga bot sa walang laman na server”).",
-    "aDailyRestartKeepsA": "Pinapanatiling fresh ng araw-araw na restart ang server na matagal nang tumatakbo (Kalusugan, Araw-araw na restart).",
+    "aDailyRestartKeepsA": "Pinapanatiling fresh ng araw-araw na restart ang server na matagal nang tumatakbo (Health, Araw-araw na restart).",
     "dontGiveEveryoneAdminA": "Huwag gawing admin ang lahat: mas maganda ang ilang pinagkakatiwalaang tao na may tamang role kaysa sa maraming may lahat ng kapangyarihan."
   },
   "whereToHost": {
@@ -511,7 +511,7 @@
   },
   "crashBadge": {
     "crashProneModule": "Module na madalas mag-crash",
-    "seeHealthForTheDetails": "Tingnan ang Kalusugan para sa detalye",
+    "seeHealthForTheDetails": "Tingnan ang Health para sa detalye",
     "crashes_one": "{{count}} crash sa 24 h",
     "crashes_other": "{{count}} crash sa 24 h"
   },
@@ -640,7 +640,7 @@
   "tabs": {
     "overview": "Overview",
     "whoCanJoin": "Sino ang pwedeng sumali",
-    "health": "Kalusugan",
+    "health": "Health",
     "rotationExtras": "Rotation at extras",
     "spectatorsDemos": "Spectators at demo",
     "websiteDownloadsDiscord": "Website, downloads at Discord",
@@ -690,8 +690,8 @@
     "wiping": "Binubura ang {{name}}…",
     "wrongArch": "{{arch}} ang machine na ito. Sa x86 (AMD o Intel) na machine lang tumatakbo ang Counter-Strike server."
   },
-  "upMin": "{{min}} min nang bukas",
-  "upHMin": "{{h}} oras {{min}} min nang bukas",
+  "upMin": "tumatakbo nang {{min}} min",
+  "upHMin": "tumatakbo nang {{h}} oras {{min}} min",
   "sectionsOf": "Mga section ng {{name}}",
   "portNumber": "port {{port}}",
   "security": {

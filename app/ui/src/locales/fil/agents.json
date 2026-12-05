@@ -2,9 +2,9 @@
   "aiAgents": "Mga AI agent",
   "changeFailed": "Hindi mabago ang setting na iyon.",
   "changes": {
-    "ask": "Payagan ang mga AI agent na magbago ng mga bagay? Makakapag-edit sila ng mga map at nav sa mga tool at makakapagsimula, makakapaghinto at makakapagbago ng mga server mo. Tatanungin ka dito bago ang anumang papatong sa file o magpapahinto sa mga naglalaro.",
-    "label": "Payagan ang mga AI agent na magbago ng mga bagay",
-    "note": "Mag-edit ng map at nav, magsimula at maghinto ng server. Tatanungin ka bago ang anumang papatong sa file o magpapahinto sa mga naglalaro.",
+    "ask": "Payagan ang mga AI agent na gumawa ng pagbabago? Makakapag-edit sila ng mga map at nav sa Tools, at kaya na nilang simulan, ihinto at baguhin ang mga server mo. Tatanungin ka muna dito bago ang anumang mag-o-overwrite ng file o magpapahinto sa mga naglalaro.",
+    "label": "Payagan ang mga AI agent na gumawa ng pagbabago",
+    "note": "Mag-edit ng map at nav, simulan at ihinto ang mga server. Tatanungin ka muna bago ang anumang mag-o-overwrite ng file o magpapahinto sa mga naglalaro.",
     "title": "Payagan ang pagbabago"
   },
   "clear": "I-clear",

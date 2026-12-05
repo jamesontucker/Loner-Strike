@@ -10,7 +10,7 @@
   "openAround": "Bukas sa paligid",
   "reading": "Binabasa ang {{map}}…",
   "preparedNewerLonerStrike": "Inihanda ito ng mas bagong Loner-Strike. I-update ang app para matingnan ito.",
-  "unitsAverage": "{{round}} unit sa average",
+  "unitsAverage": "{{round}} unit ang average",
   "damagedMap": "Hindi mabasa ang 3D data ng map na ito. Baka sira ang map file.",
   "navArea": "Nav area {{id}}",
   "navAreaPlace": "Nav area {{id}} · {{place}}",

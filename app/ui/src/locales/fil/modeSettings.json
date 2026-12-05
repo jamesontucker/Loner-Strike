@@ -37,7 +37,7 @@
     }
   },
   "bot_join_team": {
-    "name": "Sasali ang bot sa",
+    "name": "Team ng bot",
     "options": {
       "0": "Kahit ano",
       "1": "Terrorist",
@@ -256,7 +256,7 @@
     }
   },
   "gm_hb_afk": {
-    "name": "Nag-AFK ang bot",
+    "name": "Nag-a-AFK ang bot",
     "options": {
       "0": "On",
       "1": "Off"
@@ -298,7 +298,7 @@
     }
   },
   "gm_bf_flashlight": {
-    "name": "Pinipitik ng bot ang flashlight",
+    "name": "Ino-on/off ng bot ang flashlight",
     "options": {
       "0": "On",
       "1": "Off"
@@ -578,7 +578,7 @@
     }
   },
   "kz_hook_prize": {
-    "name": "Hook pagkatapos matapos",
+    "name": "Hook kapag tapos na",
     "options": {
       "0": "On",
       "1": "Off"
@@ -643,7 +643,7 @@
     }
   },
   "br_zone_start": {
-    "name": "Sisimulan ang zone pagkalipas ng",
+    "name": "Magsisimula ang zone pagkalipas ng",
     "options": {
       "0": "20 seg",
       "1": "40 seg",
@@ -814,9 +814,9 @@
   "gm_jb_autoopen": {
     "name": "Kusang bubuksan ang selda",
     "options": {
-      "0": "Pagkalipas ng 30 seg",
-      "1": "Pagkalipas ng 60 seg",
-      "2": "Pagkalipas ng 90 seg",
+      "0": "Sa 30 seg",
+      "1": "Sa 60 seg",
+      "2": "Sa 90 seg",
       "3": "Hindi kailanman"
     }
   },
@@ -1172,9 +1172,9 @@
     "name": "Respawn",
     "options": {
       "0": "Off",
-      "1": "Pagkalipas ng 1 seg",
-      "2": "Pagkalipas ng 3 seg",
-      "3": "Pagkalipas ng 5 seg"
+      "1": "Sa 1 seg",
+      "2": "Sa 3 seg",
+      "3": "Sa 5 seg"
     }
   },
   "mp_respawn_immunitytime": {
@@ -1561,8 +1561,8 @@
   "zp_lighting": {
     "name": "Dilim sa zombie",
     "options": {
-      "0": "Sobrang dilim",
-      "1": "Napakadilim",
+      "0": "Walang makita",
+      "1": "Sobrang dilim",
       "2": "Madilim",
       "3": "Malamlam",
       "4": "Normal na ilaw"

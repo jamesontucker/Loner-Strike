@@ -15,7 +15,7 @@
   },
   "copyToServers": {
     "copyToAServer": "Kopyahin ang {{map}} sa isang server",
-    "theMapGoesWithWhat": "Kasama ng map ang kailangan nito (texture, langit, model, sound, file ng mga bot). Hindi gagalawin ang mga file na meron na ang server.",
+    "theMapGoesWithWhat": "Kasama ng map ang kailangan nito (texture, sky, model, sound, file ng mga bot). Hindi gagalawin ang mga file na meron na ang server.",
     "lookingAtYourServers": "Tinitingnan ang mga server mo…",
     "youHaveNoServersThat": "Wala ka pang server na naka-set up.",
     "servers": "Mga server",

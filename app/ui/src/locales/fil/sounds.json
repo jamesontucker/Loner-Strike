@@ -1,6 +1,6 @@
 {
-  "addedTracks_one": "Naidagdag ang {{count}} kanta. Tutugtog sila mula sa susunod na map.",
-  "addedTracks_other": "Naidagdag ang {{count}} kanta. Tutugtog sila mula sa susunod na map.",
+  "addedTracks_one": "Naidagdag ang {{count}} kanta. Tutugtog ang mga ito mula sa susunod na map.",
+  "addedTracks_other": "Naidagdag ang {{count}} kanta. Tutugtog ang mga ito mula sa susunod na map.",
   "adding": "Idinadagdag…",
   "announcer": "Announcer",
   "appliesNextStart": "Ilalapat ang mga pagbabago sa susunod na pagsimula ng game.",
@@ -41,8 +41,8 @@
   "onNextMap": "Naka-on ang {{name}}. Magbabago ito sa susunod na pagsimula ng map.",
   "onRestart": "Naka-on ang {{name}}. Magbabago ito pagkatapos ng map restart.",
   "openOnGamebanana": "Buksan sa GameBanana",
-  "overLimit_one": "{{count}} kanta ang naka-on; random na {{limit}} sa kanila ang ginagamit ng game bawat map.",
-  "overLimit_other": "{{count}} kanta ang naka-on; random na {{limit}} sa kanila ang ginagamit ng game bawat map.",
+  "overLimit_one": "{{count}} kanta ang naka-on; random na {{limit}} sa mga ito ang ginagamit ng game bawat map.",
+  "overLimit_other": "{{count}} kanta ang naka-on; random na {{limit}} sa mga ito ang ginagamit ng game bawat map.",
   "own": {
     "none": "Wala pa. Kumuha mula sa GameBanana gamit ang button sa itaas.",
     "note": "Mga sound na nakuha mo mula sa GameBanana. Pinapalitan nila ang sa game, at kapag inalis ang isa, ibinabalik ang mga iyon.",

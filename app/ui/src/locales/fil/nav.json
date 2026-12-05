@@ -12,7 +12,7 @@
     "stats": "Stats",
     "admins": "Mga admin",
     "welcome": "Welcome page",
-    "friends": "Kasama ang barkada",
+    "friends": "Maglaro kasama ang barkada",
     "browser": "Maghanap ng server",
     "maps": "Mga map",
     "mods": "Mods",
@@ -148,16 +148,16 @@
     "rounds": "round",
     "kills": "kill",
     "updating": "Ina-update…",
-    "healthTab": "Ang tab na “Kalusugan” nito",
+    "healthTab": "Ang tab na “Health” nito",
     "updateWaiting": "May naghihintay na update",
     "reconnecting": "Kumokonekta ulit…",
     "live": "Live"
   },
   "uptime": {
     "justStarted": "kakasimula lang",
-    "min": "{{m}} min nang bukas",
-    "hours": "{{h}} oras {{m}} min nang bukas",
-    "days": "{{d}} araw {{h}} oras nang bukas"
+    "min": "tumatakbo nang {{m}} min",
+    "hours": "tumatakbo nang {{h}} oras {{m}} min",
+    "days": "tumatakbo nang {{d}} araw {{h}} oras"
   },
   "where": {
     "server": "Server: <b>{{name}}</b>",

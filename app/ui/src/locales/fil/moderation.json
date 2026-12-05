@@ -77,7 +77,7 @@
   "chatTab": {
     "chatLog": "Chat log",
     "whatPeopleSaidNewestFirst": "Ang sinabi ng mga tao, pinakabago muna, may oras at SteamID nila. Pumili ng linya para i-mute o i-ban ang nagsabi nito.",
-    "keepAChatLog": "Mag-ingat ng chat log",
+    "keepAChatLog": "Mag-record ng chat log",
     "everyChatLineIsKept": "Itinatabi ang bawat linya ng chat. Inaalis ang pinakalumang linya habang lumalaki ang log.",
     "searchNamesSteamidsOrWords": "Hanapin ang pangalan, SteamID o salita",
     "searchTheChatLog": "Hanapin sa chat log",
@@ -205,7 +205,7 @@
     "playersCanApplyToModerate": "Pwedeng mag-apply ang mga player para mag-moderate ng server na ito mula sa Discord ng Loner-Strike.",
     "letLonerStrikeDiscordModerators": "Hayaang magpasya ang mga moderator ng Discord ng Loner-Strike",
     "applicationsAlsoGoToThe": "Pumupunta rin ang mga aplikasyon sa mga moderator ng Discord, na pwedeng mag-approve o tumanggi. Pwede ka pa ring magpasya mismo anumang oras.",
-    "honorLonerStrikeSupporters": "Parangalan ang mga supporter ng Loner-Strike",
+    "honorLonerStrikeSupporters": "Kilalanin ang mga supporter ng Loner-Strike",
     "supportersOnThisServerGet": "Makukuha ng mga supporter sa server na ito ang supporter VIP (Mga admin › VIP at donasyon). Ang mga player lang na nandoon ngayon ang itinatanong ng app mo."
   },
   "applications": {
@@ -247,7 +247,7 @@
     "theSupportersVipSettingsDidnt": "Hindi na-load ang VIP settings ng mga supporter",
     "lonerStrikeDidntAnswerIf": "Hindi sumagot ang Loner-Strike. Kung nagsisimula pa ito, maghintay sandali, tapos subukan ulit.",
     "lonerStrikeSupporters": "Mga supporter ng Loner-Strike",
-    "peopleWhoSupportLonerStrike": "Nakakakuha ng cosmetic na VIP sa mga official server ang mga sumusuporta sa Loner-Strike. Pwede mo rin itong parangalan sa iyo: ang mga player lang na nasa server ngayon ang itinatanong ng app mo sa Loner-Strike. Hindi ito kailanman nagbibigay ng kapangyarihan ng admin, gear, pera o ability.",
+    "peopleWhoSupportLonerStrike": "Nakakakuha ng cosmetic na VIP sa mga official server ang mga sumusuporta sa Loner-Strike. Pwede mo rin itong kilalanin sa mga server mo: ang mga player lang na nasa server ngayon ang itinatanong ng app mo sa Loner-Strike. Hindi ito kailanman nagbibigay ng kapangyarihan ng admin, gear, pera o ability.",
     "offUnlessYouTurnIt": "Naka-off maliban kung i-on mo.",
     "claimTheServerFirstUnder": "I-claim muna ang server, sa Shared control › Loner-Strike roles.",
     "thisIsAnOfficialServer": "Official server ito: palaging nakukuha ng mga supporter ang VIP nila dito.",
@@ -259,7 +259,7 @@
     "reservedSlotsKeptFreeFor": "Reserved slot <span>Bakante para sa mga supporter at sarili mong mga VIP. Ililipat palabas ang ibang kukuha nito, o aalis ang isang bot para magkaroon ng puwang.</span>",
     "reservedSlots": "Reserved slot",
     "none": "Wala",
-    "joinMessageExample": "“<pangalan>, isang supporter ng Loner-Strike, ay sumali.”",
+    "joinMessageExample": "“Sumali si <pangalan>, isang supporter ng Loner-Strike.”",
     "supportersLabel": "Mga supporter: {{label}}"
   },
   "timeLeft": {

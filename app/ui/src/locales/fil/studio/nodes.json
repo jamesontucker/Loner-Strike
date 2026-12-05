@@ -30,7 +30,7 @@
   "nodes": {
     "event~round_started": {
       "title": "Nagsimula ang round",
-      "help": "Tumatakbo pagsimula ng round: tapos na ang freeze time at puwede nang gumalaw ang lahat.",
+      "help": "Tumatakbo pagsimula ng round: tapos na ang freeze time at pwede nang gumalaw ang lahat.",
       "more": "Dito karaniwang inaayos ang round: magbigay ng weapon, mag-reset ng score, magpakita ng message. Isang beses itong tumatakbo bawat round para sa buong server, hindi bawat player (gamitin ang “Para sa bawat player” para doon).",
       "out": {
         "then": {
@@ -121,7 +121,7 @@
     "event~player_joined": {
       "title": "Sumali ang player",
       "help": "Tumatakbo kapag sumali sa server ang player (o bot).",
-      "more": "Tumatakbo isang beses kapag may sumali (o bot), bago pumili ng team. Dito nagsisimula ulit sa simula ang mga variable bawat player.",
+      "more": "Tumatakbo isang beses kapag may sumali (o bot), bago pumili ng team. Dito nire-reset ang mga variable bawat player.",
       "example": "Ipi-print ng “Sumali ang player” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
@@ -136,7 +136,7 @@
     "event~player_left": {
       "title": "Umalis ang player",
       "help": "Tumatakbo kapag umalis sa server ang player.",
-      "more": "Tumatakbo habang umaalis ang player. Puwedeng makuha agad ng iba ang slot niya, kaya linisin dito ang mga variable niya.",
+      "more": "Tumatakbo habang umaalis ang player. Pwedeng makuha agad ng iba ang slot niya, kaya linisin dito ang mga variable niya.",
       "example": "Ipi-print ng “Umalis ang player” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
@@ -442,7 +442,7 @@
     },
     "comp~on_barricade_repaired": {
       "title": "Naayos ang barikada",
-      "help": "Naayos nang isang step ang barikada (ni Player; walang tao kapag ang mode ang may gawa).",
+      "help": "Naayos nang isang step ang barikada (ng “Player”; walang tao kapag ang mode ang may gawa).",
       "example": "Ipi-print ng “Naayos ang barikada” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
@@ -464,7 +464,7 @@
     },
     "comp~on_drop_landed": {
       "title": "Lumapag ang supply drop",
-      "help": "Bumaba ang supply drop (puwede na itong buksan).",
+      "help": "Bumaba ang supply drop (pwede na itong buksan).",
       "example": "Ipi-print ng “Lumapag ang supply drop” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
@@ -514,7 +514,7 @@
     },
     "creature~on_killed": {
       "title": "Napatay ang creature",
-      "help": "Namatay ang creature. Kailangan ang utak ng bot ng Loner-Strike na may creature.",
+      "help": "Namatay ang creature. Kailangan ang utak ng bot ng Loner-Strike na may suporta sa creature.",
       "example": "Ipi-print ng “Napatay ang creature” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
@@ -698,8 +698,8 @@
       "example": "Pagsimula ng round, babasahin ang “Kabaligtaran (Not)” at ipi-print sa server console.",
       "in": {
         "a": {
-          "label": "Pasok",
-          "help": "Pasok: oo o hindi. Kailangan ng wire."
+          "label": "Input",
+          "help": "Input: oo o hindi. Kailangan ng wire."
         }
       },
       "out": {
@@ -1052,7 +1052,7 @@
         },
         "tick": {
           "label": "Bawat isa",
-          "help": "Tumatakbo tuwing pumuputok ang timer."
+          "help": "Tumatakbo tuwing nagti-trigger ang timer."
         },
         "handle": {
           "label": "Timer",
@@ -1131,7 +1131,7 @@
     },
     "player~give_weapon": {
       "title": "Bigyan ng weapon",
-      "help": "Binibigyan ang buhay na player ng weapon at reserbang bala. Walang ginagawa para sa patay na player, o sa may hawak na ng weapon na iyon (minamarkahan iyon ng debugger). Puwedeng i-wire ang pangalan ng weapon (mula sa data table, halimbawa): ak47, deagle, knife...",
+      "help": "Binibigyan ang buhay na player ng weapon at reserbang bala. Walang ginagawa para sa patay na player, o sa may hawak na ng weapon na iyon (minamarkahan iyon ng debugger). Pwedeng i-wire ang pangalan ng weapon (mula sa data table, halimbawa): ak47, deagle, knife...",
       "more": "Ibinibigay ang weapon kasama ang reserbang bala. Makukuha rin ito ng player na may weapon na sa slot na iyon; i-strip muna para malinis ang loadout.",
       "example": "Pag-spawn ng player, tatakbo ang “Bigyan ng weapon”.",
       "in": {
@@ -1196,7 +1196,7 @@
     },
     "player~strip": {
       "title": "Tanggalan ng weapon",
-      "help": "Kinukuha ang mga weapon ng player (puwedeng itira ang knife).",
+      "help": "Kinukuha ang mga weapon ng player (pwedeng itira ang knife).",
       "more": "Kinukuha ang lahat ng weapon; itinitira ang knife kapag naka-on ang “Itira ang knife”.",
       "example": "Pag-spawn ng player, tatakbo ang “Tanggalan ng weapon”.",
       "in": {
@@ -1496,7 +1496,7 @@
     },
     "comp~create": {
       "title": "Gumawa ng component",
-      "help": "Gumagawa ng component sa isang entity (ang naka-wire sa “Sa entity”, o ang may ganitong pangalan), na may mga key gaya ng radius=160 capture_secs=8. Kapag may harang sa puwesto (Spawn Collision Handling ng Unreal): Laging i-spawn, huwag pansinin ang banggaan (Always Spawn ng Unreal: baka maipit ito); Subukan ang malapit na puwesto, pero laging i-spawn (Adjust If Possible But Always Spawn); Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin (Adjust If Possible But Don't Spawn If Colliding); Huwag i-spawn kung may harang (Do Not Spawn); o Subukan ulit bawat N segundo hanggang M beses (0: hanggang lumuwag). Ang “malapit” ay nasa loob ng Max distance; sinasabi ng “Nailipat” kung nailipat ito. Mga output: tumutuloy agad ang “Tapos”; “Na-spawn” kapag nandiyan na ito, “Pumalya” kapag sumuko na ito (puwedeng mahuli ang mga ito dahil sa Retry); sa Entity, “Tagumpay”, “Nailipat” at “Dahilan ng pagpalya” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) puwede kang sumubok ng fallback, gaya ng ibang puwesto. Saan: “Sa entity” (sa puwesto nito, iniusog ng “Local offset” ayon sa sarili nitong harap, kanan at taas; haharap ito kung saan nakaharap ang entity kapag naka-on ang “Humarap kung saan nakaharap ang Sa entity”, iniikot ng “Offset ng rotation”) o “Sa posisyon”. Ang Rotation (pitch, yaw, roll) ang direktang nagse-set ng harap (walang Velocity o Scale: zone ang component).",
+      "help": "Gumagawa ng component sa isang entity (ang naka-wire sa “Sa entity”, o ang may ganitong pangalan), na may mga key gaya ng radius=160 capture_secs=8. Kapag may harang sa pwesto (Spawn Collision Handling ng Unreal): Laging i-spawn, huwag pansinin ang banggaan (Always Spawn ng Unreal: baka maipit ito); Subukan ang malapit na pwesto, pero laging i-spawn (Adjust If Possible But Always Spawn); Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin (Adjust If Possible But Don't Spawn If Colliding); Huwag i-spawn kung may harang (Do Not Spawn); o Subukan ulit bawat N segundo hanggang M beses (0: hanggang lumuwag). Ang “malapit” ay nasa loob ng Max distance; sinasabi ng “Nailipat” kung nailipat ito. Mga output: tumutuloy agad ang “Tapos”; “Na-spawn” kapag nandiyan na ito, “Pumalya” kapag sumuko na ito (pwedeng mahuli ang mga ito dahil sa Retry); sa Entity, “Tagumpay”, “Nailipat” at “Dahilan ng pagpalya” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) pwede kang sumubok ng fallback, gaya ng ibang pwesto. Saan: “Sa entity” (sa pwesto nito, iniusog ng “Local offset” ayon sa sarili nitong harap, kanan at taas; haharap ito kung saan nakaharap ang entity kapag naka-on ang “Humarap kung saan nakaharap ang Sa entity”, iniikot ng “Offset ng rotation”) o “Sa posisyon”. Ang Rotation (pitch, yaw, roll) ang direktang nagse-set ng harap (walang Velocity o Scale: zone ang component).",
       "risk": "Entity ang bawat component; alisin ang mga tapos mo nang gamitin.",
       "example": "Pagsimula ng round, tatakbo ang “Gumawa ng component” at ipi-print ang resulta nito.",
       "in": {
@@ -1516,7 +1516,7 @@
           "help": "Local offset (harap, kanan, taas): posisyon o direksyon (X, Y, Z). Opsyonal."
         },
         "angles": {
-          "label": "Ikot (pitch, yaw, roll)",
+          "label": "Rotation (pitch, yaw, roll)",
           "help": "Rotation (pitch, yaw, roll): mga anggulo sa degrees. Opsyonal."
         },
         "angles_offset": {
@@ -1587,18 +1587,18 @@
           "help": "Mga setting ng component, bilang mga key=value."
         },
         "blocked": {
-          "label": "Kapag may harang sa puwesto",
-          "help": "Pumili ng isa: Laging i-spawn, huwag pansinin ang banggaan; Subukan ang malapit na puwesto, pero laging i-spawn; Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin; Huwag i-spawn kung may harang; Subukan ulit bawat N segundo hanggang M beses.",
+          "label": "Kapag may harang sa pwesto",
+          "help": "Pumili ng isa: Laging i-spawn, huwag pansinin ang banggaan; Subukan ang malapit na pwesto, pero laging i-spawn; Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin; Huwag i-spawn kung may harang; Subukan ulit bawat N segundo hanggang M beses.",
           "choices": {
             "force": "Laging i-spawn, huwag pansinin ang banggaan",
-            "nearby_always": "Subukan ang malapit na puwesto, pero laging i-spawn",
-            "nearby": "Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin",
+            "nearby_always": "Subukan ang malapit na pwesto, pero laging i-spawn",
+            "nearby": "Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin",
             "exact": "Huwag i-spawn kung may harang",
             "retry": "Subukan ulit bawat N segundo hanggang M beses"
           }
         },
         "max_dist": {
-          "label": "Max distance para sa malapit na puwesto",
+          "label": "Max distance para sa malapit na pwesto",
           "help": "Numero mula 16 hanggang 1024."
         },
         "retry_every": {
@@ -2004,7 +2004,7 @@
     },
     "creature~spawn": {
       "title": "I-spawn ang creature",
-      "help": "Gumagawa ng creature ng type na ito sa isang entity (ang naka-wire sa “Sa entity”, o ang may ganitong pangalan). Kailangan ang utak ng bot ng Loner-Strike na may creature (sasabihin ng debugger kung wala). Kapag may harang sa puwesto (Spawn Collision Handling ng Unreal): Laging i-spawn, huwag pansinin ang banggaan (Always Spawn ng Unreal: baka maipit ito); Subukan ang malapit na puwesto, pero laging i-spawn (Adjust If Possible But Always Spawn); Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin (Adjust If Possible But Don't Spawn If Colliding); Huwag i-spawn kung may harang (Do Not Spawn); o Subukan ulit bawat N segundo hanggang M beses (0: hanggang lumuwag). Ang “malapit” ay nasa loob ng Max distance; sinasabi ng “Nailipat” kung nailipat ito. Mga output: tumutuloy agad ang “Tapos”; “Na-spawn” kapag nandiyan na ito, “Pumalya” kapag sumuko na ito (puwedeng mahuli ang mga ito dahil sa Retry); sa Entity, “Tagumpay”, “Nailipat” at “Dahilan ng pagpalya” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) puwede kang sumubok ng fallback, gaya ng ibang puwesto. Saan: “Sa entity” (sa puwesto nito, iniusog ng “Local offset” ayon sa sarili nitong harap, kanan at taas; haharap ito kung saan nakaharap ang entity kapag naka-on ang “Humarap kung saan nakaharap ang Sa entity”, iniikot ng “Offset ng rotation”) o “Sa posisyon”. Ang Rotation (pitch, yaw, roll) ang direktang nagse-set ng harap; pinapagalaw ito ng Velocity (babagsak at dadausdos ang bagay na nakatigil); sine-size ng Scale ang mga model at sprite.",
+      "help": "Gumagawa ng creature ng type na ito sa isang entity (ang naka-wire sa “Sa entity”, o ang may ganitong pangalan). Kailangan ang utak ng bot ng Loner-Strike na may suporta sa creature (sasabihin ng debugger kung wala). Kapag may harang sa pwesto (Spawn Collision Handling ng Unreal): Laging i-spawn, huwag pansinin ang banggaan (Always Spawn ng Unreal: baka maipit ito); Subukan ang malapit na pwesto, pero laging i-spawn (Adjust If Possible But Always Spawn); Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin (Adjust If Possible But Don't Spawn If Colliding); Huwag i-spawn kung may harang (Do Not Spawn); o Subukan ulit bawat N segundo hanggang M beses (0: hanggang lumuwag). Ang “malapit” ay nasa loob ng Max distance; sinasabi ng “Nailipat” kung nailipat ito. Mga output: tumutuloy agad ang “Tapos”; “Na-spawn” kapag nandiyan na ito, “Pumalya” kapag sumuko na ito (pwedeng mahuli ang mga ito dahil sa Retry); sa Entity, “Tagumpay”, “Nailipat” at “Dahilan ng pagpalya” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) pwede kang sumubok ng fallback, gaya ng ibang pwesto. Saan: “Sa entity” (sa pwesto nito, iniusog ng “Local offset” ayon sa sarili nitong harap, kanan at taas; haharap ito kung saan nakaharap ang entity kapag naka-on ang “Humarap kung saan nakaharap ang Sa entity”, iniikot ng “Offset ng rotation”) o “Sa posisyon”. Ang Rotation (pitch, yaw, roll) ang direktang nagse-set ng harap; pinapagalaw ito ng Velocity (babagsak at dadausdos ang bagay na nakatigil); sine-size ng Scale ang mga model at sprite.",
       "example": "Pagsimula ng round, tatakbo ang “I-spawn ang creature” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
@@ -2031,7 +2031,7 @@
           "help": "Local offset (harap, kanan, taas): posisyon o direksyon (X, Y, Z). Opsyonal."
         },
         "angles": {
-          "label": "Ikot (pitch, yaw, roll)",
+          "label": "Rotation (pitch, yaw, roll)",
           "help": "Rotation (pitch, yaw, roll): mga anggulo sa degrees. Opsyonal."
         },
         "angles_offset": {
@@ -2104,18 +2104,18 @@
           "help": "Numero mula 0 hanggang 16000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         },
         "blocked": {
-          "label": "Kapag may harang sa puwesto",
-          "help": "Pumili ng isa: Laging i-spawn, huwag pansinin ang banggaan; Subukan ang malapit na puwesto, pero laging i-spawn; Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin; Huwag i-spawn kung may harang; Subukan ulit bawat N segundo hanggang M beses.",
+          "label": "Kapag may harang sa pwesto",
+          "help": "Pumili ng isa: Laging i-spawn, huwag pansinin ang banggaan; Subukan ang malapit na pwesto, pero laging i-spawn; Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin; Huwag i-spawn kung may harang; Subukan ulit bawat N segundo hanggang M beses.",
           "choices": {
             "force": "Laging i-spawn, huwag pansinin ang banggaan",
-            "nearby_always": "Subukan ang malapit na puwesto, pero laging i-spawn",
-            "nearby": "Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin",
+            "nearby_always": "Subukan ang malapit na pwesto, pero laging i-spawn",
+            "nearby": "Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin",
             "exact": "Huwag i-spawn kung may harang",
             "retry": "Subukan ulit bawat N segundo hanggang M beses"
           }
         },
         "max_dist": {
-          "label": "Max distance para sa malapit na puwesto",
+          "label": "Max distance para sa malapit na pwesto",
           "help": "Numero mula 16 hanggang 1024."
         },
         "retry_every": {
@@ -2251,7 +2251,7 @@
     },
     "func~define": {
       "title": "Function",
-      "help": "Piraso ng graph na puwede mong patakbuhin kahit saan gamit ang “Tawagin ang function”. Tumatanggap ito ng Player at Numero mula sa tawag.",
+      "help": "Piraso ng graph na pwede mong patakbuhin kahit saan gamit ang “Tawagin ang function”. Tumatanggap ito ng Player at Numero mula sa tawag.",
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
@@ -2306,9 +2306,9 @@
     },
     "flow~for_each_player": {
       "title": "Para sa bawat player",
-      "help": "Pinapatakbo ang “Bawat isa” isang beses para sa bawat player na pasok, saka ang “Tapos”. Puwedeng i-wire ang Sino at Team (variable, “Pumili ng value”); ang “Ito lang” ay dumadaan sa listahan ng player sa halip (“Mga player sa radius”...). Hinihinto nang maaga ng Break. Para sa sarili mong listahan, gamitin ang “Mga array > Para sa bawat isa”.",
+      "help": "Pinapatakbo ang “Bawat isa” isang beses para sa bawat player na pasok, saka ang “Tapos”. Pwedeng i-wire ang Sino at Team (variable, “Pumili ng value”); ang “Ito lang” ay dumadaan sa listahan ng player sa halip (“Mga player sa radius”...). Hinihinto nang maaga ng Break. Para sa sarili mong listahan, gamitin ang “Mga array > Para sa bawat isa”.",
       "more": "Pinapatakbo ang “Bawat isa” isang beses para sa bawat player na tugma, saka ang “Tapos”. Ang Player pin ang kasalukuyang player sa loob ng “Bawat isa”. Ang Sino ay ang setting hangga't walang naka-wire dito (variable ng Who enum, “Pumili ng value”); ang Team, kapag naka-wire, ang magpapasya sa halip. Para sa listahang ikaw ang gumawa, gamitin ang “Mga array > Para sa bawat isa”.",
-      "cost": "Hanggang 32 player lang, kaya magaan ito. Sa loob ng “Ulitin” na madalas tumakbo, nadadagdagan ito.",
+      "cost": "Hanggang 32 player lang, kaya magaan ito. Pero sa loob ng “Ulitin” na madalas tumakbo, bumibigat din ito.",
       "example": "Pagsimula ng round, tatakbo ang “Para sa bawat player” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
@@ -2369,8 +2369,8 @@
     },
     "flow~for_each_entity": {
       "title": "Para sa bawat entity",
-      "help": "Pinapatakbo ang “Bawat isa” isang beses para sa bawat entity ng isang uri o may pangalan (hanggang 512), saka ang “Tapos”. Puwedeng i-wire ang uri o pangalan; ang “Ito lang” ay dumadaan sa listahan ng entity sa halip. Hinihinto nang maaga ng Break. Para sa sarili mong listahan, gamitin ang “Mga array > Para sa bawat isa”.",
-      "cost": "Hinahanap ang buong map tuwing tumatakbo ito. Ayos lang sa simula ng round; sa mabilis na “Ulitin”, puwede nitong pabagalin ang server.",
+      "help": "Pinapatakbo ang “Bawat isa” isang beses para sa bawat entity ng isang uri o may pangalan (hanggang 512), saka ang “Tapos”. Pwedeng i-wire ang uri o pangalan; ang “Ito lang” ay dumadaan sa listahan ng entity sa halip. Hinihinto nang maaga ng Break. Para sa sarili mong listahan, gamitin ang “Mga array > Para sa bawat isa”.",
+      "cost": "Hinahanap ang buong map tuwing tumatakbo ito. Ayos lang sa simula ng round; sa mabilis na “Ulitin”, pwede nitong pabagalin ang server.",
       "example": "Pagsimula ng round, tatakbo ang “Para sa bawat entity” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
@@ -2424,7 +2424,7 @@
     },
     "flow~pick_player": {
       "title": "Pumili ng random na player",
-      "help": "Pumipili nang random ng isang player na pasok (Nahanap), o pinapatakbo ang Wala. Puwedeng i-wire ang Sino at Team; ang “Ito lang” ay pumipili mula sa listahan ng player sa halip.",
+      "help": "Pumipili nang random ng isang player na pasok (Nahanap), o pinapatakbo ang Wala. Pwedeng i-wire ang Sino at Team; ang “Ito lang” ay pumipili mula sa listahan ng player sa halip.",
       "example": "Pagsimula ng round, tatakbo ang “Pumili ng random na player” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
@@ -2477,7 +2477,7 @@
     },
     "flow~pick_entity": {
       "title": "Pumili ng random na entity",
-      "help": "Pumipili nang random ng isang entity ng isang uri o may pangalan (Nahanap), o pinapatakbo ang Wala. Puwedeng i-wire ang uri o pangalan; ang “Ito lang” ay pumipili mula sa listahan ng entity sa halip.",
+      "help": "Pumipili nang random ng isang entity ng isang uri o may pangalan (Nahanap), o pinapatakbo ang Wala. Pwedeng i-wire ang uri o pangalan; ang “Ito lang” ay pumipili mula sa listahan ng entity sa halip.",
       "example": "Pagsimula ng round, tatakbo ang “Pumili ng random na entity” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
@@ -2795,7 +2795,7 @@
     },
     "player~set_model": {
       "title": "I-set ang model",
-      "help": "Binibihisan ang player bilang isa sa mga character ng game (o ibalik sa sarili niya).",
+      "help": "Binibihisan ang player bilang isa sa mga character ng game (o ibinabalik sa sarili niyang model).",
       "example": "Pag-spawn ng player, tatakbo ang “I-set ang model”.",
       "in": {
         "exec": {
@@ -2871,7 +2871,7 @@
     },
     "player~freeze": {
       "title": "I-freeze",
-      "help": "Pinapa-freeze ang player sa puwesto niya (o pinapagalaw ulit).",
+      "help": "Pinapa-freeze ang player sa pwesto niya (o pinapagalaw ulit).",
       "example": "Pag-spawn ng player, tatakbo ang “I-freeze”.",
       "in": {
         "exec": {
@@ -3114,7 +3114,7 @@
     "game~set_cvar": {
       "title": "I-set ang setting",
       "help": "Binabago agad ang isa sa mga setting ng game.",
-      "more": "Setting na binago para sa natitirang bahagi ng map. Para sa mga setting na laging gusto ng mode, idagdag na lang sa “Game settings” ng mode na ito (sine-set bawat map).",
+      "more": "Setting na binago para sa natitirang bahagi ng map. Para sa mga setting na laging gusto ng mode, idagdag na lang sa “Settings ng game” ng mode na ito (sine-set bawat map).",
       "risk": "May ilang setting na sine-set ulit ng sariling game.cfg ng game pagkatapos ng sa mode, kaya hindi sila tumatagal: ang bomba para sa mga Terrorist (mp_give_player_c4) ay isa. Kunin na lang ang bomba gamit ang “Alisin ang weapon” (c4) sa “Nagsimula ang round”.",
       "example": "Pagsimula ng round, tatakbo ang “I-set ang setting”.",
       "in": {
@@ -3136,8 +3136,8 @@
           "label": "Setting",
           "help": "Pumili ng isa: Free for all (1 on), Friendly fire (1 on), Gravity (800 normal), Buy time (minuto), Panimulang pera, Air control (10 normal), Oras ng round (minuto, susunod na round), Freeze time (segundo, susunod na round), Natatapos lang ang round kapag sinabi ng mode (1 on), Team balance (1 on), Max na lamang ng player sa kabilang team (0 kahit ilan), Bomba para sa mga Terrorist (1 on), at 2 pa.",
           "choices": {
-            "mp_freeforall": "Free for all (1 naka-on)",
-            "mp_friendlyfire": "Friendly fire (1 naka-on)",
+            "mp_freeforall": "Free for all (1 on)",
+            "mp_friendlyfire": "Friendly fire (1 on)",
             "sv_gravity": "Gravity (800 normal)",
             "mp_buytime": "Buy time (minuto)",
             "mp_startmoney": "Panimulang pera",
@@ -3145,11 +3145,11 @@
             "mp_roundtime": "Oras ng round (minuto, susunod na round)",
             "mp_freezetime": "Freeze time (segundo, susunod na round)",
             "mp_round_infinite": "Natatapos lang ang round kapag sinabi ng mode (1 on)",
-            "mp_autoteambalance": "Balanse ng team (1 naka-on)",
+            "mp_autoteambalance": "Team balance (1 on)",
             "mp_limitteams": "Max na lamang ng player sa kabilang team (0 kahit ilan)",
             "mp_give_player_c4": "Bomba para sa mga Terrorist (1 on)",
-            "ls_down_finish": "Puwedeng tapusin ng kalaban ang downed player (1 on; components)",
-            "ls_down_hp": "HP ng downed player kapag puwede na siyang tapusin (components)"
+            "ls_down_finish": "Pwedeng tapusin ng kalaban ang downed player (1 on; components)",
+            "ls_down_hp": "HP ng downed player kapag pwede na siyang tapusin (components)"
           }
         },
         "value": {
@@ -3181,7 +3181,7 @@
     },
     "up~mod": {
       "title": "I-set ang modifier ng player",
-      "help": "Pinaparami ang isang bagay sa player hanggang mamatay siya: max HP, speed, oras ng reload o pagpalit ng weapon (0.6 = 40% mas mabilis), damage, oras ng revive, fire rate (1.25 = 25% mas mabilis). Nagpaparami pa ang mga perk sa ibabaw nito.",
+      "help": "Mina-multiply ang isang katangian ng player hanggang mamatay siya: max HP, speed, oras ng reload o pagpalit ng weapon (0.6 = 40% mas mabilis), damage, oras ng revive, fire rate (1.25 = 25% mas mabilis). Mina-multiply pa ito ng mga perk.",
       "example": "Pag-spawn ng player, tatakbo ang “I-set ang modifier ng player”.",
       "in": {
         "exec": {
@@ -3223,7 +3223,7 @@
     },
     "up~mod_get": {
       "title": "Modifier ng player",
-      "help": "Ang kasalukuyang modifier ng player (multiplier ng mode na pinarami ng sa mga perk).",
+      "help": "Ang kasalukuyang modifier ng player (multiplier ng mode na mina-multiply sa multiplier ng mga perk).",
       "example": "Pag-spawn ng player, babasahin ang “Modifier ng player” at ipi-print sa server console.",
       "in": {
         "player": {
@@ -3646,9 +3646,9 @@
       }
     },
     "kd~left": {
-      "title": "Mauubusan ng dugo sa loob ng",
+      "title": "Oras bago maubusan ng dugo",
       "help": "Ilang segundo pa ang natitira sa bagsak na player (0 kapag hindi siya bagsak).",
-      "example": "Pag-spawn ng player, babasahin ang “Mauubusan ng dugo sa loob ng” at ipi-print sa server console.",
+      "example": "Pag-spawn ng player, babasahin ang “Oras bago maubusan ng dugo” at ipi-print sa server console.",
       "in": {
         "player": {
           "label": "Player",
@@ -3694,8 +3694,8 @@
           "help": "Ang player. Kailangan ng wire."
         },
         "by": {
-          "label": "Gawa ni",
-          "help": "Gawa ni: player. Opsyonal."
+          "label": "Tumulong",
+          "help": "Tumulong: player. Opsyonal."
         }
       },
       "out": {
@@ -3717,14 +3717,14 @@
           "help": "Ang player."
         },
         "attacker": {
-          "label": "Gawa ni",
-          "help": "Gawa ni: entity (isang bagay sa map)."
+          "label": "Umatake",
+          "help": "Umatake: entity (isang bagay sa map)."
         }
       }
     },
     "kd~on_up": {
       "title": "Nakatayo ulit ang player",
-      "help": "Nakatayo na ulit ang bagsak na player (“Gawa ni”: kung sino ang tumulong; siya mismo para sa Mabilis na revive; walang tao kapag ang mode ang may gawa).",
+      "help": "Nakatayo na ulit ang bagsak na player (“Tumulong”: kung sino ang tumulong; siya mismo para sa Mabilis na revive; walang tao kapag ang mode ang may gawa).",
       "example": "Ipi-print ng “Nakatayo ulit ang player” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
@@ -3735,8 +3735,8 @@
           "help": "Ang player."
         },
         "by": {
-          "label": "Gawa ni",
-          "help": "Gawa ni: player."
+          "label": "Tumulong",
+          "help": "Tumulong: player."
         }
       }
     },
@@ -3830,9 +3830,9 @@
       }
     },
     "shop~on_buy": {
-      "title": "Bumili sa shop",
-      "help": "May binili ang player sa shop (ang @item ay ang mode ang magbibigay dito).",
-      "example": "Ipi-print ng “Bumili sa shop” sa server console ang ibinibigay nito.",
+      "title": "May bumili sa shop",
+      "help": "May binili ang player sa shop (kapag @item, ang mode ang magbibigay nito rito).",
+      "example": "Ipi-print ng “May bumili sa shop” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
@@ -3905,7 +3905,7 @@
     },
     "npc~choose": {
       "title": "Magsalita at pumili",
-      "help": "May sinasabing linya ang NPC (o isang narrator, kapag walang naka-wire) at pipili ng sagot ang player; bawat sagot ay nagpapatakbo ng output nito (mamaya, kapag pumili siya), at sinasabi ng “Napili” kung alin (1-6; 0 kung wala). “Naubos ang oras”: hindi nakapili sa oras. “Umalis”: lumayo siya, namatay, umalis sa server o isinara ito. Puwedeng i-wire ang bawat text (variable, cell ng table), kaya kayang patakbuhin ng isang node ang buong usapan mula sa data table; sine-set ng “Mga sagot” kung ilan ang iaalok (inaalis ang mga blangko). Isang usapan bawat player: tinatapos ng bago ang luma (bilang Umalis).",
+      "help": "May sinasabing linya ang NPC (o isang narrator, kapag walang naka-wire) at pipili ng sagot ang player; bawat sagot ay nagpapatakbo ng output nito (mamaya, kapag pumili siya), at sinasabi ng “Napili” kung alin (1-6; 0 kung wala). “Naubos ang oras”: hindi nakapili sa oras. “Umalis”: lumayo siya, namatay, umalis sa server o isinara ito. Pwedeng i-wire ang bawat text (variable, cell ng table), kaya kayang patakbuhin ng isang node ang buong usapan mula sa data table; sine-set ng “Mga sagot” kung ilan ang iaalok (inaalis ang mga blangko). Isang usapan bawat player: tinatapos ng bago ang luma (bilang Umalis).",
       "example": "Pag-spawn ng player, tatakbo ang “Magsalita at pumili” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
@@ -4084,7 +4084,7 @@
     },
     "npc~behave": {
       "title": "I-set ang behavior ng NPC",
-      "help": "Ang ginagawa ng NPC nang kusa: nakatayo, gumagala malapit sa puwesto nito, nagpapatrol sa mga target nito, o sumusunod sa isang player (naka-wire sa “Sundan”) nang ilang saglit.",
+      "help": "Ang ginagawa ng NPC nang kusa: nakatayo, gumagala malapit sa pwesto nito, nagpapatrol sa mga target nito, o sumusunod sa isang player (naka-wire sa “Sundan”) nang ilang saglit.",
       "example": "Pagsimula ng round, tatakbo ang “I-set ang behavior ng NPC”.",
       "in": {
         "exec": {
@@ -4118,9 +4118,9 @@
       }
     },
     "npc~look_at": {
-      "title": "Patingnan ang NPC sa",
+      "title": "Paharapin ang NPC",
       "help": "Pinapaharap ang NPC sa isang player o entity.",
-      "example": "Pagsimula ng round, tatakbo ang “Patingnan ang NPC sa”.",
+      "example": "Pagsimula ng round, tatakbo ang “Paharapin ang NPC”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -4142,7 +4142,7 @@
     },
     "npc~spawn": {
       "title": "I-spawn ang NPC",
-      "help": "Gumagawa ng NPC sa isang entity (naka-wire sa “Sa entity”), isang point, o sa entity na may ganitong pangalan. Naka-load ang model nito kasama ng map (models/...mdl). Kapag may harang sa puwesto (Spawn Collision Handling ng Unreal): Laging i-spawn, huwag pansinin ang banggaan (Always Spawn ng Unreal: baka maipit ito); Subukan ang malapit na puwesto, pero laging i-spawn (Adjust If Possible But Always Spawn); Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin (Adjust If Possible But Don't Spawn If Colliding); Huwag i-spawn kung may harang (Do Not Spawn); o Subukan ulit bawat N segundo hanggang M beses (0: hanggang lumuwag). Ang “malapit” ay nasa loob ng Max distance; sinasabi ng “Nailipat” kung nailipat ito. Mga output: tumutuloy agad ang “Tapos”; “Na-spawn” kapag nandiyan na ito, “Pumalya” kapag sumuko na ito (puwedeng mahuli ang mga ito dahil sa Retry); sa Entity, “Tagumpay”, “Nailipat” at “Dahilan ng pagpalya” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) puwede kang sumubok ng fallback, gaya ng ibang puwesto. Saan: “Sa entity” (sa puwesto nito, iniusog ng “Local offset” ayon sa sarili nitong harap, kanan at taas; haharap ito kung saan nakaharap ang entity kapag naka-on ang “Humarap kung saan nakaharap ang Sa entity”, iniikot ng “Offset ng rotation”) o “Sa posisyon”. Ang Rotation (pitch, yaw, roll) ang direktang nagse-set ng harap; pinapagalaw ito ng Velocity (babagsak at dadausdos ang bagay na nakatigil); sine-size ng Scale ang mga model at sprite.",
+      "help": "Gumagawa ng NPC sa isang entity (naka-wire sa “Sa entity”), isang point, o sa entity na may ganitong pangalan. Naka-load ang model nito kasama ng map (models/...mdl). Kapag may harang sa pwesto (Spawn Collision Handling ng Unreal): Laging i-spawn, huwag pansinin ang banggaan (Always Spawn ng Unreal: baka maipit ito); Subukan ang malapit na pwesto, pero laging i-spawn (Adjust If Possible But Always Spawn); Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin (Adjust If Possible But Don't Spawn If Colliding); Huwag i-spawn kung may harang (Do Not Spawn); o Subukan ulit bawat N segundo hanggang M beses (0: hanggang lumuwag). Ang “malapit” ay nasa loob ng Max distance; sinasabi ng “Nailipat” kung nailipat ito. Mga output: tumutuloy agad ang “Tapos”; “Na-spawn” kapag nandiyan na ito, “Pumalya” kapag sumuko na ito (pwedeng mahuli ang mga ito dahil sa Retry); sa Entity, “Tagumpay”, “Nailipat” at “Dahilan ng pagpalya” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) pwede kang sumubok ng fallback, gaya ng ibang pwesto. Saan: “Sa entity” (sa pwesto nito, iniusog ng “Local offset” ayon sa sarili nitong harap, kanan at taas; haharap ito kung saan nakaharap ang entity kapag naka-on ang “Humarap kung saan nakaharap ang Sa entity”, iniikot ng “Offset ng rotation”) o “Sa posisyon”. Ang Rotation (pitch, yaw, roll) ang direktang nagse-set ng harap; pinapagalaw ito ng Velocity (babagsak at dadausdos ang bagay na nakatigil); sine-size ng Scale ang mga model at sprite.",
       "example": "Pagsimula ng round, tatakbo ang “I-spawn ang NPC” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
@@ -4161,7 +4161,7 @@
           "help": "Local offset (harap, kanan, taas): posisyon o direksyon (X, Y, Z). Opsyonal."
         },
         "angles": {
-          "label": "Ikot (pitch, yaw, roll)",
+          "label": "Rotation (pitch, yaw, roll)",
           "help": "Rotation (pitch, yaw, roll): mga anggulo sa degrees. Opsyonal."
         },
         "angles_offset": {
@@ -4240,18 +4240,18 @@
           "help": "On o off."
         },
         "blocked": {
-          "label": "Kapag may harang sa puwesto",
-          "help": "Pumili ng isa: Laging i-spawn, huwag pansinin ang banggaan; Subukan ang malapit na puwesto, pero laging i-spawn; Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin; Huwag i-spawn kung may harang; Subukan ulit bawat N segundo hanggang M beses.",
+          "label": "Kapag may harang sa pwesto",
+          "help": "Pumili ng isa: Laging i-spawn, huwag pansinin ang banggaan; Subukan ang malapit na pwesto, pero laging i-spawn; Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin; Huwag i-spawn kung may harang; Subukan ulit bawat N segundo hanggang M beses.",
           "choices": {
             "force": "Laging i-spawn, huwag pansinin ang banggaan",
-            "nearby_always": "Subukan ang malapit na puwesto, pero laging i-spawn",
-            "nearby": "Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin",
+            "nearby_always": "Subukan ang malapit na pwesto, pero laging i-spawn",
+            "nearby": "Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin",
             "exact": "Huwag i-spawn kung may harang",
             "retry": "Subukan ulit bawat N segundo hanggang M beses"
           }
         },
         "max_dist": {
-          "label": "Max distance para sa malapit na puwesto",
+          "label": "Max distance para sa malapit na pwesto",
           "help": "Numero mula 16 hanggang 1024."
         },
         "retry_every": {
@@ -4274,7 +4274,7 @@
     },
     "npc~spawn_use": {
       "title": "I-spawn ang interactable",
-      "help": "Gumagawa ng interactable sa isang entity (naka-wire sa “Sa entity”), isang point, o sa entity na may ganitong pangalan: model na ginagamit ng mga player (E), na may prompt kapag tiningnan nila. Once: magagamit isang beses bawat round. Kapag may harang sa puwesto (Spawn Collision Handling ng Unreal): Laging i-spawn, huwag pansinin ang banggaan (Always Spawn ng Unreal: baka maipit ito); Subukan ang malapit na puwesto, pero laging i-spawn (Adjust If Possible But Always Spawn); Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin (Adjust If Possible But Don't Spawn If Colliding); Huwag i-spawn kung may harang (Do Not Spawn); o Subukan ulit bawat N segundo hanggang M beses (0: hanggang lumuwag). Ang “malapit” ay nasa loob ng Max distance; sinasabi ng “Nailipat” kung nailipat ito. Mga output: tumutuloy agad ang “Tapos”; “Na-spawn” kapag nandiyan na ito, “Pumalya” kapag sumuko na ito (puwedeng mahuli ang mga ito dahil sa Retry); sa Entity, “Tagumpay”, “Nailipat” at “Dahilan ng pagpalya” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) puwede kang sumubok ng fallback, gaya ng ibang puwesto. Saan: “Sa entity” (sa puwesto nito, iniusog ng “Local offset” ayon sa sarili nitong harap, kanan at taas; haharap ito kung saan nakaharap ang entity kapag naka-on ang “Humarap kung saan nakaharap ang Sa entity”, iniikot ng “Offset ng rotation”) o “Sa posisyon”. Ang Rotation (pitch, yaw, roll) ang direktang nagse-set ng harap; pinapagalaw ito ng Velocity (babagsak at dadausdos ang bagay na nakatigil); sine-size ng Scale ang mga model at sprite.",
+      "help": "Gumagawa ng interactable sa isang entity (naka-wire sa “Sa entity”), isang point, o sa entity na may ganitong pangalan: model na ginagamit ng mga player (E), na may prompt kapag tiningnan nila. “Isang beses bawat round”: magagamit nang isang beses lang bawat round. Kapag may harang sa pwesto (Spawn Collision Handling ng Unreal): Laging i-spawn, huwag pansinin ang banggaan (Always Spawn ng Unreal: baka maipit ito); Subukan ang malapit na pwesto, pero laging i-spawn (Adjust If Possible But Always Spawn); Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin (Adjust If Possible But Don't Spawn If Colliding); Huwag i-spawn kung may harang (Do Not Spawn); o Subukan ulit bawat N segundo hanggang M beses (0: hanggang lumuwag). Ang “malapit” ay nasa loob ng Max distance; sinasabi ng “Nailipat” kung nailipat ito. Mga output: tumutuloy agad ang “Tapos”; “Na-spawn” kapag nandiyan na ito, “Pumalya” kapag sumuko na ito (pwedeng mahuli ang mga ito dahil sa Retry); sa Entity, “Tagumpay”, “Nailipat” at “Dahilan ng pagpalya” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) pwede kang sumubok ng fallback, gaya ng ibang pwesto. Saan: “Sa entity” (sa pwesto nito, iniusog ng “Local offset” ayon sa sarili nitong harap, kanan at taas; haharap ito kung saan nakaharap ang entity kapag naka-on ang “Humarap kung saan nakaharap ang Sa entity”, iniikot ng “Offset ng rotation”) o “Sa posisyon”. Ang Rotation (pitch, yaw, roll) ang direktang nagse-set ng harap; pinapagalaw ito ng Velocity (babagsak at dadausdos ang bagay na nakatigil); sine-size ng Scale ang mga model at sprite.",
       "example": "Pagsimula ng round, tatakbo ang “I-spawn ang interactable” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
@@ -4293,7 +4293,7 @@
           "help": "Local offset (harap, kanan, taas): posisyon o direksyon (X, Y, Z). Opsyonal."
         },
         "angles": {
-          "label": "Ikot (pitch, yaw, roll)",
+          "label": "Rotation (pitch, yaw, roll)",
           "help": "Rotation (pitch, yaw, roll): mga anggulo sa degrees. Opsyonal."
         },
         "angles_offset": {
@@ -4364,22 +4364,22 @@
           "help": "On o off."
         },
         "bots": {
-          "label": "Puwedeng gamitin ng bot",
+          "label": "Pwedeng gamitin ng bot",
           "help": "On o off."
         },
         "blocked": {
-          "label": "Kapag may harang sa puwesto",
-          "help": "Pumili ng isa: Laging i-spawn, huwag pansinin ang banggaan; Subukan ang malapit na puwesto, pero laging i-spawn; Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin; Huwag i-spawn kung may harang; Subukan ulit bawat N segundo hanggang M beses.",
+          "label": "Kapag may harang sa pwesto",
+          "help": "Pumili ng isa: Laging i-spawn, huwag pansinin ang banggaan; Subukan ang malapit na pwesto, pero laging i-spawn; Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin; Huwag i-spawn kung may harang; Subukan ulit bawat N segundo hanggang M beses.",
           "choices": {
             "force": "Laging i-spawn, huwag pansinin ang banggaan",
-            "nearby_always": "Subukan ang malapit na puwesto, pero laging i-spawn",
-            "nearby": "Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin",
+            "nearby_always": "Subukan ang malapit na pwesto, pero laging i-spawn",
+            "nearby": "Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin",
             "exact": "Huwag i-spawn kung may harang",
             "retry": "Subukan ulit bawat N segundo hanggang M beses"
           }
         },
         "max_dist": {
-          "label": "Max distance para sa malapit na puwesto",
+          "label": "Max distance para sa malapit na pwesto",
           "help": "Numero mula 16 hanggang 1024."
         },
         "retry_every": {
@@ -4402,7 +4402,7 @@
     },
     "proj~spawn": {
       "title": "I-spawn ang projectile",
-      "help": "Nagpapaputok ng model o sprite (naka-load kasama ng map). Saan manggagaling: “Sa posisyon”, kung wala ay “Sa entity” (mata ng player) na iniusog ng “Local offset” ayon sa sarili nitong harap, kanan at taas (16 pasulong kapag walang naka-wire doon), kung wala ay ang mata ng may-ari. Saang direksyon: “Direksyon”, kung wala ay Rotation, kung wala ay kung saan nakaharap ang “Sa entity” (o ang may-ari) kapag naka-on ang “Humarap kung saan nakaharap ang Sa entity”, iniikot ng “Offset ng rotation”; ang Velocity, kapag naka-wire, ang direktang nagse-set ng galaw. Gravity 0: diretsong lilipad; 1: babagsak na parang granada. Bounces: ilang beses tatalbog sa pader bago tumigil. Damage: sa tinamaan nito, o sa lahat sa loob ng Radius (mas mahina sa malayo kapag may Falloff). Sa may-ari ang kill. Tumatakbo mamaya ang “Kapag tumama” para lang sa projectile na ito, kasama ang tinamaan nito (pati bawat talbog); ang “Kapag nag-expire” kapag naubos ang oras nito. Hanggang 64 lang ang lumilipad; nililinis sila ng bagong round. Kapag may harang sa puwesto (Spawn Collision Handling ng Unreal): Laging i-spawn, huwag pansinin ang banggaan (Always Spawn ng Unreal: baka maipit ito); Subukan ang malapit na puwesto, pero laging i-spawn (Adjust If Possible But Always Spawn); Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin (Adjust If Possible But Don't Spawn If Colliding); Huwag i-spawn kung may harang (Do Not Spawn); o Subukan ulit bawat N segundo hanggang M beses (0: hanggang lumuwag). Ang “malapit” ay nasa loob ng Max distance; sinasabi ng “Nailipat” kung nailipat ito. Mga output: tumutuloy agad ang “Tapos”; “Na-spawn” kapag nandiyan na ito, “Pumalya” kapag sumuko na ito (puwedeng mahuli ang mga ito dahil sa Retry); sa Entity, “Tagumpay”, “Nailipat” at “Dahilan ng pagpalya” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) puwede kang sumubok ng fallback, gaya ng ibang puwesto.",
+      "help": "Nagpapaputok ng model o sprite (naka-load kasama ng map). Saan manggagaling: “Sa posisyon”, kung wala ay “Sa entity” (mata ng player) na iniusog ng “Local offset” ayon sa sarili nitong harap, kanan at taas (16 pasulong kapag walang naka-wire doon), kung wala ay ang mata ng may-ari. Saang direksyon: “Direksyon”, kung wala ay Rotation, kung wala ay kung saan nakaharap ang “Sa entity” (o ang may-ari) kapag naka-on ang “Humarap kung saan nakaharap ang Sa entity”, iniikot ng “Offset ng rotation”; ang Velocity, kapag naka-wire, ang direktang nagse-set ng galaw. Gravity 0: diretsong lilipad; 1: babagsak na parang granada. Bounces: ilang beses tatalbog sa pader bago tumigil. Damage: sa tinamaan nito, o sa lahat sa loob ng Radius (mas mahina sa malayo kapag may Falloff). Sa may-ari ang kill. Tumatakbo mamaya ang “Kapag tumama” para lang sa projectile na ito, kasama ang tinamaan nito (pati bawat talbog); ang “Kapag nag-expire” kapag naubos ang oras nito. Hanggang 64 lang ang lumilipad; nililinis sila ng bagong round. Kapag may harang sa pwesto (Spawn Collision Handling ng Unreal): Laging i-spawn, huwag pansinin ang banggaan (Always Spawn ng Unreal: baka maipit ito); Subukan ang malapit na pwesto, pero laging i-spawn (Adjust If Possible But Always Spawn); Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin (Adjust If Possible But Don't Spawn If Colliding); Huwag i-spawn kung may harang (Do Not Spawn); o Subukan ulit bawat N segundo hanggang M beses (0: hanggang lumuwag). Ang “malapit” ay nasa loob ng Max distance; sinasabi ng “Nailipat” kung nailipat ito. Mga output: tumutuloy agad ang “Tapos”; “Na-spawn” kapag nandiyan na ito, “Pumalya” kapag sumuko na ito (pwedeng mahuli ang mga ito dahil sa Retry); sa Entity, “Tagumpay”, “Nailipat” at “Dahilan ng pagpalya” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) pwede kang sumubok ng fallback, gaya ng ibang pwesto.",
       "example": "Pagsimula ng round, tatakbo ang “I-spawn ang projectile” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
@@ -4425,7 +4425,7 @@
           "help": "Local offset (harap, kanan, taas): posisyon o direksyon (X, Y, Z). Opsyonal."
         },
         "angles": {
-          "label": "Ikot (pitch, yaw, roll)",
+          "label": "Rotation (pitch, yaw, roll)",
           "help": "Rotation (pitch, yaw, roll): mga anggulo sa degrees. Opsyonal."
         },
         "angles_offset": {
@@ -4494,8 +4494,8 @@
           "help": "Tumama sa mundo: oo o hindi."
         },
         "hit_zone": {
-          "label": "Hit zone ng tama",
-          "help": "Hit zone ng tama: numero."
+          "label": "Hit zone",
+          "help": "Hit zone: numero."
         },
         "hit_owner": {
           "label": "May-ari",
@@ -4548,7 +4548,7 @@
           "help": "Numero mula 0.1 hanggang 60."
         },
         "bounce": {
-          "label": "Bounces",
+          "label": "Ilang talbog",
           "help": "Numero mula 0 hanggang 10."
         },
         "damage": {
@@ -4580,18 +4580,18 @@
           "help": "On o off."
         },
         "blocked": {
-          "label": "Kapag may harang sa puwesto",
-          "help": "Pumili ng isa: Laging i-spawn, huwag pansinin ang banggaan; Subukan ang malapit na puwesto, pero laging i-spawn; Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin; Huwag i-spawn kung may harang; Subukan ulit bawat N segundo hanggang M beses.",
+          "label": "Kapag may harang sa pwesto",
+          "help": "Pumili ng isa: Laging i-spawn, huwag pansinin ang banggaan; Subukan ang malapit na pwesto, pero laging i-spawn; Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin; Huwag i-spawn kung may harang; Subukan ulit bawat N segundo hanggang M beses.",
           "choices": {
             "force": "Laging i-spawn, huwag pansinin ang banggaan",
-            "nearby_always": "Subukan ang malapit na puwesto, pero laging i-spawn",
-            "nearby": "Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin",
+            "nearby_always": "Subukan ang malapit na pwesto, pero laging i-spawn",
+            "nearby": "Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin",
             "exact": "Huwag i-spawn kung may harang",
             "retry": "Subukan ulit bawat N segundo hanggang M beses"
           }
         },
         "max_dist": {
-          "label": "Max distance para sa malapit na puwesto",
+          "label": "Max distance para sa malapit na pwesto",
           "help": "Numero mula 16 hanggang 1024."
         },
         "retry_every": {
@@ -4951,7 +4951,7 @@
     },
     "br~drop_in": {
       "title": "I-drop in",
-      "help": "Ibinababa ang player mula sa taas ng isang puwesto (entity na naka-wire sa “Sa”, kung wala ay isang hiwa-hiwalay na landing spot: ang mga br_drop marker ng map); dahan-dahan siyang babagsak at walang damage hanggang lumapag.",
+      "help": "Ibinababa ang player mula sa taas ng isang pwesto (entity na naka-wire sa “Sa”, kung wala ay isang hiwa-hiwalay na landing spot: ang mga br_drop marker ng map); dahan-dahan siyang babagsak at walang damage hanggang lumapag.",
       "example": "Pag-spawn ng player, tatakbo ang “I-drop in”.",
       "in": {
         "exec": {
@@ -5063,7 +5063,7 @@
     },
     "wave~table": {
       "title": "Round table: on",
-      "help": "Bawat “Simulan ang wave” mula ngayon ay nagpaplano ng zombie-survival na round sa mga wave spawner ng map: ilan (ayon sa round at laki ng team), anong mga type ng creature (nabubuksan ayon sa round, may mga pamalit), ang HP nila, mga boss, pack, heavy, tier, ilan ang sabay na buhay. Pinapalitan ng isang section ng waves.ini ang built-in na halo. “Hinahabol ng creature ang player”: on, pupuntahan nila ang mga defender kahit saan; off, may sariling agresyon ang bawat type (lumalaban lang ang hound sa lumalapit). “Tumakas kapag malubha ang sugat”: Hindi kailanman, tuloy-tuloy silang susugod; Sariling ugali ng creature, tatakas ang bawat type sa sarili nitong flee point. Puwede pa ring iba ang sabihin ng isang section ng waves.ini (hunt =, flee =) o ng linya ng isang wave (hunt=0 flee=own) para sa mga wave nito.",
+      "help": "Bawat “Simulan ang wave” mula ngayon ay nagpaplano ng zombie-survival na round sa mga wave spawner ng map: ilan (ayon sa round at laki ng team), anong mga type ng creature (nabubuksan ayon sa round, may mga pamalit), ang HP nila, mga boss, pack, heavy, tier, ilan ang sabay na buhay. Pinapalitan ng isang section ng waves.ini ang built-in na halo. “Hinahabol ng creature ang player”: on, pupuntahan nila ang mga defender kahit saan; off, may sariling agresyon ang bawat type (lumalaban lang ang hound sa lumalapit). “Tumakas kapag malubha ang sugat”: Hindi kailanman, tuloy-tuloy silang susugod; Sariling ugali ng creature, tatakas ang bawat type sa sarili nitong flee point. Pwede pa ring iba ang sabihin ng isang section ng waves.ini (hunt =, flee =) o ng linya ng isang wave (hunt=0 flee=own) para sa mga wave nito.",
       "example": "Pagsimula ng round, tatakbo ang “Round table: on”.",
       "in": {
         "exec": {
@@ -5123,7 +5123,7 @@
     },
     "wave~scale": {
       "title": "Hirap ng round",
-      "help": "Pinaparami ang bilang at HP ng round table (ang hirap ng mode).",
+      "help": "Mina-multiply ang bilang at HP ng round table (ang hirap ng mode).",
       "example": "Pagsimula ng round, tatakbo ang “Hirap ng round”.",
       "in": {
         "exec": {
@@ -5478,7 +5478,7 @@
     },
     "game~time": {
       "title": "Oras ng game",
-      "help": "Mga segundo mula nang magsimula ang map (para sa timing: itago sa variable, ikumpara mamaya).",
+      "help": "Mga segundo mula nang magsimula ang map (para sa timing: itabi sa variable, ikumpara mamaya).",
       "example": "Pagsimula ng round, babasahin ang “Oras ng game” at ipi-print sa server console.",
       "out": {
         "out": {
@@ -5593,7 +5593,7 @@
     "game~change_map": {
       "title": "Palitan ang map",
       "help": "Pinapalitan ang map (kung mayroon nito ang server). Magpapalit lang din ang mode kung sinasabi ito ng preset ng susunod na map. Nagtatanong muna kapag isang agent ang gumawa.",
-      "risk": "Tinatapos ang game sa map na ito para sa lahat. Mga map lang na mayroon ang server ang puwede.",
+      "risk": "Tinatapos ang game sa map na ito para sa lahat. Mga map lang na mayroon ang server ang pwede.",
       "example": "Pagsimula ng round, tatakbo ang “Palitan ang map”.",
       "in": {
         "exec": {
@@ -5630,8 +5630,8 @@
     },
     "game~run_command": {
       "title": "Patakbuhin ang server command",
-      "help": "Nagpapatakbo ng command sa server console, gaya ng sv_gravity 400 o mp_restartgame 1. Tinatanggihan ang mga command na gumagalaw sa password, file, plugin o nagsasara sa server, at isang command lang bawat beses (walang ; ). Ang mga community mode na gumagamit nito ay nagpapakita ng \"Runs server commands\".",
-      "risk": "Mga gameplay setting lang at maikling listahan ng ligtas na command ang puwede; tinatanggihan ang iba at Hindi ang “Tumakbo”. Ang community mode na may ganito ay nagpapakita ng \"Runs server commands\".",
+      "help": "Nagpapatakbo ng command sa server console, gaya ng sv_gravity 400 o mp_restartgame 1. Tinatanggihan ang mga command na gumagalaw sa password, file, plugin o nagsasara sa server, at isang command lang bawat beses (walang ; ). Ang mga community mode na gumagamit nito ay nagpapakita ng “Nagpapatakbo ng server command”.",
+      "risk": "Mga gameplay setting lang at maikling listahan ng ligtas na command ang pwede; tinatanggihan ang iba at Hindi ang “Tumakbo”. Ang community mode na may ganito ay nagpapakita ng “Nagpapatakbo ng server command”.",
       "example": "Pagsimula ng round, tatakbo ang “Patakbuhin ang server command” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
@@ -5661,7 +5661,7 @@
     "game~amx_command": {
       "title": "Patakbuhin ang AMX command",
       "help": "Nagpapatakbo ng AMX Mod X admin command (amx_slay, amx_slap...). Tinatanggihan ang amx_rcon, amx_cvar sa mga password, pag-load ng plugin, ban at pag-edit ng admin.",
-      "risk": "Slap, slay, kick, say na mga command, pagpalit sa totoong map at mga pinapayagang setting lang ang pinapadaan. Ang community mode na may ganito ay nagpapakita ng \"Runs AMX Mod X commands\".",
+      "risk": "Slap, slay, kick, say na mga command, pagpalit sa totoong map at mga pinapayagang setting lang ang pinapadaan. Ang community mode na may ganito ay nagpapakita ng “Nagpapatakbo ng AMX Mod X command”.",
       "example": "Pagsimula ng round, tatakbo ang “Patakbuhin ang AMX command” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
@@ -5870,7 +5870,7 @@
     },
     "world~buy_time": {
       "title": "Buy time",
-      "help": "Ilang minutong puwedeng bumili ang mga player pagkasimula ng round. (mp_buytime)",
+      "help": "Ilang minutong pwedeng bumili ang mga player pagkasimula ng round. (mp_buytime)",
       "example": "Pagsimula ng round, babasahin ang “Buy time” at ipi-print sa server console.",
       "out": {
         "out": {
@@ -5881,7 +5881,7 @@
     },
     "world~set_buy_time": {
       "title": "I-set ang buy time",
-      "help": "Nagse-set kung ilang minutong puwedeng bumili ang mga player pagkasimula ng round. (mp_buytime)",
+      "help": "Nagse-set kung ilang minutong pwedeng bumili ang mga player pagkasimula ng round. (mp_buytime)",
       "example": "Pagsimula ng round, tatakbo ang “I-set ang buy time”.",
       "in": {
         "exec": {
@@ -5906,7 +5906,7 @@
     },
     "world~friendly_fire": {
       "title": "Friendly fire",
-      "help": "Puwede bang masaktan ng magkakampi ang isa't isa? (mp_friendlyfire)",
+      "help": "Pwede bang masaktan ng magkakampi ang isa't isa? (mp_friendlyfire)",
       "example": "Pagsimula ng round, babasahin ang “Friendly fire” at ipi-print sa server console.",
       "out": {
         "out": {
@@ -5978,7 +5978,7 @@
     },
     "world~team_limit": {
       "title": "Team limit",
-      "help": "Ilang player ang puwedeng ilamang ng isang team (0: walang limit). (mp_limitteams)",
+      "help": "Ilang player ang pwedeng ilamang ng isang team (0: walang limit). (mp_limitteams)",
       "example": "Pagsimula ng round, babasahin ang “Team limit” at ipi-print sa server console.",
       "out": {
         "out": {
@@ -5989,7 +5989,7 @@
     },
     "world~set_team_limit": {
       "title": "I-set ang team limit",
-      "help": "Nagse-set kung ilang player ang puwedeng ilamang ng isang team (0: walang limit). (mp_limitteams)",
+      "help": "Nagse-set kung ilang player ang pwedeng ilamang ng isang team (0: walang limit). (mp_limitteams)",
       "example": "Pagsimula ng round, tatakbo ang “I-set ang team limit”.",
       "in": {
         "exec": {
@@ -6490,7 +6490,7 @@
       "out": {
         "out": {
           "label": "Steam ID",
-          "help": "Steam ID: bilang text."
+          "help": "Steam ID: text."
         }
       }
     },
@@ -6590,7 +6590,7 @@
       },
       "params": {
         "name": {
-          "label": "May sa pangalan",
+          "label": "Nasa pangalan",
           "help": "Text: mga letra, numero, space at simpleng bantas. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
@@ -6765,9 +6765,9 @@
       }
     },
     "player~look_at": {
-      "title": "Tumingin sa",
+      "title": "Paharapin ang player",
       "help": "Iniikot ang view ng player papunta sa isang entity o posisyon.",
-      "example": "Pag-spawn ng player, tatakbo ang “Tumingin sa”.",
+      "example": "Pag-spawn ng player, tatakbo ang “Paharapin ang player”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -7229,8 +7229,8 @@
     },
     "player~kick": {
       "title": "I-kick",
-      "help": "Kini-kick ang player mula sa server na may dahilan. Nagtatanong muna kapag isang agent ang gumawa; ang mga community mode na gumagamit nito ay nagpapakita ng \"Can kick players\". (Nasa mga admin ng app ang ban: gamitin ang “Abisuhan ang mga admin”.)",
-      "risk": "Inaalis ang player sa server. Ang community mode na may ganito ay nagpapakita ng \"Can kick players\", kaya gamitin lang kapag kailangan ng mode.",
+      "help": "Kini-kick ang player mula sa server na may dahilan. Nagtatanong muna kapag isang agent ang gumawa; ang mga community mode na gumagamit nito ay nagpapakita ng “Kayang mag-kick ng player”. (Nasa mga admin ng app ang ban: gamitin ang “Abisuhan ang mga admin”.)",
+      "risk": "Inaalis ang player sa server. Ang community mode na may ganito ay nagpapakita ng “Kayang mag-kick ng player”, kaya gamitin lang kapag kailangan ng mode.",
       "example": "Pag-spawn ng player, tatakbo ang “I-kick”.",
       "in": {
         "exec": {
@@ -7397,8 +7397,8 @@
     },
     "ent~find_all": {
       "title": "Hanapin ang mga entity",
-      "help": "Lahat ng entity ng isang class o may pangalan, bilang array (hanggang 512). Hinahanap ang buong map: itago sa variable sa halip na sa loob ng loop.",
-      "cost": "Hinahanap ang buong map. Maghanap nang isang beses (sa simula ng round) at itago ang listahan sa variable sa halip na paulit-ulit na maghanap.",
+      "help": "Lahat ng entity ng isang class o may pangalan, bilang array (hanggang 512). Hinahanap ang buong map: itabi sa variable sa halip na sa loob ng loop.",
+      "cost": "Hinahanap ang buong map. Maghanap nang isang beses (sa simula ng round) at itabi ang listahan sa variable sa halip na paulit-ulit na maghanap.",
       "out": {
         "out": {
           "label": "Mga entity",
@@ -7422,8 +7422,8 @@
     },
     "ent~spawn_prop": {
       "title": "I-spawn ang prop",
-      "help": "Model (models/...mdl, naka-load kasama ng map) sa puwesto ng isang entity; solid o hindi. Kapag may harang sa puwesto (Spawn Collision Handling ng Unreal): Laging i-spawn, huwag pansinin ang banggaan (Always Spawn ng Unreal: baka maipit ito); Subukan ang malapit na puwesto, pero laging i-spawn (Adjust If Possible But Always Spawn); Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin (Adjust If Possible But Don't Spawn If Colliding); Huwag i-spawn kung may harang (Do Not Spawn); o Subukan ulit bawat N segundo hanggang M beses (0: hanggang lumuwag). Ang “malapit” ay nasa loob ng Max distance; sinasabi ng “Nailipat” kung nailipat ito. Mga output: tumutuloy agad ang “Tapos”; “Na-spawn” kapag nandiyan na ito, “Pumalya” kapag sumuko na ito (puwedeng mahuli ang mga ito dahil sa Retry); sa Entity, “Tagumpay”, “Nailipat” at “Dahilan ng pagpalya” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) puwede kang sumubok ng fallback, gaya ng ibang puwesto. Saan: “Sa entity” (sa puwesto nito, iniusog ng “Local offset” ayon sa sarili nitong harap, kanan at taas; haharap ito kung saan nakaharap ang entity kapag naka-on ang “Humarap kung saan nakaharap ang Sa entity”, iniikot ng “Offset ng rotation”) o “Sa posisyon”. Ang Rotation (pitch, yaw, roll) ang direktang nagse-set ng harap; pinapagalaw ito ng Velocity (babagsak at dadausdos ang bagay na nakatigil); sine-size ng Scale ang mga model at sprite. Collision: Ayon sa Solid (32-unit na box), Wala (lulusot), Box, player lang, o Box, player at bala: box na kasing-laki ng model. Habang tumatakbo, parehong box ay pumipigil din ng bala (walang players-only na solid ang engine para sa entity; sa map editor, ang players only ay isang invisible na CLIP brush).",
-      "more": "Naglalagay ng model sa mundo sa puwesto ng isang entity. Nilo-load ang model kapag nag-load ang map, kaya dapat ay file ito na mayroon ang server at ang mga player.",
+      "help": "Model (models/...mdl, naka-load kasama ng map) sa pwesto ng isang entity; solid o hindi. Kapag may harang sa pwesto (Spawn Collision Handling ng Unreal): Laging i-spawn, huwag pansinin ang banggaan (Always Spawn ng Unreal: baka maipit ito); Subukan ang malapit na pwesto, pero laging i-spawn (Adjust If Possible But Always Spawn); Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin (Adjust If Possible But Don't Spawn If Colliding); Huwag i-spawn kung may harang (Do Not Spawn); o Subukan ulit bawat N segundo hanggang M beses (0: hanggang lumuwag). Ang “malapit” ay nasa loob ng Max distance; sinasabi ng “Nailipat” kung nailipat ito. Mga output: tumutuloy agad ang “Tapos”; “Na-spawn” kapag nandiyan na ito, “Pumalya” kapag sumuko na ito (pwedeng mahuli ang mga ito dahil sa Retry); sa Entity, “Tagumpay”, “Nailipat” at “Dahilan ng pagpalya” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) pwede kang sumubok ng fallback, gaya ng ibang pwesto. Saan: “Sa entity” (sa pwesto nito, iniusog ng “Local offset” ayon sa sarili nitong harap, kanan at taas; haharap ito kung saan nakaharap ang entity kapag naka-on ang “Humarap kung saan nakaharap ang Sa entity”, iniikot ng “Offset ng rotation”) o “Sa posisyon”. Ang Rotation (pitch, yaw, roll) ang direktang nagse-set ng harap; pinapagalaw ito ng Velocity (babagsak at dadausdos ang bagay na nakatigil); sine-size ng Scale ang mga model at sprite. Collision: Ayon sa Solid (32-unit na box), Wala (lulusot), Box, player lang, o Box, player at bala: box na kasing-laki ng model. Habang tumatakbo, pumipigil din ng bala ang parehong box (walang solid na pang-player lang ang engine para sa entity; sa map editor, ang “Box, player lang” ay isang invisible na CLIP brush).",
+      "more": "Naglalagay ng model sa mundo sa pwesto ng isang entity. Nilo-load ang model kapag nag-load ang map, kaya dapat ay file ito na mayroon ang server at ang mga player.",
       "risk": "Entity ang bawat prop; may limit ang game (mga 900). Alisin ang mga prop na hindi mo na kailangan.",
       "example": "Pagsimula ng round, tatakbo ang “I-spawn ang prop” at ipi-print ang resulta nito.",
       "in": {
@@ -7443,7 +7443,7 @@
           "help": "Local offset (harap, kanan, taas): posisyon o direksyon (X, Y, Z). Opsyonal."
         },
         "angles": {
-          "label": "Ikot (pitch, yaw, roll)",
+          "label": "Rotation (pitch, yaw, roll)",
           "help": "Rotation (pitch, yaw, roll): mga anggulo sa degrees. Opsyonal."
         },
         "angles_offset": {
@@ -7502,18 +7502,18 @@
           "help": "On o off."
         },
         "blocked": {
-          "label": "Kapag may harang sa puwesto",
-          "help": "Pumili ng isa: Laging i-spawn, huwag pansinin ang banggaan; Subukan ang malapit na puwesto, pero laging i-spawn; Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin; Huwag i-spawn kung may harang; Subukan ulit bawat N segundo hanggang M beses.",
+          "label": "Kapag may harang sa pwesto",
+          "help": "Pumili ng isa: Laging i-spawn, huwag pansinin ang banggaan; Subukan ang malapit na pwesto, pero laging i-spawn; Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin; Huwag i-spawn kung may harang; Subukan ulit bawat N segundo hanggang M beses.",
           "choices": {
             "force": "Laging i-spawn, huwag pansinin ang banggaan",
-            "nearby_always": "Subukan ang malapit na puwesto, pero laging i-spawn",
-            "nearby": "Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin",
+            "nearby_always": "Subukan ang malapit na pwesto, pero laging i-spawn",
+            "nearby": "Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin",
             "exact": "Huwag i-spawn kung may harang",
             "retry": "Subukan ulit bawat N segundo hanggang M beses"
           }
         },
         "max_dist": {
-          "label": "Max distance para sa malapit na puwesto",
+          "label": "Max distance para sa malapit na pwesto",
           "help": "Numero mula 16 hanggang 1024."
         },
         "retry_every": {
@@ -7547,7 +7547,7 @@
     "ent~remove": {
       "title": "Alisin ang entity",
       "help": "Inaalis ang isang entity (hindi kailanman player).",
-      "risk": "Puwedeng masira ang round kapag inalis ang mga entity ng map na kailangan ng game (spawn, bombsite, buy zone).",
+      "risk": "Pwedeng masira ang round kapag inalis ang mga entity ng map na kailangan ng game (spawn, bombsite, buy zone).",
       "example": "Pagsimula ng round, tatakbo ang “Alisin ang entity”.",
       "in": {
         "exec": {
@@ -7638,7 +7638,7 @@
     "fx~explosion": {
       "title": "Pagsabog",
       "help": "Pagsabog sa isang posisyon: ang itsura at tunog, at damage sa mga player sa loob ng radius (0: wala).",
-      "risk": "Kapag may damage, puwede itong pumatay ng player, at bibilangin iyon bilang pagkamatay dahil sa mundo.",
+      "risk": "Kapag may damage, pwede itong pumatay ng player, at bibilangin iyon bilang pagkamatay dahil sa mundo.",
       "example": "Pagsimula ng round, tatakbo ang “Pagsabog”.",
       "in": {
         "exec": {
@@ -7650,7 +7650,7 @@
         },
         "dmg": {
           "label": "Damage",
-          "help": "Gaano nito kasakit ang mga player na malapit (0: itsura at tunog lang)."
+          "help": "Gaano kalakas nitong sasaktan ang mga player na malapit (0: itsura at tunog lang)."
         }
       },
       "out": {
@@ -7827,12 +7827,12 @@
           "label": "Icon",
           "help": "Pumili ng isa: Buy zone (cart), C4, Defuser, Rescue zone, Escape zone, VIP safety zone, Stopwatch, Bungo, Maliit na C4, Maliit na VIP, Hostage, Dollar sign, at 13 pa.",
           "choices": {
-            "buyzone": "Buy zone (kariton)",
+            "buyzone": "Buy zone (cart)",
             "c4": "C4",
             "defuser": "Defuser",
             "rescue": "Rescue zone",
             "escape": "Escape zone",
-            "vipsafety": "Safety zone ng VIP",
+            "vipsafety": "VIP safety zone",
             "stopwatch": "Stopwatch",
             "smallskull": "Bungo",
             "smallc4": "Maliit na C4",
@@ -8178,9 +8178,9 @@
       }
     },
     "fun~swap": {
-      "title": "Magpalit ng puwesto",
-      "help": "Nagpapalit ng puwesto ang dalawang buhay na player, pati harap at speed nila. Hindi kapag maiipit sa pader ang alinman (Hindi ang “Nagpalit” kapag ganoon).",
-      "example": "Pag-spawn ng player, tatakbo ang “Magpalit ng puwesto” at ipi-print ang resulta nito.",
+      "title": "Magpalit ng pwesto",
+      "help": "Nagpapalit ng pwesto ang dalawang buhay na player, pati harap at speed nila. Hindi kapag maiipit sa pader ang alinman (Hindi ang “Nagpalit” kapag ganoon).",
+      "example": "Pag-spawn ng player, tatakbo ang “Magpalit ng pwesto” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -8206,7 +8206,7 @@
     },
     "fun~bury": {
       "title": "Ibaon",
-      "help": "Ibinabaon ang buhay na player sa sahig hanggang dibdib; hindi siya makakalakad, pero puwedeng tumingin-tingin at bumaril. Inilalabas siya ng “Hukayin” (pati ng pagkamatay at bagong round).",
+      "help": "Ibinabaon ang buhay na player sa sahig hanggang dibdib; hindi siya makakalakad, pero pwedeng tumingin-tingin at bumaril. Inilalabas siya ng “Hukayin” (pati ng pagkamatay at bagong round).",
       "example": "Pag-spawn ng player, tatakbo ang “Ibaon”.",
       "in": {
         "exec": {
@@ -8294,9 +8294,9 @@
       }
     },
     "fun~view_from": {
-      "title": "Tumingin mula sa",
+      "title": "Cinematic na view",
       "help": "Cinematic na view: ang mga piniling player (ang naka-wire, isang team o lahat; may sariling camera ang bawat isa) ay nakakakita mula sa isang posisyon at anggulo, o mula sa isang entity (sinusundan ito, may offset sa ibabaw nito), nang ilang segundo (0: hanggang “Ibalik ang view”). “Tingnan”: entity o posisyong patuloy nitong tinututukan (kinukuwenta ang anggulo, mas nananaig sa “Anggulo”). “Lumipat sa”: dadausdos ito roon sa loob ng “Oras ng paglipat”. “I-frame ang usapan”: kapag nasa “Tingnan” ang naka-wire na player at isang NPC, tatayo ang camera sa gilid ng dalawa, nakatingin sa NPC (para sa “Magsalita at pumili”); ibinabalik ng “Hanggang matapos ang usapan” ang view kapag natapos ito. Kusang ibinabalik ng pagkamatay, pag-alis at bagong round ang view. I-freeze: hindi sila makakagalaw o makakabaril habang nangyayari ito. Gumagana pa rin ang sariling trigger_camera ng map.",
-      "example": "Pagsimula ng round, tatakbo ang “Tumingin mula sa”.",
+      "example": "Pagsimula ng round, tatakbo ang “Cinematic na view”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -8378,7 +8378,7 @@
     },
     "fun~view_return": {
       "title": "Ibalik ang view",
-      "help": "Ibinabalik ang normal na view (first o third person, ayon sa iniwan ng “I-set ang camera”) pagkatapos ng “Tumingin mula sa”: sa naka-wire na player, o sa lahat ng nanonood.",
+      "help": "Ibinabalik ang normal na view (first o third person, ayon sa iniwan ng “I-set ang camera”) pagkatapos ng “Cinematic na view”: sa naka-wire na player, o sa lahat ng nanonood.",
       "example": "Pagsimula ng round, tatakbo ang “Ibalik ang view”.",
       "in": {
         "exec": {
@@ -8603,8 +8603,8 @@
     },
     "amx~call": {
       "title": "Tawagin ang plugin function",
-      "help": "Tumatawag ng public function sa ibang AMX Mod X plugin (ayon sa file nito, gaya ng gm_components.amxx) na may hanggang dalawang numero; ang “Resulta” ay ang ibinalik nito. Ang mga community mode na gumagamit nito ay nagpapakita ng \"calls other plugins\".",
-      "risk": "Tumatawag sa ibang plugin. Kung wala ang plugin o function na iyon, Hindi ang “Natawag” at walang mangyayari. Ang community mode na may ganito ay nagpapakita ng \"calls other plugins\".",
+      "help": "Tumatawag ng public function sa ibang AMX Mod X plugin (ayon sa file nito, gaya ng gm_components.amxx) na may hanggang dalawang numero; ang “Resulta” ay ang ibinalik nito. Ang mga community mode na gumagamit nito ay nagpapakita ng “tumatawag ng ibang plugin”.",
+      "risk": "Tumatawag sa ibang plugin. Kung wala ang plugin o function na iyon, Hindi ang “Natawag” at walang mangyayari. Ang community mode na may ganito ay nagpapakita ng “tumatawag ng ibang plugin”.",
       "example": "Pagsimula ng round, tatakbo ang “Tawagin ang plugin function” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
@@ -8679,7 +8679,7 @@
     },
     "amx~fire": {
       "title": "I-fire ang custom event",
-      "help": "Nagpapadala ng event na may pangalan at dalawang numero na puwedeng pakinggan ng ibang plugin (at ng ibang Studio mode, gamit ang “Sa custom event”) (forward ls_studio_event(name[], a, b)).",
+      "help": "Nagpapadala ng event na may pangalan at dalawang numero na pwedeng pakinggan ng ibang plugin (at ng ibang Studio mode, gamit ang “Natanggap ang custom event”) (forward ls_studio_event(name[], a, b)).",
       "example": "Pagsimula ng round, tatakbo ang “I-fire ang custom event”.",
       "in": {
         "exec": {
@@ -8715,9 +8715,9 @@
       }
     },
     "amx~on_event": {
-      "title": "Sa custom event",
+      "title": "Natanggap ang custom event",
       "help": "Tumatakbo kapag nag-fire ang mode na ito o ang ibang plugin ng custom event na may ganitong pangalan.",
-      "example": "Ipi-print ng “Sa custom event” sa server console ang ibinibigay nito.",
+      "example": "Ipi-print ng “Natanggap ang custom event” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
@@ -8763,7 +8763,7 @@
     },
     "event~freeze_ended": {
       "title": "Natapos ang freeze time",
-      "help": "Tumatakbo kapag natapos ang freeze time at puwede nang gumalaw ang mga player.",
+      "help": "Tumatakbo kapag natapos ang freeze time at pwede nang gumalaw ang mga player.",
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
@@ -8846,7 +8846,7 @@
     },
     "bots~phase": {
       "title": "Bot: phase",
-      "help": "Sinasabi sa mga bot kung anong bahagi ng game ito: Loot (walang kalaban: nag-iipon sila ng gamit at naghihiwa-hiwalay), Fight, o balik sa normal. Impluwensya ng personalidad: 0, susunod sila nang eksakto; 50, gaya ng dati; 100, ang personalidad at skill ng bawat bot ang magpapasya (puwedeng tanggihan ng maingat na bot ang delikadong trabaho, mas huling magsisimula ang mabagal).",
+      "help": "Sinasabi sa mga bot kung anong bahagi ng game ito: Loot (walang kalaban: nag-iipon sila ng gamit at naghihiwa-hiwalay), Laban, o balik sa normal. Impluwensya ng personalidad: 0, susunod sila nang eksakto; 50, gaya ng dati; 100, ang personalidad at skill ng bawat bot ang magpapasya (pwedeng tanggihan ng maingat na bot ang delikadong trabaho, mas huling magsisimula ang mabagal).",
       "example": "Pagsimula ng round, tatakbo ang “Bot: phase”.",
       "in": {
         "exec": {
@@ -8865,10 +8865,10 @@
       "params": {
         "phase": {
           "label": "Phase",
-          "help": "Pumili ng isa: Loot (walang kalaban), Fight, Normal.",
+          "help": "Pumili ng isa: Loot (walang kalaban), Laban, Normal.",
           "choices": {
             "loot": "Loot (walang kalaban)",
-            "fight": "Fight",
+            "fight": "Laban",
             "off": "Normal"
           }
         },
@@ -8905,7 +8905,7 @@
     },
     "bots~friends": {
       "title": "Bot: magkakampi",
-      "help": "Ginagawang magkakampi ang dalawang grupo para sa mga bot (hindi sila magbabarilan at puwedeng magsama), o hindi. Sine-set ang tag gamit ang “Bot: tag”.",
+      "help": "Ginagawang magkakampi ang dalawang grupo para sa mga bot (hindi sila magbabarilan at pwedeng magsama), o hindi. Sine-set ang tag gamit ang “Bot: tag”.",
       "example": "Pagsimula ng round, tatakbo ang “Bot: magkakampi”.",
       "in": {
         "exec": {
@@ -8993,7 +8993,7 @@
     },
     "bots~layer": {
       "title": "Bot: gustong layer",
-      "help": "Naghahanap ng loot at nagbabantay ang mga bot sa layer na ito ng map: ilalim (tunnel, basement), surface, o mataas (bubong, tagaytay); o sariling pili ulit nila. Impluwensya ng personalidad: 0, susunod sila nang eksakto; 50, gaya ng dati; 100, ang personalidad at skill ng bawat bot ang magpapasya (puwedeng tanggihan ng maingat na bot ang delikadong trabaho, mas huling magsisimula ang mabagal).",
+      "help": "Naghahanap ng loot at nagbabantay ang mga bot sa layer na ito ng map: ilalim (tunnel, basement), surface, o mataas (bubong, tagaytay); o sariling pili ulit nila. Impluwensya ng personalidad: 0, susunod sila nang eksakto; 50, gaya ng dati; 100, ang personalidad at skill ng bawat bot ang magpapasya (pwedeng tanggihan ng maingat na bot ang delikadong trabaho, mas huling magsisimula ang mabagal).",
       "example": "Pagsimula ng round, tatakbo ang “Bot: gustong layer”.",
       "in": {
         "exec": {
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Bot: goal",
-      "help": "Binibigyan ang mga bot ng gagawin sa isang entity: depensahan o i-capture ito, gamitin ito (i-hold ang USE), i-loot ito, o pumunta at magbantay doon, may priority (0-100), nang ilang segundo, sa loob ng isang radius. Impluwensya ng personalidad: 0, susunod sila nang eksakto; 50, gaya ng dati; 100, ang personalidad at skill ng bawat bot ang magpapasya (puwedeng tanggihan ng maingat na bot ang delikadong trabaho, mas huling magsisimula ang mabagal).",
+      "help": "Binibigyan ang mga bot ng gagawin sa isang entity: depensahan o i-capture ito, gamitin ito (i-hold ang USE), i-loot ito, o pumunta at magbantay doon, may priority (0-100), nang ilang segundo, sa loob ng isang radius. Impluwensya ng personalidad: 0, susunod sila nang eksakto; 50, gaya ng dati; 100, ang personalidad at skill ng bawat bot ang magpapasya (pwedeng tanggihan ng maingat na bot ang delikadong trabaho, mas huling magsisimula ang mabagal).",
       "example": "Pagsimula ng round, tatakbo ang “Bot: goal”.",
       "in": {
         "exec": {
@@ -9091,8 +9091,8 @@
           "help": "Priority: numero. Iwanang blangko para gamitin ang setting ng node."
         },
         "secs": {
-          "label": "Nang (segundo)",
-          "help": "Nang (segundo): numero. Iwanang blangko para gamitin ang setting ng node."
+          "label": "Tagal (segundo)",
+          "help": "Tagal (segundo): numero. Iwanang blangko para gamitin ang setting ng node."
         },
         "influence": {
           "label": "Impluwensya ng personalidad",
@@ -9137,7 +9137,7 @@
           "help": "Numero mula 0 hanggang 100. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         },
         "secs": {
-          "label": "Nang (segundo)",
+          "label": "Tagal (segundo)",
           "help": "Numero mula 1 hanggang 3600. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         },
         "radius": {
@@ -9200,7 +9200,7 @@
     },
     "bots~offer": {
       "title": "Bot: offer",
-      "help": "Sinasabi sa mga bot na may mabibili o magagamit dito sa isang presyo (perk, upgrade bench, mystery box, trap, turret spot); kukunin nila ito gaya ng tao, kapag kaya nilang bayaran at tahimik ang paligid. Impluwensya ng personalidad: 0, susunod sila nang eksakto; 50, gaya ng dati; 100, ang personalidad at skill ng bawat bot ang magpapasya (puwedeng tanggihan ng maingat na bot ang delikadong trabaho, mas huling magsisimula ang mabagal).",
+      "help": "Sinasabi sa mga bot na may mabibili o magagamit dito sa isang presyo (perk, upgrade bench, mystery box, trap, turret spot); kukunin nila ito gaya ng tao, kapag kaya nilang bayaran at tahimik ang paligid. Impluwensya ng personalidad: 0, susunod sila nang eksakto; 50, gaya ng dati; 100, ang personalidad at skill ng bawat bot ang magpapasya (pwedeng tanggihan ng maingat na bot ang delikadong trabaho, mas huling magsisimula ang mabagal).",
       "example": "Pagsimula ng round, tatakbo ang “Bot: offer”.",
       "in": {
         "exec": {
@@ -9335,7 +9335,7 @@
           "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
         },
         "secs": {
-          "label": "Nang (segundo, 0 hanggang pakawalan)",
+          "label": "Tagal (segundo, 0: hanggang pakawalan)",
           "help": "Numero mula 0 hanggang 600."
         }
       }
@@ -9371,7 +9371,7 @@
     },
     "bot~follow": {
       "title": "Pasundan ang bot",
-      "help": "Pinapasunod ang bot sa isang player nang ilang segundo. Impluwensya ng personalidad: 0, susunod sila nang eksakto; 50, gaya ng dati; 100, ang personalidad at skill ng bawat bot ang magpapasya (puwedeng tanggihan ng maingat na bot ang delikadong trabaho, mas huling magsisimula ang mabagal).",
+      "help": "Pinapasunod ang bot sa isang player nang ilang segundo. Impluwensya ng personalidad: 0, susunod sila nang eksakto; 50, gaya ng dati; 100, ang personalidad at skill ng bawat bot ang magpapasya (pwedeng tanggihan ng maingat na bot ang delikadong trabaho, mas huling magsisimula ang mabagal).",
       "example": "Pag-spawn ng player, tatakbo ang “Pasundan ang bot”.",
       "in": {
         "exec": {
@@ -9441,7 +9441,7 @@
     },
     "bot~trait": {
       "title": "Trait ng bot?",
-      "help": "Matapang, maingat, team player, loner, sakim, magaling o baguhan ba ang bot (ayon sa utak ng bot)? Hindi para sa mga tao.",
+      "help": "Matapang, maingat, team player, loner, sakim, magaling o baguhan ba ang bot (ayon sa utak ng bot)? Laging Hindi ang sagot para sa mga tao.",
       "example": "Pag-spawn ng player, babasahin ang “Trait ng bot?” at ipi-print sa server console.",
       "in": {
         "bot": {
@@ -9584,9 +9584,9 @@
       }
     },
     "comp~zone_next": {
-      "title": "Susunod na zone",
+      "title": "Susunod na galaw ng zone",
       "help": "Kailan susunod na gagalaw ang zone: mga segundo bago ito magsimula (o, habang sumasara, bago ito tumigil), ang susunod nitong radius, kung sumasara ito ngayon. -1 ang Segundo kapag walang nakaplano.",
-      "example": "Pagsimula ng round, babasahin ang “Susunod na zone” at ipi-print sa server console.",
+      "example": "Pagsimula ng round, babasahin ang “Susunod na galaw ng zone” at ipi-print sa server console.",
       "in": {
         "zone": {
           "label": "Zone",
@@ -9745,7 +9745,7 @@
     },
     "dmg~scale": {
       "title": "I-scale ang damage",
-      "help": "Pinaparami ang damage (hinahati ng 0.5). Sa flow lang ng “Masasaktan na ang player”.",
+      "help": "Mina-multiply ang damage (hinahati ito ng 0.5). Sa flow lang ng “Masasaktan na ang player”.",
       "example": "Kapag masasaktan na ang player, tatakbo ang “I-scale ang damage”.",
       "in": {
         "exec": {
@@ -9989,7 +9989,7 @@
     },
     "squad~friendly_fire": {
       "title": "Friendly fire sa squad",
-      "help": "Kung puwedeng masaktan ng magkaka-squad ang isa't isa.",
+      "help": "Kung pwedeng masaktan ng magkaka-squad ang isa't isa.",
       "example": "Pagsimula ng round, tatakbo ang “Friendly fire sa squad”.",
       "in": {
         "exec": {
@@ -10014,7 +10014,7 @@
     },
     "buy~where": {
       "title": "Pagbili",
-      "help": "Kung saan puwedeng bumili ang mga player: kahit saan, sa buy zone lang, o wala.",
+      "help": "Kung saan pwedeng bumili ang mga player: kahit saan, sa buy zone lang, o wala.",
       "example": "Pagsimula ng round, tatakbo ang “Pagbili”.",
       "in": {
         "exec": {
@@ -10497,7 +10497,7 @@
     "flow~for_loop": {
       "title": "For loop",
       "help": "Pinapatakbo ang “Loop body” isang beses para sa bawat numero mula Una hanggang Huli (hanggang 10000 beses), saka ang “Natapos”.",
-      "cost": "Bawat step ay nagpapatakbo ng lahat ng naka-wire sa “Loop body”. Libu-libong step nang sabay-sabay ay puwedeng magpahinto saglit sa server.",
+      "cost": "Bawat step ay nagpapatakbo ng lahat ng naka-wire sa “Loop body”. Libu-libong step nang sabay-sabay ay pwedeng magpahinto saglit sa server.",
       "example": "Pagsimula ng round, tatakbo ang “For loop” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
@@ -10587,7 +10587,7 @@
       "title": "While loop",
       "help": "Pinapatakbo ang “Loop body” habang totoo ang kondisyon (tinitingnan bawat beses; hanggang Limit na beses), saka ang “Natapos”.",
       "more": "Inuulit ang body habang totoo ang kondisyon. Hinihinto ito ng Limit pagkalipas ng ganoong karaming beses, kaya hindi mapapa-freeze ng kondisyong hindi nagiging false ang server.",
-      "risk": "Hinihinto ng Limit ang loop na hindi natatapos; sinasabi ng “Problems” panel kapag nangyari iyon.",
+      "risk": "Hinihinto ng Limit ang loop na hindi natatapos; sinasabi ng panel na “Mga problema” kapag nangyari iyon.",
       "example": "Pagsimula ng round, tatakbo ang “While loop”.",
       "in": {
         "exec": {
@@ -10783,7 +10783,7 @@
     },
     "timer~by_function": {
       "title": "I-set ang timer gamit ang function",
-      "help": "Pinapatakbo ang isang Function (na may sariling graph) pagkalipas ng ilang segundo, paulit-ulit kapag naka-Loop. Walang natatanggap ang mga input nito (0, blangko).",
+      "help": "Pinapatakbo ang isang Function (na may sariling graph) pagkalipas ng ilang segundo, paulit-ulit kapag naka-on ang “Paulit-ulit”. Walang natatanggap ang mga input nito (0, blangko).",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -10819,7 +10819,7 @@
     },
     "timer~by_event": {
       "title": "I-set ang timer gamit ang event",
-      "help": "Pinapatakbo ang isang Custom event (walang input) pagkalipas ng ilang segundo, paulit-ulit kapag naka-Loop.",
+      "help": "Pinapatakbo ang isang Custom event (walang input) pagkalipas ng ilang segundo, paulit-ulit kapag naka-on ang “Paulit-ulit”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -10920,7 +10920,7 @@
     },
     "creature~of_type": {
       "title": "Mga creature ng isang type",
-      "help": "Lahat ng buhay na creature ng isang type (blangko: kahit ano), bilang array. Tinitingnan silang lahat bawat beses: itago sa variable sa halip na sa loob ng loop.",
+      "help": "Lahat ng buhay na creature ng isang type (blangko: kahit ano), bilang array. Tinitingnan silang lahat bawat beses: itabi sa variable sa halip na sa loob ng loop.",
       "out": {
         "out": {
           "label": "Mga creature",
@@ -10936,7 +10936,7 @@
     },
     "creature~nearest": {
       "title": "Pinakamalapit na creature",
-      "help": "Ang buhay na creature na pinakamalapit sa isang point o entity (player, gate), ng isang type o kahit ano; walang tao kung wala.",
+      "help": "Ang buhay na creature na pinakamalapit sa isang point o entity (player, gate), ng isang type o kahit ano; wala kung walang creature.",
       "example": "Pagsimula ng round, babasahin ang “Pinakamalapit na creature” at ipi-print sa server console.",
       "in": {
         "pos": {
@@ -11082,7 +11082,7 @@
     },
     "creature~hold": {
       "title": "Creature: magbantay",
-      "help": "Pinapanatili ang creature kung nasaan ito (binabantayan nito ang puwesto: lumalaban pa rin sa lumalapit, saka bumabalik) hanggang “Creature: ibalik ang AI” o “Creature: pumunta sa”.",
+      "help": "Pinapanatili ang creature kung nasaan ito (binabantayan nito ang pwesto: lumalaban pa rin sa lumalapit, saka bumabalik) hanggang “Creature: ibalik ang AI” o “Creature: pumunta sa”.",
       "example": "Pagsimula ng round, tatakbo ang “Creature: magbantay”.",
       "in": {
         "exec": {
@@ -11158,7 +11158,7 @@
     },
     "creature~set_speed": {
       "title": "I-set ang speed ng creature",
-      "help": "Pinaparami ang normal na lakad at takbo ng creature (0.2 hanggang 3; 1 ang sarili nito) hanggang mamatay ito. Dagdag pa sa ibabaw ang Enraged. Kailangan ng utak ng bot na may creature control 2 (ls_creature_ver 2); sinasabi ito ng mode sa server log kapag mas luma.",
+      "help": "Mina-multiply ang normal na bilis ng lakad at takbo ng creature (0.2 hanggang 3; 1 ang sarili nito) hanggang mamatay ito. Dagdag pa sa ibabaw ang Enraged. Kailangan ng utak ng bot na may creature control 2 (ls_creature_ver 2); sinasabi ito ng mode sa server log kapag mas luma.",
       "example": "Pagsimula ng round, tatakbo ang “I-set ang speed ng creature”.",
       "in": {
         "exec": {
@@ -11278,7 +11278,7 @@
     },
     "creature~remove": {
       "title": "Alisin ang creature",
-      "help": "Inaalis ang creature. Kill: mamamatay ito (tatakbo ang “Napatay ang creature”, bibilangin ito ng wave; walang mababayaran). Alisin nang tahimik: mawawala ito, walang tatakbo.",
+      "help": "Inaalis ang creature. “Patayin”: mamamatay ito (tatakbo ang “Napatay ang creature”, bibilangin ito ng wave; walang mababayaran). “Alisin nang tahimik”: mawawala ito, walang tatakbo.",
       "example": "Pagsimula ng round, tatakbo ang “Alisin ang creature”.",
       "in": {
         "exec": {
@@ -11328,7 +11328,7 @@
           "help": "Numero mula 2 hanggang 600."
         },
         "unseen": {
-          "label": "Kapag walang player na nakikita lang",
+          "label": "Kapag walang nakikitang player lang",
           "help": "On o off."
         }
       }
@@ -11730,12 +11730,12 @@
     },
     "math~fn": {
       "title": "Math function",
-      "help": "Absolute value, pag-round, square root at iba pa; tinatanggal ng Truncate ang fraction papunta sa zero (nagiging -2 ang -2.7, samantalang -3 ang ibinibigay ng Round down).",
+      "help": "Absolute value, pag-round, square root at iba pa; tinatanggal ng Truncate ang fraction papunta sa zero (nagiging -2 ang -2.7, samantalang -3 ang ibinibigay ng “I-round pababa”).",
       "example": "Pagsimula ng round, babasahin ang “Math function” at ipi-print sa server console.",
       "in": {
         "a": {
-          "label": "Pasok",
-          "help": "Pasok: numero. Iwanang blangko para gamitin ang setting ng node."
+          "label": "Input",
+          "help": "Input: numero. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -11746,7 +11746,7 @@
       },
       "params": {
         "a": {
-          "label": "Pasok",
+          "label": "Input",
           "help": "Numero mula -100000 hanggang 100000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         },
         "op": {
@@ -11897,7 +11897,7 @@
     },
     "text~literal": {
       "title": "Text",
-      "help": "Kaunting text.",
+      "help": "Text na ita-type mo.",
       "example": "Pagsimula ng round, babasahin ang “Text” at ipi-print sa server console.",
       "out": {
         "out": {
@@ -11979,9 +11979,9 @@
       }
     },
     "text~contains": {
-      "title": "May text ba?",
+      "title": "Nasa text ba?",
       "help": "Nasa loob ba ng A ang B (hindi mahalaga ang laki ng letra)?",
-      "example": "Pagsimula ng round, babasahin ang “May text ba?” at ipi-print sa server console.",
+      "example": "Pagsimula ng round, babasahin ang “Nasa text ba?” at ipi-print sa server console.",
       "in": {
         "a": {
           "label": "Text",
@@ -12268,7 +12268,7 @@
     },
     "vec~scale": {
       "title": "I-scale ang vector",
-      "help": "Pinaparami ang vector sa isang numero (pinapahaba o pinapaikli ito).",
+      "help": "Mina-multiply ang vector sa isang numero (pinapahaba o pinapaikli ito).",
       "example": "Pagsimula ng round, babasahin ang “I-scale ang vector” at ipi-print sa server console.",
       "in": {
         "a": {
@@ -12401,7 +12401,7 @@
     },
     "ent~transform": {
       "title": "Kunin ang transform ng entity",
-      "help": "Puwesto at galaw ng kahit anong entity: player, creature, prop, entity ng map. Posisyon (gitna ng brush entity kapag wala itong origin), Rotation (pitch, yaw, roll; view ng player), Velocity, ang box nito (Mins, Maxs, Gitna) at kung nakatayo ito sa lupa.",
+      "help": "Pwesto at galaw ng kahit anong entity: player, creature, prop, entity ng map. Posisyon (gitna ng brush entity kapag wala itong origin), Rotation (pitch, yaw, roll; view ng player), Velocity, ang box nito (Mins, Maxs, Gitna) at kung nakatayo ito sa lupa.",
       "example": "Pagsimula ng round, babasahin ang “Kunin ang transform ng entity” at ipi-print sa server console.",
       "in": {
         "in": {
@@ -12555,7 +12555,7 @@
     },
     "player~set_position": {
       "title": "I-set ang posisyon",
-      "help": "Inililipat ang buhay na player sa isang posisyon (pumili ng kakasya siya).",
+      "help": "Inililipat ang buhay na player sa isang posisyon (pumili ng pwestong kakasya siya).",
       "example": "Pag-spawn ng player, tatakbo ang “I-set ang posisyon”.",
       "in": {
         "exec": {
@@ -13142,7 +13142,7 @@
           "help": "Pinapatakbo ang node na ito."
         },
         "map": {
-          "label": "Map",
+          "label": "Map (key → value)",
           "help": "Ang map (key → value). Kailangan ng wire."
         },
         "key": {
@@ -13183,7 +13183,7 @@
           "help": "Pinapatakbo ang node na ito."
         },
         "map": {
-          "label": "Map",
+          "label": "Map (key → value)",
           "help": "Ang map (key → value). Kailangan ng wire."
         },
         "key": {
@@ -13220,7 +13220,7 @@
           "help": "Pinapatakbo ang node na ito."
         },
         "map": {
-          "label": "Map",
+          "label": "Map (key → value)",
           "help": "Ang map (key → value). Kailangan ng wire."
         }
       },
@@ -13250,7 +13250,7 @@
       "help": "Ang value sa ilalim ng isang key, at kung nandoon ito.",
       "in": {
         "map": {
-          "label": "Map",
+          "label": "Map (key → value)",
           "help": "Ang map (key → value). Kailangan ng wire."
         },
         "key": {
@@ -13289,7 +13289,7 @@
       "help": "Nasa map ba ang key?",
       "in": {
         "map": {
-          "label": "Map",
+          "label": "Map (key → value)",
           "help": "Ang map (key → value). Kailangan ng wire."
         },
         "key": {
@@ -13324,7 +13324,7 @@
       "help": "Ilang key mayroon ang map.",
       "in": {
         "map": {
-          "label": "Map",
+          "label": "Map (key → value)",
           "help": "Ang map (key → value). Kailangan ng wire."
         }
       },
@@ -13355,7 +13355,7 @@
       "help": "Array ng mga key ng map (hindi kasama ang player na umalis).",
       "in": {
         "map": {
-          "label": "Map",
+          "label": "Map (key → value)",
           "help": "Ang map (key → value). Kailangan ng wire."
         }
       },
@@ -13386,7 +13386,7 @@
       "help": "Array ng mga value ng map.",
       "in": {
         "map": {
-          "label": "Map",
+          "label": "Map (key → value)",
           "help": "Ang map (key → value). Kailangan ng wire."
         }
       },
@@ -13479,7 +13479,7 @@
     "eng~fov": {
       "title": "I-set ang FOV",
       "help": "Gaano kalapad ang nakikita ng player (o ng lahat): 90 ang normal, nagzu-zoom in kapag mas mababa, fish-eye kapag mas mataas. Nagzu-zoom pa rin ang sniper scope at bumabalik dito. Ibinabalik sa 90 ng “Balik sa normal kapag namatay/nag-respawn”.",
-      "more": "Gumagana pa rin ang scope: nagzu-zoom in ang sniper at bumabalik sa field of view na ito. Puwedeng makahilo ang sobrang lapad o sobrang kitid na view; panatilihin sa pagitan ng 60 at 120 para sa matagalang laro.",
+      "more": "Gumagana pa rin ang scope: nagzu-zoom in ang sniper at bumabalik sa field of view na ito. Pwedeng makahilo ang sobrang lapad o sobrang kitid na view; panatilihin sa pagitan ng 60 at 120 para sa matagalang laro.",
       "example": "Pagsimula ng round, tatakbo ang “I-set ang FOV”.",
       "in": {
         "exec": {
@@ -13711,7 +13711,7 @@
       "title": "Kulay ng team sa scoreboard",
       "help": "Ipinapakita ang player bilang Terrorist, Counter-Terrorist o spectator sa game ng lahat (kulay ng pangalan, section ng scoreboard) nang hindi siya inililipat: nananatili ang totoo niyang team, spawn at patakaran. Ibinabalik ito ng “Totoong team”. Side effect: sumusunod sa ipinapakita ang radar at mga name tag, pati ang sariling buy menu at team HUD ng player.",
       "more": "Ang paraan lang ng pagpapakita sa player ang nagbabago. Tinatrato pa rin siya ng game bilang totoo niyang team para sa damage, spawn, pagbili at panalo. Sumusunod sa ipinapakitang team ang radar at name tag ng lahat, pati ang sariling client ng player (ipinapakita ng buy menu niya ang mga baril ng team na iyon, na hindi niya mabibili).",
-      "risk": "Puwedeng malito ang mga player kung sino ang nasa aling team; sabihin ito sa paglalarawan ng mode.",
+      "risk": "Pwedeng malito ang mga player kung sino ang nasa aling team; sabihin ito sa paglalarawan ng mode.",
       "example": "Pag-spawn ng player, tatakbo ang “Kulay ng team sa scoreboard”.",
       "in": {
         "exec": {
@@ -13742,8 +13742,8 @@
     },
     "eng~spectate": {
       "title": "Pilitin mag-spectate",
-      "help": "Pinapanood ang patay na player o spectator sa mata ng Target, at pinapanatili sila sa Target hanggang Release (o umalis ang Target). Tinatanggihan ang buhay na player.",
-      "more": "Nakikita ng nanonood ang nakikita ng Target at hindi siya makakalipat habang tumatagal ito. Kapag namatay ang Target, patuloy niyang mapapanood ang katawan hanggang Release o bagong Target.",
+      "help": "Pinapapanood ang patay na player o spectator mula sa mata ng Target, at pinapanatili siya sa Target hanggang “Pakawalan” (o umalis ang Target). Tinatanggihan ang buhay na player.",
+      "more": "Nakikita ng nanonood ang nakikita ng Target at hindi siya makakalipat habang tumatagal ito. Kapag namatay ang Target, patuloy niyang mapapanood ang katawan hanggang “Pakawalan” o bagong Target.",
       "example": "Pag-spawn ng player, tatakbo ang “Pilitin mag-spectate”.",
       "in": {
         "exec": {
@@ -13766,10 +13766,10 @@
       "params": {
         "do": {
           "label": "Gawin",
-          "help": "Pumili ng isa: Panoorin ang Target, Release.",
+          "help": "Pumili ng isa: Panoorin ang Target, Pakawalan.",
           "choices": {
             "watch": "Panoorin ang Target",
-            "release": "Release"
+            "release": "Pakawalan"
           }
         }
       }
@@ -13938,9 +13938,9 @@
     },
     "in~command": {
       "title": "Command ng player",
-      "help": "Tumatakbo kapag gumamit ang player ng console command na pinangalanan ng mode (ls_ at mga letra, gaya ng ls_dash): puwede niyang i-bind ang kahit anong key dito (bind f \"ls_dash\"). Ang “Arguments” ay ang natitira sa linya, bilang text lang: hindi ito pinapatakbo kailanman. Ilang beses lang bawat segundo ito magagamit ng bawat player (“Paggamit ng Command ng player bawat segundo”, sa settings na “Mga limit” ng mode).",
-      "more": "Ang key na walang button sa game (F, G, mouse button) ay puwede pa ring magsimula ng flow: magpangalan ng command (ls_ at mga letra, gaya ng ls_dash), at ibina-bind ito ng mga player sa isang key sa console nila (bind f \"ls_dash\"); ipinapakita sa kanila ng “Sabihan ang player na mag-bind” ang linya. Ang “Arguments” ay kahit anong sumunod sa command, bilang text lang: nababasa ito ng mode, pero hindi kailanman pinapatakbo bilang command. Pinipigilan ng “Paggamit ng Command ng player bawat segundo” (bawat player) ang naka-hold o naka-script na key na bahain ang server: setting ito sa “Mga limit” ng mode, 5 sa simula (nagbababala ang mga check kapag lampas 20).",
-      "risk": "Ligtas sa disenyo: ls_ at mga letra lang ang puwedeng pangalan ng command (hindi kailanman sariling command ng game), at hindi kailanman pinapatakbo ang mga argument.",
+      "help": "Tumatakbo kapag gumamit ang player ng console command na pinangalanan ng mode (ls_ at mga letra, gaya ng ls_dash): pwede niyang i-bind ang kahit anong key dito (bind f \"ls_dash\"). Ang “Arguments” ay ang natitira sa linya, bilang text lang: hindi ito pinapatakbo kailanman. Ilang beses lang bawat segundo ito magagamit ng bawat player (“Paggamit ng Command ng player bawat segundo”, sa settings na “Mga limit” ng mode).",
+      "more": "Ang key na walang button sa game (F, G, mouse button) ay pwede pa ring magsimula ng flow: magpangalan ng command (ls_ at mga letra, gaya ng ls_dash), at ibina-bind ito ng mga player sa isang key sa console nila (bind f \"ls_dash\"); ipinapakita sa kanila ng “Sabihan ang player na mag-bind” ang linya. Ang “Arguments” ay kahit anong sumunod sa command, bilang text lang: nababasa ito ng mode, pero hindi kailanman pinapatakbo bilang command. Pinipigilan ng “Paggamit ng Command ng player bawat segundo” (bawat player) ang naka-hold o naka-script na key na bahain ang server: setting ito sa “Mga limit” ng mode, 5 sa simula (nagbababala ang mga check kapag lampas 20).",
+      "risk": "Ligtas sa disenyo: ls_ at mga letra lang ang pwedeng pangalan ng command (hindi kailanman sariling command ng game), at hindi kailanman pinapatakbo ang mga argument.",
       "example": "Ipi-print ng “Command ng player” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
@@ -14235,7 +14235,7 @@
     "wpn~fire_rate": {
       "title": "Fire rate",
       "help": "Pinapabilis (2 = dobleng bilis) o pinapabagal (0.5 = kalahati) ang putok ng mga baril ng player. 1 ang normal. “I-reset kapag namatay”: balik sa 1 kapag namatay siya.",
-      "more": "Binabago ang pagitan ng mga putok pagkatapos ng bawat putok, kaya sinusunod nito ang sariling bilis ng bawat baril (pinapaputok ng 2 ang AK-47 nang dobleng bilis). Puwedeng magmukhang kakaiba ang sobrang taas na value: sa baril pa rin ang animation.",
+      "more": "Binabago ang pagitan ng mga putok pagkatapos ng bawat putok, kaya sinusunod nito ang sariling bilis ng bawat baril (pinapaputok ng 2 ang AK-47 nang dobleng bilis). Pwedeng magmukhang kakaiba ang sobrang taas na value: sa baril pa rin ang animation.",
       "cost": "Hook sa putok ng bawat baril, kapag may weapon tuning node lang ang mode.",
       "example": "Pag-spawn ng player, tatakbo ang “Fire rate”.",
       "in": {
@@ -14423,8 +14423,8 @@
     },
     "save~top": {
       "title": "Mga top player",
-      "help": "Ang mga pinakamagaling na player ayon sa isang naka-save na value (pangalan ng “Naka-save na value”), pinakamataas o pinakamababa muna, kasama ang mga offline (iniimbak ng save file ang mga pangalan nila): tumatakbo ang “Bawat isa” isang beses bawat puwesto kasama ang Rank, Pangalan at Value, saka ang “Tapos”. Ilang puwesto: “Bilang ng puwesto sa Mga top player”, sa settings na “Mga limit” ng mode (10 sa simula).",
-      "more": "Binabasa ang value ng bawat player para sa isang “Naka-save na value” (ang pangalan nito) mula sa save file, kaya kasama ang mga player na wala sa server, pinangalanan gaya noong huli silang nakita. Tumatakbo ang “Bawat isa” isang beses bawat puwesto, pinakamagaling muna. Ang bilang ng puwesto ay “Bilang ng puwesto sa Mga top player”, setting sa “Mga limit” ng mode, 10 sa simula (nagbababala ang mga check kapag lampas 50).",
+      "help": "Ang mga pinakamagaling na player ayon sa isang naka-save na value (pangalan ng “Naka-save na value”), pinakamataas o pinakamababa muna, kasama ang mga offline (iniimbak ng save file ang mga pangalan nila): tumatakbo ang “Bawat isa” isang beses bawat pwesto kasama ang Rank, Pangalan at Value, saka ang “Tapos”. Ilang pwesto: “Bilang ng pwesto sa Mga top player”, sa settings na “Mga limit” ng mode (10 sa simula).",
+      "more": "Binabasa ang value ng bawat player para sa isang “Naka-save na value” (ang pangalan nito) mula sa save file, kaya kasama ang mga player na wala sa server, pinangalanan gaya noong huli silang nakita. Tumatakbo ang “Bawat isa” isang beses bawat pwesto, pinakamagaling muna. Ang bilang ng pwesto ay “Bilang ng pwesto sa Mga top player”, setting sa “Mga limit” ng mode, 10 sa simula (nagbababala ang mga check kapag lampas 50).",
       "cost": "Dinadaanan ang buong save file tuwing tumatakbo ito: patakbuhin paminsan-minsan (simula ng round, chat command), hindi bawat tick.",
       "example": "Pagsimula ng round, tatakbo ang “Mga top player” at ipi-print ang resulta nito.",
       "in": {
@@ -14439,7 +14439,7 @@
         },
         "rank": {
           "label": "Rank",
-          "help": "Ang puwesto: 1 para sa pinakamagaling."
+          "help": "Ang pwesto: 1 para sa pinakamagaling."
         },
         "name": {
           "label": "Pangalan",
@@ -14660,9 +14660,9 @@
       }
     },
     "col~takes_damage": {
-      "title": "Nadadamage ang entity",
-      "help": "Kung puwedeng masaktan ang prop o NPC (on) o hindi (off). Hindi para sa player (para sa kanila ang “God mode”).",
-      "example": "Pagsimula ng round, tatakbo ang “Nadadamage ang entity” at ipi-print ang resulta nito.",
+      "title": "Nada-damage ang entity",
+      "help": "Kung pwedeng masaktan ang prop o NPC (on) o hindi (off). Hindi para sa player (para sa kanila ang “God mode”).",
+      "example": "Pagsimula ng round, tatakbo ang “Nada-damage ang entity” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -14683,7 +14683,7 @@
       },
       "params": {
         "on": {
-          "label": "Nadadamage",
+          "label": "Nada-damage",
           "help": "On o off."
         }
       }
@@ -14740,7 +14740,7 @@
     },
     "vol~spawn": {
       "title": "I-spawn ang trigger volume",
-      "help": "Invisible na box o sphere na nagsasabi kung sino ang pumapasok at lumalabas (“Simula ng overlap”, “Tapos ng overlap”). Saan: isang Posisyon, o “Sa entity” kasama ang Local offset (X pasulong, Y pakanan, Z pataas ayon sa harap nito) - kapag nakakabit, sinusundan nito ang entity at umiikot kasama nito. Iniikot ng Rotation (pitch, yaw, roll) ang box; hindi ito pinapansin ng sphere. May sariling setting ang laki; walang epekto ang Velocity at Scale (hindi kusang gumagalaw ang volume). Sino ang bilang: mga player, creature o kahit ano. Tinitingnan sampung beses bawat segundo (isang search round bawat volume). Sa pangalan ito napipili ng “Na-touch ng player” at ng mga overlap event. Tumatakbo agad ang “Tapos” anuman ang nangyari; sinasabi ng “Na-spawn” o “Pumalya” kung alin, at ng “Dahilan ng pagpalya” kung bakit (Out of entity slots, Limit reached: “Trigger volume nang sabay” sa “Mga limit”, o Bad input: wala na ang “Sa entity” at walang Posisyon). Hindi ito solid, kaya hindi nito kailanman tinitingnan ang puwesto.",
+      "help": "Invisible na box o sphere na nagsasabi kung sino ang pumapasok at lumalabas (“Simula ng overlap”, “Tapos ng overlap”). Saan: isang Posisyon, o “Sa entity” kasama ang Local offset (X pasulong, Y pakanan, Z pataas ayon sa harap nito) - kapag nakakabit, sinusundan nito ang entity at umiikot kasama nito. Iniikot ng Rotation (pitch, yaw, roll) ang box; hindi ito pinapansin ng sphere. May sariling setting ang laki; walang epekto ang Velocity at Scale (hindi kusang gumagalaw ang volume). “Sino ang binibilang”: mga player, creature o kahit ano. Tinitingnan sampung beses bawat segundo (isang search round bawat volume). Sa pangalan ito napipili ng “Na-touch ng player” at ng mga overlap event. Tumatakbo agad ang “Tapos” anuman ang nangyari; sinasabi ng “Na-spawn” o “Pumalya” kung alin, at ng “Dahilan ng pagpalya” kung bakit (Out of entity slots, Limit reached: “Trigger volume nang sabay” sa “Mga limit”, o Bad input: wala na ang “Sa entity” at walang Posisyon). Hindi ito solid, kaya hindi nito kailanman tinitingnan ang pwesto.",
       "example": "Pagsimula ng round, tatakbo ang “I-spawn ang trigger volume” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
@@ -14814,10 +14814,10 @@
           "help": "Numero mula 8 hanggang 4096."
         },
         "filter": {
-          "label": "Sino ang bilang",
-          "help": "Pumili ng isa: Player, Mga creature, Kahit ano.",
+          "label": "Sino ang binibilang",
+          "help": "Pumili ng isa: Mga player, Mga creature, Kahit ano.",
           "choices": {
-            "players": "Player",
+            "players": "Mga player",
             "creatures": "Mga creature",
             "any": "Kahit ano"
           }
@@ -14838,7 +14838,7 @@
         },
         "volume": {
           "label": "Trigger volume",
-          "help": "Volume: entity (isang bagay sa map). Kailangan ng wire."
+          "help": "Trigger volume: entity (isang bagay sa map). Kailangan ng wire."
         }
       },
       "out": {
@@ -14854,7 +14854,7 @@
       "in": {
         "volume": {
           "label": "Trigger volume",
-          "help": "Volume: entity (isang bagay sa map). Kailangan ng wire."
+          "help": "Trigger volume: entity (isang bagay sa map). Kailangan ng wire."
         },
         "ent": {
           "label": "Entity",
@@ -14878,7 +14878,7 @@
         },
         "volume": {
           "label": "Trigger volume",
-          "help": "Volume: entity (isang bagay sa map)."
+          "help": "Trigger volume: entity (isang bagay sa map)."
         },
         "who": {
           "label": "Sino",
@@ -14902,7 +14902,7 @@
         },
         "volume": {
           "label": "Trigger volume",
-          "help": "Volume: entity (isang bagay sa map)."
+          "help": "Trigger volume: entity (isang bagay sa map)."
         },
         "who": {
           "label": "Sino",
@@ -14929,8 +14929,8 @@
           "help": "Ang entity."
         },
         "other": {
-          "label": "Iba",
-          "help": "Iba: entity (isang bagay sa map)."
+          "label": "Tinamaan",
+          "help": "Tinamaan: entity (isang bagay sa map)."
         }
       },
       "params": {
@@ -14990,7 +14990,7 @@
     },
     "bots~avoid": {
       "title": "Iwasan ng bot ang area",
-      "help": "Nagmamarka ng lugar na iniiwasan ng mga bot: isang Posisyon na may radius, o “Sa entity” (sumasama ito: carrier, nasusunog na player, trigger volume; natatapos ito kapag nawala iyon). Lakas 1-10: mula 5 pataas, hindi sila tatayo roon; mas mababa, iniikutan lang nila ito. Segundo: 0 hanggang “Tigil-iwas ng bot”. Aling mga bot: lahat ng bot, o ng isang team (puwedeng hindi isama ang sariling team ng carrier). Ang parehong tag ulit ay naglilipat o nagbabago nito. Hanggang 32 nang sabay ang kaya ng utak ng bot.",
+      "help": "Nagmamarka ng lugar na iniiwasan ng mga bot: isang Posisyon na may radius, o “Sa entity” (sumasama ito: carrier, nasusunog na player, trigger volume; natatapos ito kapag nawala iyon). Lakas 1-10: mula 5 pataas, hindi sila tatayo roon; mas mababa, iniikutan lang nila ito. Segundo: 0 hanggang “Itigil ang pag-iwas ng bot”. Aling mga bot: lahat ng bot, o ng isang team (pwedeng hindi isama ang sariling team ng carrier). Ang parehong tag ulit ay naglilipat o nagbabago nito. Hanggang 32 nang sabay ang kaya ng utak ng bot.",
       "example": "Pagsimula ng round, tatakbo ang “Iwasan ng bot ang area”.",
       "in": {
         "exec": {
@@ -15039,9 +15039,9 @@
       }
     },
     "bots~avoid_stop": {
-      "title": "Tigil-iwas ng bot",
+      "title": "Itigil ang pag-iwas ng bot",
       "help": "Tumitigil ang mga bot sa pag-iwas sa lugar na may ganitong tag (“Iwasan ng bot ang area”).",
-      "example": "Pagsimula ng round, tatakbo ang “Tigil-iwas ng bot”.",
+      "example": "Pagsimula ng round, tatakbo ang “Itigil ang pag-iwas ng bot”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -15089,7 +15089,7 @@
     },
     "damage~deal": {
       "title": "Mag-damage",
-      "help": "Sinasaktan ang player o kahit anong entity na nasasaktan (breakable, NPC, creature) ng Halaga, na parang ang Umatake ang may gawa: normal na bibilangin ang kill, kill feed, score at ang “Nasaktan ang player” / “Napatay ang player”. Walang Umatake: ang mundo ang may gawa. Ang Uri ay kung ano ito bibilangin (paso, bagsak...); ang Hit zone ay kung saan (ang tama sa ulo ay lalabas na headshot sa kill feed; hindi pinaparami ang halaga). Kumukuha ang armor ng bahagi nito maliban kung “Huwag pansinin ang armor”.",
+      "help": "Sinasaktan ang player o kahit anong entity na nasasaktan (breakable, NPC, creature) ng Halaga, na parang ang Umatake ang may gawa: normal na bibilangin ang kill, kill feed, score at ang “Nasaktan ang player” / “Napatay ang player”. Walang Umatake: ang mundo ang may gawa. Ang Uri ay kung ano ito bibilangin (paso, bagsak...); ang Hit zone ay kung saan (ang tama sa ulo ay lalabas na headshot sa kill feed; hindi mina-multiply ang halaga). Kumukuha ang armor ng bahagi nito maliban kung “Huwag pansinin ang armor”.",
       "example": "Pagsimula ng round, tatakbo ang “Mag-damage”.",
       "in": {
         "exec": {
@@ -15246,11 +15246,11 @@
         },
         "pick": {
           "label": "Pili",
-          "help": "Pumili ng isa: Render mode: Normal, Render mode: Color, Render mode: Texture (see-through), Render mode: Glow (sprite), Render mode: Solid (cut-out), Render mode: Additive (maliwanag, see-through), Effect: Wala, Effect: Pulse, Effect: Mabilis na pulse, Effect: Dahan-dahang fade out, Effect: Strobe, Effect: Flicker, at 13 pa.",
+          "help": "Pumili ng isa: Render mode: Normal, Render mode: Kulay, Render mode: Texture (see-through), Render mode: Glow (sprite), Render mode: Solid (cut-out), Render mode: Additive (maliwanag, see-through), Effect: Wala, Effect: Pulse, Effect: Mabilis na pulse, Effect: Dahan-dahang fade out, Effect: Strobe, Effect: Flicker, at 13 pa.",
           "choices": {
             "normal": "Render mode: Normal",
             "color": "Render mode: Kulay",
-            "texture": "Render mode: Texture (transparent)",
+            "texture": "Render mode: Texture (see-through)",
             "glow": "Render mode: Glow (sprite)",
             "solid": "Render mode: Solid (cut-out)",
             "additive": "Render mode: Additive (maliwanag, see-through)",
@@ -15443,7 +15443,7 @@
     },
     "player~push": {
       "title": "Itulak",
-      "help": "Itinutulak ang player o entity: ayon sa tinututukan nila, sa harap nila (pahiga), sa naka-wire na Direksyon, palayo sa isang Point, o diretso pataas, ayon sa Lakas (unit bawat segundo). Pinapanatili ng Add ang speed nila at dinadagdagan; sine-set ito ng Replace. Nagdadagdag ang Lift ng kaunting tulak pataas para hindi mapigilan ng friction ang mga nasa lupa. Jump pad, dash, knockback.",
+      "help": "Itinutulak ang player o entity: ayon sa tinututukan nila, sa harap nila (pahalang), sa naka-wire na Direksyon, palayo sa isang Point, o diretso pataas, ayon sa Lakas (unit bawat segundo). Pinapanatili ng “Idagdag sa speed nila” ang speed nila at dinadagdagan ito; sine-set ito ng “Palitan ang speed nila”. Nagdadagdag ang Lift ng kaunting tulak pataas para hindi mapigilan ng friction ang mga nasa lupa. Jump pad, dash, knockback.",
       "example": "Pagsimula ng round, tatakbo ang “Itulak”.",
       "in": {
         "exec": {
@@ -15474,10 +15474,10 @@
       "params": {
         "along": {
           "label": "Ayon sa",
-          "help": "Pumili ng isa: Kung saan sila nakatutok, Kung saan sila nakaharap (pahiga), Ang Direksyon, Palayo sa Point, Diretso pataas.",
+          "help": "Pumili ng isa: Kung saan sila nakatutok, Kung saan sila nakaharap (pahalang), Ang Direksyon, Palayo sa Point, Diretso pataas.",
           "choices": {
             "aim": "Kung saan sila nakatutok",
-            "facing": "Kung saan sila nakaharap (pahiga)",
+            "facing": "Kung saan sila nakaharap (pahalang)",
             "dir": "Ang Direksyon",
             "away": "Palayo sa Point",
             "up": "Diretso pataas"
@@ -15503,7 +15503,7 @@
     },
     "player~jump_rules": {
       "title": "Patakaran sa jump",
-      "help": "Patakaran sa pagtalon ng isang player (o lahat): i-block ang pagtalon o pag-duck, dagdag na talon sa ere (double jump at iba pa), at automatic na bunny hop (i-hold ang jump para tumalon nang walang bagal). Hinuhulaan ng sarili nilang game ang mga stock na galaw, kaya puwedeng magmukhang maliit na talon sa screen nila ang na-block na talon.",
+      "help": "Patakaran sa pagtalon ng isang player (o lahat): i-block ang pagtalon o pag-duck, dagdag na talon sa ere (double jump at iba pa), at automatic na bunny hop (i-hold ang jump para tumalon nang walang bagal). Hinuhulaan ng sarili nilang game ang mga stock na galaw, kaya pwedeng magmukhang maliit na talon sa screen nila ang na-block na talon.",
       "example": "Pagsimula ng round, tatakbo ang “Patakaran sa jump”.",
       "in": {
         "exec": {
@@ -16057,17 +16057,17 @@
           "choices": {
             "buy": "Buy zone",
             "bomb": "Bombsite",
-            "rescue": "Hostage rescue zone (ligtasan ng hostage)",
+            "rescue": "Hostage rescue zone",
             "escape": "Escape zone",
-            "vip": "Safety zone ng VIP"
+            "vip": "VIP safety zone"
           }
         }
       }
     },
     "event~zone_enter": {
-      "title": "Pumasok sa map zone",
+      "title": "Pumasok ang player sa map zone",
       "help": "Tumatakbo kapag pumasok ang buhay na player sa isa sa mga zone ng map (tinitingnan apat na beses bawat segundo).",
-      "example": "Ipi-print ng “Pumasok sa map zone” sa server console ang ibinibigay nito.",
+      "example": "Ipi-print ng “Pumasok ang player sa map zone” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
@@ -16084,17 +16084,17 @@
           "choices": {
             "buy": "Buy zone",
             "bomb": "Bombsite",
-            "rescue": "Hostage rescue zone (ligtasan ng hostage)",
+            "rescue": "Hostage rescue zone",
             "escape": "Escape zone",
-            "vip": "Safety zone ng VIP"
+            "vip": "VIP safety zone"
           }
         }
       }
     },
     "event~zone_leave": {
-      "title": "Lumabas sa map zone",
+      "title": "Lumabas ang player sa map zone",
       "help": "Tumatakbo kapag lumabas ang buhay na player sa isa sa mga zone ng map (tinitingnan apat na beses bawat segundo).",
-      "example": "Ipi-print ng “Lumabas sa map zone” sa server console ang ibinibigay nito.",
+      "example": "Ipi-print ng “Lumabas ang player sa map zone” sa server console ang ibinibigay nito.",
       "out": {
         "then": {
           "help": "Tutuloy kapag tapos na."
@@ -16111,9 +16111,9 @@
           "choices": {
             "buy": "Buy zone",
             "bomb": "Bombsite",
-            "rescue": "Hostage rescue zone (ligtasan ng hostage)",
+            "rescue": "Hostage rescue zone",
             "escape": "Escape zone",
-            "vip": "Safety zone ng VIP"
+            "vip": "VIP safety zone"
           }
         }
       }
@@ -16153,7 +16153,7 @@
     },
     "npc~move_to": {
       "title": "Papuntahin ang NPC",
-      "help": "Pinapalakad (o pinatatakbo) agad ang NPC papunta sa isang entity o point, sa bot navigation ng map (diretso kapag wala ang map nito), nakaharap sa pupuntahan. Tumatakbo ang “Nakarating” pagdating nito, ang “Pumalya” kapag hindi nito kaya (walang daan, naipit, o masyadong matagal). Pagkatapos, babalik ito sa dati nitong ginagawa, o mananatili roon.",
+      "help": "Pinapalakad (o pinatatakbo) agad ang NPC papunta sa isang entity o point, sa bot navigation ng map (diretso kapag wala nito ang map), nakaharap sa pupuntahan. Tumatakbo ang “Nakarating” pagdating nito, ang “Pumalya” kapag hindi nito kaya (walang daan, naipit, o masyadong matagal). Pagkatapos, babalik ito sa dati nitong ginagawa, o mananatili roon.",
       "example": "Pagsimula ng round, tatakbo ang “Papuntahin ang NPC”.",
       "in": {
         "exec": {
@@ -16202,7 +16202,7 @@
     },
     "npc~follow_path": {
       "title": "Pasundan sa NPC ang path",
-      "help": "Pinapadaan ang NPC sa mga point nang sunod-sunod: array ng mga posisyon, o path_track chain ng map ayon sa unang pangalan. Tumatakbo ang “Sa point” sa bawat isa, ang “Natapos” sa dulo (hindi kailanman kapag naka-Loop), ang “Pumalya” kapag hindi ito makasakay. Pagkatapos, babalik ito sa dati nitong ginagawa, o mananatili roon.",
+      "help": "Pinapadaan ang NPC sa mga point nang sunod-sunod: array ng mga posisyon, o path_track chain ng map ayon sa unang pangalan. Tumatakbo ang “Sa point” sa bawat isa, ang “Natapos” sa dulo (hindi kailanman kapag naka-Loop), ang “Pumalya” kapag hindi ito makapasok sa path. Pagkatapos, babalik ito sa dati nitong ginagawa, o mananatili roon.",
       "example": "Pagsimula ng round, tatakbo ang “Pasundan sa NPC ang path”.",
       "in": {
         "exec": {
@@ -16331,14 +16331,14 @@
           "help": "Pumili ng isa: Immunity (a), Reserved slot (b), Kick (c), Ban (d), Slay at slap (e), Palit ng map (f), Palit ng settings (g), Server config (h), Admin chat (i), Magsimula ng botohan (j), Password ng server (k), RCON (l), at 9 pa.",
           "choices": {
             "a": "Immunity (a)",
-            "b": "Reserved na slot (b)",
+            "b": "Reserved slot (b)",
             "c": "Kick (c)",
             "d": "Ban (d)",
             "e": "Slay at slap (e)",
             "f": "Palit ng map (f)",
             "g": "Palit ng settings (g)",
-            "h": "Config ng server (h)",
-            "i": "Chat ng admin (i)",
+            "h": "Server config (h)",
+            "i": "Admin chat (i)",
             "j": "Magsimula ng botohan (j)",
             "k": "Password ng server (k)",
             "l": "RCON (l)",
@@ -16730,12 +16730,12 @@
         },
         "who": {
           "label": "Nakikita ng",
-          "help": "Pumili ng isa: Lahat, Terrorist, Counter-Terrorist, Ang Nanonood lang.",
+          "help": "Pumili ng isa: Lahat, Terrorist, Counter-Terrorist, Ang nanonood lang.",
           "choices": {
             "all": "Lahat",
             "t": "Terrorist",
             "ct": "Counter-Terrorist",
-            "player": "Ang Nanonood lang"
+            "player": "Ang nanonood lang"
           }
         }
       }
@@ -16850,12 +16850,12 @@
         },
         "who": {
           "label": "Nakikita ng",
-          "help": "Pumili ng isa: Lahat, Terrorist, Counter-Terrorist, Ang Nanonood lang.",
+          "help": "Pumili ng isa: Lahat, Terrorist, Counter-Terrorist, Ang nanonood lang.",
           "choices": {
             "all": "Lahat",
             "t": "Terrorist",
             "ct": "Counter-Terrorist",
-            "player": "Ang Nanonood lang"
+            "player": "Ang nanonood lang"
           }
         }
       }
@@ -17408,7 +17408,7 @@
     },
     "snd~loop": {
       "title": "I-loop ang sound",
-      "help": "Sound na tuloy-tuloy na tumutugtog sa isang puwesto, o nakasakay sa isang entity, hanggang makuha ng “Ihinto ang sound” ang Handle nito (o matapos ang round kasama ang entity). Kusang nagluloop ang .wav na may loop points; para sa wala, i-set ang “I-play ulit bawat (segundo)”. Ilan ang sabay na tumutugtog ay setting ng mode (“Mga limit”: Loop sound nang sabay, 16 sa simula). Gumamit ng mono na .wav file: ang stereo ay naririnig sa loob ng ulo ng player, hindi mula sa pinagmulan. Nilo-load kasama ng map ang sarili mong mga sound (sound/custom/...wav) at kasama ito ng mode kapag na-publish mo.",
+      "help": "Sound na tuloy-tuloy na tumutugtog sa isang pwesto, o nakasakay sa isang entity, hanggang makuha ng “Ihinto ang sound” ang Handle nito (o matapos ang round kasama ang entity). Kusang nagluloop ang .wav na may loop points; para sa wala, i-set ang “I-play ulit bawat (segundo)”. Ilan ang sabay na tumutugtog ay setting ng mode (“Mga limit”: Loop sound nang sabay, 16 sa simula). Gumamit ng mono na .wav file: ang stereo ay naririnig sa loob ng ulo ng player, hindi mula sa pinagmulan. Nilo-load kasama ng map ang sarili mong mga sound (sound/custom/...wav) at kasama ito ng mode kapag na-publish mo.",
       "example": "Pagsimula ng round, tatakbo ang “I-loop ang sound”.",
       "in": {
         "exec": {
@@ -17530,7 +17530,7 @@
     },
     "ent~spawn_entity": {
       "title": "I-spawn ang entity",
-      "help": "Gumagawa ng isa sa mga entity ng game gamit ang mga key mo (key=value pairs gaya sa map, | sa pagitan: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Mga class lang na ligtas gawin habang tumatakbo ang game ang nakalista: effect, sound, marker, relay, pickup. Hindi kailanman player, worldspawn, game_* server control o kahit anong nagpapatakbo ng command. Nilo-load kasama ng map ang mga file na pinangalanan ng mga key nito; kung wala sa server, nilalaktawan ito, hindi kailanman magka-crash. Saan: “Sa entity” (sa puwesto nito, iniusog ng “Local offset” ayon sa sarili nitong harap, kanan at taas; haharap ito kung saan nakaharap ang entity kapag naka-on ang “Humarap kung saan nakaharap ang Sa entity”, iniikot ng “Offset ng rotation”) o “Sa posisyon”. Ang Rotation (pitch, yaw, roll) ang direktang nagse-set ng harap; pinapagalaw ito ng Velocity (babagsak at dadausdos ang bagay na nakatigil); sine-size ng Scale ang mga model at sprite. Kapag may harang sa puwesto (Spawn Collision Handling ng Unreal): Laging i-spawn, huwag pansinin ang banggaan (Always Spawn ng Unreal: baka maipit ito); Subukan ang malapit na puwesto, pero laging i-spawn (Adjust If Possible But Always Spawn); Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin (Adjust If Possible But Don't Spawn If Colliding); Huwag i-spawn kung may harang (Do Not Spawn); o Subukan ulit bawat N segundo hanggang M beses (0: hanggang lumuwag). Ang “malapit” ay nasa loob ng Max distance; sinasabi ng “Nailipat” kung nailipat ito. Mga output: tumutuloy agad ang “Tapos”; “Na-spawn” kapag nandiyan na ito, “Pumalya” kapag sumuko na ito (puwedeng mahuli ang mga ito dahil sa Retry); sa Entity, “Tagumpay”, “Nailipat” at “Dahilan ng pagpalya” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) puwede kang sumubok ng fallback, gaya ng ibang puwesto. Collision (model class: cycler_sprite, cycler): Ayon sa class, Wala (lulusot), Box, player lang, o Box, player at bala: box na kasing-laki ng model. Habang tumatakbo, parehong box ay pumipigil din ng bala (walang players-only na solid ang engine para sa entity; sa map editor, ang players only ay isang invisible na CLIP brush).",
+      "help": "Gumagawa ng isa sa mga entity ng game gamit ang mga key mo (key=value pairs gaya sa map, | sa pagitan: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Mga class lang na ligtas gawin habang tumatakbo ang game ang nakalista: effect, sound, marker, relay, pickup. Hindi kailanman player, worldspawn, game_* server control o kahit anong nagpapatakbo ng command. Nilo-load kasama ng map ang mga file na pinangalanan ng mga key nito; kung wala sa server, nilalaktawan ito, hindi kailanman magka-crash. Saan: “Sa entity” (sa pwesto nito, iniusog ng “Local offset” ayon sa sarili nitong harap, kanan at taas; haharap ito kung saan nakaharap ang entity kapag naka-on ang “Humarap kung saan nakaharap ang Sa entity”, iniikot ng “Offset ng rotation”) o “Sa posisyon”. Ang Rotation (pitch, yaw, roll) ang direktang nagse-set ng harap; pinapagalaw ito ng Velocity (babagsak at dadausdos ang bagay na nakatigil); sine-size ng Scale ang mga model at sprite. Kapag may harang sa pwesto (Spawn Collision Handling ng Unreal): Laging i-spawn, huwag pansinin ang banggaan (Always Spawn ng Unreal: baka maipit ito); Subukan ang malapit na pwesto, pero laging i-spawn (Adjust If Possible But Always Spawn); Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin (Adjust If Possible But Don't Spawn If Colliding); Huwag i-spawn kung may harang (Do Not Spawn); o Subukan ulit bawat N segundo hanggang M beses (0: hanggang lumuwag). Ang “malapit” ay nasa loob ng Max distance; sinasabi ng “Nailipat” kung nailipat ito. Mga output: tumutuloy agad ang “Tapos”; “Na-spawn” kapag nandiyan na ito, “Pumalya” kapag sumuko na ito (pwedeng mahuli ang mga ito dahil sa Retry); sa Entity, “Tagumpay”, “Nailipat” at “Dahilan ng pagpalya” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) pwede kang sumubok ng fallback, gaya ng ibang pwesto. Collision (model class: cycler_sprite, cycler): Ayon sa class, Wala (lulusot), Box, player lang, o Box, player at bala: box na kasing-laki ng model. Habang tumatakbo, parehong box ay pumipigil din ng bala (walang players-only na solid ang engine para sa entity; sa map editor, ang players only ay isang invisible na CLIP brush).",
       "example": "Pagsimula ng round, tatakbo ang “I-spawn ang entity” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
@@ -17549,7 +17549,7 @@
           "help": "Local offset (harap, kanan, taas): posisyon o direksyon (X, Y, Z). Opsyonal."
         },
         "angles": {
-          "label": "Ikot (pitch, yaw, roll)",
+          "label": "Rotation (pitch, yaw, roll)",
           "help": "Rotation (pitch, yaw, roll): mga anggulo sa degrees. Opsyonal."
         },
         "angles_offset": {
@@ -17597,7 +17597,7 @@
       "params": {
         "class": {
           "label": "Class",
-          "help": "Pumili ng isa: Sprite (env_sprite: model=sprites/...spr), Glow (env_glow: model=sprites/...spr), Animated na sprite o model (cycler_sprite: model=...), Spark (env_spark), Pagsabog (env_explosion: iMagnitude=100), Yanig ng screen (env_shake), Screen fade (env_fade), Render changer (env_render), Talsik ng dugo (env_blood), Particle funnel (env_funnel), Soda can chute (env_beverage), Model shooter (env_shooter: shootmodel=models/...mdl), at 11 pa.",
+          "help": "Pumili ng isa: Sprite (env_sprite: model=sprites/...spr), Glow (env_glow: model=sprites/...spr), Animated na sprite o model (cycler_sprite: model=...), Spark (env_spark), Pagsabog (env_explosion: iMagnitude=100), Yanig ng screen (env_shake), Fade ng screen (env_fade), Pampalit ng render (env_render), Talsik ng dugo (env_blood), Funnel ng particle (env_funnel), Labasan ng soda (env_beverage), Pambaril ng model (env_shooter: shootmodel=models/...mdl), at 11 pa.",
           "choices": {
             "env_sprite": "Sprite (env_sprite: model=sprites/...spr)",
             "env_glow": "Glow (env_glow: model=sprites/...spr)",
@@ -17637,18 +17637,18 @@
           "help": "Numero mula 0.05 hanggang 10. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         },
         "blocked": {
-          "label": "Kapag may harang sa puwesto",
-          "help": "Pumili ng isa: Laging i-spawn, huwag pansinin ang banggaan; Subukan ang malapit na puwesto, pero laging i-spawn; Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin; Huwag i-spawn kung may harang; Subukan ulit bawat N segundo hanggang M beses.",
+          "label": "Kapag may harang sa pwesto",
+          "help": "Pumili ng isa: Laging i-spawn, huwag pansinin ang banggaan; Subukan ang malapit na pwesto, pero laging i-spawn; Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin; Huwag i-spawn kung may harang; Subukan ulit bawat N segundo hanggang M beses.",
           "choices": {
             "force": "Laging i-spawn, huwag pansinin ang banggaan",
-            "nearby_always": "Subukan ang malapit na puwesto, pero laging i-spawn",
-            "nearby": "Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin",
+            "nearby_always": "Subukan ang malapit na pwesto, pero laging i-spawn",
+            "nearby": "Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin",
             "exact": "Huwag i-spawn kung may harang",
             "retry": "Subukan ulit bawat N segundo hanggang M beses"
           }
         },
         "max_dist": {
-          "label": "Max distance para sa malapit na puwesto",
+          "label": "Max distance para sa malapit na pwesto",
           "help": "Numero mula 16 hanggang 1024."
         },
         "retry_every": {
@@ -17673,7 +17673,7 @@
     },
     "ent~spawn_weapon": {
       "title": "I-spawn ang weapon sa sahig",
-      "help": "Weapon o item na nakalatag sa sahig, napupulot gaya ng sa map: kahit anong baril ng Counter-Strike, granada, armor o ang shield (kailangan ng game DLL ng Loner-Strike ang shield at ang mga baril pagkatapos ng M249 sa listahan). Ibinibigay kasama nito ang reserbang bala pagkapulot (-1: ang karaniwan ng game). Ibinabalik ito ng “Babalik pagkalipas ng” ganoong karaming segundo pagkakuha (0: sa susunod na round, gaya ng ginagawa ng game). Saan: “Sa entity” (sa puwesto nito, iniusog ng “Local offset” ayon sa sarili nitong harap, kanan at taas; haharap ito kung saan nakaharap ang entity kapag naka-on ang “Humarap kung saan nakaharap ang Sa entity”, iniikot ng “Offset ng rotation”) o “Sa posisyon”. Ang Rotation (pitch, yaw, roll) ang direktang nagse-set ng harap; pinapagalaw ito ng Velocity (babagsak at dadausdos ang bagay na nakatigil); sine-size ng Scale ang mga model at sprite. Kapag may harang sa puwesto (Spawn Collision Handling ng Unreal): Laging i-spawn, huwag pansinin ang banggaan (Always Spawn ng Unreal: baka maipit ito); Subukan ang malapit na puwesto, pero laging i-spawn (Adjust If Possible But Always Spawn); Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin (Adjust If Possible But Don't Spawn If Colliding); Huwag i-spawn kung may harang (Do Not Spawn); o Subukan ulit bawat N segundo hanggang M beses (0: hanggang lumuwag). Ang “malapit” ay nasa loob ng Max distance; sinasabi ng “Nailipat” kung nailipat ito. Mga output: tumutuloy agad ang “Tapos”; “Na-spawn” kapag nandiyan na ito, “Pumalya” kapag sumuko na ito (puwedeng mahuli ang mga ito dahil sa Retry); sa Entity, “Tagumpay”, “Nailipat” at “Dahilan ng pagpalya” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) puwede kang sumubok ng fallback, gaya ng ibang puwesto.",
+      "help": "Weapon o item na nakalatag sa sahig, napupulot gaya ng sa map: kahit anong baril ng Counter-Strike, granada, armor o ang shield (kailangan ng game DLL ng Loner-Strike ang shield at ang mga baril pagkatapos ng M249 sa listahan). Ibinibigay kasama nito ang reserbang bala pagkapulot (-1: ang karaniwan ng game). Ibinabalik ito ng “Babalik pagkalipas ng” ganoong karaming segundo pagkakuha (0: sa susunod na round, gaya ng ginagawa ng game). Saan: “Sa entity” (sa pwesto nito, iniusog ng “Local offset” ayon sa sarili nitong harap, kanan at taas; haharap ito kung saan nakaharap ang entity kapag naka-on ang “Humarap kung saan nakaharap ang Sa entity”, iniikot ng “Offset ng rotation”) o “Sa posisyon”. Ang Rotation (pitch, yaw, roll) ang direktang nagse-set ng harap; pinapagalaw ito ng Velocity (babagsak at dadausdos ang bagay na nakatigil); sine-size ng Scale ang mga model at sprite. Kapag may harang sa pwesto (Spawn Collision Handling ng Unreal): Laging i-spawn, huwag pansinin ang banggaan (Always Spawn ng Unreal: baka maipit ito); Subukan ang malapit na pwesto, pero laging i-spawn (Adjust If Possible But Always Spawn); Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin (Adjust If Possible But Don't Spawn If Colliding); Huwag i-spawn kung may harang (Do Not Spawn); o Subukan ulit bawat N segundo hanggang M beses (0: hanggang lumuwag). Ang “malapit” ay nasa loob ng Max distance; sinasabi ng “Nailipat” kung nailipat ito. Mga output: tumutuloy agad ang “Tapos”; “Na-spawn” kapag nandiyan na ito, “Pumalya” kapag sumuko na ito (pwedeng mahuli ang mga ito dahil sa Retry); sa Entity, “Tagumpay”, “Nailipat” at “Dahilan ng pagpalya” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) pwede kang sumubok ng fallback, gaya ng ibang pwesto.",
       "example": "Pagsimula ng round, tatakbo ang “I-spawn ang weapon sa sahig” at ipi-print ang resulta nito.",
       "in": {
         "exec": {
@@ -17692,7 +17692,7 @@
           "help": "Local offset (harap, kanan, taas): posisyon o direksyon (X, Y, Z). Opsyonal."
         },
         "angles": {
-          "label": "Ikot (pitch, yaw, roll)",
+          "label": "Rotation (pitch, yaw, roll)",
           "help": "Rotation (pitch, yaw, roll): mga anggulo sa degrees. Opsyonal."
         },
         "angles_offset": {
@@ -17799,18 +17799,18 @@
           "help": "Numero mula 0.05 hanggang 10. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         },
         "blocked": {
-          "label": "Kapag may harang sa puwesto",
-          "help": "Pumili ng isa: Laging i-spawn, huwag pansinin ang banggaan; Subukan ang malapit na puwesto, pero laging i-spawn; Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin; Huwag i-spawn kung may harang; Subukan ulit bawat N segundo hanggang M beses.",
+          "label": "Kapag may harang sa pwesto",
+          "help": "Pumili ng isa: Laging i-spawn, huwag pansinin ang banggaan; Subukan ang malapit na pwesto, pero laging i-spawn; Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin; Huwag i-spawn kung may harang; Subukan ulit bawat N segundo hanggang M beses.",
           "choices": {
             "force": "Laging i-spawn, huwag pansinin ang banggaan",
-            "nearby_always": "Subukan ang malapit na puwesto, pero laging i-spawn",
-            "nearby": "Subukan ang malapit na puwesto, huwag i-spawn kung may harang pa rin",
+            "nearby_always": "Subukan ang malapit na pwesto, pero laging i-spawn",
+            "nearby": "Subukan ang malapit na pwesto, huwag i-spawn kung may harang pa rin",
             "exact": "Huwag i-spawn kung may harang",
             "retry": "Subukan ulit bawat N segundo hanggang M beses"
           }
         },
         "max_dist": {
-          "label": "Max distance para sa malapit na puwesto",
+          "label": "Max distance para sa malapit na pwesto",
           "help": "Numero mula 16 hanggang 1024."
         },
         "retry_every": {
@@ -18093,7 +18093,7 @@
     },
     "math~map_range": {
       "title": "I-map ang range",
-      "help": "Value mula sa isang range na inilipat sa isa pa: nagiging Out Min..Out Max ang In Min..In Max (pinapanatili ito sa loob ng Clamp).",
+      "help": "Value mula sa isang range na inilipat sa isa pa: nagiging Out Min..Out Max ang In Min..In Max (pinapanatili ito ng Clamp sa loob ng range).",
       "example": "Pagsimula ng round, babasahin ang “I-map ang range” at ipi-print sa server console.",
       "in": {
         "a": {
@@ -18327,7 +18327,7 @@
     },
     "text~replace": {
       "title": "Palitan ang text",
-      "help": "Ang text kung saan pinalitan ang bawat “Hanapin” ng “Ng” (mahalaga ang laki ng letra).",
+      "help": "Ang text kung saan pinalitan ang bawat “Hanapin” ng “Ipapalit” (mahalaga ang laki ng letra).",
       "example": "Pagsimula ng round, babasahin ang “Palitan ang text” at ipi-print sa server console.",
       "in": {
         "a": {
@@ -18339,8 +18339,8 @@
           "help": "Hanapin: text. Iwanang blangko para gamitin ang setting ng node."
         },
         "with": {
-          "label": "Ng",
-          "help": "Ng: text. Iwanang blangko para gamitin ang setting ng node."
+          "label": "Ipapalit",
+          "help": "Ipapalit: text. Iwanang blangko para gamitin ang setting ng node."
         }
       },
       "out": {
@@ -18355,7 +18355,7 @@
           "help": "Text: mga letra, numero, space at simpleng bantas. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         },
         "with": {
-          "label": "Ng",
+          "label": "Ipapalit",
           "help": "Text: mga letra, numero, space at simpleng bantas. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
         }
       }
@@ -18717,7 +18717,7 @@
     },
     "vec~dot": {
       "title": "Dot product",
-      "help": "A·B: gaano kapareho ang direksyon ng dalawa (kapag parehong haba 1: 1 pareho, 0 nakapatayo sa isa't isa, -1 magkasalungat).",
+      "help": "A·B: gaano kapareho ang direksyon ng dalawa (kapag parehong haba 1: 1 pareho, 0 kapag naka-90° sa isa't isa, -1 magkasalungat).",
       "example": "Pagsimula ng round, babasahin ang “Dot product” at ipi-print sa server console.",
       "in": {
         "a": {
@@ -18732,13 +18732,13 @@
       "out": {
         "out": {
           "label": "Dot product",
-          "help": "Tuldok: numero."
+          "help": "Dot product: numero."
         }
       }
     },
     "vec~cross": {
       "title": "Cross product",
-      "help": "A×B: ang direksyong nakapatayo sa dalawa (ang haba nito ay kung gaano kalayo ang turo nila).",
+      "help": "A×B: ang direksyong naka-90° sa dalawa (ang haba nito ay kung gaano kalayo ang turo nila).",
       "example": "Pagsimula ng round, babasahin ang “Cross product” at ipi-print sa server console.",
       "in": {
         "a": {
@@ -18860,7 +18860,7 @@
     },
     "vec~to_angles": {
       "title": "Direksyon papuntang anggulo",
-      "help": "Direksyon bilang mga anggulo (pitch, yaw, 0), para sa pag-aim at math ng “Tumingin sa”.",
+      "help": "Direksyon bilang mga anggulo (pitch, yaw, 0), para sa pag-aim at math ng “Paharapin ang player”.",
       "example": "Pagsimula ng round, babasahin ang “Direksyon papuntang anggulo” at ipi-print sa server console.",
       "in": {
         "a": {
@@ -19109,7 +19109,7 @@
     },
     "flow~multi_gate": {
       "title": "Multi gate",
-      "help": "Tuwing may pumapasok na flow, lalabas ito sa susunod na output (sunod-sunod, o random); pagkatapos ng huli, titigil ito, o uulit sa Loop. Nagsisimula ulit ang Reset mula sa “Simulang index”.",
+      "help": "Tuwing may pumapasok na flow, lalabas ito sa susunod na output (sunod-sunod, o random); pagkatapos ng huli, titigil ito, o uulit kapag naka-on ang Loop. Sa Reset, magsisimula ulit ito mula sa “Simulang index”.",
       "more": "Hanggang 32 output: pindutin ang “+ Magdagdag ng pin” sa node (o i-set ang “Mga output” sa “Detalye”); inaalis ng minus sa tabi nito ang huli kapag walang naka-wire dito.",
       "example": "Pagsimula ng round, tatakbo ang “Multi gate”.",
       "in": {
@@ -19180,7 +19180,7 @@
     },
     "var~toggle": {
       "title": "I-toggle ang variable",
-      "help": "Binabaligtad ang yes/no variable (nagiging hindi ang oo, oo ang hindi); ang “Bagong value” ay kung ano ito ngayon. Kailangan ng Player ang per-player, ng Team ang per-team.",
+      "help": "Binabaligtad ang oo/hindi na variable (nagiging hindi ang oo, at oo ang hindi); ang “Bagong value” ay kung ano ito ngayon. Kailangan ng Player ang per-player, ng Team ang per-team.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -19231,9 +19231,9 @@
       }
     },
     "debug~draw_line": {
-      "title": "Mag-drawing ng debug line",
+      "title": "Gumuhit ng debug line",
       "help": "Gumuguhit ng linya mula A hanggang B nang ilang segundo, para makita kung nasaan ang mga bagay. Ipinapakita lang habang nagte-test (Playtest at Test run); walang iginuguhit ang tapos na mode.",
-      "example": "Pagsimula ng round, tatakbo ang “Mag-drawing ng debug line”.",
+      "example": "Pagsimula ng round, tatakbo ang “Gumuhit ng debug line”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -19273,9 +19273,9 @@
       }
     },
     "debug~draw_box": {
-      "title": "Mag-drawing ng debug box",
+      "title": "Gumuhit ng debug box",
       "help": "Gumuguhit ng box sa pagitan ng dalawang magkatapat na sulok nang ilang segundo. Ipinapakita lang habang nagte-test (Playtest at Test run); walang iginuguhit ang tapos na mode.",
-      "example": "Pagsimula ng round, tatakbo ang “Mag-drawing ng debug box”.",
+      "example": "Pagsimula ng round, tatakbo ang “Gumuhit ng debug box”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -19315,9 +19315,9 @@
       }
     },
     "debug~draw_point": {
-      "title": "Mag-drawing ng debug point",
+      "title": "Gumuhit ng debug point",
       "help": "Gumuguhit ng maliit na box paikot sa isang point nang ilang segundo. Ipinapakita lang habang nagte-test (Playtest at Test run); walang iginuguhit ang tapos na mode.",
-      "example": "Pagsimula ng round, tatakbo ang “Mag-drawing ng debug point”.",
+      "example": "Pagsimula ng round, tatakbo ang “Gumuhit ng debug point”.",
       "in": {
         "exec": {
           "help": "Pinapatakbo ang node na ito."
@@ -19429,9 +19429,9 @@
       }
     },
     "spatial~free_spot": {
-      "title": "Maghanap ng bakanteng puwesto malapit sa",
-      "help": "Puwesto malapit sa isang point kung saan kakasya ang player (o ang piniling hull): ang point mismo kung bakante, kung hindi ay ang pinakamalapit na bakante sa mga ring paikot dito, hanggang Max distance (hanggang sa setting ng mode sa “Mga limit” na bilang ng subok, 64 sa simula). Hindi ang “Nahanap” kapag wala (ang point ang Posisyon kapag ganoon).",
-      "example": "Pagsimula ng round, babasahin ang “Maghanap ng bakanteng puwesto malapit sa” at ipi-print sa server console.",
+      "title": "Maghanap ng bakanteng pwesto malapit sa",
+      "help": "Pwesto malapit sa isang point kung saan kakasya ang player (o ang piniling hull): ang point mismo kung bakante, kung hindi ay ang pinakamalapit na bakante sa mga ring paikot dito, hanggang Max distance (hanggang sa setting ng mode sa “Mga limit” na bilang ng subok, 64 sa simula). Hindi ang “Nahanap” kapag wala (ang point ang Posisyon kapag ganoon).",
+      "example": "Pagsimula ng round, babasahin ang “Maghanap ng bakanteng pwesto malapit sa” at ipi-print sa server console.",
       "in": {
         "pos": {
           "label": "Malapit sa",
@@ -19814,7 +19814,7 @@
     },
     "asset~model": {
       "title": "Model",
-      "help": "Model file (models/....mdl), naka-load kasama ng map. Pinipili ang mga file, hindi kailanman ginagawa mula sa text: nilo-load ng game ang bawat file na magagamit ng mode bago magsimula ang map. Itago ito sa variable, array o input ng Function gaya ng kahit anong value.",
+      "help": "Model file (models/....mdl), naka-load kasama ng map. Pinipili ang mga file, hindi kailanman ginagawa mula sa text: nilo-load ng game ang bawat file na magagamit ng mode bago magsimula ang map. Itabi ito sa variable, array o input ng Function gaya ng kahit anong value.",
       "out": {
         "out": {
           "label": "Model",
@@ -19830,7 +19830,7 @@
     },
     "asset~sprite": {
       "title": "Sprite",
-      "help": "Sprite file (sprites/....spr), naka-load kasama ng map. Pinipili ang mga file, hindi kailanman ginagawa mula sa text: nilo-load ng game ang bawat file na magagamit ng mode bago magsimula ang map. Itago ito sa variable, array o input ng Function gaya ng kahit anong value.",
+      "help": "Sprite file (sprites/....spr), naka-load kasama ng map. Pinipili ang mga file, hindi kailanman ginagawa mula sa text: nilo-load ng game ang bawat file na magagamit ng mode bago magsimula ang map. Itabi ito sa variable, array o input ng Function gaya ng kahit anong value.",
       "out": {
         "out": {
           "label": "Sprite",
@@ -19846,7 +19846,7 @@
     },
     "asset~sound": {
       "title": "Sound",
-      "help": "Sound file (.wav mula sa loob ng sound/), naka-load kasama ng map. Pinipili ang mga file, hindi kailanman ginagawa mula sa text: nilo-load ng game ang bawat file na magagamit ng mode bago magsimula ang map. Itago ito sa variable, array o input ng Function gaya ng kahit anong value.",
+      "help": "Sound file (.wav mula sa loob ng sound/), naka-load kasama ng map. Pinipili ang mga file, hindi kailanman ginagawa mula sa text: nilo-load ng game ang bawat file na magagamit ng mode bago magsimula ang map. Itabi ito sa variable, array o input ng Function gaya ng kahit anong value.",
       "out": {
         "out": {
           "label": "Sound",
@@ -19878,7 +19878,7 @@
     },
     "asset~decal": {
       "title": "Decal",
-      "help": "Uri ng decal mula sa decals.wad ng game (butas ng bala, sunog, dugo...): itago ito sa variable o array, at i-wire sa “Maglagay ng decal”, na pipili ng isa sa ganoong uri.",
+      "help": "Uri ng decal mula sa decals.wad ng game (butas ng bala, sunog, dugo...): itabi ito sa variable o array, at i-wire sa “Maglagay ng decal”, na pipili ng isa sa ganoong uri.",
       "out": {
         "out": {
           "label": "Decal",

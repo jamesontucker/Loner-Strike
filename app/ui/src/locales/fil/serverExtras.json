@@ -11,7 +11,7 @@
   "rotation": {
     "leaveWithoutSavingYourChanges": "Umalis nang hindi sine-save ang mga binago mo sa rotation na ito?",
     "leave": "Umalis",
-    "rotationSavedItCountsFrom": "Na-save ang rotation. Bibilang ito simula sa susunod na pagpalit ng map.",
+    "rotationSavedItCountsFrom": "Na-save ang rotation. Gagana ito simula sa susunod na pagpalit ng map.",
     "removeSOwnListIt": "Alisin ang sariling listahan ng {{mode}}? Babalik ito sa {{fallback}}.",
     "remove": "Alisin",
     "removingSOwnRotation": "Inaalis ang sariling rotation ng {{modeName}}…",
@@ -101,17 +101,17 @@
     "count_other": "{{count}} message."
   },
   "kickers": {
-    "youTheHostNeverAre": " Ikaw, ang host, ay hindi kailanman.",
+    "youTheHostNeverAre": " Hindi ka rin kasama, bilang host.",
     "awayPing": "AFK at ping",
     "keepSlotsFreeForPeople": "Panatilihing bakante ang mga slot para sa mga talagang naglalaro. Hindi kailanman inililipat o kini-kick ang mga bot, pati ang sinumang may immunity (mga may-ari).{{host}}",
     "awayPlayers": "AFK na player",
     "someoneWhoDoesntPressA": "Ang hindi pumipindot ng key o gumagalaw ng mouse nang matagal ay ililipat sa spectator, tapos pwedeng i-kick.",
     "moveToSpectatorAfter": "Ilipat sa spectator pagkalipas ng",
-    "ofDoingNothingWhileAlive": "Na walang ginagawa habang buhay. May warning muna sila.",
+    "ofDoingNothingWhileAlive": "Na walang ginagawa habang buhay pa sa round. May warning muna sila.",
     "thenKickAfter": "Tapos i-kick pagkalipas ng",
     "unlessTheyJoinATeam": "Maliban kung sumali ulit sila sa team. Ang hindi kailanman pumipili ng team ay maghihintay sa dalawang beses.",
     "highPing": "Mataas na ping",
-    "someoneWhoseConnectionStaysSlow": "Ang may koneksyong laging mabagal ay mawa-warning-an, tapos mai-kick. Hindi habang naglo-load ang map, o pagkasali lang nila.",
+    "someoneWhoseConnectionStaysSlow": "Ang may koneksyong laging mabagal ay bibigyan ng warning, tapos iki-kick. Hindi habang naglo-load ang map, o pagkasali lang nila.",
     "pingLimit": "Limit ng ping",
     "theirAveragePingOverThe": "Average na ping nila sa huling 30 segundo.",
     "kickAfter": "I-kick pagkalipas ng",
@@ -134,7 +134,7 @@
     "voteKick": "Vote kick",
     "someoneKickedThisWayCan": "Makakasali agad ulit ang na-kick sa ganitong paraan.",
     "voteBan": "Vote ban",
-    "keepsThemOutForA": "Hindi sila makakapasok nang ilang sandali. Hindi kailanman permanente: ikaw ang magpapasya noon.",
+    "keepsThemOutForA": "Hindi sila makakapasok nang ilang sandali. Hindi kailanman permanente: ikaw ang magpapasya niyan.",
     "yesVotesNeeded": "Kailangang “Oo” na boto",
     "outOfEveryoneWhoCan": "Mula sa lahat ng pwedeng bumoto, hindi bilang ang player na binobotohan.",
     "playersNeeded": "Kailangang player",
@@ -162,7 +162,7 @@
     "modeKeepTheModeOr": "Mode<span>Panatilihin ang mode, o lumipat sa isa.</span>",
     "modeToGoBackTo": "Mode na babalikan",
     "keepTheCurrentMode": "Panatilihin ang kasalukuyang mode",
-    "theDailyRestartIsOn": "Nasa tab na <TabLink>Kalusugan</TabLink> ang araw-araw na restart."
+    "theDailyRestartIsOn": "Nasa tab na <TabLink>Health</TabLink> ang araw-araw na restart."
   },
   "dailyRestartSection": {
     "theServerRestartsEveryDay": "Nagre-restart ang server araw-araw nang {{time}}.",

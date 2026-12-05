@@ -10,7 +10,7 @@
   "stepsLabel": "Mga hakbang ng setup",
   "steps": {
     "games": "Game",
-    "content": "Ano ang i-install",
+    "content": "Ano ang ii-install",
     "review": "Review",
     "install": "I-install"
   },
@@ -21,7 +21,7 @@
     "start": "I-set up",
     "close": "Isara",
     "later": "Mamaya na i-set up",
-    "laterNote": "Mamaya, pwede kang magdagdag o mag-alis ng kahit ano dito sa “Mods”.",
+    "laterNote": "Pwede kang magdagdag o mag-alis ng kahit ano nito mamaya sa “Mods”.",
     "terms": "Sa paggamit ng Loner-Strike, sumasang-ayon ka sa <terms>Terms</terms> at <privacy>Privacy policy</privacy>.",
     "by": "ni <maker>nanoshrine</maker>",
     "docs": "Docs"
@@ -37,10 +37,10 @@
     "foreign": "May ibang mods na naka-install; gumagana ang Loner-Strike kasabay nila",
     "ready": "Handa nang i-set up",
     "same": "Parehong bot ang gamit ng dalawa. Nagdadagdag ang Condition Zero ng mas maraming boses ng bot at sarili nitong bersyon ng mga map.",
-    "mac": "Sa Mac, tumatakbo ang Counter-Strike sa CrossOver (Windows Steam sa isang CrossOver bottle), at doon nahanap ng Loner-Strike ang mga game mo. Kung Parallels ang gamit mo, gamitin ang Windows version ng Loner-Strike sa loob ng Windows."
+    "mac": "Sa Mac, tumatakbo ang Counter-Strike sa CrossOver (Windows Steam sa isang CrossOver bottle), at doon nahanap ng Loner-Strike ang mga game mo. Kung Parallels ang gamit mo, gamitin ang Windows na bersyon ng Loner-Strike sa loob ng Windows."
   },
   "content": {
-    "title": "Ano ang i-install",
+    "title": "Ano ang ii-install",
     "howMuch": "Gaano karami",
     "everything": "Lahat ({{count}})",
     "basicsOnly": "Basics lang",
@@ -55,7 +55,7 @@
   "review": {
     "title": "Handa nang i-install",
     "game_one": "Game:",
-    "game_other": "Mga game:",
+    "game_other": "Game:",
     "gamesJoin": "{{first}} at {{second}}",
     "mods": "Mods:",
     "modsText": "Metamod-P, AMX Mod X at ReGameDLL (ang mga parteng nagpapatakbo ng mods)",
@@ -111,7 +111,7 @@
     "replacing": "Pinapalitan ang server code…",
     "label": "{{game}}: server code",
     "title": "{{game}}: hindi magkakaroon ng utak ng Loner-Strike ang mga bot.",
-    "text": "May ibang ReGameDLL (ang server code) na ang game na ito, kaya itinabi ito ng setup. Maglalaro ang mga bot sa lumang paraan hanggang palitan ito ng sa Loner-Strike. Iba-backup muna ang nandoon ngayon.",
+    "text": "May ibang ReGameDLL (ang server code) na ang game na ito, kaya hindi ito ginalaw ng setup. Maglalaro ang mga bot sa lumang paraan hanggang palitan ito ng sa Loner-Strike. Iba-backup muna ang nandoon ngayon.",
     "use": "Gamitin ang sa Loner-Strike",
     "busy": "Pinapalitan…"
   },
@@ -121,12 +121,12 @@
     "continue": "Tumuloy"
   },
   "noGame": {
-    "pickerFailed": "Hindi mabuksan ang pagpili ng folder.",
+    "pickerFailed": "Hindi mabuksan ang folder picker.",
     "unreachable": "Hindi makakonekta sa app.",
     "found": "Nahanap na. Hinahanap ulit…",
     "title": "Walang nahanap na game",
-    "nativeMac": "Nasa iyo ang Mac version ng Half-Life, na hindi kayang patakbuhin ng mods. I-install ang Windows version ng Steam sa CrossOver, i-install doon ang Counter-Strike 1.6 o Condition Zero, tapos i-click ang “Hanapin ulit” (<how>paano</how>). Kung Parallels, gamitin ang Windows version ng Loner-Strike sa loob ng Windows.",
-    "needsMac": "Kailangan ng Loner-Strike ang Counter-Strike 1.6 o Condition Zero mula sa Steam, na naka-install gamit ang Steam sa CrossOver (o, kung Parallels, gamitin ang Windows version ng Loner-Strike sa loob ng Windows). Mag-install ng isa, tapos i-click ang “Hanapin ulit” (<how>paano</how>).",
+    "nativeMac": "Nasa iyo ang Mac na bersyon ng Half-Life, na hindi kayang patakbuhin ng mods. I-install ang Windows na bersyon ng Steam sa CrossOver, i-install doon ang Counter-Strike 1.6 o Condition Zero, tapos i-click ang “Hanapin ulit” (<how>paano</how>). Kung Parallels, gamitin ang Windows na bersyon ng Loner-Strike sa loob ng Windows.",
+    "needsMac": "Kailangan ng Loner-Strike ang Counter-Strike 1.6 o Condition Zero mula sa Steam, na naka-install gamit ang Steam sa CrossOver (o, kung Parallels, gamitin ang Windows na bersyon ng Loner-Strike sa loob ng Windows). Mag-install ng isa, tapos i-click ang “Hanapin ulit” (<how>paano</how>).",
     "needs": "Kailangan ng Loner-Strike ang Counter-Strike 1.6 o Condition Zero mula sa Steam. Mag-install ng isa, tapos i-click ang “Hanapin ulit”.",
     "lookAgain": "Hanapin ulit",
     "looking": "Hinahanap…",

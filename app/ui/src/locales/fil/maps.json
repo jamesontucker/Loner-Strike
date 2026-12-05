@@ -17,7 +17,7 @@
     "madeByMe": "Ikaw ang gumawa ng map na ito (na-compile o na-publish mula sa Loner-Strike)",
     "notLearned": "Hindi pa ito napag-aralan ng mga bot",
     "originalUpdated": "Na-update sa Komunidad ang map na ni-remix mo. Buksan ang map para makita kung ano ang nagbago.",
-    "sendNav": "Ipinapadala ngayon sa lahat ng server mo ang natutunan ng mga bot tungkol sa map na ito (ang .nav file nito). Iyong file lang ang ipapadala: kailangan pa rin ng map mismo ang server na wala nito.",
+    "sendNav": "Ipinapadala ngayon sa lahat ng server mo ang natutunan ng mga bot tungkol sa map na ito (ang .nav file nito). Ang file na iyon lang ang ipapadala: kailangan pa rin ng server na wala pang map na ito ang map mismo.",
     "startServer": "Simulan ang server para malaro ito."
   },
   "changing": "Pinapalitan…",
@@ -27,7 +27,7 @@
   "copyFromGame": "Kopyahin ang mga map mula sa game mo",
   "copyToAServer": "Kopyahin sa isang server",
   "downloaded": "Na-download",
-  "downloadedFirst": "Na-download muna",
+  "downloadedFirst": "Mga na-download muna",
   "empty": {
     "game": "Walang mahanap na map ang Loner-Strike sa game mo. Kumuha sa “Kumuha pa”, o magdagdag ng map file.",
     "server": "Walang map ang server na ito. Kumuha gamit ang “Kumuha ng map”, o i-check ang mga file ng game ng server."
@@ -38,7 +38,7 @@
   "fromCommunity": "Mula sa Komunidad",
   "getMaps": "Kumuha ng map",
   "hidden": "Nakatago",
-  "hiddenNote": "Naka-install pa rin ang mga nakatagong map pero hindi kasama sa mga listahan, sa map menu sa game at sa botohan ng map. Ilang minutong pinag-aaralan ng mga bot ang map sa unang beses na nilaro ito. Sa Counter-Strike 1.6, lumalabas lang ang mga sariling map ng Condition Zero (na hindi kayang i-load ng 1.6) kapag pinili mo sila dito.",
+  "hiddenNote": "Naka-install pa rin ang mga nakatagong map pero hindi kasama sa mga listahan, sa map menu sa game at sa botohan ng map. Ilang minutong pinag-aaralan ng mga bot ang map sa unang beses na malaro ito. Sa Counter-Strike 1.6, lumalabas lang ang mga sariling map ng Condition Zero (na hindi kayang i-load ng 1.6) kapag pinili mo sila dito.",
   "hiding": "Itinatago…",
   "hide": "Itago",
   "hint": {
@@ -79,10 +79,10 @@
   "removeAsk": "Alisin ang {{name}}? Ide-delete ang mga file nito.",
   "removeFailed": "Hindi ito maalis.",
   "removeFromFavorites": "Alisin sa paborito",
-  "removePackAskMore_one": "Kasama ang {{name}} sa “{{pack}}” kasama ng {{count}} pang map ({{list}} at iba pa). Kapag inalis ito, aalisin ang buong download. Ituloy?",
-  "removePackAskMore_other": "Kasama ang {{name}} sa “{{pack}}” kasama ng {{count}} pang map ({{list}} at iba pa). Kapag inalis ito, aalisin ang buong download. Ituloy?",
-  "removePackAsk_one": "Kasama ang {{name}} sa “{{pack}}” kasama ng {{count}} pang map ({{list}}). Kapag inalis ito, aalisin ang buong download. Ituloy?",
-  "removePackAsk_other": "Kasama ang {{name}} sa “{{pack}}” kasama ng {{count}} pang map ({{list}}). Kapag inalis ito, aalisin ang buong download. Ituloy?",
+  "removePackAskMore_one": "Galing ang {{name}} sa “{{pack}}”, kasama ng {{count}} pang map ({{list}} at iba pa). Kapag inalis ito, aalisin ang buong download. Ituloy?",
+  "removePackAskMore_other": "Galing ang {{name}} sa “{{pack}}”, kasama ng {{count}} pang map ({{list}} at iba pa). Kapag inalis ito, aalisin ang buong download. Ituloy?",
+  "removePackAsk_one": "Galing ang {{name}} sa “{{pack}}”, kasama ng {{count}} pang map ({{list}}). Kapag inalis ito, aalisin ang buong download. Ituloy?",
+  "removePackAsk_other": "Galing ang {{name}} sa “{{pack}}”, kasama ng {{count}} pang map ({{list}}). Kapag inalis ito, aalisin ang buong download. Ituloy?",
   "removing": "Inaalis…",
   "saveFailed": "Hindi ma-save iyan.",
   "saving": "Sine-save…",

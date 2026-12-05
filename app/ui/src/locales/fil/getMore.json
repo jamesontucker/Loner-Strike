@@ -7,7 +7,7 @@
   "allMaps": "Lahat ng map",
   "cantOpen": "Hindi mabuksan ang ganitong klase ng file",
   "changedNext": "Nabago ang {{name}}. Ilalapat ito mula sa susunod na map.",
-  "checkedAfter": "Tsine-check ang laman nito pagkatapos ma-download.",
+  "checkedAfter": "Chine-check ang laman nito pagkatapos ma-download.",
   "close": "Isara",
   "computerOnly": "Para mag-alis ng isa, gamitin ang computer kung saan tumatakbo ang Loner-Strike.",
   "conflicts": "Binabago rin ang mga file mula sa {{list}}. Kapag inalis ang alinman mamaya, maaayos ulit ang lahat.",
@@ -35,13 +35,13 @@
   "mapsDeleted_other": "Ide-delete ang mga map nito.",
   "modesKeepModels": "Hawak pa rin ng mga mode na may sariling model ang mga iyon: walang nagbabago sa Paintball, Taguan, Base Builder o sa mga zombie mode, at hawak pa rin ng Superhero at Warcraft 3 ang sarili nilang player model.",
   "mostDownloaded": "Pinakamaraming download",
-  "mostLiked": "Pinakagusto",
+  "mostLiked": "Pinakamaraming like",
   "newest": "Pinakabago",
   "noMatch": "Walang tugma. Subukan ang ibang search o uri.",
   "note": {
     "maps": "Mga map file lang ang kinokopya, at walang papalitan sa meron ka.",
     "replace": "Pinapalitan ng mga ito ang sariling file ng game. Naka-backup ang lahat ng papalitan nila, at kapag inalis ang isa, ibabalik ang mga orihinal.",
-    "serverDownload": "Dina-download ng mga player ang ginagamit ng server na ito pagsali nila. Pumapasok ang mga skin at player model sa sarili nilang pangalan, kaya nakikita sila ng lahat, hindi lang ikaw."
+    "serverDownload": "Dina-download ng mga player ang ginagamit ng server na ito pagsali nila. Pumapasok ang mga skin at player model sa sarili nilang pangalan, kaya nakikita ito ng lahat, hindi lang ikaw."
   },
   "nothingYet": "Wala pang na-download. Lalabas sa listahang ito ang anumang i-install mo mula dito.",
   "offNextMap": "Aalisin ito sa server na ito mula sa susunod na map.",
@@ -65,7 +65,7 @@
     "back": "Bumalik sa skins at models",
     "none": "Wala pang laman dito: sariling skin ang gamit ng game mo. Kumuha mula sa GameBanana gamit ang button sa itaas.",
     "noneServer": "Sariling skin at model ng game ang gamit ng server na ito. Kumuha sa itaas: pumapasok sila sa sarili nilang pangalan, kaya hindi magagalaw ang mga file ng game.",
-    "note": "Weapon skin, player model, spray, effect at HUD sa game mo. Ikaw lang ang nakakakita sa kanila. Kapag inalis ang isa, ibabalik ang sa game.",
+    "note": "Weapon skin, player model, spray, effect at HUD sa game mo. Ikaw lang ang nakakakita ng mga ito. Kapag inalis ang isa, ibabalik ang sa game.",
     "noteServer": "Mga weapon skin at player model na ginagamit ng server na ito. Dina-download sila ng mga player pagsali nila. Ilalapat ang mga pagbabago mula sa susunod na map."
   },
   "skinsModels": "Skins at models",

@@ -28,7 +28,7 @@
     "visitCounterAddress": "Address ng visit counter",
     "fastDownloads": "Fast download",
     "pasteTheStatusPageAddress": "I-paste ang address ng status page kung saan ito hinihingi ng site mo.",
-    "checkedFromThisComputerEvery": "Tsine-check mula sa computer na ito bawat 15 segundo.",
+    "checkedFromThisComputerEvery": "Chine-check mula sa computer na ito bawat 15 segundo.",
     "turnOff": "I-off",
     "settings": "Settings",
     "discord": "Discord",
@@ -110,11 +110,11 @@
     "fastDownloads": "Fast download",
     "discordLiveMessage": "Live message sa Discord",
     "discordPosts": "Mga post sa Discord",
-    "checkingTheRestFromOutside": "Tsine-check ang iba mula sa labas…",
+    "checkingTheRestFromOutside": "Tinitingnan ang iba mula sa labas…",
     "working": "Gumagana",
     "notWorking": "Hindi gumagana: {{why}}",
     "checkAgain": "I-check ulit",
-    "checking": "Tsine-check…"
+    "checking": "Tinitingnan…"
   },
   "copyRow": {
     "copied": "Nakopya",
@@ -125,7 +125,7 @@
     "keptOnThisComputerAnd": "Nakatabi sa computer na ito at sa server, nababasa lang ng mga administrator nila. Hindi na ipapakita ulit pagka-save."
   },
   "title": {
-    "websiteDownloadsDiscord": "Website, download at Discord"
+    "websiteDownloadsDiscord": "Website, downloads at Discord"
   },
   "secretShow": {
     "token": "Ipakita ang tunnel token",

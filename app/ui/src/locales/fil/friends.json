@@ -97,7 +97,7 @@
   "direct": {
     "open": "Buksan ang port sa router mo",
     "openInfo": "Direktang kumokonekta ang barkada sa computer mo, kaya pinakamababa ang ping. Kailangang naka-on ang UPnP sa router mo, at hindi gagana kung iisang address ang hinahati ng internet provider mo sa mga customer.",
-    "note": "Pinapadala ng Loner-Strike sa router mo ang game traffic papunta sa computer na ito (UPnP), at isinasara ulit kapag huminto o umalis ka.",
+    "note": "Pinapakiusapan ng Loner-Strike ang router mo na ipadala ang game traffic sa computer na ito (UPnP), at isinasara ulit ito kapag huminto o umalis ka.",
     "elsewhereServer": "Bukas ngayon ang Direkta para sa port {{port}}. Kapag sinimulan dito, ililipat ito sa server na ito.",
     "elsewhereGame": "Bukas ngayon ang Direkta para sa port {{port}}. Kapag sinimulan dito, ililipat ito sa game na ito.",
     "stop": "Ihinto",
@@ -161,7 +161,7 @@
     "title": "Server mo",
     "name": "Pangalan ng server",
     "nameInfo": "Lumalabas sa server browser at sa scoreboard.",
-    "namePlaceholder": "Hal. Biyernes ng gabi frags",
+    "namePlaceholder": "Hal. Friday night frags",
     "pw": "Password sa pagsali",
     "pwInfo": "Kailangan ito ng lahat ng sasali, kahit paano sila kumonekta. Kasama ito sa invite message.",
     "pwPlaceholder": "Walang password",
