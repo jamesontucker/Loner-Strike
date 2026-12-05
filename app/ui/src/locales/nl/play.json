@@ -5,7 +5,7 @@
     "note": "Elke modus onthoudt zijn eigen instellingen. Op elke tegel staat hoe goed bots de modus <nowrap>spelen.</nowrap>",
     "getMore": "Meer modi halen",
     "pick": "Kies een modus",
-    "community": "Meer modi uit de community →"
+    "community": "Meer modi uit Community →"
   },
   "launch": {
     "opening": "{{game}} wordt geopend…",
@@ -21,8 +21,8 @@
     "restartPlay": "{{game}} herstarten en {{map}} spelen",
     "playMode": "{{mode}} spelen op {{map}}",
     "play": "{{map}} spelen",
-    "restartingShort": "Herstart…",
-    "startingShort": "Start…"
+    "restartingShort": "Bezig met herstarten…",
+    "startingShort": "Bezig met starten…"
   },
   "notSetUp": {
     "title": "Nog niet ingesteld",
@@ -57,13 +57,13 @@
     "modeFailedInfo": "Als je nu start, gebruikt het spel de laatste modus en instellingen.",
     "modesFailed": "Kon de modi niet laden",
     "retry": "Opnieuw proberen",
-    "loadingModes": "Modi laden…",
+    "loadingModes": "Modi worden geladen…",
     "modeInfo": "De modus waarin het spel start. Elke modus onthoudt zijn eigen instellingen, en eenmaal in het spel kun je wisselen.",
     "map": "Map",
     "mapInfo": "Recent gespeelde maps en favorieten staan bovenaan, daarna maps die voor deze modus zijn gemaakt. Open de lijst en typ om te zoeken.",
     "timeLimit": "Tijdslimiet",
     "timeLimitInfo": "Hoelang een map duurt voor de volgende komt. Met “Geen” speel je door tot je zelf wisselt.",
-    "asMode": "Zoals de modus het heeft",
+    "asMode": "Standaard van de modus",
     "none": "Geen",
     "noBots": "Geen",
     "minutes": "{{n}} min",
@@ -96,7 +96,7 @@
     "presetsNote": "Eén klik stelt de modus, de instellingen en de bots in.",
     "presetAsk": "“{{name}}” spelen? Dit zet de instellingen van die modus terug naar de preset.",
     "playIt": "Spelen",
-    "loadingPreset": "Preset “{{name}}” laden…",
+    "loadingPreset": "Preset “{{name}}” wordt geladen…",
     "gameMode": "Spelmodus",
     "reloads": "Wisselen laadt de map opnieuw.",
     "changeMapAsk": "Map wisselen naar {{map}}? Iedereen die speelt gaat mee.",
@@ -126,7 +126,7 @@
     "keepMayNotSuit": "{{map}} houden (past misschien niet bij deze modus)",
     "whichMaps": "Welke maps",
     "finding": "Bezig met zoeken naar maps voor deze modus…",
-    "noneForMode": "Er lijken nog geen maps voor deze modus gemaakt, dus hier zijn alle maps.",
+    "noneForMode": "Er lijken nog geen maps voor deze modus te zijn, dus hier zijn alle maps.",
     "noMatch": "Geen map gevonden voor “{{q}}”.",
     "changeTo": "Wisselen naar {{map}}",
     "changeToAny": "Naar een map wisselen"

@@ -19,7 +19,7 @@
     "hns": "T's verstoppen zich, CT's zoeken met messen",
     "paintball": "Eén hit en je ligt eruit, terug als je killer eruit ligt",
     "kreedz": "Solo klimmen: timer, checkpoints, top 15",
-    "deathrun": "Eén valactivator, de rest rent het parcours",
+    "deathrun": "Eén speler bedient de vallen, de rest rent door het parcours",
     "jailbreak": "Gevangenen en bewakers: bevelen van de warden, rebellen, last requests",
     "fun": "Funmaps: de eigen knoppen, teleports, arena's en wapens van de map",
     "basebuilder": "Bouw een basis, overleef de zombies",
@@ -28,7 +28,7 @@
     "ze": "Mensen rennen naar de uitgang, zombies jagen op ze",
     "race": "Kart- en racemaps: naar de finish of rondjes, de finishvolgorde op de HUD",
     "shero": "Level omhoog en kies superhelden; XP blijft bewaard",
-    "laststand": "Houd de basis tegen golven wezens",
+    "laststand": "Verdedig de basis tegen golven wezens",
     "br": "Loot, overleef de krimpende zone, blijf als laatste over",
     "br_duo": "Battle Royale in duo's: ga je neer, dan helpt je partner je overeind",
     "br_squads": "Battle Royale in squads van vier: vorm een team in de lobby"
@@ -86,7 +86,7 @@
     },
     "parachute": {
       "name": "Parachute",
-      "desc": "Houd springen ingedrukt tijdens het vallen"
+      "desc": "Houd de springtoets ingedrukt tijdens het vallen"
     },
     "roundmusic": {
       "name": "Rondemuziek",

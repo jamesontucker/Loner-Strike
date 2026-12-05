@@ -6,9 +6,9 @@
   "akaMore_other": "Speelde ook als {{names}} en nog {{count}} andere.",
   "all": {
     "heal": "Iedereen healen",
-    "healing": "Iedereen wordt gehealed…",
-    "respawn": "Doden respawnen",
-    "respawning": "De doden worden gerespawnd…",
+    "healing": "Iedereen wordt geheald…",
+    "respawn": "Dode spelers respawnen",
+    "respawning": "Dode spelers worden gerespawnd…",
     "swap": "Teams wisselen",
     "swapAsk": "Iedereen naar het andere team? De ronde begint opnieuw.",
     "swapping": "Teams worden gewisseld…"
@@ -27,10 +27,10 @@
     "forever": "{{name}} permanent bannen? De speler wordt nu gekickt. {{more}}"
   },
   "banned": {
-    "hour": "{{name}} is 1 uur gebannd",
-    "day": "{{name}} is 1 dag gebannd",
-    "week": "{{name}} is 1 week gebannd",
-    "forever": "{{name}} is permanent gebannd"
+    "hour": "{{name}} is 1 uur gebannen",
+    "day": "{{name}} is 1 dag gebannen",
+    "week": "{{name}} is 1 week gebannen",
+    "forever": "{{name}} is permanent gebannen"
   },
   "banNote": {
     "lift": "Een admin of de eigenaar kan de ban opheffen bij “Moderatie > Bans”.",
@@ -42,13 +42,13 @@
   "busy": {
     "god": "Godmode wordt omgezet voor {{name}}…",
     "noclip": "Noclip wordt omgezet voor {{name}}…",
-    "heal": "{{name}} wordt gehealed…",
+    "heal": "{{name}} wordt geheald…",
     "money": "$16,000 wordt aan {{name}} gegeven…",
     "respawn": "{{name}} wordt gerespawnd…",
     "team": "Team van {{name}} wordt gewisseld…",
     "weapon": "Wapen wordt aan {{name}} gegeven…",
     "bring": "{{name}} wordt gehaald…",
-    "goTo": "Bezig met gaan naar {{name}}…",
+    "goTo": "Onderweg naar {{name}}…",
     "freeze": "{{name}} wordt bevroren…",
     "unfreeze": "{{name}} wordt ontdooid…",
     "slap": "{{name}} wordt geslapt…",
@@ -65,7 +65,7 @@
   "giving": "Bezig met geven…",
   "godMode": "Godmode",
   "godModeOff": "Godmode uit",
-  "going": "Bezig met gaan…",
+  "going": "Onderweg…",
   "healing": "Bezig met healen…",
   "health": "Health",
   "info": "Info",
@@ -87,7 +87,7 @@
   "kickReasonNote": "Dit zien ze bij het vertrekken",
   "kicking": "Bezig met kicken…",
   "killsDeaths": "Kills en deaths",
-  "loadingRoles": "Rollen laden…",
+  "loadingRoles": "Rollen worden geladen…",
   "makeAdmin": "Admin maken",
   "makeAdminAsk": "{{name}} admin maken? Admins kunnen kicken, bannen, slayen en van map wisselen.",
   "menu": {
@@ -114,13 +114,13 @@
     "map": "Chat muten voor deze map",
     "mapDone": "{{name}} kan niet chatten tot deze map voorbij is",
     "hourDone": "{{name}} kan een uur niet chatten",
-    "busy": "{{name}} wordt gemute…"
+    "busy": "{{name}} wordt gemutet…"
   },
   "muting": "Bezig met muten…",
   "name": "Naam",
   "noSteamId": {
-    "bot": "Bots hebben geen SteamID, dus ze kunnen niet worden gebannd, gemute of een rol krijgen.",
-    "lan": "Geen SteamID (wordt getoond als STEAM_ID_LAN), dus deze speler kan niet worden gebannd, gemute of een rol krijgen. Spelers die via Steam joinen hebben er wel een."
+    "bot": "Bots hebben geen SteamID, dus ze kunnen niet worden gebannen, gemutet of een rol krijgen.",
+    "lan": "Geen SteamID (wordt getoond als STEAM_ID_LAN), dus deze speler kan niet worden gebannen, gemutet of een rol krijgen. Spelers die via Steam joinen hebben er wel een."
   },
   "noVisits": "Geen eerdere bezoeken bekend.",
   "nobodyYet": "Nog niemand",
@@ -168,7 +168,7 @@
   "weapon": "Wapen",
   "weapons": {
     "armor": "Kevlar en helm",
-    "autoShotgun": "Automatisch shotgun",
+    "autoShotgun": "Automatische shotgun",
     "deagle": "Desert Eagle",
     "elites": "Dual Elites",
     "grenades": "Granatenpakket"
@@ -189,7 +189,7 @@
   "copySteamIdFailed": "Kopiëren lukte niet. De SteamID is {{steamid}}",
   "kickedName": "Gekickt: {{name}}",
   "kickingName": "{{name}} wordt gekickt…",
-  "banningName": "{{name}} wordt gebannd…",
+  "banningName": "{{name}} wordt gebannen…",
   "banName": "{{name}} bannen",
   "givingWeapon": "{{weapon}} wordt aan {{name}} gegeven…",
   "aWeapon": "een wapen",

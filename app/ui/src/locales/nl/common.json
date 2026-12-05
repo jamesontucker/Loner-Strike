@@ -63,7 +63,7 @@
   "note": "Notitie",
   "original": "Origineel",
   "pageFailed": {
-    "title": "Deze pagina is niet geladen",
+    "title": "Deze pagina kon niet worden geladen",
     "text": "Loner-Strike is misschien bijgewerkt sinds deze pagina werd geopend, of de verbinding is weggevallen."
   },
   "pickedHint": "Geselecteerde hint",
@@ -116,7 +116,7 @@
     "undo": "Ongedaan maken",
     "undone": "Ongedaan gemaakt.",
     "dismiss": "Sluiten",
-    "undoSave": "Die opslag ongedaan maken?"
+    "undoSave": "Opslaan ongedaan maken?"
   },
   "undo": "Ongedaan maken",
   "undoChanges": "Wijzigingen ongedaan maken",
@@ -135,7 +135,7 @@
     "min": "{{n}} min",
     "minSec": "{{min}} min {{sec}} s",
     "hMin": "{{h}} u {{min}} min",
-    "hAgo": "{{n}} u geleden",
+    "hAgo": "{{n}} uur geleden",
     "dAgo": "{{n}} d geleden",
     "h": "{{n}} u"
   },

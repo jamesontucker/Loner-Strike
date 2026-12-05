@@ -97,7 +97,7 @@
   "removedName": "Verwijderd: {{name}}",
   "removingName": "{{name}} wordt verwijderd…",
   "savingName": "{{name}} wordt opgeslagen…",
-  "downloadingPercent": "Bezig met downloaden {{percent}}%",
+  "downloadingPercent": "Downloaden… {{percent}}%",
   "searchWhat": "{{what}} zoeken",
   "stopName": "{{name}} stoppen",
   "playName": "{{name}} afspelen",

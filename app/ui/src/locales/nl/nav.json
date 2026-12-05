@@ -63,12 +63,12 @@
     "latest": "Je hebt de nieuwste versie.",
     "checking": "Bezig met zoeken naar updates…",
     "didntInstall": "De update is niet geïnstalleerd.",
-    "installedRestarting": "Geïnstalleerd. Herstart…",
+    "installedRestarting": "Geïnstalleerd. Bezig met herstarten…",
     "installingVersion": "Loner-Strike {{version}} wordt geïnstalleerd…",
     "out": "Loner-Strike {{version}} is uit",
     "details": "Details",
     "install": "Installeren",
-    "restarting": "Herstart…",
+    "restarting": "Bezig met herstarten…",
     "installing": "Bezig met installeren…",
     "hide": "Verbergen tot de volgende update"
   },
@@ -155,9 +155,9 @@
   },
   "uptime": {
     "justStarted": "net gestart",
-    "min": "draait {{m}} min",
-    "hours": "draait {{h}} u {{m}} min",
-    "days": "draait {{d}} d {{h}} u"
+    "min": "draait al {{m}} min",
+    "hours": "draait al {{h}} u {{m}} min",
+    "days": "draait al {{d}} d {{h}} u"
   },
   "where": {
     "server": "Server: <b>{{name}}</b>",

@@ -120,7 +120,7 @@
     },
     "event~player_joined": {
       "title": "Speler gejoind",
-      "help": "Wordt uitgevoerd als een speler (of bot) de server gejoind is.",
+      "help": "Wordt uitgevoerd als een speler (of bot) de server gejoind heeft.",
       "more": "Wordt één keer uitgevoerd als iemand (of een bot) gejoind is, voordat die een team kiest. Variabelen per speler beginnen hier opnieuw.",
       "example": "“Speler gejoind” schrijft wat hij levert naar de serverconsole.",
       "out": {
@@ -379,9 +379,9 @@
       }
     },
     "comp~on_loot": {
-      "title": "Krat geopend",
+      "title": "Kist geopend",
       "help": "Een speler heeft een lootcontainer geopend.",
-      "example": "“Krat geopend” schrijft wat hij levert naar de serverconsole.",
+      "example": "“Kist geopend” schrijft wat hij levert naar de serverconsole.",
       "out": {
         "then": {
           "help": "Gaat verder als hij klaar is."
@@ -1033,8 +1033,8 @@
     },
     "timer~repeat": {
       "title": "Herhalen",
-      "help": "Voert “Elke keer” om de paar seconden uit, een aantal keren (0: tot de ronde eindigt). Gaat daarna meteen verder.",
-      "more": "Voert “Elke keer” om de zoveel seconden uit, “Aantal keren” keer (0: tot de ronde eindigt of je hem stopt). Gaat daarna direct verder.",
+      "help": "Voert “Elke keer” om de paar seconden uit, een aantal keren (0: tot de ronde eindigt). “Dan” wordt meteen uitgevoerd (niet pas na de herhalingen).",
+      "more": "Voert “Elke keer” om de zoveel seconden uit, “Aantal keren” keer (0: tot de ronde eindigt of je hem stopt). “Dan” wordt direct uitgevoerd.",
       "cost": "Een kort interval met veel na “Elke keer” is de meest voorkomende reden dat een modus zwaar wordt. Een halve seconde of meer is meestal ruim genoeg.",
       "example": "Als een ronde start, wordt “Herhalen” uitgevoerd.",
       "in": {
@@ -1042,8 +1042,8 @@
           "help": "Voert deze node uit."
         },
         "every": {
-          "label": "Elke (s)",
-          "help": "Elke (s): een getal. Laat leeg om de instelling te gebruiken."
+          "label": "Interval (s)",
+          "help": "Interval (s): een getal. Laat leeg om de instelling te gebruiken."
         }
       },
       "out": {
@@ -1061,7 +1061,7 @@
       },
       "params": {
         "every": {
-          "label": "Elke (seconden)",
+          "label": "Interval (seconden)",
           "help": "Een getal van 0,1 tot 3600. Een verbinding in de pin met dezelfde naam gaat voor."
         },
         "times": {
@@ -1572,7 +1572,7 @@
             "ls_respawn_point": "Respawnpunt",
             "ls_shop": "Shop (een toonbank, items=Naam|prijs|geven|wat;...)",
             "ls_perk_machine": "Perkmachine",
-            "ls_upgrade_bench": "Upgradebank",
+            "ls_upgrade_bench": "Upgradetafel",
             "ls_mystery_box": "Mystery box",
             "ls_npc": "NPC (model=barney name=... behavior=stand)",
             "ls_interactable": "Interactief object (prompt=... once=1)"
@@ -1602,7 +1602,7 @@
           "help": "Een getal van 16 tot 1024."
         },
         "retry_every": {
-          "label": "Opnieuw proberen elke (seconden)",
+          "label": "Interval tussen pogingen (seconden)",
           "help": "Een getal van 0,1 tot 60."
         },
         "retry_tries": {
@@ -1694,9 +1694,9 @@
       }
     },
     "comp~crate_open": {
-      "title": "Krat openen",
+      "title": "Kist openen",
       "help": "Opent een lootcontainer voor een speler.",
-      "example": "Als een speler spawnt, wordt “Krat openen” uitgevoerd.",
+      "example": "Als een speler spawnt, wordt “Kist openen” uitgevoerd.",
       "in": {
         "exec": {
           "help": "Voert deze node uit."
@@ -1904,9 +1904,9 @@
       }
     },
     "comp~zone_skip": {
-      "title": "Nu volgende zonefase",
+      "title": "Volgende zonefase starten",
       "help": "Een krimpende zone gaat nu naar zijn volgende fase.",
-      "example": "Als een ronde start, wordt “Nu volgende zonefase” uitgevoerd.",
+      "example": "Als een ronde start, wordt “Volgende zonefase starten” uitgevoerd.",
       "in": {
         "exec": {
           "help": "Voert deze node uit."
@@ -2090,13 +2090,13 @@
           "help": "Een getal van 0 tot 100000. Een verbinding in de pin met dezelfde naam gaat voor."
         },
         "tier": {
-          "label": "Niveau (uiterlijk en woede; 0 geen)",
-          "help": "Kies er een: Geen, Niveau 1, Niveau 2, Niveau 3.",
+          "label": "Tier (uiterlijk en woede; 0 geen)",
+          "help": "Kies er een: Geen, Tier 1, Tier 2, Tier 3.",
           "choices": {
             "0": "Geen",
-            "1": "Niveau 1",
-            "2": "Niveau 2",
-            "3": "Niveau 3"
+            "1": "Tier 1",
+            "2": "Tier 2",
+            "3": "Tier 3"
           }
         },
         "pay": {
@@ -2119,7 +2119,7 @@
           "help": "Een getal van 16 tot 1024."
         },
         "retry_every": {
-          "label": "Opnieuw proberen elke (seconden)",
+          "label": "Interval tussen pogingen (seconden)",
           "help": "Een getal van 0,1 tot 60."
         },
         "retry_tries": {
@@ -2139,7 +2139,7 @@
     "event~player_hurt": {
       "title": "Speler gewond",
       "help": "Wordt uitgevoerd als een speler schade krijgt, met de health die eraf ging (geblokkeerde schade telt niet). “Trefferpositie”: waar een kogel of het mes raakte (anders het midden van het slachtoffer); “Richting”: welke kant de treffer op ging (vanaf de aanvaller). Gebruik “Transform ophalen” op “Slachtoffer”/“Aanvaller” voor waar ze stonden.",
-      "more": "Wordt uitgevoerd nadat de schade is toegebracht, met wat er echt af ging: niets als het geblokkeerd werd, minder als de armor een deel opving. Gebruik “Speler krijgt zo schade” om de schade te veranderen voordat die aankomt.",
+      "more": "Wordt uitgevoerd nadat de schade is toegebracht, met wat er echt af ging: niets als het geblokkeerd werd, minder als de armor een deel opving. Gebruik “Vóór schade aan speler” om de schade te veranderen voordat die aankomt.",
       "cost": "Wordt bij elke treffer uitgevoerd, in een vuurgevecht vaak vele keren per seconde. Houd wat erna komt klein.",
       "example": "“Speler gewond” schrijft wat hij levert naar de serverconsole.",
       "out": {
@@ -2342,7 +2342,7 @@
         },
         "index": {
           "label": "Index",
-          "help": "Hoeveel spelers er voor deze kwamen (0 voor de eerste)."
+          "help": "Hoeveel spelers er vóór deze kwamen (0 voor de eerste)."
         },
         "then": {
           "label": "Dan",
@@ -2400,7 +2400,7 @@
         },
         "index": {
           "label": "Index",
-          "help": "Hoeveel entity's er voor deze kwamen (0 voor de eerste)."
+          "help": "Hoeveel entity's er vóór deze kwamen (0 voor de eerste)."
         },
         "then": {
           "label": "Dan",
@@ -3134,19 +3134,19 @@
       "params": {
         "cvar": {
           "label": "Instelling",
-          "help": "Kies er een: Free for all (1 aan), Friendly fire (1 aan), Zwaartekracht (800 normaal), Kooptijd (minuten), Startgeld, Controle in de lucht (10 normaal), Rondetijd (minuten, volgende ronde), Freezetime (seconden, volgende ronde), Rondes eindigen alleen als de modus het zegt (1 aan), Teambalans (1 aan), Max. spelers meer dan het andere team (0 onbeperkt), Bom voor de Terroristen (1 aan) en nog 2.",
+          "help": "Kies er een: Free for all (1 aan), Friendly fire (1 aan), Zwaartekracht (800 normaal), Kooptijd (minuten), Startgeld, Air control (10 normaal), Rondetijd (minuten, volgende ronde), Freezetime (seconden, volgende ronde), Rondes eindigen alleen als de modus het zegt (1 aan), Teambalans (1 aan), Max. verschil in spelers tussen de teams (0 onbeperkt), Bom voor de Terroristen (1 aan) en nog 2.",
           "choices": {
             "mp_freeforall": "Free for all (1 aan)",
             "mp_friendlyfire": "Friendly fire (1 aan)",
             "sv_gravity": "Zwaartekracht (800 normaal)",
             "mp_buytime": "Kooptijd (minuten)",
             "mp_startmoney": "Startgeld",
-            "sv_airaccelerate": "Controle in de lucht (10 normaal)",
+            "sv_airaccelerate": "Air control (10 normaal)",
             "mp_roundtime": "Rondetijd (minuten, volgende ronde)",
             "mp_freezetime": "Freezetime (seconden, volgende ronde)",
             "mp_round_infinite": "Rondes eindigen alleen als de modus het zegt (1 aan)",
             "mp_autoteambalance": "Teambalans (1 aan)",
-            "mp_limitteams": "Max. spelers meer dan het andere team (0 onbeperkt)",
+            "mp_limitteams": "Max. verschil in spelers tussen de teams (0 onbeperkt)",
             "mp_give_player_c4": "Bom voor de Terroristen (1 aan)",
             "ls_down_finish": "Neergeschoten spelers kunnen door vijanden afgemaakt worden (1 aan; componenten)",
             "ls_down_hp": "Health van een neergeschoten speler zodra die afgemaakt kan worden (componenten)"
@@ -3274,13 +3274,13 @@
       "params": {
         "perk": {
           "label": "Perk",
-          "help": "Kies er een: Taai (+50% health), Snelle handen (herladen, wisselen), Double tap (+25% schade), Snelle revive, Lichte voeten (+10% snelheid).",
+          "help": "Kies er een: Taai (+50% health), Snelle handen (herladen, wisselen), Double tap (+25% schade), Quick revive, Lichtvoetig (+10% snelheid).",
           "choices": {
             "tough": "Taai (+50% health)",
             "hands": "Snelle handen (herladen, wisselen)",
             "doubletap": "Double tap (+25% schade)",
-            "revive": "Snelle revive",
-            "feet": "Lichte voeten (+10% snelheid)"
+            "revive": "Quick revive",
+            "feet": "Lichtvoetig (+10% snelheid)"
           }
         }
       }
@@ -3310,13 +3310,13 @@
       "params": {
         "perk": {
           "label": "Perk",
-          "help": "Kies er een: Taai (+50% health), Snelle handen (herladen, wisselen), Double tap (+25% schade), Snelle revive, Lichte voeten (+10% snelheid).",
+          "help": "Kies er een: Taai (+50% health), Snelle handen (herladen, wisselen), Double tap (+25% schade), Quick revive, Lichtvoetig (+10% snelheid).",
           "choices": {
             "tough": "Taai (+50% health)",
             "hands": "Snelle handen (herladen, wisselen)",
             "doubletap": "Double tap (+25% schade)",
-            "revive": "Snelle revive",
-            "feet": "Lichte voeten (+10% snelheid)"
+            "revive": "Quick revive",
+            "feet": "Lichtvoetig (+10% snelheid)"
           }
         }
       }
@@ -3340,13 +3340,13 @@
       "params": {
         "perk": {
           "label": "Perk",
-          "help": "Kies er een: Taai (+50% health), Snelle handen (herladen, wisselen), Double tap (+25% schade), Snelle revive, Lichte voeten (+10% snelheid).",
+          "help": "Kies er een: Taai (+50% health), Snelle handen (herladen, wisselen), Double tap (+25% schade), Quick revive, Lichtvoetig (+10% snelheid).",
           "choices": {
             "tough": "Taai (+50% health)",
             "hands": "Snelle handen (herladen, wisselen)",
             "doubletap": "Double tap (+25% schade)",
-            "revive": "Snelle revive",
-            "feet": "Lichte voeten (+10% snelheid)"
+            "revive": "Quick revive",
+            "feet": "Lichtvoetig (+10% snelheid)"
           }
         }
       }
@@ -3387,7 +3387,7 @@
     },
     "up~bench": {
       "title": "Wapen upgraden",
-      "help": "Upgradet het wapen in de hand van de speler tegen de prijzen van de upgradebank (of 5000 / 9000).",
+      "help": "Upgradet het wapen in de hand van de speler tegen de prijzen van de upgradetafel (of 5000 / 9000).",
       "example": "Als een speler spawnt, wordt “Wapen upgraden” uitgevoerd.",
       "in": {
         "exec": {
@@ -3592,7 +3592,7 @@
     },
     "kd~enable": {
       "title": "Down-systeem aan",
-      "help": "Aan: een treffer die een speler (van een team, of iedereen) zou doden, schiet hem in plaats daarvan neer: hij kruipt en bloedt in een aantal seconden dood; een teamgenoot (een squadgenoot, met squads) die 4 s USE ingedrukt houdt, helpt hem overeind met 50 health. Uit: niemand gaat nog nieuw neer.",
+      "help": "Aan: een treffer die een speler (van een team, of iedereen) zou doden, schiet hem in plaats daarvan neer: hij kruipt en bloedt in een aantal seconden dood; een teamgenoot (een squadgenoot, met squads) die 4 s USE ingedrukt houdt, helpt hem overeind met 50 health. Uit: er gaat niemand meer neer (wie al down is, blijft down).",
       "example": "Als een ronde start, wordt “Down-systeem aan” uitgevoerd.",
       "in": {
         "exec": {
@@ -3646,9 +3646,9 @@
       }
     },
     "kd~left": {
-      "title": "Doodbloeden over",
+      "title": "Tijd tot doodbloeden",
       "help": "Seconden die een neergeschoten speler nog heeft (0 als die niet down is).",
-      "example": "Als een speler spawnt, wordt “Doodbloeden over” gelezen en naar de serverconsole geschreven.",
+      "example": "Als een speler spawnt, wordt “Tijd tot doodbloeden” gelezen en naar de serverconsole geschreven.",
       "in": {
         "player": {
           "label": "Speler",
@@ -3724,7 +3724,7 @@
     },
     "kd~on_up": {
       "title": "Opgestaan",
-      "help": "Een neergeschoten speler staat weer (“Door”: wie hielp; de speler zelf bij Snelle revive; niemand als de modus het deed).",
+      "help": "Een neergeschoten speler staat weer (“Door”: wie hielp; de speler zelf bij Quick revive; niemand als de modus het deed).",
       "example": "“Opgestaan” schrijft wat hij levert naar de serverconsole.",
       "out": {
         "then": {
@@ -4255,7 +4255,7 @@
           "help": "Een getal van 16 tot 1024."
         },
         "retry_every": {
-          "label": "Opnieuw proberen elke (seconden)",
+          "label": "Interval tussen pogingen (seconden)",
           "help": "Een getal van 0,1 tot 60."
         },
         "retry_tries": {
@@ -4383,7 +4383,7 @@
           "help": "Een getal van 16 tot 1024."
         },
         "retry_every": {
-          "label": "Opnieuw proberen elke (seconden)",
+          "label": "Interval tussen pogingen (seconden)",
           "help": "Een getal van 0,1 tot 60."
         },
         "retry_tries": {
@@ -4478,8 +4478,8 @@
           "help": "Trefferpositie: een positie of richting (X, Y, Z)."
         },
         "hit_normal": {
-          "label": "Trefnormaal",
-          "help": "Trefnormaal: een positie of richting (X, Y, Z)."
+          "label": "Treffernormaal",
+          "help": "Treffernormaal: een positie of richting (X, Y, Z)."
         },
         "hit_player": {
           "label": "Geraakte speler",
@@ -4548,7 +4548,7 @@
           "help": "Een getal van 0,1 tot 60."
         },
         "bounce": {
-          "label": "Stuiteren",
+          "label": "Aantal stuiters",
           "help": "Een getal van 0 tot 10."
         },
         "damage": {
@@ -4595,7 +4595,7 @@
           "help": "Een getal van 16 tot 1024."
         },
         "retry_every": {
-          "label": "Opnieuw proberen elke (seconden)",
+          "label": "Interval tussen pogingen (seconden)",
           "help": "Een getal van 0,1 tot 60."
         },
         "retry_tries": {
@@ -4706,9 +4706,9 @@
       }
     },
     "br~heal_give": {
-      "title": "Genezingsitem geven",
-      "help": "Geeft een speler verband (+15 tot 75), medkits (volle health) of drankjes (+40 in 10 s), tot het maximum dat hij kan dragen.",
-      "example": "Als een speler spawnt, wordt “Genezingsitem geven” uitgevoerd.",
+      "title": "Heelitem geven",
+      "help": "Geeft een speler verband (+15 tot 75), medkits (volle health) of energydranks (+40 in 10 s), tot het maximum dat hij kan dragen.",
+      "example": "Als een speler spawnt, wordt “Heelitem geven” uitgevoerd.",
       "in": {
         "exec": {
           "help": "Voert deze node uit."
@@ -4730,11 +4730,11 @@
       "params": {
         "kind": {
           "label": "Item",
-          "help": "Kies er een: Verband, Medkit, Drankje.",
+          "help": "Kies er een: Verband, Medkit, Energydrank.",
           "choices": {
             "bandage": "Verband",
             "medkit": "Medkit",
-            "drink": "Drankje"
+            "drink": "Energydrank"
           }
         },
         "n": {
@@ -4744,9 +4744,9 @@
       }
     },
     "br~heal_count": {
-      "title": "Genezingsitems",
-      "help": "Hoeveel genezingsitems een speler bij zich heeft.",
-      "example": "Als een speler spawnt, wordt “Genezingsitems” gelezen en naar de serverconsole geschreven.",
+      "title": "Heelitems",
+      "help": "Hoeveel heelitems een speler bij zich heeft.",
+      "example": "Als een speler spawnt, wordt “Heelitems” gelezen en naar de serverconsole geschreven.",
       "in": {
         "player": {
           "label": "Speler",
@@ -4804,9 +4804,9 @@
       }
     },
     "br~crate": {
-      "title": "Krat maken",
-      "help": "Maakt een krat bij een entity met deze items (loot-items: ak47@30@60 bandage:2 vest2).",
-      "example": "Als een ronde start, wordt “Krat maken” uitgevoerd en het resultaat afgedrukt.",
+      "title": "Kist maken",
+      "help": "Maakt een kist bij een entity met deze items (loot-items: ak47@30@60 bandage:2 vest2).",
+      "example": "Als een ronde start, wordt “Kist maken” uitgevoerd en het resultaat afgedrukt.",
       "in": {
         "exec": {
           "help": "Voert deze node uit."
@@ -4821,8 +4821,8 @@
           "help": "Gaat verder als hij klaar is."
         },
         "out": {
-          "label": "Krat",
-          "help": "Krat: een entity (een ding in de map)."
+          "label": "Kist",
+          "help": "Kist: een entity (een ding in de map)."
         }
       },
       "params": {
@@ -4863,7 +4863,7 @@
     },
     "br~hud": {
       "title": "Match-HUD",
-      "help": "Zet de match-HUD aan of uit (spelers over, kills, de timer van de zone, armor, genezingsitems, de killfeed en de squad).",
+      "help": "Zet de match-HUD aan of uit (spelers over, kills, de timer van de zone, armor, heelitems, de killfeed en de squad).",
       "example": "Als een ronde start, wordt “Match-HUD” uitgevoerd.",
       "in": {
         "exec": {
@@ -4988,7 +4988,7 @@
     },
     "br~lobby": {
       "title": "Squadlobby",
-      "help": "Een lobby van een aantal seconden waarin mensen teams vormen (zeg /squad); daarna worden de squads aangevuld (“Lobby afgelopen”). 0: nu aanvullen.",
+      "help": "Een lobby van een aantal seconden waarin mensen teams vormen (typ /squad); daarna worden de squads aangevuld (“Lobby afgelopen”). 0: nu aanvullen.",
       "example": "Als een ronde start, wordt “Squadlobby” uitgevoerd.",
       "in": {
         "exec": {
@@ -5180,9 +5180,9 @@
       }
     },
     "wave~tiers": {
-      "title": "Wezenniveaus",
-      "help": "Niveaus aan (geel vanaf ronde 15, roodoranje vanaf 20) of uit.",
-      "example": "Als een ronde start, wordt “Wezenniveaus” uitgevoerd.",
+      "title": "Wezentiers",
+      "help": "Tiers aan (geel vanaf ronde 15, roodoranje vanaf 20) of uit.",
+      "example": "Als een ronde start, wordt “Wezentiers” uitgevoerd.",
       "in": {
         "exec": {
           "help": "Voert deze node uit."
@@ -5906,7 +5906,7 @@
     },
     "world~friendly_fire": {
       "title": "Friendly fire",
-      "help": "Kunnen teamgenoten elkaar schade doen? (mp_friendlyfire)",
+      "help": "Kunnen teamgenoten elkaar raken? (mp_friendlyfire)",
       "example": "Als een ronde start, wordt “Friendly fire” gelezen en naar de serverconsole geschreven.",
       "out": {
         "out": {
@@ -5917,7 +5917,7 @@
     },
     "world~set_friendly_fire": {
       "title": "Friendly fire instellen",
-      "help": "Laat teamgenoten elkaar schade doen (aan) of niet (uit). (mp_friendlyfire)",
+      "help": "Laat teamgenoten elkaar wel (aan) of niet (uit) raken. (mp_friendlyfire)",
       "example": "Als een ronde start, wordt “Friendly fire instellen” uitgevoerd.",
       "in": {
         "exec": {
@@ -6821,9 +6821,9 @@
       }
     },
     "player~fade": {
-      "title": "Scherm vervagen",
+      "title": "Scherm inkleuren",
       "help": "Vult het scherm van de speler een paar seconden met een kleur (wit: verblind).",
-      "example": "Als een speler spawnt, wordt “Scherm vervagen” uitgevoerd.",
+      "example": "Als een speler spawnt, wordt “Scherm inkleuren” uitgevoerd.",
       "in": {
         "exec": {
           "help": "Voert deze node uit."
@@ -6894,7 +6894,7 @@
     },
     "player~godmode": {
       "title": "Godmode",
-      "help": "Niets kan de speler schade doen (of weer normaal).",
+      "help": "Niets kan de speler pijn doen (of weer normaal).",
       "example": "Als een speler spawnt, wordt “Godmode” uitgevoerd.",
       "in": {
         "exec": {
@@ -7279,9 +7279,9 @@
       }
     },
     "player~gag": {
-      "title": "Chat blokkeren",
+      "title": "Chat gaggen",
       "help": "De chat van de speler wordt een aantal seconden niet getoond (0: tot de map afloopt).",
-      "example": "Als een speler spawnt, wordt “Chat blokkeren” uitgevoerd.",
+      "example": "Als een speler spawnt, wordt “Chat gaggen” uitgevoerd.",
       "in": {
         "exec": {
           "help": "Voert deze node uit."
@@ -7422,7 +7422,7 @@
     },
     "ent~spawn_prop": {
       "title": "Prop spawnen",
-      "help": "Een model (models/...mdl, geladen met de map) op de plek van een entity; solide of niet. Als de plek geblokkeerd is (Unreals Spawn Collision Handling): “Altijd spawnen, botsingen negeren” (Unreals Always Spawn: kan vast komen te zitten); “Plek in de buurt proberen, maar altijd spawnen” (Adjust If Possible But Always Spawn); “Plek in de buurt proberen, niet spawnen als het nog geblokkeerd is” (Adjust If Possible But Don't Spawn If Colliding); “Niet spawnen als het geblokkeerd is” (Do Not Spawn); of “Elke N seconden opnieuw proberen, tot M pogingen” (0: tot het vrij is). In de buurt betekent binnen “Max. afstand”; “Verplaatst” zegt of er verplaatst is. Uitgangen: “Dan” gaat meteen verder; “Gespawnd” zodra het ding bestaat, “Mislukt” zodra het opgegeven wordt (met opnieuw proberen kunnen die later komen); “Entity”, “Gelukt”, “Verplaatst” en “Reden van mislukken” (geblokkeerd, geen entityslots meer, limiet bereikt, bestand ontbreekt, pogingen op, ongeldige invoer) laten je een alternatief proberen, zoals een andere plek. Waar: “Bij entity” (op die plek, verschoven met “Lokale offset” langs de eigen richtingen vooruit, rechts en omhoog; kijkt dezelfde kant op als de entity als “Kijkrichting van ‘Bij entity’ overnemen” aan staat, gedraaid met “Rotatie-offset”) of “Op positie”. “Rotatie (pitch, yaw, roll)” bepaalt de kijkrichting rechtstreeks; “Snelheidsvector” zet het in beweging (iets dat stilstaat valt en glijdt dan); “Schaal” bepaalt de grootte van models en sprites. Botsing: “Zoals Solide zegt” (een box van 32 units), “Geen” (erdoorheen lopen), “Box, alleen spelers” of “Box, spelers en kogels”: een box zo groot als het model zelf. Tijdens het spelen houden beide boxen ook kogels tegen (de engine kent geen solide-alleen-voor-spelers voor een entity; in de mapeditor is alleen spelers een onzichtbare CLIP-brush).",
+      "help": "Een model (models/...mdl, geladen met de map) op de plek van een entity; solide of niet. Als de plek geblokkeerd is (Unreals Spawn Collision Handling): “Altijd spawnen, botsingen negeren” (Unreals Always Spawn: kan vast komen te zitten); “Plek in de buurt proberen, maar altijd spawnen” (Adjust If Possible But Always Spawn); “Plek in de buurt proberen, niet spawnen als het nog geblokkeerd is” (Adjust If Possible But Don't Spawn If Colliding); “Niet spawnen als het geblokkeerd is” (Do Not Spawn); of “Elke N seconden opnieuw proberen, tot M pogingen” (0: tot het vrij is). In de buurt betekent binnen “Max. afstand”; “Verplaatst” zegt of er verplaatst is. Uitgangen: “Dan” gaat meteen verder; “Gespawnd” zodra het ding bestaat, “Mislukt” zodra het opgegeven wordt (met opnieuw proberen kunnen die later komen); “Entity”, “Gelukt”, “Verplaatst” en “Reden van mislukken” (geblokkeerd, geen entityslots meer, limiet bereikt, bestand ontbreekt, pogingen op, ongeldige invoer) laten je een alternatief proberen, zoals een andere plek. Waar: “Bij entity” (op die plek, verschoven met “Lokale offset” langs de eigen richtingen vooruit, rechts en omhoog; kijkt dezelfde kant op als de entity als “Kijkrichting van ‘Bij entity’ overnemen” aan staat, gedraaid met “Rotatie-offset”) of “Op positie”. “Rotatie (pitch, yaw, roll)” bepaalt de kijkrichting rechtstreeks; “Snelheidsvector” zet het in beweging (iets dat stilstaat valt en glijdt dan); “Schaal” bepaalt de grootte van models en sprites. Botsing: “Zoals Solide zegt” (een box van 32 units), “Geen” (erdoorheen lopen), “Box, alleen spelers” of “Box, spelers en kogels”: een box zo groot als het model zelf. Tijdens het spelen houden beide boxen ook kogels tegen (de engine kent voor een entity geen botsing die alleen spelers tegenhoudt; in de mapeditor is “alleen spelers” een onzichtbare CLIP-brush).",
       "more": "Zet een model in de wereld op de plek van een entity. Het model wordt geladen als de map laadt, dus het moet een bestand zijn dat de server en de spelers hebben.",
       "risk": "Elke prop is een entity; het spel heeft een limiet (ongeveer 900). Verwijder props die je niet meer nodig hebt.",
       "example": "Als een ronde start, wordt “Prop spawnen” uitgevoerd en het resultaat afgedrukt.",
@@ -7517,7 +7517,7 @@
           "help": "Een getal van 16 tot 1024."
         },
         "retry_every": {
-          "label": "Opnieuw proberen elke (seconden)",
+          "label": "Interval tussen pogingen (seconden)",
           "help": "Een getal van 0,1 tot 60."
         },
         "retry_tries": {
@@ -8569,7 +8569,7 @@
       "params": {
         "kind": {
           "label": "Soort",
-          "help": "Kies er een: Elke component, Veroveringspunt, Evacuatiezone, Checkpoint, Shop, Barricade, Val, Lootcontainer, Supply drop, Bevoorradingskrat, Perkmachine, Upgradebank en nog 14.",
+          "help": "Kies er een: Elke component, Veroveringspunt, Evacuatiezone, Checkpoint, Shop, Barricade, Val, Lootcontainer, Supply drop, Bevoorradingskist, Perkmachine, Upgradetafel en nog 14.",
           "choices": {
             "any": "Elke component",
             "ls_capture_point": "Veroveringspunt",
@@ -8580,9 +8580,9 @@
             "ls_trigger_trap": "Val",
             "ls_loot_container": "Lootcontainer",
             "ls_supply_drop": "Supply drop",
-            "ls_supply_crate": "Bevoorradingskrat",
+            "ls_supply_crate": "Bevoorradingskist",
             "ls_perk_machine": "Perkmachine",
-            "ls_upgrade_bench": "Upgradebank",
+            "ls_upgrade_bench": "Upgradetafel",
             "ls_mystery_box": "Mystery box",
             "ls_meeting_point": "Verzamelpunt",
             "ls_moving_platform": "Bewegend platform",
@@ -8799,9 +8799,9 @@
       }
     },
     "event~reloaded": {
-      "title": "Herladen voltooid",
+      "title": "Herladen gestart",
       "help": "Wordt uitgevoerd als een speler begint met herladen.",
-      "example": "“Herladen voltooid” schrijft wat hij levert naar de serverconsole.",
+      "example": "“Herladen gestart” schrijft wat hij levert naar de serverconsole.",
       "out": {
         "then": {
           "help": "Gaat verder als hij klaar is."
@@ -9122,14 +9122,14 @@
         },
         "kind": {
           "label": "Doel",
-          "help": "Kies er een: Verdedigen, Veroveren, Gebruiken, Looten, Erheen en positie houden, Opjagen (een speler of wezen, waar die ook heen gaat).",
+          "help": "Kies er een: Verdedigen, Veroveren, Gebruiken, Looten, Erheen en positie houden, Jagen op (een speler of wezen, waar die ook heen gaat).",
           "choices": {
             "defend": "Verdedigen",
             "capture": "Veroveren",
             "use": "Gebruiken",
             "loot": "Looten",
             "go_hold": "Erheen en positie houden",
-            "hunt": "Opjagen (een speler of wezen, waar die ook heen gaat)"
+            "hunt": "Jagen op (een speler of wezen, waar die ook heen gaat)"
           }
         },
         "prio": {
@@ -9200,7 +9200,7 @@
     },
     "bots~offer": {
       "title": "Bots: Aanbod",
-      "help": "Vertelt bots dat iets hier gekocht of gebruikt kan worden voor een prijs (een perk, een upgradebank, een mystery box, een val, een turretplek); ze pakken het zoals een mens zou doen, als ze het kunnen betalen en het rustig is. “Invloed van persoonlijkheid”: 0 ze gehoorzamen precies; 50 zoals gewoonlijk; 100 de persoonlijkheid en skill van elke bot beslissen (een voorzichtige bot slaat een riskante klus misschien af, een trage begint later).",
+      "help": "Vertelt bots dat iets hier gekocht of gebruikt kan worden voor een prijs (een perk, een upgradetafel, een mystery box, een val, een turretplek); ze pakken het zoals een mens zou doen, als ze het kunnen betalen en het rustig is. “Invloed van persoonlijkheid”: 0 ze gehoorzamen precies; 50 zoals gewoonlijk; 100 de persoonlijkheid en skill van elke bot beslissen (een voorzichtige bot slaat een riskante klus misschien af, een trage begint later).",
       "example": "Als een ronde start, wordt “Bots: Aanbod” uitgevoerd.",
       "in": {
         "exec": {
@@ -9246,10 +9246,10 @@
         },
         "kind": {
           "label": "Soort",
-          "help": "Kies er een: Een perk, Een upgradebank, Een mystery box, De schakelaar van een val, Een turretplek, Een interactief object (ze drukken er op E), Een pickup (ze lopen eroverheen; “Prijs” is het gewicht 0-100, “Volgorde” 0 een item, 1 een wapen, 2 health).",
+          "help": "Kies er een: Een perk, Een upgradetafel, Een mystery box, De schakelaar van een val, Een turretplek, Een interactief object (ze drukken er op E), Een pickup (ze lopen eroverheen; “Prijs” is het gewicht 0-100, “Volgorde” 0 een item, 1 een wapen, 2 health).",
           "choices": {
             "perk": "Een perk",
-            "bench": "Een upgradebank",
+            "bench": "Een upgradetafel",
             "box": "Een mystery box",
             "trap": "De schakelaar van een val",
             "turret": "Een turretplek",
@@ -9441,7 +9441,7 @@
     },
     "bot~trait": {
       "title": "Boteigenschap",
-      "help": "Is de bot gedurfd, voorzichtig, een teamspeler, een einzelgänger, hebzuchtig, goed of een beginner (zoals het botbrein het ziet)? Onwaar voor mensen.",
+      "help": "Is de bot gedurfd, voorzichtig, een teamspeler, een einzelgänger, hebzuchtig, bedreven of een beginner (zoals het botbrein het ziet)? Onwaar voor mensen.",
       "example": "Als een speler spawnt, wordt “Boteigenschap” gelezen en naar de serverconsole geschreven.",
       "in": {
         "bot": {
@@ -9458,14 +9458,14 @@
       "params": {
         "trait": {
           "label": "Eigenschap",
-          "help": "Kies er een: Gedurfd, Voorzichtig, Teamspeler, Einzelgänger, Hebzuchtig, Goed, Beginner.",
+          "help": "Kies er een: Gedurfd, Voorzichtig, Teamspeler, Einzelgänger, Hebzuchtig, Bedreven, Beginner.",
           "choices": {
             "bold": "Gedurfd",
             "cautious": "Voorzichtig",
             "team": "Teamspeler",
             "loner": "Einzelgänger",
             "greedy": "Hebzuchtig",
-            "skilled": "Goed",
+            "skilled": "Bedreven",
             "novice": "Beginner"
           }
         }
@@ -9584,9 +9584,9 @@
       }
     },
     "comp~zone_next": {
-      "title": "Volgende zone",
+      "title": "Volgende zonestap",
       "help": "Wanneer de zone weer beweegt: seconden tot hij begint (of, terwijl hij krimpt, tot hij stopt), de volgende radius, en of hij nu krimpt. “Seconden” is -1 als er niets gepland is.",
-      "example": "Als een ronde start, wordt “Volgende zone” gelezen en naar de serverconsole geschreven.",
+      "example": "Als een ronde start, wordt “Volgende zonestap” gelezen en naar de serverconsole geschreven.",
       "in": {
         "zone": {
           "label": "Zone",
@@ -9685,11 +9685,11 @@
       }
     },
     "event~player_about_hurt": {
-      "title": "Speler krijgt zo schade",
+      "title": "Vóór schade aan speler",
       "help": "Wordt uitgevoerd vlak voordat een speler schade krijgt. Blokkeer, schaal of stel de schade hier in (die wordt direct na deze flow toegebracht).",
       "more": "Wordt uitgevoerd voordat de schade aankomt, zodat schadenodes erna hem kunnen schalen of blokkeren.",
       "cost": "Wordt bij elke treffer uitgevoerd. Houd wat erna komt klein.",
-      "example": "“Speler krijgt zo schade” schrijft wat hij levert naar de serverconsole.",
+      "example": "“Vóór schade aan speler” schrijft wat hij levert naar de serverconsole.",
       "out": {
         "then": {
           "help": "Gaat verder als hij klaar is."
@@ -9730,8 +9730,8 @@
     },
     "dmg~block": {
       "title": "Schade blokkeren",
-      "help": "De schade gebeurt niet. Alleen in een flow van “Speler krijgt zo schade”.",
-      "example": "Als een speler zo schade krijgt, wordt “Schade blokkeren” uitgevoerd.",
+      "help": "De schade gebeurt niet. Alleen in een flow van “Vóór schade aan speler”.",
+      "example": "Vlak voordat een speler schade krijgt, wordt “Schade blokkeren” uitgevoerd.",
       "in": {
         "exec": {
           "help": "Voert deze node uit."
@@ -9745,8 +9745,8 @@
     },
     "dmg~scale": {
       "title": "Schade schalen",
-      "help": "Vermenigvuldigt de schade (0,5 halveert hem). Alleen in een flow van “Speler krijgt zo schade”.",
-      "example": "Als een speler zo schade krijgt, wordt “Schade schalen” uitgevoerd.",
+      "help": "Vermenigvuldigt de schade (0,5 halveert hem). Alleen in een flow van “Vóór schade aan speler”.",
+      "example": "Vlak voordat een speler schade krijgt, wordt “Schade schalen” uitgevoerd.",
       "in": {
         "exec": {
           "help": "Voert deze node uit."
@@ -9770,8 +9770,8 @@
     },
     "dmg~set": {
       "title": "Schade instellen",
-      "help": "Zet de schade op deze waarde. Alleen in een flow van “Speler krijgt zo schade”.",
-      "example": "Als een speler zo schade krijgt, wordt “Schade instellen” uitgevoerd.",
+      "help": "Zet de schade op deze waarde. Alleen in een flow van “Vóór schade aan speler”.",
+      "example": "Vlak voordat een speler schade krijgt, wordt “Schade instellen” uitgevoerd.",
       "in": {
         "exec": {
           "help": "Voert deze node uit."
@@ -9858,7 +9858,7 @@
     },
     "comp~revive_pay": {
       "title": "Revive-beloning",
-      "help": "Geld voor het overeind helpen van een teamgenoot (de downed spelers van de componenten: Last Stand, Battle Royale), één keer per keer down, nooit voor jezelf overeind helpen; bots krijgen het ook. 0: uit.",
+      "help": "Geld voor het overeind helpen van een teamgenoot (neergeschoten spelers van de componenten: Last Stand, Battle Royale), één keer per keer dat iemand down gaat, nooit als je jezelf overeind helpt; bots krijgen het ook. 0: uit.",
       "example": "Als een ronde start, wordt “Revive-beloning” uitgevoerd.",
       "in": {
         "exec": {
@@ -9932,7 +9932,7 @@
     },
     "squad~set": {
       "title": "Squad instellen",
-      "help": "Zet een speler in een squad (1 tot 32; 0 geen). Squadgenoten staan voor de bots aan dezelfde kant, en kunnen elkaar geen schade doen tenzij squad-friendly fire aan staat.",
+      "help": "Zet een speler in een squad (1 tot 32; 0 geen). Squadgenoten staan voor de bots aan dezelfde kant, en kunnen elkaar niet raken tenzij squad-friendly fire aan staat.",
       "example": "Als een speler spawnt, wordt “Squad instellen” uitgevoerd.",
       "in": {
         "exec": {
@@ -10437,15 +10437,15 @@
     },
     "flow~gate": {
       "title": "Gate",
-      "help": "Flow die bij “Binnen” binnenkomt, gaat alleen door zolang de gate open is.",
+      "help": "Flow die bij “Ingang” binnenkomt, gaat alleen door zolang de gate open is.",
       "example": "Als een ronde start, wordt “Gate” uitgevoerd.",
       "in": {
         "exec": {
-          "label": "Binnen",
+          "label": "Ingang",
           "help": "Voert deze node uit."
         },
         "open": {
-          "label": "Open",
+          "label": "Openen",
           "help": "Opent de gate."
         },
         "close": {
@@ -10637,7 +10637,7 @@
           "help": "Wordt bij elke stap één keer uitgevoerd."
         },
         "item": {
-          "label": "Item",
+          "label": "Element",
           "help": "Element: het type dat bij “Inhoud” is ingesteld."
         },
         "index": {
@@ -10979,9 +10979,9 @@
       }
     },
     "creature~idle_for": {
-      "title": "Inactief sinds",
+      "title": "Tijd inactief",
       "help": "Seconden dat een wezen stilstaat (minder dan 32 units bewogen). Eén keer per seconde geteld.",
-      "example": "Als een ronde start, wordt “Inactief sinds” gelezen en naar de serverconsole geschreven.",
+      "example": "Als een ronde start, wordt “Tijd inactief” gelezen en naar de serverconsole geschreven.",
       "in": {
         "creature": {
           "label": "Wezen",
@@ -11186,9 +11186,9 @@
       }
     },
     "creature~set_tier": {
-      "title": "Wezenniveau instellen",
-      "help": "Maakt een wezen niveau 0 tot 3 (2: een geel pantser, 3: roodoranje en iets groter), zoals de spawnkey tier dat doet; de health behoudt zijn verhouding. Werkt alleen met een botbrein met wezenbesturing 2 (ls_creature_ver 2); de modus meldt het in de serverlog als het ouder is.",
-      "example": "Als een ronde start, wordt “Wezenniveau instellen” uitgevoerd.",
+      "title": "Wezentier instellen",
+      "help": "Maakt van een wezen tier 0 tot 3 (2: een gele gloed, 3: roodoranje en iets groter), zoals de spawnkey tier dat doet; de health behoudt zijn verhouding. Werkt alleen met een botbrein met wezenbesturing 2 (ls_creature_ver 2); de modus meldt het in de serverlog als het ouder is.",
+      "example": "Als een ronde start, wordt “Wezentier instellen” uitgevoerd.",
       "in": {
         "exec": {
           "help": "Voert deze node uit."
@@ -11198,8 +11198,8 @@
           "help": "Wezen: een entity (een ding in de map). Moet verbonden zijn."
         },
         "tier": {
-          "label": "Niveau",
-          "help": "Niveau: een getal. Laat leeg om de instelling te gebruiken."
+          "label": "Tier",
+          "help": "Tier: een getal. Laat leeg om de instelling te gebruiken."
         }
       },
       "out": {
@@ -11209,7 +11209,7 @@
       },
       "params": {
         "tier": {
-          "label": "Niveau",
+          "label": "Tier",
           "help": "Een getal van 0 tot 3. Een verbinding in de pin met dezelfde naam gaat voor."
         }
       }
@@ -11318,8 +11318,8 @@
           "help": "Wezen: een entity (een ding in de map)."
         },
         "secs": {
-          "label": "Inactief sinds",
-          "help": "Inactief sinds: een getal."
+          "label": "Tijd inactief",
+          "help": "Tijd inactief: een getal."
         }
       },
       "params": {
@@ -12578,7 +12578,7 @@
     },
     "player~set_velocity": {
       "title": "Snelheidsvector instellen",
-      "help": "Gooit een levende speler weg: snelheid en richting als vector.",
+      "help": "Lanceert een levende speler: snelheid en richting als vector.",
       "example": "Als een speler spawnt, wordt “Snelheidsvector instellen” uitgevoerd.",
       "in": {
         "exec": {
@@ -12772,7 +12772,7 @@
           "help": "Array: een lijst van het type dat bij “Inhoud” is ingesteld. Moet verbonden zijn."
         },
         "item": {
-          "label": "Item",
+          "label": "Element",
           "help": "Element: het type dat bij “Inhoud” is ingesteld. Optioneel."
         }
       },
@@ -12804,7 +12804,7 @@
           "help": "Array: een lijst van het type dat bij “Inhoud” is ingesteld. Moet verbonden zijn."
         },
         "item": {
-          "label": "Item",
+          "label": "Element",
           "help": "Element: het type dat bij “Inhoud” is ingesteld. Optioneel."
         },
         "at": {
@@ -12840,7 +12840,7 @@
           "help": "Array: een lijst van het type dat bij “Inhoud” is ingesteld. Moet verbonden zijn."
         },
         "item": {
-          "label": "Item",
+          "label": "Element",
           "help": "Element: het type dat bij “Inhoud” is ingesteld. Optioneel."
         }
       },
@@ -12908,7 +12908,7 @@
           "help": "Index: een getal. Laat leeg om de instelling te gebruiken."
         },
         "item": {
-          "label": "Item",
+          "label": "Element",
           "help": "Element: het type dat bij “Inhoud” is ingesteld. Optioneel."
         }
       },
@@ -13069,7 +13069,7 @@
           "help": "Array: een lijst van het type dat bij “Inhoud” is ingesteld. Moet verbonden zijn."
         },
         "item": {
-          "label": "Item",
+          "label": "Element",
           "help": "Element: het type dat bij “Inhoud” is ingesteld. Optioneel."
         }
       },
@@ -13095,7 +13095,7 @@
           "help": "Array: een lijst van het type dat bij “Inhoud” is ingesteld. Moet verbonden zijn."
         },
         "item": {
-          "label": "Item",
+          "label": "Element",
           "help": "Element: het type dat bij “Inhoud” is ingesteld. Optioneel."
         }
       },
@@ -13842,11 +13842,11 @@
       }
     },
     "in~pressed": {
-      "title": "Speler drukte op toets",
+      "title": "Knop ingedrukt",
       "help": "Wordt uitgevoerd als een speler een knop indrukt (of loslaat) die het spel kent: vuren, rechtsklik, gebruiken, springen, bukken, herladen, sluipen of een bewegingstoets. Komt binnen met de ping van de speler, zoals alles wat die doet. “Alleen deze speler”: verbind een speler (uit een variabele) om naar maar één speler te luisteren. “Bots meetellen”: bots drukken ook knoppen in.",
       "more": "Werkt hetzelfde in je eigen spel, op een listen server en op een dedicated Linux-server: de server ziet een knop als het spel van de speler hem stuurt, dus hij komt binnen met de ping (de druk van een speler met 100 ms verschijnt ongeveer 100 ms nadat hij drukte). Alleen knoppen die het spel zelf heeft: vuren, rechtsklik, gebruiken, springen, bukken, herladen, sluipen en de bewegingstoetsen. Gebruik voor andere toetsen “Spelercommando” (spelers binden de toets eraan). “Bots meetellen”: bots drukken ook knoppen in (standaard aan); vink het uit voor iets wat alleen mensen mogen activeren.",
       "cost": "Een controle van de knoppen van elke speler, elk serverframe, alleen als een modus deze node heeft; de flow loopt alleen bij een druk.",
-      "example": "“Speler drukte op toets” schrijft wat hij levert naar de serverconsole.",
+      "example": "“Knop ingedrukt” schrijft wat hij levert naar de serverconsole.",
       "in": {
         "only": {
           "label": "Alleen deze speler",
@@ -13900,10 +13900,10 @@
       }
     },
     "in~holding": {
-      "title": "Houdt toets ingedrukt",
+      "title": "Houdt knop ingedrukt",
       "help": "Houdt de speler deze knop nu ingedrukt? (Wat de server bereikte: dat loopt een ping achter op het scherm van de speler.)",
       "more": "Wat de server bereikte, dus het loopt een ping achter op het scherm van de speler. Gebruik het binnen een flow die al loopt (een timer, “Bij tick”) om te vragen of vuren of bukken nu ingedrukt is.",
-      "example": "Als een speler spawnt, wordt “Houdt toets ingedrukt” gelezen en naar de serverconsole geschreven.",
+      "example": "Als een speler spawnt, wordt “Houdt knop ingedrukt” gelezen en naar de serverconsole geschreven.",
       "in": {
         "player": {
           "label": "Speler",
@@ -13983,7 +13983,7 @@
       },
       "params": {
         "key": {
-          "label": "Sleutel",
+          "label": "Toets",
           "help": "Een naam, zoals de map of het spel die kent (letters, cijfers, _ . -)."
         },
         "command": {
@@ -13995,7 +13995,7 @@
     "cd~start": {
       "title": "Cooldown starten",
       "help": "Start een cooldown op naam (zoals dash) voor “Seconden”: per speler, per team of voor iedereen. “Is klaar” zegt nee tot hij voorbij is.",
-      "more": "Eén cooldown per vaardigheidsnaam: per speler, per team, of één voor iedereen. Start hem als de vaardigheid gebruikt wordt, en controleer “Is klaar” voordat je hem opnieuw laat lopen. De cooldowns van een speler beginnen schoon als die vertrekt; een nieuwe map maakt ze allemaal schoon.",
+      "more": "Eén cooldown per vaardigheidsnaam: per speler, per team, of één voor iedereen. Start hem als de vaardigheid gebruikt wordt, en controleer “Is klaar” voordat je hem opnieuw laat lopen. De cooldowns van een speler worden gewist als die vertrekt; een nieuwe map wist ze allemaal.",
       "example": "Als een ronde start, wordt “Cooldown starten” uitgevoerd.",
       "in": {
         "exec": {
@@ -14542,9 +14542,9 @@
       }
     },
     "col~semiclip": {
-      "title": "Spelers door elkaar heen",
+      "title": "Spelers door elkaar laten lopen",
       "help": "Laat spelers door elkaar heen lopen (semiclip): niemand, iedereen, alleen teamgenoten, of gekozen spelers (elke verbonden speler aan of uit gezet; een gekozen speler gaat door iedereen heen). Kogels raken nog steeds. Uitzetten duwt iedereen die nog in een ander zit vrij. Bots zoeken hun route zoals gewoonlijk.",
-      "example": "Als een ronde start, wordt “Spelers door elkaar heen” uitgevoerd.",
+      "example": "Als een ronde start, wordt “Spelers door elkaar laten lopen” uitgevoerd.",
       "in": {
         "exec": {
           "help": "Voert deze node uit."
@@ -14578,7 +14578,7 @@
     },
     "col~set_solid": {
       "title": "Entitybotsing instellen",
-      "help": "Hoe een prop, een NPC of een gespawnd ding botst: solide (blokkeert en wordt geraakt), trigger (dingen gaan erdoorheen, aanrakingen voelt hij nog) of doorlaatbaar (niets). Niet voor spelers (daarvoor is “Spelers door elkaar heen”).",
+      "help": "Hoe een prop, een NPC of een gespawnd ding botst: solide (blokkeert en wordt geraakt), trigger (dingen gaan erdoorheen, aanrakingen voelt hij nog) of doorlaatbaar (niets). Niet voor spelers (daarvoor is “Spelers door elkaar laten lopen”).",
       "example": "Als een ronde start, wordt “Entitybotsing instellen” uitgevoerd en het resultaat afgedrukt.",
       "in": {
         "exec": {
@@ -14837,8 +14837,8 @@
           "help": "Voert deze node uit."
         },
         "volume": {
-          "label": "Volume",
-          "help": "Volume: een entity (een ding in de map). Moet verbonden zijn."
+          "label": "Triggervolume",
+          "help": "Triggervolume: een entity (een ding in de map). Moet verbonden zijn."
         }
       },
       "out": {
@@ -14853,8 +14853,8 @@
       "example": "Als een ronde start, wordt “Overlapt” gelezen en naar de serverconsole geschreven.",
       "in": {
         "volume": {
-          "label": "Volume",
-          "help": "Volume: een entity (een ding in de map). Moet verbonden zijn."
+          "label": "Triggervolume",
+          "help": "Triggervolume: een entity (een ding in de map). Moet verbonden zijn."
         },
         "ent": {
           "label": "Entity",
@@ -14877,8 +14877,8 @@
           "help": "Gaat verder als hij klaar is."
         },
         "volume": {
-          "label": "Volume",
-          "help": "Volume: een entity (een ding in de map)."
+          "label": "Triggervolume",
+          "help": "Triggervolume: een entity (een ding in de map)."
         },
         "who": {
           "label": "Wie",
@@ -14901,8 +14901,8 @@
           "help": "Gaat verder als hij klaar is."
         },
         "volume": {
-          "label": "Volume",
-          "help": "Volume: een entity (een ding in de map)."
+          "label": "Triggervolume",
+          "help": "Triggervolume: een entity (een ding in de map)."
         },
         "who": {
           "label": "Wie",
@@ -15089,7 +15089,7 @@
     },
     "damage~deal": {
       "title": "Schade toebrengen",
-      "help": "Doet een speler of een entity die schade kan krijgen (iets breekbaars, een NPC, een wezen) “Hoeveelheid” schade, alsof “Aanvaller” het deed: kills, de killfeed, scores en “Speler gewond” / “Speler gedood” tellen zoals gewoonlijk. Geen aanvaller: de wereld deed het. “Soort” is waar het als telt (brand, een val...); “Trefferzone” is waar (een treffer op het hoofd verschijnt als headshot in de killfeed; de hoeveelheid wordt niet vermenigvuldigd). Armor vangt zijn deel op, tenzij “Armor negeren”.",
+      "help": "Brengt een speler of een entity die schade kan krijgen (iets breekbaars, een NPC, een wezen) “Hoeveelheid” schade toe, alsof “Aanvaller” het deed: kills, de killfeed, scores en “Speler gewond” / “Speler gedood” tellen zoals gewoonlijk. Geen aanvaller: de wereld deed het. “Soort” bepaalt als wat de schade telt (brand, een val…); “Trefferzone” is waar (een treffer op het hoofd verschijnt als headshot in de killfeed; de hoeveelheid wordt niet vermenigvuldigd). Armor vangt zijn deel op, tenzij “Armor negeren”.",
       "example": "Als een ronde start, wordt “Schade toebrengen” uitgevoerd.",
       "in": {
         "exec": {
@@ -15657,7 +15657,7 @@
     },
     "ent~play_anim": {
       "title": "Animatie afspelen",
-      "help": "Speelt een animatie af (een sequence van het model, op naam of nummer) op een prop, een NPC of een andere modelentity, met een snelheid (1 normaal), vanaf het begin of niet; “Loop” speelt een eenmalige animatie elke “Lengte” seconden opnieuw af (animaties die al loopen doen dat vanzelf). Spelers, wezens en NPC's die lopen worden door het spel geanimeerd en schakelen terug.",
+      "help": "Speelt een animatie af (een sequence van het model, op naam of nummer) op een prop, een NPC of een andere modelentity, met een snelheid (1 normaal), vanaf het begin of niet; “Loop” speelt een eenmalige animatie elke “Lengte” seconden opnieuw af (animaties met een loop herhalen zichzelf al). Spelers, wezens en NPC's die lopen worden door het spel geanimeerd en schakelen terug.",
       "example": "Als een ronde start, wordt “Animatie afspelen” uitgevoerd.",
       "in": {
         "exec": {
@@ -15897,7 +15897,7 @@
     },
     "game~voice_rules": {
       "title": "Voiceregels",
-      "help": "Wie wie hoort in de voicechat: iedereen, alleen teamgenoten, de doden alleen de doden en de levenden alleen de levenden, of alleen wie binnen een afstand is (0: elke afstand, met de andere regels). Toeschouwers horen toeschouwers. “Voice overschrijven” verandert het voor één speler; “Voice muten” mute nog steeds.",
+      "help": "Wie wie hoort in de voicechat: iedereen, alleen teamgenoten, de doden alleen de doden en de levenden alleen de levenden, of alleen wie binnen een afstand is (0: elke afstand, met de andere regels). Toeschouwers horen toeschouwers. “Voice overschrijven” verandert het voor één speler; “Voice muten” mutet nog steeds.",
       "example": "Als een ronde start, wordt “Voiceregels” uitgevoerd.",
       "in": {
         "exec": {
@@ -17408,7 +17408,7 @@
     },
     "snd~loop": {
       "title": "Geluidsloop afspelen",
-      "help": "Een geluid dat blijft spelen op een plek, of meerijdt op een entity, tot “Geluid stoppen” zijn “Handle” krijgt (of de ronde eindigt met de entity). Een .wav met looppunten loopt vanzelf; stel voor een bestand zonder looppunten “Opnieuw afspelen elke (seconden)” in. Hoeveel er tegelijk spelen is een instelling van de modus (“Limieten”: “Loopgeluiden tegelijk”, standaard 16). Gebruik mono-.wav-bestanden: een stereobestand klinkt in het hoofd van de speler, niet vanaf de plek waar het speelt. Eigen geluiden (sound/custom/...wav) worden met de map geladen en gaan mee met de modus als je hem publiceert.",
+      "help": "Een geluid dat blijft spelen op een plek, of meerijdt op een entity, tot “Geluid stoppen” zijn “Handle” krijgt (of de ronde eindigt met de entity). Een .wav met looppunten loopt vanzelf; stel voor een bestand zonder looppunten “Herhalen na (seconden)” in. Hoeveel er tegelijk spelen is een instelling van de modus (“Limieten”: “Loopgeluiden tegelijk”, standaard 16). Gebruik mono-.wav-bestanden: een stereobestand klinkt in het hoofd van de speler, niet vanaf de plek waar het speelt. Eigen geluiden (sound/custom/...wav) worden met de map geladen en gaan mee met de modus als je hem publiceert.",
       "example": "Als een ronde start, wordt “Geluidsloop afspelen” uitgevoerd.",
       "in": {
         "exec": {
@@ -17431,8 +17431,8 @@
           "help": "Toonhoogte: een getal. Laat leeg om de instelling te gebruiken."
         },
         "every": {
-          "label": "Opnieuw afspelen elke (seconden)",
-          "help": "Opnieuw afspelen elke (seconden): een getal. Laat leeg om de instelling te gebruiken."
+          "label": "Herhalen na (seconden)",
+          "help": "Herhalen na (seconden): een getal. Laat leeg om de instelling te gebruiken."
         },
         "sound": {
           "label": "Geluid",
@@ -17472,7 +17472,7 @@
           }
         },
         "every": {
-          "label": "Opnieuw afspelen elke (seconden; 0: loopt vanzelf)",
+          "label": "Herhalen na (seconden; 0: loopt vanzelf)",
           "help": "Een getal van 0 tot 600. Een verbinding in de pin met dezelfde naam gaat voor."
         }
       }
@@ -17530,7 +17530,7 @@
     },
     "ent~spawn_entity": {
       "title": "Entity spawnen",
-      "help": "Maakt een van de entity's van het spel met jouw keys (key=waarde-paren zoals in een map, met | ertussen: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Alleen klassen die veilig gemaakt kunnen worden terwijl het spel loopt staan erbij: effecten, geluiden, markers, relays, pickups. Nooit spelers, worldspawn, game_*-serverbesturing of iets wat commando's uitvoert. Bestanden die de keys noemen, worden met de map geladen; staat er een niet op de server, dan wordt het overgeslagen, nooit een crash. Waar: “Bij entity” (op die plek, verschoven met “Lokale offset” langs de eigen richtingen vooruit, rechts en omhoog; kijkt dezelfde kant op als de entity als “Kijkrichting van ‘Bij entity’ overnemen” aan staat, gedraaid met “Rotatie-offset”) of “Op positie”. “Rotatie (pitch, yaw, roll)” bepaalt de kijkrichting rechtstreeks; “Snelheidsvector” zet het in beweging (iets dat stilstaat valt en glijdt dan); “Schaal” bepaalt de grootte van models en sprites. Als de plek geblokkeerd is (Unreals Spawn Collision Handling): “Altijd spawnen, botsingen negeren” (Unreals Always Spawn: kan vast komen te zitten); “Plek in de buurt proberen, maar altijd spawnen” (Adjust If Possible But Always Spawn); “Plek in de buurt proberen, niet spawnen als het nog geblokkeerd is” (Adjust If Possible But Don't Spawn If Colliding); “Niet spawnen als het geblokkeerd is” (Do Not Spawn); of “Elke N seconden opnieuw proberen, tot M pogingen” (0: tot het vrij is). In de buurt betekent binnen “Max. afstand”; “Verplaatst” zegt of er verplaatst is. Uitgangen: “Dan” gaat meteen verder; “Gespawnd” zodra het ding bestaat, “Mislukt” zodra het opgegeven wordt (met opnieuw proberen kunnen die later komen); “Entity”, “Gelukt”, “Verplaatst” en “Reden van mislukken” (geblokkeerd, geen entityslots meer, limiet bereikt, bestand ontbreekt, pogingen op, ongeldige invoer) laten je een alternatief proberen, zoals een andere plek. Botsing (een modelklasse: cycler_sprite, cycler): “Zoals de klasse het maakt”, “Geen” (erdoorheen lopen), “Box, alleen spelers” of “Box, spelers en kogels”: een box zo groot als het model zelf. Tijdens het spelen houden beide boxen ook kogels tegen (de engine kent geen solide-alleen-voor-spelers voor een entity; in de mapeditor is alleen spelers een onzichtbare CLIP-brush).",
+      "help": "Maakt een van de entity's van het spel met jouw keys (key=waarde-paren zoals in een map, met | ertussen: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Alleen klassen die veilig gemaakt kunnen worden terwijl het spel loopt staan erbij: effecten, geluiden, markers, relays, pickups. Nooit spelers, worldspawn, game_*-serverbesturing of iets wat commando's uitvoert. Bestanden die de keys noemen, worden met de map geladen; staat er een niet op de server, dan wordt het overgeslagen, nooit een crash. Waar: “Bij entity” (op die plek, verschoven met “Lokale offset” langs de eigen richtingen vooruit, rechts en omhoog; kijkt dezelfde kant op als de entity als “Kijkrichting van ‘Bij entity’ overnemen” aan staat, gedraaid met “Rotatie-offset”) of “Op positie”. “Rotatie (pitch, yaw, roll)” bepaalt de kijkrichting rechtstreeks; “Snelheidsvector” zet het in beweging (iets dat stilstaat valt en glijdt dan); “Schaal” bepaalt de grootte van models en sprites. Als de plek geblokkeerd is (Unreals Spawn Collision Handling): “Altijd spawnen, botsingen negeren” (Unreals Always Spawn: kan vast komen te zitten); “Plek in de buurt proberen, maar altijd spawnen” (Adjust If Possible But Always Spawn); “Plek in de buurt proberen, niet spawnen als het nog geblokkeerd is” (Adjust If Possible But Don't Spawn If Colliding); “Niet spawnen als het geblokkeerd is” (Do Not Spawn); of “Elke N seconden opnieuw proberen, tot M pogingen” (0: tot het vrij is). In de buurt betekent binnen “Max. afstand”; “Verplaatst” zegt of er verplaatst is. Uitgangen: “Dan” gaat meteen verder; “Gespawnd” zodra het ding bestaat, “Mislukt” zodra het opgegeven wordt (met opnieuw proberen kunnen die later komen); “Entity”, “Gelukt”, “Verplaatst” en “Reden van mislukken” (geblokkeerd, geen entityslots meer, limiet bereikt, bestand ontbreekt, pogingen op, ongeldige invoer) laten je een alternatief proberen, zoals een andere plek. Botsing (een modelklasse: cycler_sprite, cycler): “Zoals de klasse het maakt”, “Geen” (erdoorheen lopen), “Box, alleen spelers” of “Box, spelers en kogels”: een box zo groot als het model zelf. Tijdens het spelen houden beide boxen ook kogels tegen (de engine kent voor een entity geen botsing die alleen spelers tegenhoudt; in de mapeditor is “alleen spelers” een onzichtbare CLIP-brush).",
       "example": "Als een ronde start, wordt “Entity spawnen” uitgevoerd en het resultaat afgedrukt.",
       "in": {
         "exec": {
@@ -17597,7 +17597,7 @@
       "params": {
         "class": {
           "label": "Klasse",
-          "help": "Kies er een: Sprite (env_sprite: model=sprites/...spr), Gloed (env_glow: model=sprites/...spr), Geanimeerde sprite of model (cycler_sprite: model=...), Vonken (env_spark), Explosie (env_explosion: iMagnitude=100), Scherm schudden (env_shake), Scherm vervagen (env_fade), Renderwisselaar (env_render), Bloedspray (env_blood), Deeltjestrechter (env_funnel), Frisdrankautomaat (env_beverage), Modelschieter (env_shooter: shootmodel=models/...mdl) en nog 11.",
+          "help": "Kies er een: Sprite (env_sprite: model=sprites/...spr), Gloed (env_glow: model=sprites/...spr), Geanimeerde sprite of model (cycler_sprite: model=...), Vonken (env_spark), Explosie (env_explosion: iMagnitude=100), Scherm schudden (env_shake), Scherm inkleuren (env_fade), Renderwisselaar (env_render), Bloedspray (env_blood), Deeltjestrechter (env_funnel), Frisdrankautomaat (env_beverage), Modelschieter (env_shooter: shootmodel=models/...mdl) en nog 11.",
           "choices": {
             "env_sprite": "Sprite (env_sprite: model=sprites/...spr)",
             "env_glow": "Gloed (env_glow: model=sprites/...spr)",
@@ -17605,7 +17605,7 @@
             "env_spark": "Vonken (env_spark)",
             "env_explosion": "Explosie (env_explosion: iMagnitude=100)",
             "env_shake": "Scherm schudden (env_shake)",
-            "env_fade": "Scherm vervagen (env_fade)",
+            "env_fade": "Scherm inkleuren (env_fade)",
             "env_render": "Renderwisselaar (env_render)",
             "env_blood": "Bloedspray (env_blood)",
             "env_funnel": "Deeltjestrechter (env_funnel)",
@@ -17615,8 +17615,8 @@
             "env_beam": "Straal (env_beam: texture=sprites/laserbeam.spr)",
             "env_laser": "Laser (env_laser: texture=sprites/laserbeam.spr)",
             "ambient_generic": "Geluid (ambient_generic: message=ambience/x.wav)",
-            "info_target": "Doelpunt (info_target)",
-            "path_corner": "Padhalte (path_corner)",
+            "info_target": "Richtpunt (info_target)",
+            "path_corner": "Padpunt (path_corner)",
             "trigger_relay": "Relay (trigger_relay)",
             "multi_manager": "Multimanager (multi_manager)",
             "armoury_entity": "Wapen op de grond (armoury_entity: item=0..29)",
@@ -17652,7 +17652,7 @@
           "help": "Een getal van 16 tot 1024."
         },
         "retry_every": {
-          "label": "Opnieuw proberen elke (seconden)",
+          "label": "Interval tussen pogingen (seconden)",
           "help": "Een getal van 0,1 tot 60."
         },
         "retry_tries": {
@@ -17814,7 +17814,7 @@
           "help": "Een getal van 16 tot 1024."
         },
         "retry_every": {
-          "label": "Opnieuw proberen elke (seconden)",
+          "label": "Interval tussen pogingen (seconden)",
           "help": "Een getal van 0,1 tot 60."
         },
         "retry_tries": {
@@ -18080,7 +18080,7 @@
           "help": "Index: een getal."
         },
         "item": {
-          "label": "Item",
+          "label": "Element",
           "help": "Element: het type dat bij “Inhoud” is ingesteld."
         }
       },
@@ -18093,7 +18093,7 @@
     },
     "math~map_range": {
       "title": "Bereik omrekenen",
-      "help": "Een waarde van het ene bereik naar het andere omgerekend: “In min”..“In max” wordt “Uit min”..“Uit max” (“Begrenzen” houdt hem erbinnen).",
+      "help": "Een waarde van het ene bereik naar het andere omgerekend: “Van min”..“Van max” wordt “Naar min”..“Naar max” (“Begrenzen” houdt hem erbinnen).",
       "example": "Als een ronde start, wordt “Bereik omrekenen” gelezen en naar de serverconsole geschreven.",
       "in": {
         "a": {
@@ -18101,20 +18101,20 @@
           "help": "Waarde: een getal. Laat leeg om de instelling te gebruiken."
         },
         "in_min": {
-          "label": "In min",
-          "help": "In min: een getal. Laat leeg om de instelling te gebruiken."
+          "label": "Van min",
+          "help": "Van min: een getal. Laat leeg om de instelling te gebruiken."
         },
         "in_max": {
-          "label": "In max",
-          "help": "In max: een getal. Laat leeg om de instelling te gebruiken."
+          "label": "Van max",
+          "help": "Van max: een getal. Laat leeg om de instelling te gebruiken."
         },
         "out_min": {
-          "label": "Uit min",
-          "help": "Uit min: een getal. Laat leeg om de instelling te gebruiken."
+          "label": "Naar min",
+          "help": "Naar min: een getal. Laat leeg om de instelling te gebruiken."
         },
         "out_max": {
-          "label": "Uit max",
-          "help": "Uit max: een getal. Laat leeg om de instelling te gebruiken."
+          "label": "Naar max",
+          "help": "Naar max: een getal. Laat leeg om de instelling te gebruiken."
         }
       },
       "out": {
@@ -18129,19 +18129,19 @@
           "help": "Een getal van -100000 tot 100000. Een verbinding in de pin met dezelfde naam gaat voor."
         },
         "in_min": {
-          "label": "In min",
+          "label": "Van min",
           "help": "Een getal van -100000 tot 100000. Een verbinding in de pin met dezelfde naam gaat voor."
         },
         "in_max": {
-          "label": "In max",
+          "label": "Van max",
           "help": "Een getal van -100000 tot 100000. Een verbinding in de pin met dezelfde naam gaat voor."
         },
         "out_min": {
-          "label": "Uit min",
+          "label": "Naar min",
           "help": "Een getal van -100000 tot 100000. Een verbinding in de pin met dezelfde naam gaat voor."
         },
         "out_max": {
-          "label": "Uit max",
+          "label": "Naar max",
           "help": "Een getal van -100000 tot 100000. Een verbinding in de pin met dezelfde naam gaat voor."
         },
         "clamp": {
@@ -18806,8 +18806,8 @@
           "help": "Yaw: een getal. Laat leeg om de instelling te gebruiken."
         },
         "pitch": {
-          "label": "Toonhoogte",
-          "help": "Toonhoogte: een getal. Laat leeg om de instelling te gebruiken."
+          "label": "Pitch",
+          "help": "Pitch: een getal. Laat leeg om de instelling te gebruiken."
         }
       },
       "out": {
@@ -18822,7 +18822,7 @@
           "help": "Een getal van -360 tot 360. Een verbinding in de pin met dezelfde naam gaat voor."
         },
         "pitch": {
-          "label": "Toonhoogte",
+          "label": "Pitch",
           "help": "Een getal van -90 tot 90. Een verbinding in de pin met dezelfde naam gaat voor."
         }
       }
@@ -19092,8 +19092,8 @@
           "help": "Geraakte entity: een entity (een ding in de map)."
         },
         "normal": {
-          "label": "Trefnormaal",
-          "help": "Trefnormaal: een positie of richting (X, Y, Z)."
+          "label": "Treffernormaal",
+          "help": "Treffernormaal: een positie of richting (X, Y, Z)."
         },
         "hit": {
           "label": "Geraakt",
@@ -19232,7 +19232,7 @@
     },
     "debug~draw_line": {
       "title": "Debuglijn tekenen",
-      "help": "Tekent een aantal seconden een lijn van A naar B, om te zien waar dingen zijn. Alleen zichtbaar tijdens het testen (playtest en testrun); een afgemaakte modus tekent niets.",
+      "help": "Tekent een aantal seconden een lijn van A naar B, om te zien waar dingen zijn. Alleen zichtbaar tijdens het testen (playtest en testrun); een geïnstalleerde modus tekent niets.",
       "example": "Als een ronde start, wordt “Debuglijn tekenen” uitgevoerd.",
       "in": {
         "exec": {
@@ -19274,7 +19274,7 @@
     },
     "debug~draw_box": {
       "title": "Debugbox tekenen",
-      "help": "Tekent een aantal seconden een box tussen twee tegenoverliggende hoeken. Alleen zichtbaar tijdens het testen (playtest en testrun); een afgemaakte modus tekent niets.",
+      "help": "Tekent een aantal seconden een box tussen twee tegenoverliggende hoeken. Alleen zichtbaar tijdens het testen (playtest en testrun); een geïnstalleerde modus tekent niets.",
       "example": "Als een ronde start, wordt “Debugbox tekenen” uitgevoerd.",
       "in": {
         "exec": {
@@ -19316,7 +19316,7 @@
     },
     "debug~draw_point": {
       "title": "Debugpunt tekenen",
-      "help": "Tekent een aantal seconden een kleine box rond een punt. Alleen zichtbaar tijdens het testen (playtest en testrun); een afgemaakte modus tekent niets.",
+      "help": "Tekent een aantal seconden een kleine box rond een punt. Alleen zichtbaar tijdens het testen (playtest en testrun); een geïnstalleerde modus tekent niets.",
       "example": "Als een ronde start, wordt “Debugpunt tekenen” uitgevoerd.",
       "in": {
         "exec": {

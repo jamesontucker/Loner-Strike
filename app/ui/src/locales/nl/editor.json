@@ -49,7 +49,7 @@
     "asYouBuild": "Tijdens het bouwen",
     "lastCompile": "Laatste compilatie",
     "thisMapHasntBeenCompiled": "Deze map is nog niet gecompileerd: planes, clipnodes, faces, leaves en belichting verschijnen hier na een compilatie (paneel “Compileren”, of F5 Playtest).",
-    "over90PlaytestAndPublish": "Boven 90%: {{count}}. Playtest en Publiceren vragen het eerst.",
+    "over90PlaytestAndPublish": "Boven 90%: {{count}}. Playtest en Publiceren vragen eerst om bevestiging.",
     "precachedModels": "Geprecachete models",
     "precachedSounds": "Geprecachete geluiden",
     "modelsWhatMode": "het spel, de map en plugins vóór de wezens (ongeveer {{base}}, gemeten op een testserver), de {{map}} van deze map (models, sprites en {{brushEntities}} brush-entity's) en de {{modeCount}} van {{mode}}; het gestreepte eind is de reserve van {{reserve}} die de bewaker vrijhoudt",
@@ -89,7 +89,7 @@
     "place": "Plaatsen",
     "fix": {
       "deleteBrush": "Brush wissen",
-      "toWorld": "Brushes worldbrush maken",
+      "toWorld": "Er worldbrushes van maken",
       "deleteEntity": "Wissen",
       "clearTarget": "Target leegmaken",
       "addWads": "halflife.wad en cstrike.wad toevoegen",
@@ -178,7 +178,7 @@
     "or": "of"
   },
   "compilePanel": {
-    "gettingTheMapCompiler": "Mapcompiler ophalen",
+    "gettingTheMapCompiler": "Mapcompiler wordt opgehaald",
     "starting": "Bezig met starten…",
     "runningNow": "Nu bezig",
     "skipTeachingPlayNow": "Leren overslaan, nu spelen",
@@ -254,12 +254,12 @@
     "mapKnowledgeTheBotsBuild": "Mapkennis: de bots bouwen die op elke server op wanneer de map voor het eerst draait (een minuut of twee). Er is geen simulatorrun gestart.",
     "youHaveNoServersSet": "Je hebt geen servers ingesteld, dus er is niets verstuurd.",
     "onlyThisOnce": "Alleen deze keer.",
-    "gettingAHiddenServerReady": "Verborgen server klaarzetten",
+    "gettingAHiddenServerReady": "Verborgen server wordt klaargezet",
     "usuallyAFewMinutesBigger": "Meestal een paar minuten; grotere maps duren langer.",
     "hideTheLeakLine": "Leaklijn verbergen",
     "showTheLeakLine": "Leaklijn tonen",
     "playtestAnyway": "Toch playtesten",
-    "teachingBots": "Bots leren…",
+    "teachingBots": "Bots leren de map…",
     "downloadSdhlt": "SDHLT downloaden ({{size}})",
     "made": " (gemaakt voor)",
     "notRun": "Niet uitgevoerd",
@@ -336,7 +336,7 @@
     "saving": "Bezig met opslaan…",
     "loadComponentFile": "Componentbestand laden",
     "loading": "Laden…",
-    "loadingComponents": "Componenten laden…",
+    "loadingComponents": "Componenten worden geladen…",
     "place": "Plaatsen",
     "componentFileTryAMode": "Componentbestand (probeer een modus op elke map)",
     "map": "Map",
@@ -346,7 +346,7 @@
     "addonsAmxmodxConfigsComponents": "addons/amxmodx/configs/components/",
     "unchanged_one": "{{file}} heeft deze {{count}} component al; niets op te slaan.",
     "unchanged_other": "{{file}} heeft deze {{count}} componenten al; niets op te slaan.",
-    "saved_one": "{{count}} component opgeslagen in {{file}}. Start {{map}} met gm_components aan om het te proberen.",
+    "saved_one": "{{count}} component opgeslagen in {{file}}. Start {{map}} met gm_components aan om hem te proberen.",
     "saved_other": "{{count}} componenten opgeslagen in {{file}}. Start {{map}} met gm_components aan om ze te proberen.",
     "leftOut": "Weggelaten: {{list}}.",
     "loaded_one": "{{count}} component geladen uit {{file}}.",
@@ -363,7 +363,7 @@
     "modeAny": "elke"
   },
   "contentBrowser": {
-    "drawingTheModel": "Model tekenen",
+    "drawingTheModel": "Model wordt getekend",
     "contentBrowser": "Contentbrowser",
     "content": "Content",
     "search": "Zoeken",
@@ -379,7 +379,7 @@
     "noPicture": "Geen afbeelding",
     "refresh": "Vernieuwen",
     "importing": "Bezig met importeren…",
-    "saveTheProject": "Sla het project op…",
+    "saveTheProject": "Project opslaan…",
     "toolsAddYourOwn": "Tools › Eigen bestanden toevoegen",
     "theyreUnderMineAndGo": "Ze staan onder “Van mij” en gaan mee met Playtest en Publiceren. Bij Publiceren wordt per bestand gevraagd wie het gemaakt heeft, tenzij je het als eigen werk markeert.",
     "newFolder": "+ Nieuwe folder",
@@ -463,7 +463,7 @@
     "frames_other": "{{count}} frames",
     "mono": "mono",
     "stereo": "stereo",
-    "loops": ", loopt door",
+    "loops": ", herhalend",
     "byEntities_one": "door {{count}} entity",
     "byEntities_other": "door {{count}} entity's",
     "playASound": "Geluid afspelen als de aanwijzer erop rust",
@@ -719,11 +719,11 @@
     "pickTheBrushesToCut": "Selecteer eerst de brushes die je wilt snijden.",
     "drawCylindersInThe3d": "Teken cilinders in de 3D- of bovenweergave: ze staan rechtop.",
     "corner": "Hoek naar {{map}}",
-    "pushPullUnits": "Duwen/trekken {{units}} units",
+    "pushPullUnits": "{{units}} units duwen/trekken",
     "drawThisShape": "Teken deze vorm in de 3D- of bovenweergave: hij staat rechtop.",
-    "turnDeg": "Draaien {{deg}}°",
-    "scaleBy": "Schalen {{k}}",
-    "slideBy": "Schuiven {{du}}, {{dv}}"
+    "turnDeg": "{{deg}}° draaien",
+    "scaleBy": "{{k}} schalen",
+    "slideBy": "{{du}}, {{dv}} schuiven"
   },
   "entityForm": {
     "facing": "Richting",
@@ -745,7 +745,7 @@
     "delete": "Wissen",
     "textOrSoundFile": "Tekst of geluidsbestand.",
     "backToTheDefault": "Terug naar de standaard ({{default}})",
-    "thisEntitysNameSoOthers": "De naam van deze entity, zodat andere hem kunnen triggeren.",
+    "thisEntitysNameSoOthers": "De naam van deze entity, zodat andere entity's hem kunnen triggeren.",
     "colorAndBrightnessRedGreen": "Kleur en helderheid (rood groen blauw helderheid).",
     "tintColorRedGreenBlue": "Tintkleur (rood groen blauw).",
     "optionsAsANumberEach": "Opties als getal (elk vinkje telt op).",
@@ -759,7 +759,7 @@
     "help": {
       "angle": "Welke kant het op kijkt (0 = oost, 90 = noord).",
       "rendermode": "0 normaal, 1 kleur, 2 texture, 4 solid, 5 additief.",
-      "health": "Hoeveel schade het kan hebben voordat het breekt (0 = onbreekbaar).",
+      "health": "Hoeveel schade het verdraagt voordat het breekt (0 = onbreekbaar).",
       "pitch": "Hoe steil de zon schijnt (negatief = van boven)."
     },
     "brushesDot_one": "{{count}} brush.",
@@ -778,8 +778,8 @@
     "recentTextures": "Recente textures",
     "pickUpATextureClick": "Texture oppakken: klik op een face in een weergave om de texture daarvan de huidige te maken (Alt+klik kan altijd)",
     "textureOffsetInPixels": "Texture-offset in pixels",
-    "shiftAcross": "Verschuiven horizontaal",
-    "shiftDown": "Verschuiven verticaal",
+    "shiftAcross": "Horizontaal verschuiven",
+    "shiftDown": "Verticaal verschuiven",
     "scaleAcross": "Schaal horizontaal",
     "scaleDown": "Schaal verticaal",
     "rotationDegrees": "Rotatie (graden)",
@@ -892,7 +892,7 @@
     "anEntity": "een entity",
     "textureTile_one": "{{texture}}: {{count}} face. Klik om het de huidige texture te maken.",
     "textureTile_other": "{{texture}}: {{count}} faces. Klik om het de huidige texture te maken.",
-    "mostlySloped": "meestal {{facing}}, schuin",
+    "mostlySloped": "overwegend {{facing}}, schuin",
     "andMore": "en nog {{count}}",
     "rightClickCopyPaste": "Rechtsklik: Transform kopiëren / plakken",
     "howBig": "Hoe groot het is in units; typ een grootte om het daarnaar uit te rekken, rond het midden",
@@ -1049,7 +1049,7 @@
     "dragToTurnRightDrag": "Slepen om te draaien, rechts slepen om te pannen, scrollen om te zoomen. F: vliegen.",
     "importFromHammerJ": "Importeren uit Hammer / J.A.C.K.",
     "recent": "Recent",
-    "flyHint": "Rechtermuisknop ingedrukt om te kijken, WASD/QE om te vliegen, scrollen voor snelheid. Alt+slepen orbit, middelste knop slepen pant. F: in beeld brengen.",
+    "flyHint": "Rechtermuisknop ingedrukt om te kijken, WASD/QE om te vliegen, scrollen voor snelheid. Alt+slepen: orbiten, middelste knop slepen: pannen. F: in beeld brengen.",
     "stats": "{{brushes}} · {{entities}}",
     "statsAutosaved": "{{brushes}} · {{entities}} · automatisch opgeslagen {{time}}",
     "copied": "Gekopieerd: {{what}}. Plak in deze map of een andere.",
@@ -1068,7 +1068,7 @@
     "openName": "{{name}} openen"
   },
   "marquee": {
-    "howABoxPicksDrag": "Hoe een selectiekader selecteert: naar rechts slepen voor volledig binnen, naar links voor rakend (Auto), of altijd één manier",
+    "howABoxPicksDrag": "Hoe een selectiekader selecteert: naar rechts slepen voor volledig binnen, naar links voor rakend (Auto), of altijd op één manier",
     "dragRightOnlyWhatsFully": "Naar rechts slepen: alleen wat volledig binnen ligt. Naar links: alles wat het raakt.",
     "inThe3dViewLeave": "In de 3D-weergave weglaten wat achter muren verborgen is",
     "n3dViewALeftDrag": "3D-weergave: links slepen tekent overal een kader (niet alleen op lege plekken); draai de camera met de rechterknop, pan met Shift+rechts",
@@ -1077,7 +1077,7 @@
     "fullyInside": "Volledig binnen",
     "touching": "Rakend: {{what}}",
     "onlyWhatYouCanSee": "Alleen wat je kunt zien",
-    "boxAnywhereIn3d": "Overal kader in 3D",
+    "boxAnywhereIn3d": "Overal een kader in 3D",
     "inside": "Volledig binnen: {{what}}",
     "insideRemove": "Volledig binnen, eraf: {{what}}",
     "insideAdd": "Volledig binnen, erbij: {{what}}",
@@ -1300,7 +1300,7 @@
     "brushesLeft": "Geselecteerde brushes blijven zoals ze zijn.",
     "info": {
       "brushes": "Brushes",
-      "brushesValue": "{{count}} ({{world}} world, {{inEntities}} in brush-entity's)",
+      "brushesValue": "{{count}} ({{world}} worldbrushes, {{inEntities}} in brush-entity's)",
       "faces": "Faces",
       "entities": "Entity's",
       "entitiesValue": "{{count}} ({{point}} point, {{brush}} brush)",
@@ -1363,7 +1363,7 @@
     "yourName": "Je naam",
     "saveWhatsPicked": "Selectie opslaan…",
     "keepMine": "Die van mij houden",
-    "loadingPrefabs": "Prefabs laden…",
+    "loadingPrefabs": "Prefabs worden geladen…",
     "all": "Alles",
     "madeByMe": "Door mij gemaakt",
     "fromCommunity": "Uit Community",
@@ -1398,7 +1398,7 @@
     "savedPrefab": "Prefab {{name}} opgeslagen.",
     "whatsPicked": "Selectie: {{what}}",
     "showPrefabs": "Prefabs tonen van",
-    "about": "Over",
+    "about": "Omschrijving",
     "oneLine": "Eén regel over wat het is",
     "shownWhenYouShare": "Getoond als je hem deelt.",
     "aPictureIsDrawn": "Er wordt een afbeelding getekend uit de vormen",
@@ -1501,7 +1501,7 @@
     "startTheTour": "Rondleiding starten",
     "notNow": "Niet nu",
     "dontShowAgain": "Niet meer tonen",
-    "drawARoomTheBox": "Teken een ruimte: de Box-tool{{keys}}, sleep over de vloer in de 3D-weergave of in Boven",
+    "drawARoomTheBox": "Teken een ruimte: de Box-tool{{keys}}, sleep over de vloer in de 3D-weergave of de bovenweergave",
     "hollowItWithTheBox": "Uithollen{{keys}}: met het blok geselecteerd maakt “Uithollen” in de Inspector muren rond een lege ruimte",
     "addALightTheEntity": "Voeg een lamp toe: de Entity-tool{{entity}}, kies light en klik binnen de ruimte",
     "showTheNextStep": "Volgende stap tonen",
@@ -1524,7 +1524,7 @@
     "merging": "Bezig met samenvoegen…",
     "mergeCorners": "Hoeken samenvoegen",
     "thePickedCorners": "De geselecteerde hoeken van een brush worden één hoek, in hun midden (een hoek op een andere laten vallen voegt ze ook samen)",
-    "keyDragToSplit": "{{key}}-sleep een rand of het midden van een face om hem te splitsen."
+    "keyDragToSplit": "Sleep met {{key}} ingedrukt aan een rand of het midden van een face om hem te splitsen."
   },
   "commands": {
     "lockedItCantBePicked": "Vergrendeld: niet te selecteren in de weergaven tot je het ontgrendelt (Overzicht, of Shift+L voor alles).",
@@ -1748,8 +1748,8 @@
     "view": {
       "v3d": "3D-weergave",
       "top": "Bovenweergave",
-      "front": "Vooraanzicht",
-      "side": "Zijaanzicht"
+      "front": "Voorweergave",
+      "side": "Zijweergave"
     },
     "importedNotes": "Geïmporteerd. {{notes}}"
   },
@@ -1764,7 +1764,7 @@
   "contentApi": {
     "okToShare": "Mag gedeeld worden",
     "itsPageLetsYouUse": "Volgens de pagina mag je het gebruiken in een map die je deelt (vermeld de makers).",
-    "askTheAuthor": "Vraag het de maker",
+    "askTheAuthor": "Vraag de maker",
     "itsPageSaysToAsk": "Volgens de pagina moet je het eerst vragen voordat je het gebruikt in een map die je deelt (vaak de standaardvoorwaarden van GameBanana).",
     "notAllowed": "Niet toegestaan",
     "gamesOwn": "Van het spel",
@@ -1920,7 +1920,7 @@
     "mapSettings": "Mapinstellingen",
     "mapProperties": "Mapeigenschappen…",
     "entityReport": "Entityrapport…",
-    "sky": "Sky",
+    "sky": "Lucht",
     "textureFilesWads": "Texturebestanden (WAD's)",
     "addAWad2": "WAD toevoegen…",
     "add": "Toevoegen",
@@ -1975,7 +1975,7 @@
     "pickABrushFirstThen": "Selecteer eerst een brush en klik dan op twee punten.",
     "clickTheFirstPoint": "Klik op het eerste punt.",
     "cutPlacedStraightUpClick": "Snede recht omhoog geplaatst. Klik op een derde punt om hem te kantelen, of kies “Snijden”.",
-    "keepInFront": "Voorkant houden",
+    "keepInFront": "Voorste deel houden",
     "pickTwoOrMoreBrushes": "Selecteer eerst twee of meer brushes",
     "cutThisBrushsShapeOut": "De vorm van deze brush uitsnijden uit elke brush die hij overlapt (maakt veel stukken)",
     "aNamedGroupOfWhats": "Een groep van de selectie met een naam, die je met één klik verbergt en toont",
@@ -1991,7 +1991,7 @@
     "wall": "Wand",
     "cutPlaced": "Snede geplaatst.",
     "keepBoth": "Beide houden",
-    "keepBehind": "Achterkant houden",
+    "keepBehind": "Achterste deel houden",
     "show": "Tonen",
     "nothingHidden": "Niets verborgen",
     "clickToChooseDoubleClick": "Klik om te kiezen. Dubbelklik om de selectie te verven.",
@@ -2006,7 +2006,7 @@
     "texturesStayPut": "Textures blijven op hun plek op het oppervlak als je een brush verplaatst, draait of uitrekt",
     "theTextureNewBrushes": "De texture die nieuwe brushes en geverfde faces krijgen (kies er een in “Textures”)",
     "severalCopiesEachMoved": "Meerdere kopieën, elk verschoven en gedraaid ten opzichte van de vorige",
-    "turnTheseBrushes": "Maak van deze brushes een deur, trigger, buyzone...",
+    "turnTheseBrushes": "Maak van deze brushes een deur, trigger, buyzone…",
     "theVisgroupsNameClick": "De naam van de visgroup (klik om te hernoemen)",
     "setUpTheGame": "Stel het spel op deze computer in om de textures te zien.",
     "clickToPickDrag": "Klik om te selecteren. Sleep een face van iets geselecteerds om te duwen of trekken.",
@@ -2054,7 +2054,7 @@
     "dragOutwardsToPullOut": "Sleep naar buiten om een nieuwe brush eruit te trekken",
     "newCorner": "Nieuwe hoek op {{map}}",
     "pickTwoOrMoreCorners": "Selecteer twee of meer hoeken van één brush om samen te voegen.",
-    "extrudeUnits": "Extruderen {{units}} units"
+    "extrudeUnits": "{{units}} units extruderen"
   },
   "dockState": {
     "left": "Links",
@@ -2100,7 +2100,7 @@
       "cancelTheBox": "Kader annuleren",
       "textureToolBox": "Texture-tool, kader",
       "pickFaces": "Faces selecteren",
-      "dragAContent": "Een kaart uit Content of Gameplay slepen",
+      "dragAContent": "Een tegel uit Content of Gameplay slepen",
       "placeAModelSprite": "Een model, sprite, geluid, prefab of component plaatsen (Alt: los van het grid)",
       "shiftClickPlace": "Shift+klik (Plaatsen)",
       "keepPlacingEscStops": "Blijven plaatsen; Esc stopt",
@@ -2149,9 +2149,9 @@
     "textures_other": "{{count}} textures"
   },
   "flatHandles": {
-    "shear": "Schuinen {{units}} units",
-    "size": "Grootte {{width}} × {{height}} ({{mod}}slepen aan het midden van een rand om te schuinen)",
-    "moveBy": "Verschuiven {{du}}, {{dv}}"
+    "shear": "{{units}} units scheeftrekken",
+    "size": "Grootte {{width}} × {{height}} ({{mod}}slepen aan het midden van een rand om scheef te trekken)",
+    "moveBy": "{{du}}, {{dv}} verschuiven"
   },
   "unsaved": {
     "newMap": "“{{name}}” heeft niet-opgeslagen wijzigingen. Laten staan en een nieuwe map beginnen?",
@@ -2207,7 +2207,7 @@
     "armoury_entity": "Wapen op de grond",
     "ambient_generic": "Geluid",
     "env_sprite": "Sprite",
-    "info_target": "Doelpunt",
+    "info_target": "Richtpunt",
     "info_map_parameters": "Mapregels",
     "brush_func_buyzone": "(brush) Buyzone",
     "func_wall": "Muur (solid entity)",
@@ -2232,7 +2232,7 @@
     "windowsDevice": "Windows reserveert die naam voor een apparaat (zoals CON, NUL, AUX of COM1), dus de map kon niet opgeslagen worden. Kies een andere naam."
   },
   "kits": {
-    "marks": "Markeert",
+    "marks": "Marker",
     "marksHelp": "De marker van de kit (of een ls_-component die de componenten van de modus ervan maken).",
     "forMode": "Voor modus",
     "forModeHelp": "Alleen deze modus gebruikt hem; Elke: elke modus met deze marker.",

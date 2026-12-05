@@ -20,7 +20,8 @@ Hollandisms like „effe“, no Flemish-only words like „gsm“ in UI text).
   kicken“), as Windows, macOS and Steam do in Dutch. **Instructions in sentences:
   imperative** („Kies een map“, „Druk op F3“, „Klik op “Opnieuw controleren”“).
 - **Busy labels** (text with a spinner, ending in „…“): never the bare infinitive, which reads
-  like a menu item („Opslaan…“ = Save as…). Use „Bezig met opslaan…“, „Bezig met installeren…“,
+  like a menu item („Opslaan…“ = Save as…); never a bare „Herstart…“/„Start…“ (reads as an order):
+  „Bezig met herstarten…“, „Bezig met starten…“; „X laden…“ → „X wordt geladen…“. Use „Bezig met opslaan…“, „Bezig met installeren…“,
   or with a subject the passive/present: „{{map}} wordt gekopieerd…“, „{{name}} start…“,
   „Server start opnieuw…“. One exception everybody reads as busy: „Laden…“. Joining:
   „Verbinden met {{name}}…“ is a menu shape; write „Verbinding maken met {{name}}…“.
@@ -57,7 +58,7 @@ Hollandisms like „effe“, no Flemish-only words like „gsm“ in UI text).
   („{{n}} s“, „{{n}} MB“) or a colon form („Bots: {{n}}“).
 - `common:listSep` „, “, `listLastSep` „ en “ (no Oxford comma), `sentenceSep` „. “.
 - Units: KB, MB, GB, ms, s (sec. in prose: „seconden“), min, u (hours, compact; „uur“ in
-  prose), d (days, compact; „dagen“ in prose), kHz, Hz, fps.
+  prose and in „{{n}} uur geleden“, where „u“ reads as the pronoun), d (days, compact; „dagen“ in prose), kHz, Hz, fps.
 - Plurals: `_one` and `_other` („1 bot“, „2 bots“; „1 map“, „3 maps“; „1 ronde“, „3
   rondes“; „1 demo“, „2 demo's“; „1 entity“, „4 entity's“). Ordinals: `_ordinal_other` only,
   with „e“: „elke {{count}}e golf“, „3e plaats“. In game RC_PLACE is „%de“.
@@ -111,7 +112,8 @@ names, bot command examples (go b, rush a: the bots' chat parser reads English).
 | spawn / respawn | spawn / respawn, spawnen / respawnen (gespawnd, gerespawnd) | |
 | revive | reviven, revive | Dutch players say reviven („Revive“ perk name stays); Revive ≠ Respawn |
 | spawn protection | spawnbescherming | |
-| knocked down / down (revivable) | neergeschoten / down | never „gevallen“ (= dead in battle) |
+| knocked down / down (revivable) | neergeschoten / down | never „gevallen“ (= dead in battle) or „ligt neer“: „%s is down!“ |
+| hold / press USE | „Houd USE ingedrukt“ / „Druk op USE“ | |
 | fall (falling, fall height) | val, vallen; valhoogte | |
 | walk (key) | sluipen | |
 | buy / buy time / buy menu | kopen / kooptijd / koopmenu | |
@@ -146,11 +148,16 @@ names, bot command examples (go b, rush a: the bots' chat parser reads English).
 | map restart | maprestart | |
 | time limit | tijdslimiet | |
 | God mode / noclip | godmode / noclip | |
-| kick / ban | kicken / bannen; kick / ban | |
-| mute | muten (dempen) | |
+| kick / ban | kicken / bannen; kick / ban | participle „gebannen“ (Dutch verb bannen, bande, gebannen): „{{name}} is gebannen“, „Gebannen spelers“; never gebannd/gebanned |
+| mute | muten (dempen) | 3rd person „mutet“, participle „gemutet“, attributive „gemutete speler“ (like „geüpdatet“); never „gemute“ |
 | slay / slap | slayen / slappen | |
 | skin / player model | skin / spelermodel (model) | |
 | HUD / radar / ping / FPS | HUD / radar / ping / FPS | |
+| heal (player) | healen, „geheald“ („{{name}} wordt geheald…“) | |
+| salty / tilty | salty / tiltgevoelig | never „zout“ |
+| objective (bomb, hostages) | objective („speelt de objective“, „Objectivespeler“) | never „doel“ (football) |
+| pub / public server | pub, pubserver | never „publieke server“ |
+| first to 16 (MR15) | „wie het eerst 16 rondes wint“ | never „eerst bij 16“ |
 | texture pack / sound pack | texturepack / soundpack | |
 | round-end music | muziek aan het eind van de ronde (label: „Rondemuziek“) | |
 | Quake sounds | Quake-sounds | |
@@ -228,7 +235,7 @@ names, bot command examples (go b, rush a: the bots' chat parser reads English).
 | Settings | Instellingen |
 | Health (server tab) | Status |
 | Overview (server tab) | Overzicht |
-| Community | Community |
+| Community | Community (page name: no article, capital: „uit Community“, „Aan Community toevoegen“; „de community“ only for the people) |
 
 ## UI verbs
 
@@ -352,6 +359,19 @@ the space bar is called „spatiebalk“.) In sentences: „Ctrl+Z maakt ongedaa
 | Volume (sound) vs trigger volume | Volume vs triggervolume | |
 | Pitch (sound) vs pitch (angle) | Toonhoogte vs pitch | |
 | Dot (product) / Cross (product) | Inproduct / Uitproduct | |
+| Key (keyboard, Tell Player To Bind) | Toets | „Sleutel“ only for data keys |
+| Item (array) | Element | game items: item |
+| In / Out (default pins), Enter (Gate) | Ingang / Uitgang | never „In“/„Uit“ |
+| In Min..Out Max (Map Range) | Van min..Naar max | |
+| Screen Fade / env_fade | Scherm inkleuren / Schermfades (layer) | never „vervagen“ (= blur) |
+| Reloaded (event, fires at start) | Herladen gestart | |
+| Player About To Be Hurt | Vóór schade aan speler | |
+| Idle For | Tijd inactief | |
+| info_target / path_corner | Richtpunt / Padpunt | never „Doelpunt“ (football goal) |
+| fire (map I/O) | triggeren | never „afvuren“ |
+| shear (editor) | scheeftrekken, scheeftrekking | never „schuinen“ |
+| upgrade bench | upgradetafel | |
+| Every (s) / Retry every / Play again every | Interval (s) / Interval tussen pogingen / Herhalen na | |
 
 Node titles: events as noun + participle („Ronde gestart“, „Speler gedood“, „Bom geplant“);
 actions as object + infinitive like buttons („Wapen geven“, „Ronde beëindigen“, „Map
@@ -368,7 +388,10 @@ wisselen“); Set X „X instellen“, Get X „X ophalen“; checks „Is …�
 | credits | credits |
 | Browse / Installed / Publish / Yours | Bladeren / Geïnstalleerd / Publiceren / Van jou |
 | Try it / Get | Uitproberen / Ophalen |
-| creature / NPC | wezen (het), mv. wezens / NPC |
+| creature / NPC | wezen (het), mv. wezens / NPC; compounds without s: wezentype, wezenlijst, wezennaam |
+| creature tier | tier („Tier 1“, „Wezentier instellen“); loot tier stays „niveau“ | never „niveau“ for creatures (clashes with botniveau) |
+| crate / supply crate | kist / bevoorradingskist | never „krat“ |
+| healing items / drink | heelitems / Energydrank | as the HUD shows |
 | health (HP) | HP in values („100 HP“), „health“ in labels („Health“), never „levens“ |
 | wave | golf, mv. golven |
 | turret | geschutstoren / turret: use „turret“ |
@@ -406,7 +429,7 @@ lines stays ASCII „...“ like the English.
 Mode names (GM_MODE_NAME_*, also app `mods`, `setup`): Klassiek, Mesarena, Alleen pistolen,
 Alleen Deagle, Alleen AWP, Granatenoorlog, Kreedz (klimmen), Racen. Kept: Deathmatch, Free for
 all, Gun Game (teams/solo), Zombie Plague (Advanced), Match (5v5), Scoutz & Knivez, Surf,
-Warcraft 3, Hide and Seek (Dutch servers say HNS / Hide and Seek), Paintball, Deathrun,
+Warcraft 3, Hide and Seek (Dutch servers say HNS / Hide and Seek; the mode is never „Verstoppertje“, which is only the Jailbreak game), Paintball, Deathrun,
 Jailbreak, Fun, Base Builder, SoccerJam, Zombie Escape, SuperHero, Last Stand, Battle Royale
 (Duo's, Squads). Presets: Competitief 5v5, Arcadechaos, Sniperduel, Mesgevecht op de maan,
 Zombienacht, Surfsessie, Relaxed oefenen.
@@ -447,8 +470,9 @@ Zombienacht, Surfsessie, Relaxed oefenen.
 | Run full setup | „Volledige installatie“ | settings, mods, match |
 | Backups & defaults | „Back-ups & standaard“ | |
 | the game's menus (New Game, Find Servers, LAN) | kept English in quotes: „New Game“, „Find Servers“ | CS 1.6 has no Dutch UI |
+| macOS Applications folder | Programma's („CrossOver staat niet in Programma's“) | never „Apps“ |
 | Windows / macOS paths | „Instellingen > Netwerk en internet“, „Privénetwerk“, „Systeeminstellingen > Privacy en beveiliging > Microfoon“, „Sta toe“, prullenmand, Verkenner | |
-| Kill all / Kick all (bots) | Alle doden / Alle kicken | kept apart |
+| Kill all / Kick all (bots) | Alle bots doden / Alle bots kicken | „Alle doden“ reads as „all the dead“ |
 | AI Conversation | AI-gesprekken (verb plural: „AI-gesprekken staan aan“) | |
 | bot voice commands | spraakopdrachten voor bots; voice chat stays „voice“ | |
 | written lines (bot chat) | vaste zinnen | |
@@ -470,7 +494,7 @@ Zombienacht, Surfsessie, Relaxed oefenen.
 | Content browser / Mine | contentbrowser / Van mij | editor |
 | cordon / seal | cordon (kader) / afsluiting | |
 | camp spot / sniper spot / hold point / avoid zone / preferred route | campplek / sniperplek / houdpunt / mijdzone / voorkeursroute | hints |
-| nav area / drop / reach check | area / drop / bereikcontrole | navfix |
+| nav area / drop / reach check | gebied, mv. gebieden (navgebied; „{{count}} gebied“, „Navgebied {{id}}“; het gebied) / drop / bereikcontrole | everywhere: navfix, callouts, doctor, health, panels, viewer, server |
 | paint / erase (callouts) | penseel / gum | |
 | spray design / template / font | ontwerp / sjabloon / lettertype | |
 | focus mode / bookmark | focusmodus / bladwijzer | |
@@ -481,3 +505,5 @@ Zombienacht, Surfsessie, Relaxed oefenen.
 | Security and health | Beveiliging en status | |
 | inserted {{what}} words that would need de/het | colon form: „{{what}}: te groot“ | |
 | Bot command examples (misc botCommands.lines.*) | stay English | bots read English |
+| „before“ where „voor“ could read as „for“ | vóór („Waarschuwing vóór KOS“, „er vóór deze kwamen“) | |
+| other English loan participles | gespawnd, gerespawnd, gedefused, geüpdatet | |

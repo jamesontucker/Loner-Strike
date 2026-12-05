@@ -58,7 +58,7 @@
     "tracksDeleted": "De nummers worden gewist.",
     "about": {
       "14773": "Zes Rammstein-fragmenten van ongeveer 20 seconden (2010): drie voor de winst van elk team. Ongeveer 0,5 MB per stuk.",
-      "82836": "Zes muziekjes van 8 seconden, drie voor elk team. Ongeveer 0,3 MB per stuk.",
+      "82836": "Zes korte jingles van 8 seconden, drie voor elk team. Ongeveer 0,3 MB per stuk.",
       "57946": "Vijf nummers die niet aan een team vastzitten, dus ze spelen voor beide kanten. Ongeveer 0,5 MB per stuk.",
       "90672": "Omroeper in Unreal Tournament-stijl. Vervangt de Quake-sounds die het spel al heeft met dezelfde namen: first blood, double kill, killing spree, rampage, monster kill, godlike en headshot.",
       "36543": "Vervangt de radioregels “Counter-Terrorists win” en “Terrorists win” door de rondemuziek van CS:GO.",
@@ -91,7 +91,7 @@
   "removeTrackPackAsk": "{{name}} verwijderen? Het bestand wordt gewist. Het zat bij {{pack}}.",
   "removing": "Bezig met verwijderen…",
   "restartMap": "Map herstarten",
-  "restarting": "Herstart…",
+  "restarting": "Bezig met herstarten…",
   "restartingMap": "De map herstart…",
   "roundEndMusic": "Rondemuziek",
   "sectionsLabel": "Onderdelen van “Geluiden”",

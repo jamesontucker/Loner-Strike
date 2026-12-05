@@ -5,12 +5,12 @@
     "thisGameIsMissingThe": "Dit spel mist de Loner-Strike-plugin voor statistieken en moderatie."
   },
   "useBan": {
-    "onlyPlayersWithASteamid": "Alleen spelers met een SteamID kunnen gebanned worden. LAN-spelers en bots niet.",
+    "onlyPlayersWithASteamid": "Alleen spelers met een SteamID kunnen gebannen worden. LAN-spelers en bots niet.",
     "anAdminOrTheOwner": "Een admin of de eigenaar kan de ban opheffen bij “Bans”.",
     "youCanLiftItUnder": "Je kunt de ban opheffen bij “Bans”.",
     "ban": "Bannen",
-    "isBanned": "{{player}} is gebanned",
-    "banning": "{{player}} wordt gebanned…",
+    "isBanned": "{{player}} is gebannen",
+    "banning": "{{player}} wordt gebannen…",
     "aTimedBanAlsoEnds": "Een tijdelijke ban eindigt ook als de server herstart.",
     "banWeek": "{{player}} een week bannen? De speler wordt gekickt als die aan het spelen is. {{note}}",
     "banGood": "{{player}} permanent bannen? De speler wordt gekickt als die aan het spelen is. {{note}}"
@@ -85,9 +85,9 @@
     "nothingSaidYetChatShows": "Nog niets gezegd. De chat verschijnt hier zodra mensen praten.",
     "chatLines": "Chatregels",
     "team": "(team)",
-    "muted": " · gemute, {{left}}",
+    "muted": " · gemutet, {{left}}",
     "everythingTheySaid": "Alles wat de speler zei",
-    "noSteamidALanPlayer": "Geen SteamID (een LAN-speler), dus deze speler kan hier niet gemute of gebanned worden. Admins in het spel kunnen amx_gag gebruiken.",
+    "noSteamidALanPlayer": "Geen SteamID (een LAN-speler), dus deze speler kan hier niet gemutet of gebannen worden. Admins in het spel kunnen amx_gag gebruiken.",
     "showOlderLines": "Oudere regels tonen"
   },
   "reportsTab": {
@@ -119,15 +119,15 @@
     "unmuting": "Mute van {{player}} wordt opgeheven…",
     "isTooShortOrToo": "“{{word}}” is te kort of te lang. Woorden zijn 2 tot 31 letters.",
     "wordListSaved": "Woordenlijst opgeslagen",
-    "mutedPlayers": "Gemute spelers",
-    "aMutedPlayerCantUse": "Een gemute speler kan chat, voice of allebei niet gebruiken tot de mute afloopt, ook niet na weggaan en terugkomen. Commando's zoals /rtv werken nog wel. Bots worden nooit gemute.",
+    "mutedPlayers": "Gemutete spelers",
+    "aMutedPlayerCantUse": "Een gemutete speler kan chat, voice of allebei niet gebruiken tot de mute afloopt, ook niet na weggaan en terugkomen. Commando's zoals /rtv werken nog wel. Bots worden nooit gemutet.",
     "chatAndVoice": "Chat en voice",
     "chat": "Chat",
     "voice": "Voice",
     "anAdminOrTheOwner": "Een admin of de eigenaar heft mutes op",
-    "nobodyIsMuted": "Niemand is gemute.",
+    "nobodyIsMuted": "Niemand is gemutet.",
     "muteBySteamid": "Muten op SteamID",
-    "mutesThemForEveryoneOn": "Mute de speler voor iedereen op de server. Spelers kunnen iemand nog steeds alleen voor zichzelf muten via het scoreboard.",
+    "mutesThemForEveryoneOn": "Mutet de speler voor iedereen op de server. Spelers kunnen iemand nog steeds alleen voor zichzelf muten via het scoreboard.",
     "steamidLikeSteam01": "SteamID, zoals STEAM_0:1:12345",
     "orSelectSomeoneOnThe": "Of selecteer iemand op het tabblad <TabLink>Spelers</TabLink>, in de chatlog of in de statistieken.",
     "thatIsntASteamidYet": "Dat is nog geen SteamID. Een SteamID ziet eruit als STEAM_0:1:12345.",
@@ -162,7 +162,7 @@
     "claimedTheServerForLoner": "Server geclaimd voor Loner-Strike-rollen",
     "unclaimedTheServer": "Claim op de server opgegeven",
     "madeANewDiscordOwner": "Nieuwe Discord-eigenaarscode gemaakt",
-    "anApplicant": "een aanmelder",
+    "anApplicant": "een kandidaat",
     "aModerator": "een moderator",
     "removedApplication": "{{who}} verwijderd (aanmelding)"
   },
@@ -171,7 +171,7 @@
   },
   "linkHelp": {
     "linkYourSteamAccountTo": "Je Steam-account aan Discord koppelen",
-    "onAnyLonerStrikeServer": "Zeg op een willekeurige Loner-Strike-server <b>/link</b> in de chat van het spel. Je krijgt een code zoals <code>ABCD-EFGH</code>, 10 minuten geldig.",
+    "onAnyLonerStrikeServer": "Typ op een willekeurige Loner-Strike-server <b>/link</b> in de chat van het spel. Je krijgt een code zoals <code>ABCD-EFGH</code>, 10 minuten geldig.",
     "inTheDiscord": "Typ in de Discord-server van <link>Loner-Strike</link> <code>/link code:ABCD-EFGH</code> in een willekeurig kanaal (niet in een DM aan de bot). Alleen jij ziet het antwoord.",
     "thatTiesYourDiscordAccount": "Dat koppelt je Discord-account aan je SteamID, één op één. Supporter-VIP en je aanmelden als moderator van een server hebben dat nodig. <code>/link</code> zonder meer in Discord laat zien waaraan je gekoppeld bent; <code2>/unlink</code2> maakt het ongedaan. Een server die niet geclaimd is, of waarvan de Loner-Strike van de eigenaar dicht is, kan geen codes maken: gebruik dan een officiële server. Om een officiële server te modereren, koppel je op een officiële server."
   },
@@ -201,7 +201,7 @@
     "making": "Bezig met maken…",
     "getACode": "Code ophalen",
     "yourDiscordAccountIsLinked": "Je Discord-account is gekoppeld als eigenaar: aanmeldingen komen per DM naar jou.",
-    "takeModeratorApplications": "Aanmeldingen als moderator aannemen",
+    "takeModeratorApplications": "Aanmeldingen voor moderator ontvangen",
     "playersCanApplyToModerate": "Spelers kunnen zich vanuit de Discord van Loner-Strike aanmelden om deze server te modereren.",
     "letLonerStrikeDiscordModerators": "Moderators van de Loner-Strike-Discord laten beslissen",
     "applicationsAlsoGoToThe": "Aanmeldingen gaan ook naar de moderators van de Discord, die ze kunnen goedkeuren of afwijzen. Je kunt altijd zelf beslissen.",
@@ -213,7 +213,7 @@
     "inviteSentToOnDiscord": "Uitnodiging naar {{discord_name}} gestuurd op Discord.",
     "sendingInvite": "Uitnodiging wordt verstuurd…",
     "removeAsAModeratorTheir": "{{discord_name}} als moderator verwijderen? De toegang via de app en de rol in het spel verdwijnen meteen, en de Discord-rol ook.",
-    "cancelSInviteItStops": "De uitnodiging van {{discord_name}} intrekken? Hij werkt dan niet meer.",
+    "cancelSInviteItStops": "De uitnodiging van {{discord_name}} intrekken? Ze werkt dan niet meer.",
     "remove": "Verwijderen",
     "cancelTheInvite": "Uitnodiging intrekken",
     "isntAModeratorAnyMore": "{{discord_name}} is geen moderator meer.",
@@ -234,11 +234,11 @@
     "aLinkMadeOnA": "Een koppeling op de server van een host bewijst alleen wat die server zag.",
     "revoke": "Intrekken",
     "cancelInvite": "Uitnodiging intrekken",
-    "waitingForThemToAccept": "Wachten tot de uitnodiging geaccepteerd wordt; hij verloopt {{when}}.",
+    "waitingForThemToAccept": "Wachten tot de uitnodiging geaccepteerd wordt; ze verloopt {{when}}.",
     "waitingForThemToAccept2": "Wachten tot de uitnodiging geaccepteerd wordt.",
     "theirLastInviteRanOut": "De laatste uitnodiging is ongebruikt verlopen. Je kunt een nieuwe maken.",
     "decidedBy": "Besloten door {{decided_by}}.",
-    "theirDiscordDmsAreClosed": "DM's in Discord staan dicht bij deze persoon: stuur hem op een andere manier. Hij werkt één keer, voor diens SteamID, 24 uur lang.",
+    "theirDiscordDmsAreClosed": "DM's in Discord staan dicht bij deze persoon: stuur de uitnodiging op een andere manier. Ze werkt één keer, voor diens SteamID, 24 uur lang.",
     "theirApplication": "Aanmelding",
     "whenTheyreAround": "Wanneer beschikbaar"
   },
@@ -316,7 +316,7 @@
   "status": {
     "wordsStarredOut": "woorden weggesterd",
     "notSentSwearing": "niet verstuurd: schelden",
-    "mutedNotSent": "gemute, niet verstuurd",
+    "mutedNotSent": "gemutet, niet verstuurd",
     "report": "melding"
   },
   "time": {

@@ -16,7 +16,7 @@
     "remove": "Verwijderen",
     "removingSOwnRotation": "Eigen rotatie van {{modeName}} wordt verwijderd…",
     "mapRotation": "Maprotatie",
-    "aMapVoteStillWins": "Een mapstemming wint nog steeds, en mappresets kiezen nog steeds de modus (een surf_-map speelt Surf). Spelers kunnen <b>nextmap</b> zeggen om te zien wat er komt.",
+    "aMapVoteStillWins": "Een mapstemming wint nog steeds, en mappresets kiezen nog steeds de modus (een surf_-map speelt Surf). Spelers kunnen <b>nextmap</b> typen om te zien wat er komt.",
     "whenAMapsTimeRuns": "Als de tijd van een map op is, wordt de volgende willekeurig uit deze lijst gekozen (“Willekeurige volgorde” staat aan).",
     "whenAMapsTimeRuns2": "Als de tijd van een map op is, komt de volgende uit deze lijst, op volgorde.",
     "whichRotation": "Welke rotatie",
@@ -48,7 +48,7 @@
     "randomOrder": "Willekeurige volgorde",
     "theNextMapIsA": "De volgende map is een willekeurige uit de lijst, zonder de maps die net gespeeld zijn.",
     "mapVotesUseTheRotation": "Mapstemmingen gebruiken de rotatie",
-    "whenPlayersVoteForThe": "Als spelers op de volgende map stemmen (door rtv in de chat te zeggen), biedt de stemming alleen maps uit de rotatie aan, in plaats van elke map die bots kunnen spelen.",
+    "whenPlayersVoteForThe": "Als spelers op de volgende map stemmen (door rtv in de chat te typen), biedt de stemming alleen maps uit de rotatie aan, in plaats van elke map die bots kunnen spelen.",
     "savingMode": "Rotatie van {{mode}} wordt opgeslagen…",
     "theMapsMadeForIt": "de maps die ervoor gemaakt zijn",
     "theMainRotation": "de hoofdrotatie",
@@ -107,7 +107,7 @@
     "awayPlayers": "AFK-spelers",
     "someoneWhoDoesntPressA": "Wie een tijdje geen toets indrukt of de muis niet beweegt, gaat naar de toeschouwers en kan daarna gekickt worden.",
     "moveToSpectatorAfter": "Naar toeschouwers na",
-    "ofDoingNothingWhileAlive": "Niets doen terwijl je leeft. Eerst komt er een waarschuwing.",
+    "ofDoingNothingWhileAlive": "Zonder iets te doen terwijl de speler nog leeft. Eerst komt er een waarschuwing.",
     "thenKickAfter": "Daarna kicken na",
     "unlessTheyJoinATeam": "Tenzij de speler weer een team kiest. Wie nooit een team kiest, wacht beide keren.",
     "highPing": "Hoge ping",
@@ -115,7 +115,7 @@
     "pingLimit": "Pinglimiet",
     "theirAveragePingOverThe": "De gemiddelde ping over de laatste 30 seconden.",
     "kickAfter": "Kicken na",
-    "checksInARowOver": "Controles achter elkaar boven de limiet, 10 seconden na elkaar. Admins en moderators worden nooit gekickt voor hun ping.",
+    "checksInARowOver": "Controles achter elkaar boven de limiet, met 10 seconden ertussen. Admins en moderators worden nooit gekickt voor hun ping.",
     "never": "Nooit"
   },
   "joinsVotes": {
@@ -130,7 +130,7 @@
     "leaveOutBots": "Bots weglaten",
     "botsComeAndGoA": "Bots komen en gaan vaak. Laat dit aan om de chat rustig te houden.",
     "playerVotes": "Stemmingen van spelers",
-    "playersSayVotekickOrVoteban": "Spelers zeggen /votekick of /voteban, kiezen iemand uit een menu, en alle anderen stemmen 20 seconden lang. Eigenaars met immuniteit{{host}} en HLTV (de toeschouwersrelay) kunnen niet weggestemd worden.",
+    "playersSayVotekickOrVoteban": "Spelers typen /votekick of /voteban, kiezen iemand uit een menu, en alle anderen stemmen 20 seconden lang. Eigenaars met immuniteit{{host}} en HLTV (de toeschouwersrelay) kunnen niet weggestemd worden.",
     "voteKick": "Votekick",
     "someoneKickedThisWayCan": "Wie op deze manier gekickt wordt, kan meteen weer joinen.",
     "voteBan": "Voteban",
@@ -144,7 +144,7 @@
     "banLength": "Duur van de ban",
     "bySteamAccountOrBy": "Op Steam-account, of op adres voor spelers zonder account.",
     "botsCanBeVoteKicked": "Bots kunnen weggestemd worden",
-    "handyWhenABotIs": "Handig als een bot het spel verpest. Het aantal bots gaat één omlaag. Bots kunnen nooit gebanned worden.",
+    "handyWhenABotIs": "Handig als een bot het spel verpest. Het aantal bots gaat één omlaag. Bots kunnen nooit gebannen worden.",
     "none": "Geen"
   },
   "schedule": {
@@ -213,7 +213,7 @@
     "joinOurDiscordDiscordGg": "Join onze Discord: discord.gg/yourserver",
     "rulesNoCheatingNoSpawn": "Regels: niet cheaten, niet spawncampen, doe normaal.",
     "sayRtvToVoteFor": "Typ rtv om op een nieuwe map te stemmen. Hierna: {nextmap}",
-    "likeTheServerSayDonate": "Vind je de server leuk? Typ /donate om hem draaiende te houden."
+    "likeTheServerSayDonate": "Vind je de server leuk? Typ /donate en help hem draaiende te houden."
   },
   "extrasTabs": {
     "mapRotation": "Maprotatie",

@@ -15,7 +15,7 @@
   },
   "copyToServers": {
     "copyToAServer": "{{map}} naar een server kopiëren",
-    "theMapGoesWithWhat": "De map gaat mee met wat hij nodig heeft (textures, sky, models, geluiden, het botbestand). Bestanden die een server al heeft blijven zoals ze zijn.",
+    "theMapGoesWithWhat": "De map gaat samen met alles wat hij nodig heeft (textures, sky, models, geluiden, het botbestand). Bestanden die een server al heeft blijven zoals ze zijn.",
     "lookingAtYourServers": "Je servers worden bekeken…",
     "youHaveNoServersThat": "Je hebt nog geen servers die zijn ingesteld.",
     "servers": "Servers",
@@ -32,7 +32,7 @@
   "copyFromGame": {
     "copyingMapsTo": "Maps worden gekopieerd naar {{name}}…",
     "copyMapsFromYourGame": "Maps uit je spel kopiëren",
-    "mapsInYourGameThat": "Maps in je spel die {{name}} nog niet heeft. Elke map gaat mee met wat hij nodig heeft; bestanden die de server al heeft blijven zoals ze zijn.",
+    "mapsInYourGameThat": "Maps in je spel die {{name}} nog niet heeft. Elke map gaat samen met alles wat hij nodig heeft; bestanden die de server al heeft blijven zoals ze zijn.",
     "lookingAtYourMaps": "Je maps worden bekeken…",
     "hasEveryMapYourGame": "{{name}} heeft elke map die je spel heeft.",
     "searchYourMaps": "Je maps zoeken",

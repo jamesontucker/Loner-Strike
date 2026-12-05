@@ -88,11 +88,11 @@
     "backToReview": "Terug naar het overzicht"
   },
   "done": {
-    "title": "Je bent klaar",
+    "title": "Alles staat klaar",
     "text": "Start het spel en Loner-Strike maakt zelf verbinding.",
     "f3": "In het spel: modi, maps, bots en instellingen. <b>F4</b> is het snelmenu.",
     "mapsKey": "Maps",
-    "maps": "De meeste maps zijn klaar voor de bots. Een nieuwe map kost ze een paar minuten om te leren.",
+    "maps": "De meeste maps zijn klaar voor de bots. Een nieuwe map leren ze in een paar minuten.",
     "makeKey": "Maken",
     "make": "Bouw maps en spelmodi, of host een server, bij “Tools” en “Servers”.",
     "phoneKey": "Telefoon",

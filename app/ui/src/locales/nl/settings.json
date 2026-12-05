@@ -14,7 +14,7 @@
     "title": "Updates",
     "available": "Versie {{version}} is beschikbaar.",
     "whatsNew": "Wat is er nieuw",
-    "upToDateSince": "Je bent bijgewerkt volgens de laatste controle.",
+    "upToDateSince": "Bij de laatste controle had je de nieuwste versie.",
     "notChecked": "Nog niet gecontroleerd.",
     "latest": "Je hebt de nieuwste versie.",
     "installOnComputer": "Installeer de update op de computer waarop Loner-Strike draait.",
@@ -22,8 +22,8 @@
     "installing": "Bezig met installeren…",
     "installingNamed": "Loner-Strike {{version}} wordt geïnstalleerd…",
     "installingUpdate": "Update voor Loner-Strike wordt geïnstalleerd…",
-    "restarting": "Herstart…",
-    "installed": "Geïnstalleerd. Herstart…",
+    "restarting": "Bezig met herstarten…",
+    "installed": "Geïnstalleerd. Bezig met herstarten…",
     "notInstalled": "De update is niet geïnstalleerd.",
     "checkNow": "Nu controleren",
     "checking": "Bezig met controleren…",
@@ -104,7 +104,7 @@
     "info": "Elke folder op deze computer met ruimte voor de serverbestanden (ongeveer 1 GB per server).",
     "backToUsual": "Nieuwe servers komen weer op de standaardplek",
     "picked": "Nieuwe servers komen in die folder",
-    "goingBack": "Terug naar de standaard serverfolder…"
+    "goingBack": "Bezig met terugzetten naar de standaardserverfolder…"
   },
   "setup": {
     "title": "Installatie",
@@ -206,7 +206,7 @@
     "data": "De instellingen, de serverlijst, mapgegevens, caches en downloads worden gewist, en ook de statistieken, admins en XP die een gewone verwijdering bewaart. Daarna sluit de app af.",
     "afterMac": "De app zelf blijft staan. Sleep Loner-Strike daarna naar de prullenmand.",
     "afterWindows": "De app zelf blijft staan. Verwijder hem daarna in “Instellingen > Apps” van Windows.",
-    "away": "Servers op andere machines blijven onaangeroerd en draaien door: {{servers}}. Wil je er ook een uitzetten, wis die dan eerst bij “Servers”.",
+    "away": "Servers op andere machines blijven onaangeroerd en draaien door: {{servers}}. Wil je er ook een weghalen, wis die dan eerst bij “Servers”.",
     "sure": "Ik begrijp dat dit niet ongedaan kan worden",
     "cancel": "Annuleren"
   }

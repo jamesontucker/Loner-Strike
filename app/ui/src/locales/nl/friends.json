@@ -31,7 +31,7 @@
     "connect": "Verbinding maken met playit.gg…",
     "disconnect": "Verbinding met playit.gg wordt verbroken…",
     "cancel": "Bezig met annuleren…",
-    "start": "Delen start…",
+    "start": "Delen wordt gestart…",
     "stop": "Delen wordt gestopt…",
     "server": "Je server wordt opgeslagen…",
     "method": "Manier van verbinden wordt gewisseld…",
@@ -165,7 +165,7 @@
     "pw": "Joinwachtwoord",
     "pwInfo": "Iedereen die joint heeft dit nodig, hoe ze ook verbinden. Het staat in het uitnodigingsbericht.",
     "pwPlaceholder": "Geen wachtwoord",
-    "makeOne": "Een maken",
+    "makeOne": "Genereren",
     "pwNote": "Letters, cijfers, - en _. Laat het leeg om iedereen met het adres binnen te laten.",
     "save": "Opslaan",
     "saving": "Bezig met opslaan…"

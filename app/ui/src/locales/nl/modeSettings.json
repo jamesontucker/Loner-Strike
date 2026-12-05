@@ -242,7 +242,7 @@
     }
   },
   "gm_hb_tilt": {
-    "name": "Bots tilten & panikeren",
+    "name": "Bots tilten & raken in paniek",
     "options": {
       "0": "Aan",
       "1": "Uit"
@@ -460,14 +460,14 @@
     }
   },
   "gm_atmo_adverts": {
-    "name": "Serveradverts",
+    "name": "Serverreclame",
     "options": {
       "0": "Aan",
       "1": "Uit"
     }
   },
   "gm_atmo_spec": {
-    "name": "Bots zitten uit in spec",
+    "name": "Bots zitten soms in spec",
     "options": {
       "0": "Aan",
       "1": "Uit"
@@ -571,7 +571,7 @@
     }
   },
   "pbmoves_enabled": {
-    "name": "Sprinten (rechtermuisklik)",
+    "name": "Sprinten (rechtermuisknop)",
     "options": {
       "0": "Aan",
       "1": "Uit"
@@ -651,7 +651,7 @@
     }
   },
   "lst_overrun": {
-    "name": "Basis onder de voet na",
+    "name": "Basis overlopen na",
     "options": {
       "0": "10 s",
       "1": "15 s",
@@ -713,7 +713,7 @@
     }
   },
   "dr_bot_trap_chance": {
-    "name": "Valgretigheid van bot",
+    "name": "Hoe gretig bots vallen activeren",
     "options": {
       "0": "Laag",
       "1": "Normaal",
@@ -828,7 +828,7 @@
     }
   },
   "gm_jb_warn": {
-    "name": "Waarschuwing voor KOS",
+    "name": "Waarschuwing vóór KOS",
     "options": {
       "0": "Aan",
       "1": "Uit"
@@ -842,7 +842,7 @@
     }
   },
   "gm_jb_freekill_limit": {
-    "name": "Freekills voor wissel",
+    "name": "Freekills vóór wissel",
     "options": {
       "0": "2",
       "1": "3",
@@ -936,7 +936,7 @@
     }
   },
   "gm_jb_rebels": {
-    "name": "Gevangene-bots rebelleren",
+    "name": "Gevangenenbots rebelleren",
     "options": {
       "0": "Nooit",
       "1": "Minder",
@@ -945,14 +945,14 @@
     }
   },
   "gm_jb_escort": {
-    "name": "Bewaker-bots escorteren",
+    "name": "Bewakerbots escorteren",
     "options": {
       "0": "Aan",
       "1": "Uit"
     }
   },
   "gm_jb_posts": {
-    "name": "Bewaker-bots blijven op post",
+    "name": "Bewakerbots blijven op post",
     "options": {
       "0": "Aan",
       "1": "Uit"
@@ -1078,7 +1078,7 @@
     }
   },
   "bot_walk": {
-    "name": "Bots lopen alleen",
+    "name": "Bots rennen niet",
     "options": {
       "0": "Uit",
       "1": "Aan"
@@ -1591,7 +1591,7 @@
     }
   },
   "mp_infinite_grenades": {
-    "name": "Oneindig granaten",
+    "name": "Onbeperkte granaten",
     "options": {
       "0": "Uit",
       "1": "Aan"

@@ -2,12 +2,12 @@
   "ago": {
     "justNow": "Zojuist",
     "min": "{{count}} min geleden",
-    "h": "{{count}} u geleden",
+    "h": "{{count}} uur geleden",
     "d": "{{count}} d geleden"
   },
   "serverBrowser": {
-    "lookingForGamesOnYour": "Zoeken naar games op je netwerk…",
-    "askingTheServers": "Servers worden gevraagd…",
+    "lookingForGamesOnYour": "Bezig met zoeken naar games op je netwerk…",
+    "askingTheServers": "Servers worden opgevraagd…",
     "joining": "Verbinding maken met {{server}}",
     "addedToFavorites": "Toegevoegd aan favorieten",
     "removedFromFavorites": "Verwijderd uit favorieten",
@@ -25,7 +25,7 @@
     "noReply": "Geen antwoord",
     "hideFilters": "Filters verbergen",
     "changeFilters": "Filters wijzigen",
-    "lookingOnYourNetwork": "Zoeken op je netwerk…",
+    "lookingOnYourNetwork": "Bezig met zoeken op je netwerk…",
     "removeFromFavorites": "Uit favorieten verwijderen",
     "saving": "Bezig met opslaan…",
     "serverInfo": "Serverinfo",
@@ -55,7 +55,7 @@
   },
   "serverInfo": {
     "couldntReachTheApp": "Kon de app niet bereiken.",
-    "askingTheServer": "Server wordt gevraagd…",
+    "askingTheServer": "Server wordt opgevraagd…",
     "serverInfo": "Serverinfo: {{server}}",
     "address": "Adres",
     "game": "Spel",
