@@ -1176,3 +1176,30 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   - Added: any link a human has been at for 12 s getting nowhere is taken out (not when holding, riding, boosting or
     fighting). v176, 14 rounds: 5 cuts, none at the gap, and no crossings yet (6 rows past it in v171, 0 now).
 - No merge: no wins.
+
+## Round 47: merge candidate (not merged), blackmesa's catwalk crossed, mario's teleport way
+
+- Candidate: origin/ls-24 `e5b5bcb` + ls-ze3 `291ba9d` (clip cost off), built on the bench (local ls24 `3ccfc9f`,
+  not pushed). glacial_dp, 25-min batches:
+  - Base `e5b5bcb`: 3/10, 4/12, 1/11 = 8/33 (24%).
+  - Candidate, all on: 2/12 + 0/12, then 1/14 = 3/38 (8%).
+  - With switches off: link cuts + ladder queue off 3/8 and 0/10; queue only off 2/12; cuts only off 2/13; barricade
+    and fragile-floor changes off 2/14; every new switch off 3/10.
+  - Noisy, but the candidate is below the base, and no single switch brings it back. Not merged.
+  - Classic de_dust2 (2 x 10 min each): candidate 9 and 8 rounds, 45/46 kills, stuck spells over 10 s 4/4 (longest
+    16 s); base 7 and 8 rounds, 41/43 kills, 1/1 (longest 6 s). None of the new code runs outside Zombie Escape (the
+    ZE-only checks return early), so I take that as noise, but it's worth a third pair.
+- blackmesa, the 167-unit jump: in Zombie Escape a gap jump cost the same as a walk. Deathrun's extra cost for gap
+  links (LsDrLinkCost) only applies in deathrun. Now Zombie Escape adds 250 + 4 x the gap to a link across a gap
+  (not teleports or rides), `bot_ls_ze_gap_cost` (0 off). ls-ze3 `2636a78`.
+  - The route now goes along the catwalk and through the gap in its railing.
+  - v177, two batches, 16 rounds: rows past the gap 11 and 14, beyond it 77 and 80 (0 in round 46). Both batches
+    reached the last route point (2675 1975).
+  - Humans now board the escape at the heli pad ("ride: on board" at (2400 2200 1200)), but the ride never starts.
+    `ls_mode ze status` says "the escape not found" on this map. Next for blackmesa: what starts that ride.
+- mario's teleport way: the 256-unit "climb" into the west teleports is a real ladder (`*146`, x -3644, z 1280-1536).
+  Past the landing, the way up from (-650 17 1024) to the 1280 corridor is a ladder (`*102`) behind a 500-health
+  breakable (`*188`, "ladder_mario_001") that has to be shot. With fragile floors at 20000 the route to the east side
+  still goes over the bridge (cost 48318), so that ladder-behind-a-breakable part probably isn't in the nav as a way.
+  Next: check `*102` against the nav (a ladder behind a breakable, linked when the breakable is a gate).
+- Not done: nuke.
