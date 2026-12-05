@@ -1,0 +1,183 @@
+{
+  "sections": "Onderdelen",
+  "section": {
+    "play": "Spelen",
+    "bots": "Bots",
+    "match": "Regels",
+    "fun": "Effecten",
+    "addons": "Add-ons",
+    "extras": "Rotatie & extra's",
+    "players": "Spelers",
+    "community": "Moderatie",
+    "stats": "Statistieken",
+    "admins": "Admins",
+    "welcome": "Welkomstpagina",
+    "friends": "Met vrienden",
+    "browser": "Servers zoeken",
+    "maps": "Maps",
+    "mods": "Mods",
+    "skins": "Skins & models",
+    "sounds": "Geluiden",
+    "more": "Meer halen",
+    "servers": "Servers",
+    "tools": "Tools",
+    "settings": "Instellingen"
+  },
+  "group": {
+    "game": "Spel",
+    "people": "Mensen",
+    "online": "Online",
+    "library": "Mijn bibliotheek",
+    "hosting": "Hosting",
+    "tools": "Tools",
+    "app": "App"
+  },
+  "beta": "Bèta",
+  "funTitle": "Fun & effecten",
+  "needsHostedGame": "Werkt alleen in een spel dat je host",
+  "needsGame": "Werkt alleen in een spel",
+  "yourGame": "Jouw spel",
+  "gameSwitch": {
+    "back": "Terug naar jouw spel",
+    "backThenSwitch": "Terug naar jouw spel en dan wisselen naar {{game}}"
+  },
+  "mine": {
+    "head": "Mijn spel",
+    "title": "Deze pagina's gaan over je eigen spel, niet over {{server}}",
+    "titleGame": "Deze pagina's gaan over je eigen spel ({{game}}), niet over {{server}}",
+    "theServer": "de server"
+  },
+  "switchGame": {
+    "unsaved": "Van spel wisselen zonder je wijzigingen op te slaan?",
+    "ok": "Wisselen",
+    "whileOpen": "Wisselen naar {{game}}? Het spel dat openstaat blijft doorlopen, maar de app toont {{game}} tot je terugwisselt.",
+    "busy": "Bezig met wisselen naar {{game}}…"
+  },
+  "leave": {
+    "unsaved": "Weggaan zonder je wijzigingen op te slaan?",
+    "ok": "Weggaan"
+  },
+  "update": {
+    "checkFailed": "Kon niet op updates controleren.",
+    "outInstall": "Loner-Strike {{version}} is uit. Installeer de update via “Instellingen”.",
+    "latest": "Je hebt de nieuwste versie.",
+    "checking": "Bezig met zoeken naar updates…",
+    "didntInstall": "De update is niet geïnstalleerd.",
+    "installedRestarting": "Geïnstalleerd. Herstart…",
+    "installingVersion": "Loner-Strike {{version}} wordt geïnstalleerd…",
+    "out": "Loner-Strike {{version}} is uit",
+    "details": "Details",
+    "install": "Installeren",
+    "restarting": "Herstart…",
+    "installing": "Bezig met installeren…",
+    "hide": "Verbergen tot de volgende update"
+  },
+  "attention": {
+    "servers": "{{n}} om te bekijken: servers met wachtende updates, die niet reageren, door een crash gestopt zijn, niet klaar zijn met installeren of op een herstart wachten",
+    "mods": "{{n}} om bij te werken: onderdelen van Loner-Strike met wachtende updates",
+    "community": "{{n}} om te lezen: spelersmeldingen waar nog niemand naar heeft gekeken",
+    "settings": "Updates voor Loner-Strike: {{n}}"
+  },
+  "splash": {
+    "signedOut": "Niet aangemeld",
+    "notAnswering": "Loner-Strike reageert niet",
+    "serverDidntStart": "De eigen server van de app is niet gestart. Herstart Loner-Strike.",
+    "cantReachComputer": "Kan je computer niet bereiken. Controleer of die aanstaat en op dezelfde wifi zit als deze telefoon.",
+    "loading": "Laden…",
+    "cantReach": "Kan Loner-Strike niet bereiken"
+  },
+  "phoneSetup": {
+    "title": "Maak de installatie af op je computer",
+    "text": "Loner-Strike is nog niet ingesteld. Open het op de computer waar het spel op staat, stel het daar in, en deze pagina vult zich vanzelf.",
+    "checkAgain": "Opnieuw controleren",
+    "useAnyway": "Toch gebruiken"
+  },
+  "foot": {
+    "website": "Website",
+    "docs": "Documentatie",
+    "madeBy": "Gemaakt door <link>nanoshrine</link>"
+  },
+  "more": {
+    "tab": "Meer",
+    "toLookAt": "{{n}} om te bekijken",
+    "sheet": "Meer onderdelen",
+    "mine": "Deze openen je eigen spel, niet {{server}}."
+  },
+  "serverState": {
+    "unreachable": "onbereikbaar",
+    "running": "draait",
+    "settingUp": "wordt ingesteld",
+    "failed": "niet afgerond",
+    "crashed": "gecrasht",
+    "stopped": "gestopt"
+  },
+  "servers": {
+    "all": "Alle servers",
+    "allCount": "Alle servers ({{n}})",
+    "shared": "Gedeeld",
+    "sharedWithYou": "met jou gedeeld",
+    "admin": "Admin",
+    "moderator": "Moderator",
+    "new": "Nieuwe server"
+  },
+  "tools": {
+    "overview": "Overzicht",
+    "updatesReady_one": "{{count}} update klaar",
+    "updatesReady_other": "{{count}} updates klaar",
+    "communityUpdatesReady_one": "{{count}} communityupdate klaar",
+    "communityUpdatesReady_other": "{{count}} communityupdates klaar"
+  },
+  "working": {
+    "more": "(+{{n}} meer)"
+  },
+  "strip": {
+    "cantReach": "Onbereikbaar",
+    "notHosting": "Host niet",
+    "notRunning": "Draait niet",
+    "players_one": "{{n}}/{{max}} speler",
+    "players_other": "{{n}}/{{max}} spelers",
+    "bots_one": "({{count}} bot)",
+    "bots_other": "({{count}} bots)",
+    "left": "nog {{time}}",
+    "next": "volgende: {{map}}",
+    "paused": "Gepauzeerd",
+    "recording": "Neemt op",
+    "scoreRounds": "Rondes gewonnen: T {{t}}, CT {{ct}}",
+    "scoreKills": "Kills: T {{t}}, CT {{ct}}",
+    "scoreKillsByTeam": "Kills per team: T {{t}}, CT {{ct}}",
+    "rounds": "rondes",
+    "kills": "kills",
+    "updating": "Bezig met bijwerken…",
+    "healthTab": "Het tabblad “Status”",
+    "updateWaiting": "Update wacht",
+    "reconnecting": "Opnieuw verbinding maken…",
+    "live": "Live"
+  },
+  "uptime": {
+    "justStarted": "net gestart",
+    "min": "draait {{m}} min",
+    "hours": "draait {{h}} u {{m}} min",
+    "days": "draait {{d}} d {{h}} u"
+  },
+  "where": {
+    "server": "Server: <b>{{name}}</b>",
+    "sharedAdmin": "met jou gedeeld als admin",
+    "sharedModerator": "met jou gedeeld als moderator",
+    "back": "Terug naar mijn spel",
+    "yourGame": "Jouw spel"
+  },
+  "waiting": {
+    "gameOpenComputer": "Dit werkt in een spel dat je host. Het spel {{game}} staat open, maar host geen spel: start er een via het menu “New Game”, of kies er een bij “Spelen” en Loner-Strike herstart het spel.",
+    "gameOpenPhone": "Dit werkt in een spel dat je host. Het spel {{game}} staat open, maar host geen spel: start er een via het menu “New Game”, of sluit het spel op de computer en start er een via “Spelen”.",
+    "start": "Dit werkt in een spel dat je host. Start er een via “Spelen” en deze pagina vult zich vanzelf.",
+    "goToPlay": "Naar “Spelen”",
+    "startGame": "Spel starten",
+    "notSetUp": "Loner-Strike is nog niet ingesteld voor dit spel, dus er valt nog niets te besturen.",
+    "setUp": "Instellen"
+  },
+  "homeHint": {
+    "ios": "Zet Loner-Strike op je beginscherm: tik op <b>Deel</b> en dan op <b>Zet op beginscherm</b>. Het opent als een app.",
+    "android": "Zet Loner-Strike op je startscherm: tik op <b>⋮</b> en dan op <b>Toevoegen aan startscherm</b>.",
+    "gotIt": "Begrepen"
+  }
+}
