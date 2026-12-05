@@ -848,7 +848,7 @@
       "couldntCompile": "Tiedostoa {{path}} ei voitu kääntää: {{reason}}",
       "couldntCompileCrossoverIsntInstalled": "Tiedostoa {{path}} ei voitu kääntää: CrossOveria ei ole asennettu Ohjelmat-kansioon.",
       "couldntCompileTheCompilerDidnt": "Tiedostoa {{path}} ei voitu kääntää: kääntäjä ei käynnistynyt tai kesti liian kauan.",
-      "couldntCopyTheModeMap": "Tilan karttapakettia {{name}} ei voitu kopioida ({{reason}}).",
+      "couldntCopyTheModeMap": "Tilan karttasarjaa {{name}} ei voitu kopioida ({{reason}}).",
       "couldntReadFromLonerStrikes": "Tiedostoa {{path}} ei voitu lukea Loner-Striken tiedostoista ({{reason}}).",
       "keptChangesVersionsBeside": "Muutoksesi tiedostoon {{path}} säilytettiin. Tämän version tiedosto on sen vieressä nimellä {{path}}.new.",
       "lonerStrikesFilesAreDamaged": "Loner-Striken tiedostot ovat vioittuneet (quake-äänet: {{reason}}).",
@@ -990,7 +990,7 @@
       "saved": "Tallennettu: {{file}}.",
       "thatFileOnlyHoldsAnother": "Tiedosto sisältää vain toisen mallin tekstuurit. Lisää sen sijaan päämalli (ilman T-kirjainta).",
       "thatFilesNameHasCharacters": "Tiedoston nimessä on merkkejä, joita peli ei voi käyttää. Nimeä se uudelleen (kirjaimet, numerot, - ja _) ja yritä uudelleen.",
-      "thatIsntAFile": "Tämä ei ole .{{ext}}-tiedosto.",
+      "thatIsntAFile": "Tiedoston tyyppi ei ole oikea (odotettiin: .{{ext}}).",
       "thatWadHasNoTextures": "WAD-tiedostossa ei ole tekstuureja.",
       "thisModelKeepsItsTextures": "Tämä malli pitää tekstuurinsa tiedostossa {{file}}T.mdl, joka ei ole sen vieressä. Laita molemmat tiedostot samaan kansioon ja yritä uudelleen.",
       "wadNamesAreLetters": "WAD-nimissä on kirjaimia, numeroita, - ja _ (eikä nimi saa olla jokin pelin omista)."
@@ -1362,7 +1362,7 @@
         "itCouldntBeRead": "Sitä ei voitu lukea.",
         "itDoesntFollowTheKit": "Se ei noudata paketin muotoa ({{reason}}).",
         "itHasTooManyMarkers": "Siinä on liian monta merkkiä, komponenttia tai olentoa.",
-        "itIsntAModeMap": "Se ei ole tilan karttapaketti.",
+        "itIsntAModeMap": "Se ei ole tilan karttasarja.",
         "itIsntAPlainFile": "Se ei ole tavallinen tiedosto.",
         "itIsntValidJson": "Se ei ole kelvollista JSONia ({{reason}}).",
         "itsModeUidIsntA": "Sen tilan uid ei ole UUID.",
@@ -1734,9 +1734,9 @@
       "isntLibraryItem": "Tämä ei ole kirjaston kohde.",
       "isntSnippet": "Tämä ei ole koodinpätkä.",
       "kit": {
-        "couldntKeepTheModesMap": "Tilan karttapakettia ei voitu säilyttää ({{reason}}).",
-        "modeMapKitIsnt": "Tämä sovellus ei voi käyttää tätä tilan karttapakettia: merkin kenttiä ei voi lukea.",
-        "thatModeMapKitIsnt": "Tämä sovellus ei voi käyttää tätä tilan karttapakettia: {{reason}}."
+        "couldntKeepTheModesMap": "Tilan karttasarjaa ei voitu säilyttää ({{reason}}).",
+        "modeMapKitIsnt": "Tämä sovellus ei voi käyttää tätä tilan karttasarjaa: merkin kenttiä ei voi lukea.",
+        "thatModeMapKitIsnt": "Tämä sovellus ei voi käyttää tätä tilan karttasarjaa: {{reason}}."
       },
       "libraryItemDoesntHold": "Kirjaston kohteessa ei ole osaa, jonka mukaan se on nimetty.",
       "libraryItemFunctionMacro": "Kirjaston kohde on funktio, makro, tietue tai luettelo.",
@@ -1773,7 +1773,7 @@
         "runTimeErrorsMode_other": "{{count}} ajonaikaista virhettä tilassa.",
         "theHiddenServerDidntCome": "Piilopalvelin ei käynnistynyt ajoissa."
       },
-      "theresNoMapKit": "Tälle tilalle ei ole karttapakettia.",
+      "theresNoMapKit": "Tälle tilalle ei ole karttasarjaa.",
       "underTestGameMode": "Testitilassa Pelitilastudio ei asenna oikeaan peliisi. Osoita LS_TEST_GAME kopioon (simulaatiopalvelimeen) sitä varten.",
       "variableIsntMode": "Muuttuja ei ole tilassa.",
       "versionIsntKeptAny": "Versiota ei ole enää säilytetty."
