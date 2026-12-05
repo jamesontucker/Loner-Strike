@@ -762,6 +762,7 @@ public plugin_init()
 	register_srvcmd("gm_botchat_filter", "cmd_filter")
 	register_srvcmd("gm_botchat_selftest", "cmd_selftest")
 	register_srvcmd("gm_botchat_names", "cmd_names")
+	register_srvcmd("gm_botchat_langs", "cmd_langs")
 	// (testing only, the bot simulation: with 1, a bot can stand in for the person asking)
 	g_pAskTest = register_cvar("gm_botchat_test", "0")
 	// the app sets it to "127.0.0.1:port" while its model is ready, "" when not
@@ -1369,10 +1370,23 @@ lang_hits(const msg[], l)
 	static bool:none[256]
 	if (g_OrdFrom[l] == Invalid_Array)
 		return 0
+	// (Chinese phrases can't be in a line without a three-byte letter)
+	if (l == 9)
+	{
+		new bool:wide
+		for (new i = 0; msg[i] && !wide; i++)
+			if ((msg[i] & 0xFF) >= 0xE0)
+				wide = true
+		if (!wide)
+			return 0
+	}
 	new n = ArraySize(g_OrdFrom[l]), to[ORDER_LEN]
 	for (new i = 0; i < n; i++)
 	{
 		ArrayGetString(g_OrdFrom[l], i, from, charsmax(from))
+		// (the quick test first; a phrase with a number only translates, it doesn't tell)
+		if (contain(msg, from) < 0)
+			continue
 		// (a word of one or two letters says little: "a", "б", "to", "da"; nor does English kept as
 		// it is)
 		if (utf8_chars(from) < 3 && (from[0] & 0xFF) < 0xE0)
@@ -17490,6 +17504,27 @@ public cmd_selftest()
 		server_print("[selftest] %s orders rule: %s", c[i] ? "PASS" : "FAIL", CN[i])
 	}
 	server_print("[selftest] %d passed, %d failed", pass, fail)
+	return PLUGIN_HANDLED
+}
+
+// gm_botchat_langs: each player's language (bots: theirs and whether they get by in English;
+// people: what they wrote in last)
+public cmd_langs()
+{
+	new other[8]
+	get_pcvar_string(g_pBotLangOther, other, charsmax(other))
+	server_print("[botchat] main %s, %d%% from elsewhere speaking %s", LS_LANG_DIR[ls_main_lang()], get_pcvar_num(g_pBotLangMix), other)
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!is_user_connected(id))
+			continue
+		new name[32]
+		get_user_name(id, name, charsmax(name))
+		if (is_user_bot(id))
+			server_print("  %-24s %-6s%s", name, LS_LANG_DIR[g_Lang[id]], g_KnowsEn[id] && g_Lang[id] ? " +en" : "")
+		else
+			server_print("  %-24s %-6s (person, writes)", name, LS_LANG_DIR[person_lang(id)])
+	}
 	return PLUGIN_HANDLED
 }
 
