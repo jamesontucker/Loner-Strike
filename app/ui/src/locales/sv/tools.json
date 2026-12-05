@@ -1,0 +1,171 @@
+{
+  "mapGameDoesnt": "en bana som ditt spel inte har",
+  "recordingCsvFilePer": "En inspelning är en .csv-fil per match, som pluginet gm_simrec skriver medan simulatorn körs. Öppna en med knappen ”Öppna en inspelning…”.",
+  "recordingCsvFilePerFolder": "En inspelning är en .csv-fil per match, som pluginet gm_simrec skriver medan simulatorn körs. Öppna en med knappen ”Öppna en inspelning…”, eller lägg dem i <folder>{{folder}}</folder> så visas de här.",
+  "backRecordings": "Tillbaka till inspelningar",
+  "beta": "Beta",
+  "camera": "Kamera",
+  "clickWatch": "{{file}}: klicka för att titta",
+  "couldntListRecordings": "Kunde inte lista inspelningarna.",
+  "couldntOpen": "Kunde inte öppna {{map}}",
+  "couldntOpenFile": "Kunde inte öppna filen.",
+  "couldntOpenRecording": "Kunde inte öppna inspelningen",
+  "facing": "{{xyz}} · vänd mot {{degrees}}°",
+  "getMap": "Skaffa banan",
+  "groups": {
+    "create": {
+      "label": "Skapa",
+      "blurb": "Bygg egna banor, spellägen, varelser och plugins."
+    },
+    "mapTools": {
+      "label": "Banverktyg",
+      "blurb": "Gör vilken bana som helst redo för bottar och spelare: fixa det som saknas, lär bottarna, namnge platser, gör dess radar."
+    },
+    "personalize": {
+      "label": "Anpassa",
+      "blurb": "Gör spelet till ditt: din crosshair och dina tangenter, vilka bottarna är, din spray."
+    },
+    "watch": {
+      "label": "Titta & granska",
+      "blurb": "Titta runt på banor, se botmatcher och demos, bläddra bland texturer och modeller."
+    },
+    "share": {
+      "label": "Dela",
+      "blurb": "Hitta det andra har gjort med Loner-Strike och dela ditt eget."
+    }
+  },
+  "lonerStrikeCantFind": "Loner-Strike hittar inga banor i ditt spel än. Lägg till några från ”Skaffa mer” eller sidan ”Banor” och kom sedan tillbaka för att titta inuti dem.",
+  "makeOwnMapsModes": "Gör egna banor och lägen, gör vilken bana som helst redo för bottar och gör spelet till ditt. Baneditorn och studiorna är i beta.",
+  "min": "{{round}} min",
+  "minS": "{{floor}} min {{sec}} s",
+  "sec": "{{sec}} s",
+  "botsCount_one": "{{n}} bot",
+  "botsCount_other": "{{n}} bottar",
+  "playersCount_one": "{{n}} spelare",
+  "playersCount_other": "{{n}} spelare",
+  "killsPart_one": " · {{n}} kill",
+  "killsPart_other": " · {{n}} kills",
+  "noMapsMatch": "Inga banor matchar ”{{query}}”.",
+  "noMapsYet": "Inga banor än",
+  "noRecordingsYet": "Inga inspelningar än",
+  "notAvailable": "Inte tillgängligt.",
+  "nothingShow": "Inget att visa",
+  "computer": "Bara på datorn",
+  "openRecording": "Öppna en inspelning…",
+  "openMapSimulator": "Öppna bansimulatorn",
+  "opening": "Öppnar…",
+  "openingRecording": "Öppnar en inspelning…",
+  "otherMap": "Annan bana",
+  "otherRecording": "Annan inspelning",
+  "pickMapLookInside": "Välj en bana att titta inuti",
+  "readingMap": "Läser banan…",
+  "readingRecording": "Läser inspelningen…",
+  "recordingNewestFirstClickOne_one": "{{count}} inspelning, nyast först. Klicka på en för att titta.",
+  "recordingNewestFirstClickOne_other": "{{count}} inspelningar, nyast först. Klicka på en för att titta.",
+  "registry": {
+    "editor": {
+      "label": "Baneditor",
+      "blurb": "Bygg egna banor med brushar, som i Hammer, i en enda 3D-vy."
+    },
+    "studio": {
+      "label": "Spellägesstudio",
+      "blurb": "Gör ett spelläge av noder och kopplingar, speltesta det med bottar och se det köras."
+    },
+    "creatures": {
+      "label": "Varelsestudio",
+      "blurb": "Gör varelserna som lägen kastar mot dig: zombier, aliens, turrets och bossar, med sina vågor."
+    },
+    "plugins": {
+      "label": "Pluginstudio",
+      "blurb": "Skriv AMX Mod X-plugins med förslag och dokumentation, och prova dem i ditt spel med ett klick."
+    },
+    "doctor": {
+      "label": "Bandoktor",
+      "blurb": "Hitta en banas saknade texturer, modeller, ljud, nedladdningslista eller nav utan att spela den, och fixa dem."
+    },
+    "health": {
+      "label": "Bansimulator",
+      "blurb": "Bottar spelar en match på en bana i några minuter; en rapport visar var de slåss, faller, fastnar eller aldrig går."
+    },
+    "navfix": {
+      "label": "Navfixare",
+      "blurb": "Fixa var bottar kan gå: lägg till balkar och avsatser de missade, länka ytor, markera drops."
+    },
+    "callouts": {
+      "label": "Callouts",
+      "blurb": "Namnge platser på en bana, så att bottar säger var de är och förstår vart du menar."
+    },
+    "radar": {
+      "label": "Radarskapare",
+      "blurb": "Gör en banas overview: bilden ovanifrån som åskådare och HLTV-tittare ser, ritad från banan."
+    },
+    "playercfg": {
+      "label": "Crosshair & config",
+      "blurb": "Gör din crosshair och dina inställningar för tangenter, mus och anslutning, med crosshairen ritad live."
+    },
+    "people": {
+      "label": "Botfolk",
+      "blurb": "Bestäm vilka bottarna är: sorters folk, hur de spelar och pratar, och stammisarnas namn."
+    },
+    "spray": {
+      "label": "Sprayskapare",
+      "blurb": "Gör din spray i spelet av bilder, ord och klistermärken, och se den som spelet ritar den."
+    },
+    "map": {
+      "label": "Banvisare",
+      "blurb": "Gå runt på en bana: spawns, dörrar, triggers, bottarnas nav och vad de har lärt sig."
+    },
+    "replay": {
+      "label": "Repris",
+      "blurb": "Se en inspelad botmatch: vart varje bot gick, varför, och var den föll."
+    },
+    "demos": {
+      "label": "Demos",
+      "blurb": "Dina inspelade demos och dina servrars HLTV-demos: vad som finns i dem, byt namn, radera, titta."
+    },
+    "assets": {
+      "label": "Texturer & modeller",
+      "blurb": "Bläddra bland alla texturer och modeller i ditt spel, lägg till egna eller skaffa fler."
+    },
+    "community": {
+      "label": "Community",
+      "blurb": "Hitta banor, lägen och mer som gjorts med Loner-Strike och prova dem med ett klick; publicera dina egna."
+    }
+  },
+  "replaysComeMapSimulator": "Repriser kommer från bansimulatorn: bottar spelar en bana och du ser vart de gick.",
+  "searchMaps": "Sök banor",
+  "showMoreLeft": "Visa mer ({{left}} kvar)",
+  "somethingWentWrong": "Något gick fel.",
+  "somethingWentWrongReading": "Något gick fel när banan lästes.",
+  "text": "{{players}} · {{mins}}{{thoughts}}",
+  "mapIsntGameMore": "Banan finns inte i ditt spel längre.",
+  "mapIsntComputer": "Banan finns inte på den här datorn",
+  "n3dViewStopped": "3D-vyn stannade",
+  "fileIsntGame": "Filen {{wads}} finns inte i ditt spel.",
+  "texturesMissingList_one": "{{count}} textur saknas: {{list}}{{more}}. Den visas som magentarutor.",
+  "texturesMissingList_other": "{{count}} texturer saknas: {{list}}{{more}}. De visas som magentarutor.",
+  "testRoomNoNav": "Testrummet har ingen nav.",
+  "testRoomNoKnowledge": "Testrummet har ingen kunskap om banan.",
+  "filesArentGame": "De här filerna finns inte i ditt spel: {{list}}.",
+  "mapFileNoSurfaces": "Banfilen har inga ytor att rita. Den kan vara ofärdig eller skadad.",
+  "mapsEntitiesCouldntRead": "Banans entiteter gick inte att läsa, så spawns och dörrar visas inte.",
+  "recordingGetMapOpen": "Inspelningen är från {{map}}. Skaffa banan och öppna sedan inspelningen igen.",
+  "tools": "Verktyg",
+  "toolsWorkComputerRunning": "Verktygen fungerar på datorn där Loner-Strike körs.",
+  "wasdMoveShiftFaster": "WASD för att röra dig · Skift snabbare · Klicka för att välja · Esc för att släppa",
+  "cameraGameUnitsX": "Var kameran är, i speltenheter (x y z), och åt vilket håll den är vänd",
+  "botThoughts": " · med bottankar",
+  "computersGraphicsStoppedDrawing": "Datorns grafik slutade rita banan. Det kan hända efter viloläge eller en drivrutinsuppdatering.",
+  "systemCantShow3d": "Ditt system kan inte visa 3D",
+  "lonerStrikeCouldntStart": "Loner-Strike kunde inte starta 3D-ritning på den här datorn. Att uppdatera systemet eller grafikdrivrutinerna brukar lösa det.",
+  "dragTurnRightDrag": "Dra för att vrida · Högerdra för att flytta · Scrolla för att zooma · Klicka för att välja",
+  "clickViewLookAround": "Klicka i vyn för att se dig omkring",
+  "dragMoveScrollZoom": "Dra för att flytta · Scrolla för att zooma · Klicka för att välja",
+  "unknownMap": "okänd bana",
+  "cameraOrbit": "Kretsa",
+  "cameraFly": "Flyg",
+  "cameraTop": "Ovanifrån",
+  "atPoint": "vid {{point}}",
+  "damagedKnowledge": "Banans kunskapsfil gick inte att läsa. Den kan vara skadad; när banan spelas med bottar byggs den upp igen.",
+  "damagedRecording": "Inspelningen gick inte att läsa. Den kan vara avklippt eller skadad."
+}
