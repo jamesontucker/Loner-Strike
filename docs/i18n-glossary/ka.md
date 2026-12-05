@@ -254,7 +254,7 @@ Difficulty: მარტივი / ჩვეულებრივი / რთ�
 | crosshair / sensitivity | სამიზნე / მგრძნობელობა (სენსა) | |
 
 Studio node titles: events as short statements („რაუნდი დაიწყო“, „მოთამაშე მოკლეს“), actions as
-masdar („ჯანმრთელობის დაყენება“ / „დააყენე …“ → use masdar: „X-ის დაყენება“), getters as nouns
+masdar („ჯანმრთელობის დაყენება“, „იარაღის მიცემა“, „ცვლადის დაყენება“), getters as nouns
 („მოთამაშის ჯანმრთელობა“), questions end with „?“ („ცოცხალია?“, „ბოტია?“). Pins: Then „შემდეგ“,
 True/False „დიახ“/„არა“, Each „ყოველ ჯერზე“, Done „დასრულდა“, Result „შედეგი“, Value
 „მნიშვნელობა“. Programming keywords stay (For, While, Switch, Lerp, sin/cos). Radio lines and
