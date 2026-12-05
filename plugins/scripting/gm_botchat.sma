@@ -202,7 +202,8 @@ new Float:g_SaidLangAt[33]
 new g_PickLang                      // the language of the line pick_line just chose
 new bool:g_SpeakX                   // picking English for someone it isn't the first language of
 new g_FillLang                      // the language of the line being filled in and typed
-new g_pBotLang, g_pBotLangMix, g_pBotLangOther, g_pAiLangs
+new g_pBotLangMix, g_pBotLangOther, g_pAiLangs
+new g_AiPromptLang                  // the language the model's prompt asks for (0 English)
 new Array:g_Lists[MAX_SECTIONS], g_ListCount
 new bool:g_Career
 
@@ -748,7 +749,7 @@ public plugin_init()
 	g_pGlance = register_cvar("gm_botchat_glance", "1")
 	// the bots' language (ls_botlang.inc): auto is the host's; a share of bots from elsewhere and
 	// what they speak (any, or a code)
-	g_pBotLang = register_cvar("gm_botlang", "auto")
+	register_cvar("gm_botlang", "auto")
 	g_pBotLangMix = register_cvar("gm_botlang_mix", "0")
 	g_pBotLangOther = register_cvar("gm_botlang_other", "en")
 	// the languages the trained chat model writes (codes, space separated); a bot answering in
@@ -1162,6 +1163,8 @@ public plugin_cfg()
 #define OE_TO   (OE_FROM + ORDER_LEN)
 #define OE_SIZE (OE_TO + ORDER_LEN)
 new Array:g_Ord[LS_LANGS], Array:g_OrdWords[LS_LANGS]
+// the same phrases, sorted, apart (quicker to read one string than a whole entry)
+new Array:g_OrdFrom[LS_LANGS], Array:g_OrdTo[LS_LANGS]
 
 // The languages written in Latin letters with marks (they're read without them)
 bool:lang_latin(l)
@@ -1201,9 +1204,31 @@ orders_load()
 	while (next_file(h, file, charsmax(file)))
 	close_dir(h)
 	// longest first, so "go b slow" wins over "go b"
+	new e[OE_SIZE], from[ORDER_LEN], to[ORDER_LEN]
 	for (new l = 0; l < LS_LANGS; l++)
+	{
 		if (ArraySize(g_Ord[l]) > 1)
 			ArraySort(g_Ord[l], "order_longer")
+		if (g_OrdFrom[l] == Invalid_Array)
+		{
+			g_OrdFrom[l] = ArrayCreate(ORDER_LEN)
+			g_OrdTo[l] = ArrayCreate(ORDER_LEN)
+		}
+		ArrayClear(g_OrdFrom[l])
+		ArrayClear(g_OrdTo[l])
+		for (new i = 0; i < ArraySize(g_Ord[l]); i++)
+		{
+			ArrayGetArray(g_Ord[l], i, e)
+			for (new k = 0; k < ORDER_LEN; k++)
+			{
+				from[k] = e[OE_FROM + k]
+				to[k] = e[OE_TO + k]
+			}
+			ArrayPushString(g_OrdFrom[l], from)
+			ArrayPushString(g_OrdTo[l], to)
+		}
+		ArrayClear(g_Ord[l])
+	}
 }
 
 public order_longer(Array:a, i1, i2, const data[], size)
@@ -1229,7 +1254,7 @@ orders_load_from(const path[], l)
 			continue
 		if (line[0] == '[')
 		{
-			words = equali(line, "[words]")
+			words = bool:equali(line, "[words]")
 			continue
 		}
 		if (words)
@@ -1340,14 +1365,14 @@ order_find(const msg[], pos, const from[], const bool:prot[], &mlen, num[], nlen
 // How much of a line looks like language l: its phrases and words found (by length)
 lang_hits(const msg[], l)
 {
-	new score, e[OE_SIZE], from[ORDER_LEN], num[8], mlen
+	new score, from[ORDER_LEN], num[8], mlen
 	static bool:none[256]
-	new n = ArraySize(g_Ord[l])
+	if (g_OrdFrom[l] == Invalid_Array)
+		return 0
+	new n = ArraySize(g_OrdFrom[l])
 	for (new i = 0; i < n; i++)
 	{
-		ArrayGetArray(g_Ord[l], i, e)
-		for (new k = 0; k < ORDER_LEN; k++)
-			from[k] = e[OE_FROM + k]
+		ArrayGetString(g_OrdFrom[l], i, from, charsmax(from))
 		// (one letter on its own says little: "a", "b", "б")
 		if (utf8_chars(from) < 2 && (from[0] & 0xFF) < 0xE0)
 			continue
@@ -1647,23 +1672,21 @@ bool:order_wordy(const s[], at)
 // phrases put in English
 orders_translate(msg[], len, l)
 {
-	if (l < 0 || l >= LS_LANGS || g_Ord[l] == Invalid_Array)
+	if (l < 0 || l >= LS_LANGS || g_OrdFrom[l] == Invalid_Array)
 		return
-	new n = ArraySize(g_Ord[l])
+	new n = ArraySize(g_OrdFrom[l])
 	if (!n)
 		return
 	static bool:prot[256], bool:np[256]
 	for (new k = 0; k < sizeof prot; k++)
 		prot[k] = false
-	new e[OE_SIZE], from[ORDER_LEN], to[ORDER_LEN], out[256], num[8], mlen
+	new from[ORDER_LEN], to[ORDER_LEN], out[256], num[8], mlen
 	for (new i = 0; i < n; i++)
 	{
-		ArrayGetArray(g_Ord[l], i, e)
-		for (new k = 0; k < ORDER_LEN; k++)
-		{
-			from[k] = e[OE_FROM + k]
-			to[k] = e[OE_TO + k]
-		}
+		ArrayGetString(g_OrdFrom[l], i, from, charsmax(from))
+		if (contain(from, "#") < 0 && contain(msg, from) < 0)
+			continue
+		ArrayGetString(g_OrdTo[l], i, to, charsmax(to))
 		new pos = 0, s
 		while ((s = order_find(msg, pos, from, prot, mlen, num, charsmax(num))) >= 0)
 		{
@@ -1997,6 +2020,8 @@ public client_putinserver(id)
 	g_SpamN[id] = 0
 	for (new k = 1; k <= MaxClients; k++)
 		g_KilledBy[id][k] = g_KilledBy[k][id] = 0
+	g_SaidLangAt[id] = 0.0
+	lang_assign(id)
 	if (is_user_bot(id))
 	{
 		g_Persona[id] = persona_of(id)
@@ -3304,12 +3329,41 @@ fill_state(id, text[], len)
 	replace_string(text, len, "{place}", g_CtxPlace)
 	replace_string(text, len, "{weapon}", g_CtxWeapon)
 	replace_string(text, len, "{carrier}", g_CtxCarrier)
-	replace_string(text, len, "{hs}", "hs")
+	// (the bits in English words, in the line's language: [_fmt] in its style file)
+	new lang = g_PickLang, bit[48]
+	lang_fmt(lang, "_fmt", "hs", bit, charsmax(bit), "hs")
+	replace_string(text, len, "{hs}", bit)
 	replace_string(text, len, "{money}", g_CtxMoney)
-	replace_string(text, len, "{gun}", g_CtxGun)
+	if (lang > 0 && contain(g_CtxGun, " and ") != -1)
+	{
+		new gun[48], and[24]
+		copy(gun, charsmax(gun), g_CtxGun)
+		lang_fmt(lang, "_fmt", "and", and, charsmax(and), "and")
+		replace_string(gun, charsmax(gun), " and ", fmt(" %s ", and))
+		replace_string(text, len, "{gun}", gun)
+	}
+	else
+		replace_string(text, len, "{gun}", g_CtxGun)
 	replace_string(text, len, "{hp}", g_CtxHp)
 	replace_string(text, len, "{left}", g_CtxLeft)
-	replace_string(text, len, "{ago}", g_CtxAgo)
+	if (lang > 0 && contain(text, "{ago}") != -1)
+	{
+		// "just now", "15 sec ago", "a min ago", "3 min ago" (ago_text)
+		new n = str_to_num(g_CtxAgo)
+		if (equal(g_CtxAgo, "just now"))
+			lang_fmt(lang, "_fmt", "just_now", bit, charsmax(bit), g_CtxAgo)
+		else if (equal(g_CtxAgo, "a min ago"))
+			lang_fmt(lang, "_fmt", "a_min_ago", bit, charsmax(bit), g_CtxAgo)
+		else if (contain(g_CtxAgo, "sec") != -1)
+			lang_fmt_num(lang, "sec_ago", n, bit, charsmax(bit), "# sec ago")
+		else if (contain(g_CtxAgo, "min") != -1)
+			lang_fmt_num(lang, "min_ago", n, bit, charsmax(bit), "# min ago")
+		else
+			copy(bit, charsmax(bit), g_CtxAgo)
+		replace_string(text, len, "{ago}", bit)
+	}
+	else
+		replace_string(text, len, "{ago}", g_CtxAgo)
 	replace_string(text, len, "{site}", g_CtxSite)
 	replace_string(text, len, "{kills}", g_CtxKills)
 	new team = get_user_team(id)
@@ -3322,13 +3376,13 @@ fill_state(id, text[], len)
 	}
 	if (contain(text, "{timeleft}") != -1)
 	{
-		new left = get_timeleft(), when[16]
+		new left = get_timeleft(), when[32]
 		if (left >= 90)
-			formatex(when, charsmax(when), "%d min", (left + 30) / 60)
+			lang_fmt_num(lang, "min", (left + 30) / 60, when, charsmax(when), "# min")
 		else if (left >= 45)
-			copy(when, charsmax(when), "1 min")
+			lang_fmt_num(lang, "min", 1, when, charsmax(when), "# min")
 		else
-			formatex(when, charsmax(when), "%d sec", max(left, 5))
+			lang_fmt_num(lang, "sec", max(left, 5), when, charsmax(when), "# sec")
 		replace_string(text, len, "{timeleft}", when)
 	}
 	if (contain(text, "{nextmap}") != -1)
@@ -3724,6 +3778,13 @@ fact_match(id, other, const k[], const o[], const v[])
 	{
 		num = false
 		copy(str, charsmax(str), !is_user_alive(id) ? "dead" : g_RoundOver ? "end" : g_Freeze ? "freeze" : "live")
+	}
+	else if (equal(k, "lang"))
+	{
+		// lang=ru: the bot's language (ls_botlang.inc codes or folder names)
+		new l = ls_lang_index(v)
+		new bool:is = l >= 0 && g_Lang[id] == l
+		return (o[0] == '!') ? !is : is
 	}
 	else if (equal(k, "minor"))
 		have = persona_minor(id) ? 1.0 : 0.0
@@ -4138,7 +4199,12 @@ fill(id, other, text[], len, const section[] = "")
 		new hobby[16]
 		if (LibraryExists("gm_people", LibType_Library))
 			people_hobby(id, random_num(0, 1), hobby, charsmax(hobby))
-		replace_string(text, len, "{hobby}", hobby[0] ? hobby : "wc3")
+		if (!hobby[0])
+			copy(hobby, charsmax(hobby), "wc3")
+		// (what players of its language call it: [_hobby] wc3=варик)
+		new word[32]
+		lang_fmt(g_FillLang, "_hobby", hobby, word, charsmax(word), hobby)
+		replace_string(text, len, "{hobby}", word)
 	}
 	if (contain(text, "{name}") != -1)
 	{
@@ -4154,14 +4220,16 @@ fill(id, other, text[], len, const section[] = "")
 		if (other && is_user_connected(other))
 			short_name(other, name, charsmax(name))
 		else
-			copy(name, charsmax(name), "man")
+			lang_fmt(g_FillLang, "_fmt", "man", name, charsmax(name), "man")
 		replace_string(text, len, "{other}", name)
 	}
 	if (contain(text, "{tag}") != -1)
 	{
 		new tag[16]
 		clan_of(id, tag, charsmax(tag))
-		replace_string(text, len, "{tag}", tag[0] ? tag : "the clan")
+		if (!tag[0])
+			lang_fmt(g_FillLang, "_fmt", "the_clan", tag, charsmax(tag), "the clan")
+		replace_string(text, len, "{tag}", tag)
 	}
 	if (contain(text, "{map}") != -1)
 	{
@@ -4424,6 +4492,10 @@ public task_idle_chatter()
 
 public ev_newround()
 {
+	// (the language settings may have changed: each bot's is worked out again)
+	for (new i = 1; i <= MaxClients; i++)
+		if (is_user_connected(i) && is_user_bot(i))
+			lang_assign(i)
 	sites_from_brain()
 	dead_chat_on()
 	for (new i = 0; i <= MaxClients; i++)
@@ -5504,14 +5576,22 @@ persona(bot, &age, city[], clen, job[], jlen)
 	else
 		age = r1 < 250 ? 16 + r1 % 3 : 19 + r1 % 13
 	model_trait(bot, "region", tr, charsmax(tr))
-	new reg
+	new reg, bool:known
 	for (new i = 0; i < sizeof PERSONA_REG; i++)
 		if (equal(tr, PERSONA_REG[i]))
+		{
 			reg = i
+			known = true
+		}
 	new list[128], parts[16][24]
 	copy(list, charsmax(list), PERSONA_CITY[reg])
 	new n = explode_string(list, ",", parts, sizeof parts, charsmax(parts[]))
 	copy(city, clen, parts[r2 % max(n, 1)])
+	// a bot of another language lives where that's spoken, and says so in the line's language
+	// ([_city], [_job_*] in its style file); in English the English lists for its region
+	new lang = g_FillLang
+	if (bot >= 1 && bot <= MaxClients && g_Lang[bot] > 0 && (lang == g_Lang[bot] || !known))
+		lang_style(g_Lang[bot], "_city", r2, city, clen)
 	// (the same lists as chatty/gen/persona9.py: run 9 learned these lives)
 	static const KID[][] = { "8th grade", "9th grade", "middle school", "school lol", "on break from school" }
 	static const TEEN_Y[][] = { "high school", "10th grade", "school, sadly", "freshman year", "on break from school" }
@@ -5522,6 +5602,8 @@ persona(bot, &age, city[], clen, job[], jlen)
 		"sysadmin", "retail, kill me", "carpenter", "bartender", "night-shift nurse", "security guard", "new dad" }
 	static const OLD[][] = { "accountant", "truck driver", "teacher", "sysadmin", "plumber", "dad of 2", "nurse", "engineer", "dad of 3, kids asleep",
 		"night-shift nurse" }
+	if (lang > 0 && lang == g_Lang[bot] && lang_style(lang, age < 15 ? "_job_kid" : age < 19 ? "_job_teen" : age < 24 ? "_job_young" : age < 35 ? "_job_mid" : "_job_old", r3, job, jlen))
+		return
 	if (age < 15)
 		copy(job, jlen, KID[r3 % sizeof KID])
 	else if (age < 17)
@@ -14178,8 +14260,20 @@ json_field(out[], len, const key[], const value[], bool:comma = true)
 
 // Ask the model for `bot`'s answer to `human`. `written` is the line it says otherwise.
 // True when the request is on its way.
+// The model writes the language this bot answers in (gm_ai_model_langs lists the ones it was
+// taught; the rest get the written lines)
+bool:ai_lang_ok(bot, human)
+{
+	new l = speak_lang(bot, human)
+	new list[64]
+	get_pcvar_string(g_pAiLangs, list, charsmax(list))
+	return word_in(list, LS_LANG_CODE[l]) || word_in(list, LS_LANG_DIR[l])
+}
+
 bool:ai_ask(bot, human, const written[], const section[], bool:team, Float:extra, bool:thread)
 {
+	if (!ai_lang_ok(bot, human))
+		return false
 	// the trained model, when it's set up, in place of the app's
 	if (model_on())
 		return model_ask(bot, human, written, section, team, extra)
@@ -14654,7 +14748,7 @@ clean_ai(text[])
 	new cut = model_fmt() >= 9 ? 120 : 100
 	if (strlen(text) > cut)
 	{
-		text[cut] = 0
+		utf8_cut(text, cut)
 		new sp = cut
 		while (sp > 60 && text[sp] != ' ')
 			sp--
@@ -15599,6 +15693,10 @@ model_card_line(bot, out[], len)
 		persona_quirk(bot, q, charsmax(q))
 		add(out, len, fmt(" ^xC2;^xB7; %s", q))
 	}
+	// the language it writes in, when it isn't English (codes as ls_botlang.inc's folders: ru,
+	// uk, pt-BR, zh-CN...): " · lang ru". Only reached for languages gm_ai_model_langs lists
+	if (g_AiPromptLang > 0)
+		add(out, len, fmt(" ^xC2;^xB7; lang %s", LS_LANG_DIR[g_AiPromptLang]))
 }
 
 // (fmt 9) [map] raj died to Vex 4x | raj 2-11 tonight | Steve teamkilled lamb | Hyena got knifed by Bo: up to two running
@@ -15664,6 +15762,8 @@ model_map_line(bot, to, out[], len)
 // The whole prompt, as fmt.build_prompt writes it
 model_prompt(bot, human, out[], len)
 {
+	// (the language it answers in: the [card] says it when it isn't English)
+	g_AiPromptLang = speak_lang(bot, human)
 	new line[400], idx[HIST], can[100]
 	new n = model_visible(bot, idx)
 	// (training saw 4 to 6 lines; 4 keeps the prompt short)
