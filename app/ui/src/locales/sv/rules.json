@@ -63,7 +63,7 @@
   },
   "info": {
     "bot_quota_mode": "”Fast” håller exakt det antal bottar du ställt in. ”Fyll servern” räknar också med människor, så en bot lämnar varje gång någon ansluter. ”Per människa” lägger till så många bottar för varje person som spelar.",
-    "bot_chatter": "Bottarnas röstrepliker, som att ropa ut fiender. ”Minimal” behåller bara de viktiga. ”Radio” behåller bara de vanliga radiomeddelandena.",
+    "bot_chatter": "Bottarnas röstrepliker, som att ropa ut fiender. ”Minimal” behåller bara de viktiga. ”Bara radio” behåller bara de vanliga radiomeddelandena.",
     "bot_stop": "Varje bot stannar tvärt där den är tills du stänger av det här. Praktiskt för att titta runt på en bana eller sikta in ett skott.",
     "bot_defer_to_human": "När en person finns i deras lag lämnar bottarna uppdraget åt personen: planta, defusa och rädda gisslan.",
     "bot_walk": "Bottarna springer aldrig, så de är långsammare och tystare. Bra för träning.",
