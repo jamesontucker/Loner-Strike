@@ -1,0 +1,140 @@
+{
+  "post": {
+    "couldntReachTheApp": "Ilovaga ulanib bo‘lmadi."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "Xizmat {{port}} portga ko‘chdi. Cloudflare’da hostname’ni http://localhost:{{port}} ga yo‘naltiring.",
+    "theServiceIsUpdated": "Xizmat yangilandi",
+    "theServiceIsSetUp": "Xizmat sozlandi. HTTPS sertifikati bir daqiqacha vaqt olishi mumkin.",
+    "theServiceIsSetUp2": "Xizmat sozlandi",
+    "updatingTheServiceOn": "Xizmat yangilanmoqda: {{name}}…",
+    "settingUpTheServiceOn": "Xizmat sozlanmoqda: {{name}}…",
+    "turnOffTheServiceFast": "Xizmat o‘chirilsinmi? Tezkor yuklab olish, Discord xabarlari va yordamchilar uchun «Umumiy boshqaruv» ham ishlamay qoladi.",
+    "turnItOff": "O‘chirish",
+    "theServiceIsOffYour": "Xizmat o‘chirildi. Boshqa o‘zgarishlaringiz hali saqlanmagan.",
+    "theServiceIsOff": "Xizmat o‘chirildi",
+    "turningOffTheServiceOn": "Xizmat o‘chirilmoqda: {{name}}…",
+    "settingUp": "Sozlanmoqda",
+    "turningOff": "O‘chirilmoqda",
+    "notAnswering": "Javob bermayapti",
+    "aSmallServiceOnThe": "Serverdagi kichik xizmat. O‘zi Discord’ga kim o‘ynayotganini yozib turadi. O‘zingizga tegishli domendagi manzil bilan esa o‘yinchilarga tezkor yuklab olishni beradi, kompyuteringiz o‘chiq bo‘lganda yordamchilarga «Umumiy boshqaruv»dan foydalanish imkonini beradi va saytingizga server nomi, kartasi va o‘yinchilarini xabar qiladi.",
+    "cantReachTheAppShowing": "Ilovaga ulanib bo‘lmayapti. U oxirgi xabar qilgan holat ko‘rsatilmoqda.",
+    "service": "Xizmat",
+    "itsOffFillInThe": "U o‘chiq. Sozlamalarni to‘ldirib, «O‘rnatish» ni bosing.",
+    "runningOnTheServerIt": "Serverda ishlayapti. U Discord xabarlarini yuboradi. Tezkor yuklab olish, yordamchilar uchun «Umumiy boshqaruv» va saytingiz uchun manzil qo‘shing.",
+    "game": "O‘yin",
+    "thePageWorksTheGame": "Sahifa ishlayapti. O‘yin serveri hozir unga javob bermayapti, shuning uchun saytingiz uni oflayn deb ko‘rsatadi.",
+    "statusPageAddress": "Holat sahifasi manzili",
+    "visitCounterAddress": "Tashriflar hisoblagichi manzili",
+    "fastDownloads": "Tezkor yuklab olish",
+    "pasteTheStatusPageAddress": "Holat sahifasi manzilini saytingiz so‘ragan joyga qo‘ying.",
+    "checkedFromThisComputerEvery": "Shu kompyuterdan har 15 soniyada tekshiriladi.",
+    "turnOff": "O‘chirish",
+    "settings": "Sozlamalar",
+    "discord": "Discord",
+    "keepsAMessageInA": "Kanaldagi bitta xabarni kim o‘ynayotgani bilan yangilab turadi va odamlar o‘ynashga kelganda soatiga ko‘pi bilan bir marta xabar yozadi. Manzilsiz ishlaydi. {{hookHowto}}",
+    "setAPublicAddressFor": "Xabarlarda qanday kirish yozilishi uchun avval <TabLink>Kim kira oladi</TabLink> bo‘limida server uchun ochiq manzil belgilang.",
+    "liveStatusMessage": "Jonli holat xabari",
+    "theChannelForTheLive": "jonli xabar uchun kanal",
+    "whenPeopleComeOn": "Odamlar kelganda",
+    "theChannelPeopleChatIn": "odamlar yozishadigan kanal",
+    "address": "Manzil",
+    "aNameOnADomain": "O‘zingizga tegishli domendagi nom, o‘yinchilar ulanadigan manzildan alohida. Faqat Discord xabarlari kerak bo‘lsa, bo‘sh qoldiring.",
+    "neededForFastDownloadsShared": "Tezkor yuklab olish, yordamchilar uchun «Umumiy boshqaruv» va saytingiz uchun kerak. Discord uchun kerak emas.",
+    "howItsReached": "Qanday ulaniladi",
+    "itsOwnHttpsCaddy": "O‘z HTTPS’i (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare manzilni tunnel orqali serverga yetkazadi, shuning uchun hech qanday port ochilmaydi.",
+    "theServerAnswersOnIts": "Server o‘zi bepul HTTPS sertifikati bilan javob beradi. TCP 80 va 443 portlarini ochadi.",
+    "theAppOpensTcp80": "Ilova mashinada TCP 80 va 443 ni ochadi. Provayderingizning o‘z brandmaueri bo‘lsa (masalan, Hetzner Cloud Firewall), u yerda ham TCP 80 va 443 ga ruxsat bering. Nom serverga yo‘naltirilgach, Caddy sertifikatni o‘zi oladi.",
+    "usingTheCloudflareTunnelAlready": "Bu mashinadagi mavjud Cloudflare Tunnel ishlatilmoqda.",
+    "inCloudflareTheTunnelsPublic": "Cloudflare’da tunnelning {{domain}} public hostname’i <code>{{service}}</code> ga yo‘naltirilgan bo‘lishi kerak.",
+    "theresACloudflareTunnelOn": "Bu mashinada Cloudflare Tunnel bor, lekin u ishlamayapti. Uni SSH orqali sudo systemctl start cloudflared bilan qayta ishga tushiring yoki yangisini yaratish uchun quyiga token joylang.",
+    "inCloudflareOpenZeroTrust": "Cloudflare’da Zero Trust, keyin Networks, keyin Tunnels ni oching va Cloudflared turidagi tunnel yarating.",
+    "addAPublicHostnameWith": "Public hostname qo‘shing: {{domain}}, xizmat <code>{{service}}</code> bilan.",
+    "onTheInstallConnectorPage": "Install connector sahifasida tokenni (cloudflared service install dan keyingi uzun matn) nusxalab, shu yerga joylang.",
+    "tunnelToken": "Tunnel tokeni",
+    "keptOnThisComputerAnd": "Shu kompyuterda va serverda saqlanadi, uni faqat ularning administratorlari o‘qiy oladi. Saqlangandan keyin qayta ko‘rsatilmaydi.",
+    "saved": "Saqlangan",
+    "pasteTheToken": "Tokenni joylang",
+    "playersGetMissingMapsSounds": "O‘yinchilar yetishmayotgan kartalar, ovozlar va modellarni o‘yindan sekin emas, shu yerdan soniyalarda oladi. Serverning yuklab olish manzilini siz uchun o‘rnatadi",
+    "playersGetMissingMapsSounds2": "O‘yinchilar yetishmayotgan kartalar, ovozlar va modellarni o‘yindan sekin emas, soniyalarda oladi. Avval yuqoriga manzil kiriting",
+    "sitesThatMayShowIt": "Uni ko‘rsatishi mumkin bo‘lgan saytlar (ixtiyoriy)",
+    "yourSitesAddressBrowsersOnly": "Saytingiz manzili. Brauzerlar server jonli holatini faqat shu saytlarga o‘qishga ruxsat beradi. Har qatorda bittadan.",
+    "enterAnAddressAboveFirst": "Avval yuqoriga manzil kiriting",
+    "sitesThatMayShowIt2": "Uni ko‘rsatishi mumkin bo‘lgan saytlar",
+    "onlyForShowingTheServers": "Faqat server nomi, kartasi va o‘yinchilarini o‘z saytingizda ko‘rsatish uchun. Saytingiz bo‘lmasa, bo‘sh qoldiring.",
+    "visitCounterCountsEachVisit": "Tashriflar hisoblagichi<span>Saytingizga har bir tashrifni sanaydi. Manzillarni saqlamaydi va cookie qo‘ymaydi. Yuqorida sayt kerak</span>",
+    "visitCounter": "Tashriflar hisoblagichi",
+    "savedTokensAndLinksShow": "Saqlangan tokenlar va havolalar Loner-Strike ishlayotgan kompyuterda ko‘rinadi. Bu yerda ularni almashtirishingiz mumkin.",
+    "saveAndUpdate": "Saqlash va yangilash",
+    "install": "O‘rnatish",
+    "updatingTheService": "Xizmat yangilanmoqda…",
+    "settingUpTheService": "Xizmat sozlanmoqda…",
+    "unsavedChanges": "Saqlanmagan o‘zgarishlar",
+    "settingUpInstalls": "Birinchi marta {{name}} o‘rnatilayotganda sozlash bir-ikki daqiqa olishi mumkin.",
+    "playingOn": "{{name}}, {{map}} kartasida {{max_players}} tadan {{players}} kishi o‘ynayapti",
+    "playingOnBots_one": "{{name}}, {{map}} kartasida {{max_players}} tadan {{players}} kishi o‘ynayapti ({{count}} ta bot)",
+    "playingOnBots_other": "{{name}}, {{map}} kartasida {{max_players}} tadan {{players}} kishi o‘ynayapti ({{count}} ta bot)",
+    "yourAddress": "manzilingiz",
+    "running": "Ishlayapti",
+    "off": "O‘chiq",
+    "turningOffBusy": "O‘chirilmoqda…",
+    "settingUpInstallsService": "Birinchi marta xizmat o‘rnatilayotganda sozlash bir-ikki daqiqa olishi mumkin.",
+    "dnsRecordAt": "{{domain}} uchun DNS yozuvi qo‘shing: A turi, {{ip}} ga yo‘naltirilgan. Cloudflare bilan kulrang bulut (DNS only) yoki SSL/TLS rejimi Full qilingan to‘q sariq bulutdan foydalaning.",
+    "dnsRecordAtServer": "{{domain}} uchun DNS yozuvi qo‘shing: A turi, server IP manziliga yo‘naltirilgan. Cloudflare bilan kulrang bulut (DNS only) yoki SSL/TLS rejimi Full qilingan to‘q sariq bulutdan foydalaning.",
+    "pasteStatusAndCounter": "Holat sahifasi manzilini saytingiz so‘ragan joyga qo‘ying. Hisoblagich manzili tashriflar hisoblagichi so‘ralgan joyga qo‘yiladi."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Saqlaganingizda olib tashlanadi",
+    "saved": "Saqlangan",
+    "webhookUrlFor": "Webhook URL: {{what}}",
+    "keep": "Qoldirish",
+    "remove": "Olib tashlash"
+  },
+  "secretInput": {
+    "hide": "Yashirish",
+    "show": "Ko‘rsatish"
+  },
+  "portNote": {
+    "portInUse": "Bu mashinada {{usualPort}} port band, shuning uchun bu server {{port}} portni ishlatadi. Cloudflare’da <code>http://localhost:{{port}}</code> dan foydalaning."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Cloudflare Pages previews qo‘shish",
+    "pagesProjectName": "Pages loyihasi nomi",
+    "add": "Qo‘shish",
+    "cancel": "Bekor qilish"
+  },
+  "health": {
+    "sharedControl": "Umumiy boshqaruv",
+    "fastDownloads": "Tezkor yuklab olish",
+    "discordLiveMessage": "Discord jonli xabari",
+    "discordPosts": "Discord xabarlari",
+    "checkingTheRestFromOutside": "Qolgani tashqaridan tekshirilmoqda…",
+    "working": "Ishlayapti",
+    "notWorking": "Ishlamayapti: {{why}}",
+    "checkAgain": "Qayta tekshirish",
+    "checking": "Tekshirilmoqda…"
+  },
+  "copyRow": {
+    "copied": "Nusxalandi",
+    "couldntCopySelectTheText": "Nusxalab bo‘lmadi. Matnni belgilang.",
+    "copy": "Nusxalash"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Shu kompyuterda va serverda saqlanadi, uni faqat ularning administratorlari o‘qiy oladi. Saqlangandan keyin qayta ko‘rsatilmaydi."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Sayt, yuklanmalar va Discord"
+  },
+  "secretShow": {
+    "token": "Tunnel tokenini ko‘rsatish",
+    "live": "Jonli holat xabarini ko‘rsatish",
+    "busy": "«Odamlar kelganda»ni ko‘rsatish"
+  },
+  "secretHide": {
+    "token": "Tunnel tokenini yashirish",
+    "live": "Jonli holat xabarini yashirish",
+    "busy": "«Odamlar kelganda»ni yashirish"
+  }
+}
