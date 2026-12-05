@@ -302,3 +302,55 @@ Zei (Gods), Hackeri.
 - Battle Royale: loot ("a lua loot"), ladă, zonă sigură, airdrop / pachet de provizii.
 - rarity: Comun, Neobișnuit, Rar, Epic, Legendar. Compass: N, NE, E, SE, S, SV, V, NV.
 - bot chatter (voice) / bot chat (text) = vocile boților / chatul boților.
+
+## Studio node titles (studio/nodes.json)
+
+Titles are translated, short, sentence case (HUD, NPC, C4, AMX, cvar names, classnames and
+key=value keys stay). In help text a node, pin, setting or choice is named in „…” exactly as
+its translation: „Pentru fiecare jucător”, „Apoi”, „Da”. A node title used in another node's
+help is looked up in nodes.json (`lstr.py ro get studio/nodes nodes.<id>.title`) so they match.
+
+- **Events**: noun + participle: Round Started „Rundă începută”, Round Ended „Rundă
+  terminată”, Player Killed „Jucător omorât”, Player Spawned „Jucător spawnat”, Player
+  Joined/Left „Jucător conectat/deconectat”, Player Hurt „Jucător rănit”, Bomb Planted/Defused
+  „Bombă plantată/dezamorsată”, Bomb Exploded „Bombă explodată”, Wave Started „Val început”,
+  Creature Killed „Creatură omorâtă”, Team Changed „Echipă schimbată”, Map Started „Hartă
+  pornită”, New Round „Rundă nouă”, Chat Command „Comandă de chat”.
+- **Actions**: imperative singular + object (like buttons): Set X „Setează X”, Get X „Ia X”
+  (Ia variabila, Ia setarea), Give X „Dă X”, Spawn/Create/Make X „Creează X”, Remove X
+  „Elimină X”, Find X „Caută X”, Start/Stop „Pornește/Oprește”, Open/Close „Deschide/Închide”,
+  Add To Variable „Adună la variabilă”, Call Function „Apelează funcția”, Drop Weapon „Aruncă
+  arma”, Strip Weapons „Ia armele”, Respawn „Respawn”, Kill „Omoară”, Freeze „Îngheață”,
+  Teleport „Teleportează”, Play Sound „Redă sunet”, Show Message „Arată mesaj”, Delay
+  „Așteaptă”, Repeat „Repetă”, Countdown „Numărătoare inversă”.
+- **Getters**: a noun: Health Of „Viața jucătorului”, Team Of „Echipa jucătorului”, Name Of
+  „Numele jucătorului”, Money Of „Banii jucătorului”, Score Of „Scorul jucătorului”. World
+  settings: the setting's name (Gravitație, Frecare, Viteză maximă, Timp de rundă, Freeze
+  time, Timp de cumpărare, Friendly fire, Bani la start, Timer C4).
+- **Questions** end in „?”: Is Team „E din echipă?”, Is Alive „E în viață?”, Is Bot „E bot?”,
+  Has Perk „Are perkul?”, Is Valid „E valid?”.
+- **Blueprint nodes**: Branch „Ramificare”, Compare „Compară”, And / Or „ȘI / SAU”, Not „NU”,
+  Math „Matematică”, Random Number „Număr aleatoriu”, For Each Player/Entity „Pentru fiecare
+  jucător/entitate”, Sequence „Secvență”, Do Once „O singură dată”, Do N „De N ori”, Gate
+  „Poartă”, Flip Flop „Flip Flop”, For Loop „Buclă For”, While Loop „Buclă While”, Switch on X
+  „Switch după X”, Print String „Afișează text”, Clamp „Limitează”, Lerp „Interpolează
+  (lerp)”, Make X „Creează X”, Break X „Desparte X”.
+- **Pins**: Then „Apoi” · True / False „Da” / „Nu” (type Yes/No „Da/Nu”) · Each „La fiecare” ·
+  Break „Oprește” · Index „Index” · Done „Gata” · Found „Găsit” · None „Niciunul” · Result
+  „Rezultat” · Value „Valoare” · Condition „Condiție” · Who „Cine” · Attacker „Atacator” ·
+  Victim „Victimă” · Killer „Ucigaș” · Owner „Proprietar” · Loop Body „Corpul buclei” ·
+  Completed „Terminat” · Default „Implicit” · Item „Element”.
+- **Pin types**: Flux, Jucător, Entitate, Echipă, Număr, Da/Nu, Text, Vector, Timer, Enum,
+  Struct, Orice, Model, Sprite, Sunet, Decal, Culoare, NPC, Creatură, Proiectil, Componentă,
+  Variabilă.
+- **Stock help phrases**: "Runs this node." „Rulează acest nod.” · "Goes on when it's done."
+  „Continuă când termină.” · "Runs when the answer is yes/no." „Rulează când răspunsul e
+  da/nu.” · "Optional." „Opțional.” · "Needs a wire." „Are nevoie de un fir.” · "On or off."
+  „Pornit sau oprit.” · "A number from 0.1 to 60." „Un număr de la 0.1 la 60.” (numbers as
+  typed in the Studio keep the decimal point) · "Pick one: a, b." „Alege una: a, b.” · "A wire
+  into the pin of the same name is used instead." „Dacă pinul cu același nume are un fir, se
+  folosește acela.” · "Leave it empty to use the setting." „Lasă gol ca să folosești setarea.”
+- **Mode words**: role „rol” · perk „perk” · pickup „pickup” · supply drop „airdrop” · spawner
+  „spawner” · turret „turetă” · knocked down „doborât”, downed „căzut” (components' revive) ·
+  bleed out „a sângera până moare” → „moare din sângerare” · mystery box „cutia misterioasă” ·
+  tier „nivel” · cooldown „cooldown” · trigger volume „volum trigger” · squad „echipă”.
