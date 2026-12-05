@@ -145,7 +145,7 @@ parser reads English).
 | rock the vote / rtv | ψηφοφορία για αλλαγή map (rtv) | `rtv`, `rtm` as typed |
 | nominate | πρόταση (nominate) | "πρότεινε ένα map" |
 | kill feed | kill feed | |
-| difficulty | δυσκολία | Εύκολο, Κανονικό, Δύσκολο, Expert → "Ειδικός" |
+| difficulty | δυσκολία | Εύκολο, Κανονικό, Δύσκολο, Expert (neuter, as Greek games show it) |
 | personality | προσωπικότητα | |
 | regular (player/bot) | θαμώνας / οι θαμώνες | the regulars of a server |
 | player slot | θέση (slot) | "θέσεις παικτών" |
@@ -173,7 +173,10 @@ parser reads English).
 | English | el | Notes |
 |---|---|---|
 | app | εφαρμογή | |
-| Play (page) / Play (button) | Παιχνίδι / Παίξε | |
+| Play (page) / Play (button) | Παιχνίδι / Παίξε | in sentences: στο «Παιχνίδι» |
+| Rotation & extras | Εναλλαγή και extra | map rotation = εναλλαγή maps |
+| Play with friends | Με φίλους (sidebar), Παιχνίδι με φίλους (title) | |
+| Overview (tab) | Επισκόπηση | |
 | server / dedicated server | server / dedicated server (αποκλειστικός server) | "Servers" page = Servers |
 | host / hosting | κάνω host / hosting | "a game you host" = ένα παιχνίδι που κάνεις host |
 | run (a server runs) | τρέχει | "Τρέχει" badge |
@@ -194,7 +197,7 @@ parser reads English).
 | download / upload | λήψη (κατέβασμα) / ανέβασμα | buttons: Λήψη / Ανέβασμα |
 | folder / file | φάκελος / αρχείο | |
 | log | log / αρχείο καταγραφής | "τα logs" in technical text |
-| Get more | Περισσότερα | sidebar page |
+| Get more | Βρες κι άλλα | sidebar page (downloads); quoted in sentences: στο «Βρες κι άλλα». "More" (tab/button) = Περισσότερα |
 | Rules | Κανόνες | |
 | Mods | Mods | |
 | Fun & effects | Διασκέδαση και εφέ | |
@@ -369,3 +372,15 @@ Kept in English, and why: Greek CS players say "callouts", "replay", "demo" (τ�
 επανάληψη, επίδειξη, δοκιμαστική) read like a manual or mean something else. "Mode",
 "map", "bot", "server", "plugin" and "mod" stay Latin for the same reason. Everything else
 is Greek.
+
+## Setting option labels (game file GMS_*, quoted in rules notes)
+
+Fixed = Σταθερό, Fill server = Γέμισμα server, Per human = Ανά άνθρωπο, Minimal = Ελάχιστο,
+Radio = Radio, None = Κανένα, Remove = Αφαίρεση, Players vote = Ψηφίζουν οι παίκτες, Next on
+the list = Επόμενο στη λίστα, Random from the list = Τυχαίο από τη λίστα, Toxic = Τοξικό,
+Friendly = Φιλικό, Plain (personality) = Απλή, Closet / Mixed / Rage = Κρυφό / Μικτό / Rage,
+Mostly = Σχεδόν πάντα, Always = Πάντα, Their own way = Με τον τρόπο τους, Random (spawns) =
+Τυχαία, "Bots can be rude" = «Τα bots μπορεί να είναι αγενή», "Spawn protection" = «Προστασία
+spawn», "Hackers" = «Hackers», "How blatant" = «Πόσο φανερά», "Welcome screen" = «Οθόνη
+καλωσορίσματος», "Bots answer you" = «Τα bots σού απαντούν», "Every mode" = «Όλα τα modes»,
+Bot chatter = Φωνές bots, Normal = Κανονικό.
