@@ -83,7 +83,7 @@
     "sh_maxbinds": "Koliko heroja s moći koja se okida tipkom svaki igrač može odabrati. Ostali heroji rade sami.",
     "gm_botlang": "Što botovi tipkaju i razumiju u chatu. „Isto kao aplikacija“ prati jezik na koji je aplikacija postavljena (dedicirani server koristi svoj). Bot ti odgovara na jeziku na kojem pišeš ako ga govori, inače na svojem, ponekad na lošem engleskom.",
     "gm_botlang_mix": "Dio botova je odnekud drugdje, kao na pravom miješanom javnom serveru: u chatu pišu na svom jeziku, a neki se snalaze i na engleskom.",
-    "gm_botlang_other": "Koji jezik govore botovi odnekud drugdje. „Bilo koji“ miješa jezike, otprilike polovica njih na engleskom."
+    "gm_botlang_other": "Koji jezik govore botovi odnekud drugdje. „Bilo koji“ miješa jezike, a otprilike polovica njih govori engleski."
   },
   "thisMode": "ovaj način",
   "savedFor": "Spremljeno za {{mode}}.",
