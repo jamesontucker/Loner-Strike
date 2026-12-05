@@ -8,7 +8,7 @@ import { restartPending, serverAddress, serverHost, type AppInfo, type MapInfo, 
 import { HostingGuide, SizingTable, troubleFor } from "./HostingGuide";
 import { copyText } from "../api";
 import { JobProgress, UpdateProgress } from "./JobProgress";
-import { BusyButton, Info, lazyPage, LoadError, PageBoundary, SectionHead, Sheet, Skeleton, Switch, useConfirm, useToast } from "../ui";
+import { BusyButton, Info, lazyPage, LoadError, OptionsInfo, PageBoundary, SectionHead, Sheet, Skeleton, Switch, useConfirm, useToast } from "../ui";
 import { Admins } from "./Admins";
 import { BackupSheet, RestoreSheet } from "./Backup";
 import { AddShared, InviteModerator, ROLE_CAN, ROLE_NAME, ShareControl } from "./ShareControl";
@@ -32,7 +32,7 @@ import { CrashBadge, CrashPanel } from "./CrashPanel"; // MCP: crash tracking
 import "./servers.css";
 import { capName, NameLeft } from "../serverName";
 import { englishText, tr, Trans, serverText } from "../i18n";
-import { modeName, shownAs } from "../gameText";
+import { modeDescOf, modeName, shownAs } from "../gameText";
 
 /** A security check's reason (the backend sends English, by the item's id): the translation
  *  while it's still the English of one of its keys (rcon has two). */
@@ -693,6 +693,7 @@ export function ServerPage(props: {
       <select value={startMode ?? startModes.mode} onChange={(e) => setStartMode(e.target.value)} aria-label={tr("servers:serverPage.modeTheServerStartsIn")}>
         {startModes.modes.map((m) => <option key={m.id} value={m.id}>{modeName(m)}</option>)}
       </select>
+      <OptionsInfo name={tr("mods:gameMode")} current={startMode ?? startModes.mode} options={startModes.modes.map((m) => ({ value: m.id, label: modeName(m), note: modeDescOf(m.id) }))} />
     </label>
   );
 

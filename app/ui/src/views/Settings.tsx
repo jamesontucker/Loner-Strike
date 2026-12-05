@@ -7,8 +7,8 @@ import { reloadAppInfo, useAppInfo } from "../queries";
 import { usePlayDrafts } from "../stores/playDraft";
 import type { Addon, AddonSet, LiveState, Mode, Online, Setting } from "../types";
 import { ModeVoteList } from "./ModeVote";
-import { BusyButton, Info, LoadError, SectionHead, Segmented, Skeleton, useCommand, useConfirm, useToast } from "../ui";
-import { modeName } from "../gameText";
+import { BusyButton, Info, LoadError, OptionsInfo, SectionHead, Segmented, Skeleton, useCommand, useConfirm, useToast } from "../ui";
+import { modeDesc, modeDescOf, modeName } from "../gameText";
 
 /** Text by cvar from rules:<group>.<cvar>, in the current language; undefined when there is none. */
 function textFor(group: string): Record<string, string | undefined> {
@@ -302,11 +302,13 @@ export function WithSaved({ title, children }: { title: string; children: (data:
   );
 }
 
-/** Settings shown together under their own heading, where the first of them falls in the list
- *  (the Bots page's Talking: voice callouts, typed chat, and AI Conversation as `extra`). */
-export type SettingsGroup = { cvars: string[]; title: string; note?: string; extra?: ReactNode };
+/** Settings shown together under their own heading, in the order `cvars` lists them (the Bots
+ *  page's sections: Talking with AI Conversation as `extra`, Weapons, ...). `rest` takes the
+ *  settings no section names: "mode" the ones saved per mode, "other" the rest. A section
+ *  without a `title` is headed by the mode's name. */
+export type SettingsGroup = { id: string; cvars: string[]; title?: string; note?: string; extra?: ReactNode; rest?: "mode" | "other" };
 
-export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved, group }: { data: Online; cat: number; refresh: () => void; q?: string; tab?: string; editing?: Editing; saved?: Saved; group?: SettingsGroup }) {
+export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved, groups }: { data: Online; cat: number; refresh: () => void; q?: string; tab?: string; editing?: Editing; saved?: Saved; groups?: SettingsGroup[] }) {
   const run = useCommand(refresh);
   const { run: act, busy } = useActions();
   const key = (cvar: string) => `settings:${targetKey()}:${saved ? `saved:${saved.mode}` : editing ? editing.mode.id : "live"}:${cvar}`;
@@ -361,6 +363,7 @@ export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved, 
                     <option key={v} value={v}>{l}</option>
                   ))}
                 </select>
+                <OptionsInfo name={settingName(s)} current={value} options={BOT_STYLES.filter(([v]) => options(s.values, s.labels).some(([id]) => id === v)).map(([v, l]) => ({ value: v, label: l, note: BOT_STYLE_NOTE[v] }))} />
               </label>
             ) : (
               <Segmented label={settingName(s)} values={s.values} labels={labels} current={value} disabled={busy(key(s.cvar)) || moodOff} onPick={(v) => pick(s, v)} />
@@ -368,24 +371,28 @@ export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved, 
           </div>
         );
   };
-  const inGroup = (s: Setting) => !!group?.cvars.includes(s.cvar);
-  const grouped = group ? list.filter(inGroup) : [];
-  // (a search that finds none of the group leaves its heading out)
-  if (!group || (!grouped.length && (words.length > 0 || !group.extra))) return <div className="settings">{list.map(row)}</div>;
-  const first = grouped.length ? list.indexOf(grouped[0]) : 0;
-  const rest = list.filter((s) => !inGroup(s));
-  const before = rest.filter((s) => list.indexOf(s) < first);
-  const after = rest.filter((s) => list.indexOf(s) > first);
+  if (!groups?.length) return <div className="settings">{list.map(row)}</div>;
+  const groupOf = (s: Setting) =>
+    groups.find((g) => g.cvars.includes(s.cvar)) ?? groups.find((g) => g.rest === (s.scope === SCOPE_MODE ? "mode" : "other")) ?? groups.find((g) => g.rest === "other");
+  const at = (g: SettingsGroup, s: Setting) => (g.cvars.includes(s.cvar) ? g.cvars.indexOf(s.cvar) : g.cvars.length + list.indexOf(s));
+  const loose = list.filter((s) => !groupOf(s));
   return (
     <>
-      {before.length > 0 && <div className="settings">{before.map(row)}</div>}
-      <section className="settings-group" aria-label={group.title}>
-        <h3>{group.title}</h3>
-        {group.note && <p className="muted small-note">{group.note}</p>}
-        {grouped.length > 0 && <div className="settings">{grouped.map(row)}</div>}
-        {group.extra}
-      </section>
-      {after.length > 0 && <div className="settings">{after.map(row)}</div>}
+      {groups.map((g) => {
+        const rows = list.filter((s) => groupOf(s) === g).sort((a, b) => at(g, a) - at(g, b));
+        // (a search that finds none of a section leaves its heading out)
+        if (!rows.length && (words.length > 0 || !g.extra)) return null;
+        const title = g.title ?? (editing ? modeName(editing.mode) : mode);
+        return (
+          <section className="settings-group" aria-label={title} key={g.id}>
+            <h3>{title}</h3>
+            {g.note && <p className="muted small-note">{g.note}</p>}
+            {rows.length > 0 && <div className="settings">{rows.map(row)}</div>}
+            {g.extra}
+          </section>
+        );
+      })}
+      {loose.length > 0 && <div className="settings">{loose.map(row)}</div>}
     </>
   );
 }
@@ -400,7 +407,7 @@ export function SettingsPage({
   pickMode = false,
   saved,
   docs,
-  group,
+  groups,
 }: {
   title: string;
   note: string;
@@ -414,8 +421,8 @@ export function SettingsPage({
   saved?: Saved;
   /** the docs.html section for the Docs button */
   docs?: string;
-  /** settings shown together under a heading (SettingsList) */
-  group?: SettingsGroup;
+  /** settings shown in sections, each under its heading (SettingsList) */
+  groups?: SettingsGroup[];
 }) {
   const [q, setQ] = useState("");
   const [picked, setPicked] = useState<string | null>(null);
@@ -480,6 +487,7 @@ export function SettingsPage({
                 <option key={m.id} value={m.id}>{m.id === playing && !saved ? tr("rules:playingNow", { mode: modeName(m) }) : modeName(m)}</option>
               ))}
             </select>
+            <OptionsInfo name={tr("mods:gameMode")} current={other ? other.id : playing} options={[...data.modes].sort((a, b) => modeName(a).localeCompare(modeName(b))).map((m) => ({ value: m.id, label: modeName(m), note: modeDesc(m) || modeDescOf(m.id) }))} />
           </label>
         )}
         {count > 6 && (
@@ -499,7 +507,7 @@ export function SettingsPage({
         ) : editing && savedQ.isLoading ? (
           <p className="muted"><span className="spinner" aria-hidden="true" />{tr("rules:loadingMode", { mode: modeName(editing.mode) })}</p>
         ) : (
-          <SettingsList data={data} cat={cat} refresh={refresh} q={q} tab={tab} editing={editing} saved={saved} group={group} />
+          <SettingsList data={data} cat={cat} refresh={refresh} q={q} tab={tab} editing={editing} saved={saved} groups={groups} />
         )}
         {cat === 2 && !editing && (tab === "voting" || searching) && <ModeVoteList data={data} />}
       </div>

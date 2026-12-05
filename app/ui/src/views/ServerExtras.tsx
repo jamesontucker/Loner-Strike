@@ -3,13 +3,13 @@ import { getJson, isAbort, isSharedId, ON_THIS_COMPUTER, postJson, targetKey, us
 import { ownMaps, useAppInfo, useServers } from "../queries";
 import { useDirty, useNav } from "../store";
 import type { MapInfo } from "../types";
-import { BusyButton, Info, LoadError, SectionHead, Skeleton, Switch, useConfirm, useToast } from "../ui";
+import { BusyButton, Info, LoadError, OptionsInfo, SectionHead, Skeleton, Switch, useConfirm, useToast } from "../ui";
 import { NeedsSetup, setupPlace } from "./MatchMode";
 import { ShareList } from "./ShareList";
 import { FastdlMirror } from "./FastdlMirror";
 import { openTab, takeSub, TabLink } from "./goto";
 import { tr, Trans, serverText } from "../i18n";
-import { modeName as shownMode } from "../gameText";
+import { modeDescOf, modeName as shownMode } from "../gameText";
 
 type Color = "default" | "green" | "red" | "blue" | "grey";
 type Ad = { text: string; color: Color };
@@ -299,6 +299,7 @@ function Rotation({ d, maps, send, saveSettings, onDirty }: { d: Data; maps: Map
       <div className="panel stack-tight">
         <label className="field rot-scope">
           <span>{tr("serverExtras:rotation.whichRotation")}<Info text={tr("serverExtras:rotation.theMainRotationIsUsed")} /></span>
+          <span className="select-with-info">
           <select value={scope} onChange={(e) => pickScope(e.target.value)} aria-label={tr("serverExtras:rotation.whichRotation")}>
             <option value="">{tr("serverExtras:rotation.mainRotationEveryMode", { file: d.rotation.file })}</option>
             {byShownName(d.modes).map((m) => (
@@ -309,6 +310,12 @@ function Rotation({ d, maps, send, saveSettings, onDirty }: { d: Data; maps: Map
               </option>
             ))}
           </select>
+          <OptionsInfo
+            name={tr("serverExtras:rotation.whichRotation")}
+            current={scope}
+            options={[{ value: "", label: tr("serverExtras:rotation.mainRotationEveryMode", { file: d.rotation.file }) }, ...byShownName(d.modes).map((m) => ({ value: m.id, label: shownMode(m), note: modeDescOf(m.id) }))]}
+          />
+          </span>
           <small>
             {scope
               ? own
@@ -735,12 +742,19 @@ function Schedule({ d, maps, send, saveSettings }: { d: Data; maps: MapInfo[]; s
               {d.modes.length > 0 && (
                 <div className="setting">
                   <span className="name"><Trans t={tr} k="serverExtras:schedule.modeKeepTheModeOr" components={{ span: <span className="note" /> }} /></span>
+                  <span className="select-with-info">
                   <select className="sched-select" aria-label={tr("serverExtras:schedule.modeToGoBackTo")} value={empty.mode} disabled={busy(xk("empty:mode"))} onChange={(e) => pickEmpty("mode", e.target.value)}>
                     <option value="">{tr("serverExtras:schedule.keepTheCurrentMode")}</option>
                     {byShownName(d.modes).map((m) => (
                       <option key={m.id} value={m.id}>{shownMode(m)}</option>
                     ))}
                   </select>
+                  <OptionsInfo
+                    name={tr("serverExtras:schedule.modeToGoBackTo")}
+                    current={empty.mode}
+                    options={[{ value: "", label: tr("serverExtras:schedule.keepTheCurrentMode") }, ...byShownName(d.modes).map((m) => ({ value: m.id, label: shownMode(m), note: modeDescOf(m.id) }))]}
+                  />
+                  </span>
                 </div>
               )}
             </>

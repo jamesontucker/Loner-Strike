@@ -141,5 +141,16 @@
   "talking": {
     "title": "Komunikacja",
     "note": "Callouty głosowe słychać na głos; czat pisany to to, co boty piszą na czacie."
+  },
+  "sections": {
+    "style": "Poziom i styl",
+    "orders": "Rozkazy i współpraca",
+    "skill": "Umiejętności i celowanie",
+    "hacks": "Czity",
+    "weapons": "Bronie",
+    "habits": "Nawyki i dziwactwa",
+    "team": "Drużyna i skład",
+    "voting": "Głosowanie na mapy",
+    "advanced": "Zaawansowane"
   }
 }

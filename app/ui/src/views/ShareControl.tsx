@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { copyText, getJson, getJsonAt, postJson, useActions } from "../api";
 import { queryClient, reloadServers } from "../queries";
 import type { ServerInfo, ServerList } from "../types";
-import { BusyButton, Info, Sheet, Switch, useConfirm, useToast } from "../ui";
+import { BusyButton, Info, OptionsInfo, Sheet, Switch, useConfirm, useToast } from "../ui";
 import { openTab } from "./goto";
 import { describeRoles, previewInvite } from "./communityRoles"; // P5: community roles
 import { DocsLink } from "./DocsLink"; // P5
@@ -397,6 +397,7 @@ export function ShareControl({ server }: { server: ServerInfo }) {
                   <option value="admin">{tr("sharing:shareControl.admin")}</option>
                   <option value="moderator">{tr("sharing:shareControl.moderator")}</option>
                 </select>
+                <OptionsInfo name={tr("sharing:shareControl.theirRole")} current={m.role} options={(["admin", "moderator"] as Role[]).map((r) => ({ value: r, label: ROLE_NAME()[r], note: ROLE_NOTE()[r] }))} />
                 <BusyButton className="btn small danger" busy={busy(`member:${m.id}`)} label={tr("sharing:shareControl.remove")} busyLabel={tr("sharing:shareControl.removing")} onClick={() => remove(m)} />
               </div>
             </div>

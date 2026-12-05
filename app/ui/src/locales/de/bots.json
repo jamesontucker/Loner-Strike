@@ -137,5 +137,16 @@
   "talking": {
     "title": "Kommunikation",
     "note": "Sprach-Callouts hört man laut; getippter Chat ist, was Bots in den Chat schreiben."
+  },
+  "sections": {
+    "style": "Schwierigkeit & Stil",
+    "orders": "Befehle & Teamplay",
+    "skill": "Skill & Aim",
+    "hacks": "Hacks",
+    "weapons": "Waffen",
+    "habits": "Gewohnheiten & Macken",
+    "team": "Team & Aufstellung",
+    "voting": "Map-Votes",
+    "advanced": "Erweitert"
   }
 }

@@ -7,7 +7,7 @@ import { reloadAppInfo, reloadScan, useTarget } from "../queries";
 import { useNav } from "../store";
 import { usePlayDraft, usePlayDrafts } from "../stores/playDraft";
 import type { AppInfo, MapInfo, Mode, Online } from "../types";
-import { Banner, BusyButton, Info, SectionHead, Sheet, Skeleton, useCommand, useConfirm, useToast } from "../ui";
+import { Banner, BusyButton, Info, OptionsInfo, SectionHead, Sheet, Skeleton, useCommand, useConfirm, useToast } from "../ui";
 import { COLLATOR, MapCard } from "./Maps";
 import { CommunityLink, modeSource, SourceBadge, SourceFilter, useCommunity, useOrigins, type SourceKind } from "./tools/community/chip";
 import { DocsLink } from "./DocsLink";
@@ -319,9 +319,12 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
           {mode && botCount > 0 && (
             <label className="field">
               <span>{t("field.style")}<Info text={t("field.styleInfo")} /></span>
-              <select value={value("gm_botstyle") ?? DEFAULTS.gm_botstyle} onChange={(e) => change("gm_botstyle", e.target.value)}>
-                {BOT_STYLES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-              </select>
+              <span className="select-with-info">
+                <select value={value("gm_botstyle") ?? DEFAULTS.gm_botstyle} onChange={(e) => change("gm_botstyle", e.target.value)}>
+                  {BOT_STYLES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                </select>
+                <OptionsInfo name={t("field.style")} current={value("gm_botstyle") ?? DEFAULTS.gm_botstyle} options={BOT_STYLES.map(([v, l]) => ({ value: v, label: l, note: BOT_STYLE_NOTE[v] }))} />
+              </span>
               <span className="field-note">{BOT_STYLE_NOTE[value("gm_botstyle") ?? DEFAULTS.gm_botstyle]}</span>
             </label>
           )}

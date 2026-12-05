@@ -135,5 +135,16 @@
   "talking": {
     "title": "交流",
     "note": "语音喊话会直接播放出来；打字聊天是机器人在聊天框里打的字。"
+  },
+  "sections": {
+    "style": "难度和风格",
+    "orders": "指挥和配合",
+    "skill": "技术和枪法",
+    "hacks": "外挂",
+    "weapons": "武器",
+    "habits": "习惯和怪癖",
+    "team": "队伍和名单",
+    "voting": "地图投票",
+    "advanced": "高级"
   }
 }

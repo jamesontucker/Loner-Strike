@@ -135,5 +135,16 @@
   "talking": {
     "title": "İletişim",
     "note": "Sesli konuşmalar yüksek sesle duyulur; yazılı sohbet botların sohbete yazdıklarıdır."
+  },
+  "sections": {
+    "style": "Zorluk ve stil",
+    "orders": "Emirler ve takım oyunu",
+    "skill": "Beceri ve nişan",
+    "hacks": "Hileler",
+    "weapons": "Silahlar",
+    "habits": "Alışkanlıklar ve tuhaflıklar",
+    "team": "Takım ve kadro",
+    "voting": "Harita oylaması",
+    "advanced": "Gelişmiş"
   }
 }
