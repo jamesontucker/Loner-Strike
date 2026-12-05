@@ -465,6 +465,6 @@ Revive: knock-down (BR, kd~ nodes, game) = zdvihnúť („Zdvihnúť“, „Hrá
 - snippet (Studio) = úryvok; library item = položka knižnice
 - place name (nav) = názov miesta; area (nav) = oblasť
 - face (editor) = stena; Carve = Vyrezať; shear = skosiť
-- claim (roles) = nárok / nárokovať si
+- claim (roles) = prevziať / prevzatie (server), unclaim = zrušiť prevzatie
 - Away (AFK) = neaktivita / neaktívni hráči
 - Fill-ins (chat message tokens) = Vložky

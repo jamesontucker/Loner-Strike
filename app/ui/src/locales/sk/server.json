@@ -13,7 +13,7 @@
     "noGameFound": "Nenašla sa žiadna hra.",
     "noGameRunning": "Nebeží žiadna hra.",
     "someoneSteamidAlreadyList": "Niekto s týmto SteamID už v zozname je.",
-    "supportersCanHonoredYour": "Podporovateľov môžeš oceniť na svojich serveroch, keď si ich nárokuješ („Spoločná správa › Roly Loner-Strike“).",
+    "supportersCanHonoredYour": "Podporovateľov môžeš oceniť na svojich serveroch, keď ich prevezmeš („Spoločná správa > Roly Loner-Strike“).",
     "supportersOnALinuxServer": "Podporovatelia na linuxovom serveri prichádzajú z jeho vlastnej služby spoločnej správy.",
     "thatEndDateIsntA": "Tento dátum konca nie je skutočný dátum.",
     "thatHasCharactersTheGames": "Obsahuje znaky, ktoré konzola hry nezvládne.",
@@ -222,13 +222,13 @@
   "control": {
     "agent": {
       "couldntMakeSharedControlsFolder": "Na serveri sa nepodarilo vytvoriť priečinok spoločnej správy ({{details}}).",
-      "couldntRemoveClaimServer": "Na serveri sa nepodarilo odstrániť nárok ({{details}}).",
-      "couldntSaveClaimServer": "Na serveri sa nepodarilo uložiť nárok ({{details}}).",
+      "couldntRemoveClaimServer": "Na serveri sa nepodarilo zrušiť prevzatie ({{details}}).",
+      "couldntSaveClaimServer": "Na serveri sa nepodarilo uložiť prevzatie ({{details}}).",
       "couldntSaveSharedControlsSettings": "Na serveri sa nepodarilo uložiť nastavenia spoločnej správy ({{details}}).",
       "couldntSetUpSharedControl": "Na serveri sa nepodarilo nastaviť spoločnú správu ({{reason}}).",
       "serverIsntLinuxMachine": "Tento server nie je na linuxovom stroji.",
       "sharedControlServerServers": "Spoločná správa na serveri je pre servery na linuxovom stroji.",
-      "thatIsntAClaimToken": "To nie je token nároku.",
+      "thatIsntAClaimToken": "To nie je token prevzatia.",
       "theAppsCopyOfLs": "Kópia ls-control v aplikácii nesedí s kontrolným súčtom. Mala by pomôcť preinštalovanie aplikácie."
     },
     "applicantsSteamIDIsntOne": "SteamID žiadateľa nie je také, aké pozvánka môže niesť.",
@@ -715,9 +715,9 @@
   },
   "roles": {
     "applicationIsntServerAny": "Táto žiadosť už nie je pre tento server.",
-    "claimServerFirstShared": "Najprv si nárokuj tento server („Spoločná správa › Roly Loner-Strike“), potom tu môžeš oceniť podporovateľov.",
+    "claimServerFirstShared": "Najprv prevezmi tento server („Spoločná správa > Roly Loner-Strike“), potom tu môžeš oceniť podporovateľov.",
     "couldntReachLonerStrikes": "Nepodarilo sa spojiť so službou zoznamu Loner-Strike. Skontroluj pripojenie k internetu.",
-    "couldntSaveTheClaim": "Nepodarilo sa uložiť nárok ({{reason}}).",
+    "couldntSaveTheClaim": "Nepodarilo sa uložiť prevzatie ({{reason}}).",
     "helpersReachLinuxServer": "Pomocníci sa k linuxovému serveru dostanú cez jeho stavovú službu. Najprv ju nastav na karte servera „Web, sťahovanie a Discord“.",
     "isntApplication": "To nie je žiadosť.",
     "isntOneYourServers": "To nie je jeden z tvojich serverov.",
