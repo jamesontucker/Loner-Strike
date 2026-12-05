@@ -1,0 +1,171 @@
+{
+  "mapGameDoesnt": "oyununuzda olmayan xəritə",
+  "recordingCsvFilePer": "Yazı hər matç üçün bir .csv faylıdır, simulyator işləyərkən gm_simrec plagini yazır. Onu «Yazını aç…» düyməsi ilə açın.",
+  "recordingCsvFilePerFolder": "Yazı hər matç üçün bir .csv faylıdır, simulyator işləyərkən gm_simrec plagini yazır. Onu «Yazını aç…» düyməsi ilə açın və ya faylları <folder>{{folder}}</folder> qovluğuna qoyun, burada görünəcəklər.",
+  "backRecordings": "Yazılara qayıt",
+  "beta": "Beta",
+  "camera": "Kamera",
+  "clickWatch": "{{file}}: baxmaq üçün klik edin",
+  "couldntListRecordings": "Yazıların siyahısını almaq alınmadı.",
+  "couldntOpen": "Açmaq alınmadı: {{map}}",
+  "couldntOpenFile": "Bu faylı açmaq alınmadı.",
+  "couldntOpenRecording": "Bu yazını açmaq alınmadı",
+  "facing": "{{xyz}} · istiqamət {{degrees}}°",
+  "getMap": "Xəritəni endir",
+  "groups": {
+    "create": {
+      "label": "Yarat",
+      "blurb": "Öz xəritələrinizi, oyun rejimlərinizi, məxluqlarınızı və plaginlərinizi qurun."
+    },
+    "mapTools": {
+      "label": "Xəritə alətləri",
+      "blurb": "İstənilən xəritəni botlar və oyunçular üçün hazırlayın: çatışmayanı düzəldin, botlara öyrədin, yerlərə ad verin, radarını yaradın."
+    },
+    "personalize": {
+      "label": "Fərdiləşdir",
+      "blurb": "Oyunu özünüzə uyğunlaşdırın: nişangahınız və düymələriniz, botların kim olduğu, spreyiniz."
+    },
+    "watch": {
+      "label": "Bax və araşdır",
+      "blurb": "Xəritələrə baxın, bot matçlarını və demoları izləyin, teksturları və modelləri nəzərdən keçirin."
+    },
+    "share": {
+      "label": "Paylaş",
+      "blurb": "Başqalarının Loner-Strike ilə yaratdıqlarını tapın və özünüzünkünü paylaşın."
+    }
+  },
+  "lonerStrikeCantFind": "Loner-Strike oyununuzda hələ heç bir xəritə tapmır. «Daha çox» və ya «Xəritələr» səhifəsindən bir neçəsini əlavə edin, sonra içinə baxmaq üçün qayıdın.",
+  "makeOwnMapsModes": "Öz xəritələrinizi və rejimlərinizi yaradın, istənilən xəritəni botlar üçün hazırlayın və oyunu özünüzə uyğunlaşdırın. Xəritə redaktoru və studiyalar Beta mərhələsindədir.",
+  "min": "{{round}} dəq",
+  "minS": "{{floor}} dəq {{sec}} s",
+  "sec": "{{sec}} s",
+  "botsCount_one": "{{n}} bot",
+  "botsCount_other": "{{n}} bot",
+  "playersCount_one": "{{n}} oyunçu",
+  "playersCount_other": "{{n}} oyunçu",
+  "killsPart_one": " · {{n}} öldürmə",
+  "killsPart_other": " · {{n}} öldürmə",
+  "noMapsMatch": "«{{query}}» sorğusuna uyğun xəritə yoxdur.",
+  "noMapsYet": "Hələ xəritə yoxdur",
+  "noRecordingsYet": "Hələ yazı yoxdur",
+  "notAvailable": "Mövcud deyil.",
+  "nothingShow": "Göstəriləcək heç nə yoxdur",
+  "computer": "Yalnız kompüterdə",
+  "openRecording": "Yazını aç…",
+  "openMapSimulator": "Xəritə simulyatorunu aç",
+  "opening": "Açılır…",
+  "openingRecording": "Yazı açılır…",
+  "otherMap": "Başqa xəritə",
+  "otherRecording": "Başqa yazı",
+  "pickMapLookInside": "İçinə baxmaq üçün xəritə seçin",
+  "readingMap": "Xəritə oxunur…",
+  "readingRecording": "Yazı oxunur…",
+  "recordingNewestFirstClickOne_one": "{{count}} yazı, ən yenisi əvvəldə. Baxmaq üçün birinə klik edin.",
+  "recordingNewestFirstClickOne_other": "{{count}} yazı, ən yenisi əvvəldə. Baxmaq üçün birinə klik edin.",
+  "registry": {
+    "editor": {
+      "label": "Xəritə redaktoru",
+      "blurb": "Öz xəritələrinizi Hammer kimi brush-larla, bir 3D görünüşdə qurun."
+    },
+    "studio": {
+      "label": "Oyun rejimləri studiyası",
+      "blurb": "Düyünlərdən və kabellərdən oyun rejimi yaradın, sonra botlarla test edib işləməsinə baxın."
+    },
+    "creatures": {
+      "label": "Məxluq studiyası",
+      "blurb": "Rejimlərin üstünüzə göndərdiyi məxluqları yaradın: zombilər, yadplanetlilər, turellər və bosslar, dalğaları ilə."
+    },
+    "plugins": {
+      "label": "Plagin studiyası",
+      "blurb": "Təkliflər və sənədlərlə AMX Mod X plaginləri yazın, sonra bir kliklə oyununuzda sınayın."
+    },
+    "doctor": {
+      "label": "Xəritə həkimi",
+      "blurb": "Xəritənin çatışmayan teksturlarını, modellərini, səslərini, endirmə siyahısını və ya nav-ını oynamadan tapın və düzəldin."
+    },
+    "health": {
+      "label": "Xəritə simulyatoru",
+      "blurb": "Botlar xəritədə bir neçə dəqiqəlik matç oynayır; hesabat harada döyüşdüklərini, yıxıldıqlarını, ilişib qaldıqlarını və heç getmədikləri yerləri göstərir."
+    },
+    "navfix": {
+      "label": "Nav düzəldici",
+      "blurb": "Botların harada yeriyə biləcəyini düzəldin: buraxdıqları tirləri və kənarları əlavə edin, sahələri birləşdirin, enmələri işarələyin."
+    },
+    "callouts": {
+      "label": "Callout-lar",
+      "blurb": "Xəritədəki yerlərə ad verin ki, botlar harada olduqlarını desin və sizin nəyi nəzərdə tutduğunuzu başa düşsün."
+    },
+    "radar": {
+      "label": "Radar yaradıcı",
+      "blurb": "Xəritənin radarını yaradın: tamaşaçıların və HLTV izləyicilərinin gördüyü, xəritədən çəkilən yuxarıdan görünüş."
+    },
+    "playercfg": {
+      "label": "Nişangah və konfiq",
+      "blurb": "Nişangahınızı, düymələrinizi, siçan və bağlantı ayarlarınızı qurun, nişangah canlı çəkilir."
+    },
+    "people": {
+      "label": "Bot insanları",
+      "blurb": "Botların kim olduğunu həll edin: insan tipləri, necə oynayıb danışdıqları və daimi oyunçuların adları."
+    },
+    "spray": {
+      "label": "Sprey yaradıcı",
+      "blurb": "Şəkillərdən, sözlərdən və stikerlərdən oyun spreyinizi yaradın və onu oyunun çəkdiyi kimi görün."
+    },
+    "map": {
+      "label": "Xəritə baxışı",
+      "blurb": "Xəritəni gəzin: spawn-lar, qapılar, trigger-lər, botların nav-ı və öyrəndikləri."
+    },
+    "replay": {
+      "label": "Təkrar baxış",
+      "blurb": "Yazılmış bot matçına baxın: hər bot hara getdi, niyə və harada yıxıldı."
+    },
+    "demos": {
+      "label": "Demolar",
+      "blurb": "Yazdığınız demolar və serverlərinizin HLTV demoları: içində nə var, adını dəyişin, silin, baxın."
+    },
+    "assets": {
+      "label": "Teksturlar və modellər",
+      "blurb": "Oyununuzdakı bütün teksturlara və modellərə baxın, özünüzünkünü əlavə edin və ya daha çox endirin."
+    },
+    "community": {
+      "label": "İcma",
+      "blurb": "Loner-Strike ilə yaradılmış xəritələri, rejimləri və daha çoxunu tapın, bir kliklə sınayın; özünüzünkünü dərc edin."
+    }
+  },
+  "replaysComeMapSimulator": "Təkrar baxışlar Xəritə simulyatorundan gəlir: botlar xəritədə oynayır, siz isə hara getdiklərinə baxırsınız.",
+  "searchMaps": "Xəritələrdə axtar",
+  "showMoreLeft": "Daha çox göstər ({{left}} qalıb)",
+  "somethingWentWrong": "Nəsə səhv getdi.",
+  "somethingWentWrongReading": "Bu xəritəni oxuyarkən nəsə səhv getdi.",
+  "text": "{{players}} · {{mins}}{{thoughts}}",
+  "mapIsntGameMore": "Bu xəritə artıq oyununuzda yoxdur.",
+  "mapIsntComputer": "Bu xəritə bu kompüterdə yoxdur",
+  "n3dViewStopped": "3D görünüş dayandı",
+  "fileIsntGame": "{{wads}} faylı oyununuzda yoxdur.",
+  "texturesMissingList_one": "{{count}} tekstur çatışmır: {{list}}{{more}}. Bənövşəyi-qırmızı şahmat kimi görünür.",
+  "texturesMissingList_other": "{{count}} tekstur çatışmır: {{list}}{{more}}. Bənövşəyi-qırmızı şahmat kimi görünürlər.",
+  "testRoomNoNav": "Test otağında nav yoxdur.",
+  "testRoomNoKnowledge": "Test otağında xəritə biliyi yoxdur.",
+  "filesArentGame": "Bu fayllar oyununuzda yoxdur: {{list}}.",
+  "mapFileNoSurfaces": "Bu xəritə faylında çəkiləcək səth yoxdur. Yarımçıq və ya zədəli ola bilər.",
+  "mapsEntitiesCouldntRead": "Bu xəritənin entity-lərini oxumaq alınmadı, ona görə spawn-lar və qapılar göstərilmir.",
+  "recordingGetMapOpen": "Bu yazı belə xəritədəndir: {{map}}. Xəritəni endirin, sonra yazını yenidən açın.",
+  "tools": "Alətlər",
+  "toolsWorkComputerRunning": "Alətlər Loner-Strike işləyən kompüterdə işləyir.",
+  "wasdMoveShiftFaster": "Hərəkət üçün WASD · Shift daha sürətli · Seçmək üçün klik · Buraxmaq üçün Esc",
+  "cameraGameUnitsX": "Kameranın oyun vahidləri ilə yeri (x y z) və hansı tərəfə baxdığı",
+  "botThoughts": " · bot düşüncələri ilə",
+  "computersGraphicsStoppedDrawing": "Kompüterinizin qrafikası xəritəni çəkməyi dayandırdı. Bu, yuxu rejimindən və ya drayver yeniləməsindən sonra ola bilər.",
+  "systemCantShow3d": "Sisteminiz 3D göstərə bilmir",
+  "lonerStrikeCouldntStart": "Loner-Strike bu kompüterdə 3D çəkməyə başlaya bilmədi. Adətən sistemi və ya qrafik drayverlərini yeniləmək bunu düzəldir.",
+  "dragTurnRightDrag": "Döndərmək üçün dartın · Hərəkət üçün sağ düymə ilə dartın · Böyütmək üçün çarx · Seçmək üçün klik",
+  "clickViewLookAround": "Ətrafa baxmaq üçün görünüşə klik edin",
+  "dragMoveScrollZoom": "Hərəkət üçün dartın · Böyütmək üçün çarx · Seçmək üçün klik",
+  "unknownMap": "naməlum xəritə",
+  "cameraOrbit": "Fırlanma",
+  "cameraFly": "Uçuş",
+  "cameraTop": "Yuxarıdan",
+  "atPoint": "yer: {{point}}",
+  "damagedKnowledge": "Bu xəritənin bilik faylını oxumaq alınmadı. Zədələnmiş ola bilər; xəritəni botlarla oynamaq onu yenidən qurur.",
+  "damagedRecording": "Bu yazını oxumaq alınmadı. Kəsilmiş və ya zədələnmiş ola bilər."
+}
