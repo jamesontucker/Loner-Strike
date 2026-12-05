@@ -253,7 +253,7 @@ Closet / Mixed / Rage = בסתר / משולב / רייג', Mostly = בדרך כ�
 ## Bot styles
 
 מקורי (Original), לובי מתחילים, שרת פאבליק, לובי מעורב, לאן פארטי, מאצ'מייקינג, ותיקים
-(Old-timers), וטרנים (Veterans), בפוקוס (Locked in), אלים (Gods), האקרים (Hackers). One
+(Old-timers), וטרנים (Veterans), בפוקוס (Locked in), אלי המשחק (Gods; not "אלים", which reads as "violent"), האקרים (Hackers). One
 old-timer = ותיק.
 
 ## Servers, sharing and moderation
