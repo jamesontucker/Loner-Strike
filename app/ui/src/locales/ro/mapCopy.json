@@ -1,0 +1,79 @@
+{
+  "post": {
+    "couldntReachTheApp": "Nu s-a putut contacta aplicația."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Nu mai știu ce s-a întâmplat cu copierea. Verifică hărțile serverului ca să vezi ce a ajuns.",
+    "copied": "Copiat.",
+    "couldntCopyThoseMaps": "Nu s-au putut copia hărțile alea.",
+    "stopping": "Se oprește…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Se copiază hărțile…",
+    "stop": "Oprește",
+    "mapsAlreadyCopiedStayOn": "Hărțile deja copiate rămân pe server."
+  },
+  "copyToServers": {
+    "copyToAServer": "Copiază {{map}} pe un server",
+    "theMapGoesWithWhat": "Harta pleacă împreună cu ce-i trebuie (texturi, cer, modele, sunete, fișierul boților). Fișierele pe care serverul le are deja rămân cum sunt.",
+    "lookingAtYourServers": "Se verifică serverele tale…",
+    "youHaveNoServersThat": "Încă nu ai servere instalate.",
+    "servers": "Servere",
+    "hasIt": "O are",
+    "notInYourGame": "Nu e în jocul tău",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} e o hartă Condition Zero. De obicei merge pe CS 1.6, dar verifică dacă se încarcă.",
+    "copy": "Copiază",
+    "close": "Închide",
+    "copyToServers_one": "Copiază pe {{count}} server",
+    "copyToServers_few": "Copiază pe {{count}} servere",
+    "copyToServers_other": "Copiază pe {{count}} de servere"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Se copiază hărțile pe {{name}}…",
+    "copyMapsFromYourGame": "Copiază hărți din jocul tău",
+    "mapsInYourGameThat": "Hărți din jocul tău pe care {{name}} nu le are încă. Fiecare pleacă împreună cu ce-i trebuie; fișierele pe care serverul le are deja rămân cum sunt.",
+    "lookingAtYourMaps": "Se verifică hărțile tale…",
+    "hasEveryMapYourGame": "{{name}} are toate hărțile pe care le are jocul tău.",
+    "searchYourMaps": "Caută în hărțile tale",
+    "searchMaps": "Caută hărți",
+    "mapType": "Tipul hărții",
+    "selectAll": "Selectează tot",
+    "clear": "Golește",
+    "noMapsPickedYet": "Încă nicio hartă aleasă",
+    "yourMaps": "Hărțile tale",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Nicio hartă nu se potrivește.",
+    "conditionZeroMapsUsuallyWork": "Hărțile Condition Zero merg de obicei pe CS 1.6, dar verifică dacă se încarcă.",
+    "copy": "Copiază",
+    "copying": "Se copiază…",
+    "close": "Închide",
+    "pickedSize_one": "{{count}} hartă, {{size}}",
+    "pickedSize_few": "{{count}} hărți, {{size}}",
+    "pickedSize_other": "{{count}} de hărți, {{size}}",
+    "copyMaps_one": "Copiază {{count}} hartă",
+    "copyMaps_few": "Copiază {{count}} hărți",
+    "copyMaps_other": "Copiază {{count}} de hărți"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Jucătorii descarcă fiecare hartă prima dată când se joacă. Colecțiile mari se descarcă încet, dacă serverul nu are Descărcări rapide („Rotație și extra”, „Descărcări rapide”)."
+  },
+  "cats": {
+    "recentlyPlayed": "Jucate recent",
+    "bombDefusal": "Dezamorsare bombă",
+    "hostageRescue": "Salvare ostatici",
+    "jailbreak": "Jailbreak",
+    "zombie": "Zombie",
+    "racing": "Curse",
+    "arenaFun": "Arenă și distracție",
+    "all": "Toate",
+    "favorites": "Favorite",
+    "objectives": "Obiective",
+    "surf": "Surf",
+    "other": "Altele"
+  },
+  "busy": {
+    "copyingMap": "Se copiază {{map}}…"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "aiAgents": "Agenți AI",
+  "changeFailed": "Nu s-a putut schimba setarea.",
+  "changes": {
+    "ask": "Le permiți agenților AI să schimbe lucruri? Atunci pot edita hărți și nav-uri în instrumente și pot porni, opri și schimba serverele tale. Ești întrebat aici înainte de orice suprascrie un fișier sau oprește oameni din joc.",
+    "label": "Permite agenților AI să schimbe lucruri",
+    "note": "Editează hărți și nav-uri, pornește și oprește servere. Ești întrebat înainte de orice suprascrie un fișier sau oprește oameni din joc.",
+    "title": "Permite schimbări"
+  },
+  "clear": "Golește",
+  "clearing": "Se golește…",
+  "connect": {
+    "note": "Oprit până îl pornești. Agenții pot doar să se uite până permiți și schimbările.",
+    "title": "Lasă agenții AI să se conecteze"
+  },
+  "copiedInto": "Copiat. Lipește-l în {{where}}.",
+  "copiedTerminal": "Copiat. Lipește-l într-un terminal.",
+  "copy": "Copiază",
+  "copyFailed": "Nu s-a putut copia. Selectează textul și copiază-l manual.",
+  "didnTWork": "N-a mers",
+  "done": "Gata",
+  "intro": "Lasă agenți de programare precum Claude Code să folosească Instrumentele (Beta) Loner-Strike: să citească hărți, să le verifice pentru boți, să construiască în editorul de hărți, să repare nav-uri, să-ți ruleze serverele. Se pot conecta doar programele de pe calculatorul ăsta care au tokenul.",
+  "limits": {
+    "secrets": "Parolele, tokenurile și cheile nu le sunt arătate niciodată agenților.",
+    "text": "Agenții pot face ce poți face tu în aplicație, după regulile acelorași pagini. Ești întrebat întâi aici înainte de orice șterge, elimină, dă kick sau ban, oprește un server pe care sunt oameni, îți închide jocul sau devine public ori online. Astea rămân doar ale tale:",
+    "title": "Ce nu pot face agenții"
+  },
+  "loadFailed": "Nu s-a putut încărca setarea.",
+  "log": {
+    "note": "De la pornirea Loner-Strike, cele mai noi primele.",
+    "title": "Ce au făcut agenții"
+  },
+  "making": "Se creează…",
+  "notAllowed": "Nepermis",
+  "nothingYet": "Nimic încă.",
+  "saving": "Se salvează setarea…",
+  "setup": {
+    "agent": "Agentul tău",
+    "http": "Pentru agenții care nu pot porni programe sau dacă preferi HTTP. Adresa și tokenul sunt în configurație: păstrează același token între reporniri mai jos sau copiază-l din nou după fiecare repornire.",
+    "movingPort": "Se trece pe portul nou…",
+    "note": "Configurează o singură dată. Configurația obișnuită pornește bridge-ul Loner-Strike, care găsește singur aplicația, deci merge și după reporniri.",
+    "port": "Port pentru agenții AI",
+    "portRange": "Alege un port între 1024 și 65535.",
+    "title": "Conectează un agent",
+    "httpInstead": "Conectează-te prin HTTP cu tokenul"
+  },
+  "token": {
+    "keep": "Păstrează același token între reporniri",
+    "keepNote": "Pentru configurațiile HTTP. Dezactivat: un token nou la fiecare pornire a Loner-Strike, deci unul vechi nu mai merge de la sine.",
+    "made": "Token nou creat.",
+    "makingLong": "Se creează un token nou…",
+    "new": "Token nou",
+    "newAsk": "Creezi un token nou? Configurațiile HTTP cu cel vechi nu mai merg până copiezi din nou configurația. Bridge-ul stdio îl preia singur pe cel nou.",
+    "portLabel": "Port",
+    "tokenLabel": "Token:",
+    "hide": "Ascunde",
+    "show": "Arată"
+  },
+  "turningOff": "Se opresc agenții AI…",
+  "turningOn": "Se pornesc agenții AI…",
+  "unreachable": "Nu s-a putut contacta aplicația."
+}
