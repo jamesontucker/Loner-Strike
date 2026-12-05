@@ -367,6 +367,15 @@ export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved, 
                 </select>
                 <OptionsInfo name={settingName(s)} current={value} options={BOT_STYLES.filter(([v]) => options(s.values, s.labels).some(([id]) => id === v)).map(([v, l]) => ({ value: v, label: l, note: BOT_STYLE_NOTE[v] }))} />
               </label>
+            ) : options(s.values, labels).length > 12 ? (
+              // (too many for buttons, like the bots' language: a dropdown)
+              <label className="sort style-pick">
+                <select aria-label={settingName(s)} value={value} disabled={busy(key(s.cvar))} onChange={(e) => pick(s, e.target.value)}>
+                  {options(s.values, labels).map(([v, l]) => (
+                    <option key={v} value={v}>{l}</option>
+                  ))}
+                </select>
+              </label>
             ) : (
               <Segmented label={settingName(s)} values={s.values} labels={labels} current={value} disabled={busy(key(s.cvar)) || moodOff} onPick={(v) => pick(s, v)} />
             )}
