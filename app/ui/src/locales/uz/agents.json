@@ -1,0 +1,62 @@
+{
+  "aiAgents": "AI agentlar",
+  "changeFailed": "Bu sozlamani o‘zgartirib bo‘lmadi.",
+  "changes": {
+    "ask": "AI agentlarga o‘zgartirishga ruxsat berilsinmi? Shunda ular vositalarda kartalar va navlarni tahrirlay, serverlaringizni ishga tushira, to‘xtata va o‘zgartira oladi. Faylni ustidan yozadigan yoki odamlarning o‘yinini to‘xtatadigan har qanday amaldan oldin shu yerda sizdan so‘raladi.",
+    "label": "AI agentlarga o‘zgartirishga ruxsat berish",
+    "note": "Kartalar va navlarni tahrirlash, serverlarni ishga tushirish va to‘xtatish. Faylni ustidan yozadigan yoki odamlarning o‘yinini to‘xtatadigan har qanday amaldan oldin sizdan so‘raladi.",
+    "title": "O‘zgartirishga ruxsat"
+  },
+  "clear": "Tozalash",
+  "clearing": "Tozalanmoqda…",
+  "connect": {
+    "note": "Siz yoqmaguningizcha o‘chiq. O‘zgartirishga ham ruxsat bermaguningizcha agentlar faqat ko‘ra oladi.",
+    "title": "AI agentlarga ulanishga ruxsat berish"
+  },
+  "copiedInto": "Nusxalandi. Uni shu yerga qo‘ying: {{where}}.",
+  "copiedTerminal": "Nusxalandi. Uni terminalga qo‘ying.",
+  "copy": "Nusxalash",
+  "copyFailed": "Nusxalab bo‘lmadi. Matnni belgilab, qo‘lda nusxalang.",
+  "didnTWork": "Ishlamadi",
+  "done": "Bajarildi",
+  "intro": "Claude Code kabi kod agentlariga Loner-Strike vositalaridan (beta) foydalanishga ruxsat bering: kartalarni o‘qish, ularni botlar uchun tekshirish, karta muharririda qurish, navlarni tuzatish, serverlaringizni boshqarish. Faqat shu kompyuterdagi tokeni bor dasturlar ulana oladi.",
+  "limits": {
+    "secrets": "Parollar, tokenlar va kalitlar agentlarga hech qachon ko‘rsatilmaydi.",
+    "text": "Agentlar ilovada siz qila oladigan narsalarni o‘sha sahifalar qoidalari bo‘yicha qila oladi. O‘chirish, olib tashlash, kik yoki ban qilish, odamlar o‘ynayotgan serverni to‘xtatish, o‘yiningizni yopish yoki ommaga yo onlayn chiqarishdan oldin avval shu yerda sizdan so‘raladi. Bular faqat sizniki bo‘lib qoladi:",
+    "title": "Agentlar nima qila olmaydi"
+  },
+  "loadFailed": "Bu sozlamani yuklab bo‘lmadi.",
+  "log": {
+    "note": "Loner-Strike ishga tushganidan beri, eng yangisi birinchi.",
+    "title": "Agentlar nima qildi"
+  },
+  "making": "Yaratilmoqda…",
+  "notAllowed": "Ruxsat yo‘q",
+  "nothingYet": "Hali hech narsa yo‘q.",
+  "saving": "Sozlama saqlanmoqda…",
+  "setup": {
+    "agent": "Agentingiz",
+    "http": "Dastur ishga tushira olmaydigan agentlar uchun yoki HTTP ni afzal ko‘rsangiz. Manzil va token sozlamada: quyida qayta ishga tushirishlarda bir xil tokenni saqlang yoki har qayta ishga tushirishdan keyin uni qayta nusxalang.",
+    "movingPort": "Yangi portga o‘tilmoqda…",
+    "note": "Bir marta sozlang. Odatiy sozlama Loner-Strike ko‘prigini ishga tushiradi, u ilovani o‘zi topadi, shuning uchun qayta ishga tushirishlardan keyin ham ishlayveradi.",
+    "port": "AI agentlar uchun port",
+    "portRange": "1024 dan 65535 gacha port tanlang.",
+    "title": "Agentni ulash",
+    "httpInstead": "Buning o‘rniga token bilan HTTP orqali ulash"
+  },
+  "token": {
+    "keep": "Qayta ishga tushirishlarda bir xil tokenni saqlash",
+    "keepNote": "HTTP sozlamalari uchun. O‘chiq: Loner-Strike har ishga tushganda yangi token, shunda eskisi o‘z-o‘zidan ishlamay qoladi.",
+    "made": "Yangi token yaratildi.",
+    "makingLong": "Yangi token yaratilmoqda…",
+    "new": "Yangi token",
+    "newAsk": "Yangi token yaratilsinmi? Eskisi ishlatilgan HTTP sozlamalari sozlamani qayta nusxalamaguningizcha ishlamaydi. Stdio ko‘prigi yangisini o‘zi oladi.",
+    "portLabel": "Port",
+    "tokenLabel": "Token:",
+    "hide": "Yashirish",
+    "show": "Ko‘rsatish"
+  },
+  "turningOff": "AI agentlar o‘chirilmoqda…",
+  "turningOn": "AI agentlar yoqilmoqda…",
+  "unreachable": "Ilovaga ulanib bo‘lmadi."
+}
