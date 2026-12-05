@@ -27,7 +27,7 @@
     "gm_hb_afk": "Povremeno bot na početku runde krene trenutak kasnije, a poneki stalni stoji na mjestu nekoliko sekundi (ne u deathmatchu ni mečevima)",
     "gm_hb_sprays": "Botovi povremeno sprejaju logo Loner-Strikea, i nakon respawna u deathmatchu",
     "gm_hb_disrespect": "Uvrede i teabagging (spam čučanja nad nekim koga su ubili). Isključeno dok ga ne uključiš, a „Prijateljski“ lobby ni tada nije bezobrazan",
-    "gm_mood": "Kako se lobby slaže. „Toksično“ donosi rage, tilt i optužbe za hack, a s opcijom „Botovi smiju biti bezobrazni“ i trash talk i teabagging. „Prijateljski“ je topao i pristojan",
+    "gm_mood": "Kako se lobby slaže. „Toksični“ donosi rage, tilt i optužbe za hack, a s opcijom „Botovi smiju biti bezobrazni“ i trash talk i teabagging. „Prijateljski“ je topao i pristojan",
     "gm_hb_showoff": "Povremeno nakon killa: skok ili izvađen nož, i spam čučanja ako botovi smiju biti bezobrazni (nikad u meču)",
     "gm_bf_weapons": "Prebacivanje oružja, prigušivač dolje i gore, scope unutra i van, punjenje skoro punog oružja",
     "gm_bf_spawn": "Skakanje sa spawna (suigrači se ponekad pridruže), a u freeze timeu skakanje na mjestu, nož van i natrag, prebacivanje oružja",
