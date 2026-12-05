@@ -1,0 +1,196 @@
+{
+  "method": {
+    "lan": {
+      "name": "Šis tinklas",
+      "blurb": "Draugai tame pačiame kambaryje ar tame pačiame Wi-Fi",
+      "tag": "LAN vakarėlis"
+    },
+    "direct": {
+      "name": "Tiesiogiai",
+      "blurb": "Tavo maršrutizatorius pats atidaro prievadą. Geriausias pingas, nieko nereikia diegti",
+      "tag": "UPnP"
+    },
+    "playit": {
+      "blurb": "Nemokamas retransliatorius. Draugams nieko diegti nereikia"
+    },
+    "tailscale": {
+      "blurb": "Privatus tinklas, prie kurio visi prisijungia"
+    },
+    "zerotier": {
+      "blurb": "Virtualus LAN, prie kurio visi prisijungia"
+    },
+    "radmin": {
+      "blurb": "Virtualus LAN žaidėjams",
+      "tag": "Tik Windows"
+    },
+    "hamachi": {
+      "blurb": "Senesnis virtualus LAN. Nemokamai iki 5 žmonių"
+    }
+  },
+  "busy": {
+    "connect": "Jungiamasi prie playit.gg…",
+    "disconnect": "Atsijungiama nuo playit.gg…",
+    "cancel": "Atšaukiama…",
+    "start": "Pradedamas bendrinimas…",
+    "stop": "Stabdomas bendrinimas…",
+    "server": "Saugomas tavo serveris…",
+    "method": "Keičiamas draugų prisijungimo būdas…",
+    "other": "Vykdoma…"
+  },
+  "vlanInfo": {
+    "zerotier": "ZeroTier per internetą sujungia jūsų kompiuterius į vieną privatų tinklą, tad tavo žaidimas draugų LAN skirtuke rodomas tarsi būtumėte tame pačiame kambaryje. Kiekvienas jį įsidiegia ir prisijungia prie tavo tinklo.",
+    "radmin": "Radmin VPN – nemokamas virtualus LAN, skirtas Windows, populiarus seniems žaidimams. Kiekvienas jį įsidiegia ir prisijungia prie tavo tinklo, tada tavo žaidimas rodomas jų LAN skirtuke.",
+    "hamachi": "Hamachi – senesnis virtualus LAN, kurį daug kas vis dar naudoja žaidimams. Kiekvienas prisijungia prie tavo tinklo pagal jo ID ir slaptažodį; nemokami tinklai talpina 5 žmones."
+  },
+  "invite": {
+    "join": "Prisijunk prie mano {{game}} žaidimo.",
+    "joinNamed": "Prisijunk prie mano {{game}} žaidimo „{{name}}“.",
+    "lanTab": "Žaidime atidaryk „Find Servers“, tada „LAN“, ir prisijunk. Arba atidaryk konsolę (~) ir įrašyk:",
+    "browser": "Įklijuok tai į naršyklės adreso juostą, ir Steam atidarys žaidimą bei prisijungs:",
+    "console": "Arba žaidime atidaryk konsolę (~) ir įrašyk:",
+    "password": "Slaptažodis: {{pw}}",
+    "firstTime": "Pirmą kartą jungiantis bus atsisiųsti mano žemėlapiai, tai gali užtrukti minutę."
+  },
+  "copied": "Nukopijuota",
+  "copyFailed": "Nepavyko nukopijuoti. Pažymėk tekstą ir nukopijuok rankiniu būdu.",
+  "noAddress": "Nepavyko rasti šio kompiuterio tinklo adreso.",
+  "which": {
+    "title": "Tavo žaidimas ar dedikuotas serveris",
+    "yours": "Draugai jungiasi prie žaidimo, kurį žaidi: tavo žaidimas yra serveris. Kai išeini, keiti žaidimą ar tavo žaidimas nulūžta, visi atsijungia.",
+    "dedicated": "Didesnei grupei ar visam vakarui paleisk dedikuotą serverį: jis veikia savarankiškai, šiame kompiuteryje ar nuomojamoje mašinoje, o tu žaidi kaip visi.",
+    "make": "Sukurti dedikuotą serverį",
+    "which": "Kurį naudoti?"
+  },
+  "changeFailed": "Nepavyko pakeisti bendrinimo. Bandyk dar kartą.",
+  "unreachable": "Nepavyko pasiekti programos.",
+  "opening": "Maršrutizatoriaus prašoma atidaryti prievadą…",
+  "closing": "Maršrutizatoriuje uždaromas prievadas…",
+  "titleServer": "Kas gali prisijungti",
+  "title": "Žaisti su draugais",
+  "notInVersion": "Šioje programos versijoje bendrinimo dar nėra.",
+  "loadFailed": "Nepavyko įkelti, kaip jungiasi draugai.",
+  "vlan": {
+    "intro": "Pirmiausia paleisk {{app}} ir prisijunk prie mano tinklo ({{site}}).",
+    "install": "Įdiegti {{app}}",
+    "running": "Veikia.",
+    "download": "<link>Atsisiųsk {{app}}</link> (nemokamai) į šį kompiuterį ir į kiekvieno draugo kompiuterį.",
+    "make": "Sukurk tinklą ir pasidalink juo",
+    "start": "Paleisk savo žaidimą",
+    "seeLan": "Tame pačiame {{app}} tinkle draugai mato tavo serverį <b>Find Servers</b> lango <b>LAN</b> skirtuke arba naudoja adresą žemiau.",
+    "zerotierHint": "Sukurk nemokamą tinklą svetainėje my.zerotier.com, prisijunk prie jo ZeroTier programoje su jo Network ID ir nusiųsk ID draugams. Kai jie prisijungs, patvirtink juos tinklo narių sąraše.",
+    "radminMac": "Radmin VPN veikia tik Windows, tad iš Mac neveiks.",
+    "radminHint": "Radmin VPN meniu „Network“ pasirink „Create network“, suteik jam pavadinimą ir slaptažodį ir nusiųsk abu draugams, kad galėtų prisijungti.",
+    "hamachiFree": "Nemokamas planas leidžia 5 žmones viename tinkle.",
+    "hamachiHint": "Hamachi programoje sukurk naują tinklą su ID ir slaptažodžiu ir nusiųsk abu draugams, kad galėtų prisijungti."
+  },
+  "lan": {
+    "same": "Sujunk visus į tą patį tinklą",
+    "sameNote": "Tas pats Wi-Fi arba prijungta prie to paties maršrutizatoriaus.",
+    "startServer": "Paleisk serverį",
+    "startGame": "Paleisk savo žaidimą",
+    "mac": "Pirmą kartą prisijungus draugui, Mac gali paklausti, ar leisti gaunamus ryšius žaidimui (CrossOver): spausk „Leisti“.",
+    "windows": "Pirmą kartą Windows gali paklausti, ar praleisti žaidimą per užkardą: leisk privačiuose tinkluose. Jei draugai vis tiek jo nemato, Windows gali manyti, kad šis Wi-Fi viešas: „Parametrai“ skiltyje „Tinklas ir internetas“ atidaryk savo Wi-Fi ir pasirink „Privatusis tinklas“.",
+    "join": "Draugai jungiasi per LAN skirtuką",
+    "joinNote": "Counter-Strike žaidime atidaryk <b>Find Servers</b> ir skirtuką <b>LAN</b> – tavo serveris ten.",
+    "joinNoteNamed": "Counter-Strike žaidime atidaryk <b>Find Servers</b> ir skirtuką <b>LAN</b> – tavo serveris ten vadinasi „{{name}}“."
+  },
+  "direct": {
+    "open": "Atidaryk prievadą maršrutizatoriuje",
+    "openInfo": "Draugai jungiasi tiesiai prie tavo kompiuterio, tad pingas mažiausias įmanomas. Reikia maršrutizatoriuje įjungto UPnP, ir neveikia, jei interneto tiekėjas vieną adresą dalija keliems klientams.",
+    "note": "Loner-Strike paprašo maršrutizatoriaus siųsti žaidimo srautą į šį kompiuterį (UPnP) ir vėl jį uždaro, kai sustabdai ar išeini.",
+    "elsewhereServer": "Tiesioginis prievadas {{port}} šiuo metu atidarytas. Paleidus čia, jis bus perkeltas į šį serverį.",
+    "elsewhereGame": "Tiesioginis prievadas {{port}} šiuo metu atidarytas. Paleidus čia, jis bus perkeltas į šį žaidimą.",
+    "stop": "Sustabdyti",
+    "stopping": "Stabdoma…",
+    "start": "Paleisti",
+    "asking": "Klausiama maršrutizatoriaus…",
+    "shared": "Tavo interneto ryšys dalijasi adresu su kitais klientais (dažna mobiliojo ir kai kurių šviesolaidžio tiekėjų praktika), tad draugai negali tavęs pasiekti tiesiogiai. Naudok playit.gg.",
+    "send": "Nusiųsk draugams savo adresą",
+    "sendNoteWho": "Tai tavo namų interneto adresas, tad duok jį tik draugams. Prisijungimo slaptažodį nustatyk skiltyje „Kas gali prisijungti“.",
+    "sendNoteServer": "Tai tavo namų interneto adresas, tad duok jį tik draugams. Prisijungimo slaptažodį nustatyk skiltyje „Tavo serveris“."
+  },
+  "playit": {
+    "account": "Susikurk nemokamą playit.gg paskyrą",
+    "accountInfo": "playit.gg leidžia žaidimo srautą per savo serverius, tad maršrutizatoriaus liesti nereikia, o draugams nieko diegti nereikia. Pingas kiek didesnis nei „Tiesiogiai“, priklausomai nuo to, kaip toli retransliatorius.",
+    "done": "Atlikta.",
+    "signUp": "<link>Užsiregistruok playit.gg</link>, tada patvirtink jų atsiųstą el. laišką. Užtenka nemokamo plano.",
+    "connect": "Prijunk šį kompiuterį prie savo paskyros",
+    "disconnect": "Atsijungti",
+    "disconnecting": "Atsijungiama…",
+    "disconnectAsk": "Atsijungti nuo playit.gg? Teks vėl patvirtinti.",
+    "retry": "Bandyti dar kartą",
+    "connecting": "Jungiamasi…",
+    "approve": "Atidaryk playit.gg ir patvirtink šį kompiuterį",
+    "comeBack": ", tada grįžk.",
+    "waitingApprove": "Laukiama tavo patvirtinimo…",
+    "waitingPage": "Laukiama, kol atsidarys puslapis…",
+    "cancel": "Atšaukti",
+    "canceling": "Atšaukiama…",
+    "connectBtn": "Prisijungti prie playit.gg",
+    "share": "Bendrink žaidimą",
+    "onlyOpen": "Bendrinama tik tol, kol Loner-Strike atidaryta.",
+    "onceConnected": "Bus galima, kai šis kompiuteris prisijungs.",
+    "elsewhereServer": "playit.gg šiuo metu bendrina tavo žaidimą ar kitą serverį. Paleidus čia, bendrinimas bus perkeltas.",
+    "elsewhereGame": "playit.gg šiuo metu bendrina serverį. Paleidus čia, bendrinimas bus perkeltas.",
+    "stopSharing": "Stabdyti bendrinimą",
+    "stopping": "Stabdoma…",
+    "startSharing": "Pradėti bendrinimą",
+    "starting": "Pradedama…"
+  },
+  "tailscale": {
+    "intro": "Pirmiausia paleisk Tailscale ir prisijunk prie tinklo, kurį su tavimi pasidalinau (tailscale.com/download).",
+    "install": "Įdiek Tailscale šiame kompiuteryje",
+    "installInfo": "Tailscale – privatus tinklas tavo įrenginiams ir pakviestiems draugams. Tavo žaidimą pasiekti gali tik jame esantys; kiekvienas draugas taip pat įsidiegia Tailscale.",
+    "installed": "Įdiegta.",
+    "download": "Atsisiųsk Tailscale (nemokamai) ir prisijunk.",
+    "turnOn": "Įjunk jį",
+    "connectedAs": "Prisijungta kaip {{name}}.",
+    "openApp": "Atidaryk Tailscale programą ir prisijunk.",
+    "openAppMac": "Atidaryk Tailscale programą meniu juostoje ir prisijunk.",
+    "openAppWindows": "Atidaryk Tailscale programą sistemos dėkle ir prisijunk.",
+    "after": "Įdiegus.",
+    "letIn": "Įleisk draugą",
+    "letInNote": "Draugas taip pat įsidiegia Tailscale. Tada pasidalink su juo šiuo kompiuteriu arba pakviesk į savo tinklą per <link>Tailscale administravimo konsolę</link>."
+  },
+  "server": {
+    "pwRule": "Slaptažodyje gali būti raidės, skaičiai, - ir _.",
+    "savedFor": "Išsaugota serveriui {{name}}",
+    "savedServer": "Išsaugota. Bus pritaikyta paleidus serverį.",
+    "savedApplied": "Išsaugota ir pritaikyta žaidimui",
+    "savedGame": "Išsaugota. Bus pritaikyta pradėjus žaidimą.",
+    "title": "Tavo serveris",
+    "name": "Serverio pavadinimas",
+    "nameInfo": "Rodomas serverių naršyklėje ir rezultatų lentelėje.",
+    "namePlaceholder": "Pvz., Penktadienio vakaro fragai",
+    "pw": "Prisijungimo slaptažodis",
+    "pwInfo": "Jo reikia kiekvienam prisijungiančiam, nesvarbu, kaip jungiasi. Kvietimo žinutėje jis yra.",
+    "pwPlaceholder": "Be slaptažodžio",
+    "makeOne": "Sugalvoti",
+    "pwNote": "Raidės, skaičiai, - ir _. Palik tuščią, kad įleistum visus, kas turi adresą.",
+    "save": "Išsaugoti",
+    "saving": "Saugoma…"
+  },
+  "vps": {
+    "note": "Serveris {{name}} veikia mašinoje {{host}}, tad draugai jungiasi tiesiai prie jo. Jiems reikia Counter-Strike iš Steam.",
+    "canJoin": "Draugai jau gali prisijungti",
+    "startServer": "Paleisk serverį, ir draugai galės prisijungti",
+    "copyAddress": "Kopijuoti adresą",
+    "firewall": "Jei draugai negali prisijungti, patikrink, ar UDP prievadas {{port}} atidarytas tiekėjo užkardoje (security list, security group ar firewall group). Sąranka jį atidarė pačioje mašinoje, bet ne pas tiekėją."
+  },
+  "sendThis": "Nusiųsk tai draugams",
+  "copyMessage": "Kopijuoti žinutę",
+  "note": "Jiems reikia Counter-Strike iš Steam. Pasirink, kaip jie jungsis.",
+  "noteServer": "Draugai jungiasi prie serverio {{name}}. Jiems reikia Counter-Strike iš Steam. Pasirink, kaip jie jungsis.",
+  "lanOnly": "Šis serveris įleidžia tik tavo tinklo žmones. Norint tai naudoti, skiltyje „Kas gali prisijungti“ pasirink „Visi, kas turi adresą“ arba „Steam sąraše“ ir išsaugok.",
+  "how": "Kaip jungiasi draugai",
+  "cantGetIn": "Draugai negali prisijungti? <link>Ką patikrinti</link>.",
+  "startGame": "Paleisk žaidimą, ir draugai galės prisijungti",
+  "fullServer": "Serveris pilnas, tad draugams nėra vietos. Pridėk daugiau žaidėjų vietų jo skirtuke „<tab>Apžvalga</tab>“.",
+  "fullGame": "Tavo žaidimas pilnas, tad draugams nėra vietos.",
+  "fullBots": "Serveris pilnas botų, tad draugams nėra vietos.",
+  "makeRoom": "Padaryti vietos",
+  "makingRoom": "Daroma vietos…",
+  "kicking": "Išmetami botai, kad būtų vietos…",
+  "inGame": "Tavo žaidime: {{names}}",
+  "inviteHere": "Kvietimas bus rodomas čia, kai draugai galės prisijungti."
+}
