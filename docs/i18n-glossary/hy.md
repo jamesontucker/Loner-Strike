@@ -15,7 +15,8 @@ Started 2026-12-05 (batch 2 prep); settled 2026-12-05 by the first translator.
   ("Քարտեզ՝ {{map}}", "Հեռացվեց՝ {{name}}"); the question mark **՞** (U+055E) and the
   exclamation mark **՜** / emphasis mark **՛** (U+055B, for commands: "Սպասի՛ր") go over the
   stressed (last) vowel of the word they belong to (Ի՞նչ, Ջնջե՞լ), and the sentence still ends
-  with ։; quotes « ». Latin digits. Use ՜ ՛ sparingly (UI rarely shouts).
+  with ։; **միջակետ ․** (U+2024, as Armenian keyboards type it) where English puts a colon
+  before an explanation or a list («Դիր այն հիմնական էկրանին․ հպիր…»); quotes « ». Latin digits. Use ՜ ՛ sparingly (UI rarely shouts).
 - Loanwords players use stay, in Armenian letters (ռաունդ, հեդշոթ, ռեսփաուն) or Latin where
   they're names (CT/T, AWP).
 - **Plurals**: one/other (0 and 1 take "one"); Armenian uses the singular after numbers ("5
@@ -132,7 +133,7 @@ Started 2026-12-05 (batch 2 prep); settled 2026-12-05 by the first translator.
 | Play (playback: replay, sounds) | Նվագարկել | not «Խաղալ» |
 | human / real player | իրական խաղացող | «ողջ» means alive |
 | player | խաղացող | |
-| Get more | Ավելին | page name |
+| Get more | Ստանալ ավելին | page name (not «Ավելին», that is More) |
 | Community | Համայնք | |
 | defaults | լռելյայն | «Լռելյայն արժեքներ» |
 | phone panel | հեռախոսի վահանակ | |
