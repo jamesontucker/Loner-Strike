@@ -485,3 +485,23 @@ Cheats (bot people, mode settings): ВХ (волхак), аімбот, трыг�
 | extraction / meeting; armory; shopkeeper | эвакуацыя / сход; збраёўня; гандляр | |
 | rarity tags C U R E L | З Н Р Э Л | |
 | perks Tough / Quick hands / Double tap / Quick revive / Light feet | Трывалы / Хуткія рукі / Двайны стрэл / Хуткі ўздым / Лёгкія ногі | tags ТРВ ХР ДС ХУ ЛН |
+
+### Community and bot people (helper notes)
+
+| English | Belarusian | Notes |
+|---|---|---|
+| Works with bots / Checked with bots / Featured / Made with Loner-Strike | Працуе з ботамі / Праверана з ботамі / Рэкамендаванае / Зроблена ў Loner-Strike | badges |
+| Try it / Get / Get everything | Паспрабаваць / Атрымаць / Атрымаць усё |
+| unlist / list again | схаваць з пошуку / вярнуць у спіс |
+| cover card / picture | вокладка / выява (здымак for "take the picture") |
+| editable source | зыходнікі для рэдагавання |
+| Did you make this map? / Made by me / you / Not saying | Гэтая мапа — твая работа? / Мая праца / Твая праца / Не скажу | avoids gendered «зрабіў» |
+| permissions yes / askFirst / offerSameRights / no | Так / Спачатку спытаць / Толькі калі даеш тыя ж правы / Не |
+| Map doctor / Map simulator / Radar maker | «Доктар мап» / «Сімулятар мап» / «Канструктар радара» | as other be namespaces have them |
+| kind of people / regular / passing through / admin wannabe / often away | тып людзей / пастаянны / выпадковы госць / хоча ў адміны / часта AFK | people |
+| trait names: Temper, Warmth, Humor, Ego, Talk, Skill, Hobby, Role | Тэмперамент, Прыязнасць, Гумар, Эга, Балбатлівасць, Уменне, Хобі, Роля на серверы |
+| hacker levels closet / mixed / rage | схаваны / змешаны / рэйдж |
+| cheat names (people) | ВХ, аімбот, трыгербот, спінбот, без аддачы, антыфлэш, прастрэлы, бхоп, без раскіду, бэктрэк | glossary list, not English |
+| slang archetypes | AWP-шлюха, задрот статыстыкі/мувменту, дыванны трэнер, трайхард, колер, рэйджар, лагер, ліцспік, грамар-нацы, олд | kept authentic |
+
+Cheat names in «As a hacker» lines come from `people:cheat.*`, so they use the Belarusian words above (ВХ, аімбот…). "AWP whore" = «AWP-шлюха» (authentic slang, kept).
