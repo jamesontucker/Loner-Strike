@@ -569,7 +569,7 @@
   },
   "mcp": {
     "studio_tools": {
-      "aiAgentWantsWritePlace_other": "Một AI agent muốn ghi {{count}} tên vị trí vào nav của map {{map}} (bản đồ di chuyển của bot). Nav cũ được giữ trong “Lịch sử”. Cho phép?"
+      "aiAgentWantsWritePlace_other": "Một AI agent muốn ghi {{count}} tên khu vực vào nav của map {{map}} (bản đồ di chuyển của bot). Nav cũ được giữ trong “Lịch sử”. Cho phép?"
     }
   },
   "modevote": {
@@ -1481,7 +1481,7 @@
       "theKnowledgeCameOutDamaged": "Kiến thức map tạo ra bị hỏng ({{reason}}).",
       "theKnowledgeCouldntBeBuilt": "Không tạo được kiến thức map: {{reason}}",
       "theNavCouldntBeCopied": "Không sao chép được nav ({{reason}}).",
-      "thisNavHasTooMany": "Nav này có quá nhiều tên vị trí.",
+      "thisNavHasTooMany": "Nav này có quá nhiều tên khu vực.",
       "yourGameHasADifferent": "Game của bạn có server DLL khác với bộ não bot của Loner-Strike, nên không tạo được kiến thức map. Mở “Mod” và nhấn “Sửa lỗi”, rồi thử lại."
     },
     "overview": {
