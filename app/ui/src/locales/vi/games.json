@@ -1,0 +1,39 @@
+{
+  "botNote": {
+    "great": "Bot chơi tốt",
+    "ok": "Bot chơi tạm được",
+    "weak": "Nên chơi cùng bạn bè",
+    "none": "Chơi một mình, không bot"
+  },
+  "botRatingInfo": "Bot chơi từng chế độ tốt đến đâu. Một số chế độ được làm cho người chơi, nên bot ở đó yếu hoặc không có.",
+  "botStyle": {
+    "0": "Nguyên bản",
+    "4": "Phòng gà mờ",
+    "1": "Server công cộng",
+    "8": "Phòng hỗn hợp",
+    "9": "LAN quán net",
+    "2": "Đấu xếp hạng",
+    "10": "Lão làng",
+    "3": "Cựu binh",
+    "5": "Tập trung cao độ",
+    "7": "Thánh",
+    "6": "Hacker"
+  },
+  "botStyleNote": {
+    "0": "Bot gốc của game, không đổi gì: máy móc và dễ đoán",
+    "4": "Người mới chơi: phản xạ chậm, xả đạn và trượt nhiều",
+    "1": "Một server công cộng điển hình: vài người chơi sắc bén, đa số trung bình, vài người gà",
+    "8": "Mỗi người một kiểu, từ gà mới đến rất giỏi. Người quen mặt giữ nguyên trình độ",
+    "9": "Bạn bè ở quán net: đủ mọi trình độ, cà khịa nhiều, và chơi cùng nhau",
+    "2": "Người chơi chắc tay, biết phối hợp đồng đội",
+    "3": "Nhiều kinh nghiệm: nhanh, chính xác, bắn từng loạt ngắn",
+    "10": "Ngắm tốt, chậm rãi và bài bản. Camp nhiều và hiếm khi nói",
+    "5": "Rất giỏi và tập trung. Bhop giữa các pha giao tranh",
+    "6": "Server toàn hack: ai cũng gian lận (wallhack, aimbot, spinbot, triggerbot), mỗi người một kiểu",
+    "7": "Mọi thứ tối đa. Gần như viên nào bay gần bạn cũng là headshot"
+  },
+  "botsNote": {
+    "waiting": "Bot vào khi có người vào",
+    "playing": "{{bots}}/{{target}} đang chơi"
+  }
+}
