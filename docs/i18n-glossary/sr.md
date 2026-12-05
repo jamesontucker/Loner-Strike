@@ -245,3 +245,29 @@ Mode map kit „komplet moda za mape“ · creature stvorenje · Creature Studio
 library item stavka biblioteke · debugger debager · Sprite maker „Kreator sprajtova“ · Bot people „Ljudi-botovi“ ·
 kinds of people „vrste ljudi“ · trait osobina · regular stalni igrač · busy labels with a name: „Brisanje: {{name}}…“.
 
+
+## Community, tools, in game (settled while translating)
+
+Community badges: Works with bots „Radi sa botovima“ · Checked with bots „Provereno sa botovima“ · Featured
+„Izdvojeno“ · Made with Loner-Strike „Napravljeno u Loner-Strike-u“ · Must fix „Mora se popraviti“ · Worth a look
+„Vredi pogledati“ · creation kreacija · credits zasluge · permission dozvola · remix remiks (remiksovati) · Publish
+(tab) „Objavljivanje“ · unlist / list again „Skloni sa liste“ / „Vrati na listu“ · "by X" → „· autor: X“ · GameBanana
+UI words (Technical, Tags, Custom Tag, Authors, Credits, Prefabs, Skins) kept in English.
+Tools: Map doctor „Doktor mapa“ · Map simulator „Simulator mapa“ · Textures & models „Teksture i modeli“ · Demos tool
+„Demo snimci“ · Replay „Replay“ (with a noun: „u alatu Replay“) · hint (bot) oznaka · camp spot mesto za kampovanje ·
+sniper spot snajpersko mesto · hold point tačka za odbranu · avoid zone zona za izbegavanje · preferred route željena
+ruta · area (nav) oblast · link veza / poveži · one way jednosmerno · drop pad · reach check provera dometa · bot
+knowledge znanje botova · place name ime mesta · bookmark obeleživač · focus mode režim fokusa · frame (sprite) frejm.
+Studio quick-add titles: Branch „Grananje“ · Delay „Kašnjenje“ · Do N „Uradi N puta“ · Do Once „Uradi jednom“ · For Each
+Player „Za svakog igrača“ · For Loop „For petlja“ · Gate „Kapija“ · Print String „Ispiši tekst“ · Repeat „Ponavljaj“ ·
+Sequence „Sekvenca“ · While Loop „While petlja“ · Get „Pročitaj“ · Set „Postavi“ · Call „Poziv“ / „Pozovi“.
+Activity log lines (who did what) use passive forms („Server pokrenut“, „Skinut ban: X“) so no gendered past tense.
+In game (loner_sr.txt): On/Off „Uklj.“/„Isklj.“ · player events in present tense („%s ulazi“, „%s pokreće meč“,
+„%s glasa“, „%s leti sa servera“) · counts in colon form („fragova: %d“) · Jailbreak: warden upravnik · prisoner
+zatvorenik · guard čuvar · rebel buntovnik · KOS kept („ubij na licu mesta“ in the rules) · freekill / freeday / warday
+kept · last request poslednja želja · Simon Says „Simon kaže“ (calls plural: „čučnite!“) · armory oružarnica · control
+room kontrolna soba · Last Stand: wave talas · down leži · revive podići · armory oružarnica · shopkeeper prodavac ·
+overrun „Baza pada“ · BR squad tim · loot oprema / pljačkati · zone zona · supply drop zaliha · extraction evakuacija ·
+rarity Običan/Neobičan/Redak/Epski/Legendaran (O N R E L) · perks Žilav, Brze ruke, Double tap, Quick revive, Lake noge ·
+compass letters N/NE/E… kept (Serbian S/Z clash with the zone marker) · RC_PLACE „%d.“ · ready (match) kept
+(„%s potvrđuje ready“) · Bots understand English chat/voice commands only, so example commands stay English.
