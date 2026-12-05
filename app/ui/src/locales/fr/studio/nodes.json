@@ -10445,7 +10445,7 @@
           "help": "Exécute ce nœud."
         },
         "open": {
-          "label": "Ouvert",
+          "label": "Ouvrir",
           "help": "Ouvre la porte."
         },
         "close": {
@@ -10637,7 +10637,7 @@
           "help": "S'exécute une fois à chaque tour."
         },
         "item": {
-          "label": "Objet",
+          "label": "Élément",
           "help": "Élément : du type choisi dans « Contient »."
         },
         "index": {
@@ -11945,6 +11945,26 @@
     },
     "text~format": {
       "title": "Formater le texte",
+      "help": "Du texte où [0] [1] [2] [3] sont remplacés par les valeurs branchées.",
+      "example": "Quand un round commence, « Formater le texte » est lu et affiché dans la console du serveur.",
+      "in": {
+        "a0": {
+          "label": "[0]",
+          "help": "[0] : n'importe quelle valeur. Facultatif."
+        },
+        "a1": {
+          "label": "[1]",
+          "help": "[1] : n'importe quelle valeur. Facultatif."
+        },
+        "a2": {
+          "label": "[2]",
+          "help": "[2] : n'importe quelle valeur. Facultatif."
+        },
+        "a3": {
+          "label": "[3]",
+          "help": "[3] : n'importe quelle valeur. Facultatif."
+        }
+      },
       "out": {
         "out": {
           "label": "Texte",
@@ -11953,35 +11973,59 @@
       },
       "params": {
         "text": {
+          "label": "Format",
           "help": "Texte : lettres, chiffres, espaces et ponctuation simple."
         }
       }
     },
     "text~contains": {
       "title": "Contient le texte ?",
+      "help": "B se trouve-t-il quelque part dans A (sans tenir compte des majuscules) ?",
+      "example": "Quand un round commence, « Contient le texte ? » est lu et affiché dans la console du serveur.",
       "in": {
         "a": {
           "label": "Texte",
           "help": "Le texte. Nécessite un câble."
+        },
+        "b": {
+          "label": "Chercher",
+          "help": "Chercher : du texte. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Contient",
+          "help": "Contient : oui ou non."
         }
       },
       "params": {
         "b": {
+          "label": "Chercher",
           "help": "Texte : lettres, chiffres, espaces et ponctuation simple. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "text~length": {
       "title": "Longueur du texte",
+      "help": "Combien de caractères compte le texte.",
+      "example": "Quand un round commence, « Longueur du texte » est lu et affiché dans la console du serveur.",
       "in": {
         "a": {
           "label": "Texte",
           "help": "Le texte. Nécessite un câble."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Longueur",
+          "help": "Longueur : un nombre."
+        }
       }
     },
     "text~to_number": {
       "title": "Texte en nombre",
+      "help": "Le nombre écrit dans le texte (0 s'il n'y en a pas).",
+      "example": "Quand un round commence, « Texte en nombre » est lu et affiché dans la console du serveur.",
       "in": {
         "a": {
           "label": "Texte",
@@ -11997,9 +12041,11 @@
     },
     "text~from": {
       "title": "En texte",
+      "help": "Une valeur en texte : un nombre, le nom d'un joueur, un vecteur, le nom d'une valeur d'enum...",
       "in": {
         "a": {
-          "label": "Valeur"
+          "label": "Valeur",
+          "help": "Valeur : du type choisi dans « Contient ». Nécessite un câble."
         }
       },
       "out": {
@@ -12017,9 +12063,17 @@
     },
     "marker~find": {
       "title": "Chercher un marqueur",
+      "help": "Le marqueur de ce type dans la map (1er, 2e... dans l'ordre de la map ; les points d'un chemin dans leur ordre), où il se trouve, et si la map en a un.",
+      "in": {
+        "n": {
+          "label": "Lequel",
+          "help": "Lequel : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        }
+      },
       "out": {
         "out": {
-          "label": "Marqueur"
+          "label": "Marqueur",
+          "help": "Marqueur : une entité (un élément de la map)."
         },
         "pos": {
           "label": "Position",
@@ -12034,11 +12088,16 @@
         "marker": {
           "label": "Marqueur",
           "help": "À choisir parmi les éléments de ce mode."
+        },
+        "n": {
+          "label": "Lequel (1er, 2e...)",
+          "help": "Un nombre de 1 à 128. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "marker~count": {
       "title": "Nombre de marqueurs",
+      "help": "Combien de marqueurs de ce type la map contient.",
       "out": {
         "out": {
           "label": "Nombre",
@@ -12054,6 +12113,14 @@
     },
     "marker~get": {
       "title": "Clé du marqueur",
+      "help": "Une clé que la map a définie sur un marqueur (la valeur par défaut du kit quand la map ne l'a pas mise), en texte et en nombre.",
+      "example": "Quand un round commence, « Clé du marqueur » est lu et affiché dans la console du serveur.",
+      "in": {
+        "in": {
+          "label": "Marqueur",
+          "help": "Marqueur : une entité (un élément de la map). Nécessite un câble."
+        }
+      },
       "out": {
         "text": {
           "label": "Texte",
@@ -12073,6 +12140,7 @@
     },
     "marker~for_each": {
       "title": "Pour chaque marqueur",
+      "help": "Exécute « À chaque fois » une fois pour chaque marqueur de ce type (les points d'un chemin dans l'ordre), puis « Ensuite ».",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -12082,6 +12150,14 @@
         "each": {
           "label": "À chaque fois",
           "help": "S'exécute une fois pour chaque élément."
+        },
+        "entity": {
+          "label": "Marqueur",
+          "help": "Marqueur : une entité (un élément de la map)."
+        },
+        "index": {
+          "label": "Numéro (à partir de 1)",
+          "help": "Numéro (à partir de 1) : un nombre."
         },
         "then": {
           "label": "Ensuite",
@@ -12097,39 +12173,92 @@
     },
     "vec~make": {
       "title": "Créer un vecteur",
+      "help": "Une position ou une direction à partir de X, Y et Z.",
+      "example": "Quand un round commence, « Créer un vecteur » est lu et affiché dans la console du serveur.",
+      "in": {
+        "x": {
+          "label": "X",
+          "help": "X : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        },
+        "y": {
+          "label": "Y",
+          "help": "Y : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        },
+        "z": {
+          "label": "Z",
+          "help": "Z : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Vecteur",
+          "help": "Vecteur : une position ou une direction (X, Y, Z)."
+        }
+      },
       "params": {
         "x": {
+          "label": "X",
           "help": "Un nombre de -100000 à 100000. Un câble branché sur le pin du même nom est prioritaire."
         },
         "y": {
+          "label": "Y",
           "help": "Un nombre de -100000 à 100000. Un câble branché sur le pin du même nom est prioritaire."
         },
         "z": {
+          "label": "Z",
           "help": "Un nombre de -100000 à 100000. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "vec~break": {
-      "title": "Décomposer le vecteur"
+      "title": "Décomposer le vecteur",
+      "help": "Les X, Y et Z d'un vecteur.",
+      "example": "Quand un round commence, « Décomposer le vecteur » est lu et affiché dans la console du serveur.",
+      "in": {
+        "in": {
+          "label": "Vecteur",
+          "help": "Vecteur : une position ou une direction (X, Y, Z). Nécessite un câble."
+        }
+      },
+      "out": {
+        "x": {
+          "label": "X",
+          "help": "X : un nombre."
+        },
+        "y": {
+          "label": "Y",
+          "help": "Y : un nombre."
+        },
+        "z": {
+          "label": "Z",
+          "help": "Z : un nombre."
+        }
+      }
     },
     "vec~op": {
       "title": "Calcul vectoriel",
+      "help": "Additionne ou soustrait deux vecteurs.",
+      "example": "Quand un round commence, « Calcul vectoriel » est lu et affiché dans la console du serveur.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A : une position ou une direction (X, Y, Z). Nécessite un câble."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B : une position ou une direction (X, Y, Z). Nécessite un câble."
         }
       },
       "out": {
         "out": {
-          "label": "Résultat"
+          "label": "Résultat",
+          "help": "Résultat : une position ou une direction (X, Y, Z)."
         }
       },
       "params": {
         "op": {
           "label": "Opération",
+          "help": "Au choix : A + B, A - B.",
           "choices": {
             "add": "A + B",
             "sub": "A - B"
@@ -12139,40 +12268,76 @@
     },
     "vec~scale": {
       "title": "Multiplier le vecteur",
+      "help": "Multiplie un vecteur par un nombre (l'allonge ou le raccourcit).",
+      "example": "Quand un round commence, « Multiplier le vecteur » est lu et affiché dans la console du serveur.",
       "in": {
+        "a": {
+          "label": "Vecteur",
+          "help": "Vecteur : une position ou une direction (X, Y, Z). Nécessite un câble."
+        },
         "n": {
+          "label": "Multiplicateur",
           "help": "Multiplicateur : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
         "out": {
-          "label": "Résultat"
+          "label": "Résultat",
+          "help": "Résultat : une position ou une direction (X, Y, Z)."
         }
       },
       "params": {
         "n": {
+          "label": "Multiplicateur",
           "help": "Un nombre de -100000 à 100000. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "vec~length": {
-      "title": "Longueur du vecteur"
+      "title": "Longueur du vecteur",
+      "help": "La longueur d'un vecteur.",
+      "example": "Quand un round commence, « Longueur du vecteur » est lu et affiché dans la console du serveur.",
+      "in": {
+        "a": {
+          "label": "Vecteur",
+          "help": "Vecteur : une position ou une direction (X, Y, Z). Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Longueur",
+          "help": "Longueur : un nombre."
+        }
+      }
     },
     "vec~distance": {
       "title": "Distance",
+      "help": "La distance entre deux positions.",
+      "example": "Quand un round commence, « Distance » est lu et affiché dans la console du serveur.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A : une position ou une direction (X, Y, Z). Nécessite un câble."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B : une position ou une direction (X, Y, Z). Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Distance",
+          "help": "Distance : un nombre."
         }
       }
     },
     "vec~direction": {
       "title": "Direction",
+      "help": "La direction (de longueur 1) d'une position vers une autre.",
+      "example": "Quand un round commence, « Direction » est lu et affiché dans la console du serveur.",
       "in": {
         "from": {
+          "label": "De",
           "help": "De : une position ou une direction (X, Y, Z). Nécessite un câble."
         },
         "to": {
@@ -12182,34 +12347,62 @@
       },
       "out": {
         "out": {
+          "label": "Direction",
           "help": "Direction : une position ou une direction (X, Y, Z)."
         }
       }
     },
     "vec~normalize": {
       "title": "Normaliser",
+      "help": "La même direction, de longueur 1.",
+      "example": "Quand un round commence, « Normaliser » est lu et affiché dans la console du serveur.",
+      "in": {
+        "a": {
+          "label": "Vecteur",
+          "help": "Vecteur : une position ou une direction (X, Y, Z). Nécessite un câble."
+        }
+      },
       "out": {
         "out": {
-          "label": "Résultat"
+          "label": "Résultat",
+          "help": "Résultat : une position ou une direction (X, Y, Z)."
         }
       }
     },
     "vec~player": {
       "title": "Position du joueur",
+      "help": "Où est un joueur : ses pieds, ses yeux, la direction où il vise, ce qu'il vise, ou à quelle vitesse il bouge.",
+      "example": "Quand un joueur apparaît, « Position du joueur » est lu et affiché dans la console du serveur.",
       "in": {
         "player": {
           "label": "Joueur",
           "help": "Le joueur. Nécessite un câble."
         }
       },
+      "out": {
+        "out": {
+          "label": "Vecteur",
+          "help": "Vecteur : une position ou une direction (X, Y, Z)."
+        }
+      },
       "params": {
         "what": {
-          "label": "Quoi"
+          "label": "Quoi",
+          "help": "Au choix : Position, Position des yeux, Direction de visée, Point visé (là où la visée touche), Vélocité.",
+          "choices": {
+            "origin": "Position",
+            "eyes": "Position des yeux",
+            "aim": "Direction de visée",
+            "aim_point": "Point visé (là où la visée touche)",
+            "velocity": "Vélocité"
+          }
         }
       }
     },
     "ent~transform": {
       "title": "Obtenir la transformation de l'entité",
+      "help": "L'emplacement et le mouvement de n'importe quelle entité : un joueur, une créature, un prop, une entité de la map. « Position » (le milieu d'une entité brush quand elle n'a pas d'origine), « Rotation » (pitch, yaw, roll ; la vue d'un joueur), « Vélocité », sa boîte (« Mins », « Maxs », « Centre ») et si elle repose sur le sol.",
+      "example": "Quand un round commence, « Obtenir la transformation de l'entité » est lu et affiché dans la console du serveur.",
       "in": {
         "in": {
           "label": "Entité",
@@ -12229,6 +12422,22 @@
           "label": "Vélocité",
           "help": "Vélocité : une position ou une direction (X, Y, Z)."
         },
+        "mins": {
+          "label": "Mins",
+          "help": "Mins : une position ou une direction (X, Y, Z)."
+        },
+        "maxs": {
+          "label": "Maxs",
+          "help": "Maxs : une position ou une direction (X, Y, Z)."
+        },
+        "center": {
+          "label": "Centre",
+          "help": "Centre : une position ou une direction (X, Y, Z)."
+        },
+        "ground": {
+          "label": "Au sol",
+          "help": "Au sol : oui ou non."
+        },
         "transform": {
           "label": "Transformation",
           "help": "La transformation."
@@ -12237,15 +12446,8 @@
     },
     "ent~position": {
       "title": "Obtenir la position de l'entité",
-      "in": {
-        "in": {
-          "label": "Entité",
-          "help": "L'entité. Nécessite un câble."
-        }
-      }
-    },
-    "ent~rotation": {
-      "title": "Obtenir la rotation de l'entité",
+      "help": "Où est une entité (un joueur, une créature, un prop ; le milieu d'une entité brush).",
+      "example": "Quand un round commence, « Obtenir la position de l'entité » est lu et affiché dans la console du serveur.",
       "in": {
         "in": {
           "label": "Entité",
@@ -12254,49 +12456,107 @@
       },
       "out": {
         "out": {
+          "label": "Position",
+          "help": "La position."
+        }
+      }
+    },
+    "ent~rotation": {
+      "title": "Obtenir la rotation de l'entité",
+      "help": "La direction vers laquelle une entité est tournée : pitch, yaw, roll (la vue d'un joueur).",
+      "example": "Quand un round commence, « Obtenir la rotation de l'entité » est lu et affiché dans la console du serveur.",
+      "in": {
+        "in": {
+          "label": "Entité",
+          "help": "L'entité. Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Rotation",
           "help": "Rotation : des angles en degrés (pitch, yaw, roll)."
         }
       }
     },
     "ent~distance": {
       "title": "Distance entre",
+      "help": "La distance entre deux choses : chacune une entité (un joueur, une créature...) ou un point.",
+      "example": "Quand un round commence, « Distance entre » est lu et affiché dans la console du serveur.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A : une entité (un élément de la map). Facultatif."
+        },
+        "a_pos": {
+          "label": "Ou point A",
+          "help": "Ou point A : une position ou une direction (X, Y, Z). Facultatif."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B : une entité (un élément de la map). Facultatif."
+        },
+        "b_pos": {
+          "label": "Ou point B",
+          "help": "Ou point B : une position ou une direction (X, Y, Z). Facultatif."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Distance",
+          "help": "Distance : un nombre."
         }
       }
     },
     "ent~direction": {
       "title": "Direction vers",
+      "help": "La direction (de longueur 1) d'une chose vers une autre : chacune une entité ou un point.",
+      "example": "Quand un round commence, « Direction vers » est lu et affiché dans la console du serveur.",
       "in": {
         "a": {
-          "label": "De"
+          "label": "De",
+          "help": "De : une entité (un élément de la map). Facultatif."
+        },
+        "a_pos": {
+          "label": "Ou depuis le point",
+          "help": "Ou depuis le point : une position ou une direction (X, Y, Z). Facultatif."
         },
         "b": {
           "label": "À",
           "help": "Vers : une entité (un élément de la map). Facultatif."
+        },
+        "b_pos": {
+          "label": "Ou vers le point",
+          "help": "Ou vers le point : une position ou une direction (X, Y, Z). Facultatif."
         }
       },
       "out": {
         "out": {
+          "label": "Direction",
           "help": "Direction : une position ou une direction (X, Y, Z)."
         }
       }
     },
     "vec~entity": {
       "title": "Position de l'entité",
+      "help": "Où est une entité (le milieu d'une entité brush).",
+      "example": "Quand un round commence, « Position de l'entité » est lu et affiché dans la console du serveur.",
       "in": {
         "in": {
           "label": "Entité",
           "help": "L'entité. Nécessite un câble."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Position",
+          "help": "La position."
+        }
       }
     },
     "player~set_position": {
       "title": "Définir la position",
+      "help": "Déplace un joueur vivant à une position (choisis-en une où il tient).",
+      "example": "Quand un joueur apparaît, « Définir la position » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -12306,6 +12566,7 @@
           "help": "Le joueur. Nécessite un câble."
         },
         "at": {
+          "label": "Position",
           "help": "La position. Nécessite un câble."
         }
       },
@@ -12317,6 +12578,8 @@
     },
     "player~set_velocity": {
       "title": "Définir la vélocité",
+      "help": "Projette un joueur vivant : sa vitesse et sa direction sous forme de vecteur.",
+      "example": "Quand un joueur apparaît, « Définir la vélocité » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -12326,6 +12589,7 @@
           "help": "Le joueur. Nécessite un câble."
         },
         "v": {
+          "label": "Vélocité",
           "help": "Vélocité : une position ou une direction (X, Y, Z). Nécessite un câble."
         }
       },
@@ -12337,28 +12601,52 @@
     },
     "struct~make": {
       "title": "Créer une struct",
+      "help": "Une struct à partir de ses champs. Chaque champ est une valeur (un nombre, oui/non, du texte, un vecteur, une couleur, un fichier (modèle, sprite, son ou decal), un joueur, une entité ou un handle d'entité (PNJ, créature, projectile...), une équipe, un timer, un son en boucle ou un enum) ; pour une liste, un tableau de la struct.",
+      "out": {
+        "out": {
+          "label": "Struct",
+          "help": "La struct."
+        }
+      },
       "params": {
         "struct": {
+          "label": "Struct",
           "help": "À choisir parmi les éléments de ce mode."
         }
+      },
+      "presets": {
+        "0": "Créer une transformation"
       }
     },
     "struct~break": {
       "title": "Décomposer la struct",
+      "help": "Les champs d'une struct, chacun une valeur (un nombre, du texte, une couleur, un fichier, une entité ou un handle, un enum...).",
+      "in": {
+        "in": {
+          "label": "Struct",
+          "help": "La struct. Nécessite un câble."
+        }
+      },
       "params": {
         "struct": {
+          "label": "Struct",
           "help": "À choisir parmi les éléments de ce mode."
         }
+      },
+      "presets": {
+        "0": "Décomposer la transformation"
       }
     },
     "struct~set_field": {
       "title": "Définir le champ",
+      "help": "Définit un champ d'une variable struct.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
         },
         "value": {
-          "label": "Valeur"
+          "label": "Valeur",
+          "help": "Valeur : du type du champ. Facultatif."
         }
       },
       "out": {
@@ -12372,15 +12660,18 @@
           "help": "À choisir parmi les éléments de ce mode."
         },
         "field": {
+          "label": "Champ",
           "help": "À choisir parmi les éléments de ce mode."
         }
       }
     },
     "enum~value": {
       "title": "Valeur d'enum",
+      "help": "Une des valeurs d'un enum.",
       "out": {
         "out": {
-          "label": "Valeur"
+          "label": "Valeur",
+          "help": "Valeur : la valeur de l'enum."
         }
       },
       "params": {
@@ -12396,6 +12687,13 @@
     },
     "enum~to_number": {
       "title": "Enum en nombre",
+      "help": "Le numéro d'une valeur d'enum (la première vaut 0).",
+      "in": {
+        "in": {
+          "label": "Valeur",
+          "help": "Valeur : la valeur de l'enum. Nécessite un câble."
+        }
+      },
       "out": {
         "out": {
           "label": "Nombre",
@@ -12411,18 +12709,37 @@
     },
     "array~make": {
       "title": "Créer un tableau",
+      "help": "Un tableau des éléments branchés (un nouveau à chaque calcul).",
+      "in": {
+        "i": {
+          "label": "Élément",
+          "help": "Élément : du type choisi dans « Contient ». Facultatif."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Tableau",
+          "help": "Tableau : une liste du type choisi dans « Contient »."
+        }
+      },
       "params": {
         "of": {
           "label": "Contient",
           "help": "Le type de valeurs qu'il contient."
+        },
+        "count": {
+          "label": "Éléments",
+          "help": "Un nombre de 0 à 8."
         }
       }
     },
     "array~players": {
       "title": "Tableau des joueurs",
+      "help": "Un tableau de tous les joueurs qui correspondent.",
       "out": {
         "out": {
-          "label": "Joueurs"
+          "label": "Joueurs",
+          "help": "Joueurs : une liste de joueurs."
         }
       },
       "params": {
@@ -12445,6 +12762,7 @@
     },
     "array~add": {
       "title": "Ajouter",
+      "help": "Ajoute un élément à la fin (un tableau contient 10000 éléments au plus).",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -12454,7 +12772,8 @@
           "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
         },
         "item": {
-          "label": "Objet"
+          "label": "Objet",
+          "help": "Élément : du type choisi dans « Contient ». Facultatif."
         }
       },
       "out": {
@@ -12475,6 +12794,7 @@
     },
     "array~insert": {
       "title": "Insérer",
+      "help": "Insère un élément à un index (les suivants se décalent).",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -12484,7 +12804,12 @@
           "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
         },
         "item": {
-          "label": "Objet"
+          "label": "Objet",
+          "help": "Élément : du type choisi dans « Contient ». Facultatif."
+        },
+        "at": {
+          "label": "Index",
+          "help": "Index : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -12498,12 +12823,14 @@
           "help": "Le type de valeurs qu'il contient."
         },
         "at": {
+          "label": "Index",
           "help": "Un nombre de 0 à 10000. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "array~remove": {
       "title": "Retirer l'élément",
+      "help": "Retire chaque élément égal à celui-ci.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -12513,12 +12840,17 @@
           "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
         },
         "item": {
-          "label": "Objet"
+          "label": "Objet",
+          "help": "Élément : du type choisi dans « Contient ». Facultatif."
         }
       },
       "out": {
         "then": {
           "help": "Continue une fois terminé."
+        },
+        "removed": {
+          "label": "Retiré",
+          "help": "Retiré : oui ou non."
         }
       },
       "params": {
@@ -12530,6 +12862,7 @@
     },
     "array~remove_index": {
       "title": "Retirer à l'index",
+      "help": "Retire l'élément à un index.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -12537,6 +12870,10 @@
         "array": {
           "label": "Tableau",
           "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
+        },
+        "at": {
+          "label": "Index",
+          "help": "Index : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -12550,12 +12887,14 @@
           "help": "Le type de valeurs qu'il contient."
         },
         "at": {
+          "label": "Index",
           "help": "Un nombre de 0 à 10000. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "array~set": {
       "title": "Définir un élément",
+      "help": "Change l'élément à un index (rien ne se passe au-delà de la fin).",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -12564,8 +12903,13 @@
           "label": "Tableau",
           "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
         },
+        "at": {
+          "label": "Index",
+          "help": "Index : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        },
         "item": {
-          "label": "Objet"
+          "label": "Objet",
+          "help": "Élément : du type choisi dans « Contient ». Facultatif."
         }
       },
       "out": {
@@ -12579,12 +12923,14 @@
           "help": "Le type de valeurs qu'il contient."
         },
         "at": {
+          "label": "Index",
           "help": "Un nombre de 0 à 10000. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "array~clear": {
       "title": "Vider",
+      "help": "Vide un tableau.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -12608,6 +12954,7 @@
     },
     "array~shuffle": {
       "title": "Mélanger",
+      "help": "Met les éléments d'un tableau dans un ordre aléatoire.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -12631,6 +12978,7 @@
     },
     "array~sort": {
       "title": "Trier",
+      "help": "Trie un tableau (les nombres par taille, le texte de A à Z, le reste par leur numéro).",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -12651,20 +12999,31 @@
           "help": "Le type de valeurs qu'il contient."
         },
         "order": {
-          "label": "Ordre"
+          "label": "Ordre",
+          "help": "Au choix : Du plus petit au plus grand, Du plus grand au plus petit.",
+          "choices": {
+            "asc": "Du plus petit au plus grand",
+            "desc": "Du plus grand au plus petit"
+          }
         }
       }
     },
     "array~get": {
       "title": "Obtenir",
+      "help": "L'élément à un index (rien, 0 ou vide au-delà de la fin).",
       "in": {
         "array": {
           "label": "Tableau",
           "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
+        },
+        "at": {
+          "label": "Index",
+          "help": "Index : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
         "out": {
+          "label": "Élément",
           "help": "Élément : du type choisi dans « Contient »."
         }
       },
@@ -12674,16 +13033,24 @@
           "help": "Le type de valeurs qu'il contient."
         },
         "at": {
+          "label": "Index",
           "help": "Un nombre de 0 à 10000. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "array~length": {
       "title": "Longueur",
+      "help": "Combien d'éléments contient un tableau.",
       "in": {
         "array": {
           "label": "Tableau",
           "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Longueur",
+          "help": "Longueur : un nombre."
         }
       },
       "params": {
@@ -12695,13 +13062,21 @@
     },
     "array~contains": {
       "title": "Contient ?",
+      "help": "L'élément est-il dans le tableau ?",
       "in": {
         "array": {
           "label": "Tableau",
           "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
         },
         "item": {
-          "label": "Objet"
+          "label": "Objet",
+          "help": "Élément : du type choisi dans « Contient ». Facultatif."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Contient",
+          "help": "Contient : oui ou non."
         }
       },
       "params": {
@@ -12713,17 +13088,20 @@
     },
     "array~find": {
       "title": "Chercher",
+      "help": "L'index du premier élément égal à celui-ci (-1 s'il n'y en a pas).",
       "in": {
         "array": {
           "label": "Tableau",
           "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
         },
         "item": {
-          "label": "Objet"
+          "label": "Objet",
+          "help": "Élément : du type choisi dans « Contient ». Facultatif."
         }
       },
       "out": {
         "out": {
+          "label": "Index",
           "help": "Index : un nombre."
         }
       },
@@ -12736,6 +13114,7 @@
     },
     "array~random": {
       "title": "Élément au hasard",
+      "help": "Un élément choisi au hasard (un nouveau tirage à chaque calcul).",
       "in": {
         "array": {
           "label": "Tableau",
@@ -12744,6 +13123,7 @@
       },
       "out": {
         "out": {
+          "label": "Élément",
           "help": "Élément : du type choisi dans « Contient »."
         }
       },
@@ -12756,18 +13136,22 @@
     },
     "map~add": {
       "title": "Map : ajouter",
+      "help": "Range une valeur dans une map sous une clé (en remplaçant ce qui s'y trouvait).",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
         },
         "map": {
-          "label": "Map"
+          "label": "Map",
+          "help": "La map. Nécessite un câble."
         },
         "key": {
-          "label": "Clé"
+          "label": "Clé",
+          "help": "La clé. Facultatif."
         },
         "value": {
-          "label": "Valeur"
+          "label": "Valeur",
+          "help": "Valeur : du type choisi dans « Contient ». Facultatif."
         }
       },
       "out": {
@@ -12776,6 +13160,15 @@
         }
       },
       "params": {
+        "key": {
+          "label": "Clés",
+          "help": "Au choix : Texte, Nombres, Joueurs.",
+          "choices": {
+            "text": "Texte",
+            "number": "Nombres",
+            "player": "Joueurs"
+          }
+        },
         "of": {
           "label": "Contient",
           "help": "Le type de valeurs qu'il contient."
@@ -12784,15 +13177,18 @@
     },
     "map~remove": {
       "title": "Map : retirer",
+      "help": "Retire une clé (et sa valeur) d'une map.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
         },
         "map": {
-          "label": "Map"
+          "label": "Map",
+          "help": "La map. Nécessite un câble."
         },
         "key": {
-          "label": "Clé"
+          "label": "Clé",
+          "help": "La clé. Facultatif."
         }
       },
       "out": {
@@ -12801,6 +13197,15 @@
         }
       },
       "params": {
+        "key": {
+          "label": "Clés",
+          "help": "Au choix : Texte, Nombres, Joueurs.",
+          "choices": {
+            "text": "Texte",
+            "number": "Nombres",
+            "player": "Joueurs"
+          }
+        },
         "of": {
           "label": "Contient",
           "help": "Le type de valeurs qu'il contient."
@@ -12809,12 +13214,14 @@
     },
     "map~clear": {
       "title": "Map : vider",
+      "help": "Vide une map.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
         },
         "map": {
-          "label": "Map"
+          "label": "Map",
+          "help": "La map. Nécessite un câble."
         }
       },
       "out": {
@@ -12823,6 +13230,15 @@
         }
       },
       "params": {
+        "key": {
+          "label": "Clés",
+          "help": "Au choix : Texte, Nombres, Joueurs.",
+          "choices": {
+            "text": "Texte",
+            "number": "Nombres",
+            "player": "Joueurs"
+          }
+        },
         "of": {
           "label": "Contient",
           "help": "Le type de valeurs qu'il contient."
@@ -12831,17 +13247,21 @@
     },
     "map~find": {
       "title": "Map : chercher",
+      "help": "La valeur rangée sous une clé, et si elle y était.",
       "in": {
         "map": {
-          "label": "Map"
+          "label": "Map",
+          "help": "La map. Nécessite un câble."
         },
         "key": {
-          "label": "Clé"
+          "label": "Clé",
+          "help": "La clé. Facultatif."
         }
       },
       "out": {
         "out": {
-          "label": "Valeur"
+          "label": "Valeur",
+          "help": "Valeur : du type choisi dans « Contient »."
         },
         "found": {
           "label": "Trouvé",
@@ -12849,6 +13269,15 @@
         }
       },
       "params": {
+        "key": {
+          "label": "Clés",
+          "help": "Au choix : Texte, Nombres, Joueurs.",
+          "choices": {
+            "text": "Texte",
+            "number": "Nombres",
+            "player": "Joueurs"
+          }
+        },
         "of": {
           "label": "Contient",
           "help": "Le type de valeurs qu'il contient."
@@ -12857,15 +13286,33 @@
     },
     "map~contains": {
       "title": "Map : contient ?",
+      "help": "La clé est-elle dans la map ?",
       "in": {
         "map": {
-          "label": "Map"
+          "label": "Map",
+          "help": "La map. Nécessite un câble."
         },
         "key": {
-          "label": "Clé"
+          "label": "Clé",
+          "help": "La clé. Facultatif."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Contient",
+          "help": "Contient : oui ou non."
         }
       },
       "params": {
+        "key": {
+          "label": "Clés",
+          "help": "Au choix : Texte, Nombres, Joueurs.",
+          "choices": {
+            "text": "Texte",
+            "number": "Nombres",
+            "player": "Joueurs"
+          }
+        },
         "of": {
           "label": "Contient",
           "help": "Le type de valeurs qu'il contient."
@@ -12874,12 +13321,29 @@
     },
     "map~length": {
       "title": "Map : taille",
+      "help": "Combien de clés contient une map.",
       "in": {
         "map": {
-          "label": "Map"
+          "label": "Map",
+          "help": "La map. Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Longueur",
+          "help": "Longueur : un nombre."
         }
       },
       "params": {
+        "key": {
+          "label": "Clés",
+          "help": "Au choix : Texte, Nombres, Joueurs.",
+          "choices": {
+            "text": "Texte",
+            "number": "Nombres",
+            "player": "Joueurs"
+          }
+        },
         "of": {
           "label": "Contient",
           "help": "Le type de valeurs qu'il contient."
@@ -12888,17 +13352,29 @@
     },
     "map~keys": {
       "title": "Map : clés",
+      "help": "Un tableau des clés d'une map (un joueur parti est exclu).",
       "in": {
         "map": {
-          "label": "Map"
+          "label": "Map",
+          "help": "La map. Nécessite un câble."
         }
       },
       "out": {
         "out": {
-          "label": "Clés"
+          "label": "Clés",
+          "help": "Clés : une liste du type de clé choisi dans « Clés »."
         }
       },
       "params": {
+        "key": {
+          "label": "Clés",
+          "help": "Au choix : Texte, Nombres, Joueurs.",
+          "choices": {
+            "text": "Texte",
+            "number": "Nombres",
+            "player": "Joueurs"
+          }
+        },
         "of": {
           "label": "Contient",
           "help": "Le type de valeurs qu'il contient."
@@ -12907,12 +13383,29 @@
     },
     "map~values": {
       "title": "Map : valeurs",
+      "help": "Un tableau des valeurs d'une map.",
       "in": {
         "map": {
-          "label": "Map"
+          "label": "Map",
+          "help": "La map. Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Valeurs",
+          "help": "Valeurs : une liste du type choisi dans « Contient »."
         }
       },
       "params": {
+        "key": {
+          "label": "Clés",
+          "help": "Au choix : Texte, Nombres, Joueurs.",
+          "choices": {
+            "text": "Texte",
+            "number": "Nombres",
+            "player": "Joueurs"
+          }
+        },
         "of": {
           "label": "Contient",
           "help": "Le type de valeurs qu'il contient."
@@ -12920,13 +13413,31 @@
       }
     },
     "flow~reroute": {
-      "title": "Reroutage"
+      "title": "Reroutage",
+      "help": "Un coude dans un câble, pour garder le graphe propre. Transmet tout ce qui arrive.",
+      "in": {
+        "in": {
+          "help": "entrée : n'importe quelle valeur."
+        }
+      },
+      "out": {
+        "out": {
+          "help": "sortie : n'importe quelle valeur."
+        }
+      }
     },
     "eng~hide_hud": {
       "title": "Masquer des parties du HUD",
+      "help": "Masque des parties du HUD d'un joueur (ou de tout le monde) : le viseur, l'argent, le timer du round, le radar avec la vie et l'armure (un seul interrupteur dans le jeu), le panneau arme et munitions, l'icône de la lampe torche. Rien de coché : tout réapparaît. Ça tient même quand le jeu redessine le HUD ; « Retour à la normale à la mort/au respawn » y met fin à ce moment-là.",
+      "more": "Utilise les interrupteurs de HUD propres au jeu (HideWeapon), donc ça ne coûte rien tant que c'est actif. Le radar, la vie et l'armure sont un seul interrupteur dans Counter-Strike. Le HUD propre d'un spectateur n'est pas touché.",
+      "example": "Quand un round commence, « Masquer des parties du HUD » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "player": {
+          "label": "Joueur (vide : tout le monde)",
+          "help": "Joueur (vide : tout le monde) : un joueur. Facultatif."
         }
       },
       "out": {
@@ -12936,33 +13447,51 @@
       },
       "params": {
         "crosshair": {
+          "label": "Viseur",
           "help": "Activé ou désactivé."
         },
         "money": {
+          "label": "Argent",
           "help": "Activé ou désactivé."
         },
         "timer": {
+          "label": "Timer du round",
           "help": "Activé ou désactivé."
         },
         "radar": {
+          "label": "Radar, vie et armure",
           "help": "Activé ou désactivé."
         },
         "weapons": {
+          "label": "Panneau arme et munitions",
           "help": "Activé ou désactivé."
         },
         "flashlight": {
+          "label": "Icône de la lampe torche",
           "help": "Activé ou désactivé."
         },
         "reset": {
+          "label": "Retour à la normale à la mort/au respawn",
           "help": "Activé ou désactivé."
         }
       }
     },
     "eng~fov": {
       "title": "Définir le champ de vision",
+      "help": "La largeur de vue d'un joueur (ou de tout le monde) : 90 est la normale, moins zoome, plus donne un effet fish-eye. La lunette d'un sniper zoome toujours et revient à cette valeur. « Retour à la normale à la mort/au respawn » remet 90 à ce moment-là.",
+      "more": "Les lunettes fonctionnent toujours : un sniper zoome puis revient à ce champ de vision. Des vues très larges ou très étroites peuvent donner la nausée ; reste entre 60 et 120 pour de longues sessions.",
+      "example": "Quand un round commence, « Définir le champ de vision » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "player": {
+          "label": "Joueur (vide : tout le monde)",
+          "help": "Joueur (vide : tout le monde) : un joueur. Facultatif."
+        },
+        "fov": {
+          "label": "Degrés",
+          "help": "Degrés : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -12971,13 +13500,22 @@
         }
       },
       "params": {
+        "fov": {
+          "label": "Degrés",
+          "help": "Un nombre de 10 à 170. Un câble branché sur le pin du même nom est prioritaire."
+        },
         "reset": {
+          "label": "Retour à la normale à la mort/au respawn",
           "help": "Activé ou désactivé."
         }
       }
     },
     "eng~view_model": {
       "title": "Définir le modèle d'arme en main",
+      "help": "Le modèle qu'un joueur voit dans ses mains (models/v_...mdl) pour l'arme en main ou une arme choisie, conservé chaque fois qu'il la ressort ; et aussi, si défini, le modèle que les autres le voient tenir (models/p_...mdl). « Revenir au modèle normal » remet celui du jeu. Tes propres modèles sont chargés avec la map et partent avec le mode quand tu le publies.",
+      "more": "Le modèle doit être un fichier dans models/ (celui du jeu, comme models/v_knife.mdl, ou le tien). Un fichier absent est ignoré et l'arme garde son modèle. Seule l'apparence change : les dégâts, la vitesse et les sons sont ceux de l'arme.",
+      "risk": "Chaque modèle utilisé par le mode est chargé avec la map (le jeu est limité à 512 modèles).",
+      "example": "Quand un joueur apparaît, « Définir le modèle d'arme en main » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -12995,7 +13533,9 @@
       "params": {
         "weapon": {
           "label": "Arme",
+          "help": "Au choix : Celle en main, Couteau, AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, et 15 autres.",
           "choices": {
+            "current": "Celle en main",
             "knife": "Couteau",
             "ak47": "AK-47",
             "m4a1": "M4A1",
@@ -13025,18 +13565,24 @@
           }
         },
         "model": {
+          "label": "Modèle en main",
           "help": "À choisir parmi les éléments de ce mode."
         },
         "pmodel": {
+          "label": "Modèle vu par les autres (vide : inchangé)",
           "help": "À choisir parmi les éléments de ce mode."
         },
         "restore": {
+          "label": "Revenir au modèle normal",
           "help": "Activé ou désactivé."
         }
       }
     },
     "eng~flashlight": {
       "title": "Lampe torche",
+      "help": "Allume ou éteint la lampe torche d'un joueur, lui permet de l'utiliser ou non (F), et règle sa batterie (0 à 100 ; -1 la laisse telle quelle).",
+      "more": "« Ne pas le laisser l'utiliser » l'éteint aussi ; « Le laisser l'utiliser » annule ça. La batterie est celle qu'affiche le HUD ; elle se vide et se recharge comme d'habitude.",
+      "example": "Quand un joueur apparaît, « Lampe torche » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -13053,12 +13599,25 @@
       },
       "params": {
         "do": {
-          "label": "Action"
+          "label": "Action",
+          "help": "Au choix : L'allumer, L'éteindre, Le laisser l'utiliser, Ne pas le laisser l'utiliser.",
+          "choices": {
+            "on": "L'allumer",
+            "off": "L'éteindre",
+            "allow": "Le laisser l'utiliser",
+            "deny": "Ne pas le laisser l'utiliser"
+          }
+        },
+        "battery": {
+          "label": "Batterie",
+          "help": "Un nombre de -1 à 100."
         }
       }
     },
     "eng~nightvision": {
       "title": "Vision nocturne",
+      "help": "Donne ou retire des lunettes de vision nocturne à un joueur, ou les allume ou les éteint (en les donnant d'abord si besoin). Pareil dans Counter-Strike et Condition Zero.",
+      "example": "Quand un joueur apparaît, « Vision nocturne » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -13075,12 +13634,22 @@
       },
       "params": {
         "do": {
-          "label": "Action"
+          "label": "Action",
+          "help": "Au choix : Donner les lunettes, Retirer les lunettes, Allumer, Éteindre.",
+          "choices": {
+            "give": "Donner les lunettes",
+            "take": "Retirer les lunettes",
+            "on": "Allumer",
+            "off": "Éteindre"
+          }
         }
       }
     },
     "eng~footsteps": {
       "title": "Pas silencieux",
+      "help": "Les pas d'un joueur ne font aucun bruit (activé) ou de nouveau du bruit (désactivé). Ça dure jusqu'à la désactivation ou jusqu'à ce qu'il parte.",
+      "more": "Seulement les bruits de pas : sauter et atterrir font toujours du bruit, et les bots entendent toujours les joueurs qui tirent.",
+      "example": "Quand un joueur apparaît, « Pas silencieux » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -13097,12 +13666,16 @@
       },
       "params": {
         "on": {
+          "label": "Silencieux",
           "help": "Activé ou désactivé."
         }
       }
     },
     "eng~score_tag": {
       "title": "Tag au tableau des scores",
+      "help": "Affiche VIP, Bombe ou Mort à côté du nom d'un joueur sur le tableau des scores de tout le monde (ou rien : de nouveau ceux du jeu). Seulement le tag : il n'est pas vraiment le VIP, ne porte pas la bombe et n'est pas mort. « Effacer à la mort/au respawn » y met fin à ce moment-là.",
+      "more": "Le jeu renvoie les tags quand quelqu'un meurt, apparaît ou ramasse la bombe ; celui-ci est remis à chaque fois jusqu'à ce qu'il soit réglé sur « Aucun ».",
+      "example": "Quand un joueur apparaît, « Tag au tableau des scores » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -13119,15 +13692,27 @@
       },
       "params": {
         "tag": {
-          "label": "Étiquette"
+          "label": "Étiquette",
+          "help": "Au choix : Aucun (celui du jeu), VIP, Bombe, Mort.",
+          "choices": {
+            "none": "Aucun (celui du jeu)",
+            "vip": "VIP",
+            "bomb": "Bombe",
+            "dead": "Mort"
+          }
         },
         "reset": {
+          "label": "Effacer à la mort/au respawn",
           "help": "Activé ou désactivé."
         }
       }
     },
     "eng~score_color": {
       "title": "Couleur d'équipe au tableau des scores",
+      "help": "Affiche un joueur comme Terroriste, Antiterroriste ou spectateur dans le jeu de tout le monde (couleur du nom, section du tableau des scores) sans le déplacer : sa vraie équipe, ses spawns et ses règles restent. « Afficher comme : Vraie équipe » rétablit tout. Effets secondaires : le radar et les noms au-dessus des têtes suivent ce qui est affiché, tout comme le menu d'achat et le HUD d'équipe du joueur lui-même.",
+      "more": "Seule la façon dont le joueur est affiché change. Le jeu le traite toujours selon sa vraie équipe pour les dégâts, les spawns, les achats et la victoire. Le radar et les noms au-dessus des têtes de tout le monde suivent l'équipe affichée, et le client du joueur aussi (son menu d'achat montre les armes de cette équipe, qu'il ne peut pas acheter).",
+      "risk": "Les joueurs peuvent ne plus savoir qui est dans quelle équipe ; précise-le dans la description du mode.",
+      "example": "Quand un joueur apparaît, « Couleur d'équipe au tableau des scores » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -13141,16 +13726,36 @@
         "then": {
           "help": "Continue une fois terminé."
         }
+      },
+      "params": {
+        "team": {
+          "label": "Afficher comme",
+          "help": "Au choix : Terroriste, Antiterroriste, Spectateur, Vraie équipe.",
+          "choices": {
+            "t": "Terroriste",
+            "ct": "Antiterroriste",
+            "spec": "Spectateur",
+            "real": "Vraie équipe"
+          }
+        }
       }
     },
     "eng~spectate": {
       "title": "Forcer à regarder",
+      "help": "Fait regarder « Cible » à travers ses yeux par un joueur mort ou un spectateur, et le garde sur « Cible » jusqu'à « Libérer » (ou jusqu'au départ de la cible). Un joueur vivant est refusé.",
+      "more": "Le spectateur voit à travers les yeux de la cible et ne peut pas changer tant que ça dure. Quand la cible meurt, il continue de regarder le corps jusqu'à « Libérer » ou une nouvelle cible.",
+      "example": "Quand un joueur apparaît, « Forcer à regarder » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
         },
+        "player": {
+          "label": "Spectateur",
+          "help": "Spectateur : un joueur. Nécessite un câble."
+        },
         "target": {
-          "label": "Cible"
+          "label": "Cible",
+          "help": "Cible : un joueur. Facultatif."
         }
       },
       "out": {
@@ -13160,15 +13765,27 @@
       },
       "params": {
         "do": {
-          "label": "Action"
+          "label": "Action",
+          "help": "Au choix : Regarder la cible, Libérer.",
+          "choices": {
+            "watch": "Regarder la cible",
+            "release": "Libérer"
+          }
         }
       }
     },
     "eng~soundtrack": {
       "title": "Jouer la bande-son",
+      "help": "Joue une piste de la bande-son de Half-Life pour tout le monde ou un joueur (les fichiers musicaux du jeu, comme le fait le trigger_cdaudio d'une map), en boucle si demandé ; ou l'arrête. Les joueurs ne l'entendent que si leur jeu a la bande-son (les fichiers Half-Life de Steam l'ont).",
+      "more": "Les pistes sont celles de la bande-son de Half-Life, numérotées comme le jeu les numérote (2 est la première). C'est le volume de musique du joueur qui s'applique (volume MP3 dans les options).",
+      "example": "Quand un round commence, « Jouer la bande-son » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "player": {
+          "label": "Joueur (vide : tout le monde)",
+          "help": "Joueur (vide : tout le monde) : un joueur. Facultatif."
         }
       },
       "out": {
@@ -13178,62 +13795,185 @@
       },
       "params": {
         "do": {
-          "label": "Action"
+          "label": "Action",
+          "help": "Au choix : Jouer, Arrêter.",
+          "choices": {
+            "play": "Jouer",
+            "stop": "Arrêter"
+          }
+        },
+        "track": {
+          "label": "Piste",
+          "help": "Au choix : 2 : Adrenaline Horror, 3 : Vague Voices, 4 : Klaxon Beat, 5 : Space Ocean, 6 : Cavern Ambiance, 7 : Apprehensive Short, 8 : Bass String Short, 9 : Hurricane Strings, 10 : Diabolical Adrenaline Guitar, 11 : Valve Theme (long), 12 : Nepal Monastery, 13 : Alien Shock, et 15 autres.",
+          "choices": {
+            "2": "2 : Adrenaline Horror",
+            "3": "3 : Vague Voices",
+            "4": "4 : Klaxon Beat",
+            "5": "5 : Space Ocean",
+            "6": "6 : Cavern Ambiance",
+            "7": "7 : Apprehensive Short",
+            "8": "8 : Bass String Short",
+            "9": "9 : Hurricane Strings",
+            "10": "10 : Diabolical Adrenaline Guitar",
+            "11": "11 : Valve Theme (long)",
+            "12": "12 : Nepal Monastery",
+            "13": "13 : Alien Shock",
+            "14": "14 : Sirens in the Distance",
+            "15": "15 : Nuclear Mission Jam",
+            "16": "16 : Scared Confusion Short",
+            "17": "17 : Drums and Riffs",
+            "18": "18 : Hard Technology Rock",
+            "19": "19 : Steam in the Pipes",
+            "20": "20 : Electric Guitar Ambience",
+            "21": "21 : Dimensionless Deepness",
+            "22": "22 : Military Precision",
+            "23": "23 : Jungle Drums",
+            "24": "24 : Traveling Through Limbo",
+            "25": "25 : Credits / Closing Theme",
+            "26": "26 : Threatening Short",
+            "27": "27 : Dark Piano Short",
+            "28": "28 : Sharp Fear Short"
+          }
         },
         "loop": {
+          "label": "En boucle",
           "help": "Activé ou désactivé."
         }
       }
     },
     "in~pressed": {
       "title": "Touche pressée",
+      "help": "S'exécute quand un joueur appuie sur (ou relâche) une touche que le jeu connaît : tir, clic droit, utiliser, saut, accroupi, recharger, marcher ou une touche de déplacement. Ça arrive avec le ping du joueur, comme tout ce qu'il fait. « Seulement ce joueur » : branche un joueur (depuis une variable) pour n'écouter que lui. « Inclure les bots » : les bots appuient aussi sur des touches.",
+      "more": "Fonctionne pareil sur ton propre jeu, un serveur local et un serveur dédié Linux : le serveur voit une touche quand le jeu du joueur l'envoie, donc elle arrive avec son ping (l'appui d'un joueur à 100 ms apparaît environ 100 ms après). Uniquement les touches que le jeu a lui-même : tir, clic droit, utiliser, saut, accroupi, recharger, marcher et les touches de déplacement. Pour toute autre touche, utilise « Commande du joueur » (les joueurs y bindent la touche). « Inclure les bots » : les bots appuient aussi sur des touches (activé par défaut) ; décoche-le pour quelque chose que seuls les humains doivent déclencher.",
+      "cost": "Une vérification des touches de chaque joueur à chaque frame du serveur, uniquement quand un mode a ce nœud ; le flux ne s'exécute qu'à l'appui.",
+      "example": "« Touche pressée » affiche dans la console du serveur ce qu'il renvoie.",
+      "in": {
+        "only": {
+          "label": "Seulement ce joueur",
+          "help": "Un joueur à écouter (depuis une variable, définie quand il est choisi) : les appuis des autres ne l'exécutent pas. Non branché : ceux de tout le monde."
+        }
+      },
       "out": {
         "then": {
           "help": "Continue une fois terminé."
         },
         "player": {
-          "label": "Joueur"
+          "label": "Joueur",
+          "help": "Qui a appuyé."
+        },
+        "button": {
+          "label": "Touche",
+          "help": "Quelle touche, par son nom : attack, attack2, use, jump, duck, reload, walk, forward, back, left, right."
         }
       },
       "params": {
+        "button": {
+          "label": "Touche",
+          "help": "Au choix : Tir (attaque), Attaque 2 (clic droit), Utiliser (E), Saut, S'accroupir, Recharger, Marcher (Maj), Avancer, Reculer, Gauche, Droite, N'importe laquelle.",
+          "choices": {
+            "attack": "Tir (attaque)",
+            "attack2": "Attaque 2 (clic droit)",
+            "use": "Utiliser (E)",
+            "jump": "Saut",
+            "duck": "S'accroupir",
+            "reload": "Recharger",
+            "walk": "Marcher (Maj)",
+            "forward": "Avancer",
+            "back": "Reculer",
+            "left": "Gauche",
+            "right": "Droite",
+            "any": "N'importe laquelle"
+          }
+        },
+        "when": {
+          "label": "Quand",
+          "help": "Au choix : Appuyée, Relâchée.",
+          "choices": {
+            "pressed": "Appuyée",
+            "released": "Relâchée"
+          }
+        },
         "bots": {
+          "label": "Inclure les bots",
           "help": "Activé ou désactivé."
         }
       }
     },
     "in~holding": {
       "title": "Maintient la touche ?",
+      "help": "Le joueur maintient-il cette touche enfoncée en ce moment ? (Ce qui est arrivé au serveur : c'est en retard sur son écran de la valeur de son ping.)",
+      "more": "Ce qui est arrivé au serveur, donc en retard sur l'écran du joueur de la valeur de son ping. Utilise-le dans un flux déjà en cours (un timer, « À chaque tick ») pour savoir si le tir ou l'accroupissement est maintenu en ce moment.",
+      "example": "Quand un joueur apparaît, « Maintient la touche ? » est lu et affiché dans la console du serveur.",
       "in": {
         "player": {
           "label": "Joueur",
           "help": "Le joueur. Nécessite un câble."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Maintenue",
+          "help": "Maintenue : oui ou non."
+        }
+      },
+      "params": {
+        "button": {
+          "label": "Touche",
+          "help": "Au choix : Tir (attaque), Attaque 2 (clic droit), Utiliser (E), Saut, S'accroupir, Recharger, Marcher (Maj), Avancer, Reculer, Gauche, Droite.",
+          "choices": {
+            "attack": "Tir (attaque)",
+            "attack2": "Attaque 2 (clic droit)",
+            "use": "Utiliser (E)",
+            "jump": "Saut",
+            "duck": "S'accroupir",
+            "reload": "Recharger",
+            "walk": "Marcher (Maj)",
+            "forward": "Avancer",
+            "back": "Reculer",
+            "left": "Gauche",
+            "right": "Droite"
+          }
+        }
       }
     },
     "in~command": {
       "title": "Commande du joueur",
+      "help": "S'exécute quand un joueur utilise une commande console nommée par le mode (ls_ suivi de lettres, comme ls_dash) : il peut y binder n'importe quelle touche (bind f \"ls_dash\"). « Arguments » est le reste de la ligne, en texte uniquement : il n'est jamais exécuté. Chaque joueur peut l'utiliser au plus quelques fois par seconde (« Commande du joueur, utilisations par seconde », dans les paramètres « Limites » du mode).",
+      "more": "Une touche pour laquelle le jeu n'a pas de bouton (F, G, un bouton de souris) peut quand même lancer un flux : nomme une commande (ls_ suivi de lettres, comme ls_dash), et les joueurs y bindent une touche dans leur console (bind f \"ls_dash\") ; « Expliquer le bind au joueur » leur montre la ligne. « Arguments » est ce qui suit la commande, en texte uniquement : le mode peut le lire, mais il n'est jamais exécuté comme une commande. « Commande du joueur, utilisations par seconde » (par joueur) empêche une touche maintenue ou scriptée de submerger le serveur : un paramètre du groupe « Limites » du mode, 5 au départ (les vérifications avertissent au-delà de 20).",
+      "risk": "Sûr par conception : le nom de la commande ne peut être que ls_ suivi de lettres (jamais une commande du jeu), et les arguments ne sont jamais exécutés.",
+      "example": "« Commande du joueur » affiche dans la console du serveur ce qu'il renvoie.",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
         },
         "player": {
-          "label": "Joueur"
+          "label": "Joueur",
+          "help": "Qui a utilisé la commande."
         },
         "args": {
-          "label": "Arguments"
+          "label": "Arguments",
+          "help": "Le reste de la ligne, en texte (vide s'il n'y en avait pas)."
         }
       },
       "params": {
         "command": {
+          "label": "Commande (ls_...)",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         }
       }
     },
     "in~tell_bind": {
       "title": "Expliquer le bind au joueur",
+      "help": "Montre comment binder une touche sur une « Commande du joueur » : la ligne à taper dans la console (bind f \"ls_dash\"). Rien n'est bindé à sa place : le jeu ne laisse jamais un serveur changer les touches d'un joueur.",
+      "more": "Le jeu ne laisse jamais un serveur changer les touches d'un joueur, donc ceci lui dit seulement quoi taper : la ligne s'affiche dans le chat. Rien n'est bindé à sa place.",
+      "example": "Quand un round commence, « Expliquer le bind au joueur » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "player": {
+          "label": "Joueur (vide : tout le monde)",
+          "help": "Joueur (vide : tout le monde) : un joueur. Facultatif."
         }
       },
       "out": {
@@ -13247,24 +13987,31 @@
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         },
         "command": {
+          "label": "Commande (ls_...)",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         }
       }
     },
     "cd~start": {
       "title": "Lancer le cooldown",
+      "help": "Lance un cooldown par son nom (comme dash) pendant « Secondes » : pour chaque joueur, chaque équipe ou tout le monde. « Est prêt ? » répond non tant qu'il n'est pas fini.",
+      "more": "Un cooldown par nom de capacité : pour chaque joueur, chaque équipe, ou un seul pour tout le monde. Lance-le quand la capacité est utilisée, vérifie « Est prêt ? » avant de la laisser repartir. Les cooldowns d'un joueur sont remis à zéro quand il part ; une nouvelle map les remet tous à zéro.",
+      "example": "Quand un round commence, « Lancer le cooldown » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
         },
         "player": {
-          "label": "Joueur"
+          "label": "Joueur",
+          "help": "Le cooldown de qui (« Pour » : chaque joueur)."
         },
         "team": {
-          "label": "Équipe"
+          "label": "Équipe",
+          "help": "Le cooldown de quelle équipe (« Pour » : chaque équipe)."
         },
         "secs": {
-          "label": "Secondes"
+          "label": "Secondes",
+          "help": "Combien de temps avant qu'elle soit de nouveau prête."
         }
       },
       "out": {
@@ -13274,15 +14021,28 @@
       },
       "params": {
         "name": {
+          "label": "Capacité",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         },
+        "scope": {
+          "label": "Pour",
+          "help": "Au choix : Chaque joueur, Chaque équipe, Tout le monde (un seul pour tous).",
+          "choices": {
+            "player": "Chaque joueur",
+            "team": "Chaque équipe",
+            "global": "Tout le monde (un seul pour tous)"
+          }
+        },
         "secs": {
-          "label": "Secondes"
+          "label": "Secondes",
+          "help": "Un nombre de 0 à 86400. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "cd~ready": {
       "title": "Est prêt ?",
+      "help": "Le cooldown de cette capacité est-il fini (ou jamais lancé) ?",
+      "example": "Quand un round commence, « Est prêt ? » est lu et affiché dans la console du serveur.",
       "in": {
         "player": {
           "label": "Joueur",
@@ -13293,14 +14053,33 @@
           "help": "L'équipe. Facultatif."
         }
       },
+      "out": {
+        "out": {
+          "label": "Prêt",
+          "help": "Prêt : oui ou non."
+        }
+      },
       "params": {
         "name": {
+          "label": "Capacité",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
+        },
+        "scope": {
+          "label": "Pour",
+          "help": "Au choix : Chaque joueur, Chaque équipe, Tout le monde (un seul pour tous).",
+          "choices": {
+            "player": "Chaque joueur",
+            "team": "Chaque équipe",
+            "global": "Tout le monde (un seul pour tous)"
+          }
         }
       }
     },
     "cd~left": {
       "title": "Temps restant du cooldown",
+      "help": "Les secondes avant la fin du cooldown de cette capacité (0 quand elle est prête).",
+      "more": "Pratique pour une ligne de HUD (Dash prêt dans 3 s).",
+      "example": "Quand un round commence, « Temps restant du cooldown » est lu et affiché dans la console du serveur.",
       "in": {
         "player": {
           "label": "Joueur",
@@ -13319,12 +14098,24 @@
       },
       "params": {
         "name": {
+          "label": "Capacité",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
+        },
+        "scope": {
+          "label": "Pour",
+          "help": "Au choix : Chaque joueur, Chaque équipe, Tout le monde (un seul pour tous).",
+          "choices": {
+            "player": "Chaque joueur",
+            "team": "Chaque équipe",
+            "global": "Tout le monde (un seul pour tous)"
+          }
         }
       }
     },
     "cd~reset": {
       "title": "Réinitialiser le cooldown",
+      "help": "Termine un cooldown tout de suite (la capacité est de nouveau prête).",
+      "example": "Quand un round commence, « Réinitialiser le cooldown » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -13345,45 +14136,68 @@
       },
       "params": {
         "name": {
+          "label": "Capacité",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
+        },
+        "scope": {
+          "label": "Pour",
+          "help": "Au choix : Chaque joueur, Chaque équipe, Tout le monde (un seul pour tous).",
+          "choices": {
+            "player": "Chaque joueur",
+            "team": "Chaque équipe",
+            "global": "Tout le monde (un seul pour tous)"
+          }
         }
       }
     },
     "item~picked_up": {
       "title": "Objet ramassé",
+      "help": "S'exécute quand un joueur ramasse une arme ou un objet au sol (pas quand il en achète un ou que le mode le lui donne). « Objet » est son nom court : ak47, kevlar, hegrenade...",
+      "more": "Les armes et grenades au sol (lâchées, ou l'armurerie d'une map), et l'armure de l'armurerie d'une map. Pas ce qui est acheté, donné par le mode, ou distribué au spawn.",
+      "example": "« Objet ramassé » affiche dans la console du serveur ce qu'il renvoie.",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
         },
         "player": {
-          "label": "Joueur"
+          "label": "Joueur",
+          "help": "Qui l'a ramassé."
         },
         "item": {
-          "label": "Objet"
+          "label": "Objet",
+          "help": "Son nom court : ak47, deagle, hegrenade, kevlar."
         }
       }
     },
     "item~dropped": {
       "title": "Objet lâché",
+      "help": "S'exécute quand un joueur lâche une arme (G, ou le mode le force). « Aussi à la mort » : aussi quand l'arme d'un joueur qui meurt tombe.",
+      "example": "« Objet lâché » affiche dans la console du serveur ce qu'il renvoie.",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
         },
         "player": {
-          "label": "Joueur"
+          "label": "Joueur",
+          "help": "Qui l'a lâchée."
         },
         "weapon": {
-          "label": "Arme"
+          "label": "Arme",
+          "help": "Son nom court : ak47, deagle, c4."
         }
       },
       "params": {
         "death": {
+          "label": "Aussi à la mort",
           "help": "Activé ou désactivé."
         }
       }
     },
     "wpn~infinite_ammo": {
       "title": "Munitions infinies",
+      "help": "Garde les munitions d'un joueur au maximum : le chargeur (pas de rechargement), la réserve, ou les deux. « Réinitialiser à la mort » : retour à la normale quand il meurt.",
+      "more": "Le chargeur : chaque tir remet la balle, donc il ne recharge jamais. La réserve : remplie au maximum que l'arme peut porter dès qu'elle change. Fonctionne avec toutes les armes ; les grenades ne sont pas des munitions.",
+      "example": "Quand un joueur apparaît, « Munitions infinies » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -13403,13 +14217,27 @@
           "label": "Activé",
           "help": "Activé ou désactivé."
         },
+        "what": {
+          "label": "Garder plein",
+          "help": "Au choix : Le chargeur, La réserve, Les deux.",
+          "choices": {
+            "clip": "Le chargeur",
+            "reserve": "La réserve",
+            "both": "Les deux"
+          }
+        },
         "reset": {
+          "label": "Réinitialiser à la mort",
           "help": "Activé ou désactivé."
         }
       }
     },
     "wpn~fire_rate": {
       "title": "Cadence de tir",
+      "help": "Fait tirer les armes d'un joueur plus vite (2 = deux fois plus vite) ou plus lentement (0.5 = moitié). 1 est la normale. « Réinitialiser à la mort » : retour à 1 quand il meurt.",
+      "more": "Change le temps entre les tirs après chaque tir, donc ça suit la cadence propre de chaque arme (2 fait tirer une AK-47 deux fois plus vite). Des valeurs très élevées peuvent avoir l'air bizarres : les animations sont celles de l'arme.",
+      "cost": "Un hook sur le tir de chaque arme, uniquement quand un mode a un nœud de réglage d'arme.",
+      "example": "Quand un joueur apparaît, « Cadence de tir » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -13417,6 +14245,10 @@
         "player": {
           "label": "Joueur",
           "help": "Le joueur. Nécessite un câble."
+        },
+        "mult": {
+          "label": "Multiplicateur",
+          "help": "Multiplicateur : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -13426,15 +14258,20 @@
       },
       "params": {
         "mult": {
+          "label": "Multiplicateur",
           "help": "Un nombre de 0.1 à 10. Un câble branché sur le pin du même nom est prioritaire."
         },
         "reset": {
+          "label": "Réinitialiser à la mort",
           "help": "Activé ou désactivé."
         }
       }
     },
     "wpn~recoil": {
       "title": "Recul",
+      "help": "Multiplie le recul de la vue d'un joueur quand il tire : 0 aucun, 0.5 moitié, 1 normal, 2 double. « Réinitialiser à la mort » : retour à 1 quand il meurt.",
+      "more": "Multiplie le recul de la vue à chaque tir. La dispersion (où vont les balles) est celle du jeu et ne change pas.",
+      "example": "Quand un joueur apparaît, « Recul » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -13442,6 +14279,10 @@
         "player": {
           "label": "Joueur",
           "help": "Le joueur. Nécessite un câble."
+        },
+        "mult": {
+          "label": "Multiplicateur",
+          "help": "Multiplicateur : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -13451,15 +14292,19 @@
       },
       "params": {
         "mult": {
+          "label": "Multiplicateur",
           "help": "Un nombre de 0 à 5. Un câble branché sur le pin du même nom est prioritaire."
         },
         "reset": {
+          "label": "Réinitialiser à la mort",
           "help": "Activé ou désactivé."
         }
       }
     },
     "save~text_get": {
       "title": "Texte sauvegardé",
+      "help": "Du texte gardé pour ce joueur à travers les maps, les redémarrages et les crashs (vide tant qu'il n'est pas défini). Chaque mode a son propre fichier.",
+      "example": "Quand un joueur apparaît, « Texte sauvegardé » est lu et affiché dans la console du serveur.",
       "in": {
         "player": {
           "label": "Joueur",
@@ -13481,6 +14326,9 @@
     },
     "save~text_set": {
       "title": "Sauvegarder un texte",
+      "help": "Garde du texte pour ce joueur à travers les maps et les redémarrages (63 lettres au plus).",
+      "more": "Gardé dans le fichier propre au mode, à côté de celui de « Valeur sauvegardée » (écrit dans les 5 secondes, et à la fin de la map ; un crash laisse un fichier complet). Les joueurs sont reconnus par leur Steam ID ; les bots et les joueurs en LAN par leur nom.",
+      "example": "Quand un joueur apparaît, « Sauvegarder un texte » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -13512,12 +14360,17 @@
     },
     "save~server_get": {
       "title": "Valeur du serveur",
+      "help": "Une valeur gardée pour tout le serveur (pas par joueur) à travers les maps et les redémarrages : un nombre et un texte (0 ou vide tant qu'ils ne sont pas définis).",
+      "more": "Pour ce qui appartient au serveur, pas à un joueur : un temps record et qui l'a établi, un compteur de rounds joués à travers les maps.",
+      "example": "Quand un round commence, « Valeur du serveur » est lu et affiché dans la console du serveur.",
       "out": {
         "out": {
-          "label": "Nombre"
+          "label": "Nombre",
+          "help": "Le nombre sauvegardé (0 tant qu'il n'est pas défini)."
         },
         "text": {
-          "label": "Texte"
+          "label": "Texte",
+          "help": "Le texte sauvegardé (vide tant qu'il n'est pas défini)."
         }
       },
       "params": {
@@ -13529,6 +14382,8 @@
     },
     "save~server_set": {
       "title": "Définir une valeur du serveur",
+      "help": "Garde un nombre ou un texte pour tout le serveur à travers les maps et les redémarrages.",
+      "example": "Quand un round commence, « Définir une valeur du serveur » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -13538,7 +14393,8 @@
           "help": "Le nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         },
         "text": {
-          "label": "Texte"
+          "label": "Texte",
+          "help": "Le texte. Facultatif."
         }
       },
       "out": {
@@ -13551,13 +14407,26 @@
           "label": "Nom",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         },
+        "what": {
+          "label": "Garder",
+          "help": "Au choix : Le nombre, Le texte.",
+          "choices": {
+            "number": "Le nombre",
+            "text": "Le texte"
+          }
+        },
         "value": {
-          "label": "Nombre"
+          "label": "Nombre",
+          "help": "Un nombre de -1e+08 à 1e+08. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "save~top": {
       "title": "Meilleurs joueurs",
+      "help": "Les meilleurs joueurs selon une valeur sauvegardée (le nom de la « Valeur sauvegardée »), du plus haut au plus bas ou l'inverse, joueurs hors ligne compris (le fichier de sauvegarde garde leurs noms) : « À chaque fois » s'exécute une fois par place avec « Rang », « Nom » et « Valeur », puis « Ensuite ». Nombre de places : « Places des meilleurs joueurs », dans les paramètres « Limites » du mode (10 au départ).",
+      "more": "Lit la valeur de chaque joueur pour une « Valeur sauvegardée » (son nom) dans le fichier de sauvegarde, donc les joueurs absents du serveur comptent aussi, avec le nom sous lequel ils ont été vus en dernier. « À chaque fois » s'exécute une fois par place, le meilleur d'abord. Le nombre de places est « Places des meilleurs joueurs », un paramètre du groupe « Limites » du mode, 10 au départ (les vérifications avertissent au-delà de 50).",
+      "cost": "Parcourt tout le fichier de sauvegarde à chaque exécution : lance-le de temps en temps (au début d'un round, sur une commande de chat), pas à chaque tick.",
+      "example": "Quand un round commence, « Meilleurs joueurs » s'exécute et son résultat est affiché.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -13568,11 +14437,17 @@
           "label": "À chaque fois",
           "help": "S'exécute une fois pour chaque élément."
         },
+        "rank": {
+          "label": "Rang",
+          "help": "La place : 1 pour le meilleur."
+        },
         "name": {
-          "label": "Nom"
+          "label": "Nom",
+          "help": "Son nom tel que vu en dernier (bots et joueurs en LAN : le nom sous lequel ils ont été sauvegardés)."
         },
         "value": {
-          "label": "Valeur"
+          "label": "Valeur",
+          "help": "Sa valeur sauvegardée."
         },
         "then": {
           "label": "Ensuite",
@@ -13581,15 +14456,24 @@
       },
       "params": {
         "key": {
+          "label": "Valeur sauvegardée",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         },
         "order": {
-          "label": "Ordre"
+          "label": "Ordre",
+          "help": "Au choix : Du plus haut au plus bas, Du plus bas au plus haut.",
+          "choices": {
+            "high": "Du plus haut au plus bas",
+            "low": "Du plus bas au plus haut"
+          }
         }
       }
     },
     "ent~bone_pos": {
       "title": "Obtenir la position d'un os",
+      "help": "Où se trouve en ce moment un os du squelette d'un joueur ou de n'importe quelle entité à modèle (comme Bip01 R Hand ou Bip01 Head), et dans quelle direction il pointe. « Modèle » ne sert qu'à la liste des os ; l'os est cherché par son nom dans le modèle que l'entité a vraiment, et « Trouvé » vaut Non quand elle n'a pas cet os. Les positions suivent l'animation du serveur : proches, pas au pixel près.",
+      "more": "L'os est cherché par son nom dans le modèle propre à l'entité à chaque fois (un joueur est models/player.mdl sur le serveur, quel que soit son skin), donc un seul nœud fonctionne pour tous les joueurs. Le serveur pose le modèle d'après sa propre animation, proche de ce que voient les joueurs mais pas exacte.",
+      "example": "Quand un round commence, « Obtenir la position d'un os » est lu et affiché dans la console du serveur.",
       "in": {
         "ent": {
           "label": "Entité",
@@ -13602,20 +14486,30 @@
           "help": "La position."
         },
         "angles": {
-          "label": "Angles"
+          "label": "Angles",
+          "help": "Le pitch, le yaw et le roll de l'os."
         },
         "found": {
-          "label": "Trouvé"
+          "label": "Trouvé",
+          "help": "Non quand le modèle de l'entité n'a aucun os de ce nom, ou que ce n'est pas un modèle studio."
         }
       },
       "params": {
+        "model": {
+          "label": "Modèle (pour la liste)",
+          "help": "Un fichier du dossier du jeu, comme models/w_c4.mdl ou ambience/thunder_clap.wav."
+        },
         "bone": {
+          "label": "Os",
           "help": "À choisir parmi les éléments de ce mode."
         }
       }
     },
     "ent~attachment_pos": {
       "title": "Obtenir la position d'un attachment",
+      "help": "Où se trouve en ce moment un point d'attachment du modèle d'une entité (le canon d'une arme, une main ; les modèles les numérotent de 0 à 3), et ses angles. « Modèle » ne sert qu'à la liste ; « Trouvé » vaut Non quand le vrai modèle de l'entité n'a pas cet attachment. Les positions suivent l'animation du serveur : proches, pas au pixel près.",
+      "more": "Les attachments sont des points fixes d'un modèle (le canon d'une arme et l'éjection des douilles, une main) : la plupart n'ont pas de nom, donc la liste montre le numéro de chacun et l'os sur lequel il se trouve.",
+      "example": "Quand un round commence, « Obtenir la position d'un attachment » est lu et affiché dans la console du serveur.",
       "in": {
         "ent": {
           "label": "Entité",
@@ -13628,23 +14522,36 @@
           "help": "La position."
         },
         "angles": {
-          "label": "Angles"
+          "label": "Angles",
+          "help": "Angles : des angles en degrés (pitch, yaw, roll)."
         },
         "found": {
-          "label": "Trouvé"
+          "label": "Trouvé",
+          "help": "Non quand le modèle de l'entité a moins d'attachments, ou que ce n'est pas un modèle studio."
         }
       },
       "params": {
+        "model": {
+          "label": "Modèle (pour la liste)",
+          "help": "Un fichier du dossier du jeu, comme models/w_c4.mdl ou ambience/thunder_clap.wav."
+        },
         "attachment": {
+          "label": "Attachment",
           "help": "À choisir parmi les éléments de ce mode."
         }
       }
     },
     "col~semiclip": {
       "title": "Joueurs traversables (semiclip)",
+      "help": "Permet aux joueurs de se traverser (semiclip) : personne, tout le monde, seulement les coéquipiers, ou des joueurs choisis (chaque joueur branché activé ou désactivé ; un joueur choisi traverse tout le monde). Les balles touchent toujours. Le désactiver dégage quiconque est resté coincé dans quelqu'un d'autre. Les bots se déplacent comme d'habitude.",
+      "example": "Quand un round commence, « Joueurs traversables (semiclip) » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "player": {
+          "label": "Joueur (joueurs choisis)",
+          "help": "Joueur (joueurs choisis) : un joueur. Facultatif."
         }
       },
       "out": {
@@ -13654,17 +14561,25 @@
       },
       "params": {
         "mode": {
+          "label": "Qui",
+          "help": "Au choix : Personne (désactivé), Tout le monde, Seulement les coéquipiers, Joueurs choisis.",
           "choices": {
-            "all": "Tout le monde"
+            "off": "Personne (désactivé)",
+            "all": "Tout le monde",
+            "team": "Seulement les coéquipiers",
+            "chosen": "Joueurs choisis"
           }
         },
         "on": {
+          "label": "Ce joueur traverse (joueurs choisis)",
           "help": "Activé ou désactivé."
         }
       }
     },
     "col~set_solid": {
       "title": "Définir la collision de l'entité",
+      "help": "Comment un prop, un PNJ ou un objet créé entre en collision : solide (bloque et peut être touché), trigger (on passe à travers, il détecte quand même les contacts) ou traversable (rien). Pas pour les joueurs (« Joueurs traversables (semiclip) » est fait pour eux).",
+      "example": "Quand un round commence, « Définir la collision de l'entité » s'exécute et son résultat est affiché.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -13677,11 +14592,28 @@
       "out": {
         "then": {
           "help": "Continue une fois terminé."
+        },
+        "ok": {
+          "label": "Fait",
+          "help": "Fait : oui ou non."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Collision",
+          "help": "Au choix : Solide, Trigger, Traversable.",
+          "choices": {
+            "solid": "Solide",
+            "trigger": "Trigger",
+            "none": "Traversable"
+          }
         }
       }
     },
     "col~set_size": {
       "title": "Définir la taille de l'entité",
+      "help": "La boîte qu'occupe une entité, en mins et maxs depuis son origine (chaque min sous son max). Pas pour les joueurs : leur boîte est celle du jeu.",
+      "example": "Quand un round commence, « Définir la taille de l'entité » s'exécute et son résultat est affiché.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -13694,11 +14626,43 @@
       "out": {
         "then": {
           "help": "Continue une fois terminé."
+        },
+        "ok": {
+          "label": "Fait",
+          "help": "Fait : oui ou non."
+        }
+      },
+      "params": {
+        "minx": {
+          "label": "Min X",
+          "help": "Un nombre de -4096 à 4096."
+        },
+        "miny": {
+          "label": "Min Y",
+          "help": "Un nombre de -4096 à 4096."
+        },
+        "minz": {
+          "label": "Min Z",
+          "help": "Un nombre de -4096 à 4096."
+        },
+        "maxx": {
+          "label": "Max X",
+          "help": "Un nombre de -4096 à 4096."
+        },
+        "maxy": {
+          "label": "Max Y",
+          "help": "Un nombre de -4096 à 4096."
+        },
+        "maxz": {
+          "label": "Max Z",
+          "help": "Un nombre de -4096 à 4096."
         }
       }
     },
     "col~takes_damage": {
       "title": "L'entité prend des dégâts",
+      "help": "Si un prop ou un PNJ peut être blessé (activé) ou non (désactivé). Pas pour les joueurs (« Mode Dieu » est pour eux).",
+      "example": "Quand un round commence, « L'entité prend des dégâts » s'exécute et son résultat est affiché.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -13711,16 +14675,23 @@
       "out": {
         "then": {
           "help": "Continue une fois terminé."
+        },
+        "ok": {
+          "label": "Fait",
+          "help": "Fait : oui ou non."
         }
       },
       "params": {
         "on": {
+          "label": "Prend des dégâts",
           "help": "Activé ou désactivé."
         }
       }
     },
     "col~health": {
       "title": "Vie de l'entité",
+      "help": "La vie d'une entité (un prop, un PNJ, une créature, un joueur).",
+      "example": "Quand un round commence, « Vie de l'entité » est lu et affiché dans la console du serveur.",
       "in": {
         "ent": {
           "label": "Entité",
@@ -13736,6 +14707,8 @@
     },
     "col~set_health": {
       "title": "Définir la vie de l'entité",
+      "help": "Définit la vie d'un prop ou d'un PNJ (au moins 1 ; pour le détruire, utilise ses propres dégâts ou sa suppression). Pas pour les joueurs (« Définir la vie » est pour eux).",
+      "example": "Quand un round commence, « Définir la vie de l'entité » s'exécute et son résultat est affiché.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -13752,16 +14725,23 @@
       "out": {
         "then": {
           "help": "Continue une fois terminé."
+        },
+        "ok": {
+          "label": "Fait",
+          "help": "Fait : oui ou non."
         }
       },
       "params": {
         "hp": {
-          "label": "Vie"
+          "label": "Vie",
+          "help": "Un nombre de 1 à 1e+06. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "vol~spawn": {
       "title": "Créer un volume de déclenchement",
+      "help": "Une boîte ou une sphère invisible qui te dit qui entre et qui sort (« Début du chevauchement », « Fin du chevauchement »). Où : une « Position », ou « Sur l'entité » plus un « Décalage local » (X vers l'avant, Y à droite, Z vers le haut selon son orientation) : attaché, il suit l'entité et tourne avec elle. « Rotation (pitch, yaw, roll) » tourne une boîte ; une sphère l'ignore. La taille a son propre réglage ; « Vélocité » et « Échelle » ne s'appliquent pas (un volume ne bouge pas tout seul). Qui compte : les joueurs, les créatures ou n'importe quoi. Vérifié dix fois par seconde (une recherche par volume). Un nom permet à « Trigger touché » et aux événements de chevauchement de le repérer. « Ensuite » s'exécute tout de suite quoi qu'il arrive ; « Apparu » ou « Échec » dit lequel, et « Raison de l'échec » pourquoi (Out of entity slots, Limit reached : « Volumes de déclenchement simultanés » dans « Limites », ou Bad input : « Sur l'entité » n'existe plus et il n'y a pas de « Position »). Il n'est pas solide, donc il ne vérifie jamais l'endroit.",
+      "example": "Quand un round commence, « Créer un volume de déclenchement » s'exécute et son résultat est affiché.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -13777,6 +14757,10 @@
         "at_ent": {
           "label": "Sur l'entité",
           "help": "Sur l'entité : une entité (un élément de la map). Facultatif."
+        },
+        "offset": {
+          "label": "Décalage local",
+          "help": "Décalage local : une position ou une direction (X, Y, Z). Facultatif."
         }
       },
       "out": {
@@ -13792,7 +14776,8 @@
           "help": "S'exécute quand il abandonne."
         },
         "out": {
-          "label": "Entité"
+          "label": "Entité",
+          "help": "Entité : une entité volume de déclenchement (un handle de volume de déclenchement)."
         },
         "ok": {
           "label": "Réussite",
@@ -13804,6 +14789,39 @@
         }
       },
       "params": {
+        "shape": {
+          "label": "Forme",
+          "help": "Au choix : Boîte, Sphère.",
+          "choices": {
+            "box": "Boîte",
+            "sphere": "Sphère"
+          }
+        },
+        "sx": {
+          "label": "Largeur (boîte)",
+          "help": "Un nombre de 8 à 8192."
+        },
+        "sy": {
+          "label": "Profondeur (boîte)",
+          "help": "Un nombre de 8 à 8192."
+        },
+        "sz": {
+          "label": "Hauteur (boîte)",
+          "help": "Un nombre de 8 à 8192."
+        },
+        "radius": {
+          "label": "Rayon (sphère)",
+          "help": "Un nombre de 8 à 4096."
+        },
+        "filter": {
+          "label": "Qui compte",
+          "help": "Au choix : Joueurs, Créatures, N'importe quoi.",
+          "choices": {
+            "players": "Joueurs",
+            "creatures": "Créatures",
+            "any": "N'importe quoi"
+          }
+        },
         "name": {
           "label": "Nom",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
@@ -13812,9 +14830,15 @@
     },
     "vol~remove": {
       "title": "Supprimer le volume de déclenchement",
+      "help": "Supprime un volume de déclenchement (ceux qui étaient dedans reçoivent « Fin du chevauchement »).",
+      "example": "Quand un round commence, « Supprimer le volume de déclenchement » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "volume": {
+          "label": "Volume",
+          "help": "Volume : une entité (un élément de la map). Nécessite un câble."
         }
       },
       "out": {
@@ -13825,47 +14849,77 @@
     },
     "vol~is_overlapping": {
       "title": "Chevauche ?",
+      "help": "Cette entité (un joueur, une créature...) est-elle dans le volume de déclenchement en ce moment (et comptée par son filtre) ?",
+      "example": "Quand un round commence, « Chevauche ? » est lu et affiché dans la console du serveur.",
       "in": {
+        "volume": {
+          "label": "Volume",
+          "help": "Volume : une entité (un élément de la map). Nécessite un câble."
+        },
         "ent": {
           "label": "Entité",
           "help": "L'entité. Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Chevauche",
+          "help": "Chevauche : oui ou non."
         }
       }
     },
     "vol~on_begin": {
       "title": "Début du chevauchement",
+      "help": "S'exécute quand quelque chose que son filtre compte entre dans un volume de déclenchement (« Créer un volume de déclenchement »). Nom : uniquement les volumes portant ce nom (vide : n'importe lequel).",
+      "example": "« Début du chevauchement » affiche dans la console du serveur ce qu'il renvoie.",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
         },
+        "volume": {
+          "label": "Volume",
+          "help": "Volume : une entité (un élément de la map)."
+        },
         "who": {
-          "label": "Qui"
+          "label": "Qui",
+          "help": "Qui : une entité (un élément de la map)."
         }
       },
       "params": {
         "name": {
+          "label": "Nom du volume",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         }
       }
     },
     "vol~on_end": {
       "title": "Fin du chevauchement",
+      "help": "S'exécute quand quelque chose quitte un volume de déclenchement (ou que le volume est supprimé, ou que ce quelque chose meurt ou quitte le serveur à l'intérieur). Nom : uniquement les volumes portant ce nom (vide : n'importe lequel).",
+      "example": "« Fin du chevauchement » affiche dans la console du serveur ce qu'il renvoie.",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
         },
+        "volume": {
+          "label": "Volume",
+          "help": "Volume : une entité (un élément de la map)."
+        },
         "who": {
-          "label": "Qui"
+          "label": "Qui",
+          "help": "Qui : une entité (un élément de la map)."
         }
       },
       "params": {
         "name": {
+          "label": "Nom du volume",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         }
       }
     },
     "col~on_touch": {
       "title": "Entité touchée",
+      "help": "S'exécute quand une entité en touche une autre (props, projectiles, PNJ, créatures, joueurs ; pas les murs et sols du monde). Nom : uniquement une entité portant ce nom (vide : n'importe laquelle). Le premier contact par tranche de N secondes pour chaque entité (des joueurs debout sur un prop le toucheraient à chaque frame).",
+      "example": "« Entité touchée » affiche dans la console du serveur ce qu'il renvoie.",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
@@ -13873,24 +14927,37 @@
         "entity": {
           "label": "Entité",
           "help": "L'entité."
+        },
+        "other": {
+          "label": "Autre",
+          "help": "Autre : une entité (un élément de la map)."
         }
       },
       "params": {
         "name": {
+          "label": "Nom de l'entité",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         },
         "secs": {
+          "label": "Seulement le premier contact par (secondes)",
           "help": "Un nombre de 0.1 à 60."
         }
       }
     },
     "col~on_bullet": {
       "title": "Impact de balle",
+      "help": "S'exécute là où un tir arrive : le tireur, la position de l'impact, la normale de la surface, ce qui a été touché (une entité, ou le monde), l'arme et, sur un joueur, où (head, chest...). Au plus une fois par tireur toutes les N secondes (les armes automatiques et les fusils à pompe le submergeraient).",
+      "example": "« Impact de balle » affiche dans la console du serveur ce qu'il renvoie.",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
         },
+        "shooter": {
+          "label": "Tireur",
+          "help": "Tireur : un joueur."
+        },
         "pos": {
+          "label": "Position de l'impact",
           "help": "Position de l'impact : une position ou une direction (X, Y, Z)."
         },
         "normal": {
@@ -13898,6 +14965,7 @@
           "help": "Normale : une position ou une direction (X, Y, Z)."
         },
         "hit": {
+          "label": "Entité touchée",
           "help": "Entité touchée : une entité (un élément de la map)."
         },
         "world": {
@@ -14100,6 +15168,10 @@
         "exec": {
           "help": "Exécute ce nœud."
         },
+        "player": {
+          "label": "Joueur (vide : tout le monde)",
+          "help": "Joueur (vide : tout le monde) : un joueur. Facultatif."
+        },
         "value": {
           "label": "Valeur",
           "help": "La valeur. Facultatif."
@@ -14137,6 +15209,10 @@
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "player": {
+          "label": "Joueur (vide : tout le monde)",
+          "help": "Joueur (vide : tout le monde) : un joueur. Facultatif."
         },
         "value": {
           "label": "Valeur",
@@ -14228,6 +15304,10 @@
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "player": {
+          "label": "Joueur (vide : tout le monde)",
+          "help": "Joueur (vide : tout le monde) : un joueur. Facultatif."
         }
       },
       "out": {
@@ -14347,6 +15427,7 @@
           "help": "Activé ou désactivé."
         },
         "loop": {
+          "label": "En boucle",
           "help": "Activé ou désactivé."
         },
         "length": {
@@ -14404,6 +15485,9 @@
         "then": {
           "help": "Continue une fois terminé."
         },
+        "name": {
+          "label": "Nom de l'entité"
+        },
         "entity": {
           "label": "Entité",
           "help": "L'entité."
@@ -14411,6 +15495,7 @@
       },
       "params": {
         "name": {
+          "label": "Nom de l'entité",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         }
       }
@@ -14480,6 +15565,13 @@
         "then": {
           "help": "Continue une fois terminé."
         }
+      },
+      "params": {
+        "who": {
+          "choices": {
+            "team": "Seulement les coéquipiers"
+          }
+        }
       }
     },
     "player~voice_override": {
@@ -14508,6 +15600,9 @@
         "player": {
           "label": "Joueur",
           "help": "Le joueur. Facultatif."
+        },
+        "from": {
+          "label": "De"
         }
       },
       "out": {
@@ -14597,6 +15692,9 @@
         "player": {
           "label": "Joueur",
           "help": "Le joueur. Nécessite un câble."
+        },
+        "more": {
+          "help": "Le texte. Facultatif."
         }
       },
       "out": {
@@ -14680,6 +15778,7 @@
           "label": "Vitesse"
         },
         "loop": {
+          "label": "En boucle",
           "help": "Activé ou désactivé."
         },
         "stay": {
@@ -14997,6 +16096,7 @@
           "help": "Exécute ce nœud."
         },
         "from": {
+          "label": "De",
           "help": "De : une position ou une direction (X, Y, Z). Nécessite un câble."
         },
         "to": {
@@ -15072,6 +16172,10 @@
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "player": {
+          "label": "Joueur (vide : tout le monde)",
+          "help": "Joueur (vide : tout le monde) : un joueur. Facultatif."
         }
       },
       "out": {
@@ -15085,6 +16189,10 @@
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "player": {
+          "label": "Joueur (vide : tout le monde)",
+          "help": "Joueur (vide : tout le monde) : un joueur. Facultatif."
         }
       },
       "out": {
@@ -15275,6 +16383,9 @@
           "label": "Joueur",
           "help": "Le joueur. Facultatif."
         },
+        "volume": {
+          "label": "Volume"
+        },
         "sound": {
           "label": "Son",
           "help": "Le son. Laisse vide pour utiliser la valeur réglée sur le nœud."
@@ -15296,6 +16407,9 @@
         "sound": {
           "label": "Son",
           "help": "À choisir parmi les éléments de ce mode. Un câble branché sur le pin du même nom est prioritaire."
+        },
+        "volume": {
+          "label": "Volume"
         }
       }
     },
@@ -15313,6 +16427,9 @@
           "label": "À la position",
           "help": "À la position : une position ou une direction (X, Y, Z). Facultatif."
         },
+        "volume": {
+          "label": "Volume"
+        },
         "sound": {
           "label": "Son",
           "help": "Le son. Laisse vide pour utiliser la valeur réglée sur le nœud."
@@ -15327,6 +16444,9 @@
         "sound": {
           "label": "Son",
           "help": "À choisir parmi les éléments de ce mode. Un câble branché sur le pin du même nom est prioritaire."
+        },
+        "volume": {
+          "label": "Volume"
         },
         "falloff": {
           "choices": {
@@ -15341,6 +16461,9 @@
         "exec": {
           "help": "Exécute ce nœud."
         },
+        "volume": {
+          "label": "Volume"
+        },
         "sound": {
           "label": "Son",
           "help": "Le son. Laisse vide pour utiliser la valeur réglée sur le nœud."
@@ -15355,6 +16478,9 @@
         "sound": {
           "label": "Son",
           "help": "À choisir parmi les éléments de ce mode. Un câble branché sur le pin du même nom est prioritaire."
+        },
+        "volume": {
+          "label": "Volume"
         },
         "falloff": {
           "choices": {
@@ -15373,6 +16499,9 @@
           "label": "À la position",
           "help": "À la position : une position ou une direction (X, Y, Z). Facultatif."
         },
+        "volume": {
+          "label": "Volume"
+        },
         "sound": {
           "label": "Son",
           "help": "Le son. Laisse vide pour utiliser la valeur réglée sur le nœud."
@@ -15387,6 +16516,9 @@
         "sound": {
           "label": "Son",
           "help": "À choisir parmi les éléments de ce mode. Un câble branché sur le pin du même nom est prioritaire."
+        },
+        "volume": {
+          "label": "Volume"
         },
         "falloff": {
           "choices": {
@@ -15663,7 +16795,8 @@
       },
       "out": {
         "out": {
-          "label": "Joueurs"
+          "label": "Joueurs",
+          "help": "Joueurs : une liste de joueurs."
         }
       },
       "params": {
@@ -15688,6 +16821,9 @@
         "out": {
           "label": "Joueur",
           "help": "Le joueur."
+        },
+        "dist": {
+          "help": "Distance : un nombre."
         }
       },
       "params": {
@@ -15732,6 +16868,9 @@
         "out": {
           "label": "Entité",
           "help": "L'entité."
+        },
+        "dist": {
+          "help": "Distance : un nombre."
         }
       },
       "params": {
@@ -15746,8 +16885,16 @@
         "a": {
           "label": "A"
         },
+        "a_pos": {
+          "label": "Ou point A",
+          "help": "Ou point A : une position ou une direction (X, Y, Z). Facultatif."
+        },
         "b": {
           "label": "B"
+        },
+        "b_pos": {
+          "label": "Ou point B",
+          "help": "Ou point B : une position ou une direction (X, Y, Z). Facultatif."
         }
       },
       "out": {
@@ -15851,11 +16998,23 @@
     },
     "math~atan2": {
       "title": "Atan2",
+      "in": {
+        "y": {
+          "label": "Y",
+          "help": "Y : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        },
+        "x": {
+          "label": "X",
+          "help": "X : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        }
+      },
       "params": {
         "y": {
+          "label": "Y",
           "help": "Un nombre de -100000 à 100000. Un câble branché sur le pin du même nom est prioritaire."
         },
         "x": {
+          "label": "X",
           "help": "Un nombre de -100000 à 100000. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
@@ -15923,6 +17082,9 @@
         "a": {
           "label": "Texte",
           "help": "Le texte. Nécessite un câble."
+        },
+        "find": {
+          "help": "Chercher : du texte. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -16135,6 +17297,12 @@
           "label": "Nombre"
         }
       },
+      "out": {
+        "out": {
+          "label": "Tableau",
+          "help": "Tableau : une liste du type choisi dans « Contient »."
+        }
+      },
       "params": {
         "of": {
           "label": "Contient",
@@ -16153,10 +17321,12 @@
       "title": "Produit scalaire",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A : une position ou une direction (X, Y, Z). Nécessite un câble."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B : une position ou une direction (X, Y, Z). Nécessite un câble."
         }
       }
     },
@@ -16164,10 +17334,12 @@
       "title": "Produit vectoriel",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A : une position ou une direction (X, Y, Z). Nécessite un câble."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B : une position ou une direction (X, Y, Z). Nécessite un câble."
         }
       }
     },
@@ -16187,9 +17359,16 @@
     },
     "vec~rotate": {
       "title": "Tourner le vecteur",
+      "in": {
+        "a": {
+          "label": "Vecteur",
+          "help": "Vecteur : une position ou une direction (X, Y, Z). Nécessite un câble."
+        }
+      },
       "out": {
         "out": {
-          "label": "Résultat"
+          "label": "Résultat",
+          "help": "Résultat : une position ou une direction (X, Y, Z)."
         }
       }
     },
@@ -16197,10 +17376,12 @@
       "title": "Interpoler des vecteurs",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A : une position ou une direction (X, Y, Z). Nécessite un câble."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B : une position ou une direction (X, Y, Z). Nécessite un câble."
         },
         "alpha": {
           "label": "Alpha",
@@ -16209,7 +17390,8 @@
       },
       "out": {
         "out": {
-          "label": "Résultat"
+          "label": "Résultat",
+          "help": "Résultat : une position ou une direction (X, Y, Z)."
         }
       },
       "params": {
@@ -16220,12 +17402,18 @@
       }
     },
     "vec~to_angles": {
-      "title": "Direction en angles"
+      "title": "Direction en angles",
+      "out": {
+        "out": {
+          "help": "Angles : des angles en degrés (pitch, yaw, roll)."
+        }
+      }
     },
     "vec~forward": {
       "title": "Angles en vecteur avant",
       "out": {
         "out": {
+          "label": "Direction",
           "help": "Direction : une position ou une direction (X, Y, Z)."
         }
       }
@@ -16316,6 +17504,7 @@
       },
       "out": {
         "out": {
+          "label": "Direction",
           "help": "Direction : une position ou une direction (X, Y, Z)."
         }
       }
@@ -16359,6 +17548,7 @@
           "help": "Activé ou désactivé."
         },
         "loop": {
+          "label": "En boucle",
           "help": "Activé ou désactivé."
         }
       }
@@ -16586,6 +17776,10 @@
         "found": {
           "label": "Trouvé",
           "help": "Trouvé : oui ou non."
+        },
+        "out": {
+          "label": "Position",
+          "help": "La position."
         }
       }
     },
