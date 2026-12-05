@@ -240,9 +240,9 @@
     "players": "ойыншылар, мысалы 9/16"
   },
   "labels": {
-    "moveMapUp": "{{map}} жоғары жылжыту",
-    "moveMapDown": "{{map}} төмен жылжыту",
-    "removeMap": "{{map}} алып тастау",
+    "moveMapUp": "Жоғары жылжыту: {{map}}",
+    "moveMapDown": "Төмен жылжыту: {{map}}",
+    "removeMap": "Алып тастау: {{map}}",
     "message": "{{number}}-хабар"
   },
   "units": {
