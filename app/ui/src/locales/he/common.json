@@ -47,7 +47,7 @@
   "keys": "מקשים",
   "list": "רשימה",
   "loading": "טעינה",
-  "lookAgain": "לבדוק שוב",
+  "lookAgain": "בדיקה חוזרת",
   "makeSprite": "יצירת ספרייט",
   "mayTakeMinutes": "זה עשוי לקחת כמה דקות.",
   "more": "עוד",
@@ -67,7 +67,7 @@
     "text": "ייתכן ש־Loner-Strike התעדכנה מאז שהדף נפתח, או שהחיבור נותק."
   },
   "pickedHint": "הרמז שנבחר",
-  "playedLately": "שוחקו לאחרונה",
+  "playedLately": "שיחקת לאחרונה",
   "preview": "תצוגה מקדימה",
   "reading": "קריאה…",
   "readingBothVersions": "קריאת שתי הגרסאות…",
@@ -136,7 +136,7 @@
     "minSec": "{{min}} דק' {{sec}} שנ'",
     "hMin": "{{h}} שע' {{min}} דק'",
     "hAgo": "לפני {{n}} שע'",
-    "dAgo": "לפני {{n}} ימים",
+    "dAgo": "לפני {{n}} י'",
     "h": "{{n}} שע'"
   },
   "keyNames": {

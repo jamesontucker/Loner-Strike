@@ -3,7 +3,7 @@
     "justNow": "הרגע",
     "min": "לפני {{count}} דק'",
     "h": "לפני {{count}} שע'",
-    "d": "לפני {{count}} ימים"
+    "d": "לפני {{count}} י'"
   },
   "serverBrowser": {
     "lookingForGamesOnYour": "חיפוש משחקים ברשת שלך…",

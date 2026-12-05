@@ -23,7 +23,7 @@
     "notInYourGame": "לא במשחק שלך",
     "conditionZero": "Condition Zero",
     "cs16": "CS 1.6",
-    "isAConditionZeroMap": "{{map}} היא מפה של Condition Zero. בדרך כלל היא עובדת ב־CS 1.6, אבל כדאי לבדוק שהיא נטענת.",
+    "isAConditionZeroMap": "המפה {{map}} היא מפה של Condition Zero. בדרך כלל היא עובדת ב־CS 1.6, אבל כדאי לבדוק שהיא נטענת.",
     "copy": "העתקה",
     "close": "סגירה",
     "copyToServers_one": "העתקה לשרת אחד",
@@ -60,7 +60,7 @@
     "playersDownloadEachMapThe": "שחקנים מורידים כל מפה בפעם הראשונה שמשחקים בה. אוספים גדולים יורדים לאט, אלא אם יש לשרת הורדות מהירות (\"סבב ותוספות > הורדות מהירות\")."
   },
   "cats": {
-    "recentlyPlayed": "שוחקו לאחרונה",
+    "recentlyPlayed": "שיחקת לאחרונה",
     "bombDefusal": "נטרול פצצה",
     "hostageRescue": "חילוץ בני ערובה",
     "jailbreak": "Jailbreak",

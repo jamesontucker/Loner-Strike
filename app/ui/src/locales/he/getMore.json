@@ -118,8 +118,8 @@
   "mapCount_two": "{{count}} מפות",
   "mapCount_other": "{{count}} מפות",
   "addedOn": " · נוסף ב־{{date}}",
-  "nameOn": "{{name}} פועל",
-  "nameOff": "{{name}} כבוי",
+  "nameOn": "פועל: {{name}}",
+  "nameOff": "כבוי: {{name}}",
   "section": {
     "maps": {
       "name": "מפות",

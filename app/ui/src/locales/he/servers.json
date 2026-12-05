@@ -22,7 +22,7 @@
     "updatesWaitingTheirTurnAnother": "עדכונים מחכים לתורם: כרגע מותקנים העדכונים של שרת אחר.",
     "updatesWaiting": "עדכונים ממתינים: {{what}}. ",
     "automaticUpdatesAreOffFor": "עדכונים אוטומטיים כבויים לשרת הזה.",
-    "theyDidntGoInBy": "הם לא הותקנו לבד אחרי 3 ניסיונות, ולכן הם מחכים ל\"עדכון\" עכשיו.",
+    "theyDidntGoInBy": "הם לא הותקנו לבד אחרי 3 ניסיונות, ולכן הם מחכים ללחיצה על \"עדכון עכשיו\".",
     "theyGoInByThemselves": "הם מותקנים לבד כשאף אחד לא משחק.",
     "uploadsOtherThanItsSettings": " העלאות (חוץ מההגדרות שלו) מחכות עד שהעדכון שלו יותקן.",
     "updateNow": "עדכון עכשיו",
@@ -37,7 +37,7 @@
     "updatesAfterTheOneGoing": "השרת {{name}} יתעדכן אחרי זה שמתעדכן עכשיו",
     "updating": "עדכון {{name}}",
     "updatingBusy": "עדכון {{name}}…",
-    "playingUnknown": "Loner-Strike לא יודע מי משחק בשרת {{name}}. לעדכן אותו עכשיו בכל זאת? הוא ייעצר ויעלה שוב, כך שהשחקנים יתנתקו לכמה דקות. אחרת הוא יתעדכן לבד אחרי שהם יעזבו.",
+    "playingUnknown": "Loner-Strike לא יודעת מי משחק בשרת {{name}}. לעדכן אותו עכשיו בכל זאת? הוא ייעצר ויעלה שוב, כך שהשחקנים יתנתקו לכמה דקות. אחרת הוא יתעדכן לבד אחרי שהם יעזבו.",
     "playing_one": "שחקן אחד משחק בשרת {{name}}. לעדכן אותו עכשיו בכל זאת? הוא ייעצר ויעלה שוב, כך שהשחקן יתנתק לכמה דקות. אחרת הוא יתעדכן לבד אחרי שהשחקן יעזוב.",
     "playing_two": "{{count}} שחקנים משחקים בשרת {{name}}. לעדכן אותו עכשיו בכל זאת? הוא ייעצר ויעלה שוב, כך שהם יתנתקו לכמה דקות. אחרת הוא יתעדכן לבד אחרי שהם יעזבו.",
     "playing_other": "{{count}} שחקנים משחקים בשרת {{name}}. לעדכן אותו עכשיו בכל זאת? הוא ייעצר ויעלה שוב, כך שהם יתנתקו לכמה דקות. אחרת הוא יתעדכן לבד אחרי שהם יעזבו."
@@ -63,7 +63,7 @@
     "couldntLoadYourServers": "לא ניתן לטעון את השרתים שלך.",
     "noServersOfYourOwn": "עוד אין לך שרתים משלך",
     "noServersYet": "עוד אין שרתים",
-    "yourOwnGameAlreadyHosts": "המשחק שלך כבר מארח משחקים בשבילך ובשביל חברים (ראו \"משחק עם חברים\"). שרת ייעודי מתאים כשרוצים שרת שממשיך לרוץ גם כשלא משחקים. Loner-Strike מוריד את השרת החינמי של Valve (בערך 1 GB), מגדיר אותו ומריץ אותו בשבילך.",
+    "yourOwnGameAlreadyHosts": "המשחק שלך כבר מארח משחקים בשבילך ובשביל חברים (ראו \"משחק עם חברים\"). שרת ייעודי מתאים כשרוצים שרת שממשיך לרוץ גם כשלא משחקים. Loner-Strike מורידה את השרת החינמי של Valve (בערך 1 GB), מגדירה אותו ומריצה אותו בשבילך.",
     "makeOneFromTheComputer": " אפשר ליצור שרת מהמחשב שמריץ את Loner-Strike.",
     "addASharedServer": "הוספת שרת משותף",
     "serversHaveLonerStrikeUpdates_one": "לשרת אחד יש עדכוני Loner-Strike שממתינים. הוא יקבל אותם לבד כשאף אחד לא ישחק בו.",
@@ -76,9 +76,9 @@
     "on": "ב־{{serverHost}}",
     "at": "בכתובת {{serverAddress}}",
     "port": "פורט {{port}}",
-    "addedFromYourOwnFolder": " · נוסף מתיקייה שלך",
-    "theDailyRestartOnlyHappens": "ההפעלה מחדש היומית קורית רק כש־Loner-Strike פתוח במחשב הזה.",
-    "theDailyRestartOnlyHappensRemote": "ההפעלה מחדש היומית קורית רק כש־Loner-Strike פתוח במחשב שמריץ אותו.",
+    "addedFromYourOwnFolder": " · נוסף מהתיקייה שלך",
+    "theDailyRestartOnlyHappens": "ההפעלה מחדש היומית קורית רק כש־Loner-Strike פתוחה במחשב הזה.",
+    "theDailyRestartOnlyHappensRemote": "ההפעלה מחדש היומית קורית רק כש־Loner-Strike פתוחה במחשב שמריץ אותו.",
     "isReady": "השרת {{name}} מוכן",
     "settingUpStoppedItSays": "ההגדרה של {{name}} נעצרה. הסיבה כתובה למטה.",
     "tryAgain": "לנסות שוב",
@@ -136,11 +136,11 @@
     "valvesServerFilesAreUp": "קובצי השרת של Valve מעודכנים",
     "startIn": "מצב התחלה",
     "modeTheServerStartsIn": "המצב שהשרת עולה בו",
-    "reinstallLonerStrikeAndIts": "להתקין מחדש את Loner-Strike והמודים שלו ב־{{name}}? ההגדרות, האדמינים והמפות נשארים.",
+    "reinstallLonerStrikeAndIts": "להתקין מחדש את Loner-Strike והמודים שלה ב־{{name}}? ההגדרות, האדמינים והמפות נשארים.",
     "reinstall": "התקנה מחדש",
     "reinstallingLonerStrikeOn": "התקנה מחדש של Loner-Strike ב־{{name}}…",
-    "reinstallingLonerStrikeAndIts": "התקנה מחדש של Loner-Strike והמודים שלו…",
-    "lonerStrikeAndItsMods": "Loner-Strike והמודים שלו הותקנו מחדש ב־{{name}}",
+    "reinstallingLonerStrikeAndIts": "התקנה מחדש של Loner-Strike והמודים שלה…",
+    "lonerStrikeAndItsMods": "Loner-Strike והמודים שלה הותקנו מחדש ב־{{name}}",
     "allServers": "כל השרתים",
     "cantReachThisSharedServer": "אין כרגע חיבור לשרת המשותף הזה. {{why}}",
     "linuxServer": "שרת Linux",
@@ -196,7 +196,7 @@
     "addLonerStrikeToThis": "להוסיף את Loner-Strike לשרת הזה? זה מתקין Metamod-P, AMX Mod X, ReGameDLL ואת \"תפריט המצבים\". כל קובץ שמוחלף מגובה, והסרה ב\"מודים\" מחזירה אותם.",
     "addLonerStrike": "הוספת Loner-Strike",
     "addingLonerStrike": "הוספת Loner-Strike…",
-    "lonerStrikeIsOnThe": "Loner-Strike נמצא בשרת",
+    "lonerStrikeIsOnThe": "Loner-Strike נמצאת בשרת",
     "addingLonerStrikeStoppedThe": "הוספת Loner-Strike נעצרה. הסרגל מראה למה.",
     "thisServerDoesntHaveLoner": "בשרת הזה עוד אין Loner-Strike, ולכן כאן אפשר רק להפעיל אותו, לעצור אותו ולנהל אדמינים. כדי לקבל מצבים, בוטים וכל השאר, יש להוסיף את Loner-Strike.",
     "adding": "הוספה…",
@@ -277,7 +277,7 @@
     "itUpdatesOnlyWhenYou": "הוא מתעדכן רק בלחיצה על \"עדכון עכשיו\"",
     "saving": "שמירה…",
     "updates": "עדכונים",
-    "itsLonerStrikePluginsAnd": "הפלאגינים של Loner-Strike ומוח הבוטים שלו מעודכנים.",
+    "itsLonerStrikePluginsAnd": "הפלאגינים של Loner-Strike ומוח הבוטים שלה מעודכנים.",
     "updateByItselfWhenNobodys": "עדכון לבד כשאף אחד לא משחק<span>אחרי עדכון Loner-Strike, השרת הזה מקבל את הפלאגינים ומוח הבוטים החדשים ברגע שהוא ריק (בוטים לא נחשבים). כבוי: רק בלחיצה על \"עדכון עכשיו\"</span>",
     "updateByItselfWhenNobodys2": "עדכון לבד כשאף אחד לא משחק",
     "updateValvesServerFiles": "עדכון קובצי השרת של Valve",
@@ -339,9 +339,9 @@
     "fixingItOnTheMachine": "תיקון במכונה…",
     "securityAndHealth": "אבטחה ותקינות",
     "checkAgain": "בדיקה חוזרת",
-    "isRestartingItsCheckedAgain": "{{host}} עולה מחדש. הבדיקה תחזור בעוד שתי דקות, או אפשר ללחוץ על \"בדיקה חוזרת\" כשהיא חוזרת.",
+    "isRestartingItsCheckedAgain": "{{host}} עולה מחדש. הבדיקה תרוץ שוב בעוד שתי דקות, או אפשר ללחוץ על \"בדיקה חוזרת\" כשהמכונה תעלה.",
     "checkingTheMachine": "בדיקת המכונה…",
-    "everythingLonerStrikeChecksLooks": "כל מה ש־Loner-Strike בודק נראה תקין.",
+    "everythingLonerStrikeChecksLooks": "כל מה ש־Loner-Strike בודקת נראה תקין.",
     "good": "תקין",
     "needsALook": "כדאי לבדוק",
     "cleaningUp": "ניקוי…",
@@ -353,7 +353,7 @@
   "maintenance": {
     "repairOrRemove": "תיקון או הסרה",
     "itsLonerStrikeUpdatesAre": "עדכוני ה־Loner-Strike שלו מותקנים עכשיו.",
-    "reinstallLonerStrikeAndIts": "התקנה מחדש של Loner-Strike והמודים שלו",
+    "reinstallLonerStrikeAndIts": "התקנה מחדש של Loner-Strike והמודים שלה",
     "reinstall": "התקנה מחדש",
     "reinstalling": "התקנה מחדש…",
     "tryRepairInTheMods": "קודם כדאי לנסות \"תיקון\" בלשונית <TabLink>מודים</TabLink>. מוחק את כל מה שבתיקייה שלו ב־{{host}} (הגדרות, אדמינים, באנים, סטטיסטיקות ומפות שנוספו) ומגדיר אותו מחדש כמו כשיצרת אותו. לשרת שלא עולה או שבור מאוד. לוקח 5 עד 15 דקות.",
@@ -404,8 +404,8 @@
     "sameModesSettingsAdminsAnd": "אותם מצבים, הגדרות, אדמינים ומפות כמו במשחק שלך",
     "copyThisServersSetup": "העתקת ההגדרה של השרת הזה",
     "theBasicsClassicDeathmatchKnife": "הבסיס: קלאסי, Deathmatch, סכינים, Surf ושאר המצבים המובנים",
-    "settingUpOnItTakes": "הגדרה ב־{{host}}. זה לוקח 5 עד 15 דקות. יש להשאיר את Loner-Strike פתוח עד שזה יסתיים.",
-    "settingUpTheServerIt": "הגדרת השרת. זה לוקח כמה דקות. יש להשאיר את Loner-Strike פתוח עד שזה יסתיים.",
+    "settingUpOnItTakes": "הגדרה ב־{{host}}. זה לוקח 5 עד 15 דקות. יש להשאיר את Loner-Strike פתוחה עד שזה יסתיים.",
+    "settingUpTheServerIt": "הגדרת השרת. זה לוקח כמה דקות. יש להשאיר את Loner-Strike פתוחה עד שזה יסתיים.",
     "startingTheSetupOn": "התחלת ההגדרה ב־{{host}}…",
     "startingTheServerSetup": "התחלת הגדרת השרת…",
     "checkTheMachineFirst": "קודם צריך לבדוק את המכונה.",
@@ -414,7 +414,7 @@
     "giveItAName": "צריך לתת שם.",
     "newServer": "שרת חדש",
     "whereItRuns": "איפה הוא רץ",
-    "thisComputerALinuxServer": "המחשב הזה: השרת רץ כל עוד Loner-Strike פתוח, או גם אחרי היציאה אם מפעילים את \"להמשיך לרוץ אחרי סגירת Loner-Strike\" בלשונית \"סקירה\" שלו. שרת Linux הוא מכונה ששוכרים (VPS, כמו השכבה החינמית של Oracle) שמריצה אותו כל הזמן; האפליקציה מגדירה אותו דרך SSH עם המפתח שלך.",
+    "thisComputerALinuxServer": "המחשב הזה: השרת רץ כל עוד Loner-Strike פתוחה, או גם אחרי היציאה אם מפעילים את \"להמשיך לרוץ אחרי סגירת Loner-Strike\" בלשונית \"סקירה\" שלו. שרת Linux הוא מכונה ששוכרים (VPS, כמו השכבה החינמית של Oracle) שמריצה אותו כל הזמן; האפליקציה מגדירה אותו דרך SSH עם המפתח שלך.",
     "thisComputer": "המחשב הזה",
     "aLinuxServerVps": "שרת Linux (VPS)",
     "dontHaveAMachineOr": "עוד אין לך מכונה או מפתח SSH? <button>למדריך</button>",
@@ -448,7 +448,7 @@
     "likeFridayNightFrags": "למשל פראגים של שישי בערב",
     "shownInTheServerBrowser": "מוצג ברשימת השרתים ובמסך הפתיחה.",
     "game": "משחק",
-    "setItUpLike": "להגדיר כמו",
+    "setItUpLike": "הגדרה לפי",
     "whatTheNewServerStarts": "עם מה השרת החדש מתחיל. אפשר להוסיף או להסיר מצבים אחר כך בלשונית \"מודים\" שלו.",
     "youCanChangeItLater": "{{note}}. אפשר לשנות את זה אחר כך.",
     "friendsOutsideYourHomeNetwork": " חברים מחוץ לרשת הביתית שלך צריכים דרך להיכנס: אחרי שהשרת נוצר, אפשר להפעיל \"ישיר\" בלשונית \"מי יכול להצטרף\" שלו, או לפתוח את הפורט שלו בראוטר.",
@@ -472,7 +472,7 @@
     "added": "נוסף",
     "addingTheServer": "הוספת השרת…",
     "addAServerYouAlready": "הוספת שרת שכבר רץ אצלך",
-    "pickTheFolderWithHlds": "יש לבחור את התיקייה שבה נמצא hlds.exe. שום דבר לא מועבר או נמחק. Loner-Strike מביא:",
+    "pickTheFolderWithHlds": "יש לבחור את התיקייה שבה נמצא hlds.exe. שום דבר לא מועבר או נמחק. Loner-Strike מביאה:",
     "theServersNameAndPassword": "את השם והסיסמה של השרת מ־server.cfg",
     "adminsAndVipsListedBy": "אדמינים ו־VIP שמופיעים לפי SteamID ב־users.ini. הם עוברים לעמוד \"אדמינים\"; השורות הישנות נשארות בקובץ כהערות.",
     "bansMapsAndYourPlugins": "באנים, מפות והפלאגינים שלך נשארים כמו שהם",
@@ -497,7 +497,7 @@
     "letTheRightPeopleIn": "להכניס את האנשים הנכונים",
     "thisNetworkOnlyYourWi": "אותה רשת: רק ה־Wi-Fi או ה־LAN שלך. כל מי שיש לו את הכתובת: חברים ששלחת להם אותה. רשום ב־Steam: כל אחד, וזה מציג את כתובת השרת בפומבי (לשרת במחשב שלך, זו הכתובת של הבית).",
     "friendsOutsideYourNetworkNeed": "חברים מחוץ לרשת שלך צריכים דרך להיכנס: להעביר את פורט ה־UDP של השרת בראוטר, או שכולם ישחקו ב־LAN וירטואלי (ZeroTier, Radmin VPN, Tailscale). פרטים בלשונית \"מי יכול להצטרף\" של השרת.",
-    "onWindowsAllowLonerStrike": "ב־Windows, לאשר ל־Loner-Strike ולשרת לעבור דרך חומת האש כשהיא שואלת, אחרת אנשים לא יוכלו להתחבר. נלחץ \"ביטול\"? \"אבטחת Windows › התרת אפליקציה דרך חומת האש › hlds.exe\": לסמן \"פרטי\" ו\"ציבורי\".",
+    "onWindowsAllowLonerStrike": "ב־Windows, לאשר ל־Loner-Strike ולשרת לעבור דרך חומת האש כשהיא שואלת, אחרת אנשים לא יוכלו להתחבר. לחצת על \"ביטול\"? \"אבטחת Windows › התרת אפליקציה דרך חומת האש › hlds.exe\": לסמן \"פרטי\" ו\"ציבורי\".",
     "shareTheWorkSharedControl": "לחלק את העבודה (שליטה משותפת)",
     "inviteOnlyPeopleYouTrust": "להזמין רק אנשים שסומכים עליהם, ולהתחיל אותם כמודרטורים: קיק, השתקה, באנים קצרים והחלפת מפה מספיקים לרוב הערבים.",
     "makeSomeoneAnAdminWhen": "לתת למישהו תפקיד אדמין כשצריך לשנות הגדרות, מצבים, מפות והפעלות מחדש. \"מי יכול להצטרף\", סיסמאות, המכונה ומחיקה נשארים אצלך.",
@@ -507,7 +507,7 @@
     "backUpAServerBefore": "לגבות שרת לפני שינויים גדולים (\"תקינות\", \"גיבוי השרת הזה\"), ולשמור עותק במקום אחר. \"הגדרות\", \"גיבוי ושחזור\" שומר הכול בבת אחת.",
     "botsCostCpuOnA": "בוטים עולים מעבד: במכונה קטנה, פחות בוטים או בלי בוטים כשאף אחד לא משחק (\"בוטים משחקים בשרת ריק\").",
     "aDailyRestartKeepsA": "הפעלה מחדש יומית שומרת על שרת שרץ הרבה זמן רענן (\"תקינות\", \"הפעלה מחדש יומית\").",
-    "dontGiveEveryoneAdminA": "לא לתת אדמין לכולם: כמה אנשים אמינים עם התפקיד הנכון עדיפים על המון עם כל הכוח."
+    "dontGiveEveryoneAdminA": "לא לתת אדמין לכולם: כמה אנשים אמינים עם התפקיד הנכון עדיפים על המון אנשים עם כל ההרשאות."
   },
   "whereToHost": {
     "whereToHost": "איפה לארח",
@@ -515,15 +515,15 @@
     "whereToHost2": "איפה לארח",
     "whatYouDo": "מה עושים:",
     "howBigAServerYou": "כמה גדול השרת צריך להיות",
-    "theGameUsesOneCore": "המשחק משתמש בליבה אחת, אז ליבה מהירה עדיפה על הרבה ליבות. בוטים עולים מעבד; שרת מלא בבוטים צריך את החבילה הגדולה יותר. כל שחקן משתמש בבערך 25 KB/s. דיסק: בערך 2 GB ועוד המפות שלך. צריך כתובת IPv4 ציבורית (שרתים עם IPv6 בלבד לא עובדים). אחסון אתרים משותף לא יכול להריץ שרתי משחק.",
+    "theGameUsesOneCore": "המשחק משתמש בליבה אחת, אז ליבה מהירה עדיפה על הרבה ליבות. בוטים עולים מעבד; שרת מלא בבוטים צריך את החבילה הגדולה יותר. כל שחקן משתמש בכ־25 KB/s. דיסק: בערך 2 GB ועוד המפות שלך. צריך כתובת IPv4 ציבורית (שרתים עם IPv6 בלבד לא עובדים). אחסון אתרים משותף לא יכול להריץ שרתי משחק.",
     "portsUdpServersOnThis": "פורטים (UDP): שרתים במחשב הזה או במחשב בבית משתמשים ב־27016 ומעלה, כי המשחק שלך תופס את 27015. שרת Linux (VPS) משתמש ב־27015 עד 27019, אחד לכל שרת, וב־27020 ל־HLTV."
   },
   "crashBadge": {
     "crashProneModule": "מודול שגורם לקריסות",
     "seeHealthForTheDetails": "פרטים ב\"תקינות\"",
-    "crashes_one": "קריסה אחת ב־24 ש'",
-    "crashes_two": "{{count}} קריסות ב־24 ש'",
-    "crashes_other": "{{count}} קריסות ב־24 ש'"
+    "crashes_one": "קריסה אחת ב־24 שע'",
+    "crashes_two": "{{count}} קריסות ב־24 שע'",
+    "crashes_other": "{{count}} קריסות ב־24 שע'"
   },
   "crashRow": {
     "atAStopNotCounted": "בזמן עצירה: לא נספר.",
@@ -556,8 +556,8 @@
     "webhookUrlForTheChannel": "כתובת webhook של הערוץ שהקריסות נשלחות אליו",
     "webhookUrlForCrashes": "כתובת webhook לקריסות",
     "link": "קישור",
-    "newCrashesLinked": "קריסות חדשות נשלחות לערוץ ה־Discord המקושר כל עוד Loner-Strike רץ.",
-    "newCrashesStatus": "קריסות חדשות נשלחות לערוץ הסטטוס של השרת ב־Discord כל עוד Loner-Strike רץ.",
+    "newCrashesLinked": "קריסות חדשות נשלחות לערוץ ה־Discord המקושר כל עוד Loner-Strike רצה.",
+    "newCrashesStatus": "קריסות חדשות נשלחות לערוץ הסטטוס של השרת ב־Discord כל עוד Loner-Strike רצה.",
     "inLast24h": "{{recent}} ב־24 השעות האחרונות, {{total}} נרשמו בסך הכול.",
     "inLast24hBrain": "{{recent}} ב־24 השעות האחרונות, {{total}} נרשמו בסך הכול (מלוג הקריסות של מוח הבוטים)."
   },
@@ -571,7 +571,7 @@
     "copied": "הועתק",
     "couldntCopySelectTheText": "לא ניתן להעתיק. אפשר לסמן את הטקסט במקום.",
     "lonerStrikesMirror": "המראה של Loner-Strike",
-    "forLonerStrikesOwnServers": "לשרתים של Loner-Strike עצמו: שחקנים מורידים את הקבצים המותאמים של השרת הזה מ־",
+    "forLonerStrikesOwnServers": "לשרתים של Loner-Strike עצמה: שחקנים מורידים את הקבצים המותאמים של השרת הזה מ־",
     "onCloudflarePrepareTheFiles": ", ב־Cloudflare. יש להכין את הקבצים, להעלות אותם עם הסקריפט ב־Mac הזה, ואז לבדוק.",
     "stopUsingTheMirror": "הפסקת השימוש במראה",
     "useTheMirror": "שימוש במראה",
@@ -630,13 +630,13 @@
     "setupDidntFinish": "ההגדרה לא הסתיימה",
     "checking": "בדיקה…",
     "running": "רץ",
-    "stopped": "עצור"
+    "stopped": "כבוי"
   },
   "failedOnComputer": {
     "tryingAgainRebuildingAndDeleting": "ניסיון חוזר, בנייה מחדש ומחיקה נעשים במחשב שמריץ את Loner-Strike."
   },
   "runsWhile": {
-    "aServerOnThisComputer": "שרת במחשב הזה רץ כל עוד Loner-Strike פתוח, או גם אחרי היציאה אם מפעילים את \"להמשיך לרוץ אחרי סגירת Loner-Strike\" בלשונית \"סקירה\" שלו."
+    "aServerOnThisComputer": "שרת במחשב הזה רץ כל עוד Loner-Strike פתוחה, או גם אחרי היציאה אם מפעילים את \"להמשיך לרוץ אחרי סגירת Loner-Strike\" בלשונית \"סקירה\" שלו."
   },
   "publicAddressInfo": {
     "aDomainNameThatPoints": "שם דומיין שמצביע על השרת הזה. האפליקציה מציגה אותו במקום ה־IP: בהזמנות, בכתובת ה־HLTV ובקישורי ההצטרפות. יש להפנות את השם ל־IP של השרת אצל ספק ה־DNS שלך; ב־Cloudflare, להגדיר אותו כ־DNS only (ענן אפור), כי התעבורה של המשחק לא יכולה לעבור דרך ה־proxy שלו."
@@ -686,11 +686,11 @@
     "aiVoice": "AI וקול"
   },
   "hosts": {
-    "makeAServerHereFriends": "ליצור כאן שרת. הוא רץ כל עוד Loner-Strike פתוח, או גם אחרי היציאה אם מפעילים את \"להמשיך לרוץ אחרי סגירת Loner-Strike\" בלשונית \"סקירה\" שלו. חברים מחוץ לרשת שלך נכנסים דרך \"ישיר\", playit.gg או LAN וירטואלי (ראו \"משחק עם חברים\").",
+    "makeAServerHereFriends": "ליצור כאן שרת. הוא רץ כל עוד Loner-Strike פתוחה, או גם אחרי היציאה אם מפעילים את \"להמשיך לרוץ אחרי סגירת Loner-Strike\" בלשונית \"סקירה\" שלו. חברים מחוץ לרשת שלך נכנסים דרך \"ישיר\", playit.gg או LAN וירטואלי (ראו \"משחק עם חברים\").",
     "nothingExtra": "שום דבר נוסף.",
     "anOldWindowsPcOr": "מחשב Windows ישן או לפטופ שנשאר דלוק. להתקין עליו את Loner-Strike ואת Steam עם Counter-Strike, ואז ליצור שם את השרת.",
     "leaveItOnAndOpen": "להשאיר אותו דלוק, ולפתוח את פורט ה־UDP של השרת בראוטר (27016 לשרת הראשון), או להשתמש ב\"ישיר\".",
-    "oracleCloudsAlwaysFreeTier": "השכבה Always Free של Oracle Cloud כוללת שני שרתי AMD קטנים, מספיק לבערך 10 שחקנים עם כמה בוטים. לבחור את ה־AMD: שרתי ה־Arm החינמיים לא יכולים להריץ את המשחק. AWS ו־Azure נותנים שרת קטן בחינם ל־12 חודשים. השכבה החינמית של Google מאפשרת מעט מדי תעבורה.",
+    "oracleCloudsAlwaysFreeTier": "השכבה Always Free של Oracle Cloud כוללת שני שרתי AMD קטנים, מספיק לכ־10 שחקנים עם כמה בוטים. לבחור את ה־AMD: שרתי ה־Arm החינמיים לא יכולים להריץ את המשחק. AWS ו־Azure נותנים שרת קטן בחינם ל־12 חודשים. השכבה החינמית של Google מאפשרת מעט מדי תעבורה.",
     "signUpACardIs": "להירשם (צריך כרטיס אשראי), ליצור שרת Ubuntu של AMD עם IP ציבורי, לפתוח את פורטי UDP 27015-27020 בחומת האש שלו, ואז להוסיף אותו כאן: \"שרת חדש\", \"שרת Linux (VPS)\".",
     "hetznerDigitaloceanVultrAndOvh": "Hetzner, DigitalOcean, Vultr ו־OVH כולם עובדים; OVH כולל הגנת DDoS. לבחור חבילה עם כתובת IPv4 ומעבד x86 (AMD או Intel), לא Arm.",
     "buyAnUbuntuPlanOpen": "לקנות חבילת Ubuntu, לפתוח את פורטי UDP 27015-27020 בחומת האש שלה, ואז להוסיף אותה כאן: \"שרת חדש\", \"שרת Linux (VPS)\".",
@@ -702,20 +702,20 @@
     "rentedServer": "שרת שכור (VPS)"
   },
   "hookHowto": {
-    "inDiscordOpenTheChannels": "ב־Discord, לפתוח את הגדרות הערוץ (\"עריכת ערוץ\"), ואז \"שילובים\", ואז \"Webhooks\". ליצור webhook חדש וללחוץ על \"העתקת כתובת URL של Webhook\"."
+    "inDiscordOpenTheChannels": "ב־Discord, לפתוח את הגדרות הערוץ (\"Edit Channel\"), ואז \"Integrations\", ואז \"Webhooks\". ליצור webhook חדש וללחוץ על \"Copy Webhook URL\"."
   },
   "busy": {
     "wiping": "מחיקת {{name}}…",
     "wrongArch": "המכונה הזו היא {{arch}}. שרת Counter-Strike רץ רק על מכונות x86 (AMD או Intel)."
   },
   "upMin": "פועל {{min}} דק'",
-  "upHMin": "פועל {{h}} ש' {{min}} דק'",
+  "upHMin": "פועל {{h}} שע' {{min}} דק'",
   "sectionsOf": "חלקים של {{name}}",
   "portNumber": "פורט {{port}}",
   "security": {
     "passwords": {
       "label": "התחברות SSH עם מפתח בלבד",
-      "why": "התחברות עם סיסמה פעילה, כך שכל אחד באינטרנט יכול להמשיך לנחש. Loner-Strike משתמש במפתח שלך, ולכן בטוח לכבות סיסמאות."
+      "why": "התחברות עם סיסמה פעילה, כך שכל אחד באינטרנט יכול להמשיך לנחש. Loner-Strike משתמשת במפתח שלך, ולכן בטוח לכבות סיסמאות."
     },
     "user": {
       "label": "לא רץ כ־root",
@@ -723,7 +723,7 @@
     },
     "rcon": {
       "label": "RCON סגור לאינטרנט",
-      "why": "כל אחד יכול לנסות את סיסמת הקונסולה מהאינטרנט. רק המכונה הזו צריכה אותה (Loner-Strike מגיע אליה דרך SSH).",
+      "why": "כל אחד יכול לנסות את סיסמת הקונסולה מהאינטרנט. רק המכונה הזו צריכה אותה (Loner-Strike מגיעה אליה דרך SSH).",
       "whyShared": "נשאר פתוח כי עוד שרת משחק רץ על המכונה הזו, וייתכן שהבעלים שלו מנהלים אותו עם RCON מרחוק (HLSW או פאנל ווב). סגירה חלה על כל שרתי המשחק כאן (UDP 27015-27020): השרתים של Loner-Strike לא צריכים שזה יהיה פתוח."
     },
     "updates": {
@@ -750,7 +750,7 @@
     },
     "logs": {
       "label": "לוגים בשליטה",
-      "why": "שום דבר לא מקצץ את הלוגים של השרת, כך שהם גדלים עד שהדיסק מתמלא. Loner-Strike יכול לקצץ אותם פעם ביום."
+      "why": "שום דבר לא מקצץ את הלוגים של השרת, כך שהם גדלים עד שהדיסק מתמלא. Loner-Strike יכולה לקצץ אותם פעם ביום."
     }
   }
 }

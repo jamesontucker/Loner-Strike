@@ -44,7 +44,7 @@
     "kD": "K/D",
     "hs": "HS",
     "acc": "Acc.",
-    "played": "שוחק",
+    "played": "זמן משחק",
     "showMoreLeft_one": "עוד (נשאר אחד)",
     "showMoreLeft_two": "עוד (נשארו {{count}})",
     "showMoreLeft_other": "עוד (נשארו {{count}})",
@@ -178,7 +178,7 @@
     "linkYourSteamAccountTo": "קישור חשבון ה־Steam שלך ל־Discord",
     "onAnyLonerStrikeServer": "בכל שרת Loner-Strike, כותבים <b>/link</b> בצ'אט המשחק. מקבלים קוד כמו <code>ABCD-EFGH</code>, בתוקף ל־10 דקות.",
     "inTheDiscord": "בשרת <link>ה־Discord של Loner-Strike</link>, מקלידים <code>/link code:ABCD-EFGH</code> בכל ערוץ (לא בהודעה פרטית לבוט). רק לך תוצג התשובה.",
-    "thatTiesYourDiscordAccount": "זה מקשר את חשבון ה־Discord שלך ל־SteamID שלך, אחד לאחד. VIP תומך ובקשה לנהל שרת צריכים את זה. <code>/link</code> לבד ב־Discord מראה למה הקישור שלך; <code2>/unlink</code2> מבטל אותו. שרת שלא נלקחה עליו בעלות, או שה־Loner-Strike של הבעלים שלו סגור, לא יכול ליצור קודים: אז אפשר להשתמש בשרת רשמי. כדי לנהל שרת רשמי, יש לקשר בשרת רשמי."
+    "thatTiesYourDiscordAccount": "זה מקשר את חשבון ה־Discord שלך ל־SteamID שלך, אחד לאחד. VIP תומך ובקשה לנהל שרת צריכים את זה. <code>/link</code> לבד ב־Discord מראה לאיזה SteamID החשבון שלך מקושר; <code2>/unlink</code2> מבטל את הקישור. שרת שלא נלקחה עליו בעלות, או שה־Loner-Strike של הבעלים שלו סגור, לא יכול ליצור קודים: אז אפשר להשתמש בשרת רשמי. כדי לנהל שרת רשמי, יש לקשר בשרת רשמי."
   },
   "rolesCard": {
     "claimedFinishItInThe": "הבעלות נלקחה. אפשר לסיים ב־Discord של Loner-Strike עם הקוד למטה.",
@@ -239,7 +239,7 @@
     "aLinkMadeOnA": "קישור שנעשה בשרת של מארח מוכיח רק את מה שהשרת הזה ראה.",
     "revoke": "ביטול גישה",
     "cancelInvite": "ביטול הזמנה",
-    "waitingForThemToAccept": "ממתין לאישור; ההזמנה פגה {{when}}.",
+    "waitingForThemToAccept": "ממתין לאישור; ההזמנה תפוג {{when}}.",
     "waitingForThemToAccept2": "ממתין לאישור.",
     "theirLastInviteRanOut": "ההזמנה האחרונה פגה בלי שימוש. אפשר ליצור עוד אחת.",
     "decidedBy": "החלטה: {{decided_by}}.",
@@ -250,7 +250,7 @@
   "supporterVip": {
     "savingSupporterVip": "שמירת VIP תומכים…",
     "theSupportersVipSettingsDidnt": "הגדרות ה־VIP של התומכים לא נטענו",
-    "lonerStrikeDidntAnswerIf": "Loner-Strike לא ענה. אם הוא עדיין עולה, אפשר לחכות רגע ולנסות שוב.",
+    "lonerStrikeDidntAnswerIf": "Loner-Strike לא ענתה. אם היא עדיין עולה, אפשר לחכות רגע ולנסות שוב.",
     "lonerStrikeSupporters": "תומכי Loner-Strike",
     "peopleWhoSupportLonerStrike": "מי שתומך ב־Loner-Strike מקבל VIP קוסמטי בשרתים הרשמיים. אפשר להוקיר את זה גם בשרתים שלך: האפליקציה שלך שואלת את Loner-Strike רק על השחקנים שנמצאים בשרת ברגע זה. זה אף פעם לא נותן הרשאות אדמין, ציוד, כסף או יכולות.",
     "offUnlessYouTurnIt": "כבוי אלא אם מפעילים.",
@@ -269,7 +269,7 @@
   },
   "timeLeft": {
     "min": "נשארו {{minutes}} דק'",
-    "hMin": "נשארו {{hours}} ש' {{minutes}} דק'",
+    "hMin": "נשארו {{hours}} שע' {{minutes}} דק'",
     "days_one": "נשאר יום אחד",
     "days_two": "נשארו {{count}} ימים",
     "days_other": "נשארו {{count}} ימים"

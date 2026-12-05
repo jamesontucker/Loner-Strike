@@ -20,7 +20,7 @@
   "deleting": "מחיקה…",
   "demoMap": "דמו ומפה",
   "goServers": "מעבר ל\"שרתים\"",
-  "hMin": "{{floor}} ש' {{min}} דק'",
+  "hMin": "{{floor}} שע' {{min}} דק'",
   "howWatch": "איך לצפות בו",
   "watchGameOpen": "איך לצפות בו (המשחק פתוח)",
   "game": "במשחק",
@@ -80,5 +80,5 @@
   "demoCount_two": "{{count}} דמואים",
   "demoCount_other": "{{count}} דמואים",
   "theFolder": "התיקייה",
-  "seconds": "{{n}} ש'"
+  "seconds": "{{n}} שנ'"
 }

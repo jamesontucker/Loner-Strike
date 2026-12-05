@@ -22,7 +22,7 @@
     "broadcast": "שידור",
     "running": "רץ",
     "starting": "עולה",
-    "stopped": "עצור",
+    "stopped": "כבוי",
     "off": "כבוי",
     "hltv": "HLTV",
     "letsPeopleWatchWithoutJoining": "מאפשר לאנשים לצפות בלי להצטרף לקבוצה, ויכול להקליט דמואים. עולה ונעצר יחד עם השרת.",
@@ -53,7 +53,7 @@
     "theMostPeopleWhoCan": "המספר המרבי של אנשים שיכולים לצפות בבת אחת, בלי לתפוס סלוטים. ב־0 אף אחד לא יכול לצפות, אבל HLTV עדיין מקליט דמואים.",
     "port": "פורט",
     "hltvListensOnItsOwn": "HLTV מאזין בפורט משלו, נפרד מזה של השרת. כדאי לשנות אותו רק אם משהו אחר כבר משתמש בו.",
-    "eachSpectatorUsesAbout3": "כל צופה משתמש בבערך 3 KB/s של העלאה. הפורט הוא {{default_port}} אלא אם משנים אותו.",
+    "eachSpectatorUsesAbout3": "כל צופה משתמש בכ־3 KB/s של העלאה. הפורט הוא {{default_port}} אלא אם משנים אותו.",
     "spectatorPassword": "סיסמת צופים",
     "watchersTypeThisToConnect": "צופים מקלידים אותה כדי להתחבר. היא נפרדת מסיסמת הכניסה של השרת.",
     "noneAnyoneWithTheAddress": "אין: כל מי שיש לו את הכתובת יכול לצפות",
@@ -112,7 +112,7 @@
   "wholeNumber": "{{what}}: מספר שלם בין {{min}} ל־{{max}}.",
   "delayText": {
     "none": "אין",
-    "sec": "{{n}} ש'",
-    "minSec": "{{min}} דק' {{sec}} ש'"
+    "sec": "{{n}} שנ'",
+    "minSec": "{{min}} דק' {{sec}} שנ'"
   }
 }

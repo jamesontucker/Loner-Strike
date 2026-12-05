@@ -61,9 +61,26 @@ forums, not a dictionary. Started 2026-12-05 (batch 3); terms settled by the fir
 - Grammatical gender of things: מפה (f), שרת (m), בוט (m), הגדרה (f), סיבוב (m), קבוצה (f),
   תוסף (m), פלאגין (m), מוד (m), קובץ (m), תיקייה (f). Spelled-out numbers agree ("שתי מפות",
   "שני שרתים").
-- **Right to left**: arrows in text point the other way (→ becomes ←, ← becomes →; "Next →" =
-  "הבא ←"); keep `{{placeholders}}` where the sentence needs them; bidi keeps a Latin name or
-  number inside Hebrew text in order. Don't insert direction marks (RLM/LRM) by hand.
+- **Right to left**: arrows between Hebrew words point the other way (→ becomes ←, ← becomes →;
+  "Next →" = "הבא ←"); an arrow between two Latin tokens stays as English writes it
+  ("target → targetname"), and so do ids passed in from code (navfix text2). Keep
+  `{{placeholders}}` where the sentence needs them; bidi keeps a Latin name or number inside
+  Hebrew text in order. Direction marks only where they fix a real display problem: U+200E (LRM)
+  before a Latin token that starts with punctuation right after Hebrew (‎.graph, ‎.wav).
+- **Tools pages** (Tools, Studio, editor, nav fixer, Community, creatures, spray, doctor, health…)
+  render each paragraph with `unicode-bidi: plaintext`: a line whose first letter is Latin, or
+  that starts with a placeholder filled with a Latin name ({{file}}, {{name}}, {{map}}, {{mode}},
+  {{texture}}, {{game}}…), turns into a left-to-right paragraph and scrambles the Hebrew. Start
+  every such line with a Hebrew word: "הקובץ {{file}} נשמר", "נשמר: {{name}}", "קליק עם Shift",
+  "גרירה של משתנה עם Alt", "מערכת Windows", "האתר GameBanana", "ה־A: מספר." (pin helps). Numeric
+  placeholders ({{count}}, {{n}}) at the start are fine.
+- **Loner-Strike is feminine** everywhere (like אפליקציה): Loner-Strike פתוחה, מגיעה, יכולה,
+  צריכה, שינתה, עצמה, "ה־Loner-Strike של הבעלים ענתה", "Loner-Strike והמודים שלה".
+- **Time abbreviations**: seconds שנ', minutes דק', hours שע', days י' (never ש', which reads as
+  both). A day count with no plural key: "לפני {{n}} י'".
+- **Third-party UI names** stay English in quotes where the site/app has no Hebrew UI: GameBanana
+  category names ("Weapon skins › Map props"), Discord menus ("Edit Channel", "Integrations",
+  "Webhooks"), ZeroTier ("Members"), Cloudflare ("Path").
 - Names stay in Latin: Loner-Strike, Counter-Strike, Condition Zero, Steam, CrossOver, AMX Mod
   X, ReGameDLL, ReHLDS, Metamod, GameBanana, Discord, Cloudflare, map names, cvars, console
   commands, file names, CT/T, AWP, M4, AK, HE.
@@ -233,7 +250,7 @@ forums, not a dictionary. Started 2026-12-05 (batch 3); terms settled by the fir
 | Rename | שינוי שם |
 | Search | חיפוש |
 | Show / Hide | הצגה / הסתרה |
-| Refresh / Reset | רענון / איפוס |
+| Refresh / Reset | רענון / איפוס (toast "Reset." = "בוצע איפוס."; never "אופס", which reads as "Oops") |
 | Apply | החלה |
 | Switch (game) | מעבר ל־ |
 | Got it | הבנתי |
@@ -316,7 +333,7 @@ old-timer = ותיק.
 | brush, entity, texture, prefab, visgroup, WAD, classname | בראש, אנטיטי, טקסטורה, פריפאב, visgroup, WAD, classname | |
 | face (brush) / vertex | פאה / קודקוד | |
 | grid / snap | גריד / הצמדה | Snap to grid = הצמדה לגריד |
-| hollow / carve / shear | חלול / חיתוך (carve) / הטיה (shear) | |
+| hollow / carve / shear | ריקון (command) / חיתוך (carve) / הטיה (shear) | "חלול" only as the adjective |
 | component (ls_ entities) | רכיב | |
 | compiler | קומפיילר | |
 | remix | רמיקס | |
@@ -331,11 +348,11 @@ old-timer = ותיק.
 | English | עברית | Notes |
 |---|---|---|
 | pick / what's picked | בחירה / הבחירה | "קודם צריך לבחור משהו." |
-| frame (camera) | מיקוד | Frame selection = מיקוד בבחירה |
+| frame (camera) / Look / Look at | מיקוד | Frame selection = מיקוד בבחירה; the Look buttons in Checks, preview and nav fixer too |
 | pane / view | תצוגה | Top / Front / Side = למעלה / חזית / צד |
 | dock / float (panel) | עיגון / ציפה | |
 | Outline (panel) | מבנה | |
-| Inspect / Inspector | בדיקה / מאפיינים | |
+| Inspect / Inspector | מאפיינים | the panel and tab; "בדיקה" clashes with Checks "בדיקות" |
 | Content browser / drawer | דפדפן תוכן / מגירת תוכן | Mine = שלי |
 | Budget (panel) | תקציב | Precache kept |
 | Checks (panel) | בדיקות | Problem / Warning / Note = בעיה / אזהרה / הערה |
@@ -501,7 +518,7 @@ Scoutz & Knivez. Translated: קלאסי, כולם נגד כולם (Free for all)
 - For Each (array) = לכל איבר; Arrays > For Each = "מערכים > לכל איבר"
 - Item (array) = איבר; Item (game item, loot, shop) = פריט
 - Map (collection) nodes = Map Add הוספה ל־Map, Map Find חיפוש ב־Map, Map Keys מפתחות Map...
-- Switch on Number / Text / Enum = Switch לפי מספר / טקסט / Enum
+- Switch on Number / Text / Enum = סוויץ' לפי מספר / טקסט / Enum
 - Then 0 / Out 0 (Sequence / Multi Gate pins) = אחר כך 0 / פלט 0
 - Completed / Loop Body / Exit (Do N) = הושלם / גוף הלולאה / יציאה
 - Is Valid / If Valid = תקין? / אם תקין (pins: תקין, לא תקין)
@@ -541,7 +558,7 @@ Scoutz & Knivez. Translated: קלאסי, כולם נגד כולם (Free for all)
 - Set Timer by Event = הגדרת טיימר לפי אירוע; Call {{name}} = קריאה ל־{{name}}
 - Switch on X = סוויץ' לפי X
 - Get Row / Get Cell / For Each Row = קריאת שורה / קריאת תא / לכל שורה
-- Do N / Print String = N פעמים / הדפסת טקסט
+- Do N / Print String = חזרה N פעמים / הדפסת טקסט
 - stand-in (creature) = מחליף
 - enraged / enrage = בזעם / זעם; tier = דרגה; mix (wave) = תמהיל
 - lettering (spray) = כיתוב; font = גופן
@@ -564,3 +581,39 @@ Scoutz & Knivez. Translated: קלאסי, כולם נגד כולם (Free for all)
 - Gods (bot style, per lead) = אלי המשחק
 - Wipe = מחיקה (busy: מחיקה…)
 - bot-minute = דקת בוט / דקות בוט
+
+## Settled by the validation (2026-12-05)
+
+- Buttons are verbal nouns: התקנה (Set it up), עדכון הכול, הסרה מהרשימה (Forget), הורדת הכול, החזרה,
+  שימוש ב־X, חיפוש חוזר (Look again), הצגה (Show me), השארה (Keep), ביטול השינויים (Drop/Throw away).
+  "לנסות שוב", "לשחק" and "לקחת לעצמי" stay as the glossary says.
+- Messages end with "אפשר לנסות שוב." (never a bare "לנסות שוב." after a sentence).
+- isn't there (any more) = לא נמצא / כבר לא קיים (never "לא שם").
+- right-drag / left-drag / middle-drag = גרירה בכפתור הימני / השמאלי / האמצעי ("גרירה ימנית" is a
+  drag to the right).
+- drop (drag and drop) = לגרור לכאן; "or drop one here" = "או גרירה של קובץ לכאן".
+- bind (key) = bind ("לעשות bind למקש", "מקש עם bind ל־+hook"), never לקשור מקש.
+- snipers / shotguns (weapons) = סנייפרים / שוטגאנים; "צלפים" are people (sniper spot = נקודת צלפים).
+- Live (connection dot) = מחובר; Live (match state, radio) = לייב.
+- Stopped (state) = כבוי (not "עצור", which reads as "stop!").
+- Played (column) = זמן משחק; Recently played = שיחקת לאחרונה (not "שוחקו").
+- Exported. / Imported. = הייצוא הושלם. / הייבוא הושלם.; "Exported X" = "הייצוא הושלם: X".
+- Warden = הסוהר הראשי (tag "סוהר ראשי"); freeday = Freeday; knife for sides = סיבוב סכינים לבחירת צד.
+- so-so (bots) = בינוניים; salty = חמוץ; AWPer = AWPer (no Hebrew suffix on a Latin acronym;
+  "אוופר מאחור (AWPer)" where a line must start in Hebrew); AFK-er = תמיד AFK; objective player =
+  ממוקד מטרה; Rule lawyer = שוטר החוקים; Sore loser = לא יודע להפסיד.
+- Gore (add-on) = דם ואיברים (gore) ("גור" reads as "puppy").
+- Health kit = ערכת עזרה ראשונה; Props = אובייקטים; Pushables = חפצים לדחיפה.
+- Security (section) = אבטחה (not בטיחות); web console = קונסולת הווב.
+- about N = בכ־N / בערך N (never "בבערך", "לבערך").
+- Studio pins: Alive (count) = בחיים, Everyone alive / dead = כל מי שבחיים / כל מי שמת, The living =
+  מי שבחיים; Viewer = רואה ("צופה" is a spectator); Handle (loop sound) = הפניה; Caller = מפעיל
+  ישיר; Ran / Called = בוצע / הקריאה הצליחה; From = מנקודה / מאנטיטי; With (replace) = טקסט חדש;
+  Clear (a timer, goals) = ביטול; Clear (line of sight) = פנוי; Narrator = קריין; Is In Front =
+  מלפנים?; Duck = כריעה. A label never ends in a lone ב / מ / ל / כש: add the noun or a maqaf.
+  Event titles are sentences with the subject first (שחקן נחת, רימון נזרק, שחקן טען מחדש).
+  Short labels shared by several nodes are fixed per node, not by changing the shared text.
+- "X is nobody / no team" in node help = "X ריק" / "אין קבוצה".
+- Switch on X (node title) = סוויץ' לפי X.
+- "{{name}} is yours to change" = "את {{name}} אפשר לשנות".
+- "too big" with a placeholder = "הגודל של {{what}} גדול מדי".

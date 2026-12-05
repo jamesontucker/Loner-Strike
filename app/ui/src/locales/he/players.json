@@ -19,19 +19,19 @@
     "hour": "באן לשעה",
     "day": "באן ליום",
     "week": "באן לשבוע",
-    "forever": "באן לתמיד"
+    "forever": "באן לצמיתות"
   },
   "banAsk": {
     "hour": "לתת באן לשעה ל־{{name}}? הקיק מיידי. {{more}}",
     "day": "לתת באן ליום ל־{{name}}? הקיק מיידי. {{more}}",
     "week": "לתת באן לשבוע ל־{{name}}? הקיק מיידי. {{more}}",
-    "forever": "לתת באן לתמיד ל־{{name}}? הקיק מיידי. {{more}}"
+    "forever": "לתת באן לצמיתות ל־{{name}}? הקיק מיידי. {{more}}"
   },
   "banned": {
     "hour": "באן לשעה: {{name}}",
     "day": "באן ליום: {{name}}",
     "week": "באן לשבוע: {{name}}",
-    "forever": "באן לתמיד: {{name}}"
+    "forever": "באן לצמיתות: {{name}}"
   },
   "banNote": {
     "lift": "אדמין או הבעלים יכולים להסיר אותו ב\"ניהול שחקנים > באנים\".",
@@ -92,7 +92,7 @@
   "makeAdmin": "הפיכה לאדמין",
   "makeAdminAsk": "להפוך את {{name}} לאדמין? אדמינים יכולים לתת קיק, באן, slay ולהחליף מפות.",
   "menu": {
-    "bring": "להביא אליי",
+    "bring": "הבאה אליי",
     "copySteamId": "העתקת SteamID",
     "goTo": "מעבר אל השחקן",
     "heal": "ריפוי ושריון",
@@ -186,7 +186,7 @@
     "nowVip": "VIP חדש: {{name}}",
     "makingAdmin": "הפיכת {{name}} לאדמין…",
     "makingVip": "הפיכת {{name}} ל־VIP…",
-    "removed": "חזרה להיות שחקן רגיל: {{name}}",
+    "removed": "שוב שחקן רגיל: {{name}}",
     "removing": "הסרת התפקיד של {{name}}…"
   },
   "copySteamIdFailed": "לא ניתן להעתיק. ה־SteamID הוא {{steamid}}",
@@ -202,7 +202,7 @@
     "god": "גוד",
     "noclip": "noclip",
     "frozen": "בהקפאה",
-    "warden": "מפקד"
+    "warden": "סוהר ראשי"
   },
   "killFeed": {
     "died": "מוות",
