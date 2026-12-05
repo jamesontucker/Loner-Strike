@@ -254,6 +254,11 @@ Kto sa môže pripojiť · Stav (Health) · Web, sťahovanie a Discord · Spolo�
 AI a hlas. Visibility: Táto sieť / Ktokoľvek s adresou / V zozname Steamu / Priamo. Heslo
 servera · Heslo konzoly · mozog botov · skrytý server.
 
-Bot styles: Pôvodný, Lobby nováčikov, Pub server, Zmiešané lobby, LAN párty, Matchmaking, Starí
-mazáci, Veteráni, Plné sústredenie, Bohovia, Cheateri. Personality Povaha: Strohá / Mierna /
-Normálna / Silná / Prehnaná.
+Bot styles (GMS_GM_BOTSTYLE_V): Pôvodný, Lobby nováčikov, Pub server, Zmiešané lobby, LAN párty,
+Matchmaking, Veteráni, Starí harcovníci, Tryhardi (Locked In), Bohovia, Hackeri. Personality
+Povaha: Bez povahy / Mierna / Normálna / Silná / Prehnaná. Old-timer = starý harcovník. Quota:
+Pevný / Doplniť server / Na hráča. Chatter: Normálne / Minimálne / Len rádio / Vyp. Obey: Zriedka /
+Po svojom / Väčšinou / Vždy. Mood: Priateľská / Normálna / Toxická. How blatant (Ako okato): Skryto
+/ Zmiešane / Rage. Bots can be rude = Boti môžu byť drzí. Spawn protection = Ochrana na spawne.
+Mode rotation: Hráči hlasujú / Ďalší v zozname / Náhodný zo zoznamu. Average Joe = Jožko Mrkvička.
+Salty = nasrdený; tilty = tiltujúci; show-off = frajer; chill = pohodár.

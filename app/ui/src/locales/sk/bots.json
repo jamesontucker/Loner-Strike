@@ -31,7 +31,7 @@
   "resetTitle": "Resetovať nastavenia botov a zábavy",
   "resetNote": "Všetky nastavenia botov a zábavy spoločné pre všetky režimy sa vrátia na predvolené. Počet botov zostane.",
   "personality": {
-    "plain": "Strohá",
+    "plain": "Bez povahy",
     "mild": "Mierna",
     "normal": "Normálna",
     "strong": "Silná",
@@ -40,7 +40,7 @@
     "info": "Ako silno sa prejavuje povaha každého bota. Pri 0 % hrajú svoj štýl stroho: žiadny tilt, zvláštnosti, frajerské chvíľky ani zvyky a takmer nečetujú. 100 % je normál, 200 % to preháňa.",
     "label": "Povaha",
     "valueText": {
-      "plain": "{{value}} percent, strohá",
+      "plain": "{{value}} percent, bez povahy",
       "mild": "{{value}} percent, mierna",
       "normal": "{{value}} percent, normálna",
       "strong": "{{value}} percent, silná",
