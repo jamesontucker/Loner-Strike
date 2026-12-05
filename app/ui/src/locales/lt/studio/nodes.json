@@ -835,7 +835,7 @@
       },
       "out": {
         "out": {
-          "label": "Gyvi",
+          "label": "Gyvas",
           "help": "Gyvas: taip arba ne."
         }
       }
@@ -869,8 +869,8 @@
       },
       "out": {
         "out": {
-          "label": "Pavadinimas",
-          "help": "Pavadinimas: tekstas."
+          "label": "Vardas",
+          "help": "Vardas: tekstas."
         }
       }
     },
@@ -1787,7 +1787,7 @@
     },
     "comp~door": {
       "title": "Durys",
-      "help": "Atidaro arba uždaro laikmačio durys.",
+      "help": "Atidaro arba uždaro laiku valdomas duris.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Durys“.",
       "in": {
         "exec": {
@@ -2140,7 +2140,7 @@
       "title": "Žaidėjas sužeistas",
       "help": "Suveikia, kai žaidėjas gauna žalos, su atimtų gyvybių kiekiu (užblokuota žala neskaičiuojama). „Pataikymo pozicija“: kur pataikė kulka ar peilis (kitaip – aukos vidurys); „Kryptis“: kuria kryptimi ėjo smūgis (nuo užpuoliko). Kur jie buvo, sužinosi mazgu „Gauti transformaciją“ aukai ar užpuolikui.",
       "more": "Suveikia jau padarius žalą, su tuo, kas iš tiesų atimta: nieko, jei užblokuota, mažiau, jei dalį sugėrė šarvai. Norėdamas pakeisti žalą prieš jai pasiekiant taikinį, naudok „Žaidėjas tuoj bus sužeistas“.",
-      "cost": "Suveikia per kiekvieną pataikymą, susišaudyme dažnai daug kartų per sekundę. Tai, kas eina po jo, turi būti nedidelis.",
+      "cost": "Suveikia per kiekvieną pataikymą, susišaudyme dažnai daug kartų per sekundę. Po jo dėk kuo mažiau.",
       "example": "Mazgas „Žaidėjas sužeistas“ išveda savo duomenis į serverio konsolę.",
       "out": {
         "then": {
@@ -4973,9 +4973,9 @@
       }
     },
     "br~on_landed": {
-      "title": "Žaidėjas nusileido",
+      "title": "Žaidėjas nusileido iš oro",
       "help": "Iš oro nuleistas žaidėjas pasiekė žemę.",
-      "example": "Mazgas „Žaidėjas nusileido“ išveda savo duomenis į serverio konsolę.",
+      "example": "Mazgas „Žaidėjas nusileido iš oro“ išveda savo duomenis į serverio konsolę.",
       "out": {
         "then": {
           "help": "Tęsia, kai baigta."
@@ -6578,7 +6578,7 @@
       "example": "Kai prasideda raundas, mazgas „Žaidėjas pagal vardą“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "name": {
-          "label": "Pavadinimas",
+          "label": "Vardas",
           "help": "Vardas: tekstas. Palik tuščią, kad būtų naudojamas nustatymas."
         }
       },
@@ -7670,9 +7670,9 @@
       }
     },
     "fx~beam": {
-      "title": "Spindulys šviesos",
+      "title": "Šviesos spindulys",
       "help": "Kelias sekundes rodomas šviesos spindulys iš vienos pozicijos į kitą.",
-      "example": "Kai prasideda raundas, paleidžiamas mazgas „Spindulys šviesos“.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Šviesos spindulys“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -10284,7 +10284,7 @@
     },
     "fn~entry": {
       "title": "Funkcijos įėjimas",
-      "help": "Kur prasideda funkcija. Jo išvestys yra funkcijos įvestys (pridėk jas skiltyje „Išsamiau“).",
+      "help": "Kur prasideda funkcija. Šio mazgo išvestys yra funkcijos įvestys (pridėk jas skiltyje „Išsamiau“).",
       "out": {
         "then": {
           "help": "Tęsia, kai baigta."
@@ -10445,7 +10445,7 @@
           "help": "Paleidžia šį mazgą."
         },
         "open": {
-          "label": "Atidaryta",
+          "label": "Atidaryti",
           "help": "Atidaro vartus."
         },
         "close": {
@@ -14442,7 +14442,7 @@
           "help": "Vieta: 1 – geriausiam."
         },
         "name": {
-          "label": "Pavadinimas",
+          "label": "Vardas",
           "help": "Vardas, koks matytas paskutinį kartą (botai ir LAN žaidėjai: vardas, kuriuo išsaugoti)."
         },
         "value": {
@@ -14543,7 +14543,7 @@
     },
     "col~semiclip": {
       "title": "Žaidėjai praeina kiaurai vienas kitą",
-      "help": "Leidžia žaidėjams praeiti kiaurai vienas kitą (semiclip): niekam, visiems, tik komandos draugams arba pasirinktiems žaidėjams (kiekvienam prijungtam žaidėjui įjungiama ar išjungiama; pasirinktas žaidėjas praeina kiaurai visus). Kulkos vis tiek pataiko. Išjungus, viduje kito likęs žaidėjas stumtelimas į laisvą vietą. Botai juda keliais kaip įprasta.",
+      "help": "Leidžia žaidėjams praeiti kiaurai vienas kitą (semiclip): niekam, visiems, tik komandos draugams arba pasirinktiems žaidėjams (kiekvienam prijungtam žaidėjui įjungiama ar išjungiama; pasirinktas žaidėjas praeina kiaurai visus). Kulkos vis tiek pataiko. Išjungus, kito viduje likęs žaidėjas išstumiamas į laisvą vietą. Botai juda keliais kaip įprasta.",
       "example": "Kai prasideda raundas, paleidžiamas mazgas „Žaidėjai praeina kiaurai vienas kitą“.",
       "in": {
         "exec": {
@@ -19152,6 +19152,8 @@
     },
     "flow~do_once_per_player": {
       "title": "Vykdyti kartą kiekvienam žaidėjui",
+      "help": "Praleidžia srautą kartą kiekvienam žaidėjui, iki „Atstatyti“ (visiems) arba „Atstatyti žaidėją“ (tuo metu prijungtam žaidėjui).",
+      "example": "Kai žaidėjas atsispawnina, paleidžiamas mazgas „Vykdyti kartą kiekvienam žaidėjui“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -19159,6 +19161,10 @@
         "reset": {
           "label": "Atstatyti",
           "help": "Leidžia vėl paleisti."
+        },
+        "reset_player": {
+          "label": "Atstatyti žaidėją",
+          "help": "Paleidžia „Atstatyti žaidėją“."
         },
         "player": {
           "label": "Žaidėjas",
@@ -19173,6 +19179,8 @@
       }
     },
     "var~toggle": {
+      "title": "Perjungti kintamąjį",
+      "help": "Apverčia taip/ne kintamąjį (taip tampa ne, ne tampa taip); „Nauja reikšmė“ – kokia ji dabar. Kiekvieno žaidėjo kintamajam reikia „Žaidėjas“, kiekvienos komandos – „Komanda“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -19189,6 +19197,10 @@
       "out": {
         "then": {
           "help": "Tęsia, kai baigta."
+        },
+        "value": {
+          "label": "Nauja reikšmė",
+          "help": "Nauja reikšmė: taip arba ne."
         }
       },
       "params": {
@@ -19199,13 +19211,29 @@
       }
     },
     "event~on_tick": {
+      "title": "Kas tiką",
+      "help": "Suveikia vis iš naujo kas „Intervalas“ sekundžių (0,1: dešimt kartų per sekundę; 0: taip dažnai, kaip leidžia režimo nustatymas skiltyje „Ribos“, pradžioje 100 kartų per sekundę) visą žemėlapį. „Delta“ – sekundės nuo praėjusio karto.",
+      "example": "Mazgas „Kas tiką“ išveda savo duomenis į serverio konsolę.",
       "out": {
         "then": {
           "help": "Tęsia, kai baigta."
+        },
+        "delta": {
+          "label": "Delta",
+          "help": "Delta: skaičius."
+        }
+      },
+      "params": {
+        "interval": {
+          "label": "Intervalas (sekundėmis)",
+          "help": "Skaičius nuo 0 iki 60."
         }
       }
     },
     "debug~draw_line": {
+      "title": "Piešti derinimo liniją",
+      "help": "Kelias sekundes piešia liniją nuo A iki B, kad matytum, kur kas yra. Rodoma tik testuojant („Bandomasis žaidimas“ ir „Bandomasis paleidimas“); baigtas režimas nieko nepiešia.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Piešti derinimo liniją“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -19227,12 +19255,14 @@
       "params": {
         "color": {
           "label": "Spalva",
+          "help": "Pasirink: Raudona, Žalia, Mėlyna, Geltona, Balta, Oranžinė, Violetinė.",
           "choices": {
             "red": "Raudona",
             "green": "Žalia",
             "blue": "Mėlyna",
             "yellow": "Geltona",
             "white": "Balta",
+            "orange": "Oranžinė",
             "purple": "Violetinė"
           }
         },
@@ -19243,9 +19273,20 @@
       }
     },
     "debug~draw_box": {
+      "title": "Piešti derinimo dėžę",
+      "help": "Kelias sekundes piešia dėžę tarp dviejų priešingų kampų. Rodoma tik testuojant („Bandomasis žaidimas“ ir „Bandomasis paleidimas“); baigtas režimas nieko nepiešia.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Piešti derinimo dėžę“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
+        },
+        "a": {
+          "label": "Kampas",
+          "help": "Kampas: pozicija arba kryptis (X, Y, Z). Reikia laido."
+        },
+        "b": {
+          "label": "Priešingas kampas",
+          "help": "Priešingas kampas: pozicija arba kryptis (X, Y, Z). Reikia laido."
         }
       },
       "out": {
@@ -19256,12 +19297,14 @@
       "params": {
         "color": {
           "label": "Spalva",
+          "help": "Pasirink: Raudona, Žalia, Mėlyna, Geltona, Balta, Oranžinė, Violetinė.",
           "choices": {
             "red": "Raudona",
             "green": "Žalia",
             "blue": "Mėlyna",
             "yellow": "Geltona",
             "white": "Balta",
+            "orange": "Oranžinė",
             "purple": "Violetinė"
           }
         },
@@ -19272,6 +19315,9 @@
       }
     },
     "debug~draw_point": {
+      "title": "Piešti derinimo tašką",
+      "help": "Kelias sekundes piešia mažą dėžutę aplink tašką. Rodoma tik testuojant („Bandomasis žaidimas“ ir „Bandomasis paleidimas“); baigtas režimas nieko nepiešia.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Piešti derinimo tašką“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -19289,12 +19335,14 @@
       "params": {
         "color": {
           "label": "Spalva",
+          "help": "Pasirink: Raudona, Žalia, Mėlyna, Geltona, Balta, Oranžinė, Violetinė.",
           "choices": {
             "red": "Raudona",
             "green": "Žalia",
             "blue": "Mėlyna",
             "yellow": "Geltona",
             "white": "Balta",
+            "orange": "Oranžinė",
             "purple": "Violetinė"
           }
         },
@@ -19303,11 +19351,15 @@
           "help": "Skaičius nuo 0,1 iki 60."
         },
         "size": {
-          "label": "Dydis"
+          "label": "Dydis",
+          "help": "Skaičius nuo 1 iki 256."
         }
       }
     },
     "debug~log_line": {
+      "title": "Žurnalo eilutė",
+      "help": "Įrašo eilutę į AMX Mod X žurnalą (addons/amxmodx/logs), iš šio mazgo ne daugiau kaip „Daugiausia per sekundę“ eilučių (to nustatymo skaičius); likusios suskaičiuojamos kitoje eilutėje.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Žurnalo eilutė“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -19328,11 +19380,15 @@
           "help": "Tekstas: raidės, skaitmenys, tarpai ir paprasti skyrybos ženklai. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         },
         "most": {
+          "label": "Daugiausia per sekundę",
           "help": "Skaičius nuo 1 iki 100."
         }
       }
     },
     "math~bitwise": {
+      "title": "Bitų operacijos",
+      "help": "Sveikųjų skaičių bitai (trupmenos atmetamos): And, Or, Xor, Not (A) arba A, paslinktas į kairę ar dešinę per B bitų. Tiksliai iki 16 777 216.",
+      "example": "Kai prasideda raundas, mazgas „Bitų operacijos“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "a": {
           "label": "A",
@@ -19359,11 +19415,29 @@
           "help": "Skaičius nuo -100000 iki 100000. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         },
         "op": {
-          "label": "Veiksmas"
+          "label": "Veiksmas",
+          "help": "Pasirink: And (&), Or (|), Xor (^), Not (~A), Poslinkis į kairę (<<), Poslinkis į dešinę (>>).",
+          "choices": {
+            "and": "And (&)",
+            "or": "Or (|)",
+            "xor": "Xor (^)",
+            "not": "Not (~A)",
+            "shl": "Poslinkis į kairę (<<)",
+            "shr": "Poslinkis į dešinę (>>)"
+          }
         }
       }
     },
     "spatial~free_spot": {
+      "title": "Rasti laisvą vietą netoli",
+      "help": "Vieta netoli taško, kur telpa žaidėjas (ar pasirinktas korpusas): pats taškas, jei laisvas, kitaip artimiausia laisva vieta žiedais aplink jį, iki „Didž. atstumas“ (daugiausia tiek bandymų, kiek leidžia režimo nustatymas skiltyje „Ribos“, pradžioje 64). „Rasta“ yra „ne“, kai tokios nėra („Pozicija“ tada yra pats taškas).",
+      "example": "Kai prasideda raundas, mazgas „Rasti laisvą vietą netoli“ nuskaitomas ir išvedamas į serverio konsolę.",
+      "in": {
+        "pos": {
+          "label": "Netoli",
+          "help": "Netoli: pozicija arba kryptis (X, Y, Z). Reikia laido."
+        }
+      },
       "out": {
         "found": {
           "label": "Rasta",
@@ -19375,20 +19449,53 @@
         }
       },
       "params": {
+        "hull": {
+          "label": "Dydis",
+          "help": "Pasirink: Stovintis žaidėjas, Tupintis žaidėjas, Didelis (didelės būtybės), Taškas.",
+          "choices": {
+            "stand": "Stovintis žaidėjas",
+            "duck": "Tupintis žaidėjas",
+            "large": "Didelis (didelės būtybės)",
+            "point": "Taškas"
+          }
+        },
         "max": {
-          "label": "Didž. atstumas"
+          "label": "Didž. atstumas",
+          "help": "Skaičius nuo 0 iki 4096."
         }
       }
     },
     "player~language": {
+      "title": "Žaidėjo kalba",
+      "help": "Žaidėjo kalba: AMX Mod X kalba jam (jo lang nustatymas, kitaip serverio, pvz., en) arba jo žaidimo kalba (cl_language, pvz., english: botams tuščia, ir akimirką, kol jo žaidimas atsako).",
+      "example": "Kai žaidėjas atsispawnina, mazgas „Žaidėjo kalba“ nuskaitomas ir išvedamas į serverio konsolę.",
       "in": {
         "player": {
           "label": "Žaidėjas",
           "help": "Žaidėjas. Reikia laido."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Kalba",
+          "help": "Kalba: tekstas."
+        }
+      },
+      "params": {
+        "source": {
+          "label": "Iš",
+          "help": "Pasirink: AMX Mod X (en, de...), Žaidimas (english...).",
+          "choices": {
+            "amxx": "AMX Mod X (en, de...)",
+            "game": "Žaidimas (english...)"
+          }
+        }
       }
     },
     "cast~npc": {
+      "title": "Kaip NPC",
+      "help": "Tipo patikra: ar ši esybė yra NPC (ls_npc, gm_components)? „Pavyko“ – su ja kaip ta rūšimi, kitaip „Nepavyko“. Pataisymas vienu spustelėjimu, kai „Esybė“ laidas eina į tos rūšies jungtį.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Kaip NPC“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -19408,74 +19515,15 @@
           "help": "Paleidžiama, kai tai ne jis."
         },
         "out": {
-          "label": "NPC"
+          "label": "NPC",
+          "help": "NPC: NPC esybė („NPC“ nuoroda)."
         }
       }
     },
     "cast~projectile": {
-      "in": {
-        "exec": {
-          "help": "Paleidžia šį mazgą."
-        },
-        "in": {
-          "label": "Esybė",
-          "help": "Esybė. Reikia laido."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Pavyko",
-          "help": "Paleidžiama, kai tai jis."
-        },
-        "fail": {
-          "label": "Nepavyko",
-          "help": "Paleidžiama, kai tai ne jis."
-        }
-      }
-    },
-    "cast~volume": {
-      "in": {
-        "exec": {
-          "help": "Paleidžia šį mazgą."
-        },
-        "in": {
-          "label": "Esybė",
-          "help": "Esybė. Reikia laido."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Pavyko",
-          "help": "Paleidžiama, kai tai jis."
-        },
-        "fail": {
-          "label": "Nepavyko",
-          "help": "Paleidžiama, kai tai ne jis."
-        }
-      }
-    },
-    "cast~objmarker": {
-      "in": {
-        "exec": {
-          "help": "Paleidžia šį mazgą."
-        },
-        "in": {
-          "label": "Esybė",
-          "help": "Esybė. Reikia laido."
-        }
-      },
-      "out": {
-        "ok": {
-          "label": "Pavyko",
-          "help": "Paleidžiama, kai tai jis."
-        },
-        "fail": {
-          "label": "Nepavyko",
-          "help": "Paleidžiama, kai tai ne jis."
-        }
-      }
-    },
-    "cast~component": {
+      "title": "Kaip sviedinys",
+      "help": "Tipo patikra: ar ši esybė yra sviedinys (iš „Paleisti sviedinį“)? „Pavyko“ – su ja kaip ta rūšimi, kitaip „Nepavyko“. Pataisymas vienu spustelėjimu, kai „Esybė“ laidas eina į tos rūšies jungtį.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Kaip sviedinys“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -19495,11 +19543,98 @@
           "help": "Paleidžiama, kai tai ne jis."
         },
         "out": {
-          "label": "Komponentas"
+          "label": "Sviedinys",
+          "help": "Sviedinys."
+        }
+      }
+    },
+    "cast~volume": {
+      "title": "Kaip trigerio zona",
+      "help": "Tipo patikra: ar ši esybė yra trigerio zona (iš „Atspawninti trigerio zoną“)? „Pavyko“ – su ja kaip ta rūšimi, kitaip „Nepavyko“. Pataisymas vienu spustelėjimu, kai „Esybė“ laidas eina į tos rūšies jungtį.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Kaip trigerio zona“.",
+      "in": {
+        "exec": {
+          "help": "Paleidžia šį mazgą."
+        },
+        "in": {
+          "label": "Esybė",
+          "help": "Esybė. Reikia laido."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Pavyko",
+          "help": "Paleidžiama, kai tai jis."
+        },
+        "fail": {
+          "label": "Nepavyko",
+          "help": "Paleidžiama, kai tai ne jis."
+        },
+        "out": {
+          "label": "Trigerio zona",
+          "help": "Trigerio zona."
+        }
+      }
+    },
+    "cast~objmarker": {
+      "title": "Kaip tikslo žymeklis",
+      "help": "Tipo patikra: ar ši esybė yra tikslo žymeklis? „Pavyko“ – su ja kaip ta rūšimi, kitaip „Nepavyko“. Pataisymas vienu spustelėjimu, kai „Esybė“ laidas eina į tos rūšies jungtį.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Kaip tikslo žymeklis“.",
+      "in": {
+        "exec": {
+          "help": "Paleidžia šį mazgą."
+        },
+        "in": {
+          "label": "Esybė",
+          "help": "Esybė. Reikia laido."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Pavyko",
+          "help": "Paleidžiama, kai tai jis."
+        },
+        "fail": {
+          "label": "Nepavyko",
+          "help": "Paleidžiama, kai tai ne jis."
+        },
+        "out": {
+          "label": "Tikslo žymeklis",
+          "help": "Tikslo žymeklis."
+        }
+      }
+    },
+    "cast~component": {
+      "title": "Kaip komponentas",
+      "help": "Tipo patikra: ar ši esybė yra vienas iš gm_components komponentų (bet kokios rūšies)? „Pavyko“ – su ja kaip ta rūšimi, kitaip „Nepavyko“. Pataisymas vienu spustelėjimu, kai „Esybė“ laidas eina į tos rūšies jungtį.",
+      "example": "Kai prasideda raundas, paleidžiamas mazgas „Kaip komponentas“.",
+      "in": {
+        "exec": {
+          "help": "Paleidžia šį mazgą."
+        },
+        "in": {
+          "label": "Esybė",
+          "help": "Esybė. Reikia laido."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Pavyko",
+          "help": "Paleidžiama, kai tai jis."
+        },
+        "fail": {
+          "label": "Nepavyko",
+          "help": "Paleidžiama, kai tai ne jis."
+        },
+        "out": {
+          "label": "Komponentas",
+          "help": "Komponentas."
         }
       }
     },
     "ent~set_transform": {
+      "title": "Nustatyti esybės transformaciją",
+      "help": "Padeda esybę ten, kur nurodo transformacija: jos „Pozicija“, „Pasukimas“, „Mastelis“ (rekvizitams ir spraitams; žaidėjų dydžio keisti negalima) ir „Greičio vektorius“.",
       "in": {
         "exec": {
           "help": "Paleidžia šį mazgą."
@@ -19509,7 +19644,8 @@
           "help": "Esybė. Reikia laido."
         },
         "transform": {
-          "label": "Transformacija"
+          "label": "Transformacija",
+          "help": "Transformacija. Reikia laido."
         }
       },
       "out": {
@@ -19519,25 +19655,46 @@
       }
     },
     "color~literal": {
+      "title": "Spalva",
+      "help": "Spalva, išrinkta spalvų parinkikliu (ir kiek ji nepermatoma: alfa).",
+      "out": {
+        "out": {
+          "label": "Spalva",
+          "help": "Spalva."
+        }
+      },
       "params": {
         "value": {
+          "label": "Spalva",
           "help": "Pasirenkama iš paties režimo dalių."
         }
       }
     },
     "color~make": {
+      "title": "Sukurti spalvą",
+      "help": "Spalva iš raudonos, žalios, mėlynos ir alfa (kiekviena nuo 0 iki 255).",
       "in": {
         "r": {
-          "label": "Raudona"
+          "label": "Raudona",
+          "help": "Raudona: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         },
         "g": {
-          "label": "Žalia"
+          "label": "Žalia",
+          "help": "Žalia: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         },
         "b": {
-          "label": "Mėlyna"
+          "label": "Mėlyna",
+          "help": "Mėlyna: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
         },
         "a": {
+          "label": "Alfa",
           "help": "Alfa: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Spalva",
+          "help": "Spalva."
         }
       },
       "params": {
@@ -19554,78 +19711,164 @@
           "help": "Skaičius nuo 0 iki 255. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         },
         "a": {
+          "label": "Alfa",
           "help": "Skaičius nuo 0 iki 255. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         }
       }
     },
     "color~break": {
+      "title": "Išskaidyti spalvą",
+      "help": "Spalvos raudona, žalia, mėlyna ir alfa (kiekviena nuo 0 iki 255).",
+      "in": {
+        "in": {
+          "label": "Spalva",
+          "help": "Spalva. Reikia laido."
+        }
+      },
       "out": {
         "r": {
-          "label": "Raudona"
+          "label": "Raudona",
+          "help": "Raudona: skaičius."
         },
         "g": {
-          "label": "Žalia"
+          "label": "Žalia",
+          "help": "Žalia: skaičius."
         },
         "b": {
-          "label": "Mėlyna"
+          "label": "Mėlyna",
+          "help": "Mėlyna: skaičius."
+        },
+        "a": {
+          "label": "Alfa",
+          "help": "Alfa: skaičius."
         }
       }
     },
     "color~lerp": {
+      "title": "Maišyti spalvas",
+      "help": "Tarp spalvos A („Kiekis“ 0) ir spalvos B („Kiekis“ 1): 0,5 – per vidurį.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A: spalva (mazgas „Spalva“ su parinkikliu, „Sukurti spalvą“ arba spalvos kintamasis). Reikia laido."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B: spalva (mazgas „Spalva“ su parinkikliu, „Sukurti spalvą“ arba spalvos kintamasis). Reikia laido."
         },
         "t": {
+          "label": "Kiekis",
           "help": "Kiekis: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Spalva",
+          "help": "Spalva."
         }
       },
       "params": {
         "t": {
+          "label": "Kiekis",
           "help": "Skaičius nuo 0 iki 1. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         }
       }
     },
     "color~hsv": {
-      "params": {
+      "title": "Spalva iš atspalvio",
+      "help": "Spalva iš atspalvio (nuo 0 iki 360: raudona, geltona, žalia, žydra, mėlyna, purpurinė), sodrumo ir ryškumo (nuo 0 iki 1).",
+      "in": {
+        "h": {
+          "label": "Atspalvis",
+          "help": "Atspalvis: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
+        },
         "s": {
+          "label": "Sodrumas",
+          "help": "Sodrumas: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
+        },
+        "v": {
+          "label": "Ryškumas",
+          "help": "Ryškumas: skaičius. Palik tuščią, kad būtų naudojamas nustatymas."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Spalva",
+          "help": "Spalva."
+        }
+      },
+      "params": {
+        "h": {
+          "label": "Atspalvis",
+          "help": "Skaičius nuo 0 iki 360. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
+        },
+        "s": {
+          "label": "Sodrumas",
           "help": "Skaičius nuo 0 iki 1. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         },
         "v": {
+          "label": "Ryškumas",
           "help": "Skaičius nuo 0 iki 1. Jei į to paties pavadinimo jungtį įeina laidas, naudojamas jis."
         }
       }
     },
     "asset~model": {
+      "title": "Modelis",
+      "help": "Modelio failas (models/....mdl), įkeliamas su žemėlapiu. Failai pasirenkami, niekada nesukuriami iš teksto: žaidimas įkelia kiekvieną režimo naudojamą failą prieš prasidedant žemėlapiui. Laikyk jį kintamajame, masyve ar funkcijos įvestyje kaip bet kurią reikšmę.",
       "out": {
         "out": {
-          "label": "Modelis"
+          "label": "Modelis",
+          "help": "Modelis."
         }
       },
       "params": {
         "file": {
+          "label": "Modelis",
           "help": "Pasirenkama iš paties režimo dalių."
         }
       }
     },
     "asset~sprite": {
+      "title": "Spraitas",
+      "help": "Spraito failas (sprites/....spr), įkeliamas su žemėlapiu. Failai pasirenkami, niekada nesukuriami iš teksto: žaidimas įkelia kiekvieną režimo naudojamą failą prieš prasidedant žemėlapiui. Laikyk jį kintamajame, masyve ar funkcijos įvestyje kaip bet kurią reikšmę.",
+      "out": {
+        "out": {
+          "label": "Spraitas",
+          "help": "Spraitas."
+        }
+      },
       "params": {
         "file": {
+          "label": "Spraitas",
           "help": "Pasirenkama iš paties režimo dalių."
         }
       }
     },
     "asset~sound": {
+      "title": "Garsas",
+      "help": "Garso failas (.wav iš aplanko sound/), įkeliamas su žemėlapiu. Failai pasirenkami, niekada nesukuriami iš teksto: žaidimas įkelia kiekvieną režimo naudojamą failą prieš prasidedant žemėlapiui. Laikyk jį kintamajame, masyve ar funkcijos įvestyje kaip bet kurią reikšmę.",
+      "out": {
+        "out": {
+          "label": "Garsas",
+          "help": "Garsas."
+        }
+      },
       "params": {
         "file": {
+          "label": "Garsas",
           "help": "Pasirenkama iš paties režimo dalių."
         }
       }
     },
     "asset~file_name": {
+      "title": "Failo pavadinimas",
+      "help": "Modelio, spraito ar garso failo pavadinimas kaip tekstas (models/....mdl; garsas – iš aplanko sound/), kad jį parodytum ar įrašytum į žurnalą. Tuščia, kai failo nėra.",
+      "in": {
+        "file": {
+          "label": "Failas",
+          "help": "Failas: bet kokia reikšmė. Reikia laido."
+        }
+      },
       "out": {
         "out": {
           "label": "Pavadinimas",
@@ -19634,9 +19877,18 @@
       }
     },
     "asset~decal": {
+      "title": "Decal",
+      "help": "Decal rūšis iš žaidimo decals.wad (kulkos skylė, nudegimas, kraujas...): laikyk ją kintamajame ar masyve ir prijunk prie „Padėti decal“, kuris parenka vieną tos rūšies.",
+      "out": {
+        "out": {
+          "label": "Decal",
+          "help": "Decal."
+        }
+      },
       "params": {
         "decal": {
           "label": "Decal",
+          "help": "Pasirink: Kulkos skylė, Didelė kulkos skylė, Nudegimo žymė, Maža nudegimo žymė, Kraujas, Geltonas kraujas, Sudužęs stiklas, Lambda.",
           "choices": {
             "shot": "Kulkos skylė",
             "bigshot": "Didelė kulkos skylė",
