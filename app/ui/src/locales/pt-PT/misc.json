@@ -110,7 +110,7 @@
   },
   "botCommands": {
     "title": "O que podes dizer aos bots",
-    "note": "Qualquer frase parecida com estas funciona, no chat de equipa, com «Os bots respondem-te» ligado. Começa pelo nome de um bot para pedir só a esse. Cada bot decide conforme a personalidade: um lurker pode ignorar uma call, um rico pode comprar-te aquela AWP, e quase sempre alguém responde. Os bots só percebem estes pedidos em inglês.",
+    "note": "Qualquer frase parecida com estas funciona, no chat de equipa, com «Os bots respondem-te» ligado. Começa pelo nome de um bot para pedir só a esse. Cada bot decide conforme a personalidade: um lurker pode ignorar uma call, um rico pode comprar-te aquela AWP, e quase sempre alguém responde. Os bots percebem estes pedidos em português (e também em inglês).",
     "group": {
       "moving": "Movimento",
       "buying": "Compras",
@@ -121,13 +121,13 @@
       "fun": "Só por diversão"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
-      "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
-      "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "moving": "vamos b, rush a, dividam no a, todos ao meio, b devagar, fake b, recuem, vigiem o flanco, segue-me, faz trade por mim, anda cá, espera aqui, deixa lá",
+      "buying": "eco, force, full buy, alguém me compra uma awp, dropa-me uma ak, dá-me a bomba",
+      "grenades": "flash por mim, flash no long, smoke no meio, granada neles",
+      "callouts": "dois no long, awp no meio, tão todos no b, bomba no b, um no short tá fraco",
+      "bomb": "planta no b, planta aqui, vai desarmar, onde tá a bomba",
+      "questions": "guito?, que arma tens?, hp?, quantas kills?, tens colete?, quantos faltam?, onde estão eles?, onde estás?, quem tem a awp?, estão em eco?",
+      "fun": "saltem, agachem sem parar, sprayem aquela parede"
     }
   },
   "docs": {
