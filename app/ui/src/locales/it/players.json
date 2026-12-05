@@ -64,7 +64,7 @@
   "give": "Dai",
   "giving": "Consegna…",
   "godMode": "God mode",
-  "godModeOff": "Senza god mode",
+  "godModeOff": "Disattiva god mode",
   "going": "Teletrasporto…",
   "healing": "Cura…",
   "health": "Vita",
@@ -80,7 +80,7 @@
     "joiningPrisoners": "Passaggio ai prigionieri…",
     "joiningGuards": "Passaggio alle guardie…"
   },
-  "joining": "Ingresso…",
+  "joining": "Connessione…",
   "kick": "Kicka",
   "kickAsk": "Kickare {{name}}?",
   "kickReason": "Motivo (facoltativo)",
@@ -93,7 +93,7 @@
   "menu": {
     "bring": "Porta da me",
     "copySteamId": "Copia SteamID",
-    "goTo": "Vai da lui",
+    "goTo": "Vai dal giocatore",
     "heal": "Cura e giubbotto",
     "help": "Aiuti e divertimento",
     "money": "Dai $16,000",
@@ -119,12 +119,12 @@
   "muting": "Silenziamento…",
   "name": "Nome",
   "noSteamId": {
-    "bot": "I bot non hanno uno SteamID, quindi non si possono bannare, silenziare né ricevere un ruolo.",
-    "lan": "Nessuno SteamID (compare come STEAM_ID_LAN), quindi non si può bannare, silenziare né dare un ruolo. I giocatori che entrano tramite Steam ne hanno uno."
+    "bot": "I bot non hanno uno SteamID, quindi non puoi bannarli, silenziarli né dargli un ruolo.",
+    "lan": "Nessuno SteamID (compare come STEAM_ID_LAN), quindi non puoi bannarlo, silenziarlo né dargli un ruolo. I giocatori che entrano tramite Steam ne hanno uno."
   },
   "noVisits": "Nessuna visita precedente registrata.",
   "nobodyYet": "Ancora nessuno",
-  "noclipOff": "Senza noclip",
+  "noclipOff": "Disattiva noclip",
   "players": "Giocatori",
   "removeRole": "Rimuovi ruolo",
   "removeRoleAsk": "Togliere il ruolo {{role}} a {{name}}? Resta senza ruolo, come un giocatore normale.",
@@ -141,8 +141,8 @@
   "rolesNotSetUp": "Loner-Strike non è ancora installato per questo gioco, quindi i ruoli non fanno niente.",
   "saveFailed": "Impossibile salvarlo. Riprova.",
   "saving": "Salvataggio…",
-  "seen_one": "Visto {{count}} volta, la prima il {{date}}.",
-  "seen_other": "Visto {{count}} volte, la prima il {{date}}.",
+  "seen_one": "{{count}} visita, la prima il {{date}}.",
+  "seen_other": "{{count}} visite, la prima il {{date}}.",
   "selectNote": "Seleziona qualcuno per god mode, armi e teletrasporto. Kick, ban, ruoli e il resto sono sotto «…» sulla sua riga.",
   "sending": "Invio…",
   "show": "Mostra",
@@ -168,10 +168,10 @@
   "weapon": "Arma",
   "weapons": {
     "armor": "Kevlar ed elmetto",
-    "autoShotgun": "Fucile a pompa automatico",
+    "autoShotgun": "Shotgun automatico",
     "deagle": "Desert Eagle",
     "elites": "Dual Elites",
-    "grenades": "Pacchetto di granate"
+    "grenades": "Set di granate"
   },
   "whoPeople": "Persone",
   "whoBots": "Bot",

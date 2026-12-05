@@ -33,7 +33,7 @@
     "somethingBeingSetRestoredWait": "C'è un'installazione o un ripristino in corso. Aspetta che finisca, poi riprova.",
     "startDedicatedServersServers": "Avvia i server dedicati dalla scheda «Server».",
     "thatIsntASettingValue": "Non è un valore valido per l'impostazione.",
-    "thatsTheModeBeingPlayed": "È la modalità in corso: cambiala dal vivo.",
+    "thatsTheModeBeingPlayed": "È la modalità in corso: cambiala direttamente in partita.",
     "theUpdateDidntInstall": "L'aggiornamento non si è installato ({{reason}})."
   },
   "archive": {
@@ -55,7 +55,7 @@
     "backupHasNoApp": "Quel backup non contiene preferenze dell'app.",
     "backupMadeNewerLoner": "Quel backup è stato creato da una versione più recente di Loner-Strike. Aggiorna l'app per ripristinarlo.",
     "backupMissing": "Nel backup manca {{file}}.",
-    "backupPasswordsWebhooksLocked": "Questo backup ha password e webhook protetti da una password. Scrivila, o ripristina senza di loro.",
+    "backupPasswordsWebhooksLocked": "Questo backup ha password e webhook protetti da una password. Scrivila oppure ripristina senza.",
     "backupRunsPickServer": "Quel backup è per {{game}} e il server {{name}} usa {{game2}}. Scegli un server dello stesso gioco.",
     "compiledPluginsBackupWerent_one": "{{count}} plugin compilato del backup non è stato ripristinato, come hai scelto. Il sorgente (.sma) è tornato se era nel backup: ricompilalo nella pagina «Mod».",
     "compiledPluginsBackupWerent_other": "{{count}} plugin compilati del backup non sono stati ripristinati, come hai scelto. I sorgenti (.sma) sono tornati se erano nel backup: ricompilali nella pagina «Mod».",
@@ -103,7 +103,7 @@
     "notAvailable": "Non disponibile.",
     "notPutBackVersion": "Non rimessi, perché questa versione di Loner-Strike non può installarli: {{names}}.",
     "olderVersionLonerStrike": "Da una versione precedente di Loner-Strike, lasciati com'erano: {{names}}. «Aggiorna tutto» nella loro pagina li porta all'ultima versione.",
-    "openBackupAgainLoner": "Riapri il backup: Loner-Strike lo ha perso di vista.",
+    "openBackupAgainLoner": "Riapri il backup: non è più possibile seguirlo.",
     "pickAtLeastOnePart": "Scegli almeno una parte di cui fare il backup.",
     "pickBack": "Scegli di cosa fare il backup.",
     "pickLeastOnePart": "Scegli almeno una parte da ripristinare.",
@@ -121,7 +121,7 @@
     "stopFirstThenRestore": "Prima ferma il server {{name}}, poi ripristina.",
     "thatsBeingRestoredAlready": "È già in fase di ripristino.",
     "theBackupIsMissing": "Nel backup manca {{name}}.",
-    "thePasswordsInThisBackup": "Le password in questo backup sono state protette da una versione più recente di Loner-Strike. Aggiorna l'app, o ripristina senza di loro.",
+    "thePasswordsInThisBackup": "Le password in questo backup sono state protette da una versione più recente di Loner-Strike. Aggiorna l'app oppure ripristina senza.",
     "thereIsntEnoughFreeSpace": "Spazio libero insufficiente per questo ripristino: servono circa {{want}} e sul disco ne restano {{free}}. Libera un po' di spazio, poi riprova.",
     "updatedVersionBackupOlder": "Aggiornati a questa versione, perché il backup ne aveva di precedenti: {{names}}.",
     "websiteDownloadsDiscordIsntSet": "«Sito, download e Discord» non è ancora configurato sulla macchina: {{reason}}"
@@ -292,7 +292,7 @@
     "serverIsntMore": "Quel server non c'è più.",
     "thatDidntFinish": "Non è arrivato alla fine.",
     "theCheckDidntFinish": "Il controllo non è arrivato alla fine.",
-    "thisServerRunsAHam": "Questo server usa un modulo Ham Sandwich che non è quello corretto di Loner-Strike. Il modulo ufficiale usa memoria già liberata al cambio mappa, e i server vanno in crash."
+    "thisServerRunsAHam": "Questo server usa un modulo Ham Sandwich diverso dalla versione corretta da Loner-Strike. Il modulo ufficiale usa memoria già liberata al cambio mappa e fa crashare i server."
   },
   "editor": {
     "bulk": {
@@ -331,11 +331,11 @@
         "hiddenSaves_other": "{{count}} facce che nessuno vede non sono NULL. Renderle NULL risparmia circa {{kb}} KB di illuminazione e {{kept}} facce che il compilatore terrebbe.",
         "hiddenTidy_one": "{{count}} faccia che nessuno vede non è NULL. Il compilatore la scarta da solo, quindi NULL serve solo a riordinare la mappa.",
         "hiddenTidy_other": "{{count}} facce che nessuno vede non sono NULL. Il compilatore le scarta da solo, quindi NULL serve solo a riordinare la mappa.",
-        "hiddenVoidSavesOne_one": "{{count}} faccia che nessuno vede (rivolte al vuoto fuori dalla mappa: {{void}}) non è NULL. Renderla NULL risparmia circa {{kb}} KB di illuminazione e 1 faccia che il compilatore terrebbe.",
+        "hiddenVoidSavesOne_one": "{{count}} faccia che nessuno vede (rivolta al vuoto fuori dalla mappa: {{void}}) non è NULL. Renderla NULL risparmia circa {{kb}} KB di illuminazione e 1 faccia che il compilatore terrebbe.",
         "hiddenVoidSavesOne_other": "{{count}} facce che nessuno vede (rivolte al vuoto fuori dalla mappa: {{void}}) non sono NULL. Renderle NULL risparmia circa {{kb}} KB di illuminazione e 1 faccia che il compilatore terrebbe.",
-        "hiddenVoidSaves_one": "{{count}} faccia che nessuno vede (rivolte al vuoto fuori dalla mappa: {{void}}) non è NULL. Renderla NULL risparmia circa {{kb}} KB di illuminazione e {{kept}} facce che il compilatore terrebbe.",
+        "hiddenVoidSaves_one": "{{count}} faccia che nessuno vede (rivolta al vuoto fuori dalla mappa: {{void}}) non è NULL. Renderla NULL risparmia circa {{kb}} KB di illuminazione e {{kept}} facce che il compilatore terrebbe.",
         "hiddenVoidSaves_other": "{{count}} facce che nessuno vede (rivolte al vuoto fuori dalla mappa: {{void}}) non sono NULL. Renderle NULL risparmia circa {{kb}} KB di illuminazione e {{kept}} facce che il compilatore terrebbe.",
-        "hiddenVoidTidy_one": "{{count}} faccia che nessuno vede (rivolte al vuoto fuori dalla mappa: {{void}}) non è NULL. Il compilatore la scarta da solo, quindi NULL serve solo a riordinare la mappa.",
+        "hiddenVoidTidy_one": "{{count}} faccia che nessuno vede (rivolta al vuoto fuori dalla mappa: {{void}}) non è NULL. Il compilatore la scarta da solo, quindi NULL serve solo a riordinare la mappa.",
         "hiddenVoidTidy_other": "{{count}} facce che nessuno vede (rivolte al vuoto fuori dalla mappa: {{void}}) non sono NULL. Il compilatore le scarta da solo, quindi NULL serve solo a riordinare la mappa."
       },
       "textureIsntMapsWads_one": "La texture «{{name}}» non è in nessuno dei WAD della mappa ({{count}} brush).",
@@ -484,7 +484,7 @@
       "tubeNeedsBetweenSides": "Il tubo richiede da 3 a 32 lati."
     },
     "shear": {
-      "pickEdgeSelectionShear": "Scegli un bordo della selezione lungo cui inclinare.",
+      "pickEdgeSelectionShear": "Seleziona uno spigolo della selezione lungo cui inclinare.",
       "thatShearIsntANumber": "L'inclinazione non è un numero.",
       "thatsTooSteepToShear": "È troppo ripido da inclinare (più di {{max}} unità in lunghezza per ogni unità in larghezza). Inclina di meno, o ruota il brush."
     },
@@ -528,15 +528,15 @@
     "unknownServer": "Server sconosciuto."
   },
   "game": {
-    "offline": "Nessun gioco caricato. Avvialo da «Gioca».",
+    "offline": "Nessuna partita caricata. Avviane una da «Gioca».",
     "serverUsingGamesPort": "Il server «{{name}}» usa la porta del tuo gioco ({{port}}). Fermalo per hostare dal tuo gioco.",
     "theGameIsRunningBut": "Il gioco è avviato ma Loner-Strike non risponde al suo interno. Riavvia la mappa; se non basta, apri «Mod» e fai clic su «Ripara»."
   },
   "gamebanana": {
-    "installedFilesReplacingOriginalsCome_one": "Installato {{name}} ({{count}} file, sostituisce {{replaced}}; gli originali tornano se lo rimuovi).",
-    "installedFilesReplacingOriginalsCome_other": "Installato {{name}} ({{count}} file, sostituisce {{replaced}}; gli originali tornano se lo rimuovi).",
-    "installedFiles_one": "Installato {{name}} ({{count}} file).",
-    "installedFiles_other": "Installato {{name}} ({{count}} file)."
+    "installedFilesReplacingOriginalsCome_one": "Installato: {{name}} ({{count}} file, al posto di {{replaced}}; se lo rimuovi tornano gli originali).",
+    "installedFilesReplacingOriginalsCome_other": "Installato: {{name}} ({{count}} file, al posto di {{replaced}}; se lo rimuovi tornano gli originali).",
+    "installedFiles_one": "Installato: {{name}} ({{count}} file).",
+    "installedFiles_other": "Installato: {{name}} ({{count}} file)."
   },
   "hamguard": {
     "couldntKeepCopyHam": "Impossibile tenere una copia del modulo Ham Sandwich che c'era ({{reason}}).",
@@ -616,8 +616,8 @@
     "noFreePortHidden": "Nessuna porta libera per il server nascosto.",
     "noServers": "Non hai ancora server.",
     "setUpTheGameFirst": "Prima installa il gioco.",
-    "stoppedBotsLearnedMaps_one": "Fermato. I bot hanno imparato {{learned}} mappa su {{count}}.",
-    "stoppedBotsLearnedMaps_other": "Fermato. I bot hanno imparato {{learned}} mappe su {{count}}.",
+    "stoppedBotsLearnedMaps_one": "Fermato. Mappe imparate dai bot: {{learned}} su {{count}}.",
+    "stoppedBotsLearnedMaps_other": "Fermato. Mappe imparate dai bot: {{learned}} su {{count}}.",
     "theHiddenServerDidntStart": "Il server nascosto non si è avviato ({{reason}}).",
     "theHiddenServersStartFile": "Impossibile scrivere il file di avvio del server nascosto ({{reason}}).",
     "valvesServerForCameWithout": "Il server di Valve per {{game}} è arrivato senza bot e il tuo gioco non ne ha da prestargli. Apri «Mod» e fai clic su «Ripara», poi riprova."
@@ -719,7 +719,7 @@
     "couldntSave": "Impossibile salvarlo.",
     "couldntSaveTheBotCount": "Impossibile salvare il numero di bot ({{reason}}).",
     "isntOneSettings": "Non è una delle sue impostazioni.",
-    "isntSettingHere": "Qui non è un'impostazione.",
+    "isntSettingHere": "Qui questa impostazione non esiste.",
     "nothingToChange": "Niente da cambiare.",
     "nothingToReset": "Niente da reimpostare.",
     "thatModeIsntInstalled": "Quella modalità non è installata.",
@@ -747,7 +747,7 @@
     "checkServerFirst": "Prima controlla il server.",
     "closeGameComputerFirst": "Prima chiudi il gioco sul computer, poi premi «Entra».",
     "commandCanOnlySent": "Quel comando si può inviare solo dal computer su cui gira Loner-Strike.",
-    "consolePasswordsAre8": "Le password della console hanno da 8 a 32 tra lettere, numeri, - e _.",
+    "consolePasswordsAre8": "Le password della console hanno da 8 a 32 caratteri tra lettere, numeri, - e _.",
     "couldntClearComputersCopy": "Impossibile cancellare la copia di questo computer ({{reason}}).",
     "couldntCopy": "Impossibile copiare {{rel}} ({{reason}}).",
     "couldntCopyIfServer": "Impossibile copiare {{file}} ({{reason}}). Se il server è in esecuzione, fermalo e riprova.",
@@ -785,7 +785,7 @@
     "machineCounterStrikeServer": "Quella macchina è {{arch}}. Il server di Counter-Strike gira solo su macchine x86 (AMD o Intel).",
     "noCounterStrike1": "Lì dentro non c'è una cartella di Counter-Strike 1.6 o Condition Zero.",
     "onlyServerWhoseSetup": "Si può riprovare solo un server la cui installazione non è finita.",
-    "peopleArePlayingRestart": "C'è gente che ci sta giocando. Riavvia la macchina quando se ne sono andati.",
+    "peopleArePlayingRestart": "C'è gente che ci sta giocando. Riavvia la macchina quando il server si svuota.",
     "pickCS16": "Scegli CS 1.6 o Condition Zero.",
     "pickCounterStrike1": "Scegli Counter-Strike 1.6 o Condition Zero.",
     "pickFolderNotRelative": "Scegli una cartella, non un percorso relativo.",
@@ -850,7 +850,7 @@
       "couldntCompileTheCompilerDidnt": "Impossibile compilare {{path}}: il compilatore non è partito o ci ha messo troppo.",
       "couldntCopyTheModeMap": "Impossibile copiare il kit di mappe della modalità {{name}} ({{reason}}).",
       "couldntReadFromLonerStrikes": "Impossibile leggere {{path}} dai file di Loner-Strike ({{reason}}).",
-      "keptChangesVersionsBeside": "Le tue modifiche a {{path}} sono state tenute. Quello di questa versione è accanto, come {{path}}.new.",
+      "keptChangesVersionsBeside": "Le tue modifiche a {{path}} sono state mantenute. Il file di questa versione è accanto, come {{path}}.new.",
       "lonerStrikesFilesAreDamaged": "I file di Loner-Strike sono danneggiati (suoni Quake: {{reason}}).",
       "lonerStrikesFilesAreIncomplete": "I file di Loner-Strike sono incompleti ({{file}}: {{reason}}).",
       "lonerStrikesFilesIncomplete": "I file di Loner-Strike sono incompleti (suoni Quake: {{reason}}).",
@@ -881,7 +881,7 @@
       "filesCouldntPutBack_other": "Impossibile rimettere {{count}} file (il gioco è in esecuzione?): {{files}}",
       "refusedWriteOutsideGame": "Scrittura fuori dalla cartella del gioco rifiutata ({{path}})."
     },
-    "removedMapDownloads_one": "Rimosso {{count}} download di mappe",
+    "removedMapDownloads_one": "Rimosso {{count}} download di mappa",
     "removedMapDownloads_other": "Rimossi {{count}} download di mappe",
     "setupAlreadyWorkingSomething": "L'installazione sta già lavorando a qualcosa. Aspetta che finisca."
   },
@@ -1084,7 +1084,7 @@
       "couldntCopyToTheServer": "Impossibile copiare {{name}} sul server ({{reason}}).",
       "couldntKeepTheGraph": "Impossibile tenere il grafo ({{reason}}).",
       "couldntKeepVersionWhy": "Impossibile tenere la versione che hai ({{reason}}).",
-      "couldntNoteTheCredit": "Impossibile annotare il credito ({{reason}}).",
+      "couldntNoteTheCredit": "Impossibile registrare i crediti ({{reason}}).",
       "couldntNoteTheEarlierVersion": "Impossibile annotare la versione precedente ({{reason}}).",
       "couldntNoteTheInstall": "Impossibile annotare l'installazione ({{reason}}).",
       "couldntPutTheEarlierVersion": "Impossibile rimettere la versione precedente ({{reason}}).",
@@ -1149,7 +1149,7 @@
       "couldntNoteWhereItCame": "Impossibile annotare da dove arriva ({{reason}}).",
       "couldntSaveThePreview": "Impossibile salvare l'anteprima ({{reason}}).",
       "downloadHasNoCreature": "Questo download non contiene creature (creatures/creatures.ini).",
-      "madeOwnCopyShare": "Creato {{name}}, la tua copia di {{name2}}. Condividilo quando l'avrai reso tuo.",
+      "madeOwnCopyShare": "Hai creato {{name}}, la tua copia di {{name2}}. Condividila quando l'avrai personalizzata.",
       "noTypeCalledCreatures": "Tra le tue creature non c'è un tipo chiamato {{name}}. Prima salvalo nello Studio delle creature."
     },
     "creaturepack": {
@@ -1466,7 +1466,7 @@
     },
     "health": {
       "aSimulationIsAlreadyRunning": "C'è già una simulazione in corso. Aspetta che finisca, o prima fermala.",
-      "botsDontKnowNo": "I bot non conoscono ancora {{name}}: non ha un nav. Prima insegna la mappa ai bot («Mappe», poi «Insegna ai bot»), poi controllala.",
+      "botsDontKnowNo": "I bot non conoscono ancora la mappa {{name}}: non ha un nav. Prima insegna la mappa ai bot («Mappe», poi «Insegna ai bot»), poi controllala.",
       "couldntClearTheOldHidden": "Impossibile ripulire il vecchio server nascosto ({{reason}}).",
       "couldntCopyIntoTheHidden": "Impossibile copiare {{path}} nel server nascosto ({{reason}}).",
       "couldntMakeHiddenServers": "Impossibile creare la cartella maps del server nascosto ({{reason}}).",
@@ -1624,7 +1624,7 @@
       "thisTraceFileHasNo": "Questo file di traccia non contiene righe dei bot."
     },
     "requirements": {
-      "aLinkIsAGamebanana": "Un link è una pagina Mod o Spray di GameBanana.",
+      "aLinkIsAGamebanana": "Il link deve essere una pagina Mod o Spray di GameBanana.",
       "atMostRecommendedMaps": "Al massimo {{max}} mappe consigliate.",
       "couldntSaveTheRequirements": "Impossibile salvare i requisiti ({{reason}}).",
       "linkNeedsPagesNumber": "Un link richiede il numero della pagina.",
@@ -1660,8 +1660,8 @@
     },
     "spritemaker": {
       "aPictureCouldntBeRead": "Impossibile leggere un'immagine.",
-      "clearColorIsntColor": "Il colore trasparente non è un colore (#rrggbb).",
-      "colorIsntColorRrggbb": "Il colore non è un colore (#rrggbb).",
+      "clearColorIsntColor": "Il colore trasparente non è valido (usa #rrggbb).",
+      "colorIsntColorRrggbb": "Il colore non è valido (usa #rrggbb).",
       "isntPictureSpriteMaker": "Non è un'immagine che il creatore di sprite sa leggere. Usa PNG, JPEG, BMP, TGA o WebP.",
       "pickARenderFormatNormal": "Scegli un formato di render: normal, additive, index alpha o alpha test.",
       "pickHowFaces": "Scegli l'orientamento: da 0 a 4.",

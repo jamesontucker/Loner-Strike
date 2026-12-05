@@ -40,7 +40,7 @@
   "vlanInfo": {
     "zerotier": "ZeroTier collega i vostri computer in un'unica rete privata via internet, così la tua partita compare nella scheda LAN degli amici come se foste nella stessa stanza. Tutti lo installano ed entrano nella tua rete.",
     "radmin": "Radmin VPN è una LAN virtuale gratuita per Windows, molto usata per i giochi vecchi. Tutti lo installano ed entrano nella tua rete, poi la tua partita compare nella loro scheda LAN.",
-    "hamachi": "Hamachi è una LAN virtuale più vecchia che molti usano ancora per giocare. Tutti entrano nella tua rete con il suo ID e la password; le reti gratuite contengono 5 persone."
+    "hamachi": "Hamachi è una LAN virtuale più vecchia che molti usano ancora per giocare. Tutti entrano nella tua rete con il suo ID e la password; le reti gratuite arrivano a 5 persone."
   },
   "invite": {
     "join": "Entra nella mia partita di {{game}}.",
@@ -49,7 +49,7 @@
     "browser": "Incolla questo nella barra degli indirizzi del browser e Steam apre il gioco ed entra:",
     "console": "Oppure nel gioco apri la console (~) e scrivi:",
     "password": "Password: {{pw}}",
-    "firstTime": "La prima volta che entri scarica le mie mappe, potrebbe volerci un minuto."
+    "firstTime": "La prima volta che entri, il gioco scarica le mie mappe: potrebbe volerci un minuto."
   },
   "copied": "Copiato",
   "copyFailed": "Impossibile copiare. Seleziona il testo e copialo tu.",
@@ -84,7 +84,7 @@
     "hamachiHint": "In Hamachi crea una nuova rete con un ID e una password e manda entrambi agli amici, così possono entrare."
   },
   "lan": {
-    "same": "Mettete tutti sulla stessa rete",
+    "same": "Metti tutti sulla stessa rete",
     "sameNote": "Stessa rete Wi-Fi, o collegati allo stesso router.",
     "startServer": "Avvia il server",
     "startGame": "Avvia la tua partita",
@@ -98,8 +98,8 @@
     "open": "Apri la porta sul router",
     "openInfo": "Gli amici si connettono direttamente al tuo computer, quindi il ping è il più basso possibile. Serve l'UPnP attivo sul router, e non funziona se il tuo provider condivide un indirizzo tra più clienti.",
     "note": "Loner-Strike chiede al router di mandare il traffico del gioco a questo computer (UPnP), e chiude di nuovo la porta quando fermi o esci.",
-    "elsewhereServer": "La connessione diretta è aperta ora per la porta {{port}}. Avviarla qui la sposta su questo server.",
-    "elsewhereGame": "La connessione diretta è aperta ora per la porta {{port}}. Avviarla qui la sposta su questo gioco.",
+    "elsewhereServer": "La connessione diretta ora è aperta sulla porta {{port}}. Se la avvii qui, passa a questo server.",
+    "elsewhereGame": "La connessione diretta ora è aperta sulla porta {{port}}. Se la avvii qui, passa a questo gioco.",
     "stop": "Ferma",
     "stopping": "Arresto…",
     "start": "Avvia",
@@ -130,8 +130,8 @@
     "share": "Condividi la partita",
     "onlyOpen": "La condivisione funziona solo mentre Loner-Strike è aperto.",
     "onceConnected": "Disponibile quando questo computer è connesso.",
-    "elsewhereServer": "playit.gg sta condividendo ora la tua partita o un altro server. Avviarlo qui lo sposta.",
-    "elsewhereGame": "playit.gg sta condividendo ora un server. Avviarlo qui lo sposta.",
+    "elsewhereServer": "playit.gg ora sta condividendo la tua partita o un altro server. Se lo avvii qui, si sposta qui.",
+    "elsewhereGame": "playit.gg ora sta condividendo un server. Se lo avvii qui, si sposta qui.",
     "stopSharing": "Interrompi la condivisione",
     "stopping": "Arresto…",
     "startSharing": "Avvia la condivisione",
@@ -149,8 +149,8 @@
     "openAppMac": "Apri l'app Tailscale dalla barra dei menu e connettiti.",
     "openAppWindows": "Apri l'app Tailscale dall'area di notifica e connettiti.",
     "after": "Dopo l'installazione.",
-    "letIn": "Fai entrare il tuo amico",
-    "letInNote": "Anche il tuo amico installa Tailscale. Poi condividi con lui questo computer, o invitalo nella tua rete, dalla <link>console di amministrazione di Tailscale</link>."
+    "letIn": "Fai entrare gli amici",
+    "letInNote": "Anche gli amici installano Tailscale. Poi condividi con loro questo computer, o invitali nella tua rete, dalla <link>console di amministrazione di Tailscale</link>."
   },
   "server": {
     "pwRule": "Le password possono usare lettere, numeri, - e _.",

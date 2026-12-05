@@ -14,7 +14,7 @@
     "title": "Aggiornamenti",
     "available": "È disponibile la versione {{version}}.",
     "whatsNew": "Novità",
-    "upToDateSince": "Hai la versione più recente all'ultimo controllo.",
+    "upToDateSince": "All'ultimo controllo avevi già la versione più recente.",
     "notChecked": "Non ancora controllato.",
     "latest": "Hai già l'ultima versione.",
     "installOnComputer": "Installalo sul computer su cui gira Loner-Strike.",
@@ -91,7 +91,7 @@
     "choosing": "Scelta…",
     "choosingFolder": "Scelta di una cartella…",
     "pickInfo": "Per un gioco che Loner-Strike non ha trovato da solo, per esempio su un altro disco. Le cartelle che aggiungi sono elencate qui sopra; «Dimentica» la toglie solo dall'elenco e non elimina niente.",
-    "added": "Aggiunta. Esegui l'installazione completa per installare il gioco che contiene."
+    "added": "Aggiunta. Esegui l'installazione completa per configurare il gioco in quella cartella."
   },
   "serversDir": {
     "title": "Cartella dei server",
@@ -109,7 +109,7 @@
   "setup": {
     "title": "Installazione",
     "note": "Aggiungi o rimuovi modalità di gioco e add-on, o installa un altro gioco.",
-    "backedUp": "Di tutto ciò che Loner-Strike ha modificato c'è un backup, quindi rimuoverlo riporta il gioco com'era.",
+    "backedUp": "Loner-Strike fa il backup di tutto ciò che modifica, quindi se lo rimuovi il gioco torna com'era.",
     "runFull": "Esegui l'installazione completa",
     "runFullInfo": "Installa un altro gioco, o aggiungi o rimuovi molte modalità in una volta. Non si perde niente di ciò che è già installato.",
     "watchIntro": "Guarda l'intro",
@@ -128,7 +128,7 @@
     "note": "Tutto in un file: le impostazioni delle modalità del tuo gioco, preset, admin, ban, rotazione delle mappe, i tuoi plugin e le tue mappe, e quali mod ha; ogni server; e le preferenze dell'app. Per dopo una reinstallazione, o per passare a un altro computer. Il backup di un singolo server si fa dalla sua pagina.",
     "toFile": "Backup su file",
     "passwords": "Le password vengono incluse solo se proteggi il backup con una tua password.",
-    "everything": "Backup di tutto",
+    "everything": "Fai il backup di tutto",
     "justGame": "Solo il tuo gioco",
     "restore": "Ripristina un backup",
     "restoreNote": "Ripristina tutto ciò che c'è in un file di backup, o solo le parti che scegli.",

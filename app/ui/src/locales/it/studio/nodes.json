@@ -40,7 +40,7 @@
     },
     "event~round_ended": {
       "title": "Round terminato",
-      "help": "Si attiva quando finisce un round. «Vincitore» è nessuna squadra in caso di pareggio.",
+      "help": "Si attiva quando finisce un round. «Vincitore» resta vuoto (nessuna squadra) in caso di pareggio.",
       "example": "Il nodo «Round terminato» mostra nella console del server ciò che restituisce.",
       "out": {
         "then": {
@@ -58,8 +58,8 @@
     },
     "event~player_killed": {
       "title": "Giocatore ucciso",
-      "help": "Si attiva quando un giocatore muore. «Attaccante» è nessuno quando a uccidere è stato il mondo (una caduta, la bomba).",
-      "more": "Si attiva una volta per ogni morte. «Attaccante» è nessuno quando è stato il mondo (una caduta, la bomba, un trigger_hurt): controlla con «È valido?» prima di dare qualcosa all'attaccante.",
+      "help": "Si attiva quando un giocatore muore. «Attaccante» resta vuoto quando a uccidere è stato il mondo (una caduta, la bomba).",
+      "more": "Si attiva una volta per ogni morte. «Attaccante» resta vuoto quando è stato il mondo (una caduta, la bomba, un trigger_hurt): controlla con «È valido?» prima di dare qualcosa all'attaccante.",
       "example": "Il nodo «Giocatore ucciso» mostra nella console del server ciò che restituisce.",
       "out": {
         "then": {
@@ -496,7 +496,7 @@
     },
     "comp~on_meeting_end": {
       "title": "Riunione terminata",
-      "help": "Una riunione è terminata; «Espulso» è nessuno quando nessuno è stato votato fuori.",
+      "help": "Una riunione è terminata; «Espulso» resta vuoto quando nessuno è stato espulso con il voto.",
       "example": "Il nodo «Riunione terminata» mostra nella console del server ciò che restituisce.",
       "out": {
         "then": {
@@ -693,9 +693,9 @@
       }
     },
     "logic~not": {
-      "title": "Non logico",
+      "title": "NOT (negazione)",
       "help": "Vero diventa Falso e Falso diventa Vero.",
-      "example": "All'inizio di un round il valore di «Non logico» viene letto e mostrato nella console del server.",
+      "example": "All'inizio di un round il valore di «NOT (negazione)» viene letto e mostrato nella console del server.",
       "in": {
         "a": {
           "label": "Ingresso",
@@ -791,7 +791,7 @@
     },
     "player~get_health": {
       "title": "Vita del giocatore",
-      "help": "La vita di un giocatore (0 se è morto o se è nessuno).",
+      "help": "La vita di un giocatore (0 se è morto o se non c'è nessun giocatore).",
       "example": "Quando un giocatore spawna, il valore di «Vita del giocatore» viene letto e mostrato nella console del server.",
       "in": {
         "player": {
@@ -918,7 +918,7 @@
       "out": {
         "out": {
           "label": "Valore",
-          "help": "Valore: il tipo della variabile."
+          "help": "Valore: dello stesso tipo della variabile."
         }
       },
       "params": {
@@ -946,7 +946,7 @@
         },
         "value": {
           "label": "Valore",
-          "help": "Valore: il tipo della variabile. Lascialo vuoto per usare il valore impostato nel nodo."
+          "help": "Valore: dello stesso tipo della variabile. Lascialo vuoto per usare il valore impostato nel nodo."
         }
       },
       "out": {
@@ -1311,7 +1311,7 @@
       "params": {
         "team": {
           "label": "Squadra",
-          "help": "Scegline uno: Terroristi, Antiterroristi. Se un filo entra nel pin con lo stesso nome, si usa quello.",
+          "help": "Scegli tra: Terroristi, Antiterroristi. Se un filo entra nel pin con lo stesso nome, si usa quello.",
           "choices": {
             "t": "Terroristi",
             "ct": "Antiterroristi"
@@ -1496,7 +1496,7 @@
     },
     "comp~create": {
       "title": "Crea componente",
-      "help": "Crea un componente su un'entità (collegata a «Sull'entità» o quella con questo nome), con key come radius=160 capture_secs=8. Se il punto è occupato (lo Spawn Collision Handling di Unreal): «Crea sempre, ignora le collisioni» (Always Spawn di Unreal: potrebbe restare incastrato); «Prova un punto vicino, ma crea sempre» (Adjust If Possible But Always Spawn); «Prova un punto vicino, non creare se è ancora occupato» (Adjust If Possible But Don't Spawn If Colliding); «Non creare se è occupato» (Do Not Spawn); oppure «Riprova ogni N secondi, fino a M tentativi» (0: finché non è libero). Vicino significa entro «Distanza massima»; «Spostato» indica che è stato spostato. Uscite: «Poi» prosegue subito; «Creato» si attiva quando esiste, «Fallito» quando rinuncia (con «Riprova» possono arrivare più tardi); «Entità», «Riuscito», «Spostato» e «Motivo del fallimento» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ti permettono di provare un'alternativa, come un altro punto. Dove: «Sull'entità» (il suo punto, spostato di «Offset locale» lungo i suoi assi avanti, destra e su; guarda nella stessa direzione dell'entità se «Orienta come Sull'entità» è attivo, ruotato di «Offset di rotazione») oppure «Nella posizione». «Rotazione» (pitch, yaw, roll) imposta direttamente l'orientamento (niente «Vettore velocità» né «Scala»: un componente è una zona).",
+      "help": "Crea un componente su un'entità (collegata a «Sull'entità» o quella con questo nome), con chiavi come radius=160 capture_secs=8. Se il punto è occupato (lo Spawn Collision Handling di Unreal): «Crea sempre, ignora le collisioni» (Always Spawn di Unreal: potrebbe restare incastrato); «Prova un punto vicino, ma crea sempre» (Adjust If Possible But Always Spawn); «Prova un punto vicino, non creare se è ancora occupato» (Adjust If Possible But Don't Spawn If Colliding); «Non creare se è occupato» (Do Not Spawn); oppure «Riprova ogni N secondi, fino a M tentativi» (0: finché non è libero). Vicino significa entro «Distanza massima»; «Spostato» indica che è stato spostato. Uscite: «Poi» prosegue subito; «Creato» si attiva quando esiste, «Fallito» quando rinuncia (con «Riprova» possono arrivare più tardi); «Entità», «Riuscito», «Spostato» e «Motivo del fallimento» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ti permettono di provare un'alternativa, come un altro punto. Dove: «Sull'entità» (il suo punto, spostato di «Offset locale» lungo i suoi assi avanti, destra e su; guarda nella stessa direzione dell'entità se «Orienta come Sull'entità» è attivo, ruotato di «Offset di rotazione») oppure «Nella posizione». «Rotazione» (pitch, yaw, roll) imposta direttamente l'orientamento (niente «Vettore velocità» né «Scala»: un componente è una zona).",
       "risk": "Ogni componente è un'entità: rimuovi quelli che non ti servono più.",
       "example": "All'inizio di un round viene eseguito il nodo «Crea componente» e ne viene mostrato il risultato.",
       "in": {
@@ -1583,7 +1583,7 @@
           "help": "Un nome, come lo conosce la mappa o il gioco (lettere, cifre, _ . -)."
         },
         "keys": {
-          "label": "Key",
+          "label": "Chiavi",
           "help": "Impostazioni del componente, come coppie key=value."
         },
         "blocked": {
@@ -2190,7 +2190,7 @@
     },
     "event~team_changed": {
       "title": "Squadra cambiata",
-      "help": "Si attiva una volta quando un giocatore entra in una squadra o la cambia (Spettatore è nessuna squadra).",
+      "help": "Si attiva una volta quando un giocatore entra in una squadra o la cambia (gli spettatori contano come nessuna squadra).",
       "example": "Il nodo «Squadra cambiata» mostra nella console del server ciò che restituisce.",
       "out": {
         "then": {
@@ -3274,13 +3274,13 @@
       "params": {
         "perk": {
           "label": "Perk",
-          "help": "Scegli tra: Resistenza (+50 % di vita), Mani veloci (ricarica, cambio arma), Double tap (+25 % di danno), Rianimazione rapida, Piedi leggeri (+10 % di velocità).",
+          "help": "Scegli tra: Robustezza (+50 % di vita), Mani rapide (ricarica, cambio arma), Double tap (+25 % di danno), Rianimazione rapida, Passo leggero (+10 % di velocità).",
           "choices": {
-            "tough": "Resistenza (+50 % di vita)",
-            "hands": "Mani veloci (ricarica, cambio arma)",
+            "tough": "Robustezza (+50 % di vita)",
+            "hands": "Mani rapide (ricarica, cambio arma)",
             "doubletap": "Double tap (+25 % di danno)",
             "revive": "Rianimazione rapida",
-            "feet": "Piedi leggeri (+10 % di velocità)"
+            "feet": "Passo leggero (+10 % di velocità)"
           }
         }
       }
@@ -3310,13 +3310,13 @@
       "params": {
         "perk": {
           "label": "Perk",
-          "help": "Scegli tra: Resistenza (+50 % di vita), Mani veloci (ricarica, cambio arma), Double tap (+25 % di danno), Rianimazione rapida, Piedi leggeri (+10 % di velocità).",
+          "help": "Scegli tra: Robustezza (+50 % di vita), Mani rapide (ricarica, cambio arma), Double tap (+25 % di danno), Rianimazione rapida, Passo leggero (+10 % di velocità).",
           "choices": {
-            "tough": "Resistenza (+50 % di vita)",
-            "hands": "Mani veloci (ricarica, cambio arma)",
+            "tough": "Robustezza (+50 % di vita)",
+            "hands": "Mani rapide (ricarica, cambio arma)",
             "doubletap": "Double tap (+25 % di danno)",
             "revive": "Rianimazione rapida",
-            "feet": "Piedi leggeri (+10 % di velocità)"
+            "feet": "Passo leggero (+10 % di velocità)"
           }
         }
       }
@@ -3340,13 +3340,13 @@
       "params": {
         "perk": {
           "label": "Perk",
-          "help": "Scegli tra: Resistenza (+50 % di vita), Mani veloci (ricarica, cambio arma), Double tap (+25 % di danno), Rianimazione rapida, Piedi leggeri (+10 % di velocità).",
+          "help": "Scegli tra: Robustezza (+50 % di vita), Mani rapide (ricarica, cambio arma), Double tap (+25 % di danno), Rianimazione rapida, Passo leggero (+10 % di velocità).",
           "choices": {
-            "tough": "Resistenza (+50 % di vita)",
-            "hands": "Mani veloci (ricarica, cambio arma)",
+            "tough": "Robustezza (+50 % di vita)",
+            "hands": "Mani rapide (ricarica, cambio arma)",
             "doubletap": "Double tap (+25 % di danno)",
             "revive": "Rianimazione rapida",
-            "feet": "Piedi leggeri (+10 % di velocità)"
+            "feet": "Passo leggero (+10 % di velocità)"
           }
         }
       }
@@ -3856,9 +3856,9 @@
       }
     },
     "npc~on_talk": {
-      "title": "Parlato con NPC",
+      "title": "Dialogo con NPC",
       "help": "Si attiva quando un giocatore preme USA su un NPC (dopo il suo saluto). Lascia vuoto il nome per qualsiasi NPC.",
-      "example": "Il nodo «Parlato con NPC» mostra nella console del server ciò che restituisce.",
+      "example": "Il nodo «Dialogo con NPC» mostra nella console del server ciò che restituisce.",
       "out": {
         "then": {
           "help": "Prosegue quando ha finito."
@@ -3905,7 +3905,7 @@
     },
     "npc~choose": {
       "title": "Di' e scegli",
-      "help": "L'NPC (o un narratore, se non è collegato nessuno) dice una frase e il giocatore sceglie una risposta; ogni risposta esegue la sua uscita (più tardi, quando sceglie) e «Scelta» dice quale (1-6; 0 per nessuna). «Tempo scaduto»: nessuna scelta in tempo. «Se n'è andato»: si è allontanato, è morto, è uscito o l'ha chiuso. Ogni testo può arrivare da un filo (una variabile, una cella di tabella), così un solo nodo può gestire un'intera conversazione da una tabella dati; «Risposte» imposta quante ne vengono offerte (quelle vuote vengono saltate). Una conversazione per giocatore: una nuova chiude la vecchia (come «Se n'è andato»).",
+      "help": "L'NPC (o un narratore, se non è collegato nessuno) dice una frase e il giocatore sceglie una risposta; ogni risposta esegue la sua uscita (più tardi, quando sceglie) e «Scelta» dice quale (1-6; 0 per nessuna). «Tempo scaduto»: nessuna scelta in tempo. «Si allontana»: il giocatore si allontana, muore, esce o chiude la conversazione. Ogni testo può arrivare da un filo (una variabile, una cella di tabella), così un solo nodo può gestire un'intera conversazione da una tabella dati; «Risposte» imposta quante ne vengono offerte (quelle vuote vengono saltate). Una conversazione per giocatore: una nuova chiude la vecchia (come «Si allontana»).",
       "example": "Quando un giocatore spawna viene eseguito il nodo «Di' e scegli» e ne viene mostrato il risultato.",
       "in": {
         "exec": {
@@ -3990,7 +3990,7 @@
           "help": "Si attiva quando nessuna risposta è stata scelta in tempo."
         },
         "away": {
-          "label": "Se n'è andato",
+          "label": "Si allontana",
           "help": "Si attiva quando il giocatore si è allontanato."
         },
         "picked": {
@@ -5063,7 +5063,7 @@
     },
     "wave~table": {
       "title": "Attiva tabella dei round",
-      "help": "D'ora in poi ogni «Avvia ondata» pianifica un round di sopravvivenza zombie sugli spawner di ondate della mappa: quante creature (in base al round e alla dimensione della squadra), quali tipi (sbloccati per round, con sostituti), la loro vita, boss, branchi, pesanti, livelli, quante vive insieme. Una sezione di waves.ini sostituisce il mix integrato. «Le creature cacciano i giocatori»: attivo, vanno verso i difensori da qualsiasi punto; disattivo, ogni tipo mantiene la propria aggressività (un segugio combatte solo ciò che gli si avvicina). «Fuggi se ferite gravemente»: «Mai», continuano ad avanzare; «Come la creatura», ogni tipo scappa alla propria soglia di fuga. Una sezione di waves.ini (hunt =, flee =) o la riga di un'ondata (hunt=0 flee=own) può comunque decidere diversamente per le sue ondate.",
+      "help": "D'ora in poi ogni «Avvia ondata» pianifica un round di sopravvivenza zombie sugli spawner di ondate della mappa: quante creature (in base al round e alla dimensione della squadra), quali tipi (sbloccati per round, con sostituti), la loro vita, boss, branchi, pesanti, livelli, quante vive insieme. Una sezione di waves.ini sostituisce il mix integrato. «Le creature cacciano i giocatori»: attivo, vanno verso i difensori da qualsiasi punto; disattivo, ogni tipo mantiene la propria aggressività (un segugio combatte solo ciò che gli si avvicina). «Fuggono se ferite gravemente»: «Mai», continuano ad avanzare; «Come la creatura», ogni tipo scappa alla propria soglia di fuga. Una sezione di waves.ini (hunt =, flee =) o la riga di un'ondata (hunt=0 flee=own) può comunque decidere diversamente per le sue ondate.",
       "example": "All'inizio di un round viene eseguito il nodo «Attiva tabella dei round».",
       "in": {
         "exec": {
@@ -5097,7 +5097,7 @@
           "help": "Attivo o disattivo."
         },
         "flee": {
-          "label": "Fuggi se ferite gravemente",
+          "label": "Fuggono se ferite gravemente",
           "help": "Scegli tra: Mai, Come la creatura.",
           "choices": {
             "never": "Mai",
@@ -5440,9 +5440,9 @@
       }
     },
     "game~max_players": {
-      "title": "Giocatori massimi",
+      "title": "Giocatori max",
       "help": "Quanti giocatori accetta il server.",
-      "example": "All'inizio di un round il valore di «Giocatori massimi» viene letto e mostrato nella console del server.",
+      "example": "All'inizio di un round il valore di «Giocatori max» viene letto e mostrato nella console del server.",
       "out": {
         "out": {
           "label": "Massimo",
@@ -5942,7 +5942,7 @@
     },
     "world~team_balance": {
       "title": "Bilanciamento squadre",
-      "help": "Il gioco sposta i giocatori per pareggiare le squadre? (mp_autoteambalance)",
+      "help": "Il gioco sposta i giocatori per bilanciare le squadre? (mp_autoteambalance)",
       "example": "All'inizio di un round il valore di «Bilanciamento squadre» viene letto e mostrato nella console del server.",
       "out": {
         "out": {
@@ -5953,7 +5953,7 @@
     },
     "world~set_team_balance": {
       "title": "Imposta bilanciamento squadre",
-      "help": "Permette al gioco di spostare i giocatori per pareggiare le squadre (attivo) o no (disattivo). (mp_autoteambalance)",
+      "help": "Permette al gioco di spostare i giocatori per bilanciare le squadre (attivo) o no (disattivo). (mp_autoteambalance)",
       "example": "All'inizio di un round viene eseguito il nodo «Imposta bilanciamento squadre».",
       "in": {
         "exec": {
@@ -6597,7 +6597,7 @@
     },
     "player~by_index": {
       "title": "Giocatore dall'indice",
-      "help": "Il giocatore in questo slot (da 1 a «Giocatori massimi»; nessuno se è vuoto).",
+      "help": "Il giocatore in questo slot (da 1 a «Giocatori max»; nessuno se è vuoto).",
       "example": "All'inizio di un round il valore di «Giocatore dall'indice» viene letto e mostrato nella console del server.",
       "in": {
         "i": {
@@ -6671,7 +6671,7 @@
     },
     "player~transform": {
       "title": "Ottieni transform",
-      "help": "Dov'è un giocatore, dove guarda (pitch, yaw), quanto veloce si muove e se è a terra o abbassato.",
+      "help": "Dov'è un giocatore, dove guarda (pitch, yaw), quanto veloce si muove e se tocca terra o è abbassato.",
       "example": "Quando un giocatore spawna, il valore di «Ottieni transform» viene letto e mostrato nella console del server.",
       "in": {
         "player": {
@@ -6693,7 +6693,7 @@
           "help": "Vettore velocità: una posizione o direzione (X, Y, Z)."
         },
         "ground": {
-          "label": "A terra",
+          "label": "Tocca terra",
           "help": "A terra: sì o no."
         },
         "duck": {
@@ -6894,7 +6894,7 @@
     },
     "player~godmode": {
       "title": "God mode",
-      "help": "Niente può ferire il giocatore (o torna normale).",
+      "help": "Niente può ferire il giocatore (o torna alla normalità).",
       "example": "Quando un giocatore spawna viene eseguito il nodo «God mode».",
       "in": {
         "exec": {
@@ -6919,7 +6919,7 @@
     },
     "player~noclip": {
       "title": "Noclip",
-      "help": "Il giocatore vola attraverso i muri (o torna normale).",
+      "help": "Il giocatore vola attraverso i muri (o torna alla normalità).",
       "example": "Quando un giocatore spawna viene eseguito il nodo «Noclip».",
       "in": {
         "exec": {
@@ -7422,8 +7422,8 @@
     },
     "ent~spawn_prop": {
       "title": "Crea prop",
-      "help": "Un modello (models/...mdl, caricato con la mappa) al posto di un'entità; solido o no. Se il punto è occupato (lo Spawn Collision Handling di Unreal): «Crea sempre, ignora le collisioni» (Always Spawn di Unreal: potrebbe restare incastrato); «Prova un punto vicino, ma crea sempre» (Adjust If Possible But Always Spawn); «Prova un punto vicino, non creare se è ancora occupato» (Adjust If Possible But Don't Spawn If Colliding); «Non creare se è occupato» (Do Not Spawn); oppure «Riprova ogni N secondi, fino a M tentativi» (0: finché non è libero). Vicino significa entro «Distanza massima»; «Spostato» indica che è stato spostato. Uscite: «Poi» prosegue subito; «Creato» si attiva quando esiste, «Fallito» quando rinuncia (con «Riprova» possono arrivare più tardi); «Entità», «Riuscito», «Spostato» e «Motivo del fallimento» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ti permettono di provare un'alternativa, come un altro punto. Dove: «Sull'entità» (il suo punto, spostato di «Offset locale» lungo i suoi assi avanti, destra e su; guarda nella stessa direzione dell'entità se «Orienta come Sull'entità» è attivo, ruotato di «Offset di rotazione») oppure «Nella posizione». «Rotazione» (pitch, yaw, roll) imposta direttamente l'orientamento; «Vettore velocità» lo mette in movimento (una cosa ferma poi cade e scivola); «Scala» ridimensiona modelli e sprite. «Collisione»: «Come dice Solido» (un box da 32 unità), «Nessuna» (ci si passa attraverso), «Box, solo giocatori» o «Box, giocatori e proiettili»: un box grande quanto il modello. In gioco entrambi i box fermano anche i proiettili (il motore non ha un solido solo per i giocatori per un'entità; nell'editor di mappe, solo giocatori è un brush CLIP invisibile).",
-      "more": "Mette un modello nel mondo al posto di un'entità. Il modello viene caricato quando si carica la mappa, quindi dev'essere un file che il server e i giocatori hanno.",
+      "help": "Un modello (models/...mdl, caricato con la mappa) nella posizione di un'entità; solido o no. Se il punto è occupato (lo Spawn Collision Handling di Unreal): «Crea sempre, ignora le collisioni» (Always Spawn di Unreal: potrebbe restare incastrato); «Prova un punto vicino, ma crea sempre» (Adjust If Possible But Always Spawn); «Prova un punto vicino, non creare se è ancora occupato» (Adjust If Possible But Don't Spawn If Colliding); «Non creare se è occupato» (Do Not Spawn); oppure «Riprova ogni N secondi, fino a M tentativi» (0: finché non è libero). Vicino significa entro «Distanza massima»; «Spostato» indica che è stato spostato. Uscite: «Poi» prosegue subito; «Creato» si attiva quando esiste, «Fallito» quando rinuncia (con «Riprova» possono arrivare più tardi); «Entità», «Riuscito», «Spostato» e «Motivo del fallimento» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ti permettono di provare un'alternativa, come un altro punto. Dove: «Sull'entità» (il suo punto, spostato di «Offset locale» lungo i suoi assi avanti, destra e su; guarda nella stessa direzione dell'entità se «Orienta come Sull'entità» è attivo, ruotato di «Offset di rotazione») oppure «Nella posizione». «Rotazione» (pitch, yaw, roll) imposta direttamente l'orientamento; «Vettore velocità» lo mette in movimento (una cosa ferma poi cade e scivola); «Scala» ridimensiona modelli e sprite. «Collisione»: «Come dice Solido» (un box da 32 unità), «Nessuna» (ci si passa attraverso), «Box, solo giocatori» o «Box, giocatori e proiettili»: un box grande quanto il modello. In gioco entrambi i box fermano anche i proiettili (il motore non ha un solido solo per i giocatori per un'entità; nell'editor di mappe, solo giocatori è un brush CLIP invisibile).",
+      "more": "Mette un modello nel mondo nella posizione di un'entità. Il modello viene caricato quando si carica la mappa, quindi dev'essere un file che il server e i giocatori hanno.",
       "risk": "Ogni prop è un'entità; il gioco ha un limite (circa 900). Rimuovi i prop che non ti servono più.",
       "example": "All'inizio di un round viene eseguito il nodo «Crea prop» e ne viene mostrato il risultato.",
       "in": {
@@ -7638,7 +7638,7 @@
     "fx~explosion": {
       "title": "Esplosione",
       "help": "Un'esplosione in una posizione: l'effetto, il suono e il danno ai giocatori nel raggio (0: nessuno).",
-      "risk": "Con il danno può uccidere i giocatori, e quelle contano come morti causate dal mondo.",
+      "risk": "Con il danno può uccidere i giocatori, e queste morti contano come causate dal mondo.",
       "example": "All'inizio di un round viene eseguito il nodo «Esplosione».",
       "in": {
         "exec": {
@@ -7670,9 +7670,9 @@
       }
     },
     "fx~beam": {
-      "title": "Raggio",
+      "title": "Fascio di luce",
       "help": "Un raggio di luce da una posizione a un'altra per qualche secondo.",
-      "example": "All'inizio di un round viene eseguito il nodo «Raggio».",
+      "example": "All'inizio di un round viene eseguito il nodo «Fascio di luce».",
       "in": {
         "exec": {
           "help": "Esegue questo nodo."
@@ -7773,7 +7773,7 @@
     },
     "fx~lights": {
       "title": "Imposta stile luci",
-      "help": "Quanto è luminosa tutta la mappa: normale, buia, buissima, luminosa o tremolante.",
+      "help": "Quanto è luminosa tutta la mappa: normale, buia, molto buia, luminosa o tremolante.",
       "more": "Cambia la luce di tutta la mappa per tutti, finché non torna a «Normale» o cambia la mappa.",
       "example": "All'inizio di un round viene eseguito il nodo «Imposta stile luci».",
       "in": {
@@ -7789,11 +7789,11 @@
       "params": {
         "style": {
           "label": "Luce",
-          "help": "Scegli tra: Normale, Buia, Buissima, Luminosa, Tremolante.",
+          "help": "Scegli tra: Normale, Buia, Molto buia, Luminosa, Tremolante.",
           "choices": {
             "normal": "Normale",
             "dark": "Buia",
-            "darkest": "Buissima",
+            "darkest": "Molto buia",
             "bright": "Luminosa",
             "flicker": "Tremolante"
           }
@@ -7856,11 +7856,11 @@
         },
         "show": {
           "label": "Mostra",
-          "help": "Scegli tra: Attiva, Lampeggiante, Disattiva.",
+          "help": "Scegli tra: Accesa, Lampeggiante, Spenta.",
           "choices": {
-            "on": "Attiva",
+            "on": "Accesa",
             "flash": "Lampeggiante",
-            "off": "Disattiva"
+            "off": "Spenta"
           }
         },
         "r": {
@@ -8799,9 +8799,9 @@
       }
     },
     "event~reloaded": {
-      "title": "Arma ricaricata",
+      "title": "Ricarica iniziata",
       "help": "Si attiva quando un giocatore inizia a ricaricare.",
-      "example": "Il nodo «Arma ricaricata» mostra nella console del server ciò che restituisce.",
+      "example": "Il nodo «Ricarica iniziata» mostra nella console del server ciò che restituisce.",
       "out": {
         "then": {
           "help": "Prosegue quando ha finito."
@@ -9584,9 +9584,9 @@
       }
     },
     "comp~zone_next": {
-      "title": "Prossima zona",
+      "title": "Prossimo movimento della zona",
       "help": "Quando si muove la zona la prossima volta: i secondi prima che inizi (o, mentre si chiude, prima che si fermi), il suo prossimo raggio, se si sta chiudendo ora. «Secondi» è -1 quando non è previsto niente.",
-      "example": "All'inizio di un round il valore di «Prossima zona» viene letto e mostrato nella console del server.",
+      "example": "All'inizio di un round il valore di «Prossimo movimento della zona» viene letto e mostrato nella console del server.",
       "in": {
         "zone": {
           "label": "Zona",
@@ -10321,7 +10321,7 @@
       }
     },
     "fn~call_pure": {
-      "title": "Chiama pura",
+      "title": "Chiama Funzione pura",
       "help": "Calcola le uscite di una Funzione pura dove vengono usate (niente pin di flusso).",
       "params": {
         "func": {
@@ -10396,7 +10396,7 @@
       },
       "params": {
         "closed": {
-          "label": "Parti chiuso",
+          "label": "Chiuso all'inizio",
           "help": "Attivo o disattivo."
         }
       }
@@ -10445,7 +10445,7 @@
           "help": "Esegue questo nodo."
         },
         "open": {
-          "label": "Aperto",
+          "label": "Apri",
           "help": "Apre il cancello."
         },
         "close": {
@@ -10465,7 +10465,7 @@
       },
       "params": {
         "closed": {
-          "label": "Parti chiuso",
+          "label": "Chiuso all'inizio",
           "help": "Attivo o disattivo."
         }
       }
@@ -10638,7 +10638,7 @@
         },
         "item": {
           "label": "Elemento",
-          "help": "Elemento: il tipo impostato in «Contiene»."
+          "help": "Elemento: un valore del tipo impostato in «Contiene»."
         },
         "index": {
           "label": "Indice",
@@ -10783,7 +10783,7 @@
     },
     "timer~by_function": {
       "title": "Imposta timer per Funzione",
-      "help": "Esegue una Funzione (con il suo grafo) dopo qualche secondo, e di nuovo ancora se «In loop» è attivo. I suoi ingressi non ricevono niente (0, vuoto).",
+      "help": "Esegue una Funzione (con il suo grafo) dopo qualche secondo, e poi di continuo se «In loop» è attivo. I suoi ingressi non ricevono niente (0, vuoto).",
       "in": {
         "exec": {
           "help": "Esegue questo nodo."
@@ -10819,7 +10819,7 @@
     },
     "timer~by_event": {
       "title": "Imposta timer per evento",
-      "help": "Esegue un evento personalizzato (senza ingressi) dopo qualche secondo, e di nuovo ancora se «In loop» è attivo.",
+      "help": "Esegue un evento personalizzato (senza ingressi) dopo qualche secondo, e poi di continuo se «In loop» è attivo.",
       "in": {
         "exec": {
           "help": "Esegue questo nodo."
@@ -10936,7 +10936,7 @@
     },
     "creature~nearest": {
       "title": "Creatura più vicina",
-      "help": "La creatura viva più vicina a un punto o a un'entità (un giocatore, un cancello), di un tipo o qualsiasi; nessuna se non ce ne sono.",
+      "help": "La creatura viva più vicina a un punto o a un'entità (un giocatore, un varco), di un tipo o qualsiasi; nessuna se non ce ne sono.",
       "example": "All'inizio di un round il valore di «Creatura più vicina» viene letto e mostrato nella console del server.",
       "in": {
         "pos": {
@@ -11059,7 +11059,7 @@
     },
     "creature~attack": {
       "title": "Creatura: attacca",
-      "help": "Fa inseguire a una creatura un giocatore o un'entità (un cancello, una torretta) finché non sparisce.",
+      "help": "Fa inseguire a una creatura un giocatore o un'entità (un varco, una torretta) finché non sparisce.",
       "example": "All'inizio di un round viene eseguito il nodo «Creatura: attacca».",
       "in": {
         "exec": {
@@ -11187,7 +11187,7 @@
     },
     "creature~set_tier": {
       "title": "Imposta livello della creatura",
-      "help": "Porta una creatura al livello da 0 a 3 (2: un guscio giallo, 3: rosso-arancio e un po' più grande), come fa la key di spawn tier; la vita mantiene la sua proporzione. Richiede un cervello dei bot con controllo delle creature 2 (ls_creature_ver 2); se è più vecchio, la modalità lo segnala nel log del server.",
+      "help": "Porta una creatura al livello da 0 a 3 (2: un guscio giallo, 3: rosso-arancio e un po' più grande), come fa la chiave tier dello spawn; la vita mantiene la sua proporzione. Richiede un cervello dei bot con controllo delle creature 2 (ls_creature_ver 2); se è più vecchio, la modalità lo segnala nel log del server.",
       "example": "All'inizio di un round viene eseguito il nodo «Imposta livello della creatura».",
       "in": {
         "exec": {
@@ -11615,11 +11615,11 @@
       "in": {
         "a": {
           "label": "A",
-          "help": "A: il tipo impostato in «Contiene». Richiede un filo."
+          "help": "A: un valore del tipo impostato in «Contiene». Richiede un filo."
         },
         "b": {
           "label": "B",
-          "help": "B: il tipo impostato in «Contiene». Richiede un filo."
+          "help": "B: un valore del tipo impostato in «Contiene». Richiede un filo."
         }
       },
       "out": {
@@ -11653,17 +11653,17 @@
         },
         "a": {
           "label": "A",
-          "help": "A: il tipo impostato in «Contiene». Facoltativo."
+          "help": "A: un valore del tipo impostato in «Contiene». Facoltativo."
         },
         "b": {
           "label": "B",
-          "help": "B: il tipo impostato in «Contiene». Facoltativo."
+          "help": "B: un valore del tipo impostato in «Contiene». Facoltativo."
         }
       },
       "out": {
         "out": {
           "label": "Risultato",
-          "help": "Risultato: il tipo impostato in «Contiene»."
+          "help": "Risultato: un valore del tipo impostato in «Contiene»."
         }
       },
       "params": {
@@ -12045,7 +12045,7 @@
       "in": {
         "a": {
           "label": "Valore",
-          "help": "Valore: il tipo impostato in «Contiene». Richiede un filo."
+          "help": "Valore: un valore del tipo impostato in «Contiene». Richiede un filo."
         }
       },
       "out": {
@@ -12112,9 +12112,9 @@
       }
     },
     "marker~get": {
-      "title": "Key del marcatore",
-      "help": "Una key che la mappa ha impostato su un marcatore (il predefinito del kit quando la mappa l'ha omessa), come testo e come numero.",
-      "example": "All'inizio di un round il valore di «Key del marcatore» viene letto e mostrato nella console del server.",
+      "title": "Chiave del marcatore",
+      "help": "Una chiave che la mappa ha impostato su un marcatore (il valore predefinito del kit quando la mappa l'ha omessa), come testo e come numero.",
+      "example": "All'inizio di un round il valore di «Chiave del marcatore» viene letto e mostrato nella console del server.",
       "in": {
         "in": {
           "label": "Marcatore",
@@ -12371,7 +12371,7 @@
     },
     "vec~player": {
       "title": "Posizione del giocatore",
-      "help": "Dov'è un giocatore: i suoi piedi, i suoi occhi, dove sta mirando, cosa sta mirando o quanto veloce si muove.",
+      "help": "Dov'è un giocatore: i suoi piedi, i suoi occhi, dove sta mirando, a cosa sta mirando o quanto veloce si muove.",
       "example": "Quando un giocatore spawna, il valore di «Posizione del giocatore» viene letto e mostrato nella console del server.",
       "in": {
         "player": {
@@ -12435,7 +12435,7 @@
           "help": "Centro: una posizione o direzione (X, Y, Z)."
         },
         "ground": {
-          "label": "A terra",
+          "label": "Tocca terra",
           "help": "A terra: sì o no."
         },
         "transform": {
@@ -12646,7 +12646,7 @@
         },
         "value": {
           "label": "Valore",
-          "help": "Valore: il tipo del campo. Facoltativo."
+          "help": "Valore: un valore del tipo del campo. Facoltativo."
         }
       },
       "out": {
@@ -12713,7 +12713,7 @@
       "in": {
         "i": {
           "label": "Elemento",
-          "help": "Elemento: il tipo impostato in «Contiene». Facoltativo."
+          "help": "Elemento: un valore del tipo impostato in «Contiene». Facoltativo."
         }
       },
       "out": {
@@ -12773,7 +12773,7 @@
         },
         "item": {
           "label": "Elemento",
-          "help": "Elemento: il tipo impostato in «Contiene». Facoltativo."
+          "help": "Elemento: un valore del tipo impostato in «Contiene». Facoltativo."
         }
       },
       "out": {
@@ -12805,7 +12805,7 @@
         },
         "item": {
           "label": "Elemento",
-          "help": "Elemento: il tipo impostato in «Contiene». Facoltativo."
+          "help": "Elemento: un valore del tipo impostato in «Contiene». Facoltativo."
         },
         "at": {
           "label": "Indice",
@@ -12841,7 +12841,7 @@
         },
         "item": {
           "label": "Elemento",
-          "help": "Elemento: il tipo impostato in «Contiene». Facoltativo."
+          "help": "Elemento: un valore del tipo impostato in «Contiene». Facoltativo."
         }
       },
       "out": {
@@ -12909,7 +12909,7 @@
         },
         "item": {
           "label": "Elemento",
-          "help": "Elemento: il tipo impostato in «Contiene». Facoltativo."
+          "help": "Elemento: un valore del tipo impostato in «Contiene». Facoltativo."
         }
       },
       "out": {
@@ -13024,7 +13024,7 @@
       "out": {
         "out": {
           "label": "Elemento",
-          "help": "Elemento: il tipo impostato in «Contiene»."
+          "help": "Elemento: un valore del tipo impostato in «Contiene»."
         }
       },
       "params": {
@@ -13070,7 +13070,7 @@
         },
         "item": {
           "label": "Elemento",
-          "help": "Elemento: il tipo impostato in «Contiene». Facoltativo."
+          "help": "Elemento: un valore del tipo impostato in «Contiene». Facoltativo."
         }
       },
       "out": {
@@ -13096,7 +13096,7 @@
         },
         "item": {
           "label": "Elemento",
-          "help": "Elemento: il tipo impostato in «Contiene». Facoltativo."
+          "help": "Elemento: un valore del tipo impostato in «Contiene». Facoltativo."
         }
       },
       "out": {
@@ -13124,7 +13124,7 @@
       "out": {
         "out": {
           "label": "Elemento",
-          "help": "Elemento: il tipo impostato in «Contiene»."
+          "help": "Elemento: un valore del tipo impostato in «Contiene»."
         }
       },
       "params": {
@@ -13151,7 +13151,7 @@
         },
         "value": {
           "label": "Valore",
-          "help": "Valore: il tipo impostato in «Contiene». Facoltativo."
+          "help": "Valore: un valore del tipo impostato in «Contiene». Facoltativo."
         }
       },
       "out": {
@@ -13261,7 +13261,7 @@
       "out": {
         "out": {
           "label": "Valore",
-          "help": "Valore: il tipo impostato in «Contiene»."
+          "help": "Valore: un valore del tipo impostato in «Contiene»."
         },
         "found": {
           "label": "Trovato",
@@ -13428,7 +13428,7 @@
     },
     "eng~hide_hud": {
       "title": "Nascondi parti dell'HUD",
-      "help": "Nasconde parti dell'HUD di un giocatore (o di tutti): il mirino, i soldi, il timer del round, il radar con vita e armatura (un solo interruttore nel gioco), il pannello di armi e munizioni, l'icona della torcia. Se non spunti niente, torna tutto visibile. Resta anche quando il gioco ridisegna l'HUD; «Torna normale alla morte/al respawn» lo termina in quel momento.",
+      "help": "Nasconde parti dell'HUD di un giocatore (o di tutti): il mirino, i soldi, il timer del round, il radar con vita e armatura (un solo interruttore nel gioco), il pannello di armi e munizioni, l'icona della torcia. Se non spunti niente, torna tutto visibile. Resta anche quando il gioco ridisegna l'HUD; «Ripristina alla morte/al respawn» lo termina in quel momento.",
       "more": "Usa gli interruttori dell'HUD del gioco (HideWeapon), quindi non costa niente mentre è attivo. Radar, vita e armatura sono un unico interruttore in Counter-Strike. L'HUD di uno spettatore non viene toccato.",
       "example": "All'inizio di un round viene eseguito il nodo «Nascondi parti dell'HUD».",
       "in": {
@@ -13471,14 +13471,14 @@
           "help": "Attivo o disattivo."
         },
         "reset": {
-          "label": "Torna normale alla morte/al respawn",
+          "label": "Ripristina alla morte/al respawn",
           "help": "Attivo o disattivo."
         }
       }
     },
     "eng~fov": {
       "title": "Imposta campo visivo",
-      "help": "Quanto ampio vede un giocatore (o tutti): 90 è normale, meno ingrandisce, di più fa un effetto fish-eye. Il mirino di un fucile da cecchino zooma comunque e poi torna a questo valore. «Torna normale alla morte/al respawn» rimette 90 in quel momento.",
+      "help": "Quanto è ampia la visuale di un giocatore (o di tutti): 90 è normale, meno ingrandisce, di più dà un effetto fish-eye. Il mirino di un fucile da cecchino zooma comunque e poi torna a questo valore. «Ripristina alla morte/al respawn» rimette 90 in quel momento.",
       "more": "I mirini funzionano ancora: un cecchino zooma e poi torna a questo campo visivo. Visuali molto ampie o molto strette possono dare nausea; per partite lunghe resta tra 60 e 120.",
       "example": "All'inizio di un round viene eseguito il nodo «Imposta campo visivo».",
       "in": {
@@ -13505,7 +13505,7 @@
           "help": "Un numero da 10 a 170. Se un filo entra nel pin con lo stesso nome, si usa quello."
         },
         "reset": {
-          "label": "Torna normale alla morte/al respawn",
+          "label": "Ripristina alla morte/al respawn",
           "help": "Attivo o disattivo."
         }
       }
@@ -13741,10 +13741,10 @@
       }
     },
     "eng~spectate": {
-      "title": "Forza spettatore",
+      "title": "Forza visuale spettatore",
       "help": "Fa guardare a un giocatore morto o a uno spettatore il «Bersaglio» attraverso i suoi occhi, e lo tiene su «Bersaglio» fino a «Rilascia» (o finché «Bersaglio» esce). Un giocatore vivo viene rifiutato.",
       "more": "Chi guarda vede attraverso gli occhi del «Bersaglio» e non può cambiare finché dura. Quando il «Bersaglio» muore, continua a guardare il corpo fino a «Rilascia» o a un nuovo «Bersaglio».",
-      "example": "Quando un giocatore spawna viene eseguito il nodo «Forza spettatore».",
+      "example": "Quando un giocatore spawna viene eseguito il nodo «Forza visuale spettatore».",
       "in": {
         "exec": {
           "help": "Esegue questo nodo."
@@ -14170,9 +14170,9 @@
       }
     },
     "item~dropped": {
-      "title": "Oggetto lasciato",
+      "title": "Arma gettata",
       "help": "Si attiva quando un giocatore getta un'arma (G, o perché lo fa la modalità). «Anche alla morte»: anche quando cade l'arma di un giocatore che muore.",
-      "example": "Il nodo «Oggetto lasciato» mostra nella console del server ciò che restituisce.",
+      "example": "Il nodo «Arma gettata» mostra nella console del server ciò che restituisce.",
       "out": {
         "then": {
           "help": "Prosegue quando ha finito."
@@ -14195,7 +14195,7 @@
     },
     "wpn~infinite_ammo": {
       "title": "Munizioni infinite",
-      "help": "Tiene sempre piene le munizioni di un giocatore: il caricatore (niente ricarica), la riserva o entrambi. «Reimposta alla morte»: torna normale quando muore.",
+      "help": "Tiene sempre piene le munizioni di un giocatore: il caricatore (niente ricarica), la riserva o entrambi. «Reimposta alla morte»: torna alla normalità quando muore.",
       "more": "Il caricatore: ogni colpo rimette il proiettile, così non ricarica mai. Riserva: riempita al massimo che quell'arma può portare ogni volta che cambia. Funziona con tutte le armi; le granate non sono munizioni.",
       "example": "Quando un giocatore spawna viene eseguito il nodo «Munizioni infinite».",
       "in": {
@@ -14234,8 +14234,8 @@
     },
     "wpn~fire_rate": {
       "title": "Cadenza di fuoco",
-      "help": "Fa sparare più veloce (2 = il doppio) o più lente (0,5 = la metà) le armi di un giocatore. 1 è normale. «Reimposta alla morte»: torna a 1 quando muore.",
-      "more": "Cambia il tempo tra un colpo e l'altro dopo ogni colpo, quindi segue la velocità propria di ogni arma (2 fa sparare un AK-47 il doppio più veloce). Valori molto alti possono sembrare strani: le animazioni sono quelle dell'arma.",
+      "help": "Fa sparare le armi di un giocatore più velocemente (2 = il doppio) o più lentamente (0,5 = la metà). 1 è normale. «Reimposta alla morte»: torna a 1 quando muore.",
+      "more": "Cambia il tempo tra un colpo e l'altro dopo ogni colpo, quindi segue la velocità propria di ogni arma (2 fa sparare un AK-47 al doppio della velocità). Valori molto alti possono sembrare strani: le animazioni sono quelle dell'arma.",
       "cost": "Un hook sullo sparo di ogni arma, solo quando una modalità ha un nodo di regolazione delle armi.",
       "example": "Quando un giocatore spawna viene eseguito il nodo «Cadenza di fuoco».",
       "in": {
@@ -15412,7 +15412,7 @@
       },
       "out": {
         "ground": {
-          "label": "A terra",
+          "label": "Tocca terra",
           "help": "A terra: sì o no."
         },
         "duck": {
@@ -15541,11 +15541,11 @@
           "help": "Attivo o disattivo."
         },
         "reset_death": {
-          "label": "Torna normale alla morte",
+          "label": "Ripristina alla morte",
           "help": "Attivo o disattivo."
         },
         "reset_round": {
-          "label": "Torna normale a un nuovo round",
+          "label": "Ripristina a ogni nuovo round",
           "help": "Attivo o disattivo."
         }
       }
@@ -15657,7 +15657,7 @@
     },
     "ent~play_anim": {
       "title": "Riproduci animazione",
-      "help": "Riproduce un'animazione (una sequence del suo modello, per nome o numero) su un prop, un NPC o qualsiasi entità con un modello, a una velocità (1 normale), dall'inizio o no; «In loop» ripete un'animazione singola ogni «Durata» secondi (quelle cicliche si ripetono da sole). Giocatori, creature e NPC che camminano sono animati dal gioco e torneranno indietro.",
+      "help": "Riproduce un'animazione (una sequence del suo modello, per nome o numero) su un prop, un NPC o qualsiasi entità con un modello, a una velocità (1 normale), dall'inizio o no; «In loop» ripete un'animazione singola ogni «Durata» secondi (quelle cicliche si ripetono da sole). Giocatori, creature e NPC che camminano sono animati dal gioco e tornano subito alla loro animazione.",
       "example": "All'inizio di un round viene eseguito il nodo «Riproduci animazione».",
       "in": {
         "exec": {
@@ -15746,7 +15746,7 @@
     },
     "ent~detach": {
       "title": "Stacca",
-      "help": "Stacca un'entità attaccata con «Attacca a»; resta dov'è (o cade, se «Cadi» è attivo).",
+      "help": "Stacca un'entità attaccata con «Attacca a»; resta dov'è (o cade, se attivi «Caduta»).",
       "example": "All'inizio di un round viene eseguito il nodo «Stacca».",
       "in": {
         "exec": {
@@ -15764,14 +15764,14 @@
       },
       "params": {
         "fall": {
-          "label": "Cadi",
+          "label": "Caduta",
           "help": "Attivo o disattivo."
         }
       }
     },
     "event~map_fired": {
       "title": "Entità della mappa attivata",
-      "help": "Si attiva quando un'entità della mappa con un nome viene attivata (da un pulsante, un trigger, un timer o un'altra entità) o usata: il suo nome, l'entità, chi l'ha attivata (un giocatore o nessuno) e l'entità che l'ha lanciata. Nome: solo quell'entità (vuoto: qualsiasi con un nome). La logica della mappa guida la modalità senza un ls_event.",
+      "help": "Si attiva quando un'entità della mappa con un nome viene attivata (da un pulsante, un trigger, un timer o un'altra entità) o usata: il suo nome, l'entità, chi l'ha attivata (un giocatore o nessuno) e l'entità che l'ha chiamata. Nome: solo quell'entità (vuoto: qualsiasi con un nome). La logica della mappa guida la modalità senza un ls_event.",
       "example": "Il nodo «Entità della mappa attivata» mostra nella console del server ciò che restituisce.",
       "out": {
         "then": {
@@ -16036,7 +16036,7 @@
     },
     "player~in_zone": {
       "title": "Nella zona della mappa?",
-      "help": "Un giocatore si trova ora in una delle zone della mappa: zona d'acquisto, sito bomba, zona di salvataggio degli ostaggi, zona di fuga o zona sicura del VIP (quelle della mappa, come le vede il gioco).",
+      "help": "Un giocatore si trova ora in una delle zone della mappa (zona d'acquisto, sito bomba, zona di salvataggio degli ostaggi, zona di fuga o zona sicura del VIP, quelle della mappa come le vede il gioco)?",
       "example": "Quando un giocatore spawna, il valore di «Nella zona della mappa?» viene letto e mostrato nella console del server.",
       "in": {
         "player": {
@@ -16357,7 +16357,7 @@
     },
     "game~start_vote": {
       "title": "Avvia votazione",
-      "help": "Fa a tutti (o a una squadra, o ai vivi) una domanda con da 2 a 8 risposte per qualche secondo; poi esegue l'uscita della risposta vincente, «Pareggio» o «Nessun voto». I bot votano a caso se «I bot votano» è attivo. Una sola votazione alla volta, e mai sopra il voto mappa o il voto modalità del server (in quel caso si attiva «Nessun voto»). «Conteggio voti» legge il risultato.",
+      "help": "Fa a tutti (o a una squadra, o ai vivi) una domanda con da 2 a 8 risposte per qualche secondo; poi esegue l'uscita della risposta vincente, «Pareggio» o «Nessun voto». I bot votano a caso se «I bot votano» è attivo. Una sola votazione alla volta, e mai durante il voto mappa o il voto modalità del server (in quel caso si attiva «Nessun voto»). «Conteggio voti» legge il risultato.",
       "example": "All'inizio di un round viene eseguito il nodo «Avvia votazione».",
       "in": {
         "exec": {
@@ -16636,10 +16636,10 @@
       }
     },
     "fx~beam_ents": {
-      "title": "Raggio tra entità",
+      "title": "Fascio tra entità",
       "help": "Un raggio da un giocatore o un'entità a un altro che li segue entrambi mentre si muovono, per qualche secondo. Gli effetti vengono saltati (e il debugger lo segnala) oltre 24 in un frame del server, così tanti insieme non possono intasare il gioco dei giocatori.",
       "risk": "Ogni raggio è un effetto temporaneo nel gioco di ogni giocatore, che ha un limite condiviso; oltre 24 effetti in un frame del server gli altri vengono saltati.",
-      "example": "All'inizio di un round viene eseguito il nodo «Raggio tra entità».",
+      "example": "All'inizio di un round viene eseguito il nodo «Fascio tra entità».",
       "in": {
         "exec": {
           "help": "Esegue questo nodo."
@@ -16686,7 +16686,7 @@
     },
     "fx~icon_over": {
       "title": "Icona sopra il giocatore",
-      "help": "Uno sprite che fluttua sopra la testa di un giocatore (uno del gioco, come sprites/iplayervip.spr, o uno tuo), per qualche secondo o finché non viene tolto (0), visto da tutti, da una squadra o solo da «Spettatore». «Rimuovi» toglie le icone da quel giocatore.",
+      "help": "Uno sprite che fluttua sopra la testa di un giocatore (uno del gioco, come sprites/iplayervip.spr, o uno tuo), per qualche secondo o finché non viene tolto (0), visto da tutti, da una squadra o solo da «Chi vede». «Rimuovi» toglie le icone da quel giocatore.",
       "more": "L'icona segue la testa del giocatore sullo schermo di tutti quelli che la vedono. «Visto da» una squadra indica la squadra nel momento in cui viene mostrata. Un file sprite che non è sul server viene saltato (non si vede niente).",
       "example": "Quando un giocatore spawna viene eseguito il nodo «Icona sopra il giocatore».",
       "in": {
@@ -16698,8 +16698,8 @@
           "help": "Il giocatore. Richiede un filo."
         },
         "viewer": {
-          "label": "Spettatore",
-          "help": "Spettatore: un giocatore. Facoltativo."
+          "label": "Chi vede",
+          "help": "Chi vede: un giocatore. Facoltativo."
         }
       },
       "out": {
@@ -16730,12 +16730,12 @@
         },
         "who": {
           "label": "Visto da",
-          "help": "Scegli tra: Tutti, Terroristi, Antiterroristi, Solo Spettatore.",
+          "help": "Scegli tra: Tutti, Terroristi, Antiterroristi, Solo chi vede.",
           "choices": {
             "all": "Tutti",
             "t": "Terroristi",
             "ct": "Antiterroristi",
-            "player": "Solo Spettatore"
+            "player": "Solo chi vede"
           }
         }
       }
@@ -16802,7 +16802,7 @@
     },
     "hud~radar_blip": {
       "title": "Punto sul radar",
-      "help": "Un punto sul radar dei giocatori in una posizione o su un'entità (di tutti, di una squadra o solo di «Spettatore»), oppure lo toglie. Punti ostaggio: quattro slot, un punto ciascuno (gli ostaggi di una mappa con ostaggi usano gli stessi punti del gioco). Punto bomba: uno, il punto della bomba a terra (il gioco lo sposta quando la bomba vera cade o viene raccolta).",
+      "help": "Un punto sul radar dei giocatori in una posizione o su un'entità (di tutti, di una squadra o solo di «Chi vede»), oppure lo toglie. Punti ostaggio: quattro slot, un punto ciascuno (gli ostaggi di una mappa con ostaggi usano gli stessi punti del gioco). Punto bomba: uno, il punto della bomba a terra (il gioco lo sposta quando la bomba vera cade o viene raccolta).",
       "more": "Il radar ha posto solo per pochi punti: quattro punti ostaggio (slot da 1 a 4) e un punto della bomba a terra. In una mappa con ostaggi, gli ostaggi veri usano lo stesso tipo di punti. Il gioco ridisegna il punto della bomba quando la bomba vera viene gettata o raccolta.",
       "example": "All'inizio di un round viene eseguito il nodo «Punto sul radar».",
       "in": {
@@ -16818,8 +16818,8 @@
           "help": "La posizione. Facoltativo."
         },
         "viewer": {
-          "label": "Spettatore",
-          "help": "Spettatore: un giocatore. Facoltativo."
+          "label": "Chi vede",
+          "help": "Chi vede: un giocatore. Facoltativo."
         }
       },
       "out": {
@@ -16850,12 +16850,12 @@
         },
         "who": {
           "label": "Visto da",
-          "help": "Scegli tra: Tutti, Terroristi, Antiterroristi, Solo Spettatore.",
+          "help": "Scegli tra: Tutti, Terroristi, Antiterroristi, Solo chi vede.",
           "choices": {
             "all": "Tutti",
             "t": "Terroristi",
             "ct": "Antiterroristi",
-            "player": "Solo Spettatore"
+            "player": "Solo chi vede"
           }
         }
       }
@@ -17164,9 +17164,9 @@
       }
     },
     "fx~ring": {
-      "title": "Anello di raggi",
+      "title": "Anello di luce",
       "help": "Un anello che si allarga da un punto, come un'onda d'urto: raggio, colore, durata e spessore.",
-      "example": "All'inizio di un round viene eseguito il nodo «Anello di raggi».",
+      "example": "All'inizio di un round viene eseguito il nodo «Anello di luce».",
       "in": {
         "exec": {
           "help": "Esegue questo nodo."
@@ -17530,7 +17530,7 @@
     },
     "ent~spawn_entity": {
       "title": "Crea entità",
-      "help": "Crea una delle entità del gioco con le tue key (coppie key=value come in una mappa, separate da |: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Sono elencate solo le classi sicure da creare mentre il gioco gira: effetti, suoni, marcatori, relay, pickup. Mai giocatori, worldspawn, controlli del server game_* o qualsiasi cosa esegua comandi. I file nominati dalle key vengono caricati con la mappa; se uno non è sul server viene saltato, mai un crash. Dove: «Sull'entità» (il suo punto, spostato di «Offset locale» lungo i suoi assi avanti, destra e su; guarda nella stessa direzione dell'entità se «Orienta come Sull'entità» è attivo, ruotato di «Offset di rotazione») oppure «Nella posizione». «Rotazione» (pitch, yaw, roll) imposta direttamente l'orientamento; «Vettore velocità» lo mette in movimento (una cosa ferma poi cade e scivola); «Scala» ridimensiona modelli e sprite. Se il punto è occupato (lo Spawn Collision Handling di Unreal): «Crea sempre, ignora le collisioni» (Always Spawn di Unreal: potrebbe restare incastrato); «Prova un punto vicino, ma crea sempre» (Adjust If Possible But Always Spawn); «Prova un punto vicino, non creare se è ancora occupato» (Adjust If Possible But Don't Spawn If Colliding); «Non creare se è occupato» (Do Not Spawn); oppure «Riprova ogni N secondi, fino a M tentativi» (0: finché non è libero). Vicino significa entro «Distanza massima»; «Spostato» indica che è stato spostato. Uscite: «Poi» prosegue subito; «Creato» si attiva quando esiste, «Fallito» quando rinuncia (con «Riprova» possono arrivare più tardi); «Entità», «Riuscito», «Spostato» e «Motivo del fallimento» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ti permettono di provare un'alternativa, come un altro punto. «Collisione» (una classe con modello: cycler_sprite, cycler): «Come la crea la classe», «Nessuna» (ci si passa attraverso), «Box, solo giocatori» o «Box, giocatori e proiettili»: un box grande quanto il modello. In gioco entrambi i box fermano anche i proiettili (il motore non ha un solido solo per i giocatori per un'entità; nell'editor di mappe, solo giocatori è un brush CLIP invisibile).",
+      "help": "Crea una delle entità del gioco con le tue chiavi (coppie key=value come in una mappa, separate da |: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Sono elencate solo le classi sicure da creare mentre il gioco gira: effetti, suoni, marcatori, relay, pickup. Mai giocatori, worldspawn, controlli del server game_* o qualsiasi cosa esegua comandi. I file nominati dalle chiavi vengono caricati con la mappa; se uno non è sul server viene saltato, mai un crash. Dove: «Sull'entità» (il suo punto, spostato di «Offset locale» lungo i suoi assi avanti, destra e su; guarda nella stessa direzione dell'entità se «Orienta come Sull'entità» è attivo, ruotato di «Offset di rotazione») oppure «Nella posizione». «Rotazione» (pitch, yaw, roll) imposta direttamente l'orientamento; «Vettore velocità» lo mette in movimento (una cosa ferma poi cade e scivola); «Scala» ridimensiona modelli e sprite. Se il punto è occupato (lo Spawn Collision Handling di Unreal): «Crea sempre, ignora le collisioni» (Always Spawn di Unreal: potrebbe restare incastrato); «Prova un punto vicino, ma crea sempre» (Adjust If Possible But Always Spawn); «Prova un punto vicino, non creare se è ancora occupato» (Adjust If Possible But Don't Spawn If Colliding); «Non creare se è occupato» (Do Not Spawn); oppure «Riprova ogni N secondi, fino a M tentativi» (0: finché non è libero). Vicino significa entro «Distanza massima»; «Spostato» indica che è stato spostato. Uscite: «Poi» prosegue subito; «Creato» si attiva quando esiste, «Fallito» quando rinuncia (con «Riprova» possono arrivare più tardi); «Entità», «Riuscito», «Spostato» e «Motivo del fallimento» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ti permettono di provare un'alternativa, come un altro punto. «Collisione» (una classe con modello: cycler_sprite, cycler): «Come la crea la classe», «Nessuna» (ci si passa attraverso), «Box, solo giocatori» o «Box, giocatori e proiettili»: un box grande quanto il modello. In gioco entrambi i box fermano anche i proiettili (il motore non ha un solido solo per i giocatori per un'entità; nell'editor di mappe, solo giocatori è un brush CLIP invisibile).",
       "example": "All'inizio di un round viene eseguito il nodo «Crea entità» e ne viene mostrato il risultato.",
       "in": {
         "exec": {
@@ -17612,7 +17612,7 @@
             "env_beverage": "Distributore di lattine (env_beverage)",
             "env_shooter": "Lanciatore di modelli (env_shooter: shootmodel=models/...mdl)",
             "gibshooter": "Lanciatore di pezzi (gibshooter)",
-            "env_beam": "Raggio (env_beam: texture=sprites/laserbeam.spr)",
+            "env_beam": "Fascio di luce (env_beam: texture=sprites/laserbeam.spr)",
             "env_laser": "Laser (env_laser: texture=sprites/laserbeam.spr)",
             "ambient_generic": "Suono (ambient_generic: message=ambience/x.wav)",
             "info_target": "Punto bersaglio (info_target)",
@@ -17625,7 +17625,7 @@
           }
         },
         "keys": {
-          "label": "Key (key=value, separate da |)",
+          "label": "Chiavi (key=value, separate da |)",
           "help": "Si sceglie tra i pezzi di questa modalità."
         },
         "copy_rot": {
@@ -17673,7 +17673,7 @@
     },
     "ent~spawn_weapon": {
       "title": "Crea arma a terra",
-      "help": "Un'arma o un oggetto a terra, raccolto come quelli della mappa: qualsiasi arma di Counter-Strike, granata, armatura o lo scudo (lo scudo e le armi dopo l'M249 nella lista richiedono la game DLL di Loner-Strike). Le munizioni di riserva vengono date con l'arma quando viene raccolta (-1: quelle solite del gioco). «Di nuovo dopo» la fa ricomparire quei secondi dopo che è stata presa (0: al round successivo, come fa il gioco). Dove: «Sull'entità» (il suo punto, spostato di «Offset locale» lungo i suoi assi avanti, destra e su; guarda nella stessa direzione dell'entità se «Orienta come Sull'entità» è attivo, ruotato di «Offset di rotazione») oppure «Nella posizione». «Rotazione» (pitch, yaw, roll) imposta direttamente l'orientamento; «Vettore velocità» lo mette in movimento (una cosa ferma poi cade e scivola); «Scala» ridimensiona modelli e sprite. Se il punto è occupato (lo Spawn Collision Handling di Unreal): «Crea sempre, ignora le collisioni» (Always Spawn di Unreal: potrebbe restare incastrato); «Prova un punto vicino, ma crea sempre» (Adjust If Possible But Always Spawn); «Prova un punto vicino, non creare se è ancora occupato» (Adjust If Possible But Don't Spawn If Colliding); «Non creare se è occupato» (Do Not Spawn); oppure «Riprova ogni N secondi, fino a M tentativi» (0: finché non è libero). Vicino significa entro «Distanza massima»; «Spostato» indica che è stato spostato. Uscite: «Poi» prosegue subito; «Creato» si attiva quando esiste, «Fallito» quando rinuncia (con «Riprova» possono arrivare più tardi); «Entità», «Riuscito», «Spostato» e «Motivo del fallimento» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ti permettono di provare un'alternativa, come un altro punto.",
+      "help": "Un'arma o un oggetto a terra, raccolto come quelli della mappa: qualsiasi arma di Counter-Strike, granata, armatura o lo scudo (lo scudo e le armi dopo l'M249 nella lista richiedono la game DLL di Loner-Strike). Le munizioni di riserva vengono date con l'arma quando viene raccolta (-1: quelle solite del gioco). «Ricompare dopo» la fa ricomparire quel numero di secondi dopo che è stata presa (0: al round successivo, come fa il gioco). Dove: «Sull'entità» (il suo punto, spostato di «Offset locale» lungo i suoi assi avanti, destra e su; guarda nella stessa direzione dell'entità se «Orienta come Sull'entità» è attivo, ruotato di «Offset di rotazione») oppure «Nella posizione». «Rotazione» (pitch, yaw, roll) imposta direttamente l'orientamento; «Vettore velocità» lo mette in movimento (una cosa ferma poi cade e scivola); «Scala» ridimensiona modelli e sprite. Se il punto è occupato (lo Spawn Collision Handling di Unreal): «Crea sempre, ignora le collisioni» (Always Spawn di Unreal: potrebbe restare incastrato); «Prova un punto vicino, ma crea sempre» (Adjust If Possible But Always Spawn); «Prova un punto vicino, non creare se è ancora occupato» (Adjust If Possible But Don't Spawn If Colliding); «Non creare se è occupato» (Do Not Spawn); oppure «Riprova ogni N secondi, fino a M tentativi» (0: finché non è libero). Vicino significa entro «Distanza massima»; «Spostato» indica che è stato spostato. Uscite: «Poi» prosegue subito; «Creato» si attiva quando esiste, «Fallito» quando rinuncia (con «Riprova» possono arrivare più tardi); «Entità», «Riuscito», «Spostato» e «Motivo del fallimento» (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ti permettono di provare un'alternativa, come un altro punto.",
       "example": "All'inizio di un round viene eseguito il nodo «Crea arma a terra» e ne viene mostrato il risultato.",
       "in": {
         "exec": {
@@ -17712,7 +17712,7 @@
           "help": "Munizioni di riserva: un numero. Lascialo vuoto per usare il valore impostato nel nodo."
         },
         "respawn": {
-          "label": "Di nuovo dopo (secondi)",
+          "label": "Ricompare dopo (secondi)",
           "help": "Di nuovo dopo (secondi): un numero. Lascialo vuoto per usare il valore impostato nel nodo."
         }
       },
@@ -17787,7 +17787,7 @@
           "help": "Un numero da -1 a 1000. Se un filo entra nel pin con lo stesso nome, si usa quello."
         },
         "respawn": {
-          "label": "Di nuovo dopo (secondi; 0: round successivo)",
+          "label": "Ricompare dopo (secondi; 0: round successivo)",
           "help": "Un numero da 0 a 600. Se un filo entra nel pin con lo stesso nome, si usa quello."
         },
         "copy_rot": {
@@ -18029,7 +18029,7 @@
     },
     "random~chance": {
       "title": "Probabilità casuale",
-      "help": "Sì il «Percentuale» % delle volte (un nuovo tiro ogni volta che viene calcolato).",
+      "help": "Sì con una probabilità del «Percentuale» % (un nuovo tiro ogni volta che viene calcolato).",
       "example": "All'inizio di un round il valore di «Probabilità casuale» viene letto e mostrato nella console del server.",
       "in": {
         "pct": {
@@ -18081,7 +18081,7 @@
         },
         "item": {
           "label": "Elemento",
-          "help": "Elemento: il tipo impostato in «Contiene»."
+          "help": "Elemento: un valore del tipo impostato in «Contiene»."
         }
       },
       "params": {
@@ -18738,7 +18738,7 @@
     },
     "vec~cross": {
       "title": "Prodotto vettoriale",
-      "help": "A×B: la direzione perpendicolare a entrambi (la sua lunghezza dice quanto puntano in direzioni diverse).",
+      "help": "A×B: la direzione perpendicolare a entrambe (la sua lunghezza dice quanto puntano in direzioni diverse).",
       "example": "All'inizio di un round il valore di «Prodotto vettoriale» viene letto e mostrato nella console del server.",
       "in": {
         "a": {
@@ -19074,7 +19074,7 @@
     },
     "aim~point": {
       "title": "Punto mirato",
-      "help": "Cosa sta mirando un giocatore, fino a «Distanza massima»: dove arriva la linea dai suoi occhi, l'entità colpita, la normale della superficie e se ha colpito qualcosa (il giocatore viene ignorato).",
+      "help": "A cosa sta mirando un giocatore, fino a «Distanza massima»: dove arriva la linea dai suoi occhi, l'entità colpita, la normale della superficie e se ha colpito qualcosa (il giocatore viene ignorato).",
       "example": "Quando un giocatore spawna, il valore di «Punto mirato» viene letto e mostrato nella console del server.",
       "in": {
         "player": {
@@ -19799,7 +19799,7 @@
       },
       "params": {
         "h": {
-          "label": "Tonalità",
+          "label": "Tinta",
           "help": "Un numero da 0 a 360. Se un filo entra nel pin con lo stesso nome, si usa quello."
         },
         "s": {

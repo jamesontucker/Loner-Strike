@@ -3,7 +3,7 @@
   "bots": "Bot",
   "busy": {
     "endPause": "Fine della pausa",
-    "pause": "Chiamata della pausa",
+    "pause": "Richiesta della pausa",
     "restart": "Riavvio del match",
     "start": "Avvio del match",
     "stop": "Arresto del match"
@@ -17,7 +17,7 @@
     "score": "il punteggio finora",
     "pause": "capitani e admin; la pausa inizia al prossimo freeze time",
     "start": "admin: avvia senza aspettare tutti",
-    "restart": "admin: il match di nuovo da 0 - 0",
+    "restart": "admin: riavvia il match da 0 - 0",
     "warmup": "admin: ferma il match"
   },
   "counterTerrorists": "Antiterroristi",
@@ -73,7 +73,7 @@
     "botsNote": "Attivo: i bot giocano secondo le tue impostazioni dei bot (quanti, e «Fisso», «Riempi il server» o «Per umano»), come in ogni altra modalità, e contano sempre come pronti. Disattivo: solo persone. Si applica subito.",
     "kept": "Le tue impostazioni qui restano fino ad allora.",
     "knifeNote": "Solo coltelli prima del match. I vincitori votano se restare o cambiare lato.",
-    "lengthNote": "Il primo a 16 (MR15) o il primo a 13 (MR12). Le squadre cambiano lato a metà partita.",
+    "lengthNote": "Vince chi arriva prima a 16 (MR15) o a 13 (MR12). Le squadre cambiano lato a metà partita.",
     "mr12": "MR12, 24 round",
     "note": "Si applicano dal prossimo match. Tempo del round, soldi iniziali, freeze time e fuoco amico sono impostazioni della modalità, come in ogni altra: all'inizio $800, 1:45 e fuoco amico attivo.",
     "overtimeNote": "In caso di parità: blocchi di 6 round con $10,000, vince chi arriva prima a 4. Disattivo: la parità è un pareggio.",

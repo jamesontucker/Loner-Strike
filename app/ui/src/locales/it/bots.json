@@ -1,15 +1,15 @@
 {
   "title": "Bot",
   "countSaving": "Salvataggio del numero di bot…",
-  "learning": "Inizio dell'apprendimento di {{map}}…",
+  "learning": "I bot iniziano a imparare la mappa {{map}}…",
   "resetAsk": "Reimpostare le impostazioni dei bot e del divertimento? Ogni impostazione dei bot e del divertimento comune a tutte le modalità torna al valore predefinito. Il numero di bot resta, e così le impostazioni proprie di ogni modalità.",
   "reset": "Reimposta",
   "resetting": "Reimpostazione…",
   "resettingShared": "Reimpostazione delle impostazioni di bot e divertimento…",
-  "note": "Cambiando la difficoltà, i bot vengono riaggiunti per applicarla subito.",
+  "note": "Quando cambi la difficoltà, i bot vengono riaggiunti per applicarla subito.",
   "learn": "Impara questa mappa",
   "starting": "Avvio…",
-  "unknownMap": "I bot non conoscono ancora {{map}}. Impararla richiede qualche minuto. Il gioco potrebbe bloccarsi un attimo, poi la mappa si riavvia.",
+  "unknownMap": "I bot non conoscono ancora la mappa {{map}}. Impararla richiede qualche minuto. Il gioco potrebbe fermarsi un attimo, poi la mappa si riavvia.",
   "count": "Bot",
   "countInfo": "Quanti bot giocano. Ognuno occupa uno slot, quindi lascia posto per gli amici.",
   "fewer": "Un bot in meno",
@@ -37,7 +37,7 @@
     "strong": "Forte",
     "exaggerated": "Esagerata",
     "saving": "Salvataggio della personalità…",
-    "info": "Quanto si nota la personalità di ogni bot. Allo 0% giocano il loro stile in modo semplice: niente tilt, stranezze, momenti da sborone o abitudini, e scrivono pochissimo in chat. 100% è normale, 200% la esagera.",
+    "info": "Quanto si nota la personalità di ogni bot. Allo 0% giocano il loro stile in modo semplice: niente tilt, stranezze, momenti da sbruffone o abitudini, e scrivono pochissimo in chat. 100% è normale, 200% la esagera.",
     "label": "Personalità",
     "valueText": {
       "plain": "{{value}} percento, semplice",
@@ -49,13 +49,13 @@
   },
   "smartChat": {
     "notWorking": "Non funziona. {{reason}} I bot usano le loro frasi scritte.",
-    "readyTrial": "Pronta per essere provata.",
+    "readyTrial": "Pronta da provare.",
     "ready": "Pronta. I bot scrivono le loro risposte.",
     "starting": "Avvio…",
     "waiting": "Attiva. Parte quando giochi.",
-    "off": "Disattiva",
+    "off": "Disattivata",
     "title": "Conversazione IA",
-    "info": "Quando parli con i bot, un piccolo modello su questo computer scrive le loro risposte e i brevi botta e risposta tra loro. Kill, round vinti e altri eventi di gioco usano ancora le frasi scritte. Quando chiedi a un bot di fare qualcosa, il modello può anche scegliere un'azione da una breve lista, controllata come una richiesta scritta a mano. Niente lascia il tuo computer. Se il modello è lento o scrive qualcosa di strano, il bot usa una frase scritta.",
+    "info": "Quando parli con i bot, un piccolo modello su questo computer scrive le loro risposte e i brevi botta e risposta tra loro. Kill, round vinti e altri eventi di gioco usano ancora le frasi scritte. Quando chiedi a un bot di fare qualcosa, il modello può anche scegliere un'azione da una breve lista, controllata come una richiesta scritta in chat. Niente esce dal tuo computer. Se il modello è lento o scrive qualcosa di strano, il bot usa una frase scritta.",
     "loadFailed": "Impossibile caricare la Conversazione IA. Riprova tra un attimo.",
     "loading": "Caricamento…",
     "unsupported": "La Conversazione IA non funziona ancora su questo tipo di computer.",
@@ -114,16 +114,16 @@
     "needsFull": "Richiede circa 3 GB di memoria libera e diversi core della CPU mentre i bot rispondono.",
     "localFile": "File di prova locale"
   },
-  "learningStep": "I bot stanno imparando {{map}}: {{step}}, {{pct}}%. Succede una volta per mappa, e una mappa grande può richiedere un po'; il gioco potrebbe bloccarsi un attimo, poi la mappa si riavvia.",
+  "learningStep": "I bot stanno imparando la mappa {{map}}: {{step}}, {{pct}}%. Succede una volta per mappa, e una mappa grande può richiedere un po'; il gioco potrebbe fermarsi un attimo, poi la mappa si riavvia.",
   "working": "in corso",
-  "learningSent": "I bot stanno imparando {{map}}. Il gioco potrebbe bloccarsi un attimo, poi la mappa si riavvia.",
+  "learningSent": "I bot stanno imparando la mappa {{map}}. Il gioco potrebbe fermarsi un attimo, poi la mappa si riavvia.",
   "learningBatch_one": "I bot stanno imparando {{map}}… Manca {{count}} mappa.",
   "learningBatch_other": "I bot stanno imparando {{map}}… Mancano {{count}} mappe.",
   "saving": "Salvataggio…",
   "serverChat": {
     "note": "I bot su questo server rispondono come giocatori veri.",
     "use": "Usa la Conversazione IA su questo server",
-    "off": "Disattiva",
+    "off": "Disattivata",
     "linuxRunning_one": "In esecuzione. Può rispondere {{count}} bot alla volta.",
     "linuxRunning_other": "In esecuzione. Possono rispondere {{count}} bot alla volta.",
     "linuxStopped": "Attiva. Gira mentre il server è in esecuzione.",
@@ -149,7 +149,7 @@
     "movedHint": "La Conversazione IA e i comandi vocali per i bot sono nella scheda «IA e voce» di questo server."
   },
   "talking": {
-    "title": "Parlare",
+    "title": "Chat e voce",
     "note": "I callout vocali vengono detti ad alta voce; la chat scritta è ciò che i bot scrivono in chat."
   },
   "sections": {

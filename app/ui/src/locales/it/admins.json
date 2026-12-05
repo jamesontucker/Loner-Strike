@@ -30,7 +30,7 @@
     "tickTheAbilitiesEachRole": "Spunta le abilità che ogni ruolo può usare in gioco. Le modifiche arrivano subito a una partita in corso.",
     "ability": "Abilità",
     "someModes": "Alcune modalità",
-    "offInModesItWould": "Disattiva nelle modalità che rovinerebbe, come Zombie o Deathrun, a meno che tu non attivi «Permetti in tutte le modalità» qui sotto.",
+    "offInModesItWould": "Disattivata nelle modalità in cui rovinerebbe il gioco, come Zombie o Deathrun, a meno che tu non attivi «Permetti in tutte le modalità» qui sotto.",
     "theHookAddOnIsnt": "L'add-on del rampino non è installato, quindi per ora questo non fa niente. Aggiungilo da <TabLink>Mod</TabLink>.",
     "mods": "Mod",
     "adminPowers": "Poteri da admin",
@@ -72,7 +72,7 @@
     "steamid": "SteamID",
     "aSteamAccountsPermanentId": "L'ID permanente di un account Steam. I nomi possono cambiare in qualsiasi momento, quindi ruoli e ban si basano su questo.",
     "steam0112345": "STEAM_0:1:12345",
-    "theyCanFindItBy": "Lo trova scrivendo <b>status</b> nella console del gioco, oppure cercandolo su steamid.io.",
+    "theyCanFindItBy": "La persona può trovarlo scrivendo <b>status</b> nella console del gioco, oppure cercarlo su steamid.io.",
     "status": "status",
     "thatDoesntLookLikeA": "Non sembra uno SteamID.",
     "name": "Nome",
@@ -99,15 +99,15 @@
     "aTimedBanAlsoEnds": " Un ban a tempo finisce anche se il server si riavvia.",
     "ban": "Banna",
     "banned": "Ban eseguito",
-    "banForMinutes_one": "Bannare {{player}} per {{count}} minuto? Se sta giocando, viene kickato subito.",
-    "banForMinutes_other": "Bannare {{player}} per {{count}} minuti? Se sta giocando, viene kickato subito.",
-    "banForHours_one": "Bannare {{player}} per {{count}} ora? Se sta giocando, viene kickato subito.",
-    "banForHours_other": "Bannare {{player}} per {{count}} ore? Se sta giocando, viene kickato subito.",
-    "banForDays_one": "Bannare {{player}} per {{count}} giorno? Se sta giocando, viene kickato subito.",
-    "banForDays_other": "Bannare {{player}} per {{count}} giorni? Se sta giocando, viene kickato subito.",
-    "banForWeeks_one": "Bannare {{player}} per {{count}} settimana? Se sta giocando, viene kickato subito.",
-    "banForWeeks_other": "Bannare {{player}} per {{count}} settimane? Se sta giocando, viene kickato subito.",
-    "banForGood": "Bannare {{player}} per sempre? Se sta giocando, viene kickato subito."
+    "banForMinutes_one": "Bannare {{player}} per {{count}} minuto? Se sta giocando, scatta subito il kick.",
+    "banForMinutes_other": "Bannare {{player}} per {{count}} minuti? Se sta giocando, scatta subito il kick.",
+    "banForHours_one": "Bannare {{player}} per {{count}} ora? Se sta giocando, scatta subito il kick.",
+    "banForHours_other": "Bannare {{player}} per {{count}} ore? Se sta giocando, scatta subito il kick.",
+    "banForDays_one": "Bannare {{player}} per {{count}} giorno? Se sta giocando, scatta subito il kick.",
+    "banForDays_other": "Bannare {{player}} per {{count}} giorni? Se sta giocando, scatta subito il kick.",
+    "banForWeeks_one": "Bannare {{player}} per {{count}} settimana? Se sta giocando, scatta subito il kick.",
+    "banForWeeks_other": "Bannare {{player}} per {{count}} settimane? Se sta giocando, scatta subito il kick.",
+    "banForGood": "Bannare {{player}} per sempre? Se sta giocando, scatta subito il kick."
   },
   "banList": {
     "bans": "Ban",
@@ -151,8 +151,8 @@
     "onlyPeopleJoiningThroughSteam": "Solo chi entra tramite Steam ha uno SteamID. In LAN o in una partita offline compare come STEAM_ID_LAN e qui non può essere elencato, ricevere ruoli o essere bannato.",
     "joined_one": " · primo ingresso {{ago}} · {{count}} visita",
     "joined_other": " · primo ingresso {{ago}} · {{count}} visite",
-    "lastSeen_one": " · visto l'ultima volta {{ago}} · {{count}} visita",
-    "lastSeen_other": " · visto l'ultima volta {{ago}} · {{count}} visite"
+    "lastSeen_one": " · ultima visita {{ago}} · {{count}} visita",
+    "lastSeen_other": " · ultima visita {{ago}} · {{count}} visite"
   },
   "vip": {
     "forDays_one": "{{name}} è VIP per {{count}} giorno",
@@ -167,7 +167,7 @@
   },
   "roles": {
     "everythingIncludingServerSettingsConsole": "Tutto, comprese impostazioni del server, comandi della console e l'intero Menu delle modalità (F3, F4). Un tag [OWNER]. Non può essere kickato da altri admin.",
-    "kickBanSlayChangeMaps": "Kick, ban, slay, cambio mappa, spostare giocatori tra le squadre, voti, chat e menu admin, e la parte partita del Menu delle modalità (modalità, mappa, bot, impostazioni del match; F4: riavvii, bot, respawn, voti). Uno slot riservato e un tag [ADMIN]. Più le abilità che scegli qui sotto.",
+    "kickBanSlayChangeMaps": "Kick, ban, slay, cambio mappa, spostare giocatori tra le squadre, voti, chat e menu admin, e la parte del Menu delle modalità che gestisce la partita (modalità, mappa, bot, impostazioni del match; F4: riavvii, bot, respawn, voti). Uno slot riservato e un tag [ADMIN]. Più le abilità che scegli qui sotto.",
     "kickSlayMovePlayersBetween": "Kick, slay, spostare giocatori tra le squadre, voti, chat e menu admin, e da F4 il riavvio del round, il numero di bot, i bot pacifici e i voti di mappa o modalità. Uno slot riservato e un tag [MOD]. Niente ban, niente cambi di mappa forzati.",
     "aReservedSlotTheVip": "Uno slot riservato, i tag VIP e le abilità che scegli qui sotto. Nessun potere da admin.",
     "owner": "Proprietario",

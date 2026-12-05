@@ -106,7 +106,7 @@
   "serverState": {
     "unreachable": "irraggiungibile",
     "running": "in esecuzione",
-    "settingUp": "installazione",
+    "settingUp": "installazione in corso",
     "failed": "non completato",
     "crashed": "crash",
     "stopped": "fermo"

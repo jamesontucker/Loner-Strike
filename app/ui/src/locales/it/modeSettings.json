@@ -23,12 +23,12 @@
     "options": {
       "0": "Tutte",
       "1": "Pistole",
-      "2": "Cecchini",
+      "2": "Sniper",
       "3": "Coltelli"
     }
   },
   "bot_chatter": {
-    "name": "Callout vocali",
+    "name": "Voci dei bot",
     "options": {
       "0": "Normale",
       "1": "Minimo",
@@ -215,8 +215,8 @@
   "gm_autodiff": {
     "name": "Difficoltà automatica",
     "options": {
-      "0": "Disattiva",
-      "1": "Attiva (i bot si adattano a come giochi)"
+      "0": "Disattivata",
+      "1": "Attivata (i bot si adattano a come giochi)"
     }
   },
   "gm_regulars": {
@@ -298,7 +298,7 @@
     }
   },
   "gm_bf_flashlight": {
-    "name": "I bot accendono la torcia",
+    "name": "I bot giocano con la torcia",
     "options": {
       "0": "Attivo",
       "1": "Disattivo"
@@ -326,7 +326,7 @@
     }
   },
   "gm_bf_breakables": {
-    "name": "I bot sparano agli oggetti fragili",
+    "name": "I bot sparano agli oggetti distruttibili",
     "options": {
       "0": "Attivo",
       "1": "Disattivo"
@@ -356,7 +356,7 @@
   "gm_botchat": {
     "name": "Chat scritta",
     "options": {
-      "0": "Disattiva",
+      "0": "Disattivata",
       "1": "Ogni tanto",
       "2": "Normale",
       "3": "Chiacchierona"
@@ -456,7 +456,7 @@
     "options": {
       "0": "Una volta per sessione",
       "1": "A ogni mappa",
-      "2": "Disattiva"
+      "2": "Disattivata"
     }
   },
   "gm_atmo_adverts": {
@@ -761,7 +761,7 @@
     }
   },
   "sh_maxpowers": {
-    "name": "Eroi massimi",
+    "name": "Max eroi",
     "options": {
       "0": "3",
       "1": "5",
@@ -922,9 +922,9 @@
   "gm_jb_special_chance": {
     "name": "Probabilità giorno speciale",
     "options": {
-      "0": "Rara",
+      "0": "Bassa",
       "1": "Normale",
-      "2": "Spesso"
+      "2": "Alta"
     }
   },
   "gm_jb_special_max": {
@@ -1085,14 +1085,14 @@
     }
   },
   "bot_allow_rogues": {
-    "name": "Bot ribelli",
+    "name": "Bot cani sciolti",
     "options": {
       "0": "Alcuni",
       "1": "Nessuno"
     }
   },
   "bot_quota_mode": {
-    "name": "Modo di contare i bot",
+    "name": "Conteggio bot",
     "options": {
       "0": "Fisso",
       "1": "Riempi il server",
@@ -1180,7 +1180,7 @@
   "mp_respawn_immunitytime": {
     "name": "Protezione allo spawn",
     "options": {
-      "0": "Disattiva",
+      "0": "Disattivata",
       "1": "2 s",
       "2": "3 s",
       "3": "5 s"
@@ -1237,7 +1237,7 @@
   "mp_free_armor": {
     "name": "Armatura gratis",
     "options": {
-      "0": "Disattiva",
+      "0": "Disattivata",
       "1": "Kevlar",
       "2": "Kevlar + elmetto"
     }
@@ -1311,7 +1311,7 @@
   "gmdm_protect": {
     "name": "Protezione allo spawn",
     "options": {
-      "0": "Disattiva",
+      "0": "Disattivata",
       "1": "2 s",
       "2": "4 s"
     }
@@ -1322,7 +1322,7 @@
       "0": "Tutto",
       "1": "Fucili d'assalto",
       "2": "SMG e fucili a pompa",
-      "3": "Cecchini",
+      "3": "Sniper",
       "4": "Solo pistole"
     }
   },
@@ -1359,7 +1359,7 @@
   "gg_dm_sp_time": {
     "name": "Protezione allo spawn",
     "options": {
-      "0": "Disattiva",
+      "0": "Disattivata",
       "1": "2 s",
       "2": "4 s"
     }
@@ -1371,7 +1371,7 @@
       "1": "Senza fucili a pompa",
       "2": "Partita breve",
       "3": "Prima le armi grosse",
-      "4": "Pistole e cecchini"
+      "4": "Pistole e sniper"
     }
   },
   "gg_warmup_timer_setting": {
@@ -1401,7 +1401,7 @@
   "gg_kills_botmod": {
     "name": "Valore delle kill sui bot",
     "options": {
-      "0": "Piene",
+      "0": "Intero",
       "1": "Metà"
     }
   },

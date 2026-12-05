@@ -225,9 +225,9 @@
     "understand": "I bot capiscono la chat vocale",
     "saving": "Salvataggio…",
     "listening": "Attiva, in ascolto",
-    "onRemote": "Attiva. Gira mentre gira il server",
-    "onLocal": "Attiva. Parte insieme al server",
-    "off": "Disattiva",
+    "onRemote": "Attivata. Gira mentre gira il server",
+    "onLocal": "Attivata. Parte insieme al server",
+    "off": "Disattivata",
     "checkFailed": "Impossibile controllarla in questo momento. Viene mostrato l'ultimo stato ricevuto.",
     "heard": "Cosa ha sentito (il suo log)",
     "removeOnComputer": "Per rimuoverla, usa il computer su cui gira Loner-Strike.",
@@ -324,7 +324,7 @@
     "close": "Chiudi"
   },
   "quick": {
-    "changingMap": "Cambio della mappa a {{map}}…",
+    "changingMap": "Passaggio alla mappa {{map}}…",
     "saveFailed": "Impossibile salvarlo.",
     "favRemoved": "Rimossa dai preferiti",
     "favAdded": "Aggiunta ai preferiti",
@@ -333,8 +333,8 @@
     "restartRound": "Riavvia il round",
     "endRound": "Termina il round",
     "addTime": "Aggiungi 10 minuti",
-    "modeVote": "Avvia un voto della modalità",
-    "startingVote": "Avvio del voto della modalità…",
+    "modeVote": "Avvia il voto modalità",
+    "startingVote": "Avvio del voto modalità…",
     "modeVoteInfo": "Tutti votano la prossima modalità, poi una mappa",
     "peaceful": "Bot pacifici",
     "peacefulInfo": "I bot restano fermi e non sparano. Disattivalo per tornare a combattere.",
@@ -347,7 +347,7 @@
       "3": "Esperto"
     },
     "theDifficulty": "la difficoltà dei bot",
-    "readds": "Cambiandola, i bot vengono riaggiunti",
+    "readds": "Se la cambi, i bot vengono riaggiunti",
     "theStyle": "lo stile dei bot",
     "restartMap": "Riavvia la mappa",
     "restartingMap": "Riavvio della mappa…",
@@ -356,7 +356,7 @@
     "favMap": "Mappa preferita",
     "favThis": "Aggiungi ai preferiti",
     "god": "God mode",
-    "godInfo": "Niente può farti danno",
+    "godInfo": "Niente può ferirti",
     "noclip": "Noclip",
     "noclipInfo": "Vola attraverso i muri",
     "respawn": "Fammi respawnare",
@@ -430,10 +430,10 @@
     "heading": "Radio Loner-Strike",
     "close": "Chiudi la radio",
     "state": {
-      "stopped": "Ferma",
+      "stopped": "Spenta",
       "connecting": "Connessione…",
       "playing": "In riproduzione",
-      "error": "Ferma"
+      "error": "Interrotta"
     },
     "prev": "Stazione precedente",
     "play": "Riproduci",

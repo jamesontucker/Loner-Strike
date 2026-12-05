@@ -19,7 +19,7 @@
     },
     "mapTools": {
       "label": "Strumenti per le mappe",
-      "blurb": "Prepara qualsiasi mappa per bot e giocatori: sistema quello che manca, insegnala ai bot, dai un nome ai posti, crea il suo radar."
+      "blurb": "Prepara qualsiasi mappa per bot e giocatori: sistema quello che manca, insegnala ai bot, dai un nome alle zone, crea il suo radar."
     },
     "personalize": {
       "label": "Personalizza",
@@ -35,7 +35,7 @@
     }
   },
   "lonerStrikeCantFind": "Loner-Strike non trova ancora nessuna mappa nel tuo gioco. Aggiungine qualcuna da «Scarica altro» o dalla pagina «Mappe», poi torna qui per guardarci dentro.",
-  "makeOwnMapsModes": "Crea le tue mappe e modalità, prepara qualsiasi mappa per i bot e rendi tuo il gioco. L'editor di mappe e gli studi sono in beta.",
+  "makeOwnMapsModes": "Crea le tue mappe e modalità, prepara qualsiasi mappa per i bot e rendi tuo il gioco. L'editor di mappe e gli Studio sono in beta.",
   "min": "{{round}} min",
   "minS": "{{floor}} min {{sec}} s",
   "sec": "{{sec}} s",
@@ -93,11 +93,11 @@
     },
     "callouts": {
       "label": "Callout",
-      "blurb": "Dai un nome ai posti di una mappa, così i bot dicono dove si trovano e capiscono dove intendi tu."
+      "blurb": "Dai un nome alle zone di una mappa, così i bot dicono dove si trovano e capiscono dove intendi tu."
     },
     "radar": {
       "label": "Creatore di radar",
-      "blurb": "Crea l'overview di una mappa: l'immagine dall'alto che vedono gli spettatori e chi guarda via HLTV, disegnata dalla mappa."
+      "blurb": "Crea il radar (overview) di una mappa: l'immagine dall'alto che vedono gli spettatori e chi guarda via HLTV, disegnata dalla mappa."
     },
     "playercfg": {
       "label": "Mirino e config",

@@ -10,15 +10,15 @@
   "battleRoyale": "Battle Royale",
   "battleRoyaleDuos": "Battle Royale: Duo",
   "battleRoyaleSquads": "Battle Royale: Squadre",
-  "bestWithBots": "Il meglio con i bot",
+  "bestWithBots": "Prima i migliori con i bot",
   "builtIn": "Incluso in Loner-Strike",
   "conditionZero": "Condition Zero",
   "counterStrike16": "Counter-Strike 1.6",
   "deagleOnly": "Solo Deagle",
   "desc": {
     "awp": "AWP gratis a ogni spawn",
-    "br": "Tutti contro tutti (o a squadre): fai loot, resta nella zona che si stringe, sii l'ultimo in piedi",
-    "brDuos": "Battle Royale in coppia: se finisci a terra, il tuo compagno ti rialza",
+    "br": "Tutti contro tutti (o a squadre): fai loot, resta nella zona che si stringe, sopravvivi fino alla fine",
+    "brDuos": "Battle Royale in coppia: se finisci a terra, chi gioca con te ti rialza",
     "brSquads": "Battle Royale in squadre da quattro, formate in una lobby (scrivi /squad)",
     "classic": "Disinnesco della bomba e salvataggio degli ostaggi, come nel gioco originale",
     "deagle": "Deagle gratis a ogni spawn",
@@ -33,7 +33,7 @@
     "race": "Mappe kart e da corsa: fino al traguardo o giri di un circuito, l'ordine d'arrivo sull'HUD (anche i bot guidano i kart)",
     "scoutzknivez": "Scout, gravità bassa, controllo in aria",
     "surf": "Controllo in aria, armi gratis, round lunghi",
-    "ze": "Gli umani corrono verso l'uscita della mappa ze_ mentre gli zombie li cacciano. È incluso in Zombie Plague Advanced: installarne o rimuoverne uno fa lo stesso con l'altro."
+    "ze": "Gli umani corrono verso l'uscita della mappa ze_ mentre gli zombie li cacciano. Arriva insieme a Zombie Plague Advanced: se installi o rimuovi uno dei due, succede lo stesso all'altro."
   },
   "doneInstalled": "Installato: {{what}}",
   "doneInstalledNext": "Installato: {{what}}. Si carica alla mappa successiva.",
@@ -99,8 +99,8 @@
     "studioSource": "Il suo sorgente è in «I miei plugin» dello Studio dei plugin",
     "title": "I tuoi plugin"
   },
-  "pageNote": "Modalità di gioco e add-on su {{game}}. Di tutto c'è un backup, quindi rimuovere qualcosa ripristina i file originali.",
-  "pageNoteServer": "Modalità di gioco e add-on su questo server. Di tutto c'è un backup, quindi rimuovere qualcosa ripristina i file originali.",
+  "pageNote": "Modalità di gioco e add-on su {{game}}. C'è un backup di tutto, quindi se rimuovi qualcosa tornano i file originali.",
+  "pageNoteServer": "Modalità di gioco e add-on su questo server. C'è un backup di tutto, quindi se rimuovi qualcosa tornano i file originali.",
   "phoneOnly": "Installa e rimuovi le mod dal computer su cui gira Loner-Strike.",
   "pistolsOnly": "Solo pistole",
   "playIt": "Gioca",

@@ -12,8 +12,8 @@
     "isBanned": "Ban attivo per {{player}}",
     "banning": "Ban di {{player}}…",
     "aTimedBanAlsoEnds": "Un ban a tempo finisce anche se il server si riavvia.",
-    "banWeek": "Bannare {{player}} per una settimana? Se sta giocando, viene kickato subito. {{note}}",
-    "banGood": "Bannare {{player}} per sempre? Se sta giocando, viene kickato subito. {{note}}"
+    "banWeek": "Bannare {{player}} per una settimana? Se sta giocando, scatta subito il kick. {{note}}",
+    "banGood": "Bannare {{player}} per sempre? Se sta giocando, scatta subito il kick. {{note}}"
   },
   "banButton": {
     "banning": "Ban in corso…",
@@ -92,7 +92,7 @@
   },
   "reportsTab": {
     "removingHandledReports": "Rimozione delle segnalazioni gestite…",
-    "markingTheReportHandled": "Segnalazione contrassegnata come gestita…",
+    "markingTheReportHandled": "Chiusura della segnalazione…",
     "reopeningTheReport": "Riapertura della segnalazione…",
     "reports": "Segnalazioni",
     "playersReportSomeoneWithReport": "I giocatori segnalano qualcuno con /report <nome> <cosa è successo>. Ogni segnalazione compare anche come notifica sul computer su cui gira Loner-Strike.",
@@ -127,7 +127,7 @@
     "anAdminOrTheOwner": "Un admin o il proprietario toglie i silenziamenti",
     "nobodyIsMuted": "Nessun silenziamento attivo.",
     "muteBySteamid": "Silenzia per SteamID",
-    "mutesThemForEveryoneOn": "Lo silenzia per tutti sul server. I giocatori possono comunque silenziare qualcuno solo per sé dal tabellone.",
+    "mutesThemForEveryoneOn": "Silenzia il giocatore per tutti sul server. I giocatori possono comunque silenziare qualcuno solo per sé dal tabellone.",
     "steamidLikeSteam01": "SteamID, tipo STEAM_0:1:12345",
     "orSelectSomeoneOnThe": "Oppure seleziona qualcuno nella scheda <TabLink>Giocatori</TabLink>, nel log della chat o nelle statistiche.",
     "thatIsntASteamidYet": "Non è ancora uno SteamID. Ha questa forma: STEAM_0:1:12345.",
@@ -229,8 +229,8 @@
     "readingApplications": "Lettura delle candidature…",
     "noApplicationsYet": "Ancora nessuna candidatura.",
     "someone": "Qualcuno",
-    "linkedOnAnOfficialServer": "Collegato su un server ufficiale",
-    "linkedOn": "Collegato su {{linked_on}}",
+    "linkedOnAnOfficialServer": "Collegamento fatto su un server ufficiale",
+    "linkedOn": "Collegamento fatto su {{linked_on}}",
     "aLinkMadeOnA": "Un collegamento fatto sul server di un host dimostra solo ciò che ha visto quel server.",
     "revoke": "Revoca",
     "cancelInvite": "Annulla l'invito",
@@ -244,7 +244,7 @@
   },
   "supporterVip": {
     "savingSupporterVip": "Salvataggio del VIP sostenitore…",
-    "theSupportersVipSettingsDidnt": "Le impostazioni VIP dei sostenitori non si sono caricate",
+    "theSupportersVipSettingsDidnt": "Impossibile caricare le impostazioni VIP dei sostenitori",
     "lonerStrikeDidntAnswerIf": "Loner-Strike non ha risposto. Se si sta ancora avviando, aspetta un attimo e riprova.",
     "lonerStrikeSupporters": "Sostenitori di Loner-Strike",
     "peopleWhoSupportLonerStrike": "Chi sostiene Loner-Strike riceve un VIP estetico sui server ufficiali. Puoi riconoscerlo anche sui tuoi: la tua app chiede a Loner-Strike solo dei giocatori presenti sul server in quel momento. Non dà mai poteri da admin, equipaggiamento, soldi o abilità.",
@@ -259,7 +259,7 @@
     "reservedSlotsKeptFreeFor": "Slot riservati <span>Tenuti liberi per i sostenitori e i tuoi VIP. Chiunque altro ne occupi uno viene spostato fuori, oppure esce un bot per fare posto.</span>",
     "reservedSlots": "Slot riservati",
     "none": "Nessuno",
-    "joinMessageExample": "«<name>, sostenitore di Loner-Strike, è entrato.»",
+    "joinMessageExample": "«<name> entra nel server: sostiene Loner-Strike. Grazie!»",
     "supportersLabel": "Sostenitori: {{label}}"
   },
   "timeLeft": {

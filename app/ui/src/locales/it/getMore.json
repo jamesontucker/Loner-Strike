@@ -40,7 +40,7 @@
   "noMatch": "Nessun risultato. Prova un'altra ricerca o un altro tipo.",
   "note": {
     "maps": "Vengono copiati solo i file delle mappe, e niente di ciò che hai viene sostituito.",
-    "replace": "Questi sostituiscono i file del gioco. Di tutto ciò che sostituiscono viene fatto un backup, e rimuoverne uno ripristina gli originali.",
+    "replace": "Questi sostituiscono i file del gioco. Viene fatto il backup di tutto ciò che sostituiscono, e se ne rimuovi uno tornano gli originali.",
     "serverDownload": "I giocatori scaricano ciò che usa questo server quando entrano. Skin e modelli dei giocatori vengono aggiunti con il loro nome, quindi li vedono tutti, non solo tu."
   },
   "nothingYet": "Ancora niente scaricato. Tutto ciò che installi da qui compare in questo elenco.",
@@ -65,7 +65,7 @@
     "back": "Torna a «Skin e modelli»",
     "none": "Ancora niente qui: il gioco usa i suoi. Scaricane qualcuno da GameBanana con il pulsante qui sopra.",
     "noneServer": "Questo server usa skin e modelli originali del gioco. Scaricane qualcuno qui sopra: vengono aggiunti con il loro nome, quindi i file del gioco restano come sono.",
-    "note": "Skin delle armi, modelli dei giocatori, spray, effetti e HUD nel tuo gioco. Li vedi solo tu. Rimuoverne uno ripristina quello originale del gioco.",
+    "note": "Skin delle armi, modelli dei giocatori, spray, effetti e HUD nel tuo gioco. Li vedi solo tu. Se ne rimuovi uno, torna quello originale del gioco.",
     "noteServer": "Skin delle armi e modelli dei giocatori usati da questo server. I giocatori li scaricano quando entrano. Le modifiche si applicano dalla mappa successiva."
   },
   "skinsModels": "Skin e modelli",
@@ -109,8 +109,8 @@
   "byAuthorType": "di {{author}} · {{type}}",
   "slots": "modelli {{models}} su {{limit}}, suoni {{sounds}} su {{limit}}.",
   "slotsMap": "{{map}}: modelli {{models}} su {{limit}}, suoni {{sounds}} su {{limit}}.",
-  "slotsNear": "Siamo vicini al limite: una mappa che carica di più blocca il server. Togli qualcosa prima di aggiungerne altro.",
-  "slotsNote": "Ogni skin usa da uno a tre slot di modello, un modello del giocatore uno.",
+  "slotsNear": "Siamo vicini al limite: una mappa che carica di più fa crashare il server. Togli qualcosa prima di aggiungerne altro.",
+  "slotsNote": "Ogni skin usa da uno a tre slot di modello, un modello del giocatore ne usa uno.",
   "mapCount_one": "{{count}} mappa",
   "mapCount_other": "{{count}} mappe",
   "addedOn": " · aggiunto il {{date}}",

@@ -63,7 +63,7 @@
   "note": "Nota",
   "original": "Originale",
   "pageFailed": {
-    "title": "Questa pagina non si è caricata",
+    "title": "Impossibile caricare questa pagina",
     "text": "Loner-Strike potrebbe essere stato aggiornato dopo l'apertura di questa pagina, oppure la connessione si è interrotta."
   },
   "pickedHint": "Hint selezionato",
@@ -92,7 +92,7 @@
   "shared": {
     "onComputerOnly": "Fallo sul computer su cui gira Loner-Strike.",
     "setupOnComputer": "Configuralo sul computer su cui gira Loner-Strike.",
-    "signedOut": "Questo telefono non è più connesso. Scansiona il codice QR in «Impostazioni» sul computer.",
+    "signedOut": "Questo telefono non ha più l'accesso. Scansiona il codice QR in «Impostazioni» sul computer.",
     "unsafeValue": "Questo valore non può essere inviato al gioco.",
     "gameUnreachable": "Impossibile raggiungere il gioco.",
     "gameRefused": "Il gioco non l'ha accettato.",

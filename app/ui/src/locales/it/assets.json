@@ -1,6 +1,6 @@
 {
   "decal": "· una decal",
-  "pictureBecomesTextureWad": "Un'immagine diventa una texture in un tuo WAD nella cartella cstrike, pronta per le mappe che crei. Inizia il nome con { per rendere trasparenti le sue parti blu.",
+  "pictureBecomesTextureWad": "Un'immagine diventa una texture in un tuo WAD nella cartella cstrike, pronta per le mappe che crei. Inizia il nome con { per rendere trasparenti nel gioco le parti trasparenti dell'immagine.",
   "wadMadeNewOne": "Un WAD che hai creato qui, o uno nuovo",
   "addModel": "Aggiungi un modello…",
   "addWad": "Aggiungi un WAD…",

@@ -150,7 +150,7 @@ radio lines ("Fire in the hole!"), Half-Life soundtrack names, bot command examp
 | gag | gag | amx_gag kept; "blocca chat e voce" |
 | slay / slap | uccidi (slay) / schiaffeggia | |
 | freeze / unfreeze | congela / scongela | |
-| Bring to me / Go to them | Porta da me / Vai da lui | |
+| Bring to me / Go to them | Porta da me / Vai dal giocatore | never "da lui" (gendered); game: «Teletrasportami dal giocatore» |
 | roles | Proprietario, Admin, Moderatore, VIP | |
 
 ## App terms
@@ -466,7 +466,7 @@ names in help quoted « … ».
 | dodgeball / Russian roulette | palla avvelenata (HE) / roulette russa | |
 | wave / armory / barricade / power-up | ondata / armeria / barricata / power-up | |
 | down / out (LST, BR) | a terra / eliminato | |
-| loot / crate / squad / zone | loot (lootare) / cassa / squadra / zona | |
+| loot / crate / squad / zone | loot (lootare) / cassa / squadra / zona | in game BR/components squads stay "squadra" (as Italian BR games say); only the Studio palette and node names use "squad" to keep them apart from team nodes |
 | rarity | Comune, Non comune, Raro, Epico, Leggendario | |
 | compass | N, NE, E, SE, S, SO, O, NO | |
 | race place / lap | `%dº` / giro | checkpoint kept |
@@ -539,7 +539,7 @@ Make X «Crea X», Get Row / Get Cell «Ottieni riga / cella», Set Timer by Fun
 | creature template names | kept English (Runner, Brute, Spitter, Assassin, Soldier, Turret...) | match type ids in waves.ini |
 | creature summary | «Creatura {{what}} …» with feminine adjectives (infetta, aliena, selvatica, meccanica) | avoids gender clashes |
 | home range / stand-in | raggio d'azione / sostituto (modello sostitutivo) | |
-| wave spawner | generatore di ondate | |
+| wave spawner / weapon spawner | spawner di ondate / spawner di armi | as the nodes and Community say |
 | reach check (nav) | controllo di raggiungibilità | |
 | beam / ledge (nav) | trave / sporgenza | |
 | sticker / canvas (spray) | adesivo / area di disegno | |
@@ -562,7 +562,7 @@ Make X «Crea X», Get Row / Get Cell «Ottieni riga / cella», Set Timer by Fun
 | Are you sure? | Confermi? | |
 | regulars' name list | Nomi degli habitué | |
 | AWP whore (archetype) | Drogato di AWP | authentic slang, not sanitized |
-| show-off / salty / tilty | sborone / rosicone / va in tilt | |
+| show-off / salty / tilty | sbruffone / rosicone / va in tilt | not "sborone" (regional, vulgar root) |
 | newbie | niubbo | |
 | report (Health, simulation) / report (player) | report / segnalazione | |
 | Map simulator / Map doctor | Simulatore mappe / Dottore mappe | |
@@ -597,4 +597,50 @@ Make X «Crea X», Get Row / Get Cell «Ottieni riga / cella», Set Timer by Fun
 | Listed on Steam | Visibile su Steam | |
 | On the Loner-Strike server list | Nella lista server di Loner-Strike | |
 | fill-ins (chat tokens) | Variabili | |
-| activity log lines | Ha avviato il server… | cmdWords: "Mappa cambiata in", "Ha detto a tutti:" |
+| activity log lines | Ha avviato il server… | cmdWords: "Ha cambiato la mappa in", "Ha detto a tutti:" |
+
+### Settled by the validation (2026-12)
+
+| English | it | Notes |
+|---|---|---|
+| Play {{mode}} | Gioca a {{mode}} | "giocare a" + mode; a preset is "usato", never "giocato"; Play {{name}} (Community) = «Gioca: {{name}}» |
+| every few minutes / seconds | ogni qualche minuto / secondo | never "ogni pochi" |
+| X is backed up | Viene fatto il backup di… / Loner-Strike fa il backup di… | never "Di tutto ciò che… c'è un backup" |
+| Doing X does Y (infinitive or gerund subject) | Se fai X, Y | "Se lo avvii qui, si sposta qui", "Se rimuovi qualcosa tornano i file originali" |
+| Off / Stopped (status next to a switch) | Disattivata / Spenta / Interrotta (participle agreeing with the feature) | never the imperative "Disattiva" / "Ferma"; in game setting values the same: «Disattivata» after feminine labels |
+| God mode off / Noclip off (button) | Disattiva god mode / Disattiva noclip | button shown while it's on |
+| Following (camera toggle on) | Stai seguendo | |
+| Changing the map to {{map}}… | Passaggio alla mappa {{map}}… | |
+| Hiding… / Showing… (maps) | In corso… · Rimozione di {{name}} dagli elenchi… / Ripristino di {{name}} negli elenchi… | never "Occultamento" |
+| Redoing… | Ripetizione… | "Ripristino…" is Restore |
+| Joining… | Connessione… | |
+| place (callout area) | zona | never "posto/luogo" |
+| pub (server) | server pubblico | "pub" alone is a bar in Italian |
+| spray (verb) | mettere lo spray / usare lo spray | never "spruzzare" |
+| snipers (weapon class) / auto shotgun | sniper / shotgun automatico | "cecchini" are people; "a pompa" is pump-action |
+| on a roll | sei on fire | |
+| Kill on sight (JB rules line) | KOS: … | chat line kept short |
+| Walk away (NPC talk) | Vai via | not "Vattene" |
+| frozen (player tag) | freeze | kept; "congelato" is gendered |
+| placeholder "Like …" | Es. … | |
+| Back to normal on death / at a new round | Ripristina alla morte / Ripristina a ogni nuovo round | "(o torna alla normalità)" |
+| Viewer (pin: the one player who sees an icon/blip) | Chi vede | "Solo chi vede"; Spettatore is only the CS spectator |
+| Not (logic node) | NOT (negazione) | |
+| Beam / Beam Between Entities / Beam Ring | Fascio di luce / Fascio tra entità / Anello di luce | "Raggio" is the Radius pin |
+| Keys (entity key=value field) | Chiavi | "key" stays only inside the literal key=value |
+| Max Players / Max heroes | Giocatori max / Max eroi | never "Giocatori massimi" |
+| On ground (feet on the floor) | Tocca terra | "A terra" is knocked down |
+| Start closed (Do Once, Gate) / Open (Gate input) | Chiuso all'inizio / Apri | |
+| Fall (Detach toggle) | Caduta | |
+| Reloaded / Dropped (events) | Ricarica iniziata / Arma gettata | |
+| X: the type set in Holds (pin help) | X: un valore del tipo impostato in «Contiene» | |
+| «Pin» is nobody / no team | «Pin» resta vuoto | |
+| perks (app = game) | Robustezza, Mani rapide, Double tap, Rianimazione rapida, Passo leggero | |
+| Darkest (lights) | Molto buia | |
+| Stairs (editor copies dialog) | Gradini | "Scala" is the Scale tool |
+| Leave them (unsaved changes) | Non salvare | dialog: «Aprire {{other}} senza salvarle?» |
+| credit (attribution) | citare nei crediti / i crediti | never "accreditare" |
+| clear permission (button) | Rimuovi il permesso | |
+| hits for N / shoots for N | infligge N danni / spara infliggendo N danni | |
+| archetypes | Flanker furtivo, Re dei clutch, Animale da LAN, Crocerossino, humor Demenziale | |
+
