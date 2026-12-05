@@ -1,0 +1,1628 @@
+{
+  "bot_quota": {
+    "name": "Număr de boți"
+  },
+  "gm_mappresets": {
+    "name": "Presetări de hartă",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Activat"
+    }
+  },
+  "bot_difficulty": {
+    "name": "Dificultate",
+    "options": {
+      "0": "Ușor",
+      "1": "Normal",
+      "2": "Greu",
+      "3": "Expert"
+    }
+  },
+  "gm_bot_weapons": {
+    "name": "Armele boților",
+    "options": {
+      "0": "Orice",
+      "1": "Pistoale",
+      "2": "Snipere",
+      "3": "Cuțite"
+    }
+  },
+  "bot_chatter": {
+    "name": "Callout-uri vocale",
+    "options": {
+      "0": "Normal",
+      "1": "Minim",
+      "2": "Doar radio",
+      "3": "Dezactivat"
+    }
+  },
+  "bot_join_team": {
+    "name": "Boții intră la",
+    "options": {
+      "0": "Oricare",
+      "1": "Teroriști",
+      "2": "CT"
+    }
+  },
+  "gm_botstyle": {
+    "name": "Stilul boților",
+    "options": {
+      "0": "Original",
+      "1": "Lobby de începători",
+      "2": "Server public",
+      "3": "Lobby mixt",
+      "4": "LAN party",
+      "5": "Matchmaking",
+      "6": "Veterani",
+      "7": "Old school",
+      "8": "Concentrați",
+      "9": "Zei",
+      "10": "Hackeri"
+    }
+  },
+  "gm_mood": {
+    "name": "Atmosfera lobby-ului",
+    "options": {
+      "0": "Prietenos",
+      "1": "Normal",
+      "2": "Toxic"
+    }
+  },
+  "gm_hb_reaction": {
+    "name": "Reacții umane",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_hb_aim": {
+    "name": "Aim și rafale umane",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_hb_mistakes": {
+    "name": "Greșelile boților",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_hb_bhop": {
+    "name": "Boții pro fac bunnyhop",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_hack_level": {
+    "name": "Cât de evident",
+    "options": {
+      "0": "Discret",
+      "1": "Mixt",
+      "2": "Rage"
+    }
+  },
+  "gm_hack_wall": {
+    "name": "Wallhack și ESP",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_hack_aim": {
+    "name": "Aimbot",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_hack_trigger": {
+    "name": "Triggerbot",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_hack_spin": {
+    "name": "Spinbot",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_hack_recoil": {
+    "name": "No recoil",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_hack_spread": {
+    "name": "No spread",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_hack_noflash": {
+    "name": "No flash și no smoke",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_hack_wallbang": {
+    "name": "Wallbang-uri",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_hack_bhop": {
+    "name": "Script de bhop",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_hack_backtrack": {
+    "name": "Backtrack",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_hack_occasional": {
+    "name": "Hacker ocazional",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Activat"
+    }
+  },
+  "gm_personality": {
+    "name": "Personalitate",
+    "options": {
+      "0": "Simplă",
+      "1": "Discretă",
+      "2": "Normală",
+      "3": "Puternică",
+      "4": "Exagerată"
+    }
+  },
+  "gm_hb_hold": {
+    "name": "Boții țin unghiuri",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "bot_profile_db": {
+    "name": "Lotul de boți",
+    "options": {
+      "0": "Clasic",
+      "1": "Îmbunătățit (harta următoare)"
+    }
+  },
+  "bot_stop": {
+    "name": "Îngheață boții",
+    "options": {
+      "0": "Nu",
+      "1": "Da"
+    }
+  },
+  "gm_autodiff": {
+    "name": "Dificultate automată",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Activat (boții se adaptează după cum joci)"
+    }
+  },
+  "gm_regulars": {
+    "name": "Numele boților",
+    "options": {
+      "0": "Obișnuiți și clan taguri",
+      "1": "Nume clasice CZ"
+    }
+  },
+  "gm_churn": {
+    "name": "Jucătorii vin și pleacă",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Din când în când",
+      "2": "Server aglomerat"
+    }
+  },
+  "gm_hb_habits": {
+    "name": "Boții joacă după caracter",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_hb_tilt": {
+    "name": "Boții intră în tilt și panică",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_hb_showoff": {
+    "name": "Boții se dau mari",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_hb_afk": {
+    "name": "Boții ies AFK",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_hb_sprays": {
+    "name": "Boții dau spray",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_hb_radio": {
+    "name": "Comenzi radio în plus",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_hb_disrespect": {
+    "name": "Boții pot fi nesimțiți",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_bf_weapons": {
+    "name": "Boții se joacă cu armele",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_bf_spawn": {
+    "name": "Boții fac prostii la spawn",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_bf_flashlight": {
+    "name": "Boții aprind lanterna",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_bf_salute": {
+    "name": "Boții își salută coechipierii",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_bf_look": {
+    "name": "Boții se uită în jur",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_bf_celebrate": {
+    "name": "Boții sărbătoresc victoriile",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_bf_breakables": {
+    "name": "Boții trag în obiecte spargibile",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_bf_drop": {
+    "name": "Boții aruncă arme",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_bf_bad": {
+    "name": "Obiceiuri proaste de începător",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_bf_cheeky": {
+    "name": "Boți obraznici",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_botchat": {
+    "name": "Chat scris",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Din când în când",
+      "2": "Normal",
+      "3": "Vorbăreț"
+    }
+  },
+  "gm_botchat_humans": {
+    "name": "Boții îți răspund",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_botchat_deadchat": {
+    "name": "Chatul boților morți",
+    "options": {
+      "0": "Îl văd toți",
+      "1": "Doar morții"
+    }
+  },
+  "gm_botchat_stop": {
+    "name": "Boții se opresc să scrie",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_botchat_obey": {
+    "name": "Boții ascultă ordine",
+    "options": {
+      "0": "Rar",
+      "1": "Cum vor ei",
+      "2": "De obicei",
+      "3": "Mereu"
+    }
+  },
+  "gm_clans": {
+    "name": "Clanurile stau împreună",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_botjoin": {
+    "name": "Boții intră pe rând",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_botvotes": {
+    "name": "Boții votează hărți",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_botping": {
+    "name": "Boții au ping",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_rtv": {
+    "name": "Rock the vote",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_modevote": {
+    "name": "Vot pentru mod",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_modevote_every": {
+    "name": "Schimbare de mod la final de hartă",
+    "options": {
+      "0": "Dezactivat",
+      "1": "La 2 hărți",
+      "2": "La 3 hărți",
+      "3": "La 5 hărți"
+    }
+  },
+  "gm_moderotate": {
+    "name": "Cum se schimbă modul",
+    "options": {
+      "0": "Votează jucătorii",
+      "1": "Următorul din listă",
+      "2": "Aleatoriu din listă"
+    }
+  },
+  "gm_welcome": {
+    "name": "Ecran de bun venit",
+    "options": {
+      "0": "O dată pe sesiune",
+      "1": "La fiecare hartă",
+      "2": "Dezactivat"
+    }
+  },
+  "gm_atmo_adverts": {
+    "name": "Reclame pe server",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_atmo_spec": {
+    "name": "Boții stau pe spec",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "wc3_xp_multiplier": {
+    "name": "Viteza de nivel",
+    "options": {
+      "0": "Foarte rapid",
+      "1": "Rapid",
+      "2": "Normal",
+      "3": "Lent (original)"
+    }
+  },
+  "wc3_start_level": {
+    "name": "Nivel de start",
+    "options": {
+      "0": "0",
+      "1": "2",
+      "2": "4",
+      "3": "6"
+    }
+  },
+  "wc3_races": {
+    "name": "Rase",
+    "options": {
+      "0": "Cele 8 standard",
+      "1": "Plus Chameleon"
+    }
+  },
+  "wc3_ult_cooldown": {
+    "name": "Cooldown la ultimate",
+    "options": {
+      "0": "Scurt",
+      "1": "Normal",
+      "2": "Lung"
+    }
+  },
+  "wc3_bot_buy_item": {
+    "name": "Boții cumpără iteme",
+    "options": {
+      "0": "Niciodată",
+      "1": "Uneori",
+      "2": "Des",
+      "3": "Mereu"
+    }
+  },
+  "zp_sniper_chance": {
+    "name": "Runde Sniper",
+    "options": {
+      "0": "Des",
+      "1": "Uneori",
+      "2": "Rar"
+    }
+  },
+  "zp_assassin_enable": {
+    "name": "Runde Assassin",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "zp_starting_ammo_packs": {
+    "name": "Ammo packs la start",
+    "options": {
+      "0": "5",
+      "1": "20",
+      "2": "100"
+    }
+  },
+  "hns_hidetime": {
+    "name": "Timp de ascuns",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "15 s",
+      "3": "20 s"
+    }
+  },
+  "hns_hiders_flashbangs": {
+    "name": "Flashuri pentru cei ascunși",
+    "options": {
+      "0": "Niciunul",
+      "1": "Unul",
+      "2": "Două"
+    }
+  },
+  "hns_semiclip": {
+    "name": "Treci prin jucători",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Coechipieri",
+      "2": "Toți"
+    }
+  },
+  "pbr_deathmatch": {
+    "name": "Respawn la paintball",
+    "options": {
+      "0": "Eliminare",
+      "1": "Respawn după 3 s"
+    }
+  },
+  "pbmoves_enabled": {
+    "name": "Sprint (click dreapta)",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "kz_hook_prize": {
+    "name": "Hook după terminare",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "deathrun_lifesystem": {
+    "name": "Vieți în plus",
+    "options": {
+      "0": "Niciuna",
+      "1": "Una",
+      "2": "Două"
+    }
+  },
+  "lst_waves": {
+    "name": "Valuri",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "Nesfârșit"
+    }
+  },
+  "lst_difficulty": {
+    "name": "Dificultatea valurilor",
+    "options": {
+      "0": "Ușor",
+      "1": "Normal",
+      "2": "Greu",
+      "3": "Coșmar"
+    }
+  },
+  "lst_revive": {
+    "name": "Timp de revive",
+    "options": {
+      "0": "Dezactivat",
+      "1": "15 s",
+      "2": "30 s",
+      "3": "60 s"
+    }
+  },
+  "br_squad": {
+    "name": "Echipe",
+    "options": {
+      "0": "Solo",
+      "1": "Duo",
+      "2": "Echipe de 4"
+    }
+  },
+  "br_start": {
+    "name": "Începi cu",
+    "options": {
+      "0": "Cuțit",
+      "1": "Cuțit și un pistol"
+    }
+  },
+  "br_drop": {
+    "name": "Timp de loot",
+    "options": {
+      "0": "10 s",
+      "1": "20 s",
+      "2": "40 s"
+    }
+  },
+  "br_zone_start": {
+    "name": "Zona pornește după",
+    "options": {
+      "0": "20 s",
+      "1": "40 s",
+      "2": "90 s"
+    }
+  },
+  "lst_overrun": {
+    "name": "Baza cade după",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "25 s",
+      "3": "Niciodată"
+    }
+  },
+  "lst_last_chance": {
+    "name": "Ultima șansă a boților",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s",
+      "3": "Boții continuă singuri"
+    }
+  },
+  "lst_lives": {
+    "name": "Vieți pe Coșmar",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10"
+    }
+  },
+  "lst_shopkeeper": {
+    "name": "Negustor",
+    "options": {
+      "0": "Barney",
+      "1": "G-Man",
+      "2": "Nimeni (harta următoare)"
+    }
+  },
+  "lst_buy_anywhere": {
+    "name": "Cumperi oriunde",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Între valuri"
+    }
+  },
+  "lst_creatures": {
+    "name": "Inamici",
+    "options": {
+      "0": "Creaturi (harta următoare)",
+      "1": "Boți zombi"
+    }
+  },
+  "deathrun_giveusp": {
+    "name": "Alergătorii primesc USP",
+    "options": {
+      "0": "Nu",
+      "1": "Da"
+    }
+  },
+  "dr_bot_traps": {
+    "name": "Botul activează capcane",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "dr_bot_trap_chance": {
+    "name": "Cât de des dă botul capcane",
+    "options": {
+      "0": "Rar",
+      "1": "Normal",
+      "2": "Des"
+    }
+  },
+  "bb_build_time": {
+    "name": "Timp de construit",
+    "options": {
+      "0": "45 s",
+      "1": "90 s",
+      "2": "145 s"
+    }
+  },
+  "bb_bot_zombie_classes": {
+    "name": "Clase de zombi pentru boți",
+    "options": {
+      "0": "De bază",
+      "1": "3",
+      "2": "6",
+      "3": "Toate"
+    }
+  },
+  "sj_score": {
+    "name": "Goluri pentru victorie",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "25"
+    }
+  },
+  "sj_random": {
+    "name": "Amestecă echipele",
+    "options": {
+      "0": "Nu",
+      "1": "Da"
+    }
+  },
+  "sj_bots": {
+    "name": "Boții aleargă după minge",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "sh_maxpowers": {
+    "name": "Maximum de eroi",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10",
+      "3": "15"
+    }
+  },
+  "sh_minlevel": {
+    "name": "Nivel de start",
+    "options": {
+      "0": "0",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "sh_maxbinds": {
+    "name": "Eroi pe taste de putere",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "sh_bot_powers": {
+    "name": "Boții folosesc puteri",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_jb_ratio": {
+    "name": "Deținuți la un gardian",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "4",
+      "3": "5"
+    }
+  },
+  "gm_jb_warden_wait": {
+    "name": "Simon ales după",
+    "options": {
+      "0": "3 s",
+      "1": "6 s",
+      "2": "10 s",
+      "3": "15 s"
+    }
+  },
+  "gm_jb_autoopen": {
+    "name": "Deschidere automată a celulelor",
+    "options": {
+      "0": "După 30 s",
+      "1": "După 60 s",
+      "2": "După 90 s",
+      "3": "Niciodată"
+    }
+  },
+  "gm_jb_first_freeday": {
+    "name": "Ziua 1 e freeday",
+    "options": {
+      "0": "Da",
+      "1": "Nu"
+    }
+  },
+  "gm_jb_warn": {
+    "name": "Avertisment înainte de KOS",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_jb_restricted": {
+    "name": "Zone interzise",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_jb_freekill_limit": {
+    "name": "Freekill-uri până la schimbare",
+    "options": {
+      "0": "2",
+      "1": "3",
+      "2": "5",
+      "3": "Niciodată"
+    }
+  },
+  "gm_jb_games": {
+    "name": "Jocurile lui Simon",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_jb_game_streak": {
+    "name": "Același joc la rând",
+    "options": {
+      "0": "Până la 1",
+      "1": "Până la 2",
+      "2": "Până la 3",
+      "3": "Până la 5"
+    }
+  },
+  "gm_jb_auto_fd": {
+    "name": "Freeday-uri automate",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_jb_order_deadline": {
+    "name": "Primul ordin în",
+    "options": {
+      "0": "30 s",
+      "1": "60 s",
+      "2": "90 s",
+      "3": "Fără limită"
+    }
+  },
+  "gm_jb_takeover": {
+    "name": "Timp de preluare Simon",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "20 s"
+    }
+  },
+  "gm_jb_lr": {
+    "name": "Ultima dorință",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_jb_lr_max": {
+    "name": "Dueluri de ultimă dorință",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5"
+    }
+  },
+  "gm_jb_lr_types": {
+    "name": "Tipuri de duel",
+    "options": {
+      "0": "Toate",
+      "1": "Doar clasice"
+    }
+  },
+  "gm_jb_special": {
+    "name": "Zile speciale",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_jb_special_chance": {
+    "name": "Șansa de zi specială",
+    "options": {
+      "0": "Rar",
+      "1": "Normal",
+      "2": "Des"
+    }
+  },
+  "gm_jb_special_max": {
+    "name": "Zile speciale pe hartă",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "4"
+    }
+  },
+  "gm_jb_rebels": {
+    "name": "Boții deținuți se revoltă",
+    "options": {
+      "0": "Niciodată",
+      "1": "Mai rar",
+      "2": "Normal",
+      "3": "Mai des"
+    }
+  },
+  "gm_jb_escort": {
+    "name": "Boții gardieni escortează",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_jb_posts": {
+    "name": "Boții gardieni își țin postul",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_race_laps": {
+    "name": "Ture",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5",
+      "3": "10"
+    }
+  },
+  "gm_race_pvp": {
+    "name": "Concurenții se pot bate",
+    "options": {
+      "0": "Nu",
+      "1": "Da"
+    }
+  },
+  "gm_race_wait": {
+    "name": "Așteptare după câștigător",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "gm_ze_zombie_health": {
+    "name": "Viața zombilor",
+    "options": {
+      "0": "2500",
+      "1": "5000",
+      "2": "10000"
+    }
+  },
+  "gm_ze_knockback": {
+    "name": "Knockback",
+    "options": {
+      "0": "1,5x",
+      "1": "2,5x",
+      "2": "4x"
+    }
+  },
+  "gm_ze_first_per": {
+    "name": "Primii zombi",
+    "options": {
+      "0": "1 la 6 jucători",
+      "1": "1 la 8 jucători",
+      "2": "1 la 12 jucători"
+    }
+  },
+  "amx_language": {
+    "name": "Limba serverului",
+    "options": {
+      "0": "English",
+      "1": "Русский",
+      "2": "Українська",
+      "3": "Polski",
+      "4": "Deutsch",
+      "5": "Español",
+      "6": "Português (BR)",
+      "7": "Türkçe",
+      "8": "Latviešu",
+      "9": "简体中文"
+    }
+  },
+  "bot_allow_pistols": {
+    "name": "Boții folosesc pistoale",
+    "options": {
+      "0": "Da",
+      "1": "Nu"
+    }
+  },
+  "bot_allow_shotguns": {
+    "name": "Boții folosesc shotgunuri",
+    "options": {
+      "0": "Da",
+      "1": "Nu"
+    }
+  },
+  "bot_allow_sub_machine_guns": {
+    "name": "Boții folosesc SMG-uri",
+    "options": {
+      "0": "Da",
+      "1": "Nu"
+    }
+  },
+  "bot_allow_rifles": {
+    "name": "Boții folosesc puști",
+    "options": {
+      "0": "Da",
+      "1": "Nu"
+    }
+  },
+  "bot_allow_machine_guns": {
+    "name": "Boții folosesc mitraliere",
+    "options": {
+      "0": "Da",
+      "1": "Nu"
+    }
+  },
+  "bot_allow_snipers": {
+    "name": "Boții folosesc snipere",
+    "options": {
+      "0": "Da",
+      "1": "Nu"
+    }
+  },
+  "bot_allow_grenades": {
+    "name": "Boții folosesc grenade",
+    "options": {
+      "0": "Da",
+      "1": "Nu"
+    }
+  },
+  "bot_defer_to_human": {
+    "name": "Lasă-mi mie obiectivul",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Activat"
+    }
+  },
+  "bot_walk": {
+    "name": "Boții doar merg la pas",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Activat"
+    }
+  },
+  "bot_allow_rogues": {
+    "name": "Boți rebeli",
+    "options": {
+      "0": "Câțiva",
+      "1": "Niciunul"
+    }
+  },
+  "bot_quota_mode": {
+    "name": "Mod număr de boți",
+    "options": {
+      "0": "Fix",
+      "1": "Umple serverul",
+      "2": "Per om"
+    }
+  },
+  "bot_zombie": {
+    "name": "Boți pașnici",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Activat (nu se mișcă, nu trag)"
+    }
+  },
+  "mp_roundtime": {
+    "name": "Timp de rundă",
+    "options": {
+      "0": "1:45",
+      "1": "3:00",
+      "2": "5:00",
+      "3": "6:00",
+      "4": "9:00"
+    }
+  },
+  "mp_freezetime": {
+    "name": "Freeze time",
+    "options": {
+      "0": "0 s",
+      "1": "3 s",
+      "2": "6 s",
+      "3": "10 s"
+    }
+  },
+  "mp_buytime": {
+    "name": "Timp de cumpărare",
+    "options": {
+      "0": "Fără",
+      "1": "0:15",
+      "2": "0:30",
+      "3": "1:30",
+      "4": "3:00",
+      "5": "9:00"
+    }
+  },
+  "mp_startmoney": {
+    "name": "Bani la start",
+    "options": {
+      "0": "$800",
+      "1": "$3000",
+      "2": "$8000",
+      "3": "$16000"
+    }
+  },
+  "mp_friendlyfire": {
+    "name": "Friendly fire",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Activat"
+    }
+  },
+  "mp_autoteambalance": {
+    "name": "Echilibrare echipe",
+    "options": {
+      "0": "Automată",
+      "1": "Dezactivată"
+    }
+  },
+  "mp_limitteams": {
+    "name": "Diferență maximă între echipe",
+    "options": {
+      "0": "2 jucători",
+      "1": "1 jucător",
+      "2": "3 jucători",
+      "3": "Fără limită"
+    }
+  },
+  "mp_forcerespawn": {
+    "name": "Respawn",
+    "options": {
+      "0": "Dezactivat",
+      "1": "După 1 s",
+      "2": "După 3 s",
+      "3": "După 5 s"
+    }
+  },
+  "mp_respawn_immunitytime": {
+    "name": "Protecție la spawn",
+    "options": {
+      "0": "Dezactivată",
+      "1": "2 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "mp_timelimit": {
+    "name": "Limită de timp pe hartă",
+    "options": {
+      "0": "Fără",
+      "1": "10 min",
+      "2": "20 min",
+      "3": "30 min",
+      "4": "45 min",
+      "5": "60 min"
+    }
+  },
+  "mp_maxrounds": {
+    "name": "Limită de runde",
+    "options": {
+      "0": "Fără",
+      "1": "10",
+      "2": "16",
+      "3": "30"
+    }
+  },
+  "mp_buy_anywhere": {
+    "name": "Cumperi oriunde",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Activat"
+    }
+  },
+  "mp_round_infinite": {
+    "name": "Runde nesfârșite",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Activat"
+    }
+  },
+  "mp_falldamage": {
+    "name": "Daune la cădere",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "mp_footsteps": {
+    "name": "Pași",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "mp_free_armor": {
+    "name": "Vestă gratis",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Vestă",
+      "2": "Vestă + cască"
+    }
+  },
+  "mp_auto_reload_weapons": {
+    "name": "Reîncărcare automată",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Activat"
+    }
+  },
+  "mp_weapons_allow_map_placed": {
+    "name": "Armele de pe hartă",
+    "options": {
+      "0": "Păstrează",
+      "1": "Elimină"
+    }
+  },
+  "mp_scoreboard_showhealth": {
+    "name": "Viața în tabelă",
+    "options": {
+      "0": "Afișată",
+      "1": "Ascunsă"
+    }
+  },
+  "mp_scoreboard_showmoney": {
+    "name": "Banii în tabelă",
+    "options": {
+      "0": "Afișați",
+      "1": "Ascunși"
+    }
+  },
+  "gm_nobomb": {
+    "name": "Plantarea bombei",
+    "options": {
+      "0": "Permisă",
+      "1": "Dezactivată"
+    }
+  },
+  "gg_block_objectives": {
+    "name": "Bombă și ostatici",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "mp_c4timer": {
+    "name": "Timer C4",
+    "options": {
+      "0": "25 s",
+      "1": "35 s",
+      "2": "45 s"
+    }
+  },
+  "gmdm_random_spawns": {
+    "name": "Puncte de spawn",
+    "options": {
+      "0": "Aleatoriu",
+      "1": "Spawnurile echipei"
+    }
+  },
+  "gmdm_respawn_delay": {
+    "name": "Întârziere respawn",
+    "options": {
+      "0": "0,5 s",
+      "1": "1,5 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "gmdm_protect": {
+    "name": "Protecție la spawn",
+    "options": {
+      "0": "Dezactivată",
+      "1": "2 s",
+      "2": "4 s"
+    }
+  },
+  "gmdm_guns": {
+    "name": "Meniu de arme",
+    "options": {
+      "0": "Tot",
+      "1": "Puști",
+      "2": "SMG-uri și shotgunuri",
+      "3": "Snipere",
+      "4": "Doar pistoale"
+    }
+  },
+  "gmdm_grenade": {
+    "name": "Grenadă gratis",
+    "options": {
+      "0": "Da",
+      "1": "Nu"
+    }
+  },
+  "gg_dm": {
+    "name": "Respawn",
+    "options": {
+      "0": "Instant",
+      "1": "Runda următoare"
+    }
+  },
+  "gg_dm_spawn_random": {
+    "name": "Puncte de spawn",
+    "options": {
+      "0": "Aleatoriu",
+      "1": "Spawnurile echipei"
+    }
+  },
+  "gg_dm_spawn_delay": {
+    "name": "Întârziere respawn",
+    "options": {
+      "0": "0,5 s",
+      "1": "1,5 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "gg_dm_sp_time": {
+    "name": "Protecție la spawn",
+    "options": {
+      "0": "Dezactivată",
+      "1": "2 s",
+      "2": "4 s"
+    }
+  },
+  "gm_gg_order": {
+    "name": "Ordinea armelor",
+    "options": {
+      "0": "Clasică",
+      "1": "Fără shotgunuri",
+      "2": "Joc scurt",
+      "3": "Arme mari întâi",
+      "4": "Pistoale și snipere"
+    }
+  },
+  "gg_warmup_timer_setting": {
+    "name": "Warmup",
+    "options": {
+      "0": "Dezactivat",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "gg_ignore_bots": {
+    "name": "Boții pot câștiga",
+    "options": {
+      "0": "Da",
+      "1": "Nu"
+    }
+  },
+  "gg_kills_per_lvl": {
+    "name": "Kill-uri pe armă",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "gg_kills_botmod": {
+    "name": "Kill-urile pe boți contează",
+    "options": {
+      "0": "Întreg",
+      "1": "Pe jumătate"
+    }
+  },
+  "gg_turbo": {
+    "name": "Arma nouă",
+    "options": {
+      "0": "Imediat",
+      "1": "La următorul spawn"
+    }
+  },
+  "gg_knife_pro": {
+    "name": "Cuțitul fură un nivel",
+    "options": {
+      "0": "Da",
+      "1": "Nu"
+    }
+  },
+  "gg_nade_glock": {
+    "name": "Pistol cu grenadă",
+    "options": {
+      "0": "Da",
+      "1": "Nu"
+    }
+  },
+  "zp_deathmatch": {
+    "name": "Respawn",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Ca om",
+      "2": "Ca zombi",
+      "3": "Aleatoriu",
+      "4": "Echilibrat"
+    }
+  },
+  "zp_spawn_delay": {
+    "name": "Întârziere respawn",
+    "options": {
+      "0": "2 s",
+      "1": "5 s",
+      "2": "10 s"
+    }
+  },
+  "zp_zombie_health_scale": {
+    "name": "Viața zombilor",
+    "options": {
+      "0": "Jumătate",
+      "1": "Normală",
+      "2": "1,5x",
+      "3": "Dublă"
+    }
+  },
+  "zp_zombie_speed_scale": {
+    "name": "Viteza zombilor",
+    "options": {
+      "0": "Mai lenți",
+      "1": "Normală",
+      "2": "Mai rapizi",
+      "3": "Mult mai rapizi"
+    }
+  },
+  "zp_zombie_first_hp": {
+    "name": "Viața primului zombi",
+    "options": {
+      "0": "Normală",
+      "1": "Dublă",
+      "2": "Triplă"
+    }
+  },
+  "zp_human_speed": {
+    "name": "Viteza oamenilor",
+    "options": {
+      "0": "După armă",
+      "1": "Normală",
+      "2": "Rapidă"
+    }
+  },
+  "zp_nvg_give": {
+    "name": "Night vision",
+    "options": {
+      "0": "Pornit automat",
+      "1": "În inventar",
+      "2": "Fără"
+    }
+  },
+  "zp_human_health": {
+    "name": "Viața oamenilor",
+    "options": {
+      "0": "100",
+      "1": "200",
+      "2": "500"
+    }
+  },
+  "gm_zp_specials": {
+    "name": "Runde speciale",
+    "options": {
+      "0": "Des",
+      "1": "Uneori",
+      "2": "Rar"
+    }
+  },
+  "zp_nem_enabled": {
+    "name": "Runde Nemesis",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "zp_surv_enabled": {
+    "name": "Runde Survivor",
+    "options": {
+      "0": "Activat",
+      "1": "Dezactivat"
+    }
+  },
+  "gm_weapons": {
+    "name": "Arme",
+    "options": {
+      "0": "Toate",
+      "1": "Cuțite",
+      "2": "Pistoale",
+      "3": "Deagle",
+      "4": "AWP",
+      "5": "Scout",
+      "6": "Grenade"
+    }
+  },
+  "sv_gravity": {
+    "name": "Gravitație",
+    "options": {
+      "0": "Normală",
+      "1": "Mică",
+      "2": "Mai mică",
+      "3": "Scoutz & Knivez"
+    }
+  },
+  "sv_airaccelerate": {
+    "name": "Control în aer",
+    "options": {
+      "0": "Normal",
+      "1": "Surf / bhop"
+    }
+  },
+  "gm_infammo": {
+    "name": "Muniție nelimitată",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Activat"
+    }
+  },
+  "gm_hsonly": {
+    "name": "Doar headshot",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Activat"
+    }
+  },
+  "zp_lighting": {
+    "name": "Întunericul zombi",
+    "options": {
+      "0": "Beznă totală",
+      "1": "Foarte întuneric",
+      "2": "Întuneric",
+      "3": "Lumină slabă",
+      "4": "Lumină normală"
+    }
+  },
+  "gm_autobhop": {
+    "name": "Bunnyhop automat",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Activat"
+    }
+  },
+  "gm_tracers": {
+    "name": "Trasoare de gloanțe",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Trasoare",
+      "2": "Lasere"
+    }
+  },
+  "gm_dmgnumbers": {
+    "name": "Daune afișate",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Activat"
+    }
+  },
+  "mp_infinite_grenades": {
+    "name": "Grenade infinite",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Activat"
+    }
+  },
+  "gm_impacts": {
+    "name": "Arată impactul gloanțelor",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Activat"
+    }
+  },
+  "gm_nadetrail": {
+    "name": "Dâre de grenade",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Activat"
+    }
+  },
+  "gm_autorespawn": {
+    "name": "Respawn instant pentru mine",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Activat"
+    }
+  },
+  "gm_infmoney": {
+    "name": "Bani nelimitați",
+    "options": {
+      "0": "Dezactivat",
+      "1": "Activat"
+    }
+  }
+}

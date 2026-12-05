@@ -1,36 +1,36 @@
 {
   "modes": {
-    "classic": "Dezamorsare de bombă și salvare de ostatici",
+    "classic": "Dezamorsarea bombei și salvarea ostaticilor",
     "csdm": "Echipe, respawn instant, îți alegi armele",
     "csdm_ffa": "Fiecare pentru el, respawn instant",
     "gungame": "Omori ca să urci prin arme",
-    "gungame_team": "Echipele au un nivel comun",
+    "gungame_team": "Echipele au nivel comun",
     "gungame_solo": "Două echipe, fiecare urcă singur",
     "zombie": "Supraviețuiește infecției",
     "match": "Scrimuri: /ready, rundă de cuțite, MR15, schimbare la pauză",
     "knife": "Doar cuțite",
     "pistols": "Fără arme principale",
-    "deagle": "Deagle gratuit la fiecare spawn",
-    "awp": "AWP gratuit la fiecare spawn",
+    "deagle": "Deagle gratis la fiecare spawn",
+    "awp": "AWP gratis la fiecare spawn",
     "scoutz": "Scouturi, gravitație mică, control în aer",
     "grenadewar": "Doar grenade HE: una nouă după fiecare aruncare",
-    "surf": "Control în aer, arme gratuite, runde lungi",
+    "surf": "Control în aer, arme gratis, runde lungi",
     "war3": "Rase, skilluri, iteme și ultimate; XP-ul se salvează",
-    "hns": "Tero se ascund, CT-ii îi caută cu cuțitul",
-    "paintball": "O lovitură și ești afară, revii când iese cel care te-a omorât",
+    "hns": "T se ascund, CT caută cu cuțitul",
+    "paintball": "Un hit și ești afară, revii când iese cel care te-a omorât",
     "kreedz": "Escaladă solo: timer, checkpointuri, top 15",
-    "deathrun": "Unul activează capcanele, restul aleargă pe traseu",
+    "deathrun": "Unul activează capcanele, restul aleargă traseul",
     "jailbreak": "Deținuți și gardieni: ordinele lui Simon, rebeli, ultima dorință",
-    "fun": "Hărți fun: butoanele, teleporturile, arenele și armele hărții",
+    "fun": "Hărți fun: butoanele hărții, teleporturi, arene și arme",
     "basebuilder": "Construiește o bază, supraviețuiește zombilor",
-    "soccerjam": "Fotbal cu cuțitul: bagă mingea în poarta adversă",
+    "soccerjam": "Fotbal cu cuțitul: bagă mingea în poarta inamică",
     "zp5": "Sniper, Assassin, Nemesis, Survivor și altele",
     "ze": "Oamenii fug spre scăpare, zombii îi vânează",
-    "race": "Hărți de karturi și curse: până la finish sau pe ture, ordinea la sosire pe HUD",
+    "race": "Hărți de karting și curse: până la finish sau pe ture, clasamentul pe HUD",
     "shero": "Crești în nivel și alegi supereroi; XP-ul se salvează",
-    "laststand": "Ține baza împotriva valurilor de creaturi",
-    "br": "Strânge loot, supraviețuiește zonei care se strânge, rămâi ultimul în picioare",
-    "br_duo": "Battle Royale în doi: dacă ești doborât, partenerul te ridică",
+    "laststand": "Apără baza de valuri de creaturi",
+    "br": "Ia loot, rezistă zonei care se strânge, rămâi ultimul în picioare",
+    "br_duo": "Battle Royale în doi: dacă ești doborât, te ridică partenerul",
     "br_squads": "Battle Royale în echipe de patru: faceți echipă în lobby"
   },
   "modeNames": {
@@ -82,11 +82,11 @@
     },
     "dice": {
       "name": "Roll the Dice",
-      "desc": "Scrie /rtd pentru un buff sau un blestem la întâmplare"
+      "desc": "Scrie /rtd pentru un bonus sau un blestem la întâmplare"
     },
     "parachute": {
       "name": "Parașută",
-      "desc": "Ține săritura apăsată cât cazi"
+      "desc": "Ține apăsat săritura când cazi"
     },
     "roundmusic": {
       "name": "Muzică la final de rundă",
@@ -96,27 +96,27 @@
   "presets": {
     "competitive": {
       "name": "Competitiv 5v5",
-      "desc": "Boți Expert, start cu $800, runde scurte"
+      "desc": "Boți experți, start cu $800, runde scurte"
     },
     "arcade": {
       "name": "Haos arcade",
-      "desc": "Deathmatch, lasere, cifre de damage, bunnyhop"
+      "desc": "Deathmatch, lasere, daune afișate, bunnyhop"
     },
     "sniperduel": {
       "name": "Duel de sniperi",
-      "desc": "AWP-uri, doar headshot, trei boți Expert"
+      "desc": "AWP-uri, doar headshot, trei boți experți"
     },
     "moonknife": {
-      "name": "Cuțite pe Lună",
-      "desc": "Cuțite, gravitație de scoutzknivez, bunnyhop"
+      "name": "Cuțite pe lună",
+      "desc": "Cuțite, gravitație scoutzknivez, bunnyhop"
     },
     "zombienight": {
-      "name": "Noapte cu zombi",
+      "name": "Noaptea zombilor",
       "desc": "Zombie Plague pe întuneric, server plin"
     },
     "surf": {
       "name": "Sesiune de surf",
-      "desc": "surf_ski_2 cu control în aer și arme gratuite"
+      "desc": "surf_ski_2 cu control în aer și arme gratis"
     },
     "practice": {
       "name": "Antrenament relaxat",
