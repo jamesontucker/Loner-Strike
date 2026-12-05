@@ -1089,3 +1089,28 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
     more than the 20 it allows), so the ladder becomes the way.
 - Regression arm: glacial_dp 1/11 (v165).
 - No merge: no wins added this round.
+
+## Round 43: blackmesa's railing, mario's wall and bridge
+
+- Stillness for the clip, teleport and drop checks is now distance-based (within 48 units, so a jiggle on the spot
+  counts as still), and the clock restarts when the next link changes. A drop a human stands at for 8 s is taken out
+  too (`bot_ls_ze_off` 1073741824 off). ls-ze3 (latest commit on top of `c323bd4`).
+- blackmesa (v166, 8 rounds, 0 wins), the railing at (-3450 680):
+  - Stall rows there: 424 (v163), 130 (v165), 35 (v166). It's the clip check that now catches it, 6 cuts at the
+    railing in the batch.
+  - Infections at the railing: 11, 24, 7. Rows on the invisible ladder (x -3304): 43, 103, 92.
+  - Infections in the first minute: 79 in 9 rounds (v165), 64 in 8 rounds (v166). About the same per round, so the spawn
+    hall's first-minute losses are mostly elsewhere.
+- mario, why the wall got less reliable. It breaks when two or more humans shoot it and fails with one: m164b, m165b
+  and m166b's failed rounds all had a single shooter.
+  - The lone shooter stood still with ammo (20-40 in the clip, 90-100 spare) but faced its aim point in 4 of 480
+    checks. From inside the wall's box the brush face it aimed at was 16 units off, a point the bot's aim never
+    settled on, so it never fired. Now it aims along the same line, 160+ units out. Rounds broken, by build:
+    1/3 (v166), 2/3 (v167), 3/3 and 1/3 (v169, two batches).
+- mario's bridge: once the wall breaks, the humans run out at 200+ and break the bridge. Soft floors are now looked for
+  up to 260 units ahead. Still in v169 the first human stepped on at 215 uncrouched, and everyone fell into the pit
+  (2,700-4,800 pit rows a batch). So nobody has reached the teleport spot yet, and the teleport rule is still untested
+  there.
+  - Next: find out why the crouch doesn't take on the way out of the broken wall (in a put test at the same spot
+    the humans crouch and cross at about 80).
+- Regression arm: glacial_dp 2/11 (v166). No merge: no wins added.
