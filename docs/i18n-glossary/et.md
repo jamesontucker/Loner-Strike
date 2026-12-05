@@ -347,3 +347,18 @@ Estonian players call a config.
 | kind of people / trait / weight / regular | inimese tüüp / omadus / kaal / püsimängija (bot: püsibot) |
 | salty / tilty / chill / show-off | soolane / tiltiv / rahulik / eputaja |
 | rusher / roamer / lurker / camper / knifer | rusher / rändur / lurker / kämper / noamees |
+| Match mode | Matši režiim |
+| Who can join / Anyone with the address / Listed on Steam / Only my network | Kes saab liituda / Igaüks, kellel on aadress / Steamis nähtav / Ainult minu võrk |
+| join password / player slots | liitumisparool / mängijakohad |
+| Direct (friends method) / relay / sharing | Otse / relee / jagamine |
+| router | ruuter |
+| knife round / captain / ready | noaraund / kapten / valmis |
+| creation (community) / remix / package / credits | looming / remiks (remiksima) / pakett / tegijad ("nimetab tegijaid") |
+| Must fix / Worth a look / Optional | Tuleb parandada / Tasub vaadata / Valikuline |
+| Works with bots / Checked with bots / Featured | Töötab bottidega / Bottidega kontrollitud / Esile tõstetud |
+| Browse / Installed / Publish / Yours (tabs) | Sirvi / Installitud / Avalda / Sinu omad |
+| unlist / list again | Eemalda loendist / Lisa uuesti loendisse |
+| cover card / editable source | kaanekaart / muudetav lähtekood |
+| Map doctor / Map simulator | Kaardiarst / Kaardisimulaator |
+| playtest | testmäng (verb: testi) |
+| GameBanana UI words (Technical, Tags, Custom Tag, Authors, Credits, Prefabs, Skins) | stay English |
