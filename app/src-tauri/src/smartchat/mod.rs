@@ -357,8 +357,10 @@ fn sync_cvar(st: &Shared, id: &str, g: &crate::game::Game, on: bool) {
 fn model_commands(now_model: &str, now_fmt: Option<&str>, now_slots: Option<&str>, model: &str, slots: usize) -> Vec<String> {
     let mut out = Vec::new();
     if !model.is_empty() {
-        if now_fmt.is_some_and(|v| v.trim().parse::<f64>().ok() != Some(8.0)) {
-            out.push("gm_ai_model_fmt 8".to_string());
+        // (testing a newer model: LONER_STRIKE_AI_FMT=9 asks in the layout it was trained on)
+        let fmt = std::env::var("LONER_STRIKE_AI_FMT").ok().and_then(|v| v.trim().parse::<u32>().ok()).unwrap_or(8);
+        if now_fmt.is_some_and(|v| v.trim().parse::<f64>().ok() != Some(fmt as f64)) {
+            out.push(format!("gm_ai_model_fmt {fmt}"));
         }
         if now_slots.is_some_and(|v| v.trim().parse::<f64>().ok() != Some(slots as f64)) {
             out.push(format!("gm_ai_model_slots {slots}"));
