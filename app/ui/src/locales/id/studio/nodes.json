@@ -14423,8 +14423,8 @@
     },
     "save~top": {
       "title": "Pemain teratas",
-      "help": "Pemain terbaik menurut sebuah nilai tersimpan (nama di “Nilai tersimpan”), tertinggi dulu atau terendah dulu, termasuk pemain yang offline (file simpanan menyimpan namanya): “Tiap kali” berjalan sekali per peringkat dengan “Rank”, “Nama”, dan “Nilai”, lalu “Lalu”. Berapa peringkat: “Jumlah peringkat Pemain teratas”, di setting “Batas” mode (mulai dari 10).",
-      "more": "Membaca nilai tiap pemain untuk satu “Nilai tersimpan” (namanya) dari file simpanan, jadi pemain yang tidak ada di server juga ikut, dengan nama terakhir mereka. “Tiap kali” berjalan sekali per peringkat, terbaik dulu. Berapa peringkat diatur oleh “Jumlah peringkat Pemain teratas”, setting di grup “Batas” mode, mulai dari 10 (pemeriksaan memberi peringatan di atas 50).",
+      "help": "Pemain terbaik menurut sebuah nilai tersimpan (nama di “Nilai tersimpan”), tertinggi dulu atau terendah dulu, termasuk pemain yang offline (file simpanan menyimpan namanya): “Tiap kali” berjalan sekali per peringkat dengan “Rank”, “Nama”, dan “Nilai”, lalu “Lalu”. Berapa peringkat: “Peringkat Pemain teratas”, di setting “Batas” mode (mulai dari 10).",
+      "more": "Membaca nilai tiap pemain untuk satu “Nilai tersimpan” (namanya) dari file simpanan, jadi pemain yang tidak ada di server juga ikut, dengan nama terakhir mereka. “Tiap kali” berjalan sekali per peringkat, terbaik dulu. Berapa peringkat diatur oleh “Peringkat Pemain teratas”, setting di grup “Batas” mode, mulai dari 10 (pemeriksaan memberi peringatan di atas 50).",
       "cost": "Menelusuri seluruh file simpanan tiap kali berjalan: jalankan sesekali (awal round, perintah chat), jangan tiap tick.",
       "example": "Saat round dimulai, “Pemain teratas” berjalan dan hasilnya ditampilkan.",
       "in": {
