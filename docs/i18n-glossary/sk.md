@@ -456,3 +456,15 @@ Revive: knock-down (BR, kd~ nodes, game) = zdvihnúť („Zdvihnúť“, „Hrá
 - Extraction = evakuácia
 - perk names: Tough Odolnosť, Quick hands Rýchle ruky, Double tap Dvojitý zásah, Quick revive Rýchle zdvihnutie, Light feet Ľahké nohy
 - rarity = Bežné, Neobvyklé, Vzácne, Epické, Legendárne
+- hidden server = skrytý server; bot brain = mozog botov
+- CrossOver bottle = fľaša (bottle) CrossOver
+- machine (VPS) = stroj; Rebuild from scratch = prestavba od nuly; Wipe and rebuild = Vymazať a postaviť znova
+- fast downloads = rýchle sťahovanie; mirror = zrkadlo
+- Security and health (panel) = Bezpečnosť a stav
+- latency (column) = Odozva
+- snippet (Studio) = úryvok; library item = položka knižnice
+- place name (nav) = názov miesta; area (nav) = oblasť
+- face (editor) = stena; Carve = Vyrezať; shear = skosiť
+- claim (roles) = nárok / nárokovať si
+- Away (AFK) = neaktivita / neaktívni hráči
+- Fill-ins (chat message tokens) = Vložky
