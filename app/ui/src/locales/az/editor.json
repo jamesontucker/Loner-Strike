@@ -251,7 +251,7 @@
     "theGameWasLeftOpen": "Oyun açıq qaldı.",
     "stoppedBeforeTeachingBots": "Botlara öyrətməzdən əvvəl dayandırıldı.",
     "teachingBotsWasStopped": "Botlara öyrətmə dayandırıldı.",
-    "mapKnowledgeTheBotsBuild": "Xəritə bilgisi: botlar onu xəritə ilk dəfə işləyəndə hər serverdə özləri qurur (bir-iki dəqiqə). Simulyator işə salınmadı.",
+    "mapKnowledgeTheBotsBuild": "Xəritə biliyi: botlar onu xəritə ilk dəfə işləyəndə hər serverdə özləri qurur (bir-iki dəqiqə). Simulyator işə salınmadı.",
     "youHaveNoServersSet": "Quraşdırılmış serveriniz yoxdur, ona görə heç nə göndərilmədi.",
     "onlyThisOnce": "Yalnız bu dəfə.",
     "gettingAHiddenServerReady": "Gizli server hazırlanır",

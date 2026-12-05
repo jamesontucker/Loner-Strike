@@ -1349,7 +1349,7 @@
     "wireDirection": "Kabellər çıxışdan (sağ) girişə (sol) gedir.",
     "wireType": "{{from}} kabeli {{to}} pininə qoşula bilməz.",
     "alreadyWired": "Onlar artıq qoşulub.",
-    "flowLoop": "Bu, axını dairəvi dövrəyə salardı. «For dövrəsi», «While dövrəsi» və ya «Təkrarla» işlədin.",
+    "flowLoop": "Bu, axını dairəvi dövrəyə salardı. «For dövrü», «While dövrü» və ya «Təkrarla» işlədin.",
     "collapseSelect": "Əvvəlcə yığılacaq düyünləri seçin (hadisələr və giriş düyünləri yox).",
     "collapseFlow": "Funksiyaya bir axın girir və ən çox bir axın çıxır: bir axında ardıcıl düyünləri seçin (və ya makrosa yığın).",
     "collapseWait": "Funksiya fasiləsiz işləyir: «Gecikmə», «Təkrarla», «Geri sayım» və «Menyu» onun içinə girə bilməz (makrosa yığın).",
