@@ -270,3 +270,51 @@ squad 스쿼드. rarity 일반 / 고급 / 희귀 / 영웅 / 전설. Cheats: 월�
 
 Keys as Korean keyboards print them: Ctrl, Shift, Alt, Delete, Enter, Esc, Tab, Page Up kept; Space 스페이스바;
 mouse 마우스 왼쪽 / 오른쪽 / 가운데 버튼; wheel 마우스 휠.
+
+## Settled while translating (2026-12-05)
+
+App pages and tabs: Shared control 공동 관리 (helper 도우미, "People who can run it" 운영할 수 있는 사람) · Overview 개요 ·
+Health 상태 · AI & voice AI & 음성 · Who can join 접속 허용 대상 (This network 이 네트워크 · Anyone with the address
+주소를 아는 누구나 · Listed on Steam Steam에 공개) · Your server 내 서버 · Website, downloads & Discord 웹사이트, 다운로드 & Discord ·
+Add a shared server 공유받은 서버 추가 · Backups & defaults 백업 & 기본값 · Stats 전적 · Welcome page 환영 페이지 ·
+Find servers 서버 찾기 · Play with friends 친구와 플레이 · Rotation & extras 로테이션 & 기타 · Skins & models 스킨 & 모델 ·
+My library 내 라이브러리 · New Game menu (game) ‘새 게임’ · Forget (a folder) 목록에서 빼기 · Wipe and rebuild 초기화 후 재구축 ·
+claim (a server) 등록 / 등록 해제 · moderator application 지원 (지원자, 지원서) · Phone access 휴대폰 접근 · bot brain 봇 두뇌 ·
+push to talk 누르고 말하기 · fill-ins 자동 입력 항목 · swear filter 욕설 필터 (Star it out 별표로 가리기 · Don't send it 보내지 않기) ·
+mute (chat) 채팅 금지 in the Players menu, 음소거 elsewhere · reserved slot 예약 슬롯 · donate link 후원 링크 · supporter 서포터 ·
+fast downloads 빠른 다운로드 · daily restart 매일 재시작 · hidden server 숨은 서버 · bot-minute 봇-분 · map knowledge 맵 지식 ·
+choke point 길목 · drop (fall height) 낙차 · overview (radar) 오버뷰 · Map doctor 맵 진단 · safe fix 안전한 수정 · download list (.res) 다운로드 목록.
+Settings labels quoted in notes: Lobby mood 로비 분위기 · Bots can be rude 봇 비매너 허용 · Bots follow orders 봇 명령 따르기 ·
+Bots' language 봇 언어 (Same as the app 앱과 같게 · Any 아무거나) · Rarely 거의 안 함 · Spawn protection 스폰 보호 ·
+Welcome screen 환영 화면 · Bots answer you 봇이 대답.
+Players: "{{name}} 님" after inserted player names (particles then attach to 님); slay 처형 · slap 때리기 · freeze 얼리기 ·
+god mode 무적 모드 · noclip kept · Bring to me 내 위치로 데려오기.
+Bot people archetypes are written as Korean player nicknames (고인물, 훈수충, 빡종러, 뒤치기, PC방 죽돌이, 잼민이…).
+Example messages: server name 불금 킬 파티 · greeting 즐겜하세요 / ㅈㄱㅈㄱ · swear-filter example 시발 / 시발놈.
+
+Studio and tools (helpers' notes): For Each X X마다 반복 · Is Valid 유효 여부 · Kill (node) 죽이기 · Spawn (creature/NPC) 생성 ·
+Respawn 리스폰 · Anything (pin type) 모든 타입 · Holds 담는 타입 · Who 대상 · Only these 지정 목록 · At entity / At position
+기준 엔티티 / 기준 위치 · Local offset 로컬 오프셋 · Velocity 속도 · Speed (run speed) 이동 속도 · cast / As X 형변환 / X로 형변환 ·
+Personality influence 성격 영향 · projectile 투사체 · interactable 상호작용 물체 · prompt 안내 문구 · Objective Marker 목표 마커 ·
+Sound Loop 반복 사운드 · Color (pin type) 색, node titles 색상 (색상 만들기, 색상 분해) · Then 0 다음 0 · Out 0 출력 0 ·
+Timeline curves Linear 선형 · Constant 상수(계단) · Ease In/Out 이즈 인 / 이즈 아웃 · Custom 사용자 지정; Timeline pins
+Play 재생 · Play from Start 처음부터 재생 · Reverse 역재생 · Set New Time 새 시간 설정 · Finished 완료 ·
+"Leave it empty to use the setting." 비워 두면 노드 설정값을 써요. · Hit zone / Hit where 맞은 구역 / 맞은 부위.
+Mode components: zone (BR) 자기장 · capture point 점령 거점 (Point 거점) · loot container 전리품 상자 · extraction point 탈출 지점 ·
+wave spawner 스포너 · perk 퍽 · modifier 배율 · knocked down (BR) 기절 · downed (Last Stand) 다운 · bleed out 출혈사 ·
+Armor (points) 아머 (BR vest/helmet 조끼/헬멧) · class 클래스 · meeting / voted out 회의 / 추방 · rarity tags 일/고/희/영/전 ·
+tier 티어 · enraged 분노 · home range 활동 범위 · pack round 떼 라운드 · stand-in model 대체 모델.
+Jailbreak: kill on sight 사살 대상 (KOS) · special day 특별한 날 · Red light, green light 무궁화 꽃이 피었습니다 · hide and seek day
+숨바꼭질 데이 · armory / control room 무기고 / 통제실 · shopkeeper 상점 주인 · Nightmare (difficulty) 악몽.
+Map editor: Budget (engine limits) 한도 · precache 프리캐시 · pick / picked 선택 / 선택한 것 · frame (camera) 화면에 맞추기 ·
+Mine (own files) 내 파일 · Content drawer 콘텐츠 서랍 · pane 창 (1분할 / 4분할 / 2분할) · set off / Sets off / Set off by
+작동시키다 / 작동 대상 / 작동시키는 것 · I/O 작동 관계 · seal 막기 (하늘로 / 검정으로 막기) · nudge 밀기 · pan 화면 이동 ·
+camera Orbit / Fly / Top-down 궤도 / 비행 / 탑다운.
+Nav fixer and hints: reach check 도달 검사 · one-way drop 한 방향 낙하 · hiding spot 숨을 곳 · camp spot 캠핑 위치 ·
+sniper spot 저격 위치 · hold point 방어 지점 · avoid zone 회피 구역 · preferred route 선호 경로.
+Studio panels: Quick check / Full check / Test run 빠른 검사 / 전체 검사 / 테스트 실행 · Make it mine 내 것으로 만들기 ·
+map advice 맵 조언 · Details 세부 정보 · My mode 내 모드 · History & restore 기록과 복원 · focus mode 집중 모드.
+Spray maker: one color / full color 단색 / 풀 컬러 · YOUR TAG 내 태그 · lettering 글자 스타일.
+
+Not translated because a safety hook blocks shell commands containing the SSH folder path: three hostingGuide strings
+(`sshKeyBrowseToThe`, `yourSshKeyTheFile`, `trouble.notSupportedYetMakeA`) still need a Korean value.
