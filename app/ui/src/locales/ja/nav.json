@@ -1,0 +1,179 @@
+{
+  "sections": "セクション",
+  "section": {
+    "play": "プレイ",
+    "bots": "ボット",
+    "match": "ルール",
+    "fun": "エフェクト",
+    "addons": "アドオン",
+    "extras": "ローテーション＆追加",
+    "players": "プレイヤー",
+    "community": "モデレーション",
+    "stats": "統計",
+    "admins": "管理者",
+    "welcome": "ウェルカムページ",
+    "friends": "フレンドと遊ぶ",
+    "browser": "サーバー検索",
+    "maps": "マップ",
+    "mods": "MOD",
+    "skins": "スキン＆モデル",
+    "sounds": "サウンド",
+    "more": "もっと探す",
+    "servers": "サーバー",
+    "tools": "ツール",
+    "settings": "設定"
+  },
+  "group": {
+    "game": "ゲーム",
+    "people": "プレイヤー",
+    "online": "オンライン",
+    "library": "マイライブラリ",
+    "hosting": "ホスティング",
+    "tools": "ツール",
+    "app": "アプリ"
+  },
+  "beta": "ベータ",
+  "funTitle": "お楽しみ＆エフェクト",
+  "needsHostedGame": "自分がホストするゲームが必要です",
+  "needsGame": "ゲームが必要です",
+  "yourGame": "自分のゲーム",
+  "gameSwitch": {
+    "back": "自分のゲームに戻る",
+    "backThenSwitch": "自分のゲームに戻ってから{{game}}に切り替え"
+  },
+  "mine": {
+    "head": "自分のゲーム",
+    "title": "これらのページは{{server}}ではなく自分のゲームのものです",
+    "titleGame": "これらのページは{{server}}ではなく自分のゲーム（{{game}}）のものです",
+    "theServer": "サーバー"
+  },
+  "switchGame": {
+    "unsaved": "変更を保存せずにゲームを切り替えますか？",
+    "ok": "切り替える",
+    "whileOpen": "{{game}}に切り替えますか？開いているゲームはそのまま続きますが、切り替え直すまでアプリには{{game}}が表示されます。",
+    "busy": "{{game}}に切り替え中…"
+  },
+  "leave": {
+    "unsaved": "変更を保存せずに移動しますか？",
+    "ok": "移動する"
+  },
+  "update": {
+    "checkFailed": "アップデートを確認できませんでした。",
+    "outInstall": "Loner-Strike {{version}}が公開されました。「設定」からインストールできます。",
+    "latest": "最新バージョンです。",
+    "checking": "アップデートを確認中…",
+    "didntInstall": "アップデートをインストールできませんでした。",
+    "installedRestarting": "インストールしました。再起動中…",
+    "installingVersion": "Loner-Strike {{version}}をインストール中…",
+    "out": "Loner-Strike {{version}}が公開されました",
+    "details": "詳細",
+    "install": "インストール",
+    "restarting": "再起動中…",
+    "installing": "インストール中…",
+    "hide": "次のアップデートまで非表示"
+  },
+  "attention": {
+    "servers": "要確認{{n}}件：アップデート待ち、応答なし、クラッシュで停止、セットアップ未完了、再起動待ちのサーバー",
+    "mods": "更新{{n}}件：Loner-Strikeの各部分にアップデートがあります",
+    "community": "未読{{n}}件：まだ誰も見ていないプレイヤーの通報",
+    "settings": "Loner-Strikeのアップデート{{n}}件"
+  },
+  "splash": {
+    "signedOut": "サインインしていません",
+    "notAnswering": "Loner-Strikeが応答しません",
+    "serverDidntStart": "アプリの内部サーバーが起動しませんでした。Loner-Strikeを再起動してください。",
+    "cantReachComputer": "コンピューターに接続できません。電源が入っていて、このスマホと同じWi-Fiにつながっているか確認してください。",
+    "loading": "読み込み中…",
+    "cantReach": "Loner-Strikeに接続できません"
+  },
+  "phoneSetup": {
+    "title": "コンピューターでセットアップを完了してください",
+    "text": "Loner-Strikeはまだセットアップされていません。ゲームが入っているコンピューターで開いてセットアップすると、このページに内容が表示されます。",
+    "checkAgain": "再確認",
+    "useAnyway": "このまま使う"
+  },
+  "foot": {
+    "website": "ウェブサイト",
+    "docs": "ドキュメント",
+    "madeBy": "制作：<link>nanoshrine</link>"
+  },
+  "more": {
+    "tab": "その他",
+    "toLookAt": "要確認{{n}}件",
+    "sheet": "その他のセクション",
+    "mine": "これらは{{server}}ではなく自分のゲームを開きます。"
+  },
+  "serverState": {
+    "unreachable": "接続不可",
+    "running": "稼働中",
+    "settingUp": "セットアップ中",
+    "failed": "未完了",
+    "crashed": "クラッシュ",
+    "stopped": "停止中"
+  },
+  "servers": {
+    "all": "すべてのサーバー",
+    "allCount": "すべてのサーバー（{{n}}）",
+    "shared": "共有",
+    "sharedWithYou": "共有されたサーバー",
+    "admin": "管理者",
+    "moderator": "モデレーター",
+    "new": "新しいサーバー"
+  },
+  "tools": {
+    "overview": "概要",
+    "updatesReady_other": "アップデート{{count}}件",
+    "communityUpdatesReady_other": "コミュニティのアップデート{{count}}件"
+  },
+  "working": {
+    "more": "（ほか{{n}}件）"
+  },
+  "strip": {
+    "cantReach": "接続できません",
+    "notHosting": "ホストしていません",
+    "notRunning": "停止中",
+    "players_other": "{{n}}/{{max}}人",
+    "bots_other": "（ボット{{count}}体）",
+    "left": "残り{{time}}",
+    "next": "次：{{map}}",
+    "paused": "ポーズ中",
+    "recording": "録画中",
+    "scoreRounds": "ラウンド勝利数：T {{t}}、CT {{ct}}",
+    "scoreKills": "キル数：T {{t}}、CT {{ct}}",
+    "scoreKillsByTeam": "チーム別キル数：T {{t}}、CT {{ct}}",
+    "rounds": "ラウンド",
+    "kills": "キル",
+    "updating": "更新中…",
+    "healthTab": "このサーバーの「状態」タブ",
+    "updateWaiting": "アップデート待ち",
+    "reconnecting": "再接続中…",
+    "live": "ライブ"
+  },
+  "uptime": {
+    "justStarted": "起動直後",
+    "min": "稼働{{m}}分",
+    "hours": "稼働{{h}}時間{{m}}分",
+    "days": "稼働{{d}}日{{h}}時間"
+  },
+  "where": {
+    "server": "サーバー：<b>{{name}}</b>",
+    "sharedAdmin": "管理者として共有されています",
+    "sharedModerator": "モデレーターとして共有されています",
+    "back": "自分のゲームに戻る",
+    "yourGame": "自分のゲーム"
+  },
+  "waiting": {
+    "gameOpenComputer": "これは自分がホストするゲームで使えます。{{game}}は開いていますが、ゲームをホストしていません。ゲームの「New Game」メニューから始めるか、「プレイ」で選ぶとLoner-Strikeがゲームを再起動します。",
+    "gameOpenPhone": "これは自分がホストするゲームで使えます。{{game}}は開いていますが、ゲームをホストしていません。ゲームの「New Game」メニューから始めるか、コンピューターでゲームを閉じて「プレイ」から始めてください。",
+    "start": "これは自分がホストするゲームで使えます。「プレイ」からゲームを始めると、このページに内容が表示されます。",
+    "goToPlay": "「プレイ」へ",
+    "startGame": "ゲームを始める",
+    "notSetUp": "このゲームにはまだLoner-Strikeがセットアップされていないため、操作できるものがありません。",
+    "setUp": "セットアップ"
+  },
+  "homeHint": {
+    "ios": "Loner-Strikeをホーム画面に追加：<b>共有</b>をタップし、<b>ホーム画面に追加</b>を選びます。アプリのように開けます。",
+    "android": "Loner-Strikeをホーム画面に追加：<b>⋮</b>をタップし、<b>ホーム画面に追加</b>を選びます。",
+    "gotIt": "OK"
+  }
+}
