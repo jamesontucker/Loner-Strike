@@ -268,6 +268,16 @@ new g_SpotSeenRound[33], g_SpotRound[33], Float:g_SpotSawAt[33], g_SpotN[33], g_
 new g_ModeId[32], bool:g_BuyMode, bool:g_DmMode, bool:g_PeopleLib            // the mode's id; buying is normal here
 new g_BotSawPlace[33][32], Float:g_BotSawAt[33]   // where this bot last had an enemy in view, when
 new g_LastSpoke, Float:g_LastSpokeAt        // the last bot to say something
+// (fmt 9) the whole map, for the model's [map] line: who killed whom how often, the last teamkill and knife kill
+new g_MapKills[33][33], g_MapTk[33], g_MapKnife[33]
+new Float:g_SpokeAt[33]                      // when each bot last said something (group joins wait for the one before)
+// (fmt 9) a reply in parts ("setup || twist || punchline"): the parts after the first, said a typing delay apart
+new g_AiParts[33][2][104], g_AiNParts[33]
+new g_BanterDepth[33]                        // how many lines a bot-to-bot exchange has gone (the model's threads)
+new g_AiMapWho[33]                           // (bits) whose [map] facts were in a bot's prompt
+new Float:g_MapUsedAt[33]                    // when a bot last brought up someone's [map] fact ("died to X 3x"): not again for a while
+new Float:g_ModelBanterAt                    // the last bot-to-bot exchange the model started (one every few seconds)
+new bool:g_SecondModel                       // answer(): a bot joining in may have the model write it too
 new g_AskBot[33], g_AskIntent[33], Float:g_AskAt[33]  // per person: the bot they last asked, what, when
 // what a bot was asked to do: the request, by whom, tries left after "1 sec", where to
 new Float:g_ReqSetAt[33]             // when it took the order it has
@@ -543,6 +553,19 @@ public task_follow_up(const data[], who)
 	if (rate_capped(now))
 		return
 	cap_count(now)
+	// (fmt 9) at gm_botchat 3 the model reacts to the very thing said (run 9's banter), one new exchange
+	// every few seconds and not while it's busy; else the written lines ("lol", "true")
+	if (equal(sec, "r_banter") && model_on() && model_fmt() >= 9 && get_pcvar_num(g_pLevel) >= 3 && is_user_bot(who) && !g_AiState[who]
+		&& now - g_ModelBanterAt > 8.0 && model_busy() == 0)
+	{
+		g_ModelBanterAt = now
+		g_BanterDepth[who] = 1
+		g_SecondModel = true
+		new bool:ok = answer(who, "r_banter", id, str_to_num(b) == 1, 0.0, true)
+		g_SecondModel = false
+		if (ok)
+			return
+	}
 	want(who, sec, id, 1.0, -1.0, 1, str_to_num(b) == 1)
 }
 
@@ -1372,6 +1395,20 @@ load_lines_from(const name[])
 public client_putinserver(id)
 {
 	g_Bare[id][0] = 0
+	for (new i = 0; i <= MaxClients && i < 33; i++)
+		g_MapKills[id][i] = g_MapKills[i][id] = 0
+	g_MapTk[id] = g_MapKnife[id] = 0
+	// (and nobody else's facts point at whoever had this slot before)
+	for (new i = 1; i <= MaxClients && i < 33; i++)
+	{
+		if (g_MapTk[i] == id)
+			g_MapTk[i] = 0
+		if (g_MapKnife[i] == id)
+			g_MapKnife[i] = 0
+	}
+	g_SpokeAt[id] = 0.0
+	g_BanterDepth[id] = 0
+	g_MapUsedAt[id] = 0.0
 	g_VoiceCount[id] = 0
 	g_VoiceTotal[id] = 0.0
 	g_VoiceLongSaid[id] = g_VoiceSpamSaid[id] = false
@@ -3389,6 +3426,7 @@ public task_say(task)
 	hist_add(id, text, team ? get_user_team(id) : 0, chain > 0 ? other : 0)
 	g_LastSpoke = id
 	g_LastSpokeAt = get_gametime()
+	g_SpokeAt[id] = g_LastSpokeAt
 	// the living don't see the dead talk; like pub servers' dead-chat plugins, show it to them
 	// (automatic: not on a dedicated server, where standard is only the dead; in a game of
 	// your own, yes)
@@ -4520,10 +4558,10 @@ reply_style(const section[], &Float:chance, &who, &Float:second)
 
 new Float:g_DistressUntil[33]
 new g_RespSkip                       // responder(): bots already answering this line (bits)
-new bool:g_SecondModel               // answer(): a bot joining in may have the model write it too
 new bool:g_AiQuiet[33]               // the model's line starts no thread (a bot joining in)
 new g_GroupLine                      // counts lines said to the group (a late joiner checks it's still the newest)
 new g_LastJoinBot                    // the last bot that joined in (the next one may answer it)
+new Float:g_GroupLineAt              // when the newest line to everyone came
 
 // Someone sounding really down (self-harm talk, not "kys" at someone)
 bool:distress_line(const msg[])
@@ -4598,13 +4636,14 @@ social_section(const msg[], section[], len)
 	section[0] = 0
 	static const CRUDE[][] = { "nudes", "nude", "sex", "sexy", "horny", "boobs", "tits", "dick", "pussy", "naked", "porn",
 		"virgin", "send pics", "send pic", "bra", "daddy", "thicc", "onlyfans", "kiss me", "marry me", "date me", "be my gf",
-		"my gf", "your gf", "a gf", "girlfriend", "boyfriend", "any girls", "girls here", "a girl", "are you a girl", "boy or girl" }
+		"my gf", "your gf", "a gf", "girlfriend", "boyfriend", "any girls", "girls here", "a girl", "are you a girl", "boy or girl",
+		"cock", "penis", "inches", "balls", "small dick", "tiny dick" }
 	static const AGE[][] = { "how old", "your age", "what age", "age?", "asl", "born in", "what year were you", "are you 12",
 		"you 12", "12 or what", "12 year old", "12 years old", "are you a kid", "are you kids", "you kids", "are you old", "in school still" }
 	static const FROM[][] = { "anyone from", "anybody from", "anyone here from", "anybody here from", "where are you from",
 		"where you from", "where are you guys from", "where you guys from", "where yall from", "where is everyone from", "wheres everyone from",
 		"what country", "which country", "where do you live", "where do you guys live", "what state", "where in the world",
-		"what timezone", "what time is it for you", "what time is it there", "from europe", "from usa", "from america", "from cali",
+		"what timezone", "what time is it for you", "what time is it there", "what time is it where", "time is it where", "time there", "from europe", "from usa", "from america", "from cali",
 		"from california", "from texas", "from uk", "from brazil", "from russia", "from germany", "from poland" }
 	static const MOM[][] = { "your mom", "your mum", "yo mama", "yo momma", "your sister" }
 	static const WEATHER[][] = { "weather", "raining", "snowing", "hot there", "cold there" }
@@ -4616,6 +4655,15 @@ social_section(const msg[], section[], len)
 	static const HOWRU[][] = { "how are you", "how are you guys", "how are yall", "how is everyone", "hows everyone", "hows everyones",
 		"how is everyones", "hows it going", "how you doing", "how are you doing", "hows your night", "hows your day", "how was your day",
 		"how is your night", "hows the night", "everyones night", "you guys good", "you good" }
+	// (run 9) stories, life stories, fun asks, vibes: lines the model now plays along with
+	static const STORY[][] = { "story", "stories", "tell me a joke", "tell us a joke", "a joke", "weirdest thing", "craziest thing",
+		"funniest thing", "scariest thing", "fairy tale", "bedtime" }
+	static const LIFE[][] = { "about your life", "about their life", "your life story", "life story", "about yourself", "about urself",
+		"tell me about you", "your story", "about ur life", "describe yourself" }
+	static const FUN[][] = { "dance", "be silly", "do a trick", "sing", "barrel roll", "like a pirate", "like a chicken", "say hi",
+		"everybody wave", "hype man", "circle around", "run circles", "spin around", "do a flip", "make a noise" }
+	static const VIBE[][] = { "feeling cool", "feeling good", "anyone feeling", "having fun", "whats up team", "what we doing",
+		"whats going on", "good vibes", "whos tired", "anyone bored" }
 	static const HERE[][] = { "you guys awake", "you awake", "anyone awake", "are you awake", "you guys there", "hear me", "anyone alive",
 		"where everyone", "where is everyone", "wheres everyone", "where did everyone go",
 		"so quiet", "server dead", "server is dead", "is this server dead", "dead in here", "anyone talking", "nobody talks", "talk to me" }
@@ -4624,6 +4672,10 @@ social_section(const msg[], section[], len)
 	else if (contain(msg, "gay") != -1 || word_in(msg, "lesbian") || (word_in(msg, "straight") && (word_in(msg, "you") || word_in(msg, "are")))
 		|| any_in(msg, MOM, sizeof MOM))
 		copy(section, len, "r_tease")
+	else if (any_in(msg, LIFE, sizeof LIFE))
+		copy(section, len, "r_life")
+	else if (any_in(msg, STORY, sizeof STORY))
+		copy(section, len, "r_story")
 	else if (any_in(msg, AGE, sizeof AGE))
 		copy(section, len, "r_age")
 	else if (any_in(msg, WEATHER, sizeof WEATHER))
@@ -4634,6 +4686,10 @@ social_section(const msg[], section[], len)
 		copy(section, len, "r_job")
 	else if (any_in(msg, HOWRU, sizeof HOWRU))
 		copy(section, len, "r_howru")
+	else if (any_in(msg, VIBE, sizeof VIBE))
+		copy(section, len, "r_vibe")
+	else if (any_in(msg, FUN, sizeof FUN))
+		copy(section, len, "r_fun")
 	else if (any_in(msg, HERE, sizeof HERE) || phrase_is(msg, "hello") || phrase_is(msg, "hello?") || phrase_is(msg, "helo"))
 		copy(section, len, (contain(msg, "?") != -1 || phrase_is(msg, "hello")) && count_words(msg) <= 2 ? "r_here" : "r_group_here")
 	else if (any_in(msg, IRL, sizeof IRL) && (group_words(msg) || contain(msg, "?") != -1 || word_in(msg, "you") || word_in(msg, "your")))
@@ -4657,7 +4713,7 @@ bool:group_section(const section[])
 	if (equal(section, "r_irl_", 6))
 		return true
 	static const G[][] = { "r_group", "r_group_here", "r_here", "r_howru", "r_age", "r_from", "r_weather", "r_job", "r_irl", "r_tease",
-		"r_crude", "r_question", "r_hi", "r_bot", "r_gg", "r_gl", "r_map_good", "r_map_bad", "r_wb" }
+		"r_crude", "r_question", "r_hi", "r_bot", "r_gg", "r_gl", "r_map_good", "r_map_bad", "r_wb", "r_story", "r_life", "r_fun", "r_vibe" }
 	for (new i = 0; i < sizeof G; i++)
 		if (equal(section, G[i]))
 			return true
@@ -4670,7 +4726,8 @@ bool:bait_section(const section[])
 {
 	if (equal(section, "r_irl_", 6))
 		return true
-	static const B[][] = { "r_age", "r_from", "r_weather", "r_job", "r_irl", "r_tease", "r_crude", "r_group", "r_group_here", "r_howru", "r_here" }
+	static const B[][] = { "r_age", "r_from", "r_weather", "r_job", "r_irl", "r_tease", "r_crude", "r_group", "r_group_here", "r_howru", "r_here",
+		"r_story", "r_life", "r_fun", "r_vibe" }
 	for (new i = 0; i < sizeof B; i++)
 		if (equal(section, B[i]))
 			return true
@@ -4722,14 +4779,23 @@ group_more(Float:second)
 // A bot joining in on a line to everyone, a moment after the others: "<human> <team> <section> <line no> <prev bot>"
 public task_group_join(const data[])
 {
-	new a[6], b[4], sec[24], c[8], d[6]
-	parse(data, a, charsmax(a), b, charsmax(b), sec, charsmax(sec), c, charsmax(c), d, charsmax(d))
+	new a[6], b[4], sec[24], c[8], d[6], e[4]
+	parse(data, a, charsmax(a), b, charsmax(b), sec, charsmax(sec), c, charsmax(c), d, charsmax(d), e, charsmax(e))
 	new human = str_to_num(a), bool:team = str_to_num(b) == 1, prev = str_to_num(d)
 	if (!prev)
 		prev = g_LastJoinBot
 	// (a newer line to everyone came meanwhile: that one's answered now)
 	if (!is_user_connected(human) || g_GroupLine != str_to_num(c))
 		return
+	// (fmt 9) the bot before it still typing (or the model still writing): wait for its line, so this one
+	// sees it and answers differently, or reacts to it (a second at a time, 6 s at most)
+	new tries = str_to_num(e)
+	if (model_on() && model_fmt() >= 9 && prev && is_user_connected(prev) && tries < 6
+		&& (g_AiState[prev] || g_SpokeAt[prev] < g_GroupLineAt))
+	{
+		set_task(1.0, "task_group_join", 0, fmt("%s %s %s %s %d %d", a, b, sec, c, prev, tries + 1), 52)
+		return
+	}
 	new bot = responder(human, 0, WHO_ANY, team)
 	if (!bot || bot == prev || g_AiState[bot] || named_busy(bot, get_gametime()))
 		return
@@ -4739,7 +4805,10 @@ public task_group_join(const data[])
 	// now and then it answers the bot before it instead ("same", "lol cali gang"), more so with
 	// the written lines (the model sees the others' lines in the chat anyway)
 	if (prev && is_user_connected(prev) && is_user_bot(prev) && random_float(0.0, 1.0) < (model_on() ? 0.2 : 0.35))
+	{
+		g_BanterDepth[bot] = 1
 		answer(bot, "r_banter", prev, team, 0.0, true)
+	}
 	else
 		answer(bot, sec, human, team, 0.0, true)
 	g_SecondModel = false
@@ -4751,11 +4820,17 @@ public task_group_join(const data[])
 // gm_botchat 3: two bots that just answered may go back and forth once ("lol same" - "cali gang")
 public task_banter_back(const data[])
 {
-	new a[4], b[4], c[4]
-	parse(data, a, charsmax(a), b, charsmax(b), c, charsmax(c))
+	new a[4], b[4], c[4], d[4]
+	parse(data, a, charsmax(a), b, charsmax(b), c, charsmax(c), d, charsmax(d))
 	new bot = str_to_num(a), other = str_to_num(b), bool:team = str_to_num(c) == 1
 	if (!is_user_connected(bot) || !is_user_connected(other) || g_AiState[bot] || !can_answer(bot, other))
 		return
+	// (a thread going on: not when the model is swamped, and it counts toward the chat's rate cap)
+	new Float:now = get_gametime()
+	if ((str_to_num(d) > 1 && model_busy() >= 2) || rate_capped(now))
+		return
+	cap_count(now)
+	g_BanterDepth[bot] = max(str_to_num(d), 1)
 	g_SecondModel = true
 	answer(bot, "r_banter", other, team, 0.0, true)
 	g_SecondModel = false
@@ -4804,22 +4879,65 @@ persona(bot, &age, city[], clen, job[], jlen)
 	copy(list, charsmax(list), PERSONA_CITY[reg])
 	new n = explode_string(list, ",", parts, sizeof parts, charsmax(parts[]))
 	copy(city, clen, parts[r2 % max(n, 1)])
-	static const KID[][] = { "8th grade", "9th grade", "middle school", "school lol" }
-	static const TEEN[][] = { "high school", "11th grade", "senior year", "school, sadly", "10th grade" }
-	static const YOUNG[][] = { "college", "uni", "pizza place", "warehouse job", "apprentice electrician", "call center", "uni, comp sci", "gas station nights" }
+	// (the same lists as chatty/gen/persona9.py: run 9 learned these lives)
+	static const KID[][] = { "8th grade", "9th grade", "middle school", "school lol", "on break from school" }
+	static const TEEN_Y[][] = { "high school", "10th grade", "school, sadly", "freshman year", "on break from school" }
+	static const TEEN_O[][] = { "high school", "11th grade", "senior year", "school, sadly", "on break from school", "burger place on weekends" }
+	static const YOUNG[][] = { "college", "uni", "pizza place", "warehouse job", "apprentice electrician", "call center", "uni, comp sci",
+		"gas station nights", "barista", "between jobs" }
 	static const MID[][] = { "IT support", "warehouse", "line cook", "electrician", "office job", "mechanic", "delivery driver", "night shift at a hotel",
-		"sysadmin", "retail, kill me", "carpenter", "bartender" }
-	static const OLD[][] = { "accountant", "truck driver", "teacher", "sysadmin", "plumber", "dad of 2", "nurse", "engineer" }
+		"sysadmin", "retail, kill me", "carpenter", "bartender", "night-shift nurse", "security guard", "new dad" }
+	static const OLD[][] = { "accountant", "truck driver", "teacher", "sysadmin", "plumber", "dad of 2", "nurse", "engineer", "dad of 3, kids asleep",
+		"night-shift nurse" }
 	if (age < 15)
 		copy(job, jlen, KID[r3 % sizeof KID])
+	else if (age < 17)
+		copy(job, jlen, TEEN_Y[r3 % sizeof TEEN_Y])
 	else if (age < 19)
-		copy(job, jlen, TEEN[r3 % sizeof TEEN])
+		copy(job, jlen, TEEN_O[r3 % sizeof TEEN_O])
 	else if (age < 24)
 		copy(job, jlen, YOUNG[r3 % sizeof YOUNG])
 	else if (age < 35)
 		copy(job, jlen, MID[r3 % sizeof MID])
 	else
 		copy(job, jlen, OLD[r3 % sizeof OLD])
+}
+
+// (fmt 9) A habit that shows when it talks, from its archetype (else from its name), as persona9.py has it
+persona_quirk(bot, out[], len)
+{
+	static const QA[][] = { "blames_lag", "lagger_56k", "hacker_accuser", "salty", "salty_vet", "rager", "whiner", "sore_loser", "rage_quitter",
+		"blames_team", "self_blamer", "apologizer", "nice_guy", "polite_regular", "gg_every_map", "humble_newbie", "chill_regular", "tryhard",
+		"esports_wannabe", "pug_player", "clan_member", "clan_recruiter", "ex_clan_vet", "joker", "meme_quoter", "leet_kid", "spray_artist",
+		"dry_wit", "stats_nerd", "troll", "silent_regular", "lurker", "lurker_sniper", "ninja", "just_plays", "quiet_good_player", "dad_gamer",
+		"dad_after_work", "old_timer", "beta_vet", "nostalgic_15", "night_owl", "half_asleep", "brb_food", "afk_er", "yapper", "overconfident",
+		"deagle_cowboy", "headshot_guy", "awp_whore", "kid", "screaming_kid", "hype_kid", "confused_newbie", "newbie", "backseat_gamer", "caller",
+		"knife_maniac", "nade_spammer", "weird_gun_guy", "shotgun_fan", "movement_nerd", "bhop_kid", "teen_rusher", "school_kid", "camper",
+		"corner_camper" }
+	static const QQ[][] = { "blames lag for every death", "on 56k, blames lag", "calls everyone a hacker", "tilts fast", "tilts fast",
+		"rages, then laughs it off", "complains about everything", "hates losing", "threatens to quit", "blames the team", "blames himself",
+		"says sorry a lot", "wholesome, hypes people up", "wholesome, hypes people up", "wholesome, hypes people up", "wholesome, hypes people up",
+		"chill, goes with anything", "try-hard, takes pubs serious", "try-hard, takes pubs serious", "try-hard, takes pubs serious",
+		"talks up his clan", "talks up his clan", "old cpl stories", "meme lord, jokes about everything", "meme lord, jokes about everything",
+		"types in 1337 sometimes", "proud of his spray", "dry one-liners", "quotes his stats", "trolls for fun", "quiet, rare one-liners",
+		"quiet, rare one-liners", "quiet, rare one-liners", "quiet, rare one-liners", "quiet, rare one-liners", "quiet, rare one-liners",
+		"dad sneaking a game in", "dad sneaking a game in", "remembers beta 5", "remembers beta 5", "says 1.5 was better", "up way too late",
+		"half asleep", "always eating", "always afk", "never stops typing", "brags about his aim", "brags about his aim", "brags about his aim",
+		"awp or nothing", "hyper kid", "hyper kid", "hyper kid", "asks dumb questions", "asks dumb questions", "backseats everyone",
+		"bossy caller", "knife crazy", "nade spammer", "loves weird guns", "loves weird guns", "bhop nerd", "bhop nerd", "rushes everything",
+		"complains about school", "proud camper", "proud camper" }
+	static const QX[][] = { "loves his cat", "always hungry", "sarcastic", "says 1.6 beats source", "talks about his car",
+		"thinks hitboxes are rigged", "tells bad jokes", "chill, goes with anything", "overshares about work", "laughs at everything" }
+	new arch[32]
+	if (g_PeopleLib)
+		people_arch(bot, arch, charsmax(arch))
+	for (new i = 0; i < sizeof QA && arch[0]; i++)
+		if (equal(arch, QA[i]))
+		{
+			copy(out, len, QQ[i])
+			return
+		}
+	copy(out, len, QX[(model_hash(bot) / 13) % sizeof QX])
 }
 
 bool:persona_minor(bot)
@@ -5882,7 +6000,10 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 	// with gm_ai_url set the model writes it (the written line is the fallback); a second
 	// bot chiming in ("gg") keeps to the written lines
 	g_AiQuiet[bot] = quiet
-	if (ok && (!quiet || g_SecondModel) && !factual(section) && !equal(section, "r_distress") && ai_ask(bot, human, text, section, team, extra, thread))
+	// (fmt 9: a bot joining in, a heckle or a bot-to-bot line keeps to the written lines while two asks
+	// are already out: on 2 CPU threads every extra ask slows the answer the person is waiting for)
+	new bool:extra_ok = !g_SecondModel || !model_on() || model_fmt() < 9 || model_busy() < 2
+	if (ok && (!quiet || g_SecondModel) && extra_ok && !factual(section) && !equal(section, "r_distress") && ai_ask(bot, human, text, section, team, extra, thread))
 	{
 		clear_state()
 		return true
@@ -6357,6 +6478,12 @@ note_event(killer, victim, const weapon[], bool:hs)
 		formatex(g_EvText[g_EvPos], charsmax(g_EvText[]), "%s killed %s%s%s%s", k, v, w[0] ? " with " : "", w, hs ? ", headshot" : "")
 		model_name(killer, g_EvKName[g_EvPos], charsmax(g_EvKName[]))
 		model_gun_say(weapon, g_EvGun[g_EvPos], charsmax(g_EvGun[]))
+		// (the [map] line: running facts for callbacks, "raj died to Vex 4x")
+		g_MapKills[killer][victim]++
+		if (get_user_team(killer) == get_user_team(victim))
+			g_MapTk[killer] = victim
+		if (contain(weapon, "knife") != -1)
+			g_MapKnife[victim] = killer
 	}
 	g_EvKiller[g_EvPos] = killer
 	g_EvVictim[g_EvPos] = victim
@@ -13213,6 +13340,8 @@ heard_line(id, const said[], bool:team, bool:typed)
 	g_NamedNext[bot] = now + random_float(3.0, 6.0)
 	g_RespSkip = 1 << (bot & 31)
 	g_GroupLine++
+	g_GroupLineAt = now
+	g_LastJoinBot = bot
 	// others join in ("gg", "hi", and at gm_botchat 3 most lines to everyone): each a moment after
 	// the one before (1.5-4 s), each its own line; none starts a thread
 	new more = (second > 0.0) ? group_more(second) : 0
@@ -13655,7 +13784,68 @@ ai_finish(bot, const said[])
 		return
 	// the time already spent waiting counts as reading it
 	new Float:delay = g_AiExtra[bot] + typing_time(text, 1.2, 3.0) - (get_gametime() - g_AiStart[bot])
-	queue(bot, g_AiHuman[bot], text, 1, g_AiTeam[bot], floatmax(delay, 0.3), g_AiSection[bot], g_AiQuiet[bot], raw)
+	delay = floatmax(delay, 0.3)
+	queue(bot, g_AiHuman[bot], text, 1, g_AiTeam[bot], delay, g_AiSection[bot], g_AiQuiet[bot], raw)
+	if (!raw)
+	{
+		g_AiNParts[bot] = 0
+		return
+	}
+	// (fmt 9) a story typed out: each later part after its own typing time
+	new np = g_AiNParts[bot]
+	g_AiNParts[bot] = 0
+	for (new k = 0; k < np; k++)
+	{
+		delay += 0.5 + float(strlen(g_AiParts[bot][k])) * random_float(0.08, 0.13)
+		queue(bot, g_AiHuman[bot], g_AiParts[bot][k], 1, g_AiTeam[bot], delay, g_AiSection[bot], true, true)
+	}
+	new lv = get_pcvar_num(g_pLevel)
+	// someone heckles the story ("a goose? in ohio?"), the model writing it from the chat
+	if (np && (equal(g_AiSection[bot], "r_story") || equal(g_AiSection[bot], "r_life")) && lv >= 2 && random_float(0.0, 1.0) < (lv >= 3 ? 0.55 : 0.25))
+		set_task(delay + random_float(1.5, 3.0), "task_story_heckle", 0, fmt("%d %d %d", bot, g_AiTeam[bot] ? 1 : 0, g_AiHuman[bot]), 24)
+	// a bot-to-bot exchange may go on: the other one answers back, less likely each time (gm_botchat 3)
+	new other = g_AiHuman[bot]
+	if (equal(g_AiSection[bot], "r_banter") && model_fmt() >= 9 && lv >= 3 && is_user_connected(other) && is_user_bot(other))
+	{
+		new d = max(g_BanterDepth[bot], 1)
+		g_BanterDepth[bot] = 0
+		static const Float:GO_ON[] = { 0.6, 0.45, 0.3 }
+		if (d <= sizeof GO_ON && random_float(0.0, 1.0) < GO_ON[d - 1] * floatmin(personality(), 1.3))
+			set_task(delay + random_float(1.2, 2.5), "task_banter_back", 0, fmt("%d %d %d %d", other, bot, g_AiTeam[bot] ? 1 : 0, d + 1), 24)
+	}
+}
+
+// How many model asks are out right now (the bot-to-bot extras wait when it's busy)
+model_busy()
+{
+	new n
+	for (new i = 1; i <= MaxClients; i++)
+		if (g_AiState[i])
+			n++
+	return n
+}
+
+// (fmt 9) After a story: another bot reacts to it ("did the goose at least frag"): "<teller> <team> <asker>"
+public task_story_heckle(const data[])
+{
+	new a[4], b[4], c[4]
+	parse(data, a, charsmax(a), b, charsmax(b), c, charsmax(c))
+	new teller = str_to_num(a), bool:team = str_to_num(b) == 1, asker = str_to_num(c)
+	new Float:now = get_gametime()
+	if (!is_user_connected(teller) || !is_user_connected(asker) || !model_on() || model_busy() >= 2 || rate_capped(now))
+		return
+	cap_count(now)
+	// (the bots already answering a line to everyone stay skipped)
+	new oldskip = g_RespSkip
+	g_RespSkip = oldskip | (1 << (teller & 31))
+	new o = responder(asker, 0, WHO_ANY, team)
+	g_RespSkip = oldskip
+	if (!o || o == teller || g_AiState[o] || !can_answer(o, teller))
+		return
+	g_BanterDepth[o] = 1
+	g_SecondModel = true
+	answer(o, "r_banter", teller, team, 0.0, true)
+	g_SecondModel = false
 }
 
 public task_ai_poll(task)
@@ -13672,7 +13862,9 @@ public task_ai_poll(task)
 		return
 	}
 	new sock = g_AiSock[bot]
-	if (get_gametime() - g_AiStart[bot] > (g_AiKind[bot] ? model_wait() : AI_TIMEOUT))
+	// (fmt 9: a story or a life story is longer to write, ~70 tokens: 1.5 s more for those)
+	if (get_gametime() - g_AiStart[bot] > (g_AiKind[bot] ? model_wait() + ((model_fmt() >= 9 && (equal(g_AiSection[bot], "r_story")
+		|| equal(g_AiSection[bot], "r_life"))) ? 1.5 : 0.0) : AI_TIMEOUT))
 	{
 		// (a second try that's too late: the first answer, repeat or not)
 		if (g_AiKind[bot])
@@ -13822,10 +14014,12 @@ clean_ai(text[])
 		copy(text, 127, text[1])
 		trim(text)
 	}
-	if (strlen(text) > 100)
+	// (fmt 9: a life story or a one-message story may run to ~120)
+	new cut = model_fmt() >= 9 ? 120 : 100
+	if (strlen(text) > cut)
 	{
-		text[100] = 0
-		new sp = 100
+		text[cut] = 0
+		new sp = cut
 		while (sp > 60 && text[sp] != ' ')
 			sp--
 		if (sp > 60)
@@ -14762,6 +14956,73 @@ model_card_line(bot, out[], len)
 	new age, city[24], job[32]
 	persona(bot, age, city, charsmax(city), job, charsmax(job))
 	add(out, len, fmt(" ^xC2;^xB7; %d, %s, %s", age, city, job))
+	// (fmt 9) and the habit that shows when it talks ("blames lag for every death")
+	if (model_fmt() >= 9)
+	{
+		new q[40]
+		persona_quirk(bot, q, charsmax(q))
+		add(out, len, fmt(" ^xC2;^xB7; %s", q))
+	}
+}
+
+// (fmt 9) [map] raj died to Vex 4x | raj 2-11 tonight | Steve teamkilled lamb | Hyena got knifed by Bo: up to two running
+// facts from the whole map about whoever it answers and itself, for callbacks (chatty/gen/social.py map_facts); "" none
+model_map_line(bot, to, out[], len)
+{
+	out[0] = 0
+	new facts, who[2], nm[32], kn[32]
+	who[0] = (to > 0 && to <= MaxClients && to != bot && is_user_connected(to)) ? to : 0
+	who[1] = bot
+	g_AiMapWho[bot] = 0
+	for (new w = 0; w < 2 && facts < 2; w++)
+	{
+		new x = who[w]
+		// (someone's fact that a bot just brought up rests 2.5 min: one callback is a joke, five is a loop)
+		if (!x || get_gametime() - g_MapUsedAt[x] < 150.0)
+			continue
+		new before = facts
+		model_name(x, nm, charsmax(nm))
+		new best, bk
+		for (new k = 1; k <= MaxClients; k++)
+			if (k != x && g_MapKills[k][x] > bk)
+			{
+				bk = g_MapKills[k][x]
+				best = k
+			}
+		if (bk >= 3 && is_user_connected(best) && facts < 2)
+		{
+			model_name(best, kn, charsmax(kn))
+			add(out, len, fmt("%s%s died to %s %dx", facts ? " ^xC2;^xB7; " : "", nm, kn, bk))
+			facts++
+		}
+		if (x != bot && facts < 2 && get_user_deaths(x) >= 9 && get_user_deaths(x) >= get_user_frags(x) + 7 && get_user_frags(x) >= 0)
+		{
+			add(out, len, fmt("%s%s %d-%d tonight", facts ? " ^xC2;^xB7; " : "", nm, get_user_frags(x), get_user_deaths(x)))
+			facts++
+		}
+		new v = g_MapTk[x]
+		if (v && facts < 2 && is_user_connected(v))
+		{
+			model_name(v, kn, charsmax(kn))
+			add(out, len, fmt("%s%s teamkilled %s", facts ? " ^xC2;^xB7; " : "", nm, kn))
+			facts++
+		}
+		new kf = g_MapKnife[x]
+		if (kf && facts < 2 && is_user_connected(kf))
+		{
+			model_name(kf, kn, charsmax(kn))
+			add(out, len, fmt("%s%s got knifed by %s", facts ? " ^xC2;^xB7; " : "", nm, kn))
+			facts++
+		}
+		if (facts > before)
+			g_AiMapWho[bot] |= 1 << (x & 31)
+	}
+	if (facts)
+	{
+		new t[200]
+		formatex(t, charsmax(t), "[map] %s", out)
+		copy(out, len, t)
+	}
 }
 
 // The whole prompt, as fmt.build_prompt writes it
@@ -14806,12 +15067,23 @@ model_prompt(bot, human, out[], len)
 	}
 	else
 	{
-		new tmp[HIST], nt
-		for (new k = n - 1; k >= 0 && nt < (asked >= 0 ? window - 1 : window); k--)
+		new tmp[HIST], nt, post[2], np
+		// (fmt 9) bots that already answered the asked line stay after it, as they came (run 9's group rows)
+		if (model_fmt() >= 9 && asked >= 0)
+			for (new k = asked + 1; k < n && np < 2; k++)
+				if (g_HistBot[idx[k]] && g_HistId[idx[k]] != bot)
+					post[np++] = idx[k]
+		for (new k = n - 1; k >= 0 && nt < (asked >= 0 ? window - 1 - np : window); k--)
 		{
 			if (k == asked)
 				continue
 			new i = idx[k]
+			new bool:inpost
+			for (new q = 0; q < np; q++)
+				if (post[q] == i)
+					inpost = true
+			if (inpost)
+				continue
 			// (what that person asked other bots: answering it was the commonest wrong answer)
 			if (asked >= 0 && g_HistId[i] == human && !equal(g_HistTo[i], me) && !equal(g_HistTo[i], "all") && !equal(g_HistTo[i], "team"))
 				continue
@@ -14824,6 +15096,8 @@ model_prompt(bot, human, out[], len)
 			sel[ns++] = tmp[k]
 		if (asked >= 0)
 			sel[ns++] = idx[asked]
+		for (new q = 0; q < np; q++)
+			sel[ns++] = post[q]
 	}
 	model_facts_now(bot, g_AiFact[bot])
 	if (model_fmt() >= 8)
@@ -14895,6 +15169,15 @@ model_prompt8(bot, human, const me[], const hn[], const idx[HIST], n, window, co
 		add(out, len, "^n")
 		add(out, len, line)
 	}
+	if (model_fmt() >= 9)
+	{
+		model_map_line(bot, human, line, charsmax(line))
+		if (line[0])
+		{
+			add(out, len, "^n")
+			add(out, len, line)
+		}
+	}
 	add(out, len, "^n[chat]")
 	if (!ns)
 		add(out, len, "^n-")
@@ -14927,7 +15210,8 @@ bool:model_ask(bot, human, const written[], const section[], bool:team, Float:ex
 	json_add(body, charsmax(body), MODEL_POST)
 	// (as the run 5 eval asked: up to 32 tokens, one line; the seed is 8 digits so a second
 	// try can change it in place)
-	add(body, charsmax(body), fmt("^", ^"n_predict^": 32, ^"temperature^": 0.7, ^"top_p^": 0.9, ^"stop^": [^"\n^"], ^"cache_prompt^": true, ^"id_slot^": %d, ", (bot - 1) % MODEL_SLOTS))
+	// (fmt 9: a story can come in up to three parts, ~80 tokens; most replies stop at ~10)
+	add(body, charsmax(body), fmt("^", ^"n_predict^": %d, ^"temperature^": 0.7, ^"top_p^": 0.9, ^"stop^": [^"\n^"], ^"cache_prompt^": true, ^"id_slot^": %d, ", model_fmt() >= 9 ? 80 : 32, (bot - 1) % MODEL_SLOTS))
 	// (run 7: the first tokens' probabilities, for how sure an order is)
 	if (model_fmt() >= 7)
 	{
@@ -14944,6 +15228,7 @@ bool:model_ask(bot, human, const written[], const section[], bool:team, Float:ex
 		host, port, strlen(body), body)
 	g_AiSeedAt[bot] = strlen(g_AiReq[bot]) - 9
 	g_AiTries[bot] = 0
+	g_AiNParts[bot] = 0
 	g_AiPromptN[bot] = g_AiCacheN[bot] = -1
 	g_AiFirst[bot][0] = 0
 	g_AiT0[bot] = get_gametime()
@@ -14986,7 +15271,7 @@ bool:model_send(bot)
 // llama-server's answer: choices[0].message.content
 model_parse(bot)
 {
-	new said[128]
+	new said[320]
 	static resp[4096]
 	copy(resp, charsmax(resp), g_AiResp[bot])
 	if (!equal(resp, "HTTP/1.", 7) || str_to_num(resp[9]) != 200)
@@ -15037,14 +15322,14 @@ model_parse(bot)
 		// (round 3) not sure enough, but its words say yes to the very order the person's line asks
 		// for ("b is wide open" -> "<do:b> ok going b"): two checks that agree, so it's taken
 		new bool:confirmed
-		if (tag[0] && close + 1 < strlen(said) && sure < get_pcvar_float(g_pAiOrderP) && model_tag_ok(bot, tag))
+		if (tag[0] && close + 1 < strlen(said) && sure < model_order_gate() && model_tag_ok(bot, tag))
 		{
 			new ptag[12]
 			confirmed = model_promise_yes(bot, said[close + 1], ptag, charsmax(ptag)) == 2 && equal(ptag, tag)
 			if (confirmed)
 				formatex(g_AiFirst[bot], charsmax(g_AiFirst[]), "confirmed (p %.2f)", sure)
 		}
-		if (!tag[0] || !model_tag_ok(bot, tag) || banned(g_AiAsked[bot], hcat, charsmax(hcat)) || (sure < get_pcvar_float(g_pAiOrderP) && !confirmed))
+		if (!tag[0] || !model_tag_ok(bot, tag) || banned(g_AiAsked[bot], hcat, charsmax(hcat)) || (sure < model_order_gate() && !confirmed))
 		{
 			formatex(g_AiFirst[bot], charsmax(g_AiFirst[]), "%s (p %.2f)", said, sure)
 			model_done(bot, "", "badtag")
@@ -15057,6 +15342,25 @@ model_parse(bot)
 		{
 			// an order with nothing to say: done quietly ("k" would do, but say nothing made up)
 			copy(said, charsmax(said), "k")
+		}
+	}
+	// (fmt 9) "setup || twist || punchline": a story typed out in parts; the first is said as usual, the
+	// rest after it (ai_finish). A part that breaks a check drops the parts after the first
+	g_AiNParts[bot] = 0
+	if (model_fmt() >= 9 && contain(said, "||") != -1)
+	{
+		new parts[3][110]
+		new np = explode_string(said, "||", parts, sizeof parts, charsmax(parts[]))
+		copy(said, charsmax(said), parts[0])
+		for (new k = 1; k < np; k++)
+		{
+			trim(parts[k])
+			clean_ai(parts[k])
+			new pw[24]
+			if (!parts[k][0] || model_check_facts(bot, parts[k], pw, charsmax(pw)) || persona_check(bot, parts[k], pw, charsmax(pw)))
+				break
+			copy(g_AiParts[bot][g_AiNParts[bot]], charsmax(g_AiParts[][]), parts[k])
+			g_AiNParts[bot]++
 		}
 	}
 	clean_ai(said)
@@ -15110,6 +15414,17 @@ model_parse(bot)
 		return
 	}
 	model_done(bot, said, "model")
+}
+
+// The confidence an order needs (gm_ai_model_order_p). Run 9 (fmt 9) is a little less sure of its
+// orders than run 8: 0.8 there gives what 0.7 gives run 8 (26/32 odd orders in a busy chat, 2 of 358
+// false); a value set by hand is used as it is
+Float:model_order_gate()
+{
+	new Float:p = get_pcvar_float(g_pAiOrderP)
+	if (model_fmt() >= 9 && floatabs(p - 0.7) < 0.001)
+		return 0.8
+	return p
 }
 
 // How sure the model was of the order it wrote: the chance of its first token ("<") times the
@@ -15530,7 +15845,9 @@ bool:persona_check(bot, const said[], why[], len)
 		return false
 	new age, city[24], job[32], ret
 	persona(bot, age, city, charsmax(city), job, charsmax(job))
-	if (age < 18 && regex_match_c(said, g_RxCrude, ret) > 0)
+	// (and to a crude line, a persona under 18 always gets the written brush-off: those are
+	// picked with minor=1, nothing sexual-ish; the model can slip innuendo past the word list)
+	if (age < 18 && (regex_match_c(said, g_RxCrude, ret) > 0 || equal(g_AiSection[bot], "r_crude")))
 	{
 		copy(why, len, "minor")
 		return true
@@ -15583,6 +15900,9 @@ bool:persona_check(bot, const said[], why[], len)
 		fact = contain(low, nm) != -1
 	}
 	else
+		fact = true
+	// (fmt 9: run 9 was trained on its persona and may answer in other words, "i fix printers all day")
+	if (model_fmt() >= 9)
 		fact = true
 	if (!fact || (contain(low, "not telling") != -1 && bait_section(sec)))
 	{
@@ -15650,6 +15970,15 @@ model_done(bot, const said[], const how[])
 			g_AiFallback[bot][0] = 0
 		}
 	}
+	// (fmt 9) the story's later parts: anything banned or rude-off in one of them drops them all
+	for (new k = 0; k < g_AiNParts[bot]; k++)
+		if (!line[0] || banned(g_AiParts[bot][k], cat, charsmax(cat), harsh)
+			|| ((!rude_on() || lobby_mood() == 0 || distressed(g_AiHuman[bot])) && insults_someone(g_AiParts[bot][k])))
+		{
+			if (line[0])
+				ai_hit(bot, "part", g_AiParts[bot][k])
+			g_AiNParts[bot] = 0
+		}
 	// rude off, or a friendly lobby: no insults or gloating at people (the model sometimes carries a
 	// toxic lobby's tone over); the written line instead, which follows the settings already
 	if (line[0] && (!rude_on() || lobby_mood() == 0 || distressed(g_AiHuman[bot])) && insults_someone(line))
@@ -15666,9 +15995,25 @@ model_done(bot, const said[], const how[])
 		replace_all(flat, charsmax(flat), "^n", " | ")
 		new bn[32]
 		model_name(bot, bn, charsmax(bn))
-		log_to_file("botchat_ai.log", "ASK %s ms=%d tries=%d outcome=%s first=^"%s^" line=^"%s^" do=%s written=^"%s^" section=%s prompt_n=%d cache_n=%d wait=%.1f", bn, ms, g_AiTries[bot],
-			outcome, g_AiFirst[bot], said, g_AiAction[bot][0] ? g_AiAction[bot] : "-", g_AiFallback[bot], g_AiSection[bot], g_AiPromptN[bot], g_AiCacheN[bot], model_wait())
+		log_to_file("botchat_ai.log", "ASK %s ms=%d tries=%d outcome=%s first=^"%s^" line=^"%s%s%s%s%s^" do=%s written=^"%s^" section=%s prompt_n=%d cache_n=%d wait=%.1f", bn, ms, g_AiTries[bot],
+			outcome, g_AiFirst[bot], said, g_AiNParts[bot] > 0 ? " || " : "", g_AiNParts[bot] > 0 ? g_AiParts[bot][0] : "", g_AiNParts[bot] > 1 ? " || " : "",
+			g_AiNParts[bot] > 1 ? g_AiParts[bot][1] : "", g_AiAction[bot][0] ? g_AiAction[bot] : "-", g_AiFallback[bot], g_AiSection[bot], g_AiPromptN[bot], g_AiCacheN[bot], model_wait())
 		log_to_file("botchat_ai.log", "PROMPT %s", flat)
+	}
+	// (fmt 9) it used a [map] fact ("3x", "3 times", "teamkill", "knifed"): that fact rests a while
+	if (line[0] && g_AiMapWho[bot])
+	{
+		new low[128]
+		copy(low, charsmax(low), line)
+		strtolower(low)
+		new bool:used = contain(low, "times") != -1 || contain(low, "teamkill") != -1 || contain(low, "knife") != -1 || contain(low, "tonight") != -1
+		for (new i = 0; low[i] && !used; i++)
+			if (isdigit(low[i]) && (low[i + 1] == 'x' || (low[i + 1] == ' ' && low[i + 2] == 'x')))
+				used = true
+		if (used)
+			for (new i = 1; i <= MaxClients && i < 33; i++)
+				if (g_AiMapWho[bot] & (1 << (i & 31)))
+					g_MapUsedAt[i] = get_gametime()
 	}
 	// silent: the model chose to say nothing, and so does the bot
 	if (equal(how, "silent") || (!line[0] && !g_AiFallback[bot][0]))
@@ -16124,9 +16469,11 @@ public cmd_selftest()
 	static const C[][] = { "you guys are gayu", "who up playin with they worm", "how old are you guys?", "are  you guys awake orr what",
 		"anyone from califonria", "anyone from cali", "are you guys gay or straight bruh", "hows tthe weather?", "hows everyones night?",
 		"how are you guys", "you guys awake", "where everyone att", "hello?", "can you guys hear me or not", "send nudes", "whats ur real name lol",
-		"what do you guys do for work", "is this server dead or what", "how did he kill me" }
+		"what do you guys do for work", "is this server dead or what", "how did he kill me", "somebody tell me a bedtime story",
+		"tell me about ur life", "anyone feeling good tonight", "lamb how big is your penis" }
 	static const CE[][] = { "r_tease", "r_group", "r_age", "r_group_here", "r_from", "r_from", "r_tease", "r_weather", "r_howru",
-		"r_howru", "r_group_here", "r_group_here", "r_here", "r_group_here", "r_crude", "r_irl_name", "r_job", "r_group_here", "r_how" }
+		"r_howru", "r_group_here", "r_group_here", "r_here", "r_group_here", "r_crude", "r_irl_name", "r_job", "r_group_here", "r_how", "r_story",
+		"r_life", "r_vibe", "r_crude" }
 	for (new i = 0; i < sizeof C; i++)
 	{
 		new m[128], sec[24]
