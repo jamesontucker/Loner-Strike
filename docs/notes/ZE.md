@@ -1229,3 +1229,19 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   without the start ever being pressed: one human near, nobody else coming, and the clock not yet short.
   Next: a lone human at an escape ride with nobody else able to come presses it, and the "there" for a ride that
   hasn't moved.
+
+## Round 49: blackmesa's heli gets pressed
+
+- The "there, off" in round 48 was a zombie (team T) on the heli, not a human, so the ride's arrival check (it needs the
+  mover to have carried the rider 300+ units) is fine as it is.
+- New: the escape ride's start is pressed by whoever is at it (one alone too) once nobody else is a short run off
+  (walk left under 2500) for 20 s (`bot_ls_ze_ride_alone`, 0 off). ls-ze3 (on top of `948fcba`).
+  - blackmesa (v182, 50 min, 16 rounds): the heli's button ('mhe') got pressed in 2 rounds (218 and 262 s in), and
+    the heli flew. Both rounds ended "time ran out". The heli's last stop, (1536 2208), has no floor beside it, and
+    the round's end trigger ('mf', a trigger_multiple at x 1272..1280, y 2112..2288, z 1184..1336) sits about 50
+    units past the heli's west edge. Getting the riders to finish the escape from there is next.
+  - moon with the same build: 0/6 (presses at 422-424 s, as before). That's a small sample, but below the 2/6 of
+    rounds 39-40, so it's worth a longer moon arm before merging this.
+- mario: the ladder mend is in, but the route to the far side still goes over the bridge. Not looked at further this
+  round.
+- No merge: no wins.
