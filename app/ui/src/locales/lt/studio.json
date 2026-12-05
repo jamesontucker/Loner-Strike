@@ -1384,7 +1384,7 @@
     "wireDirection": "Laidai eina iš išvesties (dešinėje) į įvestį (kairėje).",
     "wireType": "Laido tipo „{{from}}“ negalima jungti į jungtį „{{to}}“.",
     "alreadyWired": "Jie jau sujungti.",
-    "flowLoop": "Taip srautas suktųsi ratu. Naudok „For Loop“, „While Loop“ ar „Kartoti“.",
+    "flowLoop": "Taip srautas suktųsi ratu. Naudok „For ciklas“, „While ciklas“ ar „Kartoti“.",
     "collapseSelect": "Pirmiausia pažymėk mazgus sutraukimui (ne įvykius ar įėjimo mazgus).",
     "collapseFlow": "Funkcija turi vieną įeinantį srautą ir daugiausia vieną išeinantį: pažymėk vieno srauto mazgų seką (arba sutrauk į Makrokomandą).",
     "collapseWait": "Funkcija vykdoma be sustojimų: „Delsa“, „Kartoti“, „Atgalinis skaičiavimas“ ir „Meniu“ į ją netinka (sutrauk į Makrokomandą).",
