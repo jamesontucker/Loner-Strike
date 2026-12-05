@@ -274,3 +274,25 @@ Jailbreak: warden 典獄長 · prisoner 囚犯 · guard 獄警 · rebel 叛亂�
 ## Added while translating
 
 (Helpers append settled terms here; the lead merges them.)
+- Option labels (GMS_*_V, quoted in rules notes): Bots can be rude 機器人可以很嗆 · Their own way 照自己的方式 ·
+  Mostly 大多會 · Always 一定會 · Rarely 很少 · Radio only 僅無線電 · Any 不限 · Same as the app 與 App 相同 ·
+  Spawn protection 出生保護 · Team spawns 隊伍出生點.
+- Settled while translating (lead sweep 2026-12-05): graph (Studio, community) 圖表 · Event Graph 事件圖表 ·
+  push to talk 按鍵說話 · Direct (friends method) 直連 · waypoints 路徑點 · map hint 提示點 · Replay 重播 ·
+  recording (Map simulator) 錄製檔 · Who can join options 本網路 / 知道位址的任何人 / 在 Steam 上列出 ·
+  On the Loner-Strike server list 列在 Loner-Strike 伺服器清單上 · Website, downloads & Discord 網站、下載與 Discord ·
+  Rotation & extras 地圖輪替與額外 · Spectators & demos 觀戰與錄影 · Security and health 安全與運作狀態 ·
+  Check the machine 檢查主機 · Set it up like 設定方式 (我的遊戲 / 從頭開始) · tunnel token 通道權杖 · visit
+  counter 瀏覽計數器 · daily restart 每日重新啟動 · fill-ins 插入項 · join messages 進出提示 · package 資源包 ·
+  Quick add node names (toolsCommon) match studio/nodes titles: 分支 · 延遲 · 執行 N 次 · 只執行一次 · 對每位玩家 ·
+  For 迴圈 · 閘門 · 列印字串 · 重複 · 序列 · While 迴圈 · 對每一列 · 拆開 · 取得列 · 建立.
+- Studio and editor: handle 控制代碼 · Spawner 生成點 · interactable 可互動物件 · upgrade bench 升級工作台 · Holds
+  (array pin) 元素類型 · Optional 可不填 · Gate 閘門 · Loop Body 迴圈主體 · casting 型別轉換 · view model 第一人稱模型 ·
+  channel 聲道 · Make it mine 改成我的 · Starter library 入門資源庫 · Gameplay 玩法 · component 元件 · Content
+  browser / drawer 內容瀏覽器 / 內容抽屜 · Budget 預算 · precache 預快取 · Isolate 單獨顯示 · leak line 漏洞線 ·
+  shear 推移 · decal 貼花 · sprite kept (sprite frame 影格).
+- Creatures: tier 第 N 階 · enraged 狂暴 · stand-in 替身 · home range 活動範圍 · lineup 波次編排 · pack round 群襲回合 ·
+  runner / brute / spitter 跑者 / 壯漢 / 吐酸者; Gonarch, Snark, Vortigaunt, Barnacle kept.
+- In game: freekill 濫殺 · Simon Says 老師說 · red light, green light 紅燈綠燈 · warday 戰爭日 · armory 軍械庫 ·
+  the ring 擂台 · mystery box 神秘箱 · extraction 撤離點 · capture point 據點 · class 職業 · loot up 搜刮.
+- Servers: checksum 總和檢查碼 · manifest 清單檔 · listen address 監聽位址 · announcer 播報員 · People (tab group) 人員.

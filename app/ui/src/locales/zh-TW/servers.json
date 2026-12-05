@@ -435,7 +435,7 @@
     "setItUpLike": "設定方式",
     "whatTheNewServerStarts": "新伺服器一開始有的內容。之後可以在它的「模組」分頁加入或移除模式。",
     "youCanChangeItLater": "{{note}}。之後可以再變更。",
-    "friendsOutsideYourHomeNetwork": "家裡網路以外的朋友需要連進來的方法：建立後，在它的「誰能加入」分頁開啟「直接連線」，或在路由器上開放它的連接埠。",
+    "friendsOutsideYourHomeNetwork": "家裡網路以外的朋友需要連進來的方法：建立後，在它的「誰能加入」分頁開啟「直連」，或在路由器上開放它的連接埠。",
     "joinPassword": "加入密碼",
     "playersTypeThisToGet": "玩家要輸入這個才能進來。留空表示不設密碼。之後可以在伺服器頁面變更。",
     "none": "無",
@@ -650,10 +650,10 @@
     "aiVoice": "AI 與語音"
   },
   "hosts": {
-    "makeAServerHereFriends": "在這裡建立伺服器。它在 Loner-Strike 開著時執行；如果在它的「概覽」分頁開啟「關閉 Loner-Strike 後繼續執行」，關閉後也會繼續。網路外的朋友可以透過「直接連線」、playit.gg 或虛擬區域網路進來（見「和好友一起玩」）。",
+    "makeAServerHereFriends": "在這裡建立伺服器。它在 Loner-Strike 開著時執行；如果在它的「概覽」分頁開啟「關閉 Loner-Strike 後繼續執行」，關閉後也會繼續。網路外的朋友可以透過「直連」、playit.gg 或虛擬區域網路進來（見「和好友一起玩」）。",
     "nothingExtra": "不需要額外的東西。",
     "anOldWindowsPcOr": "一台一直開著的舊 Windows 電腦或筆電。在上面安裝 Loner-Strike 和有 Counter-Strike 的 Steam，然後在那裡建立伺服器。",
-    "leaveItOnAndOpen": "讓它一直開著，並在路由器上開放伺服器的 UDP 連接埠（第一個伺服器是 27016），或使用「直接連線」。",
+    "leaveItOnAndOpen": "讓它一直開著，並在路由器上開放伺服器的 UDP 連接埠（第一個伺服器是 27016），或使用「直連」。",
     "oracleCloudsAlwaysFreeTier": "Oracle Cloud 的 Always Free 方案包含兩台小型 AMD 伺服器，足以容納約 10 名玩家加幾個機器人。請選 AMD 的：免費的 Arm 伺服器無法執行遊戲。AWS 和 Azure 提供 12 個月的免費小型伺服器。Google 的免費方案流量太少。",
     "signUpACardIs": "註冊（需要信用卡），建立有公開 IP 的 AMD Ubuntu 伺服器，在它的防火牆開放 UDP 連接埠 27015-27020，然後在這裡加入：「新增伺服器 > Linux 伺服器（VPS）」。",
     "hetznerDigitaloceanVultrAndOvh": "Hetzner、DigitalOcean、Vultr 和 OVH 都可以；OVH 附 DDoS 防護。請選有 IPv4 位址和 x86（AMD 或 Intel）CPU 的方案，不要 Arm。",

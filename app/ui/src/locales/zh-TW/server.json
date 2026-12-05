@@ -604,9 +604,9 @@
     "portBusy": "另一個程式正在使用連接埠 {{port}}，可能是另一個 Loner-Strike。請關閉它，再把「手機存取」關掉重開。"
   },
   "playvoice": {
-    "couldntSaveKey": "無法把按鍵通話鍵儲存到 userconfig.cfg（{{reason}}）。",
+    "couldntSaveKey": "無法把按鍵說話鍵儲存到 userconfig.cfg（{{reason}}）。",
     "didntStart": "語音沒有啟動（{{reason}}）。",
-    "keyCantBeBound": "遊戲無法把這個鍵用於按鍵通話。請選擇其他按鍵。",
+    "keyCantBeBound": "遊戲無法把這個鍵用於按鍵說話。請選擇其他按鍵。",
     "keyTaken": "這個鍵已被使用（開槍，或 Loner-Strike 自己的選單）。請選擇其他按鍵。",
     "noProgram": "這份 Loner-Strike 沒有包含語音程式。重新安裝 App 應可修正。",
     "stopped": "語音已停止（{{reason}}）。"
