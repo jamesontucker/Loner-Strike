@@ -357,3 +357,15 @@ UI labels, programming keywords in node titles (For, While, Switch, Lerp, sin/co
 | English | Kazakh | Note |
 |---|---|---|
 | Roll the Dice (add-on) | Кубик тастау | |
+| Game Mode Menu / chat tag | Режимдер мәзірі / [Режим] | |
+| kill on sight (KOS) | көрген жерде өлтіріледі; HUD/short: KOS | |
+| warden / freeday / freekill / LR / warday / hide and seek day | бастық / фридэй / фрикилл / соңғы тілек / соғыс күні / жасырынбақ күні | |
+| Simon Says | Саймон айтады | JB_SIMON_* start with these exact words |
+| Red light, green light | Қызыл, жасыл (ЖАСЫЛ / ҚЫЗЫЛ) | |
+| RC_PLACE | %d-орын | |
+| compass N NE E SE S SW W NW, zone | С СШ Ш ОШ О ОБ Б СБ, А | |
+| perk tags | ТӨЗ ШҚ ҚО ЖТ ЖА | |
+| rarity tags | Қ Ә С Э А | |
+| armory (LST) / shopkeeper | қойма / дүкенші | |
+| Nightmare (LST difficulty) | Қорқынышты түс | |
+| Wallbangs (hack) | Прострелдер | matches panels.json |
