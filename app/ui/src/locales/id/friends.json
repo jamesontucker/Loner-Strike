@@ -1,0 +1,196 @@
+{
+  "method": {
+    "lan": {
+      "name": "Jaringan ini",
+      "blurb": "Teman di ruangan yang sama atau di Wi-Fi yang sama",
+      "tag": "Mabar LAN"
+    },
+    "direct": {
+      "name": "Langsung",
+      "blurb": "Router kamu membuka port sendiri. Ping terbaik, tidak perlu instal apa-apa",
+      "tag": "UPnP"
+    },
+    "playit": {
+      "blurb": "Relay gratis. Teman tidak perlu instal apa pun"
+    },
+    "tailscale": {
+      "blurb": "Jaringan pribadi yang diikuti semua orang"
+    },
+    "zerotier": {
+      "blurb": "LAN virtual yang diikuti semua orang"
+    },
+    "radmin": {
+      "blurb": "LAN virtual untuk gamer",
+      "tag": "Khusus Windows"
+    },
+    "hamachi": {
+      "blurb": "LAN virtual versi lama. Gratis sampai 5 orang"
+    }
+  },
+  "busy": {
+    "connect": "Menghubungkan ke playit.gg…",
+    "disconnect": "Memutus playit.gg…",
+    "cancel": "Membatalkan…",
+    "start": "Mulai berbagi…",
+    "stop": "Menghentikan berbagi…",
+    "server": "Menyimpan server kamu…",
+    "method": "Mengganti cara teman terhubung…",
+    "other": "Memproses…"
+  },
+  "vlanInfo": {
+    "zerotier": "ZeroTier menghubungkan komputer-komputer kalian jadi satu jaringan pribadi lewat internet, jadi game kamu muncul di tab LAN teman seolah kalian di ruangan yang sama. Semua orang menginstalnya dan bergabung ke jaringanmu.",
+    "radmin": "Radmin VPN adalah LAN virtual gratis untuk Windows, populer untuk game lawas. Semua orang menginstalnya dan bergabung ke jaringanmu, lalu game kamu muncul di tab LAN mereka.",
+    "hamachi": "Hamachi adalah LAN virtual versi lama yang masih banyak dipakai untuk game. Semua orang bergabung ke jaringanmu lewat ID dan password-nya; jaringan gratis muat 5 orang."
+  },
+  "invite": {
+    "join": "Masuk ke game {{game}}-ku.",
+    "joinNamed": "Masuk ke game {{game}}-ku “{{name}}”.",
+    "lanTab": "Di dalam game, buka Find Servers, lalu LAN, dan masuk. Atau buka console (~) dan ketik:",
+    "browser": "Tempel ini di address bar browser kamu dan Steam akan membuka game lalu langsung masuk:",
+    "console": "Atau di dalam game, buka console (~) dan ketik:",
+    "password": "Password: {{pw}}",
+    "firstTime": "Pertama kali masuk, game akan mengunduh map-ku, bisa makan waktu semenit."
+  },
+  "copied": "Disalin",
+  "copyFailed": "Gagal menyalin. Pilih teksnya dan salin sendiri.",
+  "noAddress": "Tidak menemukan alamat jaringan komputer ini.",
+  "which": {
+    "title": "Game kamu atau dedicated server",
+    "yours": "Teman masuk ke game yang sedang kamu mainkan: game kamu jadi server-nya. Saat kamu keluar, ganti game atau game kamu crash, semua orang terputus.",
+    "dedicated": "Untuk grup lebih besar atau main semalaman, jalankan dedicated server: jalan sendiri, di komputer ini atau mesin sewaan, sementara kamu main seperti yang lain.",
+    "make": "Buat dedicated server",
+    "which": "Pakai yang mana?"
+  },
+  "changeFailed": "Gagal mengubah setting berbagi. Coba lagi.",
+  "unreachable": "Tidak bisa terhubung ke app.",
+  "opening": "Meminta router membuka port…",
+  "closing": "Menutup port di router kamu…",
+  "titleServer": "Siapa yang bisa masuk",
+  "title": "Main bareng teman",
+  "notInVersion": "Fitur berbagi belum ada di versi app ini.",
+  "loadFailed": "Gagal memuat cara teman terhubung.",
+  "vlan": {
+    "intro": "Jalankan {{app}} dan gabung ke jaringanku dulu ({{site}}).",
+    "install": "Instal {{app}}",
+    "running": "Berjalan.",
+    "download": "<link>Unduh {{app}}</link> (gratis) di komputer ini dan di komputer tiap teman.",
+    "make": "Buat jaringan dan bagikan",
+    "start": "Jalankan game kamu",
+    "seeLan": "Di jaringan {{app}} yang sama, teman melihat server kamu di tab <b>LAN</b> pada <b>Find Servers</b>, atau pakai alamat di bawah.",
+    "zerotierHint": "Buat jaringan gratis di my.zerotier.com, gabung dari app ZeroTier dengan Network ID-nya, dan kirim ID itu ke teman. Setujui mereka di daftar anggota jaringan saat mereka bergabung.",
+    "radminMac": "Radmin VPN cuma jalan di Windows, jadi tidak bisa dari Mac.",
+    "radminHint": "Di Radmin VPN, pilih “Create network” dari menu “Network”, beri nama dan password, lalu kirim keduanya ke teman supaya mereka bisa bergabung.",
+    "hamachiFree": "Paket gratis cuma untuk 5 orang per jaringan.",
+    "hamachiHint": "Di Hamachi, buat jaringan baru dengan ID dan password, lalu kirim keduanya ke teman supaya mereka bisa bergabung."
+  },
+  "lan": {
+    "same": "Pastikan semua di jaringan yang sama",
+    "sameNote": "Wi-Fi yang sama, atau tercolok ke router yang sama.",
+    "startServer": "Jalankan server",
+    "startGame": "Jalankan game kamu",
+    "mac": "Pertama kali teman masuk, Mac kamu mungkin bertanya apakah koneksi masuk untuk game (CrossOver) diizinkan: klik “Izinkan”.",
+    "windows": "Pertama kali, Windows mungkin bertanya apakah game boleh melewati firewall-nya: izinkan di jaringan pribadi. Kalau teman masih tidak bisa melihatnya, mungkin Windows menganggap Wi-Fi ini publik: di “Pengaturan > Jaringan & internet”, buka Wi-Fi kamu dan pilih “Jaringan pribadi”.",
+    "join": "Teman masuk dari tab LAN",
+    "joinNote": "Di Counter-Strike, buka <b>Find Servers</b> lalu tab <b>LAN</b>, dan server kamu ada di sana.",
+    "joinNoteNamed": "Di Counter-Strike, buka <b>Find Servers</b> lalu tab <b>LAN</b>, dan server kamu ada di sana dengan nama “{{name}}”."
+  },
+  "direct": {
+    "open": "Buka port di router kamu",
+    "openInfo": "Teman terhubung langsung ke komputermu, jadi ping-nya serendah mungkin. Butuh UPnP aktif di router, dan tidak jalan kalau provider internet kamu memakai satu alamat untuk banyak pelanggan.",
+    "note": "Loner-Strike meminta router mengirim trafik game ke komputer ini (UPnP), dan menutupnya lagi saat kamu stop atau keluar.",
+    "elsewhereServer": "“Langsung” sedang terbuka untuk port {{port}}. Memulainya di sini akan memindahkannya ke server ini.",
+    "elsewhereGame": "“Langsung” sedang terbuka untuk port {{port}}. Memulainya di sini akan memindahkannya ke game ini.",
+    "stop": "Stop",
+    "stopping": "Menghentikan…",
+    "start": "Mulai",
+    "asking": "Bertanya ke router kamu…",
+    "shared": "Koneksi internet kamu berbagi alamat dengan pelanggan lain (umum di internet seluler dan sebagian provider fiber), jadi teman tidak bisa menjangkaumu langsung. Pakai playit.gg saja.",
+    "send": "Kirim alamatmu ke teman",
+    "sendNoteWho": "Ini alamat internet rumahmu, jadi bagikan ke teman saja. Atur password masuk di “Siapa yang bisa masuk”.",
+    "sendNoteServer": "Ini alamat internet rumahmu, jadi bagikan ke teman saja. Atur password masuk di “Server kamu”."
+  },
+  "playit": {
+    "account": "Buat akun playit.gg gratis",
+    "accountInfo": "playit.gg meneruskan trafik game lewat server mereka sendiri, jadi kamu tidak perlu utak-atik router dan teman tidak perlu instal apa pun. Ping sedikit lebih tinggi dari “Langsung”, tergantung seberapa jauh relay-nya.",
+    "done": "Selesai.",
+    "signUp": "<link>Daftar di playit.gg</link>, lalu konfirmasi email yang mereka kirim. Paket gratis sudah cukup.",
+    "connect": "Hubungkan komputer ini ke akunmu",
+    "disconnect": "Putuskan",
+    "disconnecting": "Memutuskan…",
+    "disconnectAsk": "Putuskan dari playit.gg? Kamu harus menyetujuinya lagi nanti.",
+    "retry": "Coba lagi",
+    "connecting": "Menghubungkan…",
+    "approve": "Buka playit.gg untuk menyetujui komputer ini",
+    "comeBack": ", lalu kembali ke sini.",
+    "waitingApprove": "Menunggu kamu menyetujui…",
+    "waitingPage": "Menunggu halamannya terbuka…",
+    "cancel": "Batal",
+    "canceling": "Membatalkan…",
+    "connectBtn": "Hubungkan ke playit.gg",
+    "share": "Bagikan game",
+    "onlyOpen": "Berbagi cuma jalan selama Loner-Strike terbuka.",
+    "onceConnected": "Tersedia setelah komputer ini terhubung.",
+    "elsewhereServer": "playit.gg sedang membagikan game kamu atau server lain. Memulainya di sini akan memindahkannya.",
+    "elsewhereGame": "playit.gg sedang membagikan sebuah server. Memulainya di sini akan memindahkannya.",
+    "stopSharing": "Berhenti berbagi",
+    "stopping": "Menghentikan…",
+    "startSharing": "Mulai berbagi",
+    "starting": "Memulai…"
+  },
+  "tailscale": {
+    "intro": "Jalankan Tailscale dan login ke jaringan yang aku bagikan ke kamu dulu (tailscale.com/download).",
+    "install": "Instal Tailscale di komputer ini",
+    "installInfo": "Tailscale adalah jaringan pribadi untuk perangkatmu dan teman yang kamu undang. Cuma orang di jaringan itu yang bisa menjangkau game kamu; tiap teman juga menginstal Tailscale.",
+    "installed": "Terinstal.",
+    "download": "Unduh Tailscale (gratis) dan login.",
+    "turnOn": "Nyalakan",
+    "connectedAs": "Terhubung sebagai {{name}}.",
+    "openApp": "Buka app Tailscale dan hubungkan.",
+    "openAppMac": "Buka app Tailscale dari menu bar dan hubungkan.",
+    "openAppWindows": "Buka app Tailscale dari system tray dan hubungkan.",
+    "after": "Setelah diinstal.",
+    "letIn": "Izinkan temanmu masuk",
+    "letInNote": "Temanmu juga menginstal Tailscale. Lalu bagikan komputer ini ke mereka, atau undang ke jaringanmu, dari <link>konsol admin Tailscale</link>."
+  },
+  "server": {
+    "pwRule": "Password boleh pakai huruf, angka, - dan _.",
+    "savedFor": "Disimpan untuk {{name}}",
+    "savedServer": "Tersimpan. Berlaku saat server dijalankan.",
+    "savedApplied": "Tersimpan dan diterapkan ke game",
+    "savedGame": "Tersimpan. Berlaku saat kamu memulai game.",
+    "title": "Server kamu",
+    "name": "Nama server",
+    "nameInfo": "Tampil di daftar server dan di papan skor.",
+    "namePlaceholder": "Misalnya Mabar Jumat malam",
+    "pw": "Password masuk",
+    "pwInfo": "Semua yang masuk butuh ini, apa pun cara terhubungnya. Pesan undangan sudah menyertakannya.",
+    "pwPlaceholder": "Tanpa password",
+    "makeOne": "Buat satu",
+    "pwNote": "Huruf, angka, - dan _. Kosongkan untuk mengizinkan siapa pun yang punya alamatnya.",
+    "save": "Simpan",
+    "saving": "Menyimpan…"
+  },
+  "vps": {
+    "note": "{{name}} jalan di {{host}}, jadi teman terhubung langsung ke sana. Mereka butuh Counter-Strike di Steam.",
+    "canJoin": "Teman sudah bisa masuk",
+    "startServer": "Jalankan server dan teman bisa masuk",
+    "copyAddress": "Salin alamat",
+    "firewall": "Kalau teman tidak bisa terhubung, cek apakah port UDP {{port}} terbuka di firewall provider kamu (security list, security group atau firewall group). Setup sudah membukanya di mesinnya sendiri, tapi tidak di provider."
+  },
+  "sendThis": "Kirim ini ke teman",
+  "copyMessage": "Salin pesan",
+  "note": "Mereka butuh Counter-Strike di Steam. Pilih cara mereka terhubung.",
+  "noteServer": "Teman masuk ke {{name}}. Mereka butuh Counter-Strike di Steam. Pilih cara mereka terhubung.",
+  "lanOnly": "Server ini cuma mengizinkan orang di jaringanmu. Untuk memakai ini, pilih “Siapa pun yang punya alamatnya” atau “Terdaftar di Steam” di “Siapa yang bisa masuk”, lalu simpan.",
+  "how": "Cara teman terhubung",
+  "cantGetIn": "Teman tidak bisa masuk? <link>Yang perlu dicek</link>.",
+  "startGame": "Jalankan game dan teman bisa masuk",
+  "fullServer": "Server penuh, jadi tidak ada tempat untuk teman. Tambah “Slot pemain” di tab <tab>Ringkasan</tab>.",
+  "fullGame": "Game kamu penuh, jadi tidak ada tempat untuk teman.",
+  "fullBots": "Server penuh dengan bot, jadi tidak ada tempat untuk teman.",
+  "makeRoom": "Kosongkan tempat",
+  "makingRoom": "Mengosongkan tempat…",
+  "kicking": "Nge-kick bot untuk memberi tempat…",
+  "inGame": "Di game kamu: {{names}}",
+  "inviteHere": "Undanganmu muncul di sini setelah teman bisa terhubung."
+}
