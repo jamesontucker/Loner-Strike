@@ -43,14 +43,25 @@ same speed, and on the user's English recordings small-q5_1 and small.en wrote t
 "English" is worse than base.en on the user's own voice (21 of 38 lines the same), so English
 keeps base.en.
 
-Latency is per line (1-3 s of talk) with 4 threads; see below for 2 and 8.
+Latency is per line (1-3 s of talk) with 4 threads, the median. By Whisper's threads (the app
+gives it a quarter of the computer's threads, 2 to 8), measured alone on the PC:
+
+| Model | 2 threads | 4 threads | 8 threads |
+|---|---|---|---|
+| base.en (en) | 712 ms | 405 ms | 250 ms |
+| base (de, ru, zh) | 727-749 ms | 413-428 ms | 262-268 ms |
+| small-q5_1 (en, de, ru, zh) | 2115-2182 ms | 1170-1210 ms | 705-731 ms |
+
+So Base fits the ~1 s budget on any computer with 8+ threads, and Small fits it from about 24
+threads (6 for Whisper). The app recommends Small on 24+ threads, or from 16 threads for the
+languages Base is poor at (where ~1.2 s is worth the better words), and warns below 16.
 
 ## Where Base is poor
 
 - **Latvian**: poor with both (28% / 17% with Base, about the same with Small). Typed chat is the
   better way in Latvian.
 - **Spanish, Polish, Ukrainian, Chinese**: Base is weak (39-50% of orders), Small clearly better
-  (WER down 7-16 points). Small is recommended for these from 8 threads.
+  (WER down 7-16 points). Small is recommended for these from 16 threads.
 - **Portuguese, Turkish, German, Russian**: Base gets the orders roughly as often as Small; Small
   writes cleaner text (fewer wrong words), which helps the bot chat's reading of longer lines.
 - Kazakh and Mongolian (not shipped), for the record: see the end.

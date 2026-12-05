@@ -132,10 +132,12 @@ pub fn prefs() -> Prefs {
     crate::app_api::load_settings().voice
 }
 
-/// Small or base for this computer and language: small on a strong computer (16+ threads: it
-/// hears a short line in about a second there), or from 8 threads for a language base is poor at.
+/// Small or base for this computer and language. Whisper gets a quarter of the threads
+/// (threads()); Small hears a 1-3 s line in ~0.7 s with 8, ~0.9 s with 6, ~1.2 s with 4 and
+/// ~2.1 s with 2 (Base: 0.25 / 0.4 / 0.7 s). So Small on 24+ threads, or from 16 for a language
+/// Base is poor at, where the better words are worth a little more wait.
 pub fn recommended(cores: usize, lang: &str) -> &'static str {
-    if cores >= 16 || (cores >= 8 && BASE_POOR.contains(&lang)) {
+    if cores >= 24 || (cores >= 16 && BASE_POOR.contains(&lang)) {
         "small"
     } else {
         "base"
@@ -161,8 +163,8 @@ pub fn choice_json() -> Value {
                 "bytes": m.bytes,
                 "downloaded": whole(&dir().join(m.file), m.bytes),
                 "recommended": *sz == rec,
-                // (below 8 threads small takes a few seconds a line)
-                "slow": *sz == "small" && n < 8,
+                // (below 16 threads Whisper gets 2 or 3: Small takes ~2 s a line)
+                "slow": *sz == "small" && n < 16,
             })
         })
         .collect();
@@ -1259,11 +1261,12 @@ mod tests {
         assert!(known_lang("pt-BR") && known_lang("zh-CN") && known_lang("en") && !known_lang("fr") && !known_lang("auto"));
         // small: strong computers, or a language base is poor at from 8 threads
         assert_eq!(recommended(32, "de"), "small");
-        assert_eq!(recommended(8, "de"), "base");
+        assert_eq!(recommended(24, "en"), "small");
+        assert_eq!(recommended(16, "de"), "base");
         assert_eq!(recommended(4, "en"), "base");
         for l in BASE_POOR {
-            assert_eq!(recommended(8, l), "small");
-            assert_eq!(recommended(4, l), "base");
+            assert_eq!(recommended(16, l), "small");
+            assert_eq!(recommended(8, l), "base");
         }
     }
 
