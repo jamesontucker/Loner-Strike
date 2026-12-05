@@ -3,7 +3,7 @@
     "couldntReachTheApp": "აპთან დაკავშირება ვერ მოხერხდა."
   },
   "webStatus": {
-    "theServiceMovedToPort": "სერვისი პორტზე {{port}} გადავიდა. Cloudflare-ში hostname მიმართე http://localhost:{{port}}-ზე.",
+    "theServiceMovedToPort": "სერვისი პორტზე {{port}} გადავიდა. Cloudflare-ში hostname მიმართე მისამართზე http://localhost:{{port}}.",
     "theServiceIsUpdated": "სერვისი განახლდა",
     "theServiceIsSetUp": "სერვისი დაყენდა. HTTPS სერტიფიკატს შეიძლება ერთი წუთი დასჭირდეს.",
     "theServiceIsSetUp2": "სერვისი დაყენდა",
@@ -81,7 +81,7 @@
     "off": "გამორთულია",
     "turningOffBusy": "ითიშება…",
     "settingUpInstallsService": "პირველად დაყენებას შეიძლება ერთი-ორი წუთი დასჭირდეს, სანამ სერვისი ყენდება.",
-    "dnsRecordAt": "დაამატე DNS ჩანაწერი მისამართისთვის {{domain}}: ტიპი A, მიუთითებს {{ip}}-ზე. Cloudflare-ში გამოიყენე ნაცრისფერი ღრუბელი (DNS only), ან ნარინჯისფერი ღრუბელი SSL/TLS რეჟიმით Full.",
+    "dnsRecordAt": "დაამატე DNS ჩანაწერი მისამართისთვის {{domain}}: ტიპი A, მიუთითებს IP-ზე {{ip}}. Cloudflare-ში გამოიყენე ნაცრისფერი ღრუბელი (DNS only), ან ნარინჯისფერი ღრუბელი SSL/TLS რეჟიმით Full.",
     "dnsRecordAtServer": "დაამატე DNS ჩანაწერი მისამართისთვის {{domain}}: ტიპი A, მიუთითებს სერვერის IP მისამართზე. Cloudflare-ში გამოიყენე ნაცრისფერი ღრუბელი (DNS only), ან ნარინჯისფერი ღრუბელი SSL/TLS რეჟიმით Full.",
     "pasteStatusAndCounter": "ჩასვი სტატუსის გვერდის მისამართი იქ, სადაც შენი საიტი ითხოვს. მთვლელის მისამართი ჩასვი იქ, სადაც ვიზიტების მთვლელს ითხოვს."
   },
