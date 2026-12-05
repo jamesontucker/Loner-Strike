@@ -266,3 +266,92 @@ Studio node titles: short, sentence case. Events as a statement („Рундът
 nouns („Здраве на играча“), questions end with „?“ („Жив ли е?“, „Бот ли е?“). Pins: Then „След
 това“, True / False „Да“ / „Не“, Each „Всеки път“, Done „Готово“, Result „Резултат“, Value
 „Стойност“. Inside sentences node, pin and choice names go in „…“.
+
+## Settled while translating (app namespaces)
+
+| English | Български | Notes |
+|---|---|---|
+| Couldn't <do X> ({{reason}}) | „X не можа да се <направи> ({{reason}})“ / „Не можа да се запише {{path}}“ | aorist „не можа“ is gender-free; reason stays in parentheses |
+| Couldn't reach <app/host> | „Няма връзка с …“ | |
+| Lost track of X | „Състоянието на X вече не е известно.“ | |
+| Bulgarian aorist past (3rd sg) is gender-free | „%s стартира мача“, „%s уби“ | use it for people's actions; avoid perfect participles („е направил“) |
+| activity log lines (sharing describe.*) | impersonal passive: „Сървърът е стартиран“, „Бан за {{who}} за 5 минути“ | |
+| busy label with a name | „Бан: {{name}}…“, „Лекуване: {{name}}…“, „Изтегляне на {{what}}“ | |
+| ban / kick / mute (actions) | бан, банни / кик, кикни / мют, мютни; „Перманентен бан“; „Махни бана“ | |
+| in mute (state) | „Имаш мют в чата“, „в мют“ | |
+| people count | „1 човек играе“ / „5 души играят“ | |
+| Shared control | Общо управление | |
+| helper | помощник | |
+| claim (server) | регистрирай / регистрация | |
+| supporter | поддръжник | |
+| Who can join / This network / Anyone with the address / Listed on Steam | Кой може да влиза / Тази мрежа / Всеки с адреса / В списъка на Steam | |
+| Overview / Health (server tabs) | Преглед / Състояние | |
+| Website, downloads & Discord | Сайт, изтегляния и Discord | |
+| Spectators & demos | Зрители и демота | |
+| Fast downloads | Бързи изтегляния | |
+| dedicated server | самостоятелен сървър | |
+| machine | машина | |
+| bot brain | мозъкът на ботовете | |
+| Valve's server files | сървърните файлове на Valve | |
+| start options | параметри за стартиране | |
+| tick rate | тикрейт | |
+| join password / console password | парола за влизане / парола за конзолата (RCON) | |
+| Join (server) | Влез | |
+| Wipe and rebuild | Изтрий и изгради наново | |
+| Repair / Reinstall | Поправи / Преинсталирай | |
+| Run full setup | Пълна инсталация | |
+| the basics | основното | |
+| Backups & defaults | Резервни копия и версии по подразбиране | |
+| Applications (macOS) | „Програми“ | |
+| hidden server | скрит сървър | |
+| map knowledge | знания за картата | |
+| creation (community) | творение | |
+| Browse / Installed / Publish / Yours | Разгледай / Инсталирани / Публикувай / Твое | |
+| badges: Works with bots, Checked with bots, Featured, Made with Loner-Strike, Must fix, Worth a look | Работи с ботове, Проверено с ботове, Препоръчано, Направено с Loner-Strike, Задължително, Струва си да се погледне | |
+| credits / credit | автори / посочи автора | |
+| remix | ремикс, ремиксирай | |
+| editable source | редактируем изходник | |
+| GameBanana UI words (Technical, Tags, Custom Tag, Authors, Credits, Prefabs, Skins) | kept in English | |
+| kinds of people (archetypes) | типажи | |
+| trait / weight | черта / тежест | |
+| regular / passing through | редовен / минава случайно | |
+| AWP whore etc. (archetype nicknames) | authentic slang kept („AWP курва“, „Нервак“, „Диванен треньор“) | |
+| Bot styles | Оригинал, Лоби за нубове, Паблик сървър, Смесено лоби, LAN парти, Мачмейкинг, Ветерани, Олдтаймъри, Във форма, Богове, Хакери | |
+| Option labels (GMS_*) quoted in app | Фиксирано / Запълни сървъра / За всеки човек; Нормално / Минимално / Само радио / Изкл.; Понякога / Никакви; Остави / Махни; Случайно / Спаунове на отборите; Гласуване на играчите / Следващ от списъка / Случаен от списъка; Дружелюбно / Нормално / Токсично; Равен / Лек / Нормален / Силен / Преувеличен; Рядко / Посвоему / Почти винаги / Винаги; Скрито / Смесено / Рейдж | keep loner_bg.txt the same |
+| Bots can be rude / Bots answer your chat / Spawn protection / Welcome screen | Ботовете могат да са груби / Ботовете отговарят на чата ти / Защита при респаун / Екран за добре дошли | |
+| bot commands examples (misc botCommands.lines) | kept in English | bots only understand English (no orders/bg.ini yet) |
+| radar / overview | обзорна карта; tool „Създаване на радар“ | |
+| Map doctor / Map simulator | Доктор за карти / Симулатор на карти | |
+| Bot people (tool) | Хората на ботовете | |
+| crosshair / sensitivity | мерник / чувствителност | |
+| quick switch | квик свич | |
+| net graph / raw input / rate | net graph / raw input / rate | |
+| Studio panels | „Подробности“ (Details), „Моят режим“ (My mode); Custom events „Собствени събития“, Data tables „Таблици с данни“, Enums „Изброявания“, Structs „Структури“, Timelines „Таймлайни“, Variables „Променливи“, Map markers „Маркери на картата“ | |
+| Quick add node titles | Разклонение (Branch), Забавяне (Delay), N пъти (Do N), Веднъж (Do Once), За всеки играч (For Each Player), Цикъл For, Порта (Gate), Изведи низ (Print String), Повтаряй (Repeat), Последователност (Sequence), Цикъл While | must match studio/nodes.json titles |
+| editor tools | Избор, Местене, Завъртане, Мащаб, Върхове, Кутия, Разрязване, Ентити, Текстура, Линийка, Подсказка | |
+| set off (trigger) | задейства; Sets off „Задейства“, Set off by „Задейства се от“ | |
+| hollow / carve / extrude / shear | изкухи / изрежи (carve) / изтегли / скоси | |
+| playtest | тест в играта | |
+| frame (camera verb) | покажи | |
+| dock / float | закачи / откачи | |
+| leak / leak line | теч / линия на теча | |
+| Content browser / drawer / Mine | браузър на съдържание / чекмедже със съдържание / „Моите“ | |
+| mode kit / component / marker | комплект на режима / компонент / маркер | |
+
+## In game (loner_bg.txt)
+
+| English | Български | Notes |
+|---|---|---|
+| Game Mode Menu (title) | Меню с режими | |
+| warden / prisoner / guard | началник / затворник / пазач | |
+| rebel / freekill / freeday / last request | бунтар / фрикил / фридей / последно желание (LR) | |
+| kill on sight (KOS) | за отстрел („%n е за отстрел“) | |
+| Simon Says / Red light, green light | Саймън казва / Червена, зелена | JB_SIMON_* start with „Саймън казва“ |
+| warday / hide and seek day | ден на войната / ден на криеницата | |
+| armory / control room / vent | арсенал / пулт / отдушник | |
+| down / out (revive) | повален / вън | |
+| squad / loot up / crate / supply drop | отряд / лутвай / сандък / груз | |
+| rarity | Обикновен / Необичаен / Рядък / Епичен / Легендарен (О Н Р Е Л) | |
+| compass | С СИ И ЮИ Ю ЮЗ З СЗ; zone „Зн“ | |
+| place (race) | `RC_PLACE = №%d` | |
+| mode settings values | „Вкл.|Изкл.“, seconds „5 с“, decimals „1,5x“ | |
