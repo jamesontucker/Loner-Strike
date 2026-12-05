@@ -4000,6 +4000,9 @@ setting_visible(s, cat)
 		return false
 	if (equal(SETTINGS[s][SD_Cvar], "amx_language") && !is_dedicated_server())
 		return false
+	// what the bots from elsewhere speak only matters when there are some
+	if (equal(SETTINGS[s][SD_Cvar], "gm_botlang_other") && get_cvar_num("gm_botlang_mix") == 0)
+		return false
 	return true
 }
 
