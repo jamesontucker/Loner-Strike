@@ -1,0 +1,20 @@
+{
+  "anglesWatched": "Unghiuri urmărite",
+  "sees": "Vede",
+  "corners": "Colțuri",
+  "areas_one": "{{count}} zonă",
+  "areas_few": "{{count}} zone",
+  "areas_other": "{{count}} de zone",
+  "hp": "{{name}} · {{hp}} HP",
+  "likeGameLightColors": "Ca în joc: lumina, culorile, cerul, apa și părțile transparente cum le desenează Counter-Strike, cu setările de luminozitate și gamma ale jocului tău. Luminos: la fel, dar mai luminat, ca să te uiți în colțurile întunecate.",
+  "look": "Aspect",
+  "openAround": "Deschis în jur",
+  "reading": "Se citește {{map}}…",
+  "preparedNewerLonerStrike": "Asta a fost pregătit de un Loner-Strike mai nou. Actualizează aplicația ca să-l vezi.",
+  "unitsAverage": "{{round}} unități în medie",
+  "damagedMap": "Datele 3D ale hărții nu au putut fi citite. Poate fișierul hărții e deteriorat.",
+  "navArea": "Zona nav {{id}}",
+  "navAreaPlace": "Zona nav {{id}} · {{place}}",
+  "lookGame": "Ca în joc",
+  "lookBright": "Luminos"
+}
