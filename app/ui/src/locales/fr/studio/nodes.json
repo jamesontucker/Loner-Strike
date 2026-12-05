@@ -7630,12 +7630,16 @@
       },
       "params": {
         "on": {
+          "label": "Visible",
           "help": "Activé ou désactivé."
         }
       }
     },
     "fx~explosion": {
       "title": "Explosion",
+      "help": "Une explosion à une position : l'effet visuel et le son, et des dégâts aux joueurs dans le rayon (0 : aucun).",
+      "risk": "Avec des dégâts, elle peut tuer des joueurs, et ces morts comptent comme des morts causées par le monde.",
+      "example": "Quand un round commence, « Explosion » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -7645,7 +7649,8 @@
           "help": "La position. Nécessite un câble."
         },
         "dmg": {
-          "label": "Dégâts"
+          "label": "Dégâts",
+          "help": "Combien elle blesse les joueurs proches (0 : seulement l'effet visuel et le son)."
         }
       },
       "out": {
@@ -7655,18 +7660,30 @@
       },
       "params": {
         "dmg": {
-          "label": "Dégâts"
+          "label": "Dégâts",
+          "help": "Un nombre de 0 à 500. Un câble branché sur le pin du même nom est prioritaire."
         },
         "radius": {
-          "label": "Rayon"
+          "label": "Rayon",
+          "help": "Un nombre de 16 à 2000."
         }
       }
     },
     "fx~beam": {
       "title": "Faisceau",
+      "help": "Un faisceau de lumière d'une position à une autre pendant quelques secondes.",
+      "example": "Quand un round commence, « Faisceau » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "a": {
+          "label": "De",
+          "help": "De : une position ou une direction (X, Y, Z). Nécessite un câble."
+        },
+        "b": {
+          "label": "À",
+          "help": "À : une position ou une direction (X, Y, Z). Nécessite un câble."
         },
         "color": {
           "label": "Couleur (prioritaire sur le réglage)",
@@ -7681,6 +7698,7 @@
       "params": {
         "colour": {
           "label": "Couleur",
+          "help": "Au choix : Rouge, Vert, Bleu, Blanc, Or.",
           "choices": {
             "red": "Rouge",
             "green": "Vert",
@@ -7690,12 +7708,15 @@
           }
         },
         "secs": {
-          "label": "Secondes"
+          "label": "Secondes",
+          "help": "Un nombre de 0.1 à 25."
         }
       }
     },
     "fx~sound_at": {
       "title": "Jouer un son à une position (ancien)",
+      "help": "Un son (sound/...wav, chargé avec la map) entendu autour d'une position. Remplacé par « Jouer un son à un endroit » (volume, hauteur, atténuation) ; celui-ci fonctionne toujours.",
+      "example": "Quand un round commence, « Jouer un son à une position (ancien) » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -7705,7 +7726,8 @@
           "help": "La position. Nécessite un câble."
         },
         "sound": {
-          "label": "Son"
+          "label": "Son",
+          "help": "Le son. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -7722,6 +7744,8 @@
     },
     "fx~sound_to": {
       "title": "Jouer un son pour un joueur",
+      "help": "Un son qu'un seul joueur entend (parmi les sons du jeu). Remplacé par « Jouer un son 2D » (volume, hauteur, atténuation) ; celui-ci fonctionne toujours.",
+      "example": "Quand un joueur apparaît, « Jouer un son pour un joueur » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -7731,7 +7755,8 @@
           "help": "Le joueur. Nécessite un câble."
         },
         "sound": {
-          "label": "Son"
+          "label": "Son",
+          "help": "Le son. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -7748,6 +7773,9 @@
     },
     "fx~lights": {
       "title": "Définir le style de lumière",
+      "help": "La luminosité de toute la map : normale, sombre, très sombre, lumineuse ou vacillante.",
+      "more": "Change la lumière de toute la map pour tout le monde, jusqu'au retour à « Normale » ou au changement de map.",
+      "example": "Quand un round commence, « Définir le style de lumière » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -7760,14 +7788,22 @@
       },
       "params": {
         "style": {
+          "label": "Lumière",
+          "help": "Au choix : Normale, Sombre, Très sombre, Lumineuse, Vacillante.",
           "choices": {
-            "normal": "Normal"
+            "normal": "Normal",
+            "dark": "Sombre",
+            "darkest": "Très sombre",
+            "bright": "Lumineuse",
+            "flicker": "Vacillante"
           }
         }
       }
     },
     "msg~status_icon": {
       "title": "Icône d'état",
+      "help": "Affiche, fait clignoter ou masque une des icônes d'état du HUD du jeu (le caddie de la zone d'achat, la C4, le kit de désamorçage, la zone de sauvetage...) pour un joueur ou pour tout le monde (sans « Joueur »), dans une couleur. Uniquement les icônes que le jeu de chaque joueur possède (son hud.txt) : pour tes propres images, utilise « Marqueur d'objectif » ou « Afficher un texte HUD ». « Jusqu'à la mort » : elle disparaît quand il meurt ou part.",
+      "example": "Quand un round commence, « Icône d'état » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -7777,7 +7813,8 @@
           "help": "Le joueur. Facultatif."
         },
         "color": {
-          "label": "Couleur (prioritaire sur le réglage)"
+          "label": "Couleur (prioritaire sur le réglage)",
+          "help": "Une couleur à utiliser à la place des réglages Rouge, Vert et Bleu : branche un nœud « Couleur » (choisis-la avec son sélecteur), « Créer une couleur » ou une variable Couleur. Non branché : les réglages Rouge, Vert et Bleu."
         }
       },
       "out": {
@@ -7786,72 +7823,154 @@
         }
       },
       "params": {
+        "icon": {
+          "label": "Icône",
+          "help": "Au choix : Zone d'achat (caddie), C4, Kit de désamorçage, Zone de sauvetage, Zone d'évasion, Zone de sécurité VIP, Chronomètre, Crâne, Petite C4, Petit VIP, Otage, Symbole dollar, et 13 autres.",
+          "choices": {
+            "buyzone": "Zone d'achat (caddie)",
+            "c4": "C4",
+            "defuser": "Kit de désamorçage",
+            "rescue": "Zone de sauvetage",
+            "escape": "Zone d'évasion",
+            "vipsafety": "Zone de sécurité VIP",
+            "stopwatch": "Chronomètre",
+            "smallskull": "Crâne",
+            "smallc4": "Petite C4",
+            "smallvip": "Petit VIP",
+            "hostage": "Otage",
+            "dollar": "Symbole dollar",
+            "cross": "Croix",
+            "item_healthkit": "Trousse de soins",
+            "item_battery": "Batterie",
+            "item_longjump": "Long jump",
+            "dmg_poison": "Poison",
+            "dmg_bio": "Risque biologique",
+            "dmg_chem": "Chimique",
+            "dmg_drown": "Noyade",
+            "dmg_gas": "Gaz",
+            "dmg_cold": "Froid",
+            "dmg_heat": "Chaleur",
+            "dmg_rad": "Radiation",
+            "dmg_shock": "Électrocution"
+          }
+        },
+        "show": {
+          "label": "Affichage",
+          "help": "Au choix : Affichée, Clignotante, Masquée.",
+          "choices": {
+            "on": "Affichée",
+            "flash": "Clignotante",
+            "off": "Masquée"
+          }
+        },
         "r": {
+          "label": "Rouge",
           "help": "Un nombre de 0 à 255."
         },
         "g": {
+          "label": "Vert",
           "help": "Un nombre de 0 à 255."
         },
         "b": {
+          "label": "Bleu",
           "help": "Un nombre de 0 à 255."
         },
         "death": {
+          "label": "Jusqu'à la mort",
           "help": "Activé ou désactivé."
         }
       }
     },
     "fx~marker": {
       "title": "Marqueur d'objectif",
+      "help": "Un sprite qui flotte au-dessus d'une entité (branchée sur « Suivre » : un joueur, un PNJ, un objet interactif, un composant ; il la suit) ou à une position, pour tout le monde, une équipe ou un joueur. Le sprite est un de ceux du jeu (sprites/arrow1.spr) ou le tien (sprites/...spr : il part avec le mode, comme ses autres fichiers). Retire-le avec « Retirer le marqueur » ; il disparaît de lui-même quand ce qu'il suit n'existe plus.",
+      "example": "Quand un round commence, « Marqueur d'objectif » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
         },
         "follow": {
-          "label": "Suivre"
+          "label": "Suivre",
+          "help": "Suivre : une entité (un élément de la map)."
         },
         "pos": {
           "label": "Position",
           "help": "La position. Facultatif."
         },
+        "player": {
+          "label": "Joueur (pour un seul joueur)",
+          "help": "Joueur (pour un seul joueur) : un joueur. Facultatif."
+        },
         "color": {
-          "label": "Couleur (prioritaire sur le réglage)"
+          "label": "Couleur (prioritaire sur le réglage)",
+          "help": "Une couleur à utiliser à la place des réglages Rouge, Vert et Bleu : branche un nœud « Couleur » (choisis-la avec son sélecteur), « Créer une couleur » ou une variable Couleur. Non branché : les réglages Rouge, Vert et Bleu."
+        },
+        "sprite": {
+          "label": "Sprite",
+          "help": "Le sprite. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
         "then": {
           "help": "Continue une fois terminé."
+        },
+        "out": {
+          "label": "Marqueur",
+          "help": "Marqueur : un marqueur d'objectif (un handle de marqueur d'objectif)."
         }
       },
       "params": {
         "sprite": {
+          "label": "Sprite",
           "help": "À choisir parmi les éléments de ce mode. Un câble branché sur le pin du même nom est prioritaire."
         },
         "who": {
+          "label": "Vu par",
+          "help": "Au choix : Tout le monde, Terroristes, Antiterroristes, Le joueur branché.",
           "choices": {
             "all": "Tout le monde",
             "t": "Terroristes",
-            "ct": "Antiterroristes"
+            "ct": "Antiterroristes",
+            "player": "Le joueur branché"
           }
         },
+        "height": {
+          "label": "Hauteur au-dessus",
+          "help": "Un nombre de 0 à 512."
+        },
+        "scale": {
+          "label": "Taille",
+          "help": "Un nombre de 0.05 à 5."
+        },
         "r": {
+          "label": "Rouge",
           "help": "Un nombre de 0 à 255."
         },
         "g": {
+          "label": "Vert",
           "help": "Un nombre de 0 à 255."
         },
         "b": {
+          "label": "Bleu",
           "help": "Un nombre de 0 à 255."
         },
         "pulse": {
+          "label": "Pulsation",
           "help": "Activé ou désactivé."
         }
       }
     },
     "fx~marker_remove": {
       "title": "Retirer le marqueur",
+      "help": "Retire un marqueur d'objectif (celui qui est branché, ou tous s'il n'y en a aucun).",
+      "example": "Quand un round commence, « Retirer le marqueur » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "marker": {
+          "label": "Marqueur",
+          "help": "Le marqueur d'objectif à retirer (un handle de marqueur d'objectif). Non branché : tous."
         }
       },
       "out": {
@@ -7862,15 +7981,23 @@
     },
     "msg~killfeed": {
       "title": "Ligne du kill feed",
+      "help": "Une ligne dans le kill feed en haut à droite pour tout le monde : « Tueur » (ou aucun : le monde), l'icône de l'arme, « Victime », et le symbole de headshot. Seulement le feed : personne ne meurt, rien n'est compté (« Joueur tué » ne s'exécute pas).",
+      "example": "Quand un joueur apparaît, « Ligne du kill feed » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
         },
         "killer": {
-          "label": "Tueur"
+          "label": "Tueur",
+          "help": "Tueur : un joueur. Facultatif."
         },
         "victim": {
-          "label": "Victime"
+          "label": "Victime",
+          "help": "Victime : un joueur. Nécessite un câble."
+        },
+        "hs": {
+          "label": "Headshot",
+          "help": "Headshot : oui ou non. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -7879,13 +8006,20 @@
         }
       },
       "params": {
+        "weapon": {
+          "label": "Icône de l'arme",
+          "help": "Au choix : knife, ak47, m4a1, awp, deagle, usp, glock18, p228, fiveseven, elite, scout, g3sg1, et 16 autres."
+        },
         "hs": {
+          "label": "Headshot",
           "help": "Activé ou désactivé. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "fun~burn": {
       "title": "Mettre le feu",
+      "help": "Met le feu à un joueur vivant pendant quelques secondes : des dégâts chaque seconde (« Allumé par » obtient le kill), des flammes sur lui. L'eau ou la fin du temps l'éteint ; tout comme « Éteindre le feu », la mort ou un nouveau round.",
+      "example": "Quand un joueur apparaît, « Mettre le feu » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -7893,6 +8027,10 @@
         "player": {
           "label": "Joueur",
           "help": "Le joueur. Nécessite un câble."
+        },
+        "by": {
+          "label": "Allumé par",
+          "help": "Allumé par : un joueur. Facultatif."
         }
       },
       "out": {
@@ -7904,11 +8042,17 @@
         "secs": {
           "label": "Secondes",
           "help": "Un nombre de 1 à 60."
+        },
+        "dps": {
+          "label": "Dégâts par seconde",
+          "help": "Un nombre de 0 à 100."
         }
       }
     },
     "fun~extinguish": {
       "title": "Éteindre le feu",
+      "help": "Éteint un joueur à qui on a mis le feu avec « Mettre le feu ».",
+      "example": "Quand un joueur apparaît, « Éteindre le feu » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -7926,12 +8070,19 @@
     },
     "fun~trail": {
       "title": "Traînée",
+      "help": "Une traînée colorée derrière un joueur ou une entité qui se déplace (activé), ou aucune (désactivé). Elle revient après un respawn et quand il se remet à bouger.",
+      "example": "Quand un round commence, « Traînée » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
         },
+        "ent": {
+          "label": "Sur",
+          "help": "Sur : une entité (un élément de la map). Nécessite un câble."
+        },
         "color": {
-          "label": "Couleur (prioritaire sur le réglage)"
+          "label": "Couleur (prioritaire sur le réglage)",
+          "help": "Une couleur à utiliser à la place des réglages Rouge, Vert et Bleu : branche un nœud « Couleur » (choisis-la avec son sélecteur), « Créer une couleur » ou une variable Couleur. Non branché : les réglages Rouge, Vert et Bleu."
         }
       },
       "out": {
@@ -7945,31 +8096,46 @@
           "help": "Activé ou désactivé."
         },
         "r": {
+          "label": "Rouge",
           "help": "Un nombre de 0 à 255."
         },
         "g": {
+          "label": "Vert",
           "help": "Un nombre de 0 à 255."
         },
         "b": {
+          "label": "Bleu",
           "help": "Un nombre de 0 à 255."
+        },
+        "width": {
+          "label": "Largeur",
+          "help": "Un nombre de 1 à 50."
+        },
+        "life": {
+          "label": "Longueur (secondes)",
+          "help": "Un nombre de 0.1 à 25."
         }
       }
     },
     "fun~burst": {
       "title": "Gerbe d'effets",
+      "help": "Une gerbe à une position ou sur une entité : étincelles, fumée, sang, feu d'artifice, implosion, explosion de goudron, flash de téléportation, éclaboussure de lave ou flash coloré. « Nombre » la répète (jusqu'à 10) ; « Couleur » sert pour le feu d'artifice et le flash.",
+      "example": "Quand un round commence, « Gerbe d'effets » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
         },
         "at": {
-          "label": "Sur"
+          "label": "Sur",
+          "help": "Sur : une entité (un élément de la map)."
         },
         "pos": {
           "label": "Position",
           "help": "La position. Facultatif."
         },
         "color": {
-          "label": "Couleur (prioritaire sur le réglage)"
+          "label": "Couleur (prioritaire sur le réglage)",
+          "help": "Une couleur à utiliser à la place des réglages Rouge, Vert et Bleu : branche un nœud « Couleur » (choisis-la avec son sélecteur), « Créer une couleur » ou une variable Couleur. Non branché : les réglages Rouge, Vert et Bleu."
         }
       },
       "out": {
@@ -7978,32 +8144,70 @@
         }
       },
       "params": {
+        "kind": {
+          "label": "Effet",
+          "help": "Au choix : Étincelles, Fumée, Sang, Feu d'artifice, Implosion, Explosion de goudron, Flash de téléportation, Éclaboussure de lave, Flash coloré (lumière).",
+          "choices": {
+            "sparks": "Étincelles",
+            "smoke": "Fumée",
+            "blood": "Sang",
+            "firework": "Feu d'artifice",
+            "implosion": "Implosion",
+            "tar": "Explosion de goudron",
+            "teleport": "Flash de téléportation",
+            "lava": "Éclaboussure de lave",
+            "flash": "Flash coloré (lumière)"
+          }
+        },
+        "count": {
+          "label": "Nombre",
+          "help": "Un nombre de 1 à 10."
+        },
         "r": {
+          "label": "Rouge",
           "help": "Un nombre de 0 à 255."
         },
         "g": {
+          "label": "Vert",
           "help": "Un nombre de 0 à 255."
         },
         "b": {
+          "label": "Bleu",
           "help": "Un nombre de 0 à 255."
         }
       }
     },
     "fun~swap": {
       "title": "Échanger les places",
+      "help": "Deux joueurs vivants échangent leurs places, leur orientation et leur vitesse. Pas si l'un d'eux finirait coincé dans un mur (« Échangé » vaut alors Non).",
+      "example": "Quand un joueur apparaît, « Échanger les places » s'exécute et son résultat est affiché.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "a": {
+          "label": "Joueur A",
+          "help": "Joueur A : un joueur. Nécessite un câble."
+        },
+        "b": {
+          "label": "Joueur B",
+          "help": "Joueur B : un joueur. Nécessite un câble."
         }
       },
       "out": {
         "then": {
           "help": "Continue une fois terminé."
+        },
+        "ok": {
+          "label": "Échangé",
+          "help": "Échangé : oui ou non."
         }
       }
     },
     "fun~bury": {
       "title": "Enterrer",
+      "help": "Enfonce un joueur vivant dans le sol jusqu'à la poitrine ; il ne peut plus marcher, mais peut regarder autour de lui et tirer. « Déterrer » le sort de là (la mort et un nouveau round aussi).",
+      "example": "Quand un joueur apparaît, « Enterrer » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -8021,6 +8225,8 @@
     },
     "fun~unbury": {
       "title": "Déterrer",
+      "help": "Sort un joueur enterré du sol et le pose dessus (jamais dans un mur).",
+      "example": "Quand un joueur apparaît, « Déterrer » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -8038,6 +8244,8 @@
     },
     "fun~camera": {
       "title": "Définir la caméra",
+      "help": "La vue d'un joueur : troisième personne (de derrière), retour à la première personne, ou l'autre des deux. « Retour à la 1re personne à la mort/au respawn » : activé, la mort y met fin ; désactivé, il reste en troisième personne à travers morts et respawns. Quitter le serveur y met toujours fin.",
+      "example": "Quand un joueur apparaît, « Définir la caméra » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -8053,22 +8261,42 @@
         }
       },
       "params": {
+        "view": {
+          "label": "Vue",
+          "help": "Au choix : Troisième personne, Première personne, Basculer.",
+          "choices": {
+            "third": "Troisième personne",
+            "first": "Première personne",
+            "toggle": "Basculer"
+          }
+        },
         "reset": {
+          "label": "Retour à la 1re personne à la mort/au respawn",
           "help": "Activé ou désactivé."
         }
       }
     },
     "fun~is_third": {
       "title": "Est en 3e personne ?",
+      "help": "La vue du joueur est-elle en troisième personne (« Définir la caméra ») ?",
+      "example": "Quand un joueur apparaît, « Est en 3e personne ? » est lu et affiché dans la console du serveur.",
       "in": {
         "player": {
           "label": "Joueur",
           "help": "Le joueur. Nécessite un câble."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Troisième personne",
+          "help": "Troisième personne : oui ou non."
+        }
       }
     },
     "fun~view_from": {
       "title": "Vue depuis",
+      "help": "Une vue cinématique : les joueurs choisis (celui qui est branché, une équipe ou tout le monde ; chacun a sa propre caméra) voient depuis une position et des angles, ou depuis une entité (en la suivant, « Décalage » au-dessus d'elle), pendant quelques secondes (0 : jusqu'à « Rendre la vue »). « Regarder » : une entité ou une position vers laquelle elle reste pointée (ses angles sont calculés, à la place de « Angles »). « Aller à » : elle s'y déplace en douceur pendant « Durée du déplacement ». « Cadrer une conversation » : avec le joueur branché et un PNJ dans « Regarder », la caméra se place sur le côté des deux, tournée vers le PNJ (pour « Dire et choisir ») ; « Jusqu'à la fin de la conversation » rend la vue quand elle se termine. La mort, le départ et un nouveau round rendent la vue d'eux-mêmes. « Figer » : ils ne peuvent ni bouger ni tirer pendant ce temps. Le trigger_camera propre à une map fonctionne toujours.",
+      "example": "Quand un round commence, « Vue depuis » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -8077,9 +8305,33 @@
           "label": "Joueur",
           "help": "Le joueur. Facultatif."
         },
+        "from": {
+          "label": "Depuis l'entité",
+          "help": "Depuis l'entité : une entité (un élément de la map). Facultatif."
+        },
         "pos": {
           "label": "Position",
           "help": "La position. Facultatif."
+        },
+        "angles": {
+          "label": "Angles",
+          "help": "Angles : des angles en degrés (pitch, yaw, roll). Facultatif."
+        },
+        "to": {
+          "label": "Aller à",
+          "help": "Aller à : une position ou une direction (X, Y, Z). Facultatif."
+        },
+        "to_angles": {
+          "label": "Aller aux angles",
+          "help": "Aller aux angles : des angles en degrés (pitch, yaw, roll). Facultatif."
+        },
+        "look": {
+          "label": "Regarder",
+          "help": "Regarder : une entité (un élément de la map). Facultatif."
+        },
+        "look_pos": {
+          "label": "Regarder la position",
+          "help": "Regarder la position : une position ou une direction (X, Y, Z). Facultatif."
         }
       },
       "out": {
@@ -8090,28 +8342,44 @@
       "params": {
         "who": {
           "label": "Qui",
+          "help": "Au choix : Le joueur branché, Terroristes, Antiterroristes, Tout le monde.",
           "choices": {
+            "player": "Le joueur branché",
             "t": "Terroristes",
             "ct": "Antiterroristes",
             "all": "Tout le monde"
           }
         },
+        "secs": {
+          "label": "Secondes (0 : jusqu'à « Rendre la vue »)",
+          "help": "Un nombre de 0 à 120."
+        },
+        "offset": {
+          "label": "Décalage au-dessus (depuis une entité)",
+          "help": "Un nombre de -256 à 512."
+        },
         "move": {
+          "label": "Durée du déplacement",
           "help": "Un nombre de 0.1 à 60."
         },
         "freeze": {
+          "label": "Figer le joueur pendant la vue",
           "help": "Activé ou désactivé."
         },
         "frame": {
+          "label": "Cadrer une conversation",
           "help": "Activé ou désactivé."
         },
         "talk": {
+          "label": "Jusqu'à la fin de la conversation",
           "help": "Activé ou désactivé."
         }
       }
     },
     "fun~view_return": {
       "title": "Rendre la vue",
+      "help": "Rend la vue normale (première ou troisième personne, comme « Définir la caméra » l'a laissée) après « Vue depuis » : au joueur branché, ou à tous ceux qui regardent.",
+      "example": "Quand un round commence, « Rendre la vue » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -8129,6 +8397,8 @@
     },
     "fun~drunk": {
       "title": "Vue ivre",
+      "help": "Fait tanguer la vue d'un joueur pendant quelques secondes, doucement (1) à violemment (10) ; ça s'arrête proprement (à la mort aussi).",
+      "example": "Quand un joueur apparaît, « Vue ivre » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -8147,11 +8417,17 @@
         "secs": {
           "label": "Secondes",
           "help": "Un nombre de 1 à 60."
+        },
+        "strength": {
+          "label": "Force",
+          "help": "Un nombre de 1 à 10."
         }
       }
     },
     "cast~player": {
       "title": "En tant que joueur",
+      "help": "Casting : cette entité est-elle un joueur (un slot de 1 à 32 connecté, bots compris) ? « Réussite » avec elle en tant que Joueur, sinon « Échec ». Utilise-le quand un câble Entité doit aller dans un pin Joueur.",
+      "example": "Quand un round commence, « En tant que joueur » s'exécute et son résultat est affiché.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -8163,7 +8439,12 @@
       },
       "out": {
         "ok": {
-          "label": "Réussite"
+          "label": "Réussite",
+          "help": "S'exécute quand c'en est un."
+        },
+        "fail": {
+          "label": "Échec",
+          "help": "S'exécute quand ce n'en est pas un."
         },
         "out": {
           "label": "Joueur",
@@ -8173,6 +8454,8 @@
     },
     "cast~creature": {
       "title": "En tant que créature",
+      "help": "Casting : cette entité est-elle une des créatures du cerveau des bots ? « Réussite » avec elle en tant que Créature (et son type), sinon « Échec ».",
+      "example": "Quand un round commence, « En tant que créature » s'exécute et son résultat est affiché.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -8184,78 +8467,156 @@
       },
       "out": {
         "ok": {
-          "label": "Réussite"
+          "label": "Réussite",
+          "help": "S'exécute quand c'en est un."
+        },
+        "fail": {
+          "label": "Échec",
+          "help": "S'exécute quand ce n'en est pas un."
+        },
+        "out": {
+          "label": "Créature",
+          "help": "La créature."
         },
         "type": {
-          "label": "Type"
+          "label": "Type",
+          "help": "Type : du texte."
         }
       }
     },
     "ent~is_npc": {
       "title": "Est un PNJ ?",
+      "help": "Casting : l'entité est-elle un PNJ (ls_npc) ?",
+      "example": "Quand un round commence, « Est un PNJ ? » est lu et affiché dans la console du serveur.",
       "in": {
         "in": {
-          "label": "Entité"
+          "label": "Entité",
+          "help": "L'entité. Facultatif."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "PNJ",
+          "help": "PNJ : oui ou non."
         }
       }
     },
     "ent~is_interactable": {
       "title": "Est interactif ?",
+      "help": "Casting : l'entité est-elle un objet interactif (ls_interactable, un point ou un brush) ?",
+      "example": "Quand un round commence, « Est interactif ? » est lu et affiché dans la console du serveur.",
       "in": {
         "in": {
-          "label": "Entité"
+          "label": "Entité",
+          "help": "L'entité. Facultatif."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Interactif",
+          "help": "Interactif : oui ou non."
         }
       }
     },
     "ent~kind_of": {
       "title": "Type d'entité",
+      "help": "Casting : ce qu'est l'entité, sous forme de l'enum intégré Type d'entité : Joueur, Bot, Créature, PNJ, Objet interactif, Composant, Prop (celui de « Faire apparaître un prop »), Entité de la map ou Aucun. Branche-le sur « Switch sur enum » : une sortie par type, rien à taper.",
       "in": {
         "in": {
-          "label": "Entité"
+          "label": "Entité",
+          "help": "L'entité. Facultatif."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Type",
+          "help": "Type : un type d'entité (joueur, bot, créature, PNJ...)."
         }
       }
     },
     "ent~comp_kind": {
       "title": "Type de composant",
+      "help": "Casting : quel type de composant de mode de jeu est l'entité, sous forme de l'enum intégré Type de composant (point de capture, boutique, barricade, porte minutée...), ou Aucun. Branche-le sur « Switch sur enum » pour une sortie par type.",
       "in": {
         "in": {
-          "label": "Entité"
+          "label": "Entité",
+          "help": "L'entité. Facultatif."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Type de composant",
+          "help": "Le type de composant."
         }
       }
     },
     "ent~is_component": {
       "title": "Est un composant ?",
+      "help": "Casting : l'entité est-elle un composant de mode de jeu (n'importe lequel, ou d'un type : un point de capture, une boutique, une barricade...) ?",
+      "example": "Quand un round commence, « Est un composant ? » est lu et affiché dans la console du serveur.",
       "in": {
         "in": {
-          "label": "Entité"
+          "label": "Entité",
+          "help": "L'entité. Facultatif."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Composant",
+          "help": "Composant : oui ou non."
         }
       },
       "params": {
         "kind": {
           "label": "Type",
+          "help": "Au choix : N'importe quel composant, Point de capture, Zone d'extraction, Checkpoint, Boutique, Barricade, Piège, Conteneur de loot, Largage, Caisse de ravitaillement, Machine à perks, Établi d'amélioration, et 14 autres.",
           "choices": {
+            "any": "N'importe quel composant",
             "ls_capture_point": "Point de capture",
+            "ls_extraction_zone": "Zone d'extraction",
             "ls_checkpoint": "Checkpoint",
+            "ls_shop": "Boutique",
+            "ls_barricade": "Barricade",
+            "ls_trigger_trap": "Piège",
             "ls_loot_container": "Conteneur de loot",
             "ls_supply_drop": "Largage",
+            "ls_supply_crate": "Caisse de ravitaillement",
             "ls_perk_machine": "Machine à perks",
             "ls_upgrade_bench": "Établi d'amélioration",
             "ls_mystery_box": "Boîte mystère",
+            "ls_meeting_point": "Point de réunion",
+            "ls_moving_platform": "Plateforme mobile",
+            "ls_timed_door": "Porte minutée",
             "ls_wave_spawner": "Spawner de vagues",
             "ls_safe_zone": "Zone sûre",
             "ls_zone_shrinker": "Zone qui rétrécit",
             "ls_damage_zone": "Zone de dégâts",
             "ls_weapon_spawner": "Spawner d'armes",
-            "ls_respawn_point": "Point de respawn"
+            "ls_respawn_point": "Point de respawn",
+            "ls_player_class": "Classe de joueur",
+            "ls_pickup": "Bonus",
+            "ls_npc": "PNJ",
+            "ls_interactable": "Objet interactif"
           }
         }
       }
     },
     "amx~call": {
       "title": "Appeler une fonction de plugin",
+      "help": "Appelle une fonction publique d'un autre plugin AMX Mod X (par son fichier, comme gm_components.amxx) avec jusqu'à deux nombres ; « Résultat » est ce qu'elle renvoie. Les modes de la communauté qui l'utilisent affichent « appelle d'autres plugins ».",
+      "risk": "Appelle un autre plugin. Si ce plugin ou cette fonction n'existe pas, « Appelée » vaut Non et rien ne se passe. Un mode de la communauté qui l'utilise affiche « appelle d'autres plugins ».",
+      "example": "Quand un round commence, « Appeler une fonction de plugin » s'exécute et son résultat est affiché.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "a": {
+          "label": "Argument 1",
+          "help": "Argument 1 : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        },
+        "b": {
+          "label": "Argument 2",
+          "help": "Argument 2 : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -8265,10 +8626,15 @@
         "out": {
           "label": "Résultat",
           "help": "Résultat : un nombre."
+        },
+        "ok": {
+          "label": "Appelée",
+          "help": "Appelée : oui ou non."
         }
       },
       "params": {
         "plugin": {
+          "label": "Fichier du plugin",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         },
         "func": {
@@ -8277,28 +8643,44 @@
         },
         "args": {
           "label": "Arguments",
+          "help": "Au choix : Aucun, Un, Deux.",
           "choices": {
-            "0": "Aucun"
+            "0": "Aucun",
+            "1": "Un",
+            "2": "Deux"
           }
         },
         "a": {
+          "label": "Argument 1",
           "help": "Un nombre de -100000 à 100000. Un câble branché sur le pin du même nom est prioritaire."
         },
         "b": {
+          "label": "Argument 2",
           "help": "Un nombre de -100000 à 100000. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "amx~plugin_running": {
       "title": "Plugin actif ?",
+      "help": "Ce plugin AMX Mod X est-il chargé et actif ?",
+      "example": "Quand un round commence, « Plugin actif ? » est lu et affiché dans la console du serveur.",
+      "out": {
+        "out": {
+          "label": "Actif",
+          "help": "Actif : oui ou non."
+        }
+      },
       "params": {
         "plugin": {
+          "label": "Fichier du plugin",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         }
       }
     },
     "amx~fire": {
       "title": "Lancer un événement personnalisé",
+      "help": "Envoie un événement avec un nom et deux nombres que d'autres plugins (et d'autres modes du Studio, avec « Événement personnalisé reçu ») peuvent écouter (forward ls_studio_event(name[], a, b)).",
+      "example": "Quand un round commence, « Lancer un événement personnalisé » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -8319,6 +8701,7 @@
       },
       "params": {
         "name": {
+          "label": "Nom de l'événement",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         },
         "a": {
@@ -8333,25 +8716,33 @@
     },
     "amx~on_event": {
       "title": "Événement personnalisé reçu",
+      "help": "S'exécute quand ce mode ou un autre plugin lance un événement personnalisé portant ce nom.",
+      "example": "« Événement personnalisé reçu » affiche dans la console du serveur ce qu'il renvoie.",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
         },
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A : un nombre."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B : un nombre."
         }
       },
       "params": {
         "name": {
+          "label": "Nom de l'événement",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         }
       }
     },
     "event~player_said": {
       "title": "Message du joueur",
+      "help": "S'exécute quand un joueur écrit dans le chat (n'importe quoi ; « Équipe seulement » vaut oui pour le chat d'équipe).",
+      "cost": "S'exécute à chaque ligne de chat. Pas de souci pour quelques vérifications.",
+      "example": "« Message du joueur » affiche dans la console du serveur ce qu'il renvoie.",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
@@ -8363,11 +8754,16 @@
         "text": {
           "label": "Texte",
           "help": "Le texte."
+        },
+        "team": {
+          "label": "Équipe seulement",
+          "help": "Équipe seulement : oui ou non."
         }
       }
     },
     "event~freeze_ended": {
       "title": "Freeze time terminé",
+      "help": "S'exécute quand le freeze time se termine et que les joueurs peuvent bouger.",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
@@ -8376,6 +8772,7 @@
     },
     "event~map_ending": {
       "title": "Fin de la map",
+      "help": "S'exécute quand la map se termine (le tableau des scores s'affiche), juste avant la map suivante.",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
@@ -8384,6 +8781,9 @@
     },
     "event~weapon_fired": {
       "title": "Tir d'arme",
+      "help": "S'exécute quand un joueur tire (10 fois par seconde au plus par joueur). Fréquent : garde le flux court.",
+      "cost": "S'exécute à chaque tir (dix fois par seconde au plus par joueur). Garde ce qui suit léger, sinon un serveur chargé ralentit.",
+      "example": "« Tir d'arme » affiche dans la console du serveur ce qu'il renvoie.",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
@@ -8393,12 +8793,15 @@
           "help": "Le joueur."
         },
         "weapon": {
-          "label": "Arme"
+          "label": "Arme",
+          "help": "Arme : du texte."
         }
       }
     },
     "event~reloaded": {
       "title": "Rechargement",
+      "help": "S'exécute quand un joueur commence à recharger.",
+      "example": "« Rechargement » affiche dans la console du serveur ce qu'il renvoie.",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
@@ -8408,12 +8811,15 @@
           "help": "Le joueur."
         },
         "weapon": {
-          "label": "Arme"
+          "label": "Arme",
+          "help": "Arme : du texte."
         }
       }
     },
     "event~hostage_rescued": {
       "title": "Otage sauvé",
+      "help": "S'exécute quand un joueur sauve un otage.",
+      "example": "« Otage sauvé » affiche dans la console du serveur ce qu'il renvoie.",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
@@ -8426,6 +8832,8 @@
     },
     "event~vip_escaped": {
       "title": "VIP évacué",
+      "help": "S'exécute quand le VIP s'échappe.",
+      "example": "« VIP évacué » affiche dans la console du serveur ce qu'il renvoie.",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
@@ -8438,9 +8846,15 @@
     },
     "bots~phase": {
       "title": "Bots : phase",
+      "help": "Dit aux bots dans quelle phase de la partie on est : Loot (personne n'est ennemi : ils s'équipent et restent à distance), Combat, ou retour à la normale. Influence de la personnalité : 0, ils obéissent à la lettre ; 50, comme d'habitude ; 100, la personnalité et le niveau de chaque bot décident (un prudent peut refuser une mission risquée, un lent commence plus tard).",
+      "example": "Quand un round commence, « Bots : phase » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "influence": {
+          "label": "Influence de la personnalité",
+          "help": "Influence de la personnalité : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -8449,16 +8863,32 @@
         }
       },
       "params": {
+        "phase": {
+          "label": "Phase",
+          "help": "Au choix : Loot (pas d'ennemis), Combat, Normal.",
+          "choices": {
+            "loot": "Loot (pas d'ennemis)",
+            "fight": "Combat",
+            "off": "Normal"
+          }
+        },
         "influence": {
+          "label": "Influence de la personnalité (0-100)",
           "help": "Un nombre de 0 à 100. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "bots~no_buy": {
       "title": "Bots : ne pas acheter",
+      "help": "Les bots sautent les achats (ils quittent tout de suite le temps d'achat et passent au mode), ou achètent de nouveau.",
+      "example": "Quand un round commence, « Bots : ne pas acheter » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "on": {
+          "label": "Ne pas acheter",
+          "help": "Ne pas acheter : oui ou non. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -8468,15 +8898,30 @@
       },
       "params": {
         "on": {
+          "label": "Ne pas acheter",
           "help": "Activé ou désactivé. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "bots~friends": {
       "title": "Bots : amis",
+      "help": "Rend deux groupes amis pour les bots (ils ne s'attaquent pas et peuvent rester ensemble), ou non. Une étiquette se définit avec « Bots : étiquette ».",
+      "example": "Quand un round commence, « Bots : amis » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "a_player": {
+          "label": "Joueur A",
+          "help": "Joueur A : un joueur. Facultatif."
+        },
+        "b_player": {
+          "label": "Joueur B",
+          "help": "Joueur B : un joueur. Facultatif."
+        },
+        "on": {
+          "label": "Amis",
+          "help": "Amis : oui ou non. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -8486,32 +8931,45 @@
       },
       "params": {
         "a": {
+          "label": "Groupe A",
+          "help": "Au choix : Tout le monde, Antiterroristes, Terroristes, Joueur A (branché), Avec étiquette.",
           "choices": {
             "all": "Tout le monde",
             "ct": "Antiterroristes",
-            "t": "Terroristes"
+            "t": "Terroristes",
+            "player": "Joueur A (branché)",
+            "tag": "Avec étiquette"
           }
         },
         "a_tag": {
+          "label": "Étiquette de A",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         },
         "b": {
+          "label": "Groupe B",
+          "help": "Au choix : Tout le monde, Antiterroristes, Terroristes, Joueur B (branché), Avec étiquette.",
           "choices": {
             "all": "Tout le monde",
             "ct": "Antiterroristes",
-            "t": "Terroristes"
+            "t": "Terroristes",
+            "player": "Joueur B (branché)",
+            "tag": "Avec étiquette"
           }
         },
         "b_tag": {
+          "label": "Étiquette de B",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         },
         "on": {
+          "label": "Amis",
           "help": "Activé ou désactivé. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "bots~tag": {
       "title": "Bots : étiquette",
+      "help": "Donne une étiquette à un joueur (une escouade, un rôle) pour que d'autres nœuds Bots puissent les désigner tous d'un coup.",
+      "example": "Quand un joueur apparaît, « Bots : étiquette » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -8528,15 +8986,26 @@
       },
       "params": {
         "tag": {
+          "label": "Étiquette",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         }
       }
     },
     "bots~layer": {
       "title": "Bots : niveau préféré",
+      "help": "Les bots cherchent du loot et tiennent leur position sur ce niveau de la map : en dessous (tunnels, sous-sols), la surface, ou en hauteur (toits, crêtes) ; ou de nouveau à leur choix. Influence de la personnalité : 0, ils obéissent à la lettre ; 50, comme d'habitude ; 100, la personnalité et le niveau de chaque bot décident (un prudent peut refuser une mission risquée, un lent commence plus tard).",
+      "example": "Quand un round commence, « Bots : niveau préféré » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot : un joueur. Facultatif."
+        },
+        "influence": {
+          "label": "Influence de la personnalité",
+          "help": "Influence de la personnalité : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -8545,19 +9014,48 @@
         }
       },
       "params": {
+        "who": {
+          "label": "Quels bots",
+          "help": "Au choix : Tous les bots, Bots antiterroristes, Bots terroristes, Le bot branché, Bots avec cette étiquette.",
+          "choices": {
+            "all": "Tous les bots",
+            "ct": "Bots antiterroristes",
+            "t": "Bots terroristes",
+            "player": "Le bot branché",
+            "tag": "Bots avec cette étiquette"
+          }
+        },
         "tag": {
+          "label": "Étiquette",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         },
+        "layer": {
+          "label": "Niveau",
+          "help": "Au choix : En dessous, Surface, En hauteur, À leur choix.",
+          "choices": {
+            "below": "En dessous",
+            "surface": "Surface",
+            "high": "En hauteur",
+            "-": "À leur choix"
+          }
+        },
         "influence": {
+          "label": "Influence de la personnalité (0-100)",
           "help": "Un nombre de 0 à 100. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "bots~creature_enemies": {
       "title": "Bots : combattre les créatures",
+      "help": "Les bots considèrent les créatures du mode comme des ennemis (activé par défaut là où les créatures attaquent), ou non.",
+      "example": "Quand un round commence, « Bots : combattre les créatures » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "on": {
+          "label": "Les combattre",
+          "help": "Les combattre : oui ou non. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -8567,19 +9065,38 @@
       },
       "params": {
         "on": {
+          "label": "Les combattre",
           "help": "Activé ou désactivé. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "bots~goal": {
       "title": "Bots : objectif",
+      "help": "Donne aux bots quelque chose à faire sur une entité : la défendre ou la capturer, l'utiliser (maintenir UTILISER), la looter, ou y aller et tenir la position, avec une priorité (0-100), pendant quelques secondes, dans un rayon. Influence de la personnalité : 0, ils obéissent à la lettre ; 50, comme d'habitude ; 100, la personnalité et le niveau de chaque bot décident (un prudent peut refuser une mission risquée, un lent commence plus tard).",
+      "example": "Quand un round commence, « Bots : objectif » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
         },
+        "player": {
+          "label": "Bot",
+          "help": "Bot : un joueur. Facultatif."
+        },
         "at": {
           "label": "Sur",
           "help": "Sur : une entité (un élément de la map). Nécessite un câble."
+        },
+        "prio": {
+          "label": "Priorité",
+          "help": "Priorité : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        },
+        "secs": {
+          "label": "Pendant (secondes)",
+          "help": "Pendant (secondes) : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        },
+        "influence": {
+          "label": "Influence de la personnalité",
+          "help": "Influence de la personnalité : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -8588,25 +9105,62 @@
         }
       },
       "params": {
+        "who": {
+          "label": "Quels bots",
+          "help": "Au choix : Tous les bots, Bots antiterroristes, Bots terroristes, Le bot branché, Bots avec cette étiquette.",
+          "choices": {
+            "all": "Tous les bots",
+            "ct": "Bots antiterroristes",
+            "t": "Bots terroristes",
+            "player": "Le bot branché",
+            "tag": "Bots avec cette étiquette"
+          }
+        },
         "tag": {
+          "label": "Étiquette",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         },
+        "kind": {
+          "label": "Objectif",
+          "help": "Au choix : La défendre, La capturer, L'utiliser, La looter, Y aller et tenir, La traquer (un joueur ou une créature, où qu'il aille).",
+          "choices": {
+            "defend": "La défendre",
+            "capture": "La capturer",
+            "use": "L'utiliser",
+            "loot": "La looter",
+            "go_hold": "Y aller et tenir",
+            "hunt": "La traquer (un joueur ou une créature, où qu'il aille)"
+          }
+        },
         "prio": {
+          "label": "Priorité",
           "help": "Un nombre de 0 à 100. Un câble branché sur le pin du même nom est prioritaire."
         },
         "secs": {
+          "label": "Pendant (secondes)",
           "help": "Un nombre de 1 à 3600. Un câble branché sur le pin du même nom est prioritaire."
         },
+        "radius": {
+          "label": "Dans un rayon de (unités)",
+          "help": "Un nombre de 8 à 4000."
+        },
         "influence": {
+          "label": "Influence de la personnalité (0-100)",
           "help": "Un nombre de 0 à 100. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "bots~goal_clear": {
       "title": "Bots : effacer les objectifs",
+      "help": "Retire les objectifs donnés avec « Bots : objectif » (tous, ou un seul type).",
+      "example": "Quand un round commence, « Bots : effacer les objectifs » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot : un joueur. Facultatif."
         }
       },
       "out": {
@@ -8615,20 +9169,58 @@
         }
       },
       "params": {
+        "who": {
+          "label": "Quels bots",
+          "help": "Au choix : Tous les bots, Bots antiterroristes, Bots terroristes, Le bot branché, Bots avec cette étiquette.",
+          "choices": {
+            "all": "Tous les bots",
+            "ct": "Bots antiterroristes",
+            "t": "Bots terroristes",
+            "player": "Le bot branché",
+            "tag": "Bots avec cette étiquette"
+          }
+        },
         "tag": {
+          "label": "Étiquette",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
+        },
+        "kind": {
+          "label": "Objectifs",
+          "help": "Au choix : Tous, Défendre, Capturer, Utiliser, Looter, Aller et tenir.",
+          "choices": {
+            "0": "Tous",
+            "defend": "Défendre",
+            "capture": "Capturer",
+            "use": "Utiliser",
+            "loot": "Looter",
+            "go_hold": "Aller et tenir"
+          }
         }
       }
     },
     "bots~offer": {
       "title": "Bots : offre",
+      "help": "Indique aux bots que quelque chose ici peut être acheté ou utilisé contre un prix (un perk, un établi d'amélioration, une boîte mystère, un piège, un emplacement de tourelle) ; ils le prennent comme le ferait une personne, quand ils en ont les moyens et que c'est calme. Influence de la personnalité : 0, ils obéissent à la lettre ; 50, comme d'habitude ; 100, la personnalité et le niveau de chaque bot décident (un prudent peut refuser une mission risquée, un lent commence plus tard).",
+      "example": "Quand un round commence, « Bots : offre » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
         },
+        "player": {
+          "label": "Bot",
+          "help": "Bot : un joueur. Facultatif."
+        },
         "at": {
           "label": "Sur",
           "help": "Sur : une entité (un élément de la map). Nécessite un câble."
+        },
+        "cost": {
+          "label": "Prix",
+          "help": "Prix : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        },
+        "influence": {
+          "label": "Influence de la personnalité",
+          "help": "Influence de la personnalité : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -8637,25 +9229,59 @@
         }
       },
       "params": {
+        "who": {
+          "label": "Quels bots",
+          "help": "Au choix : Tous les bots, Bots antiterroristes, Bots terroristes, Le bot branché, Bots avec cette étiquette.",
+          "choices": {
+            "all": "Tous les bots",
+            "ct": "Bots antiterroristes",
+            "t": "Bots terroristes",
+            "player": "Le bot branché",
+            "tag": "Bots avec cette étiquette"
+          }
+        },
         "tag": {
+          "label": "Étiquette",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         },
         "kind": {
-          "label": "Type"
+          "label": "Type",
+          "help": "Au choix : Un perk, Un établi d'amélioration, Une boîte mystère, L'interrupteur d'un piège, Un emplacement de tourelle, Un objet interactif (ils appuient sur E), Un bonus (ils marchent dessus ; « Prix » est son poids de 0 à 100, « Ordre » 0 un objet, 1 une arme, 2 de la vie).",
+          "choices": {
+            "perk": "Un perk",
+            "bench": "Un établi d'amélioration",
+            "box": "Une boîte mystère",
+            "trap": "L'interrupteur d'un piège",
+            "turret": "Un emplacement de tourelle",
+            "use": "Un objet interactif (ils appuient sur E)",
+            "pickup": "Un bonus (ils marchent dessus ; « Prix » est son poids de 0 à 100, « Ordre » 0 un objet, 1 une arme, 2 de la vie)"
+          }
         },
         "cost": {
+          "label": "Prix",
           "help": "Un nombre de 0 à 100000. Un câble branché sur le pin du même nom est prioritaire."
         },
+        "order": {
+          "label": "Ordre (perks : le plus bas d'abord)",
+          "help": "Un nombre de 0 à 20."
+        },
         "influence": {
+          "label": "Influence de la personnalité (0-100)",
           "help": "Un nombre de 0 à 100. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "bots~offer_clear": {
       "title": "Bots : retirer l'offre",
+      "help": "Retire une offre (achetée ou épuisée), ou toutes.",
+      "example": "Quand un round commence, « Bots : retirer l'offre » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot : un joueur. Facultatif."
         },
         "at": {
           "label": "Sur",
@@ -8668,16 +9294,34 @@
         }
       },
       "params": {
+        "who": {
+          "label": "Quels bots",
+          "help": "Au choix : Tous les bots, Bots antiterroristes, Bots terroristes, Le bot branché, Bots avec cette étiquette.",
+          "choices": {
+            "all": "Tous les bots",
+            "ct": "Bots antiterroristes",
+            "t": "Bots terroristes",
+            "player": "Le bot branché",
+            "tag": "Bots avec cette étiquette"
+          }
+        },
         "tag": {
+          "label": "Étiquette",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         }
       }
     },
     "bot~goto": {
       "title": "Bot : aller à",
+      "help": "Envoie un bot vers l'entité qui porte ce nom (il combat quand même en route), pendant quelques secondes (0 : jusqu'à ce qu'il soit libéré).",
+      "example": "Quand un joueur apparaît, « Bot : aller à » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot : un joueur. Nécessite un câble."
         }
       },
       "out": {
@@ -8689,14 +9333,24 @@
         "name": {
           "label": "Vers l'entité nommée",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
+        },
+        "secs": {
+          "label": "Pendant (secondes, 0 jusqu'à libération)",
+          "help": "Un nombre de 0 à 600."
         }
       }
     },
     "bot~hold": {
       "title": "Bot : tenir la position",
+      "help": "Fait tenir sa position à un bot pendant quelques secondes.",
+      "example": "Quand un joueur apparaît, « Bot : tenir la position » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot : un joueur. Nécessite un câble."
         },
         "secs": {
           "label": "Secondes",
@@ -8710,15 +9364,30 @@
       },
       "params": {
         "secs": {
-          "label": "Secondes"
+          "label": "Secondes",
+          "help": "Un nombre de 1 à 600. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "bot~follow": {
       "title": "Bot : suivre",
+      "help": "Fait suivre un joueur à un bot pendant quelques secondes. Influence de la personnalité : 0, ils obéissent à la lettre ; 50, comme d'habitude ; 100, la personnalité et le niveau de chaque bot décident (un prudent peut refuser une mission risquée, un lent commence plus tard).",
+      "example": "Quand un joueur apparaît, « Bot : suivre » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot : un joueur. Nécessite un câble."
+        },
+        "who": {
+          "label": "Suivre",
+          "help": "Suivre : un joueur. Nécessite un câble."
+        },
+        "influence": {
+          "label": "Influence de la personnalité",
+          "help": "Influence de la personnalité : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -8732,27 +9401,87 @@
           "help": "Un nombre de 1 à 600."
         },
         "influence": {
+          "label": "Influence de la personnalité (0-100)",
           "help": "Un nombre de 0 à 100. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "bot~skill": {
-      "title": "Nature du bot"
+      "title": "Nature du bot",
+      "help": "La nature d'un bot, telle que le cerveau des bots la joue : Niveau, Agressivité, Jeu d'équipe et Avidité (0-100) et son style de jeu (rusher, lurker, prudent, campeur...). Les humains donnent 0 et vide.",
+      "example": "Quand un joueur apparaît, « Nature du bot » est lu et affiché dans la console du serveur.",
+      "in": {
+        "bot": {
+          "label": "Bot",
+          "help": "Bot : un joueur. Nécessite un câble."
+        }
+      },
+      "out": {
+        "skill": {
+          "label": "Niveau",
+          "help": "Niveau : un nombre."
+        },
+        "aggression": {
+          "label": "Agressivité",
+          "help": "Agressivité : un nombre."
+        },
+        "teamwork": {
+          "label": "Jeu d'équipe",
+          "help": "Jeu d'équipe : un nombre."
+        },
+        "greed": {
+          "label": "Avidité",
+          "help": "Avidité : un nombre."
+        },
+        "style": {
+          "label": "Style de jeu",
+          "help": "Style de jeu : du texte."
+        }
+      }
     },
     "bot~trait": {
       "title": "Trait du bot",
+      "help": "Le bot est-il audacieux, prudent, joueur d'équipe, solitaire, avide, doué ou novice (selon le cerveau des bots) ? Faux pour les humains.",
+      "example": "Quand un joueur apparaît, « Trait du bot » est lu et affiché dans la console du serveur.",
+      "in": {
+        "bot": {
+          "label": "Bot",
+          "help": "Bot : un joueur. Nécessite un câble."
+        }
+      },
       "out": {
         "out": {
           "label": "Possède",
           "help": "Possède : oui ou non."
         }
+      },
+      "params": {
+        "trait": {
+          "label": "Trait",
+          "help": "Au choix : Audacieux, Prudent, Joueur d'équipe, Solitaire, Avide, Doué, Novice.",
+          "choices": {
+            "bold": "Audacieux",
+            "cautious": "Prudent",
+            "team": "Joueur d'équipe",
+            "loner": "Solitaire",
+            "greedy": "Avide",
+            "skilled": "Doué",
+            "novice": "Novice"
+          }
+        }
       }
     },
     "bot~release": {
       "title": "Bot : libérer",
+      "help": "Laisse de nouveau un bot faire ce qu'il veut.",
+      "example": "Quand un joueur apparaît, « Bot : libérer » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot : un joueur. Nécessite un câble."
         }
       },
       "out": {
@@ -8763,6 +9492,8 @@
     },
     "comp~load_pack": {
       "title": "Charger un pack de map",
+      "help": "Charge le pack de map d'un autre mode pour cette map (configs/gamemodes/components/<map>.<pack>.ini) : br, laststand...",
+      "example": "Quand un round commence, « Charger un pack de map » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -8775,15 +9506,22 @@
       },
       "params": {
         "pack": {
+          "label": "Pack",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         }
       }
     },
     "comp~start": {
       "title": "Démarrer le composant",
+      "help": "Démarre un composant qui attend d'être démarré (une zone qui rétrécit avec start_delay -1).",
+      "example": "Quand un round commence, « Démarrer le composant » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "comp": {
+          "label": "Composant",
+          "help": "Composant : une entité (un élément de la map). Nécessite un câble."
         }
       },
       "out": {
@@ -8794,9 +9532,15 @@
     },
     "comp~stop": {
       "title": "Arrêter le composant",
+      "help": "Arrête un composant.",
+      "example": "Quand un round commence, « Arrêter le composant » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "comp": {
+          "label": "Composant",
+          "help": "Composant : une entité (un élément de la map). Nécessite un câble."
         }
       },
       "out": {
@@ -8807,6 +9551,8 @@
     },
     "comp~barricade_hp": {
       "title": "Vie de la barricade",
+      "help": "La vie actuelle d'une barricade.",
+      "example": "Quand un round commence, « Vie de la barricade » est lu et affiché dans la console du serveur.",
       "in": {
         "barricade": {
           "label": "Barricade",
@@ -8822,6 +9568,8 @@
     },
     "comp~zone_stage": {
       "title": "Phase de la zone",
+      "help": "La phase de la zone qui rétrécit (la zone ou ce qui la fait rétrécir) ; 0 avant la première.",
+      "example": "Quand un round commence, « Phase de la zone » est lu et affiché dans la console du serveur.",
       "in": {
         "zone": {
           "label": "Zone",
@@ -8830,12 +9578,15 @@
       },
       "out": {
         "out": {
+          "label": "Phase",
           "help": "Phase : un nombre."
         }
       }
     },
     "comp~zone_next": {
       "title": "Prochaine phase de zone",
+      "help": "Quand la zone bouge la prochaine fois : les secondes avant qu'elle commence (ou, pendant qu'elle se referme, avant qu'elle s'arrête), son prochain rayon, si elle se referme maintenant. « Secondes » vaut -1 quand rien n'est prévu.",
+      "example": "Quand un round commence, « Prochaine phase de zone » est lu et affiché dans la console du serveur.",
       "in": {
         "zone": {
           "label": "Zone",
@@ -8846,11 +9597,21 @@
         "secs": {
           "label": "Secondes",
           "help": "Secondes : un nombre."
+        },
+        "radius": {
+          "label": "Prochain rayon",
+          "help": "Prochain rayon : un nombre."
+        },
+        "closing": {
+          "label": "Se referme",
+          "help": "Se referme : oui ou non."
         }
       }
     },
     "comp~in_zone": {
       "title": "Est dans la zone ?",
+      "help": "Le joueur est-il dans la zone ?",
+      "example": "Quand un joueur apparaît, « Est dans la zone ? » est lu et affiché dans la console du serveur.",
       "in": {
         "zone": {
           "label": "Zone",
@@ -8860,10 +9621,18 @@
           "label": "Joueur",
           "help": "Le joueur. Nécessite un câble."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Dedans",
+          "help": "Dedans : oui ou non."
+        }
       }
     },
     "comp~respawn_at": {
       "title": "Réapparaître au point",
+      "help": "Ramène un joueur mort à un point de respawn (ls_respawn_point), ou y déplace un joueur vivant.",
+      "example": "Quand un joueur apparaît, « Réapparaître au point » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -8881,11 +9650,14 @@
     },
     "comp~drop_call": {
       "title": "Appeler un largage",
+      "help": "Appelle un largage sur une entité (branchée sur « Sur », ou celle qui porte ce nom).",
+      "example": "Quand un round commence, « Appeler un largage » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
         },
         "at_ent": {
+          "label": "Sur",
           "help": "Sur : une entité (un élément de la map). Facultatif."
         }
       },
@@ -8903,6 +9675,8 @@
     },
     "creature~count": {
       "title": "Créatures en vie",
+      "help": "Combien de créatures sont en vie.",
+      "example": "Quand un round commence, « Créatures en vie » est lu et affiché dans la console du serveur.",
       "out": {
         "out": {
           "label": "En vie",
@@ -8912,6 +9686,10 @@
     },
     "event~player_about_hurt": {
       "title": "Joueur sur le point d'être blessé",
+      "help": "S'exécute juste avant qu'un joueur prenne des dégâts. Bloque, multiplie ou définis les dégâts ici (ils s'appliquent juste après ce flux).",
+      "more": "S'exécute avant que les dégâts ne tombent, pour que les nœuds de dégâts qui suivent puissent les multiplier ou les bloquer.",
+      "cost": "S'exécute à chaque coup. Garde ce qui suit léger.",
+      "example": "« Joueur sur le point d'être blessé » affiche dans la console du serveur ce qu'il renvoie.",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
@@ -8937,16 +9715,23 @@
           "help": "Headshot : oui ou non."
         },
         "hitgroup": {
-          "label": "Touché où"
+          "label": "Touché où",
+          "help": "Touché où : du texte."
         },
         "zone": {
           "label": "Zone touchée",
           "help": "Zone touchée : où le coup a porté (head, chest, stomach...)."
+        },
+        "dmg_kind": {
+          "label": "Type de dégâts",
+          "help": "Type de dégâts : la nature des dégâts (shot, slash, blast, burn, fall...)."
         }
       }
     },
     "dmg~block": {
       "title": "Bloquer les dégâts",
+      "help": "Les dégâts n'ont pas lieu. Uniquement dans un flux de « Joueur sur le point d'être blessé ».",
+      "example": "Quand un joueur est sur le point d'être blessé, « Bloquer les dégâts » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -8960,11 +9745,14 @@
     },
     "dmg~scale": {
       "title": "Multiplier les dégâts",
+      "help": "Multiplie les dégâts (0.5 les divise par deux). Uniquement dans un flux de « Joueur sur le point d'être blessé ».",
+      "example": "Quand un joueur est sur le point d'être blessé, « Multiplier les dégâts » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
         },
         "factor": {
+          "label": "Multiplicateur",
           "help": "Multiplicateur : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
@@ -8975,17 +9763,21 @@
       },
       "params": {
         "factor": {
+          "label": "Multiplicateur",
           "help": "Un nombre de 0 à 100. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "dmg~set": {
       "title": "Définir les dégâts",
+      "help": "Fixe les dégâts à cette valeur. Uniquement dans un flux de « Joueur sur le point d'être blessé ».",
+      "example": "Quand un joueur est sur le point d'être blessé, « Définir les dégâts » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
         },
         "amount": {
+          "label": "Dégâts",
           "help": "Dégâts : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
@@ -8996,12 +9788,15 @@
       },
       "params": {
         "amount": {
+          "label": "Dégâts",
           "help": "Un nombre de 0 à 10000. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "player~no_fall": {
       "title": "Pas de dégâts de chute",
+      "help": "Empêche un joueur de prendre des dégâts de chute : toujours, ou juste pour son prochain atterrissage (un largage).",
+      "example": "Quand un joueur apparaît, « Pas de dégâts de chute » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9015,10 +9810,23 @@
         "then": {
           "help": "Continue une fois terminé."
         }
+      },
+      "params": {
+        "mode": {
+          "label": "Quand",
+          "help": "Au choix : Son prochain atterrissage, Toujours, Désactivé de nouveau.",
+          "choices": {
+            "once": "Son prochain atterrissage",
+            "on": "Toujours",
+            "off": "Désactivé de nouveau"
+          }
+        }
       }
     },
     "player~down": {
       "title": "Mettre au sol",
+      "help": "Un joueur qui vient de mourir reste au sol là où il est tombé : un coéquipier (ou un membre de l'escouade) qui maintient UTILISER sur lui pendant quelques secondes le ramène ; si personne ne le fait à temps, il est éliminé. Les bots viennent aider.",
+      "example": "Quand un joueur apparaît, « Mettre au sol » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9035,18 +9843,30 @@
       },
       "params": {
         "secs": {
+          "label": "Éliminé après (secondes)",
           "help": "Un nombre de 3 à 300."
         },
         "hold": {
+          "label": "Maintenir UTILISER (secondes)",
           "help": "Un nombre de 1 à 20."
+        },
+        "health": {
+          "label": "Vie une fois relevé",
+          "help": "Un nombre de 1 à 255."
         }
       }
     },
     "comp~revive_pay": {
       "title": "Prime pour relever",
+      "help": "De l'argent pour relever un coéquipier (les joueurs au sol des composants : Last Stand, Battle Royale), une fois par mise au sol, jamais pour se relever soi-même ; les bots le touchent aussi. 0 : désactivé.",
+      "example": "Quand un round commence, « Prime pour relever » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "amount": {
+          "label": "Montant ($)",
+          "help": "Montant ($) : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -9056,21 +9876,32 @@
       },
       "params": {
         "amount": {
+          "label": "Montant ($)",
           "help": "Un nombre de 0 à 16000. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "player~is_downed": {
       "title": "Est au sol ?",
+      "help": "Le joueur est-il au sol (en attente d'être relevé) ?",
+      "example": "Quand un joueur apparaît, « Est au sol ? » est lu et affiché dans la console du serveur.",
       "in": {
         "player": {
           "label": "Joueur",
           "help": "Le joueur. Nécessite un câble."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Au sol",
+          "help": "Au sol : oui ou non."
+        }
       }
     },
     "event~player_revived": {
       "title": "Joueur relevé",
+      "help": "S'exécute quand un joueur au sol est ramené.",
+      "example": "« Joueur relevé » affiche dans la console du serveur ce qu'il renvoie.",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
@@ -9078,11 +9909,17 @@
         "player": {
           "label": "Joueur",
           "help": "Le joueur."
+        },
+        "by": {
+          "label": "Relevé par",
+          "help": "Relevé par : un joueur."
         }
       }
     },
     "event~down_timeout": {
       "title": "Joueur au sol éliminé",
+      "help": "S'exécute quand personne n'a relevé à temps un joueur au sol.",
+      "example": "« Joueur au sol éliminé » affiche dans la console du serveur ce qu'il renvoie.",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
@@ -9095,6 +9932,8 @@
     },
     "squad~set": {
       "title": "Définir l'escouade",
+      "help": "Met un joueur dans une escouade (1 à 32 ; 0 aucune). Les membres d'une escouade sont dans le même camp pour les bots, et ne peuvent pas se blesser sauf si le tir allié d'escouade est activé.",
+      "example": "Quand un joueur apparaît, « Définir l'escouade » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9102,39 +9941,63 @@
         "player": {
           "label": "Joueur",
           "help": "Le joueur. Nécessite un câble."
+        },
+        "squad": {
+          "label": "Escouade",
+          "help": "Escouade : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
         "then": {
           "help": "Continue une fois terminé."
         }
+      },
+      "params": {
+        "squad": {
+          "label": "Escouade",
+          "help": "Un nombre de 0 à 32. Un câble branché sur le pin du même nom est prioritaire."
+        }
       }
     },
     "squad~get": {
       "title": "Escouade du joueur",
+      "help": "L'escouade dans laquelle est un joueur (0 aucune).",
+      "example": "Quand un joueur apparaît, « Escouade du joueur » est lu et affiché dans la console du serveur.",
       "in": {
         "player": {
           "label": "Joueur",
           "help": "Le joueur. Nécessite un câble."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Escouade",
+          "help": "Escouade : un nombre."
+        }
       }
     },
     "squad~alive": {
       "title": "Escouades restantes",
+      "help": "Combien d'escouades ont encore quelqu'un en vie (un joueur vivant sans escouade compte pour une).",
+      "example": "Quand un round commence, « Escouades restantes » est lu et affiché dans la console du serveur.",
       "out": {
         "out": {
+          "label": "Escouades",
           "help": "Escouades : un nombre."
         }
       }
     },
     "squad~friendly_fire": {
       "title": "Tir allié en escouade",
+      "help": "Si les membres d'une escouade peuvent se blesser entre eux.",
+      "example": "Quand un round commence, « Tir allié en escouade » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
         },
         "on": {
-          "label": "Activé"
+          "label": "Activé",
+          "help": "Activé : oui ou non. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -9151,6 +10014,8 @@
     },
     "buy~where": {
       "title": "Achats",
+      "help": "Où les joueurs peuvent acheter : partout, seulement dans les zones d'achat, ou nulle part.",
+      "example": "Quand un round commence, « Achats » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9159,11 +10024,24 @@
       "out": {
         "then": {
           "help": "Continue une fois terminé."
+        }
+      },
+      "params": {
+        "where": {
+          "label": "Où",
+          "help": "Au choix : Partout, Seulement dans les zones d'achat, Nulle part (achats désactivés).",
+          "choices": {
+            "anywhere": "Partout",
+            "zones": "Seulement dans les zones d'achat",
+            "nowhere": "Nulle part (achats désactivés)"
+          }
         }
       }
     },
     "buy~allow": {
       "title": "Autoriser les achats",
+      "help": "Autorise les joueurs à n'acheter que certaines choses (ou de nouveau tout).",
+      "example": "Quand un round commence, « Autoriser les achats » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9173,10 +10051,28 @@
         "then": {
           "help": "Continue une fois terminé."
         }
+      },
+      "params": {
+        "allow": {
+          "label": "Quoi",
+          "help": "Au choix : Tout, Pistolets, armure et grenades, Tout sauf les fusils de sniper, Tout sauf l'AWP, Tout sauf les grenades, Tout sauf les mitrailleuses, Armure uniquement, Rien du tout (le pistolet de départ reste).",
+          "choices": {
+            "all": "Tout",
+            "pistols": "Pistolets, armure et grenades",
+            "no_snipers": "Tout sauf les fusils de sniper",
+            "no_awp": "Tout sauf l'AWP",
+            "no_grenades": "Tout sauf les grenades",
+            "no_mg": "Tout sauf les mitrailleuses",
+            "armor": "Armure uniquement",
+            "knife": "Rien du tout (le pistolet de départ reste)"
+          }
+        }
       }
     },
     "save~get": {
       "title": "Valeur sauvegardée",
+      "help": "Un nombre gardé pour ce joueur à travers les maps, les redémarrages et les crashs (0 tant qu'il n'est pas défini). Chaque mode a son propre fichier.",
+      "example": "Quand un joueur apparaît, « Valeur sauvegardée » est lu et affiché dans la console du serveur.",
       "in": {
         "player": {
           "label": "Joueur",
@@ -9185,17 +10081,21 @@
       },
       "out": {
         "out": {
-          "label": "Valeur"
+          "label": "Valeur",
+          "help": "Valeur : un nombre."
         }
       },
       "params": {
         "key": {
+          "label": "Nom",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         }
       }
     },
     "save~set": {
       "title": "Sauvegarder une valeur",
+      "help": "Garde un nombre pour ce joueur à travers les maps et les redémarrages.",
+      "example": "Quand un joueur apparaît, « Sauvegarder une valeur » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9216,6 +10116,7 @@
       },
       "params": {
         "key": {
+          "label": "Nom",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         },
         "value": {
@@ -9226,6 +10127,8 @@
     },
     "save~add": {
       "title": "Ajouter à la sauvegarde",
+      "help": "Ajoute à un nombre sauvegardé (un moins soustrait).",
+      "example": "Quand un joueur apparaît, « Ajouter à la sauvegarde » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9246,6 +10149,7 @@
       },
       "params": {
         "key": {
+          "label": "Nom",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         },
         "amount": {
@@ -9256,6 +10160,8 @@
     },
     "clock~set": {
       "title": "Définir le chrono du round",
+      "help": "Lance le chrono de round propre au mode : ce nombre de secondes, affiché sur le timer de round de tout le monde. Quand il atteint 0, « Temps du round écoulé » s'exécute (la limite de temps du jeu est désactivée pendant ce temps).",
+      "example": "Quand un round commence, « Définir le chrono du round » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9272,12 +10178,15 @@
       },
       "params": {
         "secs": {
-          "label": "Secondes"
+          "label": "Secondes",
+          "help": "Un nombre de 1 à 7200. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "clock~add": {
       "title": "Ajouter du temps au round",
+      "help": "Ajoute des secondes au chrono de round du mode (un moins en retire).",
+      "example": "Quand un round commence, « Ajouter du temps au round » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9294,12 +10203,15 @@
       },
       "params": {
         "secs": {
-          "label": "Secondes"
+          "label": "Secondes",
+          "help": "Un nombre de -7200 à 7200. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "clock~pause": {
       "title": "Mettre le chrono en pause",
+      "help": "Met en pause ou relance le chrono de round du mode.",
+      "example": "Quand un round commence, « Mettre le chrono en pause » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9312,12 +10224,19 @@
       },
       "params": {
         "do": {
-          "label": "Action"
+          "label": "Action",
+          "help": "Au choix : Pause, Reprendre.",
+          "choices": {
+            "pause": "Pause",
+            "resume": "Reprendre"
+          }
         }
       }
     },
     "clock~left": {
       "title": "Temps restant du round",
+      "help": "Les secondes restantes au chrono de round du mode (0 quand il ne tourne pas).",
+      "example": "Quand un round commence, « Temps restant du round » est lu et affiché dans la console du serveur.",
       "out": {
         "out": {
           "label": "Secondes",
@@ -9327,6 +10246,8 @@
     },
     "player~launch": {
       "title": "Propulser en l'air",
+      "help": "Projette un joueur vivant tout droit vers le haut (avec une gravité faible et « Pas de dégâts de chute », un largage depuis le ciel).",
+      "example": "Quand un joueur apparaît, « Propulser en l'air » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9347,12 +10268,14 @@
       },
       "params": {
         "speed": {
-          "label": "Vitesse"
+          "label": "Vitesse",
+          "help": "Un nombre de 50 à 3000. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "event~time_up": {
       "title": "Temps du round écoulé",
+      "help": "S'exécute quand le chrono de round du mode atteint 0.",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
@@ -9361,6 +10284,7 @@
     },
     "fn~entry": {
       "title": "Entrée de fonction",
+      "help": "Là où une fonction commence. Ses sorties sont les entrées de la fonction (ajoute-les dans « Détails »).",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
@@ -9369,6 +10293,7 @@
     },
     "fn~return": {
       "title": "Nœud de retour",
+      "help": "Termine la fonction et renvoie ses sorties (ajoute-les dans « Détails »).",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9377,6 +10302,7 @@
     },
     "fn~call": {
       "title": "Appeler",
+      "help": "Exécute une fonction (avec son propre graphe), puis continue avec ses sorties.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9396,6 +10322,7 @@
     },
     "fn~call_pure": {
       "title": "Appeler (pure)",
+      "help": "Calcule les sorties d'une fonction pure là où elles sont utilisées (pas de pins de flux).",
       "params": {
         "func": {
           "label": "Fonction",
@@ -9404,86 +10331,149 @@
       }
     },
     "macro~entry": {
-      "title": "Entrée de macro"
+      "title": "Entrée de macro",
+      "help": "Là où une macro commence : ses entrées (flux et valeurs)."
     },
     "macro~exit": {
-      "title": "Sortie de macro"
+      "title": "Sortie de macro",
+      "help": "Là où une macro se termine : ses sorties (flux et valeurs)."
     },
     "macro~use": {
       "title": "Macro",
+      "help": "Le graphe d'une macro, copié ici quand le mode est généré.",
       "params": {
         "macro": {
+          "label": "Macro",
           "help": "À choisir parmi les éléments de ce mode."
         }
       }
     },
     "flow~sequence": {
       "title": "Séquence",
-      "in": {
-        "exec": {
-          "help": "Exécute ce nœud."
-        }
-      }
-    },
-    "flow~do_once": {
-      "title": "Faire une fois",
+      "help": "Exécute chaque sortie à tour de rôle, de haut en bas.",
+      "more": "Jusqu'à 32 sorties : clique sur « + Ajouter un pin » sur le nœud (ou règle « Sorties » dans « Détails ») ; le moins à côté retire la dernière quand rien n'y est branché.",
+      "example": "Quand un round commence, « Séquence » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
         }
       },
       "out": {
+        "then0": {
+          "label": "Ensuite 0",
+          "help": "S'exécute à son tour, après les sorties au-dessus."
+        },
+        "then1": {
+          "label": "Ensuite 1",
+          "help": "S'exécute à son tour, après les sorties au-dessus."
+        }
+      },
+      "params": {
+        "count": {
+          "label": "Sorties",
+          "help": "Un nombre de 1 à 32."
+        }
+      }
+    },
+    "flow~do_once": {
+      "title": "Faire une fois",
+      "help": "Laisse passer le flux la première fois seulement, jusqu'à « Réinitialiser ».",
+      "example": "Quand un round commence, « Faire une fois » s'exécute.",
+      "in": {
+        "exec": {
+          "help": "Exécute ce nœud."
+        },
+        "reset": {
+          "label": "Réinitialiser",
+          "help": "Permet de l'exécuter de nouveau."
+        }
+      },
+      "out": {
         "then": {
+          "label": "Terminé",
           "help": "Continue une fois terminé."
         }
       },
       "params": {
         "closed": {
+          "label": "Fermé au départ",
           "help": "Activé ou désactivé."
         }
       }
     },
     "flow~do_n": {
       "title": "Faire N fois",
+      "help": "Laisse passer le flux N fois, jusqu'à « Réinitialiser ».",
+      "example": "Quand un round commence, « Faire N fois » s'exécute et son résultat est affiché.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "reset": {
+          "label": "Réinitialiser",
+          "help": "Permet de l'exécuter de nouveau."
+        },
+        "n": {
+          "label": "N",
+          "help": "Combien de fois il laisse passer le flux. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
         "then": {
+          "label": "Sortie",
           "help": "Continue une fois terminé."
+        },
+        "counter": {
+          "label": "Compteur",
+          "help": "Compteur : un nombre."
         }
       },
       "params": {
         "n": {
+          "label": "N",
           "help": "Un nombre de 1 à 10000. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "flow~gate": {
       "title": "Porte",
+      "help": "Le flux qui arrive dans « Entrée » ne passe que tant que la porte est ouverte.",
+      "example": "Quand un round commence, « Porte » s'exécute.",
       "in": {
         "exec": {
+          "label": "Entrée",
           "help": "Exécute ce nœud."
         },
         "open": {
-          "label": "Ouvert"
+          "label": "Ouvert",
+          "help": "Ouvre la porte."
+        },
+        "close": {
+          "label": "Fermer",
+          "help": "Ferme la porte."
+        },
+        "toggle": {
+          "label": "Basculer",
+          "help": "Ouvre ou ferme la porte."
         }
       },
       "out": {
         "then": {
+          "label": "Sortie",
           "help": "Continue une fois terminé."
         }
       },
       "params": {
         "closed": {
+          "label": "Fermé au départ",
           "help": "Activé ou désactivé."
         }
       }
     },
     "flow~flipflop": {
       "title": "Bascule",
+      "help": "Va vers A, puis B, puis de nouveau A... « Est A » indique lequel vient d'être fait.",
+      "example": "Quand un round commence, « Bascule » s'exécute et son résultat est affiché.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9491,141 +10481,281 @@
       },
       "out": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "S'exécute la première fois, puis une fois sur deux."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "S'exécute la deuxième fois, puis une fois sur deux."
+        },
+        "is_a": {
+          "label": "Est A",
+          "help": "Est A : oui ou non."
         }
       }
     },
     "flow~for_loop": {
       "title": "Boucle For",
+      "help": "Exécute « Corps de boucle » une fois pour chaque nombre de « Premier » à « Dernier » (10000 fois au plus), puis « Terminé ».",
+      "cost": "Chaque tour exécute tout ce qui est branché sur « Corps de boucle ». Des milliers de tours d'un coup peuvent bloquer le serveur un instant.",
+      "example": "Quand un round commence, « Boucle For » s'exécute et son résultat est affiché.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "first": {
+          "label": "Premier",
+          "help": "Premier : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        },
+        "last": {
+          "label": "Dernier",
+          "help": "Dernier : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
+        "body": {
+          "label": "Corps de boucle",
+          "help": "S'exécute une fois à chaque tour."
+        },
         "index": {
-          "label": "Index"
+          "label": "Index",
+          "help": "Index : un nombre."
         },
         "then": {
+          "label": "Terminé",
           "help": "Continue une fois terminé."
         }
       },
       "params": {
         "first": {
+          "label": "Premier",
           "help": "Un nombre de -100000 à 100000. Un câble branché sur le pin du même nom est prioritaire."
         },
         "last": {
+          "label": "Dernier",
           "help": "Un nombre de -100000 à 100000. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "flow~for_loop_break": {
       "title": "Boucle For avec arrêt",
+      "help": "Une « Boucle For » qui s'arrête avant la fin quand du flux arrive dans « Arrêter ».",
+      "example": "Quand un round commence, « Boucle For avec arrêt » s'exécute et son résultat est affiché.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
         },
         "break": {
-          "label": "Arrêter"
+          "label": "Arrêter",
+          "help": "Arrête la boucle."
+        },
+        "first": {
+          "label": "Premier",
+          "help": "Premier : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        },
+        "last": {
+          "label": "Dernier",
+          "help": "Dernier : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
+        "body": {
+          "label": "Corps de boucle",
+          "help": "S'exécute une fois à chaque tour."
+        },
         "index": {
-          "label": "Index"
+          "label": "Index",
+          "help": "Index : un nombre."
         },
         "then": {
+          "label": "Terminé",
           "help": "Continue une fois terminé."
         }
       },
       "params": {
         "first": {
+          "label": "Premier",
           "help": "Un nombre de -100000 à 100000. Un câble branché sur le pin du même nom est prioritaire."
         },
         "last": {
+          "label": "Dernier",
           "help": "Un nombre de -100000 à 100000. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "flow~while": {
       "title": "Boucle While",
+      "help": "Exécute « Corps de boucle » tant que la condition est vraie (vérifiée à chaque fois ; « Limite » fois au plus), puis « Terminé ».",
+      "more": "Répète le corps tant que la condition est vraie. « Limite » l'arrête après ce nombre de fois, pour qu'une condition qui ne devient jamais fausse ne puisse pas bloquer le serveur.",
+      "risk": "Une boucle sans fin est arrêtée par « Limite » ; le panneau « Problèmes » indique quand c'est arrivé.",
+      "example": "Quand un round commence, « Boucle While » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
         },
         "cond": {
-          "label": "Condition"
+          "label": "Condition",
+          "help": "Condition : oui ou non. Nécessite un câble."
         }
       },
       "out": {
+        "body": {
+          "label": "Corps de boucle",
+          "help": "S'exécute une fois à chaque tour."
+        },
         "then": {
+          "label": "Terminé",
           "help": "Continue une fois terminé."
+        }
+      },
+      "params": {
+        "limit": {
+          "label": "Limite",
+          "help": "Un nombre de 1 à 10000."
         }
       }
     },
     "flow~for_each_array": {
       "title": "Pour chaque",
+      "help": "Exécute « Corps de boucle » une fois pour chaque élément d'un tableau (« Arrêter » stoppe avant la fin), puis « Terminé ».",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
         },
         "break": {
-          "label": "Arrêter"
+          "label": "Arrêter",
+          "help": "Arrête la boucle."
+        },
+        "array": {
+          "label": "Tableau",
+          "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
         }
       },
       "out": {
+        "body": {
+          "label": "Corps de boucle",
+          "help": "S'exécute une fois à chaque tour."
+        },
         "item": {
-          "label": "Objet"
+          "label": "Objet",
+          "help": "Élément : du type choisi dans « Contient »."
         },
         "index": {
-          "label": "Index"
+          "label": "Index",
+          "help": "Index : un nombre."
         },
         "then": {
+          "label": "Terminé",
           "help": "Continue une fois terminé."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
         }
       }
     },
     "flow~switch_num": {
       "title": "Switch sur nombre",
+      "help": "Va vers la sortie dont le cas est ce nombre (cas séparés par des virgules), ou « Par défaut ».",
+      "example": "Quand un round commence, « Switch sur nombre » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "in": {
+          "label": "Sélection",
+          "help": "Sélection : un nombre. Nécessite un câble."
+        }
+      },
+      "out": {
+        "default": {
+          "label": "Par défaut",
+          "help": "S'exécute quand aucun cas ne correspond."
+        }
+      },
+      "params": {
+        "cases": {
+          "label": "Cas",
+          "help": "Les cas, séparés par des virgules ; chacun a son propre pin de flux."
         }
       }
     },
     "flow~switch_text": {
       "title": "Switch sur texte",
+      "help": "Va vers la sortie dont le cas est ce texte (sans tenir compte des majuscules ; cas séparés par des virgules), ou « Par défaut ».",
+      "example": "Quand un round commence, « Switch sur texte » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "in": {
+          "label": "Sélection",
+          "help": "Sélection : du texte. Nécessite un câble."
+        }
+      },
+      "out": {
+        "default": {
+          "label": "Par défaut",
+          "help": "S'exécute quand aucun cas ne correspond."
+        }
+      },
+      "params": {
+        "cases": {
+          "label": "Cas",
+          "help": "Les cas, séparés par des virgules ; chacun a son propre pin de flux."
         }
       }
     },
     "flow~switch_enum": {
       "title": "Switch sur enum",
+      "help": "Va vers la sortie correspondant à la valeur de l'enum.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "in": {
+          "label": "Sélection",
+          "help": "Sélection : la valeur de l'enum. Nécessite un câble."
         }
       },
       "params": {
         "enum": {
+          "label": "Enum",
           "help": "À choisir parmi les éléments de ce mode."
         }
       }
     },
     "flow~if_valid": {
       "title": "Si valide",
+      "help": "Va vers « Valide » quand l'entité existe, sinon « Non valide ». N'importe quel handle d'entité fonctionne : un joueur ou un bot, un prop, une créature, un PNJ, un objet interactif, un composant, une entité ou une arme créée (l'« Entité » d'un nœud d'apparition), une entité de la map. Une entité supprimée n'est pas valide.",
+      "example": "Quand un round commence, « Si valide » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "in": {
+          "label": "Objet",
+          "help": "Objet : une entité (un élément de la map). Facultatif."
+        }
+      },
+      "out": {
+        "valid": {
+          "label": "Valide",
+          "help": "S'exécute quand elle existe."
+        },
+        "invalid": {
+          "label": "Non valide",
+          "help": "S'exécute quand elle n'existe pas."
         }
       }
     },
     "timer~retrigger": {
       "title": "Délai redéclenchable",
+      "help": "Attend, puis continue ; du flux qui arrive de nouveau pendant l'attente relance l'attente.",
+      "more": "Comme « Délai », mais le relancer recommence l'attente : « Ensuite » s'exécute une fois que tout s'est calmé.",
+      "example": "Quand un round commence, « Délai redéclenchable » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9653,6 +10783,7 @@
     },
     "timer~by_function": {
       "title": "Définir un timer par fonction",
+      "help": "Exécute une fonction (avec son propre graphe) après quelques secondes, encore et encore si « En boucle ». Ses entrées ne reçoivent rien (0, vide).",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9681,12 +10812,14 @@
           "help": "Un nombre de 0.1 à 3600. Un câble branché sur le pin du même nom est prioritaire."
         },
         "loop": {
+          "label": "En boucle",
           "help": "Activé ou désactivé."
         }
       }
     },
     "timer~by_event": {
       "title": "Définir un timer par événement",
+      "help": "Exécute un événement personnalisé (sans entrées) après quelques secondes, encore et encore si « En boucle ».",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9707,6 +10840,7 @@
       },
       "params": {
         "event": {
+          "label": "Événement personnalisé",
           "help": "À choisir parmi les éléments de ce mode."
         },
         "secs": {
@@ -9714,12 +10848,14 @@
           "help": "Un nombre de 0.1 à 3600. Un câble branché sur le pin du même nom est prioritaire."
         },
         "loop": {
+          "label": "En boucle",
           "help": "Activé ou désactivé."
         }
       }
     },
     "event~custom": {
       "title": "Événement personnalisé",
+      "help": "S'exécute quand quelque chose appelle cet événement personnalisé (« Appeler un événement personnalisé », « Définir un timer par événement », ou la map : une entité ls_event, ou un info_target nommé lsev_ suivi de son nom dans la map, quand il est déclenché). Ses entrées sont les siennes (« Mon mode », « Événements personnalisés »).",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
@@ -9727,12 +10863,14 @@
       },
       "params": {
         "event": {
+          "label": "Événement personnalisé",
           "help": "À choisir parmi les éléments de ce mode."
         }
       }
     },
     "event~call": {
       "title": "Appeler un événement personnalisé",
+      "help": "Exécute maintenant un événement personnalisé, avec ces valeurs (chaque nœud « Événement personnalisé » qui lui correspond, dans l'ordre des graphes).",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9745,12 +10883,15 @@
       },
       "params": {
         "event": {
+          "label": "Événement personnalisé",
           "help": "À choisir parmi les éléments de ce mode."
         }
       }
     },
     "creature~for_each": {
       "title": "Pour chaque créature",
+      "help": "Exécute « À chaque fois » une fois pour chaque créature en vie (d'un type, ou n'importe laquelle), puis « Ensuite ». Les alliées (tourelles) sont exclues. Toutes les créatures à chaque exécution : garde-le hors des flux exécutés à chaque frame.",
+      "example": "Quand un round commence, « Pour chaque créature » s'exécute et son résultat est affiché.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9772,42 +10913,75 @@
       },
       "params": {
         "type": {
+          "label": "Type (vide : n'importe lequel)",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         }
       }
     },
     "creature~of_type": {
       "title": "Créatures du type",
+      "help": "Toutes les créatures en vie d'un type (vide : n'importe lequel), sous forme de tableau. Les parcourt toutes à chaque fois : garde le résultat dans une variable plutôt que dans une boucle.",
+      "out": {
+        "out": {
+          "label": "Créatures",
+          "help": "Créatures : une liste d'entités (des éléments de la map)."
+        }
+      },
       "params": {
         "type": {
+          "label": "Type (vide : n'importe lequel)",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         }
       }
     },
     "creature~nearest": {
       "title": "Créature la plus proche",
+      "help": "La créature vivante la plus proche d'un point ou d'une entité (un joueur, une porte), d'un type ou n'importe laquelle ; personne s'il n'y en a pas.",
+      "example": "Quand un round commence, « Créature la plus proche » est lu et affiché dans la console du serveur.",
+      "in": {
+        "pos": {
+          "label": "Vers le point",
+          "help": "Vers le point : une position ou une direction (X, Y, Z). Facultatif."
+        },
+        "to": {
+          "label": "Vers l'entité",
+          "help": "Vers l'entité : une entité (un élément de la map). Facultatif."
+        }
+      },
       "out": {
         "out": {
+          "label": "Créature",
           "help": "Créature : une entité (un élément de la map)."
         }
       },
       "params": {
         "type": {
+          "label": "Type (vide : n'importe lequel)",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         }
       }
     },
     "creature~type": {
       "title": "Type de créature",
+      "help": "Le type d'une créature (zombie, runner...) ; vide pour tout le reste.",
+      "example": "Quand un round commence, « Type de créature » est lu et affiché dans la console du serveur.",
       "in": {
         "creature": {
           "label": "Créature",
           "help": "Créature : une entité (un élément de la map). Nécessite un câble."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Type",
+          "help": "Type : du texte."
+        }
       }
     },
     "creature~idle_for": {
       "title": "Immobile depuis",
+      "help": "Les secondes depuis lesquelles une créature est immobile (bougé de moins de 32 unités). Compté une fois par seconde.",
+      "example": "Quand un round commence, « Immobile depuis » est lu et affiché dans la console du serveur.",
       "in": {
         "creature": {
           "label": "Créature",
@@ -9823,15 +10997,29 @@
     },
     "creature~can_see": {
       "title": "Peut voir ?",
+      "help": "Y a-t-il une ligne dégagée entre les yeux de la créature et un joueur ou une entité ?",
+      "example": "Quand un round commence, « Peut voir ? » est lu et affiché dans la console du serveur.",
       "in": {
         "creature": {
           "label": "Créature",
           "help": "Créature : une entité (un élément de la map). Nécessite un câble."
+        },
+        "what": {
+          "label": "Joueur ou entité",
+          "help": "Joueur ou entité : une entité (un élément de la map). Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Voit",
+          "help": "Voit : oui ou non."
         }
       }
     },
     "creature~go_to": {
       "title": "Créature : aller à",
+      "help": "Envoie une créature vers un endroit : une entité branchée (un joueur, l'entité d'un marqueur), un point, ou l'entité qui porte ce nom. « Ensuite » : Garder la position (elle reste et combat sur place) ou Reprendre la chasse (elle se remet à chasser une fois arrivée).",
+      "example": "Quand un round commence, « Créature : aller à » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9839,6 +11027,14 @@
         "creature": {
           "label": "Créature",
           "help": "Créature : une entité (un élément de la map). Nécessite un câble."
+        },
+        "to": {
+          "label": "Vers l'entité",
+          "help": "Vers l'entité : une entité (un élément de la map). Facultatif."
+        },
+        "pos": {
+          "label": "Vers le point",
+          "help": "Vers le point : une position ou une direction (X, Y, Z). Facultatif."
         }
       },
       "out": {
@@ -9852,12 +11048,19 @@
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         },
         "then": {
-          "label": "Ensuite"
+          "label": "Ensuite",
+          "help": "Au choix : Garder la position, Reprendre la chasse.",
+          "choices": {
+            "guard": "Garder la position",
+            "resume": "Reprendre la chasse"
+          }
         }
       }
     },
     "creature~attack": {
       "title": "Créature : attaquer",
+      "help": "Fait poursuivre un joueur ou une entité (une porte, une tourelle) par une créature jusqu'à ce qu'il ou elle disparaisse.",
+      "example": "Quand un round commence, « Créature : attaquer » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9879,6 +11082,8 @@
     },
     "creature~hold": {
       "title": "Créature : rester sur place",
+      "help": "Fait rester une créature là où elle est (elle garde l'endroit : elle combat quand même ce qui s'approche, puis revient) jusqu'à « Créature : reprendre son IA » ou « Créature : aller à ».",
+      "example": "Quand un round commence, « Créature : rester sur place » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9896,6 +11101,8 @@
     },
     "creature~resume": {
       "title": "Créature : reprendre son IA",
+      "help": "Rend une créature à sa propre IA : ce que son type fait de lui-même (errer, patrouiller, garder ou chasser), son point d'apparition comme base, aucune cible imposée. Avec un cerveau des bots plus ancien, elle chasse à la place.",
+      "example": "Quand un round commence, « Créature : reprendre son IA » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9913,6 +11120,8 @@
     },
     "creature~state": {
       "title": "État de la créature",
+      "help": "Ce que fait une créature en ce moment : 1 inactive, 2 errance, 3 patrouille, 4 garde, 5 poursuite, 6 fuite, 7 attaque, 8 recherche, 9 morte (0 : pas une créature). « Nom » donne le mot (idle ... dead). Nécessite un cerveau des bots avec le contrôle des créatures 2 (ls_creature_ver 2) ; le mode le signale dans le log du serveur quand il est plus ancien.",
+      "example": "Quand un round commence, « État de la créature » est lu et affiché dans la console du serveur.",
       "in": {
         "creature": {
           "label": "Créature",
@@ -9920,22 +11129,37 @@
         }
       },
       "out": {
+        "state": {
+          "label": "État",
+          "help": "État : un nombre."
+        },
         "name": {
-          "label": "Nom"
+          "label": "Nom",
+          "help": "Nom : du texte."
         }
       }
     },
     "creature~target": {
       "title": "Cible de la créature",
+      "help": "Qui une créature poursuit en ce moment : un joueur ou une autre créature ; personne quand il n'y en a pas. Nécessite un cerveau des bots avec le contrôle des créatures 2 (ls_creature_ver 2) ; le mode le signale dans le log du serveur quand il est plus ancien.",
+      "example": "Quand un round commence, « Cible de la créature » est lu et affiché dans la console du serveur.",
       "in": {
         "creature": {
           "label": "Créature",
           "help": "Créature : une entité (un élément de la map). Nécessite un câble."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Cible",
+          "help": "Cible : une entité (un élément de la map)."
+        }
       }
     },
     "creature~set_speed": {
       "title": "Définir la vitesse de la créature",
+      "help": "Multiplie la vitesse de marche et de course normale d'une créature (0.2 à 3 ; 1 est la sienne) jusqu'à sa mort. La rage s'ajoute par-dessus. Nécessite un cerveau des bots avec le contrôle des créatures 2 (ls_creature_ver 2) ; le mode le signale dans le log du serveur quand il est plus ancien.",
+      "example": "Quand un round commence, « Définir la vitesse de la créature » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9953,10 +11177,18 @@
         "then": {
           "help": "Continue une fois terminé."
         }
+      },
+      "params": {
+        "mult": {
+          "label": "Multiplicateur de vitesse",
+          "help": "Un nombre de 0.2 à 3. Un câble branché sur le pin du même nom est prioritaire."
+        }
       }
     },
     "creature~set_tier": {
       "title": "Définir le palier de la créature",
+      "help": "Met une créature au palier 0 à 3 (2 : une carapace jaune, 3 : rouge-orange et un peu plus grande), comme la clé d'apparition tier ; sa vie garde la même proportion. Nécessite un cerveau des bots avec le contrôle des créatures 2 (ls_creature_ver 2) ; le mode le signale dans le log du serveur quand il est plus ancien.",
+      "example": "Quand un round commence, « Définir le palier de la créature » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9977,12 +11209,15 @@
       },
       "params": {
         "tier": {
-          "label": "Palier"
+          "label": "Palier",
+          "help": "Un nombre de 0 à 3. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "creature~flee_to": {
       "title": "Créature : fuir vers",
+      "help": "Fait fuir une créature vers un endroit (une entité branchée, un point, ou l'entité qui porte ce nom).",
+      "example": "Quand un round commence, « Créature : fuir vers » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -9990,6 +11225,14 @@
         "creature": {
           "label": "Créature",
           "help": "Créature : une entité (un élément de la map). Nécessite un câble."
+        },
+        "to": {
+          "label": "Vers l'entité",
+          "help": "Vers l'entité : une entité (un élément de la map). Facultatif."
+        },
+        "pos": {
+          "label": "Vers le point",
+          "help": "Vers le point : une position ou une direction (X, Y, Z). Facultatif."
         }
       },
       "out": {
@@ -10006,6 +11249,8 @@
     },
     "creature~set_health": {
       "title": "Définir la vie de la créature",
+      "help": "Définit la vie d'une créature (et sa vie max, pour qu'elle ne la dépasse pas).",
+      "example": "Quand un round commence, « Définir la vie de la créature » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -10026,12 +11271,15 @@
       },
       "params": {
         "hp": {
-          "label": "Vie"
+          "label": "Vie",
+          "help": "Un nombre de 1 à 100000. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "creature~remove": {
       "title": "Supprimer la créature",
+      "help": "Retire une créature. Tuer : elle meurt (« Créature tuée » s'exécute, les vagues la comptent ; personne n'est payé). Retirer discrètement : elle disparaît, rien ne s'exécute.",
+      "example": "Quand un round commence, « Supprimer la créature » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -10045,10 +11293,22 @@
         "then": {
           "help": "Continue une fois terminé."
         }
+      },
+      "params": {
+        "how": {
+          "label": "Comment",
+          "help": "Au choix : Tuer (compte comme une mort), Retirer discrètement.",
+          "choices": {
+            "kill": "Tuer (compte comme une mort)",
+            "remove": "Retirer discrètement"
+          }
+        }
       }
     },
     "creature~on_idle": {
       "title": "Créature immobile",
+      "help": "S'exécute quand une créature est restée immobile ce nombre de secondes (et, si demandé, ne voit aucun joueur) : envoie-la ailleurs avec « Créature : aller à ». S'exécute de nouveau après autant de secondes si elle est toujours bloquée.",
+      "example": "« Créature immobile » affiche dans la console du serveur ce qu'il renvoie.",
       "out": {
         "then": {
           "help": "Continue une fois terminé."
@@ -10056,22 +11316,41 @@
         "creature": {
           "label": "Créature",
           "help": "Créature : une entité (un élément de la map)."
+        },
+        "secs": {
+          "label": "Immobile depuis",
+          "help": "Immobile depuis : un nombre."
         }
       },
       "params": {
         "secs": {
-          "label": "Secondes"
+          "label": "Secondes",
+          "help": "Un nombre de 2 à 600."
         },
         "unseen": {
+          "label": "Seulement quand aucun joueur n'est en vue",
           "help": "Activé ou désactivé."
         }
       }
     },
     "table~get_row": {
       "title": "Obtenir une ligne",
+      "help": "Trouve la ligne dont la clé est celle-ci (la colonne clé de la table) et donne chacune de ses cellules. « Trouvé » vaut Non quand aucune ligne n'a cette clé (les cellules valent alors 0, Non ou vide).",
+      "more": "Les tables de données (« Mon mode > Tables de données ») sont des grilles de valeurs que tu tapes ou colles depuis un tableur : une liste d'armes, des prix, des vagues. « Obtenir une ligne » trouve la ligne dont la colonne clé a cette valeur et donne chacune de ses cellules sous forme de pin.",
+      "in": {
+        "key": {
+          "label": "Clé",
+          "help": "La valeur à chercher dans la colonne clé."
+        }
+      },
       "out": {
         "found": {
-          "label": "Trouvé"
+          "label": "Trouvé",
+          "help": "Oui quand une ligne a cette clé."
+        },
+        "row": {
+          "label": "Ligne",
+          "help": "Le numéro de la ligne (à partir de 0), ou -1 quand aucune n'a la clé."
         }
       },
       "params": {
@@ -10083,9 +11362,18 @@
     },
     "table~get_cell": {
       "title": "Obtenir une cellule",
+      "help": "Une cellule : une colonne d'une ligne (les lignes se comptent à partir de 0). Au-delà de la fin : 0, Non ou vide.",
+      "more": "Lit une cellule. Les lignes se comptent à partir de 0, donc la première ligne est 0 ; une ligne au-delà de la fin donne 0, Non ou un texte vide.",
+      "in": {
+        "row": {
+          "label": "Ligne",
+          "help": "Ligne : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        }
+      },
       "out": {
         "out": {
-          "label": "Valeur"
+          "label": "Valeur",
+          "help": "La valeur."
         }
       },
       "params": {
@@ -10094,15 +11382,20 @@
           "help": "À choisir parmi les éléments de ce mode."
         },
         "column": {
+          "label": "Colonne",
           "help": "À choisir parmi les éléments de ce mode."
         },
         "row": {
+          "label": "Ligne",
           "help": "Un nombre de 0 à 255. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "table~for_each": {
       "title": "Pour chaque ligne",
+      "help": "Exécute « À chaque fois » une fois pour chaque ligne de la table, dans l'ordre, avec les cellules de cette ligne ; puis « Ensuite ».",
+      "more": "Exécute « À chaque fois » pour chaque ligne dans l'ordre, avec les cellules de la ligne sous forme de pins (et « Ligne », son numéro). « Ensuite » s'exécute une fois après la dernière.",
+      "cost": "Une table a 256 lignes au plus, et en lire une ne coûte presque rien : le plugin garde les tables sous forme de listes fixes.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -10112,6 +11405,14 @@
         "each": {
           "label": "À chaque fois",
           "help": "S'exécute une fois pour chaque élément."
+        },
+        "row": {
+          "label": "Ligne",
+          "help": "Ligne : un nombre."
+        },
+        "key": {
+          "label": "Clé",
+          "help": "Clé : n'importe quelle valeur."
         },
         "then": {
           "label": "Ensuite",
@@ -10127,9 +11428,18 @@
     },
     "table~find": {
       "title": "Chercher des lignes",
+      "help": "Les lignes (en numéros de ligne) où une colonne a cette valeur, dans l'ordre. Utilise « Obtenir une cellule » sur chacune.",
+      "more": "Chaque ligne (en numéros de ligne, dans l'ordre) où la colonne choisie a cette valeur. Lis leurs cellules avec « Obtenir une cellule », ou parcours-les avec « Pour chaque ».",
       "in": {
         "value": {
-          "label": "Valeur"
+          "label": "Valeur",
+          "help": "La valeur. Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Lignes",
+          "help": "Les numéros des lignes correspondantes, sous forme de liste (dans l'ordre des lignes)."
         }
       },
       "params": {
@@ -10138,12 +11448,20 @@
           "help": "À choisir parmi les éléments de ce mode."
         },
         "column": {
+          "label": "Colonne",
           "help": "À choisir parmi les éléments de ce mode."
         }
       }
     },
     "table~count": {
       "title": "Nombre de lignes",
+      "help": "Combien de lignes a la table.",
+      "out": {
+        "out": {
+          "label": "Lignes",
+          "help": "Lignes : un nombre."
+        }
+      },
       "params": {
         "table": {
           "label": "Table",
@@ -10153,6 +11471,13 @@
     },
     "table~keys": {
       "title": "Clés des lignes",
+      "help": "Les clés de la table (sa colonne clé), dans l'ordre des lignes.",
+      "out": {
+        "out": {
+          "label": "Clés",
+          "help": "Les clés, sous forme de liste (dans l'ordre des lignes)."
+        }
+      },
       "params": {
         "table": {
           "label": "Table",
@@ -10162,25 +11487,74 @@
     },
     "timeline~play": {
       "title": "Timeline",
+      "help": "Joue une Timeline (« Mon mode », « Timelines ») : des valeurs qui changent avec le temps (un nombre, une position, une couleur) et des événements à des moments précis. « Mise à jour » s'exécute à chaque tick pendant la lecture ; « Terminé » à la fin. Dans une fonction avec une entrée Joueur, chaque joueur a la sienne. Double-clique pour modifier ses pistes.",
+      "more": "Chaque clé indique comment la piste va vers la suivante : Linéaire, Constante (un palier), Ease In, Ease Out, Ease In-Out, ou Personnalisée, où tu fais glisser les poignées de tangente de la clé pour façonner la courbe (Alt fait glisser un seul côté ; « Tangentes auto » les remet en place). Le plugin calcule les courbes avec quelques multiplications par tick, sans tables.",
+      "cost": "Une Timeline dans une fonction avec une entrée Joueur s'exécute une fois par joueur : jusqu'à 32 copies, chacune avec 20 ticks par seconde au « Tick » par défaut.",
       "in": {
         "exec": {
+          "label": "Lire",
           "help": "Exécute ce nœud."
+        },
+        "play_start": {
+          "label": "Lire depuis le début",
+          "help": "Exécute « Lire depuis le début »."
+        },
+        "stop": {
+          "label": "Arrêter",
+          "help": "Exécute « Arrêter »."
+        },
+        "reverse": {
+          "label": "Inverser",
+          "help": "Exécute « Inverser »."
+        },
+        "reverse_end": {
+          "label": "Inverser depuis la fin",
+          "help": "Exécute « Inverser depuis la fin »."
+        },
+        "set_time": {
+          "label": "Définir le nouveau temps",
+          "help": "Exécute « Définir le nouveau temps »."
+        },
+        "new_time": {
+          "label": "Nouveau temps",
+          "help": "Nouveau temps : un nombre."
+        }
+      },
+      "out": {
+        "update": {
+          "label": "Mise à jour",
+          "help": "S'exécute à chaque tick pendant la lecture."
+        },
+        "finished": {
+          "label": "Terminé",
+          "help": "S'exécute quand elle atteint la fin."
+        },
+        "forward": {
+          "label": "En avant",
+          "help": "En avant : oui ou non."
+        },
+        "time": {
+          "label": "Temps",
+          "help": "Temps : un nombre."
         }
       },
       "params": {
         "timeline": {
+          "label": "Timeline",
           "help": "À choisir parmi les éléments de ce mode."
         }
       }
     },
     "timer~clear": {
       "title": "Effacer le timer",
+      "help": "Arrête un timer : le « Timer » d'un « Délai », « Répéter », « Compte à rebours », « Définir un timer par fonction » ou « Définir un timer par événement ».",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
         },
         "handle": {
-          "label": "Timer"
+          "label": "Timer",
+          "help": "Le timer. Nécessite un câble."
         }
       },
       "out": {
@@ -10191,14 +11565,25 @@
     },
     "timer~is_active": {
       "title": "Timer actif ?",
+      "help": "Le timer attend-il de s'exécuter ?",
       "in": {
         "handle": {
-          "label": "Timer"
+          "label": "Timer",
+          "help": "Le timer. Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Actif",
+          "help": "Actif : oui ou non."
         }
       }
     },
     "debug~print": {
       "title": "Afficher du texte",
+      "help": "Affiche du texte (et une valeur branchée) dans la console du serveur et la sortie du Studio, et dans le chat si tu veux.",
+      "more": "Écrit une ligne dans la console du serveur (et dans le chat, quand « Aussi dans le chat » est activé). Pratique pendant la construction : le journal de l'essai montre ces lignes.",
+      "example": "Quand un round commence, « Afficher du texte » s'exécute.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
@@ -10219,18 +11604,22 @@
           "help": "Texte : lettres, chiffres, espaces et ponctuation simple."
         },
         "chat": {
+          "label": "Aussi dans le chat",
           "help": "Activé ou désactivé."
         }
       }
     },
     "logic~equal": {
       "title": "Égal",
+      "help": "Les deux valeurs sont-elles identiques (ou différentes) ?",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A : du type choisi dans « Contient ». Nécessite un câble."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B : du type choisi dans « Contient ». Nécessite un câble."
         }
       },
       "out": {
@@ -10240,61 +11629,113 @@
         }
       },
       "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
+        },
         "op": {
-          "label": "Est"
+          "label": "Est",
+          "help": "Au choix : égal, différent.",
+          "choices": {
+            "eq": "égal",
+            "ne": "différent"
+          }
         }
       }
     },
     "logic~select": {
       "title": "Sélectionner",
+      "help": "Prend A quand la condition est vraie, sinon B.",
       "in": {
+        "cond": {
+          "label": "Prendre A",
+          "help": "Prendre A : oui ou non. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        },
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A : du type choisi dans « Contient ». Facultatif."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B : du type choisi dans « Contient ». Facultatif."
         }
       },
       "out": {
         "out": {
-          "label": "Résultat"
+          "label": "Résultat",
+          "help": "Résultat : du type choisi dans « Contient »."
         }
       },
       "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
+        },
         "cond": {
+          "label": "Prendre A",
           "help": "Activé ou désactivé. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "cond~is_valid": {
-      "title": "Est valide ?"
-    },
-    "player~is_player": {
-      "title": "Est un joueur ?",
+      "title": "Est valide ?",
+      "help": "L'entité existe-t-elle ? N'importe quel handle d'entité fonctionne : un joueur ou un bot, un prop, une créature, un PNJ, un objet interactif, un composant, une entité ou une arme créée (l'« Entité » d'un nœud d'apparition), une entité de la map. Une entité supprimée n'est pas valide.",
+      "example": "Quand un round commence, « Est valide ? » est lu et affiché dans la console du serveur.",
       "in": {
         "in": {
-          "label": "Entité"
+          "label": "Objet",
+          "help": "Objet : une entité (un élément de la map). Facultatif."
         }
       },
       "out": {
         "out": {
-          "label": "Joueur"
+          "label": "Valide",
+          "help": "Valide : oui ou non."
+        }
+      }
+    },
+    "player~is_player": {
+      "title": "Est un joueur ?",
+      "help": "L'entité est-elle un joueur (ou un bot) dans la partie ?",
+      "example": "Quand un round commence, « Est un joueur ? » est lu et affiché dans la console du serveur.",
+      "in": {
+        "in": {
+          "label": "Entité",
+          "help": "L'entité. Facultatif."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Joueur",
+          "help": "Joueur : oui ou non."
         }
       }
     },
     "creature~is": {
       "title": "Est une créature ?",
+      "help": "L'entité est-elle une des créatures du cerveau des bots ?",
+      "example": "Quand un round commence, « Est une créature ? » est lu et affiché dans la console du serveur.",
       "in": {
         "in": {
-          "label": "Entité"
+          "label": "Entité",
+          "help": "L'entité. Facultatif."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Créature",
+          "help": "Créature : oui ou non."
         }
       }
     },
     "math~fn": {
       "title": "Fonction mathématique",
+      "help": "Valeur absolue, arrondi, racine carrée et plus ; « Tronquer » supprime la partie décimale vers zéro (-2.7 devient -2, là où « Arrondir à l'inférieur » donne -3).",
+      "example": "Quand un round commence, « Fonction mathématique » est lu et affiché dans la console du serveur.",
       "in": {
         "a": {
-          "label": "Entrée"
+          "label": "Entrée",
+          "help": "Entrée : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -10309,14 +11750,28 @@
           "help": "Un nombre de -100000 à 100000. Un câble branché sur le pin du même nom est prioritaire."
         },
         "op": {
-          "label": "Opération"
+          "label": "Opération",
+          "help": "Au choix : Valeur absolue (sans moins), Arrondir, Arrondir à l'inférieur, Arrondir au supérieur, Racine carrée, Opposé, Signe (-1, 0, 1), Tronquer (vers zéro).",
+          "choices": {
+            "abs": "Valeur absolue (sans moins)",
+            "round": "Arrondir",
+            "floor": "Arrondir à l'inférieur",
+            "ceil": "Arrondir au supérieur",
+            "sqrt": "Racine carrée",
+            "neg": "Opposé",
+            "sign": "Signe (-1, 0, 1)",
+            "trunc": "Tronquer (vers zéro)"
+          }
         }
       }
     },
     "math~clamp": {
       "title": "Borner",
+      "help": "Garde un nombre entre « Min » et « Max ».",
+      "example": "Quand un round commence, « Borner » est lu et affiché dans la console du serveur.",
       "in": {
         "a": {
+          "label": "Valeur",
           "help": "Valeur : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         },
         "min": {
@@ -10336,6 +11791,7 @@
       },
       "params": {
         "a": {
+          "label": "Valeur",
           "help": "Un nombre de -100000 à 100000. Un câble branché sur le pin du même nom est prioritaire."
         },
         "min": {
@@ -10350,6 +11806,8 @@
     },
     "math~lerp": {
       "title": "Interpoler (lerp)",
+      "help": "Un nombre entre A et B : « Alpha » 0 donne A, 1 donne B, 0.5 à mi-chemin.",
+      "example": "Quand un round commence, « Interpoler (lerp) » est lu et affiché dans la console du serveur.",
       "in": {
         "a": {
           "label": "A",
@@ -10358,6 +11816,10 @@
         "b": {
           "label": "B",
           "help": "B : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        },
+        "alpha": {
+          "label": "Alpha",
+          "help": "Alpha : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -10374,12 +11836,22 @@
         "b": {
           "label": "B",
           "help": "Un nombre de -100000 à 100000. Un câble branché sur le pin du même nom est prioritaire."
+        },
+        "alpha": {
+          "label": "Alpha",
+          "help": "Un nombre de -100 à 100. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "math~in_range": {
       "title": "Dans l'intervalle ?",
+      "help": "Le nombre est-il compris entre « Min » et « Max » ?",
+      "example": "Quand un round commence, « Dans l'intervalle ? » est lu et affiché dans la console du serveur.",
       "in": {
+        "a": {
+          "label": "Valeur",
+          "help": "Valeur : un nombre. Nécessite un câble."
+        },
         "min": {
           "label": "Min",
           "help": "Min : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
@@ -10387,6 +11859,12 @@
         "max": {
           "label": "Max",
           "help": "Max : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Dans l'intervalle",
+          "help": "Dans l'intervalle : oui ou non."
         }
       },
       "params": {
@@ -10402,29 +11880,56 @@
     },
     "math~number": {
       "title": "Nombre",
+      "help": "Un nombre.",
+      "example": "Quand un round commence, « Nombre » est lu et affiché dans la console du serveur.",
       "out": {
         "out": {
           "label": "Nombre",
           "help": "Le nombre."
         }
+      },
+      "params": {
+        "value": {
+          "label": "Nombre",
+          "help": "Un nombre de -100000 à 100000."
+        }
       }
     },
     "text~literal": {
       "title": "Texte",
+      "help": "Du texte.",
+      "example": "Quand un round commence, « Texte » est lu et affiché dans la console du serveur.",
+      "out": {
+        "out": {
+          "label": "Texte",
+          "help": "Le texte."
+        }
+      },
       "params": {
         "value": {
+          "label": "Texte",
           "help": "Texte : lettres, chiffres, espaces et ponctuation simple."
         }
       }
     },
     "text~append": {
       "title": "Concaténer",
+      "help": "B collé juste après A (ajoute une espace dans B si tu en veux une).",
+      "example": "Quand un round commence, « Concaténer » est lu et affiché dans la console du serveur.",
       "in": {
         "a": {
-          "label": "A"
+          "label": "A",
+          "help": "A : du texte. Laisse vide pour utiliser la valeur réglée sur le nœud."
         },
         "b": {
-          "label": "B"
+          "label": "B",
+          "help": "B : du texte. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Texte",
+          "help": "Le texte."
         }
       },
       "params": {
@@ -10440,6 +11945,12 @@
     },
     "text~format": {
       "title": "Formater le texte",
+      "out": {
+        "out": {
+          "label": "Texte",
+          "help": "Le texte."
+        }
+      },
       "params": {
         "text": {
           "help": "Texte : lettres, chiffres, espaces et ponctuation simple."
@@ -10485,11 +11996,31 @@
       }
     },
     "text~from": {
-      "title": "En texte"
+      "title": "En texte",
+      "in": {
+        "a": {
+          "label": "Valeur"
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Texte",
+          "help": "Le texte."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
+        }
+      }
     },
     "marker~find": {
       "title": "Chercher un marqueur",
       "out": {
+        "out": {
+          "label": "Marqueur"
+        },
         "pos": {
           "label": "Position",
           "help": "La position."
@@ -10501,6 +12032,7 @@
       },
       "params": {
         "marker": {
+          "label": "Marqueur",
           "help": "À choisir parmi les éléments de ce mode."
         }
       }
@@ -10515,6 +12047,7 @@
       },
       "params": {
         "marker": {
+          "label": "Marqueur",
           "help": "À choisir parmi les éléments de ce mode."
         }
       }
@@ -10533,6 +12066,7 @@
       },
       "params": {
         "key": {
+          "label": "Clé",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         }
       }
@@ -10556,6 +12090,7 @@
       },
       "params": {
         "marker": {
+          "label": "Marqueur",
           "help": "À choisir parmi les éléments de ce mode."
         }
       }
@@ -10637,8 +12172,12 @@
     "vec~direction": {
       "title": "Direction",
       "in": {
+        "from": {
+          "help": "De : une position ou une direction (X, Y, Z). Nécessite un câble."
+        },
         "to": {
-          "label": "Vers"
+          "label": "Vers",
+          "help": "À : une position ou une direction (X, Y, Z). Nécessite un câble."
         }
       },
       "out": {
@@ -10733,7 +12272,11 @@
     "ent~direction": {
       "title": "Direction vers",
       "in": {
+        "a": {
+          "label": "De"
+        },
         "b": {
+          "label": "À",
           "help": "Vers : une entité (un élément de la map). Facultatif."
         }
       },
@@ -10842,6 +12385,7 @@
       },
       "params": {
         "enum": {
+          "label": "Enum",
           "help": "À choisir parmi les éléments de ce mode."
         },
         "value": {
@@ -10860,12 +12404,19 @@
       },
       "params": {
         "enum": {
+          "label": "Enum",
           "help": "À choisir parmi les éléments de ce mode."
         }
       }
     },
     "array~make": {
-      "title": "Créer un tableau"
+      "title": "Créer un tableau",
+      "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
+        }
+      }
     },
     "array~players": {
       "title": "Tableau des joueurs",
@@ -10898,6 +12449,10 @@
         "exec": {
           "help": "Exécute ce nœud."
         },
+        "array": {
+          "label": "Tableau",
+          "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
+        },
         "item": {
           "label": "Objet"
         }
@@ -10907,7 +12462,14 @@
           "help": "Continue une fois terminé."
         },
         "index": {
-          "label": "Index"
+          "label": "Index",
+          "help": "Index : un nombre."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
         }
       }
     },
@@ -10916,6 +12478,10 @@
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "array": {
+          "label": "Tableau",
+          "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
         },
         "item": {
           "label": "Objet"
@@ -10927,6 +12493,10 @@
         }
       },
       "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
+        },
         "at": {
           "help": "Un nombre de 0 à 10000. Un câble branché sur le pin du même nom est prioritaire."
         }
@@ -10938,6 +12508,10 @@
         "exec": {
           "help": "Exécute ce nœud."
         },
+        "array": {
+          "label": "Tableau",
+          "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
+        },
         "item": {
           "label": "Objet"
         }
@@ -10946,6 +12520,12 @@
         "then": {
           "help": "Continue une fois terminé."
         }
+      },
+      "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
+        }
       }
     },
     "array~remove_index": {
@@ -10953,6 +12533,10 @@
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "array": {
+          "label": "Tableau",
+          "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
         }
       },
       "out": {
@@ -10961,6 +12545,10 @@
         }
       },
       "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
+        },
         "at": {
           "help": "Un nombre de 0 à 10000. Un câble branché sur le pin du même nom est prioritaire."
         }
@@ -10972,6 +12560,10 @@
         "exec": {
           "help": "Exécute ce nœud."
         },
+        "array": {
+          "label": "Tableau",
+          "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
+        },
         "item": {
           "label": "Objet"
         }
@@ -10982,6 +12574,10 @@
         }
       },
       "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
+        },
         "at": {
           "help": "Un nombre de 0 à 10000. Un câble branché sur le pin du même nom est prioritaire."
         }
@@ -10992,11 +12588,21 @@
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "array": {
+          "label": "Tableau",
+          "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
         }
       },
       "out": {
         "then": {
           "help": "Continue une fois terminé."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
         }
       }
     },
@@ -11005,11 +12611,21 @@
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "array": {
+          "label": "Tableau",
+          "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
         }
       },
       "out": {
         "then": {
           "help": "Continue une fois terminé."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
         }
       }
     },
@@ -11018,6 +12634,10 @@
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "array": {
+          "label": "Tableau",
+          "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
         }
       },
       "out": {
@@ -11026,6 +12646,10 @@
         }
       },
       "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
+        },
         "order": {
           "label": "Ordre"
         }
@@ -11033,33 +12657,102 @@
     },
     "array~get": {
       "title": "Obtenir",
+      "in": {
+        "array": {
+          "label": "Tableau",
+          "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "help": "Élément : du type choisi dans « Contient »."
+        }
+      },
       "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
+        },
         "at": {
           "help": "Un nombre de 0 à 10000. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
     "array~length": {
-      "title": "Longueur"
+      "title": "Longueur",
+      "in": {
+        "array": {
+          "label": "Tableau",
+          "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
+        }
+      }
     },
     "array~contains": {
       "title": "Contient ?",
       "in": {
+        "array": {
+          "label": "Tableau",
+          "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
+        },
         "item": {
           "label": "Objet"
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
         }
       }
     },
     "array~find": {
       "title": "Chercher",
       "in": {
+        "array": {
+          "label": "Tableau",
+          "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
+        },
         "item": {
           "label": "Objet"
+        }
+      },
+      "out": {
+        "out": {
+          "help": "Index : un nombre."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
         }
       }
     },
     "array~random": {
-      "title": "Élément au hasard"
+      "title": "Élément au hasard",
+      "in": {
+        "array": {
+          "label": "Tableau",
+          "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "help": "Élément : du type choisi dans « Contient »."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
+        }
+      }
     },
     "map~add": {
       "title": "Map : ajouter",
@@ -11070,6 +12763,9 @@
         "map": {
           "label": "Map"
         },
+        "key": {
+          "label": "Clé"
+        },
         "value": {
           "label": "Valeur"
         }
@@ -11077,6 +12773,12 @@
       "out": {
         "then": {
           "help": "Continue une fois terminé."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
         }
       }
     },
@@ -11088,11 +12790,20 @@
         },
         "map": {
           "label": "Map"
+        },
+        "key": {
+          "label": "Clé"
         }
       },
       "out": {
         "then": {
           "help": "Continue une fois terminé."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
         }
       }
     },
@@ -11110,6 +12821,12 @@
         "then": {
           "help": "Continue une fois terminé."
         }
+      },
+      "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
+        }
       }
     },
     "map~find": {
@@ -11117,6 +12834,9 @@
       "in": {
         "map": {
           "label": "Map"
+        },
+        "key": {
+          "label": "Clé"
         }
       },
       "out": {
@@ -11127,6 +12847,12 @@
           "label": "Trouvé",
           "help": "Trouvé : oui ou non."
         }
+      },
+      "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
+        }
       }
     },
     "map~contains": {
@@ -11134,6 +12860,15 @@
       "in": {
         "map": {
           "label": "Map"
+        },
+        "key": {
+          "label": "Clé"
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
         }
       }
     },
@@ -11143,6 +12878,12 @@
         "map": {
           "label": "Map"
         }
+      },
+      "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
+        }
       }
     },
     "map~keys": {
@@ -11151,6 +12892,17 @@
         "map": {
           "label": "Map"
         }
+      },
+      "out": {
+        "out": {
+          "label": "Clés"
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
+        }
       }
     },
     "map~values": {
@@ -11158,6 +12910,12 @@
       "in": {
         "map": {
           "label": "Map"
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
         }
       }
     },
@@ -11360,6 +13118,9 @@
         }
       },
       "params": {
+        "tag": {
+          "label": "Étiquette"
+        },
         "reset": {
           "help": "Activé ou désactivé."
         }
@@ -11482,6 +13243,7 @@
       },
       "params": {
         "key": {
+          "label": "Clé",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         },
         "command": {
@@ -11704,8 +13466,15 @@
           "help": "Le joueur. Nécessite un câble."
         }
       },
+      "out": {
+        "out": {
+          "label": "Texte",
+          "help": "Le texte."
+        }
+      },
       "params": {
         "key": {
+          "label": "Nom",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         }
       }
@@ -11732,6 +13501,7 @@
       },
       "params": {
         "key": {
+          "label": "Nom",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         },
         "text": {
@@ -11752,6 +13522,7 @@
       },
       "params": {
         "key": {
+          "label": "Nom",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         }
       }
@@ -11763,6 +13534,7 @@
           "help": "Exécute ce nœud."
         },
         "value": {
+          "label": "Nombre",
           "help": "Le nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         },
         "text": {
@@ -11776,7 +13548,11 @@
       },
       "params": {
         "key": {
+          "label": "Nom",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
+        },
+        "value": {
+          "label": "Nombre"
         }
       }
     },
@@ -11825,6 +13601,9 @@
           "label": "Position",
           "help": "La position."
         },
+        "angles": {
+          "label": "Angles"
+        },
         "found": {
           "label": "Trouvé"
         }
@@ -11847,6 +13626,9 @@
         "pos": {
           "label": "Position",
           "help": "La position."
+        },
+        "angles": {
+          "label": "Angles"
         },
         "found": {
           "label": "Trouvé"
@@ -12122,10 +13904,12 @@
           "help": "Monde touché : oui ou non."
         },
         "weapon": {
-          "label": "Arme"
+          "label": "Arme",
+          "help": "Arme : du texte."
         },
         "hitgroup": {
-          "label": "Touché où"
+          "label": "Touché où",
+          "help": "Touché où : du texte."
         }
       }
     },
@@ -12151,13 +13935,24 @@
       },
       "params": {
         "tag": {
+          "label": "Étiquette",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         },
         "radius": {
           "label": "Rayon"
         },
+        "strength": {
+          "label": "Force",
+          "help": "Un nombre de 1 à 10."
+        },
         "secs": {
           "help": "Un nombre de 0 à 3600."
+        },
+        "team": {
+          "choices": {
+            "t": "Bots terroristes",
+            "ct": "Bots antiterroristes"
+          }
         }
       }
     },
@@ -12175,6 +13970,7 @@
       },
       "params": {
         "tag": {
+          "label": "Étiquette",
           "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
         }
       }
@@ -12249,7 +14045,8 @@
       },
       "out": {
         "value": {
-          "label": "Valeur"
+          "label": "Valeur",
+          "help": "Valeur : un nombre."
         },
         "color": {
           "label": "Couleur"
@@ -12284,12 +14081,15 @@
           "label": "Valeur"
         },
         "r": {
+          "label": "Rouge",
           "help": "Un nombre de 0 à 255."
         },
         "g": {
+          "label": "Vert",
           "help": "Un nombre de 0 à 255."
         },
         "b": {
+          "label": "Bleu",
           "help": "Un nombre de 0 à 255."
         }
       }
@@ -12316,12 +14116,15 @@
           "help": "Texte : lettres, chiffres, espaces et ponctuation simple."
         },
         "r": {
+          "label": "Rouge",
           "help": "Un nombre de 0 à 255."
         },
         "g": {
+          "label": "Vert",
           "help": "Un nombre de 0 à 255."
         },
         "b": {
+          "label": "Bleu",
           "help": "Un nombre de 0 à 255."
         },
         "seconds": {
@@ -12347,6 +14150,7 @@
       },
       "params": {
         "tag": {
+          "label": "Étiquette",
           "help": "Texte : lettres, chiffres, espaces et ponctuation simple."
         },
         "text": {
@@ -12390,9 +14194,16 @@
         "exec": {
           "help": "Exécute ce nœud."
         },
+        "target": {
+          "label": "Joueur ou entité",
+          "help": "Joueur ou entité : une entité (un élément de la map). Nécessite un câble."
+        },
         "dir": {
           "label": "Direction",
           "help": "Direction : une position ou une direction (X, Y, Z). Facultatif."
+        },
+        "strength": {
+          "label": "Force"
         }
       },
       "out": {
@@ -12401,8 +14212,14 @@
         }
       },
       "params": {
+        "strength": {
+          "label": "Force"
+        },
         "lift": {
           "help": "Un nombre de 0 à 1000."
+        },
+        "how": {
+          "label": "Comment"
         }
       }
     },
@@ -12635,7 +14452,8 @@
       "title": "Type de map",
       "out": {
         "type": {
-          "label": "Type"
+          "label": "Type",
+          "help": "Type : du texte."
         }
       }
     },
@@ -12720,7 +14538,11 @@
       },
       "params": {
         "zone": {
-          "label": "Zone"
+          "label": "Zone",
+          "choices": {
+            "escape": "Zone d'évasion",
+            "vip": "Zone de sécurité VIP"
+          }
         }
       }
     },
@@ -12737,7 +14559,11 @@
       },
       "params": {
         "zone": {
-          "label": "Zone"
+          "label": "Zone",
+          "choices": {
+            "escape": "Zone d'évasion",
+            "vip": "Zone de sécurité VIP"
+          }
         }
       }
     },
@@ -12754,7 +14580,11 @@
       },
       "params": {
         "zone": {
-          "label": "Zone"
+          "label": "Zone",
+          "choices": {
+            "escape": "Zone d'évasion",
+            "vip": "Zone de sécurité VIP"
+          }
         }
       }
     },
@@ -12794,6 +14624,10 @@
         "npc": {
           "label": "PNJ",
           "help": "PNJ : une entité (un élément de la map). Nécessite un câble."
+        },
+        "to": {
+          "label": "Vers l'entité",
+          "help": "Vers l'entité : une entité (un élément de la map). Facultatif."
         }
       },
       "out": {
@@ -12828,6 +14662,10 @@
       "out": {
         "then": {
           "help": "Continue une fois terminé."
+        },
+        "finished": {
+          "label": "Terminé",
+          "help": "S'exécute quand elle atteint la fin."
         },
         "failed": {
           "label": "Échec",
@@ -13041,6 +14879,12 @@
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "a": {
+          "label": "De"
+        },
+        "b": {
+          "label": "À"
         }
       },
       "out": {
@@ -13051,6 +14895,7 @@
       "params": {
         "colour": {
           "label": "Couleur",
+          "help": "Au choix : Rouge, Vert, Bleu, Blanc, Or.",
           "choices": {
             "red": "Rouge",
             "green": "Vert",
@@ -13060,7 +14905,14 @@
           }
         },
         "secs": {
-          "label": "Secondes"
+          "label": "Secondes",
+          "help": "Un nombre de 0.1 à 25."
+        },
+        "width": {
+          "label": "Largeur"
+        },
+        "noise": {
+          "help": "Un nombre de 0 à 100."
         }
       }
     },
@@ -13085,9 +14937,17 @@
           "label": "Action"
         },
         "sprite": {
+          "label": "Sprite",
           "help": "À choisir parmi les éléments de ce mode."
         },
+        "secs": {
+          "help": "Un nombre de 0 à 600."
+        },
+        "height": {
+          "label": "Hauteur au-dessus"
+        },
         "who": {
+          "label": "Vu par",
           "choices": {
             "all": "Tout le monde",
             "t": "Terroristes",
@@ -13118,7 +14978,12 @@
       },
       "params": {
         "sprite": {
+          "label": "Sprite",
           "help": "À choisir parmi les éléments de ce mode."
+        },
+        "scale": {
+          "label": "Taille",
+          "help": "Un nombre de 0.1 à 25."
         },
         "bright": {
           "help": "Un nombre de 0 à 255."
@@ -13131,8 +14996,12 @@
         "exec": {
           "help": "Exécute ce nœud."
         },
+        "from": {
+          "help": "De : une position ou une direction (X, Y, Z). Nécessite un câble."
+        },
         "to": {
-          "label": "Vers"
+          "label": "Vers",
+          "help": "À : une position ou une direction (X, Y, Z). Nécessite un câble."
         }
       },
       "out": {
@@ -13166,6 +15035,7 @@
           "label": "Action"
         },
         "who": {
+          "label": "Vu par",
           "choices": {
             "all": "Tout le monde",
             "t": "Terroristes",
@@ -13224,12 +15094,15 @@
       },
       "params": {
         "r": {
+          "label": "Rouge",
           "help": "Un nombre de 0 à 255."
         },
         "g": {
+          "label": "Vert",
           "help": "Un nombre de 0 à 255."
         },
         "b": {
+          "label": "Bleu",
           "help": "Un nombre de 0 à 255."
         }
       }
@@ -13259,12 +15132,15 @@
       },
       "params": {
         "r": {
+          "label": "Rouge",
           "help": "Un nombre de 0 à 255."
         },
         "g": {
+          "label": "Vert",
           "help": "Un nombre de 0 à 255."
         },
         "b": {
+          "label": "Bleu",
           "help": "Un nombre de 0 à 255."
         },
         "radius": {
@@ -13282,6 +15158,13 @@
       "out": {
         "then": {
           "help": "Continue une fois terminé."
+        }
+      },
+      "params": {
+        "decal": {
+          "choices": {
+            "blood": "Sang"
+          }
         }
       }
     },
@@ -13351,6 +15234,9 @@
         },
         "life": {
           "help": "Secondes : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        },
+        "width": {
+          "label": "Largeur"
         }
       },
       "out": {
@@ -13360,16 +15246,22 @@
       },
       "params": {
         "r": {
+          "label": "Rouge",
           "help": "Un nombre de 0 à 255."
         },
         "g": {
+          "label": "Vert",
           "help": "Un nombre de 0 à 255."
         },
         "b": {
+          "label": "Bleu",
           "help": "Un nombre de 0 à 255."
         },
         "radius": {
           "label": "Rayon"
+        },
+        "width": {
+          "label": "Largeur"
         }
       }
     },
@@ -13384,7 +15276,8 @@
           "help": "Le joueur. Facultatif."
         },
         "sound": {
-          "label": "Son"
+          "label": "Son",
+          "help": "Le son. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -13421,7 +15314,8 @@
           "help": "À la position : une position ou une direction (X, Y, Z). Facultatif."
         },
         "sound": {
-          "label": "Son"
+          "label": "Son",
+          "help": "Le son. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -13448,7 +15342,8 @@
           "help": "Exécute ce nœud."
         },
         "sound": {
-          "label": "Son"
+          "label": "Son",
+          "help": "Le son. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -13479,7 +15374,8 @@
           "help": "À la position : une position ou une direction (X, Y, Z). Facultatif."
         },
         "sound": {
-          "label": "Son"
+          "label": "Son",
+          "help": "Le son. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
@@ -13506,7 +15402,8 @@
           "help": "Exécute ce nœud."
         },
         "ent": {
-          "label": "Entité"
+          "label": "Entité",
+          "help": "L'entité. Facultatif."
         },
         "player": {
           "label": "Joueur",
@@ -13884,10 +15781,18 @@
       },
       "out": {
         "index": {
-          "label": "Index"
+          "label": "Index",
+          "help": "Index : un nombre."
         },
         "item": {
-          "label": "Objet"
+          "label": "Objet",
+          "help": "Élément : du type choisi dans « Contient »."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
         }
       }
     },
@@ -13895,6 +15800,7 @@
       "title": "Remapper une plage",
       "in": {
         "a": {
+          "label": "Valeur",
           "help": "Valeur : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
@@ -13906,6 +15812,7 @@
       },
       "params": {
         "a": {
+          "label": "Valeur",
           "help": "Un nombre de -100000 à 100000. Un câble branché sur le pin du même nom est prioritaire."
         },
         "in_min": {
@@ -14018,6 +15925,12 @@
           "help": "Le texte. Nécessite un câble."
         }
       },
+      "out": {
+        "out": {
+          "label": "Texte",
+          "help": "Le texte."
+        }
+      },
       "params": {
         "find": {
           "help": "Texte : lettres, chiffres, espaces et ponctuation simple. Un câble branché sur le pin du même nom est prioritaire."
@@ -14034,6 +15947,12 @@
           "label": "Texte",
           "help": "Le texte. Nécessite un câble."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Texte",
+          "help": "Le texte."
+        }
       }
     },
     "text~upper": {
@@ -14042,6 +15961,12 @@
         "a": {
           "label": "Texte",
           "help": "Le texte. Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Texte",
+          "help": "Le texte."
         }
       }
     },
@@ -14052,6 +15977,12 @@
           "label": "Texte",
           "help": "Le texte. Nécessite un câble."
         }
+      },
+      "out": {
+        "out": {
+          "label": "Texte",
+          "help": "Le texte."
+        }
       }
     },
     "text~trim": {
@@ -14060,6 +15991,12 @@
         "a": {
           "label": "Texte",
           "help": "Le texte. Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Texte",
+          "help": "Le texte."
         }
       }
     },
@@ -14093,6 +16030,12 @@
     },
     "text~join": {
       "title": "Joindre le tableau",
+      "out": {
+        "out": {
+          "label": "Texte",
+          "help": "Le texte."
+        }
+      },
       "params": {
         "sep": {
           "help": "Texte : lettres, chiffres, espaces et ponctuation simple. Un câble branché sur le pin du même nom est prioritaire."
@@ -14105,10 +16048,22 @@
         "secs": {
           "label": "Secondes"
         }
+      },
+      "out": {
+        "out": {
+          "label": "Texte",
+          "help": "Le texte."
+        }
       }
     },
     "text~format_number": {
       "title": "Formater un nombre",
+      "out": {
+        "out": {
+          "label": "Texte",
+          "help": "Le texte."
+        }
+      },
       "params": {
         "decimals": {
           "help": "Un nombre de 0 à 4."
@@ -14125,7 +16080,8 @@
       "title": "Minimum du tableau",
       "out": {
         "index": {
-          "label": "Index"
+          "label": "Index",
+          "help": "Index : un nombre."
         }
       }
     },
@@ -14137,7 +16093,8 @@
           "help": "Max : un nombre."
         },
         "index": {
-          "label": "Index"
+          "label": "Index",
+          "help": "Index : un nombre."
         }
       }
     },
@@ -14149,21 +16106,45 @@
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "array": {
+          "label": "Tableau",
+          "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
         }
       },
       "out": {
         "then": {
           "help": "Continue une fois terminé."
         }
+      },
+      "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
+        }
       }
     },
     "array~slice": {
       "title": "Tranche",
+      "in": {
+        "array": {
+          "label": "Tableau",
+          "help": "Tableau : une liste du type choisi dans « Contient ». Nécessite un câble."
+        },
+        "count": {
+          "label": "Nombre"
+        }
+      },
       "params": {
+        "of": {
+          "label": "Contient",
+          "help": "Le type de valeurs qu'il contient."
+        },
         "start": {
           "help": "Un nombre de 0 à 10000. Un câble branché sur le pin du même nom est prioritaire."
         },
         "count": {
+          "label": "Nombre",
           "help": "Un nombre de 0 à 10000. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
@@ -14220,11 +16201,21 @@
         },
         "b": {
           "label": "B"
+        },
+        "alpha": {
+          "label": "Alpha",
+          "help": "Alpha : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
         }
       },
       "out": {
         "out": {
           "label": "Résultat"
+        }
+      },
+      "params": {
+        "alpha": {
+          "label": "Alpha",
+          "help": "Un nombre de -100 à 100. Un câble branché sur le pin du même nom est prioritaire."
         }
       }
     },
@@ -14240,10 +16231,22 @@
       }
     },
     "rel~to_local": {
-      "title": "Vers l'espace local"
+      "title": "Vers l'espace local",
+      "in": {
+        "thing": {
+          "label": "Joueur ou entité",
+          "help": "Joueur ou entité : une entité (un élément de la map). Nécessite un câble."
+        }
+      }
     },
     "rel~to_world": {
-      "title": "Vers l'espace monde"
+      "title": "Vers l'espace monde",
+      "in": {
+        "thing": {
+          "label": "Joueur ou entité",
+          "help": "Joueur ou entité : une entité (un élément de la map). Nécessite un câble."
+        }
+      }
     },
     "rel~position_of": {
       "title": "Position relative",
@@ -14253,6 +16256,11 @@
         },
         "b": {
           "label": "B"
+        }
+      },
+      "out": {
+        "forward": {
+          "label": "En avant"
         }
       }
     },
@@ -14332,12 +16340,21 @@
     },
     "flow~multi_gate": {
       "title": "Multi-porte",
+      "more": "Jusqu'à 32 sorties : clique sur « + Ajouter un pin » sur le nœud (ou règle « Sorties » dans « Détails ») ; le moins à côté retire la dernière quand rien n'y est branché.",
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "reset": {
+          "label": "Réinitialiser",
+          "help": "Permet de l'exécuter de nouveau."
         }
       },
       "params": {
+        "count": {
+          "label": "Sorties",
+          "help": "Un nombre de 1 à 32."
+        },
         "random": {
           "help": "Activé ou désactivé."
         },
@@ -14352,6 +16369,10 @@
         "exec": {
           "help": "Exécute ce nœud."
         },
+        "reset": {
+          "label": "Réinitialiser",
+          "help": "Permet de l'exécuter de nouveau."
+        },
         "player": {
           "label": "Joueur",
           "help": "Le joueur. Nécessite un câble."
@@ -14359,6 +16380,7 @@
       },
       "out": {
         "then": {
+          "label": "Terminé",
           "help": "Continue une fois terminé."
         }
       }
@@ -14403,6 +16425,14 @@
       "in": {
         "exec": {
           "help": "Exécute ce nœud."
+        },
+        "a": {
+          "label": "De",
+          "help": "De : une position ou une direction (X, Y, Z). Nécessite un câble."
+        },
+        "b": {
+          "label": "À",
+          "help": "À : une position ou une direction (X, Y, Z). Nécessite un câble."
         }
       },
       "out": {
@@ -14581,7 +16611,15 @@
       },
       "out": {
         "ok": {
-          "label": "Réussite"
+          "label": "Réussite",
+          "help": "S'exécute quand c'en est un."
+        },
+        "fail": {
+          "label": "Échec",
+          "help": "S'exécute quand ce n'en est pas un."
+        },
+        "out": {
+          "label": "PNJ"
         }
       }
     },
@@ -14598,7 +16636,12 @@
       },
       "out": {
         "ok": {
-          "label": "Réussite"
+          "label": "Réussite",
+          "help": "S'exécute quand c'en est un."
+        },
+        "fail": {
+          "label": "Échec",
+          "help": "S'exécute quand ce n'en est pas un."
         }
       }
     },
@@ -14615,7 +16658,12 @@
       },
       "out": {
         "ok": {
-          "label": "Réussite"
+          "label": "Réussite",
+          "help": "S'exécute quand c'en est un."
+        },
+        "fail": {
+          "label": "Échec",
+          "help": "S'exécute quand ce n'en est pas un."
         }
       }
     },
@@ -14632,7 +16680,12 @@
       },
       "out": {
         "ok": {
-          "label": "Réussite"
+          "label": "Réussite",
+          "help": "S'exécute quand c'en est un."
+        },
+        "fail": {
+          "label": "Échec",
+          "help": "S'exécute quand ce n'en est pas un."
         }
       }
     },
@@ -14649,7 +16702,15 @@
       },
       "out": {
         "ok": {
-          "label": "Réussite"
+          "label": "Réussite",
+          "help": "S'exécute quand c'en est un."
+        },
+        "fail": {
+          "label": "Échec",
+          "help": "S'exécute quand ce n'en est pas un."
+        },
+        "out": {
+          "label": "Composant"
         }
       }
     },
@@ -14683,14 +16744,31 @@
     },
     "color~make": {
       "title": "Créer une couleur",
+      "in": {
+        "r": {
+          "label": "Rouge"
+        },
+        "g": {
+          "label": "Vert"
+        },
+        "b": {
+          "label": "Bleu"
+        },
+        "a": {
+          "help": "Alpha : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        }
+      },
       "params": {
         "r": {
+          "label": "Rouge",
           "help": "Un nombre de 0 à 255. Un câble branché sur le pin du même nom est prioritaire."
         },
         "g": {
+          "label": "Vert",
           "help": "Un nombre de 0 à 255. Un câble branché sur le pin du même nom est prioritaire."
         },
         "b": {
+          "label": "Bleu",
           "help": "Un nombre de 0 à 255. Un câble branché sur le pin du même nom est prioritaire."
         },
         "a": {
@@ -14699,7 +16777,18 @@
       }
     },
     "color~break": {
-      "title": "Décomposer la couleur"
+      "title": "Décomposer la couleur",
+      "out": {
+        "r": {
+          "label": "Rouge"
+        },
+        "g": {
+          "label": "Vert"
+        },
+        "b": {
+          "label": "Bleu"
+        }
+      }
     },
     "color~lerp": {
       "title": "Mélanger des couleurs",
@@ -14757,7 +16846,14 @@
       }
     },
     "asset~decal": {
-      "title": "Decal"
+      "title": "Decal",
+      "params": {
+        "decal": {
+          "choices": {
+            "blood": "Sang"
+          }
+        }
+      }
     }
   }
 }
