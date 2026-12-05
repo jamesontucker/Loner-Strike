@@ -1,0 +1,73 @@
+{
+  "post": {
+    "couldntReachTheApp": "เชื่อมต่อแอปไม่ได้"
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "ติดตามสถานะการคัดลอกไม่ได้แล้ว ดูแมพของเซิร์ฟว่ามีอะไรมาถึงแล้วบ้าง",
+    "copied": "คัดลอกแล้ว",
+    "couldntCopyThoseMaps": "คัดลอกแมพพวกนั้นไม่ได้",
+    "stopping": "กำลังหยุด…"
+  },
+  "copyProgress": {
+    "copyingMaps": "กำลังคัดลอกแมพ…",
+    "stop": "หยุด",
+    "mapsAlreadyCopiedStayOn": "แมพที่คัดลอกไปแล้วยังอยู่ในเซิร์ฟ"
+  },
+  "copyToServers": {
+    "copyToAServer": "คัดลอกแมพ {{map}} ไปเซิร์ฟเวอร์",
+    "theMapGoesWithWhat": "แมพจะไปพร้อมสิ่งที่ต้องใช้ (เท็กซ์เจอร์ ท้องฟ้า โมเดล เสียง ไฟล์ของบอท) ไฟล์ที่เซิร์ฟมีอยู่แล้วจะไม่เปลี่ยน",
+    "lookingAtYourServers": "กำลังดูเซิร์ฟเวอร์ของคุณ…",
+    "youHaveNoServersThat": "ยังไม่มีเซิร์ฟเวอร์ที่ตั้งค่าเสร็จ",
+    "servers": "เซิร์ฟเวอร์",
+    "hasIt": "มีแล้ว",
+    "notInYourGame": "ไม่มีในเกมของคุณ",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} เป็นแมพของ Condition Zero ปกติใช้บน CS 1.6 ได้ แต่ให้เช็กว่าโหลดได้",
+    "copy": "คัดลอก",
+    "close": "ปิด",
+    "copyToServers_other": "คัดลอกไป {{count}} เซิร์ฟเวอร์"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "กำลังคัดลอกแมพไปที่ {{name}}…",
+    "copyMapsFromYourGame": "คัดลอกแมพจากเกมของคุณ",
+    "mapsInYourGameThat": "แมพในเกมของคุณที่ {{name}} ยังไม่มี แต่ละแมพไปพร้อมสิ่งที่ต้องใช้ ไฟล์ที่เซิร์ฟมีอยู่แล้วจะไม่เปลี่ยน",
+    "lookingAtYourMaps": "กำลังดูแมพของคุณ…",
+    "hasEveryMapYourGame": "{{name}} มีทุกแมพที่เกมของคุณมีแล้ว",
+    "searchYourMaps": "ค้นหาแมพของคุณ",
+    "searchMaps": "ค้นหาแมพ",
+    "mapType": "ประเภทแมพ",
+    "selectAll": "เลือกทั้งหมด",
+    "clear": "ล้าง",
+    "noMapsPickedYet": "ยังไม่ได้เลือกแมพ",
+    "yourMaps": "แมพของคุณ",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "ไม่มีแมพที่ตรง",
+    "conditionZeroMapsUsuallyWork": "แมพ Condition Zero ปกติใช้บน CS 1.6 ได้ แต่ให้เช็กว่าโหลดได้",
+    "copy": "คัดลอก",
+    "copying": "กำลังคัดลอก…",
+    "close": "ปิด",
+    "pickedSize_other": "{{count}} แมพ, {{size}}",
+    "copyMaps_other": "คัดลอก {{count}} แมพ"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "ผู้เล่นจะดาวน์โหลดแต่ละแมพตอนเล่นครั้งแรก คอลเลกชันใหญ่จะโหลดช้าถ้าเซิร์ฟไม่มีดาวน์โหลดเร็ว (“โรเทชันและอื่นๆ > ดาวน์โหลดเร็ว”)"
+  },
+  "cats": {
+    "recentlyPlayed": "เล่นล่าสุด",
+    "bombDefusal": "กู้ระเบิด",
+    "hostageRescue": "ช่วยตัวประกัน",
+    "jailbreak": "Jailbreak",
+    "zombie": "ซอมบี้",
+    "racing": "แข่งความเร็ว",
+    "arenaFun": "สนามและแมพสนุก",
+    "all": "ทั้งหมด",
+    "favorites": "แมพโปรด",
+    "objectives": "ภารกิจ",
+    "surf": "Surf",
+    "other": "อื่นๆ"
+  },
+  "busy": {
+    "copyingMap": "กำลังคัดลอกแมพ {{map}}…"
+  }
+}
