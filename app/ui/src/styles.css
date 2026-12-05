@@ -49,6 +49,34 @@ html:not(:lang(en)) :is(h1, h2, .game-title) { font-family: "Play", "Big Shoulde
 /* Play has no schwa (ə), which Azerbaijani uses everywhere: its headings use Barlow's bold instead of
    mixing fonts letter by letter */
 html:lang(az) :is(h1, h2, .game-title) { font-family: var(--text); font-weight: 700; }
+/* Scripts Barlow and Play don't have (docs/TRANSLATING.md, Scripts other than Latin): Latin
+   letters and digits stay Barlow, the script comes from the system's UI font for it (macOS,
+   Windows, then the Noto fonts desktop Linux has), then our bundled Noto subset (fonts.css) for
+   a Linux without one. CJK isn't bundled (megabytes): every Linux desktop with CJK users has
+   Noto CJK or WenQuanYi. Headings use the same list in bold: Play would mix fonts per letter. */
+html:lang(ka) { --text: "Barlow Semi Condensed", "SF Georgian", "Segoe UI", "Sylfaen", "Noto Sans Georgian", "LS Noto Sans Georgian", "DejaVu Sans", system-ui, sans-serif; }
+html:lang(hy) { --text: "Barlow Semi Condensed", "SF Armenian", "Noto Sans Armenian", "Segoe UI", "Sylfaen", "LS Noto Sans Armenian", "DejaVu Sans", system-ui, sans-serif; }
+html:lang(th) { --text: "Barlow Semi Condensed", "Sukhumvit Set", "Thonburi", "Leelawadee UI", "Noto Sans Thai UI", "Noto Sans Thai", "LS Noto Sans Thai", sans-serif; }
+html:lang(hi) { --text: "Barlow Semi Condensed", "Kohinoor Devanagari", "Nirmala UI", "Noto Sans Devanagari UI", "Noto Sans Devanagari", "LS Noto Sans Devanagari", "Devanagari Sangam MN", sans-serif; }
+html:lang(ja) { --text: "Barlow Semi Condensed", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo UI", "Meiryo", "Noto Sans CJK JP", "Noto Sans JP", sans-serif; }
+html:lang(ko) { --text: "Barlow Semi Condensed", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", sans-serif; }
+html:lang(zh-TW) { --text: "Barlow Semi Condensed", "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; }
+html:lang(zh-CN) { --text: "Barlow Semi Condensed", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif; }
+html:is(:lang(ar), :lang(fa)) { --text: "Barlow Semi Condensed", "SF Arabic", "Geeza Pro", "Segoe UI", "Tahoma", "Vazirmatn", "Noto Sans Arabic UI", "Noto Sans Arabic", "DejaVu Sans", sans-serif; }
+html:lang(he) { --text: "Barlow Semi Condensed", "SF Hebrew", "Arial Hebrew", "Segoe UI", "Noto Sans Hebrew", "DejaVu Sans", sans-serif; }
+html:is(:lang(ka), :lang(hy), :lang(th), :lang(hi), :lang(ja), :lang(ko), :lang(zh), :lang(ar), :lang(fa), :lang(he)) :is(h1, h2, .game-title) { font-family: var(--text); font-weight: 700; }
+/* Small labels set in capitals with letter spacing (sidebar groups, tags): Arabic and Persian
+   letters must stay joined and Devanagari's headline unbroken, so no extra spacing; Georgian
+   would turn into Mtavruli capitals, which its UI text doesn't use */
+html:is(:lang(ar), :lang(fa), :lang(hi)) * { letter-spacing: normal; }
+/* Korean wraps between words (at spaces), not inside one: keep-all; a word longer than its box
+   still breaks (overflow-wrap) */
+html:lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
+html:lang(ka) * { text-transform: none; }
+/* Georgian and Armenian have no condensed UI font (the system's is wide): the sidebar's labels a
+   size smaller, so they stay on one line and the Hosting group still fits */
+html:is(:lang(ka), :lang(hy)) .nav-item { font-size: 13.5px; gap: 8px; }
+html:lang(ka) .nav-item { font-size: 13px; letter-spacing: -0.01em; }
 
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; }
@@ -1168,7 +1196,8 @@ a.btn.primary { color: var(--signal-ink); }
 
 /* ---- mods: filters and sort ------------------------------------------------------ */
 .mods-toolbar { justify-content: space-between; margin-bottom: 4px; }
-.sort { display: inline-flex; align-items: center; gap: 8px; color: var(--bone-faint); font-weight: 600; font-size: 14px; }
+.sort { display: inline-flex; flex-wrap: wrap; max-width: 100%; align-items: center; gap: 8px; color: var(--bone-faint); font-weight: 600; font-size: 14px; }
+.sort select { max-width: 100%; }
 .sort select { font: inherit; color: var(--bone); background: var(--bg); box-shadow: var(--sunken); border: 0; border-radius: 2px; padding: 5px 8px; }
 
 /* ---- get more: items without a picture, sound previews ------------------------------ */
@@ -1183,6 +1212,8 @@ a.btn.primary { color: var(--signal-ink); }
 .start-box select { min-width: 220px; font-size: 16px; padding: 8px 10px; color: var(--bone); background-color: var(--bg); box-shadow: var(--sunken); border: 0; border-radius: 2px; }
 @media (max-width: 760px), (pointer: coarse) and (max-height: 500px) { .start-box select { min-width: 0; width: 100%; } .start-box .field { flex: 1 1 100%; } }
 @media (max-width: 760px), (pointer: coarse) and (max-height: 500px) { .start-box .seg, .first-row .seg { display: grid; grid-template-columns: repeat(4, 1fr); } }
+/* Georgian and Armenian choices are too wide for four equal columns on a phone: they wrap instead */
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) { html:is(:lang(ka), :lang(hy)) :is(.start-box, .first-row) .seg { display: flex; flex-wrap: wrap; } html:is(:lang(ka), :lang(hy)) :is(.start-box, .first-row) .seg > * { flex: 1 1 auto; } }
 
 /* ---- admins: tabs ------------------------------------------------------------------- */
 .admin-tabs { margin-bottom: -8px; } /* 24px to the section below, inside a .stack */
@@ -2141,3 +2172,17 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
 [dir="rtl"] .radio-controls input { background: linear-gradient(to left, var(--signal) var(--fill, 70%), #171a12 var(--fill, 70%)); }
 /* (Tools.tsx puts a hidden .tools-start first in the page: its container) */
 [dir="rtl"] :has(> .tools-start) { direction: ltr; }
+/* ...but their translated text reads right to left: each paragraph, label and run takes its
+   direction from its first letter (Arabic text right to left and right-aligned, a map name or
+   cvar left to right), so a sentence's period and the numbers in it land where they belong.
+   Not inside the code editor. */
+[dir="rtl"] :has(> .tools-start) :is(p, h1, h2, h3, h4, h5, li, dt, dd, label, summary, legend, small, strong, b, span, button, a):not(.monaco-editor *) { unicode-bidi: plaintext; text-align: start; }
+/* Code, cvars, commands, addresses and paths read left to right inside right-to-left text, as
+   one piece (a cvar's value or an address's port doesn't jump to the other side). Names people
+   typed (players, servers, maps) are in <bdi> or dir="auto" where they're shown. */
+[dir="rtl"] :is(code, kbd, samp, pre, .mono, .sc-line, .console) { direction: ltr; unicode-bidi: isolate; }
+/* what people type takes its direction from its first letter (an English server name stays
+   left to right in an Arabic page) */
+[dir="rtl"] :is(input:not([type]), input[type="text"], input[type="search"], textarea) { unicode-bidi: plaintext; }
+/* things that point the way the page reads: a folded group's caret */
+[dir="rtl"] .fold-caret { transform: scaleX(-1); }

@@ -26,7 +26,9 @@ Read first: `docs/TRANSLATING.md` (rules), the context note of every namespace y
   stay. No comment lines in the game file.
 - Plurals: write the forms your language needs (CLDR): `key_one`, `key_few`, `key_many`,
   `key_other` (uk, ru, pl: one/few/many/other; lv: zero/one/other; zh/tr: other only;
-  de/es/pt-BR: one/other, es/pt-BR also many). Ordinals (`key_ordinal_*`) the same way.
+  de/es/pt-BR: one/other, es/pt-BR also many; ar: zero/one/two/few/many/other; he:
+  one/two/other; ja, ko, zh-TW, th: other only; ka, hy, hi, fa: one/other). Ordinals
+  (`key_ordinal_*`) the same way. In game the forms are `_ZERO _ONE _TWO _FEW _MANY _OTHER`.
 - Length: buttons, tabs, sidebar items and menu items are tight; keep them short. In game,
   chat lines stop at ~190 bytes (Cyrillic and CJK letters are 2-3 bytes), toasts at 128
   bytes, a menu page at 512 bytes.
@@ -58,7 +60,18 @@ Polish `pl` (`pl`), Turkish `tr` (`tr`), Spanish `es` (`es`), German `de` (`de`)
 French `fr`, Italian `it`, Portuguese (Portugal) `pt-PT` (`pt`), Kazakh `kk` (`kz`), Azerbaijani `az`,
 Uzbek `uz` (Latin; o‘ g‘ with ‘ U+2018), Vietnamese `vi`, Indonesian `id`, Mongolian `mn` (Cyrillic),
 Greek `el` (`gr`), Dutch `nl`, Swedish `sv`, Finnish `fi`, Estonian `et`, Belarusian `be`,
-Filipino `fil` (`tl`), Malay `ms`.
+Filipino `fil` (`tl`), Malay `ms`. Batch 2: Georgian `ka`, Armenian `hy`, Traditional Chinese
+`zh-TW` (`tw`), Japanese `ja` (`jp`), Korean `ko`, Thai `th`, Hindi `hi`. Batch 3, right to left:
+Persian `fa`, Arabic `ar`, Hebrew `he`. Their folders and `_meta.json` exist already; read the
+"Notes for translators" at the top of the glossary before the first string.
+
+Batch 2 and 3 in game (docs/notes/I18N-SCRIPTS.md): the game can't draw Georgian, Armenian,
+Thai, Hindi, Persian, Arabic or Hebrew, so for those `loner_<amxx>.txt` holds only the keys the
+app reads from it (`GMS_*`, `GM_MODE_DESC_*`, `GM_ADDON_NAME_*`, `GM_ADDON_DESC_*`,
+`GM_PRESET_NAME_*`, `GM_PRESET_DESC_*`), then run `scripts/i18n-game-to-app.py`. Chinese,
+Japanese and Korean get the full game file. Right-to-left languages: turn arrows in the text
+around (→ becomes ←), keep `{{placeholders}}` where the sentence needs them (bidi handles a
+Latin name or number inside), and don't add direction marks by hand.
 
 ## Check and commit
 

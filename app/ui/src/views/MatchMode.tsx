@@ -307,7 +307,7 @@ function Roster({ title, players, warmup }: { title: string; players: Player[]; 
         <ul>
           {players.map((p, i) => (
             <li key={`${p.name}-${i}`}>
-              <span className="match-name">{p.name}</span>
+              <span className="match-name"><bdi>{p.name}</bdi></span>
               {p.captain ? <><span className="match-pill">{t("captain")}</span><Info text={t("captainNote")} /></> : null}
               {p.bot ? <span className="match-pill dim">{t("bot")}</span> : null}
               {warmup && !p.bot && <span className={`match-pill ${p.ready ? "ok" : "dim"}`}>{p.ready ? "Ready" : t("notReady")}</span>}

@@ -27,7 +27,11 @@ What the work on the system left to convert, and the plumbing notes, are in
 
    `<lang>` is the BCP 47 code (`uk`, `lv`, `pt-BR`, `zh-CN`). `name` is what the language
    calls itself (the picker shows that). `dir: "rtl"` for Arabic, Hebrew or Persian.
-   `amxx` is the code the game uses when it differs (below).
+   `amxx` is the code the game uses when it differs (below). `intl` is the locale for dates
+   and numbers when the code alone would pick the wrong script or digits (`sr-Latn`,
+   `fa-u-nu-latn`). `gameText` is `"none"` when the game can't draw the language at all and
+   `"windows"` when only the Windows client can (CJK): those players get the game in English
+   (notes/I18N-SCRIPTS.md).
 
    Then copy any of `locales/en/*.json` beside it and translate the values. Keys stay as
    they are; a file or key left out falls back to English. That's all: the language shows
@@ -251,26 +255,36 @@ translatable yet, text cut off or overflowing will be in German or Russian too.
   diacritics incl. Latvian, Cyrillic, Greek; `public/fonts/play-bold.ttf`, OFL, the original
   file since 'Play' is a Reserved Font Name), while names (the logo, maps) keep the
   Counter-Strike font. Body text is Barlow (Latin only) with Roboto Condensed for Cyrillic
-  and Greek (only those subsets, fetched when a page has such letters). Anything else
-  (Chinese, Japanese, Korean, Arabic, Hebrew, Thai) uses the system's fonts, which every
-  current macOS, Windows and desktop Linux with Noto has. Checked 2026-12-01 in Chromium with
-  Ukrainian, Latvian, Greek, Chinese, Japanese, Korean and Hebrew sample text.
+  and Greek (only those subsets, fetched when a page has such letters). Other scripts (Chinese,
+  Japanese, Korean, Georgian, Armenian, Thai, Devanagari, Arabic, Hebrew) use the system's UI
+  font for the script, listed per language in styles.css (`html:lang(..) { --text }`), with
+  headings in the same font bold; Georgian, Armenian, Thai and Devanagari also have a bundled
+  Noto subset as the last fallback (a Linux without them). Details: notes/I18N-SCRIPTS.md.
+  Checked 2026-12-05 in Chromium and WebKit with sample text in all ten batch 2/3 languages.
 - **Right to left**: `_meta.json`'s `dir: "rtl"` sets `<html dir="rtl">`. The app's
   stylesheets use logical properties (`margin-inline-start`, `inset-inline-end`,
   `text-align: start`), so the layout mirrors by itself; write new CSS that way too (never
   `margin-left`, `left:` or `text-align: left` for layout). The few things drawn with a
-  physical side have `[dir="rtl"]` rules at the end of `styles.css`. Play icons and the
-  play triangle don't flip (they don't in RTL apps either); switches do. The Tools pages
-  (3D views, node graphs, the code editor) stay left to right. Arrows inside translated
-  text (→, ›) are the translator's to turn around. Checked 2026-12-01 with Hebrew sample
-  text: the sidebar, Play and Settings mirror; English (LTR) renders pixel-identical before
-  and after the pass. Known gaps are listed in notes/I18N.md (RTL).
+  physical side have `[dir="rtl"]` rules at the end of `styles.css` (select arrows, the radio's
+  volume, folded carets). Play icons and the play triangle don't flip (they don't in RTL apps
+  either); switches and sliders do. Menus open from the button's right edge (menu.tsx). Names
+  people typed (players, servers, maps, mode descriptions from the game) go in `<bdi>` so an
+  English name keeps its order in Arabic text (`[LS] Dozer`, not `Dozer [LS]`); code, cvars,
+  `.mono` and the console stay left to right; inputs take the direction of what's typed. The
+  Tools pages (3D views, node graphs, the code editor) keep a left-to-right layout, but their
+  text runs per paragraph in its own direction. Arrows inside translated text (→, ›) are the
+  translator's to turn around (← in Arabic, Persian, Hebrew). Test with the RTL pseudo-locale
+  (`[RTL پسودو]`, code `en-XB`: English written with Arabic letters, so it mixes with numbers
+  and names like a real translation) and `app/ui/scripts/i18n-shots.mjs`. Known gaps are listed
+  in notes/I18N.md (RTL).
 - **In game**, the Steam version of Half-Life (since 2013) shows UTF-8 chat, menus and HUD
   text with the system fonts, so Cyrillic and Latin with diacritics (Latvian ā č ē ģ ī ķ ļ
   ņ š ū ž) work there. To check before shipping a language: the chat, a menu (`/menu`), a
   HUD message and a long line (AMX Mod X cuts by bytes, and a Cyrillic letter is 2 bytes,
-  so lines get half as long). CJK in old GoldSrc HUD fonts is unreliable, and right-to-left
-  isn't supported by the engine at all: those languages may stay app-only.
+  so lines get half as long). The client can't draw Arabic, Persian, Hebrew (no bidi, no
+  joining), Thai, Devanagari (no shaping), Georgian or Armenian (no glyphs), and the Linux client
+  no CJK: those players get the game in English while the app stays translated
+  (`gameText` in `_meta.json`; notes/I18N-SCRIPTS.md).
 - **Setup writes configs/gamemodes as Latin-1**, so text there can't be Cyrillic or CJK:
   translations go in `data/lang` (copied byte for byte), never in the .ini configs.
 

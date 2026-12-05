@@ -749,7 +749,7 @@ function ServersNav({ servers, section, openId, pill, onOverview, onNew, onOpen 
           {shown.map((s) => (
             <button key={s.id} className="side-server" aria-current={here && openId === s.id ? "page" : undefined} title={`${s.name} · ${say(s)}`} onClick={() => onOpen(s.id)}>
               <span className={`side-dot ${dot(s)}`} aria-hidden="true" />
-              <span className="side-server-name">{s.name}</span>
+              <span className="side-server-name"><bdi>{s.name}</bdi></span>
               <span className="sr-only">, {say(s)}</span>
             </button>
           ))}
@@ -757,7 +757,7 @@ function ServersNav({ servers, section, openId, pill, onOverview, onNew, onOpen 
           {sharedShown.map((s) => (
             <button key={s.id} className="side-server" aria-current={here && openId === s.id ? "page" : undefined} title={`${s.name} · ${t("servers.sharedWithYou")} · ${s.shared!.role === "admin" ? t("servers.admin") : t("servers.moderator")} · ${say(s)}`} onClick={() => onOpen(s.id)}>
               <span className={`side-dot ${dot(s)}`} aria-hidden="true" />
-              <span className="side-server-name">{s.name}</span>
+              <span className="side-server-name"><bdi>{s.name}</bdi></span>
               <span className={`side-role role-${s.shared!.role}`} aria-hidden="true">{s.shared!.role === "admin" ? "A" : "M"}</span>
               <span className="sr-only">, {t("servers.sharedWithYou")}, {s.shared!.role === "admin" ? t("servers.admin") : t("servers.moderator")}, {say(s)}</span>
             </button>

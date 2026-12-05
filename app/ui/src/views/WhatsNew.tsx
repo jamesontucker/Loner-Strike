@@ -42,7 +42,9 @@ export function ReleaseNotes({ text }: { text: string }) {
     }
   }
   flush();
-  return <div className="release-notes">{blocks}</div>;
+  // the notes are written in English: laid out left to right (and in English's fonts) inside a
+  // right-to-left page, or their punctuation lands on the wrong side
+  return <div className="release-notes" lang="en" dir="ltr">{blocks}</div>;
 }
 
 const SEEN = "ls-seen-version";

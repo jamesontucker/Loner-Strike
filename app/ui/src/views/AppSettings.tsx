@@ -10,7 +10,7 @@ import { useNav, type Section } from "../store";
 import { applyScale, savedScale, BusyButton, Info, LoadError, SCALES, SectionHead, Sheet, Switch, useConfirm, useToast } from "../ui";
 import type { Scan } from "./Setup";
 import { BackupSheet, RestoreSheet } from "./Backup";
-import { serverText, tr, Trans, useT, fmtFixed } from "../i18n";
+import { serverText, tr, Trans, useT, fmtFixed, gameDraws, isPseudo, LANGUAGES, useLang } from "../i18n";
 import { LanguagePicker } from "../i18n/LanguagePicker";
 // AI agents (MCP): its own chunk, loaded when Settings opens
 const AgentSettings = lazy(() => import("./AgentSettings"));
@@ -50,6 +50,7 @@ export const noteUpdateChecked = () => {
 
 export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { app: AppInfo | null; reloadApp: () => void; scan: Scan | null; openSetup: () => void; switchGame: (hl: string | null, game: string) => Promise<void> }) {
   const { t } = useT("settings");
+  const lang = useLang((s) => s.lang);
   const [nuke, setNuke] = useState(false);
   // backing up this game, and restoring a backup onto it (Backup.tsx)
   const [backup, setBackup] = useState<"backup" | "game" | "restore" | null>(null);
@@ -323,6 +324,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
             <div>
               <b>{t("app.language")}</b>
               <p className="muted">{ON_THIS_COMPUTER ? t("app.thisComputer") : t("app.thisPhone")}</p>
+              {!isPseudo(lang) && !gameDraws(LANGUAGES[lang]) && <p className="muted">{t("app.gameStaysEnglish")}</p>}
             </div>
             <LanguagePicker />
           </div>

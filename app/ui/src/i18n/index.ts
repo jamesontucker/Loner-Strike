@@ -34,6 +34,11 @@ export type LangMeta = {
   /** the locale for dates and numbers (Intl) when the folder's code would pick another script
    *  (Serbian: sr-Latn, since players write Latin and plain "sr" formats months in Cyrillic) */
   intl?: string;
+  /** whether the game (the GoldSrc client) can draw the script, docs/notes/I18N-SCRIPTS.md:
+   *  "none": the game shows English while the app stays in this language (Arabic, Hebrew,
+   *  Persian, Thai, Hindi, Georgian, Armenian); "windows": only the Windows client draws it
+   *  (CJK: the Linux client shows blanks), so Linux sends English; unset: everywhere */
+  gameText?: "none" | "windows";
 };
 
 // ---- the files ------------------------------------------------------------------------
@@ -58,7 +63,7 @@ for (const [path, meta] of Object.entries(METAS)) {
 export const SOURCE = "en";
 // (layout testing: accented, longer English; listed in development, or with ls.pseudo=1)
 LANGUAGES[PSEUDO] = { name: "[Ƥšéûđö Éñĝļîšĥ]", english: "Pseudo-locale (layout test)" };
-LANGUAGES[PSEUDO_RTL] = { name: "\u202eRTL pseudo\u202c", english: "Pseudo-locale, right to left (layout test)", dir: "rtl" };
+LANGUAGES[PSEUDO_RTL] = { name: "[RTL پسودو]", english: "Pseudo-locale, right to left (layout test)", dir: "rtl" };
 export const showPseudo = () => {
   if (import.meta.env?.DEV) return true;
   try {
@@ -119,8 +124,14 @@ const resolve = (pick: string) => (pick !== "auto" && LANGUAGES[pick] ? pick : s
 export function gameLanguage(): string {
   const lang = resolve(savedLanguage());
   if (isPseudo(lang) || !LANGUAGES[lang]) return SOURCE;
+  if (!gameDraws(LANGUAGES[lang])) return SOURCE;
   return (LANGUAGES[lang].amxx ?? lang.split("-")[0]).toLowerCase();
 }
+
+/** whether the game on this machine can draw a language's script (LangMeta.gameText); the Mac
+ *  runs the Windows client under CrossOver */
+const isLinux = () => typeof navigator !== "undefined" && /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent);
+export const gameDraws = (meta: LangMeta | undefined) => !meta?.gameText || (meta.gameText === "windows" && !isLinux());
 
 /** rev: bumped when a part's own text (addLanguageLoader) arrives after the language was set */
 type LangState = { lang: string; pick: string; rev: number };
@@ -145,7 +156,8 @@ export const pseudoText = (lang: string, s: string) => (lang === PSEUDO ? pseudo
 
 function applyDocument(lang: string) {
   const el = document.documentElement;
-  el.lang = isPseudo(lang) ? "en" : lang;
+  // (the RTL pseudo-locale writes Arabic letters: Arabic's fonts)
+  el.lang = lang === PSEUDO_RTL ? "ar" : isPseudo(lang) ? "en" : lang;
   el.dir = LANGUAGES[lang]?.dir ?? "ltr";
 }
 
@@ -278,9 +290,9 @@ export function fmtList(items: string[], type: "conjunction" | "unit" = "conjunc
   if (LF) return new LF(locale(), { type, style: "long" }).format(items);
   return items.join(tr("common:listSep"));
 }
-/** A list the user typed: split at commas, semicolons and their full-width/CJK forms (， 、 ；),
+/** A list the user typed: split at commas, semicolons and their full-width/CJK and Arabic-script forms (， 、 ； ، ؛),
  *  trimmed, empties dropped. Nobody has to switch to an English comma. */
-export const LIST_SEPARATORS = /[,，、;；]/;
+export const LIST_SEPARATORS = /[,，、;；،؛]/;
 export const splitList = (text: string) => text.split(LIST_SEPARATORS).map((x) => x.trim()).filter(Boolean);
 /** A name in the current language's quotation marks (common:quoted). */
 export const quoted = (text: string) => tr("common:quoted", { text });

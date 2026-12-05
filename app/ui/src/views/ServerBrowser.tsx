@@ -190,11 +190,11 @@ export function ServerBrowser() {
                   >
                     <span className="c-lock" role="gridcell">{i?.password && <Lock label={tr("serverBrowser:serverBrowser.password")} />}</span>
                     <span className="c-vac" role="gridcell">{i?.secure && <Shield label={tr("serverBrowser:serverBrowser.valveAntiCheat")} />}</span>
-                    <span className="c-name" role="gridcell" title={r.address}>{i?.name || r.address}</span>
+                    <span className="c-name" role="gridcell" title={r.address}><bdi>{i?.name || r.address}</bdi></span>
                     <span className="c-game" role="gridcell">{i ? GAMES()[i.game] ?? i.game : ""}</span>
                     <span className="c-players" role="gridcell" title={i ? tr("serverBrowser:serverBrowser.peopleOfSlots", { count: humans(i), slots: i.max_players }) : undefined}>{i ? `${humans(i)} / ${i.max_players}` : ""}</span>
                     <span className="c-bots" role="gridcell">{i ? i.bots : ""}</span>
-                    <span className="c-map" role="gridcell">{i?.map ?? ""}</span>
+                    <span className="c-map" role="gridcell"><bdi>{i?.map ?? ""}</bdi></span>
                     <span className="c-ping" role="gridcell">{r.answered && r.ping !== null ? tr("serverBrowser:serverBrowser.ms", { ping: r.ping }) : r.answered ? "" : tr("serverBrowser:serverBrowser.noReply")}</span>
                     {tab === "history" && <span className="c-last" role="gridcell">{r.last_played ? ago(r.last_played) : ""}</span>}
                   </div>
@@ -313,7 +313,7 @@ function ServerInfo({ address, row, onClose, onConnect, joining, onFresh }: { ad
             ) : (
               d.players!.map((p, n) => (
                 <div key={`${p.name}:${n}`} className="browser-row players-row" role="row">
-                  <span role="gridcell">{p.name}</span><span role="gridcell">{p.score}</span><span role="gridcell">{time(p.time)}</span>
+                  <span role="gridcell"><bdi>{p.name}</bdi></span><span role="gridcell">{p.score}</span><span role="gridcell">{time(p.time)}</span>
                 </div>
               ))
             )}

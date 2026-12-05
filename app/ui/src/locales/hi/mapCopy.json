@@ -1,0 +1,76 @@
+{
+  "post": {
+    "couldntReachTheApp": "ऐप से कनेक्ट नहीं हो सका।"
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "कॉपी की स्थिति अब पता नहीं चल रही। क्या पहुँचा, यह सर्वर के मैप में देखें।",
+    "copied": "कॉपी हो गया।",
+    "couldntCopyThoseMaps": "वे मैप कॉपी नहीं हो सके।",
+    "stopping": "रोका जा रहा है…"
+  },
+  "copyProgress": {
+    "copyingMaps": "मैप कॉपी हो रहे हैं…",
+    "stop": "रोकें",
+    "mapsAlreadyCopiedStayOn": "जो मैप कॉपी हो चुके हैं वे सर्वर पर रहेंगे।"
+  },
+  "copyToServers": {
+    "copyToAServer": "मैप {{map}} सर्वर पर कॉपी करें",
+    "theMapGoesWithWhat": "मैप अपनी ज़रूरत की चीज़ों के साथ जाता है (टेक्सचर, आसमान, मॉडल, साउंड, बॉट की फ़ाइल)। सर्वर पर पहले से मौजूद फ़ाइलें वैसी ही रहती हैं।",
+    "lookingAtYourServers": "आपके सर्वर देखे जा रहे हैं…",
+    "youHaveNoServersThat": "आपका कोई सर्वर अभी सेट नहीं है।",
+    "servers": "सर्वर",
+    "hasIt": "मौजूद है",
+    "notInYourGame": "आपके गेम में नहीं",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} Condition Zero का मैप है। आम तौर पर CS 1.6 पर चलता है, पर देख लें कि लोड होता है।",
+    "copy": "कॉपी करें",
+    "close": "बंद करें",
+    "copyToServers_one": "{{count}} सर्वर पर कॉपी करें",
+    "copyToServers_other": "{{count}} सर्वर पर कॉपी करें"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "सर्वर {{name}} पर मैप कॉपी हो रहे हैं…",
+    "copyMapsFromYourGame": "अपने गेम से मैप कॉपी करें",
+    "mapsInYourGameThat": "आपके गेम के वे मैप जो सर्वर {{name}} पर अभी नहीं हैं। हर मैप अपनी ज़रूरत की चीज़ों के साथ जाता है; सर्वर पर पहले से मौजूद फ़ाइलें वैसी ही रहती हैं।",
+    "lookingAtYourMaps": "आपके मैप देखे जा रहे हैं…",
+    "hasEveryMapYourGame": "सर्वर {{name}} पर आपके गेम का हर मैप है।",
+    "searchYourMaps": "अपने मैप खोजें",
+    "searchMaps": "मैप खोजें",
+    "mapType": "मैप टाइप",
+    "selectAll": "सभी चुनें",
+    "clear": "साफ़ करें",
+    "noMapsPickedYet": "अभी कोई मैप नहीं चुना",
+    "yourMaps": "आपके मैप",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "कोई मैप नहीं मिला।",
+    "conditionZeroMapsUsuallyWork": "Condition Zero के मैप आम तौर पर CS 1.6 पर चलते हैं, पर देख लें कि लोड होते हैं।",
+    "copy": "कॉपी करें",
+    "copying": "कॉपी हो रहा है…",
+    "close": "बंद करें",
+    "pickedSize_one": "{{count}} मैप, {{size}}",
+    "pickedSize_other": "{{count}} मैप, {{size}}",
+    "copyMaps_one": "{{count}} मैप कॉपी करें",
+    "copyMaps_other": "{{count}} मैप कॉपी करें"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "खिलाड़ी हर मैप पहली बार चलने पर डाउनलोड करते हैं। बड़े कलेक्शन धीरे डाउनलोड होते हैं, जब तक सर्वर पर फ़ास्ट डाउनलोड न हो (“रोटेशन और एक्स्ट्रा > फ़ास्ट डाउनलोड”)।"
+  },
+  "cats": {
+    "recentlyPlayed": "हाल में खेले गए",
+    "bombDefusal": "बम डिफ़्यूज़",
+    "hostageRescue": "होस्टेज रेस्क्यू",
+    "jailbreak": "Jailbreak",
+    "zombie": "ज़ोंबी",
+    "racing": "रेसिंग",
+    "arenaFun": "अरीना और फ़न",
+    "all": "सभी",
+    "favorites": "फ़ेवरेट",
+    "objectives": "ऑब्जेक्टिव",
+    "surf": "Surf",
+    "other": "दूसरे"
+  },
+  "busy": {
+    "copyingMap": "मैप {{map}} कॉपी हो रहा है…"
+  }
+}

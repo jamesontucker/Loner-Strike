@@ -1085,7 +1085,10 @@
       "31": "Eesti",
       "32": "Беларуская",
       "33": "Filipino",
-      "34": "Bahasa Melayu"
+      "34": "Bahasa Melayu",
+      "35": "繁體中文",
+      "36": "日本語",
+      "37": "한국어"
     }
   },
   "bot_allow_pistols": {

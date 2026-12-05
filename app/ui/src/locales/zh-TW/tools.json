@@ -1,0 +1,166 @@
+{
+  "mapGameDoesnt": "你遊戲中沒有的地圖",
+  "recordingCsvFilePer": "錄製檔是每場比賽一個 .csv 檔案，由 gm_simrec 插件在模擬器執行時寫入。用「開啟錄製檔…」按鈕開啟。",
+  "recordingCsvFilePerFolder": "錄製檔是每場比賽一個 .csv 檔案，由 gm_simrec 插件在模擬器執行時寫入。用「開啟錄製檔…」按鈕開啟，或放進 <folder>{{folder}}</folder>，就會顯示在這裡。",
+  "backRecordings": "返回錄製檔",
+  "beta": "測試版",
+  "camera": "攝影機",
+  "clickWatch": "{{file}}：點一下觀看",
+  "couldntListRecordings": "無法列出錄製檔。",
+  "couldntOpen": "無法開啟地圖 {{map}}",
+  "couldntOpenFile": "無法開啟這個檔案。",
+  "couldntOpenRecording": "無法開啟這個錄製檔",
+  "facing": "{{xyz}} · 朝向 {{degrees}}°",
+  "getMap": "取得地圖",
+  "groups": {
+    "create": {
+      "label": "創作",
+      "blurb": "打造你自己的地圖、遊戲模式、生物和插件。"
+    },
+    "mapTools": {
+      "label": "地圖工具",
+      "blurb": "讓任何地圖都能給機器人和玩家玩：補齊缺少的東西、教機器人、命名地點、製作雷達圖。"
+    },
+    "personalize": {
+      "label": "個人化",
+      "blurb": "打造專屬於你的遊戲：準星和按鍵、機器人的身分、你的噴漆。"
+    },
+    "watch": {
+      "label": "觀看與檢查",
+      "blurb": "在地圖中四處看看、觀看機器人對戰和錄影、瀏覽材質和模型。"
+    },
+    "share": {
+      "label": "分享",
+      "blurb": "找找其他人用 Loner-Strike 做的作品，也分享你自己的。"
+    }
+  },
+  "lonerStrikeCantFind": "Loner-Strike 在你的遊戲中還找不到任何地圖。先從「取得更多」或「地圖」頁面加入一些，再回來查看。",
+  "makeOwnMapsModes": "製作你自己的地圖和模式、讓任何地圖都能給機器人玩，打造專屬於你的遊戲。地圖編輯器和各個工作室目前為測試版。",
+  "min": "{{round}} 分鐘",
+  "minS": "{{floor}} 分 {{sec}} 秒",
+  "sec": "{{sec}} 秒",
+  "botsCount_other": "{{n}} 個機器人",
+  "playersCount_other": "{{n}} 名玩家",
+  "killsPart_other": " · {{n}} 次擊殺",
+  "noMapsMatch": "沒有符合「{{query}}」的地圖。",
+  "noMapsYet": "還沒有地圖",
+  "noRecordingsYet": "還沒有錄製檔",
+  "notAvailable": "無法使用。",
+  "nothingShow": "沒有可顯示的內容",
+  "computer": "僅限本機",
+  "openRecording": "開啟錄製檔…",
+  "openMapSimulator": "開啟地圖模擬器",
+  "opening": "開啟中…",
+  "openingRecording": "正在開啟錄製檔…",
+  "otherMap": "其他地圖",
+  "otherRecording": "其他錄製檔",
+  "pickMapLookInside": "選一張地圖來查看",
+  "readingMap": "正在讀取地圖…",
+  "readingRecording": "正在讀取錄製檔…",
+  "recordingNewestFirstClickOne_other": "{{count}} 個錄製檔，最新的在最前面。點一下即可觀看。",
+  "registry": {
+    "editor": {
+      "label": "地圖編輯器",
+      "blurb": "像 Hammer 一樣用筆刷打造你自己的地圖，全在一個 3D 視圖中。"
+    },
+    "studio": {
+      "label": "遊戲模式工作室",
+      "blurb": "用節點和連線做出遊戲模式，再和機器人試玩、看它實際運作。"
+    },
+    "creatures": {
+      "label": "生物工作室",
+      "blurb": "製作模式中衝著你來的生物：殭屍、外星人、砲塔和 Boss，以及它們的波次。"
+    },
+    "plugins": {
+      "label": "插件工作室",
+      "blurb": "在提示和文件輔助下撰寫 AMX Mod X 插件，一鍵就能在遊戲中試用。"
+    },
+    "doctor": {
+      "label": "地圖診斷",
+      "blurb": "不用進遊戲就能找出地圖缺少的材質、模型、音效、下載清單或導航檔，並加以修復。"
+    },
+    "health": {
+      "label": "地圖模擬器",
+      "blurb": "讓機器人在地圖上打幾分鐘；報告會顯示它們在哪裡交火、摔落、卡住或從沒去過。"
+    },
+    "navfix": {
+      "label": "導航修復器",
+      "blurb": "修正機器人能走的地方：補上它們漏掉的橫樑和凸台、連接區域、標記落差。"
+    },
+    "callouts": {
+      "label": "報點",
+      "blurb": "為地圖上的地點命名，讓機器人報出自己的位置，也聽得懂你說的地方。"
+    },
+    "radar": {
+      "label": "雷達圖製作",
+      "blurb": "製作地圖的俯視圖：觀戰者和 HLTV 觀眾看到的上帝視角圖片，依地圖繪製。"
+    },
+    "playercfg": {
+      "label": "準星與設定檔",
+      "blurb": "設定你的準星、按鍵、滑鼠和連線，準星即時預覽。"
+    },
+    "people": {
+      "label": "機器人玩家",
+      "blurb": "決定機器人是誰：玩家類型、怎麼玩和怎麼說話，以及常客的名字。"
+    },
+    "spray": {
+      "label": "噴漆製作",
+      "blurb": "用圖片、文字和貼紙製作遊戲內噴漆，並預覽遊戲中的樣子。"
+    },
+    "map": {
+      "label": "地圖檢視器",
+      "blurb": "在地圖中走動：出生點、門、觸發器、機器人的導航網格和它們學到的東西。"
+    },
+    "replay": {
+      "label": "重播",
+      "blurb": "觀看錄下的機器人對戰：每個機器人去了哪裡、為什麼，以及在哪裡摔落。"
+    },
+    "demos": {
+      "label": "錄影",
+      "blurb": "你錄的錄影和你伺服器的 HLTV 錄影：查看內容、重新命名、刪除、觀看。"
+    },
+    "assets": {
+      "label": "材質與模型",
+      "blurb": "瀏覽遊戲中的所有材質和模型，加入你自己的或取得更多。"
+    },
+    "community": {
+      "label": "社群",
+      "blurb": "尋找用 Loner-Strike 做的地圖、模式等作品，一鍵試玩；也能發佈你自己的。"
+    }
+  },
+  "replaysComeMapSimulator": "重播來自「地圖模擬器」：機器人在地圖上對戰，你觀看它們去了哪裡。",
+  "searchMaps": "搜尋地圖",
+  "showMoreLeft": "顯示更多（還有 {{left}} 個）",
+  "somethingWentWrong": "發生錯誤。",
+  "somethingWentWrongReading": "讀取這張地圖時發生錯誤。",
+  "text": "{{players}} · {{mins}}{{thoughts}}",
+  "mapIsntGameMore": "這張地圖已經不在你的遊戲中了。",
+  "mapIsntComputer": "這張地圖不在這台電腦上",
+  "n3dViewStopped": "3D 視圖已停止",
+  "fileIsntGame": "檔案 {{wads}} 不在你的遊戲中。",
+  "texturesMissingList_other": "缺少 {{count}} 個材質：{{list}}{{more}}。它們會顯示成洋紅色棋盤格。",
+  "testRoomNoNav": "測試房間沒有導航檔。",
+  "testRoomNoKnowledge": "測試房間沒有地圖知識。",
+  "filesArentGame": "這些檔案不在你的遊戲中：{{list}}。",
+  "mapFileNoSurfaces": "這個地圖檔沒有可繪製的表面。可能還沒完成或已損毀。",
+  "mapsEntitiesCouldntRead": "無法讀取這張地圖的實體，所以不會顯示出生點和門。",
+  "recordingGetMapOpen": "這個錄製檔的地圖：{{map}}。請先取得地圖，再重新開啟錄製檔。",
+  "tools": "工具",
+  "toolsWorkComputerRunning": "工具只能在執行 Loner-Strike 的電腦上使用。",
+  "wasdMoveShiftFaster": "WASD 移動 · Shift 加速 · 點一下選取 · Esc 放開",
+  "cameraGameUnitsX": "攝影機的位置（遊戲單位 x y z）和朝向",
+  "botThoughts": " · 含機器人思路",
+  "computersGraphicsStoppedDrawing": "你電腦的顯示卡停止繪製地圖了。這可能發生在睡眠或更新驅動程式之後。",
+  "systemCantShow3d": "你的系統無法顯示 3D",
+  "lonerStrikeCouldntStart": "Loner-Strike 無法在這台電腦上啟動 3D 繪製。通常更新系統或顯示卡驅動程式就能解決。",
+  "dragTurnRightDrag": "拖曳旋轉 · 右鍵拖曳移動 · 滾輪縮放 · 點一下選取",
+  "clickViewLookAround": "點一下視圖即可四處看",
+  "dragMoveScrollZoom": "拖曳移動 · 滾輪縮放 · 點一下選取",
+  "unknownMap": "未知地圖",
+  "cameraOrbit": "環繞",
+  "cameraFly": "飛行",
+  "cameraTop": "俯視",
+  "atPoint": "位於 {{point}}",
+  "damagedKnowledge": "無法讀取這張地圖的知識檔。可能已損毀；讓機器人在這張地圖上玩就會重建。",
+  "damagedRecording": "無法讀取這個錄製檔。可能被截斷或已損毀。"
+}

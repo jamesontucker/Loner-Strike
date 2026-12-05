@@ -1,0 +1,140 @@
+{
+  "post": {
+    "couldntReachTheApp": "ऐप तक पहुँचा नहीं जा सका।"
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "सर्विस पोर्ट {{port}} पर चली गई। Cloudflare में hostname को http://localhost:{{port}} पर पॉइंट करें।",
+    "theServiceIsUpdated": "सर्विस अपडेट हो गई",
+    "theServiceIsSetUp": "सर्विस सेट अप हो गई। HTTPS सर्टिफ़िकेट में एक मिनट लग सकता है।",
+    "theServiceIsSetUp2": "सर्विस सेट अप हो गई",
+    "updatingTheServiceOn": "{{name}} पर सर्विस अपडेट हो रही है…",
+    "settingUpTheServiceOn": "{{name}} पर सर्विस सेट अप हो रही है…",
+    "turnOffTheServiceFast": "सर्विस बंद करें? फ़ास्ट डाउनलोड, Discord मैसेज और हेल्पर के लिए साझा कंट्रोल भी काम करना बंद कर देंगे।",
+    "turnItOff": "बंद करें",
+    "theServiceIsOffYour": "सर्विस बंद है। आपके दूसरे बदलाव अभी सहेजे नहीं गए हैं।",
+    "theServiceIsOff": "सर्विस बंद है",
+    "turningOffTheServiceOn": "{{name}} पर सर्विस बंद की जा रही है…",
+    "settingUp": "सेट अप हो रही है",
+    "turningOff": "बंद हो रही है",
+    "notAnswering": "जवाब नहीं दे रहा",
+    "aSmallServiceOnThe": "सर्वर पर एक छोटी सर्विस। बिना पते के भी यह Discord पर बताती है कि कौन खेल रहा है। आपके अपने डोमेन के पते के साथ यह खिलाड़ियों को फ़ास्ट डाउनलोड भी देती है, आपका कंप्यूटर बंद होने पर हेल्पर को साझा कंट्रोल इस्तेमाल करने देती है, और आपकी वेबसाइट को सर्वर का नाम, मैप और खिलाड़ी बताती है।",
+    "cantReachTheAppShowing": "ऐप तक पहुँचा नहीं जा सकता। इसकी आखिरी रिपोर्ट दिखाई जा रही है।",
+    "service": "सर्विस",
+    "itsOffFillInThe": "यह बंद है। सेटिंग्स भरें और “इंस्टॉल करें” दबाएँ।",
+    "runningOnTheServerIt": "सर्वर पर चल रही है। यह Discord मैसेज भेजती है। फ़ास्ट डाउनलोड, हेल्पर के लिए साझा कंट्रोल और अपनी वेबसाइट के लिए एक पता जोड़ें।",
+    "game": "गेम",
+    "thePageWorksTheGame": "पेज काम करता है। गेम सर्वर अभी इसे जवाब नहीं दे रहा, इसलिए आपकी साइट इसे ऑफ़लाइन दिखाती है।",
+    "statusPageAddress": "स्टेटस पेज का पता",
+    "visitCounterAddress": "विज़िट काउंटर का पता",
+    "fastDownloads": "फ़ास्ट डाउनलोड",
+    "pasteTheStatusPageAddress": "स्टेटस पेज का पता वहाँ पेस्ट करें जहाँ आपकी साइट इसे माँगती है।",
+    "checkedFromThisComputerEvery": "हर 15 सेकंड में इस कंप्यूटर से जाँचा जाता है।",
+    "turnOff": "बंद करें",
+    "settings": "सेटिंग्स",
+    "discord": "Discord",
+    "keepsAMessageInA": "किसी चैनल में एक मैसेज को अपडेट रखता है कि कौन खेल रहा है, और लोग खेलने आएँ तो पोस्ट करता है, घंटे में ज़्यादा से ज़्यादा एक बार। बिना पते के भी काम करता है। {{hookHowto}}",
+    "setAPublicAddressFor": "पहले <TabLink>कौन जुड़ सकता है</TabLink> में सर्वर का पब्लिक पता सेट करें, ताकि मैसेज बता सकें कि कैसे जुड़ें।",
+    "liveStatusMessage": "लाइव स्टेटस मैसेज",
+    "theChannelForTheLive": "लाइव मैसेज वाला चैनल",
+    "whenPeopleComeOn": "जब लोग खेलने आएँ",
+    "theChannelPeopleChatIn": "वह चैनल जहाँ लोग चैट करते हैं",
+    "address": "पता",
+    "aNameOnADomain": "आपके अपने डोमेन पर एक नाम, खिलाड़ियों के कनेक्ट होने वाले पते से अलग। अगर सिर्फ़ Discord मैसेज चाहिए, तो खाली छोड़ें।",
+    "neededForFastDownloadsShared": "फ़ास्ट डाउनलोड, हेल्पर के लिए साझा कंट्रोल और आपकी वेबसाइट के लिए ज़रूरी। Discord के लिए ज़रूरी नहीं।",
+    "howItsReached": "इस तक कैसे पहुँचा जाता है",
+    "itsOwnHttpsCaddy": "अपना HTTPS (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare एक टनल से पते को सर्वर तक पहुँचाता है, इसलिए कोई पोर्ट नहीं खुलता।",
+    "theServerAnswersOnIts": "सर्वर खुद जवाब देता है, फ़्री HTTPS सर्टिफ़िकेट के साथ। TCP पोर्ट 80 और 443 खोलता है।",
+    "theAppOpensTcp80": "ऐप मशीन पर TCP 80 और 443 खोलता है। अगर आपके प्रोवाइडर का अपना फ़ायरवॉल है (जैसे Hetzner का Cloud Firewall), तो वहाँ भी TCP 80 और 443 की अनुमति दें। नाम के सर्वर पर पॉइंट होते ही Caddy खुद सर्टिफ़िकेट ले लेता है।",
+    "usingTheCloudflareTunnelAlready": "इस मशीन पर पहले से मौजूद Cloudflare Tunnel इस्तेमाल हो रहा है।",
+    "inCloudflareTheTunnelsPublic": "Cloudflare में टनल का public hostname {{domain}} <code>{{service}}</code> पर पॉइंट होना चाहिए।",
+    "theresACloudflareTunnelOn": "इस मशीन पर एक Cloudflare Tunnel है, पर वह चल नहीं रहा। SSH पर sudo systemctl start cloudflared से इसे फिर से शुरू करें, या नया बनाने के लिए नीचे टोकन पेस्ट करें।",
+    "inCloudflareOpenZeroTrust": "Cloudflare में Zero Trust खोलें, फिर Networks, फिर Tunnels, और Cloudflared टाइप का एक टनल बनाएँ।",
+    "addAPublicHostnameWith": "एक public hostname जोड़ें: {{domain}}, सर्विस <code>{{service}}</code> के साथ।",
+    "onTheInstallConnectorPage": "Install connector पेज पर टोकन (cloudflared service install के बाद वाला लंबा टेक्स्ट) कॉपी करें और यहाँ पेस्ट करें।",
+    "tunnelToken": "टनल टोकन",
+    "keptOnThisComputerAnd": "इस कंप्यूटर और सर्वर पर रखा जाता है, जिसे सिर्फ़ उनके एडमिनिस्ट्रेटर पढ़ सकते हैं। सहेजने के बाद यह दोबारा नहीं दिखता।",
+    "saved": "सहेजा गया",
+    "pasteTheToken": "टोकन पेस्ट करें",
+    "playersGetMissingMapsSounds": "खिलाड़ी गायब मैप, साउंड और मॉडल गेम से धीरे-धीरे लेने की जगह यहाँ से कुछ सेकंड में पाते हैं। सर्वर का डाउनलोड पता आपके लिए सेट करता है",
+    "playersGetMissingMapsSounds2": "खिलाड़ी गायब मैप, साउंड और मॉडल गेम से धीरे-धीरे लेने की जगह कुछ सेकंड में पाते हैं। पहले ऊपर एक पता डालें",
+    "sitesThatMayShowIt": "इसे दिखाने वाली साइटें (ज़रूरी नहीं)",
+    "yourSitesAddressBrowsersOnly": "आपकी साइट का पता। ब्राउज़र सिर्फ़ इन्हीं साइटों को सर्वर का लाइव स्टेटस पढ़ने देते हैं। हर लाइन में एक।",
+    "enterAnAddressAboveFirst": "पहले ऊपर एक पता डालें",
+    "sitesThatMayShowIt2": "इसे दिखाने वाली साइटें",
+    "onlyForShowingTheServers": "सिर्फ़ आपकी अपनी साइट पर सर्वर का नाम, मैप और खिलाड़ी दिखाने के लिए। अगर साइट नहीं है, तो खाली छोड़ें।",
+    "visitCounterCountsEachVisit": "विज़िट काउंटर<span>आपकी साइट पर हर विज़िट गिनता है। कोई पता नहीं रखता और कोई कुकी नहीं लगाता। ऊपर एक साइट चाहिए</span>",
+    "visitCounter": "विज़िट काउंटर",
+    "savedTokensAndLinksShow": "सहेजे गए टोकन और लिंक उस कंप्यूटर पर दिखते हैं जिस पर Loner-Strike चल रहा है। यहाँ इन्हें बदला जा सकता है।",
+    "saveAndUpdate": "सहेजें और अपडेट करें",
+    "install": "इंस्टॉल करें",
+    "updatingTheService": "सर्विस अपडेट हो रही है…",
+    "settingUpTheService": "सर्विस सेट अप हो रही है…",
+    "unsavedChanges": "बिना सहेजे बदलाव",
+    "settingUpInstalls": "पहली बार सेट अप में एक-दो मिनट लग सकते हैं, जब तक यह {{name}} इंस्टॉल करता है।",
+    "playingOn": "{{name}}, {{map}} पर {{max_players}} में से {{players}} खेल रहे हैं",
+    "playingOnBots_one": "{{name}}, {{map}} पर {{max_players}} में से {{players}} खेल रहे हैं ({{count}} बॉट)",
+    "playingOnBots_other": "{{name}}, {{map}} पर {{max_players}} में से {{players}} खेल रहे हैं ({{count}} बॉट)",
+    "yourAddress": "आपका पता",
+    "running": "चल रही है",
+    "off": "बंद",
+    "turningOffBusy": "बंद हो रही है…",
+    "settingUpInstallsService": "पहली बार सेट अप में एक-दो मिनट लग सकते हैं, जब तक यह सर्विस इंस्टॉल करता है।",
+    "dnsRecordAt": "{{domain}} के लिए एक DNS रिकॉर्ड जोड़ें: टाइप A, {{ip}} की ओर। Cloudflare के साथ ग्रे क्लाउड (DNS only) इस्तेमाल करें, या SSL/TLS मोड Full पर सेट करके ऑरेंज क्लाउड।",
+    "dnsRecordAtServer": "{{domain}} के लिए एक DNS रिकॉर्ड जोड़ें: टाइप A, सर्वर के IP पते की ओर। Cloudflare के साथ ग्रे क्लाउड (DNS only) इस्तेमाल करें, या SSL/TLS मोड Full पर सेट करके ऑरेंज क्लाउड।",
+    "pasteStatusAndCounter": "स्टेटस पेज का पता वहाँ पेस्ट करें जहाँ आपकी साइट इसे माँगती है। काउंटर का पता वहाँ जाता है जहाँ यह विज़िट काउंटर माँगती है।"
+  },
+  "hookField": {
+    "removedWhenYouSave": "सहेजने पर हट जाएगा",
+    "saved": "सहेजा गया",
+    "webhookUrlFor": "{{what}} का वेबहुक URL",
+    "keep": "रखें",
+    "remove": "हटाएँ"
+  },
+  "secretInput": {
+    "hide": "छिपाएँ",
+    "show": "दिखाएँ"
+  },
+  "portNote": {
+    "portInUse": "पोर्ट {{usualPort}} इस मशीन पर पहले से इस्तेमाल में है, इसलिए यह सर्वर पोर्ट {{port}} इस्तेमाल करता है। Cloudflare में <code>http://localhost:{{port}}</code> इस्तेमाल करें।"
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Cloudflare Pages प्रीव्यू जोड़ें",
+    "pagesProjectName": "Pages प्रोजेक्ट का नाम",
+    "add": "जोड़ें",
+    "cancel": "रद्द करें"
+  },
+  "health": {
+    "sharedControl": "साझा कंट्रोल",
+    "fastDownloads": "फ़ास्ट डाउनलोड",
+    "discordLiveMessage": "Discord लाइव मैसेज",
+    "discordPosts": "Discord पोस्ट",
+    "checkingTheRestFromOutside": "बाकी चीज़ें बाहर से जाँची जा रही हैं…",
+    "working": "काम कर रहा है",
+    "notWorking": "काम नहीं कर रहा: {{why}}",
+    "checkAgain": "फिर से जाँचें",
+    "checking": "जाँच हो रही है…"
+  },
+  "copyRow": {
+    "copied": "कॉपी हो गया",
+    "couldntCopySelectTheText": "कॉपी नहीं हो सका। इसकी जगह टेक्स्ट सिलेक्ट करें।",
+    "copy": "कॉपी करें"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "इस कंप्यूटर और सर्वर पर रखा जाता है, जिसे सिर्फ़ उनके एडमिनिस्ट्रेटर पढ़ सकते हैं। सहेजने के बाद दोबारा नहीं दिखता।"
+  },
+  "title": {
+    "websiteDownloadsDiscord": "वेबसाइट, डाउनलोड और Discord"
+  },
+  "secretShow": {
+    "token": "टनल टोकन दिखाएँ",
+    "live": "लाइव स्टेटस मैसेज दिखाएँ",
+    "busy": "“जब लोग खेलने आएँ” दिखाएँ"
+  },
+  "secretHide": {
+    "token": "टनल टोकन छिपाएँ",
+    "live": "लाइव स्टेटस मैसेज छिपाएँ",
+    "busy": "“जब लोग खेलने आएँ” छिपाएँ"
+  }
+}

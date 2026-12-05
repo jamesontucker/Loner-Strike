@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "बम डिफ़्यूज़ और होस्टेज रेस्क्यू",
+    "csdm": "टीमें, तुरंत रीस्पॉन, अपनी गन चुनें",
+    "csdm_ffa": "हर कोई अपने लिए, तुरंत रीस्पॉन",
+    "gungame": "किल करके अगली गन पर पहुँचें",
+    "gungame_team": "पूरी टीम का एक ही लेवल",
+    "gungame_solo": "दो टीमें, हर कोई अपना लेवल खुद बढ़ाता है",
+    "zombie": "संक्रमण से बचे रहें",
+    "match": "स्क्रिम: /ready, नाइफ़ राउंड, MR15, हाफ़-टाइम पर साइड स्वैप",
+    "knife": "सिर्फ़ नाइफ़",
+    "pistols": "कोई प्राइमरी नहीं",
+    "deagle": "हर स्पॉन पर फ़्री डीगल",
+    "awp": "हर स्पॉन पर फ़्री AWP",
+    "scoutz": "स्काउट, कम ग्रैविटी, हवा में कंट्रोल",
+    "grenadewar": "सिर्फ़ HE ग्रेनेड: हर थ्रो के बाद नया",
+    "surf": "हवा में कंट्रोल, फ़्री गन, लंबे राउंड",
+    "war3": "रेस, स्किल, आइटम और अल्टीमेट; XP सहेजा जाता है",
+    "hns": "T छिपते हैं, CT नाइफ़ लेकर ढूँढते हैं",
+    "paintball": "एक हिट और आउट, आपको मारने वाला आउट हो तो वापसी",
+    "kreedz": "सोलो क्लाइंबिंग: टाइमर, चेकपॉइंट, टॉप 15",
+    "deathrun": "एक खिलाड़ी ट्रैप चलाता है, बाकी सब कोर्स दौड़ते हैं",
+    "jailbreak": "कैदी और गार्ड: वार्डन के ऑर्डर, बागी, लास्ट रिक्वेस्ट",
+    "fun": "फ़न मैप: मैप के अपने बटन, टेलीपोर्ट, अरीना और गन",
+    "basebuilder": "बेस बनाएँ, ज़ोंबियों से बचें",
+    "soccerjam": "नाइफ़ फ़ुटबॉल: बॉल को दुश्मन के गोल में मारें",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor और भी बहुत कुछ",
+    "ze": "इंसान बचकर भागते हैं, ज़ोंबी उनका शिकार करते हैं",
+    "race": "कार्ट और रेस मैप: फ़िनिश तक या लैप, फ़िनिश का क्रम HUD पर",
+    "shero": "लेवल बढ़ाएँ और सुपरहीरो चुनें; XP सहेजा जाता है",
+    "laststand": "क्रीचरों की वेव से बेस बचाएँ",
+    "br": "लूट करें, छोटे होते ज़ोन से बचें, आखिर तक ज़िंदा रहें",
+    "br_duo": "जोड़ी में Battle Royale: नॉक डाउन होने पर पार्टनर उठाता है",
+    "br_squads": "चार के स्क्वॉड में Battle Royale: लॉबी में टीम बनाएँ"
+  },
+  "modeNames": {
+    "classic": "क्लासिक",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "फ़्री फ़ॉर ऑल",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (टीम)",
+    "gungame_solo": "Gun Game (सोलो)",
+    "zombie": "Zombie Plague",
+    "match": "मैच (5v5)",
+    "knife": "नाइफ़ अरीना",
+    "pistols": "सिर्फ़ पिस्टल",
+    "deagle": "सिर्फ़ डीगल",
+    "awp": "सिर्फ़ AWP",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "ग्रेनेड वॉर",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "छुपन-छुपाई (Hide and Seek)",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (क्लाइंब)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "फ़न",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "रेसिंग",
+    "shero": "SuperHero",
+    "laststand": "Last Stand",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: डुओ",
+    "br_squads": "Battle Royale: स्क्वॉड"
+  },
+  "addons": {
+    "hook": {
+      "name": "ग्रैपलिंग हुक",
+      "desc": "किसी बटन पर +hook बाइंड करें"
+    },
+    "quakesounds": {
+      "name": "Quake साउंड",
+      "desc": "First blood, multi kill…"
+    },
+    "gore": {
+      "name": "अल्टीमेट गोर",
+      "desc": "खून, बॉडी के टुकड़े और छींटे"
+    },
+    "dice": {
+      "name": "पासा फेंकें",
+      "desc": "रैंडम बफ़ या श्राप के लिए /rtd लिखें"
+    },
+    "parachute": {
+      "name": "पैराशूट",
+      "desc": "गिरते समय जंप दबाए रखें"
+    },
+    "roundmusic": {
+      "name": "राउंड-एंड म्यूज़िक",
+      "desc": "जीत का म्यूज़िक, mp3 फ़ाइलें sound/roundsound में डालें"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "कॉम्पिटिटिव 5v5",
+      "desc": "एक्सपर्ट बॉट, $800 से शुरुआत, छोटे राउंड"
+    },
+    "arcade": {
+      "name": "आर्केड धमाल",
+      "desc": "Deathmatch, लेज़र, डैमेज नंबर, बनी हॉप"
+    },
+    "sniperduel": {
+      "name": "स्नाइपर ड्यूल",
+      "desc": "AWP, सिर्फ़ हेडशॉट, तीन एक्सपर्ट बॉट"
+    },
+    "moonknife": {
+      "name": "चाँद पर नाइफ़ फ़ाइट",
+      "desc": "नाइफ़, scoutzknivez वाली ग्रैविटी, बनी हॉप"
+    },
+    "zombienight": {
+      "name": "ज़ोंबी नाइट",
+      "desc": "अँधेरे में Zombie Plague, पूरा भरा सर्वर"
+    },
+    "surf": {
+      "name": "सर्फ़ सेशन",
+      "desc": "surf_ski_2 हवा में कंट्रोल और फ़्री गन के साथ"
+    },
+    "practice": {
+      "name": "आराम से प्रैक्टिस",
+      "desc": "आसान बॉट, $16000, अनलिमिटेड एम्मो"
+    }
+  }
+}

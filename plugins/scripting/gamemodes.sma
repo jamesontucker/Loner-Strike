@@ -98,8 +98,8 @@ enum _:SettingData
 // amx_language's choices: too long for the table's SD_Values/SD_Labels, so its row says "@lang" and
 // setting_choices() fills these in. Every language with a dictionary whose letters the game can draw
 // (docs/notes/I18N-plugins.md); GMS_AMX_LANGUAGE_V in each loner_*.txt has the same names in order.
-new const LANG_VALUES[] = "en ru ua pl de es bp tr lv cn ro bg sr hr cz sk hu lt fr it pt kz az uz vi id mn gr nl sv fi et be tl ms"
-new const LANG_LABELS[] = "English|Русский|Українська|Polski|Deutsch|Español|Português (BR)|Türkçe|Latviešu|简体中文|Română|Български|Srpski|Hrvatski|Čeština|Slovenčina|Magyar|Lietuvių|Français|Italiano|Português (PT)|Қазақша|Azərbaycanca|O‘zbekcha|Tiếng Việt|Bahasa Indonesia|Монгол|Ελληνικά|Nederlands|Svenska|Suomi|Eesti|Беларуская|Filipino|Bahasa Melayu"
+new const LANG_VALUES[] = "en ru ua pl de es bp tr lv cn ro bg sr hr cz sk hu lt fr it pt kz az uz vi id mn gr nl sv fi et be tl ms tw jp ko"
+new const LANG_LABELS[] = "English|Русский|Українська|Polski|Deutsch|Español|Português (BR)|Türkçe|Latviešu|简体中文|Română|Български|Srpski|Hrvatski|Čeština|Slovenčina|Magyar|Lietuvių|Français|Italiano|Português (PT)|Қазақша|Azərbaycanca|O‘zbekcha|Tiếng Việt|Bahasa Indonesia|Монгол|Ελληνικά|Nederlands|Svenska|Suomi|Eesti|Беларуская|Filipino|Bahasa Melayu|繁體中文|日本語|한국어"
 
 new const SETTINGS[][SettingData] =
 {
@@ -2768,6 +2768,7 @@ public client_putinserver(id)
 	// (admin.amxx may have set this player's access again since the claim)
 	if (g_Claimed[id])
 		set_user_flags(id, read_flags(OWNER_FLAGS))
+	ls_fix_game_lang(id)
 	if (!is_user_bot(id))
 		set_task(8.0, "task_hint", id + TASK_HINT)
 	else if (!g_BotHams && get_cvar_pointer("bot_quota"))
@@ -2834,9 +2835,12 @@ claim_owner(id)
 	log_amx("Owner claimed in game by %s", auth)
 }
 
-// (a name change makes admin.amxx look the player's access up again)
+// (a name change makes admin.amxx look the player's access up again); a game language the client
+// can't draw (Arabic, Hebrew, Thai...) reads English (ls_lang.inc)
 public client_infochanged(id)
 {
+	if (is_user_connected(id))
+		ls_fix_game_lang(id)
 	if (g_Claimed[id])
 		set_task(0.2, "task_reclaim", id + TASK_RECLAIM)
 }
