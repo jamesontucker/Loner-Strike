@@ -145,7 +145,7 @@ function dropTree() {
 
 // ---- the UI build (the app embeds app/ui/dist) ---------------------------------------------------
 function buildUi() {
-  const r = run("build", "npx", ["vite", "build"], { cwd: join(TREE, "app/ui") });
+  const r = run("build", "npx", ["vite", "build"], { cwd: join(TREE, "app/ui"), env: { NODE_OPTIONS: "--max-old-space-size=8192" } });
   return { ok: r.code === 0, detail: r.code === 0 ? "app/ui/dist built" : "vite build failed (build.log)" };
 }
 

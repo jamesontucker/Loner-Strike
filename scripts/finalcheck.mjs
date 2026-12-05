@@ -354,7 +354,7 @@ function makeTree() {
   for (const d of ["ls-voice", "ls-intent"]) mkdirSync(join(TREE, "app/src-tauri/resources/linux", d), { recursive: true });
   const nm = join(repo, "app/ui/node_modules");
   if (existsSync(nm)) symlinkSync(nm, join(TREE, "app/ui/node_modules"));
-  const r = run("build", "npx", ["vite", "build"], { cwd: join(TREE, "app/ui") });
+  const r = run("build", "npx", ["vite", "build"], { cwd: join(TREE, "app/ui"), env: { NODE_OPTIONS: "--max-old-space-size=8192" } });
   if (r.code !== 0) throw new Error("vite build failed in the HEAD worktree (build.log)");
 }
 function dropTree() {
