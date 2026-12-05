@@ -1,0 +1,126 @@
+{
+  "modes": {
+    "classic": "נטרול פצצה וחילוץ בני ערובה",
+    "csdm": "קבוצות, ריספאון מיידי, בחירת נשקים",
+    "csdm_ffa": "כל אחד לעצמו, ריספאון מיידי",
+    "gungame": "הריגות מעלות רמה דרך הנשקים",
+    "gungame_team": "הקבוצה חולקת רמה",
+    "gungame_solo": "שתי קבוצות, כל אחד עולה רמה לבד",
+    "zombie": "לשרוד את ההדבקה",
+    "match": "סקרימים: /ready, סיבוב סכינים, MR15, החלפת צדדים במחצית",
+    "knife": "סכינים בלבד",
+    "pistols": "בלי נשק ראשי",
+    "deagle": "דיגל בחינם בכל ספאון",
+    "awp": "AWP בחינם בכל ספאון",
+    "scoutz": "סקאוטים, כבידה נמוכה, שליטה באוויר",
+    "grenadewar": "רימוני HE בלבד: חדש אחרי כל זריקה",
+    "surf": "שליטה באוויר, נשקים בחינם, סיבובים ארוכים",
+    "war3": "גזעים, כישורים, פריטים ואולטימייטים; ה־XP נשמר",
+    "hns": "ה־T מתחבאים, ה־CT מחפשים עם סכינים",
+    "paintball": "פגיעה אחת ובחוץ, חוזרים כשמי שהרג חוזר",
+    "kreedz": "טיפוס סולו: טיימר, צ'קפוינטים, טופ 15",
+    "deathrun": "אחד מפעיל מלכודות, כל השאר רצים במסלול",
+    "jailbreak": "אסירים וסוהרים: פקודות הסוהר הראשי, מורדים, בקשות אחרונות",
+    "fun": "מפות כיף: הכפתורים, הטלפורטים, הזירות והנשקים של המפה עצמה",
+    "basebuilder": "לבנות בסיס, לשרוד את הזומבים",
+    "soccerjam": "כדורגל סכינים: לבעוט את הכדור לשער היריב",
+    "zp5": "Sniper, Assassin, Nemesis, Survivor ועוד",
+    "ze": "בני האדם בורחים, הזומבים צדים אותם",
+    "race": "מפות קארט ומרוצים: עד קו הסיום או הקפות, סדר הסיום ב־HUD",
+    "shero": "לעלות רמות ולבחור גיבורי־על; ה־XP נשמר",
+    "laststand": "להחזיק את הבסיס מול גלים של יצורים",
+    "br": "שלל, לשרוד את האזור המתכווץ, להיות האחרון שנשאר",
+    "br_duo": "Battle Royale בזוגות: מי שמופל, השותף מקים אותו",
+    "br_squads": "Battle Royale בסקוואדים של ארבעה: מתאחדים בלובי"
+  },
+  "modeNames": {
+    "classic": "קלאסי",
+    "csdm": "Deathmatch",
+    "csdm_ffa": "כולם נגד כולם",
+    "gungame": "Gun Game",
+    "gungame_team": "Gun Game (קבוצות)",
+    "gungame_solo": "Gun Game (סולו)",
+    "zombie": "Zombie Plague",
+    "match": "מאץ' (5v5)",
+    "knife": "זירת סכינים",
+    "pistols": "אקדחים בלבד",
+    "deagle": "דיגל בלבד",
+    "awp": "AWP בלבד",
+    "scoutz": "Scoutz & Knivez",
+    "grenadewar": "מלחמת רימונים",
+    "surf": "Surf",
+    "war3": "Warcraft 3",
+    "hns": "מחבואים",
+    "paintball": "Paintball",
+    "kreedz": "Kreedz (טיפוס)",
+    "deathrun": "Deathrun",
+    "jailbreak": "Jailbreak",
+    "fun": "כיף",
+    "basebuilder": "Base Builder",
+    "soccerjam": "SoccerJam",
+    "zp5": "Zombie Plague Advanced",
+    "ze": "Zombie Escape",
+    "race": "מרוצים",
+    "shero": "SuperHero",
+    "laststand": "עמידה אחרונה",
+    "br": "Battle Royale",
+    "br_duo": "Battle Royale: זוגות",
+    "br_squads": "Battle Royale: סקוואדים"
+  },
+  "addons": {
+    "hook": {
+      "name": "וו (hook)",
+      "desc": "לקשר מקש ל־+hook"
+    },
+    "quakesounds": {
+      "name": "סאונדים של Quake",
+      "desc": "First blood, multi kill..."
+    },
+    "gore": {
+      "name": "גור מקסימלי",
+      "desc": "דם, חלקי גופות והתזות"
+    },
+    "dice": {
+      "name": "הטלת קובייה",
+      "desc": "לכתוב /rtd לבונוס או קללה אקראיים"
+    },
+    "parachute": {
+      "name": "מצנח",
+      "desc": "להחזיק קפיצה בזמן נפילה"
+    },
+    "roundmusic": {
+      "name": "מוזיקת סוף סיבוב",
+      "desc": "מוזיקת ניצחון, לשים קובצי mp3 ב־sound/roundsound"
+    }
+  },
+  "presets": {
+    "competitive": {
+      "name": "תחרותי 5v5",
+      "desc": "בוטים מומחים, התחלה עם $800, סיבובים קצרים"
+    },
+    "arcade": {
+      "name": "כאוס ארקייד",
+      "desc": "Deathmatch, לייזרים, מספרי נזק, באני הופ"
+    },
+    "sniperduel": {
+      "name": "דו־קרב צלפים",
+      "desc": "AWP, הדשוטים בלבד, שלושה בוטים מומחים"
+    },
+    "moonknife": {
+      "name": "קרב סכינים על הירח",
+      "desc": "סכינים, כבידה של scoutzknivez, באני הופ"
+    },
+    "zombienight": {
+      "name": "לילה של זומבים",
+      "desc": "Zombie Plague בחושך, שרת מלא"
+    },
+    "surf": {
+      "name": "סשן Surf",
+      "desc": "surf_ski_2 עם שליטה באוויר ונשקים בחינם"
+    },
+    "practice": {
+      "name": "אימון רגוע",
+      "desc": "בוטים קלים, $16000, תחמושת בלי הגבלה"
+    }
+  }
+}
