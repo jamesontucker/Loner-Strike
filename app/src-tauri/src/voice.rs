@@ -1,9 +1,11 @@
 //! Advanced Bot Interaction: players' voice to text for the bots (ls-voice, app/voice-agent).
 //!
 //! An optional add-on, per server. Installed once on this computer: the speech model (Whisper
-//! base.en, ~148 MB) downloaded into the app's folder; the program itself ships with the app
-//! and does nothing until a server turns voice on. Removing it deletes the model and turns
-//! voice off everywhere.
+//! Base, ~148 MB: base.en for English, the multilingual base for the app's other languages; or
+//! Small, 190 MB, for any language) and, for English, the understanding model, downloaded into
+//! the app's folder; the program itself ships with the app and does nothing until a server turns
+//! voice on. The language and model are one choice for this computer (Prefs); a change downloads
+//! what it needs. Removing it deletes the models and turns voice off everywhere.
 //!
 //! On a server with voice on, ls-voice starts after the server is up (servers::start calls
 //! server_started) and stops before it (servers::stop calls stop). It tells the server to
@@ -38,8 +40,8 @@ use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
 /// A speech model: where it comes from, its sha256 and size (whisper.cpp's own copies).
-/// English uses the English-only models (more accurate and as fast for English); every other
-/// language the multilingual ones, downloaded when that language is picked.
+/// Base: English uses the English-only model; every other language the multilingual one,
+/// downloaded when that language is picked. Small: one multilingual model for all.
 #[derive(Debug, PartialEq)]
 pub struct Speech {
     /// "base" or "small"
@@ -54,8 +56,10 @@ pub struct Speech {
 const SPEECH: &[Speech] = &[
     Speech { size: "base", english: true, file: "ggml-base.en.bin", url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin", sha: "a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002", bytes: 147_964_211 },
     Speech { size: "base", english: false, file: "ggml-base.bin", url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin", sha: "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe", bytes: 147_951_465 },
-    Speech { size: "small", english: true, file: "ggml-small.en.bin", url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.en.bin", sha: "c6138d6d58ecc8322097e0f987c32f1be8bb0a18532a3f88f734d1bbf9c41e5d", bytes: 487_614_201 },
-    Speech { size: "small", english: false, file: "ggml-small.bin", url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin", sha: "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b", bytes: 487_601_967 },
+    // (Small is the multilingual model quantized to 5 bits for every language: as accurate as the
+    // full 488 MB one in our tests, English included, as fast, and 190 MB; notes/VOICE-LANGUAGES.md)
+    Speech { size: "small", english: true, file: "ggml-small-q5_1.bin", url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin", sha: "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb", bytes: 190_085_487 },
+    Speech { size: "small", english: false, file: "ggml-small-q5_1.bin", url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin", sha: "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb", bytes: 190_085_487 },
 ];
 
 /// The model for a language (Whisper's code) and size.
@@ -84,9 +88,10 @@ pub fn known_lang(code: &str) -> bool {
     base == "ua" || LANGS.contains(&base)
 }
 
-/// Languages where base often gets short lines wrong in our tests (docs/notes/VOICE-LANGUAGES.md):
-/// small is recommended there on a computer that runs it in time.
-const BASE_POOR: &[&str] = &["lv"];
+/// Languages where Base often gets short lines wrong in our tests and Small is clearly better
+/// (docs/notes/VOICE-LANGUAGES.md): Small is recommended there on a computer that runs it in
+/// time. (Latvian is poor with both: Small barely helps it.)
+const BASE_POOR: &[&str] = &["es", "pl", "uk", "zh"];
 
 /// The voice settings for this computer (the app's settings.json): what people talk in and
 /// the speech model's size. One choice for Play voice and every server's voice here; a Linux
@@ -1233,7 +1238,7 @@ mod tests {
         assert!(on.contains("--threads 2 --language de\n") && !on.contains(INTENT_SHA) && !on.contains("--intent"), "{on}");
         assert_eq!(overall_percent("model", 100, &de), 100);
         let small = Prefs { lang: "pt-BR".into(), size: "small".into(), ..Default::default() };
-        assert!(remote_sh(&e, true, &small).contains("ggml-small.bin") && remote_sh(&e, true, &small).contains("--language pt"));
+        assert!(remote_sh(&e, true, &small).contains("ggml-small-q5_1.bin") && remote_sh(&e, true, &small).contains("--language pt"));
     }
 
     #[test]
@@ -1247,8 +1252,8 @@ mod tests {
         // English: the English-only models; others: the multilingual ones
         assert_eq!(Prefs::default().speech().file, "ggml-base.en.bin");
         assert_eq!(Prefs { lang: "de".into(), ..Default::default() }.speech().file, "ggml-base.bin");
-        assert_eq!(Prefs { lang: "de".into(), size: "small".into(), ..Default::default() }.speech().file, "ggml-small.bin");
-        assert_eq!(Prefs { size: "small".into(), ..Default::default() }.speech().file, "ggml-small.en.bin");
+        assert_eq!(Prefs { lang: "de".into(), size: "small".into(), ..Default::default() }.speech().file, "ggml-small-q5_1.bin");
+        assert_eq!(Prefs { size: "small".into(), ..Default::default() }.speech().file, "ggml-small-q5_1.bin");
         assert_eq!(Prefs { size: "huge".into(), ..Default::default() }.size(), "base");
         assert_ne!(Prefs { lang: "de".into(), ..Default::default() }.key(), Prefs::default().key());
         assert!(known_lang("pt-BR") && known_lang("zh-CN") && known_lang("en") && !known_lang("fr") && !known_lang("auto"));
