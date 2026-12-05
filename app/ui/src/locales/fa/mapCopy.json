@@ -1,0 +1,76 @@
+{
+  "post": {
+    "couldntReachTheApp": "به برنامه دسترسی نداریم."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "ردِ کپی را گم کردیم. نقشه‌های سرور را ببین تا معلوم شود چه چیزهایی رسیده.",
+    "copied": "کپی شد.",
+    "couldntCopyThoseMaps": "آن نقشه‌ها کپی نشدند.",
+    "stopping": "در حال توقف…"
+  },
+  "copyProgress": {
+    "copyingMaps": "در حال کپی نقشه‌ها…",
+    "stop": "توقف",
+    "mapsAlreadyCopiedStayOn": "نقشه‌هایی که کپی شده‌اند روی سرور می‌مانند."
+  },
+  "copyToServers": {
+    "copyToAServer": "کپی {{map}} به یک سرور",
+    "theMapGoesWithWhat": "نقشه همراه چیزهایی که لازم دارد می‌رود (تکسچرها، آسمان، مدل‌ها، صداها، فایل بات‌ها). فایل‌هایی که سرور از قبل دارد دست نمی‌خورند.",
+    "lookingAtYourServers": "در حال بررسی سرورهایت…",
+    "youHaveNoServersThat": "هنوز هیچ سرور راه‌اندازی‌شده‌ای نداری.",
+    "servers": "سرورها",
+    "hasIt": "دارد",
+    "notInYourGame": "در بازی تو نیست",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} یک نقشهٔ Condition Zero است. معمولاً روی CS 1.6 کار می‌کند، ولی ببین بارگذاری می‌شود یا نه.",
+    "copy": "کپی",
+    "close": "بستن",
+    "copyToServers_one": "کپی به {{count}} سرور",
+    "copyToServers_other": "کپی به {{count}} سرور"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "در حال کپی نقشه‌ها به {{name}}…",
+    "copyMapsFromYourGame": "کپی نقشه‌ها از بازی خودت",
+    "mapsInYourGameThat": "نقشه‌هایی از بازی تو که {{name}} هنوز ندارد. هر کدام همراه چیزهایی که لازم دارد می‌رود؛ فایل‌هایی که سرور از قبل دارد دست نمی‌خورند.",
+    "lookingAtYourMaps": "در حال بررسی نقشه‌هایت…",
+    "hasEveryMapYourGame": "{{name}} همهٔ نقشه‌های بازی تو را دارد.",
+    "searchYourMaps": "جستجوی نقشه‌هایت",
+    "searchMaps": "جستجوی نقشه‌ها",
+    "mapType": "نوع نقشه",
+    "selectAll": "انتخاب همه",
+    "clear": "پاک کردن",
+    "noMapsPickedYet": "هنوز نقشه‌ای انتخاب نشده",
+    "yourMaps": "نقشه‌های تو",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "نقشه‌ای پیدا نشد.",
+    "conditionZeroMapsUsuallyWork": "نقشه‌های Condition Zero معمولاً روی CS 1.6 کار می‌کنند، ولی ببین بارگذاری می‌شوند یا نه.",
+    "copy": "کپی",
+    "copying": "در حال کپی…",
+    "close": "بستن",
+    "pickedSize_one": "{{count}} نقشه، {{size}}",
+    "pickedSize_other": "{{count}} نقشه، {{size}}",
+    "copyMaps_one": "کپی {{count}} نقشه",
+    "copyMaps_other": "کپی {{count}} نقشه"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "بازیکنان هر نقشه را اولین بار که بازی شود دانلود می‌کنند. مجموعه‌های بزرگ کند دانلود می‌شوند، مگر اینکه سرور دانلود سریع داشته باشد («چرخه و امکانات > دانلود سریع»)."
+  },
+  "cats": {
+    "recentlyPlayed": "اخیراً بازی‌شده",
+    "bombDefusal": "خنثی کردن بمب",
+    "hostageRescue": "نجات گروگان",
+    "jailbreak": "Jailbreak",
+    "zombie": "زامبی",
+    "racing": "مسابقهٔ سرعت",
+    "arenaFun": "میدان و فان",
+    "all": "همه",
+    "favorites": "علاقه‌مندی‌ها",
+    "objectives": "هدف‌دار",
+    "surf": "Surf",
+    "other": "بقیه"
+  },
+  "busy": {
+    "copyingMap": "در حال کپی {{map}}…"
+  }
+}
