@@ -210,6 +210,7 @@ pub fn picked_or(saved: Option<&str>, fallback: Tier) -> &'static Model {
 }
 
 /// The model a saved pick means now, Light when nothing is saved.
+#[cfg(test)]
 pub fn picked(saved: Option<&str>) -> &'static Model {
     picked_or(saved, Tier::Light)
 }
