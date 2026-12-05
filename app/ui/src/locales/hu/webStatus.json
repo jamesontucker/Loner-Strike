@@ -1,0 +1,140 @@
+{
+  "post": {
+    "couldntReachTheApp": "Nem sikerült elérni az appot."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "A szolgáltatás átkerült a(z) {{port}} portra. A Cloudflare-ben irányítsd a hosztnevet erre: http://localhost:{{port}}.",
+    "theServiceIsUpdated": "A szolgáltatás frissítve",
+    "theServiceIsSetUp": "A szolgáltatás beállítva. A HTTPS-tanúsítvány egy percig is eltarthat.",
+    "theServiceIsSetUp2": "A szolgáltatás beállítva",
+    "updatingTheServiceOn": "A szolgáltatás frissítése itt: {{name}}…",
+    "settingUpTheServiceOn": "A szolgáltatás beállítása itt: {{name}}…",
+    "turnOffTheServiceFast": "Kikapcsolod a szolgáltatást? A gyors letöltés, a Discord-üzenetek és a segítők közös irányítása is leáll.",
+    "turnItOff": "Kikapcsolás",
+    "theServiceIsOffYour": "A szolgáltatás ki van kapcsolva. A többi módosításod még nincs mentve.",
+    "theServiceIsOff": "A szolgáltatás ki van kapcsolva",
+    "turningOffTheServiceOn": "A szolgáltatás kikapcsolása itt: {{name}}…",
+    "settingUp": "Beállítás",
+    "turningOff": "Kikapcsolás",
+    "notAnswering": "Nem válaszol",
+    "aSmallServiceOnThe": "Egy kis szolgáltatás a szerveren. Magában posztolja a Discordra, ki játszik. Egy saját domainen lévő címmel gyors letöltést is ad a játékosoknak, a segítők közös irányítással kezelhetik, amíg a géped ki van kapcsolva, és közli a weboldaladdal a szerver nevét, pályáját és játékosait.",
+    "cantReachTheAppShowing": "Az app nem érhető el. A legutóbb jelentett állapot látszik.",
+    "service": "Szolgáltatás",
+    "itsOffFillInThe": "Ki van kapcsolva. Töltsd ki a beállításokat, és nyomd meg a „Telepítés” gombot.",
+    "runningOnTheServerIt": "Fut a szerveren. Küldi a Discord-üzeneteket. Adj meg címet a gyors letöltéshez, a segítők közös irányításához és a weboldaladhoz.",
+    "game": "Játék",
+    "thePageWorksTheGame": "Az oldal működik. A játékszerver most nem válaszol neki, így az oldalad offline-nak mutatja.",
+    "statusPageAddress": "Állapotoldal címe",
+    "visitCounterAddress": "Látogatásszámláló címe",
+    "fastDownloads": "Gyors letöltés",
+    "pasteTheStatusPageAddress": "Illeszd be az állapotoldal címét oda, ahol az oldalad kéri.",
+    "checkedFromThisComputerEvery": "Erről a gépről ellenőrizve 15 másodpercenként.",
+    "turnOff": "Kikapcsolás",
+    "settings": "Beállítások",
+    "discord": "Discord",
+    "keepsAMessageInA": "Egy csatornában naprakészen tart egy üzenetet arról, ki játszik, és posztol, amikor emberek jönnek játszani, legfeljebb óránként egyszer. Cím nélkül is működik. {{hookHowto}}",
+    "setAPublicAddressFor": "Előbb állíts be nyilvános címet a szervernek a <TabLink>Ki csatlakozhat</TabLink> fülön, hogy az üzenetek megmondhassák, hogyan lehet csatlakozni.",
+    "liveStatusMessage": "Élő állapotüzenet",
+    "theChannelForTheLive": "az élő üzenet csatornája",
+    "whenPeopleComeOn": "Amikor emberek jönnek",
+    "theChannelPeopleChatIn": "a csatorna, ahol az emberek beszélgetnek",
+    "address": "Cím",
+    "aNameOnADomain": "Egy név egy saját domainen, külön attól, amire a játékosok csatlakoznak. Hagyd üresen, ha csak a Discord-üzeneteket szeretnéd.",
+    "neededForFastDownloadsShared": "A gyors letöltéshez, a segítők közös irányításához és a weboldaladhoz kell. A Discordhoz nem.",
+    "howItsReached": "Hogyan érhető el",
+    "itsOwnHttpsCaddy": "Saját HTTPS (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "A Cloudflare egy alagúton át viszi el a címet a szerverig, így nem nyílik port.",
+    "theServerAnswersOnIts": "A szerver maga válaszol, ingyenes HTTPS-tanúsítvánnyal. Megnyitja a TCP 80 és 443 portot.",
+    "theAppOpensTcp80": "Az app megnyitja a TCP 80 és 443 portot a gépen. Ha a szolgáltatódnak saját tűzfala van (pl. a Hetzner Cloud Firewall), ott is engedd a TCP 80 és 443 portot. A Caddy magától megszerzi a tanúsítványt, amint a név a szerverre mutat.",
+    "usingTheCloudflareTunnelAlready": "A gépen már meglévő Cloudflare Tunnel használata.",
+    "inCloudflareTheTunnelsPublic": "A Cloudflare-ben az alagút {{domain}} public hostname-jének erre kell mutatnia: <code>{{service}}</code>.",
+    "theresACloudflareTunnelOn": "Ezen a gépen van egy Cloudflare Tunnel, de nem fut. Indítsd el újra SSH-n a sudo systemctl start cloudflared paranccsal, vagy illessz be lent egy tokent, hogy újat készíts.",
+    "inCloudflareOpenZeroTrust": "A Cloudflare-ben nyisd meg a Zero Trust részt, aztán a Networks, majd a Tunnels pontot, és hozz létre egy Cloudflared típusú alagutat.",
+    "addAPublicHostnameWith": "Adj hozzá egy public hostname-et: {{domain}}, ezzel a service-szel: <code>{{service}}</code>.",
+    "onTheInstallConnectorPage": "Az Install connector oldalon másold ki a tokent (a hosszú szöveget a cloudflared service install után), és illeszd be ide.",
+    "tunnelToken": "Alagúttoken",
+    "keptOnThisComputerAnd": "Ezen a gépen és a szerveren tárolva, csak a rendszergazdáik olvashatják. Mentés után nem látszik újra.",
+    "saved": "Mentve",
+    "pasteTheToken": "Illeszd be a tokent",
+    "playersGetMissingMapsSounds": "A játékosok innen kapják meg másodpercek alatt a hiányzó pályákat, hangokat és modelleket, nem lassan a játékból. Beállítja helyetted a szerver letöltési címét",
+    "playersGetMissingMapsSounds2": "A játékosok másodpercek alatt kapják meg a hiányzó pályákat, hangokat és modelleket, nem lassan a játékból. Előbb adj meg fent egy címet",
+    "sitesThatMayShowIt": "Megjeleníthető oldalak (nem kötelező)",
+    "yourSitesAddressBrowsersOnly": "Az oldalad címe. A böngészők csak ezeknek az oldalaknak engedik olvasni a szerver élő állapotát. Soronként egy.",
+    "enterAnAddressAboveFirst": "Előbb adj meg fent egy címet",
+    "sitesThatMayShowIt2": "Megjeleníthető oldalak",
+    "onlyForShowingTheServers": "Csak arra, hogy a szerver nevét, pályáját és játékosait a saját oldaladon mutasd. Hagyd üresen, ha nincs oldalad.",
+    "visitCounterCountsEachVisit": "Látogatásszámláló<span>Megszámolja az oldalad minden látogatását. Címeket nem tárol, sütiket nem tesz. Fent megadott oldal kell hozzá</span>",
+    "visitCounter": "Látogatásszámláló",
+    "savedTokensAndLinksShow": "A mentett tokenek és linkek azon a gépen látszanak, amin a Loner-Strike fut. Itt lecserélheted őket.",
+    "saveAndUpdate": "Mentés és frissítés",
+    "install": "Telepítés",
+    "updatingTheService": "A szolgáltatás frissítése…",
+    "settingUpTheService": "A szolgáltatás beállítása…",
+    "unsavedChanges": "Mentetlen módosítások",
+    "settingUpInstalls": "Első alkalommal a beállítás egy-két percig is eltarthat, amíg telepíti ezt: {{name}}.",
+    "playingOn": "{{name}}, {{players}}/{{max_players}} játszik, pálya: {{map}}",
+    "playingOnBots_one": "{{name}}, {{players}}/{{max_players}} játszik, pálya: {{map}} ({{count}} bot)",
+    "playingOnBots_other": "{{name}}, {{players}}/{{max_players}} játszik, pálya: {{map}} ({{count}} bot)",
+    "yourAddress": "a címed",
+    "running": "Fut",
+    "off": "Ki",
+    "turningOffBusy": "Kikapcsolás…",
+    "settingUpInstallsService": "Első alkalommal a beállítás egy-két percig is eltarthat, amíg telepíti a szolgáltatást.",
+    "dnsRecordAt": "Adj hozzá egy DNS-rekordot ehhez: {{domain}}, A típusút, ami erre mutat: {{ip}}. Cloudflare-nél a szürke felhőt használd (DNS only), vagy a narancssárgát Full SSL/TLS módban.",
+    "dnsRecordAtServer": "Adj hozzá egy DNS-rekordot ehhez: {{domain}}, A típusút, ami a szerver IP-címére mutat. Cloudflare-nél a szürke felhőt használd (DNS only), vagy a narancssárgát Full SSL/TLS módban.",
+    "pasteStatusAndCounter": "Illeszd be az állapotoldal címét oda, ahol az oldalad kéri. A számláló címe oda megy, ahol látogatásszámlálót kér."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Mentéskor eltávolítódik",
+    "saved": "Mentve",
+    "webhookUrlFor": "Webhook URL ehhez: {{what}}",
+    "keep": "Megtartás",
+    "remove": "Eltávolítás"
+  },
+  "secretInput": {
+    "hide": "Elrejtés",
+    "show": "Megjelenítés"
+  },
+  "portNote": {
+    "portInUse": "A(z) {{usualPort}} port már foglalt ezen a gépen, így ez a szerver a(z) {{port}} portot használja. A Cloudflare-ben ezt használd: <code>http://localhost:{{port}}</code>."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Cloudflare Pages előnézetek hozzáadása",
+    "pagesProjectName": "Pages projekt neve",
+    "add": "Hozzáadás",
+    "cancel": "Mégse"
+  },
+  "health": {
+    "sharedControl": "Közös irányítás",
+    "fastDownloads": "Gyors letöltés",
+    "discordLiveMessage": "Discord élő üzenet",
+    "discordPosts": "Discord-posztok",
+    "checkingTheRestFromOutside": "A többi ellenőrzése kívülről…",
+    "working": "Működik",
+    "notWorking": "Nem működik: {{why}}",
+    "checkAgain": "Ellenőrzés újra",
+    "checking": "Ellenőrzés…"
+  },
+  "copyRow": {
+    "copied": "Kimásolva",
+    "couldntCopySelectTheText": "Nem sikerült kimásolni. Jelöld ki inkább a szöveget.",
+    "copy": "Másolás"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Ezen a gépen és a szerveren tárolva, csak a rendszergazdáik olvashatják. Mentés után nem látszik újra."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Weboldal, letöltések és Discord"
+  },
+  "secretShow": {
+    "token": "Alagúttoken megjelenítése",
+    "live": "Élő állapotüzenet megjelenítése",
+    "busy": "„Amikor emberek jönnek” megjelenítése"
+  },
+  "secretHide": {
+    "token": "Alagúttoken elrejtése",
+    "live": "Élő állapotüzenet elrejtése",
+    "busy": "„Amikor emberek jönnek” elrejtése"
+  }
+}
