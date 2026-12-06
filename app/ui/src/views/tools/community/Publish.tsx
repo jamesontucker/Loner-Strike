@@ -276,6 +276,14 @@ function creatureCheck(list?: string[]): Check | null {
   return { state: "ok", title: tx("customCreatures"), why: tx("includesNamedNeverClash", { join: list.join(", ") }) };
 }
 
+/** The custom weapons a creation brings (your own, packed and named for you) or uses from Community. */
+function weaponChecks(own?: string[], shared?: string[]): Check[] {
+  const out: Check[] = [];
+  if (own?.length) out.push({ state: "ok", title: tx("customWeapons"), why: tx("includesWeaponsNamed", { join: own.join(", ") }) });
+  if (shared?.length) out.push({ state: "ok", title: tx("customWeapons"), why: tx("usesSharedWeapons", { join: shared.join(", ") }) });
+  return out;
+}
+
 // ---- a map ----------------------------------------------------------------------------------------
 
 /** The map's checks as a status list (from the server's readiness), each with its fix. */
@@ -314,6 +322,7 @@ function mapChecks(map: string, r: Readiness, maker: string | null): Check[] {
   );
   const cr = creatureCheck(r.creatures);
   if (cr) rows.push(cr);
+  rows.push(...weaponChecks(r.weapons, r.needsWeapons));
   for (const w of r.warnings.filter((x) => /can be listed once|the full name is too long/.test(x))) rows.push({ state: "warn", title: tx("creatureNames"), why: w });
   return rows;
 }
@@ -453,7 +462,7 @@ function PublishMap({ map, onBack, onDone }: { map: string; onBack: () => void; 
       </Step>
       <Step n={2} title={tx("details")}>
         <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about={tx("aboutMap")} />
-        {(r.creatures?.length ?? 0) > 0 && <MemberField known={r.member ?? 0} value={memberText} setValue={setMemberText} />}
+        {((r.creatures?.length ?? 0) > 0 || (r.weapons?.length ?? 0) > 0) && <MemberField known={r.member ?? 0} value={memberText} setValue={setMemberText} />}
       </Step>
       <Step n={3} title={tx("gameModesMade")} note={tx("pickedMapsOwnMade")}>
         {choices.length ? <Chips choices={choices} picked={picked} onToggle={toggle} label={tx("gameModes")} /> : <p className="muted small-note">{tx("noModesFoundGame")}</p>}
@@ -580,6 +589,7 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
   }
   const cr = creatureCheck(r.creatures);
   if (cr) checks.push(cr);
+  checks.push(...weaponChecks(r.weapons, r.needsWeapons));
   if (r.remixOf) checks.push({ state: "ok", title: tx("remixCredit"), why: tx("remixPackagePageCredit", { name: r.remixOf.name, part: r.remixOf.author ? ` by ${r.remixOf.author}` : "" }) });
   const build = () =>
     run(tx("packing"), async () => {
@@ -594,7 +604,7 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
       <Step n={1} title={tx("checks")}><Checks rows={checks} /></Step>
       <Step n={2} title={tx("details")}>
         <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about={tx("aboutMode")} />
-        {(r.creatures?.length ?? 0) > 0 && <MemberField known={r.member ?? 0} value={memberText} setValue={setMemberText} />}
+        {((r.creatures?.length ?? 0) > 0 || (r.weapons?.length ?? 0) > 0) && <MemberField known={r.member ?? 0} value={memberText} setValue={setMemberText} />}
       </Step>
       <Step n={3} title={tx("wellBotsPlay")} note={r.botsSuggested ? tx("botRatingSuggested", { info: BOT_RATING_INFO }) : BOT_RATING_INFO}>
         <Chips

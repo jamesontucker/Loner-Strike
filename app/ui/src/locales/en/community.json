@@ -683,5 +683,15 @@
   "weaponAlt": "Weapon",
   "weaponSharedUnder": "Shared under your GameBanana account, with its own files: {{files}}.",
   "weaponNoOwnFiles": "none (it uses the game's)",
-  "nextUploadWeapons": "Next: upload it to GameBanana's Skins > Weapons."
+  "nextUploadWeapons": "Next: upload it to GameBanana's Skins > Weapons.",
+  "customWeapons": "Custom weapons",
+  "weaponComesWithIt": "comes with it",
+  "weaponFrom": "from {{name}} by {{author}} (Community)",
+  "weaponNotOnCommunity": "not on Community: it plays without it",
+  "usesWeaponsQuestion": "It uses custom weapons this game doesn't have. Get them from Community too? Each one is installed as its own Community weapon.",
+  "getWeaponsToo": "Get them too",
+  "installWithoutWeapons": "Install without them",
+  "gettingItsWeapons": "Getting its weapons…",
+  "includesWeaponsNamed": "Includes your weapons {{join}}, named for your GameBanana account.",
+  "usesSharedWeapons": "Uses {{join}} from Community: players' apps get them when they install it."
 }

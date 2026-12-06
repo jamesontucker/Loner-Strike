@@ -50,7 +50,48 @@ pub const KEYS: &[&str] = &[
     "model", "skin", "body", "scale", "hull_min", "hull_max", "glow", "fallback_glow", "blood", "anim_idle", "anim_walk", "anim_run", "anim_attack",
     "anim_flinch", "anim_die", "snd_idle", "snd_alert", "snd_attack", "snd_hit", "snd_miss", "snd_pain", "snd_die",
     "friendly", "flee_home", "enrage_below", "enrage_speed", "enrage_damage", "enrage_anim", "tier2_skin", "tier2_body", "tier2_hp", "tier3_skin", "tier3_body", "tier3_hp",
+    "drops", "resist",
 ];
+
+/// The weapon classes a creature can resist (`resist = <class> <times> ...`; gm_customweapons
+/// reads them): the stock classes, a custom weapon's own class, and how it hurts.
+pub const RESIST_CLASSES: [&str; 11] = ["knife", "pistol", "smg", "shotgun", "rifle", "sniper", "mg", "explosive", "fire", "shock", "cold"];
+/// At most this many drops (`drops = <item> <chance> ...`).
+pub const MAX_DROPS: usize = 4;
+
+/// `drops` as the plugin reads it: `<item> <percent>` pairs, an item a stock weapon or item name or
+/// `lsw:<custom weapon>`, the percent 1-100; anything else left out.
+pub fn clean_drops(v: &str) -> String {
+    let toks: Vec<String> = v.split_whitespace().map(|t| t.to_ascii_lowercase()).collect();
+    let mut out: Vec<String> = Vec::new();
+    for pair in toks.chunks(2) {
+        let [item, pct] = pair else { break };
+        let name = item.strip_prefix("lsw:").unwrap_or(item);
+        let ok_item = !name.is_empty() && name.len() <= 24 && name.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'_');
+        let Ok(p) = pct.parse::<u32>() else { continue };
+        if ok_item && out.len() < MAX_DROPS * 2 {
+            out.push(item.clone());
+            out.push(p.clamp(1, 100).to_string());
+        }
+    }
+    out.join(" ")
+}
+
+/// `resist` as the plugin reads it: `<class> <times>` pairs (0 immune, 0.5 half, 2 double; at
+/// most 4), each class once.
+pub fn clean_resist(v: &str) -> String {
+    let toks: Vec<String> = v.split_whitespace().map(|t| t.to_ascii_lowercase()).collect();
+    let mut out: Vec<(String, f32)> = Vec::new();
+    for pair in toks.chunks(2) {
+        let [class, x] = pair else { break };
+        let Ok(x) = x.parse::<f32>() else { continue };
+        if !x.is_finite() || !RESIST_CLASSES.contains(&class.as_str()) || out.iter().any(|(c, _)| c == class) {
+            continue;
+        }
+        out.push((class.clone(), x.clamp(0.0, 4.0)));
+    }
+    out.iter().map(|(c, x)| format!("{c} {}", fmt_num(*x))).collect::<Vec<_>>().join(" ")
+}
 
 /// Numbers and the range the fork keeps them in (LsSetTypeKey).
 pub const RANGES: &[(&str, f32, f32)] = &[
@@ -160,6 +201,11 @@ pub struct Creature {
     pub tier3_skin: i32,
     pub tier3_body: i32,
     pub tier3_hp: f32,
+    /// what it leaves when killed: `<item> <percent>` pairs (clean_drops; gm_customweapons drops
+    /// each as a pickup)
+    pub drops: String,
+    /// damage taken by weapon class: `<class> <times>` pairs (clean_resist; 1 = normal)
+    pub resist: String,
 }
 
 impl Default for Creature {
@@ -229,6 +275,8 @@ pub fn defaults(name: &str) -> Creature {
         tier3_skin: -1,
         tier3_body: -1,
         tier3_hp: 1.0,
+        drops: String::new(),
+        resist: String::new(),
     }
 }
 
@@ -679,6 +727,8 @@ fn set_key(t: &mut Creature, key: &str, value: &str) {
         "tier3_body" => t.tier3_body = atoi(value).clamp(-1, 255),
         "tier2_hp" => t.tier2_hp = n(t.tier2_hp, "tier2_hp"),
         "tier3_hp" => t.tier3_hp = n(t.tier3_hp, "tier3_hp"),
+        "drops" => t.drops = clean_drops(value),
+        "resist" => t.resist = clean_resist(value),
         "blood" => {
             let v = value.to_ascii_lowercase();
             t.blood = if v == "yellow" { "yellow" } else if v == "none" { "none" } else { "red" }.into();
@@ -805,6 +855,8 @@ impl Creature {
             "tier3_body" => self.tier3_body.to_string(),
             "tier2_hp" => fmt_num(self.tier2_hp),
             "tier3_hp" => fmt_num(self.tier3_hp),
+            "drops" => self.drops.clone(),
+            "resist" => self.resist.clone(),
             k => {
                 if let Some(i) = ANIMS.iter().position(|a| *a == k) {
                     self.anim[i].clone()
@@ -1128,6 +1180,10 @@ pub fn check_with(types: &[Creature], installed: usize) -> Vec<Problem> {
             }
             if v.contains(['\r', '\n', '[', ']']) && k != "display" {
                 out.push(problem(at, k, "No line breaks or [ ] in a value.", true));
+            }
+            // (tab, null and the other control characters: the file can't hold them safely)
+            if v.chars().any(|c| c.is_control() && c != '\r' && c != '\n') {
+                out.push(problem(at, k, "No control characters (tab, null and the like) in a value.", true));
             }
             if v.len() + key.len() + 3 > MAX_LINE {
                 out.push(problem(at, k, "Too long for one line of the file (511 characters).", true));
@@ -3054,6 +3110,44 @@ mod tests {
         t.model = "models/hgrunt.mdl models/player/gign/gign.mdl".into();
         let p = check(std::slice::from_ref(&t));
         assert!(p.iter().any(|p| p.text == PLAYER_MODEL_WARNING && p.field == "model" && !p.error), "{p:?}");
+    }
+
+    #[test]
+    fn values_refuse_control_characters_but_line_ends_are_their_own_check() {
+        use super::*;
+        let mut t = builtin("zombie").unwrap();
+        t.name = "my_zombie".into();
+        let ctl = |t: &Creature| check(std::slice::from_ref(t)).into_iter().any(|p| p.error && p.text.contains("control characters"));
+        assert!(!ctl(&t));
+        for bad in ["a\tb", "a\0b", "a\u{7}b", "a\u{1b}b", "a\u{7f}b", "a\u{85}b"] {
+            let mut x = t.clone();
+            x.display = bad.into();
+            assert!(ctl(&x), "display {bad:?}");
+            let mut y = t.clone();
+            y.snd[0] = format!("zombie/{bad}.wav");
+            assert!(ctl(&y), "sound {bad:?}");
+        }
+        // \r and \n have their own message (line breaks), not this one
+        let mut x = t.clone();
+        x.snd[0] = "a\nb".into();
+        let p = check(std::slice::from_ref(&x));
+        assert!(p.iter().any(|p| p.error && p.text.contains("line breaks")) && !p.iter().any(|p| p.text.contains("control characters")), "{p:?}");
+    }
+
+    #[test]
+    fn drops_and_resistance_by_weapon_class_read_back_clean() {
+        use super::*;
+        assert_eq!(clean_drops("lsw:gb5_medkit 50 AK47 200 hp:50 10 bad/x 5 he"), "lsw:gb5_medkit 50 ak47 100");
+        assert_eq!(clean_drops("a 1 b 2 c 3 d 4 e 5"), "a 1 b 2 c 3 d 4");
+        assert_eq!(clean_resist("rifle 0.5 shotgun 9 fire 0 rifle 2 laser 3 knife x"), "rifle 0.5 shotgun 4 fire 0");
+        let doc = Doc::parse("[tank]\nbase = brute\ndrops = lsw:gb5_medkit 25\nresist = explosive 0.25 knife 2\n");
+        let r = resolve(&doc);
+        let t = &r.iter().find(|x| x.t.name == "tank").unwrap().t;
+        assert_eq!((t.drops.as_str(), t.resist.as_str()), ("lsw:gb5_medkit 25", "explosive 0.25 knife 2"));
+        // written back as it reads, and a shared weapon a drop names counts as used
+        let text = write("", std::slice::from_ref(t)).unwrap();
+        assert!(text.contains("drops = lsw:gb5_medkit 25") && text.contains("resist = explosive 0.25 knife 2"), "{text}");
+        assert!(super::super::weaponkind::refs_in_text(&text).contains("gb5_medkit"));
     }
 
     #[test]

@@ -968,11 +968,16 @@ impl MapStore {
         // a Loner-Strike map that brings its creatures (creatures/creatures.ini): checked before
         // anything goes in, added to creatures.ini as its own block once the map is in
         let pack = if src.join("loner-strike.json").is_file() { crate::tools::creaturepack::find_pack(&src).map(|(_, t)| t) } else { None };
+        // (and its custom weapons, weapons/weapons.ini: checked the same way, added as its block)
+        let weapons = src.join("loner-strike.json").is_file() && src.join(crate::tools::weaponkind::BUNDLE_INI).is_file();
         // (named under the uploader's namespace: the community list's entry, else their name)
         let idx = crate::tools::community::index_cached();
-        let ns = if pack.is_some() { crate::tools::community::install_namespace(idx.items.iter().find(|i| i.model == crate::tools::community::Model::Mod && i.gb == mod_id)).map_err(|e| bad(&e))? } else { String::new() };
+        let ns = if pack.is_some() || weapons { crate::tools::community::install_namespace(idx.items.iter().find(|i| i.model == crate::tools::community::Model::Mod && i.gb == mod_id)).map_err(|e| bad(&e))? } else { String::new() };
         if let Some(t) = &pack {
             crate::tools::creaturepack::check_pack(&self.cstrike, t, &ns).map_err(|e| bad(&format!("{e} The map wasn't installed.")))?;
+        }
+        if weapons {
+            crate::tools::weaponkind::read_pack(&src, &ns).map_err(|e| bad(&format!("{e} The map wasn't installed.")))?;
         }
         // (a map that names a model or sprite neither the download nor the game has crashes the
         // game or server the moment it loads: refused, with what's missing named)
@@ -1031,6 +1036,10 @@ impl MapStore {
         if let Some(t) = &pack {
             let key = crate::tools::communitylib::dir_name(crate::tools::community::Model::Mod, mod_id);
             crate::tools::creaturepack::install_pack(&self.cstrike, &key, t, Some(&src), &ns).map_err(|e| bad(&e))?;
+        }
+        if weapons {
+            let key = crate::tools::communitylib::dir_name(crate::tools::community::Model::Mod, mod_id);
+            crate::tools::weaponkind::install_bundle(&self.cstrike, &src, &key, &ns).map_err(|e| bad(&e))?;
         }
         if !maps.is_empty() || !installed.is_empty() {
             self.save_shot(&info, &maps);
@@ -1281,10 +1290,15 @@ impl MapStore {
     pub fn uninstall_section(&self, section: &str, mod_id: i64) -> Result<Value, StoreError> {
         let sec = content::section(section).ok_or_else(|| StoreError::Bad("unknown section".into()))?;
         if sec.key == "maps" {
+            let key = crate::tools::communitylib::dir_name(crate::tools::community::Model::Mod, mod_id);
+            // the custom weapons it brought stay while something else here uses one (its own maps don't count)
+            let own_maps: Vec<String> = self.records().get(&mod_id.to_string()).map(|r| r["maps"].as_array().into_iter().flatten().filter_map(|m| m.as_str().map(String::from)).collect()).unwrap_or_default();
+            crate::tools::weaponkind::guard(&self.cstrike, &key, &crate::tools::weaponkind::Except { maps: own_maps, mode: String::new(), creatures: true }).map_err(StoreError::Bad)?;
             let (maps, kept) = self.uninstall_maps(mod_id)?;
             // the shared creatures it brought (its block in creatures.ini; types another item brings stay)
-            let key = crate::tools::communitylib::dir_name(crate::tools::community::Model::Mod, mod_id);
             let files = crate::tools::creaturepack::uninstall_pack(&self.cstrike, &key).map_err(StoreError::Bad)?;
+            // and its custom weapons (their block in weapons.ini, the files only they wrote)
+            crate::tools::weaponsend::drop_block(&self.cstrike, &key).map_err(StoreError::Bad)?;
             let mut v = if files.is_empty() { json!({"maps": maps}) } else { json!({"maps": maps, "files": files}) };
             // maps that come with Loner-Strike: their files stay (the app's own), only the download is forgotten
             if !kept.is_empty() {

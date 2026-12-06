@@ -97,7 +97,14 @@ export type Item = {
   creatures?: { name: string; model: boolean; sounds: number }[];
   /** Weapon Studio: the shared weapons it brings (weapons/weapons.ini in its package) */
   weapons?: { name: string; model: boolean; sounds: number }[];
+  /** Weapon Studio: shared weapons it uses that come from Community on their own */
+  needsWeapons?: string[];
 };
+
+/** A shared custom weapon a creation uses: whether this game has it and the Community weapon that brings it. */
+export type WeaponNeed = { name: string; have: boolean; item: (NeedLink & { author?: string }) | null };
+/** Asked before installing: the custom weapons it uses that this game doesn't have (note: the weapon's own trust question). */
+export type WeaponAsk = { name: string; item: (NeedLink & { author?: string }) | null; note?: string | null };
 
 export type GbFile = { id: number; file: string; size: number; added: number; md5: string; clean: boolean; supported: boolean };
 
@@ -111,6 +118,8 @@ export type Details = {
   otherGame?: string | null;
   /** a mode's "Plays on" and "Needs" (its requirements), each with whether you have it */
   needs?: Needs | null;
+  /** the shared custom weapons it uses (Weapon Studio), each with whether you have it */
+  needsWeapons?: WeaponNeed[] | null;
 };
 
 export type NeedLink = { model: Model; id: number; name: string };
@@ -141,6 +150,10 @@ export type Readiness = {
   assets: CreditAsset[]; credits: AssetCredit[];
   /** custom creatures it brings: "runner_x (with its model)" */
   creatures?: string[];
+  /** your custom weapons it brings (packed, named for your account) */
+  weapons?: string[];
+  /** shared custom weapons it uses (fetched from Community on install) */
+  needsWeapons?: string[];
   /** the publisher's GameBanana member id this computer knows (0: ask for the profile link) */
   member?: number;
   /** the warnings about the map's own files and textures (also in warnings) */
@@ -176,8 +189,10 @@ export const browse = (kind: string, q: string, sort: string, refresh = false, s
 
 export const details = (model: Model, id: number, signal?: AbortSignal) => get<Details>(`${base}/item/${model.toLowerCase()}/${id}`, signal);
 
-export const tryIt = (model: Model, id: number, confirmed: boolean, file?: number, risks?: string[]) =>
-  post<{ ok: boolean; job: string; section: string; map: string | null; kind?: "prefab" | "mode" | "creature" | "weapon"; types?: string[]; message?: string; prefabs?: string[]; wads?: string[]; mode?: string; name?: string; needsConfirm?: string; risks?: string[]; riskCodes?: string[]; differs?: boolean }>(`${base}/try`, { model, id, confirmed, ...(file ? { file } : {}), ...(risks ? { risks } : {}) });
+/** Try it / Get. `withWeapons`: the shared custom weapons it uses that aren't here: true gets them
+ *  from Community first, false installs without them, undefined asks (askWeapons). */
+export const tryIt = (model: Model, id: number, confirmed: boolean, file?: number, risks?: string[], withWeapons?: boolean) =>
+  post<{ ok: boolean; job: string; section: string; map: string | null; kind?: "prefab" | "mode" | "creature" | "weapon"; types?: string[]; message?: string; prefabs?: string[]; wads?: string[]; mode?: string; name?: string; needsConfirm?: string; risks?: string[]; riskCodes?: string[]; differs?: boolean; askWeapons?: WeaponAsk[]; question?: string; weaponsAdded?: string[]; missingWeapons?: string[]; weapons?: string[] }>(`${base}/try`, { model, id, confirmed, ...(file ? { file } : {}), ...(risks ? { risks } : {}), ...(withWeapons !== undefined ? { withWeapons } : {}) });
 
 export const readiness = (map: string, signal?: AbortSignal) =>
   get<{ ready: Readiness; suggestedModes: string[]; modeChoices?: { id: string; name: string; uid: string; studio: boolean }[]; tag: string; projects?: SourceProject[]; origin?: MapOrigin }>(`${base}/publish/${encodeURIComponent(map)}`, signal);
@@ -249,6 +264,10 @@ export type ModeReady = {
   requirementWarnings?: string[];
   /** custom creatures it brings: "runner_x (with its model)" */
   creatures?: string[];
+  /** your custom weapons it brings (packed, named for your account) */
+  weapons?: string[];
+  /** shared custom weapons it uses (fetched from Community on install) */
+  needsWeapons?: string[];
   /** the publisher's GameBanana member id this computer knows (0: ask for the profile link) */
   member?: number;
 };

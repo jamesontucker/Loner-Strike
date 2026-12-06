@@ -219,6 +219,122 @@ pub fn carry(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<St
     Ok(json!({"types": names, "kept": kept, "skipped": skipped, "logic": logic}))
 }
 
+/// Puts the custom weapons `used` names (and every weapon they need) on a server as the block
+/// `id`, in place of the one it had, for something that went there (a community mode, a map, the
+/// player's creatures): copied from this computer's game, your own as you have them and installed
+/// ones with only the files their package wrote here. A weapon the server's own part defines,
+/// or another block there already brings, isn't added again. Their logic plugins go too.
+/// Nothing to put: the block just goes. Returns {"types": [...], "kept": [...], "skipped": [...]}.
+pub fn carry_used(local_game: &Path, server_game: &Path, id: &str, used: &BTreeSet<String>) -> Result<Value, String> {
+    if !cp::valid_id(id) {
+        return Err("That can't be named in weapons.ini.".into());
+    }
+    let (local_user, local_blocks) = cp::split_blocks(&read_latin1(&local_game.join(FILE_REL)));
+    let own = sections(&local_user);
+    let (server_user, server_blocks) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
+    let theirs = sections(&server_user);
+    let there: BTreeSet<String> = server_blocks.iter().filter(|b| b.id != id).flat_map(|b| sections(&b.body).into_keys()).collect();
+    // (name, section, files) for each, needs included
+    let mut found: Vec<(String, String, Vec<String>)> = Vec::new();
+    let mut skipped: Vec<String> = Vec::new();
+    let mut queue: Vec<String> = used.iter().map(|n| n.to_ascii_lowercase()).collect();
+    let mut i = 0;
+    while i < queue.len() && found.len() < weapons::MAX_WEAPONS {
+        let n = queue[i].clone();
+        i += 1;
+        if found.iter().any(|(x, _, _)| *x == n) || skipped.contains(&n) {
+            continue;
+        }
+        if theirs.contains_key(&n) || there.contains(&n) {
+            skipped.push(n);
+            continue;
+        }
+        let (body, files) = if let Some(b) = own.get(&n) {
+            let fs: Vec<String> = weapons::parse(b).iter().flat_map(files_of).collect();
+            (b.clone(), fs)
+        } else if let Some(blk) = local_blocks.iter().find(|b| sections(&b.body).contains_key(&n)) {
+            let b = sections(&blk.body).remove(&n).unwrap_or_default();
+            // (an installed weapon's files: only those its package wrote here, never a player's own)
+            let fs: Vec<String> = weapons::parse(&b).iter().flat_map(files_of).filter(|f| blk.wrote.iter().any(|w| w.eq_ignore_ascii_case(f)) || f.starts_with("sprites/weapon_lsw_")).collect();
+            (b, fs)
+        } else {
+            // (not on this computer: the server plays without it, as here)
+            continue;
+        };
+        for w in weapons::parse(&body) {
+            queue.extend(super::weaponlayer::needs(&w.more));
+        }
+        found.push((n, body, files));
+    }
+    drop_block(server_game, id)?;
+    if found.is_empty() {
+        return Ok(json!({"types": [], "skipped": skipped}));
+    }
+    let mut files: Vec<String> = Vec::new();
+    for (_, _, fs) in &found {
+        for f in fs {
+            if !files.iter().any(|x| x.eq_ignore_ascii_case(f)) {
+                files.push(f.clone());
+            }
+        }
+    }
+    let mut wrote: Vec<String> = Vec::new();
+    let mut kept: Vec<String> = Vec::new();
+    for rel in &files {
+        let (Some(src), Some(dest)) = (weapons::inside(local_game, rel), weapons::inside(server_game, rel)) else { continue };
+        if !src.is_file() || std::fs::symlink_metadata(&src).map(|m| !m.is_file()).unwrap_or(true) {
+            continue;
+        }
+        if dest.exists() {
+            if !crate::archive::same_file(&src, &dest) {
+                kept.push(rel.clone());
+            }
+            continue;
+        }
+        if let Some(d) = dest.parent() {
+            std::fs::create_dir_all(d).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
+        }
+        std::fs::copy(&src, &dest).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
+        wrote.push(rel.clone());
+    }
+    let names: Vec<String> = found.iter().map(|(n, _, _)| n.clone()).collect();
+    let body: String = found.iter().map(|(_, b, _)| b.as_str()).collect();
+    let p = server_game.join(FILE_REL);
+    let (user, mut blocks) = cp::split_blocks(&read_latin1(&p));
+    let b = format!("; >>> from {id}\n; types: {}\n{}{}{}; <<< end {id}\n", names.join(" "), if files.is_empty() { String::new() } else { format!("; files: {}\n", files.join(" ")) }, if wrote.is_empty() { String::new() } else { format!("; wrote: {}\n", wrote.join(" ")) }, body);
+    let (_, mut new) = cp::split_blocks(&b);
+    blocks.append(&mut new);
+    write_ini(&p, &cp::join_blocks(&user, &blocks), "Add custom weapons to a server")?;
+    let mut logic: Vec<String> = Vec::new();
+    for n in &names {
+        if carry_logic(local_game, server_game, n)?.is_some() {
+            logic.push(n.clone());
+        }
+    }
+    Ok(json!({"types": names, "kept": kept, "skipped": skipped, "logic": logic}))
+}
+
+/// The block id a map's custom weapons have on a server (the creatures' map block id).
+pub fn map_block_id(map: &str) -> Option<String> {
+    super::creaturesrv::map_block_id(map)
+}
+
+/// Takes the weapon blocks of maps that aren't on the server any more off it.
+pub fn prune(server_game: &Path) -> Result<bool, String> {
+    let (_, blocks) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
+    let mut any = false;
+    for b in blocks {
+        let Some(map) = b.id.strip_prefix("map.") else { continue };
+        let gone = !server_game.join("maps").join(format!("{map}.bsp")).is_file()
+            && !std::fs::read_dir(server_game.join("maps")).map(|d| d.flatten().any(|e| e.file_name().to_string_lossy().eq_ignore_ascii_case(&format!("{map}.bsp")))).unwrap_or(false);
+        if gone {
+            drop_block(server_game, &b.id)?;
+            any = true;
+        }
+    }
+    Ok(any)
+}
+
 /// Puts `add` on a server and takes `remove` off, keeping (and bringing up to date) the rest of
 /// what was sent before.
 pub fn send(local_game: &Path, server_game: &Path, add: &[String], remove: &[String]) -> Result<Value, String> {

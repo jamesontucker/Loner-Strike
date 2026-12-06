@@ -426,16 +426,26 @@ def clean_item(raw):
         _bad("creatures")
     if creatures:
         it["creatures"] = creatures
-    # Weapon Studio: the shared weapons a weapon package carries (gb<id>_<name>, 24 at most)
+    # Weapon Studio: the shared weapons a package carries (gb<id>_<name>, 24 at most): a weapon
+    # package's own, or a map's, mode's or creature's custom weapons packed with it
     weapons = []
-    for w in _list(raw, "weapons", 4):
-        if not isinstance(w, dict) or not isinstance(w.get("name"), str) or not re.match(r"^gb[1-9][0-9]{0,8}_[a-z0-9_]{1,22}$", w["name"]) or len(w["name"]) > 24 or kind != "weapon":
+    for w in _list(raw, "weapons", 16):
+        if not isinstance(w, dict) or not _weapon_name(w.get("name")) or kind not in WEAPON_KINDS:
             _bad("weapons")
         weapons.append({"name": w["name"], "model": _bool(w, "model"), "sounds": _int(w, "sounds", 0, 8)})
     if kind == "weapon" and not weapons:
         _bad("weapons")
     if weapons:
         it["weapons"] = weapons
+    # ...and the shared weapons it uses that come from Community on their own (fetched on install)
+    needs = []
+    for n in _list(raw, "needsWeapons", 16):
+        if not _weapon_name(n) or kind not in WEAPON_KINDS:
+            _bad("needsWeapons")
+        if n not in needs and not any(w["name"] == n for w in weapons):
+            needs.append(n)
+    if needs:
+        it["needsWeapons"] = sorted(needs)
 
     m = _obj(raw, "map")
     if kind == "map" and m is None:
@@ -888,6 +898,29 @@ CONTENT = {"maps": (".bsp", ".nav", ".txt", ".res", ".lsv"), "gfx": (".tga", ".b
            "sound": (".wav", ".mp3"), "sprites": (".spr",), "overviews": (".txt", ".bmp", ".tga")}
 
 
+# kinds that may carry or name custom weapons (Weapon Studio)
+WEAPON_KINDS = ("weapon", "map", "mode", "creature")
+WEAPON_NAME = re.compile(r"^gb[1-9][0-9]{0,8}_[a-z0-9_]{1,22}$")
+
+
+def _weapon_name(n):
+    return isinstance(n, str) and len(n) <= 24 and WEAPON_NAME.match(n) is not None
+
+
+def _weapon_bundle_path(kind, p, parts, ext):
+    """A map's, mode's or creature's packed custom weapons: weapons/weapons.ini, their HUD
+    entries, their files under the uploader's lsw/ folders, and (modes and creatures, whose
+    installing app builds them) their logic graphs under weapons/logic/."""
+    top = parts[0]
+    if p == "weapons/weapons.ini":
+        return True
+    if len(parts) == 2 and top == "sprites" and re.match(r"^weapon_lsw_gb[1-9][0-9]{0,8}_[a-z0-9_]{1,20}\.txt$", parts[1]):
+        return True
+    if len(parts) >= 4 and parts[1] == "lsw" and ((top == "models" and ext == ".mdl") or (top == "sound" and ext == ".wav") or (top == "sprites" and ext == ".spr")):
+        return True
+    return kind in ("mode", "creature") and p.startswith("weapons/logic/") and len(parts) == 3 and re.match(r"^lsw_gb[1-9][0-9]{0,8}_[a-z0-9_]{1,20}\.graph\.json$", parts[2]) is not None
+
+
 def allowed_path(kind, p):
     """May this (normalised) path be in a package of this kind? An allow-list: anything not
     named here is refused."""
@@ -907,7 +940,11 @@ def allowed_path(kind, p):
         assets = len(parts) >= 2 and ((top == "models" and ext == ".mdl") or (top == "sound" and ext == ".wav") or (top == "sprites" and ext == ".spr"))
         hud = len(parts) == 2 and top == "sprites" and re.match(r"^weapon_lsw_gb[1-9][0-9]{0,8}_[a-z0-9_]{1,20}\.txt$", parts[1]) is not None
         preview = top == "weapons" and len(parts) == 2 and parts[1].startswith("preview") and ext in (".png", ".jpg", ".jpeg")
-        return assets or hud or preview
+        # (its logic graphs: Game Mode Studio data the installing app builds)
+        logic = top == "logic" and len(parts) == 2 and re.match(r"^lsw_gb[1-9][0-9]{0,8}_[a-z0-9_]{1,20}\.graph\.json$", parts[1]) is not None
+        return assets or hud or preview or logic
+    if kind in WEAPON_KINDS and _weapon_bundle_path(kind, p, parts, ext):
+        return True
     if kind == "creature":
         # one shared type: its creatures.ini section(s), its models and sounds, a preview picture
         assets = len(parts) >= 2 and top in ("models", "sound") and ext in (".mdl", ".wav")

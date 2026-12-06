@@ -28,6 +28,33 @@ class WeaponKind(unittest.TestCase):
             cm.package_item(json.dumps({"schema": 1, "item": dict(raw, weapons=[])}).encode(), "weapon")
         self.assertIn("weapon", cm.KINDS)
 
+    def test_logic_in_a_weapon_package(self):
+        self.assertTrue(cm.allowed_path("weapon", "logic/lsw_gb42_disc.graph.json"))
+        self.assertFalse(cm.allowed_path("weapon", "logic/other.graph.json"))
+
+    def test_maps_modes_and_creatures_carry_weapons(self):
+        for kind in ("map", "mode", "creature"):
+            for p in ["weapons/weapons.ini", "models/lsw/gb42/v_plasma.mdl", "sound/lsw/gb42/fire.wav", "sprites/lsw/gb42/hud.spr", "sprites/weapon_lsw_gb42_plasma.txt"]:
+                self.assertTrue(cm.allowed_path(kind, p), (kind, p))
+            self.assertFalse(cm.allowed_path(kind, "weapons/x.amxx"), kind)
+        # logic graphs travel with modes and creatures (the installing app builds them), not maps
+        self.assertTrue(cm.allowed_path("mode", "weapons/logic/lsw_gb42_disc.graph.json"))
+        self.assertTrue(cm.allowed_path("creature", "weapons/logic/lsw_gb42_disc.graph.json"))
+        self.assertFalse(cm.allowed_path("map", "weapons/logic/lsw_gb42_disc.graph.json"))
+        self.assertFalse(cm.allowed_path("prefab", "weapons/weapons.ini"))
+
+    def test_entries_name_the_weapons_they_need(self):
+        raw = {"kind": "mode", "name": "Disc wars", "author": "jam", "summary": "", "games": ["cstrike"], "tags": [], "mode": {"id": "discwars", "plugins": [], "review": "none", "maps": []},
+               "weapons": [{"name": "gb42_plasma", "model": True, "sounds": 0}], "needsWeapons": ["gb7_disc", "gb7_disc", "gb42_plasma"]}
+        it = cm.package_item(json.dumps({"schema": 1, "item": raw}).encode(), "mode")
+        self.assertEqual(it["weapons"][0]["name"], "gb42_plasma")
+        self.assertEqual(it["needsWeapons"], ["gb7_disc"])
+        for bad in [["disc"], ["gb0_x"], [5]]:
+            with self.assertRaises(Exception):
+                cm.package_item(json.dumps({"schema": 1, "item": dict(raw, needsWeapons=bad)}).encode(), "mode")
+        with self.assertRaises(Exception):
+            cm.package_item(json.dumps({"schema": 1, "item": dict(raw, kind="spray", needsWeapons=["gb7_disc"])}).encode(), "spray")
+
 
 if __name__ == "__main__":
     unittest.main()

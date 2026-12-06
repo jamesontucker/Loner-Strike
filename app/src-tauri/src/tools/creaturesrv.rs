@@ -273,10 +273,18 @@ pub fn after_map_copy(local_game: &Path, game: &str, server_game: &Path, map: &s
         let bytes = crate::caps::read_file(bsp, "map", 512 << 20)?;
         let ents = cp::bsp_entities(&bytes).unwrap_or_default();
         let _ = prune(server_game);
-        carry_map(local_game, game, server_game, map, &ents)
+        let v = carry_map(local_game, game, server_game, map, &ents)?;
+        // the custom weapons its spawners name and its creatures drop (Weapon Studio), as the map's block
+        let _ = super::weaponsend::prune(server_game);
+        if let Some(id) = map_block_id(map) {
+            let mut used = super::weaponkind::refs_in_text(&ents);
+            used.extend(super::weaponkind::refs_in_text(&cp::block_text(server_game, &id).unwrap_or_default()));
+            super::weaponsend::carry_used(local_game, server_game, &id, &used)?;
+        }
+        Ok(v)
     })();
     if let Err(e) = r {
-        crate::diagnostics::log_error("creatures to a server", &format!("{map}: {e}"));
+        crate::diagnostics::log_error("creatures and weapons to a server", &format!("{map}: {e}"));
     }
 }
 

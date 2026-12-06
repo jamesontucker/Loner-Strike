@@ -199,7 +199,11 @@ pub fn send(local_game: &Path, game: &str, server_game: &Path, add: &[String], r
     want.extend(add.iter().map(|n| n.to_ascii_lowercase()));
     want.retain(|n| !drop.contains(n));
     let mut v = creaturesrv::carry_types(local_game, game, server_game, ID, &want, "your creatures")?;
+    // the custom weapons they drop (Weapon Studio) go along, as the same block id in weapons.ini
+    let sent_text = cp::block_text(server_game, ID).unwrap_or_default();
+    let w = super::weaponsend::carry_used(local_game, server_game, ID, &super::weaponkind::refs_in_text(&sent_text))?;
     if let Value::Object(o) = &mut v {
+        o.insert("weapons".into(), w["types"].clone());
         o.insert("sent".into(), json!(want.iter().filter(|n| add.iter().any(|a| a.eq_ignore_ascii_case(n))).collect::<Vec<_>>()));
         o.insert("removed".into(), json!(drop.iter().collect::<Vec<_>>()));
     }

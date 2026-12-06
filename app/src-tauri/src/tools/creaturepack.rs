@@ -919,7 +919,10 @@ pub fn parse_pack(text: &str) -> Result<Parsed, String> {
                 // no value may hold .. \\ or : (whatever the key); file values are models/....mdl
                 // and sounds under sound/
                 let file_key = low == "model" || low.starts_with("snd_");
-                if v.contains("..") || v.contains('\\') || v.contains(':') {
+                // (drops name custom weapons as lsw:<name>: the only ':' a value may hold, and only
+                // when the whole value is what the Studio writes)
+                let drops_ok = low == "drops" && creatures::clean_drops(&v) == v.to_ascii_lowercase();
+                if v.contains("..") || v.contains('\\') || (v.contains(':') && !drops_ok) {
                     return Err(crate::i18n::Msg::new("tools.creaturepack.aCreatureInTheDownload", "A creature in the download names a file it can't use ({{file}}).").arg("file", &v).en());
                 }
                 if !file_key && low != "name" && v.contains('/') {
