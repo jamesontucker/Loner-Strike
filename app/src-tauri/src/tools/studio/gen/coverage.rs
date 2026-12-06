@@ -705,7 +705,7 @@ pub(crate) fn problems(g: &Graph, v: &View, p: &mut Vec<Problem>) {
                 let al = prm(n, def, "along");
                 match al.as_str() {
                     Some("dir") if !wired(n, "dir") => p.push(err(&n.id, &Msg::new("studio.gen.alongDirectionNeeds", "Along set to “The Direction” needs a direction wired into Direction.").en())),
-                    Some("away") if !wired(n, "point") => p.push(err(&n.id, &Msg::new("studio.gen.awayFromPoint", "Away from the Point needs a position wired into Away from point.").en())),
+                    Some("away") if !wired(n, "point") => p.push(err(&n.id, &Msg::new("studio.gen.awayFromPoint", "Along set to “Away from the Point” needs a position wired into Away from point.").en())),
                     _ => {}
                 }
             }

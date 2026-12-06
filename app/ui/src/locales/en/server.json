@@ -1369,7 +1369,7 @@
       "answerIsEmpty": "Answer {{n}} is empty (Answers is {{count}}).",
       "anyButtonReleased": "Any button, released: this runs every time a player lets go of a move key too, many times a second while they play.",
       "assetMustBe": "{{label}} must be {{what}}, up to 64 letters, digits, _ - . or /.",
-      "awayFromPoint": "Away from the Point needs a position wired into Away from point.",
+      "awayFromPoint": "Along set to “Away from the Point” needs a position wired into Away from point.",
       "beamNeedsTexture": "A beam needs texture=sprites/...spr in Keys, or it removes itself.",
       "bothAtEntity": "Both At entity and At position are wired: At position wins (Local offset works with At entity).",
       "commandLsSmall": "Command is ls_ and small letters only (like ls_dash), at most 31 characters: it can't be any of the game's own commands.",
