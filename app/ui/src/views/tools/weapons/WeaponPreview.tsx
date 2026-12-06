@@ -12,6 +12,8 @@ import { ModelView } from "../assets/ModelView";
 import { lookModel, soundUrl } from "../creatures/creaturesApi";
 import "../creatures/creatures.css";
 import "./weapons.css";
+import { ArcChart, DamageChart, Economy, SprayChart, Timeline } from "./WeaponCharts";
+import { STOCK, stockOf } from "./stock";
 import { damageAt, HIT_MULT, patternPoints, pelletsFired, type Weapon } from "./weaponsApi";
 import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
@@ -77,6 +79,8 @@ export default function WeaponPreview({ w, baseName, compact = false }: { w: Wea
   const [hits, setHits] = useState<Hit[]>([]);
   const [firing, setFiring] = useState(false);
   const [shots, setShots] = useState(0);
+  const [view, setViewTab] = useState<"fire" | "damage" | "timeline" | "spray" | "arc" | "money">("fire");
+  const [vs, setVs] = useState<string>("");
   const timers = useRef<number[]>([]);
 
   useEffect(() => {
@@ -151,6 +155,7 @@ export default function WeaponPreview({ w, baseName, compact = false }: { w: Wea
     timers.current.push(window.setTimeout(() => (setFiring(false), setMove("idle")), n * w.rate * 1000 + 400));
   };
 
+  const vsId = vs || (STOCK.some((x) => x.id === baseName) ? baseName : "ak47");
   const landed = hits.filter((h) => h.part);
   const dealt = landed.reduce((s, h) => s + h.dmg, 0);
   // a kill (100 health, no armor) at this distance with every bullet in the chest
@@ -158,7 +163,7 @@ export default function WeaponPreview({ w, baseName, compact = false }: { w: Wea
   const toKill = Math.ceil(100 / Math.max(perShot, 0.01));
   const ttk = (toKill - 1) * w.rate;
   // the target: 1 unit = scale px, with room for the spread around it
-  const view = useMemo(() => {
+  const box = useMemo(() => {
     const spreadPx = Math.max(40, Math.tan(((Math.max(w.spread_deg, 1) * STANCE[stance]) * Math.PI) / 180) * dist * 1.2);
     return { w: Math.max(36, spreadPx), top: 50 + Math.max(30, spreadPx), bottom: Math.min(-6, 50 - spreadPx) };
   }, [w.spread_deg, stance, dist]);
@@ -187,24 +192,44 @@ export default function WeaponPreview({ w, baseName, compact = false }: { w: Wea
 
       {!compact && <div className="ws-range">
         <div className="ws-range-head">
-          <h4>{tx("testFire")}</h4>
-          <button type="button" className="btn primary" onClick={firing ? stop : testFire}>
-            {firing ? tx("stop") : tx("fire")}
-          </button>
+          <Segmented label={tx("viz.view")} values={["fire", "damage", "timeline", "spray", ...(w.projectile !== "none" ? ["arc"] : []), "money"].join(" ")} labels={[tx("viz.tab.fire"), tx("viz.tab.damage"), tx("viz.tab.timeline"), tx("viz.tab.spray"), ...(w.projectile !== "none" ? [tx("viz.tab.arc")] : []), tx("viz.tab.money")].join("|")} current={view === "arc" && w.projectile === "none" ? "fire" : view} onPick={(v) => setViewTab(v as typeof view)} />
+          {view === "fire" && (
+            <button type="button" className="btn primary" onClick={firing ? stop : testFire}>
+              {firing ? tx("stop") : tx("fire")}
+            </button>
+          )}
         </div>
+        {view !== "fire" && view !== "arc" && (
+          <label className="ws-vs">
+            {tx("viz.compare")}
+            <select value={vsId} aria-label={tx("viz.compare")} onChange={(e) => setVs(e.target.value)}>
+              {STOCK.map((x) => (
+                <option key={x.id} value={x.id}>
+                  {x.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        {view === "damage" && <DamageChart w={w} stock={stockOf(vsId)} base={stockOf(baseName)} />}
+        {view === "timeline" && <Timeline w={w} stock={stockOf(vsId)} base={stockOf(baseName)} />}
+        {view === "spray" && <SprayChart w={w} stock={stockOf(vsId)} />}
+        {view === "arc" && w.projectile !== "none" && <ArcChart w={w} />}
+        {view === "money" && <Economy w={w} stock={stockOf(vsId)} />}
+        {view === "fire" && <>
         <Segmented label={tx("distance")} values={DISTANCES.join(" ")} labels={DISTANCES.map((d) => tx("meters", { n: Math.round(d * 0.0254) })).join("|")} current={String(dist)} onPick={(v) => (setDist(Number(v)), setHits([]))} />
         <Segmented label={tx("stanceLabel")} values="still moving air ducking" labels={[tx("stance.still"), tx("stance.moving"), tx("stance.air"), tx("stance.ducking")].join("|")} current={stance} onPick={(v) => (setStance(v as Stance), setHits([]))} />
         {w.projectile !== "none" ? (
           <p className="cs-note">{tx("projectileNote", { speed: Math.round(w.proj_speed), secs: (dist / Math.max(w.proj_speed, 1)).toFixed(2) })}</p>
         ) : (
-          <svg className="ws-target" viewBox={`${-view.w} ${-view.top} ${view.w * 2} ${view.top - view.bottom}`} role="img" aria-label={tx("targetLabel", { hits: landed.length, shots: hits.length })}>
+          <svg className="ws-target" viewBox={`${-box.w} ${-box.top} ${box.w * 2} ${box.top - box.bottom}`} role="img" aria-label={tx("targetLabel", { hits: landed.length, shots: hits.length })}>
             <g transform="scale(1,-1)">
               {AREAS.slice().reverse().map((a) => (
                 <rect key={a.part + a.y0} x={-a.half} y={a.y0} width={a.half * 2} height={a.y1 - a.y0} className={`ws-area ws-${a.part}`} />
               ))}
-              <line x1={-view.w} x2={view.w} y1={0} y2={0} className="ws-floor" />
+              <line x1={-box.w} x2={box.w} y1={0} y2={0} className="ws-floor" />
               {hits.map((h, i) => (
-                <circle key={i} cx={h.x} cy={h.y} r={Math.max(0.9, view.w / 60)} className={h.part ? "ws-hit" : "ws-miss"} />
+                <circle key={i} cx={h.x} cy={h.y} r={Math.max(0.9, box.w / 60)} className={h.part ? "ws-hit" : "ws-miss"} />
               ))}
             </g>
           </svg>
@@ -224,6 +249,7 @@ export default function WeaponPreview({ w, baseName, compact = false }: { w: Wea
           </div>
         </dl>
         <p className="cs-note muted">{tx("previewHonest")}</p>
+        </>}
       </div>}
     </div>
   );

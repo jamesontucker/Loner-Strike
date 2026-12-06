@@ -50,3 +50,46 @@
 .ws-offers th, .ws-offers td { text-align: left; padding: 6px 5px; border-bottom: 1px solid var(--line); }
 .ws-offers th { font-weight: 600; font-size: 0.85em; color: var(--bone-dim); }
 .ws-offers .cs-numbox { width: 78px; }
+
+/* the visualizer (WeaponCharts.tsx): hit areas wear the validated categorical palette (blue,
+   orange, aqua, yellow; dataviz validate_palette.js on the chart surface #3e4637: CVD and normal
+   vision pass, contrast under 3:1, so every line has a direct label and there's a table view) */
+.ws-range { --ws-c1: #338ced; --ws-c2: #e76624; --ws-c3: #00a888; --ws-c4: #d28e05; }
+.ws-chart { display: grid; gap: 8px; }
+.ws-chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; }
+.ws-chart-head h5 { margin: 0; font-size: 0.95em; }
+.ws-svg { width: 100%; height: auto; background: var(--bg); box-shadow: var(--sunken); border-radius: 4px; display: block; }
+.ws-grid { stroke: var(--line); stroke-width: 1; }
+.ws-axis { fill: var(--bone-dim); font-size: 9px; font-variant-numeric: tabular-nums; }
+.ws-label { fill: var(--bone); font-size: 9px; }
+.ws-muted { color: var(--bone-faint); fill: var(--bone-faint); opacity: 0.8; }
+.ws-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ws-line.ws-stock { stroke: var(--bone-faint); stroke-dasharray: 4 3; stroke-width: 1.5; opacity: 0.8; }
+.ws-c1 { stroke: var(--ws-c1); fill: var(--ws-c1); } .ws-line.ws-c1 { fill: none; }
+.ws-c2 { stroke: var(--ws-c2); fill: var(--ws-c2); } .ws-line.ws-c2 { fill: none; }
+.ws-c3 { stroke: var(--ws-c3); fill: var(--ws-c3); } .ws-line.ws-c3 { fill: none; }
+.ws-c4 { stroke: var(--ws-c4); fill: var(--ws-c4); } .ws-line.ws-c4 { fill: none; }
+.ws-dot { stroke: none; }
+.ws-mark { stroke: var(--bg); stroke-width: 2; }
+.ws-cross { stroke: var(--bone-faint); stroke-width: 1; stroke-dasharray: 2 2; }
+.ws-tip { margin: 0; font-size: 0.85em; font-variant-numeric: tabular-nums; }
+.ws-viz-table { width: 100%; border-collapse: collapse; font-size: 0.85em; font-variant-numeric: tabular-nums; }
+.ws-viz-table caption { text-align: left; color: var(--bone-dim); padding-bottom: 4px; }
+.ws-viz-table th, .ws-viz-table td { text-align: right; padding: 3px 6px; border-top: 1px solid var(--line); }
+.ws-viz-table th:first-child, .ws-viz-table td:first-child { text-align: left; padding-left: 0; }
+.ws-span { stroke: none; }
+.ws-span-draw { fill: var(--bone-faint); opacity: 0.25; }
+.ws-span-reload { fill: var(--ws-c4); opacity: 0.45; }
+.ws-tick { stroke-width: 1.5; }
+.ws-tick.ws-stock { stroke: var(--bone-faint); }
+.ws-stats-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1180px) { .ws-stats-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ws-blast { fill: var(--ws-c2); fill-opacity: 0.18; stroke: var(--ws-c2); stroke-width: 1; }
+.ws-slider { display: flex; align-items: center; gap: 8px; font-size: 0.9em; }
+.ws-slider input { flex: 1; }
+.ws-vs { display: flex; align-items: center; gap: 8px; font-size: 0.9em; }
+.ws-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.ws-tile { background: var(--bg); box-shadow: var(--sunken); border-radius: 4px; padding: 8px 10px; display: grid; gap: 2px; }
+.ws-tile dt { font-size: 0.78em; color: var(--bone-dim); }
+.ws-tile dd { margin: 0; font-size: 1.15em; font-variant-numeric: tabular-nums; }
+.ws-tile dd.ws-muted { font-size: 0.8em; }
