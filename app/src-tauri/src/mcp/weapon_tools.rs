@@ -40,6 +40,12 @@ pub fn specs() -> Vec<Spec> {
             description: "Sends weapons (with their files and logic) to the person's servers, or takes them off. Asks the person first." },
         Spec { name: "weapon_servers", title: "Weapons: servers", kind: Read, schema: none,
             description: "The person's servers and which of their weapons each has (up to date, changed, missing)." },
+        Spec { name: "weapon_balance", title: "Weapons: balance test with bots", kind: Risky,
+            schema: || obj(json!({"name": name_prop(), "against": {"type": "array", "items": {"type": "string"}, "description": "Stock weapons to pit it against (1 to 4), e.g. [\"ak47\", \"m4a1\"]"}, "map": {"type": "string", "description": "A map with a nav (default de_dust2)"}, "mode": {"type": "string", "description": "A round-based mode id (default classic)"}, "runs": {"type": "integer", "description": "Runs at each skill (1 to 10, default 2)"}, "skills": {"type": "array", "items": {"type": "integer"}, "description": "Bot skills, 0 Easy to 3 Expert (default [1])"}, "minutes": {"type": "integer", "description": "Minutes a run (default 5)"}, "bots": {"type": "integer", "description": "Bots (default 10)"}}), &["name", "against"]),
+            description: "Pits a custom weapon against stock ones with bots on a hidden server (the Mode balance tester): every round one side holds it and the other a stock weapon, sides swapping. Starts the test and returns its id; weapon_balance_result reads it. Heavy on the CPU; asks the person first." },
+        Spec { name: "weapon_balance_result", title: "Weapons: balance test results", kind: Read,
+            schema: || obj(json!({"id": {"type": "string", "description": "The test's id (weapon_balance gives it); left out: the newest weapon test"}}), &[]),
+            description: "A weapon balance test's numbers per weapon: rounds, kills, deaths, K/D, median time to kill (seconds from the first hit), win share with its 80 % interval, and a lean (stronger, weaker, even, unsure, few), with the run's progress while it's going." },
         Spec { name: "weapon_share_check", title: "Weapons: ready to share?", kind: Read, schema: || obj(json!({"name": name_prop()}), &["name"]),
             description: "Whether a weapon can be shared on Community: the files that go with it, the weapons it needs (split children, mode switches), its logic graph, and anything in the way. Publishing itself is done in the app (it needs a preview picture and the person's GameBanana account)." },
     ]
@@ -117,6 +123,33 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
             }
             ask(ctx, format!("An AI agent wants to send {} weapon(s) to {} server(s){} (their files go there too). Allow it?", weapons.len(), servers.len(), if remove.is_empty() { String::new() } else { format!(" and take {} off", remove.len()) })).await?;
             post(ctx, "/api/tools/weapons/send", json!({"servers": servers, "weapons": weapons, "remove": remove})).await
+        }
+        .await,
+        "weapon_balance" => async {
+            let n = s(a, "name").ok_or_else(|| err("Say the weapon's name."))?;
+            let against = a.get("against").and_then(Value::as_array).cloned().unwrap_or_default();
+            if against.is_empty() {
+                return Err(err("Say which stock weapons to pit it against (against: [\"ak47\"])."));
+            }
+            let num = |k: &str, d: u64| a.get(k).and_then(Value::as_u64).unwrap_or(d);
+            let body = json!({
+                "map": s(a, "map").unwrap_or("de_dust2"), "mode": s(a, "mode").unwrap_or("classic"),
+                "weapon": n, "against": against, "runs": num("runs", 2), "minutes": num("minutes", 5), "bots": num("bots", 10),
+                "skills": a.get("skills").and_then(Value::as_array).cloned().unwrap_or_else(|| vec![json!(1)]),
+            });
+            ask(ctx, format!("An AI agent wants to run a weapon balance test of {n} with bots on a hidden server (heavy on the CPU for a few minutes each run). Allow it?")).await?;
+            post(ctx, "/api/tools/balance/start", body).await
+        }
+        .await,
+        "weapon_balance_result" => async {
+            let v = get(ctx, "/api/tools/balance/reports").await?;
+            let id = s(a, "id");
+            let rep = v["reports"].as_array().into_iter().flatten().find(|r| !r["weapons"].is_null() && id.map_or(true, |i| r["id"].as_str() == Some(i))).cloned();
+            let progress = get(ctx, "/api/tools/health/progress").await.unwrap_or(Value::Null);
+            match rep {
+                Some(r) => Ok(json!({"id": r["id"], "map": r["map"], "mode": r["mode"], "when": r["when"], "endedEarly": r["endedEarly"], "weapons": r["weapons"], "overall": r["overall"], "running": progress["run"]})),
+                None => Ok(json!({"report": null, "running": progress["run"], "note": "No weapon test with that id yet: it may still be running (see running)."})),
+            }
         }
         .await,
         "weapon_share_check" => async {

@@ -199,3 +199,52 @@ test("map editor: weapon and item spawners show what they hand out in the 2D vie
   // need the app's internals; the screenshot shows them, and nothing may have thrown)
   expect(errors).toEqual([]);
 });
+
+test("Mode balance: a weapon test pits a custom weapon against stock ones and reports kills, K/D, time to kill and win share", async ({ page }, info) => {
+  const errors = noErrors(page);
+  await page.route("**/api/**", (r) => json(r, {}));
+  await page.route("**/api/tools/weapons/names", (r) => json(r, { weapons: WEAPONS }));
+  await page.route("**/api/tools/maps", (r) => json(r, { maps: [{ name: "de_dust2", nav: true, cat: "de" }] }));
+  await page.route("**/api/tools/health/progress", (r) => json(r, { active: false, run: null }));
+  await page.route("**/api/tools/health/options**", (r) =>
+    json(r, { map: "de_dust2", game: "cstrike", hasNav: true, hasKnowledge: true, servers: [], server: null, modes: [{ id: "classic", name: "Classic" }], mode: "classic", bots: 10, minutes: 5, limits: { minutes: [1, 30], bots: [2, 30] }, why: null, busy: null, running: false }),
+  );
+  const stat = (weapon: string, o: Record<string, unknown>) => ({ weapon, rounds: 12, kills: 0, deaths: 0, kd: 0, ttk: null, ttkN: 0, wins: 0, losses: 0, winShare: 0.5, low: 0.3, high: 0.7, lean: "unsure", ...o });
+  const report = {
+    id: "1", map: "de_dust2", mode: "classic", modeName: "Classic", game: "cstrike", server: "your game", when: 1765000000, minutes: 5, bots: 10, runs: 2,
+    skills: [{ skill: 1, runs: 2, t: 12, ct: 12, other: 0, tKills: 80, ctKills: 78, tShare: 0.5, low: 0.37, high: 0.63, lean: "even" }],
+    overall: { skill: 255, runs: 2, t: 12, ct: 12, other: 0, tKills: 80, ctKills: 78, tShare: 0.5, low: 0.37, high: 0.63, lean: "even" }, endedEarly: null,
+    weapons: {
+      custom: "plasma", against: ["ak47", "m4a1"], rounds: 24, otherKills: 9,
+      weapons: [
+        stat("plasma", { rounds: 24, kills: 96, deaths: 61, kd: 1.57, ttk: 0.84, ttkN: 90, wins: 17, losses: 7, winShare: 0.708, low: 0.58, high: 0.81, lean: "stronger" }),
+        stat("ak47", { kills: 33, deaths: 50, kd: 0.66, ttk: 1.12, ttkN: 30, wins: 4, losses: 8, winShare: 0.333, low: 0.18, high: 0.52, lean: "unsure" }),
+        stat("m4a1", { kills: 28, deaths: 46, kd: 0.61, ttk: 1.3, ttkN: 27, wins: 3, losses: 9, winShare: 0.25, low: 0.12, high: 0.45, lean: "stronger" }),
+      ],
+    },
+  };
+  await page.route("**/api/tools/balance/reports", (r) => json(r, { reports: [report] }));
+  const started: Record<string, unknown>[] = [];
+  await page.route("**/api/tools/balance/start", (r) => {
+    started.push(r.request().postDataJSON());
+    return json(r, { ok: true, id: "2" });
+  });
+  await page.goto("/tools-dev.html?open=balance");
+  await page.getByRole("combobox", { name: "Map" }).selectOption("de_dust2");
+  await page.getByTestId("bal-weapon").selectOption("plasma");
+  const against = page.getByRole("group", { name: "Against" });
+  await expect(against.getByRole("button", { name: "ak47" })).toHaveAttribute("aria-pressed", "true");
+  await against.getByRole("button", { name: "awp" }).click();
+  await page.screenshot({ path: info.outputPath("balance-weapon-setup.png"), fullPage: true });
+  await page.getByRole("button", { name: "Run the test" }).click();
+  await expect.poll(() => started[0]).toMatchObject({ weapon: "plasma", against: ["ak47", "m4a1", "awp"], mode: "classic" });
+  // an earlier weapon test: its table
+  await page.getByRole("button", { name: /Classic/ }).first().click();
+  const t = page.getByTestId("bal-weapons");
+  await expect(t).toContainText("plasma wins 71% of its 24 rounds: it looks stronger.");
+  await expect(t.getByRole("row", { name: /ak47/ })).toContainText("0.66");
+  await expect(t.getByRole("row", { name: /m4a1/ })).toContainText("plasma stronger");
+  await expect(t.getByRole("row", { name: /plasma/ }).first()).toContainText("0.84 s");
+  await page.screenshot({ path: info.outputPath("balance-weapon-report.png"), fullPage: true });
+  expect(errors).toEqual([]);
+});

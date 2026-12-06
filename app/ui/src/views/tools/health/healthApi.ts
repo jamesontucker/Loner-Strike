@@ -130,6 +130,10 @@ export async function recordingId(file: string): Promise<string | null> {
 /** The mode balance tester (health/balance.rs). lean: "t"/"ct" that side looks favored, "even",
  * "unsure" (leans, can't tell yet), "few" (too few rounds). */
 export type SkillResult = { skill: number; runs: number; t: number; ct: number; other: number; tKills: number; ctKills: number; tShare: number; low: number; high: number; lean: "t" | "ct" | "even" | "unsure" | "few" };
-export type BalanceReport = { id: string; map: string; mode: string; modeName: string; game: string; server: string; when: number; minutes: number; bots: number; runs: number; skills: SkillResult[]; overall: SkillResult; endedEarly: string | null };
+/** The weapon balance test (balance.rs WeaponReport): the custom weapon's row first, then each
+ * stock weapon's. lean, for the custom weapon (on a stock row: against that one). */
+export type WeaponStat = { weapon: string; rounds: number; kills: number; deaths: number; kd: number; ttk: number | null; ttkN: number; wins: number; losses: number; winShare: number; low: number; high: number; lean: "stronger" | "weaker" | "even" | "unsure" | "few" };
+export type WeaponTest = { custom: string; against: string[]; weapons: WeaponStat[]; otherKills: number; rounds: number };
+export type BalanceReport = { id: string; map: string; mode: string; modeName: string; game: string; server: string; when: number; minutes: number; bots: number; runs: number; skills: SkillResult[]; overall: SkillResult; endedEarly: string | null; weapons?: WeaponTest | null };
 export const balanceReports = () => getJson<Err & { reports?: BalanceReport[] }>("/api/tools/balance/reports");
-export const startBalance = (req: { map: string; mode: string; minutes: number; bots: number; server: string | null; runs: number; skills: number[] }) => post<{ ok?: boolean; id?: string }>("/api/tools/balance/start", req);
+export const startBalance = (req: { map: string; mode: string; minutes: number; bots: number; server: string | null; runs: number; skills: number[]; weapon?: string; against?: string[] }) => post<{ ok?: boolean; id?: string }>("/api/tools/balance/start", req);

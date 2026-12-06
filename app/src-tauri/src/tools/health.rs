@@ -1089,6 +1089,8 @@ struct Plan {
     hidden: PathBuf,
     id: String,
     when: u64,
+    /// the weapon balance test: a custom weapon against stock ones (balance::Duel), or None
+    duel: Option<balance::Duel>,
 }
 
 /// Leaves out what the copy doesn't need or mustn't share: Valve's download records, maps
@@ -1222,7 +1224,7 @@ fn ensure_recorder(install: &crate::steam::Install, am: &Path, server: &str) -> 
 
 /// The run's settings, as run-wine.sh writes them: the mode, the map, bots only (they join
 /// with nobody on, and the count is the one asked for), no time or round limits.
-fn configure(gdir: &Path, a: &Asked, password: &str) -> Result<(), String> {
+fn configure(gdir: &Path, a: &Asked, password: &str, extra: &str) -> Result<(), String> {
     let am = gdir.join("addons/amxmodx");
     let data = am.join("data/gamemodes");
     write(&data.join("current.txt"), &format!("{}\n", a.mode))?;
@@ -1235,7 +1237,7 @@ fn configure(gdir: &Path, a: &Asked, password: &str) -> Result<(), String> {
     write(&data.join("panel_rcon.txt"), password)?;
     // (ls_perf: the brain's frame times and costliest parts in the log, for the performance report)
     let skill = a.skill.map(|s| format!("bot_difficulty {}\ngm_autodiff 0\n", s.min(3))).unwrap_or_default();
-    let limits = format!("mp_timelimit 0\nmp_fraglimit 0\nmp_maxrounds 0\nmp_winlimit 0\nlog on\nls_perf {}\n{skill}", perf::WINDOW);
+    let limits = format!("mp_timelimit 0\nmp_fraglimit 0\nmp_maxrounds 0\nmp_winlimit 0\nlog on\nls_perf {}\n{skill}{extra}", perf::WINDOW);
     // (run after every map, after ReGameDLL's game.cfg puts bot_join_after_player back)
     write(&data.join("friends.cfg"), &format!("// Loner-Strike health check\nhostname \"Loner-Strike health check\"\nsv_password \"\"\nsv_lan 1\nbot_join_after_player 0\n{limits}"))?;
     let global = crate::sys::read_latin1(&data.join("global.cfg")).unwrap_or_else(|_| "// Saved by the Game Mode Menu\n".into());
@@ -1371,7 +1373,9 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
         let mut rng = rand::thread_rng();
         (0..20).map(|_| rng.sample(rand::distributions::Alphanumeric) as char).collect()
     };
-    configure(gdir, &p.asked, &password)?;
+    // (the weapon balance test: gm_customweapons hands each side its weapon every round)
+    let extra = p.duel.as_ref().map(|d| format!("lsw_balance \"{}\"\n", d.cvar())).unwrap_or_else(|| "lsw_balance \"\"\n".into());
+    configure(gdir, &p.asked, &password, &extra)?;
     let simrec = gdir.join("addons/amxmodx/data/simrec");
     let _ = std::fs::remove_dir_all(&simrec);
     let logs = [p.hidden.join("qconsole.log"), gdir.join("qconsole.log"), p.hidden.join("health-server.log")];
@@ -1622,6 +1626,19 @@ fn prepare(p: &Plan) -> Result<PathBuf, String> {
     let install = crate::steam::Install { hl: p.hidden.clone(), kind: p.client.kind.clone(), bottle: p.client.bottle.clone(), games: vec![p.src.game.clone()], dedicated: true };
     update(|r| r.detail = "Getting the recorder ready".into());
     ensure_recorder(&install, &gdir.join("addons/amxmodx"), &p.src.name)?;
+    // the weapon balance test: the custom weapon (and what it needs, its files and logic) from
+    // this computer's game, as the hidden server's own block
+    if let Some(d) = &p.duel {
+        update(|r| r.detail = format!("Bringing {} to the hidden server", d.custom));
+        let local = p.client.hl.join(&p.src.game);
+        let mut used = std::collections::BTreeSet::new();
+        used.insert(d.custom.clone());
+        let v = super::weaponsend::carry_used(&local, &gdir, "balance:weapon", &used)?;
+        let theirs = v["skipped"].as_array().is_some_and(|a| a.iter().any(|x| x == d.custom.as_str()));
+        if v["types"].as_array().map_or(true, |a| a.is_empty()) && !theirs {
+            return Err(format!("{} couldn't be put on the hidden server.", d.custom));
+        }
+    }
     if STOP.load(Ordering::SeqCst) {
         return Err(STOPPED.into());
     }
@@ -1725,6 +1742,7 @@ fn run_balance(mut p: Plan, skills: Vec<u8>, runs: u32) -> Result<Option<String>
     };
     let mut step = 0;
     let mut early: Option<String> = None;
+    let mut weapons = p.duel.as_ref().map(balance::WeaponReport::new);
     'all: for &skill in &skills {
         let mut res = balance::SkillResult { skill, ..Default::default() };
         balance::judge(&mut res);
@@ -1754,6 +1772,11 @@ fn run_balance(mut p: Plan, skills: Vec<u8>, runs: u32) -> Result<Option<String>
             if !only.is_empty() {
                 let r = build_report(&only, &console, None, &p.asked);
                 balance::add_run(&mut res, &r.rounds, r.t_kills, r.ct_kills);
+                if let (Some(w), Some(d)) = (weapons.as_mut(), p.duel.as_ref()) {
+                    for rec in &only {
+                        balance::add_weapon_run(w, d, rec);
+                    }
+                }
             } else if early.is_none() {
                 early = Some(read_console(&console).fatal.first().map(|l| format!("nothing was recorded on run {step} (the server said \u{201c}{l}\u{201d}).")).unwrap_or_else(|| format!("nothing was recorded on run {step}.")));
             }
@@ -1770,6 +1793,7 @@ fn run_balance(mut p: Plan, skills: Vec<u8>, runs: u32) -> Result<Option<String>
         return Err(early.unwrap_or_else(|| "nothing was recorded.".into()));
     }
     rep.overall = balance::overall(&rep.skills);
+    rep.weapons = weapons;
     rep.ended_early = early;
     save_balance(&balance_dir(), &rep)?;
     Ok(Some(rep.id))
@@ -1832,6 +1856,11 @@ struct StartReq {
     runs: Option<u32>,
     #[serde(default)]
     skills: Vec<u8>,
+    /// the weapon balance test: a custom weapon (its name) and the stock weapons against it
+    #[serde(default)]
+    weapon: Option<String>,
+    #[serde(default)]
+    against: Vec<String>,
 }
 
 /// Checks a start and makes its plan.
@@ -1863,6 +1892,17 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
             Some(crate::setup_api::resources_for(st).map_err(|_| crate::i18n::Msg::new("tools.health.lonerStrikesOwnFilesCouldnt", "Loner-Strike's own files couldn't be found, so a hidden server can't be set up. Reinstall the app.").en())?),
         ),
     };
+    // the weapon balance test: a custom weapon this game has, against stock ones
+    let duel = match req.weapon.as_deref().map(str::trim).filter(|w| !w.is_empty()) {
+        Some(w) => {
+            let d = balance::Duel::asked(w, &req.against)?;
+            if !super::weapons::every(&game.dir).iter().any(|x| x.name == d.custom && !x.is_item()) {
+                return Err(format!("{} isn't one of this game's custom weapons (items can't be tested this way).", d.custom));
+            }
+            Some(d)
+        }
+        None => None,
+    };
     let modes = modes_from(&src, &game.hl);
     let mode = if req.mode.is_empty() { "classic".to_string() } else { req.mode.clone() };
     let mode_name = modes.iter().find(|(id, _)| *id == mode).map(|(_, n)| n.clone()).ok_or_else(|| crate::i18n::Msg::new("tools.health.pickOneServersGame", "Pick one of the server's game modes.").en())?;
@@ -1886,6 +1926,7 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
         hidden: root.join(HIDDEN),
         id: format!("{}", now_ms()),
         when,
+        duel,
     })
 }
 
@@ -2638,6 +2679,12 @@ Host_Error: PF_precache_model_I: Model 'models/barrel.mdl' failed to precache\n"
             hidden: hidden.clone(),
             id: format!("{}", now_ms()),
             when: now_ms() / 1000,
+            // (LS_SIM_WEAPON="plasma ak47 m4a1": the weapon balance test on the bench)
+            duel: var("LS_SIM_WEAPON").and_then(|v| {
+                let mut w = v.split_whitespace().map(String::from);
+                let c = w.next()?;
+                balance::Duel::asked(&c, &w.collect::<Vec<_>>()).ok()
+            }),
         };
         let balance = var("LS_SIM_BALANCE").and_then(|v| v.parse::<u32>().ok());
         *RUN.lock().unwrap() = Some(Run { kind: if balance.is_some() { "balance" } else { "sim" }, phase: "preparing", step: 1, steps: balance.unwrap_or(1), ..Default::default() });

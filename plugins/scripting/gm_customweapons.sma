@@ -51,6 +51,7 @@
 #define MAX_PAT     12
 #define TASK_SPAWN  7741100
 #define TASK_BOTITEMS 7741400
+#define TASK_BALANCE  7741500
 
 /* ---- pdata (CS 1.6; linux adds 4 on weapons, 5 on players) ---- */
 #define XW 4
@@ -229,6 +230,7 @@ new bool:g_brain;
 enum { RC_KNIFE = 0, RC_PISTOL, RC_SMG, RC_SHOTGUN, RC_RIFLE, RC_SNIPER, RC_MG, RC_EXPLOSIVE, RC_FIRE, RC_SHOCK, RC_COLD, RC_COUNT };
 /* (the same words and order as creatures.rs RESIST_CLASSES; pistol..mg follow CL_*) */
 new const RC_WORDS[RC_COUNT][] = { "knife", "pistol", "smg", "shotgun", "rifle", "sniper", "mg", "explosive", "fire", "shock", "cold" };
+new g_cBalance, g_balRound;
 new g_ctN, g_ctName[MAX_CT][32], g_ctBase[MAX_CT][32], g_ctDrops[MAX_CT][128], g_ctResist[MAX_CT][128];
 new Float:g_ctMul[MAX_CT][RC_COUNT], g_ctDrop[MAX_CT][128];
 new bool:g_ctAny;
@@ -280,6 +282,9 @@ public plugin_init()
 	g_cAnywhere = register_cvar("lsw_buy_anywhere", "0");
 	/* modes where guns are free and picked any time (Deathmatch's /guns): custom ones too */
 	g_cFree = register_cvar("lsw_free_modes", "csdm csdm_ffa");
+	/* the weapon balance test (the Mode balance tester): "<custom> <stock> [stock...]" */
+	g_cBalance = register_cvar("lsw_balance", "");
+	set_task(1.0, "task_balance", TASK_BALANCE, _, _, "b");
 	register_cvar("lsw_version", VERSION, FCVAR_SERVER | FCVAR_SPONLY);
 	/* safety caps (docs/WEAPONS.md §7.3): past one, a spawn is refused and logged, never queued */
 	g_cProjPlayer = register_cvar("lsw_proj_player", "24");
@@ -3694,6 +3699,101 @@ public server_frame()
 public ev_round_start()
 {
 	g_roundStart = get_gametime();
+	g_balRound++;
+}
+
+/* ======================================================================================== */
+/* ---- the weapon balance test (docs/WEAPONS.md §7.10; the app's health/balance.rs reads it back) ----
+   lsw_balance "<custom> <stock> [stock...]": every round, one side holds the custom weapon and the
+   other one stock weapon, and nothing else in that slot. Round n (counted from the map's first):
+   the Terrorists hold the custom weapon on odd rounds, the CTs on even ones; the stock weapon is
+   the ((n - 1) / 2)th of the list, so each one meets the custom weapon from both sides. A bot that
+   buys or picks up something else gets its loadout back within a second. */
+
+stock bal_stock(n, out[], len)
+{
+	new list[160], word[24], i = 0, want;
+	get_pcvar_string(g_cBalance, list, charsmax(list));
+	/* (the first word is the custom weapon) */
+	argbreak(list, word, charsmax(word), list, charsmax(list));
+	new count = 0, tmp[160];
+	copy(tmp, charsmax(tmp), list);
+	while (tmp[0])
+	{
+		argbreak(tmp, word, charsmax(word), tmp, charsmax(tmp));
+		if (word[0])
+			count++;
+	}
+	if (!count)
+		return 0;
+	want = ((max(n, 1) - 1) / 2) % count;
+	while (list[0])
+	{
+		argbreak(list, word, charsmax(word), list, charsmax(list));
+		if (!word[0])
+			continue;
+		if (i++ == want)
+		{
+			copy(out, len, word);
+			return 1;
+		}
+	}
+	return 0;
+}
+
+public task_balance()
+{
+	new list[160], name[25];
+	get_pcvar_string(g_cBalance, list, charsmax(list));
+	if (!list[0])
+		return;
+	argbreak(list, name, charsmax(name), list, charsmax(list));
+	new w = find_weapon(name);
+	new stk[24];
+	if (w < 0 || !bal_stock(g_balRound, stk, charsmax(stk)))
+	{
+		static Float:said;
+		if (get_gametime() > said)
+		{
+			log_amx("[weapons] lsw_balance: %s isn't a custom weapon here, or no stock weapon was named", name);
+			said = get_gametime() + 60.0;
+		}
+		return;
+	}
+	new b = base_by_name(stk);
+	if (b < 0)
+		return;
+	new side = (g_balRound % 2 == 1) ? 1 : 2;
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!is_user_alive(id))
+			continue;
+		new team = get_user_team(id);
+		if (team != 1 && team != 2)
+			continue;
+		if (team == side)
+		{
+			if (!has_custom(id, w))
+			{
+				give_weapon(id, w, true);
+				if (get_pcvar_num(g_cDebug))
+					log_amx("[weapons] balance round %d: %d gets %s", g_balRound, id, g_name[w]);
+			}
+			continue;
+		}
+		/* the stock side: that weapon, unmarked (not a custom one on the same base) */
+		new e = weapon_ent(id, BASES[b][B_ID]);
+		if (e && custom_of(e) < 0)
+			continue;
+		strip_slot(id, BASES[b][B_SLOT]);
+		new cls[24];
+		formatex(cls, charsmax(cls), "weapon_%s", BASES[b][B_NAME]);
+		give_item(id, cls);
+		cs_set_user_bpammo(id, BASES[b][B_ID], BASES[b][B_MAX]);
+		engclient_cmd(id, cls);
+		if (get_pcvar_num(g_cDebug))
+			log_amx("[weapons] balance round %d: %d gets %s", g_balRound, id, stk);
+	}
 }
 
 /* each bot: with money to spare, a carried item it'd want (healing or armor; a power-up for the
