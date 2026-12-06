@@ -1285,3 +1285,13 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
 - Not merged: mario still doesn't win (the round's merge rule needs blackmesa and mario both up). ls-24 has moved to
   `ea19ccb`, so a merge needs ls-ze3 rebased onto it and glacial and moon measured on that combined build, on the
   same servers.
+
+## Round 52: merged
+
+- Combined (ls-24 `ea19ccb` + ls-ze3) against base `ea19ccb`, A/B, 75 min each, then glacial again with the servers
+  swapped (B scores higher than A for any build):
+  - blackmesa: 1/29 combined, 0/25 base (and 2/28 against 0/34 in round 51).
+  - glacial: combined 14/31 + 16/29 = 30/60, base 19/28 + 9/29 = 28/57.
+  - moon: 1/10 combined, 2/12 base.
+- Rebased onto `d10f9dd` (ls-guns), 30-minute glacial check: 4/10 (A) and 3/10 (B).
+- Pushed: origin/ls-24 `c0b9218` (fast-forward). Mario waits for the next Ubuntu window.
