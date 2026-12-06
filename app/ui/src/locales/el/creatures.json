@@ -537,5 +537,6 @@
     "barnacleHow": "Επεξεργαστής maps: «Gameplay > Components > Creatures > Barnacle» ή entity ls_barnacle. Βάλ' το ακριβώς κάτω από το ταβάνι.",
     "creatureHow": "Επεξεργαστής maps: «Gameplay > Components > Creatures > Creature» με Type \"{{display}}\" ή entity ls_creature με type {{name}}. Οι κενές ρυθμίσεις παίρνουν τις τιμές του τύπου (επεξεργάσου τον τύπο παραπάνω)."
   },
-  "windUp": "Φόρα"
+  "windUp": "Φόρα",
+  "draftName": "οι τύποι πλασμάτων σου"
 }

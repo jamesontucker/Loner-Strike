@@ -69,7 +69,8 @@
     "install": "Zainstaluj",
     "restarting": "Ponowne uruchamianie…",
     "installing": "Instalowanie…",
-    "hide": "Ukryj do następnej aktualizacji"
+    "hide": "Ukryj do następnej aktualizacji",
+    "offer": "Wyszło Loner-Strike {{version}} (masz {{current}}). Zainstalować teraz? Aplikacja zrestartuje się, gdy skończy."
   },
   "attention": {
     "servers": "Do sprawdzenia: {{n}} – serwery z czekającymi aktualizacjami, nieodpowiadające, zatrzymane przez crash, z niedokończoną instalacją albo czekające na restart",

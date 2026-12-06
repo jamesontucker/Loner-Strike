@@ -181,5 +181,33 @@
   "optionsInfo": {
     "label": "{{name}}: cosa significa ogni scelta",
     "current": "Selezionato"
+  },
+  "quitGuard": {
+    "title": "Modifiche non salvate",
+    "text": "Hai modifiche non salvate {{what}}.",
+    "ask": {
+      "quit": "Salvarle prima di uscire?",
+      "update": "Salvarle prima che l'app si riavvii per aggiornarsi?",
+      "restart": "Salvarle prima che l'app si riavvii?"
+    },
+    "cantSave": {
+      "quit": "Alcune non si possono salvare da qui. Uscire comunque?",
+      "update": "Alcune non si possono salvare da qui. Riavviare per aggiornare comunque?",
+      "restart": "Alcune non si possono salvare da qui. Riavviare comunque?"
+    },
+    "leaveAnyway": {
+      "quit": "Esci senza salvare",
+      "update": "Aggiorna senza salvare",
+      "restart": "Riavvia senza salvare"
+    },
+    "dontSave": "Non salvare",
+    "saveFailed": "Non è stato possibile salvare tutto, quindi l'app resta aperta. Le tue modifiche sono ancora lì.",
+    "where": {
+      "editor": "nell'editor di mappe",
+      "studio": "nello Studio delle modalità",
+      "plugins": "nello Studio dei plugin",
+      "creatures": "nello Studio delle creature",
+      "other": "in un'altra pagina"
+    }
   }
 }

@@ -1064,7 +1064,8 @@
     "stillOpen": "«{{name}}» hələ açıqdır.",
     "stillOpenDirty": "«{{name}}» hələ açıqdır (yadda saxlanmamış dəyişikliklərlə).",
     "backTo": "Geri qayıt: {{name}}",
-    "openName": "Aç: {{name}}"
+    "openName": "Aç: {{name}}",
+    "autosaveFailed": "Avtomatik saxlama alınmadı: {{reason}} Dəyişikliklər itməsin deyə tezliklə yadda saxlayın."
   },
   "marquee": {
     "howABoxPicksDrag": "Çərçivə necə seçir: tam içəridəkilər üçün sağa, toxunanlar üçün sola dartın (Avto), və ya həmişə bir cür",

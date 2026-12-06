@@ -596,5 +596,14 @@
     "checking": "Yoxlanılır…"
   },
   "hintFacingAny": "istənilən",
-  "hintButtonNearest": "ən yaxın"
+  "hintButtonNearest": "ən yaxın",
+  "drafts": {
+    "kept": "Loner-Strike bağlananda saxlanılmamış dəyişikliklər qorundu: {{name}}.",
+    "keptWhen": "Loner-Strike bağlananda saxlanılmamış dəyişikliklər qorundu: {{name}} ({{when}}).",
+    "recover": "Bərpa et",
+    "recovering": "Bərpa olunur…",
+    "discard": "Sil",
+    "untitled": "Adsız",
+    "writeFailed": "Saxlanılmamış dəyişikliklərin bərpa surətini saxlamaq alınmadı: {{reason}} İtməsinlər deyə tezliklə yadda saxlayın."
+  }
 }

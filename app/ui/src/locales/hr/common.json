@@ -182,5 +182,33 @@
   "optionsInfo": {
     "label": "{{name}}: što znači svaki izbor",
     "current": "Odabrano"
+  },
+  "quitGuard": {
+    "title": "Nespremljene promjene",
+    "text": "Imaš nespremljene promjene u {{what}}.",
+    "ask": {
+      "quit": "Spremiti ih prije izlaska?",
+      "update": "Spremiti ih prije nego što se aplikacija restarta radi ažuriranja?",
+      "restart": "Spremiti ih prije nego što se aplikacija restarta?"
+    },
+    "cantSave": {
+      "quit": "Neke od njih ne mogu se spremiti odavde. Ipak izaći?",
+      "update": "Neke od njih ne mogu se spremiti odavde. Ipak restartati radi ažuriranja?",
+      "restart": "Neke od njih ne mogu se spremiti odavde. Ipak restartati?"
+    },
+    "leaveAnyway": {
+      "quit": "Izađi bez spremanja",
+      "update": "Ažuriraj bez spremanja",
+      "restart": "Restartaj bez spremanja"
+    },
+    "dontSave": "Ne spremaj",
+    "saveFailed": "Nije se sve moglo spremiti, pa aplikacija ostaje otvorena. Tvoje promjene su i dalje tu.",
+    "where": {
+      "editor": "uređivaču mapa",
+      "studio": "Studiju načina igre",
+      "plugins": "Studiju plugina",
+      "creatures": "Studiju stvorenja",
+      "other": "drugoj stranici"
+    }
   }
 }

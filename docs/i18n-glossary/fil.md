@@ -506,3 +506,10 @@ Full node title list (EN<TAB>fil): work/fil/a/titles.tsv. Use these exact titles
   pinakabago; in-set / na-publish (never "Sinet" / "pinublish"); flat direction = pahalang;
   perpendicular = naka-90°; the app's own FGD = "ang sa Loner-Strike"; "Rotation (pitch, yaw,
   roll)" and zone names ("Hostage rescue zone", "VIP safety zone") kept English.
+
+### Tools graduation batch (2026-12-06)
+- Unsaved changes dialog: Mga hindi pa naka-save na pagbabago · Huwag i-save · Mag-quit / Mag-update / Mag-restart nang hindi nagse-save; recovery copy kept English; Recover / Discard / Untitled = I-recover / Itapon / Walang pamagat; autosave kept.
+- Studio checks: bad or repeated id = sira o umuulit ang id; orphaned (pin) = naulila; plain punctuation = karaniwang bantas; letters, digits = letra, numero; up to N = hanggang N; at most N = hanggang N lang; per player/team = kada player/team; column / row / cell / track / field / weight kept English.
+- `studio.check.what.*` = "Ang Function na", "Ang Macro na", "Ang Custom event na", "Ang struct na" (the sentence goes on with “{{name}}”: …); `gen.what.*` lowercase "isang model file (…)"; table cell rules start "dito ilalagay ang …".
+- Compiler diag: error, warning, declaration, define/naka-define, deprecated, expression, constant, whole number, nesting, assignment, tag, const, public, forward, native kept English; stray = ligaw.
+- Test run steps: progressive without "…" ("Nilo-load ang mode", "Nire-restart ang round"); run-time error kept; stock maps = stock map.

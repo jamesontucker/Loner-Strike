@@ -717,3 +717,19 @@ doesn't understand them yet):
 - Питання: скільки грошей?, що за ствол?, скільки хп?, скільки фрагів?, броня є?, скільки
   лишилось?, де вони?, ти де?, в кого авп?, вони на еко?
 - Для розваги: стрибни, присядь кілька разів, спрей на стіну
+
+## Studio checks, compiler hints, drafts (2026-12-06)
+
+| English | Ukrainian | Notes |
+|---|---|---|
+| bad or repeated id | неправильний або повторений id | |
+| plain punctuation | прості розділові знаки | «до 30 символів: літери, цифри, пробіли або прості розділові знаки» |
+| small letters (ids) | малі латинські літери | |
+| orphaned (pin/value) | осиротілий / осиротіле | |
+| counts in Problems text | «вузлів: {{count}}», «рядків: {{count}}» | colon form, no plural agreement needed |
+| run-time error | помилка виконання | |
+| deprecated | застаріло | |
+| recovery copy / draft | копія для відновлення / чернетка | Recover «Відновити», Discard «Відкинути», Untitled «Без назви» |
+| unsaved changes (quit dialog) | незбережені зміни | where.* in the locative: «в редакторі мап», «в Студії режимів» |
+| `{{what}}` = The Function / Macro / struct / Custom Event | Функція / Макрос / Структура / Власна подія | always at the start: «{{what}} «{{name}}»: …» |
+| sequence (creature animation) | анімація (sequence) | pin «Номер анімації» |

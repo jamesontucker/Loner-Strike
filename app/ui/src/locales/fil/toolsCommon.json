@@ -596,5 +596,14 @@
     "checking": "Tinitingnan…"
   },
   "hintFacingAny": "kahit saan",
-  "hintButtonNearest": "pinakamalapit"
+  "hintButtonNearest": "pinakamalapit",
+  "drafts": {
+    "kept": "Naitabi ang mga hindi pa naka-save na pagbabago sa {{name}} nang magsara ang Loner-Strike.",
+    "keptWhen": "Naitabi ang mga hindi pa naka-save na pagbabago sa {{name}} mula {{when}} nang magsara ang Loner-Strike.",
+    "recover": "I-recover",
+    "recovering": "Nire-recover…",
+    "discard": "Itapon",
+    "untitled": "Walang pamagat",
+    "writeFailed": "Hindi maitabi ang recovery copy ng mga hindi pa naka-save na pagbabago mo: {{reason}} Mag-save agad para hindi mawala."
+  }
 }

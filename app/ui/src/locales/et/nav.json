@@ -69,7 +69,8 @@
     "install": "Installi",
     "restarting": "Taaskäivitamine…",
     "installing": "Installimine…",
-    "hide": "Peida järgmise uuenduseni"
+    "hide": "Peida järgmise uuenduseni",
+    "offer": "Loner-Strike {{version}} on väljas (sul on {{current}}). Kas installida kohe? Rakendus taaskäivitub, kui see on valmis."
   },
   "attention": {
     "servers": "Vaadata: {{n}} – serverid, millel ootab uuendus, mis ei vasta, mis krahhi tõttu seiskusid, mille seadistus jäi pooleli või mis ootavad taaskäivitust",

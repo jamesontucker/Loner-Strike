@@ -180,5 +180,33 @@
   "optionsInfo": {
     "label": "{{name}}: ý nghĩa từng lựa chọn",
     "current": "Đang chọn"
+  },
+  "quitGuard": {
+    "title": "Thay đổi chưa lưu",
+    "text": "Có thay đổi chưa lưu trong {{what}}.",
+    "ask": {
+      "quit": "Lưu trước khi thoát?",
+      "update": "Lưu trước khi app khởi động lại để cập nhật?",
+      "restart": "Lưu trước khi app khởi động lại?"
+    },
+    "cantSave": {
+      "quit": "Một số thay đổi không lưu được từ đây. Vẫn thoát?",
+      "update": "Một số thay đổi không lưu được từ đây. Vẫn khởi động lại để cập nhật?",
+      "restart": "Một số thay đổi không lưu được từ đây. Vẫn khởi động lại?"
+    },
+    "leaveAnyway": {
+      "quit": "Thoát không lưu",
+      "update": "Cập nhật không lưu",
+      "restart": "Khởi động lại không lưu"
+    },
+    "dontSave": "Không lưu",
+    "saveFailed": "Không lưu được hết nên app vẫn mở. Thay đổi của bạn vẫn còn nguyên.",
+    "where": {
+      "editor": "Trình sửa map",
+      "studio": "Studio chế độ chơi",
+      "plugins": "Studio plugin",
+      "creatures": "Studio sinh vật",
+      "other": "một trang khác"
+    }
   }
 }

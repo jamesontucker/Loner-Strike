@@ -1136,7 +1136,8 @@
     "stillOpen": "„{{name}}” jest nadal otwarta.",
     "stillOpenDirty": "„{{name}}” jest nadal otwarta (z niezapisanymi zmianami).",
     "backTo": "Wróć do {{name}}",
-    "openName": "Otwórz {{name}}"
+    "openName": "Otwórz {{name}}",
+    "autosaveFailed": "Autozapis nie zadziałał: {{reason}} Zapisz niedługo, żeby nie stracić zmian."
   },
   "marquee": {
     "howABoxPicksDrag": "Jak zaznacza ramka: w prawo – tylko całe w środku, w lewo – dotykane (Auto), albo zawsze jednym sposobem",

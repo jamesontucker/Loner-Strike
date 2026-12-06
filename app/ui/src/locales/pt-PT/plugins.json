@@ -3,7 +3,7 @@
   "cancel": "Cancelar",
   "changedLonerStrikesVersion": ", alterado em relação à versão do Loner-Strike",
   "changedLonerStrikesVersionAlt": "Alterado em relação à versão do Loner-Strike",
-  "checkCompilerCtrlEnter": "Verifica-o com o compilador (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "Verificar com o compilador ({{compile}})",
   "clear": "Limpar",
   "close": "Fechar",
   "compile": "Compilar",
@@ -141,7 +141,7 @@
   "renaming": "A mudar o nome…",
   "deleteNote": "Eliminar",
   "myPlugins": "Os meus plugins",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S guarda, Ctrl/⌘+Enter compila. Passa o rato por cima de uma função para ver o que faz; escreve para receber sugestões.",
+  "ctrlSSavesCtrl": "{{save}} guarda, {{compile}} compila. Passa o rato por cima de uma função para ver o que faz; escreve para receber sugestões.",
   "smaFilePostYourself": "O ficheiro .sma, para o publicares tu",
   "emptyPlugin": "Plugin vazio",
   "basicsNamePluginInit": "Só o essencial: um nome e o plugin_init.",
@@ -176,7 +176,7 @@
     "game": "Plugins do jogo",
     "include": "Ficheiros include"
   },
-  "barInfo": "Guardar mantém a versão anterior («Histórico»). «Compilar» verifica-o; «Experimentar no meu jogo» põe-no no teu jogo e reinicia o mapa. Ctrl/⌘+S guarda, Ctrl/⌘+Enter compila.",
+  "barInfo": "Guardar mantém a versão anterior («Histórico»). «Compilar» verifica-o; «Experimentar no meu jogo» põe-no no teu jogo e reinicia o mapa. {{save}} guarda, {{compile}} compila.",
   "noHistory": "Ainda não há versões anteriores: são guardadas a partir da primeira vez que o ficheiro é guardado aqui.",
   "communityShareNote": "A Comunidade não aceita plugins. Para partilhar um, publica tu o .sma no GameBanana ou no AlliedModders ({{show}} em «Mais»). Para partilhar um modo aqui, cria-o no <studio>Estúdio de modos</studio>.",
   "wholePlugin": "plugin inteiro",
@@ -253,5 +253,7 @@
     "snippet": "snippet",
     "searchEveryFunction": "pesquisar todas as funções",
     "definedOnLine": "Definido na linha {{line}} deste ficheiro."
-  }
+  },
+  "draftFiles_one": "{{count}} ficheiro de plugin",
+  "draftFiles_other": "{{count}} ficheiros de plugin"
 }

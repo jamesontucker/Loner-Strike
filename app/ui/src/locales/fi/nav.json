@@ -69,7 +69,8 @@
     "install": "Asenna",
     "restarting": "Käynnistetään uudelleen…",
     "installing": "Asennetaan…",
-    "hide": "Piilota seuraavaan päivitykseen asti"
+    "hide": "Piilota seuraavaan päivitykseen asti",
+    "offer": "Loner-Strike {{version}} on julkaistu (sinulla on {{current}}). Asennetaanko nyt? Sovellus käynnistyy uudelleen, kun asennus on valmis."
   },
   "attention": {
     "servers": "Katsottavaa: {{n}}. Palvelimia, joilla on päivitys odottamassa, jotka eivät vastaa, jotka kaatuivat, joiden käyttöönotto on kesken tai jotka odottavat uudelleenkäynnistystä",

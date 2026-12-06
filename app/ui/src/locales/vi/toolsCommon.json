@@ -564,5 +564,14 @@
     "checking": "Đang kiểm tra…"
   },
   "hintFacingAny": "bất kỳ",
-  "hintButtonNearest": "gần nhất"
+  "hintButtonNearest": "gần nhất",
+  "drafts": {
+    "kept": "Thay đổi chưa lưu trong {{name}} đã được giữ lại khi Loner-Strike đóng.",
+    "keptWhen": "Thay đổi chưa lưu trong {{name}} từ {{when}} đã được giữ lại khi Loner-Strike đóng.",
+    "recover": "Khôi phục",
+    "recovering": "Đang khôi phục…",
+    "discard": "Bỏ",
+    "untitled": "Chưa đặt tên",
+    "writeFailed": "Không giữ được bản khôi phục cho thay đổi chưa lưu: {{reason}} Lưu sớm để không bị mất."
+  }
 }

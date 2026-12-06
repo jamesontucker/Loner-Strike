@@ -473,3 +473,18 @@ respondem-te». Personality levels: Neutra, Suave, Normal, Forte, Exagerada.
 | Studio: Set On Fire / Screen Fade / Play Animation / Not | Incendiar jogador / Cor no ecrã / Reproduzir animação / Negar (Não) | |
 | knocked down (kill feed) | derrubou | finish off (downed) = rematar |
 | No gerunds | "ao escrever", "a fazer", "com /unpause" | "ir + gerúndio" (vai somando) and "incluindo" are fine |
+
+## Studio checks, compiler diagnostics, quit guard, drafts (2026-12-06)
+
+| English | pt-PT | Notes |
+|---|---|---|
+| unsaved changes | alterações por guardar | quitGuard.where.* carry the preposition ("no Estúdio de modos", "noutra página") |
+| Don't save / Quit without saving | Não guardar / Sair sem guardar | "na mesma" for "anyway" |
+| recovery copy / draft | cópia de recuperação / rascunho | Recover / Discard = Recuperar / Descartar; Recovering… = A recuperar… |
+| autosave | gravação automática | |
+| deprecated (compiler) | obsoleto | include, tag, forward, native, const stay; character = carácter |
+| loop (code, Studio checks) | ciclo | For Loop / While Loop = «Ciclo for» / «Ciclo while» |
+| stock maps (test run) | mapas de origem | |
+| run-time error | erro de execução | crashed = crashou |
+| hosts (who can change a setting) | quem aloja o servidor | |
+| table cell rules (`tables.cell*`) | "aqui vai …" | lowercase, read after a colon |

@@ -668,3 +668,17 @@ tier / enraged | szint („2. szint”) / feldühödés, feldühödve |
 stand-in (model) | helyettesítő (modell) |
 home range | mozgási terület |
 wave spawner | hullámspawner |
+
+## Checks, plugin diagnostics, drafts (settled 2026-12, tools graduation)
+
+English | Hungarian | note
+---|---|---
+unsaved changes / Don't save / Quit without saving | mentetlen módosítások / Mentés nélkül / Kilépés mentés nélkül | quit guard; `{{what}}` after a colon: „…itt: {{what}}.”
+recovery copy / draft / Recover / Discard | helyreállítási másolat / piszkozat / Helyreállítás / Elvetés |
+hidden server / stock map | rejtett szerver / alappálya | test run steps are action nouns („A mód betöltése”)
+run-time error | futásidejű hiba |
+tag (Pawn) / deprecated / forward / native / public | tag (tagelt érték) / elavult / forward / native / public | code words stay
+orphaned (pin) | árva |
+`{{node}}`, `{{label}}` in checks | „{{node}}”: … colon form; never a suffix on the quote |
+`check.what.*` | bare noun without article („Függvény”, „Makró”, „Struct”, „Egyéni esemény”) before „{{name}}”: |
+interactable | interaktív tárgy |

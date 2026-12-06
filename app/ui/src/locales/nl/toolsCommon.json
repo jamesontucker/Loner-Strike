@@ -596,5 +596,14 @@
     "checking": "Bezig met controleren…"
   },
   "hintFacingAny": "elke",
-  "hintButtonNearest": "dichtstbijzijnde"
+  "hintButtonNearest": "dichtstbijzijnde",
+  "drafts": {
+    "kept": "Niet-opgeslagen wijzigingen in {{name}} zijn bewaard toen Loner-Strike sloot.",
+    "keptWhen": "Niet-opgeslagen wijzigingen in {{name}} van {{when}} zijn bewaard toen Loner-Strike sloot.",
+    "recover": "Herstellen",
+    "recovering": "Bezig met herstellen…",
+    "discard": "Weggooien",
+    "untitled": "Naamloos",
+    "writeFailed": "Kon geen herstelkopie van je niet-opgeslagen wijzigingen maken: {{reason}} Sla snel op, zodat ze niet verloren gaan."
+  }
 }

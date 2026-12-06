@@ -69,7 +69,8 @@
     "install": "Pasang",
     "restarting": "Memulakan semula…",
     "installing": "Memasang…",
-    "hide": "Sorok sehingga kemas kini seterusnya"
+    "hide": "Sorok sehingga kemas kini seterusnya",
+    "offer": "Loner-Strike {{version}} sudah keluar (anda ada {{current}}). Pasang sekarang? Aplikasi akan dimulakan semula selepas siap."
   },
   "attention": {
     "servers": "{{n}} perlu dilihat: server dengan kemas kini menunggu, tidak menjawab, terhenti kerana crash, persediaan belum siap atau menunggu mula semula",

@@ -543,5 +543,6 @@
     "barnacleHow": "Editor map: „Hratelnost > Komponenty > Tvorové > Barnacle“, nebo entita ls_barnacle. Umísti ho těsně pod strop.",
     "creatureHow": "Editor map: „Hratelnost > Komponenty > Tvorové > Tvor“ s typem „{{display}}“, nebo entita ls_creature s typem {{name}}. Prázdná nastavení použijí vlastní z typu (typ uprav výše)."
   },
-  "windUp": "Nápřah"
+  "windUp": "Nápřah",
+  "draftName": "tvoje typy tvorů"
 }

@@ -3,7 +3,7 @@
   "cancel": "Annuler",
   "changedLonerStrikesVersion": ", modifié par rapport à la version de Loner-Strike",
   "changedLonerStrikesVersionAlt": "Modifié par rapport à la version de Loner-Strike",
-  "checkCompilerCtrlEnter": "Le vérifier avec le compilateur (Ctrl/⌘+Entrée)",
+  "checkCompilerCtrlEnter": "Le vérifier avec le compilateur ({{compile}})",
   "clear": "Effacer",
   "close": "Fermer",
   "compile": "Compiler",
@@ -141,7 +141,7 @@
   "renaming": "Renommage…",
   "deleteNote": "Supprimer",
   "myPlugins": "Mes plugins",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S enregistre, Ctrl/⌘+Entrée compile. Survole une fonction pour voir ce qu'elle fait ; tape pour avoir des suggestions.",
+  "ctrlSSavesCtrl": "{{save}} enregistre, {{compile}} compile. Survole une fonction pour voir ce qu'elle fait ; tape pour avoir des suggestions.",
   "smaFilePostYourself": "Le fichier .sma, pour le publier toi-même",
   "emptyPlugin": "Plugin vide",
   "basicsNamePluginInit": "Juste l'essentiel : un nom et plugin_init.",
@@ -176,7 +176,7 @@
     "game": "Plugins du jeu",
     "include": "Fichiers include"
   },
-  "barInfo": "Enregistrer garde la version précédente (Historique). « Compiler » le vérifie ; « L'essayer dans mon jeu » le met dans ton jeu et redémarre la map. Ctrl/⌘+S enregistre, Ctrl/⌘+Entrée compile.",
+  "barInfo": "Enregistrer garde la version précédente (Historique). « Compiler » le vérifie ; « L'essayer dans mon jeu » le met dans ton jeu et redémarre la map. {{save}} enregistre, {{compile}} compile.",
   "noHistory": "Pas encore de versions précédentes : elles sont gardées dès le premier enregistrement du fichier ici.",
   "communityShareNote": "« Communauté » n'accepte pas les plugins. Pour en partager un, publie toi-même son .sma sur GameBanana ou AlliedModders ({{show}} dans « Plus »). Pour partager un mode ici, crée-le dans le <studio>Studio de modes</studio>.",
   "wholePlugin": "plugin complet",
@@ -253,5 +253,7 @@
     "snippet": "snippet",
     "searchEveryFunction": "chercher dans toutes les fonctions",
     "definedOnLine": "Défini à la ligne {{line}} de ce fichier."
-  }
+  },
+  "draftFiles_one": "{{count}} fichier de plugin",
+  "draftFiles_other": "{{count}} fichiers de plugin"
 }

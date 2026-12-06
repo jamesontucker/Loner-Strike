@@ -19,7 +19,7 @@
   "copyFailed": "Kopiointi ei onnistunut. Valitse teksti ja kopioi se käsin.",
   "didnTWork": "Ei onnistunut",
   "done": "Valmis",
-  "intro": "Anna Claude Coden kaltaisten koodausagenttien käyttää Loner-Striken työkaluja (beta): lukea karttoja, tarkistaa ne boteille, rakentaa karttaeditorissa, korjata nav-tiedostoja, ajaa palvelimiasi. Vain tämän tietokoneen ohjelmat, joilla on tunnus (token), voivat muodostaa yhteyden.",
+  "intro": "Anna Claude Coden kaltaisten koodausagenttien käyttää Loner-Striken työkaluja: lukea karttoja, tarkistaa ne boteille, rakentaa karttaeditorissa, korjata nav-tiedostoja ja ajaa palvelimiasi. Vain tämän tietokoneen ohjelmat, joilla on tunnus (token), voivat muodostaa yhteyden.",
   "limits": {
     "secrets": "Salasanoja, tunnuksia ja avaimia ei koskaan näytetä agenteille.",
     "text": "Agentit voivat tehdä sovelluksessa samaa kuin sinä, samojen sivujen sääntöjen mukaan. Sinulta kysytään täällä ensin ennen mitään, mikä poistaa, potkaisee tai bännää, pysäyttää palvelimen, jolla on pelaajia, sulkee pelisi tai menee julkiseksi tai verkkoon. Nämä jäävät vain sinulle:",

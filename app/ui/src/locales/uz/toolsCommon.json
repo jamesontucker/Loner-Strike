@@ -596,5 +596,14 @@
     "checking": "Tekshirilmoqda…"
   },
   "hintFacingAny": "istalgan",
-  "hintButtonNearest": "eng yaqini"
+  "hintButtonNearest": "eng yaqini",
+  "drafts": {
+    "kept": "Loner-Strike yopilganda saqlanmagan o‘zgarishlar asrab qolindi: {{name}}.",
+    "keptWhen": "Loner-Strike yopilganda saqlanmagan o‘zgarishlar asrab qolindi: {{name}} ({{when}}).",
+    "recover": "Tiklash",
+    "recovering": "Tiklanmoqda…",
+    "discard": "O‘chirish",
+    "untitled": "Nomsiz",
+    "writeFailed": "Saqlanmagan o‘zgarishlaringizning tiklash nusxasini saqlab bo‘lmadi: {{reason}} Ular yo‘qolmasligi uchun tezroq saqlang."
+  }
 }

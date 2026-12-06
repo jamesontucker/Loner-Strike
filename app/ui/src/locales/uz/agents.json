@@ -19,7 +19,7 @@
   "copyFailed": "Nusxalab bo‘lmadi. Matnni belgilab, qo‘lda nusxalang.",
   "didnTWork": "Ishlamadi",
   "done": "Bajarildi",
-  "intro": "Claude Code kabi kod agentlariga Loner-Strike vositalaridan (beta) foydalanishga ruxsat bering: kartalarni o‘qish, ularni botlar uchun tekshirish, karta muharririda qurish, navlarni tuzatish, serverlaringizni boshqarish. Faqat shu kompyuterdagi tokeni bor dasturlar ulana oladi.",
+  "intro": "Claude Code kabi kod agentlariga Loner-Strike vositalaridan foydalanishga ruxsat bering: kartalarni o‘qish, ularni botlar uchun tekshirish, karta muharririda qurish, navlarni tuzatish, serverlaringizni boshqarish. Faqat shu kompyuterdagi tokeni bor dasturlar ulana oladi.",
   "limits": {
     "secrets": "Parollar, tokenlar va kalitlar agentlarga hech qachon ko‘rsatilmaydi.",
     "text": "Agentlar ilovada siz qila oladigan narsalarni o‘sha sahifalar qoidalari bo‘yicha qila oladi. O‘chirish, olib tashlash, kik yoki ban qilish, odamlar o‘ynayotgan serverni to‘xtatish, o‘yiningizni yopish yoki ommaga yo onlayn chiqarishdan oldin avval shu yerda sizdan so‘raladi. Bular faqat sizniki bo‘lib qoladi:",

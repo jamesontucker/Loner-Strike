@@ -180,5 +180,33 @@
   "optionsInfo": {
     "label": "{{name}}：各選項說明",
     "current": "已選取"
+  },
+  "quitGuard": {
+    "title": "有未儲存的變更",
+    "text": "你在{{what}}中有未儲存的變更。",
+    "ask": {
+      "quit": "結束前要儲存嗎？",
+      "update": "App 重新啟動以更新前要儲存嗎？",
+      "restart": "App 重新啟動前要儲存嗎？"
+    },
+    "cantSave": {
+      "quit": "其中有些無法在這裡儲存。仍要結束嗎？",
+      "update": "其中有些無法在這裡儲存。仍要重新啟動並更新嗎？",
+      "restart": "其中有些無法在這裡儲存。仍要重新啟動嗎？"
+    },
+    "leaveAnyway": {
+      "quit": "不儲存直接結束",
+      "update": "不儲存直接更新",
+      "restart": "不儲存直接重新啟動"
+    },
+    "dontSave": "不儲存",
+    "saveFailed": "有些內容沒能儲存，所以 App 不會關閉。你的變更都還在。",
+    "where": {
+      "editor": "地圖編輯器",
+      "studio": "遊戲模式工作室",
+      "plugins": "插件工作室",
+      "creatures": "生物工作室",
+      "other": "另一個頁面"
+    }
   }
 }

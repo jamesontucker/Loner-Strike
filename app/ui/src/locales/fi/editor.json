@@ -1064,7 +1064,8 @@
     "stillOpen": "”{{name}}” on yhä auki.",
     "stillOpenDirty": "”{{name}}” on yhä auki (tallentamattomia muutoksia).",
     "backTo": "Takaisin: {{name}}",
-    "openName": "Avaa {{name}}"
+    "openName": "Avaa {{name}}",
+    "autosaveFailed": "Automaattinen tallennus ei onnistunut: {{reason}} Tallenna pian, ettei muutoksesi katoa."
   },
   "marquee": {
     "howABoxPicksDrag": "Miten laatikko valitsee: veto oikealle valitsee kokonaan sisällä olevat, vasemmalle koskettavat (Auto), tai aina samalla tavalla",

@@ -3,7 +3,7 @@
   "cancel": "Άκυρο",
   "changedLonerStrikesVersion": ", αλλαγμένο σε σχέση με την έκδοση του Loner-Strike",
   "changedLonerStrikesVersionAlt": "Αλλαγμένο σε σχέση με την έκδοση του Loner-Strike",
-  "checkCompilerCtrlEnter": "Έλεγξέ το με τον compiler (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "Έλεγξέ το με τον compiler ({{compile}})",
   "clear": "Καθαρισμός",
   "close": "Κλείσιμο",
   "compile": "Μεταγλώττιση",
@@ -141,7 +141,7 @@
   "renaming": "Γίνεται μετονομασία…",
   "deleteNote": "Διαγραφή",
   "myPlugins": "Τα plugins μου",
-  "ctrlSSavesCtrl": "Το Ctrl/⌘+S αποθηκεύει, το Ctrl/⌘+Enter μεταγλωττίζει. Πέρνα τον κέρσορα πάνω από μια συνάρτηση για να δεις τι κάνει. Γράψε για προτάσεις.",
+  "ctrlSSavesCtrl": "Το {{save}} αποθηκεύει, το {{compile}} μεταγλωττίζει. Πέρνα τον κέρσορα πάνω από μια συνάρτηση για να δεις τι κάνει. Γράψε για προτάσεις.",
   "smaFilePostYourself": "Το αρχείο .sma, για να το δημοσιεύσεις εσύ",
   "emptyPlugin": "Κενό plugin",
   "basicsNamePluginInit": "Μόνο τα βασικά: ένα όνομα και plugin_init.",
@@ -176,7 +176,7 @@
     "game": "Plugins του παιχνιδιού",
     "include": "Include αρχεία"
   },
-  "barInfo": "Η αποθήκευση κρατά την προηγούμενη έκδοση («Ιστορικό»). Η «Μεταγλώττιση» το ελέγχει. Το «Δοκίμασέ το στο παιχνίδι μου» το βάζει στο παιχνίδι σου και ξεκινά ξανά το map. Το Ctrl/⌘+S αποθηκεύει, το Ctrl/⌘+Enter μεταγλωττίζει.",
+  "barInfo": "Η αποθήκευση κρατά την προηγούμενη έκδοση («Ιστορικό»). Η «Μεταγλώττιση» το ελέγχει. Το «Δοκίμασέ το στο παιχνίδι μου» το βάζει στο παιχνίδι σου και ξεκινά ξανά το map. Το {{save}} αποθηκεύει, το {{compile}} μεταγλωττίζει.",
   "noHistory": "Καμία προηγούμενη έκδοση ακόμα: κρατιούνται από την πρώτη φορά που το αρχείο αποθηκεύεται εδώ.",
   "communityShareNote": "Η Κοινότητα δεν δέχεται plugins. Για να μοιραστείς ένα, δημοσίευσε το .sma του στο GameBanana ή στο AlliedModders εσύ ({{show}} στο «Περισσότερα»). Για να μοιραστείς ένα mode εδώ, φτιάξ' το στο <studio>Στούντιο modes</studio>.",
   "wholePlugin": "ολόκληρο plugin",
@@ -253,5 +253,7 @@
     "snippet": "snippet",
     "searchEveryFunction": "αναζήτηση σε κάθε συνάρτηση",
     "definedOnLine": "Ορίζεται στη γραμμή {{line}} αυτού του αρχείου."
-  }
+  },
+  "draftFiles_one": "{{count}} αρχείο plugin",
+  "draftFiles_other": "{{count}} αρχεία plugin"
 }

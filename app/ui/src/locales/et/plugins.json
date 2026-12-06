@@ -3,7 +3,7 @@
   "cancel": "Loobu",
   "changedLonerStrikesVersion": ", muudetud Loner-Strike'i versioonist",
   "changedLonerStrikesVersionAlt": "Muudetud Loner-Strike'i versioonist",
-  "checkCompilerCtrlEnter": "Kontrolli kompilaatoriga (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "Kontrolli kompilaatoriga ({{compile}})",
   "clear": "Tühjenda",
   "close": "Sulge",
   "compile": "Kompileeri",
@@ -141,7 +141,7 @@
   "renaming": "Ümbernimetamine…",
   "deleteNote": "Kustuta",
   "myPlugins": "Minu pluginad",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S salvestab, Ctrl/⌘+Enter kompileerib. Hoia kursorit funktsiooni kohal, et näha, mida see teeb; kirjuta, et saada soovitusi.",
+  "ctrlSSavesCtrl": "{{save}} salvestab, {{compile}} kompileerib. Hoia kursorit funktsiooni kohal, et näha, mida see teeb; kirjuta, et saada soovitusi.",
   "smaFilePostYourself": ".sma-fail, et see ise postitada",
   "emptyPlugin": "Tühi plugin",
   "basicsNamePluginInit": "Ainult põhiasjad: nimi ja plugin_init.",
@@ -176,7 +176,7 @@
     "game": "Mängu pluginad",
     "include": "Include-failid"
   },
-  "barInfo": "Salvestamine hoiab eelmise versiooni alles (Ajalugu). „Kompileeri“ kontrollib seda; „Proovi minu mängus“ paneb selle sinu mängu ja taaskäivitab kaardi. Ctrl/⌘+S salvestab, Ctrl/⌘+Enter kompileerib.",
+  "barInfo": "Salvestamine hoiab eelmise versiooni alles (Ajalugu). „Kompileeri“ kontrollib seda; „Proovi minu mängus“ paneb selle sinu mängu ja taaskäivitab kaardi. {{save}} salvestab, {{compile}} kompileerib.",
   "noHistory": "Varasemaid versioone veel pole: neid hoitakse alates faili esimesest siin salvestamisest.",
   "communityShareNote": "Kogukond pluginaid vastu ei võta. Ühe jagamiseks postita selle .sma ise GameBananasse või AlliedModdersisse ({{show}} menüüs „Veel“). Režiimi siin jagamiseks tee see <studio>Mängurežiimide stuudios</studio>.",
   "wholePlugin": "terve plugin",
@@ -253,5 +253,7 @@
     "snippet": "katkend",
     "searchEveryFunction": "otsi kõiki funktsioone",
     "definedOnLine": "Defineeritud selle faili real {{line}}."
-  }
+  },
+  "draftFiles_one": "{{count}} pluginafail",
+  "draftFiles_other": "{{count}} pluginafaili"
 }

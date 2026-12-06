@@ -398,3 +398,14 @@ Một viên trong nòng · Juggernaut kept.
   mine Tạo bản riêng · orphaned thừa · Remove Weapon Thu vũ khí · Draw distance Tầm nhìn xa · Flinch
   Khựng lại · Wind-up Thời gian vung đòn · ≥ / ≤ lớn hơn hoặc bằng / nhỏ hơn hoặc bằng · medic lính
   cứu thương · creature home vị trí gốc.
+
+## Settled in the 1.2 tools graduation batch (2026-12-06)
+
+- Quit guard: Unsaved changes Thay đổi chưa lưu · Don't save Không lưu · Quit/Update/Restart without saving Thoát /
+  Cập nhật / Khởi động lại không lưu. Drafts: recovery copy bản khôi phục · draft bản nháp · Recover Khôi phục · Discard Bỏ ·
+  Untitled Chưa đặt tên.
+- Studio checks: bad or repeated id id sai hoặc bị trùng · plain punctuation dấu câu thông thường · hidden copy bản sao ẩn ·
+  run-time error lỗi khi chạy · crash bị crash · stock maps map gốc · test run (a run) lượt chạy thử.
+- Compiler explanations (plugins.diag): deprecated đã lỗi thời (deprecated) · tag tag · nesting lồng nhau · stray char ký tự
+  lạc · forward/native/public/const/case/switch/default kept.
+- Waves: “Đợt {{from}} trở đi”, “Đợt {{from}}-{{to}}”; overlap chồng lấp.

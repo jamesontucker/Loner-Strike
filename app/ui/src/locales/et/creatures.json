@@ -537,5 +537,6 @@
     "barnacleHow": "Kaardiredaktor: „Mängumehaanika > Komponendid > Olendid > Barnacle“ või olem ls_barnacle. Paiguta see otse lae alla.",
     "creatureHow": "Kaardiredaktor: „Mängumehaanika > Komponendid > Olendid > Olend“ tüübiga „{{display}}“ või olem ls_creature tüübiga {{name}}. Tühjad seaded kasutavad tüübi enda omi (muuda tüüpi ülal)."
   },
-  "windUp": "Hoovõtt"
+  "windUp": "Hoovõtt",
+  "draftName": "sinu olenditüübid"
 }

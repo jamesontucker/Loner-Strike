@@ -35,7 +35,7 @@
     }
   },
   "lonerStrikeCantFind": "O Loner-Strike ainda não achou nenhum mapa no seu jogo. Adicione alguns em Baixar mais ou na página Mapas e volte para olhar por dentro deles.",
-  "makeOwnMapsModes": "Crie seus próprios mapas e modos, deixe qualquer mapa pronto para bots e deixe o jogo com a sua cara. O editor de mapas e os studios estão em beta.",
+  "makeOwnMapsModes": "Crie seus próprios mapas e modos, deixe qualquer mapa pronto para bots e deixe o jogo com a sua cara.",
   "min": "{{round}} min",
   "minS": "{{floor}} min {{sec}} s",
   "sec": "{{sec}} s",

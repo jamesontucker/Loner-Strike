@@ -69,7 +69,8 @@
     "install": "Nainstalovat",
     "restarting": "Restartování…",
     "installing": "Instalace…",
-    "hide": "Skrýt do další aktualizace"
+    "hide": "Skrýt do další aktualizace",
+    "offer": "Vyšel Loner-Strike {{version}} (máš {{current}}). Nainstalovat teď? Aplikace se po dokončení restartuje."
   },
   "attention": {
     "servers": "Ke kontrole: {{n}} – servery s čekající aktualizací, servery, které neodpovídají, zastavené pádem, s nedokončenou instalací nebo čekající na restart",

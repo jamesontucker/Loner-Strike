@@ -684,3 +684,18 @@ play styles and cheat names stay English (Lurker, Camper, Wallhack, No Recoil).
 Creature summary (creatures.json summary.*): built around „Eine … Kreatur ({{what}})“ so
 every piece agrees with the feminine Kreatur (pronoun sie/ihr).
 
+
+## Studio checks, compiler help, recovery (2026-12-06)
+
+| English | German | Note |
+|---|---|---|
+| bad or repeated id | ungültige oder doppelte ID | Studio checks |
+| plain punctuation | einfache Satzzeichen | |
+| orphaned (pin) | verwaist | |
+| recovery copy / draft | Wiederherstellungskopie / Entwurf | Recover „Wiederherstellen“, Discard „Verwerfen“, Untitled „Unbenannt“ |
+| Unsaved changes (quit dialog) | Ungespeicherte Änderungen; Don't save „Nicht speichern“ | `quitGuard.where.*` in dative („dem Map-Editor“, „einer anderen Seite“) for „in {{what}}“ |
+| drafts.kept | „{{name}}: Ungespeicherte Änderungen …“ | name first, so any name works without case endings |
+| `studio.check.what.*` | nominative with article („Die Funktion“, „Das eigene Event“, „Das Makro“, „Das Struct“) | `nameEachMember` reworded to start with {{what}} |
+| deprecated / declaration / body / tag (Pawn) | veraltet / Deklaration / Rumpf / Tag (das) | public, forward, native, const stay |
+| run-time error | Laufzeitfehler | |
+| stock maps | Standard-Maps | |

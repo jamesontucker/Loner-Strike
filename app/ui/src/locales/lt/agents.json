@@ -19,7 +19,7 @@
   "copyFailed": "Nepavyko nukopijuoti. Pažymėk tekstą ir nukopijuok rankiniu būdu.",
   "didnTWork": "Nepavyko",
   "done": "Atlikta",
-  "intro": "Leisk programavimo agentams, tokiems kaip Claude Code, naudoti Loner-Strike įrankius (Beta): skaityti žemėlapius, tikrinti juos botams, kurti žemėlapių redaktoriuje, taisyti nav, valdyti tavo serverius. Prisijungti gali tik šio kompiuterio programos, turinčios žetoną.",
+  "intro": "Leisk programavimo agentams, tokiems kaip Claude Code, naudoti Loner-Strike įrankius: skaityti žemėlapius, tikrinti juos botams, kurti žemėlapių redaktoriuje, taisyti nav, valdyti tavo serverius. Prisijungti gali tik šio kompiuterio programos, turinčios žetoną.",
   "limits": {
     "secrets": "Slaptažodžiai, žetonai ir raktai agentams niekada nerodomi.",
     "text": "Agentai gali daryti tai, ką gali tu programoje, pagal tų pačių puslapių taisykles. Prieš bet ką, kas ištrina, pašalina, išmeta ar užbanina, sustabdo serverį su žaidėjais, uždaro tavo žaidimą ar ką nors paskelbia viešai ar internete, pirmiausia klausiama čia. Tik tau lieka:",

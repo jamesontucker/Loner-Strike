@@ -35,7 +35,7 @@
     }
   },
   "lonerStrikeCantFind": "Loner-Strike kol kas neranda jokių žemėlapių tavo žaidime. Pridėk jų per skiltį „Gauti daugiau“ arba puslapį „Žemėlapiai“, tada grįžk jų apžiūrėti.",
-  "makeOwnMapsModes": "Kurk savo žemėlapius ir režimus, paruošk bet kurį žemėlapį botams ir pasidaryk žaidimą savą. Žemėlapių redaktorius ir studijos yra beta versijos.",
+  "makeOwnMapsModes": "Kurk savo žemėlapius ir režimus, paruošk bet kurį žemėlapį botams ir pasidaryk žaidimą savą.",
   "min": "{{round}} min",
   "minS": "{{floor}} min {{sec}} s",
   "sec": "{{sec}} s",

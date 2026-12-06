@@ -35,7 +35,7 @@
     }
   },
   "lonerStrikeCantFind": "Wala pang mahanap na map ang Loner-Strike sa game mo. Magdagdag mula sa “Kumuha pa” o sa page na “Mga map”, tapos bumalik para silipin ang loob nila.",
-  "makeOwnMapsModes": "Gumawa ng sarili mong map at mode, ihanda ang kahit anong map para sa bot, at gawing sa iyo ang game. Nasa beta ang map editor at ang mga studio.",
+  "makeOwnMapsModes": "Gumawa ng sarili mong map at mode, ihanda ang kahit anong map para sa bot, at gawing sa iyo ang game.",
   "min": "{{round}} min",
   "minS": "{{floor}} min {{sec}} seg",
   "sec": "{{sec}} seg",

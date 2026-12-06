@@ -644,3 +644,12 @@ Make X «Crea X», Get Row / Get Cell «Ottieni riga / cella», Set Timer by Fun
 | hits for N / shoots for N | infligge N danni / spara infliggendo N danni | |
 | archetypes | Flanker furtivo, Re dei clutch, Animale da LAN, Crocerossino, humor Demenziale | |
 
+| wire X into Y (Studio checks) | collega X a Y / «collegato» | |
+| interactable | oggetto interattivo | |
+| bad or repeated id | id non valido o ripetuto | |
+| Studio checks: node titles | in «» when multi-word («Attesa riavviabile», «Bot: offerta») | |
+| recovery copy / draft / Recover / Discard | copia di recupero / bozza / Recupera / Scarta | toolsCommon:drafts; kept = "…sono state conservate modifiche non salvate: {{name}}" |
+| unsaved changes (quit dialog) | modifiche non salvate; quitGuard.where.* carry the preposition («nell'editor di mappe») | |
+| run-time error / crashed | errore in esecuzione / è andato in crash | |
+| stock maps | mappe di base | |
+| AMXX compiler diag: array / tag / deprecated | array / tag / deprecato | |

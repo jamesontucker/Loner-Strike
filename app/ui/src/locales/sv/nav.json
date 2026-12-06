@@ -69,7 +69,8 @@
     "install": "Installera",
     "restarting": "Startar om…",
     "installing": "Installerar…",
-    "hide": "Dölj till nästa uppdatering"
+    "hide": "Dölj till nästa uppdatering",
+    "offer": "Loner-Strike {{version}} är ute (du har {{current}}). Installera nu? Appen startar om när den är klar."
   },
   "attention": {
     "servers": "Att titta på: {{n}}. Servrar med väntande uppdateringar, som inte svarar, som stoppats av en krasch, som inte är färdiginstallerade eller som väntar på omstart",

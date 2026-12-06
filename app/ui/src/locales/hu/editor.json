@@ -1064,7 +1064,8 @@
     "stillOpen": "A(z) „{{name}}” még nyitva van.",
     "stillOpenDirty": "A(z) „{{name}}” még nyitva van (mentetlen módosításokkal).",
     "backTo": "Vissza ide: {{name}}",
-    "openName": "{{name}} megnyitása"
+    "openName": "{{name}} megnyitása",
+    "autosaveFailed": "Az automatikus mentés nem sikerült: {{reason}} Ments hamar, hogy ne vesszenek el a módosításaid."
   },
   "marquee": {
     "howABoxPicksDrag": "Hogyan jelöl ki a keret: jobbra húzva a teljesen belül lévőket, balra húzva az érintetteket (Auto), vagy mindig egyféleképpen",

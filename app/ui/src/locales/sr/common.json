@@ -182,5 +182,33 @@
   "optionsInfo": {
     "label": "{{name}}: šta znači koji izbor",
     "current": "Izabrano"
+  },
+  "quitGuard": {
+    "title": "Nesačuvane izmene",
+    "text": "Imaš nesačuvane izmene u {{what}}.",
+    "ask": {
+      "quit": "Sačuvati ih pre izlaska?",
+      "update": "Sačuvati ih pre nego što se aplikacija restartuje radi ažuriranja?",
+      "restart": "Sačuvati ih pre nego što se aplikacija restartuje?"
+    },
+    "cantSave": {
+      "quit": "Neke od njih ne mogu da se sačuvaju odavde. Ipak izaći?",
+      "update": "Neke od njih ne mogu da se sačuvaju odavde. Ipak restartovati radi ažuriranja?",
+      "restart": "Neke od njih ne mogu da se sačuvaju odavde. Ipak restartovati?"
+    },
+    "leaveAnyway": {
+      "quit": "Izađi bez čuvanja",
+      "update": "Ažuriraj bez čuvanja",
+      "restart": "Restartuj bez čuvanja"
+    },
+    "dontSave": "Ne čuvaj",
+    "saveFailed": "Nije sve moglo da se sačuva, pa aplikacija ostaje otvorena. Tvoje izmene su i dalje tu.",
+    "where": {
+      "editor": "editoru mapa",
+      "studio": "Studiju modova",
+      "plugins": "Studiju pluginova",
+      "creatures": "Studiju stvorenja",
+      "other": "drugoj stranici"
+    }
   }
 }

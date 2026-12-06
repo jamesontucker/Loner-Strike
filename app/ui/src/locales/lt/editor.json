@@ -1100,7 +1100,8 @@
     "stillOpen": "„{{name}}“ vis dar atidarytas.",
     "stillOpenDirty": "„{{name}}“ vis dar atidarytas (su neišsaugotais pakeitimais).",
     "backTo": "Grįžti: {{name}}",
-    "openName": "Atidaryti {{name}}"
+    "openName": "Atidaryti {{name}}",
+    "autosaveFailed": "Automatinis išsaugojimas nepavyko: {{reason}} Netrukus išsaugok, kad neprarastum pakeitimų."
   },
   "marquee": {
     "howABoxPicksDrag": "Kaip žymi dėžė: vilk į dešinę – tik kas visiškai viduje, į kairę – ką paliečia (Auto), arba visada vienaip",

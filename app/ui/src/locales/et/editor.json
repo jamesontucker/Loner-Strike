@@ -1064,7 +1064,8 @@
     "stillOpen": "„{{name}}“ on endiselt avatud.",
     "stillOpenDirty": "„{{name}}“ on endiselt avatud (salvestamata muudatustega).",
     "backTo": "Tagasi: {{name}}",
-    "openName": "Ava {{name}}"
+    "openName": "Ava {{name}}",
+    "autosaveFailed": "Automaatne salvestamine ebaõnnestus: {{reason}} Salvesta varsti, et muudatused kaotsi ei läheks."
   },
   "marquee": {
     "howABoxPicksDrag": "Kuidas kast valib: lohista paremale täielikult sees olevate jaoks, vasakule puudutavate jaoks (automaatne) või alati ühtpidi",

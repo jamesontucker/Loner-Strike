@@ -180,5 +180,33 @@
   "optionsInfo": {
     "label": "{{name}}：每个选项是什么意思",
     "current": "已选"
+  },
+  "quitGuard": {
+    "title": "有未保存的更改",
+    "text": "你在{{what}}里有未保存的更改。",
+    "ask": {
+      "quit": "退出前要保存吗？",
+      "update": "应用重启更新前要保存吗？",
+      "restart": "应用重启前要保存吗？"
+    },
+    "cantSave": {
+      "quit": "其中有些无法在这里保存。仍要退出吗？",
+      "update": "其中有些无法在这里保存。仍要重启并更新吗？",
+      "restart": "其中有些无法在这里保存。仍要重启吗？"
+    },
+    "leaveAnyway": {
+      "quit": "不保存直接退出",
+      "update": "不保存直接更新",
+      "restart": "不保存直接重启"
+    },
+    "dontSave": "不保存",
+    "saveFailed": "有些内容没能保存，所以应用不会关闭。你的更改都还在。",
+    "where": {
+      "editor": "地图编辑器",
+      "studio": "游戏模式工作室",
+      "plugins": "插件工作室",
+      "creatures": "生物工作室",
+      "other": "另一个页面"
+    }
   }
 }

@@ -628,5 +628,14 @@
     "checking": "בדיקה…"
   },
   "hintFacingAny": "כל כיוון",
-  "hintButtonNearest": "הקרוב ביותר"
+  "hintButtonNearest": "הקרוב ביותר",
+  "drafts": {
+    "kept": "כש־Loner-Strike נסגרה, נשמר עותק של שינויים שלא נשמרו: {{name}}.",
+    "keptWhen": "כש־Loner-Strike נסגרה, נשמר עותק של שינויים שלא נשמרו: {{name}} (מ־{{when}}).",
+    "recover": "שחזור",
+    "recovering": "שחזור…",
+    "discard": "מחיקה",
+    "untitled": "ללא שם",
+    "writeFailed": "לא ניתן לשמור עותק שחזור של השינויים שלא נשמרו: {{reason}} כדאי לשמור בקרוב כדי שהם לא ילכו לאיבוד."
+  }
 }

@@ -464,3 +464,14 @@ game. On / Off चालू / बंद. Setting values "5 सेकंड", mul
 | (wins over the setting) / (separate pins win) | (सेटिंग की जगह) / (अलग पिन को प्राथमिकता) | studio nodes |
 | Follow (sticks to) / Follow (NPC escort) | किसके साथ / किसके पीछे | studio nodes |
 | Thickness (fog) | कितना घना | studio nodes |
+
+## Settled in the 1.2 tools batch (2026-12-06)
+
+| English | हिन्दी | Notes |
+|---|---|---|
+| unsaved changes / Don't save | बिना सहेजे बदलाव / न सहेजें | quit dialog lists places after a colon: “इनमें बिना सहेजे बदलाव हैं: {{what}}।” |
+| recovery copy / draft | रिकवरी कॉपी / ड्राफ़्ट | Recover वापस लाएँ · Discard छोड़ दें · Untitled बिना नाम |
+| compiler words | डिक्लेरेशन, डिफ़ाइन, एलिमेंट, कोट्स, नेस्टिंग, रिकर्शन, असाइनमेंट, डाइमेंशन, स्टेटमेंट, प्रीप्रोसेसर, सिंटैक्स एरर, डिफ़ॉल्ट वैल्यू; deprecated, tag, forward, native, include, const, case, switch, expression, indentation, prototype stay Latin | plugins.diag |
+| run-time error | रन-टाइम एरर | |
+| stock maps / hidden copy | ओरिजिनल मैप / छिपी कॉपी | test run |
+| what.* (studio.check) | फ़ंक्शन, मैक्रो, स्ट्रक्ट, कस्टम इवेंट | start the sentence: {{what}} “{{name}}” में … |

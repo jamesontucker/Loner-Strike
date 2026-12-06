@@ -543,5 +543,6 @@
     "barnacleHow": "Karšu redaktorā: Spēlēšana > Komponenti > Radības > Barnacle vai entītija ls_barnacle. Novieto to tieši zem griestiem.",
     "creatureHow": "Karšu redaktorā: Spēlēšana > Komponenti > Radības > Radība ar tipu „{{display}}” vai entītija ls_creature ar type {{name}}. Tukšie iestatījumi ņem tipa paša vērtības (rediģē tipu augstāk)."
   },
-  "windUp": "Atvēziens"
+  "windUp": "Atvēziens",
+  "draftName": "tavi radību tipi"
 }

@@ -415,3 +415,12 @@ Option labels quoted in notes match the game file's GMS_*_V: personality 控え�
 - What's new 更新内容; plugin Take it out ゲームから外す; Spectators & demos 観戦とデモ; Copy to my game 自分のゲームにコピー.
 - Key label pairs use ：, not a space: テクスチャロック：オン, F3：メニュー, Z：上.
 
+
+## 1.2 graduation batch (checks, drafts, quit guard)
+
+Unsaved changes 未保存の変更 · Don't save 保存しない · Quit / Update / Restart without saving 保存せずに終了 / アップデート /
+再起動 · recovery copy 復元用コピー · draft 下書き · Recover / Discard 復元 / 破棄 · Untitled 無題 · orphaned 孤立 ·
+bad or repeated id IDが不正か重複 · plain punctuation 一般的な記号 · hidden copy 非表示コピー · stock maps 標準マップ ·
+run-time error 実行時エラー · Plugin diag: tag タグ · declaration 宣言 · expression 式 · nesting ネスト ·
+deprecated 非推奨 · include インクルード · public / forward / native / const kept.
+`{{what}}` words for Studio checks are bare nouns (関数、マクロ、構造体、カスタムイベント), glued before 「{{name}}」.

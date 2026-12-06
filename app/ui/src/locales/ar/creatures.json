@@ -561,5 +561,6 @@
     "barnacleHow": "محرر الخرائط: «اللعب > المكوّنات» > Creatures > Barnacle، أو كيان ls_barnacle. ضعه تحت السقف مباشرة.",
     "creatureHow": "محرر الخرائط: «اللعب > المكوّنات» > Creatures > Creature مع Type \"{{display}}\"، أو كيان ls_creature مع type {{name}}. الإعدادات الفارغة تستخدم ما في النوع (حرّر النوع أعلاه)."
   },
-  "windUp": "التحضير"
+  "windUp": "التحضير",
+  "draftName": "أنواع مخلوقاتك"
 }

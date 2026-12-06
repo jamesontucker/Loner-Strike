@@ -537,5 +537,6 @@
     "barnacleHow": "Map-Editor: Gameplay > Komponenten > Kreaturen > Barnacle, oder ein ls_barnacle-Entity. Platziere ihn direkt unter der Decke.",
     "creatureHow": "Map-Editor: Gameplay > Komponenten > Kreaturen > Kreatur mit Typ „{{display}}“, oder ein ls_creature-Entity mit type {{name}}. Leere Einstellungen nutzen die des Typs (bearbeite den Typ oben)."
   },
-  "windUp": "Ausholen"
+  "windUp": "Ausholen",
+  "draftName": "Deine Kreaturentypen"
 }

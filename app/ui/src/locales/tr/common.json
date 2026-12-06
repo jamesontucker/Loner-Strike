@@ -180,5 +180,33 @@
   "optionsInfo": {
     "label": "{{name}}: her seçenek ne anlama geliyor",
     "current": "Seçili"
+  },
+  "quitGuard": {
+    "title": "Kaydedilmemiş değişiklikler",
+    "text": "Kaydedilmemiş değişiklikler var: {{what}}.",
+    "ask": {
+      "quit": "Çıkmadan önce kaydetmek ister misin?",
+      "update": "Uygulama güncelleme için yeniden başlamadan önce kaydetmek ister misin?",
+      "restart": "Uygulama yeniden başlamadan önce kaydetmek ister misin?"
+    },
+    "cantSave": {
+      "quit": "Bazıları buradan kaydedilemiyor. Yine de çıkılsın mı?",
+      "update": "Bazıları buradan kaydedilemiyor. Yine de yeniden başlatılıp güncellensin mi?",
+      "restart": "Bazıları buradan kaydedilemiyor. Yine de yeniden başlatılsın mı?"
+    },
+    "leaveAnyway": {
+      "quit": "Kaydetmeden çık",
+      "update": "Kaydetmeden güncelle",
+      "restart": "Kaydetmeden yeniden başlat"
+    },
+    "dontSave": "Kaydetme",
+    "saveFailed": "Her şey kaydedilemedi, bu yüzden uygulama açık kalıyor. Değişikliklerin hâlâ duruyor.",
+    "where": {
+      "editor": "Harita editörü",
+      "studio": "Oyun Modu Stüdyosu",
+      "plugins": "Plugin Stüdyosu",
+      "creatures": "Yaratık Stüdyosu",
+      "other": "başka bir sayfa"
+    }
   }
 }

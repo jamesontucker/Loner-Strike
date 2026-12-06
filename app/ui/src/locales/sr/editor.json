@@ -1100,7 +1100,8 @@
     "stillOpen": "„{{name}}“ je još otvoren.",
     "stillOpenDirty": "„{{name}}“ je još otvoren (sa nesačuvanim izmenama).",
     "backTo": "Nazad na {{name}}",
-    "openName": "Otvori {{name}}"
+    "openName": "Otvori {{name}}",
+    "autosaveFailed": "Automatsko čuvanje nije uspelo: {{reason}} Sačuvaj uskoro da ti izmene ne propadnu."
   },
   "marquee": {
     "howABoxPicksDrag": "Kako okvir bira: prevlačenje udesno za potpuno unutra, ulevo za dodirnuto (Auto), ili uvek na jedan način",

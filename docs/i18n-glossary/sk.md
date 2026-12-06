@@ -489,3 +489,10 @@ Revive: knock-down (BR, kd~ nodes, game) = zdvihnúť („Zdvihnúť“, „Hrá
 - Hook add-on = Hák (as in game GM_ADDON_NAME_HOOK); in sentences „Doplnok „Hák““
 - status page (webStatus) = stavová stránka
 
+
+## Studio checks, plugin diagnostics, quit dialog (2026-12-06)
+- Unsaved changes = Neuložené zmeny; quitGuard.where.* carry their preposition („v editore máp“, „v Štúdiu pluginov“, „na inej stránke“), so `text` is „Máš neuložené zmeny {{what}}.“; Don't save = Neukladať; Quit / Update / Restart without saving = Ukončiť / Aktualizovať / Reštartovať bez uloženia
+- recovery copy = záchranná kópia; draft = koncept; Recover / Discard = Obnoviť / Zahodiť; Untitled = Bez názvu
+- bad or repeated id = zlé alebo opakované id; orphaned = osirelý; plain punctuation = bežná interpunkcia; Run-time error = Chyba za behu; crashed = spadol; Pure Function = Pure Funkcia
+- Problems list: `{{node}}` mid-sentence in „…“ or after „nodu“, at the start „{{node}}: …“; `{{label}}` in colon form („{{label}}: chýba číslo.“); `studio.check.what.*` nominative (Funkcia, Makro, Štruktúra, Vlastná udalosť) used as „{{what}} „X“: …“
+- Pawn diagnostics: array = pole; declaration = deklarácia; expression = výraz; statement = príkaz; tag/const/forward/native kept; deprecated = zastarané; indentation = odsadenie; nesting = vnorenie; public function = public funkcia

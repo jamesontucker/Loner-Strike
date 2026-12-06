@@ -69,7 +69,8 @@
     "install": "Installeren",
     "restarting": "Bezig met herstarten…",
     "installing": "Bezig met installeren…",
-    "hide": "Verbergen tot de volgende update"
+    "hide": "Verbergen tot de volgende update",
+    "offer": "Loner-Strike {{version}} is uit (je hebt {{current}}). Nu installeren? De app herstart als het klaar is."
   },
   "attention": {
     "servers": "{{n}} om te bekijken: servers met wachtende updates, die niet reageren, door een crash gestopt zijn, niet klaar zijn met installeren of op een herstart wachten",

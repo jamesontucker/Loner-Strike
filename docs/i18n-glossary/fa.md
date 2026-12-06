@@ -581,3 +581,17 @@ Also settled:
 - Never glue a Persian suffix to a Latin word or a quoted UI name (not «SteamID‌ات», not
   «مادها»ی): «SteamID خودت», «در زبانهٔ «مادها» در صفحهٔ سرور».
 - External-link arrow ↗ stays as is; → in prose becomes ←.
+
+## Settled in the 1.2 tools batch (2026-12-06)
+
+| English | فارسی | Notes |
+|---|---|---|
+| unsaved changes / Don't save / Quit without saving | تغییرات ذخیره‌نشده / ذخیره نکن / خروج بدون ذخیره | quit dialog |
+| recovery copy / draft / Recover / Discard | نسخهٔ بازیابی / پیش‌نویس / بازیابی / دور انداختن | |
+| test run steps (progress lines) | «در حال …» without "…" | در حال کپی…, در حال بارگذاری حالت |
+| run-time error | خطای زمان اجرا | |
+| wired / wire in | وصل‌شده / وصل کن، سیم دارند | pins in « »; «پین «بازیکن»», never «بازیکن»ی |
+| orphaned (pin) | یتیم | |
+| deprecated / tag / declaration | منسوخ / تگ (tag) / اعلان | forward, native, include, case, switch, const stay Latin |
+| comment (in code) | کامنت | Studio comment box stays «توضیح» |
+| character (limit) | نویسه | |

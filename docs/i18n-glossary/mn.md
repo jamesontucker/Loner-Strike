@@ -443,3 +443,16 @@ GameBanana UI labels, programming keywords in node titles (For, While, Switch, L
 | old-timer | хуучны тоглогч | «хөгшин» is elderly |
 | draw (match) | тэнцээ (noun), тэнцлээ (verb) | |
 
+
+## Settled in the graduation batch (2026-12)
+
+| English | Mongolian | Note |
+|---|---|---|
+| Unsaved changes / Don't save / Quit without saving | Хадгалаагүй өөрчлөлт / Хадгалахгүй / Хадгалахгүй гарах | quitGuard: «Хадгалаагүй өөрчлөлт байна: {{what}}.» (list after a colon) |
+| recovery copy / Recover / Discard / Untitled | сэргээх хуулбар / Сэргээх / Устгах / Нэргүй | drafts banner: «…үлдсэн: {{name}} ({{when}}).» |
+| compiler (Plugin Studio diagnostics) | хөрвүүлэгч | include / declaration / tag / deprecated = include файл / зарлалт / таг / хуучирсан |
+| pure Function / orphaned (pin) | цэвэр функц / өнчирсөн | |
+| plain punctuation | энгийн цэг таслал | «30 хүртэл үсэг, цифр, зай эсвэл энгийн цэг таслал» |
+| {{what}} in studio.check (The Function…) | bare noun «Функц», «Макро», «Бүтэц», «Өөрийн үйл явдал»; sentence «{{what}} «{{name}}»: …» | |
+| {{label}} needs X | «{{label}}: тоо хэрэгтэй.» | colon instead of a dative ending on the placeholder |
+| Name «quoted» + ending | ending on a helper noun: «Саатал» зангилаа, «Хэмжээ» тохиргоог, «Мап симулятор» хэрэгслээр | |

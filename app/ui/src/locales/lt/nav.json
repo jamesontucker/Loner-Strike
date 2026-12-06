@@ -69,7 +69,8 @@
     "install": "Įdiegti",
     "restarting": "Paleidžiama iš naujo…",
     "installing": "Diegiama…",
-    "hide": "Slėpti iki kito atnaujinimo"
+    "hide": "Slėpti iki kito atnaujinimo",
+    "offer": "Išleista Loner-Strike {{version}} (tu turi {{current}}). Įdiegti dabar? Baigus programa pasileis iš naujo."
   },
   "attention": {
     "servers": "Reikia peržiūrėti: {{n}}. Serveriai, kurių laukia atnaujinimai, kurie neatsako, sustojo dėl lūžio, nebaigti nustatyti arba laukia paleidimo iš naujo",

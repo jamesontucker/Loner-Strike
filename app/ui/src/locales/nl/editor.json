@@ -1064,7 +1064,8 @@
     "stillOpen": "“{{name}}” is nog open.",
     "stillOpenDirty": "“{{name}}” is nog open (met niet-opgeslagen wijzigingen).",
     "backTo": "Terug naar {{name}}",
-    "openName": "{{name}} openen"
+    "openName": "{{name}} openen",
+    "autosaveFailed": "Automatisch opslaan is mislukt: {{reason}} Sla snel op, zodat je wijzigingen niet verloren gaan."
   },
   "marquee": {
     "howABoxPicksDrag": "Hoe een selectiekader selecteert: naar rechts slepen voor volledig binnen, naar links voor rakend (Auto), of altijd op één manier",

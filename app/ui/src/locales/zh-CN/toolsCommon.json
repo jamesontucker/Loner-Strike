@@ -564,5 +564,14 @@
     "checking": "检查中…"
   },
   "hintFacingAny": "任意",
-  "hintButtonNearest": "最近的"
+  "hintButtonNearest": "最近的",
+  "drafts": {
+    "kept": "Loner-Strike 关闭时保留了 {{name}} 的未保存更改。",
+    "keptWhen": "Loner-Strike 关闭时保留了 {{name}} 在 {{when}} 的未保存更改。",
+    "recover": "恢复",
+    "recovering": "恢复中…",
+    "discard": "丢弃",
+    "untitled": "未命名",
+    "writeFailed": "无法为你未保存的更改保留恢复副本：{{reason}} 请尽快保存，以免丢失。"
+  }
 }

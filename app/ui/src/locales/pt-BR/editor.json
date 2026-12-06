@@ -1104,7 +1104,8 @@
     "stillOpen": "\"{{name}}\" ainda está aberto.",
     "stillOpenDirty": "\"{{name}}\" ainda está aberto (com mudanças não salvas).",
     "backTo": "Voltar para {{name}}",
-    "openName": "Abrir {{name}}"
+    "openName": "Abrir {{name}}",
+    "autosaveFailed": "O salvamento automático falhou: {{reason}} Salve logo para não perder suas alterações."
   },
   "marquee": {
     "howABoxPicksDrag": "Como a caixa seleciona: arraste para a direita para só o que está totalmente dentro, para a esquerda para o que toca (Auto), ou sempre de um jeito",

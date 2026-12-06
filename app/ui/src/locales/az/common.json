@@ -181,5 +181,33 @@
   "optionsInfo": {
     "label": "{{name}}: hər seçim nə deməkdir",
     "current": "Seçilib"
+  },
+  "quitGuard": {
+    "title": "Yadda saxlanılmamış dəyişikliklər",
+    "text": "Yadda saxlanılmamış dəyişikliklər var: {{what}}.",
+    "ask": {
+      "quit": "Çıxmazdan əvvəl yadda saxlansın?",
+      "update": "Tətbiq yeniləmə üçün yenidən başlamazdan əvvəl yadda saxlansın?",
+      "restart": "Tətbiq yenidən başlamazdan əvvəl yadda saxlansın?"
+    },
+    "cantSave": {
+      "quit": "Bəzilərini buradan yadda saxlamaq olmur. Yenə də çıxılsın?",
+      "update": "Bəzilərini buradan yadda saxlamaq olmur. Yenə də yenidən başladıb yenilənsin?",
+      "restart": "Bəzilərini buradan yadda saxlamaq olmur. Yenə də yenidən başladılsın?"
+    },
+    "leaveAnyway": {
+      "quit": "Saxlamadan çıx",
+      "update": "Saxlamadan yenilə",
+      "restart": "Saxlamadan yenidən başlat"
+    },
+    "dontSave": "Saxlama",
+    "saveFailed": "Hər şeyi yadda saxlamaq alınmadı, ona görə tətbiq açıq qalır. Dəyişiklikləriniz yerindədir.",
+    "where": {
+      "editor": "Xəritə redaktoru",
+      "studio": "Oyun rejimləri studiyası",
+      "plugins": "Plagin studiyası",
+      "creatures": "Məxluq studiyası",
+      "other": "başqa bir səhifə"
+    }
   }
 }

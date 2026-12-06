@@ -564,5 +564,14 @@
     "checking": "확인하는 중…"
   },
   "hintFacingAny": "아무 방향",
-  "hintButtonNearest": "가장 가까운 것"
+  "hintButtonNearest": "가장 가까운 것",
+  "drafts": {
+    "kept": "Loner-Strike가 닫힐 때 {{name}}의 저장하지 않은 변경 사항을 보관해 두었어요.",
+    "keptWhen": "Loner-Strike가 닫힐 때 {{name}}의 저장하지 않은 변경 사항({{when}})을 보관해 두었어요.",
+    "recover": "복구",
+    "recovering": "복구하는 중…",
+    "discard": "버리기",
+    "untitled": "제목 없음",
+    "writeFailed": "저장하지 않은 변경 사항의 복구 사본을 남기지 못했어요: {{reason}} 잃지 않게 곧 저장하세요."
+  }
 }

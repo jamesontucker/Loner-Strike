@@ -564,5 +564,14 @@
     "checking": "Menyemak…"
   },
   "hintFacingAny": "mana-mana",
-  "hintButtonNearest": "paling dekat"
+  "hintButtonNearest": "paling dekat",
+  "drafts": {
+    "kept": "Perubahan yang belum disimpan pada {{name}} dikekalkan semasa Loner-Strike ditutup.",
+    "keptWhen": "Perubahan yang belum disimpan pada {{name}} dari {{when}} dikekalkan semasa Loner-Strike ditutup.",
+    "recover": "Pulihkan",
+    "recovering": "Memulihkan…",
+    "discard": "Buang",
+    "untitled": "Tanpa tajuk",
+    "writeFailed": "Gagal menyimpan salinan pemulihan perubahan anda yang belum disimpan: {{reason}} Simpan segera supaya ia tidak hilang."
+  }
 }

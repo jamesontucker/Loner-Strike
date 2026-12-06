@@ -69,7 +69,8 @@
     "install": "Kur",
     "restarting": "Yeniden başlatılıyor…",
     "installing": "Kuruluyor…",
-    "hide": "Sonraki güncellemeye kadar gizle"
+    "hide": "Sonraki güncellemeye kadar gizle",
+    "offer": "Loner-Strike {{version}} çıktı (sende {{current}} var). Şimdi kurulsun mu? Bitince uygulama yeniden başlar."
   },
   "attention": {
     "servers": "Bakılacak {{n}} şey: güncellemesi bekleyen, cevap vermeyen, çöktüğü için duran, kurulumu bitmemiş ya da yeniden başlatma bekleyen sunucular",

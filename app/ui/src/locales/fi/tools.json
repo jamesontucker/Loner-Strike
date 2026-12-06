@@ -35,7 +35,7 @@
     }
   },
   "lonerStrikeCantFind": "Loner-Strike ei vielä löydä karttoja pelistäsi. Lisää niitä kohdasta ”Hae lisää” tai sivulta ”Kartat” ja tule sitten takaisin tutkimaan niitä.",
-  "makeOwnMapsModes": "Tee omia karttoja ja tiloja, valmistele mikä tahansa kartta boteille ja tee pelistä omasi. Karttaeditori ja studiot ovat betavaiheessa.",
+  "makeOwnMapsModes": "Tee omia karttoja ja tiloja, valmistele mikä tahansa kartta boteille ja tee pelistä omasi.",
   "min": "{{round}} min",
   "minS": "{{floor}} min {{sec}} s",
   "sec": "{{sec}} s",

@@ -442,3 +442,21 @@ b." „Избери: a, b.“ · "On or off." „Вкл. или изкл.“ · 
 | texture across / down | хоризонтално / вертикално | |
 | spiral staircase | вито стълбище | |
 | Discard changes | „Не ги запазвай“; question „Да отхвърлиш…“ | |
+
+## Settled in the tools graduation batch (checks, compiler, drafts)
+
+| English | Български | Note |
+|---|---|---|
+| bad or repeated id | невалидно или повторено ID | Studio checks |
+| orphaned (pin/setting) | осиротял / осиротяла | as in `ops.orphaned*` |
+| recovery copy / draft | копие за възстановяване / чернова | Recover „Възстанови“, Discard „Отхвърли“ |
+| Unsaved changes in X (quit dialog) | Незапазени промени в X | `where.*` in the locative form: „редактора на карти“, „Студиото за режими“ |
+| Don't save / Quit without saving | Не запазвай / Излез без запазване | |
+| interactable | интерактивен обект | |
+| deprecated (Pawn) | остаряло | |
+| tag / tag mismatch (Pawn) | таг / типът (тагът) не съвпада | |
+| include file | include файл | |
+| run-time error | грешка при изпълнение | |
+| stock maps | стандартни карти | |
+| gibs | парчета (gibs) | |
+| `{{what}}` in `studio.check.what.the*` | Функцията / Макросът / Структурата / Собственото събитие | definite, capitalized: starts the sentence |

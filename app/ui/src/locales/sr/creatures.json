@@ -543,5 +543,6 @@
     "barnacleHow": "Editor mapa: „Gameplay > Components > Creatures > Barnacle“, ili entitet ls_barnacle. Postavi ga tik ispod plafona.",
     "creatureHow": "Editor mapa: „Gameplay > Components > Creatures > Creature“ sa Type „{{display}}“, ili entitet ls_creature sa type {{name}}. Prazna podešavanja koriste vrednosti tipa (uredi tip iznad)."
   },
-  "windUp": "Zamah"
+  "windUp": "Zamah",
+  "draftName": "tvoji tipovi stvorenja"
 }

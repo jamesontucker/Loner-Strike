@@ -458,3 +458,11 @@ typed): 去B · rush a · 分A · 全体中路 · 慢摸B · 假打B · 撤 · �
 Bot people archetypes are player-type nicknames as Chinese players say them (绕后老六, 墙角蹲坑王, 较真党, 逢人说挂,
 怪网卡的, 暴躁毛子, 网吧常客, 奶爸玩家, 火星文小子…). Cheats: 透视 · 自瞄 · 自动扳机 · 陀螺挂 · 无后座 · 防闪 · 穿墙 · 连跳 ·
 无扩散 · 回溯.
+
+## 1.2 graduation batch (checks, drafts, quit guard)
+
+Unsaved changes 未保存的更改 · Don't save 不保存 · Quit / Update / Restart without saving 不保存直接退出 / 更新 / 重启 ·
+recovery copy 恢复副本 · draft 草稿 · Recover / Discard 恢复 / 丢弃 · Untitled 未命名 · orphaned (pin/setting) 已失效 ·
+bad or repeated id id 无效或重复 · plain punctuation 常见标点 · hidden server 隐藏服务器 · stock maps 原版地图 ·
+run-time error 运行时错误 · Plugin diag: tag 标签（tag） · deprecated 已弃用 · include 文件 · public / forward / native / const kept.
+`{{what}}` words for Studio checks are bare nouns (函数、宏、结构体、自定义事件), glued before “{{name}}”.

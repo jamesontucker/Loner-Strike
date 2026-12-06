@@ -181,5 +181,33 @@
   "optionsInfo": {
     "label": "{{name}}: mitä kukin vaihtoehto tarkoittaa",
     "current": "Valittu"
+  },
+  "quitGuard": {
+    "title": "Tallentamattomia muutoksia",
+    "text": "Sinulla on tallentamattomia muutoksia: {{what}}.",
+    "ask": {
+      "quit": "Tallennetaanko ne ennen lopettamista?",
+      "update": "Tallennetaanko ne, ennen kuin sovellus käynnistyy uudelleen päivitystä varten?",
+      "restart": "Tallennetaanko ne, ennen kuin sovellus käynnistyy uudelleen?"
+    },
+    "cantSave": {
+      "quit": "Osaa niistä ei voi tallentaa täältä. Lopetetaanko silti?",
+      "update": "Osaa niistä ei voi tallentaa täältä. Käynnistetäänkö silti uudelleen päivitystä varten?",
+      "restart": "Osaa niistä ei voi tallentaa täältä. Käynnistetäänkö silti uudelleen?"
+    },
+    "leaveAnyway": {
+      "quit": "Lopeta tallentamatta",
+      "update": "Päivitä tallentamatta",
+      "restart": "Käynnistä uudelleen tallentamatta"
+    },
+    "dontSave": "Älä tallenna",
+    "saveFailed": "Kaikkea ei voitu tallentaa, joten sovellus pysyy auki. Muutoksesi ovat yhä tallessa.",
+    "where": {
+      "editor": "karttaeditori",
+      "studio": "Pelitilastudio",
+      "plugins": "Pluginstudio",
+      "creatures": "Olentostudio",
+      "other": "toinen sivu"
+    }
   }
 }

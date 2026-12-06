@@ -3,7 +3,7 @@
   "cancel": "Peruuta",
   "changedLonerStrikesVersion": ", muutettu Loner-Striken versiosta",
   "changedLonerStrikesVersionAlt": "Muutettu Loner-Striken versiosta",
-  "checkCompilerCtrlEnter": "Tarkista kääntäjällä (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "Tarkista kääntäjällä ({{compile}})",
   "clear": "Tyhjennä",
   "close": "Sulje",
   "compile": "Käännä",
@@ -141,7 +141,7 @@
   "renaming": "Nimetään uudelleen…",
   "deleteNote": "Poista",
   "myPlugins": "Omat pluginit",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S tallentaa, Ctrl/⌘+Enter kääntää. Vie hiiri funktion päälle nähdäksesi, mitä se tekee; kirjoita saadaksesi ehdotuksia.",
+  "ctrlSSavesCtrl": "{{save}} tallentaa, {{compile}} kääntää. Vie hiiri funktion päälle nähdäksesi, mitä se tekee; kirjoita saadaksesi ehdotuksia.",
   "smaFilePostYourself": ".sma-tiedosto, jos haluat julkaista sen itse",
   "emptyPlugin": "Tyhjä plugin",
   "basicsNamePluginInit": "Vain perusasiat: nimi ja plugin_init.",
@@ -176,7 +176,7 @@
     "game": "Pelin pluginit",
     "include": "Include-tiedostot"
   },
-  "barInfo": "Tallennus säilyttää edellisen version (Historia). ”Käännä” tarkistaa sen; ”Kokeile pelissäni” lisää sen peliisi ja aloittaa kartan alusta. Ctrl/⌘+S tallentaa, Ctrl/⌘+Enter kääntää.",
+  "barInfo": "Tallennus säilyttää edellisen version (Historia). ”Käännä” tarkistaa sen; ”Kokeile pelissäni” lisää sen peliisi ja aloittaa kartan alusta. {{save}} tallentaa, {{compile}} kääntää.",
   "noHistory": "Ei vielä aiempia versioita: niitä säilytetään siitä lähtien, kun tiedosto tallennetaan täällä ensimmäisen kerran.",
   "communityShareNote": "Yhteisö ei ota vastaan plugineja. Jos haluat jakaa pluginin, julkaise sen .sma itse GameBananassa tai AlliedModdersissa ({{show}} valikossa ”Muuta”). Jos haluat jakaa tilan täällä, tee se <studio>Pelitilastudiossa</studio>.",
   "wholePlugin": "koko plugin",
@@ -253,5 +253,7 @@
     "snippet": "koodinpätkä",
     "searchEveryFunction": "hae kaikista funktioista",
     "definedOnLine": "Määritelty tämän tiedoston rivillä {{line}}."
-  }
+  },
+  "draftFiles_one": "{{count}} plugin-tiedosto",
+  "draftFiles_other": "{{count}} plugin-tiedostoa"
 }

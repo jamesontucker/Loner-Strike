@@ -628,5 +628,14 @@
     "checking": "Tikrinama…"
   },
   "hintFacingAny": "bet kuri",
-  "hintButtonNearest": "artimiausias"
+  "hintButtonNearest": "artimiausias",
+  "drafts": {
+    "kept": "Kai Loner-Strike užsidarė, išliko neišsaugoti pakeitimai: {{name}}.",
+    "keptWhen": "Kai Loner-Strike užsidarė, išliko neišsaugoti pakeitimai ({{when}}): {{name}}.",
+    "recover": "Atkurti",
+    "recovering": "Atkuriama…",
+    "discard": "Atmesti",
+    "untitled": "Be pavadinimo",
+    "writeFailed": "Nepavyko išsaugoti neišsaugotų pakeitimų atkūrimo kopijos: {{reason}} Netrukus išsaugok, kad jų neprarastum."
+  }
 }

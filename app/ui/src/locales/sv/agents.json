@@ -19,7 +19,7 @@
   "copyFailed": "Kunde inte kopiera. Markera texten och kopiera den för hand.",
   "didnTWork": "Fungerade inte",
   "done": "Klart",
-  "intro": "Låt kodagenter som Claude Code använda Loner-Strikes verktyg (Beta): läsa banor, kontrollera om de fungerar med bottar, bygga i baneditorn, fixa nav, köra dina servrar. Bara program på den här datorn som har token kan ansluta.",
+  "intro": "Låt kodagenter som Claude Code använda Loner-Strikes verktyg: läsa banor, kontrollera om de fungerar med bottar, bygga i baneditorn, fixa nav, köra dina servrar. Bara program på den här datorn som har token kan ansluta.",
   "limits": {
     "secrets": "Lösenord, tokens och nycklar visas aldrig för agenter.",
     "text": "Agenter kan göra det du kan i appen, enligt samma sidors regler. Du får frågan här först före allt som raderar, tar bort, kickar eller bannar, stoppar en server som folk spelar på, stänger ditt spel eller gör något offentligt eller tillgängligt på nätet. Det här kan bara du göra:",

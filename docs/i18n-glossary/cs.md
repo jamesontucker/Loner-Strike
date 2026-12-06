@@ -271,3 +271,17 @@ Cvar), Negace (Not), Bot/Tvor/NPC: Jít k · Držet pozici · Sledovat · Uvolni
 Zastavit, Rukojmí: Následovat. Is-nodes are questions: Je časovač aktivní. Zabarvení obrazovky
 (Screen Fade), Zpráva do týmového chatu, Bod respawnu, Lobby skončilo (lobby is neuter), Vliv povahy.
 Scope = puškohled, sniper = sniperka. Grenades in lists: Granát HE, Oslepující granát, Kouřový granát.
+
+## Studio checks, plugin diagnostics, quit dialog (2026-12-06)
+
+Unsaved changes Neuložené změny · quitGuard.where.* carry their preposition („v editoru map“, „ve Studiu
+pluginů“, „na jiné stránce“), so `text` is „Máš neuložené změny {{what}}.“ · Don't save Neukládat · Quit /
+Update / Restart without saving Ukončit / Aktualizovat / Restartovat bez uložení · recovery copy záchranná kopie ·
+draft koncept · Recover / Discard Obnovit / Zahodit · Untitled Bez názvu · bad or repeated id špatné nebo
+opakované id · orphaned osiřelý · plain punctuation běžná interpunkce · Run-time error Chyba za běhu · crashed
+spadl · Pure Function Pure Funkce · Problems list: `{{node}}` mid-sentence in „…“ or after „nodu“, at the start
+„{{node}}: …“; `{{label}}` in colon form („{{label}}: chybí číslo.“) · `studio.check.what.*` are nominative
+(Funkce, Makro, Struktura, Vlastní událost) used as „{{what}} „X“: …“.
+Pawn diagnostics: array pole · include include · declaration deklarace · expression výraz · statement příkaz ·
+tag tag · const const · deprecated zastaralé · indentation odsazení · forward / native kept · public function
+public funkce · nesting vnoření · brace závorka }.

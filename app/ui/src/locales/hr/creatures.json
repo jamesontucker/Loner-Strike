@@ -543,5 +543,6 @@
     "barnacleHow": "Uređivač mapa: Gameplay > Komponente > Stvorenja > Barnacle ili entitet ls_barnacle. Postavi ga točno ispod stropa.",
     "creatureHow": "Uređivač mapa: Gameplay > Komponente > Stvorenja > Stvorenje s vrstom „{{display}}“ ili entitet ls_creature s type {{name}}. Prazne postavke koriste vlastite postavke vrste (uredi vrstu iznad)."
   },
-  "windUp": "Zamah"
+  "windUp": "Zamah",
+  "draftName": "tvoje vrste stvorenja"
 }

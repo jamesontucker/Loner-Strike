@@ -19,7 +19,7 @@
   "copyFailed": "Não foi possível copiar. Selecione o texto e copie na mão.",
   "didnTWork": "Não funcionou",
   "done": "Feito",
-  "intro": "Deixe agentes de programação como o Claude Code usarem as Ferramentas (Beta) do Loner-Strike: ler mapas, conferir se servem para bots, construir no editor de mapas, corrigir navs, rodar seus servidores. Só programas neste computador com o token podem conectar.",
+  "intro": "Deixe agentes de programação como o Claude Code usarem as Ferramentas do Loner-Strike: ler mapas, conferir se servem para bots, construir no editor de mapas, corrigir navs, rodar seus servidores. Só programas neste computador com o token podem se conectar.",
   "limits": {
     "secrets": "Senhas, tokens e chaves nunca são mostrados aos agentes.",
     "text": "Os agentes podem fazer o que você faz no app, seguindo as mesmas regras das páginas. Você é consultado aqui antes de qualquer coisa que exclua, remova, kicke ou bana, pare um servidor com gente jogando, feche o seu jogo, ou torne algo público ou online. Isto continua só com você:",

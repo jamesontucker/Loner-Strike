@@ -1100,7 +1100,8 @@
     "stillOpen": "Mapa „{{name}}“ je stále otvorená.",
     "stillOpenDirty": "Mapa „{{name}}“ je stále otvorená (s neuloženými zmenami).",
     "backTo": "Späť na {{name}}",
-    "openName": "Otvoriť {{name}}"
+    "openName": "Otvoriť {{name}}",
+    "autosaveFailed": "Automatické uloženie zlyhalo: {{reason}} Čoskoro ulož, nech o zmeny neprídeš."
   },
   "marquee": {
     "howABoxPicksDrag": "Ako rámček vyberá: ťahanie doprava pre celé vnútri, doľava pre dotknuté (Automaticky), alebo vždy jedným spôsobom",

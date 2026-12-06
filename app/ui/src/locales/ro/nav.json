@@ -69,7 +69,8 @@
     "install": "Instalează",
     "restarting": "Se repornește…",
     "installing": "Se instalează…",
-    "hide": "Ascunde până la următoarea actualizare"
+    "hide": "Ascunde până la următoarea actualizare",
+    "offer": "A apărut Loner-Strike {{version}} (tu ai {{current}}). Îl instalezi acum? Aplicația repornește când termină."
   },
   "attention": {
     "servers": "De verificat: {{n}} (servere cu actualizări în așteptare, care nu răspund, oprite de un crash, cu instalarea neterminată sau care așteaptă un restart)",

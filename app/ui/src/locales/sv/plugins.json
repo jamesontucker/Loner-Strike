@@ -3,7 +3,7 @@
   "cancel": "Avbryt",
   "changedLonerStrikesVersion": ", ändrad från Loner-Strikes version",
   "changedLonerStrikesVersionAlt": "Ändrad från Loner-Strikes version",
-  "checkCompilerCtrlEnter": "Kontrollera med kompilatorn (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "Kontrollera med kompilatorn ({{compile}})",
   "clear": "Rensa",
   "close": "Stäng",
   "compile": "Kompilera",
@@ -141,7 +141,7 @@
   "renaming": "Byter namn…",
   "deleteNote": "Radera",
   "myPlugins": "Mina plugins",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S sparar, Ctrl/⌘+Enter kompilerar. Håll muspekaren över en funktion för att se vad den gör; skriv för att få förslag.",
+  "ctrlSSavesCtrl": "{{save}} sparar, {{compile}} kompilerar. Håll muspekaren över en funktion för att se vad den gör; skriv för att få förslag.",
   "smaFilePostYourself": ".sma-filen, för att lägga upp den själv",
   "emptyPlugin": "Tomt plugin",
   "basicsNamePluginInit": "Bara grunderna: ett namn och plugin_init.",
@@ -176,7 +176,7 @@
     "game": "Spelets plugins",
     "include": "Include-filer"
   },
-  "barInfo": "När du sparar behålls versionen innan (”Historik”). ”Kompilera” kontrollerar det; ”Prova i mitt spel” lägger in det i ditt spel och startar om banan. Ctrl/⌘+S sparar, Ctrl/⌘+Enter kompilerar.",
+  "barInfo": "När du sparar behålls versionen innan (”Historik”). ”Kompilera” kontrollerar det; ”Prova i mitt spel” lägger in det i ditt spel och startar om banan. {{save}} sparar, {{compile}} kompilerar.",
   "noHistory": "Inga tidigare versioner än: de sparas från första gången filen sparas här.",
   "communityShareNote": "Community tar inte emot plugins. Vill du dela ett lägger du upp dess .sma på GameBanana eller AlliedModders själv ({{show}} under ”Mer”). Vill du dela ett läge här gör du det i <studio>Spellägesstudion</studio>.",
   "wholePlugin": "helt plugin",
@@ -253,5 +253,7 @@
     "snippet": "snutt",
     "searchEveryFunction": "sök bland alla funktioner",
     "definedOnLine": "Definierad på rad {{line}} i den här filen."
-  }
+  },
+  "draftFiles_one": "{{count}} pluginfil",
+  "draftFiles_other": "{{count}} pluginfiler"
 }

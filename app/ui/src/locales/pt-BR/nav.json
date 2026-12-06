@@ -69,7 +69,8 @@
     "install": "Instalar",
     "restarting": "Reiniciando…",
     "installing": "Instalando…",
-    "hide": "Ocultar até a próxima atualização"
+    "hide": "Ocultar até a próxima atualização",
+    "offer": "Saiu o Loner-Strike {{version}} (você tem a {{current}}). Instalar agora? O app reinicia quando terminar."
   },
   "attention": {
     "servers": "{{n}} para conferir: servidores com atualizações pendentes, sem resposta, parados por crash, com instalação incompleta ou esperando reinício",

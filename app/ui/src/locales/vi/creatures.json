@@ -531,5 +531,6 @@
     "barnacleHow": "Trình sửa map: “Lối chơi > Component > Sinh vật > Barnacle”, hoặc entity ls_barnacle. Đặt nó ngay dưới trần.",
     "creatureHow": "Trình sửa map: “Lối chơi > Component > Sinh vật > Sinh vật” với Loại “{{display}}”, hoặc entity ls_creature với type {{name}}. Cài đặt để trống sẽ dùng của loại (sửa loại ở trên)."
   },
-  "windUp": "Thời gian vung đòn"
+  "windUp": "Thời gian vung đòn",
+  "draftName": "các loại sinh vật của bạn"
 }

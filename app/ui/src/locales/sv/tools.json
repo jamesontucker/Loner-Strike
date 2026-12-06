@@ -35,7 +35,7 @@
     }
   },
   "lonerStrikeCantFind": "Loner-Strike hittar inga banor i ditt spel än. Lägg till några från ”Skaffa mer” eller sidan ”Banor” och kom sedan tillbaka för att titta inuti dem.",
-  "makeOwnMapsModes": "Gör egna banor och lägen, gör vilken bana som helst redo för bottar och gör spelet till ditt. Baneditorn och studiorna är i beta.",
+  "makeOwnMapsModes": "Gör egna banor och lägen, gör vilken bana som helst redo för bottar och gör spelet till ditt.",
   "min": "{{round}} min",
   "minS": "{{floor}} min {{sec}} s",
   "sec": "{{sec}} s",

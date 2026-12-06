@@ -35,7 +35,7 @@
     }
   },
   "lonerStrikeCantFind": "Loner-Strike oyununda henüz hiç harita bulamıyor. \"Daha fazlası\" ya da \"Haritalar\" sayfasından birkaç harita ekle, sonra içlerine bakmak için geri gel.",
-  "makeOwnMapsModes": "Kendi haritalarını ve modlarını yap, her haritayı botlara hazırla, oyunu kendine göre yap. Harita editörü ve stüdyolar beta aşamasında.",
+  "makeOwnMapsModes": "Kendi haritalarını ve modlarını yap, her haritayı botlara hazırla, oyunu kendine göre yap.",
   "min": "{{round}} dk",
   "minS": "{{floor}} dk {{sec}} sn",
   "sec": "{{sec}} sn",

@@ -69,7 +69,8 @@
     "install": "Quraşdır",
     "restarting": "Yenidən başladılır…",
     "installing": "Quraşdırılır…",
-    "hide": "Növbəti yeniləməyə qədər gizlət"
+    "hide": "Növbəti yeniləməyə qədər gizlət",
+    "offer": "Loner-Strike {{version}} çıxıb (sizdə {{current}} var). İndi quraşdırılsın? Bitəndə tətbiq yenidən başlayır."
   },
   "attention": {
     "servers": "Baxmaq lazımdır: {{n}}. Yeniləmə gözləyən, cavab verməyən, çökmə ilə dayanmış, qurulması bitməmiş və ya yenidən başlatma gözləyən serverlər",

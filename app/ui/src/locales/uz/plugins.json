@@ -3,7 +3,7 @@
   "cancel": "Bekor qilish",
   "changedLonerStrikesVersion": ", Loner-Strike versiyasidan o‘zgartirilgan",
   "changedLonerStrikesVersionAlt": "Loner-Strike versiyasidan o‘zgartirilgan",
-  "checkCompilerCtrlEnter": "Kompilyator bilan tekshirish (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "Kompilyator bilan tekshirish ({{compile}})",
   "clear": "Tozalash",
   "close": "Yopish",
   "compile": "Kompilyatsiya qilish",
@@ -141,7 +141,7 @@
   "renaming": "Nomi o‘zgartirilmoqda…",
   "deleteNote": "O‘chirish",
   "myPlugins": "Plaginlarim",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S saqlaydi, Ctrl/⌘+Enter kompilyatsiya qiladi. Funksiya nima qilishini ko‘rish uchun ustiga olib boring; takliflar uchun yozing.",
+  "ctrlSSavesCtrl": "{{save}} saqlaydi, {{compile}} kompilyatsiya qiladi. Funksiya nima qilishini ko‘rish uchun ustiga olib boring; takliflar uchun yozing.",
   "smaFilePostYourself": ".sma fayl, o‘zingiz joylash uchun",
   "emptyPlugin": "Bo‘sh plagin",
   "basicsNamePluginInit": "Faqat asosiylari: nom va plugin_init.",
@@ -176,7 +176,7 @@
     "game": "O‘yin plaginlari",
     "include": "Include fayllar"
   },
-  "barInfo": "Saqlash oldingi versiyani qoldiradi («Tarix»). «Kompilyatsiya qilish» tekshiradi; «O‘yinimda sinab ko‘rish» uni o‘yiningizga qo‘yib, kartani restart qiladi. Ctrl/⌘+S saqlaydi, Ctrl/⌘+Enter kompilyatsiya qiladi.",
+  "barInfo": "Saqlash oldingi versiyani qoldiradi («Tarix»). «Kompilyatsiya qilish» tekshiradi; «O‘yinimda sinab ko‘rish» uni o‘yiningizga qo‘yib, kartani restart qiladi. {{save}} saqlaydi, {{compile}} kompilyatsiya qiladi.",
   "noHistory": "Hali oldingi versiyalar yo‘q: fayl shu yerda birinchi marta saqlangandan boshlab saqlanadi.",
   "communityShareNote": "Hamjamiyat plaginlarni qabul qilmaydi. Plaginni ulashish uchun uning .sma faylini GameBanana yoki AlliedModders’ga o‘zingiz joylang («Yana» ichidagi {{show}}). Bu yerda rejim ulashish uchun uni <studio>Rejimlar studiyasida</studio> yarating.",
   "wholePlugin": "butun plagin",
@@ -253,5 +253,7 @@
     "snippet": "snippet",
     "searchEveryFunction": "har bir funksiyani qidirish",
     "definedOnLine": "Shu faylning {{line}}-qatorida aniqlangan."
-  }
+  },
+  "draftFiles_one": "{{count}} ta plagin fayli",
+  "draftFiles_other": "{{count}} ta plagin fayli"
 }

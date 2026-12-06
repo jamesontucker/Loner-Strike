@@ -499,3 +499,17 @@ In game (loner_sv.txt):
   Avoid zone = „Zon att undvika“; Duck (hint) = „Duckning“.
 - Inserted names never take an article or agreement: „Namnet {{from}} var upptaget“, „En nyare
   version av {{name}}“, „Ändrat: {{name}}“, „Läget ”{{name}}” är ditt nu“.
+
+## Studio checks, compiler help, recovery (2026-12-06)
+
+| English | Swedish | Note |
+|---|---|---|
+| bad or repeated id | ogiltigt eller upprepat id | Studio checks |
+| plain punctuation | vanliga skiljetecken | |
+| orphaned (pin) | föräldralös | |
+| recovery copy / draft | återställningskopia / utkast | Recover „Återställ“, Discard „Släng“, Untitled „Namnlös“ |
+| Unsaved changes (quit dialog) | Osparade ändringar; Don't save „Spara inte“ | `quitGuard.where.*` definite („baneditorn“, „Spellägesstudion“, „en annan sida“) |
+| `studio.check.what.*` | „Funktionen“, „Den egna händelsen“, „Makrot“, „Structen“ | `nameEachMember` reworded to start with {{what}} |
+| deprecated / declaration / body / tag (Pawn) | föråldrat / deklaration / kropp / tagg | public = publik; forward, native, const stay |
+| run-time error / stock maps / debugger | körningsfel / standardbanor / felsökare | |
+| map marker kind path | väg | as inspector „En väg“ |

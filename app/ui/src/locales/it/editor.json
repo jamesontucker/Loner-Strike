@@ -1064,7 +1064,8 @@
     "stillOpen": "La mappa «{{name}}» è ancora aperta.",
     "stillOpenDirty": "La mappa «{{name}}» è ancora aperta (con modifiche non salvate).",
     "backTo": "Torna a {{name}}",
-    "openName": "Apri {{name}}"
+    "openName": "Apri {{name}}",
+    "autosaveFailed": "Il salvataggio automatico non ha funzionato: {{reason}} Salva presto per non perdere le modifiche."
   },
   "marquee": {
     "howABoxPicksDrag": "Come seleziona un box: trascina a destra per «Completamente dentro», a sinistra per «A contatto» (Auto), oppure sempre in un modo",

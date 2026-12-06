@@ -3,7 +3,7 @@
   "cancel": "Batal",
   "changedLonerStrikesVersion": ", diubah dari versi Loner-Strike",
   "changedLonerStrikesVersionAlt": "Diubah dari versi Loner-Strike",
-  "checkCompilerCtrlEnter": "Semak dengan compiler (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "Semak dengan compiler ({{compile}})",
   "clear": "Kosongkan",
   "close": "Tutup",
   "compile": "Compile",
@@ -138,7 +138,7 @@
   "renaming": "Menamakan semula…",
   "deleteNote": "Padam",
   "myPlugins": "Plugin saya",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S menyimpan, Ctrl/⌘+Enter meng-compile. Hover pada fungsi untuk melihat apa yang dibuatnya; taip untuk dapat cadangan.",
+  "ctrlSSavesCtrl": "{{save}} menyimpan, {{compile}} meng-compile. Hover pada fungsi untuk melihat apa yang dibuatnya; taip untuk dapat cadangan.",
   "smaFilePostYourself": "Fail .sma, untuk anda kongsikan sendiri",
   "emptyPlugin": "Plugin kosong",
   "basicsNamePluginInit": "Asas sahaja: nama dan plugin_init.",
@@ -172,7 +172,7 @@
     "game": "Plugin game",
     "include": "Fail include"
   },
-  "barInfo": "Menyimpan mengekalkan versi sebelumnya (Sejarah). “Compile” menyemaknya; “Cuba dalam game saya” meletakkannya dalam game anda dan memulakan semula map. Ctrl/⌘+S menyimpan, Ctrl/⌘+Enter meng-compile.",
+  "barInfo": "Menyimpan mengekalkan versi sebelumnya (Sejarah). “Compile” menyemaknya; “Cuba dalam game saya” meletakkannya dalam game anda dan memulakan semula map. {{save}} menyimpan, {{compile}} meng-compile.",
   "noHistory": "Belum ada versi lama: ia disimpan mulai kali pertama fail disimpan di sini.",
   "communityShareNote": "Komuniti tidak menerima plugin. Untuk berkongsi, muat naik .sma-nya sendiri ke GameBanana atau AlliedModders ({{show}} di bawah “Lagi”). Untuk berkongsi mode di sini, buatnya dalam <studio>Studio mode game</studio>.",
   "wholePlugin": "seluruh plugin",
@@ -249,5 +249,6 @@
     "snippet": "snippet",
     "searchEveryFunction": "cari setiap fungsi",
     "definedOnLine": "Ditakrifkan pada baris {{line}} dalam fail ini."
-  }
+  },
+  "draftFiles_other": "{{count}} fail plugin"
 }

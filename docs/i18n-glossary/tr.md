@@ -673,3 +673,20 @@ Bot People archetypes: player-type nicknames (Sessiz müdavim, Kampçı, Tuzlu v
 suçlayan, Akıl veren, Velet, Eski toprak, Gece kuşu, İmla polisi, WH paranoyağı...);
 Lurker, Ninja, Tryhard, Troll (Trol), Leetspeak stay as players say them. Cheat names stay
 English (wallhack, aimbot, no recoil...).
+
+## Tools graduation batch (1.2: Studio checks, compiler help, drafts, quit dialog)
+
+| English | Turkish | Notes |
+|---|---|---|
+| Unsaved changes / Don't save | Kaydedilmemiş değişiklikler / Kaydetme | quit dialog: "Kaydedilmemiş değişiklikler var: {{what}}." (where.* nominative, no suffix on the list) |
+| recovery copy / draft | kurtarma kopyası / taslak | Recover = Kurtar, Discard = Sil, Untitled = Adsız; "...var: {{name}}." |
+| bad or repeated id | id'si hatalı ya da tekrarlanmış | |
+| orphaned (pin/value) | sahipsiz | |
+| test run | deneme turu | progress lines passive, no "…": "Mod yükleniyor" |
+| run-time error | çalışma zamanı hatası | |
+| deprecated | eskimiş (deprecated) | compiler help; tag = tag (tag'li, tag'siz), const, forward, native kept |
+| declaration / definition | bildirim / tanım | |
+| stock maps | oyunun kendi haritaları | |
+| *.what.theFunction... | Fonksiyon / Makro / Özel olay / Struct | sentence form '{{what}} "{{name}}": ...' |
+| gen.what.* | "bir model dosyası (…)", plural-ish counts "model ve sprite", "ses" | fit "{{label}}: {{what}} olmalı", "Bu mod {{count}} {{what}} yüklüyor" |
+| {{node}} / {{label}} | never suffixed: "{{node}} node'unda", "{{label}} pin'ine", "{{label}}: ..." | |

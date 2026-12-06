@@ -623,3 +623,18 @@ Bot people (people.json): archetypes as player nicknames — Люркер, Тр�
 геймер, Диванный тренер, Бомбит, Рейджер, Ливает в рейдже, Граммар-наци, Везде видит вх,
 Авапер; cheats lowercase slang: вх, аимбот, триггербот, спинбот, без отдачи, антифлеш,
 прострелы, бхоп, без разброса, бэктрек.
+
+## Studio checks, compiler hints, drafts (2026-12-06)
+
+| English | Russian | Note |
+|---|---|---|
+| bad or repeated id | неверный или повторяющийся id | |
+| plain punctuation | простые знаки препинания | «до 30 символов: буквы, цифры, пробелы или простые знаки препинания» |
+| small letters (ids) | строчные латинские буквы | |
+| orphaned (pin/value) | осиротел / осиротело | |
+| Problems text with a count of things | «нод: {{count}}», «строк: {{count}}» | colon form, no plural agreement needed |
+| run-time error | ошибка выполнения | |
+| deprecated | устарело | |
+| recovery copy / draft | копия для восстановления / черновик | Recover «Восстановить», Discard «Отбросить», Untitled «Без названия» |
+| unsaved changes (quit dialog) | несохранённые изменения | where.* in prepositional: «в редакторе карт», «в Студии режимов» |
+| `{{what}}` = The Function / Macro / struct / Custom Event | Функция / Макрос / Структура / Своё событие | always at the start: «{{what}} «{{name}}»: …» |

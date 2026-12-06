@@ -1064,7 +1064,8 @@
     "stillOpen": "«{{name}}» hali ochiq.",
     "stillOpenDirty": "«{{name}}» hali ochiq (saqlanmagan o‘zgarishlar bor).",
     "backTo": "Qaytish: {{name}}",
-    "openName": "Ochish: {{name}}"
+    "openName": "Ochish: {{name}}",
+    "autosaveFailed": "Avtosaqlash ishlamadi: {{reason}} O‘zgarishlar yo‘qolmasligi uchun tezroq saqlang."
   },
   "marquee": {
     "howABoxPicksDrag": "Quti qanday tanlaydi: o‘ngga sudrash — to‘liq ichidagilar, chapga — tegib turganlar (Avto) yoki doim bir xil",

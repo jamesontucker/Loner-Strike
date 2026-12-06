@@ -543,5 +543,6 @@
     "barnacleHow": "Editorul de hărți: „Gameplay > Componente > Creaturi > Barnacle” sau o entitate ls_barnacle. Pune-o chiar sub tavan.",
     "creatureHow": "Editorul de hărți: „Gameplay > Componente > Creaturi > Creatură” cu Tip „{{display}}” sau o entitate ls_creature cu type {{name}}. Setările goale le folosesc pe ale tipului (editează tipul mai sus)."
   },
-  "windUp": "Pregătire"
+  "windUp": "Pregătire",
+  "draftName": "tipurile tale de creaturi"
 }

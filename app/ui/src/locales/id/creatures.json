@@ -531,5 +531,6 @@
     "barnacleHow": "Editor map: “Gameplay > Komponen > Makhluk > Barnacle”, atau entity ls_barnacle. Taruh tepat di bawah langit-langit.",
     "creatureHow": "Editor map: “Gameplay > Komponen > Makhluk > Makhluk” dengan Jenis “{{display}}”, atau entity ls_creature dengan type {{name}}. Setting yang kosong memakai milik jenisnya (edit jenisnya di atas)."
   },
-  "windUp": "Ancang-ancang"
+  "windUp": "Ancang-ancang",
+  "draftName": "jenis makhluk kamu"
 }

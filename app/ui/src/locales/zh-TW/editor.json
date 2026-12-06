@@ -1028,7 +1028,8 @@
     "stillOpen": "「{{name}}」仍在開啟中。",
     "stillOpenDirty": "「{{name}}」仍在開啟中（有未儲存的變更）。",
     "backTo": "返回 {{name}}",
-    "openName": "開啟 {{name}}"
+    "openName": "開啟 {{name}}",
+    "autosaveFailed": "自動儲存失敗：{{reason}} 請盡快儲存，免得變更遺失。"
   },
   "marquee": {
     "howABoxPicksDrag": "框選方式：往右拖曳選取完全在內的，往左選取有碰到的（自動），或固定一種方式",

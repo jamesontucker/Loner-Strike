@@ -1100,7 +1100,8 @@
     "stillOpen": "„{{name}}” joprojām ir atvērts.",
     "stillOpenDirty": "„{{name}}” joprojām ir atvērts (ar nesaglabātām izmaiņām).",
     "backTo": "Atpakaļ uz {{name}}",
-    "openName": "Atvērt {{name}}"
+    "openName": "Atvērt {{name}}",
+    "autosaveFailed": "Automātiskā saglabāšana neizdevās: {{reason}} Drīz saglabā, lai izmaiņas nepazustu."
   },
   "marquee": {
     "howABoxPicksDrag": "Kā kaste atlasa: velc pa labi – pilnībā iekšā, pa kreisi – pieskaras (Auto), vai vienmēr vienā veidā",

@@ -1064,7 +1064,8 @@
     "stillOpen": "«{{name}}» continua aberto.",
     "stillOpenDirty": "«{{name}}» continua aberto (com alterações por guardar).",
     "backTo": "Voltar a {{name}}",
-    "openName": "Abrir {{name}}"
+    "openName": "Abrir {{name}}",
+    "autosaveFailed": "A gravação automática falhou: {{reason}} Guarda em breve para não perderes as alterações."
   },
   "marquee": {
     "howABoxPicksDrag": "Como a caixa seleciona: arrasta para a direita para o que está totalmente dentro, para a esquerda para o que toca (Auto), ou sempre de uma forma",

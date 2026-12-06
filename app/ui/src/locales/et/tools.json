@@ -35,7 +35,7 @@
     }
   },
   "lonerStrikeCantFind": "Loner-Strike ei leia sinu mängust veel ühtegi kaarti. Lisa mõni lehelt „Hangi juurde“ või „Kaardid“, siis tule tagasi nende sisse vaatama.",
-  "makeOwnMapsModes": "Tee oma kaardid ja režiimid, tee iga kaart bottide jaoks valmis ja tee mäng enda omaks. Kaardiredaktor ja stuudiod on beetas.",
+  "makeOwnMapsModes": "Tee oma kaardid ja režiimid, tee iga kaart bottide jaoks valmis ja tee mäng enda omaks.",
   "min": "{{round}} min",
   "minS": "{{floor}} min {{sec}} s",
   "sec": "{{sec}} s",

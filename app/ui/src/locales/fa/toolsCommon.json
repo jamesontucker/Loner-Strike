@@ -596,5 +596,14 @@
     "checking": "در حال بررسی…"
   },
   "hintFacingAny": "هر سمتی",
-  "hintButtonNearest": "نزدیک‌ترین"
+  "hintButtonNearest": "نزدیک‌ترین",
+  "drafts": {
+    "kept": "تغییرات ذخیره‌نشدهٔ {{name}} هنگام بسته شدن Loner-Strike نگه داشته شد.",
+    "keptWhen": "تغییرات ذخیره‌نشدهٔ {{name}} از {{when}} هنگام بسته شدن Loner-Strike نگه داشته شد.",
+    "recover": "بازیابی",
+    "recovering": "در حال بازیابی…",
+    "discard": "دور انداختن",
+    "untitled": "بی‌نام",
+    "writeFailed": "نگه داشتن نسخهٔ بازیابی از تغییرات ذخیره‌نشده‌ات نشد: {{reason}} زود ذخیره کن تا از دست نروند."
+  }
 }

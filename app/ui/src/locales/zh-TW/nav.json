@@ -69,7 +69,8 @@
     "install": "安裝",
     "restarting": "重新啟動中…",
     "installing": "安裝中…",
-    "hide": "隱藏到下次更新"
+    "hide": "隱藏到下次更新",
+    "offer": "Loner-Strike {{version}} 已推出（你目前是 {{current}}）。現在安裝嗎？完成後 App 會重新啟動。"
   },
   "attention": {
     "servers": "有 {{n}} 項要看：有更新待安裝、沒有回應、因當機而停止、尚未完成安裝或等待重新啟動的伺服器",

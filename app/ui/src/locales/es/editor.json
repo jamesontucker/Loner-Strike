@@ -1100,7 +1100,8 @@
     "stillOpen": "\"{{name}}\" sigue abierto.",
     "stillOpenDirty": "\"{{name}}\" sigue abierto (con cambios sin guardar).",
     "backTo": "Volver a {{name}}",
-    "openName": "Abrir {{name}}"
+    "openName": "Abrir {{name}}",
+    "autosaveFailed": "El autoguardado no funcionó: {{reason}} Guarda pronto para no perder tus cambios."
   },
   "marquee": {
     "howABoxPicksDrag": "Cómo selecciona una caja: arrastra a la derecha para lo que queda completamente dentro, a la izquierda para lo que toca (Auto), o siempre de una forma",

@@ -314,3 +314,12 @@ Jailbreak: warden 典獄長 · prisoner 囚犯 · guard 獄警 · rebel 叛亂�
 - Studio short labels on a pin take the sense of their own node (not of the node that shares the English):
   Volume on sound nodes 音量, Pitch on Rotate Vector 俯仰, Item on array nodes 項目, Players (list pin) 玩家,
   Forward 前方, Hit (yes/no) 是否命中, Count (how many) 數量. Win limit (mp_winlimit) 勝利回合上限.
+
+## 1.2 graduation batch (checks, drafts, quit guard)
+
+Unsaved changes 未儲存的變更 · Don't save 不儲存 · Quit / Update / Restart without saving 不儲存直接結束 / 更新 /
+重新啟動 · recovery copy 救回副本 · draft 草稿 · Recover / Discard 救回 / 捨棄 · Untitled 未命名 · orphaned 已失效 ·
+bad or repeated id id 無效或重複 · plain punctuation 一般標點 · hidden server 隱藏伺服器 · stock maps 原版地圖 ·
+run-time error 執行階段錯誤 · crashed 當掉 (crash report 當機報告) · table row / column 列 / 欄 · Plugin diag: tag 標籤（tag）·
+declaration 宣告 · expression 運算式 · nesting 巢狀 · deprecated 已棄用 · public / forward / native / const kept.
+`{{what}}` words for Studio checks are bare nouns (函式、巨集、結構、自訂事件), glued before 「{{name}}」.

@@ -3,7 +3,7 @@
   "cancel": "إلغاء",
   "changedLonerStrikesVersion": "، معدّل عن نسخة Loner-Strike",
   "changedLonerStrikesVersionAlt": "معدّل عن نسخة Loner-Strike",
-  "checkCompilerCtrlEnter": "فحصه بالمُجمِّع (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "فحصه بالمجمّع ({{compile}})",
   "clear": "مسح",
   "close": "إغلاق",
   "compile": "تجميع",
@@ -153,7 +153,7 @@
   "renaming": "جارٍ إعادة التسمية…",
   "deleteNote": "حذف",
   "myPlugins": "بلجناتي",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S للحفظ، وCtrl/⌘+Enter للتجميع. مرّر المؤشر على دالة لترى ما تفعله؛ واكتب لتحصل على اقتراحات.",
+  "ctrlSSavesCtrl": "{{save}} للحفظ، {{compile}} للتجميع. مرّر المؤشر على دالة لترى ما تفعله؛ واكتب لتحصل على اقتراحات.",
   "smaFilePostYourself": "ملف .sma، لتنشره بنفسك",
   "emptyPlugin": "بلجن فارغ",
   "basicsNamePluginInit": "الأساسيات فقط: اسم وplugin_init.",
@@ -192,7 +192,7 @@
     "game": "بلجنات اللعبة",
     "include": "ملفات include"
   },
-  "barInfo": "الحفظ يحتفظ بالنسخة السابقة («السجل»). «تجميع» يفحصه؛ و«تجربة في لعبتي» تضعه في لعبتك وتعيد تشغيل الخريطة. Ctrl/⌘+S للحفظ، وCtrl/⌘+Enter للتجميع.",
+  "barInfo": "الحفظ يحتفظ بالنسخة السابقة («السجل»). «تجميع» يفحصه؛ و«تجربة في لعبتي» تضعه في لعبتك وتعيد تشغيل الخريطة. {{save}} للحفظ، {{compile}} للتجميع.",
   "noHistory": "لا توجد نسخ سابقة بعد: تُحفظ بدءًا من أول مرة يُحفظ فيها الملف هنا.",
   "communityShareNote": "«المجتمع» لا يقبل البلجنات. لمشاركة بلجن، انشر ملف .sma الخاص به على GameBanana أو AlliedModders بنفسك ({{show}} في «المزيد»). لمشاركة وضع هنا، اصنعه في <studio>استوديو أوضاع اللعب</studio>.",
   "wholePlugin": "بلجن كامل",
@@ -269,5 +269,11 @@
     "snippet": "مقتطف",
     "searchEveryFunction": "البحث في كل الدوال",
     "definedOnLine": "معرّف في السطر {{line}} من هذا الملف."
-  }
+  },
+  "draftFiles_zero": "ملفات البلجن",
+  "draftFiles_one": "ملف بلجن واحد",
+  "draftFiles_two": "ملفّا بلجن",
+  "draftFiles_few": "{{count}} ملفات بلجن",
+  "draftFiles_many": "{{count}} ملفًا للبلجن",
+  "draftFiles_other": "{{count}} ملف بلجن"
 }

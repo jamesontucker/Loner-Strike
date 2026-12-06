@@ -362,3 +362,21 @@ object after the verb („Pošalji stvorenje do“, „Zaustavi NPC-a“, „Okr
 „Uključi obaranje“); "Bots: X" titles use nouns („Botovi: bez kupovine“, „Botovi: borba sa stvorenjima“);
 events keep the subject („Igrač ušao u zonu mape“, „Igrač sleteo“, „Oružje napunjeno“); checks „Da li …“.
 Pin names inside help text are quoted when they are everyday words („Zatim“, „Svaki“, „Do“, „Gotovo“).
+
+## Settled in the tools graduation batch (checks, compiler, drafts)
+
+| English | Srpski | Notes |
+|---|---|---|
+| bad or repeated id | neispravan ili ponovljen ID | Studio checks |
+| orphaned (pin / setting) | bez para / bez noda | as in `ops.orphaned*` |
+| recovery copy / draft | kopija za oporavak / nacrt | Recover „Vrati“, Discard „Odbaci“ |
+| unsaved changes kept (drafts line) | „Kad se Loner-Strike zatvorio, zadržane su nesačuvane izmene: {{name}}.“ | colon form, `{{name}}` stays nominative (`draftName` „tvoji tipovi stvorenja“) |
+| quit dialog `where.*` | locative: „editoru mapa“, „Studiju modova“, „Studiju pluginova“, „Studiju stvorenja“, „drugoj stranici“ | used only in „Imaš nesačuvane izmene u {{what}}.“ |
+| Don't save / Quit without saving | Ne čuvaj / Izađi bez čuvanja | |
+| interactable | objekat za interakciju | as the node title |
+| deprecated (Pawn) | zastarelo | |
+| tag (Pawn) / include | tag / include | |
+| run-time error | greška pri izvršavanju | |
+| stock maps | standardne mape | |
+| gibs | komadi (gibs) | |
+| `studio.gen.what.*` | nominative („modeli i sprajtovi“, „fajl modela (…)“) | sentences use them in parentheses or after „mora biti“ / „Ovde ide“ |

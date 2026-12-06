@@ -531,5 +531,6 @@
     "barnacleHow": "地圖編輯器：「玩法 > 元件 > 生物 > Barnacle」，或 ls_barnacle 實體。放在天花板正下方。",
     "creatureHow": "地圖編輯器：「玩法 > 元件 > 生物 > 生物」，類型設為「{{display}}」，或類型為 {{name}} 的 ls_creature 實體。留空的設定使用類型自己的（在上方編輯類型）。"
   },
-  "windUp": "蓄力"
+  "windUp": "蓄力",
+  "draftName": "你的生物類型"
 }

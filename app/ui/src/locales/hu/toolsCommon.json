@@ -596,5 +596,14 @@
     "checking": "Ellenőrzés…"
   },
   "hintFacingAny": "bármerre",
-  "hintButtonNearest": "legközelebbi"
+  "hintButtonNearest": "legközelebbi",
+  "drafts": {
+    "kept": "A Loner-Strike bezárásakor megmaradtak a mentetlen módosítások: {{name}}.",
+    "keptWhen": "A Loner-Strike bezárásakor megmaradtak a mentetlen módosítások ({{when}}): {{name}}.",
+    "recover": "Helyreállítás",
+    "recovering": "Helyreállítás…",
+    "discard": "Elvetés",
+    "untitled": "Névtelen",
+    "writeFailed": "Nem sikerült helyreállítási másolatot menteni a mentetlen módosításaidról: {{reason}} Ments hamar, hogy ne vesszenek el."
+  }
 }

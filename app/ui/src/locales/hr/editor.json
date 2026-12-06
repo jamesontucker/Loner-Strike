@@ -1100,7 +1100,8 @@
     "stillOpen": "Mapa „{{name}}“ je još otvorena.",
     "stillOpenDirty": "Mapa „{{name}}“ je još otvorena (s nespremljenim promjenama).",
     "backTo": "Natrag na {{name}}",
-    "openName": "Otvori {{name}}"
+    "openName": "Otvori {{name}}",
+    "autosaveFailed": "Automatsko spremanje nije uspjelo: {{reason}} Spremi uskoro da ne izgubiš promjene."
   },
   "marquee": {
     "howABoxPicksDrag": "Kako okvir bira: povuci udesno za potpuno unutra, ulijevo za dodir (Auto) ili uvijek na jedan način",

@@ -182,5 +182,33 @@
   "optionsInfo": {
     "label": "{{name}}: ko nozīmē katra izvēle",
     "current": "Izvēlēts"
+  },
+  "quitGuard": {
+    "title": "Nesaglabātas izmaiņas",
+    "text": "Ir nesaglabātas izmaiņas: {{what}}.",
+    "ask": {
+      "quit": "Saglabāt tās pirms iziešanas?",
+      "update": "Saglabāt tās, pirms lietotne restartējas, lai atjauninātos?",
+      "restart": "Saglabāt tās, pirms lietotne restartējas?"
+    },
+    "cantSave": {
+      "quit": "Dažas no tām šeit nevar saglabāt. Tomēr iziet?",
+      "update": "Dažas no tām šeit nevar saglabāt. Tomēr restartēt un atjaunināt?",
+      "restart": "Dažas no tām šeit nevar saglabāt. Tomēr restartēt?"
+    },
+    "leaveAnyway": {
+      "quit": "Iziet bez saglabāšanas",
+      "update": "Atjaunināt bez saglabāšanas",
+      "restart": "Restartēt bez saglabāšanas"
+    },
+    "dontSave": "Nesaglabāt",
+    "saveFailed": "Ne visu izdevās saglabāt, tāpēc lietotne paliek atvērta. Tavas izmaiņas joprojām ir vietā.",
+    "where": {
+      "editor": "karšu redaktors",
+      "studio": "Spēles režīmu studija",
+      "plugins": "Spraudņu studija",
+      "creatures": "Radību studija",
+      "other": "cita lapa"
+    }
   }
 }

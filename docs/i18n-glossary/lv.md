@@ -688,3 +688,14 @@ flangu, nāc līdzi, treido mani, nāc šurp, gaidi te, nvm”; „eko, forss, f
 awp, nomet man ak, iedod bumbu”; „flešo man, flešs long, smoks mid, met granātu”; „divi long, awp
 mid, visi uz b, bumba b, viens short low hp”; „plantē b, plantē te, ej defjūzot, kur ir bumba”;
 questions „nauda?, kāds ierocis?, hp?, cik kili?…”; fun „lec, tupies-celies, uzsprejo to sienu”.
+
+## Studio checks, compiler notes, recovery (2026-12)
+
+| English | Latvian |
+|---|---|
+| recovery copy / draft / Recover / Discard | atkopšanas kopija / melnraksts / Atjaunot / Atmest |
+| Quit / Restart / Update without saving; Don't save | Iziet / Restartēt / Atjaunināt bez saglabāšanas; Nesaglabāt |
+| compiler notes (Plugin Studio) | include fails, tags (value tag), izteiksme, priekšraksts (statement), atkāpe (indentation), deklarācija; forward / native / const stay |
+| Studio checks: {{node}}, {{label}}, {{pin}} | always in „…”; "mezglam „X””, "pinā „X””; counts with no plural key in colon form („mezgli: {{count}}”) |
+| run-time error / stock maps / hidden server | izpildes kļūda / standarta kartes / slēptais serveris |
+| orphaned (pin, setting) | bez piederības |

@@ -181,5 +181,33 @@
   "optionsInfo": {
     "label": "{{name}}: ano ang ibig sabihin ng bawat pagpipilian",
     "current": "Napili"
+  },
+  "quitGuard": {
+    "title": "Mga hindi pa naka-save na pagbabago",
+    "text": "May mga hindi pa naka-save na pagbabago sa {{what}}.",
+    "ask": {
+      "quit": "I-save muna bago mag-quit?",
+      "update": "I-save muna bago mag-restart ang app para mag-update?",
+      "restart": "I-save muna bago mag-restart ang app?"
+    },
+    "cantSave": {
+      "quit": "May ilan na hindi ma-save mula rito. Mag-quit pa rin?",
+      "update": "May ilan na hindi ma-save mula rito. Mag-restart pa rin para mag-update?",
+      "restart": "May ilan na hindi ma-save mula rito. Mag-restart pa rin?"
+    },
+    "leaveAnyway": {
+      "quit": "Mag-quit nang hindi nagse-save",
+      "update": "Mag-update nang hindi nagse-save",
+      "restart": "Mag-restart nang hindi nagse-save"
+    },
+    "dontSave": "Huwag i-save",
+    "saveFailed": "Hindi lahat na-save, kaya mananatiling bukas ang app. Nandiyan pa rin ang mga pagbabago mo.",
+    "where": {
+      "editor": "map editor",
+      "studio": "Game Mode Studio",
+      "plugins": "Plugin Studio",
+      "creatures": "Creature Studio",
+      "other": "ibang page"
+    }
   }
 }

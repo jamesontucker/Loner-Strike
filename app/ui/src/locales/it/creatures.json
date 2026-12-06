@@ -537,5 +537,6 @@
     "barnacleHow": "Editor di mappe: «Gameplay > Componenti > Creature > Barnacle», oppure un'entità ls_barnacle. Posizionalo proprio sotto il soffitto.",
     "creatureHow": "Editor di mappe: «Gameplay > Componenti > Creature > Creatura» con Tipo «{{display}}», oppure un'entità ls_creature con type {{name}}. Le impostazioni vuote usano quelle del tipo (modifica il tipo qui sopra)."
   },
-  "windUp": "Carica"
+  "windUp": "Carica",
+  "draftName": "i tuoi tipi di creatura"
 }

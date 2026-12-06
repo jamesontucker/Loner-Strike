@@ -628,5 +628,14 @@
     "checking": "Revisando…"
   },
   "hintFacingAny": "cualquiera",
-  "hintButtonNearest": "el más cercano"
+  "hintButtonNearest": "el más cercano",
+  "drafts": {
+    "kept": "Al cerrarse Loner-Strike se conservaron los cambios sin guardar de {{name}}.",
+    "keptWhen": "Al cerrarse Loner-Strike se conservaron los cambios sin guardar de {{name}} del {{when}}.",
+    "recover": "Recuperar",
+    "recovering": "Recuperando…",
+    "discard": "Descartar",
+    "untitled": "Sin título",
+    "writeFailed": "No se pudo conservar una copia de recuperación de tus cambios sin guardar: {{reason}} Guarda pronto para no perderlos."
+  }
 }

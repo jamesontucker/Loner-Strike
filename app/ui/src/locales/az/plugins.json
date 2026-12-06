@@ -3,7 +3,7 @@
   "cancel": "Ləğv et",
   "changedLonerStrikesVersion": ", Loner-Strike versiyasından dəyişdirilib",
   "changedLonerStrikesVersionAlt": "Loner-Strike versiyasından dəyişdirilib",
-  "checkCompilerCtrlEnter": "Kompilyatorla yoxla (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "Kompilyatorla yoxla ({{compile}})",
   "clear": "Təmizlə",
   "close": "Bağla",
   "compile": "Kompilyasiya et",
@@ -141,7 +141,7 @@
   "renaming": "Adı dəyişdirilir…",
   "deleteNote": "Sil",
   "myPlugins": "Plaginlərim",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S yadda saxlayır, Ctrl/⌘+Enter kompilyasiya edir. Nə etdiyini görmək üçün kursoru funksiyanın üstünə gətirin; təklif almaq üçün yazın.",
+  "ctrlSSavesCtrl": "{{save}} yadda saxlayır, {{compile}} kompilyasiya edir. Nə etdiyini görmək üçün kursoru funksiyanın üstünə gətirin; təklif almaq üçün yazın.",
   "smaFilePostYourself": "Özünüz paylaşmaq üçün .sma faylı",
   "emptyPlugin": "Boş plagin",
   "basicsNamePluginInit": "Yalnız əsaslar: ad və plugin_init.",
@@ -176,7 +176,7 @@
     "game": "Oyunun plaginləri",
     "include": "Include faylları"
   },
-  "barInfo": "Yadda saxlama əvvəlki versiyanı saxlayır («Tarixçə»). «Kompilyasiya et» onu yoxlayır; «Oyunumda sına» onu oyununuza qoyur və xəritəni yenidən başladır. Ctrl/⌘+S yadda saxlayır, Ctrl/⌘+Enter kompilyasiya edir.",
+  "barInfo": "Yadda saxlama əvvəlki versiyanı saxlayır («Tarixçə»). «Kompilyasiya et» onu yoxlayır; «Oyunumda sına» onu oyununuza qoyur və xəritəni yenidən başladır. {{save}} yadda saxlayır, {{compile}} kompilyasiya edir.",
   "noHistory": "Hələ əvvəlki versiya yoxdur: fayl burada ilk dəfə yadda saxlanandan saxlanılmağa başlayır.",
   "communityShareNote": "İcma plagin qəbul etmir. Birini paylaşmaq üçün onun .sma faylını GameBanana və ya AlliedModders-də özünüz yerləşdirin («Daha çox» altında {{show}}). Burada rejim paylaşmaq üçün onu <studio>Oyun rejimləri studiyasında</studio> hazırlayın.",
   "wholePlugin": "bütöv plagin",
@@ -253,5 +253,7 @@
     "snippet": "snippet",
     "searchEveryFunction": "bütün funksiyalarda axtar",
     "definedOnLine": "Bu faylın {{line}} sətrində təyin olunub."
-  }
+  },
+  "draftFiles_one": "{{count}} plagin faylı",
+  "draftFiles_other": "{{count}} plagin faylı"
 }

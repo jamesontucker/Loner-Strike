@@ -1028,7 +1028,8 @@
     "stillOpen": "「{{name}}」はまだ開いています。",
     "stillOpenDirty": "「{{name}}」はまだ開いています（未保存の変更あり）。",
     "backTo": "{{name}}に戻る",
-    "openName": "{{name}}を開く"
+    "openName": "{{name}}を開く",
+    "autosaveFailed": "自動保存できませんでした：{{reason}} 変更を失わないよう、早めに保存してください。"
   },
   "marquee": {
     "howABoxPicksDrag": "範囲選択の方法：右へドラッグで完全に内側、左へドラッグで接触（自動）、または常にどちらか",

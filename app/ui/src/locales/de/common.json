@@ -181,5 +181,33 @@
   "optionsInfo": {
     "label": "{{name}}: was jede Option bedeutet",
     "current": "Ausgewählt"
+  },
+  "quitGuard": {
+    "title": "Ungespeicherte Änderungen",
+    "text": "Du hast ungespeicherte Änderungen in {{what}}.",
+    "ask": {
+      "quit": "Vor dem Beenden speichern?",
+      "update": "Speichern, bevor die App für das Update neu startet?",
+      "restart": "Speichern, bevor die App neu startet?"
+    },
+    "cantSave": {
+      "quit": "Einige davon lassen sich hier nicht speichern. Trotzdem beenden?",
+      "update": "Einige davon lassen sich hier nicht speichern. Trotzdem neu starten und updaten?",
+      "restart": "Einige davon lassen sich hier nicht speichern. Trotzdem neu starten?"
+    },
+    "leaveAnyway": {
+      "quit": "Ohne Speichern beenden",
+      "update": "Ohne Speichern updaten",
+      "restart": "Ohne Speichern neu starten"
+    },
+    "dontSave": "Nicht speichern",
+    "saveFailed": "Nicht alles ließ sich speichern, deshalb bleibt die App offen. Deine Änderungen sind noch da.",
+    "where": {
+      "editor": "dem Map-Editor",
+      "studio": "dem Spielmodus-Studio",
+      "plugins": "dem Plugin-Studio",
+      "creatures": "dem Kreaturen-Studio",
+      "other": "einer anderen Seite"
+    }
   }
 }

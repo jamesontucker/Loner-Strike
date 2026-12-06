@@ -471,3 +471,19 @@ these words; the native alternatives read like a textbook).
 - Server identity (SSH host key) = haqiqiyligi; Couldn't make X = "Yaratib bo‘lmadi: {{path}}";
   "kick" stays English in the Moderator console command list (like say, status).
 - Welcome page = «Xush kelibsiz sahifasi»; Duplicate = Dublikat qilish.
+
+## Tools graduation batch (1.2: Studio checks, compiler help, drafts, quit dialog)
+
+| English | Uzbek | Notes |
+|---|---|---|
+| Unsaved changes / Don't save | Saqlanmagan o‘zgarishlar / Saqlamaslik | "Saqlanmagan o‘zgarishlar bor: {{what}}."; Quit/Update/Restart without saving = Saqlamasdan chiqish / yangilash / qayta ishga tushirish |
+| recovery copy / draft | tiklash nusxasi / qoralama | Recover «Tiklash» (busy «Tiklanmoqda…»), Discard «O‘chirish», Untitled «Nomsiz» |
+| bad or repeated id | id’si noto‘g‘ri yoki takrorlangan | |
+| orphaned | yetim qolgan | |
+| run-time error | bajarilish xatosi | |
+| deprecated | eskirgan (deprecated) | tag = teg (tegli, tegsiz); declaration = e’lon, defined = aniqlangan; indentation = chekinish; assignment = o‘zlashtirish |
+| stock maps | o‘yinning o‘z kartalari | |
+| *.what.theFunction... | Funksiya / Makros / Maxsus hodisa / Struktura | '{{what}} «{{name}}»: ...' |
+| gen.what.* | "model fayli (…)", counts "model va sprayt", "ovoz" | "{{count}} ta {{what}} yuklaydi" |
+| wave / row N | {{from}}-to‘lqin, {{from}}–{{to}}-to‘lqinlar, {{row}}-qator | |
+| code keyword + suffix | apostrophe ’: continue’dan, switch’dagi; never "«x» dan" | |

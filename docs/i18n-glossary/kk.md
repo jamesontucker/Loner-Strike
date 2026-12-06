@@ -400,3 +400,16 @@ UI labels, programming keywords in node titles (For, While, Switch, Lerp, sin/co
 | Studio Reset pins / Reset on death / Reset Components | «Ысыру» / «Өлгенде қалпына келтіру» / «Компоненттерді қалпына келтіру» | |
 | loop sound / kill feed / walk (Shift) | қайталанатын дыбыс / килл-лента / ақырын жүру | |
 | Roll Loot / Roll Mystery Box / Strip Weapons | Лутты кездейсоқ таңдау / Құпия жәшікті айналдыру / Қарусыздандыру | |
+
+## Settled in the graduation batch (2026-12)
+
+| English | Kazakh | Note |
+|---|---|---|
+| Unsaved changes / Don't save / Quit without saving | Сақталмаған өзгерістер / Сақтамау / Сақтамай шығу | quitGuard: «Сақталмаған өзгерістер бар: {{what}}.» (list after a colon) |
+| recovery copy / Recover / Discard / Untitled | қалпына келтіру көшірмесі / Қалпына келтіру / Жою / Атаусыз | drafts banner: «…қалдырылды: {{name}} ({{when}}).» |
+| compiler diagnostics: include / declaration / tag / deprecated / forward | include файлы / жариялау / тег / ескірген / forward жариялауы | code tokens stay |
+| pure Function / orphaned (pin) / reroute | таза функция / жетім / бағыттау нүктесі | |
+| plain punctuation | қарапайым тыныс белгісі | «ең көбі 30 әріп, сан, бос орын не қарапайым тыныс белгісі» |
+| test run steps | passive busy form without «…»: «Режим жүктелуде», «Карта ауыстырылуда: {{map}}» | |
+| {{what}} in studio.check (The Function…) | bare noun «Функция», «Макрос», «Құрылым», «Өз оқиғасы»; sentence «{{what}} «{{name}}»: …» | |
+| wave ranges | «{{from}}-толқын», «{{from}}–{{to}} толқындар» | |

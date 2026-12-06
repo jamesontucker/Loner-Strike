@@ -19,7 +19,7 @@
   "copyFailed": "Neizdevās nokopēt. Iezīmē tekstu un nokopē to manuāli.",
   "didnTWork": "Nesanāca",
   "done": "Gatavs",
-  "intro": "Ļauj programmēšanas aģentiem, piemēram, Claude Code, izmantot Loner-Strike rīkus (beta): lasīt kartes, pārbaudīt tās botiem, būvēt karšu redaktorā, labot nav failus, vadīt tavus serverus. Pieslēgties var tikai programmas šajā datorā, kurām ir žetons.",
+  "intro": "Ļauj programmēšanas aģentiem, piemēram, Claude Code, izmantot Loner-Strike rīkus: lasīt kartes, pārbaudīt tās botiem, būvēt karšu redaktorā, labot nav failus, vadīt tavus serverus. Pieslēgties var tikai programmas šajā datorā, kurām ir žetons.",
   "limits": {
     "secrets": "Paroles, žetoni un atslēgas aģentiem nekad netiek rādītas.",
     "text": "Aģenti var darīt to pašu, ko tu lietotnē, pēc tām pašām lapu noteikumiem. Tev šeit vispirms pajautās pirms jebkā, kas dzēš, noņem, izmet vai nobano, aptur serveri, kurā ir cilvēki, aizver tavu spēli vai kļūst publisks vai tiešsaistē. Šīs lietas paliek tikai tev:",

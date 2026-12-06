@@ -383,3 +383,9 @@ title goes in „…“ with "mazgas" in front taking the case: „naudok mazgą
 | Studio panels Details / My mode / Problems / Limits | Išsamiau / Mano režimas / Problemos / Ribos |
 | Make it mine / Your modes | Pasidaryti savu / Tavo režimai |
 | node title lists | every Studio node title, English and Lithuanian, was generated into the helper notes (scratchpad work/lt/notes-A.md); text naming a node uses that title in „…“ with "mazgas" in front |
+| recovery copy / draft / Recover / Discard (unsaved work) | atkūrimo kopija / juodraštis / Atkurti / Atmesti |
+| quit guard: Quit / Restart without saving, Don't save | Išeiti / Paleisti iš naujo neišsaugojus, Neišsaugoti |
+| compiler diagnostics (Plugin Studio) | kompiliatorius, include failas, žyma (tag), išraiška, sakinys (statement), įtrauka, deklaracija; forward / native / const stay |
+| Studio checks: {{node}}, {{label}}, {{pin}} | always quoted „…“ with "mazgas"/"jungtis" in front when a case is needed; counts with no plural key in colon form („mazgų: {{count}}“) or „{{times}} k. per sekundę“ |
+| hidden server / stock maps / run-time error | paslėptas serveris / standartiniai žemėlapiai / vykdymo klaida |
+| creature wave line / weight | bangos eilutė / svoris |

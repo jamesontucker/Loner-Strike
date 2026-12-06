@@ -626,3 +626,19 @@ de agachar, spraya aquela parede".
 
 Creature summary (creatures:summary.*): built on "Criatura" so every adjective is feminine: "Criatura resistente
 (máquina), rápida, ataca quem chega perto (bate 20 uma vez por segundo); guarda o seu ponto (300 unidades)…".
+
+## Studio checks, compiler diagnostics, quit guard, drafts (2026-12-06)
+
+| English | pt-BR | Notes |
+|---|---|---|
+| unsaved changes | alterações não salvas | quitGuard.where.* carry the preposition ("no Estúdio de modos", "em outra página") because text is "...não salvas {{what}}." |
+| Don't save / Quit without saving | Não salvar / Sair sem salvar | |
+| recovery copy / draft | cópia de recuperação / rascunho | Recover / Discard = Recuperar / Descartar; Untitled = Sem título |
+| autosave | salvamento automático | |
+| deprecated (compiler) | obsoleto | include, tag, forward, native, const, case, default stay |
+| stock maps (test run) | mapas originais | |
+| run-time error | erro em tempo de execução | crashed = crashou |
+| hosts (who can change a setting) | quem hospeda | |
+| interactable | interagível | |
+| weight (wave mix) | peso | |
+| table cell rules (`tables.cell*`) | "aqui vai …" | lowercase, read after "Linha N, coluna de "X":" |

@@ -3,7 +3,7 @@
   "cancel": "Hủy",
   "changedLonerStrikesVersion": ", đã sửa so với bản của Loner-Strike",
   "changedLonerStrikesVersionAlt": "Đã sửa so với bản của Loner-Strike",
-  "checkCompilerCtrlEnter": "Kiểm tra bằng trình biên dịch (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "Kiểm tra bằng trình biên dịch ({{compile}})",
   "clear": "Xóa",
   "close": "Đóng",
   "compile": "Biên dịch",
@@ -138,7 +138,7 @@
   "renaming": "Đang đổi tên…",
   "deleteNote": "Xóa",
   "myPlugins": "Plugin của tôi",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S để lưu, Ctrl/⌘+Enter để biên dịch. Rê chuột lên một hàm để xem nó làm gì; gõ để nhận gợi ý.",
+  "ctrlSSavesCtrl": "{{save}} để lưu, {{compile}} để biên dịch. Rê chuột lên một hàm để xem nó làm gì; gõ để nhận gợi ý.",
   "smaFilePostYourself": "File .sma, để bạn tự đăng",
   "emptyPlugin": "Plugin trống",
   "basicsNamePluginInit": "Chỉ phần cơ bản: tên và plugin_init.",
@@ -172,7 +172,7 @@
     "game": "Plugin của game",
     "include": "File include"
   },
-  "barInfo": "Lưu sẽ giữ lại phiên bản trước (Lịch sử). “Biên dịch” kiểm tra nó; “Thử trong game” đưa nó vào game và chơi lại map. Ctrl/⌘+S để lưu, Ctrl/⌘+Enter để biên dịch.",
+  "barInfo": "Lưu sẽ giữ lại phiên bản trước (Lịch sử). “Biên dịch” kiểm tra nó; “Thử trong game” đưa nó vào game và chơi lại map. {{save}} để lưu, {{compile}} để biên dịch.",
   "noHistory": "Chưa có phiên bản cũ: chúng được giữ từ lần đầu file được lưu ở đây.",
   "communityShareNote": "Cộng đồng không nhận plugin. Để chia sẻ, hãy tự đăng file .sma lên GameBanana hoặc AlliedModders ({{show}} trong “Thêm”). Để chia sẻ một chế độ ở đây, hãy làm nó trong <studio>Studio chế độ chơi</studio>.",
   "wholePlugin": "cả plugin",
@@ -249,5 +249,6 @@
     "snippet": "snippet",
     "searchEveryFunction": "tìm mọi hàm",
     "definedOnLine": "Được định nghĩa ở dòng {{line}} của file này."
-  }
+  },
+  "draftFiles_other": "{{count}} file plugin"
 }

@@ -537,5 +537,6 @@
     "barnacleHow": "Pályaszerkesztő: Játékmenet > Komponensek > Lények > Barnacle, vagy egy ls_barnacle entitás. Közvetlenül a plafon alá tedd.",
     "creatureHow": "Pályaszerkesztő: Játékmenet > Komponensek > Lények > Lény, „{{display}}” típussal, vagy egy ls_creature entitás {{name}} típussal. Az üres beállítások a típus sajátját használják (a típust fent szerkesztheted)."
   },
-  "windUp": "Lendítés"
+  "windUp": "Lendítés",
+  "draftName": "a lénytípusaid"
 }

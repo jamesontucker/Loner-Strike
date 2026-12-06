@@ -331,3 +331,16 @@ English. Bot command examples (go b, rush a) stay English.
 | FPS / Advanced / Live (match) | FPS / Ընդլայնված / Լայվ | |
 | article before a vowel | -ն (կապն ընդհատվել, Loner-Strike-ն այս) | swept 2026-12-05 |
 | in-game server message examples, sample server name | stay English | the game draws no Armenian |
+
+## Settled in the 1.2 tools batch (2026-12-06)
+
+| English | Հայերեն | Notes |
+|---|---|---|
+| unsaved changes / Don't save / Quit without saving | չպահպանված փոփոխություններ / Չպահպանել / Դուրս գալ առանց պահպանելու | quit dialog |
+| recovery copy / draft / Recover / Discard | վերականգնման պատճեն / սևագիր / Վերականգնել / Դեն նետել | |
+| hidden server / test run / run-time error | թաքնված սերվեր / փորձնական գործարկում / կատարման սխալ | |
+| wired / wire in X | միացված / միացրու X | pins named in « » with փին: «Դիրք» փինին |
+| orphaned (pin) | որբացած | |
+| deprecated / tag / forward, native, include | հնացած / tag / kept Latin | compiler explanations; code tokens stay |
+| creature type / weight / wave line | տեսակ / կշիռ / «ալիք N» տող | |
+| inserted names in checks | noun after the name: «{{name}} ֆունկցիան», «{{name}} փոփոխականը», տող {{row}} | never «{{name}}»-ը |

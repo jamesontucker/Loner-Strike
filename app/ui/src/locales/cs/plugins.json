@@ -3,7 +3,7 @@
   "cancel": "Zrušit",
   "changedLonerStrikesVersion": ", změněno oproti verzi Loner-Strike",
   "changedLonerStrikesVersionAlt": "Změněno oproti verzi Loner-Strike",
-  "checkCompilerCtrlEnter": "Zkontrolovat kompilátorem (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "Zkontrolovat kompilátorem ({{compile}})",
   "clear": "Vymazat",
   "close": "Zavřít",
   "compile": "Kompilovat",
@@ -144,7 +144,7 @@
   "renaming": "Přejmenování…",
   "deleteNote": "Smazat",
   "myPlugins": "Moje pluginy",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S ukládá, Ctrl/⌘+Enter kompiluje. Najeď na funkci a uvidíš, co dělá; piš a dostaneš návrhy.",
+  "ctrlSSavesCtrl": "{{save}} ukládá, {{compile}} kompiluje. Najeď na funkci a uvidíš, co dělá; piš a dostaneš návrhy.",
   "smaFilePostYourself": "Soubor .sma ke zveřejnění na vlastní pěst",
   "emptyPlugin": "Prázdný plugin",
   "basicsNamePluginInit": "Jen základ: název a plugin_init.",
@@ -180,7 +180,7 @@
     "game": "Pluginy hry",
     "include": "Include soubory"
   },
-  "barInfo": "Uložení uchová předchozí verzi (Historie). Kompilace ho zkontroluje; „Vyzkoušet v mé hře“ ho dá do tvé hry a restartuje mapu. Ctrl/⌘+S ukládá, Ctrl/⌘+Enter kompiluje.",
+  "barInfo": "Uložení uchová předchozí verzi (Historie). Kompilace ho zkontroluje; „Vyzkoušet v mé hře“ ho dá do tvé hry a restartuje mapu. {{save}} ukládá, {{compile}} kompiluje.",
   "noHistory": "Zatím žádné dřívější verze: uchovávají se od prvního uložení souboru tady.",
   "communityShareNote": "Komunita pluginy nebere. Plugin sdílíš tak, že jeho .sma zveřejníš na GameBanana nebo AlliedModders na vlastní pěst ({{show}} v nabídce „Další“). Pokud chceš sdílet režim tady, vytvoř ho ve <studio>Studiu herních režimů</studio>.",
   "wholePlugin": "celý plugin",
@@ -257,5 +257,8 @@
     "snippet": "snippet",
     "searchEveryFunction": "hledat všechny funkce",
     "definedOnLine": "Definováno na řádku {{line}} tohoto souboru."
-  }
+  },
+  "draftFiles_one": "{{count}} soubor pluginu",
+  "draftFiles_few": "{{count}} soubory pluginů",
+  "draftFiles_other": "{{count}} souborů pluginů"
 }

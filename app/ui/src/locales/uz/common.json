@@ -181,5 +181,33 @@
   "optionsInfo": {
     "label": "{{name}}: har bir variant nimani anglatadi",
     "current": "Tanlangan"
+  },
+  "quitGuard": {
+    "title": "Saqlanmagan o‘zgarishlar",
+    "text": "Saqlanmagan o‘zgarishlar bor: {{what}}.",
+    "ask": {
+      "quit": "Chiqishdan oldin saqlansinmi?",
+      "update": "Ilova yangilanish uchun qayta ishga tushishidan oldin saqlansinmi?",
+      "restart": "Ilova qayta ishga tushishidan oldin saqlansinmi?"
+    },
+    "cantSave": {
+      "quit": "Ularning ba’zilarini bu yerdan saqlab bo‘lmaydi. Baribir chiqilsinmi?",
+      "update": "Ularning ba’zilarini bu yerdan saqlab bo‘lmaydi. Baribir qayta ishga tushirib yangilansinmi?",
+      "restart": "Ularning ba’zilarini bu yerdan saqlab bo‘lmaydi. Baribir qayta ishga tushirilsinmi?"
+    },
+    "leaveAnyway": {
+      "quit": "Saqlamasdan chiqish",
+      "update": "Saqlamasdan yangilash",
+      "restart": "Saqlamasdan qayta ishga tushirish"
+    },
+    "dontSave": "Saqlamaslik",
+    "saveFailed": "Hammasini saqlab bo‘lmadi, shuning uchun ilova ochiq qoladi. O‘zgarishlaringiz joyida.",
+    "where": {
+      "editor": "Karta muharriri",
+      "studio": "Rejimlar studiyasi",
+      "plugins": "Plaginlar studiyasi",
+      "creatures": "Maxluqlar studiyasi",
+      "other": "boshqa sahifa"
+    }
   }
 }

@@ -552,3 +552,10 @@ Why kept: Malaysian gamers write these in English on Facebook groups, Lowyat and
 - Live is "Live"; Uncommon is "Kurang biasa"; the app writes "baharu" (see the tables above).
 - Invite messages to friends keep aku / kau on purpose (the user's own voice); the app itself always says "anda".
 - Jailbreak "kill on sight" stays English with a verb: "kena kill on sight" ("anda kena kill on sight", "yang kalah kena kill on sight").
+
+### Tools graduation batch (2026-12-06)
+- Unsaved changes dialog: Perubahan belum disimpan · Jangan simpan · Keluar / Kemas kini / Mula semula tanpa simpan; recovery copy = salinan pemulihan; Recover / Discard / Untitled = Pulihkan / Buang / Tanpa tajuk; autosave = simpan automatik.
+- Studio checks: bad or repeated id = id yang rosak atau berulang; orphaned (pin) = tergantung; plain punctuation = tanda baca biasa; letters, digits = huruf, digit; up to N = sehingga N; at most N = paling banyak N; column / row / cell = lajur / baris / sel; track (Timeline) = trek; field (struct) = medan.
+- `studio.check.what.*` are bare nouns at sentence start (Fungsi, Macro, Event tersuai, Struct); `gen.what.*` lowercase noun phrases; table cell rules start "di sini letak …".
+- Compiler diag: error = ralat; declaration = deklarasi; defined = ditakrifkan; deprecated = sudah lapuk (deprecated); expression = ungkapan; constant = pemalar; whole number = nombor bulat; nesting, assignment, tag, const, public, forward, native kept.
+- Test run steps: me- verbs without "…" ("Memuatkan mode", "Memulakan semula round"); run-time error = ralat masa jalan; stock maps = map asal.

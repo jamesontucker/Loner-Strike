@@ -3,7 +3,7 @@
   "cancel": "Atcelt",
   "changedLonerStrikesVersion": ", mainīts salīdzinājumā ar Loner-Strike versiju",
   "changedLonerStrikesVersionAlt": "Mainīts salīdzinājumā ar Loner-Strike versiju",
-  "checkCompilerCtrlEnter": "Pārbaudīt ar kompilatoru (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "Pārbaudīt ar kompilatoru ({{compile}})",
   "clear": "Notīrīt",
   "close": "Aizvērt",
   "compile": "Kompilēt",
@@ -144,7 +144,7 @@
   "renaming": "Pārdēvē…",
   "deleteNote": "Dzēst",
   "myPlugins": "Mani spraudņi",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S saglabā, Ctrl/⌘+Enter kompilē. Novieto kursoru uz funkcijas, lai redzētu, ko tā dara; raksti, lai saņemtu ieteikumus.",
+  "ctrlSSavesCtrl": "{{save}} saglabā, {{compile}} kompilē. Novieto kursoru uz funkcijas, lai redzētu, ko tā dara; raksti, lai saņemtu ieteikumus.",
   "smaFilePostYourself": ".sma fails, ko publicēt citur",
   "emptyPlugin": "Tukšs spraudnis",
   "basicsNamePluginInit": "Tikai pamati: nosaukums un plugin_init.",
@@ -180,7 +180,7 @@
     "game": "Spēles spraudņi",
     "include": "Include faili"
   },
-  "barInfo": "Saglabājot iepriekšējā versija tiek paturēta (vēsturē). „Kompilēt” to pārbauda; „Izmēģināt manā spēlē” ieliek to spēlē un restartē karti. Ctrl/⌘+S saglabā, Ctrl/⌘+Enter kompilē.",
+  "barInfo": "Saglabājot iepriekšējā versija tiek paturēta (vēsturē). „Kompilēt” to pārbauda; „Izmēģināt manā spēlē” ieliek to spēlē un restartē karti. {{save}} saglabā, {{compile}} kompilē.",
   "noHistory": "Agrāku versiju vēl nav: tās tiek glabātas no pirmās reizes, kad fails šeit tiek saglabāts.",
   "communityShareNote": "Sadaļa „Kopiena” spraudņus nepieņem. Lai kopīgotu spraudni, publicē tā .sma failu GameBanana vai AlliedModders ({{show}} izvēlnē „Vēl”). Lai kopīgotu režīmu šeit, izveido to <studio>Spēles režīmu studijā</studio>.",
   "wholePlugin": "viss spraudnis",
@@ -257,5 +257,8 @@
     "snippet": "fragments",
     "searchEveryFunction": "meklēt visās funkcijās",
     "definedOnLine": "Definēts šī faila {{line}}. rindā."
-  }
+  },
+  "draftFiles_zero": "{{count}} spraudņa failu",
+  "draftFiles_one": "{{count}} spraudņa fails",
+  "draftFiles_other": "{{count}} spraudņa faili"
 }

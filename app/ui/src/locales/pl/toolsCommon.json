@@ -660,5 +660,14 @@
     "checking": "Sprawdzanie…"
   },
   "hintFacingAny": "dowolny",
-  "hintButtonNearest": "najbliższy"
+  "hintButtonNearest": "najbliższy",
+  "drafts": {
+    "kept": "Przy zamknięciu Loner-Strike zachowano niezapisane zmiany ({{name}}).",
+    "keptWhen": "Przy zamknięciu Loner-Strike zachowano niezapisane zmiany ({{name}}, {{when}}).",
+    "recover": "Przywróć",
+    "recovering": "Przywracanie…",
+    "discard": "Odrzuć",
+    "untitled": "Bez nazwy",
+    "writeFailed": "Nie udało się zachować kopii ratunkowej niezapisanych zmian: {{reason}} Zapisz niedługo, żeby ich nie stracić."
+  }
 }

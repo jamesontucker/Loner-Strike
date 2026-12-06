@@ -660,5 +660,14 @@
     "checking": "Праверка…"
   },
   "hintFacingAny": "любы",
-  "hintButtonNearest": "бліжэйшая"
+  "hintButtonNearest": "бліжэйшая",
+  "drafts": {
+    "kept": "Калі Loner-Strike закрыўся, засталіся незахаваныя змены: {{name}}.",
+    "keptWhen": "Калі Loner-Strike закрыўся, засталіся незахаваныя змены ({{when}}): {{name}}.",
+    "recover": "Аднавіць",
+    "recovering": "Аднаўленне…",
+    "discard": "Адкінуць",
+    "untitled": "Без назвы",
+    "writeFailed": "Не ўдалося захаваць копію незахаваных змен для аднаўлення: {{reason}} Захавай хутчэй, каб іх не страціць."
+  }
 }

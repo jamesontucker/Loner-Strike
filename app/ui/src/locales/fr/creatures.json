@@ -538,5 +538,6 @@
     "barnacleHow": "Éditeur de maps : « Gameplay > Composants > Créatures > Barnacle », ou une entité ls_barnacle. Place-la juste sous le plafond.",
     "creatureHow": "Éditeur de maps : « Gameplay > Composants > Créatures > Créature » avec le type « {{display}} », ou une entité ls_creature avec le type {{name}}. Les réglages vides utilisent ceux du type (modifie le type ci-dessus)."
   },
-  "windUp": "Préparation"
+  "windUp": "Préparation",
+  "draftName": "tes types de créatures"
 }

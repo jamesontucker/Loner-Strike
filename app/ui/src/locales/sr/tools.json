@@ -35,7 +35,7 @@
     }
   },
   "lonerStrikeCantFind": "Loner-Strike još ne nalazi nijednu mapu u tvojoj igri. Dodaj neke iz „Preuzmi još“ ili sa stranice „Mape“, pa se vrati da pogledaš unutra.",
-  "makeOwnMapsModes": "Pravi svoje mape i modove, pripremi bilo koju mapu za botove i napravi igru svojom. Editor mapa i studiji su u beti.",
+  "makeOwnMapsModes": "Pravi svoje mape i modove, pripremi bilo koju mapu za botove i napravi igru svojom.",
   "min": "{{round}} min",
   "minS": "{{floor}} min {{sec}} s",
   "sec": "{{sec}} s",
