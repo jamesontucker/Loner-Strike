@@ -470,7 +470,7 @@ function Creation({ d }: { d: Details }) {
     if (!r.error && (r.weaponsAdded?.length || r.missingWeapons?.length)) qc.invalidateQueries({ queryKey: ["tools", "weapons"] });
     // the mode's own graph does more than what was shown: asked again before anything installs
     if (!r.error && r.needsConfirm) {
-      setAsk(r.riskCodes?.length ? riskQuestion(r.riskCodes, !!r.differs) : r.needsConfirm);
+      setAsk(r.riskCodes?.length ? riskQuestion(r.riskCodes, !!r.differs, !!r.logic) : r.needsConfirm);
       setAskCodes(r.riskCodes ?? []);
       return setStage({ state: "asking" });
     }

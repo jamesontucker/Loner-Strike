@@ -737,7 +737,7 @@ function PublishPrefab({ id, onBack, onDone }: { id: string; onBack: () => void;
 // ---- a creature (CP-kind) --------------------------------------------------------------------------
 
 const CreaturePreview = lazy(() => import("../creatures/CreaturePreview"));
-type CreatureReady = { name: string; includes: string[]; blockers: string[]; remixOf?: { name: string; author: string; gb: number } | null; member?: number; error?: string };
+type CreatureReady = { weapons?: string[]; needsWeapons?: string[]; name: string; includes: string[]; blockers: string[]; remixOf?: { name: string; author: string; gb: number } | null; member?: number; error?: string };
 
 /** One of your creature types, packed under your name with its models and sounds and a picture of it. */
 function PublishCreature({ name, onBack, onDone }: { name: string; onBack: () => void; onDone: () => void }) {
@@ -790,6 +790,7 @@ function PublishCreature({ name, onBack, onDone }: { name: string; onBack: () =>
         <Checks rows={[
           { state: "ok", title: tx("creatureAlt"), why: tx("sharedUnderGamebananaAccount", { names: r.includes.join(", ") || name }) },
           ...r.blockers.map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
+          ...weaponChecks(r.weapons, r.needsWeapons),
           ...(r.remixOf ? [{ state: "ok" as const, title: tx("remixCredit"), why: tx("remixPackagePageCredit", { name: r.remixOf.name, part: r.remixOf.author ? ` by ${r.remixOf.author}` : "" }) }] : []),
         ]} />
       </Step>

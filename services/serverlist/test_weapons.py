@@ -55,6 +55,24 @@ class WeaponKind(unittest.TestCase):
         with self.assertRaises(Exception):
             cm.package_item(json.dumps({"schema": 1, "item": dict(raw, kind="spray", needsWeapons=["gb7_disc"])}).encode(), "spray")
 
+    def test_weapons_are_named_for_the_submitter(self):
+        raw = {"kind": "weapon", "name": "Plasma", "author": "jam", "summary": "", "games": ["cstrike"], "tags": [], "weapons": [{"name": "gb42_plasma", "model": True, "sounds": 1}]}
+        man = json.dumps({"schema": 1, "item": raw}).encode()
+        facts = {"kind": "weapon", "file": {"id": 9, "md5": "0" * 32}, "title": "Plasma", "author": "jam", "screenshots": [], "submitterId": 42}
+        it = cm.build_item("Mod", 5, facts, {"weapons/weapons.ini": 10}, man)
+        self.assertEqual(it["weapons"][0]["name"], "gb42_plasma")
+        for sid in (7, 0, None):
+            with self.assertRaises(cm.Reject):
+                cm.build_item("Mod", 5, dict(facts, submitterId=sid), {"weapons/weapons.ini": 10}, man)
+
+    def test_logic_capabilities_are_listed_for_the_trust_question(self):
+        raw = {"kind": "creature", "name": "Tank", "author": "jam", "summary": "", "games": ["cstrike"], "tags": [], "creatures": [{"name": "gb42.tank", "model": False, "sounds": 0}],
+               "logicCapabilities": ["server_commands", "nonsense", "server_commands"]}
+        it = cm.package_item(json.dumps({"schema": 1, "item": raw}).encode(), "creature")
+        self.assertEqual(it["logicCapabilities"], ["server_commands"])
+        with self.assertRaises(Exception):
+            cm.package_item(json.dumps({"schema": 1, "item": dict(raw, kind="map", logicCapabilities=["server_commands"])}).encode(), "map")
+
 
 if __name__ == "__main__":
     unittest.main()

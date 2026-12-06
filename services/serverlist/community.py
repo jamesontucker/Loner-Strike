@@ -446,6 +446,13 @@ def clean_item(raw):
             needs.append(n)
     if needs:
         it["needsWeapons"] = sorted(needs)
+    # what the custom weapons' logic graphs it carries do beyond their own game (the same words as
+    # a mode's capabilities: the app asks before it builds them, and re-checks the graphs)
+    lcaps = [c for c in dict.fromkeys(_list(raw, "logicCapabilities", 8)) if isinstance(c, str) and c in MODE_CAPABILITIES]
+    if lcaps:
+        if kind not in ("weapon", "mode", "creature"):
+            _bad("logicCapabilities")
+        it["logicCapabilities"] = lcaps
 
     m = _obj(raw, "map")
     if kind == "map" and m is None:
@@ -1192,6 +1199,12 @@ def build_item(model, gb, facts, sizes, manifest):
     # contents are checked with the other files, creatures_ini_problem)
     if it.get("creatures") and not any(p.replace("\\", "/").lower() == CREATURES_FILE for p in sizes):
         raise Reject(422, "The package lists custom creatures but doesn't include them. Make it again with Publish.")
+    # shared weapons are named for who shared them: every one it brings starts with gb<submitter>_
+    # (the app only fetches a needed weapon from the entry whose owner its name names)
+    if it.get("weapons"):
+        sid = int(facts.get("submitterId") or 0)
+        if sid <= 0 or any(not w["name"].startswith(f"gb{sid}_") for w in it["weapons"]):
+            raise Reject(422, "The package's custom weapons aren't named for the GameBanana member who uploaded it. Make it again with Publish, with your own profile link.")
     it.pop("health", None)
     it.update(kind=kind, model=model, gb=gb, file=f["id"], md5=f["md5"], name=facts["title"], author=facts["author"],
               screenshots=facts["screenshots"], featured=False, status="listed")

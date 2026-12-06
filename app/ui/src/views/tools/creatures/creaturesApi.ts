@@ -64,6 +64,20 @@ export type Creature = {
   tier3_skin: number;
   tier3_body: number;
   tier3_hp: number;
+  /** Weapon Studio: what it leaves when killed, "<item> <percent>" pairs (lsw:<name> for a custom one) */
+  drops?: string;
+  /** damage taken by weapon class, "<class> <times>" pairs (1 = normal, 0 = immune) */
+  resist?: string;
+};
+
+/** The weapon classes a creature can resist (creatures.rs RESIST_CLASSES). */
+export const RESIST_CLASSES = ["knife", "pistol", "smg", "shotgun", "rifle", "sniper", "mg", "explosive", "fire", "shock", "cold"] as const;
+/** "a 1 b 2" -> [["a","1"],["b","2"]] */
+export const pairsOf = (s?: string): [string, string][] => {
+  const t = (s ?? "").trim().split(/\s+/).filter(Boolean);
+  const out: [string, string][] = [];
+  for (let i = 0; i + 1 < t.length; i += 2) out.push([t[i], t[i + 1]]);
+  return out;
 };
 
 /** How a tier or enraged creature looks, the same on every type (creature.cpp ApplyLook). */

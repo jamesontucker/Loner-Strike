@@ -29,16 +29,18 @@ const riskKey = (code: string) => code.replace(/_(\w)/g, (_, c: string) => c.toU
 /** A risk badge in the app's language ("Runs server commands"); the English when the code is new. */
 export const riskName = (code: string, en = code) => (hasText(`community:risk.${riskKey(code)}`) ? tr(`community:risk.${riskKey(code)}`) : en);
 /** The question before installing a mode that does these (the app's own words are English). */
-export function riskQuestion(codes: string[], differs: boolean): string {
+export function riskQuestion(codes: string[], differs: boolean, logic = false): string {
   const known = codes.filter((c) => hasText(`community:risk.inline.${riskKey(c)}`));
   const list = fmtList(known.map((c) => tr(`community:risk.inline.${riskKey(c)}`)));
+  // (custom weapons' logic graphs in a map, creature or weapon package: their own words)
+  if (logic) return tr(differs ? "community:risk.logicQuestionDiffers" : "community:risk.logicQuestion", { list });
   return tr(differs ? "community:risk.questionDiffers" : "community:risk.question", { list });
 }
 /** A trust case's label and note in the app's language (the backend's English for a case it doesn't know). */
 export const trustLabel = (t: Trust) => (t.id && hasText(`community:trust.${t.id}.label`) ? tr(`community:trust.${t.id}.label`) : t.label);
 export const trustNote = (t: Trust) => (t.id && hasText(`community:trust.${t.id}.note`) ? tr(`community:trust.${t.id}.note`) : t.note);
 /** The question a trust asks before installing, in the app's language. */
-export const trustConfirm = (t: Trust) => (t.confirm && t.riskCodes?.length ? riskQuestion(t.riskCodes, false) : t.confirm);
+export const trustConfirm = (t: Trust) => (t.confirm && t.riskCodes?.length ? riskQuestion(t.riskCodes, false, t.id === "contentRisky") : t.confirm);
 
 export type Badge = "featured" | "bots" | "nav" | "checked" | "data";
 
@@ -192,7 +194,7 @@ export const details = (model: Model, id: number, signal?: AbortSignal) => get<D
 /** Try it / Get. `withWeapons`: the shared custom weapons it uses that aren't here: true gets them
  *  from Community first, false installs without them, undefined asks (askWeapons). */
 export const tryIt = (model: Model, id: number, confirmed: boolean, file?: number, risks?: string[], withWeapons?: boolean) =>
-  post<{ ok: boolean; job: string; section: string; map: string | null; kind?: "prefab" | "mode" | "creature" | "weapon"; types?: string[]; message?: string; prefabs?: string[]; wads?: string[]; mode?: string; name?: string; needsConfirm?: string; risks?: string[]; riskCodes?: string[]; differs?: boolean; askWeapons?: WeaponAsk[]; question?: string; weaponsAdded?: string[]; missingWeapons?: string[]; weapons?: string[] }>(`${base}/try`, { model, id, confirmed, ...(file ? { file } : {}), ...(risks ? { risks } : {}), ...(withWeapons !== undefined ? { withWeapons } : {}) });
+  post<{ ok: boolean; job: string; section: string; map: string | null; kind?: "prefab" | "mode" | "creature" | "weapon"; types?: string[]; message?: string; prefabs?: string[]; wads?: string[]; mode?: string; name?: string; needsConfirm?: string; risks?: string[]; riskCodes?: string[]; differs?: boolean; logic?: boolean; askWeapons?: WeaponAsk[]; question?: string; weaponsAdded?: string[]; missingWeapons?: string[]; weapons?: string[] }>(`${base}/try`, { model, id, confirmed, ...(file ? { file } : {}), ...(risks ? { risks } : {}), ...(withWeapons !== undefined ? { withWeapons } : {}) });
 
 export const readiness = (map: string, signal?: AbortSignal) =>
   get<{ ready: Readiness; suggestedModes: string[]; modeChoices?: { id: string; name: string; uid: string; studio: boolean }[]; tag: string; projects?: SourceProject[]; origin?: MapOrigin }>(`${base}/publish/${encodeURIComponent(map)}`, signal);

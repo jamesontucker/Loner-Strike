@@ -435,6 +435,34 @@ pub fn risk_gate(graph: &[String], listed: &[String], said_yes_to: &[String]) ->
     Some(json!({"ok": false, "needsConfirm": q, "risks": words, "riskCodes": real, "differs": differs}))
 }
 
+/// The question before installing custom weapons whose logic does these things.
+pub fn logic_risk_question(words: &[&str]) -> String {
+    format!(
+        "Its custom weapons have their own logic, built on your computer, that does more than its own game: {}. It can only run the commands the Studio's checks allow, but it acts on your server while it runs. Install it?",
+        words.iter().map(|w| w.to_lowercase()).collect::<Vec<_>>().join("; ")
+    )
+}
+
+/// The capability gate for custom weapons' logic graphs in an unpacked package (`dir`, e.g.
+/// weapons/logic/): what they really do, against what the list entry said and the player said
+/// yes to. None to go on; else the question (risk_gate's shape). Err when a graph can't be read.
+pub fn logic_gate(dir: &Path, listed: &[String], said_yes_to: &[String]) -> Result<Option<Value>, String> {
+    let caps = super::weaponkind::logic_caps_in(dir)?;
+    if caps.is_empty() {
+        return Ok(None);
+    }
+    Ok(risk_gate(&caps, listed, said_yes_to).map(|mut v| {
+        let words = risk_words(&known_codes(&caps));
+        let mut q = logic_risk_question(&words);
+        if v["differs"] == json!(true) {
+            q = format!("Its custom weapons' logic does more than its listing says. {q}");
+        }
+        v["needsConfirm"] = json!(q);
+        v["logic"] = json!(true);
+        v
+    }))
+}
+
 /// The question before installing a mode that does these things.
 pub fn risk_question(words: &[&str]) -> String {
     format!(
@@ -578,6 +606,11 @@ pub struct Item {
     /// `gb<id>_<name>`): Get fetches them, asking first, ≤ 16
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub needs_weapons: Vec<String>,
+    /// what the custom weapons' logic graphs it carries do beyond their own game (RISKS codes,
+    /// like a mode's capabilities): the trust question names them, and the install re-checks
+    /// the graphs before building them
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub logic_capabilities: Vec<String>,
 }
 
 /// Is this entry's page pulled from Community?
@@ -706,6 +739,7 @@ pub fn parse_index(bytes: &[u8]) -> Result<Index, String> {
         it.credits = super::credits::clean_credits(std::mem::take(&mut it.credits));
         it.creatures = super::creaturepack::clean_item_creatures(std::mem::take(&mut it.creatures));
         clean_item_weapons(it);
+        it.logic_capabilities = known_codes(&it.logic_capabilities);
         if let Some(m) = &mut it.mode {
             m.uid = clean_uid(&m.uid);
             if !safe_mode_id(&m.id) {
@@ -1026,20 +1060,32 @@ pub fn trust(kind: Kind, item: Option<&Item>, revoked: bool) -> Trust {
     if revoked || item.is_some_and(|i| i.status == Status::Revoked) {
         return t("pulled", "blocked", "Pulled", false, None, "The Loner-Strike team pulled this one, so the app won't install it.");
     }
+    // (custom weapons' logic graphs a package carries are built into code like a mode's graph:
+    // what they do beyond their own game is asked about the same way, whatever the kind)
+    let logic: Vec<String> = item.map(|i| i.logic_capabilities.clone()).unwrap_or_default();
     if kind != Kind::Mode {
+        let risks = risk_words(&logic);
+        if !risks.is_empty() {
+            let mut tr = t("contentRisky", "data", "Content", true, Some(logic_risk_question(&risks)), "Content, and custom weapons with their own logic that does more than its own game (see the badges).");
+            tr.risks = risks;
+            tr.risk_codes = known_codes(&logic);
+            return tr;
+        }
         return t("content", "content", "Content", true, None, "Only map content is installed (maps, textures, models, sounds); nothing that runs code.");
     }
     let Some(mode) = item.and_then(|i| i.mode.as_ref()) else {
         return t("notListed", "unreviewed", "Not checked", false, None, "This mode isn't in the Loner-Strike list yet, so it can't be tried. Its creator can add it with Add to Community.");
     };
     if mode.plugins.is_empty() {
-        let risks = risk_words(&mode.capabilities);
+        let mut caps = mode.capabilities.clone();
+        caps.extend(logic.iter().cloned());
+        let risks = risk_words(&caps);
         if risks.is_empty() {
             return t("settingsOnly", "data", "Settings only", true, None, "Settings and rules only: no plugins, nothing that runs code.");
         }
         let mut tr = t("settingsRisky", "data", "Settings only", true, Some(risk_question(&risks)), "A Game Mode Studio mode: no plugins of its own, but it does more than its own game (see the badges).");
         tr.risks = risks;
-        tr.risk_codes = known_codes(&mode.capabilities);
+        tr.risk_codes = known_codes(&caps);
         return tr;
     }
     // plugin modes aren't shared or installed from the community for now (whatever an index
@@ -1474,9 +1520,16 @@ fn fetch_weapons(st: &Shared, needs: &[String], idx: &Index, game_dir: &Path, de
             continue;
         }
         done.push((it.model, it.gb));
+        // (a dependency whose logic does more than its own game isn't fetched silently: its
+        // question comes back and the install stops, so the player sees it on its own page)
         let v = start_try_with(st, it.model, it.gb, None, true, &[], Some(true), depth + 1).map_err(|e| format!("Couldn't get the weapon {n} from Community ({e})."))?;
         if v["ok"] != json!(true) {
-            return Err(format!("Couldn't get the weapon {n} from Community."));
+            let why = v["needsConfirm"].as_str().map(|q| format!(" It asks first: {q} Open {} on Community to install it.", it.name)).unwrap_or_default();
+            return Err(format!("Couldn't get the weapon {n} from Community.{why}"));
+        }
+        // (what it brought must really be the weapon that was needed)
+        if !super::weaponkind::weapons_missing(game_dir, std::slice::from_ref(&n)).is_empty() {
+            return Err(format!("{} from Community didn't bring the weapon {n} it's listed with, so the rest wasn't installed.", it.name));
         }
         added.extend(v["types"].as_array().into_iter().flatten().filter_map(|x| x.as_str().map(String::from)));
     }
@@ -1583,6 +1636,15 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
         let (tmp, src) = fetch_unpacked(file, &s(&f["file"]), &note.md5, super::creaturekind::MAX_ZIP, false)?;
         // (named for the uploader the community list verified: never what the package says)
         let key = note.key();
+        // (its weapons' logic is built into code like a mode's graph: the same capability gate first)
+        let listed_caps: Vec<String> = it.as_ref().map(|i| i.logic_capabilities.clone()).unwrap_or_default();
+        match logic_gate(&src.join(super::weaponkind::BUNDLE_LOGIC), &listed_caps, said_yes_to) {
+            Ok(None) => {}
+            other => {
+                let _ = std::fs::remove_dir_all(&tmp);
+                return other.map(|q| q.unwrap_or_default());
+            }
+        }
         let r = install_namespace(it.as_ref()).and_then(|ns| {
             // the custom weapons its drops name (packed with it): in first, with their logic
             let names = super::weaponkind::install_bundle(&game.dir, &src, &key, &ns)?;
@@ -1610,6 +1672,15 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
         note.file = file;
         note.md5 = s(&f["md5"]);
         let (tmp, src) = fetch_unpacked(file, &s(&f["file"]), &note.md5, super::weaponkind::MAX_ZIP, false)?;
+        // (its logic graphs are built into code like a mode's graph: the same capability gate first)
+        let listed_caps: Vec<String> = it.as_ref().map(|i| i.logic_capabilities.clone()).unwrap_or_default();
+        match logic_gate(&src, &listed_caps, said_yes_to) {
+            Ok(None) => {}
+            other => {
+                let _ = std::fs::remove_dir_all(&tmp);
+                return other.map(|q| q.unwrap_or_default());
+            }
+        }
         // (named for the uploader the community list verified: never what the package says)
         let r = install_namespace(it.as_ref()).and_then(|ns| super::weaponkind::install(&game.dir, &src, &ns, note.clone()));
         // its weapons' logic graphs, built here like a mode (a graph that won't build: the weapon
@@ -1656,8 +1727,11 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
                 // what the mode really does (its graph, whatever the list said); installed only
                 // when that's among what the player said yes to, else asked again
                 let g = super::communitylib::mode_graph(&src)?;
-                let caps: Vec<String> = super::studio::graph::capabilities(&g).iter().map(|c| c.to_string()).collect();
-                let listed: Vec<String> = it.as_ref().and_then(|i| i.mode.as_ref()).map(|m| m.capabilities.clone()).unwrap_or_default();
+                let mut caps: Vec<String> = super::studio::graph::capabilities(&g).iter().map(|c| c.to_string()).collect();
+                // (and its custom weapons' logic graphs, which the install builds too)
+                caps.extend(super::weaponkind::logic_caps_in(&src.join(super::weaponkind::BUNDLE_LOGIC))?);
+                let mut listed: Vec<String> = it.as_ref().and_then(|i| i.mode.as_ref()).map(|m| m.capabilities.clone()).unwrap_or_default();
+                listed.extend(it.as_ref().map(|i| i.logic_capabilities.clone()).unwrap_or_default());
                 if let Some(ask) = risk_gate(&caps, &listed, said_yes_to) {
                     return Ok(ask);
                 }
@@ -2652,6 +2726,7 @@ pub fn build_mode_package(graphs: &Path, lib: &Path, id: &str, req: &PublishReq,
         creatures: pack.item_creatures(),
         weapons: wb.item_weapons(),
         needs_weapons: wb.declared.clone(),
+        logic_capabilities: wb.caps.clone(),
         uid: uid.clone(),
         name: title,
         author,

@@ -246,9 +246,15 @@ pub fn build_package(dir: &Path, game: &str, lib: &Path, name: &str, req: &Weapo
     // each weapon's logic graph (Game Mode Studio) travels with it, renamed for the namespace,
     // with the files it names; the app that installs it builds it (nothing compiled is shared)
     let mut logic: Vec<(String, Vec<u8>)> = Vec::new();
+    let mut caps: Vec<String> = Vec::new();
     for (x, sx) in list.iter().zip(shared_list.iter()) {
         if let Some(g) = logic_graph(&super::studio::graphs_dir(), &x.name)? {
             let (lg, lf) = pack_logic(&g, &sx.name, &ns);
+            for c in super::studio::graph::capabilities(&lg) {
+                if !caps.iter().any(|x| x == c) {
+                    caps.push(c.to_string());
+                }
+            }
             for f in lf {
                 if !files.contains(&f) {
                     files.push(f);
@@ -270,6 +276,7 @@ pub fn build_package(dir: &Path, game: &str, lib: &Path, name: &str, req: &Weapo
             .map(|(x, sx)| ItemWeapon { name: sx.name.clone(), model: custom(&x.model_v), sounds: x.snd_fire.split_whitespace().chain(x.snd_reload.split_whitespace()).filter(|s| custom(&format!("sound/{s}"))).count() as u32 })
             .collect(),
         needs_weapons: declared,
+        logic_capabilities: caps,
         remix_of: remix_of.clone(),
         added: now(),
         updated: now(),
@@ -615,6 +622,8 @@ pub struct Bundle {
     pub declared: Vec<String>,
     /// your weapons it packs (as you named them), for the publish checks
     pub from: Vec<String>,
+    /// what their logic graphs do beyond their own game (the entry's logicCapabilities)
+    pub caps: Vec<String>,
 }
 
 impl Bundle {
@@ -698,6 +707,11 @@ pub fn bundle(game_dir: &Path, graphs: &Path, used: &BTreeSet<String>, ns: Optio
                 return Err(format!("{} has its own logic graph, which can't travel inside a map. Share {} on its own first (Weapon Studio > Share), then use the shared one.", w.name, w.name));
             }
             let (lg, lf) = pack_logic(&g, &sw.name, ns);
+            for c in super::studio::graph::capabilities(&lg) {
+                if !b.caps.iter().any(|x| x == c) {
+                    b.caps.push(c.to_string());
+                }
+            }
             for f in lf {
                 if !b.files.contains(&f) {
                     b.files.push(f);
@@ -721,6 +735,12 @@ pub fn install_bundle(game_dir: &Path, src: &Path, key: &str, namespace: &str) -
     install_block(game_dir, src, key, namespace).map(|(names, _)| names)
 }
 
+/// May this entry provide the shared weapon `name`? Only the member its name is named for
+/// (`gb<id>_`, the list's verified uploader of the entry): anyone can claim a name in a package.
+pub fn provides(it: &super::community::Item, name: &str) -> bool {
+    cp::namespace_of(it.owner_id).is_some_and(|ns| name.starts_with(&format!("{ns}_")))
+}
+
 /// The custom weapons an entry needs that this game doesn't have, each with the Community
 /// weapon that brings it (None: none on the list, or one that can't be installed).
 pub fn deps(needs: &[String], idx: &super::community::Index, game_dir: &Path) -> Vec<(String, Option<super::community::Item>)> {
@@ -731,7 +751,7 @@ pub fn deps(needs: &[String], idx: &super::community::Index, game_dir: &Path) ->
             let by = idx
                 .items
                 .iter()
-                .find(|i| i.kind == Kind::Weapon && i.weapons.iter().any(|w| w.name == n) && super::community::try_refusal(i.status).is_none() && !super::community::is_revoked(idx, i))
+                .find(|i| i.kind == Kind::Weapon && i.weapons.iter().any(|w| w.name == n) && provides(i, &n) && super::community::try_refusal(i.status).is_none() && !super::community::is_revoked(idx, i))
                 .cloned();
             (n, by)
         })
@@ -791,6 +811,26 @@ pub fn pack_logic(g: &super::studio::graph::Graph, shared: &str, ns: &str) -> (s
         }
     }
     (out, files)
+}
+
+/// What the logic graphs under `dir` do beyond their own game (Game Mode Studio's capability
+/// codes, as a mode's), each once; none when there are none. Err for a graph that can't be read:
+/// nothing gets built from a package whose graphs can't be checked.
+pub fn logic_caps_in(dir: &Path) -> Result<Vec<String>, String> {
+    if !dir.is_dir() {
+        return Ok(vec![]);
+    }
+    let mut out: Vec<String> = Vec::new();
+    for p in crate::archive::walk(dir).into_iter().filter(|p| p.to_string_lossy().to_ascii_lowercase().ends_with(".graph.json")) {
+        let text = crate::caps::read_text(&p, "weapon's logic graph", 2 << 20)?;
+        let g = super::studio::graph::parse(&text)?;
+        for c in super::studio::graph::capabilities(&g) {
+            if !out.iter().any(|x| x == c) {
+                out.push(c.to_string());
+            }
+        }
+    }
+    Ok(out)
 }
 
 /// Builds the logic graphs a weapon package carries (`logic/*.graph.json`), each only for a
@@ -1380,6 +1420,54 @@ mod tests {
         for d in [maker, graphs, disc_src, map_pkg, mode_pkg, player, lib, server] {
             let _ = std::fs::remove_dir_all(d);
         }
+    }
+
+    #[test]
+    fn only_the_named_member_provides_a_shared_weapon() {
+        use super::super::community::{Index, Item};
+        let w = |name: &str| ItemWeapon { name: name.into(), model: false, sounds: 0 };
+        let real = Item { kind: Kind::Weapon, gb: 10, name: "Disc".into(), owner_id: 7, weapons: vec![w("gb7_disc")], ..Default::default() };
+        let fake = Item { kind: Kind::Weapon, gb: 11, name: "Disc (not theirs)".into(), owner_id: 99, weapons: vec![w("gb7_disc")], ..Default::default() };
+        assert!(provides(&real, "gb7_disc") && !provides(&fake, "gb7_disc"));
+        assert!(!provides(&Item { owner_id: 0, ..real.clone() }, "gb7_disc"), "an unknown owner provides nothing");
+        let game = tmp("prov");
+        std::fs::create_dir_all(game.join(weapons::MODES_DIR)).unwrap();
+        // the impostor listed first: still the real one is picked; only the impostor: none
+        let idx = Index { schema: 1, items: vec![fake.clone(), real.clone()], ..Default::default() };
+        assert_eq!(deps(&["gb7_disc".into()], &idx, &game)[0].1.as_ref().map(|i| i.gb), Some(10));
+        let idx = Index { schema: 1, items: vec![fake], ..Default::default() };
+        assert!(deps(&["gb7_disc".into()], &idx, &game)[0].1.is_none());
+        let _ = std::fs::remove_dir_all(&game);
+    }
+
+    #[test]
+    fn weapon_logic_in_any_package_meets_the_mode_capability_gate() {
+        use super::super::community::{logic_gate, trust, Item};
+        let src = tmp("gate");
+        let logic = src.join(BUNDLE_LOGIC);
+        std::fs::create_dir_all(&logic).unwrap();
+        // no logic: nothing to ask
+        assert!(logic_gate(&src.join("none"), &[], &[]).unwrap().is_none());
+        std::fs::write(logic.join("lsw_gb7_disc.graph.json"), r#"{"schema":"loner-strike/graph","version":4,"mode":{"id":"lsw_gb7_disc","name":"Disc logic","weapon":"gb7_disc"},"nodes":[{"id":"n1","type":"wpn.on_hit","pos":{"x":0,"y":0},"params":{"name":"gb7_disc"}},{"id":"n2","type":"game.run_command","pos":{"x":300,"y":0},"params":{"command":"sv_gravity 200"}}],"edges":[]}"#).unwrap();
+        assert_eq!(logic_caps_in(&logic).unwrap(), vec!["server_commands"]);
+        // asked when the player hasn't said yes to it (and said that the listing hid it)
+        let ask = logic_gate(&logic, &[], &[]).unwrap().expect("asked");
+        assert_eq!(ask["riskCodes"], json!(["server_commands"]));
+        assert_eq!((ask["differs"].clone(), ask["logic"].clone()), (json!(true), json!(true)));
+        assert!(ask["needsConfirm"].as_str().unwrap().contains("logic"));
+        assert!(logic_gate(&logic, &["server_commands".into()], &["server_commands".into()]).unwrap().is_none());
+        // a graph that can't be read: nothing gets built
+        std::fs::write(logic.join("lsw_gb7_bad.graph.json"), "{not json").unwrap();
+        assert!(logic_gate(&logic, &[], &["server_commands".into()]).is_err());
+        // the trust question names it for a creature or weapon entry, as for a mode
+        for kind in [Kind::Creature, Kind::Weapon, Kind::Map] {
+            let it = Item { kind, logic_capabilities: vec!["server_commands".into()], ..Default::default() };
+            let t = trust(kind, Some(&it), false);
+            assert!(t.allowed && t.confirm.is_some() && t.risk_codes == vec!["server_commands"], "{kind:?}");
+            let plain = trust(kind, Some(&Item { kind, ..Default::default() }), false);
+            assert!(plain.confirm.is_none());
+        }
+        let _ = std::fs::remove_dir_all(&src);
     }
 
     #[test]

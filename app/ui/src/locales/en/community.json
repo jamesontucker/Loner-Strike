@@ -635,7 +635,9 @@
       "kicksPlayers": "can kick players"
     },
     "question": "This mode does more than its own game: it {{list}}. A Game Mode Studio mode can only run the commands its checks allow, but it acts on your server while it runs. Install it?",
-    "questionDiffers": "This mode does more than its listing says: it {{list}}. A Game Mode Studio mode can only run the commands its checks allow, but it acts on your server while it runs. Install it?"
+    "questionDiffers": "This mode does more than its listing says: it {{list}}. A Game Mode Studio mode can only run the commands its checks allow, but it acts on your server while it runs. Install it?",
+    "logicQuestion": "Its custom weapons have their own logic, built on your computer, that does more than its own game: it {{list}}. It can only run the commands the Studio's checks allow, but it acts on your server while it runs. Install it?",
+    "logicQuestionDiffers": "Its custom weapons' logic does more than its listing says: it {{list}}. It can only run the commands the Studio's checks allow, but it acts on your server while it runs. Install it?"
   },
   "trust": {
     "pulled": {
@@ -661,6 +663,10 @@
     "plugins": {
       "label": "Plugins",
       "note": "It runs plugins, and plugin modes can't be installed from the community yet. Modes made in Game Mode Studio can."
+    },
+    "contentRisky": {
+      "label": "Content",
+      "note": "Content, and custom weapons with their own logic that does more than its own game (see the badges)."
     }
   },
   "inPrefabLibrary": "In the map editor's prefab library",
