@@ -477,57 +477,104 @@ pub fn register_mode(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> 
 }
 
 /// A mode goes in the Game Mode Menu; a weapon's logic graph (Graph.mode.weapon) in the list of
-/// plugins that always load with the weapons.
+/// plugins that always load with the weapons (it only reacts to its own weapon's events, so it
+/// does nothing where that weapon isn't in play).
 fn register_any(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> {
     if g.mode.weapon.is_empty() {
         register_mode(cfg, g, plugin)
     } else {
-        register_weapon_logic(cfg, &g.mode.weapon, plugin)
+        register_weapon_logic(cfg, &g.mode.weapon, &g.mode.uid, &g.mode.id, plugin)
     }
 }
 
 /// The always-loaded list of weapon logic plugins (AMX Mod X reads every configs/plugins-*.ini).
+/// A line: `<plugin>.amxx ; weapon <name> uid <uid>`.
 pub const WEAPON_LOGIC_INI: &str = "plugins-lsw-logic.ini";
 
-/// Lists a weapon's logic plugin (one line a plugin, the weapon named after it).
-pub fn register_weapon_logic(cfg: &Path, weapon: &str, plugin: &str) -> Result<(), String> {
+/// (weapon, uid) of a listed weapon logic plugin.
+pub fn weapon_logic_line(game_dir: &Path, plugin: &str) -> Option<(String, String)> {
+    let text = crate::sys::read_latin1(&game_dir.join("addons/amxmodx/configs").join(WEAPON_LOGIC_INI)).ok()?;
+    parse_logic_lines(&text).into_iter().find(|(p, _, _)| p == plugin).map(|(_, w, u)| (w, u))
+}
+
+/// (plugin, weapon, uid) of each line.
+pub fn parse_logic_lines(text: &str) -> Vec<(String, String, String)> {
+    text.lines()
+        .filter_map(|l| {
+            let (head, note) = l.split_once(';').unwrap_or((l, ""));
+            let plugin = head.trim().strip_suffix(".amxx")?.to_string();
+            let words: Vec<&str> = note.split_whitespace().collect();
+            let after = |k: &str| words.iter().position(|w| *w == k).and_then(|i| words.get(i + 1)).map(|x| x.to_string()).unwrap_or_default();
+            Some((plugin, after("weapon"), after("uid")))
+        })
+        .collect()
+}
+
+/// Lists a weapon's logic plugin. Refused when the name is a mode's, or another weapon's logic
+/// (another weapon or another graph's uid) has it.
+pub fn register_weapon_logic(cfg: &Path, weapon: &str, uid: &str, id: &str, plugin: &str) -> Result<(), String> {
     if let Some(game) = cfg.ancestors().nth(3) {
         guard_real_game(game)?;
     }
     if !crate::tools::weapons::valid_name(weapon) {
         return Err(crate::i18n::Msg::new("tools.studio.weaponLogicName", "A weapon's logic needs the weapon's name (small letters, digits and _).").en());
     }
+    let modes = crate::extras::parse_modes(&crate::sys::read_latin1(&cfg.join("gamemodes/modes.ini")).unwrap_or_default());
+    if modes.iter().any(|(m, _)| m == id) {
+        return Err(crate::i18n::Msg::new("tools.studio.weaponLogicClash", "A game mode already uses the id \u{201c}{{id}}\u{201d}: give this weapon's logic another.").arg("id", &id).en());
+    }
     let p = cfg.join(WEAPON_LOGIC_INI);
     let old = crate::sys::read_latin1(&p).unwrap_or_default();
-    let line = format!("{plugin}.amxx ; weapon {weapon}");
+    if let Some((_, w, u)) = parse_logic_lines(&old).into_iter().find(|(pl, _, _)| pl == plugin) {
+        if w != weapon || (!u.is_empty() && !uid.is_empty() && u != uid) {
+            return Err(crate::i18n::Msg::new("tools.studio.weaponLogicTaken", "Another weapon's logic already uses the id \u{201c}{{id}}\u{201d}.").arg("id", &id).en());
+        }
+    }
+    let line = format!("{plugin}.amxx ; weapon {weapon} uid {}", if uid.is_empty() { "-" } else { uid });
     let mut lines: Vec<String> = old.lines().map(|l| l.trim_end_matches('\r').to_string()).filter(|l| l.split_whitespace().next() != Some(&format!("{plugin}.amxx"))).collect();
     if lines.is_empty() {
-        lines.push("; Weapon Studio: each custom weapon's logic graph (Game Mode Studio), loaded in every mode. Made by the app.".into());
+        lines.push("; Weapon Studio: each custom weapon's logic graph (Game Mode Studio). Loaded in every mode; each reacts to its own weapon only. Made by the app.".into());
     }
     lines.push(line);
     crate::safety::before("Game Mode Studio", "install a weapon's logic", &p);
     crate::sys::write_atomic(&p, (lines.join("\n") + "\n").as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntInstallMode", "Couldn't install the mode ({{reason}}).").arg("reason", &e).en())
 }
 
-/// Takes a weapon logic plugin off the list and out of plugins/. Ok(false): it wasn't listed.
-pub fn uninstall_weapon_logic(game_dir: &Path, plugin: &str) -> Result<bool, String> {
+/// Takes a weapon logic plugin off the list and out of plugins/, only when its line matches
+/// (the weapon's name, and the graph's uid when one is given). Ok(false): no such line.
+pub fn uninstall_weapon_logic(game_dir: &Path, plugin: &str, weapon: Option<&str>, uid: Option<&str>) -> Result<bool, String> {
     guard_real_game(game_dir)?;
     let am = game_dir.join("addons/amxmodx");
     let p = am.join("configs").join(WEAPON_LOGIC_INI);
     let old = crate::sys::read_latin1(&p).unwrap_or_default();
-    let name = format!("{plugin}.amxx");
-    if !old.lines().any(|l| l.split_whitespace().next() == Some(&name)) {
+    let ours = |pl: &str, w: &str, u: &str| pl == plugin && weapon.map(|x| x == w).unwrap_or(true) && uid.map(|x| x == u || u == "-" || u.is_empty()).unwrap_or(true);
+    if !parse_logic_lines(&old).iter().any(|(pl, w, u)| ours(pl, w, u)) {
         return Ok(false);
     }
-    let kept: Vec<&str> = old.lines().map(|l| l.trim_end_matches('\r')).filter(|l| l.split_whitespace().next() != Some(&name)).collect();
+    let kept: Vec<&str> = old
+        .lines()
+        .map(|l| l.trim_end_matches('\r'))
+        .filter(|l| !parse_logic_lines(l).first().is_some_and(|(pl, w, u)| ours(pl, w, u)))
+        .collect();
     crate::safety::before("Game Mode Studio", "remove a weapon's logic", &p);
     crate::sys::write_atomic(&p, (kept.join("\n") + "\n").as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntRemoveMode", "Couldn't remove the mode ({{reason}}).").arg("reason", &e).en())?;
-    let dest = am.join("plugins").join(&name);
+    let dest = am.join("plugins").join(format!("{plugin}.amxx"));
     if dest.is_file() {
         crate::safety::before("Game Mode Studio", "remove a weapon's logic", &dest);
         let _ = std::fs::remove_file(dest);
     }
     Ok(true)
+}
+
+/// Every logic plugin of these weapons off the list (a weapon uninstalled takes its logic along).
+pub fn uninstall_logic_of(game_dir: &Path, weapons: &[String]) -> Result<(), String> {
+    let text = crate::sys::read_latin1(&game_dir.join("addons/amxmodx/configs").join(WEAPON_LOGIC_INI)).unwrap_or_default();
+    for (pl, w, _) in parse_logic_lines(&text) {
+        if weapons.contains(&w) {
+            uninstall_weapon_logic(game_dir, &pl, Some(&w), None)?;
+        }
+    }
+    Ok(())
 }
 
 /// The uid an installed Studio mode was made with (from its plugin list's first line).
@@ -554,13 +601,19 @@ pub fn install_id(game_dir: &Path, g: &Graph) -> String {
     }
     // free, or our own install from before uids
     let mine = |m: &str| installed(game_dir, m) && installed_uid(&gm, m).is_none();
-    if !modes.contains(id) || mine(id) {
+    // (a weapon's logic keeps its id: register_weapon_logic refuses a clash)
+    if !g.mode.weapon.is_empty() {
+        return id.clone();
+    }
+    // (an id a weapon's logic has is taken too)
+    let logic = |m: &str| weapon_logic_line(game_dir, &gen::plugin_name(m)).is_some();
+    if (!modes.contains(id) && !logic(id)) || mine(id) {
         return id.clone();
     }
     for n in 2..1000 {
         let suffix = format!("_{n}");
         let cand = format!("{}{suffix}", &id[..id.len().min(24 - suffix.len())]);
-        if !modes.contains(&cand) {
+        if !modes.contains(&cand) && !logic(&cand) {
             return cand;
         }
     }
@@ -607,9 +660,14 @@ pub fn installed(game_dir: &Path, id: &str) -> bool {
 /// Removes a Studio mode from the game (never one it didn't make).
 pub fn uninstall(game_dir: &Path, id: &str) -> Result<(), String> {
     guard_real_game(game_dir)?;
-    // (a weapon's logic graph: off the always-loaded list)
-    if uninstall_weapon_logic(game_dir, &gen::plugin_name(id))? {
-        return Ok(());
+    // (a weapon's logic graph: off the always-loaded list, only when it's this graph's: the same
+    // uid as your graph of that id)
+    if let Some((w, _)) = weapon_logic_line(game_dir, &gen::plugin_name(id)) {
+        let uid = read_graph(&graphs_dir(), id).ok().map(|g| g.mode.uid).filter(|u| !u.is_empty());
+        if uninstall_weapon_logic(game_dir, &gen::plugin_name(id), Some(&w), Some(uid.as_deref().unwrap_or("?")))? {
+            return Ok(());
+        }
+        return Err(crate::i18n::Msg::new("tools.studio.weaponLogicNotYours", "That weapon logic came with a shared weapon: remove the weapon in Community instead.").en().into());
     }
     if !installed(game_dir, id) {
         return Err(crate::i18n::Msg::new("tools.studio.modeIsntInstalledWasnt", "That mode isn't installed (or wasn't made in the Studio).").en().into());

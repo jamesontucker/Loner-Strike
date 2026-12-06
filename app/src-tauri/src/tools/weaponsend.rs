@@ -119,7 +119,28 @@ pub fn drop_block(server_game: &Path, id: &str) -> Result<(), String> {
             let _ = std::fs::remove_file(&p);
         }
     }
+    // (the weapons' logic plugins go with them)
+    let names: Vec<String> = weapons::parse(&gone.body).into_iter().map(|w| w.name).collect();
+    super::studio::uninstall_logic_of(server_game, &names)?;
     write_ini(&p, &cp::join_blocks(&user, &rest), "Take your weapons off a server")
+}
+
+/// A weapon's logic plugin (Game Mode Studio) onto a server beside it: the plugin this game
+/// built, and its line in the server's always-loaded list (the same weapon and uid).
+fn carry_logic(local_game: &Path, server_game: &Path, weapon: &str) -> Result<Option<String>, String> {
+    let local = crate::sys::read_latin1(&local_game.join("addons/amxmodx/configs").join(super::studio::WEAPON_LOGIC_INI)).unwrap_or_default();
+    let Some((plugin, _, uid)) = super::studio::parse_logic_lines(&local).into_iter().find(|(_, w, _)| w == weapon) else { return Ok(None) };
+    let name = format!("{plugin}.amxx");
+    let src = local_game.join("addons/amxmodx/plugins").join(&name);
+    if !src.is_file() || !plugin.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'_') {
+        return Ok(None);
+    }
+    let dest = server_game.join("addons/amxmodx/plugins").join(&name);
+    crate::safety::before(TOOL, "put a weapon's logic on a server", &dest);
+    std::fs::copy(&src, &dest).map_err(|e| format!("Couldn't copy {name} to the server ({e})."))?;
+    let id = plugin.strip_prefix("studio_").unwrap_or(&plugin).to_string();
+    super::studio::register_weapon_logic(&server_game.join("addons/amxmodx/configs"), weapon, if uid == "-" { "" } else { &uid }, &id, &plugin)?;
+    Ok(Some(plugin))
 }
 
 pub fn write_ini(p: &Path, text: &str, why: &str) -> Result<(), String> {
@@ -189,7 +210,13 @@ pub fn carry(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<St
     let (_, mut new) = cp::split_blocks(&b);
     blocks.append(&mut new);
     write_ini(&p, &cp::join_blocks(&user, &blocks), "Add your weapons to a server")?;
-    Ok(json!({"types": names, "kept": kept, "skipped": skipped}))
+    let mut logic: Vec<String> = Vec::new();
+    for n in &names {
+        if carry_logic(local_game, server_game, n)?.is_some() {
+            logic.push(n.clone());
+        }
+    }
+    Ok(json!({"types": names, "kept": kept, "skipped": skipped, "logic": logic}))
 }
 
 /// Puts `add` on a server and takes `remove` off, keeping (and bringing up to date) the rest of

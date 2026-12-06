@@ -448,7 +448,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
   };
 
   return (
-    <aside className="st-mb" aria-label={tr("studio:myBlueprint.myMode")}>
+    <aside className="st-mb" aria-label={graph.mode.weapon ? tr("studio:studioPage.myWeaponLogic") : tr("studio:myBlueprint.myMode")}>
       {cm.menu}
       {saving && <SaveToLibrary partId={saving} onDone={() => setSaving(null)} toast={toast} />}
       {/* (the order: what's used most first; UX review L3) */}

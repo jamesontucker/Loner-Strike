@@ -938,8 +938,8 @@ export function Inspector() {
 
   return (
     <aside className="st-side" aria-label={tr("studio:inspector.details")}>
-      <p className="st-side-kicker">{tr("studio:inspector.detailsMode")}</p>
-      <h3 className="st-side-title">{tr("studio:inspector.thisMode")}</h3>
+      <p className="st-side-kicker">{graph.mode.weapon ? tr("studio:inspector.detailsWeapon") : tr("studio:inspector.detailsMode")}</p>
+      <h3 className="st-side-title">{graph.mode.weapon ? tr("studio:inspector.thisWeapon") : tr("studio:inspector.thisMode")}</h3>
       <div className="st-side-fields">
         <label className="st-side-field">
           <span>{tr("studio:inspector.name")}</span>
@@ -954,10 +954,19 @@ export function Inspector() {
           <code className="st-muted">{graph.mode.id}</code>
         </div>
       </div>
-      <ModeSettings />
-      <ModeWeapons />
-      <h4 className="st-side-sub">{tr("studio:inspector.requirements")}</h4>
-      <Requirements id={graph.mode.id} />
+      {graph.mode.weapon ? (
+        <>
+          <h4 className="st-side-sub">{tr("studio:inspector.weaponLogicTitle")}</h4>
+          <p className="st-side-help">{tr("studio:inspector.weaponLogicNote", { weapon: graph.mode.weapon })}</p>
+        </>
+      ) : (
+        <>
+          <ModeSettings />
+          <ModeWeapons />
+          <h4 className="st-side-sub">{tr("studio:inspector.requirements")}</h4>
+          <Requirements id={graph.mode.id} />
+        </>
+      )}
       <p className="st-side-help st-keys">
         {tr("studio:inspector.rightClickOrSpaceAdd")}
       </p>

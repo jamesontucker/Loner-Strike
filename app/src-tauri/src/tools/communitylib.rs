@@ -374,6 +374,10 @@ pub fn mode_graph(src: &Path) -> Result<super::studio::graph::Graph, String> {
     }
     let text = std::fs::read_to_string(&p).map_err(|_| crate::i18n::Msg::new("tools.communitylib.itsGraphCouldntBeRead", "Its graph couldn't be read.").en())?;
     let g = super::studio::graph::parse(&text)?;
+    // (a weapon's logic loads in every mode: it only ever comes with its weapon, never as a mode)
+    if !g.mode.weapon.is_empty() {
+        return Err(crate::i18n::Msg::new("tools.communitylib.modeIsWeaponLogic", "This graph is a weapon's logic, not a mode: it can only come with its weapon.").en());
+    }
     let problems = super::studio::graph::validate(&g);
     if super::studio::graph::has_errors(&problems) {
         let first = problems.iter().find(|p| p.level == "error").map(|p| p.message.clone()).unwrap_or_default();
@@ -410,6 +414,9 @@ pub fn mode_clash(game_dir: &Path, graphs: &Path, lib: &[Installed], id: &str, m
     let modes = crate::extras::parse_modes(&crate::sys::read_latin1(&game_dir.join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default());
     if modes.iter().any(|(m, _)| m == id) {
         return Some(format!("Your game already has a mode called \"{id}\"."));
+    }
+    if super::studio::weapon_logic_line(game_dir, &super::studio::gen::plugin_name(id)).is_some() {
+        return Some(format!("A custom weapon's logic already uses the id \"{id}\"."));
     }
     None
 }
@@ -550,6 +557,9 @@ pub fn pick_changes<'a>(lib: &'a [Installed], old: &ServerPick, new: &ServerPick
 fn mode_to_server(st: &Shared, it: &Installed, server_game: &Path) -> Result<(), String> {
     let gp = lib_dir().join(it.key()).join(format!("{}.graph.json", it.mode));
     let g = super::studio::graph::parse(&crate::caps::read_text(&gp, "mode's graph", 2 << 20).map_err(|e| if e.contains("too big") { e } else { format!("{}'s graph isn't in the library any more. Install it again.", it.name) })?)?; // [Caps]
+    if !g.mode.weapon.is_empty() {
+        return Err(crate::i18n::Msg::new("tools.communitylib.modeIsWeaponLogic", "This graph is a weapon's logic, not a mode: it can only come with its weapon.").en());
+    }
     let r = super::studio::compile(st, g.clone(), false)?;
     if r["ok"] != json!(true) {
         return Err(format!("{} couldn't be built on this computer.", it.name));

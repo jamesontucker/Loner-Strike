@@ -2081,7 +2081,8 @@ pub fn generate(checked: &Graph, debug: bool) -> Generated {
             match k.named {
                 Some("@weapon") => {
                     // (a weapon event: only that custom weapon's, or every one's when empty)
-                    let name = name_text(gen.text(v.nodes[id], v.defs[id], "name")).to_ascii_lowercase();
+                    // (a weapon's own logic: always its weapon's, whatever the node says)
+                    let name = if g.mode.weapon.is_empty() { name_text(gen.text(v.nodes[id], v.defs[id], "name")).to_ascii_lowercase() } else { g.mode.weapon.clone() };
                     if name.is_empty() {
                         o.line(format!("\t{call}"));
                     } else {

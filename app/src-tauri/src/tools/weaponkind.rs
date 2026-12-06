@@ -168,7 +168,16 @@ pub fn readiness(dir: &Path, lib: &Path, name: &str) -> Result<Value, String> {
     let credit = super::communitylib::credits(lib).get(&credit_key(&w.name)).cloned();
     let includes: Vec<String> = files.iter().map(|(f, _)| f.clone()).collect();
     let needs: Vec<String> = list.iter().skip(1).map(|x| x.name.clone()).collect();
-    Ok(json!({"name": w.name, "display": w.display, "includes": includes, "needs": needs, "blockers": blockers, "remixOf": credit, "member": super::community::known_member()}))
+    let mut blockers = blockers;
+    let mut logic: Vec<String> = Vec::new();
+    for x in &list {
+        match logic_graph(&super::studio::graphs_dir(), &x.name) {
+            Ok(Some(_)) => logic.push(x.name.clone()),
+            Ok(None) => {}
+            Err(e) => blockers.push(json!(e)),
+        }
+    }
+    Ok(json!({"name": w.name, "display": w.display, "includes": includes, "needs": needs, "logic": logic, "blockers": blockers, "remixOf": credit, "member": super::community::known_member()}))
 }
 
 #[derive(Deserialize, Default, Clone)]
@@ -203,6 +212,20 @@ pub fn build_package(dir: &Path, game: &str, lib: &Path, name: &str, req: &Weapo
         }
     }
     let shared = shared_list[0].clone();
+    // each weapon's logic graph (Game Mode Studio) travels with it, renamed for the namespace,
+    // with the files it names; the app that installs it builds it (nothing compiled is shared)
+    let mut logic: Vec<(String, Vec<u8>)> = Vec::new();
+    for (x, sx) in list.iter().zip(shared_list.iter()) {
+        if let Some(g) = logic_graph(&super::studio::graphs_dir(), &x.name)? {
+            let (lg, lf) = pack_logic(&g, &sx.name, &ns);
+            for f in lf {
+                if !files.contains(&f) {
+                    files.push(f);
+                }
+            }
+            logic.push((format!("logic/{}.graph.json", lg.mode.id), serde_json::to_vec_pretty(&lg).map_err(|e| e.to_string())?));
+        }
+    }
     let (pic, ext) = if req.preview.data.is_empty() { return Err("Add a preview picture (the 3D view).".into()) } else { decode_shot(&req.preview)? };
     let remix_of: Option<Credit> = super::communitylib::credits(lib).get(&credit_key(&w.name)).cloned();
     let item = Item {
@@ -252,6 +275,7 @@ pub fn build_package(dir: &Path, game: &str, lib: &Path, name: &str, req: &Weapo
         let hud = if hud.is_empty() { weapons::hud_txt(sx, None) } else { hud_with_sheet(&hud, sx) };
         entries.push((format!("sprites/weapon_lsw_{}.txt", sx.name), hud.into_bytes()));
     }
+    entries.extend(logic);
     let contents: Vec<String> = entries.iter().map(|e| e.0.clone()).collect();
     if let Some(why) = package_refusal(&item, &contents) {
         return Err(why);
@@ -401,6 +425,89 @@ pub fn install(game_dir: &Path, src: &Path, namespace: &str, mut note: Installed
     Ok(json!({"ok": true, "kind": "weapon", "types": types, "kept": kept, "message": msg}))
 }
 
+// ---- a weapon's logic graph (Game Mode Studio, docs/WEAPONS.md §7.5) ----------------------------
+
+/// The graph id a weapon's logic has (24 letters at most, like the UI's logicId).
+pub fn logic_id(name: &str) -> String {
+    let mut id = format!("lsw_{name}");
+    id.truncate(24);
+    id.trim_end_matches('_').to_string()
+}
+
+/// Your weapon `name`'s logic graph, when it has one (a graph `lsw_<name>` marked with it).
+/// Err when it has problems the Studio wouldn't build.
+pub fn logic_graph(graphs: &Path, name: &str) -> Result<Option<super::studio::graph::Graph>, String> {
+    let p = graphs.join(format!("{}.graph.json", logic_id(name)));
+    if !p.is_file() {
+        return Ok(None);
+    }
+    let text = crate::caps::read_text(&p, "weapon's logic graph", 2 << 20)?;
+    let g = super::studio::graph::parse(&text)?;
+    if g.mode.weapon != name {
+        return Ok(None);
+    }
+    if super::studio::graph::has_errors(&super::studio::graph::validate(&g)) {
+        return Err(format!("{name}'s logic graph has problems: fix them in Game Mode Studio first."));
+    }
+    Ok(Some(g))
+}
+
+/// A logic graph for its shared weapon: its id and weapon renamed, its weapon events filtered to
+/// it, its custom files moved under the namespace (path in the game, path in the package).
+pub fn pack_logic(g: &super::studio::graph::Graph, shared: &str, ns: &str) -> (super::studio::graph::Graph, Vec<(String, String)>) {
+    let mut out = g.clone();
+    out.mode.id = logic_id(shared);
+    out.mode.weapon = shared.to_string();
+    let mut files: Vec<(String, String)> = Vec::new();
+    for n in out.nodes.iter_mut() {
+        if n.kind.starts_with("wpn.on_") {
+            n.params.insert("name".into(), json!(shared));
+        }
+        for v in n.params.values_mut() {
+            let Some(t) = v.as_str().map(str::to_string) else { continue };
+            // (a game file a setting names: models/ and sprites/ as they are, a sound without sound/)
+            let (rel, snd) = if t.to_ascii_lowercase().ends_with(".wav") && !t.starts_with("sound/") { (format!("sound/{t}"), true) } else { (t.clone(), false) };
+            if !custom(&rel) {
+                continue;
+            }
+            let to = relocated(&rel, ns);
+            if !files.iter().any(|(_, x)| *x == to) {
+                files.push((rel.clone(), to.clone()));
+            }
+            *v = json!(if snd { to.trim_start_matches("sound/").to_string() } else { to });
+        }
+    }
+    (out, files)
+}
+
+/// Builds the logic graphs a weapon package carries (`logic/*.graph.json`), each only for a
+/// weapon `names` just installed, with the Studio's compiler on this computer, and keeps them in
+/// the library (`<lib>/<key>/`). Returns the weapons that have logic. A graph that isn't one of
+/// these weapons' logic, or won't build, stops the install.
+pub fn install_logic(st: &Shared, src: &Path, names: &[String], key: &str) -> Result<Vec<String>, String> {
+    let found: Vec<PathBuf> = crate::archive::walk(src).into_iter().filter(|p| p.to_string_lossy().to_ascii_lowercase().ends_with(".graph.json")).collect();
+    let mut done = Vec::new();
+    for p in found {
+        let text = crate::caps::read_text(&p, "weapon's logic graph", 2 << 20)?;
+        let g = super::studio::graph::parse(&text)?;
+        if g.mode.weapon.is_empty() || !names.contains(&g.mode.weapon) || g.mode.id != logic_id(&g.mode.weapon) {
+            return Err("Its logic graph isn't for one of its own weapons: it wasn't installed.".into());
+        }
+        if super::studio::graph::has_errors(&super::studio::graph::validate(&g)) {
+            return Err(format!("{}'s logic graph has problems the Studio won't build.", g.mode.weapon));
+        }
+        let r = super::studio::compile(st, g.clone(), false)?;
+        if r["ok"] != json!(true) {
+            return Err(format!("{}'s logic couldn't be built on this computer.", g.mode.weapon));
+        }
+        let dir = super::communitylib::lib_dir().join(key);
+        let _ = std::fs::create_dir_all(&dir);
+        crate::sys::write_atomic(&dir.join(format!("{}.graph.json", g.mode.id)), text.as_bytes()).map_err(|e| format!("Couldn't keep the logic graph ({e})."))?;
+        done.push(g.mode.weapon.clone());
+    }
+    Ok(done)
+}
+
 /// Takes an installed package's weapons (and the files only they wrote) off the game.
 pub fn uninstall(game_dir: &Path, id: &str) -> Result<(), String> {
     let users = used_by(game_dir, id);
@@ -494,6 +601,23 @@ pub fn remix(game_dir: &Path, lib: &Path, shared: &str, new_name: Option<&str>) 
     copy.name = name.clone();
     own.push(copy);
     let new = cp::join_blocks(&format!("{}; Remixed from {shared}\n", weapons::write(&user, &own)), &blocks);
+    // its logic graph (from the library) becomes yours too, for your copy
+    let lg = lib.join(&block).join(format!("{}.graph.json", logic_id(&shared)));
+    if let Ok(text) = crate::caps::read_text(&lg, "weapon's logic graph", 2 << 20) {
+        if let Ok(mut g) = super::studio::graph::parse(&text) {
+            g.mode.id = logic_id(&name);
+            g.mode.weapon = name.clone();
+            g.mode.uid = super::studio::graph::new_uid();
+            for n in g.nodes.iter_mut().filter(|n| n.kind.starts_with("wpn.on_")) {
+                n.params.insert("name".into(), json!(name));
+            }
+            let dest = super::studio::graphs_dir().join(format!("{}.graph.json", g.mode.id));
+            if !dest.exists() {
+                let _ = std::fs::create_dir_all(super::studio::graphs_dir());
+                crate::sys::write_atomic(&dest, serde_json::to_string_pretty(&g).unwrap_or_default().as_bytes()).map_err(|e| format!("Couldn't copy its logic graph ({e})."))?;
+            }
+        }
+    }
     super::weaponsend::write_ini(&game_dir.join(FILE_REL), &new, "Remix a shared weapon")?;
     let credit = super::communitylib::parse_key(&block)
         .map(|(model, gb)| {
@@ -662,6 +786,63 @@ mod tests {
         assert!(uninstall(&game, "mod-5").is_err());
         let _ = std::fs::remove_dir_all(&src);
         let _ = std::fs::remove_dir_all(&game);
+    }
+
+    #[test]
+    fn weapon_logic_is_only_a_weapons_and_only_its_own() {
+        use super::super::studio;
+        let game = tmp("logic");
+        let cfg = game.join("addons/amxmodx/configs");
+        std::fs::create_dir_all(cfg.join("gamemodes")).unwrap();
+        std::fs::create_dir_all(game.join("addons/amxmodx/plugins")).unwrap();
+        std::fs::write(cfg.join("gamemodes/modes.ini"), "classic  \"Classic\"  \"\"  \"\"  \"\"\n").unwrap();
+        studio::register_weapon_logic(&cfg, "disc", "uid-a", "lsw_disc", "studio_lsw_disc").unwrap();
+        // a rebuild is fine; another weapon, or another graph, with that id isn't
+        studio::register_weapon_logic(&cfg, "disc", "uid-a", "lsw_disc", "studio_lsw_disc").unwrap();
+        assert!(studio::register_weapon_logic(&cfg, "other", "uid-a", "lsw_disc", "studio_lsw_disc").is_err());
+        assert!(studio::register_weapon_logic(&cfg, "disc", "uid-b", "lsw_disc", "studio_lsw_disc").is_err());
+        // a mode's id is taken, and a weapon logic's id is taken for a mode
+        assert!(studio::register_weapon_logic(&cfg, "disc", "uid-a", "classic", "studio_classic").is_err());
+        let graphs = tmp("logicgraphs");
+        assert!(super::super::communitylib::mode_clash(&game, &graphs, &[], "lsw_disc", super::super::community::Model::Mod, 7).is_some());
+        assert_eq!(studio::weapon_logic_line(&game, "studio_lsw_disc"), Some(("disc".into(), "uid-a".into())));
+        // uninstall: only the line of that weapon and uid
+        std::fs::write(game.join("addons/amxmodx/plugins/studio_lsw_disc.amxx"), b"x").unwrap();
+        assert!(!studio::uninstall_weapon_logic(&game, "studio_lsw_disc", Some("other"), None).unwrap());
+        assert!(!studio::uninstall_weapon_logic(&game, "studio_lsw_disc", Some("disc"), Some("uid-b")).unwrap());
+        assert!(game.join("addons/amxmodx/plugins/studio_lsw_disc.amxx").is_file());
+        assert!(studio::uninstall_weapon_logic(&game, "studio_lsw_disc", Some("disc"), Some("uid-a")).unwrap());
+        assert!(!game.join("addons/amxmodx/plugins/studio_lsw_disc.amxx").exists());
+        assert!(studio::weapon_logic_line(&game, "studio_lsw_disc").is_none());
+        // a weapon's block coming off takes its logic along (weaponsend::drop_block)
+        studio::register_weapon_logic(&cfg, "gb5_disc", "u", "lsw_gb5_disc", "studio_lsw_gb5_disc").unwrap();
+        studio::uninstall_logic_of(&game, &["gb5_disc".to_string()]).unwrap();
+        assert!(studio::weapon_logic_line(&game, "studio_lsw_gb5_disc").is_none());
+        let _ = std::fs::remove_dir_all(&game);
+        let _ = std::fs::remove_dir_all(&graphs);
+    }
+
+    #[test]
+    fn a_mode_package_or_server_send_cant_be_weapon_logic() {
+        let src = tmp("modelogic");
+        std::fs::write(src.join("x.graph.json"), r#"{"schema":"loner-strike/graph","version":4,"mode":{"id":"lsw_x","name":"X","weapon":"x"},"nodes":[],"edges":[]}"#).unwrap();
+        let e = super::super::communitylib::mode_graph(&src).unwrap_err();
+        assert!(e.contains("weapon's logic"), "{e}");
+        let _ = std::fs::remove_dir_all(&src);
+    }
+
+    #[test]
+    fn logic_graphs_travel_renamed_with_their_files() {
+        let g = super::super::studio::graph::parse(
+            r#"{"schema":"loner-strike/graph","version":4,"mode":{"id":"lsw_disc","name":"Disc logic","weapon":"disc"},"nodes":[{"id":"n1","type":"wpn.on_hit","pos":{"x":0,"y":0},"params":{"name":"disc"}},{"id":"n2","type":"fx.sprite_at","pos":{"x":300,"y":0},"params":{"sprite":"sprites/mine/zap.spr"}}],"edges":[]}"#,
+        )
+        .unwrap();
+        let (p, files) = pack_logic(&g, "gb9_disc", "gb9");
+        assert_eq!((p.mode.id.as_str(), p.mode.weapon.as_str()), ("lsw_gb9_disc", "gb9_disc"));
+        assert_eq!(p.nodes[0].params["name"], json!("gb9_disc"));
+        assert_eq!(p.nodes[1].params["sprite"], json!("sprites/lsw/gb9/zap.spr"));
+        assert_eq!(files, vec![("sprites/mine/zap.spr".to_string(), "sprites/lsw/gb9/zap.spr".to_string())]);
+        assert_eq!(logic_id("a_very_long_weapon_name_xx"), "lsw_a_very_long_weapon_n");
     }
 
     #[test]

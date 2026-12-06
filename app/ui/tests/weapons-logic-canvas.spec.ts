@@ -26,6 +26,14 @@ test("weapon events on the Studio canvas", async ({ page }, info) => {
   await page.goto("/tools-dev.html?open=studio:lsw_chain");
   await expect(page.getByText("On Weapon Hit").first()).toBeVisible({ timeout: 20_000 });
   await expect(page.getByText("On Projectile Land").first()).toBeVisible();
+  // the details say it's a weapon's logic, without a mode's settings; no playtest
+  // (the details panel is folded away at 1024)
+  if (info.project.name === "large") {
+    await expect(page.getByRole("heading", { name: "This weapon's logic" })).toBeVisible();
+    await expect(page.getByText("Game settings")).toHaveCount(0);
+  }
+  await expect(page.getByTestId("studio-playtest")).toHaveCount(0);
+  await expect(page.getByTestId("studio-weapon-logic")).toBeVisible();
   await page.screenshot({ path: info.outputPath("weapons-logic-canvas.png") });
   expect(errors).toEqual([]);
 });

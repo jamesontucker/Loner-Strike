@@ -1453,6 +1453,25 @@ pub fn start_try(st: &Shared, model: Model, id: i64, asked: Option<i64>, confirm
         let (tmp, src) = fetch_unpacked(file, &s(&f["file"]), &note.md5, super::weaponkind::MAX_ZIP, false)?;
         // (named for the uploader the community list verified: never what the package says)
         let r = install_namespace(it.as_ref()).and_then(|ns| super::weaponkind::install(&game.dir, &src, &ns, note.clone()));
+        // its weapons' logic graphs, built here like a mode (a graph that won't build: the weapon
+        // comes off again, nothing half-installed)
+        let r = r.and_then(|mut v| {
+            let names: Vec<String> = v["types"].as_array().map(|a| a.iter().filter_map(|x| x.as_str().map(str::to_string)).collect()).unwrap_or_default();
+            match super::weaponkind::install_logic(st, &src, &names, &note.key()) {
+                Ok(logic) => {
+                    if !logic.is_empty() {
+                        let m = format!("{} Includes custom logic ({}), built on this computer.", v["message"].as_str().unwrap_or(""), logic.join(", "));
+                        v["message"] = json!(m);
+                        v["logic"] = json!(logic);
+                    }
+                    Ok(v)
+                }
+                Err(e) => {
+                    let _ = super::weaponkind::uninstall(&game.dir, &note.key());
+                    Err(e)
+                }
+            }
+        });
         let _ = std::fs::remove_dir_all(&tmp);
         return r;
     }

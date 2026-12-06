@@ -1113,6 +1113,7 @@
       "itHasMoreThanOne": "It has more than one Game Mode Studio graph; a mode package carries one.",
       "itsGraphCouldntBeRead": "Its graph couldn't be read.",
       "itsGraphIsTooBig": "Its graph is too big to be a graph.",
+      "modeIsWeaponLogic": "This graph is a weapon's logic, not a mode: it can only come with its weapon.",
       "modesGraphCouldntRead": "This mode's graph couldn't be read.",
       "newVersionCouldntInstalled": "The new version couldn't be installed ({{reason}}); you still have the one you had.",
       "noEarlierVersionGo": "There's no earlier version to go back to.",
@@ -1790,7 +1791,10 @@
       "underTestGameMode": "Under test the Game Mode Studio doesn't install into your real game. Point LS_TEST_GAME at a copy (a sim server) for that.",
       "variableIsntMode": "That variable isn't in the mode.",
       "versionIsntKeptAny": "That version isn't kept any more.",
-      "weaponLogicName": "A weapon's logic needs the weapon's name (small letters, digits and _)."
+      "weaponLogicClash": "A game mode already uses the id \\u{201c}{{id}}\\u{201d}: give this weapon's logic another.",
+      "weaponLogicName": "A weapon's logic needs the weapon's name (small letters, digits and _).",
+      "weaponLogicNotYours": "That weapon logic came with a shared weapon: remove the weapon in Community instead.",
+      "weaponLogicTaken": "Another weapon's logic already uses the id \\u{201c}{{id}}\\u{201d}."
     },
     "waypoints": {
       "thatFileIsTooSmall": "That file is too small to be a waypoint file.",
