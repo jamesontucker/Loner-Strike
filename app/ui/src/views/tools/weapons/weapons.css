@@ -1,0 +1,52 @@
+/* Weapon Studio: Creature Studio's look (creatures.css), with the weapon on show to the left of
+   its traits: list | preview | traits. */
+.ws-grid { display: grid; gap: 14px; grid-template-columns: minmax(190px, 230px) minmax(280px, 1fr) minmax(0, 1.15fr); align-items: start; }
+.ws-show { position: sticky; top: 8px; max-height: calc(100vh - 140px); overflow: auto; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.ws-traits { min-width: 0; }
+.ws-empty { grid-column: 2 / -1; }
+@media (max-width: 1180px) {
+  .ws-grid { grid-template-columns: minmax(180px, 220px) minmax(0, 1fr); }
+  .ws-traits { grid-column: 2; }
+  .ws-show { position: static; max-height: none; }
+}
+@media (max-width: 760px) {
+  .ws-grid { grid-template-columns: minmax(0, 1fr); }
+  .ws-traits { grid-column: 1; }
+}
+.ws-show h3 { margin: 0; }
+.ws-preview { display: grid; gap: 8px; }
+.ws-preview-view { aspect-ratio: 4 / 3; }
+.ws-form { border: 0; padding: 0; margin: 0; min-width: 0; }
+.ws-form:disabled .cs-ctl { opacity: 0.85; }
+.ws-range { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 8px; }
+.ws-range-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ws-range-head h4 { margin: 0; }
+.ws-target { width: 100%; max-height: 260px; background: var(--sunken); border-radius: 6px; }
+.ws-area { fill: rgba(127, 127, 127, 0.18); stroke: rgba(127, 127, 127, 0.45); stroke-width: 0.4; }
+.ws-area.ws-head { fill: rgba(220, 90, 60, 0.22); }
+.ws-area.ws-chest { fill: rgba(127, 127, 127, 0.26); }
+.ws-floor { stroke: rgba(127, 127, 127, 0.45); stroke-width: 0.5; }
+.ws-hit { fill: var(--signal); }
+.ws-miss { fill: none; stroke: var(--bone-dim); stroke-width: 0.5; }
+.ws-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.ws-stats div { display: grid; gap: 2px; }
+.ws-stats dt { font-size: 0.78em; color: var(--bone-dim); }
+.ws-stats dd { margin: 0; font-variant-numeric: tabular-nums; }
+.ws-sounds { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ws-chip { display: inline-flex; gap: 6px; align-items: center; padding: 2px 8px; border-radius: 999px; background: var(--panel-2); }
+.ws-sound-add { position: relative; display: inline-flex; gap: 6px; align-items: center; }
+.ws-sound-list { position: absolute; top: 100%; left: 0; z-index: 5; list-style: none; margin: 2px 0 0; padding: 4px; min-width: 260px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; max-height: 220px; overflow: auto; }
+.ws-sound-list .link { display: block; width: 100%; text-align: left; padding: 3px 4px; }
+.ws-hud-make { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+.ws-modes { display: grid; gap: 14px; grid-template-columns: minmax(160px, 220px) minmax(0, 1fr); align-items: start; }
+@media (max-width: 760px) { .ws-modes { grid-template-columns: minmax(0, 1fr); } }
+.ws-modes-main { display: grid; gap: 10px; min-width: 0; }
+.ws-modes-main h3 { margin: 0; }
+.ws-offers-wrap { overflow-x: auto; }
+.ws-offers { width: 100%; border-collapse: collapse; }
+.ws-offers td:first-child { min-width: 130px; }
+.ws-offers td:first-child .mono { display: block; font-size: 0.85em; }
+.ws-offers select { max-width: 150px; }
+.ws-offers th, .ws-offers td { text-align: left; padding: 6px 5px; border-bottom: 1px solid var(--line); }
+.ws-offers th { font-weight: 600; font-size: 0.85em; color: var(--bone-dim); }
+.ws-offers .cs-numbox { width: 78px; }

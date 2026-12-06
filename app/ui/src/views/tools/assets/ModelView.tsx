@@ -29,6 +29,8 @@ type Props = {
   /** Creature Studio: the entity's scale (pev->scale) and a kRenderFxGlowShell colour (rgb 0-255) with its renderamt */
   scale?: number;
   shell?: { color: [number, number, number]; amount: number } | null;
+  /** Weapon Studio: a new number plays the animation from its start again (test-fire shots) */
+  restart?: number;
 };
 
 export function ModelView(p: Props) {
@@ -100,7 +102,7 @@ function missingTexture() {
   return t;
 }
 
-function ModelMesh({ item, bundle, skin, body, anim, playing, wire, loop, speed, onEnded, shell }: Props) {
+function ModelMesh({ item, bundle, skin, body, anim, playing, wire, loop, speed, onEnded, shell, restart }: Props) {
   const invalidate = useThree((s) => s.invalidate);
   // the vertex data we move when animating (copies; the bundle stays as it came)
   const geometry = useMemo(() => {
@@ -187,6 +189,9 @@ function ModelMesh({ item, bundle, skin, body, anim, playing, wire, loop, speed,
     }
     invalidate();
   }, [anim, geometry, bundle, invalidate]);
+  useEffect(() => {
+    if (restart != null) clock.current = { t: 0, frame: -1 };
+  }, [restart]);
   // played once to the end, Play starts it over
   const loops = loop ?? anim?.loop ?? true;
   useEffect(() => {

@@ -14,7 +14,7 @@ export type ToolGroup = "Create" | "Map tools" | "Personalize" | "Watch & inspec
 export const TOOL_GROUPS: ToolGroup[] = ["Create", "Map tools", "Personalize", "Watch & inspect", "Share"];
 /** one line under each group's heading on the overview */
 export const TOOL_GROUP_BLURBS: Record<ToolGroup, string> = {
-  "Create": "Build your own maps, game modes, creatures and plugins.",
+  "Create": "Build your own maps, game modes, creatures, weapons and plugins.",
   "Map tools": "Get any map ready for bots and players: fix what's missing, teach the bots, name places, make its radar.",
   "Personalize": "Make the game yours: your crosshair and keys, who the bots are, your spray.",
   "Watch & inspect": "Look around maps, watch bot matches and demos, browse textures and models.",
@@ -27,6 +27,7 @@ export const TOOLS: ToolEntry[] = [
   { id: "editor", label: "Map editor", group: "Create", icon: "tool-editor", blurb: "Build your own maps with brushes, like Hammer, in one 3D view.", beta: true, load: () => import("./editor/MapEditor") },
   { id: "studio", label: "Game Mode Studio", group: "Create", icon: "tool-studio", blurb: "Make a game mode from nodes and wires, then playtest it with bots and watch it run.", beta: true, load: () => import("./studio/StudioPage") },
   { id: "creatures", label: "Creature Studio", group: "Create", icon: "tool-creatures", blurb: "Make the creatures that modes throw at you: zombies, aliens, turrets and bosses, with their waves.", beta: true, load: () => import("./creatures/Creatures") },
+  { id: "weapons", label: "Weapon Studio", group: "Create", icon: "tool-weapons", blurb: "Make your own guns from a stock one: models, sounds, damage, fire rate, spread and price. Bots buy and use them too.", beta: true, load: () => import("./weapons/Weapons") },
   { id: "plugins", label: "Plugin Studio", group: "Create", icon: "tool-plugins", blurb: "Write AMX Mod X plugins with suggestions and docs, then try them in your game in a click.", beta: true, load: () => import("./plugins/PluginStudio") },
   { id: "doctor", label: "Map doctor", group: "Map tools", icon: "tool-doctor", blurb: "Find a map's missing textures, models, sounds, download list or nav without playing it, and fix them.", load: () => import("./doctor/Doctor") },
   { id: "health", label: "Map simulator", group: "Map tools", icon: "tool-health", blurb: "Bots play a match on a map for a few minutes; a report shows where they fight, fall, get stuck or never go.", load: () => import("./health/HealthCheck") },

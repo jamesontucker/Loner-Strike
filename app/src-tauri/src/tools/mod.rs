@@ -40,6 +40,7 @@ pub mod requirements; // MCP: what a Studio mode plays on and needs
 pub mod playshots; // MCP: playtest screenshots for publishing a mode
 pub mod creatures;
 pub mod weapons;
+pub mod weaponsend;
 pub mod creaturepack;
 pub mod creaturesrv;
 pub mod creaturekind; // CP-kind: Community's creature kind
@@ -346,7 +347,8 @@ pub fn local_routes() -> Router<Shared> {
         .merge(requirements::routes()) // MCP
         .merge(playshots::routes()) // MCP
         .merge(creatures::routes())
-.merge(weapons::routes())
+        .merge(weapons::routes())
+        .merge(weaponsend::routes())
 }
 
 /// Builds everything the viewer needs for one map file, uncached (tests and the real-map

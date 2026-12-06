@@ -49,7 +49,7 @@ export function playSound(file: string) {
   void audio.play().catch(() => undefined);
 }
 
-export function ModelPicker({ value, onChange, report }: { value: string; onChange: (v: string) => void; report?: Checked["models"] }) {
+export function ModelPicker({ value, onChange, report, single, clearLabel, emptyLabel }: { value: string; onChange: (v: string) => void; report?: Checked["models"]; /** Weapon Studio: one model, no stand-in list; empty = the base's own (clearLabel) */ single?: boolean; clearLabel?: string; /** shown while it's empty (Weapon Studio: "the base's") */ emptyLabel?: string }) {
   const models = useQuery({ queryKey: ["tools", "creatures", "models"], queryFn: ({ signal }) => listModels(signal).then((r) => r.models), staleTime: 60_000 });
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
@@ -85,7 +85,7 @@ export function ModelPicker({ value, onChange, report }: { value: string; onChan
     <div className="cs-model" {...imp.dropProps}>
       <div className="cs-pop-anchor">
         <button type="button" className="btn cs-model-btn" aria-expanded={open} onClick={() => setOpen(!open)} title={tx("pickAnotherModel")}>
-          <code>{first.replace(/^models\//, "") || tx("noModel")}</code>
+          <code>{first.replace(/^models\//, "") || emptyLabel || tx("noModel")}</code>
           <span aria-hidden="true">▾</span>
         </button>
         <Popover open={open} onClose={() => setOpen(false)} label={tx("pickModel")}>
@@ -115,10 +115,18 @@ export function ModelPicker({ value, onChange, report }: { value: string; onChan
         </p>
       )}
       <CreditLine credit={credit} />
+      {single ? (
+        first && clearLabel ? (
+          <button type="button" className="link inline" onClick={() => onChange("")}>
+            {clearLabel}
+          </button>
+        ) : null
+      ) : (
       <label className="tl-check cs-check">
         <input type="checkbox" checked={standIn} disabled={!first || first === STAND_IN} title={!first ? tx("pickModelFirst") : first === STAND_IN ? tx("standModelAlready") : undefined} onChange={(e) => setStandIn(e.target.checked)} />
         {tx("standMissingHostageTinted")}
       </label>
+      )}
     </div>
   );
 }

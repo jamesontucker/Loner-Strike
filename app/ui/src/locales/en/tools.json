@@ -15,7 +15,7 @@
   "groups": {
     "create": {
       "label": "Create",
-      "blurb": "Build your own maps, game modes, creatures and plugins."
+      "blurb": "Build your own maps, game modes, creatures, weapons and plugins."
     },
     "mapTools": {
       "label": "Map tools",
@@ -70,6 +70,10 @@
     "studio": {
       "label": "Game Mode Studio",
       "blurb": "Make a game mode from nodes and wires, then playtest it with bots and watch it run."
+    },
+    "weapons": {
+      "label": "Weapon Studio",
+      "blurb": "Make your own guns from a stock one: models, sounds, damage, fire rate, spread and price. Bots buy and use them too."
     },
     "creatures": {
       "label": "Creature Studio",
