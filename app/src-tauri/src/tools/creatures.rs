@@ -1242,7 +1242,7 @@ pub fn check_with(types: &[Creature], installed: usize) -> Vec<Problem> {
             out.push(problem(at, "damage", Msg::new("creatures.check.noDamage", "It attacks but does no damage.").en(), false));
         }
         if t.aggression == 0.0 && t.flee_hp == 0.0 && t.attack == "none" {
-            out.push(problem(at, "aggression", Msg::new("creatures.check.wanders", "It never fights and never runs: it'll just wander about.").en(), false));
+            out.push(problem(at, "aggression", Msg::new("creatures.check.wanders", "It never fights and never runs away: it'll just wander about.").en(), false));
         }
         if t.detect_radius < 100.0 {
             out.push(problem(at, "detect_radius", Msg::new("creatures.check.detectClose", "It'll only notice someone almost touching it.").en(), false));

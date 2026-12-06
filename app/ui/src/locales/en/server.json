@@ -338,7 +338,7 @@
       "tooMany": "The game holds {{max}} types at most ({{builtin}} built in + {{yours}} of yours): remove {{over}}.",
       "tooManyInstalled": "The game holds {{max}} types at most ({{builtin}} built in, {{installed}} installed, {{yours}} of yours): remove {{over}}.",
       "walkFaster": "Walking is faster than running: the game walks it at its running speed.",
-      "wanders": "It never fights and never runs: it'll just wander about.",
+      "wanders": "It never fights and never runs away: it'll just wander about.",
       "waveLines": "100 lines at most.",
       "waveNoTypeAfter": "Wave {{from}} and after: there's no creature type called {{name}}.",
       "waveNoTypeOne": "Wave {{from}}: there's no creature type called {{name}}.",
