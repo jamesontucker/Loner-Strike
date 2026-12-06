@@ -4227,6 +4227,102 @@ public api_give(id, const name[])
 	return give_weapon(id, w) > 0 ? 1 : 0;
 }
 
+/* ---- bot orders naming a custom weapon (gm_botchat: "drop me a plasma", "buy me a plasma",
+   "buy plasma"): callfunc, no native needed ---- */
+
+/* is `word` (lower case, letters and digits) at a word's edges in `line` from i? */
+stock bool:word_at(const line[], i, const word[])
+{
+	new n = strlen(word);
+	if (!n || !equal(line[i], word, n))
+		return false;
+	if (i > 0 && (isalnum(line[i - 1]) || line[i - 1] == '_'))
+		return false;
+	return !isalnum(line[i + n]) && line[i + n] != '_';
+}
+
+stock bool:line_has(const line[], const word[])
+{
+	for (new i = 0; line[i]; i++)
+		if (word_at(line, i, word))
+			return true;
+	return false;
+}
+
+/* The custom weapon (not an item or a part) a chat line names, by its name ("plasma_rifle",
+   or "plasma rifle") or its shown name ("Plasma rifle"), longest first; -1 for none. `line` is
+   lower case (as gm_botchat reads lines). */
+public api_named(const line[])
+{
+	new best = -1, bestLen = 0;
+	for (new w = 0; w < g_n; w++)
+	{
+		if (g_part[w] || g_kind[w] == KIND_ITEM)
+			continue;
+		new cands[3][48];
+		copy(cands[0], charsmax(cands[]), g_name[w]);
+		copy(cands[1], charsmax(cands[]), g_name[w]);
+		replace_all(cands[1], charsmax(cands[]), "_", " ");
+		copy(cands[2], charsmax(cands[]), g_disp[w]);
+		strtolower(cands[2]);
+		for (new c = 0; c < 3; c++)
+		{
+			new n = strlen(cands[c]);
+			if (n >= 3 && n > bestLen && line_has(line, cands[c]))
+			{
+				best = w;
+				bestLen = n;
+			}
+		}
+	}
+	return best;
+}
+
+/* does `id` carry custom weapon w? */
+public api_has_w(id, w)
+	return (1 <= id <= MaxClients) && is_user_alive(id) && (0 <= w < g_n) && has_custom(id, w);
+
+/* `id` drops custom weapon w (it keeps its mark on the floor); 1 when it went */
+public api_drop_w(id, w)
+{
+	if (!api_has_w(id, w) || g_kind[w] == KIND_ITEM)
+		return 0;
+	new cls[24];
+	formatex(cls, charsmax(cls), "weapon_%s", BASES[g_base[w]][B_NAME]);
+	engclient_cmd(id, cls);
+	engclient_cmd(id, "drop", cls);
+	return !has_custom(id, w);
+}
+
+/* `id` buys custom weapon w for itself, as the menu would: 1 bought; else 0 with why in
+   `why` (money, zone, time, mode, team or no) */
+public api_buy_w(id, w, why[])
+{
+	why[0] = 0;
+	if (!(0 <= w < g_n) || !is_user_alive(id))
+		return copy(why, 15, "no") * 0;
+	new reason[32];
+	if (why_not(id, w, free_mode() ? 0 : g_price[w], reason, charsmax(reason)))
+	{
+		copy(why, 15, equal(reason, "LSW_NO_MONEY") ? "money" : equal(reason, "LSW_NO_BUYZONE") ? "zone" : equal(reason, "LSW_BUYTIME") ? "time"
+			: equal(reason, "LSW_OTHER_TEAM") ? "team" : equal(reason, "LSW_NOT_HERE") ? "mode" : "no");
+		return 0;
+	}
+	if (has_custom(id, w))
+		return copy(why, 15, "has") * 0;
+	return buy(id, w, true);
+}
+
+/* its shown name */
+public api_disp(w, out[])
+{
+	out[0] = 0;
+	if (!(0 <= w < g_n))
+		return 0;
+	copy(out, 47, g_disp[w]);
+	return 1;
+}
+
 public client_disconnected(id)
 {
 	if (1 <= id <= 32)

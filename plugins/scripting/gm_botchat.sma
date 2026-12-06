@@ -302,6 +302,10 @@ new g_ReqAct[33], g_ReqFor[33], g_ReqForUser[33], g_ReqArg[33], g_ReqTries[33], 
 // what a bot was asked: say the "ok" line when it takes, say "1 sec" / "cant rn" when it doesn't;
 // the first try or a later one; asked in freeze time, waiting for the round
 #define ITEM_KIT 99                         // a defuse kit (not a weapon: cs_get_user_defuse)
+// a custom weapon (Weapon Studio) in a request's arg: CUSTOM_W + its number in gm_customweapons
+// ("drop me a plasma", "buy me a plasma"); CUSTOM_SELF + it: "buy plasma" (for themselves)
+#define CUSTOM_W 100
+#define CUSTOM_SELF 200
 
 // gm_botchat_test 2: how each line was understood, printed on one line (the simulation reads it)
 // the banned-word filter (filter_init)
@@ -8323,6 +8327,10 @@ gun_price(csw)
 // round. Mostly nobody: one says so now and then
 Float:buyfor_heard(id, to, csw, Float:extra)
 {
+	if (csw >= CUSTOM_SELF)
+		return buy_custom_self(id, to, csw - CUSTOM_SELF, extra)
+	if (csw >= CUSTOM_W)
+		return buyfor_custom(id, to, csw - CUSTOM_W, extra)
 	new t = get_user_team(id)
 	if (teams_off() || (t != 1 && t != 2) || g_SteeredMode || !puppets_ok() || !is_user_alive(id))
 	{
@@ -8417,6 +8425,216 @@ Float:buyfor_heard(id, to, csw, Float:extra)
 	return 1.0
 }
 
+// ---- custom weapons (Weapon Studio) in orders: gm_customweapons knows them (callfunc) ----
+
+// The custom weapon a line names (its name or shown name), -1 for none or without gm_customweapons
+custom_named(const c[])
+{
+	if (callfunc_begin("api_named", "gm_customweapons.amxx") != 1)
+		return -1
+	callfunc_push_str(c)
+	return callfunc_end()
+}
+
+bool:custom_call2(const fn[], a, b)
+{
+	if (callfunc_begin(fn, "gm_customweapons.amxx") != 1)
+		return false
+	callfunc_push_int(a)
+	callfunc_push_int(b)
+	return callfunc_end() == 1
+}
+
+// gm_customweapons buys custom weapon w for bot b: 1, else 0 and why ("money", "zone", "time",
+// "mode", "team", "has", "no")
+custom_buy(b, w, why[16])
+{
+	why[0] = 0
+	if (callfunc_begin("api_buy_w", "gm_customweapons.amxx") != 1)
+	{
+		copy(why, 15, "mode")
+		return 0
+	}
+	callfunc_push_int(b)
+	callfunc_push_int(w)
+	callfunc_push_array(why, 16, true)
+	return callfunc_end()
+}
+
+// The answer for a custom weapon that couldn't be bought
+custom_no_key(const why[], out[], len)
+{
+	if (equal(why, "money"))
+		copy(out, len, "r_buyfor_broke")
+	else if (equal(why, "zone"))
+		copy(out, len, "r_buyfor_far")
+	else if (equal(why, "time"))
+		copy(out, len, "r_buyfor_late")
+	else if (equal(why, "mode") || equal(why, "team"))
+		copy(out, len, "r_req_mode")
+	else
+		copy(out, len, "r_buyfor_no")
+}
+
+// "drop me a plasma": the asked bot (or the nearest teammate bot carrying it) drops it if it's
+// near enough and wants to; else one says why (no such gun, too far, asker has one, won't)
+Float:drop_custom(id, to, w, Float:extra)
+{
+	new t = get_user_team(id)
+	if (to && (!is_user_connected(to) || get_user_team(to) != t || !can_answer(to, id)))
+		to = 0
+	new b = to
+	if (!b)
+	{
+		new Float:ho[3], Float:o[3], Float:best = 999999.0
+		if (is_user_alive(id))
+			pev(id, pev_origin, ho)
+		for (new i = 1; i <= MaxClients; i++)
+		{
+			if (i == id || !is_user_alive(i) || !is_user_bot(i) || get_user_team(i) != t || bot_afk(i) || !custom_call2("api_has_w", i, w))
+				continue
+			pev(i, pev_origin, o)
+			new Float:d = get_distance_f(ho, o)
+			if (d < best)
+			{
+				best = d
+				b = i
+			}
+		}
+	}
+	new sec[24]
+	if (custom_call2("api_has_w", id, w))
+		copy(sec, charsmax(sec), "drop_have")
+	else if (!b || !custom_call2("api_has_w", b, w))
+		copy(sec, charsmax(sec), "drop_nogun")
+	else if (far_apart(b, id, 900.0))
+		copy(sec, charsmax(sec), "drop_far")
+	else
+	{
+		new Float:p = to ? 0.85 : 0.6
+		if (trait(b, "warmth", "warm") || clanmates(b, id))
+			p += 0.1
+		if (obey_always())
+			p = 1.0
+		if (grudge(b, id))
+			p = 0.0
+		if (random_float(0.0, 1.0) < p && custom_call2("api_drop_w", b, w))
+		{
+			trace_bot(b)
+			trace_add(g_TrDecision, charsmax(g_TrDecision), "dropped a custom weapon")
+			if (!g_WasBusy[b] && random_float(0.0, 1.0) < say_yes_odds(0.7, to != 0))
+				answer_soon(b, "drop_give", id, true, extra + random_float(0.2, 0.8))
+			return 1.5
+		}
+		copy(sec, charsmax(sec), "drop_no")
+	}
+	new who = b ? b : talker_mate(id)
+	trace_add(g_TrDecision, charsmax(g_TrDecision), sec)
+	if (who && is_user_connected(who) && !g_WasBusy[who] && random_float(0.0, 1.0) < say_no_odds(to ? 0.85 : 0.4, to != 0 || g_Direct))
+		answer_soon(who, sec, id, true, extra + random_float(0.4, 1.2))
+	return 1.5
+}
+
+// "buy me a plasma": in buy time, a teammate bot in the buy zone with the money (the one asked
+// first) buys it and drops it for them; else one says why
+Float:buyfor_custom(id, to, w, Float:extra)
+{
+	new t = get_user_team(id)
+	if (teams_off() || (t != 1 && t != 2) || !is_user_alive(id))
+		return -1.0
+	if (custom_call2("api_has_w", id, w))
+	{
+		new b = to ? to : talker_mate(id)
+		if (b && is_user_connected(b))
+			answer_soon(b, "drop_have", id, true, extra + random_float(0.4, 1.0))
+		return 1.0
+	}
+	new list[33], n = 0
+	if (to && is_user_alive(to) && is_user_bot(to) && get_user_team(to) == t)
+		list[n++] = to
+	for (new i = 1; i <= MaxClients && n < 32; i++)
+		if (i != to && i != id && is_user_alive(i) && is_user_bot(i) && get_user_team(i) == t && !bot_afk(i))
+			list[n++] = i
+	new why[16], first[16]
+	for (new i = 0; i < n; i++)
+	{
+		new b = list[i]
+		new Float:p = (b == to ? 0.8 : 0.3)
+		if (obey_always())
+			p = 1.0
+		if (grudge(b, id) || random_float(0.0, 1.0) >= p)
+			continue
+		if (custom_buy(b, w, why))
+		{
+			// (bought: dropped where it stands, at spawn with them in buy time)
+			custom_call2("api_drop_w", b, w)
+			g_BuyForRound[id] = g_Round
+			trace_bot(b)
+			trace_add(g_TrDecision, charsmax(g_TrDecision), "bought a custom weapon")
+			answer_soon(b, "r_buyfor_ok", id, true, extra + random_float(0.3, 1.0))
+			return 2.0
+		}
+		if (!first[0])
+			copy(first, charsmax(first), why)
+	}
+	new b = to ? to : talker_mate(id)
+	if (b && is_user_connected(b) && !g_WasBusy[b] && random_float(0.0, 1.0) < say_no_odds(to ? 0.85 : 0.4, to != 0 || g_Direct))
+	{
+		new sec[24]
+		custom_no_key(first[0] ? first : "no", sec, charsmax(sec))
+		answer_soon(b, sec, id, true, extra + random_float(0.5, 1.5))
+	}
+	trace_add(g_TrDecision, charsmax(g_TrDecision), "nobody bought it")
+	return 1.0
+}
+
+// "buy plasma", "everyone buy plasma", "Kevin buy plasma": the one asked, or up to 3 teammate
+// bots, buy it for themselves (each as the menu would: the money, the zone, the time, the mode)
+Float:buy_custom_self(id, to, w, Float:extra)
+{
+	new t = get_user_team(id)
+	if (teams_off() || (t != 1 && t != 2))
+		return -1.0
+	new done = 0, asked = 0, why[16], first[16]
+	for (new i = 1; i <= MaxClients && done < 3; i++)
+	{
+		new b = to ? to : i
+		if (!is_user_alive(b) || !is_user_bot(b) || get_user_team(b) != t || bot_afk(b) || grudge(b, id))
+		{
+			if (to)
+				break
+			continue
+		}
+		asked++
+		if (to || obey_always() || random_float(0.0, 1.0) < 0.7)
+		{
+			if (custom_buy(b, w, why))
+			{
+				done++
+				trace_bot(b)
+				if (done == 1)
+					answer_soon(b, "r_req_ok", id, true, extra + random_float(0.3, 1.0))
+			}
+			else if (!first[0])
+				copy(first, charsmax(first), why)
+		}
+		if (to)
+			break
+	}
+	trace_add(g_TrDecision, charsmax(g_TrDecision), done ? "bought custom weapons" : "nobody bought it")
+	if (!done && asked)
+	{
+		new b = to ? to : talker_mate(id)
+		if (b && is_user_connected(b) && !g_WasBusy[b])
+		{
+			new sec[24]
+			custom_no_key(first[0] ? first : "no", sec, charsmax(sec))
+			answer_soon(b, sec, id, true, extra + random_float(0.5, 1.5))
+		}
+	}
+	return done ? 2.0 : 1.0
+}
+
 // Has a primary gun (a rifle, smg, shotgun, sniper or the para)
 bool:user_has_primary(id)
 {
@@ -8496,6 +8714,8 @@ public task_fake_rotate(const data[], tid)
 // such gun, too far, already has one, buy time's over, or just won't (at Chatty nearly always)
 Float:drop_heard(id, to, want, bool:typed, Float:extra)
 {
+	if (want >= CUSTOM_W)
+		return drop_custom(id, to, want - CUSTOM_W, extra)
 	new t = get_user_team(id)
 	if (to && (!is_user_connected(to) || get_user_team(to) != t || !can_answer(to, id)))
 		to = 0
@@ -8914,7 +9134,9 @@ clause_intent(id, const c[], &arg, place[], plen)
 	if (word_in(c, "drop") && !bomb && !word_in(c, "dropped") && !word_in(c, "drop down") && !word_in(c, "drop to")
 		&& !word_in(c, "drop off") && (lead_word(c, "drop") || any_in(c, DROPS, sizeof DROPS)))
 	{
-		arg = gun_asked(c)
+		// (a custom weapon by its name first: "drop me a plasma shotgun" isn't the shotgun)
+		new cw = custom_named(c)
+		arg = cw >= 0 ? CUSTOM_W + cw : gun_asked(c)
 		return I_DROP
 	}
 	static const KYS[][] = { "kys", "kill yourself", "kill your self", "suicide", "go die", "just die" }
@@ -8925,6 +9147,21 @@ clause_intent(id, const c[], &arg, place[], plen)
 	// "someone buy me an awp", "can u buy me an ak"
 	static const BUYME[][] = { "buy me", "buy for me", "someone buy", "anyone buy", "can you buy", "could you buy", "please buy",
 		"pls buy", "buy one for me", "get me an", "get me a" }
+	// a custom weapon: "buy me a plasma" (for them), "buy plasma", "everyone buy plasma" (for themselves)
+	{
+		new cw = custom_named(c)
+		if (cw >= 0 && any_in(c, BUYME, sizeof BUYME))
+		{
+			arg = CUSTOM_W + cw
+			return I_BUYFOR
+		}
+		static const BUYSELF[][] = { "buy a", "buy an", "buy the", "everyone buy", "all buy", "you buy", "go buy", "lets buy", "buy some" }
+		if (cw >= 0 && !q && (lead_word(c, "buy") || any_in(c, BUYSELF, sizeof BUYSELF)))
+		{
+			arg = CUSTOM_SELF + cw
+			return I_BUYFOR
+		}
+	}
 	// (grenades aren't bought for others: "buy me a flash" falls through to asking for a flash)
 	if (any_in(c, BUYME, sizeof BUYME) && (arg = gun_asked(c)) != 0 && arg != ITEM_KIT
 		&& arg != CSW_FLASHBANG && arg != CSW_SMOKEGRENADE && arg != CSW_HEGRENADE)
