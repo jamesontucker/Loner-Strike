@@ -1,5 +1,6 @@
-// The final check's Studio half (docs/notes/FinalCheck.md): the Studio on the biggest graph it opens,
-// 400 nodes (graph.rs MAX_NODES): the round's every-node graphs side by side, cut to the cap
+// The final check's Studio half (docs/notes/FinalCheck.md): the Studio on a 400-node graph (the cap
+// when this was written; it's 2000 now, graph.rs MAX_NODES, and studio-cap-perf.spec.ts measures 1000
+// and 2000): the round's every-node graphs side by side, cut to 400
 // (scripts/finalcheck/graphs/big.graph.json, a version 3 graph so it also goes through the migration). Open, pan, drag a node, drag a wire, connect one,
 // undo; frame times printed as FINAL-PERF {...}. Run in WebKit (the app's engine):
 //   LS_WEBKIT_ALL=1 npx playwright test studio-final-perf --project webkit
