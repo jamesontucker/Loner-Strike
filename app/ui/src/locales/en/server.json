@@ -1223,7 +1223,7 @@
       "nameEachEventGraph": "Give each event graph a name (up to 30 letters, digits, spaces or plain punctuation).",
       "nameEachFunction": "Give each Function its own name (up to 30 letters, digits, spaces or plain punctuation): “{{name}}”.",
       "nameEachMacro": "Give each Macro its own name (up to 30 letters, digits, spaces or plain punctuation): “{{name}}”.",
-      "nameEachMember": "Name each input, output and field of {{what}} “{{name}}” (up to 30 letters, digits, spaces or plain punctuation).",
+      "nameEachMember": "{{what}} “{{name}}”: name each input, output and field (up to 30 letters, digits, spaces or plain punctuation).",
       "nameEachStruct": "Give each struct a name (up to 30 letters, digits, spaces or plain punctuation).",
       "nameEachTimeline": "Give each Timeline a name (up to 30 letters, digits, spaces or plain punctuation).",
       "nameEachTrack": "Give each track of “{{name}}” a name.",

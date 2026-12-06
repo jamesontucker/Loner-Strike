@@ -1736,7 +1736,7 @@ fn check_members(g: &Graph, what: &str, owner: &str, ms: &[Member], exec_ok: boo
             p.push(Problem::err(None, Msg::new("studio.check.memberBadId", "{{what}} “{{name}}” has a bad or repeated input, output or field id.").arg("what", what).arg("name", short(owner)).en()));
         }
         if m.name.trim().is_empty() || !valid_label(&m.name, 30) {
-            p.push(Problem::err(None, Msg::new("studio.check.nameEachMember", "Name each input, output and field of {{what}} “{{name}}” (up to 30 letters, digits, spaces or plain punctuation).").arg("what", what).arg("name", short(owner)).en()));
+            p.push(Problem::err(None, Msg::new("studio.check.nameEachMember", "{{what}} “{{name}}”: name each input, output and field (up to 30 letters, digits, spaces or plain punctuation).").arg("what", what).arg("name", short(owner)).en()));
         }
         if !(type_ok(g, &m.ty) || (exec_ok && m.ty == "exec")) {
             p.push(Problem::err(None, Msg::new("studio.check.memberTypeUnknown", "{{what}} “{{name}}”: “{{member}}” has a type this app doesn't know.").arg("what", what).arg("name", short(owner)).arg("member", short(&m.name)).en()));
