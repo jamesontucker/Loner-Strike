@@ -247,6 +247,11 @@ export const graphSchema = z.object({
     .optional(),
   markers: z.array(markerSchema).max(32).optional(),
   mapKit: mapKitSchema.optional(),
+  /** the custom weapons (Weapon Studio) it offers: <mode>.weapons.ini (tools/weapons.rs Offer) */
+  weapons: z
+    .array(z.object({ weapon: z.string().regex(/^[a-z0-9_]{1,24}$/), price: z.number().int().min(0).max(16000).nullable(), team: z.enum(["any", "t", "ct"]).nullable(), give: z.enum(["buy", "spawn", "off"]) }))
+    .max(32)
+    .optional(),
 });
 
 export type Graph = z.infer<typeof graphSchema>;

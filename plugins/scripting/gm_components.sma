@@ -9670,6 +9670,10 @@ stock give_thing(id, const item[])
 	new csw = get_weaponid(w);
 	if (!csw)
 	{
+		/* a custom weapon (Weapon Studio): "lsw:<name>" or its bare name */
+		new cw = custom_weapon_give(id, item);
+		if (cw >= 0)
+			return cw;
 		log_amx("Unknown item ^"%s^"", item);
 		return 0;
 	}
@@ -9685,6 +9689,25 @@ stock give_thing(id, const item[])
 		cs_set_user_bpammo(id, csw, max(cs_get_user_bpammo(id, csw), w3_found_reserve(csw))); /* W3 */
 	emit_sound(id, CHAN_ITEM, "items/gunpickup2.wav", 1.0, ATTN_NORM, 0, PITCH_NORM);
 	return 1;
+}
+
+/* gm_customweapons gives its weapon by name (1 given, 0 refused, -1 no such weapon or plugin) */
+stock custom_weapon_give(id, const item[])
+{
+	new name[32];
+	copy(name, charsmax(name), item);
+	if (equali(item, "lsw:", 4))
+		copy(name, charsmax(name), item[4]);
+	if (callfunc_begin("api_give", "gm_customweapons.amxx") != 1)
+		return -1;
+	callfunc_push_int(id);
+	callfunc_push_str(name, false);
+	new r = callfunc_end();
+	if (r < 0)
+		return -1;
+	if (r > 0)
+		emit_sound(id, CHAN_ITEM, "items/gunpickup2.wav", 1.0, ATTN_NORM, 0, PITCH_NORM);
+	return r;
 }
 
 stock Float:entity_max_health(id)

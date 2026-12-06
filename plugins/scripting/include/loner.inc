@@ -319,7 +319,8 @@ stock bool:ls_alive(id)
  * Gives a weapon with spare ammo.
  *
  * @param id        The player
- * @param weapon    "weapon_ak47", or just "ak47"
+ * @param weapon    "weapon_ak47", or just "ak47"; a custom weapon (Weapon Studio) by its name
+ *                  ("plasma_rifle" or "lsw:plasma_rifle")
  * @param ammo      Spare bullets (not counting the loaded magazine); -1 leaves the default
  * @return          The weapon's entity, or 0 if it couldn't be given
  */
@@ -332,8 +333,21 @@ stock ls_give_weapon(id, const weapon[], ammo = -1)
 		copy(name, charsmax(name), weapon);
 	else
 		formatex(name, charsmax(name), "weapon_%s", weapon);
-	new ent = give_item(id, name);
 	new csw = get_weaponid(name);
+	/* not a stock weapon: a custom one (Weapon Studio, gm_customweapons) by its name */
+	if (csw <= 0)
+	{
+		if (callfunc_begin("api_give", "gm_customweapons.amxx") != 1)
+			return 0;
+		new custom[32];
+		copy(custom, charsmax(custom), weapon);
+		if (equal(custom, "lsw:", 4))
+			copy(custom, charsmax(custom), weapon[4]);
+		callfunc_push_int(id);
+		callfunc_push_str(custom, false);
+		return callfunc_end() > 0 ? 1 : 0;
+	}
+	new ent = give_item(id, name);
 	if (ent > 0 && csw > 0 && ammo >= 0 && csw != CSW_KNIFE)
 		cs_set_user_bpammo(id, csw, ammo);
 	return ent > 0 ? ent : 0;

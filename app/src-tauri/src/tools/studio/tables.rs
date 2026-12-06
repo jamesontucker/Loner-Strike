@@ -153,6 +153,8 @@ fn cell_problem(c: &Column, v: &Value, enums: &[(String, usize)]) -> Option<Stri
         "bool" => v.as_bool().map(|_| None).unwrap_or(Some("yes or no goes here.".into())),
         "weapon" => match v.as_str() {
             Some(w) if WEAPONS.contains(&w) => None,
+            // a custom weapon (Weapon Studio): lsw:<name>
+            Some(w) if w.strip_prefix("lsw:").is_some_and(crate::tools::weapons::valid_name) => None,
             _ => Some("a weapon name (ak47, deagle, knife...) goes here.".into()),
         },
         // assets (X-fx): a file of the column's kind, or empty (none)

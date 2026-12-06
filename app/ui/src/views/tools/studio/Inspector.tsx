@@ -20,6 +20,7 @@ import { askDelete } from "./DeleteDialog";
 import { useFreshFocus } from "./freshFocus";
 import { splitList, tr, Trans } from "../../../i18n";
 import { CreaturePicker } from "../common/CreaturePicker"; // shared creatures (CP-ui)
+import { WeaponPicker, useCustomWeapons } from "../common/WeaponPicker"; // Weapon Studio
 import { AssetField, assetKindOf } from "../common/AssetField"; // T1fix: asset pickers
 import { AssetDefaultField } from "./AssetDefaultField"; // assets (X-fx)
 import { ModelPointPicker } from "./ModelPointPicker"; // Y: Get Bone / Attachment Position
@@ -200,6 +201,8 @@ function ParamField({ p, value, vars, nodeVar, nodes, onChange, graph, node }: {
     );
   }
   if (p.kind === "bone" || p.kind === "attachment") return <ModelPointPicker kind={p.kind} model={String(node.params.model ?? "models/player.mdl")} value={value as string | number} onChange={onChange} />;
+  // Weapon Studio: a weapon choice also lists this game's custom weapons (lsw:<name>)
+  if (p.kind === "choice" && p.choices?.some(([k]) => k === "ak47")) return <WeaponPicker label={p.label} value={String(value)} stock={p.choices} onChange={onChange} />;
   if (p.kind === "choice")
     return (
       <select className="st-field" value={String(value)} onChange={(e) => onChange(e.target.value)}>
@@ -247,6 +250,64 @@ function ParamField({ p, value, vars, nodeVar, nodes, onChange, graph, node }: {
   }
   if (p.kind === "varvalue") return nodeVar ? <ValueField type={nodeVar.type} value={value === "" ? undefined : value} onChange={onChange} graph={graph} /> : <em className="st-muted">{tr("studio:inspector.pickAVariableFirst")}</em>;
   return <TextField value={String(value)} max={p.max ?? 100} allowed={LABEL_CHARS} onChange={onChange} />;
+}
+
+type Offer = { weapon: string; price: number | null; team: string | null; give: string };
+
+/** The custom weapons (Weapon Studio) the mode offers: written to <mode>.weapons.ini on install. */
+function ModeWeapons() {
+  const graph = useStudio((s) => s.graph)!;
+  const edit = useStudio((s) => s.edit);
+  const custom = useCustomWeapons();
+  const list: Offer[] = (graph as { weapons?: Offer[] }).weapons ?? [];
+  const put = (next: Offer[]) => edit((g) => ({ ...g, weapons: next }) as typeof g);
+  const free = custom.filter((c) => !list.some((o) => o.weapon === c.name));
+  return (
+    <>
+      <h4 className="st-side-sub">{tr("studio:inspector.weapons.title")}</h4>
+      <p className="st-side-help">{list.length ? tr("studio:inspector.weapons.help") : tr("studio:inspector.weapons.none")}</p>
+      <ul className="st-vars-list">
+        {list.map((o, k) => {
+          const set = (patch: Partial<Offer>) => put(list.map((x, j) => (j === k ? { ...x, ...patch } : x)));
+          const shown = custom.find((c) => c.name === o.weapon)?.display ?? o.weapon;
+          return (
+            <li key={o.weapon} className="st-var">
+              <strong>{shown}</strong>
+              <div className="st-var-row">
+                <select className="st-field" value={o.give} aria-label={tr("studio:inspector.weapons.how", { name: shown })} onChange={(e) => set({ give: e.target.value })}>
+                  <option value="buy">{tr("studio:inspector.weapons.buy")}</option>
+                  <option value="spawn">{tr("studio:inspector.weapons.spawn")}</option>
+                  <option value="off">{tr("studio:inspector.weapons.off")}</option>
+                </select>
+                <input className="st-field st-field-num" type="number" min={0} max={16000} step={50} placeholder={tr("studio:inspector.weapons.ownPrice")} aria-label={tr("studio:inspector.weapons.price", { name: shown })} value={o.price ?? ""} onChange={(e) => set({ price: e.target.value === "" ? null : Math.max(0, Math.min(16000, Math.round(Number(e.target.value)))) })} />
+                <select className="st-field" value={o.team ?? ""} aria-label={tr("studio:inspector.weapons.side", { name: shown })} onChange={(e) => set({ team: e.target.value || null })}>
+                  <option value="">{tr("studio:inspector.weapons.ownSide")}</option>
+                  <option value="any">{tr("studio:inspector.weapons.both")}</option>
+                  <option value="t">{tr("studio:inspector.weapons.t")}</option>
+                  <option value="ct">{tr("studio:inspector.weapons.ct")}</option>
+                </select>
+              </div>
+              <button type="button" className="btn small" onClick={() => put(list.filter((_, j) => j !== k))}>
+                {tr("studio:inspector.remove")}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      {free.length > 0 ? (
+        <select className="st-field" value="" aria-label={tr("studio:inspector.weapons.add")} onChange={(e) => e.target.value && put([...list, { weapon: e.target.value, price: null, team: null, give: "buy" }])}>
+          <option value="">{tr("studio:inspector.weapons.add")}</option>
+          {free.map((c) => (
+            <option key={c.name} value={c.name}>
+              {c.display || c.name}
+            </option>
+          ))}
+        </select>
+      ) : (
+        !custom.length && <p className="st-side-help">{tr("studio:inspector.weapons.makeFirst")}</p>
+      )}
+    </>
+  );
 }
 
 /** The game settings the mode's cfg sets (each map, after base.cfg): Set Setting's choices. */
@@ -894,6 +955,7 @@ export function Inspector() {
         </div>
       </div>
       <ModeSettings />
+      <ModeWeapons />
       <h4 className="st-side-sub">{tr("studio:inspector.requirements")}</h4>
       <Requirements id={graph.mode.id} />
       <p className="st-side-help st-keys">

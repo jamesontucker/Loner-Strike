@@ -1998,6 +1998,6 @@ public api_give(id, const name[])
 {
 	new w = find_weapon(name);
 	if (w < 0)
-		return 0;
-	return give_weapon(id, w) > 0;
+		return -1;
+	return give_weapon(id, w) > 0 ? 1 : 0;
 }

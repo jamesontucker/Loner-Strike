@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { create } from "zustand";
 import { Sheet, useConfirm } from "../../../ui";
 import { useStudio } from "./store";
+import { WeaponPicker } from "../common/WeaponPicker"; // Weapon Studio
 import { COLUMN_TYPES, LIMITS, WEAPONS, addColumn, blank, importCsv, readCell, refusedCsv, type RefusedRow, removeColumn, removeTable, retypeColumn, tableProblems, toCsv, updateTable, type Cell, type DataTable, type TableColumn } from "./tables";
 import { LABEL_CHARS, isAssetType } from "./schema";
 import { AssetDefaultField } from "./AssetDefaultField"; // assets (X-fx)
@@ -19,14 +20,7 @@ function CellField({ col, value, onChange, label }: { col: TableColumn; value: C
   const graph = useStudio((s) => s.graph);
   if (col.type === "bool")
     return <input type="checkbox" aria-label={label} checked={value === true} onChange={(e) => onChange(e.target.checked)} />;
-  if (col.type === "weapon")
-    return (
-      <select className="st-field" aria-label={label} value={String(value)} onChange={(e) => onChange(e.target.value)}>
-        {WEAPONS.map((w) => (
-          <option key={w}>{w}</option>
-        ))}
-      </select>
-    );
+  if (col.type === "weapon") return <WeaponPicker label={label} value={String(value)} stock={WEAPONS.map((w) => [w, w])} onChange={onChange} />;
   // assets (X-fx): the file picker with its preview
   if (isAssetType(col.type)) return <AssetDefaultField kind={col.type} value={String(value)} label={label} onChange={onChange} />;
   if (col.type.startsWith("enum:")) {

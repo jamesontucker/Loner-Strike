@@ -2929,6 +2929,8 @@ pub fn check_param(def: &ParamDef, v: &Value) -> Result<(), String> {
         },
         "choice" => match v.as_str() {
             Some(s) if def.choices.iter().any(|(k, _)| k == s) => Ok(()),
+            // a weapon choice also takes a custom weapon (Weapon Studio): lsw:<name>
+            Some(s) if def.choices.iter().any(|(k, _)| k == "ak47") && s.strip_prefix("lsw:").is_some_and(crate::tools::weapons::valid_name) => Ok(()),
             _ => Err(crate::i18n::Msg::new("tools.studio.graph.pickOneChoices", "Pick one of the choices for {{label}}.").arg("label", &def.label).en()),
         },
         "number" => match v.as_f64() {

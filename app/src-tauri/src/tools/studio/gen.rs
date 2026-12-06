@@ -2352,7 +2352,7 @@ fn node_code(gen: &Gen, id: &str, o: &mut Out) {
             // a weapon's name wired in (a data table's, say): only a real weapon is given
             let wired = v.data_source(id, "weapon").is_some();
             // (a custom weapon from Weapon Studio is picked by its name: not on the stock list)
-            let custom = n.params.get("weapon").and_then(Value::as_str).filter(|w| crate::tools::weapons::valid_name(w) && !def.param("weapon").is_some_and(|p| p.choices.iter().any(|(k, _)| k == w)));
+            let custom = n.params.get("weapon").and_then(Value::as_str).filter(|w| w.strip_prefix("lsw:").is_some_and(crate::tools::weapons::valid_name));
             let w = if wired { inp("weapon", "text") } else if let Some(c) = custom { pawn_str(c) } else { pawn_str(gen.choice(n, def, "weapon")) };
             let ammo = if v.data_source(id, "ammo").is_some() { format!("clamp(floatround({}), 0, 250)", inp("ammo", "number")) } else { (gen.num(n, def, "ammo").round() as i64).to_string() };
             let give = if wired { format!("lsg_give_named({p}, {w}, {ammo})") } else { format!("ls_give_weapon({p}, {w}, {ammo})") };

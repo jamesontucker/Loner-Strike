@@ -596,5 +596,10 @@
     "checking": "Checking…"
   },
   "hintFacingAny": "any",
-  "hintButtonNearest": "nearest"
+  "hintButtonNearest": "nearest",
+  "weaponPicker": {
+    "stock": "Stock weapons",
+    "yours": "Your weapons (Weapon Studio)",
+    "missing": "{{name}} (not in this game)"
+  }
 }
