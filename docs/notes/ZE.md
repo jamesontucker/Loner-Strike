@@ -1295,3 +1295,12 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   - moon: 1/10 combined, 2/12 base.
 - Rebased onto `d10f9dd` (ls-guns), 30-minute glacial check: 4/10 (A) and 3/10 (B).
 - Pushed: origin/ls-24 `c0b9218` (fast-forward). Mario waits for the next Ubuntu window.
+
+## Round 53: mario, the last round (not merged)
+
+- 75 min each, both runs complete: v193 (A) 0/10, ls30 `c0b9218` (B) 0/11. Not merged.
+- v193 put mended ladders into the path search, stopped shootable breakables counting as shut gates, and set the
+  fragile-floor cost to 60000. The route command then planned the teleport way, but in play no human got to the upper
+  west walkways, the teleports' landing or the far side: 55% of human trace rows were in the pit under the bridge.
+  Why play differs from the planned route wasn't found.
+- ls30: blackmesa 1/33, moon 1/13. ZE tuning stops here.
