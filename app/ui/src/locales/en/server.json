@@ -1789,7 +1789,8 @@
       "theresNoMapKit": "There's no map kit for that mode.",
       "underTestGameMode": "Under test the Game Mode Studio doesn't install into your real game. Point LS_TEST_GAME at a copy (a sim server) for that.",
       "variableIsntMode": "That variable isn't in the mode.",
-      "versionIsntKeptAny": "That version isn't kept any more."
+      "versionIsntKeptAny": "That version isn't kept any more.",
+      "weaponLogicName": "A weapon's logic needs the weapon's name (small letters, digits and _)."
     },
     "waypoints": {
       "thatFileIsTooSmall": "That file is too small to be a waypoint file.",

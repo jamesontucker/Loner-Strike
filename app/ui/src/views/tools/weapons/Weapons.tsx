@@ -16,6 +16,7 @@ import { useToolCrumbs } from "../common/shell";
 import { checkWeapons, giveInGame, liveStatus, plain, saveWeapons, weaponStatus, type Checked, type Problem, type Status, type Weapon } from "./weaponsApi";
 import { WeaponForm } from "./WeaponForm";
 import { LayerForm } from "./LayerForm";
+import { LogicGraph } from "./LogicGraph";
 import { remixWeapon } from "../community/communityApi";
 import { ModesTab } from "./ModesTab";
 import { SendWeapons } from "./SendWeapons";
@@ -297,6 +298,7 @@ export default function Weapons() {
                     {tryWhy && tryWhy !== liveText && <p className="cs-note">{tryWhy}</p>}
                   </div>
                 )}
+                {!installed && <LogicGraph name={shown.name} display={shown.display || shown.name} saved={!!st.weapons.some((x) => x.name === shown.name)} />}
               </section>
               <section className="panel cs-main ws-traits" aria-label={tx("traits")}>
                 {installed && (

@@ -216,6 +216,8 @@ new Float:g_roundStart;
 
 new g_sprTrail, g_sprExplode, g_decal;
 new g_fwFire, g_fwKill, g_fwBuy, g_fwEvent, g_fwItem, g_hudSync;
+/* one forward a trigger for Game Mode Studio's weapon events (lsw_ev_<trigger>), equip, item */
+new g_fwEv[TRG_COUNT], g_fwEvEquip, g_fwEvItem;
 new g_cDebug, g_cDefault, g_cAnywhere, g_cNoDefault, g_cFree;
 new g_msgWeaponList;
 new bool:g_brain;
@@ -342,6 +344,14 @@ public plugin_init()
 	/* every trigger (fire, alt fire, hit, projectile events...): a weapon's logic graph hears it here */
 	g_fwEvent = CreateMultiForward("lsw_on_event", ET_IGNORE, FP_CELL, FP_CELL, FP_CELL, FP_CELL, FP_CELL, FP_ARRAY, FP_ARRAY);
 	g_fwItem = CreateMultiForward("lsw_on_item", ET_IGNORE, FP_CELL, FP_CELL, FP_CELL);
+	for (new t = 0; t < TRG_COUNT; t++)
+	{
+		new fn[32];
+		formatex(fn, charsmax(fn), "lsw_ev_%s", TRG_WORDS[t]);
+		g_fwEv[t] = CreateMultiForward(fn, ET_IGNORE, FP_STRING, FP_CELL, FP_CELL, FP_CELL, FP_CELL, FP_ARRAY, FP_ARRAY, FP_FLOAT);
+	}
+	g_fwEvEquip = CreateMultiForward("lsw_ev_equip", ET_IGNORE, FP_STRING, FP_CELL, FP_CELL, FP_CELL, FP_CELL, FP_ARRAY, FP_ARRAY, FP_FLOAT);
+	g_fwEvItem = CreateMultiForward("lsw_ev_item", ET_IGNORE, FP_STRING, FP_CELL, FP_CELL, FP_CELL, FP_CELL, FP_ARRAY, FP_ARRAY, FP_FLOAT);
 
 	load_offer();
 }
@@ -1299,6 +1309,13 @@ stock dress(id, ent, w)
 	if (g_pmodel[w][0])
 		set_pev(id, pev_weaponmodel2, g_pmodel[w]);
 	send_anim(id, base_anim(ent, g_base[w], B_DRAW));
+	/* (Game Mode Studio's On Weapon Equip) */
+	if (g_fwEvEquip > 0)
+	{
+		new r, Float:o[3], Float:none[3];
+		pev(id, pev_origin, o);
+		ExecuteForward(g_fwEvEquip, r, g_name[w], w, id, 0, ent, PrepareArray(_:o, 3), PrepareArray(_:none, 3), 0.0);
+	}
 }
 
 public ham_deploy_post(ent)
@@ -1965,13 +1982,16 @@ stock trigger(w, t, owner, target, ent, const Float:pos[3], const Float:normal[3
 			ran += run_behavior(w, t, g_bh[i][k], ctx);
 		g_ctxW = was;
 	}
+	new r, Float:p[3], Float:nn[3];
+	p = pos;
+	nn = normal;
 	if (g_fwEvent > 0)
-	{
-		new r, Float:p[3], Float:nn[3];
-		p = pos;
-		nn = normal;
 		ExecuteForward(g_fwEvent, r, w, t, owner, target, ent, PrepareArray(_:p, 3), PrepareArray(_:nn, 3));
-	}
+	/* Game Mode Studio's weapon events: items' pickup and use go to lsw_ev_item (target: used) */
+	if (t == TRG_USE || t == TRG_PICKUP)
+		ExecuteForward(g_fwEvItem, r, g_name[w], w, owner, t == TRG_USE, ent, PrepareArray(_:p, 3), PrepareArray(_:nn, 3), dmg);
+	else if (g_fwEv[t] > 0)
+		ExecuteForward(g_fwEv[t], r, g_name[w], w, owner, target, ent, PrepareArray(_:p, 3), PrepareArray(_:nn, 3), dmg);
 	return ran;
 }
 
@@ -3103,6 +3123,12 @@ public ham_reload(ent)
 	set_pdata_float(ent, m_flTimeWeaponIdle, g_reload[w] + 0.5, XW);
 	set_pdata_float(ent, m_flNextPrimaryAttack, g_reload[w], XW);
 	send_anim(id, base_anim(ent, b, B_RELOAD));
+	if (g_fwEv[TRG_RELOAD] > 0)
+	{
+		new r, Float:o[3], Float:none[3];
+		pev(id, pev_origin, o);
+		ExecuteForward(g_fwEv[TRG_RELOAD], r, g_name[w], w, id, 0, 0, PrepareArray(_:o, 3), PrepareArray(_:none, 3), 0.0);
+	}
 	if (g_sndReload[w][0])
 		emit_sound(id, CHAN_ITEM, g_sndReload[w], VOL_NORM, ATTN_NORM, 0, PITCH_NORM);
 	/* the player's own reload animation */

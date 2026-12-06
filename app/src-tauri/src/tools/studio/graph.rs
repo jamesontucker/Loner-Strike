@@ -748,6 +748,11 @@ pub struct ModeInfo {
     /// the Set Setting node
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub settings: Vec<Setting>,
+    /// a weapon's logic graph (Weapon Studio): the custom weapon it belongs to. It isn't a mode:
+    /// its plugin always loads with the weapons (configs/plugins-lsw-logic.ini), and its weapon
+    /// events (On Weapon Fire...) are that weapon's
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub weapon: String,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize, PartialEq)]

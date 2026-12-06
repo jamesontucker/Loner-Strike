@@ -66,6 +66,15 @@ test("the creative layer: effects with pictures, physics, behaviors, items", asy
   await expect(page.locator('[data-section="behaviors"]').getByRole("tab", { name: /^Fire/ })).toHaveCount(0);
   await page.locator('[data-section="item"]').scrollIntoViewIfNeeded();
   await page.screenshot({ path: info.outputPath("weapons-item.png"), fullPage: false });
+  // a weapon's logic graph: made on Game Mode Studio's canvas, marked with the weapon
+  let made: Record<string, unknown> | null = null;
+  await page.route("**/api/tools/studio/graph/lsw_chain", (r) => (r.request().method() === "POST" ? ((made = r.request().postDataJSON()), json(r, { ok: true })) : r.fulfill({ status: 404, body: "{}" })));
+  await page.getByText("chain", { exact: true }).first().click();
+  await page.getByRole("button", { name: "Open logic graph" }).click();
+  await expect.poll(() => made).not.toBeNull();
+  const g = (made as unknown as { graph: { mode: { weapon: string; id: string }; nodes: { type: string; params: { name: string } }[] } }).graph;
+  expect(g.mode).toMatchObject({ id: "lsw_chain", weapon: "chain" });
+  expect(g.nodes[0]).toMatchObject({ type: "wpn.on_fire", params: { name: "chain" } });
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(wide).toBeLessThanOrEqual(1);
   expect(errors).toEqual([]);

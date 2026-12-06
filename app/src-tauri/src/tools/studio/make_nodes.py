@@ -1422,6 +1422,25 @@ for t, first in [("ent.spawn_prop", ["solid", "As Solid says (a 32-unit box)"]),
         d["help"] += (" Collision: " + first[1] + "," if t == "ent.spawn_prop" else " Collision (a model class: cycler_sprite, cycler): " + first[1] + ",") + COLL_HELP
         d["keywords"] = (d.get("keywords", "") + " collision solid box clip block walk through").strip()
 # ==== end assets (X-fx) ====
+# ==== Weapon Studio: weapon events (gm_customweapons' lsw_ev_* forwards; docs/WEAPONS.md §7.5) ====
+# Any graph can use them (a mode reacting to a custom weapon); a weapon's own logic graph is one
+# with Weapon set (Mode panel), always loaded with the weapons. Weapon name empty: every custom weapon.
+wev = dict(event=True)
+_wname = prm("name", "Weapon name", "name", "")
+_wcat = "Weapons"
+node("wpn.on_fire", "On Weapon Fire", _wcat, "Runs when a custom weapon (Weapon Studio) fires a shot: the shooter, the weapon's name, and where the shot leaves and goes. Leave the weapon name empty for any.", outputs=[E(), P("player","player","Shooter"), P("weapon","text","Weapon"), P("pos","vector","Muzzle"), P("dir","vector","Aim")], params=[_wname], keywords="weapon gun shoot fire custom shot", **wev)
+node("wpn.on_alt_fire", "On Alt Fire", _wcat, "Runs when a custom weapon's alt fire (the right button) is used: where the holder aims and who's there.", outputs=[E(), P("player","player","Player"), P("weapon","text","Weapon"), P("pos","vector","Aim position"), P("target","entity","Aimed at")], params=[_wname], keywords="weapon alt secondary right button custom", **wev)
+node("wpn.on_hit", "On Weapon Hit", _wcat, "Runs when a custom weapon's bullet, projectile or chain hits a player or anything that takes damage.", outputs=[E(), P("player","player","Shooter"), P("weapon","text","Weapon"), P("victim","entity","Hit"), P("pos","vector","Hit position"), P("damage","number","Damage")], params=[_wname], keywords="weapon hit damage custom bullet", **wev)
+node("wpn.on_proj_land", "On Projectile Land", _wcat, "Runs when a custom weapon's projectile goes off (impact, fuse, remote): where, the surface's normal, and what it hit.", outputs=[E(), P("player","player","Owner"), P("weapon","text","Weapon"), P("proj","entity","Projectile"), P("pos","vector","Position"), P("normal","vector","Normal"), P("hit","entity","Hit")], params=[_wname], keywords="weapon projectile land impact explode custom", **wev)
+node("wpn.on_proj_touch", "On Projectile Touch", _wcat, "Runs when a custom weapon's projectile touches a player (before it goes off, sticks or passes through).", outputs=[E(), P("player","player","Owner"), P("weapon","text","Weapon"), P("proj","entity","Projectile"), P("victim","entity","Touched"), P("pos","vector","Position")], params=[_wname], keywords="weapon projectile touch hit player custom", **wev)
+node("wpn.on_proj_bounce", "On Projectile Bounce", _wcat, "Runs each time a custom weapon's projectile bounces (or a bullet ricochets).", outputs=[E(), P("player","player","Owner"), P("weapon","text","Weapon"), P("proj","entity","Projectile"), P("pos","vector","Position"), P("normal","vector","Normal")], params=[_wname], keywords="weapon projectile bounce ricochet custom", **wev)
+node("wpn.on_reload", "On Weapon Reload", _wcat, "Runs when a custom weapon starts reloading, or its reload key is pressed (with reload behaviors).", outputs=[E(), P("player","player","Player"), P("weapon","text","Weapon")], params=[_wname], keywords="weapon reload custom", **wev)
+node("wpn.on_equip", "On Weapon Equip", _wcat, "Runs when a player takes a custom weapon out.", outputs=[E(), P("player","player","Player"), P("weapon","text","Weapon")], params=[_wname], keywords="weapon equip deploy draw switch custom", **wev)
+node("wpn.on_kill", "On Weapon Kill", _wcat, "Runs when a custom weapon kills: the killer, the victim and where they fell.", outputs=[E(), P("player","player","Killer"), P("weapon","text","Weapon"), P("victim","player","Victim"), P("pos","vector","Position")], params=[_wname], keywords="weapon kill frag custom", **wev)
+node("wpn.on_item", "On Item Used", _wcat, "Runs when a Weapon Studio item is picked up (touch items) or used from the pocket (carried items).", outputs=[E(), P("player","player","Player"), P("weapon","text","Item"), P("used","bool","Used from the pocket")], params=[_wname], keywords="item power-up pickup use medkit custom", **wev)
+if _wcat not in data["categories"]:
+    data["categories"].insert(data["categories"].index("Projectiles") + 1, _wcat)
+# ==== end Weapon Studio ====
 json.dump(data, open(sys.argv[1], "w"), indent=1, ensure_ascii=False)
 print(len(nodes), "nodes")
 # the node help (X2's node_help.py), remade with the registry

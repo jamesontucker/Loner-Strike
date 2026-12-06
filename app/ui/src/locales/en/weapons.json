@@ -720,5 +720,13 @@
       "keep": "Keeps the running one"
     }
   },
-  "partTag": "Part (a split's child)"
+  "partTag": "Part (a split's child)",
+  "logic": {
+    "title": "Logic graph (optional)",
+    "note": "Most weapons need only settings and behaviors. For anything else, give it a logic graph on Game Mode Studio's canvas: On Weapon Fire, On Weapon Hit, On Projectile Land and the other weapon events, with every Studio node. Compiled there, it runs in every mode with this weapon.",
+    "open": "Open logic graph",
+    "opening": "Opening…",
+    "saveFirst": "Save the weapon first.",
+    "graphName": "{{name}} logic"
+  }
 }

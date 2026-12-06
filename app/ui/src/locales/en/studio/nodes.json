@@ -19901,6 +19901,326 @@
           }
         }
       }
+    },
+    "wpn~on_fire": {
+      "title": "On Weapon Fire",
+      "help": "Runs when a custom weapon (Weapon Studio) fires a shot: the shooter, the weapon's name, and where the shot leaves and goes. Leave the weapon name empty for any.",
+      "example": "On Weapon Fire prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Shooter",
+          "help": "Shooter: a player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        },
+        "pos": {
+          "label": "Muzzle",
+          "help": "Muzzle: a position or direction (X, Y, Z)."
+        },
+        "dir": {
+          "label": "Aim",
+          "help": "Aim: a position or direction (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Weapon name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
+    },
+    "wpn~on_alt_fire": {
+      "title": "On Alt Fire",
+      "help": "Runs when a custom weapon's alt fire (the right button) is used: where the holder aims and who's there.",
+      "example": "On Alt Fire prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        },
+        "pos": {
+          "label": "Aim position",
+          "help": "Aim position: a position or direction (X, Y, Z)."
+        },
+        "target": {
+          "label": "Aimed at",
+          "help": "Aimed at: an entity (a thing in the map)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Weapon name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
+    },
+    "wpn~on_hit": {
+      "title": "On Weapon Hit",
+      "help": "Runs when a custom weapon's bullet, projectile or chain hits a player or anything that takes damage.",
+      "example": "On Weapon Hit prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Shooter",
+          "help": "Shooter: a player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        },
+        "victim": {
+          "label": "Hit",
+          "help": "Hit: an entity (a thing in the map)."
+        },
+        "pos": {
+          "label": "Hit position",
+          "help": "Hit position: a position or direction (X, Y, Z)."
+        },
+        "damage": {
+          "label": "Damage",
+          "help": "Damage: a number."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Weapon name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_land": {
+      "title": "On Projectile Land",
+      "help": "Runs when a custom weapon's projectile goes off (impact, fuse, remote): where, the surface's normal, and what it hit.",
+      "example": "On Projectile Land prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Owner",
+          "help": "Owner: a player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        },
+        "proj": {
+          "label": "Projectile",
+          "help": "Projectile: an entity (a thing in the map)."
+        },
+        "pos": {
+          "label": "Position",
+          "help": "The position."
+        },
+        "normal": {
+          "label": "Normal",
+          "help": "Normal: a position or direction (X, Y, Z)."
+        },
+        "hit": {
+          "label": "Hit",
+          "help": "Hit: an entity (a thing in the map)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Weapon name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_touch": {
+      "title": "On Projectile Touch",
+      "help": "Runs when a custom weapon's projectile touches a player (before it goes off, sticks or passes through).",
+      "example": "On Projectile Touch prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Owner",
+          "help": "Owner: a player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        },
+        "proj": {
+          "label": "Projectile",
+          "help": "Projectile: an entity (a thing in the map)."
+        },
+        "victim": {
+          "label": "Touched",
+          "help": "Touched: an entity (a thing in the map)."
+        },
+        "pos": {
+          "label": "Position",
+          "help": "The position."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Weapon name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_bounce": {
+      "title": "On Projectile Bounce",
+      "help": "Runs each time a custom weapon's projectile bounces (or a bullet ricochets).",
+      "example": "On Projectile Bounce prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Owner",
+          "help": "Owner: a player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        },
+        "proj": {
+          "label": "Projectile",
+          "help": "Projectile: an entity (a thing in the map)."
+        },
+        "pos": {
+          "label": "Position",
+          "help": "The position."
+        },
+        "normal": {
+          "label": "Normal",
+          "help": "Normal: a position or direction (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Weapon name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
+    },
+    "wpn~on_reload": {
+      "title": "On Weapon Reload",
+      "help": "Runs when a custom weapon starts reloading, or its reload key is pressed (with reload behaviors).",
+      "example": "On Weapon Reload prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Weapon name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
+    },
+    "wpn~on_equip": {
+      "title": "On Weapon Equip",
+      "help": "Runs when a player takes a custom weapon out.",
+      "example": "On Weapon Equip prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Weapon name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
+    },
+    "wpn~on_kill": {
+      "title": "On Weapon Kill",
+      "help": "Runs when a custom weapon kills: the killer, the victim and where they fell.",
+      "example": "On Weapon Kill prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Killer",
+          "help": "Killer: a player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        },
+        "victim": {
+          "label": "Victim",
+          "help": "Victim: a player."
+        },
+        "pos": {
+          "label": "Position",
+          "help": "The position."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Weapon name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
+    },
+    "wpn~on_item": {
+      "title": "On Item Used",
+      "help": "Runs when a Weapon Studio item is picked up (touch items) or used from the pocket (carried items).",
+      "example": "On Item Used prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player."
+        },
+        "weapon": {
+          "label": "Item",
+          "help": "Item: text."
+        },
+        "used": {
+          "label": "Used from the pocket",
+          "help": "Used from the pocket: yes or no."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Weapon name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
     }
   }
 }

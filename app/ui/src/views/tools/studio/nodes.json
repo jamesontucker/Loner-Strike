@@ -31850,6 +31850,446 @@
    ],
    "keywords": "decal spray mark scorch blood bullet hole kind constant",
    "pure": true
+  },
+  {
+   "type": "wpn.on_fire",
+   "title": "On Weapon Fire",
+   "category": "Weapons",
+   "help": "Runs when a custom weapon (Weapon Studio) fires a shot: the shooter, the weapon's name, and where the shot leaves and goes. Leave the weapon name empty for any.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Shooter"
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Weapon"
+    },
+    {
+     "id": "pos",
+     "type": "vector",
+     "label": "Muzzle"
+    },
+    {
+     "id": "dir",
+     "type": "vector",
+     "label": "Aim"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Weapon name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "weapon gun shoot fire custom shot",
+   "event": true
+  },
+  {
+   "type": "wpn.on_alt_fire",
+   "title": "On Alt Fire",
+   "category": "Weapons",
+   "help": "Runs when a custom weapon's alt fire (the right button) is used: where the holder aims and who's there.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player"
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Weapon"
+    },
+    {
+     "id": "pos",
+     "type": "vector",
+     "label": "Aim position"
+    },
+    {
+     "id": "target",
+     "type": "entity",
+     "label": "Aimed at"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Weapon name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "weapon alt secondary right button custom",
+   "event": true
+  },
+  {
+   "type": "wpn.on_hit",
+   "title": "On Weapon Hit",
+   "category": "Weapons",
+   "help": "Runs when a custom weapon's bullet, projectile or chain hits a player or anything that takes damage.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Shooter"
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Weapon"
+    },
+    {
+     "id": "victim",
+     "type": "entity",
+     "label": "Hit"
+    },
+    {
+     "id": "pos",
+     "type": "vector",
+     "label": "Hit position"
+    },
+    {
+     "id": "damage",
+     "type": "number",
+     "label": "Damage"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Weapon name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "weapon hit damage custom bullet",
+   "event": true
+  },
+  {
+   "type": "wpn.on_proj_land",
+   "title": "On Projectile Land",
+   "category": "Weapons",
+   "help": "Runs when a custom weapon's projectile goes off (impact, fuse, remote): where, the surface's normal, and what it hit.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Owner"
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Weapon"
+    },
+    {
+     "id": "proj",
+     "type": "entity",
+     "label": "Projectile"
+    },
+    {
+     "id": "pos",
+     "type": "vector",
+     "label": "Position"
+    },
+    {
+     "id": "normal",
+     "type": "vector",
+     "label": "Normal"
+    },
+    {
+     "id": "hit",
+     "type": "entity",
+     "label": "Hit"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Weapon name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "weapon projectile land impact explode custom",
+   "event": true
+  },
+  {
+   "type": "wpn.on_proj_touch",
+   "title": "On Projectile Touch",
+   "category": "Weapons",
+   "help": "Runs when a custom weapon's projectile touches a player (before it goes off, sticks or passes through).",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Owner"
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Weapon"
+    },
+    {
+     "id": "proj",
+     "type": "entity",
+     "label": "Projectile"
+    },
+    {
+     "id": "victim",
+     "type": "entity",
+     "label": "Touched"
+    },
+    {
+     "id": "pos",
+     "type": "vector",
+     "label": "Position"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Weapon name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "weapon projectile touch hit player custom",
+   "event": true
+  },
+  {
+   "type": "wpn.on_proj_bounce",
+   "title": "On Projectile Bounce",
+   "category": "Weapons",
+   "help": "Runs each time a custom weapon's projectile bounces (or a bullet ricochets).",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Owner"
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Weapon"
+    },
+    {
+     "id": "proj",
+     "type": "entity",
+     "label": "Projectile"
+    },
+    {
+     "id": "pos",
+     "type": "vector",
+     "label": "Position"
+    },
+    {
+     "id": "normal",
+     "type": "vector",
+     "label": "Normal"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Weapon name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "weapon projectile bounce ricochet custom",
+   "event": true
+  },
+  {
+   "type": "wpn.on_reload",
+   "title": "On Weapon Reload",
+   "category": "Weapons",
+   "help": "Runs when a custom weapon starts reloading, or its reload key is pressed (with reload behaviors).",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player"
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Weapon"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Weapon name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "weapon reload custom",
+   "event": true
+  },
+  {
+   "type": "wpn.on_equip",
+   "title": "On Weapon Equip",
+   "category": "Weapons",
+   "help": "Runs when a player takes a custom weapon out.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player"
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Weapon"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Weapon name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "weapon equip deploy draw switch custom",
+   "event": true
+  },
+  {
+   "type": "wpn.on_kill",
+   "title": "On Weapon Kill",
+   "category": "Weapons",
+   "help": "Runs when a custom weapon kills: the killer, the victim and where they fell.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Killer"
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Weapon"
+    },
+    {
+     "id": "victim",
+     "type": "player",
+     "label": "Victim"
+    },
+    {
+     "id": "pos",
+     "type": "vector",
+     "label": "Position"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Weapon name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "weapon kill frag custom",
+   "event": true
+  },
+  {
+   "type": "wpn.on_item",
+   "title": "On Item Used",
+   "category": "Weapons",
+   "help": "Runs when a Weapon Studio item is picked up (touch items) or used from the pocket (carried items).",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player"
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Item"
+    },
+    {
+     "id": "used",
+     "type": "bool",
+     "label": "Used from the pocket"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Weapon name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "item power-up pickup use medkit custom",
+   "event": true
   }
  ]
 }

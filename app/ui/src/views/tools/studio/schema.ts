@@ -180,6 +180,8 @@ export const graphSchema = z.object({
     description: label(60).default(""),
     /** game settings for the mode's cfg (Set Setting's choices; the app checks them) */
     settings: z.array(z.object({ cvar: z.string().regex(/^[a-z_][a-z0-9_]{1,31}$/), value: z.number().finite().min(0).max(100000) })).max(32).optional(),
+    /** a weapon's logic graph (Weapon Studio): the custom weapon it belongs to; not a mode */
+    weapon: z.string().regex(/^[a-z0-9_]{1,24}$/).optional(),
   }),
   variables: z.array(variableSchema).max(64).default([]),
   nodes: z.array(nodeSchema).max(MAX_NODES).default([]),
