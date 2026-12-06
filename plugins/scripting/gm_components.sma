@@ -33,6 +33,7 @@
 #include <cstrike>
 #include <fun>
 #include <engine> /* W1: lookup_sequence (the downed pose) */
+#include <ls_classes> /* classes= keys, ls_class_changer (gm_classes, by callfunc) */
 
 #pragma semicolon 1
 
@@ -57,6 +58,7 @@ enum
 	K_CLASS, K_MEETING, K_CRATE,
 	K_PERK, K_BENCH, K_BOX, K_PICKUP, K_SHOP, /* W1 */
 	K_NPC, K_INTERACT, /* T1fix */
+	K_CHANGER, /* Class Studio */
 	K_COUNT
 };
 
@@ -68,7 +70,8 @@ new const KIND_NAME[K_COUNT][] =
 	"ls_barricade", "ls_wave_spawner", "ls_extraction_zone", "ls_checkpoint", "ls_moving_platform",
 	"ls_player_class", "ls_meeting_point", "ls_supply_crate",
 	"ls_perk_machine", "ls_upgrade_bench", "ls_mystery_box", "ls_pickup", "ls_shop", /* W1 */
-	"ls_npc", "ls_interactable" /* T1fix */
+	"ls_npc", "ls_interactable", /* T1fix */
+	"ls_class_changer" /* Class Studio */
 };
 
 /* where a component came from */
@@ -259,6 +262,8 @@ new g_ntables;
 
 /* ---- misc ---- */
 new Float:g_now;
+/* Class Studio: gm_classes runs (classes= keys and class changers mean something) */
+new bool:g_lsc, Float:g_classSaid[33];
 new Float:g_roundStart;
 new Float:g_nextSec;
 new bool:g_ready;
@@ -557,6 +562,7 @@ public plugin_init()
 
 public plugin_cfg()
 {
+	g_lsc = lsc_running();
 	g_brain = get_cvar_pointer("ls_mode_ver") != 0;
 	g_lsBot = get_cvar_pointer("bot_ls_fight") != 0;
 	g_now = get_gametime();
@@ -2659,7 +2665,7 @@ stock tick_spawner(s)
 		/* (a bot's path can end a little short of a gun by a wall or on a ledge) */
 		if (d > (g_bot[p] ? 96.0 : 40.0) || dz < -16.0 || dz > 96.0)
 			continue;
-		if (!can_take(p, g_item[s]))
+		if (!can_take(p, g_item[s]) || !class_ok(s, p))
 			continue;
 		new ret;
 		ExecuteForward(g_fwWeaponTaken, ret, g_ent[s], p, g_item[s]);
@@ -11735,11 +11741,12 @@ stock up_comp_init(s)
 		if (!trapUse)
 			return;
 	}
-	else if (k != K_PERK && k != K_BENCH && k != K_BOX && k != K_PICKUP)
+	else if (k != K_PERK && k != K_BENCH && k != K_BOX && k != K_PICKUP && k != K_CHANGER)
 		return;
 	new def[40];
 	switch (k)
 	{
+		case K_CHANGER: copy(def, charsmax(def), "models/w_kevlar.mdl");
 		case K_PERK: copy(def, charsmax(def), "models/w_medkit.mdl");
 		case K_BENCH: copy(def, charsmax(def), "models/w_assault.mdl");
 		case K_TRAP: copy(def, charsmax(def), "models/w_battery.mdl");
@@ -12088,6 +12095,12 @@ public up_prethink(id)
 	g_bot[id] = bot;
 	pev(id, pev_origin, g_porg[id]);
 	g_pteam[id] = get_user_team(id);
+	/* a class changer within 64 units: the class menu (gm_classes leaves bots out) */
+	if (changer_use(id))
+	{
+		g_upUseNext[id] = now + 0.5;
+		return FMRES_IGNORED;
+	}
 	new s = up_near(id);
 	if (s < 0)
 	{
@@ -12160,6 +12173,83 @@ stock bool:keeper_wins(id, s)
 	return fk >= fb - 0.05;
 }
 
+/* ---- Class Studio: classes= on a spawner or pickup, the class changer ---- */
+
+/* the shown names of the classes in a classes= list, "Scout, Tank" */
+stock class_names(const only[], out[], len)
+{
+	out[0] = 0;
+	new rest[160], w[32];
+	copy(rest, charsmax(rest), only);
+	while (rest[0])
+	{
+		argbreak(rest, w, charsmax(w), rest, charsmax(rest));
+		if (!w[0])
+			break;
+		new c = lsc_find(w), name[32], disp[32];
+		if (c < 0 || !lsc_class(c, name, disp))
+			copy(disp, charsmax(disp), w);
+		format(out, len, "%s%s%s", out, out[0] ? ", " : "", disp);
+	}
+}
+
+/* classes=: only players of those classes take it; others are told (once in a while). Without
+   gm_classes the key means nothing */
+stock bool:class_ok(s, p)
+{
+	if (!g_lsc)
+		return true;
+	new only[160];
+	if (!ks(s, "classes", only, charsmax(only)))
+		return true;
+	if (lsc_in(p, only))
+		return true;
+	if (!g_bot[p] && g_now - g_classSaid[p] >= 2.0)
+	{
+		g_classSaid[p] = g_now;
+		new shown[160];
+		class_names(only, shown, charsmax(shown));
+		client_print(p, print_center, "%L", p, "CP_CLASS_ONLY", shown);
+	}
+	return false;
+}
+
+stock bool:changer_near(id, s)
+{
+	if (!g_ent[s] || !g_on[s] || g_kind[s] != K_CHANGER || (g_team[s] && g_pteam[id] != g_team[s]))
+		return false;
+	new Float:o[3];
+	pev(g_ent[s], pev_origin, o);
+	return get_distance_f(g_porg[id], o) <= 64.0;
+}
+
+/* USE by a class changer: gm_classes' menu, its classes= choices only, applied at once */
+stock bool:changer_use(id)
+{
+	for (new s = 0; s < g_nslots; s++)
+	{
+		if (!changer_near(id, s))
+			continue;
+		if (!g_lsc)
+		{
+			client_print(id, print_center, "%L", id, "CP_CLASS_NONE");
+			return true;
+		}
+		new only[160];
+		ks(s, "classes", only, charsmax(only));
+		lsc_menu(id, only);
+		return true;
+	}
+	return false;
+}
+
+stock changer_hint(s)
+{
+	for (new p = 1; p <= MaxClients; p++)
+		if (g_alive[p] && !g_bot[p] && changer_near(p, s))
+			hud_add(p, false, "%L", p, "CP_CLASS_CHANGER_HINT");
+}
+
 /* ---- pickups: a mode drops one (ls_pickup_spawn); a player walking over takes it ---- */
 
 stock up_pickup_tick(s)
@@ -12180,7 +12270,7 @@ stock up_pickup_tick(s)
 	{
 		if (!g_alive[p] || g_down[p] || (g_team[s] && g_pteam[p] != g_team[s]))
 			continue;
-		if (get_distance_f(o, g_porg[p]) > g_pf[s][PU_RADIUS])
+		if (get_distance_f(o, g_porg[p]) > g_pf[s][PU_RADIUS] || !class_ok(s, p))
 			continue;
 		new kind[32], ret;
 		ks(s, "kind", kind, charsmax(kind));
@@ -12905,6 +12995,7 @@ stock up_tick(bool:sec)
 		switch (g_kind[s])
 		{
 			case K_PICKUP: up_pickup_tick(s);
+			case K_CHANGER: changer_hint(s);
 			case K_PERK, K_BENCH, K_BOX: any = true;
 			case K_SHOP:
 			{

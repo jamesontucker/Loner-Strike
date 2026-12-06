@@ -91,6 +91,13 @@ new g_menuRound[33], g_rolledRound[33];
 new Float:g_botWant[33][LSC_SLOTS], Float:g_botNext[33], Float:g_botPause[33][LSC_SLOTS];
 new g_hurtBy[33], Float:g_hurtAt[33], g_hurtSlot[33];
 new Float:g_saidAt[33];
+/* g_susp: the class is off for now (a Jailbreak last request: stock rules); g_lite: Zombie Plague
+   sets the stats (model, health, speed, gravity, knockback), the class adds the rest (gm_lsczp) */
+new bool:g_susp[33], bool:g_lite[33], bool:g_modelSet[33];
+/* the menu a class changer opened (ls_class_changer): its classes= list, and that it applies now */
+new g_menuOnly[33][160], bool:g_menuStation[33];
+/* giving the class's weapons right now (api_giving: a mode's own pickup rules let them pass) */
+new bool:g_giving[33];
 new g_trDepth, g_curSlot = -1;
 
 new bool:g_freeze, g_round, Float:g_roundAt;
@@ -639,6 +646,8 @@ public plugin_precache()
 	lsfx_precache();
 	load_classes();
 	precache_classes();
+	/* (the offer now too: gm_lsczp registers the mode's zombie classes with ZP while precaching) */
+	load_offer();
 	g_inPrecache = false;
 }
 
@@ -650,7 +659,6 @@ public plugin_init()
 	register_cvar("lsc_version", VERSION, FCVAR_SERVER | FCVAR_SPONLY);
 	lsab_init();
 	g_hudSync = CreateHudSyncObj();
-	load_offer();
 
 	RegisterHamPlayer(Ham_Spawn, "ham_spawn_post", 1);
 	RegisterHamPlayer(Ham_Killed, "ham_killed_post", 1);
@@ -689,6 +697,15 @@ stock bool:debug_on()
 
 /* ======================================================================================== */
 /* ---- choosing ---- */
+
+/* Zombie Plague hands this player's class out (gm_lsczp: a zombie, or every player on ZP 5.0) */
+stock bool:zp_owned(id)
+{
+	if (callfunc_begin("api_owned", "gm_lsczp.amxx") != 1)
+		return false;
+	callfunc_push_int(id);
+	return callfunc_end() > 0;
+}
 
 /* may player id have class c (team, side, role)? */
 stock bool:fits(id, c)
@@ -784,6 +801,7 @@ public ham_spawn_post(id)
 	lsab_reset(id);
 	g_spawnAt[id] = get_gametime();
 	g_lowFired[id] = false;
+	g_susp[id] = false;
 	remove_task(TASK_APPLY + id);
 	/* after the mode's own spawn code */
 	set_task(0.2, "task_apply", TASK_APPLY + id);
@@ -795,6 +813,14 @@ public task_apply(task)
 	new id = task - TASK_APPLY;
 	if (!is_user_alive(id))
 		return;
+	/* (a zombie, or ZP 5.0's classes: gm_lsczp applies them at infection and cure) */
+	if (zp_owned(id))
+		return;
+	if (g_lite[id])
+	{
+		clear_class(id);
+		g_lite[id] = false;
+	}
 	new c = decide(id);
 	if (c >= 0)
 		apply_class(id, c);
@@ -816,10 +842,15 @@ stock clear_class(id)
 	if (g_cls[id] < 0)
 		return;
 	g_cls[id] = -1;
+	g_susp[id] = false;
 	if (is_user_connected(id))
 	{
-		cs_reset_user_model(id);
-		set_pev(id, pev_gravity, 1.0);
+		/* (only a model the class set; Zombie Plague's gravity stays as ZP set it) */
+		if (g_modelSet[id])
+			cs_reset_user_model(id);
+		g_modelSet[id] = false;
+		if (!g_lite[id])
+			set_pev(id, pev_gravity, 1.0);
 		if (is_user_alive(id))
 			ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
 	}
@@ -863,6 +894,13 @@ stock give_one(id, const w[])
 
 stock give_weapons(id, c)
 {
+	g_giving[id] = true;
+	give_weapons_now(id, c);
+	g_giving[id] = false;
+}
+
+stock give_weapons_now(id, c)
+{
 	if (g_cStrip[c])
 	{
 		new bool:c4 = user_has_weapon(id, CSW_C4) != 0;
@@ -899,20 +937,31 @@ stock apply_class(id, c)
 	new was = g_cls[id];
 	lsab_reset(id);
 	g_cls[id] = c;
-	g_next[id] = c;
-	/* model */
-	new team = get_user_team(id), m = g_cModel[c][team == 1 ? 1 : (team == 2 ? 2 : 0)][0] ? (team == 1 ? 1 : 2) : 0;
-	if (g_cModel[c][m][0])
-		cs_set_user_model(id, g_cModel[c][m]);
-	else if (was >= 0)
-		cs_reset_user_model(id);
-	/* stats */
-	set_pev(id, pev_max_health, float(g_cHealth[c]));
-	set_user_health(id, g_cHealth[c]);
-	if (g_cArmor[c] > 0)
-		cs_set_user_armor(id, g_cArmor[c], g_cHelmet[c] ? CS_ARMOR_VESTHELM : CS_ARMOR_KEVLAR);
-	set_pev(id, pev_gravity, g_cGrav[c]);
-	give_weapons(id, c);
+	g_susp[id] = false;
+	/* (a Zombie Plague class: ZP's pick, not the next spawn's) */
+	if (!g_lite[id])
+		g_next[id] = c;
+	/* model, stats, weapons (Zombie Plague set those itself) */
+	if (!g_lite[id])
+	{
+		new team = get_user_team(id), m = g_cModel[c][team == 1 ? 1 : (team == 2 ? 2 : 0)][0] ? (team == 1 ? 1 : 2) : 0;
+		if (g_cModel[c][m][0])
+		{
+			cs_set_user_model(id, g_cModel[c][m]);
+			g_modelSet[id] = true;
+		}
+		else if (g_modelSet[id])
+		{
+			cs_reset_user_model(id);
+			g_modelSet[id] = false;
+		}
+		set_pev(id, pev_max_health, float(g_cHealth[c]));
+		set_user_health(id, g_cHealth[c]);
+		if (g_cArmor[c] > 0)
+			cs_set_user_armor(id, g_cArmor[c], g_cHelmet[c] ? CS_ARMOR_VESTHELM : CS_ARMOR_KEVLAR);
+		set_pev(id, pev_gravity, g_cGrav[c]);
+		give_weapons(id, c);
+	}
 	ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
 	/* abilities: ready now, no uses yet; a flashlight or spray key keeps that off */
 	for (new s = 0; s < LSC_SLOTS; s++)
@@ -960,8 +1009,8 @@ public ham_resetspeed_post(id)
 	pev(id, pev_maxspeed, m);
 	new Float:s = m;
 	new c = g_cls[id];
-	/* (freeze time's 1.0 stays) */
-	if (c >= 0 && m > 1.0)
+	/* (freeze time's 1.0 stays; Zombie Plague's speed is ZP's) */
+	if (c >= 0 && m > 1.0 && !g_susp[id] && !g_lite[id])
 		s *= g_cSpeed[c];
 	s = lsab_speed(id, s);
 	if (s != m)
@@ -975,7 +1024,7 @@ public fm_postthink_post(id)
 	if (!(1 <= id <= MaxClients) || !is_user_alive(id))
 		return FMRES_IGNORED;
 	new bool:ground = (pev(id, pev_flags) & FL_ONGROUND) != 0;
-	new c = g_cls[id];
+	new c = g_susp[id] ? -1 : g_cls[id];
 	if (c >= 0 && g_wasGround[id] && !ground && g_cJump[c] != 1.0 && (pev(id, pev_button) & IN_JUMP) && pev(id, pev_movetype) == MOVETYPE_WALK)
 	{
 		new Float:v[3];
@@ -1020,8 +1069,9 @@ public ham_takedamage_post(victim, inflictor, attacker, Float:damage, bits)
 {
 	if (!(1 <= victim <= MaxClients) || !is_user_connected(victim))
 		return HAM_IGNORED;
-	new c = g_cls[victim];
-	if (c >= 0 && is_user_alive(victim) && g_cKnock[c] != 1.0)
+	new c = g_susp[victim] ? -1 : g_cls[victim];
+	/* (Zombie Plague's knockback is ZP's) */
+	if (c >= 0 && is_user_alive(victim) && g_cKnock[c] != 1.0 && !g_lite[victim])
 	{
 		new Float:v[3];
 		pev(victim, pev_velocity, v);
@@ -1040,7 +1090,7 @@ public ham_takedamage_post(victim, inflictor, attacker, Float:damage, bits)
 			fire_trigger(victim, LSC_TR_LOW, 0, damage);
 		}
 	}
-	if (1 <= attacker <= MaxClients && attacker != victim && is_user_alive(attacker) && g_cls[attacker] >= 0)
+	if (1 <= attacker <= MaxClients && attacker != victim && is_user_alive(attacker) && g_cls[attacker] >= 0 && !g_susp[attacker])
 		fire_trigger(attacker, LSC_TR_HIT, victim, damage);
 	return HAM_IGNORED;
 }
@@ -1472,7 +1522,7 @@ stock run_list(const list[][LsAb], n, owner, target, const Float:pos[3], Float:d
 stock fire_trigger(id, t, other, Float:dmg)
 {
 	new c = g_cls[id];
-	if (c < 0)
+	if (c < 0 || g_susp[id])
 		return 0;
 	new i = TRI(c, t);
 	if (!g_trN[i] && !g_trFxN[i])
@@ -1500,7 +1550,7 @@ stock run_ability(id, s, bool:passive = false, bool:quiet = false)
 	if (!is_user_alive(id) || !(0 <= s < LSC_SLOTS))
 		return 0;
 	new c = g_cls[id];
-	if (c < 0)
+	if (c < 0 || g_susp[id])
 		return 0;
 	new i = ABI(c, s);
 	if (!g_abN[i])
@@ -1754,20 +1804,50 @@ stock class_line(id, c, out[], len)
 
 public cmd_menu(id)
 {
+	g_menuStation[id] = false;
+	g_menuOnly[id][0] = 0;
 	show_class_menu(id);
 	return PLUGIN_HANDLED;
+}
+
+/* the classes a menu lists, in order: the mode's offer; at a class changer the ones its classes=
+   names among them (every class in classes.ini it names, in a mode that offers none) */
+stock menu_list(id, list[MAX_C])
+{
+	new n = 0;
+	if (g_menuStation[id] && g_menuOnly[id][0] && !g_nOffer)
+	{
+		for (new c = 0; c < g_n; c++)
+			if (in_list(g_menuOnly[id], g_cName[c]))
+				list[n++] = c;
+		return n;
+	}
+	for (new k = 0; k < g_nOffer; k++)
+	{
+		new c = g_offerOrder[k];
+		if (g_menuStation[id] && g_menuOnly[id][0] && !in_list(g_menuOnly[id], g_cName[c]))
+			continue;
+		list[n++] = c;
+	}
+	return n;
 }
 
 stock show_class_menu(id)
 {
 	if (!is_user_connected(id) || is_user_bot(id))
 		return;
-	if (!g_nOffer)
+	if (zp_owned(id))
+	{
+		client_print(id, print_chat, "%L", id, "LSC_ZP_OWNS");
+		return;
+	}
+	new list[MAX_C], n = menu_list(id, list);
+	if (!n)
 	{
 		client_print(id, print_chat, "%L", id, "LSC_NONE_HERE");
 		return;
 	}
-	if (g_pick != PICK_MENU)
+	if (g_pick != PICK_MENU && g_modeFile)
 	{
 		client_print(id, print_chat, "%L", id, "LSC_NOT_PICKED");
 		return;
@@ -1775,15 +1855,16 @@ stock show_class_menu(id)
 	new title[64];
 	formatex(title, charsmax(title), "%L", id, "LSC_MENU_TITLE");
 	new menu = menu_create(title, "menu_handler");
-	for (new k = 0; k < g_nOffer; k++)
+	for (new k = 0; k < n; k++)
 	{
-		new c = g_offerOrder[k], item[220], line[160], info[4];
+		new c = list[k], item[220], line[160], info[8];
 		class_line(id, c, line, charsmax(line));
 		if (g_cDesc[c][0])
 			formatex(item, charsmax(item), "%s%s \d- %s^n   \d%s", g_cDisp[c], c == g_cls[id] ? " \y*" : "", g_cDesc[c], line);
 		else
 			formatex(item, charsmax(item), "%s%s^n   \d%s", g_cDisp[c], c == g_cls[id] ? " \y*" : "", line);
-		num_to_str(c, info, charsmax(info));
+		/* (s: picked at a class changer, applies now) */
+		formatex(info, charsmax(info), "%d%s", c, g_menuStation[id] ? "s" : "");
 		menu_additem(menu, item, info, 0, g_menuCb);
 	}
 	menu_setprop(menu, MPROP_PERPAGE, 5);
@@ -1792,7 +1873,7 @@ stock show_class_menu(id)
 
 public menu_item_cb(id, menu, item)
 {
-	new info[4], acc, cb;
+	new info[8], acc, cb;
 	menu_item_getinfo(menu, item, acc, info, charsmax(info), _, _, cb);
 	new c = str_to_num(info);
 	return (fits(id, c) && (!full(id, c) || g_cls[id] == c)) ? ITEM_ENABLED : ITEM_DISABLED;
@@ -1805,11 +1886,11 @@ public menu_handler(id, menu, item)
 		menu_destroy(menu);
 		return PLUGIN_HANDLED;
 	}
-	new info[4], acc, cb;
+	new info[8], acc, cb;
 	menu_item_getinfo(menu, item, acc, info, charsmax(info), _, _, cb);
 	menu_destroy(menu);
-	new c = str_to_num(info);
-	if (!(0 <= c < g_n))
+	new c = str_to_num(info), bool:station = contain(info, "s") > 0;
+	if (!(0 <= c < g_n) || zp_owned(id))
 		return PLUGIN_HANDLED;
 	if (!fits(id, c))
 	{
@@ -1822,6 +1903,19 @@ public menu_handler(id, menu, item)
 		return PLUGIN_HANDLED;
 	}
 	g_next[id] = c;
+	/* a class changer: now, with no more health than they had (it isn't a heal) */
+	if (station && is_user_alive(id))
+	{
+		if (g_cls[id] != c)
+		{
+			new hp = get_user_health(id);
+			apply_class(id, c);
+			if (hp < get_user_health(id))
+				set_user_health(id, max(hp, 1));
+		}
+		client_print(id, print_center, "%L", id, "LSC_NOW", g_cDisp[c]);
+		return PLUGIN_HANDLED;
+	}
 	/* now: their first pick this life, or change = now, within 10 s of spawning */
 	if (is_user_alive(id) && (g_cls[id] < 0 || g_changeNow) && get_gametime() - g_spawnAt[id] <= 10.0)
 	{
@@ -1885,7 +1979,7 @@ public server_frame()
 	new Float:now = get_gametime();
 	for (new id = 1; id <= MaxClients; id++)
 	{
-		if (!is_user_alive(id) || g_cls[id] < 0)
+		if (!is_user_alive(id) || g_cls[id] < 0 || g_susp[id])
 			continue;
 		new c = g_cls[id];
 		if (now >= g_hudNext[id])
@@ -2217,6 +2311,10 @@ public client_disconnected(id)
 	g_rolledRound[id] = 0;
 	remove_task(TASK_APPLY + id);
 	lsab_reset(id);
+	g_susp[id] = false;
+	g_lite[id] = false;
+	g_modelSet[id] = false;
+	g_menuStation[id] = false;
 }
 
 /* ======================================================================================== */
@@ -2275,3 +2373,139 @@ public api_ready(id, slot)
 	new Float:left = g_ready[id][s] - get_gametime();
 	return left > 0.0 ? floatround(left * 10.0, floatround_ceil) : 0;
 }
+
+/* a class changer (gm_components' ls_class_changer) opens the menu: only the classes in only[]
+   ("" the mode's offer), applied at once. 1 when the menu opened */
+public api_menu(id, const only[])
+{
+	if (debug_on())
+		log_amx("[classes] class changer menu for %d (classes ^"%s^")", id, only);
+	if (!(1 <= id <= MaxClients) || !is_user_alive(id) || is_user_bot(id))
+		return 0;
+	g_menuStation[id] = true;
+	copy(g_menuOnly[id], charsmax(g_menuOnly[]), only);
+	new list[MAX_C];
+	if (zp_owned(id) || !menu_list(id, list) || (g_pick != PICK_MENU && g_modeFile))
+	{
+		show_class_menu(id);
+		g_menuStation[id] = false;
+		return 0;
+	}
+	show_class_menu(id);
+	g_menuStation[id] = false;
+	return 1;
+}
+
+/* 1 when the player's class is one of list[] (names, space-separated) */
+public api_in(id, const list[])
+{
+	if (!(1 <= id <= MaxClients) || g_cls[id] < 0)
+		return 0;
+	return in_list(list, g_cName[g_cls[id]]);
+}
+
+/* the class off for now (on = 1) and back (0): no abilities, triggers or HUD line, the stock speed,
+   gravity, jump and knockback. Jailbreak's last request duels; a new spawn ends it */
+public api_suspend(id, on)
+{
+	if (!(1 <= id <= MaxClients) || g_cls[id] < 0)
+		return 0;
+	if (g_susp[id] == (on != 0))
+		return 1;
+	g_susp[id] = on != 0;
+	if (!is_user_alive(id))
+		return 1;
+	if (g_susp[id])
+	{
+		lsab_reset(id);
+		ClearSyncHud(id, g_hudSync);
+		g_hudText[id][0] = 0;
+	}
+	else
+		g_hudNext[id] = 0.0;
+	if (!g_lite[id])
+		set_pev(id, pev_gravity, g_susp[id] ? 1.0 : g_cGrav[g_cls[id]]);
+	ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
+	if (debug_on())
+		log_amx("[classes] %d (%s) %s", id, g_cName[g_cls[id]], g_susp[id] ? "suspended" : "back");
+	return 1;
+}
+
+/* for gm_lsczp, at map start: a class's ZP numbers (side 0 any 1 human 2 zombie, health, speed,
+   gravity and knockback in thousandths, offered by this mode), its model and description */
+public api_zpinfo(i, model[], desc[], nums[])
+{
+	if (!(0 <= i < g_n))
+		return 0;
+	copy(model, 31, g_cModel[i][0]);
+	copy(desc, 63, g_cDesc[i]);
+	nums[0] = g_cSide[i];
+	nums[1] = g_cHealth[i];
+	nums[2] = floatround(g_cSpeed[i] * 1000.0);
+	nums[3] = floatround(g_cGrav[i] * 1000.0);
+	nums[4] = floatround(g_cKnock[i] * 1000.0);
+	nums[5] = g_offer[i];
+	return 1;
+}
+
+/* gm_lsczp, as Zombie Plague turns a player: how 0 drops their class (a nemesis, survivor, or a
+   class that isn't ours), 1 gives name[] on ZP's stats (the abilities, triggers, jump and HUD),
+   2 gives back their own pick in full (a 4.x human again: an antidote) */
+public api_zp(id, const name[], how)
+{
+	if (!(1 <= id <= MaxClients) || !is_user_connected(id))
+		return 0;
+	switch (how)
+	{
+		case 0:
+		{
+			/* (ZP has just set its stats: they stay) */
+			g_lite[id] = true;
+			clear_class(id);
+			g_lite[id] = false;
+		}
+		case 1:
+		{
+			new c = find_class(name);
+			if (c < 0 || !is_user_alive(id))
+				return 0;
+			g_lite[id] = true;
+			if (g_cls[id] >= 0)
+				clear_class(id);
+			apply_class(id, c);
+			if (debug_on())
+				log_amx("[classes] %d is %s on Zombie Plague's stats", id, g_cName[c]);
+		}
+		case 2:
+		{
+			if (g_lite[id])
+				clear_class(id);
+			g_lite[id] = false;
+			if (!is_user_alive(id))
+				return 0;
+			new c = decide(id);
+			if (c >= 0)
+				apply_class(id, c);
+			else
+				clear_class(id);
+		}
+	}
+	return 1;
+}
+
+/* the class's weapons and armor again (a mode that equips its players after the class did:
+   Jailbreak's guards and prisoners). 1 when it had a class */
+public api_equip(id)
+{
+	if (!(1 <= id <= MaxClients) || !is_user_alive(id) || g_cls[id] < 0 || g_lite[id] || g_susp[id])
+		return 0;
+	new c = g_cls[id];
+	if (g_cArmor[c] > 0)
+		cs_set_user_armor(id, g_cArmor[c], g_cHelmet[c] ? CS_ARMOR_VESTHELM : CS_ARMOR_KEVLAR);
+	give_weapons(id, c);
+	return 1;
+}
+
+/* 1 while gm_classes is handing a player the class's weapons (Jailbreak: not a prisoner's pickup) */
+public api_giving(id)
+	return (1 <= id <= MaxClients) && g_giving[id];

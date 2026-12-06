@@ -1609,3 +1609,7 @@ LSC_KEY_SPRAY = T
 LSC_KEY_USE_HOLD = hold E
 LSC_KEY_JUMP_AIR = jump in air
 LSC_KEY_PASSIVE = always
+LSC_ZP_OWNS = Zombie Plague picks your class here: its own class menu.
+CP_CLASS_ONLY = Only for: %s
+CP_CLASS_NONE = Classes aren't on in this server.
+CP_CLASS_CHANGER_HINT = Class changer: press USE to change your class

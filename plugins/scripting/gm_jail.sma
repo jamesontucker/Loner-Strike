@@ -93,6 +93,7 @@
 
 #define LSB_OWN_PLUGIN_NATIVES
 #include <ls_bots>
+#include <ls_classes>
 
 // (room for the per-player chat and HUD lines: say_all, ls_expand)
 #pragma dynamic 8192
@@ -1526,6 +1527,8 @@ public task_equip(task)
 		if (is_user_bot(id))
 			lsbot_block_pickup(id, LSB_FOREVER)
 	}
+	// a guard or prisoner class (Class Studio, jailbreak.classes.ini): its weapons and armor over these
+	lsc_equip(id)
 	cs_set_user_money(id, 0, 0)
 	g_Giving[id] = false
 	pev(id, pev_origin, g_SpawnAt[id])
@@ -1934,6 +1937,9 @@ public fw_add_item_post(id, item)
 {
 	if (!g_Live || g_Giving[id] || !is_user_alive(id) || get_user_team(id) != T_TEAM || !pev_valid(item))
 		return
+	// (a prisoner class's own weapons, handed out at spawn)
+	if (lsc_giving(id))
+		return
 	new wid = cs_get_weapon_id(item)
 	if (wid == CSW_KNIFE || (g_DuelOn && id == g_Duel[0]))
 		return
@@ -2267,6 +2273,9 @@ start_duel(p, g, kind)
 			lsbot_ignore(id, p, LSB_FOREVER)
 			lsbot_ignore(id, g, LSB_FOREVER)
 		}
+	// (a last request is played by the stock rules: both duelists' classes are off till it ends)
+	lsc_suspend(p, 1)
+	lsc_suspend(g, 1)
 	say_all("JB_LR_START", p, g, fmt("#%s#", DUEL_KEY[kind]))
 	jlog("lr_start %d bot %d vs %d bot %d kind %s", p, is_user_bot(p) != 0, g, is_user_bot(g) != 0, DUEL_ID[kind])
 	switch (kind)
@@ -2721,6 +2730,7 @@ end_duel(winner, const how[])
 		g_TossBox[i] = 0
 		if (!is_user_connected(id))
 			continue
+		lsc_suspend(id, 0)
 		set_frozen(id, false)
 		if (is_user_bot(id))
 		{

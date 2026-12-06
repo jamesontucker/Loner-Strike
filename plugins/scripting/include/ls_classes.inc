@@ -24,6 +24,13 @@
  *   api_reset_cd(id, slot)               its cooldown over now (slot 0: all three)
  *   api_ready(id, slot)                  tenths of a second until it's ready (0 ready, -1 none or no uses left)
  *   Float:api_knockback(id)              how hard pushes move them (the class's knockback, 1.0 without one)
+ *   api_in(id, const list[])             1 when their class is one of list (names, space-separated)
+ *   api_menu(id, const only[])           the pick menu as a class changer opens it: only those
+ *                                        classes ("" the mode's offer), applied at once
+ *   api_suspend(id, on)                  the class off (1) / back (0): no abilities, stock stats
+ *   api_equip(id)                        the class's weapons and armor again (after a mode's own equip)
+ *   api_giving(id)                       1 while it's handing them the class's weapons
+ *   api_zpinfo(i, model[32], desc[64], nums[6]), api_zp(id, const name[], how): gm_lsczp's
  */
 
 #if defined _ls_classes_included
@@ -128,5 +135,48 @@ stock lsc_ready(id, slot)
 		return -1;
 	callfunc_push_int(id);
 	callfunc_push_int(slot);
+	return callfunc_end();
+}
+
+stock lsc_in(id, const list[])
+{
+	if (callfunc_begin("api_in", LSC_PLUGIN) != 1)
+		return 0;
+	callfunc_push_int(id);
+	callfunc_push_str(list, false);
+	return callfunc_end();
+}
+
+stock lsc_menu(id, const only[] = "")
+{
+	if (callfunc_begin("api_menu", LSC_PLUGIN) != 1)
+		return 0;
+	callfunc_push_int(id);
+	callfunc_push_str(only, false);
+	return callfunc_end();
+}
+
+stock lsc_suspend(id, on)
+{
+	if (callfunc_begin("api_suspend", LSC_PLUGIN) != 1)
+		return 0;
+	callfunc_push_int(id);
+	callfunc_push_int(on);
+	return callfunc_end();
+}
+
+stock lsc_equip(id)
+{
+	if (callfunc_begin("api_equip", LSC_PLUGIN) != 1)
+		return 0;
+	callfunc_push_int(id);
+	return callfunc_end();
+}
+
+stock lsc_giving(id)
+{
+	if (callfunc_begin("api_giving", LSC_PLUGIN) != 1)
+		return 0;
+	callfunc_push_int(id);
 	return callfunc_end();
 }
