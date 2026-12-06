@@ -335,3 +335,29 @@ antidote giving the medic pick back. Bench plugins (not shipped) drove it.
 11. Jailbreak with `jailbreak.classes.ini` (a guard and a prisoner class): each side's menu, the
    guard class's weapons after the M4/deagle, a prisoner class weapon not making you a rebel, and a
    last request with the class's abilities and speed off until it ends.
+
+**Arch list (cargo; nothing on this branch's Rust was compiled yet, only `rustfmt --check`):**
+- New tests: classes (`parse_reads_like_the_plugin`, `round_trip_keeps_comments_unknown_keys_and_edits_in_place`,
+  `templates_check_clean_and_survive_the_file`, `injection_is_refused`, `names_weapons_and_lists_are_checked`,
+  `clamps_and_ranges`, `unsafe_model_names_and_paths_are_refused`,
+  `player_model_check_needs_hitboxes_and_names_missing_animations`, `mode_files_round_trip`,
+  `one_class_at_a_time_and_community_names_stay_read_only`, `the_live_list_reads_the_plugins_reply`,
+  `behavior_lists_feed_the_shared_helpers`); classviz (`the_armor_rule`, `stats_numbers`,
+  `the_timeline_uses_each_ability_when_ready`); classkind (`a_class_with_a_custom_weapon_round_trip`: make, mode,
+  pack, install into a clean profile, used-by, remix, send; `a_hostile_class_package_writes_nothing`,
+  `a_failed_install_leaves_nothing_half_in`, `a_failed_update_puts_the_old_class_back`,
+  `the_class_kind_is_known_and_asks_about_creatures`, `a_mode_carries_its_classes`); weaponlayer
+  `the_class_behaviors_are_shared`; mcp `class_routes_follow_the_policy`; `studio::gen::cls::tests` (3);
+  `editor::components::tests::class_keys_are_in_the_fgd_and_the_library`; `setup::core::tests::classes_load_before_mode_plugins`.
+- Re-run (code they cover changed): mcp `every_route_has_an_explicit_policy`, `typed_tools_are_never_stronger_than_app_call`,
+  `mcp_route_coverage -- --ignored`; weaponkind, community, communitylib suites; creaturekind `kind_of`;
+  `gen::tests::every_node_snapshot` (expected to fail already at weapon-studio's HEAD: weapon event nodes missing from
+  the every_node graphs); `graph::tests::registry_is_complete`, `every_category_is_listed_once`; `compat_tests`.
+- `weaponlayer::the_ui_fixture_is_the_schema` with `UPDATE_UI_FIXTURES=1` (the four behaviors were hand-added to
+  app/ui/tests/weapons-layer.schema.json); review and commit the regenerated file.
+- The 105 Game Mode Studio Playwright specs through `tools-dev` (they need the real backend); then `cargo clippy`.
+
+**Known gaps:** creature `hates = class:<name>` needs the brain (`LsIsHostilePlayer` can't ask a plugin: gm_classes
+would publish each player's class, e.g. a server-side info key); the real 3D model view in Class Studio wasn't seen
+(models faked in Playwright); hold-E abilities, wall climb and the ability-kill chat line not seen in game; send to
+servers is app-only over MCP (refused, not asked).
