@@ -1028,6 +1028,10 @@ stock load_offer()
 			for (new w = 0; w < g_n; w++)
 				g_offer[w] = !g_modes[w][0] || in_list(g_modes[w], g_modeId);
 	}
+	/* a part (a split's child) is never sold or given */
+	for (new w = 0; w < g_n; w++)
+		if (g_part[w])
+			g_offer[w] = false;
 }
 
 /* is word in a space or comma separated list */
@@ -1180,6 +1184,8 @@ stock drop_slot(id, slot)
 stock give_weapon(id, w, bool:strip = false)
 {
 	if (!is_user_alive(id) || !(0 <= w < g_n))
+		return 0;
+	if (g_part[w])
 		return 0;
 	if (g_kind[w] == KIND_ITEM)
 		return give_item_w(id, w);
@@ -3587,6 +3593,18 @@ stock buy(id, w, bool:quiet)
 	ExecuteForward(g_fwBuy, r, id, w, price);
 	if (r == PLUGIN_HANDLED)
 		return 0;
+	/* an item: in the pocket, or used at once (nothing to do now: not sold) */
+	if (g_kind[w] == KIND_ITEM)
+	{
+		if (!give_item_w(id, w))
+		{
+			if (!quiet && !is_user_bot(id))
+				client_print(id, print_center, "%L", id, "LSW_ITEM_NOT_NOW", g_disp[w]);
+			return 0;
+		}
+		cs_set_user_money(id, cs_get_user_money(id) - price);
+		return 1;
+	}
 	/* already holding it: ammo instead */
 	if (has_custom(id, w))
 	{
