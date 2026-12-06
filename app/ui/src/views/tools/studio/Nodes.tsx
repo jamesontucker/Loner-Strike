@@ -191,7 +191,7 @@ export const LogicNode = memo(function LogicNode({ id, selected }: NodeProps) {
   const errors = mine.filter((p) => p.level === "error");
   const wiredIn = (pin: string) => shape.wired.has(`i:${pin}`);
   const wiredOut = (pin: string) => shape.wired.has(`o:${pin}`);
-  const pinProblem = (pin: string) => mine.find((p) => p.pin === pin)?.message;
+  const pinProblem = (pin: string) => (() => { const p = mine.find((x) => x.pin === pin); return p ? serverText(p, "message") : undefined; })();
   const summary = shape.summary;
   const pins = shape.pins;
   // watch values: what the game last saw on a pin (the node's inputs as it ran; an output as the
@@ -229,7 +229,7 @@ export const LogicNode = memo(function LogicNode({ id, selected }: NodeProps) {
       <div className={`${cls} st-node-pill`}>
         <span className="st-node-title">{shape.title.replace(/^Get /, "")}</span>
         {mine.length > 0 && (
-          <span className={`st-node-badge ${errors.length ? "err" : "warn"}`} title={mine.map((p) => p.message).join("\n")}>
+          <span className={`st-node-badge ${errors.length ? "err" : "warn"}`} title={mine.map((p) => serverText(p, "message")).join("\n")}>
             {errors.length ? "!" : "?"}
           </span>
         )}
@@ -254,7 +254,7 @@ export const LogicNode = memo(function LogicNode({ id, selected }: NodeProps) {
         />
         <span className="st-node-title">{shape.title}</span>
         {mine.length > 0 && (
-          <span className={`st-node-badge ${errors.length ? "err" : "warn"}`} title={mine.map((p) => p.message).join("\n")}>
+          <span className={`st-node-badge ${errors.length ? "err" : "warn"}`} title={mine.map((p) => serverText(p, "message")).join("\n")}>
             {errors.length ? "!" : "?"}
           </span>
         )}
@@ -279,7 +279,7 @@ export const LogicNode = memo(function LogicNode({ id, selected }: NodeProps) {
           {run.error ?? (run.result ? tr("studio:nodes.lastResult", { result: run.result }) : tr("studio:nodes.ran"))} <span className="st-node-count">{run.count}×</span>
         </div>
       )}
-      {errors.length > 0 && !run && <div className="st-node-problem">{errors[0].message}</div>}
+      {errors.length > 0 && !run && <div className="st-node-problem">{serverText(errors[0], "message")}</div>}
     </div>
   );
 }, sameNode);

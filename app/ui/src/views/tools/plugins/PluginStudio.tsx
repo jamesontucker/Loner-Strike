@@ -22,6 +22,7 @@ import { compile, deleteFile, exportFile, importFiles, importPick, overview, rev
 import { TEMPLATES } from "./templates";
 import "./plugins.css";
 import { fmtNumber, hasText, serverText, tr, Trans, type Vars } from "../../../i18n";
+import { keyVars } from "../../../i18n/keys";
 const tx = (k: string, v?: Vars) => tr(k, v, "plugins");
 
 type Open = Pick<OpenedFile, "folder" | "name" | "encoding" | "readOnly" | "reset" | "resetHint" | "history">;
@@ -576,7 +577,7 @@ export default function PluginStudio(_: ToolProps) {
             {!open && editorReady && (
               <div className="ps-empty">
                 <p>{tx("openFileListMake")}</p>
-                <p className="muted">{tx("ctrlSSavesCtrl")}</p>
+                <p className="muted">{tx("ctrlSSavesCtrl", keyVars())}</p>
               </div>
             )}
             {!editorReady && !editorFailed && (
@@ -639,11 +640,11 @@ export default function PluginStudio(_: ToolProps) {
         dirty={!!key && dirty.has(key)}
         working={busy ? WORKING()[busy] : null}
         where={open ? tx("fileIn", { folder: open.folder === "mine" ? tx("folder.mine") : open.folder === "game" ? tx("folder.game") : tx("folder.include"), name: open.name }) : undefined}
-        info={tx("barInfo")}
+        info={tx("barInfo", keyVars())}
         status={open?.readOnly ? <span className="tl-ab-state">{tx("read")}</span> : !open ? <span className="tl-ab-state">{tx("noFileOpen")}</span> : undefined}
         save={open && !open.readOnly ? { onClick: () => saveNow(), busyLabel: WORKING().save } : null}
         actions={[
-          { label: tx("compile"), busyLabel: WORKING().compile, onClick: () => run("compile"), disabled: !isSource || !data.compiler, title: data.compiler ? tx("checkCompilerCtrlEnter") : data.compilerProblem ?? undefined },
+          { label: tx("compile"), busyLabel: WORKING().compile, onClick: () => run("compile"), disabled: !isSource || !data.compiler, title: data.compiler ? tx("checkCompilerCtrlEnter", keyVars()) : data.compilerProblem ?? undefined },
           { label: tx("tryMyGame"), busyLabel: WORKING().try, onClick: () => run("try"), disabled: !isSource || !data.compiler || !!open?.readOnly, title: open?.readOnly ? tx("fileReadSaveCopy") : !data.compiler ? data.compilerProblem ?? undefined : tx("compilePutGameRestart") },
           { label: tx("take"), busyLabel: WORKING().stop, onClick: stop, hidden: !isTrying },
         ]}
@@ -832,7 +833,7 @@ function Problems({ diags, errors, compiled, onGo }: { diags: Diag[]; errors: nu
             <span className="ps-problem-where">{d.inSource ? tx("line", { line: d.line }) : tx("lineAlt", { file: d.file, line: d.line })}</span>
             <span className="ps-problem-kind">{d.severity === "warning" ? tx("warning") : tx("error")}</span>
             <span className="ps-problem-text">
-              {d.plain || d.message}
+              {d.plain ? serverText(d, "plain") : d.message}
               <span className="muted ps-problem-raw">
                 {" "}
                 ({d.severity} {d.code}: {d.message})

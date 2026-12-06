@@ -7,6 +7,7 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import { create } from "zustand";
 import { tr } from "../../../i18n";
+import { keyVars } from "../../../i18n/keys";
 
 const KEY = "ls.studio.tour";
 
@@ -42,7 +43,7 @@ export const TOUR_STEPS: TourStep[] = [
   { get title() { return tr("studio:tour.welcomeToTheGameMode"); }, get text() { return tr("studio:tour.thisIsInfectionOne"); } },
   { at: ".st-canvas", get title() { return tr("studio:tour.theCanvas"); }, get text() { return tr("studio:tour.eachBoxIsANode"); } },
   { at: ".st-canvas", get title() { return tr("studio:tour.addingNodes"); }, get text() { return tr("studio:tour.rightClickEmptySpacePress"); } },
-  { at: ".st-mb", get title() { return tr("studio:tour.myMode"); }, get text() { return tr("studio:tour.theModesOwnPieces"); } },
+  { at: ".st-mb", get title() { return tr("studio:tour.myMode"); }, get text() { return tr("studio:tour.theModesOwnPieces", keyVars()); } },
   { at: ".st-side", get title() { return tr("studio:tour.details"); }, get text() { return tr("studio:tour.pickANodeToSee"); } },
   { at: ".st-results", get title() { return tr("studio:tour.problems"); }, get text() { return tr("studio:tour.theQuickCheckRuns"); } },
   { at: "[data-testid=studio-compile]", get title() { return tr("studio:tour.compile"); }, get text() { return tr("studio:tour.runsTheRealCompiler"); } },

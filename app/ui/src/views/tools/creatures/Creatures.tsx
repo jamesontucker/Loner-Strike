@@ -509,7 +509,7 @@ export default function Creatures() {
               {errors.slice(1, 4).map((p, i) => (
                 <li key={i} className="cs-error">
                   {p.at && <strong>{p.at}: </strong>}
-                  {p.text}
+                  {serverText(p, "text")}
                 </li>
               ))}
             </ul>

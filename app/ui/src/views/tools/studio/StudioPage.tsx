@@ -511,7 +511,7 @@ function Studio({ maps }: ToolProps) {
     if (r.problems) st.setProblems(r.problems);
     if (!r.ok) {
       const first = r.problems?.find((p) => p.level === "error");
-      toast(first ? tr("studio:studioPage.notCompiled", { message: first.message }) : tr("studio:studioPage.notCompiledTheCompilerSaid"), true);
+      toast(first ? tr("studio:studioPage.notCompiled", { message: serverText(first, "message") }) : tr("studio:studioPage.notCompiledTheCompilerSaid"), true);
       if (first?.node) focusRef.current(first.node);
       return false;
     }

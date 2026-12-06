@@ -10,7 +10,7 @@ import { KEYWORDS, pawnConfig, pawnGrammar, pawnTheme } from "./pawn";
 import { docsUrl } from "./docs";
 import type { Diag, Word, Words } from "./pluginsApi";
 import { SNIPPETS, snippetWhat, TEMPLATES } from "./templates";
-import { tr, type Vars } from "../../../i18n";
+import { tr, type Vars, serverText } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "plugins");
 
 (self as unknown as { MonacoEnvironment: monaco.Environment }).MonacoEnvironment = { getWorker: () => new EditorWorker() };
@@ -434,7 +434,7 @@ export function createEditor(el: HTMLElement, on: { change: () => void; save: ()
           const line = Math.min(Math.max(1, d.line), m.getLineCount());
           return {
             severity: d.severity === "warning" ? monaco.MarkerSeverity.Warning : monaco.MarkerSeverity.Error,
-            message: d.plain ? tx("compiler", { plain: d.plain, severity: d.severity, code: d.code, message: d.message }) : d.message,
+            message: d.plain ? tx("compiler", { plain: serverText(d, "plain"), severity: d.severity, code: d.code, message: d.message }) : d.message,
             startLineNumber: line,
             endLineNumber: line,
             startColumn: m.getLineFirstNonWhitespaceColumn(line) || 1,
