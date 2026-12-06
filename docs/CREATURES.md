@@ -138,7 +138,7 @@ flee_hp = 0                 ; flee below this part of its health
 behaviour = chase           ; idle | wander | patrol | guard | chase | flee
 radius = 400                ; guard/wander/patrol range from home
 target = nearest            ; nearest | weakest | attacker | random
-hates = all                 ; all | t | ct
+hates = all                 ; all | t | ct | class:<name> (only that player class, gm_classes) | !class:<name> (all but it)
 respawn = 0                 ; seconds after death it comes back at home (0 = never)
 corpse_time = 8
 moves = 1                   ; 0 = a turret

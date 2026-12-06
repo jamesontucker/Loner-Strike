@@ -292,11 +292,7 @@ gm_classes the key does nothing); `ls_class_changer` (point, `classes=`, `team=`
 `models/w_kevlar.mdl`, a HUD hint within 64 units): USE within 64 units opens the menu with those
 classes (the mode's offer, or any named class in a mode with no classes file), the pick applies at
 once with no more health than before. New API: `api_in`, `api_menu`, `api_suspend`, `api_equip`,
-`api_giving`, `api_zpinfo`, `api_zp`; the mode's offer is read while precaching now. Creature
-`hates = class:<name>` is not done: hates is evaluated in the ReGameDLL brain (`LsIsHostilePlayer`
-in `dlls/creature/creature.cpp`, an int 0/1/2), which can't call AMXX; it would take gm_classes
-publishing each player's class where the DLL can read it (e.g. a server-side info key `*lsc`),
-`LsHatesFromString` keeping a `class:` list, and the checks there. The deagle buy on the bench:
+`api_giving`, `api_zpinfo`, `api_zp`; the mode's offer is read while precaching now. The deagle buy on the bench:
 not gm_classes. With gm_classes paused it still failed: bots on aim_map are never in a buy zone
 (`cs_get_user_buyzone` 0) and the bench's `mp_buytime` is 0.25; the class hooks only refuse a
 class with `allow`/`forbid` lists.
@@ -310,6 +306,19 @@ refused, back to 186.9); ZP 5.0: runner registered as zombie class 6, medic as h
 infected runner on ZP's 2000 hp, 274.9 maxspeed, 0.8 gravity with the class's jump and scream, a
 cure giving medic, raptor/classic humans no class; ZP 4.3: runner class 5, the same stats, an
 antidote giving the medic pick back. Bench plugins (not shipped) drove it.
+
+**Creature `hates = class:<name>` (as built, 2026-12-06).** Brain branch `ls-classes` (on `ls-weapons`):
+`hates = class:<name>` (only players of that class) or `!class:<name>` (everyone else; no class counts
+as "else"), one class per type, names `[a-z0-9_]`; `LsHatesFromString` interns the name (up to 63) into
+the hates int above the team bits, `LsIsHostilePlayer` checks it; a new server command `ls_creature class
+<player index> [name]` stores each player's class (server-only, cleared at map load), `ls_creature_ver`
+4. gm_classes sends it on a change (apply, clear, spawn, disconnect) only when `ls_creature_ver >= 4`.
+Without a class filter nothing changes. The app's creatures.rs keeps and checks `class:`/`!class:`
+(Creature Studio's Enemies switch still shows all/t/ct; the value is kept when untouched). Tested once
+on C1 (aim_map, 4 bots, `bot_zombie 1`, god mode, a bench plugin; stopped, ps checked, C1's cs.so,
+gm_classes, creatures.ini and plugins.ini put back): `huntscout` (`class:scout`) spawned 120 units from
+a tank and 520 from a scout went for a scout (`-> tariq_hs`, then `-> Luigi W.`), `huntall` and
+`!class:scout` took the tank next to them.
 
 **Ubuntu list (in game, as a human, one bench):**
 1. The pick menu: looks (two lines a class, the stats and abilities line, `*` on yours, full and
@@ -348,7 +357,8 @@ antidote giving the medic pick back. Bench plugins (not shipped) drove it.
   `a_failed_install_leaves_nothing_half_in`, `a_failed_update_puts_the_old_class_back`,
   `the_class_kind_is_known_and_asks_about_creatures`, `a_mode_carries_its_classes`); weaponlayer
   `the_class_behaviors_are_shared`; mcp `class_routes_follow_the_policy`; `studio::gen::cls::tests` (3);
-  `editor::components::tests::class_keys_are_in_the_fgd_and_the_library`; `setup::core::tests::classes_load_before_mode_plugins`.
+  `editor::components::tests::class_keys_are_in_the_fgd_and_the_library`; `setup::core::tests::classes_load_before_mode_plugins`;
+  `creatures::tests::hates_takes_a_class`.
 - Re-run (code they cover changed): mcp `every_route_has_an_explicit_policy`, `typed_tools_are_never_stronger_than_app_call`,
   `mcp_route_coverage -- --ignored`; weaponkind, community, communitylib suites; creaturekind `kind_of`;
   `gen::tests::every_node_snapshot` (expected to fail already at weapon-studio's HEAD: weapon event nodes missing from
@@ -357,7 +367,7 @@ antidote giving the medic pick back. Bench plugins (not shipped) drove it.
   app/ui/tests/weapons-layer.schema.json); review and commit the regenerated file.
 - The 105 Game Mode Studio Playwright specs through `tools-dev` (they need the real backend); then `cargo clippy`.
 
-**Known gaps:** creature `hates = class:<name>` needs the brain (`LsIsHostilePlayer` can't ask a plugin: gm_classes
-would publish each player's class, e.g. a server-side info key); the real 3D model view in Class Studio wasn't seen
+**Known gaps:** creature `hates = class:` needs a brain with `ls_creature_ver` 4 (branch `ls-classes`, not yet
+merged into the shipped brain; Creature Studio has no picker for it, type it in the file); the real 3D model view in Class Studio wasn't seen
 (models faked in Playwright); hold-E abilities, wall climb and the ability-kill chat line not seen in game; send to
 servers is app-only over MCP (refused, not asked).

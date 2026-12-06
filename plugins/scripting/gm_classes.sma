@@ -98,6 +98,8 @@ new bool:g_susp[33], bool:g_lite[33], bool:g_modelSet[33];
 new g_menuOnly[33][160], bool:g_menuStation[33];
 /* giving the class's weapons right now (api_giving: a mode's own pickup rules let them pass) */
 new bool:g_giving[33];
+/* the class the brain knows for creature hates = class:<name> (ls_creature class; brain ls_creature_ver 4+) */
+new g_pub[33] = { -1, ... }, bool:g_brainClass;
 new g_trDepth, g_curSlot = -1;
 
 new bool:g_freeze, g_round, Float:g_roundAt;
@@ -688,6 +690,7 @@ public plugin_init()
 	g_fwChosen = CreateMultiForward("lsc_on_chosen", ET_IGNORE, FP_CELL, FP_CELL);
 	g_fwAbility = CreateMultiForward("lsc_on_ability", ET_IGNORE, FP_CELL, FP_CELL, FP_CELL);
 	g_menuCb = menu_makecallback("menu_item_cb");
+	g_brainClass = get_cvar_num("ls_creature_ver") >= 4;
 	log_amx("[classes] %d classes; mode %s offers %d (pick %s, when %s, change %s)%s", g_n, g_modeId, g_nOffer,
 		PICK_WORDS[g_pick], g_whenRound ? "round" : "spawn", g_changeNow ? "now" : "next", g_modeFile ? "" : " - no classes file for this mode");
 }
@@ -835,6 +838,20 @@ public task_apply(task)
 			show_class_menu(id);
 		}
 	}
+	publish(id);
+}
+
+/* tell the brain this player's class (creatures with hates = class:<name>); only on a change */
+stock publish(id)
+{
+	new c = is_user_connected(id) ? g_cls[id] : -1;
+	if (!g_brainClass || c == g_pub[id])
+		return;
+	g_pub[id] = c;
+	if (c >= 0)
+		server_cmd("ls_creature class %d %s", id, g_cName[c]);
+	else
+		server_cmd("ls_creature class %d", id);
 }
 
 stock clear_class(id)
@@ -855,6 +872,7 @@ stock clear_class(id)
 			ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
 	}
 	g_hudText[id][0] = 0;
+	publish(id);
 }
 
 /* stock weapon's spare ammo, full */
@@ -938,6 +956,7 @@ stock apply_class(id, c)
 	lsab_reset(id);
 	g_cls[id] = c;
 	g_susp[id] = false;
+	publish(id);
 	/* (a Zombie Plague class: ZP's pick, not the next spawn's) */
 	if (!g_lite[id])
 		g_next[id] = c;
@@ -2305,6 +2324,12 @@ public cmd_reload(id, level, cid)
 public client_disconnected(id)
 {
 	g_cls[id] = -1;
+	if (g_pub[id] >= 0)
+	{
+		g_pub[id] = -1;
+		if (g_brainClass)
+			server_cmd("ls_creature class %d", id);
+	}
 	g_next[id] = -1;
 	g_hudText[id][0] = 0;
 	g_menuRound[id] = 0;

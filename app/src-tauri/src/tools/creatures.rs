@@ -700,7 +700,7 @@ fn set_key(t: &mut Creature, key: &str, value: &str) {
         "target" => t.target = name_index(value, &TARGETS, &t.target),
         "hates" => {
             let v = value.to_ascii_lowercase();
-            t.hates = if ["t", "terrorist", "1"].contains(&v.as_str()) { "t" } else if ["ct", "2"].contains(&v.as_str()) { "ct" } else { "all" }.into();
+            t.hates = if is_class_hates(&v) { v.as_str() } else if ["t", "terrorist", "1"].contains(&v.as_str()) { "t" } else if ["ct", "2"].contains(&v.as_str()) { "ct" } else { "all" }.into();
         }
         "respawn" => t.respawn = n(t.respawn, "respawn"),
         "corpse_time" => t.corpse_time = n(t.corpse_time, "corpse_time"),
@@ -1224,8 +1224,8 @@ pub fn check_with(types: &[Creature], installed: usize) -> Vec<Problem> {
                 out.push(problem(at, k, format!("Pick one of: {}.", list.join(", ")), true));
             }
         }
-        if !["all", "t", "ct"].contains(&t.hates.as_str()) {
-            out.push(problem(at, "hates", "Pick all, t or ct.", true));
+        if !["all", "t", "ct"].contains(&t.hates.as_str()) && !is_class_hates(&t.hates) {
+            out.push(problem(at, "hates", "Pick all, t, ct, class:<name> or !class:<name> (a-z, 0-9, _).", true));
         }
         if !["red", "yellow", "none"].contains(&t.blood.as_str()) {
             out.push(problem(at, "blood", "Pick red, yellow or none.", true));
@@ -2995,8 +2995,22 @@ pub fn routes() -> Router<Shared> {
         .route("/api/tools/creatures/used-by", get(api_used_by))
 }
 
+/// `class:<name>` (only players of that class) or `!class:<name>` (all but them), as the brain reads it
+fn is_class_hates(v: &str) -> bool {
+    let name = v.strip_prefix('!').unwrap_or(v).strip_prefix("class:").unwrap_or("");
+    !name.is_empty() && name.len() <= 24 && name.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'_')
+}
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn hates_takes_a_class() {
+        let t = super::types_of("[a]\nhates = class:scout\n[b]\nhates = !Class:Tank_2\n[c]\nhates = class:bad-name\n[d]\nhates = class:\n");
+        let h: Vec<&str> = t.iter().map(|x| x.hates.as_str()).collect();
+        assert_eq!(h, ["class:scout", "!class:tank_2", "all", "all"]);
+        assert!(super::is_class_hates("class:scout") && !super::is_class_hates("class:a b"));
+    }
+
     #[test]
     fn placed_lists_the_barnacle_and_turrets_with_their_map_keys() {
         let p = super::placed();
