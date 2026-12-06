@@ -273,3 +273,97 @@ bolt sniper offered to buy):
 Weaker weapons (a 250 rpm rifle with a 3 deg cone, a slow plasma launcher) were left in the shop
 by most bots, as intended: 2 bought in 5 rounds. The shotgun and sniper went unbought in this
 run (only bots whose favorite is that kind weigh them up; few of the 10 were).
+
+## 7. The creative layer (plan, agreed 2026-12-06; not built yet unless marked)
+
+The user asked for "any super creative idea" (a UT99 translocator, a bouncing disc), for every
+slot to take stock and custom assets, for built-in effects, and for agents to build weapons over
+MCP. One design for all of it:
+
+### 7.1 Assets: stock and custom in every slot
+- Every model (v_, p_, w_, projectile), sound (fire, reload, draw, empty, hit) and sprite (HUD,
+  crosshair, effect sprites) slot uses the existing pickers: Creature Studio's ModelPicker
+  (`single` mode, built), the sound search, AssetField/AssetDefaultField for sprites. They list the
+  game's own (valve and cstrike) with search, a 3D or audio preview and the source shown
+  (Game / Half-Life / Custom), plus Import.
+- Import already checks (tools/assetimport.rs, shared with the Content Browser): the real type
+  by its first bytes, size (96 MB), a safe name, a model's T and sequence files; sounds are
+  converted to PCM 16-bit mono 22050 Hz by soundconv.rs (pure Rust, no external program).
+  Weapon Studio adds: a v_ model's sequences mapped to the base's actions (idle, shoot, reload,
+  draw) with a clear message for each missing one; a sprite's header; and a precache count
+  warning against the engine's 512 models / 512 sounds (the map's, the mode's, ours).
+- Custom files travel with the weapon: send to servers (`own:weapons` block, built), FastDL
+  (built: models/, sound/, sprites/), community packages (built, relocated under the namespace).
+
+### 7.2 Effects: one system with Game Mode Studio
+Game Mode Studio's effects are generated per mode (Effect Burst, Dynamic Light, Decal, Beam
+Ring, Trail, Tracer, with the shared per-frame guard `lsg_msg_room`). There's no runtime both can
+call, so the plan is one include, `include/ls_fx.inc`: the same effect kinds, names, limits and
+budget, used by gm_customweapons now; the Studio generator can emit calls to it later (then it's
+one system in code too, not just in vocabulary).
+- Events: fire (muzzle), hit (player / world), projectile trail, impact, bounce, kill, headshot.
+- Kinds: muzzle light (TE_DLIGHT), smoke (TE_SMOKE), sparks (TE_SPARKS), tracer (TE_TRACER),
+  beam (TE_BEAMPOINTS), trail (TE_BEAMFOLLOW), decal (TE_GUNSHOTDECAL / TE_DECAL with the
+  Studio's DECALS list), blood (TE_BLOODSPRITE), explosion (TE_EXPLOSION), ring
+  (TE_BEAMCYLINDER), streak (TE_STREAK_SPLASH), Studio's Effect Burst kinds (firework,
+  implosion, tar, teleport, lava), screen shake and fade (ScreenShake / ScreenFade).
+- Each with color, size and life within limits; a stock sprite or the player's own.
+- Caps (cvars): effect messages per shot (6), per player per second (60), per server frame (24);
+  over the cap the effect is skipped and logged once a second, never queued.
+- The studio shows each effect as a short animated mock (SVG) or its sprite's first frame.
+
+### 7.3 Projectiles and hitscan: general physics, not presets
+weapons.ini keys (projectile): `proj_speed`, `proj_accel`, `proj_gravity`, `proj_drag`,
+`proj_bounces`, `proj_elastic`, `proj_friction`, `proj_sticky` (none, world, players),
+`proj_pierce`, `proj_life`, `proj_fuse`, `proj_arm`, `proj_homing` (strength), `proj_home_cone`,
+`proj_return` (boomerang), `proj_orbit`, `proj_split` (`<child section> <count> <on: impact|timer|
+expire> [spread deg]`, children are their own `[name.child]` sections, 2 levels deep),
+`proj_remote` (detonate on alt fire / reload), `proj_size`, `proj_model`, `proj_spin`.
+Hitscan: `ricochet` (bounces, max angle), `penetrate` (thin walls, units, damage kept),
+`chain` (targets, range, damage kept), `beam` (held: tick rate, damage or heal per tick),
+`cone_area` (flamethrower: angle, range, ticks).
+Runtime: one projectile entity class with a think loop (no per-projectile tasks); every event
+(bounce, stick, pierce, split, return, expire, hit player, hit world) fires the weapon's triggers
+with position, normal and target.
+Caps: live projectiles per player (24) and per server (128), children per split (8), entity
+headroom (no spawn when fewer than 64 free edicts), traces per frame (64); over a cap the spawn is
+refused and logged once a second.
+
+### 7.4 Behaviors on triggers (no code)
+Triggers: primary, secondary (attack2), reload key, use, held, timer, and the events above.
+Behaviors (each with its settings): teleport to the projectile (hull check for a safe spot,
+telefrag option), knockback and self-boost, grapple / pull, freeze / slow, burn / poison / heal
+over time, lifesteal, mine (sticky / proximity), remote detonate, homing, gravity change, shield /
+deflect, spawn a creature (Creature Studio type), zoom level, charge-up shot, alt-fire mode
+switch, steal ammo, mark / reveal target, play an effect.
+weapons.ini: `on_<trigger> = <behavior> key=value ...; <behavior> ...` (up to 4 per trigger).
+
+### 7.5 Weapon logic in Game Mode Studio's graph
+For anything the blocks don't cover: a weapon may carry a small graph, edited on the Studio's
+own canvas (no second graph system) and compiled with the Studio's generator into
+`lsw_<name>.amxx`, which listens to gm_customweapons' forwards. New events for everyone in the
+Studio: On Weapon Fire, Alt Fire, Hit, Projectile Land / Touch / Bounce, Reload, Equip, Kill
+(weapon, player, position, normal, target). Every existing node works inside them.
+
+### 7.6 Bots
+A weapon gets a role: `gun` (default), `utility` or `movement`. The brain never takes a
+utility or movement weapon out to fight (ls_weapon def `role=`); using a translocator well is a
+stretch goal.
+
+### 7.7 Shipped examples (also the in-game test cases)
+Translocator (behaviors only: disc on primary, teleport + telefrag on secondary), bouncing disc
+launcher, cluster grenade, chain-lightning gun, grappling hook, sticky mine, and one weapon with
+a logic graph.
+
+### 7.8 Agents (MCP): parity with the UI
+Tools: weapons list / read / create / update / delete (delete asks like other content); asset
+browse and search, import with the same checks; the weapon's graph through the existing
+`studio_draft_open` / `studio_edit` tools; the visualizer as data (spread points, timeline,
+damage and shots to kill, projectile path); check; test-fire in Play or a local server, the
+balance test, send and share, all under mcp/routes.rs's policy (changes ask, nothing bypasses).
+docs/MCP.md gets "Make a weapon with an agent" with the translocator as the example.
+
+### 7.9 Limits, said in the help
+Inputs are the game's keys (fire, alt fire, reload, use). Alt actions need animations in the
+first-person model. No client prediction: projectiles and teleports show a ping late online.
+Effects and entities have per-second caps.
