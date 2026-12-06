@@ -40,6 +40,7 @@ import { KitOverlay } from "./KitOverlay"; // P5: mode kit areas and paths
 import { FlatHandles, startFlatMove } from "./FlatHandles"; // Parity A: 2D handles and moves
 import { FlatGrid } from "./FlatGrid"; // Parity A
 import { EntityBatch, LinkBatch } from "./EntityBatch"; // Parity A: entities in a few draws
+import { SpawnerIcons } from "./SpawnerIcons"; // a weapon or item spawner's icon in the 2D views
 import { EffectPreviews } from "./EffectPreviews"; // beams, lasers and shooters drawn as in the game
 import { StockPreviews } from "./StockPreviews"; // tracks, turret aim and trigger_setorigin drawn as in the game
 import { QuietWhileDragging, wrapRootInvalidate } from "./paneRedraw"; // Parity A: redraw only the panes that changed
@@ -313,9 +314,11 @@ function Entities() {
   const isGhost = (e: DocEntity) => /^cycler(_sprite)?$/.test(e.classname) && /\.mdl$/i.test(keyOf(e.keys, "model") ?? "") && !/^box/.test(keyOf(e.keys, "ls_collision") ?? "");
   const list = collisionView ? shown.filter((e) => !isGhost(e)) : shown;
   const ghosts = collisionView ? shown.filter(isGhost) : [];
+  const flatPane = usePaneView() !== "3d";
   return (
     <>
       <EntityBatch ents={list} look={entityLook} yaw={yawOf} />
+      {flatPane && <SpawnerIcons ents={list} />}
       {ghosts.map((e) => {
         const o = originOf(e.keys);
         return o ? (
@@ -337,7 +340,13 @@ function PickedEntities() {
     const ids = new Set(sel);
     return pointEntities(ents).filter((e) => ids.has(e.id));
   }, [ents, sel]);
-  return list.length ? <EntityBatch ents={list} look={entityLook} yaw={yawOf} picked /> : null;
+  const flatPane = usePaneView() !== "3d";
+  return list.length ? (
+    <>
+      <EntityBatch ents={list} look={entityLook} yaw={yawOf} picked />
+      {flatPane && <SpawnerIcons ents={list} />}
+    </>
+  ) : null;
 }
 
 /** Where an entity is: its origin, or the middle of its brushes. */
