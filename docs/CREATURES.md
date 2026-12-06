@@ -320,18 +320,25 @@ That only makes sense after the MonsterMod spike (§6.3) confirms it runs under 
 
 ## 7. What's left
 
-- **Creature Studio UI** (Tools > Make): a form over creatures.ini types, plus spawn groups and waves placed through the editor's
-  component library. Custom behaviors come later via Game Mode Studio nodes.
-- **Bosses**: phases, ground pound (ScreenShake + radius damage), summons. Only a big melee type for now.
-- **Flying and swimming** creatures (no nav mesh in the air), teleporting, support and summoning specials.
-- **Turrets**: real yaw/pitch bone controllers and a deploy animation; now the whole model turns.
-- **Breaking barricades on purpose**: attack the blocking `func_breakable`/`ls_barricade` on a path failure. Now only what's
-  right in front gets smashed.
-- **Projectiles** for spitters (a visible glob with travel time), and gibs.
-- Our own creature models (4 + boss) as first candidates.
-- Bot side: W2's `@creatures` and the aim model on entity targets (`gm_humanbots`).
-- **Testing**: the code compiles (syntax-checked with g++ 12; CI builds win32/linux32) but hasn't been run in game yet. Check
-  movement on stock maps with and without a nav mesh, HL model animations by activity, and the precache warnings.
+Refreshed for 1.2 (2026-12-06). Done since this list was first written:
+- **Creature Studio** (Tools > Create) is out of beta in 1.2: types over creatures.ini, Waves & spawn groups, Apply to
+  game / Spawn one on the running map, Send to servers, and sharing on Community. Unsaved edits are kept for recovery.
+- **Attacks and specials**: ranged attackers (spitter, zap, the gun-carrying types), the `shockwave` attack (radius hit
+  with its own sprite), enraging below a share of health (`enrage_below`), tiers (skin, body and health per tier), the
+  barnacle, and bought turrets on the players' side (`ls_creature_friendly_max`).
+- **Tested in game**: crowds, stuck and pathing were measured on sim copies of the playtest server (§7b), and creatures
+  run in Last Stand, Zombie Escape and the Studio's playtests.
+
+Still left:
+- **Bosses**: phases and summons. The boss type is a big melee creature that enrages; no phase changes yet.
+- **Flying and swimming** creatures (no nav mesh in the air or water), and teleporting, support and summoning specials
+  (the `special` category is reserved for them).
+- **Turrets**: real yaw/pitch bone controllers and a deploy animation; the whole model still turns as it sweeps.
+- **Breaking barricades on purpose**: attack the blocking `func_breakable`/`ls_barricade` when a path fails. Only what's
+  right in front gets smashed now.
+- **Projectiles** for spitters (a visible glob with travel time): a ranged attack hits when it's made. Gibs on death.
+- **Our own creature models** (4 + boss) as first candidates; the types use Half-Life's models (and stand-ins) today.
+- **Custom behaviors** through Game Mode Studio nodes beyond spawning, targeting and the creature events.
 
 ## 7b. Measured: crowds, stuck and animations (2026-11-12)
 
