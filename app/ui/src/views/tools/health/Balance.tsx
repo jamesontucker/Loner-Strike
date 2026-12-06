@@ -137,10 +137,16 @@ function Setup({ maps, blocked: other, onStarted }: { maps: ToolProps["maps"]; b
   const total = Number(runs) * skills.length;
   const toggle = (s: number) => setSkills((v) => (v.includes(s) ? (v.length > 1 ? v.filter((x) => x !== s) : v) : [...v, s].sort()));
 
+  // a weapon test runs on a mode with rounds, two teams and buying: another pick moves to Classic
+  const duelModes = o?.duelModes ?? ["classic"];
+  useEffect(() => {
+    if (weapon && o && !duelModes.includes(pickedMode)) setMode("classic");
+  }, [weapon, o, pickedMode]); // eslint-disable-line react-hooks/exhaustive-deps
   const go = async () => {
     if (!o) return;
     setStarting(true);
-    const r = await startBalance({ map: o.map, mode: pickedMode, minutes: Number(minutes), bots: Number(bots), server: o.server, runs: Number(runs), skills, ...(weapon ? { weapon, against } : {}) });
+    const duelMode = weapon && !(o.duelModes ?? ["classic"]).includes(pickedMode) ? "classic" : pickedMode;
+    const r = await startBalance({ map: o.map, mode: duelMode, minutes: Number(minutes), bots: Number(bots), server: o.server, runs: Number(runs), skills, ...(weapon ? { weapon, against } : {}) });
     setStarting(false);
     if (r.error || !r.ok) return toast(serverText(r) || tx("balCouldntStart"), true);
     onStarted();
@@ -169,10 +175,10 @@ function Setup({ maps, blocked: other, onStarted }: { maps: ToolProps["maps"]; b
         {map && (opts.isError || opts.data?.error) && <LoadError text={opts.data?.error ?? tx("couldntReadMapsDetails")} onRetry={() => opts.refetch()} />}
         {o && (
           <>
-            <Row name={tx("gameMode")}>
-              <select value={pickedMode} onChange={(e) => setMode(e.target.value)} aria-label={tx("gameMode")}>
+            <Row name={tx("gameMode")} note={weapon ? tx("wtModeNote") : undefined}>
+              <select value={pickedMode} onChange={(e) => setMode(e.target.value)} aria-label={tx("gameMode")} data-testid="bal-mode">
                 {o.modes.map((m) => (
-                  <option key={m.id} value={m.id}>
+                  <option key={m.id} value={m.id} disabled={!!weapon && !(o.duelModes ?? ["classic"]).includes(m.id)}>
                     {modeName(m)}
                   </option>
                 ))}

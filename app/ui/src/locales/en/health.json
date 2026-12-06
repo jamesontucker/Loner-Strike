@@ -272,5 +272,6 @@
   "wtTtkN_one": "From {{count}} kill",
   "wtTtkN_other": "From {{count}} kills",
   "wtShare": "{{share}} ({{low}}–{{high}})",
-  "wtNote": "Time to kill: the median from a victim's first hit by the killer to the kill. Win share: rounds its side won (80% range in brackets). Kills with anything else (pistols, knives, grenades): {{other}}."
+  "wtNote": "Time to kill: the median from a victim's first hit by the killer to the kill. Win share: rounds its side won (80% range in brackets). Kills with anything else (pistols, knives, grenades): {{other}}.",
+  "wtModeNote": "A weapon test needs rounds, two teams and buying, so it runs on Classic or Match; the other modes are greyed out."
 }

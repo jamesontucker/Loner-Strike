@@ -207,7 +207,7 @@ test("Mode balance: a weapon test pits a custom weapon against stock ones and re
   await page.route("**/api/tools/maps", (r) => json(r, { maps: [{ name: "de_dust2", nav: true, cat: "de" }] }));
   await page.route("**/api/tools/health/progress", (r) => json(r, { active: false, run: null }));
   await page.route("**/api/tools/health/options**", (r) =>
-    json(r, { map: "de_dust2", game: "cstrike", hasNav: true, hasKnowledge: true, servers: [], server: null, modes: [{ id: "classic", name: "Classic" }], mode: "classic", bots: 10, minutes: 5, limits: { minutes: [1, 30], bots: [2, 30] }, why: null, busy: null, running: false }),
+    json(r, { map: "de_dust2", game: "cstrike", hasNav: true, hasKnowledge: true, servers: [], server: null, modes: [{ id: "classic", name: "Classic" }, { id: "csdm", name: "Deathmatch" }], mode: "csdm", duelModes: ["classic", "match"], bots: 10, minutes: 5, limits: { minutes: [1, 30], bots: [2, 30] }, why: null, busy: null, running: false }),
   );
   const stat = (weapon: string, o: Record<string, unknown>) => ({ weapon, rounds: 12, kills: 0, deaths: 0, kd: 0, ttk: null, ttkN: 0, wins: 0, losses: 0, winShare: 0.5, low: 0.3, high: 0.7, lean: "unsure", ...o });
   const report = {
@@ -231,7 +231,12 @@ test("Mode balance: a weapon test pits a custom weapon against stock ones and re
   });
   await page.goto("/tools-dev.html?open=balance");
   await page.getByRole("combobox", { name: "Map" }).selectOption("de_dust2");
+  await expect(page.getByTestId("bal-mode")).toHaveValue("csdm");
   await page.getByTestId("bal-weapon").selectOption("plasma");
+  // no rounds in Deathmatch: the weapon test moves to Classic, and Deathmatch is greyed out
+  await expect(page.getByTestId("bal-mode")).toHaveValue("classic");
+  await expect(page.getByTestId("bal-mode").locator('option[value="csdm"]')).toBeDisabled();
+  await expect(page.getByText("A weapon test needs rounds, two teams and buying")).toBeVisible();
   const against = page.getByRole("group", { name: "Against" });
   await expect(against.getByRole("button", { name: "ak47" })).toHaveAttribute("aria-pressed", "true");
   await against.getByRole("button", { name: "awp" }).click();

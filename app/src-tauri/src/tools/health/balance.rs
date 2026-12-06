@@ -153,6 +153,10 @@ pub struct Duel {
     pub against: Vec<String>,
 }
 
+/// The modes a weapon test runs in as picked (rounds, two teams, buying, no weapon rules of their
+/// own); any other mode picked runs it as Classic (health.rs plan).
+pub const DUEL_MODES: &[&str] = &["classic", "match"];
+
 /// The stock weapons a test can pit against (gm_customweapons' bases).
 pub const STOCK: &[&str] = &[
     "ak47", "m4a1", "galil", "famas", "aug", "sg552", "mp5navy", "p90", "ump45", "mac10", "tmp", "m249", "m3", "xm1014", "awp", "scout", "g3sg1", "sg550", "deagle", "usp", "glock18", "p228", "fiveseven", "elite",
@@ -405,6 +409,7 @@ mod tests {
         assert_eq!(d.cvar(), "plasma ak47 m4a1");
         assert!(Duel::asked("plasma", &["laser".into()]).is_err() && Duel::asked("../x", &["ak47".into()]).is_err());
         // rounds 1-2 vs ak47 (custom: T then CT), 3-4 vs m4a1
+        assert!(DUEL_MODES.contains(&"classic") && !DUEL_MODES.contains(&"csdm"));
         assert_eq!((Duel::custom_side(1), Duel::custom_side(2), d.stock(1), d.stock(2), d.stock(3), d.stock(5)), (1, 2, "ak47", "ak47", "m4a1", "ak47"));
         let r = rec(
             &[(0.0, 1), (60.0, 1), (120.0, 1), (180.0, 2)],

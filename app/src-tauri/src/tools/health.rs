@@ -1905,6 +1905,8 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
     };
     let modes = modes_from(&src, &game.hl);
     let mode = if req.mode.is_empty() { "classic".to_string() } else { req.mode.clone() };
+    // a weapon test needs rounds, two teams and buying: other modes run it as Classic
+    let mode = if duel.is_some() && !balance::DUEL_MODES.contains(&mode.as_str()) { "classic".to_string() } else { mode };
     let mode_name = modes.iter().find(|(id, _)| *id == mode).map(|(_, n)| n.clone()).ok_or_else(|| crate::i18n::Msg::new("tools.health.pickOneServersGame", "Pick one of the server's game modes.").en())?;
     let root = crate::servers::root_for(&client)?;
     let when = now_ms() / 1000;
@@ -2041,7 +2043,7 @@ fn options(st: &Shared, map: &str) -> Result<Value, String> {
     Ok(json!({
         "map": m.name, "game": gf, "hasNav": nav.is_some(), "hasKnowledge": lsv.is_some(),
         "servers": list.iter().map(|e| json!({"id": e.id, "name": e.name})).collect::<Vec<_>>(),
-        "server": first.map(|e| e.id.clone()), "modes": modes, "mode": mode,
+        "server": first.map(|e| e.id.clone()), "modes": modes, "mode": mode, "duelModes": balance::DUEL_MODES,
         "fromGame": first.is_none().then_some(FROM_GAME_NOTE),
         "bots": 12, "minutes": 5, "limits": {"minutes": [MINUTES.0, MINUTES.1], "bots": [BOTS.0, BOTS.1]},
         "why": why, "busy": setup_busy().or_else(user_busy), "running": running_now(),

@@ -18,6 +18,8 @@ export type Options = Err & {
   server: string | null;
   modes: { id: string; name: string }[];
   mode: string;
+  /** the modes a weapon test runs in as picked (others: as Classic) */
+  duelModes?: string[];
   bots: number;
   minutes: number;
   limits: { minutes: [number, number]; bots: [number, number] };
