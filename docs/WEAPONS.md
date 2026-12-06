@@ -99,9 +99,9 @@ scoutz, pistols, gungame*) default to none. Game Mode Studio modes keep the list
 (`Graph.weapons`, a field like `dataTables`) and `register_mode` writes the file; built-in modes
 get theirs from Weapon Studio's Modes tab (like Creature Studio's Waves tab).
 
-## 3. Plugin runtime: gm_weapons.amxx
+## 3. Plugin runtime: gm_customweapons.amxx
 
-A new plugin (not more lines in gm_components). Natives and forwards in `include/ls_weapons.inc`.
+A new plugin, gm_customweapons (not more lines in gm_components; `gm_weapons` is the older weapon-restriction cvar). Natives and forwards in `include/ls_weapons.inc`.
 
 ### 3.1 One weapon in hand
 
@@ -125,7 +125,7 @@ A new plugin (not more lines in gm_components). Natives and forwards in `include
   `proj_speed` and do their effect on touch.
 - **Reload.** `Ham_Weapon_Reload` / `Ham_Item_PostFrame`: our clip size and reload time
   (`m_flNextAttack`, `m_fInReload`), shells one by one for pump.
-- **The mode.** gm_weapons reads `data/gamemodes/current.txt` (as the other plugins do) and
+- **The mode.** gm_customweapons reads `data/gamemodes/current.txt` (as the other plugins do) and
   its `<mode>.weapons.ini`.
 - **Speed.** `Ham_CS_Item_GetMaxSpeed` (post) returns `speed`.
 - **Zoom.** Secondary attack sets FOV for zoom 1/2.
@@ -217,7 +217,7 @@ Inventory (P1: in this branch; Later: after review). See §5.1 for each.
 | AI Conversation card | smartchat `killer_weapon` | the shown name in the card | Later |
 | Map simulator, balance tester | gm_simrec, balance.rs | sim logs tag custom weapons; "balance test a weapon" | Later (test harness P1 for our own numbers) |
 | Replay viewer, demo-to-clip, HLTV, kill feed | DeathMsg weapon, gm_simrec `K` rows | base icon in feed; log + replay show the custom name | Later |
-| Play, local and Linux dedicated servers | plugin + files | gm_weapons ships in every install; send to servers | P1 |
+| Play, local and Linux dedicated servers | plugin + files | gm_customweapons ships in every install; send to servers | P1 |
 | FastDL | fastdl.rs custom files | models/sounds/sprites of weapons included | P1 |
 | Community browser | kinds | new kind `weapon` (+ list service KINDS) | P1 |
 | MCP server and app API | default-deny route list | list read routes and reviewed saves | Later |
