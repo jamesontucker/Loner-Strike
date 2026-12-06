@@ -9,6 +9,7 @@
 //! `Gen::limit_expr("<id>")`, and size any array by `max`. The UI side is limits.ts (same ids).
 
 use super::graph::{Graph, Problem, Variable};
+use crate::i18n::Msg;
 use serde_json::{json, Value};
 
 pub struct Limit {
@@ -95,9 +96,9 @@ pub fn problems(g: &Graph) -> Vec<Problem> {
     let mut p = Vec::new();
     let files = precache_count(g);
     if files > PRECACHE_MAX {
-        p.push(Problem { level: "error", node: None, pin: None, edge: None, message: format!("This mode loads {files} files of its own (models, sounds, sprites); the most is {PRECACHE_MAX}: the game holds 512 models and 512 sounds for everything on the server.") });
+        p.push(Problem { level: "error", node: None, pin: None, edge: None, message: Msg::new("studio.check.limits.tooManyFiles", "This mode loads {{count}} files of its own (models, sounds, sprites); the most is {{max}}: the game holds 512 models and 512 sounds for everything on the server.").arg("count", files).arg("max", PRECACHE_MAX).en() });
     } else if files > PRECACHE_WARN {
-        p.push(Problem { level: "warning", node: None, pin: None, edge: None, message: format!("This mode loads {files} files of its own (models, sounds, sprites): on a map with many of its own, the game's 512 could run out.") });
+        p.push(Problem { level: "warning", node: None, pin: None, edge: None, message: Msg::new("studio.check.limits.manyFiles", "This mode loads {{count}} files of its own (models, sounds, sprites): on a map with many of its own, the game's 512 could run out.").arg("count", files).en() });
     }
     for l in LIMITS {
         if !g.nodes.iter().any(|n| l.kinds.contains(&n.kind.as_str())) {
@@ -107,8 +108,12 @@ pub fn problems(g: &Graph) -> Vec<Problem> {
         let n = v.default.as_f64().unwrap_or(l.default as f64);
         if n > l.lag_above as f64 {
             // (players' games are sent so many at once: many in sight lag or pop in)
-            let why = if l.id == "visible_things" { "if many are in sight at once, players may lag or see things pop in and out" } else { "that may lag servers with many players" };
-            p.push(Problem { level: "warning", node: None, pin: None, edge: None, message: format!("{} is set to {} (the default is {}): {why}.", l.label, n.round(), l.default) });
+            let message = if l.id == "visible_things" {
+                Msg::new("studio.check.limits.raisedVisible", "{{label}} is set to {{value}} (the default is {{default}}): if many are in sight at once, players may lag or see things pop in and out.")
+            } else {
+                Msg::new("studio.check.limits.raisedLag", "{{label}} is set to {{value}} (the default is {{default}}): that may lag servers with many players.")
+            };
+            p.push(Problem { level: "warning", node: None, pin: None, edge: None, message: message.arg("label", l.label).arg("value", n.round()).arg("default", l.default).en() });
         }
     }
     p

@@ -8,6 +8,7 @@
 //!   5. a graph over 1,000 nodes
 
 use super::graph::{flow_from, Graph, Problem, View, LOOPS};
+use crate::i18n::Msg;
 use serde_json::Value;
 use std::collections::BTreeSet;
 
@@ -108,9 +109,9 @@ pub fn hints<'a>(g: &'a Graph, v: &View<'a>) -> Vec<Problem> {
     for l in loops.iter().copied().filter(|l| !inside_another.contains(l)) {
         let (s, unknown, depth) = steps(v, &loops, l, &mut vec![]);
         if depth >= 2 && s > BIG_STEPS {
-            p.push(Problem::warn(Some(l), format!("This runs about {} steps; big loops spread over frames and may run slowly.", group(s))));
+            p.push(Problem::warn(Some(l), Msg::new("studio.check.perf.runsAboutSteps", "This runs about {{count}} steps; big loops spread over frames and may run slowly.").arg("count", group(s)).en()));
         } else if depth >= 3 && unknown {
-            p.push(Problem::warn(Some(l), "Loops three deep: this can run a great many steps; big loops spread over frames and may run slowly."));
+            p.push(Problem::warn(Some(l), Msg::new("studio.check.perf.loopsThreeDeep", "Loops three deep: this can run a great many steps; big loops spread over frames and may run slowly.").en()));
         }
     }
 
@@ -120,11 +121,11 @@ pub fn hints<'a>(g: &'a Graph, v: &View<'a>) -> Vec<Problem> {
         let flow = flow_from(v, &t.id, &["then"]);
         let busy = flow.iter().any(|n| SPAWNS.iter().any(|(k, _)| *k == kind(n)) || to_everyone(v, n, kind(n)) || body_pin(v, n).is_some());
         if every < 0.05 && busy {
-            p.push(Problem::warn(Some(&t.id), "This runs every frame or nearly: what it spawns, shows to everyone or loops over adds up fast. Half a second or more is usually plenty."));
+            p.push(Problem::warn(Some(&t.id), Msg::new("studio.check.perf.runsEveryFrame", "This runs every frame or nearly: what it spawns, shows to everyone or loops over adds up fast. Half a second or more is usually plenty.").en()));
         }
         if every < 0.1 {
             for n in flow.iter().filter(|n| to_everyone(v, n, kind(n))) {
-                p.push(Problem::warn(Some(n), "Players on slow connections may see some effects skipped."));
+                p.push(Problem::warn(Some(n), Msg::new("studio.check.perf.slowConnectionsSkip", "Players on slow connections may see some effects skipped.").en()));
             }
         }
     }
@@ -146,13 +147,13 @@ pub fn hints<'a>(g: &'a Graph, v: &View<'a>) -> Vec<Problem> {
             continue;
         }
         if !g.nodes.iter().any(|n| removers.contains(&kind(&n.id))) {
-            p.push(Problem::warn(Some(s), "This keeps spawning; once the entity limit is reached, spawns are skipped."));
+            p.push(Problem::warn(Some(s), Msg::new("studio.check.perf.keepsSpawning", "This keeps spawning; once the entity limit is reached, spawns are skipped.").en()));
         }
     }
 
     // 5. a very big graph
     if g.nodes.len() > BIG_GRAPH {
-        p.push(Problem::warn(None, format!("This graph has {} nodes. Consider moving parts into Functions or Macros.", g.nodes.len())));
+        p.push(Problem::warn(None, Msg::new("studio.check.perf.graphHasManyNodes", "This graph has {{count}} nodes. Consider moving parts into Functions or Macros.").arg("count", g.nodes.len()).en()));
     }
     p
 }

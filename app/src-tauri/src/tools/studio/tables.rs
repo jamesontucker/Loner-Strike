@@ -4,6 +4,7 @@
 //! arrays, so a table costs nothing to read. The limits keep the plugin inside AMX Mod X's size.
 
 use super::graph::{label_char, valid_id, Problem};
+use crate::i18n::Msg;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -77,41 +78,41 @@ pub fn validate(tables: &[DataTable], enums: &[(String, usize)]) -> Vec<Problem>
     for t in tables {
         let name = &t.name;
         if !valid_id(&t.id) || t.name.trim().is_empty() || t.name.chars().count() > 30 || !t.name.chars().all(label_char) {
-            p.push(err(format!("The data table \u{201c}{name}\u{201d} needs a name of up to 30 letters, digits, spaces or plain punctuation.")));
+            p.push(err(Msg::new("studio.check.tables.tableNeedsName", "The data table “{{name}}” needs a name of up to 30 letters, digits, spaces or plain punctuation.").arg("name", name).en()));
         }
         if t.columns.is_empty() || t.columns.len() > MAX_COLUMNS {
-            p.push(err(format!("The data table \u{201c}{name}\u{201d} needs 1 to {MAX_COLUMNS} columns.")));
+            p.push(err(Msg::new("studio.check.tables.tableNeedsColumns", "The data table “{{name}}” needs 1 to {{max}} columns.").arg("name", name).arg("max", MAX_COLUMNS).en()));
         }
         if t.rows.len() > MAX_ROWS {
-            p.push(err(format!("The data table \u{201c}{name}\u{201d} has {} rows; the most is {MAX_ROWS}.", t.rows.len())));
+            p.push(err(Msg::new("studio.check.tables.tooManyRows", "The data table “{{name}}” has {{count}} rows; the most is {{max}}.").arg("name", name).arg("count", t.rows.len()).arg("max", MAX_ROWS).en()));
         }
         for c in &t.columns {
             let enum_ok = c.ty.strip_prefix("enum:").map(|e| enums.iter().any(|(id, _)| id == e));
             if !valid_id(&c.id) || c.name.trim().is_empty() || c.name.chars().count() > 30 || !c.name.chars().all(label_char) {
-                p.push(err(format!("A column of \u{201c}{name}\u{201d} needs a name of up to 30 letters, digits, spaces or plain punctuation.")));
+                p.push(err(Msg::new("studio.check.tables.columnNeedsName", "A column of “{{name}}” needs a name of up to 30 letters, digits, spaces or plain punctuation.").arg("name", name).en()));
             }
             if !(matches!(c.ty.as_str(), "number" | "text" | "bool" | "weapon" | "entname") || super::gen::assets::is_type(&c.ty) || enum_ok == Some(true)) {
-                p.push(err(format!("The column \u{201c}{}\u{201d} of \u{201c}{name}\u{201d} has a type that isn't there (an enum that was removed?).", c.name)));
+                p.push(err(Msg::new("studio.check.tables.columnTypeMissing", "The column “{{column}}” of “{{name}}” has a type that isn't there (an enum that was removed?).").arg("column", &c.name).arg("name", name).en()));
             }
         }
         if t.key_col().is_none() {
-            p.push(err(format!("Pick the key column of \u{201c}{name}\u{201d} (the one Get Row finds rows by).")));
+            p.push(err(Msg::new("studio.check.tables.pickKeyColumn", "Pick the key column of “{{name}}” (the one Get Row finds rows by).").arg("name", name).en()));
         }
         let mut keys = std::collections::HashSet::new();
         for (r, row) in t.rows.iter().enumerate() {
             if row.len() != t.columns.len() {
-                p.push(err(format!("Row {} of \u{201c}{name}\u{201d} has {} cells; the table has {} columns.", r + 1, row.len(), t.columns.len())));
+                p.push(err(Msg::new("studio.check.tables.rowCellCount", "Row {{row}} of “{{name}}” has {{cells}} cells; the table has {{columns}} columns.").arg("row", r + 1).arg("name", name).arg("cells", row.len()).arg("columns", t.columns.len()).en()));
                 continue;
             }
             for (c, cell) in t.columns.iter().zip(row) {
                 if let Some(m) = cell_problem(c, cell, enums) {
-                    p.push(err(format!("Row {}, {} of \u{201c}{name}\u{201d}: {m}", r + 1, c.name)));
+                    p.push(err(Msg::new("studio.check.tables.rowCellProblem", "Row {{row}}, {{column}} of “{{name}}”: {{text}}").arg("row", r + 1).arg("column", &c.name).arg("name", name).arg("text", m).en()));
                 }
             }
             if let Some((k, _)) = t.key_col() {
                 let key = row[k].to_string();
                 if !keys.insert(key) {
-                    p.push(err(format!("Row {} of \u{201c}{name}\u{201d} has the same key as another row (keys must differ).", r + 1)));
+                    p.push(err(Msg::new("studio.check.tables.rowSameKey", "Row {{row}} of “{{name}}” has the same key as another row (keys must differ).").arg("row", r + 1).arg("name", name).en()));
                 }
             }
         }
@@ -140,7 +141,7 @@ pub fn dialogue_links(t: &DataTable) -> Vec<Problem> {
         for (i, c) in &nexts {
             let to = row.get(*i).and_then(Value::as_str).unwrap_or("").trim();
             if !to.is_empty() && !to.eq_ignore_ascii_case("end") && !ids.contains(to) {
-                p.push(Problem { level: "warning", node: None, pin: None, edge: None, message: format!("In \u{201c}{}\u{201d}, {} of row \u{201c}{here}\u{201d} goes to \u{201c}{to}\u{201d}, which no row has as its id: the talk ends there. Use a row's id, or end.", t.name, c.name) });
+                p.push(Problem { level: "warning", node: None, pin: None, edge: None, message: Msg::new("studio.check.tables.dialogNextMissing", "In “{{name}}”, {{column}} of row “{{row}}” goes to “{{to}}”, which no row has as its id: the talk ends there. Use a row's id, or end.").arg("name", &t.name).arg("column", &c.name).arg("row", here).arg("to", to).en() });
             }
         }
     }
@@ -149,24 +150,24 @@ pub fn dialogue_links(t: &DataTable) -> Vec<Problem> {
 
 fn cell_problem(c: &Column, v: &Value, enums: &[(String, usize)]) -> Option<String> {
     match c.ty.as_str() {
-        "number" => v.as_f64().filter(|n| n.is_finite() && n.abs() <= 1_000_000.0).map(|_| None).unwrap_or(Some("a number (up to a million) goes here.".into())),
-        "bool" => v.as_bool().map(|_| None).unwrap_or(Some("yes or no goes here.".into())),
+        "number" => v.as_f64().filter(|n| n.is_finite() && n.abs() <= 1_000_000.0).map(|_| None).unwrap_or(Some(Msg::new("studio.check.tables.cellNumber", "a number (up to a million) goes here.").en())),
+        "bool" => v.as_bool().map(|_| None).unwrap_or(Some(Msg::new("studio.check.tables.cellBool", "yes or no goes here.").en())),
         "weapon" => match v.as_str() {
             Some(w) if WEAPONS.contains(&w) => None,
-            _ => Some("a weapon name (ak47, deagle, knife...) goes here.".into()),
+            _ => Some(Msg::new("studio.check.tables.cellWeapon", "a weapon name (ak47, deagle, knife...) goes here.").en()),
         },
         // assets (X-fx): a file of the column's kind, or empty (none)
         t if super::gen::assets::is_type(t) => match v.as_str() {
             Some(s) if super::gen::assets::valid_asset(t, s) => None,
-            _ => Some(format!("{} goes here (or nothing).", super::gen::assets::asset_rule(t))),
+            _ => Some(Msg::new("studio.check.tables.cellAsset", "{{what}} goes here (or nothing).").arg("what", super::gen::assets::asset_rule(t)).en()),
         },
         t if t.starts_with("enum:") => {
             let n = enums.iter().find(|(id, _)| Some(id.as_str()) == t.strip_prefix("enum:")).map(|(_, n)| *n).unwrap_or(0);
-            v.as_u64().filter(|i| (*i as usize) < n).map(|_| None).unwrap_or(Some("one of the enum's values goes here.".into()))
+            v.as_u64().filter(|i| (*i as usize) < n).map(|_| None).unwrap_or(Some(Msg::new("studio.check.tables.cellEnum", "one of the enum's values goes here.").en()))
         }
         _ => match v.as_str() {
             Some(s) if s.chars().count() <= MAX_TEXT && s.chars().all(|ch| label_char(ch) || (c.ty == "entname" && ch == '-')) => None,
-            _ => Some(format!("text of up to {MAX_TEXT} letters, digits, spaces and plain punctuation goes here.")),
+            _ => Some(Msg::new("studio.check.tables.cellText", "text of up to {{max}} letters, digits, spaces and plain punctuation goes here.").arg("max", MAX_TEXT).en()),
         },
     }
 }

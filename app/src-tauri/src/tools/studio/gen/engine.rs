@@ -9,6 +9,7 @@
 
 use super::{float_lit, model_text, pawn_str, sprite_text, Gen, Out};
 use crate::tools::studio::graph::{Graph, Node, NodeDef, Problem, View};
+use crate::i18n::Msg;
 use serde_json::Value;
 use std::collections::BTreeSet;
 
@@ -438,40 +439,40 @@ pub(crate) fn problems(g: &Graph, v: &View, p: &mut Vec<Problem>) {
                 let restore = n.params.get("restore").and_then(Value::as_bool).unwrap_or(false);
                 let m = n.params.get("model").and_then(Value::as_str).unwrap_or("models/v_knife.mdl");
                 if !restore && model_of(n, "model").is_empty() {
-                    p.push(err(&n.id, "View model is a model file: models/...mdl (like models/v_knife.mdl)."));
+                    p.push(err(&n.id, &Msg::new("studio.gen.viewModelModel", "View model is a model file: models/...mdl (like models/v_knife.mdl).").en()));
                 } else if !restore && !m.to_ascii_lowercase().rsplit('/').next().unwrap_or("").starts_with("v_") {
-                    p.push(warn(&n.id, "A view model is usually models/v_...mdl: other models may float, show arms wrong or not animate."));
+                    p.push(warn(&n.id, &Msg::new("studio.gen.viewModelUsually", "A view model is usually models/v_...mdl: other models may float, show arms wrong or not animate.").en()));
                 }
                 let pm = n.params.get("pmodel").and_then(Value::as_str).unwrap_or("");
                 if !pm.is_empty() && model_of(n, "pmodel").is_empty() {
-                    p.push(err(&n.id, "Model others see is a model file (models/p_...mdl) or empty."));
+                    p.push(err(&n.id, &Msg::new("studio.gen.modelOthersSee", "Model others see is a model file (models/p_...mdl) or empty.").en()));
                 }
             }
             "fx.sprite_at" | "hud.radar_blip" => {
                 let clear = n.params.get("do").and_then(Value::as_str) == Some("clear");
                 if !clear && v.data_source(&n.id, "at").is_none() && v.data_source(&n.id, "pos").is_none() {
-                    p.push(warn(&n.id, "Wire At or Position: with neither it's at the map's middle (0 0 0)."));
+                    p.push(warn(&n.id, &Msg::new("studio.gen.wireAtPosition", "Wire At or Position: with neither it's at the map's middle (0 0 0).").en()));
                 }
                 if n.params.get("who").and_then(Value::as_str) == Some("player") && v.data_source(&n.id, "viewer").is_none() {
-                    p.push(warn(&n.id, "Seen by Only Viewer: wire a Viewer, or nobody sees it."));
+                    p.push(warn(&n.id, &Msg::new("studio.gen.seenByOnly", "Seen by Only Viewer: wire a Viewer, or nobody sees it.").en()));
                 }
             }
             "fx.icon_over" => {
                 if n.params.get("who").and_then(Value::as_str) == Some("player") && v.data_source(&n.id, "viewer").is_none() {
-                    p.push(warn(&n.id, "Seen by Only Viewer: wire a Viewer, or nobody sees it."));
+                    p.push(warn(&n.id, &Msg::new("studio.gen.seenByOnly", "Seen by Only Viewer: wire a Viewer, or nobody sees it.").en()));
                 }
             }
-            "eng.score_color" => p.push(warn(&n.id, "Only how the player is shown changes: radar, name tags and their own buy menu follow the shown team; damage, spawns and winning keep the real one.")),
+            "eng.score_color" => p.push(warn(&n.id, &Msg::new("studio.gen.onlyHowPlayer", "Only how the player is shown changes: radar, name tags and their own buy menu follow the shown team; damage, spawns and winning keep the real one.").en())),
             "eng.hide_hud" => {
                 let none = ["crosshair", "money", "timer", "radar", "weapons", "flashlight"].iter().all(|k| !super::super::graph::param(n, def, k).and_then(Value::as_bool).unwrap_or(false));
                 if none {
-                    p.push(warn(&n.id, "Nothing is ticked: this shows the whole HUD again."));
+                    p.push(warn(&n.id, &Msg::new("studio.gen.nothingTickedShows", "Nothing is ticked: this shows the whole HUD again.").en()));
                 }
             }
             "eng.fov" => {
                 let f = super::super::graph::param(n, def, "fov").and_then(Value::as_f64).unwrap_or(90.0);
                 if v.data_source(&n.id, "fov").is_none() && !(60.0..=120.0).contains(&f) {
-                    p.push(warn(&n.id, "A field of view under 60 or over 120 can make people feel sick in long play."));
+                    p.push(warn(&n.id, &Msg::new("studio.gen.fieldViewUnder", "A field of view under 60 or over 120 can make people feel sick in long play.").en()));
                 }
             }
             _ => {}

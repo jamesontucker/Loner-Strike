@@ -14,6 +14,7 @@
 
 use super::{float_lit, pawn_str, Gen, Out};
 use crate::tools::studio::graph::{Graph, Node, NodeDef, Problem, View};
+use crate::i18n::Msg;
 use serde_json::Value;
 use std::collections::BTreeSet;
 
@@ -912,13 +913,13 @@ pub(crate) fn problems(g: &Graph, v: &View, p: &mut Vec<Problem>) {
         if SPAWNERS.contains(&def.kind.as_str()) {
             let brushy = def.kind == "comp.create";
             if brushy && (wired("scale") || (num(n, def, "scale", 1.0) - 1.0).abs() > 1e-6) {
-                p.push(warn(&n.id, "Scale isn't used here: a component is a zone or a brush thing, not a model."));
+                p.push(warn(&n.id, &Msg::new("studio.gen.scaleNotUsedHere", "Scale isn't used here: a component is a zone or a brush thing, not a model.").en()));
             }
             if brushy && wired("vel") {
-                p.push(warn(&n.id, "Velocity isn't used here: components stay where they're made."));
+                p.push(warn(&n.id, &Msg::new("studio.gen.velocityNotUsedHere", "Velocity isn't used here: components stay where they're made.").en()));
             }
             if wired("pos") && wired(if def.kind == "ent.spawn_prop" { "at" } else { "at_ent" }) {
-                p.push(warn(&n.id, "Both At entity and At position are wired: At position wins (Local offset works with At entity)."));
+                p.push(warn(&n.id, &Msg::new("studio.gen.bothAtEntity", "Both At entity and At position are wired: At position wins (Local offset works with At entity).").en()));
             }
         }
         match def.kind.as_str() {
@@ -926,25 +927,25 @@ pub(crate) fn problems(g: &Graph, v: &View, p: &mut Vec<Problem>) {
                 let c = n.params.get("class").and_then(Value::as_str).unwrap_or("env_sprite");
                 if !SPAWN_CLASSES.iter().any(|x| x.0 == c) {
                     let list = SPAWN_CLASSES.iter().map(|x| x.0).collect::<Vec<_>>().join(", ");
-                    p.push(err(&n.id, &format!("Spawn Entity can't make {c}. It makes only these (players, worldspawn, game_* server controls, anything that runs commands or changes the map, and brush entities are never allowed): {list}.")));
+                    p.push(err(&n.id, &Msg::new("studio.gen.spawnEntityCantMake", "Spawn Entity can't make {{class}}. It makes only these (players, worldspawn, game_* server controls, anything that runs commands or changes the map, and brush entities are never allowed): {{list}}.").arg("class", c).arg("list", &list).en()));
                 }
                 let text = n.params.get("keys").and_then(Value::as_str).unwrap_or("");
                 let kept = spawn_keys(text);
                 let given = text.split(['\n', '|']).filter(|x| x.contains('=')).count();
                 if kept.len() < given {
-                    p.push(warn(&n.id, "Some keys were left out: classname, origin and angles come from the node, and a key is letters, digits and _ only."));
+                    p.push(warn(&n.id, &Msg::new("studio.gen.someKeysWere", "Some keys were left out: classname, origin and angles come from the node, and a key is letters, digits and _ only.").en()));
                 }
                 if c == "env_beam" || c == "env_laser" {
                     if !kept.iter().any(|(k, v)| k.eq_ignore_ascii_case("texture") && v.ends_with(".spr")) {
-                        p.push(err(&n.id, "A beam needs texture=sprites/...spr in Keys, or it removes itself."));
+                        p.push(err(&n.id, &Msg::new("studio.gen.beamNeedsTexture", "A beam needs texture=sprites/...spr in Keys, or it removes itself.").en()));
                     }
                 }
             }
-            "fx.gibs" if num(n, def, "count", 8.0) > 64.0 => p.push(warn(&n.id, "Over 64 gibs at once can make slower computers stutter (the game draws up to 255).")),
+            "fx.gibs" if num(n, def, "count", 8.0) > 64.0 => p.push(warn(&n.id, &Msg::new("studio.gen.over64Gibs", "Over 64 gibs at once can make slower computers stutter (the game draws up to 255).").en())),
             "snd.play_2d" | "snd.play_at" | "snd.play_on" | "snd.loop" => {
                 let snd = n.params.get("sound").and_then(Value::as_str).unwrap_or("ambience/wind1.wav");
                 if sound_path(snd).is_empty() {
-                    p.push(err(&n.id, "Sound is a .wav file under sound/ (like ambience/wind1.wav, or custom/mine.wav)."));
+                    p.push(err(&n.id, &Msg::new("studio.gen.soundWavFile", "Sound is a .wav file under sound/ (like ambience/wind1.wav, or custom/mine.wav).").en()));
                 }
             }
             _ => {}

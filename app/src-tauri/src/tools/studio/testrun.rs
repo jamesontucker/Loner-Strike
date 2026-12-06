@@ -8,6 +8,7 @@
 //! open; the hidden server is stopped and tidied afterward.
 
 use super::{gen, graph, Graph};
+use crate::i18n::Msg;
 use crate::server::Shared;
 use serde::Serialize;
 use serde_json::{json, Value};
@@ -268,38 +269,38 @@ fn prepare(st: &Shared) -> Result<(Hidden, std::sync::Arc<crate::game::Game>), S
     let id = src.as_ref().map(|e| e.0.clone()).unwrap_or_else(|| "game".into());
     let mark = dir.join(MARK);
     if dir.exists() && std::fs::read_to_string(&mark).map(|s| s.trim() != id).unwrap_or(true) {
-        step("Clearing the old hidden server");
-        std::fs::remove_dir_all(&dir).map_err(|e| format!("Couldn't clear the old hidden server ({e})."))?;
+        step(Msg::new("studio.testrun.clearingOldServer", "Clearing the old hidden server").en());
+        std::fs::remove_dir_all(&dir).map_err(|e| Msg::new("studio.testrun.couldntClearOldServer", "Couldn't clear the old hidden server ({{reason}}).").arg("reason", &e).en())?;
     }
     let first = !crate::servers::hlds_in(&dir).is_file();
     let temporary = src.is_none();
     match src {
         Some((_, name, from)) => {
-            step(if first { format!("Making a hidden copy of \u{201c}{name}\u{201d} (the first time takes a while)") } else { format!("Bringing the hidden copy of \u{201c}{name}\u{201d} up to date") });
-            std::fs::create_dir_all(&dir).map_err(|e| format!("Couldn't make the hidden server's folder ({e})."))?;
+            step(if first { Msg::new("studio.testrun.makingHiddenCopy", "Making a hidden copy of “{{name}}” (the first time takes a while)").arg("name", &name).en() } else { Msg::new("studio.testrun.bringingHiddenCopy", "Bringing the hidden copy of “{{name}}” up to date").arg("name", &name).en() });
+            std::fs::create_dir_all(&dir).map_err(|e| Msg::new("studio.testrun.couldntMakeServerFolder", "Couldn't make the hidden server's folder ({{reason}}).").arg("reason", &e).en())?;
             let _ = std::fs::write(&mark, &id);
             super::super::health::sync_copy(&from, &dir, &STOP)?;
         }
         None if first => {
             if crate::setup::current().state == "running" {
-                return Err("Setup is busy right now (installing, or teaching bots a map). Try again when it's done.".into());
+                return Err(Msg::new("studio.testrun.setupBusy", "Setup is busy right now (installing, or teaching bots a map). Try again when it's done.").en());
             }
             // no server to copy: a hidden temporary one from the game's own files, as the Map
             // simulator makes it (servers::start_hidden_server, run as the setup job)
-            step("Setting up a hidden temporary server from your game's files");
-            let res = crate::setup_api::resources_for(st).map_err(|_| "Loner-Strike's own files couldn't be found, so a hidden server can't be set up. Reinstall the app.".to_string())?;
+            step(Msg::new("studio.testrun.settingUpTemporaryServer", "Setting up a hidden temporary server from your game's files").en());
+            let res = crate::setup_api::resources_for(st).map_err(|_| Msg::new("studio.testrun.ownFilesMissing", "Loner-Strike's own files couldn't be found, so a hidden server can't be set up. Reinstall the app.").en())?;
             let job = crate::servers::start_hidden_server(client.clone(), dir.clone(), gf.clone(), res)?;
             loop {
                 std::thread::sleep(Duration::from_millis(500));
                 stopped()?;
                 let v = crate::setup::current();
                 if v.id != job {
-                    return Err("The hidden server's setup was replaced by another setup job. Try again.".into());
+                    return Err(Msg::new("studio.testrun.setupReplaced", "The hidden server's setup was replaced by another setup job. Try again.").en());
                 }
                 match v.state.as_str() {
                     "running" => continue,
                     "done" => break,
-                    _ => return Err(format!("The hidden server couldn't be set up: {}", v.error.unwrap_or_else(|| "setup stopped.".into()))),
+                    _ => return Err(Msg::new("studio.testrun.serverCouldntBeSetUp", "The hidden server couldn't be set up: {{text}}").arg("text", v.error.unwrap_or_else(|| Msg::new("studio.testrun.setupStopped", "setup stopped.").en())).en()),
                 }
             }
             let _ = std::fs::write(&mark, &id);
@@ -313,14 +314,14 @@ fn prepare(st: &Shared) -> Result<(Hidden, std::sync::Arc<crate::game::Game>), S
 fn copy_maps(game: &crate::game::Game, gdir: &Path) -> Result<(String, String), String> {
     let maps = gdir.join("maps");
     let _ = std::fs::remove_dir_all(&maps);
-    std::fs::create_dir_all(&maps).map_err(|e| format!("Couldn't make the hidden server's maps folder ({e})."))?;
+    std::fs::create_dir_all(&maps).map_err(|e| Msg::new("studio.testrun.couldntMakeMapsFolder", "Couldn't make the hidden server's maps folder ({{reason}}).").arg("reason", &e).en())?;
     let mut found = Vec::new();
     for name in MAPS {
         let Some(m) = super::super::mapinfo::locate(game, name) else { continue };
         let (nav, lsv) = super::super::health::nav_files(&game.hl, &m);
         let Some(nav) = nav else { continue };
-        std::fs::copy(&m.bsp, maps.join(format!("{}.bsp", m.name))).map_err(|e| format!("The map couldn't be copied ({e})."))?;
-        std::fs::copy(&nav, maps.join(format!("{}.nav", m.name))).map_err(|e| format!("The map's nav couldn't be copied ({e})."))?;
+        std::fs::copy(&m.bsp, maps.join(format!("{}.bsp", m.name))).map_err(|e| Msg::new("studio.testrun.mapCouldntBeCopied", "The map couldn't be copied ({{reason}}).").arg("reason", &e).en())?;
+        std::fs::copy(&nav, maps.join(format!("{}.nav", m.name))).map_err(|e| Msg::new("studio.testrun.navCouldntBeCopied", "The map's nav couldn't be copied ({{reason}}).").arg("reason", &e).en())?;
         if let Some(l) = lsv {
             let _ = std::fs::copy(l, maps.join(format!("{}.lsv", m.name)));
         }
@@ -329,7 +330,7 @@ fn copy_maps(game: &crate::game::Game, gdir: &Path) -> Result<(String, String), 
             break;
         }
     }
-    let a = found.first().cloned().ok_or("None of the stock maps has a nav here, so bots can't play one. Teach bots de_dust2 first (Maps, then Teach bots).")?;
+    let a = found.first().cloned().ok_or_else(|| Msg::new("studio.testrun.noStockMapNav", "None of the stock maps has a nav here, so bots can't play one. Teach bots de_dust2 first (Maps, then Teach bots).").en())?;
     let b = found.get(1).cloned().unwrap_or_else(|| a.clone());
     Ok((a, b))
 }
@@ -338,7 +339,7 @@ fn write(p: &Path, text: &str) -> Result<(), String> {
     if let Some(d) = p.parent() {
         let _ = std::fs::create_dir_all(d);
     }
-    std::fs::write(p, text).map_err(|e| format!("Couldn't write the hidden server's {} ({e}).", p.file_name().unwrap_or_default().to_string_lossy()))
+    std::fs::write(p, text).map_err(|e| Msg::new("studio.testrun.couldntWriteServerFile", "Couldn't write the hidden server's {{file}} ({{reason}}).").arg("file", p.file_name().unwrap_or_default().to_string_lossy()).arg("reason", &e).en())
 }
 
 /// Switches the hidden server's next map to a mode (as the app does before a start).
@@ -380,10 +381,10 @@ fn run(st: &Shared, g: Graph) -> Result<Value, String> {
     stopped()?;
     let gdir = h.dir.join(&h.game);
     let am = gdir.join("addons/amxmodx");
-    step("Copying two stock maps and their navs");
+    step(Msg::new("studio.testrun.copyingStockMaps", "Copying two stock maps and their navs").en());
     let (map1, map2) = copy_maps(&game, &gdir)?;
     // the plugin, with the debugger, never stopping at a breakpoint
-    step("Compiling with the debugger");
+    step(Msg::new("studio.testrun.compilingWithDebugger", "Compiling with the debugger").en());
     let mut g = g;
     for n in g.nodes.iter_mut() {
         n.breakpoint = false;
@@ -392,7 +393,7 @@ fn run(st: &Shared, g: Graph) -> Result<Value, String> {
     let plugin = gen::plugin_name(&g.mode.id);
     let scripting = am.join("scripting");
     let inc = scripting.join("studio/include");
-    super::write_includes(&inc).map_err(|e| format!("Couldn't write the plugin ({e})."))?;
+    super::write_includes(&inc).map_err(|e| Msg::new("studio.testrun.couldntWritePlugin", "Couldn't write the plugin ({{reason}}).").arg("reason", &e).en())?;
     let src = scripting.join(format!("{plugin}.sma"));
     write(&src, &out.source)?;
     let built = am.join("plugins").join(format!("{plugin}.amxx"));
@@ -440,7 +441,7 @@ fn run(st: &Shared, g: Graph) -> Result<Value, String> {
     write(&data.join("panel_rcon.txt"), &password)?;
     stopped()?;
 
-    step(format!("Starting a hidden server on {map1}"));
+    step(Msg::new("studio.testrun.startingHiddenServer", "Starting a hidden server on {{map}}").arg("map", &map1).en());
     let port = super::super::health::free_port()?;
     let log = std::fs::File::create(&logs[2]).map_err(|e| e.to_string())?;
     let args = super::super::health::server_args(&h.game, port, &password, &map1);
@@ -458,29 +459,29 @@ fn run(st: &Shared, g: Graph) -> Result<Value, String> {
     let played: Result<(), String> = (|| {
         wait_first(&rcon, &mut child, &h.dir, &logs[2], spawn)?;
         let _ = rcon.send(&format!("bot_quota {BOTS}"));
-        step("Measuring the server without the mode");
+        step(Msg::new("studio.testrun.measuringWithoutMode", "Measuring the server without the mode").en());
         sample(&rcon, &mut child, BASELINE, &mut base_stats)?;
-        step("Loading the mode");
+        step(Msg::new("studio.testrun.loadingTheMode", "Loading the mode").en());
         use_mode(&am, &g.mode.id)?;
         let _ = rcon.send(&format!("changelevel {map1}"));
         wait_up(&rcon, &mut child, 120)?;
         let _ = rcon.send(&format!("bot_quota {BOTS}"));
         plugins_text = rcon.send("amxx plugins").unwrap_or_default();
-        step(format!("Playing {map1}"));
+        step(Msg::new("studio.testrun.playingMap", "Playing {{map}}").arg("map", &map1).en());
         let t = Instant::now();
         sample(&rcon, &mut child, PLAY, &mut mode_stats)?;
         // (stats counts people only: the bots from status)
         bots_seen = rcon.send("status").unwrap_or_default().lines().filter(|l| l.contains(" BOT ")).count();
-        step("Restarting the round");
+        step(Msg::new("studio.testrun.restartingTheRound", "Restarting the round").en());
         let _ = rcon.send("sv_restartround 1");
         sample(&rcon, &mut child, AFTER_RESTART, &mut mode_stats)?;
-        step(format!("Changing map to {map2}"));
+        step(Msg::new("studio.testrun.changingMapTo", "Changing map to {{map}}").arg("map", &map2).en());
         std::thread::sleep(Duration::from_millis(600));
         events_before = file_text(&events);
         let _ = rcon.send(&format!("changelevel {map2}"));
         wait_up(&rcon, &mut child, 120)?;
         let _ = rcon.send(&format!("bot_quota {BOTS}"));
-        step(format!("Playing {map2}"));
+        step(Msg::new("studio.testrun.playingMap", "Playing {{map}}").arg("map", &map2).en());
         sample(&rcon, &mut child, AFTER_CHANGE, &mut mode_stats)?;
         play_secs = t.elapsed().as_secs();
         Ok(())
@@ -491,7 +492,7 @@ fn run(st: &Shared, g: Graph) -> Result<Value, String> {
         Err(e) => problems.push(json!({"level": "error", "message": e})),
         Ok(()) => {}
     }
-    step("Checking what happened");
+    step(Msg::new("studio.testrun.checkingWhatHappened", "Checking what happened").en());
     let _ = rcon.send("quit");
     for _ in 0..25 {
         if matches!(child.try_wait(), Ok(Some(_))) {
@@ -535,28 +536,28 @@ fn run(st: &Shared, g: Graph) -> Result<Value, String> {
     let mut warn = false;
     if crashed {
         fail = true;
-        summary.push("The server crashed while playing the mode.".into());
+        summary.push(Msg::new("studio.testrun.serverCrashedPlaying", "The server crashed while playing the mode.").en());
         let said = super::super::health::closed_why(&log, "");
-        problems.push(json!({"level": "error", "message": if said.is_empty() { format!("The server crashed.{}", if crash_text.is_empty() { "" } else { " Its crash report is in the log." }) } else { said } }));
+        problems.push(json!({"level": "error", "message": if said.is_empty() { if crash_text.is_empty() { Msg::new("studio.testrun.serverCrashed", "The server crashed.").en() } else { Msg::new("studio.testrun.serverCrashedReport", "The server crashed. Its crash report is in the log.").en() } } else { said } }));
     }
     for l in &load {
         fail = true;
-        problems.push(json!({"level": "error", "message": format!("The plugin didn't load: {l}")}));
+        problems.push(json!({"level": "error", "message": Msg::new("studio.testrun.pluginDidntLoad", "The plugin didn't load: {{line}}").arg("line", l).en()}));
     }
     if !loaded && load.is_empty() && !crashed && played.is_ok() {
         fail = true;
-        problems.push(json!({"level": "error", "message": "The plugin isn't running on the server (amxx plugins doesn't list it as running)."}));
+        problems.push(json!({"level": "error", "message": Msg::new("studio.testrun.pluginNotRunning", "The plugin isn't running on the server (amxx plugins doesn't list it as running).").en()}));
     }
     if fail && !crashed {
-        summary.push("The mode's plugin didn't load.".into());
+        summary.push(Msg::new("studio.testrun.modePluginDidntLoad", "The mode's plugin didn't load.").en());
     }
     for (m, line) in &runtime {
         fail = true;
         let node = line.and_then(|n| out.node_at(n)).map(str::to_string);
         let msg = match (line, &node) {
-            (Some(n), Some(_)) => format!("Run-time error (plugin line {n}): {m}"),
-            (Some(n), None) => format!("Run-time error (plugin line {n}, not tied to a node; Show code in the menu shows that line): {m}"),
-            _ => format!("Run-time error: {m}"),
+            (Some(n), Some(_)) => Msg::new("studio.testrun.runTimeErrorLine", "Run-time error (plugin line {{line}}): {{error}}").arg("line", n).arg("error", m).en(),
+            (Some(n), None) => Msg::new("studio.testrun.runTimeErrorShared", "Run-time error (plugin line {{line}}, not tied to a node; Show code in the menu shows that line): {{error}}").arg("line", n).arg("error", m).en(),
+            _ => Msg::new("studio.testrun.runTimeError", "Run-time error: {{error}}").arg("error", m).en(),
         };
         problems.push(json!({"level": "error", "node": node, "message": msg}));
     }
@@ -588,22 +589,22 @@ fn run(st: &Shared, g: Graph) -> Result<Value, String> {
     }
     if !heavy.is_empty() {
         warn = true;
-        summary.push(format!("Heavy for a server: {}.", heavy.join("; ")));
-        problems.push(json!({"level": "warning", "node": heaviest.first().map(|(n, _)| n.to_string()), "message": format!("Heavy for a server: {}. The busiest node is selected.", heavy.join("; "))}));
+        summary.push(Msg::new("studio.testrun.heavyForServer", "Heavy for a server: {{list}}.").arg("list", heavy.join("; ")).en());
+        problems.push(json!({"level": "warning", "node": heaviest.first().map(|(n, _)| n.to_string()), "message": Msg::new("studio.testrun.heavyForServerBusiest", "Heavy for a server: {{list}}. The busiest node is selected.").arg("list", heavy.join("; ")).en()}));
     }
     // which nodes ran (information, not a problem)
     let flow: Vec<&super::graph::Node> = g.nodes.iter().filter(|n| graph::registry().get(&n.kind).is_some_and(|d| !d.pure && !d.reroute)).collect();
     let never: Vec<String> = flow.iter().filter(|n| !ran.contains_key(&n.id)).map(|n| n.id.clone()).collect();
     if !never.is_empty() && !fail {
-        summary.push(format!("{} of {} nodes never ran during the test (that can be fine: some wait for something the bots didn't do).", never.len(), flow.len()));
+        summary.push(Msg::new("studio.testrun.nodesNeverRan", "{{count}} of {{total}} nodes never ran during the test (that can be fine: some wait for something the bots didn't do).").arg("count", never.len()).arg("total", flow.len()).en());
     }
     if bots_seen < 2 && !fail && played.is_ok() {
         warn = true;
-        summary.push("The bots didn't join, so the mode wasn't really played. Try again; if it keeps happening, check the server in the Map simulator.".into());
+        summary.push(Msg::new("studio.testrun.botsDidntJoin", "The bots didn't join, so the mode wasn't really played. Try again; if it keeps happening, check the server in the Map simulator.").en());
     }
     let verdict = if fail { "fail" } else if warn { "warn" } else { "pass" };
     if summary.is_empty() || verdict == "pass" {
-        summary.insert(0, format!("The mode loaded and played {map1}, a round restart and {map2} with {BOTS} bots without errors."));
+        summary.insert(0, Msg::new("studio.testrun.modeLoadedAndPlayed", "The mode loaded and played {{map1}}, a round restart and {{map2}} with {{bots}} bots without errors.").arg("map1", &map1).arg("map2", &map2).arg("bots", BOTS).en());
     }
     let full_log = format!("== amxx plugins\n{plugins_text}\n== AMX Mod X logs\n{amxx}\n== server console\n{log}{}", if crash_text.is_empty() { String::new() } else { format!("\n== crash report\n{crash_text}") });
     tidy(&h);
@@ -642,12 +643,12 @@ pub fn start(st: &Shared, g: Graph) -> Result<Value, String> {
     {
         let mut cur = RUN.lock().unwrap_or_else(|e| e.into_inner());
         if cur.as_ref().is_some_and(|r| r.phase == "running") {
-            return Err("A test run is already going. Wait for it, or cancel it first.".into());
+            return Err(Msg::new("studio.testrun.alreadyRunning", "A test run is already going. Wait for it, or cancel it first.").en());
         }
         *cur = Some(TestRun { mode: g.mode.id.clone(), phase: "running", started: now_ms(), ..Default::default() });
     }
     STOP.store(false, Ordering::SeqCst);
-    step("Getting ready");
+    step(Msg::new("studio.testrun.gettingReady", "Getting ready").en());
     let st = st.clone();
     std::thread::spawn(move || {
         let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run(&st, g))).unwrap_or_else(|_| Err(super::INTERNAL.into()));

@@ -16,6 +16,7 @@
 
 use super::*;
 use crate::tools::studio::graph::Problem;
+use crate::i18n::Msg;
 
 /// The event nodes (their handlers are written here, not from EVENTS).
 pub(super) const EVENT_KINDS: [&str; 4] = ["in.pressed", "in.command", "item.picked_up", "item.dropped"];
@@ -730,42 +731,42 @@ pub(crate) fn problems(g: &Graph, v: &View, p: &mut Vec<Problem>) {
             "in.command" | "in.tell_bind" => {
                 let c = txt(n, "command", "ls_dash");
                 if command_name(&c) != c {
-                    p.push(problem("error", &n.id, "Command is ls_ and small letters only (like ls_dash), at most 31 characters: it can't be any of the game's own commands."));
+                    p.push(problem("error", &n.id, &Msg::new("studio.gen.commandLsSmall", "Command is ls_ and small letters only (like ls_dash), at most 31 characters: it can't be any of the game's own commands.").en()));
                 }
                 if def.kind == "in.command" {
                     if commands.iter().filter(|x| **x == c).count() > 1 {
-                        p.push(problem("warning", &n.id, "Another Player Command has this command: both run each time."));
+                        p.push(problem("warning", &n.id, &Msg::new("studio.gen.anotherPlayerCommand", "Another Player Command has this command: both run each time.").en()));
                     }
                 } else if !commands.contains(&c) {
-                    p.push(problem("warning", &n.id, "No Player Command in this mode listens for this command: the bind would do nothing."));
+                    p.push(problem("warning", &n.id, &Msg::new("studio.gen.noPlayerCommandListens", "No Player Command in this mode listens for this command: the bind would do nothing.").en()));
                 }
             }
             "in.pressed" => {
                 if let Some((src, _)) = v.data_source(&n.id, "only") {
                     if v.defs.get(src).is_some_and(|d| d.event || !d.pure) {
-                        p.push(problem("warning", &n.id, "Only this player: wire a player from a variable (set when they're picked), not from another flow's output; that one isn't known here, so nothing would run."));
+                        p.push(problem("warning", &n.id, &Msg::new("studio.gen.onlyPlayerWire", "Only this player: wire a player from a variable (set when they're picked), not from another flow's output; that one isn't known here, so nothing would run.").en()));
                     }
                 }
                 if txt(n, "button", "use") == "any" && txt(n, "when", "pressed") == "released" {
-                    p.push(problem("warning", &n.id, "Any button, released: this runs every time a player lets go of a move key too, many times a second while they play."));
+                    p.push(problem("warning", &n.id, &Msg::new("studio.gen.anyButtonReleased", "Any button, released: this runs every time a player lets go of a move key too, many times a second while they play.").en()));
                 }
             }
             "cd.start" | "cd.ready" | "cd.left" | "cd.reset" => match txt(n, "scope", "player").as_str() {
-                "team" if !wired("team") => p.push(problem("warning", &n.id, "For each team, but no Team wired in: this is one cooldown for everyone (like For: Everyone).")),
+                "team" if !wired("team") => p.push(problem("warning", &n.id, &Msg::new("studio.gen.forEachTeam", "For each team, but no Team wired in: this is one cooldown for everyone (like For: Everyone).").en())),
                 "global" => {}
                 "team" => {}
-                _ if !wired("player") => p.push(problem("warning", &n.id, "For each player, but no Player wired in: this is one cooldown for everyone (like For: Everyone).")),
+                _ if !wired("player") => p.push(problem("warning", &n.id, &Msg::new("studio.gen.forEachPlayer", "For each player, but no Player wired in: this is one cooldown for everyone (like For: Everyone).").en())),
                 _ => {}
             },
             "save.top" => {
                 let key = txt(n, "key", "wins");
                 if !g.nodes.iter().any(|m| matches!(m.kind.as_str(), "save.set" | "save.add") && m.params.get("key").and_then(Value::as_str).unwrap_or("wins") == key) {
-                    p.push(problem("warning", &n.id, &format!("Nothing in this mode saves \"{key}\" (Save Value or Add To Saved with that name): the list stays empty.")));
+                    p.push(problem("warning", &n.id, &Msg::new("studio.gen.nothingSavesKey", "Nothing in this mode saves \"{{key}}\" (Save Value or Add To Saved with that name): the list stays empty.").arg("key", &key).en()));
                 }
             }
             "wpn.fire_rate" => {
                 if !wired("mult") && num(n, "mult", 2.0) > 4.0 {
-                    p.push(problem("warning", &n.id, "Over 4 times as fast: some guns stop animating right and bots aim worse with it."));
+                    p.push(problem("warning", &n.id, &Msg::new("studio.gen.over4Times", "Over 4 times as fast: some guns stop animating right and bots aim worse with it.").en()));
                 }
             }
             _ => {}
