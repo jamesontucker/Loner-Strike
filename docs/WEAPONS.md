@@ -262,3 +262,14 @@ median 2.0 deg for a 3 deg cone (expected 2.12), widened to 3x in the air; a 7-p
 4. Game Mode Studio link (per-mode list), `give_thing`, send to servers, FastDL.
 5. Community sharing (kind `weapon`).
 6. Bots (brain `ls-weapons`), sims with numbers.
+
+Bots, A/B on de_dust2 (classic, 10 bots, $16000 start, 7 min each; W1 the `ls-weapons` brain,
+W2 the `ls-24` brain, the same plugin and weapons: a strong rifle, burst SMG, pump shotgun and
+bolt sniper offered to buy):
+| | rounds | kills | kills with a custom weapon | custom weapons bought |
+|---|---|---|---|---|
+| ls-weapons | 5 | 34 | 22 | 24 (13 burst SMG, 11 rifle) |
+| ls-24 | 4 | 29 | 0 | 0 |
+Weaker weapons (a 250 rpm rifle with a 3 deg cone, a slow plasma launcher) were left in the shop
+by most bots, as intended: 2 bought in 5 rounds. The shotgun and sniper went unbought in this
+run (only bots whose favorite is that kind weigh them up; few of the 10 were).
