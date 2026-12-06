@@ -998,6 +998,8 @@ pub fn install_into(job: &Job, plan: &InstallPlan, res: &Path, store: Option<Arc
     let r = (|| {
         for g in &plan.games {
             install_game(job, plan, &ctx, g)?;
+            // its plugins read the secret files' .ini names now: the old .txt/.json ones moved
+            crate::gamesecrets::migrate(&plan.install.hl.join(g).join("addons/amxmodx/data/gamemodes"));
         }
         Ok(())
     })();

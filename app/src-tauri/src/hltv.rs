@@ -290,8 +290,7 @@ pub fn refresh_remote(id: &str) {
 
 /// The server's join password (Play with friends keeps it), which HLTV needs too.
 fn server_password(e: &Entry) -> Option<String> {
-    let t = std::fs::read_to_string(e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes/friends.json")).ok()?;
-    serde_json::from_str::<Value>(&t).ok()?["password"].as_str().map(String::from).filter(|p| !p.is_empty())
+    crate::servers::friends(&e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes"))?["password"].as_str().map(String::from).filter(|p| !p.is_empty())
 }
 
 fn alive(r: &mut Runs, id: &str) -> bool {

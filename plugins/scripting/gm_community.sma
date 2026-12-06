@@ -248,9 +248,13 @@ public srv_reset()
 // Players
 // ---------------------------------------------------------------------------
 
+// A player's own ID: a SteamID, or a VALVE_ one Reunion gives a client without Steam (mutes,
+// play time). Never STEAM_ID_LAN / STEAM_ID_PENDING / VALVE_ID_LAN, which anyone can have.
 bool:real_steamid(const auth[])
 {
-	return equal(auth, "STEAM_", 6) && !equal(auth, "STEAM_ID", 8)
+	if (!equal(auth, "STEAM_", 6) && !equal(auth, "VALVE_", 6))
+		return false
+	return contain(auth, "_ID_") == -1 && auth[6] >= '0' && auth[6] <= '9'
 }
 
 bool:listen_host(id)

@@ -213,6 +213,10 @@ pub struct Entry {
     /// playing (None: on)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub auto_update: Option<bool>,
+    /// "Allow players with their own copy of the game": Reunion on this server (reunion.rs).
+    /// Off unless the owner turns it on (servers made before it, too).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub own_copies: bool,
 }
 
 /// What's waiting for the server to restart (or, for sounds, the map to change).
@@ -341,11 +345,14 @@ impl Entry {
 
     /// The panel's RCON password, shared with the plugin (game.rs writes it).
     pub(crate) fn rcon(&self) -> Option<crate::rcon::Rcon> {
-        let pw = std::fs::read_to_string(self.dir.join(&self.game).join("addons/amxmodx/data/gamemodes/panel_rcon.txt")).ok()?;
+        let pw = crate::gamesecrets::read(&self.dir.join(&self.game).join("addons/amxmodx/data/gamemodes"), crate::gamesecrets::PANEL_RCON)?;
+        if let Some(r) = &self.remote {
+            migrate_remote_secrets(r, &self.id, &self.game, false);
+        }
         Some(match &self.remote {
             Some(r) => crate::rcon::Rcon::over_ssh(
                 r.clone(),
-                format!("{}/{}/addons/amxmodx/data/gamemodes/panel_rcon.txt", crate::remote::server_dir(&self.id), self.game),
+                format!("{}/{}/addons/amxmodx/data/gamemodes/{}", crate::remote::server_dir(&self.id), self.game, crate::gamesecrets::PANEL_RCON),
                 pw.trim().to_string(),
                 self.port,
             ),
@@ -527,17 +534,55 @@ pub fn extra_args(text: &str) -> Result<Vec<String>, String> {
     Ok(words)
 }
 
+/// The server's name and join password as Server settings keeps them in a data folder
+/// (friends.ini; friends.json before 1.2).
+pub(crate) fn friends(data: &Path) -> Option<Value> {
+    std::fs::read_to_string(crate::gamesecrets::path(data, crate::gamesecrets::FRIENDS)).ok().and_then(|t| serde_json::from_str::<Value>(&t).ok())
+}
+
+/// A Linux server's secret files moved to their .ini names on its machine (gamesecrets.rs),
+/// once a session: at a start (`force`: again if it didn't work before), or the first time the
+/// app reaches it. Its old .txt/.json ones are deleted there.
+pub(crate) fn migrate_remote_secrets(r: &crate::remote::RemoteInfo, id: &str, game: &str, force: bool) {
+    static DONE: Mutex<Option<std::collections::HashSet<String>>> = Mutex::new(None);
+    static TRIED: Mutex<Option<std::collections::HashSet<String>>> = Mutex::new(None);
+    if DONE.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(Default::default).contains(id) {
+        return;
+    }
+    // (a machine that can't be reached isn't asked on every status read)
+    if !TRIED.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(Default::default).insert(id.to_string()) && !force {
+        return;
+    }
+    let data = format!("\"$HOME\"/{}", crate::remote::shell_quote(&format!("{}/{game}/addons/amxmodx/data/gamemodes", crate::remote::server_dir(id))));
+    // (and a voice service written before 1.2, which names the RCON password file: its new name)
+    let voice = format!(
+        "; f=/etc/systemd/system/{}.service; if [ -f \"$f\" ] && grep -q panel_rcon.txt \"$f\"; then sudo -n sed -i 's/panel_rcon[.]txt/panel_rcon.ini/g' \"$f\" && sudo -n systemctl daemon-reload; fi; true",
+        crate::voice::unit(id)
+    );
+    match crate::remote::exec_quick(r, &(crate::gamesecrets::migrate_sh(&data) + &voice)) {
+        Ok((0, _)) => {
+            DONE.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(Default::default).insert(id.to_string());
+        }
+        Ok((_, out)) => crate::diagnostics::log_error("secret files", out.trim()),
+        Err(why) => crate::diagnostics::log_error("secret files", &why),
+    }
+}
+
+/// A server's secret files on this computer moved to their .ini names (gamesecrets.rs).
+/// (A Linux server's copy here too: what goes up to its machine.)
+pub(crate) fn migrate_local_secrets(e: &Entry) {
+    crate::gamesecrets::migrate(&e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes"));
+}
+
 /// The join password, as the Friends tab keeps it (empty: none).
 pub(crate) fn join_password(e: &Entry) -> String {
-    std::fs::read_to_string(e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes/friends.json"))
-        .ok()
-        .and_then(|t| serde_json::from_str::<Value>(&t).ok())
+    friends(&e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes"))
         .and_then(|v| v["password"].as_str().map(String::from))
         .filter(|p| crate::sharing::password_ok(p))
         .unwrap_or_default()
 }
 
-/// The name and join password in friends.json and friends.cfg (which the plugin runs
+/// The name and join password in friends.ini and friends.cfg (which the plugin runs
 /// after every map change), the same files the Friends tab writes. friends.cfg also says
 /// whether bots play with nobody on: ReGameDLL's game.cfg sets bot_join_after_player back
 /// to 1 on every map, and this runs after it.
@@ -547,7 +592,8 @@ pub(crate) fn write_join(data: &Path, name: &str, password: &str, bots_empty: bo
     }
     let name = crate::sharing::clean_name(name);
     std::fs::create_dir_all(data).map_err(|e| e.to_string())?;
-    std::fs::write(data.join("friends.json"), json!({"name": name, "password": password}).to_string()).map_err(|e| e.to_string())?;
+    std::fs::write(data.join(crate::gamesecrets::FRIENDS), json!({"name": name, "password": password}).to_string()).map_err(|e| e.to_string())?;
+    let _ = std::fs::remove_file(data.join("friends.json"));
     let cfg = format!("// Written by Loner-Strike\nhostname \"{name}\"\nsv_password \"{password}\"\nbot_join_after_player {}\n", if bots_empty { 0 } else { 1 });
     std::fs::write(data.join("friends.cfg"), with_list_line(&cfg, listed)).map_err(|e| e.to_string())
 }
@@ -1176,7 +1222,8 @@ fn settings_filter(rel: &Path) -> bool {
         // every server made from one had the same faces)
         | "regulars.ini" | "lastmap_people.txt"
     );
-    !matches!(name.as_str(), "panel_rcon.txt" | "status.json" | "friends.json" | "friends.cfg")
+    !matches!(name.as_str(), "status.json" | "friends.cfg" | "reunion.cfg")
+        && !crate::gamesecrets::is_secret(&name)
         && !history
         && !name.ends_with(".log")
         && !name.ends_with(".reading")
@@ -1245,7 +1292,7 @@ pub fn create(req: NewServer, client: Install, res: PathBuf) -> Result<(String, 
         extra_args: String::new(), tick_rate: None,
         bots_when_empty: None,
         ls_listed: false,
-        public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None,
+        public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false,
     };
     make_server_dir(&entry)?;
     edit(|l| l.push(entry.clone()))?;
@@ -1289,7 +1336,7 @@ fn local_setup(entry: Entry, base: PathBuf, source: Option<PathBuf>, components:
         job.insert_before(&format!("{g}/srv-engine"), plan.step_list());
         let store = Arc::new(crate::gamebanana::MapStore::new_server(&entry.dir, &entry.dir.join(&g), &sys::app_dir(), Arc::new(Mutex::new(None))));
         setup::install_into(job, &plan, &res, Some(store))?;
-        job.run(&format!("{g}/srv-engine"), || install_engine(job, &entry.dir, &g))?;
+        job.run(&format!("{g}/srv-engine"), || install_engine(job, &entry.dir, &g, entry.own_copies))?;
         let data = entry.dir.join(&g).join("addons/amxmodx/data/gamemodes");
         job.run(&format!("{g}/srv-settings"), || {
             if let Some(src) = &source {
@@ -1359,7 +1406,7 @@ pub(crate) fn start_hidden_server(client: Install, dir: PathBuf, game: String, r
         let plan = setup::plan_install(install, &[g.clone()], &components, &res, false)?;
         job.insert_before(&format!("{g}/sim-engine"), plan.step_list());
         setup::install_into(job, &plan, &res, None)?;
-        job.run(&format!("{g}/sim-engine"), || install_engine(job, &dir, &g))?;
+        job.run(&format!("{g}/sim-engine"), || install_engine(job, &dir, &g, false))?;
         job.run(&format!("{g}/sim-settings"), || {
             let data = dir.join(&g).join("addons/amxmodx/data/gamemodes");
             copy_tree(&source.join("addons/amxmodx/data/gamemodes"), &data, true, &settings_filter)?;
@@ -1432,6 +1479,7 @@ fn upload_filter(rel: &Path) -> bool {
         || p.starts_with("addons/metamod/")
         || p.starts_with("addons/reunion/")
         || p == "reunion.cfg"
+        || p == "lsrcon.cfg"
         || p.starts_with("addons/amxmodx/dlls/")
         || p.starts_with("addons/amxmodx/modules/")
         || p.starts_with("addons/amxmodx/scripting/")
@@ -2073,7 +2121,7 @@ pub fn create_remote(req: NewRemote, client: Install, res: PathBuf) -> Result<(S
         extra_args: String::new(), tick_rate: None,
         bots_when_empty: None,
         ls_listed: false,
-        public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None,
+        public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false,
     };
     make_server_dir(&entry)?;
     edit(|l| l.push(entry.clone()))?;
@@ -2094,7 +2142,8 @@ pub(crate) fn machine_setup(job: &setup::Job, r: &crate::remote::RemoteInfo, id:
         ("security", 0.08, "Turning on automatic security updates and fail2ban"),
         ("steamcmd", 0.1, "Getting SteamCMD"),
         ("server", 0.15, "Downloading the server from Valve (a few minutes)"),
-        ("foundation", 0.9, "Installing Metamod-P, AMX Mod X and ReGameDLL"),
+        ("foundation", 0.88, "Installing Metamod-P, AMX Mod X and ReGameDLL"),
+        ("reunion", 0.95, "Setting up players with their own copy of the game"),
         ("ready", 1.0, "The machine is ready"),
     ];
     let mut failed = String::new();
@@ -2156,12 +2205,12 @@ fn remote_setup(entry: Entry, source: Option<PathBuf>, components: Vec<String>, 
             let pw = Some(join_password(&entry)).filter(|p| !p.is_empty()).or(entry.setup_with.as_ref().map(|w| w.password.clone())).unwrap_or_default();
             write_join(&data, &entry.name, &pw, bots_when_empty(&entry), false)?;
             // the panel's RCON password, which the plugin reads on the machine
-            if !data.join("panel_rcon.txt").is_file() {
+            if crate::gamesecrets::read(&data, crate::gamesecrets::PANEL_RCON).is_none() {
                 use rand::Rng;
                 const CHARS: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
                 let mut rng = rand::thread_rng();
                 let pw: String = (0..24).map(|_| CHARS[rng.gen_range(0..CHARS.len())] as char).collect();
-                std::fs::write(data.join("panel_rcon.txt"), format!("{pw}\n")).map_err(|e| e.to_string())?;
+                std::fs::write(data.join(crate::gamesecrets::PANEL_RCON), format!("{pw}\n")).map_err(|e| e.to_string())?;
             }
             for f in ["banned.cfg", "listip.cfg"] {
                 let p = gdir.join(f);
@@ -2261,7 +2310,7 @@ pub fn update_files(e: Entry, res: Option<PathBuf>) -> Result<String, String> {
             copy_tree(&base, &e.dir, true, &|rel: &Path| rel.components().count() == 1 && rel.extension().map(|x| x != "gam").unwrap_or(true)).map(|_| ())
         })?;
         // Valve's engine files just came back: Loner-Strike's go over them again
-        job.run(&format!("{g}/srv-engine"), || install_engine(job, &e.dir, &g))?;
+        job.run(&format!("{g}/srv-engine"), || install_engine(job, &e.dir, &g, e.own_copies))?;
         engine_update_done(&e);
         Ok(())
     })
@@ -2269,11 +2318,14 @@ pub fn update_files(e: Entry, res: Option<PathBuf>) -> Result<String, String> {
 
 /// Loner-Strike's server engine on a dedicated server on this computer: our ReHLDS (Valve's
 /// engine with ReHLDS's fixes, and it tells the bots who is talking on voice), ReAPI for
-/// plugins, Reunion (other clients, reunion.rs). The Valve files it replaces are kept in .valve-engine the first time, to go back to.
+/// plugins, and Reunion when the server allows players with their own copy of the game
+/// (`own_copies`, reunion.rs; off: its plugins.ini line goes). Everything is downloaded first,
+/// so a failed download changes nothing. The Valve files it replaces are kept in .valve-engine
+/// the first time, to go back to.
 /// relocalizebugfix, which earlier versions put in, is taken out of Metamod's list: it was
 /// built for ReHLDS API 2 and never loads on ours (API 3; `meta list` shows it as "fail"). The
 /// bot brain does its job now ('#' in chat drawn as a fullwidth sign; '%' and '#' in names).
-fn install_engine(job: &dyn setup::Progress, dir: &Path, game: &str) -> Result<(), String> {
+fn install_engine(job: &dyn setup::Progress, dir: &Path, game: &str, own_copies: bool) -> Result<(), String> {
     use setup::foundation::{REAPI, REHLDS};
     let tmp = setup::TempDir::new()?;
     let get = |p: &setup::foundation::Pinned, sub: &str| -> Result<PathBuf, String> {
@@ -2282,14 +2334,11 @@ fn install_engine(job: &dyn setup::Progress, dir: &Path, game: &str) -> Result<(
         setup::fetch::unpack(&file, &to)?;
         Ok(to)
     };
-    let copy = |from: &Path, to: &Path| -> Result<(), String> {
-        if let Some(parent) = to.parent() {
-            std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
-        }
-        std::fs::copy(from, to).map(|_| ()).map_err(|e| crate::i18n::Msg::new("servers.couldntCopyIfServer", "Couldn't copy {{file}} ({{reason}}). If the server is running, stop it and try again.").arg("file", &to.display()).arg("reason", &e).en())
-    };
-
+    // (all three before anything changes)
     let rh = get(&REHLDS, "rh")?;
+    let ra = get(&REAPI, "reapi")?;
+    let reu = if own_copies { Some(get(&setup::foundation::REUNION, "reunion")?) } else { None };
+
     let (bin, engine) = if crate::gamebin::LINUX { (rh.join("bin").join("linux32"), "engine_i486.so") } else { (rh.join("bin").join("win32"), "swds.dll") };
     if !bin.join(engine).is_file() {
         return Err(crate::i18n::Msg::new("servers.rehldsDownloadMissingEngine", "The ReHLDS download is missing its engine. Try again.").en().into());
@@ -2299,36 +2348,110 @@ fn install_engine(job: &dyn setup::Progress, dir: &Path, game: &str) -> Result<(
         let dest = dir.join(&rel);
         let kept = keep.join(&rel);
         if dest.is_file() && !kept.exists() {
-            copy(&dest, &kept)?;
+            copy_engine_file(&dest, &kept)?;
         }
-        copy(&full, &dest)?;
+        copy_engine_file(&full, &dest)?;
     }
 
     let gdir = dir.join(game);
-    let ra = get(&REAPI, "reapi")?;
     let reapi = if crate::gamebin::LINUX { "addons/amxmodx/modules/reapi_amxx_i386.so" } else { "addons/amxmodx/modules/reapi_amxx.dll" };
-    copy(&ra.join(reapi), &gdir.join(reapi))?;
+    copy_engine_file(&ra.join(reapi), &gdir.join(reapi))?;
 
-    // Reunion: other clients get in, under VALVE_ IDs (reunion.rs)
-    let linux = crate::gamebin::LINUX;
-    let reu = get(&setup::foundation::REUNION, "reunion")?;
-    copy(&reu.join(crate::reunion::dll(linux)), &gdir.join(crate::reunion::dll(linux)))?;
-    let cfg = gdir.join(crate::reunion::CFG);
-    if let Some(text) = crate::reunion::cfg_to_write(std::fs::read_to_string(&cfg).ok().as_deref()) {
-        sys::write_atomic(&cfg, text.as_bytes()).map_err(|e| e.to_string())?;
-    }
-
-    let ini = gdir.join("addons/metamod/plugins.ini");
-    // as bytes: the file may not be UTF-8, and its other lines must stay as they are
-    if let Ok(text) = std::fs::read(&ini) {
-        let out = without_relocalizebugfix(&text).unwrap_or_else(|| text.clone());
-        let out = crate::reunion::with_plugins_line(&out, linux).unwrap_or(out);
-        if out != text {
-            sys::write_atomic(&ini, &out).map_err(|e| e.to_string())?;
-        }
+    for w in set_reunion(&gdir, reu.as_deref())? {
+        job.note(&w);
     }
     let _ = std::fs::remove_dir_all(gdir.join("addons/relocalizebugfix"));
     Ok(())
+}
+
+fn copy_engine_file(from: &Path, to: &Path) -> Result<(), String> {
+    if let Some(parent) = to.parent() {
+        std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+    }
+    std::fs::copy(from, to).map(|_| ()).map_err(|e| crate::i18n::Msg::new("servers.couldntCopyIfServer", "Couldn't copy {{file}} ({{reason}}). If the server is running, stop it and try again.").arg("file", &to.display()).arg("reason", &e).en())
+}
+
+/// Reunion in a game folder on this computer, from its unpacked download `reu` (None: turned
+/// off, its plugins.ini line taken out; its files and reunion.cfg stay, so its salt and the
+/// players' IDs do). Also takes relocalizebugfix out of plugins.ini. What the owner should
+/// know comes back: someone's own reunion.cfg that lets clients without Steam take SteamIDs or
+/// has no salt. A missing plugins.ini is an error (Metamod isn't set up).
+fn set_reunion(gdir: &Path, reu: Option<&Path>) -> Result<Vec<String>, String> {
+    let linux = crate::gamebin::LINUX;
+    let ini = gdir.join("addons/metamod/plugins.ini");
+    // as bytes: the file may not be UTF-8, and its other lines must stay as they are
+    let missing = || crate::i18n::Msg::new("servers.metamodPluginsIniMissing", "Metamod's plugins.ini is missing from the server ({{path}}). Repair the server and try again.").arg("path", &ini.display()).en();
+    let Ok(text) = std::fs::read(&ini) else {
+        // (with Reunion off there's nothing to take out: only said)
+        return match reu {
+            Some(_) => Err(missing().into()),
+            None => Ok(vec![missing().into()]),
+        };
+    };
+    let mut warnings = Vec::new();
+    let out = without_relocalizebugfix(&text).unwrap_or_else(|| text.clone());
+    let out = match reu {
+        Some(reu) => {
+            copy_engine_file(&reu.join(crate::reunion::dll(linux)), &gdir.join(crate::reunion::dll(linux)))?;
+            let cfg = gdir.join(crate::reunion::CFG);
+            let existing = std::fs::read_to_string(&cfg).ok();
+            match crate::reunion::cfg_to_write(existing.as_deref()) {
+                Some(t) => sys::write_atomic(&cfg, t.as_bytes()).map_err(|e| e.to_string())?,
+                None => warnings.extend(existing.as_deref().filter(|t| !t.starts_with(crate::reunion::MARK)).map(crate::reunion::cfg_warnings).unwrap_or_default()),
+            }
+            crate::reunion::with_plugins_line(&out, linux).unwrap_or(out)
+        }
+        None => crate::reunion::without_plugins_line(&out).unwrap_or(out),
+    };
+    if out != text {
+        sys::write_atomic(&ini, &out).map_err(|e| e.to_string())?;
+    }
+    Ok(warnings)
+}
+
+/// Setup's progress where nobody watches it (a setting's download)
+struct Unwatched;
+impl setup::Progress for Unwatched {
+    fn detail(&self, _: &str) {}
+    fn fraction(&self, _: f64) {}
+    fn note(&self, _: &str) {}
+}
+
+/// "Allow players with their own copy of the game" as `e` has it now, put in place: Reunion
+/// downloaded and loaded first, or its plugins.ini line taken out (on this computer, or the
+/// machine's own setup step for a Linux server). From the next start. Returns what the owner
+/// should know about a reunion.cfg of their own.
+pub(crate) fn apply_own_copies(e: &Entry) -> Result<Vec<String>, String> {
+    let gdir = e.dir.join(&e.game);
+    let Some(r) = &e.remote else {
+        let reu = if e.own_copies {
+            let p = &setup::foundation::REUNION;
+            let file = setup::fetch::download(p.url, Some(p.sha256), p.what, &Unwatched)?;
+            let tmp = setup::TempDir::new()?;
+            setup::fetch::unpack(&file, &tmp.0)?;
+            Some(tmp)
+        } else {
+            None
+        };
+        return set_reunion(&gdir, reu.as_ref().map(|t| t.0.as_path()));
+    };
+    let sh = crate::remote::setup_stage("reunion").ok_or_else(|| crate::i18n::Msg::new("remote.appsSetupScriptMissing", "The app's setup script is missing a part.").en())?;
+    let (mut failed, mut last) = (String::new(), String::new());
+    let code = crate::remote::exec_stream(r, &format!("{} bash -s", crate::remote::setup_env(&e.id, &e.game)), sh.as_bytes(), |l| {
+        if let Some(why) = l.strip_prefix("@@FAIL ") {
+            failed = why.to_string();
+        } else if !l.starts_with("@@") && !l.trim().is_empty() {
+            last = l.trim().chars().take(160).collect();
+        }
+    })?;
+    if code != 0 {
+        return Err(if failed.is_empty() { crate::i18n::Msg::new("servers.didntWorkMachine", "It didn't work on the machine ({{last}}).").arg("last", &last).en().into() } else { failed });
+    }
+    if !e.own_copies {
+        return Ok(Vec::new());
+    }
+    let cfg = crate::remote::read_file_opt(r, &format!("{}/{}/{}", crate::remote::server_dir(&e.id), e.game, crate::reunion::CFG))?.map(|b| crate::rcon::latin1(&b)).unwrap_or_default();
+    Ok(if cfg.starts_with(crate::reunion::MARK) { Vec::new() } else { crate::reunion::cfg_warnings(&cfg) })
 }
 
 /// Metamod's plugins.ini without its relocalizebugfix lines (None when it has none)
@@ -2360,7 +2483,8 @@ pub(crate) fn ensure_panel_rcon(e: &Entry) -> bool {
     }
     let g = e.dir.join(&e.game);
     let data = g.join("addons/amxmodx/data/gamemodes");
-    let file = data.join("panel_rcon.txt");
+    crate::gamesecrets::migrate(&data);
+    let file = data.join(crate::gamesecrets::PANEL_RCON);
     if std::fs::read_to_string(&file).is_ok_and(|t| !t.trim().is_empty()) || !g.join("addons/amxmodx/plugins/gamemodes.amxx").is_file() {
         return false;
     }
@@ -2379,6 +2503,11 @@ pub(crate) fn ensure_panel_rcon(e: &Entry) -> bool {
 /// this computer that isn't running (a running one keeps what it has until it restarts).
 pub fn migrate_panel_rcon() {
     std::thread::spawn(|| {
+        // every server's secret files under their .ini names (1.2), running or not: a running
+        // one has its RCON password set already, and the next start passes it too (lsrcon.cfg)
+        for e in load().iter().filter(|e| e.ready) {
+            migrate_local_secrets(e);
+        }
         for e in load().iter().filter(|e| e.remote.is_none() && e.ready) {
             if !with_runs(|r| r.procs.contains_key(&e.id)) && !left_running(e) && ensure_panel_rcon(e) {
                 eprintln!("server {}: wrote the panel's RCON password file (made before 1.0)", e.id);
@@ -2477,18 +2606,18 @@ pub fn import(dir: &Path) -> Result<Value, String> {
         extra_args: String::new(), tick_rate: None,
         bots_when_empty: None,
         ls_listed: false,
-        public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None,
+        public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false,
     };
     // name and password as the Friends tab keeps them (it writes friends.cfg only when
     // something changes there, so the server's own server.cfg keeps working meanwhile)
     let data = dir.join(game).join("addons/amxmodx/data/gamemodes");
     let _ = std::fs::create_dir_all(&data);
-    if !data.join("friends.json").exists() {
-        let _ = std::fs::write(data.join("friends.json"), json!({"name": name, "password": password}).to_string());
+    if friends(&data).is_none() {
+        let _ = std::fs::write(data.join(crate::gamesecrets::FRIENDS), json!({"name": name, "password": password}).to_string());
     }
     // the panel uses the server's own RCON password, so existing admin tools keep working
     if let Some(pw) = cfg_value(&cfg, "rcon_password").filter(|p| !p.is_empty() && p.chars().all(|c| c.is_ascii_graphic() && c != '"')) {
-        let _ = std::fs::write(data.join("panel_rcon.txt"), format!("{pw}\n"));
+        let _ = std::fs::write(data.join(crate::gamesecrets::PANEL_RCON), format!("{pw}\n"));
     }
     // whether bots play with nobody on: only that line in friends.cfg (and again before
     // each start), so the server's own name and password still come from server.cfg
@@ -2716,7 +2845,15 @@ fn spawn(e: &Entry) -> Result<Child, String> {
     let log = std::fs::File::create(e.dir.join("loner-strike-server.log")).map_err(|err| err.to_string())?;
     // (steam_appid.txt is written here too, before the first start)
     let mut cmd = hlds_command(&e.kind, e.bottle.as_deref(), &e.dir, &e.game, false)?;
-    cmd.args(launch_args(e))
+    // the panel's RCON password from the start, as on a Linux server's machine (remote.rs
+    // service_sh): the plugin sets it too, but one from before 1.2 reads its old file name
+    let mut args = launch_args(e);
+    if let Some(pw) = crate::gamesecrets::read(&e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes"), crate::gamesecrets::PANEL_RCON).filter(|p| p.chars().all(|c| c.is_ascii_graphic() && c != '"')) {
+        if sys::write_atomic(&e.dir.join(&e.game).join("lsrcon.cfg"), format!("rcon_password \"{pw}\"\n").as_bytes()).is_ok() {
+            args.extend(["+exec".into(), "lsrcon.cfg".into()]);
+        }
+    }
+    cmd.args(args)
         .current_dir(&e.dir)
         .stdin(Stdio::null())
         .stdout(log.try_clone().map_err(|err| err.to_string())?)
@@ -2819,13 +2956,17 @@ pub fn start(id: &str) -> Result<(), String> {
     }
     // whoever runs Loner-Strike is Owner on their own server (their Steam account here, when
     // the game here goes through Steam; for a game started directly, the ID they claimed in game)
+    migrate_local_secrets(&e);
+    if let Some(r) = &e.remote {
+        migrate_remote_secrets(r, &e.id, &e.game, true);
+    }
     if let Some(g) = game_for(id, || None) {
         let own_copy = crate::navs::local_hl().is_some_and(|hl| !crate::steam::via_steam(&hl));
         let steam = if own_copy { None } else { crate::steam::own_steamid(None) };
         if let Some(steam) = steam {
             let _ = crate::admins::ensure_owner(&g, &steam, &crate::steam::persona_name().unwrap_or_default());
         }
-        claimed_owner(&g);
+        fold_claim(&g);
     }
     // whether bots play on an empty server and whether it's listed (friends.cfg runs after every map)
     let bots_changed = write_bots_line(&e).unwrap_or(false);
@@ -2892,7 +3033,7 @@ pub fn start(id: &str) -> Result<(), String> {
     crate::hlmodels::copy_to_server(&e);
     // the fixed Ham Sandwich, if something put another one in since setup (hamguard.rs)
     crate::hamguard::before_start(&e.dir.join(&e.game), &format!("starting {}", e.name));
-    // a server made before 1.0 has no panel_rcon.txt: the plugin reads it as the map loads,
+    // a server made before 1.0 has no panel_rcon.ini: the plugin reads it as the map loads,
     // so it's there before the start, never written later under a running server (QA4-F F5)
     ensure_panel_rcon(&e);
     if let Some(other) = load().iter().find(|o| o.id != e.id && o.port == e.port && with_runs(|r| r.procs.contains_key(&o.id))) {
@@ -3240,6 +3381,7 @@ pub(crate) fn view(e: &Entry) -> Value {
            "restart_needs_app": e.remote.is_some() && e.restart.as_ref().is_some_and(|r| r.on),
            "service_stale": e.service_stale,
            "auto_update": e.auto_update != Some(false),
+           "own_copies": e.own_copies, "owner_claim": claim_view(e),
            "installed": installed})
 }
 
@@ -3508,6 +3650,8 @@ struct Change {
     public_address: Option<String>,
     /// on the Loner-Strike server list
     ls_listed: Option<bool>,
+    /// "Allow players with their own copy of the game" (Reunion)
+    own_copies: Option<bool>,
 }
 
 /// What the owner's phone doesn't change (its link travels over plain Wi-Fi): the extra
@@ -3590,7 +3734,7 @@ async fn api_change(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option
         if password.as_ref().is_some_and(|p| !crate::sharing::password_ok(p)) {
             return Err(crate::i18n::Msg::new("browser.passwordsCanUseLettersNumbers", "Passwords can use letters, numbers, - and _ (up to 24).").en().into());
         }
-        let restart_needed = |old: &Entry, new: &Entry| old.port != new.port || old.visibility != new.visibility || old.maxplayers != new.maxplayers || old.listen_ip != new.listen_ip || old.extra_args != new.extra_args || old.tick_rate.unwrap_or(300) != new.tick_rate.unwrap_or(300);
+        let restart_needed = |old: &Entry, new: &Entry| old.own_copies != new.own_copies || old.port != new.port || old.visibility != new.visibility || old.maxplayers != new.maxplayers || old.listen_ip != new.listen_ip || old.extra_args != new.extra_args || old.tick_rate.unwrap_or(300) != new.tick_rate.unwrap_or(300);
         let name = req.name.as_ref().map(|n| crate::sharing::clean_name(n));
         if name.as_ref().is_some_and(|n| n.is_empty()) {
             return Err(crate::i18n::Msg::new("servers.giveServerName", "Give the server a name.").en().into());
@@ -3642,9 +3786,25 @@ async fn api_change(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option
                 if let Some(l) = req.ls_listed {
                     e.ls_listed = l;
                 }
+                if let Some(o) = req.own_copies {
+                    e.own_copies = o;
+                }
             }
         })?;
         let now = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
+        // Reunion in or out (a download, or the machine's setup step): the setting goes back if
+        // that didn't work. Someone's own reunion.cfg is checked (warnings).
+        let warnings = if now.own_copies != e.own_copies && now.ready {
+            match apply_own_copies(&now) {
+                Ok(w) => w,
+                Err(why) => {
+                    let _ = edit(|l| l.iter_mut().filter(|x| x.id == id).for_each(|x| x.own_copies = e.own_copies));
+                    return Err(why);
+                }
+            }
+        } else {
+            Vec::new()
+        };
         // bots on an empty server: a cvar, so a running server takes it now (and the start
         // options carry it from the next start); only if it can't be told, a restart
         let bots_live = if bots_when_empty(&e) != bots_when_empty(&now) && running(&id) {
@@ -3709,44 +3869,100 @@ async fn api_change(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option
             Value::Null
         };
         // (a visibility change alone needs a restart anyway; the bots part was applied above)
-        Ok(json!({"ok": true, "restart": restart, "public_address": now.public_address, "connect": now.connect(), "listing": listing}))
+        Ok(json!({"ok": true, "restart": restart, "public_address": now.public_address, "connect": now.connect(), "listing": listing, "warnings": warnings}))
     })
     .await
     .unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into()));
     answer(r)
 }
 
-/// Starts this computer's game joining a server: told by Steam when the game is open
-/// (closed and started again for an unlisted server once `restart` says so), else started
-/// with the address. Your own servers' Join and a shared server's (control::client::join).
-/// File (in the game folder) with a one-time owner claim code: the app writes it on a server
-/// of its own just before this computer's game joins it with the code (setinfo _lsclaim, which
-/// the server sees and other players don't). gamemodes.sma takes it once, within 15 minutes,
-/// from a player with a hardware-based VALVE_ ID (Reunion's), gives them the Owner's access for that visit and writes OWNER_CLAIMED.
-/// The next start makes that ID Owner for good. A code seen by another server is no use: it is
-/// only valid on this one, once, and only for that while.
-pub(crate) const OWNER_CLAIM: &str = "addons/amxmodx/data/gamemodes/owner_claim.txt";
-/// The ID (and name) a claim gave the Owner's access to: "VALVE_1:0:1234\tName"
-pub(crate) const OWNER_CLAIMED: &str = "addons/amxmodx/data/gamemodes/owner_claimed.txt";
+/// The one-time owner claim (in the game folder, gamesecrets.rs): the app writes the SHA-256 of a
+/// code on a server of its own just before this computer's game joins it with the code (setinfo
+/// _lsclaim, which the server sees and other players don't). gamemodes.sma hashes what the
+/// player presents, uses the file up on any try with the right code, and takes it within
+/// CLAIM_SECS from a player with a hardware-based VALVE_ ID (Reunion's): they get the Owner's
+/// access for that visit and it writes OWNER_CLAIMED, which the app folds in (fold_claim) on
+/// the status read while a claim waits, and at a start. A code seen by another server is no
+/// use: only its hash is on this one, valid once, for that while.
+pub(crate) const OWNER_CLAIM: &str = "addons/amxmodx/data/gamemodes/owner_claim.ini";
+/// The answer: "VALVE_1:0:1234\tName" (claimed), or "-\t<why>" (turned down)
+pub(crate) const OWNER_CLAIMED: &str = "addons/amxmodx/data/gamemodes/owner_claimed.ini";
+/// How long a claim waits (gamemodes.sma's CLAIM_SECS), and a little for the last status read
+const CLAIM_SECS: u64 = 120;
 
-/// The game's arguments that claim the Owner role on our own server `e` (its code written on
-/// it first), when this computer's game is started directly (not through Steam,
-/// so without a SteamID the app knows). Nothing when the game here goes through Steam, or the
-/// code couldn't be written (joining still works).
+/// A claim's state, for the app (by the server's data folder on this computer)
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) enum ClaimState {
+    Waiting(Instant),
+    Claimed(String),
+    Refused(String),
+}
+
+static CLAIMS: Mutex<Option<HashMap<PathBuf, ClaimState>>> = Mutex::new(None);
+
+fn set_claim(data: &Path, st: Option<ClaimState>) {
+    let mut c = CLAIMS.lock().unwrap_or_else(|e| e.into_inner());
+    let m = c.get_or_insert_with(HashMap::new);
+    match st {
+        Some(st) => m.insert(data.to_path_buf(), st),
+        None => m.remove(data),
+    };
+}
+
+fn claim_of(data: &Path) -> Option<ClaimState> {
+    CLAIMS.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|m| m.get(data).cloned())
+}
+
+/// The claim for the app's server view: none, waiting (with the seconds left), claimed, turned
+/// down (and why), or too late
+fn claim_view(e: &Entry) -> Value {
+    match claim_of(&e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes")) {
+        None => Value::Null,
+        Some(ClaimState::Waiting(t)) if t.elapsed().as_secs() > CLAIM_SECS + 15 => json!({"state": "expired"}),
+        Some(ClaimState::Waiting(t)) => json!({"state": "waiting", "left": CLAIM_SECS.saturating_sub(t.elapsed().as_secs())}),
+        Some(ClaimState::Claimed(id)) => json!({"state": "claimed", "id": id}),
+        Some(ClaimState::Refused(why)) => json!({"state": "refused", "why": why}),
+    }
+}
+
+/// A new claim code and the hash that goes on the server
+pub(crate) fn new_claim() -> (String, String) {
+    use rand::Rng;
+    const CHARS: &[u8] = b"ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+    let mut rng = rand::thread_rng();
+    let code: String = (0..24).map(|_| CHARS[rng.gen_range(0..CHARS.len())] as char).collect();
+    let hash = claim_hash(&code);
+    (code, hash)
+}
+
+/// The SHA-256 of a claim code, as hex (what gamemodes.sma's hash_string gives)
+pub(crate) fn claim_hash(code: &str) -> String {
+    use sha2::Digest;
+    sha2::Sha256::digest(code.as_bytes()).iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// Whether this computer's game is the player's own copy (not started through Steam, so
+/// without a SteamID the app knows)
+fn own_copy_here() -> bool {
+    crate::navs::local_hl().is_some_and(|hl| !crate::steam::via_steam(&hl))
+}
+
+/// The game's arguments that claim the Owner role on our own server `e` (its code's hash
+/// written on it first), when this computer's game is the player's own copy. Nothing when the
+/// game here goes through Steam, or the hash couldn't be written (joining still works).
 pub(crate) fn owner_claim_args(e: &Entry) -> Vec<String> {
-    let Some(hl) = crate::navs::local_hl() else { return Vec::new() };
-    if crate::steam::via_steam(&hl) {
+    if !own_copy_here() {
         return Vec::new();
     }
     let Some(g) = game_for(&e.id, || None) else { return Vec::new() };
-    let code: String = {
-        use rand::Rng;
-        const CHARS: &[u8] = b"ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
-        let mut rng = rand::thread_rng();
-        (0..24).map(|_| CHARS[rng.gen_range(0..CHARS.len())] as char).collect()
-    };
-    match crate::remote::put_game_file(&g, OWNER_CLAIM, code.as_bytes()) {
-        Ok(()) => vec!["+setinfo".into(), "_lsclaim".into(), code],
+    let (code, hash) = new_claim();
+    match crate::remote::put_game_file(&g, OWNER_CLAIM, format!("{hash}\n").as_bytes()) {
+        Ok(()) => {
+            // an answer from an earlier claim isn't this one's
+            let _ = crate::remote::remove_game_file(&g, OWNER_CLAIMED);
+            set_claim(&g.data, Some(ClaimState::Waiting(Instant::now())));
+            vec!["+setinfo".into(), "_lsclaim".into(), code]
+        }
         Err(why) => {
             crate::diagnostics::log_error("owner claim", &why);
             Vec::new()
@@ -3754,21 +3970,63 @@ pub(crate) fn owner_claim_args(e: &Entry) -> Vec<String> {
     }
 }
 
-/// A claimed Owner (OWNER_CLAIMED) made Owner on the server's admin list, and the file removed.
-fn claimed_owner(g: &Game) {
-    let Ok(Some(bytes)) = crate::remote::game_file(g, OWNER_CLAIMED) else { return };
-    let text = crate::rcon::latin1(&bytes);
-    let mut parts = text.lines().next().unwrap_or_default().splitn(2, '\t');
-    let id = parts.next().unwrap_or_default().trim().to_string();
-    let name = parts.next().unwrap_or_default().trim().to_string();
-    match crate::admins::ensure_claimed_owner(g, &id, &name) {
-        Ok(_) => {
-            let _ = crate::remote::put_game_file(g, OWNER_CLAIMED, b"");
-        }
-        Err(why) => crate::diagnostics::log_error("owner claim", &why),
+/// The password a claimed Owner's game sends when it joins from this computer (its own copy):
+/// `+setinfo <amx_password_field> <password>` (users.ini checks it: admins.rs users_block).
+/// Never logged, never in the server's view or status.
+pub(crate) fn owner_join_args(e: &Entry) -> Vec<String> {
+    if !own_copy_here() {
+        return Vec::new();
+    }
+    let gdir = e.dir.join(&e.game);
+    let Some(pw) = crate::admins::claimed_password(&gdir.join("addons/amxmodx/data/gamemodes")) else { return Vec::new() };
+    let cfg = sys::read_latin1(&gdir.join("addons/amxmodx/configs/amxx.cfg")).unwrap_or_default();
+    let field = cfg_value(&cfg, "amx_password_field").filter(|f| !f.is_empty() && f.len() <= 32 && f.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_')).unwrap_or_else(|| "_pw".into());
+    vec!["+setinfo".into(), field, pw]
+}
+
+/// What a claim's answer says (OWNER_CLAIMED's first line): None when there's nothing in it
+pub(crate) fn parse_claimed(text: &str) -> Option<ClaimState> {
+    let line = text.lines().next().unwrap_or_default();
+    let mut parts = line.splitn(2, '\t');
+    let id = parts.next().unwrap_or_default().trim();
+    let rest = parts.next().unwrap_or_default().trim();
+    match id {
+        "" => None,
+        "-" => Some(ClaimState::Refused(rest.chars().filter(|c| c.is_ascii_alphanumeric() || *c == ' ').take(24).collect())),
+        id => Some(ClaimState::Claimed(id.to_uppercase())),
     }
 }
 
+/// A claim's answer (OWNER_CLAIMED) taken in: a claimed Owner made Owner on the server's admin
+/// list (with a password of their own), a refusal noted for the app; the file removed. An empty
+/// file is only removed.
+fn fold_claim(g: &Game) {
+    let Ok(Some(bytes)) = crate::remote::game_file(g, OWNER_CLAIMED) else { return };
+    let text = crate::rcon::latin1(&bytes);
+    let st = parse_claimed(&text);
+    if let Some(ClaimState::Claimed(id)) = &st {
+        let name = text.lines().next().unwrap_or_default().splitn(2, '\t').nth(1).unwrap_or_default().trim().to_string();
+        if let Err(why) = crate::admins::ensure_claimed_owner(g, id, &name) {
+            crate::diagnostics::log_error("owner claim", &why);
+            return;
+        }
+    }
+    if let Some(st) = st {
+        set_claim(&g.data, Some(st));
+    }
+    let _ = crate::remote::remove_game_file(g, OWNER_CLAIMED);
+}
+
+/// On the status read (game.rs): a claim's answer taken in while one waits for it
+pub(crate) fn poll_claim(g: &Game) {
+    if matches!(claim_of(&g.data), Some(ClaimState::Waiting(t)) if t.elapsed().as_secs() <= CLAIM_SECS + 15) {
+        fold_claim(g);
+    }
+}
+
+/// Starts this computer's game joining a server: told by Steam when the game is open
+/// (closed and started again for an unlisted server once `restart` says so), else started
+/// with the address. Your own servers' Join and a shared server's (control::client::join).
 pub(crate) fn launch_join(st: &Shared, game: &str, address: &str, password: Option<String>, unlisted: bool, restart: bool, on_computer: bool, claim: Vec<String>) -> Result<Value, String> {
     let client = client(st).ok_or_else(|| crate::i18n::Msg::new("servers.couldntFindGameJoin", "Couldn't find the game to join with.").en())?;
     // the game already open: Steam tells it to join; otherwise it starts joining
@@ -3877,7 +4135,10 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
                 let restart = body["restart"].as_bool().unwrap_or(false);
                 // (the code only when the game will really start with it, not for the "close it first?" answer)
                 let starts = !sys::game_running() || restart;
-                let claim = if starts && on_computer { owner_claim_args(&e) } else { Vec::new() };
+                let mut claim = if starts && on_computer { owner_join_args(&e) } else { Vec::new() };
+                if starts && on_computer {
+                    claim.extend(owner_claim_args(&e));
+                }
                 launch_join(&st2, &e.game, &e.join_address(), pw, e.visibility == "unlisted", restart, on_computer, claim)
             }
             "rebuild" => {
@@ -4128,7 +4389,7 @@ async fn api_rcon_password(UrlPath(id): UrlPath<String>, headers: HeaderMap, on:
     if !from_panel(&headers) || on.is_none() {
         return forbidden();
     }
-    let pw = get(&id).and_then(|e| std::fs::read_to_string(e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes/panel_rcon.txt")).ok());
+    let pw = get(&id).and_then(|e| crate::gamesecrets::read(&e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes"), crate::gamesecrets::PANEL_RCON));
     answer(pw.map(|p| json!({"ok": true, "password": p.trim()})).ok_or_else(|| crate::i18n::Msg::new("servers.serverHasNoConsole", "This server has no console password yet.").en()))
 }
 
@@ -4176,7 +4437,8 @@ async fn api_set_rcon_password(UrlPath(id): UrlPath<String>, headers: HeaderMap,
         }
         let data = e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes");
         std::fs::create_dir_all(&data).map_err(|err| err.to_string())?;
-        sys::write_atomic(&data.join("panel_rcon.txt"), format!("{pw}\n").as_bytes()).map_err(|err| err.to_string())?;
+        sys::write_atomic(&data.join(crate::gamesecrets::PANEL_RCON), format!("{pw}\n").as_bytes()).map_err(|err| err.to_string())?;
+        let _ = std::fs::remove_file(data.join("panel_rcon.txt"));
         forget(&id);
         // on another machine: the file goes up, and the service's copy (read at start) too
         if e.remote.is_some() && e.ready {
@@ -4605,7 +4867,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&root);
     }
 
-    /// P5 (QA4-F F5): a server made before 1.0 gets panel_rcon.txt from its own rcon_password
+    /// P5 (QA4-F F5): a server made before 1.0 gets panel_rcon.ini from its own rcon_password
     /// (else a new one), only with Loner-Strike's plugins there, and never over one that's there.
     #[test]
     fn panel_rcon_for_servers_made_before_1_0() {
@@ -4614,7 +4876,7 @@ mod tests {
         let mut e: Entry = serde_json::from_str(r#"{"id":"old-one","name":"x","game":"cstrike","port":27016,"dir":"/x","kind":"crossover","bottle":null}"#).unwrap();
         e.dir = root.clone();
         let g = root.join("cstrike");
-        let file = g.join("addons/amxmodx/data/gamemodes/panel_rcon.txt");
+        let file = g.join("addons/amxmodx/data/gamemodes/panel_rcon.ini");
         std::fs::create_dir_all(&g).unwrap();
         std::fs::write(g.join("server.cfg"), "hostname \"Old\"\nrcon_password \"oldsecret1\"\n").unwrap();
         assert!(!ensure_panel_rcon(&e), "no Loner-Strike plugins: nothing written");
@@ -4785,7 +5047,7 @@ mod tests {
     fn slugs_are_unique() {
         let e = |id: &str| Entry {
             id: id.into(), name: String::new(), game: "cstrike".into(), port: 27015, dir: PathBuf::new(), kind: String::new(),
-            bottle: None, visibility: default_visibility(), map: default_map(), maxplayers: 20, ready: true, imported: false, hltv: Default::default(), voice: Default::default(), chatty: Default::default(), restart: None, remote: None, setup_with: None, listen_ip: String::new(), extra_args: String::new(), tick_rate: None, bots_when_empty: None, ls_listed: false, public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None,
+            bottle: None, visibility: default_visibility(), map: default_map(), maxplayers: 20, ready: true, imported: false, hltv: Default::default(), voice: Default::default(), chatty: Default::default(), restart: None, remote: None, setup_with: None, listen_ip: String::new(), extra_args: String::new(), tick_rate: None, bots_when_empty: None, ls_listed: false, public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false,
         };
         assert_eq!(slug("Friday Night Frags!", &[]), "friday-night-frags");
         assert_eq!(slug("Friday Night Frags", &[e("friday-night-frags")]), "friday-night-frags-2");
@@ -4867,7 +5129,7 @@ mod tests {
     fn listing_flags() {
         let mut e = Entry {
             id: "x".into(), name: "x".into(), game: "cstrike".into(), port: 27016, dir: PathBuf::new(), kind: String::new(),
-            bottle: None, visibility: "lan".into(), map: "de_dust2;quit".into(), maxplayers: 99, ready: true, imported: false, hltv: Default::default(), voice: Default::default(), chatty: Default::default(), restart: None, remote: None, setup_with: None, listen_ip: String::new(), extra_args: String::new(), tick_rate: None, bots_when_empty: None, ls_listed: false, public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None,
+            bottle: None, visibility: "lan".into(), map: "de_dust2;quit".into(), maxplayers: 99, ready: true, imported: false, hltv: Default::default(), voice: Default::default(), chatty: Default::default(), restart: None, remote: None, setup_with: None, listen_ip: String::new(), extra_args: String::new(), tick_rate: None, bots_when_empty: None, ls_listed: false, public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false,
         };
         let a = launch_args(&e).join(" ");
         assert!(a.contains("-nomaster") && a.contains("+sv_lan 1") && a.contains("+maxplayers 32") && a.contains("+map de_dust2") && !a.contains("quit"));
@@ -4998,7 +5260,7 @@ mod tests {
     }
 
     /// A server name of 63 bytes of UTF-8 (Steam's limit) reaches friends.cfg's quoted hostname
-    /// and friends.json whole; a longer one is cut between characters
+    /// and friends.ini whole; a longer one is cut between characters
     #[test]
     fn server_names_up_to_63_bytes() {
         let dir = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "names-").unwrap();
@@ -5007,7 +5269,7 @@ mod tests {
         write_join(&dir, &name, "", false, false).unwrap();
         let cfg = std::fs::read_to_string(dir.join("friends.cfg")).unwrap();
         assert!(cfg.contains(&format!("hostname \"{name}\"\n")), "{cfg}");
-        let saved: Value = serde_json::from_str(&std::fs::read_to_string(dir.join("friends.json")).unwrap()).unwrap();
+        let saved: Value = serde_json::from_str(&std::fs::read_to_string(dir.join("friends.ini")).unwrap()).unwrap();
         assert_eq!(saved["name"], name.as_str());
         write_join(&dir, &format!("{name}é\"; quit"), "", false, false).unwrap();
         assert!(std::fs::read_to_string(dir.join("friends.cfg")).unwrap().contains(&format!("hostname \"{name}\"\n")), "cut whole, nothing after the quote");
@@ -5060,7 +5322,7 @@ mod tests {
         let sum = |p: &Path| -> String { sha2::Sha256::digest(std::fs::read(p).unwrap()).iter().map(|b| format!("{b:02x}")).collect() };
         let kept_before = dir.join(".valve-engine/swds.dll").is_file().then(|| sum(&dir.join(".valve-engine/swds.dll")));
         let engine_before = sum(&dir.join("swds.dll"));
-        install_engine(&setup::Quiet, &dir, "cstrike").unwrap();
+        install_engine(&setup::Quiet, &dir, "cstrike", true).unwrap();
         let file = setup::fetch::download(setup::foundation::REHLDS.url, Some(setup::foundation::REHLDS.sha256), "ReHLDS", &setup::Quiet).unwrap();
         let tmp = setup::TempDir::new().unwrap();
         setup::fetch::unpack(&file, &tmp.0).unwrap();
@@ -5078,8 +5340,87 @@ mod tests {
         assert!(std::fs::read_to_string(dir.join("cstrike/addons/metamod/plugins.ini")).unwrap().starts_with(&crate::reunion::plugins_line(linux)));
         let cfg = std::fs::read_to_string(dir.join("cstrike/reunion.cfg")).unwrap();
         let salt = crate::reunion::salt_in(&cfg).unwrap();
-        install_engine(&setup::Quiet, &dir, "cstrike").unwrap();
+        install_engine(&setup::Quiet, &dir, "cstrike", true).unwrap();
         assert_eq!(crate::reunion::salt_in(&std::fs::read_to_string(dir.join("cstrike/reunion.cfg")).unwrap()), Some(salt), "the same salt: the same IDs");
+    }
+
+    /// "Allow players with their own copy of the game": on puts Reunion first in plugins.ini with
+    /// our reunion.cfg, off takes only its line out (the salt stays); someone's own reunion.cfg
+    /// is kept and checked; no plugins.ini is an error when turning it on
+    #[test]
+    fn reunion_on_and_off_on_this_computer() {
+        let root = std::env::temp_dir().join(format!("ls-reunion-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let (g, reu) = (root.join("cstrike"), root.join("reu"));
+        let linux = crate::gamebin::LINUX;
+        std::fs::create_dir_all(reu.join("addons/reunion")).unwrap();
+        std::fs::write(reu.join(crate::reunion::dll(linux)), b"lib").unwrap();
+        std::fs::create_dir_all(&g).unwrap();
+        assert!(set_reunion(&g, Some(&reu)).is_err(), "no Metamod: said, nothing done");
+        assert_eq!(set_reunion(&g, None).unwrap().len(), 1);
+        std::fs::create_dir_all(g.join("addons/metamod")).unwrap();
+        let ini = g.join("addons/metamod/plugins.ini");
+        std::fs::write(&ini, "linux addons/amxmodx/dlls/amxmodx_mm_i386.so\n").unwrap();
+        assert!(set_reunion(&g, Some(&reu)).unwrap().is_empty());
+        assert!(std::fs::read_to_string(&ini).unwrap().starts_with(&crate::reunion::plugins_line(linux)));
+        assert!(g.join(crate::reunion::dll(linux)).is_file());
+        let salt = crate::reunion::salt_in(&std::fs::read_to_string(g.join("reunion.cfg")).unwrap()).unwrap();
+        assert!(set_reunion(&g, None).unwrap().is_empty());
+        assert_eq!(std::fs::read_to_string(&ini).unwrap(), "linux addons/amxmodx/dlls/amxmodx_mm_i386.so\n");
+        assert_eq!(crate::reunion::salt_in(&std::fs::read_to_string(g.join("reunion.cfg")).unwrap()), Some(salt), "kept for next time");
+        // the owner's own reunion.cfg: kept, and what's unsafe in it said
+        std::fs::write(g.join("reunion.cfg"), "cid_RevEmu = 1\nSteamIdHashSalt = 0\n").unwrap();
+        let w = set_reunion(&g, Some(&reu)).unwrap();
+        assert_eq!(w.len(), 2, "{w:?}");
+        assert_eq!(std::fs::read_to_string(g.join("reunion.cfg")).unwrap(), "cid_RevEmu = 1\nSteamIdHashSalt = 0\n");
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// The owner claim: only the code's SHA-256 goes on the server (as the plugin's hash_string
+    /// writes it), the answer is taken in once and its file removed (an empty one too)
+    #[test]
+    fn owner_claim_hashed_and_taken_in_once() {
+        assert_eq!(claim_hash("abc"), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+        let (code, hash) = new_claim();
+        assert_eq!(code.len(), 24);
+        assert_eq!(hash, claim_hash(&code));
+        assert!(!hash.contains(&code) && hash.len() == 64);
+        assert_ne!(new_claim().0, code, "a new code every time");
+        assert_eq!(parse_claimed("VALVE_1:0:42\tMe\n"), Some(ClaimState::Claimed("VALVE_1:0:42".into())));
+        assert_eq!(parse_claimed("-\twrong code\n"), Some(ClaimState::Refused("wrong code".into())));
+        assert_eq!(parse_claimed(""), None);
+        assert_eq!(parse_claimed("\n"), None);
+
+        let root = std::env::temp_dir().join(format!("ls-claim-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let (hl, app) = (root.join("srv"), root.join("app"));
+        std::fs::create_dir_all(hl.join("cstrike/addons/amxmodx/data/gamemodes")).unwrap();
+        std::fs::create_dir_all(hl.join("cstrike/addons/amxmodx/configs")).unwrap();
+        std::fs::create_dir_all(&app).unwrap();
+        let g = Game::with_app_dir(&hl, "cstrike", &app);
+        let answer = g.dir.join(OWNER_CLAIMED);
+        // nothing waiting: the status read leaves it alone
+        std::fs::write(&answer, "VALVE_1:0:42\tMe\n").unwrap();
+        poll_claim(&g);
+        assert!(answer.exists());
+        set_claim(&g.data, Some(ClaimState::Waiting(Instant::now())));
+        poll_claim(&g);
+        assert!(!answer.exists(), "taken in once");
+        assert_eq!(claim_of(&g.data), Some(ClaimState::Claimed("VALVE_1:0:42".into())));
+        let users = std::fs::read_to_string(hl.join("cstrike/addons/amxmodx/configs/users.ini")).unwrap();
+        let pw = crate::admins::claimed_password(&g.data).unwrap();
+        assert!(users.contains(&format!("\"VALVE_1:0:42\" \"{pw}\"")) && !std::fs::read_to_string(g.data.join("admins.json")).unwrap().contains(&pw));
+        // a refusal is noted; an empty answer is only removed
+        set_claim(&g.data, Some(ClaimState::Waiting(Instant::now())));
+        std::fs::write(&answer, "-\ttoo late\n").unwrap();
+        poll_claim(&g);
+        assert_eq!(claim_of(&g.data), Some(ClaimState::Refused("too late".into())));
+        set_claim(&g.data, Some(ClaimState::Waiting(Instant::now())));
+        std::fs::write(&answer, "").unwrap();
+        poll_claim(&g);
+        assert!(!answer.exists());
+        assert!(matches!(claim_of(&g.data), Some(ClaimState::Waiting(_))));
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     #[test]
@@ -5127,6 +5468,9 @@ mod tests {
         assert!(content_filter(Path::new("maps/de_x.bsp")) && content_filter(Path::new("halflife.wad")) && content_filter(Path::new("sound/a/b.wav")));
         assert!(!content_filter(Path::new("addons/amxmodx/x.amxx")) && !content_filter(Path::new("dlls/mp.dll")) && !content_filter(Path::new("sub/x.wad")));
         assert!(settings_filter(Path::new("presets/a.cfg")) && !settings_filter(Path::new("panel_rcon.txt")) && !settings_filter(Path::new("friends.json")));
+        for f in ["panel_rcon.ini", "friends.ini", "owner_claim.ini", "owner_claimed.ini", "owner_passwords.ini", "reunion.cfg"] {
+            assert!(!settings_filter(Path::new(f)), "{f}");
+        }
         // a template's history stays with it
         for f in ["stats.json", "seen.json", "reports.json", "chat.log", "matches.json", "regulars.ini", "lastmap_people.txt"] {
             assert!(!settings_filter(Path::new(f)), "{f}");

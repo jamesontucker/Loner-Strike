@@ -437,7 +437,7 @@ fn run(st: &Shared, g: Graph) -> Result<Value, String> {
         let mut rng = rand::thread_rng();
         (0..20).map(|_| rng.sample(rand::distributions::Alphanumeric) as char).collect()
     };
-    write(&data.join("panel_rcon.txt"), &password)?;
+    write(&data.join(crate::gamesecrets::PANEL_RCON), &password)?;
     stopped()?;
 
     step(format!("Starting a hidden server on {map1}"));
@@ -634,7 +634,7 @@ fn tidy(h: &Hidden) {
     let am = gdir.join("addons/amxmodx");
     let _ = std::fs::remove_dir_all(gdir.join("maps"));
     let _ = std::fs::remove_dir_all(am.join("data/studio"));
-    let _ = std::fs::remove_file(am.join("data/gamemodes/panel_rcon.txt"));
+    let _ = std::fs::remove_file(am.join("data/gamemodes").join(crate::gamesecrets::PANEL_RCON));
 }
 
 /// Starts a test run of this graph (one at a time).

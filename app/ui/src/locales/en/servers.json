@@ -734,5 +734,15 @@
       "label": "Logs kept in check",
       "why": "Nothing trims the server's logs, so they grow until the disk is full. Loner-Strike can trim them once a day."
     }
+  },
+  "ownCopies": {
+    "allowPlayersWithTheirOwn": "Allow players with their own copy of the game<span>Each gets an ID of their own that can't match anyone else's. From the next start</span>",
+    "allowPlayersWithTheirOwn2": "Allow players with their own copy of the game",
+    "onFromTheNextStart": "Players with their own copy of the game can join from the next start",
+    "offFromTheNextStart": "Players with their own copy of the game can't join from the next start",
+    "claimWaiting": "Waiting for your game to join and claim this server as yours ({{secs}} s left)",
+    "claimDone": "Your game claimed this server: you're its Owner when you join from this computer",
+    "claimRefused": "The server turned down your game's claim. Press Join again",
+    "claimExpired": "Your game didn't claim the server in time. Press Join again"
   }
 }

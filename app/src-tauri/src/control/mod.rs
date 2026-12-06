@@ -680,7 +680,7 @@ pub async fn guard(State(st): State<Shared>, req: Request, next: Next) -> Respon
             let status = crate::servers::get(&server).and_then(|e| e.rcon()).and_then(|rc| rc.send("status").ok()).ok_or_else(|| crate::i18n::Msg::new("control.serverDidntAnswerRunning", "The server didn't answer. Check that it's running.").en())?;
             let who = common::steamid_for_uid(&status, uid).ok_or_else(|| crate::i18n::Msg::new("control.playerIsntInGameAnyMore", "That player isn't in the game any more.").en())?;
             // (an ID still pending, or a LAN one, can't be told apart from staff: not kicked)
-            if !crate::admins::valid_steamid(&who.to_uppercase()) && who != "BOT" && who != "HLTV" {
+            if !crate::admins::valid_playerid(&who.to_uppercase()) && who != "BOT" && who != "HLTV" {
                 return Err(crate::i18n::Msg::new("control.moderatorsCantKickUnknown", "Moderators can't kick a player whose SteamID isn't known yet. Try again in a moment, or ask an Admin.").en());
             }
             if outranks_moderator(&server, &who.to_uppercase()) {

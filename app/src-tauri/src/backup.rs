@@ -415,7 +415,7 @@ pub fn part_of(rel: &str, ours: bool) -> &'static str {
 /// What the server or the app writes as it runs, which belongs to where it ran: live
 /// status, stats and history, logs, half-written files, the bots' learned maps.
 pub fn runtime(rel: &str) -> bool {
-    const MORE: &[&str] = &["content_status.json", "loner-strike-hltv.cfg", ".uploaded.json", ".installed_maps.json", ".loner-strike-server", ".engine-update-pending", ".update-failed"];
+    const MORE: &[&str] = &["content_status.json", "lsrcon.cfg", "loner-strike-hltv.cfg", ".uploaded.json", ".installed_maps.json", ".loner-strike-server", ".engine-update-pending", ".update-failed"];
     let l = rel.replace('\\', "/").to_ascii_lowercase();
     let name = l.rsplit('/').next().unwrap_or("");
     l.starts_with("addons/amxmodx/logs/")
@@ -930,10 +930,8 @@ fn downloads(src: &Source) -> Downloads {
 fn gather_secrets(src: &Source) -> Secrets {
     let data = src.game_dir.join(DATA);
     let mut s = Secrets {
-        rcon: std::fs::read_to_string(data.join("panel_rcon.txt")).map(|t| t.trim().to_string()).unwrap_or_default(),
-        join_password: std::fs::read_to_string(data.join("friends.json"))
-            .ok()
-            .and_then(|t| serde_json::from_str::<Value>(&t).ok())
+        rcon: crate::gamesecrets::read(&data, crate::gamesecrets::PANEL_RCON).unwrap_or_default(),
+        join_password: crate::servers::friends(&data)
             .map(|v| text(&v["password"]))
             .unwrap_or_default(),
         ..Default::default()
@@ -1025,7 +1023,7 @@ fn plan(st: &Shared, src: &Source, full: bool, parts: &[String], read_machine: b
     // server's list (they're downloaded again, and add themselves back)
     for it in items.iter_mut().filter(|i| i.kind == "config") {
         let low = it.path.to_ascii_lowercase();
-        let changed = if low == format!("{DATA}friends.json") {
+        let changed = if low == format!("{DATA}friends.json") || low == format!("{DATA}{}", crate::gamesecrets::FRIENDS) {
             let raw = config.get(&it.path).cloned().or_else(|| std::fs::read(src.game_dir.join(&it.path)).ok()).unwrap_or_default();
             let name = serde_json::from_slice::<Value>(&raw).ok().map(|v| text(&v["name"])).unwrap_or_default();
             Some(json!({"name": name}).to_string().into_bytes())
@@ -1608,7 +1606,7 @@ fn new_entry(st: &Shared, m: &Manifest, saved: Option<&Saved>, name: &str, remot
         service_stale: false,
         keep_running: None,
         notify_joins: None,
-        notify_helpers: None, auto_update: None,
+        notify_helpers: None, auto_update: None, own_copies: false,
     };
     if let Some(s) = saved {
         s.apply(&mut e, notes);
@@ -2069,7 +2067,8 @@ impl Restore {
                 }
                 if let Some(s) = secrets {
                     if !s.rcon.is_empty() && s.rcon.len() <= 64 && s.rcon.chars().all(|c| c.is_ascii_graphic() && c != '"') {
-                        crate::sys::write_atomic(&data.join("panel_rcon.txt"), format!("{}\n", s.rcon).as_bytes()).map_err(|err| err.to_string())?;
+                        crate::sys::write_atomic(&data.join(crate::gamesecrets::PANEL_RCON), format!("{}\n", s.rcon).as_bytes()).map_err(|err| err.to_string())?;
+                        let _ = std::fs::remove_file(data.join("panel_rcon.txt"));
                     }
                     for (kind, url) in &s.discord {
                         if let (true, Ok(url)) = (crate::webstatus::HOOKS.contains(&kind.as_str()), crate::webstatus::clean_hook(url)) {
@@ -2084,17 +2083,17 @@ impl Restore {
                     }
                 }
                 // the panel's console password, which the plugin reads on the machine
-                if remote && !data.join("panel_rcon.txt").is_file() {
+                if remote && crate::gamesecrets::read(&data, crate::gamesecrets::PANEL_RCON).is_none() {
                     use rand::Rng;
                     const CHARS: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
                     let mut rng = rand::thread_rng();
                     let pw: String = (0..24).map(|_| CHARS[rng.gen_range(0..CHARS.len())] as char).collect();
-                    std::fs::write(data.join("panel_rcon.txt"), format!("{pw}\n")).map_err(|err| err.to_string())?;
+                    std::fs::write(data.join(crate::gamesecrets::PANEL_RCON), format!("{pw}\n")).map_err(|err| err.to_string())?;
                 }
             }
             None => {
                 if let Some(g) = self.own_game().filter(|_| backup_name.is_some() || join_pw.is_some()) {
-                    let now: Value = std::fs::read_to_string(data.join("friends.json")).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or(Value::Null);
+                    let now: Value = crate::servers::friends(&data).unwrap_or(Value::Null);
                     let name = backup_name.clone().unwrap_or_else(|| text(&now["name"]));
                     let pw = join_pw.clone().unwrap_or_else(|| text(&now["password"]));
                     if let Err(why) = g.sharing.set_server(&g.rcon, &g.data, &name, &pw) {
@@ -3259,7 +3258,7 @@ mod tests {
 
     #[test]
     fn runtime_files_stay_behind() {
-        for f in ["addons/amxmodx/logs/L0101.log", "maps/de_x.nav", "maps/de_x.lsv", "stats.json.part", "addons/amxmodx/data/gamemodes/status.json", "addons/amxmodx/data/gamemodes/stats.json", "addons/amxmodx/data/gamemodes/panel_rcon.txt", "addons/amxmodx/data/gamemodes/friends.cfg", "addons/amxmodx/data/gamemodes/seen.log.reading", "addons/amxmodx/data/gamemodes/content_status.json", "qconsole.log"] {
+        for f in ["addons/amxmodx/logs/L0101.log", "maps/de_x.nav", "maps/de_x.lsv", "stats.json.part", "addons/amxmodx/data/gamemodes/status.json", "addons/amxmodx/data/gamemodes/stats.json", "addons/amxmodx/data/gamemodes/panel_rcon.txt", "addons/amxmodx/data/gamemodes/panel_rcon.ini", "addons/amxmodx/data/gamemodes/owner_passwords.ini", "addons/amxmodx/data/gamemodes/friends.cfg", "addons/amxmodx/data/gamemodes/seen.log.reading", "addons/amxmodx/data/gamemodes/content_status.json", "qconsole.log"] {
             assert!(runtime(f), "{f}");
         }
         for f in ["addons/amxmodx/data/gamemodes/global.cfg", "addons/amxmodx/data/gamemodes/admins.json", "addons/amxmodx/data/gamemodes/friends.json", "maps/de_x.bsp", "server.cfg"] {

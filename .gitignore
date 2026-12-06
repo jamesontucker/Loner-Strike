@@ -1,5 +1,6 @@
 # local state that must never be published
 panel_rcon.txt
+panel_rcon.ini
 secret.txt
 sharing.json
 # (the translations of the Sharing page are text, not state)

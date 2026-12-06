@@ -187,7 +187,7 @@ pub fn parse_gags(text: &str, now: i64) -> Vec<Gag> {
         let id = id.trim();
         let Ok(until) = until.trim().parse::<i64>() else { continue };
         let (chat, voice) = (flags.contains('c'), flags.contains('v'));
-        if !valid_steamid(id) || !(chat || voice) || until < 0 || (until != 0 && until <= now) {
+        if !crate::admins::valid_playerid(id) || !(chat || voice) || until < 0 || (until != 0 && until <= now) {
             continue;
         }
         out.retain(|g| g.id != id);
@@ -753,7 +753,7 @@ fn yes() -> bool {
 /// A checked mute, ending `minutes` after `now` (0 = until removed).
 pub fn make_gag(id: &str, name: &str, minutes: u32, chat: bool, voice: bool, now: i64) -> Result<Gag, String> {
     let id = id.trim().to_uppercase();
-    if !valid_steamid(&id) {
+    if !crate::admins::valid_playerid(&id) {
         return Err(crate::i18n::Msg::new("community.isntSteamidLooksLike", "That isn't a SteamID. It looks like STEAM_0:1:12345. Bots and LAN players can't be muted from here.").en().into());
     }
     if !chat && !voice {

@@ -142,8 +142,7 @@ impl Game {
         // The plugin reads the same file, so both sides share the RCON password. A game
         // without Loner-Strike (never set up, or removed) gets nothing written into it: the
         // file is written once it's set up (ensure_password_file)
-        let pw_file = data.join("panel_rcon.txt");
-        let mut pw = std::fs::read_to_string(&pw_file).unwrap_or_default().trim().to_string();
+        let mut pw = crate::gamesecrets::read(&data, crate::gamesecrets::PANEL_RCON).unwrap_or_default();
         if pw.is_empty() {
             const CHARS: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
             let mut rng = rand::thread_rng();
@@ -173,8 +172,8 @@ impl Game {
         if self.remote.is_some() || self.dedicated {
             return;
         }
-        let pw_file = self.data.join("panel_rcon.txt");
-        if pw_file.is_file() || !self.dir.join("addons/amxmodx/plugins/gamemodes.amxx").is_file() {
+        let pw_file = self.data.join(crate::gamesecrets::PANEL_RCON);
+        if crate::gamesecrets::path(&self.data, crate::gamesecrets::PANEL_RCON).is_file() || !self.dir.join("addons/amxmodx/plugins/gamemodes.amxx").is_file() {
             return;
         }
         let _ = std::fs::create_dir_all(&self.data);
@@ -207,6 +206,10 @@ impl Game {
                 return v;
             }
         };
+        // an owner claim waiting for its answer (servers.rs)
+        if self.dedicated {
+            crate::servers::poll_claim(self);
+        }
         let path = self.data.join("status.json");
         if let (Some(bytes), true) = (file, reply.contains("GM status written")) {
             let _ = std::fs::write(&path, bytes);

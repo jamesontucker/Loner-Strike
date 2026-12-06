@@ -43,14 +43,25 @@ pub fn data_dir(game_dir: &Path) -> PathBuf {
     game_dir.join("addons/amxmodx/data/gamemodes")
 }
 
-/// The panel's RCON password as it is now (panel_rcon.txt, shared with the plugin).
-pub fn rcon_password(game_dir: &Path) -> Option<String> {
-    std::fs::read_to_string(data_dir(game_dir).join("panel_rcon.txt")).ok().map(|p| p.trim().to_string()).filter(|p| !p.is_empty())
+/// A secret file of the plugin's data folder: its .ini name (which the engine never lets a
+/// player download), else the .txt/.json name it had before 1.2 (the app moves it over).
+fn secret_file(game_dir: &Path, name: &str, old: &str) -> std::path::PathBuf {
+    let d = data_dir(game_dir);
+    if d.join(name).is_file() || !d.join(old).is_file() {
+        d.join(name)
+    } else {
+        d.join(old)
+    }
 }
 
-/// The join password as the server has it now (friends.json in the plugin's data folder)
+/// The panel's RCON password as it is now (panel_rcon.ini, shared with the plugin).
+pub fn rcon_password(game_dir: &Path) -> Option<String> {
+    std::fs::read_to_string(secret_file(game_dir, "panel_rcon.ini", "panel_rcon.txt")).ok().map(|p| p.trim().to_string()).filter(|p| !p.is_empty())
+}
+
+/// The join password as the server has it now (friends.ini in the plugin's data folder)
 pub fn join_password(game_dir: &Path) -> Option<String> {
-    let t = std::fs::read_to_string(data_dir(game_dir).join("friends.json")).ok()?;
+    let t = std::fs::read_to_string(secret_file(game_dir, "friends.ini", "friends.json")).ok()?;
     serde_json::from_str::<Value>(&t).ok()?["password"].as_str().map(String::from).filter(|p| !p.is_empty())
 }
 
@@ -84,7 +95,7 @@ pub struct Real {
 impl GameIo for Real {
     fn rcon(&self, cmd: &str) -> Result<String, RconError> {
         // read each time: the owner's app can change it
-        let pw = std::fs::read_to_string(data_dir(&self.game_dir).join("panel_rcon.txt")).map_err(|_| RconError::BadPassword)?;
+        let pw = std::fs::read_to_string(secret_file(&self.game_dir, "panel_rcon.ini", "panel_rcon.txt")).map_err(|_| RconError::BadPassword)?;
         rcon_udp(self.port, pw.trim(), cmd)
     }
 
@@ -367,6 +378,11 @@ mod tests {
         assert!(outranks_moderator(&dir, "STEAM_0:1:8", &["STEAM_0:1:8".into()]), "someone helping run it");
         std::fs::write(data_dir(&dir).join("admins.json"), "{damaged").unwrap();
         assert!(outranks_moderator(&dir, "STEAM_0:1:8", &[]), "can't tell: as if so");
+        // the .ini names (1.2) win over the old ones the app hasn't moved yet
+        std::fs::write(data_dir(&dir).join("panel_rcon.ini"), "NewRcon456\n").unwrap();
+        std::fs::write(data_dir(&dir).join("friends.ini"), r#"{"name":"x","password":"joinnew"}"#).unwrap();
+        assert_eq!(rcon_password(&dir).as_deref(), Some("NewRcon456"));
+        assert_eq!(join_password(&dir).as_deref(), Some("joinnew"));
         std::fs::write(data_dir(&dir).join("gags.txt"), "; header\nSTEAM_0:1:3\t0\tc\tBob\n").unwrap();
         assert_eq!(current_gag(&dir, "STEAM_0:1:3"), Some((0, true, false)));
         let _ = std::fs::remove_dir_all(&dir);

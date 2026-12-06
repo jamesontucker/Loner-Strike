@@ -1107,7 +1107,7 @@ fn copy_filter(rel: &Path) -> bool {
         || name.ends_with(".dem")
         || name.ends_with(".part")
         || name.ends_with(".tmp")
-        || matches!(name.as_str(), "lstrace.csv" | "panel_rcon.txt" | "status.json" | "friends.cfg" | "health.cfg"))
+        || matches!(name.as_str(), "lstrace.csv" | "panel_rcon.txt" | "panel_rcon.ini" | "status.json" | "friends.cfg" | "health.cfg"))
 }
 
 /// Copies what changed (by size and time) from `from` into `to`. Never deletes.
@@ -1232,7 +1232,7 @@ fn configure(gdir: &Path, a: &Asked, password: &str) -> Result<(), String> {
         let _ = std::fs::remove_file(data.join(f));
     }
     write(&data.join("lastmap.txt"), &format!("{}\n", a.map))?;
-    write(&data.join("panel_rcon.txt"), password)?;
+    write(&data.join(crate::gamesecrets::PANEL_RCON), password)?;
     // (ls_perf: the brain's frame times and costliest parts in the log, for the performance report)
     let skill = a.skill.map(|s| format!("bot_difficulty {}\ngm_autodiff 0\n", s.min(3))).unwrap_or_default();
     let limits = format!("mp_timelimit 0\nmp_fraglimit 0\nmp_maxrounds 0\nmp_winlimit 0\nlog on\nls_perf {}\n{skill}", perf::WINDOW);
@@ -1813,7 +1813,7 @@ fn tidy(hidden: &Path, game: &str) {
     let _ = std::fs::remove_dir_all(gdir.join("maps"));
     let _ = std::fs::remove_dir_all(gdir.join("addons/amxmodx/data/simrec"));
     let _ = std::fs::remove_file(hidden.join("lstrace.csv"));
-    let _ = std::fs::remove_file(gdir.join("addons/amxmodx/data/gamemodes/panel_rcon.txt"));
+    let _ = std::fs::remove_file(gdir.join("addons/amxmodx/data/gamemodes").join(crate::gamesecrets::PANEL_RCON));
 }
 
 #[derive(Deserialize)]
@@ -2543,7 +2543,7 @@ Host_Error: PF_precache_model_I: Model 'models/barrel.mdl' failed to precache\n"
         assert!(!ok("cstrike/logs/L1112000.log"));
         assert!(!ok("cstrike/addons/amxmodx/logs/error.log"));
         assert!(!ok("cstrike/addons/amxmodx/data/simrec/de_dust2_1.csv"));
-        assert!(!ok("cstrike/addons/amxmodx/data/gamemodes/panel_rcon.txt"));
+        assert!(!ok("cstrike/addons/amxmodx/data/gamemodes/panel_rcon.txt") && !ok("cstrike/addons/amxmodx/data/gamemodes/panel_rcon.ini"));
         assert!(!ok("cstrike/addons/amxmodx/data/gamemodes/status.json"));
         assert!(!ok("qconsole.log"));
         assert!(!ok("lstrace.csv"));
