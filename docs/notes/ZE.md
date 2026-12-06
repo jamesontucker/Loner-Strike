@@ -1245,3 +1245,23 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
 - mario: the ladder mend is in, but the route to the far side still goes over the bridge. Not looked at further this
   round.
 - No merge: no wins.
+
+## Round 50: moon and the lone presser, blackmesa's end trigger
+
+- moon, 75-minute arms (about 10 rounds each):
+  - Lone presser on (v182): 0/10, and 0/6 before, so 0/16. Off: 2/12. Gated (v184, below): 0/9. The pushed ls-24
+    `92e8fa0`: 1/9 + 0/11 = 1/20.
+  - With the press only allowed when nobody else can come, moon's presses came late again (398, 428 s), so the rule
+    didn't fire there. The 0/9 is the same behavior as off, and the base itself is 1/20, so moon sits at about 5%
+    with or without it. The moon wins of rounds 39-40 (2/6) were small samples.
+- The lone presser now only presses when none of the rest can come at all (none within a 6000 walk). ls-ze3 `9869508`.
+- blackmesa, after the heli arrives:
+  - New: riders run off its edge straight at the end's walk-in trigger (within 500), with nothing else moving them
+    for 6 s, jumping at the edge (`bot_ls_ze_end_step`).
+  - First tries walked east on the nav and fell, then jumped at a walk and fell 16 units short.
+  - Now (v186) a rider runs off, jumps, and passes through the trigger (x 1276, z 1268), so 'mf' fires. The round
+    still ends "all humans infected": mf fires 'kill', a trigger_hurt over the whole map's box (z 335..2036), which
+    takes the humans with it. Where the map means its survivors to be is still to find (possibly somewhere the heli
+    would have gone on to; its last path_track at (1536 2208) has spawnflags 8).
+- mario: not looked at this round.
+- No merge: no wins.
