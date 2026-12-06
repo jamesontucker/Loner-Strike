@@ -7,7 +7,9 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { matches, searchWords } from "../common/search";
 import { CreditLine, EmptyImport, ImportBar, ImportZone, ProjectFilesGroup, useAssetImport, useFocusRefresh, type AssetCredit } from "../common/AssetImport";
 import { listModels, listSounds, soundUrl, type Checked, type ModelItem, type SoundReport } from "./creaturesApi";
-import { KIND_WORDS, SOUND_WORDS } from "./words";
+import { HATES_WORDS, KIND_WORDS, SOUND_WORDS } from "./words";
+import { classStatus } from "../classes/classesApi";
+import { Segmented } from "../../../ui";
 import { serverText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 
@@ -222,5 +224,63 @@ export function SoundTable({ snd, onChange, reports }: { snd: string[]; onChange
         <SoundRow key={i} i={i} value={v} report={reports?.[i]} onChange={(nv) => onChange(snd.map((x, j) => (j === i ? nv : x)))} />
       ))}
     </div>
+  );
+}
+
+/** hates = all | t | ct | class:<name> | !class:<name>. The class choices take a name from
+ *  Class Studio's list (yours and installed ones) or typed; the value is kept as written. */
+export function HatesPicker({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const classes = useQuery({ queryKey: ["tools", "classes"], queryFn: ({ signal }) => classStatus(signal), staleTime: 60_000 });
+  const known = useMemo(() => {
+    const st = classes.data;
+    if (!st) return null;
+    const seen = new Map<string, string>();
+    for (const c of [...st.classes, ...st.installed]) if (!seen.has(c.name)) seen.set(c.name, c.display || c.name);
+    return [...seen].map(([name, display]) => ({ name, display }));
+  }, [classes.data]);
+  const except = value.startsWith("!class:");
+  const mode = except ? "!class" : value.startsWith("class:") ? "class" : value;
+  const name = mode === "class" || mode === "!class" ? value.slice(except ? 7 : 6) : "";
+  const words = HATES_WORDS();
+  const pick = (m: string) => {
+    if (m !== "class" && m !== "!class") return onChange(m);
+    onChange(`${m}:${name || known?.[0]?.name || ""}`);
+  };
+  const listId = "cs-hates-classes";
+  return (
+    <span className="cs-inline">
+      <Segmented
+        label={tx("enemies")}
+        options={[
+          ["all", words.all],
+          ["t", words.t],
+          ["ct", words.ct],
+          ["class", tx("hatesOnlyClass")],
+          ["!class", tx("hatesExceptClass")],
+        ]}
+        current={mode}
+        onPick={pick}
+      />
+      {(mode === "class" || mode === "!class") && (
+        <>
+          <input
+            className="search"
+            list={listId}
+            value={name}
+            placeholder={tx("hatesClassName")}
+            aria-label={tx("hatesClassName")}
+            autoComplete="off"
+            spellCheck={false}
+            onChange={(e) => onChange(`${mode}:${e.target.value.toLowerCase()}`)}
+          />
+          <datalist id={listId}>
+            {known?.map((c) => (
+              <option key={c.name} value={c.name} label={c.display} />
+            ))}
+          </datalist>
+          {known && name && !known.some((c) => c.name === name) && <span className="muted">{tx("hatesClassUnknown", { name })}</span>}
+        </>
+      )}
+    </span>
   );
 }

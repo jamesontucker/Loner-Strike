@@ -7,8 +7,8 @@ import { useState, type ReactNode } from "react";
 import { Segmented, Switch } from "../../../ui";
 import { pairsOf, RESIST_CLASSES, type Checked, type Creature, type Limits, type ModelLook, type Problem, type Vec3 } from "./creaturesApi";
 import { WeaponPicker } from "../common/WeaponPicker";
-import { ModelPicker, SoundTable } from "./Pickers";
-import { ANIM_WORDS, ATTACK_WORDS, BEHAVIOUR_WORDS, BLOOD_WORDS, CATEGORY_WORDS, HATES_WORDS, TARGET_WORDS, aggressionWords } from "./words";
+import { HatesPicker, ModelPicker, SoundTable } from "./Pickers";
+import { ANIM_WORDS, ATTACK_WORDS, BEHAVIOUR_WORDS, BLOOD_WORDS, CATEGORY_WORDS, TARGET_WORDS, aggressionWords } from "./words";
 import { tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 
@@ -304,7 +304,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
           </Field>
           {!t.friendly && (
             <Field name={tx("enemies")} note={tx("modesSetPerCreature")} problems={p("hates")}>
-              <Segmented label={tx("enemies")} values="all t ct" labels={Object.values(HATES_WORDS()).join("|")} current={t.hates} onPick={(v) => set("hates", v)} />
+              <HatesPicker value={t.hates} onChange={(v) => set("hates", v)} />
             </Field>
           )}
           <Field name={tx("runsHurt")} note={t.flee_hp > 0 ? tx("belowHealthComesBack", { round: Math.round(t.flee_hp * 100) }) : tx("neverRuns")} problems={p("flee_hp")}>
