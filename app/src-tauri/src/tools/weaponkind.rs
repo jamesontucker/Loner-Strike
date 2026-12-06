@@ -425,6 +425,30 @@ pub fn install(game_dir: &Path, src: &Path, namespace: &str, mut note: Installed
     Ok(json!({"ok": true, "kind": "weapon", "types": types, "kept": kept, "message": msg}))
 }
 
+// ---- what a mode needs (a shared mode says which custom weapons it uses) ----------------------
+
+/// The custom weapons a mode graph uses: its offer list, and any setting that names `lsw:<name>`.
+pub fn weapons_used(g: &super::studio::graph::Graph) -> Vec<String> {
+    let mut out: Vec<String> = g.weapons.iter().map(|o| o.weapon.clone()).collect();
+    for n in &g.nodes {
+        for v in n.params.values() {
+            if let Some(name) = v.as_str().and_then(|t| t.strip_prefix("lsw:")) {
+                out.push(name.to_string());
+            }
+        }
+    }
+    out.retain(|n| weapons::valid_name(n));
+    out.sort();
+    out.dedup();
+    out
+}
+
+/// Of these, the ones this game doesn't have (yours or installed).
+pub fn weapons_missing(game_dir: &Path, used: &[String]) -> Vec<String> {
+    let have: Vec<String> = weapons::every(game_dir).into_iter().map(|w| w.name).collect();
+    used.iter().filter(|n| !have.contains(n)).cloned().collect()
+}
+
 // ---- a weapon's logic graph (Game Mode Studio, docs/WEAPONS.md §7.5) ----------------------------
 
 /// The graph id a weapon's logic has (24 letters at most, like the UI's logicId).
@@ -843,6 +867,20 @@ mod tests {
         assert_eq!(p.nodes[1].params["sprite"], json!("sprites/lsw/gb9/zap.spr"));
         assert_eq!(files, vec![("sprites/mine/zap.spr".to_string(), "sprites/lsw/gb9/zap.spr".to_string())]);
         assert_eq!(logic_id("a_very_long_weapon_name_xx"), "lsw_a_very_long_weapon_n");
+    }
+
+    #[test]
+    fn a_mode_says_which_custom_weapons_it_needs() {
+        let g = super::super::studio::graph::parse(
+            r#"{"schema":"loner-strike/graph","version":4,"mode":{"id":"mymode","name":"My mode"},"weapons":[{"weapon":"gb5_disc","price":null,"team":null,"give":"buy"}],"nodes":[{"id":"n1","type":"player.give_weapon","pos":{"x":0,"y":0},"params":{"weapon":"lsw:gb5_medkit"}}],"edges":[]}"#,
+        )
+        .unwrap();
+        assert_eq!(weapons_used(&g), vec!["gb5_disc", "gb5_medkit"]);
+        let game = tmp("needsgame");
+        std::fs::create_dir_all(game.join(weapons::MODES_DIR)).unwrap();
+        std::fs::write(game.join(FILE_REL), "[gb5_disc]\nname = Disc\n").unwrap();
+        assert_eq!(weapons_missing(&game, &weapons_used(&g)), vec!["gb5_medkit"]);
+        let _ = std::fs::remove_dir_all(&game);
     }
 
     #[test]

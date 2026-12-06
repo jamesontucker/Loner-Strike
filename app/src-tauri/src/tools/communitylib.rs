@@ -457,7 +457,15 @@ pub fn install_mode(st: &Shared, src: &Path, mut it: Installed) -> Result<Value,
     save(&dir, &it)?;
     let gp = dir.join(it.key()).join(format!("{}.graph.json", g.mode.id));
     crate::sys::write_atomic(&gp, serde_json::to_string_pretty(&g).unwrap_or_default().as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntKeepTheGraph", "Couldn't keep the graph ({{reason}}).").arg("reason", &e).en())?;
-    Ok(json!({"ok": true, "kind": "mode", "mode": g.mode.id, "name": g.mode.name}))
+    // the custom weapons it uses: the ones this game doesn't have are said (the mode runs; those
+    // weapons just aren't there until they're installed from Community too)
+    let missing = super::weaponkind::weapons_missing(&game.dir, &super::weaponkind::weapons_used(&g));
+    let mut v = json!({"ok": true, "kind": "mode", "mode": g.mode.id, "name": g.mode.name});
+    if !missing.is_empty() {
+        v["missingWeapons"] = json!(missing);
+        v["message"] = json!(format!("Installed. It uses custom weapons this game doesn't have: {}. Get them from Community (Weapon Studio's kind) for the mode to offer them.", missing.join(", ")));
+    }
+    Ok(v)
 }
 
 // ---- remix ---------------------------------------------------------------------------------------

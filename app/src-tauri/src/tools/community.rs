@@ -2465,7 +2465,12 @@ pub fn build_mode_package(graphs: &Path, lib: &Path, id: &str, req: &PublishReq,
         readme.push_str(&format!("A remix of {} by {}.\r\n", r.name, r.author));
     }
     // what it needs beyond the game (QA4-G F6): Loner-Strike's Try it gets it, or says to update
-    let need_lines = item.mode.as_ref().and_then(|m| m.requirements.as_ref()).map(|r| r.needs.lines()).unwrap_or_default();
+    let mut need_lines = item.mode.as_ref().and_then(|m| m.requirements.as_ref()).map(|r| r.needs.lines()).unwrap_or_default();
+    // (the custom weapons it uses: shared weapons by their Community names travel by name)
+    let used = super::weaponkind::weapons_used(&g);
+    if !used.is_empty() {
+        need_lines.push(format!("Custom weapons (Weapon Studio): {}", used.join(", ")));
+    }
     if !need_lines.is_empty() {
         readme.push_str("\r\nNeeds:\r\n");
         for l in &need_lines {
