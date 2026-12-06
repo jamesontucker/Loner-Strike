@@ -1436,6 +1436,10 @@ stock round_begin()
 	for (new k = 0; k < MAX_COMP; k++)
 		g_attractOn[k] = false;
 	g_nattract = 0;
+	/* (things creatures dropped last round go: api_drop_item) */
+	for (new s = 0; s < g_nslots; s++)
+		if (g_ent[s] && g_kind[s] == K_WEAPON && g_src[s] == SRC_RUNTIME && ki(s, "dropped", 0))
+			comp_remove(s);
 	for (new s = 0; s < g_nslots; s++)
 	{
 		if (!g_ent[s] || !g_on[s])
@@ -2661,6 +2665,12 @@ stock tick_spawner(s)
 		ExecuteForward(g_fwWeaponTaken, ret, g_ent[s], p, g_item[s]);
 		if (ret < PLUGIN_HANDLED)
 			give_thing(p, g_item[s]);
+		/* a creature's drop: taken once, gone */
+		if (ki(s, "dropped", 0))
+		{
+			comp_remove(s);
+			break;
+		}
 		spawner_show(s, false);
 		g_pf[s][W_BACKAT] = g_now + g_pf[s][W_RESPAWN];
 		break;
@@ -14585,6 +14595,22 @@ public bool:n_box_use(plugin, params)
 			if (g_ent[o] && g_kind[o] == K_BOX && g_on[o] && g_state[o] == 1)
 				s = o;
 	return s >= 0 && box_use(s, id, get_param(3) != 0);
+}
+
+/* (callfunc, no native needed: gm_customweapons drops what a killed creature leaves, Creature
+   Studio's drops = <item> <percent>) a weapon spawner of one item at x y z that lies there until
+   someone takes it or the round ends; 0 when it can't be made */
+public api_drop_item(const item[], Float:x, Float:y, Float:z)
+{
+	if (!item[0] || strlen(item) > 40 || containi(item, " ") >= 0 || containi(item, "=") >= 0 || containi(item, "^"") >= 0)
+		return 0;
+	new keys[96], Float:o[3];
+	o[0] = x;
+	o[1] = y;
+	o[2] = z;
+	formatex(keys, charsmax(keys), "item=%s respawn_secs=0 once=1 dropped=1", item);
+	g_now = get_gametime();
+	return comp_make(K_WEAPON, o, keys, SRC_RUNTIME);
 }
 
 /* ls_pickup_spawn(const kind[], const Float:origin[3], Float:life = 25.0, const model[] = "", r, g, b, team = 0) */

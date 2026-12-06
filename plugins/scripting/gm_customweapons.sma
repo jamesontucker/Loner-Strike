@@ -224,6 +224,15 @@ new g_cDebug, g_cDefault, g_cAnywhere, g_cNoDefault, g_cFree;
 new g_msgWeaponList;
 new bool:g_brain;
 
+/* ---- creatures (Creature Studio, creatures.ini): drops and damage by weapon class ---- */
+#define MAX_CT 64
+enum { RC_KNIFE = 0, RC_PISTOL, RC_SMG, RC_SHOTGUN, RC_RIFLE, RC_SNIPER, RC_MG, RC_EXPLOSIVE, RC_FIRE, RC_SHOCK, RC_COLD, RC_COUNT };
+/* (the same words and order as creatures.rs RESIST_CLASSES; pistol..mg follow CL_*) */
+new const RC_WORDS[RC_COUNT][] = { "knife", "pistol", "smg", "shotgun", "rifle", "sniper", "mg", "explosive", "fire", "shock", "cold" };
+new g_ctN, g_ctName[MAX_CT][32], g_ctBase[MAX_CT][32], g_ctDrops[MAX_CT][128], g_ctResist[MAX_CT][128];
+new Float:g_ctMul[MAX_CT][RC_COUNT], g_ctDrop[MAX_CT][128];
+new bool:g_ctAny;
+
 /* ======================================================================================== */
 
 public plugin_natives()
@@ -356,6 +365,7 @@ public plugin_init()
 	g_fwEvItem = CreateMultiForward("lsw_ev_item", ET_IGNORE, FP_STRING, FP_CELL, FP_CELL, FP_CELL, FP_CELL, FP_ARRAY, FP_ARRAY, FP_FLOAT);
 
 	load_offer();
+	creatures_init();
 }
 
 public plugin_cfg()
@@ -4127,3 +4137,211 @@ public client_disconnected(id)
 		lsab_reset(id);
 	}
 }
+
+/* ======================================================================================== */
+/* ---- creatures: drops and damage by weapon class (Creature Studio; docs/WEAPONS.md §7.10) ----
+   creatures.ini (yours and installed blocks alike), per type:
+     drops = <item> <percent> ...     a stock item or lsw:<name>, each rolled on its own when it's
+                                      killed, left where it fell (gm_components: api_drop_item)
+     resist = <class> <times> ...     damage by weapon class (knife pistol smg shotgun rifle sniper
+                                      mg explosive fire shock cold): a custom weapon counts as its
+                                      class, fire/shock/cold/explosions by how they hurt
+   A type without its own takes its base's (as the brain's base = copies every key). */
+
+stock creatures_init()
+{
+	if (!get_cvar_pointer("ls_creature_ver"))
+		return;
+	load_creature_keys();
+	if (!g_ctAny)
+		return;
+	RegisterHam(Ham_TakeDamage, "ls_creature", "ham_creature_damage");
+	RegisterHam(Ham_Killed, "ls_creature", "ham_creature_killed", 1);
+}
+
+stock ct_find(const name[])
+{
+	for (new t = 0; t < g_ctN; t++)
+		if (equali(g_ctName[t], name))
+			return t;
+	return -1;
+}
+
+stock load_creature_keys()
+{
+	new path[192];
+	config_path(path, charsmax(path), "creatures.ini");
+	new f = fopen(path, "rt");
+	if (!f)
+		return;
+	new line[512], cur = -1;
+	while (!feof(f))
+	{
+		fgets(f, line, charsmax(line));
+		cut_comment(line);
+		if (!line[0])
+			continue;
+		if (line[0] == '[')
+		{
+			new name[32];
+			copyc(name, charsmax(name), line[1], ']');
+			trim(name);
+			cur = ct_find(name);
+			if (cur < 0 && g_ctN < MAX_CT && name[0])
+			{
+				cur = g_ctN++;
+				copy(g_ctName[cur], charsmax(g_ctName[]), name);
+			}
+			continue;
+		}
+		if (cur < 0)
+			continue;
+		new key[24], value[480];
+		strtok(line, key, charsmax(key), value, charsmax(value), '=');
+		trim(key);
+		trim(value);
+		if (equali(key, "base"))
+			copy(g_ctBase[cur], charsmax(g_ctBase[]), value);
+		else if (equali(key, "drops"))
+			copy(g_ctDrops[cur], charsmax(g_ctDrops[]), value);
+		else if (equali(key, "resist"))
+			copy(g_ctResist[cur], charsmax(g_ctResist[]), value);
+	}
+	fclose(f);
+	/* each type's own, else its base's (up to 8 steps) */
+	for (new t = 0; t < g_ctN; t++)
+	{
+		new d = t, r = t;
+		for (new i = 0; i < 8 && !g_ctDrops[d][0] && g_ctBase[d][0]; i++)
+		{
+			new b = ct_find(g_ctBase[d]);
+			if (b < 0 || b == d)
+				break;
+			d = b;
+		}
+		for (new i = 0; i < 8 && !g_ctResist[r][0] && g_ctBase[r][0]; i++)
+		{
+			new b = ct_find(g_ctBase[r]);
+			if (b < 0 || b == r)
+				break;
+			r = b;
+		}
+		copy(g_ctDrop[t], charsmax(g_ctDrop[]), g_ctDrops[d]);
+		for (new c = 0; c < RC_COUNT; c++)
+			g_ctMul[t][c] = 1.0;
+		new rest[128], word[16], num[16];
+		copy(rest, charsmax(rest), g_ctResist[r]);
+		while (rest[0])
+		{
+			argbreak(rest, word, charsmax(word), rest, charsmax(rest));
+			argbreak(rest, num, charsmax(num), rest, charsmax(rest));
+			if (!num[0])
+				break;
+			new c = word_index(word, RC_WORDS, RC_COUNT, -1);
+			if (c >= 0)
+				g_ctMul[t][c] = clampf(str_to_float(num), 0.0, 4.0);
+		}
+		if (g_ctDrop[t][0])
+			g_ctAny = true;
+		for (new c = 0; c < RC_COUNT; c++)
+			if (g_ctMul[t][c] != 1.0)
+				g_ctAny = true;
+	}
+}
+
+stock creature_type(ent)
+{
+	new type[32];
+	pev(ent, pev_netname, type, charsmax(type));
+	return type[0] ? ct_find(type) : -1;
+}
+
+/* the weapon class a hit on a creature counts as (RC_*), -1 when it can't be told */
+stock damage_class(inflictor, attacker, bits)
+{
+	if (bits & DMG_BURN)
+		return RC_FIRE;
+	if (bits & DMG_SHOCK)
+		return RC_SHOCK;
+	if (bits & DMG_FREEZE)
+		return RC_COLD;
+	if (bits & DMG_BLAST)
+		return RC_EXPLOSIVE;
+	/* a custom weapon's bullet or projectile (the inflictor is the weapon or projectile), a
+	   behavior that's running, or the custom weapon in hand */
+	new w = custom_of(inflictor);
+	if (w < 0 && 0 <= g_ctxW < g_n)
+		w = g_ctxW;
+	if (w < 0 && inflictor > 0 && inflictor != attacker && pev_valid(inflictor))
+	{
+		new cls[16];
+		pev(inflictor, pev_classname, cls, charsmax(cls));
+		if (equal(cls, "grenade"))
+			return RC_EXPLOSIVE;
+	}
+	if (!(1 <= attacker <= MaxClients) || !is_user_connected(attacker))
+		return (0 <= w < g_n) ? RC_PISTOL + g_class[w] : -1;
+	if (w < 0)
+		w = in_hand(attacker);
+	if (0 <= w < g_n)
+		return RC_PISTOL + g_class[w];
+	new csw = get_user_weapon(attacker);
+	if (csw == CSW_KNIFE)
+		return RC_KNIFE;
+	new b = base_by_csw(csw);
+	return b >= 0 ? RC_PISTOL + BASES[b][B_CLASS] : -1;
+}
+
+public ham_creature_damage(victim, inflictor, attacker, Float:damage, bits)
+{
+	new t = creature_type(victim);
+	if (t < 0)
+		return HAM_IGNORED;
+	new c = damage_class(inflictor, attacker, bits);
+	if (c < 0 || g_ctMul[t][c] == 1.0)
+		return HAM_IGNORED;
+	if (get_pcvar_num(g_cDebug))
+		log_amx("[weapons] creature %d (%s) takes %s damage x%.2f: %.1f -> %.1f", victim, g_ctName[t], RC_WORDS[c], g_ctMul[t][c], damage, damage * g_ctMul[t][c]);
+	SetHamParamFloat(4, damage * g_ctMul[t][c]);
+	return HAM_HANDLED;
+}
+
+public ham_creature_killed(victim, killer, gib)
+{
+	new t = creature_type(victim);
+	if (t < 0 || !g_ctDrop[t][0])
+		return HAM_IGNORED;
+	new Float:o[3];
+	pev(victim, pev_origin, o);
+	new rest[128], item[48], num[16], n = 0;
+	copy(rest, charsmax(rest), g_ctDrop[t]);
+	while (rest[0] && n < 4)
+	{
+		argbreak(rest, item, charsmax(item), rest, charsmax(rest));
+		argbreak(rest, num, charsmax(num), rest, charsmax(rest));
+		if (!num[0])
+			break;
+		if (random_num(1, 100) > clamp(str_to_num(num), 1, 100))
+			continue;
+		/* (a little apart, so two drops don't sit in one spot) */
+		new Float:x = o[0] + float(n % 2) * 20.0 - 10.0, Float:y = o[1] + float(n / 2) * 20.0 - 10.0, Float:z = o[2] + 8.0;
+		n++;
+		if (callfunc_begin("api_drop_item", "gm_components.amxx") != 1)
+		{
+			static bool:said;
+			if (!said)
+				log_amx("[weapons] creature drops need gm_components (it isn't running): %s's drop wasn't left", g_ctName[t]);
+			said = true;
+			return HAM_IGNORED;
+		}
+		callfunc_push_str(item);
+		callfunc_push_float(x);
+		callfunc_push_float(y);
+		callfunc_push_float(z);
+		new made = callfunc_end();
+		if (get_pcvar_num(g_cDebug))
+			log_amx("[weapons] creature %d (%s) dropped %s: %s", victim, g_ctName[t], item, made ? "left" : "refused");
+	}
+	return HAM_IGNORED;
+}
+
