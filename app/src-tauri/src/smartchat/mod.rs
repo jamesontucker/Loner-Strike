@@ -980,6 +980,7 @@ mod sync_tests {
         if std::env::var_os("LONER_STRIKE_AI_FMT").is_none() {
             assert_eq!(fmt_for(catalog::model("loner-chatty-8").unwrap()), 8);
             assert_eq!(fmt_for(catalog::model("loner-chatty-full-11").unwrap()), 9);
+            assert_eq!(fmt_for(catalog::model("loner-chatty-full-12b").unwrap()), 10);
         }
     }
 
@@ -1131,7 +1132,7 @@ mod tests {
             }
         };
         println!("start: {}", call("/api/smartchat/try/start", r#"{"model":"loner-chatty-8"}"#).await);
-        // (LONER_STRIKE_AI_FULL_DIR=<folder> tries Full the same way: {"model":"loner-chatty-full-11"})
+        // (LONER_STRIKE_AI_FULL_DIR=<folder> tries Full the same way: {"model":"loner-chatty-full-12b"})
         let t = std::time::Instant::now();
         loop {
             let st2 = st.clone();

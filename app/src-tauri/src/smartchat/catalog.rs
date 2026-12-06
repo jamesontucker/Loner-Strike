@@ -137,6 +137,29 @@ pub const MODELS: &[Model] = &[
         fmt: 9,
         order_p: 0.8,
         langs: &["en", "zh-CN", "es", "pt-BR"],
+        local_env: None,
+    },
+    // Full (run 12b: 1.3k native-written items per language, explicit " · lang en" = prompt fmt 10, mixed-
+    // language chats). Beats run 11 Full on naturalness and sense in every language, on language orders
+    // (76 vs 61 of 88) and on English in a chat full of other languages (7% wrong language vs 41%):
+    // train-run12.md. Light stays run 11 (run 12b Light lost English orders).
+    // Not uploaded yet: planned mirror name loner-chatty-run12b-full-dpo150-Q4_K_M.gguf; until then only a
+    // test build's LONER_STRIKE_AI_FULL_DIR offers it.
+    Model {
+        id: "loner-chatty-full-12b",
+        name: "Loner-Strike Conversation Full",
+        size: 1_322_975_776,
+        speed: "Medium",
+        good_at: "Better stories and conversation, needs a strong PC.",
+        credit: "Loner-Strike's fine-tune (run 12b) of Qwen3.5 2B by Alibaba Cloud, Apache 2.0.",
+        page: "https://huggingface.co/Qwen/Qwen3.5-2B",
+        url: NOT_UPLOADED,
+        sha256: "b0dbee2541de5dcc82588228010bfa524a50d2679e893d2b251553ca5c393755",
+        mode: PromptMode::Trained,
+        tier: Tier::Full,
+        fmt: 10,
+        order_p: 0.8,
+        langs: &["en", "zh-CN", "de", "es", "pt-BR", "uk", "pl", "ru"],
         local_env: Some("LONER_STRIKE_AI_FULL_DIR"),
     },
 ];
@@ -318,7 +341,7 @@ mod tests {
                 // our own models live on our mirror, one file name per version (never overwritten);
                 // one not uploaded yet has no URL, and only a test build's local file offers it
                 assert!(m.url != NOT_UPLOADED || m.local_env.is_some(), "{} has no URL and no local file", m.id);
-                assert!([8, 9].contains(&m.fmt) && m.order_p > 0.5 && m.order_p < 1.0, "{}", m.id);
+                assert!([8, 9, 10].contains(&m.fmt) && m.order_p > 0.5 && m.order_p < 1.0, "{}", m.id);
                 // English always; the others the plugin knows (ls_botlang.inc's codes as the app writes them)
                 assert!(m.langs.first() == Some(&"en"), "{}", m.id);
                 for l in m.langs {
@@ -361,7 +384,7 @@ mod tests {
             assert_eq!(trained().id, "loner-chatty-8");
         }
         for m in MODELS.iter().filter(|m| m.tier == Tier::Full) {
-            assert!(m.size > 1_000_000_000 && m.fmt == 9, "{}", m.id);
+            assert!(m.size > 1_000_000_000 && [9, 10].contains(&m.fmt), "{}", m.id);
         }
         // saved picks: a tier key, an older model id (its tier), or nothing (the fallback)
         assert_eq!(tier_of(Some("full")), Some(Tier::Full));

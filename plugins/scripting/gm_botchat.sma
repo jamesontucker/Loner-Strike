@@ -778,7 +778,8 @@ public plugin_init()
 	g_pAiModelWait = register_cvar("gm_ai_model_wait", "3.5")
 	g_pAiModelWaitMax = register_cvar("gm_ai_model_wait_max", "6.0")
 	g_pAiModelLog = register_cvar("gm_ai_model_log", "0")
-	// the prompt layout: 8 (run 8: the same facts, the static part first so it stays cached and
+	// the prompt layout: 10 (run 12b: fmt 9 with " · lang en" on English cards too), 9 (run 9-11: the
+	// bot's made-up life and quirk on its card, [map] facts), 8 (run 8: the same facts, the static part first so it stays cached and
 	// only the short rest is read per ask; the score from the bot's own side), 7 (run 7: hp, armor,
 	// what it's doing, the [team] and [can] lines, and the model may pick an order) or 6 (the run
 	// 6 model's layout, no orders)
@@ -16101,9 +16102,13 @@ model_card_line(bot, out[], len)
 		add(out, len, fmt(" ^xC2;^xB7; %s", q))
 	}
 	// the language it writes in, when it isn't English (codes as ls_botlang.inc's folders: ru,
-	// uk, pt-BR, zh-CN...): " · lang ru". Only reached for languages gm_ai_model_langs lists
+	// uk, pt-BR, zh-CN...): " · lang ru". Only reached for languages gm_ai_model_langs lists.
+	// (fmt 10, run 12b) English is named too, " · lang en", so a bot answers in English even in
+	// a chat full of other languages (run 11 followed the chat's language when no tag was there)
 	if (g_AiPromptLang > 0)
 		add(out, len, fmt(" ^xC2;^xB7; lang %s", LS_LANG_DIR[g_AiPromptLang]))
+	else if (model_fmt() >= 10)
+		add(out, len, " ^xC2;^xB7; lang en")
 }
 
 // (fmt 9) [map] raj died to Vex 4x | raj 2-11 tonight | Steve teamkilled lamb | Hyena got knifed by Bo: up to two running
