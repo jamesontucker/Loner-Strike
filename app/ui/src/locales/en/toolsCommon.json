@@ -507,6 +507,8 @@
   "botsTakeAnotherWay": "Bots take another way round if there is one (a path cost, never a wall).",
   "preferredRoute": "Preferred route",
   "wayBotsLikePaths": "A way bots like: paths along it cost a bit less. Click its points, then Finish.",
+  "baseSpot": "Base spot",
+  "baseSpotHelp": "For Base Builder: where bots build their base, in a tunnel or a room. With more than one, rounds vary between them.",
   "backLonerStrikesDefault": "back to Loner-Strike's default",
   "backFileBeforeLoner": "back to the file before Loner-Strike's tools changed it",
   "removedWasntBefore": "removed (it wasn't there before)",
@@ -553,7 +555,9 @@
     "avoid_one": "{{count}} avoid zone",
     "avoid_other": "{{count}} avoid zones",
     "route_one": "{{count}} preferred route",
-    "route_other": "{{count}} preferred routes"
+    "route_other": "{{count}} preferred routes",
+    "base_one": "{{count}} base spot",
+    "base_other": "{{count}} base spots"
   },
   "notReached": "Couldn't reach the app. Try again.",
   "wentWrong": "Something went wrong. Try again.",

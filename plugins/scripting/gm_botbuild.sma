@@ -17,6 +17,10 @@
 	    more, little wall to close (about a dozen blocks); scores each pocket (openings, how
 	    wide, how far from the builders' spawn and from the zombies) and keeps the three best;
 	    each round takes one of them, the best most often
+	  - Base spots (the map's hints file, maps/<map>.lsh: "base x y z" lines, placed in the app's
+	    Nav fixer or Map editor) replace all that: a pocket grown round each marked place, rounds
+	    going from one to another. A spot no base can be built at is left out, the log says which
+	    and why; none left (or no file, or bot_ls_hints 0): the bots pick, as above
 
 	Building (each human bot, while the build time lasts):
 	  - one opening keeps a door a player wide in its middle: Base Builder puts every builder
@@ -103,7 +107,10 @@
 #define MAX_AREAS  6144
 #define MAX_ADJ    65536
 #define MAX_BLK    400
-#define MAX_CAND   3
+#define MAX_CAND   8                                   // (Base spots: up to this many)
+#define MAX_AUTO   3                                   // (the bots' own picks)
+#define MAX_SPOT   16
+#define SPOT_TRIES 4
 #define MAX_REG    28
 #define MAX_OPEN   7                                   // a pocket's openings (6 at most) and an inner layer
 #define POCKET_OPEN 6
@@ -187,6 +194,13 @@ new bool:g_OpWall[MAX_CAND][MAX_OPEN]                  // a block can close it
 new g_OpN0[MAX_CAND]                                   // its own openings (an inner layer comes after)
 new bool:g_OpInner[MAX_CAND][MAX_OPEN]                 // a second layer right behind an opening's wall
 new Float:g_OpOutD[MAX_CAND][MAX_OPEN]                 // the builders' walk from spawn to just outside it
+
+// the map's Base spots (maps/<map>.lsh): the places marked for bases
+new g_SpotN, g_SpotAt
+new g_SpotNo[MAX_SPOT]                                 // its number (the file's first "base" line is 1)
+new Float:g_Spot[MAX_SPOT][3], g_SpotArea[MAX_SPOT]
+new bool:g_Marked                                      // the candidates are Base spots
+new g_CandSpot[MAX_CAND], g_LastSpot = -1
 
 // a pocket being grown (planning)
 new g_TmpN, g_Tmp[MAX_REG]
@@ -444,9 +458,31 @@ public task_plan()
 		g_SeedAt = 0
 		g_SeedStep = max(1, g_AN / SEED_MAX)
 		g_CandN = 0
+		g_SpotAt = 0
+		read_spots()
+		if (g_SpotN)
+		{
+			set_task(0.05, "task_plan", TASK_PLAN)
+			return
+		}
 	}
 	if (g_Plan != 1)
 		return
+	// the Base spots first (one a tick); the bots' own picks only when there are none to use
+	if (g_SpotAt < g_SpotN)
+	{
+		try_spot(g_SpotAt++)
+		if (g_SpotAt >= g_SpotN)
+		{
+			g_Marked = g_CandN > 0
+			if (g_Marked)
+				g_SeedAt = g_AN
+			else
+				log_amx("[botbuild] none of the map's Base spots can be used: bots pick their own places")
+		}
+		set_task(0.05, "task_plan", TASK_PLAN)
+		return
+	}
 	new done
 	while (g_SeedAt < g_AN && done < SEEDS_PER_TICK)
 	{
@@ -464,8 +500,12 @@ public task_plan()
 	{
 		for (new r = 0; r < g_RegN[k]; r++)
 			g_InBase[g_Reg[k][r]] |= 1 << k
-		log_amx("[botbuild] base %d at %.0f %.0f %.0f: %d areas, %d openings, score %.1f", k, g_Center[k][0], g_Center[k][1], g_Center[k][2],
-			g_RegN[k], g_OpN[k], g_CandScore[k])
+		if (g_Marked)
+			log_amx("[botbuild] base %d at %.0f %.0f %.0f, Base spot %d: %d areas, %d openings, score %.1f", k, g_Center[k][0], g_Center[k][1], g_Center[k][2],
+				g_CandSpot[k], g_RegN[k], g_OpN[k], g_CandScore[k])
+		else
+			log_amx("[botbuild] base %d at %.0f %.0f %.0f: %d areas, %d openings, score %.1f", k, g_Center[k][0], g_Center[k][1], g_Center[k][2],
+				g_RegN[k], g_OpN[k], g_CandScore[k])
 	}
 	if (g_Plan < 0)
 		log_amx("[botbuild] no place to build a base found on this map")
@@ -721,6 +761,47 @@ score_pocket(s, Float:size, Float:need)
 {
 	if (!pocket_openings())
 		return
+	new Float:score = pocket_score(size, need)
+	score += g_DH[s] / 1000.0
+	if (g_DZ[s] >= 0.0)
+		score += floatmax(0.0, 1500.0 - g_DZ[s]) / 500.0
+
+	new Float:c[3]
+	pocket_center(c)
+	// the three best, each its own place
+	new slot = -1
+	for (new k = 0; k < g_CandN; k++)
+	{
+		if (dist2d(c, g_Center[k]) < 300.0 && floatabs(c[2] - g_Center[k][2]) < 100.0)
+		{
+			if (score < g_CandScore[k])
+				slot = k
+			else
+				return
+			break
+		}
+	}
+	if (slot < 0)
+	{
+		if (g_CandN < MAX_AUTO)
+			slot = g_CandN++
+		else
+		{
+			new worst = 0
+			for (new k = 1; k < g_CandN; k++)
+				if (g_CandScore[k] > g_CandScore[worst])
+					worst = k
+			if (score >= g_CandScore[worst])
+				return
+			slot = worst
+		}
+	}
+	keep_pocket(slot, score)
+}
+
+// How good the pocket in g_Tmp is to wall up (less is better): its openings, how much wall
+Float:pocket_score(Float:size, Float:need)
+{
 	new Float:score = float(g_ON)
 	new held, Float:wall
 	for (new o = 0; o < g_ON; o++)
@@ -741,9 +822,6 @@ score_pocket(s, Float:size, Float:need)
 		score += (wall - 480.0) / 48.0
 	if (held > 1)
 		score += 4.0
-	score += g_DH[s] / 1000.0
-	if (g_DZ[s] >= 0.0)
-		score += floatmax(0.0, 1500.0 - g_DZ[s]) / 500.0
 	if (size < need * 0.6)
 		score += 2.0
 	// (every way out held, none built: not much of a Base Builder base)
@@ -753,37 +831,14 @@ score_pocket(s, Float:size, Float:need)
 	// bb_aztec's best pockets were a single 24-50 unit doorway, 0 blocks a round)
 	else if (wall < DOOR_W + 3.0 * CELL)
 		score += 6.0
+	return score
+}
 
+// The pocket in g_Tmp as candidate base slot
+keep_pocket(slot, Float:score)
+{
 	new Float:c[3]
 	pocket_center(c)
-	// the three best, each its own place
-	new slot = -1
-	for (new k = 0; k < g_CandN; k++)
-	{
-		if (dist2d(c, g_Center[k]) < 300.0 && floatabs(c[2] - g_Center[k][2]) < 100.0)
-		{
-			if (score < g_CandScore[k])
-				slot = k
-			else
-				return
-			break
-		}
-	}
-	if (slot < 0)
-	{
-		if (g_CandN < MAX_CAND)
-			slot = g_CandN++
-		else
-		{
-			new worst = 0
-			for (new k = 1; k < g_CandN; k++)
-				if (g_CandScore[k] > g_CandScore[worst])
-					worst = k
-			if (score >= g_CandScore[worst])
-				return
-			slot = worst
-		}
-	}
 	g_CandScore[slot] = score
 	vec_copy(c, g_Center[slot])
 	g_RegN[slot] = g_TmpN
@@ -798,6 +853,238 @@ score_pocket(s, Float:size, Float:need)
 		g_OpA0[slot][o] = g_OA0[o]; g_OpA1[slot][o] = g_OA1[o]; g_OpZ[slot][o] = g_OZ[o]
 		g_OpWall[slot][o] = g_OWall[o]; g_OpOutD[slot][o] = g_OOut[o]
 		g_OpTop[slot][o] = 0.0
+	}
+}
+
+// ---- Base spots ----------------------------------------------------------------------------
+
+// The places marked for bases: the "base x y z" lines of the map's hints file (the bot brain
+// reads the other kinds and skips these). Only read here; try_spot makes bases of them
+read_spots()
+{
+	g_SpotN = 0
+	new hints = get_cvar_pointer("bot_ls_hints")
+	if (hints && get_pcvar_float(hints) <= 0.0)
+		return
+	new map[64], path[96]
+	get_mapname(map, charsmax(map))
+	formatex(path, charsmax(path), "maps/%s.lsh", map)
+	// (the game's own files first, then wherever else it looks: cstrike_downloads and so on)
+	new f = fopen(path, "rt")
+	if (!f)
+		f = fopen(path, "rt", true)
+	if (!f)
+		return
+	new line[256], kind[16], at[3][24], no, bool:head, bool:rest
+	for (new n = 0; n < 4096 && fgets(f, line, charsmax(line)) > 0; n++)
+	{
+		// (the rest of a line longer than this reads: a route's points)
+		new bool:skip = rest
+		new len = strlen(line)
+		rest = len > 0 && line[len - 1] != '^n'
+		if (skip)
+			continue
+		replace_string(line, charsmax(line), "^t", " ")
+		trim(line)
+		if (!line[0] || (line[0] == '/' && line[1] == '/'))
+			continue
+		if (!head)
+		{
+			if (!equal(line, "lsh ", 4))
+				break
+			head = true
+			continue
+		}
+		kind[0] = at[0][0] = at[1][0] = at[2][0] = 0
+		parse(line, kind, charsmax(kind), at[0], charsmax(at[]), at[1], charsmax(at[]), at[2], charsmax(at[]))
+		if (!equal(kind, "base"))
+			continue
+		no++
+		if (g_SpotN >= MAX_SPOT)
+		{
+			log_amx("[botbuild] more than %d Base spots: the rest are left out", MAX_SPOT)
+			break
+		}
+		new bool:ok = true
+		for (new i = 0; i < 3; i++)
+		{
+			new end
+			new Float:v = strtof(at[i], end)
+			if (!end || at[i][end] || !(v > -16384.0 && v < 16384.0))
+				ok = false
+			g_Spot[g_SpotN][i] = v
+		}
+		if (!ok)
+		{
+			log_amx("[botbuild] Base spot %d left out: its line can't be read (%s)", no, line)
+			continue
+		}
+		g_SpotNo[g_SpotN] = no
+		g_SpotArea[g_SpotN] = spot_area(g_Spot[g_SpotN])
+		g_SpotN++
+	}
+	fclose(f)
+}
+
+// The mesh area a Base spot is on, -1 none (botnav_area_at gives the nearest, however far)
+spot_area(const Float:at[3])
+{
+	new Float:p[3], Float:lo[3], Float:hi[3]
+	vec_copy(at, p)
+	p[2] += 8.0
+	new a = botnav_area_at(p)
+	if (a < 0 || a >= g_AN)
+		return -1
+	botnav_area_box(a, lo, hi)
+	if (at[0] < lo[0] - 48.0 || at[0] > hi[0] + 48.0 || at[1] < lo[1] - 48.0 || at[1] > hi[1] + 48.0 || at[2] < lo[2] - 64.0 || at[2] > hi[2] + 128.0)
+		return -1
+	return a
+}
+
+spot_out(i, const why[])
+{
+	log_amx("[botbuild] Base spot %d (%d %d %d) left out: %s", g_SpotNo[i], floatround(g_Spot[i][0]), floatround(g_Spot[i][1]), floatround(g_Spot[i][2]), why)
+	return 0
+}
+
+// Another Base spot's place: never taken into this one's base
+bool:other_spot(i, area)
+{
+	for (new j = 0; j < g_SpotN; j++)
+		if (j != i && g_SpotArea[j] == area)
+			return true
+	return false
+}
+
+// A base round Base spot i: a pocket grown from the marked place (so it's always in it), as big
+// as makes the best walls. Somebody chose the place, so how far it is from either spawn and how
+// open it is don't count against it; only what makes a base impossible does
+try_spot(i)
+{
+	new s = g_SpotArea[i]
+	if (s < 0)
+		return spot_out(i, "there's no bot navigation there")
+	// (a mesh learned with the barrier shut: the zombies' side is what only they can walk to)
+	if (g_ZSide[s] || (g_DH[s] < 0.0 && g_DZ[s] >= 0.0))
+		return spot_out(i, "it's on the zombies' side")
+	if (g_DH[s] < 0.0)
+		return spot_out(i, "the builders can't walk there")
+	if (!seed_ok(s))
+		return spot_out(i, "it's the builders' spawn")
+	for (new k = 0; k < g_CandN; k++)
+	{
+		for (new j = 0; j < i; j++)
+		{
+			if (g_SpotNo[j] != g_CandSpot[k])
+				continue
+			if (g_SpotArea[j] == s || (dist2d(g_Spot[i], g_Spot[j]) < 200.0 && floatabs(g_Spot[i][2] - g_Spot[j][2]) < 100.0))
+				return spot_out(i, fmt("it's the same place as Base spot %d", g_SpotNo[j]))
+		}
+	}
+	if (g_CandN >= MAX_CAND)
+		return spot_out(i, fmt("%d are used at most", MAX_CAND))
+
+	// the way it grows (as try_seed, a little freer)
+	new Float:need = room_needed()
+	new grown[MAX_REG], n = 1
+	new Float:size = area_size(s)
+	g_Stamp++
+	g_Mark[s] = g_Stamp
+	grown[0] = s
+	while (n < MAX_REG && size < need * 1.5)
+	{
+		new best = -1, bestVal = 99999, Float:bestSize = 0.0
+		for (new r = 0; r < n; r++)
+		{
+			new a = grown[r]
+			for (new e = g_AdjFirst[a]; e < g_AdjFirst[a + 1]; e++)
+			{
+				new b = g_Adj[e]
+				if (g_Mark[b] == g_Stamp || !seed_ok(b) || floatabs(g_Z[b] - g_Z[s]) > 128.0 || area_size(b) > need || g_InBase[b] || other_spot(i, b))
+					continue
+				new into, out
+				for (new j = g_AdjFirst[b]; j < g_AdjFirst[b + 1]; j++)
+				{
+					if (g_Mark[g_Adj[j]] == g_Stamp)
+						into++
+					else
+						out++
+				}
+				new val = out - into
+				if (val < bestVal || (val == bestVal && area_size(b) > bestSize))
+				{
+					best = b
+					bestVal = val
+					bestSize = area_size(b)
+				}
+			}
+		}
+		if (best < 0)
+			break
+		g_Mark[best] = g_Stamp
+		grown[n++] = best
+		size += area_size(best)
+	}
+	// every size it had on the way is a base it could be: the best of them that blocks can close
+	new Float:score[MAX_REG]
+	size = 0.0
+	for (new r = 0; r < n; r++)
+	{
+		size += area_size(grown[r])
+		pocket_of(grown, r + 1)
+		score[r] = -1.0
+		if (!pocket_openings())
+			continue
+		score[r] = pocket_score(size, need)
+		// (too small for the builders who share it)
+		if (size < need * 0.6)
+			score[r] += 6.0 * (1.0 - size / (need * 0.6))
+	}
+	for (new t = 0; t < SPOT_TRIES; t++)
+	{
+		new best = -1
+		for (new r = 0; r < n; r++)
+			if (score[r] >= 0.0 && (best < 0 || score[r] < score[best]))
+				best = r
+		if (best < 0)
+			break
+		pocket_of(grown, best + 1)
+		pocket_openings()
+		keep_pocket(g_CandN, score[best])
+		// (its openings as they are in the map, not only in the mesh)
+		g_S = 0
+		g_Act[0] = g_CandN
+		new walls, held
+		for (new o = 0; o < g_OpN[g_CandN]; o++)
+		{
+			fit_opening(o)
+			if (g_OpWall[g_CandN][o])
+				walls++
+			else
+				held++
+		}
+		g_Act[0] = -1
+		if (walls && walls >= held)
+		{
+			for (new r = 0; r <= best; r++)
+				g_InBase[grown[r]] |= 1 << g_CandN
+			g_CandSpot[g_CandN++] = g_SpotNo[i]
+			return 1
+		}
+		score[best] = -1.0
+	}
+	return spot_out(i, "blocks can't close it off")
+}
+
+// The first n areas grown as the pocket in g_Tmp
+pocket_of(const grown[MAX_REG], n)
+{
+	g_Stamp++
+	g_TmpN = n
+	for (new r = 0; r < n; r++)
+	{
+		g_Tmp[r] = grown[r]
+		g_Mark[grown[r]] = g_Stamp
 	}
 }
 
@@ -920,6 +1207,18 @@ public bb_start_build()
 		first = 1
 	if (g_CandN > 2 && r > 85)
 		first = 2
+	// (Base spots: any of them, not the last round's again)
+	if (g_Marked)
+	{
+		for (new i = g_CandN - 1; i > 0; i--)
+		{
+			new j = random(i + 1), t = order[i]
+			order[i] = order[j]
+			order[j] = t
+		}
+		first = g_CandN > 1 && order[0] == g_LastSpot ? 1 : 0
+		g_LastSpot = order[first]
+	}
 	g_ActN = 1
 	g_Act[0] = order[first]
 	g_Act[1] = -1
@@ -932,12 +1231,16 @@ public bb_start_build()
 		for (new i = 0; i < g_CandN && g_ActN < 2; i++)
 		{
 			new k = order[i]
-			if (k != g_Act[0] && get_distance_f(g_Center[k], g_Center[g_Act[0]]) > 500.0)
+			if (k != g_Act[0] && (g_Marked || get_distance_f(g_Center[k], g_Center[g_Act[0]]) > 500.0))
 				g_Act[g_ActN++] = k
 		}
 	}
 	for (g_S = 0; g_S < g_ActN; g_S++)
+	{
 		start_slot()
+		if (g_Marked)
+			log_amx("[botbuild] building base %d, at Base spot %d", g_Act[g_S], g_CandSpot[g_Act[g_S]])
+	}
 
 	collect_blocks()
 	new Float:secs = g_pBuildTime ? get_pcvar_float(g_pBuildTime) : 90.0
@@ -3106,6 +3409,8 @@ public cmd_info()
 		server_print("[botbuild] no base on this map (%s)", g_Plan < 0 ? "no mesh or no place found" : "working it out")
 		return PLUGIN_HANDLED
 	}
+	if (g_Marked)
+		server_print("[botbuild] the map's Base spots")
 	for (new k = 0; k < g_CandN; k++)
 		server_print("[botbuild] base %d%s at %.0f %.0f %.0f: %d areas, %d openings, score %.1f", k,
 			k == g_Act[0] ? " (this round)" : k == g_Act[1] ? " (this round, second)" : "",

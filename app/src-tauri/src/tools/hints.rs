@@ -14,7 +14,11 @@
 //! duck 10 20 30 r=40
 //! avoid 0 0 0 r=200
 //! route 0 0 0 ; 200 0 0 ; 400 100 0 team=t
+//! base 512 -768 32
 //! ```
+//!
+//! `base` (a Base spot: where Base Builder's bots build) is read by the gm_botbuild plugin, not
+//! the brain, which skips it as a kind it doesn't know.
 //!
 //! A line is a kind, its point (a route: two or more points, split by `;`), then `key=value`
 //! settings; `note=` takes the rest of the line. Unknown kinds and keys are skipped by both
@@ -44,7 +48,7 @@ const MAX_FILE: u64 = 1 << 20;
 const MAX_COORD: f32 = 16384.0;
 
 /// The kinds, in the order the page lists them.
-pub const KINDS: [&str; 8] = ["camp", "sniper", "hold", "use", "jump", "duck", "avoid", "route"];
+pub const KINDS: [&str; 9] = ["camp", "sniper", "hold", "use", "jump", "duck", "avoid", "route", "base"];
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Hint {
@@ -405,6 +409,35 @@ mod tests {
         assert_eq!(back[1].pts.len(), 3);
         assert_eq!(back[2].ent.as_deref(), Some("*12"));
         assert_eq!(back[3].r, Some(200.0));
+    }
+
+    #[test]
+    fn hints_base_spots_round_trip() {
+        // (the plugin reads these lines: gm_botbuild.sma read_spots wants "base x y z" first)
+        let mut a = h("base", vec![[-512.0, 768.5, -32.0]]);
+        a.note = Some("the tunnel".into());
+        let all = vec![a, h("base", vec![[0.0, 0.0, 0.0]])];
+        assert!(all.iter().all(|b| problem(b).is_none()));
+        let text = write(&all);
+        assert!(text.contains("\nbase -512 768.5 -32 note=the tunnel\n"), "{text}");
+        assert!(text.ends_with("\nbase 0 0 0\n"), "{text}");
+        let (back, skipped) = parse(&text).unwrap();
+        assert!(skipped.is_empty(), "{skipped:?}");
+        assert_eq!(back, all);
+        // one point each; a line without all three numbers isn't one
+        assert!(problem(&h("base", vec![[0.0; 3], [64.0, 0.0, 0.0]])).is_some());
+        let (none, skipped) = parse("lsh 1\nbase 1 2\nbase x y z\nbase\n").unwrap();
+        assert!(none.is_empty());
+        assert_eq!(skipped.len(), 3, "{skipped:?}");
+    }
+
+    /// A download whose hints file only has Base spots still installs it.
+    #[test]
+    fn hints_base_spots_alone_install() {
+        let p = std::env::temp_dir().join(format!("ls-hints-base-{}.lsh", std::process::id()));
+        std::fs::write(&p, "lsh 1\nbase 1 2 3\n").unwrap();
+        assert!(installable(&p));
+        let _ = std::fs::remove_file(&p);
     }
 
     #[test]

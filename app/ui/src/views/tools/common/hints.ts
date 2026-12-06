@@ -9,7 +9,7 @@ import { post, tryGet } from "./api";
 import { serverText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
-export type HintKind = "camp" | "sniper" | "hold" | "use" | "jump" | "duck" | "avoid" | "route";
+export type HintKind = "camp" | "sniper" | "hold" | "use" | "jump" | "duck" | "avoid" | "route" | "base";
 export type Hint = { kind: HintKind; pts: Vec3[]; r?: number; yaw?: number; team?: "t" | "ct"; ent?: string; note?: string };
 
 export type KindInfo = {
@@ -35,6 +35,7 @@ export const KINDS = (): KindInfo[] => ([
   { kind: "duck", label: tx("duck"), color: "#c99bff", help: tx("botsCrouchThroughNav"), r: 40, sized: true, faces: false },
   { kind: "avoid", label: tx("avoidZone"), color: "#ff5fd2", help: tx("botsTakeAnotherWay"), r: 160, sized: true, faces: false },
   { kind: "route", label: tx("preferredRoute"), color: "#fff6b0", help: tx("wayBotsLikePaths"), r: 96, sized: true, faces: false },
+  { kind: "base", label: tx("baseSpot"), color: "#7ed957", help: tx("baseSpotHelp"), r: 32, sized: false, faces: false },
 ]);
 export const kindInfo = (k: HintKind) => KINDS().find((x) => x.kind === k) ?? KINDS()[0];
 

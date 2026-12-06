@@ -133,7 +133,7 @@ function Picked({ i, h }: { i: number; h: Hint }) {
             <input type="number" min={0} max={359} step={15} value={h.yaw ?? ""} placeholder={tx("hintFacingAny")} onChange={(e) => s.update(i, { yaw: num(e.target.value) })} />
           </label>
         )}
-        {h.kind !== "use" && h.kind !== "jump" && h.kind !== "duck" && h.kind !== "avoid" ? (
+        {h.kind !== "use" && h.kind !== "jump" && h.kind !== "duck" && h.kind !== "avoid" && h.kind !== "base" ? (
           <label>
             {tx("team")}
             <select value={h.team ?? ""} onChange={(e) => s.update(i, { team: (e.target.value || undefined) as Hint["team"] })}>

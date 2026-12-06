@@ -145,3 +145,28 @@ test("Map editor: the Hint tool and its panel use the same file", async ({ page 
   await expect(page.locator(".hints-picked")).toContainText("Sniper spot");
   await shot(page, "hints-editor.png");
 });
+
+test("Nav fixer: a Base spot has only a place and a note, and saves", async ({ page }) => {
+  const file = await fakeHints(page, [{ kind: "base", pts: [[0, 0, 0]] }]);
+  await openFixer(page);
+  await page.getByRole("button", { name: /^Hints/ }).click();
+  const panel = page.locator(".hints-panel");
+  await expect(panel).toContainText("1 base spot");
+  await panel.getByRole("button", { name: "Base spot" }).click();
+  await expect(panel.locator(".hints-help")).toContainText("Base Builder");
+  const r = (await page.locator(".navfix-view").first().boundingBox())!;
+  for (const [fx, fy] of [[0.5, 0.5], [0.45, 0.55], [0.55, 0.45], [0.4, 0.4], [0.6, 0.6]]) {
+    await page.mouse.click(r.x + r.width * fx, r.y + r.height * fy);
+    await page.waitForTimeout(150);
+    if (await panel.getByText("2 base spots").isVisible()) break;
+  }
+  await expect(panel).toContainText("2 base spots");
+  const picked = page.locator(".hints-picked");
+  await expect(picked).toContainText("Base spot");
+  for (const label of ["Size", "Facing", "Team"]) await expect(picked.getByLabel(label)).toHaveCount(0);
+  await picked.getByLabel("Note").fill("the tunnel");
+  await shot(page, "hints-base.png");
+  await panel.getByRole("button", { name: "Save hints" }).click();
+  await expect(panel.getByRole("button", { name: "Save hints" })).toBeDisabled({ timeout: 5000 });
+  expect(file.hints.map((h) => h.kind)).toEqual(["base", "base"]);
+});
