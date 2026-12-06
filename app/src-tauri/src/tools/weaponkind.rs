@@ -962,7 +962,8 @@ pub fn used_by(game_dir: &Path, id: &str) -> Vec<String> {
 /// What else in this game uses a weapon of block `id`: your own weapons and other installed
 /// blocks that need one (split children, mode switches), modes that offer one
 /// (`<mode>.weapons.ini`), loot tables, creature types that drop one (creatures.ini, yours or
-/// installed), and maps whose entities name one (a weapon spawner's `lsw:<name>`).
+/// installed), player classes that name one (classes.ini, yours or installed), and maps whose
+/// entities name one (a weapon spawner's `lsw:<name>`).
 pub fn used_by_except(game_dir: &Path, id: &str, except: &Except) -> Vec<String> {
     let text = read_ini(game_dir);
     let (user, blocks) = cp::split_blocks(&text);
@@ -1029,6 +1030,11 @@ pub fn used_by_except(game_dir: &Path, id: &str, except: &Except) -> Vec<String>
                 add(format!("the installed creature {n}"));
             }
         }
+    }
+    // player classes that give, allow, forbid or spawn one (Class Studio): yours, and installed
+    // ones (a class package's own weapons go with its classes, so its block doesn't count)
+    for u in super::classkind::weapon_users(game_dir, &mine, id) {
+        add(u);
     }
     // maps whose entities name one (the game's own maps never do)
     if let Ok(rd) = std::fs::read_dir(game_dir.join("maps")) {

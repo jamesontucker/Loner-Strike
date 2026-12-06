@@ -131,6 +131,9 @@ pub enum Kind {
     Creature,
     /// Weapon Studio: one shared custom weapon (`gb<id>_<name>`), installed as a block in weapons.ini
     Weapon,
+    /// Class Studio: one shared player class (`gb<id>_<name>`), installed as a block in classes.ini
+    /// with the custom weapons and creature types it carries (tools/classkind.rs)
+    Class,
     #[default]
     #[serde(other)]
     Other,
@@ -146,6 +149,7 @@ impl Kind {
             "texture" => Kind::Texture,
             "creature" => Kind::Creature,
             "weapon" => Kind::Weapon,
+            "class" => Kind::Class,
             _ => return None,
         })
     }
@@ -163,7 +167,7 @@ impl Kind {
     /// Try it works for this kind (prefabs go to the map editor's library, not an installer section).
     pub fn can_install(self) -> bool {
         // (modes: Game Mode Studio graphs, built on this computer by the Studio's compiler)
-        self.installer().is_some() || self == Kind::Prefab || self == Kind::Mode || self == Kind::Creature || self == Kind::Weapon
+        self.installer().is_some() || self == Kind::Prefab || self == Kind::Mode || self == Kind::Creature || self == Kind::Weapon || self == Kind::Class
     }
 
     /// Why there's no one-click install for this kind yet.
@@ -611,6 +615,13 @@ pub struct Item {
     /// the graphs before building them
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub logic_capabilities: Vec<String>,
+    /// Class Studio: the shared classes it brings (classes/classes.ini in the package)
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub classes: Vec<super::classkind::ItemClass>,
+    /// Class Studio: shared classes it uses that come from Community on their own (by name,
+    /// `gb<id>_<name>`), ≤ 16
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub needs_classes: Vec<String>,
 }
 
 /// Is this entry's page pulled from Community?
@@ -739,6 +750,7 @@ pub fn parse_index(bytes: &[u8]) -> Result<Index, String> {
         it.credits = super::credits::clean_credits(std::mem::take(&mut it.credits));
         it.creatures = super::creaturepack::clean_item_creatures(std::mem::take(&mut it.creatures));
         clean_item_weapons(it);
+        super::classkind::clean_item_classes(it);
         it.logic_capabilities = known_codes(&it.logic_capabilities);
         if let Some(m) = &mut it.mode {
             m.uid = clean_uid(&m.uid);
@@ -1071,8 +1083,8 @@ pub fn trust(kind: Kind, item: Option<&Item>, revoked: bool) -> Trust {
             tr.risk_codes = known_codes(&logic);
             return tr;
         }
-        // a weapon that spawns creatures brings their types: said before it installs
-        if kind == Kind::Weapon {
+        // a weapon (or a class) that spawns creatures brings their types: said before it installs
+        if kind == Kind::Weapon || kind == Kind::Class {
             if let Some(i) = item.filter(|i| !i.creatures.is_empty()) {
                 let names: Vec<&str> = i.creatures.iter().map(|c| c.name.as_str()).collect();
                 return t("contentCreatures", "content", "Content", true, Some(format!("It brings the creature types it spawns: {}. They go into your creatures.ini as its own block (removed with it). Install it?", names.join(", "))), "Only content is installed (a weapon, its creatures, models and sounds); nothing that runs code.");
@@ -1733,6 +1745,29 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
                 }
             }
         });
+        let _ = std::fs::remove_dir_all(&tmp);
+        return r;
+    }
+    if kind == Kind::Class {
+        // Class Studio: a class is a block in classes.ini (plus its files), with the custom
+        // weapons and creature types it carries as their own blocks under the same key, no job
+        let file = pick_file(&files, asked, listed)?;
+        let f = files.iter().find(|f| f["id"].as_i64() == Some(file)).cloned().unwrap_or_default();
+        note.file = file;
+        note.md5 = s(&f["md5"]);
+        let (tmp, src) = fetch_unpacked(file, &s(&f["file"]), &note.md5, super::classkind::MAX_ZIP, false)?;
+        // (its weapons' logic is built into code like a mode's graph: the same capability gate first)
+        let listed_caps: Vec<String> = it.as_ref().map(|i| i.logic_capabilities.clone()).unwrap_or_default();
+        match logic_gate(&src.join(super::weaponkind::BUNDLE_LOGIC), &listed_caps, said_yes_to) {
+            Ok(None) => {}
+            other => {
+                let _ = std::fs::remove_dir_all(&tmp);
+                return other.map(|q| q.unwrap_or_default());
+            }
+        }
+        // (named for the uploader the community list verified: never what the package says;
+        // anything failing takes all of it back out)
+        let r = install_namespace(it.as_ref()).and_then(|ns| super::classkind::install(st, &game.dir, &src, &ns, note.clone()));
         let _ = std::fs::remove_dir_all(&tmp);
         return r;
     }
@@ -2551,6 +2586,7 @@ pub fn authors_block(it: &Item, own: &str, maker: &dyn Fn(i64) -> Option<String>
         Kind::Prefab => ("Prefab", "prefab"),
         Kind::Creature => ("Creature", "creature"),
         Kind::Weapon => ("Weapon", "weapon"),
+        Kind::Class => ("Class", "class"),
         Kind::Spray => ("Spray", "spray"),
         Kind::Texture => ("Textures", "textures"),
         Kind::Other => ("Author", "work"),
@@ -2586,6 +2622,9 @@ pub fn gamebanana_form(p: &Package) -> Value {
     }
     if it.kind == Kind::Weapon {
         return super::weaponkind::gamebanana_form(p);
+    }
+    if it.kind == Kind::Class {
+        return super::classkind::gamebanana_form(p);
     }
     if it.kind == Kind::Prefab {
         let mut text = format!("{}\n\nA map editor prefab made with Loner-Strike (lonerstrike.com): open Tools > Community in the app and click Try it to add it to your prefab library. prefabs/*.map is a plain Valve 220 .map for any GoldSrc editor.\n", it.summary);

@@ -324,6 +324,15 @@ fn remove_files(game: Option<&crate::game::Game>, it: &Installed) -> Result<Vec<
         }
         // (CP-kind: a creature is only its block, taken out below)
         Kind::Creature | Kind::Other => {}
+        // Class Studio: its block in classes.ini and the files only it wrote (refused while a
+        // mode, graph, map, weapon or creature still names one of its classes); its weapons and
+        // creatures go below
+        Kind::Class => {
+            if let Some(g) = game {
+                let except = super::weaponkind::Except { maps: it.maps.clone(), mode: it.mode.clone(), creatures: true };
+                super::classkind::uninstall(&g.dir, &it.key(), &except)?;
+            }
+        }
         // Weapon Studio: its block in weapons.ini and the files only it wrote
         Kind::Weapon => {
             if let Some(g) = game {
@@ -893,6 +902,8 @@ pub fn keep_previous(game_root: Option<&Path>, records: &serde_json::Map<String,
     // back, or an update that fails, puts exactly this back: weaponkind::restore_kept)
     if let Some(root) = game_root {
         super::weaponkind::keep_block(root, &dir.join(it.key()), &it.key(), &pd.join("weapons"))?;
+        // and its classes' block (Class Studio), the same way
+        super::classkind::keep_block(root, &it.key(), &pd.join("classes"))?;
     }
     // its shared creatures' block as it is (Go back, or an update that fails, puts it back)
     if let Some(b) = game_root.and_then(|root| super::creaturepack::block_text(root, &it.key())) {
@@ -916,6 +927,7 @@ pub fn restore_previous(game: Option<&crate::game::Game>, st: Option<&Shared>, d
     // its custom weapons' block as it was (or none, when it had none: the update's goes)
     if let Some(g) = game {
         super::weaponkind::restore_kept(st, &g.dir, &dir.join(key), key, &pd.join("weapons"))?;
+        super::classkind::restore_kept(&g.dir, key, &pd.join("classes"))?;
     }
     if prev.kind == Kind::Map {
         let g = game.ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
