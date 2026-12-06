@@ -115,7 +115,12 @@ pub fn specs() -> Vec<Spec> {
             description: "A picture of the radar (overview) the radar maker would make for a map. Install with app_call POST /api/tools/overview/<map>/install (asks nothing; old files are kept as .bak)." },
         Spec { name: "demos_list", title: "Demos", kind: Read,
             schema: || obj(json!({"limit": {"type": "integer", "minimum": 1, "maximum": 500}}), &[]),
-            description: "Recorded demos in the game and servers (map, length, playable). Details, watching (asks), turning one into a replay: app_call /api/tools/demos/*." },
+            description: "Recorded demos in the game and servers (map, length, playable). Details, watching (asks), turning one into a replay: app_call /api/tools/demos/*. demo_clip makes a video or GIF of one." },
+        Spec { name: "demo_clip", title: "Demos: make a clip", kind: Risky,
+            schema: || obj(json!({"at": {"type": "string", "description": "The demo's place (its at from demos_list)"}, "name": {"type": "string", "description": "The demo's file name from demos_list"}, "from": {"type": "number", "minimum": 0, "description": "Seconds into the demo (default: 30 s before to)"}, "to": {"type": "number", "minimum": 0, "description": "Seconds into the demo (default: its end)"}, "format": {"type": "string", "enum": ["mp4", "gif"]}}), &["at", "name"]),
+            description: "Demo to clip (Beta): a stretch of a demo (the last 30 seconds, or 1 to 60 seconds of it) as an MP4 or GIF small enough for Discord, saved in the person's Videos folder under Loner-Strike clips. The game opens to play the demo and records it, then closes; the game must be closed first, and ffmpeg is downloaded the first time. Asks the person first. Poll demo_clip_status." },
+        Spec { name: "demo_clip_status", title: "Demos: the clip in progress", kind: Read, schema: none,
+            description: "The clip being made (or the last): phase (preparing, downloading ffmpeg, starting the game, seeking, recording, encoding; then done, failed or stopped), frames, the file's name and size when done, and whether ffmpeg is downloaded. Stop one with app_call POST /api/tools/demos/clip/cancel." },
         // Creature Studio
         Spec { name: "creature_types", title: "Creatures: types", kind: Read, schema: none,
             description: "The creature types the game has from creatures.ini (built-ins and the person's own): name, shown name, category, a one-line summary of how it plays, and problems. Format: resource loner://docs/creatures." },
@@ -523,6 +528,24 @@ async fn extra(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
             }
             Ok(v)
         }
+        "demo_clip" => async {
+            let at = s(a, "at").filter(|x| !x.is_empty() && x.len() <= 64).ok_or_else(|| err("at is the demo's place from demos_list."))?;
+            let name = s(a, "name").filter(|n| !n.is_empty() && n.len() <= 128 && !n.contains(['/', '\\'])).ok_or_else(|| err("name is the demo's file name from demos_list."))?;
+            let format = s(a, "format").unwrap_or("mp4");
+            if format != "mp4" && format != "gif" {
+                return Err(err("format is mp4 or gif."));
+            }
+            let mut b = json!({"at": at, "name": name, "format": format});
+            for k in ["from", "to"] {
+                if let Some(x) = a.get(k) {
+                    b[k] = json!(x.as_f64().filter(|x| x.is_finite() && *x >= 0.0).ok_or_else(|| err(format!("{k} is seconds into the demo.")))?);
+                }
+            }
+            ask(ctx, format!("An AI agent wants to make a {} clip of the demo {name}: the game opens to play it and record it, then closes (ffmpeg is downloaded the first time). Allow it?", format.to_uppercase())).await?;
+            post(ctx, "/api/tools/demos/clip", b).await
+        }
+        .await,
+        "demo_clip_status" => get(ctx, "/api/tools/demos/clip").await,
         "creature_types" => async {
             let v = get(ctx, "/api/tools/creatures").await?;
             let types: Vec<Value> = v["types"].as_array().into_iter().flatten().map(|t| json!({"name": t["name"], "display": t["display"], "category": t["category"], "builtin": t["builtin"], "inFile": t["inFile"], "summary": t["summary"]})).collect();

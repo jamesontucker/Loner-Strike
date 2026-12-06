@@ -16,11 +16,13 @@ pub mod catalog;
 pub mod conn;
 pub mod debug;
 pub mod editor_tools;
+pub mod hints_tools;
 pub mod more;
 pub mod routes;
 pub mod rpc;
 pub mod selection_tools;
 pub mod server_tools;
+pub mod settings_tools;
 pub mod stdio;
 pub mod studio_tools;
 
