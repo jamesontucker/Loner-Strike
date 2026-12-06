@@ -242,6 +242,8 @@ new const SETTINGS[][SettingData] =
 	{ "gm_ze_zombie_health", "Zombie health", "2500 5000 10000", "2500|5000|10000", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_knockback", "Knockback", "1.5 2.5 4", "1.5x|2.5x|4x", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_first_per", "First zombies", "6 8 12", "1 per 6 players|1 per 8 players|1 per 12 players", CAT_MATCH, SC_MODE, "" },
+	// gm_components' healing items (ls_heal_carry modes): in slot 5 like grenades, or F and the menu only
+	{ "ls_heal_slot", "Healing items in slot 5", "1 0", "On|Off (F and the menu only)", CAT_MATCH, SC_MODE, "" },
 	// players whose game doesn't say its language (setinfo lang) read this one: dedicated servers only
 	{ "amx_language", "Server language", "@lang", "@lang", CAT_MATCH, SC_GLOBAL, "" },
 	{ "bot_allow_pistols",  "Bots use pistols", "1 0",                      "Yes No",                              CAT_BOT,    SC_MODE,   "" },
@@ -4116,6 +4118,9 @@ setting_visible(s, cat)
 	if (equal(SETTINGS[s][SD_Cvar], "gm_jb_", 6) && !jb_parent_on(SETTINGS[s][SD_Cvar]))
 		return false
 	if (equal(SETTINGS[s][SD_Cvar], "amx_language") && !is_dedicated_server())
+		return false
+	// the healing items' slot only matters where they're carried
+	if (equal(SETTINGS[s][SD_Cvar], "ls_heal_slot") && !(get_cvar_pointer("ls_heal_carry") && get_cvar_num("ls_heal_carry")))
 		return false
 	// what the bots from elsewhere speak only matters when there are some
 	if (equal(SETTINGS[s][SD_Cvar], "gm_botlang_other") && get_cvar_num("gm_botlang_mix") == 0)

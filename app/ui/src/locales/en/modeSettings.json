@@ -1110,6 +1110,13 @@
       "2": "1 per 12 players"
     }
   },
+  "ls_heal_slot": {
+    "name": "Healing items in slot 5",
+    "options": {
+      "0": "On",
+      "1": "Off (F and the menu only)"
+    }
+  },
   "amx_language": {
     "name": "Server language",
     "options": {
