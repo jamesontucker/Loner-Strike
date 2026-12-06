@@ -459,7 +459,33 @@ using medkits (with `lsw_buy_anywhere 1`: aim_map's buy zones didn't take them).
 - Fixed on the way: the Community page crashed when a creation got installed while it was open
   (InstalledActions' hook order).
 
-**Tested.** Python: services/serverlist test_weapons (7) and the whole list service suite.
+**Round 4: the rough edges closed (2026-12-06, overnight).**
+
+- *Updates are transactional for weapons.* keep_previous keeps the weapons block as it is (its
+  text, the files its package wrote, its logic graphs: `weaponkind::keep_block`); a failed update
+  or Go back puts exactly that back (`restore_kept`): the update's block and files out, the kept
+  block in with one atomic weapons.ini write (temporary file renamed over it, the safety net's copy
+  first), its files back where missing, its logic back in the library and built again. With no
+  block kept, the update's just goes.
+- *A weapon that spawns a creature brings it* (`creature type=` behaviors, `weaponlayer::
+  creature_types`): a shared weapon packs the types in its creature pack (yours under your
+  `gb<id>.` name, someone's shared type as it came; the creature pack's own owner rules on
+  install), the weapon renamed to match; Get asks first ("It brings the creature types it
+  spawns: ...", trust `contentCreatures`); maps, modes, creatures and prefabs that bundle the
+  weapon pack its types too; used-by: a creature block isn't removed while a weapon spawns one of
+  its types, and Creature Studio lists the weapon among a type's users; servers get the types
+  beside the weapons as block `weapons.<id>` in creatures.ini, removed with them.
+- *Prefabs carry the weapons and items they place* (their .map entities and their creatures'
+  drops): packed or named like a map's, logic allowed (the installing app builds it, after the
+  capability gate), rolled back if the prefab doesn't go in, removed with it.
+- *"buy me a <weapon>"*: the bot that buys it walks it over once freeze time ends and drops it
+  their way at arm's length (`api_drop_toward`, like gm_botfun's drop for a teammate); getting no
+  nearer for 5 s of walking (or 20 s in all), it drops it where it stands and says it's too far.
+- *Weapon test modes*: it needs rounds, two teams and buying, so it runs on Classic or Match
+  (`balance::DUEL_MODES`); another pick moves to Classic, in the UI (the others greyed out, with a
+  note) and on the server's side alike.
+
+**Tested.** Python: services/serverlist test_weapons (8) and the whole list service suite.
 Playwright (Vite, routes faked; 1440 and 1024): tests/weapons-cross-studio.spec.ts (6 tests: the
 page's weapons and the ask, Get them too / Install without them, a refused uninstall saying what
 uses it, the mode publish page, Creature Studio drops and resistance, the editor's 2D icons, the
@@ -476,7 +502,10 @@ shared_weapon, weapon_logic_in_any_package_meets_the_mode_capability_gate, and t
 whose used-by message changed to "still use(s) its custom weapons"), creatures
 (values_refuse_control_characters_but_line_ends_are_their_own_check,
 drops_and_resistance_by_weapon_class_read_back_clean), health::balance
-(a_weapon_test_counts_kills_deaths_time_to_kill_and_wins), mcp (policy and typed-tool tests
+(a_weapon_test_counts_kills_deaths_time_to_kill_and_wins, now with DUEL_MODES), round 4's
+weaponkind tests (a_failed_update_puts_the_old_weapons_back, a_weapon_that_spawns_a_creature_
+brings_it, a_prefab_carries_the_weapons_it_places, the contentCreatures trust check in
+weapon_logic_in_any_package_meets_the_mode_capability_gate), mcp (policy and typed-tool tests
 with weapon_balance/weapon_balance_result and the two balance routes), community and communitylib
 (Item's new fields, start_try split into start_try_with/start_try_kind), and `cargo clippy`. Then
 the earlier rounds' items below.
@@ -500,6 +529,17 @@ the earlier rounds' items below.
    a <weapon>" in buy time (one buys it and drops it), "everyone buy <weapon>", and the refusals
    (far, broke, after buy time, a mode that doesn't offer it).
 8. A mode package whose weapon logic runs a server command: the install asks with the logic wording.
+9. Update a community weapon to a version that fails (a broken logic graph): the old weapon, its
+   files and its logic are back and work; Go back after a good update does the same.
+10. A weapon whose alt fire spawns your own creature type: share it, install into a clean game
+    (asked about the creature first), fire it; send it to a server; try to remove the creature's
+    item while the weapon is installed (refused).
+11. A prefab with a spawner of your custom weapon: share, install, place it in a new map, compile,
+    play: the weapon is there.
+12. As a human: "buy me a <weapon>" from across the spawn: a bot buys it, walks over after freeze
+    time and drops it at your feet; from somewhere it can't path to: it drops it where it stands
+    and says so.
+13. Mode balance with Deathmatch picked: picking a weapon moves it to Classic, Deathmatch greyed.
 
 **Rough, for the audit** (known, not hidden):
 - No Rust from this round or the last was compiled or tested (no cargo on the Mac, Arch was down):
@@ -508,14 +548,11 @@ the earlier rounds' items below.
 - Grapple, charge-up, lifesteal, shield deflect and telefrag were not seen working with bots (bots
   fight the pull, don't hold the trigger); they need a human check.
 - Bots don't use a translocator well (the stretch goal); they never fight with it.
-- A map can't carry a weapon with a logic graph (it says so); prefabs don't carry weapons yet; a
-  weapon's `creature` behavior names a creature type that doesn't travel with the weapon.
-- A failed update's rollback puts the old creature block back but not the old weapons block (the
-  new version's stays until the next install).
-- Custom drops for bots in "buy me a <weapon>" are dropped where the buyer stands (in buy time,
-  at spawn), not carried to the asker as the brain does for stock guns.
-- The weapon balance test assumes round-based modes (rounds counted from the map's first); a
-  deathmatch mode has no rounds to split.
+- A map can't carry a weapon with a logic graph (it says so: its install has no compiler).
+- A dependency weapon whose logic asks (capabilities) isn't fetched by Get them too: it says to
+  install that weapon from its own page.
+- Bringing a custom weapon is the plugin walking the bot (`ls_bot goto`), not the brain's own
+  give-to errand: a fight on the way can interrupt it (then the 5 s rule drops it where it is).
 - Carried items vanish on death (no drop).
 - The visualizer's projectile path (TS and Rust) is a side view with a floor and one wall; homing,
   return and orbit are named, not drawn.
