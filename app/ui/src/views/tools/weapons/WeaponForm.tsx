@@ -9,7 +9,7 @@ import { useAssetImport } from "../common/AssetImport";
 import { MakeSpriteButton } from "../common/SpriteMaker";
 import { listSounds, soundUrl } from "../creatures/creaturesApi";
 import { ModelPicker } from "../creatures/Pickers";
-import { patternPoints, pelletsFired, type Base, type Limits, type Picked, type Problem, type Weapon } from "./weaponsApi";
+import { checkAsset, patternPoints, pelletsFired, type Base, type Limits, type Picked, type Problem, type Weapon } from "./weaponsApi";
 import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
 
@@ -48,6 +48,28 @@ export function Field({ name, note, problems, children, wide }: { name: ReactNod
         {children}
         <Problems list={problems} />
       </div>
+    </div>
+  );
+}
+
+/** Under a file field: Game (the game's own, nothing to download) or Custom (travels with the
+ *  weapon), and what the checks found (a v_ model's missing actions, a bad header, the size). */
+export function FileCheck({ path, slot, weapon }: { path: string; slot: string; weapon: string }) {
+  const q = useQuery({ queryKey: ["tools", "weapons", "asset", path, slot, weapon], queryFn: () => checkAsset(path, slot, weapon), enabled: !!path.trim(), staleTime: 30_000, retry: false });
+  if (!path.trim() || !q.data) return q.isFetching ? <span className="spinner" aria-hidden="true" /> : null;
+  const r = q.data;
+  return (
+    <div className="ws-filecheck">
+      {r.custom !== undefined && <span className={r.custom ? "ws-badge custom" : "ws-badge game"}>{r.custom ? tx("file.custom") : tx("file.game")}</span>}
+      {r.problems.length > 0 && (
+        <ul className="cs-problems">
+          {r.problems.map((t, i) => (
+            <li key={i} className={r.ok ? "cs-warning" : "cs-error"}>
+              {t}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
@@ -187,12 +209,15 @@ export function WeaponForm({ w, limits, bases, picked, problems, onChange, readO
         </Field>
         <Field name={tx("key.model_v")} note={tx("note.model_v")} problems={p("model_v")}>
           <ModelPicker single emptyLabel={tx("theBases")} clearLabel={tx("useBaseModel")} value={w.model_v} onChange={(v) => set("model_v", v)} />
+          <FileCheck path={w.model_v} slot="model_v" weapon={w.name} />
         </Field>
         <Field name={tx("key.model_p")} note={tx("note.model_p")} problems={p("model_p")}>
           <ModelPicker single emptyLabel={tx("theBases")} clearLabel={tx("useBaseModel")} value={w.model_p} onChange={(v) => set("model_p", v)} />
+          <FileCheck path={w.model_p} slot="model_p" weapon={w.name} />
         </Field>
         <Field name={tx("key.model_w")} note={tx("note.model_w")} problems={p("model_w")}>
           <ModelPicker single emptyLabel={tx("theBases")} clearLabel={tx("useBaseModel")} value={w.model_w} onChange={(v) => set("model_w", v)} />
+          <FileCheck path={w.model_w} slot="model_w" weapon={w.name} />
         </Field>
         <Field name={tx("key.snd_fire")} note={tx("note.snd_fire")} problems={p("snd_fire")}>
           <SoundField value={w.snd_fire} max={2} label={tx("key.snd_fire")} onChange={(v) => set("snd_fire", v)} />
@@ -291,6 +316,7 @@ export function WeaponForm({ w, limits, bases, picked, problems, onChange, readO
             </Field>
             <Field name={tx("key.proj_model")} note={tx("note.proj_model")} problems={p("proj_model")}>
               <ModelPicker single emptyLabel={tx("stockRocket")} clearLabel={tx("useStockRocket")} value={w.proj_model} onChange={(v) => set("proj_model", v)} />
+              <FileCheck path={w.proj_model} slot="proj_model" weapon={w.name} />
             </Field>
           </>
         )}
@@ -344,6 +370,7 @@ export function WeaponForm({ w, limits, bases, picked, problems, onChange, readO
         <Field name={tx("key.hud")} note={tx("note.hud")} problems={p("hud")}>
           <input className="search mono" value={w.hud} aria-label={tx("key.hud")} placeholder={tx("hudBase")} onChange={(e) => set("hud", e.target.value)} />
           <HudSprite onPicked={(path) => set("hud", path)} />
+          <FileCheck path={w.hud} slot="hud" weapon={w.name} />
         </Field>
         <p className="cs-note">{tx("killIconNote")}</p>
       </Section>

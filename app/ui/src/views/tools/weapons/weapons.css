@@ -146,3 +146,7 @@
 .ws-ev-split { fill: var(--signal); }
 .ws-ev-impact { fill: #e0603c; }
 .ws-ev-expire { fill: none; stroke: var(--bone-dim); }
+.ws-filecheck { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; margin-top: 4px; }
+.ws-badge { font-size: 0.75em; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); }
+.ws-badge.game { color: var(--bone-dim); }
+.ws-badge.custom { color: var(--signal); border-color: var(--signal); }

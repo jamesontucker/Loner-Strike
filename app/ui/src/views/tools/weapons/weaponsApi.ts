@@ -149,3 +149,7 @@ export type ServerWeapons = { id: string; name: string; remote: boolean; game: s
 export type SendResult = { ok?: boolean; error?: string; message?: string; results: { id: string; name?: string; ok: boolean; error?: string; types?: string[]; sent?: string[]; skipped?: string[]; kept?: string[] }[] };
 export const weaponServers = (signal?: AbortSignal) => get<{ servers: ServerWeapons[]; error?: string }>("/api/tools/weapons/servers", signal);
 export const sendWeapons = (servers: string[], weapons: string[], remove: string[]) => post<SendResult>("/api/tools/weapons/send", { servers, weapons, remove });
+
+/** A file a weapon names, checked (weaponassets.rs): there, header, a v_ model's actions, size. */
+export type AssetCheck = { ok: boolean; path: string; custom?: boolean; size?: number; problems: string[]; sequences?: string[] };
+export const checkAsset = (path: string, slot: string, weapon: string) => post<AssetCheck>("/api/tools/weapons/asset-check", { path, slot, weapon });

@@ -739,5 +739,9 @@
     "saveFirst": "Save the weapon first.",
     "graphName": "{{name}} logic",
     "madeWith": "{{name}} comes with a logic graph: open it with Open logic graph, compile it in Game Mode Studio."
+  },
+  "file": {
+    "game": "Game",
+    "custom": "Custom"
   }
 }

@@ -15,7 +15,7 @@ const base = {
 const row = (name: string, w: Record<string, unknown>) => ({ ...base, name, display: name, ...w, picked: { base: "usp", auto: true, slot: 1, rate: 0.15 }, summary: "a test weapon" });
 export const WEAPONS = [
   row("translocator", { class: "pistol", damage: 0, clip: 1, reserve: 0, rate: 0.6, fire_mode: "semi", projectile: "grenade", proj_speed: 900, proj_gravity: 0.8, more: { role: "movement", ammo_use: "0", proj_bounces: "4", proj_elastic: "0.45", proj_sticky: "world", proj_life: "30", proj_max: "1", on_secondary: "teleport telefrag=1", fx_trail: "trail color=80,160,255 size=4 life=0.6", fx_bounce: "sparks" } }),
-  row("chain", { damage: 30, rate: 0.5, fire_mode: "semi", spread: "laser", more: { chain: "3", chain_range: "400", fx_trail: "beam color=120,170,255 size=30 life=0.2", fx_hit: "light color=120,170,255 size=150 life=0.3 | sparks count=2", fx_kill: "ring color=255,80,60 size=200 | shake who=near" } }),
+  row("chain", { model_v: "models/mine/v_chain.mdl", damage: 30, rate: 0.5, fire_mode: "semi", spread: "laser", more: { chain: "3", chain_range: "400", fx_trail: "beam color=120,170,255 size=30 life=0.2", fx_hit: "light color=120,170,255 size=150 life=0.3 | sparks count=2", fx_kill: "ring color=255,80,60 size=200 | shake who=near" } }),
   row("medkit", { more: { kind: "item", item_use: "carry", on_use: "heal hps=50" } }),
 ];
 
@@ -33,6 +33,10 @@ test.beforeEach(async ({ page }) => {
       limits: { ranges: [], classes: ["pistol", "smg", "shotgun", "rifle", "sniper", "mg"], fireModes: ["semi", "auto", "burst", "pump", "bolt"], spreads: ["laser", "cone", "pattern"], projectiles: ["none", "bolt", "rocket", "grenade", "plasma"], effects: ["none", "tracer", "explode", "fire", "freeze"], teams: ["any", "t", "ct"], maxWeapons: 32, maxName: 24, maxDisplay: 47, layer: schema },
     }),
   );
+  await page.route("**/api/tools/weapons/asset-check", (r) => {
+    const b = r.request().postDataJSON() as { path: string };
+    return json(r, b.path.includes("mine") ? { ok: false, path: b.path, custom: true, problems: ["It has no reload animation (a sequence named like reload): the weapon shows the wrong pose or none for that."] } : { ok: true, path: b.path, custom: false, problems: [] });
+  });
   await page.route("**/api/tools/weapons/check", (r) => json(r, { problems: [{ at: "chain", field: "fx_kill", text: "shake: who isn't one of its settings.", error: false }], weapons: [] }));
 });
 
@@ -57,6 +61,11 @@ test("the creative layer: effects with pictures, physics, behaviors, items", asy
   // a hitscan weapon: bullet extras, effects with their pictures
   await page.getByText("chain", { exact: true }).first().click();
   await expect(page.locator('[data-section="hitscan"]')).toBeVisible();
+  // its own first-person model: Custom, and the missing reload said under it
+  await expect(page.locator(".ws-badge.custom").first()).toBeVisible();
+  await expect(page.getByText(/no reload animation/)).toBeVisible();
+  await page.locator(".ws-badge.custom").first().scrollIntoViewIfNeeded();
+  await page.screenshot({ path: info.outputPath("weapons-filecheck.png"), fullPage: false });
   const fx = page.locator('[data-section="effects"]');
   await expect(fx.getByRole("img", { name: "Dynamic light" })).toBeVisible();
   await expect(fx.getByRole("img", { name: "Beam ring" })).toBeVisible();
