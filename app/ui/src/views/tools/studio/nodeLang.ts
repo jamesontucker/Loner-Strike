@@ -137,3 +137,31 @@ const CAT_KEY: Record<string, string> = {"Events": "events", "Conditions": "cond
 export function englishOf(o: object, field: string): string | undefined {
   return english.get(o)?.[field];
 }
+
+// ---- names inside the app's check messages (1.2) -----------------------------------------
+// A check names a node, pin, setting or value type in English ({{node}}, {{label}}, {{type}}...,
+// graph.rs): shown as the language has them. Built once per language, on first use.
+let names: { lang: string; map: Map<string, string> } | null = null;
+function nameMap(): Map<string, string> {
+  if (names?.lang === current.lang) return names.map;
+  const map = new Map<string, string>();
+  const add = (o: object, field: string) => {
+    const en = english.get(o)?.[field];
+    const shown = (o as Record<string, unknown>)[field];
+    if (en && typeof shown === "string" && shown !== en && !map.has(en)) map.set(en, shown);
+  };
+  for (const d of defs) add(d, "title");
+  for (const meta of Object.values(pinTypes)) add(meta, "label");
+  for (const d of defs) for (const p of [...d.inputs, ...d.outputs, ...d.params]) add(p, "label");
+  names = { lang: current.lang, map };
+  return map;
+}
+/** Message values that are node titles, pin or setting labels, or type names: in the app's language. */
+const NAME_ARGS = ["node", "label", "instead", "type", "from", "to"];
+export function localizeArgs(args: unknown): unknown {
+  if (!args || typeof args !== "object" || current.lang === SOURCE) return args;
+  const m = nameMap();
+  const out: Record<string, unknown> = { ...(args as Record<string, unknown>) };
+  for (const a of NAME_ARGS) if (typeof out[a] === "string" && m.has(out[a] as string)) out[a] = m.get(out[a] as string);
+  return out;
+}

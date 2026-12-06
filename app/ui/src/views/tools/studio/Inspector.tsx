@@ -18,12 +18,13 @@ import { insertItem, newerInLibrary } from "./library";
 import { useConfirm } from "../../../ui";
 import { askDelete } from "./DeleteDialog";
 import { useFreshFocus } from "./freshFocus";
-import { splitList, tr, Trans, serverText } from "../../../i18n";
+import { splitList, tr, Trans } from "../../../i18n";
 import { CreaturePicker } from "../common/CreaturePicker"; // shared creatures (CP-ui)
 import { AssetField, assetKindOf } from "../common/AssetField"; // T1fix: asset pickers
 import { AssetDefaultField } from "./AssetDefaultField"; // assets (X-fx)
 import { ModelPointPicker } from "./ModelPointPicker"; // Y: Get Bone / Attachment Position
 import { keyVars } from "../../../i18n/keys";
+import { problemText } from "./problemText"; // 1.2
 
 /** Node params that name a creature type (tools/creatures.rs NODE_TYPE_PARAMS). */
 const CREATURE_PARAMS = ["creature.spawn:kind", "turret.setup:type", "creature.for_each:type", "creature.of_type:type", "creature.nearest:type"];
@@ -839,7 +840,7 @@ export function Inspector() {
           <ul className="st-problems">
             {mine.map((p, i) => (
               <li key={i} className={p.level}>
-                {serverText(p, "message")}
+                {problemText(p)}
               </li>
             ))}
           </ul>

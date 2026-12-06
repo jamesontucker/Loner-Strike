@@ -10,6 +10,7 @@ import type { Problem, TestRunState } from "./studioApi";
 import { botFix, botFixLabel, isBotsNote, quietNode } from "./botNotes";
 import { cancelTestRun } from "./studioApi";
 import { tr, serverText } from "../../../i18n";
+import { problemText } from "./problemText"; // 1.2
 
 /** "Full check: ..." for the status line and the toolbar icon's hover text. */
 /** A sentence's end: none after an ellipsis ("compiling…", not "compiling….") */
@@ -103,7 +104,7 @@ function TestRunTab({ focus, titleOf, onStart }: { focus: (id: string) => void; 
                   ) : (
                     <span className="st-muted">{tr("studio:results.theMode")}</span>
                   )}{" "}
-                  {serverText(p, "message")}
+                  {problemText(p)}
                 </li>
               ))}
             </ul>
@@ -230,7 +231,7 @@ export function Results({ focus, onTestRun }: { focus: (id: string) => void; onT
               ) : (
                 <span className="st-muted">{tr("studio:results.theMode")}</span>
               )}{" "}
-              {serverText(p, "message")}
+              {problemText(p)}
               {from === "quick" && p.node && isBotsNote(p.message) && <BotsNoteActions node={p.node} />}
             </li>
           ))}
