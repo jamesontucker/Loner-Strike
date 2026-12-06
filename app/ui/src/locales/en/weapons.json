@@ -422,7 +422,7 @@
   "clear": "Clear",
   "pickWeapon": "Pick a weapon…",
   "noneSplit": "No split",
-  "itemNote": "Items aren't held in the hands. A touch item works as soon as it's picked up (map pickups, loot, shops). A carried item goes in the pocket and is used with the use key (when you're not facing a door or button) or say /use. The HUD shows carried items and running power-ups with their seconds left.",
+  "itemNote": "Items aren't held in the hands. A touch item works as soon as it's picked up (map pickups, loot, shops). A carried item goes in the pocket: double tap the use key, or say /use (lsw_use for a bind). The use key never uses an item while you face something, or near a planted bomb, a hostage, a ball, a mounted gun or a vehicle. The HUD shows carried items and running power-ups with their seconds left.",
   "physicsCaps": "Safety limits: {{player}} live projectiles per player, {{server}} on the server, {{children}} children per split, {{depth}} split levels. Past a limit a new projectile isn't made (the server log says so); nothing crashes.",
   "fx": {
     "add": "Add an effect",

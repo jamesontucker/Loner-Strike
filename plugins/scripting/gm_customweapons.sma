@@ -203,7 +203,7 @@ new g_remap[33];                   /* bits by CSW id: the HUD entry is ours */
 new g_lastW[33], Float:g_lastHitAt[33];
 new Float:g_altNext[33], Float:g_timerNext[33], Float:g_chargeAt[33], bool:g_charging[33], bool:g_chargeGo[33], Float:g_shotMul[33];
 new g_carry[33][MAX_W];             /* carried items, by weapon index */
-new bool:g_useHeld[33];
+new bool:g_useHeld[33], Float:g_useTap[33];
 new Float:g_heldNext[33], Float:g_hudNext[33];
 new g_abW[33];                     /* the weapon whose behavior last touched this player (kill credit) */
 new g_ctxW = -1;                   /* the weapon whose behaviors are running */
@@ -3437,9 +3437,14 @@ stock bool:carries_any(id)
 	return false;
 }
 
-/* the use key uses a carried item when it isn't on something usable (a door, a button, a hostage) */
+/* the use key uses a carried item only on a quick double tap, and never when the key may mean
+   something else: facing any entity, near a planted bomb, a hostage, a ball (SoccerJam), a
+   mounted gun or a vehicle, or riding one. say /use and lsw_use always work. */
 stock bool:use_free(id)
 {
+	/* riding or driving something (its view is another entity's, or it's parented) */
+	if (pev(id, pev_aiment) > 0 || pev(id, pev_movetype) == MOVETYPE_FOLLOW)
+		return false;
 	new Float:src[3], Float:ofs[3], Float:dir[3], Float:end[3];
 	pev(id, pev_origin, src);
 	pev(id, pev_view_ofs, ofs);
@@ -3447,10 +3452,36 @@ stock bool:use_free(id)
 		src[i] += ofs[i];
 	aim_dir(id, 0.0, 0.0, dir);
 	for (new i = 0; i < 3; i++)
-		end[i] = src[i] + dir[i] * 72.0;
+		end[i] = src[i] + dir[i] * 96.0;
 	engfunc(EngFunc_TraceLine, src, end, DONT_IGNORE_MONSTERS, id, 0);
 	new hit = get_tr2(0, TR_pHit);
-	return hit <= 0 || !pev_valid(hit) || (pev(hit, pev_solid) == SOLID_BSP && hit == 0);
+	/* (any entity in front: a door, a button, a hostage, a gun, a vehicle, a player...) */
+	if (hit > 0 && pev_valid(hit))
+		return false;
+	static const NEAR[][] = { "grenade", "hostage_entity", "monster_scientist", "func_tank", "func_tankmortar", "func_vehicle",
+		"func_pushable", "func_button", "func_door", "func_rot_button", "momentary_rot_button", "ls_vehicle", "ls_mounted", "lsg_ball", "sj_ball", "soccerjam", "ball" };
+	new e = -1;
+	while ((e = engfunc(EngFunc_FindEntityInSphere, e, src, 140.0)) > 0)
+	{
+		if (!pev_valid(e) || e == id)
+			continue;
+		new cls[32];
+		pev(e, pev_classname, cls, charsmax(cls));
+		for (new k = 0; k < sizeof NEAR; k++)
+			if (equal(cls, NEAR[k]) || (k >= 13 && containi(cls, NEAR[k]) >= 0) || containi(cls, "vehicle") >= 0 || containi(cls, "mounted") >= 0)
+			{
+				/* a grenade counts only when it's the planted bomb */
+				if (k == 0)
+				{
+					new m[32];
+					pev(e, pev_model, m, charsmax(m));
+					if (containi(m, "c4") < 0)
+						continue;
+				}
+				return false;
+			}
+	}
+	return true;
 }
 
 /* the HUD line: carried items and running power-ups with their seconds */
@@ -3489,8 +3520,17 @@ public server_frame()
 			continue;
 		new buttons = pev(id, pev_button);
 		/* the use key on nothing usable: a carried item */
-		if ((buttons & IN_USE) && !g_useHeld[id] && carries_any(id) && use_free(id))
-			use_carried(id, -1);
+		if ((buttons & IN_USE) && !g_useHeld[id] && carries_any(id))
+		{
+			/* a second tap within a third of a second */
+			if (now - g_useTap[id] <= 0.35 && use_free(id))
+			{
+				g_useTap[id] = 0.0;
+				use_carried(id, -1);
+			}
+			else
+				g_useTap[id] = now;
+		}
 		g_useHeld[id] = (buttons & IN_USE) != 0;
 		if (now >= g_hudNext[id])
 		{
