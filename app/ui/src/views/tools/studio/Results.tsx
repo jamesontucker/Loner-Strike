@@ -63,7 +63,7 @@ function TestRunTab({ focus, titleOf, onStart }: { focus: (id: string) => void; 
           const last = i === run.steps.length - 1 && run.phase === "running";
           return (
             <li key={i} className={last ? "on" : ""}>
-              {last ? <span className="spinner" /> : <span className="st-test-done">{"\u2713"}</span>} {s.label}
+              {last ? <span className="spinner" /> : <span className="st-test-done">{"\u2713"}</span>} {serverText(s, "label")}
               {last ? ` … ${tr("studio:results.secs", { secs: Math.floor((now - s.at) / 1000) })}` : s.secs != null ? ` (${tr("studio:results.secs", { secs: s.secs })})` : ""}
             </li>
           );
@@ -80,7 +80,7 @@ function TestRunTab({ focus, titleOf, onStart }: { focus: (id: string) => void; 
         </button>
       )}
       {run.phase === "stopped" && <p className="st-muted">{tr("studio:results.canceledTheHiddenServer")}</p>}
-      {run.phase === "failed" && <p className="st-test-verdict fail">{tr("studio:results.theTestRunCouldntFinish", { error: run.error })}</p>}
+      {run.phase === "failed" && <p className="st-test-verdict fail">{tr("studio:results.theTestRunCouldntFinish", { error: serverText(run, "error") })}</p>}
       {run.phase === "done" && r && (
         <>
           <p className={`st-test-verdict ${r.verdict}`} data-testid="studio-test-verdict" data-verdict={r.verdict}>
@@ -88,7 +88,7 @@ function TestRunTab({ focus, titleOf, onStart }: { focus: (id: string) => void; 
           </p>
           <ul className="st-test-summary">
             {r.summary.map((l, i) => (
-              <li key={i}>{l}</li>
+              <li key={i}>{serverText({ m: l, m_key: r.summary_keys?.[i], m_args: r.summary_args?.[i] }, "m")}</li>
             ))}
           </ul>
           {r.problems.length > 0 && (

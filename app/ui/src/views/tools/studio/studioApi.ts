@@ -29,6 +29,9 @@ export type TestStep = { label: string; at: number; secs?: number | null };
 export type TestResult = {
   verdict: "pass" | "warn" | "fail";
   summary: string[];
+  /** each summary line's message key and values, when it has one (i18n.rs key_of) */
+  summary_keys?: (string | null)[];
+  summary_args?: (Record<string, unknown> | null)[];
   problems: Problem[];
   ran?: string[];
   neverRan?: string[];

@@ -672,10 +672,22 @@ pub fn start(st: &Shared, g: Graph) -> Result<Value, String> {
 }
 
 pub fn progress() -> Value {
-    match RUN.lock().unwrap_or_else(|e| e.into_inner()).clone() {
+    let mut v = match RUN.lock().unwrap_or_else(|e| e.into_inner()).clone() {
         Some(r) => json!({"run": r, "now": now_ms()}),
         None => json!({"run": null}),
+    };
+    // 1.2: the messages' keys (steps, problems, the error), so the page shows them in the
+    // player's language; here, since a run's log can make the answer too big for the
+    // middleware's pass (i18n.rs annotate). The summary's lines get summary_keys/_args.
+    crate::i18n::annotate(&mut v);
+    if let Some(res) = v.pointer_mut("/run/result").and_then(|r| r.as_object_mut()) {
+        let found: Vec<Option<(&str, Value)>> = res.get("summary").and_then(|s| s.as_array()).map(|a| a.iter().map(|l| l.as_str().and_then(crate::i18n::key_of)).collect()).unwrap_or_default();
+        if found.iter().any(|f| f.is_some()) {
+            res.insert("summary_keys".into(), Value::Array(found.iter().map(|f| f.as_ref().map_or(Value::Null, |(k, _)| json!(k))).collect()));
+            res.insert("summary_args".into(), Value::Array(found.into_iter().map(|f| f.map_or(Value::Null, |(_, a)| a)).collect()));
+        }
     }
+    v
 }
 
 pub fn cancel() -> Value {
