@@ -106,6 +106,8 @@ the person's call:
 4. Showing or setting server console passwords and website-status secrets.
 5. A server's extra start options (`extra_args`, they can run anything), putting back all of
    Loner-Strike's default files and clearing old backups (`/api/safety/defaults`, `/api/safety/clear`).
+   Adding a whole plugin download (`/api/mods/plugins/pick`, `/install`, `/cancel`): the person picks it and
+   reads its summary in the app. Adding one plugin (`/add`) still opens a picker and asks.
 6. Any route not listed in `routes.rs` (default deny), and any path that isn't plain: `.` or `..` parts,
    empty parts, `%` escapes, backslashes, `?`/`#`, non-ASCII (`routes::canonical`; app_call sends
    exactly the checked path, and a query only with GETs). Test `path_tricks_are_refused`.

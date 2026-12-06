@@ -85,6 +85,9 @@ Ten languages, seven new modes, AI Conversation, bots that do what you ask, and 
 - Parachute add-on: hold jump while falling.
 - Last Stand: lanes, falling back together and spreading waves.
 
+### Mods
+- Your own plugins takes a whole plugin download (a zip or a folder): its models, sounds, sprites, maps and settings go where they belong. You see what's in it first, the game's own files are never replaced, and Remove takes it all out again.
+
 ### For plugin makers
 - The Bot API (ls_bots.inc, docs/BOT-API.md): any plugin can drive Loner-Strike's bots.
 
