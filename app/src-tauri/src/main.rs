@@ -253,7 +253,19 @@ fn main() {
         })
         .build(tauri::generate_context!())
         .expect("Loner-Strike couldn't start")
-        .run(move |_, event| {
+        .run(move |app, event| {
+            // 1.2: a quit by the person from outside the window (the Dock's Quit, the system's
+            // Cmd+Q, the last window going) asks about unsaved work first (quitguard.rs). Only
+            // those (code None): the app's own exits and restarts carry a code and have asked
+            // already, and a restart from another thread waits on its exit, so holding it would
+            // hang. Once the page agrees, quit_when_allowed exits with a code: no loop.
+            if let tauri::RunEvent::ExitRequested { code: None, api, .. } = &event {
+                if !quitguard::leaving() {
+                    api.prevent_exit();
+                    quitguard::quit_when_allowed(app, "quit");
+                    return;
+                }
+            }
             // stop dedicated servers and close the router port when the app quits
             if let tauri::RunEvent::Exit = event {
                 smartchat::shutdown(&state_at_exit);
