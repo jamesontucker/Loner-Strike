@@ -38,7 +38,10 @@ Code: `app/src-tauri/src/mcp/`. Settings UI: `app/ui/src/views/AgentSettings.tsx
   - copying the editor map's models, sprites and sounds into the game;
   - saving callouts (place names) into a map's nav;
   - saving a Studio graph or a prefab over one that's there;
-  - starting a map simulation (a hidden server for about 6 minutes, heavy on the CPU);
+  - starting a map simulation (a hidden server for about 6 minutes, heavy on the CPU) or a mode balance
+    test (several runs at each skill);
+  - saving a map's bot hints, or reading a waypoint file into hints;
+  - making a clip from a demo (the game opens to play it);
   - starting the game (playtest).
 
   If it can't tell, it asks anyway: when it doesn't know who's on, or can't read the editor's state. With
@@ -106,7 +109,11 @@ the person's call:
 4. Showing or setting server console passwords and website-status secrets.
 5. A server's extra start options (`extra_args`, they can run anything), putting back all of
    Loner-Strike's default files and clearing old backups (`/api/safety/defaults`, `/api/safety/clear`).
-6. Any route not listed in `routes.rs` (default deny), and any path that isn't plain: `.` or `..` parts,
+6. Which game folder Loner-Strike uses, its own game copy or another (`/api/app/game-folder*`).
+7. Play voice's microphone: turning it on, its push-to-talk key, which mic and the mic test
+   (`/api/playvoice`, `/api/playvoice/meter`). Switching it off (`{mode: "off"}`) and stopping the test
+   (`{stop: true}`) are plain changes.
+8. Any route not listed in `routes.rs` (default deny), and any path that isn't plain: `.` or `..` parts,
    empty parts, `%` escapes, backslashes, `?`/`#`, non-ASCII (`routes::canonical`; app_call sends
    exactly the checked path, and a query only with GETs). Test `path_tricks_are_refused`.
 
@@ -114,14 +121,18 @@ Routes that hand the game a raw console line or a setting it runs (`/api/servers
 `/api/app/mode-settings`) go through the same classifier as `console_send`. No route is weaker through
 `app_call` than through its typed tool: `typed_tools_are_never_stronger_than_app_call` runs every typed
 tool and classifies each request it makes.
-   `cargo test mcp_route_coverage -- --ignored` lists any route that isn't classified yet.
+   `cargo test mcp_route_coverage -- --ignored` lists any route that isn't classified yet. It skips
+   `#[cfg(test)]` items wherever they are in a file (not just everything after the first one), so a router
+   below a test module is still checked. Routes left out on purpose are in `routes::LEFT_OUT` with why:
+   POST `/api/servers/:id/crashes/discord` (sets a Discord webhook, a secret) and GET `/api/servers/machines`
+   (SSH hosts and key paths, the app window's own).
 
 **Every route has a policy someone chose** (test `every_route_has_an_explicit_policy`): a POST that no rule
 catches is a plain change only when it's on the reviewed list `routes::CHANGES` (edits to the open map or a nav
 session, new things, settings easy to change back); a route added later is asked about until it's reviewed.
 Installing into the game (plugins, sounds, radar, spray, a Studio mode, a map's files and `.res`), renaming or
-deleting files, throwing away unsaved work, switching the game or its folder, copying maps, teaching bots a map
-and running a map simulation all ask. Applying or dropping a waiting prefab update is the person's alone.
+deleting files, throwing away unsaved work, switching the game, copying maps, teaching bots a map
+and running a map simulation all ask. Changing the game folder is the person's alone. Applying or dropping a waiting prefab update is the person's alone.
 
 **Asked in the app every time** ("An AI agent is asking", Allow / Don't allow; with no window the answer
 is no):
@@ -134,7 +145,11 @@ is no):
 - starting the game, or closing it to start it again;
 - anything public or online: GameBanana installs and community "try it", community publish and
   register, website status and Discord, direct connect and port forwarding, opening URLs or folders,
-  SSH to other machines, sending navs to servers, restoring backups.
+  SSH to other machines, sending navs or creature types to servers, building a creature for publishing,
+  restoring backups;
+- downloads: a chat model (`/api/smartchat/download`, and `/api/smartchat/set` with a model that isn't
+  downloaded yet), a speech model (`/api/voice/prefs`), the voice add-on, AI Conversation on a server
+  (`/api/servers/:id/chatty`, which can set it up on a Linux server's machine).
 
 **Never shown:** passwords, RCON passwords, tokens, keys, webhooks, Steam ids, invite codes and QR codes.
 They're removed from every tool's answer (`routes::redact`, test `secrets_never_reach_agents`), and
@@ -154,7 +169,48 @@ With changes on, any single console line goes and is logged, but `quit`, `exit`,
 `changelevel`, `restart`, `exec` and `sv_downloadurl` ask first. Never allowed: `;` chains,
 `rcon_password` and `rcon`.
 
-## Tools (174)
+## New in 1.2.0
+- **Map hints** (the Hints layer of the Nav fixer and Map editor, `maps/<map>.lsh`): `hints_read` (R),
+  `hints_save` (A: the whole list; `[]` removes the file), `hints_import` (A: a SyPB, YaPB, E-Bot or PODBot
+  waypoint file, base64, into hints; nothing is saved until `hints_save`). `editor_state` and
+  `map_nav_summary` say how many hints the map has, by kind. Routes: GET `/api/tools/hints/:name` (read),
+  POST `/save` and `/import` (ask).
+- **Mode balance tester**: `balance_start` (A: runs x skills x about minutes+1 of a hidden server),
+  `balance_reports` (R). Progress and stop are the map simulator's: `health_progress` (kind `balance`),
+  `health_cancel`. Routes: POST `/api/tools/balance/start` (asks), GET `/reports` (read).
+- **Demo to clip**: `demo_clip` (A: the game opens to play the demo and records an MP4 or GIF; ffmpeg is
+  downloaded the first time), `demo_clip_status` (R). Routes: GET/POST `/api/tools/demos/clip` (read /
+  asks), `/cancel` (change), `/reveal` (asks: it opens a folder).
+- **Settings**: `settings_list` (R: every setting of gamemodes.sma's table with its choices, page, scope,
+  modes and a line about it: the bots', AI chat and bots' language (`gm_botlang*`), `amx_language`, Rules,
+  Fun, and the modes' own `gm_ze_*`, `gm_jb_*`, `gm_race_*`, `gm_gg_*`...; `values: true` adds the saved and
+  live values), `settings_set` (C: one of its choices, `saved` for the next game through
+  `/api/app/saved-settings` or `live` through `/api/cmd gm_set`, both plain changes). `ls_heal_slot`
+  (healing items in slot 5, per mode) is in the table now, so it's kept for the next game. The saved
+  pages now get every language as choices for `amx_language` and `gm_botlang*` (they were empty before a
+  game had run).
+- **Map simulator performance**: `health_report` includes `perf`, the bot brain's frame times and costliest
+  sections.
+- **Brain switches** (`brain_settings`, `brain_set`): `bot_ls_hints`, `bot_ls_ladder_queue`, `bot_ls_ride`,
+  `bot_ls_ride_joy`, `bot_ls_drive`, `bot_ls_vcombat`, the Zombie Escape ones (`bot_ls_ze_cover`,
+  `bot_ls_ze_ladder_queue`, `bot_ls_ze_fragile_cost`, `bot_ls_ze_gap_cost`, `bot_ls_ze_clip_cost`,
+  `bot_ls_ze_steps`, `bot_ls_ze_off`, `bot_ls_ze_safe`), `mp_ls_vehicles`, `mp_ls_mounted_belt`,
+  `mp_ls_mounted_reload`.
+- **AI Conversation and voice** have their own routes now, not the `:action` wildcards: GET
+  `/api/servers/:id/chatty` (read), POST (asks); GET `/api/voice/prefs` (read), POST (asks; the page's own
+  `app_lang` is the person's); `/api/voice/install` and `/uninstall` ask with their own words. Play voice:
+  GET `/api/playvoice` and `/mics` read; turning it on is the person's (above).
+- **Also listed now** (they were refused): Creature Studio's `names`, `used-by`, `servers` (read),
+  `send` and `send-modes` (ask: they write to servers), `waves/reset` (asks); `publish-creature` (GET read,
+  POST asks), `remix-creature` (change), `remix-updates` (read); `studio/model-points`, `studio/history`
+  (read); Plugin Studio `export`, `import/pick` (change: the person picks in a dialog), `import` (asks),
+  `reveal` (asks); the Content Browser's `editor/content/*` (folders read; folder, move, copy-to-mine,
+  import, export change; delete and reveal ask); `assets/import`, `assets/adopt` (ask: into the game),
+  `assets/project-files` (read); `sprites/build` (change: writes nothing); `fastdl/*` (read; prepare and
+  check change); `compile/install` (asks), `compile/logs` (read), `compile/logs/open` (asks),
+  `compile/playtest-log` (change).
+
+## Tools (184)
 R = read (works with changes off). C = needs Allow changes (edits to the open map or draft are undoable).
 A = needs Allow changes and may ask the person.
 
@@ -163,7 +219,10 @@ A = needs Allow changes and may ask the person.
 | **The whole app** | `app_routes` (R: every route, what it's for, what an agent may do with it), `app_call` (GET = R; POST under the rules above; `target` aims "the game" routes at one of your servers) |
 | Maps | `maps_list`, `map_info`, `map_entities`, `map_nav_summary`, `map_nav_areas`, `map_knowledge`, `map_probe` (R) |
 | Map doctor | `map_doctor` (R), `map_doctor_write_res`, `map_doctor_copy_files` (A) |
-| Map simulator (was "health check") | `health_options`, `health_progress`, `health_reports`, `health_report` (R); `health_cancel` (C); `health_start` (A: a hidden server for about 6 minutes, heavy on the CPU) |
+| Map simulator (was "health check") | `health_options`, `health_progress`, `health_reports`, `health_report` (R: with `perf`, the brain's frame times and costliest sections); `health_cancel` (C); `health_start` (A: a hidden server for about 6 minutes, heavy on the CPU) |
+| Mode balance tester | `balance_reports` (R); `balance_start` (A: several runs at each skill); progress and stop: `health_progress`, `health_cancel` |
+| Map hints | `hints_read` (R); `hints_save`, `hints_import` (A) |
+| Game settings | `settings_list` (R); `settings_set` (C: saved or live) |
 | Map editor: files | `editor_state` (brushes, entities, groups, world keys, visgroups and cordon under `editor`), `editor_list_entities`, `editor_history` (R); `editor_export_map`, `editor_history_jump`, `editor_undo`, `editor_redo` (C); `editor_new`, `editor_open`, `editor_import_map`, `editor_save` (A) |
 | Map editor: building | `editor_add_box`, `editor_add_cylinder`, `editor_add_shape` (box, cylinder, wedge, spike, cone, sphere, arch, torus with every setting), `editor_add_entity`, `editor_set_key`, `editor_set_keys`, `editor_transform` (move, turn, stretch, pivot, texture lock, scale lock), `editor_move_face`, `editor_extrude_face`, `editor_vertices` (move, split, merge corners), `editor_clip`, `editor_hollow`, `editor_carve`, `editor_merge`, `editor_snap`, `editor_delete`, `editor_duplicate`, `editor_array`, `editor_paste`, `editor_group` (group, ungroup, hide, lock, rename, move into), `editor_tie` (to an entity / back to the world), `editor_world` (WADs and worldspawn keys), `editor_replace`, `editor_arrange` (align, distribute), `editor_settings` (visgroups, cordon), `editor_command` (any editor op) (C); `editor_find` (by text, texture, class, value, touching, inside) (R) |
 | Map editor: the selection | `editor_selection` (R: what the person has selected: brush, entity and face ids, each in a few words, bounds, center, tool and view); `editor_select` (C: select things in the person's editor; not an edit, no undo step). Edit tools take `selection: true` (below) |
@@ -177,7 +236,7 @@ A = needs Allow changes and may ask the person.
 | Replay | `replay_list`, `replay_summary`, `replay_trace` (a bot's trace in a time window; `every` gives its path) (R) |
 | Servers and play | `servers_list`, `server_status`, `server_crashes` (R: crashes newest first with the fault, stack and last lines, the 24-hour count, known-bad module warnings such as the official Ham Sandwich; Discord crash alerts are turned on in the app, and through `app_call` they ask); `server_start`, `server_set_bots` (C); `server_stop`, `server_change_map` (A). Everything else (making and configuring servers, rotation, HLTV, admins, the web panel's controls, launching the game) goes through `app_call` |
 | **Console and logs** | `console_send` (allowlist above), `console_log` (console / amxx / errors; `contains`, `prefixes`, `errors`; `cursor` to follow) |
-| **Bot brain** | `brain_settings`, `brain_trace_read`, `mode_status`, `creatures_list` (R); `brain_set` (typed switches: `bot_ls_trace`, `bot_ls_surf` 0/1/2, `bot_ls_fight`...), `brain_trace` (on/off plus `ls_mark` notes) (C) |
+| **Bot brain** | `brain_settings`, `brain_trace_read`, `mode_status`, `creatures_list` (R); `brain_set` (typed switches: `bot_ls_trace`, `bot_ls_surf` 0/1/2, `bot_ls_fight`, `bot_ls_hints`, rides, vehicles, Zombie Escape...), `brain_trace` (on/off plus `ls_mark` notes) (C) |
 | Recorder | `recording_status` (R), `recording_set` (C: pause or resume gm_simrec where it's loaded) |
 | Game Mode Studio: graphs | `studio_status`, `studio_nodes` (the catalog the All Actions palette shows), `studio_node_help` (F1: what a node does, its pins and settings), `studio_graphs`, `studio_graph_read`, `studio_validate` (the quick check), `studio_code` (paged: the plugin made from a graph) (R); `studio_graph_save`, `studio_graph_delete`, `studio_uninstall` (A) |
 | Game Mode Studio: editing | `studio_draft` (R: every node with its pins resolved, wires, variables, Functions, Macros, structs, enums, comments, markers, problems); `studio_draft_open` (saved, new or a template), `studio_edit` (add/remove nodes and wires, pin values, breakpoints, variables, Functions, Macros, structs, enums, comments, map markers, mode settings, snippets, event graph tabs, custom events, Timelines; all or nothing, one undo step), `studio_draft_undo`, `studio_draft_redo` (C); `studio_draft_save` (A) |
@@ -187,7 +246,7 @@ A = needs Allow changes and may ask the person.
 | Plugin Studio | `plugins_list`, `plugin_read` (paged), `plugin_log` (cursor) (R); `plugin_compile` (C); `plugin_save`, `plugin_delete`, `plugin_try`, `plugin_untry` (A) |
 | Publish | `publish_check` (R: a map, mode or prefab); building and registering packages through `app_call` (asks) |
 | Safety net | `backups_list` (R), `backup_restore` (A); compare, undo and defaults through `app_call /api/safety/*` |
-| Radar and demos | `radar_preview` (R: returns the picture), `demos_list` (R); install, restore, details, watch and to-replay through `app_call` |
+| Radar and demos | `radar_preview` (R: returns the picture), `demos_list`, `demo_clip_status` (R); `demo_clip` (A: an MP4 or GIF for Discord); install, restore, details, watch and to-replay through `app_call` |
 | Docs | `docs_read` (R, paged): components, loner-inc, creatures, bot-people, mcp, gamemodes-plan, studio-nodes |
 
 **Fixing what Checks finds, as an agent.** `editor_findings` gives each finding a short `id` and each one-click
@@ -315,7 +374,7 @@ Any other client: `http://127.0.0.1:<port>/mcp` (Streamable HTTP), with the head
    - Turn the setting off: it should fail to connect.
    - With the HTTP setup and a wrong token you should get 401, "Wrong or missing token…".
    - Restart Loner-Strike: the stdio setup should still connect, with no change to the config.
-2. **List tools.** In Claude Code, run `/mcp` and pick loner-strike. You should see 174 tools, 10 resources
+2. **List tools.** In Claude Code, run `/mcp` and pick loner-strike. You should see 184 tools, 10 resources
    and 5 prompts.
 3. **Read a map.** Ask: "Use loner-strike to tell me about de_dust2: its spawns, nav and whether bots know
    it". The agent should call `map_info`, `map_nav_summary` and `map_knowledge`. Settings > AI agents >
