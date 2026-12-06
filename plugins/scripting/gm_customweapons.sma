@@ -1391,7 +1391,7 @@ public ham_attack_post(ent)
 	set_pev(id, pev_punchangle, p);
 
 	if (get_pcvar_num(g_cDebug))
-		log_amx("[weapons] shot %s by %d t %.3f clip %d ammo %d", g_name[w], id, get_gametime(), g_clipBefore[id] - 1, cs_get_user_bpammo(id, BASES[g_base[w]][B_ID]));
+		log_amx("[weapons] shot %s by %d t %.3f clip %d ammo %d", g_name[w], id, get_gametime(), max(g_clipBefore[id] - g_ammoUse[w], 0), cs_get_user_bpammo(id, BASES[g_base[w]][B_ID]));
 	fire(id, ent, w);
 
 	/* the timing */
@@ -1587,6 +1587,8 @@ stock cone_attack(id, w, const Float:src[3], const Float:aim[3])
 		if (f < 1.0)
 			continue;
 		new Float:dmg = g_damage[w] * (1.0 - 0.5 * l / g_coneRange[w]) * g_shotMul[id];
+		if (get_pcvar_num(g_cDebug))
+			log_amx("[weapons] cone %s by %d on %d dist %.0f dmg %.1f", g_name[w], id, e, l, dmg);
 		if (1 <= e <= MaxClients)
 		{
 			credit(e, w);
@@ -1683,7 +1685,12 @@ stock bullet(id, ent, w, Float:src[3], Float:dir[3], Float:yaw, Float:pitch)
 		decal(hit, victim);
 		play_fx(w, FXE_WORLD, hit, hit, 0, id, victim, nrm);
 		if (get_pcvar_num(g_cDebug))
-			log_amx("[weapons] wall %s by %d dist %.0f yaw %.2f pitch %.2f", g_name[w], id, gone, yaw, pitch);
+		{
+			new cls[32];
+			if (victim > 0 && pev_valid(victim))
+				pev(victim, pev_classname, cls, charsmax(cls));
+			log_amx("[weapons] wall %s by %d dist %.0f yaw %.2f pitch %.2f (%s %d) at %.0f %.0f %.0f", g_name[w], id, gone, yaw, pitch, cls, victim, hit[0], hit[1], hit[2]);
+		}
 		hit_effect(id, w, 0, hit);
 		free_tr2(tr);
 		/* a ricochet when it comes in flat enough */
@@ -1760,6 +1767,8 @@ stock chain_from(id, w, first, Float:dmg)
 			bd = dist;
 			best = p;
 		}
+		if (get_pcvar_num(g_cDebug))
+			log_amx("[weapons] chain %s from %d to %d (link %d)", g_name[w], last, best, n + 1);
 		if (!best)
 			break;
 		done[best] = 1;
@@ -2842,7 +2851,7 @@ stock proj_think(e, w)
 	get_tr2(tr, TR_flFraction, frac);
 	get_tr2(tr, TR_vecEndPos, hit);
 	get_tr2(tr, TR_vecPlaneNormal, nrm);
-	new other = get_tr2(tr, TR_pHit);
+	new other = max(get_tr2(tr, TR_pHit), 0);
 	free_tr2(tr);
 	/* a bigger projectile: a player near its path counts as hit */
 	if ((frac >= 1.0 || other <= 0) && g_pSize[w] > 0.0)

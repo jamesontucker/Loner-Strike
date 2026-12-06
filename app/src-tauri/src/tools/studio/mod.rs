@@ -79,6 +79,8 @@ const MAX_GRAPH_BYTES: u64 = 8 << 20;
 const INCLUDES: &[(&str, &str)] = &[
     ("loner.inc", include_str!("../../../../../plugins/scripting/include/loner.inc")),
     ("ls_components.inc", include_str!("../../../../../plugins/scripting/include/ls_components.inc")),
+    // the effects, one system with Weapon Studio
+    ("ls_fx.inc", include_str!("../../../../../plugins/scripting/include/ls_fx.inc")),
 ];
 
 fn write_includes(dir: &Path) -> std::io::Result<()> {

@@ -446,6 +446,15 @@ stock lsab_grapple(id, const Float:to[3], Float:speed, Float:time)
 		return 0;
 	g_lsabHookAt[id] = to;
 	g_lsabHookSpeed[id] = floatclamp(speed, 100.0, 2000.0);
+	/* off the ground first: ground friction would eat the pull */
+	if (pev(id, pev_flags) & FL_ONGROUND)
+	{
+		new Float:o[3];
+		pev(id, pev_origin, o);
+		o[2] += 2.0;
+		engfunc(EngFunc_SetOrigin, id, o);
+		set_pev(id, pev_flags, pev(id, pev_flags) & ~FL_ONGROUND);
+	}
 	g_lsabHookEnd[id] = get_gametime() + floatclamp(time, 0.2, 30.0);
 	g_lsabHookDraw[id] = 0.0;
 	return 1;

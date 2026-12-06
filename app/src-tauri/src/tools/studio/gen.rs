@@ -1280,6 +1280,11 @@ pub fn generate(checked: &Graph, debug: bool) -> Generated {
     ));
     o.blank();
     o.line("#include <amxmodx>\n#include <cstrike>\n#include <fakemeta>\n#include <engine>\n#include <hamsandwich>\n#include <loner>");
+    // the effects (one system with Weapon Studio: ls_fx.inc, under this mode's message budget)
+    // (the fun helpers draw Effect Burst with it: wherever they're written)
+    if g.nodes.iter().any(|n| n.kind.starts_with("fun.")) {
+        o.line("#define LSFX_USE_LSG\n#include <ls_fx>");
+    }
     if graph_uses(g, &["save.get", "save.set", "save.add"]) || p5::used(g) || uses_v3 {
         o.line("#include <celltrie>");
     }
@@ -7891,96 +7896,19 @@ stock lsg_fun_left(id)
 }
 
 // effect: 0 sparks, 1 smoke, 2 blood, 3 firework, 4 implosion, 5 tar, 6 teleport, 7 lava, 8 a colored flash
+// (one effects system: Loner-Strike's ls_fx.inc draws it, the same code Weapon Studio's weapons use)
 stock lsg_burst(kind, const Float:o[3], count, r, g, b)
 {
+	static const LSG_FX[] = { LSFX_SPARKS, LSFX_SMOKE, LSFX_BLOOD, LSFX_FIREWORK, LSFX_IMPLOSION, LSFX_TAR, LSFX_TELEPORT, LSFX_LAVA, LSFX_LIGHT }
 	// (smoke and blood need their sprites: not there when the map loaded, no burst)
 	if ((kind == 1 && !g_lsgSprSmoke) || (kind == 2 && (!g_lsgSprBlood || !g_lsgSprSpray)))
 		return
+	g_lsfxSmoke = g_lsgSprSmoke
+	g_lsfxBlood = g_lsgSprBlood
+	g_lsfxSpray = g_lsgSprSpray
+	new k = LSG_FX[clamp(kind, 0, 8)]
 	for (new n = 0; n < count; n++)
-	{
-		message_begin(MSG_BROADCAST, SVC_TEMPENTITY)
-		switch (kind)
-		{
-			case 1:
-			{
-				write_byte(TE_SMOKE)
-				lsg_coords(o)
-				write_short(g_lsgSprSmoke)
-				write_byte(20)
-				write_byte(12)
-			}
-			case 2:
-			{
-				write_byte(TE_BLOODSPRITE)
-				lsg_coords(o)
-				write_short(g_lsgSprSpray)
-				write_short(g_lsgSprBlood)
-				write_byte(247)
-				write_byte(12)
-			}
-			case 3:
-			{
-				write_byte(TE_EXPLOSION2)
-				lsg_coords(o)
-				write_byte(random_num(0, 200))
-				write_byte(16)
-			}
-			case 4:
-			{
-				write_byte(TE_IMPLOSION)
-				lsg_coords(o)
-				write_byte(128)
-				write_byte(20)
-				write_byte(5)
-			}
-			case 5:
-			{
-				write_byte(TE_TAREXPLOSION)
-				lsg_coords(o)
-			}
-			case 6:
-			{
-				write_byte(TE_TELEPORT)
-				lsg_coords(o)
-			}
-			case 7:
-			{
-				write_byte(TE_LAVASPLASH)
-				lsg_coords(o)
-			}
-			case 8:
-			{
-				write_byte(TE_DLIGHT)
-				lsg_coords(o)
-				write_byte(30)
-				write_byte(r)
-				write_byte(g)
-				write_byte(b)
-				write_byte(8)
-				write_byte(30)
-			}
-			default:
-			{
-				write_byte(TE_SPARKS)
-				lsg_coords(o)
-			}
-		}
-		message_end()
-		// (a firework's light, in its color)
-		if (kind == 3)
-		{
-			message_begin(MSG_BROADCAST, SVC_TEMPENTITY)
-			write_byte(TE_DLIGHT)
-			lsg_coords(o)
-			write_byte(25)
-			write_byte(r)
-			write_byte(g)
-			write_byte(b)
-			write_byte(6)
-			write_byte(20)
-			message_end()
-		}
-	}
+		lsfx_burst_one(k, o, k == LSFX_BLOOD ? 247 : r, g, b, k == LSFX_BLOOD ? 12 : 10, 10)
 }
 
 stock lsg_coords(const Float:o[3])
@@ -9154,7 +9082,7 @@ mod tests {
                 assert!(l.starts_with("\tls_announce(0, 20.0, \"%s\", \"") && l.ends_with("\")"), "{l}");
             }
             // (only the plugin's own includes: a spawn node brings the vector helpers' two more)
-            assert!(src.lines().filter(|l| l.trim_start().starts_with("#include")).all(|l| ["#include <amxmodx>", "#include <amxmisc>", "#include <fakemeta>", "#include <engine>", "#include <hamsandwich>", "#include <cstrike>", "#include <fun>", "#include <xs>", "#include <sqlx>", "#include <json>", "#include <cellarray>", "#include <celltrie>", "#include <loner>"].contains(&l.trim())), "{src}");
+            assert!(src.lines().filter(|l| l.trim_start().starts_with("#include")).all(|l| ["#include <amxmodx>", "#include <amxmisc>", "#include <fakemeta>", "#include <engine>", "#include <hamsandwich>", "#include <cstrike>", "#include <fun>", "#include <xs>", "#include <sqlx>", "#include <json>", "#include <cellarray>", "#include <celltrie>", "#include <loner>", "#include <ls_fx>"].contains(&l.trim())), "{src}");
             assert_eq!(src.matches("*/").count(), src.matches("/*").count());
             assert_eq!(src.matches("*/").count(), 1, "only the header comment closes");
             // every quote in the plugin's own lines is balanced (no string was cut open)

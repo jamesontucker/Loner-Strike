@@ -144,6 +144,9 @@ pub struct Weapon {
     pub modes: String,
     /// the HUD sprite (sprites/....spr; "" = the base's own icon)
     pub hud: String,
+    /// the creative layer's keys (weaponlayer.rs: effects, physics, hitscan, behaviors, items),
+    /// as the file writes them; a key left out is the game's default
+    pub more: std::collections::BTreeMap<String, String>,
 }
 
 impl Default for Weapon {
@@ -193,6 +196,7 @@ pub fn defaults(name: &str) -> Weapon {
         team: "any".into(),
         modes: String::new(),
         hud: String::new(),
+        more: Default::default(),
     }
 }
 
@@ -309,7 +313,7 @@ impl Weapon {
             "team" => self.team.clone(),
             "modes" => self.modes.clone(),
             "hud" => self.hud.clone(),
-            _ => String::new(),
+            k => self.more.get(k).cloned().unwrap_or_default(),
         }
     }
 
@@ -384,14 +388,37 @@ impl Weapon {
             "proj_model" => self.proj_model = v,
             "modes" => self.modes = v,
             "hud" => self.hud = v,
+            k if super::weaponlayer::is_key(k) => {
+                let n = super::weaponlayer::normalize(k, &v);
+                if n.is_empty() {
+                    self.more.remove(k);
+                } else {
+                    self.more.insert(k.to_string(), n);
+                }
+            }
             _ => {}
         }
+    }
+
+    /// Every key, the base ones then the creative layer's, in the order a section writes them.
+    pub fn all_keys() -> Vec<&'static str> {
+        KEYS.iter().copied().chain(super::weaponlayer::keys().into_iter().map(|k| k.key)).collect()
+    }
+
+    /// Is this an item or power-up (kind = item) rather than a weapon in hand?
+    pub fn is_item(&self) -> bool {
+        self.more.get("kind").map(|k| k == "item").unwrap_or(false)
+    }
+
+    /// A part: only a projectile another weapon splits into (not in menus, not given).
+    pub fn is_part(&self) -> bool {
+        self.more.get("part").map(|k| k == "1").unwrap_or(false)
     }
 
     /// As the game would hold it after reading these values back.
     pub fn settled(&self) -> Weapon {
         let mut w = defaults(&self.name);
-        for k in KEYS {
+        for k in Weapon::all_keys() {
             w.set(k, &self.get(k));
         }
         w
@@ -618,7 +645,8 @@ pub fn write(old: &str, list: &[Weapon]) -> String {
         match found {
             Some(_) => {
                 let was = old_w.cloned().unwrap_or_else(|| defaults(&w.name));
-                for k in KEYS {
+                for k in Weapon::all_keys() {
+                    let k = &k;
                     let now = w.get(k);
                     if now == was.get(k) {
                         continue;
@@ -636,6 +664,10 @@ pub fn write(old: &str, list: &[Weapon]) -> String {
                         }
                     }
                     match at_line {
+                        // (a creative-layer key back to its default: its line goes)
+                        Some(i) if now.is_empty() && super::weaponlayer::is_key(k) => {
+                            lines.remove(i);
+                        }
                         Some(i) => {
                             if let Line::Key { at, .. } = classify(&lines[i]) {
                                 let l = &lines[i];
@@ -655,7 +687,8 @@ pub fn write(old: &str, list: &[Weapon]) -> String {
                 }
                 lines.push(format!("[{}]", w.name));
                 let d = defaults(&w.name);
-                for k in KEYS {
+                for k in Weapon::all_keys() {
+                    let k = &k;
                     let v = w.get(k);
                     // name, base and class always: the section reads on its own
                     if v != d.get(k) || ["name", "base", "class"].contains(k) {
@@ -782,6 +815,20 @@ pub fn check(list: &[Weapon]) -> Vec<Problem> {
         }
         if w.modes.split([' ', ',']).filter(|m| !m.is_empty()).any(|m| !mode_ok(m)) {
             out.push(problem(at, "modes", "Mode ids are small letters, digits and _, space between.", true));
+        }
+        // the creative layer: effects, physics, behaviors, items
+        let names: Vec<&str> = list.iter().map(|x| x.name.as_str()).collect();
+        out.extend(super::weaponlayer::check(at, &w.more, &names, w.is_item()));
+        if w.more.contains_key("proj_split") && w.projectile == "none" {
+            out.push(problem(at, "proj_split", "Only a projectile splits: pick a projectile first.", false));
+        }
+        if let Some(c) = w.more.get("proj_split").and_then(|c| list.iter().find(|x| &x.name == c)) {
+            if !c.is_part() {
+                out.push(problem(at, "proj_split", format!("{} is also a weapon of its own: mark it as a part so it isn't sold or given.", c.name), false));
+            }
+        }
+        if w.is_item() && w.more.keys().all(|k| k != "on_use" && k != "on_pickup") {
+            out.push(problem(at, "on_pickup", "An item does something when it's picked up or used: add a behavior.", false));
         }
     }
     out
@@ -998,6 +1045,11 @@ pub fn missing_files(f: &Files, w: &Weapon) -> Vec<Problem> {
             }
         }
     }
+    for rel in super::weaponlayer::files(&w.more) {
+        if !game_has(f, &rel) {
+            out.push(problem(&w.name, "", format!("The game doesn't have {rel}: that effect or item uses the stock one."), false));
+        }
+    }
     out
 }
 
@@ -1021,6 +1073,7 @@ fn limits() -> Value {
         "ranges": RANGES.iter().map(|(k, lo, hi, int)| json!({"key": k, "min": lo, "max": hi, "whole": int})).collect::<Vec<_>>(),
         "classes": CLASSES, "fireModes": FIRE_MODES, "spreads": SPREADS, "projectiles": PROJECTILES, "effects": EFFECTS, "teams": TEAMS,
         "maxWeapons": MAX_WEAPONS, "maxName": MAX_NAME, "maxDisplay": MAX_DISPLAY,
+        "layer": super::weaponlayer::schema(),
     })
 }
 
@@ -1086,7 +1139,7 @@ pub fn save(f: &Files, req: &SaveReq) -> Result<bool, String> {
         changed = true;
     }
     // each weapon's HUD entry (the plugin renames the slot only when it's there)
-    for w in &req.weapons {
+    for w in req.weapons.iter().filter(|w| !w.is_item() && !w.is_part()) {
         let (b, _) = pick_base(w);
         let txt = hud_txt(w, stock_hud(f, b.name).as_deref());
         let p = f.hud(&w.name);

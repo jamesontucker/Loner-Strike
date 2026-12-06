@@ -390,9 +390,9 @@ stock lsfx_burst_one(kind, const Float:o[3], r, g, b, size = 10, life = 10)
 		{
 			write_byte(TE_IMPLOSION);
 			lsfx_coord(o);
-			write_byte(clamp(size * 13, 16, 255));
+			write_byte(clamp(size * 128 / 10, 16, 255));
 			write_byte(20);
-			write_byte(clamp(life, 1, 255));
+			write_byte(clamp(life / 2, 1, 255));
 		}
 		case LSFX_TAR:
 		{
@@ -408,6 +408,18 @@ stock lsfx_burst_one(kind, const Float:o[3], r, g, b, size = 10, life = 10)
 		{
 			write_byte(TE_LAVASPLASH);
 			lsfx_coord(o);
+		}
+		case LSFX_LIGHT:
+		{
+			/* (Game Mode Studio's colored flash) */
+			write_byte(TE_DLIGHT);
+			lsfx_coord(o);
+			write_byte(clamp(size * 3, 1, 255));
+			write_byte(r);
+			write_byte(g);
+			write_byte(b);
+			write_byte(clamp(life * 8 / 10, 1, 255));
+			write_byte(30);
 		}
 		default:
 		{

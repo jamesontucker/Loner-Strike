@@ -91,7 +91,10 @@ pub fn files_of(w: &Weapon) -> Vec<String> {
     for s in w.snd_fire.split_whitespace().chain(w.snd_reload.split_whitespace()) {
         out.push(format!("sound/{s}"));
     }
-    out.push(format!("sprites/weapon_lsw_{}.txt", w.name));
+    out.extend(super::weaponlayer::files(&w.more));
+    if !w.is_item() && !w.is_part() {
+        out.push(format!("sprites/weapon_lsw_{}.txt", w.name));
+    }
     out.retain(|f| weapons::safe_rel(f));
     out.dedup();
     out
