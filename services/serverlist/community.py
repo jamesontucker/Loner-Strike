@@ -450,7 +450,7 @@ def clean_item(raw):
     # a mode's capabilities: the app asks before it builds them, and re-checks the graphs)
     lcaps = [c for c in dict.fromkeys(_list(raw, "logicCapabilities", 8)) if isinstance(c, str) and c in MODE_CAPABILITIES]
     if lcaps:
-        if kind not in ("weapon", "mode", "creature"):
+        if kind not in ("weapon", "mode", "creature", "prefab"):
             _bad("logicCapabilities")
         it["logicCapabilities"] = lcaps
 
@@ -906,7 +906,7 @@ CONTENT = {"maps": (".bsp", ".nav", ".txt", ".res", ".lsv"), "gfx": (".tga", ".b
 
 
 # kinds that may carry or name custom weapons (Weapon Studio)
-WEAPON_KINDS = ("weapon", "map", "mode", "creature")
+WEAPON_KINDS = ("weapon", "map", "mode", "creature", "prefab")
 WEAPON_NAME = re.compile(r"^gb[1-9][0-9]{0,8}_[a-z0-9_]{1,22}$")
 
 
@@ -925,7 +925,7 @@ def _weapon_bundle_path(kind, p, parts, ext):
         return True
     if len(parts) >= 4 and parts[1] == "lsw" and ((top == "models" and ext == ".mdl") or (top == "sound" and ext == ".wav") or (top == "sprites" and ext == ".spr")):
         return True
-    return kind in ("mode", "creature") and p.startswith("weapons/logic/") and len(parts) == 3 and re.match(r"^lsw_gb[1-9][0-9]{0,8}_[a-z0-9_]{1,20}\.graph\.json$", parts[2]) is not None
+    return kind in ("mode", "creature", "prefab") and p.startswith("weapons/logic/") and len(parts) == 3 and re.match(r"^lsw_gb[1-9][0-9]{0,8}_[a-z0-9_]{1,20}\.graph\.json$", parts[2]) is not None
 
 
 def allowed_path(kind, p):

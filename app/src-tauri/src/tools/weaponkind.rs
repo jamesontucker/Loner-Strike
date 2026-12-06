@@ -1697,6 +1697,34 @@ mod tests {
     }
 
     #[test]
+    fn a_prefab_carries_the_weapons_it_places() {
+        use std::io::Read;
+        let game = tmp("pf-game");
+        std::fs::create_dir_all(game.join(weapons::MODES_DIR)).unwrap();
+        std::fs::create_dir_all(game.join("models/mine")).unwrap();
+        std::fs::write(game.join("models/mine/w_plasma.mdl"), b"IDST").unwrap();
+        std::fs::write(game.join(FILE_REL), "[plasma]\nname = Plasma\nmodel_w = models/mine/w_plasma.mdl\n").unwrap();
+        // the editor's package: a prefab .map with a spawner of it
+        let zip_path = tmp("pf-out").join("p.zip");
+        {
+            let mut z = zip::ZipWriter::new(std::fs::File::create(&zip_path).unwrap());
+            z.start_file("prefabs/arena.map", zip::write::SimpleFileOptions::default()).unwrap();
+            z.write_all(b"{\n\"classname\" \"ls_weapon_spawner\"\n\"item\" \"lsw:plasma\"\n\"origin\" \"0 0 0\"\n}\n").unwrap();
+            z.finish().unwrap();
+        }
+        let text = cp::maps_text_in_zip(&zip_path).unwrap();
+        let used = refs_in_text(&text);
+        let b = bundle(&game, &tmp("pf-graphs"), &used, Some("gb42"), true).unwrap();
+        cp::repack_zip_with(&zip_path, &cp::Pack::default(), b.entries(&game, 1 << 20).unwrap(), &|t: &str| b.rewrite(t), 1 << 20).unwrap();
+        let mut z = zip::ZipArchive::new(std::fs::File::open(&zip_path).unwrap()).unwrap();
+        let mut map = String::new();
+        z.by_name("prefabs/arena.map").unwrap().read_to_string(&mut map).unwrap();
+        assert!(map.contains("lsw:gb42_plasma"), "{map}");
+        assert!(z.by_name(BUNDLE_INI).is_ok() && z.by_name("models/lsw/gb42/w_plasma.mdl").is_ok());
+        let _ = std::fs::remove_dir_all(&game);
+    }
+
+    #[test]
     fn a_hostile_package_writes_nothing_outside() {
         let src = tmp("hsrc");
         let game = tmp("hgame");

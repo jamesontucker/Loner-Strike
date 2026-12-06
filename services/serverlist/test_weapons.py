@@ -48,7 +48,10 @@ class WeaponKind(unittest.TestCase):
         self.assertTrue(cm.allowed_path("mode", "weapons/logic/lsw_gb42_disc.graph.json"))
         self.assertTrue(cm.allowed_path("creature", "weapons/logic/lsw_gb42_disc.graph.json"))
         self.assertFalse(cm.allowed_path("map", "weapons/logic/lsw_gb42_disc.graph.json"))
-        self.assertFalse(cm.allowed_path("prefab", "weapons/weapons.ini"))
+        # prefabs carry the weapons and items they place, with their logic
+        self.assertTrue(cm.allowed_path("prefab", "weapons/weapons.ini"))
+        self.assertTrue(cm.allowed_path("prefab", "weapons/logic/lsw_gb42_disc.graph.json"))
+        self.assertFalse(cm.allowed_path("spray", "weapons/weapons.ini"))
 
     def test_entries_name_the_weapons_they_need(self):
         raw = {"kind": "mode", "name": "Disc wars", "author": "jam", "summary": "", "games": ["cstrike"], "tags": [], "mode": {"id": "discwars", "plugins": [], "review": "none", "maps": []},

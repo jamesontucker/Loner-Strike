@@ -671,7 +671,7 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
 
 // ---- a prefab -------------------------------------------------------------------------------------
 
-type PrefabReady = { id: string; name: string; description: string; author: string; tags: string[]; brushes: number; entities: number; credits: AssetCredit[]; creatures?: string[]; blockers?: string[]; warnings?: string[]; member?: number };
+type PrefabReady = { id: string; name: string; description: string; author: string; tags: string[]; brushes: number; entities: number; credits: AssetCredit[]; creatures?: string[]; weapons?: string[]; needsWeapons?: string[]; blockers?: string[]; warnings?: string[]; member?: number };
 
 function PublishPrefab({ id, onBack, onDone }: { id: string; onBack: () => void; onDone: () => void }) {
   const toast = useToast();
@@ -711,12 +711,13 @@ function PublishPrefab({ id, onBack, onDone }: { id: string; onBack: () => void;
             : { state: "ok", title: tx("credits"), why: tx("usesGamesOwnFiles") },
           ...(r.blockers ?? []).map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
           ...[creatureCheck(r.creatures)].filter((c): c is Check => !!c),
+          ...weaponChecks(r.weapons, r.needsWeapons),
           ...serverList(r, "warnings").map((w) => ({ state: "warn" as const, title: tx("creatureNames"), why: w })),
         ]} />
       </Step>
       <Step n={2} title={tx("details")}>
         <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about={tx("aboutPrefab")} />
-        {(r.creatures?.length ?? 0) > 0 && <MemberField known={r.member ?? 0} value={memberText} setValue={setMemberText} />}
+        {((r.creatures?.length ?? 0) > 0 || (r.weapons?.length ?? 0) > 0) && <MemberField known={r.member ?? 0} value={memberText} setValue={setMemberText} />}
       </Step>
       {r.credits.length > 0 && (
         <Step n={3} title={tx("credits")} note={tx("carriedPackageWhoeverUses")}>

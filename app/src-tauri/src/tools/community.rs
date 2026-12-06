@@ -1771,17 +1771,35 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
             // P5: the creation's page and uploader, so only a later version of this one can update
             // the prefabs (after the player says yes); a uid alone never replaces anything
             let origin = crate::editor::prefab::Origin::community(&format!("{}:{}", format!("{:?}", note.model).to_lowercase(), note.gb), note.owner_id);
+            // its custom weapons' logic is built into code like a mode's graph: the same gate first
+            let listed_caps: Vec<String> = it.as_ref().map(|i| i.logic_capabilities.clone()).unwrap_or_default();
+            if let Some(ask) = logic_gate(&src.join(super::weaponkind::BUNDLE_LOGIC), &listed_caps, said_yes_to)? {
+                return Ok(ask);
+            }
             // its creatures (creatures/creatures.ini) go in the game, where maps made with it play
             let pack = super::creaturepack::find_pack(&src).map(|(_, t)| t);
             if let Some(t) = &pack {
                 super::creaturepack::install_pack(&game.dir, &note.key(), t, Some(&src), &install_namespace(it.as_ref())?)?;
             }
+            // and its custom weapons and items (weapons/weapons.ini), with their logic built here
+            let key = note.key();
+            let undo = |game: &crate::game::Game| {
+                let _ = super::weaponsend::drop_block(&game.dir, &key);
+                let _ = super::creaturepack::uninstall_pack(&game.dir, &key);
+            };
+            if src.join(super::weaponkind::BUNDLE_INI).is_file() {
+                let r = install_namespace(it.as_ref())
+                    .and_then(|ns| super::weaponkind::install_bundle(&game.dir, &src, &key, &ns))
+                    .and_then(|names| super::weaponkind::install_logic(st, &src.join(super::weaponkind::BUNDLE_LOGIC), &names, &key));
+                if let Err(e) = r {
+                    undo(game);
+                    return Err(e);
+                }
+            }
             let v = match super::editor::prefabs::install_download(&src, &author, Some(&game.dir), &origin) {
                 Ok(v) => v,
                 Err(e) => {
-                    if pack.is_some() {
-                        let _ = super::creaturepack::uninstall_pack(&game.dir, &note.key());
-                    }
+                    undo(game);
                     return Err(e);
                 }
             };
@@ -2883,10 +2901,29 @@ pub fn prefab_readiness(game: Option<&crate::game::Game>, id: &str) -> Result<Va
     // its custom creatures: packed with it
     let text = crate::editor::prefab::to_files(&frag, &meta).map(|(m, _)| m).unwrap_or_default();
     let names: Vec<String> = super::creaturepack::types_in_entity_text(&text).into_iter().collect();
+    // and its custom weapons and items (spawners, pickups, shops naming lsw:<name>, its creatures' drops)
+    let mut blockers: Vec<Value> = Vec::new();
+    let (mut weapons, mut needs_weapons) = (vec![], vec![]);
+    let mut names = names;
+    if let Some(g) = game {
+        let ctext = super::creaturepack::pack_types(&g.hl, &g.name, &names, "gb1").map(|p| p.text).unwrap_or_default();
+        let used = map_weapons_used(&text, &ctext);
+        names.extend(super::weaponkind::creature_types_of(&g.dir, &used));
+        if !used.is_empty() {
+            match super::weaponkind::bundle(&g.dir, &super::studio::graphs_dir(), &used, Some("gb1"), true) {
+                Ok(b) => {
+                    weapons = b.summary();
+                    needs_weapons = b.declared.clone();
+                    blockers.extend(b.missing(&g.dir).into_iter().map(|f| json!(format!("A custom weapon it places names {f}, which the game doesn't have: put it back or pick another file in Weapon Studio."))));
+                }
+                Err(e) => blockers.push(json!(e)),
+            }
+        }
+    }
     let l = game.map(|g| super::creaturepack::listing(&g.hl, &g.name, &names)).unwrap_or_else(|| json!({"includes": []}));
-    let blockers: Vec<Value> = l["problem"].as_str().map(|p| json!(p)).into_iter().collect();
+    blockers.extend(l["problem"].as_str().map(|p| json!(p)));
     Ok(json!({"id": id, "name": meta.name, "description": meta.description, "author": meta.author, "tags": meta.tags,
-              "brushes": meta.brushes, "entities": meta.entities, "credits": credits, "creatures": l["includes"], "blockers": blockers, "warnings": l["notes"], "member": known_member()}))
+              "brushes": meta.brushes, "entities": meta.entities, "credits": credits, "creatures": l["includes"], "weapons": weapons, "needsWeapons": needs_weapons, "blockers": blockers, "warnings": l["notes"], "member": known_member()}))
 }
 
 /// Builds the upload package for a prefab (the editor's own package format, with its credits) in
@@ -2912,13 +2949,34 @@ pub fn build_prefab_package(game: Option<&crate::game::Game>, id: &str, req: &Pu
     let names: Vec<String> = super::creaturepack::types_in_zip_maps(&zip_path)?.into_iter().collect();
     // (and its NPCs' and interactables' own models and sounds: NPC-editor)
     let npc = super::creaturepack::npc_files_in_zip_maps(&zip_path)?;
-    let custom = super::creaturepack::has_custom(&names) || game.is_some_and(|g| super::creaturepack::any_custom(&g.hl, &g.name, &npc));
+    // its custom weapons and items (what its entities name and its creatures drop): your own packed
+    // under your name with their logic (the installing app builds it), shared ones named; and the
+    // creature types those weapons spawn
+    let map_text = super::creaturepack::maps_text_in_zip(&zip_path)?;
+    let ctext = game.and_then(|g| super::creaturepack::pack_types(&g.hl, &g.name, &names, "gb1").ok()).map(|p| p.text).unwrap_or_default();
+    let used = map_weapons_used(&map_text, &ctext);
+    let names: Vec<String> = match game {
+        Some(g) => names.into_iter().chain(super::weaponkind::creature_types_of(&g.dir, &used)).collect::<std::collections::BTreeSet<_>>().into_iter().collect(),
+        None => names,
+    };
+    let own_weapons = game.is_some_and(|g| super::weaponkind::own_used(&g.dir, &used));
+    let custom = super::creaturepack::has_custom(&names) || game.is_some_and(|g| super::creaturepack::any_custom(&g.hl, &g.name, &npc)) || own_weapons;
     let ns = publish_namespace(req, &author, custom && game.is_some())?;
-    let pack = match game {
+    let mut pack = match game {
         Some(g) => super::creaturepack::pack_types(&g.hl, &g.name, &names, &ns)?.with_npc(&g.hl, &g.name, &npc, &ns)?,
         None => super::creaturepack::Pack::default(),
     };
-    super::creaturepack::repack_zip(&zip_path, &pack, 128 << 20)?;
+    let mut wb = match game {
+        Some(g) if !used.is_empty() => super::weaponkind::bundle(&g.dir, &super::studio::graphs_dir(), &used, Some(ns.as_str()), true)?,
+        _ => super::weaponkind::Bundle { declared: used.iter().filter(|n| super::weaponkind::is_shared_name(n)).cloned().collect(), ..Default::default() },
+    };
+    wb.rename_creatures(&pack.renames);
+    pack.text = wb.rewrite(&pack.text);
+    let more = match game {
+        Some(g) => wb.entries(&g.dir, 64 << 20)?,
+        None => vec![],
+    };
+    super::creaturepack::repack_zip_with(&zip_path, &pack, more, &|t: &str| wb.rewrite(t), 128 << 20)?;
     let bytes = std::fs::read(&zip_path).map_err(|e| e.to_string())?;
     let contents: Vec<String> = zip::ZipArchive::new(std::io::Cursor::new(&bytes))
         .map(|mut z| (0..z.len()).filter_map(|i| z.by_index(i).ok().and_then(|f| f.name().ok().map(|n| n.to_string()))).collect())
@@ -2931,6 +2989,9 @@ pub fn build_prefab_package(game: Option<&crate::game::Game>, id: &str, req: &Pu
         credits: super::credits::clean_credits(credits.unwrap_or_default()),
         tags: meta.tags.iter().map(|t| one_line(t, 24)).take(12).collect(),
         creatures: pack.item_creatures(),
+        weapons: wb.item_weapons(),
+        needs_weapons: wb.declared.clone(),
+        logic_capabilities: wb.caps.clone(),
         added: now(),
         updated: now(),
         ..Default::default()
