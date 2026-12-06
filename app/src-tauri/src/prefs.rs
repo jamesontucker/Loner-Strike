@@ -211,7 +211,7 @@ async fn api_open_folder(headers: HeaderMap) -> Reply {
 /// A Half-Life folder the scan didn't find, checked like the ones it does.
 pub fn custom_install(dir: &str) -> Option<crate::steam::Install> {
     let hl = PathBuf::from(dir);
-    let games: Vec<String> = ["cstrike", "czero"].iter().filter(|g| hl.join(g).join("liblist.gam").is_file()).map(|g| g.to_string()).collect();
+    let games: Vec<String> = ["cstrike", "czero"].iter().filter(|g| crate::steam::find_ci(&hl.join(g), "liblist.gam").is_some_and(|p| p.is_file())).map(|g| g.to_string()).collect();
     if games.is_empty() {
         return None;
     }
@@ -320,7 +320,7 @@ const SETUP_EXT: &[&str] = &["cfg", "ini", "json", "txt", "html"];
 /// history (stats, reports, matches, recent maps); and what the plugin writes for itself
 /// as it runs (the mode it's in, the last map, a pending reload).
 pub(crate) const SETUP_SKIP: &[&str] = &[
-    "panel_rcon.txt", "status.json", "seen.json", "seen.log", "seen.log.reading", "friends.cfg", "navqueue.txt",
+    "panel_rcon.txt", "panel_rcon.ini", "owner_claim.txt", "owner_claim.ini", "owner_claimed.txt", "owner_claimed.ini", "owner_passwords.ini", "answers.txt", "answers.ini", "status.json", "seen.json", "seen.log", "seen.log.reading", "friends.cfg", "navqueue.txt",
     "stats.json", "stats.json.part", "playtime.txt", "reports.json", "matches.json", "scrim_status.json", "recent.txt", "bots.txt",
     "current.txt", "premode.txt", "lastmap.txt", "session.txt", "lastpreset.txt", "crashmap.txt", "reloadnote.txt",
     "modestart.txt", "safemode.txt",

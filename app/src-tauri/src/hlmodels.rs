@@ -40,7 +40,7 @@ fn sha256(p: &Path) -> Option<String> {
 /// computer always matches the game here.
 pub fn copy_to_server(e: &Entry) -> Vec<String> {
     let Some(hl) = crate::navs::local_hl() else { return Vec::new() };
-    if e.remote.is_some() && !sync_to_remote(crate::steam::is_hl25(&hl)) {
+    if e.remote.is_some() && !sync_to_remote(crate::steam::via_steam(&hl), crate::steam::is_hl25(&hl)) {
         return Vec::new();
     }
     let mut done = Vec::new();
@@ -60,10 +60,11 @@ pub fn copy_to_server(e: &Entry) -> Vec<String> {
     done
 }
 
-/// Whether a server on another machine gets this computer's models, by whether the game here is
-/// the anniversary update (None: its build couldn't be read; as before builds were read).
-fn sync_to_remote(hl25: Option<bool>) -> bool {
-    hl25 != Some(false)
+/// Whether a server on another machine gets this computer's models: only from a copy Steam
+/// keeps (the one others play with too; never the player's own copy, whatever its build), and
+/// only the anniversary update's (None: its build couldn't be read; as before builds were read).
+fn sync_to_remote(steam: bool, hl25: Option<bool>) -> bool {
+    steam && hl25 != Some(false)
 }
 
 fn copy_local(server: &Path, name: &str, src: &Path, want: &str) -> Result<bool, String> {
@@ -128,8 +129,9 @@ mod tests {
 
     #[test]
     fn remote_servers_only_get_anniversary_models() {
-        assert!(sync_to_remote(Some(true)));
-        assert!(!sync_to_remote(Some(false)), "an older build here: a shared server keeps its models");
-        assert!(sync_to_remote(None));
+        assert!(sync_to_remote(true, Some(true)));
+        assert!(!sync_to_remote(true, Some(false)), "an older build here: a shared server keeps its models");
+        assert!(sync_to_remote(true, None));
+        assert!(!sync_to_remote(false, Some(true)) && !sync_to_remote(false, None), "the player's own copy: never sent up");
     }
 }
