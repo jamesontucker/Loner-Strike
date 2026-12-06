@@ -1510,6 +1510,33 @@ public on_spawn(id)
   </ul>
 </section>
 
+<section class="topic" id="class-studio" data-group="Create" data-keywords="class classes player model abilities dash double jump jetpack aura scream classes.ini perks">
+  <p class="crumb">Create</p>
+  <h1>Class Studio</h1>
+  <p class="lead">Make player classes: a player model, health, armor, speed, gravity, jump and knockback, the weapons they start with, may use or never use (stock and Weapon Studio's), and up to three abilities with cooldowns, plus passive triggers. Players don't install anything: they download the files the way they get a map's.</p>
+  <p>Class Studio is in beta: keep your own copy of classes you care about, and tell us on <a href="/discord">Discord</a> when something's off.</p>
+  <h2 id="class-make">Making a class</h2>
+  <ul>
+    <li><b>New from…</b> starts from a scout, a tank, a medic, a jumper or a blank class. The class is on show on the left: its player model as a T and as a CT, the <b>model check</b> (a model without the player's hitboxes is an error, since headshots wouldn't work; missing animations are a note), <b>Stats</b> against a stock player and your other classes, and <b>Abilities</b> over a minute.</li>
+    <li><b>Abilities</b> are Weapon Studio's behaviors (dash, jetpack, heal, shield, freeze… and double jump, wall climb, aura and scream), with a key, a cooldown, uses a life, a sound, effects and when bots use them. <b>Passive triggers</b> run behaviors on spawn, kill, hurt, hit, low health, death or a timer.</li>
+    <li><b>Try it in the game</b>: <b>Make me this class</b> switches you on your running map (save first; new classes load with the next map).</li>
+  </ul>
+  <h2 id="class-modes">Modes, bots and sharing</h2>
+  <ul>
+    <li>Classes are opt-in per mode. The <b>Modes</b> tab says which classes a mode offers and how players get one: a pick menu (<b>say /class</b>), by team, at random or set by the mode; each spawn or once a round; a new pick at once or from the next spawn.</li>
+    <li>Bots pick classes that fit how they play and use abilities when it helps them.</li>
+    <li><b>Send to servers…</b> puts your classes (with their models, sounds and the custom weapons they use) on servers of yours. <b>Share</b> publishes one on the community browser.</li>
+  </ul>
+  <h2 id="classes-how">How classes work</h2>
+  <ul>
+    <li><b>What it edits.</b> <code>classes.ini</code> and each mode's <code>&lt;mode&gt;.classes.ini</code> in the game picked at the top.</li>
+    <li><b>Keys.</b> A server only sees the game's own keys, so an ability goes on the flashlight (F), nightvision (N), spray (T), holding use (E) or a jump in the air, or is always on. Players who bind their own keys can use <code>ls_ability 1</code>, <code>2</code> or <code>3</code>.</li>
+    <li><b>No client prediction.</b> Speed, gravity and jumps are the server's: online a dash or a double jump shows a moment late.</li>
+    <li><b>Our own menu.</b> The game's team and class menu can't change, so classes are picked from our own menu.</li>
+    <li><b>Limits.</b> Up to 32 classes a game, 3 abilities and 8 passive triggers a class, 4 behaviors a list, 8 starting weapons.</li>
+  </ul>
+</section>
+
 <section class="topic" id="npcs" data-group="Create" data-keywords="npc character dialogue talk interactable lever terminal note pickup quest rpg">
   <p class="crumb">Create</p>
   <h1>NPCs and interactables</h1>

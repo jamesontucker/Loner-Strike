@@ -14,7 +14,7 @@ export type ToolGroup = "Create" | "Map tools" | "Personalize" | "Watch & inspec
 export const TOOL_GROUPS: ToolGroup[] = ["Create", "Map tools", "Personalize", "Watch & inspect", "Share"];
 /** one line under each group's heading on the overview */
 export const TOOL_GROUP_BLURBS: Record<ToolGroup, string> = {
-  "Create": "Build your own maps, game modes, creatures, weapons and plugins.",
+  "Create": "Build your own maps, game modes, creatures, weapons, classes and plugins.",
   "Map tools": "Get any map ready for bots and players: fix what's missing, teach the bots, name places, make its radar.",
   "Personalize": "Make the game yours: your crosshair and keys, who the bots are, your spray.",
   "Watch & inspect": "Look around maps, watch bot matches and demos, browse textures and models.",
@@ -28,6 +28,7 @@ export const TOOLS: ToolEntry[] = [
   { id: "studio", label: "Game Mode Studio", group: "Create", icon: "tool-studio", blurb: "Make a game mode from nodes and wires, then playtest it with bots and watch it run.", beta: true, load: () => import("./studio/StudioPage") },
   { id: "creatures", label: "Creature Studio", group: "Create", icon: "tool-creatures", blurb: "Make the creatures that modes throw at you: zombies, aliens, turrets and bosses, with their waves.", beta: true, load: () => import("./creatures/Creatures") },
   { id: "weapons", label: "Weapon Studio", group: "Create", icon: "tool-weapons", blurb: "Make weapons, items and power-ups: guns from a stock one (models, sounds, damage, fire rate, spread, price), projectiles with real physics, effects, behaviors like teleport or grapple, medkits and quad damage. Bots buy and use them too.", beta: true, load: () => import("./weapons/Weapons") },
+  { id: "classes", label: "Class Studio", group: "Create", icon: "tool-classes", blurb: "Make player classes: a player model, health, armor, speed, jump and knockback, the weapons they start with or may use, and up to three abilities on the game's own keys, like a dash, a double jump or a healing aura. Modes hand them out from a pick menu, by team or at random. Bots pick and use them too.", beta: true, load: () => import("./classes/Classes") },
   { id: "plugins", label: "Plugin Studio", group: "Create", icon: "tool-plugins", blurb: "Write AMX Mod X plugins with suggestions and docs, then try them in your game in a click.", beta: true, load: () => import("./plugins/PluginStudio") },
   { id: "doctor", label: "Map doctor", group: "Map tools", icon: "tool-doctor", blurb: "Find a map's missing textures, models, sounds, download list or nav without playing it, and fix them.", load: () => import("./doctor/Doctor") },
   { id: "health", label: "Map simulator", group: "Map tools", icon: "tool-health", blurb: "Bots play a match on a map for a few minutes; a report shows where they fight, fall, get stuck or never go.", load: () => import("./health/HealthCheck") },

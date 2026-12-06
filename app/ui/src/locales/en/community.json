@@ -703,5 +703,16 @@
   "installWithoutWeapons": "Install without them",
   "gettingItsWeapons": "Getting its weapons…",
   "includesWeaponsNamed": "Includes your weapons {{join}}, named for your GameBanana account.",
-  "usesSharedWeapons": "Uses {{join}} from Community: players' apps get them when they install it."
+  "usesSharedWeapons": "Uses {{join}} from Community: players' apps get them when they install it.",
+  "classKind": "Class",
+  "kindClasses": "Classes",
+  "addedClasses": "Added. Modes offer it once you list it in Class Studio > Modes.",
+  "classesAlt": "It's in your classes (Class Studio, read only there; remix it to change it).",
+  "openClassStudio": "Open Class Studio",
+  "readingClass": "Reading the class…",
+  "couldntReadClass": "Couldn't read the class.",
+  "classSharedUnder": "Shared under your GameBanana account, with its own files: {{files}}.",
+  "classNoOwnFiles": "none (it uses the game's)",
+  "nextUploadClasses": "Next: upload it to GameBanana's Skins > Players.",
+  "classInStudio": "In Class Studio"
 }

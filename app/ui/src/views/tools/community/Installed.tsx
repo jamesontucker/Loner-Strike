@@ -27,6 +27,8 @@ function where(it: Installed): string {
       return tx("sprayGame");
     case "texture":
       return tx("textureFilesGame");
+    case "class":
+      return tx("classInStudio");
     default:
       return "";
   }
