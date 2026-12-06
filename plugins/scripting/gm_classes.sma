@@ -1,0 +1,2212 @@
+/*
+ * gm_classes.sma - Loner-Strike's player classes (Class Studio; docs/CLASSES.md §2-§4).
+ *
+ * A class is a player model, stats (health, armor, speed, gravity, jump, knockback taken),
+ * weapons given, allowed and forbidden, up to three abilities on the game's own keys with
+ * cooldowns and uses, and passive triggers. Server side only: players need nothing but the
+ * files the server sends.
+ *
+ *   addons/amxmodx/configs/gamemodes/classes.ini          the classes (made in Class Studio)
+ *   addons/amxmodx/configs/gamemodes/<mode>.classes.ini   how this mode hands them out:
+ *                                                         pick/when/change, then <class> <any|t|ct>
+ *
+ * No <mode>.classes.ini: the mode offers no classes (lsc_set and api_set still work).
+ *
+ * Keys: flashlight (impulse 100), nightvision, spray (impulse 201), use_hold (hold use 0.4 s on
+ * nothing usable), jump_air (jump in the air), passive (on at spawn). ls_ability <1-3> and
+ * say /ability <1-3> work for anyone who binds their own keys. say /class or class: the menu.
+ *
+ * Tests: lsc_set <#id|name> <class|none>, lsc_use <#id|name> <slot>, lsc_list, lsc_reload (the
+ * mode's file again; classes.ini itself is read at map start, its files precached then),
+ * lsc_debug 1 (a log line per ability, refusal, HUD change, bot choice and stat applied).
+ *
+ * Forwards and callfunc API: include/ls_classes.inc.
+ */
+
+#include <amxmodx>
+#include <amxmisc>
+#include <fakemeta>
+#include <hamsandwich>
+#include <cstrike>
+#include <fun>
+#include <engine>
+#include <ls_lang>
+#include <ls_fx>
+#define LSAB_HOST_HURT
+#include <ls_abilities>
+#include <ls_classes>
+
+#pragma semicolon 1
+
+#define PLUGIN  "Loner-Strike Classes"
+#define VERSION "0.1"
+
+#define MAX_C       LSC_MAX
+#define NAB         (MAX_C * LSC_SLOTS)
+#define NTR         (MAX_C * LSC_TRIGGERS)
+#define FX_PER      4
+#define MAX_GIVE    8
+#define TASK_APPLY  7752100
+#define LSW_IMPULSE 47400
+#define XO_WEAPON   4
+#define m_iId       43
+#define m_rgpPlayerItems_Box 34
+
+#define ABI(%1,%2) ((%1) * LSC_SLOTS + (%2))
+#define TRI(%1,%2) ((%1) * LSC_TRIGGERS + (%2))
+
+enum { PICK_MENU = 0, PICK_TEAM, PICK_RANDOM, PICK_FORCED };
+new const PICK_WORDS[][] = { "menu", "team", "random", "forced" };
+
+/* ---- the classes ---- */
+new g_n;
+new g_cName[MAX_C][25], g_cDisp[MAX_C][32], g_cDesc[MAX_C][64];
+new g_cModel[MAX_C][3][32];                 /* any, t, ct */
+new g_cTeam[MAX_C], g_cSide[MAX_C], g_cRole[MAX_C];
+new g_cHealth[MAX_C], g_cArmor[MAX_C], g_cHelmet[MAX_C];
+new Float:g_cSpeed[MAX_C], Float:g_cGrav[MAX_C], Float:g_cJump[MAX_C], Float:g_cKnock[MAX_C];
+new g_cWeapons[MAX_C][160], g_cStrip[MAX_C], g_cAllow[MAX_C][160], g_cForbid[MAX_C][160];
+new g_cLow[MAX_C], Float:g_cTimer[MAX_C], g_cLimit[MAX_C], g_cTaste[MAX_C], g_cModes[MAX_C][96], g_cSndPick[MAX_C][64];
+/* abilities (class * 3 + slot) */
+new g_ab[NAB][LSAB_PER][LsAb], g_abN[NAB], g_abName[NAB][32], g_abKey[NAB], Float:g_abCd[NAB], g_abUses[NAB];
+new g_abSnd[NAB][64], g_abFx[NAB][FX_PER][LsFx], g_abFxN[NAB], g_abBot[NAB];
+/* passive triggers (class * 7 + trigger) */
+new g_tr[NTR][LSAB_PER][LsAb], g_trN[NTR], g_trFx[NTR][FX_PER][LsFx], g_trFxN[NTR];
+
+/* ---- this mode ---- */
+new g_modeId[32];
+new g_offer[MAX_C], g_offerTeam[MAX_C], g_offerOrder[MAX_C], g_nOffer;
+new g_pick, g_whenRound, g_changeNow, bool:g_modeFile;
+
+/* ---- players ---- */
+new g_cls[33] = { -1, ... }, g_next[33] = { -1, ... };
+new Float:g_ready[33][LSC_SLOTS], g_used[33][LSC_SLOTS], Float:g_lastUse[33][LSC_SLOTS], Float:g_lastAny[33];
+new Float:g_spawnAt[33], bool:g_lowFired[33], Float:g_timerNext[33];
+new bool:g_useHeld[33], Float:g_useAt[33], bool:g_useDone[33];
+new bool:g_wasGround[33], Float:g_kbVel[33][3];
+new g_hudText[33][160], Float:g_hudAgain[33], Float:g_hudNext[33];
+new g_menuRound[33], g_rolledRound[33];
+new Float:g_botWant[33][LSC_SLOTS], Float:g_botNext[33];
+new g_hurtBy[33], Float:g_hurtAt[33], g_hurtSlot[33];
+new Float:g_saidAt[33];
+new g_trDepth, g_curSlot = -1;
+
+new bool:g_freeze, g_round, Float:g_roundAt;
+new g_cDebug, g_hudSync, g_fwChosen, g_fwAbility, g_menuCb;
+new bool:g_inPrecache;
+
+/* gm_people's traits (bots' taste), optional */
+native people_get(id, const key[]);
+
+public plugin_natives()
+	set_native_filter("native_filter");
+
+public native_filter(const name[], index, trap)
+	return (!trap && equal(name, "people_", 7)) ? PLUGIN_HANDLED : PLUGIN_CONTINUE;
+
+/* ======================================================================================== */
+/* ---- reading the files ---- */
+
+stock read_mode_id()
+{
+	new path[128];
+	get_localinfo("amxx_datadir", path, charsmax(path));
+	if (!path[0])
+		copy(path, charsmax(path), "addons/amxmodx/data");
+	add(path, charsmax(path), "/gamemodes/current.txt");
+	g_modeId[0] = 0;
+	new f = fopen(path, "rt");
+	if (!f)
+		return;
+	fgets(f, g_modeId, charsmax(g_modeId));
+	fclose(f);
+	trim(g_modeId);
+	strtolower(g_modeId);
+}
+
+stock config_path(out[], len, const file[])
+{
+	get_localinfo("amxx_configsdir", out, len);
+	if (!out[0])
+		copy(out, len, "addons/amxmodx/configs");
+	format(out, len, "%s/gamemodes/%s", out, file);
+}
+
+/* cuts a line at ; # or // (a value never holds them: the same rule as weapons.ini) */
+stock cut_comment(line[])
+{
+	for (new i = 0; line[i]; i++)
+	{
+		if (line[i] == ';' || line[i] == '#' || (line[i] == '/' && line[i + 1] == '/'))
+		{
+			line[i] = 0;
+			break;
+		}
+	}
+	trim(line);
+}
+
+stock bool:valid_name(const n[])
+{
+	if (!n[0] || strlen(n) > 24)
+		return false;
+	for (new i = 0; n[i]; i++)
+		if (!(('a' <= n[i] <= 'z') || ('0' <= n[i] <= '9') || n[i] == '_'))
+			return false;
+	return true;
+}
+
+stock bool:has_control(const v[])
+{
+	for (new i = 0; v[i]; i++)
+		if (0 < v[i] < 32 || v[i] == 127)
+			return true;
+	return false;
+}
+
+/* shown text: no " ; % [ ] = | (INI and format injection) */
+stock bool:shown_ok(const v[])
+{
+	for (new i = 0; v[i]; i++)
+		if (v[i] == '"' || v[i] == ';' || v[i] == '%' || v[i] == '[' || v[i] == ']' || v[i] == '=' || v[i] == '|')
+			return false;
+	return true;
+}
+
+/* a relative game path: no .. no \ no : */
+stock bool:safe_path(const p[])
+	return p[0] && containi(p, "..") < 0 && contain(p, "\") < 0 && contain(p, ":") < 0 && p[0] != '/';
+
+stock word_index(const value[], const words[][], n, keep)
+{
+	for (new i = 0; i < n; i++)
+		if (equali(value, words[i]))
+			return i;
+	return keep;
+}
+
+stock Float:clampf(Float:v, Float:lo, Float:hi)
+	return v < lo ? lo : (v > hi ? hi : v);
+
+stock defaults(c, const name[])
+{
+	copy(g_cName[c], charsmax(g_cName[]), name);
+	copy(g_cDisp[c], charsmax(g_cDisp[]), name);
+	g_cDesc[c][0] = 0;
+	for (new k = 0; k < 3; k++)
+		g_cModel[c][k][0] = 0;
+	g_cTeam[c] = 0;
+	g_cSide[c] = 0;
+	g_cRole[c] = 0;
+	g_cHealth[c] = 100;
+	g_cArmor[c] = 0;
+	g_cHelmet[c] = 0;
+	g_cSpeed[c] = 1.0;
+	g_cGrav[c] = 1.0;
+	g_cJump[c] = 1.0;
+	g_cKnock[c] = 1.0;
+	g_cWeapons[c][0] = 0;
+	g_cStrip[c] = 0;
+	g_cAllow[c][0] = 0;
+	g_cForbid[c][0] = 0;
+	g_cLow[c] = 30;
+	g_cTimer[c] = 10.0;
+	g_cLimit[c] = 0;
+	g_cTaste[c] = LSC_TASTE_ASSAULT;
+	g_cModes[c][0] = 0;
+	g_cSndPick[c][0] = 0;
+	for (new s = 0; s < LSC_SLOTS; s++)
+	{
+		new i = ABI(c, s);
+		g_abN[i] = 0;
+		formatex(g_abName[i], charsmax(g_abName[]), "Ability %d", s + 1);
+		g_abKey[i] = s == 0 ? LSC_KEY_FLASHLIGHT : (s == 1 ? LSC_KEY_NIGHTVISION : LSC_KEY_SPRAY);
+		g_abCd[i] = 10.0;
+		g_abUses[i] = 0;
+		g_abSnd[i][0] = 0;
+		g_abFxN[i] = 0;
+		g_abBot[i] = -1;
+	}
+	for (new t = 0; t < LSC_TRIGGERS; t++)
+	{
+		g_trN[TRI(c, t)] = 0;
+		g_trFxN[TRI(c, t)] = 0;
+	}
+}
+
+stock refuse(c, const key[], const why[])
+	log_amx("[classes] %s: %s refused (%s)", g_cName[c], key, why);
+
+/* a sound under sound/ that's there (stock pak files count) */
+stock bool:sound_ok(const p[])
+{
+	if (!safe_path(p) || strlen(p) > 63)
+		return false;
+	new full[80];
+	formatex(full, charsmax(full), "sound/%s", p);
+	return bool:file_exists(full, true);
+}
+
+stock set_key(c, const key[], const value[])
+{
+	if (has_control(value))
+	{
+		refuse(c, key, "control characters");
+		return;
+	}
+	/* abilityN_* */
+	if (equali(key, "ability", 7) && '1' <= key[7] <= '3')
+	{
+		new s = key[7] - '1', i = ABI(c, s);
+		if (!key[8])
+		{
+			g_abN[i] = lsab_parse(value, g_ab[i], LSAB_PER);
+			return;
+		}
+		if (key[8] != '_')
+			return;
+		new sub[16];
+		copy(sub, charsmax(sub), key[9]);
+		if (equali(sub, "name"))
+		{
+			if (!shown_ok(value) || strlen(value) > 31)
+				refuse(c, key, "31 letters, no ^" ; % [ ] = |");
+			else if (value[0])
+				copy(g_abName[i], charsmax(g_abName[]), value);
+		}
+		else if (equali(sub, "key"))
+			g_abKey[i] = word_index(value, LSC_KEY_WORDS, LSC_KEYS, g_abKey[i]);
+		else if (equali(sub, "cd"))
+			g_abCd[i] = str_to_float(value);
+		else if (equali(sub, "uses"))
+			g_abUses[i] = clamp(str_to_num(value), 0, 100);
+		else if (equali(sub, "snd"))
+		{
+			if (!value[0])
+				g_abSnd[i][0] = 0;
+			else if (!sound_ok(value))
+				refuse(c, key, "not a sound file here");
+			else
+				copy(g_abSnd[i], charsmax(g_abSnd[]), value);
+		}
+		else if (equali(sub, "fx"))
+			g_abFxN[i] = g_inPrecache ? lsfx_parse(value, g_abFx[i], FX_PER) : g_abFxN[i];
+		else if (equali(sub, "bot"))
+			g_abBot[i] = word_index(value, LSC_BOT_WORDS, LSC_BOTS, -1);
+		return;
+	}
+	if (equali(key, "on_", 3) || equali(key, "fx_", 3))
+	{
+		new t = word_index(key[3], LSC_TR_WORDS, LSC_TRIGGERS, -1);
+		if (t < 0)
+			return;
+		new i = TRI(c, t);
+		if (key[0] == 'o' || key[0] == 'O')
+			g_trN[i] = lsab_parse(value, g_tr[i], LSAB_PER);
+		else if (g_inPrecache)
+			g_trFxN[i] = lsfx_parse(value, g_trFx[i], FX_PER);
+		return;
+	}
+	if (equali(key, "name"))
+	{
+		if (!shown_ok(value) || strlen(value) > 31)
+			refuse(c, key, "31 letters, no ^" ; % [ ] = |");
+		else if (value[0])
+			copy(g_cDisp[c], charsmax(g_cDisp[]), value);
+	}
+	else if (equali(key, "desc"))
+	{
+		if (!shown_ok(value) || strlen(value) > 63)
+			refuse(c, key, "63 letters, no ^" ; % [ ] = |");
+		else
+			copy(g_cDesc[c], charsmax(g_cDesc[]), value);
+	}
+	else if (equali(key, "model") || equali(key, "model_t") || equali(key, "model_ct"))
+	{
+		new k = equali(key, "model") ? 0 : (equali(key, "model_t") ? 1 : 2);
+		g_cModel[c][k][0] = 0;
+		if (!value[0])
+			return;
+		if (!valid_name(value) && !(strlen(value) <= 31 && safe_path(value) && contain(value, "/") < 0 && contain(value, " ") < 0))
+		{
+			refuse(c, key, "not a model name");
+			return;
+		}
+		copy(g_cModel[c][k], charsmax(g_cModel[][]), value);
+	}
+	else if (equali(key, "team"))
+		g_cTeam[c] = equali(value, "t") ? 1 : (equali(value, "ct") ? 2 : 0);
+	else if (equali(key, "side"))
+		g_cSide[c] = equali(value, "human") ? 1 : (equali(value, "zombie") ? 2 : 0);
+	else if (equali(key, "role"))
+		g_cRole[c] = equali(value, "guard") ? 1 : (equali(value, "prisoner") ? 2 : 0);
+	else if (equali(key, "health"))
+		g_cHealth[c] = clamp(str_to_num(value), 1, 10000);
+	else if (equali(key, "armor"))
+		g_cArmor[c] = clamp(str_to_num(value), 0, 255);
+	else if (equali(key, "helmet"))
+		g_cHelmet[c] = str_to_num(value) ? 1 : 0;
+	else if (equali(key, "speed"))
+		g_cSpeed[c] = clampf(str_to_float(value), 0.3, 2.0);
+	else if (equali(key, "gravity"))
+		g_cGrav[c] = clampf(str_to_float(value), 0.1, 3.0);
+	else if (equali(key, "jump"))
+		g_cJump[c] = clampf(str_to_float(value), 0.5, 3.0);
+	else if (equali(key, "knockback"))
+		g_cKnock[c] = clampf(str_to_float(value), 0.0, 5.0);
+	else if (equali(key, "weapons"))
+	{
+		/* 8 at most */
+		new rest[160], w[32], out[160], n = 0;
+		copy(rest, charsmax(rest), value);
+		while (rest[0] && n < MAX_GIVE)
+		{
+			argbreak(rest, w, charsmax(w), rest, charsmax(rest));
+			if (!w[0])
+				break;
+			strtolower(w);
+			if (out[0])
+				add(out, charsmax(out), " ");
+			add(out, charsmax(out), w);
+			n++;
+		}
+		copy(g_cWeapons[c], charsmax(g_cWeapons[]), out);
+	}
+	else if (equali(key, "strip"))
+		g_cStrip[c] = str_to_num(value) ? 1 : 0;
+	else if (equali(key, "allow"))
+	{
+		copy(g_cAllow[c], charsmax(g_cAllow[]), value);
+		strtolower(g_cAllow[c]);
+	}
+	else if (equali(key, "forbid"))
+	{
+		copy(g_cForbid[c], charsmax(g_cForbid[]), value);
+		strtolower(g_cForbid[c]);
+	}
+	else if (equali(key, "low_health"))
+		g_cLow[c] = clamp(str_to_num(value), 1, 10000);
+	else if (equali(key, "timer"))
+		g_cTimer[c] = clampf(str_to_float(value), 1.0, 600.0);
+	else if (equali(key, "limit"))
+		g_cLimit[c] = clamp(str_to_num(value), 0, 32);
+	else if (equali(key, "bot"))
+		g_cTaste[c] = word_index(value, LSC_TASTE_WORDS, LSC_TASTES, LSC_TASTE_ASSAULT);
+	else if (equali(key, "modes"))
+	{
+		copy(g_cModes[c], charsmax(g_cModes[]), value);
+		strtolower(g_cModes[c]);
+	}
+	else if (equali(key, "snd_pick"))
+	{
+		if (!value[0])
+			g_cSndPick[c][0] = 0;
+		else if (!sound_ok(value))
+			refuse(c, key, "not a sound file here");
+		else
+			copy(g_cSndPick[c], charsmax(g_cSndPick[]), value);
+	}
+}
+
+stock load_classes()
+{
+	new path[160];
+	config_path(path, charsmax(path), "classes.ini");
+	g_n = 0;
+	new f = fopen(path, "rt");
+	if (!f)
+		return;
+	new line[512], key[32], value[400], cur = -1;
+	while (!feof(f))
+	{
+		fgets(f, line, charsmax(line));
+		cut_comment(line);
+		if (!line[0])
+			continue;
+		if (line[0] == '[')
+		{
+			new name[32];
+			copyc(name, charsmax(name), line[1], ']');
+			trim(name);
+			strtolower(name);
+			cur = -1;
+			if (!valid_name(name))
+			{
+				log_amx("[classes] [%s] skipped: names are a-z 0-9 _, 24 letters at most", name);
+				continue;
+			}
+			for (new i = 0; i < g_n; i++)
+				if (equal(g_cName[i], name))
+					cur = i;
+			if (cur < 0)
+			{
+				if (g_n >= MAX_C)
+				{
+					log_amx("[classes] [%s] skipped: %d classes at most", name, MAX_C);
+					continue;
+				}
+				cur = g_n++;
+				defaults(cur, name);
+			}
+			continue;
+		}
+		if (cur < 0)
+			continue;
+		new eq = contain(line, "=");
+		if (eq <= 0)
+			continue;
+		copy(key, min(eq, charsmax(key)), line);
+		trim(key);
+		strtolower(key);
+		copy(value, charsmax(value), line[eq + 1]);
+		trim(value);
+		set_key(cur, key, value);
+	}
+	fclose(f);
+	for (new c = 0; c < g_n; c++)
+		for (new s = 0; s < LSC_SLOTS; s++)
+		{
+			new i = ABI(c, s);
+			/* a passive's cooldown is 0; the rest 0.5-300 s */
+			g_abCd[i] = g_abKey[i] == LSC_KEY_PASSIVE ? 0.0 : clampf(g_abCd[i], 0.5, 300.0);
+			if (g_abBot[i] < 0)
+				g_abBot[i] = guess_bot_use(i);
+		}
+}
+
+/* how bots use an ability nobody said: by what it does */
+stock guess_bot_use(i)
+{
+	for (new k = 0; k < g_abN[i]; k++)
+	{
+		switch (g_ab[i][k][LSAB_KIND])
+		{
+			case LSAB_DASH, LSAB_JETPACK, LSAB_SPEED, LSAB_DOUBLEJUMP, LSAB_WALLCLIMB, LSAB_TELEPORT, LSAB_GRAPPLE: return LSC_BOT_MOVE;
+			case LSAB_HEAL, LSAB_ARMOR: return LSC_BOT_HEAL;
+			case LSAB_AURA: return g_ab[i][k][LSAB_A] > 0.0 && !g_ab[i][k][LSAB_FLAG] ? LSC_BOT_SUPPORT : LSC_BOT_FIGHT;
+			case LSAB_SHIELD, LSAB_INVISIBLE: return LSC_BOT_ESCAPE;
+		}
+	}
+	return LSC_BOT_FIGHT;
+}
+
+stock model_file(const m[], out[], len)
+	formatex(out, len, "models/player/%s/%s.mdl", m, m);
+
+stock precache_classes()
+{
+	new raise = 0;
+	for (new c = 0; c < g_n; c++)
+	{
+		for (new k = 0; k < 3; k++)
+		{
+			if (!g_cModel[c][k][0])
+				continue;
+			new p[96];
+			model_file(g_cModel[c][k], p, charsmax(p));
+			if (!file_exists(p, true))
+			{
+				log_amx("[classes] %s: missing %s, the team's own model is used", g_cName[c], p);
+				g_cModel[c][k][0] = 0;
+				continue;
+			}
+			precache_model(p);
+			/* (a model's separate textures) */
+			formatex(p, charsmax(p), "models/player/%s/%sT.mdl", g_cModel[c][k], g_cModel[c][k]);
+			if (file_exists(p, true))
+				precache_model(p);
+		}
+		for (new s = 0; s < LSC_SLOTS; s++)
+			if (g_abSnd[ABI(c, s)][0])
+				precache_sound(g_abSnd[ABI(c, s)]);
+		if (g_cSndPick[c][0])
+			precache_sound(g_cSndPick[c]);
+		raise = max(raise, floatround(260.0 * g_cSpeed[c] * 1.4));
+	}
+	/* (the server's cap on run speed: raised when a class runs faster; never lowered) */
+	if (raise > get_cvar_num("sv_maxspeed"))
+		set_cvar_num("sv_maxspeed", raise);
+}
+
+stock in_list(const list[], const word[])
+{
+	if (!word[0])
+		return 0;
+	new padded[200], pw[40];
+	formatex(padded, charsmax(padded), " %s ", list);
+	formatex(pw, charsmax(pw), " %s ", word);
+	return containi(padded, pw) >= 0;
+}
+
+/* <mode>.classes.ini: pick, when, change, then "<class> <any|t|ct>" lines */
+stock load_offer()
+{
+	g_nOffer = 0;
+	g_pick = PICK_MENU;
+	g_whenRound = 0;
+	g_changeNow = 0;
+	arrayset(g_offer, 0, MAX_C);
+	arrayset(g_offerTeam, 0, MAX_C);
+	new file[48], path[160];
+	formatex(file, charsmax(file), "%s.classes.ini", g_modeId[0] ? g_modeId : "classic");
+	config_path(path, charsmax(path), file);
+	g_modeFile = false;
+	new f = fopen(path, "rt");
+	if (!f)
+		return;
+	g_modeFile = true;
+	new line[256];
+	while (!feof(f))
+	{
+		fgets(f, line, charsmax(line));
+		cut_comment(line);
+		if (!line[0])
+			continue;
+		new eq = contain(line, "=");
+		if (eq > 0)
+		{
+			new key[16], value[32];
+			copy(key, min(eq, charsmax(key)), line);
+			trim(key);
+			copy(value, charsmax(value), line[eq + 1]);
+			trim(value);
+			if (equali(key, "pick"))
+				g_pick = word_index(value, PICK_WORDS, sizeof PICK_WORDS, PICK_MENU);
+			else if (equali(key, "when"))
+				g_whenRound = equali(value, "round");
+			else if (equali(key, "change"))
+				g_changeNow = equali(value, "now");
+			continue;
+		}
+		new name[32], team[8];
+		parse(line, name, charsmax(name), team, charsmax(team));
+		strtolower(name);
+		new c = find_class(name);
+		if (c < 0)
+		{
+			log_amx("[classes] %s lists %s, which isn't in classes.ini", file, name);
+			continue;
+		}
+		if (g_offer[c])
+			continue;
+		/* (a class's own modes= list, when it has one, must name this mode) */
+		if (g_cModes[c][0] && !in_list(g_cModes[c], g_modeId))
+			continue;
+		g_offer[c] = 1;
+		g_offerTeam[c] = equali(team, "t") ? 1 : (equali(team, "ct") ? 2 : 0);
+		g_offerOrder[g_nOffer++] = c;
+	}
+	fclose(f);
+}
+
+stock find_class(const name[])
+{
+	for (new c = 0; c < g_n; c++)
+		if (equali(g_cName[c], name))
+			return c;
+	return -1;
+}
+
+/* ======================================================================================== */
+/* ---- start ---- */
+
+public plugin_precache()
+{
+	g_inPrecache = true;
+	read_mode_id();
+	lsfx_precache();
+	load_classes();
+	precache_classes();
+	g_inPrecache = false;
+}
+
+public plugin_init()
+{
+	register_plugin(PLUGIN, VERSION, "Loner-Strike");
+	ls_register_dictionaries();
+	g_cDebug = register_cvar("lsc_debug", "0");
+	register_cvar("lsc_version", VERSION, FCVAR_SERVER | FCVAR_SPONLY);
+	lsab_init();
+	g_hudSync = CreateHudSyncObj();
+	load_offer();
+
+	RegisterHamPlayer(Ham_Spawn, "ham_spawn_post", 1);
+	RegisterHamPlayer(Ham_Killed, "ham_killed_post", 1);
+	RegisterHamPlayer(Ham_TakeDamage, "ham_takedamage");
+	RegisterHamPlayer(Ham_TakeDamage, "ham_takedamage_post", 1);
+	RegisterHamPlayer(Ham_CS_Player_ResetMaxSpeed, "ham_resetspeed_post", 1);
+	RegisterHam(Ham_Touch, "weaponbox", "ham_touch_box");
+	RegisterHam(Ham_Touch, "armoury_entity", "ham_touch_box");
+	register_forward(FM_CmdStart, "fm_cmdstart");
+	register_forward(FM_PlayerPostThink, "fm_postthink_post", 1);
+	register_event("HLTV", "ev_new_round", "a", "1=0", "2=0");
+	register_logevent("ev_round_start", 2, "1=Round_Start");
+
+	register_clcmd("say /class", "cmd_menu");
+	register_clcmd("say_team /class", "cmd_menu");
+	register_clcmd("say /classes", "cmd_menu");
+	register_clcmd("class", "cmd_menu");
+	register_clcmd("nightvision", "cmd_nightvision");
+	register_clcmd("ls_ability", "cmd_ability");
+	register_clcmd("say", "cmd_say");
+	register_clcmd("say_team", "cmd_say");
+	register_concmd("lsc_set", "cmd_set", ADMIN_CVAR, "<#id|name> <class|none> - sets a player's class now");
+	register_concmd("lsc_use", "cmd_use", ADMIN_CVAR, "<#id|name> <1-3> - uses a player's ability");
+	register_concmd("lsc_list", "cmd_list", ADMIN_CVAR, "- the classes, this mode's offer and who has which");
+	register_concmd("lsc_reload", "cmd_reload", ADMIN_CVAR, "- reads this mode's classes file again");
+
+	g_fwChosen = CreateMultiForward("lsc_on_chosen", ET_IGNORE, FP_CELL, FP_CELL);
+	g_fwAbility = CreateMultiForward("lsc_on_ability", ET_IGNORE, FP_CELL, FP_CELL, FP_CELL);
+	g_menuCb = menu_makecallback("menu_item_cb");
+	log_amx("[classes] %d classes; mode %s offers %d (pick %s, when %s, change %s)%s", g_n, g_modeId, g_nOffer,
+		PICK_WORDS[g_pick], g_whenRound ? "round" : "spawn", g_changeNow ? "now" : "next", g_modeFile ? "" : " - no classes file for this mode");
+}
+
+stock bool:debug_on()
+	return get_pcvar_num(g_cDebug) != 0;
+
+/* ======================================================================================== */
+/* ---- choosing ---- */
+
+/* may player id have class c (team, side, role)? */
+stock bool:fits(id, c)
+{
+	new team = get_user_team(id);
+	if (g_cTeam[c] && g_cTeam[c] != team)
+		return false;
+	if (g_offer[c] && g_offerTeam[c] && g_offerTeam[c] != team)
+		return false;
+	/* (zombie classes are the Zombie Plague bridge's to hand out) */
+	if (g_cSide[c] == 2)
+		return false;
+	/* (Jailbreak: guards are the CTs, prisoners the Terrorists) */
+	if (g_cRole[c] && g_cRole[c] != (team == 2 ? 1 : 2))
+		return false;
+	return true;
+}
+
+stock taken(id, c)
+{
+	new team = get_user_team(id), n = 0;
+	for (new p = 1; p <= MaxClients; p++)
+		if (p != id && is_user_connected(p) && g_cls[p] == c && get_user_team(p) == team)
+			n++;
+	return n;
+}
+
+stock bool:full(id, c)
+	return g_cLimit[c] > 0 && taken(id, c) >= g_cLimit[c];
+
+stock bool:can_pick(id, c)
+	return 0 <= c < g_n && g_offer[c] && fits(id, c) && !full(id, c);
+
+stock random_offered(id)
+{
+	new list[MAX_C], n = 0;
+	for (new k = 0; k < g_nOffer; k++)
+		if (can_pick(id, g_offerOrder[k]))
+			list[n++] = g_offerOrder[k];
+	return n ? list[random(n)] : -1;
+}
+
+/* what a player gets at this spawn (-1: none) */
+stock decide(id)
+{
+	if (is_user_bot(id) && g_pick == PICK_MENU)
+	{
+		/* a bot keeps its pick, sometimes thinks again (when = spawn) */
+		if (g_next[id] < 0 || !can_pick(id, g_next[id]) || (!g_whenRound && random_num(1, 100) <= 15))
+			g_next[id] = bot_choose(id);
+		return g_next[id];
+	}
+	switch (g_pick)
+	{
+		case PICK_FORCED:
+		{
+			if (0 <= g_next[id] < g_n)
+				return g_next[id];
+			for (new k = 0; k < g_nOffer; k++)
+				if (fits(id, g_offerOrder[k]))
+					return g_offerOrder[k];
+			return -1;
+		}
+		case PICK_TEAM:
+		{
+			for (new k = 0; k < g_nOffer; k++)
+				if (fits(id, g_offerOrder[k]) && !full(id, g_offerOrder[k]))
+					return g_offerOrder[k];
+			return -1;
+		}
+		case PICK_RANDOM:
+		{
+			if (g_whenRound && g_rolledRound[id] == g_round && 0 <= g_next[id] < g_n && fits(id, g_next[id]))
+				return g_next[id];
+			g_rolledRound[id] = g_round;
+			g_next[id] = random_offered(id);
+			return g_next[id];
+		}
+	}
+	/* the menu: the player's pick, when it still fits */
+	if (0 <= g_next[id] < g_n && (fits(id, g_next[id]) || !g_offer[g_next[id]]))
+		return g_next[id];
+	return -1;
+}
+
+/* ======================================================================================== */
+/* ---- applying ---- */
+
+public ham_spawn_post(id)
+{
+	if (!is_user_alive(id))
+		return HAM_IGNORED;
+	lsab_reset(id);
+	g_spawnAt[id] = get_gametime();
+	g_lowFired[id] = false;
+	remove_task(TASK_APPLY + id);
+	/* after the mode's own spawn code */
+	set_task(0.2, "task_apply", TASK_APPLY + id);
+	return HAM_IGNORED;
+}
+
+public task_apply(task)
+{
+	new id = task - TASK_APPLY;
+	if (!is_user_alive(id))
+		return;
+	new c = decide(id);
+	if (c >= 0)
+		apply_class(id, c);
+	else
+		clear_class(id);
+	/* the menu for humans, per when */
+	if (g_pick == PICK_MENU && g_nOffer && !is_user_bot(id))
+	{
+		if (!g_whenRound || g_menuRound[id] != g_round)
+		{
+			g_menuRound[id] = g_round;
+			show_class_menu(id);
+		}
+	}
+}
+
+stock clear_class(id)
+{
+	if (g_cls[id] < 0)
+		return;
+	g_cls[id] = -1;
+	if (is_user_connected(id))
+	{
+		cs_reset_user_model(id);
+		set_pev(id, pev_gravity, 1.0);
+		if (is_user_alive(id))
+			ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
+	}
+	g_hudText[id][0] = 0;
+}
+
+/* stock weapon's spare ammo, full */
+stock const MAXBP[] = { 0, 52, 0, 90, 1, 32, 1, 100, 90, 1, 120, 100, 100, 90, 90, 90, 100, 120, 30, 120, 200, 32, 90, 120, 90, 2, 35, 90, 90, 0, 100 };
+
+stock give_one(id, const w[])
+{
+	new name[40], custom[32];
+	if (equal(w, "lsw:", 4))
+		copy(custom, charsmax(custom), w[4]);
+	else
+	{
+		formatex(name, charsmax(name), "weapon_%s", w);
+		new csw = get_weaponid(name);
+		if (csw > 0)
+		{
+			if (user_has_weapon(id, csw) && csw != CSW_HEGRENADE)
+				return 1;
+			new ent = give_item(id, name);
+			if (ent > 0 && csw < sizeof MAXBP && MAXBP[csw] > 1)
+				cs_set_user_bpammo(id, csw, MAXBP[csw]);
+			return ent > 0;
+		}
+		if (equal(w, "item_", 5))
+			return give_item(id, w) > 0;
+		copy(custom, charsmax(custom), w);
+	}
+	if (callfunc_begin("api_give", "gm_customweapons.amxx") != 1)
+		return 0;
+	callfunc_push_int(id);
+	callfunc_push_str(custom, false);
+	new r = callfunc_end();
+	if (r < 0)
+		log_amx("[classes] no weapon %s (stock or custom) to give", w);
+	return r > 0;
+}
+
+stock give_weapons(id, c)
+{
+	if (g_cStrip[c])
+	{
+		new bool:c4 = user_has_weapon(id, CSW_C4) != 0;
+		strip_user_weapons(id);
+		give_item(id, "weapon_knife");
+		if (c4)
+		{
+			give_item(id, "weapon_c4");
+			cs_set_user_plant(id, 1, 1);
+		}
+	}
+	new rest[160], w[32], first[32];
+	copy(rest, charsmax(rest), g_cWeapons[c]);
+	while (rest[0])
+	{
+		argbreak(rest, w, charsmax(w), rest, charsmax(rest));
+		if (!w[0])
+			break;
+		if (give_one(id, w) && !first[0] && !equal(w, "knife") && !equal(w, "lsw:", 4))
+			copy(first, charsmax(first), w);
+	}
+	if (first[0] && !is_user_bot(id))
+	{
+		new cmd[40];
+		formatex(cmd, charsmax(cmd), "weapon_%s", first);
+		engclient_cmd(id, cmd);
+	}
+}
+
+stock apply_class(id, c)
+{
+	if (!is_user_alive(id) || !(0 <= c < g_n))
+		return 0;
+	new was = g_cls[id];
+	lsab_reset(id);
+	g_cls[id] = c;
+	g_next[id] = c;
+	/* model */
+	new team = get_user_team(id), m = g_cModel[c][team == 1 ? 1 : (team == 2 ? 2 : 0)][0] ? (team == 1 ? 1 : 2) : 0;
+	if (g_cModel[c][m][0])
+		cs_set_user_model(id, g_cModel[c][m]);
+	else if (was >= 0)
+		cs_reset_user_model(id);
+	/* stats */
+	set_pev(id, pev_max_health, float(g_cHealth[c]));
+	set_user_health(id, g_cHealth[c]);
+	if (g_cArmor[c] > 0)
+		cs_set_user_armor(id, g_cArmor[c], g_cHelmet[c] ? CS_ARMOR_VESTHELM : CS_ARMOR_KEVLAR);
+	set_pev(id, pev_gravity, g_cGrav[c]);
+	give_weapons(id, c);
+	ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
+	/* abilities: ready now, no uses yet; a flashlight or spray key keeps that off */
+	for (new s = 0; s < LSC_SLOTS; s++)
+	{
+		g_ready[id][s] = 0.0;
+		g_used[id][s] = 0;
+		g_lastUse[id][s] = 0.0;
+		g_botWant[id][s] = 0.0;
+		if (g_abN[ABI(c, s)] && g_abKey[ABI(c, s)] == LSC_KEY_FLASHLIGHT)
+			set_pev(id, pev_effects, pev(id, pev_effects) & ~EF_DIMLIGHT);
+	}
+	g_lowFired[id] = false;
+	g_timerNext[id] = get_gametime() + g_cTimer[c];
+	g_hudText[id][0] = 0;
+	g_hudNext[id] = 0.0;
+	/* passives on */
+	for (new s = 0; s < LSC_SLOTS; s++)
+		if (g_abN[ABI(c, s)] && g_abKey[ABI(c, s)] == LSC_KEY_PASSIVE)
+			run_ability(id, s, true);
+	fire_trigger(id, LSC_TR_SPAWN, 0, 0.0);
+	if (g_cSndPick[c][0] && was != c && !is_user_bot(id))
+		client_cmd(id, "spk ^"%s^"", g_cSndPick[c]);
+	if (debug_on())
+	{
+		new Float:mx, Float:gr;
+		pev(id, pev_maxspeed, mx);
+		pev(id, pev_gravity, gr);
+		log_amx("[classes] applied %s to %d: health %d armor %d gravity %.2f maxspeed %.1f jump %.2f knockback %.2f weapons ^"%s^"",
+			g_cName[c], id, get_user_health(id), get_user_armor(id), gr, mx, g_cJump[c], g_cKnock[c], g_cWeapons[c]);
+	}
+	new r;
+	ExecuteForward(g_fwChosen, r, id, c);
+	return 1;
+}
+
+/* ======================================================================================== */
+/* ---- speed, jump, knockback, damage ---- */
+
+public ham_resetspeed_post(id)
+{
+	if (!is_user_alive(id))
+		return HAM_IGNORED;
+	new Float:m;
+	pev(id, pev_maxspeed, m);
+	new Float:s = m;
+	new c = g_cls[id];
+	/* (freeze time's 1.0 stays) */
+	if (c >= 0 && m > 1.0)
+		s *= g_cSpeed[c];
+	s = lsab_speed(id, s);
+	if (s != m)
+		set_pev(id, pev_maxspeed, s);
+	return HAM_IGNORED;
+}
+
+/* a jump from the ground: the height the class asks (sqrt(jump) times the stock 268 u/s) */
+public fm_postthink_post(id)
+{
+	if (!(1 <= id <= MaxClients) || !is_user_alive(id))
+		return FMRES_IGNORED;
+	new bool:ground = (pev(id, pev_flags) & FL_ONGROUND) != 0;
+	new c = g_cls[id];
+	if (c >= 0 && g_wasGround[id] && !ground && g_cJump[c] != 1.0 && (pev(id, pev_button) & IN_JUMP) && pev(id, pev_movetype) == MOVETYPE_WALK)
+	{
+		new Float:v[3];
+		pev(id, pev_velocity, v);
+		if (v[2] > 150.0)
+		{
+			v[2] *= floatsqroot(g_cJump[c]);
+			set_pev(id, pev_velocity, v);
+			if (debug_on())
+				log_amx("[classes] jump %d: up %.0f", id, v[2]);
+		}
+	}
+	g_wasGround[id] = ground;
+	return FMRES_IGNORED;
+}
+
+/* damage: power-ups and shields an ability started, and the velocity before (knockback) */
+public ham_takedamage(victim, inflictor, attacker, Float:damage, bits)
+{
+	if (!(1 <= victim <= MaxClients))
+		return HAM_IGNORED;
+	pev(victim, pev_velocity, g_kbVel[victim]);
+	new Float:d = damage;
+	if (1 <= attacker <= MaxClients && attacker != victim)
+		d *= lsab_power_now(attacker);
+	if (pev_valid(inflictor))
+	{
+		new Float:from[3];
+		pev(1 <= attacker <= MaxClients ? attacker : inflictor, pev_origin, from);
+		d = lsab_shielded(victim, d, from);
+	}
+	if (d != damage)
+	{
+		SetHamParamFloat(4, d);
+		return HAM_HANDLED;
+	}
+	return HAM_IGNORED;
+}
+
+public ham_takedamage_post(victim, inflictor, attacker, Float:damage, bits)
+{
+	if (!(1 <= victim <= MaxClients) || !is_user_connected(victim))
+		return HAM_IGNORED;
+	new c = g_cls[victim];
+	if (c >= 0 && is_user_alive(victim) && g_cKnock[c] != 1.0)
+	{
+		new Float:v[3];
+		pev(victim, pev_velocity, v);
+		for (new k = 0; k < 3; k++)
+			v[k] = g_kbVel[victim][k] + (v[k] - g_kbVel[victim][k]) * g_cKnock[c];
+		set_pev(victim, pev_velocity, v);
+	}
+	if (g_trDepth > 0 || damage <= 0.0)
+		return HAM_IGNORED;
+	if (c >= 0 && is_user_alive(victim))
+	{
+		fire_trigger(victim, LSC_TR_HURT, (1 <= attacker <= MaxClients) ? attacker : 0, damage);
+		if (!g_lowFired[victim] && get_user_health(victim) < g_cLow[c])
+		{
+			g_lowFired[victim] = true;
+			fire_trigger(victim, LSC_TR_LOW, 0, damage);
+		}
+	}
+	if (1 <= attacker <= MaxClients && attacker != victim && is_user_alive(attacker) && g_cls[attacker] >= 0)
+		fire_trigger(attacker, LSC_TR_HIT, victim, damage);
+	return HAM_IGNORED;
+}
+
+public ham_killed_post(victim, killer, gib)
+{
+	if (!(1 <= victim <= MaxClients))
+		return HAM_IGNORED;
+	new Float:now = get_gametime();
+	/* an ability's kill: the chat names it and the class */
+	if (1 <= killer <= MaxClients && killer != victim && g_hurtBy[victim] == killer && now - g_hurtAt[victim] < 0.3
+		&& g_cls[killer] >= 0 && 0 <= g_hurtSlot[victim] < LSC_SLOTS)
+	{
+		new kn[32], vn[32];
+		get_user_name(killer, kn, charsmax(kn));
+		get_user_name(victim, vn, charsmax(vn));
+		client_print(0, print_chat, "%L", LANG_PLAYER, "LSC_ABILITY_KILL", kn, g_cDisp[g_cls[killer]], vn, g_abName[ABI(g_cls[killer], g_hurtSlot[victim])]);
+	}
+	g_hurtAt[victim] = 0.0;
+	if (g_cls[victim] >= 0)
+		fire_trigger(victim, LSC_TR_DEATH, (1 <= killer <= MaxClients) ? killer : 0, 0.0);
+	if (1 <= killer <= MaxClients && killer != victim && is_user_alive(killer) && g_cls[killer] >= 0)
+		fire_trigger(killer, LSC_TR_KILL, victim, 0.0);
+	lsab_reset(victim);
+	return HAM_IGNORED;
+}
+
+/* (ls_abilities: a behavior's damage is about to land: the kill may be an ability's) */
+stock lsab_host_hurt(victim, by, kind)
+{
+	#pragma unused kind
+	if (!(1 <= victim <= MaxClients))
+		return;
+	g_hurtBy[victim] = by;
+	g_hurtAt[victim] = get_gametime();
+	g_hurtSlot[victim] = g_curSlot;
+}
+
+/* ======================================================================================== */
+/* ---- allowed and forbidden weapons ---- */
+
+stock stock_category(csw, out[], len)
+{
+	out[0] = 0;
+	if ((1 << csw) & CSW_ALL_PISTOLS)
+		copy(out, len, "pistol");
+	else if ((1 << csw) & CSW_ALL_SMGS)
+		copy(out, len, "smg");
+	else if ((1 << csw) & CSW_ALL_SHOTGUNS)
+		copy(out, len, "shotgun");
+	else if ((1 << csw) & CSW_ALL_SNIPERRIFLES)
+		copy(out, len, "sniper");
+	else if ((1 << csw) & CSW_ALL_RIFLES)
+		copy(out, len, "rifle");
+	else if ((1 << csw) & CSW_ALL_MACHINEGUNS)
+		copy(out, len, "mg");
+	else if ((1 << csw) & CSW_ALL_GRENADES)
+		copy(out, len, "grenade");
+}
+
+/* may class c hold this (a name like awp or lsw:plasma, its class word)? */
+stock bool:allowed(c, const word[], const cat[])
+{
+	if (equal(word, "knife") || equal(word, "c4") || !word[0])
+		return true;
+	if (in_list(g_cForbid[c], word) || in_list(g_cForbid[c], cat))
+		return false;
+	if (!g_cAllow[c][0])
+		return true;
+	return in_list(g_cAllow[c], word) || in_list(g_cAllow[c], cat);
+}
+
+/* a weapon entity's name and class word (custom: lsw:<name> and its class) */
+stock weapon_words(ent, word[], wlen, cat[], clen)
+{
+	word[0] = 0;
+	cat[0] = 0;
+	if (!pev_valid(ent))
+		return;
+	new imp = pev(ent, pev_impulse);
+	if (imp >= LSW_IMPULSE && imp < LSW_IMPULSE + 64 && callfunc_begin("api_weapon", "gm_customweapons.amxx") == 1)
+	{
+		new name[32], disp[48], info[5];
+		callfunc_push_int(imp - LSW_IMPULSE);
+		callfunc_push_array(name, sizeof name, true);
+		callfunc_push_array(disp, sizeof disp, true);
+		callfunc_push_array(info, sizeof info, true);
+		if (callfunc_end())
+		{
+			static const CL[][] = { "pistol", "smg", "shotgun", "rifle", "sniper", "mg" };
+			formatex(word, wlen, "lsw:%s", name);
+			copy(cat, clen, CL[clamp(info[3], 0, 5)]);
+			return;
+		}
+	}
+	new csw = get_pdata_int(ent, m_iId, XO_WEAPON);
+	if (csw <= 0 || csw > 30)
+		return;
+	new n[32];
+	get_weaponname(csw, n, charsmax(n));
+	copy(word, wlen, n[7]);
+	stock_category(csw, cat, clen);
+}
+
+stock say_center(id, const key[], const a[] = "", const b[] = "")
+{
+	if (is_user_bot(id))
+		return;
+	new Float:now = get_gametime();
+	if (now - g_saidAt[id] < 1.0)
+		return;
+	g_saidAt[id] = now;
+	client_print(id, print_center, "%L", id, key, a, b);
+}
+
+/* a weapon on the floor: a class that may not hold it leaves it there */
+public ham_touch_box(box, id)
+{
+	if (!(1 <= id <= MaxClients) || !is_user_alive(id) || g_cls[id] < 0)
+		return HAM_IGNORED;
+	new c = g_cls[id];
+	if (!g_cAllow[c][0] && !g_cForbid[c][0])
+		return HAM_IGNORED;
+	new word[40], cat[16];
+	new cls[16];
+	pev(box, pev_classname, cls, charsmax(cls));
+	if (equal(cls, "weaponbox"))
+	{
+		for (new i = 0; i < 6; i++)
+		{
+			new it = get_pdata_cbase(box, m_rgpPlayerItems_Box + i, XO_WEAPON);
+			if (it <= 0 || !pev_valid(it))
+				continue;
+			weapon_words(it, word, charsmax(word), cat, charsmax(cat));
+			if (word[0])
+				break;
+		}
+	}
+	else
+	{
+		/* an armoury: its model names it (models/w_<name>.mdl) */
+		new m[64];
+		pev(box, pev_model, m, charsmax(m));
+		new at = contain(m, "w_");
+		if (at >= 0)
+		{
+			copy(word, charsmax(word), m[at + 2]);
+			new dot = contain(word, ".");
+			if (dot > 0)
+				word[dot] = 0;
+			new n[32];
+			formatex(n, charsmax(n), "weapon_%s", word);
+			new csw = get_weaponid(n);
+			if (csw > 0)
+				stock_category(csw, cat, charsmax(cat));
+		}
+	}
+	if (!word[0] || allowed(c, word, cat))
+		return HAM_IGNORED;
+	say_center(id, "LSC_FORBIDDEN", g_cDisp[c], word);
+	if (debug_on())
+		log_amx("[classes] %d (%s) may not pick up %s (%s)", id, g_cName[c], word, cat);
+	return HAM_SUPERCEDE;
+}
+
+/* buying a stock weapon */
+public CS_OnBuyAttempt(id, item)
+{
+	if (!(1 <= id <= MaxClients) || g_cls[id] < 0 || item <= 0 || item > 30)
+		return PLUGIN_CONTINUE;
+	new c = g_cls[id], n[32], cat[16];
+	if (!g_cAllow[c][0] && !g_cForbid[c][0])
+		return PLUGIN_CONTINUE;
+	get_weaponname(item, n, charsmax(n));
+	if (!n[0])
+		return PLUGIN_CONTINUE;
+	stock_category(item, cat, charsmax(cat));
+	if (allowed(c, n[7], cat))
+		return PLUGIN_CONTINUE;
+	say_center(id, "LSC_FORBIDDEN", g_cDisp[c], n[7]);
+	if (debug_on())
+		log_amx("[classes] %d (%s) may not buy %s", id, g_cName[c], n[7]);
+	return PLUGIN_HANDLED;
+}
+
+/* buying a custom weapon (gm_customweapons' forward) */
+public lsw_on_buy(id, w, price)
+{
+	if (!(1 <= id <= MaxClients) || g_cls[id] < 0)
+		return PLUGIN_CONTINUE;
+	new c = g_cls[id];
+	if (!g_cAllow[c][0] && !g_cForbid[c][0])
+		return PLUGIN_CONTINUE;
+	if (callfunc_begin("api_weapon", "gm_customweapons.amxx") != 1)
+		return PLUGIN_CONTINUE;
+	new name[32], disp[48], info[5];
+	callfunc_push_int(w);
+	callfunc_push_array(name, sizeof name, true);
+	callfunc_push_array(disp, sizeof disp, true);
+	callfunc_push_array(info, sizeof info, true);
+	if (!callfunc_end())
+		return PLUGIN_CONTINUE;
+	static const CL[][] = { "pistol", "smg", "shotgun", "rifle", "sniper", "mg" };
+	new word[40];
+	formatex(word, charsmax(word), "lsw:%s", name);
+	if (allowed(c, word, CL[clamp(info[3], 0, 5)]))
+		return PLUGIN_CONTINUE;
+	say_center(id, "LSC_FORBIDDEN", g_cDisp[c], disp);
+	return PLUGIN_HANDLED;
+}
+
+/* ======================================================================================== */
+/* ---- abilities ---- */
+
+stock aim_end(id, Float:out[3], &hit)
+{
+	new Float:src[3], Float:ofs[3], Float:ang[3], Float:dir[3], Float:end[3];
+	pev(id, pev_origin, src);
+	pev(id, pev_view_ofs, ofs);
+	for (new i = 0; i < 3; i++)
+		src[i] += ofs[i];
+	pev(id, pev_v_angle, ang);
+	engfunc(EngFunc_MakeVectors, ang);
+	global_get(glb_v_forward, dir);
+	for (new i = 0; i < 3; i++)
+		end[i] = src[i] + dir[i] * 8192.0;
+	engfunc(EngFunc_TraceLine, src, end, DONT_IGNORE_MONSTERS, id, 0);
+	get_tr2(0, TR_vecEndPos, out);
+	hit = get_tr2(0, TR_pHit);
+	new Float:n[3];
+	get_tr2(0, TR_vecPlaneNormal, n);
+	for (new i = 0; i < 3; i++)
+		out[i] += n[i] * 8.0;
+}
+
+/* damage falling off over a radius, from the owner's ability */
+stock area_damage(id, const Float:at[3], Float:r, Float:most)
+{
+	r = floatmax(r, 16.0);
+	new e = -1, n = 0;
+	while ((e = engfunc(EngFunc_FindEntityInSphere, e, at, r)) > 0)
+	{
+		if (!pev_valid(e) || pev(e, pev_takedamage) == DAMAGE_NO || e == id)
+			continue;
+		new Float:o[3];
+		pev(e, pev_origin, o);
+		new Float:d = most * (1.0 - floatmin(get_distance_f(o, at) / r, 1.0));
+		if (d >= 1.0 && lsab_deal(e, id, d, DMG_BLAST, 2))
+			n++;
+	}
+	return n;
+}
+
+/* one behavior with a player as its owner (abilities and passive triggers) */
+stock run_ab(const ab[LsAb], owner, target, const Float:pos[3], Float:dmg)
+{
+	new who = ab[LSAB_FLAG] ? owner : target;
+	new bool:whoOk = 1 <= who <= MaxClients && is_user_alive(who);
+	/* (a heal or armor with nobody aimed at: the owner) */
+	if (!whoOk && !ab[LSAB_FLAG] && (ab[LSAB_KIND] == LSAB_HEAL || ab[LSAB_KIND] == LSAB_ARMOR))
+	{
+		who = owner;
+		whoOk = is_user_alive(owner) != 0;
+	}
+	new bool:tOk = 1 <= target <= MaxClients && is_user_alive(target);
+	new Float:o[3];
+	pev(owner, pev_origin, o);
+	switch (ab[LSAB_KIND])
+	{
+		case LSAB_TELEPORT:
+		{
+			if (!lsab_teleport(owner, pos, ab[LSAB_FLAG]))
+			{
+				say_center(owner, "LSC_NO_ROOM");
+				return 0;
+			}
+			return 1;
+		}
+		case LSAB_KNOCKBACK:
+			return tOk ? lsab_push(target, o, ab[LSAB_A], ab[LSAB_B]) : 0;
+		case LSAB_BOOST:
+		{
+			new Float:under[3];
+			under = o;
+			under[2] -= 36.0;
+			return lsab_push(owner, under, ab[LSAB_A], ab[LSAB_B]);
+		}
+		case LSAB_PULL:
+		{
+			if (ab[LSAB_FLAG])
+				return lsab_pull_to(owner, pos, ab[LSAB_A]);
+			return tOk ? lsab_pull_to(target, o, ab[LSAB_A]) : 0;
+		}
+		case LSAB_GRAPPLE:
+			return lsab_grapple(owner, pos, ab[LSAB_A], ab[LSAB_B]);
+		case LSAB_RELEASE:
+		{
+			lsab_release(owner);
+			return 1;
+		}
+		case LSAB_FREEZE:
+			return whoOk ? lsab_freeze(who, ab[LSAB_A]) : 0;
+		case LSAB_SLOW:
+			return whoOk ? lsab_slow(who, ab[LSAB_B], ab[LSAB_A] > 0.0 && ab[LSAB_A] < 1.0 ? ab[LSAB_A] : 0.5) : 0;
+		case LSAB_BURN:
+			return whoOk ? lsab_dot(who, owner, 0, ab[LSAB_A], ab[LSAB_B]) : 0;
+		case LSAB_POISON:
+			return whoOk ? lsab_dot(who, owner, 1, ab[LSAB_A], ab[LSAB_B]) : 0;
+		case LSAB_HEAL:
+		{
+			if (!whoOk)
+				return 0;
+			if (ab[LSAB_B] > 0.0)
+				return lsab_dot(who, owner, 2, ab[LSAB_A], ab[LSAB_B]);
+			new Float:most;
+			pev(who, pev_max_health, most);
+			return lsab_heal(who, ab[LSAB_A], ab[LSAB_C] != 100.0 ? ab[LSAB_C] : floatmax(most, 100.0));
+		}
+		case LSAB_LIFESTEAL:
+		{
+			new Float:most;
+			pev(owner, pev_max_health, most);
+			return dmg > 0.0 ? lsab_heal(owner, dmg * floatclamp(ab[LSAB_A], 0.0, 2.0), floatmax(most, 100.0)) : 0;
+		}
+		case LSAB_GRAVITY:
+			return whoOk ? lsab_gravity(who, ab[LSAB_A], ab[LSAB_B]) : 0;
+		case LSAB_SHIELD:
+			return lsab_shield(owner, ab[LSAB_A], ab[LSAB_B], ab[LSAB_C] > 0.0);
+		case LSAB_CREATURE:
+		{
+			if (!get_cvar_pointer("ls_creature_ver") || !ab[LSAB_WORD][0])
+				return 0;
+			new count = clamp(floatround(ab[LSAB_B]), 1, 4), made = 0;
+			for (new i = 0; i < count; i++)
+			{
+				if (global_get(glb_maxEntities) - engfunc(EngFunc_NumberOfEntities) < 64)
+				{
+					log_amx("[classes] creature refused: the server is near its entity limit");
+					break;
+				}
+				new e = create_entity("ls_creature");
+				if (e <= 0)
+					break;
+				DispatchKeyValue(e, "type", ab[LSAB_WORD]);
+				new Float:p[3];
+				p[0] = pos[0] + float(i % 2) * 40.0 - 20.0 * float(count > 1);
+				p[1] = pos[1] + float(i / 2) * 40.0;
+				p[2] = pos[2] + 16.0;
+				entity_set_origin(e, p);
+				DispatchSpawn(e);
+				if (is_valid_ent(e) && !(entity_get_int(e, EV_INT_flags) & FL_KILLME))
+					made++;
+			}
+			return made;
+		}
+		case LSAB_MARK:
+			return whoOk ? lsab_mark(who, ab[LSAB_A], ab[LSAB_COLOR]) : 0;
+		case LSAB_DAMAGE:
+		{
+			if (ab[LSAB_B] > 0.0)
+				return area_damage(owner, pos, ab[LSAB_B], ab[LSAB_A]);
+			return tOk ? lsab_deal(target, owner, ab[LSAB_A], DMG_GENERIC, 2) : 0;
+		}
+		case LSAB_EXPLODE:
+		{
+			lsfx_burst_one(LSFX_EXPLOSION, pos, 255, 160, 60, clamp(floatround(ab[LSAB_A] / 10.0), 5, 40), 10);
+			return area_damage(owner, pos, ab[LSAB_A], ab[LSAB_B]) + 1;
+		}
+		case LSAB_DASH:
+			return lsab_dash(owner, ab[LSAB_A], ab[LSAB_B]);
+		case LSAB_JETPACK:
+			return lsab_jetpack(owner, ab[LSAB_A], ab[LSAB_B]);
+		case LSAB_SPEED:
+			return whoOk ? lsab_speedup(who, ab[LSAB_B], ab[LSAB_A], 0) : 0;
+		case LSAB_INVISIBLE:
+			return whoOk ? lsab_invisible(who, ab[LSAB_A], floatround(ab[LSAB_B]), 0) : 0;
+		case LSAB_POWER:
+			return whoOk ? lsab_power(who, ab[LSAB_B], ab[LSAB_A], 0) : 0;
+		case LSAB_ARMOR:
+			return whoOk ? lsab_armor(who, ab[LSAB_A], ab[LSAB_C]) : 0;
+		case LSAB_AMMO:
+		{
+			if (!whoOk)
+				return 0;
+			new csw = get_user_weapon(who);
+			if (csw <= 0 || csw >= sizeof MAXBP || MAXBP[csw] <= 1)
+				return 0;
+			new have = cs_get_user_bpammo(who, csw);
+			if (have >= MAXBP[csw])
+				return 0;
+			cs_set_user_bpammo(who, csw, min(have + 30 * clamp(floatround(ab[LSAB_A]), 1, 10), MAXBP[csw]));
+			return 1;
+		}
+		case LSAB_DOUBLEJUMP:
+			return lsab_double_jump(owner, floatround(ab[LSAB_A]), ab[LSAB_B], ab[LSAB_C]);
+		case LSAB_WALLCLIMB:
+			return lsab_wall_climb(owner, ab[LSAB_A], ab[LSAB_B]);
+		case LSAB_AURA:
+			return lsab_aura(owner, ab[LSAB_A], ab[LSAB_C], ab[LSAB_B], ab[LSAB_FLAG]);
+		case LSAB_SCREAM:
+			return lsab_scream(owner, ab[LSAB_A], ab[LSAB_C], ab[LSAB_B]);
+	}
+	/* (weapon-only behaviors: projectiles, zoom, charge, mode, steal ammo) */
+	return 0;
+}
+
+stock run_list(const list[][LsAb], n, owner, target, const Float:pos[3], Float:dmg)
+{
+	new ran = 0;
+	for (new k = 0; k < n; k++)
+		ran += run_ab(list[k], owner, target, pos, dmg);
+	return ran;
+}
+
+/* a passive trigger: its behaviors and effects */
+stock fire_trigger(id, t, other, Float:dmg)
+{
+	new c = g_cls[id];
+	if (c < 0)
+		return 0;
+	new i = TRI(c, t);
+	if (!g_trN[i] && !g_trFxN[i])
+		return 0;
+	if (g_trDepth > 2)
+		return 0;
+	g_trDepth++;
+	new Float:o[3], Float:up[3] = { 0.0, 0.0, 1.0 };
+	pev(id, pev_origin, o);
+	new ran = g_trN[i] ? run_list(g_tr[i], g_trN[i], id, other, o, dmg) : 0;
+	if (g_trFxN[i])
+	{
+		lsfx_shot(id);
+		lsfx_play_all(g_trFx[i], g_trFxN[i], o, o, id, id, other, up);
+	}
+	g_trDepth--;
+	if (debug_on())
+		log_amx("[classes] trigger %s of %d (%s): %d behaviors ran", LSC_TR_WORDS[t], id, g_cName[c], ran);
+	return ran;
+}
+
+/* an ability runs (key, command, bot or API): cooldown and uses first. 1 when it ran */
+stock run_ability(id, s, bool:passive = false)
+{
+	if (!is_user_alive(id) || !(0 <= s < LSC_SLOTS))
+		return 0;
+	new c = g_cls[id];
+	if (c < 0)
+		return 0;
+	new i = ABI(c, s);
+	if (!g_abN[i])
+		return 0;
+	new Float:now = get_gametime();
+	if (!passive)
+	{
+		if (g_abKey[i] == LSC_KEY_PASSIVE)
+			return 0;
+		if (g_freeze)
+		{
+			say_center(id, "LSC_FREEZE");
+			return 0;
+		}
+		if (g_abUses[i] && g_used[id][s] >= g_abUses[i])
+		{
+			say_center(id, "LSC_NO_USES", g_abName[i]);
+			if (debug_on())
+				log_amx("[classes] %d %s refused: no uses left (%d of %d)", id, g_abName[i], g_used[id][s], g_abUses[i]);
+			return 0;
+		}
+		if (now < g_ready[id][s])
+		{
+			new secs[8];
+			num_to_str(floatround(g_ready[id][s] - now, floatround_ceil), secs, charsmax(secs));
+			say_center(id, "LSC_NOT_READY", g_abName[i], secs);
+			if (debug_on())
+				log_amx("[classes] %d %s refused: ready in %.1f s", id, g_abName[i], g_ready[id][s] - now);
+			return 0;
+		}
+	}
+	new Float:pos[3], hit;
+	aim_end(id, pos, hit);
+	new target = (1 <= hit <= MaxClients && is_user_alive(hit)) ? hit : 0;
+	g_curSlot = s;
+	new ran = run_list(g_ab[i], g_abN[i], id, target, pos, 0.0);
+	g_curSlot = -1;
+	if (!ran)
+	{
+		if (!passive)
+			say_center(id, "LSC_NOT_NOW", g_abName[i]);
+		if (debug_on())
+			log_amx("[classes] %d %s: nothing to do now (not spent)", id, g_abName[i]);
+		return 0;
+	}
+	if (!passive)
+	{
+		g_ready[id][s] = now + g_abCd[i];
+		g_used[id][s]++;
+		g_lastUse[id][s] = now;
+		g_lastAny[id] = now;
+	}
+	new Float:o[3], Float:up[3] = { 0.0, 0.0, 1.0 };
+	pev(id, pev_origin, o);
+	if (g_abSnd[i][0])
+		emit_sound(id, CHAN_ITEM, g_abSnd[i], VOL_NORM, ATTN_NORM, 0, PITCH_NORM);
+	if (g_abFxN[i])
+	{
+		lsfx_shot(id);
+		lsfx_play_all(g_abFx[i], g_abFxN[i], o, pos, id, id, target, up);
+	}
+	g_hudNext[id] = 0.0;
+	if (debug_on())
+	{
+		new Float:v[3];
+		pev(id, pev_velocity, v);
+		log_amx("[classes] %d used %s (%s, slot %d): %d behaviors, velocity %.0f %.0f %.0f, use %d, ready in %.1f s",
+			id, g_abName[i], g_cName[c], s + 1, ran, v[0], v[1], v[2], g_used[id][s], g_abCd[i]);
+	}
+	new r;
+	ExecuteForward(g_fwAbility, r, id, c, s + 1);
+	return 1;
+}
+
+/* the slot bound to a key, -1 none */
+stock slot_on(id, key)
+{
+	new c = g_cls[id];
+	if (c < 0)
+		return -1;
+	for (new s = 0; s < LSC_SLOTS; s++)
+		if (g_abN[ABI(c, s)] && g_abKey[ABI(c, s)] == key)
+			return s;
+	return -1;
+}
+
+/* the use key means an ability only when it can't mean anything else (gm_customweapons' rule):
+   nothing usable in front, no planted bomb, hostage, ball, mounted gun or vehicle near, not riding */
+stock bool:use_free(id)
+{
+	if (pev(id, pev_aiment) > 0 || pev(id, pev_movetype) == MOVETYPE_FOLLOW)
+		return false;
+	new Float:src[3], Float:ofs[3], Float:ang[3], Float:dir[3], Float:end[3];
+	pev(id, pev_origin, src);
+	pev(id, pev_view_ofs, ofs);
+	for (new i = 0; i < 3; i++)
+		src[i] += ofs[i];
+	pev(id, pev_v_angle, ang);
+	engfunc(EngFunc_MakeVectors, ang);
+	global_get(glb_v_forward, dir);
+	for (new i = 0; i < 3; i++)
+		end[i] = src[i] + dir[i] * 96.0;
+	engfunc(EngFunc_TraceLine, src, end, DONT_IGNORE_MONSTERS, id, 0);
+	new hit = get_tr2(0, TR_pHit);
+	if (hit > 0 && pev_valid(hit))
+		return false;
+	static const NEAR[][] = { "grenade", "hostage_entity", "monster_scientist", "func_tank", "func_tankmortar", "func_vehicle",
+		"func_pushable", "func_button", "func_door", "func_rot_button", "momentary_rot_button", "ls_vehicle", "ls_mounted", "lsg_ball", "sj_ball", "soccerjam", "ball" };
+	new e = -1;
+	while ((e = engfunc(EngFunc_FindEntityInSphere, e, src, 140.0)) > 0)
+	{
+		if (!pev_valid(e) || e == id)
+			continue;
+		new cls[32];
+		pev(e, pev_classname, cls, charsmax(cls));
+		for (new k = 0; k < sizeof NEAR; k++)
+			if (equal(cls, NEAR[k]) || (k >= 13 && containi(cls, NEAR[k]) >= 0) || containi(cls, "vehicle") >= 0 || containi(cls, "mounted") >= 0)
+			{
+				if (k == 0)
+				{
+					new m[32];
+					pev(e, pev_model, m, charsmax(m));
+					if (containi(m, "c4") < 0)
+						continue;
+				}
+				return false;
+			}
+	}
+	return true;
+}
+
+/* the game's keys */
+public fm_cmdstart(id, uc, seed)
+{
+	if (!(1 <= id <= MaxClients))
+		return FMRES_IGNORED;
+	new buttons = get_uc(uc, UC_Buttons), last = g_lsabLastBtn[id];
+	lsab_cmd(id, buttons);
+	if (!is_user_alive(id) || g_cls[id] < 0)
+		return FMRES_IGNORED;
+	new res = FMRES_IGNORED;
+	new imp = get_uc(uc, UC_Impulse);
+	if (imp == 100 || imp == 201)
+	{
+		new s = slot_on(id, imp == 100 ? LSC_KEY_FLASHLIGHT : LSC_KEY_SPRAY);
+		if (s >= 0)
+		{
+			set_uc(uc, UC_Impulse, 0);
+			run_ability(id, s);
+			res = FMRES_HANDLED;
+		}
+	}
+	/* jump in the air */
+	if ((buttons & IN_JUMP) && !(last & IN_JUMP) && !(pev(id, pev_flags) & FL_ONGROUND) && pev(id, pev_movetype) == MOVETYPE_WALK)
+	{
+		new s = slot_on(id, LSC_KEY_JUMP_AIR);
+		if (s >= 0)
+			run_ability(id, s);
+	}
+	/* hold use 0.4 s */
+	if (buttons & IN_USE)
+	{
+		new Float:now = get_gametime();
+		if (!g_useHeld[id])
+		{
+			g_useHeld[id] = true;
+			g_useAt[id] = now;
+			g_useDone[id] = false;
+		}
+		else if (!g_useDone[id] && now - g_useAt[id] >= 0.4)
+		{
+			g_useDone[id] = true;
+			new s = slot_on(id, LSC_KEY_USE_HOLD);
+			if (s >= 0 && use_free(id))
+				run_ability(id, s);
+		}
+	}
+	else
+		g_useHeld[id] = false;
+	return res;
+}
+
+public cmd_nightvision(id)
+{
+	if (!is_user_alive(id))
+		return PLUGIN_CONTINUE;
+	new s = slot_on(id, LSC_KEY_NIGHTVISION);
+	if (s < 0)
+		return PLUGIN_CONTINUE;
+	run_ability(id, s);
+	return PLUGIN_HANDLED;
+}
+
+public cmd_ability(id)
+{
+	new arg[8];
+	read_argv(1, arg, charsmax(arg));
+	new s = str_to_num(arg) - 1;
+	if (0 <= s < LSC_SLOTS)
+		run_ability(id, s);
+	return PLUGIN_HANDLED;
+}
+
+public cmd_say(id)
+{
+	new text[64];
+	read_args(text, charsmax(text));
+	remove_quotes(text);
+	trim(text);
+	if (equali(text, "/ability ", 9) || equali(text, "!ability ", 9))
+	{
+		new s = str_to_num(text[9]) - 1;
+		if (0 <= s < LSC_SLOTS)
+			run_ability(id, s);
+		return PLUGIN_HANDLED;
+	}
+	return PLUGIN_CONTINUE;
+}
+
+/* ======================================================================================== */
+/* ---- the menu ---- */
+
+stock key_label(id, key, out[], len)
+{
+	static const KEYS[LSC_KEYS][] = { "LSC_KEY_FLASHLIGHT", "LSC_KEY_NIGHTVISION", "LSC_KEY_SPRAY", "LSC_KEY_USE_HOLD", "LSC_KEY_JUMP_AIR", "LSC_KEY_PASSIVE" };
+	formatex(out, len, "%L", id, KEYS[clamp(key, 0, LSC_KEYS - 1)]);
+}
+
+stock class_line(id, c, out[], len)
+{
+	new n = formatex(out, len, "%L", id, "LSC_MENU_STATS", g_cHealth[c], g_cSpeed[c], g_cJump[c]);
+	for (new s = 0; s < LSC_SLOTS; s++)
+	{
+		new i = ABI(c, s);
+		if (!g_abN[i])
+			continue;
+		new k[24];
+		key_label(id, g_abKey[i], k, charsmax(k));
+		n += formatex(out[n], len - n, "%s%s (%s)", s ? ", " : " | ", g_abName[i], k);
+	}
+}
+
+public cmd_menu(id)
+{
+	show_class_menu(id);
+	return PLUGIN_HANDLED;
+}
+
+stock show_class_menu(id)
+{
+	if (!is_user_connected(id) || is_user_bot(id))
+		return;
+	if (!g_nOffer)
+	{
+		client_print(id, print_chat, "%L", id, "LSC_NONE_HERE");
+		return;
+	}
+	if (g_pick != PICK_MENU)
+	{
+		client_print(id, print_chat, "%L", id, "LSC_NOT_PICKED");
+		return;
+	}
+	new title[64];
+	formatex(title, charsmax(title), "%L", id, "LSC_MENU_TITLE");
+	new menu = menu_create(title, "menu_handler");
+	for (new k = 0; k < g_nOffer; k++)
+	{
+		new c = g_offerOrder[k], item[220], line[160], info[4];
+		class_line(id, c, line, charsmax(line));
+		if (g_cDesc[c][0])
+			formatex(item, charsmax(item), "%s%s \d- %s^n   \d%s", g_cDisp[c], c == g_cls[id] ? " \y*" : "", g_cDesc[c], line);
+		else
+			formatex(item, charsmax(item), "%s%s^n   \d%s", g_cDisp[c], c == g_cls[id] ? " \y*" : "", line);
+		num_to_str(c, info, charsmax(info));
+		menu_additem(menu, item, info, 0, g_menuCb);
+	}
+	menu_setprop(menu, MPROP_PERPAGE, 5);
+	menu_display(id, menu, 0);
+}
+
+public menu_item_cb(id, menu, item)
+{
+	new info[4], acc, cb;
+	menu_item_getinfo(menu, item, acc, info, charsmax(info), _, _, cb);
+	new c = str_to_num(info);
+	return (fits(id, c) && (!full(id, c) || g_cls[id] == c)) ? ITEM_ENABLED : ITEM_DISABLED;
+}
+
+public menu_handler(id, menu, item)
+{
+	if (item < 0)
+	{
+		menu_destroy(menu);
+		return PLUGIN_HANDLED;
+	}
+	new info[4], acc, cb;
+	menu_item_getinfo(menu, item, acc, info, charsmax(info), _, _, cb);
+	menu_destroy(menu);
+	new c = str_to_num(info);
+	if (!(0 <= c < g_n))
+		return PLUGIN_HANDLED;
+	if (!fits(id, c))
+	{
+		client_print(id, print_center, "%L", id, "LSC_OTHER_TEAM", g_cDisp[c]);
+		return PLUGIN_HANDLED;
+	}
+	if (full(id, c) && g_cls[id] != c)
+	{
+		client_print(id, print_center, "%L", id, "LSC_FULL", g_cDisp[c], g_cLimit[c]);
+		return PLUGIN_HANDLED;
+	}
+	g_next[id] = c;
+	/* now: their first pick this life, or change = now, within 10 s of spawning */
+	if (is_user_alive(id) && (g_cls[id] < 0 || g_changeNow) && get_gametime() - g_spawnAt[id] <= 10.0)
+	{
+		if (g_cls[id] != c)
+			apply_class(id, c);
+		client_print(id, print_center, "%L", id, "LSC_NOW", g_cDisp[c]);
+	}
+	else
+		client_print(id, print_center, "%L", id, "LSC_PICKED", g_cDisp[c]);
+	return PLUGIN_HANDLED;
+}
+
+/* ======================================================================================== */
+/* ---- the HUD line, bots, timers: every frame ---- */
+
+stock hud_line(id, out[], len)
+{
+	new c = g_cls[id], n = 0;
+	out[0] = 0;
+	if (c < 0)
+		return;
+	new Float:now = get_gametime();
+	for (new s = 0; s < LSC_SLOTS; s++)
+	{
+		new i = ABI(c, s);
+		if (!g_abN[i] || g_abKey[i] == LSC_KEY_PASSIVE)
+			continue;
+		new k[24], st[24];
+		key_label(id, g_abKey[i], k, charsmax(k));
+		if (g_abUses[i] && g_used[id][s] >= g_abUses[i])
+			formatex(st, charsmax(st), "%L", id, "LSC_HUD_NONE_LEFT");
+		else if (now < g_ready[id][s])
+			formatex(st, charsmax(st), "%ds", floatround(g_ready[id][s] - now, floatround_ceil));
+		else
+			formatex(st, charsmax(st), "%L", id, "LSC_HUD_READY");
+		n += formatex(out[n], len - n, "%s%s [%s] %s", n ? "    " : "", g_abName[i], k, st);
+		if (g_abUses[i] && g_used[id][s] < g_abUses[i])
+			n += formatex(out[n], len - n, " (%d)", g_abUses[i] - g_used[id][s]);
+	}
+}
+
+stock show_hud(id, Float:now)
+{
+	new line[160];
+	hud_line(id, line, charsmax(line));
+	if (equal(line, g_hudText[id]) && now < g_hudAgain[id])
+		return;
+	if (!equal(line, g_hudText[id]) && debug_on())
+		log_amx("[classes] hud %d: %s", id, line[0] ? line : "(none)");
+	copy(g_hudText[id], charsmax(g_hudText[]), line);
+	g_hudAgain[id] = now + 10.0;
+	if (is_user_bot(id))
+		return;
+	set_hudmessage(255, 200, 80, -1.0, 0.86, 0, 0.0, 12.0, 0.0, 0.2, -1);
+	ShowSyncHudMsg(id, g_hudSync, "%s", line);
+}
+
+public server_frame()
+{
+	lsab_think();
+	new Float:now = get_gametime();
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!is_user_alive(id) || g_cls[id] < 0)
+			continue;
+		new c = g_cls[id];
+		if (now >= g_hudNext[id])
+		{
+			g_hudNext[id] = now + 0.25;
+			show_hud(id, now);
+		}
+		if (g_trN[TRI(c, LSC_TR_TIMER)] && now >= g_timerNext[id])
+		{
+			g_timerNext[id] = now + g_cTimer[c];
+			fire_trigger(id, LSC_TR_TIMER, 0, 0.0);
+		}
+		/* low health crossed back up: it may fire again */
+		if (g_lowFired[id] && get_user_health(id) >= g_cLow[c])
+			g_lowFired[id] = false;
+		if (is_user_bot(id) && now >= g_botNext[id])
+		{
+			g_botNext[id] = now + 0.2;
+			bot_abilities(id, c, now);
+		}
+	}
+}
+
+public ev_new_round()
+{
+	g_round++;
+	g_freeze = get_cvar_num("mp_freezetime") > 0;
+}
+
+public ev_round_start()
+{
+	g_freeze = false;
+	g_roundAt = get_gametime();
+}
+
+/* ======================================================================================== */
+/* ---- bots (docs/CLASSES.md §4) ---- */
+
+/* a bot's aggression, teamwork (0-1), skill (0-3) and whether it likes snipers: gm_people's
+   person when it runs (the same table it tells the brain), else a roll from its name */
+stock bot_traits(id, &Float:aggr, &Float:team, &skill, &bool:sniper)
+{
+	static const Float:AGGR[] = { 0.9, 0.65, 0.35, 0.2, 0.15, 0.35, 0.95, 0.5, 0.4, 0.55, 0.6 };
+	static const Float:TEAM[] = { 0.25, 0.2, 0.05, 0.35, 0.3, 0.3, 0.15, 0.45, 0.05, 0.75, 0.25 };
+	new style = -1;
+	if (LibraryExists("gm_people", LibType_Library))
+	{
+		style = people_get(id, "style");
+		skill = people_get(id, "skill");
+	}
+	if (style < 0 || style >= sizeof AGGR)
+	{
+		new name[32], h = 0;
+		get_user_name(id, name, charsmax(name));
+		for (new i = 0; name[i]; i++)
+			h = (h * 31 + name[i]) & 0xFFFFFF;
+		style = h % sizeof AGGR;
+		skill = (h / 11) % 4;
+	}
+	aggr = AGGR[style];
+	team = TEAM[style];
+	skill = clamp(skill, 0, 3);
+	sniper = style == 5;
+}
+
+stock bot_choose(id)
+{
+	new Float:aggr, Float:team, skill, bool:sniper;
+	bot_traits(id, aggr, team, skill, sniper);
+	new best = -1, Float:bestScore = -100.0;
+	for (new k = 0; k < g_nOffer; k++)
+	{
+		new c = g_offerOrder[k];
+		if (!can_pick(id, c))
+			continue;
+		new Float:sc;
+		switch (g_cTaste[c])
+		{
+			case LSC_TASTE_ASSAULT: sc = aggr;
+			case LSC_TASTE_SUPPORT: sc = team;
+			case LSC_TASTE_SNIPER: sc = sniper ? 1.0 : 0.1;
+			case LSC_TASTE_SCOUT: sc = 0.25 * float(skill) * 0.6 + aggr * 0.3;
+			case LSC_TASTE_STEALTH: sc = 0.25 * float(skill) * 0.6 + (1.0 - aggr) * 0.3;
+			case LSC_TASTE_TANK: sc = 0.25 * float(3 - skill) * 0.8;
+		}
+		/* a little randomness, and a team isn't all one class */
+		sc += random_float(0.0, 0.35) - 0.15 * float(taken(id, c));
+		if (sc > bestScore)
+		{
+			bestScore = sc;
+			best = c;
+		}
+	}
+	if (debug_on())
+		log_amx("[classes] bot %d chose %s (aggression %.2f teamwork %.2f skill %d sniper %d)", id, best >= 0 ? g_cName[best] : "none", aggr, team, skill, sniper);
+	return best;
+}
+
+/* the nearest enemy the bot can see in front of it (0 none), and its distance */
+stock bot_enemy(id, &Float:dist)
+{
+	new Float:o[3], Float:ang[3], Float:fwd[3], team = get_user_team(id), best = 0;
+	dist = 99999.0;
+	pev(id, pev_origin, o);
+	pev(id, pev_v_angle, ang);
+	engfunc(EngFunc_MakeVectors, ang);
+	global_get(glb_v_forward, fwd);
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (p == id || !is_user_alive(p) || get_user_team(p) == team)
+			continue;
+		new Float:e[3], Float:d[3];
+		pev(p, pev_origin, e);
+		new Float:l = get_distance_f(o, e);
+		if (l > 2000.0 || l >= dist)
+			continue;
+		for (new k = 0; k < 3; k++)
+			d[k] = (e[k] - o[k]) / floatmax(l, 1.0);
+		if (d[0] * fwd[0] + d[1] * fwd[1] + d[2] * fwd[2] < 0.5 || !lsab_sees(id, p))
+			continue;
+		best = p;
+		dist = l;
+	}
+	return best;
+}
+
+stock mates_near(id, Float:r, Float:below)
+{
+	new Float:o[3], team = get_user_team(id), n = 0;
+	pev(id, pev_origin, o);
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (p == id || !is_user_alive(p) || get_user_team(p) != team)
+			continue;
+		new Float:e[3];
+		pev(p, pev_origin, e);
+		if (get_distance_f(o, e) > r)
+			continue;
+		if (below > 0.0)
+		{
+			new Float:hp, Float:most;
+			pev(p, pev_health, hp);
+			pev(p, pev_max_health, most);
+			if (hp >= below * floatmax(most, 100.0))
+				continue;
+		}
+		n++;
+	}
+	return n;
+}
+
+stock bot_abilities(id, c, Float:now)
+{
+	if (g_freeze || now - g_lastAny[id] < 1.0)
+		return;
+	new Float:hp, Float:most, Float:v[3];
+	pev(id, pev_health, hp);
+	pev(id, pev_max_health, most);
+	most = floatmax(most, 1.0);
+	pev(id, pev_velocity, v);
+	new Float:dist, enemy = bot_enemy(id, dist);
+	new Float:frac = hp / most;
+	new Float:aggr, Float:team, skill, bool:sniper;
+	bot_traits(id, aggr, team, skill, sniper);
+	for (new s = 0; s < LSC_SLOTS; s++)
+	{
+		new i = ABI(c, s);
+		if (!g_abN[i] || g_abKey[i] == LSC_KEY_PASSIVE || g_abBot[i] == LSC_BOT_NEVER)
+			continue;
+		if (now < g_ready[id][s] || (g_abUses[i] && g_used[id][s] >= g_abUses[i]))
+		{
+			g_botWant[id][s] = 0.0;
+			continue;
+		}
+		new bool:want = false;
+		switch (g_abBot[i])
+		{
+			case LSC_BOT_FIGHT: want = enemy > 0 && !(frac < 0.4 && dist < 800.0);
+			case LSC_BOT_ESCAPE: want = frac < 0.4 && enemy > 0 && dist < 800.0;
+			case LSC_BOT_MOVE: want = !enemy && floatsqroot(v[0] * v[0] + v[1] * v[1]) > 150.0 && now - g_lastUse[id][s] >= 2.0 * g_abCd[i]
+				&& now - g_roundAt > 1.0;
+			case LSC_BOT_HEAL: want = frac < 0.6 || mates_near(id, 300.0, 0.6) > 0;
+			case LSC_BOT_SUPPORT: want = enemy > 0 && mates_near(id, 500.0, 0.0) >= 2 && now - g_lastUse[id][s] >= 2.0 * g_abCd[i];
+		}
+		if (!want)
+		{
+			g_botWant[id][s] = 0.0;
+			continue;
+		}
+		/* a reaction first: 0.3-1.2 s, quicker for the better ones */
+		if (g_botWant[id][s] <= 0.0)
+		{
+			g_botWant[id][s] = now + random_float(0.3, 1.2 - 0.2 * float(skill));
+			continue;
+		}
+		if (now < g_botWant[id][s])
+			continue;
+		g_botWant[id][s] = 0.0;
+		if (debug_on())
+			log_amx("[classes] bot %d uses %s (%s): enemy %d at %.0f, health %.0f%%", id, g_abName[i], LSC_BOT_WORDS[g_abBot[i]], enemy, enemy ? dist : 0.0, frac * 100.0);
+		if (run_ability(id, s))
+			return;
+	}
+}
+
+/* ======================================================================================== */
+/* ---- commands ---- */
+
+stock target_of(id, const arg[])
+{
+	/* (#userid, a name, or a slot number for the server console) */
+	if (isdigit(arg[0]) && !arg[1] || (isdigit(arg[0]) && isdigit(arg[1]) && !arg[2]))
+	{
+		new p = str_to_num(arg);
+		if (1 <= p <= MaxClients && is_user_connected(p))
+			return p;
+	}
+	return cmd_target(id, arg, 0);
+}
+
+public cmd_set(id, level, cid)
+{
+	if (!cmd_access(id, level, cid, 3))
+		return PLUGIN_HANDLED;
+	new a[32], b[32];
+	read_argv(1, a, charsmax(a));
+	read_argv(2, b, charsmax(b));
+	new p = target_of(id, a);
+	if (!p)
+		return PLUGIN_HANDLED;
+	new r = set_class(p, b);
+	console_print(id, "[classes] %d -> %s: %s", p, b, r ? "done" : "no such class");
+	log_amx("[classes] lsc_set %d %s: %s", p, b, r ? "done" : "no such class");
+	return PLUGIN_HANDLED;
+}
+
+stock set_class(p, const name[])
+{
+	if (!is_user_connected(p))
+		return 0;
+	if (!name[0] || equali(name, "none"))
+	{
+		g_next[p] = -1;
+		clear_class(p);
+		return 1;
+	}
+	new c = find_class(name);
+	if (c < 0)
+		return 0;
+	g_next[p] = c;
+	if (is_user_alive(p))
+		apply_class(p, c);
+	return 1;
+}
+
+public cmd_use(id, level, cid)
+{
+	if (!cmd_access(id, level, cid, 3))
+		return PLUGIN_HANDLED;
+	new a[32], b[8];
+	read_argv(1, a, charsmax(a));
+	read_argv(2, b, charsmax(b));
+	new p = target_of(id, a);
+	if (!p)
+		return PLUGIN_HANDLED;
+	new s = str_to_num(b) - 1, r = (0 <= s < LSC_SLOTS) ? run_ability(p, s) : 0;
+	new Float:v[3];
+	pev(p, pev_velocity, v);
+	console_print(id, "[classes] %d ability %d: %s", p, s + 1, r ? "ran" : "refused");
+	log_amx("[classes] lsc_use %d %d: %s (velocity %.0f %.0f %.0f)", p, s + 1, r ? "ran" : "refused", v[0], v[1], v[2]);
+	return PLUGIN_HANDLED;
+}
+
+public cmd_list(id, level, cid)
+{
+	if (!cmd_access(id, level, cid, 1))
+		return PLUGIN_HANDLED;
+	console_print(id, "[classes] mode %s: pick %s, when %s, change %s, %d offered", g_modeId, PICK_WORDS[g_pick], g_whenRound ? "round" : "spawn", g_changeNow ? "now" : "next", g_nOffer);
+	for (new c = 0; c < g_n; c++)
+	{
+		new abl[96], n = 0;
+		for (new s = 0; s < LSC_SLOTS; s++)
+			if (g_abN[ABI(c, s)])
+				n += formatex(abl[n], charsmax(abl) - n, " %s/%s/%.1fs", g_abName[ABI(c, s)], LSC_KEY_WORDS[g_abKey[ABI(c, s)]], g_abCd[ABI(c, s)]);
+		console_print(id, "  %s (%s)%s hp %d speed %.2f grav %.2f jump %.2f kb %.2f%s", g_cName[c], g_cDisp[c], g_offer[c] ? " [offered]" : "",
+			g_cHealth[c], g_cSpeed[c], g_cGrav[c], g_cJump[c], g_cKnock[c], abl);
+	}
+	for (new p = 1; p <= MaxClients; p++)
+		if (is_user_connected(p) && g_cls[p] >= 0)
+		{
+			new name[32];
+			get_user_name(p, name, charsmax(name));
+			console_print(id, "  #%d %s: %s", p, name, g_cName[g_cls[p]]);
+		}
+	return PLUGIN_HANDLED;
+}
+
+public cmd_reload(id, level, cid)
+{
+	if (!cmd_access(id, level, cid, 1))
+		return PLUGIN_HANDLED;
+	read_mode_id();
+	load_offer();
+	console_print(id, "[classes] %s: %d offered (classes.ini itself is read at map start)", g_modeId, g_nOffer);
+	log_amx("[classes] reloaded %s.classes.ini: %d offered, pick %s", g_modeId, g_nOffer, PICK_WORDS[g_pick]);
+	return PLUGIN_HANDLED;
+}
+
+public client_disconnected(id)
+{
+	g_cls[id] = -1;
+	g_next[id] = -1;
+	g_hudText[id][0] = 0;
+	g_menuRound[id] = 0;
+	g_rolledRound[id] = 0;
+	remove_task(TASK_APPLY + id);
+	lsab_reset(id);
+}
+
+/* ======================================================================================== */
+/* ---- API (callfunc; include/ls_classes.inc wraps it) ---- */
+
+public api_count()
+	return g_n;
+
+public api_class(i, name[], disp[])
+{
+	if (!(0 <= i < g_n))
+		return 0;
+	copy(name, 31, g_cName[i]);
+	copy(disp, 31, g_cDisp[i]);
+	return 1;
+}
+
+public api_offered(i)
+	return (0 <= i < g_n) && g_offer[i];
+
+public api_find(const name[])
+	return find_class(name);
+
+public api_get(id)
+	return (1 <= id <= MaxClients) ? g_cls[id] : -1;
+
+public api_set(id, const name[])
+	return (1 <= id <= MaxClients) ? set_class(id, name) : 0;
+
+public api_use(id, slot)
+	return (1 <= id <= MaxClients && 1 <= slot <= LSC_SLOTS) ? run_ability(id, slot - 1) : 0;
+
+public api_reset_cd(id, slot)
+{
+	if (!(1 <= id <= MaxClients))
+		return 0;
+	for (new s = 0; s < LSC_SLOTS; s++)
+		if (!slot || s == slot - 1)
+			g_ready[id][s] = 0.0;
+	g_hudNext[id] = 0.0;
+	return 1;
+}
+
+public api_ready(id, slot)
+{
+	if (!(1 <= id <= MaxClients) || !(1 <= slot <= LSC_SLOTS) || g_cls[id] < 0)
+		return -1;
+	new s = slot - 1, i = ABI(g_cls[id], s);
+	if (!g_abN[i] || (g_abUses[i] && g_used[id][s] >= g_abUses[i]))
+		return -1;
+	new Float:left = g_ready[id][s] - get_gametime();
+	return left > 0.0 ? floatround(left * 10.0, floatround_ceil) : 0;
+}
