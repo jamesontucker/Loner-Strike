@@ -266,7 +266,7 @@ on_kill triggers, an armoury AWP left on the floor ("may not pick up awp (sniper
 and an SG550 in a buy zone refused (`CS_OnBuyAttempt` and `CS_OnBuy`), a carried item with
 `double_jump | aura` (the enemy beside it 90 to 30 health in 4 s), a `knockback force=400` item
 moving a scout 400 and the tank 120, bots choosing classes by taste (a team mixed, re-picking now
-and then) and using dash, jetpack and scream when it fits (5-10 uses a minute across 4 bots, no
+and then) and using dash, jetpack and scream when it fits (a few uses a minute across 4 bots, no
 repeats inside the cooldown). No runtime errors. amxxpc: gm_classes, gm_customweapons compile clean.
 
 Not done here: `gm_classes` isn't in the app's plugin lists yet (`setup/core.rs` `OUR_PLUGINS` and
