@@ -70,6 +70,8 @@ new g_cLow[MAX_C], Float:g_cTimer[MAX_C], g_cLimit[MAX_C], g_cTaste[MAX_C], g_cM
 /* abilities (class * 3 + slot) */
 new g_ab[NAB][LSAB_PER][LsAb], g_abN[NAB], g_abName[NAB][32], g_abKey[NAB], Float:g_abCd[NAB], g_abUses[NAB];
 new g_abSnd[NAB][64], g_abFx[NAB][FX_PER][LsFx], g_abFxN[NAB], g_abBot[NAB];
+/* (bots: how near an enemy must be for it to reach, 0 any; whether it needs an enemy aimed at) */
+new Float:g_abReach[NAB], bool:g_abAims[NAB];
 /* passive triggers (class * 7 + trigger) */
 new g_tr[NTR][LSAB_PER][LsAb], g_trN[NTR], g_trFx[NTR][FX_PER][LsFx], g_trFxN[NTR];
 
@@ -86,7 +88,7 @@ new bool:g_useHeld[33], Float:g_useAt[33], bool:g_useDone[33];
 new bool:g_wasGround[33], Float:g_kbVel[33][3];
 new g_hudText[33][160], Float:g_hudAgain[33], Float:g_hudNext[33];
 new g_menuRound[33], g_rolledRound[33];
-new Float:g_botWant[33][LSC_SLOTS], Float:g_botNext[33];
+new Float:g_botWant[33][LSC_SLOTS], Float:g_botNext[33], Float:g_botPause[33][LSC_SLOTS];
 new g_hurtBy[33], Float:g_hurtAt[33], g_hurtSlot[33];
 new Float:g_saidAt[33];
 new g_trDepth, g_curSlot = -1;
@@ -471,6 +473,7 @@ stock load_classes()
 			g_abCd[i] = g_abKey[i] == LSC_KEY_PASSIVE ? 0.0 : clampf(g_abCd[i], 0.5, 300.0);
 			if (g_abBot[i] < 0)
 				g_abBot[i] = guess_bot_use(i);
+			bot_reach(i);
 		}
 }
 
@@ -488,6 +491,25 @@ stock guess_bot_use(i)
 		}
 	}
 	return LSC_BOT_FIGHT;
+}
+
+stock bot_reach(i)
+{
+	g_abReach[i] = 0.0;
+	g_abAims[i] = false;
+	for (new k = 0; k < g_abN[i]; k++)
+	{
+		new kind = g_ab[i][k][LSAB_KIND];
+		switch (kind)
+		{
+			case LSAB_SCREAM: g_abReach[i] = floatmax(g_abReach[i], g_ab[i][k][LSAB_A]);
+			case LSAB_AURA: g_abReach[i] = floatmax(g_abReach[i], g_ab[i][k][LSAB_C]);
+			case LSAB_FREEZE, LSAB_SLOW, LSAB_BURN, LSAB_POISON, LSAB_MARK, LSAB_GRAVITY: g_abAims[i] = g_abAims[i] || !g_ab[i][k][LSAB_FLAG];
+			case LSAB_KNOCKBACK: g_abAims[i] = true;
+			case LSAB_PULL: g_abAims[i] = g_abAims[i] || !g_ab[i][k][LSAB_FLAG];
+			case LSAB_DAMAGE: g_abAims[i] = g_abAims[i] || g_ab[i][k][LSAB_B] <= 0.0;
+		}
+	}
 }
 
 stock model_file(const m[], out[], len)
@@ -899,6 +921,7 @@ stock apply_class(id, c)
 		g_used[id][s] = 0;
 		g_lastUse[id][s] = 0.0;
 		g_botWant[id][s] = 0.0;
+		g_botPause[id][s] = 0.0;
 		if (g_abN[ABI(c, s)] && g_abKey[ABI(c, s)] == LSC_KEY_FLASHLIGHT)
 			set_pev(id, pev_effects, pev(id, pev_effects) & ~EF_DIMLIGHT);
 	}
@@ -959,7 +982,8 @@ public fm_postthink_post(id)
 		pev(id, pev_velocity, v);
 		if (v[2] > 150.0)
 		{
-			v[2] *= floatsqroot(g_cJump[c]);
+			/* (the stock jump's 268.33 u/s, less the gravity of the frame it's had: the difference added) */
+			v[2] += (floatsqroot(g_cJump[c]) - 1.0) * 268.33;
 			set_pev(id, pev_velocity, v);
 			if (debug_on())
 				log_amx("[classes] jump %d: up %.0f", id, v[2]);
@@ -1123,12 +1147,12 @@ stock weapon_words(ent, word[], wlen, cat[], clen)
 
 stock say_center(id, const key[], const a[] = "", const b[] = "")
 {
-	if (is_user_bot(id))
-		return;
 	new Float:now = get_gametime();
 	if (now - g_saidAt[id] < 1.0)
 		return;
 	g_saidAt[id] = now;
+	if (is_user_bot(id))
+		return;
 	client_print(id, print_center, "%L", id, key, a, b);
 }
 
@@ -1176,14 +1200,22 @@ public ham_touch_box(box, id)
 	}
 	if (!word[0] || allowed(c, word, cat))
 		return HAM_IGNORED;
-	say_center(id, "LSC_FORBIDDEN", g_cDisp[c], word);
-	if (debug_on())
+	/* (said and logged once a second: a touch repeats every frame while they stand on it) */
+	if (debug_on() && get_gametime() - g_saidAt[id] >= 1.0)
 		log_amx("[classes] %d (%s) may not pick up %s (%s)", id, g_cName[c], word, cat);
+	say_center(id, "LSC_FORBIDDEN", g_cDisp[c], word);
 	return HAM_SUPERCEDE;
 }
 
-/* buying a stock weapon */
+/* buying a stock weapon: the attempt (a player's buy command) and the buy itself (bots buy
+   inside the game, past the attempt's hook) */
 public CS_OnBuyAttempt(id, item)
+	return buy_refused(id, item);
+
+public CS_OnBuy(id, item)
+	return buy_refused(id, item);
+
+stock buy_refused(id, item)
 {
 	if (!(1 <= id <= MaxClients) || g_cls[id] < 0 || item <= 0 || item > 30)
 		return PLUGIN_CONTINUE;
@@ -1296,7 +1328,12 @@ stock run_ab(const ab[LsAb], owner, target, const Float:pos[3], Float:dmg)
 			return 1;
 		}
 		case LSAB_KNOCKBACK:
-			return tOk ? lsab_push(target, o, ab[LSAB_A], ab[LSAB_B]) : 0;
+		{
+			if (!tOk)
+				return 0;
+			new Float:kb = g_cls[target] >= 0 ? g_cKnock[g_cls[target]] : 1.0;
+			return lsab_push(target, o, ab[LSAB_A] * kb, ab[LSAB_B] * kb);
+		}
 		case LSAB_BOOST:
 		{
 			new Float:under[3];
@@ -1458,7 +1495,7 @@ stock fire_trigger(id, t, other, Float:dmg)
 }
 
 /* an ability runs (key, command, bot or API): cooldown and uses first. 1 when it ran */
-stock run_ability(id, s, bool:passive = false)
+stock run_ability(id, s, bool:passive = false, bool:quiet = false)
 {
 	if (!is_user_alive(id) || !(0 <= s < LSC_SLOTS))
 		return 0;
@@ -1475,12 +1512,14 @@ stock run_ability(id, s, bool:passive = false)
 			return 0;
 		if (g_freeze)
 		{
-			say_center(id, "LSC_FREEZE");
+			if (!quiet)
+				say_center(id, "LSC_FREEZE");
 			return 0;
 		}
 		if (g_abUses[i] && g_used[id][s] >= g_abUses[i])
 		{
-			say_center(id, "LSC_NO_USES", g_abName[i]);
+			if (!quiet)
+				say_center(id, "LSC_NO_USES", g_abName[i]);
 			if (debug_on())
 				log_amx("[classes] %d %s refused: no uses left (%d of %d)", id, g_abName[i], g_used[id][s], g_abUses[i]);
 			return 0;
@@ -1489,7 +1528,8 @@ stock run_ability(id, s, bool:passive = false)
 		{
 			new secs[8];
 			num_to_str(floatround(g_ready[id][s] - now, floatround_ceil), secs, charsmax(secs));
-			say_center(id, "LSC_NOT_READY", g_abName[i], secs);
+			if (!quiet)
+				say_center(id, "LSC_NOT_READY", g_abName[i], secs);
 			if (debug_on())
 				log_amx("[classes] %d %s refused: ready in %.1f s", id, g_abName[i], g_ready[id][s] - now);
 			return 0;
@@ -1503,7 +1543,7 @@ stock run_ability(id, s, bool:passive = false)
 	g_curSlot = -1;
 	if (!ran)
 	{
-		if (!passive)
+		if (!passive && !quiet)
 			say_center(id, "LSC_NOT_NOW", g_abName[i]);
 		if (debug_on())
 			log_amx("[classes] %d %s: nothing to do now (not spent)", id, g_abName[i]);
@@ -1601,7 +1641,12 @@ public fm_cmdstart(id, uc, seed)
 	if (!(1 <= id <= MaxClients))
 		return FMRES_IGNORED;
 	new buttons = get_uc(uc, UC_Buttons), last = g_lsabLastBtn[id];
-	lsab_cmd(id, buttons);
+	if (lsab_cmd(id, buttons) && debug_on())
+	{
+		new Float:v[3];
+		pev(id, pev_velocity, v);
+		log_amx("[classes] %d double jump / wall climb: velocity %.0f %.0f %.0f, jumps left %d", id, v[0], v[1], v[2], g_lsabDjLeft[id]);
+	}
 	if (!is_user_alive(id) || g_cls[id] < 0)
 		return FMRES_IGNORED;
 	new res = FMRES_IGNORED;
@@ -1619,9 +1664,10 @@ public fm_cmdstart(id, uc, seed)
 	/* jump in the air */
 	if ((buttons & IN_JUMP) && !(last & IN_JUMP) && !(pev(id, pev_flags) & FL_ONGROUND) && pev(id, pev_movetype) == MOVETYPE_WALK)
 	{
+		/* (quiet when it can't: jumping in the air is common, a refusal each time would nag) */
 		new s = slot_on(id, LSC_KEY_JUMP_AIR);
 		if (s >= 0)
-			run_ability(id, s);
+			run_ability(id, s, false, true);
 	}
 	/* hold use 0.4 s */
 	if (buttons & IN_USE)
@@ -1966,6 +2012,14 @@ stock bot_enemy(id, &Float:dist)
 	return best;
 }
 
+/* the living player a player aims at (0 none) */
+stock aimed_at(id)
+{
+	new Float:pos[3], hit;
+	aim_end(id, pos, hit);
+	return (1 <= hit <= MaxClients && is_user_alive(hit)) ? hit : 0;
+}
+
 stock mates_near(id, Float:r, Float:below)
 {
 	new Float:o[3], team = get_user_team(id), n = 0;
@@ -2009,7 +2063,7 @@ stock bot_abilities(id, c, Float:now)
 		new i = ABI(c, s);
 		if (!g_abN[i] || g_abKey[i] == LSC_KEY_PASSIVE || g_abBot[i] == LSC_BOT_NEVER)
 			continue;
-		if (now < g_ready[id][s] || (g_abUses[i] && g_used[id][s] >= g_abUses[i]))
+		if (now < g_ready[id][s] || now < g_botPause[id][s] || (g_abUses[i] && g_used[id][s] >= g_abUses[i]))
 		{
 			g_botWant[id][s] = 0.0;
 			continue;
@@ -2017,12 +2071,14 @@ stock bot_abilities(id, c, Float:now)
 		new bool:want = false;
 		switch (g_abBot[i])
 		{
-			case LSC_BOT_FIGHT: want = enemy > 0 && !(frac < 0.4 && dist < 800.0);
+			case LSC_BOT_FIGHT: want = enemy > 0 && !(frac < 0.4 && dist < 800.0) && (g_abReach[i] <= 0.0 || dist <= g_abReach[i] * 0.9)
+				&& (!g_abAims[i] || aimed_at(id) == enemy);
 			case LSC_BOT_ESCAPE: want = frac < 0.4 && enemy > 0 && dist < 800.0;
 			case LSC_BOT_MOVE: want = !enemy && floatsqroot(v[0] * v[0] + v[1] * v[1]) > 150.0 && now - g_lastUse[id][s] >= 2.0 * g_abCd[i]
 				&& now - g_roundAt > 1.0;
 			case LSC_BOT_HEAL: want = frac < 0.6 || mates_near(id, 300.0, 0.6) > 0;
-			case LSC_BOT_SUPPORT: want = enemy > 0 && mates_near(id, 500.0, 0.0) >= 2 && now - g_lastUse[id][s] >= 2.0 * g_abCd[i];
+			case LSC_BOT_SUPPORT: want = enemy > 0 && mates_near(id, 500.0, 0.0) >= 2 && now - g_lastUse[id][s] >= 2.0 * g_abCd[i]
+				&& (g_abReach[i] <= 0.0 || dist <= g_abReach[i] * 0.9);
 		}
 		if (!want)
 		{
@@ -2042,6 +2098,10 @@ stock bot_abilities(id, c, Float:now)
 			log_amx("[classes] bot %d uses %s (%s): enemy %d at %.0f, health %.0f%%", id, g_abName[i], LSC_BOT_WORDS[g_abBot[i]], enemy, enemy ? dist : 0.0, frac * 100.0);
 		if (run_ability(id, s))
 			return;
+		/* (it had nothing to do: not tried again for a while) */
+		g_botPause[id][s] = now + 3.0;
+		g_lastAny[id] = now;
+		return;
 	}
 }
 
@@ -2199,6 +2259,11 @@ public api_reset_cd(id, slot)
 	g_hudNext[id] = 0.0;
 	return 1;
 }
+
+/* how hard a push moves this player (the class's knockback; 1.0 without a class): gm_customweapons'
+   knockback behavior scales by it. Returned as a float's bits (callfunc returns a cell). */
+public Float:api_knockback(id)
+	return (1 <= id <= MaxClients && g_cls[id] >= 0) ? g_cKnock[g_cls[id]] : 1.0;
 
 public api_ready(id, slot)
 {

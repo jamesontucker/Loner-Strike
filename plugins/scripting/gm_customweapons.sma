@@ -2106,7 +2106,13 @@ stock run_behavior(w, t, const ab[LsAb], const ctx[LsAbCtx])
 			return 1;
 		}
 		case LSAB_KNOCKBACK:
-			return target > 0 && pev_valid(target) ? lsab_push(target, pos, ab[LSAB_A], ab[LSAB_B]) : 0;
+		{
+			if (target <= 0 || !pev_valid(target))
+				return 0;
+			/* (a class's knockback: a tank barely moves) */
+			new Float:kb = class_knockback(target);
+			return lsab_push(target, pos, ab[LSAB_A] * kb, ab[LSAB_B] * kb);
+		}
 		case LSAB_BOOST:
 		{
 			/* only when the blast is near (a rocket jump), from where it happened */
@@ -2335,6 +2341,15 @@ stock run_behavior(w, t, const ab[LsAb], const ctx[LsAbCtx])
 			return lsab_scream(owner, ab[LSAB_A], ab[LSAB_C], ab[LSAB_B]);
 	}
 	return 0;
+}
+
+/* how hard a push moves a player: their class's knockback (gm_classes), 1.0 otherwise */
+stock Float:class_knockback(id)
+{
+	if (!(1 <= id <= MaxClients) || callfunc_begin("api_knockback", "gm_classes.amxx") != 1)
+		return 1.0;
+	callfunc_push_int(id);
+	return Float:callfunc_end();
 }
 
 /* kill credit: a player hurt by this weapon's doing */
