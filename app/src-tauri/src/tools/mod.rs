@@ -45,6 +45,10 @@ pub mod weaponkind;
 pub mod weaponlayer;
 pub mod weaponassets;
 pub mod weaponviz;
+pub mod classes; // Class Studio (docs/CLASSES.md): classes.ini, per-mode lists, model check
+pub mod classviz;
+pub mod classkind; // Community's class kind
+pub mod classsend; // "Send my classes to…"
 pub mod creaturepack;
 pub mod creaturesrv;
 pub mod creaturekind; // CP-kind: Community's creature kind
@@ -354,6 +358,9 @@ pub fn local_routes() -> Router<Shared> {
         .merge(weapons::routes())
         .merge(weaponsend::routes())
         .merge(weaponkind::routes())
+        .merge(classes::routes())
+        .merge(classsend::routes())
+        .merge(classkind::routes())
 }
 
 /// Builds everything the viewer needs for one map file, uncached (tests and the real-map

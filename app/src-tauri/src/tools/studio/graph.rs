@@ -215,6 +215,10 @@ pub struct Graph {
     /// (buy, spawn, off): written to <mode>.weapons.ini when the mode is installed
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub weapons: Vec<crate::tools::weapons::Offer>,
+    /// the player classes (Class Studio) the mode offers and how players get one (pick, when,
+    /// change): written to <mode>.classes.ini when the mode is installed (none: no classes)
+    #[serde(default, skip_serializing_if = "crate::tools::classes::ModeClasses::is_empty")]
+    pub classes: crate::tools::classes::ModeClasses,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize, PartialEq)]
@@ -1933,6 +1937,15 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
         }
         if !g.weapons.is_empty() {
             p.push(Problem::err(None, "A weapon's logic doesn't offer weapons: that's a mode's list."));
+        }
+        if !g.classes.is_empty() {
+            p.push(Problem::err(None, "A weapon's logic doesn't offer classes: that's a mode's list."));
+        }
+    }
+    // the classes it offers (Class Studio): words the game knows, class names it can hold
+    if !g.classes.is_empty() {
+        if let Some(why) = crate::tools::classes::mode_problem(&g.classes) {
+            p.push(Problem::err(None, &format!("Classes: {why}")));
         }
     }
     if !g.mode.uid.is_empty() && !valid_uid(&g.mode.uid) {
