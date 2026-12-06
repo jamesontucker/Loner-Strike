@@ -1390,6 +1390,8 @@ public fm_cmdstart(id, uc, seed)
 	if (!(1 <= id <= MaxClients) || !is_user_alive(id))
 		return FMRES_IGNORED;
 	new buttons = get_uc(uc, UC_Buttons);
+	/* (double jumps and wall climbs from items and weapons) */
+	lsab_cmd(id, buttons);
 	if (!(buttons & IN_ATTACK))
 		g_held[id] = false;
 	if (g_burstLeft[id] > 0)
@@ -2322,6 +2324,15 @@ stock run_behavior(w, t, const ab[LsAb], const ctx[LsAbCtx])
 			cs_set_user_bpammo(who, csw, min(have + clip * clamp(floatround(ab[LSAB_A]), 1, 10), most));
 			return 1;
 		}
+		/* (Class Studio's movement and area behaviors: always on the owner) */
+		case LSAB_DOUBLEJUMP:
+			return lsab_double_jump(owner, floatround(ab[LSAB_A]), ab[LSAB_B], ab[LSAB_C]);
+		case LSAB_WALLCLIMB:
+			return lsab_wall_climb(owner, ab[LSAB_A], ab[LSAB_B]);
+		case LSAB_AURA:
+			return lsab_aura(owner, ab[LSAB_A], ab[LSAB_C], ab[LSAB_B], ab[LSAB_FLAG]);
+		case LSAB_SCREAM:
+			return lsab_scream(owner, ab[LSAB_A], ab[LSAB_C], ab[LSAB_B]);
 	}
 	return 0;
 }
@@ -3582,7 +3593,7 @@ stock bot_items(id, Float:now)
 			{
 				case LSAB_HEAL: helps = hp <= 55.0;
 				case LSAB_ARMOR: helps = ar < 40.0;
-				case LSAB_POWER, LSAB_SPEED, LSAB_INVISIBLE, LSAB_SHIELD, LSAB_JETPACK: helps = fight;
+				case LSAB_POWER, LSAB_SPEED, LSAB_INVISIBLE, LSAB_SHIELD, LSAB_JETPACK, LSAB_SCREAM, LSAB_AURA: helps = fight;
 				case LSAB_AMMO: helps = true;
 			}
 		}
