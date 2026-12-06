@@ -15,11 +15,12 @@ the left (the model, with test-fire), the traits on the right, Save, Send to ser
 
 Server side only. The client still runs the base weapon's own code for prediction, so:
 
-- **Prediction.** With the game's weapon prediction on (`cl_lw 1`, the default), the client plays
-  the base weapon's shot animation, sound and muzzle flash at the base weapon's pace. When the
-  custom weapon fires much faster or slower than its base, the player sees a brief mismatch (an
-  extra or missing shot animation, corrected by the server a moment later). The studio picks the
-  base from the traits (§3.3) so the timing stays close. A Play host sees it least.
+- **Prediction.** While a custom weapon is in hand the plugin switches the client's own weapon
+  prediction off (UpdateClientData's next-attack time), so the client never plays the base's
+  shots: animations and sounds come from the server. Online a shot shows a ping later than a stock
+  gun's; a Play host sees no wait. (This replaced the planned "brief mismatch" trade-off: no
+  wrong animation, a little latency instead.) The studio still picks the base from the traits so
+  the player model's own animations and the HUD slot fit.
 - **Buy menu.** The game's VGUI buy menu can't get new entries. Custom weapons are bought from our
   own menu (`say /weapons`, the `buyweapons` command, and `ls_shop` rows), with the stock buy
   zone, buy time and money rules.
@@ -225,7 +226,33 @@ Inventory (P1: in this branch; Later: after review). See §5.1 for each.
 
 ### 5.1 Notes per area
 
-(filled in as each phase lands)
+- **Give by name.** `ls_give_weapon` (loner.inc) and gm_components' `give_thing` (ls_give_item,
+  loot tables, shops, pickups, spawners, supply drops) take a custom weapon by its name or
+  `lsw:<name>` (callfunc into gm_customweapons, no native dependency). Tested on the bench.
+- **Game Mode Studio.** `Graph.weapons` (the mode's Custom weapons list in the mode panel) is
+  written to `<mode>.weapons.ini` on install and removed on uninstall. Weapon choices (Give
+  Weapon) and `weapon` table cells take `lsw:<name>`; the shared `WeaponPicker` lists them.
+- **Deathmatch.** `/guns` gets "Custom weapons..." when the mode offers any; in `lsw_free_modes`
+  (csdm, csdm_ffa) they're free and picked anywhere.
+- **Send to servers.** `own:weapons` block in the server's weapons.ini with the files
+  (models, sounds, sprites, HUD txt); every path through `weapons::safe_rel` + `inside`.
+- **FastDL** already offers custom `models/`, `sound/`, `sprites/` files (`.txt` included).
+- **MCP.** Weapon Studio's read routes and the reviewed saves are listed; send stays app-only.
+- **Bots** (brain `ls-weapons`, `cs_bot_ls_weapons.cpp`): see §4.
+
+### 5.2 Measured on the bench (testbench_ubuntu, W1/W2)
+
+Held trigger (bots frozen, `ls_bot fire`), 2 runs of 3 s each:
+| weapon | set | measured |
+|---|---|---|
+| auto rifle | 0.200 s | 0.2019-0.2020 s mean |
+| burst SMG | 0.060 s, burst 3 | 0.063 s in a burst, 0.25 s between bursts |
+| semi projectile | 0.500 s | 0.503 s min gap |
+Damage per hit (log, distance falloff taken out): head 4.0x, chest 1.0x, stomach 1.25x, legs
+0.75x exactly as set; clip and reserve counted down and refilled to the set sizes; cone spread
+median 2.0 deg for a 3 deg cone (expected 2.12), widened to 3x in the air; a 7-point pattern fired
+7 pellets per shot at the pattern's angles.
+
 
 ## 6. Phases
 
