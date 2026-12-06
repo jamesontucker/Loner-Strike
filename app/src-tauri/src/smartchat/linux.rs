@@ -118,7 +118,7 @@ fi
 if [ "$(sha256sum "$M" 2>/dev/null | cut -c1-64)" != "{sha}" ]; then
   echo "@@STEP model"
   # (in the background, so the app can show how far it got: @@PCT every second)
-  rm -f "$M.part"; curl -fsSL --retry 3 -o "$M.part" "{url}" & CP=$!
+  rm -f "$M.part"; curl -fsSL -C - --retry 8 --retry-all-errors -o "$M.part" "{url}" & CP=$!
   while kill -0 "$CP" 2>/dev/null; do echo "@@PCT $(( $(stat -c %s "$M.part" 2>/dev/null || echo 0) * 100 / {size} ))"; sleep 1; done
   wait "$CP" || fail "Couldn't download the chat model."
   [ "$(sha256sum "$M.part" | cut -c1-64)" = "{sha}" ] || {{ rm -f "$M.part"; fail "The chat model didn't download whole."; }}

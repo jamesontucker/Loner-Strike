@@ -101,10 +101,9 @@ pub const MODELS: &[Model] = &[
         langs: &["en"],
         local_env: None,
     },
-    // Light (run 11, multilingual; English as run 9b). TODO release: upload to the mirror, put its
-    // URL here (the sha256 is the file's). Once it has a URL it replaces run 8 as Light (the newest
-    // offered model of a tier is used). Only English is listed: its other languages aren't at the
-    // English bar yet (train-run11.md).
+    // Light (run 11, multilingual; English as run 9b). On the mirror, so it replaces run 8 as Light
+    // (the newest offered model of a tier is used). Only English is listed: its other languages
+    // aren't at the English bar yet (train-run11.md).
     Model {
         id: "loner-chatty-light-11",
         name: "Loner-Strike Conversation Light",
@@ -113,7 +112,7 @@ pub const MODELS: &[Model] = &[
         good_at: "Fast, works on most PCs.",
         credit: "Loner-Strike's fine-tune (run 11) of Qwen3.5 0.8B by Alibaba Cloud, Apache 2.0.",
         page: "https://huggingface.co/Qwen/Qwen3.5-0.8B",
-        url: NOT_UPLOADED, // "https://dl.lonerstrike.com/models/loner-chatty-run11-light-dpo150-Q4_K_M.gguf"
+        url: "https://dl.lonerstrike.com/models/loner-chatty-run11-light-dpo150-Q4_K_M.gguf",
         sha256: "6655d2b986627b20f07ff977d542b624f2d8330f08524bb4901533d663f7d703",
         mode: PromptMode::Trained,
         tier: Tier::Light,
@@ -122,7 +121,7 @@ pub const MODELS: &[Model] = &[
         langs: &["en"],
         local_env: Some("LONER_STRIKE_AI_LIGHT_DIR"),
     },
-    // Full (run 11, multilingual). TODO release: upload to the mirror and put its URL here.
+    // Full (run 11, multilingual).
     Model {
         id: "loner-chatty-full-11",
         name: "Loner-Strike Conversation Full",
@@ -131,7 +130,7 @@ pub const MODELS: &[Model] = &[
         good_at: "Better stories and conversation, needs a strong PC.",
         credit: "Loner-Strike's fine-tune (run 11) of Qwen3.5 2B by Alibaba Cloud, Apache 2.0.",
         page: "https://huggingface.co/Qwen/Qwen3.5-2B",
-        url: NOT_UPLOADED, // "https://dl.lonerstrike.com/models/loner-chatty-run11-full-dpo150-Q4_K_M.gguf"
+        url: "https://dl.lonerstrike.com/models/loner-chatty-run11-full-dpo150-Q4_K_M.gguf",
         sha256: "f144b2edd5ec453d053a2c80ff31393643b6811b5a7302b7d4fa703b843b6c93",
         mode: PromptMode::Trained,
         tier: Tier::Full,
@@ -188,7 +187,7 @@ fn local_gguf(p: &std::path::Path, id: &str) -> Option<std::path::PathBuf> {
 }
 
 /// The model a tier means now: its newest offered model (`uploaded`: only ones on the mirror,
-/// for a Linux server). Light always has one (run 8 until the newer Light is uploaded).
+/// for a Linux server). Light always has one.
 pub fn for_tier(t: Tier, uploaded: bool) -> Option<&'static Model> {
     MODELS.iter().rev().find(|m| m.mode == PromptMode::Trained && m.tier == t && if uploaded { m.uploaded() } else { m.offered() })
 }
@@ -355,7 +354,7 @@ mod tests {
 
     #[test]
     fn tiers_and_picks() {
-        // Light always has a model; the shipped default stays run 8 until the newer ones have URLs
+        // Light always has a model (run 11 now that it is on the mirror)
         let light = for_tier(Tier::Light, true).expect("an uploaded Light");
         assert!(light.uploaded() && light.tier == Tier::Light);
         if !model("loner-chatty-light-11").unwrap().uploaded() && std::env::var_os("LONER_STRIKE_AI_LIGHT_DIR").is_none() {
