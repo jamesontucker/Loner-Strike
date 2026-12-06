@@ -7,7 +7,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 const MAP = process.env.LS_TOOLS_NAV_MAP || "de_dust2";
 
-type Hint = { kind: string; pts: [number, number, number][]; r?: number; yaw?: number; team?: string };
+type Hint = { kind: string; pts: [number, number, number][]; r?: number; yaw?: number; team?: string; w?: number; l?: number };
 
 /** A hints "file" kept per test: what the page saved, and the waypoint import's answer. */
 async function fakeHints(page: Page, start: Hint[] = []) {
@@ -146,7 +146,7 @@ test("Map editor: the Hint tool and its panel use the same file", async ({ page 
   await shot(page, "hints-editor.png");
 });
 
-test("Nav fixer: a Base spot has only a place and a note, and saves", async ({ page }) => {
+test("Nav fixer: a Base spot takes a box's size and a note, and saves", async ({ page }) => {
   const file = await fakeHints(page, [{ kind: "base", pts: [[0, 0, 0]] }]);
   await openFixer(page);
   await page.getByRole("button", { name: /^Hints/ }).click();
@@ -163,10 +163,14 @@ test("Nav fixer: a Base spot has only a place and a note, and saves", async ({ p
   await expect(panel).toContainText("2 base spots");
   const picked = page.locator(".hints-picked");
   await expect(picked).toContainText("Base spot");
-  for (const label of ["Size", "Facing", "Team"]) await expect(picked.getByLabel(label)).toHaveCount(0);
-  await picked.getByLabel("Note").fill("the tunnel");
+  for (const label of ["Size", "Team"]) await expect(picked.getByLabel(label)).toHaveCount(0);
+  await picked.getByLabel("Width").fill("192");
+  await picked.getByLabel("Length").fill("256");
+  await picked.getByLabel("Door faces").fill("90");
+  await picked.getByLabel("Note").fill("the plaza");
   await shot(page, "hints-base.png");
   await panel.getByRole("button", { name: "Save hints" }).click();
   await expect(panel.getByRole("button", { name: "Save hints" })).toBeDisabled({ timeout: 5000 });
   expect(file.hints.map((h) => h.kind)).toEqual(["base", "base"]);
+  expect(file.hints[1]).toMatchObject({ w: 192, l: 256, yaw: 90 });
 });

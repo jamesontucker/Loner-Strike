@@ -74,7 +74,7 @@ Readers are map makers, mode makers and players, depending on the tool around it
 - `whatRestoringTheVersionFrom`: keep `<span>` and `<span2>` around the color words.
 - `t` ("T only"), `ct` ("CT only"), `both`, `team`: who a hint is for.
 - `campSpot`, `sniperSpot`, `holdPoint`, `button`, `jump`, `duck`, `avoidZone`, `preferredRoute`, `baseSpot`:
-  hint kinds (short labels), each followed by its description. `baseSpot`: a place bots build a base in the Base Builder mode.
+  hint kinds (short labels), each followed by its description. `baseSpot`: a place bots build a base in the Base Builder mode (`basePlot*`: the size of a box of walls they build there; `baseDoorFaces`: the side its door is on).
 - `got` ("Got it"): dismiss button. `okShare`: badge (allowed to share).
 - `perSecond`: the preview speed next to its slider, `{{fps}}` frames a second.
 - `n11KhzSmall`, `n22Khz`, `n441Khz`, `n8BitSmall`, `n2dKeepStereo`: sound import options.

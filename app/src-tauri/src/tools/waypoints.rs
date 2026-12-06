@@ -304,7 +304,7 @@ fn flag_set(f: Flavor) -> FlagSet {
 }
 
 fn hint(kind: &str, p: [f32; 3]) -> Hint {
-    Hint { kind: kind.into(), pts: vec![p], r: None, yaw: None, team: None, ent: None, note: None }
+    Hint { kind: kind.into(), pts: vec![p], r: None, yaw: None, team: None, w: None, l: None, ent: None, note: None }
 }
 
 fn round1(v: f32) -> f32 {
