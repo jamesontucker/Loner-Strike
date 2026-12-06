@@ -1180,7 +1180,7 @@
       "isYesOrNo": "{{label}} is yes or no.",
       "keptPerPlayer": "“{{name}}” is kept per player: wire in whose.",
       "keptPerTeam": "“{{name}}” is kept per team: wire in which.",
-      "kicksPeople": "This kicks people from the server. Community players see \"kicks players\".",
+      "kicksPeople": "This kicks people from the server. On Community, players see \"Can kick players\" on it.",
       "knownAfterRuns": "{{label}} is only known after {{node}} runs: wire the flow through it first.",
       "knownWhileRuns": "{{label}} is only known while {{node}} runs, but this node also runs from another event.",
       "libraryMarkUnknown": "A part's library mark isn't one this app knows.",

@@ -2592,7 +2592,7 @@ fn advanced_problems(g: &Graph, v: &View, p: &mut Vec<Problem>) {
                 p.push(Problem::warn(Some(&n.id), Msg::new("studio.check.advancedRunsCommand", "Advanced: this runs a command on the server. Commands that reach passwords, files, plugins, bans or quit the server are refused when it runs; community players see \"runs server commands\".").en()));
             }
             "amx.call" => p.push(Problem::warn(Some(&n.id), Msg::new("studio.check.advancedCallsPlugin", "Advanced: this calls into another plugin, which can do anything. Community players see \"calls other plugins\".").en())),
-            "player.kick" => p.push(Problem::warn(Some(&n.id), Msg::new("studio.check.kicksPeople", "This kicks people from the server. Community players see \"kicks players\".").en())),
+            "player.kick" => p.push(Problem::warn(Some(&n.id), Msg::new("studio.check.kicksPeople", "This kicks people from the server. On Community, players see \"Can kick players\" on it.").en())),
             "game.change_map" => p.push(Problem::warn(Some(&n.id), Msg::new("studio.check.changesMap", "This changes the map for everyone.").en())),
             "fx.marker" => {
                 let spr = n.params.get("sprite").and_then(Value::as_str).unwrap_or("sprites/arrow1.spr").to_ascii_lowercase();
