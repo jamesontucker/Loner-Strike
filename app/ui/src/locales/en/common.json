@@ -203,7 +203,7 @@
     "dontSave": "Don't save",
     "saveFailed": "Not everything could be saved, so the app is staying open. Your changes are still there.",
     "where": {
-      "editor": "the Map editor",
+      "editor": "the map editor",
       "studio": "Game Mode Studio",
       "plugins": "Plugin Studio",
       "creatures": "Creature Studio",

@@ -1137,8 +1137,8 @@
         "compilerSaidShared": "The compiler said (line {{line}} of the plugin, not tied to a node; Show code in the menu shows that line): {{said}}",
         "compilerStoppedSilently": "The compiler stopped without saying why. Try again; Copy diagnostics in Settings has its output."
       },
-      "costDelayInEvent": "A Delay in {{node}} starts another timer on every fire (they pile up). Use Retrigger Delay, which starts over instead.",
-      "costDelayInLoop": "A Delay inside a loop starts another timer on every pass (they pile up). Use Retrigger Delay, or do the waiting outside the loop.",
+      "costDelayInEvent": "A Delay in {{node}} starts another timer on every fire (they pile up). Use Retriggerable Delay, which starts over instead.",
+      "costDelayInLoop": "A Delay inside a loop starts another timer on every pass (they pile up). Use Retriggerable Delay, or do the waiting outside the loop.",
       "costFastTimerScans": "This runs {{times}} times a second and looks through every entity each time. Every 1 s is usually enough; HUD text faster than that is also network spam.",
       "costFastTimerWork": "This runs {{times}} times a second with loops, messages or bot orders inside. Every 1 s is usually enough; HUD text faster than that is also network spam.",
       "costMessageEveryPlayer": "A message to every player on every {{node}}: about 32 network messages each time. Show it once a second at most (a Repeat timer), or only to the players who need it.",

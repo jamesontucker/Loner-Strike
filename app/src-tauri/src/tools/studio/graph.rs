@@ -2715,7 +2715,7 @@ pub fn cost_warnings(g: &Graph, v: &View) -> Vec<Problem> {
             match kind(n) {
                 "flow.for_each_entity" | "flow.pick_entity" => warn(&mut p, n, "scan", Msg::new("studio.check.costScanEntities", "This runs on every {{node}}, and each time it looks through every entity on the map (about 0.1 ms, more on big maps). Keep what it finds in a variable at round start instead.").arg("node", &title).en()),
                 "creature.for_each" => warn(&mut p, n, "scan", Msg::new("studio.check.costScanCreatures", "This runs on every {{node}}, and each time it goes through every creature (with 60 alive, every frame adds up). Use Creature Idle or a Repeat timer once a second instead.").arg("node", &title).en()),
-                "timer.delay" => warn(&mut p, n, "delay", Msg::new("studio.check.costDelayInEvent", "A Delay in {{node}} starts another timer on every fire (they pile up). Use Retrigger Delay, which starts over instead.").arg("node", &title).en()),
+                "timer.delay" => warn(&mut p, n, "delay", Msg::new("studio.check.costDelayInEvent", "A Delay in {{node}} starts another timer on every fire (they pile up). Use Retriggerable Delay, which starts over instead.").arg("node", &title).en()),
                 _ => {}
             }
         }
@@ -2739,7 +2739,7 @@ pub fn cost_warnings(g: &Graph, v: &View) -> Vec<Problem> {
                 warn(&mut p, n, "nested", Msg::new("studio.check.costNestedLoop", "A loop inside a loop: up to 10,000 x 10,000 passes in one server frame can freeze the server. Loop over less, or Break out early.").en());
             }
             if kind(n) == "timer.delay" {
-                warn(&mut p, n, "delay", Msg::new("studio.check.costDelayInLoop", "A Delay inside a loop starts another timer on every pass (they pile up). Use Retrigger Delay, or do the waiting outside the loop.").en());
+                warn(&mut p, n, "delay", Msg::new("studio.check.costDelayInLoop", "A Delay inside a loop starts another timer on every pass (they pile up). Use Retriggerable Delay, or do the waiting outside the loop.").en());
             }
         }
     }
