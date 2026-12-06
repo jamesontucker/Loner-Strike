@@ -1387,7 +1387,7 @@
       "nameSequenceWire": "Name a sequence, or wire a number into Sequence number.",
       "noPlayerCommandListens": "No Player Command in this mode listens for this command: the bind would do nothing.",
       "nothingSavesKey": "Nothing in this mode saves \"{{key}}\" (Save Value or Add To Saved with that name): the list stays empty.",
-      "nothingTickedShows": "Nothing is ticked: this shows the whole HUD again.",
+      "nothingTickedShows": "Nothing is checked: this shows the whole HUD again.",
       "onlyHowPlayer": "Only how the player is shown changes: radar, name tags and their own buy menu follow the shown team; damage, spawns and winning keep the real one.",
       "onlyPlayerWire": "Only this player: wire a player from a variable (set when they're picked), not from another flow's output; that one isn't known here, so nothing would run.",
       "onlyWithinDistance": "Only within the distance with distance 0 lets everyone hear everyone.",

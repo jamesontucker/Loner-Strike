@@ -466,7 +466,7 @@ pub(crate) fn problems(g: &Graph, v: &View, p: &mut Vec<Problem>) {
             "eng.hide_hud" => {
                 let none = ["crosshair", "money", "timer", "radar", "weapons", "flashlight"].iter().all(|k| !super::super::graph::param(n, def, k).and_then(Value::as_bool).unwrap_or(false));
                 if none {
-                    p.push(warn(&n.id, &Msg::new("studio.gen.nothingTickedShows", "Nothing is ticked: this shows the whole HUD again.").en()));
+                    p.push(warn(&n.id, &Msg::new("studio.gen.nothingTickedShows", "Nothing is checked: this shows the whole HUD again.").en()));
                 }
             }
             "eng.fov" => {
