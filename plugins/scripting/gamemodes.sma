@@ -764,6 +764,11 @@ apply_panel_rcon()
 		read_data_line("panel_rcon.txt", pw, charsmax(pw))
 	if (pw[0])
 		set_cvar_string("rcon_password", pw)
+	// a claimed Owner's password comes in "_pw": a userinfo key starting with "_" stays between
+	// the client and the server, any other goes to every player (the app pins it in friends.cfg too)
+	new f = get_cvar_pointer("amx_password_field")
+	if (f)
+		set_pcvar_string(f, "_pw")
 }
 
 // Secret files from before 1.2 under .txt/.json names: moved to their .ini names (the app does

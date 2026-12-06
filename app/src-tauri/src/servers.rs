@@ -594,7 +594,7 @@ pub(crate) fn write_join(data: &Path, name: &str, password: &str, bots_empty: bo
     std::fs::create_dir_all(data).map_err(|e| e.to_string())?;
     std::fs::write(data.join(crate::gamesecrets::FRIENDS), json!({"name": name, "password": password}).to_string()).map_err(|e| e.to_string())?;
     let _ = std::fs::remove_file(data.join("friends.json"));
-    let cfg = format!("// Written by Loner-Strike\nhostname \"{name}\"\nsv_password \"{password}\"\nbot_join_after_player {}\n", if bots_empty { 0 } else { 1 });
+    let cfg = format!("// Written by Loner-Strike\nhostname \"{name}\"\nsv_password \"{password}\"\nbot_join_after_player {}\namx_password_field \"{PASSWORD_FIELD}\"\n", if bots_empty { 0 } else { 1 });
     std::fs::write(data.join("friends.cfg"), with_list_line(&cfg, listed)).map_err(|e| e.to_string())
 }
 
@@ -651,6 +651,21 @@ pub(crate) fn with_creature_lines(text: &str, max: u32) -> String {
     format!("{}\nls_creature_max {max}\nls_creature_adaptive 1\n", lines.join("\n"))
 }
 
+/// The userinfo key a claimed Owner's password travels in. Always "_pw": a key starting with
+/// "_" stays between the client and the server, any other is sent to every player there, so
+/// it's never taken from the server's own (editable) amx_password_field.
+pub(crate) const PASSWORD_FIELD: &str = "_pw";
+
+/// friends.cfg with its amx_password_field line: "_pw", whatever amxx.cfg says (friends.cfg runs
+/// after it on every map, and is written again before every start)
+pub(crate) fn with_password_field_line(text: &str) -> String {
+    let mut lines: Vec<&str> = text.lines().filter(|l| !l.trim_start().to_ascii_lowercase().starts_with("amx_password_field")).collect();
+    if lines.is_empty() {
+        lines.push("// Written by Loner-Strike");
+    }
+    format!("{}\namx_password_field \"{PASSWORD_FIELD}\"\n", lines.join("\n"))
+}
+
 /// Brings friends.cfg's bots line in step with the server's setting (start options can't
 /// carry it: ReGameDLL's game.cfg sets it back to 1 on every map, and friends.cfg runs
 /// after it). Whether the file changed.
@@ -658,7 +673,7 @@ fn write_bots_line(e: &Entry) -> Result<bool, String> {
     let data = e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes");
     let path = data.join("friends.cfg");
     let old = std::fs::read_to_string(&path).unwrap_or_default();
-    let new = with_creature_lines(&with_list_line(&with_bots_line(&old, bots_when_empty(e)), e.ls_listed), creature_cap(e));
+    let new = with_password_field_line(&with_creature_lines(&with_list_line(&with_bots_line(&old, bots_when_empty(e)), e.ls_listed), creature_cap(e)));
     if new == old {
         return Ok(false);
     }
@@ -3971,17 +3986,20 @@ pub(crate) fn owner_claim_args(e: &Entry) -> Vec<String> {
 }
 
 /// The password a claimed Owner's game sends when it joins from this computer (its own copy):
-/// `+setinfo <amx_password_field> <password>` (users.ini checks it: admins.rs users_block).
+/// `+setinfo _pw <password>` (users.ini checks it: admins.rs users_block; the server's
+/// amx_password_field is pinned to "_pw" by friends.cfg).
 /// Never logged, never in the server's view or status.
 pub(crate) fn owner_join_args(e: &Entry) -> Vec<String> {
     if !own_copy_here() {
         return Vec::new();
     }
-    let gdir = e.dir.join(&e.game);
-    let Some(pw) = crate::admins::claimed_password(&gdir.join("addons/amxmodx/data/gamemodes")) else { return Vec::new() };
-    let cfg = sys::read_latin1(&gdir.join("addons/amxmodx/configs/amxx.cfg")).unwrap_or_default();
-    let field = cfg_value(&cfg, "amx_password_field").filter(|f| !f.is_empty() && f.len() <= 32 && f.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_')).unwrap_or_else(|| "_pw".into());
-    vec!["+setinfo".into(), field, pw]
+    let Some(pw) = crate::admins::claimed_password(&e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes")) else { return Vec::new() };
+    password_setinfo(&pw)
+}
+
+/// `+setinfo _pw <password>`: always PASSWORD_FIELD, never the server's amx_password_field
+fn password_setinfo(pw: &str) -> Vec<String> {
+    vec!["+setinfo".into(), PASSWORD_FIELD.into(), pw.into()]
 }
 
 /// What a claim's answer says (OWNER_CLAIMED's first line): None when there's nothing in it
@@ -5378,6 +5396,23 @@ mod tests {
 
     /// The owner claim: only the code's SHA-256 goes on the server (as the plugin's hash_string
     /// writes it), the answer is taken in once and its file removed (an empty one too)
+    /// The claimed Owner's password only ever goes in "_pw" (a private userinfo key), and every
+    /// friends.cfg the app writes pins amx_password_field to it, whatever was there
+    #[test]
+    fn owner_password_key_is_pinned() {
+        assert_eq!(password_setinfo("Secret123456"), vec!["+setinfo".to_string(), "_pw".into(), "Secret123456".into()]);
+        assert!(PASSWORD_FIELD.starts_with('_'));
+        let edited = "// mine\nhostname \"X\"\namx_password_field \"pw\"\nAMX_PASSWORD_FIELD setinfo\n";
+        let out = with_password_field_line(edited);
+        assert_eq!(out.matches("amx_password_field").count() + out.matches("AMX_PASSWORD_FIELD").count(), 1);
+        assert!(out.ends_with("amx_password_field \"_pw\"\n") && out.contains("hostname \"X\""));
+        assert_eq!(with_password_field_line(&out), out, "the same twice");
+        let dir = std::env::temp_dir().join(format!("ls-pwfield-{}", std::process::id()));
+        write_join(&dir, "S", "", false, false).unwrap();
+        assert!(std::fs::read_to_string(dir.join("friends.cfg")).unwrap().contains("amx_password_field \"_pw\""));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
     #[test]
     fn owner_claim_hashed_and_taken_in_once() {
         assert_eq!(claim_hash("abc"), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
