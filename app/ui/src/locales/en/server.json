@@ -1270,6 +1270,11 @@
       "savedResPlayersJoiningGet_other": "Saved {{name}}.res: players joining get {{count}} files with the map.",
       "theFileCouldntBeSaved": "The file couldn't be saved in the maps folder ({{reason}})."
     },
+    "drafts": {
+      "couldntMakeFolder": "Couldn't make the folder for recovery copies ({{reason}}).",
+      "couldntWrite": "Couldn't write the recovery copy ({{reason}}).",
+      "unknownTool": "That tool doesn't keep drafts."
+    },
     "editor": {
       "assets": {
         "appIsntReady": "The app isn't ready.",

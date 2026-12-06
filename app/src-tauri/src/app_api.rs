@@ -469,6 +469,22 @@ async fn api_restart(State(st): State<Shared>, headers: HeaderMap) -> (StatusCod
     (StatusCode::OK, Json(json!({"ok": true})))
 }
 
+#[derive(Deserialize)]
+struct QuitAnswer {
+    id: u64,
+    /// "asking", "yes" or "no"
+    answer: String,
+}
+
+/// The page's answer to "is it fine to quit?" (quitguard.rs).
+async fn api_quit_answer(headers: HeaderMap, Json(req): Json<QuitAnswer>) -> (StatusCode, Json<Value>) {
+    if !from_panel(&headers) {
+        return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
+    }
+    crate::quitguard::answer(req.id, &req.answer);
+    (StatusCode::OK, Json(json!({"ok": true})))
+}
+
 fn restart_soon(st: &Shared) {
     if let Some(app) = st.app.get().cloned() {
         tauri::async_runtime::spawn(async move {
@@ -1038,6 +1054,7 @@ pub fn local_routes() -> Router<Shared> {
         .route("/api/app/update/install", post(api_update_install))
         .route("/api/app/game", post(api_use_game))
         .route("/api/app/restart", post(api_restart))
+        .route("/api/app/quit-answer", post(api_quit_answer))
 }
 
 pub fn routes() -> Router<Shared> {

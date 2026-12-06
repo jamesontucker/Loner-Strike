@@ -12,6 +12,7 @@ import type { Scan } from "./Setup";
 import { BackupSheet, RestoreSheet } from "./Backup";
 import { serverText, tr, Trans, useT, fmtFixed, gameDraws, isPseudo, LANGUAGES, useLang } from "../i18n";
 import { LanguagePicker } from "../i18n/LanguagePicker";
+import { askBeforeQuit } from "../QuitGuard"; // 1.2
 // AI agents (MCP): its own chunk, loaded when Settings opens
 const AgentSettings = lazy(() => import("./AgentSettings"));
 const BackupsDefaults = lazy(() => import("./BackupsDefaults"));
@@ -182,6 +183,8 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
   }, t("updates.checkingLong"));
 
   const install = () => run("app:update:install", async () => {
+    // (unsaved work in a tool: Save / Don't save / Cancel first, QuitGuard.tsx)
+    if (!(await askBeforeQuit("update"))) return;
     const r = await postJson<{ ok?: boolean; error?: string }>("/api/app/update/install").catch(() => ({ error: t("updates.notInstalled") }));
     if (r.error) toast(serverText(r), true);
     else {

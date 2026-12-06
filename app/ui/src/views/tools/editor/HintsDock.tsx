@@ -5,7 +5,7 @@
 import { useEffect, useState } from "react";
 import { HintsPanel } from "../common/HintsPanel";
 import { isDirty, useHints } from "../common/hints";
-import { useDirty } from "../../../store";
+import { useDirty, useSaveOnQuit } from "../../../store";
 import { getStatus } from "./compileApi";
 import { mapNameProblem } from "./mapName";
 import { showPanel } from "./dockState";
@@ -57,6 +57,15 @@ export function useHintKeys() {
   const tool = useEditor((s) => s.tool);
   // (unsaved hints: leaving asks first, like unsaved map changes)
   useDirty("editor-hints", useHints(isDirty));
+  // 1.2: Save on the way out (QuitGuard)
+  useSaveOnQuit("editor-hints", async () => {
+    try {
+      await useHints.getState().save();
+    } catch {
+      return false;
+    }
+    return !isDirty(useHints.getState());
+  });
   useEffect(() => {
     if (tool !== "hint") return;
     showPanel("hints");

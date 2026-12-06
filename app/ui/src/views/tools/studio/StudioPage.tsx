@@ -13,7 +13,8 @@ import { useToolCrumbs } from "../common/shell";
 import { ActionBar } from "../common/ActionBar";
 import { useReportAddress } from "../common/address";
 import { useToolArg } from "../../../stores/tools";
-import { useDirty, useNav } from "../../../store";
+import { useDirty, useNav, useSaveOnQuit } from "../../../store";
+import { DraftBanner, discardDraft, useDraft } from "../common/drafts"; // 1.2
 import { useStudio, activeBreakpoints, checkKey } from "./store";
 import { Canvas, type CanvasApi } from "./Canvas";
 import { builtInSnippets, mySnippets } from "./snippets";
@@ -224,6 +225,12 @@ function Studio({ maps }: ToolProps) {
     (window as unknown as { __studioSkin?: (s: "a" | "none") => void }).__studioSkin = setSkin;
   }, []);
   useDirty("studio", dirty);
+  // 1.2: Save on the way out (QuitGuard), and a recovery copy while it's unsaved
+  useSaveOnQuit("studio", () => save(false), () => void discardDraft("studio"));
+  useDraft("studio", dirty, () => {
+    const g = useStudio.getState().graph;
+    return g ? { name: g.mode.name || g.mode.id, data: { graph: g } } : null;
+  });
   // the open graph is the address ("studio:<id>"), so Back and the crumbs step in and out of it
   // (an open Function's or Macro's tab too: "studio:<id>/<tab>", so Back steps out of it and
   // the mode's crumb goes back to the Event Graph)
@@ -687,6 +694,15 @@ function Studio({ maps }: ToolProps) {
     const returning = !list || list.length > 0;
     const yours = (
       <>
+        <DraftBanner<{ graph: unknown }>
+          tool="studio"
+          onRecover={(d) => {
+            const p = parseGraph(d.graph);
+            if ("error" in p) return toast(serverText(p), true);
+            // opened with its changes unsaved: Save keeps them
+            st.open(p.graph, false);
+          }}
+        />
         <h3 className="st-start-head">{tr("studio:studioPage.yourModes")}</h3>
         {listError ? (
           <p className="st-bad-text">{listError}</p>

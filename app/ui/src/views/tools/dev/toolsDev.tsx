@@ -13,6 +13,7 @@ import { useNav } from "../../../store";
 import { useToolPage } from "../../../stores/toolPage";
 import type { MapInfo } from "../../../types";
 import { ConfirmProvider, PageBoundary, Skeleton, ToastProvider } from "../../../ui";
+import { QuitGuard } from "../../../QuitGuard";
 import { currentAddress, subscribeAddress } from "../common/address";
 import { get } from "../common/api";
 import { TOOL_GROUPS, toolGroupLabel, TOOLS } from "../registry";
@@ -99,6 +100,8 @@ void startDevLanguage().finally(() => createRoot(document.getElementById("root")
       <ConfirmProvider>
         <DevLanguageRoot>
           <Shell />
+          {/* 1.2: the app's question about unsaved work on the way out (tests send ls-quit-ask) */}
+          <QuitGuard />
         </DevLanguageRoot>
       </ConfirmProvider>
     </ToastProvider>

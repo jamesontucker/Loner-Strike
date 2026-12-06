@@ -32,6 +32,7 @@ import { TOOL_GROUPS, toolGroupLabel, TOOLS } from "./views/tools/registry";
 import { CountBadge, useCommunityUpdateNotice, useCommunityUpdates } from "./views/tools/community/chip";
 import { serverText, tr, Trans, useT } from "./i18n";
 import { modeName } from "./gameText";
+import { askBeforeQuit, QuitGuard } from "./QuitGuard"; // 1.2
 
 // The bigger pages load the first time they're opened, so the app starts on a smaller bundle
 const Servers = lazyPage(() => import("./views/Servers").then((m) => ({ default: m.Servers })));
@@ -84,6 +85,8 @@ export default function App() {
       <ToastProvider>
         <ConfirmProvider>
           <Shell />
+          {/* 1.2: unsaved work in a tool is asked about before the app quits */}
+          {ON_THIS_COMPUTER && <QuitGuard />}
           {/* one radio for the whole app, setup included: what's playing carries on from
               setup into the panel (on this computer; phones control the game, not music) */}
           {ON_THIS_COMPUTER && <Radio />}
@@ -636,6 +639,8 @@ function AppUpdateBar({ app }: { app: AppInfo | null }) {
   };
   // (the same key and words as Settings' Install, so both show it's going in)
   const install = () => run("app:update:install", async () => {
+    // (unsaved work in a tool: Save / Don't save / Cancel first, QuitGuard.tsx)
+    if (!(await askBeforeQuit("update"))) return;
     const r = await postJson<{ ok?: boolean; error?: string }>("/api/app/update/install").catch(() => ({ error: tr("nav:update.didntInstall") }));
     if (r.error) toast(serverText(r), true);
     else {

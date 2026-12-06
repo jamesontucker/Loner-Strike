@@ -253,5 +253,7 @@
     "snippet": "snippet",
     "searchEveryFunction": "search every function",
     "definedOnLine": "Defined on line {{line}} of this file."
-  }
+  },
+  "draftFiles_one": "{{count}} plugin file",
+  "draftFiles_other": "{{count}} plugin files"
 }

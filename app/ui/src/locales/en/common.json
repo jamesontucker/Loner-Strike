@@ -181,5 +181,33 @@
   "optionsInfo": {
     "label": "{{name}}: what each choice means",
     "current": "Selected"
+  },
+  "quitGuard": {
+    "title": "Unsaved changes",
+    "text": "You have unsaved changes in {{what}}.",
+    "ask": {
+      "quit": "Save them before quitting?",
+      "update": "Save them before the app restarts to update?",
+      "restart": "Save them before the app restarts?"
+    },
+    "cantSave": {
+      "quit": "Some of them can't be saved from here. Quit anyway?",
+      "update": "Some of them can't be saved from here. Restart to update anyway?",
+      "restart": "Some of them can't be saved from here. Restart anyway?"
+    },
+    "leaveAnyway": {
+      "quit": "Quit without saving",
+      "update": "Update without saving",
+      "restart": "Restart without saving"
+    },
+    "dontSave": "Don't save",
+    "saveFailed": "Not everything could be saved, so the app is staying open. Your changes are still there.",
+    "where": {
+      "editor": "the Map editor",
+      "studio": "Game Mode Studio",
+      "plugins": "Plugin Studio",
+      "creatures": "Creature Studio",
+      "other": "another page"
+    }
   }
 }

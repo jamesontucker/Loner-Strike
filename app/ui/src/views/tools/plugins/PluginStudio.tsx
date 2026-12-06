@@ -6,7 +6,8 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePoll } from "../../../api";
-import { useDirty, useNav } from "../../../store";
+import { useDirty, useNav, useSaveOnQuit } from "../../../store";
+import { DraftBanner, discardDraft, useDraft } from "../common/drafts"; // 1.2
 import { useToolArg } from "../../../stores/tools";
 import { useReportAddress } from "../common/address";
 import { useToolCrumbs } from "../common/shell";
@@ -38,6 +39,9 @@ const stemProblem = (stem: string) => (!stem ? tx("typeName") : !SAFE_STEM.test(
 // what was last saved, per file (kept while the app runs, like the editor's models)
 const savedText = new Map<string, string>();
 const lastResult = new Map<string, CompileResult>();
+// each opened file's encoding (saving a file that isn't open on the way out keeps it)
+const encodingOf = new Map<string, string>();
+type DraftFile = { folder: FolderId; name: string; encoding: string; text: string };
 
 export default function PluginStudio(_: ToolProps) {
   const qc = useQueryClient();
@@ -149,6 +153,7 @@ export default function PluginStudio(_: ToolProps) {
         // a file with unsaved changes keeps them
         const keep = dirty.has(k);
         if (!keep) savedText.set(k, f.text);
+        encodingOf.set(k, f.encoding);
         ed.current.show(k, keep ? null : f.text, !!f.readOnly);
         setOpen({ folder, name, encoding: f.encoding, readOnly: f.readOnly, reset: f.reset, resetHint: f.resetHint, history: f.history });
         const r = lastResult.get(k) ?? null;
@@ -326,6 +331,69 @@ export default function PluginStudio(_: ToolProps) {
 
   actions.current = { save: () => void saveNow(), compile: () => void run("compile"), open: openFile };
 
+  // 1.2: every file with unsaved changes, as kept in the editor
+  const dirtyRef = useRef(dirty);
+  dirtyRef.current = dirty;
+  const unsavedFiles = (): DraftFile[] =>
+    [...dirtyRef.current].flatMap((k) => {
+      const at = k.indexOf("/");
+      const text = mod.current?.modelText(k);
+      return text == null ? [] : [{ folder: k.slice(0, at) as FolderId, name: k.slice(at + 1), encoding: encodingOf.get(k) ?? "utf8", text }];
+    });
+  // Save on the way out (QuitGuard): every changed file, not only the open one
+  useSaveOnQuit(
+    "plugins",
+    async () => {
+      for (const f of unsavedFiles()) {
+        const r = await saveFile(f.folder, f.name, f.text, f.encoding);
+        if (r.error) {
+          toast(serverText(r), true);
+          return false;
+        }
+        const k = keyOf(f.folder, f.name);
+        savedText.set(k, f.text);
+        dirtyRef.current = new Set([...dirtyRef.current].filter((x) => x !== k));
+        setDirty(dirtyRef.current);
+      }
+      return true;
+    },
+    () => void discardDraft("plugins"),
+  );
+  // and a recovery copy while any is unsaved
+  useDraft("plugins", dirty.size > 0, () => {
+    const files = unsavedFiles();
+    return files.length ? { name: files.length === 1 ? files[0].name : tx("draftFiles", { count: files.length }), data: { files } } : null;
+  });
+  /** The recovery copy's files back in the editor, unsaved; the first one opened. */
+  const recover = async (d: { files?: DraftFile[] }) => {
+    const files = (d.files ?? []).filter((f) => ["mine", "game", "include"].includes(f.folder) && typeof f.text === "string");
+    if (!files.length || !mod.current) return;
+    for (const f of files) {
+      const k = keyOf(f.folder, f.name);
+      // (what's on disk is the saved text, so going back to it reads as unchanged)
+      try {
+        const disk = await readFile(f.folder, f.name);
+        savedText.set(k, disk.text);
+      } catch {
+        /* gone since: Save makes it again */
+      }
+      encodingOf.set(k, f.encoding || "utf8");
+      mod.current.modelFor(k, f.text);
+    }
+    const keys = files.map((f) => keyOf(f.folder, f.name));
+    const next = new Set([...dirtyRef.current, ...keys]);
+    dirtyRef.current = next;
+    setDirty(next);
+    setOpenAfter(files[0]);
+  };
+  // (opened once the page knows it's unsaved, so opening keeps the recovered text)
+  const [openAfter, setOpenAfter] = useState<DraftFile | null>(null);
+  useEffect(() => {
+    if (!openAfter || !dirty.has(keyOf(openAfter.folder, openAfter.name))) return;
+    setOpenAfter(null);
+    void openFile(openAfter.folder, openAfter.name);
+  }, [openAfter, dirty, openFile]);
+
   const reset = async () => {
     const o = openRef.current;
     if (!o?.reset) return;
@@ -431,6 +499,7 @@ export default function PluginStudio(_: ToolProps) {
 
   return (
     <div className="ps">
+      <DraftBanner<{ files?: DraftFile[] }> tool="plugins" hidden={!editorReady} onRecover={recover} />
       {!data.compiler && data.compilerProblem && <p className="ps-note warn"><Trans t={tx} k="youCanStillWriteAnd" vars={{ compilerProblem: data.compilerProblem }} /></p>}
       <div className="ps-main">
         <aside id="ps-files" className={`ps-files panel${filesOpen ? " open" : ""}`} aria-label={tx("pluginFiles")}>

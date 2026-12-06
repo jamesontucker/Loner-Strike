@@ -372,6 +372,9 @@ export function modelFor(key: string, text: string | null): monaco.editor.ITextM
   return m;
 }
 
+/** A file's text in the editor (unsaved changes included), or null when it was never opened. */
+export const modelText = (key: string): string | null => models.get(key)?.getValue() ?? null;
+
 export function dropModel(key: string) {
   models.get(key)?.dispose();
   models.delete(key);

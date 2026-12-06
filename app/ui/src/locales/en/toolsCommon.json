@@ -596,5 +596,14 @@
     "checking": "Checking…"
   },
   "hintFacingAny": "any",
-  "hintButtonNearest": "nearest"
+  "hintButtonNearest": "nearest",
+  "drafts": {
+    "kept": "Unsaved changes to {{name}} were kept when Loner-Strike closed.",
+    "keptWhen": "Unsaved changes to {{name}} from {{when}} were kept when Loner-Strike closed.",
+    "recover": "Recover",
+    "recovering": "Recovering…",
+    "discard": "Discard",
+    "untitled": "Untitled",
+    "writeFailed": "Couldn't keep a recovery copy of your unsaved changes: {{reason}} Save soon so they aren't lost."
+  }
 }
