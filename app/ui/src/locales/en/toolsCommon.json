@@ -603,5 +603,10 @@
     "missing": "{{name}} (not in this game)",
     "item": "{{name}} (item)",
     "pick": "Pick a weapon or item…"
+  },
+  "classPicker": {
+    "missing": "{{name}} (not in this game)",
+    "any": "Any class",
+    "none": "None (takes the class away)"
   }
 }

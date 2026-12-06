@@ -21,11 +21,14 @@ import { useFreshFocus } from "./freshFocus";
 import { splitList, tr, Trans } from "../../../i18n";
 import { CreaturePicker } from "../common/CreaturePicker"; // shared creatures (CP-ui)
 import { WeaponPicker, useCustomWeapons } from "../common/WeaponPicker"; // Weapon Studio
+import { ClassPicker, useClassNames } from "../common/ClassPicker"; // Class Studio
 import { AssetField, assetKindOf } from "../common/AssetField"; // T1fix: asset pickers
 import { AssetDefaultField } from "./AssetDefaultField"; // assets (X-fx)
 import { ModelPointPicker } from "./ModelPointPicker"; // Y: Get Bone / Attachment Position
 
 /** Node params that name a creature type (tools/creatures.rs NODE_TYPE_PARAMS). */
+/** Class Studio: settings that name one class (a picker of this game's classes) */
+const CLASS_PARAMS = ["cls.set:class", "cls.on_chosen:name", "cls.on_ability:name"];
 const CREATURE_PARAMS = ["creature.spawn:kind", "turret.setup:type", "creature.for_each:type", "creature.of_type:type", "creature.nearest:type"];
 
 type PV = string | number | boolean;
@@ -228,6 +231,9 @@ function ParamField({ p, value, vars, nodeVar, nodes, onChange, graph, node }: {
   if (p.kind === "path" && assetKindOf(String(p.default ?? value)))
     return <AssetField kind={assetKindOf(String(p.default ?? value))!} value={String(value)} max={64} allowed={PATH_CHARS} label={p.label} onChange={onChange} />;
   if (p.kind === "path") return <TextField value={String(value)} max={64} allowed={PATH_CHARS} onChange={onChange} />;
+  // Class Studio: a class setting picks from this game's classes
+  if (CLASS_PARAMS.includes(`${node.type}:${p.id}`))
+    return <ClassPicker value={String(value)} label={p.label} empty={tr(node.type === "cls.set" ? "toolsCommon:classPicker.none" : "toolsCommon:classPicker.any")} onChange={(v) => /^[a-z0-9_]{0,24}$/.test(v) && onChange(v)} />;
   // shared creatures (CP-ui, for X): a creature type param picks from built-in, your own and installed types
   if (p.kind === "name" && CREATURE_PARAMS.includes(`${node.type}:${p.id}`))
     return <CreaturePicker className="st-field" value={String(value)} label={p.label} onChange={(v) => NAME_CHARS.test(v) && onChange(v)} />;
@@ -305,6 +311,99 @@ function ModeWeapons() {
         </select>
       ) : (
         !custom.length && <p className="st-side-help">{tr("studio:inspector.weapons.makeFirst")}</p>
+      )}
+    </>
+  );
+}
+
+type ModeClassList = { pick: "menu" | "team" | "random" | "forced"; when: "spawn" | "round"; change: "next" | "now"; classes: { class: string; team: "any" | "t" | "ct" }[] };
+const PICKS = ["menu", "team", "random", "forced"] as const;
+const WHENS = ["spawn", "round"] as const;
+const CHANGES = ["next", "now"] as const;
+
+/** The player classes (Class Studio) the mode offers and how players get one: written to
+ *  <mode>.classes.ini on install. None listed: the mode offers no classes. */
+function ModeClasses() {
+  const graph = useStudio((s) => s.graph)!;
+  const edit = useStudio((s) => s.edit);
+  const all = useClassNames();
+  const cur: ModeClassList = (graph as { classes?: ModeClassList }).classes ?? { pick: "menu", when: "spawn", change: "next", classes: [] };
+  const list = cur.classes;
+  // (an empty list is no classes at all: the key goes, like the file)
+  const put = (next: ModeClassList) => edit((g) => { const o = { ...g } as typeof g & { classes?: ModeClassList }; if (next.classes.length) o.classes = next; else delete o.classes; return o; });
+  const free = all.filter((c) => !list.some((o) => o.class === c.name));
+  const teamWord = cur.pick === "team" || cur.pick === "forced" ? "whoGets" : "whoMay";
+  return (
+    <>
+      <h4 className="st-side-sub">{tr("studio:inspector.classes.title")}</h4>
+      <p className="st-side-help">{list.length ? tr(`studio:inspector.classes.pickNote.${cur.pick}`) : tr("studio:inspector.classes.none")}</p>
+      {list.length > 0 && (
+        <div className="st-class-how">
+          <label className="st-side-field">
+            <span>{tr("studio:inspector.classes.pick")}</span>
+            <select className="st-field" value={cur.pick} onChange={(e) => put({ ...cur, pick: e.target.value as ModeClassList["pick"] })}>
+              {PICKS.map((x) => (
+                <option key={x} value={x}>
+                  {tr(`studio:inspector.classes.pickWord.${x}`)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="st-side-field">
+            <span>{tr("studio:inspector.classes.when")}</span>
+            <select className="st-field" value={cur.when} onChange={(e) => put({ ...cur, when: e.target.value as ModeClassList["when"] })}>
+              {WHENS.map((x) => (
+                <option key={x} value={x}>
+                  {tr(`studio:inspector.classes.whenWord.${x}`)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="st-side-field">
+            <span>{tr("studio:inspector.classes.change")}</span>
+            <select className="st-field" value={cur.change} onChange={(e) => put({ ...cur, change: e.target.value as ModeClassList["change"] })}>
+              {CHANGES.map((x) => (
+                <option key={x} value={x}>
+                  {tr(`studio:inspector.classes.changeWord.${x}`)}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      )}
+      <ul className="st-vars-list">
+        {list.map((o, k) => {
+          const shown = all.find((c) => c.name === o.class)?.display || o.class;
+          const missing = all.length > 0 && !all.some((c) => c.name === o.class);
+          return (
+            <li key={o.class} className="st-var">
+              <strong>{shown}</strong>
+              {missing && <span className="st-muted"> {tr("studio:inspector.classes.missing")}</span>}
+              <div className="st-var-row">
+                <select className="st-field" value={o.team} aria-label={tr(`studio:inspector.classes.${teamWord}`, { name: shown })} onChange={(e) => put({ ...cur, classes: list.map((x, j) => (j === k ? { ...x, team: e.target.value as "any" | "t" | "ct" } : x)) })}>
+                  <option value="any">{tr("studio:inspector.weapons.both")}</option>
+                  <option value="t">{tr("studio:inspector.weapons.t")}</option>
+                  <option value="ct">{tr("studio:inspector.weapons.ct")}</option>
+                </select>
+              </div>
+              <button type="button" className="btn small" onClick={() => put({ ...cur, classes: list.filter((_, j) => j !== k) })}>
+                {tr("studio:inspector.remove")}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      {free.length > 0 && list.length < 32 ? (
+        <select className="st-field" value="" aria-label={tr("studio:inspector.classes.add")} onChange={(e) => { const c = all.find((x) => x.name === e.target.value); if (c) put({ ...cur, classes: [...list, { class: c.name, team: c.team === "t" || c.team === "ct" ? c.team : "any" }] }); }}>
+          <option value="">{tr("studio:inspector.classes.add")}</option>
+          {free.map((c) => (
+            <option key={c.name} value={c.name}>
+              {c.display || c.name}
+            </option>
+          ))}
+        </select>
+      ) : (
+        !all.length && <p className="st-side-help">{tr("studio:inspector.classes.makeFirst")}</p>
       )}
     </>
   );
@@ -963,6 +1062,7 @@ export function Inspector() {
         <>
           <ModeSettings />
           <ModeWeapons />
+          <ModeClasses />
           <h4 className="st-side-sub">{tr("studio:inspector.requirements")}</h4>
           <Requirements id={graph.mode.id} />
         </>

@@ -417,6 +417,38 @@
       "add": "Add a weapon…",
       "makeFirst": "Make weapons in Weapon Studio first."
     },
+    "classes": {
+      "title": "Classes",
+      "none": "Add classes made in Class Studio for this mode to offer. With none here, the mode has no classes.",
+      "pick": "How players get one",
+      "when": "When",
+      "change": "A new pick applies",
+      "pickWord": {
+        "menu": "Pick from a menu",
+        "team": "By team",
+        "random": "At random",
+        "forced": "The mode sets it"
+      },
+      "pickNote": {
+        "menu": "Each player picks from a menu (say /class reopens it).",
+        "team": "Each player gets the first class listed for their team.",
+        "random": "Each player gets one of these at random.",
+        "forced": "Nobody picks: the mode's Set Class nodes hand them out."
+      },
+      "whenWord": {
+        "spawn": "Each spawn",
+        "round": "Once a round"
+      },
+      "changeWord": {
+        "next": "Next spawn",
+        "now": "At once"
+      },
+      "whoMay": "Who may pick {{name}}",
+      "whoGets": "Who gets {{name}}",
+      "missing": "(not in this game)",
+      "add": "Add a class…",
+      "makeFirst": "Make classes in Class Studio first."
+    },
     "detailsWeapon": "Details · Weapon",
     "thisWeapon": "This weapon's logic",
     "weaponLogicTitle": "Weapon logic",

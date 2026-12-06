@@ -31,6 +31,7 @@ use std::collections::BTreeSet;
 #[path = "collide.rs"]
 mod collide;
 pub(crate) mod p5; // P5: input, cooldowns, pickups, weapon tuning, saving (gen/p5.rs)
+pub(crate) mod cls; // Class Studio: player classes through gm_classes (gen/cls.rs)
 
 // HUD & View: the engine nodes (Y), their own file
 pub(crate) mod engine;
@@ -372,6 +373,9 @@ const EVENTS: &[EventKind] = &[
     EventKind { kind: "wpn.on_equip", sig: "public lsw_ev_equip(const name[], w, owner, target, ent, const Float:pos[3], const Float:normal[3], Float:dmg)", register: &[], prelude: "", guard: "\t#pragma unused name\n\t#pragma unused w\n\t#pragma unused owner\n\t#pragma unused target\n\t#pragma unused ent\n\t#pragma unused pos\n\t#pragma unused normal\n\t#pragma unused dmg", values: &[("player", "owner"), ("weapon", "@str:name")], tail: "", named: Some("@weapon") },
     EventKind { kind: "wpn.on_kill", sig: "public lsw_ev_kill(const name[], w, owner, target, ent, const Float:pos[3], const Float:normal[3], Float:dmg)", register: &[], prelude: "", guard: "\t#pragma unused name\n\t#pragma unused w\n\t#pragma unused owner\n\t#pragma unused target\n\t#pragma unused ent\n\t#pragma unused pos\n\t#pragma unused normal\n\t#pragma unused dmg", values: &[("player", "owner"), ("weapon", "@str:name"), ("victim", "target"), ("pos", "lsg_vfrom(pos)")], tail: "", named: Some("@weapon") },
     EventKind { kind: "wpn.on_item", sig: "public lsw_ev_item(const name[], w, owner, target, ent, const Float:pos[3], const Float:normal[3], Float:dmg)", register: &[], prelude: "", guard: "\t#pragma unused name\n\t#pragma unused w\n\t#pragma unused owner\n\t#pragma unused target\n\t#pragma unused ent\n\t#pragma unused pos\n\t#pragma unused normal\n\t#pragma unused dmg", values: &[("player", "owner"), ("weapon", "@str:name"), ("used", "target")], tail: "", named: Some("@weapon") },
+    // Class Studio: gm_classes' forwards (lsc_on_chosen(id, c), lsc_on_ability(id, c, slot)); the class by its name
+    EventKind { kind: "cls.on_chosen", sig: "public lsc_on_chosen(id, c)", register: &[], prelude: "", guard: "\tnew cname[32]\n\tcopy(cname, charsmax(cname), lsg_lsc_name(c))", values: &[("player", "id"), ("class", "@str:cname")], tail: "", named: Some("@class") },
+    EventKind { kind: "cls.on_ability", sig: "public lsc_on_ability(id, c, slot)", register: &[], prelude: "", guard: "\tnew cname[32]\n\tcopy(cname, charsmax(cname), lsg_lsc_name(c))", values: &[("player", "id"), ("class", "@str:cname"), ("slot", "_:float(slot)")], tail: "", named: Some("@class") },
     EventKind { kind: "br.on_landed", sig: "public ls_on_landed(id)", register: &[], prelude: "", guard: "", values: &[("player", "id")], tail: "", named: None },
     EventKind { kind: "br.on_lobby_end", sig: "public ls_on_lobby_end(squads)", register: &[], prelude: "", guard: "", values: &[("squads", "_:float(squads)")], tail: "", named: None },
     EventKind { kind: "turret.on_placed", sig: "public ls_on_turret(ent, owner)", register: &[], prelude: "", guard: "", values: &[("turret", "ent"), ("owner", "owner >= 1 && owner <= MaxClients ? owner : 0")], tail: "", named: None },
@@ -782,6 +786,9 @@ impl<'a> Gen<'a> {
         // Get Bone / Attachment Position (engine.rs)
         if let Some(e) = p5::pure_value(self, node, n, def, pin) {
             return Val { expr: e, ty }; // P5
+        }
+        if let Some(e) = cls::pure_value(self, node, n, def) {
+            return Val { expr: e, ty }; // Class Studio
         }
         if let Some(e) = engine::pure_value(self, node, n, def, pin) {
             return Val { expr: e, ty };
@@ -1548,6 +1555,7 @@ pub fn generate(checked: &Graph, debug: bool) -> Generated {
     fx::blocks(g, &mut o);
     assets::blocks(g, &mut o); // X-fx
     p5::helpers(g, &mut o); // P5 (after the saved values it builds on)
+    cls::helpers(g, &mut o); // Class Studio
     coverage::blocks(g, &mut o); // EC
     if uses_clock {
         o.line(CLOCK);
@@ -2087,6 +2095,15 @@ pub fn generate(checked: &Graph, debug: bool) -> Generated {
                         o.line(format!("\t{call}"));
                     } else {
                         o.line(format!("\tif (equal(name, {}))\n\t\t{call}", pawn_str(&name)));
+                    }
+                }
+                Some("@class") => {
+                    // (a class event: only that class's, or every one's when empty)
+                    let name = cls::class_text(gen.text(v.nodes[id], v.defs[id], "name"));
+                    if name.is_empty() {
+                        o.line(format!("\t{call}"));
+                    } else {
+                        o.line(format!("\tif (equal(cname, {}))\n\t\t{call}", pawn_str(&name)));
                     }
                 }
                 Some("@name") => {
@@ -4037,6 +4054,10 @@ fn node_code(gen: &Gen, id: &str, o: &mut Out) {
         }
         k if p5::is_action(k) => {
             p5::action(gen, id, n, def, &mut b, &inp, &exit, &next);
+            then_line(&mut b, "then");
+        }
+        k if cls::is_action(k) => {
+            cls::action(gen, id, n, def, &mut b, &inp, &exit, &err);
             then_line(&mut b, "then");
         }
         k if fx::is_action(k) => {
@@ -9059,6 +9080,10 @@ mod tests {
             used.insert(k);
         }
         for k in p5::kinds() {
+            used.insert(k);
+        }
+        // Class Studio: the class nodes are in gen/cls.rs's own test graph
+        for k in cls::kinds() {
             used.insert(k);
         }
         // X-fx: the file nodes are in every_node_assets.graph.json (gen/assets.rs tests it)

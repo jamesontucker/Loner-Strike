@@ -1441,6 +1441,24 @@ node("wpn.on_item", "On Item Used", _wcat, "Runs when a Weapon Studio item is pi
 if _wcat not in data["categories"]:
     data["categories"].insert(data["categories"].index("Projectiles") + 1, _wcat)
 # ==== end Weapon Studio ====
+# ==== Class Studio: player classes (gm_classes through callfunc; docs/CLASSES.md §3) ====
+# Any mode can use them: gm_classes' lsc_on_chosen / lsc_on_ability forwards, and its api_*
+# public functions (nothing happens where gm_classes isn't running). Class name empty: any class.
+cev = dict(event=True)
+_ccat = "Classes"
+_cname = prm("name", "Class name", "name", "")
+_cpick = prm("class", "Class", "text", "", max=24)
+_cslot = prm("slot", "Ability", "choice", "1", choices=[["1", "Ability 1"], ["2", "Ability 2"], ["3", "Ability 3"]])
+node("cls.on_chosen", "On Class Chosen", _ccat, "Runs when a player gets a class (Class Studio): picked from the menu, handed out by the mode, or set by Set Class. It runs as the class is applied at spawn. Leave the class name empty for any.", outputs=[E(), P("player","player","Player"), P("class","text","Class")], params=[_cname], keywords="class chosen picked role hero spawn", **cev)
+node("cls.on_ability", "On Ability Used", _ccat, "Runs after a player uses one of their class's abilities (slot 1, 2 or 3), by its key, a bot, or Use Ability. Leave the class name empty for any.", outputs=[E(), P("player","player","Player"), P("class","text","Class"), P("slot","number","Slot")], params=[_cname], keywords="class ability skill power used key", **cev)
+node("cls.set", "Set Class", _ccat, "Makes a player that class now (Class Studio's name, like medic): its health, speed, model, weapons and abilities. An empty class takes their class away. Done is no when gm_classes isn't running or there's no such class.", inputs=[X, P("player","player","Player",required=True), P("class","text","Class",param="class")], outputs=[E(), P("done","bool","Done")], params=[_cpick], keywords="class set give make role hero change force")
+node("cls.get", "Get Class", _ccat, "The class a player has now (its name, like medic), or empty text for none.", inputs=[P("player","player","Player",required=True)], outputs=[P("out","text","Class")], pure=True, keywords="class of player role hero which")
+node("cls.is", "Class Is", _ccat, "Is the player's class this one? Several names with spaces between: any of them.", inputs=[P("player","player","Player",required=True), P("class","text","Class",param="class")], outputs=[P("out","bool","Is it")], params=[prm("class", "Class", "text", "", max=60)], pure=True, keywords="class is check role hero which")
+node("cls.use_ability", "Use Ability", _ccat, "Uses one of the player's class abilities as if they pressed its key (its cooldown and uses count). Ran is no when it's cooling down, out of uses, or they have no such ability.", inputs=[X, P("player","player","Player",required=True)], outputs=[E(), P("ran","bool","Ran")], params=[_cslot], keywords="class ability skill power use trigger cast")
+node("cls.reset_cooldown", "Reset Ability Cooldown", _ccat, "Ends the cooldown of a player's class ability now (or all three): it's ready again.", inputs=[X, P("player","player","Player",required=True)], outputs=[E()], params=[prm("slot", "Ability", "choice", "0", choices=[["0", "All three"], ["1", "Ability 1"], ["2", "Ability 2"], ["3", "Ability 3"]])], keywords="class ability cooldown reset refresh ready")
+if _ccat not in data["categories"]:
+    data["categories"].insert(data["categories"].index("Weapons") + 1, _ccat)
+# ==== end Class Studio ====
 json.dump(data, open(sys.argv[1], "w"), indent=1, ensure_ascii=False)
 print(len(nodes), "nodes")
 # the node help (X2's node_help.py), remade with the registry

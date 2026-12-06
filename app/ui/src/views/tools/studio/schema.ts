@@ -254,6 +254,15 @@ export const graphSchema = z.object({
     .array(z.object({ weapon: z.string().regex(/^[a-z0-9_]{1,24}$/), price: z.number().int().min(0).max(16000).nullable(), team: z.enum(["any", "t", "ct"]).nullable(), give: z.enum(["buy", "spawn", "off"]) }))
     .max(32)
     .optional(),
+  /** the player classes (Class Studio) it offers and how players get one: <mode>.classes.ini (tools/classes.rs ModeClasses) */
+  classes: z
+    .object({
+      pick: z.enum(["menu", "team", "random", "forced"]).default("menu"),
+      when: z.enum(["spawn", "round"]).default("spawn"),
+      change: z.enum(["next", "now"]).default("next"),
+      classes: z.array(z.object({ class: z.string().regex(/^[a-z0-9_]{1,24}$/), team: z.enum(["any", "t", "ct"]).default("any") })).max(32).default([]),
+    })
+    .optional(),
 });
 
 export type Graph = z.infer<typeof graphSchema>;
