@@ -1836,13 +1836,13 @@ pub fn bot_awareness(g: &Graph, v: &View) -> Vec<Problem> {
     let mut p = Vec::new();
     for n in g.nodes.iter().filter(|n| !n.quiet && !told.contains(n.id.as_str())) {
         // (each starts with BOTS_NOTE)
-        let this_interactable = || Msg::new("studio.check.botsThisInteractable", "Bots won't know about this interactable. Add an Offer to bots or a Bot goal.").en();
-        let this_npc = || Msg::new("studio.check.botsThisNpc", "Bots won't know about this NPC. Add an Offer to bots or a Bot goal.").en();
-        let named = |x: &str| Msg::new("studio.check.botsNamed", "Bots won't know about “{{name}}”. Add an Offer to bots or a Bot goal.").arg("name", x).en();
+        let this_interactable = || Msg::new("studio.check.botsThisInteractable", "Bots won't know about this interactable. Add a “Bots: Offer” or “Bots: Goal” node.").en();
+        let this_npc = || Msg::new("studio.check.botsThisNpc", "Bots won't know about this NPC. Add a “Bots: Offer” or “Bots: Goal” node.").en();
+        let named = |x: &str| Msg::new("studio.check.botsNamed", "Bots won't know about “{{name}}”. Add a “Bots: Offer” or “Bots: Goal” node.").arg("name", x).en();
         let message = match n.kind.as_str() {
             "npc.spawn_use" if !n.params.get("bots").and_then(Value::as_bool).unwrap_or(false) => {
                 let prompt = text(n, "prompt");
-                if prompt.is_empty() { this_interactable() } else { Msg::new("studio.check.botsInteractableNamed", "Bots won't know about the interactable “{{name}}”. Add an Offer to bots or a Bot goal.").arg("name", &prompt).en() }
+                if prompt.is_empty() { this_interactable() } else { Msg::new("studio.check.botsInteractableNamed", "Bots won't know about the interactable “{{name}}”. Add a “Bots: Offer” or “Bots: Goal” node.").arg("name", &prompt).en() }
             }
             "npc.spawn" if talks => {
                 let name = text(n, "name");
@@ -3099,7 +3099,7 @@ mod tests {
         let got = notes(&g);
         assert_eq!(got.iter().map(|x| x.1.as_str()).collect::<Vec<_>>(), ["lever", "term"], "{got:#?}");
         assert!(got.iter().all(|x| x.0 == "warning"));
-        assert_eq!(got[0].2, "Bots won't know about the interactable \u{201c}Pull the lever\u{201d}. Add an Offer to bots or a Bot goal.");
+        assert_eq!(got[0].2, "Bots won't know about the interactable \u{201c}Pull the lever\u{201d}. Add a “Bots: Offer” or “Bots: Goal” node.");
         assert!(got[1].2.contains("\u{201c}terminal\u{201d}"));
         // an NPC counts once the mode talks through NPCs; a Bots: Offer at it tells the bots
         let mut talk = base.clone();
