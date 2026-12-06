@@ -28,7 +28,17 @@
     "shotgun": "Pump shotgun",
     "sniper": "Bolt-action sniper",
     "pistol": "Heavy pistol",
-    "launcher": "Plasma launcher"
+    "launcher": "Plasma launcher",
+    "translocator": "Translocator (teleport to the disc)",
+    "disc_launcher": "Bouncing disc launcher",
+    "cluster_grenade": "Cluster grenade launcher",
+    "cluster_bomblet": "Cluster bomblet (a part)",
+    "chain_lightning": "Chain lightning gun",
+    "grappling_hook": "Grappling hook",
+    "sticky_mine": "Sticky mine",
+    "medkit": "Medkit (item)",
+    "quad_damage": "Quad damage (power-up)",
+    "shock_rifle": "Shock rifle (with a logic graph)"
   },
   "duplicate": "Duplicate",
   "remove": "Remove",
@@ -727,6 +737,7 @@
     "open": "Open logic graph",
     "opening": "Opening…",
     "saveFirst": "Save the weapon first.",
-    "graphName": "{{name}} logic"
+    "graphName": "{{name}} logic",
+    "madeWith": "{{name}} comes with a logic graph: open it with Open logic graph, compile it in Game Mode Studio."
   }
 }

@@ -23,7 +23,12 @@ test.beforeEach(async ({ page }) => {
   await page.route("**/api/**", (r) => json(r, {}));
   await page.route("**/api/tools/weapons", (r) =>
     json(r, {
-      game: "Counter-Strike", file: "addons/amxmodx/configs/gamemodes/weapons.ini", exists: true, weapons: WEAPONS, installed: [], templates: [], problems: [],
+      game: "Counter-Strike", file: "addons/amxmodx/configs/gamemodes/weapons.ini", exists: true, weapons: WEAPONS, installed: [], problems: [],
+      templates: [
+        row("cluster_grenade", { display: "Cluster grenade launcher", projectile: "grenade", more: { proj_split: "cluster_bomblet", proj_fuse: "1.5" } }),
+        row("cluster_bomblet", { display: "Cluster bomblet", projectile: "grenade", more: { part: "1" } }),
+        { ...row("shock_rifle", { display: "Shock rifle (with logic)", spread: "laser" }), logic: { schema: "loner-strike/graph", version: 4, mode: { id: "lsw_shock_rifle", name: "Shock rifle logic", description: "", weapon: "shock_rifle" }, variables: [], comments: [], nodes: [{ id: "n1", type: "wpn.on_hit", pos: { x: 80, y: 80 }, params: { name: "shock_rifle" } }], edges: [] } },
+      ],
       bases: [{ name: "usp", class: "pistol", mode: "semi", rate: 0.15, clip: 12, ammo_max: 100, slot: 1, speed: 250, team: 0 }],
       limits: { ranges: [], classes: ["pistol", "smg", "shotgun", "rifle", "sniper", "mg"], fireModes: ["semi", "auto", "burst", "pump", "bolt"], spreads: ["laser", "cone", "pattern"], projectiles: ["none", "bolt", "rocket", "grenade", "plasma"], effects: ["none", "tracer", "explode", "fire", "freeze"], teams: ["any", "t", "ct"], maxWeapons: 32, maxName: 24, maxDisplay: 47, layer: schema },
     }),
@@ -77,5 +82,24 @@ test("the creative layer: effects with pictures, physics, behaviors, items", asy
   expect(g.nodes[0]).toMatchObject({ type: "wpn.on_fire", params: { name: "chain" } });
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(wide).toBeLessThanOrEqual(1);
+  expect(errors).toEqual([]);
+});
+
+test("examples: a cluster grenade brings its bomblet, the shock rifle its logic graph", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const saved: Record<string, unknown>[] = [];
+  await page.route("**/api/tools/studio/graph/*", (r) => (saved.push(r.request().postDataJSON()), json(r, { ok: true })));
+  await page.goto("/tools-dev.html?open=weapons");
+  await page.getByRole("combobox").filter({ hasText: /New from/ }).selectOption("cluster_grenade");
+  await page.getByRole("alertdialog").getByRole("button", { name: "Make" }).click();
+  await expect(page.getByRole("option", { name: /my_cluster_grenade · Rifle/ })).toBeVisible();
+  await expect(page.getByRole("option", { name: /cluster_bomblet · Part/ })).toBeVisible();
+  await page.getByRole("combobox").filter({ hasText: /New from/ }).selectOption("shock_rifle");
+  await page.getByRole("alertdialog").getByRole("button", { name: "Make" }).click();
+  await expect.poll(() => saved.length).toBe(1);
+  const g = (saved[0] as { graph: { mode: { id: string; weapon: string }; nodes: { params: { name: string } }[] } }).graph;
+  expect(g.mode).toMatchObject({ id: "lsw_my_shock_rifle", weapon: "my_shock_rifle" });
+  expect(g.nodes[0].params.name).toBe("my_shock_rifle");
   expect(errors).toEqual([]);
 });

@@ -121,7 +121,7 @@ export const weaponNames = (signal?: AbortSignal) => get<{ weapons: { name: stri
 
 /** The fields a Weapon has (what's saved), from a row that also has picked/summary/from. */
 export const plain = (r: WeaponRow | Weapon): Weapon => {
-  const { picked: _p, summary: _s, from: _f, ...w } = r as WeaponRow;
+  const { picked: _p, summary: _s, from: _f, logic: _l, ...w } = r as WeaponRow & { logic?: unknown };
   return w;
 };
 

@@ -13,10 +13,12 @@ import { ActionBar } from "../common/ActionBar";
 import { errorText, useBusy } from "../common/api";
 import { matches, searchWords } from "../common/search";
 import { useToolCrumbs } from "../common/shell";
-import { checkWeapons, giveInGame, liveStatus, plain, saveWeapons, weaponStatus, type Checked, type Problem, type Status, type Weapon } from "./weaponsApi";
+import { checkWeapons, giveInGame, liveStatus, plain, saveWeapons, weaponStatus, type Checked, type Problem, type Status, type Weapon, type WeaponRow } from "./weaponsApi";
 import { WeaponForm } from "./WeaponForm";
 import { LayerForm } from "./LayerForm";
-import { LogicGraph } from "./LogicGraph";
+import { LogicGraph, logicId } from "./LogicGraph";
+import { newUid, type Graph } from "../studio/schema";
+import { saveGraph } from "../studio/studioApi";
 import { remixWeapon } from "../community/communityApi";
 import { ModesTab } from "./ModesTab";
 import { SendWeapons } from "./SendWeapons";
@@ -122,9 +124,29 @@ export default function Weapons() {
     if (!name || taken(name)) return;
     if (typed.trim() && name !== typed.trim()) toast(tx("namedSmall", { name }));
     const nw: Weapon = { ...clone(plain(from)), name };
-    setList([...list, nw]);
+    // an example's split child comes along (a cluster grenade's bomblet), under a free name
+    const added: Weapon[] = [nw];
+    const child = nw.more?.proj_split;
+    const tmpl = child ? st.templates.find((x) => x.name === child) : undefined;
+    if (child && tmpl && !list.some((x) => x.name === child)) {
+      let cn = child;
+      for (let k = 2; taken(cn) || cn === name; k++) cn = `${child}_${k}`.slice(0, st.limits.maxName);
+      added.push({ ...clone(plain(tmpl)), name: cn });
+      nw.more = { ...(nw.more ?? {}), proj_split: cn };
+    }
+    setList([...list, ...added]);
     setInst(null);
     setSel(list.length);
+    // the example with a logic graph: its graph, for this weapon, in your Game Mode Studio folder
+    const logic = (from as WeaponRow & { logic?: Graph }).logic;
+    if (logic) {
+      const g: Graph = clone(logic);
+      g.mode = { ...g.mode, id: logicId(name), weapon: name, uid: newUid() };
+      g.nodes = g.nodes.map((n) => (n.type.startsWith("wpn.on_") ? { ...n, params: { ...n.params, name } } : n));
+      const r = await saveGraph(g).catch((e) => ({ error: errorText(e) }));
+      if ((r as { error?: string }).error) toast((r as { error?: string }).error ?? "", true);
+      else toast(tx("logic.madeWith", { name }));
+    }
   };
   const remove = async () => {
     if (!w) return;

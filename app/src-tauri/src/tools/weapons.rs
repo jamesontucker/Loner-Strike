@@ -1099,7 +1099,7 @@ pub fn status(f: &Files) -> Result<Value, String> {
         "exists": text.is_some(),
         "weapons": own.iter().map(weapon_json).collect::<Vec<_>>(),
         "installed": installed.iter().map(|(w, from)| { let mut v = weapon_json(w); v["from"] = json!(from); v }).collect::<Vec<_>>(),
-        "templates": templates().iter().map(weapon_json).collect::<Vec<_>>(),
+        "templates": templates().iter().map(|t| { let mut v = weapon_json(t); if let Some(g) = template_logic(&t.name, &t.name) { v["logic"] = g; } v }).collect::<Vec<_>>(),
         "bases": BASES,
         "problems": problems,
         "limits": limits(),
@@ -1234,7 +1234,166 @@ pub fn templates() -> Vec<Weapon> {
             w.cost = 5000.0;
             w.reload = 3.0;
         }),
+        // ---- the creative layer's examples (docs/WEAPONS.md §7.7), settings and behaviors only
+        mk("translocator", "Translocator", &|w| {
+            w.class = "pistol".into();
+            w.base = "usp".into();
+            w.fire_mode = "semi".into();
+            w.damage = 0.0;
+            w.clip = 1.0;
+            w.reserve = 0.0;
+            w.rate = 0.6;
+            w.projectile = "grenade".into();
+            w.proj_speed = 900.0;
+            w.proj_gravity = 0.8;
+            w.cost = 1000.0;
+            for (k, v) in [("role", "movement"), ("ammo_use", "0"), ("proj_bounces", "4"), ("proj_elastic", "0.45"), ("proj_friction", "0.3"), ("proj_sticky", "world"), ("proj_life", "30"), ("proj_max", "1"),
+                ("on_secondary", "teleport telefrag=1"), ("fx_trail", "trail color=80,160,255 size=4 life=0.6"), ("fx_bounce", "sparks")] {
+                w.set(k, v);
+            }
+        }),
+        mk("disc_launcher", "Disc launcher", &|w| {
+            w.class = "rifle".into();
+            w.fire_mode = "semi".into();
+            w.damage = 45.0;
+            w.clip = 10.0;
+            w.reserve = 30.0;
+            w.rate = 0.7;
+            w.projectile = "plasma".into();
+            w.proj_speed = 1300.0;
+            w.cost = 3200.0;
+            for (k, v) in [("proj_bounces", "5"), ("proj_elastic", "1"), ("proj_friction", "0"), ("proj_life", "4"), ("proj_size", "6"), ("fx_bounce", "sparks | light color=120,200,255 size=120 life=0.2"), ("fx_trail", "trail color=120,200,255 size=6 life=0.4")] {
+                w.set(k, v);
+            }
+        }),
+        mk("cluster_grenade", "Cluster grenade launcher", &|w| {
+            w.class = "rifle".into();
+            w.fire_mode = "semi".into();
+            w.damage = 20.0;
+            w.clip = 3.0;
+            w.reserve = 6.0;
+            w.rate = 1.2;
+            w.projectile = "grenade".into();
+            w.proj_speed = 800.0;
+            w.proj_gravity = 1.0;
+            w.effect = "explode".into();
+            w.effect_radius = 180.0;
+            w.effect_damage = 60.0;
+            w.cost = 4500.0;
+            for (k, v) in [("proj_bounces", "2"), ("proj_fuse", "1.5"), ("proj_split", "cluster_bomblet"), ("proj_split_count", "5"), ("proj_split_spread", "120"), ("fx_impact", "explosion size=25 | shake who=near")] {
+                w.set(k, v);
+            }
+        }),
+        mk("cluster_bomblet", "Cluster bomblet", &|w| {
+            w.class = "rifle".into();
+            w.projectile = "grenade".into();
+            w.proj_speed = 350.0;
+            w.proj_gravity = 1.0;
+            w.effect = "explode".into();
+            w.effect_radius = 120.0;
+            w.effect_damage = 45.0;
+            w.cost = 0.0;
+            for (k, v) in [("part", "1"), ("proj_bounces", "1"), ("proj_fuse", "0.8"), ("fx_impact", "explosion size=15")] {
+                w.set(k, v);
+            }
+        }),
+        mk("chain_lightning", "Chain lightning gun", &|w| {
+            w.class = "rifle".into();
+            w.fire_mode = "semi".into();
+            w.damage = 30.0;
+            w.rate = 0.5;
+            w.spread = "laser".into();
+            w.cost = 3800.0;
+            for (k, v) in [("chain", "3"), ("chain_range", "400"), ("chain_keep", "0.7"), ("fx_trail", "beam color=120,170,255 size=30 life=0.2"), ("fx_hit", "light color=120,170,255 size=150 life=0.3")] {
+                w.set(k, v);
+            }
+        }),
+        mk("grappling_hook", "Grappling hook", &|w| {
+            w.class = "pistol".into();
+            w.base = "deagle".into();
+            w.fire_mode = "semi".into();
+            w.damage = 0.0;
+            w.clip = 1.0;
+            w.reserve = 0.0;
+            w.rate = 1.0;
+            w.projectile = "bolt".into();
+            w.proj_speed = 2500.0;
+            w.cost = 1200.0;
+            for (k, v) in [("role", "movement"), ("ammo_use", "0"), ("proj_sticky", "world"), ("proj_life", "6"), ("proj_max", "1"), ("on_stick", "grapple speed=900 time=4"), ("on_secondary", "release")] {
+                w.set(k, v);
+            }
+        }),
+        mk("sticky_mine", "Sticky mine", &|w| {
+            w.class = "pistol".into();
+            w.base = "fiveseven".into();
+            w.fire_mode = "semi".into();
+            w.damage = 0.0;
+            w.clip = 2.0;
+            w.reserve = 4.0;
+            w.rate = 1.0;
+            w.projectile = "grenade".into();
+            w.proj_speed = 600.0;
+            w.proj_gravity = 1.0;
+            w.effect = "explode".into();
+            w.effect_radius = 200.0;
+            w.effect_damage = 90.0;
+            w.cost = 900.0;
+            for (k, v) in [("role", "utility"), ("proj_sticky", "world"), ("proj_mine", "120"), ("proj_arm", "1"), ("proj_life", "90"), ("proj_max", "3"), ("fx_impact", "explosion size=30 | shake who=near")] {
+                w.set(k, v);
+            }
+        }),
+        mk("medkit", "Medkit", &|w| {
+            w.clip = 2.0;
+            w.cost = 400.0;
+            for (k, v) in [("kind", "item"), ("item_use", "carry"), ("on_use", "heal hps=50"), ("fx_fire", "light color=80,255,120 size=120 life=0.4")] {
+                w.set(k, v);
+            }
+        }),
+        mk("quad_damage", "Quad damage", &|w| {
+            w.cost = 3000.0;
+            for (k, v) in [("kind", "item"), ("item_use", "touch"), ("item_time", "15"), ("item_stack", "add"), ("on_pickup", "power mult=4 time=15"), ("fx_fire", "ring color=180,80,255 size=150")] {
+                w.set(k, v);
+            }
+        }),
+        // the example with a logic graph (template_logic): hits leave an implosion, kills a firework
+        mk("shock_rifle", "Shock rifle (with logic)", &|w| {
+            w.class = "rifle".into();
+            w.fire_mode = "semi".into();
+            w.damage = 38.0;
+            w.rate = 0.45;
+            w.spread = "laser".into();
+            w.cost = 3500.0;
+            for (k, v) in [("fx_trail", "beam color=200,120,255 size=20 life=0.15")] {
+                w.set(k, v);
+            }
+        }),
     ]
+}
+
+/// The example weapon that comes with a logic graph (Game Mode Studio): `name`'s graph, for a
+/// weapon of that name (Weapon Studio saves it with the weapon made from the example).
+pub fn template_logic(template: &str, name: &str) -> Option<Value> {
+    if template != "shock_rifle" {
+        return None;
+    }
+    let id = super::weaponkind::logic_id(name);
+    Some(json!({
+        "schema": super::studio::graph::SCHEMA, "version": super::studio::graph::VERSION,
+        "mode": {"id": id, "name": "Shock rifle logic", "description": "Hits implode, kills burst", "weapon": name},
+        "variables": [], "comments": [],
+        "nodes": [
+            {"id": "n1", "type": "wpn.on_hit", "pos": {"x": 80, "y": 80}, "params": {"name": name}},
+            {"id": "n2", "type": "fun.burst", "pos": {"x": 420, "y": 80}, "params": {"kind": "implosion", "count": 1}},
+            {"id": "n3", "type": "wpn.on_kill", "pos": {"x": 80, "y": 320}, "params": {"name": name}},
+            {"id": "n4", "type": "fun.burst", "pos": {"x": 420, "y": 320}, "params": {"kind": "firework", "count": 2, "r": 200, "g": 120, "b": 255}}
+        ],
+        "edges": [
+            {"id": "e1", "from": {"node": "n1", "pin": "then"}, "to": {"node": "n2", "pin": "exec"}},
+            {"id": "e2", "from": {"node": "n1", "pin": "pos"}, "to": {"node": "n2", "pin": "pos"}},
+            {"id": "e3", "from": {"node": "n3", "pin": "then"}, "to": {"node": "n4", "pin": "exec"}},
+            {"id": "e4", "from": {"node": "n3", "pin": "pos"}, "to": {"node": "n4", "pin": "pos"}}
+        ]
+    }))
 }
 
 /// Modes this game has, each with what it offers (its own list, or the default).
@@ -1491,6 +1650,29 @@ pub fn routes() -> Router<Shared> {
 
 #[cfg(test)]
 mod tests {
+    /// The shipped examples (docs/WEAPONS.md §7.7) check clean together, survive the file, and
+    /// the one with logic has a graph the Studio builds.
+    #[test]
+    fn the_examples_are_clean() {
+        let all = templates();
+        let errors: Vec<Problem> = check(&all).into_iter().filter(|p| p.error).collect();
+        assert!(errors.is_empty(), "{errors:?}");
+        let back = parse(&write("", &all));
+        for (a, b) in all.iter().zip(back.iter()) {
+            assert_eq!(a.settled(), *b, "{}", a.name);
+        }
+        for n in ["translocator", "disc_launcher", "cluster_grenade", "chain_lightning", "grappling_hook", "sticky_mine", "medkit", "quad_damage", "shock_rifle"] {
+            assert!(all.iter().any(|w| w.name == n), "{n}");
+        }
+        assert!(all.iter().find(|w| w.name == "medkit").unwrap().is_item());
+        assert!(all.iter().find(|w| w.name == "cluster_bomblet").unwrap().is_part());
+        let g = super::super::studio::graph::parse(&template_logic("shock_rifle", "my_shock").unwrap().to_string()).unwrap();
+        let problems = super::super::studio::graph::validate(&g);
+        assert!(!super::super::studio::graph::has_errors(&problems), "{problems:?}");
+        assert_eq!((g.mode.weapon.as_str(), g.mode.id.as_str()), ("my_shock", "lsw_my_shock"));
+        assert!(template_logic("medkit", "x").is_none());
+    }
+
     use super::*;
 
     #[test]
