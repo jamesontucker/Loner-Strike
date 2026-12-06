@@ -233,7 +233,7 @@ test("Mode balance: a weapon test pits a custom weapon against stock ones and re
   await page.getByRole("combobox", { name: "Map" }).selectOption("de_dust2");
   await expect(page.getByTestId("bal-mode")).toHaveValue("csdm");
   await page.getByTestId("bal-weapon").selectOption("plasma");
-  // no rounds in Deathmatch: the weapon test moves to Classic, and Deathmatch is greyed out
+  // no rounds in Deathmatch: the weapon test moves to Classic, and Deathmatch is grayed out
   await expect(page.getByTestId("bal-mode")).toHaveValue("classic");
   await expect(page.getByTestId("bal-mode").locator('option[value="csdm"]')).toBeDisabled();
   await expect(page.getByText("A weapon test needs rounds, two teams and buying")).toBeVisible();

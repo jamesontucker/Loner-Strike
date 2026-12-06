@@ -482,7 +482,7 @@ using medkits (with `lsw_buy_anywhere 1`: aim_map's buy zones didn't take them).
   their way at arm's length (`api_drop_toward`, like gm_botfun's drop for a teammate); getting no
   nearer for 5 s of walking (or 20 s in all), it drops it where it stands and says it's too far.
 - *Weapon test modes*: it needs rounds, two teams and buying, so it runs on Classic or Match
-  (`balance::DUEL_MODES`); another pick moves to Classic, in the UI (the others greyed out, with a
+  (`balance::DUEL_MODES`); another pick moves to Classic, in the UI (the others grayed out, with a
   note) and on the server's side alike.
 
 **Tested.** Python: services/serverlist test_weapons (8) and the whole list service suite.
@@ -539,7 +539,7 @@ the earlier rounds' items below.
 12. As a human: "buy me a <weapon>" from across the spawn: a bot buys it, walks over after freeze
     time and drops it at your feet; from somewhere it can't path to: it drops it where it stands
     and says so.
-13. Mode balance with Deathmatch picked: picking a weapon moves it to Classic, Deathmatch greyed.
+13. Mode balance with Deathmatch picked: picking a weapon moves it to Classic, Deathmatch grayed out.
 
 **Rough, for the audit** (known, not hidden):
 - No Rust from this round or the last was compiled or tested (no cargo on the Mac, Arch was down):
