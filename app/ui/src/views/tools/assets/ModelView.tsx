@@ -88,7 +88,7 @@ function Fit({ bundle, scale = 1 }: { bundle: ModelBundle; scale?: number }) {
     const size: [number, number, number] = [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]];
     const wide = Math.hypot(size[0] * 0.57, size[1] * 0.82);
     const half = Math.max(3, size[2] * 0.55, wide / 2 / Math.max(aspect, 0.5));
-    const d = half / Math.tan(((45 / 2) * Math.PI) / 180) + Math.min(Math.hypot(size[0], size[1]) / 4, 40);
+    const d = (half * 1.2) / Math.tan(((45 / 2) * Math.PI) / 180) + Math.min(Math.hypot(size[0], size[1]) / 4, 40);
     camera.position.set(c.x + d * 0.8, c.y + d * 0.25, c.z - d * 0.55);
     camera.near = Math.max(0.1, d / 200);
     camera.far = d * 50;
