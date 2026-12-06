@@ -50,6 +50,7 @@
 #define MAX_W       32
 #define MAX_PAT     12
 #define TASK_SPAWN  7741100
+#define TASK_BOTITEMS 7741400
 
 /* ---- pdata (CS 1.6; linux adds 4 on weapons, 5 on players) ---- */
 #define XW 4
@@ -203,7 +204,7 @@ new g_remap[33];                   /* bits by CSW id: the HUD entry is ours */
 new g_lastW[33], Float:g_lastHitAt[33];
 new Float:g_altNext[33], Float:g_timerNext[33], Float:g_chargeAt[33], bool:g_charging[33], bool:g_chargeGo[33], Float:g_shotMul[33];
 new g_carry[33][MAX_W];             /* carried items, by weapon index */
-new bool:g_useHeld[33], Float:g_useTap[33], Float:g_botItemNext[33], Float:g_hurtAt[33];
+new bool:g_useHeld[33], Float:g_useTap[33], Float:g_botItemNext[33], Float:g_hurtAt[33], Float:g_botTaste[33];
 new Float:g_heldNext[33], Float:g_hudNext[33];
 new g_abW[33];                     /* the weapon whose behavior last touched this player (kill credit) */
 new g_ctxW = -1;                   /* the weapon whose behaviors are running */
@@ -3351,6 +3352,10 @@ public ham_spawn_post(id)
 	g_shotMul[id] = 1.0;
 	lsab_reset(id);
 	remove_task(TASK_SPAWN + id);
+	/* a bot buys a useful item just after its guns and armor (the brain buys those at once) */
+	remove_task(TASK_BOTITEMS + id);
+	if (is_user_bot(id))
+		set_task(random_float(0.8, 1.8), "task_bot_items", TASK_BOTITEMS + id);
 	for (new w = 0; w < g_n; w++)
 		if (g_offer[w] && g_give[w] == GIVE_SPAWN)
 		{
@@ -3653,7 +3658,48 @@ public server_frame()
 }
 
 public ev_round_start()
+{
 	g_roundStart = get_gametime();
+}
+
+/* each bot: with money to spare, a carried item it'd want (healing or armor; a power-up for the
+   bolder ones), the way it takes grenades. Its own taste decides how often (made once a map) */
+public task_bot_items(task)
+{
+	new id = task - TASK_BOTITEMS;
+	{
+		if (!is_user_alive(id) || !is_user_bot(id))
+			return;
+		if (g_botTaste[id] <= 0.0)
+			g_botTaste[id] = random_float(0.25, 0.95);
+		new money = cs_get_user_money(id);
+		if (get_pcvar_num(g_cDebug))
+			log_amx("[weapons] bot %d items: money %d taste %.2f", id, money, g_botTaste[id]);
+		for (new w = 0; w < g_n; w++)
+		{
+			if (g_kind[w] != KIND_ITEM || g_itemHow[w] != ITEM_CARRY || !g_offer[w] || g_give[w] != GIVE_BUY || g_carry[id][w] > 0)
+				continue;
+			new i = BHI(w, TRG_USE), want = 0;
+			for (new k = 0; k < g_bhn[i]; k++)
+			{
+				switch (g_bh[i][k][LSAB_KIND])
+				{
+					case LSAB_HEAL, LSAB_ARMOR: want = 2;
+					case LSAB_POWER, LSAB_SPEED, LSAB_INVISIBLE, LSAB_SHIELD, LSAB_AMMO: want = max(want, 1);
+				}
+			}
+			/* (money left for next round: 1000 kept; a power-up only for the bolder tastes) */
+			if (!want || money - g_price[w] < 1000 || random_float(0.0, 1.0) > g_botTaste[id] * (want == 2 ? 1.0 : 0.6))
+				continue;
+			if (buy(id, w, true))
+			{
+				money = cs_get_user_money(id);
+				if (get_pcvar_num(g_cDebug))
+					log_amx("[weapons] bot %d bought item %s", id, g_name[w]);
+			}
+		}
+	}
+}
 
 stock bool:has_custom(id, w)
 {
@@ -3698,6 +3744,8 @@ stock buy(id, w, bool:quiet)
 	{
 		if (!quiet && !is_user_bot(id))
 			client_print(id, print_center, "%L", id, reason);
+		if (get_pcvar_num(g_cDebug))
+			log_amx("[weapons] %d can't buy %s: %s", id, g_name[w], reason);
 		return 0;
 	}
 	new r;
@@ -4051,6 +4099,7 @@ public client_disconnected(id)
 	{
 		arrayset(g_carry[id], 0, MAX_W);
 		g_charging[id] = false;
+		g_botTaste[id] = 0.0;
 		lsab_reset(id);
 	}
 }
