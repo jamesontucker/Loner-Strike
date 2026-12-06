@@ -274,7 +274,7 @@ Weaker weapons (a 250 rpm rifle with a 3 deg cone, a slow plasma launcher) were 
 by most bots, as intended: 2 bought in 5 rounds. The shotgun and sniper went unbought in this
 run (only bots whose favorite is that kind weigh them up; few of the 10 were).
 
-## 7. The creative layer (plan, agreed 2026-12-06; not built yet unless marked)
+## 7. The creative layer (agreed 2026-12-06; built on this branch, see §7.10 for status)
 
 The user asked for "any super creative idea" (a UT99 translocator, a bouncing disc), for every
 slot to take stock and custom assets, for built-in effects, and for agents to build weapons over
@@ -336,7 +336,7 @@ telefrag option), knockback and self-boost, grapple / pull, freeze / slow, burn 
 over time, lifesteal, mine (sticky / proximity), remote detonate, homing, gravity change, shield /
 deflect, spawn a creature (Creature Studio type), zoom level, charge-up shot, alt-fire mode
 switch, steal ammo, mark / reveal target, play an effect.
-weapons.ini: `on_<trigger> = <behavior> key=value ...; <behavior> ...` (up to 4 per trigger).
+weapons.ini: `on_<trigger> = <behavior> key=value ... | <behavior> ...` (up to 4 per trigger; `|` between entries because weapons.ini takes `;` and `#` as comments).
 
 ### 7.5 Weapon logic in Game Mode Studio's graph
 For anything the blocks don't cover: a weapon may carry a small graph, edited on the Studio's
@@ -367,3 +367,66 @@ docs/MCP.md gets "Make a weapon with an agent" with the translocator as the exam
 Inputs are the game's keys (fire, alt fire, reload, use). Alt actions need animations in the
 first-person model. No client prediction: projectiles and teleports show a ping late online.
 Effects and entities have per-second caps.
+
+
+### 7.10 As built (2026-12-06)
+
+**Where it lives.** Effects: `include/ls_fx.inc` (Game Mode Studio's Effect Burst draws through it
+too: `LSFX_USE_LSG` routes the budget into `lsg_msg_room`). Behaviors: `include/ls_abilities.inc`
+(weapon-agnostic; a Class Studio includes it as is: dash and jetpack are there). Runtime:
+`gm_customweapons.sma`. App: `weaponlayer.rs` (the one schema the studio, MCP and checks read),
+`weaponassets.rs` (file checks), `weaponviz.rs` (visualizer as data), `weaponkind.rs` (sharing,
+logic graphs), `mcp/weapon_tools.rs`. UI: `LayerForm.tsx`, `FxPreview.tsx`, `projPath.ts`,
+`LogicGraph.tsx`. Brain: `ls-weapons` (roles).
+
+**Keys** (all flat, as `weapon_schema` lists them): `kind` (weapon|item), `role` (gun|utility|
+movement), `part`, `ammo_use`, `alt_rate`, `timer`; projectile `proj_accel proj_drag proj_bounces
+proj_elastic proj_friction proj_sticky proj_pierce proj_life proj_fuse proj_arm proj_homing
+proj_home_cone proj_retarget proj_return proj_orbit proj_orbit_speed proj_split proj_split_count
+proj_split_on proj_split_spread proj_split_time proj_remote proj_size proj_spin proj_max proj_mine`;
+hitscan `ricochet ricochet_angle penetrate penetrate_keep chain chain_range chain_keep beam_heal
+cone_area cone_range`; items `item_use (touch|carry) item_time item_stack (restart|add|keep)
+model_item snd_use`; `fx_<fire|hit|world|trail|impact|bounce|kill|headshot>`;
+`on_<primary|secondary|reload|held|timer|hit|kill|bounce|stick|pierce|split|return|expire|proj_hit|
+impact|use|pickup>`. Split children are other weapons marked `part = 1` (never sold or given).
+
+**Items.** A touch item works at once (map pickups through `ls_weapon_spawner`, loot, shops, buy).
+A carried item goes in the pocket: a double tap of use (never while facing an entity, or near a
+planted bomb, hostage, ball, mounted gun or vehicle, or riding one), `say /use`, `lsw_use`. Timed
+power-ups show on a HUD line with their seconds. Bots buy useful carried items with spare money,
+use them when they help, and map pickups pull them through gm_components' attract hints.
+
+**Weapon logic graphs.** A Game Mode Studio graph with `mode.weapon` set (id `lsw_<name>`): weapon
+events only, always filtered to its weapon, so it does nothing unless that weapon is in play. It
+compiles to a plugin listed in `configs/plugins-lsw-logic.ini` (`<plugin>.amxx ; weapon <name> uid
+<uid>`), never a mode; community modes and mode server sends refuse `mode.weapon`. It travels with
+its weapon: packed (renamed, its files relocated), built on install, kept in the library, remixed
+with the copy, carried to servers, removed with the weapon.
+
+**Tested in game** (testbench_ubuntu W1, aim_map, bots driven by a bench plugin): translocator
+(bounce, rest, teleport), chain lightning (30, then 21 on the second), flamethrower cone and burn,
+ricochet, disc, cluster grenade (fuse, 5 bomblets, each explodes), sticky mine (arms, 100 to 30),
+medkit, quad damage (a 4x shot kills), homing, boomerang with pierce, remote charge, mode switch,
+freeze, creature spawn, jet pack item (4 behaviors), projectile cap refused and logged, weapon
+event forwards with the generator's signature, bots holstering a translocator, bots buying and
+using medkits (with `lsw_buy_anywhere 1`: aim_map's buy zones didn't take them).
+
+**Rough, for the audit** (known, not hidden):
+- No Rust in this round was compiled or tested (no cargo on the Mac, Arch was down): every new
+  `#[test]` waits for the Arch run. The Studio's compat fixtures with any `fun.*` node change
+  (ls_fx include, lsg_burst) and need a reviewed `UPDATE_COMPAT=1`.
+- Grapple, charge-up, lifesteal, shield deflect and telefrag were not seen working with bots (bots
+  fight the pull, don't hold the trigger); they need a human check.
+- Bots don't use a translocator well (the stretch goal); they never fight with it.
+- Dependencies: a shared weapon carries the weapons it needs and its logic; a shared mode only
+  declares the custom weapons it uses and the install says which are missing (it doesn't fetch them).
+  Maps and creatures that name custom weapons don't declare them yet.
+- Not done from §7.9 / item 9: the weapon balance test in the Mode balance tester (MCP's
+  `weapon_visualize` gives damage, shots to kill and DPS meanwhile), bot orders naming custom
+  weapons, Creature Studio resistance by weapon class, a 2D-view icon for spawners (3D shows the
+  model). Carried items vanish on death (no drop).
+- The visualizer's projectile path (TS and Rust) is a side view with a floor and one wall; homing,
+  return and orbit are named, not drawn.
+- `precache_note` estimates the game's own precache (230 models, 330 sounds); it can't know the map.
+- The plugin's per-weapon arrays are sized for 32 weapons x 17 triggers x 4 behaviors; memory is
+  fine (about 530 KB data) but parsing a long list past 400 characters is cut.
