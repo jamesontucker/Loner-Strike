@@ -339,6 +339,7 @@ Still left:
 - **Projectiles** for spitters (a visible glob with travel time): a ranged attack hits when it's made. Gibs on death.
 - **Our own creature models** (4 + boss) as first candidates; the types use Half-Life's models (and stand-ins) today.
 - **Custom behaviors** through Game Mode Studio nodes beyond spawning, targeting and the creature events.
+- **Bots**: `ls_mode enemyclass @creatures` (§5, proposed), so bots read the registry for adopted and passive creatures too.
 
 ## 7b. Measured: crowds, stuck and animations (2026-11-12)
 
