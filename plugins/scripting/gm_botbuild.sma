@@ -84,6 +84,12 @@
 	  - each zombie bot goes for an opening: mostly the weakest (a gap, the door, a low wall),
 	    some the nearest, and packs up at it; at a wall it can't get through it hacks at it
 	    and jumps now and then. Zombies carry the brain's zombie role (ls_mode role zombie)
+	  - crawling in (anyone's base, a person's most of all): the mesh knows nothing of what's built
+	    out of blocks, so the ground round the humans is felt out with a crouching player's box
+	    (a few steps a tick, from a human outwards): that finds the low tunnel, its turns and its
+	    mouth, and the way along it from anywhere near. A zombie bot whose way in is one (or who
+	    gets no nearer otherwise) is walked along it, ducked as long as it's low, one behind the
+	    other at the mouth; one that gets nowhere backs out and leaves it a while
 	  - a builder killed comes back a zombie (Base Builder) and plays as one
 
 	Needs: gm_botnav and a navigation mesh for the map (without one nothing happens), Base
@@ -208,8 +214,10 @@ new Float:g_OpOutD[MAX_CAND][MAX_OPEN]                 // the builders' walk fro
 new g_SpotN, g_SpotAt
 new g_SpotNo[MAX_SPOT]                                 // its number (the file's first "base" line is 1)
 new Float:g_Spot[MAX_SPOT][3], g_SpotArea[MAX_SPOT]
+new bool:g_Replan
 new bool:g_Marked                                      // the candidates are Base spots
 new g_CandSpot[MAX_CAND], g_LastSpot = -1
+new bool:g_CandBad[MAX_CAND], bool:g_Reached[MAX_ACT]    // no builder got there in a whole build time
 new Float:g_SpotW[MAX_SPOT], Float:g_SpotL[MAX_SPOT], g_SpotDir[MAX_SPOT]   // its size (0.0: none set), the quarter turn it faces (-1 none)
 new bool:g_Plot[MAX_CAND], Float:g_PlotLo[MAX_CAND][2], Float:g_PlotHi[MAX_CAND][2]
 new Float:g_HSpawn[3]
@@ -241,6 +249,38 @@ new g_BEnt[MAX_BLK], g_BState[MAX_BLK], g_BBy[MAX_BLK]
 new Float:g_BSize[MAX_BLK][3], Float:g_BOff[MAX_BLK][3], Float:g_BHome[MAX_BLK][3], Float:g_BFetch[MAX_BLK][3]
 new Float:g_BFar[MAX_ACT][MAX_BLK]                      // Base spots: the walk from each base to it (-1.0: none)
 new g_BTurns[MAX_BLK], Float:g_BTurn[MAX_BLK][4][3]   // its shapes, turned 0-3 times
+
+// ---- the ways in to the humans, crawled too (fields of points 12 units apart) ----------------
+#define FIELDS     3
+#define PTS        4096                                // points a field
+#define STEP       12.0
+#define GROW       40                                  // points looked round from a tick (all fields together)
+#define HASH       8192
+#define CRAWL_TICK 0.05
+#define TASK_CRAWL 48724
+#define MAX_RISE   52.0
+enum { F_NONE, F_GROWING, F_READY }
+new g_FState[FIELDS], g_FN[FIELDS], g_FAt[FIELDS], Float:g_FOrg[FIELDS][3], Float:g_FNext[FIELDS], Float:g_FUsed[FIELDS]
+new Float:g_FX[FIELDS][PTS], Float:g_FY[FIELDS][PTS], Float:g_FZ[FIELDS][PTS]
+new g_FIx[FIELDS][PTS], g_FIy[FIELDS][PTS]
+new g_FTo[FIELDS][PTS][4]                              // the points next to it (-1 none)
+new g_FCan[FIELDS][PTS]                                // bits 0-3: it can be walked to that one; 4-7: by a jump; 8: crouched only
+new g_FDist[FIELDS][PTS]                               // steps to the nearest human (-1: no way)
+new g_FHash[FIELDS][HASH], g_FChain[FIELDS][PTS]
+new g_FQueue[PTS]
+// each zombie on its way in
+new g_CF[33] = { -1, ... }, g_CN[33], bool:g_COn[33], bool:g_CDuck[33], bool:g_CJump[33], bool:g_CWait[33], bool:g_CBack[33]
+new Float:g_CTo[33][3], g_CBest[33], Float:g_CBestAt[33], Float:g_CUntil[33], Float:g_COff[33], Float:g_CBackUntil[33], Float:g_CWaitAt[33]
+
+// ---- out of the zombies' side ----------------------------------------------------------------
+// (a mesh learned with the barrier shut has no way through it: the brain finds no path to the
+// builders and the zombies hang about their own side all round. The places it's only a few steps
+// from one mesh to the other, looked for once the barrier's gone)
+#define CROSSINGS  4
+#define TASK_CROSS 48725
+new g_XWalk[33] = { -1, ... }
+new g_XState, g_XArea, g_XN                            // 0 not yet, 1 looking, 2 done
+new Float:g_XGap[CROSSINGS], Float:g_XA[CROSSINGS][3], Float:g_XB[CROSSINGS][3]
 
 // ---- each bot --------------------------------------------------------------------------------
 new g_Style[33], g_Quota[33], g_Task[33], g_TBlk[33], g_TOp[33], g_TLeg[33]
@@ -304,6 +344,7 @@ public plugin_cfg()
 	// (gm_botnav reads the mesh in its plugin_cfg: work the base out a moment later)
 	set_task(1.5, "task_plan", TASK_PLAN)
 	set_task(TICK, "task_tick", TASK_TICK, _, _, "b")
+	set_task(CRAWL_TICK, "task_crawl", TASK_CRAWL, _, _, "b")
 }
 
 public plugin_end()
@@ -338,6 +379,9 @@ reset_bot(id)
 	g_DoorHold[id] = false
 	g_WalkIn[id] = false
 	g_ZPlot[id] = false
+	crawl_off(id)
+	g_COff[id] = 0.0
+	g_XWalk[id] = -1
 	g_NextPower[id] = 0.0
 	g_Retry[id] = 0
 	g_Placed[id] = 0
@@ -1487,10 +1531,20 @@ fit_opening(o)
 public ev_newround()
 {
 	end_build()
+	crawl_reset()
 	remove_task(TASK_WATCH)
 	g_ActN = 0
 	g_Act[0] = g_Act[1] = -1
 	g_Building = false
+	if (g_Replan)
+	{
+		g_Replan = g_Marked = false
+		g_CandN = g_SpotN = g_SpotAt = g_SeedAt = 0
+		arrayset(g_Plot, false, MAX_CAND)
+		arrayset(g_InBase, 0, MAX_AREAS)
+		g_Plan = 1
+		task_plan()
+	}
 	for (new id = 1; id <= 32; id++)
 		reset_bot(id)
 	if (g_Brain)
@@ -1513,6 +1567,9 @@ human_bots(list[32])
 
 public bb_start_build()
 {
+	// (picking places anew, a second's work)
+	if (get_pcvar_num(g_pOn) && g_Plan == 1 && bb_build() && g_CandSpot[0])
+		set_task(1.0, "bb_start_build")
 	if (!get_pcvar_num(g_pOn) || g_Plan != 2)
 		return
 	if (g_Brain)
@@ -1538,15 +1595,20 @@ public bb_start_build()
 	if (g_CandN > 2 && r > 85)
 		first = 2
 	// (Base spots: any of them, not the last round's again)
+	new usable = g_CandN
 	if (g_Marked)
 	{
-		for (new i = g_CandN - 1; i > 0; i--)
+		usable = 0
+		for (new k = 0; k < g_CandN; k++)
+			if (!g_CandBad[k])
+				order[usable++] = k
+		for (new i = usable - 1; i > 0; i--)
 		{
 			new j = random(i + 1), t = order[i]
 			order[i] = order[j]
 			order[j] = t
 		}
-		first = g_CandN > 1 && order[0] == g_LastSpot ? 1 : 0
+		first = usable > 1 && order[0] == g_LastSpot ? 1 : 0
 		g_LastSpot = order[first]
 	}
 	g_ActN = 1
@@ -1556,9 +1618,9 @@ public bb_start_build()
 	// each with its own builders, as a full pub ends up with two or three camps
 	new bots[32]
 	new nb = human_bots(bots)
-	if (nb >= get_pcvar_num(g_pSplit) && g_CandN > 1)
+	if (nb >= get_pcvar_num(g_pSplit) && usable > 1)
 	{
-		for (new i = 0; i < g_CandN && g_ActN < 2; i++)
+		for (new i = 0; i < usable && g_ActN < 2; i++)
 		{
 			new k = order[i]
 			if (k != g_Act[0] && (g_Marked || get_distance_f(g_Center[k], g_Center[g_Act[0]]) > 500.0))
@@ -1568,6 +1630,7 @@ public bb_start_build()
 	for (g_S = 0; g_S < g_ActN; g_S++)
 	{
 		start_slot()
+		g_Reached[g_S] = false
 		if (g_Marked)
 			log_amx("[botbuild] building base %d, at Base spot %d", g_Act[g_S], g_CandSpot[g_Act[g_S]])
 	}
@@ -1766,6 +1829,7 @@ public bb_start_prep()
 		return
 	tell_walls()
 	report_build("prep")
+	check_spots()
 	// (Base Builder put every builder back at the spawn: in to their spots now - the door's
 	// holders picked first, the best of each base's builders)
 	pick_door_holders()
@@ -1774,11 +1838,40 @@ public bb_start_prep()
 			set_task(random_float(0.2, 1.5), "task_defend", id)
 }
 
+// A Base spot no builder got to in the whole build time (a climb bots can't do, whatever the mesh
+// says): not used again on this map. None left: the bots pick, from the next round
+check_spots()
+{
+	if (!g_Marked || !g_Stat[ST_TRIP])
+		return
+	new left
+	for (new sl = 0; sl < g_ActN; sl++)
+	{
+		if (g_Reached[sl] || g_CandBad[g_Act[sl]])
+			continue
+		g_CandBad[g_Act[sl]] = true
+		log_amx("[botbuild] Base spot %d left out from now on: none of the builders got there", g_CandSpot[g_Act[sl]])
+	}
+	for (new k = 0; k < g_CandN; k++)
+		if (!g_CandBad[k])
+			left++
+	if (left)
+		return
+	log_amx("[botbuild] none of the map's Base spots can be used: bots pick their own places")
+	g_Replan = true
+}
+
 public bb_start_release()
 {
 	if (g_Brain)
 		server_cmd("ls_mode phase fight")
 	g_ReleaseAt = get_gametime()
+	if (g_XState == 0 && g_AN > 0)
+	{
+		g_XState = 1
+		g_XArea = g_XN = 0
+		set_task(0.5, "task_cross", TASK_CROSS)
+	}
 	if (!g_ActN)
 		return
 	tell_walls()
@@ -1972,6 +2065,8 @@ public task_tick()
 
 build_tick(id, Float:now)
 {
+	if (g_Marked && !g_Reached[g_S] && in_base(id))
+		g_Reached[g_S] = true
 	switch (g_Task[id])
 	{
 		case T_NONE:
@@ -3014,6 +3109,11 @@ public fw_cmdstart(id, uc, seed)
 		set_uc(uc, UC_Buttons, buttons & ~IN_USE)
 		return FMRES_IGNORED
 	}
+	if (g_COn[id] && get_user_team(id) == USER_ZOMBIE)
+	{
+		crawl_cmd(id, uc, buttons)
+		return FMRES_IGNORED
+	}
 	if (g_ZBash[id] && get_user_team(id) == USER_ZOMBIE)
 	{
 		new Float:me[3]
@@ -3719,6 +3819,11 @@ zombie_tick(id, Float:now)
 	g_ZUntil[id] = now + random_float(6.0, 12.0)
 	new Float:me[3]
 	pev(id, pev_origin, me)
+	if (cross_over(id, me, now))
+		return
+	// (as many of them as there are humans elsewhere - a person's own base - go for those)
+	if (hunt_others(id, me, now))
+		return
 	new bool:nearest = random_num(1, 100) <= 35
 	new best = -1, bestS, Float:bestVal = 999999.0, Float:bestAlong, bool:bestWay
 	for (g_S = 0; g_S < g_ActN; g_S++)
@@ -3775,6 +3880,7 @@ zombie_tick(id, Float:now)
 	new Float:spot[3]
 	// (a way in: aimed just inside, the path goes through it; none: packed up outside it)
 	op_point(best, bestAlong, bestWay ? 56.0 : -56.0, spot)
+	server_cmd("ls_mode goal_clear %d hunt", id)
 	g_ZTarget[id] = best
 	g_ZBash[id] = !bestWay
 	op_point(best, bestAlong, -24.0, g_ZAt[id])
@@ -3788,6 +3894,767 @@ zombie_tick(id, Float:now)
 		return
 	}
 	server_cmd("ls_mode goal %d go_hold %.0f %.0f %.0f 0 72 %.0f 96", id, spot[0], spot[1], spot[2], g_ZUntil[id] - now + 2.0)
+}
+
+// Whether an area is on the zombies' own piece of the mesh, cut off from the builders'
+bool:cut_off(a)
+{
+	return a >= 0 && a < g_AN && g_DZ[a] >= 0.0 && g_DH[a] < 0.0
+}
+
+// A few of the zombies' areas a tick: the nearest place across to the builders' mesh
+public task_cross()
+{
+	new done, Float:a[3], Float:b[3], Float:m[3], Float:f
+	while (g_XArea < g_AN && done < 4)
+	{
+		new z = g_XArea++
+		if (!cut_off(z))
+			continue
+		done++
+		for (new h = 0; h < g_AN; h++)
+		{
+			if (g_DH[h] < 0.0 || g_Z[h] > g_Z[z] + 18.0 || g_Z[h] < g_Z[z] - 160.0)
+				continue
+			new Float:gx = floatmax(0.0, floatmax(g_X0[h] - g_X1[z], g_X0[z] - g_X1[h])), Float:gy = floatmax(0.0, floatmax(g_Y0[h] - g_Y1[z], g_Y0[z] - g_Y1[h]))
+			new Float:gap = gx + gy
+			if (gap > 320.0 || (g_XN >= CROSSINGS && gap >= g_XGap[CROSSINGS - 1]))
+				continue
+			span(g_X0[z], g_X1[z], g_X0[h], g_X1[h], a[0], b[0])
+			span(g_Y0[z], g_Y1[z], g_Y0[h], g_Y1[h], a[1], b[1])
+			a[2] = g_Z[z] + 40.0
+			b[2] = floatmax(g_Z[h] + 40.0, g_Z[z] + 40.0)
+			engfunc(EngFunc_TraceHull, a, b, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
+			get_tr2(0, TR_flFraction, f)
+			if (f < 1.0 || get_tr2(0, TR_StartSolid))
+				continue
+			// (and ground to walk on between)
+			for (new i = 0; i < 2; i++)
+				m[i] = (a[i] + b[i]) * 0.5
+			m[2] = a[2]
+			new Float:down[3]
+			down = m
+			down[2] = g_Z[h] - 60.0
+			engfunc(EngFunc_TraceLine, m, down, IGNORE_MONSTERS, 0, 0)
+			get_tr2(0, TR_flFraction, f)
+			if (f >= 1.0)
+				continue
+			keep_crossing(gap, a, b)
+		}
+	}
+	if (g_XArea < g_AN)
+	{
+		set_task(0.05, "task_cross", TASK_CROSS)
+		return
+	}
+	g_XState = 2
+	for (new i = 0; i < g_XN; i++)
+		log_amx("[botbuild] the zombies' way out: from %d %d %d to %d %d %d", floatround(g_XA[i][0]), floatround(g_XA[i][1]), floatround(g_XA[i][2]),
+			floatround(g_XB[i][0]), floatround(g_XB[i][1]), floatround(g_XB[i][2]))
+}
+
+// A spot in each of two stretches, as near each other as can be (the middle of what they share),
+// a step in from their ends
+span(Float:z0, Float:z1, Float:h0, Float:h1, &Float:z, &Float:h)
+{
+	new Float:lo = floatmax(z0, h0), Float:hi = floatmin(z1, h1)
+	if (hi > lo)
+	{
+		z = h = (lo + hi) * 0.5
+		return
+	}
+	new Float:iz = floatmin(16.0, (z1 - z0) * 0.5), Float:ih = floatmin(16.0, (h1 - h0) * 0.5)
+	z = floatclamp(lo, z0 + iz, z1 - iz)
+	h = floatclamp(hi, h0 + ih, h1 - ih)
+	if (h0 > z1)
+	{
+		z = z1 - iz
+		h = h0 + ih
+	}
+	else if (z0 > h1)
+	{
+		z = z0 + iz
+		h = h1 - ih
+	}
+}
+
+// The shortest few, each its own place
+keep_crossing(Float:gap, const Float:a[3], const Float:b[3])
+{
+	new at = g_XN
+	for (new i = 0; i < g_XN; i++)
+		if (dist2d(a, g_XA[i]) < 64.0)
+		{
+			if (gap >= g_XGap[i])
+				return
+			at = i
+			break
+		}
+	if (at >= CROSSINGS)
+		at = CROSSINGS - 1
+	else if (at == g_XN)
+		g_XN++
+	g_XGap[at] = gap
+	vec_copy(a, g_XA[at])
+	vec_copy(b, g_XB[at])
+	// (sorted: the longest goes first)
+	while (at > 0 && g_XGap[at] < g_XGap[at - 1])
+	{
+		new Float:t, Float:v[3]
+		t = g_XGap[at]; g_XGap[at] = g_XGap[at - 1]; g_XGap[at - 1] = t
+		vec_copy(g_XA[at], v); vec_copy(g_XA[at - 1], g_XA[at]); vec_copy(v, g_XA[at - 1])
+		vec_copy(g_XB[at], v); vec_copy(g_XB[at - 1], g_XB[at]); vec_copy(v, g_XB[at - 1])
+		at--
+	}
+}
+
+// A zombie on its own side, cut off from the builders': to the nearest place across, and over
+bool:cross_over(id, Float:me[3], Float:now)
+{
+	if (g_XState != 2 || !g_XN || !cut_off(botnav_area_at(me)))
+	{
+		if (g_XWalk[id] >= 0)
+		{
+			g_XWalk[id] = -1
+			botnav_stop(id)
+		}
+		return false
+	}
+	new best, Float:bestD = 999999.0
+	for (new i = 0; i < g_XN; i++)
+	{
+		new Float:d = get_distance_f(me, g_XA[i])
+		if (d < bestD)
+		{
+			bestD = d
+			best = i
+		}
+	}
+	g_ZUntil[id] = now + 0.6
+	g_ZTarget[id] = -1
+	g_ZBash[id] = false
+	g_ZPlot[id] = false
+	if (dist2d(me, g_XA[best]) < 56.0)
+	{
+		botnav_stop(id)
+		g_XWalk[id] = -1
+		crawl_off(id)
+		vec_copy(g_XB[best], g_CTo[id])
+		g_CDuck[id] = g_CJump[id] = g_CWait[id] = false
+		g_COn[id] = true
+		g_CUntil[id] = now + dist2d(me, g_XB[best]) / 200.0 + 0.5
+		g_ZUntil[id] = g_CUntil[id]
+		return true
+	}
+	// (walked there: the brain has its own ideas of its side - a hold is only roughly there)
+	new st = botnav_status(id)
+	if (g_XWalk[id] != best || st == BN_FAILED || st == BN_ARRIVED || st == 0)
+	{
+		g_XWalk[id] = best
+		botnav_path_to(id, g_XA[best])
+	}
+	return true
+}
+
+// The humans away from the bots' bases (people build their own): a zombie's share of the time,
+// the nearest of them mostly (true: it's going)
+bool:hunt_others(id, const Float:me[3], Float:now)
+{
+	new list[32], n, all, Float:p[3], near, Float:nearD = 999999.0
+	for (new h = 1; h <= MaxClients; h++)
+	{
+		if (!is_user_alive(h) || get_user_team(h) != USER_HUMAN)
+			continue
+		all++
+		pev(h, pev_origin, p)
+		new bool:at
+		for (new sl = 0; sl < g_ActN; sl++)
+			if (get_distance_f(p, g_Center[g_Act[sl]]) < 500.0)
+				at = true
+		if (at)
+			continue
+		list[n++] = h
+		new Float:d = get_distance_f(me, p)
+		if (d < nearD)
+		{
+			nearD = d
+			near = h
+		}
+	}
+	if (!n || random(all) >= n)
+		return false
+	new h = random_num(1, 100) <= 70 ? near : list[random(n)]
+	pev(h, pev_origin, p)
+	g_ZTarget[id] = -1
+	g_ZBash[id] = false
+	g_ZPlot[id] = false
+	// (after that player, not a spot to hold near it)
+	server_cmd("ls_mode goal_clear %d go_hold", id)
+	server_cmd("ls_mode goal %d hunt %.0f %.0f %.0f %d 85 %.0f", id, p[0], p[1], p[2], h, g_ZUntil[id] - now + 2.0)
+	return true
+}
+
+// ---- crawling in ---------------------------------------------------------------------------
+
+crawl_reset()
+{
+	for (new f = 0; f < FIELDS; f++)
+		g_FState[f] = F_NONE
+	for (new id = 1; id <= 32; id++)
+	{
+		crawl_off(id)
+		g_COff[id] = 0.0
+	}
+}
+
+crawl_off(id)
+{
+	g_COn[id] = false
+	g_CF[id] = -1
+	g_CBest[id] = 99999
+	g_CUntil[id] = 0.0
+	g_CBackUntil[id] = 0.0
+	g_CWaitAt[id] = 0.0
+	g_CBack[id] = false
+}
+
+// (how long it takes, in the debug log)
+new g_CrawlMs, g_CrawlMax, g_CrawlN
+
+public task_crawl()
+{
+	new t0 = tickcount()
+	crawl_think()
+	new ms = tickcount() - t0
+	g_CrawlMs += ms
+	g_CrawlMax = max(g_CrawlMax, ms)
+	if (++g_CrawlN >= 400)
+	{
+		if (g_CrawlMax)
+			dbg("crawl: %d ms in %d ticks, %d at most", g_CrawlMs, g_CrawlN, g_CrawlMax)
+		g_CrawlMs = g_CrawlMax = g_CrawlN = 0
+	}
+}
+
+crawl_think()
+{
+	// (the blocks are locked once the build time's over: what's felt out holds for the round)
+	if (!get_pcvar_num(g_pOn) || !(bb_game() || bb_prep()))
+		return
+	new Float:now = get_gametime()
+	static turn
+	turn++
+	new grow = GROW
+	for (new f = 0; f < FIELDS; f++)
+	{
+		if (g_FState[f] == F_NONE)
+		{
+			if (now >= g_FNext[f])
+			{
+				g_FNext[f] = now + 1.0
+				field_start(f, now)
+			}
+		}
+		else if (g_FState[f] == F_GROWING)
+		{
+			while (grow > 0 && g_FAt[f] < g_FN[f] && g_FN[f] < PTS - 4)
+			{
+				field_look(f, g_FAt[f]++)
+				grow--
+			}
+			if (g_FAt[f] >= g_FN[f] || g_FN[f] >= PTS - 4)
+			{
+				g_FState[f] = F_READY
+				g_FNext[f] = 0.0
+				g_FUsed[f] = now
+				dbg("field %d: %d points", f, g_FN[f])
+			}
+		}
+		// (one field's ways worked out anew a tick: the humans move about in it)
+		else if (now >= g_FNext[f] && turn % FIELDS == f)
+		{
+			g_FNext[f] = now + 1.0
+			if (!field_ways(f) || now - g_FUsed[f] > 12.0)
+				g_FState[f] = F_NONE
+		}
+	}
+	if (!bb_game())
+		return
+	// each zombie ten times a second
+	for (new id = 1 + turn % 2; id <= MaxClients; id += 2)
+		if (is_user_alive(id) && is_user_bot(id) && get_user_team(id) == USER_ZOMBIE)
+			crawl_tick(id, now)
+}
+
+Float:feet_of(id)
+{
+	new Float:p[3]
+	pev(id, pev_origin, p)
+	return p[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0)
+}
+
+// A field from a human no other has: the one with the most zombies about
+field_start(f, Float:now)
+{
+	new best, bestN = -1, Float:p[3], Float:z[3]
+	for (new h = 1; h <= MaxClients; h++)
+	{
+		if (!is_user_alive(h) || get_user_team(h) != USER_HUMAN || !(pev(h, pev_flags) & FL_ONGROUND))
+			continue
+		pev(h, pev_origin, p)
+		new bool:had
+		for (new o = 0; o < FIELDS; o++)
+		{
+			if (o == f || g_FState[o] == F_NONE)
+				continue
+			// (one growing may come to it yet)
+			if (field_at(o, p[0], p[1], feet_of(h)) >= 0 || (g_FState[o] == F_GROWING && get_distance_f(p, g_FOrg[o]) < 300.0))
+				had = true
+		}
+		if (had)
+			continue
+		new n
+		for (new i = 1; i <= MaxClients; i++)
+		{
+			if (!is_user_alive(i) || get_user_team(i) != USER_ZOMBIE)
+				continue
+			pev(i, pev_origin, z)
+			new Float:d = get_distance_f(p, z)
+			if (d < 600.0)
+				n += 4
+			else if (d < 1500.0)
+				n++
+		}
+		if (n > bestN)
+		{
+			bestN = n
+			best = h
+		}
+	}
+	if (!best)
+		return
+	pev(best, pev_origin, p)
+	p[2] = feet_of(best)
+	// (the ground under it: it may stand on another's head)
+	z = p
+	p[2] += 18.5
+	z[2] -= 100.0
+	engfunc(EngFunc_TraceHull, p, z, IGNORE_MONSTERS, HULL_HEAD, 0, 0)
+	new Float:fr
+	get_tr2(0, TR_flFraction, fr)
+	p[2] += (z[2] - p[2]) * fr - 18.0
+	vec_copy(p, g_FOrg[f])
+	g_FN[f] = 0
+	g_FAt[f] = 0
+	arrayset(g_FHash[f], -1, HASH)
+	g_FState[f] = F_GROWING
+	g_FUsed[f] = now
+	field_add(f, 0, 0, p[0], p[1], p[2])
+}
+
+field_key(ix, iy)
+{
+	return ((ix * 73) ^ (iy * 8191 + iy)) & (HASH - 1)
+}
+
+field_add(f, ix, iy, Float:x, Float:y, Float:z)
+{
+	new n = g_FN[f]++
+	g_FIx[f][n] = ix; g_FIy[f][n] = iy
+	g_FX[f][n] = x; g_FY[f][n] = y; g_FZ[f][n] = z
+	for (new d = 0; d < 4; d++)
+		g_FTo[f][n][d] = -1
+	g_FDist[f][n] = -1
+	new Float:p[3]
+	p[0] = x; p[1] = y; p[2] = z + 37.0
+	engfunc(EngFunc_TraceHull, p, p, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
+	g_FCan[f][n] = get_tr2(0, TR_StartSolid) ? 1 << 8 : 0
+	new k = field_key(ix, iy)
+	g_FChain[f][n] = g_FHash[f][k]
+	g_FHash[f][k] = n
+	return n
+}
+
+// The point in a cell at about that height (-1 none)
+field_get(f, ix, iy, Float:z, Float:tol)
+{
+	for (new n = g_FHash[f][field_key(ix, iy)]; n >= 0; n = g_FChain[f][n])
+		if (g_FIx[f][n] == ix && g_FIy[f][n] == iy && floatabs(g_FZ[f][n] - z) < tol)
+			return n
+	return -1
+}
+
+// The point nearest a spot on the ground (-1: not in the field)
+field_at(f, Float:x, Float:y, Float:z)
+{
+	new ix = floatround((x - g_FOrg[f][0]) / STEP), iy = floatround((y - g_FOrg[f][1]) / STEP)
+	new n = field_get(f, ix, iy, z, 30.0)
+	if (n >= 0)
+		return n
+	new best = -1, Float:bestD = 9999.0
+	for (new dx = -1; dx <= 1; dx++)
+		for (new dy = -1; dy <= 1; dy++)
+		{
+			n = field_get(f, ix + dx, iy + dy, z, 60.0)
+			if (n < 0)
+				continue
+			new Float:d = floatabs(g_FX[f][n] - x) + floatabs(g_FY[f][n] - y) + floatabs(g_FZ[f][n] - z) * 0.5
+			if (d < bestD)
+			{
+				bestD = d
+				best = n
+			}
+		}
+	return best
+}
+
+// Whether a crouching player gets straight from a to b (their middles)
+bool:crawls(const Float:a[3], const Float:b[3])
+{
+	engfunc(EngFunc_TraceHull, a, b, IGNORE_MONSTERS, HULL_HEAD, 0, 0)
+	new Float:f
+	get_tr2(0, TR_flFraction, f)
+	return f >= 1.0 && !get_tr2(0, TR_StartSolid) && !get_tr2(0, TR_AllSolid)
+}
+
+// The four points round one: where a zombie could come to it from
+field_look(f, n)
+{
+	static const DX[] = { 1, 0, -1, 0 }, DY[] = { 0, 1, 0, -1 }
+	// (a tunnel hardly wider than a player: a little to either side too)
+	static const Float:NUDGE[] = { 0.0, 4.0, -4.0 }
+	new Float:a[3], Float:b[3], Float:up[3]
+	for (new d = 0; d < 4; d++)
+	{
+		if (g_FTo[f][n][d] >= 0 || g_FN[f] >= PTS)
+			continue
+		new ix = g_FIx[f][n] + DX[d], iy = g_FIy[f][n] + DY[d]
+		a[0] = g_FX[f][n]; a[1] = g_FY[f][n]; a[2] = g_FZ[f][n] + 18.5
+		new back = (d + 2) & 3
+		new m = field_get(f, ix, iy, g_FZ[f][n], 20.0)
+		if (m >= 0)
+		{
+			b[0] = g_FX[f][m]; b[1] = g_FY[f][m]; b[2] = g_FZ[f][m] + 18.5
+			a[2] = b[2] = floatmax(a[2], b[2])
+			if (crawls(a, b))
+			{
+				g_FTo[f][n][d] = m
+				g_FTo[f][m][back] = n
+				g_FCan[f][n] |= 1 << d
+				g_FCan[f][m] |= 1 << back
+			}
+			continue
+		}
+		new bool:ok, Float:level
+		for (new t = 0; t < sizeof NUDGE && !ok; t++)
+		{
+			b[0] = g_FOrg[f][0] + ix * STEP + (DY[d] ? NUDGE[t] : 0.0)
+			b[1] = g_FOrg[f][1] + iy * STEP + (DX[d] ? NUDGE[t] : 0.0)
+			a[2] = b[2] = level = g_FZ[f][n] + 18.5
+			ok = crawls(a, b)
+			if (ok || t)
+				continue
+			// (a step up or a slope)
+			up[0] = a[0]; up[1] = a[1]; up[2] = level + 18.0
+			if (crawls(a, up))
+			{
+				b[2] = level + 18.0
+				ok = crawls(up, b)
+			}
+		}
+		if (!ok)
+			continue
+		// down to the floor
+		a = b
+		a[2] -= 18.0 + MAX_RISE + 24.0
+		engfunc(EngFunc_TraceHull, b, a, IGNORE_MONSTERS, HULL_HEAD, 0, 0)
+		new Float:fr
+		get_tr2(0, TR_flFraction, fr)
+		if (fr >= 1.0)
+			continue
+		new Float:z = b[2] + (a[2] - b[2]) * fr - 18.0
+		// (what a zombie there has to come up)
+		new Float:rise = g_FZ[f][n] - z
+		if (rise > MAX_RISE)
+			continue
+		m = field_get(f, ix, iy, z, 20.0)
+		if (m < 0)
+			m = field_add(f, ix, iy, b[0], b[1], z)
+		g_FTo[f][n][d] = m
+		g_FTo[f][m][back] = n
+		g_FCan[f][m] |= 1 << back
+		if (rise > 18.0)
+			g_FCan[f][m] |= 16 << back
+		if (rise > -18.0)
+			g_FCan[f][n] |= 1 << d
+	}
+}
+
+// Every point's steps to the nearest human in the field (false: nobody's in it any more)
+bool:field_ways(f)
+{
+	new n = g_FN[f], head, tail, Float:p[3]
+	arrayset(g_FDist[f], -1, n)
+	for (new h = 1; h <= MaxClients; h++)
+	{
+		if (!is_user_alive(h) || get_user_team(h) != USER_HUMAN)
+			continue
+		pev(h, pev_origin, p)
+		new at = field_at(f, p[0], p[1], feet_of(h))
+		if (at >= 0 && g_FDist[f][at] < 0)
+		{
+			g_FDist[f][at] = 0
+			g_FQueue[tail++] = at
+		}
+	}
+	if (!tail)
+		return false
+	while (head < tail)
+	{
+		new at = g_FQueue[head++]
+		for (new d = 0; d < 4; d++)
+		{
+			new m = g_FTo[f][at][d]
+			if (m < 0 || g_FDist[f][m] >= 0 || !(g_FCan[f][m] & (1 << ((d + 2) & 3))))
+				continue
+			g_FDist[f][m] = g_FDist[f][at] + 1
+			g_FQueue[tail++] = m
+		}
+	}
+	return true
+}
+
+// The next point on the way in (or, backing out, on the way out); dir: which side it's on
+field_next(f, n, &dir, bool:out = false)
+{
+	new best = -1, bestD = g_FDist[f][n]
+	for (new d = 0; d < 4; d++)
+	{
+		new m = g_FTo[f][n][d]
+		if (m < 0 || g_FDist[f][m] < 0 || !(g_FCan[f][n] & (1 << d)))
+			continue
+		// (straight on rather than a turn, when it's as good)
+		if (out ? g_FDist[f][m] > bestD : (g_FDist[f][m] < bestD || (g_FDist[f][m] == bestD && best >= 0 && d == dir)))
+		{
+			best = m
+			bestD = g_FDist[f][m]
+			dir = d
+			if (out)
+				break
+		}
+	}
+	return best
+}
+
+// A zombie near the humans: whether it's walked in, and where to next
+crawl_tick(id, Float:now)
+{
+	new Float:me[3], Float:p[3]
+	pev(id, pev_origin, me)
+	new Float:z = feet_of(id)
+	// the field it's in
+	new f = -1, n = -1
+	for (new o = 0; o < FIELDS; o++)
+	{
+		if (g_FState[o] != F_READY)
+			continue
+		new at = field_at(o, me[0], me[1], z)
+		if (at >= 0 && g_FDist[o][at] >= 0 && (f < 0 || g_FDist[o][at] < g_FDist[f][n]))
+		{
+			f = o
+			n = at
+		}
+	}
+	if (f < 0)
+	{
+		// (in the air, or a step off it: on as it was a moment)
+		if (g_COn[id] && now > g_CUntil[id])
+			crawl_off(id)
+		return
+	}
+	g_FUsed[f] = now
+	if (f != g_CF[id])
+	{
+		crawl_off(id)
+		g_CF[id] = f
+	}
+	g_CN[id] = n
+	new dist = g_FDist[f][n]
+	if (dist < g_CBest[id])
+	{
+		g_CBest[id] = dist
+		g_CBestAt[id] = now
+	}
+	else if (dist > g_CBest[id] + 12)
+	{
+		// (pushed back, or the humans moved)
+		g_CBest[id] = dist
+		g_CBestAt[id] = now
+	}
+	if (now < g_COff[id])
+	{
+		g_COn[id] = false
+		return
+	}
+	// right by a human it can get at: the brain's fight
+	for (new h = 1; h <= MaxClients; h++)
+	{
+		if (!is_user_alive(h) || get_user_team(h) != USER_HUMAN)
+			continue
+		pev(h, pev_origin, p)
+		if (get_distance_f(me, p) < 72.0 && sees(id, p, h))
+		{
+			g_COn[id] = false
+			g_CBestAt[id] = now
+			return
+		}
+	}
+	// the way: low anywhere along it?
+	new at = n, dir = -1, bool:low, lowAt = 999, steps
+	while (steps < 260)
+	{
+		if (g_FCan[f][at] & (1 << 8))
+		{
+			low = true
+			lowAt = min(lowAt, steps)
+		}
+		if (!g_FDist[f][at])
+			break
+		at = field_next(f, at, dir)
+		if (at < 0)
+			break
+		steps++
+	}
+	new bool:was = g_COn[id]
+	if (g_CBack[id] && now >= g_CBackUntil[id])
+	{
+		g_CBack[id] = false
+		crawl_off(id)
+		g_COff[id] = now + 3.0
+		return
+	}
+	if (!low && now > g_CUntil[id])
+	{
+		// (no crawling on the way in: the brain's, unless it gets nowhere)
+		g_COn[id] = false
+		if (now - g_CBestAt[id] < 3.0)
+			return
+	}
+	if (!was)
+		g_CBestAt[id] = now
+	g_COn[id] = true
+	g_CUntil[id] = now + (low ? 0.6 : 4.0)
+	// nowhere for a while (not behind another): back out, and leave it a bit
+	new bool:behind = crawl_behind(id, f, dist, me)
+	if (behind)
+		g_CBestAt[id] = floatmax(g_CBestAt[id], now - 2.0)
+	if (!g_CBack[id] && now - g_CBestAt[id] > 5.0)
+	{
+		g_CBack[id] = true
+		g_CBackUntil[id] = now + 1.5
+		g_CBest[id] = 99999
+		g_CBestAt[id] = now
+		dbg("%d: no way on at %.0f %.0f %.0f, backs out", id, me[0], me[1], me[2])
+	}
+	// ducked from a little before it's low to its end
+	g_CDuck[id] = (lowAt <= 3)
+	// one behind the other at the mouth
+	g_CWait[id] = false
+	if (behind && low && lowAt > 0 && lowAt < 8)
+	{
+		if (g_CWaitAt[id] == 0.0)
+			g_CWaitAt[id] = now
+		g_CWait[id] = now - g_CWaitAt[id] < 2.0
+		if (now - g_CWaitAt[id] > 3.0)
+			g_CWaitAt[id] = 0.0
+	}
+	else if (!behind)
+		g_CWaitAt[id] = 0.0
+	// the farthest of the next few points it gets straight to
+	new pts[6], np
+	at = n
+	dir = -1
+	g_CJump[id] = false
+	while (np < (g_CDuck[id] ? 4 : 6))
+	{
+		new m = field_next(f, at, dir, g_CBack[id])
+		if (m < 0)
+			break
+		if (np < 2 && (g_FCan[f][at] & (16 << dir)))
+			g_CJump[id] = true
+		pts[np++] = m
+		at = m
+	}
+	if (!np)
+	{
+		g_COn[id] = false
+		return
+	}
+	new Float:from[3]
+	from[0] = me[0]; from[1] = me[1]; from[2] = z + 19.0
+	new pick = 0
+	for (new i = np - 1; i > 0; i--)
+	{
+		p[0] = g_FX[f][pts[i]]; p[1] = g_FY[f][pts[i]]; p[2] = floatmax(from[2], g_FZ[f][pts[i]] + 19.0)
+		if (crawls(from, p))
+		{
+			pick = i
+			break
+		}
+	}
+	g_CTo[id][0] = g_FX[f][pts[pick]]
+	g_CTo[id][1] = g_FY[f][pts[pick]]
+	g_CTo[id][2] = g_FZ[f][pts[pick]]
+}
+
+// Another zombie right ahead on the same way
+bool:crawl_behind(id, f, dist, const Float:me[3])
+{
+	new Float:p[3]
+	for (new o = 1; o <= MaxClients; o++)
+	{
+		if (o == id || !is_user_alive(o) || get_user_team(o) != USER_ZOMBIE)
+			continue
+		pev(o, pev_origin, p)
+		if (get_distance_f(me, p) < 52.0)
+		{
+			new n = field_at(f, p[0], p[1], feet_of(o))
+			if (n >= 0 && g_FDist[f][n] >= 0 && g_FDist[f][n] < dist)
+				return true
+		}
+	}
+	return false
+}
+
+// The zombie's keys while it's walked in
+crawl_cmd(id, uc, buttons)
+{
+	new Float:me[3], Float:va[3]
+	pev(id, pev_origin, me)
+	get_uc(uc, UC_ViewAngles, va)
+	new Float:dx = g_CTo[id][0] - me[0], Float:dy = g_CTo[id][1] - me[1]
+	new Float:speed = g_CWait[id] ? 0.0 : 400.0
+	new Float:yaw = floatatan2(dy, dx, degrees)
+	// (it looks where it goes)
+	va[1] = yaw
+	if (va[0] > 60.0 || va[0] < -60.0)
+		va[0] = 0.0
+	set_uc(uc, UC_ViewAngles, va)
+	set_uc(uc, UC_ForwardMove, speed)
+	set_uc(uc, UC_SideMove, 0.0)
+	set_uc(uc, UC_UpMove, 0.0)
+	buttons &= ~(IN_JUMP | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_RUN | IN_FORWARD)
+	if (speed > 0.0)
+		buttons |= IN_FORWARD
+	if (g_CDuck[id])
+		buttons |= IN_DUCK
+	else
+	{
+		buttons &= ~IN_DUCK
+		if (g_CJump[id])
+			buttons |= (pev(id, pev_flags) & FL_ONGROUND) ? IN_JUMP : IN_DUCK
+	}
+	set_uc(uc, UC_Buttons, buttons)
 }
 
 // A zombie on its way into a plot: round its walls to the way in, then in
