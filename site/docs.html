@@ -1480,6 +1480,36 @@ public on_spawn(id)
   </ul>
 </section>
 
+<section class="topic" id="weapon-studio" data-group="Create" data-keywords="weapon gun custom rifle shotgun sniper pistol projectile plasma rocket buy menu weapons.ini">
+  <p class="crumb">Create</p>
+  <h1>Weapon Studio</h1>
+  <p class="lead">Make your own guns from a stock one: its own models and sounds, damage, clip and spare ammo, fire rate, reload, recoil, spread, fire mode, projectiles and price. Players don't install anything: they download the files the way they get a map's.</p>
+  <p>Weapon Studio is in beta: keep your own copy of weapons you care about, and tell us on <a href="/discord">Discord</a> when something's off.</p>
+  <h2 id="weapon-make">Making a weapon</h2>
+  <ul>
+    <li><b>New from…</b> starts from an assault rifle, a burst SMG, a pump shotgun, a bolt-action sniper, a heavy pistol or a plasma launcher. The weapon is on show on the left: its model, and <b>Test fire</b>, which shoots it at a player-sized target 5, 15 or 30 m away, standing, moving, in the air or ducking, with its damage a shot and how long a kill takes.</li>
+    <li><b>Stands on</b>: every custom weapon is a stock weapon the server dresses up. <b>Automatic</b> picks the one closest to its kind, fire mode and pace. It decides the slot (a rifle base is a primary, a pistol base a pistol) and the animations a model without its own play.</li>
+    <li><b>Spread</b>: <b>Laser</b> (exact), <b>Cone</b> (anywhere in a cone, with pellets for a shotgun), or <b>Pattern</b> (the same points every shot). Moving makes it 1.6 times wider, the air 3 times, ducking 0.8, like the stock guns.</li>
+    <li><b>Fire mode</b>: semi, auto, burst, pump or bolt. <b>Projectile</b>: bullets hit at once; a bolt, rocket, grenade or plasma flies at its speed, and can drop. <b>Effect</b>: tracers, an explosion, fire or freeze where it lands.</li>
+    <li><b>Try it in the game</b>: <b>Put it in my hands</b> gives it to you on your running map (save first; new weapons load with the next map).</li>
+  </ul>
+  <h2 id="weapon-modes">Modes, buying and bots</h2>
+  <ul>
+    <li>The <b>Modes</b> tab says which weapons each mode offers, at what price, to which side, and how: to buy, given at every spawn, or off. A mode without its own list offers every weapon at its own price; modes about one stock weapon (knife, grenades, the one-gun modes) offer none unless you pick some.</li>
+    <li>Players buy them from the weapons menu: <b>say /weapons</b> (or bind a key to <code>buyweapons</code>), in a buy zone during the buy time, like the stock guns. Battle Royale loot, supply drops, shops and Game Mode Studio's give nodes can hand them out too, by name.</li>
+    <li>Bots buy custom weapons when they're worth the money to them, and use them for what they are: a shotgun up close, a sniper far, short taps with a slow semi, leading a slow projectile.</li>
+    <li><b>Send to servers…</b> puts your weapons (with their models, sounds and HUD pictures) on servers of yours; a server's own weapons are never changed. <b>Share</b> publishes one on the community browser.</li>
+  </ul>
+  <h2 id="weapons-how">How custom weapons work</h2>
+  <ul>
+    <li><b>What it edits.</b> <code>weapons.ini</code>, each mode's <code>&lt;mode&gt;.weapons.ini</code>, and a HUD entry per weapon (<code>sprites/weapon_lsw_&lt;name&gt;.txt</code>) in the game picked at the top.</li>
+    <li><b>What players see.</b> While a custom weapon is in hand, the game's own weapon prediction is off, so the server plays its animations and sounds. Online that means a shot shows a ping later than with a stock gun; for the host of a Play game there's no wait.</li>
+    <li><b>The buy menu.</b> The game's buy menu can't get new entries from a server, so custom weapons have their own menu.</li>
+    <li><b>Icons.</b> The weapon list on the HUD shows the weapon's own picture when it has one (Make sprite… in the HUD section; 170 × 45 works best). The kill feed shows the base's icon: the game can't get new kill icons from a server. The one killed sees the weapon's name, and the server log names it.</li>
+    <li><b>Limits.</b> Up to 32 custom weapons a game. Two custom weapons on the same base can't be carried at once. A shotgun loads shell by shell up to its base's tube. Bullets don't go through walls.</li>
+  </ul>
+</section>
+
 <section class="topic" id="npcs" data-group="Create" data-keywords="npc character dialogue talk interactable lever terminal note pickup quest rpg">
   <p class="crumb">Create</p>
   <h1>NPCs and interactables</h1>
