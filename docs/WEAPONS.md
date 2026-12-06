@@ -125,7 +125,7 @@ A new plugin (not more lines in gm_components). Natives and forwards in `include
   `proj_speed` and do their effect on touch.
 - **Reload.** `Ham_Weapon_Reload` / `Ham_Item_PostFrame`: our clip size and reload time
   (`m_flNextAttack`, `m_fInReload`), shells one by one for pump.
-- **Kill rules.** gm_weapons reads `data/gamemodes/current.txt` (as the other plugins do) and
+- **The mode.** gm_weapons reads `data/gamemodes/current.txt` (as the other plugins do) and
   its `<mode>.weapons.ini`.
 - **Speed.** `Ham_CS_Item_GetMaxSpeed` (post) returns `speed`.
 - **Zoom.** Secondary attack sets FOV for zoom 1/2.
