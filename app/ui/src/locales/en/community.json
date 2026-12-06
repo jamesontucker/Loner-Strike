@@ -699,6 +699,8 @@
   "weaponFrom": "from {{name}} by {{author}} (Community)",
   "weaponNotOnCommunity": "not on Community: it plays without it",
   "usesWeaponsQuestion": "It uses custom weapons this game doesn't have. Get them from Community too? Each one is installed as its own Community weapon.",
+  "usesClassesQuestion": "It uses player classes this game doesn't have. Get them from Community too? Each one is installed as its own Community class.",
+  "usesWeaponsClassesQuestion": "It uses custom weapons and player classes this game doesn't have. Get them from Community too? Each one is installed as its own Community item.",
   "getWeaponsToo": "Get them too",
   "installWithoutWeapons": "Install without them",
   "gettingItsWeapons": "Getting its weapons…",

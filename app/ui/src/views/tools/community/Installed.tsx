@@ -175,7 +175,7 @@ export default function InstalledList({ onOpen, onBrowse }: { onOpen: (model: Mo
   return (
     <div className="stack-tight">
       <div className="toolbar cm-toolbar">
-        <Segmented label={tx("kind")} values="all map mode prefab spray texture" labels={[tx("kindAll"), tx("kindMaps"), tx("kindModes"), tx("kindPrefabs"), tx("kindSprays"), tx("kindTextures")].join("|")} current={kind} onPick={setKind} />
+        <Segmented label={tx("kind")} values="all map mode prefab spray texture class" labels={[tx("kindAll"), tx("kindMaps"), tx("kindModes"), tx("kindPrefabs"), tx("kindSprays"), tx("kindTextures"), tx("kindClasses")].join("|")} current={kind} onPick={setKind} />
         <span className="muted small-note" aria-live="polite">
           {tx("installedCount", { count: q.data.items.length })}{updates ? tx("updatesAvailable", { count: updates }) : ""}
           {q.data.waiting ? tx("waitingNextMapChangeAlt", { waiting: q.data.waiting }) : ""}

@@ -310,6 +310,8 @@ fn remove_files(game: Option<&crate::game::Game>, it: &Installed) -> Result<Vec<
         }
         Kind::Mode => {
             if let Some(g) = game {
+                // (the classes it brought stay while something else here names one)
+                super::classkind::guard(&g.dir, &it.key(), &super::weaponkind::Except { maps: it.maps.clone(), mode: it.mode.clone(), creatures: true })?;
                 if !it.mode.is_empty() && super::studio::installed(&g.dir, &it.mode) {
                     super::studio::uninstall(&g.dir, &it.mode)?;
                     removed.push(it.mode.clone());
@@ -343,6 +345,10 @@ fn remove_files(game: Option<&crate::game::Game>, it: &Installed) -> Result<Vec<
     // its shared creatures' block in creatures.ini (types another installed item brings stay)
     if let Some(g) = game {
         removed.extend(super::creaturepack::uninstall_pack(&g.dir, &it.key())?);
+        // and the classes a mode brought (checked before anything went: Kind::Mode above)
+        if it.kind == Kind::Mode {
+            super::classkind::drop_block(&g.dir, &it.key())?;
+        }
         // and the custom weapons it brought (with the files only they wrote, and their logic)
         if it.kind != Kind::Weapon {
             super::weaponsend::drop_block(&g.dir, &it.key())?;
@@ -492,10 +498,27 @@ pub fn install_mode(st: &Shared, src: &Path, mut it: Installed) -> Result<Value,
     } else {
         vec![]
     };
+    // and its own player classes (classes/classes.ini: Class Studio), after the weapons they name
+    let classes: Vec<String> = if src.join(super::classkind::PACK_INI).is_file() {
+        match super::community::install_namespace(entry.as_ref()).and_then(|ns| super::classkind::install_block(&game.dir, src, &it.key(), &ns)) {
+            Ok((names, _)) => names,
+            Err(e) => {
+                let _ = super::classkind::drop_block(&game.dir, &it.key());
+                let _ = super::weaponsend::drop_block(&game.dir, &it.key());
+                if pack.is_some() {
+                    let _ = super::creaturepack::uninstall_pack(&game.dir, &it.key());
+                }
+                return Err(e);
+            }
+        }
+    } else {
+        vec![]
+    };
     let built = super::studio::compile(st, g.clone(), false);
     let r = match built {
         Ok(r) if r["ok"] == json!(true) => r,
         other => {
+            let _ = super::classkind::drop_block(&game.dir, &it.key());
             let _ = super::weaponsend::drop_block(&game.dir, &it.key());
             if pack.is_some() {
                 let _ = super::creaturepack::uninstall_pack(&game.dir, &it.key());
@@ -525,6 +548,18 @@ pub fn install_mode(st: &Shared, src: &Path, mut it: Installed) -> Result<Value,
     if !missing.is_empty() {
         v["missingWeapons"] = json!(missing);
         v["message"] = json!(format!("Installed. It uses custom weapons this game doesn't have: {}. Get them from Community (Weapon Studio's kind) for the mode to offer them.", missing.join(", ")));
+    }
+    // its classes: the ones it brought, and the ones this game still doesn't have (said, not hidden)
+    if !classes.is_empty() {
+        v["classes"] = json!(classes);
+        let m = format!("{} Brings the classes {}.", v["message"].as_str().unwrap_or("Installed."), classes.join(", "));
+        v["message"] = json!(m);
+    }
+    let cmissing = super::classkind::classes_missing(&game.dir, &super::classkind::classes_used(&g).into_iter().collect::<Vec<_>>());
+    if !cmissing.is_empty() {
+        v["missingClasses"] = json!(cmissing);
+        let m = format!("{} It uses classes this game doesn't have: {}. Get them from Community (Class Studio's kind) for the mode to offer them.", v["message"].as_str().unwrap_or("Installed."), cmissing.join(", "));
+        v["message"] = json!(m);
     }
     Ok(v)
 }

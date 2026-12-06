@@ -106,7 +106,8 @@ export type Item = {
 /** A shared custom weapon a creation uses: whether this game has it and the Community weapon that brings it. */
 export type WeaponNeed = { name: string; have: boolean; item: (NeedLink & { author?: string }) | null };
 /** Asked before installing: the custom weapons it uses that this game doesn't have (note: the weapon's own trust question). */
-export type WeaponAsk = { name: string; item: (NeedLink & { author?: string }) | null; note?: string | null };
+/** A shared weapon (or Class Studio class: kind "class") a creation uses that this game lacks. */
+export type WeaponAsk = { name: string; kind?: "weapon" | "class"; item: (NeedLink & { author?: string }) | null; note?: string | null };
 
 export type GbFile = { id: number; file: string; size: number; added: number; md5: string; clean: boolean; supported: boolean };
 

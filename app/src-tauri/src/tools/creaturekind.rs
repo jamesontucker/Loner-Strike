@@ -380,6 +380,8 @@ mod tests {
     fn kind_of_skins_and_models_is_a_creature() {
         use super::super::community::kind_of;
         assert_eq!(kind_of("Mod", "Skins", "Monsters"), Kind::Creature);
+        // (Class Studio: player skins are shared classes)
+        assert_eq!(kind_of("Mod", "Skins", "Players"), Kind::Class);
         assert_eq!(kind_of("Mod", "Models", ""), Kind::Creature);
         assert_eq!(kind_of("Mod", "Maps", "Deathrun"), Kind::Map);
         assert_eq!(kind_of("Mod", "Sounds", ""), Kind::Other);

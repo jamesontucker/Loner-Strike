@@ -54,7 +54,7 @@ TAG_ALSO = "Loner-Strike"
 GB_HOST = "gamebanana.com"
 GB_API = f"https://{GB_HOST}/apiv11"
 USER_AGENT = "LonerStrike/1.0 (community server; +https://lonerstrike.com)"
-KINDS = ("map", "mode", "prefab", "spray", "texture", "creature", "weapon")
+KINDS = ("map", "mode", "prefab", "spray", "texture", "creature", "weapon", "class")
 MODELS = {"mod": "Mod", "mods": "Mod", "spray": "Spray", "sprays": "Spray"}
 # GameBanana's CS 1.6 categories (COMMUNITY.md section 1)
 CAT_MAPS, CAT_PREFABS, CAT_TEXTURES, CAT_AMXX = 5474, 451, 681, 3521
@@ -151,7 +151,7 @@ def _creatures(raw, kind):
     for c in _list(raw, "creatures", CREATURES_TYPES):
         if not isinstance(c, dict) or not creature_name_ok(c.get("name")):
             _bad("creatures")
-        if kind not in ("map", "mode", "prefab", "creature", "weapon"):
+        if kind not in ("map", "mode", "prefab", "creature", "weapon", "class"):
             _bad("creatures")
         if any(x["name"] == c["name"] for x in out):
             continue
@@ -448,9 +448,31 @@ def clean_item(raw):
         it["needsWeapons"] = sorted(needs)
     # what the custom weapons' logic graphs it carries do beyond their own game (the same words as
     # a mode's capabilities: the app asks before it builds them, and re-checks the graphs)
+    # Class Studio: the shared classes a package carries (gb<id>_<name>, 24 at most): a class
+    # package's own, or a mode's classes packed with it; and the shared ones it uses that come
+    # from Community on their own
+    classes = []
+    for c in _list(raw, "classes", 8):
+        if not isinstance(c, dict) or not _weapon_name(c.get("name")) or kind not in CLASS_KINDS:
+            _bad("classes")
+        if any(x["name"] == c["name"] for x in classes):
+            continue
+        classes.append({"name": c["name"], "model": _bool(c, "model"), "abilities": _int(c, "abilities", 0, 3), "weapons": _int(c, "weapons", 0, 16)})
+    if kind == "class" and not classes:
+        _bad("classes")
+    if classes:
+        it["classes"] = classes
+    cneeds = []
+    for n in _list(raw, "needsClasses", 16):
+        if not _weapon_name(n) or kind not in CLASS_KINDS:
+            _bad("needsClasses")
+        if n not in cneeds and not any(c["name"] == n for c in classes):
+            cneeds.append(n)
+    if cneeds:
+        it["needsClasses"] = sorted(cneeds)
     lcaps = [c for c in dict.fromkeys(_list(raw, "logicCapabilities", 8)) if isinstance(c, str) and c in MODE_CAPABILITIES]
     if lcaps:
-        if kind not in ("weapon", "mode", "creature", "prefab"):
+        if kind not in ("weapon", "mode", "creature", "prefab", "class"):
             _bad("logicCapabilities")
         it["logicCapabilities"] = lcaps
 
@@ -905,8 +927,22 @@ CONTENT = {"maps": (".bsp", ".nav", ".txt", ".res", ".lsv"), "gfx": (".tga", ".b
            "sound": (".wav", ".mp3"), "sprites": (".spr",), "overviews": (".txt", ".bmp", ".tga")}
 
 
-# kinds that may carry or name custom weapons (Weapon Studio)
-WEAPON_KINDS = ("weapon", "map", "mode", "creature", "prefab")
+# kinds that may carry or name custom weapons (Weapon Studio; a class carries the ones it gives)
+WEAPON_KINDS = ("weapon", "map", "mode", "creature", "prefab", "class")
+# kinds that may carry or name player classes (Class Studio)
+CLASS_KINDS = ("class", "mode")
+_CLASS_NS = r"gb[1-9][0-9]{0,8}"
+
+
+def _class_bundle_path(p, parts, ext):
+    """A class's (or a mode's packed classes') files: classes/classes.ini, player models in the
+    sharer's own folder (models/player/gb<id>_<m>/), sounds and sprites under lsc/gb<id>/."""
+    top = parts[0]
+    if p == "classes/classes.ini":
+        return True
+    if top == "models" and len(parts) == 4 and parts[1] == "player" and ext == ".mdl" and re.match(rf"^{_CLASS_NS}_[a-z0-9_-]{{1,28}}$", parts[2]) is not None:
+        return True
+    return len(parts) == 4 and parts[1] == "lsc" and re.match(rf"^{_CLASS_NS}$", parts[2]) is not None and ((top == "sound" and ext == ".wav") or (top == "sprites" and ext == ".spr"))
 WEAPON_NAME = re.compile(r"^gb[1-9][0-9]{0,8}_[a-z0-9_]{1,22}$")
 
 
@@ -938,8 +974,8 @@ def allowed_path(kind, p):
     if p in ("readme.txt", "loner-strike.json"):
         return True
     if p == CREATURES_FILE:
-        # (a weapon brings the creature types its behaviors spawn)
-        return kind in ("map", "mode", "prefab", "creature", "weapon")
+        # (a weapon or class brings the creature types its behaviors spawn)
+        return kind in ("map", "mode", "prefab", "creature", "weapon", "class")
     if kind == "weapon":
         # Weapon Studio: one shared custom weapon: its weapons.ini section, its own models, sounds and
         # sprites, its HUD entry (sprites/weapon_lsw_<name>.txt), a preview picture
@@ -951,6 +987,14 @@ def allowed_path(kind, p):
         # (its logic graphs: Game Mode Studio data the installing app builds)
         logic = top == "logic" and len(parts) == 2 and re.match(r"^lsw_gb[1-9][0-9]{0,8}_[a-z0-9_]{1,20}\.graph\.json$", parts[1]) is not None
         return assets or hud or preview or logic
+    if kind == "class":
+        # Class Studio: one shared class: its classes.ini section, its player model, sounds and
+        # sprites, a preview picture (and the weapons and creatures it carries, below)
+        preview = top == "classes" and len(parts) == 2 and parts[1].startswith("preview") and ext in (".png", ".jpg", ".jpeg")
+        if _class_bundle_path(p, parts, ext) or preview:
+            return True
+    if kind == "mode" and _class_bundle_path(p, parts, ext):
+        return True
     if kind in WEAPON_KINDS and _weapon_bundle_path(kind, p, parts, ext):
         return True
     if kind == "creature":
@@ -1092,6 +1136,10 @@ def page_kind(page, model):
         return "texture"
     if CAT_AMXX in ids or "amxx" in sub:
         return "mode"
+    # a Loner-Strike player class (a tagged page among the game's player skins; Class Studio
+    # publishes to Skins > Players)
+    if root in ("skins", "models") and "player" in sub:
+        return "class"
     # a Loner-Strike custom weapon (a tagged page among the game's weapon skins)
     if root in ("skins", "models") and "weapon" in sub:
         return "weapon"
@@ -1185,7 +1233,7 @@ def build_item(model, gb, facts, sizes, manifest):
     kind, f = facts["kind"], facts["file"]
     if manifest is not None:
         it = package_item(manifest, kind)
-    elif kind in ("map", "mode", "prefab", "creature", "weapon"):
+    elif kind in ("map", "mode", "prefab", "creature", "weapon", "class"):
         raise Reject(422, "The package has no loner-strike.json. Make it with the app's Publish and upload that zip unchanged.")
     else:
         it = {"kind": kind, "summary": "", "games": ["cstrike"], "tags": []}
@@ -1206,6 +1254,14 @@ def build_item(model, gb, facts, sizes, manifest):
         sid = int(facts.get("submitterId") or 0)
         if sid <= 0 or any(not w["name"].startswith(f"gb{sid}_") for w in it["weapons"]):
             raise Reject(422, "The package's custom weapons aren't named for the GameBanana member who uploaded it. Make it again with Publish, with your own profile link.")
+    # shared classes the same way: every one it brings starts with gb<submitter>_ (the app only
+    # fetches a needed class from the entry whose owner its name names)
+    if it.get("classes"):
+        sid = int(facts.get("submitterId") or 0)
+        if sid <= 0 or any(not c["name"].startswith(f"gb{sid}_") for c in it["classes"]):
+            raise Reject(422, "The package's classes aren't named for the GameBanana member who uploaded it. Make it again with Publish, with your own profile link.")
+    if kind == "class" and not any(p.replace("\\", "/").lower() == "classes/classes.ini" for p in sizes):
+        raise Reject(422, "The package lists a class but doesn't include it. Make it again with Publish.")
     it.pop("health", None)
     it.update(kind=kind, model=model, gb=gb, file=f["id"], md5=f["md5"], name=facts["title"], author=facts["author"],
               screenshots=facts["screenshots"], featured=False, status="listed")
@@ -1321,7 +1377,7 @@ def gb_link(model, gb):
 # Discord link buttons take http(s) only, so not the app's loner-strike:// link: the docs say how
 # to open Community and install from it
 INSTALL_LINK = "https://lonerstrike.com/docs.html#community-try"
-KIND_WORDS = {"map": "Map", "mode": "Game mode", "prefab": "Prefab", "spray": "Spray", "texture": "Textures", "creature": "Creature", "weapon": "Weapon"}
+KIND_WORDS = {"map": "Map", "mode": "Game mode", "prefab": "Prefab", "spray": "Spray", "texture": "Textures", "creature": "Creature", "weapon": "Weapon", "class": "Class"}
 
 
 def public_card(item, update):

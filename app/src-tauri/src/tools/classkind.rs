@@ -724,8 +724,10 @@ pub fn users(game_dir: &Path, graphs: Option<&Path>, names: &[String], except: &
                 let listed = v["classes"]["classes"].as_array().into_iter().flatten().any(|o| o["class"].as_str().is_some_and(|c| names.iter().any(|n| n == c)));
                 let mut in_nodes = false;
                 for n in v["nodes"].as_array().into_iter().flatten() {
+                    // (the class nodes' settings: Class Is takes several names, a space between)
+                    let class_node = n["type"].as_str().is_some_and(|t| t.starts_with("cls."));
                     for p in n["params"].as_object().into_iter().flatten().map(|(_, p)| p) {
-                        if p.as_str().is_some_and(|s| names.iter().any(|x| s.eq_ignore_ascii_case(x) || s.eq_ignore_ascii_case(&format!("lsc:{x}")))) {
+                        if p.as_str().is_some_and(|s| names.iter().any(|x| s.eq_ignore_ascii_case(x) || s.eq_ignore_ascii_case(&format!("lsc:{x}"))) || (class_node && named(s))) {
                             in_nodes = true;
                         }
                     }
@@ -831,6 +833,153 @@ pub fn weapon_users(game_dir: &Path, weapons: &[String], except: &str) -> Vec<St
     out.sort();
     out.dedup();
     out
+}
+
+// ---- the classes a Studio mode carries (community.rs build_mode_package, communitylib install_mode) -
+
+/// The classes a Game Mode Studio graph uses: its Classes list and what its class nodes name
+/// (Set Class, Class Is, the class events' filter), each a valid class name, lower case.
+pub fn classes_used(g: &super::studio::graph::Graph) -> BTreeSet<String> {
+    let mut out: BTreeSet<String> = g.classes.classes.iter().map(|o| o.class.trim().to_ascii_lowercase()).filter(|n| classes::valid_name(n)).collect();
+    out.extend(super::studio::gen::cls::classes_named(g).into_iter().filter(|n| classes::valid_name(n)));
+    out
+}
+
+/// A creation's classes, as weaponkind's Bundle is for weapons: your own packed under the
+/// namespace (renamed, files relocated), shared ones (gb<id>_) declared for Get to fetch.
+#[derive(Debug, Clone, Default)]
+pub struct ClassBundle {
+    /// your own classes it uses, as they are (packed by `pack_all` once the weapons are renamed)
+    pub own: Vec<Class>,
+    /// packed, renamed under the namespace
+    pub classes: Vec<Class>,
+    /// (game path here, path in the package)
+    pub files: Vec<(String, String)>,
+    /// your name -> its shared name
+    pub renames: BTreeMap<String, String>,
+    /// shared classes it needs that come from Community on their own
+    pub declared: Vec<String>,
+}
+
+impl ClassBundle {
+    /// The custom weapons your own classes name (they travel in the weapon bundle too).
+    pub fn weapons(&self) -> BTreeSet<String> {
+        self.own.iter().flat_map(used_weapons).collect()
+    }
+    /// The creature types your own classes (and their weapons) spawn.
+    pub fn creature_types(&self, game_dir: &Path) -> Vec<String> {
+        let mut out: BTreeSet<String> = BTreeSet::new();
+        for c in &self.own {
+            out.extend(creature_types_for(game_dir, c));
+        }
+        out.into_iter().collect()
+    }
+    /// Packs your own classes under `ns`, naming the weapons and creature types as packed.
+    pub fn pack_all(&mut self, game_dir: &Path, ns: &str, weapon_renames: &BTreeMap<String, String>, creature_renames: &BTreeMap<String, String>) {
+        self.classes.clear();
+        self.files.clear();
+        self.renames.clear();
+        for c in &self.own {
+            let (sc, files) = pack(c, ns, game_dir, weapon_renames);
+            let sc = classes::rename_creatures(&sc, creature_renames);
+            self.renames.insert(c.name.clone(), sc.name.clone());
+            for f in files {
+                if !self.files.contains(&f) {
+                    self.files.push(f);
+                }
+            }
+            self.classes.push(sc);
+        }
+    }
+    /// The entry's `classes` list.
+    pub fn item_classes(&self) -> Vec<ItemClass> {
+        self.classes
+            .iter()
+            .map(|c| ItemClass { name: c.name.clone(), model: c.models().iter().any(|m| self.files.iter().any(|(_, t)| t.starts_with(&format!("models/player/{m}/")))), abilities: c.used_abilities().len() as u32, weapons: c.custom_weapons().len().min(16) as u32 })
+            .collect()
+    }
+    /// The package's entries: classes/classes.ini and the classes' files (`limit` bytes at most).
+    pub fn entries(&self, game_dir: &Path, limit: u64) -> Result<Vec<(String, Vec<u8>)>, String> {
+        if self.classes.is_empty() {
+            return Ok(vec![]);
+        }
+        let mut out: Vec<(String, Vec<u8>)> = vec![(PACK_INI.into(), classes::write("", &self.classes).into_bytes())];
+        let mut size: u64 = 0;
+        for (from, to) in &self.files {
+            let p = weapons::inside(game_dir, from).filter(|p| p.is_file()).ok_or_else(|| Msg::new("tools.classes.share.noFile", "The game doesn't have {{path}}.").arg("path", from).en())?;
+            let body = std::fs::read(&p).map_err(|e| Msg::new("tools.classes.share.cantRead", "Couldn't read {{path}} ({{reason}}).").arg("path", from).arg("reason", &e).en())?;
+            size += body.len() as u64;
+            if size > limit {
+                return Err(m("tools.classes.share.tooBig", "The class's files are too big to share (64 MB at most)."));
+            }
+            out.push((to.clone(), body));
+        }
+        Ok(out)
+    }
+}
+
+/// The classes `used` names, split: your own (in your part of classes.ini) and shared ones
+/// (gb<id>_, installed or not) declared. A name that's neither (no such class here) is left
+/// out: the mode runs, that class just isn't offered.
+pub fn bundle_for(game_dir: &Path, used: &BTreeSet<String>) -> ClassBundle {
+    let (user, _) = cp::split_blocks(&read_ini(game_dir));
+    let mine = classes::parse(&user);
+    let mut b = ClassBundle::default();
+    for n in used {
+        if is_shared_name(n) {
+            b.declared.push(n.clone());
+        } else if let Some(c) = mine.iter().find(|c| c.name == *n) {
+            b.own.push(c.clone());
+        }
+    }
+    b
+}
+
+/// A graph (as JSON) with its classes renamed: the Classes list and the class nodes' settings.
+pub fn rewrite_graph(v: &mut Value, renames: &BTreeMap<String, String>) {
+    if renames.is_empty() {
+        return;
+    }
+    if let Some(list) = v.get_mut("classes").and_then(|c| c.get_mut("classes")).and_then(|l| l.as_array_mut()) {
+        for o in list.iter_mut() {
+            if let Some(to) = o.get("class").and_then(|n| n.as_str()).and_then(|n| renames.get(&n.trim().to_ascii_lowercase())).cloned() {
+                o["class"] = json!(to);
+            }
+        }
+    }
+    for n in v.get_mut("nodes").and_then(|n| n.as_array_mut()).into_iter().flatten() {
+        if !n.get("type").and_then(|t| t.as_str()).is_some_and(|t| t.starts_with("cls.")) {
+            continue;
+        }
+        for k in ["class", "name"] {
+            let Some(s) = n.get("params").and_then(|p| p.get(k)).and_then(|x| x.as_str()) else { continue };
+            let to: Vec<String> = s.split_whitespace().map(|w| renames.get(&w.to_ascii_lowercase()).cloned().unwrap_or_else(|| w.to_string())).collect();
+            n["params"][k] = json!(to.join(" "));
+        }
+    }
+}
+
+/// Of these, the classes this game doesn't have (yours or installed).
+pub fn classes_missing(game_dir: &Path, used: &[String]) -> Vec<String> {
+    let have: Vec<String> = classes::parse(&read_ini(game_dir)).into_iter().map(|c| c.name).collect();
+    used.iter().filter(|n| !have.contains(n)).cloned().collect()
+}
+
+/// The shared classes an entry needs that this game doesn't have, each with the Community class
+/// that brings it (None: none on the list, or one that can't be installed). Only the member a
+/// class is named for may provide it.
+pub fn deps(needs: &[String], idx: &super::community::Index, game_dir: &Path) -> Vec<(String, Option<Item>)> {
+    classes_missing(game_dir, needs)
+        .into_iter()
+        .map(|n| {
+            let by = idx
+                .items
+                .iter()
+                .find(|i| i.kind == Kind::Class && i.classes.iter().any(|c| c.name == n) && weaponkind::provides(i, &n) && super::community::try_refusal(i.status).is_none() && !super::community::is_revoked(idx, i))
+                .cloned();
+            (n, by)
+        })
+        .collect()
 }
 
 // ---- keeping a block across an update (communitylib keep_previous / restore_previous) -----------
@@ -1070,6 +1219,63 @@ mod tests {
     }
 
     const ALL_GROUPS: [i32; 8] = [0, 1, 2, 3, 4, 5, 6, 7];
+
+    /// A Studio mode carries its classes like its weapons: the Classes list and the class nodes
+    /// name them, your own are packed under your name (with the custom weapons they give, renamed),
+    /// shared ones declared; the graph is rewritten to the shared names; and a graph whose Class Is
+    /// lists a class keeps it from being removed (used-by).
+    #[test]
+    fn a_mode_carries_its_classes() {
+        let hl = tmp("m-hl");
+        let maker = hl.join("cstrike");
+        let f = files(&hl);
+        put(&maker.join("models/mine/v_plasma.mdl"), b"IDST plasma");
+        put(&maker.join(weapons::FILE_REL), b"[plasma]\nname = Plasma\nmodel_v = models/mine/v_plasma.mdl\n");
+        let mut c = defaults("medic");
+        for (k, v) in [("name", "Medic"), ("weapons", "knife lsw:plasma")] {
+            c.set(k, v);
+        }
+        assert!(classes::save(&f, &SaveReq { classes: vec![c] }).unwrap());
+        let g = crate::tools::studio::graph::parse(
+            &json!({
+                "schema": crate::tools::studio::graph::SCHEMA, "version": crate::tools::studio::graph::VERSION, "mode": {"id": "medics", "name": "Medics"}, "variables": [], "comments": [],
+                "classes": {"pick": "menu", "when": "spawn", "change": "next", "classes": [{"class": "medic", "team": "any"}]},
+                "nodes": [
+                    {"id": "s", "type": "cls.set", "pos": {"x": 0, "y": 0}, "params": {"class": "gb7_tank"}},
+                    {"id": "i", "type": "cls.is", "pos": {"x": 0, "y": 200}, "params": {"class": "medic gb7_tank"}}
+                ],
+                "edges": []
+            })
+            .to_string(),
+        )
+        .unwrap();
+        let used = classes_used(&g);
+        assert_eq!(used.iter().cloned().collect::<Vec<_>>(), vec!["gb7_tank", "medic"]);
+        let mut cb = bundle_for(&maker, &used);
+        assert_eq!((cb.own.len(), cb.declared.clone()), (1, vec!["gb7_tank".to_string()]));
+        assert!(cb.weapons().contains("plasma"), "its class's weapon travels too");
+        let graphs = tmp("m-graphs");
+        let wb = weaponkind::bundle(&maker, &graphs, &cb.weapons(), Some("gb42"), true).unwrap();
+        cb.pack_all(&maker, "gb42", &wb.renames, &BTreeMap::new());
+        assert_eq!(cb.classes[0].name, "gb42_medic");
+        assert_eq!(cb.classes[0].weapons, "knife lsw:gb42_plasma");
+        assert_eq!(cb.item_classes()[0].name, "gb42_medic");
+        let e = cb.entries(&maker, 1 << 20).unwrap();
+        assert_eq!(e[0].0, PACK_INI);
+        assert!(String::from_utf8_lossy(&e[0].1).contains("[gb42_medic]"));
+        // the graph names the shared class now (the list and both nodes; the shared one stays)
+        let mut v = serde_json::to_value(&g).unwrap();
+        rewrite_graph(&mut v, &cb.renames);
+        assert_eq!(v["classes"]["classes"][0]["class"], "gb42_medic");
+        let is = v["nodes"].as_array().unwrap().iter().find(|n| n["id"] == "i").unwrap();
+        assert_eq!(is["params"]["class"], "gb42_medic gb7_tank");
+        // used-by: a graph naming it only in Class Is' list counts
+        let gd = tmp("m-usedby");
+        std::fs::write(gd.join("other.graph.json"), json!({"mode": {"id": "other"}, "nodes": [{"id": "i", "type": "cls.is", "params": {"class": "tank medic"}}]}).to_string()).unwrap();
+        assert_eq!(users(&maker, Some(&gd), &["medic".to_string()], &Except::default(), ""), vec!["the Game Mode Studio mode other"]);
+        // missing ones are said
+        assert_eq!(classes_missing(&maker, &["medic".to_string(), "gb7_tank".to_string()]), vec!["gb7_tank"]);
+    }
 
     /// Class Studio across the studios (docs/CLASSES.md §7 phase 8): a class with its own player
     /// model, a custom weapon and an ability; a mode offering it; packed as a community class with

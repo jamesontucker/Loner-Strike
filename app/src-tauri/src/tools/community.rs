@@ -940,6 +940,9 @@ pub fn kind_of(model: &str, root: &str, sub: &str) -> Kind {
         Kind::Prefab
     } else if r == "textures" {
         Kind::Texture
+    } else if (r == "skins" || r == "models") && sb.contains("player") {
+        // Class Studio: a tagged player skin page is a shared class (published to Skins > Players)
+        Kind::Class
     } else if (r == "skins" || r == "models") && sb.contains("weapon") {
         // Weapon Studio: a tagged weapon skin page is a shared custom weapon
         Kind::Weapon
@@ -1512,20 +1515,56 @@ pub fn start_try(st: &Shared, model: Model, id: i64, asked: Option<i64>, confirm
 /// The shared weapons an entry uses that this game doesn't have, as the question before
 /// installing: None when there's nothing to ask (none missing, or none Community has).
 pub fn weapons_question(it: &Item, idx: &Index, game_dir: &Path) -> Option<Value> {
-    let deps = super::weaponkind::deps(&it.needs_weapons, idx, game_dir);
-    let can: Vec<&(String, Option<Item>)> = deps.iter().filter(|(_, i)| i.is_some()).collect();
+    // (and the shared classes it uses: Class Studio's, asked in the same question, kind "class")
+    let deps: Vec<(Kind, String, Option<Item>)> = super::weaponkind::deps(&it.needs_weapons, idx, game_dir)
+        .into_iter()
+        .map(|(n, i)| (Kind::Weapon, n, i))
+        .chain(super::classkind::deps(&it.needs_classes, idx, game_dir).into_iter().map(|(n, i)| (Kind::Class, n, i)))
+        .collect();
+    let can: Vec<&(Kind, String, Option<Item>)> = deps.iter().filter(|(_, _, i)| i.is_some()).collect();
     if can.is_empty() {
         return None;
     }
     let list: Vec<Value> = deps
         .iter()
-        .map(|(n, i)| {
-            let tr = i.as_ref().map(|x| trust(Kind::Weapon, Some(x), false));
-            json!({"name": n, "item": i.as_ref().map(|x| json!({"model": x.model, "id": x.gb, "name": x.name, "author": x.author})), "note": tr.and_then(|t| t.confirm)})
+        .map(|(k, n, i)| {
+            let tr = i.as_ref().map(|x| trust(*k, Some(x), false));
+            json!({"name": n, "kind": if *k == Kind::Class { "class" } else { "weapon" }, "item": i.as_ref().map(|x| json!({"model": x.model, "id": x.gb, "name": x.name, "author": x.author})), "note": tr.and_then(|t| t.confirm)})
         })
         .collect();
-    let names: Vec<String> = can.iter().map(|(n, i)| format!("{n} ({} by {})", i.as_ref().map(|x| x.name.as_str()).unwrap_or(""), i.as_ref().map(|x| x.author.as_str()).unwrap_or(""))).collect();
-    Some(json!({"ok": false, "askWeapons": list, "question": format!("It uses custom weapons this game doesn't have: {}. Get them from Community too?", names.join(", "))}))
+    let names: Vec<String> = can.iter().map(|(_, n, i)| format!("{n} ({} by {})", i.as_ref().map(|x| x.name.as_str()).unwrap_or(""), i.as_ref().map(|x| x.author.as_str()).unwrap_or(""))).collect();
+    let what = match (can.iter().any(|d| d.0 == Kind::Weapon), can.iter().any(|d| d.0 == Kind::Class)) {
+        (true, true) => "custom weapons and classes",
+        (false, true) => "classes",
+        _ => "custom weapons",
+    };
+    Some(json!({"ok": false, "askWeapons": list, "question": format!("It uses {what} this game doesn't have: {}. Get them from Community too?", names.join(", "))}))
+}
+
+/// Gets the shared classes `needs` names that this game doesn't have, each from the Community
+/// class that brings it (with the weapons that class carries). Returns the names added; Err names
+/// the one that didn't come.
+fn fetch_classes(st: &Shared, needs: &[String], idx: &Index, game_dir: &Path, depth: u8) -> Result<Vec<String>, String> {
+    let mut added: Vec<String> = Vec::new();
+    let mut done: Vec<(Model, i64)> = Vec::new();
+    for (n, it) in super::classkind::deps(needs, idx, game_dir) {
+        let Some(it) = it else { continue };
+        if done.contains(&(it.model, it.gb)) || super::classkind::classes_missing(game_dir, std::slice::from_ref(&n)).is_empty() {
+            continue;
+        }
+        done.push((it.model, it.gb));
+        let v = start_try_with(st, it.model, it.gb, None, true, &[], Some(true), depth + 1).map_err(|e| format!("Couldn't get the class {n} from Community ({e})."))?;
+        if v["ok"] != json!(true) {
+            let why = v["needsConfirm"].as_str().map(|q| format!(" It asks first: {q} Open {} on Community to install it.", it.name)).unwrap_or_default();
+            return Err(format!("Couldn't get the class {n} from Community.{why}"));
+        }
+        // (what it brought must really be the class that was needed)
+        if !super::classkind::classes_missing(game_dir, std::slice::from_ref(&n)).is_empty() {
+            return Err(format!("{} from Community didn't bring the class {n} it's listed with, so the rest wasn't installed.", it.name));
+        }
+        added.extend(v["types"].as_array().into_iter().flatten().filter_map(|x| x.as_str().map(String::from)));
+    }
+    Ok(added)
 }
 
 /// Gets the shared weapons `needs` names that this game doesn't have, each from the Community
@@ -1587,14 +1626,18 @@ pub fn start_try_with(st: &Shared, model: Model, id: i64, asked: Option<i64>, co
     // the shared custom weapons it uses that aren't here: asked, then fetched first (each its own
     // Community weapon), or left out
     let mut weapons_added: Vec<String> = Vec::new();
-    if let Some(i) = it.as_ref().filter(|i| !i.needs_weapons.is_empty()) {
+    if let Some(i) = it.as_ref().filter(|i| !i.needs_weapons.is_empty() || !i.needs_classes.is_empty()) {
         match with_weapons {
             None => {
                 if let Some(q) = weapons_question(i, &idx, &game.dir) {
                     return Ok(q);
                 }
             }
-            Some(true) => weapons_added = fetch_weapons(st, &i.needs_weapons, &idx, &game.dir, depth)?,
+            Some(true) => {
+                weapons_added = fetch_weapons(st, &i.needs_weapons, &idx, &game.dir, depth)?;
+                // (the classes after the weapons: a shared class may carry one of them too)
+                weapons_added.extend(fetch_classes(st, &i.needs_classes, &idx, &game.dir, depth)?);
+            }
             Some(false) => {}
         }
     }
@@ -2800,13 +2843,21 @@ pub fn build_mode_package(graphs: &Path, lib: &Path, id: &str, req: &PublishReq,
     let creature_text = game.and_then(|(hl, gm)| super::creaturepack::pack_types(hl, gm, &names, "gb1").ok()).map(|p| p.text).unwrap_or_default();
     let mut used: std::collections::BTreeSet<String> = super::weaponkind::weapons_used(&g).into_iter().collect();
     used.extend(super::weaponkind::refs_in_text(&creature_text));
-    // (and the creature types its weapons spawn: they travel in its creature pack too)
+    // the player classes it uses (its Classes list, its class nodes): your own packed under your
+    // name like its weapons (with the weapons and creatures they name), shared ones declared
+    let class_used = super::classkind::classes_used(&g);
+    let mut cb = match game_dir.as_deref() {
+        Some(d) => super::classkind::bundle_for(d, &class_used),
+        None => super::classkind::ClassBundle { declared: class_used.iter().filter(|n| super::classkind::is_shared_name(n)).cloned().collect(), ..Default::default() },
+    };
+    used.extend(cb.weapons());
+    // (and the creature types its weapons and classes spawn: they travel in its creature pack too)
     let names: Vec<String> = match game_dir.as_deref() {
-        Some(d) => names.into_iter().chain(super::weaponkind::creature_types_of(d, &used)).collect::<std::collections::BTreeSet<_>>().into_iter().collect(),
+        Some(d) => names.into_iter().chain(super::weaponkind::creature_types_of(d, &used)).chain(cb.creature_types(d)).collect::<std::collections::BTreeSet<_>>().into_iter().collect(),
         None => names,
     };
     let own_weapons = game_dir.as_deref().is_some_and(|d| super::weaponkind::own_used(d, &used));
-    let custom = super::creaturepack::has_custom(&names) || game.is_some_and(|(hl, gm)| super::creaturepack::any_custom(hl, gm, &npc)) || own_weapons;
+    let custom = super::creaturepack::has_custom(&names) || game.is_some_and(|(hl, gm)| super::creaturepack::any_custom(hl, gm, &npc)) || own_weapons || !cb.own.is_empty();
     let ns = publish_namespace(req, &author, custom && game.is_some())?;
     let mut pack = match game {
         Some((hl, gm)) => super::creaturepack::pack_types(hl, gm, &names, &ns)?.with_npc(hl, gm, &npc, &ns)?,
@@ -2819,11 +2870,16 @@ pub fn build_mode_package(graphs: &Path, lib: &Path, id: &str, req: &PublishReq,
     let mut wb = wb;
     wb.rename_creatures(&pack.renames);
     pack.text = wb.rewrite(&pack.text);
+    if let Some(d) = game_dir.as_deref() {
+        cb.pack_all(d, &ns, &wb.renames, &pack.renames);
+    }
     let item = Item {
         kind: Kind::Mode,
         creatures: pack.item_creatures(),
         weapons: wb.item_weapons(),
         needs_weapons: wb.declared.clone(),
+        classes: cb.item_classes(),
+        needs_classes: cb.declared.clone(),
         logic_capabilities: wb.caps.clone(),
         uid: uid.clone(),
         name: title,
@@ -2851,6 +2907,7 @@ pub fn build_mode_package(graphs: &Path, lib: &Path, id: &str, req: &PublishReq,
     let mut gv = serde_json::to_value(&g).map_err(|e| e.to_string())?;
     pack.rewrite_graph(&mut gv);
     super::weaponkind::rewrite_graph(&mut gv, &wb.renames);
+    super::classkind::rewrite_graph(&mut gv, &cb.renames);
     let graph_text = serde_json::to_string_pretty(&gv).map_err(|e| e.to_string())?;
     let mut readme = format!("{}\r\nby {}\r\n\r\n{}\r\n\r\nA Game Mode Studio mode made with Loner-Strike (lonerstrike.com).\r\nWith Loner-Strike: find it under Tools > Community and click Try it; the app builds it on your computer.\r\n", item.name, item.author, item.summary);
     if let Some(r) = &item.remix_of {
@@ -2864,6 +2921,12 @@ pub fn build_mode_package(graphs: &Path, lib: &Path, id: &str, req: &PublishReq,
     }
     if !item.needs_weapons.is_empty() {
         need_lines.push(format!("Custom weapons from Community (Loner-Strike's Try it gets them): {}", item.needs_weapons.join(", ")));
+    }
+    if !item.classes.is_empty() {
+        need_lines.push(format!("Its player classes (Class Studio, in this package): {}", item.classes.iter().map(|c| c.name.as_str()).collect::<Vec<_>>().join(", ")));
+    }
+    if !item.needs_classes.is_empty() {
+        need_lines.push(format!("Player classes from Community (Loner-Strike's Try it gets them): {}", item.needs_classes.join(", ")));
     }
     if !need_lines.is_empty() {
         readme.push_str("\r\nNeeds:\r\n");
@@ -2884,6 +2947,7 @@ pub fn build_mode_package(graphs: &Path, lib: &Path, id: &str, req: &PublishReq,
     entries.extend(pack.entries(MAX_PACKAGE_ZIP)?);
     if let Some(d) = game_dir.as_deref() {
         entries.extend(wb.entries(d, MAX_PACKAGE_ZIP / 2)?);
+        entries.extend(cb.entries(d, MAX_PACKAGE_ZIP / 4)?);
     }
     let contents: Vec<String> = entries.iter().map(|e| e.0.clone()).collect();
     if let Some(why) = package_refusal(&item, &contents) {

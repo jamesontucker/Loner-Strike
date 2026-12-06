@@ -574,7 +574,7 @@ function Creation({ d }: { d: Details }) {
         <div className="cm-try">
           {stage.state === "askingWeapons" ? (
             <div className="cm-confirm" role="alertdialog" aria-label={tx("beforeInstalling")} data-testid="cm-ask-weapons">
-              <p>{tx("usesWeaponsQuestion")}</p>
+              <p>{stage.list.some((w) => w.kind === "class") ? tx(stage.list.some((w) => w.kind !== "class") ? "usesWeaponsClassesQuestion" : "usesClassesQuestion") : tx("usesWeaponsQuestion")}</p>
               <ul>
                 {stage.list.map((w) => (
                   <li key={w.name}>
