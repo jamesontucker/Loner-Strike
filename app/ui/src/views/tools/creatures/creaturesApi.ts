@@ -136,7 +136,7 @@ export const resetWaves = (mode: string) => post<Done<WavesStatus>>("/api/tools/
 export const soundUrl = (file: string) => `/api/tools/editor/sound?path=${encodeURIComponent(file)}`;
 
 /** Shared creatures: which of your maps, modes and waves use each type (base chains included). */
-export type TypeUser = { kind: "map" | "mode" | "waves"; name: string; id: string };
+export type TypeUser = { kind: "map" | "mode" | "waves" | "weapon"; name: string; id: string };
 /** "Send my creatures to…": your servers, and which of your types each has */
 /** limits: the server's modes that load only the creature types they list (waves or a precache list) */
 export type LimitMode = { id: string; name: string; how: "waves" | "precache"; types: string[] };

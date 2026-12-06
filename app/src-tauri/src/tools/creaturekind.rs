@@ -111,12 +111,18 @@ pub fn build_package(hl: &Path, game: &str, lib: &Path, name: &str, req: &Creatu
     // named under your GameBanana member id ("gb<id>.<type>"): nobody else can publish under it
     let member = if req.publish.member > 0 { req.publish.member } else { super::community::known_member() };
     let ns = cp::namespace_of(member).ok_or_else(|| crate::i18n::Msg::new("tools.creaturekind.addYourGameBananaProfile", "Add your GameBanana profile link: your creatures are named for your GameBanana account.").en())?;
-    let mut pack = cp::pack_types(hl, game, std::slice::from_ref(&n), &ns)?;
-    if pack.is_empty() {
+    let first = cp::pack_types(hl, game, std::slice::from_ref(&n), &ns)?;
+    if first.is_empty() {
         return Err(format!("{n} couldn't be packed."));
     }
-    // the custom weapons its drops name: your own packed with it (with their logic), shared ones named
-    let wb = super::weaponkind::bundle(&hl.join(game), &super::studio::graphs_dir(), &super::weaponkind::refs_in_text(&pack.text), Some(ns.as_str()), true)?;
+    // the custom weapons its drops name: your own packed with it (with their logic), shared ones
+    // named; and the creature types those weapons spawn, packed with it too
+    let used = super::weaponkind::refs_in_text(&first.text);
+    let mut names = vec![n.clone()];
+    names.extend(super::weaponkind::creature_types_of(&hl.join(game), &used).into_iter().filter(|t| *t != n));
+    let mut pack = if names.len() > 1 { cp::pack_types(hl, game, &names, &ns)? } else { first };
+    let mut wb = super::weaponkind::bundle(&hl.join(game), &super::studio::graphs_dir(), &used, Some(ns.as_str()), true)?;
+    wb.rename_creatures(&pack.renames);
     pack.text = wb.rewrite(&pack.text);
     let shared = pack.renames.get(&n).cloned().unwrap_or_else(|| pack.types.last().map(|t| t.name.clone()).unwrap_or_default());
     let (pic, ext) = if req.preview.data.is_empty() { return Err(crate::i18n::Msg::new("tools.creaturekind.addPreviewPictureD", "Add a preview picture (the 3D view).").en().into()) } else { decode_shot(&req.preview)? };

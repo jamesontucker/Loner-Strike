@@ -2937,7 +2937,18 @@ async fn api_used_by(State(st): State<Shared>) -> Response {
                 let (maps, modes) = users_here(&f.dir);
                 let ini = read_text(&f.ini())?.unwrap_or_default();
                 let waves = read_text(&f.waves())?.unwrap_or_default();
-                Ok(json!({"usedBy": used_by(&ini, &waves, &maps, &modes)}))
+                let mut users = used_by(&ini, &waves, &maps, &modes);
+                // custom weapons whose behaviors spawn a type (Weapon Studio)
+                for w in super::weapons::parse(&crate::sys::read_latin1(&f.dir.join(super::weapons::FILE_REL)).unwrap_or_default()) {
+                    for t in super::weaponlayer::creature_types(&w.more) {
+                        let u = User { kind: "weapon", name: if w.display.is_empty() { w.name.clone() } else { w.display.clone() }, id: w.name.clone() };
+                        let list = users.entry(t).or_default();
+                        if !list.contains(&u) {
+                            list.push(u);
+                        }
+                    }
+                }
+                Ok(json!({"usedBy": users}))
             })
             .await
         }

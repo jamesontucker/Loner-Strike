@@ -1071,6 +1071,13 @@ pub fn trust(kind: Kind, item: Option<&Item>, revoked: bool) -> Trust {
             tr.risk_codes = known_codes(&logic);
             return tr;
         }
+        // a weapon that spawns creatures brings their types: said before it installs
+        if kind == Kind::Weapon {
+            if let Some(i) = item.filter(|i| !i.creatures.is_empty()) {
+                let names: Vec<&str> = i.creatures.iter().map(|c| c.name.as_str()).collect();
+                return t("contentCreatures", "content", "Content", true, Some(format!("It brings the creature types it spawns: {}. They go into your creatures.ini as its own block (removed with it). Install it?", names.join(", "))), "Only content is installed (a weapon, its creatures, models and sounds); nothing that runs code.");
+            }
+        }
         return t("content", "content", "Content", true, None, "Only map content is installed (maps, textures, models, sounds); nothing that runs code.");
     }
     let Some(mode) = item.and_then(|i| i.mode.as_ref()) else {
@@ -1682,7 +1689,30 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
             }
         }
         // (named for the uploader the community list verified: never what the package says)
-        let r = install_namespace(it.as_ref()).and_then(|ns| super::weaponkind::install(&game.dir, &src, &ns, note.clone()));
+        // the creature types its behaviors spawn first (creatures/creatures.ini, the same checks as a
+        // map's or mode's creatures: its own types under its uploader's name), then the weapons
+        let key = note.key();
+        let r = install_namespace(it.as_ref()).and_then(|ns| {
+            let pack = super::creaturepack::find_pack(&src).map(|(_, t)| t);
+            if let Some(t) = &pack {
+                super::creaturepack::install_pack(&game.dir, &key, t, Some(&src), &ns)?;
+            }
+            let r = super::weaponkind::install(&game.dir, &src, &ns, note.clone());
+            if r.is_err() && pack.is_some() {
+                let _ = super::creaturepack::uninstall_pack(&game.dir, &key);
+            }
+            r.map(|mut v| {
+                if pack.is_some() {
+                    let types: Vec<String> = it.as_ref().map(|i| i.creatures.iter().map(|c| c.name.clone()).collect()).unwrap_or_default();
+                    if !types.is_empty() {
+                        let m = format!("{} Brings the creatures it spawns: {}.", v["message"].as_str().unwrap_or(""), types.join(", "));
+                        v["message"] = json!(m);
+                        v["creatures"] = json!(types);
+                    }
+                }
+                v
+            })
+        });
         // its weapons' logic graphs, built here like a mode (a graph that won't build: the weapon
         // comes off again, nothing half-installed)
         let r = r.and_then(|mut v| {
@@ -1698,6 +1728,7 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
                 }
                 Err(e) => {
                     let _ = super::weaponkind::uninstall(&game.dir, &note.key());
+                    let _ = super::creaturepack::uninstall_pack(&game.dir, &note.key());
                     Err(e)
                 }
             }
@@ -2306,10 +2337,13 @@ pub fn build_package(m: &MapFile, r: &Readiness, req: &PublishReq, out_dir: &Pat
     // your own packed under your name, shared ones named for the installing app to fetch
     let creature_text = super::creaturepack::pack_types(&m.hl, &m.game, &names, "gb1").map(|p| p.text).unwrap_or_default();
     let used = map_weapons_used(&ents, &creature_text);
+    // (and the creature types its weapons spawn: they travel in its creature pack too)
+    let names: Vec<String> = names.into_iter().chain(super::weaponkind::creature_types_of(&game_dir, &used)).collect::<std::collections::BTreeSet<_>>().into_iter().collect();
     let custom = super::creaturepack::has_custom(&names) || super::creaturepack::any_custom(&m.hl, &m.game, &npc) || super::weaponkind::own_used(&game_dir, &used);
     let ns = publish_namespace(req, &item.author, custom)?;
     let mut pack = super::creaturepack::pack_types(&m.hl, &m.game, &names, &ns)?.with_npc(&m.hl, &m.game, &npc, &ns)?;
-    let wb = super::weaponkind::bundle(&game_dir, &super::studio::graphs_dir(), &used, Some(ns.as_str()), false)?;
+    let mut wb = super::weaponkind::bundle(&game_dir, &super::studio::graphs_dir(), &used, Some(ns.as_str()), false)?;
+    wb.rename_creatures(&pack.renames);
     pack.text = wb.rewrite(&pack.text);
     item.creatures = pack.item_creatures();
     item.weapons = wb.item_weapons();
@@ -2709,6 +2743,11 @@ pub fn build_mode_package(graphs: &Path, lib: &Path, id: &str, req: &PublishReq,
     let creature_text = game.and_then(|(hl, gm)| super::creaturepack::pack_types(hl, gm, &names, "gb1").ok()).map(|p| p.text).unwrap_or_default();
     let mut used: std::collections::BTreeSet<String> = super::weaponkind::weapons_used(&g).into_iter().collect();
     used.extend(super::weaponkind::refs_in_text(&creature_text));
+    // (and the creature types its weapons spawn: they travel in its creature pack too)
+    let names: Vec<String> = match game_dir.as_deref() {
+        Some(d) => names.into_iter().chain(super::weaponkind::creature_types_of(d, &used)).collect::<std::collections::BTreeSet<_>>().into_iter().collect(),
+        None => names,
+    };
     let own_weapons = game_dir.as_deref().is_some_and(|d| super::weaponkind::own_used(d, &used));
     let custom = super::creaturepack::has_custom(&names) || game.is_some_and(|(hl, gm)| super::creaturepack::any_custom(hl, gm, &npc)) || own_weapons;
     let ns = publish_namespace(req, &author, custom && game.is_some())?;
@@ -2720,6 +2759,8 @@ pub fn build_mode_package(graphs: &Path, lib: &Path, id: &str, req: &PublishReq,
         Some(d) if !used.is_empty() => super::weaponkind::bundle(d, graphs, &used, Some(ns.as_str()), true)?,
         _ => super::weaponkind::Bundle { declared: used.iter().filter(|n| super::weaponkind::is_shared_name(n)).cloned().collect(), ..Default::default() },
     };
+    let mut wb = wb;
+    wb.rename_creatures(&pack.renames);
     pack.text = wb.rewrite(&pack.text);
     let item = Item {
         kind: Kind::Mode,

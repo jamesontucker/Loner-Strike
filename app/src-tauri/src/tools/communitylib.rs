@@ -256,6 +256,17 @@ fn remove_files(game: Option<&crate::game::Game>, it: &Installed) -> Result<Vec<
         let except = super::weaponkind::Except { maps: it.maps.clone(), mode: it.mode.clone(), creatures: true };
         super::weaponkind::guard(&g.dir, &it.key(), &except)?;
     }
+    // the creature types it brought: nothing goes while a custom weapon (other than its own) still
+    // spawns one
+    if let Some(g) = game {
+        if let Some(b) = super::creaturepack::block_text(&g.dir, &it.key()) {
+            let types: Vec<String> = super::creaturepack::split_blocks(&b).1.into_iter().flat_map(|b| b.types).collect();
+            let users = super::weaponkind::creature_users(&g.dir, &types, &it.key());
+            if !users.is_empty() {
+                return Err(format!("Not removed: {} still spawn{} its creatures. Remove or change {} first.", users.join(", "), if users.len() == 1 { "s" } else { "" }, if users.len() == 1 { "that" } else { "those" }));
+            }
+        }
+    }
     match it.kind {
         Kind::Map | Kind::Spray | Kind::Texture => {
             let g = game.ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
@@ -878,6 +889,11 @@ pub fn keep_previous(game_root: Option<&Path>, records: &serde_json::Map<String,
             let _ = std::fs::copy(&g, pd.join(format!("{}.graph.json", it.mode)));
         }
     }
+    // its custom weapons' block as it is, with the files its package wrote and its logic (Go
+    // back, or an update that fails, puts exactly this back: weaponkind::restore_kept)
+    if let Some(root) = game_root {
+        super::weaponkind::keep_block(root, &dir.join(it.key()), &it.key(), &pd.join("weapons"))?;
+    }
     // its shared creatures' block as it is (Go back, or an update that fails, puts it back)
     if let Some(b) = game_root.and_then(|root| super::creaturepack::block_text(root, &it.key())) {
         std::fs::write(pd.join("creatures.block"), b).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntKeepVersionWhy", "Couldn't keep the version you have ({{reason}}).").arg("reason", &e).en())?;
@@ -896,6 +912,10 @@ pub fn restore_previous(game: Option<&crate::game::Game>, st: Option<&Shared>, d
     // its shared creatures' block as it was (first: a mode's build needs its types)
     if let (Some(g), Ok(b)) = (game, std::fs::read_to_string(pd.join("creatures.block"))) {
         super::creaturepack::restore_block(&g.dir, key, Some(&b))?;
+    }
+    // its custom weapons' block as it was (or none, when it had none: the update's goes)
+    if let Some(g) = game {
+        super::weaponkind::restore_kept(st, &g.dir, &dir.join(key), key, &pd.join("weapons"))?;
     }
     if prev.kind == Kind::Map {
         let g = game.ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;

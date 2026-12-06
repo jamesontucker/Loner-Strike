@@ -667,6 +667,10 @@
     "contentRisky": {
       "label": "Content",
       "note": "Content, and custom weapons with their own logic that does more than its own game (see the badges)."
+    },
+    "contentCreatures": {
+      "label": "Content",
+      "note": "Only content is installed (a weapon, its creatures, models and sounds); nothing that runs code."
     }
   },
   "inPrefabLibrary": "In the map editor's prefab library",

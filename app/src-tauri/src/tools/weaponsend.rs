@@ -119,9 +119,12 @@ pub fn drop_block(server_game: &Path, id: &str) -> Result<(), String> {
             let _ = std::fs::remove_file(&p);
         }
     }
-    // (the weapons' logic plugins go with them)
+    // (the weapons' logic plugins go with them, and the creature types only they brought: carry_used)
     let names: Vec<String> = weapons::parse(&gone.body).into_iter().map(|w| w.name).collect();
     super::studio::uninstall_logic_of(server_game, &names)?;
+    if let Some(cid) = creature_block_id(id) {
+        cp::uninstall_pack(server_game, &cid)?;
+    }
     write_ini(&p, &cp::join_blocks(&user, &rest), "Take your weapons off a server")
 }
 
@@ -216,7 +219,9 @@ pub fn carry(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<St
             logic.push(n.clone());
         }
     }
-    Ok(json!({"types": names, "kept": kept, "skipped": skipped, "logic": logic}))
+    // the creature types their behaviors spawn, as their own block (with their models and sounds)
+    let creatures = carry_creatures(local_game, server_game, id, &body)?;
+    Ok(json!({"types": names, "kept": kept, "skipped": skipped, "logic": logic, "creatures": creatures}))
 }
 
 /// Puts the custom weapons `used` names (and every weapon they need) on a server as the block
@@ -311,7 +316,16 @@ pub fn carry_used(local_game: &Path, server_game: &Path, id: &str, used: &BTreeS
             logic.push(n.clone());
         }
     }
-    Ok(json!({"types": names, "kept": kept, "skipped": skipped, "logic": logic}))
+    // the creature types their behaviors spawn, as their own block (with their models and sounds)
+    let creatures = carry_creatures(local_game, server_game, id, &body)?;
+    Ok(json!({"types": names, "kept": kept, "skipped": skipped, "logic": logic, "creatures": creatures}))
+}
+
+/// The creatures.ini block the creature types carried weapons spawn go in, beside the weapons'
+/// block `id` (never "map.": the creatures' own map blocks are pruned by map).
+pub fn creature_block_id(id: &str) -> Option<String> {
+    let c = format!("weapons.{id}");
+    cp::valid_id(&c).then_some(c)
 }
 
 /// The block id a map's custom weapons have on a server (the creatures' map block id).
@@ -333,6 +347,15 @@ pub fn prune(server_game: &Path) -> Result<bool, String> {
         }
     }
     Ok(any)
+}
+
+/// The creature types the weapons in `body` spawn, onto a server as block `weapons.<id>` (none:
+/// that block goes). Returns the types put there.
+fn carry_creatures(local_game: &Path, server_game: &Path, id: &str, body: &str) -> Result<Value, String> {
+    let Some(cid) = creature_block_id(id) else { return Ok(json!([])) };
+    let ctypes: BTreeSet<String> = weapons::parse(body).into_iter().flat_map(|w| super::weaponlayer::creature_types(&w.more)).collect();
+    let game = server_game.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "cstrike".into());
+    Ok(super::creaturesrv::carry_types(local_game, &game, server_game, &cid, &ctypes, "custom weapons' creatures")?["types"].clone())
 }
 
 /// Puts `add` on a server and takes `remove` off, keeping (and bringing up to date) the rest of

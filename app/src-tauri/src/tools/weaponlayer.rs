@@ -434,6 +434,53 @@ pub fn needs(more: &std::collections::BTreeMap<String, String>) -> Vec<String> {
     out
 }
 
+/// The Creature Studio types a weapon's behaviors spawn (`creature type=<name>`), lower case.
+pub fn creature_types(more: &std::collections::BTreeMap<String, String>) -> Vec<String> {
+    let mut out = Vec::new();
+    for (key, v) in more {
+        if !matches!(find(key).map(|k| k.kind), Some(Kind::Behaviors)) {
+            continue;
+        }
+        for (word, kv) in entries(v) {
+            if word == "creature" {
+                for (k2, v2) in kv {
+                    if k2 == "type" && !v2.trim().is_empty() {
+                        out.push(v2.trim().to_ascii_lowercase());
+                    }
+                }
+            }
+        }
+    }
+    out.sort();
+    out.dedup();
+    out
+}
+
+/// The values with the creature types its behaviors spawn renamed (a type packed under the
+/// sharer's name); every other value as it was.
+pub fn rename_creatures(more: &std::collections::BTreeMap<String, String>, renames: &std::collections::BTreeMap<String, String>) -> std::collections::BTreeMap<String, String> {
+    let mut out = more.clone();
+    for (key, v) in more {
+        if !matches!(find(key).map(|k| k.kind), Some(Kind::Behaviors)) || !v.contains("creature") {
+            continue;
+        }
+        let nv = entries(v)
+            .into_iter()
+            .map(|(word, kv)| {
+                let mut parts = vec![word.clone()];
+                for (k2, v2) in kv {
+                    let v3 = if word == "creature" && k2 == "type" { renames.get(&v2.trim().to_ascii_lowercase()).cloned().unwrap_or(v2) } else { v2 };
+                    parts.push(format!("{k2}={v3}"));
+                }
+                parts.join(" ")
+            })
+            .collect::<Vec<_>>()
+            .join(" | ");
+        out.insert(key.clone(), nv);
+    }
+    out
+}
+
 /// The values with every file passed through `file` (a game path in, the path to write out) and
 /// every other weapon's name through `name` (sharing relocates files and renames weapons).
 pub fn rewrite(

@@ -151,7 +151,7 @@ def _creatures(raw, kind):
     for c in _list(raw, "creatures", CREATURES_TYPES):
         if not isinstance(c, dict) or not creature_name_ok(c.get("name")):
             _bad("creatures")
-        if kind not in ("map", "mode", "prefab", "creature"):
+        if kind not in ("map", "mode", "prefab", "creature", "weapon"):
             _bad("creatures")
         if any(x["name"] == c["name"] for x in out):
             continue
@@ -938,7 +938,8 @@ def allowed_path(kind, p):
     if p in ("readme.txt", "loner-strike.json"):
         return True
     if p == CREATURES_FILE:
-        return kind in ("map", "mode", "prefab", "creature")
+        # (a weapon brings the creature types its behaviors spawn)
+        return kind in ("map", "mode", "prefab", "creature", "weapon")
     if kind == "weapon":
         # Weapon Studio: one shared custom weapon: its weapons.ini section, its own models, sounds and
         # sprites, its HUD entry (sprites/weapon_lsw_<name>.txt), a preview picture

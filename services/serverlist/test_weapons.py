@@ -14,7 +14,7 @@ class WeaponKind(unittest.TestCase):
         ok = ["weapons/weapons.ini", "models/lsw/gb42/v_plasma.mdl", "sound/lsw/gb42/fire.wav", "sprites/lsw/gb42/hud.spr", "sprites/weapon_lsw_gb42_plasma.txt", "weapons/preview.png", "readme.txt", "loner-strike.json"]
         for p in ok:
             self.assertTrue(cm.allowed_path("weapon", p), p)
-        for p in ["addons/amxmodx/plugins/x.amxx", "sprites/hud.txt", "sprites/weapon_ak47.txt", "maps/de_x.bsp", "weapons/x.sma", "creatures/creatures.ini"]:
+        for p in ["addons/amxmodx/plugins/x.amxx", "sprites/hud.txt", "sprites/weapon_ak47.txt", "maps/de_x.bsp", "weapons/x.sma"]:
             self.assertFalse(cm.allowed_path("weapon", p), p)
 
     def test_entry(self):
@@ -27,6 +27,13 @@ class WeaponKind(unittest.TestCase):
         with self.assertRaises(Exception):
             cm.package_item(json.dumps({"schema": 1, "item": dict(raw, weapons=[])}).encode(), "weapon")
         self.assertIn("weapon", cm.KINDS)
+
+    def test_a_weapon_brings_the_creatures_it_spawns(self):
+        self.assertTrue(cm.allowed_path("weapon", "creatures/creatures.ini"))
+        self.assertTrue(cm.allowed_path("weapon", "models/gb42/imp.mdl"))
+        raw = {"kind": "weapon", "name": "Summoner", "author": "jam", "summary": "", "games": ["cstrike"], "tags": [], "weapons": [{"name": "gb42_summoner", "model": False, "sounds": 0}], "creatures": [{"name": "gb42.imp", "model": False, "sounds": 0}]}
+        it = cm.package_item(json.dumps({"schema": 1, "item": raw}).encode(), "weapon")
+        self.assertEqual(it["creatures"][0]["name"], "gb42.imp")
 
     def test_logic_in_a_weapon_package(self):
         self.assertTrue(cm.allowed_path("weapon", "logic/lsw_gb42_disc.graph.json"))
