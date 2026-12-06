@@ -12,7 +12,7 @@ import { ModelView } from "../assets/ModelView";
 import { lookModel, soundUrl } from "../creatures/creaturesApi";
 import "../creatures/creatures.css";
 import "./weapons.css";
-import { ArcChart, DamageChart, Economy, SprayChart, Timeline } from "./WeaponCharts";
+import { ArcChart, DamageChart, Economy, PathChart, SprayChart, Timeline } from "./WeaponCharts";
 import { STOCK, stockOf } from "./stock";
 import { damageAt, HIT_MULT, patternPoints, pelletsFired, type Weapon } from "./weaponsApi";
 import { tr, type Vars } from "../../../i18n";
@@ -63,7 +63,7 @@ function shotAngles(w: Weapon, stance: Stance): [number, number][] {
   });
 }
 
-export default function WeaponPreview({ w, baseName, compact = false }: { w: Weapon; baseName: string; /** the model only (Community's picture) */ compact?: boolean }) {
+export default function WeaponPreview({ w, baseName, compact = false, all }: { w: Weapon; baseName: string; /** the model only (Community's picture) */ compact?: boolean; /** every weapon (a split's children) */ all?: Weapon[] }) {
   const model = w.model_v.trim() || `models/v_${baseName}.mdl`;
   const look = useQuery({ queryKey: ["tools", "weapons", "look", model], queryFn: ({ signal }) => lookModel(model, [], false, signal), staleTime: 60_000 });
   const item = look.data?.model;
@@ -79,7 +79,7 @@ export default function WeaponPreview({ w, baseName, compact = false }: { w: Wea
   const [hits, setHits] = useState<Hit[]>([]);
   const [firing, setFiring] = useState(false);
   const [shots, setShots] = useState(0);
-  const [view, setViewTab] = useState<"fire" | "damage" | "timeline" | "spray" | "arc" | "money">("fire");
+  const [view, setViewTab] = useState<"fire" | "damage" | "timeline" | "spray" | "arc" | "path" | "money">("fire");
   const [vs, setVs] = useState<string>("");
   const timers = useRef<number[]>([]);
 
@@ -192,14 +192,14 @@ export default function WeaponPreview({ w, baseName, compact = false }: { w: Wea
 
       {!compact && <div className="ws-range">
         <div className="ws-range-head">
-          <Segmented label={tx("viz.view")} values={["fire", "damage", "timeline", "spray", ...(w.projectile !== "none" ? ["arc"] : []), "money"].join(" ")} labels={[tx("viz.tab.fire"), tx("viz.tab.damage"), tx("viz.tab.timeline"), tx("viz.tab.spray"), ...(w.projectile !== "none" ? [tx("viz.tab.arc")] : []), tx("viz.tab.money")].join("|")} current={view === "arc" && w.projectile === "none" ? "fire" : view} onPick={(v) => setViewTab(v as typeof view)} />
+          <Segmented label={tx("viz.view")} values={["fire", "damage", "timeline", "spray", ...(w.projectile !== "none" ? ["arc", "path"] : []), "money"].join(" ")} labels={[tx("viz.tab.fire"), tx("viz.tab.damage"), tx("viz.tab.timeline"), tx("viz.tab.spray"), ...(w.projectile !== "none" ? [tx("viz.tab.arc"), tx("viz.tab.path")] : []), tx("viz.tab.money")].join("|")} current={(view === "arc" || view === "path") && w.projectile === "none" ? "fire" : view} onPick={(v) => setViewTab(v as typeof view)} />
           {view === "fire" && (
             <button type="button" className="btn primary" onClick={firing ? stop : testFire}>
               {firing ? tx("stop") : tx("fire")}
             </button>
           )}
         </div>
-        {view !== "fire" && view !== "arc" && (
+        {view !== "fire" && view !== "arc" && view !== "path" && (
           <label className="ws-vs">
             {tx("viz.compare")}
             <select value={vsId} aria-label={tx("viz.compare")} onChange={(e) => setVs(e.target.value)}>
@@ -215,6 +215,7 @@ export default function WeaponPreview({ w, baseName, compact = false }: { w: Wea
         {view === "timeline" && <Timeline w={w} stock={stockOf(vsId)} base={stockOf(baseName)} />}
         {view === "spray" && <SprayChart w={w} stock={stockOf(vsId)} />}
         {view === "arc" && w.projectile !== "none" && <ArcChart w={w} />}
+        {view === "path" && w.projectile !== "none" && <PathChart w={w} all={all ?? [w]} />}
         {view === "money" && <Economy w={w} stock={stockOf(vsId)} />}
         {view === "fire" && <>
         <Segmented label={tx("distance")} values={DISTANCES.join(" ")} labels={DISTANCES.map((d) => tx("meters", { n: Math.round(d * 0.0254) })).join("|")} current={String(dist)} onPick={(v) => (setDist(Number(v)), setHits([]))} />

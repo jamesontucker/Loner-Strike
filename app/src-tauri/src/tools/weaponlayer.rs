@@ -161,7 +161,7 @@ pub fn keys() -> Vec<Key> {
         // items
         choice("item_use", "item", &["touch", "carry"]),
         num("item_time", "item", 0.0, 600.0, false, 0.0),
-        num("item_stack", "item", 0.0, 2.0, true, 0.0),
+        choice("item_stack", "item", &["restart", "add", "keep"]),
         Key { key: "model_item", group: "item", kind: Kind::File { dir: "models", ext: ".mdl" } },
         Key { key: "snd_use", group: "item", kind: Kind::File { dir: "sound", ext: ".wav" } },
     ];
@@ -545,6 +545,28 @@ mod tests {
         assert_eq!(out["proj_split"], "gb1_bomb");
         assert_eq!(out["on_secondary"], "mode to=gb1_alt; heal hps=5");
         assert_eq!(out["proj_bounces"], "2");
+    }
+
+    /// The UI's test fixture (app/ui/tests/weapons-layer.schema.json) is this schema: the studio
+    /// is tested against what the app sends. Refresh with UPDATE_UI_FIXTURES=1.
+    #[test]
+    fn the_ui_fixture_is_the_schema() {
+        fn round(v: &Value) -> Value {
+            match v {
+                Value::Number(n) => json!((n.as_f64().unwrap_or(0.0) * 1000.0).round() / 1000.0),
+                Value::Array(a) => Value::Array(a.iter().map(round).collect()),
+                Value::Object(o) => Value::Object(o.iter().map(|(k, v)| (k.clone(), round(v))).collect()),
+                x => x.clone(),
+            }
+        }
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../ui/tests/weapons-layer.schema.json");
+        let now = round(&schema());
+        if std::env::var("UPDATE_UI_FIXTURES").is_ok() {
+            std::fs::write(&path, serde_json::to_string(&now).unwrap()).unwrap();
+            return;
+        }
+        let fixture: Value = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+        assert_eq!(round(&fixture), now, "refresh app/ui/tests/weapons-layer.schema.json with UPDATE_UI_FIXTURES=1");
     }
 
     #[test]

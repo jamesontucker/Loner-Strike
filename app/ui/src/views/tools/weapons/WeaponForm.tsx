@@ -13,7 +13,7 @@ import { patternPoints, pelletsFired, type Base, type Limits, type Picked, type 
 import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
 
-function Num({ value, onChange, min, max, step = 1, unit, label, sliderMax }: { value: number; onChange: (v: number) => void; min: number; max: number; step?: number; unit?: string; label: string; sliderMax?: number }) {
+export function Num({ value, onChange, min, max, step = 1, unit, label, sliderMax }: { value: number; onChange: (v: number) => void; min: number; max: number; step?: number; unit?: string; label: string; sliderMax?: number }) {
   const top = sliderMax ?? max;
   return (
     <span className="cs-num">
@@ -37,9 +37,9 @@ function Problems({ list }: { list: Problem[] }) {
   );
 }
 
-function Field({ name, note, problems, children }: { name: ReactNode; note?: ReactNode; problems: Problem[]; children: ReactNode }) {
+export function Field({ name, note, problems, children, wide }: { name: ReactNode; note?: ReactNode; problems: Problem[]; children: ReactNode; wide?: boolean }) {
   return (
-    <div className="cs-field">
+    <div className={wide ? "cs-field ws-wide" : "cs-field"}>
       <div className="cs-label">
         <span className="cs-label-name">{name}</span>
         {note && <span className="cs-label-note">{note}</span>}
@@ -53,7 +53,7 @@ function Field({ name, note, problems, children }: { name: ReactNode; note?: Rea
 }
 
 const OPEN_KEY = "ls.weapons.sections";
-function useOpen() {
+export function useOpen() {
   const [closed, setClosed] = useState<string[]>(() => {
     try {
       return JSON.parse(localStorage.getItem(OPEN_KEY) || '["projectile","hud"]');
@@ -73,7 +73,7 @@ function useOpen() {
   return { isOpen: (k: string) => !closed.includes(k), toggle };
 }
 
-function Section({ id, title, open, onToggle, problems, children }: { id: string; title: string; open: boolean; onToggle: (o: boolean) => void; problems: number; children: ReactNode }) {
+export function Section({ id, title, open, onToggle, problems, children }: { id: string; title: string; open: boolean; onToggle: (o: boolean) => void; problems: number; children: ReactNode }) {
   return (
     <details className="cs-section" open={open} onToggle={(e) => onToggle((e.currentTarget as HTMLDetailsElement).open)} data-section={id}>
       <summary>
@@ -86,7 +86,7 @@ function Section({ id, title, open, onToggle, problems, children }: { id: string
 }
 
 /** One or two sounds under sound/: chips with play and remove, a search to add. */
-function SoundField({ value, max, onChange, label }: { value: string; max: number; onChange: (v: string) => void; label: string }) {
+export function SoundField({ value, max, onChange, label }: { value: string; max: number; onChange: (v: string) => void; label: string }) {
   const list = value.split(/\s+/).filter(Boolean);
   const [q, setQ] = useState("");
   const sounds = useQuery({ queryKey: ["tools", "creatures", "sounds"], queryFn: ({ signal }) => listSounds(signal), staleTime: 300_000, enabled: q.length > 1 });
@@ -149,8 +149,19 @@ export function WeaponForm({ w, limits, bases, picked, problems, onChange, readO
   const words = (k: string, list: string[]) => list.map((x) => tx(`${k}.${x}`)).join("|");
   const base = bases.find((b) => b.name === picked?.base);
   const pts = patternPoints(w.pattern);
+  // an item isn't held or fired: its name, then where it's offered (the rest is in Item and power-up)
+  const item = w.more?.kind === "item";
   return (
     <fieldset className="ws-form" disabled={readOnly}>
+      {item && (
+        <Section id="itemname" title={tx("section.look")} open={isOpen("itemname")} onToggle={(o) => toggle("itemname", o)} problems={count(["display"])}>
+          <Field name={tx("key.display")} note={tx("note.display")} problems={p("display")}>
+            <input className="search" value={w.display} maxLength={limits.maxDisplay} aria-label={tx("key.display")} onChange={(e) => set("display", e.target.value)} />
+          </Field>
+        </Section>
+      )}
+      {!item && (
+      <>
       <Section id="look" title={tx("section.look")} open={isOpen("look")} onToggle={(o) => toggle("look", o)} problems={count(["display", "base", "class", "model_v", "model_p", "model_w", "snd_fire", "snd_reload"])}>
         <Field name={tx("key.display")} note={tx("note.display")} problems={p("display")}>
           <input className="search" value={w.display} maxLength={limits.maxDisplay} aria-label={tx("key.display")} onChange={(e) => set("display", e.target.value)} />
@@ -304,24 +315,31 @@ export function WeaponForm({ w, limits, bases, picked, problems, onChange, readO
         )}
       </Section>
 
+      </>
+      )}
       <Section id="buying" title={tx("section.buying")} open={isOpen("buying")} onToggle={(o) => toggle("buying", o)} problems={count(["cost", "ammo_cost", "team", "modes", "speed"])}>
         <Field name={tx("key.cost")} problems={p("cost")}>
           {num("cost", { step: 50, unit: "$", sliderMax: 10000 })}
         </Field>
-        <Field name={tx("key.ammo_cost")} note={tx("note.ammo_cost")} problems={p("ammo_cost")}>
-          {num("ammo_cost", { step: 10, unit: "$", sliderMax: 500 })}
-        </Field>
+        {!item && (
+          <Field name={tx("key.ammo_cost")} note={tx("note.ammo_cost")} problems={p("ammo_cost")}>
+            {num("ammo_cost", { step: 10, unit: "$", sliderMax: 500 })}
+          </Field>
+        )}
         <Field name={tx("key.team")} problems={p("team")}>
           <Segmented label={tx("key.team")} values={limits.teams.join(" ")} labels={words("team", limits.teams)} current={w.team} onPick={(v) => set("team", v)} />
         </Field>
         <Field name={tx("key.modes")} note={tx("note.modes")} problems={p("modes")}>
           <input className="search mono" value={w.modes} aria-label={tx("key.modes")} placeholder={tx("modesAll")} onChange={(e) => set("modes", e.target.value)} />
         </Field>
-        <Field name={tx("key.speed")} note={tx("note.speed", { base: base?.speed ?? 250 })} problems={p("speed")}>
-          {num("speed", { step: 1, unit: tx("unitsPerSecond") })}
-        </Field>
+        {!item && (
+          <Field name={tx("key.speed")} note={tx("note.speed", { base: base?.speed ?? 250 })} problems={p("speed")}>
+            {num("speed", { step: 1, unit: tx("unitsPerSecond") })}
+          </Field>
+        )}
       </Section>
 
+      {!item && (
       <Section id="hud" title={tx("section.hud")} open={isOpen("hud")} onToggle={(o) => toggle("hud", o)} problems={count(["hud"])}>
         <Field name={tx("key.hud")} note={tx("note.hud")} problems={p("hud")}>
           <input className="search mono" value={w.hud} aria-label={tx("key.hud")} placeholder={tx("hudBase")} onChange={(e) => set("hud", e.target.value)} />
@@ -329,6 +347,7 @@ export function WeaponForm({ w, limits, bases, picked, problems, onChange, readO
         </Field>
         <p className="cs-note">{tx("killIconNote")}</p>
       </Section>
+      )}
     </fieldset>
   );
 }

@@ -741,7 +741,11 @@ stock set_key_more(w, const key[], const value[])
 	else if (equali(key, "item_time"))
 		g_itemTime[w] = clampf(f, 0.0, 600.0);
 	else if (equali(key, "item_stack"))
-		g_itemStack[w] = clamp(n, 0, 2);
+	{
+		/* restart, add or keep (the numbers 0-2 too) */
+		static const STACK_WORDS[][] = { "restart", "add", "keep" };
+		g_itemStack[w] = isdigit(value[0]) ? clamp(n, 0, 2) : word_index(value, STACK_WORDS, sizeof STACK_WORDS, g_itemStack[w]);
+	}
 	else if (equali(key, "damage_mult"))
 		g_dmgMul[w] = clampf(f, 0.1, 10.0);
 	else if (equali(key, "model_item"))

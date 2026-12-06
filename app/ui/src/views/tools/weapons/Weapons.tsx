@@ -15,6 +15,7 @@ import { matches, searchWords } from "../common/search";
 import { useToolCrumbs } from "../common/shell";
 import { checkWeapons, giveInGame, liveStatus, plain, saveWeapons, weaponStatus, type Checked, type Problem, type Status, type Weapon } from "./weaponsApi";
 import { WeaponForm } from "./WeaponForm";
+import { LayerForm } from "./LayerForm";
 import { remixWeapon } from "../community/communityApi";
 import { ModesTab } from "./ModesTab";
 import { SendWeapons } from "./SendWeapons";
@@ -209,7 +210,7 @@ export default function Weapons() {
                       <span className="cs-item-name">
                         <strong>{x.display || x.name}</strong>
                         <span className="muted">
-                          {x.name} · {tx(`class.${x.class}`)}
+                          {x.name} · {x.more?.kind === "item" ? tx("layer.word.item") : x.more?.part === "1" ? tx("partTag") : tx(`class.${x.class}`)}
                         </span>
                       </span>
                       {err ? <span className="cs-dot err" title={tx("somethingToFix")} /> : !savedNames.includes(x.name) ? <span className="cs-tag own">{tx("tagNew")}</span> : null}
@@ -286,7 +287,7 @@ export default function Weapons() {
                 <h3>{shown.display || shown.name}</h3>
                 <p className="cs-summary">{installed ? installed.summary : summaryOf(shown.name)}</p>
                 <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /> {tx("loading3d")}</p>}>
-                  <WeaponPreview w={shown} baseName={shownPicked?.base ?? "ak47"} />
+                  <WeaponPreview w={shown} baseName={shownPicked?.base ?? "ak47"} all={installed ? st.installed : list} />
                 </Suspense>
                 {!installed && (
                   <div className="cs-try">
@@ -316,6 +317,17 @@ export default function Weapons() {
                   readOnly={!!installed}
                   onChange={(c) => setList(list.map((x, j) => (j === sel ? c : x)))}
                 />
+                {st.limits.layer && (
+                  <LayerForm
+                    key={"l:" + (installed ? "i:" : "w:") + shown.name + sel}
+                    w={shown}
+                    schema={st.limits.layer}
+                    weapons={(installed ? st.installed : list).map((x) => x.name)}
+                    problems={problems.filter((p) => p.at === shown.name)}
+                    readOnly={!!installed}
+                    onChange={(c) => setList(list.map((x, j) => (j === sel ? c : x)))}
+                  />
+                )}
               </section>
             </>
           ) : (

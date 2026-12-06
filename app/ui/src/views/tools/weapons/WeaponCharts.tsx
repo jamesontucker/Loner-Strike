@@ -6,7 +6,8 @@
 // olive surface), the stock weapon a neutral dashed line.
 
 import { useMemo, useState, type MouseEvent } from "react";
-import { HIT_MULT, pelletsFired, type Weapon } from "./weaponsApi";
+import { HIT_MULT, more, pelletsFired, type Weapon } from "./weaponsApi";
+import { projPath } from "./projPath";
 import { KILL_REWARD, throughArmor, type Stock } from "./stock";
 import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
@@ -386,6 +387,77 @@ export function ArcChart({ w }: { w: Weapon }) {
         </div>
       </dl>
       {Number.isFinite(floorAt) && <p className="cs-note muted">{tx("viz.landsAt", { m: Math.round(floorAt * M) })}</p>}
+    </div>
+  );
+}
+
+// ---- a projectile's path: bounces, sticks and splits -----------------------------------------------
+
+const DEPTH_CLASS = ["ws-c2", "ws-c3", "ws-c4", "ws-c1"];
+
+export function PathChart({ w, all }: { w: Weapon; all: Weapon[] }) {
+  const [pitch, setPitch] = useState(10);
+  const [wall, setWall] = useState(1200);
+  const r = useMemo(() => projPath(w, all, pitch, wall), [w, all, pitch, wall]);
+  const W = 340, H = 170, L = 8, R = 8, T = 8, B = 22;
+  const maxX = wall + 60, minX = -200;
+  const maxY = Math.max(200, ...r.lines.flatMap((l) => l.points.map((p) => p[1]))) * 1.05;
+  const sx = (W - L - R) / (maxX - minX);
+  const sy = (H - T - B) / maxY;
+  const x = (u: number) => L + (u - minX) * sx;
+  const y = (u: number) => H - B - u * sy;
+  const count = (k: string) => r.events.filter((e) => e.kind === k).length;
+  const named = ["proj_homing", "proj_return", "proj_orbit"].filter((k) => more(w, k) !== "");
+  return (
+    <div className="ws-chart">
+      <div className="ws-chart-head">
+        <h5>{tx("viz.pathTitle")}</h5>
+      </div>
+      <svg className="ws-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tx("viz.pathAria", { bounces: count("bounce"), splits: count("split"), lines: r.lines.length })}>
+        <line className="ws-floor" x1={L} x2={W - R} y1={y(0)} y2={y(0)} />
+        <line className="ws-floor" x1={x(wall)} x2={x(wall)} y1={T} y2={y(0)} />
+        <circle className="ws-mark ws-c1" cx={x(0)} cy={y(64)} r={3} />
+        {r.lines.map((l, i) => (
+          <polyline key={i} className={`ws-line ${DEPTH_CLASS[Math.min(l.depth, 3)]}`} points={l.points.map(([a, b]) => `${x(a).toFixed(1)},${y(b).toFixed(1)}`).join(" ")} />
+        ))}
+        {r.events.map((e, i) => (
+          <circle key={i} className={`ws-ev ws-ev-${e.kind}`} cx={x(e.x)} cy={y(e.y)} r={e.kind === "split" || e.kind === "impact" ? 3.2 : 2.2}>
+            <title>{tx(`viz.ev.${e.kind}`)}</title>
+          </circle>
+        ))}
+        <text className="ws-axis" x={x(wall)} y={H - 6} textAnchor="middle">
+          {tx("meters", { n: Math.round(wall * M) })}
+        </text>
+      </svg>
+      <label className="ws-slider">
+        {tx("viz.aimUp")}
+        <input type="range" min={-30} max={60} step={1} value={pitch} onChange={(e) => setPitch(Number(e.target.value))} aria-label={tx("viz.aimUp")} />
+        <span className="muted">{pitch}°</span>
+      </label>
+      <label className="ws-slider">
+        {tx("viz.wallAt")}
+        <input type="range" min={200} max={3000} step={50} value={wall} onChange={(e) => setWall(Number(e.target.value))} aria-label={tx("viz.wallAt")} />
+        <span className="muted">{tx("meters", { n: Math.round(wall * M) })}</span>
+      </label>
+      <dl className="ws-stats">
+        <div>
+          <dt>{tx("viz.ev.bounce")}</dt>
+          <dd>{count("bounce")}</dd>
+        </div>
+        <div>
+          <dt>{tx("viz.ev.split")}</dt>
+          <dd>{count("split")}</dd>
+        </div>
+        <div>
+          <dt>{tx("viz.projectiles")}</dt>
+          <dd>{r.lines.length}</dd>
+        </div>
+      </dl>
+      <p className="cs-note muted">
+        {tx("viz.pathLegend")}
+        {r.capped && ` ${tx("viz.pathCapped")}`}
+        {named.length > 0 && ` ${tx("viz.pathNotDrawn", { what: named.map((k) => tx(`layer.key.${k}`)).join(", ") })}`}
+      </p>
     </div>
   );
 }

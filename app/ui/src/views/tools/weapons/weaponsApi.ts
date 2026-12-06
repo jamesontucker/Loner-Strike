@@ -44,6 +44,8 @@ export type Weapon = {
   team: string;
   modes: string;
   hud: string;
+  /** the creative layer's keys (effects, physics, hitscan, behaviors, items): weaponlayer.rs */
+  more?: Record<string, string>;
 };
 
 export type Picked = { base: string; auto: boolean; slot?: number; rate?: number };
@@ -61,7 +63,42 @@ export type Limits = {
   maxWeapons: number;
   maxName: number;
   maxDisplay: number;
+  layer?: LayerSchema;
 };
+
+/** The creative layer's keys, as weaponlayer.rs `schema` sends them. */
+export type LayerKey =
+  | { key: string; group: string; type: "num"; min: number; max: number; whole: boolean; default: number }
+  | { key: string; group: string; type: "choice"; words: string[] }
+  | { key: string; group: string; type: "weapon" }
+  | { key: string; group: string; type: "file"; dir: string; ext: string }
+  | { key: string; group: string; type: "effects" }
+  | { key: string; group: string; type: "behaviors" };
+export type LayerSchema = {
+  keys: LayerKey[];
+  fxEvents: string[];
+  fxKinds: { kind: string; title: string }[];
+  fxKeys: string[];
+  triggers: string[];
+  behaviors: { behavior: string; keys: string[] }[];
+  caps: Record<string, number>;
+};
+
+/** "word k=v k=v; word ..." as weaponlayer.rs `entries` reads it. */
+export type Entry = { word: string; kv: [string, string][] };
+export const entries = (text: string | undefined): Entry[] =>
+  (text ?? "")
+    .split(";")
+    .map((p) => p.trim().split(/\s+/).filter(Boolean))
+    .filter((p) => p.length > 0)
+    .map(([word, ...rest]) => ({ word: word.toLowerCase(), kv: rest.filter((x) => x.includes("=")).map((x) => [x.slice(0, x.indexOf("=")).toLowerCase(), x.slice(x.indexOf("=") + 1)] as [string, string]) }));
+export const joinEntries = (list: Entry[]) => list.map((e) => [e.word, ...e.kv.filter(([, v]) => v !== "").map(([k, v]) => `${k}=${v}`)].join(" ")).join("; ");
+export const getKv = (e: Entry, k: string) => e.kv.find(([x]) => x === k)?.[1] ?? "";
+export const setKv = (e: Entry, k: string, v: string): Entry => ({ ...e, kv: e.kv.some(([x]) => x === k) ? e.kv.map(([x, y]) => (x === k ? [x, v] : [x, y])) : [...e.kv, [k, v]] });
+
+/** A creative-layer value ("" = the game's default). */
+export const more = (w: Weapon, k: string) => w.more?.[k] ?? "";
+export const isItem = (w: Weapon) => more(w, "kind") === "item";
 export type Status = { game: string; server?: boolean; file: string; exists: boolean; weapons: WeaponRow[]; installed: WeaponRow[]; templates: WeaponRow[]; bases: Base[]; problems: Problem[]; limits: Limits };
 export type Checked = { problems: Problem[]; weapons: { name: string; summary: string; picked: Picked }[] };
 
