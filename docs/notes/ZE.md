@@ -1265,3 +1265,23 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
     would have gone on to; its last path_track at (1536 2208) has spawnflags 8).
 - mario: not looked at this round.
 - No merge: no wins.
+
+## Round 51: blackmesa's first wins
+
+- How blackmesa's end spares survivors (from the BSP entities): the end trigger 'mf' (x 1272..1280, y 2112..2288,
+  z 1184..1336) starts multi_manager 'mf', which turns the trigger_hurt 'kill' (50000 damage, start off) on at 6 s and
+  off again at 7 s. There's no filter, no teleport and no env_ that moves anyone, and the heli's last path_track
+  (1536 2208, spawnflags 8) fires nothing. Survivors are spared by the hurt's brush shape: its box covers the whole
+  map, but the brush has a hole where the heli stops. Checked with `ls_mode ze hurtat`: at heli height (z 1252)
+  x 1150..1650 is outside the brush, x 1700 and the heli's start are inside. Below (z 690) only x <= 1250 is outside.
+  So the riders have to stay on the heli's west part, and someone has to touch 'mf' 50 units past its west edge.
+- New, general (ls-ze3, on top of `9869508`):
+  - At an arrived escape ride, one rider (the first; a 10-second claim) runs at the end's walk-in trigger and on, 120
+    past its middle, jumping off the edge. Before, turning back over it had dropped the jumper onto the hurt's floor.
+  - The other riders who are inside an end hurt's brush move to the nearest spot on the ride a body's width clear of
+    it, and stand there.
+  - Both are under `bot_ls_ze_end_step`.
+- blackmesa, 75 minutes each, same servers: v187 2/28 (humans win, escaped) against base ls-24 `92e8fa0` 0/34.
+- Not merged: mario still doesn't win (the round's merge rule needs blackmesa and mario both up). ls-24 has moved to
+  `ea19ccb`, so a merge needs ls-ze3 rebased onto it and glacial and moon measured on that combined build, on the
+  same servers.
