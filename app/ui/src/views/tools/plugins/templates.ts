@@ -226,6 +226,48 @@ public welcome(task)
 }
 `,
   },
+  {
+    id: "weapon",
+    label: tx("weaponTemplate"),
+    blurb: tx("weaponTemplateBlurb"),
+    text: (n) => `${head(n, "reacts to a custom weapon (Weapon Studio)")}#include <ls_weapons>
+
+// Every trigger of every custom weapon comes here (docs/WEAPONS.md): which weapon (w), which
+// trigger (LSW_TRG_*), who fired it, who or what it happened to, the projectile, and where.
+public lsw_on_event(w, t, owner, target, ent, const Float:pos[3], const Float:normal[3])
+{
+	if (t != LSW_TRG_HIT || !(1 <= target <= MaxClients))
+		return
+	new name[32]
+	lsw_name(w, name, charsmax(name))
+	// only one weapon: change plasma_rifle to yours
+	if (!equal(name, "plasma_rifle"))
+		return
+	client_print(target, print_center, "Hit by the plasma rifle!")
+}
+
+// A kill with a custom weapon (its shown name, for a message)
+public lsw_on_kill(killer, victim, w, headshot)
+{
+	new shown[48]
+	lsw_display(w, shown, charsmax(shown))
+	client_print(0, print_chat, "%s%s", shown, headshot ? " (headshot)" : "")
+}
+
+// Picked up or used an item or power-up
+public lsw_on_item(id, w, used)
+{
+	new shown[48]
+	lsw_display(w, shown, charsmax(shown))
+	client_print(id, print_chat, used ? "You used: %s" : "You got: %s", shown)
+}
+
+public plugin_init()
+{
+	register_plugin("${n}", "1.0", "me")
+}
+`,
+  },
 ]);
 
 /** Snippets offered by the editor's completion: label, what it does (English; shown as
