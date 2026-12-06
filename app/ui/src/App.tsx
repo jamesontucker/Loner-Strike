@@ -49,7 +49,7 @@ const Tools = lazyPage(() => import("./views/tools/Tools"));
 // Your own game's pages, grouped like a server's tabs (Game, People), then the rest.
 // ⌘1-⌘9 follow this order.
 // (names: nav.json section.<id>, group.<group>)
-const NAV: { id: Section; icon: string; group?: string; live?: boolean; beta?: boolean }[] = [
+const NAV: { id: Section; icon: string; group?: string; live?: boolean }[] = [
   { id: "play", icon: "play", group: "game" },
   { id: "bots", icon: "bots", live: true },
   { id: "match", icon: "rules", live: true },
@@ -407,7 +407,6 @@ function Shell() {
     >
       <Icon name={n.icon} />
       {t(`section.${n.id}`)}
-      {n.beta && <span className="tag nav-beta">{t("beta")}</span>}
       {/* the title above doesn't show on touch: the More sheet says it */}
       {sub && n.live && !localOnline && !worksSaved(n.id) && <small className="nav-sub">{t("needsGame")}</small>}
       {n.id === "players" && myPlayers > 0 && <span className="count">{myPlayers}</span>}

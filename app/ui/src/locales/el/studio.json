@@ -809,7 +809,7 @@
     "find": "Εύρεση…",
     "findInThisMode": "Εύρεση σε αυτό το mode",
     "readingYourModes": "Ανάγνωση των modes σου…",
-    "gameModeStudioBeta": "Στούντιο modes (Beta)",
+    "gameModeStudioTitle": "Στούντιο modes",
     "makeAGameModeOut": "Φτιάξε ένα mode από κόμβους: όταν συμβαίνει κάτι (ξεκινά ένας γύρος, πεθαίνει ένας παίκτης), έλεγξε πράγματα και κάνε πράγματα. Το Στούντιο το μετατρέπει σε plugin και η «Δοκιμή» ξεκινά το παιχνίδι στο mode σου με bots.",
     "theModesNameDescriptionGame": "Το όνομα, η περιγραφή, οι ρυθμίσεις, οι ρυθμίσεις mode και οι απαιτήσεις του mode, στις «Λεπτομέρειες» (ή κλικ σε κενό καμβά ή Escape)",
     "theLast50SavesCompare": "Οι τελευταίες 50 αποθηκεύσεις: σύγκριση και επαναφορά",

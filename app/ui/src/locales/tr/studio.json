@@ -793,7 +793,7 @@
     "find": "Bul…",
     "findInThisMode": "Bu modda bul",
     "readingYourModes": "Modların okunuyor…",
-    "gameModeStudioBeta": "Oyun Modu Stüdyosu (Beta)",
+    "gameModeStudioTitle": "Oyun Modu Stüdyosu",
     "makeAGameModeOut": "Node'lardan bir oyun modu yap: bir şey olduğunda (raunt başlar, bir oyuncu ölür) bir şeyleri kontrol et ve bir şeyler yap. Stüdyo bunu bir plugine çevirir, Test de oyunu senin modunda botlarla başlatır.",
     "theModesNameDescriptionGame": "Modun adı, açıklaması, oyun ayarları, mod ayarları ve gereksinimleri \"Detaylar\"da (ya da boş kanvasa tıkla veya Esc)",
     "theLast50SavesCompare": "Son 50 kayıt: karşılaştır ve geri yükle",

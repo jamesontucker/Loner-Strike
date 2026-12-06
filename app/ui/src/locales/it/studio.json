@@ -809,7 +809,7 @@
     "find": "Trova…",
     "findInThisMode": "Trova in questa modalità",
     "readingYourModes": "Lettura delle tue modalità…",
-    "gameModeStudioBeta": "Studio delle modalità (Beta)",
+    "gameModeStudioTitle": "Studio delle modalità",
     "makeAGameModeOut": "Crea una modalità di gioco con i nodi: quando succede qualcosa (inizia un round, muore un giocatore), controlla delle condizioni ed esegui delle azioni. Lo Studio la trasforma in un plugin e «Prova in gioco» avvia il gioco nella tua modalità con i bot.",
     "theModesNameDescriptionGame": "Nome, descrizione, impostazioni di gioco, opzioni della modalità e requisiti della modalità, in «Dettagli» (oppure fai clic su un punto vuoto dell'area di lavoro, o premi Esc)",
     "theLast50SavesCompare": "Gli ultimi 50 salvataggi: confronta e ripristina",

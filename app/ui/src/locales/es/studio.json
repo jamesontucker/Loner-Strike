@@ -825,7 +825,7 @@
     "find": "Buscar…",
     "findInThisMode": "Buscar en este modo",
     "readingYourModes": "Leyendo tus modos…",
-    "gameModeStudioBeta": "Estudio de modos (Beta)",
+    "gameModeStudioTitle": "Estudio de modos",
     "makeAGameModeOut": "Arma un modo de juego con nodos: cuando pasa algo (empieza una ronda, muere un jugador), revisa cosas y haz cosas. El Estudio lo convierte en un plugin y Probar inicia el juego en tu modo con bots.",
     "theModesNameDescriptionGame": "El nombre del modo, su descripción, opciones del juego, opciones del modo y requisitos, en Detalles (o haz clic en un espacio vacío del lienzo, o Esc)",
     "theLast50SavesCompare": "Los últimos 50 guardados: comparar y restaurar",

@@ -809,7 +809,7 @@
     "find": "Etsi…",
     "findInThisMode": "Etsi tästä tilasta",
     "readingYourModes": "Luetaan tilojasi…",
-    "gameModeStudioBeta": "Pelitilastudio (Beta)",
+    "gameModeStudioTitle": "Pelitilastudio",
     "makeAGameModeOut": "Tee pelitila solmuista: kun jotain tapahtuu (kierros alkaa, pelaaja kuolee), tarkista asioita ja tee asioita. Studio muuttaa sen pluginiksi, ja testipeli käynnistää pelin tilassasi bottien kanssa.",
     "theModesNameDescriptionGame": "Tilan nimi, kuvaus, peliasetukset, tila-asetukset ja vaatimukset paneelissa ”Tiedot” (tai napsauta tyhjää kangasta tai paina Esc)",
     "theLast50SavesCompare": "Viimeiset 50 tallennusta: vertaa ja palauta",

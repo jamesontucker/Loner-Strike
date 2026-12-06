@@ -97,7 +97,6 @@ export function MenuBar() {
           <span className="ed-bar-name" title={doc.saved ? tr("editor:menuBar.savedAsAProject") : tr("editor:menuBar.notSavedYet")}>
             <span className="map-title">{doc.name}</span>
             {doc.dirty && <span className="editor-dirty" aria-label={tr("editor:menuBar.unsavedChanges")} title={tr("editor:menuBar.unsavedChanges")} />}
-            <span className="tag tools-beta">{tr("editor:menuBar.beta")}</span>
           </span>
         )}
         <button type="button" className="ed-menu-find" title={tr("editor:menuBar.findAnyCommandByName")} onClick={() => useP5.getState().set({ dialog: "palette", paletteText: "" })}>

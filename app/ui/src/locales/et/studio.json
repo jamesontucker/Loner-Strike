@@ -809,7 +809,7 @@
     "find": "Otsi…",
     "findInThisMode": "Otsi sellest režiimist",
     "readingYourModes": "Sinu režiimide lugemine…",
-    "gameModeStudioBeta": "Mängurežiimide stuudio (beeta)",
+    "gameModeStudioTitle": "Mängurežiimide stuudio",
     "makeAGameModeOut": "Tee sõlmedest mängurežiim: kui midagi juhtub (raund algab, mängija sureb), kontrolli asju ja tee asju. Stuudio teeb sellest plugina ja testimine käivitab mängu sinu režiimis koos bottidega.",
     "theModesNameDescriptionGame": "Režiimi nimi, kirjeldus, mänguseaded, režiimi seaded ja nõuded paneelis „Üksikasjad“ (või klõpsa tühjal lõuendil või vajuta Esc)",
     "theLast50SavesCompare": "Viimased 50 salvestust: võrdle ja taasta",

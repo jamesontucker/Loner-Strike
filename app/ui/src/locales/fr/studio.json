@@ -809,7 +809,7 @@
     "find": "Rechercher…",
     "findInThisMode": "Rechercher dans ce mode",
     "readingYourModes": "Lecture de tes modes…",
-    "gameModeStudioBeta": "Studio de modes (Bêta)",
+    "gameModeStudioTitle": "Studio de modes",
     "makeAGameModeOut": "Crée un mode de jeu à partir de nœuds : quand il se passe quelque chose (un round commence, un joueur meurt), vérifie des choses et agis. Le Studio en fait un plugin et « Tester en jeu » lance le jeu dans ton mode avec des bots.",
     "theModesNameDescriptionGame": "Le nom du mode, sa description, ses paramètres de jeu, ses paramètres de mode et ses prérequis, dans « Détails » (ou clique dans le vide du canevas, ou Échap)",
     "theLast50SavesCompare": "Les 50 derniers enregistrements : comparer et restaurer",

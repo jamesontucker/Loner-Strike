@@ -825,7 +825,7 @@
     "find": "Procurar…",
     "findInThisMode": "Procurar neste modo",
     "readingYourModes": "Lendo seus modos…",
-    "gameModeStudioBeta": "Estúdio de modos (Beta)",
+    "gameModeStudioTitle": "Estúdio de modos",
     "makeAGameModeOut": "Monte um modo de jogo com nodes: quando algo acontece (um round começa, um jogador morre), verifique coisas e faça coisas. O Estúdio transforma isso num plugin, e o Playtest inicia o jogo no seu modo com bots.",
     "theModesNameDescriptionGame": "O nome, a descrição, as configurações do jogo, as configurações do modo e os requisitos do modo, em Detalhes (ou clique num espaço vazio do canvas, ou Esc)",
     "theLast50SavesCompare": "Os últimos 50 salvamentos: comparar e restaurar",

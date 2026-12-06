@@ -1,4 +1,4 @@
-// Creature Studio (Beta): the creature types the bot brain's Creature Framework plays (zombies,
+// Creature Studio: the creature types the bot brain's Creature Framework plays (zombies,
 // aliens, wildlife, turrets, bosses), edited with real controls instead of in creatures.ini;
 // the wave mixes modes use; and "apply to game" / "spawn one" on the player's running map.
 

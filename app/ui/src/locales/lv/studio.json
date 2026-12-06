@@ -825,7 +825,7 @@
     "find": "Meklēt…",
     "findInThisMode": "Meklēt šajā režīmā",
     "readingYourModes": "Nolasa tavus režīmus…",
-    "gameModeStudioBeta": "Spēles režīmu studija (beta)",
+    "gameModeStudioTitle": "Spēles režīmu studija",
     "makeAGameModeOut": "Uztaisi spēles režīmu no mezgliem: kad kaut kas notiek (sākas raunds, spēlētājs mirst), pārbaudi lietas un dari lietas. Studija to pārvērš spraudnī, un „Testēt” palaiž spēli tavā režīmā ar botiem.",
     "theModesNameDescriptionGame": "Režīma nosaukums, apraksts, spēles iestatījumi, režīma iestatījumi un prasības sadaļā „Īpašības” (vai noklikšķini tukšā audekla vietā, vai Escape)",
     "theLast50SavesCompare": "Pēdējās 50 saglabāšanas: salīdzini un atjauno",

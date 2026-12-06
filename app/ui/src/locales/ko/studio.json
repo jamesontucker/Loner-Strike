@@ -793,7 +793,7 @@
     "find": "찾기…",
     "findInThisMode": "이 모드에서 찾기",
     "readingYourModes": "내 모드를 읽는 중…",
-    "gameModeStudioBeta": "게임 모드 스튜디오 (베타)",
+    "gameModeStudioTitle": "게임 모드 스튜디오",
     "makeAGameModeOut": "노드로 게임 모드를 만들어요: 무슨 일이 일어나면 (라운드 시작, 플레이어 사망) 조건을 확인하고 동작을 실행해요. 스튜디오가 이걸 플러그인으로 바꾸고, 플레이 테스트를 누르면 내 모드로 봇과 함께 게임을 시작해요.",
     "theModesNameDescriptionGame": "모드 이름, 설명, 게임 설정, 모드 설정, 필요한 것은 ‘세부 정보’에 있어요 (빈 캔버스를 클릭하거나 Esc)",
     "theLast50SavesCompare": "최근 저장 50개: 비교하고 복원",

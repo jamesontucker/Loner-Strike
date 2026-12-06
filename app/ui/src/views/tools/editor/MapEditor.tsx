@@ -1,4 +1,4 @@
-// Map editor (Beta): a modern take on Hammer over agent E's brush core. One 3D view first
+// Map editor: a modern take on Hammer over agent E's brush core. One 3D view first
 // (top/front/side are 1-4 away), a toolbar, push/pull faces, W/E/R gizmos with snapping
 // (Alt ignores it), live checks, undo for every gesture, save/open and .map import/export.
 // The document lives in the app (tools/editor.rs); this page draws it and sends commands.
@@ -126,7 +126,7 @@ function Start({ onPick, busy, error, open }: { onPick: (w: Pick) => void; busy:
     <div className="tools-page">
       <section className="panel editor-start">
         <h3>
-          {tr("editor:mapEditor.mapEditor")} <span className="tag tools-beta">{tr("editor:mapEditor.beta")}</span>
+          {tr("editor:mapEditor.mapEditor")}
         </h3>
         <p className="muted measure">
           {tr("editor:mapEditor.buildCounterStrikeMaps")}

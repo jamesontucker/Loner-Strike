@@ -793,7 +793,7 @@
     "find": "検索…",
     "findInThisMode": "このモード内を検索",
     "readingYourModes": "モードを読み込み中…",
-    "gameModeStudioBeta": "ゲームモードスタジオ（ベータ）",
+    "gameModeStudioTitle": "ゲームモードスタジオ",
     "makeAGameModeOut": "ノードでゲームモードを作れます：何かが起きたとき（ラウンド開始、プレイヤーの死亡など）に、条件を確認して処理を実行します。スタジオがそれをプラグインに変換し、テストプレイでボット付きでそのモードのゲームを開始します。",
     "theModesNameDescriptionGame": "モードの名前、説明、ゲーム設定、モード設定、必要なものは「詳細」にあります（またはキャンバスの空白をクリック、Esc）",
     "theLast50SavesCompare": "直近50回の保存：比較と復元",

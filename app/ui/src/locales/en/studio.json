@@ -809,7 +809,7 @@
     "find": "Find…",
     "findInThisMode": "Find in this mode",
     "readingYourModes": "Reading your modes…",
-    "gameModeStudioBeta": "Game Mode Studio (Beta)",
+    "gameModeStudioTitle": "Game Mode Studio",
     "makeAGameModeOut": "Make a game mode out of nodes: when something happens (a round starts, a player dies), check things and do things. The Studio turns it into a plugin and Playtest starts the game in your mode with bots.",
     "theModesNameDescriptionGame": "The mode's name, description, game settings, mode settings and requirements, in Details (or click empty canvas, or Escape)",
     "theLast50SavesCompare": "The last 50 saves: compare and restore",

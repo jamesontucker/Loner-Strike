@@ -825,7 +825,7 @@
     "find": "Nađi…",
     "findInThisMode": "Nađi u ovom modu",
     "readingYourModes": "Čitanje tvojih modova…",
-    "gameModeStudioBeta": "Studio modova (Beta)",
+    "gameModeStudioTitle": "Studio modova",
     "makeAGameModeOut": "Napravi mod igre od nodova: kad se nešto desi (počne runda, igrač pogine), proveri uslove i uradi šta treba. Studio to pretvara u plugin, a Probna igra pokreće igru u tvom modu sa botovima.",
     "theModesNameDescriptionGame": "Ime moda, opis, podešavanja igre, podešavanja moda i zahtevi, u Detaljima (ili klikni prazno platno, ili Escape)",
     "theLast50SavesCompare": "Poslednjih 50 čuvanja: uporedi i vrati",

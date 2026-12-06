@@ -809,7 +809,7 @@
     "find": "Zoeken…",
     "findInThisMode": "Zoeken in deze modus",
     "readingYourModes": "Bezig met lezen van je modi…",
-    "gameModeStudioBeta": "Spelmodusstudio (bèta)",
+    "gameModeStudioTitle": "Spelmodusstudio",
     "makeAGameModeOut": "Maak een spelmodus van nodes: als er iets gebeurt (een ronde start, een speler gaat dood), controleer je dingen en doe je dingen. De Studio maakt er een plugin van en Playtest start het spel in je modus met bots.",
     "theModesNameDescriptionGame": "De naam, beschrijving, spelinstellingen, modusinstellingen en vereisten van de modus, in “Details” (of klik op een leeg stuk canvas, of Esc)",
     "theLast50SavesCompare": "De laatste 50 keer opslaan: vergelijken en terugzetten",

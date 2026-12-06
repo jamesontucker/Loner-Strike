@@ -825,7 +825,7 @@
     "find": "Caută…",
     "findInThisMode": "Caută în modul ăsta",
     "readingYourModes": "Se citesc modurile tale…",
-    "gameModeStudioBeta": "Studio de moduri (Beta)",
+    "gameModeStudioTitle": "Studio de moduri",
     "makeAGameModeOut": "Fă un mod de joc din noduri: când se întâmplă ceva (începe o rundă, moare un jucător), verifică lucruri și fă lucruri. Studioul îl transformă într-un plugin, iar testul în joc pornește jocul în modul tău, cu boți.",
     "theModesNameDescriptionGame": "Numele modului, descrierea, setările de joc, setările modului și cerințele, în Detalii (sau click pe canvasul gol, sau Escape)",
     "theLast50SavesCompare": "Ultimele 50 de salvări: compară și restaurează",

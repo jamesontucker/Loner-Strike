@@ -825,7 +825,7 @@
     "find": "Najít…",
     "findInThisMode": "Hledat v tomto režimu",
     "readingYourModes": "Čtení tvých režimů…",
-    "gameModeStudioBeta": "Studio herních režimů (Beta)",
+    "gameModeStudioTitle": "Studio herních režimů",
     "makeAGameModeOut": "Vytvoř herní režim z nodů: když se něco stane (začne kolo, hráč umře), něco zkontroluj a něco udělej. Studio z toho udělá plugin a Playtest spustí hru v tvém režimu s boty.",
     "theModesNameDescriptionGame": "Název, popis, nastavení hry, nastavení režimu a požadavky režimu, v Podrobnostech (nebo klikni na prázdné plátno, nebo Escape)",
     "theLast50SavesCompare": "Posledních 50 uložení: porovnat a obnovit",

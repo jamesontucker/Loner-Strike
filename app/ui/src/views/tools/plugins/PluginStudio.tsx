@@ -1,4 +1,4 @@
-// The Plugin Studio (Beta): write AMX Mod X plugins in the app. Files on the left (My
+// The Plugin Studio: write AMX Mod X plugins in the app. Files on the left (My
 // plugins, the game's plugins, the include files), Monaco in the middle with Pawn colours,
 // completions and docs from the game's include files, and compile / try it in my game with
 // the problems in plain words and the plugin's live log underneath.

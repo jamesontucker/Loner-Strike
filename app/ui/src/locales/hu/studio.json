@@ -809,7 +809,7 @@
     "find": "Keresés…",
     "findInThisMode": "Keresés ebben a módban",
     "readingYourModes": "Módjaid beolvasása…",
-    "gameModeStudioBeta": "Játékmód-stúdió (béta)",
+    "gameModeStudioTitle": "Játékmód-stúdió",
     "makeAGameModeOut": "Készíts játékmódot csomópontokból: amikor történik valami (elindul egy kör, meghal egy játékos), ellenőrizz feltételeket, és reagálj rájuk. A Stúdió pluginná alakítja, a tesztjáték pedig elindítja a játékot a módodban, botokkal.",
     "theModesNameDescriptionGame": "A mód neve, leírása, játékbeállításai, módbeállításai és követelményei a „Részletek” panelen (vagy kattints a vászon üres részére, vagy nyomd meg az Esc-et)",
     "theLast50SavesCompare": "Az utolsó 50 mentés: összehasonlítás és visszaállítás",

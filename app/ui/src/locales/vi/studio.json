@@ -793,7 +793,7 @@
     "find": "Tìm…",
     "findInThisMode": "Tìm trong chế độ này",
     "readingYourModes": "Đang đọc các chế độ của bạn…",
-    "gameModeStudioBeta": "Studio chế độ chơi (Beta)",
+    "gameModeStudioTitle": "Studio chế độ chơi",
     "makeAGameModeOut": "Tạo chế độ chơi từ các node: khi có chuyện xảy ra (round bắt đầu, người chơi chết), kiểm tra và làm việc cần làm. Studio biến nó thành plugin, và Chơi thử mở game ở chế độ của bạn cùng bot.",
     "theModesNameDescriptionGame": "Tên, mô tả, cài đặt game, cài đặt chế độ và yêu cầu của chế độ, trong “Chi tiết” (hoặc nhấp vào chỗ trống trên canvas, hoặc Escape)",
     "theLast50SavesCompare": "50 lần lưu gần nhất: so sánh và khôi phục",

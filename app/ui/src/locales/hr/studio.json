@@ -825,7 +825,7 @@
     "find": "Traži…",
     "findInThisMode": "Traži u ovom načinu",
     "readingYourModes": "Čitanje tvojih načina…",
-    "gameModeStudioBeta": "Studio načina igre (Beta)",
+    "gameModeStudioTitle": "Studio načina igre",
     "makeAGameModeOut": "Napravi način igre od čvorova: kad se nešto dogodi (runda počne, igrač pogine), nešto provjeri i nešto napravi. Studio to pretvara u plugin, a Playtest pokreće igru u tvom načinu s botovima.",
     "theModesNameDescriptionGame": "Naziv, opis, postavke igre, postavke načina i zahtjevi načina, u Detaljima (ili klikni prazno platno ili Escape)",
     "theLast50SavesCompare": "Zadnjih 50 spremanja: usporedi i vrati",

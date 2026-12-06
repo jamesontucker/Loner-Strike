@@ -825,7 +825,7 @@
     "find": "Rasti…",
     "findInThisMode": "Rasti šiame režime",
     "readingYourModes": "Skaitomi tavo režimai…",
-    "gameModeStudioBeta": "Žaidimo režimų studija (Beta)",
+    "gameModeStudioTitle": "Žaidimo režimų studija",
     "makeAGameModeOut": "Kurk žaidimo režimą iš mazgų: kai kas nors įvyksta (prasideda raundas, žūsta žaidėjas), tikrink ir daryk. Studija paverčia jį pluginu, o išbandymas paleidžia žaidimą tavo režimu su botais.",
     "theModesNameDescriptionGame": "Režimo pavadinimas, aprašymas, žaidimo nustatymai, režimo nustatymai ir reikalavimai skydelyje „Išsamiau“ (arba spustelėk tuščią drobę, arba Esc)",
     "theLast50SavesCompare": "Paskutiniai 50 išsaugojimų: palyginti ir atkurti",

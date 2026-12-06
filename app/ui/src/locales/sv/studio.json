@@ -809,7 +809,7 @@
     "find": "Hitta…",
     "findInThisMode": "Hitta i det här läget",
     "readingYourModes": "Läser dina lägen…",
-    "gameModeStudioBeta": "Spellägesstudion (Beta)",
+    "gameModeStudioTitle": "Spellägesstudion",
     "makeAGameModeOut": "Gör ett spelläge av noder: när något händer (en rond startar, en spelare dör) kontrollerar du saker och gör saker. Studion gör om det till ett plugin, och ”Speltesta” startar spelet i ditt läge med bottar.",
     "theModesNameDescriptionGame": "Lägets namn, beskrivning, spelinställningar, lägesinställningar och krav, under ”Detaljer” (eller klicka på tom arbetsyta, eller Esc)",
     "theLast50SavesCompare": "De 50 senaste sparningarna: jämför och återställ",

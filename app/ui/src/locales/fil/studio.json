@@ -809,7 +809,7 @@
     "find": "Hanapin…",
     "findInThisMode": "Hanapin sa mode na ito",
     "readingYourModes": "Binabasa ang mga mode mo…",
-    "gameModeStudioBeta": "Game Mode Studio (Beta)",
+    "gameModeStudioTitle": "Game Mode Studio",
     "makeAGameModeOut": "Gumawa ng game mode gamit ang mga node: kapag may nangyari (nagsimula ang round, may namatay na player), mag-check at gumawa ng aksyon. Ginagawa itong plugin ng Studio, at sinisimulan ng Playtest ang game sa mode mo na may mga bot.",
     "theModesNameDescriptionGame": "Pangalan, paglalarawan, settings ng game, settings ng mode at mga kailangan ng mode, sa “Detalye” (o i-click ang bakanteng canvas, o Escape)",
     "theLast50SavesCompare": "Ang huling 50 na save: ikumpara at i-restore",

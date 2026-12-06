@@ -809,7 +809,7 @@
     "find": "Tap…",
     "findInThisMode": "Bu rejimdə axtar",
     "readingYourModes": "Rejimləriniz oxunur…",
-    "gameModeStudioBeta": "Oyun rejimləri studiyası (Beta)",
+    "gameModeStudioTitle": "Oyun rejimləri studiyası",
     "makeAGameModeOut": "Düyünlərdən oyun rejimi yaradın: nəsə baş verəndə (raund başlayır, oyunçu ölür) şərtləri yoxlayın və əməliyyatlar edin. Studiya bunu plagine çevirir, test oyunu isə oyunu sizin rejiminizdə botlarla başladır.",
     "theModesNameDescriptionGame": "Rejimin adı, təsviri, oyun ayarları, rejim ayarları və tələbləri «Təfərrüatlar» panelində (və ya kətanın boş yerinə klik edin, ya da Escape)",
     "theLast50SavesCompare": "Son 50 yadda saxlama: müqayisə et və bərpa et",

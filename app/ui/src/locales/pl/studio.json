@@ -841,7 +841,7 @@
     "find": "Znajdź…",
     "findInThisMode": "Znajdź w tym trybie",
     "readingYourModes": "Wczytywanie twoich trybów…",
-    "gameModeStudioBeta": "Studio trybów gry (Beta)",
+    "gameModeStudioTitle": "Studio trybów gry",
     "makeAGameModeOut": "Zrób tryb gry z node'ów: gdy coś się dzieje (zaczyna się runda, ginie gracz), sprawdzaj i rób różne rzeczy. Studio zamienia to w plugin, a Playtest odpala grę w twoim trybie z botami.",
     "theModesNameDescriptionGame": "Nazwa trybu, opis, ustawienia gry, ustawienia trybu i wymagania, w Szczegółach (albo kliknij puste płótno, albo Esc)",
     "theLast50SavesCompare": "Ostatnie 50 zapisów: porównaj i przywróć",

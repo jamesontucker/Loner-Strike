@@ -1,4 +1,4 @@
-// Game Mode Studio (Beta): a mode's rules as nodes and wires, compiled into an AMX Mod X plugin
+// Game Mode Studio: a mode's rules as nodes and wires, compiled into an AMX Mod X plugin
 // and installed as a mode of the Game Mode Menu; Playtest starts the game in it with bots and
 // shows the nodes running. The graph is our own JSON (schema.ts); the app does the checks,
 // the Pawn and the compiling (app/src-tauri/src/tools/studio/).
@@ -741,7 +741,7 @@ function Studio({ maps }: ToolProps) {
           </div>
         ) : (
           <>
-            <Empty title={tr("studio:studioPage.gameModeStudioBeta")} text={tr("studio:studioPage.makeAGameModeOut")}>
+            <Empty title={tr("studio:studioPage.gameModeStudioTitle")} text={tr("studio:studioPage.makeAGameModeOut")}>
               <button type="button" className="btn primary" onClick={() => void newGraph()}>
                 {tr("studio:studioPage.blankMode")}
               </button>

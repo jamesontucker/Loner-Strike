@@ -793,7 +793,7 @@
     "find": "Cari…",
     "findInThisMode": "Cari dalam mode ini",
     "readingYourModes": "Membaca mode anda…",
-    "gameModeStudioBeta": "Studio mode game (Beta)",
+    "gameModeStudioTitle": "Studio mode game",
     "makeAGameModeOut": "Buat mode game daripada node: apabila sesuatu berlaku (round bermula, pemain mati), semak dan lakukan sesuatu. Studio menukarnya menjadi plugin dan “Uji main” memulakan game dalam mode anda dengan bot.",
     "theModesNameDescriptionGame": "Nama, penerangan, tetapan game, tetapan mode dan keperluan mode, dalam “Butiran” (atau klik kanvas kosong, atau Escape)",
     "theLast50SavesCompare": "50 versi tersimpan terakhir: banding dan pulihkan",

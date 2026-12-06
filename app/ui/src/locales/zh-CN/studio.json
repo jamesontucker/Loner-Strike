@@ -793,7 +793,7 @@
     "find": "查找…",
     "findInThisMode": "在这个模式中查找",
     "readingYourModes": "正在读取你的模式…",
-    "gameModeStudioBeta": "游戏模式工作室（测试版）",
+    "gameModeStudioTitle": "游戏模式工作室",
     "makeAGameModeOut": "用节点做一个游戏模式：当某件事发生时（回合开始、玩家死亡），检查条件、执行动作。工作室会把它变成插件，“试玩”会带机器人用你的模式启动游戏。",
     "theModesNameDescriptionGame": "模式的名称、描述、游戏设置、模式设置和依赖都在“详情”里（也可以点击画布空白处，或按 Esc）",
     "theLast50SavesCompare": "最近 50 次保存：比较和恢复",

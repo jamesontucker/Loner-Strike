@@ -809,7 +809,7 @@
     "find": "Suchen…",
     "findInThisMode": "In diesem Modus suchen",
     "readingYourModes": "Deine Modi werden gelesen…",
-    "gameModeStudioBeta": "Spielmodus-Studio (Beta)",
+    "gameModeStudioTitle": "Spielmodus-Studio",
     "makeAGameModeOut": "Bau einen Spielmodus aus Nodes: Wenn etwas passiert (eine Runde startet, ein Spieler stirbt), prüfst du etwas und lässt etwas geschehen. Das Studio macht daraus ein Plugin, und „Playtest“ startet das Spiel in deinem Modus mit Bots.",
     "theModesNameDescriptionGame": "Name, Beschreibung, Spieleinstellungen, Modus-Einstellungen und Voraussetzungen des Modus, unter Details (oder klick auf eine leere Stelle der Canvas, oder Esc)",
     "theLast50SavesCompare": "Die letzten 50 Speicherstände: vergleichen und wiederherstellen",
