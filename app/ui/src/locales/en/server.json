@@ -1363,7 +1363,7 @@
       "wireTypeMismatch": "{{from}} can't go into {{label}} (a {{from}} wire into a {{to}} pin)."
     },
     "gen": {
-      "alongDirectionNeeds": "Along The Direction needs a direction wired into Direction.",
+      "alongDirectionNeeds": "Along set to “The Direction” needs a direction wired into Direction.",
       "amount0Hurts": "Amount 0 hurts nobody.",
       "anotherPlayerCommand": "Another Player Command has this command: both run each time.",
       "answerIsEmpty": "Answer {{n}} is empty (Answers is {{count}}).",
