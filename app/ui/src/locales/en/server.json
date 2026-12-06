@@ -1338,6 +1338,7 @@
       },
       "cordonBoxTooSmall": "A cordon box is too small or too far out.",
       "couldntMakeAutosaveFolder": "Couldn't make the autosave folder.",
+      "couldntSaveOverFile": "Couldn't save over that file. Pick another name.",
       "couldntWriteAutosave": "Couldn't write the autosave.",
       "couldntWriteFilePick": "Couldn't write the file there. Pick another folder.",
       "fgdFileCouldntRead": "That FGD file couldn't be read: {{reason}}",

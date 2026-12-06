@@ -481,10 +481,8 @@ fn write_quiet(path: &Path, bytes: &[u8]) -> Result<(), String> {
     }
     let part = path.with_file_name(format!("{}.part", path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()));
     std::fs::write(&part, bytes).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveWhy", "Couldn't save it ({{reason}}).").arg("reason", &e).en())?;
-    std::fs::rename(&part, path).map_err(|e| {
-        let _ = std::fs::remove_file(&part);
-        format!("Couldn't save it ({e}).")
-    })
+    // (Windows: retried while something holds the file, and a read-only file is made writable)
+    crate::sys::rename_over(&part, path).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveWhy", "Couldn't save it ({{reason}}).").arg("reason", &e).en())
 }
 
 /// My plugins live in the app's folder: the safety net keeps their versions too.

@@ -1440,14 +1440,14 @@ pub fn load_file(path: &Path) -> Result<(MapDocument, bool), String> {
 
 /// Writes next to the target and renames over it, so a failed write never leaves half a file.
 fn write_atomic(path: &Path, text: impl AsRef<[u8]>) -> Result<(), String> {
-    let tmp = path.with_extension("lsmap-tmp");
+    // (each file its own temporary name: foo.lsmap and foo.map saved together mustn't share one)
+    let tmp = path.with_file_name(format!("{}.ls-tmp", path.file_name().unwrap_or_default().to_string_lossy()));
     // backups (P7, safety.rs): only files inside a game folder; a project elsewhere keeps its own copies
     crate::safety::before("Map editor", &format!("Saved {}", path.file_name().unwrap_or_default().to_string_lossy()), path);
     std::fs::write(&tmp, text).map_err(|_| crate::i18n::Msg::new("tools.editor.couldntWriteFilePick", "Couldn't write the file there. Pick another folder.").en())?;
-    std::fs::rename(&tmp, path).map_err(|_| {
-        let _ = std::fs::remove_file(&tmp);
-        "Couldn't save over that file. Pick another name.".to_string()
-    })
+    // (Windows: an antivirus, OneDrive or the game holding the file for a moment, or a
+    // read-only file, is handled there; it removes the temporary file when it fails)
+    crate::sys::rename_over(&tmp, path).map_err(|_| crate::i18n::Msg::new("tools.editor.couldntSaveOverFile", "Couldn't save over that file. Pick another name.").en())
 }
 
 fn save_project(s: &mut Session, path: &Path, backups: Option<&Path>) -> Result<(), String> {
