@@ -600,6 +600,8 @@
   "weaponPicker": {
     "stock": "Stock weapons",
     "yours": "Your weapons (Weapon Studio)",
-    "missing": "{{name}} (not in this game)"
+    "missing": "{{name}} (not in this game)",
+    "item": "{{name}} (item)",
+    "pick": "Pick a weapon or item…"
   }
 }

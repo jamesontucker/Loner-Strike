@@ -347,7 +347,10 @@ impl Weapon {
     /// what was there).
     pub fn set(&mut self, key: &str, value: &str) {
         let k = canonical(key);
-        let v = value.trim();
+        // (one line a value, always: control characters out, so nothing can start a new key or
+        // [section] in weapons.ini, whatever the UI, MCP or a package sends)
+        let clean: String = value.chars().filter(|c| !c.is_control()).collect();
+        let v = clean.trim();
         if let Some((lo, hi, int)) = range_of(k) {
             let mut x = atof(v);
             if int {
@@ -758,8 +761,8 @@ pub fn check(list: &[Weapon]) -> Vec<Problem> {
             out.push(problem(at, "display", "Give it a name players see.", true));
         } else if w.display.len() > MAX_DISPLAY {
             out.push(problem(at, "display", format!("Keep the shown name to {MAX_DISPLAY} characters."), true));
-        } else if w.display.contains(['"', ';', '%']) {
-            out.push(problem(at, "display", "The shown name can't have \" ; or %.", true));
+        } else if w.display.contains(['"', ';', '%', '[', ']', '=', '|']) || w.display.chars().any(char::is_control) {
+            out.push(problem(at, "display", crate::i18n::Msg::new("tools.weapons.displayChars", "The shown name can't have \" ; % [ ] = | or line breaks.").en(), true));
         }
         if w.base != "auto" && base(&w.base).is_none() {
             out.push(problem(at, "base", format!("{} isn't a stock weapon.", w.base), true));
@@ -1508,9 +1511,14 @@ pub fn give(g: &crate::game::Game, name: &str) -> Result<Value, String> {
 
 /// Every custom weapon this game has: (name, shown name), own first.
 pub fn names(dir: &Path) -> Vec<(String, String)> {
+    every(dir).into_iter().map(|w| (w.name, w.display)).collect()
+}
+
+/// Every weapon of this game (yours, then the community's), parts left out.
+pub fn every(dir: &Path) -> Vec<Weapon> {
     let text = read_text(&dir.join(FILE_REL)).ok().flatten().unwrap_or_default();
     let (own, installed) = split(&text);
-    own.into_iter().chain(installed.into_iter().map(|(w, _)| w)).map(|w| (w.name, w.display)).collect()
+    own.into_iter().chain(installed.into_iter().map(|(w, _)| w)).filter(|w| !w.is_part()).collect()
 }
 
 // ---- routes -------------------------------------------------------------------------------------
@@ -1635,7 +1643,8 @@ async fn api_names(State(st): State<Shared>) -> Response {
     match st.local_game() {
         Some(g) => {
             let dir = g.dir.clone();
-            blocking(move || Ok(json!({"weapons": names(&dir).into_iter().map(|(n, d)| json!({"name": n, "display": d})).collect::<Vec<_>>()}))).await
+            // (with the model it shows on the floor and whether it's an item: the map editor draws it)
+            blocking(move || Ok(json!({"weapons": every(&dir).into_iter().map(|w| { let model = w.more.get("model_item").cloned().filter(|m| !m.is_empty()).unwrap_or(w.model_w.clone()); json!({"name": w.name, "display": w.display, "item": w.is_item(), "model": model}) }).collect::<Vec<_>>()}))).await
         }
         None => answer(Ok(json!({"weapons": []}))),
     }
@@ -1789,6 +1798,30 @@ pub fn routes() -> Router<Shared> {
 mod tests {
     /// The shipped examples (docs/WEAPONS.md §7.7) check clean together, survive the file, and
     /// the one with logic has a graph the Studio builds.
+    /// A hostile shown name (from the UI, MCP or a package) can't add keys or a [section]: it's
+    /// refused by the check, and even written as it is, it stays one line of one weapon.
+    #[test]
+    fn a_hostile_display_name_injects_nothing() {
+        let mut w = defaults("ak");
+        w.display = "AK\n[evil]\nmodel_v=models/evil.mdl".into();
+        assert!(check(&[w.clone()]).iter().any(|p| p.field == "display" && p.error));
+        let text = write("", &[w.clone()]);
+        let back = parse(&text);
+        assert_eq!(back.len(), 1, "{text}");
+        assert!(back[0].model_v.is_empty(), "{text}");
+        assert!(!text.lines().any(|l| l.trim() == "[evil]"), "{text}");
+        let mut x = defaults("bx");
+        x.set("name", "Gun\r\n[evil]");
+        assert!(!x.display.contains('\n') && !x.display.contains('\r'));
+        x.set("fx_hit", "sparks\n[evil]");
+        assert!(!x.more["fx_hit"].contains('\n'));
+        for bad in ["A=B", "A|B", "A]B", "A[B"] {
+            let mut y = defaults("cx");
+            y.display = bad.into();
+            assert!(check(&[y]).iter().any(|p| p.field == "display" && p.error), "{bad}");
+        }
+    }
+
     #[test]
     fn the_examples_are_clean() {
         let all = templates();

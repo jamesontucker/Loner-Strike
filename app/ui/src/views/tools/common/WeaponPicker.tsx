@@ -6,13 +6,21 @@ import { useQuery } from "@tanstack/react-query";
 import { tryGet } from "./api";
 import { tr } from "../../../i18n";
 
-export type CustomWeapon = { name: string; display: string };
+export type CustomWeapon = { name: string; display: string; item?: boolean; model?: string };
 
-/** This game's custom weapons (empty while loading or when the game isn't set up). */
+/** The floor models of this game's custom weapons and items, by name (the map editor draws them
+ *  where a spawner hands one out): filled as the list is read. */
+export const customModels = new Map<string, string>();
+
+/** This game's custom weapons and items (empty while loading or when the game isn't set up). */
 export function useCustomWeapons(): CustomWeapon[] {
   const q = useQuery({
     queryKey: ["tools", "weapons", "names"],
-    queryFn: ({ signal }) => tryGet<{ weapons: CustomWeapon[] }>("/api/tools/weapons/names", signal),
+    queryFn: async ({ signal }) => {
+      const r = await tryGet<{ weapons: CustomWeapon[] }>("/api/tools/weapons/names", signal);
+      for (const w of r?.weapons ?? []) if (w.model) customModels.set(w.name, w.model);
+      return r;
+    },
     staleTime: 15_000,
   });
   return Array.isArray(q.data?.weapons) ? q.data!.weapons : [];
@@ -42,7 +50,7 @@ export function WeaponPicker({ value, stock, onChange, label, className = "st-fi
         <optgroup label={tr("toolsCommon:weaponPicker.yours")}>
           {custom.map((c) => (
             <option key={c.name} value={customValue(c.name)}>
-              {c.display || c.name}
+              {c.item ? tr("toolsCommon:weaponPicker.item", { name: c.display || c.name }) : c.display || c.name}
             </option>
           ))}
           {missing && <option value={missing}>{tr("toolsCommon:weaponPicker.missing", { name: customName(missing) })}</option>}

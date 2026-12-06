@@ -1806,6 +1806,9 @@
       "theEBotWaypointFile": "The E-Bot waypoint file is cut short or damaged.",
       "theWaypointFileIsCut": "The waypoint file is cut short.",
       "theYapbGraphIsDamaged": "The YaPB graph is damaged or from a version this doesn't read."
+    },
+    "weapons": {
+      "displayChars": "The shown name can't have \" ; % [ ] = | or line breaks."
     }
   },
   "voice": {

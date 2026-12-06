@@ -206,6 +206,7 @@ new Float:g_altNext[33], Float:g_timerNext[33], Float:g_chargeAt[33], bool:g_cha
 new g_carry[33][MAX_W];             /* carried items, by weapon index */
 new bool:g_useHeld[33], Float:g_useTap[33], Float:g_botItemNext[33], Float:g_hurtAt[33], Float:g_botTaste[33];
 new Float:g_heldNext[33], Float:g_hudNext[33];
+new g_killW[33], Float:g_killAt[33];
 new g_abW[33];                     /* the weapon whose behavior last touched this player (kill credit) */
 new g_ctxW = -1;                   /* the weapon whose behaviors are running */
 /* live projectiles */
@@ -3302,9 +3303,22 @@ public ham_killed(victim, killer, gib)
 	if (head)
 		play_fx(w, FXE_HEADSHOT, at, at, 0, killer, victim, none);
 	trigger(w, TRG_KILL, killer, victim, 0, at, none);
+	g_killW[killer] = w;
+	g_killAt[killer] = get_gametime();
 	new r;
 	ExecuteForward(g_fwKill, r, killer, victim, w, head);
 	return HAM_IGNORED;
+}
+
+/* (bot chat, the AI Conversation card, stats: the custom weapon a player just killed with, by
+   its shown name; 0 when the last kill wasn't one, or was over a second ago) */
+public api_kill_weapon(killer, out[], len)
+{
+	out[0] = 0;
+	if (!(1 <= killer <= MaxClients) || get_gametime() - g_killAt[killer] > 1.0 || !(0 <= g_killW[killer] < g_n))
+		return 0;
+	copy(out, len, g_disp[g_killW[killer]]);
+	return 1;
 }
 
 /* every player's damage taken: a shield in front takes its share, a power-up multiplies */

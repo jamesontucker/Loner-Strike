@@ -264,7 +264,7 @@ new Float:g_JoinedAt[33]
 new Float:g_FillerAt                 // last "?", "idk", "ya": they read as robotic when they come often
 // What pick_line may put in a line ({place} {weapon} {carrier} {hs}); a line asking for one
 // that's empty isn't picked
-new g_CtxPlace[32], g_CtxWeapon[16], g_CtxCarrier[32], bool:g_CtxHs, g_CtxOther
+new g_CtxPlace[32], g_CtxWeapon[48], g_CtxCarrier[32], bool:g_CtxHs, g_CtxOther
 // ... and for answers to questions: the bot's money, gun, health, enemies left, how long ago
 // something was seen, where it's going
 new g_CtxMoney[16], g_CtxGun[24], g_CtxHp[8], g_CtxLeft[8], g_CtxAgo[16], g_CtxSite[16]
@@ -5062,7 +5062,7 @@ public ev_death()
 	if (!is_user_bot(killer))
 	{
 		new mate = any_bot_on(get_user_team(killer), killer)
-		casual_weapon(weapon, g_CtxWeapon, charsmax(g_CtxWeapon))
+		ctx_weapon(killer, weapon, g_CtxWeapon, charsmax(g_CtxWeapon))
 		g_CtxHs = hs != 0
 		want(mate, knife ? "human_kill_knife" : nade ? "human_kill_nade" : hs ? "human_kill_hs" : "human_kill", killer,
 			(hs || knife || nade) ? 0.2 : 0.07, -1.0, 0, random_num(1, 100) <= 40)
@@ -5084,7 +5084,7 @@ callout(victim, killer, const weapon[])
 	if (base <= 0.0)
 		return
 	copy(g_CtxPlace, charsmax(g_CtxPlace), g_Place[killer])
-	casual_weapon(weapon, g_CtxWeapon, charsmax(g_CtxWeapon))
+	ctx_weapon(killer, weapon, g_CtxWeapon, charsmax(g_CtxWeapon))
 	// (the knife and a grenade aren't worth naming)
 	if (equal(g_CtxWeapon, "knife") || equal(g_CtxWeapon, "nade"))
 		g_CtxWeapon[0] = 0
@@ -5094,6 +5094,25 @@ callout(victim, killer, const weapon[])
 }
 
 // A gun's name as people say it ("deag" for deagle); "" for ones nobody would name
+// The killer's weapon as people would say it: a custom weapon (Weapon Studio) by its own name,
+// else the stock one's casual name
+ctx_weapon(killer, const weapon[], out[], len)
+{
+	out[0] = 0
+	if (callfunc_begin("api_kill_weapon", "gm_customweapons.amxx") == 1)
+	{
+		callfunc_push_int(killer)
+		callfunc_push_array(out, len, true)
+		callfunc_push_int(len)
+		if (callfunc_end() > 0 && out[0])
+		{
+			strtolower(out)
+			return
+		}
+	}
+	casual_weapon(weapon, out, len)
+}
+
 casual_weapon(const weapon[], out[], len)
 {
 	static const FROM[][] = { "deagle", "ak47", "m4a1", "awp", "scout", "usp", "glock18", "mp5navy", "famas", "galil",

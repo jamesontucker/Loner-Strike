@@ -3,6 +3,7 @@
 // target name suggestions; keys the definition doesn't know, and unknown classes, fall back
 // to plain key/value rows.
 
+import { WeaponPicker } from "../common/WeaponPicker";
 import { AssetPreview } from "./AssetPreview";
 import { BrushFacts, TransformSection } from "./InspectParts"; // P5
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -201,7 +202,16 @@ function DefField({ e, def, value, all }: { e: DocEntity; def: FgdKey; value: st
   let control;
   // shared creatures (CP-ui): a creature type field picks from built-in, your own and installed types
   const creatureKey = (e.classname === "ls_creature" && def.name === "type") || (e.classname === "ls_wave_spawner" && def.name === "types");
-  if (creatureKey) {
+  // a weapon spawner's item: a stock weapon or one of this game's custom weapons and items, or typed
+  const weaponKey = e.classname === "ls_weapon_spawner" && def.name === "item";
+  if (weaponKey) {
+    control = (
+      <span className="ed-weapon-key">
+        <input id={id} className="search" value={text} placeholder={def.default} onChange={(ev) => setText(ev.target.value)} onBlur={() => commit(text)} />
+        <WeaponPicker className="ed-weapon-pick" label={tr("toolsCommon:weaponPicker.pick")} value={text} stock={[["", tr("toolsCommon:weaponPicker.pick")], ...SPAWNER_STOCK]} onChange={(nv) => nv && commit(nv)} />
+      </span>
+    );
+  } else if (creatureKey) {
     control = <CreaturePicker id={id} value={text} list={def.name === "types"} label={def.label} placeholder={def.default} onChange={setText} onCommit={(nv) => commit(nv)} />;
   } else if (def.type === "choices" && def.choices?.length) {
     const known = def.choices.some((c) => c.value === v);
@@ -293,6 +303,8 @@ function DefField({ e, def, value, all }: { e: DocEntity; def: FgdKey; value: st
     </div>
   );
 }
+
+const SPAWNER_STOCK: [string, string][] = ["ak47", "m4a1", "awp", "scout", "famas", "galil", "aug", "mp5", "p90", "ump45", "m3", "xm1014", "m249", "deagle", "usp", "glock18", "vesthelm", "he", "hp:50", "table:default"].map((x) => [x, x]);
 
 export function EntityForm({ e }: { e: DocEntity }) {
   const doc = useEditor((s) => s.doc);
