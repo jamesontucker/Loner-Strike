@@ -621,15 +621,12 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
     if route == "/api/tools/weapons/save" {
         return Policy::Ask("save the whole list of custom weapons (any weapon left out of it is removed)".into());
     }
-    // Class Studio: the same, and sending classes to servers stays the person's (in the app)
+    // Class Studio: the same (sending classes to servers asks, like weapons: the reviewed list below)
     if route == "/api/tools/classes/one" && b("remove").and_then(Value::as_bool) == Some(true) {
         return Policy::Ask(format!("remove the class {}", b("name").and_then(Value::as_str).unwrap_or("?")));
     }
     if route == "/api/tools/classes/save" {
         return Policy::Ask("save the whole list of player classes (any class left out of it is removed)".into());
-    }
-    if route == "/api/tools/classes/send" {
-        return user_only("Sending player classes to servers is done in Class Studio.");
     }
     // a raw console line, a setting written into a config the game runs, start options:
     // through the console's own rules (never weaker than console_send)
@@ -694,6 +691,7 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
         ("/api/tools/community/publish-prefab/:id", "build a package of this prefab for publishing"),
         ("/api/tools/community/publish-weapon/:name", "build a package of this custom weapon (with its logic and files) for publishing"),
         ("/api/tools/weapons/send", "send custom weapons to servers (copies their files there and changes the servers' weapons.ini)"),
+        ("/api/tools/classes/send", "send player classes to servers (copies their files and the custom weapons they carry there and changes the servers' classes.ini)"),
         ("/api/tools/community/publish-class/:name", "build a package of this player class (with its custom weapons and files) for publishing"),
         ("/api/gb/install", "download and install something from GameBanana"),
         ("/api/smartchat/download", "download a chat model (large)"),
@@ -1043,7 +1041,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/control", "shared control (reading only)"),
     ("/api/roles", "Loner-Strike community roles: server claim, moderator applications, invites (each change asks)"),
     ("/api/tools", "Tools: maps, viewer data, editor, nav fixer, doctor, map simulator, replay, studios, compile, radar, demos, community, people, config"),
-    ("/api/tools/classes", "Class Studio: player classes (classes.ini): one class at a time (one), which modes offer them (modes), the visualizer as data (viz), the checks and the player-model check, try one in the running game; sending them to servers is the person's, in the app"),
+    ("/api/tools/classes", "Class Studio: player classes (classes.ini): one class at a time (one), which modes offer them (modes), the visualizer as data (viz), the checks and the player-model check, try one in the running game, send them to servers (asks)"),
     ("/api/tools/weapons", "Weapon Studio: custom weapons, items and power-ups (weapons.ini): one weapon at a time (one), which ones each mode offers, the visualizer as data (viz), file checks (asset-check), give one in the running game, send to servers (asks)"),
     ("/thumb", "map pictures"),
     ("/api/mcp", "the AI agents settings (the person's alone)"),

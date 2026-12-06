@@ -1302,7 +1302,7 @@ fn weapon_routes_follow_the_policy() {
 
 /// Class Studio (docs/CLASSES.md §5): reading, the checks and the visualizer are free, making or
 /// changing one class is a change, removing one asks, the whole-list save asks (a class left out is
-/// removed), publishing asks, and sending classes to servers stays the person's (in the app);
+/// removed), publishing asks, and sending classes to servers asks (like weapons);
 /// nothing about classes is let through unlisted.
 #[test]
 fn class_routes_follow_the_policy() {
@@ -1317,20 +1317,20 @@ fn class_routes_follow_the_policy() {
         routes::Policy::Ask(w) => assert!(w.contains("remove the class scout"), "{w}"),
         other => panic!("removing asks: {other:?}"),
     }
-    for p in ["/api/tools/classes/save", "/api/tools/community/publish-class/scout"] {
+    for p in ["/api/tools/classes/save", "/api/tools/classes/send", "/api/tools/community/publish-class/scout"] {
         assert!(matches!(routes::policy("POST", p, &none), routes::Policy::Ask(w) if !w.contains("not reviewed")), "{p} asks");
     }
-    // send stays app-only, whatever the body
-    assert!(matches!(routes::policy("POST", "/api/tools/classes/send", &json!({"servers": ["a"], "classes": ["scout"]})), routes::Policy::UserOnly(_)));
+    // send asks, whatever the body
+    assert!(matches!(routes::policy("POST", "/api/tools/classes/send", &json!({"servers": ["a"], "classes": ["scout"]})), routes::Policy::Ask(_)));
     assert!(matches!(routes::policy("POST", "/api/tools/classes/delete-everything", &none), routes::Policy::UserOnly(_)));
-    // the typed tools: reads are reads, changes are changes, removing is risky, and no send tool
+    // the typed tools: reads are reads, changes are changes, removing and sending are risky (they ask)
     let kind = |n: &str| catalog::specs().into_iter().find(|s| s.name == n).map(|s| s.kind);
-    for n in ["class_list", "class_read", "class_check", "class_viz", "class_modes"] {
+    for n in ["class_list", "class_read", "class_check", "class_viz", "class_modes", "class_servers"] {
         assert_eq!(kind(n), Some(catalog::Kind::Read), "{n}");
     }
     for n in ["class_create", "class_update", "class_try", "class_set_modes"] {
         assert_eq!(kind(n), Some(catalog::Kind::Change), "{n}");
     }
     assert_eq!(kind("class_delete"), Some(catalog::Kind::Risky));
-    assert!(kind("class_send").is_none(), "sending stays in the app");
+    assert_eq!(kind("class_send"), Some(catalog::Kind::Risky), "sending asks, like weapon_send");
 }

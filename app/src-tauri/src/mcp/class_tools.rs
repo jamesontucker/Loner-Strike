@@ -2,8 +2,8 @@
 //! setting the studio has (stats, weapons, abilities on the game's keys, passive triggers), the
 //! visualizer as numbers, the checks, try-it in the running game and which modes offer them.
 //! Same rules as catalog.rs and weapon_tools.rs: reading is free, making or changing one class is
-//! a change, removing one asks the person first. Sending classes to servers and publishing stay
-//! in the app.
+//! a change, removing one and sending classes to servers ask the person first (as weapons do).
+//! Publishing stays in the app.
 
 use super::catalog::{ask, err, get, none, obj, post, s, Done, Kind, Spec};
 use super::Ctx;
@@ -40,6 +40,11 @@ pub fn specs() -> Vec<Spec> {
             description: "What the studio's charts show, as numbers: run speed with a knife and a rifle, effective health against a rifle (and per weapon), jump height and time in the air, knockback, against a stock player and the other classes; and a 60 s ability timeline (each ability used as soon as it's ready, its active time and cooldown, uses per life, the passive timer)." },
         Spec { name: "class_try", title: "Classes: try it in the game", kind: Change, schema: || obj(json!({"name": name_prop()}), &["name"]),
             description: "Makes the person that class in the running game (Play or a local server with gm_classes), to try its abilities. The class must be saved and the map loaded after the save." },
+        Spec { name: "class_send", title: "Classes: send to servers", kind: Risky,
+            schema: || obj(json!({"servers": {"type": "array", "items": {"type": "string"}, "description": "Server ids (class_servers lists them)"}, "classes": {"type": "array", "items": name_prop()}, "remove": {"type": "array", "items": name_prop()}}), &["servers"]),
+            description: "Sends classes (with their files and the custom weapons they carry) to the person's servers, or takes them off. Asks the person first." },
+        Spec { name: "class_servers", title: "Classes: servers", kind: Read, schema: none,
+            description: "The person's servers and which of their classes each has (up to date, changed, missing)." },
         Spec { name: "class_modes", title: "Classes: which modes offer them", kind: Read, schema: none,
             description: "Each mode of the game with its class list (<mode>.classes.ini): how players get one (pick: menu, team, random, forced; when: spawn or round; change: next or now) and which classes for which team. A mode without a list offers none." },
         Spec { name: "class_set_modes", title: "Classes: set a mode's classes", kind: Change,
@@ -130,6 +135,17 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
         "class_try" => async {
             let n = s(a, "name").ok_or_else(|| err("Say the class's name."))?;
             post(ctx, "/api/tools/classes/try", json!({"name": n})).await
+        }
+        .await,
+        "class_servers" => get(ctx, "/api/tools/classes/servers").await,
+        "class_send" => async {
+            let list = |k: &str| a.get(k).and_then(Value::as_array).cloned().unwrap_or_default();
+            let (servers, classes, remove) = (list("servers"), list("classes"), list("remove"));
+            if servers.is_empty() {
+                return Err(err("Say which servers (class_servers lists them)."));
+            }
+            ask(ctx, format!("An AI agent wants to send {} class(es) to {} server(s){} (their files and custom weapons go there too). Allow it?", classes.len(), servers.len(), if remove.is_empty() { String::new() } else { format!(" and take {} off", remove.len()) })).await?;
+            post(ctx, "/api/tools/classes/send", json!({"servers": servers, "classes": classes, "remove": remove})).await
         }
         .await,
         "class_modes" => get(ctx, "/api/tools/classes/modes").await,

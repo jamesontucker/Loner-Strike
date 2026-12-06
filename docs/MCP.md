@@ -320,8 +320,9 @@ Class Studio's player classes are one `classes.ini` section each (docs/CLASSES.m
 stats, the weapons given, allowed and forbidden, up to three abilities on the game's own keys and
 passive triggers. An agent makes them with the same keys the studio's form writes (`class_list`
 answers with the schema: every range and choice), one class at a time: `class_create` and
-`class_update` leave the others alone. Removing one asks the person first; sending classes to
-servers and publishing stay in the app. Abilities are Weapon Studio's behaviors (the same schema:
+`class_update` leave the others alone. Removing one asks the person first, and so does sending
+classes to servers (`class_send`, with their files and custom weapons; `class_servers` lists what
+each server has), as with weapons. Publishing stays in the app. Abilities are Weapon Studio's behaviors (the same schema:
 `dash`, `jetpack`, `heal`, `double_jump`, `wall_climb`, `aura`, `scream`...) and their effects
 Weapon Studio's effects, written `kind key=value ... | kind ...` (`|` between entries).
 
