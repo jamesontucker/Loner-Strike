@@ -211,6 +211,10 @@ pub struct Graph {
     /// the mode's data tables: typed columns and rows, read by the Data table nodes (tables.rs)
     #[serde(default, rename = "dataTables", skip_serializing_if = "Vec::is_empty")]
     pub data_tables: Vec<super::tables::DataTable>,
+    /// the custom weapons (Weapon Studio) the mode offers, each with its price, side and how
+    /// (buy, spawn, off): written to <mode>.weapons.ini when the mode is installed
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub weapons: Vec<crate::tools::weapons::Offer>,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize, PartialEq)]

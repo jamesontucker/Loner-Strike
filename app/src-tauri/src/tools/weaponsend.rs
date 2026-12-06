@@ -92,7 +92,7 @@ pub fn files_of(w: &Weapon) -> Vec<String> {
         out.push(format!("sound/{s}"));
     }
     out.push(format!("sprites/weapon_lsw_{}.txt", w.name));
-    out.retain(|f| !f.contains("..") && !f.starts_with('/') && !f.contains('\\'));
+    out.retain(|f| weapons::safe_rel(f));
     out.dedup();
     out
 }
@@ -106,10 +106,15 @@ fn drop_block(server_game: &Path, id: &str) -> Result<(), String> {
     let Some(gone) = blocks.iter().find(|b| b.id == id).cloned() else { return Ok(()) };
     let rest: Vec<cp::Block> = blocks.into_iter().filter(|b| b.id != id).collect();
     for f in &gone.wrote {
-        if rest.iter().any(|b| b.files.iter().any(|x| x.eq_ignore_ascii_case(f))) || f.contains("..") {
+        if rest.iter().any(|b| b.files.iter().any(|x| x.eq_ignore_ascii_case(f))) {
             continue;
         }
-        let _ = std::fs::remove_file(server_game.join(f));
+        // (only a safe path inside the server's folder; the safety net keeps it first)
+        let Some(p) = weapons::inside(server_game, f) else { continue };
+        if p.is_file() {
+            crate::safety::before(TOOL, "remove a weapon's file from a server", &p);
+            let _ = std::fs::remove_file(&p);
+        }
     }
     write_ini(&p, &cp::join_blocks(&user, &rest), "Take your weapons off a server")
 }
@@ -159,8 +164,7 @@ pub fn carry(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<St
     let mut wrote: Vec<String> = Vec::new();
     let mut kept: Vec<String> = Vec::new();
     for rel in &files {
-        let src = local_game.join(rel);
-        let dest = server_game.join(rel);
+        let (Some(src), Some(dest)) = (weapons::inside(local_game, rel), weapons::inside(server_game, rel)) else { continue };
         if !src.is_file() || std::fs::symlink_metadata(&src).map(|m| !m.is_file()).unwrap_or(true) {
             continue;
         }
@@ -321,6 +325,33 @@ mod tests {
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(&d).unwrap();
         d
+    }
+
+    #[test]
+    fn hostile_paths_are_never_written_or_removed() {
+        for bad in ["/etc/passwd", "C:\\Windows\\x.mdl", "C:/x/models/a.mdl", "models/../../x.mdl", "models\\a.mdl", "sound/../../../x.wav", "models/a:b.mdl", "../models/a.mdl", "models/a.exe", "sprites/weapon_lsw_../x.txt", "sprites/other.txt"] {
+            assert!(!weapons::safe_rel(bad), "{bad}");
+        }
+        assert!(weapons::safe_rel("models/lsw/v_plasma.mdl") && weapons::safe_rel("sprites/weapon_lsw_plasma.txt") && weapons::safe_rel("sound/weapons/x.wav"));
+        // a block whose wrote: line names files outside the server: nothing outside goes
+        let server = tmp("hostile");
+        let outside = tmp("outside");
+        std::fs::write(outside.join("keep.mdl"), b"x").unwrap();
+        let sini = server.join(FILE_REL);
+        std::fs::create_dir_all(sini.parent().unwrap()).unwrap();
+        let abs = outside.join("keep.mdl").display().to_string();
+        std::fs::write(&sini, format!("; >>> from own:weapons\n; types: a\n; wrote: {abs} models/../../outside/keep.mdl\n[a]\nname = A\n; <<< end own:weapons\n")).unwrap();
+        drop_block(&server, ID).unwrap();
+        assert!(outside.join("keep.mdl").is_file());
+        // a link inside the server pointing out of it isn't followed
+        #[cfg(unix)]
+        {
+            std::fs::create_dir_all(server.join("models")).unwrap();
+            std::os::unix::fs::symlink(&outside, server.join("models/out")).unwrap();
+            assert!(weapons::inside(&server, "models/out/keep.mdl").is_none());
+        }
+        let _ = std::fs::remove_dir_all(&server);
+        let _ = std::fs::remove_dir_all(&outside);
     }
 
     #[test]

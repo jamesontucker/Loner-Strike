@@ -2351,7 +2351,9 @@ fn node_code(gen: &Gen, id: &str, o: &mut Out) {
             let p = inp("player", "player");
             // a weapon's name wired in (a data table's, say): only a real weapon is given
             let wired = v.data_source(id, "weapon").is_some();
-            let w = if wired { inp("weapon", "text") } else { pawn_str(gen.choice(n, def, "weapon")) };
+            // (a custom weapon from Weapon Studio is picked by its name: not on the stock list)
+            let custom = n.params.get("weapon").and_then(Value::as_str).filter(|w| crate::tools::weapons::valid_name(w) && !def.param("weapon").is_some_and(|p| p.choices.iter().any(|(k, _)| k == w)));
+            let w = if wired { inp("weapon", "text") } else if let Some(c) = custom { pawn_str(c) } else { pawn_str(gen.choice(n, def, "weapon")) };
             let ammo = if v.data_source(id, "ammo").is_some() { format!("clamp(floatround({}), 0, 250)", inp("ammo", "number")) } else { (gen.num(n, def, "ammo").round() as i64).to_string() };
             let give = if wired { format!("lsg_give_named({p}, {w}, {ammo})") } else { format!("ls_give_weapon({p}, {w}, {ammo})") };
             if debug {
@@ -6753,8 +6755,11 @@ stock lsg_give_named(id, const name[], ammo)
 {
 	new w[32]
 	formatex(w, charsmax(w), "weapon_%s", name)
-	if (equal(name, "weapon_", 7) || !get_weaponid(w))
+	if (equal(name, "weapon_", 7))
 		return 0
+	// (a custom weapon from Weapon Studio by its name: ls_give_weapon hands it to gm_customweapons)
+	if (!get_weaponid(w))
+		return ls_give_weapon(id, name, ammo)
 	return ls_give_weapon(id, w, ammo)
 }
 

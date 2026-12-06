@@ -456,6 +456,14 @@ pub fn register_mode(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> 
         cfg_text.push_str(&format!("{} \"{v}\"{nl}", st.cvar));
     }
     write(gm.join(format!("{id}.cfg")), &cfg_text)?;
+    // the custom weapons it offers (Weapon Studio): none listed leaves the default offer
+    let wpath = gm.join(format!("{id}.weapons.ini"));
+    let offers: Vec<crate::tools::weapons::Offer> = g.weapons.iter().filter(|o| crate::tools::weapons::valid_name(&o.weapon) && crate::tools::weapons::GIVES.contains(&o.give.as_str())).cloned().collect();
+    if offers.is_empty() {
+        let _ = std::fs::remove_file(&wpath);
+    } else {
+        write(wpath, &crate::tools::weapons::write_offers(id, &offers))?;
+    }
     write(ini_path, &text)?;
     // the mode's map kit, for the map editor (a kit that can't be kept doesn't stop the install;
     // tests don't write into the app's folder)
@@ -555,7 +563,7 @@ pub fn uninstall(game_dir: &Path, id: &str) -> Result<(), String> {
     crate::sys::write_atomic(&gm.join("modes.ini"), (kept.join(nl) + nl).as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntRemoveMode", "Couldn't remove the mode ({{reason}}).").arg("reason", &e).en())?;
     let plugin = gen::plugin_name(id);
     // (with its Mode settings: what they are and this server's values for them)
-    for p in [gm.join(format!("{id}.plugins.ini")), gm.join(format!("{id}.cfg")), am.join("plugins").join(format!("{plugin}.amxx")), game_dir.join(settings::manifest_rel(id)), game_dir.join(settings::values_rel(id))] {
+    for p in [gm.join(format!("{id}.plugins.ini")), gm.join(format!("{id}.cfg")), gm.join(format!("{id}.weapons.ini")), am.join("plugins").join(format!("{plugin}.amxx")), game_dir.join(settings::manifest_rel(id)), game_dir.join(settings::values_rel(id))] {
         if p.is_file() {
             crate::safety::before("Game Mode Studio", "remove a mode", &p);
         }

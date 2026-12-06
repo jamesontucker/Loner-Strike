@@ -704,12 +704,7 @@ pub fn name_problem(n: &str) -> Option<String> {
 }
 
 fn file_ok(p: &str, dir: &str, ext: &str) -> bool {
-    let parts: Vec<&str> = p.split('/').collect();
-    (2..=5).contains(&parts.len())
-        && parts[0].eq_ignore_ascii_case(dir)
-        && parts.iter().all(|x| crate::content::safe_part(x) && !x.contains(' '))
-        && p.to_ascii_lowercase().ends_with(ext)
-        && p.len() < 96
+    safe_rel(p) && p.to_ascii_lowercase().starts_with(&format!("{dir}/")) && p.to_ascii_lowercase().ends_with(ext) && p.len() < 96
 }
 
 /// What's wrong with these weapons, before anything is written. Errors stop a save; notes don't.
@@ -790,6 +785,41 @@ pub fn check(list: &[Weapon]) -> Vec<Problem> {
         }
     }
     out
+}
+
+// ---- files a weapon names (safe paths) -------------------------------------------------------------
+
+/// A game file a weapon may name, write or remove: a relative path under models/ (.mdl), sound/
+/// (.wav), sprites/ (.spr, or its HUD entry weapon_lsw_<name>.txt), plain parts only: never
+/// absolute, no drive letter or `:`, no backslash, no `..`, no names Windows can't hold.
+pub fn safe_rel(rel: &str) -> bool {
+    let low = rel.to_ascii_lowercase();
+    let parts: Vec<&str> = rel.split('/').collect();
+    let kind_ok = (low.starts_with("models/") && low.ends_with(".mdl"))
+        || (low.starts_with("sound/") && low.ends_with(".wav"))
+        || (low.starts_with("sprites/") && low.ends_with(".spr"))
+        || (parts.len() == 2 && low.starts_with("sprites/weapon_lsw_") && low.ends_with(".txt") && valid_name(&low["sprites/weapon_lsw_".len()..low.len() - 4]));
+    kind_ok
+        && !rel.starts_with('/')
+        && !rel.contains(['\\', ':'])
+        && (2..=6).contains(&parts.len())
+        && rel.len() <= 120
+        && parts.iter().all(|p| *p != ".." && *p != "." && crate::content::safe_part(p) && !crate::setup::record::windows_unsafe(p))
+}
+
+/// `rel` under `base` when it's a safe path and stays inside `base` after links are followed
+/// (the deepest folder of it that exists is resolved).
+pub fn inside(base: &Path, rel: &str) -> Option<PathBuf> {
+    if !safe_rel(rel) {
+        return None;
+    }
+    let root = std::fs::canonicalize(base).ok()?;
+    let p = base.join(rel);
+    let mut probe = p.clone();
+    while !probe.exists() {
+        probe = probe.parent()?.to_path_buf();
+    }
+    std::fs::canonicalize(&probe).ok()?.starts_with(&root).then_some(p)
 }
 
 // ---- the HUD entry ------------------------------------------------------------------------------
