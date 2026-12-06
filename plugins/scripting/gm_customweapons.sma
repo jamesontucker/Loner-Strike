@@ -3310,6 +3310,16 @@ public ham_killed(victim, killer, gib)
 	return HAM_IGNORED;
 }
 
+/* (replays and stats: the custom weapon a player just killed with as lsw_<name>; 0 otherwise) */
+public api_kill_weapon_id(killer, out[], len)
+{
+	out[0] = 0;
+	if (!(1 <= killer <= MaxClients) || get_gametime() - g_killAt[killer] > 1.0 || !(0 <= g_killW[killer] < g_n))
+		return 0;
+	formatex(out, len, "lsw_%s", g_name[g_killW[killer]]);
+	return 1;
+}
+
 /* (bot chat, the AI Conversation card, stats: the custom weapon a player just killed with, by
    its shown name; 0 when the last kill wasn't one, or was over a second ago) */
 public api_kill_weapon(killer, out[], len)
