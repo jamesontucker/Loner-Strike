@@ -163,6 +163,8 @@ public ev_round_start()
 {
 	g_racing = get_pcvar_num(g_pOn) != 0
 	g_startAt = get_gametime()
+	// rams that hurt and vehicles that wreck only in a race with fights (a bump in a plain race is a bump)
+	set_cvar_num("mp_ls_vehicles", get_pcvar_num(g_pPvp) ? 1 : 0)
 	if (g_racing && g_cps)
 	{
 		set_hudmessage(80, 255, 80, -1.0, 0.3, 0, 0.0, 2.0, 0.1, 0.5, -1)
