@@ -498,7 +498,7 @@ function Shell() {
           {lost && state && !state.online && <LoadError title={state.reason === SIGNED_OUT ? t("splash.signedOut") : t("splash.cantReach")} text={state.reason} onRetry={() => queryClient.invalidateQueries()} />}
           <HomeScreenHint />
           <WhatsNew version={app?.version} />
-          {section !== "settings" && <AppUpdateBar app={localApp} />}
+          <AppUpdateBar app={localApp} barHidden={section === "settings"} />
           {/* (not on the servers list: it's about your servers, which show their own updates) */}
           {!setupOpen && !current?.shared && !(section === "servers" && !openServer) && <FilesUpdate key={openServer ?? "local"} app={app} scan={scan} gameOpen={gameOpen || !!online} reloadApp={reloadApp} server={current?.name} withOthers={!openServer && section !== "servers"} />}
           {state === null ? (
@@ -614,7 +614,8 @@ function Shell() {
 /** A newer Loner-Strike: one line at the top of every page (Settings has its own Updates
  *  section), with the same install as Settings. Hidden for that version once closed. */
 const UPDATE_HIDDEN = "ls.updateHidden";
-function AppUpdateBar({ app }: { app: AppInfo | null }) {
+/** `barHidden`: Settings shows its own Updates section (the app's offer at start still comes here). */
+function AppUpdateBar({ app, barHidden }: { app: AppInfo | null; barHidden?: boolean }) {
   const { t } = useT("nav");
   const toast = useToast();
   const { run, busy } = useActions();
@@ -628,15 +629,18 @@ function AppUpdateBar({ app }: { app: AppInfo | null }) {
   });
   // the update installed and the app is restarting: the button stays busy until it does
   const [restarting, setRestarting] = useState(false);
-  if (!ON_THIS_COMPUTER || !version || hidden === version) return null;
-  const hide = () => {
-    try {
-      localStorage.setItem(UPDATE_HIDDEN, version);
-    } catch {
-      /* (not remembered: hidden until the app starts again) */
-    }
-    setHidden(version);
-  };
+  const ask = useConfirm();
+  const installRef = useRef<() => void>(() => {});
+  // 1.2: the update found when the app started, offered here in the player's language (the
+  // app sends it once the page is up; main.rs check_for_update)
+  useEffect(() => {
+    const offer = (e: Event) => {
+      const d = (e as CustomEvent<{ version?: string; current?: string }>).detail ?? {};
+      void ask(tr("nav:update.offer", { version: d.version ?? "", current: d.current ?? "" }), { ok: tr("nav:update.install") }).then((yes) => yes && installRef.current());
+    };
+    window.addEventListener("ls-update-offer", offer);
+    return () => window.removeEventListener("ls-update-offer", offer);
+  }, [ask]);
   // (the same key and words as Settings' Install, so both show it's going in)
   const install = () => run("app:update:install", async () => {
     // (unsaved work in a tool: Save / Don't save / Cancel first, QuitGuard.tsx)
@@ -647,7 +651,18 @@ function AppUpdateBar({ app }: { app: AppInfo | null }) {
       setRestarting(true);
       toast(tr("nav:update.installedRestarting"));
     }
-  }, tr("nav:update.installingVersion", { version }));
+  }, tr("nav:update.installingVersion", { version: version ?? "" }));
+  installRef.current = install;
+  // (after the hooks and the install, which the app's offer uses even with the bar hidden)
+  if (!ON_THIS_COMPUTER || !version || hidden === version || barHidden) return null;
+  const hide = () => {
+    try {
+      localStorage.setItem(UPDATE_HIDDEN, version);
+    } catch {
+      /* (not remembered: hidden until the app starts again) */
+    }
+    setHidden(version);
+  };
   return (
     <div className="files-bar app-update-bar" role="status">
       <span>{t("update.out", { version })}</span>

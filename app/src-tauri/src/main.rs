@@ -357,6 +357,27 @@ async fn check_for_update(app: tauri::AppHandle) {
     if busy() {
         return;
     }
+    // 1.2: asked in the page, in the player's language, once it's up (App.tsx AppUpdateBar;
+    // its Install asks about unsaved work in a tool first). The dialog below is for a page
+    // that never loaded.
+    for _ in 0..60 {
+        if page_loaded() {
+            break;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(250)).await;
+    }
+    if page_loaded() {
+        use tauri::Manager;
+        let safe = |v: &str| v.chars().filter(|c| c.is_ascii_alphanumeric() || ".+-".contains(*c)).collect::<String>();
+        if let Some(w) = app.get_webview_window("main") {
+            let _ = w.eval(&format!(
+                "window.dispatchEvent(new CustomEvent('ls-update-offer', {{ detail: {{ version: '{}', current: '{}' }} }}))",
+                safe(&update.version),
+                safe(&update.current_version)
+            ));
+            return;
+        }
+    }
     let install = app
         .dialog()
         .message(format!(
