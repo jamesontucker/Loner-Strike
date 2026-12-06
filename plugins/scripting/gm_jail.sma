@@ -1513,6 +1513,12 @@ public task_equip(task)
 		cs_set_user_bpammo(id, CSW_M4A1, 90)
 		cs_set_user_bpammo(id, CSW_DEAGLE, 35)
 		cs_set_user_armor(id, 100, CS_ARMOR_VESTHELM)
+		// the guards' custom weapons (Weapon Studio: jailbreak.weapons.ini, "spawn" for ct)
+		if (callfunc_begin("api_spawn_give", "gm_customweapons.amxx") == 1)
+		{
+			callfunc_push_int(id)
+			callfunc_end()
+		}
 	}
 	else
 	{

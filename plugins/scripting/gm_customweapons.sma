@@ -203,7 +203,7 @@ public plugin_init()
 	/* a mode without its own <mode>.weapons.ini: 1 offers every weapon at its own price and team */
 	g_cDefault = register_cvar("lsw_default_offer", "1");
 	/* modes whose point is one stock weapon: none by default (a <mode>.weapons.ini still wins) */
-	g_cNoDefault = register_cvar("lsw_no_default_modes", "knife grenadewar deagle awp scoutz pistols gungame gungame_team gungame_solo hns kreedz surf soccerjam race deathrun");
+	g_cNoDefault = register_cvar("lsw_no_default_modes", "knife grenadewar deagle awp scoutz pistols gungame gungame_team gungame_solo hns kreedz surf soccerjam race deathrun jailbreak");
 	/* 1: buy anywhere, any time (deathmatch-style modes set it) */
 	g_cAnywhere = register_cvar("lsw_buy_anywhere", "0");
 	/* modes where guns are free and picked any time (Deathmatch's /guns): custom ones too */
@@ -850,12 +850,16 @@ stock drop_slot(id, slot)
 	}
 }
 
-stock give_weapon(id, w)
+stock give_weapon(id, w, bool:strip = false)
 {
 	if (!is_user_alive(id) || !(0 <= w < g_n))
 		return 0;
 	new b = g_base[w];
-	drop_slot(id, BASES[b][B_SLOT]);
+	/* (a mode that hands weapons out itself, Gun Game: the slot's weapon is taken, not dropped) */
+	if (strip)
+		strip_slot(id, BASES[b][B_SLOT]);
+	else
+		drop_slot(id, BASES[b][B_SLOT]);
 	/* a weapon of this base still carried (a drop refused): taken */
 	new old = weapon_ent(id, BASES[b][B_ID]);
 	if (old)
@@ -876,6 +880,22 @@ stock give_weapon(id, w)
 	if (get_pdata_cbase(id, m_pActiveItem, XP) == ent)
 		dress(id, ent, w);
 	return ent;
+}
+
+stock strip_slot(id, slot)
+{
+	new weapons[32], num;
+	get_user_weapons(id, weapons, num);
+	for (new i = 0; i < num; i++)
+	{
+		new b = base_by_csw(weapons[i]);
+		if (b >= 0 && BASES[b][B_SLOT] == slot)
+		{
+			new e = weapon_ent(id, weapons[i]);
+			if (e)
+				strip_one(id, e);
+		}
+	}
 }
 
 stock strip_one(id, ent)
@@ -1688,6 +1708,13 @@ public task_spawn_give(task)
 			give_weapon(id, w);
 }
 
+/* a mode that strips and equips players itself (Jailbreak's guards) hands them their spawn weapons */
+public api_spawn_give(id)
+{
+	task_spawn_give(TASK_SPAWN + id);
+	return 1;
+}
+
 public ev_round_start()
 	g_roundStart = get_gametime();
 
@@ -2018,6 +2045,43 @@ public api_offered_count(id)
 public api_menu(id)
 {
 	show_menu_w(id);
+	return 1;
+}
+
+/* other plugins (the ZP bridge, Jailbreak) by callfunc, no native needed: how many weapons, and
+   one's name, shown name and [offered, price, team, class, slot] */
+public api_count()
+	return g_n;
+
+public api_weapon(w, name[], disp[], info[])
+{
+	if (!(0 <= w < g_n))
+		return 0;
+	copy(name, 31, g_name[w]);
+	copy(disp, 47, g_disp[w]);
+	info[0] = g_offer[w] && g_give[w] != GIVE_OFF;
+	info[1] = g_price[w];
+	info[2] = g_offerTeam[w];
+	info[3] = g_class[w];
+	info[4] = BASES[g_base[w]][B_SLOT];
+	return 1;
+}
+
+/* Gun Game: a level's custom weapon in the base's place, and the base a custom weapon stands on */
+public api_give_strip(id, const name[])
+{
+	new w = find_weapon(name);
+	if (w < 0)
+		return -1;
+	return give_weapon(id, w, true) > 0 ? 1 : 0;
+}
+
+public api_base(const name[], out[])
+{
+	new w = find_weapon(name);
+	if (w < 0)
+		return 0;
+	copy(out, 15, BASES[g_base[w]][B_NAME]);
 	return 1;
 }
 

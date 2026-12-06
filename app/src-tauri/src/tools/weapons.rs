@@ -43,7 +43,7 @@ pub const TEAMS: [&str; 3] = ["any", "t", "ct"];
 pub const GIVES: [&str; 3] = ["buy", "spawn", "off"];
 /// gm_customweapons' lsw_no_default_modes: modes whose point is one stock weapon offer none
 /// unless their own list says so
-pub const NO_DEFAULT_MODES: &[&str] = &["knife", "grenadewar", "deagle", "awp", "scoutz", "pistols", "gungame", "gungame_team", "gungame_solo", "hns", "kreedz", "surf", "soccerjam", "race", "deathrun"];
+pub const NO_DEFAULT_MODES: &[&str] = &["knife", "grenadewar", "deagle", "awp", "scoutz", "pistols", "gungame", "gungame_team", "gungame_solo", "hns", "kreedz", "surf", "soccerjam", "race", "deathrun", "jailbreak"];
 
 /// A stock weapon a custom one stands on. Mirrors BASES in gm_customweapons.sma.
 #[derive(Debug, Clone, Copy, Serialize)]

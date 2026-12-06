@@ -202,6 +202,7 @@ hudSyncLDisplay, shouldWarmup, ggActive, teamLevel[3], teamLvlWeapon[3][24], tea
 bombStatus[4], c4planter, Float:spawns[MAX_SPAWNS][9], spawnCount, csdmSpawnCount, hudSyncCountdown,
 weaponName[MAX_WEAPONS+1][24], Float:weaponGoal[MAX_WEAPONS+1], weaponNum, initTeamplayStr[32], initTeamplayInt = -1,
 spareName[32], sqlInit, galileoID = -1;
+new weaponCustom[MAX_WEAPONS+1][32]; // Loner-Strike: a level's custom weapon (gg_custom_level)
 
 // stats file stuff
 new sfStatsStruct[statsData], lastStatsMode = -909;
@@ -3540,9 +3541,9 @@ show_weapons_menu(id)
 		if(i > totalWeapons) break;
 
 		if(customKills)
-			len += formatex(menuText[len],511-len,"%s%L %i: %s (%i)^n",(i == level[id]) ? "\r" : "\w",id,"LEVEL",i,weaponName[i-1],get_level_goal(i));
+			len += formatex(menuText[len],511-len,"%s%L %i: %s (%i)^n",(i == level[id]) ? "\r" : "\w",id,"LEVEL",i,level_label(i-1),get_level_goal(i));
 		else
-			len += formatex(menuText[len],511-len,"%s%L %i: %s^n",(i == level[id]) ? "\r" : "\w",id,"LEVEL",i,weaponName[i-1]);
+			len += formatex(menuText[len],511-len,"%s%L %i: %s^n",(i == level[id]) ? "\r" : "\w",id,"LEVEL",i,level_label(i-1));
 	}
 
 	len += formatex(menuText[len],511-len,"\d-----------\w^n");
@@ -6070,6 +6071,14 @@ stock give_level_weapon(id,notify=1,verify=1)
 		formatex(wpnName,23,"weapon_%s",lvlWeapon[id]);
 		engclient_cmd(id,wpnName);
 		client_cmd(id,wpnName);
+	}
+
+	// Loner-Strike: a custom weapon's level: it takes the base's place (the base is taken, not dropped)
+	if(level[id] > 0 && level[id] <= weaponNum && warmup <= 0 && weaponCustom[level[id]-1][0] && callfunc_begin("api_give_strip","gm_customweapons.amxx") == 1)
+	{
+		callfunc_push_int(id);
+		callfunc_push_str(weaponCustom[level[id]-1],false);
+		callfunc_end();
 	}
 
 	// make sure that we get this...
@@ -8886,6 +8895,7 @@ public setup_weapon_order()
 			copy(goal,5,temp[colon+1]);
 			weaponGoal[i] = floatstr(goal);
 		}
+		gg_custom_level(i); // Loner-Strike: Weapon Studio
 
 		if(done) break;
 	}
@@ -8918,6 +8928,32 @@ stock get_level_goal(level,id=0)
 }
 
 // gets the level a player should use for his level
+// Loner-Strike: a level's custom weapon (Weapon Studio, gm_customweapons) by its name in
+// gg_weapon_order ("ak47,plasma_rifle:2,knife"); the level plays as its base weapon (kills count by
+// the base, as the kill feed names it) and the player gets the custom weapon in its place
+// a level's name in the levels menu: the custom weapon's own when it has one
+stock level_label(i)
+{
+	static out[32];
+	copy(out,31,weaponCustom[i][0] ? weaponCustom[i] : weaponName[i]);
+	return out;
+}
+
+stock gg_custom_level(i)
+{
+	weaponCustom[i][0] = 0;
+	new wname[32];
+	formatex(wname,31,"weapon_%s",weaponName[i]);
+	if(get_weaponid(wname) || equal(weaponName[i],KNIFE) || equal(weaponName[i],HEGRENADE)) return;
+	new base[16];
+	if(callfunc_begin("api_base","gm_customweapons.amxx") != 1) return;
+	callfunc_push_str(weaponName[i],false);
+	callfunc_push_array(base,sizeof base,true);
+	if(!callfunc_end() || !base[0]) return;
+	copy(weaponCustom[i],31,weaponName[i]);
+	copy(weaponName[i],23,base);
+}
+
 stock get_level_weapon(theLevel,var[],varLen)
 {
 	if(warmup > 0 && warmupWeapon[0]) copy(var,varLen,warmupWeapon);
