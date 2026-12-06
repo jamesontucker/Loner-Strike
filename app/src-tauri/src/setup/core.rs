@@ -73,8 +73,12 @@ fn linux_tool_command(exe: &std::path::Path) -> std::process::Command {
     c
 }
 
-/// What to tell a Linux player whose plugin compiler couldn't start for a missing library.
-pub const LINUX_32BIT_LIBS: &str = "The plugin compiler needs your system's 32-bit C++ library. On Ubuntu or Debian: sudo apt install libstdc++6:i386 (Fedora: sudo dnf install libstdc++.i686), then try again.";
+/// What to tell a Linux player whose plugin compiler couldn't start for a missing library
+/// (a Msg, so it's translated; `.into()` gives the English String as before).
+pub const LINUX_32BIT_LIBS: crate::i18n::Msg = crate::i18n::Msg::new(
+    "setup.core.linux32BitLibs",
+    "The plugin compiler needs your system's 32-bit C++ library. Ubuntu or Debian: sudo apt install libstdc++6:i386. Fedora: sudo dnf install libstdc++.i686. Arch: sudo pacman -S lib32-gcc-libs (with the multilib repository turned on). SteamOS comes with it; if it's missing, update SteamOS. Then try again."
+);
 
 /// The compiler's output says a library was missing (Linux).
 pub fn missing_library(output: &str) -> bool {

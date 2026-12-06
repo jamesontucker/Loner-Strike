@@ -1004,6 +1004,7 @@
       "couldntCopyTheModeMap": "Couldn't copy the mode map kit {{name}} ({{reason}}).",
       "couldntReadFromLonerStrikes": "Couldn't read {{path}} from Loner-Strike's files ({{reason}}).",
       "keptChangesVersionsBeside": "Kept your changes to {{path}}. This version's is beside it as {{path}}.new.",
+      "linux32BitLibs": "The plugin compiler needs your system's 32-bit C++ library. Ubuntu or Debian: sudo apt install libstdc++6:i386. Fedora: sudo dnf install libstdc++.i686. Arch: sudo pacman -S lib32-gcc-libs (with the multilib repository turned on). SteamOS comes with it; if it's missing, update SteamOS. Then try again.",
       "lonerStrikesFilesAreDamaged": "Loner-Strike's files are damaged (quake sounds: {{reason}}).",
       "lonerStrikesFilesAreIncomplete": "Loner-Strike's files are incomplete ({{file}}: {{reason}}).",
       "lonerStrikesFilesIncomplete": "Loner-Strike's files are incomplete (quake sounds: {{reason}}).",
