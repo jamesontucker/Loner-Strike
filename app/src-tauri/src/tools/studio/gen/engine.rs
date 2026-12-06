@@ -1308,7 +1308,7 @@ mod tests {
         assert!(has(&mk("eng.view_model", serde_json::json!({"model": "models/v_ak47.mdl", "pmodel": "x.txt"})), "error", "Model others see"));
         assert!(!has(&mk("eng.view_model", serde_json::json!({"model": "", "restore": true})), "error", "models/"));
         assert!(has(&mk("eng.fov", serde_json::json!({"fov": 150})), "warning", "feel sick"));
-        assert!(has(&mk("eng.hide_hud", serde_json::json!({"crosshair": false})), "warning", "Nothing is ticked"));
+        assert!(has(&mk("eng.hide_hud", serde_json::json!({"crosshair": false})), "warning", "Nothing is checked"));
         assert!(has(&mk("eng.score_color", serde_json::json!({"team": "t"})), "warning", "buy menu"));
     }
 }
