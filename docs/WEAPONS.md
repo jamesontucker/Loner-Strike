@@ -210,13 +210,13 @@ Inventory (P1: in this branch; Later: after review). See §5.1 for each.
 | Jailbreak | LR duels, guard weapons (`gm_jail.sma`) | guard loadout pick; LR stays stock | Later |
 | Knife Arena, Grenade War, Pistols/Deagle/AWP Only, Scoutz | fixed weapon rules | off (these modes' point is the stock weapon) | Later (opt-in) |
 | Fun, Racing, Deathrun, Surf | map weapons | map pickups work (map editor row) | Later |
-| Creature Studio | creature damage, drops | `drops = lsw:<name>` and resist by class | Later |
+| Creature Studio | creature damage, drops | `drops = <item> <percent>` (lsw:<name> too) and `resist = <class> <times>` (§7.10) | P1 |
 | Plugin Studio | Pawn templates, include docs | `ls_weapons.inc` + a template | P1 |
-| Map editor | `armoury_entity`, `ls_weapon_spawner`, `ls_pickup` | `ls_weapon_spawner item=lsw:<name>` already works via give_thing; picker lists them | P1 (picker), Later (own entity) |
+| Map editor | `armoury_entity`, `ls_weapon_spawner`, `ls_pickup` | `ls_weapon_spawner item=lsw:<name>` via give_thing; picker lists them; a 2D-view icon says what a spawner hands out | P1 |
 | Bots: use, buy, pick up | brain buy/weapon code | `ls_weapon` defs (§4) | P1 |
-| Bot orders/chat | gm_botchat weapon aliases, brain `buy`/`weaponlock` | custom names as aliases | Later |
+| Bot orders/chat | gm_botchat weapon aliases, brain `buy`/`weaponlock` | "drop me a <weapon>", "buy me a <weapon>", "buy <weapon>" by its name or shown name (§7.10) | P1 (English) |
 | AI Conversation card | smartchat `killer_weapon` | the shown name in the card | Later |
-| Map simulator, balance tester | gm_simrec, balance.rs | sim logs tag custom weapons; "balance test a weapon" | Later (test harness P1 for our own numbers) |
+| Map simulator, balance tester | gm_simrec, balance.rs | sim logs tag custom weapons; the weapon balance test (§7.10) | P1 |
 | Replay viewer, demo-to-clip, HLTV, kill feed | DeathMsg weapon, gm_simrec `K` rows | base icon in feed; log + replay show the custom name | Later |
 | Play, local and Linux dedicated servers | plugin + files | gm_customweapons ships in every install; send to servers | P1 |
 | FastDL | fastdl.rs custom files | models/sounds/sprites of weapons included | P1 |
@@ -411,20 +411,112 @@ freeze, creature spawn, jet pack item (4 behaviors), projectile cap refused and 
 event forwards with the generator's signature, bots holstering a translocator, bots buying and
 using medkits (with `lsw_buy_anywhere 1`: aim_map's buy zones didn't take them).
 
+**Round 3: across the studios (2026-12-06, after the creative layer).**
+
+- *Dependencies.* `weaponkind::bundle`: a map (its entities' `lsw:<name>`: spawners, pickups, shops),
+  a mode (its offer list and every `lsw:<name>` in the graph: settings, start values, table cells)
+  and a creature (its `drops`) pack *your own* custom weapons under your namespace (renamed in the
+  map's entity lump, the graph and creatures.ini; split children and mode switches come along;
+  files relocated under `lsw/gb<id>/`; HUD entries; logic graphs for modes and creatures under
+  `weapons/logic/`, refused for maps whose install has no compiler: share the weapon on its own),
+  and *declare* the shared ones installed here (`needsWeapons` on the entry, the README's Needs).
+  Get asks first (`askWeapons`: each with the Community weapon that brings it and its own trust
+  question), then fetches them (each its own Community weapon in the library) and checks each
+  really arrived, or installs without them; updates don't fetch (the page says what's missing). A
+  shared weapon is only fetched from the entry whose verified owner its `gb<id>_` names
+  (`weaponkind::provides`); the list service refuses packages whose weapons aren't named for the
+  uploader, and accepts `weapons`/`needsWeapons`/`logicCapabilities` on maps, modes and creatures.
+  Two packages bringing the same weapon: it's there once (the first block keeps it).
+- *Logic is code.* Every weapon logic graph a package carries (weapon, mode or creature) goes
+  through the mode capability gate before it's built (`community::logic_gate`, merged into the
+  mode's `risk_gate`), its capabilities are listed (`logicCapabilities`) and named in the trust
+  question (`contentRisky`). A dependency whose logic asks isn't fetched silently.
+- *Used-by* (`weaponkind::used_by_except`): your weapons and other blocks that need one, mode offers,
+  loot tables, creature types (yours and installed blocks) that drop one, and every non-stock map
+  whose entities name one. Removing a map, mode or creature that brought weapons takes its block
+  (its own map, mode and creature block don't count against it).
+- *Servers* (`weaponsend::carry_used`): community modes (`mode_to_server`), maps copied to a
+  server (`creaturesrv::after_map_copy`, block `map.<name>`, pruned with the map) and "Send my
+  creatures" carry the weapons they use, with the files and logic.
+- *Creatures.* `drops = <item> <percent> ...` (stock items or `lsw:<name>`, 4 at most; gm_components'
+  `api_drop_item` leaves each where it fell until taken or the round ends) and `resist = <class>
+  <times> ...` (knife pistol smg shotgun rifle sniper mg explosive fire shock cold; a custom weapon
+  counts as its class, fire/shock/cold/explosions by how they hurt; base types pass both on).
+  Creature Studio's "Drops and weapons" section. creatures.ini values refuse control characters
+  (tab, null...) besides line breaks.
+- *Map editor.* A fixed-size icon over each `ls_weapon_spawner`/`ls_pickup` in the 2D views: gun,
+  custom gun (a star), item, grenade, loot table (`SpawnerIcons.tsx`).
+- *Weapon balance test* (Mode balance, `health/balance.rs` Duel/WeaponReport; MCP `weapon_balance`,
+  asks, and `weapon_balance_result`): a custom weapon against 1-4 stock ones, `lsw_balance` hands
+  the loadouts out every round (custom: T on odd rounds, CT on even; stock: the ((n-1)/2)th),
+  reported per weapon: rounds, kills, deaths, K/D, median time to kill (first hit to kill), win
+  share with Wilson's 80 % range, and a lean.
+- *Bot orders* (gm_botchat, English): "drop me a <weapon>", "buy me a <weapon>", "buy <weapon>" /
+  "everyone buy <weapon>", by the weapon's name ("plasma_rifle", "plasma rifle") or shown name;
+  answers like the stock orders (no such gun, too far, broke, buy time over, not in this mode).
+  Other languages: their orders/<lang>.ini phrases already map to "drop me"/"buy me"; the weapon's
+  name passes through as typed.
+- Fixed on the way: the Community page crashed when a creation got installed while it was open
+  (InstalledActions' hook order).
+
+**Tested.** Python: services/serverlist test_weapons (7) and the whole list service suite.
+Playwright (Vite, routes faked; 1440 and 1024): tests/weapons-cross-studio.spec.ts (6 tests: the
+page's weapons and the ask, Get them too / Install without them, a refused uninstall saying what
+uses it, the mode publish page, Creature Studio drops and resistance, the editor's 2D icons, the
+weapon balance test's setup and report), with weapons-layer, weapons-logic-canvas,
+community-needs and community-creature-kind still passing. amxxpc: gm_customweapons,
+gm_components, gm_botchat compile clean. In game (testbench_ubuntu W1, aim_map, 2 short runs): a
+creature's drops (`ak47 100 lsw:medkit 100`: both left), its resistance (`rifle 0.25`: the chain
+gun's 29.9 became 7.4, 400 hp to 385 after two hits), `lsw_balance "chain ak47"` (round 3: the
+Terrorists got chain, the CTs ak47; a missing stock weapon logged once a minute).
+
+**Arch list (cargo, none of this round compiled yet):** `cargo test` for weaponkind
+(refs_are_found_and_renamed_as_words, cross_studio_round_trip, only_the_named_member_provides_a_
+shared_weapon, weapon_logic_in_any_package_meets_the_mode_capability_gate, and the earlier ones,
+whose used-by message changed to "still use(s) its custom weapons"), creatures
+(values_refuse_control_characters_but_line_ends_are_their_own_check,
+drops_and_resistance_by_weapon_class_read_back_clean), health::balance
+(a_weapon_test_counts_kills_deaths_time_to_kill_and_wins), mcp (policy and typed-tool tests
+with weapon_balance/weapon_balance_result and the two balance routes), community and communitylib
+(Item's new fields, start_try split into start_try_with/start_try_kind), and `cargo clippy`. Then
+the earlier rounds' items below.
+
+**Ubuntu list (in game, one bench, W1 only):**
+1. Weapon Studio: make a weapon with its own v_ model and fire sound; Game Mode Studio: a mode
+   offering it and a Give Weapon of `lsw:<it>`; map editor: an `ls_weapon_spawner` of it in a map;
+   publish both (packages only, no upload), unzip them into a clean game's profile with the app's
+   install path (or Community with a test list entry): the mode offers it, the spawner hands it out,
+   its model and sound play, its HUD entry shows.
+2. Remove the weapon while the map is installed: refused, naming the map; remove the map: its
+   block goes with it.
+3. Remix the installed shared weapon: your copy, the credit in Weapon Studio's share page.
+4. Send the mode and copy the map to a server: weapons.ini blocks `mod-<id>` and `map.<name>`
+   with the files; the weapon works there; delete the map on the server, start it: the block is pruned.
+5. A creature type with `drops = lsw:<it> 100` and `resist = rifle 0.5 explosive 0`: kill one
+   with an AK (half damage), a grenade (none), see the drop and pick it up (bots too).
+6. Mode balance, weapon test: a custom weapon against ak47 and m4a1, 1 run at Normal, 5 min, 10
+   bots: the report's kills, K/D, time to kill and win share look plausible against the sim log.
+7. As a human on a bot server: "drop me a <weapon>" (a bot holding it near you drops it), "buy me
+   a <weapon>" in buy time (one buys it and drops it), "everyone buy <weapon>", and the refusals
+   (far, broke, after buy time, a mode that doesn't offer it).
+8. A mode package whose weapon logic runs a server command: the install asks with the logic wording.
+
 **Rough, for the audit** (known, not hidden):
-- No Rust in this round was compiled or tested (no cargo on the Mac, Arch was down): every new
-  `#[test]` waits for the Arch run. The Studio's compat fixtures with any `fun.*` node change
-  (ls_fx include, lsg_burst) and need a reviewed `UPDATE_COMPAT=1`.
+- No Rust from this round or the last was compiled or tested (no cargo on the Mac, Arch was down):
+  every new `#[test]` waits for the Arch run. The Studio's compat fixtures with any `fun.*` node
+  change (ls_fx include, lsg_burst) and need a reviewed `UPDATE_COMPAT=1`.
 - Grapple, charge-up, lifesteal, shield deflect and telefrag were not seen working with bots (bots
   fight the pull, don't hold the trigger); they need a human check.
 - Bots don't use a translocator well (the stretch goal); they never fight with it.
-- Dependencies: a shared weapon carries the weapons it needs and its logic; a shared mode only
-  declares the custom weapons it uses and the install says which are missing (it doesn't fetch them).
-  Maps and creatures that name custom weapons don't declare them yet.
-- Not done from §7.9 / item 9: the weapon balance test in the Mode balance tester (MCP's
-  `weapon_visualize` gives damage, shots to kill and DPS meanwhile), bot orders naming custom
-  weapons, Creature Studio resistance by weapon class, a 2D-view icon for spawners (3D shows the
-  model). Carried items vanish on death (no drop).
+- A map can't carry a weapon with a logic graph (it says so); prefabs don't carry weapons yet; a
+  weapon's `creature` behavior names a creature type that doesn't travel with the weapon.
+- A failed update's rollback puts the old creature block back but not the old weapons block (the
+  new version's stays until the next install).
+- Custom drops for bots in "buy me a <weapon>" are dropped where the buyer stands (in buy time,
+  at spawn), not carried to the asker as the brain does for stock guns.
+- The weapon balance test assumes round-based modes (rounds counted from the map's first); a
+  deathmatch mode has no rounds to split.
+- Carried items vanish on death (no drop).
 - The visualizer's projectile path (TS and Rust) is a side view with a floor and one wall; homing,
   return and orbit are named, not drawn.
 - `precache_note` estimates the game's own precache (230 models, 330 sounds); it can't know the map.
