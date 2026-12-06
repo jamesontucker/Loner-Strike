@@ -162,7 +162,7 @@ new Float:g_roundStart;
 
 new g_sprTrail, g_sprExplode, g_decal;
 new g_fwFire, g_fwKill, g_fwBuy;
-new g_cDebug, g_cDefault, g_cAnywhere, g_cNoDefault;
+new g_cDebug, g_cDefault, g_cAnywhere, g_cNoDefault, g_cFree;
 new g_msgWeaponList;
 new bool:g_brain;
 
@@ -206,6 +206,8 @@ public plugin_init()
 	g_cNoDefault = register_cvar("lsw_no_default_modes", "knife grenadewar deagle awp scoutz pistols gungame gungame_team gungame_solo hns kreedz surf soccerjam race deathrun");
 	/* 1: buy anywhere, any time (deathmatch-style modes set it) */
 	g_cAnywhere = register_cvar("lsw_buy_anywhere", "0");
+	/* modes where guns are free and picked any time (Deathmatch's /guns): custom ones too */
+	g_cFree = register_cvar("lsw_free_modes", "csdm csdm_ffa");
 	register_cvar("lsw_version", VERSION, FCVAR_SERVER | FCVAR_SPONLY);
 
 	g_msgWeaponList = get_user_msgid("WeaponList");
@@ -1708,7 +1710,7 @@ stock why_not(id, w, price, reason[], len)
 		return copy(reason, len, "LSW_NOT_HERE");
 	if (g_offerTeam[w] && g_offerTeam[w] != get_user_team(id))
 		return copy(reason, len, "LSW_OTHER_TEAM");
-	if (!get_pcvar_num(g_cAnywhere))
+	if (!get_pcvar_num(g_cAnywhere) && !free_mode())
 	{
 		if (!cs_get_user_buyzone(id))
 			return copy(reason, len, "LSW_NO_BUYZONE");
@@ -1725,7 +1727,7 @@ stock buy(id, w, bool:quiet)
 {
 	if (!(0 <= w < g_n))
 		return 0;
-	new reason[32], price = g_price[w];
+	new reason[32], price = free_mode() ? 0 : g_price[w];
 	if (why_not(id, w, price, reason, charsmax(reason)))
 	{
 		if (!quiet && !is_user_bot(id))
@@ -1775,7 +1777,10 @@ stock show_menu_w(id)
 		if (!g_offer[w] || g_give[w] == GIVE_OFF || (g_offerTeam[w] && g_offerTeam[w] != team))
 			continue;
 		new item[96], info[8];
-		formatex(item, charsmax(item), "%s \y$%d", g_disp[w], g_price[w]);
+		if (free_mode())
+			copy(item, charsmax(item), g_disp[w]);
+		else
+			formatex(item, charsmax(item), "%s \y$%d", g_disp[w], g_price[w]);
 		num_to_str(w, info, charsmax(info));
 		menu_additem(menu, item, info);
 		any++;
@@ -1990,6 +1995,29 @@ public n_buy(plugin, params)
 public n_menu(plugin, params)
 {
 	show_menu_w(get_param(1));
+	return 1;
+}
+
+stock bool:free_mode()
+{
+	new list[256];
+	get_pcvar_string(g_cFree, list, charsmax(list));
+	return in_list(list, g_modeId);
+}
+
+/* Deathmatch's /guns: how many this mode offers the player, and the menu (callfunc, no native) */
+public api_offered_count(id)
+{
+	new team = is_user_connected(id) ? get_user_team(id) : 0, n = 0;
+	for (new w = 0; w < g_n; w++)
+		if (g_offer[w] && g_give[w] != GIVE_OFF && (!g_offerTeam[w] || g_offerTeam[w] == team))
+			n++;
+	return n;
+}
+
+public api_menu(id)
+{
+	show_menu_w(id);
 	return 1;
 }
 

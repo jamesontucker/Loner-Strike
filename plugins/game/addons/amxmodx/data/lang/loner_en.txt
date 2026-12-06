@@ -1576,3 +1576,4 @@ LSW_NO_BUYZONE = You're not in a buy zone.
 LSW_BUYTIME = The buy time is over.
 LSW_NO_MONEY = You don't have enough money.
 LSW_KILLED_BY = %s got you with the %s
+DM_CUSTOM_WEAPONS = \yCustom weapons...

@@ -615,6 +615,15 @@ give_full(id, const weapon[])
 		cs_set_user_bpammo(id, csw, MAXBP[csw])
 }
 
+/* how many custom weapons (gm_customweapons) this mode offers the player (0 without the plugin) */
+custom_weapons(id)
+{
+	if (callfunc_begin("api_offered_count", "gm_customweapons.amxx") != 1)
+		return 0
+	callfunc_push_int(id)
+	return callfunc_end()
+}
+
 public cmd_guns(id)
 {
 	g_Remember[id] = false
@@ -647,6 +656,9 @@ show_primary_menu(id)
 		num_to_str(i, info, charsmax(info))
 		menu_additem(menu, PRIMARY[i][1], info)
 	}
+	// custom weapons (Weapon Studio) this mode offers: their own menu
+	if (custom_weapons(id) > 0)
+		menu_additem(menu, fmt("%L", id, "DM_CUSTOM_WEAPONS"), "C")
 	menu_setprop(menu, MPROP_BACKNAME, fmt("%L", id, "DM_MENU_PREV"))
 	menu_setprop(menu, MPROP_NEXTNAME, fmt("%L", id, "DM_MENU_NEXT"))
 	menu_setprop(menu, MPROP_EXITNAME, fmt("%L", id, "DM_MENU_CLOSE"))
@@ -664,6 +676,18 @@ public primary_handler(id, menu, item)
 	menu_item_getinfo(menu, item, dummy, info, charsmax(info), _, _, dummy)
 	menu_destroy(menu)
 
+	if (info[0] == 'C')
+	{
+		// the pistol and the rest of the loadout, then the custom weapon in the primary's place
+		if (is_user_alive(id))
+			give_loadout(id, -1, g_Secondary[id] >= 0 ? g_Secondary[id] : 0)
+		if (callfunc_begin("api_menu", "gm_customweapons.amxx") == 1)
+		{
+			callfunc_push_int(id)
+			callfunc_end()
+		}
+		return PLUGIN_HANDLED
+	}
 	if (info[0] == 'L' || info[0] == 'A')
 	{
 		g_Remember[id] = info[0] == 'A'
