@@ -351,7 +351,7 @@
       "waveOrderRange": "Waves {{from}}-{{to}}: waves are numbered from 1, and the last can't come before the first.",
       "waveOverlapAfter": "Wave {{from}} and after overlaps the line for wave {{next}}.",
       "waveOverlapOne": "Wave {{from}} overlaps the line for wave {{next}}.",
-      "waveOverlapRange": "Waves {{from}}-{{to}} overlaps the line for wave {{next}}.",
+      "waveOverlapRange": "Waves {{from}}-{{to}} overlap the line for wave {{next}}.",
       "waveWeightAfter": "Wave {{from}} and after: weights go up to 1000.",
       "waveWeightOne": "Wave {{from}}: weights go up to 1000.",
       "waveWeightRange": "Waves {{from}}-{{to}}: weights go up to 1000."

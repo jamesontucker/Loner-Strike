@@ -1816,7 +1816,7 @@ pub fn check_waves(w: &WaveSet, types: &[String]) -> Vec<Problem> {
                 out.push(problem(at, "rows", label(
                         Msg::new("creatures.check.waveOverlapAfter", "Wave {{from}} and after overlaps the line for wave {{next}}."),
                         Msg::new("creatures.check.waveOverlapOne", "Wave {{from}} overlaps the line for wave {{next}}."),
-                        Msg::new("creatures.check.waveOverlapRange", "Waves {{from}}-{{to}} overlaps the line for wave {{next}}."),
+                        Msg::new("creatures.check.waveOverlapRange", "Waves {{from}}-{{to}} overlap the line for wave {{next}}."),
                     )
                     .arg("next", next.from)
                     .en(), true));
