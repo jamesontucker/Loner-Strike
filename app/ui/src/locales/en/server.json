@@ -1204,7 +1204,7 @@
       "markerColorIcon": "The map marker “{{name}}” has a color or icon this app doesn't know.",
       "markerKeyBad": "The map marker “{{name}}”: the key “{{key}}” needs its own name (small letters, digits, _; not a key maps use themselves), a type and a default that fits it.",
       "markerKind": "The map marker “{{name}}” is a point, an area or a path.",
-      "markerMinMax": "The map marker “{{name}}”: at least 0 to 64, at most 1 to 64 and not under the least.",
+      "markerMinMax": "The map marker “{{name}}”: its fewest is 0 to 64, its most is 1 to 64, and the most can't be under the fewest.",
       "markerNeedsId": "The map marker “{{name}}” needs its own id: 1 to 24 small letters, digits or _ (not starting with ls_).",
       "markerNeedsName": "The map marker “{{name}}” needs a name (up to 30 letters) and a description of up to 200 (plain punctuation).",
       "markerSize": "The map marker “{{name}}”: a size or radius is 1 to 16384 units.",

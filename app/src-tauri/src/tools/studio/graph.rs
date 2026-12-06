@@ -562,7 +562,7 @@ pub fn marker_problems(g: &Graph) -> Vec<String> {
             out.push(Msg::new("studio.check.markerKind", "The map marker “{{name}}” is a point, an area or a path.").arg("name", &name).en());
         }
         if m.min > 64 || m.max.is_some_and(|x| x == 0 || x > 64 || x < m.min) {
-            out.push(Msg::new("studio.check.markerMinMax", "The map marker “{{name}}”: at least 0 to 64, at most 1 to 64 and not under the least.").arg("name", &name).en());
+            out.push(Msg::new("studio.check.markerMinMax", "The map marker “{{name}}”: its fewest is 0 to 64, its most is 1 to 64, and the most can't be under the fewest.").arg("name", &name).en());
         }
         if !(m.colour.is_empty() || (m.colour.len() == 7 && m.colour.starts_with('#') && m.colour[1..].chars().all(|c| c.is_ascii_hexdigit()))) || !(m.icon.is_empty() || MARKER_ICONS.contains(&m.icon.as_str())) {
             out.push(Msg::new("studio.check.markerColorIcon", "The map marker “{{name}}” has a color or icon this app doesn't know.").arg("name", &name).en());
