@@ -203,7 +203,7 @@ new g_remap[33];                   /* bits by CSW id: the HUD entry is ours */
 new g_lastW[33], Float:g_lastHitAt[33];
 new Float:g_altNext[33], Float:g_timerNext[33], Float:g_chargeAt[33], bool:g_charging[33], bool:g_chargeGo[33], Float:g_shotMul[33];
 new g_carry[33][MAX_W];             /* carried items, by weapon index */
-new bool:g_useHeld[33], Float:g_useTap[33];
+new bool:g_useHeld[33], Float:g_useTap[33], Float:g_botItemNext[33], Float:g_hurtAt[33];
 new Float:g_heldNext[33], Float:g_hudNext[33];
 new g_abW[33];                     /* the weapon whose behavior last touched this player (kill credit) */
 new g_ctxW = -1;                   /* the weapon whose behaviors are running */
@@ -3183,6 +3183,10 @@ public ham_secondary(ent)
 		return HAM_IGNORED;
 	if (g_bhn[BHI(w, TRG_SECONDARY)] || g_pRemote[w])
 	{
+		/* (a bot's right button is its own habit, not a choice: alt-fire behaviors - a translocator's
+		   teleport - only from players) */
+		if (is_user_bot(id))
+			return HAM_SUPERCEDE;
 		set_pdata_float(ent, m_flNextSecondaryAttack, g_altRate[w], XW);
 		new Float:now = get_gametime();
 		if (now < g_altNext[id])
@@ -3306,6 +3310,8 @@ public ham_killed(victim, killer, gib)
 public ham_takedamage(victim, inflictor, attacker, Float:damage, bits)
 {
 	new Float:d = damage;
+	if (1 <= victim <= MaxClients)
+		g_hurtAt[victim] = get_gametime();
 	if (1 <= attacker <= MaxClients && attacker != victim)
 		d *= lsab_power_now(attacker);
 	if (1 <= victim <= MaxClients && pev_valid(inflictor))
@@ -3510,6 +3516,40 @@ stock bool:use_free(id)
 	return true;
 }
 
+/* a bot uses a carried item when it helps: healing when hurt, armor when it has little, a
+   power-up (damage, speed, invisible, shield) when it's in a fight (hurt in the last 2 s) */
+stock bot_items(id, Float:now)
+{
+	new Float:hp, Float:ar;
+	pev(id, pev_health, hp);
+	pev(id, pev_armorvalue, ar);
+	new bool:fight = now - g_hurtAt[id] < 2.0;
+	for (new w = 0; w < g_n; w++)
+	{
+		if (g_kind[w] != KIND_ITEM || g_carry[id][w] <= 0)
+			continue;
+		new i = BHI(w, TRG_USE);
+		if (!g_bhn[i])
+			i = BHI(w, TRG_PICKUP);
+		new bool:helps = false;
+		for (new k = 0; k < g_bhn[i] && !helps; k++)
+		{
+			switch (g_bh[i][k][LSAB_KIND])
+			{
+				case LSAB_HEAL: helps = hp <= 55.0;
+				case LSAB_ARMOR: helps = ar < 40.0;
+				case LSAB_POWER, LSAB_SPEED, LSAB_INVISIBLE, LSAB_SHIELD, LSAB_JETPACK: helps = fight;
+				case LSAB_AMMO: helps = true;
+			}
+		}
+		if (helps && use_item(id, w))
+		{
+			g_carry[id][w]--;
+			return;
+		}
+	}
+}
+
 /* the HUD line: carried items and running power-ups with their seconds */
 stock show_hud(id)
 {
@@ -3558,6 +3598,11 @@ public server_frame()
 				g_useTap[id] = now;
 		}
 		g_useHeld[id] = (buttons & IN_USE) != 0;
+		if (is_user_bot(id) && now >= g_botItemNext[id])
+		{
+			g_botItemNext[id] = now + 0.5;
+			bot_items(id, now);
+		}
 		if (now >= g_hudNext[id])
 		{
 			g_hudNext[id] = now + 1.0;
