@@ -306,6 +306,8 @@ new g_ReqAct[33], g_ReqFor[33], g_ReqForUser[33], g_ReqArg[33], g_ReqTries[33], 
 // ("drop me a plasma", "buy me a plasma"); CUSTOM_SELF + it: "buy plasma" (for themselves)
 #define CUSTOM_W 100
 #define CUSTOM_SELF 200
+#define TASK_BRING 9461300                  // + bot: bringing a custom weapon bought for a teammate
+new g_BringTo[33], g_BringUser[33], g_BringW[33], Float:g_BringBest[33], Float:g_BringMoved[33], Float:g_BringUntil[33], Float:g_BringGoto[33][3]
 
 // gm_botchat_test 2: how each line was understood, printed on one line (the simulation reads it)
 // the banned-word filter (filter_init)
@@ -2542,6 +2544,9 @@ remember_all(human)
 
 public client_disconnected(id)
 {
+	// (a custom weapon on its way: stops, either end)
+	remove_task(TASK_BRING + id)
+	g_BringTo[id] = 0
 	g_HackerKills[id] = 0
 	g_HackerVoted[id] = false
 	// (the name is needed once more below; the next one in the slot works it out again)
@@ -8566,8 +8571,8 @@ Float:buyfor_custom(id, to, w, Float:extra)
 			continue
 		if (custom_buy(b, w, why))
 		{
-			// (bought: dropped where it stands, at spawn with them in buy time)
-			custom_call2("api_drop_w", b, w)
+			// bought: brought over and dropped at their feet (bring_custom), as a stock gun is
+			bring_custom(b, id, w)
 			g_BuyForRound[id] = g_Round
 			trace_bot(b)
 			trace_add(g_TrDecision, charsmax(g_TrDecision), "bought a custom weapon")
@@ -8586,6 +8591,91 @@ Float:buyfor_custom(id, to, w, Float:extra)
 	}
 	trace_add(g_TrDecision, charsmax(g_TrDecision), "nobody bought it")
 	return 1.0
+}
+
+// A custom weapon bought for a teammate goes over to them: the bot walks there (once freeze time
+// is over), and at arm's length drops it their way. If it gets no nearer for 5 s of walking (or
+// 20 s go by), it can't reach them: it drops it where it stands
+bring_custom(b, to, w)
+{
+	g_BringTo[b] = to
+	g_BringUser[b] = get_user_userid(to)
+	g_BringW[b] = w
+	g_BringBest[b] = 999999.0
+	g_BringMoved[b] = 0.0
+	g_BringUntil[b] = 0.0
+	g_BringGoto[b] = Float:{0.0, 0.0, 0.0}
+	remove_task(TASK_BRING + b)
+	set_task(0.5, "task_bring", TASK_BRING + b, _, _, "b")
+}
+
+stock bring_stop(b)
+{
+	remove_task(TASK_BRING + b)
+	if (g_BringTo[b] && is_user_alive(b))
+		server_cmd("ls_bot %d release", b)
+	g_BringTo[b] = 0
+	return PLUGIN_CONTINUE
+}
+
+public task_bring(tid)
+{
+	new b = tid - TASK_BRING
+	new to = g_BringTo[b], w = g_BringW[b]
+	if (!is_user_alive(b) || !to || !is_user_connected(to) || get_user_userid(to) != g_BringUser[b] || !custom_call2("api_has_w", b, w))
+		return bring_stop(b)
+	// (they got one meanwhile, or died: it keeps it)
+	if (!is_user_alive(to) || custom_call2("api_has_w", to, w))
+		return bring_stop(b)
+	new Float:now = get_gametime(), Float:me[3], Float:at[3]
+	pev(b, pev_origin, me)
+	pev(to, pev_origin, at)
+	new Float:d = get_distance_f(me, at)
+	if (d <= 150.0)
+	{
+		// arm's length: looks at them and drops it their way
+		server_cmd("ls_bot %d lookat %.0f %.0f %.0f 1.0", b, at[0], at[1], at[2] + 40.0)
+		if (callfunc_begin("api_drop_toward", "gm_customweapons.amxx") == 1)
+		{
+			callfunc_push_int(b)
+			callfunc_push_int(w)
+			callfunc_push_int(to)
+			callfunc_end()
+		}
+		trace_add(g_TrDecision, charsmax(g_TrDecision), "brought a custom weapon")
+		if (!g_WasBusy[b] && random_float(0.0, 1.0) < 0.5)
+			answer_soon(b, "drop_give", to, true, 0.2)
+		return bring_stop(b)
+	}
+	// freeze time: nobody walks yet (not counted)
+	if (g_Freeze)
+		return PLUGIN_CONTINUE
+	if (g_BringUntil[b] == 0.0)
+	{
+		g_BringUntil[b] = now + 20.0
+		g_BringMoved[b] = now
+	}
+	if (d < g_BringBest[b] - 24.0)
+	{
+		g_BringBest[b] = d
+		g_BringMoved[b] = now
+	}
+	// can't reach them: dropped where it stands, and they're told
+	if (now - g_BringMoved[b] > 5.0 || now > g_BringUntil[b])
+	{
+		custom_call2("api_drop_w", b, w)
+		trace_add(g_TrDecision, charsmax(g_TrDecision), "couldn't reach: dropped where it stands")
+		if (!g_WasBusy[b])
+			answer_soon(b, "drop_far", to, true, 0.3)
+		return bring_stop(b)
+	}
+	// (where they are now: asked again when they've moved)
+	if (get_distance_f(at, g_BringGoto[b]) > 96.0)
+	{
+		server_cmd("ls_bot %d goto %.0f %.0f %.0f", b, at[0], at[1], at[2])
+		g_BringGoto[b] = at
+	}
+	return PLUGIN_CONTINUE
 }
 
 // "buy plasma", "everyone buy plasma", "Kevin buy plasma": the one asked, or up to 3 teammate

@@ -4294,6 +4294,40 @@ public api_drop_w(id, w)
 	return !has_custom(id, w);
 }
 
+/* `id` drops custom weapon w toward `target` (the weapon box is sent their way, as a stock gun
+   handed to a teammate is: gm_botfun); 1 when it went */
+public api_drop_toward(id, w, target)
+{
+	if (!api_has_w(id, w) || g_kind[w] == KIND_ITEM)
+		return 0;
+	new ent = weapon_ent(id, BASES[g_base[w]][B_ID]);
+	if (!api_drop_w(id, w))
+		return 0;
+	new box = ent && pev_valid(ent) ? pev(ent, pev_owner) : 0;
+	if (box > MaxClients && pev_valid(box) && 1 <= target <= MaxClients && is_user_alive(target))
+	{
+		new cls[16];
+		pev(box, pev_classname, cls, charsmax(cls));
+		if (equal(cls, "weaponbox"))
+		{
+			new Float:from[3], Float:to[3], Float:vel[3];
+			pev(box, pev_origin, from);
+			pev(target, pev_origin, to);
+			new Float:dx = to[0] - from[0], Float:dy = to[1] - from[1];
+			new Float:d = floatsqroot(dx * dx + dy * dy);
+			if (d > 1.0)
+			{
+				new Float:speed = floatclamp(d * 1.1, 120.0, 380.0);
+				vel[0] = dx / d * speed;
+				vel[1] = dy / d * speed;
+				vel[2] = 160.0;
+				set_pev(box, pev_velocity, vel);
+			}
+		}
+	}
+	return 1;
+}
+
 /* `id` buys custom weapon w for itself, as the menu would: 1 bought; else 0 with why in
    `why` (money, zone, time, mode, team or no) */
 public api_buy_w(id, w, why[])
