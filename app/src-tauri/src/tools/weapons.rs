@@ -1,0 +1,1539 @@
+//! Weapon Studio (Tools > Make, beta): custom weapons for gm_customweapons (docs/WEAPONS.md).
+//! The game's weapons.ini edited with real controls, which weapons each mode offers
+//! (<mode>.weapons.ini), the HUD entry each weapon needs (sprites/weapon_lsw_<name>.txt), and
+//! "try it" on the player's running game (`lsw_give`).
+//!
+//! The file is read the way the plugin reads it (`load_weapons` / `set_key` in
+//! plugins/scripting/gm_customweapons.sma): sections are weapons, keys in order, numbers clamped,
+//! comments cut at `;`, `#` or `//`, the base picked from the traits when it's `auto`. Saving
+//! edits the file in place (a changed key keeps its line and comment, a new weapon is a new
+//! section with what differs from the defaults), and community items' marked blocks
+//! (`; >>> from <id>` … `; <<< end <id>`, tools/creaturepack.rs) are kept as they were.
+
+use crate::server::Shared;
+use axum::extract::State;
+use axum::http::{HeaderMap, StatusCode};
+use axum::response::{IntoResponse, Response};
+use axum::routing::{get, post};
+use axum::{Json, Router};
+use serde::{Deserialize, Serialize};
+use serde_json::{json, Value};
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+
+const TOOL: &str = "Weapon Studio";
+pub const FILE_REL: &str = "addons/amxmodx/configs/gamemodes/weapons.ini";
+pub const MODES_DIR: &str = "addons/amxmodx/configs/gamemodes";
+const MAX_FILE: u64 = 1 << 20;
+/// gm_customweapons' MAX_W
+pub const MAX_WEAPONS: usize = 32;
+/// the HUD's command weapon_lsw_<name> must fit the client's 32
+pub const MAX_NAME: usize = 24;
+pub const MAX_DISPLAY: usize = 47;
+const NO_GAME: &str = "Set up the game on this computer first.";
+const INTERNAL: &str = "Something went wrong on Loner-Strike's side.";
+
+pub const CLASSES: [&str; 6] = ["pistol", "smg", "shotgun", "rifle", "sniper", "mg"];
+pub const FIRE_MODES: [&str; 5] = ["semi", "auto", "burst", "pump", "bolt"];
+pub const SPREADS: [&str; 3] = ["laser", "cone", "pattern"];
+pub const PROJECTILES: [&str; 5] = ["none", "bolt", "rocket", "grenade", "plasma"];
+pub const EFFECTS: [&str; 5] = ["none", "tracer", "explode", "fire", "freeze"];
+pub const TEAMS: [&str; 3] = ["any", "t", "ct"];
+/// how a mode hands a weapon out (<mode>.weapons.ini)
+pub const GIVES: [&str; 3] = ["buy", "spawn", "off"];
+/// gm_customweapons' lsw_no_default_modes: modes whose point is one stock weapon offer none
+/// unless their own list says so
+pub const NO_DEFAULT_MODES: &[&str] = &["knife", "grenadewar", "deagle", "awp", "scoutz", "pistols", "gungame", "gungame_team", "gungame_solo", "hns", "kreedz", "surf", "soccerjam", "race", "deathrun"];
+
+/// A stock weapon a custom one stands on. Mirrors BASES in gm_customweapons.sma.
+#[derive(Debug, Clone, Copy, Serialize)]
+pub struct Base {
+    pub name: &'static str,
+    pub class: &'static str,
+    pub mode: &'static str,
+    /// seconds between shots
+    pub rate: f32,
+    pub clip: u32,
+    pub ammo_max: u32,
+    /// 0 primary, 1 secondary
+    pub slot: u8,
+    pub speed: f32,
+    /// the stock buy menu's team (0 both, 1 T, 2 CT)
+    pub team: u8,
+}
+
+pub const BASES: &[Base] = &[
+    Base { name: "ak47", class: "rifle", mode: "auto", rate: 0.0955, clip: 30, ammo_max: 90, slot: 0, speed: 221.0, team: 1 },
+    Base { name: "m4a1", class: "rifle", mode: "auto", rate: 0.0875, clip: 30, ammo_max: 90, slot: 0, speed: 230.0, team: 2 },
+    Base { name: "galil", class: "rifle", mode: "auto", rate: 0.0875, clip: 35, ammo_max: 90, slot: 0, speed: 240.0, team: 1 },
+    Base { name: "famas", class: "rifle", mode: "auto", rate: 0.0825, clip: 25, ammo_max: 90, slot: 0, speed: 240.0, team: 2 },
+    Base { name: "aug", class: "rifle", mode: "auto", rate: 0.0825, clip: 30, ammo_max: 90, slot: 0, speed: 240.0, team: 2 },
+    Base { name: "sg552", class: "rifle", mode: "auto", rate: 0.0825, clip: 30, ammo_max: 90, slot: 0, speed: 235.0, team: 1 },
+    Base { name: "mp5navy", class: "smg", mode: "auto", rate: 0.075, clip: 30, ammo_max: 120, slot: 0, speed: 250.0, team: 0 },
+    Base { name: "p90", class: "smg", mode: "auto", rate: 0.066, clip: 50, ammo_max: 100, slot: 0, speed: 245.0, team: 0 },
+    Base { name: "ump45", class: "smg", mode: "auto", rate: 0.1, clip: 25, ammo_max: 100, slot: 0, speed: 250.0, team: 0 },
+    Base { name: "mac10", class: "smg", mode: "auto", rate: 0.07, clip: 30, ammo_max: 100, slot: 0, speed: 250.0, team: 1 },
+    Base { name: "tmp", class: "smg", mode: "auto", rate: 0.07, clip: 30, ammo_max: 120, slot: 0, speed: 250.0, team: 2 },
+    Base { name: "m249", class: "mg", mode: "auto", rate: 0.1, clip: 100, ammo_max: 200, slot: 0, speed: 220.0, team: 0 },
+    Base { name: "m3", class: "shotgun", mode: "pump", rate: 0.875, clip: 8, ammo_max: 32, slot: 0, speed: 230.0, team: 0 },
+    Base { name: "xm1014", class: "shotgun", mode: "semi", rate: 0.25, clip: 7, ammo_max: 32, slot: 0, speed: 240.0, team: 0 },
+    Base { name: "awp", class: "sniper", mode: "bolt", rate: 1.45, clip: 10, ammo_max: 30, slot: 0, speed: 210.0, team: 0 },
+    Base { name: "scout", class: "sniper", mode: "bolt", rate: 1.25, clip: 10, ammo_max: 90, slot: 0, speed: 260.0, team: 0 },
+    Base { name: "g3sg1", class: "sniper", mode: "semi", rate: 0.25, clip: 20, ammo_max: 90, slot: 0, speed: 210.0, team: 1 },
+    Base { name: "sg550", class: "sniper", mode: "semi", rate: 0.25, clip: 30, ammo_max: 90, slot: 0, speed: 210.0, team: 2 },
+    Base { name: "deagle", class: "pistol", mode: "semi", rate: 0.3, clip: 7, ammo_max: 35, slot: 1, speed: 250.0, team: 0 },
+    Base { name: "usp", class: "pistol", mode: "semi", rate: 0.225, clip: 12, ammo_max: 100, slot: 1, speed: 250.0, team: 0 },
+    Base { name: "glock18", class: "pistol", mode: "semi", rate: 0.2, clip: 20, ammo_max: 120, slot: 1, speed: 250.0, team: 0 },
+    Base { name: "p228", class: "pistol", mode: "semi", rate: 0.2, clip: 13, ammo_max: 52, slot: 1, speed: 250.0, team: 0 },
+    Base { name: "fiveseven", class: "pistol", mode: "semi", rate: 0.2, clip: 20, ammo_max: 100, slot: 1, speed: 250.0, team: 2 },
+    Base { name: "elite", class: "pistol", mode: "semi", rate: 0.12, clip: 30, ammo_max: 120, slot: 1, speed: 250.0, team: 1 },
+];
+
+pub fn base(name: &str) -> Option<&'static Base> {
+    let n = name.trim().to_ascii_lowercase();
+    let n = n.strip_prefix("weapon_").unwrap_or(&n);
+    BASES.iter().find(|b| b.name == n)
+}
+
+/// One custom weapon, as the game would use it. Field names are the file's keys (`name` is the
+/// section; the file's `name =` is `display`).
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(default)]
+pub struct Weapon {
+    pub name: String,
+    pub display: String,
+    /// "auto" or a stock weapon
+    pub base: String,
+    pub class: String,
+    pub model_v: String,
+    pub model_p: String,
+    pub model_w: String,
+    /// one or two sounds under sound/, space between
+    pub snd_fire: String,
+    pub snd_reload: String,
+    pub damage: f32,
+    pub headshot: f32,
+    pub range_mod: f32,
+    pub range: f32,
+    pub clip: f32,
+    pub reserve: f32,
+    pub rate: f32,
+    pub reload: f32,
+    pub recoil: f32,
+    pub spread: String,
+    pub spread_deg: f32,
+    pub pellets: f32,
+    /// "yaw pitch, yaw pitch, ..." in degrees
+    pub pattern: String,
+    pub fire_mode: String,
+    pub burst: f32,
+    pub projectile: String,
+    pub proj_speed: f32,
+    pub proj_gravity: f32,
+    pub proj_model: String,
+    pub effect: String,
+    pub effect_radius: f32,
+    pub effect_damage: f32,
+    /// the holder's walk speed (0 = the base's)
+    pub speed: f32,
+    pub zoom: f32,
+    pub cost: f32,
+    pub ammo_cost: f32,
+    pub team: String,
+    /// mode ids, space between ("" = every mode that takes custom weapons)
+    pub modes: String,
+    /// the HUD sprite (sprites/....spr; "" = the base's own icon)
+    pub hud: String,
+}
+
+impl Default for Weapon {
+    fn default() -> Self {
+        defaults("")
+    }
+}
+
+/// The plugin's defaults (gm_customweapons.sma `defaults`).
+pub fn defaults(name: &str) -> Weapon {
+    Weapon {
+        name: name.into(),
+        display: name.into(),
+        base: "auto".into(),
+        class: "rifle".into(),
+        model_v: String::new(),
+        model_p: String::new(),
+        model_w: String::new(),
+        snd_fire: String::new(),
+        snd_reload: String::new(),
+        damage: 30.0,
+        headshot: 4.0,
+        range_mod: 0.97,
+        range: 8192.0,
+        clip: 30.0,
+        reserve: 90.0,
+        rate: 0.1,
+        reload: 2.5,
+        recoil: 1.0,
+        spread: "cone".into(),
+        spread_deg: 1.5,
+        pellets: 1.0,
+        pattern: String::new(),
+        fire_mode: "auto".into(),
+        burst: 3.0,
+        projectile: "none".into(),
+        proj_speed: 2000.0,
+        proj_gravity: 0.0,
+        proj_model: String::new(),
+        effect: "none".into(),
+        effect_radius: 0.0,
+        effect_damage: 0.0,
+        speed: 0.0,
+        zoom: 0.0,
+        cost: 2500.0,
+        ammo_cost: 60.0,
+        team: "any".into(),
+        modes: String::new(),
+        hud: String::new(),
+    }
+}
+
+/// The keys a weapon is written with, in the order a new section lists them.
+pub const KEYS: &[&str] = &[
+    "name", "base", "class", "model_v", "model_p", "model_w", "snd_fire", "snd_reload", "damage", "headshot", "range_mod", "range", "clip", "reserve",
+    "rate", "reload", "recoil", "spread", "spread_deg", "pellets", "pattern", "fire_mode", "burst", "projectile", "proj_speed", "proj_gravity",
+    "proj_model", "effect", "effect_radius", "effect_damage", "speed", "zoom", "cost", "ammo_cost", "team", "modes", "hud",
+];
+
+/// Numbers, the range the plugin keeps them in, and whether it reads a whole number.
+pub const RANGES: &[(&str, f32, f32, bool)] = &[
+    ("damage", 0.0, 1000.0, false),
+    ("headshot", 1.0, 10.0, false),
+    ("range_mod", 0.5, 1.0, false),
+    ("range", 64.0, 8192.0, false),
+    ("clip", 1.0, 250.0, true),
+    ("reserve", 0.0, 250.0, true),
+    ("rate", 0.03, 5.0, false),
+    ("reload", 0.2, 10.0, false),
+    ("recoil", 0.0, 5.0, false),
+    ("spread_deg", 0.0, 45.0, false),
+    ("pellets", 1.0, 20.0, true),
+    ("burst", 2.0, 10.0, true),
+    ("proj_speed", 100.0, 6000.0, false),
+    ("proj_gravity", 0.0, 2.0, false),
+    ("effect_radius", 0.0, 1000.0, false),
+    ("effect_damage", 0.0, 1000.0, false),
+    ("speed", 0.0, 400.0, false),
+    ("zoom", 0.0, 2.0, true),
+    ("cost", 0.0, 16000.0, true),
+    ("ammo_cost", 0.0, 16000.0, true),
+];
+
+fn range_of(key: &str) -> Option<(f32, f32, bool)> {
+    RANGES.iter().find(|r| r.0 == key).map(|r| (r.1, r.2, r.3))
+}
+
+/// The words a choice key takes.
+fn choices(key: &str) -> Option<&'static [&'static str]> {
+    Some(match key {
+        "class" => &CLASSES,
+        "fire_mode" => &FIRE_MODES,
+        "spread" => &SPREADS,
+        "projectile" => &PROJECTILES,
+        "effect" => &EFFECTS,
+        "team" => &TEAMS,
+        _ => return None,
+    })
+}
+
+/// atof as the plugin's str_to_float reads it: a leading number, else 0.
+fn atof(s: &str) -> f32 {
+    let t = s.trim();
+    let mut end = 0;
+    let b = t.as_bytes();
+    let mut seen_dot = false;
+    for (i, c) in b.iter().enumerate() {
+        if c.is_ascii_digit() || (i == 0 && (*c == b'-' || *c == b'+')) || (*c == b'.' && !seen_dot) {
+            if *c == b'.' {
+                seen_dot = true;
+            }
+            end = i + 1;
+        } else {
+            break;
+        }
+    }
+    t[..end].parse().unwrap_or(0.0)
+}
+
+pub fn fmt_num(v: f32) -> String {
+    super::creatures::fmt_num(v)
+}
+
+impl Weapon {
+    /// A key's value as the file writes it.
+    pub fn get(&self, key: &str) -> String {
+        let n = |v: f32| fmt_num(v);
+        match key {
+            "name" => self.display.clone(),
+            "base" => self.base.clone(),
+            "class" => self.class.clone(),
+            "model_v" => self.model_v.clone(),
+            "model_p" => self.model_p.clone(),
+            "model_w" => self.model_w.clone(),
+            "snd_fire" => self.snd_fire.clone(),
+            "snd_reload" => self.snd_reload.clone(),
+            "damage" => n(self.damage),
+            "headshot" => n(self.headshot),
+            "range_mod" => n(self.range_mod),
+            "range" => n(self.range),
+            "clip" => n(self.clip),
+            "reserve" => n(self.reserve),
+            "rate" => n(self.rate),
+            "reload" => n(self.reload),
+            "recoil" => n(self.recoil),
+            "spread" => self.spread.clone(),
+            "spread_deg" => n(self.spread_deg),
+            "pellets" => n(self.pellets),
+            "pattern" => self.pattern.clone(),
+            "fire_mode" => self.fire_mode.clone(),
+            "burst" => n(self.burst),
+            "projectile" => self.projectile.clone(),
+            "proj_speed" => n(self.proj_speed),
+            "proj_gravity" => n(self.proj_gravity),
+            "proj_model" => self.proj_model.clone(),
+            "effect" => self.effect.clone(),
+            "effect_radius" => n(self.effect_radius),
+            "effect_damage" => n(self.effect_damage),
+            "speed" => n(self.speed),
+            "zoom" => n(self.zoom),
+            "cost" => n(self.cost),
+            "ammo_cost" => n(self.ammo_cost),
+            "team" => self.team.clone(),
+            "modes" => self.modes.clone(),
+            "hud" => self.hud.clone(),
+            _ => String::new(),
+        }
+    }
+
+    fn num_mut(&mut self, key: &str) -> Option<&mut f32> {
+        Some(match key {
+            "damage" => &mut self.damage,
+            "headshot" => &mut self.headshot,
+            "range_mod" => &mut self.range_mod,
+            "range" => &mut self.range,
+            "clip" => &mut self.clip,
+            "reserve" => &mut self.reserve,
+            "rate" => &mut self.rate,
+            "reload" => &mut self.reload,
+            "recoil" => &mut self.recoil,
+            "spread_deg" => &mut self.spread_deg,
+            "pellets" => &mut self.pellets,
+            "burst" => &mut self.burst,
+            "proj_speed" => &mut self.proj_speed,
+            "proj_gravity" => &mut self.proj_gravity,
+            "effect_radius" => &mut self.effect_radius,
+            "effect_damage" => &mut self.effect_damage,
+            "speed" => &mut self.speed,
+            "zoom" => &mut self.zoom,
+            "cost" => &mut self.cost,
+            "ammo_cost" => &mut self.ammo_cost,
+            _ => return None,
+        })
+    }
+
+    /// Sets a key the way the plugin's set_key does (clamped, a choice it doesn't know keeps
+    /// what was there).
+    pub fn set(&mut self, key: &str, value: &str) {
+        let k = canonical(key);
+        let v = value.trim();
+        if let Some((lo, hi, int)) = range_of(k) {
+            let mut x = atof(v);
+            if int {
+                x = x.trunc();
+            }
+            if let Some(f) = self.num_mut(k) {
+                *f = x.clamp(lo, hi);
+            }
+            return;
+        }
+        if let Some(words) = choices(k) {
+            if let Some(w) = words.iter().find(|w| w.eq_ignore_ascii_case(v)) {
+                let w = w.to_string();
+                match k {
+                    "class" => self.class = w,
+                    "fire_mode" => self.fire_mode = w,
+                    "spread" => self.spread = w,
+                    "projectile" => self.projectile = w,
+                    "effect" => self.effect = w,
+                    "team" => self.team = w,
+                    _ => {}
+                }
+            } else if k == "team" {
+                self.team = "any".into();
+            }
+            return;
+        }
+        let v = v.to_string();
+        match k {
+            "name" => self.display = v,
+            "base" => self.base = v,
+            "model_v" => self.model_v = v,
+            "model_p" => self.model_p = v,
+            "model_w" => self.model_w = v,
+            "snd_fire" => self.snd_fire = v,
+            "snd_reload" => self.snd_reload = v,
+            "pattern" => self.pattern = v,
+            "proj_model" => self.proj_model = v,
+            "modes" => self.modes = v,
+            "hud" => self.hud = v,
+            _ => {}
+        }
+    }
+
+    /// As the game would hold it after reading these values back.
+    pub fn settled(&self) -> Weapon {
+        let mut w = defaults(&self.name);
+        for k in KEYS {
+            w.set(k, &self.get(k));
+        }
+        w
+    }
+
+    /// The pattern's offsets (yaw, pitch) as the plugin reads them (12 at most).
+    pub fn pattern_points(&self) -> Vec<(f32, f32)> {
+        self.pattern
+            .split(',')
+            .filter_map(|p| {
+                let mut it = p.split_whitespace();
+                let y = it.next()?;
+                let pi = it.next().unwrap_or("0");
+                Some((atof(y).clamp(-45.0, 45.0), atof(pi).clamp(-45.0, 45.0)))
+            })
+            .take(12)
+            .collect()
+    }
+
+    /// Bullets per shot, as the plugin fires them.
+    pub fn pellets_fired(&self) -> u32 {
+        if self.spread == "pattern" {
+            self.pattern_points().len().max(1) as u32
+        } else {
+            self.pellets as u32
+        }
+    }
+}
+
+fn canonical(key: &str) -> &str {
+    match key {
+        "display" => "name",
+        _ => key,
+    }
+}
+
+/// The base a weapon stands on and why: the one written, or the stock weapon of its class and
+/// fire mode whose time between shots is closest (gm_customweapons.sma `pick_base`; the two
+/// must agree, tests below hold them to the same table).
+pub fn pick_base(w: &Weapon) -> (&'static Base, bool) {
+    if let Some(b) = base(&w.base) {
+        return (b, false);
+    }
+    let mode = if w.fire_mode == "burst" { "auto" } else { w.fire_mode.as_str() };
+    let mut best: Option<(&'static Base, f32)> = None;
+    for b in BASES.iter().filter(|b| b.name != "elite") {
+        let mut score = (b.rate - w.rate).abs() / w.rate.max(0.05);
+        if b.class != w.class {
+            score += 10.0;
+        }
+        if mode != b.mode && !(mode == "semi" && b.mode == "auto" && w.class != "pistol") {
+            score += 3.0;
+        }
+        if w.team == "t" && ["m4a1", "famas", "aug"].contains(&b.name) {
+            score += 0.5;
+        }
+        if w.team == "ct" && ["ak47", "galil", "sg552"].contains(&b.name) {
+            score += 0.5;
+        }
+        // (the first of equal scores, as the plugin's strict "<")
+        if best.map(|(_, s)| score < s).unwrap_or(true) {
+            best = Some((b, score));
+        }
+    }
+    (best.map(|(b, _)| b).unwrap_or(&BASES[0]), true)
+}
+
+/// What the player would see: damage per second at the muzzle, a one-line summary.
+pub fn summary(w: &Weapon) -> String {
+    let (b, auto) = pick_base(w);
+    let pellets = w.pellets_fired();
+    let dps = w.damage * pellets as f32 / w.rate.max(0.03);
+    let spread = match w.spread.as_str() {
+        "laser" => "dead accurate".to_string(),
+        "pattern" => format!("a {pellets}-pellet pattern"),
+        _ if pellets > 1 => format!("{pellets} pellets in a {}° cone", fmt_num(w.spread_deg)),
+        _ => format!("a {}° cone", fmt_num(w.spread_deg)),
+    };
+    let shot = if w.projectile != "none" { format!("{} projectiles at {} u/s", w.projectile, fmt_num(w.proj_speed)) } else { spread };
+    format!(
+        "{} {}, {} damage, {} rounds a minute ({} damage a second), {}/{} rounds, {}. Stands on the {}{}.",
+        w.fire_mode,
+        w.class,
+        fmt_num(w.damage),
+        fmt_num((60.0 / w.rate.max(0.03)).round()),
+        fmt_num(dps.round()),
+        fmt_num(w.clip),
+        fmt_num(w.reserve),
+        shot,
+        b.name,
+        if auto { " (picked from its traits)" } else { "" }
+    )
+}
+
+// ---- the file ----------------------------------------------------------------------------------
+
+#[derive(Debug, Clone, PartialEq)]
+enum Line {
+    Other,
+    Section(String),
+    /// key, value, where the value sits (start, end before the comment)
+    Key { key: String, value: String, at: (usize, usize) },
+}
+
+fn comment_at(line: &str) -> usize {
+    let b = line.as_bytes();
+    for i in 0..b.len() {
+        if b[i] == b';' || b[i] == b'#' || (b[i] == b'/' && b.get(i + 1) == Some(&b'/')) {
+            return i;
+        }
+    }
+    b.len()
+}
+
+fn classify(raw: &str) -> Line {
+    let line = raw.trim_end_matches(['\r', '\n']);
+    let c = comment_at(line);
+    let body = &line[..c];
+    let t = body.trim_matches([' ', '\t']);
+    if t.is_empty() {
+        return Line::Other;
+    }
+    if let Some(rest) = t.strip_prefix('[') {
+        let name = rest.split(']').next().unwrap_or("");
+        return Line::Section(name.trim().to_ascii_lowercase());
+    }
+    let Some(eq) = body.find('=') else { return Line::Other };
+    let key = body[..eq].trim_matches([' ', '\t']).to_ascii_lowercase();
+    let after = &body[eq + 1..];
+    let lead = after.len() - after.trim_start_matches([' ', '\t']).len();
+    let value = after.trim_matches([' ', '\t']).to_string();
+    let start = eq + 1 + lead;
+    Line::Key { key, value: value.clone(), at: (start, start + value.len()) }
+}
+
+fn lines_of(text: &str) -> (Vec<String>, bool, bool) {
+    let crlf = text.contains("\r\n");
+    let final_nl = text.is_empty() || text.ends_with('\n');
+    let body = text.strip_suffix('\n').unwrap_or(text);
+    let lines = if text.is_empty() { vec![] } else { body.split('\n').map(|l| l.strip_suffix('\r').unwrap_or(l).to_string()).collect() };
+    (lines, crlf, final_nl)
+}
+
+fn join_lines(lines: &[String], crlf: bool, final_nl: bool) -> String {
+    let nl = if crlf { "\r\n" } else { "\n" };
+    let mut s = lines.join(nl);
+    if final_nl && !lines.is_empty() {
+        s.push_str(nl);
+    }
+    s
+}
+
+/// A weapon section name the plugin takes.
+pub fn valid_name(n: &str) -> bool {
+    !n.is_empty() && n.len() <= MAX_NAME && n.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'_')
+}
+
+/// The weapons the plugin would have from this text, in order (32 at most; a repeated section
+/// adds to the first).
+pub fn parse(text: &str) -> Vec<Weapon> {
+    let mut out: Vec<Weapon> = Vec::new();
+    let mut cur: Option<usize> = None;
+    for raw in text.lines() {
+        match classify(raw) {
+            Line::Section(name) => {
+                cur = None;
+                if !valid_name(&name) {
+                    continue;
+                }
+                if let Some(i) = out.iter().position(|w| w.name == name) {
+                    cur = Some(i);
+                } else if out.len() < MAX_WEAPONS {
+                    out.push(defaults(&name));
+                    cur = Some(out.len() - 1);
+                }
+            }
+            Line::Key { key, value, .. } => {
+                if let Some(i) = cur {
+                    out[i].set(&key, &value);
+                }
+            }
+            Line::Other => {}
+        }
+    }
+    out
+}
+
+/// The text with these weapons (and only these) in the player's part: changed keys edited in
+/// place, new weapons appended with what differs from the defaults, gone ones removed.
+pub fn write(old: &str, list: &[Weapon]) -> String {
+    let (mut lines, crlf, final_nl) = lines_of(old);
+    let had = parse(old);
+    // sections in the file: (name, header, end)
+    let sections = |lines: &[String]| -> Vec<(String, usize, usize)> {
+        let mut out: Vec<(String, usize, usize)> = Vec::new();
+        for (i, l) in lines.iter().enumerate() {
+            if let Line::Section(n) = classify(l) {
+                if let Some(last) = out.last_mut() {
+                    last.2 = i;
+                }
+                out.push((n, i, lines.len()));
+            }
+        }
+        out
+    };
+    // gone weapons: their sections out (from the end, so the indexes hold)
+    for (name, from, to) in sections(&lines).into_iter().rev() {
+        if valid_name(&name) && !list.iter().any(|w| w.name == name) {
+            // keep comment lines right before the next section with it
+            let mut end = to;
+            while end > from + 1 && lines[end - 1].trim().is_empty() {
+                end -= 1;
+            }
+            lines.drain(from..end.max(from + 1));
+            if from < lines.len() && from > 0 && lines[from].trim().is_empty() && lines[from - 1].trim().is_empty() {
+                lines.remove(from);
+            }
+        }
+    }
+    for w in list {
+        let w = w.settled();
+        let old_w = had.iter().find(|x| x.name == w.name);
+        let found = sections(&lines).into_iter().find(|s| s.0 == w.name);
+        match found {
+            Some(_) => {
+                let was = old_w.cloned().unwrap_or_else(|| defaults(&w.name));
+                for k in KEYS {
+                    let now = w.get(k);
+                    if now == was.get(k) {
+                        continue;
+                    }
+                    // (bounds again each key: an added line moves the section's end)
+                    let Some((_, from, to)) = sections(&lines).into_iter().find(|s| s.0 == w.name) else { break };
+                    let mut at_line: Option<usize> = None;
+                    let mut last_key = from;
+                    for (i, line) in lines.iter().enumerate().take(to).skip(from + 1) {
+                        if let Line::Key { key, .. } = classify(line) {
+                            if canonical(&key) == *k {
+                                at_line = Some(i);
+                            }
+                            last_key = i;
+                        }
+                    }
+                    match at_line {
+                        Some(i) => {
+                            if let Line::Key { at, .. } = classify(&lines[i]) {
+                                let l = &lines[i];
+                                lines[i] = format!("{}{}{}", &l[..at.0], now, &l[at.1..]);
+                            }
+                        }
+                        None => {
+                            let pad = 12usize.saturating_sub(k.len());
+                            lines.insert(last_key + 1, format!("{k}{} = {now}", " ".repeat(pad)));
+                        }
+                    }
+                }
+            }
+            None => {
+                if lines.last().map(|l| !l.trim().is_empty()).unwrap_or(false) {
+                    lines.push(String::new());
+                }
+                lines.push(format!("[{}]", w.name));
+                let d = defaults(&w.name);
+                for k in KEYS {
+                    let v = w.get(k);
+                    // name, base and class always: the section reads on its own
+                    if v != d.get(k) || ["name", "base", "class"].contains(k) {
+                        let pad = 12usize.saturating_sub(k.len());
+                        lines.push(format!("{k}{} = {v}", " ".repeat(pad)));
+                    }
+                }
+            }
+        }
+    }
+    join_lines(&lines, crlf, final_nl || !lines.is_empty())
+}
+
+const HEAD: &str = "; weapons.ini: custom weapons for gm_customweapons (docs/WEAPONS.md). Made in Tools > Weapon Studio; edit freely.\n; Each [section] is a weapon: a stock weapon (base) dressed up with its own models, sounds, damage, ammo and timing.\n";
+
+// ---- checking ----------------------------------------------------------------------------------
+
+#[derive(Debug, Clone, Serialize, PartialEq)]
+pub struct Problem {
+    /// the weapon ("" = the whole list)
+    pub at: String,
+    /// the key it's about ("" = the weapon)
+    pub field: String,
+    pub text: String,
+    pub error: bool,
+}
+
+fn problem(at: &str, field: &str, text: impl Into<String>, error: bool) -> Problem {
+    Problem { at: at.into(), field: field.into(), text: text.into(), error }
+}
+
+pub fn name_problem(n: &str) -> Option<String> {
+    if n.is_empty() {
+        return Some("Give it a name.".into());
+    }
+    if n.len() > MAX_NAME {
+        return Some(format!("Keep the name to {MAX_NAME} characters (the HUD's weapon_lsw_ name has to fit)."));
+    }
+    if !n.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'_') {
+        return Some("Use small letters, digits and _ only (commands and plugins name it).".into());
+    }
+    if base(n).is_some() {
+        return Some("That's a stock weapon's name: pick another.".into());
+    }
+    None
+}
+
+fn file_ok(p: &str, dir: &str, ext: &str) -> bool {
+    let parts: Vec<&str> = p.split('/').collect();
+    (2..=5).contains(&parts.len())
+        && parts[0].eq_ignore_ascii_case(dir)
+        && parts.iter().all(|x| crate::content::safe_part(x) && !x.contains(' '))
+        && p.to_ascii_lowercase().ends_with(ext)
+        && p.len() < 96
+}
+
+/// What's wrong with these weapons, before anything is written. Errors stop a save; notes don't.
+pub fn check(list: &[Weapon]) -> Vec<Problem> {
+    let mut out = Vec::new();
+    if list.len() > MAX_WEAPONS {
+        out.push(problem("", "", format!("The game takes {MAX_WEAPONS} custom weapons: remove some."), true));
+    }
+    for (i, w) in list.iter().enumerate() {
+        let at = w.name.as_str();
+        if let Some(t) = name_problem(&w.name) {
+            out.push(problem(at, "name", t, true));
+        }
+        if list[..i].iter().any(|x| x.name == w.name) {
+            out.push(problem(at, "name", "Two weapons have this name.", true));
+        }
+        if w.display.trim().is_empty() {
+            out.push(problem(at, "display", "Give it a name players see.", true));
+        } else if w.display.len() > MAX_DISPLAY {
+            out.push(problem(at, "display", format!("Keep the shown name to {MAX_DISPLAY} characters."), true));
+        } else if w.display.contains(['"', ';', '%']) {
+            out.push(problem(at, "display", "The shown name can't have \" ; or %.", true));
+        }
+        if w.base != "auto" && base(&w.base).is_none() {
+            out.push(problem(at, "base", format!("{} isn't a stock weapon.", w.base), true));
+        }
+        for (k, v) in [("model_v", &w.model_v), ("model_p", &w.model_p), ("model_w", &w.model_w), ("proj_model", &w.proj_model)] {
+            if !v.is_empty() && !file_ok(v, "models", ".mdl") && !(k == "proj_model" && file_ok(v, "sprites", ".spr")) {
+                out.push(problem(at, k, "A model is a file under models/ ending in .mdl (plain names, no spaces).", true));
+            }
+        }
+        if !w.hud.is_empty() && !file_ok(&w.hud, "sprites", ".spr") {
+            out.push(problem(at, "hud", "The HUD picture is a sprite under sprites/ ending in .spr.", true));
+        }
+        for (k, v) in [("snd_fire", &w.snd_fire), ("snd_reload", &w.snd_reload)] {
+            let n = v.split_whitespace().count();
+            if (k == "snd_fire" && n > 2) || (k == "snd_reload" && n > 1) {
+                out.push(problem(at, k, if k == "snd_fire" { "Up to two fire sounds." } else { "One reload sound." }, true));
+            }
+            if v.split_whitespace().any(|s| !super::creatures::safe_sound(s)) {
+                out.push(problem(at, k, "A sound is a .wav under sound/ (written without sound/).", true));
+            }
+        }
+        for (k, lo, hi, _) in RANGES {
+            let v = w.get(k);
+            let x: f32 = v.parse().unwrap_or(f32::NAN);
+            if !x.is_finite() {
+                out.push(problem(at, k, "Type a number.", true));
+            } else if x < *lo || x > *hi {
+                out.push(problem(at, k, format!("The game keeps this between {} and {}.", fmt_num(*lo), fmt_num(*hi)), false));
+            }
+        }
+        for k in ["class", "fire_mode", "spread", "projectile", "effect", "team"] {
+            let v = w.get(k);
+            if !choices(k).unwrap().contains(&v.as_str()) {
+                out.push(problem(at, k, format!("{v} isn't one the game knows."), true));
+            }
+        }
+        let (b, _) = pick_base(w);
+        if w.class == "shotgun" && b.class == "shotgun" && w.clip > b.clip as f32 {
+            out.push(problem(at, "clip", format!("A shotgun loads shell by shell up to its base's tube: {} holds {}.", b.name, b.clip), false));
+        }
+        if w.spread == "pattern" && w.pattern_points().is_empty() {
+            out.push(problem(at, "pattern", "A pattern needs at least one point (\"yaw pitch\", in degrees).", true));
+        }
+        if w.effect == "explode" && w.effect_radius < 32.0 {
+            out.push(problem(at, "effect_radius", "An explosion needs a radius (32 or more).", false));
+        }
+        if w.fire_mode == "auto" && w.rate >= 0.6 {
+            out.push(problem(at, "rate", "That's slow for an automatic: semi or bolt may suit it.", false));
+        }
+        // the base's own timing far off: the brief mismatch players may notice
+        if (w.rate / b.rate > 3.0 || b.rate / w.rate > 3.0) && w.fire_mode != "burst" {
+            out.push(problem(at, "rate", format!("Far from its base's pace ({}: {} s): players see the shot a moment late online. Set a base closer to it to keep that small.", b.name, fmt_num(b.rate)), false));
+        }
+        if w.modes.split([' ', ',']).filter(|m| !m.is_empty()).any(|m| !mode_ok(m)) {
+            out.push(problem(at, "modes", "Mode ids are small letters, digits and _, space between.", true));
+        }
+    }
+    out
+}
+
+// ---- the HUD entry ------------------------------------------------------------------------------
+
+/// sprites/weapon_lsw_<name>.txt: the base's own entry, with the custom sprite (one frame, the
+/// whole picture) for the weapon list when there is one.
+pub fn hud_txt(w: &Weapon, stock: Option<&str>) -> String {
+    let (b, _) = pick_base(w);
+    let mut lines: Vec<String> = match stock {
+        Some(t) => t.lines().map(str::to_string).filter(|l| !l.trim().is_empty()).collect(),
+        None => vec![
+            "6".into(),
+            "weapon\t\t\t640 640hud1\t0\t0\t170\t45".into(),
+            "weapon_s\t\t640 640hud4\t0\t0\t170\t45".into(),
+            "ammo\t\t\t640 640hud7\t0\t72\t24\t24".into(),
+            "crosshair\t\t640 crosshairs\t24\t0\t24\t24".into(),
+            "autoaim\t\t\t640 crosshairs\t0\t72\t24\t24".into(),
+            "zoom\t\t\t640 sniper_scope\t0\t0\t256\t256".into(),
+        ],
+    };
+    if !w.hud.is_empty() {
+        let sheet = w.hud.trim_start_matches("sprites/").trim_end_matches(".spr");
+        for l in lines.iter_mut() {
+            let mut it = l.split_whitespace();
+            let (Some(kind), Some(res)) = (it.next(), it.next()) else { continue };
+            if kind == "weapon" || kind == "weapon_s" {
+                let (wd, ht) = if res == "320" { (80, 20) } else { (170, 45) };
+                *l = format!("{kind}\t\t\t{res} {sheet}\t0\t0\t{wd}\t{ht}");
+            }
+        }
+    }
+    let n = lines.iter().skip(1).count();
+    if lines.first().map(|l| l.trim().parse::<usize>().is_ok()).unwrap_or(false) {
+        lines[0] = n.to_string();
+    }
+    let _ = b;
+    format!("{}\n", lines.join("\n"))
+}
+
+// ---- modes: <mode>.weapons.ini ------------------------------------------------------------------
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct Offer {
+    pub weapon: String,
+    /// null = the weapon's own cost
+    pub price: Option<u32>,
+    /// null = the weapon's own team
+    pub team: Option<String>,
+    /// buy, spawn or off
+    pub give: String,
+}
+
+pub fn parse_offers(text: &str) -> Vec<Offer> {
+    let mut out: Vec<Offer> = Vec::new();
+    for raw in text.lines() {
+        let l = &raw[..comment_at(raw)];
+        let f: Vec<&str> = l.split_whitespace().collect();
+        let Some(name) = f.first() else { continue };
+        let name = name.to_ascii_lowercase();
+        let name = name.strip_prefix("lsw:").unwrap_or(&name).to_string();
+        if !valid_name(&name) {
+            continue;
+        }
+        let price = f.get(1).filter(|p| **p != "-").map(|p| (atof(p).max(0.0) as u32).min(16000));
+        let team = f.get(2).filter(|t| **t != "-").map(|t| t.to_ascii_lowercase()).map(|t| if TEAMS.contains(&t.as_str()) { t } else { "any".into() });
+        let give = f.get(3).map(|g| g.to_ascii_lowercase()).filter(|g| GIVES.contains(&g.as_str())).unwrap_or_else(|| "buy".into());
+        let o = Offer { weapon: name, price, team, give };
+        match out.iter_mut().find(|x| x.weapon == o.weapon) {
+            Some(x) => *x = o,
+            None => out.push(o),
+        }
+    }
+    out
+}
+
+pub fn write_offers(mode: &str, offers: &[Offer]) -> String {
+    let mut s = format!("; {mode}.weapons.ini: the custom weapons this mode offers (Tools > Weapon Studio > Modes).\n; weapon  price  team (any t ct)  give (buy spawn off); - keeps the weapon's own\n");
+    for o in offers {
+        s.push_str(&format!(
+            "{} {} {} {}\n",
+            o.weapon,
+            o.price.map(|p| p.to_string()).unwrap_or_else(|| "-".into()),
+            o.team.clone().unwrap_or_else(|| "-".into()),
+            o.give
+        ));
+    }
+    s
+}
+
+pub fn mode_ok(m: &str) -> bool {
+    !m.is_empty() && m.len() <= 31 && m.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'_')
+}
+
+/// What a mode offers without its own list (gm_customweapons `load_offer`).
+pub fn default_offer(mode: &str, list: &[Weapon]) -> Vec<Offer> {
+    if NO_DEFAULT_MODES.contains(&mode) {
+        return vec![];
+    }
+    list.iter()
+        .filter(|w| w.modes.trim().is_empty() || w.modes.split([' ', ',']).any(|m| m == mode))
+        .map(|w| Offer { weapon: w.name.clone(), price: None, team: None, give: "buy".into() })
+        .collect()
+}
+
+// ---- the files on disk --------------------------------------------------------------------------
+
+#[derive(Clone)]
+pub struct Files {
+    pub hl: PathBuf,
+    pub game: String,
+    pub dir: PathBuf,
+    pub label: String,
+}
+
+impl Files {
+    pub fn ini(&self) -> PathBuf {
+        self.dir.join(FILE_REL)
+    }
+    pub fn offers(&self, mode: &str) -> PathBuf {
+        self.dir.join(MODES_DIR).join(format!("{mode}.weapons.ini"))
+    }
+    pub fn hud(&self, name: &str) -> PathBuf {
+        self.dir.join("sprites").join(format!("weapon_lsw_{name}.txt"))
+    }
+}
+
+pub fn read_text(p: &Path) -> Result<Option<String>, String> {
+    match std::fs::metadata(p) {
+        Err(_) => Ok(None),
+        Ok(m) if m.len() > MAX_FILE => Err("That file is too big to be a settings file.".into()),
+        Ok(_) => crate::sys::read_latin1(p).map(Some).map_err(|e| format!("Couldn't read {}: {e}", p.display())),
+    }
+}
+
+fn put(path: &Path, text: &str, reason: &str) -> Result<(), String> {
+    let file = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+    crate::safety::before(TOOL, reason, path);
+    if let Some(d) = path.parent() {
+        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't save {file}: {e}"))?;
+    }
+    crate::sys::make_writable(path);
+    crate::sys::write_latin1_atomic(path, text).map_err(|e| match e.kind() {
+        std::io::ErrorKind::PermissionDenied => format!("Loner-Strike isn't allowed to change {file}."),
+        _ => format!("Couldn't save {file}: {e}"),
+    })
+}
+
+/// The game's stock HUD entry for a base (cstrike/sprites/weapon_<base>.txt), if it has one.
+fn stock_hud(f: &Files, base: &str) -> Option<String> {
+    for folder in [f.game.as_str(), "cstrike", "valve"] {
+        let p = f.hl.join(folder).join("sprites").join(format!("weapon_{base}.txt"));
+        if let Ok(Some(t)) = read_text(&p) {
+            return Some(t);
+        }
+    }
+    None
+}
+
+/// Does a game file exist (the game's folder, cstrike, or Half-Life's)?
+fn game_has(f: &Files, rel: &str) -> bool {
+    [f.dir.clone(), f.hl.join("cstrike"), f.hl.join("valve")].iter().any(|d| d.join(rel).is_file())
+}
+
+/// Files a weapon names that the game doesn't have.
+pub fn missing_files(f: &Files, w: &Weapon) -> Vec<Problem> {
+    let mut out = Vec::new();
+    for (k, v) in [("model_v", &w.model_v), ("model_p", &w.model_p), ("model_w", &w.model_w), ("proj_model", &w.proj_model), ("hud", &w.hud)] {
+        if !v.is_empty() && !game_has(f, v) {
+            out.push(problem(&w.name, k, format!("The game doesn't have {v}: the base's own is used."), false));
+        }
+    }
+    for (k, v) in [("snd_fire", &w.snd_fire), ("snd_reload", &w.snd_reload)] {
+        for s in v.split_whitespace() {
+            if !game_has(f, &format!("sound/{s}")) {
+                out.push(problem(&w.name, k, format!("The game doesn't have sound/{s}: it stays quiet."), false));
+            }
+        }
+    }
+    out
+}
+
+/// The player's own weapons and the community items' (read only), from the file's text.
+pub fn split(text: &str) -> (Vec<Weapon>, Vec<(Weapon, String)>) {
+    let (user, blocks) = super::creaturepack::split_blocks(text);
+    let own = parse(&user);
+    let mut installed = Vec::new();
+    for b in &blocks {
+        for w in parse(&b.body) {
+            if !installed.iter().any(|(x, _): &(Weapon, String)| x.name == w.name) {
+                installed.push((w, b.id.clone()));
+            }
+        }
+    }
+    (own, installed)
+}
+
+fn limits() -> Value {
+    json!({
+        "ranges": RANGES.iter().map(|(k, lo, hi, int)| json!({"key": k, "min": lo, "max": hi, "whole": int})).collect::<Vec<_>>(),
+        "classes": CLASSES, "fireModes": FIRE_MODES, "spreads": SPREADS, "projectiles": PROJECTILES, "effects": EFFECTS, "teams": TEAMS,
+        "maxWeapons": MAX_WEAPONS, "maxName": MAX_NAME, "maxDisplay": MAX_DISPLAY,
+    })
+}
+
+fn weapon_json(w: &Weapon) -> Value {
+    let (b, auto) = pick_base(w);
+    let mut v = serde_json::to_value(w).unwrap_or(Value::Null);
+    v["picked"] = json!({"base": b.name, "auto": auto, "slot": b.slot, "rate": b.rate});
+    v["summary"] = json!(summary(w));
+    v
+}
+
+pub fn status(f: &Files) -> Result<Value, String> {
+    let text = read_text(&f.ini())?;
+    let (own, installed) = split(text.as_deref().unwrap_or(""));
+    let mut problems = check(&own);
+    for w in &own {
+        problems.extend(missing_files(f, w));
+    }
+    Ok(json!({
+        "game": f.label,
+        "server": f.label.starts_with("the server"),
+        "file": FILE_REL,
+        "exists": text.is_some(),
+        "weapons": own.iter().map(weapon_json).collect::<Vec<_>>(),
+        "installed": installed.iter().map(|(w, from)| { let mut v = weapon_json(w); v["from"] = json!(from); v }).collect::<Vec<_>>(),
+        "templates": templates().iter().map(weapon_json).collect::<Vec<_>>(),
+        "bases": BASES,
+        "problems": problems,
+        "limits": limits(),
+    }))
+}
+
+#[derive(Debug, Deserialize, Default)]
+#[serde(default)]
+pub struct SaveReq {
+    pub weapons: Vec<Weapon>,
+}
+
+/// Saves the weapons and their HUD entries; Ok(false) when nothing changed.
+pub fn save(f: &Files, req: &SaveReq) -> Result<bool, String> {
+    let errors: Vec<Problem> = check(&req.weapons).into_iter().filter(|p| p.error).collect();
+    if let Some(first) = errors.first() {
+        let who = if first.at.is_empty() { String::new() } else { format!("{}: ", first.at) };
+        return Err(if errors.len() == 1 { format!("Not saved: {who}{}", first.text) } else { format!("Not saved: {who}{} (and {} more to fix)", first.text, errors.len() - 1) });
+    }
+    let old = read_text(&f.ini())?.unwrap_or_default();
+    let (user, blocks) = super::creaturepack::split_blocks(&old);
+    let (_, installed) = split(&old);
+    if let Some((w, _)) = installed.iter().find(|(w, _)| req.weapons.iter().any(|x| x.name == w.name)) {
+        return Err(format!("Not saved: {} is a community weapon's name. Remix it to change it, or pick another name.", w.name));
+    }
+    if req.weapons.len() + installed.len() > MAX_WEAPONS {
+        return Err(format!("Not saved: with the community's weapons that's more than the game's {MAX_WEAPONS}."));
+    }
+    let mut new = write(&user, &req.weapons);
+    if old.trim().is_empty() && !new.is_empty() {
+        new = format!("{HEAD}\n{new}");
+    }
+    let new = super::creaturepack::join_blocks(&new, &blocks);
+    let mut changed = false;
+    if new != old {
+        put(&f.ini(), &new, "Saved custom weapons")?;
+        changed = true;
+    }
+    // each weapon's HUD entry (the plugin renames the slot only when it's there)
+    for w in &req.weapons {
+        let (b, _) = pick_base(w);
+        let txt = hud_txt(w, stock_hud(f, b.name).as_deref());
+        let p = f.hud(&w.name);
+        if read_text(&p).ok().flatten().as_deref() != Some(txt.as_str()) {
+            put(&p, &txt, "Saved a custom weapon's HUD entry")?;
+            changed = true;
+        }
+    }
+    Ok(changed)
+}
+
+/// The starting points "New from…" offers.
+pub fn templates() -> Vec<Weapon> {
+    let mk = |name: &str, display: &str, f: &dyn Fn(&mut Weapon)| {
+        let mut w = defaults(name);
+        w.display = display.into();
+        f(&mut w);
+        w
+    };
+    vec![
+        mk("rifle", "Assault rifle", &|w| {
+            w.class = "rifle".into();
+            w.damage = 33.0;
+            w.rate = 0.095;
+            w.clip = 30.0;
+            w.reserve = 90.0;
+            w.spread_deg = 1.2;
+            w.cost = 2700.0;
+            w.reload = 2.4;
+        }),
+        mk("smg", "Burst SMG", &|w| {
+            w.class = "smg".into();
+            w.fire_mode = "burst".into();
+            w.damage = 24.0;
+            w.rate = 0.065;
+            w.clip = 36.0;
+            w.reserve = 108.0;
+            w.spread_deg = 1.8;
+            w.cost = 1500.0;
+            w.reload = 2.2;
+        }),
+        mk("shotgun", "Pump shotgun", &|w| {
+            w.class = "shotgun".into();
+            w.fire_mode = "pump".into();
+            w.damage = 18.0;
+            w.rate = 0.9;
+            w.clip = 6.0;
+            w.reserve = 24.0;
+            w.spread = "pattern".into();
+            w.spread_deg = 3.0;
+            w.pattern = "0 0, -3 0, 3 0, 0 3, 0 -3, -2 2, 2 2, -2 -2, 2 -2".into();
+            w.range_mod = 0.7;
+            w.cost = 1800.0;
+        }),
+        mk("sniper", "Bolt-action sniper", &|w| {
+            w.class = "sniper".into();
+            w.fire_mode = "bolt".into();
+            w.damage = 110.0;
+            w.rate = 1.4;
+            w.clip = 5.0;
+            w.reserve = 20.0;
+            w.spread = "laser".into();
+            w.spread_deg = 0.0;
+            w.zoom = 2.0;
+            w.range_mod = 0.99;
+            w.cost = 4200.0;
+            w.reload = 3.0;
+        }),
+        mk("pistol", "Heavy pistol", &|w| {
+            w.class = "pistol".into();
+            w.fire_mode = "semi".into();
+            w.damage = 45.0;
+            w.rate = 0.28;
+            w.clip = 8.0;
+            w.reserve = 32.0;
+            w.spread_deg = 1.0;
+            w.cost = 700.0;
+            w.reload = 2.1;
+        }),
+        mk("launcher", "Plasma launcher", &|w| {
+            w.class = "rifle".into();
+            w.fire_mode = "semi".into();
+            w.damage = 40.0;
+            w.rate = 0.6;
+            w.clip = 8.0;
+            w.reserve = 16.0;
+            w.projectile = "plasma".into();
+            w.proj_speed = 1600.0;
+            w.effect = "explode".into();
+            w.effect_radius = 160.0;
+            w.effect_damage = 60.0;
+            w.cost = 5000.0;
+            w.reload = 3.0;
+        }),
+    ]
+}
+
+/// Modes this game has, each with what it offers (its own list, or the default).
+pub fn modes_status(f: &Files) -> Result<Value, String> {
+    let text = read_text(&f.ini())?.unwrap_or_default();
+    let (own, installed) = split(&text);
+    let mut all = own.clone();
+    all.extend(installed.into_iter().map(|(w, _)| w));
+    let modes = crate::extras::parse_modes(&read_text(&f.dir.join(MODES_DIR).join("modes.ini"))?.unwrap_or_default());
+    let mut out = Vec::new();
+    for (id, name) in modes {
+        let file = read_text(&f.offers(&id))?;
+        let own_list = file.is_some();
+        let offers = match &file {
+            Some(t) => parse_offers(t),
+            None => default_offer(&id, &all),
+        };
+        out.push(json!({"id": id, "name": name, "own": own_list, "noDefault": NO_DEFAULT_MODES.contains(&id.as_str()), "offers": offers}));
+    }
+    Ok(json!({"modes": out, "weapons": all.iter().map(|w| json!({"name": w.name, "display": w.display, "cost": w.cost, "team": w.team})).collect::<Vec<_>>()}))
+}
+
+#[derive(Debug, Deserialize)]
+pub struct OffersReq {
+    pub mode: String,
+    pub offers: Vec<Offer>,
+    /// true: the file goes (back to the default offer)
+    #[serde(default)]
+    pub reset: bool,
+}
+
+pub fn save_offers(f: &Files, r: &OffersReq) -> Result<bool, String> {
+    if !mode_ok(&r.mode) {
+        return Err("That isn't a mode's id.".into());
+    }
+    let p = f.offers(&r.mode);
+    if r.reset {
+        if p.is_file() {
+            crate::safety::before(TOOL, "Put a mode's weapons back", &p);
+            std::fs::remove_file(&p).map_err(|e| format!("Couldn't remove {}: {e}", p.display()))?;
+            return Ok(true);
+        }
+        return Ok(false);
+    }
+    for o in &r.offers {
+        if !valid_name(&o.weapon) || !GIVES.contains(&o.give.as_str()) || o.team.as_deref().map(|t| !TEAMS.contains(&t)).unwrap_or(false) {
+            return Err(format!("Not saved: {} isn't right.", o.weapon));
+        }
+    }
+    let text = write_offers(&r.mode, &r.offers);
+    if read_text(&p)?.as_deref() == Some(text.as_str()) {
+        return Ok(false);
+    }
+    put(&p, &text, "Saved a mode's custom weapons")?;
+    Ok(true)
+}
+
+// ---- the running game -----------------------------------------------------------------------
+
+fn reply_text(r: &str) -> String {
+    r.replace('\0', "").lines().map(str::trim_end).filter(|l| !l.trim().is_empty()).collect::<Vec<_>>().join("\n")
+}
+
+fn live_error(e: crate::rcon::RconError) -> String {
+    match e {
+        crate::rcon::RconError::Offline => "Your game isn't running a map. Start one (Play), then try again.".into(),
+        crate::rcon::RconError::BadPassword => "The game didn't let Loner-Strike in (the console password changed). Restart the map and try again.".into(),
+        crate::rcon::RconError::Refused => "That has characters the game's console can't take.".into(),
+    }
+}
+
+/// What the running game has: does it run gm_customweapons, and which weapons did the map load.
+pub fn live(g: &crate::game::Game) -> Value {
+    match g.rcon.send("lsw_list") {
+        Err(e) => json!({"running": false, "message": live_error(e)}),
+        Ok(r) => {
+            let r = reply_text(&r);
+            if !r.contains("[weapons]") {
+                return json!({"running": true, "plugin": false, "message": "The running game doesn't have custom weapons yet: restart the map."});
+            }
+            let names: Vec<String> = r.lines().filter_map(|l| {
+                let mut it = l.split_whitespace();
+                it.next()?.parse::<u32>().ok()?;
+                it.next().map(str::to_string)
+            }).collect();
+            json!({"running": true, "plugin": true, "weapons": names})
+        }
+    }
+}
+
+/// `lsw_give <name> <host>`: the weapon in the player's hands (a listen server's host).
+pub fn give(g: &crate::game::Game, name: &str) -> Result<Value, String> {
+    if !valid_name(name) {
+        return Err("That isn't a weapon's name.".into());
+    }
+    let r = reply_text(&g.rcon.send(&format!("lsw_give {name} #1")).map_err(live_error)?);
+    if r.contains("no weapon") {
+        return Err(format!("The running map doesn't have {name} yet: save, then change map (new weapons load with the map)."));
+    }
+    if !r.contains("[weapons]") {
+        return Err("The running game doesn't have custom weapons yet: restart the map.".into());
+    }
+    Ok(json!({"ok": true, "reply": r, "message": format!("{name} is in your hands in the game.")}))
+}
+
+// ---- names for other tools (pickers, Game Mode Studio) -------------------------------------------
+
+/// Every custom weapon this game has: (name, shown name), own first.
+pub fn names(dir: &Path) -> Vec<(String, String)> {
+    let text = read_text(&dir.join(FILE_REL)).ok().flatten().unwrap_or_default();
+    let (own, installed) = split(&text);
+    own.into_iter().chain(installed.into_iter().map(|(w, _)| w)).map(|w| (w.name, w.display)).collect()
+}
+
+// ---- routes -------------------------------------------------------------------------------------
+
+fn answer(r: Result<Value, String>) -> Response {
+    match r {
+        Ok(v) => Json(v).into_response(),
+        Err(e) => Json(json!({"error": e})).into_response(),
+    }
+}
+
+fn forbidden() -> Response {
+    (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"}))).into_response()
+}
+
+async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) -> Response {
+    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err(INTERNAL.into())))
+}
+
+fn target(st: &Shared) -> Result<(Arc<crate::game::Game>, Files), String> {
+    let g = st.local_game().ok_or(NO_GAME)?;
+    if g.remote.is_some() {
+        return Err("This server is on another computer: send your weapons to it instead.".into());
+    }
+    let label = if g.dedicated { format!("the server on port {}", g.port) } else if g.name == "czero" { "Condition Zero".into() } else { "Counter-Strike 1.6".into() };
+    let f = Files { hl: g.hl.clone(), game: g.name.clone(), dir: g.dir.clone(), label };
+    Ok((g, f))
+}
+
+async fn api_status(State(st): State<Shared>) -> Response {
+    match target(&st) {
+        Ok((_, f)) => blocking(move || status(&f)).await,
+        Err(e) => answer(Err(e)),
+    }
+}
+
+#[derive(Deserialize)]
+struct CheckReq {
+    weapons: Vec<Weapon>,
+}
+
+async fn api_check(State(st): State<Shared>, h: HeaderMap, Json(r): Json<CheckReq>) -> Response {
+    if !crate::panel_api::from_panel(&h) {
+        return forbidden();
+    }
+    let f = target(&st).ok().map(|(_, f)| f);
+    blocking(move || {
+        let list: Vec<Weapon> = r.weapons.into_iter().take(MAX_WEAPONS * 2).collect();
+        let mut problems = check(&list);
+        if let Some(f) = &f {
+            for w in &list {
+                problems.extend(missing_files(f, w));
+            }
+        }
+        Ok(json!({"problems": problems, "weapons": list.iter().map(|w| json!({"name": w.name, "summary": summary(w), "picked": {"base": pick_base(w).0.name, "auto": pick_base(w).1}})).collect::<Vec<_>>()}))
+    })
+    .await
+}
+
+async fn api_save(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SaveReq>) -> Response {
+    if !crate::panel_api::from_panel(&h) {
+        return forbidden();
+    }
+    let (_, f) = match target(&st) {
+        Ok(x) => x,
+        Err(e) => return answer(Err(e)),
+    };
+    blocking(move || {
+        let changed = save(&f, &r)?;
+        Ok(json!({"ok": true, "changed": changed, "message": if changed { "Saved. New weapons and models load with the next map." } else { "Nothing changed." }, "status": status(&f)?}))
+    })
+    .await
+}
+
+async fn api_modes(State(st): State<Shared>) -> Response {
+    match target(&st) {
+        Ok((_, f)) => blocking(move || modes_status(&f)).await,
+        Err(e) => answer(Err(e)),
+    }
+}
+
+async fn api_modes_save(State(st): State<Shared>, h: HeaderMap, Json(r): Json<OffersReq>) -> Response {
+    if !crate::panel_api::from_panel(&h) {
+        return forbidden();
+    }
+    let (g, f) = match target(&st) {
+        Ok(x) => x,
+        Err(e) => return answer(Err(e)),
+    };
+    blocking(move || {
+        let changed = save_offers(&f, &r)?;
+        // the running game reads its mode's list again (when it's that mode)
+        let _ = g.rcon.send("lsw_reload");
+        Ok(json!({"ok": true, "changed": changed, "message": if changed { "Saved." } else { "Nothing changed." }, "status": modes_status(&f)?}))
+    })
+    .await
+}
+
+async fn api_live(State(st): State<Shared>) -> Response {
+    match target(&st) {
+        Ok((g, _)) => blocking(move || Ok(live(&g))).await,
+        Err(e) => answer(Err(e)),
+    }
+}
+
+#[derive(Deserialize)]
+struct GiveReq {
+    name: String,
+}
+
+async fn api_give(State(st): State<Shared>, h: HeaderMap, Json(r): Json<GiveReq>) -> Response {
+    if !crate::panel_api::from_panel(&h) {
+        return forbidden();
+    }
+    match target(&st) {
+        Ok((g, _)) => blocking(move || give(&g, &r.name)).await,
+        Err(e) => answer(Err(e)),
+    }
+}
+
+async fn api_names(State(st): State<Shared>) -> Response {
+    match st.local_game() {
+        Some(g) => {
+            let dir = g.dir.clone();
+            blocking(move || Ok(json!({"weapons": names(&dir).into_iter().map(|(n, d)| json!({"name": n, "display": d})).collect::<Vec<_>>()}))).await
+        }
+        None => answer(Ok(json!({"weapons": []}))),
+    }
+}
+
+pub fn routes() -> Router<Shared> {
+    Router::new()
+        .route("/api/tools/weapons", get(api_status))
+        .route("/api/tools/weapons/check", post(api_check))
+        .route("/api/tools/weapons/save", post(api_save))
+        .route("/api/tools/weapons/modes", get(api_modes))
+        .route("/api/tools/weapons/modes/save", post(api_modes_save))
+        .route("/api/tools/weapons/live", get(api_live))
+        .route("/api/tools/weapons/give", post(api_give))
+        .route("/api/tools/weapons/names", get(api_names))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parse_reads_like_the_plugin() {
+        let t = "; top\n[plasma]\nname = Plasma Rifle ; shown\nrate = 0.2\nclip = 300\nfire_mode = BURST\nteam = nope\n[Bad Name]\ndamage = 9\n[plasma]\ndamage = 41\n";
+        let w = parse(t);
+        assert_eq!(w.len(), 1);
+        assert_eq!(w[0].display, "Plasma Rifle");
+        assert_eq!(w[0].rate, 0.2);
+        assert_eq!(w[0].clip, 250.0, "clamped");
+        assert_eq!(w[0].fire_mode, "burst");
+        assert_eq!(w[0].team, "any");
+        assert_eq!(w[0].damage, 41.0, "a repeated section adds to the first");
+    }
+
+    #[test]
+    fn write_keeps_comments_and_edits_in_place() {
+        let old = "; my weapons\n[a]\nname = A ; the first\ndamage = 20 ; low\n\n[b]\nname = B\n";
+        let mut list = parse(old);
+        list[0].damage = 25.0;
+        list.remove(1);
+        let mut c = defaults("c");
+        c.display = "C".into();
+        c.rate = 0.5;
+        list.push(c);
+        let new = write(old, &list);
+        assert!(new.contains("damage = 25 ; low"), "{new}");
+        assert!(new.contains("; my weapons"));
+        assert!(!new.contains("[b]"), "{new}");
+        assert!(new.contains("[c]\nname         = C\nbase         = auto\nclass        = rifle\nrate         = 0.5\n"), "{new}");
+        assert_eq!(parse(&new), list.iter().map(|w| w.settled()).collect::<Vec<_>>());
+        // writing again changes nothing
+        assert_eq!(write(&new, &list), new);
+    }
+
+    #[test]
+    fn new_key_goes_after_the_sections_last_key() {
+        let old = "[a]\nname = A\n; note\n[b]\nname = B\n";
+        let mut list = parse(old);
+        list[0].clip = 12.0;
+        let new = write(old, &list);
+        assert!(new.starts_with("[a]\nname = A\nclip         = 12\n; note\n[b]"), "{new}");
+    }
+
+    #[test]
+    fn auto_base_matches_the_plugins_table() {
+        let mut w = defaults("x");
+        w.rate = 0.2;
+        assert_eq!(pick_base(&w).0.name, "ak47", "the sim's test rifle stood on the ak47");
+        w.class = "smg".into();
+        w.fire_mode = "burst".into();
+        w.rate = 0.06;
+        assert_eq!(pick_base(&w).0.name, "p90");
+        w.class = "shotgun".into();
+        w.fire_mode = "pump".into();
+        w.rate = 0.9;
+        assert_eq!(pick_base(&w).0.name, "m3");
+        w.class = "sniper".into();
+        w.fire_mode = "bolt".into();
+        w.rate = 1.4;
+        assert_eq!(pick_base(&w).0.name, "awp");
+        w.class = "pistol".into();
+        w.fire_mode = "semi".into();
+        w.rate = 0.3;
+        assert_eq!(pick_base(&w).0.name, "deagle");
+        w.base = "usp".into();
+        assert_eq!(pick_base(&w), (base("usp").unwrap(), false));
+    }
+
+    #[test]
+    fn plugin_and_app_tables_agree() {
+        let src = include_str!("../../../../plugins/scripting/gm_customweapons.sma");
+        for b in BASES {
+            let row = src.lines().find(|l| l.trim_start().starts_with(&format!("{{ \"{}\",", b.name))).unwrap_or_else(|| panic!("{} missing in the plugin", b.name));
+            let f: Vec<&str> = row.split(',').map(str::trim).collect();
+            let rate: f32 = f[4].parse().unwrap();
+            assert!((rate - b.rate).abs() < 1e-4, "{} rate", b.name);
+            assert_eq!(f[5].parse::<u32>().unwrap(), b.clip, "{} clip", b.name);
+            assert_eq!(f[7].parse::<u32>().unwrap(), b.ammo_max, "{} max", b.name);
+            assert_eq!(f[8].parse::<u8>().unwrap(), b.slot, "{} slot", b.name);
+        }
+        for (k, lo, hi, _) in RANGES {
+            assert!(src.contains(&format!("equali(key, \"{k}\")")), "the plugin reads {k}");
+            let _ = (lo, hi);
+        }
+    }
+
+    #[test]
+    fn check_catches_the_basics() {
+        let mut w = defaults("ak47");
+        w.display = String::new();
+        w.spread = "pattern".into();
+        w.model_v = "models/../x.mdl".into();
+        let p = check(&[w]);
+        assert!(p.iter().any(|p| p.field == "name" && p.error));
+        assert!(p.iter().any(|p| p.field == "display" && p.error));
+        assert!(p.iter().any(|p| p.field == "pattern" && p.error));
+        assert!(p.iter().any(|p| p.field == "model_v" && p.error));
+        assert!(check(&templates()).iter().all(|p| !p.error), "{:?}", check(&templates()));
+    }
+
+    #[test]
+    fn offers_round_trip() {
+        let t = "; x\nplasma 3100 ct buy\nlsw:shotty - - spawn\nbad! 1 t buy\nplasma 2000 t off\n";
+        let o = parse_offers(t);
+        assert_eq!(o.len(), 2);
+        assert_eq!(o[0], Offer { weapon: "plasma".into(), price: Some(2000), team: Some("t".into()), give: "off".into() });
+        assert_eq!(o[1], Offer { weapon: "shotty".into(), price: None, team: None, give: "spawn".into() });
+        assert_eq!(parse_offers(&write_offers("classic", &o)), o);
+        let list = vec![defaults("a"), Weapon { modes: "br".into(), ..defaults("b") }];
+        assert_eq!(default_offer("classic", &list).len(), 1);
+        assert_eq!(default_offer("br", &list).len(), 2);
+        assert!(default_offer("knife", &list).is_empty());
+    }
+
+    #[test]
+    fn hud_txt_swaps_the_weapon_list_picture() {
+        let stock = "10\nweapon\t\t\t320 320hud1\t160\t80\t80\t20\nweapon\t\t\t640 640hud10\t0\t0\t170\t45\nweapon_s\t\t640 640hud11\t0\t0\t170\t45\nammo\t\t\t640 640hud7\t72\t72\t24\t24\n";
+        let mut w = defaults("p");
+        w.hud = "sprites/lsw/p_hud.spr".into();
+        let t = hud_txt(&w, Some(stock));
+        assert!(t.starts_with("4\n"), "{t}");
+        assert!(t.contains("weapon\t\t\t640 lsw/p_hud\t0\t0\t170\t45"), "{t}");
+        assert!(t.contains("weapon\t\t\t320 lsw/p_hud\t0\t0\t80\t20"), "{t}");
+        assert!(t.contains("ammo\t\t\t640 640hud7"));
+        w.hud.clear();
+        assert!(hud_txt(&w, Some(stock)).contains("640hud10"));
+    }
+}
