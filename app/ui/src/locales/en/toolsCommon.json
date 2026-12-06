@@ -607,6 +607,7 @@
   "classPicker": {
     "missing": "{{name}} (not in this game)",
     "any": "Any class",
-    "none": "None (takes the class away)"
+    "none": "None (takes the class away)",
+    "add": "Add a class…"
   }
 }

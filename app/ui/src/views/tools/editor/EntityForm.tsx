@@ -15,6 +15,7 @@ import { useFgd } from "./fgd";
 import { AssetButtons, useAssetDrop } from "./AssetPicker"; // P5
 import { kindOfKey, type AssetKind } from "./contentApi"; // P5
 import { CreaturePicker } from "../common/CreaturePicker"; // shared creatures
+import { ClassListAdd } from "../common/ClassPicker"; // Class Studio
 
 /** P5: the kind of file a key names: by its FGD type or its value's file type, else by the key's
  *  name (model, sprite, noise…; never a brush model like *12). */
@@ -204,7 +205,16 @@ function DefField({ e, def, value, all }: { e: DocEntity; def: FgdKey; value: st
   const creatureKey = (e.classname === "ls_creature" && def.name === "type") || (e.classname === "ls_wave_spawner" && def.name === "types");
   // a weapon spawner's item: a stock weapon or one of this game's custom weapons and items, or typed
   const weaponKey = e.classname === "ls_weapon_spawner" && def.name === "item";
-  if (weaponKey) {
+  // Class Studio: a classes key (who may take it, or what a class changer offers) adds this game's classes
+  const classesKey = def.name === "classes" && ["ls_weapon_spawner", "ls_pickup", "ls_class_changer"].includes(e.classname);
+  if (classesKey) {
+    control = (
+      <span className="ed-weapon-key">
+        <input id={id} className="search" value={text} placeholder={def.default} onChange={(ev) => setText(ev.target.value)} onBlur={() => commit(text)} />
+        <ClassListAdd className="ed-weapon-pick" label={tr("toolsCommon:classPicker.add")} value={text} onChange={(nv) => commit(nv)} />
+      </span>
+    );
+  } else if (weaponKey) {
     control = (
       <span className="ed-weapon-key">
         <input id={id} className="search" value={text} placeholder={def.default} onChange={(ev) => setText(ev.target.value)} onBlur={() => commit(text)} />

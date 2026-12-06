@@ -13,7 +13,7 @@ use std::time::Duration;
 pub const CORE_MODES: &[&str] = &["classic", "csdm", "csdm_ffa", "knife", "grenadewar", "fun", "race", "jailbreak", "pistols", "deagle", "awp", "scoutz", "surf", "match", "laststand", "br", "br_duo", "br_squads"];
 /// miscstats.amxx comes with AMX Mod X
 pub const CORE_ADDONS: &[&str] = &["quakesounds"];
-pub const OUR_PLUGINS: &[&str] = &["gamemodes", "gm_people", "gm_atmosphere", "gm_humanbots", "gm_botfun", "gm_pubserver", "gm_deathmatch", "gm_botnav", "gm_botsurf", "gm_botbuild", "gm_vip", "gm_extras", "gm_community", "gm_scrim", "gm_botchat", "gm_botping", "gm_content", "gm_components", "gm_laststand", "gm_battleroyale", "gm_botapi", "gm_zpbots", "gm_fun", "gm_ze", "gm_race", "gm_jail", "gm_customweapons", "gm_lswzp", "gm_classes"];
+pub const OUR_PLUGINS: &[&str] = &["gamemodes", "gm_people", "gm_atmosphere", "gm_humanbots", "gm_botfun", "gm_pubserver", "gm_deathmatch", "gm_botnav", "gm_botsurf", "gm_botbuild", "gm_vip", "gm_extras", "gm_community", "gm_scrim", "gm_botchat", "gm_botping", "gm_content", "gm_components", "gm_laststand", "gm_battleroyale", "gm_botapi", "gm_zpbots", "gm_fun", "gm_ze", "gm_race", "gm_jail", "gm_customweapons", "gm_lswzp", "gm_classes", "gm_lsczp"];
 /// listed in plugins.ini. restmenu is AMX Mod X's own (amx_restrict), which its plugins.ini
 /// ships switched off: the weapon modes (knife, pistols, deagle, awp, scoutz, gm_weapons)
 /// restrict buying with it, so without it they restrict nothing.
@@ -665,6 +665,23 @@ mod tests {
         let off = first.replace("\r\ngm_botping.amxx", "\r\n;gm_botping.amxx");
         assert_eq!(plugins_ini(&off, &[]), off);
         assert!(!plugins_ini(&off, &[]).contains("\r\ngm_botping.amxx"));
+    }
+
+    /// Class Studio: gm_classes is always on in plugins.ini, which AMX Mod X loads before the mode's
+    /// plugins (configs/plugins-gamemode.ini), so a mode plugin's lsc_* forwards and callfunc
+    /// calls find it; gm_lsczp (the zombie modes' class bridge) is built with the others.
+    #[test]
+    fn classes_load_before_mode_plugins() {
+        assert!(ALWAYS_ON.contains(&"gm_classes") && OUR_PLUGINS.contains(&"gm_classes") && OUR_PLUGINS.contains(&"gm_lsczp"));
+        assert!(!ALWAYS_ON.contains(&"gm_lsczp"), "only the zombie modes list it");
+        let ini = plugins_ini("; AMX Mod X plugins\r\nadmin.amxx\r\n", &[]);
+        assert!(ini.contains("\r\ngm_classes.amxx\t\t; Loner-Strike\r\n"));
+        // (it comes after the custom weapons it gives)
+        assert!(ini.find("gm_customweapons.amxx").unwrap() < ini.find("gm_classes.amxx").unwrap());
+        for m in ["zombie", "zp5", "ze"] {
+            let t = std::fs::read_to_string(super::super::repo_root().join(format!("plugins/configs/gamemodes/{m}.plugins.ini"))).unwrap();
+            assert!(t.lines().any(|l| l.trim() == "gm_lsczp.amxx"), "{m}");
+        }
     }
 
     #[test]

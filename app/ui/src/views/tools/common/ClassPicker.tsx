@@ -36,3 +36,22 @@ export function ClassPicker({ value, onChange, label, empty, className = "st-fie
     </select>
   );
 }
+
+/** "Add a class…": appends one of this game's classes to a space-separated list (a map entity's
+ *  classes key). Nothing shows when the game has no classes yet. */
+export function ClassListAdd({ value, onChange, label, className = "" }: { value: string; onChange: (v: string) => void; label: string; className?: string }) {
+  const all = useClassNames();
+  const have = value.split(/[\s,]+/).filter(Boolean);
+  const free = all.filter((c) => !have.includes(c.name));
+  if (!free.length) return null;
+  return (
+    <select className={className} aria-label={label} value="" onChange={(e) => e.target.value && onChange([...have, e.target.value].join(" "))}>
+      <option value="">{label}</option>
+      {free.map((c) => (
+        <option key={c.name} value={c.name}>
+          {c.display && c.display !== c.name ? `${c.display} (${c.name})` : c.name}
+        </option>
+      ))}
+    </select>
+  );
+}

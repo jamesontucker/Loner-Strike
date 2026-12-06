@@ -82,6 +82,19 @@
       ]
     },
     {
+      "class": "ls_class_changer",
+      "group": "Spawns & players",
+      "title": "Class changer",
+      "blurb": "USE at it to change class (Class Studio).",
+      "visual": "point",
+      "colour": [
+        200,
+        160,
+        255
+      ],
+      "needs_nav": true
+    },
+    {
       "class": "ls_weapon_spawner",
       "group": "Loot",
       "title": "Weapon spawner",
@@ -104,6 +117,19 @@
         255,
         170,
         0
+      ],
+      "needs_nav": true
+    },
+    {
+      "class": "ls_pickup",
+      "group": "Loot",
+      "title": "Pickup",
+      "blurb": "Walk over it to take it; the mode hears its kind.",
+      "visual": "point",
+      "colour": [
+        255,
+        200,
+        80
       ],
       "needs_nav": true
     },
