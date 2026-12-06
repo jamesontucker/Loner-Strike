@@ -54,7 +54,7 @@ TAG_ALSO = "Loner-Strike"
 GB_HOST = "gamebanana.com"
 GB_API = f"https://{GB_HOST}/apiv11"
 USER_AGENT = "LonerStrike/1.0 (community server; +https://lonerstrike.com)"
-KINDS = ("map", "mode", "prefab", "spray", "texture", "creature")
+KINDS = ("map", "mode", "prefab", "spray", "texture", "creature", "weapon")
 MODELS = {"mod": "Mod", "mods": "Mod", "spray": "Spray", "sprays": "Spray"}
 # GameBanana's CS 1.6 categories (COMMUNITY.md section 1)
 CAT_MAPS, CAT_PREFABS, CAT_TEXTURES, CAT_AMXX = 5474, 451, 681, 3521
@@ -426,6 +426,16 @@ def clean_item(raw):
         _bad("creatures")
     if creatures:
         it["creatures"] = creatures
+    # Weapon Studio: the shared weapons a weapon package carries (gb<id>_<name>, 24 at most)
+    weapons = []
+    for w in _list(raw, "weapons", 4):
+        if not isinstance(w, dict) or not isinstance(w.get("name"), str) or not re.match(r"^gb[1-9][0-9]{0,8}_[a-z0-9_]{1,22}$", w["name"]) or len(w["name"]) > 24 or kind != "weapon":
+            _bad("weapons")
+        weapons.append({"name": w["name"], "model": _bool(w, "model"), "sounds": _int(w, "sounds", 0, 8)})
+    if kind == "weapon" and not weapons:
+        _bad("weapons")
+    if weapons:
+        it["weapons"] = weapons
 
     m = _obj(raw, "map")
     if kind == "map" and m is None:
@@ -889,6 +899,15 @@ def allowed_path(kind, p):
         return True
     if p == CREATURES_FILE:
         return kind in ("map", "mode", "prefab", "creature")
+    if kind == "weapon":
+        # Weapon Studio: one shared custom weapon: its weapons.ini section, its own models, sounds and
+        # sprites, its HUD entry (sprites/weapon_lsw_<name>.txt), a preview picture
+        if p == "weapons/weapons.ini":
+            return True
+        assets = len(parts) >= 2 and ((top == "models" and ext == ".mdl") or (top == "sound" and ext == ".wav") or (top == "sprites" and ext == ".spr"))
+        hud = len(parts) == 2 and top == "sprites" and re.match(r"^weapon_lsw_gb[1-9][0-9]{0,8}_[a-z0-9_]{1,20}\.txt$", parts[1]) is not None
+        preview = top == "weapons" and len(parts) == 2 and parts[1].startswith("preview") and ext in (".png", ".jpg", ".jpeg")
+        return assets or hud or preview
     if kind == "creature":
         # one shared type: its creatures.ini section(s), its models and sounds, a preview picture
         assets = len(parts) >= 2 and top in ("models", "sound") and ext in (".mdl", ".wav")
@@ -1028,6 +1047,9 @@ def page_kind(page, model):
         return "texture"
     if CAT_AMXX in ids or "amxx" in sub:
         return "mode"
+    # a Loner-Strike custom weapon (a tagged page among the game's weapon skins)
+    if root in ("skins", "models") and "weapon" in sub:
+        return "weapon"
     # a Loner-Strike creature (a tagged page among the game's skins and models)
     if root in ("skins", "models"):
         return "creature"
@@ -1118,7 +1140,7 @@ def build_item(model, gb, facts, sizes, manifest):
     kind, f = facts["kind"], facts["file"]
     if manifest is not None:
         it = package_item(manifest, kind)
-    elif kind in ("map", "mode", "prefab", "creature"):
+    elif kind in ("map", "mode", "prefab", "creature", "weapon"):
         raise Reject(422, "The package has no loner-strike.json. Make it with the app's Publish and upload that zip unchanged.")
     else:
         it = {"kind": kind, "summary": "", "games": ["cstrike"], "tags": []}
@@ -1248,7 +1270,7 @@ def gb_link(model, gb):
 # Discord link buttons take http(s) only, so not the app's loner-strike:// link: the docs say how
 # to open Community and install from it
 INSTALL_LINK = "https://lonerstrike.com/docs.html#community-try"
-KIND_WORDS = {"map": "Map", "mode": "Game mode", "prefab": "Prefab", "spray": "Spray", "texture": "Textures", "creature": "Creature"}
+KIND_WORDS = {"map": "Map", "mode": "Game mode", "prefab": "Prefab", "spray": "Spray", "texture": "Textures", "creature": "Creature", "weapon": "Weapon"}
 
 
 def public_card(item, update):

@@ -10,6 +10,8 @@ import { Segmented } from "../../../ui";
 import { getAnimation, getModel, type Animation, type ModelBundle } from "../assets/assetsApi";
 import { ModelView } from "../assets/ModelView";
 import { lookModel, soundUrl } from "../creatures/creaturesApi";
+import "../creatures/creatures.css";
+import "./weapons.css";
 import { damageAt, HIT_MULT, patternPoints, pelletsFired, type Weapon } from "./weaponsApi";
 import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
@@ -59,7 +61,7 @@ function shotAngles(w: Weapon, stance: Stance): [number, number][] {
   });
 }
 
-export default function WeaponPreview({ w, baseName }: { w: Weapon; baseName: string }) {
+export default function WeaponPreview({ w, baseName, compact = false }: { w: Weapon; baseName: string; /** the model only (Community's picture) */ compact?: boolean }) {
   const model = w.model_v.trim() || `models/v_${baseName}.mdl`;
   const look = useQuery({ queryKey: ["tools", "weapons", "look", model], queryFn: ({ signal }) => lookModel(model, [], false, signal), staleTime: 60_000 });
   const item = look.data?.model;
@@ -183,7 +185,7 @@ export default function WeaponPreview({ w, baseName }: { w: Weapon; baseName: st
       </div>
       <p className="cs-note">{w.model_v.trim() ? model.replace(/^models\//, "") : tx("baseModel", { base: baseName })}</p>
 
-      <div className="ws-range">
+      {!compact && <div className="ws-range">
         <div className="ws-range-head">
           <h4>{tx("testFire")}</h4>
           <button type="button" className="btn primary" onClick={firing ? stop : testFire}>
@@ -222,7 +224,7 @@ export default function WeaponPreview({ w, baseName }: { w: Weapon; baseName: st
           </div>
         </dl>
         <p className="cs-note muted">{tx("previewHonest")}</p>
-      </div>
+      </div>}
     </div>
   );
 }

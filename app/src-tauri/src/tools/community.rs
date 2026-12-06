@@ -129,6 +129,8 @@ pub enum Kind {
     Texture,
     /// CP-kind: one shared creature type (`author.type`), installed as a block in creatures.ini
     Creature,
+    /// Weapon Studio: one shared custom weapon (`gb<id>_<name>`), installed as a block in weapons.ini
+    Weapon,
     #[default]
     #[serde(other)]
     Other,
@@ -143,6 +145,7 @@ impl Kind {
             "spray" => Kind::Spray,
             "texture" => Kind::Texture,
             "creature" => Kind::Creature,
+            "weapon" => Kind::Weapon,
             _ => return None,
         })
     }
@@ -160,7 +163,7 @@ impl Kind {
     /// Try it works for this kind (prefabs go to the map editor's library, not an installer section).
     pub fn can_install(self) -> bool {
         // (modes: Game Mode Studio graphs, built on this computer by the Studio's compiler)
-        self.installer().is_some() || self == Kind::Prefab || self == Kind::Mode || self == Kind::Creature
+        self.installer().is_some() || self == Kind::Prefab || self == Kind::Mode || self == Kind::Creature || self == Kind::Weapon
     }
 
     /// Why there's no one-click install for this kind yet.
@@ -568,6 +571,9 @@ pub struct Item {
     /// the shared creatures it brings (creatures/creatures.ini in the package), ≤ 32
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub creatures: Vec<super::creaturepack::ItemCreature>,
+    /// Weapon Studio: the shared weapons it brings (weapons/weapons.ini in the package)
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub weapons: Vec<super::weaponkind::ItemWeapon>,
 }
 
 /// The bot-support scale (games.ts BotRating): anything else reads as "" (not said).
@@ -859,6 +865,9 @@ pub fn kind_of(model: &str, root: &str, sub: &str) -> Kind {
         Kind::Prefab
     } else if r == "textures" {
         Kind::Texture
+    } else if (r == "skins" || r == "models") && sb.contains("weapon") {
+        // Weapon Studio: a tagged weapon skin page is a shared custom weapon
+        Kind::Weapon
     } else if r == "skins" || r == "models" {
         // CP-kind: a tagged skin or model page is a shared creature (the list service's rule)
         Kind::Creature
@@ -1432,6 +1441,18 @@ pub fn start_try(st: &Shared, model: Model, id: i64, asked: Option<i64>, confirm
         let (tmp, src) = fetch_unpacked(file, &s(&f["file"]), &note.md5, super::creaturekind::MAX_ZIP, false)?;
         // (named for the uploader the community list verified: never what the package says)
         let r = install_namespace(it.as_ref()).and_then(|ns| super::creaturekind::install(&game.dir, &src, &ns, note.clone()));
+        let _ = std::fs::remove_dir_all(&tmp);
+        return r;
+    }
+    if kind == Kind::Weapon {
+        // Weapon Studio: a weapon is a block in weapons.ini (plus its files), no job
+        let file = pick_file(&files, asked, listed)?;
+        let f = files.iter().find(|f| f["id"].as_i64() == Some(file)).cloned().unwrap_or_default();
+        note.file = file;
+        note.md5 = s(&f["md5"]);
+        let (tmp, src) = fetch_unpacked(file, &s(&f["file"]), &note.md5, super::weaponkind::MAX_ZIP, false)?;
+        // (named for the uploader the community list verified: never what the package says)
+        let r = install_namespace(it.as_ref()).and_then(|ns| super::weaponkind::install(&game.dir, &src, &ns, note.clone()));
         let _ = std::fs::remove_dir_all(&tmp);
         return r;
     }
@@ -2179,6 +2200,7 @@ pub fn authors_block(it: &Item, own: &str, maker: &dyn Fn(i64) -> Option<String>
         Kind::Mode => ("Game mode", "mode"),
         Kind::Prefab => ("Prefab", "prefab"),
         Kind::Creature => ("Creature", "creature"),
+        Kind::Weapon => ("Weapon", "weapon"),
         Kind::Spray => ("Spray", "spray"),
         Kind::Texture => ("Textures", "textures"),
         Kind::Other => ("Author", "work"),
@@ -2211,6 +2233,9 @@ pub fn gamebanana_form(p: &Package) -> Value {
     let it = &p.item;
     if it.kind == Kind::Creature {
         return super::creaturekind::gamebanana_form(p);
+    }
+    if it.kind == Kind::Weapon {
+        return super::weaponkind::gamebanana_form(p);
     }
     if it.kind == Kind::Prefab {
         let mut text = format!("{}\n\nA map editor prefab made with Loner-Strike (lonerstrike.com): open Tools > Community in the app and click Try it to add it to your prefab library. prefabs/*.map is a plain Valve 220 .map for any GoldSrc editor.\n", it.summary);

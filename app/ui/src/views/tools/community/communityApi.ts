@@ -5,7 +5,7 @@ import { fmtDate, fmtList, fmtNumber, hasText, tr, type Vars } from "../../../i1
 const tx = (k: string, v?: Vars) => tr(k, v, "community");
 import { get, post, tryGet } from "../common/api";
 
-export type Kind = "map" | "mode" | "prefab" | "spray" | "texture" | "creature" | "other";
+export type Kind = "map" | "mode" | "prefab" | "spray" | "texture" | "creature" | "weapon" | "other";
 export type Model = "Mod" | "Spray";
 
 export type Trust = {
@@ -95,6 +95,8 @@ export type Item = {
   source?: boolean;
   /** the shared creatures it brings (creatures/creatures.ini in its package) */
   creatures?: { name: string; model: boolean; sounds: number }[];
+  /** Weapon Studio: the shared weapons it brings (weapons/weapons.ini in its package) */
+  weapons?: { name: string; model: boolean; sounds: number }[];
 };
 
 export type GbFile = { id: number; file: string; size: number; added: number; md5: string; clean: boolean; supported: boolean };
@@ -175,7 +177,7 @@ export const browse = (kind: string, q: string, sort: string, refresh = false, s
 export const details = (model: Model, id: number, signal?: AbortSignal) => get<Details>(`${base}/item/${model.toLowerCase()}/${id}`, signal);
 
 export const tryIt = (model: Model, id: number, confirmed: boolean, file?: number, risks?: string[]) =>
-  post<{ ok: boolean; job: string; section: string; map: string | null; kind?: "prefab" | "mode" | "creature"; types?: string[]; message?: string; prefabs?: string[]; wads?: string[]; mode?: string; name?: string; needsConfirm?: string; risks?: string[]; riskCodes?: string[]; differs?: boolean }>(`${base}/try`, { model, id, confirmed, ...(file ? { file } : {}), ...(risks ? { risks } : {}) });
+  post<{ ok: boolean; job: string; section: string; map: string | null; kind?: "prefab" | "mode" | "creature" | "weapon"; types?: string[]; message?: string; prefabs?: string[]; wads?: string[]; mode?: string; name?: string; needsConfirm?: string; risks?: string[]; riskCodes?: string[]; differs?: boolean }>(`${base}/try`, { model, id, confirmed, ...(file ? { file } : {}), ...(risks ? { risks } : {}) });
 
 export const readiness = (map: string, signal?: AbortSignal) =>
   get<{ ready: Readiness; suggestedModes: string[]; modeChoices?: { id: string; name: string; uid: string; studio: boolean }[]; tag: string; projects?: SourceProject[]; origin?: MapOrigin }>(`${base}/publish/${encodeURIComponent(map)}`, signal);
@@ -270,7 +272,9 @@ export const setServerContent = (id: string, picks: { maps: string[]; modes: str
     modesNote?: string | null;
   }>(`${base}/server/${encodeURIComponent(id)}`, picks);
 
-export const KIND_LABEL = (): Record<Kind, string> => ({ map: tx("map"), mode: tx("gameModeAlt"), prefab: tx("prefab"), spray: tx("spray"), texture: tx("textures"), creature: tx("creature"), other: tx("other") });
+export const KIND_LABEL = (): Record<Kind, string> => ({ map: tx("map"), mode: tx("gameModeAlt"), prefab: tx("prefab"), spray: tx("spray"), texture: tx("textures"), creature: tx("creature"), weapon: tx("weapon"), other: tx("other") });
+/** Weapon Studio: an installed shared weapon as your own (credited); `to` "" picks a free name. */
+export const remixWeapon = (name: string, to = "") => post<{ ok?: boolean; name?: string; message?: string; error?: string }>("/api/tools/community/remix-weapon", { name, to });
 /** CP-kind: an installed shared creature as your own type (credited); `to` "" picks a free name. */
 export const remixCreature = (name: string, to = "") => post<{ ok?: boolean; name?: string; message?: string; error?: string }>("/api/tools/community/remix-creature", { name, to });
 

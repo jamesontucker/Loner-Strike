@@ -99,7 +99,7 @@ pub fn files_of(w: &Weapon) -> Vec<String> {
 
 /// Takes a block off a server's weapons.ini, with the files the app wrote for it that no other
 /// block still needs.
-fn drop_block(server_game: &Path, id: &str) -> Result<(), String> {
+pub fn drop_block(server_game: &Path, id: &str) -> Result<(), String> {
     let p = server_game.join(FILE_REL);
     let text = read_latin1(&p);
     let (user, blocks) = cp::split_blocks(&text);
@@ -119,7 +119,7 @@ fn drop_block(server_game: &Path, id: &str) -> Result<(), String> {
     write_ini(&p, &cp::join_blocks(&user, &rest), "Take your weapons off a server")
 }
 
-fn write_ini(p: &Path, text: &str, why: &str) -> Result<(), String> {
+pub fn write_ini(p: &Path, text: &str, why: &str) -> Result<(), String> {
     crate::safety::before(TOOL, why, p);
     if let Some(d) = p.parent() {
         std::fs::create_dir_all(d).map_err(|e| format!("Couldn't save weapons.ini ({e})."))?;

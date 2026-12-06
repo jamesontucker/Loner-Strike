@@ -19,6 +19,7 @@ import { errorText, post, useBusy } from "../common/api";
 import { Empty, Loading, MapList } from "../common";
 import { CreditsPanel } from "./Credits";
 import { creatureStatus, lookModel } from "../creatures/creaturesApi";
+import { weaponStatus } from "../weapons/weaponsApi";
 import { drawCover } from "./coverCard"; // MCP: the automatic cover card
 import { BOT_NOTE, BOT_RATING_INFO } from "../../../games";
 import {
@@ -38,6 +39,8 @@ export default function Publish({ maps, map, onMap, onDone }: { maps: MapInfo[];
   if (map?.startsWith("prefab:")) return <PublishPrefab id={map.slice(7)} onBack={() => onMap(undefined)} onDone={onDone} />;
   // CP-kind: a creature, handed over by Creature Studio's Share… ("community:publish:creature:<type>")
   if (map?.startsWith("creature:")) return <PublishCreature name={map.slice(9)} onBack={() => useNav.getState().go("tools", "creatures")} onDone={onDone} />;
+  // Weapon Studio: a weapon, handed over by its Share button ("community:publish:weapon:<name>")
+  if (map?.startsWith("weapon:")) return <PublishWeapon name={map.slice(7)} onBack={() => useNav.getState().go("tools", "weapons")} onDone={onDone} />;
   if (map) return <PublishMap map={map} onBack={() => onMap(undefined)} onDone={onDone} />;
   return (
     <div className="cm-pub">
@@ -804,6 +807,92 @@ function PublishCreature({ name, onBack, onDone }: { name: string; onBack: () =>
         </div>
       </Step>
       <Action note={blocked ? tx("fixWhatsAboveFirst") : !title.trim() || !author.trim() ? tx("giveNameSayMade") : !(r.member || memberFrom(memberText)) ? tx("addGamebananaProfile") : !picture ? tx("takePicture") : tx("nextUploadGamebananasSkins")}>
+        <BusyButton className="btn primary" busy={working !== null} busyLabel={working ?? tx("packing")} label={tx("makePackage")} disabled={blocked || !title.trim() || !author.trim() || !picture || !(r.member || memberFrom(memberText))} onClick={build} />
+      </Action>
+    </div>
+  );
+}
+
+// ---- a weapon (Weapon Studio) ------------------------------------------------------------------------
+
+const WeaponPreview = lazy(() => import("../weapons/WeaponPreview"));
+type WeaponReady = { name: string; display: string; includes: string[]; blockers: string[]; remixOf?: { name: string; author: string; gb: number } | null; member?: number; error?: string };
+
+/** One of your custom weapons, packed under your name with its own files and a picture of it. */
+function PublishWeapon({ name, onBack, onDone }: { name: string; onBack: () => void; onDone: () => void }) {
+  const toast = useToast();
+  const q = useQuery({ queryKey: ["tools", "community", "ready-weapon", name], queryFn: () => getJson<WeaponReady>(`/api/tools/community/publish-weapon/${encodeURIComponent(name)}`), retry: false });
+  const st = useQuery({ queryKey: ["tools", "weapons"], queryFn: ({ signal }) => weaponStatus(signal), retry: false });
+  const w = st.data?.weapons.find((x) => x.name === name);
+  const [title, setTitle] = useState("");
+  const [summary, setSummary] = useState("");
+  const [author, setAuthor, remember] = useAuthor();
+  const [picture, setPicture] = useState<string | null>(null);
+  const [memberText, setMemberText] = useState("");
+  const [done, setDone] = useState<{ pkg: Package; form: Form } | null>(null);
+  const view = useRef<HTMLDivElement>(null);
+  const { working, run } = useBusy();
+  useEffect(() => {
+    if (w) {
+      setTitle((v) => v || w.display || w.name);
+      setSummary((v) => v || w.summary || "");
+    }
+  }, [w?.name]); // eslint-disable-line react-hooks/exhaustive-deps
+  const head = <Head title={w?.display || name} kind={tx("weapon")} onBack={onBack} busy={q.isFetching} onRecheck={() => q.refetch()} />;
+  if (q.isPending) return <div className="cm-pub">{head}<Loading text={tx("readingWeapon")} /></div>;
+  if (q.isError || q.data.error) return <div className="cm-pub">{head}<LoadError text={q.data?.error ?? errorText(q.error, tx("couldntReadWeapon"))} onRetry={() => q.refetch()} /></div>;
+  if (done) return <div className="cm-pub">{head}<Upload pkg={done.pkg} form={done.form} onDone={onDone} /></div>;
+  const r = q.data;
+  const snap = () => {
+    const c = view.current?.querySelector("canvas");
+    try {
+      const url = c?.toDataURL("image/png");
+      if (!url || url.length < 200) return toast(tx("couldntTakePictureWait"), true);
+      setPicture(url);
+    } catch {
+      toast(tx("couldntTakePicture"), true);
+    }
+  };
+  const build = () =>
+    run(tx("packing"), async () => {
+      remember();
+      const res = await post<{ package: Package; form: Form }>(`/api/tools/community/publish-weapon/${encodeURIComponent(name)}`, { title, summary, author, modes: [], screenshots: [], member: r.member || memberFrom(memberText), preview: { name: "preview.png", data: picture ?? "" } });
+      if (res.error) return toast(serverText(res), true);
+      setDone({ pkg: res.package, form: res.form });
+    });
+  const blocked = r.blockers.length > 0;
+  return (
+    <div className="cm-pub" data-testid="cm-pub-weapon">
+      {head}
+      <Step n={1} title={tx("checks")}>
+        <Checks rows={[
+          { state: "ok", title: tx("weaponAlt"), why: tx("weaponSharedUnder", { files: r.includes.join(", ") || tx("weaponNoOwnFiles") }) },
+          ...r.blockers.map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
+          ...(r.remixOf ? [{ state: "ok" as const, title: tx("remixCredit"), why: tx("remixPackagePageCredit", { name: r.remixOf.name, part: r.remixOf.author ? ` by ${r.remixOf.author}` : "" }) }] : []),
+        ]} />
+      </Step>
+      <Step n={2} title={tx("details")}>
+        <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about={tx("aboutThing")} />
+        <MemberField known={r.member ?? 0} value={memberText} setValue={setMemberText} />
+      </Step>
+      <Step n={3} title={tx("pictureNote")} note={tx("turnGoodAngleTake")}>
+        <div className="cm-creature-shot">
+          <div ref={view} className="cm-creature-view">
+            {w ? (
+              <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /> {tx("loading3dView")}</p>}>
+                <WeaponPreview compact w={w} baseName={w.picked.base} />
+              </Suspense>
+            ) : (
+              <p className="muted"><span className="spinner" aria-hidden="true" /> {tx("readingWeapon")}</p>
+            )}
+          </div>
+          <div className="cm-creature-pic">
+            {picture ? <img src={picture} alt={tx("pictureLabel", { name })} /> : <p className="muted small-note">{tx("noPictureYet")}</p>}
+            <button type="button" className="btn small" disabled={!w} onClick={snap}>{picture ? tx("takeAgain") : tx("takePictureAlt")}</button>
+          </div>
+        </div>
+      </Step>
+      <Action note={blocked ? tx("fixWhatsAboveFirst") : !title.trim() || !author.trim() ? tx("giveNameSayMade") : !(r.member || memberFrom(memberText)) ? tx("addGamebananaProfile") : !picture ? tx("takePicture") : tx("nextUploadWeapons")}>
         <BusyButton className="btn primary" busy={working !== null} busyLabel={working ?? tx("packing")} label={tx("makePackage")} disabled={blocked || !title.trim() || !author.trim() || !picture || !(r.member || memberFrom(memberText))} onClick={build} />
       </Action>
     </div>

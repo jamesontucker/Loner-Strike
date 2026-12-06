@@ -50,7 +50,7 @@ function fromArg(arg: string | null): { tab: Tab; map?: string; open?: { model: 
   if (first && (arg === "installed" || arg === "yours" || arg === "publish")) return { tab: "browse" };
   const [a, b] = [arg.split(":")[0], arg.split(":").slice(1).join(":")];
   if (a === "publish") return { tab: "publish", map: b || undefined };
-  if (a === "browse") return { tab: "browse", kind: ["map", "mode", "prefab", "spray", "texture", "creature"].includes(b) ? b : "all" };
+  if (a === "browse") return { tab: "browse", kind: ["map", "mode", "prefab", "spray", "texture", "creature", "weapon"].includes(b) ? b : "all" };
   if (a === "yours") return { tab: "yours" };
   if (a === "installed") return { tab: "installed" };
   if ((a === "mod" || a === "spray") && /^\d+$/.test(b)) return { tab: "browse", open: { model: a === "mod" ? "Mod" : "Spray", id: Number(b) } };
@@ -149,7 +149,7 @@ function BrowseList({ onOpen, kind, setKind }: { onOpen: (e: Entry) => void; kin
       </p>
       <div className="toolbar cm-toolbar">
         <input className="search" type="search" aria-label={tx("searchCreations")} placeholder={tx("searchNamesAuthorsModes")} value={text} onChange={(e) => setText(e.target.value)} />
-        <Segmented label={tx("kind")} values="all map mode prefab spray texture creature" labels={[tx("kindAll"), tx("kindMaps"), tx("kindModes"), tx("kindPrefabs"), tx("kindSprays"), tx("kindTextures"), tx("kindCreatures")].join("|")} current={kind} onPick={setKind} />
+        <Segmented label={tx("kind")} values="all map mode prefab spray texture creature weapon" labels={[tx("kindAll"), tx("kindMaps"), tx("kindModes"), tx("kindPrefabs"), tx("kindSprays"), tx("kindTextures"), tx("kindCreatures"), tx("kindWeapons")].join("|")} current={kind} onPick={setKind} />
         <label className="cm-sort">
           <span className="muted small-note">{tx("sort")}</span>
           <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label={tx("sort")}>
@@ -332,7 +332,7 @@ function Card({ e, onOpen }: { e: Entry; onOpen: () => void }) {
 
 // ---- one creation ----------------------------------------------------------------------------
 
-type Stage = { state: "idle" } | { state: "asking" } | { state: "installing"; job: string; got?: number; size?: number; message?: string } | { state: "done"; map: string | null; prefabs?: string[]; mode?: string; creatures?: string[]; message?: string } | { state: "failed"; message: string };
+type Stage = { state: "idle" } | { state: "asking" } | { state: "installing"; job: string; got?: number; size?: number; message?: string } | { state: "done"; map: string | null; prefabs?: string[]; mode?: string; creatures?: string[]; weapons?: string[]; message?: string } | { state: "failed"; message: string };
 
 function CreationPage({ model, id, onBack }: { model: Model; id: number; onBack: () => void }) {
   const q = useQuery({ queryKey: ["tools", "community", "item", model, id], queryFn: ({ signal }) => details(model, id, signal), retry: false });
@@ -457,6 +457,13 @@ function Creation({ d }: { d: Details }) {
       qc.invalidateQueries({ queryKey: ["tools", "creatures"] });
       return;
     }
+    if (!r.error && r.kind === "weapon") {
+      // Weapon Studio: a weapon goes into weapons.ini as its own block (no install job)
+      setStage({ state: "done", map: null, weapons: r.types ?? [], message: serverText(r, "message") });
+      qc.invalidateQueries({ queryKey: ["tools", "community", "library"] });
+      qc.invalidateQueries({ queryKey: ["tools", "weapons"] });
+      return;
+    }
     if (!r.error && r.kind === "mode") {
       // a Game Mode Studio mode, built on this computer (no install job)
       setStage({ state: "done", map: null, mode: r.mode });
@@ -567,6 +574,13 @@ function Creation({ d }: { d: Details }) {
                 <RemixCreatureButton name={(stage.state === "done" ? stage.creatures?.[stage.creatures.length - 1] : undefined) ?? d.item?.creatures?.[d.item.creatures.length - 1]?.name ?? ""} title={d.name} />
               </div>
             </div>
+          ) : (stage.state === "done" && stage.weapons) || (d.kind === "weapon" && d.installed && stage.state !== "done") ? (
+            <div className="stack-tight" data-testid="cm-weapon-done">
+              <p className="cm-ok">{stage.state === "done" ? stage.message || tx("addedWeapons") : tx("weaponsAlt")}</p>
+              <div className="row">
+                <button className="btn primary" onClick={() => useNav.getState().go("tools", "weapons")}>{tx("openWeaponStudio")}</button>
+              </div>
+            </div>
           ) : stage.state === "done" && stage.prefabs ? (
             <div className="stack-tight">
               <p className="cm-ok"><Trans t={tx} k="addedToYourPrefabLibrary" vars={{ join: stage.prefabs.join(", ") }} /></p>
@@ -578,7 +592,7 @@ function Creation({ d }: { d: Details }) {
             <p className="cm-ok"><Trans t={tx} k="installed" vars={{ sprayNote: d.kind === "spray" ? tx("pickGetMoreSprays") : "" }} /></p>
           ) : (
             <>
-              <button className="btn primary cm-tryit" disabled={!d.canTry || getting !== null} title={!d.canTry ? d.why || (d.trust.allowed ? undefined : trustNote(d.trust)) : undefined} onClick={() => go(false)}>{missingNeeds.length ? tx("justMode") : d.kind === "creature" ? tx("get") : tx("try")}</button>
+              <button className="btn primary cm-tryit" disabled={!d.canTry || getting !== null} title={!d.canTry ? d.why || (d.trust.allowed ? undefined : trustNote(d.trust)) : undefined} onClick={() => go(false)}>{missingNeeds.length ? tx("justMode") : d.kind === "creature" || d.kind === "weapon" ? tx("get") : tx("try")}</button>
               {d.kind === "map" && d.item?.source && <RemixButton model={d.model} id={d.id} name={d.name} />}
               {missingNeeds.length > 0 && (
                 <button className="btn" disabled={!d.canTry || getting !== null} onClick={() => void getEverything()} title={tx("modePlusMapsContent")}>

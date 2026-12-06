@@ -52,8 +52,11 @@
   "removeAsk": "Remove {{weapon}}? Modes and maps that offer it won't have it any more.",
   "busy": {
     "saving": "Saving…",
-    "giving": "Putting it in your hands…"
+    "giving": "Putting it in your hands…",
+    "remixing": "Making your copy…"
   },
+  "remix": "Remix…",
+  "remixed": "Made your own copy.",
   "saved": "Saved.",
   "given": "It's in your hands in the game.",
   "save": "Save",

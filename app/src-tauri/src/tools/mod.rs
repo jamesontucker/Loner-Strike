@@ -41,6 +41,7 @@ pub mod playshots; // MCP: playtest screenshots for publishing a mode
 pub mod creatures;
 pub mod weapons;
 pub mod weaponsend;
+pub mod weaponkind;
 pub mod creaturepack;
 pub mod creaturesrv;
 pub mod creaturekind; // CP-kind: Community's creature kind
@@ -349,6 +350,7 @@ pub fn local_routes() -> Router<Shared> {
         .merge(creatures::routes())
         .merge(weapons::routes())
         .merge(weaponsend::routes())
+        .merge(weaponkind::routes())
 }
 
 /// Builds everything the viewer needs for one map file, uncached (tests and the real-map

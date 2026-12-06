@@ -672,5 +672,16 @@
   },
   "headKind": {
     "studioMode": "Game Mode Studio mode"
-  }
+  },
+  "weapon": "Weapon",
+  "kindWeapons": "Weapons",
+  "addedWeapons": "Added. Modes offer it from the next map.",
+  "weaponsAlt": "It's in your weapons (Weapon Studio, read only there; remix it to change it).",
+  "openWeaponStudio": "Open Weapon Studio",
+  "readingWeapon": "Reading the weapon…",
+  "couldntReadWeapon": "Couldn't read the weapon.",
+  "weaponAlt": "Weapon",
+  "weaponSharedUnder": "Shared under your GameBanana account, with its own files: {{files}}.",
+  "weaponNoOwnFiles": "none (it uses the game's)",
+  "nextUploadWeapons": "Next: upload it to GameBanana's Skins > Weapons."
 }

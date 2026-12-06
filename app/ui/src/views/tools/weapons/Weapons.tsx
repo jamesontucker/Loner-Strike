@@ -15,6 +15,7 @@ import { matches, searchWords } from "../common/search";
 import { useToolCrumbs } from "../common/shell";
 import { checkWeapons, giveInGame, liveStatus, plain, saveWeapons, weaponStatus, type Checked, type Problem, type Status, type Weapon } from "./weaponsApi";
 import { WeaponForm } from "./WeaponForm";
+import { remixWeapon } from "../community/communityApi";
 import { ModesTab } from "./ModesTab";
 import { SendWeapons } from "./SendWeapons";
 import "../creatures/creatures.css";
@@ -139,6 +140,18 @@ export default function Weapons() {
         reset(r.status);
       }
       void qc.invalidateQueries({ queryKey: ["tools", "weapons", "modes"] });
+    });
+  // an installed (community) weapon copied into your own (credited), then opened
+  const remixIt = (name: string) =>
+    run(tx("busy.remixing"), async () => {
+      const r = await remixWeapon(name);
+      if (r.error) return toast(serverText(r), true);
+      toast(r.message ? serverText(r, "message") : tx("remixed"));
+      const fresh = await qc.fetchQuery({ queryKey: ["tools", "weapons"], queryFn: ({ signal }) => weaponStatus(signal) });
+      reset(fresh);
+      setInst(null);
+      const i = fresh.weapons.findIndex((x) => x.name === r.name);
+      if (i >= 0) setSel(i);
     });
   const tryIt = () =>
     run(tx("busy.giving"), async () => {
@@ -286,9 +299,12 @@ export default function Weapons() {
               </section>
               <section className="panel cs-main ws-traits" aria-label={tx("traits")}>
                 {installed && (
-                  <p className="banner cs-placed-how">
-                    <Trans t={tx} k="fromCommunity" vars={{ from: installed.from ?? "" }} components={{ strong: <strong /> }} />
-                  </p>
+                  <div className="banner cs-placed-how">
+                    <p>
+                      <Trans t={tx} k="fromCommunity" vars={{ from: installed.from ?? "" }} components={{ strong: <strong /> }} />
+                    </p>
+                    <BusyButton className="btn small" busy={working === tx("busy.remixing")} disabled={!!working || dirty} title={dirty ? tx("saveFirst") : undefined} label={tx("remix")} busyLabel={tx("busy.remixing")} onClick={() => remixIt(installed.name)} />
+                  </div>
                 )}
                 <WeaponForm
                   key={(installed ? "i:" : "w:") + shown.name + sel}
