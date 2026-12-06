@@ -177,7 +177,25 @@ export function entities() {
  *  panel layouts, flips and turns, line up), and Shortcuts.ts's three key sets. */
 export function editorCommands() {
   const dir = join(root, "app/ui/src/views/tools/editor");
-  const src = read(join(dir, "commands.ts"));
+  // (the app's words are locale keys: get label() { return tr("editor:commands.newMap"); } reads as
+  // label: "New map", its English)
+  const catalogs = {};
+  const english = (key) => {
+    const [ns, path] = key.split(":");
+    catalogs[ns] ??= json(join(root, `app/ui/src/locales/en/${ns}.json`));
+    const text = path.split(".").reduce((o, k) => o?.[k], catalogs[ns]);
+    return typeof text === "string" ? text : null;
+  };
+  const source = (file) => {
+    const text = read(join(dir, file));
+    const ns = /const tx = [^\n]*tr\(k, v, "(\w+)"\)/.exec(text)?.[1] ?? "editor";
+    return text.replace(/(?:get (label|title)\(\) \{\s*return t[rx]\("([^"]+)"\);?\s*\}|\b(label|title): t[rx]\("([^"]+)"\))/g, (all, g, gkey, f, fkey) => {
+      const k = g ?? f, key = gkey ?? fkey;
+      const t = english(key.includes(":") ? key : `${ns}:${key}`);
+      return t ? `${k}: ${JSON.stringify(t)}` : all;
+    });
+  };
+  const src = source("commands.ts");
   const cmds = {};
   // the written-out ones: { id: "…", label: "…", menu: "…", … } (over one or more lines)
   const ids = [...src.matchAll(/\bid: "([a-z]+\.[A-Za-z0-9.]+)"/g)];
@@ -188,7 +206,7 @@ export function editorCommands() {
     if (label && menu) cmds[m[1]] = { label, menu, hidden: /hidden: true/.test(body.split("run:")[0]) };
   });
   const list = (file, name) => {
-    const t = read(join(dir, file));
+    const t = source(file);
     const block = t.slice(t.indexOf(name), t.indexOf("];", t.indexOf(name)));
     return [...block.matchAll(/\{ id: "([^"]+)", (?:label|title): "([^"]+)"/g)].map((m) => ({ id: m[1], label: m[2] }));
   };
@@ -197,7 +215,7 @@ export function editorCommands() {
   for (const v of ["3d", "top", "front", "side"]) cmds[`view.${v}`] = { label: `${v === "3d" ? "3D" : v[0].toUpperCase() + v.slice(1)} view`, menu: "View" };
   for (const n of list("navigation.ts", "export const NAV_PRESETS")) cmds[`view.nav.${n.id}`] = { label: `Move like ${n.label}`, menu: "View" };
   for (const p of list("dockPanels.tsx", "DOCK_PANELS")) cmds[`panel.${p.id}`] = { label: `Panel: ${p.label}`, menu: "View" };
-  const ds = read(join(dir, "dockState.ts"));
+  const ds = source("dockState.ts");
   const presets = ds.slice(ds.indexOf("export const DOCK_PRESETS"));
   for (const m of presets.matchAll(/^\s{2}(\w+): \{\s*label: "([^"]+)"/gm)) cmds[`dock.${m[1]}`] = { label: `Panel layout: ${m[2]}`, menu: "View" };
   const AX = ["X", "Y", "Z"];
