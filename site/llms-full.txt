@@ -16,7 +16,7 @@ People who still play CS 1.6 or Condition Zero, mostly against bots, and want th
 - Your own copy of Counter-Strike 1.6 and/or Condition Zero (bring your own game; Loner-Strike never includes or downloads it).
 - Windows: download and open Loner-Strike; setup finds the game.
 - Mac: the Mac version of Counter-Strike can't run mods. Install Windows Steam and the game in CrossOver (paid, free trial), and Loner-Strike finds it there. With Parallels, run the Windows version of Loner-Strike inside the Windows virtual machine.
-- Linux and the Steam Deck (beta): the AppImage (any 64-bit Linux and the Steam Deck), the .deb (Ubuntu, Mint, Pop!_OS) or the .rpm (Fedora, Nobara). Works with Steam's own Counter-Strike, native or through Proton; setup finds Steam, including Flatpak and Snap. On the Steam Deck, run setup in Desktop Mode, then play in Game Mode (map two buttons to F3 and F4 for the menus). Windows Steam inside Wine, Lutris or Bottles isn't supported.
+- Linux and the Steam Deck: the AppImage (any 64-bit Linux and the Steam Deck), the .deb (Ubuntu, Mint, Pop!_OS) or the .rpm (Fedora, Nobara). Works with Steam's own Counter-Strike, native or through Proton; setup finds Steam, including Flatpak and Snap. On the Steam Deck, run setup in Desktop Mode, then play in Game Mode (map two buttons to F3 and F4 for the menus); the tools (the map editor and the studios) are for Desktop Mode. Windows Steam inside Wine, Lutris or Bottles isn't supported.
 - Everything it changes is backed up and can be removed from the app.
 
 ## Bots
@@ -95,7 +95,7 @@ A Tools section in the app for making things:
 ## The app
 
 - Guided setup that finds your game, on Windows or a Mac with CrossOver.
-- The sidebar for your own game is grouped like a server's tabs: Game (Play, Bots, Rules, Fun, Add-ons, Rotation & extras), People (Players, Moderation, Stats, Admins, Welcome page), Online (Play with friends, Find servers), My library (Maps, Mods, Skins & models, Sounds, Get more) and Hosting (Servers), plus Tools (Beta). A bar on every page says whether you're changing your own game or a server, with Back to my game.
+- The sidebar for your own game is grouped like a server's tabs: Game (Play, Bots, Rules, Fun, Add-ons, Rotation & extras), People (Players, Moderation, Stats, Admins, Welcome page), Online (Play with friends, Find servers), My library (Maps, Mods, Skins & models, Sounds, Get more) and Hosting (Servers), plus Tools. A bar on every page says whether you're changing your own game or a server, with Back to my game.
 - Bots, Rules, Fun and Add-ons can be changed before a game starts; changes apply when you start one.
 - An in-game menu on F3, and quick actions in the app while you play: pause, round (including Start a mode vote), map, bot count with difficulty and style, god mode, noclip, announce and more.
 - Control it from your phone by scanning a QR code on the same Wi-Fi. Actions that delete or reinstall stay on the computer.
@@ -116,7 +116,7 @@ Does it work on a Mac?
 Through CrossOver (Windows Steam inside it), or with Parallels by running the Windows version in the virtual machine. Not with the Mac version of Counter-Strike.
 
 Does it work on Linux or the Steam Deck?
-Yes, in beta since 1.1: the AppImage, .deb or .rpm, with Steam's native Counter-Strike or Proton. On the Deck, run setup in Desktop Mode and play in Game Mode.
+Yes, since 1.1: the AppImage, .deb or .rpm, with Steam's native Counter-Strike or Proton. On the Deck, run setup and the tools in Desktop Mode; playing works in Game Mode too.
 
 Windows says it protected my PC.
 That's SmartScreen, which warns about apps that aren't widely downloaded yet. Click More info, then Run anyway.
