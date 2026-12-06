@@ -506,7 +506,9 @@
     "limits": "Only the game's keys can trigger things: fire, alt fire, reload and use. Alt actions need animations in the first-person model to look right. Behaviors run on the server, so online they show a ping late.",
     "who": {
       "target": "the one hit",
-      "self": "the shooter"
+      "self": "the shooter",
+      "team": "team",
+      "enemy": "enemies"
     },
     "to": {
       "proj": "the projectile",
@@ -562,7 +564,11 @@
       "mark": "glows so everyone sees them",
       "spawn": "launches projectiles of another weapon from the spot",
       "power": "everything its holder deals is times this",
-      "invisible": "see-through (0 unseen, 255 seen)"
+      "invisible": "see-through (0 unseen, 255 seen)",
+      "double_jump": "extra jumps in the air (time 0: for as long as it's on)",
+      "wall_climb": "moving into a wall while holding jump climbs it",
+      "aura": "heals everyone near each half second (a negative heal hurts)",
+      "scream": "slows enemies near (factor 0 freezes) and shakes their screen, not through walls"
     },
     "key": {
       "to": "To",
@@ -593,8 +599,13 @@
       "proj": "Projectile",
       "spread": "Spread",
       "alpha": "See-through",
-      "who": "On"
-    }
+      "who": "On",
+      "jumps": "Jumps"
+    },
+    "double_jump": "Double jump",
+    "wall_climb": "Wall climb",
+    "aura": "Aura",
+    "scream": "Scream"
   },
   "trg": {
     "primary": "Fire",

@@ -103,6 +103,13 @@ function BehaviorRow({ e, schema, weapons, onChange, onRemove }: { e: Entry; sch
     const set = (nv: string) => onChange(setKv(e, k, nv));
     if (k === "telefrag" || k === "deflect")
       return <input type="checkbox" checked={v === "1"} onChange={(x) => set(x.target.checked ? "1" : "")} />;
+    if (k === "who" && e.word === "aura")
+      return (
+        <select value={v || "team"} onChange={(x) => set(x.target.value === "team" ? "" : x.target.value)}>
+          <option value="team">{tx("bh.who.team")}</option>
+          <option value="enemy">{tx("bh.who.enemy")}</option>
+        </select>
+      );
     if (k === "who")
       return (
         <select value={v || "target"} onChange={(x) => set(x.target.value === "target" ? "" : x.target.value)}>
@@ -166,8 +173,9 @@ function BehaviorRow({ e, schema, weapons, onChange, onRemove }: { e: Entry; sch
   );
 }
 
-/** One event's effects or one trigger's behaviors: rows, "Add", up to the per-event cap. */
-function ListField({ value, kind, schema, weapons, onChange }: { value: string; kind: "effects" | "behaviors"; schema: LayerSchema; weapons: string[]; onChange: (v: string) => void }) {
+/** One event's effects or one trigger's behaviors: rows, "Add", up to the per-event cap (Class
+ *  Studio's abilities and passive triggers use it too: one behavior list editor). */
+export function ListField({ value, kind, schema, weapons, onChange, label }: { value: string; kind: "effects" | "behaviors"; schema: LayerSchema; weapons: string[]; onChange: (v: string) => void; label?: string }) {
   const list = entries(value);
   const max = schema.caps.perEvent ?? 4;
   const put = (l: Entry[]) => onChange(joinEntries(l));
@@ -181,7 +189,7 @@ function ListField({ value, kind, schema, weapons, onChange }: { value: string; 
         ),
       )}
       {list.length < max && (
-        <button type="button" className="btn small ws-add" onClick={() => put([...list, { word: kind === "effects" ? "sparks" : "knockback", kv: [] }])}>
+        <button type="button" className="btn small ws-add" aria-label={label} onClick={() => put([...list, { word: kind === "effects" ? "sparks" : "knockback", kv: [] }])}>
           {kind === "effects" ? tx("fx.add") : tx("bh.add")}
         </button>
       )}
