@@ -7,7 +7,7 @@
  *
  * Written behavior lists (weapons.ini on_<trigger> keys):
  *
- *     <behavior> key=value ...; <behavior> ...        (up to LSAB_PER behaviors)
+ *     <behavior> key=value ... | <behavior> ...        (up to LSAB_PER behaviors)
  *
  * The host plugin:
  *   - calls lsab_init() in plugin_init and lsab_think() every server frame (or 0.05 s);
@@ -240,14 +240,17 @@ stock lsab_defaults(ab[LsAb], kind)
 	}
 }
 
-/* "behavior key=value ...; ..." into out (max at most); returns how many */
+/* "behavior key=value ... | ..." into out (max at most); returns how many */
 stock lsab_parse(const text[], out[][LsAb], max)
 {
 	new n = 0, rest[400], one[160], word[48], key[16], val[40];
 	copy(rest, charsmax(rest), text);
 	while (rest[0] && n < max)
 	{
-		strtok(rest, one, charsmax(one), rest, charsmax(rest), ';');
+		/* (entries are split by | : weapons.ini takes ; as a comment) */
+		new tmp[400];
+		copy(tmp, charsmax(tmp), rest);
+		strtok(tmp, one, charsmax(one), rest, charsmax(rest), '|');
 		trim(one);
 		if (!one[0])
 			continue;

@@ -84,15 +84,15 @@ export type LayerSchema = {
   caps: Record<string, number>;
 };
 
-/** "word k=v k=v; word ..." as weaponlayer.rs `entries` reads it. */
+/** "word k=v k=v | word ..." as weaponlayer.rs `entries` reads it (| between: weapons.ini takes ; as a comment). */
 export type Entry = { word: string; kv: [string, string][] };
 export const entries = (text: string | undefined): Entry[] =>
   (text ?? "")
-    .split(";")
+    .split("|")
     .map((p) => p.trim().split(/\s+/).filter(Boolean))
     .filter((p) => p.length > 0)
     .map(([word, ...rest]) => ({ word: word.toLowerCase(), kv: rest.filter((x) => x.includes("=")).map((x) => [x.slice(0, x.indexOf("=")).toLowerCase(), x.slice(x.indexOf("=") + 1)] as [string, string]) }));
-export const joinEntries = (list: Entry[]) => list.map((e) => [e.word, ...e.kv.filter(([, v]) => v !== "").map(([k, v]) => `${k}=${v}`)].join(" ")).join("; ");
+export const joinEntries = (list: Entry[]) => list.map((e) => [e.word, ...e.kv.filter(([, v]) => v !== "").map(([k, v]) => `${k}=${v}`)].join(" ")).join(" | ");
 export const getKv = (e: Entry, k: string) => e.kv.find(([x]) => x === k)?.[1] ?? "";
 export const setKv = (e: Entry, k: string, v: string): Entry => ({ ...e, kv: e.kv.some(([x]) => x === k) ? e.kv.map(([x, y]) => (x === k ? [x, v] : [x, y])) : [...e.kv, [k, v]] });
 

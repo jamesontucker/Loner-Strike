@@ -34,6 +34,7 @@
 #include <hamsandwich>
 #include <cstrike>
 #include <fun>
+#include <engine>
 #include <ls_lang>
 /* the shared effects (one system with Game Mode Studio) and behaviors (shared with abilities) */
 #include <ls_fx>
@@ -248,6 +249,7 @@ public plugin_precache()
 	g_sprTrail = precache_model("sprites/laserbeam.spr");
 	g_sprExplode = precache_model("sprites/zerogxplode.spr");
 	precache_sound("items/gunpickup2.wav");
+	precache_creatures();
 	precache_sound("items/smallmedkit1.wav");
 }
 
@@ -863,6 +865,36 @@ stock load_weapons()
 			g_proj[g_pSplit[w]] = PJ_BOLT;
 		}
 	}
+}
+
+/* creature types the weapons spawn: loaded with the map (the brain reads ls_creature_precache) */
+stock precache_creatures()
+{
+	if (!get_cvar_pointer("ls_creature_precache"))
+		return;
+	new cur[256];
+	get_cvar_string("ls_creature_precache", cur, charsmax(cur));
+	if (equali(cur, "all"))
+		return;
+	new bool:changed = false;
+	for (new w = 0; w < g_n; w++)
+		for (new t = 0; t < TRG_COUNT; t++)
+			for (new k = 0; k < g_bhn[BHI(w, t)]; k++)
+			{
+				if (g_bh[BHI(w, t)][k][LSAB_KIND] != LSAB_CREATURE || !g_bh[BHI(w, t)][k][LSAB_WORD][0])
+					continue;
+				new padded[280], pw[36];
+				formatex(padded, charsmax(padded), " %s ", cur);
+				formatex(pw, charsmax(pw), " %s ", g_bh[BHI(w, t)][k][LSAB_WORD]);
+				if (containi(padded, pw) >= 0)
+					continue;
+				if (cur[0])
+					add(cur, charsmax(cur), " ");
+				add(cur, charsmax(cur), g_bh[BHI(w, t)][k][LSAB_WORD]);
+				changed = true;
+			}
+	if (changed)
+		set_cvar_string("ls_creature_precache", cur);
 }
 
 stock bool:valid_name(const n[])
@@ -2121,18 +2153,28 @@ stock run_behavior(w, t, const ab[LsAb], const ctx[LsAbCtx])
 			return lsab_shield(owner, ab[LSAB_A], ab[LSAB_B], ab[LSAB_C] > 0.0);
 		case LSAB_CREATURE:
 		{
-			/* Creature Studio's plugin, if running (no hard dependency) */
+			/* a Creature Studio type, spawned by the bot brain (ls_creature; precached at map start) */
+			if (!get_cvar_pointer("ls_creature_ver") || !ab[LSAB_WORD][0])
+				return 0;
 			new count = clamp(floatround(ab[LSAB_B]), 1, 4), made = 0;
 			for (new i = 0; i < count; i++)
 			{
-				if (callfunc_begin("api_spawn_at", "gm_creatures.amxx") != 1)
+				if (global_get(glb_maxEntities) - engfunc(EngFunc_NumberOfEntities) < max(get_pcvar_num(g_cEdicts), 16))
+				{
+					refused("the server is near its entity limit (lsw_edict_room)");
 					break;
-				callfunc_push_str(ab[LSAB_WORD]);
-				callfunc_push_float(pos[0] + float(i) * 40.0);
-				callfunc_push_float(pos[1]);
-				callfunc_push_float(pos[2] + 8.0);
-				callfunc_push_int(owner);
-				if (callfunc_end() > 0)
+				}
+				new e = create_entity("ls_creature");
+				if (e <= 0)
+					break;
+				DispatchKeyValue(e, "type", ab[LSAB_WORD]);
+				new Float:o[3];
+				o[0] = pos[0] + float(i % 2) * 40.0 - 20.0 * float(count > 1);
+				o[1] = pos[1] + float(i / 2) * 40.0;
+				o[2] = pos[2] + 16.0;
+				entity_set_origin(e, o);
+				DispatchSpawn(e);
+				if (is_valid_ent(e) && !(entity_get_int(e, EV_INT_flags) & FL_KILLME))
 					made++;
 			}
 			return made;

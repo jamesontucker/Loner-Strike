@@ -21,9 +21,9 @@ pub enum Kind {
     Weapon,
     /// a game file (models/*.mdl, sound/*.wav written without sound/)
     File { dir: &'static str, ext: &'static str },
-    /// effects: "<kind> key=value ...; ..."
+    /// effects: "<kind> key=value ... | ..." (| between: weapons.ini takes ; as a comment)
     Effects,
-    /// behaviors: "<behavior> key=value ...; ..."
+    /// behaviors: "<behavior> key=value ... | ..."
     Behaviors,
 }
 
@@ -236,20 +236,20 @@ pub fn normalize(key: &str, value: &str) -> String {
             _ => String::new(),
         },
         Kind::Weapon => v.to_ascii_lowercase(),
-        // lists: one space between words, "; " between entries
+        // lists: one space between words, " | " between entries
         Kind::Effects | Kind::Behaviors => v
-            .split(';')
+            .split('|')
             .map(|p| p.split_whitespace().collect::<Vec<_>>().join(" "))
             .filter(|p| !p.is_empty())
             .collect::<Vec<_>>()
-            .join("; "),
+            .join(" | "),
         Kind::File { .. } => v.to_string(),
     }
 }
 
 /// One entry of an effect or behavior list: its word and key=value pairs.
 pub fn entries(text: &str) -> Vec<(String, Vec<(String, String)>)> {
-    text.split(';')
+    text.split('|')
         .filter_map(|p| {
             let mut it = p.split_whitespace();
             let word = it.next()?.to_ascii_lowercase();
@@ -469,7 +469,7 @@ pub fn rewrite(
                     parts.join(" ")
                 })
                 .collect::<Vec<_>>()
-                .join("; "),
+                .join(" | "),
             _ => v.clone(),
         };
         out.insert(key.clone(), nv);
@@ -494,8 +494,28 @@ mod tests {
         assert_eq!(normalize("proj_sticky", "WORLD"), "world");
         assert_eq!(normalize("proj_sticky", "none"), "");
         assert_eq!(normalize("proj_sticky", "glue"), "");
-        assert_eq!(normalize("fx_hit", " sparks   count=2 ;; light color=1,2,3 "), "sparks count=2; light color=1,2,3");
+        assert_eq!(normalize("fx_hit", " sparks   count=2 || light color=1,2,3 "), "sparks count=2 | light color=1,2,3");
         assert_eq!(normalize("nope", "1"), "");
+    }
+
+    /// A list survives weapons.ini: written and read back whole (the file takes ; and # as
+    /// comments, so entries are split by |).
+    #[test]
+    fn lists_survive_the_file() {
+        let mut w = super::super::weapons::defaults("zoo");
+        w.set("on_hit", "knockback force=600 | freeze time=1 | mark time=3 color=255,0,0");
+        w.set("fx_hit", "light color=1,2,3 | sparks count=2");
+        w.set("proj_bounces", "3");
+        let text = super::super::weapons::write("", &[w.clone()]);
+        let back = super::super::weapons::parse(&text);
+        assert_eq!(back[0].more, w.more, "{text}");
+        assert_eq!(entries(&back[0].more["on_hit"]).len(), 3);
+        // and edited in place, a key back to its default leaves the file
+        let mut w2 = back[0].clone();
+        w2.set("proj_bounces", "0");
+        w2.set("fx_hit", "");
+        let text2 = super::super::weapons::write(&text, &[w2]);
+        assert!(!text2.contains("proj_bounces") && !text2.contains("fx_hit") && text2.contains("on_hit"), "{text2}");
     }
 
     #[test]
@@ -511,16 +531,16 @@ mod tests {
     #[test]
     fn checks_lists_and_references() {
         let names = ["disc", "bomb"];
-        let ok = check("disc", &m(&[("fx_hit", "sparks; light color=255,0,0 size=100"), ("on_secondary", "teleport telefrag=1"), ("proj_split", "bomb")]), &names, false);
+        let ok = check("disc", &m(&[("fx_hit", "sparks | light color=255,0,0 size=100"), ("on_secondary", "teleport telefrag=1"), ("proj_split", "bomb")]), &names, false);
         assert!(ok.iter().all(|p| !p.error), "{ok:?}");
-        let bad = check("disc", &m(&[("fx_hit", "rainbow"), ("on_hit", "explode radius=1; teleport to=moon"), ("proj_split", "ghost"), ("on_fire", "zoom")]), &names, false);
+        let bad = check("disc", &m(&[("fx_hit", "rainbow"), ("on_hit", "explode radius=1 | teleport to=moon"), ("proj_split", "ghost"), ("on_fire", "zoom")]), &names, false);
         assert!(bad.iter().any(|p| p.field == "fx_hit" && p.error));
         assert!(bad.iter().any(|p| p.field == "on_hit" && p.error && p.text.contains("proj, hit or aim")));
         assert!(bad.iter().any(|p| p.field == "proj_split" && p.error));
         assert!(bad.iter().any(|p| p.field == "on_fire" && !p.error), "an unknown key is a note");
         let me = check("disc", &m(&[("proj_split", "disc")]), &names, false);
         assert!(me.iter().any(|p| p.error && p.text.contains("itself")));
-        let five = check("disc", &m(&[("fx_fire", "sparks; sparks; sparks; sparks; sparks")]), &names, false);
+        let five = check("disc", &m(&[("fx_fire", "sparks | sparks | sparks | sparks | sparks")]), &names, false);
         assert!(five.iter().any(|p| p.error));
     }
 
@@ -538,12 +558,12 @@ mod tests {
 
     #[test]
     fn rewrite_moves_files_and_renames() {
-        let more = m(&[("fx_hit", "sprite sprite=sprites/my/a.spr size=3"), ("snd_use", "my/x.wav"), ("proj_split", "bomb"), ("on_secondary", "mode to=alt; heal hps=5"), ("proj_bounces", "2")]);
+        let more = m(&[("fx_hit", "sprite sprite=sprites/my/a.spr size=3"), ("snd_use", "my/x.wav"), ("proj_split", "bomb"), ("on_secondary", "mode to=alt | heal hps=5"), ("proj_bounces", "2")]);
         let out = rewrite(&more, &mut |f: &str| format!("moved/{f}"), &|n: &str| format!("gb1_{n}"));
         assert_eq!(out["fx_hit"], "sprite sprite=moved/sprites/my/a.spr size=3");
         assert_eq!(out["snd_use"], "moved/sound/my/x.wav".trim_start_matches("sound/"));
         assert_eq!(out["proj_split"], "gb1_bomb");
-        assert_eq!(out["on_secondary"], "mode to=gb1_alt; heal hps=5");
+        assert_eq!(out["on_secondary"], "mode to=gb1_alt | heal hps=5");
         assert_eq!(out["proj_bounces"], "2");
     }
 
@@ -571,6 +591,6 @@ mod tests {
 
     #[test]
     fn needs_lists_other_weapons() {
-        assert_eq!(needs(&m(&[("proj_split", "bomb"), ("on_secondary", "mode to=alt; spawn proj=bomb count=2")])), vec!["alt", "bomb"]);
+        assert_eq!(needs(&m(&[("proj_split", "bomb"), ("on_secondary", "mode to=alt | spawn proj=bomb count=2")])), vec!["alt", "bomb"]);
     }
 }

@@ -11,7 +11,7 @@
  *
  * Written effect lists (weapons.ini fx_<event> keys, and anything else that wants them):
  *
- *     <kind> key=value key=value ...; <kind> ...
+ *     <kind> key=value key=value ... | <kind> ...
  *
  *   kinds:  light smoke sparks tracer beam trail decal blood explosion ring streak sprite
  *           firework implosion tar teleport lava shake fade
@@ -263,7 +263,7 @@ stock lsfx_sprite_file(const p[])
 	return precache_model(p);
 }
 
-/* "kind key=value ...; kind ..." into out (max at most); call it in plugin_precache (a named
+/* "kind key=value ... | kind ..." into out (max at most); call it in plugin_precache (a named
    sprite is precached then). Unknown kinds and keys are skipped. */
 stock lsfx_parse(const text[], out[][LsFx], max)
 {
@@ -271,7 +271,10 @@ stock lsfx_parse(const text[], out[][LsFx], max)
 	copy(rest, charsmax(rest), text);
 	while (rest[0] && n < max)
 	{
-		strtok(rest, one, charsmax(one), rest, charsmax(rest), ';');
+		/* (entries are split by | : weapons.ini takes ; as a comment) */
+		new tmp[400];
+		copy(tmp, charsmax(tmp), rest);
+		strtok(tmp, one, charsmax(one), rest, charsmax(rest), '|');
 		trim(one);
 		if (!one[0])
 			continue;

@@ -15,7 +15,7 @@ const base = {
 const row = (name: string, w: Record<string, unknown>) => ({ ...base, name, display: name, ...w, picked: { base: "usp", auto: true, slot: 1, rate: 0.15 }, summary: "a test weapon" });
 export const WEAPONS = [
   row("translocator", { class: "pistol", damage: 0, clip: 1, reserve: 0, rate: 0.6, fire_mode: "semi", projectile: "grenade", proj_speed: 900, proj_gravity: 0.8, more: { role: "movement", ammo_use: "0", proj_bounces: "4", proj_elastic: "0.45", proj_sticky: "world", proj_life: "30", proj_max: "1", on_secondary: "teleport telefrag=1", fx_trail: "trail color=80,160,255 size=4 life=0.6", fx_bounce: "sparks" } }),
-  row("chain", { damage: 30, rate: 0.5, fire_mode: "semi", spread: "laser", more: { chain: "3", chain_range: "400", fx_trail: "beam color=120,170,255 size=30 life=0.2", fx_hit: "light color=120,170,255 size=150 life=0.3; sparks count=2", fx_kill: "ring color=255,80,60 size=200; shake who=near" } }),
+  row("chain", { damage: 30, rate: 0.5, fire_mode: "semi", spread: "laser", more: { chain: "3", chain_range: "400", fx_trail: "beam color=120,170,255 size=30 life=0.2", fx_hit: "light color=120,170,255 size=150 life=0.3 | sparks count=2", fx_kill: "ring color=255,80,60 size=200 | shake who=near" } }),
   row("medkit", { more: { kind: "item", item_use: "carry", on_use: "heal hps=50" } }),
 ];
 
