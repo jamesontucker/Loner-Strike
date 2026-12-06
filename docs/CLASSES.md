@@ -273,6 +273,44 @@ Not done here: `gm_classes` isn't in the app's plugin lists yet (`setup/core.rs`
 `ALWAYS_ON`, the Rust side's), and `weaponlayer.rs`'s behavior schema doesn't know the four new
 behaviors. Ability kills are named in chat only for damage an ability deals itself.
 
+**Integrations (as built, 2026-12-06).** `gm_lsczp.sma` (listed after gm_lswzp in zombie, zp5 and
+ze `.plugins.ini`; gm_classes must load before it): which ZP runs is told by which ZP natives were
+there at load (its cvars don't exist yet while precaching, when classes must be registered); the
+mode's offered `side = zombie` classes become ZP zombie classes (4.x: hp, speed x 250, gravity,
+knockback, model or `zombie_source`, ZP's `v_knife_zombie.mdl`; 5.0: speed as ZP's multiplier,
+`zp_class_zombie_register_kb`, ZP's default claws), `side = human`/`any` ones ZP 5.0 human classes.
+On infection/cure gm_lsczp calls `api_zp`: ZP keeps model, health, speed, gravity and knockback, the
+class adds abilities, triggers, jump and the HUD line (a "lite" class); nemesis, assassin, survivor
+and sniper get none; on 4.x a human keeps gm_classes' own pick (given again after an antidote).
+gm_classes asks `api_owned` and leaves those players alone (its menu says ZP picks). Jailbreak:
+`role` classes go to their side as before; gm_jail calls `lsc_equip` after its own equip (a class's
+weapons over the guards' M4/deagle, not a prisoner's "picked up a gun": `lsc_giving`) and
+`lsc_suspend` for both duelists of a last request (abilities, triggers, HUD off; stock speed,
+gravity, jump, knockback) till it ends. gm_components: `classes=` on `ls_weapon_spawner` and
+`ls_pickup` (only those classes take it, others get "Only for: Scout, Tank" now and then; without
+gm_classes the key does nothing); `ls_class_changer` (point, `classes=`, `team=`, `model=`, default
+`models/w_kevlar.mdl`, a HUD hint within 64 units): USE within 64 units opens the menu with those
+classes (the mode's offer, or any named class in a mode with no classes file), the pick applies at
+once with no more health than before. New API: `api_in`, `api_menu`, `api_suspend`, `api_equip`,
+`api_giving`, `api_zpinfo`, `api_zp`; the mode's offer is read while precaching now. Creature
+`hates = class:<name>` is not done: hates is evaluated in the ReGameDLL brain (`LsIsHostilePlayer`
+in `dlls/creature/creature.cpp`, an int 0/1/2), which can't call AMXX; it would take gm_classes
+publishing each player's class where the DLL can read it (e.g. a server-side info key `*lsc`),
+`LsHatesFromString` keeping a `class:` list, and the checks there. The deagle buy on the bench:
+not gm_classes. With gm_classes paused it still failed: bots on aim_map are never in a buy zone
+(`cs_get_user_buyzone` 0) and the bench's `mp_buytime` is 0.25; the class hooks only refuse a
+class with `allow`/`forbid` lists.
+
+Tested on C1 (aim_map classic, de_dust2 zp5, zm_deko2 zombie (4.3); 4 bots, four short runs, each
+stopped and checked with ps): a spawner `item=ak47 classes=tank` left alone by a scout standing on
+it, `classes=scout` taken; an `ls_pickup classes=tank` staying under a scout and taken once he
+became a tank; a bot holding USE by a changer opening it (another bot elsewhere on the map not), the station pick
+applying tank with health kept at 90; suspend (maxspeed 186.9 to the M249's stock 219.9, ability
+refused, back to 186.9); ZP 5.0: runner registered as zombie class 6, medic as human class 2, an
+infected runner on ZP's 2000 hp, 274.9 maxspeed, 0.8 gravity with the class's jump and scream, a
+cure giving medic, raptor/classic humans no class; ZP 4.3: runner class 5, the same stats, an
+antidote giving the medic pick back. Bench plugins (not shipped) drove it.
+
 **Ubuntu list (in game, as a human, one bench):**
 1. The pick menu: looks (two lines a class, the stats and abilities line, `*` on yours, full and
    other-team classes grayed out), paging past 5 classes, a pick applying now in the first 10 s and
@@ -286,3 +324,14 @@ behaviors. Ability kills are named in chat only for damage an ability deals itse
 6. A custom weapon in `weapons` (`lsw:<name>`) given at spawn and `allow = pistol` refusing a rifle
    from the floor and the buy menu (and a custom weapon's buy via `lsw_on_buy`).
 7. The chat line for an ability kill (a scream can't kill; try `damage amount=200` on an ability).
+8. Buy a deagle in a real buy zone with a class that allows everything, and with `allow = pistol`
+   (the deagle goes through), an AWP with `forbid = awp` (refused, center message).
+9. A map with `ls_class_changer`: the HUD hint, USE opening the menu with only its classes, the pick
+   at once (health not raised); `ls_weapon_spawner`/`ls_pickup` with `classes=`: the "Only for"
+   message as another class, taken as the right one.
+10. Zombie Plague 4.3 and ZP 5.0 (zp5, ze): ZP's zombie class menu listing the class with its
+   description, infected as it (model, speed, gravity, knockback feel), its ability keys and HUD
+   line as a zombie; ZP 5.0's human class menu; gm_classes' `/class` saying ZP picks.
+11. Jailbreak with `jailbreak.classes.ini` (a guard and a prisoner class): each side's menu, the
+   guard class's weapons after the M4/deagle, a prisoner class weapon not making you a rebel, and a
+   last request with the class's abilities and speed off until it ends.
