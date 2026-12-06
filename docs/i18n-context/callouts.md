@@ -1,6 +1,6 @@
 # callouts: Callouts (place names)
 
-Tools, Map tools, Callouts: names places on a map ("Long", "Catwalk", "BombsiteA") by painting
+Tools, Map extras, Callouts: names places on a map ("Long", "Catwalk", "BombsiteA") by painting
 them onto the bots' nav areas. Bots then say where they are on the radio ("enemy spotted at
 Long") and understand places in bot chat and voice commands. Used by map makers and players
 who want bots to talk about a custom map.

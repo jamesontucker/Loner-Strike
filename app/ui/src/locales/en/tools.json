@@ -13,21 +13,25 @@
   "facing": "{{xyz}} · facing {{degrees}}°",
   "getMap": "Get the map",
   "groups": {
-    "create": {
-      "label": "Create",
-      "blurb": "Build your own maps, game modes, creatures, weapons, classes and plugins."
+    "studios": {
+      "label": "Studios",
+      "blurb": "Make your own maps, game modes, weapons, classes, creatures and plugins."
     },
-    "mapTools": {
-      "label": "Map tools",
-      "blurb": "Get any map ready for bots and players: fix what's missing, teach the bots, name places, make its radar."
+    "testFix": {
+      "label": "Test & fix",
+      "blurb": "Let bots try out a map or mode, and fix what's missing or where they get stuck."
     },
-    "personalize": {
-      "label": "Personalize",
+    "mapExtras": {
+      "label": "Map extras",
+      "blurb": "Name a map's places, make its radar, look around it, and browse textures and models."
+    },
+    "watching": {
+      "label": "Watch",
+      "blurb": "Watch recorded bot matches and your demos."
+    },
+    "customize": {
+      "label": "Customize",
       "blurb": "Make the game yours: your crosshair and keys, who the bots are, your spray."
-    },
-    "watch": {
-      "label": "Watch & inspect",
-      "blurb": "Look around maps, watch bot matches and demos, browse textures and models."
     },
     "share": {
       "label": "Share",

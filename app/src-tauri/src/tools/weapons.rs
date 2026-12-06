@@ -1,4 +1,4 @@
-//! Weapon Studio (Tools > Make, beta): custom weapons for gm_customweapons (docs/WEAPONS.md).
+//! Weapon Studio (Tools > Studios, beta): custom weapons for gm_customweapons (docs/WEAPONS.md).
 //! The game's weapons.ini edited with real controls, which weapons each mode offers
 //! (<mode>.weapons.ini), the HUD entry each weapon needs (sprites/weapon_lsw_<name>.txt), and
 //! "try it" on the player's running game (`lsw_give`).

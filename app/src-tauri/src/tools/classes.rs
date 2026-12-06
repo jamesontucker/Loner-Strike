@@ -1,4 +1,4 @@
-//! Class Studio (Tools > Make, beta): player classes for gm_classes (docs/CLASSES.md). The game's
+//! Class Studio (Tools > Studios, beta): player classes for gm_classes (docs/CLASSES.md). The game's
 //! classes.ini edited with real controls, which classes each mode offers (<mode>.classes.ini),
 //! the player-model check, and "try it" on the player's running game (`lsc_set`).
 //!

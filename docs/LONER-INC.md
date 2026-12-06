@@ -5,7 +5,7 @@ a game mode that fits the Game Mode Menu, HUD text that doesn't fight other plug
 screen, giving weapons with ammo, health and armor, teleporting, timers and countdowns, and
 orders for Loner-Strike's bots.
 
-The Plugin Studio (Tools > Make) hands it to the compiler for you: `#include <loner>` just works
+The Plugin Studio (Tools > Studios) hands it to the compiler for you: `#include <loner>` just works
 there, and the editor shows every helper's docs on hover. To compile elsewhere, put `loner.inc`
 in `addons/amxmodx/scripting/include/` (or pass `-i<folder>` to amxxpc).
 

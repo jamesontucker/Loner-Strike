@@ -1,6 +1,6 @@
 # assets: Textures & models
 
-Tools, Watch & inspect, Textures & models: browse every texture (in WAD files and inside maps)
+Tools, Map extras, Textures & models: browse every texture (in WAD files and inside maps)
 and every model in the game, add your own, and make a texture from a picture. Used by map
 makers looking for textures and by players curious about models.
 

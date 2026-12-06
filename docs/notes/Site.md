@@ -17,10 +17,11 @@ Owner of `site/` for the 1.0.0 overhaul. Release date on the site: 2026-11-14.
 - **Docs (`site/docs.html`)**: still one page with one topic shown at a time, so every old `docs#…` link (the app uses several) keeps working. The client-side search covers every new topic. New groups and topics:
   - Basics: What's new in 1.0
   - Game modes: Last Stand, Battle Royale, Deathrun and Surf
-  - Create: The Tools, Map editor, Compile and playtest, Hammer and J.A.C.K. maps, Game Mode Studio, Playtest and debug a mode, Plugin Studio (with loner.inc), Creature Studio
-  - Map tools: Map doctor, Map simulator, Nav fixer, Callouts, Radar maker
-  - Personalize: Crosshair & config, Bot people, Spray maker
-  - Watch & inspect: Map viewer, Replay, Demos, Textures & models
+  - Studios: The Tools, Map editor, Compile and playtest, Hammer and J.A.C.K. maps, Game Mode Studio, Playtest and debug a mode, Plugin Studio (with loner.inc), Creature Studio
+  - Test & fix: Map simulator, Map doctor, Nav fixer
+  - Map extras: Callouts, Radar maker, Map viewer, Textures & models
+  - Watch: Replay, Demos
+  - Customize: Crosshair & config, Bot people, Spray maker
   - Share: Community, Publishing, Community and your privacy
   - AI agents: Connect an AI agent (setup for each client)
   - Help: Tools, the editor and the studios

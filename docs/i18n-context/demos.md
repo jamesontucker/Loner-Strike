@@ -1,6 +1,6 @@
 # demos: Demos
 
-Tools, Watch & inspect, Demos: the player's recorded demos (record / stop in the game
+Tools, Watch, Demos: the player's recorded demos (record / stop in the game
 console) and the HLTV demos their servers recorded. Players browse them, see the map and who
 was in them, rename, delete and watch them in the game.
 

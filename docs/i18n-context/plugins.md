@@ -1,6 +1,6 @@
 # plugins: Plugin Studio
 
-Tools, Create, Plugin Studio: a code editor for AMX Mod X plugins (`.sma`, written in Pawn),
+Tools, Studios, Plugin Studio: a code editor for AMX Mod X plugins (`.sma`, written in Pawn),
 with suggestions, docs on hover, a compiler, the game log, history, and "Try it in my game".
 Used by plugin writers (more technical than the Game Mode Studio's users).
 

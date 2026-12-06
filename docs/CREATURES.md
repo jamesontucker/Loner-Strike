@@ -320,7 +320,7 @@ That only makes sense after the MonsterMod spike (§6.3) confirms it runs under 
 
 ## 7. What's left
 
-- **Creature Studio UI** (Tools > Make): a form over creatures.ini types, plus spawn groups and waves placed through the editor's
+- **Creature Studio UI** (Tools > Studios): a form over creatures.ini types, plus spawn groups and waves placed through the editor's
   component library. Custom behaviors come later via Game Mode Studio nodes.
 - **Bosses**: phases, ground pound (ScreenShake + radius damage), summons. Only a big melee type for now.
 - **Flying and swimming** creatures (no nav mesh in the air), teleporting, support and summoning specials.

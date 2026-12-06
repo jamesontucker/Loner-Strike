@@ -1,6 +1,6 @@
 # spray: Spray maker
 
-Tools, Personalize, Spray maker: the player designs their in-game spray (the logo they paint on
+Tools, Customize, Spray maker: the player designs their in-game spray (the logo they paint on
 walls with T) from pictures, words and stickers on a small canvas, previews it as the game
 draws it, and installs it. Used by players.
 

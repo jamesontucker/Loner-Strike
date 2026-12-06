@@ -9,7 +9,7 @@ three abilities on the game's own keys with cooldowns, plus passive triggers. Mo
 out by a pick menu, by team, at random or forced. Like Weapon Studio it is server side only:
 players need nothing but the files the server sends.
 
-It is its own studio, built like Creature Studio and Weapon Studio (Tools > Make): the list of
+It is its own studio, built like Creature Studio and Weapon Studio (Tools > Studios): the list of
 classes, the preview on the left (the player model, the stat comparison, the ability timeline),
 the traits on the right, Save, Try it, Send to servers, Share. It reuses Weapon Studio's shared
 parts and doesn't copy them:

@@ -882,7 +882,7 @@ map-pack editing (BSP as reference → place components → save `maps/<map>.<id
 
 ---
 
-## 8. Game Mode Studio (Tools > Make): a node editor for rules
+## 8. Game Mode Studio (Tools > Studios): a node editor for rules
 
 ### 8.1 What it is
 
@@ -976,7 +976,7 @@ gamemodes.sma, the catalog and the MCP tools.
 
 ---
 
-## 9. Plugin Studio (Tools > Make > Code): AMX Mod X scripting made easy
+## 9. Plugin Studio (Tools > Studios): AMX Mod X scripting made easy
 
 - **Editor**: Monaco (MIT) in a lazy chunk; a Monarch tokenizer for Pawn written by us (~150
   lines: keywords, `#` directives, `^` escapes, tags, `public`/`stock`/`native`/`forward`), themes
@@ -1233,7 +1233,7 @@ note (feature complete, long gap after), the user decides whether that goes into
   (passive, territorial, predators), mechanical (turrets, drones, robots, security), bosses (multi-phase),
   special (flying, teleporting, support, summoning). One framework + behaviour profiles; a turret is a creature
   that doesn't move.
-- **Creature Studio (Tools > Make):** type, health, speed, aggression, detection radius, attack type/damage,
+- **Creature Studio (Tools > Studios):** type, health, speed, aggression, detection radius, attack type/damage,
   behaviour (chase/patrol/guard/flee), target selection, respawn; spawn groups and waves placed through the editor's
   component library; later custom behaviours via Game Mode Studio nodes.
 - **NodeMod** (Node.js in GoldSrc via Metamod): research only; scripting stays AMX Mod X + loner.inc.

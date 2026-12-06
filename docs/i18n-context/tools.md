@@ -1,7 +1,7 @@
 # tools: Tools page and Replay
 
-The Tools page: the list of every tool, grouped (Create, Map tools, Personalize, Watch &
-inspect, Share), each with a one-line blurb; plus the Replay view (watch a recorded bot match
+The Tools page: the list of every tool, grouped (Studios, Test & fix, Map
+extras, Watch, Customize, Share), each with a one-line blurb; plus the Replay view (watch a recorded bot match
 from the Map simulator) and messages shared by the 3D views. Everyone sees this page.
 
 ## Terms

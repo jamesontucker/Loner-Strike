@@ -1,6 +1,6 @@
 # health: Map simulator
 
-Tools, Map tools, Map simulator: bots play a match on a map on a hidden server for a few
+Tools, Test & fix, Map simulator: bots play a match on a map on a hidden server for a few
 minutes; the report shows where they fight, die, fall, get stuck or never go, round wins per
 side, and a recording to watch in Replay. Used by map makers and mode makers testing a map.
 

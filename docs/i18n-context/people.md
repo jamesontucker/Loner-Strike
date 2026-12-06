@@ -1,6 +1,6 @@
 # people: Bot people
 
-Tools, Personalize, Bot people: decides who the bots are: kinds of people (archetypes) with
+Tools, Customize, Bot people: decides who the bots are: kinds of people (archetypes) with
 fixed or random traits, how common each trait value is, pairs that never go together, and the
 names "regulars" get. Saved as `people.ini`. Used by players who want their bots to feel like
 a real server crowd.

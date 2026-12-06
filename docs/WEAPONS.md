@@ -8,7 +8,7 @@ sounds, damage, ammo, timing, recoil, spread, fire mode, projectiles, price and 
 need nothing but the files the server already sends (models, sounds, sprites), the same way maps
 send theirs.
 
-It is its own studio, built like Creature Studio (Tools > Make): a list of weapons, the preview on
+It is its own studio, built like Creature Studio (Tools > Studios): a list of weapons, the preview on
 the left (the model, with test-fire), the traits on the right, Save, Send to servers, Share.
 
 ## 1. What a custom weapon can and can't do

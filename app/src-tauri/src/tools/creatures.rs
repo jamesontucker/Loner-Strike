@@ -1,4 +1,4 @@
-//! Creature Studio (Tools > Make): the brain's creatures.ini (docs/CREATURES.md §2) edited with
+//! Creature Studio (Tools > Studios): the brain's creatures.ini (docs/CREATURES.md §2) edited with
 //! real controls, the wave mixes a mode can read (waves.ini), the models and sounds a type can
 //! use, and "apply live" on the player's own running game (`ls_creature reload` / `spawn`).
 //!

@@ -1,4 +1,4 @@
-//! The Plugin Studio (Tools > Make): write AMX Mod X plugins in the app. Lists, reads and
+//! The Plugin Studio (Tools > Studios): write AMX Mod X plugins in the app. Lists, reads and
 //! saves plugin sources in two folders (the player's "My plugins" in the app's folder, and
 //! the game's addons/amxmodx/scripting), reads the game's include files into a word list for
 //! the editor (completions, hover docs, signatures), compiles with the game's own amxxpc
@@ -896,7 +896,7 @@ pub fn trying(g: &Game) -> Vec<String> {
 
 /// configs/plugins-studio.ini for these plugins (with "debug", so errors name the line).
 pub fn studio_ini(names: &[String]) -> String {
-    let mut s = String::from("; Plugins you're trying from Loner-Strike's Plugin Studio (Tools > Make).\n; Loaded beside plugins.ini. Take them out in the Plugin Studio.\n");
+    let mut s = String::from("; Plugins you're trying from Loner-Strike's Plugin Studio (Tools > Studios).\n; Loaded beside plugins.ini. Take them out in the Plugin Studio.\n");
     for n in names {
         s.push_str(&format!("{n}.amxx debug\n"));
     }

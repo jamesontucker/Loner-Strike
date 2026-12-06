@@ -1,6 +1,6 @@
 # editor: Map editor
 
-The Map editor (Tools > Create > Map editor) builds Counter-Strike 1.6 / Condition Zero maps
+The Map editor (Tools > Studios > Map editor) builds Counter-Strike 1.6 / Condition Zero maps
 from brushes, like Valve's Hammer, J.A.C.K. or TrenchBroom, in one 3D view plus optional flat
 views. It compiles with SDHLT, teaches bots the map, playtests with bots and publishes to
 Community. Users are map makers: some know Hammer well, many are new to mapping. Write for a

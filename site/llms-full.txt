@@ -52,9 +52,10 @@ A Tools section in the app for making things:
 - Game Mode Studio: game modes from Blueprint-style node graphs (over 450 nodes, functions, macros, variables, structs, enums, snippets), compiled to an AMX Mod X plugin; playtest with bots while nodes light up, with breakpoints and live values. NPCs, dialog (Say, Say and Choose, Run Dialog from a table) and interactables for story and RPG modes; the example The Quest Giver shows how. HUD nodes: Status Icon, Objective Marker, Kill Feed Line.
 - Plugin Studio: an AMX Mod X editor with suggestions, docs, plain-language compile errors, "Try it in my game", and Export and Import of plugins; loner.inc gives short natives for modes, HUD, players, timers and bots.
 - Creature Studio: creature types (zombies, aliens, animals, turrets, bosses) and the waves they come in. Custom creatures go with the maps, modes and prefabs that use them, and can be shared on their own.
-- Map tools: Map doctor, Map simulator (bots play a match on a map and a report says where they fight, fall or get stuck), Nav fixer, Callouts and Radar maker.
-- Personalize: Crosshair & config, Bot people, Spray maker.
-- Watch & inspect: Map viewer (with the bots' nav and what they learned), Replay, Demos, Textures & models.
+- Test & fix: Map simulator (bots play a match on a map and a report says where they fight, fall or get stuck), Mode balance, Map doctor, Nav fixer.
+- Map extras: Callouts, Radar maker, Map viewer (with the bots' nav and what they learned), Textures & models.
+- Watch: Replay, Demos.
+- Customize: Crosshair & config, Bot people, Spray maker.
 
 ## New in 1.0: Community and AI agents
 
