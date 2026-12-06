@@ -230,3 +230,59 @@ As data (`classviz.rs`, the same numbers the UI and MCP show):
 ## 8. As built
 
 (filled in as phases land)
+
+**Plugin runtime (as built, 2026-12-06).** `gm_classes.sma` + `include/ls_classes.inc` (no
+natives: callfunc publics `api_count`, `api_class(i, name[32], disp[32])`, `api_offered`, `api_find`,
+`api_get`, `api_set(id, name)` (applies now, `""`/`none` clears), `api_use(id, slot 1-3)`,
+`api_reset_cd(id, slot|0)`, `api_ready(id, slot)` (tenths of a second), `api_knockback(id)`;
+forwards `lsc_on_chosen(id, c)` and `lsc_on_ability(id, c, slot)`; commands `lsc_set`, `lsc_use`,
+`lsc_list`, `lsc_reload` (the mode's file only: classes.ini and its files are read at map start),
+`lsc_debug 1`, players `say /class`, `class`, `ls_ability N`, `say /ability N`). classes.ini and
+`<mode>.classes.ini` as §2 (weapons.ini's comment rules, the clamps, control characters and
+`" ; % [ ] = |` refused and logged; a mode file naming an unknown class is logged). `side = zombie`
+classes are left to the ZP bridge (not in the menu); `role` maps guard to CT, prisoner to T. `armor = 0`
+keeps whatever armor the mode gave. A class faster than `sv_maxspeed` allows raises it at map start.
+The four new behaviors are at the end of `ls_abilities.inc` (`lsab_cmd` from `FM_CmdStart`;
+`time=0`: till death), and gm_customweapons runs them for weapons and items too; a class's knockback
+also scales gm_customweapons' `knockback` behavior (it asks `api_knockback`). English lines
+(`LSC_*`) are in `loner_en.txt` (the per-language files are `loner_<code>.txt`, so no
+`loner_classes.txt`). Bots read gm_people's `style` and `skill` (`people_get`, optional; the same
+aggression/teamwork table gm_people gives the brain; without it a roll from the bot's name):
+ls_bots.inc/gm_botapi have no aggression or skill natives. Bots only fire a ranged ability (scream,
+aura) with an enemy inside its reach and an aimed one (freeze, slow, knockback...) with an enemy
+in their sights; an ability with nothing to do isn't spent and the bot waits 3 s.
+
+Tested on testbench_ubuntu `~/sim/C1` (a copy of W1: `~/sim/base` holds only CSVs; port 27081,
+aim_map and de_dust2, 4 bots, five runs of 3-4 minutes, each stopped and checked with ps), driven
+by rcon and a bench plugin (`lsc_bench`, not shipped): scout (`speed 1.2`, `health 90`, `jump 1.3`,
+dash on flashlight cd 5 uses 3, passive `double_jump up=300`, scream on nightvision) and tank
+(`health 200`, `armor 100`, `speed 0.85`, `knockback 0.3`, jetpack on jump_air). Seen in the log:
+stats at spawn (health 90/max 90, maxspeed 300 with the USP, 265 with an AK, 187 for the tank's
+M249), the dash (horizontal 699-700, up 119), "Dash refused: ready in 3.6 s", "no uses left (3 of
+3)", the HUD line (`Dash [F] 5s (2)    Scream [N] 8s`, `Dash [F] used up`), a jump from the ground
+273 u/s in the first frame (the stock 235), the double jump (300 in the air, jumps left 0), the
+scream (the enemy's maxspeed 1.0), the nightvision key and `ls_ability 1`, on_low_health and
+on_kill triggers, an armoury AWP left on the floor ("may not pick up awp (sniper)"), buying an AWP
+and an SG550 in a buy zone refused (`CS_OnBuyAttempt` and `CS_OnBuy`), a carried item with
+`double_jump | aura` (the enemy beside it 90 to 30 health in 4 s), a `knockback force=400` item
+moving a scout 400 and the tank 120, bots choosing classes by taste (a team mixed, re-picking now
+and then) and using dash, jetpack and scream when it fits (5-10 uses a minute across 4 bots, no
+repeats inside the cooldown). No runtime errors. amxxpc: gm_classes, gm_customweapons compile clean.
+
+Not done here: `gm_classes` isn't in the app's plugin lists yet (`setup/core.rs` `OUR_PLUGINS` and
+`ALWAYS_ON`, the Rust side's), and `weaponlayer.rs`'s behavior schema doesn't know the four new
+behaviors. Ability kills are named in chat only for damage an ability deals itself.
+
+**Ubuntu list (in game, as a human, one bench):**
+1. The pick menu: looks (two lines a class, the stats and abilities line, `*` on yours, full and
+   other-team classes grayed out), paging past 5 classes, a pick applying now in the first 10 s and
+   "from your next spawn" after.
+2. The keys by hand: F (the flashlight stays off), N, T (no spray), holding E 0.4 s on nothing (and
+   not at a door, a hostage, the planted bomb), jump in the air; the refusal lines; the HUD line's
+   place over the HUD and next to gm_customweapons' item line.
+3. How the dash, double jump (and its feel with ping), jetpack and wall climb play; scream's shake.
+4. A class model (`models/player/<m>/<m>.mdl` with team variants) on a real map; `snd_pick`.
+5. `pick = team`, `random`, `forced` with Game Mode Studio's Set Class; `when = round`; `limit`.
+6. A custom weapon in `weapons` (`lsw:<name>`) given at spawn and `allow = pistol` refusing a rifle
+   from the floor and the buy menu (and a custom weapon's buy via `lsw_on_buy`).
+7. The chat line for an ability kill (a scream can't kill; try `damage amount=200` on an ability).

@@ -23,6 +23,7 @@
  *   api_use(id, slot)                    uses an ability as if its key were pressed; 1 it ran
  *   api_reset_cd(id, slot)               its cooldown over now (slot 0: all three)
  *   api_ready(id, slot)                  tenths of a second until it's ready (0 ready, -1 none or no uses left)
+ *   Float:api_knockback(id)              how hard pushes move them (the class's knockback, 1.0 without one)
  */
 
 #if defined _ls_classes_included
