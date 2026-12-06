@@ -541,6 +541,14 @@ the earlier rounds' items below.
     and says so.
 13. Mode balance with Deathmatch picked: picking a weapon moves it to Classic, Deathmatch grayed out.
 
+**The 3D test range** (both studios' main preview, `app/ui/src/views/tools/range/`): `sim.ts` is the
+plugins' rules step by step (gm_customweapons' fire, bullet, chain, proj_think, run_behavior;
+gm_classes' run_ab), with no drawing, seeded so a replay plays the same; `rules.ts` reads written
+effects and behaviors into the plugins' own slots; `stage.ts`, `fx.ts` and `kits.ts` draw it
+(three.js, in the lazy chunk, no loop while nothing moves). Change a rule in a plugin: change it in
+`sim.ts` / `rules.ts` too. What can't be shown honestly is a note (`locales/en/range.json`), never
+a made-up animation.
+
 **Rough, for the audit** (known, not hidden):
 - No Rust from this round or the last was compiled or tested (no cargo on the Mac, Arch was down):
   every new `#[test]` waits for the Arch run. The Studio's compat fixtures with any `fun.*` node

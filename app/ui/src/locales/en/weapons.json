@@ -2,7 +2,7 @@
   "weapons": "Weapons",
   "part": "Part",
   "tab": {
-    "weapons": "Weapons",
+    "weaponsItems": "Weapons & items",
     "modes": "Modes"
   },
   "reading": "Reading your weapons…",
@@ -11,7 +11,6 @@
   "editingServer": "Editing the custom weapons of <b>{{game}}</b>.",
   "loadWithMap": "New weapons, models and sounds load with the next map.",
   "howItWorks": "How custom weapons work",
-  "betaNote": "Weapon Studio is in beta: keep your own copy of weapons you care about, and tell us on Discord when something's off.",
   "search": "Search weapons",
   "searchWeapons": "Search your weapons",
   "somethingToFix": "Something to fix",
@@ -127,7 +126,8 @@
       "spray": "Recoil",
       "arc": "Flight",
       "money": "Money",
-      "path": "Path"
+      "path": "Path",
+      "model": "Model"
     },
     "compare": "Compare with",
     "showTable": "Show as a table",
@@ -754,5 +754,6 @@
   "file": {
     "game": "Game",
     "custom": "Custom"
-  }
+  },
+  "betaShort": "In beta: keep copies of what you care about."
 }

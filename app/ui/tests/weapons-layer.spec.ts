@@ -2,7 +2,8 @@
 // pictures, projectile physics, behaviors on triggers, items. The weapons route is faked with the
 // server's schema (tests/weapons-layer.schema.json mirrors weaponlayer.rs `schema`), so it runs
 // with Vite alone. Screenshots in test-results/ at both window sizes.
-import { expect, test, type Route } from "@playwright/test";
+import { expect, test, type Page, type Route } from "@playwright/test";
+import { fakeModels } from "./range-models";
 import schema from "./weapons-layer.schema.json" with { type: "json" };
 
 const json = (r: Route, body: unknown) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
@@ -111,4 +112,108 @@ test("examples: a cluster grenade brings its bomblet, the shock rifle its logic 
   expect(g.mode).toMatchObject({ id: "lsw_my_shock_rifle", weapon: "my_shock_rifle" });
   expect(g.nodes[0].params.name).toBe("my_shock_rifle");
   expect(errors).toEqual([]);
+});
+
+// ---- the 3D test range (views/tools/range) ------------------------------------------------------
+
+const range = (page: Page) => page.getByTestId("range");
+const still = (page: Page) => expect(page.locator(".rg-view")).toHaveAttribute("data-state", "idle", { timeout: 30_000 });
+async function open(page: Page, name: string) {
+  await fakeModels(page);
+  await page.goto("/tools-dev.html?open=weapons");
+  await page.getByRole("option", { name: new RegExp(name) }).first().click();
+  await expect(range(page)).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator(".rg-wait")).toHaveCount(0);
+}
+
+test("the range: shots hit, hurt and kill; it stops drawing when still; a lost 3D context comes back", async ({ page }, info) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await open(page, "chain");
+  await expect(page.getByRole("tab", { name: "Weapons & items" }).or(page.getByRole("radio", { name: "Weapons & items" })).or(page.getByRole("button", { name: "Weapons & items" })).first()).toBeVisible();
+  const fire = range(page).getByRole("button", { name: "Fire", exact: true });
+  await fire.click();
+  await expect(range(page).getByRole("status")).toContainText(/1 of 1 hit, \d+ damage/);
+  // numbers over the ones it hit: the target and the chain's next
+  await expect.poll(() => page.locator(".rg-num").count()).toBeGreaterThan(1);
+  await page.screenshot({ path: info.outputPath("range-chain.png") });
+  for (let i = 0; i < 4; i++) {
+    await fire.click();
+    await page.waitForTimeout(250);
+  }
+  await expect(range(page).getByRole("status")).toContainText(/Killed/);
+  // the ones killed get up, then nothing moves: no more frames
+  await still(page);
+  const frames = () => page.locator(".rg-view").getAttribute("data-frames");
+  const was = await frames();
+  await page.waitForTimeout(700);
+  expect(await frames()).toBe(was);
+  // the side view, slow motion, a replay
+  await page.getByRole("radio", { name: "Side view" }).or(page.getByRole("button", { name: "Side view" })).first().click();
+  await range(page).getByRole("button", { name: "Slow motion" }).click();
+  await range(page).getByRole("button", { name: "Replay" }).click();
+  await expect(page.locator(".rg-view")).toHaveAttribute("data-state", "playing");
+  await range(page).getByRole("button", { name: "Slow motion" }).click();
+  // the browser takes the 3D context: a new view, and it still works
+  await page.evaluate(() => document.querySelector<HTMLCanvasElement>(".rg-view canvas")!.getContext("webgl2")!.getExtension("WEBGL_lose_context")!.loseContext());
+  await page.waitForTimeout(1500);
+  await fire.click();
+  await expect(range(page).getByRole("status")).toContainText(/1 of 1 hit/);
+  // charts as tabs below
+  await expect(page.getByRole("radio", { name: "Damage", exact: true }).or(page.getByRole("button", { name: "Damage", exact: true })).first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("the range: a translocator's disc, then its teleport", async ({ page }) => {
+  await open(page, "translocator");
+  const alt = range(page).getByRole("button", { name: "Alt fire" });
+  await alt.click();
+  await expect(range(page).getByRole("status")).toContainText("No projectile is out");
+  await range(page).getByRole("button", { name: "Fire", exact: true }).click();
+  await page.waitForTimeout(600);
+  await alt.click();
+  await expect(range(page).getByRole("status")).toContainText("Teleport: you're there now.");
+});
+
+test("the range: an item is picked up and used, with no gun tabs", async ({ page }) => {
+  await open(page, "medkit");
+  await expect(range(page).getByRole("button", { name: "Fire", exact: true })).toHaveCount(0);
+  for (const t of ["Test fire", "Damage", "Recoil", "Timeline"]) await expect(page.getByRole("radio", { name: t, exact: true }).or(page.getByRole("button", { name: t, exact: true }))).toHaveCount(0);
+  const use = range(page).getByRole("button", { name: "Use it" });
+  await expect(use).toBeDisabled();
+  await range(page).getByRole("button", { name: "Pick it up" }).click();
+  await expect(range(page).getByRole("status")).toContainText("in your pocket");
+  await use.click();
+  await expect(range(page).getByRole("status")).toContainText("Heal: 50 health.");
+});
+
+test("the preview panel's last line can be reached above the save bar", async ({ page }) => {
+  await open(page, "translocator");
+  await page.getByRole("radio", { name: "Path" }).or(page.getByRole("button", { name: "Path", exact: true })).first().click();
+  const last = page.locator(".ws-show > :last-child");
+  // the wheel over the panel: its own scroll to the end, then the page's (the panel sticks)
+  await page.locator(".rg-set").hover();
+  for (let i = 0; i < 12; i++) {
+    await page.mouse.wheel(0, 250);
+    await page.waitForTimeout(120);
+  }
+  const b = (await last.boundingBox())!;
+  const bar = (await page.locator(".tl-actionbar").boundingBox())!;
+  if (page.viewportSize()!.width > 1180) expect(b.y + b.height).toBeLessThanOrEqual(bar.y + 1);
+});
+
+test("the range without 3D: the flat target instead", async ({ page }) => {
+  await page.addInitScript(() => {
+    const was = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, k: string, ...a: unknown[]) {
+      return k.startsWith("webgl") ? null : (was as (...x: unknown[]) => unknown).call(this, k, ...a);
+    } as typeof was;
+  });
+  await fakeModels(page);
+  await page.goto("/tools-dev.html?open=weapons");
+  await page.getByRole("option", { name: /medkit/ }).first().waitFor();
+  await page.waitForTimeout(800);
+  await expect(page.getByTestId("range")).toHaveCount(0);
+  await page.getByRole("option", { name: /chain/ }).first().click();
+  await expect(page.getByRole("img", { name: /A player-sized target/ })).toBeVisible();
 });

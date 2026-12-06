@@ -1,7 +1,9 @@
 /* Weapon Studio: Creature Studio's look (creatures.css), with the weapon on show to the left of
    its traits: list | preview | traits. */
-.ws-grid { display: grid; gap: 14px; grid-template-columns: minmax(190px, 230px) minmax(280px, 1fr) minmax(0, 1.15fr); align-items: start; }
-.ws-show { position: sticky; top: 8px; max-height: calc(100vh - 140px); overflow: auto; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.ws-grid { display: grid; gap: 14px; grid-template-columns: minmax(180px, 210px) minmax(280px, 1.2fr) minmax(0, 1fr); align-items: start; }
+/* (minmax 0: a wide chart or table must not push the column past the panel. The panel ends above
+   the save bar, with room under the last line) */
+.ws-show { position: sticky; top: 8px; max-height: calc(100vh - 96px); overflow: auto; scrollbar-gutter: stable; padding-bottom: 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; min-width: 0; }
 .ws-traits { min-width: 0; }
 .ws-empty { grid-column: 2 / -1; }
 @media (max-width: 1180px) {
@@ -14,12 +16,13 @@
   .ws-traits { grid-column: 1; }
 }
 .ws-show h3 { margin: 0; }
-.ws-preview { display: grid; gap: 8px; }
+.ws-preview { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.ws-show .cs-summary { margin: 0; font-size: 14px; }
 .ws-preview-view { aspect-ratio: 4 / 3; }
 .ws-form { border: 0; padding: 0; margin: 0; min-width: 0; }
 .ws-form:disabled .cs-ctl { opacity: 0.85; }
-.ws-range { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 8px; }
-.ws-range-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ws-range { border-top: 1px solid var(--line); padding-top: 10px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.ws-range-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .ws-range-head h4 { margin: 0; }
 .ws-target { width: 100%; max-height: 260px; background: var(--sunken); border-radius: 6px; }
 .ws-area { fill: rgba(127, 127, 127, 0.18); stroke: rgba(127, 127, 127, 0.45); stroke-width: 0.4; }
@@ -51,11 +54,16 @@
 .ws-offers th { font-weight: 600; font-size: 0.85em; color: var(--bone-dim); }
 .ws-offers .cs-numbox { width: 78px; }
 
+/* the tabs and the one line about what's being edited, side by side */
+.cs-head-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 12px; }
+.cs-head-row .cs-target { margin: 0; flex: 1 1 420px; max-width: none; }
+@media (max-width: 760px) { .cs-head-row .cs-target { flex-basis: 100%; } }
+
 /* the visualizer (WeaponCharts.tsx): hit areas wear the validated categorical palette (blue,
    orange, aqua, yellow; dataviz validate_palette.js on the chart surface #3e4637: CVD and normal
    vision pass, contrast under 3:1, so every line has a direct label and there's a table view) */
 .ws-range { --ws-c1: #338ced; --ws-c2: #e76624; --ws-c3: #00a888; --ws-c4: #d28e05; }
-.ws-chart { display: grid; gap: 8px; }
+.ws-chart { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .ws-chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; }
 .ws-chart-head h5 { margin: 0; font-size: 0.95em; }
 .ws-svg { width: 100%; height: auto; background: var(--bg); box-shadow: var(--sunken); border-radius: 4px; display: block; }
@@ -150,3 +158,6 @@
 .ws-badge { font-size: 0.75em; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); }
 .ws-badge.game { color: var(--bone-dim); }
 .ws-badge.custom { color: var(--signal); border-color: var(--signal); }
+/* (long checkbox labels wrap inside the traits) */
+.ws-traits .tl-check { white-space: normal; max-width: 100%; align-items: flex-start; }
+.ws-traits .tl-check input { flex: none; margin-top: 3px; }

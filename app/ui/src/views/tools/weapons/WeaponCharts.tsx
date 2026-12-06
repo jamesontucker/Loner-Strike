@@ -5,6 +5,7 @@
 // --ws-c1..4, direct labels on every line and a table view, since they sit under 3:1 on the
 // olive surface), the stock weapon a neutral dashed line.
 
+import { sprayClimb } from "./sprayClimb";
 import { useMemo, useState, type MouseEvent } from "react";
 import { HIT_MULT, more, pelletsFired, type Weapon } from "./weaponsApi";
 import { projPath } from "./projPath";
@@ -275,19 +276,6 @@ export function Timeline({ w, stock, base }: { w: Weapon; stock: Stock; base: St
 }
 
 // ---- a held trigger: the climb and the recovery --------------------------------------------------
-
-/** About how the aim climbs over a spray (the base's kick times the weapon's recoil) and comes
- *  back after the trigger is let go (the game's punch angle settles at about 10° a second). */
-export function sprayClimb(w: Weapon, shots: number) {
-  const kick = w.class === "sniper" ? 2.0 : w.class === "shotgun" ? 2.5 : w.class === "pistol" ? 1.2 : 0.7;
-  const out: number[] = [];
-  let up = 0;
-  for (let i = 0; i < shots; i++) {
-    out.push(up);
-    up = Math.min(up + kick * w.recoil * (i < 3 ? 0.6 : 1), 12);
-  }
-  return { climb: out, recover: up / 10 };
-}
 
 export function SprayChart({ w, stock }: { w: Weapon; stock: Stock }) {
   const n = w.fire_mode === "auto" ? Math.min(15, Math.max(2, w.clip)) : w.fire_mode === "burst" ? Math.min(w.burst, w.clip) : Math.min(5, w.clip);

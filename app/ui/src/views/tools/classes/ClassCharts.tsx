@@ -117,25 +117,27 @@ export function StatCompare({ viz }: { viz: Viz }) {
           {hover ?? tx("viz.hoverHint")}
         </p>
       )}
-      <table className="ws-viz-table">
-        <caption>{tx("viz.ehpCaption")}</caption>
-        <thead>
-          <tr>
-            {mine.ehpByWeapon.map((w) => (
-              <th key={w.weapon}>{w.weapon}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            {mine.ehpByWeapon.map((w, i) => (
-              <td key={w.weapon}>
-                {Math.round(w.ehp)} <span className="ws-muted">/ {Math.round(stock.ehpByWeapon[i]?.ehp ?? 0)}</span>
-              </td>
-            ))}
-          </tr>
-        </tbody>
-      </table>
+      <div className="cl-ehp" tabIndex={0} role="group" aria-label={tx("viz.ehpCaption")}>
+        <table className="ws-viz-table">
+          <caption>{tx("viz.ehpCaption")}</caption>
+          <thead>
+            <tr>
+              {mine.ehpByWeapon.map((w) => (
+                <th key={w.weapon}>{w.weapon}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              {mine.ehpByWeapon.map((w, i) => (
+                <td key={w.weapon}>
+                  {Math.round(w.ehp)} <span className="ws-muted">/ {Math.round(stock.ehpByWeapon[i]?.ehp ?? 0)}</span>
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p className="cs-note muted">{tx("viz.ehpNote")}</p>
     </div>
   );

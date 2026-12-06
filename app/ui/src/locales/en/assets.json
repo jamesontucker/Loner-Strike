@@ -134,5 +134,6 @@
   "textureCountMatchingMaps_one": "{{count}} texture matching \"{{query}}\" in maps",
   "textureCountMatchingMaps_other": "{{count}} textures matching \"{{query}}\" in maps",
   "mapsScopeSuffix": " · textures that maps carry inside them",
-  "andMore": "and {{count}} more"
+  "andMore": "and {{count}} more",
+  "no3d": "This computer can't draw 3D here."
 }

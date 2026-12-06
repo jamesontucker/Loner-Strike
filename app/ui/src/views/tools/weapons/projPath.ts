@@ -10,13 +10,40 @@ export type PathEvent = { kind: "bounce" | "stick" | "split" | "expire" | "impac
 export type PathLine = { points: [number, number][]; depth: number; name: string };
 export type PathResult = { lines: PathLine[]; events: PathEvent[]; capped: boolean };
 
-const num = (w: Weapon, k: string, d: number) => {
+/** A creative-layer number, or the plugin's default. */
+export const num = (w: Weapon, k: string, d: number) => {
   const v = Number(more(w, k));
   return more(w, k) === "" || !Number.isFinite(v) ? d : v;
 };
 
-const DT = 0.02;
-const GRAVITY = 800;
+/** proj_think's own step, and sv_gravity */
+export const DT = 0.02;
+export const GRAVITY = 800;
+
+/** One think of flight (in place; `up` is the vertical axis): gravity, drag, speed-up. */
+export function flyStep(v: number[], up: number, p: { grav: number; drag: number; accel: number }, dt = DT) {
+  v[up] -= p.grav * dt;
+  if (p.drag > 0) {
+    const k = Math.max(0, 1 - p.drag * dt);
+    for (let i = 0; i < v.length; i++) v[i] *= k;
+  }
+  if (p.accel !== 0) {
+    const sp = Math.hypot(...v);
+    if (sp > 1) {
+      const ns = Math.max(0, Math.min(6000, sp + p.accel * dt));
+      for (let i = 0; i < v.length; i++) v[i] = (v[i] / sp) * ns;
+    }
+  }
+}
+
+/** A bounce off a surface (in place): bounciness along the normal, friction along the surface. */
+export function bounceOff(v: number[], n: number[], elastic: number, friction: number) {
+  const dn = v.reduce((s, x, i) => s + x * n[i], 0);
+  for (let i = 0; i < v.length; i++) {
+    const vn = dn * n[i];
+    v[i] = (v[i] - vn) * (1 - friction) - vn * elastic;
+  }
+}
 
 /** The path of one shot fired at `pitch` degrees (up is positive) from eye height, with a wall `wall` units ahead. */
 export function projPath(w: Weapon, all: Weapon[], pitch = 5, wall = 1500): PathResult {
@@ -68,22 +95,11 @@ export function projPath(w: Weapon, all: Weapon[], pitch = 5, wall = 1500): Path
         doSplit(x, y, vx >= 0 ? 1 : -1, 0);
         return;
       }
-      vy -= grav * DT;
-      if (drag > 0) {
-        const k = Math.max(0, 1 - drag * DT);
-        vx *= k;
-        vy *= k;
-      }
-      if (accel !== 0) {
-        const sp = Math.hypot(vx, vy);
-        if (sp > 1) {
-          const ns = Math.max(0, Math.min(6000, sp + accel * DT));
-          vx = (vx / sp) * ns;
-          vy = (vy / sp) * ns;
-        }
-      }
-      let nx = x + vx * DT;
-      let ny = y + vy * DT;
+      const v = [vx, vy];
+      flyStep(v, 1, { grav, drag, accel });
+      [vx, vy] = v;
+      const nx = x + vx * DT;
+      const ny = y + vy * DT;
       // the floor (y 0) and the wall (x = wall): the first one crossed
       let hit: { x: number; y: number; nx: number; ny: number } | null = null;
       if (ny <= 0) hit = { x: x + (vx * DT * (y / Math.max(y - ny, 1e-6))), y: 0, nx: 0, ny: 1 };
@@ -93,10 +109,9 @@ export function projPath(w: Weapon, all: Weapon[], pitch = 5, wall = 1500): Path
         const sp = Math.hypot(vx, vy);
         if (bounced < bounces && sp > 40) {
           bounced++;
-          const dn = vx * hit.nx + vy * hit.ny;
-          const vnx = dn * hit.nx, vny = dn * hit.ny;
-          vx = (vx - vnx) * (1 - friction) - vnx * elastic;
-          vy = (vy - vny) * (1 - friction) - vny * elastic;
+          const b = [vx, vy];
+          bounceOff(b, [hit.nx, hit.ny], elastic, friction);
+          [vx, vy] = b;
           x = hit.x + hit.nx * 2;
           y = hit.y + hit.ny * 2;
           line.points.push([x, y]);

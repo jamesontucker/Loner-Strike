@@ -207,16 +207,15 @@ export default function Weapons() {
 
   return (
     <div className="cs ws tl-page">
-      <div className="tl-head">
-        <Segmented label={tx("part")} values="weapons modes" labels={[tx("tab.weapons"), tx("tab.modes")].join("|")} current={tab} onPick={(v) => setTab(v as Tab)} />
+      <div className="tl-head cs-head-row">
+        <Segmented label={tx("part")} values="weapons modes" labels={[tx("tab.weaponsItems"), tx("tab.modes")].join("|")} current={tab} onPick={(v) => setTab(v as Tab)} />
+        <p className="cs-target" role="note">
+          {st.server ? <Trans t={tx} k="editingServer" vars={{ game: st.game }} components={{ b: <strong /> }} /> : <Trans t={tx} k="editingHost" vars={{ game: st.game }} components={{ b: <strong /> }} />} {tx("loadWithMap")} {tx("betaShort")}{" "}
+          <a href={`${DOCS_URL}#weapons-how`} target="_blank" rel="noreferrer">
+            {tx("howItWorks")}
+          </a>
+        </p>
       </div>
-      <p className="cs-target" role="note">
-        {st.server ? <Trans t={tx} k="editingServer" vars={{ game: st.game }} components={{ b: <strong /> }} /> : <Trans t={tx} k="editingHost" vars={{ game: st.game }} components={{ b: <strong /> }} />} {tx("loadWithMap")}{" "}
-        <a href={`${DOCS_URL}#weapons-how`} target="_blank" rel="noreferrer">
-          {tx("howItWorks")}
-        </a>
-      </p>
-      <p className="cs-npc-hint muted">{tx("betaNote")}</p>
 
       {tab === "modes" && <ModesTab />}
 

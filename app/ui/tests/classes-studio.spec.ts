@@ -4,6 +4,7 @@
 // refuses because something still uses the class. Every route is faked (the shapes are
 // tools/classes.rs, classviz.rs, classsend.rs and classkind.rs), so it runs with Vite alone.
 // Screenshots of every view in test-results/ at both window sizes.
+import { fakeModels } from "./range-models";
 import { expect, test, type Page, type Route } from "@playwright/test";
 import schema from "./weapons-layer.schema.json" with { type: "json" };
 
@@ -145,7 +146,7 @@ test("make a class with a custom weapon and an ability, and save it", async ({ p
   const seen = await fake(page);
   await page.goto("/tools-dev.html?open=classes");
   await expect(page.getByRole("option", { name: /Scout/ }).first()).toBeVisible({ timeout: 20_000 });
-  await expect(page.getByText(/Class Studio is in beta/)).toBeVisible();
+  await expect(page.getByText(/In beta: keep copies/)).toBeVisible();
   await page.screenshot({ path: info.outputPath("classes-list.png"), fullPage: false });
   await page.getByRole("combobox", { name: "New class from a starting point" }).selectOption("_blank");
   await page.getByRole("alertdialog").getByRole("button", { name: "Make" }).click();
@@ -320,5 +321,35 @@ test("an uninstall is refused while a mode still uses the class, naming it", asy
   await expect(page.getByText("Not removed: the mode classic still uses its classes. Remove or change that first.")).toBeVisible();
   await expect(row).toBeVisible();
   await page.screenshot({ path: info.outputPath("classes-used-by.png"), fullPage: false });
+  expect(errors).toEqual([]);
+});
+
+test("the range: abilities play on the model, with their cooldown; run and jump against a stock player", async ({ page }, info) => {
+  const errors = noErrors(page);
+  await fake(page);
+  await fakeModels(page);
+  await page.goto("/tools-dev.html?open=classes");
+  await page.getByRole("option", { name: /Scout/ }).first().click();
+  const range = page.getByTestId("range");
+  await expect(range).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator(".rg-wait")).toHaveCount(0);
+  const dash = range.getByRole("button", { name: /Play Dash/ });
+  await dash.click();
+  await expect(range.getByRole("status")).toContainText("Dash: pushed forward at 700 units a second.");
+  await expect(dash).toBeDisabled();
+  await expect(dash).toContainText(/ready in \d s/);
+  await page.screenshot({ path: info.outputPath("classes-range.png") });
+  await range.getByRole("button", { name: "Reset" }).click();
+  await expect(dash).toBeEnabled();
+  await range.getByRole("button", { name: "Run", exact: true }).click();
+  await expect(range.getByRole("status")).toContainText(/This class ran 9 m in/);
+  await expect(range.getByRole("status")).toContainText(/The stock player ran 9 m in/);
+  await range.getByRole("button", { name: "Jump", exact: true }).click();
+  await expect(range.getByRole("status")).toContainText(/a stock player 45/);
+  await expect(page.locator(".rg-view")).toHaveAttribute("data-state", "idle", { timeout: 20_000 });
+  // nothing sticks out of the preview panel, the charts included
+  await page.getByRole("radio", { name: "Stats" }).or(page.getByRole("button", { name: "Stats", exact: true })).first().click();
+  await expect(page.getByRole("img", { name: /Effective health/ })).toBeVisible();
+  expect(await page.locator(".ws-show").evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(1);
   expect(errors).toEqual([]);
 });

@@ -283,18 +283,16 @@ export default function Classes() {
 
   return (
     <div className="cs ws cl tl-page">
-      <div className="tl-head">
+      <div className="tl-head cs-head-row">
         <Segmented label={tx("part")} values="classes modes" labels={[tx("tab.classes"), tx("tab.modes")].join("|")} current={tab} onPick={(v) => setTab(v as Tab)} />
+        <p className="cs-target" role="note">
+          {st.server ? <Trans t={tx} k="editingServer" vars={{ game: st.game }} components={{ b: <strong /> }} /> : <Trans t={tx} k="editingHost" vars={{ game: st.game }} components={{ b: <strong /> }} />} {tx("loadWithMap")} {tx("betaShort")}{" "}
+          <a href={`${DOCS_URL}#classes-how`} target="_blank" rel="noreferrer">
+            {tx("howItWorks")}
+          </a>{" "}
+          <Info text={tx("limitsInfo")} />
+        </p>
       </div>
-      <p className="cs-target" role="note">
-        {st.server ? <Trans t={tx} k="editingServer" vars={{ game: st.game }} components={{ b: <strong /> }} /> : <Trans t={tx} k="editingHost" vars={{ game: st.game }} components={{ b: <strong /> }} />} {tx("loadWithMap")}{" "}
-        <a href={`${DOCS_URL}#classes-how`} target="_blank" rel="noreferrer">
-          {tx("howItWorks")}
-        </a>
-      </p>
-      <p className="cs-npc-hint muted">
-        {tx("betaNote")} <Info text={tx("limitsInfo")} />
-      </p>
 
       {tab === "modes" && <ModesTab />}
 
@@ -397,7 +395,7 @@ export default function Classes() {
                     <Segmented label={tx("teamLabel")} values="any t ct" labels={[tx("teamView.any"), tx("teamView.t"), tx("teamView.ct")].join("|")} current={team} onPick={(v) => setTeam(v as Team)} />
                     <div className="cl-view">
                       <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /> {tx("loading3d")}</p>}>
-                        <ClassPreview key={model.name} path={modelPath(model.name)} />
+                        <ClassPreview key={model.name} path={modelPath(model.name)} c={shown} />
                       </Suspense>
                     </div>
                     <p className="cs-note">{model.stock ? tx("stockModel", { model: model.name }) : tx("ownModel", { model: model.name })}</p>

@@ -11,7 +11,6 @@
   "editingServer": "Editing the player classes of <b>{{game}}</b>.",
   "loadWithMap": "New classes, models and sounds load with the next map.",
   "howItWorks": "How classes work",
-  "betaNote": "Class Studio is in beta: keep your own copy of classes you care about, and tell us on Discord when something's off.",
   "limitsInfo": "What a class can't do: abilities only use the game's own keys (flashlight F, nightvision N, spray T, holding use E, jump in the air) or a key a player binds to ls_ability 1-3. Speed, gravity and jumps are the server's, with no client prediction, so online a dash or a double jump shows a moment late. Players pick classes from our own menu (say /class), not the game's team menu, which can't change.",
   "search": "Search classes",
   "searchClasses": "Search your classes",
@@ -424,5 +423,6 @@
       "theirs": "The server's own",
       "gone": "Not on this computer"
     }
-  }
+  },
+  "betaShort": "In beta: keep copies of what you care about."
 }
