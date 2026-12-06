@@ -1,7 +1,8 @@
 //! The player's own AMX Mod X plugins: a compiled .amxx, or a .sma source that's
 //! compiled with the game's own compiler. They go in addons/amxmodx/plugins, load in
 //! every mode (a marked block in plugins.ini), and are listed in
-//! data/gamemodes/my_plugins.json so they can be taken out again.
+//! data/gamemodes/my_plugins.json so they can be taken out again. A whole download (plugins with
+//! their models, sounds and settings) goes through pluginpack.rs.
 
 use crate::panel_api::from_panel;
 use crate::server::Shared;
@@ -19,11 +20,11 @@ const END: &str = "; ---- end of your own plugins ----";
 
 type Reply = (StatusCode, Json<Value>);
 
-fn safe_name(stem: &str) -> bool {
+pub(crate) fn safe_name(stem: &str) -> bool {
     !stem.is_empty() && stem.len() <= 48 && stem.chars().all(|c| c.is_ascii_alphanumeric() || "_-.".contains(c)) && !stem.starts_with('.')
 }
 
-fn list_path(g: &crate::game::Game) -> std::path::PathBuf {
+pub(crate) fn list_path(g: &crate::game::Game) -> std::path::PathBuf {
     g.data.join("my_plugins.json")
 }
 
@@ -51,7 +52,13 @@ pub fn rewrite_ini(text: &str, names: &[String]) -> String {
     }
 }
 
-fn save(g: &crate::game::Game, names: &[String]) -> Result<(), String> {
+/// One change to the player's own plugins at a time (a plugin, or a whole pack: pluginpack.rs).
+pub(crate) fn lock() -> std::sync::MutexGuard<'static, ()> {
+    static ONE: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    ONE.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+pub(crate) fn save(g: &crate::game::Game, names: &[String]) -> Result<(), String> {
     crate::sys::write_atomic(&list_path(g), serde_json::to_string_pretty(names).unwrap_or_default().as_bytes()).map_err(|e| e.to_string())?;
     let ini = g.dir.join("addons/amxmodx/configs/plugins.ini");
     let old = crate::sys::read_latin1(&ini).unwrap_or_default();
@@ -66,6 +73,7 @@ fn install_of(g: &crate::game::Game) -> Option<crate::steam::Install> {
 
 /// Copies (or compiles) a picked plugin into the game. Returns its name.
 pub fn add(g: &crate::game::Game, file: &Path) -> Result<String, String> {
+    let _one = lock();
     let am = g.dir.join("addons/amxmodx");
     if !am.join("configs").is_dir() {
         return Err(crate::i18n::Msg::new("plugins.amxModXIsntInstalled", "AMX Mod X isn't installed here yet. Install the basics first.").en().into());
@@ -118,7 +126,11 @@ pub fn add(g: &crate::game::Game, file: &Path) -> Result<String, String> {
 }
 
 pub fn remove(g: &crate::game::Game, name: &str) -> Result<(), String> {
+    let _one = lock();
     let mut names = load(g);
+    if let Some(pack) = crate::pluginpack::pack_of(&g.data, name) {
+        return Err(crate::i18n::Msg::new("plugins.partOfPack", "{{name}} came with {{pack}}. Remove {{pack}} to take it out.").arg("name", name).arg("pack", &pack).en());
+    }
     if !names.iter().any(|n| n == name) {
         return Err(crate::i18n::Msg::new("plugins.pluginIsntOneAdded", "That plugin isn't one you added.").en().into());
     }
@@ -134,8 +146,8 @@ pub fn remove(g: &crate::game::Game, name: &str) -> Result<(), String> {
 
 async fn api_list(State(st): State<Shared>) -> Json<Value> {
     Json(match st.game() {
-        Some(g) => json!({"plugins": load(&g)}),
-        None => json!({"plugins": []}),
+        Some(g) => json!({"plugins": load(&g), "packs": crate::pluginpack::view(&g.data)}),
+        None => json!({"plugins": [], "packs": []}),
     })
 }
 
@@ -159,9 +171,91 @@ async fn api_add(State(st): State<Shared>, headers: HeaderMap) -> Reply {
     (StatusCode::OK, Json(r.unwrap_or_else(|e| json!({"error": e}))))
 }
 
+const INTERNAL: fn() -> String = || crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en();
+
+/// What's installed now, with a reply.
+fn with_lists(g: &crate::game::Game, mut v: Value) -> Value {
+    v["plugins"] = json!(load(g));
+    v["packs"] = json!(crate::pluginpack::view(&g.data));
+    v
+}
+
+#[derive(Deserialize)]
+struct PickReq {
+    #[serde(default)]
+    folder: bool,
+}
+
+/// Picks a plugin or a whole download in the computer's own dialog. A single plugin goes
+/// straight in; a pack is looked through first, and its summary answered (`pack`).
+async fn api_pick(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<PickReq>) -> Reply {
+    use tauri_plugin_dialog::DialogExt;
+    if !from_panel(&headers) {
+        return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
+    }
+    let (Some(g), Some(app)) = (st.game(), st.app.get().cloned()) else {
+        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()})));
+    };
+    crate::tools::plugins::remember_resources(&st); // (the modes' names, from the catalog)
+    let r = tokio::task::spawn_blocking(move || {
+        let dialog = app.dialog().file();
+        let picked = if req.folder {
+            dialog.set_title("Add a plugin's folder").blocking_pick_folder()
+        } else {
+            dialog.set_title("Add an AMX Mod X plugin").add_filter("AMX Mod X plugin or download", &["amxx", "sma", "zip", "rar", "7z"]).blocking_pick_file()
+        };
+        let Some(path) = picked else {
+            return Ok(json!({"cancelled": true}));
+        };
+        let path = path.into_path().map_err(|e| e.to_string())?;
+        let archive = path.extension().is_some_and(|x| ["zip", "rar", "7z"].iter().any(|e| x.eq_ignore_ascii_case(e)));
+        if req.folder || archive {
+            return crate::pluginpack::offer(&g, &path).map(|p| json!({"ok": true, "pack": p}));
+        }
+        add(&g, &path).map(|name| with_lists(&g, json!({"ok": true, "name": name})))
+    })
+    .await
+    .unwrap_or_else(|_| Err(INTERNAL()));
+    (StatusCode::OK, Json(r.unwrap_or_else(|e| json!({"error": e}))))
+}
+
+#[derive(Deserialize)]
+struct InstallReq {
+    token: String,
+    /// the plugins to load, in order
+    plugins: Vec<String>,
+}
+
+/// Installs the pack whose summary is on screen.
+async fn api_install(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<InstallReq>) -> Reply {
+    if !from_panel(&headers) {
+        return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
+    }
+    let Some(g) = st.game() else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()}))) };
+    let r = tokio::task::spawn_blocking(move || crate::pluginpack::accept(&g, &req.token, &req.plugins).map(|v| with_lists(&g, v))).await.unwrap_or_else(|_| Err(INTERNAL()));
+    (StatusCode::OK, Json(r.unwrap_or_else(|e| json!({"error": e}))))
+}
+
+#[derive(Deserialize)]
+struct CancelReq {
+    token: String,
+}
+
+async fn api_cancel(headers: HeaderMap, Json(req): Json<CancelReq>) -> Reply {
+    if !from_panel(&headers) {
+        return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
+    }
+    let _ = tokio::task::spawn_blocking(move || crate::pluginpack::cancel(&req.token)).await;
+    (StatusCode::OK, Json(json!({"ok": true})))
+}
+
 #[derive(Deserialize)]
 struct RemoveReq {
+    #[serde(default)]
     name: String,
+    /// a whole pack, by its id
+    #[serde(default)]
+    pack: String,
 }
 
 async fn api_remove(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<RemoveReq>) -> Reply {
@@ -169,7 +263,15 @@ async fn api_remove(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
     }
     let Some(g) = st.game() else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()}))) };
-    let r = remove(&g, req.name.trim()).map(|_| json!({"ok": true, "plugins": load(&g)}));
+    let r = tokio::task::spawn_blocking(move || {
+        let v = match req.pack.trim() {
+            "" => remove(&g, req.name.trim()).map(|_| json!({"ok": true})),
+            id => crate::pluginpack::remove(&g, id).map(|kept| json!({"ok": true, "kept": kept})),
+        };
+        v.map(|v| with_lists(&g, v))
+    })
+    .await
+    .unwrap_or_else(|_| Err(INTERNAL()));
     (StatusCode::OK, Json(r.unwrap_or_else(|e| json!({"error": e}))))
 }
 
@@ -177,9 +279,14 @@ pub fn routes() -> Router<Shared> {
     Router::new().route("/api/mods/plugins", get(api_list))
 }
 
-/// The app window only: adding opens a file picker, and removing changes the game's files.
+/// The app window only: adding opens a file picker, and the rest changes the game's files.
 pub fn local_routes() -> Router<Shared> {
-    Router::new().route("/api/mods/plugins/add", post(api_add)).route("/api/mods/plugins/remove", post(api_remove))
+    Router::new()
+        .route("/api/mods/plugins/add", post(api_add))
+        .route("/api/mods/plugins/pick", post(api_pick))
+        .route("/api/mods/plugins/install", post(api_install))
+        .route("/api/mods/plugins/cancel", post(api_cancel))
+        .route("/api/mods/plugins/remove", post(api_remove))
 }
 
 #[cfg(test)]

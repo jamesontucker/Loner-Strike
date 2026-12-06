@@ -589,6 +589,9 @@ mod tests {
             "/api/app/remove-everything",
             "/api/setup/uninstall",
             "/api/mods/plugins/remove",
+            "/api/mods/plugins/pick",
+            "/api/mods/plugins/install",
+            "/api/mods/plugins/cancel",
         ] {
             let (s, t) = status_and_text(router(st.clone(), Listener::Lan), phone_post(uri, "{}")).await;
             assert_eq!(s, StatusCode::FORBIDDEN, "{uri}");

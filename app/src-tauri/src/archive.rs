@@ -15,7 +15,7 @@ use std::time::Duration;
 pub const MAX_UNPACKED: u64 = 3 * 1024 * 1024 * 1024;
 pub const ARCHIVES: &[&str] = &[".zip", ".rar", ".7z", ".tar", ".gz", ".tgz", ".bz2"];
 const SKY_SIDES: &[&str] = &["up", "dn", "lf", "rt", "ft", "bk"];
-const TOO_BIG: &str = "That download unpacks to more than 3 GB.";
+pub(crate) const TOO_BIG: &str = "That download unpacks to more than 3 GB.";
 const HAS_LINKS: &str = "That download contains links to other files, so it wasn't unpacked.";
 // [Caps] zip bombs that stay under the byte budget: millions of tiny files, or a small
 // download that unpacks to gigabytes. Real map/model/sound packs have a few thousand files

@@ -350,6 +350,10 @@ mod tests {
                 ("POST", "/api/setup/install"),
                 ("POST", "/api/backup/export"),
                 ("POST", "/api/mods/plugins/add"),
+                ("POST", "/api/mods/plugins/pick"),
+                ("POST", "/api/mods/plugins/install"),
+                ("POST", "/api/mods/plugins/cancel"),
+                ("POST", "/api/mods/plugins/remove"),
                 ("DELETE", "/api/state"),
                 ("GET", "/api/nothing"),
             ] {

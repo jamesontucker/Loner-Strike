@@ -1176,7 +1176,7 @@ fn settings_filter(rel: &Path) -> bool {
         // every server made from one had the same faces)
         | "regulars.ini" | "lastmap_people.txt"
     );
-    !matches!(name.as_str(), "panel_rcon.txt" | "status.json" | "friends.json" | "friends.cfg")
+    !matches!(name.as_str(), "panel_rcon.txt" | "status.json" | "friends.json" | "friends.cfg" | crate::pluginpack::LIST)
         && !history
         && !name.ends_with(".log")
         && !name.ends_with(".reading")
@@ -5126,7 +5126,7 @@ mod tests {
     fn filters() {
         assert!(content_filter(Path::new("maps/de_x.bsp")) && content_filter(Path::new("halflife.wad")) && content_filter(Path::new("sound/a/b.wav")));
         assert!(!content_filter(Path::new("addons/amxmodx/x.amxx")) && !content_filter(Path::new("dlls/mp.dll")) && !content_filter(Path::new("sub/x.wad")));
-        assert!(settings_filter(Path::new("presets/a.cfg")) && !settings_filter(Path::new("panel_rcon.txt")) && !settings_filter(Path::new("friends.json")));
+        assert!(settings_filter(Path::new("presets/a.cfg")) && !settings_filter(Path::new("plugin_packs.json")) && !settings_filter(Path::new("panel_rcon.txt")) && !settings_filter(Path::new("friends.json")));
         // a template's history stays with it
         for f in ["stats.json", "seen.json", "reports.json", "chat.log", "matches.json", "regulars.ini", "lastmap_people.txt"] {
             assert!(!settings_filter(Path::new(f)), "{f}");

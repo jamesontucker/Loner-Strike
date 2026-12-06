@@ -161,7 +161,7 @@ pub enum Owner {
 static RESOURCES: OnceLock<PathBuf> = OnceLock::new();
 
 /// Where the app's own files are (its plugin sources and catalog), remembered from a request.
-fn remember_resources(st: &Shared) {
+pub(crate) fn remember_resources(st: &Shared) {
     if RESOURCES.get().is_none() {
         if let Ok(r) = crate::setup_api::resources_for(st) {
             let _ = RESOURCES.set(r);
@@ -169,7 +169,7 @@ fn remember_resources(st: &Shared) {
     }
 }
 
-fn resources() -> Option<PathBuf> {
+pub(crate) fn resources() -> Option<PathBuf> {
     RESOURCES.get().cloned().or_else(|| crate::setup::resource_root(None).ok())
 }
 
@@ -782,7 +782,7 @@ fn wine_noise(line: &str) -> bool {
 }
 
 /// What the compiler needs, checked: (compiler, install), or why it can't run.
-fn compiler(g: &Game) -> Result<(PathBuf, crate::steam::Install), String> {
+pub(crate) fn compiler(g: &Game) -> Result<(PathBuf, crate::steam::Install), String> {
     let exe = amxx_dir(g).join("scripting").join(crate::gamebin::AMXXPC);
     if !exe.is_file() {
         return Err(crate::i18n::Msg::new("tools.plugins.yourGameHasNoAmx", "Your game has no AMX Mod X compiler yet. Install the basics (Mods page) first.").en().into());

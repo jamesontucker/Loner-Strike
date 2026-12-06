@@ -154,6 +154,9 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/modevote"),
     ("GET", "/api/mods/plugins"),
     ("POST", "/api/mods/plugins/add"),
+    ("POST", "/api/mods/plugins/cancel"),
+    ("POST", "/api/mods/plugins/install"),
+    ("POST", "/api/mods/plugins/pick"),
     ("POST", "/api/mods/plugins/remove"),
     ("GET", "/api/navs/learn"),
     ("POST", "/api/navs/learn"),
@@ -553,6 +556,10 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
     }
     if route.ends_with("/rcon-password") || route.ends_with("/rcon-password/show") || route.ends_with("/webstatus/secret") {
         return user_only("Console passwords and website-status secrets are off limits to agents.");
+    }
+    // a whole plugin download: the person picks it and reads its summary in the app's own window
+    if ["/api/mods/plugins/pick", "/api/mods/plugins/install", "/api/mods/plugins/cancel"].contains(&route) {
+        return user_only("Adding a plugin pack is off limits to agents.");
     }
     // the safety net: putting every default back or throwing old versions away undoes many
     // changes at once (one file, or the last save, is asked about below)
