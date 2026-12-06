@@ -72,7 +72,7 @@ pub const FX_KINDS: [(&str, &str); 19] = [
 ];
 pub const FX_KEYS: [&str; 8] = ["color", "size", "life", "count", "bright", "sprite", "decal", "who"];
 /// Behaviors (ls_abilities.inc LSAB_WORDS) and the keys each reads.
-pub const BEHAVIORS: [(&str, &[&str]); 33] = [
+pub const BEHAVIORS: [(&str, &[&str]); 37] = [
     ("teleport", &["to", "telefrag"]),
     ("knockback", &["force", "up"]),
     ("boost", &["force", "up"]),
@@ -106,6 +106,11 @@ pub const BEHAVIORS: [(&str, &[&str]); 33] = [
     ("power", &["mult", "time", "who"]),
     ("armor", &["amount", "max", "who"]),
     ("ammo", &["amount", "who"]),
+    // shared with Class Studio (docs/CLASSES.md §2), at the end of ls_abilities.inc's list
+    ("double_jump", &["jumps", "up", "time"]),
+    ("wall_climb", &["speed", "time"]),
+    ("aura", &["hps", "radius", "time", "who"]),
+    ("scream", &["radius", "time", "factor"]),
 ];
 
 pub const ROLES: [&str; 3] = ["gun", "utility", "movement"];
@@ -360,6 +365,8 @@ pub fn check(at: &str, more: &std::collections::BTreeMap<String, String>, names:
                             out.push(p(key, "teleport: to is proj, hit or aim.".into(), true));
                         } else if k2 == "type" && !super::weapons::valid_name(v2) {
                             out.push(p(key, "creature: type is a Creature Studio type's name.".into(), true));
+                        } else if k2 == "who" && word == "aura" && !["team", "enemy"].contains(&v2.to_ascii_lowercase().as_str()) {
+                            out.push(p(key, "aura: who is team or enemy.".into(), true));
                         }
                     }
                 }
@@ -634,6 +641,22 @@ mod tests {
         }
         let fixture: Value = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
         assert_eq!(round(&fixture), now, "refresh app/ui/tests/weapons-layer.schema.json with UPDATE_UI_FIXTURES=1");
+    }
+
+    /// Class Studio's shared behaviors (docs/CLASSES.md §2) are behaviors for weapons too, with
+    /// their keys; an aura is for the team or the enemy.
+    #[test]
+    fn the_class_behaviors_are_shared() {
+        let ok = check("w", &m(&[("on_secondary", "double_jump jumps=2 up=300 time=0 | wall_climb speed=200 time=3"), ("on_hit", "aura hps=-5 radius=200 time=4 who=enemy | scream radius=300 time=2 factor=0")]), &["w"], false);
+        assert!(ok.is_empty(), "{ok:?}");
+        let bad = check("w", &m(&[("on_hit", "aura who=everyone | scream color=1")]), &["w"], false);
+        assert!(bad.iter().any(|p| p.error && p.text.contains("team or enemy")), "{bad:?}");
+        assert!(bad.iter().any(|p| !p.error && p.text.contains("scream: color")), "{bad:?}");
+        for b in ["double_jump", "wall_climb", "aura", "scream"] {
+            assert!(behavior_keys(b).is_some(), "{b}");
+        }
+        // (the end of the list, as ls_abilities.inc adds them)
+        assert_eq!(BEHAVIORS[BEHAVIORS.len() - 4].0, "double_jump");
     }
 
     #[test]
