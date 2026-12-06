@@ -43,6 +43,8 @@ pub mod weapons;
 pub mod weaponsend;
 pub mod weaponkind;
 pub mod weaponlayer;
+pub mod weaponassets;
+pub mod weaponviz;
 pub mod creaturepack;
 pub mod creaturesrv;
 pub mod creaturekind; // CP-kind: Community's creature kind

@@ -154,7 +154,7 @@ With changes on, any single console line goes and is logged, but `quit`, `exit`,
 `changelevel`, `restart`, `exec` and `sv_downloadurl` ask first. Never allowed: `;` chains,
 `rcon_password` and `rcon`.
 
-## Tools (174)
+## Tools (185)
 R = read (works with changes off). C = needs Allow changes (edits to the open map or draft are undoable).
 A = needs Allow changes and may ask the person.
 
@@ -164,6 +164,7 @@ A = needs Allow changes and may ask the person.
 | Maps | `maps_list`, `map_info`, `map_entities`, `map_nav_summary`, `map_nav_areas`, `map_knowledge`, `map_probe` (R) |
 | Map doctor | `map_doctor` (R), `map_doctor_write_res`, `map_doctor_copy_files` (A) |
 | Map simulator (was "health check") | `health_options`, `health_progress`, `health_reports`, `health_report` (R); `health_cancel` (C); `health_start` (A: a hidden server for about 6 minutes, heavy on the CPU) |
+| Weapon Studio (weapons, items, power-ups) | `weapon_list`, `weapon_read`, `weapon_schema` (every key, effect kind, behavior, trigger and cap), `weapon_visualize` (spread points, timeline, damage and shots to kill, projectile path), `weapon_check_file`, `weapon_servers`, `weapon_share_check` (R); `weapon_save` (one weapon, the others kept), `weapon_test_fire` (C); `weapon_delete`, `weapon_send` (A). A weapon's logic graph is a Studio graph: the `studio_*` tools |
 | Map editor: files | `editor_state` (brushes, entities, groups, world keys, visgroups and cordon under `editor`), `editor_list_entities`, `editor_history` (R); `editor_export_map`, `editor_history_jump`, `editor_undo`, `editor_redo` (C); `editor_new`, `editor_open`, `editor_import_map`, `editor_save` (A) |
 | Map editor: building | `editor_add_box`, `editor_add_cylinder`, `editor_add_shape` (box, cylinder, wedge, spike, cone, sphere, arch, torus with every setting), `editor_add_entity`, `editor_set_key`, `editor_set_keys`, `editor_transform` (move, turn, stretch, pivot, texture lock, scale lock), `editor_move_face`, `editor_extrude_face`, `editor_vertices` (move, split, merge corners), `editor_clip`, `editor_hollow`, `editor_carve`, `editor_merge`, `editor_snap`, `editor_delete`, `editor_duplicate`, `editor_array`, `editor_paste`, `editor_group` (group, ungroup, hide, lock, rename, move into), `editor_tie` (to an entity / back to the world), `editor_world` (WADs and worldspawn keys), `editor_replace`, `editor_arrange` (align, distribute), `editor_settings` (visgroups, cordon), `editor_command` (any editor op) (C); `editor_find` (by text, texture, class, value, touching, inside) (R) |
 | Map editor: the selection | `editor_selection` (R: what the person has selected: brush, entity and face ids, each in a few words, bounds, center, tool and view); `editor_select` (C: select things in the person's editor; not an edit, no undo step). Edit tools take `selection: true` (below) |
@@ -249,6 +250,68 @@ server browser, backups, map copy and nav learning are all reachable through `ap
 
 Long answers are cut to about 48 KB. Logs, traces, debugger events and plugin logs take a `cursor`;
 docs, code and files take an `offset`.
+
+## Make a weapon with an agent
+
+Weapon Studio's weapons, items and power-ups are one `weapons.ini` section each. An agent makes
+them with the same keys the studio's form writes (`weapon_schema` lists them all, with ranges), one
+weapon at a time: `weapon_save` changes one and leaves the others alone. Removing one, sending to
+servers and publishing ask the person first. Lists of effects and behaviors are written
+`kind key=value ... | kind ...` (`|` between entries: weapons.ini takes `;` as a comment).
+
+The translocator, step by step:
+
+1. Start from the example, or from scratch:
+
+   ```json
+   weapon_save {"name": "my_transloc", "from": "translocator", "weapon": {"display": "My Translocator"}}
+   ```
+
+   or every key by hand:
+
+   ```json
+   weapon_save {"name": "my_transloc", "weapon": {
+     "display": "My Translocator", "class": "pistol", "base": "usp", "fire_mode": "semi",
+     "damage": 0, "clip": 1, "reserve": 0, "rate": 0.6, "cost": 1000,
+     "projectile": "grenade", "proj_speed": 900, "proj_gravity": 0.8,
+     "more": {
+       "role": "movement", "ammo_use": 0,
+       "proj_bounces": 4, "proj_elastic": 0.45, "proj_friction": 0.3,
+       "proj_sticky": "world", "proj_life": 30, "proj_max": 1,
+       "on_secondary": "teleport telefrag=1",
+       "fx_trail": "trail color=80,160,255 size=4 life=0.6",
+       "fx_bounce": "sparks"
+     }}}
+   ```
+
+   The answer has the weapon as the game will hold it, and any problems (errors stop the save,
+   notes don't). `role: movement` keeps bots from fighting with it; `proj_max: 1` means a new disc
+   takes the old one away; `ammo_use: 0` means it never runs out.
+
+2. See how it flies: `weapon_visualize {"name": "my_transloc", "pitch": 15}` gives the disc's path
+   in a side view (`bounces`, `events` with each bounce and where it rests).
+
+3. Check a model or sound you want on it: `weapon_check_file {"path": "models/mine/v_disc.mdl",
+   "slot": "model_v", "weapon": "my_transloc"}` (a first-person model needs idle, shoot, reload and
+   draw like its base's). Import new files with the Content Browser's import first.
+
+4. Try it: start the game (Play, a map) and `weapon_test_fire {"name": "my_transloc"}` puts it in
+   the person's hands. Throw, then alt fire: they land where the disc is (a hull check finds room;
+   with `telefrag=1` whoever stands right there dies).
+
+5. Optional logic: anything the settings and behaviors don't cover goes in a logic graph, a Game
+   Mode Studio graph with id `lsw_my_transloc` and `mode.weapon: "my_transloc"`, made of weapon
+   events (On Weapon Fire, On Projectile Land, On Weapon Hit...) and any Studio node:
+   `studio_draft_open`, `studio_edit`, then `studio_compile`. It travels with the weapon when it's
+   shared or sent to a server.
+
+6. Offer it in modes (`app_call` POST `/api/tools/weapons/modes/save`), send it to servers
+   (`weapon_send`, asks), and check it's ready to share (`weapon_share_check`); publishing is done
+   in the app (a preview picture and the person's GameBanana account).
+
+Limits, the same as the studio says: only the game's keys (fire, alt fire, reload, use); alt actions
+look right only if the first-person model has the animations; behaviors run on the server, so online
+they show a ping late; effects and projectiles have per-shot, per-second and per-server caps.
 
 ## Debugging with an agent
 This is what we do ourselves, step by step, with an agent. Example: bots keep falling on surf_ski_2 and

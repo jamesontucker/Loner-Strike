@@ -1276,3 +1276,26 @@ fn a_risky_mode_install_names_its_risks_in_the_question() {
     assert_eq!(q, "download and install something from GameBanana");
 }
 
+
+/// Weapon Studio (docs/WEAPONS.md §7.8): reading and the visualizer are free, saving one weapon
+/// is a change, removing one asks, the whole-list save asks (a weapon left out is removed), and
+/// sending to servers and publishing ask; nothing about weapons is let through unlisted.
+#[test]
+fn weapon_routes_follow_the_policy() {
+    let none = json!({});
+    for p in ["/api/tools/weapons", "/api/tools/weapons/modes", "/api/tools/weapons/live", "/api/tools/weapons/names", "/api/tools/weapons/servers", "/api/tools/community/publish-weapon/plasma"] {
+        assert_eq!(routes::policy("GET", p, &none), routes::Policy::Read, "{p}");
+    }
+    for p in ["/api/tools/weapons/one", "/api/tools/weapons/viz", "/api/tools/weapons/asset-check", "/api/tools/weapons/check", "/api/tools/weapons/give", "/api/tools/weapons/modes/save", "/api/tools/community/remix-weapon"] {
+        assert_eq!(routes::policy("POST", p, &json!({"name": "plasma", "weapon": {"damage": 40}})), routes::Policy::Change, "{p}");
+    }
+    match routes::policy("POST", "/api/tools/weapons/one", &json!({"name": "plasma", "remove": true})) {
+        routes::Policy::Ask(w) => assert!(w.contains("remove the custom weapon plasma"), "{w}"),
+        other => panic!("removing asks: {other:?}"),
+    }
+    for p in ["/api/tools/weapons/save", "/api/tools/weapons/send", "/api/tools/community/publish-weapon/plasma"] {
+        assert!(matches!(routes::policy("POST", p, &none), routes::Policy::Ask(w) if !w.contains("not reviewed")), "{p} asks");
+    }
+    // a route Weapon Studio doesn't have stays out
+    assert!(matches!(routes::policy("POST", "/api/tools/weapons/delete-everything", &none), routes::Policy::UserOnly(_)));
+}

@@ -1092,6 +1092,11 @@ pub fn status(f: &Files) -> Result<Value, String> {
     for w in &own {
         problems.extend(missing_files(f, w));
     }
+    let mut every = own.clone();
+    every.extend(installed.iter().map(|(w, _)| w.clone()));
+    if let Some(t) = super::weaponassets::precache_note(&every) {
+        problems.push(problem("", "", t, false));
+    }
     Ok(json!({
         "game": f.label,
         "server": f.label.starts_with("the server"),
@@ -1636,8 +1641,140 @@ async fn api_names(State(st): State<Shared>) -> Response {
     }
 }
 
+/// A value an agent (or a form) gives for a key, as the file writes it.
+fn value_text(v: &Value) -> String {
+    match v {
+        Value::String(s) => s.clone(),
+        Value::Number(n) => n.to_string(),
+        Value::Bool(b) => if *b { "1".into() } else { "0".into() },
+        _ => String::new(),
+    }
+}
+
+/// One weapon (`name`) with these keys set over the one that's there, a template (`from`) or the
+/// defaults; `more` may be given as an object or flat.
+pub fn merged(list: &[Weapon], name: &str, from: &str, given: &Value) -> Weapon {
+    let mut w = list.iter().find(|x| x.name == name).cloned().or_else(|| templates().into_iter().find(|t| t.name == from).map(|mut t| {
+        t.name = name.to_string();
+        t
+    })).unwrap_or_else(|| defaults(name));
+    for (k, v) in given.as_object().into_iter().flatten() {
+        match k.as_str() {
+            "name" | "picked" | "summary" | "from" | "logic" => {}
+            "more" => {
+                for (mk, mv) in v.as_object().into_iter().flatten() {
+                    w.set(mk, &value_text(mv));
+                }
+            }
+            "display" => w.display = value_text(v),
+            _ => w.set(k, &value_text(v)),
+        }
+    }
+    w
+}
+
+#[derive(Deserialize, Default)]
+#[serde(default)]
+struct OneReq {
+    name: String,
+    /// keys to set (any of the file's keys, the creative layer's too)
+    weapon: Value,
+    /// a template to start a new one from (status.templates)
+    from: String,
+    remove: bool,
+}
+
+/// Saves (or removes) one weapon of yours, leaving the others as they are: what agents use, so a
+/// change never takes other weapons with it.
+async fn api_one(State(st): State<Shared>, h: HeaderMap, Json(r): Json<OneReq>) -> Response {
+    if !crate::panel_api::from_panel(&h) {
+        return forbidden();
+    }
+    let (_, f) = match target(&st) {
+        Ok(x) => x,
+        Err(e) => return answer(Err(e)),
+    };
+    blocking(move || {
+        let name = r.name.trim().to_ascii_lowercase();
+        if let Some(t) = name_problem(&name) {
+            return Err(t);
+        }
+        let (mut own, _) = split(&read_text(&f.ini())?.unwrap_or_default());
+        if r.remove {
+            if !own.iter().any(|w| w.name == name) {
+                return Err(format!("There's no weapon of yours called {name}."));
+            }
+            own.retain(|w| w.name != name);
+        } else {
+            let w = merged(&own, &name, &r.from, &r.weapon);
+            match own.iter_mut().find(|x| x.name == name) {
+                Some(x) => *x = w,
+                None => own.push(w),
+            }
+        }
+        let changed = save(&f, &SaveReq { weapons: own.clone() })?;
+        let problems: Vec<Problem> = check(&own).into_iter().filter(|p| p.at == name).collect();
+        let weapon = own.iter().find(|w| w.name == name).map(weapon_json);
+        Ok(json!({"ok": true, "changed": changed, "removed": r.remove, "weapon": weapon, "problems": problems, "message": if r.remove { format!("Removed {name}.") } else { format!("Saved {name}. It loads with the next map.") }}))
+    })
+    .await
+}
+
+#[derive(Deserialize, Default)]
+#[serde(default)]
+struct VizReq {
+    name: String,
+    /// a weapon not saved yet (keys as weapon_read gives them), instead of name
+    weapon: Value,
+    pitch: Option<f32>,
+    wall: Option<f32>,
+}
+
+/// The visualizer as data: spread points, timeline, damage and shots to kill, projectile path.
+async fn api_viz(State(st): State<Shared>, Json(r): Json<VizReq>) -> Response {
+    let f = target(&st).ok().map(|(_, f)| f);
+    blocking(move || {
+        let (own, installed) = match &f {
+            Some(f) => split(&read_text(&f.ini())?.unwrap_or_default()),
+            None => (Vec::new(), Vec::new()),
+        };
+        let mut all: Vec<Weapon> = own.clone();
+        all.extend(installed.into_iter().map(|(w, _)| w));
+        let name = if r.name.is_empty() { r.weapon["name"].as_str().unwrap_or("draft").to_string() } else { r.name.clone() };
+        let w = if r.weapon.is_object() { merged(&all, &name, "", &r.weapon) } else { all.iter().find(|w| w.name == name).cloned().ok_or_else(|| format!("There's no weapon called {name}."))? };
+        Ok(super::weaponviz::all(&w.settled(), &all, r.pitch.unwrap_or(10.0).clamp(-60.0, 80.0), r.wall.unwrap_or(1500.0).clamp(200.0, 4000.0)))
+    })
+    .await
+}
+
+#[derive(Deserialize, Default)]
+#[serde(default)]
+struct AssetReq {
+    path: String,
+    /// the key it's for (model_v, model_p, model_w, proj_model, model_item, hud, snd_fire, ...)
+    slot: String,
+    /// the weapon it's for (its base decides what a first-person model must play)
+    weapon: String,
+}
+
+async fn api_asset(State(st): State<Shared>, Json(r): Json<AssetReq>) -> Response {
+    let (_, f) = match target(&st) {
+        Ok(x) => x,
+        Err(e) => return answer(Err(e)),
+    };
+    blocking(move || {
+        let (own, installed) = split(&read_text(&f.ini())?.unwrap_or_default());
+        let base = own.iter().chain(installed.iter().map(|(w, _)| w)).find(|w| w.name == r.weapon).map(|w| pick_base(w).0.name).unwrap_or("ak47");
+        Ok(super::weaponassets::check_file(&f.dir, &f.hl, r.path.trim(), &r.slot, base))
+    })
+    .await
+}
+
 pub fn routes() -> Router<Shared> {
     Router::new()
+        .route("/api/tools/weapons/one", post(api_one))
+        .route("/api/tools/weapons/viz", post(api_viz))
+        .route("/api/tools/weapons/asset-check", post(api_asset))
         .route("/api/tools/weapons", get(api_status))
         .route("/api/tools/weapons/check", post(api_check))
         .route("/api/tools/weapons/save", post(api_save))
