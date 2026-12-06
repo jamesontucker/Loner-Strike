@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ReactFlowProvider, useReactFlow } from "@xyflow/react";
 import type { ToolProps } from "../registry";
-import { Sheet, useAskText, useConfirm, useToast } from "../../../ui";
+import { afterSheetBack, Sheet, useAskText, useConfirm, useToast } from "../../../ui";
 import { Empty, Loading } from "../common";
 import { busy, errorText } from "../common/api";
 import { useToolCrumbs } from "../common/shell";
@@ -326,6 +326,9 @@ function Studio({ maps }: ToolProps) {
     if (dirty && !(await ask(tr("studio:studioPage.graphHasChanges"), { get ok() { return tr("studio:studioPage.startANewOne"); }, danger: true }))) return;
     const name = named ?? (await askText(tr("studio:studioPage.whatsTheModeCalled"), { get label() { return tr("studio:studioPage.name"); }, placeholder: template?.label ?? tr("studio:studioPage.myMode"), max: 40 }, { ok: tr("studio:studioPage.create") }));
     if (name == null) return;
+    // (the name dialog's Back lands first: late, on WebKit, it would take the address back to
+    // the page before, after the new mode had opened)
+    if (named == null) await afterSheetBack();
     const clean = [...name.trim()].filter((c) => /[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/u.test(c)).join("").slice(0, 40) || template?.label || tr("studio:studioPage.myMode");
     const id = idFrom(clean, new Set((list ?? []).map((g) => g.id)));
     let g: Graph;
@@ -345,7 +348,10 @@ function Studio({ maps }: ToolProps) {
   /** An example opened to look at: not saved (nothing is made in Your modes) until Make it mine
    *  (UX review M10). The tour opens Infection this way. */
   const openExample = async (ex: (typeof EXAMPLES)[number], label = "example") => {
-    if (dirty && !(await ask(tr("studio:studioPage.thisGraphHasChangesThatArent"), { ok: tr("studio:studioPage.open"), danger: true }))) return false;
+    if (dirty) {
+      if (!(await ask(tr("studio:studioPage.thisGraphHasChangesThatArent"), { ok: tr("studio:studioPage.open"), danger: true }))) return false;
+      await afterSheetBack();
+    }
     const p = parseGraph(JSON.parse(ex.raw));
     if ("error" in p) return toast(serverText(p), true), false;
     const id = idFrom(`${ex.label} ${label}`, new Set((list ?? []).map((g) => g.id)));
@@ -359,6 +365,10 @@ function Studio({ maps }: ToolProps) {
     if (!g) return;
     const name = await askText(tr("studio:studioPage.whatsYourCopyCalled"), { get label() { return tr("studio:studioPage.name"); }, placeholder: exampleOpen ?? tr("studio:studioPage.myMode"), max: 40 }, { get ok() { return tr("studio:studioPage.makeItMine"); } });
     if (name == null) return;
+    // 1.2: the name dialog's Back lands first. Late (WebKit, seen on Linux), it took the address
+    // back to the example's after the copy was renamed, and the example's id was opened: "That
+    // graph isn't there any more."
+    await afterSheetBack();
     const clean = [...name.trim()].filter((c) => /[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/u.test(c)).join("").slice(0, 40) || exampleOpen || tr("studio:studioPage.myMode");
     const id = idFrom(clean, new Set((list ?? []).map((x) => x.id)));
     const mine = { ...g, mode: { ...g.mode, id, name: clean } };
