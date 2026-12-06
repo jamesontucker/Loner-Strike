@@ -154,7 +154,7 @@ With changes on, any single console line goes and is logged, but `quit`, `exit`,
 `changelevel`, `restart`, `exec` and `sv_downloadurl` ask first. Never allowed: `;` chains,
 `rcon_password` and `rcon`.
 
-## Tools (185)
+## Tools (195)
 R = read (works with changes off). C = needs Allow changes (edits to the open map or draft are undoable).
 A = needs Allow changes and may ask the person.
 
@@ -165,6 +165,7 @@ A = needs Allow changes and may ask the person.
 | Map doctor | `map_doctor` (R), `map_doctor_write_res`, `map_doctor_copy_files` (A) |
 | Map simulator (was "health check") | `health_options`, `health_progress`, `health_reports`, `health_report` (R); `health_cancel` (C); `health_start` (A: a hidden server for about 6 minutes, heavy on the CPU) |
 | Weapon Studio (weapons, items, power-ups) | `weapon_list`, `weapon_read`, `weapon_schema` (every key, effect kind, behavior, trigger and cap), `weapon_visualize` (spread points, timeline, damage and shots to kill, projectile path), `weapon_check_file`, `weapon_servers`, `weapon_share_check`, `weapon_balance_result` (kills, K/D, time to kill, win share per weapon) (R); `weapon_save` (one weapon, the others kept), `weapon_test_fire` (C); `weapon_delete`, `weapon_send`, `weapon_balance` (a custom weapon against stock ones with bots, on a hidden server) (A). A weapon's logic graph is a Studio graph: the `studio_*` tools |
+| Class Studio (player classes) | `class_list` (with the schema: ranges, choices, ability keys, triggers, behaviors), `class_read`, `class_check` (with the player-model check), `class_viz` (speed, effective health, jump, knockback against stock and the other classes; the 60 s ability timeline), `class_modes` (R); `class_create`, `class_update` (one class, the others kept), `class_try`, `class_set_modes` (C); `class_delete` (A). Sending classes to servers and publishing are done in the app |
 | Map editor: files | `editor_state` (brushes, entities, groups, world keys, visgroups and cordon under `editor`), `editor_list_entities`, `editor_history` (R); `editor_export_map`, `editor_history_jump`, `editor_undo`, `editor_redo` (C); `editor_new`, `editor_open`, `editor_import_map`, `editor_save` (A) |
 | Map editor: building | `editor_add_box`, `editor_add_cylinder`, `editor_add_shape` (box, cylinder, wedge, spike, cone, sphere, arch, torus with every setting), `editor_add_entity`, `editor_set_key`, `editor_set_keys`, `editor_transform` (move, turn, stretch, pivot, texture lock, scale lock), `editor_move_face`, `editor_extrude_face`, `editor_vertices` (move, split, merge corners), `editor_clip`, `editor_hollow`, `editor_carve`, `editor_merge`, `editor_snap`, `editor_delete`, `editor_duplicate`, `editor_array`, `editor_paste`, `editor_group` (group, ungroup, hide, lock, rename, move into), `editor_tie` (to an entity / back to the world), `editor_world` (WADs and worldspawn keys), `editor_replace`, `editor_arrange` (align, distribute), `editor_settings` (visgroups, cordon), `editor_command` (any editor op) (C); `editor_find` (by text, texture, class, value, touching, inside) (R) |
 | Map editor: the selection | `editor_selection` (R: what the person has selected: brush, entity and face ids, each in a few words, bounds, center, tool and view); `editor_select` (C: select things in the person's editor; not an edit, no undo step). Edit tools take `selection: true` (below) |
@@ -312,6 +313,66 @@ The translocator, step by step:
 Limits, the same as the studio says: only the game's keys (fire, alt fire, reload, use); alt actions
 look right only if the first-person model has the animations; behaviors run on the server, so online
 they show a ping late; effects and projectiles have per-shot, per-second and per-server caps.
+
+## Make a class with an agent
+
+Class Studio's player classes are one `classes.ini` section each (docs/CLASSES.md): a player model,
+stats, the weapons given, allowed and forbidden, up to three abilities on the game's own keys and
+passive triggers. An agent makes them with the same keys the studio's form writes (`class_list`
+answers with the schema: every range and choice), one class at a time: `class_create` and
+`class_update` leave the others alone. Removing one asks the person first; sending classes to
+servers and publishing stay in the app. Abilities are Weapon Studio's behaviors (the same schema:
+`dash`, `jetpack`, `heal`, `double_jump`, `wall_climb`, `aura`, `scream`...) and their effects
+Weapon Studio's effects, written `kind key=value ... | kind ...` (`|` between entries).
+
+The scout, step by step:
+
+1. Start from the template, or from scratch:
+
+   ```json
+   class_create {"name": "my_scout", "from": "scout", "class": {"display": "My Scout"}}
+   ```
+
+   or every key by hand:
+
+   ```json
+   class_create {"name": "my_scout", "class": {
+     "display": "My Scout", "desc": "Fast and light. Dashes and jumps twice.",
+     "health": 90, "speed": 1.15, "gravity": 0.9, "jump": 1.2,
+     "weapons": "knife usp", "forbid": "awp g3sg1 sg550", "bot": "scout",
+     "abilities": [
+       {"behaviors": "dash force=700 up=120", "name": "Dash", "key": "flashlight", "cd": 6,
+        "snd": "player/pl_jump2.wav", "fx": "trail color=80,200,255 size=6 life=1", "bot": "move"},
+       {"behaviors": "double_jump jumps=1 up=300", "name": "Double jump", "key": "jump_air", "cd": 1, "bot": "move"}
+     ],
+     "triggers": {"on_kill": "heal hps=10", "fx_kill": "light color=80,255,120 size=100 life=0.3"}
+   }}
+   ```
+
+   The answer has the class as the game will hold it (numbers clamped to the game's ranges) and its
+   problems: errors stop the save, notes don't. Keys are the game's own: F (`flashlight`), N
+   (`nightvision`), T (`spray`), holding E (`use_hold`), jumping in the air (`jump_air`) or
+   `passive`; two abilities can't share a key. A custom weapon is `lsw:<name>` (Weapon Studio's).
+
+2. Check a player model before using it: `class_check {"name": "my_scout", "class": {"model":
+   "gb12_scout"}}` reads `models/player/gb12_scout/gb12_scout.mdl`: without the player's hitboxes
+   (head, chest, stomach, arms, legs) it's an error (headshots wouldn't count); missing animations
+   are named in a note (those show the stock pose).
+
+3. See how it compares: `class_viz {"name": "my_scout"}` gives its run speed (knife 287.5, rifle 254.2),
+   effective health against a rifle (and per weapon), jump height (60 units), against a stock player
+   and the other classes, and the 60 s timeline (a dash every 6 s, the double jump on every jump).
+
+4. Offer it in a mode: `class_set_modes {"mode": "classic", "pick": "menu", "when": "spawn",
+   "classes": [{"class": "my_scout", "team": "any"}]}` (Game Mode Studio modes keep the list in the
+   graph's `classes` instead). Without a list a mode offers no classes.
+
+5. Try it: start the game (Play, Classic) and `class_try {"name": "my_scout"}` makes the person a
+   scout; press F to dash, jump twice.
+
+Limits, the same as the studio says: abilities only on the game's own keys; no client prediction,
+so online a dash or a double jump shows a ping late; the VGUI team menu stays as it is (classes are
+picked from the `/class` menu).
 
 ## Debugging with an agent
 This is what we do ourselves, step by step, with an agent. Example: bots keep falling on surf_ski_2 and

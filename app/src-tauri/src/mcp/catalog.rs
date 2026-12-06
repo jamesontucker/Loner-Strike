@@ -214,6 +214,7 @@ pub fn specs() -> Vec<Spec> {
     .chain(super::selection_tools::specs())
     .chain(super::server_tools::specs())
     .chain(super::weapon_tools::specs())
+    .chain(super::class_tools::specs())
     .collect()
 }
 
@@ -770,7 +771,10 @@ async fn run(ctx: &Ctx, name: &str, a: &Value) -> Done {
                                 Some(r) => r,
                                 None => match super::weapon_tools::run(ctx, name, a).await {
                                     Some(r) => r,
-                                    None => Err(err(format!("Unknown tool: {name}"))),
+                                    None => match super::class_tools::run(ctx, name, a).await {
+                                        Some(r) => r,
+                                        None => Err(err(format!("Unknown tool: {name}"))),
+                                    },
                                 },
                             },
                         },
