@@ -103,3 +103,33 @@ forward lsw_on_fire(id, w);
 forward lsw_on_kill(killer, victim, w, headshot);
 /* about to be bought: return PLUGIN_HANDLED to refuse */
 forward lsw_on_buy(id, w, price);
+
+/* Every trigger of a weapon (docs/WEAPONS.md §7.4): t is one of LSW_TRG_*; pos and normal are
+   where it happened (a hit's point and surface, a projectile's spot), target the player or entity
+   it happened to (0 none), ent the projectile (0 hitscan or a key). A weapon's logic graph
+   (Game Mode Studio, On Weapon ... events) listens here. */
+forward lsw_on_event(w, t, owner, target, ent, const Float:pos[3], const Float:normal[3]);
+
+/* An item was picked up (used = 0) or used from the pocket (used = 1). */
+forward lsw_on_item(id, w, used);
+
+enum
+{
+	LSW_TRG_PRIMARY = 0,
+	LSW_TRG_SECONDARY,
+	LSW_TRG_RELOAD,
+	LSW_TRG_HELD,
+	LSW_TRG_TIMER,
+	LSW_TRG_HIT,
+	LSW_TRG_KILL,
+	LSW_TRG_BOUNCE,
+	LSW_TRG_STICK,
+	LSW_TRG_PIERCE,
+	LSW_TRG_SPLIT,
+	LSW_TRG_RETURN,
+	LSW_TRG_EXPIRE,
+	LSW_TRG_PROJ_HIT,
+	LSW_TRG_IMPACT,
+	LSW_TRG_USE,
+	LSW_TRG_PICKUP
+};
