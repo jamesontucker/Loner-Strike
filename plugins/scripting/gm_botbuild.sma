@@ -98,6 +98,7 @@
 	them looser).
 
 	Cvars: gm_botbuild 1 (on), gm_botbuild_split 6 (this many human bots or more: two bases),
+	gm_botbuild_crawl 1 (zombie bots crawl in to the people building: 0 never, 2 to bots' bases too),
 	gm_botbuild_debug 0 (1: what each bot does, in the server log)
 	Server command: gm_botbuild_info - the bases and each bot's job
 */
@@ -181,7 +182,7 @@ native botnav_area_link(index, n)
 #define BN_ARRIVED 3
 #define BN_FAILED  4
 
-new g_pOn, g_pDebug, g_pBuildTime, g_pSplit
+new g_pOn, g_pDebug, g_pBuildTime, g_pSplit, g_pCrawl
 new bool:g_Brain, bool:g_Walls, bool:g_Shop
 
 // ---- the mesh, as this plugin uses it --------------------------------------------------------
@@ -269,6 +270,7 @@ new g_FDist[FIELDS][PTS]                               // steps to the nearest h
 new g_FHash[FIELDS][HASH], g_FChain[FIELDS][PTS]
 new g_FQueue[PTS]
 // each zombie on its way in
+new Float:g_HopAt[33][3], Float:g_HopSince[33], Float:g_HopLo[33], Float:g_HopHi[33], Float:g_NoHop[33]
 new g_CF[33] = { -1, ... }, g_CN[33], bool:g_COn[33], bool:g_CDuck[33], bool:g_CJump[33], bool:g_CWait[33], bool:g_CBack[33]
 new Float:g_CTo[33][3], g_CBest[33], Float:g_CBestAt[33], Float:g_CUntil[33], Float:g_COff[33], Float:g_CBackUntil[33], Float:g_CWaitAt[33]
 
@@ -308,6 +310,8 @@ public plugin_init()
 	g_pDebug = register_cvar("gm_botbuild_debug", "0")
 	// (this many human bots or more build two bases)
 	g_pSplit = register_cvar("gm_botbuild_split", "6")
+	// (1: only people's bases - a bots' base is made for the mesh, and they'd hold few of them)
+	g_pCrawl = register_cvar("gm_botbuild_crawl", "1")
 	register_forward(FM_PlayerPostThink, "fw_postthink", 1)
 	register_forward(FM_CmdStart, "fw_cmdstart")
 	register_event("HLTV", "ev_newround", "a", "1=0", "2=0")
@@ -3114,6 +3118,11 @@ public fw_cmdstart(id, uc, seed)
 		crawl_cmd(id, uc, buttons)
 		return FMRES_IGNORED
 	}
+	if (get_gametime() < g_NoHop[id] && get_user_team(id) == USER_ZOMBIE)
+	{
+		set_uc(uc, UC_Buttons, buttons & ~IN_JUMP)
+		return FMRES_IGNORED
+	}
 	if (g_ZBash[id] && get_user_team(id) == USER_ZOMBIE)
 	{
 		new Float:me[3]
@@ -4056,7 +4065,7 @@ bool:cross_over(id, Float:me[3], Float:now)
 	return true
 }
 
-// The humans away from the bots' bases (people build their own): a zombie's share of the time,
+// The humans away from the bots' bases (people build their own): at least half the time,
 // the nearest of them mostly (true: it's going)
 bool:hunt_others(id, const Float:me[3], Float:now)
 {
@@ -4066,6 +4075,8 @@ bool:hunt_others(id, const Float:me[3], Float:now)
 		if (!is_user_alive(h) || get_user_team(h) != USER_HUMAN)
 			continue
 		all++
+		if (!prey(h))
+			continue
 		pev(h, pev_origin, p)
 		new bool:at
 		for (new sl = 0; sl < g_ActN; sl++)
@@ -4081,7 +4092,7 @@ bool:hunt_others(id, const Float:me[3], Float:now)
 			near = h
 		}
 	}
-	if (!n || random(all) >= n)
+	if (!n || (random(all) >= n && random(2)))
 		return false
 	new h = random_num(1, 100) <= 70 ? near : list[random(n)]
 	pev(h, pev_origin, p)
@@ -4095,6 +4106,12 @@ bool:hunt_others(id, const Float:me[3], Float:now)
 }
 
 // ---- crawling in ---------------------------------------------------------------------------
+
+// A human the zombies look for a way in to
+bool:prey(h)
+{
+	return is_user_alive(h) && get_user_team(h) == USER_HUMAN && get_pcvar_num(g_pCrawl) >= (is_user_bot(h) ? 2 : 1)
+}
 
 crawl_reset()
 {
@@ -4199,7 +4216,7 @@ field_start(f, Float:now)
 	new best, bestN = -1, Float:p[3], Float:z[3]
 	for (new h = 1; h <= MaxClients; h++)
 	{
-		if (!is_user_alive(h) || get_user_team(h) != USER_HUMAN || !(pev(h, pev_flags) & FL_ONGROUND))
+		if (!prey(h) || !(pev(h, pev_flags) & FL_ONGROUND))
 			continue
 		pev(h, pev_origin, p)
 		new bool:had
@@ -4393,7 +4410,7 @@ field_look(f, n)
 // Every point's steps to the nearest human in the field (false: nobody's in it any more)
 bool:field_ways(f)
 {
-	new n = g_FN[f], head, tail, Float:p[3]
+	new n = g_FN[f], head, tail, Float:p[3], bool:any
 	arrayset(g_FDist[f], -1, n)
 	for (new h = 1; h <= MaxClients; h++)
 	{
@@ -4406,9 +4423,14 @@ bool:field_ways(f)
 			g_FDist[f][at] = 0
 			g_FQueue[tail++] = at
 		}
+		if (at >= 0 && prey(h))
+			any = true
 	}
-	if (!tail)
+	if (!any)
+	{
+		arrayset(g_FDist[f], -1, n)
 		return false
+	}
 	while (head < tail)
 	{
 		new at = g_FQueue[head++]
@@ -4446,11 +4468,34 @@ field_next(f, n, &dir, bool:out = false)
 	return best
 }
 
+// A zombie hopping at a wall (the light ones rise hundreds of units and come down where they
+// were, over a doorway's head for minutes): no jumping a while, so it walks on
+hop_check(id, const Float:me[3], Float:now)
+{
+	if (dist2d(me, g_HopAt[id]) > 120.0)
+	{
+		vec_copy(me, g_HopAt[id])
+		g_HopSince[id] = now
+		g_HopLo[id] = g_HopHi[id] = me[2]
+		return
+	}
+	g_HopLo[id] = floatmin(g_HopLo[id], me[2])
+	g_HopHi[id] = floatmax(g_HopHi[id], me[2])
+	if (now - g_HopSince[id] > 4.0)
+	{
+		if (g_HopHi[id] - g_HopLo[id] > 100.0)
+			g_NoHop[id] = now + 6.0
+		g_HopSince[id] = now
+		g_HopLo[id] = g_HopHi[id] = me[2]
+	}
+}
+
 // A zombie near the humans: whether it's walked in, and where to next
 crawl_tick(id, Float:now)
 {
 	new Float:me[3], Float:p[3]
 	pev(id, pev_origin, me)
+	hop_check(id, me, now)
 	new Float:z = feet_of(id)
 	// the field it's in
 	new f = -1, n = -1
