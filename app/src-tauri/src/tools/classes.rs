@@ -38,8 +38,11 @@
 //!
 //! A Class in JSON: {name, display, desc, model, model_t, model_ct, team, side, role, health,
 //! armor, helmet, speed, gravity, jump, knockback, weapons, strip, allow, forbid, abilities:
-//! [{behaviors, name, key, cd, uses, snd, fx, bot} ×3], low_health, timer, limit, bot, modes,
-//! snd_pick, triggers: {"on_<trigger>": list, "fx_<trigger>": list}}.
+//! [{behaviors, name, key, cd, uses, snd, fx, bot}] (3 to 16), menu_key, low_health, timer, limit, bot, modes,
+//! snd_pick, triggers: {"on_<trigger>": list, "fx_<trigger>": list}}. Sent out it also has
+//! `summary`, and where its abilities end up in the game (`resolved_keys`): `abilityOn` (one per
+//! ability: the key it's on, "menu" for the ability menu, "passive", "" for an empty slot) and
+//! `menuOpens` (the key that opens the ability menu, "" when there's nothing in it).
 //!
 //! The running game's plugin (gm_classes.sma cmd_list / cmd_set) answers `lsc_list` with a
 //! `[classes] mode ...` line, then one `  <name> (<shown name>) ...` line per class (and
@@ -70,7 +73,10 @@ pub const MAX_DISPLAY: usize = 31;
 pub const MAX_DESC: usize = 63;
 /// weapons given at spawn
 pub const MAX_WEAPONS: usize = 8;
-pub const MAX_ABILITIES: usize = 3;
+/// gm_classes' LSC_SLOTS
+pub const MAX_ABILITIES: usize = 16;
+/// the ability slots a class always shows (the rest appear as they're added)
+pub const SHOWN_ABILITIES: usize = 3;
 /// passive triggers set per class
 pub const MAX_TRIGGERS: usize = 8;
 /// behaviors (or effects) in one list
@@ -84,10 +90,12 @@ pub const TEAMS: [&str; 3] = ["any", "t", "ct"];
 pub const SIDES: [&str; 3] = ["any", "human", "zombie"];
 pub const ROLES: [&str; 3] = ["any", "guard", "prisoner"];
 pub const BOT_TASTES: [&str; 6] = ["assault", "support", "sniper", "scout", "tank", "stealth"];
-pub const ABILITY_KEYS: [&str; 6] = ["flashlight", "nightvision", "spray", "use_hold", "jump_air", "passive"];
+pub const ABILITY_KEYS: [&str; 7] = ["flashlight", "nightvision", "spray", "use_hold", "jump_air", "passive", "menu"];
+/// the keys that can open the ability menu, in the order the plugin tries them
+pub const MENU_KEYS: [&str; 4] = ["use_hold", "nightvision", "spray", "flashlight"];
 pub const ABILITY_BOTS: [&str; 6] = ["fight", "escape", "move", "heal", "support", "never"];
-/// each slot's key when none is written
-pub const SLOT_KEYS: [&str; 3] = ["flashlight", "nightvision", "spray"];
+/// the first slots' keys when none is written (the rest: the ability menu)
+pub const SLOT_KEYS: [&str; SHOWN_ABILITIES] = ["flashlight", "nightvision", "spray"];
 pub const TRIGGERS: [&str; 7] = ["spawn", "kill", "hurt", "hit", "low_health", "death", "timer"];
 /// the words allow/forbid take besides weapon names
 pub const WEAPON_CLASSES: [&str; 7] = ["pistol", "smg", "shotgun", "rifle", "sniper", "mg", "grenade"];
@@ -134,7 +142,7 @@ pub struct Ability {
     /// "<behavior> key=value ... | ..." (Weapon Studio's behaviors); "" = no ability in this slot
     pub behaviors: String,
     pub name: String,
-    /// flashlight nightvision spray use_hold jump_air passive
+    /// flashlight nightvision spray use_hold jump_air passive menu
     pub key: String,
     /// seconds between uses
     pub cd: f32,
@@ -156,7 +164,7 @@ impl Default for Ability {
 
 /// The plugin's defaults for ability slot `i` (0-based).
 pub fn slot_default(i: usize) -> Ability {
-    Ability { behaviors: String::new(), name: String::new(), key: SLOT_KEYS[i.min(2)].into(), cd: 10.0, uses: 0.0, snd: String::new(), fx: String::new(), bot: "fight".into() }
+    Ability { behaviors: String::new(), name: String::new(), key: SLOT_KEYS.get(i).copied().unwrap_or("menu").into(), cd: 10.0, uses: 0.0, snd: String::new(), fx: String::new(), bot: "fight".into() }
 }
 
 impl Ability {
@@ -202,8 +210,10 @@ pub struct Class {
     pub allow: String,
     /// never these (the same words)
     pub forbid: String,
-    /// three slots, always (a slot without behaviors is no ability)
+    /// three slots or more (a slot without behaviors is no ability)
     pub abilities: Vec<Ability>,
+    /// the key that opens the ability menu: use_hold nightvision spray flashlight, "" = the first free
+    pub menu_key: String,
     pub low_health: f32,
     pub timer: f32,
     /// at most this many players of a side with it (0 = no limit)
@@ -246,7 +256,8 @@ pub fn defaults(name: &str) -> Class {
         strip: 0.0,
         allow: String::new(),
         forbid: String::new(),
-        abilities: (0..MAX_ABILITIES).map(slot_default).collect(),
+        abilities: (0..SHOWN_ABILITIES).map(slot_default).collect(),
+        menu_key: String::new(),
         low_health: 30.0,
         timer: 10.0,
         limit: 0.0,
@@ -277,7 +288,7 @@ pub fn all_keys() -> Vec<String> {
     for t in TRIGGERS {
         out.push(format!("fx_{t}"));
     }
-    for k in ["limit", "bot", "modes", "snd_pick"] {
+    for k in ["menu_key", "limit", "bot", "modes", "snd_pick"] {
         out.push(k.into());
     }
     out
@@ -287,14 +298,18 @@ fn range_of(key: &str) -> Option<(f32, f32, bool)> {
     RANGES.iter().find(|r| r.0 == key).map(|r| (r.1, r.2, r.3))
 }
 
-/// `ability<n><part>` as (slot 0-2, part).
+/// `ability<n><part>` as (slot from 0, part).
 fn ability_key(key: &str) -> Option<(usize, &'static str)> {
     let rest = key.strip_prefix("ability")?;
-    let d = rest.chars().next()?.to_digit(10)? as usize;
+    if rest.starts_with('0') {
+        return None;
+    }
+    let digits = rest.bytes().take_while(u8::is_ascii_digit).count();
+    let d: usize = rest[..digits].parse().ok()?;
     if !(1..=MAX_ABILITIES).contains(&d) {
         return None;
     }
-    let part = &rest[1..];
+    let part = &rest[digits..];
     ABILITY_PARTS.iter().find(|p| **p == part).map(|p| (d - 1, *p))
 }
 
@@ -347,12 +362,51 @@ fn words_norm(v: &str, lower: bool) -> String {
 }
 
 impl Class {
-    fn pad(&mut self) {
-        while self.abilities.len() < MAX_ABILITIES {
+    /// At least `n` ability slots (never past the most a class can have).
+    fn pad(&mut self, n: usize) {
+        while self.abilities.len() < n.min(MAX_ABILITIES) {
             let i = self.abilities.len();
             self.abilities.push(slot_default(i));
         }
         self.abilities.truncate(MAX_ABILITIES);
+    }
+
+    /// The slots a class shows: three, and up to its last ability.
+    fn tidy_slots(&mut self) {
+        self.pad(SHOWN_ABILITIES);
+        while self.abilities.len() > SHOWN_ABILITIES && self.abilities.last().is_some_and(|a| !a.is_set()) {
+            self.abilities.pop();
+        }
+    }
+
+    /// Where its abilities end up in the game, as gm_classes' resolve_keys does it: for each slot
+    /// the key ("menu": the ability menu, "passive", "" for an empty slot), and the key that opens
+    /// the menu ("" when nothing is in it). A key holds one ability, the first; the rest go to the
+    /// menu. The menu's key is `menu_key`, else the first of MENU_KEYS without an ability, else
+    /// use_hold; an ability on it goes to the menu too.
+    pub fn resolved_keys(&self) -> (Vec<String>, String) {
+        let mut on: Vec<String> = Vec::new();
+        for a in self.abilities.iter().take(MAX_ABILITIES) {
+            let k = if !a.is_set() {
+                ""
+            } else if a.passive() {
+                "passive"
+            } else if on.contains(&a.key) {
+                "menu"
+            } else {
+                a.key.as_str()
+            };
+            on.push(k.to_string());
+        }
+        if !on.iter().any(|k| k == "menu") {
+            return (on, String::new());
+        }
+        let asked = MENU_KEYS.iter().find(|k| **k == self.menu_key);
+        let key = asked.or_else(|| MENU_KEYS.iter().find(|k| !on.iter().any(|o| o == *k))).copied().unwrap_or(MENU_KEYS[0]);
+        for o in on.iter_mut().filter(|o| o.as_str() == key) {
+            *o = "menu".to_string();
+        }
+        (on, key.to_string())
     }
 
     /// Ability slot `i` (0-based), the default when the list is short.
@@ -396,6 +450,7 @@ impl Class {
             "strip" => n(self.strip),
             "allow" => self.allow.clone(),
             "forbid" => self.forbid.clone(),
+            "menu_key" => self.menu_key.clone(),
             "low_health" => n(self.low_health),
             "timer" => n(self.timer),
             "limit" => n(self.limit),
@@ -438,7 +493,7 @@ impl Class {
             return;
         }
         if let Some((i, part)) = ability_key(&k) {
-            self.pad();
+            self.pad(SHOWN_ABILITIES.max(i + 1));
             let a = &mut self.abilities[i];
             match part {
                 "" => a.behaviors = list_norm(v),
@@ -479,6 +534,7 @@ impl Class {
             "team" => self.team = choose(&TEAMS, &v).unwrap_or_else(|| "any".into()),
             "side" => self.side = choose(&SIDES, &v).unwrap_or_else(|| "any".into()),
             "role" => self.role = choose(&ROLES, &v).unwrap_or_else(|| "any".into()),
+            "menu_key" => self.menu_key = choose(&MENU_KEYS, &v).unwrap_or_default(),
             "bot" => {
                 if let Some(w) = choose(&BOT_TASTES, &v) {
                     self.bot = w;
@@ -500,15 +556,16 @@ impl Class {
         for k in all_keys() {
             c.set(&k, &self.get(&k));
         }
-        for i in 0..MAX_ABILITIES {
-            if !c.abilities[i].is_set() {
-                c.abilities[i] = slot_default(i);
+        for (i, a) in c.abilities.iter_mut().enumerate() {
+            if !a.is_set() {
+                *a = slot_default(i);
             }
         }
+        c.tidy_slots();
         c
     }
 
-    /// The abilities in use: (slot 0-2, ability).
+    /// The abilities in use: (slot from 0, ability).
     pub fn used_abilities(&self) -> Vec<(usize, Ability)> {
         (0..MAX_ABILITIES).map(|i| (i, self.ability(i))).filter(|(_, a)| a.is_set()).collect()
     }
@@ -529,19 +586,12 @@ impl Class {
     }
 
     /// Its behavior lists (abilities, then passive triggers) under weaponlayer keys, so the
-    /// shared helpers (needs, creature types, rewrite) read them: ability<n> as on_held/on_timer/
-    /// on_kill (proxies), on_<trigger> as itself under a numbered proxy.
+    /// shared helpers (needs, creature types) read them: all of them as one list under a
+    /// stand-in key.
     pub fn behavior_lists(&self) -> BTreeMap<String, String> {
-        let mut m = BTreeMap::new();
-        for (i, a) in self.used_abilities() {
-            m.insert(PROXY_ON[i].to_string(), a.behaviors.clone());
-        }
-        for (j, t) in TRIGGERS.iter().enumerate() {
-            if let Some(v) = self.triggers.get(&format!("on_{t}")) {
-                m.insert(PROXY_ON[3 + j].to_string(), v.clone());
-            }
-        }
-        m
+        let mut all: Vec<String> = self.used_abilities().into_iter().map(|(_, a)| a.behaviors).collect();
+        all.extend(TRIGGERS.iter().filter_map(|t| self.triggers.get(&format!("on_{t}")).cloned()));
+        BTreeMap::from([(PROXY_ON.to_string(), all.join(" | "))])
     }
 
     /// The Creature Studio types its behaviors spawn.
@@ -562,9 +612,9 @@ impl Class {
     }
 }
 
-/// weaponlayer keys standing in for a class's behavior lists (abilities 1-3, then the passive
-/// triggers in TRIGGERS order); none is on_use or on_pickup (those note "items only").
-pub const PROXY_ON: [&str; 10] = ["on_primary", "on_secondary", "on_reload", "on_held", "on_timer", "on_hit", "on_kill", "on_bounce", "on_stick", "on_pierce"];
+/// a weaponlayer key standing in for a class's behavior lists (not on_use or on_pickup: those
+/// note "items only")
+const PROXY_ON: &str = "on_primary";
 /// a weaponlayer effects key standing in for a class's effect lists
 const PROXY_FX: &str = "fx_fire";
 
@@ -572,20 +622,19 @@ const PROXY_FX: &str = "fx_fire";
 /// effect lists with every file through `file` and every weapon name through `name` (sharing).
 pub fn rewrite_lists(c: &Class, file: &mut dyn FnMut(&str) -> String, name: &dyn Fn(&str) -> String) -> Class {
     let mut out = c.clone();
-    out.pad();
-    for i in 0..MAX_ABILITIES {
-        let a = out.abilities[i].clone();
+    out.pad(SHOWN_ABILITIES);
+    for a in out.abilities.iter_mut() {
         if a.is_set() {
-            out.abilities[i].behaviors = rewrite_one(PROXY_ON[0], &a.behaviors, &mut *file, name);
+            a.behaviors = rewrite_one(PROXY_ON, &a.behaviors, &mut *file, name);
         }
         if !a.fx.is_empty() {
-            out.abilities[i].fx = rewrite_one(PROXY_FX, &a.fx, &mut *file, name);
+            a.fx = rewrite_one(PROXY_FX, &a.fx, &mut *file, name);
         }
     }
     let keys: Vec<String> = out.triggers.keys().cloned().collect();
     for k in keys {
         let v = out.triggers.get(&k).cloned().unwrap_or_default();
-        let nv = if k.starts_with("fx_") { rewrite_one(PROXY_FX, &v, &mut *file, name) } else { rewrite_one(PROXY_ON[0], &v, &mut *file, name) };
+        let nv = if k.starts_with("fx_") { rewrite_one(PROXY_FX, &v, &mut *file, name) } else { rewrite_one(PROXY_ON, &v, &mut *file, name) };
         out.triggers.insert(k, nv);
     }
     out
@@ -602,11 +651,11 @@ fn rewrite_one(key: &str, v: &str, file: &mut dyn FnMut(&str) -> String, name: &
 /// sharer's name).
 pub fn rename_creatures(c: &Class, renames: &BTreeMap<String, String>) -> Class {
     let mut out = c.clone();
-    out.pad();
+    out.pad(SHOWN_ABILITIES);
     let one = |v: &str| -> String {
         let mut m = BTreeMap::new();
-        m.insert(PROXY_ON[0].to_string(), v.to_string());
-        super::weaponlayer::rename_creatures(&m, renames).remove(PROXY_ON[0]).unwrap_or_default()
+        m.insert(PROXY_ON.to_string(), v.to_string());
+        super::weaponlayer::rename_creatures(&m, renames).remove(PROXY_ON).unwrap_or_default()
     };
     for a in out.abilities.iter_mut().filter(|a| a.is_set()) {
         a.behaviors = one(&a.behaviors);
@@ -631,9 +680,15 @@ pub fn summary(c: &Class) -> String {
     if (c.jump - 1.0).abs() > 0.001 || (c.gravity - 1.0).abs() > 0.001 {
         parts.push(format!("jumps {} units", fmt_num((45.0 * c.jump / c.gravity.max(0.1)).round())));
     }
-    for (_, a) in c.used_abilities() {
+    // (three, and how many more)
+    let (on, _) = c.resolved_keys();
+    let used = c.used_abilities();
+    for (i, a) in used.iter().take(SHOWN_ABILITIES) {
         let n = if a.name.is_empty() { a.behaviors.split_whitespace().next().unwrap_or("").to_string() } else { a.name.clone() };
-        parts.push(if a.passive() { format!("{n} (always on)") } else { format!("{n} ({}, {} s)", a.key, fmt_num(a.cd.max(MIN_CD))) });
+        parts.push(if a.passive() { format!("{n} (always on)") } else { format!("{n} ({}, {} s)", on.get(*i).unwrap_or(&a.key), fmt_num(a.cd.max(MIN_CD))) });
+    }
+    if used.len() > SHOWN_ABILITIES {
+        parts.push(format!("{} more abilities", used.len() - SHOWN_ABILITIES));
     }
     parts.join(", ")
 }
@@ -787,7 +842,9 @@ pub fn write(old: &str, list: &[Class]) -> String {
             let was = had.iter().find(|x| x.name == c.name).cloned().unwrap_or_else(|| defaults(&c.name));
             for k in &keys {
                 let now = c.get(k);
-                if now == was.get(k) {
+                // (an ability taken out: every line of it goes, the ones at their defaults too)
+                let gone = ability_key(k).is_some_and(|(i, _)| was.ability(i).is_set() && !c.ability(i).is_set());
+                if now == was.get(k) && !gone {
                     continue;
                 }
                 // (bounds again each key: an added line moves the section's end)
@@ -814,6 +871,7 @@ pub fn write(old: &str, list: &[Class]) -> String {
                             lines[i] = format!("{}{}{}", &l[..at.0], now, &l[at.1..]);
                         }
                     }
+                    None if gone => {}
                     None => {
                         let pad = 12usize.saturating_sub(k.len());
                         lines.insert(last_key + 1, format!("{k}{} = {now}", " ".repeat(pad)));
@@ -837,7 +895,7 @@ pub fn write(old: &str, list: &[Class]) -> String {
     join_lines(&lines, crlf, final_nl || !lines.is_empty())
 }
 
-const HEAD: &str = "; classes.ini: player classes for gm_classes (docs/CLASSES.md). Made in Tools > Class Studio; edit freely.\n; Each [section] is a class: a player model, stats, weapons and up to three abilities on the game's own keys.\n";
+const HEAD: &str = "; classes.ini: player classes for gm_classes (docs/CLASSES.md). Made in Tools > Class Studio; edit freely.\n; Each [section] is a class: a player model, stats, weapons and up to 16 abilities on the game's own keys and the ability menu.\n";
 
 // ---- checking ----------------------------------------------------------------------------------
 
@@ -920,7 +978,7 @@ pub fn weapon_word_problem(w: &str, known: &[String], classes_ok: bool) -> Optio
 /// `field` of class `at`.
 fn list_problems(at: &str, field: &str, value: &str, fx: bool, weapon_names: &[&str]) -> Vec<Problem> {
     let mut m = BTreeMap::new();
-    m.insert(if fx { PROXY_FX } else { PROXY_ON[0] }.to_string(), value.to_string());
+    m.insert(if fx { PROXY_FX } else { PROXY_ON }.to_string(), value.to_string());
     let mut out: Vec<Problem> = super::weaponlayer::check(at, &m, weapon_names, false).into_iter().map(|mut p| {
         p.field = field.into();
         p.text = p.text.replace("a trigger", "a list").replace("an event", "a list");
@@ -1007,10 +1065,14 @@ pub fn check(list: &[Class], known: &[String]) -> Vec<Problem> {
         if !c.snd_pick.is_empty() && !c.snd_pick.split_whitespace().all(super::creatures::safe_sound) {
             out.push(problem(at, "snd_pick", msg("tools.classes.soundPath", "A sound is a .wav under sound/ (written without sound/)."), true));
         }
-        // abilities: three slots at most, each a behavior list on a key
+        // abilities: each a behavior list on a key (or the ability menu)
         if c.abilities.len() > MAX_ABILITIES {
             out.push(problem(at, "abilities", Msg::new("tools.classes.tooManyAbilities", "Up to {{max}} abilities.").arg("max", MAX_ABILITIES).en(), true));
         }
+        if !c.menu_key.is_empty() && !MENU_KEYS.contains(&c.menu_key.as_str()) {
+            out.push(problem(at, "menu_key", Msg::new("tools.classes.notAChoice", "{{value}} isn't one the game knows ({{words}}).").arg("value", &c.menu_key).arg("words", MENU_KEYS.join(", ")).en(), true));
+        }
+        let (_, menu_opens) = c.resolved_keys();
         let mut keys_used: Vec<String> = Vec::new();
         for (slot, a) in c.abilities.iter().take(MAX_ABILITIES).enumerate().filter(|(_, a)| a.is_set()) {
             let f = |p: &str| format!("ability{}{p}", slot + 1);
@@ -1022,9 +1084,11 @@ pub fn check(list: &[Class], known: &[String]) -> Vec<Problem> {
             }
             if !ABILITY_KEYS.contains(&a.key.as_str()) {
                 out.push(problem(at, &f("_key"), Msg::new("tools.classes.notAChoice", "{{value}} isn't one the game knows ({{words}}).").arg("value", &a.key).arg("words", ABILITY_KEYS.join(", ")).en(), true));
-            } else if !a.passive() {
+            } else if !a.passive() && a.key != "menu" {
                 if keys_used.contains(&a.key) {
-                    out.push(problem(at, &f("_key"), Msg::new("tools.classes.keyTwice", "Two abilities are on {{key}}: give each its own key.").arg("key", &a.key).en(), true));
+                    out.push(problem(at, &f("_key"), Msg::new("tools.classes.keyShared", "Another ability is on {{key}} already: this one goes on the ability menu.").arg("key", &a.key).en(), false));
+                } else if a.key == menu_opens {
+                    out.push(problem(at, &f("_key"), Msg::new("tools.classes.keyOpensMenu", "{{key}} opens the ability menu, so this one is in the menu. Leave a key free to keep it.").arg("key", &a.key).en(), false));
                 }
                 keys_used.push(a.key.clone());
             }
@@ -1374,18 +1438,21 @@ fn limits() -> Value {
         "ranges": RANGES.iter().map(|(k, lo, hi, w)| json!({"key": k, "min": lo, "max": hi, "whole": w})).collect::<Vec<_>>(),
         "abilityRanges": ABILITY_RANGES.iter().map(|(k, lo, hi, w)| json!({"key": k, "min": lo, "max": hi, "whole": w})).collect::<Vec<_>>(),
         "teams": TEAMS, "sides": SIDES, "roles": ROLES, "bots": BOT_TASTES, "abilityKeys": ABILITY_KEYS, "abilityBots": ABILITY_BOTS,
-        "slotKeys": SLOT_KEYS, "triggers": TRIGGERS, "weaponClasses": WEAPON_CLASSES, "stockItems": STOCK_ITEMS,
+        "slotKeys": SLOT_KEYS, "menuKeys": MENU_KEYS, "triggers": TRIGGERS, "weaponClasses": WEAPON_CLASSES, "stockItems": STOCK_ITEMS,
         "picks": PICKS, "whens": WHENS, "changes": CHANGES, "minCd": MIN_CD,
         "maxClasses": MAX_CLASSES, "maxName": MAX_NAME, "maxDisplay": MAX_DISPLAY, "maxDesc": MAX_DESC, "maxWeapons": MAX_WEAPONS,
-        "maxAbilities": MAX_ABILITIES, "maxTriggers": MAX_TRIGGERS, "maxList": MAX_LIST,
+        "maxAbilities": MAX_ABILITIES, "shownAbilities": SHOWN_ABILITIES, "maxTriggers": MAX_TRIGGERS, "maxList": MAX_LIST,
         "layer": super::weaponlayer::schema(),
     })
 }
 
 pub fn class_json(c: &Class) -> Value {
-    let c = { let mut x = c.clone(); x.pad(); x };
+    let c = { let mut x = c.clone(); x.tidy_slots(); x };
     let mut v = serde_json::to_value(&c).unwrap_or(Value::Null);
     v["summary"] = json!(summary(&c));
+    let (on, opens) = c.resolved_keys();
+    v["abilityOn"] = json!(on);
+    v["menuOpens"] = json!(opens);
     v
 }
 
@@ -1790,7 +1857,7 @@ pub fn merged(list: &[Class], name: &str, from: &str, given: &Value) -> Class {
         .unwrap_or_else(|| defaults(name));
     for (k, v) in given.as_object().into_iter().flatten() {
         match k.as_str() {
-            "name" | "summary" | "from" => {}
+            "name" | "summary" | "from" | "abilityOn" | "menuOpens" => {}
             "display" => c.set("name", &value_text(v)),
             "abilities" => {
                 for (i, a) in v.as_array().into_iter().flatten().take(MAX_ABILITIES).enumerate() {
@@ -1854,6 +1921,9 @@ pub fn one(f: &Files, name: &str, given: &Value, from: &str, remove: bool) -> Re
         }
         own.retain(|c| c.name != name);
     } else {
+        if given["abilities"].as_array().is_some_and(|a| a.len() > MAX_ABILITIES) {
+            return Err(Msg::new("tools.classes.tooManyAbilities", "Up to {{max}} abilities.").arg("max", MAX_ABILITIES).en());
+        }
         let c = merged(&own, &name, from, given);
         match own.iter_mut().find(|x| x.name == name) {
             Some(x) => *x = c,
@@ -2106,7 +2176,7 @@ mod tests {
         let mut two = c.clone();
         two.set("ability2", "boost force=300");
         two.set("ability2_key", "flashlight");
-        assert!(check(&[two], &known).iter().any(|p| p.field == "ability2_key" && p.error));
+        assert!(check(&[two], &known).iter().any(|p| p.field == "ability2_key" && !p.error && p.text.contains("ability menu")), "a note: it's on the menu");
         let mut b = c.clone();
         b.set("ability1", "fly | dash | dash | dash | dash");
         let p = check(&[b], &known);
@@ -2298,6 +2368,100 @@ mod tests {
     fn the_live_list_reads_the_plugins_reply() {
         let r = "[classes] mode classic: pick menu, when spawn, change next, 2 offered\n  scout (Scout) [offered] hp 90 speed 1.15 grav 0.90 jump 1.20 kb 1.00\n  tank (Tank) hp 200 speed 0.85 grav 1.00 jump 1.00 kb 0.40\n  #1 Player: scout";
         assert_eq!(parse_list(r), vec!["scout", "tank"]);
+    }
+
+    /// A class with `n` dashes (the file's own defaults for everything else).
+    fn many(n: usize) -> Class {
+        let mut c = defaults("many");
+        c.display = "Many".into();
+        for i in 1..=n {
+            c.set(&format!("ability{i}"), &format!("dash force={}", 400 + i));
+            c.set(&format!("ability{i}_name"), &format!("Dash {i}"));
+        }
+        c
+    }
+
+    #[test]
+    fn sixteen_abilities_round_trip() {
+        let c = many(MAX_ABILITIES);
+        assert!(check(&[c.clone()], &[]).iter().all(|p| !p.error), "{:?}", check(&[c.clone()], &[]));
+        let text = write("", &[c.clone()]);
+        assert!(text.contains("ability16 ") && text.contains("ability16_name"), "{text}");
+        let back = parse(&text);
+        assert_eq!(back[0].abilities.len(), MAX_ABILITIES);
+        assert_eq!(back[0].settled(), c.settled());
+        // the last ones taken out: their lines go, the others stay
+        let mut five = back[0].clone();
+        for i in 6..=MAX_ABILITIES {
+            five.set(&format!("ability{i}"), "");
+        }
+        let t2 = write(&text, &[five]);
+        assert!(t2.contains("ability5_name") && !t2.contains("ability6"), "{t2}");
+        assert!(!t2.contains("ability16"), "{t2}");
+        assert_eq!(class_json(&parse(&t2)[0])["abilities"].as_array().unwrap().len(), 5);
+        // seventeen: not a key, and too many in JSON
+        let mut x = defaults("x");
+        for k in ["ability17", "ability0", "ability01", "ability1x", "ability", "ability99999999999999999999"] {
+            x.set(k, "dash");
+        }
+        assert!(x.used_abilities().is_empty());
+        let mut over = many(MAX_ABILITIES);
+        over.abilities.push(over.abilities[0].clone());
+        assert!(check(&[over], &[]).iter().any(|p| p.field == "abilities" && p.error));
+    }
+
+    #[test]
+    fn three_or_fewer_are_written_as_before() {
+        let c = many(3);
+        assert_eq!(c.abilities.len(), 3);
+        let text = write("", &[c.clone()]);
+        assert!(!text.contains("ability4") && !text.contains("menu"), "{text}");
+        let (on, opens) = c.resolved_keys();
+        assert_eq!(on, vec!["flashlight", "nightvision", "spray"]);
+        assert_eq!(opens, "");
+        assert_eq!(class_json(&defaults("d"))["abilities"].as_array().unwrap().len(), 3, "three empty slots");
+    }
+
+    #[test]
+    fn abilities_past_the_keys_go_on_the_menu() {
+        // the fourth on has no key of its own: the menu, on hold E
+        let mut c = many(5);
+        assert_eq!(c.resolved_keys(), (["flashlight", "nightvision", "spray", "menu", "menu"].map(String::from).to_vec(), "use_hold".to_string()));
+        // hold E and the rest taken: hold E opens the menu, its ability is in it
+        c.set("ability4_key", "use_hold");
+        assert_eq!(c.resolved_keys(), (["flashlight", "nightvision", "spray", "menu", "menu"].map(String::from).to_vec(), "use_hold".to_string()));
+        assert!(check(&[c.clone()], &[]).iter().any(|p| p.field == "ability4_key" && !p.error));
+        // two on a key: the second is on the menu, which takes the first free key
+        c.set("ability2_key", "flashlight");
+        assert_eq!(c.resolved_keys(), (["flashlight", "menu", "spray", "use_hold", "menu"].map(String::from).to_vec(), "nightvision".to_string()));
+        // asked for
+        c.set("menu_key", "spray");
+        assert_eq!(c.resolved_keys().1, "spray");
+        assert_eq!(c.resolved_keys().0[2], "menu");
+        let back = parse(&write("", &[c.clone()]));
+        assert_eq!(back[0].menu_key, "spray");
+        c.set("menu_key", "jump_air");
+        assert_eq!(c.menu_key, "", "not a key that can open it");
+        // two passives share nothing
+        let mut p = many(2);
+        p.set("ability1_key", "passive");
+        p.set("ability2_key", "passive");
+        assert_eq!(p.resolved_keys(), (["passive", "passive", ""].map(String::from).to_vec(), String::new()));
+    }
+
+    #[test]
+    fn every_ability_is_shared_whole() {
+        let mut c = many(MAX_ABILITIES);
+        c.set("ability16", "creature type=imp | spawn proj=bomb");
+        c.set("ability16_fx", "sprite sprite=sprites/mine/a.spr");
+        c.set("on_timer", "creature type=wolf");
+        assert_eq!(c.creature_types(), vec!["imp", "wolf"]);
+        assert_eq!(c.custom_weapons(), vec!["bomb"]);
+        let moved = rewrite_lists(&c, &mut |f: &str| format!("x/{f}"), &|n: &str| format!("gb5_{n}"));
+        assert_eq!(moved.abilities[15].behaviors, "creature type=imp | spawn proj=gb5_bomb");
+        assert_eq!(moved.abilities[15].fx, "sprite sprite=x/sprites/mine/a.spr");
+        let ren = BTreeMap::from([("imp".to_string(), "gb5.imp".to_string())]);
+        assert!(rename_creatures(&c, &ren).abilities[15].behaviors.starts_with("creature type=gb5.imp"));
     }
 
     #[test]

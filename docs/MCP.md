@@ -385,7 +385,7 @@ they show a ping late; effects and projectiles have per-shot, per-second and per
 ## Make a class with an agent
 
 Class Studio's player classes are one `classes.ini` section each (docs/CLASSES.md): a player model,
-stats, the weapons given, allowed and forbidden, up to three abilities on the game's own keys and
+stats, the weapons given, allowed and forbidden, up to 16 abilities on the game's own keys (and an in-game menu) and
 passive triggers. An agent makes them with the same keys the studio's form writes (`class_list`
 answers with the schema: every range and choice), one class at a time: `class_create` and
 `class_update` leave the others alone. Removing one asks the person first, and so does sending
@@ -420,8 +420,9 @@ The scout, step by step:
 
    The answer has the class as the game will hold it (numbers clamped to the game's ranges) and its
    problems: errors stop the save, notes don't. Keys are the game's own: F (`flashlight`), N
-   (`nightvision`), T (`spray`), holding E (`use_hold`), jumping in the air (`jump_air`) or
-   `passive`; two abilities can't share a key. A custom weapon is `lsw:<name>` (Weapon Studio's).
+   (`nightvision`), T (`spray`), holding E (`use_hold`), jumping in the air (`jump_air`), `passive`,
+   or `menu`. A key holds one ability; the rest are on the in-game ability menu (`menu_key` picks the
+   key that opens it, `abilityOn` and `menuOpens` in the answer say where each ended up). A custom weapon is `lsw:<name>` (Weapon Studio's).
 
 2. Check a player model before using it: `class_check {"name": "my_scout", "class": {"model":
    "gb12_scout"}}` reads `models/player/gb12_scout/gb12_scout.mdl`: without the player's hitboxes

@@ -168,7 +168,7 @@ pub(super) fn action(
                 .choice(n, def, "slot")
                 .parse::<i64>()
                 .unwrap_or(1)
-                .clamp(1, 3);
+                .clamp(1, crate::tools::classes::MAX_ABILITIES as i64);
             checked(b, format!("lsg_lsc_call(\"api_use\", {p}, {slot})"), Some("ran"), "Didn't run: cooling down, out of uses, no such ability, or gm_classes isn't running.", "used");
         }
         "cls.reset_cooldown" => {
@@ -176,7 +176,7 @@ pub(super) fn action(
                 .choice(n, def, "slot")
                 .parse::<i64>()
                 .unwrap_or(0)
-                .clamp(0, 3);
+                .clamp(0, crate::tools::classes::MAX_ABILITIES as i64);
             checked(
                 b,
                 format!("lsg_lsc_call(\"api_reset_cd\", {p}, {slot})"),
