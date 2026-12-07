@@ -306,6 +306,12 @@ every category, the new ones included: Colors and Files.
   an error until it's re-wired or removed (docs/notes/StudioCompat.md).
 - **Help.** `studio_node_help` gives each node's help, pins and settings, the new nodes included.
 
+**Custom weapons, classes and bot chat in a graph.** Besides the weapon and class events: `wpn.on_bought`,
+`wpn.held`, `wpn.is_holding`, `wpn.has`, `wpn.take`, `wpn.menu`, `cls.menu` and `bot.say`. A weapon setting takes
+`lsw:<name>` (that's how sharing a mode knows to bring the weapon); `player.give_weapon` gives one. They do nothing
+(and their yes/no output says no) where the plugin isn't running, and `bot.say` is limited to a line per bot every
+1.5 s and about one a second overall.
+
 Bot people, the crosshair and config builder, the community browser, the project panel, GetMore / GameBanana, add-ons, sounds, voice, AI Conversation, admins, lists, extras, scrims, the
 server browser, backups, map copy and nav learning are all reachable through `app_call`. Use
 `app_routes` with a search word to find the route.

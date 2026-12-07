@@ -666,6 +666,16 @@ pub fn rewrite_graph(v: &mut Value, renames: &BTreeMap<String, String>) {
             }
         }
     }
+    // (a weapon node's or event's plain name; lsw:<name> ones below)
+    for n in v.get_mut("nodes").and_then(|n| n.as_array_mut()).into_iter().flatten() {
+        if !n.get("type").and_then(|t| t.as_str()).is_some_and(|t| t.starts_with("wpn.")) {
+            continue;
+        }
+        for k in ["name", "weapon"] {
+            let Some(to) = n.get("params").and_then(|p| p.get(k)).and_then(|x| x.as_str()).and_then(|s| renames.get(&s.trim().to_ascii_lowercase())).cloned() else { continue };
+            n["params"][k] = json!(to);
+        }
+    }
     json_strings_mut(v, &mut |s: &mut String| {
         if s.to_ascii_lowercase().contains("lsw:") {
             *s = rewrite_refs(s.as_str(), renames);

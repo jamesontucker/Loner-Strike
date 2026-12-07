@@ -1,10 +1,10 @@
-//! Class Studio's nodes (docs/CLASSES.md §3): Set Class, Get Class, Class Is, Use Ability and
-//! Reset Ability Cooldown here; the events On Class Chosen and On Ability Used are gen.rs EVENTS
+//! Class Studio's nodes (docs/CLASSES.md §3): Set Class, Get Class, Class Is, Use Ability, Reset
+//! Ability Cooldown and Open Class Menu here; the events On Class Chosen and On Ability Used are gen.rs EVENTS
 //! rows (gm_classes' `lsc_on_chosen(id, c)` and `lsc_on_ability(id, c, slot)` forwards, the class
 //! filtered by name like the weapon events).
 //!
 //! Everything goes through callfunc into gm_classes.amxx (`api_get`, `api_class`, `api_set`,
-//! `api_use`, `api_reset_cd`): no native, so a mode using these loads where gm_classes isn't
+//! `api_use`, `api_reset_cd`, `api_open`): no native, so a mode using these loads where gm_classes isn't
 //! running and the calls just do nothing (Done / Ran no, Get Class empty). Class names reach the
 //! plugin only as small letters, digits, _ (and spaces between names for Class Is), quoted.
 //!
@@ -18,7 +18,12 @@ use crate::tools::studio::graph::Problem;
 /// The event nodes (their handlers are gen.rs EVENTS rows).
 pub(crate) const EVENT_KINDS: [&str; 2] = ["cls.on_chosen", "cls.on_ability"];
 /// The flow (action) nodes.
-pub(crate) const ACTION_KINDS: [&str; 3] = ["cls.set", "cls.use_ability", "cls.reset_cooldown"];
+pub(crate) const ACTION_KINDS: [&str; 4] = [
+    "cls.set",
+    "cls.use_ability",
+    "cls.reset_cooldown",
+    "cls.menu",
+];
 /// The pure nodes.
 pub(crate) const PURE_KINDS: [&str; 2] = ["cls.get", "cls.is"];
 
@@ -130,21 +135,16 @@ pub(super) fn action(
 ) {
     let debug = gen.debug;
     let p = inp("player", "player");
-    // (the result into an output pin, when something reads it)
-    let keep = |b: &mut Out, pin: &str, what: &str| {
-        if let Some(k) = gen.out_index(id, pin) {
-            b.line(format!("\tg_lsgO[{k}] = {what}"));
-        }
-    };
     let checked = |b: &mut Out, call: String, pin: Option<&str>, why: &str, ok: &str| {
-        let kept = pin.and_then(|x| gen.out_index(id, x));
-        if kept.is_none() && !debug {
+        // (the result into the node's output, where Gen::output reads it, when something does)
+        let kept = pin.is_some_and(|x| ours::wired_out(gen, id, x));
+        if !kept && !debug {
             b.line(format!("\t{call}"));
             return;
         }
         b.line(format!("\tnew r = {call} ? 1 : 0"));
-        if let Some(x) = pin {
-            keep(b, x, "r");
+        if kept {
+            b.line(format!("\tg_lsgOut[{}] = r", gen.index(id)));
         }
         if debug {
             b.line(format!(
@@ -183,6 +183,15 @@ pub(super) fn action(
                 None,
                 "Not reset: that player isn't in the game, or gm_classes isn't running.",
                 "reset",
+            );
+        }
+        "cls.menu" => {
+            checked(
+                b,
+                format!("lsg_lsc_open({p})"),
+                Some("opened"),
+                "Not opened: a bot or nobody, the mode has no classes to pick, or gm_classes isn't running.",
+                "opened",
             );
         }
         _ => {}
@@ -270,6 +279,15 @@ stock lsg_lsc_set(id, const name[])
 	return callfunc_end()
 }
 
+// Open Class Menu: 1 when it opened (people only)
+stock lsg_lsc_open(id)
+{
+	if (!lsg_ok(id) || is_user_bot(id) || callfunc_begin("api_open", LSG_LSC) != 1)
+		return 0
+	callfunc_push_int(id)
+	return callfunc_end()
+}
+
 // api_use / api_reset_cd (a player and a slot): what it returned, 0 when it couldn't be called
 stock lsg_lsc_call(const func[], id, slot)
 {
@@ -349,6 +367,7 @@ mod tests {
                 {"id": "s", "type": "cls.set", "pos": {"x": 300, "y": 0}, "params": {"class": "tank"}},
                 {"id": "u", "type": "cls.use_ability", "pos": {"x": 600, "y": 0}, "params": {"slot": "2"}},
                 {"id": "r", "type": "cls.reset_cooldown", "pos": {"x": 300, "y": 300}, "params": {"slot": "0"}},
+                {"id": "m", "type": "cls.menu", "pos": {"x": 1200, "y": 0}, "params": {}},
                 {"id": "g", "type": "cls.get", "pos": {"x": 300, "y": 500}, "params": {}},
                 {"id": "i", "type": "cls.is", "pos": {"x": 300, "y": 600}, "params": {"class": "medic tank"}},
                 {"id": "p", "type": "debug.print", "pos": {"x": 900, "y": 0}, "params": {"text": "x", "chat": false}},
@@ -362,6 +381,8 @@ mod tests {
                 {"id": "e4", "from": {"node": "c", "pin": "player"}, "to": {"node": "u", "pin": "player"}},
                 {"id": "e5", "from": {"node": "u", "pin": "then"}, "to": {"node": "p", "pin": "exec"}},
                 {"id": "e6", "from": {"node": "u", "pin": "ran"}, "to": {"node": "p", "pin": "value"}},
+                {"id": "e15", "from": {"node": "p", "pin": "then"}, "to": {"node": "m", "pin": "exec"}},
+                {"id": "e16", "from": {"node": "c", "pin": "player"}, "to": {"node": "m", "pin": "player"}},
                 {"id": "e7", "from": {"node": "a", "pin": "then"}, "to": {"node": "r", "pin": "exec"}},
                 {"id": "e8", "from": {"node": "a", "pin": "player"}, "to": {"node": "r", "pin": "player"}},
                 {"id": "e9", "from": {"node": "r", "pin": "then"}, "to": {"node": "q", "pin": "exec"}},
@@ -426,6 +447,11 @@ mod tests {
             }
             assert!(s.contains("lsg_lsc_set(") && s.contains(", \"tank\")"));
             assert!(s.contains("lsg_lsc_call(\"api_use\", ") && s.contains(", 2)"));
+            assert!(s.contains("callfunc_begin(\"api_open\", LSG_LSC)") && s.contains("\tlsg_lsc_open(") || debug);
+            // Ran is wired (Print reads it): the call's result is kept where it's read
+            let u = r.spans.iter().find(|x| x.node == "u").unwrap();
+            let body: Vec<&str> = s.lines().skip(u.from - 1).take(u.to + 1 - u.from).collect();
+            assert!(body.iter().any(|l| l.trim_start().starts_with("g_lsgOut[") && l.ends_with("] = r")), "{body:#?}");
             assert!(s.contains("lsg_lsc_call(\"api_reset_cd\", ") && s.contains(", 0)"));
             assert!(
                 s.contains("lsg_lsc_of(")

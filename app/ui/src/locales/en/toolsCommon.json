@@ -612,7 +612,8 @@
     "yours": "Your weapons (Weapon Studio)",
     "missing": "{{name}} (not in this game)",
     "item": "{{name}} (item)",
-    "pick": "Pick a weapon or item…"
+    "pick": "Pick a weapon or item…",
+    "any": "Any custom weapon"
   },
   "classPicker": {
     "missing": "{{name}} (not in this game)",

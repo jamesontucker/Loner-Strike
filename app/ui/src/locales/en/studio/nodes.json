@@ -9471,6 +9471,53 @@
         }
       }
     },
+    "bot~say": {
+      "title": "Bot Say",
+      "help": "Makes a bot say a line in chat, to everyone or only its team. Wire Text from Format Text or a variable to build it; a Value wired in goes after the text. Nothing for a person. Said is no when it didn't (bot chat off, or too many lines at once).",
+      "more": "The line goes out with the bot's other chat, so it's said a moment later, and a dead bot talks as the dead do. Up to 120 characters; chat commands and color codes never get through. The host's bot chat setting counts: with it off, bots say nothing.",
+      "cost": "A bot says a line at most every 1.5 seconds, and all bots together 5 at once and then one a second. More than that isn't said. After Player Said, check that the player isn't a bot, or bots answer each other.",
+      "example": "When a player spawns, Bot Say runs and its result is printed.",
+      "in": {
+        "exec": {
+          "help": "Runs this node."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: a player. Needs a wire."
+        },
+        "text": {
+          "label": "Text",
+          "help": "The line to say. Leave it empty to use the setting."
+        },
+        "value": {
+          "label": "Value",
+          "help": "The value. Optional."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "said": {
+          "label": "Said",
+          "help": "Yes when the line is on its way."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Text",
+          "help": "Text: letters, digits, spaces and plain punctuation. A wire into the pin of the same name is used instead."
+        },
+        "chat": {
+          "label": "Chat",
+          "help": "Pick one: Everyone, Its team.",
+          "choices": {
+            "all": "Everyone",
+            "team": "Its team"
+          }
+        }
+      }
+    },
     "bot~release": {
       "title": "Bot Free",
       "help": "Lets a bot do as it likes again.",
@@ -20222,6 +20269,163 @@
         }
       }
     },
+    "wpn~on_bought": {
+      "title": "On Custom Weapon Bought",
+      "help": "Runs when a player or bot buys a custom weapon or item (Weapon Studio): from the weapons menu, the console or a bot's own buying. Not its ammo, and not one they're given or find. Leave the weapon name empty for any.",
+      "example": "On Custom Weapon Bought prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Its name in Weapon Studio, like plasma_rifle."
+        },
+        "price": {
+          "label": "Price",
+          "help": "What they paid (0 in a mode where weapons are free)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Weapon name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
+    },
+    "wpn~held": {
+      "title": "Get Held Custom Weapon",
+      "help": "The custom weapon (Weapon Studio) in a player's hands: its name, like plasma_rifle. Empty text for one of the game's own weapons or a dead player.",
+      "example": "When a player spawns, Get Held Custom Weapon is read and printed to the server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "The player. Needs a wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Weapon",
+          "help": "Its name in Weapon Studio; empty for none."
+        }
+      }
+    },
+    "wpn~is_holding": {
+      "title": "Is Holding Custom Weapon",
+      "help": "Is this custom weapon (Weapon Studio) in the player's hands? Leave the weapon empty for any custom weapon.",
+      "example": "When a player spawns, Is Holding Custom Weapon is read and printed to the server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "The player. Needs a wire."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text. Leave it empty to use the setting."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Holding",
+          "help": "Holding: yes or no."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Weapon",
+          "help": "Text: letters, digits, spaces and plain punctuation. A wire into the pin of the same name is used instead."
+        }
+      }
+    },
+    "wpn~has": {
+      "title": "Has Custom Weapon",
+      "help": "Does the player carry this custom weapon (in their hands or not), or have this item in their pocket? No for a dead player.",
+      "example": "When a player spawns, Has Custom Weapon is read and printed to the server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "The player. Needs a wire."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text. Leave it empty to use the setting."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Has it",
+          "help": "Has it: yes or no."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Weapon",
+          "help": "Text: letters, digits, spaces and plain punctuation. A wire into the pin of the same name is used instead."
+        }
+      }
+    },
+    "wpn~take": {
+      "title": "Take Custom Weapon",
+      "help": "Takes a custom weapon away from a player (or all they have of an item); their other weapons stay. Taken is no when they didn't have it, they're dead, or custom weapons aren't running.",
+      "more": "Wire Get Held Custom Weapon into Weapon to take whatever is in their hands. To give one, use Give Weapon.",
+      "example": "When a player spawns, Take Custom Weapon runs and its result is printed.",
+      "in": {
+        "exec": {
+          "help": "Runs this node."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player. Needs a wire."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text. Leave it empty to use the setting."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "done": {
+          "label": "Taken",
+          "help": "Yes when they had it and it's gone."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Weapon",
+          "help": "Text: letters, digits, spaces and plain punctuation. A wire into the pin of the same name is used instead."
+        }
+      }
+    },
+    "wpn~menu": {
+      "title": "Open Weapons Menu",
+      "help": "Opens the custom weapons menu for a player, as saying /weapons does: the ones this mode offers their team. Buying still follows the mode's rules (buy zone, buy time, money). Opened is no for bots, or where the mode offers none.",
+      "more": "Which weapons are in it is the mode's Weapons list (the mode's panel, or Weapon Studio's Modes tab).",
+      "example": "When a player spawns, Open Weapons Menu runs and its result is printed.",
+      "in": {
+        "exec": {
+          "help": "Runs this node."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player. Needs a wire."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "opened": {
+          "label": "Opened",
+          "help": "Yes when the menu opened."
+        }
+      }
+    },
     "cls~on_chosen": {
       "title": "On Class Chosen",
       "help": "Runs when a player gets a class (Class Studio): picked from the menu, handed out by the mode, or set by Set Class. It runs as the class is applied at spawn. Leave the class name empty for any.",
@@ -20439,6 +20643,30 @@
             "15": "Ability 15",
             "16": "Ability 16"
           }
+        }
+      }
+    },
+    "cls~menu": {
+      "title": "Open Class Menu",
+      "help": "Opens the class menu for a player, as saying /class does: the mode's classes, picked by its rules. Opened is no for bots, or where players don't pick (no classes, or the mode hands them out).",
+      "more": "Which classes are in it, and whether a pick counts now or at the next spawn, is the mode's Classes list. Its How players get one must be the menu.",
+      "example": "When a player spawns, Open Class Menu runs and its result is printed.",
+      "in": {
+        "exec": {
+          "help": "Runs this node."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player. Needs a wire."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "opened": {
+          "label": "Opened",
+          "help": "Yes when the menu opened."
         }
       }
     }
