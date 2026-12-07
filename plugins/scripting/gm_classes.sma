@@ -147,6 +147,9 @@ stock config_path(out[], len, const file[])
 	format(out, len, "%s/gamemodes/%s", out, file);
 }
 
+/* (a file full of mistakes: the first 20 are logged) */
+new g_badSaid;
+
 /* cuts a line at ; # or // (a value never holds them: the same rule as weapons.ini) */
 stock cut_comment(line[])
 {
@@ -437,7 +440,9 @@ stock load_classes()
 	new line[512], key[32], value[400], cur = -1;
 	while (!feof(f))
 	{
-		fgets(f, line, charsmax(line));
+		/* (nothing read: the end, or not a file at all) */
+		if (!fgets(f, line, charsmax(line)))
+			break;
 		cut_comment(line);
 		if (!line[0])
 			continue;
@@ -450,7 +455,8 @@ stock load_classes()
 			cur = -1;
 			if (!valid_name(name))
 			{
-				log_amx("[classes] [%s] skipped: names are a-z 0-9 _, 24 letters at most", name);
+				if (g_badSaid++ < 20)
+					log_amx("[classes] [%s] skipped: names are a-z 0-9 _, 24 letters at most", name);
 				continue;
 			}
 			for (new i = 0; i < g_n; i++)
@@ -460,11 +466,13 @@ stock load_classes()
 			{
 				if (g_n >= MAX_C)
 				{
-					log_amx("[classes] [%s] skipped: %d classes at most", name, MAX_C);
+					if (g_badSaid++ < 20)
+						log_amx("[classes] [%s] skipped: %d classes at most", name, MAX_C);
 					continue;
 				}
 				cur = g_n++;
 				defaults(cur, name);
+				formatex(g_lsfxFor, charsmax(g_lsfxFor), "class %s", name);
 			}
 			continue;
 		}
@@ -536,6 +544,7 @@ stock precache_classes()
 	new raise = 0;
 	for (new c = 0; c < g_n; c++)
 	{
+		formatex(g_lsfxFor, charsmax(g_lsfxFor), "class %s (%s)", g_cDisp[c], g_cName[c]);
 		for (new k = 0; k < 3; k++)
 		{
 			if (!g_cModel[c][k][0])
@@ -600,7 +609,9 @@ stock load_offer()
 	new line[256];
 	while (!feof(f))
 	{
-		fgets(f, line, charsmax(line));
+		/* (nothing read: the end, or not a file at all) */
+		if (!fgets(f, line, charsmax(line)))
+			break;
 		cut_comment(line);
 		if (!line[0])
 			continue;
@@ -626,7 +637,8 @@ stock load_offer()
 		new c = find_class(name);
 		if (c < 0)
 		{
-			log_amx("[classes] %s lists %s, which isn't in classes.ini", file, name);
+			if (g_badSaid++ < 20)
+				log_amx("[classes] %s lists %s, which isn't in classes.ini", file, name);
 			continue;
 		}
 		if (g_offer[c])

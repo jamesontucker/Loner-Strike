@@ -421,6 +421,9 @@ stock config_path(out[], len, const file[])
 	format(out, len, "%s/gamemodes/%s", out, file);
 }
 
+/* (a file full of mistakes: the first 20 are logged) */
+new g_badSaid;
+
 /* cuts a line at ; # or // (a value never holds them) */
 stock cut_comment(line[])
 {
@@ -845,7 +848,9 @@ stock load_weapons()
 	new line[512], key[32], value[400], cur = -1;
 	while (!feof(f))
 	{
-		fgets(f, line, charsmax(line));
+		/* (nothing read: the end, or not a file at all) */
+		if (!fgets(f, line, charsmax(line)))
+			break;
 		cut_comment(line);
 		if (!line[0])
 			continue;
@@ -858,18 +863,23 @@ stock load_weapons()
 			cur = -1;
 			if (!valid_name(name))
 			{
-				log_amx("[weapons] [%s] skipped: names are a-z 0-9 _, 24 letters at most", name);
+				if (g_badSaid++ < 20)
+					log_amx("[weapons] [%s] skipped: names are a-z 0-9 _, 24 letters at most", name);
 				continue;
 			}
 			for (new i = 0; i < g_n; i++)
 				if (equal(g_name[i], name))
 					cur = i;
 			if (cur < 0 && g_n >= MAX_W)
-				log_amx("[weapons] [%s] skipped: %d weapons at most", name, MAX_W);
+			{
+				if (g_badSaid++ < 20)
+					log_amx("[weapons] [%s] skipped: %d weapons at most", name, MAX_W);
+			}
 			else if (cur < 0)
 			{
 				cur = g_n++;
 				defaults(cur, name);
+				formatex(g_lsfxFor, charsmax(g_lsfxFor), "weapon %s", name);
 			}
 			continue;
 		}
@@ -969,6 +979,7 @@ stock bool:precache_file_model(const p[])
 
 stock precache_weapon(w)
 {
+	formatex(g_lsfxFor, charsmax(g_lsfxFor), "weapon %s (%s)", g_disp[w], g_name[w]);
 	if (!precache_file_model(g_vmodel[w]))
 		g_vmodel[w][0] = 0;
 	if (!precache_file_model(g_pmodel[w]))
@@ -987,12 +998,14 @@ stock precache_weapon(w)
 	if ((g_proj[w] != PJ_NONE || g_pSplitName[w][0]) && !(g_projModel[w][0] && precache_file_model(g_projModel[w])))
 	{
 		/* the stock rocket (every game has it) */
-		copy(g_projModel[w], charsmax(g_projModel[]), "models/rpgrocket.mdl");
+		/* (a server without Half-Life's: the grenade the game itself loads) */
+		copy(g_projModel[w], charsmax(g_projModel[]), file_exists("models/rpgrocket.mdl", true) ? "models/rpgrocket.mdl" : "models/w_hegrenade.mdl");
 		precache_model(g_projModel[w]);
 	}
 	else if (g_part[w] && !g_projModel[w][0])
 	{
-		copy(g_projModel[w], charsmax(g_projModel[]), "models/rpgrocket.mdl");
+		/* (a server without Half-Life's: the grenade the game itself loads) */
+		copy(g_projModel[w], charsmax(g_projModel[]), file_exists("models/rpgrocket.mdl", true) ? "models/rpgrocket.mdl" : "models/w_hegrenade.mdl");
 		precache_model(g_projModel[w]);
 	}
 	for (new i = 0; i < g_nSndFire[w]; i++)
@@ -1042,7 +1055,9 @@ stock load_offer()
 		new line[256], name[32], price[16], team[8], give[8];
 		while (!feof(f))
 		{
-			fgets(f, line, charsmax(line));
+			/* (nothing read: the end, or not a file at all) */
+			if (!fgets(f, line, charsmax(line)))
+				break;
 			cut_comment(line);
 			if (!line[0])
 				continue;
@@ -1052,7 +1067,8 @@ stock load_offer()
 			new w = find_weapon(name);
 			if (w < 0)
 			{
-				log_amx("[weapons] %s lists %s, which isn't in weapons.ini", file, name);
+				if (g_badSaid++ < 20)
+					log_amx("[weapons] %s lists %s, which isn't in weapons.ini", file, name);
 				continue;
 			}
 			g_offer[w] = !equali(give, "off");
@@ -4495,7 +4511,9 @@ stock load_creature_keys()
 	new line[512], cur = -1;
 	while (!feof(f))
 	{
-		fgets(f, line, charsmax(line));
+		/* (nothing read: the end, or not a file at all) */
+		if (!fgets(f, line, charsmax(line)))
+			break;
 		cut_comment(line);
 		if (!line[0])
 			continue;

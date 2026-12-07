@@ -130,6 +130,8 @@ stock lsfx_map_models()
 }
 
 stock bool:g_lsfxModelsFull, bool:g_lsfxSoundsFull;
+/* whose files are being loaded, for the log: "weapon Plasma Rifle (plasma_rifle)" */
+stock g_lsfxFor[96] = "an effect";
 
 /* does this model (.mdl) or sprite (.spr) read as one? (the engine ends the server on one that doesn't) */
 stock bool:lsfx_file_good(const p[])
@@ -162,12 +164,12 @@ stock lsfx_model(const p[])
 {
 	if (!lsfx_file_good(p))
 	{
-		log_amx("[effects] %s is broken (not a whole model or sprite): not used", p);
+		log_amx("[left out] %s: %s is broken (not a whole model or sprite file), so the stock one is used. Import it again.", g_lsfxFor, p);
 		return 0;
 	}
 	if (g_lsfxModelsFull || lsfx_map_models() >= 510 - LSFX_MODEL_ROOM)
 	{
-		log_amx("[effects] %s isn't loaded: the game's 512 models are nearly used up", p);
+		log_amx("[left out] %s: %s isn't loaded on this map, so the stock one is used. The game takes 512 models; this map has %d of its own, and too few are left.", g_lsfxFor, p, lsfx_map_models());
 		return 0;
 	}
 	new i = precache_model(p);
@@ -181,7 +183,7 @@ stock lsfx_sound(const p[])
 {
 	if (g_lsfxSoundsFull)
 	{
-		log_amx("[effects] sound %s isn't loaded: the game's 512 sounds are nearly used up", p);
+		log_amx("[left out] %s: sound %s isn't loaded on this map: the game takes 512 sounds, and too few are left.", g_lsfxFor, p);
 		return 0;
 	}
 	if (precache_sound(p) >= 511 - LSFX_SOUND_ROOM)
@@ -189,15 +191,19 @@ stock lsfx_sound(const p[])
 	return 1;
 }
 
+/* a stock sprite (the beam's when this game hasn't got it: a missing file ends the server) */
+stock lsfx_stock(const p[])
+	return file_exists(p, true) ? precache_model(p) : g_lsfxBeam;
+
 stock lsfx_precache()
 {
 	g_lsfxBeam = precache_model("sprites/laserbeam.spr");
-	g_lsfxSmoke = precache_model("sprites/steam1.spr");
-	g_lsfxExplode = precache_model("sprites/zerogxplode.spr");
-	g_lsfxBlood = precache_model("sprites/blood.spr");
-	g_lsfxSpray = precache_model("sprites/bloodspray.spr");
-	g_lsfxRing = precache_model("sprites/shockwave.spr");
-	g_lsfxGlow = precache_model("sprites/glow01.spr");
+	g_lsfxSmoke = lsfx_stock("sprites/steam1.spr");
+	g_lsfxExplode = lsfx_stock("sprites/zerogxplode.spr");
+	g_lsfxBlood = lsfx_stock("sprites/blood.spr");
+	g_lsfxSpray = lsfx_stock("sprites/bloodspray.spr");
+	g_lsfxRing = lsfx_stock("sprites/shockwave.spr");
+	g_lsfxGlow = lsfx_stock("sprites/glow01.spr");
 	/* messages a server frame: Game Mode Studio's default budget */
 	g_lsfxCvFrame = register_cvar("ls_fx_frame", "48");
 	/* effect messages one shot may send besides its lines (a 9-pellet shotgun with sparks on every pellet: 6) */
