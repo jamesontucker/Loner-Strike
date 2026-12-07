@@ -9,7 +9,7 @@ import { ModesField } from "../common/StudioKit";
 import { FilePick } from "../common/FilePick";
 import { WeaponIcon } from "./WeaponIcon";
 import { ModelPicker, playSound } from "../creatures/Pickers";
-import { checkAsset, patternPoints, pelletsFired, type Base, type Limits, type Picked, type Problem, type Weapon } from "./weaponsApi";
+import { checkAsset, patternPoints, type Base, type Limits, type Picked, type Problem, type Weapon } from "./weaponsApi";
 import { pairNote } from "./pairs";
 import { safeWeapon } from "./safeWeapon";
 import { STOCK } from "./stock";
@@ -63,7 +63,7 @@ export function FileCheck({ path, slot, weapon }: { path: string; slot: string; 
   const r = q.data;
   return (
     <div className="ws-filecheck">
-      {r.custom !== undefined && <span className={r.custom ? "ws-badge custom" : "ws-badge game"}>{r.custom ? tx("file.custom") : tx("file.game")}</span>}
+      {r.custom && <span className="ws-badge custom">{tx("file.custom")}</span>}
       {r.problems.length > 0 && (
         <ul className="cs-problems">
           {r.problems.map((t, i) => (
@@ -219,7 +219,7 @@ export function WeaponForm({ w, limits, bases, picked, modes, problems, onChange
             <Field name={tx("key.proj_gravity")} note={tx("note.proj_gravity")} problems={p("proj_gravity")}>
               {num("proj_gravity", { step: 0.05 })}
             </Field>
-            <Field name={tx("key.proj_model")} note={tx("note.proj_model")} problems={p("proj_model")}>
+            <Field name={tx("key.proj_model")} problems={p("proj_model")}>
               <ModelPicker single emptyLabel={tx("stockRocket")} clearLabel={tx("useStockRocket")} value={w.proj_model} onChange={(v) => set("proj_model", v)} />
               <FileCheck path={w.proj_model} slot="proj_model" weapon={w.name} />
             </Field>
@@ -312,7 +312,6 @@ export function WeaponForm({ w, limits, bases, picked, modes, problems, onChange
             <input className="search mono" value={w.pattern} aria-label={tx("key.pattern")} placeholder="0 0, -3 0, 3 0, 0 3" onChange={(e) => set("pattern", e.target.value)} />
           </Field>
         )}
-        <p className="cs-note">{tx("pelletsFired", { count: pelletsFired(ok) })}</p>
       </Section>
 
       <Section {...fold("files", ["base", "model_v", "model_p", "model_w", "snd_fire", "snd_reload", "hud"])} title={tx("section.files")} hint={tx("section.filesHint", { base: baseLabel })}>
@@ -377,7 +376,7 @@ export function WeaponForm({ w, limits, bases, picked, modes, problems, onChange
         <Field name={tx("key.team")} problems={p("team")}>
           <Segmented label={tx("key.team")} values={limits.teams.join(" ")} labels={words("team", limits.teams)} current={w.team} onPick={(v) => set("team", v)} />
         </Field>
-        <Field name={tx("key.modes")} note={tx("note.modes")} problems={p("modes")}>
+        <Field name={tx("key.modes")} problems={p("modes")}>
           <ModesField value={w.modes} modes={modes} label={tx("key.modes")} empty={tx("modesAll")} onChange={(v) => set("modes", v)} />
         </Field>
         {!item && (

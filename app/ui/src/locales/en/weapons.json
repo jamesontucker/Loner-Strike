@@ -243,10 +243,10 @@
     "display": "What players see in menus and on the HUD.",
     "class": "Bots and menus treat it as this kind of weapon.",
     "base": "The game's gun it's built on: how it's held, its slot and its animations. Automatic picks the closest.",
-    "model_v": "What you see when you hold it. Left empty: the {{base}}'s.",
-    "model_p": "What others see. Left empty: the {{base}}'s.",
-    "model_w": "When it's dropped. Left empty: the {{base}}'s.",
-    "snd_fire": "One or two, picked at random. Left empty: the {{base}}'s.",
+    "model_v": "What you see.",
+    "model_p": "What others see.",
+    "model_w": "When it's dropped.",
+    "snd_fire": "One or two, picked at random.",
     "damage": "Each bullet or pellet, on the chest, up close.",
     "headshot": "Times the damage on the head (stock weapons: 4).",
     "range_mod": "{{pct}}% is left every 13 m.",
@@ -272,7 +272,6 @@
     "pattern": "Points as \"across up\" in degrees, a comma between ({{n}} now, up to 12).",
     "projectile": "Bullets hit at once. Anything else flies there.",
     "proj_gravity": "0 flies straight, 1 falls like a grenade.",
-    "proj_model": "Empty: the stock rocket.",
     "fireDamage": "Over 2.5 seconds.",
     "effect": {
       "none": "Nothing extra.",
@@ -282,7 +281,6 @@
       "freeze": "Slows the player hit for 2 seconds."
     },
     "ammo_cost": "One clip's worth.",
-    "modes": "Leave empty for every mode.",
     "speed": "How fast its holder walks. 0: like the gun it's built on ({{base}}).",
     "hud": "The picture you see when switching weapons."
   },
@@ -298,8 +296,6 @@
     "1": "One level",
     "2": "Two levels"
   },
-  "pelletsFired_one": "{{count}} bullet a shot.",
-  "pelletsFired_other": "{{count}} bullets a shot.",
   "modesAll": "Every mode",
   "hudBase": "the {{base}}'s",
   "useBaseModel": "Use the game's",
@@ -812,5 +808,6 @@
     "healAll": "Its damage is healing now: nobody's hurt.",
     "altZoom": "Alt fire does its special power, so it can't zoom.",
     "armBounce": "Until then it bounces off players."
-  }
+  },
+  "whichModel": "Which model"
 }

@@ -96,15 +96,18 @@ function Charts({ w, baseName, all, range, flat }: { w: Weapon; baseName: string
       {view === "arc" && <ArcChart w={w} />}
       {view === "path" && <PathChart w={w} all={all ?? [w]} />}
       {view === "money" && <Economy w={w} stock={stockOf(vsId)} />}
-      {view === "model" && <Model w={w} baseName={baseName} />}
+      {view === "model" && <Model w={w} baseName={baseName} pick />}
     </div>
   );
 }
 
 /** The view model in the asset browser's viewer, playing what the game plays. `shoot` (a new number
  *  each shot) plays the shot. */
-function Model({ w, baseName, shoot = 0 }: { w: Weapon; baseName: string; shoot?: number }) {
-  const model = w.model_v.trim() || `models/v_${baseName}.mdl`;
+function Model({ w, baseName, shoot = 0, pick = false }: { w: Weapon; baseName: string; shoot?: number; /** the other two models too */ pick?: boolean }) {
+  // what you hold, what others see you hold, what lies on the ground
+  const [which, setWhich] = useState<"v" | "p" | "w">("v");
+  const own = { v: w.model_v, p: w.model_p, w: w.model_w }[which].trim();
+  const model = own || `models/${which}_${baseName === "mp5navy" ? "mp5" : baseName}.mdl`;
   const look = useQuery({ queryKey: ["tools", "weapons", "look", model], queryFn: ({ signal }) => lookModel(model, [], false, signal), staleTime: 60_000, retry: false });
   const item = look.data?.model;
   const key = item ? `${item.folder}/${item.path}` : "";
@@ -163,11 +166,20 @@ function Model({ w, baseName, shoot = 0 }: { w: Weapon; baseName: string; shoot?
         {(modelError || look.isError || (look.data && !item)) && <p className={`muted cs-preview-wait${bundle ? " over" : ""}`}>{modelError ?? look.data?.modelError ?? tx("noModel")}</p>}
       </div>
       <div className="cs-moves" role="group" aria-label={tx("play")}>
-        {MOVES.map((m) => (
+        {MOVES.filter(() => which === "v").map((m) => (
           <button key={m} type="button" className="btn" aria-pressed={move === m} disabled={seqFor(m) == null} onClick={() => (setMove(m), setRound((r) => r + 1))}>
             {tx(`move.${m}`)}
           </button>
         ))}
+        {pick && (
+          <select className="ws-which" value={which} aria-label={tx("whichModel")} onChange={(e) => setWhich(e.target.value as "v" | "p" | "w")}>
+            {(["v", "p", "w"] as const).map((k) => (
+              <option key={k} value={k}>
+                {tx(`key.model_${k}`)}
+              </option>
+            ))}
+          </select>
+        )}
       </div>
     </div>
   );

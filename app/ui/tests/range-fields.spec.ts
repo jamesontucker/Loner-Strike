@@ -249,3 +249,19 @@ test("in the studio: an edit plays by itself, the stance is seen, the camera sta
   await page.getByRole("button", { name: "Laser", exact: true }).click();
   await expect(stance).toHaveCount(0);
 });
+
+test("settings that wait for another say so, with its numbers", async ({ page }) => {
+  await fakeStudios(page);
+  await page.goto("/tools-dev.html?open=weapons");
+  const notes = await page.evaluate(
+    async (list) => {
+      const { pairNote } = await import(/* @vite-ignore */ "/src/views/tools/weapons/pairs.ts" as string);
+      return list.map(([key, w]) => pairNote(w, key)?.k ?? null);
+    },
+    [
+      ...["none", "world", "players", "both"].flatMap((s) => ["0", "4"].map((n) => ["proj_sticky", nade({ proj_sticky: s, proj_bounces: n })] as [string, W])),
+      ["proj_bounces", nade({ proj_bounces: "4" })], ["proj_bounces", nade({ proj_bounces: "4", proj_fuse: "2" })], ["proj_fuse", nade({ proj_fuse: "2" })], ["proj_fuse", nade({ proj_fuse: "9", proj_life: "3" })], ["proj_remote", nade({ proj_remote: "1" }, { zoom: 1 })], ["proj_remote", nade({ proj_remote: "1", on_secondary: "dash" })], ["proj_mine", nade({ proj_mine: "90", proj_fuse: "3" })], ["zoom", gun({})], ["proj_split_on", nade({ proj_split: "bit", proj_fuse: "2" })],
+    ] as [string, W][],
+  );
+  expect(notes).toEqual([null, null, null, "bounceStick", null, null, null, "bounceStick", "bounceEnd", "bounceFuse", "fuseHit", "lifeFuse", "remoteZoom", "remoteAlt", "mineFuse", null, "splitFuse"]);
+});

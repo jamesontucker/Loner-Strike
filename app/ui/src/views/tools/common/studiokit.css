@@ -23,7 +23,7 @@
 button.sk-state:hover { color: var(--bone); text-decoration: underline; }
 .sk-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--bone-faint); }
 .sk-state.on .sk-dot { background: var(--ok); box-shadow: none; }
-.sk-act { flex: none; }
+.sk-act { flex: none; margin-inline-start: auto; }
 .sk-act .btn { min-height: 28px; padding-inline: 12px; white-space: nowrap; }
 .sk-wait { position: relative; display: inline-block; }
 .sk-wait > [aria-disabled] { opacity: 0.8; cursor: default; color: var(--bone-dim); }
