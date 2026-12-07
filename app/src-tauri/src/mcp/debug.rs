@@ -91,10 +91,12 @@ pub fn console_policy(line: &str, changes: bool) -> Result<Console, String> {
         None => lower.split([' ', '"']).next().unwrap_or(""),
     };
     let names = rules::names_in(line);
-    if first == "rcon" || names.iter().any(|w| w.starts_with("rcon_password")) {
+    // (what's said to people is text, whatever it names)
+    let text = rules::only_text(first);
+    if first == "rcon" || !text && names.iter().any(|w| w.starts_with("rcon_password")) {
         return Err("The console password is the person's to set.".into());
     }
-    let secret = rules::names_secret(line);
+    let secret = !text && (rules::names_secret(line) || rules::secret_setting(first));
     let words = lower.split(' ').count();
     let read = !secret
         && (READ_COMMANDS.contains(&lower.as_str())
@@ -640,6 +642,22 @@ async fn app_call(ctx: &Ctx, a: &Value) -> Done {
         None | Some("") | Some("game") | Some("local") => None,
         Some(_) => Some(own_server(ctx, &json!({"server": a["target"]})).await?),
     };
+    // a server on another machine: only one whose fingerprint the person has confirmed in the app
+    let mut confirmed = None;
+    if method == "POST" && path == "/api/servers/remote" {
+        let host = s(&body, "host").unwrap_or("").to_string();
+        let port = match &body["ssh_port"] {
+            Value::Null => Some(22),
+            v => v.as_u64().and_then(|p| u16::try_from(p).ok()),
+        };
+        confirmed = match port {
+            Some(port) => tokio::task::spawn_blocking(move || crate::servers::confirmed_key(&crate::servers::load(), &host, port)).await.ok().flatten(),
+            None => None,
+        };
+        if confirmed.is_none() {
+            return Err(Fail::Refused("The person hasn't confirmed that machine's fingerprint yet. Ask them to add the first server on it in Loner-Strike (Servers), where they compare it; after that you can add more there.".into()));
+        }
+    }
     if let Policy::Ask(what) = &policy {
         let mut about = about(ctx, path, target.as_deref(), &body).await;
         // (the servers' modes it changes; the send goes by what's said here, never by the agent's own)
@@ -651,6 +669,9 @@ async fn app_call(ctx: &Ctx, a: &Value) -> Done {
             body["plans"] = plans;
         }
         ask(ctx, format!("An AI agent wants to {what} ({about}{method} {path}). Allow it?")).await?;
+    }
+    if let Some(key) = confirmed {
+        body["host_key"] = json!(key);
     }
     let mut full = path.to_string();
     if let Some(q) = query {
@@ -673,26 +694,26 @@ async fn app_call(ctx: &Ctx, a: &Value) -> Done {
 /// one it's aimed at ("your game" for none), and a kicked player's name. "" when it's neither.
 async fn about(ctx: &Ctx, path: &str, target: Option<&str>, body: &Value) -> String {
     let mut out = vec![];
+    let target = target.filter(|_| !routes::own_game_only(path, body));
     if let Some(id) = routes::server_in(path) {
         out.push(server_name(ctx, Some(id)).await);
     } else if routes::about_the_game(path) {
         out.push(server_name(ctx, target).await);
     }
-    for (field, servers) in routes::lists_in(path) {
+    for field in routes::servers_in(path) {
         let (names, more) = prompt::once(prompt::strings(body.get(*field)));
         if names.is_empty() {
             continue;
         }
         let mut words = vec![];
         for n in &names {
-            words.push(if *servers { server_name(ctx, Some(n.as_str())).await } else { prompt::quoted(n) });
+            words.push(server_name(ctx, Some(n.as_str())).await);
         }
         out.push(format!("{field}: {}", prompt::with_more(words, more)));
     }
-    if let (true, Some(model), Some(id)) = (path.starts_with("/api/tools/community/"), s(body, "model"), body["id"].as_i64()) {
-        out.push(format!("GameBanana {} {id}", prompt::quoted(model)));
+    if let (true, Some(model), Some(id)) = (path == "/api/tools/community/try", s(body, "model"), body["id"].as_i64()) {
         // what comes along from Community, by name
-        if let Some(game) = ctx.st.as_ref().filter(|_| path.ends_with("/try") && !matches!(body["withWeapons"], Value::Null | Value::Bool(false))).and_then(|st| st.local_game()) {
+        if let Some(game) = ctx.st.as_ref().filter(|_| !matches!(body["withWeapons"], Value::Null | Value::Bool(false))).and_then(|st| st.local_game()) {
             let model = model.to_string();
             let also = tokio::task::spawn_blocking(move || crate::tools::community::needed_for(&model, id, &game.dir)).await.unwrap_or_default();
             if !also.is_empty() {
@@ -700,10 +721,10 @@ async fn about(ctx: &Ctx, path: &str, target: Option<&str>, body: &Value) -> Str
             }
         }
     }
-    if let Some(uid) = (path == "/api/admins/kick").then(|| body["uid"].as_u64()).flatten() {
-        if let Ok(v) = super::catalog::call(ctx, Method::GET, "/api/state", target, None).await {
-            let name = v["players"].as_array().into_iter().flatten().find(|p| p["uid"].as_u64() == Some(uid)).and_then(|p| p["name"].as_str());
-            out.extend(name.map(prompt::quoted));
+    // what people call the thing: a plugin pack, a download, a community creation, a player
+    if let Some(from) = routes::lookup(path, body) {
+        if let Ok(v) = super::catalog::call(ctx, Method::GET, from, target, None).await {
+            out.extend(routes::looked_up(path, body, &v).map(|n| prompt::quoted(&n)));
         }
     }
     out.iter().map(|o| format!("{o}; ")).collect()

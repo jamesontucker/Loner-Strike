@@ -457,7 +457,7 @@ def clean_item(raw):
             _bad("classes")
         if any(x["name"] == c["name"] for x in classes):
             continue
-        classes.append({"name": c["name"], "model": _bool(c, "model"), "abilities": _int(c, "abilities", 0, 3), "weapons": _int(c, "weapons", 0, 16)})
+        classes.append({"name": c["name"], "model": _bool(c, "model"), "abilities": _int(c, "abilities", 0, 16), "weapons": _int(c, "weapons", 0, 16)})
     if kind == "class" and not classes:
         _bad("classes")
     if classes:
@@ -927,6 +927,16 @@ CONTENT = {"maps": (".bsp", ".nav", ".txt", ".res", ".lsv"), "gfx": (".tga", ".b
            "sound": (".wav", ".mp3"), "sprites": (".spr",), "overviews": (".txt", ".bmp", ".tga")}
 
 
+# a maker's own folders for what their weapons and classes bring (the app's weaponkind::at_home)
+MAKER_FILE = re.compile(r"^(?:(?:models|sound|sprites)/ls[wc]/(gb[1-9][0-9]{0,8})/|models/player/(gb[1-9][0-9]{0,8})_[^/]*/|sprites/weapon_lsw_(gb[1-9][0-9]{0,8})_[^/]*\.txt$)")
+
+
+def maker_of(p):
+    """Whose own folder a weapon's or class's file is in ("gb<id>"), "" for none."""
+    m = MAKER_FILE.match(p)
+    return next(g for g in m.groups() if g) if m else ""
+
+
 # kinds that may carry or name custom weapons (Weapon Studio; a class carries the ones it gives)
 WEAPON_KINDS = ("weapon", "map", "mode", "creature", "prefab", "class")
 # kinds that may carry or name player classes (Class Studio)
@@ -952,8 +962,8 @@ def _weapon_name(n):
 
 def _weapon_bundle_path(kind, p, parts, ext):
     """A map's, mode's or creature's packed custom weapons: weapons/weapons.ini, their HUD
-    entries, their files under the uploader's lsw/ folders, and (modes and creatures, whose
-    installing app builds them) their logic graphs under weapons/logic/."""
+    entries, their files under the uploader's lsw/ folders, and (modes, creatures, prefabs and
+    classes, whose installing app builds them) their logic graphs under weapons/logic/."""
     top = parts[0]
     if p == "weapons/weapons.ini":
         return True
@@ -961,7 +971,7 @@ def _weapon_bundle_path(kind, p, parts, ext):
         return True
     if len(parts) >= 4 and parts[1] == "lsw" and ((top == "models" and ext == ".mdl") or (top == "sound" and ext == ".wav") or (top == "sprites" and ext == ".spr")):
         return True
-    return kind in ("mode", "creature", "prefab") and p.startswith("weapons/logic/") and len(parts) == 3 and re.match(r"^lsw_gb[1-9][0-9]{0,8}_[a-z0-9_]{1,20}\.graph\.json$", parts[2]) is not None
+    return kind in ("mode", "creature", "prefab", "class") and p.startswith("weapons/logic/") and len(parts) == 3 and re.match(r"^lsw_gb[1-9][0-9]{0,8}_[a-z0-9_]{1,20}\.graph\.json$", parts[2]) is not None
 
 
 def allowed_path(kind, p):
@@ -1014,8 +1024,8 @@ def allowed_path(kind, p):
         return p == "tempdecal.wad" or root_wad or (top == "logos" and len(parts) == 2 and ext == ".bmp") \
             or (len(parts) == 1 and ext in (".bmp", ".tga", ".png", ".jpg", ".jpeg"))
     if kind == "prefab":
-        # (its creatures' models and sounds too)
-        creature_files = len(parts) >= 2 and top in ("models", "sound") and ext in (".mdl", ".wav")
+        # (its creatures' models and sounds, and its NPCs' and markers' sprites)
+        creature_files = len(parts) >= 2 and ((top, ext) in (("models", ".mdl"), ("sound", ".wav")) or ext == ".spr" and re.match(r"^sprites/gb[1-9][0-9]{0,8}/", p) is not None)
         return root_wad or creature_files or (top == "prefabs" and len(parts) == 2 and ext in (".map", ".json", ".png"))
     if kind == "mode":
         # Game Mode Studio data (provisional until the Studio's package format is fixed): its
@@ -2050,8 +2060,10 @@ def index_item(row):
         out["remixOf"] = it["remixOf"]
     if it.get("source"):
         out["source"] = True
-    if it.get("creatures"):
-        out["creatures"] = it["creatures"]
+    # what it brings and needs (Creature, Weapon and Class Studio): the app finds other makers' items by these
+    for k in ("creatures", "weapons", "needsWeapons", "classes", "needsClasses", "logicCapabilities"):
+        if it.get(k):
+            out[k] = it[k]
     out.update(screenshots=list(it.get("screenshots") or [])[:MAX_SHOTS], tags=list(it.get("tags") or []),
                featured=bool(row["featured"]), added=int(row["added"]), updated=int(row["updated"]), status=status)
     return out
@@ -2602,6 +2614,11 @@ class Community:
         member's (a carried creature) only when byte-identical to that member's listed file. A
         creature package ships nothing in models/ or sound/ its creatures don't use."""
         checks = item.get("checks", {})
+        # (what its weapons and classes bring is the uploader's own, as the app checks on install)
+        for p in (norm_path(n) for n in sizes):
+            whose = maker_of(p or "")
+            if whose and whose != f"gb{int(facts['submitterId'])}":
+                raise Reject(422, f"{p} is in {whose}'s own folder; yours is gb{int(facts['submitterId'])}. Make it again with Publish.")
         if not checks.get("creatureSections") and not checks.get("npcFiles") and item.get("kind") != "creature":
             return
         member = int(facts["submitterId"])
@@ -2618,6 +2635,9 @@ class Community:
             top, _, rest = p.partition("/")
             # (sprites too: a mode's Objective Marker or other sprite input travels the same way)
             if top not in ("models", "sound", "sprites"):
+                continue
+            # (a custom weapon or class it brings: its own files, not its creatures')
+            if maker_of(p) and (item.get("weapons") or item.get("classes")):
                 continue
             folder = rest.partition("/")[0]
             ns = folder if re.match(r"^gb[1-9][0-9]{0,8}$", folder) and "/" in rest else ""

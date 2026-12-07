@@ -32330,7 +32330,7 @@
    "type": "cls.on_ability",
    "title": "On Ability Used",
    "category": "Classes",
-   "help": "Runs after a player uses one of their class's abilities (slot 1, 2 or 3), by its key, a bot, or Use Ability. Leave the class name empty for any.",
+   "help": "Runs after a player uses one of their class's abilities (slot 1 to 16), by its key, a bot, or Use Ability. Leave the class name empty for any.",
    "inputs": [],
    "outputs": [
     {
@@ -32522,6 +32522,58 @@
       [
        "3",
        "Ability 3"
+      ],
+      [
+       "4",
+       "Ability 4"
+      ],
+      [
+       "5",
+       "Ability 5"
+      ],
+      [
+       "6",
+       "Ability 6"
+      ],
+      [
+       "7",
+       "Ability 7"
+      ],
+      [
+       "8",
+       "Ability 8"
+      ],
+      [
+       "9",
+       "Ability 9"
+      ],
+      [
+       "10",
+       "Ability 10"
+      ],
+      [
+       "11",
+       "Ability 11"
+      ],
+      [
+       "12",
+       "Ability 12"
+      ],
+      [
+       "13",
+       "Ability 13"
+      ],
+      [
+       "14",
+       "Ability 14"
+      ],
+      [
+       "15",
+       "Ability 15"
+      ],
+      [
+       "16",
+       "Ability 16"
       ]
      ]
     }
@@ -32532,7 +32584,7 @@
    "type": "cls.reset_cooldown",
    "title": "Reset Ability Cooldown",
    "category": "Classes",
-   "help": "Ends the cooldown of a player's class ability now (or all three): it's ready again.",
+   "help": "Ends the cooldown of a player's class ability now (or all of them): it's ready again.",
    "inputs": [
     {
      "id": "exec",
@@ -32562,7 +32614,7 @@
      "choices": [
       [
        "0",
-       "All three"
+       "All of them"
       ],
       [
        "1",
@@ -32575,6 +32627,58 @@
       [
        "3",
        "Ability 3"
+      ],
+      [
+       "4",
+       "Ability 4"
+      ],
+      [
+       "5",
+       "Ability 5"
+      ],
+      [
+       "6",
+       "Ability 6"
+      ],
+      [
+       "7",
+       "Ability 7"
+      ],
+      [
+       "8",
+       "Ability 8"
+      ],
+      [
+       "9",
+       "Ability 9"
+      ],
+      [
+       "10",
+       "Ability 10"
+      ],
+      [
+       "11",
+       "Ability 11"
+      ],
+      [
+       "12",
+       "Ability 12"
+      ],
+      [
+       "13",
+       "Ability 13"
+      ],
+      [
+       "14",
+       "Ability 14"
+      ],
+      [
+       "15",
+       "Ability 15"
+      ],
+      [
+       "16",
+       "Ability 16"
       ]
      ]
     }

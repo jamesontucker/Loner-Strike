@@ -2,8 +2,8 @@
  * gm_classes.sma - Loner-Strike's player classes (Class Studio; docs/CLASSES.md §2-§4).
  *
  * A class is a player model, stats (health, armor, speed, gravity, jump, knockback taken),
- * weapons given, allowed and forbidden, up to three abilities on the game's own keys with
- * cooldowns and uses, and passive triggers. Server side only: players need nothing but the
+ * weapons given, allowed and forbidden, up to 16 abilities on the game's own keys (and a quick
+ * menu for the rest) with cooldowns and uses, and passive triggers. Server side only: players need nothing but the
  * files the server sends.
  *
  *   addons/amxmodx/configs/gamemodes/classes.ini          the classes (made in Class Studio)
@@ -13,10 +13,15 @@
  * No <mode>.classes.ini: the mode offers no classes (lsc_set and api_set still work).
  *
  * Keys: flashlight (impulse 100), nightvision, spray (impulse 201), use_hold (hold use 0.4 s on
- * nothing usable), jump_air (jump in the air), passive (on at spawn). ls_ability <1-3> and
- * say /ability <1-3> work for anyone who binds their own keys. say /class or class: the menu.
+ * nothing usable), jump_air (jump in the air), passive (on at spawn), menu (the ability menu).
+ * A key holds one ability: a second one on it, and every one with key = menu (the default from
+ * ability4 on), is on the ability menu. Its key is menu_key (use_hold, nightvision, spray or
+ * flashlight), else the first of those no ability is on, else use_hold (whose ability then is in
+ * the menu too); say /abilities and ls_abilities open it as well. ls_ability <1-16> and say
+ * /ability <1-16> work for anyone who binds their own keys. say /class or class: the class menu.
  *
- * Tests: lsc_set <#id|name> <class|none>, lsc_use <#id|name> <slot>, lsc_list, lsc_reload (the
+ * Tests: lsc_set <#id|name> <class|none>, lsc_use <#id|name> <slot>, lsc_list [class] (a
+ * class: its abilities and the keys they ended up on), lsc_reload (the
  * mode's file again; classes.ini itself is read at map start, its files precached then),
  * lsc_debug 1 (a log line per ability, refusal, HUD change, bot choice and stat applied).
  *
@@ -37,6 +42,8 @@
 #include <ls_classes>
 
 #pragma semicolon 1
+/* (blasts that set off blasts run inside each other, and a mode's On Ability Used may use the next) */
+#pragma dynamic 32768
 
 #define PLUGIN  "Loner-Strike Classes"
 #define VERSION "0.1"
@@ -47,6 +54,12 @@
 #define FX_PER      4
 #define MAX_GIVE    8
 #define TASK_APPLY  7752100
+/* an ability that sets off another (a mode's nodes) that sets off another: this deep at most */
+#define AB_DEEP     8
+/* the ability menu: abilities a page, seconds it stays open */
+#define AM_PAGE     7
+#define AM_SECS     10.0
+#define AM_TITLE    "LSC Abilities"
 #define LSW_IMPULSE 47400
 #define XO_WEAPON   4
 #define XO_PLAYER   5
@@ -69,9 +82,12 @@ new g_cHealth[MAX_C], g_cArmor[MAX_C], g_cHelmet[MAX_C];
 new Float:g_cSpeed[MAX_C], Float:g_cGrav[MAX_C], Float:g_cJump[MAX_C], Float:g_cKnock[MAX_C];
 new g_cWeapons[MAX_C][160], g_cStrip[MAX_C], g_cAllow[MAX_C][160], g_cForbid[MAX_C][160];
 new g_cLow[MAX_C], Float:g_cTimer[MAX_C], g_cLimit[MAX_C], g_cTaste[MAX_C], g_cModes[MAX_C][96], g_cSndPick[MAX_C][64];
-/* abilities (class * 3 + slot) */
+/* abilities (class * LSC_SLOTS + slot) */
 new g_ab[NAB][LSAB_PER][LsAb], g_abN[NAB], g_abName[NAB][32], g_abKey[NAB], Float:g_abCd[NAB], g_abUses[NAB];
 new g_abSnd[NAB][64], g_abFx[NAB][FX_PER][LsFx], g_abFxN[NAB], g_abBot[NAB];
+/* the key it ended up on (LSC_KEY_MENU: the ability menu); per class: one past its last ability, how
+   many are on keys and in the menu, the menu's key (-1 none; g_cMenuAsk: what the file asks) */
+new g_abOn[NAB], g_cLast[MAX_C], g_cKeyed[MAX_C], g_cMenuN[MAX_C], g_cMenuKey[MAX_C], g_cMenuAsk[MAX_C];
 /* (bots: how near an enemy must be for it to reach, 0 any; whether it needs an enemy aimed at) */
 new Float:g_abReach[NAB], bool:g_abAims[NAB];
 /* passive triggers (class * 7 + trigger) */
@@ -88,7 +104,7 @@ new Float:g_ready[33][LSC_SLOTS], g_used[33][LSC_SLOTS], Float:g_lastUse[33][LSC
 new Float:g_spawnAt[33], bool:g_lowFired[33], Float:g_timerNext[33];
 new bool:g_useHeld[33], Float:g_useAt[33], bool:g_useDone[33];
 new bool:g_wasGround[33], Float:g_kbVel[33][3];
-new g_hudText[33][160], Float:g_hudAgain[33], Float:g_hudNext[33];
+new g_hudText[33][384], Float:g_hudAgain[33], Float:g_hudNext[33];
 new g_menuRound[33], g_rolledRound[33];
 new Float:g_botWant[33][LSC_SLOTS], Float:g_botNext[33], Float:g_botPause[33][LSC_SLOTS];
 new g_hurtBy[33], Float:g_hurtAt[33], g_hurtSlot[33];
@@ -102,7 +118,11 @@ new g_menuOnly[33][160], bool:g_menuStation[33];
 new bool:g_giving[33];
 /* the class the brain knows for creature hates = class:<name> (ls_creature class; brain ls_creature_ver 4+) */
 new g_pub[33] = { -1, ... }, bool:g_brainClass;
-new g_trDepth, g_curSlot = -1;
+new g_trDepth, g_abDepth, g_curSlot = -1;
+/* bots with more than three abilities: the pause after one, and when each way of use (LSC_BOT_*) last was */
+new Float:g_botGap[33], Float:g_botKind[33][LSC_BOTS];
+/* the ability menu: its menu id, and each player's page, when it closes, redraws, and whose it is */
+new g_amId, g_amPage[33], Float:g_amUntil[33], Float:g_amNext[33], g_amCls[33], bool:g_amCooling[33];
 
 new bool:g_freeze, g_round, Float:g_roundAt;
 new g_cDebug, g_hudSync, g_fwChosen, g_fwAbility, g_menuCb;
@@ -145,9 +165,15 @@ stock config_path(out[], len, const file[])
 	format(out, len, "%s/gamemodes/%s", out, file);
 }
 
+/* (a file full of mistakes: the first 20 are logged) */
+new g_badSaid;
+
 /* cuts a line at ; # or // (a value never holds them: the same rule as weapons.ini) */
 stock cut_comment(line[])
 {
+	/* (Notepad's UTF-8 mark at the start of a file) */
+	if ((line[0] & 0xFF) == 0xEF && (line[1] & 0xFF) == 0xBB && (line[2] & 0xFF) == 0xBF)
+		line[0] = line[1] = line[2] = ' ';
 	for (new i = 0; line[i]; i++)
 	{
 		if (line[i] == ';' || line[i] == '#' || (line[i] == '/' && line[i + 1] == '/'))
@@ -228,12 +254,13 @@ stock defaults(c, const name[])
 	g_cTaste[c] = LSC_TASTE_ASSAULT;
 	g_cModes[c][0] = 0;
 	g_cSndPick[c][0] = 0;
+	g_cMenuAsk[c] = -1;
 	for (new s = 0; s < LSC_SLOTS; s++)
 	{
 		new i = ABI(c, s);
 		g_abN[i] = 0;
 		formatex(g_abName[i], charsmax(g_abName[]), "Ability %d", s + 1);
-		g_abKey[i] = s == 0 ? LSC_KEY_FLASHLIGHT : (s == 1 ? LSC_KEY_NIGHTVISION : LSC_KEY_SPRAY);
+		g_abKey[i] = s == 0 ? LSC_KEY_FLASHLIGHT : (s == 1 ? LSC_KEY_NIGHTVISION : (s == 2 ? LSC_KEY_SPRAY : LSC_KEY_MENU));
 		g_abCd[i] = 10.0;
 		g_abUses[i] = 0;
 		g_abSnd[i][0] = 0;
@@ -268,18 +295,27 @@ stock set_key(c, const key[], const value[])
 		return;
 	}
 	/* abilityN_* */
-	if (equali(key, "ability", 7) && '1' <= key[7] <= '3')
+	if (equali(key, "ability", 7) && '1' <= key[7] <= '9')
 	{
-		new s = key[7] - '1', i = ABI(c, s);
-		if (!key[8])
+		new at = 7, s = 0;
+		while ('0' <= key[at] <= '9' && at < 10)
+			s = s * 10 + (key[at++] - '0');
+		if (s > LSC_SLOTS)
+		{
+			if (!key[at] && g_badSaid++ < 20)
+				log_amx("[classes] %s: %s left out: %d abilities at most", g_cName[c], key, LSC_SLOTS);
+			return;
+		}
+		new i = ABI(c, s - 1);
+		if (!key[at])
 		{
 			g_abN[i] = lsab_parse(value, g_ab[i], LSAB_PER);
 			return;
 		}
-		if (key[8] != '_')
+		if (key[at] != '_')
 			return;
 		new sub[16];
-		copy(sub, charsmax(sub), key[9]);
+		copy(sub, charsmax(sub), key[at + 1]);
 		if (equali(sub, "name"))
 		{
 			if (!shown_ok(value) || strlen(value) > 31)
@@ -346,6 +382,11 @@ stock set_key(c, const key[], const value[])
 			return;
 		}
 		copy(g_cModel[c][k], charsmax(g_cModel[][]), value);
+	}
+	else if (equali(key, "menu_key"))
+	{
+		new k = word_index(value, LSC_KEY_WORDS, LSC_KEYS, -1);
+		g_cMenuAsk[c] = (0 <= k <= LSC_KEY_USE_HOLD) ? k : -1;
 	}
 	else if (equali(key, "team"))
 		g_cTeam[c] = equali(value, "t") ? 1 : (equali(value, "ct") ? 2 : 0);
@@ -432,7 +473,9 @@ stock load_classes()
 	new line[512], key[32], value[400], cur = -1;
 	while (!feof(f))
 	{
-		fgets(f, line, charsmax(line));
+		/* (nothing read: the end, or not a file at all) */
+		if (!fgets(f, line, charsmax(line)))
+			break;
 		cut_comment(line);
 		if (!line[0])
 			continue;
@@ -445,7 +488,8 @@ stock load_classes()
 			cur = -1;
 			if (!valid_name(name))
 			{
-				log_amx("[classes] [%s] skipped: names are a-z 0-9 _, 24 letters at most", name);
+				if (g_badSaid++ < 20)
+					log_amx("[classes] [%s] skipped: names are a-z 0-9 _, 24 letters at most", name);
 				continue;
 			}
 			for (new i = 0; i < g_n; i++)
@@ -455,11 +499,13 @@ stock load_classes()
 			{
 				if (g_n >= MAX_C)
 				{
-					log_amx("[classes] [%s] skipped: %d classes at most", name, MAX_C);
+					if (g_badSaid++ < 20)
+						log_amx("[classes] [%s] skipped: %d classes at most", name, MAX_C);
 					continue;
 				}
 				cur = g_n++;
 				defaults(cur, name);
+				formatex(g_lsfxFor, charsmax(g_lsfxFor), "class %s", name);
 			}
 			continue;
 		}
@@ -486,6 +532,60 @@ stock load_classes()
 				g_abBot[i] = guess_bot_use(i);
 			bot_reach(i);
 		}
+	for (new c = 0; c < g_n; c++)
+		resolve_keys(c);
+}
+
+/* which key each ability is really on: one a key, the rest on the ability menu, and the menu's key */
+stock resolve_keys(c)
+{
+	new holds[LSC_KEYS] = { -1, ... };
+	g_cLast[c] = 0;
+	g_cKeyed[c] = 0;
+	g_cMenuN[c] = 0;
+	g_cMenuKey[c] = -1;
+	for (new s = 0; s < LSC_SLOTS; s++)
+	{
+		new i = ABI(c, s), k = g_abKey[i];
+		g_abOn[i] = k;
+		if (!g_abN[i])
+			continue;
+		g_cLast[c] = s + 1;
+		if (k == LSC_KEY_PASSIVE)
+			continue;
+		if (k != LSC_KEY_MENU && holds[k] >= 0)
+		{
+			if (g_badSaid++ < 20)
+				log_amx("[classes] %s: abilities %d and %d are both on %s: %d is on the ability menu", g_cName[c], holds[k] + 1, s + 1, LSC_KEY_WORDS[k], s + 1);
+			g_abOn[i] = k = LSC_KEY_MENU;
+		}
+		if (k == LSC_KEY_MENU)
+			g_cMenuN[c]++;
+		else
+		{
+			holds[k] = s;
+			g_cKeyed[c]++;
+		}
+	}
+	if (!g_cMenuN[c])
+		return;
+	static const TRY[] = { LSC_KEY_USE_HOLD, LSC_KEY_NIGHTVISION, LSC_KEY_SPRAY, LSC_KEY_FLASHLIGHT };
+	new mk = g_cMenuAsk[c];
+	for (new t = 0; t < sizeof TRY && mk < 0; t++)
+		if (holds[TRY[t]] < 0)
+			mk = TRY[t];
+	if (mk < 0)
+		mk = LSC_KEY_USE_HOLD;
+	g_cMenuKey[c] = mk;
+	/* (the menu's key held an ability: that one's in the menu) */
+	if (holds[mk] >= 0)
+	{
+		g_abOn[ABI(c, holds[mk])] = LSC_KEY_MENU;
+		g_cMenuN[c]++;
+		g_cKeyed[c]--;
+		if (g_badSaid++ < 20)
+			log_amx("[classes] %s: %s opens the ability menu, so ability %d is in it", g_cName[c], LSC_KEY_WORDS[mk], holds[mk] + 1);
+	}
 }
 
 /* how bots use an ability nobody said: by what it does */
@@ -531,6 +631,7 @@ stock precache_classes()
 	new raise = 0;
 	for (new c = 0; c < g_n; c++)
 	{
+		formatex(g_lsfxFor, charsmax(g_lsfxFor), "class %s (%s)", g_cDisp[c], g_cName[c]);
 		for (new k = 0; k < 3; k++)
 		{
 			if (!g_cModel[c][k][0])
@@ -543,17 +644,21 @@ stock precache_classes()
 				g_cModel[c][k][0] = 0;
 				continue;
 			}
-			precache_model(p);
+			if (!lsfx_model(p))
+			{
+				g_cModel[c][k][0] = 0;
+				continue;
+			}
 			/* (a model's separate textures) */
 			formatex(p, charsmax(p), "models/player/%s/%sT.mdl", g_cModel[c][k], g_cModel[c][k]);
 			if (file_exists(p, true))
-				precache_model(p);
+				lsfx_model(p);
 		}
 		for (new s = 0; s < LSC_SLOTS; s++)
-			if (g_abSnd[ABI(c, s)][0])
-				precache_sound(g_abSnd[ABI(c, s)]);
-		if (g_cSndPick[c][0])
-			precache_sound(g_cSndPick[c]);
+			if (g_abSnd[ABI(c, s)][0] && !lsfx_sound(g_abSnd[ABI(c, s)]))
+				g_abSnd[ABI(c, s)][0] = 0;
+		if (g_cSndPick[c][0] && !lsfx_sound(g_cSndPick[c]))
+			g_cSndPick[c][0] = 0;
 		raise = max(raise, floatround(260.0 * g_cSpeed[c] * 1.4));
 	}
 	/* (the server's cap on run speed: raised when a class runs faster; never lowered) */
@@ -591,7 +696,9 @@ stock load_offer()
 	new line[256];
 	while (!feof(f))
 	{
-		fgets(f, line, charsmax(line));
+		/* (nothing read: the end, or not a file at all) */
+		if (!fgets(f, line, charsmax(line)))
+			break;
 		cut_comment(line);
 		if (!line[0])
 			continue;
@@ -617,7 +724,8 @@ stock load_offer()
 		new c = find_class(name);
 		if (c < 0)
 		{
-			log_amx("[classes] %s lists %s, which isn't in classes.ini", file, name);
+			if (g_badSaid++ < 20)
+				log_amx("[classes] %s lists %s, which isn't in classes.ini", file, name);
 			continue;
 		}
 		if (g_offer[c])
@@ -664,15 +772,19 @@ public plugin_init()
 	lsab_init();
 	g_hudSync = CreateHudSyncObj();
 
-	RegisterHamPlayer(Ham_Spawn, "ham_spawn_post", 1);
-	RegisterHamPlayer(Ham_Killed, "ham_killed_post", 1);
-	RegisterHamPlayer(Ham_TakeDamage, "ham_takedamage");
-	RegisterHamPlayer(Ham_TakeDamage, "ham_takedamage_post", 1);
-	RegisterHamPlayer(Ham_CS_Player_ResetMaxSpeed, "ham_resetspeed_post", 1);
-	RegisterHam(Ham_Touch, "weaponbox", "ham_touch_box");
-	RegisterHam(Ham_Touch, "armoury_entity", "ham_touch_box");
-	register_forward(FM_CmdStart, "fm_cmdstart");
-	register_forward(FM_PlayerPostThink, "fm_postthink_post", 1);
+	/* (no classes: nothing to hook) */
+	if (g_n)
+	{
+		RegisterHamPlayer(Ham_Spawn, "ham_spawn_post", 1);
+		RegisterHamPlayer(Ham_Killed, "ham_killed_post", 1);
+		RegisterHamPlayer(Ham_TakeDamage, "ham_takedamage");
+		RegisterHamPlayer(Ham_TakeDamage, "ham_takedamage_post", 1);
+		RegisterHamPlayer(Ham_CS_Player_ResetMaxSpeed, "ham_resetspeed_post", 1);
+		RegisterHam(Ham_Touch, "weaponbox", "ham_touch_box");
+		RegisterHam(Ham_Touch, "armoury_entity", "ham_touch_box");
+		register_forward(FM_CmdStart, "fm_cmdstart");
+		register_forward(FM_PlayerPostThink, "fm_postthink_post", 1);
+	}
 	register_event("HLTV", "ev_new_round", "a", "1=0", "2=0");
 	register_logevent("ev_round_start", 2, "1=Round_Start");
 
@@ -682,11 +794,14 @@ public plugin_init()
 	register_clcmd("class", "cmd_menu");
 	register_clcmd("nightvision", "cmd_nightvision");
 	register_clcmd("ls_ability", "cmd_ability");
+	register_clcmd("ls_abilities", "cmd_abilities");
+	g_amId = register_menuid(AM_TITLE);
+	register_menucmd(g_amId, 1023, "am_pick");
 	register_clcmd("say", "cmd_say");
 	register_clcmd("say_team", "cmd_say");
 	register_concmd("lsc_set", "cmd_set", ADMIN_CVAR, "<#id|name> <class|none> - sets a player's class now");
-	register_concmd("lsc_use", "cmd_use", ADMIN_CVAR, "<#id|name> <1-3> - uses a player's ability");
-	register_concmd("lsc_list", "cmd_list", ADMIN_CVAR, "- the classes, this mode's offer and who has which");
+	register_concmd("lsc_use", "cmd_use", ADMIN_CVAR, "<#id|name> <1-16> - uses a player's ability");
+	register_concmd("lsc_list", "cmd_list", ADMIN_CVAR, "[class] - the classes (or one class's abilities), this mode's offer and who has which");
 	register_concmd("lsc_reload", "cmd_reload", ADMIN_CVAR, "- reads this mode's classes file again");
 
 	g_fwChosen = CreateMultiForward("lsc_on_chosen", ET_IGNORE, FP_CELL, FP_CELL);
@@ -856,10 +971,28 @@ stock publish(id)
 		server_cmd("ls_creature class %d", id);
 }
 
+/* every ability ready, unused and forgotten (a spawn, a class change, death, leaving) */
+stock clear_slots(id)
+{
+	for (new s = 0; s < LSC_SLOTS; s++)
+	{
+		g_ready[id][s] = 0.0;
+		g_used[id][s] = 0;
+		g_lastUse[id][s] = 0.0;
+		g_botWant[id][s] = 0.0;
+		g_botPause[id][s] = 0.0;
+	}
+	for (new k = 0; k < LSC_BOTS; k++)
+		g_botKind[id][k] = 0.0;
+	g_botGap[id] = 0.0;
+}
+
 stock clear_class(id)
 {
 	if (g_cls[id] < 0)
 		return;
+	am_close(id);
+	clear_slots(id);
 	g_cls[id] = -1;
 	g_susp[id] = false;
 	if (is_user_connected(id))
@@ -902,7 +1035,15 @@ stock give_one(id, const w[])
 			return ent > 0;
 		}
 		if (equal(w, "item_", 5))
-			return give_item(id, w) > 0;
+		{
+			/* (an item the game doesn't have is a run time error, not a refusal) */
+			static const ITEMS[][] = { "item_kevlar", "item_assaultsuit", "item_thighpack", "item_healthkit", "item_battery" };
+			for (new i = 0; i < sizeof ITEMS; i++)
+				if (equal(w, ITEMS[i]))
+					return give_item(id, w) > 0;
+			log_amx("[classes] no item %s to give", w);
+			return 0;
+		}
 		copy(custom, charsmax(custom), w);
 	}
 	if (callfunc_begin("api_give", "gm_customweapons.amxx") != 1)
@@ -959,6 +1100,7 @@ stock apply_class(id, c)
 		return 0;
 	new was = g_cls[id];
 	lsab_reset(id);
+	am_close(id);
 	g_cls[id] = c;
 	g_susp[id] = false;
 	publish(id);
@@ -988,22 +1130,15 @@ stock apply_class(id, c)
 	}
 	ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
 	/* abilities: ready now, no uses yet; a flashlight or spray key keeps that off */
-	for (new s = 0; s < LSC_SLOTS; s++)
-	{
-		g_ready[id][s] = 0.0;
-		g_used[id][s] = 0;
-		g_lastUse[id][s] = 0.0;
-		g_botWant[id][s] = 0.0;
-		g_botPause[id][s] = 0.0;
-		if (g_abN[ABI(c, s)] && g_abKey[ABI(c, s)] == LSC_KEY_FLASHLIGHT)
-			set_pev(id, pev_effects, pev(id, pev_effects) & ~EF_DIMLIGHT);
-	}
+	clear_slots(id);
+	if (g_cMenuKey[c] == LSC_KEY_FLASHLIGHT || slot_on(id, LSC_KEY_FLASHLIGHT) >= 0)
+		set_pev(id, pev_effects, pev(id, pev_effects) & ~EF_DIMLIGHT);
 	g_lowFired[id] = false;
 	g_timerNext[id] = get_gametime() + g_cTimer[c];
 	g_hudText[id][0] = 0;
 	g_hudNext[id] = 0.0;
 	/* passives on */
-	for (new s = 0; s < LSC_SLOTS; s++)
+	for (new s = 0; s < g_cLast[c] && g_cls[id] == c; s++)
 		if (g_abN[ABI(c, s)] && g_abKey[ABI(c, s)] == LSC_KEY_PASSIVE)
 			run_ability(id, s, true);
 	fire_trigger(id, LSC_TR_SPAWN, 0, 0.0);
@@ -1078,7 +1213,7 @@ public ham_takedamage(victim, inflictor, attacker, Float:damage, bits)
 	if (pev_valid(inflictor))
 	{
 		new Float:from[3];
-		pev(1 <= attacker <= MaxClients ? attacker : inflictor, pev_origin, from);
+		pev(is_user_connected(attacker) ? attacker : inflictor, pev_origin, from);
 		d = lsab_shielded(victim, d, from);
 	}
 	if (d != damage)
@@ -1139,6 +1274,11 @@ public ham_killed_post(victim, killer, gib)
 	if (1 <= killer <= MaxClients && killer != victim && is_user_alive(killer) && g_cls[killer] >= 0)
 		fire_trigger(killer, LSC_TR_KILL, victim, 0.0);
 	lsab_reset(victim);
+	if (g_cls[victim] >= 0 && !is_user_alive(victim))
+	{
+		am_close(victim);
+		clear_slots(victim);
+	}
 	return HAM_IGNORED;
 }
 
@@ -1632,6 +1772,22 @@ stock run_ability(id, s, bool:passive = false, bool:quiet = false)
 			return 0;
 		}
 	}
+	if (g_abDepth >= AB_DEEP)
+	{
+		if (debug_on())
+			log_amx("[classes] %d %s refused: %d abilities deep", id, g_abName[i], g_abDepth);
+		return 0;
+	}
+	g_abDepth++;
+	new ran = do_ability(id, c, s, passive, quiet);
+	g_abDepth--;
+	return ran;
+}
+
+/* ... the ability itself, whatever kept it from running already checked */
+stock do_ability(id, c, s, bool:passive, bool:quiet)
+{
+	new i = ABI(c, s), Float:now = get_gametime();
 	new Float:pos[3], hit;
 	aim_end(id, pos, hit);
 	new target = (1 <= hit <= MaxClients && is_user_alive(hit)) ? hit : 0;
@@ -1677,17 +1833,21 @@ stock run_ability(id, s, bool:passive = false, bool:quiet = false)
 	return 1;
 }
 
-/* the slot bound to a key, -1 none */
+/* the slot on a key, -1 none */
 stock slot_on(id, key)
 {
 	new c = g_cls[id];
 	if (c < 0)
 		return -1;
-	for (new s = 0; s < LSC_SLOTS; s++)
-		if (g_abN[ABI(c, s)] && g_abKey[ABI(c, s)] == key)
+	for (new s = 0; s < g_cLast[c]; s++)
+		if (g_abN[ABI(c, s)] && g_abOn[ABI(c, s)] == key)
 			return s;
 	return -1;
 }
+
+/* does this key open the player's ability menu? */
+stock bool:menu_on(id, key)
+	return g_cls[id] >= 0 && !g_susp[id] && g_cMenuKey[g_cls[id]] == key && !is_user_bot(id);
 
 /* the use key means an ability only when it can't mean anything else (gm_customweapons' rule):
    nothing usable in front, no planted bomb, hostage, ball, mounted gun or vehicle near, not riding */
@@ -1759,6 +1919,12 @@ public fm_cmdstart(id, uc, seed)
 			run_ability(id, s);
 			res = FMRES_HANDLED;
 		}
+		else if (menu_on(id, imp == 100 ? LSC_KEY_FLASHLIGHT : LSC_KEY_SPRAY))
+		{
+			set_uc(uc, UC_Impulse, 0);
+			am_toggle(id);
+			res = FMRES_HANDLED;
+		}
 	}
 	/* jump in the air */
 	if ((buttons & IN_JUMP) && !(last & IN_JUMP) && !(pev(id, pev_flags) & FL_ONGROUND) && pev(id, pev_movetype) == MOVETYPE_WALK)
@@ -1784,6 +1950,8 @@ public fm_cmdstart(id, uc, seed)
 			new s = slot_on(id, LSC_KEY_USE_HOLD);
 			if (s >= 0 && use_free(id))
 				run_ability(id, s);
+			else if (s < 0 && menu_on(id, LSC_KEY_USE_HOLD) && use_free(id))
+				am_toggle(id);
 		}
 	}
 	else
@@ -1797,8 +1965,20 @@ public cmd_nightvision(id)
 		return PLUGIN_CONTINUE;
 	new s = slot_on(id, LSC_KEY_NIGHTVISION);
 	if (s < 0)
-		return PLUGIN_CONTINUE;
+	{
+		if (!menu_on(id, LSC_KEY_NIGHTVISION))
+			return PLUGIN_CONTINUE;
+		am_toggle(id);
+		return PLUGIN_HANDLED;
+	}
 	run_ability(id, s);
+	return PLUGIN_HANDLED;
+}
+
+public cmd_abilities(id)
+{
+	if (1 <= id <= MaxClients)
+		am_toggle(id);
 	return PLUGIN_HANDLED;
 }
 
@@ -1825,7 +2005,162 @@ public cmd_say(id)
 			run_ability(id, s);
 		return PLUGIN_HANDLED;
 	}
+	if (equali(text, "/abilities") || equali(text, "!abilities"))
+	{
+		am_toggle(id);
+		return PLUGIN_HANDLED;
+	}
 	return PLUGIN_CONTINUE;
+}
+
+/* ======================================================================================== */
+/* ---- the ability menu: the abilities no key is left for, then the ones on keys ---- */
+
+/* the abilities it lists, in order (always the same for a class: a number keeps its ability) */
+stock am_list(c, list[LSC_SLOTS])
+{
+	new n = 0;
+	for (new s = 0; s < g_cLast[c]; s++)
+		if (g_abN[ABI(c, s)] && g_abOn[ABI(c, s)] == LSC_KEY_MENU)
+			list[n++] = s;
+	for (new s = 0; s < g_cLast[c]; s++)
+		if (g_abN[ABI(c, s)] && g_abOn[ABI(c, s)] != LSC_KEY_MENU && g_abOn[ABI(c, s)] != LSC_KEY_PASSIVE)
+			list[n++] = s;
+	return n;
+}
+
+/* is it on this player's screen? */
+stock bool:am_open(id)
+{
+	if (g_amUntil[id] <= get_gametime() || !is_user_connected(id))
+		return false;
+	new menu, keys;
+	get_user_menu(id, menu, keys);
+	return menu == g_amId;
+}
+
+stock am_close(id)
+{
+	if (am_open(id))
+		show_menu(id, 0, "^n", 1);
+	g_amUntil[id] = 0.0;
+}
+
+stock am_toggle(id)
+{
+	if (am_open(id))
+	{
+		am_close(id);
+		return;
+	}
+	g_amPage[id] = 0;
+	g_amUntil[id] = get_gametime() + AM_SECS;
+	am_show(id);
+}
+
+/* cuts text to len bytes, never inside a letter */
+stock utf8_cut(text[], len)
+{
+	if (strlen(text) <= len)
+		return;
+	while (len > 0 && (text[len] & 0xC0) == 0x80)
+		len--;
+	text[len] = 0;
+}
+
+/* draws it for the time it has left */
+stock am_show(id)
+{
+	if (!is_user_connected(id) || is_user_bot(id))
+	{
+		g_amUntil[id] = 0.0;
+		return;
+	}
+	new c = is_user_alive(id) && !g_susp[id] ? g_cls[id] : -1, list[LSC_SLOTS];
+	new n = c >= 0 ? am_list(c, list) : 0;
+	if (!n)
+	{
+		g_amUntil[id] = 0.0;
+		client_print(id, print_center, "%L", id, "LSC_NO_ABILITIES");
+		return;
+	}
+	new Float:now = get_gametime(), pages = (n + AM_PAGE - 1) / AM_PAGE;
+	g_amPage[id] = clamp(g_amPage[id], 0, pages - 1);
+	g_amCls[id] = c;
+	g_amNext[id] = now + 1.0;
+	g_amCooling[id] = false;
+	/* (the game takes 512 bytes: when long names pass it, they're cut) */
+	new text[512], at, keys;
+	for (new cut = 31; cut >= 11; cut -= 10)
+	{
+		at = formatex(text, charsmax(text), pages > 1 ? "\y%L \d%d/%d^n" : "\y%L^n", id, "LSC_AB_MENU", g_amPage[id] + 1, pages);
+		keys = MENU_KEY_0;
+		for (new k = 0; k < AM_PAGE && g_amPage[id] * AM_PAGE + k < n; k++)
+		{
+			new s = list[g_amPage[id] * AM_PAGE + k], i = ABI(c, s), name[32], bool:off = true;
+			copy(name, charsmax(name), g_abName[i]);
+			utf8_cut(name, cut);
+			keys |= 1 << k;
+			new st[32];
+			if (g_abUses[i] && g_used[id][s] >= g_abUses[i])
+				formatex(st, charsmax(st), " %L", id, "LSC_HUD_NONE_LEFT");
+			else if (now < g_ready[id][s])
+			{
+				formatex(st, charsmax(st), " %ds", floatround(g_ready[id][s] - now, floatround_ceil));
+				g_amCooling[id] = true;
+			}
+			else
+				off = false;
+			at += formatex(text[at], charsmax(text) - at, "\r%d. %s%s\y%s", k + 1, off ? "\d" : "\w", name, st);
+			if (g_abUses[i] && g_used[id][s] < g_abUses[i])
+				at += formatex(text[at], charsmax(text) - at, " (%d)", g_abUses[i] - g_used[id][s]);
+			if (g_abOn[i] != LSC_KEY_MENU)
+			{
+				new kl[24];
+				key_label(id, g_abOn[i], kl, charsmax(kl));
+				at += formatex(text[at], charsmax(text) - at, " \d[%s]", kl);
+			}
+			at += formatex(text[at], charsmax(text) - at, "^n");
+		}
+		if (pages > 1)
+		{
+			at += formatex(text[at], charsmax(text) - at, "\r8. \w%L  \r9. \w%L^n", id, "LSC_AB_BACK", id, "LSC_AB_NEXT");
+			keys |= MENU_KEY_8 | MENU_KEY_9;
+		}
+		at += formatex(text[at], charsmax(text) - at, "\r0. \w%L", id, "LSC_AB_CLOSE");
+		if (at < charsmax(text) - 1)
+			break;
+	}
+	show_menu(id, keys, text, max(floatround(g_amUntil[id] - now, floatround_ceil), 1), AM_TITLE);
+}
+
+/* a number was pressed (key 0 is 1 ... key 9 is 0) */
+public am_pick(id, key)
+{
+	new Float:now = get_gametime(), Float:until = g_amUntil[id], c = g_cls[id], list[LSC_SLOTS];
+	g_amUntil[id] = 0.0;
+	if (until <= now || key == 9 || !is_user_alive(id) || c < 0 || c != g_amCls[id] || g_susp[id])
+		return PLUGIN_HANDLED;
+	new n = am_list(c, list);
+	if (key == 7 || key == 8)
+	{
+		/* (round from the last page to the first) */
+		new pages = (n + AM_PAGE - 1) / AM_PAGE;
+		g_amPage[id] = (g_amPage[id] + (key == 8 ? 1 : pages - 1)) % max(pages, 1);
+		g_amUntil[id] = now + AM_SECS;
+		am_show(id);
+		return PLUGIN_HANDLED;
+	}
+	new at = g_amPage[id] * AM_PAGE + key;
+	if (at >= n)
+		return PLUGIN_HANDLED;
+	/* (refused: the menu stays, for another) */
+	if (!run_ability(id, list[at]) && is_user_alive(id) && g_cls[id] == c && until - now > 0.5)
+	{
+		g_amUntil[id] = until;
+		am_show(id);
+	}
+	return PLUGIN_HANDLED;
 }
 
 /* ======================================================================================== */
@@ -1833,22 +2168,31 @@ public cmd_say(id)
 
 stock key_label(id, key, out[], len)
 {
-	static const KEYS[LSC_KEYS][] = { "LSC_KEY_FLASHLIGHT", "LSC_KEY_NIGHTVISION", "LSC_KEY_SPRAY", "LSC_KEY_USE_HOLD", "LSC_KEY_JUMP_AIR", "LSC_KEY_PASSIVE" };
+	static const KEYS[LSC_KEYS][] = { "LSC_KEY_FLASHLIGHT", "LSC_KEY_NIGHTVISION", "LSC_KEY_SPRAY", "LSC_KEY_USE_HOLD", "LSC_KEY_JUMP_AIR", "LSC_KEY_PASSIVE", "LSC_KEY_MENU" };
 	formatex(out, len, "%L", id, KEYS[clamp(key, 0, LSC_KEYS - 1)]);
 }
 
 stock class_line(id, c, out[], len)
 {
-	new n = formatex(out, len, "%L", id, "LSC_MENU_STATS", g_cHealth[c], g_cSpeed[c], g_cJump[c]);
-	for (new s = 0; s < LSC_SLOTS; s++)
+	new n = formatex(out, len, "%L", id, "LSC_MENU_STATS", g_cHealth[c], g_cSpeed[c], g_cJump[c]), shown = 0, more = 0;
+	for (new s = 0; s < g_cLast[c]; s++)
 	{
 		new i = ABI(c, s);
 		if (!g_abN[i])
 			continue;
+		/* (a menu line has room for three) */
+		if (shown >= 3)
+		{
+			more++;
+			continue;
+		}
+		shown++;
 		new k[24];
-		key_label(id, g_abKey[i], k, charsmax(k));
+		key_label(id, g_abOn[i], k, charsmax(k));
 		n += formatex(out[n], len - n, "%s%s (%s)", s ? ", " : " | ", g_abName[i], k);
 	}
+	if (more)
+		n += formatex(out[n], len - n, ", +%d", more);
 }
 
 public cmd_menu(id)
@@ -1980,36 +2324,71 @@ public menu_handler(id, menu, item)
 /* ======================================================================================== */
 /* ---- the HUD line, bots, timers: every frame ---- */
 
-stock hud_line(id, out[], len)
+/* three abilities or fewer, each on a key: one line with each one's state. More: lines of at most 68
+   bytes (AMX Mod X breaks a HUD line at 69), "ready" unsaid, and one entry for the menu's */
+stock hud_line(id, out[], len, &lines)
 {
-	new c = g_cls[id], n = 0;
+	new c = g_cls[id], n = 0, width = 0;
 	out[0] = 0;
+	lines = 1;
 	if (c < 0)
 		return;
-	new Float:now = get_gametime();
-	for (new s = 0; s < LSC_SLOTS; s++)
+	new Float:now = get_gametime(), bool:many = g_cKeyed[c] > 3 || g_cMenuN[c] > 0, ready = 0;
+	for (new s = 0; s <= g_cLast[c]; s++)
 	{
-		new i = ABI(c, s);
-		if (!g_abN[i] || g_abKey[i] == LSC_KEY_PASSIVE)
-			continue;
-		new k[24], st[24];
-		key_label(id, g_abKey[i], k, charsmax(k));
-		if (g_abUses[i] && g_used[id][s] >= g_abUses[i])
-			formatex(st, charsmax(st), "%L", id, "LSC_HUD_NONE_LEFT");
-		else if (now < g_ready[id][s])
-			formatex(st, charsmax(st), "%ds", floatround(g_ready[id][s] - now, floatround_ceil));
+		new one[128], m = 0, k[24];
+		if (s == g_cLast[c])
+		{
+			/* (after the last: the menu's) */
+			if (!g_cMenuN[c])
+				break;
+			key_label(id, g_cMenuKey[c], k, charsmax(k));
+			m = formatex(one, charsmax(one), "%L", id, "LSC_HUD_MENU", k, ready, g_cMenuN[c]);
+		}
 		else
-			formatex(st, charsmax(st), "%L", id, "LSC_HUD_READY");
-		n += formatex(out[n], len - n, "%s%s [%s] %s", n ? "    " : "", g_abName[i], k, st);
-		if (g_abUses[i] && g_used[id][s] < g_abUses[i])
-			n += formatex(out[n], len - n, " (%d)", g_abUses[i] - g_used[id][s]);
+		{
+			new i = ABI(c, s);
+			if (!g_abN[i] || g_abOn[i] == LSC_KEY_PASSIVE)
+				continue;
+			new bool:out_of = g_abUses[i] && g_used[id][s] >= g_abUses[i];
+			if (g_abOn[i] == LSC_KEY_MENU)
+			{
+				if (!out_of && now >= g_ready[id][s])
+					ready++;
+				continue;
+			}
+			new st[24];
+			key_label(id, g_abOn[i], k, charsmax(k));
+			if (out_of)
+				formatex(st, charsmax(st), " %L", id, "LSC_HUD_NONE_LEFT");
+			else if (now < g_ready[id][s])
+				formatex(st, charsmax(st), " %ds", floatround(g_ready[id][s] - now, floatround_ceil));
+			else if (!many)
+				formatex(st, charsmax(st), " %L", id, "LSC_HUD_READY");
+			m = formatex(one, charsmax(one), "%s [%s]%s", g_abName[i], k, st);
+			if (g_abUses[i] && !out_of)
+				m += formatex(one[m], charsmax(one) - m, " (%d)", g_abUses[i] - g_used[id][s]);
+		}
+		if (many && width && width + 4 + m > 68)
+		{
+			n += formatex(out[n], len - n, "^n%s", one);
+			width = m;
+			lines++;
+		}
+		else
+		{
+			n += formatex(out[n], len - n, "%s%s", n ? "    " : "", one);
+			width += m + (width ? 4 : 0);
+		}
 	}
 }
 
 stock show_hud(id, Float:now)
 {
-	new line[160];
-	hud_line(id, line, charsmax(line));
+	if (is_user_bot(id) && !debug_on())
+		return;
+	new line[384], lines;
+	hud_line(id, line, charsmax(line), lines);
 	if (equal(line, g_hudText[id]) && now < g_hudAgain[id])
 		return;
 	if (!equal(line, g_hudText[id]) && debug_on())
@@ -2018,12 +2397,18 @@ stock show_hud(id, Float:now)
 	g_hudAgain[id] = now + 10.0;
 	if (is_user_bot(id))
 		return;
-	set_hudmessage(255, 200, 80, -1.0, 0.86, 0, 0.0, 12.0, 0.0, 0.2, -1);
+	/* (more lines grow up, off the health and ammo) */
+	set_hudmessage(255, 200, 80, -1.0, 0.86 - 0.03 * float(lines - 1), 0, 0.0, 12.0, 0.0, 0.2, -1);
 	ShowSyncHudMsg(id, g_hudSync, "%s", line);
 }
 
 public server_frame()
 {
+	if (!g_n)
+		return;
+	/* (a run time error inside a trigger leaves it high) */
+	g_trDepth = 0;
+	g_abDepth = 0;
 	lsab_think();
 	new Float:now = get_gametime();
 	for (new id = 1; id <= MaxClients; id++)
@@ -2033,8 +2418,18 @@ public server_frame()
 		new c = g_cls[id];
 		if (now >= g_hudNext[id])
 		{
-			g_hudNext[id] = now + 0.25;
+			/* (more cooldowns to count: half as often) */
+			g_hudNext[id] = now + (g_cKeyed[c] > 3 || g_cMenuN[c] ? 0.5 : 0.25);
 			show_hud(id, now);
+		}
+		/* an open ability menu counts its cooldowns down */
+		if (g_amUntil[id] > now && now >= g_amNext[id])
+		{
+			g_amNext[id] = now + 1.0;
+			if (!am_open(id))
+				g_amUntil[id] = 0.0;
+			else if (g_amCooling[id])
+				am_show(id);
 		}
 		if (g_trN[TRI(c, LSC_TR_TIMER)] && now >= g_timerNext[id])
 		{
@@ -2200,8 +2595,14 @@ stock mates_near(id, Float:r, Float:below)
 
 stock bot_abilities(id, c, Float:now)
 {
-	if (g_freeze || now - g_lastAny[id] < 1.0)
+	if (g_freeze || now - g_lastAny[id] < floatmax(g_botGap[id], 1.0))
 		return;
+	/* more than three abilities: the one longest unused goes first, with a longer pause between any
+	   two and between two of a kind (six dashes aren't one after the other) */
+	static const Float:KIND_GAP[LSC_BOTS] = { 0.0, 3.0, 6.0, 3.0, 5.0, 0.0 };
+	new bool:many = g_cKeyed[c] + g_cMenuN[c] > 3, pick = -1;
+	/* (looked up once, when something asks) */
+	new aimed = -1, hurtMates = -1, mates = -1;
 	new Float:hp, Float:most, Float:v[3];
 	pev(id, pev_health, hp);
 	pev(id, pev_max_health, most);
@@ -2211,7 +2612,7 @@ stock bot_abilities(id, c, Float:now)
 	new Float:frac = hp / most;
 	new Float:aggr, Float:team, skill, bool:sniper;
 	bot_traits(id, aggr, team, skill, sniper);
-	for (new s = 0; s < LSC_SLOTS; s++)
+	for (new s = 0; s < g_cLast[c]; s++)
 	{
 		new i = ABI(c, s);
 		if (!g_abN[i] || g_abKey[i] == LSC_KEY_PASSIVE || g_abBot[i] == LSC_BOT_NEVER)
@@ -2222,15 +2623,21 @@ stock bot_abilities(id, c, Float:now)
 			continue;
 		}
 		new bool:want = false;
+		if (g_abBot[i] == LSC_BOT_FIGHT && g_abAims[i] && enemy > 0 && aimed < 0)
+			aimed = aimed_at(id);
+		if (g_abBot[i] == LSC_BOT_HEAL && hurtMates < 0)
+			hurtMates = mates_near(id, 300.0, 0.6);
+		if (g_abBot[i] == LSC_BOT_SUPPORT && mates < 0)
+			mates = mates_near(id, 500.0, 0.0);
 		switch (g_abBot[i])
 		{
 			case LSC_BOT_FIGHT: want = enemy > 0 && !(frac < 0.4 && dist < 800.0) && (g_abReach[i] <= 0.0 || dist <= g_abReach[i] * 0.9)
-				&& (!g_abAims[i] || aimed_at(id) == enemy);
+				&& (!g_abAims[i] || aimed == enemy);
 			case LSC_BOT_ESCAPE: want = frac < 0.4 && enemy > 0 && dist < 800.0;
 			case LSC_BOT_MOVE: want = !enemy && floatsqroot(v[0] * v[0] + v[1] * v[1]) > 150.0 && now - g_lastUse[id][s] >= 2.0 * g_abCd[i]
 				&& now - g_roundAt > 1.0;
-			case LSC_BOT_HEAL: want = frac < 0.6 || mates_near(id, 300.0, 0.6) > 0;
-			case LSC_BOT_SUPPORT: want = enemy > 0 && mates_near(id, 500.0, 0.0) >= 2 && now - g_lastUse[id][s] >= 2.0 * g_abCd[i]
+			case LSC_BOT_HEAL: want = frac < 0.6 || hurtMates > 0;
+			case LSC_BOT_SUPPORT: want = enemy > 0 && mates >= 2 && now - g_lastUse[id][s] >= 2.0 * g_abCd[i]
 				&& (g_abReach[i] <= 0.0 || dist <= g_abReach[i] * 0.9);
 		}
 		if (!want)
@@ -2246,16 +2653,31 @@ stock bot_abilities(id, c, Float:now)
 		}
 		if (now < g_botWant[id][s])
 			continue;
-		g_botWant[id][s] = 0.0;
-		if (debug_on())
-			log_amx("[classes] bot %d uses %s (%s): enemy %d at %.0f, health %.0f%%", id, g_abName[i], LSC_BOT_WORDS[g_abBot[i]], enemy, enemy ? dist : 0.0, frac * 100.0);
-		if (run_ability(id, s))
-			return;
-		/* (it had nothing to do: not tried again for a while) */
-		g_botPause[id][s] = now + 3.0;
-		g_lastAny[id] = now;
+		if (!many)
+		{
+			pick = s;
+			break;
+		}
+		if (g_botKind[id][g_abBot[i]] > 0.0 && now - g_botKind[id][g_abBot[i]] < KIND_GAP[g_abBot[i]])
+			continue;
+		if (pick < 0 || g_lastUse[id][s] < g_lastUse[id][pick] || (g_lastUse[id][s] == g_lastUse[id][pick] && random_num(0, 1)))
+			pick = s;
+	}
+	if (pick < 0)
+		return;
+	new i = ABI(c, pick);
+	g_botWant[id][pick] = 0.0;
+	g_botGap[id] = many ? random_float(1.8, 3.5 - 0.3 * float(skill)) : 1.0;
+	if (debug_on())
+		log_amx("[classes] bot %d uses %s (%s): enemy %d at %.0f, health %.0f%%", id, g_abName[i], LSC_BOT_WORDS[g_abBot[i]], enemy, enemy ? dist : 0.0, frac * 100.0);
+	if (run_ability(id, pick))
+	{
+		g_botKind[id][g_abBot[i]] = now;
 		return;
 	}
+	/* (it had nothing to do: not tried again for a while) */
+	g_botPause[id][pick] = now + 3.0;
+	g_lastAny[id] = now;
 }
 
 /* ======================================================================================== */
@@ -2330,6 +2752,25 @@ public cmd_list(id, level, cid)
 {
 	if (!cmd_access(id, level, cid, 1))
 		return PLUGIN_HANDLED;
+	new only[32];
+	read_argv(1, only, charsmax(only));
+	if (only[0])
+	{
+		new c = find_class(only);
+		if (c < 0)
+		{
+			console_print(id, "[classes] no such class: %s", only);
+			return PLUGIN_HANDLED;
+		}
+		console_print(id, "[classes] %s: %d on keys, %d in the ability menu (%s)", g_cName[c], g_cKeyed[c], g_cMenuN[c], g_cMenuKey[c] >= 0 ? LSC_KEY_WORDS[g_cMenuKey[c]] : "no menu");
+		for (new s = 0; s < g_cLast[c]; s++)
+		{
+			new i = ABI(c, s);
+			if (g_abN[i])
+				console_print(id, "    %d. %s: %s, %.1f s, %d uses, %d behaviors, bots %s", s + 1, g_abName[i], LSC_KEY_WORDS[g_abOn[i]], g_abCd[i], g_abUses[i], g_abN[i], LSC_BOT_WORDS[g_abBot[i]]);
+		}
+		return PLUGIN_HANDLED;
+	}
 	console_print(id, "[classes] mode %s: pick %s, when %s, change %s, %d offered", g_modeId, PICK_WORDS[g_pick], g_whenRound ? "round" : "spawn", g_changeNow ? "now" : "next", g_nOffer);
 	for (new c = 0; c < g_n; c++)
 	{
@@ -2371,6 +2812,9 @@ public client_disconnected(id)
 			server_cmd("ls_creature class %d", id);
 	}
 	g_next[id] = -1;
+	g_amUntil[id] = 0.0;
+	clear_slots(id);
+	g_lastAny[id] = 0.0;
 	g_hudText[id][0] = 0;
 	g_menuRound[id] = 0;
 	g_rolledRound[id] = 0;
@@ -2483,6 +2927,7 @@ public api_suspend(id, on)
 	if (g_susp[id])
 	{
 		lsab_reset(id);
+		am_close(id);
 		ClearSyncHud(id, g_hudSync);
 		g_hudText[id][0] = 0;
 	}

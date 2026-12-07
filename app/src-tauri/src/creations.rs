@@ -337,6 +337,14 @@ pub fn restore(to: &Place, paths: &[&str], read: &mut dyn FnMut(&str, Option<&Pa
     let mut modes: Vec<String> = Vec::new();
     // (a graph put next to yours: the id it's under in the Studio)
     let mut under: Vec<(String, String)> = Vec::new();
+    // which files Community's blocks may say they wrote (removing a block deletes those): what the
+    // same block here says now, and what's restored
+    let mut wrote = Wrote::default();
+    for rel in [weapons::FILE_REL, classes::FILE_REL, creatures::FILE_REL] {
+        for b in cp::split_blocks(&crate::sys::read_game_text(&to.gdir.join(rel)).unwrap_or_default()).1 {
+            wrote.had.extend(b.wrote.iter().map(|f| (rel, b.id.clone(), f.to_ascii_lowercase())));
+        }
+    }
     for (w, path) in list {
         if w == What::Asset {
             if to.setups.contains(&path.to_ascii_lowercase()) || !own_file(path, &game) {
@@ -344,7 +352,10 @@ pub fn restore(to: &Place, paths: &[&str], read: &mut dyn FnMut(&str, Option<&Pa
                 continue;
             }
             match read(path, Some(&to.gdir.join(path))) {
-                Ok(_) => done.restored += 1,
+                Ok(_) => {
+                    wrote.restored.insert(path.to_ascii_lowercase());
+                    done.restored += 1;
+                }
                 Err(why) => done.failed.push(format!("{path} ({why})")),
             }
             continue;
@@ -405,7 +416,7 @@ pub fn restore(to: &Place, paths: &[&str], read: &mut dyn FnMut(&str, Option<&Pa
                 std::fs::create_dir_all(dest.parent().unwrap_or(to.gdir)).and_then(|_| crate::sys::write_atomic(&dest, studio::settings::clean_values(&crate::rcon::latin1(&bytes)).as_bytes())).map_err(|e| e.to_string())
             }
             _ => {
-                let (bytes, off) = checked_settings(w, &bytes, to.gdir)?;
+                let (bytes, off) = checked_settings(w, &bytes, to.gdir, &wrote)?;
                 let dest = to.gdir.join(path.to_ascii_lowercase());
                 crate::safety::before("Backup", "restore a backup", &dest);
                 if let Some(d) = dest.parent() {
@@ -482,10 +493,16 @@ fn restore_source(dir: &Path, name: &str, bytes: &[u8]) -> Result<Option<String>
 fn restore_note(to: &Place, path: &str, game: &str, bytes: &[u8], graphs: &[(What, graph::Graph, Vec<u8>)]) -> Result<(), String> {
     use crate::tools::community::Kind;
     let key = path.rsplit('/').next().and_then(|n| n.strip_suffix(".json")).unwrap_or("");
-    let it = communitylib::note_from_backup(key, game, bytes).ok_or_else(|| Msg::new("backup.noteUnusable", "it can't be used").en())?;
+    let mut it = communitylib::note_from_backup(key, game, bytes).ok_or_else(|| Msg::new("backup.noteUnusable", "it can't be used").en())?;
     if communitylib::load(&to.dirs.community, it.model, it.gb).is_some() {
         return Ok(());
     }
+    // a mode or map is one creation's: a note can't claim what another one here has
+    let others = communitylib::load_all(&to.dirs.community);
+    if !it.mode.is_empty() && (others.iter().any(|o| o.mode == it.mode) || studio::installed(to.gdir, &it.mode)) {
+        return Err(Msg::new("backup.noteTaken", "the mode {{id}} here is something else's").arg("id", &it.mode).en());
+    }
+    it.maps.retain(|m| !others.iter().any(|o| o.maps.iter().any(|x| x.eq_ignore_ascii_case(m))));
     let missing = || Msg::new("backup.noteMissing", "what it's for isn't here: get it again in Community").en();
     let block = |rel: &str| cp::split_blocks(&crate::sys::read_game_text(&to.gdir.join(rel)).unwrap_or_default()).1.iter().any(|b| b.id == key);
     let here = match it.kind {
@@ -556,10 +573,10 @@ fn restore_logic(to: &Place, (plugin, weapon, uid): &(String, String, String), g
 
 /// A studio's settings file from a backup, checked the way the studio checks it: its own text as
 /// it was, except that lines naming files it couldn't save are turned into comments (the rest of
-/// that weapon, class or creature stays), and that a Community block can't claim files that
-/// aren't a creation's own (removing the block would take those away). Returns the file and how
-/// many lines and claims went.
-fn checked_settings(w: What, bytes: &[u8], gdir: &Path) -> Result<(Vec<u8>, usize), String> {
+/// that weapon, class or creature stays), and that a Community block only claims files it may have
+/// written (`wrote`: removing the block takes those away). Returns the file and how many lines
+/// were turned off.
+fn checked_settings(w: What, bytes: &[u8], gdir: &Path, wrote: &Wrote) -> Result<(Vec<u8>, usize), String> {
     if bytes.len() > MAX_INI || bytes.contains(&0) {
         return Err(Msg::new("backup.notStudioFile", "it isn't a settings file").en());
     }
@@ -570,17 +587,19 @@ fn checked_settings(w: What, bytes: &[u8], gdir: &Path) -> Result<(Vec<u8>, usiz
     let known = if w == What::Classes { classes::weapon_names(gdir) } else { vec![] };
     let (user, mut blocks) = cp::split_blocks(&crate::sys::game_text(bytes));
     let (user, mut off) = turn_off(&user, &bad_keys(w, &user, &known));
+    let mut claims = false;
     for b in &mut blocks {
         let (body, n) = turn_off(&b.body, &bad_keys(w, &b.body, &known));
         b.body = body;
         off += n;
-        for files in [&mut b.files, &mut b.wrote, &mut b.npc] {
-            let had = files.len();
-            files.retain(|f| own_file(f, &game));
-            off += had - files.len();
-        }
+        let had = (b.files.len(), b.wrote.len(), b.npc.len());
+        b.files.retain(|f| own_file(f, &game));
+        b.npc.retain(|f| own_file(f, &game));
+        let id = &b.id;
+        b.wrote.retain(|f| own_file(f, &game) && wrote.trusted(w, id, f));
+        claims |= had != (b.files.len(), b.wrote.len(), b.npc.len());
     }
-    if off == 0 {
+    if off == 0 && !claims {
         return Ok((bytes.to_vec(), 0));
     }
     let note = match w {
@@ -590,6 +609,26 @@ fn checked_settings(w: What, bytes: &[u8], gdir: &Path) -> Result<(Vec<u8>, usiz
     };
     let text = cp::join_blocks(&user, &blocks).replace("(shared creatures: Loner-Strike", note);
     Ok((crate::sys::game_bytes(&text), off))
+}
+
+/// The files a restored block may say it wrote.
+#[derive(Default)]
+struct Wrote {
+    /// (the settings file, the block, a file it said it wrote) before the restore
+    had: HashSet<(&'static str, String, String)>,
+    restored: HashSet<String>,
+}
+
+impl Wrote {
+    fn trusted(&self, w: What, block: &str, file: &str) -> bool {
+        let rel = match w {
+            What::Weapons => weapons::FILE_REL,
+            What::Classes => classes::FILE_REL,
+            _ => creatures::FILE_REL,
+        };
+        let file = file.to_ascii_lowercase();
+        self.restored.contains(&file) || self.had.contains(&(rel, block.to_string(), file))
+    }
 }
 
 /// The (section, key) of each value the studio's own check refuses for the file it names.
@@ -710,13 +749,14 @@ mod tests {
     fn a_backups_files_are_checked() {
         let root = temp("hostile");
         let g = root.join("cstrike");
-        let ini = "; mine\n[plasma]\nname = Плазма\ndamage = 44\nmodel_v = models/../../../x.mdl\nsnd_fire = mine/ok.wav\n; >>> from mod-7 (shared weapons: Loner-Strike adds and removes this block)\n; types: gb7_laser\n; files: models/lsw/gb7/v.mdl\n; wrote: models/lsw/gb7/v.mdl models/v_ak47.mdl ../server.cfg\n[gb7_laser]\nname = Laser\nmodel_v = models/lsw/gb7/v.mdl\n; <<< end mod-7\n";
+        let ini = "; mine\n[plasma]\nname = Плазма\ndamage = 44\nmodel_v = models/../../../x.mdl\nsnd_fire = mine/ok.wav\n; >>> from mod-7 (shared weapons: Loner-Strike adds and removes this block)\n; types: gb7_laser\n; files: models/lsw/gb7/v.mdl\n; wrote: models/lsw/gb7/v.mdl models/v_ak47.mdl models/people/own.mdl ../server.cfg\n[gb7_laser]\nname = Laser\nmodel_v = models/lsw/gb7/v.mdl\n; <<< end mod-7\n";
         let files = [
             (weapons::FILE_REL, ini),
             (classes::FILE_REL, "[scout]\nname = Scout\0"),
             ("models/v_ak47.mdl", "not valve's"),
             ("models/mode/zombie.mdl", "not setup's"),
             ("models/mine/ok.mdl", "mine"),
+            ("models/lsw/gb7/v.mdl", "laser"),
             ("studio/graphs/my_mode.graph.json", "{\"schema\": \"else\"}"),
             (LOGIC, "evil.amxx\nstudio_lsw_plasma.amxx ; weapon plasma uid -\n"),
         ];
@@ -730,6 +770,33 @@ mod tests {
         assert_eq!(d.failed.len(), 2, "{:?}", d.failed);
         assert!(!g.join(classes::FILE_REL).exists() && !g.join(LOGIC).exists());
         assert!(d.notes.iter().any(|n| n.contains("plasma's own logic")), "{:?}", d.notes);
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// Removing a restored Community creation only deletes what the restore put there, or what that
+    /// creation had put there before.
+    #[test]
+    fn a_block_only_claims_its_own_files() {
+        let root = temp("claims");
+        let g = root.join("cstrike");
+        let block = |id: &str, wrote: &str| format!("; >>> from {id} (shared weapons: Loner-Strike adds and removes this block)\n; types: gb7_laser\n; wrote: {wrote}\n[gb7_laser]\nname = Laser\n; <<< end {id}\n");
+        put(&g, weapons::FILE_REL, &block("mod-7", "models/lsw/gb7/old.mdl"));
+        for f in ["models/lsw/gb7/old.mdl", "models/people/own.mdl"] {
+            put(&g, f, "x");
+        }
+        let claimed = |id: &str, with: &[(&str, &str)]| {
+            let text = block(id, "models/lsw/gb7/old.mdl models/lsw/gb7/new.mdl models/people/own.mdl");
+            let files: Vec<(&str, &str)> = [(weapons::FILE_REL, text.as_str())].into_iter().chain(with.iter().copied()).collect();
+            let d = run(&g, &dirs(&root), &[], &files, &|_| Ok(()));
+            assert!(d.failed.is_empty() && d.notes.is_empty(), "{d:?}");
+            cp::split_blocks(&std::fs::read_to_string(g.join(weapons::FILE_REL)).unwrap()).1.remove(0).wrote
+        };
+        // another creation's claim to what mod-7 wrote
+        let before = std::fs::read(g.join(weapons::FILE_REL)).unwrap();
+        assert!(claimed("mod-8", &[]).is_empty());
+        std::fs::write(g.join(weapons::FILE_REL), before).unwrap();
+        // its own, and what's just been restored
+        assert_eq!(claimed("mod-7", &[("models/lsw/gb7/new.mdl", "n")]), ["models/lsw/gb7/old.mdl", "models/lsw/gb7/new.mdl"]);
         let _ = std::fs::remove_dir_all(&root);
     }
 
@@ -863,6 +930,40 @@ mod tests {
         assert_eq!(std::fs::read_to_string(db.plugins.join("hello.sma")).unwrap(), "// mine\n");
         assert_eq!(std::fs::read_to_string(db.plugins.join("hello_2.sma")).unwrap(), "// Привет\n");
         assert!(!db.plugins.join("hello_3.sma").exists());
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// A note can't take another creation's mode or map, so removing it can't remove theirs.
+    #[test]
+    fn a_note_cant_claim_anothers_mode() {
+        use crate::tools::community::Kind;
+        let root = temp("notes");
+        let (g, d) = (root.join("cstrike"), dirs(&root.join("app")));
+        let item = |gb: i64, kind: Kind, mode: &str, map: &str| communitylib::Installed { kind, gb, name: format!("n{gb}"), game: "cstrike".into(), mode: mode.into(), maps: if map.is_empty() { vec![] } else { vec![map.into()] }, ..Default::default() };
+        communitylib::save(&d.community, &item(1, Kind::Mode, "lava", "")).unwrap();
+        communitylib::save(&d.community, &item(2, Kind::Map, "", "de_Lonely")).unwrap();
+        let graph = |id: &str| json!({"schema": graph::SCHEMA, "version": graph::VERSION, "mode": {"id": id, "name": id}, "nodes": [], "edges": []}).to_string();
+        let note = |i: &communitylib::Installed| serde_json::to_string(i).unwrap();
+        let (lava, fresh, map) = (item(91, Kind::Mode, "lava", ""), item(92, Kind::Mode, "fresh", ""), item(93, Kind::Map, "", "de_lonely"));
+        let built = item(94, Kind::Mode, "built", "");
+        put(&g, "addons/amxmodx/configs/gamemodes/modes.ini", "built  \"Built\"  \"\"  \"\"  \"\"\n");
+        put(&g, "addons/amxmodx/configs/gamemodes/built.plugins.ini", "studio_built.amxx\n");
+        let texts = [
+            ("studio/shared/lava.graph.json", graph("lava")),
+            ("studio/shared/fresh.graph.json", graph("fresh")),
+            ("studio/shared/built.graph.json", graph("built")),
+            ("studio/community/mod-91.json", note(&lava)),
+            ("studio/community/mod-92.json", note(&fresh)),
+            ("studio/community/mod-93.json", note(&map)),
+            ("studio/community/mod-94.json", note(&built)),
+        ];
+        let files: Vec<(&str, &str)> = texts.iter().map(|(p, t)| (*p, t.as_str())).collect();
+        let done = run(&g, &d, &[], &files, &|_| Ok(()));
+        let has = |gb: i64| communitylib::load(&d.community, Default::default(), gb);
+        assert!(has(91).is_none() && has(94).is_none() && has(92).is_some_and(|i| i.mode == "fresh"), "{done:?}");
+        assert!(has(93).is_some_and(|i| i.maps.is_empty()));
+        assert_eq!(has(1).unwrap().mode, "lava");
+        assert_eq!(done.failed.len(), 2, "{done:?}");
         let _ = std::fs::remove_dir_all(&root);
     }
 

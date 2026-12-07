@@ -6,12 +6,12 @@
  * everything goes through callfunc into gm_classes.amxx, so a plugin using this loads (and its
  * stocks return -1 / 0) where gm_classes isn't running.
  *
- * Classes are numbered 0 .. lsc_count() - 1 for this map. Ability slots are 1, 2, 3.
+ * Classes are numbered 0 .. lsc_count() - 1 for this map. Ability slots are 1 .. LSC_SLOTS.
  *
  * Forwards (define the public in your plugin to hear them):
  *
  *   public lsc_on_chosen(id, c)          a class was applied to a player (spawn, pick, lsc_set)
- *   public lsc_on_ability(id, c, slot)   a player used an ability (slot 1-3), after it ran
+ *   public lsc_on_ability(id, c, slot)   a player used an ability (slot 1-16), after it ran
  *
  * Public functions of gm_classes.amxx (callfunc), wrapped by the stocks below:
  *   api_count()                          how many classes
@@ -21,7 +21,7 @@
  *   api_get(id)                          a player's class (-1 none)
  *   api_set(id, const name[])            sets it now ("" clears); 1 done
  *   api_use(id, slot)                    uses an ability as if its key were pressed; 1 it ran
- *   api_reset_cd(id, slot)               its cooldown over now (slot 0: all three)
+ *   api_reset_cd(id, slot)               its cooldown over now (slot 0: all of them)
  *   api_ready(id, slot)                  tenths of a second until it's ready (0 ready, -1 none or no uses left)
  *   Float:api_knockback(id)              how hard pushes move them (the class's knockback, 1.0 without one)
  *   api_in(id, const list[])             1 when their class is one of list (names, space-separated)
@@ -40,11 +40,11 @@
 
 #define LSC_PLUGIN  "gm_classes.amxx"
 #define LSC_MAX     32
-#define LSC_SLOTS   3
+#define LSC_SLOTS   16
 
-/* the key an ability is on */
-enum { LSC_KEY_FLASHLIGHT = 0, LSC_KEY_NIGHTVISION, LSC_KEY_SPRAY, LSC_KEY_USE_HOLD, LSC_KEY_JUMP_AIR, LSC_KEY_PASSIVE, LSC_KEYS };
-stock const LSC_KEY_WORDS[LSC_KEYS][] = { "flashlight", "nightvision", "spray", "use_hold", "jump_air", "passive" };
+/* the key an ability is on (menu: the ability menu) */
+enum { LSC_KEY_FLASHLIGHT = 0, LSC_KEY_NIGHTVISION, LSC_KEY_SPRAY, LSC_KEY_USE_HOLD, LSC_KEY_JUMP_AIR, LSC_KEY_PASSIVE, LSC_KEY_MENU, LSC_KEYS };
+stock const LSC_KEY_WORDS[LSC_KEYS][] = { "flashlight", "nightvision", "spray", "use_hold", "jump_air", "passive", "menu" };
 
 /* how bots use an ability */
 enum { LSC_BOT_FIGHT = 0, LSC_BOT_ESCAPE, LSC_BOT_MOVE, LSC_BOT_HEAL, LSC_BOT_SUPPORT, LSC_BOT_NEVER, LSC_BOTS };

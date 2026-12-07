@@ -621,14 +621,16 @@ pub fn shipped(res: &Path, path: &Path) -> Option<Vec<u8>> {
         return None;
     }
     let src = rel.split('/').fold(res.join("plugins").join("configs").join("gamemodes"), |d, x| d.join(x));
-    let text = crate::sys::read_latin1(&src).ok()?;
+    let modes_ini = rel.rsplit('/').next() == Some("modes.ini");
+    let read: fn(&Path) -> std::io::Result<String> = if modes_ini { crate::sys::read_game_text } else { crate::sys::read_latin1 };
+    let text = read(&src).ok()?;
     let gm_dir = PathBuf::from(&p[..at + GM.len() - 1]);
     let base = rel.rsplit('/').next().unwrap_or(rel);
     let mode_ok = |m: &str| crate::setup::core::CORE_MODES.contains(&m) || gm_dir.join(format!("{m}.cfg")).is_file();
     let addon_ok = |a: &str| std::fs::read_dir(gm_dir.join("addons")).into_iter().flatten().flatten().any(|e| e.file_name().to_string_lossy().starts_with(&format!("{a}.")));
-    let current = if base == "modes.ini" { crate::sys::read_latin1(path).unwrap_or_default() } else { String::new() };
+    let current = if modes_ini { read(path).unwrap_or_default() } else { String::new() };
     let shaped = crate::setup::core::shape_config(base, text, &mode_ok, &addon_ok, &current, &gm_dir);
-    Some(shaped.chars().map(|c| if (c as u32) < 256 { c as u8 } else { b'?' }).collect())
+    Some(if modes_ini { crate::sys::game_bytes(&shaped) } else { shaped.chars().map(|c| if (c as u32) < 256 { c as u8 } else { b'?' }).collect() })
 }
 
 /// A kept file's default: (kind, content; None = no file).

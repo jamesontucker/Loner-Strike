@@ -906,14 +906,14 @@ fn the_console_allowlist() {
     }
     // a secret named anywhere, the owner's own commands, and anything unknown: asked
     for line in [
-        "amx_cvar sv_password x", "amx_cvar \"sv_password\" x", "\"sv_password\" x", "\"SV_Password\" \"x\"", "amx_sql_pass x", "say \"sv_password\"", "sv_lan 1", "sv_rcon_banpenalty 0",
+        "amx_cvar sv_password x", "amx_cvar \"sv_password\" x", "\"sv_password\" x", "\"SV_Password\" \"x\"", "amx_sql_pass x", "sv_lan 1", "sv_rcon_banpenalty 0",
         "\"quit\"", "\"exec\" x", "EXEC x", "exec\"x.cfg\"", "alias x y", "amx_rcon status", "amx_cvar mp_timelimit 5", "amx_addadmin me z", "amx_default_access z", "log on", "logaddress_add 1.2.3.4 1",
         "meta unload 1", "amxx pause x", "servercfgfile x.cfg", "gm_fastdl x", "sv_ls_voice_feed 1.2.3.4:1", "amx_whatever", "nosuchthing 1", "\"mp_timelimit\" 5", "say h\u{e9}",
     ] {
         assert!(matches!(console_policy(line, true), Ok(Console::Ask(_))), "{line} -> {:?}", console_policy(line, true));
         assert!(console_policy(line, false).is_err(), "{line} with changes off");
     }
-    for line in ["mp_timelimit 5", "sv_gravity 600", "hostname \"My server\"", "say hello", "bot_kick", "gm_bots count 4"] {
+    for line in ["mp_timelimit 5", "sv_gravity 600", "hostname \"My server\"", "say hello", "say the password is on our Discord", "say \"sv_password\"", "bot_kick", "gm_bots count 4"] {
         assert_eq!(console_policy(line, true), Ok(Console::Change), "{line}");
     }
 }
@@ -1349,7 +1349,7 @@ fn a_risky_mode_install_names_its_risks_in_the_question() {
     let Policy::Ask(q) = policy("POST", "/api/tools/community/try", &json!({"model": "Mod", "id": 1, "confirmed": true, "risks": ["server_commands", "kicks_players"]})) else { panic!() };
     assert!(q.contains("runs server commands") && q.contains("can kick players"), "{q}");
     let Policy::Ask(q) = policy("POST", "/api/tools/community/try", &json!({"model": "Mod", "id": 1})) else { panic!() };
-    assert_eq!(q, "download and install something from GameBanana");
+    assert_eq!(q, "download and install something from GameBanana (model \"Mod\", id 1)");
 }
 
 
@@ -1686,6 +1686,406 @@ async fn roles_and_imports_ask_naming_the_target() {
     let off = t(false, true, false, 0);
     let r = call_tool(&off, "app_call", json!({"method": "POST", "path": "/api/admins/person", "body": {"id": "STEAM_0:1:5", "role": "owner"}})).await;
     assert!(text(&r).contains("Changes are off") && off.asked.lock().unwrap().is_empty());
+}
+
+/// Changing the map or mode, removing and uninstalling say what.
+#[tokio::test]
+async fn questions_name_the_map_the_mode_and_what_goes() {
+    let q = |p: &str, b: Value| match routes::policy("POST", p, &b) {
+        routes::Policy::Ask(q) => q,
+        other => panic!("{p} {b} -> {other:?}"),
+    };
+    for (p, b, words) in [
+        ("/api/cmd", json!({"cmd": "gm_map", "args": ["de_dust2"]}), vec!["map to de_dust2"]),
+        ("/api/cmd", json!({"cmd": "gm_mode", "args": ["gungame", "de_aztec"]}), vec!["mode to gungame de_aztec"]),
+        ("/api/cmd", json!({"cmd": "gm_restartmap"}), vec!["restart the map"]),
+        ("/api/cmd", json!({"cmd": "gm_presetdel", "args": ["friday"]}), vec!["\"friday\""]),
+        ("/api/gb/uninstall", json!({"mod": 42, "section": "skins"}), vec!["mod 42", "\"skins\""]),
+        ("/api/gb/uninstall", json!({"mod": 42}), vec!["mod 42", "section \"maps\""]),
+        ("/api/mods/plugins/remove", json!({"name": "other", "pack": " 0a "}), vec!["pack \"0a\""]),
+        ("/api/mods/plugins/remove", json!({"name": "my_plugin"}), vec!["\"my_plugin\""]),
+        ("/api/tools/community/uninstall", json!({"key": "mod-5"}), vec!["\"mod-5\""]),
+        ("/api/tools/plugins/delete", json!({"folder": "mine", "name": "x.sma"}), vec!["\"mine\"", "\"x.sma\""]),
+    ] {
+        let said = q(p, b);
+        assert!(words.iter().all(|w| said.contains(w)), "{said}");
+    }
+    // nothing to name, the wrong types, and names made to mislead
+    assert!(!q("/api/tools/community/uninstall", json!({})).contains("()") && !q("/api/tools/community/uninstall", json!({"key": ["x"]})).contains("()"));
+    for b in [json!({"mod": "42"}), json!({"mod": 42, "section": null}), json!({"mod": 42, "section": ["skins"]}), json!({"mod": 4.5})] {
+        assert!(matches!(routes::policy("POST", "/api/gb/uninstall", &b), routes::Policy::UserOnly(_)), "{b}");
+    }
+    // only what the route acts on: never a field added to mislead
+    let said = q("/api/tools/community/uninstall", json!({"key": "mod-5", "name": "Harmless", "model": "Mod", "id": 1}));
+    assert!(said.contains("mod-5") && !said.contains("Harmless"), "{said}");
+    assert!(!q("/api/mods/plugins/remove", json!({"name": "other", "pack": "0a"})).contains("other"));
+    assert!(!q("/api/safety/undo", json!({"name": "Harmless"})).contains("Harmless"));
+    let said = q("/api/mods/plugins/remove", json!({"name": "x\u{202e}\" and nothing else\n"}));
+    assert!(!said.contains('\u{202e}') && !said.contains('\n') && said.matches('"').count() == 2, "{said}");
+}
+
+/// The app's own source, for the check below: each POST route's handlers (its text and its file's).
+struct Handlers {
+    /// (its module's name, its text) of every source file outside mcp/
+    files: Vec<(String, String)>,
+}
+
+impl Handlers {
+    fn read() -> Handlers {
+        fn walk(d: &std::path::Path, out: &mut Vec<(String, String)>) {
+            for e in std::fs::read_dir(d).unwrap().flatten() {
+                let p = e.path();
+                let name = e.file_name().to_string_lossy().to_string();
+                if p.is_dir() {
+                    if name != "mcp" && name != "testdata" {
+                        walk(&p, out);
+                    }
+                } else if name.ends_with(".rs") && name != "tests.rs" && !name.ends_with("_tests.rs") {
+                    let module = if name == "mod.rs" { d.file_name().unwrap().to_string_lossy().to_string() } else { name.trim_end_matches(".rs").to_string() };
+                    out.push((module, std::fs::read_to_string(&p).unwrap()));
+                }
+            }
+        }
+        let mut files = vec![];
+        walk(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src"), &mut files);
+        Handlers { files }
+    }
+
+    /// The handlers a route's POST has: (which file, its name as written there).
+    fn of(&self, path: &str) -> Vec<(usize, String)> {
+        let re = regex::Regex::new(r"post\(([\w:]+)\)").unwrap();
+        let needle = format!("\"{path}\"");
+        let mut out = vec![];
+        for (n, (_, t)) in self.files.iter().enumerate() {
+            for (at, _) in t.match_indices(&needle) {
+                if !t[..at].trim_end().ends_with(".route(") {
+                    continue;
+                }
+                // (the rest of the .route(...) call)
+                let mut depth = 1;
+                let mut end = t.len();
+                for (i, c) in t[at..].char_indices() {
+                    match c {
+                        '(' => depth += 1,
+                        ')' => depth -= 1,
+                        _ => {}
+                    }
+                    if depth == 0 {
+                        end = at + i;
+                        break;
+                    }
+                }
+                out.extend(re.captures_iter(&t[at..end]).map(|c| (n, c[1].to_string())));
+            }
+        }
+        out
+    }
+
+    /// A struct's fields as a request names them (renamed, flattened ones too).
+    fn fields(&self, file: usize, name: &str) -> Option<Vec<String>> {
+        let re = regex::Regex::new(&format!(r"struct {name}\b[^{{;(]*\{{")).unwrap();
+        let order = std::iter::once(file).chain(0..self.files.len());
+        let (n, m) = order.into_iter().find_map(|n| re.find(&self.files[n].1).map(|m| (n, m)))?;
+        let t = &self.files[n].1;
+        let attrs = t[..m.start()].rsplit('}').next().unwrap_or("");
+        let camel = attrs.contains("camelCase");
+        let body = &t[m.end()..];
+        let body = &body[..body.find("\n}").unwrap_or(body.len())];
+        let field = regex::Regex::new(r"^(?:pub(?:\([^)]*\))? )?(\w+): (.+?),?$").unwrap();
+        let rename = regex::Regex::new(r#"rename = "(\w+)""#).unwrap();
+        let (mut out, mut called, mut flat) = (vec![], None, false);
+        for l in body.lines().map(str::trim).filter(|l| !l.starts_with("//")) {
+            called = rename.captures(l).map(|c| c[1].to_string()).or(called);
+            flat |= l.starts_with("#[") && l.contains("flatten");
+            let Some(c) = field.captures(l) else { continue };
+            if std::mem::take(&mut flat) {
+                let ty = c[2].rsplit("::").next().unwrap_or("").to_string();
+                out.extend(self.fields(n, &ty)?);
+                continue;
+            }
+            let plain = if camel {
+                let mut up = false;
+                c[1].chars().filter_map(|ch| match (ch, std::mem::replace(&mut up, ch == '_')) { ('_', _) => None, (ch, true) => Some(ch.to_ascii_uppercase()), (ch, false) => Some(ch) }).collect()
+            } else {
+                c[1].to_string()
+            };
+            out.push(called.take().unwrap_or(plain));
+        }
+        Some(out)
+    }
+
+    /// What a route's POST reads of its body: None when it takes none; else its fields, and the text
+    /// of any handler that reads its JSON by hand ("" when none does).
+    fn body_of(&self, path: &str) -> Option<(Vec<String>, String)> {
+        let json = regex::Regex::new(r"Json<(?:\w+::)*(\w+)>").unwrap();
+        // (bytes, read into a struct of its own inside)
+        let inside = regex::Regex::new(r"let (?:mut )?\w+: (?:\w+::)*(\w+) = serde_json::from_slice").unwrap();
+        let (mut takes, mut fields, mut by_hand) = (false, vec![], String::new());
+        for (n, h) in self.of(path) {
+            // (module::handler: in that module's file; else in the route's own)
+            let (module, h) = h.rsplit_once("::").map(|(m, h)| (m.rsplit("::").next(), h)).unwrap_or((None, h.as_str()));
+            let mut places = (0..self.files.len()).filter(|k| module.map_or(*k == n, |m| self.files[*k].0 == m));
+            let found = places.find_map(|k| self.files[k].1.find(&format!("fn {h}(")).map(|at| (k, at)));
+            let Some((n, at)) = found else {
+                // (made by a macro)
+                takes = true;
+                by_hand.push_str(&self.files[n].1);
+                continue;
+            };
+            let t = &self.files[n].1[at..];
+            let whole = &t[..t.find("\n}\n").unwrap_or(t.len())];
+            let args = t[..t.find("{\n").unwrap_or(t.len())].split("->").next().unwrap_or("");
+            let ty = json.captures(args).map(|c| c[1].to_string()).filter(|ty| ty != "Value");
+            let ty = ty.or_else(|| inside.captures(whole).filter(|_| args.contains("Bytes")).map(|c| c[1].to_string()));
+            takes |= args.contains("Json<") || args.contains("Bytes");
+            match ty.and_then(|ty| self.fields(n, &ty)) {
+                Some(f) => fields.extend(f),
+                // (an enum, or a type that isn't found, counts as by hand)
+                None if args.contains("Json<") || args.contains("Bytes") => by_hand.push_str(whole),
+                None => {}
+            }
+        }
+        takes.then_some((fields, by_hand))
+    }
+}
+
+/// What the handlers that read their JSON by hand (or are made by a macro) take, gone through one
+/// by one: their source has no struct to check against.
+const BY_HAND: &[(&str, &[&str])] = &[
+    ("/api/admins/supporters", &["honor", "tag", "scoreboard", "reserve", "joinmsg", "slots"]),
+    ("/api/cmd", &["cmd", "args"]),
+    ("/api/gb/install", &["mod", "file", "section"]),
+    ("/api/gb/uninstall", &["mod", "section"]),
+    ("/api/roles/server/:id/settings", &["applications", "discord_mods_decide", "honor_supporters", "settings"]),
+    ("/api/servers/:id/:action", &["mode", "force", "restart"]),
+    ("/api/setup/install", &["hl", "games", "components", "repair"]),
+    ("/api/setup/uninstall", &["hl", "games", "components"]),
+    ("/api/setup/use-our-brain", &["hl", "game"]),
+    ("/api/tools/playercfg/remove", &["game", "choice"]),
+    ("/api/tools/playercfg/restore", &["game", "choice"]),
+    ("/api/tools/playercfg/save", &["game", "choice"]),
+    ("/api/tools/studio/graph/:id", &["graph"]),
+    ("/api/tools/studio/library/:id", &["item"]),
+    ("/api/tools/studio/snippet/:id", &["snippet"]),
+];
+
+/// Every route that asks and takes a body says in routes::SHOWN what its question shows of it: only
+/// what the handler reads, and all of it but what routes::NOT_SHOWN gives a reason for. Checked
+/// against the handlers' own source, so a new route, a new or renamed field, or a field that's only
+/// an agent's decoy fails here.
+#[test]
+fn every_question_shows_what_its_route_acts_on() {
+    let src = Handlers::read();
+    let (mut no_entry, mut not_read, mut left_out, mut seen) = (vec![], vec![], vec![], 0);
+    for (p, fields, why) in routes::NOT_SHOWN {
+        assert!(!why.is_empty() && !fields.is_empty() && routes::SHOWN.iter().any(|(x, _)| x == p), "{p}: a reason, and a line in SHOWN");
+        assert_eq!(routes::NOT_SHOWN.iter().filter(|(x, _, _)| x == p).count(), 1, "{p} twice");
+    }
+    // (a field read by hand: b["x"], b.get("x"), flag("x"))
+    let by_name = regex::Regex::new(r#"\b(?:req|body|b|r)(?:\[|\.get\()"(\w+)"|\bflag\("(\w+)"\)"#).unwrap();
+    for (p, _) in routes::SHOWN {
+        assert!(routes::ROUTES.contains(&("POST", p)), "{p} isn't a POST route");
+        assert_eq!(routes::SHOWN.iter().filter(|(x, _)| x == p).count(), 1, "{p} twice");
+    }
+    let special = [
+        json!({}), json!({"remove": true}), json!({"install": true}), json!({"visibility": "listed"}), json!({"abilities": {}}), json!({"replace": "x"}), json!({"action": "remove"}),
+        json!({"cmd": "gm_map", "args": ["x"]}), json!({"command": "quit"}), json!({"id": "STEAM_0:1:5", "role": "vip"}), json!({"uid": 1}), json!({"list": "bans", "members": ["a", "b"], "from": "a"}),
+        json!({"dir": if cfg!(windows) { "C:\\x" } else { "/x" }}), json!({"mode": "m", "cvar": "sv_password", "value": "1"}), json!({"components": ["x"]}), json!({"id": "x", "name": "y"}),
+    ];
+    for (m, p) in routes::ROUTES.iter().filter(|(m, _)| *m == "POST") {
+        let Some((fields, by_hand)) = src.body_of(p) else { continue };
+        seen += 1;
+        let entry = routes::SHOWN.iter().find(|(x, _)| x == p).map(|(_, f)| *f);
+        // (every field there is, each kind of value, and the ones that make a route ask)
+        let path = p.split('/').map(|x| if x.starts_with(':') { "x1" } else { x }).collect::<Vec<_>>().join("/");
+        let filled = [json!(true), json!("x"), json!(1), json!(["x"])].map(|v| Value::Object(fields.iter().map(|f| (f.clone(), v.clone())).collect()));
+        let asks = special.iter().chain(&filled).any(|b| matches!(routes::policy(m, &path, b), routes::Policy::Ask(_)));
+        if asks && entry.is_none() {
+            no_entry.push(*p);
+        }
+        let Some(entry) = entry else { continue };
+        let hand = BY_HAND.iter().find(|(x, _)| x == p).map(|(_, f)| *f);
+        if !by_hand.is_empty() {
+            let Some(hand) = hand else {
+                left_out.push(format!("{p}: reads its JSON by hand, so what it reads goes in BY_HAND"));
+                continue;
+            };
+            let macro_made = by_hand.contains("macro_rules!");
+            for c in by_name.captures_iter(&by_hand).filter(|_| !macro_made) {
+                let f = c.get(1).or_else(|| c.get(2)).unwrap().as_str();
+                if !hand.contains(&f) {
+                    left_out.push(format!("{p}: {f} (add it to BY_HAND)"));
+                }
+            }
+        }
+        let reads: Vec<&str> = fields.iter().map(String::as_str).chain(hand.into_iter().flatten().copied()).collect();
+        let shown: Vec<&str> = entry.iter().map(|f| f.split('.').next().unwrap()).collect();
+        let not: Vec<&str> = routes::NOT_SHOWN.iter().filter(|(x, _, _)| x == p).flat_map(|(_, f, _)| f.iter().copied()).collect();
+        not_read.extend(shown.iter().chain(&not).filter(|f| !reads.contains(f)).map(|f| format!("{p}: {f}")));
+        left_out.extend(reads.iter().filter(|f| shown.contains(f) == not.contains(f)).map(|f| format!("{p}: {f}")));
+    }
+    assert!(left_out.is_empty(), "fields a handler reads that are in neither routes::SHOWN nor routes::NOT_SHOWN, or in both:\n{}", left_out.join("\n"));
+    assert!(no_entry.is_empty(), "routes that ask with no line in routes::SHOWN:\n{}", no_entry.join("\n"));
+    assert!(not_read.is_empty(), "routes::SHOWN or NOT_SHOWN fields no handler reads:\n{}", not_read.join("\n"));
+    // the check itself sees the handlers (a change in how they're written would blind it)
+    assert!(seen > 120, "only {seen} handlers found");
+    let of = |p: &str| src.body_of(p).unwrap().0;
+    assert_eq!(of("/api/smartchat/download"), ["id", "turn_on", "choose"]);
+    assert!(["file", "index", "target", "machine", "server"].iter().all(|f| of("/api/backup/restore").iter().any(|x| x == f)));
+    assert_eq!(of("/api/tools/editor/save"), ["as"], "renamed");
+    assert!(of("/api/tools/community/publish-weapon/:name").contains(&"title".to_string()), "flattened");
+    assert!(of("/api/tools/community/try").contains(&"withWeapons".to_string()));
+    assert!(src.body_of("/api/tools/editor/new").is_none(), "takes no body");
+    assert_eq!(of("/api/voice/:action"), ["turn_on"], "read from bytes");
+}
+
+/// A server on another machine: everything it would do is in the question, going public in the same
+/// words as any server; and which machine it is stays the person's to confirm.
+#[tokio::test]
+async fn a_server_on_another_machine_is_asked_about_in_full() {
+    const P: &str = "/api/servers/remote";
+    let q = |b: Value| match routes::policy("POST", P, &b) {
+        routes::Policy::Ask(q) => q,
+        other => panic!("{b} -> {other:?}"),
+    };
+    let full = q(json!({"name": "Friday", "game": "cstrike", "host": "203.0.113.5", "user": "cs", "key": "/k", "ssh_port": 2222, "port": 27016, "template": "local", "components": ["addon-x"], "visibility": "listed", "password": "hunter2"}));
+    for w in ["add a server on another machine", "make the server public", "\"Friday\"", "\"203.0.113.5\"", "ssh_port 2222", "port 27016", "\"local\"", "\"addon-x\"", "\"listed\"", "password (hidden)"] {
+        assert!(full.contains(w), "{w}: {full}");
+    }
+    assert!(!full.contains("hunter2"));
+    for b in [json!({}), json!({"visibility": "unlisted"}), json!({"visibility": "lan"}), json!({"visibility": null, "host_key": null})] {
+        let said = q(b);
+        assert!(said.contains("another machine") && !said.contains("public"), "{said}");
+    }
+    for v in [json!("LISTED"), json!(1), json!(["lan"])] {
+        assert!(q(json!({"visibility": v})).contains("make the server public"));
+    }
+    // the fingerprint: never an agent's, whatever it looks like
+    for k in [json!("SHA256:abc"), json!(""), json!(5), json!(["SHA256:abc"]), json!(false)] {
+        assert!(matches!(routes::policy("POST", P, &json!({"host": "203.0.113.5", "host_key": k})), routes::Policy::UserOnly(_)));
+    }
+    // a machine the person hasn't confirmed: refused before asking
+    let on = t(true, true, false, 0);
+    for b in [json!({"host": "unconfirmed.example.invalid", "host_key": "SHA256:abc"}), json!({"host": "unconfirmed.example.invalid"}), json!({"host": ""}), json!({}), json!({"host": "unconfirmed.example.invalid", "ssh_port": "22"}), json!({"host": "unconfirmed.example.invalid", "ssh_port": 99999})] {
+        let r = call_tool(&on, "app_call", json!({"method": "POST", "path": P, "body": b})).await;
+        assert_eq!(r["isError"], true, "{b}");
+        assert!(text(&r).contains("fingerprint"), "{}", text(&r));
+    }
+    assert!(on.asked.lock().unwrap().is_empty() && !on.calls.lock().unwrap().iter().any(|c| c.starts_with("POST")));
+}
+
+/// What a question shows: each kind of value, what's hidden, and never a field that isn't read.
+#[test]
+fn what_questions_show_of_a_body() {
+    let q = |p: &str, b: Value| match routes::policy("POST", p, &b) {
+        routes::Policy::Ask(q) => q,
+        other => panic!("{p} {b} -> {other:?}"),
+    };
+    let said = q("/api/backup/restore", json!({"file": "/b.zip", "index": 2, "target": "mine", "machine": null, "server": "", "parts": ["maps", "maps", "sounds"], "password": "hunter2", "skip_secrets": false, "decoy": "Harmless"}));
+    assert!(said.ends_with("(file \"/b.zip\", index 2, target \"mine\", parts \"maps\", \"sounds\", password (hidden), skip_secrets false)"), "{said}");
+    let said = q("/api/smartchat/download", json!({"id": "full", "turn_on": true, "model": "Harmless"}));
+    assert!(said.contains("id \"full\", turn_on true") && !said.contains("Harmless"), "{said}");
+    for (p, b, has) in [
+        ("/api/backup/app-prefs", json!({"file": "/b.zip"}), "\"/b.zip\""),
+        ("/api/tools/plugins/untry", json!({"name": "x.sma"}), "\"x.sma\""),
+        ("/api/app/saved-settings/reset", json!({"what": "mode", "mode": "zp5"}), "what \"mode\", mode \"zp5\""),
+        ("/api/tools/studio/compile", json!({"graph": {"mode": {"id": "lava", "name": "Lava"}}}), "id \"lava\", name \"Lava\""),
+        ("/api/tools/weapons/save", json!({"weapons": [{"name": "a"}, {"name": "b"}]}), "weapons \"a\", \"b\""),
+        ("/api/tools/studio/mode-settings", json!({"mode": "m", "values": {"speed": 5}}), "values {speed:5}"),
+    ] {
+        let said = q(p, b);
+        assert!(said.contains(has), "{said}");
+    }
+    // odd shapes never break it or say nothing that's there
+    for b in [json!({"graph": 5}), json!({"graph": {"mode": []}}), json!({"graph": null})] {
+        let _ = q("/api/tools/studio/compile", b);
+    }
+    assert!(q("/api/tools/weapons/save", json!({"weapons": [1, {"x": 2}]})).contains("weapons ["));
+    let long = q("/api/app/open-url", json!({"url": format!("https://example.com/{}", "x".repeat(400))}));
+    assert!(long.contains("characters in all"), "{long}");
+}
+
+/// A name in a question is the one thing the request acts on: two things with one id are told
+/// apart by the rest of what the route reads, and not named when they can't be.
+#[tokio::test]
+async fn a_looked_up_name_is_the_one_acted_on() {
+    let gb = json!([{"mod": 42, "section": "maps", "name": "De Dust Remake"}, {"mod": 42, "section": "skins", "name": "Gold AK"}, {"mod": 7, "section": "skins", "name": "Twin A"}, {"mod": 7, "section": "skins", "name": "Twin B"}, {"mod": 8, "section": "maps", "name": " "}]);
+    let name = |b: Value| routes::looked_up("/api/gb/uninstall", &b, &gb);
+    assert_eq!(name(json!({"mod": 42})).as_deref(), Some("De Dust Remake"), "maps when it's left out");
+    assert_eq!(name(json!({"mod": 42, "section": "skins"})).as_deref(), Some("Gold AK"));
+    for b in [json!({"mod": 42, "section": "sounds"}), json!({"mod": 42, "section": null}), json!({"mod": "42"}), json!({"mod": 7, "section": "skins"}), json!({"mod": 8}), json!({"section": "maps"}), json!({})] {
+        assert_eq!(name(b.clone()), None, "{b}");
+    }
+    let two = |p: &str, b: Value, v: Value| routes::looked_up(p, &b, &v);
+    let packs = json!({"plugins": [{"id": "0a", "name": "Not a pack"}], "packs": [{"id": "0a", "name": "Guns"}, {"id": "0b", "name": "X"}, {"id": "0b", "name": "Y"}]});
+    assert_eq!(two("/api/mods/plugins/remove", json!({"pack": " 0a ", "name": "x"}), packs.clone()).as_deref(), Some("Guns"));
+    assert_eq!(two("/api/mods/plugins/remove", json!({"pack": "0b"}), packs.clone()), None);
+    assert_eq!(two("/api/mods/plugins/remove", json!({"pack": "", "name": "0a"}), packs), None, "a plugin, not a pack");
+    // (the library's other lists name the same key: only the items count)
+    let lib = json!({"pages": {"mod-5": {"key": "mod-5", "name": "Elsewhere"}}, "items": [{"key": "mod-5", "name": "Lava"}, {"key": "spray-5", "name": "Tag"}]});
+    assert_eq!(two("/api/tools/community/uninstall", json!({"key": "spray-5"}), lib.clone()).as_deref(), Some("Tag"));
+    assert_eq!(two("/api/tools/community/go-back", json!({"key": "mod-5"}), lib).as_deref(), Some("Lava"));
+    let players = json!({"players": [{"uid": 3, "name": "Ann"}, {"uid": 4, "name": "Bob"}, {"uid": 4, "name": "Cat"}]});
+    assert_eq!(two("/api/admins/kick", json!({"uid": 3}), players.clone()).as_deref(), Some("Ann"));
+    assert_eq!(two("/api/admins/kick", json!({"uid": 4}), players), None);
+
+    // as it's asked: the right one of two, and the game it's really done in
+    let asked: Arc<Mutex<Vec<String>>> = Arc::default();
+    let a = asked.clone();
+    let app = Router::new()
+        .route("/api/servers", get(|| async { Json(json!({"servers": [{"id": "mine", "name": "Mine", "host": null}]})) }))
+        .route("/api/gb/installed", get(move || { let gb = gb.clone(); async move { Json(gb) } }));
+    let t = T {
+        ctx: Ctx { app, host: HOST.into(), changes: true, confirm: Arc::new(move |t| { a.lock().unwrap().push(t); false }), log: Arc::new(Log::default()), st: None },
+        calls: Arc::default(),
+        asked: asked.clone(),
+        sessions: rpc::Sessions::default(),
+    };
+    for (body, has, not) in [
+        (json!({"mod": 42}), vec!["De Dust Remake", "the server \"Mine\""], "Gold AK"),
+        (json!({"mod": 42, "section": "skins"}), vec!["Gold AK", "your game"], "Mine"),
+        (json!({"mod": 7, "section": "skins"}), vec!["mod 7", "section \"skins\""], "Twin"),
+    ] {
+        let r = call_tool(&t, "app_call", json!({"method": "POST", "path": "/api/gb/uninstall", "body": body, "target": "mine"})).await;
+        assert_eq!(r["isError"], true);
+        let q = asked.lock().unwrap().last().unwrap().clone();
+        assert!(has.iter().all(|w| q.contains(w)) && !q.contains(not), "{q}");
+    }
+}
+
+/// A plugin's source reaches an agent as it is, and what was hidden from one is never saved back.
+#[tokio::test]
+async fn hidden_values_are_never_saved_back() {
+    let source = "new g_password[32]\r\nget_cvar_string(\"sv_password\", g_password, 31)\r\n// SecretAgent's token\r\n";
+    let mut v = json!({"text": source, "name": "x.sma", "players": ["SecretAgent"], "map": "zm_secret_lab", "note": "The password is on Discord"});
+    let before = v.clone();
+    routes::redact_source(&mut v);
+    assert_eq!(v, before);
+    // only a plugin's own text is source: anything else has every password hidden
+    let mut v = json!({"text": "x = sv_password\nsv_password = hunter2\n", "note": "sv_password = hunter2", "password": "hunter2"});
+    routes::redact_source(&mut v);
+    assert!(v["text"].as_str().unwrap().contains("hunter2") && !v["note"].to_string().contains("hunter2") && v["password"] == "(hidden)", "{v}");
+    let mut v = json!({"text": "sv_password = hunter2\r\nok\r\n"});
+    routes::redact(&mut v);
+    assert!(!v.to_string().contains("hunter2") && v["text"].as_str().unwrap().ends_with("\r\nok\r\n"), "{v}");
+    for (tool, args, source) in [
+        ("plugin_read", json!({"folder": "mine", "name": "x.sma"}), true), ("app_call", json!({"method": "get", "path": "/api/tools/plugins/file"}), true),
+        ("app_call", json!({"method": "GET", "path": "/api/safety/version"}), false), ("app_call", json!({"method": "POST", "path": "/api/tools/plugins/file"}), false), ("console_log", json!({"path": "/api/tools/plugins/file"}), false),
+    ] {
+        assert_eq!(routes::is_source(tool, &args), source, "{tool} {args}");
+    }
+    let mut v = json!({"text": "sv_password hunter2\nmp_timelimit 5\n", "password": "hunter2"});
+    routes::redact(&mut v);
+    assert!(!v.to_string().contains("hunter2") && v["text"].as_str().unwrap().ends_with("\nmp_timelimit 5\n"), "{v}");
+    let on = t(true, true, false, 0);
+    for body in [json!({"text": v["text"]}), json!({"a": [{"password": "(hidden)"}]}), json!({"x": "••••"})] {
+        assert!(routes::has_mask(&body), "{body}");
+        let r = call_tool(&on, "app_call", json!({"method": "POST", "path": "/api/servers/mine/start", "body": body})).await;
+        assert_eq!(r["isError"], true);
+        assert!(text(&r).contains("hidden"), "{}", text(&r));
+    }
+    assert!(!on.calls.lock().unwrap().iter().any(|c| c.starts_with("POST")), "nothing sent");
+    assert!(!routes::has_mask(&json!({"text": source, "name": "(hidden)"})));
 }
 
 /// One request that changes several sensitive things asks about all of them, a refused field

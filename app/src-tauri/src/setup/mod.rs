@@ -36,7 +36,8 @@ pub fn game_name(id: &str) -> &'static str {
 
 // ---- small shared helpers ------------------------------------------------------
 
-/// Python's str.splitlines(keepends): \r\n, \n, \r, \v, \f, \x1c-\x1e and \x85 end lines.
+/// Python's str.splitlines(keepends): \r\n, \n, \r, \v, \f and \x1c-\x1e end lines. (Not \x85, which
+/// in text read as Latin-1 is half of a letter: Cyrillic х is D1 85.)
 pub fn splitlines(text: &str, keepends: bool) -> Vec<&str> {
     let mut out = Vec::new();
     let mut start = 0;
@@ -51,7 +52,7 @@ pub fn splitlines(text: &str, keepends: bool) -> Vec<&str> {
                     1
                 }
             }
-            '\n' | '\x0b' | '\x0c' | '\x1c' | '\x1d' | '\x1e' | '\u{85}' | '\u{2028}' | '\u{2029}' => c.len_utf8(),
+            '\n' | '\x0b' | '\x0c' | '\x1c' | '\x1d' | '\x1e' => c.len_utf8(),
             _ => continue,
         };
         let next = if c == '\r' && end_len == 2 { i + 2 } else { i + c.len_utf8() };

@@ -5,7 +5,7 @@ Status: design note for 1.2.0, **beta**, branch `class-studio` (app, from `weapo
 
 Class Studio makes player **classes**: a player model, stats (health, armor, speed, gravity, jump,
 knockback taken), starting, allowed and forbidden weapons (stock and Weapon Studio's), and up to
-three abilities on the game's own keys with cooldowns, plus passive triggers. Modes hand classes
+16 abilities on the game's own keys (and a quick menu) with cooldowns, plus passive triggers. Modes hand classes
 out by a pick menu, by team, at random or forced. Like Weapon Studio it is server side only:
 players need nothing but the files the server sends.
 
@@ -32,7 +32,16 @@ parts and doesn't copy them:
   no spray while bound), `use_hold` (hold E 0.4 s, never while facing a usable entity, near a
   planted bomb, hostage, ball, mounted gun or vehicle, the same rule as carried items),
   `jump_air` (jump while in the air: double jump and jetpacks), `passive` (always on while alive).
-  Players who bind their own keys can use `ls_ability 1|2|3`; `say /ability 1` works too.
+  Players who bind their own keys can use `ls_ability 1` to `16`; `say /ability 1` works too.
+- **More abilities than keys.** A key holds one ability. The rest (`menu`, what ability 4 on is by
+  default, and a second ability on a key) are on the **ability menu**: hold E, pick a number, and it
+  goes off where you aim at that moment. It lists them with their cooldowns and uses left, then the
+  ones on keys; 7 a page, 8 and 9 turn it, 0 or the same key closes it, and it closes after 10 s.
+  `menu_key` picks its key (`use_hold`, `nightvision`, `spray`, `flashlight`); without it, the first of
+  those no ability is on. With all four taken it's hold E, whose ability is then in the menu. `say
+  /abilities` and `ls_abilities` (to bind) open it too. Passive abilities need no key.
+- **Why 16.** Enough that nobody meets it, at about 1 MB of plugin memory; the menu's two or three
+  pages and the 512 bytes the game takes a menu in are what make more of them hard to use.
 - **Models.** A class model is a player model `models/player/<m>/<m>.mdl` (team variants
   `model_t` / `model_ct`). The studio checks it has the player hitboxes (head, chest, stomach,
   arms, legs: hit groups 1-7) and the animations the game plays (each weapon's `ref_aim_*` /
@@ -75,13 +84,14 @@ allow       =                    ; only these may be bought/picked up ("" = any)
 forbid      = awp g3sg1 sg550    ; never these (same words)
 ability1      = dash force=700 up=120
 ability1_name = Dash
-ability1_key  = flashlight       ; flashlight nightvision spray use_hold jump_air passive
+ability1_key  = flashlight       ; flashlight nightvision spray use_hold jump_air passive menu
 ability1_cd   = 6                ; seconds (0.5-300; passive: 0)
 ability1_uses = 0                ; per life, 0 = no limit
 ability1_snd  = player/pl_jump2.wav
 ability1_fx   = trail color=80,200,255 size=6 life=1 | light size=80 life=0.3
 ability1_bot  = move             ; how bots use it: fight escape move heal support never
-ability2 ...  ability3 ...       ; the same keys
+ability2 ...  ability16 ...      ; the same keys (default key: nightvision, spray, then menu)
+menu_key    =                    ; opens the ability menu: use_hold nightvision spray flashlight ("" = the first free)
 on_spawn    = armor amount=50    ; passive triggers: spawn kill hurt hit low_health death timer
 on_low_health = heal hps=10 time=3 who=self
 low_health  = 30                 ; the low_health threshold
@@ -94,7 +104,7 @@ snd_pick    =                    ; played to the player when chosen
 ```
 
 Numbers are clamped like the plugin clamps them. Names are `[a-z0-9_]`, 24 letters at most.
-32 classes per game, 3 abilities and 8 passive triggers per class, 4 behaviors per list.
+32 classes per game, 16 abilities and 8 passive triggers per class, 4 behaviors per list.
 Every free-text value refuses control characters; `name`, `desc` and `ability<n>_name` refuse
 `" ; % [ ] = |` (INI and format injection), as weapons.ini's shown name does.
 
@@ -153,7 +163,9 @@ A new plugin, `gm_classes.sma`, natives and forwards in `include/ls_classes.inc`
   air) and `nightvision`/`ls_ability` commands; cooldowns and uses per player; `lsab_*` behaviors
   run with the player as owner, the aim end as position and the aimed player as target; sound and
   `ls_fx` effects; a HUD line (`ShowSyncHudMsg`, its own channel) with each ability's key and
-  seconds left, only when something changes.
+  seconds left, only when something changes. More than three on keys, or a menu: lines of at most 68
+  bytes, growing up from the usual place, "ready" left unsaid, and `More [hold E] 5/8` for the menu's
+  (ready / all).
 - **Passive triggers**: spawn, kill, hurt, hit, low_health (once each time health crosses it),
   death, timer.
 - **Bots** (§4).
@@ -176,7 +188,9 @@ A new plugin, `gm_classes.sma`, natives and forwards in `include/ls_classes.inc`
   2x its cooldown, never in freeze time; `heal` when it or a teammate near is below 60 %;
   `support` when 2+ teammates are near and an enemy is in view; `never`. A random 0.3-1.2 s
   reaction by skill, cooldowns always respected, never more than one ability a second. A
-  utility ability (move/support) is never spammed: each has its own "last used" floor.
+  utility ability (move/support) is never spammed: each has its own "last used" floor. A bot with
+  more than three abilities to use takes the one it used longest ago, waits 2-3.5 s between any two
+  and 3-6 s between two of a kind (escape, heal 3; support 5; move 6).
 - The brain branch is only needed if bots should plan routes around abilities (wall climbs,
   double-jump gaps); not in this phase.
 
@@ -239,7 +253,7 @@ As data (`classviz.rs`, the same numbers the UI and MCP show):
 
 **Plugin runtime (as built, 2026-12-06).** `gm_classes.sma` + `include/ls_classes.inc` (no
 natives: callfunc publics `api_count`, `api_class(i, name[32], disp[32])`, `api_offered`, `api_find`,
-`api_get`, `api_set(id, name)` (applies now, `""`/`none` clears), `api_use(id, slot 1-3)`,
+`api_get`, `api_set(id, name)` (applies now, `""`/`none` clears), `api_use(id, slot 1-16)`,
 `api_reset_cd(id, slot|0)`, `api_ready(id, slot)` (tenths of a second), `api_knockback(id)`;
 forwards `lsc_on_chosen(id, c)` and `lsc_on_ability(id, c, slot)`; commands `lsc_set`, `lsc_use`,
 `lsc_list`, `lsc_reload` (the mode's file only: classes.ini and its files are read at map start),
@@ -351,11 +365,37 @@ a tank and 520 from a scout went for a scout (`-> tariq_hs`, then `-> Luigi W.`)
    guard class's weapons after the M4/deagle, a prisoner class weapon not making you a rebel, and a
    last request with the class's abilities and speed off until it ends.
 
+**Abilities past three (in game; bench list).** An older plugin reading a newer file skips
+`ability4` on and `menu_key`, and an unknown `menu` key word keeps the slot's own key. Set `lsc_debug
+1`; `lsc_list <class>` prints each ability and the key it ended up on.
+1. A class with 3 abilities (F, N, T) made before: the same keys, HUD line and class menu as before;
+   no key opens the menu; `/abilities` lists the three with their keys.
+2. 6 abilities (F, N, T, three `menu`): hold E opens the menu on nothing usable, not at a door,
+   hostage or planted bomb; 1 fires the fourth at the aim of that moment; hold E again and 0 close it;
+   it closes by itself after 10 s; picking a cooling one says so and leaves it open, counting down.
+3. 16 abilities: 8 and 9 turn the pages round; `ls_ability 16`, `/ability 16`, `lsc_use 1 16` work,
+   17 does nothing.
+4. Two abilities on F: the first on F, the second in the menu, a log line naming both at map start.
+   All of F, N, T, E with a fifth: hold E opens the menu with E's ability in it. `menu_key =
+   nightvision`, `spray`, `flashlight`: that key opens it (no spray, no flashlight).
+5. The HUD with 1, 3, 6 and 16, and with 31-letter names: lines whole, above health and ammo.
+6. Menu open, then: killed, class changed (`lsc_set`), round ends, a Jailbreak last request starts:
+   it closes, nothing fires. After each, and after reconnecting as the same slot, every ability is ready
+   with its uses back.
+7. 16 passives (double_jump, aura, shield...): on at each spawn, ended at death, no log errors.
+8. 31 bots with 16 mixed abilities, `lsc_debug 1`, 10 minutes: uses beyond slot 3 in the log
+   (`slot 4`-`slot 16`), no bot twice within 1.8 s, no two moves within 6 s; frame time against the
+   same class with 3; entity count flat over rounds; no run time or stack error.
+9. A mode with On Ability Used -> Use Ability (2, 3 ... 16): stops 8 deep, no error. Reset Ability
+   Cooldown "All of them" readies slot 16.
+10. The 1.2.0 test plugin from before this on the 16-ability file: loads, the first three work.
+
 **Arch list (cargo; nothing on this branch's Rust was compiled yet, only `rustfmt --check`):**
 - New tests: classes (`parse_reads_like_the_plugin`, `round_trip_keeps_comments_unknown_keys_and_edits_in_place`,
   `templates_check_clean_and_survive_the_file`, `injection_is_refused`, `names_weapons_and_lists_are_checked`,
   `clamps_and_ranges`, `unsafe_model_names_and_paths_are_refused`,
-  `player_model_check_needs_hitboxes_and_names_missing_animations`, `mode_files_round_trip`,
+  `player_model_check_needs_hitboxes_and_names_missing_animations`, `sixteen_abilities_round_trip`,
+  `three_or_fewer_are_written_as_before`, `abilities_past_the_keys_go_on_the_menu`, `every_ability_is_shared_whole`, `mode_files_round_trip`,
   `one_class_at_a_time_and_community_names_stay_read_only`, `the_live_list_reads_the_plugins_reply`,
   `behavior_lists_feed_the_shared_helpers`); classviz (`the_armor_rule`, `stats_numbers`,
   `the_timeline_uses_each_ability_when_ready`); classkind (`a_class_with_a_custom_weapon_round_trip`: make, mode,

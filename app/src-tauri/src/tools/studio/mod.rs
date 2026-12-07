@@ -525,7 +525,8 @@ pub fn register_mode(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> 
     let nl = if ini.contains("\r\n") { "\r\n" } else { "\n" };
     // (mode settings: the Game Mode Menu's "options" opens their admin menu)
     let options = if graph::mode_settings(g).is_empty() { String::new() } else { graph::settings_menu_cmd(id) };
-    let line = format!("{id}  \"{}\"  \"{}\"  \"{options}\"  \"\"", g.mode.name, g.mode.description);
+    // (the menu's room is in bytes: a longer name would be cut in the middle of a letter there)
+    let line = format!("{id}  \"{}\"  \"{}\"  \"{options}\"  \"\"", graph::menu_text(&g.mode.name, graph::MENU_NAME), graph::menu_text(&g.mode.description, graph::MENU_DESCRIPTION));
     let mut lines: Vec<String> = ini.lines().map(|l| l.trim_end_matches('\r').to_string()).collect();
     match lines.iter().position(|l| l.split_whitespace().next() == Some(id.as_str())) {
         Some(i) => lines[i] = line,
@@ -2537,6 +2538,59 @@ mod tests {
         let text = std::fs::read_to_string(cfg.join("gamemodes/rifle_reward.weapons.ini")).unwrap();
         assert_eq!(parse_offers(&text).iter().map(|o| o.weapon.as_str()).collect::<Vec<_>>(), ["a", "d"], "{text}");
         assert!(!write_offers("m", &g.weapons).contains("evil"));
+        let _ = std::fs::remove_dir_all(&game);
+    }
+
+    /// Setup rewriting modes.ini keeps Studio modes' lines whole, in any alphabet.
+    #[test]
+    fn setup_keeps_mode_names_in_any_alphabet() {
+        let game = temp("game_setup_alphabet");
+        let gm = game.join("addons/amxmodx/configs/gamemodes");
+        std::fs::create_dir_all(&gm).unwrap();
+        std::fs::write(gm.join("mine.plugins.ini"), "studio_mine.amxx\n").unwrap();
+        for name in ["Охота на хомяка", "Ёлка х", "酅模式", "Łódź à"] {
+            let line = format!("mine  \"{name}\"  \"{name}\"  \"\"  \"\"");
+            std::fs::write(gm.join("modes.ini"), format!("classic  \"Classic\"\r\n{line}\r\n")).unwrap();
+            for current in [crate::sys::read_game_text(&gm.join("modes.ini")).unwrap(), crate::sys::read_latin1(&gm.join("modes.ini")).unwrap()] {
+                let out = crate::setup::core::shape_config("modes.ini", "classic  \"Classic\"\r\n".into(), &|_| true, &|_| true, &current, &gm);
+                let text = String::from_utf8(crate::sys::game_bytes(&out)).unwrap();
+                assert!(text.contains(&format!("\r\n{line}\r\n")), "{text}");
+            }
+        }
+        let _ = std::fs::remove_dir_all(&game);
+    }
+
+    /// The game's menu counts a mode's name in bytes: a longer one still builds, the menu gets what
+    /// fits in whole letters, and the graph keeps it all.
+    #[test]
+    fn mode_names_fit_the_menu() {
+        let sma = include_str!("../../../../../plugins/scripting/gamemodes.sma");
+        assert!(sma.contains(&format!("g_ModeName[MAX_MODES + 1][{}]", graph::MENU_NAME + 1)) && sma.contains(&format!("g_ModeDesc[MAX_MODES + 1][{}]", graph::MENU_DESCRIPTION + 1)));
+        let mut g = graph::parse(TEMPLATE).unwrap();
+        let notes = |g: &Graph| graph::validate(g).into_iter().filter(|p| p.message.contains("the game's menu")).map(|p| (p.level, p.message)).collect::<Vec<_>>();
+        g.mode.name = "Я".repeat(23);
+        g.mode.description = "Я".repeat(31);
+        assert!(notes(&g).is_empty(), "both fit");
+        // the longest the Studio took in 1.1.0
+        g.mode.name = "Я".repeat(40);
+        g.mode.description = "模".repeat(60);
+        let n = notes(&g);
+        assert!(n.len() == 2 && n.iter().all(|(level, _)| *level == "warning"), "{n:?}");
+        assert!(n[0].1.contains(&format!("“{}”", "Я".repeat(23))), "{n:?}");
+        assert!(!graph::has_errors(&graph::validate(&g)), "it still builds");
+
+        let game = temp("game_menu_text");
+        let cfg = game.join("addons/amxmodx/configs");
+        std::fs::create_dir_all(cfg.join("gamemodes")).unwrap();
+        std::fs::write(cfg.join("gamemodes/modes.ini"), "classic  \"Classic\"\n").unwrap();
+        let before = g.clone();
+        register_mode(&cfg, &g, &gen::plugin_name(&g.mode.id)).unwrap();
+        let text = std::fs::read_to_string(cfg.join("gamemodes/modes.ini")).unwrap();
+        assert!(text.contains(&format!("\"{}\"  \"{}\"", "Я".repeat(23), "模".repeat(21))), "{text}");
+        assert_eq!(g, before);
+        // never half a letter, nor a space at the end
+        assert_eq!(graph::menu_text("ab Я", 4), "ab");
+        assert_eq!(graph::menu_text("abc", 3), "abc");
         let _ = std::fs::remove_dir_all(&game);
     }
 

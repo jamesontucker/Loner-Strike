@@ -114,7 +114,9 @@ pub fn hide_passwords(line: &str) -> String {
     // as the game answers its name ("rcon_password" is "secret"): a key's value blanked
     if let Some((name, _)) = line.split_once(" : ") {
         let name = name.trim();
-        if !name.contains(' ') && super::rules::secret_setting(name) {
+        // (a setting's, not someone's whose chat line it is: "SecretAgent : hi")
+        let setting = super::rules::secret_name(name) || (super::rules::secret_setting(name) && name.contains('_') && !name.contains(|c: char| c.is_ascii_uppercase()) && line.contains("  "));
+        if !name.contains(' ') && setting {
             return format!("{} : ••••", line.split_once(" : ").map_or("", |p| p.0));
         }
     }
@@ -129,7 +131,7 @@ pub fn hide_passwords(line: &str) -> String {
 }
 
 /// The blanked value
-const HIDDEN: &str = "••••";
+pub const HIDDEN: &str = "••••";
 
 /// `rcon <challenge> "<password>" <command>` with the password blanked, each time it's there.
 fn hide_rcon(line: &str) -> String {
@@ -163,10 +165,16 @@ fn hide_rcon(line: &str) -> String {
     out
 }
 
-/// What comes after the name of a key or password blanked, however the game or a plugin words
-/// it (`sv_password abc`, `"sv_password" "abc"`, `cvar "sv_password" changed to "abc"`,
-/// `sv_password = abc`): a quoted value, or the rest of the line.
+/// The value after the name of a key or password setting blanked, however the game or a plugin
+/// words it (`sv_password abc`, `"sv_password" "abc"`, `cvar "sv_password" changed to "abc"`,
+/// AMX Mod X's `set cvar (name "sv_password") (value "abc")`). Only a real setting's name counts
+/// (rules::secret_name), or a plain "password" that's clearly one's name: what people are called,
+/// maps and what they say stay as they are.
 fn hide_named(line: &str) -> String {
+    // (a row of the game's player list)
+    if line.trim_start().starts_with('#') {
+        return line.to_string();
+    }
     let word = |c: char| c.is_ascii_alphanumeric() || c == '_';
     let mut out = String::new();
     let mut at = 0; // what's been passed on to `out`
@@ -175,21 +183,27 @@ fn hide_named(line: &str) -> String {
         let end = start + line[start..].find(|c: char| !word(c)).unwrap_or(line.len() - start);
         i = end;
         let name = &line[start..end];
-        if !super::rules::secret_setting(name) || name.eq_ignore_ascii_case("rcon") {
+        let plain = name.eq_ignore_ascii_case("password") || name.eq_ignore_ascii_case("passwd");
+        if !plain && !super::rules::secret_name(name) {
             continue;
         }
         let mut rest = &line[end..];
-        // a file (gm_fastdl.amxx), not a setting
-        if rest.strip_prefix('.').is_some_and(|r| r.starts_with(word)) {
+        // a file (gm_fastdl.amxx), a player ("name<3><STEAM_...>")
+        if rest.strip_prefix('.').is_some_and(|r| r.starts_with(word)) || rest.starts_with('<') {
             continue;
         }
-        // the name's own closing quote, then = or :, then words like "is" or "changed to"
         let quoted_name = line[..start].ends_with('"') && rest.starts_with('"');
         if quoted_name {
             rest = &rest[1..];
+        } else if rest.starts_with('"') {
+            continue; // the end of what someone said
         }
         // (in a plugin's source a name is followed by a comma: only a value in quotes is one)
         let code = quoted_name && rest.trim_start().starts_with(',') && !rest.trim_start()[1..].trim_start().starts_with('"');
+        // (name "sv_password") (value "abc")
+        if let Some(r) = rest.strip_prefix(')').and_then(|r| r.trim_start().strip_prefix("(value")) {
+            rest = r;
+        }
         let mut sep = false;
         loop {
             let t = rest.trim_start();
@@ -210,31 +224,101 @@ fn hide_named(line: &str) -> String {
             break;
         }
         let value = line.len() - rest.len();
-        // an everyday word ("wrong password, try again") needs a value that looks like one
-        let everyday = ["password", "passwords", "passwd", "token", "tokens", "secret", "secrets", "webhook", "webhooks", "fastdl"].iter().any(|w| name.eq_ignore_ascii_case(w));
-        let first = line[..start].trim_start_matches(['"', ' ', '\t']).is_empty();
-        if let Some(q) = rest.strip_prefix('"').map(|_| value).or_else(|| if everyday && !sep && !first { rest.find('"').map(|q| value + q) } else { None }) {
-            out.push_str(&line[at..q]);
+        if rest.starts_with('"') {
+            out.push_str(&line[at..value]);
             out.push_str(&format!("\"{HIDDEN}\""));
-            match line[q + 1..].find('"') {
+            match line[value + 1..].find('"') {
                 Some(e) => {
-                    at = q + 1 + e + 1;
+                    at = value + 1 + e + 1;
                     i = at;
                     continue;
                 }
-                None => return out,
+                None => return out, // never closed: the rest is the value
             }
         }
+        let first = line[..start].trim_start_matches(['"', ' ', '\t']).is_empty();
         let flag = ["true", "false", "null"].iter().any(|f| rest.strip_prefix(*f).is_some_and(|r| !r.starts_with(word)));
-        if flag || code || !rest.contains(|c: char| c.is_alphanumeric()) || rest.starts_with(')') || (everyday && !sep && !first) {
+        // ("password abc", the command, and nothing more; or a line that starts "password: abc")
+        let named = !plain || (first && (sep || (name == "password" && !rest.trim_end().contains(char::is_whitespace)))) || (quoted_name && sep);
+        if flag || code || !named || !rest.contains(|c: char| c.is_alphanumeric()) || rest.starts_with(')') {
             continue;
         }
         out.push_str(&line[at..value]);
         out.push_str(HIDDEN);
-        return out;
+        if first || sep {
+            return out; // all that follows
+        }
+        at = value + rest.find([' ', '\t', '"', ';']).unwrap_or(rest.len());
+        i = at;
     }
     out.push_str(&line[at..]);
     out
+}
+
+/// hide_passwords for a text of several lines, everything else as it was (line ends included).
+#[allow(dead_code)] // (ls-control doesn't use it)
+pub fn hide_lines(text: &str) -> String {
+    by_line(text, hide_passwords)
+}
+
+/// A program's source (a plugin an AI agent reads and may save back): only what's plainly a
+/// password goes, a setting given a value (`sv_password abc`, at the start of a line or a text in
+/// quotes, or after + - ; set seta amx_cvar rcon), a quoted name with its quoted value, or an `rcon`
+/// line. Code and comments stay as they are.
+#[allow(dead_code)]
+pub fn hide_in_text(text: &str) -> String {
+    by_line(text, |l| if gives_secret(l) { hide_passwords(l) } else { l.to_string() })
+}
+
+#[allow(dead_code)]
+fn by_line(text: &str, hide: impl Fn(&str) -> String) -> String {
+    let mut out = String::with_capacity(text.len());
+    for line in text.split_inclusive('\n') {
+        let body = line.trim_end_matches(['\r', '\n']);
+        out.push_str(&hide(body));
+        out.push_str(&line[body.len()..]);
+    }
+    out
+}
+
+/// Whether a line of source gives a password or key a value.
+#[allow(dead_code)]
+fn gives_secret(line: &str) -> bool {
+    let low = line.to_ascii_lowercase();
+    if low.find("rcon ").is_some_and(|i| low[i + 5..].trim_start().starts_with(|c: char| c.is_ascii_digit())) {
+        return true;
+    }
+    // "name" ... "value", side by side
+    if line.split('"').collect::<Vec<_>>().windows(3).any(|w| super::rules::secret_name(w[0]) && w[1].trim().chars().all(|c| ",:=".contains(c)) && !w[2].is_empty()) {
+        return true;
+    }
+    let word = |c: char| c.is_ascii_alphanumeric() || c == '_';
+    let mut i = 0;
+    while let Some(start) = line[i..].find(word).map(|s| i + s) {
+        let end = start + line[start..].find(|c: char| !word(c)).unwrap_or(line.len() - start);
+        i = end;
+        if !super::rules::secret_name(&line[start..end]) {
+            continue;
+        }
+        let before = &line[..start];
+        let mut after = &line[end..];
+        if before.ends_with('"') {
+            after = after.strip_prefix('"').unwrap_or(after);
+        }
+        // a value after it: not an operator (code), nor the next word of a sentence
+        let value = after.trim_start();
+        let first = value.split(|c: char| !word(c)).next().unwrap_or("");
+        let prose = ["is", "was", "are", "to", "for", "in", "on", "of", "not", "and", "or", "the", "must", "can", "has", "needs"].contains(&first.to_ascii_lowercase().as_str());
+        if !after.starts_with([' ', '\t']) || value.is_empty() || prose || value.starts_with(['=', ',', ';', ')', '(', '[', ']', '{', '}', '+', '*', '/', '<', '>', '|', '&', '?', ':', '%', '\\']) || value.starts_with("- ") {
+            continue;
+        }
+        let told = before.trim_end();
+        let last = low[..told.len()].rsplit(|c: char| !word(c)).next().unwrap_or("");
+        if told.is_empty() || told == "\"" || before.ends_with(['+', '-', '"']) || told.ends_with(';') || ["set", "seta", "amx_cvar", "rcon"].contains(&last) {
+            return true;
+        }
+    }
+    false
 }
 
 #[cfg(test)]
@@ -285,7 +369,9 @@ mod tests {
             "{\"password\":\"hunter2\"}",
             "password hunter2",
             "password: hunter2",
-            "the password for it is \"hunter2\"",
+            "the password is \"hunter2\"",
+            "L 12/07/2026 - 10:00:00: [admincmd.amxx] Cmd: \"Bob<1><STEAM_0:1:5><>\" set cvar (name \"sv_password\") (value \"hunter2\")",
+            "[AMXX] Cmd: \"Bob<1><STEAM_0:1:5><>\" set cvar (name \"sv_password\") (value \"hunter2",
             "adminpassword hunter2",
             "amx_sql_pass hunter2",
             "rcon 123 hunter2 status",
@@ -300,6 +386,15 @@ mod tests {
             assert!(out == line || out.contains("••••"), "{line} -> {out}");
             assert_eq!(hide_passwords(&out), out, "the same again");
         }
+        // who people are, where they play and what they say stay
+        for line in [
+            "#  2 \"secret_key\" 3 STEAM_0:1:5 0 05:00 30 0 1.2.3.4:27005", "# 1 \"sv_password x\" 4 STEAM_0:1:6 0", "SecretAgent : gg", "\"SecretAgent<3><STEAM_0:1:5><CT>\" say \"hi\"", "\"my_token<3><STEAM_0:1:5><CT>\" say \"hi\"",
+            "Map: zm_secret_lab (12 players)", "\"Bob<1><STEAM_0:1:5><CT>\" say \"the password is on our Discord\"", "\"Bob<1><STEAM_0:1:5><CT>\" say \"what's the sv_password\"", "Join password needed: see our Discord", "The secret token: ask Bob", "L 1: Started map \"de_secret\" (CRC 1)",
+        ] {
+            assert_eq!(hide_passwords(line), line);
+        }
+        let line = hide_passwords("[AMXX] Cmd: \"Bob<1><STEAM_0:1:5><>\" set cvar (name \"sv_password\") (value \"hunter2\")");
+        assert!(line.contains("STEAM_0:1:5") && line.contains("sv_password"), "{line}");
         for line in ["Wrong password, try again.", "Bad rcon_password.", "[ 3] GM FastDL 1.0 gm_fastdl.amxx running", "{\"hasPassword\":true,\"n\":1}", "mp_timelimit 20", "Rcon from 127.0.0.1:27005:", "", "\"", "İ rcon ", "sv_password"] {
             assert_eq!(hide_passwords(line), line);
         }
@@ -320,5 +415,129 @@ mod tests {
         assert_eq!(kick_line(5, ""), "kick #5");
         assert_eq!(announce_text(&["hi\";".into(), "all".into()]), "hi all");
     }
-}
 
+    /// What must go and what must stay, side by side: in anything an agent or a helper reads, and
+    /// (the third column) in a plugin's source.
+    #[test]
+    fn what_is_hidden_and_what_is_not() {
+        const X: &str = "Xq7hunter2";
+        // (the line, hidden in a plugin's source too)
+        let hidden: &[(&str, bool)] = &[
+            ("sv_password Xq7hunter2", true),
+            ("  sv_password \"Xq7hunter2\"", true),
+            ("\"sv_password\" \"Xq7hunter2\"", true),
+            ("\"SV_PASSWORD\" Xq7hunter2", true),
+            ("sv_password Xq7hunter2;", true),
+            ("sv_password Xq7hunter2,", true),
+            ("sv_password Xq7hunter2)", true),
+            ("sv_password \"Xq7hunter2\");", true),
+            ("sv_password (Xq7hunter2)", false),
+            ("+sv_password Xq7hunter2", true),
+            ("-sv_password Xq7hunter2", true),
+            ("hlds -game cstrike +rcon_password Xq7hunter2 +map de_dust2", true),
+            ("set sv_password Xq7hunter2;", true),
+            ("seta rcon_password \"Xq7hunter2\",", true),
+            ("SET SV_PASSWORD Xq7hunter2", true),
+            ("amx_cvar sv_password Xq7hunter2)", true),
+            ("amx_cvar \"rcon_password\" \"Xq7hunter2\"", true),
+            ("rcon sv_password Xq7hunter2", true),
+            ("rcon 12 \"Xq7hunter2\" status", true),
+            ("rcon 12 Xq7hunter2 status", true),
+            ("mp_timelimit 5; sv_password Xq7hunter2; say hi", true),
+            ("\tserver_cmd(\"sv_password Xq7hunter2\")", true),
+            ("\tset_cvar_string(\"sv_password\", \"Xq7hunter2\")", true),
+            ("\tregister_cvar(\"bb_sql_pass\", \"Xq7hunter2\")", true),
+            ("amx_sql_pass \"Xq7hunter2\"", true),
+            ("gm_discord_webhook https://discord.com/api/webhooks/1/Xq7hunter2", true),
+            ("my_api_key Xq7hunter2", true),
+            ("sv_password = Xq7hunter2", false),
+            ("sv_password is Xq7hunter2", false),
+            ("\"sv_password\" is \"Xq7hunter2\"", false),
+            ("sv_password                  : Xq7hunter2, sv", false),
+            ("Cvar \"sv_password\" changed to \"Xq7hunter2\"", false),
+            ("[AMXX] Cmd: \"Bob<1><STEAM_0:1:5><>\" set cvar (name \"sv_password\") (value \"Xq7hunter2\")", false),
+            ("{\"password\":\"Xq7hunter2\"}", false),
+            ("password: Xq7hunter2", false),
+            ("password Xq7hunter2", false),
+            ("the password is \"Xq7hunter2\"", false),
+        ];
+        for (line, source) in hidden {
+            for eol in ["", "\n", "\r\n"] {
+                let out = hide_lines(&format!("{line}{eol}"));
+                assert!(!out.contains(X) && out.contains(HIDDEN) && out.ends_with(eol), "{line} -> {out}");
+            }
+            if *source {
+                let out = hide_in_text(&format!("before\r\n{line}\r\nafter\n"));
+                assert!(!out.contains(X) && out.starts_with("before\r\n") && out.ends_with("\r\nafter\n"), "in source: {line} -> {out}");
+            }
+        }
+        // the rest of a line stays
+        assert_eq!(hide_lines("hlds +rcon_password Xq7hunter2 +map de_dust2"), format!("hlds +rcon_password {HIDDEN} +map de_dust2"));
+        let left = [
+            "",
+            "mp_timelimit 30;",
+            "sv_password",
+            "sv_gravity 800",
+            "hostname \"The Secret Server\"",
+            "#  2 \"secret_key\" 3 STEAM_0:1:5 0 05:00 30 0 1.2.3.4:27005",
+            "# 1 \"sv_password x\" 4 STEAM_0:1:6 0",
+            "\"SecretAgent<3><STEAM_0:1:5><CT>\" killed \"my_token<4><STEAM_0:1:6><TERRORIST>\" with \"ak47\"",
+            "SecretAgent : gg",
+            "SecretAgent",
+            "Password Pete",
+            "STEAM_0:1:12345",
+            "zm_secret_lab",
+            "de_secret",
+            "Map: zm_secret_lab (12 players)",
+            "L 12/07/2026 - 10:00:00: Started map \"de_secret\" (CRC 1)",
+            "The password is on our Discord!",
+            "Ask an admin for the password",
+            "Win 50 tokens tonight",
+            "Join password needed: see our Discord",
+            "The secret token: ask Bob",
+            "\"Bob<1><STEAM_0:1:5><CT>\" say \"the password is on our Discord\"",
+            "\"Bob<1><STEAM_0:1:5><CT>\" say \"what's the sv_password\"",
+            "Wrong password, try again.",
+            "Bad rcon_password.",
+            "[ 3] GM FastDL 1.0 gm_fastdl.amxx running",
+            "{\"hasPassword\":true,\"n\":1}",
+            "Rcon from 127.0.0.1:27005:",
+            "mysql_amxx_i386.so",
+            "Zoë Жук 猫: hi",
+        ];
+        for line in left {
+            assert_eq!(hide_lines(line), line);
+            assert_eq!(hide_in_text(line), line);
+            assert_eq!(hide_lines(&format!("{line}\r\n\r\n{line}\n")), format!("{line}\r\n\r\n{line}\n"));
+        }
+        // code and comments, which only a plugin's source has
+        for line in [
+            "new g_password[32], my_token;",
+            "\tg_secret_key = 5;",
+            "if (my_token == 5 && my_api_key > 2)",
+            "\tget_cvar_string(\"sv_password\", g_password, charsmax(g_password))",
+            "\tformat(cmd, 63, \"sv_password %s\", pass)",
+            "\tclient_print(id, print_chat, \"sv_password is set\")",
+            "// the sv_password setting is read here",
+            "public check_password(id, const pass[])",
+            "\tregister_cvar(\"bb_sql_pass\", \"\")",
+            "return my_token;",
+        ] {
+            assert_eq!(hide_in_text(line), line);
+        }
+        assert!(hidden.len() >= 30 && left.len() >= 30);
+    }
+
+    #[test]
+    fn plugin_source_is_left_as_it_is() {
+        let source = "#include <amxmodx>\r\nnew g_password[32], my_token;\r\n\tg_secret_key = 5;\n  my_token = read_key(id);\npublic check_password(id, const pass[])\n{\n\tget_cvar_string(\"sv_password\", g_password, charsmax(g_password))\n\tclient_print(id, print_chat, \"Wrong password: try again\")\n\tregister_cvar(\"bb_sql_pass\", \"\")\n\tif (equal(arg, \"sv_password\"))\n\t\treturn // rcon is off\n}\n\n";
+        assert_eq!(hide_in_text(source), source, "every line and line end");
+        for t in ["", "\n", "\r\n\r\n", "no end", "The password is on our Discord\nzm_secret_lab\n"] {
+            assert_eq!(hide_in_text(t), t);
+        }
+        // a real one still goes, and the rest of the text with it doesn't
+        let cfg = "hostname \"Friday\"\r\nsv_password \"hunter2\"\r\nrcon_password hunter2\r\namx_sql_pass \"hunter2\"\r\nmp_timelimit 30\r\nset_cvar(\"sv_password\", \"hunter2\")\r\nrcon 12 \"hunter2\" status\r\n";
+        let out = hide_in_text(cfg);
+        assert!(!out.contains("hunter2") && out.contains("hostname \"Friday\"\r\n") && out.contains("mp_timelimit 30\r\n") && out.matches("\r\n").count() == 7, "{out}");
+    }
+}
