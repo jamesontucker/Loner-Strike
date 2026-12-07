@@ -127,11 +127,15 @@ async fn install(State(st): State<Shared>, headers: HeaderMap, raw: Bytes) -> Re
         if install.dedicated && crate::servers::running_at(&install.hl) {
             return Err(crate::i18n::Msg::new("setupApi.stopServerFirstTry", "Stop the server first, then try again.").en().into());
         }
-        let plan = setup::plan_install(install, &list(&req["games"]), &list(&req["components"]), &res, req["repair"].as_bool() == Some(true))?;
-        // (setup is putting it right by hand: an unfinished update isn't put back over that)
-        if plan.install.dedicated {
-            crate::updateundo::forget(&plan.install.hl);
+        // an update of this server that didn't finish is settled first; one going now is waited for
+        if let Some(e) = crate::servers::load().into_iter().find(|e| install.dedicated && crate::steam::same_dir(&e.dir, &install.hl)) {
+            if updating(&e.id).is_some() {
+                return Err(crate::servers::UPDATING_BUSY.en());
+            }
+            settle(&e)?;
+            crate::updateswap::finish(&e.dir);
         }
+        let plan = setup::plan_install(install, &list(&req["games"]), &list(&req["components"]), &res, req["repair"].as_bool() == Some(true))?;
         let held = held_server(&plan, &res);
         let store = store_for(target, &plan.install.hl, &plan.games[0], plan.install.dedicated);
         match held {
@@ -336,51 +340,73 @@ mod tests {
         assert_eq!(code, StatusCode::BAD_REQUEST);
     }
 
-    /// One update's steps, as they happened: `held` never freed, `fails` part way
-    fn steps(running: bool, wanted: bool, held: bool, fails: bool) -> (Result<(), String>, Vec<&'static str>) {
+    /// One update's steps, as they happened. `wishes`: what's pressed while it goes in
+    fn steps(running: bool, wishes: &[bool], held: bool, fails: bool) -> (Result<(), String>, Vec<&'static str>) {
         let log = std::cell::RefCell::new(Vec::new());
+        let run = std::cell::Cell::new(running);
         let say = |w: &'static str| log.borrow_mut().push(w);
-        let ok = |w: &'static str| {
+        let ok = |w: &'static str| -> Result<(), String> {
             say(w);
             Ok(())
         };
         let r = super::update_steps(
             running,
-            &|| wanted,
+            &|| run.get(),
             &super::UpdateSteps {
+                note: &|| ok("note"),
                 stop: &|| ok("stop"),
                 free: &|| if held { Err("metamod.dll is in use".into()) } else { ok("free") },
-                keep: &|| ok("keep"),
-                put_in: &|| if fails { Err("couldn't write metamod.dll".into()) } else { ok("put in") },
-                done: &|| say("done"),
-                put_back: &|| ok("put back"),
+                put_in: &|| {
+                    wishes.iter().for_each(|w| run.set(*w));
+                    if fails { Err("couldn't change metamod.dll".into()) } else { ok("put in") }
+                },
                 start: &|| ok("start"),
+                done: &|| say("done"),
             },
         );
         (r, log.into_inner())
     }
 
-    /// All of an update goes in or none of it; a server that was running runs again either way,
-    /// one that was stopped stays stopped
+    /// A server that was running runs again after, whether its update went in or not; one that was
+    /// stopped stays stopped; and the last Start or Stop pressed meanwhile counts
     #[test]
-    fn an_update_goes_in_whole_or_not_at_all() {
-        let (r, did) = steps(true, true, false, false);
+    fn an_update_leaves_the_server_as_it_was_asked() {
+        let (r, did) = steps(true, &[], false, false);
         assert!(r.is_ok());
-        assert_eq!(did, ["stop", "free", "keep", "put in", "done", "start"]);
-        // a file that's never freed: nothing changed, and it's started again
-        let (r, did) = steps(true, true, true, false);
+        assert_eq!(did, ["note", "stop", "free", "put in", "start", "done"]);
+        // a file that's never freed, or one that couldn't be changed: started again
+        let (r, did) = steps(true, &[], true, false);
         assert!(r.unwrap_err().contains("metamod.dll"));
-        assert_eq!(did, ["stop", "start"]);
-        // one held part way through: put back, then started
-        let (r, did) = steps(true, true, false, true);
-        assert!(r.unwrap_err().contains("couldn't write metamod.dll"));
-        assert_eq!(did, ["stop", "free", "keep", "put back", "start"]);
-        // stopped to begin with: never started, whether it goes in or not
-        assert_eq!(steps(false, false, false, false).1, ["free", "keep", "put in", "done"]);
-        assert_eq!(steps(false, false, false, true).1, ["free", "keep", "put back"]);
-        assert!(steps(false, false, true, false).1.is_empty());
-        // (unless it would have been started meanwhile: a crash's restart that had to wait)
-        assert_eq!(steps(false, true, false, false).1.last(), Some(&"start"));
+        assert_eq!(did, ["note", "stop", "start", "done"]);
+        assert_eq!(steps(true, &[], false, true).1, ["note", "stop", "free", "start", "done"]);
+        // stopped to begin with
+        assert_eq!(steps(false, &[], false, false).1, ["note", "free", "put in", "done"]);
+        assert_eq!(steps(false, &[], false, true).1, ["note", "free", "done"]);
+        // Stop, Start, or both, while it goes in
+        assert!(!steps(true, &[false], false, false).1.contains(&"start"));
+        assert!(steps(false, &[true], false, false).1.contains(&"start"));
+        assert!(!steps(true, &[true, false], false, true).1.contains(&"start"));
+        assert!(steps(true, &[false, true], false, true).1.contains(&"start"));
+    }
+
+    /// Start and Stop do what they say until it's stopped for its update, then wait for it
+    #[test]
+    fn start_and_stop_wait_for_a_swap() {
+        let id = "wish-test-server";
+        super::updates(|u| {
+            u.now = Some((id.into(), true));
+            u.held = false;
+        });
+        assert!(!super::wish(id, false), "being prepared: it's stopped now");
+        super::updates(|u| u.held = true);
+        assert!(super::wish(id, false) && super::updating(id) == Some(false));
+        assert!(super::wish(id, true) && super::updating(id) == Some(true));
+        assert!(!super::wish("another", false));
+        super::updates(|u| {
+            u.now = None;
+            u.held = false;
+        });
+        assert!(!super::wish(id, true));
     }
 
     /// A server whose updates keep failing isn't stopped every hour: 6 hours, a day, then only
@@ -427,6 +453,12 @@ struct Updates {
     failed_at: std::collections::HashMap<String, std::time::Instant>,
     /// why each one's last try didn't work
     errors: std::collections::HashMap<String, String>,
+    /// the one going now is being stopped, swapped in or started again: Start and Stop wait for
+    /// that, and the last one pressed counts (now's flag)
+    held: bool,
+    wished: Option<bool>,
+    /// its files are going in this moment: saves wait
+    swapping: bool,
 }
 static UPDATES: Mutex<Option<Updates>> = Mutex::new(None);
 
@@ -444,55 +476,137 @@ pub fn update_error(id: &str) -> Option<String> {
     updates(|u| u.errors.get(id).cloned())
 }
 
-/// Something wants a server started while its updates go in (a crash's restart, the daily one):
-/// true, and it's started once they're in.
-pub fn start_when_updated(id: &str) -> bool {
-    updates(|u| match u.now.as_mut() {
-        Some((n, again)) if n == id => {
-            *again = true;
+/// Waits while a server's files are being swapped for its update's. False: still after `limit`.
+pub async fn swapped(limit: std::time::Duration) -> bool {
+    let until = std::time::Instant::now() + limit;
+    while updates(|u| u.swapping) {
+        if std::time::Instant::now() > until {
+            return false;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+    }
+    true
+}
+
+/// Start (`run`) or Stop pressed while a server is stopped for its update: true, and that's how it
+/// is after (the last one counts). False: it isn't, so do it now.
+pub fn wish(id: &str, run: bool) -> bool {
+    let held = updates(|u| match u.now.as_mut() {
+        Some((n, again)) if n == id && u.held => {
+            *again = run;
+            u.wished = Some(run);
             true
         }
         _ => false,
-    })
+    });
+    if held {
+        if let Some(e) = crate::servers::get(id).filter(|e| crate::updateswap::pending(&e.dir)) {
+            let _ = crate::updateswap::want(&e.dir, run);
+        }
+    }
+    held
+}
+
+/// One at a time settles an update that didn't finish
+static SETTLING: Mutex<()> = Mutex::new(());
+
+/// An update of this server that didn't finish (the app closed, the power went, a file was in
+/// use) is put back. Err: it can't be yet, so the server mustn't start.
+pub fn settle(e: &crate::servers::Entry) -> Result<(), String> {
+    if !crate::updateswap::pending(&e.dir) {
+        return Ok(());
+    }
+    let _l = SETTLING.lock().unwrap_or_else(|p| p.into_inner());
+    if updating(&e.id).is_some() {
+        return Ok(());
+    }
+    crate::updateswap::settle(&e.dir, || machine_put_back(e))?;
+    // (starting it is what's left: that's being done)
+    crate::updateswap::finish(&e.dir);
+    Ok(())
+}
+
+/// When the app opens, and every few minutes after (a machine that was away, a file that was in
+/// use): updates that didn't finish are settled, and a server that was running runs again.
+pub fn settle_at_open() {
+    std::thread::spawn(settle_all);
+}
+
+fn settle_all() {
+    for e in crate::servers::load().into_iter().filter(|e| e.ready) {
+        let _l = SETTLING.lock().unwrap_or_else(|p| p.into_inner());
+        if updating(&e.id).is_some() {
+            continue;
+        }
+        if !crate::updateswap::pending(&e.dir) {
+            crate::updateswap::clean(&e.dir);
+            continue;
+        }
+        let r = crate::updateswap::settle(&e.dir, || machine_put_back(&e)).and_then(|run| {
+            // (kept until it's started: the app could close again before)
+            if run == Some(true) {
+                crate::servers::start_after_update(&e.id)?;
+            }
+            crate::updateswap::finish(&e.dir);
+            Ok(())
+        });
+        if let Err(why) = r {
+            crate::diagnostics::log_error("server update", &format!("{}: {why}", e.name));
+            updates(|u| u.errors.insert(e.id.clone(), why));
+        }
+    }
+}
+
+/// A Linux server's files on its machine, as they were before its update there (remote.rs
+/// update_keep_sh)
+fn machine_put_back(e: &crate::servers::Entry) -> Result<(), String> {
+    let Some(r) = &e.remote else { return Ok(()) };
+    machine_run(r, &crate::remote::update_put_back_sh(&e.id))?;
+    // what was sent since counts as not sent
+    let sent = crate::updateswap::sent_record(&e.dir);
+    if sent.is_file() {
+        crate::setup::record::copy2(&sent, &e.dir.join(".uploaded.json")).map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
+fn machine_run(r: &crate::remote::RemoteInfo, cmd: &str) -> Result<(), String> {
+    match crate::remote::exec_quick_for(r, cmd, 300)? {
+        (0, _) => Ok(()),
+        (_, out) => Err(crate::i18n::Msg::new("servers.didntWorkMachine", "It didn't work on the machine ({{last}}).").arg("last", &out.trim().chars().take(160).collect::<String>()).en()),
+    }
 }
 
 /// What an update does to a server, apart from who does it (the tests do their own)
 struct UpdateSteps<'a> {
+    /// writes down that it begins, and whether the server was running
+    note: &'a dyn Fn() -> Result<(), String>,
     /// asks it to stop, and waits until it has
     stop: &'a dyn Fn() -> Result<(), String>,
     /// waits until its program has ended and nothing holds its files
     free: &'a dyn Fn() -> Result<(), String>,
-    /// keeps what the update changes
-    keep: &'a dyn Fn() -> Result<(), String>,
+    /// all of it goes in, or it's put back
     put_in: &'a dyn Fn() -> Result<(), String>,
-    /// it's in: what was kept goes
-    done: &'a dyn Fn(),
-    /// it isn't: what was kept is put back
-    put_back: &'a dyn Fn() -> Result<(), String>,
     start: &'a dyn Fn() -> Result<(), String>,
+    /// nothing's left to do: what was written down goes
+    done: &'a dyn Fn(),
 }
 
-/// An update: all of it goes in, or the server is as it was before (and says why). One that was
-/// running is started again either way; one that was stopped stays stopped, unless `wanted`
-/// (something wanted it started meanwhile).
+/// A prepared update goes in: all of it, or the server is as it was before (and says why). After
+/// that it runs if `wanted` says so: it was running, or the last Start or Stop pressed meanwhile.
 fn update_steps(running: bool, wanted: &dyn Fn() -> bool, s: &UpdateSteps) -> Result<(), String> {
-    let stopped = if running { (s.stop)() } else { Ok(()) };
-    let r = stopped.and_then(|_| (s.free)()).and_then(|_| (s.keep)()).and_then(|_| match (s.put_in)() {
-        Ok(()) => {
+    let r = (s.note)().and_then(|_| if running { (s.stop)() } else { Ok(()) }).and_then(|_| (s.free)()).and_then(|_| (s.put_in)());
+    let started = if wanted() { (s.start)() } else { Ok(()) };
+    match (started, r) {
+        (Ok(()), r) => {
             (s.done)();
-            Ok(())
+            r
         }
-        Err(why) => Err(match (s.put_back)() {
-            Ok(()) => crate::i18n::Msg::new("setupApi.updatePutBack", "The update didn't go in, so the server was put back as it was. {{reason}}").arg("reason", &why).en(),
-            Err(worse) => format!("{why} {worse}"),
-        }),
-    });
-    if !running && !wanted() {
-        return r;
-    }
-    match ((s.start)(), r) {
-        (Ok(()), r) => r,
-        (Err(e), Ok(())) => Err(e),
+        (Err(e), Ok(())) => {
+            (s.done)();
+            Err(e)
+        }
+        // (what was written down stays: it's settled before it can start)
         (Err(e), Err(why)) => Err(format!("{why} {e}")),
     }
 }
@@ -640,30 +754,96 @@ fn wait_job(job: &str) -> Result<(), String> {
     Err("The update was still going after 45 minutes.".into())
 }
 
-/// Puts a server's updates in, the server stopped: its parts again in its copy here (setup's
-/// own install, repair), and with a new bot brain the engine side too (on a Linux machine its
-/// machine update, which also sends the copy up; here, the engine files). A Linux server's
-/// copy goes up before it's started again.
-fn update_server(res: &Path, e: &crate::servers::Entry, outdated: &[String]) -> Result<(), String> {
-    let install = find_install(&e.dir.to_string_lossy())?;
+/// Prepares a server's updates in a copy of it (updateswap.rs): its parts again (setup's own
+/// install, repair), and with a new bot brain the engine files (a Linux server's are its machine's:
+/// machine_part). The server isn't touched, so it can be running.
+fn prepare(res: &Path, e: &crate::servers::Entry, outdated: &[String]) -> Result<Vec<crate::updateswap::Change>, String> {
+    let mut install = find_install(&e.dir.to_string_lossy())?;
+    set_phase("preparing", None);
+    let before = crate::updateswap::stage(&e.dir, &e.game)?;
+    install.hl = e.dir.join(crate::updateswap::STAGE);
+    let stage = install.hl.clone();
     let comps: Vec<String> = outdated.iter().filter(|c| *c != "core" && *c != "foundation").cloned().collect();
     let plan = setup::plan_install(install, &[e.game.clone()], &comps, res, true)?;
-    // a new bot brain: noted before the copy here changes, so if the engine side (the machine)
-    // doesn't follow, the plugins for it aren't sent there and the update is offered again
-    let store = store_for(crate::servers::game_for(&e.id, || None), &plan.install.hl, &plan.games[0], plan.install.dedicated);
-    let start = || setup::start_install(plan, res.to_path_buf(), Some(store));
-    let job = if outdated.iter().any(|c| c == "foundation") { crate::servers::hold_engine_update_for(e, start)? } else { start()? };
+    // (no map store: maps come after, in the server itself)
+    let job = setup::start_install(plan, res.to_path_buf(), None)?;
     set_phase("installing", Some(&job));
     wait_job(&job)?;
-    if outdated.iter().any(|c| c == "foundation") {
-        let job = crate::servers::update_files(e.clone(), Some(res.to_path_buf()))?;
-        set_phase(if e.remote.is_some() { "machine" } else { "engine" }, Some(&job));
+    if e.remote.is_none() && outdated.iter().any(|c| c == "foundation") {
+        let job = crate::servers::engine_job(e.clone(), stage)?;
+        set_phase("engine", Some(&job));
         wait_job(&job)?;
-    } else if e.remote.is_some() {
-        set_phase("uploading", None);
-        crate::servers::sync(e, false)?;
     }
+    crate::updateswap::changes(&e.dir, &before)
+}
+
+/// A prepared update goes in, the server stopped. An Err: it's as it was.
+fn put_in(res: &Path, e: &crate::servers::Entry, outdated: &[String], changes: &[crate::updateswap::Change]) -> Result<(), String> {
+    use crate::updateswap::{self, Why};
+    let brain = outdated.iter().any(|c| c == "foundation");
+    set_phase("installing", None);
+    let swap = || {
+        struct Swapping;
+        impl Drop for Swapping {
+            fn drop(&mut self) {
+                updates(|u| u.swapping = false);
+            }
+        }
+        updates(|u| u.swapping = true);
+        let _s = Swapping;
+        // (settings files it replaces are kept under Settings, Backups & defaults, as by any setup)
+        for c in changes.iter().filter(|c| c.path.contains("/configs/")) {
+            crate::safety::before("Setup", "Updated by Loner-Strike's setup", &e.dir.join(&c.path));
+        }
+        updateswap::swap(&e.dir, changes).map_err(|why| match why {
+            Why::Failed(why) => crate::i18n::Msg::new("setupApi.updatePutBack", "The update didn't go in, so the server was put back as it was. {{reason}}").arg("reason", &why).en(),
+            Why::Edited(file) => edited(&file),
+        })
+    };
+    if e.remote.is_none() {
+        swap()?;
+        crate::servers::engine_update_done(e);
+        return Ok(());
+    }
+    // a new bot brain: noted before the copy here changes, so if the machine doesn't follow, the
+    // plugins for it aren't sent there and the update is offered again
+    if brain { crate::servers::hold_engine_update_for(e, swap)? } else { swap()? }
+    machine_part(res, e, brain)
+}
+
+/// A Linux server's update on its machine: what it changes is kept there first, and put back when
+/// it doesn't work (or, if the app closes meanwhile, when it's opened again).
+fn machine_part(res: &Path, e: &crate::servers::Entry, brain: bool) -> Result<(), String> {
+    use crate::updateswap::{self, State};
+    let Some(r) = &e.remote else { return Ok(()) };
+    machine_run(r, &crate::remote::update_keep_sh(&e.id, &e.game))?;
+    let sent = e.dir.join(".uploaded.json");
+    if sent.is_file() {
+        crate::setup::record::copy2(&sent, &updateswap::sent_record(&e.dir)).map_err(|e| e.to_string())?;
+    }
+    updateswap::set_state(&e.dir, State::Machine)?;
+    let go = || {
+        if brain {
+            let job = crate::servers::update_files(e.clone(), Some(res.to_path_buf()))?;
+            set_phase("machine", Some(&job));
+            wait_job(&job)
+        } else {
+            set_phase("uploading", None);
+            crate::servers::sync(e, false).map(|_| ())
+        }
+    };
+    if let Err(why) = go() {
+        machine_put_back(e).map_err(|worse| format!("{why} {worse}"))?;
+        updateswap::set_state(&e.dir, State::Start)?;
+        return Err(crate::i18n::Msg::new("setupApi.updatePutBack", "The update didn't go in, so the server was put back as it was. {{reason}}").arg("reason", &why).en());
+    }
+    updateswap::set_state(&e.dir, State::Start)?;
+    let _ = machine_run(r, &crate::remote::update_done_sh(&e.id));
     Ok(())
+}
+
+fn edited(file: &str) -> String {
+    crate::i18n::Msg::new("setupApi.updateEdited", "{{file}} was changed while the update was being prepared, so it didn't go in and nothing else was changed. It's tried again by itself, or press Update now.").arg("file", &file).en()
 }
 
 /// The updater for one server, on its own thread: checks it can go ahead, stops it if it's
@@ -683,7 +863,8 @@ fn run_update(res: PathBuf, id: String, force: bool, asked: bool) -> bool {
             return false;
         }
         u.now = Some((id.clone(), was_running));
-        u.phase = if was_running { "stopping".into() } else { "preparing".into() };
+        u.phase = "preparing".into();
+        u.wished = None;
         u.job.clear();
         u.queued.retain(|(q, _)| *q != id);
         true
@@ -696,21 +877,16 @@ fn run_update(res: PathBuf, id: String, force: bool, asked: bool) -> bool {
         struct Done(PathBuf);
         impl Drop for Done {
             fn drop(&mut self) {
-                updates(|u| u.now = None);
+                updates(|u| {
+                    u.now = None;
+                    u.held = false;
+                    u.swapping = false;
+                });
                 drain_queue(&self.0);
             }
         }
         let _done = Done(res.clone());
-        // a start that was going before it was claimed is let finish (none begins after:
-        // start_when_updated), so whether it's running is known for sure
-        drop(crate::servers::STARTING.lock().unwrap_or_else(|p| p.into_inner()));
-        let was_running = is_up(&e);
-        updates(|u| {
-            if let Some(n) = u.now.as_mut() {
-                n.1 |= was_running;
-            }
-        });
-        // (past the checks: the server was stopped or its updates started going in)
+        // (past the checks: its updates were prepared, or it was stopped for them)
         let mut tried = false;
         // (someone joined since it was looked at: it waits until it's empty again)
         let mut waits = false;
@@ -725,20 +901,69 @@ fn run_update(res: PathBuf, id: String, force: bool, asked: bool) -> bool {
             if setup::current().state == "running" {
                 return Err("other setup was running".into());
             }
-            // (it can go ahead, before anything is stopped)
-            find_install(&e.dir.to_string_lossy())?;
-            if was_running && !force && people_on(&e) != Some(0) {
-                waits = true;
-                return Ok(());
+            // (one that didn't finish comes first: what it kept is the only good copy)
+            // (started again first if it was running, so this one finds it as it should be)
+            {
+                let _l = SETTLING.lock().unwrap_or_else(|p| p.into_inner());
+                if crate::updateswap::pending(&e.dir) {
+                    if crate::updateswap::settle(&e.dir, || machine_put_back(&e))? == Some(true) {
+                        crate::servers::start_after_update(&id)?;
+                    }
+                    crate::updateswap::finish(&e.dir);
+                }
             }
             tried = true;
-            let here = e.remote.is_none();
-            update_steps(
+            // (a copy that's prepared and doesn't go in goes)
+            struct Clean(PathBuf);
+            impl Drop for Clean {
+                fn drop(&mut self) {
+                    crate::updateswap::clean(&self.0);
+                }
+            }
+            let _clean = Clean(e.dir.clone());
+            let mut changes = prepare(&res, &e, &outdated)?;
+            // it's empty before it's stopped (looked at for ten minutes, then later again)
+            let empty = || force || !is_up(&e) || people_on(&e) == Some(0);
+            let until = std::time::Instant::now() + std::time::Duration::from_secs(600);
+            while !empty() {
+                if std::time::Instant::now() > until {
+                    waits = true;
+                    return Ok(());
+                }
+                set_phase("waiting", None);
+                std::thread::sleep(std::time::Duration::from_secs(5));
+            }
+            // (something it changes was changed meanwhile: prepared again from that, once)
+            if crate::updateswap::edited(&e.dir, &changes).is_some() {
+                changes = prepare(&res, &e, &outdated)?;
+                if let Some(f) = crate::updateswap::edited(&e.dir, &changes) {
+                    return Err(edited(&f));
+                }
+                if !empty() {
+                    waits = true;
+                    return Ok(());
+                }
+            }
+            // from here Start and Stop wait for it. A start that's going already is let finish
+            // (none begins after), so whether it's running is known for sure
+            updates(|u| u.held = true);
+            drop(crate::servers::STARTING.lock().unwrap_or_else(|p| p.into_inner()));
+            let was_running = is_up(&e);
+            updates(|u| {
+                let run = u.wished.unwrap_or(was_running);
+                if let Some(n) = u.now.as_mut() {
+                    n.1 = run;
+                }
+            });
+            let up = std::cell::Cell::new(false);
+            set_phase(if was_running { "stopping" } else { "installing" }, None);
+            let went = update_steps(
                 was_running,
                 &|| updating(&id) == Some(true),
                 &UpdateSteps {
+                    note: &|| crate::updateswap::begin(&e.dir, updating(&id) == Some(true)),
                     stop: &|| {
-                        crate::servers::stop(&id);
+                        crate::servers::stop_now(&id);
                         for _ in 0..60 {
                             if crate::servers::view(&e)["state"] != "running" {
                                 return Ok(());
@@ -747,22 +972,16 @@ fn run_update(res: PathBuf, id: String, force: bool, asked: bool) -> bool {
                         }
                         Err(crate::i18n::Msg::new("servers.updateStillRunning", "The server's program didn't end, so the update didn't go in and nothing was changed. Stop the server, then press Update now.").en())
                     },
-                    free: &|| {
-                        set_phase("preparing", None);
-                        crate::servers::wait_files_free(&e, std::time::Duration::from_secs(30))
-                    },
-                    keep: &|| if here { crate::updateundo::keep(&e.dir, &e.game) } else { Ok(()) },
-                    put_in: &|| update_server(&res, &e, &outdated),
-                    done: &|| crate::updateundo::forget(&e.dir),
-                    put_back: &|| if here { put_back(&e) } else { Ok(()) },
+                    free: &|| crate::servers::wait_files_free(&e, &changes, std::time::Duration::from_secs(30)),
+                    put_in: &|| put_in(&res, &e, &outdated, &changes),
                     start: &|| {
+                        up.set(true);
                         updates(|u| {
-                            if let Some(n) = u.now.as_mut() {
-                                n.1 = false;
-                            }
                             u.phase = "starting".into();
                             u.job.clear();
                         });
+                        // (whatever didn't go in is put back before it starts)
+                        crate::updateswap::settle(&e.dir, || machine_put_back(&e))?;
                         // (its port can take a moment to be free)
                         let mut r = crate::servers::start_after_update(&id);
                         for _ in 0..2 {
@@ -773,8 +992,36 @@ fn run_update(res: PathBuf, id: String, force: bool, asked: bool) -> bool {
                         }
                         r
                     },
+                    done: &|| {
+                        // (not while it isn't settled: the copy is the only good one)
+                        if crate::updateswap::settle(&e.dir, || machine_put_back(&e)).is_ok() {
+                            crate::updateswap::finish(&e.dir);
+                        }
+                    },
                 },
-            )?;
+            );
+            // Start or Stop pressed since it was decided: that one, until nothing new is (then they
+            // do what they say at once again)
+            loop {
+                let want = updates(|u| {
+                    let want = u.now.as_ref().is_some_and(|n| n.1);
+                    if want == up.get() {
+                        u.held = false;
+                    }
+                    want
+                });
+                if want == up.get() {
+                    break;
+                }
+                up.set(want);
+                if want {
+                    let _ = crate::updateswap::settle(&e.dir, || machine_put_back(&e)).and_then(|_| crate::servers::start_after_update(&id));
+                } else {
+                    crate::servers::stop_now(&id);
+                }
+            }
+            went?;
+            after_update(&res, &e, &outdated);
             // (still the same versions after a run that said it worked: counted as failed, so
             // it isn't tried every few minutes)
             if server_outdated(&res, &e) == outdated {
@@ -807,25 +1054,19 @@ fn run_update(res: PathBuf, id: String, force: bool, asked: bool) -> bool {
     true
 }
 
+/// What's left once a server's updates are in: the admins' list in users.ini as after any setup,
+/// and the maps its parts come with (while it plays on)
+fn after_update(res: &Path, e: &crate::servers::Entry, outdated: &[String]) {
+    crate::admins::sync_users_file(&e.dir.join(&e.game));
+    let Ok(install) = find_install(&e.dir.to_string_lossy()) else { return };
+    let store = store_for(crate::servers::game_for(&e.id, || None), &install.hl, &e.game, true);
+    setup::component_maps(&install, res, &e.game, outdated, store);
+}
+
 /// Whether a server is up: it says so, or (on this computer) its program runs without answering,
 /// as one hung, changing maps, or with another console password does
 fn is_up(e: &crate::servers::Entry) -> bool {
     crate::servers::view(e)["state"] == "running" || crate::servers::process_alive(e)
-}
-
-/// A server's files on this computer put back after an update that didn't go in. The update's
-/// setup has ended (one that's still going would write over them again).
-fn put_back(e: &crate::servers::Entry) -> Result<(), String> {
-    for _ in 0..60 {
-        if setup::current().state != "running" {
-            break;
-        }
-        std::thread::sleep(std::time::Duration::from_secs(1));
-    }
-    if setup::current().state == "running" {
-        return Err("The server's files are put back at its next start.".into());
-    }
-    crate::updateundo::put_back(&e.dir, &e.game)
 }
 
 /// The next server asked for, if nothing is updating and no setup is running. One that wasn't
@@ -901,6 +1142,7 @@ pub fn auto_update_loop(st: Shared) {
         std::thread::spawn(move || loop {
             std::thread::sleep(std::time::Duration::from_secs(5 * 60));
             let Ok(res) = resources(&st) else { continue };
+            settle_all();
             if setup::current().state == "running" || updates(|u| u.now.is_some()) {
                 continue;
             }

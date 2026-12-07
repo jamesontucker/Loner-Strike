@@ -1608,7 +1608,7 @@ pub fn hold_engine_update_for<T>(e: &Entry, start: impl FnOnce() -> Result<T, St
     r
 }
 
-fn engine_update_done(e: &Entry) {
+pub(crate) fn engine_update_done(e: &Entry) {
     let _ = std::fs::remove_file(engine_pending_path(e));
 }
 
@@ -2343,6 +2343,14 @@ pub fn update_files(e: Entry, res: Option<PathBuf>) -> Result<String, String> {
             })
         });
     }
+    let dir = e.dir.clone();
+    engine_job(e, dir)
+}
+
+/// Valve's files checked again and the server engine put in `dir`: the server's folder, or the
+/// copy its update is prepared in (updateswap.rs).
+pub(crate) fn engine_job(e: Entry, dir: PathBuf) -> Result<String, String> {
+    let g = e.game.clone();
     let base = e.dir.parent().ok_or_else(|| crate::i18n::Msg::new("servers.isntServerFolderLoner", "That isn't a server folder Loner-Strike can use.").en())?.join(".base");
     let steps = vec![
         setup::server_step(&g, "srv-steamcmd", "Getting SteamCMD", 0.5),
@@ -2356,11 +2364,14 @@ pub fn update_files(e: Entry, res: Option<PathBuf>) -> Result<String, String> {
         job.run(&format!("{g}/srv-download"), || download_hlds(job, &base, &g))?;
         // engine files only: never the game folders, which hold Loner-Strike's changes
         job.run(&format!("{g}/srv-copy"), || {
-            copy_tree(&base, &e.dir, true, &|rel: &Path| rel.components().count() == 1 && rel.extension().map(|x| x != "gam").unwrap_or(true)).map(|_| ())
+            copy_tree(&base, &dir, true, &|rel: &Path| rel.components().count() == 1 && rel.extension().map(|x| x != "gam").unwrap_or(true)).map(|_| ())
         })?;
         // Valve's engine files just came back: Loner-Strike's go over them again
-        job.run(&format!("{g}/srv-engine"), || install_engine(job, &e.dir, &g, e.own_copies))?;
-        engine_update_done(&e);
+        job.run(&format!("{g}/srv-engine"), || install_engine(job, &dir, &g, e.own_copies))?;
+        // (in a copy: once that's swapped in)
+        if dir == e.dir {
+            engine_update_done(&e);
+        }
         Ok(())
     })
 }
@@ -3069,7 +3080,7 @@ fn end_leftover(e: &Entry) {
 
 /// Whether this server's program is running on this computer, whether or not it answers: one
 /// the app started this session or an earlier one, or (a Mac, Linux) one started from its folder
-/// some other way. On Windows such a one shows in the files it holds (updateundo::in_use).
+/// some other way. On Windows such a one shows in the files it holds (updateswap::in_use).
 pub(crate) fn process_alive(e: &Entry) -> bool {
     if e.remote.is_some() {
         return false;
@@ -3103,20 +3114,20 @@ fn left_alive(e: &Entry) -> bool {
 
 /// Waits until a server's program has really ended and nothing holds its files (a stop, or the
 /// server's answers ending, comes before that). An Err: what's still in the way, after `limit`.
-pub(crate) fn wait_files_free(e: &Entry, limit: Duration) -> Result<(), String> {
+pub(crate) fn wait_files_free(e: &Entry, changes: &[crate::updateswap::Change], limit: Duration) -> Result<(), String> {
     if e.remote.is_some() {
         return Ok(());
     }
     let until = Instant::now() + limit;
     loop {
         let alive = process_alive(e);
-        let held = if alive { None } else { crate::updateundo::in_use(&e.dir, &e.game) };
+        let held = if alive { None } else { crate::updateswap::in_use(&e.dir, changes) };
         if !alive && held.is_none() {
             return Ok(());
         }
         if Instant::now() >= until {
             return Err(match held {
-                Some(file) => crate::i18n::Msg::new("servers.updateFileInUse", "{{file}} is in use by another program, so the update didn't go in and nothing was changed. Close what has it open (this server started some other way, or an antivirus scan), then press Update now.").arg("file", &file.display()).en(),
+                Some(file) => crate::i18n::Msg::new("servers.updateFileInUse", "{{file}} is in use by another program, so the update didn't go in and nothing was changed. Close what has it open (this server started some other way, or an antivirus scan), then press Update now.").arg("file", &file).en(),
                 None => crate::i18n::Msg::new("servers.updateStillRunning", "The server's program didn't end, so the update didn't go in and nothing was changed. Stop the server, then press Update now.").en(),
             });
         }
@@ -3192,8 +3203,8 @@ pub(crate) fn start_after_update(id: &str) -> Result<(), String> {
 }
 
 fn start_as(id: &str, by_update: bool) -> Result<(), String> {
-    // never under an update (a crash's restart, the daily one): it's started when that's done
-    let updating = || !by_update && crate::setup_api::start_when_updated(id);
+    // never while an update is swapped in: it's started when that's done
+    let updating = || !by_update && crate::setup_api::wish(id, true);
     let wait = || crate::i18n::Msg::new("servers.updatesAreGoingStarts2", "Its updates are going in. It starts again by itself when they're in.").en();
     if updating() {
         return Err(wait());
@@ -3204,6 +3215,10 @@ fn start_as(id: &str, by_update: bool) -> Result<(), String> {
     }
     if !e.ready {
         return Err(crate::i18n::Msg::new("servers.serverIsntFinishedSetting", "This server isn't finished setting up.").en().into());
+    }
+    // an update that didn't finish is settled first: never started half updated
+    if !by_update {
+        crate::setup_api::settle(&e)?;
     }
     check_own_copies(&e)?;
     look_at_own_reunion(&e, true);
@@ -3286,13 +3301,6 @@ fn start_as(id: &str, by_update: bool) -> Result<(), String> {
     }
     // one from before that doesn't answer (hung, or still shutting down) would hold the port
     end_leftover(&e);
-    // an update the app was closed in the middle of: the server as it was before it (a file that
-    // can't be put back doesn't keep the server down: the next start tries again)
-    if crate::updateundo::unfinished(&e.dir) && setup::current().state != "running" {
-        if let Err(why) = crate::updateundo::put_back(&e.dir, &e.game) {
-            crate::diagnostics::log_error("server update", &why);
-        }
-    }
     // the bots' newer navigation files from this computer's games
     crate::navs::copy_to_server(&e, None, true);
     // Half-Life's monster models as the players' games have them (hlmodels.rs)
@@ -3329,6 +3337,15 @@ fn start_as(id: &str, by_update: bool) -> Result<(), String> {
 
 /// Asks the server to quit (RCON), then ends it if it hasn't after a few seconds.
 pub fn stop(id: &str) {
+    // (being stopped for its update already: it stays stopped after)
+    if crate::setup_api::wish(id, false) {
+        return;
+    }
+    stop_now(id);
+}
+
+/// stop, by the updater
+pub(crate) fn stop_now(id: &str) {
     let e = get(id);
     if let Some(e) = e.as_ref().filter(|e| e.remote.is_some()) {
         clear_pending_restart(&e.id);
@@ -3403,7 +3420,7 @@ pub fn remove_local_all() -> (Vec<String>, Vec<String>) {
     let guard = sync_guard();
     let mut roots = std::collections::BTreeSet::new();
     for e in load().into_iter().filter(|e| e.remote.is_none()) {
-        stop(&e.id);
+        stop_now(&e.id);
         if let Some(root) = e.dir.parent() {
             roots.insert(root.to_path_buf());
         }
@@ -3468,7 +3485,7 @@ pub(crate) fn keeps_running(e: &Entry) -> bool {
 /// The app is closing: servers on this computer stop, except the ones set to keep running.
 pub fn stop_on_exit() {
     let ids: Vec<String> = with_runs(|r| r.procs.keys().cloned().collect());
-    let threads: Vec<_> = ids.into_iter().filter(|id| !get(id).is_some_and(|e| keeps_running(&e))).map(|id| std::thread::spawn(move || stop(&id))).collect();
+    let threads: Vec<_> = ids.into_iter().filter(|id| !get(id).is_some_and(|e| keeps_running(&e))).map(|id| std::thread::spawn(move || stop_now(&id))).collect();
     for t in threads {
         let _ = t.join();
     }
@@ -4460,6 +4477,9 @@ async fn api_modes(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> (StatusC
     answer(r)
 }
 
+/// What can't be done while a server's updates go in
+pub(crate) const UPDATING_BUSY: crate::i18n::Msg = crate::i18n::Msg::new("servers.updatingBusy", "This server's updates are going in. Try again in a moment.");
+
 async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(String, String)>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, phone: Option<axum::Extension<crate::server::OnPhone>>, body: Option<Json<Value>>) -> (StatusCode, Json<Value>) {
     if !from_panel(&headers) {
         return forbidden();
@@ -4471,14 +4491,18 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
     if matches!(action.as_str(), "delete" | "rebuild" | "retry") && crate::backup::restoring_server(&id) {
         return answer(Err(crate::backup::RESTORING_SERVER_BUSY.into()));
     }
+    // (nor one whose update is going in: it's on its files)
+    if matches!(action.as_str(), "delete" | "rebuild" | "retry" | "update") && crate::setup_api::updating(&id).is_some() {
+        return answer(Err(UPDATING_BUSY.en()));
+    }
     let st2 = st.clone();
     let on_computer = on.is_some();
     let r = tokio::task::spawn_blocking(move || -> Result<Value, String> {
         match action.as_str() {
             "start" => {
-                // (its files are being changed: it's started again when they're in if it was running)
-                if crate::setup_api::updating(&id).is_some() {
-                    return Err(crate::i18n::Msg::new("servers.updatesAreGoingStarts", "Its updates are going in. It starts again by itself if it was running; otherwise start it when they're in.").en().into());
+                // (its update is being swapped in: it's started when that's done)
+                if crate::setup_api::wish(&id, true) {
+                    return Ok(json!({"ok": true, "when_updated": true}));
                 }
                 start(&id)?;
                 // started in a mode picked beforehand: switched to it once it's up
@@ -4492,8 +4516,8 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
                 Ok(json!({"ok": true}))
             }
             "restart" => {
-                if crate::setup_api::updating(&id).is_some() {
-                    return Err(crate::i18n::Msg::new("servers.updatesAreGoingStarts2", "Its updates are going in. It starts again by itself when they're in.").en().into());
+                if crate::setup_api::wish(&id, true) {
+                    return Ok(json!({"ok": true, "when_updated": true}));
                 }
                 stop(&id);
                 start(&id).map(|_| json!({"ok": true}))
@@ -4503,6 +4527,7 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
             "apply-updates" => crate::setup_api::apply_updates(&st2, &id, body["force"].as_bool() == Some(true)),
             "update" => {
                 let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
+                crate::setup_api::settle(&e)?;
                 // (a Linux server's shared control program comes from the app's resources)
                 let res = e.remote.as_ref().map(|_| crate::setup_api::resources_for(&st2)).transpose()?;
                 update_files(e, res).map(|job| json!({"ok": true, "job": job}))

@@ -196,6 +196,12 @@ impl Record {
         if let Some(d) = full.parent() {
             std::fs::create_dir_all(d).map_err(|e| couldnt("write", &rel, e))?;
         }
+        // in the copy a server's update is prepared in, big files are the server's own (links):
+        // it gets a file of its own before anything is written to it
+        if full.is_file() && self.game.components().any(|c| c.as_os_str() == crate::updateswap::STAGE) {
+            let tmp = full.with_extension("lsown.tmp");
+            copy2(&full, &tmp).and_then(|_| crate::sys::rename_over(&tmp, &full)).map_err(|e| couldnt("write", &rel, e))?;
+        }
         Ok(full)
     }
 
@@ -347,7 +353,7 @@ impl Record {
 fn couldnt(what: &str, rel: &str, e: std::io::Error) -> String {
     // (Windows: in use by another program, usually the game itself)
     if matches!(e.raw_os_error(), Some(32 | 33 | 1224)) && cfg!(windows) {
-        return format!("Couldn't {what} {rel}: another program has it open. Close Counter-Strike (and any server using this folder), then click Retry.");
+        return format!("Couldn't {what} {rel}: another program has it open. Close Counter-Strike (and any server using this folder), then try again.");
     }
     format!("Couldn't {what} {rel} ({e}).")
 }

@@ -1765,6 +1765,32 @@ pub fn ensure_ham(r: &RemoteInfo, id: &str, game: &str) -> Result<bool, String> 
     Ok(true)
 }
 
+/// On a Linux server's machine, before its update there: what that changes (the server's programs,
+/// the game folder's own files, its dlls and addons; not its data, logs, bans or admins) in one
+/// archive, complete or not there at all.
+pub fn update_keep_sh(id: &str, game: &str) -> String {
+    let g = shell_quote(&format!("./{game}"));
+    let inner = format!(
+        "set -e -o pipefail; cd \"$HOME\"/{dir}; rm -f .ls-update.tar .ls-update.part; \
+         {{ find . -maxdepth 1 -type f ! -name '.*' ! -name '*.log' -print0; \
+         find {g} -maxdepth 1 -type f ! -name '*.log' ! -name '*.wad' ! -name banned.cfg ! -name listip.cfg ! -name lsrcon.cfg -print0; \
+         for d in {g}/dlls {g}/addons; do if [ -d \"$d\" ]; then find \"$d\" -type f ! -path '*/amxmodx/data/*' ! -path '*/amxmodx/logs/*' ! -path '*/amxmodx/configs/users.ini' -print0; fi; done; }} \
+         | tar --null -T - -cf .ls-update.part; sync .ls-update.part 2>/dev/null || true; mv -f .ls-update.part .ls-update.tar",
+        dir = shell_quote(&server_dir(id))
+    );
+    format!("bash -c {}", shell_quote(&inner))
+}
+
+/// ... put back (safe to do again: the archive stays)
+pub fn update_put_back_sh(id: &str) -> String {
+    format!("cd \"$HOME\"/{} && if [ -f .ls-update.tar ]; then tar xf .ls-update.tar; fi", shell_quote(&server_dir(id)))
+}
+
+/// ... or not needed any more
+pub fn update_done_sh(id: &str) -> String {
+    format!("cd \"$HOME\"/{} && rm -f .ls-update.tar .ls-update.part", shell_quote(&server_dir(id)))
+}
+
 /// The env assignments for SETUP_SH.
 /// One stage of SETUP_SH on its own, with the script's start (sudo, failing with a reason,
 /// apt): how the security check puts right one thing without the whole setup.
@@ -1890,6 +1916,40 @@ mod tests {
         let off = service_sh_for("x", "cstrike", &args, "", false);
         assert!(!off.contains("lsreunion"));
         assert_eq!(service_sh("x", "cstrike", &args, ""), off);
+    }
+
+    /// A machine's files kept before its update and put back after a failed one, run for real: what
+    /// the update changed is as it was, the server's own data and bans stay
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn a_machines_update_is_put_back() {
+        let home = std::env::temp_dir().join(format!("ls-machine-undo-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&home);
+        let d = home.join(server_dir("x"));
+        let put = |f: &str, t: &str| {
+            let p = d.join(f);
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(p, t).unwrap();
+        };
+        let text = |f: &str| std::fs::read_to_string(d.join(f)).unwrap();
+        let run = |sh: String| assert!(std::process::Command::new("bash").arg("-c").arg(sh).env("HOME", &home).status().unwrap().success());
+        let update = ["engine_i486.so", "cstrike/liblist.gam", "cstrike/dlls/cs.so", "cstrike/addons/a b/x.so", "cstrike/addons/amxmodx/plugins/gamemodes.amxx"];
+        let own = ["cstrike/banned.cfg", "cstrike/addons/amxmodx/data/gamemodes/stats.json", "cstrike/addons/amxmodx/configs/users.ini"];
+        for f in update.iter().chain(&own) {
+            put(f, "old");
+        }
+        run(update_keep_sh("x", "cstrike"));
+        for f in update.iter().chain(&own) {
+            put(f, "new");
+        }
+        // (twice: it can be cut off and done again)
+        run(update_put_back_sh("x"));
+        run(update_put_back_sh("x"));
+        assert!(update.iter().all(|f| text(f) == "old") && own.iter().all(|f| text(f) == "new"));
+        run(update_done_sh("x"));
+        assert!(!d.join(".ls-update.tar").exists());
+        run(update_put_back_sh("x"));
+        let _ = std::fs::remove_dir_all(&home);
     }
 
     /// lsctl's list (and the server it picks with no name) is the game servers only, not the

@@ -1025,8 +1025,8 @@
     "unknownVisibility": "Unknown visibility.",
     "updateFileInUse": "{{file}} is in use by another program, so the update didn't go in and nothing was changed. Close what has it open (this server started some other way, or an antivirus scan), then press Update now.",
     "updateStillRunning": "The server's program didn't end, so the update didn't go in and nothing was changed. Stop the server, then press Update now.",
-    "updatesAreGoingStarts": "Its updates are going in. It starts again by itself if it was running; otherwise start it when they're in.",
     "updatesAreGoingStarts2": "Its updates are going in. It starts again by itself when they're in.",
+    "updatingBusy": "This server's updates are going in. Try again in a moment.",
     "userNameHasCharacters": "That user name has characters it can't have."
   },
   "setup": {
@@ -1093,6 +1093,7 @@
     "somethingWentWrongTryAgain": "Something went wrong. Try again.",
     "stopServerFirstTry": "Stop the server first, then try again.",
     "thatGameFolderWasntFound": "That game folder wasn't found any more. Scan again.",
+    "updateEdited": "{{file}} was changed while the update was being prepared, so it didn't go in and nothing else was changed. It's tried again by itself, or press Update now.",
     "updatePutBack": "The update didn't go in, so the server was put back as it was. {{reason}}"
   },
   "sharing": {
@@ -2471,9 +2472,10 @@
       "shownUndrawn": "The game can't draw some of these letters: players see boxes, or the letters in the wrong order. English, accented, Greek, Cyrillic, Chinese, Japanese and Korean letters work."
     }
   },
-  "updateundo": {
-    "couldntKeep": "Couldn't keep a copy of the server's files before updating it ({{reason}}), so nothing was changed.",
-    "couldntPutBack": "Couldn't put {{file}} back as it was ({{reason}}). It's tried again when the server next starts."
+  "updateswap": {
+    "couldntChange": "Couldn't change {{file}} ({{reason}}). Close what has it open, then press Update now.",
+    "couldntPrepare": "Couldn't prepare the update ({{reason}}), so nothing was changed.",
+    "couldntPutBack": "An update of this server didn't finish, and {{file}} couldn't be put back as it was ({{reason}}). Close what has it open, then start the server."
   },
   "voice": {
     "appsCopyVoiceProgram": "The app's copy of the voice program doesn't match its checksum. Reinstalling the app should fix it.",

@@ -1,0 +1,685 @@
+//! A server's update in two parts, so it goes in whole or not at all:
+//!
+//! 1. Prepared in a copy of the server (.update-stage in its folder): setup and the engine's files
+//!    go in there, downloads and compiling included, while the server itself isn't touched and can
+//!    go on running. Whatever goes wrong there changes nothing.
+//! 2. Swapped in, with the server stopped: only the files the update changed, each written beside
+//!    the old one and renamed over it, which takes seconds.
+//!
+//! Why not change the server and roll back: while setup works for minutes in the server itself, it
+//! isn't known which changes are its own and which are the owner's. Here the update's files are
+//! known before the first one changes, with what each was and will be.
+//!
+//! The journal (.update/journal.json, written and flushed before what it says begins):
+//! - Stopping: nothing is changed yet.
+//! - Swap: `files` are going in, the old ones are in .update/old. Found later (the app closed, the
+//!   power went), they're put back: each one that's as the update left it. One someone changed
+//!   since is kept. Safe to do again, from any point.
+//! - Machine: a Linux server's machine is being updated (setup_api.rs).
+//! - Start: that's settled (the update's in, or put back); only its start is left.
+//! And .update/run: whether it's to run after (it was running, or the last Start or Stop pressed).
+
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
+use std::path::{Path, PathBuf};
+
+pub const STAGE: &str = ".update-stage";
+const WORK: &str = ".update";
+
+/// A file's content (its SHA-256), or None: it isn't there
+type Is = Option<String>;
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct Change {
+    pub path: String,
+    before: Is,
+    after: Is,
+}
+
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq)]
+#[serde(rename_all = "lowercase")]
+pub enum State {
+    Stopping,
+    Swap,
+    Machine,
+    Start,
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+struct Journal {
+    state: State,
+    files: Vec<Change>,
+}
+
+/// Why a swap didn't go in (nothing is changed, or it was put back)
+#[derive(Debug, PartialEq)]
+pub enum Why {
+    /// this file was changed since the update was prepared
+    Edited(String),
+    Failed(String),
+}
+
+// ---- the tests cut the power here -----------------------------------------------------
+
+#[cfg(test)]
+thread_local!(static CUT: std::cell::Cell<Option<usize>> = const { std::cell::Cell::new(None) });
+#[cfg(test)]
+const POWER_CUT: &str = "the power went";
+
+/// Before everything that changes something on disk (nothing outside the tests)
+fn tick() -> std::io::Result<()> {
+    #[cfg(test)]
+    {
+        let left = CUT.with(|c| c.get());
+        if let Some(n) = left {
+            if n == 0 {
+                return Err(std::io::Error::other(POWER_CUT));
+            }
+            CUT.with(|c| c.set(Some(n - 1)));
+        }
+    }
+    Ok(())
+}
+
+// ---- files ----------------------------------------------------------------------------
+
+fn hash(p: &Path) -> std::io::Result<Is> {
+    use sha2::Digest;
+    match std::fs::read(p) {
+        Ok(b) => Ok(Some(sha2::Sha256::digest(&b).iter().map(|b| format!("{b:02x}")).collect())),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(e) => Err(e),
+    }
+}
+
+/// Writes a file beside its place, flushed, then renames it over: there whole or not at all, after
+/// a power cut too.
+fn put_bytes(to: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    use std::io::Write;
+    tick()?;
+    if let Some(d) = to.parent() {
+        std::fs::create_dir_all(d)?;
+    }
+    let name = to.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+    let tmp = to.with_file_name(format!(".{name}.lsupdate.tmp"));
+    crate::sys::retry_in_use(|| {
+        let mut f = std::fs::File::create(&tmp)?;
+        f.write_all(bytes)?;
+        f.sync_all()?;
+        // (it keeps who may read and run it)
+        if let Ok(m) = std::fs::metadata(to) {
+            #[cfg(unix)]
+            std::fs::set_permissions(&tmp, m.permissions())?;
+            #[cfg(not(unix))]
+            let _ = m;
+        }
+        drop(f);
+        crate::sys::rename_over(&tmp, to)
+    })?;
+    // (the rename itself, on a Mac or Linux)
+    #[cfg(unix)]
+    if let Some(d) = to.parent() {
+        let _ = std::fs::File::open(d).and_then(|f| f.sync_all());
+    }
+    Ok(())
+}
+
+/// Copies a file (put_bytes), which has to be what it should be
+fn put(from: &Path, to: &Path, is: &str) -> std::io::Result<()> {
+    if hash(from)?.as_deref() != Some(is) {
+        return Err(std::io::Error::other(format!("{} isn't what it was", from.display())));
+    }
+    put_bytes(to, &std::fs::read(from)?)?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        // (a new program: as runnable as where it came from)
+        let x = std::fs::metadata(from)?.permissions().mode() & 0o111;
+        let m = std::fs::metadata(to)?.permissions().mode();
+        if x & !m != 0 {
+            std::fs::set_permissions(to, std::fs::Permissions::from_mode(m | x))?;
+        }
+    }
+    Ok(())
+}
+
+fn remove(p: &Path) -> std::io::Result<()> {
+    tick()?;
+    match crate::sys::retry_in_use(|| std::fs::remove_file(p)) {
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(e),
+        _ => Ok(()),
+    }
+}
+
+// ---- preparing --------------------------------------------------------------------------
+
+/// What's in the copy an update is prepared in: the game folder, the server's programs and
+/// engine files (and what setup reads beside them). Not logs or recordings.
+fn staged(rel: &str, game: &str) -> bool {
+    let low = rel.to_lowercase();
+    let parts: Vec<&str> = low.split('/').collect();
+    let name = parts.last().copied().unwrap_or_default();
+    if [".log", ".dem", ".tmp", ".pid", ".part"].iter().any(|x| name.ends_with(x)) {
+        return false;
+    }
+    match parts.as_slice() {
+        [_] => !name.starts_with('.'),
+        [".valve-engine", ..] | ["valve", "dlls", ..] | ["czero", "botchatter.db"] => true,
+        [g, rest @ ..] if *g == game => !(rest.first() == Some(&"logs") || rest.join("/").starts_with("addons/amxmodx/logs/")),
+        _ => false,
+    }
+}
+
+/// Maps, models and sounds: big, and only ever written through setup's record, which breaks the
+/// link first (Record::prepare). The rest is really copied.
+fn linked(rel: &str) -> bool {
+    let low = rel.to_lowercase();
+    low.contains("/addons/loner-strike/backup/") || [".bsp", ".wad", ".wav", ".mp3", ".mdl", ".spr", ".tga", ".bmp", ".nav"].iter().any(|x| low.ends_with(x))
+}
+
+/// What a file was when it went in the copy: its hash, or for a linked one its size and time
+fn mark(p: &Path, rel: &str) -> std::io::Result<String> {
+    if linked(rel) {
+        let m = std::fs::metadata(p)?;
+        let t = m.modified()?.duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0);
+        return Ok(format!("{} {t}", m.len()));
+    }
+    Ok(hash(p)?.unwrap_or_default())
+}
+
+/// The copy an update is prepared in (`rel` -> what it was, for `changes`)
+pub type Before = BTreeMap<String, String>;
+
+/// Makes the copy. Nothing of the server's is changed.
+pub fn stage(dir: &Path, game: &str) -> Result<Before, String> {
+    let to = dir.join(STAGE);
+    let _ = std::fs::remove_dir_all(&to);
+    let copy = || -> std::io::Result<Before> {
+        let mut before = Before::new();
+        for f in crate::archive::walk(dir) {
+            let Ok(rel) = f.strip_prefix(dir) else { continue };
+            let rel = rel.to_string_lossy().replace('\\', "/");
+            if !staged(&rel, game) {
+                continue;
+            }
+            let dst = to.join(&rel);
+            if let Some(d) = dst.parent() {
+                std::fs::create_dir_all(d)?;
+            }
+            // (the server may be running: a file it removes meanwhile isn't there any more)
+            let done = if linked(&rel) && std::fs::hard_link(&f, &dst).is_ok() { Ok(()) } else { crate::setup::record::copy2(&f, &dst) };
+            match done {
+                Ok(()) => {}
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
+                Err(e) => return Err(e),
+            }
+            before.insert(rel.clone(), mark(&dst, &rel)?);
+        }
+        Ok(before)
+    };
+    copy().map_err(|e| {
+        let _ = std::fs::remove_dir_all(&to);
+        crate::i18n::Msg::new("updateswap.couldntPrepare", "Couldn't prepare the update ({{reason}}), so nothing was changed.").arg("reason", &e).en()
+    })
+}
+
+/// What the prepared update changes
+pub fn changes(dir: &Path, before: &Before) -> Result<Vec<Change>, String> {
+    let root = dir.join(STAGE);
+    let find = || -> std::io::Result<Vec<Change>> {
+        let mut out = Vec::new();
+        let mut there = std::collections::BTreeSet::new();
+        for f in crate::archive::walk(&root) {
+            let Ok(rel) = f.strip_prefix(&root) else { continue };
+            let rel = rel.to_string_lossy().replace('\\', "/");
+            there.insert(rel.clone());
+            if rel.ends_with(".tmp") || before.get(&rel).is_some_and(|b| mark(&f, &rel).is_ok_and(|m| m == *b)) {
+                continue;
+            }
+            // (a linked one has no hash from before: it's what the server has)
+            let was = match before.get(&rel) {
+                Some(_) if linked(&rel) => hash(&dir.join(&rel))?,
+                b => b.cloned(),
+            };
+            let after = hash(&f)?;
+            if was != after {
+                out.push(Change { path: rel, before: was, after });
+            }
+        }
+        for (rel, b) in before.iter().filter(|(rel, _)| !there.contains(*rel)) {
+            let was = if linked(rel) { hash(&dir.join(rel))? } else { Some(b.clone()) };
+            out.push(Change { path: rel.clone(), before: was, after: None });
+        }
+        Ok(out)
+    };
+    find().map_err(|e| crate::i18n::Msg::new("updateswap.couldntPrepare", "Couldn't prepare the update ({{reason}}), so nothing was changed.").arg("reason", &e).en())
+}
+
+/// What the server, the app and its owner write as they go on (settings, people, which plugins a
+/// mode loads): what's there stays when it changed since; anything else that did, and the update
+/// is prepared again from it.
+fn theirs(path: &str) -> bool {
+    let p = path.to_lowercase();
+    p.contains("/addons/amxmodx/data/") || ["/addons/amxmodx/configs/users.ini", "/addons/amxmodx/configs/plugins-gamemode.ini", "/addons/amxmodx/configs/plugins-gmaddons.ini", "/banned.cfg", "/listip.cfg", "/lsrcon.cfg", "/loner_start.cfg"].iter().any(|f| p.ends_with(f))
+}
+
+/// The changes to make now, or the first file changed since the update was prepared
+fn still(dir: &Path, changes: &[Change]) -> Result<Vec<Change>, Why> {
+    let mut out = Vec::new();
+    for c in changes {
+        let is = hash(&dir.join(&c.path)).map_err(|e| Why::Failed(in_the_way(&c.path, &e)))?;
+        if is == c.after || (is != c.before && theirs(&c.path)) {
+            continue;
+        }
+        if is != c.before {
+            return Err(Why::Edited(c.path.clone()));
+        }
+        out.push(c.clone());
+    }
+    Ok(out)
+}
+
+/// Whether one of the files was changed since the update was prepared (before the server is
+/// stopped for it)
+pub fn edited(dir: &Path, changes: &[Change]) -> Option<String> {
+    match still(dir, changes) {
+        Err(Why::Edited(f)) => Some(f),
+        _ => None,
+    }
+}
+
+fn in_the_way(file: &str, e: &std::io::Error) -> String {
+    crate::i18n::Msg::new("updateswap.couldntChange", "Couldn't change {{file}} ({{reason}}). Close what has it open, then press Update now.").arg("file", &file).arg("reason", e).en()
+}
+
+/// The first of the update's files another program holds (Windows doesn't let it be replaced)
+pub fn in_use(dir: &Path, changes: &[Change]) -> Option<String> {
+    changes.iter().find(|c| crate::sys::locked(&dir.join(&c.path))).map(|c| c.path.clone())
+}
+
+// ---- the journal --------------------------------------------------------------------------
+
+fn journal(dir: &Path) -> PathBuf {
+    dir.join(WORK).join("journal.json")
+}
+
+fn read(dir: &Path) -> Result<Option<Journal>, String> {
+    match std::fs::read(journal(dir)) {
+        Ok(b) => serde_json::from_slice(&b).map(Some).map_err(|e| e.to_string()),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(e) => Err(e.to_string()),
+    }
+}
+
+fn write(dir: &Path, j: &Journal) -> std::io::Result<()> {
+    put_bytes(&journal(dir), serde_json::to_string(j).unwrap_or_default().as_bytes())
+}
+
+/// Whether an update isn't settled yet (or only its start is left)
+pub fn pending(dir: &Path) -> bool {
+    journal(dir).is_file()
+}
+
+/// An update's about to stop the server: whether it's to run after. Never over one that isn't
+/// settled.
+pub fn begin(dir: &Path, run: bool) -> Result<(), String> {
+    if pending(dir) {
+        return Err("An earlier update of this server isn't settled yet.".into());
+    }
+    let w = || -> std::io::Result<()> {
+        tick()?;
+        let _ = std::fs::remove_dir_all(dir.join(WORK));
+        want(dir, run)?;
+        write(dir, &Journal { state: State::Stopping, files: vec![] })
+    };
+    w().map_err(|e| crate::i18n::Msg::new("updateswap.couldntPrepare", "Couldn't prepare the update ({{reason}}), so nothing was changed.").arg("reason", &e).en())
+}
+
+/// The last Start or Stop pressed
+pub fn want(dir: &Path, run: bool) -> std::io::Result<()> {
+    put_bytes(&dir.join(WORK).join("run"), if run { b"1" } else { b"0" })
+}
+
+fn wanted(dir: &Path) -> bool {
+    std::fs::read(dir.join(WORK).join("run")).is_ok_and(|b| b.starts_with(b"1"))
+}
+
+pub fn set_state(dir: &Path, state: State) -> Result<(), String> {
+    let files = read(dir)?.map(|j| j.files).unwrap_or_default();
+    write(dir, &Journal { state, files }).map_err(|e| e.to_string())
+}
+
+/// Where a Linux server's record of what was sent to its machine is kept meanwhile
+pub fn sent_record(dir: &Path) -> PathBuf {
+    dir.join(WORK).join("uploaded.json")
+}
+
+/// The prepared files go in. An Err: the server is as it was (or, if a file couldn't be put back,
+/// `settle` does it later: it isn't started before).
+pub fn swap(dir: &Path, changes: &[Change]) -> Result<(), Why> {
+    let files = still(dir, changes)?;
+    let old = dir.join(WORK).join("old");
+    for c in &files {
+        if let Some(is) = &c.before {
+            put(&dir.join(&c.path), &old.join(&c.path), is).map_err(|e| Why::Failed(in_the_way(&c.path, &e)))?;
+        }
+    }
+    write(dir, &Journal { state: State::Swap, files: files.clone() }).map_err(|e| Why::Failed(in_the_way(WORK, &e)))?;
+    for c in &files {
+        let to = dir.join(&c.path);
+        let r = match &c.after {
+            Some(is) => put(&dir.join(STAGE).join(&c.path), &to, is),
+            None => remove(&to),
+        };
+        if let Err(e) = r {
+            let why = in_the_way(&c.path, &e);
+            return Err(Why::Failed(match put_back(dir, &files) {
+                Ok(()) => why,
+                Err(worse) => format!("{why} {worse}"),
+            }));
+        }
+    }
+    set_state(dir, State::Start).map_err(Why::Failed)
+}
+
+/// The files of a swap as they were: each one that's as the update left it.
+fn put_back(dir: &Path, files: &[Change]) -> Result<(), String> {
+    let old = dir.join(WORK).join("old");
+    let mut failed = None;
+    for c in files.iter().rev() {
+        let to = dir.join(&c.path);
+        let r = hash(&to).and_then(|is| {
+            if is != c.after {
+                // as it was already, or someone changed it since: kept
+                return Ok(());
+            }
+            match &c.before {
+                Some(b) => put(&old.join(&c.path), &to, b),
+                None => remove(&to),
+            }
+        });
+        if let Err(e) = r {
+            failed.get_or_insert(crate::i18n::Msg::new("updateswap.couldntPutBack", "An update of this server didn't finish, and {{file}} couldn't be put back as it was ({{reason}}). Close what has it open, then start the server.").arg("file", &c.path).arg("reason", &e).en());
+        }
+    }
+    match failed {
+        Some(why) => Err(why),
+        None => set_state(dir, State::Start),
+    }
+}
+
+/// An update that didn't finish is settled: what it changed is put back. Some: whether the server
+/// is to run (then `finish`); None: there's none. An Err: not yet (the server mustn't start).
+/// A machine's part is the caller's (`machine`).
+pub fn settle(dir: &Path, machine: impl FnOnce() -> Result<(), String>) -> Result<Option<bool>, String> {
+    let Some(j) = read(dir)? else { return Ok(None) };
+    match j.state {
+        State::Stopping => set_state(dir, State::Start)?,
+        State::Swap => put_back(dir, &j.files)?,
+        State::Machine => {
+            machine()?;
+            set_state(dir, State::Start)?;
+        }
+        State::Start => {}
+    }
+    Ok(Some(wanted(dir)))
+}
+
+/// A copy an update was being prepared in goes (it didn't get further, or the app closed). Nothing
+/// while one isn't settled.
+pub fn clean(dir: &Path) {
+    if !pending(dir) {
+        for d in [STAGE, WORK] {
+            let _ = std::fs::remove_dir_all(dir.join(d));
+        }
+    }
+}
+
+/// All done: the journal goes first (what's kept is only of use with it).
+pub fn finish(dir: &Path) {
+    if remove(&journal(dir)).is_ok() {
+        clean(dir);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const OLD: &[(&str, &str)] = &[
+        ("hlds.exe", "engine"), ("swds.dll", "old engine"), ("cstrike/addons/metamod/dlls/metamod.dll", "old"), ("cstrike/dlls/mp.dll", "old"), ("cstrike/addons/amxmodx/configs/gone.cfg", "old"),
+        ("cstrike/addons/loner-strike/record.json", "{\"old\":1}"), ("cstrike/addons/amxmodx/configs/weapons.ini", "old"), ("cstrike/motd.txt", "old"), ("cstrike/models/x.mdl", "old model"),
+        ("cstrike/addons/amxmodx/data/gamemodes/global.cfg", "old"),
+    ];
+    const NEW: &[(&str, &str)] = &[
+        ("hlds.exe", "engine"), ("swds.dll", "new engine"), ("cstrike/addons/metamod/dlls/metamod.dll", "new"), ("cstrike/dlls/mp.dll", "new"), ("cstrike/addons/amxmodx/plugins/added.amxx", "new"),
+        ("cstrike/addons/loner-strike/record.json", "{\"new\":1}"), ("cstrike/addons/amxmodx/configs/weapons.ini", "old"), ("cstrike/motd.txt", "new"), ("cstrike/models/x.mdl", "new model"),
+        ("cstrike/addons/amxmodx/data/gamemodes/global.cfg", "old"),
+    ];
+
+    fn put_text(d: &Path, f: &str, t: &str) {
+        let p = d.join(f);
+        std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+        // (a new file, as an editor saves one: never through a link)
+        let _ = std::fs::remove_file(&p);
+        std::fs::write(p, t).unwrap();
+    }
+
+    fn text(d: &Path, f: &str) -> Option<String> {
+        std::fs::read_to_string(d.join(f)).ok()
+    }
+
+    /// The server as OLD or NEW has it, every file of both
+    fn is(d: &Path, want: &[(&str, &str)]) -> bool {
+        let all: std::collections::BTreeSet<&str> = OLD.iter().chain(NEW).map(|(f, _)| *f).collect();
+        all.into_iter().all(|f| text(d, f).as_deref() == want.iter().find(|(x, _)| *x == f).map(|(_, t)| *t))
+    }
+
+    fn server(name: &str) -> PathBuf {
+        let d = std::env::temp_dir().join(format!("ls-swap-{name}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        for (f, t) in OLD {
+            put_text(&d, f, t);
+        }
+        d
+    }
+
+    /// Prepares NEW in the copy, as setup would
+    fn prepare(d: &Path) -> Vec<Change> {
+        let before = stage(d, "cstrike").unwrap();
+        let s = d.join(STAGE);
+        for (f, _) in OLD.iter().filter(|(f, _)| !NEW.iter().any(|(n, _)| n == f)) {
+            std::fs::remove_file(s.join(f)).unwrap();
+        }
+        for (f, t) in NEW {
+            put_text(&s, f, t);
+        }
+        assert!(is(d, OLD), "the server itself isn't touched");
+        changes(d, &before).unwrap()
+    }
+
+    fn cut(n: Option<usize>) {
+        CUT.with(|c| c.set(n));
+    }
+
+    fn no_machine() -> Result<(), String> {
+        Ok(())
+    }
+
+    #[test]
+    fn an_update_goes_in() {
+        let d = server("in");
+        let c = prepare(&d);
+        let mut paths: Vec<&str> = c.iter().map(|c| c.path.as_str()).collect();
+        paths.sort();
+        assert_eq!(paths, ["cstrike/addons/amxmodx/configs/gone.cfg", "cstrike/addons/amxmodx/plugins/added.amxx", "cstrike/addons/loner-strike/record.json", "cstrike/addons/metamod/dlls/metamod.dll", "cstrike/dlls/mp.dll", "cstrike/models/x.mdl", "cstrike/motd.txt", "swds.dll"]);
+        begin(&d, true).unwrap();
+        assert!(begin(&d, true).is_err(), "never over one that isn't settled");
+        swap(&d, &c).unwrap();
+        assert!(is(&d, NEW));
+        assert_eq!(settle(&d, no_machine), Ok(Some(true)), "in: only its start is left");
+        assert!(is(&d, NEW));
+        finish(&d);
+        assert_eq!(settle(&d, no_machine), Ok(None));
+        assert!(is(&d, NEW) && !d.join(STAGE).exists() && !d.join(WORK).exists());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// The power goes before every single thing an update does, and again during putting it back:
+    /// the server is always whole (the old one or the new one) once that's settled, and it's known
+    /// whether it was running
+    #[test]
+    fn a_power_cut_at_any_point() {
+        let d = server("cut");
+        let (mut n, mut back, mut went_in) = (0, 0, 0);
+        loop {
+            let c = prepare(&d);
+            cut(Some(n));
+            let done = begin(&d, true).is_ok() && swap(&d, &c).is_ok();
+            let all = CUT.with(|c| c.get()) != Some(0);
+            cut(None);
+            let begun = pending(&d);
+            // putting it back is cut off too, at every point
+            for m in 0.. {
+                cut(Some(m));
+                let r = settle(&d, no_machine);
+                cut(None);
+                if r.is_ok() {
+                    break;
+                }
+                assert!(m < 100);
+            }
+            let run = settle(&d, no_machine).unwrap();
+            assert_eq!(run, begun.then_some(true), "cut at {n}: whether it was running");
+            assert_eq!(settle(&d, no_machine).unwrap(), run, "safe to do again");
+            if is(&d, NEW) {
+                went_in += 1;
+            } else {
+                assert!(is(&d, OLD), "cut at {n}: half updated");
+                back += 1;
+            }
+            finish(&d);
+            if done && all {
+                break;
+            }
+            for (f, _) in NEW {
+                let _ = std::fs::remove_file(d.join(f));
+            }
+            for (f, t) in OLD {
+                put_text(&d, f, t);
+            }
+            n += 1;
+            assert!(n < 200);
+        }
+        assert!(back > 10 && went_in > 0, "{back} put back, {went_in} in");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// The only good copy outlives a second update: one that isn't settled stops it
+    #[test]
+    fn a_second_update_never_loses_the_good_copy() {
+        let d = server("second");
+        let c = prepare(&d);
+        begin(&d, true).unwrap();
+        cut(Some(13));
+        assert!(swap(&d, &c).is_err());
+        cut(None);
+        assert!(!is(&d, OLD) && !is(&d, NEW), "cut off in the middle");
+        assert!(begin(&d, false).is_err());
+        assert!(!is(&d, OLD));
+        assert_eq!(settle(&d, no_machine), Ok(Some(true)));
+        assert!(is(&d, OLD));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// What people changed meanwhile is kept, whether the update goes in or is put back
+    #[test]
+    fn edits_meanwhile_are_kept() {
+        let d = server("edits");
+        // while it's prepared: one the update doesn't change, and settings
+        let c = prepare(&d);
+        put_text(&d, "cstrike/addons/amxmodx/configs/weapons.ini", "mine");
+        put_text(&d, "cstrike/addons/amxmodx/data/gamemodes/global.cfg", "mine");
+        assert_eq!(edited(&d, &c), None);
+        // one the update does change: it's prepared again from it
+        put_text(&d, "cstrike/motd.txt", "mine");
+        assert_eq!(edited(&d, &c).as_deref(), Some("cstrike/motd.txt"));
+        begin(&d, true).unwrap();
+        assert_eq!(swap(&d, &c), Err(Why::Edited("cstrike/motd.txt".into())));
+        assert_eq!(text(&d, "swds.dll").as_deref(), Some("old engine"), "nothing changed");
+        settle(&d, no_machine).unwrap();
+        finish(&d);
+        put_text(&d, "cstrike/motd.txt", "old");
+        // cut off in the middle, then edited, then put back: the edits stay
+        put_text(&d, "cstrike/addons/amxmodx/configs/weapons.ini", "old");
+        put_text(&d, "cstrike/addons/amxmodx/data/gamemodes/global.cfg", "old");
+        let c = prepare(&d);
+        begin(&d, true).unwrap();
+        // (every old file kept, the journal, then all but the last one in)
+        cut(Some(c.len() - 1 + 1 + c.len() - 1));
+        assert!(swap(&d, &c).is_err());
+        cut(None);
+        for f in ["cstrike/addons/amxmodx/configs/weapons.ini", "cstrike/motd.txt"] {
+            put_text(&d, f, "mine");
+        }
+        settle(&d, no_machine).unwrap();
+        for f in ["cstrike/addons/amxmodx/configs/weapons.ini", "cstrike/motd.txt"] {
+            assert_eq!(text(&d, f).as_deref(), Some("mine"), "{f}");
+        }
+        for f in ["swds.dll", "cstrike/addons/metamod/dlls/metamod.dll", "cstrike/addons/loner-strike/record.json"] {
+            assert_eq!(text(&d, f).as_deref(), OLD.iter().find(|(x, _)| *x == f).map(|(_, t)| *t), "{f}");
+        }
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// The last Start or Stop is the one that counts, after a restart of the app too
+    #[test]
+    fn the_last_wish_is_kept() {
+        let d = server("wish");
+        begin(&d, true).unwrap();
+        want(&d, false).unwrap();
+        assert_eq!(settle(&d, no_machine), Ok(Some(false)));
+        want(&d, true).unwrap();
+        assert_eq!(settle(&d, no_machine), Ok(Some(true)));
+        finish(&d);
+        // a Linux server's machine that can't be reached yet: not settled, tried again
+        begin(&d, true).unwrap();
+        set_state(&d, State::Machine).unwrap();
+        assert!(settle(&d, || Err("away".into())).is_err() && pending(&d));
+        assert_eq!(settle(&d, no_machine), Ok(Some(true)));
+        assert_eq!(settle(&d, || panic!("only once")), Ok(Some(true)));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// A library another program holds: found before anything changes, waited for when it's let
+    /// go in time, else everything is put back
+    #[cfg(windows)]
+    #[test]
+    fn a_held_library() {
+        use std::os::windows::fs::OpenOptionsExt;
+        let d = server("held");
+        let c = prepare(&d);
+        let dll = d.join("cstrike/dlls/mp.dll");
+        let hold = || std::fs::OpenOptions::new().read(true).share_mode(1).open(&dll).unwrap();
+        assert_eq!(in_use(&d, &c), None);
+        let held = hold();
+        assert_eq!(in_use(&d, &c).as_deref(), Some("cstrike/dlls/mp.dll"));
+        begin(&d, true).unwrap();
+        assert!(matches!(swap(&d, &c), Err(Why::Failed(why)) if why.contains("mp.dll")));
+        drop(held);
+        assert!(is(&d, OLD));
+        assert_eq!(settle(&d, no_machine), Ok(Some(true)));
+        finish(&d);
+        let c = prepare(&d);
+        begin(&d, true).unwrap();
+        let held = hold();
+        let t = std::thread::spawn(move || {
+            std::thread::sleep(std::time::Duration::from_millis(800));
+            drop(held);
+        });
+        swap(&d, &c).unwrap();
+        t.join().unwrap();
+        assert!(is(&d, NEW));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+}

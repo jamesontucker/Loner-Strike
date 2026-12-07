@@ -707,6 +707,28 @@ fn core_version(res: &Path, failed: &[String]) -> Value {
     }
 }
 
+/// The maps some of a server's parts come with, once those are in (setup prepared them in a copy,
+/// without its maps). A map that can't be had is only missing.
+pub fn component_maps(install: &Install, res: &Path, game: &str, parts: &[String], store: Arc<MapStore>) {
+    struct Silent;
+    impl Progress for Silent {
+        fn detail(&self, _: &str) {}
+        fn fraction(&self, _: f64) {}
+        fn note(&self, _: &str) {}
+    }
+    let Ok(catalog) = components::load_catalog(res) else { return };
+    let Ok(mut rec) = open_record(install, game) else { return };
+    let ctx = Ctx { install, res, progress: &Silent, store: Some(store) };
+    let mut any = false;
+    for c in catalog.iter().filter(|c| c["id"].as_str().is_some_and(|id| parts.iter().any(|p| p == id)) && c["maps"].is_array()) {
+        components::maps(&mut rec, &ctx, c, 0.0, 1.0);
+        any = true;
+    }
+    if any {
+        let _ = rec.save();
+    }
+}
+
 /// Runs an install plan on this thread, reporting to job.
 pub fn run_install(job: &Job, plan: &InstallPlan, res: &Path, store: Option<Arc<MapStore>>) {
     let ctx = Ctx { install: &plan.install, res, progress: job, store };

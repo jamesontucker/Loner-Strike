@@ -54,10 +54,10 @@ pub fn is_ours(pid: u32, noted_start: Option<u64>, exe: &Path, also: Option<&str
     check(pid, noted_start, exe, also, false)
 }
 
-/// Whether a program run by its full path is in `ps -axo command=` output
+/// Whether a program run by its full path (which can have spaces), with options or none, is in `ps -axo command=` output
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 pub fn runs(ps: &str, exe: &str) -> bool {
-    ps.lines().any(|l| l.trim_start().strip_prefix(exe).is_some_and(|r| r.is_empty() || r.starts_with(char::is_whitespace)))
+    ps.lines().any(|l| l.trim_start().strip_prefix(exe).is_some_and(|r| r.is_empty() || (r.starts_with(char::is_whitespace) && r.trim_start().starts_with(['-', '+']))))
 }
 
 fn check(pid: u32, noted_start: Option<u64>, exe: &Path, also: Option<&str>, end: bool) -> bool {

@@ -156,6 +156,15 @@ pub(crate) fn writes_files(path: &str) -> bool {
 /// A request naming a dedicated server (X-Target: <id>, or ?target=<id> for images)
 /// runs with that server as its game.
 async fn with_target(req: Request, next: Next) -> Response {
+    // a save waits while a server's update is swapped in (seconds), whoever's it is (the app's
+    // pages, a studio, an AI agent, a helper): many write a server's files without naming it here
+    let waits = req.method() == axum::http::Method::POST && {
+        let p = req.uri().path();
+        writes_files(p) && !["/start", "/stop", "/restart"].iter().any(|x| p.ends_with(x))
+    };
+    if waits && !crate::setup_api::swapped(std::time::Duration::from_secs(60)).await {
+        return (StatusCode::OK, axum::Json(serde_json::json!({"error": crate::servers::UPDATING_BUSY.en()}))).into_response();
+    }
     let header = req.headers().get("x-target").and_then(|v| v.to_str().ok()).map(String::from);
     let query = req.uri().query().and_then(|q| q.split('&').find_map(|p| p.strip_prefix("target=").map(String::from)));
     // a server a friend shared with you (control::client): the app window's requests for it

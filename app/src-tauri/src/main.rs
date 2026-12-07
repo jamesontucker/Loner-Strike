@@ -66,7 +66,7 @@ mod safety;
 mod sounds;
 mod steam;
 mod sys;
-mod updateundo; // a server's files kept aside during its update, put back if it fails
+mod updateswap; // a server's update: prepared in a copy, then swapped in (or put back)
 mod voice;
 
 use std::sync::{Arc, Mutex, OnceLock, RwLock};
@@ -158,6 +158,8 @@ fn main() {
             servers::sync_loop();
             // P5 (QA4-F F5): servers made before 1.0 get the panel's RCON password file
             servers::migrate_panel_rcon();
+            // a server's update the app was closed in the middle of: settled, and started again
+            setup_api::settle_at_open();
             // voice for servers kept running while the app was closed
             servers::resume_voice();
             // MCP: community roles: the /link relay and supporters for claimed servers here
