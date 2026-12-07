@@ -624,6 +624,11 @@ fn user_only(why: &str) -> Policy {
     Policy::UserOnly(format!("{why} That's the person's call: ask them to do it in Loner-Strike."))
 }
 
+/// One question that names everything a request would do (None: nothing to ask about).
+fn ask_all(asks: &[&str]) -> Option<Policy> {
+    (!asks.is_empty()).then(|| Policy::Ask(asks.join("; and ")))
+}
+
 /// What an agent may do with one request.
 pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
     let Ok(path) = canonical(path) else {
@@ -633,7 +638,15 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
         return Policy::UserOnly("That isn't one of the app's routes agents can use (app_routes lists them).".into());
     };
     let parts: Vec<&str> = path.split('/').collect();
+    // (a list as the body would fill a route's fields by position, past every check by name below)
+    if !body.is_object() && !body.is_null() {
+        return Policy::UserOnly("A request's body is an object of named fields.".into());
+    }
     let b = |k: &str| body.get(k);
+    // a field that's there at all (null is the same as leaving it out), and a switch that isn't
+    // plainly off: a wrong-typed value counts as set, so it's asked about, not waved through
+    let given = |k: &str| b(k).is_some_and(|v| !v.is_null());
+    let on = |k: &str| given(k) && b(k) != Some(&Value::Bool(false));
     // the person's alone, whatever the method
     if route.starts_with("/api/mcp") {
         return user_only("The AI agents settings are off limits to agents.");
@@ -718,24 +731,37 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
             }
         }
     }
-    if route == "/api/tools/creatures/send" {
-        let adds = b("types").and_then(Value::as_array).is_some_and(|a| !a.is_empty());
-        return Policy::Ask(if adds {
-            "send your creature types to your servers (writes their creatures.ini; servers on other machines get an upload)".into()
-        } else {
-            "take creature types off your servers (servers on other machines get an upload)".into()
-        });
+    // sending to servers and taking off them can be one request: both are named
+    let send = match route {
+        "/api/tools/creatures/send" => Some(("types", "send your creature types to your servers (writes their creatures.ini; servers on other machines get an upload)", "take creature types off your servers (servers on other machines get an upload)")),
+        "/api/tools/weapons/send" => Some(("weapons", "send custom weapons to servers (copies their files there and changes the servers' weapons.ini)", "take custom weapons off your servers")),
+        "/api/tools/classes/send" => Some(("classes", "send player classes to servers (copies their files and the custom weapons they carry there and changes the servers' classes.ini)", "take player classes off your servers")),
+        _ => None,
+    };
+    if let Some((list, sends, takes)) = send {
+        // (there and not an empty list)
+        let any = |k: &str| given(k) && b(k).and_then(Value::as_array).is_none_or(|a| !a.is_empty());
+        let mut asks = vec![];
+        if any(list) || !any("remove") {
+            asks.push(sends);
+        }
+        if any("remove") {
+            asks.push(takes);
+        }
+        if let Some(p) = ask_all(&asks) {
+            return p;
+        }
     }
     // Weapon Studio: removing a weapon asks; the whole-list save (what the window uses) asks, since
     // a weapon left out of the list is removed (agents use /one, which keeps the others)
-    if route == "/api/tools/weapons/one" && b("remove").and_then(Value::as_bool) == Some(true) {
+    if route == "/api/tools/weapons/one" && on("remove") {
         return Policy::Ask(format!("remove the custom weapon {}", b("name").and_then(Value::as_str).unwrap_or("?")));
     }
     if route == "/api/tools/weapons/save" {
         return Policy::Ask("save the whole list of custom weapons (any weapon left out of it is removed)".into());
     }
     // Class Studio: the same (sending classes to servers asks, like weapons: the reviewed list below)
-    if route == "/api/tools/classes/one" && b("remove").and_then(Value::as_bool) == Some(true) {
+    if route == "/api/tools/classes/one" && on("remove") {
         return Policy::Ask(format!("remove the class {}", b("name").and_then(Value::as_str).unwrap_or("?")));
     }
     if route == "/api/tools/classes/save" {
@@ -766,17 +792,23 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
     }
     if route == "/api/servers/:id" || route == "/api/servers" {
         // start options can run anything on the machine (the phone can't set them either)
-        if b("extra_args").is_some_and(|v| !v.is_null()) {
+        if given("extra_args") {
             return user_only("A server's extra start options are off limits to agents.");
         }
-        if b("password").is_some_and(|v| !v.is_null()) && route == "/api/servers/:id" {
-            return Policy::Ask("change the server's join password".into());
+        // every sensitive field of the request is named in the one question
+        let mut asks = vec![];
+        if given("password") && route == "/api/servers/:id" {
+            asks.push("change the server's join password");
         }
-        if b("own_copies").is_some_and(|v| !v.is_null()) {
-            return Policy::Ask("change whether players with their own copy of the game can join the server (installs or turns off Reunion)".into());
+        if given("own_copies") {
+            asks.push("change whether players with their own copy of the game can join the server (installs or turns off Reunion)");
         }
-        if b("visibility").and_then(Value::as_str).is_some_and(|v| v == "listed") || b("ls_listed").and_then(Value::as_bool) == Some(true) {
-            return Policy::Ask("make the server public / list it".into());
+        let private = matches!(b("visibility").and_then(Value::as_str), Some("lan" | "unlisted"));
+        if given("visibility") && !private || on("ls_listed") {
+            asks.push("make the server public / list it");
+        }
+        if let Some(p) = ask_all(&asks) {
+            return p;
         }
     }
     // outward or public: asked every time
@@ -806,8 +838,6 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
         ("/api/tools/community/publish-mode/:id", "build a package of this game mode for publishing"),
         ("/api/tools/community/publish-prefab/:id", "build a package of this prefab for publishing"),
         ("/api/tools/community/publish-weapon/:name", "build a package of this custom weapon (with its logic and files) for publishing"),
-        ("/api/tools/weapons/send", "send custom weapons to servers (copies their files there and changes the servers' weapons.ini)"),
-        ("/api/tools/classes/send", "send player classes to servers (copies their files and the custom weapons they carry there and changes the servers' classes.ini)"),
         ("/api/tools/community/publish-class/:name", "build a package of this player class (with its custom weapons and files) for publishing"),
         ("/api/gb/install", "download and install something from GameBanana"),
         ("/api/smartchat/download", "download a chat model (large)"),
@@ -837,11 +867,15 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
     if route == "/api/tools/community/try" {
         let codes: Vec<String> = b("risks").and_then(Value::as_array).map(|a| a.iter().filter_map(Value::as_str).map(String::from).collect()).unwrap_or_default();
         let words = crate::tools::community::risk_words(&codes);
-        return Policy::Ask(if words.is_empty() {
-            "download and install something from GameBanana".into()
+        let mut what = if words.is_empty() {
+            "download and install something from GameBanana".to_string()
         } else {
             format!("download and install a game mode from GameBanana that {}", words.iter().map(|w| w.to_lowercase()).collect::<Vec<_>>().join(", "))
-        });
+        };
+        if on("withWeapons") {
+            what.push_str("; and download the shared custom weapons and classes it uses");
+        }
+        return Policy::Ask(what);
     }
     if let Some((_, what)) = outward.iter().find(|(p, _)| *p == route) {
         return Policy::Ask(what.to_string());
@@ -910,7 +944,7 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
     if let Some((_, what)) = overwrites.iter().find(|(p, _)| *p == route) {
         return Policy::Ask(what.to_string());
     }
-    if route == "/api/tools/compile/start" && b("install").and_then(Value::as_bool) == Some(true) {
+    if route == "/api/tools/compile/start" && on("install") {
         return Policy::Ask("compile a map and install it into the game".into());
     }
     // a new prefab only adds to the library; replacing one of yours overwrites it
@@ -925,7 +959,7 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
         return Policy::Ask("copy the map's files into the game's download folder".into());
     }
     if route == "/api/app/launch" {
-        return if b("restart").and_then(Value::as_bool) == Some(true) { Policy::Ask("start the game (closing it first if it's open)".into()) } else { Policy::Ask("start the game".into()) };
+        return if on("restart") { Policy::Ask("start the game (closing it first if it's open)".into()) } else { Policy::Ask("start the game".into()) };
     }
     if route == "/api/servers" {
         return Policy::Change; // a new server
@@ -933,7 +967,7 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
     if route == "/api/servers/:id/:action" {
         let action = parts.last().copied().unwrap_or("");
         return match action {
-            "start" | "join" if b("restart").and_then(Value::as_bool) != Some(true) => Policy::Change,
+            "start" | "join" if !on("restart") => Policy::Change,
             "delete" => Policy::Ask("delete this server and its files".into()),
             "rebuild" | "retry" => Policy::Ask(format!("{action} this server from scratch")),
             "stop" | "restart" | "update" | "apply-updates" | "join" => Policy::Ask(format!("{action} this server (people playing on it would be dropped)")),
@@ -958,8 +992,9 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
     if route == "/api/cmd" {
         let cmd = b("cmd").and_then(Value::as_str).unwrap_or("");
         let args: Vec<&str> = b("args").and_then(Value::as_array).map(|a| a.iter().filter_map(Value::as_str).collect()).unwrap_or_default();
-        if cmd == "gm_player" && args.iter().any(|a| ["kick", "ban", "slay"].contains(a)) {
-            return Policy::Ask(format!("{} a player", args.iter().find(|a| ["kick", "ban", "slay"].contains(*a)).unwrap()));
+        let done: Vec<&str> = ["kick", "ban", "slay"].into_iter().filter(|w| args.contains(w)).collect();
+        if cmd == "gm_player" && !done.is_empty() {
+            return Policy::Ask(format!("{} a player", done.join(" and ")));
         }
         if ["gm_map", "gm_mode", "gm_restartmap", "gm_votemode"].contains(&cmd) {
             return Policy::Ask(format!("change the map or mode ({cmd}; people playing would be moved)"));

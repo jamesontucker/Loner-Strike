@@ -1584,3 +1584,100 @@ fn class_routes_follow_the_policy() {
     assert_eq!(kind("class_delete"), Some(catalog::Kind::Risky));
     assert_eq!(kind("class_send"), Some(catalog::Kind::Risky), "sending asks, like weapon_send");
 }
+
+/// One request that changes several sensitive things asks about all of them, a refused field
+/// refuses the whole request, null is the same as left out, and a wrong-typed value never makes
+/// the question shorter.
+#[test]
+fn one_question_names_everything_a_request_changes() {
+    use routes::{policy, Policy};
+    let ask = |p: &str, b: Value| match policy("POST", p, &b) {
+        Policy::Ask(q) => q,
+        other => panic!("{p} {b} -> {other:?}"),
+    };
+    const S: &str = "/api/servers/abc";
+    let (pw, own, public) = ("join password", "their own copy", "make the server public");
+    // every combination of the three names exactly the ones in it
+    for bits in 1..8u8 {
+        let mut b = json!({"name": "x"});
+        for (i, (k, v)) in [("password", json!("pw")), ("own_copies", json!(true)), ("visibility", json!("listed"))].into_iter().enumerate() {
+            if bits & (1 << i) != 0 {
+                b[k] = v;
+            }
+        }
+        let q = ask(S, b);
+        for (i, w) in [pw, own, public].into_iter().enumerate() {
+            assert_eq!(q.contains(w), bits & (1 << i) != 0, "{bits}: {q}");
+        }
+        // with start options too: refused, whatever else is in it
+        let mut b = json!({"password": "pw", "own_copies": true, "visibility": "listed", "ls_listed": true});
+        b["extra_args"] = json!("+exec x");
+        assert!(matches!(policy("POST", S, &b), Policy::UserOnly(_)));
+    }
+    // both ways of making it public are one phrase
+    assert_eq!(ask(S, json!({"visibility": "listed", "ls_listed": true})).matches(public).count(), 1);
+    // null: left out
+    assert_eq!(policy("POST", S, &json!({"password": null, "own_copies": null, "visibility": null, "ls_listed": null, "extra_args": null})), Policy::Change);
+    let q = ask(S, json!({"password": null, "own_copies": false, "visibility": null}));
+    assert!(q.contains(own) && !q.contains(pw) && !q.contains(public), "{q}");
+    // plain values stay plain changes
+    for b in [json!({"name": "x", "visibility": "lan"}), json!({"visibility": "unlisted", "ls_listed": false})] {
+        assert_eq!(policy("POST", S, &b), Policy::Change, "{b}");
+    }
+    // wrong types: asked (or refused), never let through
+    for (k, v, w) in [
+        ("password", json!(5), pw), ("password", json!([]), pw), ("own_copies", json!("yes"), own), ("own_copies", json!(0), own),
+        ("visibility", json!(1), public), ("visibility", json!("LISTED"), public), ("visibility", json!(["lan"]), public), ("ls_listed", json!("true"), public), ("ls_listed", json!(1), public),
+    ] {
+        let q = ask(S, json!({k: v.clone()}));
+        assert!(q.contains(w), "{k} {v}: {q}");
+        let q = ask(S, json!({k: v, "password": "pw", "own_copies": true}));
+        assert!(q.contains(pw) && q.contains(own) && q.contains(w), "{q}");
+    }
+    for v in [json!(1), json!([]), json!({}), json!(false)] {
+        assert!(matches!(policy("POST", S, &json!({"extra_args": v})), Policy::UserOnly(_)));
+    }
+    // a list as the body fills a route's fields by position: refused
+    for b in [json!(["x", "listed"]), json!("listed"), json!(true), json!(1)] {
+        for p in [S, "/api/servers", "/api/cmd", "/api/app/saved-settings"] {
+            assert!(matches!(policy("POST", p, &b), Policy::UserOnly(_)), "{p} {b}");
+        }
+    }
+    // a new server: its join password is part of making it, the rest is asked
+    assert_eq!(policy("POST", "/api/servers", &json!({"name": "x", "password": "pw"})), Policy::Change);
+    let q = ask("/api/servers", json!({"visibility": "listed", "own_copies": true, "password": "pw"}));
+    assert!(q.contains(public) && q.contains(own), "{q}");
+
+    // sending and taking off in one request
+    for (p, list) in [("/api/tools/creatures/send", "types"), ("/api/tools/weapons/send", "weapons"), ("/api/tools/classes/send", "classes")] {
+        let both = ask(p, json!({"servers": ["a"], list: ["x"], "remove": ["y"]}));
+        assert!(both.contains("send ") && both.contains("take "), "{both}");
+        for b in [json!({"servers": ["a"], list: ["x"]}), json!({"servers": ["a"], list: ["x"], "remove": []}), json!({"servers": ["a"], list: ["x"], "remove": null}), json!({})] {
+            let q = ask(p, b);
+            assert!(q.contains("send ") && !q.contains("take "), "{q}");
+        }
+        for b in [json!({"servers": ["a"], "remove": ["y"]}), json!({"servers": ["a"], list: [], "remove": ["y"]})] {
+            let q = ask(p, b);
+            assert!(!q.contains("send ") && q.contains("take "), "{q}");
+        }
+        let q = ask(p, json!({list: "x", "remove": "y"}));
+        assert!(q.contains("send ") && q.contains("take "), "{q}");
+    }
+    // the other switches: wrong-typed counts as on
+    for v in [json!(true), json!("true"), json!(1)] {
+        assert!(ask("/api/tools/weapons/one", json!({"name": "x", "remove": v.clone()})).contains("remove"));
+        assert!(ask("/api/tools/classes/one", json!({"name": "x", "remove": v.clone()})).contains("remove"));
+        assert!(ask("/api/tools/compile/start", json!({"install": v.clone()})).contains("install"));
+        assert!(ask("/api/app/launch", json!({"restart": v.clone()})).contains("closing it"));
+        assert!(matches!(policy("POST", "/api/servers/abc/start", &json!({"restart": v})), Policy::Ask(_)));
+    }
+    for v in [json!(false), json!(null)] {
+        assert_eq!(policy("POST", "/api/tools/weapons/one", &json!({"name": "x", "remove": v.clone()})), Policy::Change);
+        assert_eq!(policy("POST", "/api/servers/abc/start", &json!({"restart": v})), Policy::Change);
+    }
+    // a mode's risks and the shared weapons with it; a player command naming two actions
+    let q = ask("/api/tools/community/try", json!({"model": "Mod", "id": 1, "withWeapons": true}));
+    assert!(q.contains("GameBanana") && q.contains("custom weapons"), "{q}");
+    let q = ask("/api/cmd", json!({"cmd": "gm_player", "args": ["kick", "ban"]}));
+    assert!(q.contains("kick") && q.contains("ban"), "{q}");
+}
