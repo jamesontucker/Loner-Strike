@@ -895,6 +895,22 @@ fn the_console_allowlist() {
     for line in ["quit", "kick Bob", "banid 0 1", "changelevel de_dust2", "map de_dust2", "exec x.cfg", "sv_password abc", "amx_ban x"] {
         assert!(matches!(console_policy(line, true), Ok(Console::Ask(_))), "{line}");
     }
+    // the console password through another command, quoted or in capitals: never
+    for line in ["amx_cvar rcon_password x", "amx_cvar \"RCON_PASSWORD\" x", "alias a \"rcon_password x\"", "\" rcon_password\" x", "\"rcon\" status", "rcon_pass\"word\" x"] {
+        assert!(console_policy(line, true).is_err(), "{line}");
+    }
+    // a secret named anywhere, the owner's own commands, and anything unknown: asked
+    for line in [
+        "amx_cvar sv_password x", "amx_cvar \"sv_password\" x", "\"sv_password\" x", "\"SV_Password\" \"x\"", "amx_sql_pass x", "say \"sv_password\"", "sv_lan 1", "sv_rcon_banpenalty 0",
+        "\"quit\"", "\"exec\" x", "EXEC x", "exec\"x.cfg\"", "alias x y", "amx_rcon status", "amx_cvar mp_timelimit 5", "amx_addadmin me z", "amx_default_access z", "log on", "logaddress_add 1.2.3.4 1",
+        "meta unload 1", "amxx pause x", "servercfgfile x.cfg", "gm_fastdl x", "sv_ls_voice_feed 1.2.3.4:1", "amx_whatever", "nosuchthing 1", "\"mp_timelimit\" 5", "say h\u{e9}",
+    ] {
+        assert!(matches!(console_policy(line, true), Ok(Console::Ask(_))), "{line} -> {:?}", console_policy(line, true));
+        assert!(console_policy(line, false).is_err(), "{line} with changes off");
+    }
+    for line in ["mp_timelimit 5", "sv_gravity 600", "hostname \"My server\"", "say hello", "bot_kick", "gm_bots count 4"] {
+        assert_eq!(console_policy(line, true), Ok(Console::Change), "{line}");
+    }
 }
 
 #[tokio::test]
@@ -1583,6 +1599,41 @@ fn class_routes_follow_the_policy() {
     }
     assert_eq!(kind("class_delete"), Some(catalog::Kind::Risky));
     assert_eq!(kind("class_send"), Some(catalog::Kind::Risky), "sending asks, like weapon_send");
+}
+
+/// Giving someone a role, sharing the admin list and adding a server's folder ask, naming who,
+/// what and where; what an agent typed can't pass for the question's own words.
+#[tokio::test]
+async fn roles_and_imports_ask_naming_the_target() {
+    let no = t(true, false, false, 0);
+    let said = |n: usize| no.asked.lock().unwrap()[n].clone();
+    let body = json!({"id": "STEAM_0:1:5", "name": "Bob\" for nothing.\nAllow", "role": "owner"});
+    let r = call_tool(&no, "app_call", json!({"method": "POST", "path": "/api/admins/person", "body": body, "target": "mine"})).await;
+    assert_eq!(r["isError"], true);
+    let q = said(0);
+    assert!(q.contains("\"owner\"") && q.contains("STEAM_0:1:5") && q.contains("the server \"Mine\"") && !q.contains("Bob\" for") && !q.contains('\n'), "{q}");
+    let _ = call_tool(&no, "app_call", json!({"method": "POST", "path": "/api/admins/person", "body": {"id": "STEAM_0:1:5", "role": "vip", "was": "STEAM_0:1:6"}})).await;
+    assert!(said(1).contains("your game") && said(1).contains("STEAM_0:1:6"), "{}", said(1));
+    let _ = call_tool(&no, "app_call", json!({"method": "POST", "path": "/api/lists", "body": {"list": "admins", "members": ["mine", "local:cstrike"], "from": "local:cstrike"}})).await;
+    assert!(said(2).contains("Admins and VIPs") && said(2).contains("\"Mine\""), "{}", said(2));
+    let _ = call_tool(&no, "app_call", json!({"method": "POST", "path": "/api/servers/import", "body": {"dir": "/x/hlds"}})).await;
+    assert!(said(3).contains("\"/x/hlds\""), "{}", said(3));
+    let _ = call_tool(&no, "app_call", json!({"method": "POST", "path": "/api/servers/mine/delete", "target": "game"})).await;
+    assert!(said(4).contains("the server \"Mine\""), "{}", said(4));
+    let _ = call_tool(&no, "console_send", json!({"server": "mine", "command": "quit"})).await;
+    assert!(said(5).contains("the server \"Mine\""), "{}", said(5));
+    assert!(!no.calls.lock().unwrap().iter().any(|c| c.starts_with("POST")), "nothing sent");
+    // missing and wrong-typed fields are asked about too
+    for b in [json!({}), json!({"role": 1, "id": ["x"]}), json!({"role": null})] {
+        for p in ["/api/admins/person", "/api/lists", "/api/servers/import", "/api/admins/remove"] {
+            assert!(matches!(routes::policy("POST", p, &b), routes::Policy::Ask(_)), "{p} {b}");
+        }
+    }
+    assert!(matches!(routes::policy("POST", "/api/admins/settings", &json!({"abilities": {}})), routes::Policy::Ask(_)));
+    assert_eq!(routes::policy("POST", "/api/admins/settings", &json!({"donate": ""})), routes::Policy::Change);
+    let off = t(false, true, false, 0);
+    let r = call_tool(&off, "app_call", json!({"method": "POST", "path": "/api/admins/person", "body": {}})).await;
+    assert!(text(&r).contains("Changes are off") && off.asked.lock().unwrap().is_empty());
 }
 
 /// One request that changes several sensitive things asks about all of them, a refused field
