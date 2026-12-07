@@ -61,7 +61,7 @@ fn own_type(ini: &str, name: &str) -> Result<(), String> {
 }
 
 fn ini_of(hl: &Path, game: &str) -> String {
-    crate::sys::read_latin1(&hl.join(game).join(super::creatures::FILE_REL)).unwrap_or_default()
+    crate::sys::read_game_text(&hl.join(game).join(super::creatures::FILE_REL)).unwrap_or_default()
 }
 
 /// Is `name` ready to share? What goes with it, what stops it, and the remix credit.
@@ -250,7 +250,7 @@ pub fn remix(game_dir: &Path, lib: &Path, shared: &str, new_name: Option<&str>) 
     let shared = shared.trim().to_ascii_lowercase();
     let installed = cp::installed_types(game_dir);
     let from = installed.get(&shared).and_then(|ids| ids.first()).cloned().ok_or_else(|| format!("{shared} isn't installed."))?;
-    let ini = crate::sys::read_latin1(&game_dir.join(super::creatures::FILE_REL)).unwrap_or_default();
+    let ini = crate::sys::read_game_text(&game_dir.join(super::creatures::FILE_REL)).unwrap_or_default();
     let (user, _) = cp::split_blocks(&ini);
     let have: Vec<String> = super::creatures::resolve(&super::creatures::Doc::parse(&user)).into_iter().map(|r| r.t.name).collect();
     let name = match new_name.map(str::trim).filter(|n| !n.is_empty()) {

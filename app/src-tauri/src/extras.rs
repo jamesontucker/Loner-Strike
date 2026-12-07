@@ -479,7 +479,7 @@ pub fn parse_modes(text: &str) -> Vec<(String, String)> {
 }
 
 fn modes(g: &Game) -> Vec<(String, String)> {
-    parse_modes(&crate::sys::read_latin1(&g.dir.join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default())
+    parse_modes(&crate::sys::read_game_text(&g.dir.join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default())
 }
 
 /// Countries in join messages need AMX Mod X's geoip module and a MaxMind country

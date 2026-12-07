@@ -435,7 +435,7 @@ pub fn register_mode(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> 
     let id = &g.mode.id;
     let gm = cfg.join("gamemodes");
     let ini_path = gm.join("modes.ini");
-    let ini = crate::sys::read_latin1(&ini_path).map_err(|_| crate::i18n::Msg::new("tools.studio.gameModeMenuIsnt", "The Game Mode Menu isn't set up in this game (no modes.ini). Run setup again first.").en())?;
+    let ini = crate::sys::read_game_text(&ini_path).map_err(|_| crate::i18n::Msg::new("tools.studio.gameModeMenuIsnt", "The Game Mode Menu isn't set up in this game (no modes.ini). Run setup again first.").en())?;
     let ours = |gm: &Path| crate::sys::read_latin1(&gm.join(format!("{id}.plugins.ini"))).is_ok_and(|t| t.lines().any(|l| l.trim() == format!("{plugin}.amxx")));
     let modes = crate::extras::parse_modes(&ini);
     let listed = modes.iter().any(|(m, _)| m == id);
@@ -551,7 +551,7 @@ pub fn register_weapon_logic(cfg: &Path, weapon: &str, uid: &str, id: &str, plug
     if !crate::tools::weapons::valid_name(weapon) {
         return Err(crate::i18n::Msg::new("tools.studio.weaponLogicName", "A weapon's logic needs the weapon's name (small letters, digits and _).").en());
     }
-    let modes = crate::extras::parse_modes(&crate::sys::read_latin1(&cfg.join("gamemodes/modes.ini")).unwrap_or_default());
+    let modes = crate::extras::parse_modes(&crate::sys::read_game_text(&cfg.join("gamemodes/modes.ini")).unwrap_or_default());
     if modes.iter().any(|(m, _)| m == id) {
         return Err(crate::i18n::Msg::new("tools.studio.weaponLogicClash", "A game mode already uses the id \u{201c}{{id}}\u{201d}: give this weapon's logic another.").arg("id", &id).en());
     }
@@ -623,7 +623,7 @@ fn installed_uid(gm: &Path, id: &str) -> Option<String> {
 /// the first free `<id>_2`, `<id>_3`...
 pub fn install_id(game_dir: &Path, g: &Graph) -> String {
     let gm = game_dir.join("addons/amxmodx/configs/gamemodes");
-    let modes: Vec<String> = crate::extras::parse_modes(&crate::sys::read_latin1(&gm.join("modes.ini")).unwrap_or_default()).into_iter().map(|(m, _)| m).collect();
+    let modes: Vec<String> = crate::extras::parse_modes(&crate::sys::read_game_text(&gm.join("modes.ini")).unwrap_or_default()).into_iter().map(|(m, _)| m).collect();
     let id = &g.mode.id;
     if g.mode.uid.is_empty() {
         return id.clone();
@@ -685,7 +685,7 @@ pub fn guard_real_game(_game_dir: &Path) -> Result<(), String> {
 // (pub: the community library builds and removes community Studio modes with these)
 pub fn installed(game_dir: &Path, id: &str) -> bool {
     let gm = game_dir.join("addons/amxmodx/configs/gamemodes");
-    let listed = crate::extras::parse_modes(&crate::sys::read_latin1(&gm.join("modes.ini")).unwrap_or_default()).iter().any(|(m, _)| m == id);
+    let listed = crate::extras::parse_modes(&crate::sys::read_game_text(&gm.join("modes.ini")).unwrap_or_default()).iter().any(|(m, _)| m == id);
     listed && crate::sys::read_latin1(&gm.join(format!("{id}.plugins.ini"))).is_ok_and(|t| t.contains(&format!("{}.amxx", gen::plugin_name(id))))
 }
 
@@ -706,7 +706,7 @@ pub fn uninstall(game_dir: &Path, id: &str) -> Result<(), String> {
     }
     let am = game_dir.join("addons/amxmodx");
     let gm = am.join("configs/gamemodes");
-    let ini = crate::sys::read_latin1(&gm.join("modes.ini")).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntRemoveMode", "Couldn't remove the mode ({{reason}}).").arg("reason", &e).en())?;
+    let ini = crate::sys::read_game_text(&gm.join("modes.ini")).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntRemoveMode", "Couldn't remove the mode ({{reason}}).").arg("reason", &e).en())?;
     let nl = if ini.contains("\r\n") { "\r\n" } else { "\n" };
     let kept: Vec<&str> = ini.lines().map(|l| l.trim_end_matches('\r')).filter(|l| l.split_whitespace().next() != Some(id)).collect();
     crate::safety::before("Game Mode Studio", "remove a mode", &gm.join("modes.ini"));
@@ -2333,6 +2333,27 @@ mod tests {
         assert_eq!(read_graph(&d, "rifle_reward").unwrap(), g);
         assert!(read_graph(&d, "../etc").is_err());
         let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// A mode's name in another alphabet isn't spoiled by installing or removing other modes.
+    #[test]
+    fn mode_names_in_any_alphabet_are_kept() {
+        let game = temp("game_alphabet");
+        let cfg = game.join("addons/amxmodx/configs");
+        let ini = cfg.join("gamemodes/modes.ini");
+        std::fs::create_dir_all(ini.parent().unwrap()).unwrap();
+        std::fs::create_dir_all(game.join("addons/amxmodx/plugins")).unwrap();
+        std::fs::write(&ini, "classic  \"Классика\"  \"炸弹\"  \"\"  \"\"\n").unwrap();
+        for (id, name) in [("one", "Łódź"), ("two", "Мышь")] {
+            let mut g = graph::parse(TEMPLATE).unwrap();
+            g.mode.id = id.into();
+            g.mode.name = name.into();
+            register_mode(&cfg, &g, &gen::plugin_name(id)).unwrap();
+        }
+        uninstall(&game, "one").unwrap();
+        let text = std::fs::read_to_string(&ini).unwrap();
+        assert!(text.contains("\"Классика\"  \"炸弹\"") && text.contains("\"Мышь\""), "{text}");
+        let _ = std::fs::remove_dir_all(&game);
     }
 
     #[test]

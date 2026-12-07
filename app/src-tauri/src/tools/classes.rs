@@ -863,8 +863,8 @@ pub fn name_problem(n: &str) -> Option<String> {
 
 /// A shown text (name, description, an ability's name): what's wrong with it, if anything.
 fn shown_problem(v: &str, max: usize) -> Option<String> {
-    if v.chars().count() > max {
-        return Some(Msg::new("tools.classes.shownLong", "Keep it to {{max}} characters.").arg("max", max).en());
+    if let Some(t) = weapons::shown_too_long(v, max) {
+        return Some(t);
     }
     if v.contains(REFUSED) || v.chars().any(char::is_control) {
         return Some(msg("tools.classes.shownChars", "It can't have \" ; % [ ] = | or line breaks."));
@@ -955,6 +955,11 @@ pub fn check(list: &[Class], known: &[String]) -> Vec<Problem> {
         }
         if let Some(t) = shown_problem(&c.desc, MAX_DESC) {
             out.push(problem(at, "desc", t, true));
+        }
+        for (k, v) in [("display", &c.display), ("desc", &c.desc)].into_iter().map(|(k, v)| (k.to_string(), v)).chain(c.abilities.iter().take(MAX_ABILITIES).enumerate().filter(|(_, a)| a.is_set()).map(|(i, a)| (format!("ability{}_name", i + 1), &a.name))) {
+            if let Some(t) = weapons::shown_undrawn(v) {
+                out.push(problem(at, &k, t, false));
+            }
         }
         // every other free text: one line (a value with a line break could start a key)
         for (k, v) in [("model", &c.model), ("model_t", &c.model_t), ("model_ct", &c.model_ct), ("weapons", &c.weapons), ("allow", &c.allow), ("forbid", &c.forbid), ("modes", &c.modes), ("snd_pick", &c.snd_pick)] {
@@ -1329,7 +1334,7 @@ fn put(path: &Path, text: &str, reason: &str) -> Result<(), String> {
         std::fs::create_dir_all(d).map_err(|e| Msg::new("tools.classes.couldntSave", "Couldn't save {{file}} ({{reason}}).").arg("file", &file).arg("reason", &e).en())?;
     }
     crate::sys::make_writable(path);
-    crate::sys::write_latin1_atomic(path, text).map_err(|e| match e.kind() {
+    crate::sys::write_game_text_atomic(path, text).map_err(|e| match e.kind() {
         std::io::ErrorKind::PermissionDenied => Msg::new("tools.classes.notAllowed", "Loner-Strike isn't allowed to change {{file}}.").arg("file", &file).en(),
         _ => Msg::new("tools.classes.couldntSave", "Couldn't save {{file}} ({{reason}}).").arg("file", &file).arg("reason", &e).en(),
     })
@@ -1932,6 +1937,53 @@ mod tests {
 
     fn files(hl: &Path) -> Files {
         Files { hl: hl.to_path_buf(), game: "cstrike".into(), dir: hl.join("cstrike"), label: "Counter-Strike 1.6".into() }
+    }
+
+    /// Names in the app's other languages: in the file as UTF-8 (what the plugins and the game read),
+    /// the same on the page, on a server, and after other edits.
+    #[test]
+    fn names_in_any_alphabet_are_kept() {
+        let hl = tmp("alphabets");
+        let f = files(&hl);
+        std::fs::create_dir_all(&f.dir).unwrap();
+        for name in ["Мышь", "等离子步枪", "Łódź ćma", "Işık Ğ", "Café", "Ёх"] {
+            let mut w = weapons::defaults("rifle");
+            w.display = name.into();
+            weapons::save(&f, &weapons::SaveReq { weapons: vec![w.clone()] }).unwrap();
+            let mut c = defaults("scout");
+            c.display = name.into();
+            c.desc = name.into();
+            save(&f, &SaveReq { classes: vec![c] }).unwrap();
+            for file in [f.ini(), ini(&f)] {
+                let text = String::from_utf8(std::fs::read(&file).unwrap()).expect("UTF-8");
+                assert!(text.contains(&format!("= {name}")), "{name} in {text}");
+            }
+            assert_eq!(weapons::status(&f).unwrap()["weapons"][0]["display"], name);
+            assert_eq!(status(&f).unwrap()["classes"][0]["desc"], name);
+            // saved again with something else changed
+            w = weapons::every(&f.dir).remove(0);
+            w.damage = 77.0;
+            weapons::save(&f, &weapons::SaveReq { weapons: vec![w] }).unwrap();
+            assert_eq!(weapons::every(&f.dir)[0].display, name);
+            // and sent to a server
+            let server = hl.join("server");
+            let want = std::collections::BTreeSet::from(["rifle".to_string()]);
+            super::super::weaponsend::carry(&f.dir, &server, super::super::weaponsend::ID, &want).unwrap();
+            assert_eq!(weapons::every(&server)[0].display, name);
+        }
+        // the game counts bytes: what it would cut in the middle of a letter isn't saved
+        let mut c = defaults("scout");
+        c.display = "Я".repeat(16);
+        let e = save(&f, &SaveReq { classes: vec![c.clone()] }).unwrap_err();
+        assert!(e.contains("Cyrillic"), "{e}");
+        c.display = "Я".repeat(15);
+        save(&f, &SaveReq { classes: vec![c.clone()] }).unwrap();
+        // letters the game can't draw are kept, with a note
+        c.display = "עכבר".into();
+        assert!(check(&[c.clone()], &[]).iter().any(|p| p.field == "display" && !p.error));
+        save(&f, &SaveReq { classes: vec![c] }).unwrap();
+        assert_eq!(every(&f.dir)[0].display, "עכבר");
+        let _ = std::fs::remove_dir_all(&hl);
     }
 
     #[test]

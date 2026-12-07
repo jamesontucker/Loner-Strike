@@ -2437,7 +2437,9 @@
       "theYapbGraphIsDamaged": "The YaPB graph is damaged or from a version this doesn't read."
     },
     "weapons": {
-      "displayChars": "The shown name can't have \" ; % [ ] = | or line breaks."
+      "displayChars": "The shown name can't have \" ; % [ ] = | or line breaks.",
+      "shownBytes": "That's too long for the game. It has room for {{max}} plain letters (A to Z), or about {{half}} with accents or in Cyrillic or Greek, or {{third}} in Chinese, Japanese or Korean.",
+      "shownUndrawn": "The game can't draw some of these letters: players see boxes, or the letters in the wrong order. English, accented, Greek, Cyrillic, Chinese, Japanese and Korean letters work."
     }
   },
   "voice": {

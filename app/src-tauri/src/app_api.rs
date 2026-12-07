@@ -837,7 +837,7 @@ async fn api_start_options(State(st): State<Shared>) -> Json<Value> {
     let v = tokio::task::spawn_blocking(move || {
         // (the description and flags too, for the same mode cards as in a game)
         let about = crate::saved::modes(&g);
-        let modes: Vec<Value> = crate::extras::parse_modes(&crate::sys::read_latin1(&g.dir.join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default())
+        let modes: Vec<Value> = crate::extras::parse_modes(&crate::sys::read_game_text(&g.dir.join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default())
             .into_iter()
             .map(|(id, name)| {
                 let settings: serde_json::Map<String, Value> = START_SETTINGS.iter().map(|(c, _, _)| (c.to_string(), json!(effective(&g, &id, c)))).collect();
@@ -883,7 +883,7 @@ pub(crate) fn write_mode_plugins(cfg: &std::path::Path, mode: &str) -> std::io::
 /// the map it starts on and premode.txt goes, so the preset check leaves it alone.
 fn start_in(g: &crate::game::Game, mode: &str, map: Option<&str>, settings: &std::collections::HashMap<String, String>) -> Result<(), String> {
     let cfg = g.dir.join("addons/amxmodx/configs");
-    let known = crate::extras::parse_modes(&crate::sys::read_latin1(&cfg.join("gamemodes/modes.ini")).unwrap_or_default());
+    let known = crate::extras::parse_modes(&crate::sys::read_game_text(&cfg.join("gamemodes/modes.ini")).unwrap_or_default());
     if !known.iter().any(|(id, _)| id == mode) {
         return Err(crate::i18n::Msg::new("saved.thatModeIsntInstalled", "That mode isn't installed.").en().into());
     }

@@ -242,7 +242,7 @@ pub fn unbuilt_modes(rec: &Record, ctx: &Ctx, failed: &[String]) -> Vec<(String,
     if missing.is_empty() {
         return vec![];
     }
-    let names = crate::extras::parse_modes(&crate::sys::read_latin1(&gm.join("modes.ini")).unwrap_or_default());
+    let names = crate::extras::parse_modes(&crate::sys::read_game_text(&gm.join("modes.ini")).unwrap_or_default());
     CORE_MODES
         .iter()
         .filter(|m| {

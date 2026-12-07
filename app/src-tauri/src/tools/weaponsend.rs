@@ -27,8 +27,8 @@ use std::path::Path;
 pub const ID: &str = "own:weapons";
 const TOOL: &str = "Weapon Studio";
 
-fn read_latin1(p: &Path) -> String {
-    std::fs::read(p).map(|b| b.iter().map(|c| *c as char).collect()).unwrap_or_default()
+fn read_text(p: &Path) -> String {
+    std::fs::read(p).map(|b| crate::sys::game_text(&b)).unwrap_or_default()
 }
 
 /// Each section's text by name (header to the next header), several of one name joined.
@@ -52,13 +52,13 @@ pub fn sections(text: &str) -> BTreeMap<String, String> {
 
 /// The player's own weapons on this computer (their part of weapons.ini, not installed blocks).
 pub fn own(local_game: &Path) -> BTreeMap<String, String> {
-    sections(&cp::split_blocks(&read_latin1(&local_game.join(FILE_REL))).0)
+    sections(&cp::split_blocks(&read_text(&local_game.join(FILE_REL))).0)
 }
 
 /// What one server has of the player's weapons: [{name, state}] (see creaturesend::status).
 pub fn status(local_game: &Path, server_game: &Path) -> Vec<Value> {
     let mine = own(local_game);
-    let (user, blocks) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
+    let (user, blocks) = cp::split_blocks(&read_text(&server_game.join(FILE_REL)));
     let theirs = sections(&user);
     let sent = blocks.iter().find(|b| b.id == ID).map(|b| sections(&b.body)).unwrap_or_default();
     let mut out: Vec<Value> = Vec::new();
@@ -104,7 +104,7 @@ pub fn files_of(w: &Weapon) -> Vec<String> {
 /// block still needs.
 pub fn drop_block(server_game: &Path, id: &str) -> Result<(), String> {
     let p = server_game.join(FILE_REL);
-    let text = read_latin1(&p);
+    let text = read_text(&p);
     let (user, blocks) = cp::split_blocks(&text);
     let Some(gone) = blocks.iter().find(|b| b.id == id).cloned() else { return Ok(()) };
     let rest: Vec<cp::Block> = blocks.into_iter().filter(|b| b.id != id).collect();
@@ -154,7 +154,7 @@ pub fn write_ini(p: &Path, text: &str, why: &str) -> Result<(), String> {
     crate::sys::make_writable(p);
     // (the block's note names what it is)
     let text = text.replace("(shared creatures: Loner-Strike", "(shared weapons: Loner-Strike");
-    crate::sys::write_latin1_atomic(p, &text).map_err(|e| format!("Couldn't save weapons.ini ({e})."))
+    crate::sys::write_game_text_atomic(p, &text).map_err(|e| format!("Couldn't save weapons.ini ({e})."))
 }
 
 /// Puts the weapons `want` names on a server as the block `id`, in place of the one it had:
@@ -162,7 +162,7 @@ pub fn write_ini(p: &Path, text: &str, why: &str) -> Result<(), String> {
 /// server's own part defines is the server's and isn't added.
 pub fn carry(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<String>) -> Result<Value, String> {
     let mine = own(local_game);
-    let (server_user, _) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
+    let (server_user, _) = cp::split_blocks(&read_text(&server_game.join(FILE_REL)));
     let theirs = sections(&server_user);
     drop_block(server_game, id)?;
     let mut names: Vec<String> = Vec::new();
@@ -208,7 +208,7 @@ pub fn carry(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<St
         wrote.push(rel.clone());
     }
     let p = server_game.join(FILE_REL);
-    let (user, mut blocks) = cp::split_blocks(&read_latin1(&p));
+    let (user, mut blocks) = cp::split_blocks(&read_text(&p));
     let b = format!("; >>> from {id}\n; types: {}\n{}{}{}; <<< end {id}\n", names.join(" "), if files.is_empty() { String::new() } else { format!("; files: {}\n", files.join(" ")) }, if wrote.is_empty() { String::new() } else { format!("; wrote: {}\n", wrote.join(" ")) }, body);
     let (_, mut new) = cp::split_blocks(&b);
     blocks.append(&mut new);
@@ -234,9 +234,9 @@ pub fn carry_used(local_game: &Path, server_game: &Path, id: &str, used: &BTreeS
     if !cp::valid_id(id) {
         return Err("That can't be named in weapons.ini.".into());
     }
-    let (local_user, local_blocks) = cp::split_blocks(&read_latin1(&local_game.join(FILE_REL)));
+    let (local_user, local_blocks) = cp::split_blocks(&read_text(&local_game.join(FILE_REL)));
     let own = sections(&local_user);
-    let (server_user, server_blocks) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
+    let (server_user, server_blocks) = cp::split_blocks(&read_text(&server_game.join(FILE_REL)));
     let theirs = sections(&server_user);
     let there: BTreeSet<String> = server_blocks.iter().filter(|b| b.id != id).flat_map(|b| sections(&b.body).into_keys()).collect();
     // (name, section, files) for each, needs included
@@ -305,7 +305,7 @@ pub fn carry_used(local_game: &Path, server_game: &Path, id: &str, used: &BTreeS
     let names: Vec<String> = found.iter().map(|(n, _, _)| n.clone()).collect();
     let body: String = found.iter().map(|(_, b, _)| b.as_str()).collect();
     let p = server_game.join(FILE_REL);
-    let (user, mut blocks) = cp::split_blocks(&read_latin1(&p));
+    let (user, mut blocks) = cp::split_blocks(&read_text(&p));
     let b = format!("; >>> from {id}\n; types: {}\n{}{}{}; <<< end {id}\n", names.join(" "), if files.is_empty() { String::new() } else { format!("; files: {}\n", files.join(" ")) }, if wrote.is_empty() { String::new() } else { format!("; wrote: {}\n", wrote.join(" ")) }, body);
     let (_, mut new) = cp::split_blocks(&b);
     blocks.append(&mut new);
@@ -335,7 +335,7 @@ pub fn map_block_id(map: &str) -> Option<String> {
 
 /// Takes the weapon blocks of maps that aren't on the server any more off it.
 pub fn prune(server_game: &Path) -> Result<bool, String> {
-    let (_, blocks) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
+    let (_, blocks) = cp::split_blocks(&read_text(&server_game.join(FILE_REL)));
     let mut any = false;
     for b in blocks {
         let Some(map) = b.id.strip_prefix("map.") else { continue };
@@ -367,7 +367,7 @@ pub fn send(local_game: &Path, server_game: &Path, add: &[String], remove: &[Str
             return Err(format!("{n} isn't one of your weapons."));
         }
     }
-    let (_, blocks) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
+    let (_, blocks) = cp::split_blocks(&read_text(&server_game.join(FILE_REL)));
     let before: BTreeSet<String> = blocks.iter().find(|b| b.id == ID).map(|b| sections(&b.body).into_keys().collect()).unwrap_or_default();
     let drop: BTreeSet<String> = remove.iter().map(|n| n.to_ascii_lowercase()).collect();
     let mut want: BTreeSet<String> = before.into_iter().filter(|n| mine.contains_key(n)).collect();

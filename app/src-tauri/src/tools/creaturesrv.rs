@@ -169,11 +169,11 @@ pub fn carry_map(local_game: &Path, game: &str, server_game: &Path, map: &str, e
 pub fn carry_types(local_game: &Path, game: &str, server_game: &Path, id: &str, used: &BTreeSet<String>, what: &str) -> Result<Value, String> {
     let id = id.to_string();
     let used = used.clone();
-    let local_ini = std::fs::read(local_game.join(INI)).map(|b| b.iter().map(|c| *c as char).collect::<String>()).unwrap_or_default();
+    let local_ini = std::fs::read(local_game.join(INI)).map(|b| crate::sys::game_text(&b)).unwrap_or_default();
     let found = collect(&local_ini, &used);
     let own_names: BTreeSet<String> = sections(&cp::split_blocks(&local_ini).0).into_iter().map(|(n, _)| n).collect();
     let server_ini_path = server_game.join(INI);
-    let old = std::fs::read(&server_ini_path).map(|b| b.iter().map(|c| *c as char).collect::<String>()).unwrap_or_default();
+    let old = std::fs::read(&server_ini_path).map(|b| crate::sys::game_text(&b)).unwrap_or_default();
     let (server_user, _) = cp::split_blocks(&old);
     let theirs: BTreeSet<String> = sections(&server_user).into_iter().map(|(n, _)| n).collect();
     // the block's previous version goes first (a map copied again brings what it uses now)
@@ -230,7 +230,7 @@ pub fn carry_types(local_game: &Path, game: &str, server_game: &Path, id: &str, 
     }
     b.push_str(&body);
     b.push_str(&format!("{END}{id}\n"));
-    let now = std::fs::read(&server_ini_path).map(|b| b.iter().map(|c| *c as char).collect::<String>()).unwrap_or_default();
+    let now = std::fs::read(&server_ini_path).map(|b| crate::sys::game_text(&b)).unwrap_or_default();
     let (user, mut blocks) = cp::split_blocks(&now);
     let (_, mut new) = cp::split_blocks(&b);
     blocks.append(&mut new);
@@ -240,7 +240,7 @@ pub fn carry_types(local_game: &Path, game: &str, server_game: &Path, id: &str, 
         std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.creaturepack.couldntSaveCreaturesIni", "Couldn't save creatures.ini ({{reason}}).").arg("reason", &e).en())?;
     }
     crate::sys::make_writable(&server_ini_path);
-    crate::sys::write_latin1_atomic(&server_ini_path, &text).map_err(|e| crate::i18n::Msg::new("tools.creaturepack.couldntSaveCreaturesIni", "Couldn't save creatures.ini ({{reason}}).").arg("reason", &e).en())?;
+    crate::sys::write_game_text_atomic(&server_ini_path, &text).map_err(|e| crate::i18n::Msg::new("tools.creaturepack.couldntSaveCreaturesIni", "Couldn't save creatures.ini ({{reason}}).").arg("reason", &e).en())?;
     Ok(json!({"types": types, "kept": kept, "skipped": skipped}))
 }
 
@@ -248,7 +248,7 @@ pub fn carry_types(local_game: &Path, game: &str, server_game: &Path, id: &str, 
 pub fn prune(server_game: &Path) -> Result<bool, String> {
     let p = server_game.join(INI);
     let Ok(raw) = std::fs::read(&p) else { return Ok(false) };
-    let text: String = raw.iter().map(|c| *c as char).collect();
+    let text = crate::sys::game_text(&raw);
     let (_, blocks) = cp::split_blocks(&text);
     let mut any = false;
     for b in blocks {

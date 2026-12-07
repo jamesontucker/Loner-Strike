@@ -1206,6 +1206,9 @@ pub fn check_with(types: &[Creature], installed: usize) -> Vec<Problem> {
         if t.display.len() > MAX_DISPLAY {
             out.push(problem(at, "display", Msg::new("creatures.check.displayLength", "The shown name is {{length}} characters; the game keeps {{max}}.").arg("length", t.display.len()).arg("max", MAX_DISPLAY).en(), true));
         }
+        if let Some(n) = super::weapons::shown_undrawn(&t.display) {
+            out.push(problem(at, "display", n, false));
+        }
         if t.display.contains(['\r', '\n']) {
             out.push(problem(at, "display", Msg::new("creatures.check.displayBreaks", "No line breaks in the shown name.").en(), true));
         }
@@ -2153,7 +2156,7 @@ fn read_text(p: &Path) -> Result<Option<String>, String> {
     match std::fs::metadata(p) {
         Err(_) => Ok(None),
         Ok(m) if m.len() > MAX_FILE => Err(format!("{} is too big to be a settings file.", p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())),
-        Ok(_) => crate::sys::read_latin1(p).map(Some).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntRead", "Couldn't read {{path}}: {{reason}}").arg("path", &p.display()).arg("reason", &e).en()),
+        Ok(_) => crate::sys::read_game_text(p).map(Some).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntRead", "Couldn't read {{path}}: {{reason}}").arg("path", &p.display()).arg("reason", &e).en()),
     }
 }
 
@@ -2165,7 +2168,7 @@ fn put(path: &Path, text: &str, reason: &str) -> Result<(), String> {
         std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntSave", "Couldn't save {{file}}: {{reason}}").arg("file", &file).arg("reason", &e).en())?;
     }
     crate::sys::make_writable(path);
-    crate::sys::write_latin1_atomic(path, text).map_err(|e| match e.kind() {
+    crate::sys::write_game_text_atomic(path, text).map_err(|e| match e.kind() {
         std::io::ErrorKind::PermissionDenied => format!("Loner-Strike isn't allowed to change {file}."),
         _ => format!("Couldn't save {file}: {e}"),
     })
@@ -2990,7 +2993,7 @@ async fn api_used_by(State(st): State<Shared>) -> Response {
                 let waves = read_text(&f.waves())?.unwrap_or_default();
                 let mut users = used_by(&ini, &waves, &maps, &modes);
                 // custom weapons whose behaviors spawn a type (Weapon Studio)
-                for w in super::weapons::parse(&crate::sys::read_latin1(&f.dir.join(super::weapons::FILE_REL)).unwrap_or_default()) {
+                for w in super::weapons::parse(&crate::sys::read_game_text(&f.dir.join(super::weapons::FILE_REL)).unwrap_or_default()) {
                     for t in super::weaponlayer::creature_types(&w.more) {
                         let u = User { kind: "weapon", name: if w.display.is_empty() { w.name.clone() } else { w.display.clone() }, id: w.name.clone() };
                         let list = users.entry(t).or_default();

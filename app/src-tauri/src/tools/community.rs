@@ -2047,7 +2047,7 @@ fn sha256_file(p: &Path) -> std::io::Result<String> {
 pub fn mode_choices(game_dir: &Path, graphs: &Path, lib: &[super::communitylib::Installed]) -> Vec<Value> {
     let gm = game_dir.join("addons/amxmodx/configs/gamemodes");
     let mut seen = std::collections::HashSet::new();
-    crate::extras::parse_modes(&crate::sys::read_latin1(&gm.join("modes.ini")).unwrap_or_default())
+    crate::extras::parse_modes(&crate::sys::read_game_text(&gm.join("modes.ini")).unwrap_or_default())
         .into_iter()
         .filter(|(id, _)| safe_mode_id(id) && seen.insert(id.clone()))
         .filter_map(|(id, name)| {
@@ -2376,7 +2376,7 @@ pub fn build_package(m: &MapFile, r: &Readiness, req: &PublishReq, out_dir: &Pat
     let mut map = r.map.clone();
     map.modes = req.modes.iter().map(|x| x.trim().to_ascii_lowercase()).filter(|x| safe_mode_id(x)).take(12).collect();
     map.modes.dedup();
-    let names = crate::extras::parse_modes(&crate::sys::read_latin1(&m.hl.join(&m.game).join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default());
+    let names = crate::extras::parse_modes(&crate::sys::read_game_text(&m.hl.join(&m.game).join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default());
     let known = r.map.mode_refs.clone();
     map.mode_refs = map
         .modes

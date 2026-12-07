@@ -58,7 +58,7 @@ fn credit_key(name: &str) -> String {
 }
 
 fn read_ini(dir: &Path) -> String {
-    crate::sys::read_latin1(&dir.join(FILE_REL)).unwrap_or_default()
+    crate::sys::read_game_text(&dir.join(FILE_REL)).unwrap_or_default()
 }
 
 /// A shared weapon's name: `gb<id>_<name>`, 24 at most (the HUD's weapon_lsw_ name).
@@ -417,7 +417,7 @@ pub fn read_pack(src: &Path, namespace: &str) -> Result<Option<Vec<Weapon>>, Str
     if !meta.is_file() || meta.len() > 256 << 10 {
         return Err("The weapons in this download can't be read (weapons/weapons.ini).".into());
     }
-    let text = std::fs::read(&p).map(|b| b.iter().map(|c| *c as char).collect::<String>()).map_err(|_| "The weapons in this download can't be read (weapons/weapons.ini).".to_string())?;
+    let text = std::fs::read(&p).map(|b| crate::sys::game_text(&b)).map_err(|_| "The weapons in this download can't be read (weapons/weapons.ini).".to_string())?;
     let list = weapons::parse(&text);
     if list.is_empty() {
         return Err("This download has no weapon in it (weapons/weapons.ini).".into());
@@ -1006,7 +1006,7 @@ pub fn used_by_except(game_dir: &Path, id: &str, except: &Except) -> Vec<String>
             if offers && !except.mode.is_empty() && low == format!("{}.weapons.ini", except.mode.to_ascii_lowercase()) {
                 continue;
             }
-            let Ok(body) = crate::sys::read_latin1(&e.path()) else { continue };
+            let Ok(body) = crate::sys::read_game_text(&e.path()) else { continue };
             let uses = body.lines().any(|l| {
                 let l = l.split(';').next().unwrap_or("").to_ascii_lowercase();
                 names_one(&l) || (offers && l.split_whitespace().next().is_some_and(|n| mine.iter().any(|m| m == n)))
@@ -1017,7 +1017,7 @@ pub fn used_by_except(game_dir: &Path, id: &str, except: &Except) -> Vec<String>
         }
     }
     // creature types that drop one: yours, and each installed block (not the one going with it)
-    let cini = crate::sys::read_latin1(&game_dir.join(super::creatures::FILE_REL)).unwrap_or_default();
+    let cini = crate::sys::read_game_text(&game_dir.join(super::creatures::FILE_REL)).unwrap_or_default();
     let (cuser, cblocks) = cp::split_blocks(&cini);
     for (n, body) in super::creaturesrv::sections(&cuser) {
         if names_one(&body) {
@@ -1067,7 +1067,7 @@ pub fn keep_block(game_dir: &Path, lib_key: &Path, id: &str, keep: &Path) -> Res
     std::fs::create_dir_all(keep.join("files")).map_err(|e| format!("Couldn't keep the weapons you have ({e})."))?;
     let fail = |e: std::io::Error| format!("Couldn't keep the weapons you have ({e}).");
     // (the block alone, written the way split_blocks reads it back)
-    crate::sys::write_latin1_atomic(&keep.join("block.ini"), &cp::join_blocks("", std::slice::from_ref(b))).map_err(fail)?;
+    crate::sys::write_game_text_atomic(&keep.join("block.ini"), &cp::join_blocks("", std::slice::from_ref(b))).map_err(fail)?;
     for rel in &b.wrote {
         let Some(src) = weapons::inside(game_dir, rel).filter(|p| p.is_file()) else { continue };
         let dst = keep.join("files").join(rel);
@@ -1091,7 +1091,7 @@ pub fn keep_block(game_dir: &Path, lib_key: &Path, id: &str, keep: &Path) -> Res
 /// back in the library and built again (`st`; none: built with the next install). Without a kept
 /// block (there was none before), the current one just goes.
 pub fn restore_kept(st: Option<&Shared>, game_dir: &Path, lib_key: &Path, id: &str, keep: &Path) -> Result<(), String> {
-    let kept = std::fs::read(keep.join("block.ini")).ok().map(|b| b.iter().map(|c| *c as char).collect::<String>());
+    let kept = std::fs::read(keep.join("block.ini")).ok().map(|b| crate::sys::game_text(&b));
     // the update's block (its files and logic) out first
     super::weaponsend::drop_block(game_dir, id)?;
     let Some(kept) = kept else { return Ok(()) };

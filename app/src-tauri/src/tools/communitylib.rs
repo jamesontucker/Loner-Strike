@@ -454,7 +454,7 @@ pub fn mode_clash(game_dir: &Path, graphs: &Path, lib: &[Installed], id: &str, m
     if graphs.join(format!("{id}.graph.json")).is_file() {
         return Some(format!("One of your own Game Mode Studio modes is called \"{id}\". Rename yours (or remove it) first."));
     }
-    let modes = crate::extras::parse_modes(&crate::sys::read_latin1(&game_dir.join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default());
+    let modes = crate::extras::parse_modes(&crate::sys::read_game_text(&game_dir.join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default());
     if modes.iter().any(|(m, _)| m == id) {
         return Some(format!("Your game already has a mode called \"{id}\"."));
     }
@@ -600,7 +600,7 @@ pub fn remix(dir: &Path, graphs: &Path, game_dir: Option<&Path>, it: &Installed)
     let text = crate::caps::read_text(&src, "mode's graph", 2 << 20).map_err(|e| if e.contains("too big") { e } else { "This mode's graph isn't in the library any more. Install it again.".to_string() })?;
     let mut raw: Value = serde_json::from_str(&text).map_err(|_| crate::i18n::Msg::new("tools.communitylib.modesGraphCouldntRead", "This mode's graph couldn't be read.").en())?;
     let g0 = super::studio::graph::parse(&text)?;
-    let modes = game_dir.map(|d| crate::extras::parse_modes(&crate::sys::read_latin1(&d.join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default())).unwrap_or_default();
+    let modes = game_dir.map(|d| crate::extras::parse_modes(&crate::sys::read_game_text(&d.join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default())).unwrap_or_default();
     let id = remix_id(&g0.mode.id, &|c| graphs.join(format!("{c}.graph.json")).exists() || modes.iter().any(|(m, _)| m == c));
     let name: String = format!("{} remix", g0.mode.name).chars().take(40).collect();
     raw["mode"]["id"] = json!(id);
