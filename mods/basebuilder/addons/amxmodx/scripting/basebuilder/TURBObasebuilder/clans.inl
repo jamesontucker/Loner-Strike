@@ -556,7 +556,7 @@ public createClanHandle(id){
 	
 	new clanName[64];
 	
-	read_args(clanName, sizeof(clanName));
+	read_args(clanName, sizeof(clanName) - 1);
 	remove_quotes(clanName);
 	trim(clanName);
 	
@@ -882,7 +882,7 @@ public checkCodeMotd(id){
 	ArrayGetArray(bbClans, get_clan_id(clan[id]), bbClan);
 	
 	new codeMotd[20];
-	read_args(codeMotd, sizeof(codeMotd));
+	read_args(codeMotd, sizeof(codeMotd) - 1);
 	remove_quotes(codeMotd);
 	trim(codeMotd);
 	
@@ -948,7 +948,7 @@ public checkNameClan(id){
 	if(!(get_user_status(id) == STATUS_LEADER || is_user_connected(id) || clan[id])) return;
 	
 	new nameClan[17];
-	read_args(nameClan, sizeof(nameClan));
+	read_args(nameClan, sizeof(nameClan) - 1);
 	remove_quotes(nameClan);
 	trim(nameClan);
 	
@@ -1254,7 +1254,7 @@ public memberMenu_2(id, menu, item){
 		return PLUGIN_HANDLED;
 	}
 	
-	format(chosenName[id], sizeof(chosenName), szName);
+	copy(chosenName[id], sizeof(chosenName[]) - 1, szName);
 
 	new menu = menu_create("\r[BaseBuilder]\y Member", "member_options_menu_handle");
 
@@ -1382,7 +1382,7 @@ public depositNuggetHandle(id){
 	
 	new nuggetData[16], nuggetAmount;
 	
-	read_args(nuggetData, sizeof(nuggetData));
+	read_args(nuggetData, sizeof(nuggetData) - 1);
 	remove_quotes(nuggetData);
 
 	nuggetAmount = str_to_num(nuggetData);
@@ -1426,7 +1426,7 @@ public  updateInfo(id){
 
 	new szArg[MAXLEN];
 	
-	read_args(szArg, sizeof(szArg));
+	read_args(szArg, sizeof(szArg) - 1);
 	remove_quotes(szArg);
 	trim(szArg);
 	
@@ -1489,10 +1489,10 @@ stock get_user_status(id){
 	return status;
 }
 stock save_member(id, status = 0, change = 0, const name[] = ""){
-	new queryData[128], safeName[64];
+	new queryData[256], safeName[130];
 
-	if (strlen(name)) replace_all_string(name, safeName, sizeof(safeName));
-	else copy(safeName, sizeof(safeName), userName[id]);
+	if (strlen(name)) sqlQuote(name, safeName, sizeof(safeName) - 1);
+	else sqlQuote(userName[id], safeName, sizeof(safeName) - 1);
 
 	if (status) {
 		if (change) format(queryData, sizeof(queryData), "UPDATE `players` SET clan = '%d', flag = '%d' WHERE name = '%s'", clan[id], status, safeName);
@@ -1503,29 +1503,30 @@ stock save_member(id, status = 0, change = 0, const name[] = ""){
 
 }
 stock add_deposited_nugget(id, nugget){
-	new queryData[128];
+	new queryData[256], safeName[67];
 
-	format(queryData, sizeof(queryData), "UPDATE `players` SET clannugget = clannugget + %d WHERE name = '%s'", nugget, userName[id]);
+	sqlQuote(userName[id], safeName, sizeof(safeName) - 1);
+	format(queryData, sizeof(queryData) - 1, "UPDATE `players` SET clannugget = clannugget + %d WHERE name = '%s'", nugget, safeName);
 
 	SQL_ThreadQuery(sql, "saveStatsHandlerSql", queryData);
 }
 stock update_clan_name(clan, clanName[], clanNameLength){
-	new queryData[512], oldClanName[MAX_NAME], safeOldClanName[MAX_SAFE_NAME], safeClanName[MAX_SAFE_NAME];
+	new queryData[512], oldClanName[64], safeOldClanName[130], safeClanName[130];
 
-	get_clan_info(clan, CLAN_NAME, oldClanName, sizeof(oldClanName));
+	get_clan_info(clan, CLAN_NAME, oldClanName, sizeof(oldClanName) - 1);
 	set_clan_info(clan, CLAN_NAME, _, clanName, clanNameLength);
 
-	replace_all_string(oldClanName, safeOldClanName, sizeof(safeOldClanName));
-	replace_all_string(clanName, safeClanName, sizeof(safeClanName));
+	sqlCleanQuote(oldClanName, safeOldClanName, sizeof(safeOldClanName) - 1);
+	sqlCleanQuote(clanName, safeClanName, sizeof(safeClanName) - 1);
 
-	format(queryData, sizeof(queryData), "UPDATE `clans` SET `name` = ^"%s^" WHERE `name` = ^"%s^"", safeClanName, safeOldClanName);
+	format(queryData, sizeof(queryData), "UPDATE `clans` SET `name` = '%s' WHERE `name` = '%s'", safeClanName, safeOldClanName);
 
 	SQL_ThreadQuery(sql, "saveStatsHandlerSql", queryData);
 }
 stock check_clan_name(const clanName[]){
-	new queryData[128], safeClanName[64], error[128], errorNum, bool:foundClan;
+	new queryData[256], safeClanName[130], error[128], errorNum, bool:foundClan;
 
-	replace_all_string(clanName, safeClanName, sizeof(safeClanName));
+	sqlCleanQuote(clanName, safeClanName, sizeof(safeClanName) - 1);
 	
 	format(queryData, sizeof(queryData), "SELECT * FROM `clans` WHERE `name` = '%s'", safeClanName);
 	
@@ -1548,11 +1549,11 @@ stock check_clan_name(const clanName[]){
 	return foundClan;
 }
 stock check_user_clan(const userName[]){
-	new queryData[128], safeUserName[64], error[128], errorNum, bool:foundClan;
+	new queryData[256], safeUserName[130], error[128], errorNum, bool:foundClan;
 
-	replace_all_string(userName, safeUserName, sizeof(safeUserName));
+	sqlQuote(userName, safeUserName, sizeof(safeUserName) - 1);
 	
-	format(queryData, sizeof(queryData), "SELECT * FROM `players` WHERE `name` = '%s' AND clan > 0", userName);
+	format(queryData, sizeof(queryData), "SELECT * FROM `players` WHERE `name` = '%s' AND clan > 0", safeUserName);
 	
 	new Handle:connectHandle = SQL_Connect(sql, errorNum, error, sizeof(error));
 	
@@ -1573,9 +1574,9 @@ stock check_user_clan(const userName[]){
 	return foundClan;
 }
 stock createClan(id, const clanName[]){
-	new bbClan[clanInfo], queryData[256], safeClanName[64], error[128], errorNum;
+	new bbClan[clanInfo], queryData[512], safeClanName[130], error[128], errorNum;
 
-	replace_all_string(clanName, safeClanName, sizeof(safeClanName));
+	sqlCleanQuote(clanName, safeClanName, sizeof(safeClanName) - 1);
 	
 	format(queryData, sizeof(queryData), "INSERT INTO `clans` (`name`, `createDate`, `info`, `upgradetime`) VALUES ('%s', CURRENT_TIMESTAMP, 'Brak Ogloszenia', '%d');", safeClanName, get_systime());
 	
@@ -1692,9 +1693,21 @@ stock set_clan_info(clan, info, value = 0, dataSet[] = "", dataLength = 0){
 		break;
 	}
 }
+// Text for a query, between single quotes. The buffer needs twice the text's length plus one.
+stock sqlQuote(const source[], dest[], length){
+	dest[0] = 0;
+	if(connection != Empty_Handle) SQL_QuoteString(connection, dest, length, source);
+}
+// The same for clan text, which is saved without the characters sql_string takes out
+stock sqlCleanQuote(const source[], dest[], length){
+	new clean[65];
+	copy(clean, sizeof(clean) - 1, source);
+	replace_all_string("_", clean, sizeof(clean) - 1);
+	sqlQuote(clean, dest, length);
+}
 public replace_all_string(const source[], dest[], length) sql_string(source, dest, length);
 stock sql_string(const source[], dest[], length){
-	new const invalidChars[][] ={ "/", "\", "", "*", ":", "?", "^"", "<", ">", "'"};
+	new const invalidChars[][] ={ "/", "\", "*", ":", "?", "^"", "<", ">", "'"};
 	
 	if(!(equal(source, "_")))	
 		copy(dest, length, source);

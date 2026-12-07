@@ -69,11 +69,14 @@ public muteMenuType_2(id, menu, item){
 				logBB(id, LOG_MUTE, "mute_player", "muted player [%s] for the MAP", userName[target]);
 			}
 			case 1:{
-				new queryData[128], tempId[2];
+				new queryData[256], safeName[67], safeTarget[67], tempId[2];
 				tempId[0] = id;
 				tempId[1] = target;
 				
-				format(queryData, sizeof(queryData) - 1, "INSERT INTO `mutedplayers` (`nameplayer`, `mutedplayer`) VALUES (^"%s^", ^"%s^");", userName[id], userName[target]);
+				sqlQuote(userName[id], safeName, sizeof(safeName) - 1);
+				sqlQuote(userName[target], safeTarget, sizeof(safeTarget) - 1);
+				
+				format(queryData, sizeof(queryData) - 1, "INSERT INTO `mutedplayers` (`nameplayer`, `mutedplayer`) VALUES ('%s', '%s');", safeName, safeTarget);
 	
 				SQL_ThreadQuery(sql, "saveStatsHandlerSql", queryData, tempId, sizeof(tempId));
 				

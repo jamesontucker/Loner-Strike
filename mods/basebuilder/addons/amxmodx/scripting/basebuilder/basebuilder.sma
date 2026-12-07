@@ -1071,6 +1071,7 @@ public client_disconnected(id){
 public client_connect(id){
 	userRoundTeam[id] = 0;
 	get_user_name(id, userName[id], sizeof(userName[]) -1 );
+	replace_all_string("_", userName[id], sizeof(userName[]) - 1);
 		
 	new bool:kick = false;
 	
@@ -1086,8 +1087,6 @@ public client_connect(id){
 		return;
 	}
 	
-	replace_all_string("_", userName[id], sizeof(userName[]));
-		
 	new steam[35], ip[32];
 	
 	get_user_ip(id, ip, sizeof(ip) - 1, 1);
@@ -1098,7 +1097,7 @@ public client_connect(id){
 	
 	addToReconnect(id, 0);
 	
-	copy(userPassword[id], sizeof(userPassword[]), "_");
+	copy(userPassword[id], sizeof(userPassword[]) - 1, "_");
 	
 	userLoadVault[id]		= 	false;
 	userNugget[id] 			= 	0;

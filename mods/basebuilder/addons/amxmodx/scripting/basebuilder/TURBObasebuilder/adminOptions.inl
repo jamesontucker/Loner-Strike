@@ -491,7 +491,7 @@ public choosePlayer(id, item){
 				format(gText, sizeof(gText), "\w%s\d [%s%s\d]", userName[i], (get_user_team(i) == USER_ZOMBIE) ? "\y" : (get_user_team(i) == USER_HUMAN ) ? "\r" : "\d", teamNames[get_user_team(i)][1]);
 			}
 			case MENU_PASSWORD:{ 
-				format(gText, sizeof(gText), "\y%s -\d [\r%s\d]", userName[i], strlen(userPassword[i])>1?userPassword[i]:"_");
+				format(gText, sizeof(gText), "\y%s -\d [\r%s\d]", userName[i], strlen(userPassword[i])>1?"password set":"no password");
 			}
 			case MENU_GIVING_VIP:{
 				daysLeft = (timeVip[i] - get_systime());
@@ -716,11 +716,14 @@ public choosePlayer_2(id, menu, item){
 			
 			TrieDeleteKey(userMutes[id], userName[target]);
 			
-			new queryData[128], tempId[2];
+			new queryData[256], safeName[67], safeTarget[67], tempId[2];
 			tempId[0] = id;
 			tempId[1] = target;
 				
-			format(queryData, sizeof(queryData) - 1, "DELETE FROM `mutedplayers` WHERE `nameplayer` = '%s' AND `mutedplayer` = '%s';", userName[id], userName[target]);
+			sqlQuote(userName[id], safeName, sizeof(safeName) - 1);
+			sqlQuote(userName[target], safeTarget, sizeof(safeTarget) - 1);
+			
+			format(queryData, sizeof(queryData) - 1, "DELETE FROM `mutedplayers` WHERE `nameplayer` = '%s' AND `mutedplayer` = '%s';", safeName, safeTarget);
 	
 			SQL_ThreadQuery(sql, "saveStatsHandlerSql", queryData, tempId, sizeof(tempId));
 			

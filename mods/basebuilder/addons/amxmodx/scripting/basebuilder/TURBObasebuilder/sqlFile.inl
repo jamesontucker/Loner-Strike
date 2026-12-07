@@ -178,11 +178,13 @@ public loadStatsSql(id, typeLoad){
 		log_amx("[SQL-LOG] No connection");
 		return PLUGIN_CONTINUE;
 	}
-	new queryData[256];
+	new queryData[512], safeName[67];
 	new tempId[2];
 	
 	tempId[0] = id;
 	tempId[1] = typeLoad;
+	
+	sqlQuote(userName[id], safeName, sizeof(safeName) - 1);
 
 	switch(typeLoad){
 		
@@ -191,7 +193,7 @@ public loadStatsSql(id, typeLoad){
 			format( queryData, sizeof(queryData), "\
 			SELECT * \
 				FROM `players` \
-				WHERE `name`='%s'", userName[id]);
+				WHERE `name`='%s'", safeName);
 		}
 		case 1: format(queryData, sizeof(queryData), "\
 			SELECT `name`, `kills`, `deaths`, `points` \
@@ -219,7 +221,7 @@ public loadStatsSql(id, typeLoad){
 				FROM `players` a \
 				JOIN `clans` b \
 				ON a.clan = b.idclans \
-				WHERE a.name = '%s'", userName[id]);
+				WHERE a.name = '%s'", safeName);
 		case 5: format(queryData, sizeof(queryData), "\
 			SELECT name, members, kills, level, createDate \
 				FROM `clans` \
@@ -301,7 +303,7 @@ public loadStatsSql(id, typeLoad){
 		case 19: format(queryData, sizeof(queryData), "\
 			SELECT \
 				* FROM `mutedplayers` \
-				WHERE nameplayer = ^"%s^"", userName[id]);
+				WHERE nameplayer = '%s'", safeName);
 			
 	}
 	SQL_ThreadQuery(sql, "loadStatsHandlerSql", queryData, tempId, sizeof(tempId));
@@ -323,8 +325,9 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 	switch(typeLoad){
 		case 0:{
 			if( !SQL_MoreResults(query) ){
-				new queryData[128], tempId[2];
-				format(queryData, sizeof(queryData), "INSERT INTO `players` (`name`, `pass`,`firstlogin`) VALUES ('%s', '_', CURRENT_TIMESTAMP)",userName[id]);
+				new queryData[256], safeName[67], tempId[2];
+				sqlQuote(userName[id], safeName, sizeof(safeName) - 1);
+				format(queryData, sizeof(queryData), "INSERT INTO `players` (`name`, `pass`,`firstlogin`) VALUES ('%s', '_', CURRENT_TIMESTAMP)", safeName);
 				SQL_ThreadQuery(sql, "saveStatsHandlerSql", queryData, tempId, sizeof(tempId));
 				
 				loadStatsSql(id, 0);
@@ -1022,40 +1025,46 @@ public saveStatsSql(id, typeSave){
 	if(!sqlConnected) return PLUGIN_CONTINUE;
 	if(!userLoaded[id]) return PLUGIN_CONTINUE;
 	
-	new queryData[256], tempId[2];
+	new queryData[512], safeName[67], tempId[2];
 	
 	tempId[0] = id;
+	sqlQuote(userName[id], safeName, sizeof(safeName) - 1);
 	
 	switch(typeSave){
 		case 0:{
 			format(queryData, sizeof(queryData), "\
 			UPDATE `players`\
 				SET `kills`='%d', `deaths`='%d', `points`='%d', `maxDamage`='%d'\
-				WHERE `name` ='%s'", userKills[id], userDeaths[id], userPoints[id], userMaxDmg[id], userName[id]);
+				WHERE `name` ='%s'", userKills[id], userDeaths[id], userPoints[id], userMaxDmg[id], safeName);
 		}
 		case 1:{
+			new safePassword[25], safeIp[MAXBITIP * 2 + 1], safeSid[MAXBITAUTHID * 2 + 1];
+			sqlQuote(userPassword[id], safePassword, sizeof(safePassword) - 1);
+			sqlQuote(userIp[id], safeIp, sizeof(safeIp) - 1);
+			sqlQuote(userSid[id], safeSid, sizeof(safeSid) - 1);
+			
 			format(queryData, sizeof(queryData), "\
 			UPDATE `players`\
 				SET `pass`='%s', `ipLogin`='%s', `sidLogin`='%s'\
-				WHERE `name` ='%s'", strlen(userPassword[id])>1?userPassword[id]:"_", strlen(userIp[id])>1?userIp[id]:"_", strlen(userSid[id])>1?userSid[id]:"_",  userName[id]);
+				WHERE `name` ='%s'", strlen(safePassword)>1?safePassword:"_", strlen(safeIp)>1?safeIp:"_", strlen(safeSid)>1?safeSid:"_", safeName);
 		}
 		case 2:{
 			format(queryData, sizeof(queryData), "\
 			UPDATE `players`\
 				SET `timePlay`='%d', `lastlogin`= CURRENT_TIMESTAMP \
-				WHERE `name` ='%s'", (floatround(userTime[id] +=  get_gametime()-userTimeConnectServer[id])), userName[id]);
+				WHERE `name` ='%s'", (floatround(userTime[id] +=  get_gametime()-userTimeConnectServer[id])), safeName);
 		}
 		case 3:{
 			format(queryData, sizeof(queryData), "\
 			UPDATE `players`\
 				SET `level`='%d', `xp`='%0.2f'\
-				WHERE `name` ='%s'", userLevel[id],userExp[id], userName[id]);
+				WHERE `name` ='%s'", userLevel[id],userExp[id], safeName);
 		}
 		case 4:{
 			format(queryData, sizeof(queryData), "\
 			UPDATE `players`\
 				SET `nuggets`='%d', `bones`='%d'\
-				WHERE `name` ='%s'", userNugget[id], userBone[id], userName[id]);
+				WHERE `name` ='%s'", userNugget[id], userBone[id], safeName);
 		}
 		
 		
@@ -1122,13 +1131,13 @@ public saveStatsHandlerSql(failState, Handle:query, error[], errorNum, data[], d
 	return PLUGIN_CONTINUE;
 }
 public save_clan(clan){
-	static queryData[512], safeClanName[64],safeClanInfo[43], safeClanMotd[22], bbClan[clanInfo];
+	static queryData[1024], safeClanName[130], safeClanInfo[130], safeClanMotd[43], bbClan[clanInfo];
 	
 	ArrayGetArray(bbClans, clan, bbClan);
 
-	replace_all_string(bbClan[CLAN_NAME], safeClanName, sizeof(safeClanName));
-	replace_all_string(bbClan[CLAN_INFO], safeClanInfo, sizeof(safeClanInfo));
-	replace_all_string(bbClan[CLAN_MOTD], safeClanMotd, sizeof(safeClanMotd));
+	sqlCleanQuote(bbClan[CLAN_NAME], safeClanName, sizeof(safeClanName) - 1);
+	sqlCleanQuote(bbClan[CLAN_INFO], safeClanInfo, sizeof(safeClanInfo) - 1);
+	sqlCleanQuote(bbClan[CLAN_MOTD], safeClanMotd, sizeof(safeClanMotd) - 1);
 	
 	format(queryData, sizeof(queryData), "\
 	UPDATE `clans`\

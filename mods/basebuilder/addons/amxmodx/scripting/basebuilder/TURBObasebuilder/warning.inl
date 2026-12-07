@@ -67,7 +67,7 @@ public writeWarning(id){
 	
 	new szArg[MAXLEN];
 	
-	read_args(szArg, sizeof(szArg));
+	read_args(szArg, sizeof(szArg) - 1);
 	remove_quotes(szArg);
 	trim(szArg);
 	
@@ -260,7 +260,7 @@ public warningDesc_2(id, item){
 }
 public  updateWarning(id){
 	
-	new queryData[256], tempId[3];
+	new queryData[512], tempId[3];
 	
 	tempId[0] = id;
 	tempId[1] = userWarningInfo[id];
@@ -268,7 +268,7 @@ public  updateWarning(id){
 	
 	new szArg[MAXLEN];
 	
-	read_args(szArg, sizeof(szArg));
+	read_args(szArg, sizeof(szArg) - 1);
 	remove_quotes(szArg);
 	trim(szArg);
 	
@@ -286,7 +286,10 @@ public  updateWarning(id){
 		return;
 	}
 	
-	format(queryData, sizeof(queryData), "UPDATE `warnings` SET `desc`='%s' WHERE `idplayer`='%d' AND `idwarning`='%d'", szArg, userSqlId[tempId[1]], tempId[2]);
+	new safeDesc[MAXLEN * 2 + 1];
+	sqlQuote(szArg, safeDesc, sizeof(safeDesc) - 1);
+	
+	format(queryData, sizeof(queryData) - 1, "UPDATE `warnings` SET `desc`='%s' WHERE `idplayer`='%d' AND `idwarning`='%d'", safeDesc, userSqlId[tempId[1]], tempId[2]);
 	SQL_ThreadQuery(sql, "saveStatsHandlerSql", queryData, tempId, sizeof(tempId));
 	
 	logBB(id, LOG_WARNING, "update", "updated a warning of [%s], new text [%s]", userName[tempId[1]], szArg);
@@ -324,14 +327,17 @@ public  removeWarning(id){
 	warningInfo(id);
 }
 public saveWarning(id, target){
-	new queryData[256], tempId[2];
+	new queryData[512], safeDesc[MAXLEN * 2 + 1], safeMap[MAXLEN * 2 + 1], tempId[2];
+	
+	sqlQuote(userWarningName[target], safeDesc, sizeof(safeDesc) - 1);
+	sqlQuote(userWarningMap[target], safeMap, sizeof(safeMap) - 1);
 	
 	tempId[0] = id;
 	tempId[1] = target;
 			
 	format(queryData, sizeof(queryData), "\
 				INSERT INTO `warnings` (`idplayer`, `idadmin`, `desc`, `time`, `map`)\
-				VALUES (%d,%d,'%s','%s','%s')", userSqlId[target], userSqlId[id], userWarningName[target], userWarningTime[target], userWarningMap[target]);
+				VALUES (%d,%d,'%s','%s','%s')", userSqlId[target], userSqlId[id], safeDesc, userWarningTime[target], safeMap);
 	
 	SQL_ThreadQuery(sql, "saveStatsHandlerSql", queryData, tempId, sizeof(tempId));
 

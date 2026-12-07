@@ -104,11 +104,11 @@ public mainMenuAccount_2(id, menu, item){
 }
 public readPassword(id){		
 	
-	new szArg[12];
+	new szArg[32];
 
-	read_argv(1, szArg, sizeof(szArg));
-	replace_all(szArg, sizeof(szArg), "^"", "");
-	replace_all(szArg, sizeof(szArg), " ", "");
+	read_argv(1, szArg, sizeof(szArg) - 1);
+	replace_all(szArg, sizeof(szArg) - 1, "^"", "");
+	replace_all(szArg, sizeof(szArg) - 1, " ", "");
 	
 	if( strlen(szArg) < 3 ){
 		chatPrint(id, PREFIX_NORMAL, "That password is too short^3 ( 11 characters at most )" );
@@ -140,7 +140,7 @@ public readPassword(id){
 
 		logBB(id, LOG_ACCOUNT, "change", "set a password");
 		
-		copy(userPassword[id], sizeof(userPassword[]), szArg);
+		copy(userPassword[id], sizeof(userPassword[]) - 1, szArg);
 		mainMenuAccount(id);
 	}
 	
