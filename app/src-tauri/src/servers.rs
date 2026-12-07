@@ -541,17 +541,23 @@ pub(crate) fn friends(data: &Path) -> Option<Value> {
 }
 
 /// A Linux server's secret files moved to their .ini names on its machine (gamesecrets.rs),
-/// once a session: at a start (`force`: again if it didn't work before), or the first time the
-/// app reaches it. Its old .txt/.json ones are deleted there.
+/// once a session: at a start (`force`: whenever it was last tried), when the app talks to it, or
+/// in the background (sync_loop). A machine that couldn't be reached is tried again after two
+/// minutes.
 pub(crate) fn migrate_remote_secrets(r: &crate::remote::RemoteInfo, id: &str, game: &str, force: bool) {
     static DONE: Mutex<Option<std::collections::HashSet<String>>> = Mutex::new(None);
-    static TRIED: Mutex<Option<std::collections::HashSet<String>>> = Mutex::new(None);
+    static TRIED: Mutex<Option<HashMap<String, Instant>>> = Mutex::new(None);
     if DONE.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(Default::default).contains(id) {
         return;
     }
     // (a machine that can't be reached isn't asked on every status read)
-    if !TRIED.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(Default::default).insert(id.to_string()) && !force {
-        return;
+    {
+        let mut tried = TRIED.lock().unwrap_or_else(|e| e.into_inner());
+        let tried = tried.get_or_insert_with(Default::default);
+        if !secrets_retry_due(tried.get(id).map(|t| t.elapsed()), force) {
+            return;
+        }
+        tried.insert(id.to_string(), Instant::now());
     }
     let data = format!("\"$HOME\"/{}", crate::remote::shell_quote(&format!("{}/{game}/addons/amxmodx/data/gamemodes", crate::remote::server_dir(id))));
     // (and a voice service written before 1.2, which names the RCON password file: its new name)
@@ -560,7 +566,7 @@ pub(crate) fn migrate_remote_secrets(r: &crate::remote::RemoteInfo, id: &str, ga
         crate::voice::unit(id)
     );
     match crate::remote::exec_quick(r, &(crate::gamesecrets::migrate_sh(&data) + "; " + &crate::gamesecrets::tighten_sh(&crate::remote::unit(id)) + &voice)) {
-        Ok((0, _)) => {
+        Ok((0, out)) if !out.contains(crate::gamesecrets::NOT_MOVED) => {
             DONE.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(Default::default).insert(id.to_string());
         }
         Ok((_, out)) => crate::diagnostics::log_error("secret files", out.trim()),
@@ -568,12 +574,21 @@ pub(crate) fn migrate_remote_secrets(r: &crate::remote::RemoteInfo, id: &str, ga
     }
 }
 
+/// Whether a machine's secret files are tried now: never before, two minutes since, or `force`
+fn secrets_retry_due(since: Option<Duration>, force: bool) -> bool {
+    force || since.is_none_or(|t| t >= Duration::from_secs(120))
+}
+
 /// A server's secret files on this computer moved to their .ini names (gamesecrets.rs).
 /// (A Linux server's copy here too: what goes up to its machine.)
 pub(crate) fn migrate_local_secrets(e: &Entry) {
     let g = e.dir.join(&e.game);
-    crate::gamesecrets::migrate(&g.join("addons/amxmodx/data/gamemodes"));
-    crate::gamesecrets::tighten(&g);
+    if g.join("addons/amxmodx/plugins/gamemodes.amxx").is_file() {
+        crate::gamesecrets::ready_game(&g);
+    } else {
+        crate::gamesecrets::migrate(&g.join("addons/amxmodx/data/gamemodes"));
+        crate::gamesecrets::tighten(&g);
+    }
 }
 
 /// The join password, as the Friends tab keeps it (empty: none).
@@ -1999,6 +2014,10 @@ pub fn sync_loop() {
                 match sync(&e, false) {
                     Ok(_) => {
                         wait.remove(&e.id);
+                        // (a machine that was away when the app opened: once a session)
+                        if let Some(r) = &e.remote {
+                            migrate_remote_secrets(r, &e.id, &e.game, false);
+                        }
                         // start options saved while the machine couldn't be reached, or its
                         // service and helpers (lsrcon) from an older Loner-Strike: written
                         // again now (checked once a run; it doesn't restart the server)
@@ -4461,6 +4480,8 @@ async fn api_set_rcon_password(UrlPath(id): UrlPath<String>, headers: HeaderMap,
         std::fs::create_dir_all(&data).map_err(|err| err.to_string())?;
         sys::write_secret(&data.join(crate::gamesecrets::PANEL_RCON), format!("{pw}\n").as_bytes()).map_err(|err| err.to_string())?;
         let _ = std::fs::remove_file(data.join("panel_rcon.txt"));
+        // (friends.cfg has it too, for an older plugin)
+        crate::gamesecrets::ready_game(&e.dir.join(&e.game));
         forget(&id);
         // on another machine: the file goes up, and the service's copy (read at start) too
         if e.remote.is_some() && e.ready {
@@ -5460,6 +5481,15 @@ mod tests {
         assert!(!answer.exists());
         assert!(matches!(claim_of(&g.data), Some(ClaimState::Waiting(_))));
         let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// A machine that was away when the app opened is tried again in the same session
+    #[test]
+    fn secret_files_are_tried_again() {
+        assert!(secrets_retry_due(None, false));
+        assert!(!secrets_retry_due(Some(Duration::from_secs(5)), false), "not on every status read");
+        assert!(secrets_retry_due(Some(Duration::from_secs(120)), false));
+        assert!(secrets_retry_due(Some(Duration::from_secs(5)), true), "a start");
     }
 
     #[test]

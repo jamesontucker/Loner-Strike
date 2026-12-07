@@ -196,6 +196,22 @@ fn edited_configs_are_kept() {
     let _ = std::fs::remove_dir_all(root);
 }
 
+/// An always-on plugin that didn't build leaves "core" outdated (offered again); a mode's own
+/// plugin doesn't, and a build that works clears it
+#[test]
+fn core_is_outdated_until_its_plugins_build() {
+    let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "corever-").unwrap();
+    let mut rec = Record::open(&root);
+    let failed = super::core::always_on_failed(&["gm_race".to_string(), "gamemodes".to_string()]);
+    assert_eq!(failed, vec!["gamemodes".to_string()]);
+    rec.done("core", core_version(&repo_root(), &failed)).unwrap();
+    assert!(rec.installed("core"));
+    assert_eq!(outdated(&repo_root(), &rec), vec!["core".to_string()]);
+    rec.done("core", core_version(&repo_root(), &super::core::always_on_failed(&["gm_race".to_string()]))).unwrap();
+    assert!(outdated(&repo_root(), &rec).is_empty());
+    let _ = std::fs::remove_dir_all(root);
+}
+
 /// A 0.1.2 game (foundation noted as 1, the original ReGameDLL) is offered the forked one
 /// once; after that the foundation isn't flagged again
 #[test]

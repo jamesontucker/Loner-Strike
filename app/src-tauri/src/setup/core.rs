@@ -233,6 +233,11 @@ pub fn plugins(rec: &mut Record, ctx: &Ctx) -> Result<Vec<String>, String> {
     Ok(failed)
 }
 
+/// The plugins that load in every mode among those that didn't compile (`failed`)
+pub fn always_on_failed(failed: &[String]) -> Vec<String> {
+    failed.iter().filter(|f| ALWAYS_ON.contains(&f.as_str())).cloned().collect()
+}
+
 /// Built-in modes that can't run: their <mode>.plugins.ini lists one of our plugins that
 /// didn't compile and has no .amxx in the game (an update keeps the last good build).
 /// (id, name) each, for leaving them out of the mode list.

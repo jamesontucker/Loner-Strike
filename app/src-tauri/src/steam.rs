@@ -351,7 +351,7 @@ pub fn launch(hl: &Path, appid: &str, args: &[String]) -> Result<(), String> {
     }
     // the game's secret files under names it never serves, before it can host with them
     for g in ["cstrike", "czero"] {
-        crate::gamesecrets::ready_own_game(&hl.join(g));
+        crate::gamesecrets::ready_game(&hl.join(g));
     }
     if !via_steam(hl) {
         return launch_direct(hl, if appid == "80" { "czero" } else { "cstrike" }, args);

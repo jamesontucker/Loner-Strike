@@ -464,7 +464,7 @@ impl Sharing {
         }
         lines.push(format!("sv_password \"{password}\""));
         // a dedicated server's "bots play on an empty server" line stays (servers.rs write_join),
-        // and the own game's RCON password (gamesecrets::ready_own_game)
+        // and the own game's RCON password (gamesecrets::ready_game)
         let kept: Vec<String> = std::fs::read_to_string(data.join("friends.cfg"))
             .unwrap_or_default()
             .lines()

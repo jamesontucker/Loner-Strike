@@ -774,7 +774,8 @@ apply_panel_rcon()
 }
 
 // Secret files from before 1.2 under .txt/.json names: moved to their .ini names (the app does
-// the same), the old ones deleted. An old plain-text claim code is only deleted.
+// the same), an old one deleted only when nothing in it would be lost: one that can't be moved
+// stays and is tried again on the next map. An old plain-text claim code is only deleted.
 migrate_secret_files()
 {
 	migrate_secret("panel_rcon.txt", "panel_rcon.ini", true)
@@ -791,9 +792,36 @@ migrate_secret(const old[], const now[], bool:keep)
 	if (!file_exists(from))
 		return
 	formatex(to, charsmax(to), "%s/%s", g_DataDir, now)
-	if (keep && !file_exists(to) && rename_file(from, to, 1))
-		return
+	if (keep)
+	{
+		if (!file_exists(to))
+		{
+			rename_file(from, to, 1)
+			return
+		}
+		if (!same_file(from, to))
+			return
+	}
 	delete_file(from)
+}
+
+bool:same_file(const a[], const b[])
+{
+	new fa = fopen(a, "rb"), fb = fopen(b, "rb")
+	new bool:same = fa && fb
+	while (same)
+	{
+		new c = fgetc(fa)
+		if (c != fgetc(fb))
+			same = false
+		else if (c == -1)
+			break
+	}
+	if (fa)
+		fclose(fa)
+	if (fb)
+		fclose(fb)
+	return same
 }
 
 // A saved roster whose file isn't installed (Enhanced never was): back to Classic

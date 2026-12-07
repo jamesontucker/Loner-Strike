@@ -3,7 +3,7 @@
 //! download a .ini or .cfg file (its download filter), while it does serve .txt and .json files
 //! from the game folder to anyone who asks (`dlfile`). 1.1.0 and earlier used .txt/.json names:
 //! `migrate` moves those over and deletes the old file (servers on this computer at app start,
-//! at a start and on the first status read; the player's own game with `ready_own_game`; a Linux
+//! at a start and on the first status read; the player's own game with `ready_game`; a Linux
 //! server's machine with `migrate_sh`; the plugin does the same as a map loads).
 
 use std::path::{Path, PathBuf};
@@ -59,8 +59,9 @@ pub fn read(data: &Path, name: &str) -> Option<String> {
     std::fs::read_to_string(path(data, name)).ok().map(|t| t.trim().to_string()).filter(|t| !t.is_empty())
 }
 
-/// Moves a data folder's old secret files to their .ini names and deletes the old ones (an old
-/// file next to a .ini one is stale: deleted). Returns how many old files went.
+/// Moves a data folder's old secret files to their .ini names. An old file is only deleted once
+/// the .ini one has the same content, so nothing is lost when a file is locked or can't be
+/// written: it stays, and the next call tries again. Returns how many old files went.
 pub fn migrate(data: &Path) -> usize {
     let mut n = 0;
     for (old, new, keep) in RENAMED {
@@ -68,9 +69,21 @@ pub fn migrate(data: &Path) -> usize {
         if !o.is_file() {
             continue;
         }
-        if *keep && !nw.exists() && std::fs::rename(&o, &nw).is_ok() {
-            n += 1;
-            continue;
+        if *keep {
+            if !nw.exists() {
+                if std::fs::rename(&o, &nw).is_ok() {
+                    n += 1;
+                    continue;
+                }
+                // (held open by another program: copied, the old one goes when it's let go)
+                if let Ok(bytes) = std::fs::read(&o) {
+                    let _ = crate::sys::write_secret(&nw, &bytes);
+                }
+            }
+            let same = matches!((std::fs::read(&o), std::fs::read(&nw)), (Ok(a), Ok(b)) if a == b);
+            if !same {
+                continue;
+            }
         }
         if std::fs::remove_file(&o).is_ok() {
             n += 1;
@@ -79,13 +92,17 @@ pub fn migrate(data: &Path) -> usize {
     n
 }
 
+/// What migrate_sh prints for a file that couldn't be moved: tried again later
+pub const NOT_MOVED: &str = "@@LS-NOT-MOVED";
+
 /// The player's own game, before the app hosts or launches from it (and when the app opens):
 /// its secret files under their .ini names, whatever version its plugins are. A plugin from
 /// before 1.2 only reads the RCON password from panel_rcon.txt, so panel control would be lost
 /// with that file; but every version runs friends.cfg as a map starts (and again 4 s in), so the
-/// password goes in there too (a .cfg is never served). A game without Loner-Strike's plugin is
+/// password goes in there too (a .cfg is never served). A server on this computer gets the same
+/// at a start (its plugins can be old too, when an update's didn't build). A game without Loner-Strike's plugin is
 /// left alone.
-pub fn ready_own_game(game_dir: &Path) {
+pub fn ready_game(game_dir: &Path) {
     let data = game_dir.join("addons/amxmodx/data/gamemodes");
     if !data.is_dir() || !game_dir.join("addons/amxmodx/plugins/gamemodes.amxx").is_file() {
         return;
@@ -107,7 +124,7 @@ pub fn ready_own_game(game_dir: &Path) {
     tighten(game_dir);
 }
 
-/// Whether a friends.cfg line is the one `ready_own_game` writes
+/// Whether a friends.cfg line is the one `ready_game` writes
 pub fn is_rcon_line(line: &str) -> bool {
     line.trim_start().to_ascii_lowercase().starts_with("rcon_password")
 }
@@ -122,12 +139,16 @@ fn with_rcon_line(text: &str, pw: &str) -> String {
 }
 
 /// `migrate` for a Linux server's machine, as a shell line (`data`: its data folder there,
-/// already quoted for the shell)
+/// already quoted for the shell). Prints NOT_MOVED when a file couldn't be moved (kept there).
 pub fn migrate_sh(data: &str) -> String {
     let mut out = format!("D={data}; ");
     for (old, new, keep) in RENAMED {
-        let mv = if *keep { format!("[ -e \"$D/{new}\" ] || mv -f \"$D/{old}\" \"$D/{new}\"; ") } else { String::new() };
-        out.push_str(&format!("if [ -f \"$D/{old}\" ]; then {mv}rm -f \"$D/{old}\"; fi; "));
+        let go = if *keep {
+            format!("[ -e \"$D/{new}\" ] || mv -f \"$D/{old}\" \"$D/{new}\" || echo {NOT_MOVED}; if cmp -s \"$D/{old}\" \"$D/{new}\"; then rm -f \"$D/{old}\"; fi")
+        } else {
+            format!("rm -f \"$D/{old}\"")
+        };
+        out.push_str(&format!("if [ -f \"$D/{old}\" ]; then {go}; fi; "));
     }
     out.push_str("true");
     out
@@ -185,8 +206,12 @@ mod tests {
         }
         // a plain-text claim never becomes a hashed one
         assert!(!d.join(OWNER_CLAIM).exists());
-        // an old file beside a newer .ini: the old one goes, the .ini stays
-        std::fs::write(d.join("panel_rcon.txt"), "Stale\n").unwrap();
+        // an old file beside a .ini one: only deleted when nothing in it would be lost
+        std::fs::write(d.join("panel_rcon.txt"), "Other\n").unwrap();
+        assert_eq!(migrate(&d), 0);
+        assert_eq!(std::fs::read_to_string(d.join("panel_rcon.txt")).unwrap(), "Other\n");
+        assert_eq!(read(&d, PANEL_RCON).as_deref(), Some("Rcon123"));
+        std::fs::write(d.join("panel_rcon.txt"), "Rcon123\n").unwrap();
         assert_eq!(migrate(&d), 1);
         assert_eq!(read(&d, PANEL_RCON).as_deref(), Some("Rcon123"));
         assert_eq!(migrate(&d), 0);
@@ -223,6 +248,49 @@ mod tests {
         let _ = std::fs::remove_dir_all(&g);
     }
 
+    /// A folder that can't be changed: nothing lost, and moved once it can be
+    #[cfg(unix)]
+    #[test]
+    fn a_read_only_folder_keeps_its_secrets() {
+        use std::os::unix::fs::PermissionsExt;
+        let d = std::env::temp_dir().join(format!("ls-secretsro-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        std::fs::write(d.join("panel_rcon.txt"), "Rcon123\n").unwrap();
+        std::fs::set_permissions(&d, std::fs::Permissions::from_mode(0o555)).unwrap();
+        // (root can write there all the same: nothing to see then)
+        if std::fs::write(d.join("probe"), "x").is_err() {
+            assert_eq!(migrate(&d), 0);
+            assert_eq!(read(&d, PANEL_RCON).as_deref(), Some("Rcon123"), "read from the old name meanwhile");
+        }
+        std::fs::set_permissions(&d, std::fs::Permissions::from_mode(0o755)).unwrap();
+        assert_eq!(migrate(&d), 1);
+        assert!(d.join(PANEL_RCON).is_file() && !d.join("panel_rcon.txt").exists());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// A file another program holds open: copied, and the old one goes once it's let go
+    #[cfg(windows)]
+    #[test]
+    fn a_locked_file_keeps_its_secret() {
+        use std::os::windows::fs::OpenOptionsExt;
+        let d = std::env::temp_dir().join(format!("ls-secretslock-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        let old = d.join("panel_rcon.txt");
+        std::fs::write(&old, "Rcon123\n").unwrap();
+        // (FILE_SHARE_READ alone: it can't be renamed or deleted)
+        let held = std::fs::OpenOptions::new().read(true).share_mode(1).open(&old).unwrap();
+        assert_eq!(migrate(&d), 0);
+        assert!(old.is_file());
+        assert_eq!(read(&d, PANEL_RCON).as_deref(), Some("Rcon123"));
+        drop(held);
+        assert_eq!(migrate(&d), 1);
+        assert!(!old.exists());
+        assert_eq!(read(&d, PANEL_RCON).as_deref(), Some("Rcon123"));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
     /// The player's own game: moved over whatever its plugins are, with the RCON password where
     /// a plugin that only knows the old file name still gets it (friends.cfg)
     #[test]
@@ -233,19 +301,19 @@ mod tests {
         std::fs::create_dir_all(&d).unwrap();
         std::fs::write(d.join("panel_rcon.txt"), "Rcon123\n").unwrap();
         // no Loner-Strike there: nothing touched
-        ready_own_game(&g);
+        ready_game(&g);
         assert!(d.join("panel_rcon.txt").is_file() && !d.join("friends.cfg").exists());
         std::fs::create_dir_all(g.join("addons/amxmodx/plugins")).unwrap();
         std::fs::write(g.join("addons/amxmodx/plugins/gamemodes.amxx"), "x").unwrap();
         std::fs::write(d.join("friends.json"), "{}").unwrap();
         std::fs::write(d.join("friends.cfg"), "hostname \"Me\"\nrcon_password \"stale\"\nsv_password \"pw\"\n").unwrap();
-        ready_own_game(&g);
+        ready_game(&g);
         assert!(!d.join("panel_rcon.txt").exists() && !d.join("friends.json").exists());
         assert_eq!(read(&d, PANEL_RCON).as_deref(), Some("Rcon123"));
         let cfg = std::fs::read_to_string(d.join("friends.cfg")).unwrap();
         assert_eq!(cfg, "hostname \"Me\"\nsv_password \"pw\"\nrcon_password \"Rcon123\"\n");
         // again: the same
-        ready_own_game(&g);
+        ready_game(&g);
         assert_eq!(std::fs::read_to_string(d.join("friends.cfg")).unwrap(), cfg);
         let _ = std::fs::remove_dir_all(&g);
     }
@@ -266,6 +334,7 @@ mod tests {
         assert!(is_secret("panel_rcon.txt") && is_secret("PANEL_RCON.INI") && is_secret("friends.json") && is_secret("answers.ini") && is_secret(OWNER_PASSWORDS));
         assert!(!is_secret("global.cfg") && !is_secret("gags.txt"));
         let sh = migrate_sh("'/srv/x/cstrike/addons/amxmodx/data/gamemodes'");
+        assert!(sh.contains("if cmp -s \"$D/panel_rcon.txt\" \"$D/panel_rcon.ini\"; then rm -f \"$D/panel_rcon.txt\"; fi"), "{sh}");
         assert!(sh.contains("mv -f \"$D/panel_rcon.txt\" \"$D/panel_rcon.ini\"") && sh.contains("rm -f \"$D/owner_claim.txt\""));
         assert!(!sh.contains("\"$D/owner_claim.ini\""), "an old claim code is never moved");
     }

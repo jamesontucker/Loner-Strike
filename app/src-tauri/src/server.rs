@@ -61,7 +61,7 @@ impl AppState {
             // admins/VIPs whose time ran out leave users.ini
             crate::admins::sync(g);
             // its secret files under names the game never serves
-            crate::gamesecrets::ready_own_game(&g.dir);
+            crate::gamesecrets::ready_game(&g.dir);
             // backups: this game's folder may be kept and written (safety.rs)
             crate::safety::use_game(g);
         }
