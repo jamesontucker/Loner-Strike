@@ -5,6 +5,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { fmtDate, serverText, tr, type Vars } from "../../../i18n";
+import { useDirtyStore } from "../../../store";
 import { BusyButton, useToast } from "../../../ui";
 import { post, tryGet } from "./api";
 
@@ -77,6 +78,15 @@ export function useDraft(tool: DraftTool, dirty: boolean, snapshot: () => { name
     window.addEventListener("ls-edits-forgotten", forget);
     return () => window.removeEventListener("ls-edits-forgotten", forget);
   }, [tool]);
+}
+
+/** Before a part of a page with unsaved edits (its useDirty key and draft, the same word) goes away:
+ *  asks, and forgets that part's recovery copy on a yes (the rest of the page's stay). */
+export async function mayLeave(tool: DraftTool, ask: (q: string, o: { ok: string; danger?: boolean }) => Promise<boolean>): Promise<boolean> {
+  if (!useDirtyStore.getState().dirty[tool]) return true;
+  if (!(await ask(tr("common:shared.leaveAsk"), { ok: tr("common:shared.leave"), danger: true }))) return false;
+  void discardDraft(tool);
+  return true;
 }
 
 /** "Unsaved changes to X from 10:42 were kept. Recover / Discard", when a copy is there. */
