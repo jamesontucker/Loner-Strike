@@ -694,6 +694,18 @@ async fn about(ctx: &Ctx, path: &str, target: Option<&str>, body: &Value) -> Str
             }
         }
     }
+    // what people call the thing: a plugin pack, a download, a community creation
+    let known = match path {
+        "/api/mods/plugins/remove" => Some(("/api/mods/plugins", "id", body["pack"].clone())),
+        "/api/gb/uninstall" => Some(("/api/gb/installed", "mod", body["mod"].clone())),
+        "/api/tools/community/uninstall" | "/api/tools/community/update" | "/api/tools/community/go-back" => Some(("/api/tools/community/library", "key", body["key"].clone())),
+        _ => None,
+    };
+    if let Some((from, field, value)) = known.filter(|(_, _, v)| !v.is_null()) {
+        if let Ok(v) = super::catalog::call(ctx, Method::GET, from, target, None).await {
+            out.extend(name_where(&v, field, &value).map(|n| prompt::quoted(&n)));
+        }
+    }
     if let Some(uid) = (path == "/api/admins/kick").then(|| body["uid"].as_u64()).flatten() {
         if let Ok(v) = super::catalog::call(ctx, Method::GET, "/api/state", target, None).await {
             let name = v["players"].as_array().into_iter().flatten().find(|p| p["uid"].as_u64() == Some(uid)).and_then(|p| p["name"].as_str());
@@ -701,6 +713,22 @@ async fn about(ctx: &Ctx, path: &str, target: Option<&str>, body: &Value) -> Str
         }
     }
     out.iter().map(|o| format!("{o}; ")).collect()
+}
+
+/// The `name` of the first thing anywhere in an answer whose `field` is `value`.
+fn name_where(v: &Value, field: &str, value: &Value) -> Option<String> {
+    match v {
+        Value::Object(o) => {
+            if o.get(field) == Some(value) {
+                if let Some(n) = o.get("name").and_then(Value::as_str) {
+                    return Some(n.to_string());
+                }
+            }
+            o.values().find_map(|x| name_where(x, field, value))
+        }
+        Value::Array(a) => a.iter().find_map(|x| name_where(x, field, value)),
+        _ => None,
+    }
 }
 
 fn enc(v: &str) -> String {

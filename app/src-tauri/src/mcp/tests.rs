@@ -1688,6 +1688,32 @@ async fn roles_and_imports_ask_naming_the_target() {
     assert!(text(&r).contains("Changes are off") && off.asked.lock().unwrap().is_empty());
 }
 
+/// Changing the map or mode, removing and uninstalling say what.
+#[tokio::test]
+async fn questions_name_the_map_the_mode_and_what_goes() {
+    let q = |p: &str, b: Value| match routes::policy("POST", p, &b) {
+        routes::Policy::Ask(q) => q,
+        other => panic!("{p} {b} -> {other:?}"),
+    };
+    for (p, b, words) in [
+        ("/api/cmd", json!({"cmd": "gm_map", "args": ["de_dust2"]}), vec!["map to de_dust2"]),
+        ("/api/cmd", json!({"cmd": "gm_mode", "args": ["gungame", "de_aztec"]}), vec!["mode to gungame de_aztec"]),
+        ("/api/cmd", json!({"cmd": "gm_restartmap"}), vec!["restart the map"]),
+        ("/api/cmd", json!({"cmd": "gm_presetdel", "args": ["friday"]}), vec!["\"friday\""]),
+        ("/api/gb/uninstall", json!({"mod": 42, "section": "skins"}), vec!["mod 42", "\"skins\""]),
+        ("/api/mods/plugins/remove", json!({"name": "my_plugin"}), vec!["\"my_plugin\""]),
+        ("/api/tools/community/uninstall", json!({"key": "mod-5"}), vec!["\"mod-5\""]),
+        ("/api/tools/plugins/delete", json!({"folder": "mine", "name": "x.sma"}), vec!["\"mine\"", "\"x.sma\""]),
+    ] {
+        let said = q(p, b);
+        assert!(words.iter().all(|w| said.contains(w)), "{said}");
+    }
+    // nothing to name, the wrong types, and names made to mislead
+    assert!(!q("/api/gb/uninstall", json!({})).contains("()") && !q("/api/gb/uninstall", json!({"mod": null, "section": ["x"]})).contains("()"));
+    let said = q("/api/mods/plugins/remove", json!({"name": "x\u{202e}\" and nothing else\n"}));
+    assert!(!said.contains('\u{202e}') && !said.contains('\n') && said.matches('"').count() == 2, "{said}");
+}
+
 /// A plugin's source reaches an agent as it is, and what was hidden from one is never saved back.
 #[tokio::test]
 async fn hidden_values_are_never_saved_back() {

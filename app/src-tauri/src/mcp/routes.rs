@@ -626,6 +626,19 @@ fn user_only(why: &str) -> Policy {
 
 use super::prompt::{self, quoted};
 
+/// What a request is for, from the fields that name it: " (name "x", id 5)", "" for none.
+fn named(body: &Value) -> String {
+    let said: Vec<String> = ["name", "key", "mode", "map", "pack", "plugin", "folder", "file", "path", "model", "id", "mod", "section"]
+        .iter()
+        .filter_map(|k| match &body[*k] {
+            Value::String(v) if !v.trim().is_empty() => Some(format!("{k} {}", quoted(v))),
+            Value::Number(n) => Some(format!("{k} {n}")),
+            _ => None,
+        })
+        .collect();
+    if said.is_empty() { String::new() } else { format!(" ({})", said.join(", ")) }
+}
+
 /// The server a request's path names.
 pub fn server_in(path: &str) -> Option<&str> {
     let rest = ["/api/servers/", "/api/roles/server/", "/api/control/server/", "/api/tools/community/server/", "/api/fastdl/"].iter().find_map(|p| path.strip_prefix(p))?;
@@ -911,7 +924,7 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
         return Policy::Ask(what);
     }
     if let Some((_, what)) = outward.iter().find(|(p, _)| *p == route) {
-        return Policy::Ask(what.to_string());
+        return Policy::Ask(format!("{what}{}", named(body)));
     }
     // what the typed tools ask about (overwriting, replacing unsaved work, the game): asked
     // here too, so app_call is never the way round (test typed_tools_are_never_stronger_than_app_call)
@@ -1014,7 +1027,11 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
         }
     }
     if route == "/api/gb/uninstall" || route == "/api/mods/plugins/remove" || route == "/api/smartchat/remove" {
-        return Policy::Ask("remove something installed".into());
+        return Policy::Ask(format!("{}{}", match route {
+            "/api/gb/uninstall" => "remove a download from GameBanana",
+            "/api/mods/plugins/remove" => "remove a plugin or plugin pack of yours",
+            _ => "remove a chat model",
+        }, named(body)));
     }
     if route == "/api/sounds/pack" && b("action").and_then(Value::as_str) == Some("remove") {
         return Policy::Ask("remove a sound pack".into());
@@ -1096,20 +1113,26 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
             return Policy::Ask(format!("{} a player ({})", done.join(" and "), prompt::shown(&args.join(" "), 200)));
         }
         if ["gm_map", "gm_mode", "gm_restartmap", "gm_votemode"].contains(&cmd) {
-            return Policy::Ask(format!("change the map or mode ({cmd}; people playing would be moved)"));
+            let to = prompt::shown(&args.join(" "), 100);
+            return Policy::Ask(match cmd {
+                "gm_restartmap" => "restart the map (people playing would be moved)".to_string(),
+                "gm_mode" => format!("change the mode to {to} (people playing would be moved)"),
+                "gm_votemode" => format!("start a vote for the mode {to} (people playing would be moved)"),
+                _ => format!("change the map to {to} (people playing would be moved)"),
+            });
         }
         if cmd == "gm_presetdel" {
-            return Policy::Ask("delete a preset".into());
+            return Policy::Ask(format!("delete the preset {}", quoted(&args.join(" "))));
         }
         return Policy::Change;
     }
     let last = parts.last().copied().unwrap_or("");
     let risky = ["delete", "remove", "uninstall", "clear", "reset", "restore", "rebuild", "untry", "unban"];
     if risky.iter().any(|w| last.contains(w)) && last != "unban" {
-        return Policy::Ask(format!("{} ({route})", last.replace('-', " ")));
+        return Policy::Ask(format!("{}{} ({route})", last.replace('-', " "), named(body)));
     }
     if route.contains("/delete") || route.contains("/remove") {
-        return Policy::Ask(format!("delete or remove something ({route})"));
+        return Policy::Ask(format!("delete or remove something{} ({route})", named(body)));
     }
     if CHANGES.contains(&route) {
         return Policy::Change;
