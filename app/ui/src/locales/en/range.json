@@ -168,7 +168,7 @@
     "spread": "Spread"
   },
   "holdToFire": "Hold to keep firing",
-  "pointBlank": "1 m (point blank)",
+  "pointBlank": "1 m, point blank",
   "target": "Target",
   "targetAuto": "Auto ({{does}})",
   "targets": {
@@ -203,5 +203,48 @@
     "close": "Close to the game",
     "closeText": "Recoil, where bodies can be hit, lights and smoke, how far a push goes. Circles and lines are guides: the game doesn't draw them.",
     "staged": "Set up for show"
+  },
+  "m": {
+    "dist": "{{m}} m ({{u}} units)",
+    "damageHere": "{{n}} damage here",
+    "damageBand": "{{n}} damage at {{m}} m",
+    "maxReach": "Reaches {{m}} m",
+    "flame": "Flame: {{deg}}° wide, {{m}} m long",
+    "spread": "Spread {{deg}}°: {{m}} m wide here",
+    "kick": "Kick after {{n}} shots: {{deg}}°",
+    "kickOne": "Kick: {{deg}}°",
+    "goesOff": "Goes off after {{secs}} s, {{m}} m away",
+    "rests": "Comes to rest {{m}} m away",
+    "hits": "Hits after {{secs}} s, {{m}} m away",
+    "speed": "{{n}} units a second",
+    "splits": "Splits into {{n}}",
+    "bounce": "Bounce {{n}}",
+    "damage": "{{n}} damage",
+    "edge": "Edge: {{m}} m",
+    "mine": "Goes off within {{m}} m",
+    "area": {
+      "aura": "Aura: {{m}} m",
+      "scream": "Scream: {{m}} m",
+      "explode": "Blast: {{m}} m"
+    },
+    "chain": "{{n}}: {{pct}}% damage",
+    "part": {
+      "head": "Head ×{{x}}",
+      "chest": "Chest ×{{x}}",
+      "arm": "Arms ×{{x}}",
+      "stomach": "Stomach ×{{x}}",
+      "leg": "Legs ×{{x}}"
+    },
+    "youMove": "You move {{m}} m, {{up}} m up",
+    "theyMove": "Target moves {{m}} m, {{up}} m up",
+    "read": {
+      "shots": "Shots: {{v}}",
+      "hits": "Hits: {{v}}",
+      "dealt": "Damage: {{v}}",
+      "kill": "Time to kill: {{v}} s",
+      "away": "Distance: {{v}} m",
+      "speed": "Speed: {{v}} units a second",
+      "wait": "Ready: {{v}}"
+    }
   }
 }

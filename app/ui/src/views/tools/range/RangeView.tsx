@@ -82,6 +82,7 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
     try {
       st = new RangeStage(box.current!, canvas, over.current!, kits.current, s, {
         tag: (k, vars) => tx(`tag.${k}`, vars),
+        measure: (k, vars) => tx(`m.${k}`, vars),
         words: (k, n) => tx(`said.${k}`, { n: n ?? 0 }),
         onNote: say,
         onSound: sound,

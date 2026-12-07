@@ -9,12 +9,13 @@ import { more } from "../weapons/weaponsApi";
 import { ROOT_ROTATION } from "../viewer/coords";
 import { FxLayer } from "./fx";
 import { Figure, type Kit } from "./kits";
+import { measure, meters, type Say } from "./measure";
 import { isOn, LAYERS, MEASURES, type Layer } from "./layers";
 import { add, AIR, DUCK_MID, len, MID, shotOf, sub, type Act, type Actor, type Event, type Proj, type RangeSim, type V3 } from "./sim";
 
 export type View = "fp" | "side";
 export type Kits = { view: Kit | null; me: Kit | null; stock: Kit | null; target: Kit | null; gun: Kit | null; proj: Map<string, Kit | null>; item: Kit | null };
-export type Hooks = { /** a word over the picture */ words: (key: string, n?: number) => string; /** over someone's head, while it lasts */ tag: (key: string, vars: Record<string, string | number>) => string; onNote: (e: Extract<Event, { t: "note" }>) => void; onSound: (file: string) => void; onTick: () => void; /** the user turned the view, or it's back where it was framed */ onTurned: (t: Turned | null) => void };
+export type Hooks = { /** a measurement's words */ measure: (key: string, vars?: Record<string, string | number>) => string; /** a word over the picture */ words: (key: string, n?: number) => string; /** over someone's head, while it lasts */ tag: (key: string, vars: Record<string, string | number>) => string; onNote: (e: Extract<Event, { t: "note" }>) => void; onSound: (file: string) => void; onTick: () => void; /** the user turned the view, or it's back where it was framed */ onTurned: (t: Turned | null) => void };
 /** where the user turned the side view to: which way from what it looks at, and how much nearer than framed */
 export type Turned = { dir: THREE.Vector3; zoom: number };
 
@@ -441,6 +442,7 @@ export class RangeStage {
     const moving = this.update(dt, real) || this.sim.busy || this.sim.strolls || this.fx.busy || this.nums.length > 0 || this.guides.length > 0 || !!this.handMove;
     this.ammoText();
     this.ringNow();
+    this.measureNow();
     this.render();
     this.warm();
     if (now - this.tickAt > 90 || !moving) {
@@ -568,9 +570,109 @@ export class RangeStage {
           return false;
         });
     if (!this.on("hits")) this.fx.noDecals();
+    this.measureOn();
     this.box.dataset.layers = [...LAYERS, ...MEASURES].filter((l) => this.on(l)).join(" ");
     this.wake();
   }
+  // ---- the measurements ------------------------------------------------------------------------------
+
+  private marks = new THREE.Group();
+  private says: { el: HTMLSpanElement; s: Say }[] = [];
+  private read: HTMLPreElement | null = null;
+  /** Draws the ones that are on again (a setting changed, or one was switched); off, nothing is kept. */
+  private measureOn() {
+    for (const o of [...this.marks.children]) this.drop(o);
+    const some = MEASURES.filter((l) => this.on(l));
+    if (!some.length) {
+      this.says.forEach((x) => x.el.remove());
+      this.says = [];
+      this.read?.remove();
+      this.read = null;
+      delete this.box.dataset.says;
+      return;
+    }
+    if (!this.marks.parent) this.root.add(this.marks);
+    const { marks, says } = measure(this.sim, (l) => this.on(l), this.hooks.measure);
+    for (const m of marks) {
+      const o = new THREE.Line(new THREE.BufferGeometry().setFromPoints(m.pts.map((p) => new THREE.Vector3(...p))), new THREE.LineBasicMaterial({ color: raw(m.color), transparent: true, opacity: m.faint ? 0.4 : 0.9, depthTest: false, fog: false }));
+      o.renderOrder = 6;
+      o.userData.who = m.who;
+      this.marks.add(o);
+    }
+    // (their elements are kept and their words changed: see `spare`)
+    while (this.says.length > says.length) this.says.pop()!.el.remove();
+    says.forEach((s, i) => {
+      let x = this.says[i];
+      if (!x) {
+        const el = document.createElement("span");
+        el.className = "rg-say";
+        el.append("");
+        this.over.append(el);
+        this.says.push((x = { el, s }));
+      }
+      x.s = s;
+      (x.el.firstChild as Text).data = s.text;
+      x.el.style.color = `#${s.color.toString(16).padStart(6, "0")}`;
+    });
+    this.box.dataset.says = says.map((s) => s.text).join("|");
+    if (this.on("readout") && !this.read) {
+      this.read = document.createElement("pre");
+      this.read.className = "rg-read";
+      this.read.append("");
+      this.over.append(this.read);
+    } else if (!this.on("readout")) {
+      this.read?.remove();
+      this.read = null;
+    }
+  }
+  private measureNow() {
+    const s = this.sim;
+    if (this.read) {
+      const w = s.setup.w, kill = s.killedIn, wait = s.waitNow;
+      const sp = Math.hypot(s.target.vel[0], s.target.vel[1]), fly = s.projs.find((p) => !p.gone && !p.stopped);
+      const rows: [string, string | null][] = [
+        ["shots", w && !s.item ? String(s.shots) : null],
+        ["hits", w && !s.item ? `${s.landed} / ${Math.max(s.bullets, s.landed)}` : null],
+        ["dealt", String(Math.round(s.dealt))],
+        ["kill", kill == null ? null : kill.toFixed(2)],
+        ["away", meters(len(sub(s.target.pos, s.me.pos)))],
+        ["speed", fly ? String(Math.round(len(fly.vel))) : sp > 5 ? String(Math.round(sp)) : null],
+        ["wait", wait == null ? null : `${Math.round(wait * 100)}%`],
+      ];
+      const t = rows.filter((r) => r[1] != null).map(([k, v]) => this.hooks.measure(`read.${k}`, { v: v! })).join("\n");
+      const n = this.read.firstChild as Text;
+      if (n.data !== t) n.data = t;
+    }
+    if (!this.says.length) return;
+    for (const o of this.marks.children) if (o.userData.who) {
+      const a = s.byId(o.userData.who);
+      if (a) o.position.set(...a.pos);
+    }
+    // each word where it belongs, or the nearest free place under or over it; none there: not shown
+    const taken: [number, number, number, number][] = this.read ? [[8, 48, 190, 48 + this.read.textContent!.split("\n").length * 18 + 8]] : [];
+    const L = 18;
+    for (const { el, s: w } of this.says) {
+      const a = w.who ? s.byId(w.who) : null;
+      const at = this.project(a ? add(a.pos, w.at) : w.at);
+      const wide = w.text.length * 6.6 + 12;
+      const x = Math.max(4, Math.min(this.w - wide - 4, w.left ? at.x - wide - 6 : at.x + 6));
+      let y = 0, ok = at.ok;
+      if (ok) {
+        ok = false;
+        for (const k of [0, -1, 1, -2, 2, -3, 3]) {
+          y = Math.max(46, Math.min(this.h - 46, at.y + k * L)) - L / 2;
+          if (taken.every((r) => x > r[2] || x + wide < r[0] || y > r[3] || y + L < r[1])) {
+            ok = true;
+            break;
+          }
+        }
+      }
+      if (ok) taken.push([x, y, x + wide, y + L]);
+      if (el.hidden === ok) el.hidden = !ok;
+      if (ok) el.style.transform = `translate(${x.toFixed(0)}px, ${y.toFixed(0)}px)`;
+    }
+  }
+
   /** a moment of the new stance, so it's seen */
   poke() {
     this.poseUntil = performance.now() + 2500;
@@ -594,6 +696,7 @@ export class RangeStage {
     if (this.ring.hidden !== (k == null)) this.ring.hidden = k == null;
     if (k == null) return;
     const at = this.view === "fp" ? { x: this.w / 2, y: this.h / 2 } : this.project(add(s.me.pos, [0, 0, 98]));
+    if (this.view !== "fp") at.y = Math.max(62, at.y - 8);
     this.ring.style.transform = `translate(${at.x.toFixed(1)}px, ${at.y.toFixed(1)}px) translate(-50%, -50%)`;
     this.ring.style.setProperty("--k", `${(k * 360).toFixed(0)}deg`);
   }
@@ -935,6 +1038,7 @@ export class RangeStage {
     this.guides.forEach((g) => this.drop(g.o));
     if (this.auraGuide) this.drop(this.auraGuide);
     this.drop(this.spreadGuide);
+    this.drop(this.marks);
     for (const o of [...this.set.children]) this.drop(o);
     this.drop(this.kept);
     this.viewFig?.dispose();

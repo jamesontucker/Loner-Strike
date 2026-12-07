@@ -11,7 +11,7 @@ import { weaponEdit } from "./edited";
 import { caption } from "./caption";
 import { useKept } from "./kept";
 import { RangeInfo } from "./RangeInfo";
-import { isOn, layersFor } from "./layers";
+import { isOn, layers, layersFor, type Layer } from "./layers";
 import { ViewMenu } from "./ViewMenu";
 import { useEditPlay } from "./useEditPlay";
 import { RangeView, type Handle, type Note } from "./RangeView";
@@ -78,6 +78,7 @@ export function WeaponRange({ w, baseName, all, onFail }: { w: Weapon; baseName:
   }, 450, (e) => setSaid(e.text));
   useEffect(() => setSaid(""), [w.name]);
   const trigger = useTrigger(go);
+  useHint();
   const trg = (t: string) => parseBehaviors(more(w, `on_${t}`)).length > 0;
   const carry = more(w, "item_use") === "carry";
   const buttons: { act: Act; label: string; off?: boolean }[] = item
@@ -101,7 +102,7 @@ export function WeaponRange({ w, baseName, all, onFail }: { w: Weapon; baseName:
           {!item && (
             <Segmented label={tx("view")} values="fp side" labels={[tx("viewFp"), tx("viewSide")].join("|")} current={view} onPick={(v) => setView(v as View)} />
           )}
-          <ViewMenu place="weapon" layers={layersFor(setup).layers} />
+          <ViewMenu place="weapon" {...layersFor(setup)} />
         </div>
         <p className="rg-caption" role="status">
           {isOn("weapon", "caption") ? said : ""}
@@ -161,6 +162,28 @@ function Pick({ label, value, options, onPick }: { label: string; value: string;
       </select>
     </label>
   );
+}
+
+/** A setting being adjusted shows its measurement while it's in hand, if it has one. */
+const SHOWS: Record<string, Layer> = { spread_deg: "cones", spread_deg_pattern: "cones", recoil: "cones", range: "reach", range_mod: "reach", proj_speed: "flight", proj_gravity: "flight", effect_radius: "areas", effect_damage: "areas", headshot: "bodies" };
+const SHOWS_MORE: Record<string, Layer> = { cone_area: "cones", cone_range: "cones", proj_accel: "flight", proj_drag: "flight", proj_bounces: "flight", proj_elastic: "flight", proj_friction: "flight", proj_life: "flight", proj_fuse: "flight", proj_split_count: "flight", proj_split_spread: "flight", proj_mine: "areas", chain: "areas", chain_range: "areas" };
+function useHint() {
+  useEffect(() => {
+    const by = new Map([...Object.entries(SHOWS).map(([k, l]) => [wx(`key.${k}`), l] as const), ...Object.entries(SHOWS_MORE).map(([k, l]) => [wx(`layer.key.${k}`), l] as const)]);
+    const numbered = new Map([...by].map(([k, l]) => [wx("number", { label: k }), l]));
+    const focus = (e: FocusEvent) => {
+      const el = e.target as Element, name = el instanceof HTMLInputElement ? el.getAttribute("aria-label") : null;
+      layers.hint((name && (by.get(name) ?? numbered.get(name))) || null);
+    };
+    const blur = () => layers.hint(null);
+    document.addEventListener("focusin", focus);
+    document.addEventListener("focusout", blur);
+    return () => {
+      document.removeEventListener("focusin", focus);
+      document.removeEventListener("focusout", blur);
+      layers.hint(null);
+    };
+  }, []);
 }
 
 /** The Fire button is the trigger: down while the pointer or a key is, up when it's let go. A quick
