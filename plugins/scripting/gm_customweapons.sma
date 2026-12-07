@@ -2145,7 +2145,7 @@ stock run_behavior(w, t, const ab[LsAb], const ctx[LsAbCtx])
 		case LSAB_FREEZE:
 			return whoOk ? lsab_freeze(who, ab[LSAB_A]) : 0;
 		case LSAB_SLOW:
-			return whoOk ? lsab_slow(who, ab[LSAB_B], ab[LSAB_A] > 0.0 && ab[LSAB_A] < 1.0 ? ab[LSAB_A] : 0.5) : 0;
+			return whoOk ? lsab_slow(who, ab[LSAB_A], ab[LSAB_B]) : 0;
 		case LSAB_BURN:
 			return whoOk ? lsab_dot(who, owner, 0, ab[LSAB_A], ab[LSAB_B]) : 0;
 		case LSAB_POISON:

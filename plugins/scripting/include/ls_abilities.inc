@@ -43,7 +43,7 @@ enum
 	LSAB_GRAPPLE,       /* speed= time=      (the owner reeled to the position while it lasts) */
 	LSAB_RELEASE,       /* ends a grapple, removes the owner's projectiles of the weapon */
 	LSAB_FREEZE,        /* time= */
-	LSAB_SLOW,          /* time= factor= */
+	LSAB_SLOW,          /* time= factor=     (A seconds, B times the speed) */
 	LSAB_BURN,          /* dps= time= */
 	LSAB_POISON,        /* dps= time= */
 	LSAB_HEAL,          /* hps= time= who=self|target  max= (time=0: at once) */
@@ -333,14 +333,14 @@ stock lsab_parse(const text[], out[][LsAb], max)
 			else if (equali(key, "force") || equali(key, "speed") || equali(key, "dps") || equali(key, "hps") || equali(key, "radius")
 				|| equali(key, "strength") || equali(key, "value") || equali(key, "amount") || equali(key, "level") || equali(key, "part"))
 			{
-				/* (a grapple's or jetpack's and a slow's time is B; a freeze's, gravity's, shield's, mark's is A) */
+				/* (a grapple's or jetpack's time is B; a freeze's, slow's, shield's, mark's is A) */
 				out[n][LSAB_A] = f;
 			}
 			else if (equali(key, "time"))
 			{
 				switch (kind)
 				{
-					case LSAB_FREEZE, LSAB_SHIELD, LSAB_MARK, LSAB_CHARGE, LSAB_SPEED, LSAB_INVISIBLE, LSAB_POWER: out[n][LSAB_A] = f;
+					case LSAB_FREEZE, LSAB_SLOW, LSAB_SHIELD, LSAB_MARK, LSAB_CHARGE, LSAB_SPEED, LSAB_INVISIBLE, LSAB_POWER: out[n][LSAB_A] = f;
 					case LSAB_DOUBLEJUMP, LSAB_SCREAM: out[n][LSAB_C] = f;
 					default: out[n][LSAB_B] = f;
 				}
