@@ -528,7 +528,7 @@ fn checked(it: &Item) -> Option<&'static str> {
 
 /// Takes plain passwords out of a settings file before it goes in a backup: a .cfg's lines
 /// setting rcon_password, sv_password or adminpassword, and users.ini's admins with a
-/// password (outside Loner-Strike's own block). Each such line is swapped for a comment, so
+/// password (Loner-Strike's own block too). Each such line is swapped for a comment, so
 /// the line numbers stay (a .cfg line's other commands stay in front of it); returns the new
 /// text and the lines as they were, or None when there were none.
 pub fn strip_passwords(rel: &str, text: &str) -> Option<(String, Vec<(usize, String)>)> {
@@ -538,19 +538,8 @@ pub fn strip_passwords(rel: &str, text: &str) -> Option<(String, Vec<(usize, Str
     }
     let mut lines: Vec<String> = text.split('\n').map(String::from).collect();
     let mut taken = Vec::new();
-    let mut ours = false;
     for (i, line) in lines.iter_mut().enumerate() {
         let t = line.trim();
-        if users {
-            if t.starts_with(crate::admins::BEGIN) {
-                ours = true;
-            } else if t.starts_with(crate::admins::END) {
-                ours = false;
-            }
-            if ours {
-                continue;
-            }
-        }
         if let Some(key) = secret_key(users, t) {
             let end = if line.ends_with('\r') { "\r" } else { "" };
             let mark = if users {
@@ -658,12 +647,25 @@ fn put_back_passwords(text: &str, taken: &[(usize, String)]) -> String {
 /// A file restored without the backup's passwords: the comments `strip_passwords` left are
 /// filled with this computer's own lines for the same setting or admin (`mine`, from the
 /// file as it was here before), and its other password lines are kept at the end, so a
-/// restore never loses the passwords that were here.
+/// restore never loses the passwords that were here. Loner-Strike's own block of users.ini is
+/// left as it came: it's written again from the Admins page's list once the restore is done
+/// (`mine` has none of its lines: write_settings).
 fn keep_own_passwords(rel: &str, text: &str, mine: &[(usize, String)]) -> String {
     let users = is_users_ini(rel);
     let mut left: Vec<(String, String)> = mine.iter().filter_map(|(_, l)| Some((secret_key(users, l)?, l.trim_end_matches('\r').to_string()))).collect();
     let mut lines: Vec<String> = text.split('\n').map(String::from).collect();
+    let mut ours = false;
     for l in lines.iter_mut() {
+        if users {
+            if l.trim().starts_with(crate::admins::BEGIN) {
+                ours = true;
+            } else if l.trim().starts_with(crate::admins::END) {
+                ours = false;
+            }
+            if ours {
+                continue;
+            }
+        }
         let Some((key, before)) = placeholder(l) else { continue };
         if let Some(pos) = left.iter().position(|(k, _)| k.eq_ignore_ascii_case(&key)) {
             let cr = if l.ends_with('\r') { "\r" } else { "" };
@@ -1192,7 +1194,8 @@ fn write_settings(rel: &str, dest: &Path, packed: &[u8], theirs: Option<&[(usize
     let text = crate::rcon::latin1(packed);
     let new = match theirs {
         Some(t) => put_back_passwords(&text, t),
-        None => match crate::sys::read_latin1(dest).ok().and_then(|t| strip_passwords(rel, &t)) {
+        // (a line of the app's own block kept at the end would outlive its place on the Admins page)
+        None => match crate::sys::read_latin1(dest).ok().map(|t| if is_users_ini(rel) { crate::admins::strip_users(&t) } else { t }).and_then(|t| strip_passwords(rel, &t)) {
             Some((_, own)) => keep_own_passwords(rel, &text, &own),
             None => text,
         },
@@ -3065,11 +3068,12 @@ mod tests {
         assert_eq!(taken.iter().map(|(i, _)| *i).collect::<Vec<_>>(), vec![1, 2, 5]);
         assert_eq!(text.lines().count(), cfg.lines().count());
         assert_eq!(put_back_passwords(&text, &taken), cfg);
-        // users.ini: admins with a password outside Loner-Strike's block
-        let ini = format!("; comment \"a\" \"b\"\n\"Boss\" \"pw123\" \"abcdefghijklmnopqrstu\" \"a\"\n\"STEAM_0:1:2\" \"\" \"abc\" \"ce\"\n{}\n\"Them\" \"x\" \"b\" \"a\"\n{}\n", crate::admins::BEGIN, crate::admins::END);
+        // users.ini: admins with a password, in Loner-Strike's block too
+        let ini = format!("; comment \"a\" \"b\"\n\"Boss\" \"pw123\" \"abcdefghijklmnopqrstu\" \"a\"\n\"STEAM_0:1:2\" \"\" \"abc\" \"ce\"\n{}\n\"VALVE_1:0:42\" \"blockpw1\" \"b\" \"c\"\n{}\n", crate::admins::BEGIN, crate::admins::END);
         let (text, taken) = strip_passwords("addons/amxmodx/configs/users.ini", &ini).unwrap();
-        assert!(!text.contains("pw123") && text.contains("STEAM_0:1:2") && text.contains("\"Them\" \"x\""));
-        assert_eq!(taken.len(), 1);
+        assert!(!text.contains("pw123") && text.contains("STEAM_0:1:2") && !text.contains("blockpw1"));
+        assert!(text.contains(crate::admins::BEGIN) && text.contains(crate::admins::END));
+        assert_eq!(taken.len(), 2);
         assert_eq!(put_back_passwords(&text, &taken), ini);
         assert!(strip_passwords("server.cfg", "hostname x\n").is_none());
         assert!(strip_passwords("maps/x.bsp", "rcon_password x").is_none());
@@ -3142,6 +3146,23 @@ mod tests {
         let out = keep_own_passwords("users.ini", &text, &mine);
         assert!(out.starts_with("\"Boss\" \"local\" \"abc\" \"a\"\n") && !out.contains("\"o\""), "{out}");
         assert_eq!(placeholder(out.lines().nth(1).unwrap()).map(|(k, _)| k).as_deref(), Some("Other"));
+
+        // Loner-Strike's own block: no password in the backup, and none of the lines in the one
+        // here end up outside it (the block is written again from the Admins page's list)
+        let block = |pw: &str| format!("\"Boss\" \"{pw}out\" \"abc\" \"a\"\n{}\n\"VALVE_1:0:42\" \"{pw}in\" \"abc\" \"c\"\n{}\n", crate::admins::BEGIN, crate::admins::END);
+        let dir = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "backupblock-").unwrap();
+        let dest = dir.join("users.ini");
+        let (packed, taken) = strip_passwords("users.ini", &block("theirs")).unwrap();
+        assert!(!packed.contains("theirs"), "{packed}");
+        std::fs::write(&dest, block("mine")).unwrap();
+        write_settings("users.ini", &dest, packed.as_bytes(), None).unwrap();
+        let out = std::fs::read_to_string(&dest).unwrap();
+        assert!(out.starts_with("\"Boss\" \"mineout\"") && !out.contains("minein") && !out.contains("theirs"), "{out}");
+        assert!(out.trim_end().ends_with(crate::admins::END), "{out}");
+        // the backup's passwords, unlocked: as it was
+        write_settings("users.ini", &dest, packed.as_bytes(), Some(&taken)).unwrap();
+        assert_eq!(std::fs::read_to_string(&dest).unwrap(), block("theirs"));
+        let _ = std::fs::remove_dir_all(&dir);
 
         // the copy kept before a restore: sealed with a key saved next to it
         let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "backupkept-").unwrap();
