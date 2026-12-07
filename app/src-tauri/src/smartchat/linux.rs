@@ -17,8 +17,6 @@
 
 use super::catalog::{self, Model, PromptMode};
 use crate::panel_api::from_panel;
-#[cfg(test)]
-use crate::remote::shell_quote;
 use crate::remote;
 use crate::server::Shared;
 use crate::servers::{self, Entry};
