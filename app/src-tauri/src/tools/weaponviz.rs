@@ -125,7 +125,7 @@ pub fn proj_path(w: &Weapon, all: &[Weapon], pitch: f32, wall: f32) -> Value {
         let mut points = vec![[x, y]];
         let mut bounced = 0;
         let mut split_at: Option<(f32, f32, f32, f32)> = None;
-        let mut ev = |k: &str, x: f32, y: f32, out: &mut Out| out.events.push(json!({"kind": k, "x": x.round(), "y": y.round(), "depth": depth}));
+        let ev = |k: &str, x: f32, y: f32, out: &mut Out| out.events.push(json!({"kind": k, "x": x.round(), "y": y.round(), "depth": depth}));
         let mut t = 0.0;
         loop {
             if t >= life {

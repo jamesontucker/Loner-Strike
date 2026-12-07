@@ -1009,11 +1009,8 @@ pub const ORPHAN_VALUE: &str = "This setting was removed in an update. Clear it 
 pub struct Problem {
     /// "error" stops a compile; "warning" doesn't
     pub level: &'static str,
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub node: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub pin: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub edge: Option<String>,
     pub message: String,
 }

@@ -201,7 +201,7 @@ fn parse_line(line: &str) -> Result<Option<Hint>, String> {
     let mut h = Hint { kind, pts: vec![], r: None, yaw: None, team: None, ent: None, note: note.filter(|n| !n.is_empty()) };
     let mut cur: Vec<f32> = vec![];
     let bad = || format!("Couldn't read \"{}\".", line.chars().take(60).collect::<String>());
-    let mut flush = |cur: &mut Vec<f32>, pts: &mut Vec<[f32; 3]>| -> bool {
+    let flush = |cur: &mut Vec<f32>, pts: &mut Vec<[f32; 3]>| -> bool {
         if cur.is_empty() {
             return true;
         }
