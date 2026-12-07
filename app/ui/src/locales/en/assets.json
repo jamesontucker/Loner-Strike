@@ -135,5 +135,8 @@
   "textureCountMatchingMaps_other": "{{count}} textures matching \"{{query}}\" in maps",
   "mapsScopeSuffix": " · textures that maps carry inside them",
   "andMore": "and {{count}} more",
-  "no3d": "This computer can't draw 3D here."
+  "no3d": "This computer can't draw 3D here.",
+  "view3dStopped": "The 3D view keeps stopping on this computer. Your work is safe.",
+  "tryAgain": "Try again",
+  "resetView": "Reset view"
 }

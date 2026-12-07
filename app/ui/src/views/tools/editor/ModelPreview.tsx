@@ -11,7 +11,6 @@ const FOLDERS = ["cstrike", "cstrike_downloads", "czero", "valve"];
 export default function ModelPreview({ path }: { path: string }) {
   const [got, setGot] = useState<{ item: { folder: string; path: string }; bundle: ModelBundle } | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [lost, setLost] = useState(0);
   useEffect(() => {
     const ac = new AbortController();
     setGot(null);
@@ -34,5 +33,5 @@ export default function ModelPreview({ path }: { path: string }) {
   }, [path]);
   if (error) return <span className="muted">{error}</span>;
   if (!got) return <span className="muted"><span className="spinner" aria-hidden="true" /> {tr("editor:modelPreview.openingTheModel")}</span>;
-  return <ModelView key={lost} item={got.item} bundle={got.bundle} skin={0} body={[]} anim={null} playing={false} wire={false} onLost={() => setTimeout(() => setLost((n) => n + 1), 500)} />;
+  return <ModelView item={got.item} bundle={got.bundle} skin={0} body={[]} anim={null} playing={false} wire={false} />;
 }

@@ -33,3 +33,5 @@
 @media (max-width: 760px) {
   .rg-view { aspect-ratio: 4 / 3; min-height: 210px; }
 }
+.rg-view .v3d-home { left: 8px; right: auto; }
+.cl .rg-view .v3d-home { left: auto; right: 8px; }

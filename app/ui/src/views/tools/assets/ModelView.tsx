@@ -4,12 +4,13 @@
 
 import { OrbitControls } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import type { ElementRef } from "react";
 import * as THREE from "three";
 import { ROOT_ROTATION } from "../viewer/coords";
 import { type Animation, type ModelBundle } from "./assetsApi";
 import { tr } from "../../../i18n";
+import { Stopped, useRevive } from "./context3d";
 import { canDraw, modelGeometry, modelMaterials, modelTextures, pose, raw } from "./modelMesh";
 
 type Props = {
@@ -20,7 +21,9 @@ type Props = {
   anim: Animation | null;
   playing: boolean;
   wire: boolean;
-  onLost: () => void;
+  /** remembers the angle and zoom under this name, for as long as the app is open (a view taken
+   *  down and put back, another tab, another item) */
+  camera?: string;
   /** go round again at the end (default: the sequence's own loop flag); off, it plays once
    *  and holds the last frame */
   loop?: boolean;
@@ -37,15 +40,34 @@ type Props = {
 
 const BACKGROUND = raw(0x3a4136);
 
+/** Where the user left the camera, in terms of the model it looks at (so it fits the next one). */
+type Cam = { dir: THREE.Vector3; pan: THREE.Vector3 };
+const CAMERAS = new Map<string, Cam>();
+const HOME: () => Cam = () => ({ dir: new THREE.Vector3(0.8, 0.25, -0.55), pan: new THREE.Vector3() });
+
 export function ModelView(p: Props) {
+  const revive = useRevive();
+  const cam = useRef<Cam>((p.camera && CAMERAS.get(p.camera)) || HOME());
+  const [turned, setTurned] = useState(() => !!p.camera && CAMERAS.has(p.camera));
+  const [home, setHome] = useState(0);
+  const onTurn = () => {
+    setTurned(true);
+    if (p.camera) CAMERAS.set(p.camera, cam.current);
+  };
+  const reset = () => {
+    cam.current = HOME();
+    if (p.camera) CAMERAS.delete(p.camera);
+    setTurned(false);
+    setHome((n) => n + 1);
+  };
   // (without 3D the view would take the whole page down)
   if (!canDraw()) return <p className="muted cs-preview-wait">{tr("assets:no3d")}</p>;
+  if (revive.stopped) return <Stopped onRetry={revive.retry} />;
   return (
+    <>
     <Canvas
-      onCreated={({ gl }) => gl.domElement.addEventListener("webglcontextlost", (e) => {
-        e.preventDefault();
-        p.onLost();
-      })}
+      key={revive.round}
+      onCreated={({ gl, invalidate }) => void revive.watch(gl.domElement, () => invalidate())}
       frameloop={p.playing ? "always" : "demand"}
       dpr={[1, 1.5]}
       linear
@@ -63,8 +85,14 @@ export function ModelView(p: Props) {
       <group rotation={ROOT_ROTATION} scale={p.scale ?? 1}>
         <ModelMesh {...p} />
       </group>
-      <Fit bundle={p.bundle} scale={p.scale ?? 1} />
+      <Fit bundle={p.bundle} scale={p.scale ?? 1} cam={cam} home={home} onTurn={onTurn} />
     </Canvas>
+      {turned && (
+        <button type="button" className="btn small v3d-home" onClick={reset}>
+          {tr("assets:resetView")}
+        </button>
+      )}
+    </>
   );
 }
 
@@ -75,10 +103,14 @@ function Floor({ bundle }: { bundle: ModelBundle }) {
   return <gridHelper args={[size, 12, raw(0x6a7260), raw(0x4b5345)]} position={[(lo[0] + hi[0]) / 2, lo[2], -(lo[1] + hi[1]) / 2]} />;
 }
 
-/** Frames the model: in front of it (GoldSrc models face +x), a little above. */
-function Fit({ bundle, scale = 1 }: { bundle: ModelBundle; scale?: number }) {
+/** Frames the model: in front of it (GoldSrc models face +x), a little above, or from where the
+ *  user turned the view to. */
+function Fit({ bundle, scale, cam, home, onTurn }: { bundle: ModelBundle; scale: number; cam: MutableRefObject<Cam>; home: number; onTurn: () => void }) {
+  const fit = useRef({ c: new THREE.Vector3(), d: 1 });
+  const dragging = useRef(false);
   const ref = useRef<ElementRef<typeof OrbitControls>>(null);
   const camera = useThree((s) => s.camera);
+  const canvas = useThree((s) => s.gl.domElement);
   const aspect = useThree((s) => s.size.width / Math.max(1, s.size.height));
   useEffect(() => {
     const [lo, hi] = bundle.bounds.map((v) => v.map((x) => x * scale)) as typeof bundle.bounds;
@@ -89,14 +121,36 @@ function Fit({ bundle, scale = 1 }: { bundle: ModelBundle; scale?: number }) {
     const wide = Math.hypot(size[0] * 0.57, size[1] * 0.82);
     const half = Math.max(3, size[2] * 0.55, wide / 2 / Math.max(aspect, 0.5));
     const d = (half * 1.2) / Math.tan(((45 / 2) * Math.PI) / 180) + Math.min(Math.hypot(size[0], size[1]) / 4, 40);
-    camera.position.set(c.x + d * 0.8, c.y + d * 0.25, c.z - d * 0.55);
+    fit.current = { c, d };
+    const target = cam.current.pan.clone().multiplyScalar(d).add(c);
+    camera.position.copy(cam.current.dir).multiplyScalar(d).add(target);
     camera.near = Math.max(0.1, d / 200);
     camera.far = d * 50;
     camera.updateProjectionMatrix();
-    ref.current?.target.copy(c);
+    ref.current?.target.copy(target);
     ref.current?.update();
-  }, [bundle, camera, scale]); // eslint-disable-line react-hooks/exhaustive-deps
-  return <OrbitControls ref={ref} makeDefault enableDamping dampingFactor={0.15} />;
+  }, [bundle, camera, scale, home]); // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <OrbitControls
+      ref={ref}
+      makeDefault
+      enableDamping
+      dampingFactor={0.15}
+      onStart={() => {
+        dragging.current = true;
+        onTurn();
+      }}
+      onChange={() => {
+        // (after the first drag: until then it's the fit's own)
+        const o = ref.current, f = fit.current;
+        // (the specs look at it)
+        canvas.dataset.cam = [camera.position.x, camera.position.y, camera.position.z].map((v) => v.toFixed(1)).join(" ");
+        if (!o || !dragging.current) return;
+        cam.current.pan.copy(o.target).sub(f.c).divideScalar(f.d);
+        cam.current.dir.copy(camera.position).sub(o.target).divideScalar(f.d);
+      }}
+    />
+  );
 }
 
 function ModelMesh({ item, bundle, skin, body, anim, playing, wire, loop, speed, onEnded, shell, restart }: Props) {

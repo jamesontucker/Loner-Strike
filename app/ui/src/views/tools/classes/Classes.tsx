@@ -395,7 +395,7 @@ export default function Classes() {
                     <Segmented label={tx("teamLabel")} values="any t ct" labels={[tx("teamView.any"), tx("teamView.t"), tx("teamView.ct")].join("|")} current={team} onPick={(v) => setTeam(v as Team)} />
                     <div className="cl-view">
                       <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /> {tx("loading3d")}</p>}>
-                        <ClassPreview key={model.name} path={modelPath(model.name)} c={shown} />
+                        <ClassPreview path={modelPath(model.name)} c={shown} />
                       </Suspense>
                     </div>
                     <p className="cs-note">{model.stock ? tx("stockModel", { model: model.name }) : tx("ownModel", { model: model.name })}</p>

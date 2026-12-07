@@ -4,7 +4,7 @@
 // abilities played, its speed and jump beside a stock player's; the plain model where that can't
 // be drawn, and in Community's picture.
 
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { ClassRange } from "../range/ClassRange";
 import type { Class } from "./classesApi";
@@ -22,7 +22,7 @@ export default function ClassPreview({ path, c }: { path: string; c?: Class }) {
 }
 
 function PlainModel({ path }: { path: string }) {
-  const look = useQuery({ queryKey: ["tools", "classes", "look", path], queryFn: ({ signal }) => lookModel(path, [], false, signal), staleTime: 60_000, retry: false });
+  const look = useQuery({ queryKey: ["tools", "classes", "look", path], queryFn: ({ signal }) => lookModel(path, [], false, signal), staleTime: 60_000, retry: false, placeholderData: keepPreviousData });
   if (look.isPending)
     return (
       <p className="muted cl-wait">
@@ -31,5 +31,5 @@ function PlainModel({ path }: { path: string }) {
     );
   if (look.isError) return <p className="cs-error">{errorText(look.error, tx("couldntOpenModel"))}</p>;
   if (!look.data.model) return <p className="cs-error">{look.data.modelError || tx("couldntOpenModel")}</p>;
-  return <CreaturePreview look={look.data} skin={0} glow={ZERO} fallbackGlow={ZERO} scale={1} />;
+  return <CreaturePreview look={look.data} skin={0} glow={ZERO} fallbackGlow={ZERO} scale={1} camera="class" waiting={look.isPlaceholderData} />;
 }

@@ -13,7 +13,9 @@ import { add, len, MID, sub, type Actor, type Event, type Proj, type RangeSim, t
 
 export type View = "fp" | "side";
 export type Kits = { view: Kit | null; me: Kit | null; stock: Kit | null; target: Kit | null; gun: Kit | null; proj: Map<string, Kit | null>; item: Kit | null };
-export type Hooks = { onNote: (e: Extract<Event, { t: "note" }>) => void; onSound: (file: string) => void; onTick: () => void; onLost: () => void };
+export type Hooks = { onNote: (e: Extract<Event, { t: "note" }>) => void; onSound: (file: string) => void; onTick: () => void; /** the user turned the view, or it's back where it was framed */ onTurned: (t: Turned | null) => void };
+/** where the user turned the side view to: which way from what it looks at, and how much nearer than framed */
+export type Turned = { dir: THREE.Vector3; zoom: number };
 
 type Person = { fig: Figure; gun: Figure | null; bar: HTMLDivElement; fill: HTMLElement };
 type Num = { el: HTMLSpanElement; at: V3; born: number; dx: number };
@@ -24,6 +26,9 @@ const VIEW_BASIS = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), ne
 /** CS's 90 degrees across 4:3 */
 const FOV = 73.74;
 const ZOOM = [FOV, 55, 20];
+/** a class's camera from what it follows, and how long that is */
+const CLASS_ARM = new THREE.Vector3(0.82, 0.22, 0.62);
+const ARM = CLASS_ARM.length();
 const three = (p: V3) => new THREE.Vector3(p[0], p[2], -p[1]);
 
 export class RangeStage {
@@ -58,6 +63,9 @@ export class RangeStage {
   private clock = 0;
   private follow = new THREE.Vector3();
   private back = 0;
+  private base = 400;
+  private held = false;
+  private out = false;
   private offs: (() => void)[] = [];
   speed = 1;
   inset = false;
@@ -70,6 +78,7 @@ export class RangeStage {
     private sim: RangeSim,
     private hooks: Hooks,
     private calm: boolean,
+    private turned: Turned | null = null,
   ) {
     this.gl = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "low-power" });
     this.gl.outputColorSpace = THREE.LinearSRGBColorSpace;
@@ -99,12 +108,16 @@ export class RangeStage {
       el.addEventListener(k, f);
       this.offs.push(() => el.removeEventListener(k, f));
     };
-    const turned = () => this.wake();
-    this.orbit.addEventListener("change", turned);
-    on(canvas, "webglcontextlost", (e) => {
-      e.preventDefault();
-      this.stop();
-      this.hooks.onLost();
+    const keep = () => {
+      const arm = this.cam.position.clone().sub(this.orbit.target), l = arm.length() || 1;
+      this.turned = { dir: arm.divideScalar(l), zoom: l / this.framed() };
+      this.hooks.onTurned(this.turned);
+    };
+    this.orbit.addEventListener("change", () => this.wake());
+    this.orbit.addEventListener("start", () => (this.held = true));
+    this.orbit.addEventListener("end", () => {
+      this.held = false;
+      keep();
     });
     on(document, "visibilitychange", () => (document.hidden ? this.stop() : this.wake()));
     this.watch = new IntersectionObserver(([e]) => {
@@ -202,6 +215,27 @@ export class RangeStage {
     this.set.add(floor, wall, line(faint, 0x6b6c61), line(strong, 0xa19d86));
   }
 
+  /** the distance frameCamera would look from */
+  private framed() {
+    return this.sim.setup.cls ? this.back * ARM : this.base;
+  }
+  /** back to where the view was framed */
+  resetView() {
+    this.turned = null;
+    this.hooks.onTurned(null);
+    this.frameCamera();
+    this.wake();
+  }
+  /** the context went (the view waits) and came back (it draws again) */
+  lost() {
+    this.out = true;
+    this.stop();
+  }
+  restored() {
+    this.out = false;
+    this.wake();
+  }
+
   private frameCamera() {
     const s = this.sim, c = this.cam;
     this.clock = 0;
@@ -209,7 +243,7 @@ export class RangeStage {
       this.follow.copy(three(add(s.me.pos, [0, 24, 34])));
       this.back = 150;
       c.fov = 40;
-      c.position.copy(this.follow).add(new THREE.Vector3(this.back * 0.82, this.back * 0.22, this.back * 0.62));
+      c.position.copy(this.follow).add(CLASS_ARM.clone().multiplyScalar(this.back));
       this.orbit.target.copy(this.follow);
     } else if (this.view === "side") {
       // from the shooter's right, turned a little toward the wall: as close as keeps the shooter and
@@ -232,7 +266,10 @@ export class RangeStage {
         })) break;
       }
       this.orbit.target.copy(mid);
+      this.base = c.position.distanceTo(mid);
     }
+    // (turned by hand: that angle stays, whatever is edited)
+    if (this.turned && (s.setup.cls || this.view === "side")) c.position.copy(this.turned.dir).multiplyScalar(this.framed() * this.turned.zoom).add(this.orbit.target);
     c.near = 2;
     c.updateProjectionMatrix();
     if (this.orbit.enabled) this.orbit.update();
@@ -246,7 +283,8 @@ export class RangeStage {
       c.aspect = w / h;
       c.updateProjectionMatrix();
     }
-    if (this.view === "side") this.frameCamera();
+    // (the side view fits its shape; while it's being turned, never under the hand)
+    if (this.view === "side" && !this.held) this.frameCamera();
     this.wake();
   }
 
@@ -254,7 +292,7 @@ export class RangeStage {
 
   /** draws again, and goes on for as long as something moves */
   wake() {
-    if (this.gone || this.raf || !this.seen || document.hidden) return;
+    if (this.gone || this.out || this.raf || !this.seen || document.hidden) return;
     this.last = 0;
     this.raf = requestAnimationFrame(this.frame);
   }
@@ -286,6 +324,7 @@ export class RangeStage {
       this.tickAt = now;
       this.hooks.onTick();
     }
+    this.box.dataset.cam = this.cam.position.toArray().map((v) => v.toFixed(1)).join(" ");
     this.box.dataset.state = moving ? "playing" : "idle";
     this.box.dataset.frames = String(Number(this.box.dataset.frames ?? 0) + 1);
     if (moving && this.seen && !document.hidden) this.raf ||= requestAnimationFrame(this.frame);
