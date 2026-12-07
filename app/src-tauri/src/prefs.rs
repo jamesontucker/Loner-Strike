@@ -354,7 +354,7 @@ fn parse_machine_files(out: &str) -> Vec<(String, String)> {
 pub(crate) fn exportable(rel: &Path) -> bool {
     let name = rel.file_name().map(|n| n.to_string_lossy().to_lowercase()).unwrap_or_default();
     let ext = rel.extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_default();
-    SETUP_EXT.contains(&ext.as_str()) && !SETUP_SKIP.contains(&name.as_str()) && rel.components().count() <= 3
+    SETUP_EXT.contains(&ext.as_str()) && !SETUP_SKIP.contains(&name.as_str()) && !crate::gamesecrets::is_old_copy(&name) && rel.components().count() <= 3
 }
 
 /// A relative path from an imported file, if it's safe to write.

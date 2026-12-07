@@ -422,7 +422,7 @@ pub fn runtime(rel: &str) -> bool {
     l.starts_with("addons/amxmodx/logs/")
         || [".log", ".reading", ".taking", ".nav", ".lsv", ".part", ".lsrestore"].iter().any(|x| name.ends_with(x))
         || MORE.contains(&name)
-        || (l.starts_with(DATA) && crate::prefs::SETUP_SKIP.contains(&name))
+        || (l.starts_with(DATA) && (crate::prefs::SETUP_SKIP.contains(&name) || crate::gamesecrets::is_old_copy(name)))
 }
 
 /// A path from a backup, if it's safe to write inside a game folder: relative, "/"

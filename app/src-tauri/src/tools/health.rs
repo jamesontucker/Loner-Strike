@@ -1109,7 +1109,8 @@ fn copy_filter(rel: &Path) -> bool {
         || name.ends_with(".dem")
         || name.ends_with(".part")
         || name.ends_with(".tmp")
-        || matches!(name.as_str(), "lstrace.csv" | "panel_rcon.txt" | "panel_rcon.ini" | "status.json" | "friends.cfg" | "health.cfg"))
+        || matches!(name.as_str(), "lstrace.csv" | "panel_rcon.txt" | "panel_rcon.ini" | "status.json" | "friends.cfg" | "health.cfg")
+        || crate::gamesecrets::is_old_copy(&name))
 }
 
 /// Copies what changed (by size and time) from `from` into `to`. Never deletes.

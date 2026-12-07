@@ -775,8 +775,9 @@ apply_panel_rcon()
 }
 
 // Secret files from before 1.2 under .txt/.json names: moved to their .ini names (the app does
-// the same), an old one deleted only when nothing in it would be lost: one that can't be moved
-// stays and is tried again on the next map. An old plain-text claim code is only deleted.
+// the same), so players can't download them. One that differs from its .ini file is kept as a copy
+// the engine never serves (panel_rcon.old.ini); one that can't be moved is tried again on the
+// next map. An old plain-text claim code is only deleted.
 migrate_secret_files()
 {
 	migrate_secret("panel_rcon.txt", "panel_rcon.ini", true)
@@ -795,13 +796,37 @@ migrate_secret(const old[], const now[], bool:keep)
 	formatex(to, charsmax(to), "%s/%s", g_DataDir, now)
 	if (keep)
 	{
-		if (!file_exists(to))
+		if (file_size(to) <= 0)
 		{
+			if (file_exists(to))
+				delete_file(to)
 			rename_file(from, to, 1)
 			return
 		}
 		if (!same_file(from, to))
+		{
+			// the first copy's name that's free, or already has the same in it
+			new copyto[192], len = strlen(to) - 4
+			for (new i = 1; i < 100; i++)
+			{
+				copy(copyto, len, to)
+				if (i == 1)
+					add(copyto, charsmax(copyto), ".old.ini")
+				else
+					format(copyto, charsmax(copyto), "%s.old%d.ini", copyto, i)
+				if (!file_exists(copyto))
+				{
+					rename_file(from, copyto, 1)
+					return
+				}
+				if (same_file(from, copyto))
+				{
+					delete_file(from)
+					return
+				}
+			}
 			return
+		}
 	}
 	delete_file(from)
 }
