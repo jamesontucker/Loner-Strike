@@ -1031,13 +1031,18 @@ pub fn used_by(game_dir: &Path, id: &str) -> Vec<String> {
 /// installed), player classes that name one (classes.ini, yours or installed), and maps whose
 /// entities name one (a weapon spawner's `lsw:<name>`).
 pub fn used_by_except(game_dir: &Path, id: &str, except: &Except) -> Vec<String> {
-    let text = read_ini(game_dir);
-    let (user, blocks) = cp::split_blocks(&text);
+    let (_, blocks) = cp::split_blocks(&read_ini(game_dir));
     let Some(block) = blocks.iter().find(|b| b.id == id) else { return vec![] };
     let mine: Vec<String> = weapons::parse(&block.body).into_iter().map(|w| w.name).collect();
+    users_of(game_dir, &mine, id, except)
+}
+
+/// What else in this game (besides block `id`) uses one of the weapons `mine`: see `used_by_except`.
+pub fn users_of(game_dir: &Path, mine: &[String], id: &str, except: &Except) -> Vec<String> {
     if mine.is_empty() {
         return vec![];
     }
+    let (user, blocks) = cp::split_blocks(&read_ini(game_dir));
     let mut out: Vec<String> = Vec::new();
     let mut add = |s: String| {
         if !out.contains(&s) {
@@ -1099,7 +1104,7 @@ pub fn used_by_except(game_dir: &Path, id: &str, except: &Except) -> Vec<String>
     }
     // player classes that give, allow, forbid or spawn one (Class Studio): yours, and installed
     // ones (a class package's own weapons go with its classes, so its block doesn't count)
-    for u in super::classkind::weapon_users(game_dir, &mine, id) {
+    for u in super::classkind::weapon_users(game_dir, mine, id) {
         add(u);
     }
     // maps whose entities name one (the game's own maps never do)

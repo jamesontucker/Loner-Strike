@@ -674,6 +674,14 @@ pub fn own_users(game_dir: &Path, name: &str) -> Vec<String> {
     users(game_dir, graphs().as_deref(), &[name.to_string()], &Except::default(), "")
 }
 
+/// What else here uses one of these classes (besides the package `block`).
+pub fn users_here(game_dir: &Path, names: &[String], except: &Except, block: &str) -> Vec<String> {
+    if names.is_empty() {
+        return vec![];
+    }
+    users(game_dir, graphs().as_deref(), names, except, block)
+}
+
 /// The class names a value lists (space or comma between, `lsc:` allowed), lower case.
 fn names_in(v: &str) -> Vec<String> {
     v.split([' ', ',', '\t']).filter(|w| !w.is_empty()).map(|w| { let w = w.to_ascii_lowercase(); w.strip_prefix("lsc:").map(str::to_string).unwrap_or(w) }).collect()

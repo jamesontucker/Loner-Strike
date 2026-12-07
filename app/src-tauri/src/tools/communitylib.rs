@@ -249,16 +249,63 @@ pub fn uninstall(game: Option<&crate::game::Game>, dir: &Path, it: &Installed) -
 /// Takes an installed creation's files out of the game (or the editor's library), keeping its
 /// library entry (an update or a rollback puts another version in its place).
 fn remove_files(game: Option<&crate::game::Game>, it: &Installed) -> Result<Vec<String>, String> {
+    remove_files_as(game, it, false)
+}
+
+/// The weapons, creature types and classes a creation's blocks in this game bring.
+#[derive(Debug, Clone, Default, PartialEq)]
+struct Brought {
+    weapons: Vec<String>,
+    creatures: Vec<String>,
+    classes: Vec<String>,
+}
+
+fn brought(game_dir: &Path, key: &str) -> Brought {
+    let body = |rel: &str| {
+        let (_, blocks) = super::creaturepack::split_blocks(&crate::sys::read_latin1(&game_dir.join(rel)).unwrap_or_default());
+        blocks.into_iter().find(|b| b.id == key)
+    };
+    Brought {
+        weapons: body(super::weapons::FILE_REL).map(|b| super::weapons::parse(&b.body).into_iter().map(|w| w.name).collect()).unwrap_or_default(),
+        creatures: body(super::creatures::FILE_REL).map(|b| b.types).unwrap_or_default(),
+        classes: body(super::classes::FILE_REL).map(|b| super::classes::parse(&b.body).into_iter().map(|c| c.name).collect()).unwrap_or_default(),
+    }
+}
+
+/// After an update: what the version before brought (`had`) that isn't in this game any more though
+/// something else here uses it. (names, who uses them.)
+fn lost(game_dir: &Path, it: &Installed, had: &Brought) -> (Vec<String>, Vec<String>) {
+    let except = super::weaponkind::Except { maps: it.maps.clone(), mode: it.mode.clone(), creatures: true };
+    let weapons = super::weaponkind::weapons_missing(game_dir, &had.weapons);
+    let classes = super::classkind::classes_missing(game_dir, &had.classes);
+    let here = super::creaturepack::installed_types(game_dir);
+    let creatures: Vec<String> = had.creatures.iter().filter(|t| !here.contains_key(*t)).cloned().collect();
+    let key = it.key();
+    let mut users = super::weaponkind::users_of(game_dir, &weapons, &key, &except);
+    users.extend(super::classkind::users_here(game_dir, &classes, &except, &key));
+    users.extend(super::weaponkind::creature_users(game_dir, &creatures, &key));
+    users.sort();
+    users.dedup();
+    if users.is_empty() {
+        return (vec![], vec![]);
+    }
+    ([weapons, classes, creatures].concat(), users)
+}
+
+/// `remove_files`, or (`updating`) the version before taken out for the next one to take its
+/// place: what else uses its weapons, creatures and classes gets them back in a moment, so it
+/// doesn't keep them (apply_update looks after: `lost`).
+fn remove_files_as(game: Option<&crate::game::Game>, it: &Installed, updating: bool) -> Result<Vec<String>, String> {
     let mut removed: Vec<String> = Vec::new();
     // the custom weapons it brought (its block in weapons.ini): nothing goes while something
     // else here still uses one (its own maps, mode and creatures go with it, so they don't count)
-    if let (Some(g), false) = (game, it.kind == Kind::Weapon) {
+    if let (Some(g), false) = (game, updating || it.kind == Kind::Weapon) {
         let except = super::weaponkind::Except { maps: it.maps.clone(), mode: it.mode.clone(), creatures: true };
         super::weaponkind::guard(&g.dir, &it.key(), &except)?;
     }
     // the creature types it brought: nothing goes while a custom weapon (other than its own) still
     // spawns one
-    if let Some(g) = game {
+    if let Some(g) = game.filter(|_| !updating) {
         if let Some(b) = super::creaturepack::block_text(&g.dir, &it.key()) {
             let types: Vec<String> = super::creaturepack::split_blocks(&b).1.into_iter().flat_map(|b| b.types).collect();
             let users = super::weaponkind::creature_users(&g.dir, &types, &it.key());
@@ -311,7 +358,9 @@ fn remove_files(game: Option<&crate::game::Game>, it: &Installed) -> Result<Vec<
         Kind::Mode => {
             if let Some(g) = game {
                 // (the classes it brought stay while something else here names one)
-                super::classkind::guard(&g.dir, &it.key(), &super::weaponkind::Except { maps: it.maps.clone(), mode: it.mode.clone(), creatures: true })?;
+                if !updating {
+                    super::classkind::guard(&g.dir, &it.key(), &super::weaponkind::Except { maps: it.maps.clone(), mode: it.mode.clone(), creatures: true })?;
+                }
                 if !it.mode.is_empty() && super::studio::installed(&g.dir, &it.mode) {
                     super::studio::uninstall(&g.dir, &it.mode)?;
                     removed.push(it.mode.clone());
@@ -332,13 +381,21 @@ fn remove_files(game: Option<&crate::game::Game>, it: &Installed) -> Result<Vec<
         Kind::Class => {
             if let Some(g) = game {
                 let except = super::weaponkind::Except { maps: it.maps.clone(), mode: it.mode.clone(), creatures: true };
-                super::classkind::uninstall(&g.dir, &it.key(), &except)?;
+                if updating {
+                    super::classkind::drop_block(&g.dir, &it.key())?;
+                } else {
+                    super::classkind::uninstall(&g.dir, &it.key(), &except)?;
+                }
             }
         }
         // Weapon Studio: its block in weapons.ini and the files only it wrote
         Kind::Weapon => {
             if let Some(g) = game {
-                super::weaponkind::uninstall(&g.dir, &it.key())?;
+                if updating {
+                    super::weaponsend::drop_block(&g.dir, &it.key())?;
+                } else {
+                    super::weaponkind::uninstall(&g.dir, &it.key())?;
+                }
             }
         }
     }
@@ -675,6 +732,11 @@ pub fn pick_changes<'a>(lib: &'a [Installed], old: &ServerPick, new: &ServerPick
     (add_maps, drop_maps, add_modes, drop_modes)
 }
 
+/// The block other makers' creature types a mode uses have on a server.
+fn others_id(key: &str) -> String {
+    format!("mode.{key}")
+}
+
 /// Puts a community Studio mode on a server: built on this computer first (the Studio's
 /// compiler, so the server never gets anything but what the graph makes), then its plugin, its
 /// plugins.ini/cfg and its modes.ini line in the server's folder.
@@ -699,6 +761,11 @@ fn mode_to_server(st: &Shared, it: &Installed, server_game: &Path) -> Result<(),
     let dest = am.join("plugins").join(format!("{plugin}.amxx"));
     crate::safety::before(TOOL, "put a community mode on a server", &dest);
     std::fs::copy(local.dir.join("addons/amxmodx/plugins").join(format!("{plugin}.amxx")), &dest).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntCopyToTheServer", "Couldn't copy {{name}} to the server ({{reason}}).").arg("name", &it.name).arg("reason", &e).en())?;
+    // the creatures of other makers it uses (theirs as they are here), then its own
+    let own: Vec<String> = super::creaturepack::block_text(&local.dir, &it.key()).map(|b| super::creaturepack::split_blocks(&b).1.into_iter().flat_map(|b| b.types).collect()).unwrap_or_default();
+    let others: std::collections::BTreeSet<String> = super::creaturepack::types_for_mode(&g, Some(&local.dir)).into_iter().chain(super::creaturepack::bases_in_block(&local.dir, &it.key())).filter(|t| !own.contains(t)).collect();
+    let game = server_game.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "cstrike".into());
+    super::creaturesrv::carry_types(&local.dir, &game, server_game, &others_id(&it.key()), &others, "a mode's creatures")?;
     // its shared creatures go with it (the block this computer's game has for it)
     super::creaturesrv::carry_block(&local.dir, server_game, &it.key())?;
     // and the custom weapons it uses (offers, settings, its creatures' drops), with their logic
@@ -758,7 +825,7 @@ pub fn apply_picks(st: &Shared, server: &crate::servers::Entry, new: ServerPick)
             }
         }
         // its shared creatures (types another item there brings stay), its classes and custom weapons
-        if let Err(e) = super::creaturesrv::drop_block(&game_dir, &it.key()) {
+        if let Err(e) = super::creaturesrv::drop_block(&game_dir, &it.key()).and_then(|_| super::creaturesrv::drop_block(&game_dir, &others_id(&it.key()))) {
             problems.push(format!("{}: {e}", it.name));
         }
         if let Err(e) = super::classsend::drop_all(&game_dir, &it.key()) {
@@ -1079,7 +1146,9 @@ pub fn apply_update(st: &Shared, it: &Installed, file: i64) -> Result<Value, Str
     } else {
         vec![]
     };
-    remove_files(game.as_deref(), it)?;
+    let had = game.as_ref().map(|g| brought(&g.dir, &it.key())).unwrap_or_default();
+    // (a map goes in by a job that ends later, so nothing could look after it)
+    remove_files_as(game.as_deref(), it, it.kind != Kind::Map)?;
     if let Some(root) = &root {
         for rel in &keep {
             let src = prev_dir(&dir, &it.key()).join("files").join(rel);
@@ -1096,6 +1165,16 @@ pub fn apply_update(st: &Shared, it: &Installed, file: i64) -> Result<Value, Str
     // (an update may only do what the installed version does: anything more is asked on its page)
     match super::community::start_try(st, it.model, it.gb, Some(file), true, &approved_risks(&dir, it)).and_then(not_asking) {
         Ok(mut v) => {
+            // the new version has to bring what the rest here uses of the one before
+            if let Some(g) = game.as_ref().filter(|_| it.kind != Kind::Map) {
+                let (names, users) = lost(&g.dir, it, &had);
+                if !users.is_empty() {
+                    let new = load(&dir, it.model, it.gb).unwrap_or_else(|| it.clone());
+                    let _ = remove_files_as(Some(g), &new, true);
+                    let _ = restore_previous(Some(g), Some(st), &dir, &it.key());
+                    return Err(format!("The new version doesn't bring {} any more, which {} still use{}; you still have the one you had.", names.join(", "), users.join(", "), if users.len() == 1 { "s" } else { "" }));
+                }
+            }
             // (the new entry is noted by the installer; it keeps where it came from)
             if let Some(mut now_it) = load(&dir, it.model, it.gb) {
                 now_it.previous_file = it.file;
