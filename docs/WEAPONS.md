@@ -74,7 +74,7 @@ zoom        = 0                 ; 0 none, 1 one level (40), 2 two levels (sniper
 cost        = 3100              ; buy price
 ammo_cost   = 80                ; price of one reserve clip
 team        = any               ; any, t, ct
-modes       =                   ; mode ids it's offered in ("" = every mode that takes custom weapons)
+modes       =                   ; the modes it's made for: a suggestion in the studio (it turns nothing on)
 hud         = sprites/gb12/plasma_hud.spr   ; HUD sheet (the studio writes sprites/weapon_lsw_<name>.txt)
 ```
 
@@ -94,9 +94,10 @@ precedent), one line per weapon:
 plasma_rifle    3100    ct     buy        ; buy: in the menu; spawn: given each spawn; off
 ```
 
-No file: a mode that takes custom weapons offers every weapon at its own `cost` and `team`
-(`ls_weapons_default 1`); modes whose point is a stock weapon (knife, grenadewar, deagle, awp,
-scoutz, pistols, gungame*) default to none. Game Mode Studio modes keep the list in the graph
+No file, or no line for it: a custom weapon is **off** in that mode (as classes are), so a silly or
+downloaded gun never turns up in a serious game by itself. A weapon's own `modes =` turns nothing
+on. Nothing else needs the list: Game Mode Studio nodes, map pickups and spawners, classes and
+creatures that name a weapon, Try it and the balance test give it in any mode. Game Mode Studio modes keep the list in the graph
 (`Graph.weapons`, a field like `dataTables`) and `register_mode` writes the file; built-in modes
 get theirs from Weapon Studio's Modes tab (like Creature Studio's Waves tab).
 
