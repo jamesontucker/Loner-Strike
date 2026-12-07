@@ -641,7 +641,15 @@ async fn app_call(ctx: &Ctx, a: &Value) -> Done {
         Some(_) => Some(own_server(ctx, &json!({"server": a["target"]})).await?),
     };
     if let Policy::Ask(what) = &policy {
-        let about = about(ctx, path, target.as_deref(), &body).await;
+        let mut about = about(ctx, path, target.as_deref(), &body).await;
+        // (the servers' modes it changes; the send goes by what's said here, never by the agent's own)
+        if let Some(kind) = ["weapons", "classes"].into_iter().find(|k| path == format!("/api/tools/{k}/send")) {
+            let list = |k: &str| prompt::strings(body.get(k));
+            let modes = !matches!(body["modes"], Value::Null | Value::Bool(false));
+            let (words, plans) = super::catalog::send_plan(ctx, kind, &list("servers"), &list(kind), &list("remove"), modes).await;
+            about.extend(words.iter().map(|w| format!("{w}; ")));
+            body["plans"] = plans;
+        }
         ask(ctx, format!("An AI agent wants to {what} ({about}{method} {path}). Allow it?")).await?;
     }
     let mut full = path.to_string();
@@ -681,12 +689,6 @@ async fn about(ctx: &Ctx, path: &str, target: Option<&str>, body: &Value) -> Str
         }
         out.push(format!("{field}: {}", prompt::with_more(words, more)));
     }
-    // (the modes those servers would have them in, or not any more)
-    if let Some(kind) = ["weapons", "classes"].into_iter().find(|k| path == format!("/api/tools/{k}/send")) {
-        let list = |k: &str| prompt::strings(body.get(k));
-        let seen = get(ctx, &format!("/api/tools/{kind}/servers")).await.unwrap_or_default();
-        out.extend(prompt::mode_changes(&seen, kind, &list("servers"), &list(kind), &list("remove"), !matches!(body["modes"], Value::Null | Value::Bool(false))));
-    }
     if let (true, Some(model), Some(id)) = (path.starts_with("/api/tools/community/"), s(body, "model"), body["id"].as_i64()) {
         out.push(format!("GameBanana {} {id}", prompt::quoted(model)));
         // what comes along from Community, by name
@@ -707,6 +709,6 @@ async fn about(ctx: &Ctx, path: &str, target: Option<&str>, body: &Value) -> Str
     out.iter().map(|o| format!("{o}; ")).collect()
 }
 
-fn enc(v: &str) -> String {
+pub(super) fn enc(v: &str) -> String {
     v.bytes().map(|b| if b.is_ascii_alphanumeric() || b"-_.~".contains(&b) { (b as char).to_string() } else { format!("%{b:02X}") }).collect()
 }

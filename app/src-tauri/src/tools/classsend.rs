@@ -7,7 +7,7 @@
 //! on another computer get it in their local copy, then the usual upload.
 //!
 //! - `GET  /api/tools/classes/servers` → {servers: [{id, name, remote, game, sameGame,
-//!   classes: [{name, state: current|changed|missing|theirs|gone}], modes: [{id, name, on, has}]}]}
+//!   classes: [{name, state: current|changed|missing|theirs|gone}]}]}
 //! - `POST /api/tools/classes/send` {servers: [id], classes: [name], remove: [name], modes: also turn them on there} →
 //!   {ok, message, results: [{id, name, ok, error?, types, kept, skipped, weapons, sent, removed, classes,
 //!   modes: [turned on in], modesOff: [taken out of]}]}
@@ -19,7 +19,7 @@ use super::weapons;
 use super::{blocking, json_answer, Fail};
 use crate::i18n::Msg;
 use crate::server::Shared;
-use axum::extract::State;
+use axum::extract::{Query, State};
 use axum::http::{HeaderMap, StatusCode};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
@@ -285,30 +285,38 @@ pub fn send(local_game: &Path, server_game: &Path, add: &[String], remove: &[Str
     Ok(v)
 }
 
-/// `send`, and the server's mode lists after it: with `modes`, what's sent is turned on there in the
-/// modes it's on in here; what isn't there any more comes out of them (modelists.rs).
-pub fn send_listed(local_game: &Path, server_game: &Path, add: &[String], remove: &[String], modes: bool) -> Result<Value, String> {
-    let there = |only: Option<&str>| -> BTreeSet<String> {
-        let (user, blocks) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
-        let sent = blocks.iter().filter(|b| only.is_none_or(|id| b.id == id)).flat_map(|b| sections(&b.body).into_keys());
-        let own = if only.is_none() { sections(&user) } else { BTreeMap::new() };
-        sent.chain(own.into_keys()).collect()
-    };
-    let mut gone = there(Some(ID));
-    gone.extend(remove.iter().map(|n| n.to_ascii_lowercase()));
-    let mut v = send(local_game, server_game, add, remove)?;
-    // (one the server has another of, its own or a shared one, stays in its lists)
-    let left = there(None);
-    let gone: Vec<String> = gone.into_iter().filter(|n| !left.contains(n)).collect();
-    modelists::after_send(&mut v, local_game, server_game, Kind::Classes, modes, &gone);
-    Ok(v)
+/// What a send turns on and takes out in the server's mode lists: the ones sent that get there (not
+/// one the server has its own of), and the ones that aren't on it any more after it.
+fn listed(local_game: &Path, server_game: &Path, add: &[String], remove: &[String]) -> (Vec<String>, Vec<String>) {
+    let mine = own(local_game);
+    let (user, blocks) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
+    let theirs = sections(&user);
+    let low = |l: &[String]| -> BTreeSet<String> { l.iter().map(|n| n.to_ascii_lowercase()).collect() };
+    let (add, drop) = (low(add), low(remove));
+    let (mut before, mut others): (BTreeSet<String>, BTreeSet<String>) = (BTreeSet::new(), theirs.keys().cloned().collect());
+    for b in &blocks {
+        let set = if b.id == ID { &mut before } else { &mut others };
+        set.extend(sections(&b.body).into_keys());
+    }
+    let stays = |n: &String| mine.contains_key(n) && !theirs.contains_key(n) && !drop.contains(n);
+    let on = add.iter().filter(|n| stays(*n)).cloned().collect();
+    let off = before.union(&drop).filter(|n| !others.contains(*n) && !((before.contains(*n) || add.contains(*n)) && stays(*n))).cloned().collect();
+    (on, off)
 }
 
-/// Each mode of the server's with what sending would turn on in it and what's in its list now.
-fn mode_preview(local_game: &Path, server_game: &Path) -> Vec<Value> {
-    let st = status(local_game, server_game);
-    let of = |f: &dyn Fn(&str) -> bool| -> Vec<String> { st.iter().filter(|x| f(x["state"].as_str().unwrap_or(""))).filter_map(|x| x["name"].as_str()).map(String::from).collect() };
-    modelists::preview(local_game, server_game, Kind::Classes, &of(&|s| s != "theirs" && s != "gone"), &of(&|s| s != "theirs"))
+/// `send`, and the server's mode lists after it: with `modes`, what's sent is turned on there in the
+/// modes it's on in here; what isn't there any more comes out of them. `planned`: what the question
+/// said it would do to them (modelists::plan); when that isn't so any more, nothing is sent.
+pub fn send_listed(local_game: &Path, server_game: &Path, add: &[String], remove: &[String], modes: bool, planned: Option<&str>) -> Result<Value, String> {
+    let (on, off) = listed(local_game, server_game, add, remove);
+    let on = if modes { on } else { vec![] };
+    let (now, _) = modelists::plan(local_game, server_game, Kind::Classes, &on, &off);
+    if planned.is_some_and(|p| p != now) {
+        return Err(modelists::MOVED_ON.into());
+    }
+    let mut v = send(local_game, server_game, add, remove)?;
+    modelists::finish(&mut v, local_game, server_game, Kind::Classes, &on, &off, &now);
+    Ok(v)
 }
 
 // ---- routes -----------------------------------------------------------------------------------
@@ -337,7 +345,7 @@ async fn api_servers(State(st): State<Shared>) -> Response {
                 .iter()
                 .map(|e| {
                     let game_dir = e.dir.join(&e.game);
-                    json!({"id": e.id, "name": e.name, "remote": e.remote.is_some(), "game": e.game, "sameGame": e.game == g.name, "classes": status(&g.dir, &game_dir), "modes": mode_preview(&g.dir, &game_dir)})
+                    json!({"id": e.id, "name": e.name, "remote": e.remote.is_some(), "game": e.game, "sameGame": e.game == g.name, "classes": status(&g.dir, &game_dir)})
                 })
                 .collect();
             Ok(json!({"servers": list}))
@@ -357,6 +365,29 @@ struct SendReq {
     /// names it, and a server on another computer has no Class Studio of its own)
     #[serde(default)]
     modes: bool,
+    /// each server's plan, as the question had it (modelists.rs)
+    #[serde(default)]
+    plans: BTreeMap<String, String>,
+}
+
+async fn api_send_preview(State(st): State<Shared>, Query(a): Query<modelists::Ask>) -> Response {
+    json_answer(
+        blocking(move || {
+            let r: modelists::LookReq = serde_json::from_str(&a.q).map_err(|_| Fail::new(StatusCode::BAD_REQUEST, "That isn't a send."))?;
+            let g = source(&st)?;
+            let list: Vec<Value> = targets(&g)
+                .iter()
+                .filter(|e| r.servers.contains(&e.id))
+                .map(|e| {
+                    let game_dir = e.dir.join(&e.game);
+                    let (on, off) = listed(&g.dir, &game_dir, &r.add, &r.remove);
+                    modelists::look(&e.id, &e.name, &g.dir, &game_dir, Kind::Classes, if r.modes { &on[..] } else { &[] }, &off)
+                })
+                .collect();
+            Ok(json!({"servers": list}))
+        })
+        .await,
+    )
 }
 
 async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>) -> Response {
@@ -377,7 +408,7 @@ async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>
                     continue;
                 };
                 let game_dir = e.dir.join(&e.game);
-                let mut one = match send_listed(&g.dir, &game_dir, &r.classes, &r.remove, r.modes) {
+                let mut one = match send_listed(&g.dir, &game_dir, &r.classes, &r.remove, r.modes, r.plans.get(&e.id).map(String::as_str)) {
                     Ok(v) => v,
                     Err(err) => {
                         results.push(json!({"id": e.id, "name": e.name, "ok": false, "error": err}));
@@ -415,5 +446,5 @@ async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>
 }
 
 pub fn routes() -> Router<Shared> {
-    Router::new().route("/api/tools/classes/servers", get(api_servers)).route("/api/tools/classes/send", post(api_send))
+    Router::new().route("/api/tools/classes/servers", get(api_servers)).route("/api/tools/classes/send", post(api_send)).route("/api/tools/classes/send-preview", get(api_send_preview))
 }
