@@ -91,6 +91,12 @@ fn hash(p: &Path) -> std::io::Result<Is> {
     }
 }
 
+/// Where a file is written before it's renamed over its place
+fn beside(to: &Path) -> PathBuf {
+    let name = to.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+    to.with_file_name(format!(".{name}.lsupdate.tmp"))
+}
+
 /// Writes a file beside its place, flushed, then renames it over: there whole or not at all, after
 /// a power cut too.
 fn put_bytes(to: &Path, bytes: &[u8]) -> std::io::Result<()> {
@@ -99,8 +105,7 @@ fn put_bytes(to: &Path, bytes: &[u8]) -> std::io::Result<()> {
     if let Some(d) = to.parent() {
         std::fs::create_dir_all(d)?;
     }
-    let name = to.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-    let tmp = to.with_file_name(format!(".{name}.lsupdate.tmp"));
+    let tmp = beside(to);
     crate::sys::retry_in_use(|| {
         // (a new file: never through a link left under that name)
         let _ = std::fs::remove_file(&tmp);
@@ -405,6 +410,10 @@ fn put_back(dir: &Path, files: &[Change]) -> Result<(), String> {
     let mut failed = None;
     for c in files.iter().rev() {
         let to = dir.join(&c.path);
+        // (one being written when it was cut off)
+        if !through_link(dir, &c.path) {
+            let _ = std::fs::remove_file(beside(&to));
+        }
         let r = hash(&to).and_then(|is| {
             if is != c.after {
                 // as it was already, or someone changed it since: kept
@@ -595,9 +604,11 @@ mod tests {
         cut(None);
         assert!(!is(&d, OLD) && !is(&d, NEW), "cut off in the middle");
         assert!(begin(&d, false).is_err());
+        // (the file being written then was left behind)
+        put_text(&d, "cstrike/dlls/.mp.dll.lsupdate.tmp", "half");
         assert!(!is(&d, OLD));
         assert_eq!(settle(&d), Ok(Some(true)));
-        assert!(is(&d, OLD));
+        assert!(is(&d, OLD) && !d.join("cstrike/dlls/.mp.dll.lsupdate.tmp").exists());
         let _ = std::fs::remove_dir_all(&d);
     }
 
