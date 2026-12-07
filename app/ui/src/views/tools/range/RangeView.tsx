@@ -202,6 +202,11 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
   useImperativeHandle(ref, () => ({
     act: (a, by) => {
       quiet.current = by === "edit";
+      // (a class's: only what's said about this one)
+      if (setup.cls) {
+        notes.current = [];
+        now.current.onNotes([]);
+      }
       stage.current?.aim(a);
       sim.current?.act(a);
       stage.current?.wake();

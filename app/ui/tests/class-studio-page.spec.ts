@@ -239,3 +239,75 @@ test("all of it from the keyboard", async ({ page }) => {
   await expect.poll(() => sent.classes.length).toBe(1);
   expect((sent.classes[0].classes as { health: number; abilities: { behaviors: string }[] }[])[0]).toMatchObject({ health: 91, abilities: [{}, {}, { behaviors: "shield time=4 block=0.6" }] });
 });
+
+const WIDE = (o: Record<string, unknown> = {}) => {
+  const st = classStatus({ classes: [cls("plain", { display: "Plain" })], installed: [] });
+  return { limits: { ...st.limits, maxAbilities: 16, shownAbilities: 3, menuKeys: ["use_hold", "nightvision", "spray", "flashlight"], abilityKeys: [...st.limits.abilityKeys, "menu"] }, ...o };
+};
+
+test("as many abilities as the game takes: three places, then one more at a time; keys, then the ability menu", async ({ page }) => {
+  const sent = await open(page, [cls("plain", { display: "Plain" })], WIDE());
+  await page.locator('[data-tab="abilities"]').click();
+  const empty = page.locator(".cl-slot-empty"), rows = page.locator(".cl-slot-btn");
+  await expect(empty).toHaveCount(3);
+  await expect(page.getByRole("tabpanel")).not.toContainText(/up to|of 3/i);
+  const add = async (id: string) => {
+    await empty.first().click();
+    await page.locator(`[data-preset="${id}"]`).click();
+  };
+  for (const id of ["dash", "shield", "heal"]) await add(id);
+  await expect(empty).toHaveCount(1);
+  await expect(rows.nth(2)).toContainText("T, the spray key");
+  // past the keys: the menu, opened by E
+  for (const id of ["freeze", "explode"]) await add(id);
+  await expect(rows.nth(3)).toContainText("Ability menu (Hold E)");
+  await expect(page.getByText("The rest are on a quick menu: Hold E, then a number.")).toBeVisible();
+  // the same key twice: the second is on the menu, and says why
+  await page.getByRole("combobox", { name: "Ability 5 key" }).selectOption("flashlight");
+  await expect(page.getByText("Another ability has F, so this one is on the ability menu.")).toBeVisible();
+  // another key opens it: what was on that key is on the menu
+  await page.getByRole("combobox", { name: /The ability menu opens with/ }).selectOption("nightvision");
+  await expect(rows.nth(1)).toContainText("Ability menu (N)");
+  // one open at a time; moved, copied, removed
+  await rows.nth(0).click();
+  await expect(page.locator(".cl-slot.open")).toHaveCount(1);
+  await page.getByRole("button", { name: "Move down" }).click();
+  await expect(rows.nth(1)).toContainText("Dash");
+  await rows.nth(1).press("Alt+ArrowUp");
+  await expect(rows.nth(0)).toContainText("Dash");
+  await page.locator(".cl-slot.open").getByRole("button", { name: "Duplicate" }).click();
+  await expect(rows).toHaveCount(6);
+  await page.locator(".cl-slot.open").getByRole("button", { name: "Remove" }).click();
+  await expect(rows).toHaveCount(5);
+  for (let i = 5; i < 16; i++) await add("dash");
+  await expect(rows).toHaveCount(16);
+  await expect(empty).toHaveCount(0);
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect.poll(() => sent.classes.length).toBe(1);
+  const got = (sent.classes[0].classes as { menu_key: string; abilities: { key: string }[] }[])[0];
+  expect(got.abilities).toHaveLength(16);
+  expect(got.menu_key).toBe("nightvision");
+  expect(got.abilities.slice(0, 5).map((a) => a.key)).toEqual(["flashlight", "nightvision", "spray", "menu", "flashlight"]);
+});
+
+test("a game that takes three abilities: no Add past the third", async ({ page }) => {
+  await open(page);
+  await page.locator('[data-tab="abilities"]').click();
+  await page.locator(".cl-slot-empty").click();
+  await page.locator('[data-preset="shield"]').click();
+  await expect(page.locator(".cl-slot-empty")).toHaveCount(0);
+});
+
+test("an ability built from scratch is My ability, its name ready to be typed", async ({ page }) => {
+  await open(page);
+  await page.locator('[data-tab="abilities"]').click();
+  await page.locator(".cl-slot-empty").click();
+  await page.locator('[data-preset="own"]').click();
+  const name = page.getByRole("textbox", { name: "Ability 3 name" });
+  await expect(name).toHaveValue("My ability");
+  await expect(name).toBeFocused();
+  await page.keyboard.type("Shove");
+  await expect(page.locator(".cl-slot.open")).toContainText("Shove");
+  await page.locator(".cl-slot.open").getByRole("combobox", { name: "Power" }).selectOption("freeze");
+  await expect(name).toHaveValue("Shove");
+});

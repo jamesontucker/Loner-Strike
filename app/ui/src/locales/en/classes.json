@@ -137,8 +137,14 @@
     "bot": "Bots use it",
     "botFor": "When bots use ability {{n}}",
     "takeOut": "Remove",
-    "sameKey": "Another ability has this key too: both go off at once.",
-    "swap": "Swap for another"
+    "sameKey": "{{name}} has this key too: both go off at once.",
+    "swap": "Swap for another",
+    "alsoOn": "same key as {{name}}",
+    "up": "Move up",
+    "down": "Move down",
+    "moveKeys": "Alt and the arrow keys move it",
+    "keyTaken": "Another ability has {{key}}, so this one is on the ability menu.",
+    "opensMenu": "{{key}} opens the ability menu, so this one is on it."
   },
   "abBot": {
     "fight": "In a fight",
@@ -429,7 +435,8 @@
     "spray": "T, the spray key",
     "use_hold": "Hold E, the use key",
     "jump_air": "Jump again in the air",
-    "passive": "Always on"
+    "passive": "Always on",
+    "menu": "In the ability menu"
   },
   "tune": {
     "power": "Power",
@@ -557,7 +564,8 @@
     "spray": "T",
     "use_hold": "Hold E",
     "jump_air": "Jump in the air",
-    "passive": "Always on"
+    "passive": "Always on",
+    "menu": "Ability menu"
   },
   "dragIt": "Drag to turn",
   "pressPlay": "Press ▶ to see an ability",
@@ -581,13 +589,17 @@
   },
   "options": "Options",
   "removedNote": "{{name}} is removed once you save.",
-  "slotsLeft_one": "{{count}} of {{max}} left",
-  "slotsLeft_other": "{{count}} of {{max}} left",
   "angle": {
     "label": "View",
     "auto": "Auto view",
     "close": "Close",
     "side": "From the side",
     "above": "From above"
-  }
+  },
+  "myAbility": "My ability",
+  "copyOf": "{{name}} 2",
+  "inMenu": "Ability menu ({{key}})",
+  "menuKey": "The ability menu opens with",
+  "menuKeyAuto": "Automatic ({{key}})",
+  "menuKeyNote": "Each key holds one ability. The rest are on a quick menu: {{key}}, then a number."
 }

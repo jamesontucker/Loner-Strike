@@ -30,7 +30,7 @@ const ZOOM = [FOV, 55, 20];
 const CLASS_ARM = new THREE.Vector3(0.82, 0.22, 0.62);
 const ARM = CLASS_ARM.length();
 /** where a class is looked at from, by what's being shown (the way from it to the camera) */
-const ANGLES = { close: CLASS_ARM.clone().normalize(), side: new THREE.Vector3(0.12, 0.24, 1).normalize(), enemy: new THREE.Vector3(0.3, 0.3, 1).normalize(), above: new THREE.Vector3(-0.35, 1.05, 0.5).normalize() };
+const ANGLES = { close: CLASS_ARM.clone().normalize(), side: new THREE.Vector3(0.12, 0.24, 1).normalize(), enemy: new THREE.Vector3(0.3, 0.3, 1).normalize(), ahead: new THREE.Vector3(0.72, 0.34, 0.72).normalize(), above: new THREE.Vector3(-0.35, 1.05, 0.5).normalize() };
 /** the class's views: by what's played, or always one of them */
 export type Angle = "auto" | "close" | "side" | "above";
 /** the things said over someone's head, by color */
@@ -279,21 +279,28 @@ export class RangeStage {
     if (this.turned || this.held) return;
     // (close: it goes along with the class)
     if (this.angle === "close" || (this.angle === "auto" && p.kind === "close")) return;
-    const dir = this.angle === "side" || this.angle === "above" ? ANGLES[this.angle] : p.kind === "area" ? ANGLES.above : p.kind === "enemy" ? ANGLES.enemy : ANGLES.side;
+    // (along the way it goes, whichever way has it biggest: from the side in a wide picture, from ahead
+    // and to the side in a tall one)
+    const dirs = this.angle === "side" || this.angle === "above" ? [ANGLES[this.angle]] : p.kind === "area" ? [ANGLES.above] : p.kind === "enemy" ? [ANGLES.enemy, ANGLES.ahead] : [ANGLES.side, ANGLES.ahead];
     const pts = p.points.map(three);
     const look = new THREE.Box3().setFromPoints(pts).getCenter(new THREE.Vector3());
     const c = new THREE.PerspectiveCamera(40, this.w / this.h, 2, 6000);
-    let d = 150;
-    for (; d < 2400; d += 12) {
+    const fit = (dir: THREE.Vector3) => {
+      for (let d = 150; d < 2400; d += 12) {
       c.position.copy(look).addScaledVector(dir, d);
+      // (not through the wall)
+      if (c.position.x > s.wall - 30) return 9999;
       c.lookAt(look);
       c.updateMatrixWorld();
       if (pts.every((x) => {
         const v = x.clone().project(c);
         return Math.abs(v.x) < 0.84 && v.y < 0.84 && v.y > -0.76 && v.z < 1;
-      })) break;
-    }
-    this.shot = { look, dir: dir.clone(), back: d / ARM, over: 0 };
+      })) return d;
+      }
+      return 2400;
+    };
+    const [best] = dirs.map((dir) => ({ dir, d: fit(dir) })).sort((a, b) => a.d - b.d);
+    this.shot = { look, dir: best.dir.clone(), back: best.d / ARM, over: 0 };
     this.wake();
   }
 
@@ -550,7 +557,8 @@ export class RangeStage {
     const sp = Math.hypot(a.vel[0], a.vel[1]);
     if (a.frozen > t) return { seq: k.pick(0), t: 0, loop: true };
     if (sp > 140) return { seq: k.pick(2) ?? k.pick(1), t: t * Math.min(1.6, sp / 250), loop: true };
-    if (sp > 12 && (a.run || a.pace)) return { seq: k.pick(1), t, loop: true };
+    // (slowly: the same run, slower. A Counter-Strike model's own walk moves only its legs, its arms out)
+    if (sp > 12 && (a.run || a.pace)) return { seq: k.pick(2) ?? k.pick(1), t: t * Math.max(0.35, sp / 250), loop: true };
     return { seq: k.pick(0) ?? k.find(/^idle/i), t, loop: true };
   }
 
@@ -627,7 +635,7 @@ export class RangeStage {
       // (a hit jolts the body back; the game blends its flinch over the walk, which alone looks odd)
       const jolt = a.hp > 0 && t - a.flinch < 0.25 ? Math.sin(((t - a.flinch) / 0.25) * Math.PI) * 0.22 : 0;
       o.rotation.set(0, -jolt, (a.yaw * Math.PI) / 180, "ZYX");
-      o.visible = !(fp && a.role === "me") && !(a.role === "target" && !!s.setup.cls && !this.targetShown()) && !(s.item && a.role === "target") && !(a.role === "stock" && !!s.setup.alone && !s.busy);
+      o.visible = !(fp && a.role === "me") && !(a.role === "target" && !!s.setup.cls && !this.targetShown()) && !(s.item && a.role === "target") && !(s.setup.alone && s.setup.cls && ((a.role === "stock" && !(s.busy && s.versus)) || (a.role === "extra" && !s.friend)));
       const k = p.fig.kit;
       const held =
         stance === "ducking" ? { seq: k.find(/^crouch_?idle/i) ?? k.find(/^crouch/i), t, loop: true }
@@ -651,10 +659,10 @@ export class RangeStage {
           p.tag.textContent = p.said = said;
           p.tag.style.color = TAGS[tag.key] ?? "#ffe08a";
         }
-        p.tag.style.transform = `translate(${Math.max(60, Math.min(this.w - 60, at.x)).toFixed(1)}px, ${Math.max(36, at.y - 17).toFixed(1)}px) translate(-50%, -100%)`;
+        p.tag.style.transform = `translate(${Math.max(60, Math.min(this.w - 60, at.x)).toFixed(1)}px, ${Math.max(72, at.y - 17).toFixed(1)}px) translate(-50%, -100%)`;
       }
       if (show) {
-        p.bar.style.transform = `translate(${Math.max(34, Math.min(this.w - 34, at.x)).toFixed(1)}px, ${Math.max(16, at.y).toFixed(1)}px) translate(-50%, -100%)`;
+        p.bar.style.transform = `translate(${Math.max(34, Math.min(this.w - 34, at.x)).toFixed(1)}px, ${Math.max(s.setup.cls ? 52 : 16, at.y).toFixed(1)}px) translate(-50%, -100%)`;
         const hp = Math.ceil(a.hp);
         if (p.hp !== hp) {
           p.hp = hp;
@@ -763,7 +771,7 @@ export class RangeStage {
   }
   /** a class's range shows the enemy only while something reaches for one */
   private targetShown() {
-    return this.sim.target.pos[0] !== this.sim.target.home[0] || this.sim.target.hp < this.sim.target.max || this.sim.busy;
+    return this.sim.target.pos[0] !== this.sim.target.home[0] || this.sim.target.hp < this.sim.target.max || !!this.sim.target.tag || (this.sim.busy && !this.sim.setup.alone);
   }
 
   private makeProj(p: Proj): { o: THREE.Object3D; fig?: Figure; spin: number } {

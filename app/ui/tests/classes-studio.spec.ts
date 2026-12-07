@@ -361,7 +361,7 @@ test("the picture: abilities play, run and jump against a normal player, what it
   await expect(range).toBeVisible({ timeout: 20_000 });
   await expect(page.locator(".rg-wait")).toHaveCount(0);
   await tab(page, "Abilities");
-  await expect(range.getByRole("button")).toHaveCount(0);
+  await expect(range.getByRole("button", { name: "Replay" })).toHaveCount(0);
   await page.getByRole("button", { name: "Play Dash" }).click();
   await expect(range.getByRole("status")).toContainText("Dash: pushed forward at 700 units a second.");
   await expect(range.getByRole("button", { name: "Replay" })).toBeVisible();
@@ -392,7 +392,7 @@ test("the picture: slow runs an enemy at the speed and time asked; explode hurts
   const range = page.getByTestId("range");
   await expect(page.locator(".rg-wait")).toHaveCount(0);
   await page.getByRole("button", { name: "Play Chill" }).click();
-  await expect(range.getByRole("status")).toContainText("runs at 40 % speed for 3 s");
+  await expect(range.getByRole("status")).toContainText("slowed to 40% speed for 3 s");
   await expect(page.locator(".rg-view")).toHaveAttribute("data-state", "idle", { timeout: 20_000 });
   await page.getByRole("button", { name: "Play Blast" }).click();
   await expect(range.getByRole("status")).toContainText("Blast radius 150 units");

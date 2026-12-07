@@ -207,7 +207,7 @@ export class RangeSim {
       if (!this.setup.alone || this.anyBehavior((b) => b.kind === "speed" && b.flag)) this.actor("stock", [0, 70, 0], 0, "mine");
       this.actor("target", [dist, 0, 0], 180, "theirs");
       const friendly = this.anyBehavior((b) => b.kind === "aura" && !b.flag && b.a > 0);
-      if (this.anyBehavior((b) => ["heal", "lifesteal", "armor"].includes(b.kind)) || friendly) a.hp = Math.round(cls.health * 0.4);
+      if (!this.setup.alone && (this.anyBehavior((b) => ["heal", "lifesteal", "armor"].includes(b.kind)) || friendly)) a.hp = Math.round(cls.health * 0.4);
       if (friendly) this.actor("extra", this.setup.alone ? [0, 44, 0] : [60, -60, 0], 0, "mine", 40);
       return;
     }
@@ -266,6 +266,9 @@ export class RangeSim {
     if (this.setup.cls && this.lead > 0) this.later(this.lead, () => this.perform(a));
     else this.perform(a);
   }
+  /** who what's playing has to do with (by itself, a class has nobody else there) */
+  friend = false;
+  versus = false;
   /** seconds before what was pressed happens (a class's) */
   lead = 0;
   /** what was pressed and the luck it had, for a replay */
@@ -1536,9 +1539,34 @@ export class RangeSim {
     };
     hold();
   }
+  /** everyone as they were, before something is played: nobody hurt, slowed or dead from the last time
+   *  (the class itself hurt, when it's about to heal) */
+  private fresh(list: Ab[]) {
+    if (!this.setup.alone) return;
+    this.friend = list.some((b) => b.kind === "aura" && !b.flag && b.a > 0);
+    this.versus = list.some((b) => b.kind === "speed" && b.flag);
+    const hurt = this.friend || list.some((b) => ["heal", "lifesteal"].includes(b.kind));
+    for (const a of this.actors) {
+      a.hp = a === this.me ? (hurt ? Math.round(a.max * 0.4) : a.max) : a.role === "extra" ? 40 : a.max;
+      a.pos = [...a.home];
+      a.vel = [0, 0, 0];
+      a.yaw = a.team === "theirs" ? 180 : 0;
+      a.ground = true;
+      a.gravity = a === this.me ? this.setup.cls!.gravity : 1;
+      a.run = a.frozen = 0;
+      a.alpha = 1;
+      a.diedAt = -1;
+      a.dots = [];
+      a.pace = a.shell = a.tag = null;
+    }
+    this.hook = this.jet = this.aura = this.shield = this.power = this.speedUp = null;
+  }
   private ability(i: number) {
     const a = this.setup.cls!.abilities[i];
     if (!a) return;
+    // (what was still to come of the last one isn't any more)
+    if (this.setup.alone) this.queue = [];
+    this.fresh(parseBehaviors(a.behaviors));
     // the enemy back where it stands
     const tg = this.target;
     if (tg.hp > 0) tg.pos = [...tg.home];
@@ -1565,6 +1593,8 @@ export class RangeSim {
     else this.later(0.5, () => this.homeSoon());
   }
   private classTrigger(trg: string) {
+    if (this.setup.alone) this.queue = [];
+    this.fresh(parseBehaviors(this.setup.cls!.triggers[`on_${trg}`]));
     // (at the class's own middle; whoever it hit, killed or was hurt by is the target)
     const hit = trg === "spawn" || trg === "timer" ? 0 : this.target.id;
     let ran = 0;
@@ -1597,7 +1627,7 @@ export function shotOf(setup: Setup, act: Act): Shot {
     if (t > 0.5 && len(sub(me.pos, was)) > 60 && len(sub(me.pos, me.home)) < 1) break;
     was = [...me.pos];
     path.push(add(me.pos, [0, 0, MID]));
-    for (const a of s.actors) if (a === me || a.team === "mine" || a.tag || len(sub(a.pos, homes.get(a.id)!)) > 1 || a.hp < a.max || (a === s.target && a.pos[0] !== a.home[0])) points.push([...a.pos], add(a.pos, [0, 0, 78]));
+    for (const a of s.actors) if (a === me || (a.role === "stock" && (s.versus || !setup.alone)) || (a.role === "extra" && s.friend) || a.tag || len(sub(a.pos, homes.get(a.id)!)) > 1 || a.hp < a.max || (a === s.target && a.pos[0] !== a.home[0])) points.push([...a.pos], add(a.pos, [0, 0, 78]));
     s.advance(0.05);
     s.out.length = 0;
   }
