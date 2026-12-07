@@ -1168,7 +1168,8 @@ async fn api_helper_console(helper: Option<Extension<Helper>>, Json(req): Json<C
         }
         let e = crate::servers::get(&m.server).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
         let rcon = e.rcon().ok_or_else(|| crate::i18n::Msg::new("control.serverIsntSetUp", "The server isn't set up yet.").en())?;
-        rcon.send(req.command.trim()).map(|out| json!({"reply": out})).map_err(|_| crate::i18n::Msg::new("consolehints.theServerDidntAnswerCheck", "The server didn't answer. Check that it's running.").en())
+        // (keys and passwords blanked, as in the console: cvarlist prints them all)
+        rcon.send(req.command.trim()).map(|out| json!({"reply": out.lines().map(common::hide_passwords).collect::<Vec<_>>().join("\n")})).map_err(|_| crate::i18n::Msg::new("consolehints.theServerDidntAnswerCheck", "The server didn't answer. Check that it's running.").en())
     })
     .await
 }

@@ -4538,9 +4538,8 @@ fn console_check(cmd: &str, on_phone: bool) -> Result<(), String> {
         return Err(crate::i18n::Msg::new("control.rules.oneCommandAtATime", "One command at a time (no ;).").en().into());
     }
     for part in cmd.split(';') {
-        // the game reads a quoted name as the command itself, in any case
-        let word = part.trim_start_matches(|c: char| c == '"' || c.is_whitespace()).split(|c: char| c == '"' || c.is_whitespace()).next().unwrap_or("").to_ascii_lowercase();
-        if word.starts_with("rcon_password") {
+        // (in any case, quoted, or through another command: amx_cvar rcon_password x)
+        if crate::control::rules::names_in(part).iter().any(|w| w.starts_with("rcon_password")) {
             return Err(crate::i18n::Msg::new("control.rules.thatCommandCantBeSent", "That command can't be sent.").en().into());
         }
     }
@@ -4924,7 +4923,7 @@ mod tests {
     #[test]
     fn console_lines_by_who_sends_them() {
         // anyone: one command, never the console password (in any case, quoted or chained)
-        for line in ["status;rcon_password x", "say hi; RCON_PASSWORD x", "RCON_PASSWORD x", "\"rcon_password\" x", "  rcon_password x", "status\nquit", ""] {
+        for line in ["status;rcon_password x", "say hi; RCON_PASSWORD x", "RCON_PASSWORD x", "\"rcon_password\" x", "  rcon_password x", "amx_cvar rcon_password x", "amx_cvar \"RCON_password\" x", "alias x \"rcon_password y\"", "status\nquit", ""] {
             assert!(console_check(line, false).is_err(), "computer: {line:?}");
             assert!(console_check(line, true).is_err(), "phone: {line:?}");
         }
