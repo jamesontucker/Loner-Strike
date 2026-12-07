@@ -512,7 +512,8 @@ export class RangeStage {
       // (between the two, when an enemy has stepped up)
       const near = s.busy && s.target.pos[0] - s.me.pos[0] < 250 && s.target.pos[0] !== s.target.home[0] ? 80 : 0;
       const want = three(add(s.me.pos, [near, 24, 34 + Math.min(10, s.me.pos[2] * 0.1)]));
-      const far = s.busy ? 290 : 150;
+      // (a view turned by hand stays as near as it was put)
+      const far = s.busy && !this.turned ? 290 : 150;
       const k = 1 - Math.exp(-real * 5);
       const delta = want.clone().sub(this.follow).multiplyScalar(k);
       this.follow.add(delta);

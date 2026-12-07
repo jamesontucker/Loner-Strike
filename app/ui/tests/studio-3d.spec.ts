@@ -148,7 +148,10 @@ for (const studio of ["weapons", "classes"] as const)
     const same = async (what: string) => expect(apart(turned, await camera(page, view)), what).toBeLessThan(0.02);
     const num = page.getByRole("spinbutton", { name: studio === "weapons" ? "Damage (number)" : "Health (number)", exact: true }).first();
     await num.fill("77");
-    await page.waitForTimeout(600);
+    // (the range plays the edit, then it's still again)
+    await page.waitForTimeout(900);
+    await page.locator(canvas).scrollIntoViewIfNeeded();
+    await expect(page.locator(view)).toHaveAttribute("data-state", "idle", { timeout: 20_000 });
     await page.locator(canvas).scrollIntoViewIfNeeded();
     await same("an edit");
     const vp = page.viewportSize()!;
