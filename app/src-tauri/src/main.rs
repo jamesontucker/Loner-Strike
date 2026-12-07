@@ -413,8 +413,16 @@ async fn check_for_update(app: tauri::AppHandle) {
     if install && !quitguard::page_allows(&app, "update").await {
         return;
     }
-    if install && update.download_and_install(|_, _| {}, || {}).await.is_ok() {
-        app.restart();
+    // (the download takes a while: what's edited meanwhile is asked about again before the restart)
+    quitguard::stay();
+    if install {
+        match app_api::install_update(&app, &update).await {
+            app_api::Update::Installed => app.restart(),
+            app_api::Update::Busy => {
+                app.dialog().message("Something is being set up or restored. Update from Settings once it's finished.").title("Update later").blocking_show();
+            }
+            app_api::Update::Later | app_api::Update::Failed(_) => {}
+        }
     }
     quitguard::stay();
 }
