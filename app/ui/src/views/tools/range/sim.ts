@@ -30,6 +30,8 @@ export const AIR = 40;
 export const MID = 36;
 const JUMP = 268.33;
 const RUN = 250;
+/** with the walk key */
+const WALK = 130;
 
 export type Shell = { rgb: [number, number, number]; until: number };
 export type Actor = {
@@ -103,10 +105,27 @@ export type Event =
   | { t: "said"; at: V3; key: string; n?: number }
   | { t: "note"; key: string; vars?: Record<string, string | number>; behavior?: string };
 
-export type Act = "fire" | "alt" | "reload" | "reloadkey" | "held" | "timer" | "draw" | "pickup" | "shot" | "use" | "race" | "jump" | `ability${number}` | `trigger_${string}`;
+/** "press" holds the trigger till "release"; "tap" lets it go right away (an automatic still fires a short
+ *  spray). "fire": the same as a tap. */
+export type Act = "fire" | "press" | "release" | "tap" | "alt" | "reload" | "reloadkey" | "held" | "timer" | "draw" | "pickup" | "shot" | "use" | "race" | "jump" | `ability${number}` | `trigger_${string}`;
 export type Aim = "target" | "head" | "floor" | "wall";
+/** what the target player does: "auto" is what shows the weapon best (autoDoes says what that is) */
+export const TARGETS = ["auto", "still", "walk", "strafe", "jump", "crouch", "into"] as const;
+export type Target = (typeof TARGETS)[number];
+/** set up for show: other players to reach, someone starting hurt so healing is seen, the dead getting up */
+export type Staged = "others" | "hurt" | "revive";
+/** a crouched player's height, of a standing one's */
+const LOW = 0.65;
 export type ClassKit = { speed: number; jump: number; gravity: number; knockback: number; health: number; armor?: number; helmet?: boolean; abilities: { behaviors: string; fx: string; key: string; cd: number; snd: string }[]; triggers: Record<string, string> };
-export type Setup = { w: Weapon | null; all: Weapon[]; dist: number; stance: Stance; aim: Aim; seed: number; cls?: ClassKit; /** the class by itself, with no stock player beside it */ alone?: boolean };
+export type Setup = { w: Weapon | null; all: Weapon[]; dist: number; stance: Stance; aim: Aim; seed: number; cls?: ClassKit; /** the class by itself, with no stock player beside it */ alone?: boolean; target?: Target; /** false: not set up */ staged?: Partial<Record<Staged, boolean>> };
+
+/** What "auto" has the target do. */
+export function autoDoes(s: Setup): "still" | "mine" | "slow" | "near" {
+  const acts = [...Object.entries(s.w?.more ?? {}).filter(([k]) => k.startsWith("on_")).map(([, v]) => v), ...(s.cls ? [...s.cls.abilities.map((a) => a.behaviors), ...Object.values(s.cls.triggers)] : [])].flatMap((l) => parseBehaviors(l));
+  if (s.cls) return acts.length ? "near" : "still";
+  if (s.w && (num(s.w, "proj_mine", 0) > 0 || acts.some((b) => b.kind === "mine"))) return "mine";
+  return acts.some((b) => b.kind === "slow" || b.kind === "scream") ? "slow" : "still";
+}
 
 const STEP = 0.01;
 const MAX_PROJ = 24;
@@ -128,6 +147,19 @@ export class RangeSim {
   /** armor left: the class's own, the stock player has none */
   armor = 0;
   private nextShot = 0;
+  /** the trigger is held down */
+  private trig = false;
+  private chargeFor = 0;
+  /** how far along the wait for the next shot is (0 to 1), null: it can fire. (Not between an
+   *  automatic's rounds.) */
+  get waitNow(): number | null {
+    const t = this.t, w = this.w;
+    if (!w || this.item) return null;
+    if (this.reloading > t) return (t - this.reloadFrom) / (this.reloading - this.reloadFrom);
+    if (this.charge > 0) return Math.min(1, (t - this.charge) / this.chargeFor);
+    if (w.rate >= 0.25 && this.nextShot > t) return 1 - (this.nextShot - t) / w.rate;
+    return null;
+  }
   shots = 0;
   bullets = 0;
   landed = 0;
@@ -207,23 +239,24 @@ export class RangeSim {
       if (!this.setup.alone || this.anyBehavior((b) => b.kind === "speed" && b.flag)) this.actor("stock", [0, 70, 0], 0, "mine");
       this.actor("target", [dist, 0, 0], 180, "theirs");
       const friendly = this.anyBehavior((b) => b.kind === "aura" && !b.flag && b.a > 0);
-      if (!this.setup.alone && (this.anyBehavior((b) => ["heal", "lifesteal", "armor"].includes(b.kind)) || friendly)) a.hp = Math.round(cls.health * 0.4);
-      if (friendly) this.actor("extra", this.setup.alone ? [0, 44, 0] : [60, -60, 0], 0, "mine", 40);
+      if (this.staged("hurt") && !this.setup.alone && (this.anyBehavior((b) => ["heal", "lifesteal", "armor"].includes(b.kind)) || friendly)) a.hp = Math.round(cls.health * 0.4);
+      if (friendly && this.staged("others")) this.actor("extra", this.setup.alone ? [0, 44, 0] : [60, -60, 0], 0, "mine", 40);
       return;
     }
     if (!w) return;
     // an item: its player walks up to it (hurt, when it heals)
     if (isItem(w)) {
       const heals = this.anyBehavior((b) => ["heal", "armor", "lifesteal"].includes(b.kind));
-      this.actor("me", [-110, 0, 0], 0, "mine", heals ? 40 : 100);
+      this.actor("me", [-110, 0, 0], 0, "mine", heals && this.staged("hurt") ? 40 : 100);
       this.actor("target", [dist, 0, 0], 180, "theirs");
       this.item = { pos: [0, 0, 0], taken: -1 };
       return;
     }
     const self = this.anyBehavior((b) => b.kind === "lifesteal" || b.kind === "heal");
-    this.actor("me", [0, 0, 0], 0, "mine", self ? 40 : 100);
+    this.actor("me", [0, 0, 0], 0, "mine", self && this.staged("hurt") ? 40 : 100);
     const heal = num(w, "beam_heal", 0) >= 1;
-    this.actor("target", [dist, 0, 0], 180, heal ? "mine" : "theirs", heal ? 40 : 100);
+    this.actor("target", [dist, 0, 0], 180, heal ? "mine" : "theirs", heal && this.staged("hurt") ? 40 : 100);
+    if (!this.staged("others")) return;
     const chain = num(w, "chain", 0), reach = Math.min(num(w, "chain_range", 300) * 0.55, 130);
     if (chain > 0) {
       const spots: V3[] = [[dist + 45, reach, 0], [dist + 25, -reach, 0], [dist + 95, reach * 1.7, 0]];
@@ -246,6 +279,57 @@ export class RangeSim {
     for (const [k, v] of Object.entries(w.more ?? {})) if (k.startsWith("on_")) for (const b of parseBehaviors(v)) r = Math.max(r, b.kind === "explode" ? b.a : b.kind === "damage" ? b.b : 0);
     return r;
   }
+  private staged(k: Staged) {
+    return this.setup.staged?.[k] !== false;
+  }
+  private get does(): Target {
+    return this.setup.target ?? "auto";
+  }
+  /** crouched */
+  low(a: Actor) {
+    return a.role === "target" && this.does === "crouch";
+  }
+  private mid(a: Actor) {
+    return this.low(a) ? DUCK_MID : MID;
+  }
+  /** the target keeps moving by itself */
+  get strolls() {
+    return !this.item && !!this.target && this.target.hp > 0 && (["walk", "strafe", "jump"].includes(this.does) || (this.does === "into" && this.projs.some((p) => p.stopped && !p.stuckTo && !p.gone)));
+  }
+  private stroll = { dir: 1, hop: 0, slow: 0, by: 1 };
+  /** where the target was when the first thing was pressed, for a replay */
+  private start: { pos: V3; vel: V3; ground: boolean; stroll: RangeSim["stroll"] } | null = null;
+  /** how the target means to move now (units a second), null: it doesn't */
+  private wish(a: Actor): [number, number] | null {
+    if (a.role !== "target" || a.hp <= 0 || !this.strolls) return null;
+    const s = this.stroll, k = s.slow > this.t ? s.by : 1, me = this.me.pos;
+    if (this.does === "strafe") {
+      if (a.pos[1] > a.home[1] + 110) s.dir = -1;
+      else if (a.pos[1] < a.home[1] - 110) s.dir = 1;
+      a.yaw = s.dir > 0 ? 90 : -90;
+      return [0, s.dir * RUN * k];
+    }
+    if (this.does === "walk") {
+      // (up to you, and back)
+      const near = me[0] + 40;
+      if (a.pos[0] <= near + 4) s.dir = -1;
+      else if (a.pos[0] >= a.home[0] - 4) s.dir = 1;
+      a.yaw = s.dir > 0 ? 180 : 0;
+      return a.home[0] - near < 8 ? null : [-s.dir * WALK * k, 0];
+    }
+    if (this.does === "into") {
+      const p = this.projs.filter((p) => p.stopped && !p.stuckTo && !p.gone).sort((x, y) => len(sub(x.pos, a.pos)) - len(sub(y.pos, a.pos)))[0];
+      const d = [p.pos[0] - a.pos[0], p.pos[1] - a.pos[1]], l = Math.hypot(d[0], d[1]);
+      if (l < 6) return [0, 0];
+      a.yaw = (Math.atan2(d[1], d[0]) * 180) / Math.PI;
+      return [(d[0] / l) * WALK * k, (d[1] / l) * WALK * k];
+    }
+    if (this.t >= s.hop) {
+      s.hop = this.t + 1.1;
+      this.hop(a, JUMP);
+    }
+    return null;
+  }
   private anyBehavior(f: (b: Ab) => boolean) {
     const lists = this.setup.cls ? [...this.setup.cls.abilities.map((a) => a.behaviors), ...Object.entries(this.setup.cls.triggers).filter(([k]) => k.startsWith("on_")).map(([, v]) => v)] : Object.entries(this.setup.w?.more ?? {}).filter(([k]) => k.startsWith("on_")).map(([, v]) => v);
     return lists.some((l) => parseBehaviors(l).some(f));
@@ -254,10 +338,17 @@ export class RangeSim {
   // ---- time ------------------------------------------------------------------------------------
 
   act(a: Act) {
+    if (a === "release" || a === "tap") {
+      if (!this.trig) return;
+      this.inputs.push({ at: this.t, act: a });
+      return this.perform(a);
+    }
     // a replay starts from the last time nothing was going on
     if (!this.busy && !this.projs.length && !this.carrying && this.actors.every((x) => x.hp === x.max || x.role !== "target")) {
       this.inputs = [];
       this.from = this.seed;
+      const a = this.target;
+      this.start = this.strolls ? { pos: [...a.pos], vel: [...a.vel], ground: a.ground, stroll: { ...this.stroll, hop: this.stroll.hop - this.t } } : null;
       this.shots = this.bullets = this.landed = this.dealt = 0;
       this.killedIn = null;
     }
@@ -281,10 +372,14 @@ export class RangeSim {
   /** what was pressed and the luck it had, for a replay */
   recorded() {
     const t0 = this.inputs[0]?.at ?? 0;
-    return { seed: this.from, list: this.inputs.map((i) => ({ at: i.at - t0, act: i.act })) };
+    return { seed: this.from, start: this.start, list: this.inputs.map((i) => ({ at: i.at - t0, act: i.act })) };
   }
   /** a replay's inputs, at their times */
-  play(list: { at: number; act: Act }[]) {
+  play(list: { at: number; act: Act }[], start: ReturnType<RangeSim["recorded"]>["start"] = null) {
+    if (start) {
+      Object.assign(this.target, { pos: [...start.pos], vel: [...start.vel], ground: start.ground });
+      this.stroll = { ...start.stroll };
+    }
     for (const i of list) this.later(i.at, () => this.act(i.act), false, true);
   }
   private later(dt: number, run: () => void, shot = false, keep = false) {
@@ -305,8 +400,9 @@ export class RangeSim {
     const t = this.t;
     return (
       this.queue.length > 0 ||
+      this.nextShot > t ||
       this.projs.some((p) => !p.gone && (!p.stopped || num(p.w, "proj_fuse", 0) > 0 || (p.mine > 0 && this.target.hp > 0) || more(p.w, "proj_split_on") === "timer")) ||
-      this.actors.some((a) => !a.ground || Math.abs(a.vel[0]) + Math.abs(a.vel[1]) > 1 || a.run !== 0 || !!a.pace || a.dots.some((d) => d.until > t) || (a.shell && a.shell.until > t) || a.frozen > t || a.diedAt >= 0 || t - a.flinch < 0.5 || (a.alpha < 1 && a.alphaUntil > t) || (a.tag && a.tag.until > t)) ||
+      this.actors.some((a) => (!(a.role === "target" && this.strolls) && (!a.ground || Math.abs(a.vel[0]) + Math.abs(a.vel[1]) > 1 || a.run !== 0)) || !!a.pace || a.dots.some((d) => d.until > t) || (a.shell && a.shell.until > t) || a.frozen > t || (a.diedAt >= 0 && t - a.diedAt < 3.1) || t - a.flinch < 0.5 || (a.alpha < 1 && a.alphaUntil > t) || (a.tag && a.tag.until > t)) ||
       !!this.hook || !!this.jet || this.reloading > t || (!!this.aura && this.aura.until > t) || (!!this.shield && this.shield.until > t) || this.kick > 0.05 || (!!this.item && this.item.taken >= 0 && t - this.item.taken < 1.5)
     );
   }
@@ -359,7 +455,7 @@ export class RangeSim {
     if (a.shell && a.shell.until <= t) a.shell = null;
     if (a.tag && a.tag.until <= t) a.tag = null;
     if (a.alpha < 1 && a.alphaUntil <= t) a.alpha = 1;
-    if (a.diedAt >= 0 && t >= a.backAt) {
+    if (a.diedAt >= 0 && t >= a.backAt && this.staged("revive")) {
       a.hp = a.max;
       a.diedAt = -1;
       a.pos = [...a.home];
@@ -394,9 +490,23 @@ export class RangeSim {
       }
       if (this.speedUp && this.speedUp.until <= t) this.speedUp = null;
     }
+    const wish = a.ground && !frozen && !a.pace ? this.wish(a) : null;
     if (a.run && !frozen && a.hp > 0) a.vel[0] = a.run * (a === this.me && this.speedUp ? this.speedUp.by : 1);
     if (!a.ground) a.vel[2] -= GRAVITY * a.gravity * STEP;
     else if (a.pace) this.pacing(a, frozen);
+    else if (wish && !a.run) {
+      // (its own steps; pushed faster than it can run, it slides like anyone)
+      const top = Math.hypot(wish[0], wish[1]), sp = Math.hypot(a.vel[0], a.vel[1]);
+      if (sp > top + 12) {
+        const k = Math.max(0, sp - Math.max(sp, 75) * 4 * STEP) / sp;
+        a.vel[0] *= k;
+        a.vel[1] *= k;
+      } else {
+        const d = [wish[0] - a.vel[0], wish[1] - a.vel[1]], l = Math.hypot(d[0], d[1]), most = 10 * RUN * STEP, k = l > most ? most / l : 1;
+        a.vel[0] += d[0] * k;
+        a.vel[1] += d[1] * k;
+      }
+    }
     else if (!a.run) {
       const sp = Math.hypot(a.vel[0], a.vel[1]);
       if (sp > 0) {
@@ -442,6 +552,11 @@ export class RangeSim {
     time = Math.max(0.1, Math.min(30, time));
     by = Math.max(0.05, Math.min(1, by));
     if (a === this.me || a.frozen > this.t) return;
+    if (a.role === "target" && this.does !== "auto") {
+      this.stroll.slow = this.t + time;
+      this.stroll.by = by;
+      return;
+    }
     // (shown for 4 seconds at most)
     // (a class's enemy runs first, so it's seen to slow down)
     const from = this.t + (this.setup.cls && !a.pace ? 0.35 : 0), slow = from + Math.min(time, 4);
@@ -479,7 +594,19 @@ export class RangeSim {
     if (act === "jump") return this.bothJump();
     if (act === "shot") return this.getShot();
     if (!w) return;
+    if (act === "release" || act === "tap") {
+      this.trig = false;
+      // (an automatic stops at once; a burst and a charge go on)
+      if (act === "release" && w.fire_mode === "auto" && !this.charge) {
+        this.queue = this.queue.filter((q) => !q.shot);
+        this.holding = false;
+        this.dry();
+      }
+      return;
+    }
     this.holding = false;
+    this.trig = act === "press";
+    if (act === "press") act = "fire";
     if (act === "pickup") {
       if (!this.item) return;
       if (this.item.taken >= 0) {
@@ -565,7 +692,7 @@ export class RangeSim {
   aimAt(): V3 {
     const { w, aim, dist } = this.setup;
     const tg = this.target;
-    const chest: V3 = [tg.pos[0], tg.pos[1], tg.pos[2] + (aim === "head" ? 66 : 50)];
+    const chest: V3 = [tg.pos[0], tg.pos[1], tg.pos[2] + (aim === "head" ? 66 : 50) * (this.low(tg) ? LOW : 1)];
     if (aim === "head") return chest;
     if (aim === "wall") return [this.wall, 45, 70];
     if (aim === "floor") return [dist * 0.55, 0, 0];
@@ -620,6 +747,7 @@ export class RangeSim {
     const wait = ch ? Math.max(0.1, ch.a) : 0;
     if (ch) {
       this.charge = this.t;
+      this.chargeFor = wait;
       this.note("charging", { secs: ch.a, mult: ch.b });
     }
     const climb = sprayClimb(w, 15).climb;
@@ -631,19 +759,24 @@ export class RangeSim {
       this.ammo -= use;
       this.nextShot = this.t + Math.max(0.03, w.rate);
       // a dead target: two more rounds go by, then the trigger's let go
-      if (this.target.hp <= 0 && w.fire_mode === "auto") n = Math.min(n, i + 2);
+      if (!this.trig && this.target.hp <= 0 && w.fire_mode === "auto") n = Math.min(n, i + 2);
       this.kick = climb[Math.min(i, climb.length - 1)] ?? 0;
       this.fire(w, ch ? ch.b : 1);
       i++;
-      if (i < n) this.later(Math.max(0.03, w.rate), one, true);
+      if (i < n || (this.trig && w.fire_mode === "auto")) this.later(Math.max(0.03, w.rate), one, true);
       else {
         this.holding = false;
-        // the clip is empty: the game reloads by itself
-        if (use > 0 && this.ammo < use) this.later(0.35, () => this.reload(false));
+        this.dry();
       }
     };
     if (wait) this.later(wait, one, true);
     else one();
+  }
+
+  /** the clip is empty: the game reloads by itself */
+  private dry() {
+    const use = Math.max(0, Math.round(num(this.w!, "ammo_use", 1)));
+    if (use > 0 && this.ammo < use && this.reloading <= this.t) this.later(0.35, () => this.reload(false));
   }
 
   private fxFor(w: Weapon, e: string): Fx[] {
@@ -727,9 +860,10 @@ export class RangeSim {
     if (d[0] < 0) take((-320 - a[0]) / d[0], [1, 0, 0], null, "");
     for (const p of this.actors) {
       if (p.id === skip || p === this.me || p.hp <= 0 || p.role === "stock") continue;
+      const tall = this.low(p) ? LOW : 1;
       for (const area of AREAS) {
         const deep = area.part === "arm" ? 5 : Math.min(area.half, 8);
-        const lo: V3 = [p.pos[0] - deep, p.pos[1] - area.half, p.pos[2] + area.y0], hi: V3 = [p.pos[0] + deep, p.pos[1] + area.half, p.pos[2] + area.y1];
+        const lo: V3 = [p.pos[0] - deep, p.pos[1] - area.half, p.pos[2] + area.y0 * tall], hi: V3 = [p.pos[0] + deep, p.pos[1] + area.half, p.pos[2] + area.y1 * tall];
         let t0 = 0, t1 = 1, axis = 0;
         for (let k = 0; k < 3 && t0 <= t1; k++) {
           if (Math.abs(d[k]) < 1e-9) {
@@ -841,7 +975,7 @@ export class RangeSim {
     let n = 0;
     for (const a of this.actors) {
       if (a.hp <= 0 || a.role === "stock") continue;
-      const o = add(a.pos, [0, 0, MID]), d = most * (1 - len(sub(at, o)) / r);
+      const o = add(a.pos, [0, 0, this.mid(a)]), d = most * (1 - len(sub(at, o)) / r);
       // (in the game a teammate only takes it with friendly fire on; you take a weapon's, not your class's)
       if (d <= 0 || (a === this.me ? !!this.setup.cls : a.team === "mine")) continue;
       this.hurt(a, d, o, "chest", w);
@@ -988,7 +1122,7 @@ export class RangeSim {
       }
       // an enemy walks up to it, so the mine is seen to go off
       const a = this.target;
-      if (a.hp > 0 && a.ground && a.frozen <= this.t) {
+      if (this.does === "auto" && a.hp > 0 && a.ground && a.frozen <= this.t) {
         this.note("walksUp");
         const d = p.pos[0] - a.pos[0];
         a.run = Math.abs(d) < 4 ? 0 : Math.sign(d) * 110;
@@ -1443,6 +1577,7 @@ export class RangeSim {
     this.hook = this.jet = null;
   }
   private step2(a: Actor, x: number) {
+    if (this.does !== "auto") return;
     a.pos = [x, 0, 0];
   }
   /** the class and a stock player run the same stretch */

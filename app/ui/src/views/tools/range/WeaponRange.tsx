@@ -2,17 +2,20 @@
 // button for each thing the weapon does (fire, alt fire, its other triggers; an item's pickup and
 // use). Slow motion and replay. What it can't show honestly it says in a line under the picture.
 
-import { useMemo, useRef, useState } from "react";
-import { Info, Segmented } from "../../../ui";
-import { DISTANCES, type Stance } from "../weapons/shots";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { Segmented } from "../../../ui";
+import { RANGES, type Stance } from "../weapons/shots";
 import { isItem, more, type Weapon } from "../weapons/weaponsApi";
 import { parseBehaviors } from "./rules";
 import { weaponEdit } from "./edited";
-import { layersFor } from "./layers";
+import { caption } from "./caption";
+import { useKept } from "./kept";
+import { RangeInfo } from "./RangeInfo";
+import { isOn, layers, layersFor, type Layer } from "./layers";
 import { ViewMenu } from "./ViewMenu";
 import { useEditPlay } from "./useEditPlay";
 import { RangeView, type Handle, type Note } from "./RangeView";
-import type { Act, Aim, RangeSim, Setup } from "./sim";
+import { autoDoes, TARGETS, type Act, type Aim, type RangeSim, type Setup, type Staged, type Target } from "./sim";
 import type { View } from "./stage";
 import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "range");
@@ -33,13 +36,21 @@ export function WeaponRange({ w, baseName, all, onFail }: { w: Weapon; baseName:
   const spreads = w.spread !== "laser" && w.spread_deg > 0;
   const ref = useRef<Handle>(null);
   const [view, setView] = useState<View>("fp");
-  const [dist, setDist] = useState(DISTANCES[0]);
+  const [dist, setDist] = useKept("dist", RANGES[1], (v) => RANGES.includes(v as number));
+  const [target, setTarget] = useKept<Target>("target", "auto", (v) => TARGETS.includes(v as Target));
+  const [staged, setStaged] = useKept<Partial<Record<Staged, boolean>>>("staged", {}, (v) => !!v && typeof v === "object");
+  const [said, setSaid] = useState("");
+  useEffect(() => {
+    if (!said) return;
+    const id = setTimeout(() => setSaid(""), 2200);
+    return () => clearTimeout(id);
+  }, [said]);
   const [stance, setStance] = useState<Stance>("still");
   const [aim, setAim] = useState<Aim>("target");
   const [slow, setSlow] = useState(false);
   const [notes, setNotes] = useState<Note[]>([]);
   const [seen, setSeen] = useState<Seen | null>(null);
-  const setup: Setup = useMemo(() => ({ w, all: all.some((x) => x.name === w.name) ? all.map((x) => (x.name === w.name ? w : x)) : [w, ...all], dist: item ? 200 : dist, stance: spreads ? stance : "still", aim, seed: 7 }), [w, all, dist, stance, aim, item, spreads]);
+  const setup: Setup = useMemo(() => ({ w, all: all.some((x) => x.name === w.name) ? all.map((x) => (x.name === w.name ? w : x)) : [w, ...all], dist: item ? 200 : dist, stance: spreads ? stance : "still", aim, seed: 7, target: item ? "auto" : target, staged }), [w, all, dist, stance, aim, item, spreads, target, staged]);
   const children = all.filter((x) => x.name === more(w, "proj_split") || Object.entries(w.more ?? {}).some(([k, v]) => k.startsWith("on_") && parseBehaviors(v).some((b) => b.kind === "spawn" && b.word === x.name)));
   const projs = [...new Set([w, ...children].filter((x) => x.projectile !== "none").map((x) => x.proj_model.trim() || "models/rpgrocket.mdl"))].filter((p) => /\.mdl$/i.test(p));
   const paths = useMemo(
@@ -58,10 +69,16 @@ export function WeaponRange({ w, baseName, all, onFail }: { w: Weapon; baseName:
     setSeen((o) => (o && JSON.stringify(o) === JSON.stringify(n) ? o : n));
   };
   const go = (a: Act) => ref.current?.act(a);
-  const cue = useEditPlay(w, weaponEdit, (e) => {
+  const cue = useEditPlay(w, (a, b) => {
+    const e = weaponEdit(a, b);
+    return e && { ...e, text: caption(a, b) };
+  }, (e) => {
     for (let i = 0; i < e.times; i++) ref.current?.act(e.act, "edit");
     if (item && more(w, "item_use") === "carry") setTimeout(() => ref.current?.act("use", "edit"), 1600);
-  });
+  }, 450, (e) => setSaid(e.text));
+  useEffect(() => setSaid(""), [w.name]);
+  const trigger = useTrigger(go);
+  useHint();
   const trg = (t: string) => parseBehaviors(more(w, `on_${t}`)).length > 0;
   const carry = more(w, "item_use") === "carry";
   const buttons: { act: Act; label: string; off?: boolean }[] = item
@@ -76,6 +93,7 @@ export function WeaponRange({ w, baseName, all, onFail }: { w: Weapon; baseName:
         { act: "draw", label: wx("move.draw") },
       ];
   const result = item || !seen?.shots ? "" : [seen.bullets ? tx("result", { hits: seen.landed, of: Math.max(seen.bullets, seen.landed), dmg: seen.dealt }) : seen.dealt ? tx("dealt", { dmg: seen.dealt }) : seen.busy ? "…" : tx("noDamage"), seen.killedIn != null ? tx(seen.killedIn < 0.01 ? "killedOne" : "killed", { secs: seen.killedIn.toFixed(2) }) : ""].filter(Boolean).join(" ");
+  const does = autoDoes(setup);
   return (
     <div className="rg" data-testid="range">
       <div className={`rg-frame${cue ? " rg-edited" : ""}`}>
@@ -84,8 +102,11 @@ export function WeaponRange({ w, baseName, all, onFail }: { w: Weapon; baseName:
           {!item && (
             <Segmented label={tx("view")} values="fp side" labels={[tx("viewFp"), tx("viewSide")].join("|")} current={view} onPick={(v) => setView(v as View)} />
           )}
-          <ViewMenu place="weapon" layers={layersFor(setup).layers} />
+          <ViewMenu place="weapon" {...layersFor(setup)} />
         </div>
+        <p className="rg-caption" role="status">
+          {isOn("weapon", "caption") ? said : ""}
+        </p>
         <div className="rg-notes" role="status">
           <p>{result}</p>
           {notes.map((n) => (
@@ -97,7 +118,7 @@ export function WeaponRange({ w, baseName, all, onFail }: { w: Weapon; baseName:
       </div>
       <div className="rg-buttons" role="group" aria-label={tx("doIt")}>
         {buttons.map((b) => (
-          <button key={b.act} type="button" className="btn" disabled={b.off} onClick={() => go(b.act)}>
+          <button key={b.act} type="button" className={`btn${b.act === "fire" ? " rg-fire" : ""}`} disabled={b.off} {...(b.act === "fire" ? { ...trigger, title: w.fire_mode === "auto" ? tx("holdToFire") : undefined } : { onClick: () => go(b.act) })}>
             {b.label}
           </button>
         ))}
@@ -113,14 +134,17 @@ export function WeaponRange({ w, baseName, all, onFail }: { w: Weapon; baseName:
         </button>
         </span>
       </div>
-      {!item && (
-        <div className="rg-set">
-          <Pick label={wx("distance")} value={String(dist)} options={DISTANCES.map((d) => [String(d), wx("meters", { n: Math.round(d * 0.0254) })])} onPick={(v) => setDist(Number(v))} />
+      <div className="rg-set">
+        {!item && (
+          <>
+          <Pick label={wx("distance")} value={String(dist)} options={RANGES.map((d) => [String(d), d === RANGES[0] ? tx("pointBlank") : wx("meters", { n: Math.round(d * 0.0254) })])} onPick={(v) => setDist(Number(v))} />
           <Pick label={tx("aim")} value={aim} options={[["target", tx("aimTarget")], ["head", tx("aimHead")], ["floor", tx("aimFloor")], ["wall", tx("aimWall")]]} onPick={(v) => setAim(v as Aim)} />
           {spreads && <Pick label={wx("stanceLabel")} value={stance} options={(["still", "moving", "air", "ducking"] as Stance[]).map((x) => [x, wx(`stance.${x}`)])} onPick={(v) => setStance(v as Stance)} />}
-          <Info text={tx("honest")} />
-        </div>
-      )}
+          <Pick label={tx("target")} value={target} options={TARGETS.map((t) => [t, t === "auto" ? tx("targetAuto", { does: tx(`does.${does}`) }) : tx(`targets.${t}`)])} onPick={(v) => setTarget(v as Target)} />
+          </>
+        )}
+        <RangeInfo setup={setup} onStaged={(k, on) => setStaged({ ...staged, [k]: on })} doing={target === "auto" ? tx(`doing.${does}`) : undefined} />
+      </div>
     </div>
   );
 }
@@ -138,4 +162,77 @@ function Pick({ label, value, options, onPick }: { label: string; value: string;
       </select>
     </label>
   );
+}
+
+/** A setting being adjusted shows its measurement while it's in hand, if it has one. */
+const SHOWS: Record<string, Layer> = { spread_deg: "cones", spread_deg_pattern: "cones", recoil: "cones", range: "reach", range_mod: "reach", proj_speed: "flight", proj_gravity: "flight", effect_radius: "areas", effect_damage: "areas", headshot: "bodies" };
+const SHOWS_MORE: Record<string, Layer> = { cone_area: "cones", cone_range: "cones", proj_accel: "flight", proj_drag: "flight", proj_bounces: "flight", proj_elastic: "flight", proj_friction: "flight", proj_life: "flight", proj_fuse: "flight", proj_split_count: "flight", proj_split_spread: "flight", proj_mine: "areas", chain: "areas", chain_range: "areas" };
+function useHint() {
+  useEffect(() => {
+    const by = new Map([...Object.entries(SHOWS).map(([k, l]) => [wx(`key.${k}`), l] as const), ...Object.entries(SHOWS_MORE).map(([k, l]) => [wx(`layer.key.${k}`), l] as const)]);
+    const numbered = new Map([...by].map(([k, l]) => [wx("number", { label: k }), l]));
+    const focus = (e: FocusEvent) => {
+      const el = e.target as Element, name = el instanceof HTMLInputElement ? el.getAttribute("aria-label") : null;
+      layers.hint((name && (by.get(name) ?? numbered.get(name))) || null);
+    };
+    const blur = () => layers.hint(null);
+    document.addEventListener("focusin", focus);
+    document.addEventListener("focusout", blur);
+    return () => {
+      document.removeEventListener("focusin", focus);
+      document.removeEventListener("focusout", blur);
+      layers.hint(null);
+    };
+  }, []);
+}
+
+/** The Fire button is the trigger: down while the pointer or a key is, up when it's let go. A quick
+ *  click is a tap. (What presses it without either, like a screen reader, fires once.) */
+function useTrigger(go: (a: Act) => void) {
+  const since = useRef(0), keyed = useRef(false);
+  const down = () => {
+    if (since.current) return;
+    since.current = performance.now();
+    go("press");
+  };
+  const up = () => {
+    if (!since.current) return;
+    go(performance.now() - since.current < 250 ? "tap" : "release");
+    since.current = 0;
+  };
+  const latest = useRef(up);
+  latest.current = up;
+  // (let go of anywhere, or the window left)
+  useEffect(() => {
+    const f = () => latest.current();
+    window.addEventListener("blur", f);
+    return () => window.removeEventListener("blur", f);
+  }, []);
+  return {
+    onPointerDown: (e: PointerEvent<HTMLButtonElement>) => {
+      if (e.button !== 0) return;
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+      down();
+    },
+    onPointerUp: up,
+    onPointerCancel: up,
+    onLostPointerCapture: up,
+    onContextMenu: (e: { preventDefault: () => void }) => e.preventDefault(),
+    onKeyDown: (e: KeyboardEvent) => {
+      if (e.key !== " " && e.key !== "Enter") return;
+      e.preventDefault();
+      keyed.current = true;
+      if (!e.repeat) down();
+    },
+    onKeyUp: (e: KeyboardEvent) => {
+      if (e.key !== " " && e.key !== "Enter") return;
+      e.preventDefault();
+      up();
+      keyed.current = false;
+    },
+    onBlur: up,
+    onClick: (e: { detail: number }) => {
+      if (e.detail === 0 && !keyed.current) go("fire");
+    },
+  };
 }

@@ -3,7 +3,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Popover } from "../common/Popover";
-import { isOn, layers as store, useLayers, type Layer, type Place } from "./layers";
+import { COLORS } from "./measure";
+import { isOn, MEASURES, layers as store, useLayers, type Layer, type Place } from "./layers";
 import "./viewmenu.css";
 import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "range");
@@ -32,6 +33,7 @@ export function ViewMenu({ place, layers, measures = [], cameras, camera, onCame
   const box = (l: Layer) => (
     <label key={l} className="vm-row">
       <input type="checkbox" checked={isOn(place, l)} onChange={(e) => store.set(place, [l], e.target.checked)} data-layer={l} />
+      {COLORS[l] !== undefined && <i className="vm-swatch" style={{ background: `#${COLORS[l]!.toString(16).padStart(6, "0")}` }} aria-hidden="true" />}
       {tx(`layer.${place === "class" && l === "labels" ? "tags" : l}`)}
     </label>
   );
@@ -67,7 +69,7 @@ export function ViewMenu({ place, layers, measures = [], cameras, camera, onCame
                 ref={(el) => {
                   if (el) el.indeterminate = measures.some((l) => isOn(place, l)) && !measures.every((l) => isOn(place, l));
                 }}
-                onChange={(e) => store.set(place, measures, e.target.checked)}
+                onChange={(e) => store.set(place, MEASURES, e.target.checked)}
               />
               {tx("allMeasures")}
             </label>
