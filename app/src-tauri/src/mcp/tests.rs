@@ -1701,6 +1701,8 @@ async fn questions_name_the_map_the_mode_and_what_goes() {
         ("/api/cmd", json!({"cmd": "gm_restartmap"}), vec!["restart the map"]),
         ("/api/cmd", json!({"cmd": "gm_presetdel", "args": ["friday"]}), vec!["\"friday\""]),
         ("/api/gb/uninstall", json!({"mod": 42, "section": "skins"}), vec!["mod 42", "\"skins\""]),
+        ("/api/gb/uninstall", json!({"mod": 42}), vec!["mod 42", "section \"maps\""]),
+        ("/api/mods/plugins/remove", json!({"name": "other", "pack": " 0a "}), vec!["pack \"0a\""]),
         ("/api/mods/plugins/remove", json!({"name": "my_plugin"}), vec!["\"my_plugin\""]),
         ("/api/tools/community/uninstall", json!({"key": "mod-5"}), vec!["\"mod-5\""]),
         ("/api/tools/plugins/delete", json!({"folder": "mine", "name": "x.sma"}), vec!["\"mine\"", "\"x.sma\""]),
@@ -1709,9 +1711,65 @@ async fn questions_name_the_map_the_mode_and_what_goes() {
         assert!(words.iter().all(|w| said.contains(w)), "{said}");
     }
     // nothing to name, the wrong types, and names made to mislead
-    assert!(!q("/api/gb/uninstall", json!({})).contains("()") && !q("/api/gb/uninstall", json!({"mod": null, "section": ["x"]})).contains("()"));
+    assert!(!q("/api/tools/community/uninstall", json!({})).contains("()") && !q("/api/tools/community/uninstall", json!({"key": ["x"]})).contains("()"));
+    for b in [json!({"mod": "42"}), json!({"mod": 42, "section": null}), json!({"mod": 42, "section": ["skins"]}), json!({"mod": 4.5})] {
+        assert!(matches!(routes::policy("POST", "/api/gb/uninstall", &b), routes::Policy::UserOnly(_)), "{b}");
+    }
+    // only what the route acts on: never a field added to mislead
+    let said = q("/api/tools/community/uninstall", json!({"key": "mod-5", "name": "Harmless", "model": "Mod", "id": 1}));
+    assert!(said.contains("mod-5") && !said.contains("Harmless"), "{said}");
+    assert!(!q("/api/mods/plugins/remove", json!({"name": "other", "pack": "0a"})).contains("other"));
+    assert!(!q("/api/safety/undo", json!({"name": "Harmless"})).contains("Harmless"));
     let said = q("/api/mods/plugins/remove", json!({"name": "x\u{202e}\" and nothing else\n"}));
     assert!(!said.contains('\u{202e}') && !said.contains('\n') && said.matches('"').count() == 2, "{said}");
+}
+
+/// A name in a question is the one thing the request acts on: two things with one id are told
+/// apart by the rest of what the route reads, and not named when they can't be.
+#[tokio::test]
+async fn a_looked_up_name_is_the_one_acted_on() {
+    let gb = json!([{"mod": 42, "section": "maps", "name": "De Dust Remake"}, {"mod": 42, "section": "skins", "name": "Gold AK"}, {"mod": 7, "section": "skins", "name": "Twin A"}, {"mod": 7, "section": "skins", "name": "Twin B"}, {"mod": 8, "section": "maps", "name": " "}]);
+    let name = |b: Value| routes::looked_up("/api/gb/uninstall", &b, &gb);
+    assert_eq!(name(json!({"mod": 42})).as_deref(), Some("De Dust Remake"), "maps when it's left out");
+    assert_eq!(name(json!({"mod": 42, "section": "skins"})).as_deref(), Some("Gold AK"));
+    for b in [json!({"mod": 42, "section": "sounds"}), json!({"mod": 42, "section": null}), json!({"mod": "42"}), json!({"mod": 7, "section": "skins"}), json!({"mod": 8}), json!({"section": "maps"}), json!({})] {
+        assert_eq!(name(b.clone()), None, "{b}");
+    }
+    let two = |p: &str, b: Value, v: Value| routes::looked_up(p, &b, &v);
+    let packs = json!({"plugins": [{"id": "0a", "name": "Not a pack"}], "packs": [{"id": "0a", "name": "Guns"}, {"id": "0b", "name": "X"}, {"id": "0b", "name": "Y"}]});
+    assert_eq!(two("/api/mods/plugins/remove", json!({"pack": " 0a ", "name": "x"}), packs.clone()).as_deref(), Some("Guns"));
+    assert_eq!(two("/api/mods/plugins/remove", json!({"pack": "0b"}), packs.clone()), None);
+    assert_eq!(two("/api/mods/plugins/remove", json!({"pack": "", "name": "0a"}), packs), None, "a plugin, not a pack");
+    // (the library's other lists name the same key: only the items count)
+    let lib = json!({"pages": {"mod-5": {"key": "mod-5", "name": "Elsewhere"}}, "items": [{"key": "mod-5", "name": "Lava"}, {"key": "spray-5", "name": "Tag"}]});
+    assert_eq!(two("/api/tools/community/uninstall", json!({"key": "spray-5"}), lib.clone()).as_deref(), Some("Tag"));
+    assert_eq!(two("/api/tools/community/go-back", json!({"key": "mod-5"}), lib).as_deref(), Some("Lava"));
+    let players = json!({"players": [{"uid": 3, "name": "Ann"}, {"uid": 4, "name": "Bob"}, {"uid": 4, "name": "Cat"}]});
+    assert_eq!(two("/api/admins/kick", json!({"uid": 3}), players.clone()).as_deref(), Some("Ann"));
+    assert_eq!(two("/api/admins/kick", json!({"uid": 4}), players), None);
+
+    // as it's asked: the right one of two, and the game it's really done in
+    let asked: Arc<Mutex<Vec<String>>> = Arc::default();
+    let a = asked.clone();
+    let app = Router::new()
+        .route("/api/servers", get(|| async { Json(json!({"servers": [{"id": "mine", "name": "Mine", "host": null}]})) }))
+        .route("/api/gb/installed", get(move || { let gb = gb.clone(); async move { Json(gb) } }));
+    let t = T {
+        ctx: Ctx { app, host: HOST.into(), changes: true, confirm: Arc::new(move |t| { a.lock().unwrap().push(t); false }), log: Arc::new(Log::default()), st: None },
+        calls: Arc::default(),
+        asked: asked.clone(),
+        sessions: rpc::Sessions::default(),
+    };
+    for (body, has, not) in [
+        (json!({"mod": 42}), vec!["De Dust Remake", "the server \"Mine\""], "Gold AK"),
+        (json!({"mod": 42, "section": "skins"}), vec!["Gold AK", "your game"], "Mine"),
+        (json!({"mod": 7, "section": "skins"}), vec!["mod 7", "section \"skins\""], "Twin"),
+    ] {
+        let r = call_tool(&t, "app_call", json!({"method": "POST", "path": "/api/gb/uninstall", "body": body, "target": "mine"})).await;
+        assert_eq!(r["isError"], true);
+        let q = asked.lock().unwrap().last().unwrap().clone();
+        assert!(has.iter().all(|w| q.contains(w)) && !q.contains(not), "{q}");
+    }
 }
 
 /// A plugin's source reaches an agent as it is, and what was hidden from one is never saved back.
