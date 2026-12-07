@@ -1509,7 +1509,8 @@ pub fn repack_zip_with(zip_path: &Path, pack: &Pack, more: Vec<(String, Vec<u8>)
             let mut b = Vec::new();
             e.read_to_end(&mut b).map_err(|e| e.to_string())?;
             if name.to_ascii_lowercase().ends_with(".map") {
-                b = rewrite(&pack.rewrite_entities(&String::from_utf8_lossy(&b))).into_bytes();
+                // (a character a byte: its text can be in any alphabet or encoding)
+                b = byte_text(&rewrite(&pack.rewrite_entities(&crate::rcon::latin1(&b))));
             }
             w.start_file(name.as_str(), opts).map_err(|e| e.to_string())?;
             w.write_all(&b).map_err(|e| e.to_string())?;
@@ -1811,6 +1812,8 @@ pub fn npc_files_in_zip_maps(zip_path: &Path) -> Result<BTreeSet<String>, String
 
 /// A BSP (version 30) with its entity lump replaced: the new lump goes at the end (4-byte
 /// aligned) and the header points at it. The engine's map checksum skips the entity lump.
+/// `ents`: the lump as `bsp_entities` (or rcon::latin1) reads it, a character a byte, so text in
+/// any alphabet goes back as the bytes it was.
 pub fn bsp_with_entities(bsp: &[u8], ents: &str) -> Result<Vec<u8>, String> {
     if bsp.len() < 124 || u32::from_le_bytes([bsp[0], bsp[1], bsp[2], bsp[3]]) != 30 {
         return Err(crate::i18n::Msg::new("tools.creaturepack.thatMapFileIsntA", "That map file isn't a Half-Life map.").en().into());
@@ -1820,15 +1823,22 @@ pub fn bsp_with_entities(bsp: &[u8], ents: &str) -> Result<Vec<u8>, String> {
         out.push(0);
     }
     let off = out.len() as u32;
-    out.extend_from_slice(ents.as_bytes());
+    let lump = byte_text(ents);
+    out.extend_from_slice(&lump);
     out.push(0);
-    let len = ents.len() as u32 + 1;
+    let len = lump.len() as u32 + 1;
     out[4..8].copy_from_slice(&off.to_le_bytes());
     out[8..12].copy_from_slice(&len.to_le_bytes());
     Ok(out)
 }
 
-/// A BSP's entity lump as text.
+/// Text read a character a byte (rcon::latin1), as those bytes again. (Text that can't have been
+/// read that way: UTF-8.)
+fn byte_text(t: &str) -> Vec<u8> {
+    t.chars().map(|c| u8::try_from(c as u32).ok()).collect::<Option<Vec<u8>>>().unwrap_or_else(|| t.as_bytes().to_vec())
+}
+
+/// A BSP's entity lump as text, a character a byte.
 pub fn bsp_entities(bsp: &[u8]) -> Option<String> {
     if bsp.len() < 124 {
         return None;
@@ -1855,6 +1865,35 @@ mod tests {
     }
 
     const INI: &str = "; mine\n[tough_base]\nbase = brute\nhp = 900\n\n[runner_x]\nbase = tough_base\nmodel = models/qa/runner_x.mdl models/zombie.mdl\nsnd_die = qa/die.wav\nspeed = 320 ; fast\n\n[loner]\nbase = zombie\n";
+
+    /// A shared map's or prefab's text in other alphabets is the same after its creatures and
+    /// weapons are renamed.
+    #[test]
+    fn map_text_in_any_alphabet_survives_sharing() {
+        let renames: BTreeMap<String, String> = [("runner_x".to_string(), "gb11.runner_x".to_string())].into();
+        let weapons: BTreeMap<String, String> = [("plasma".to_string(), "gb11_plasma".to_string())].into();
+        let both = |t: &str| super::super::weaponkind::rewrite_refs(&rewrite_entity_text(t, &renames), &weapons);
+        for said in ["Добро пожаловать в подвал, хх", "Zażółć gęślą jaźń, Łódź", "欢迎", "Café à"] {
+            let text = |ty: &str, w: &str| format!("{{\n\"classname\" \"worldspawn\"\n\"message\" \"{said}\"\n}}\n{{\n\"classname\" \"ls_creature\"\n\"type\" \"{ty}\"\n\"weapon\" \"lsw:{w}\"\n\"note\" \"{said}\"\n}}\n");
+            for old_encoding in [false, true] {
+                // (one byte a letter, as an old Hammer wrote it)
+                let bytes = |t: String| -> Vec<u8> { if old_encoding { t.chars().map(|c| if c.is_ascii() { c as u8 } else { 0xE6 }).collect() } else { t.into_bytes() } };
+                let (before, after) = (bytes(text("runner_x", "plasma")), bytes(both(&text("runner_x", "plasma"))));
+                let mut bsp = vec![0u8; 124];
+                bsp[0] = 30;
+                bsp[4..8].copy_from_slice(&124u32.to_le_bytes());
+                bsp[8..12].copy_from_slice(&(before.len() as u32).to_le_bytes());
+                bsp.extend_from_slice(&before);
+                let new = bsp_with_entities(&bsp, &both(&bsp_entities(&bsp).unwrap())).unwrap();
+                let (off, len) = (u32::from_le_bytes(new[4..8].try_into().unwrap()) as usize, u32::from_le_bytes(new[8..12].try_into().unwrap()) as usize);
+                assert_eq!(&new[off..off + len - 1], &after[..], "{said}");
+                assert_eq!(new[off + len - 1], 0);
+                assert!(crate::rcon::latin1(&after).contains("lsw:gb11_plasma"));
+                // twice: still the same
+                assert_eq!(byte_text(&bsp_entities(&new).unwrap()), after);
+            }
+        }
+    }
 
     #[test]
     fn detection_in_graphs_entities_waves_and_bases() {
