@@ -483,7 +483,7 @@ pub fn register_mode(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> 
         cfg_text.push_str(&format!("{} \"{v}\"{nl}", st.cvar));
     }
     write(gm.join(format!("{id}.cfg")), &cfg_text)?;
-    // the custom weapons it offers (Weapon Studio): none listed leaves the default offer
+    // the custom weapons it offers (Weapon Studio): none listed, none on
     let wpath = gm.join(format!("{id}.weapons.ini"));
     let offers: Vec<crate::tools::weapons::Offer> = g.weapons.iter().filter(|o| crate::tools::weapons::valid_name(&o.weapon) && crate::tools::weapons::GIVES.contains(&o.give.as_str())).cloned().collect();
     if !offers.is_empty() {

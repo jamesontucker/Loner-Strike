@@ -41,9 +41,6 @@ pub const EFFECTS: [&str; 5] = ["none", "tracer", "explode", "fire", "freeze"];
 pub const TEAMS: [&str; 3] = ["any", "t", "ct"];
 /// how a mode hands a weapon out (<mode>.weapons.ini)
 pub const GIVES: [&str; 3] = ["buy", "spawn", "off"];
-/// gm_customweapons' lsw_no_default_modes: modes whose point is one stock weapon offer none
-/// unless their own list says so
-pub const NO_DEFAULT_MODES: &[&str] = &["knife", "grenadewar", "deagle", "awp", "scoutz", "pistols", "gungame", "gungame_team", "gungame_solo", "hns", "kreedz", "surf", "soccerjam", "race", "deathrun", "jailbreak"];
 
 /// A stock weapon a custom one stands on. Mirrors BASES in gm_customweapons.sma.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize)]
@@ -963,17 +960,6 @@ pub fn mode_ok(m: &str) -> bool {
     !m.is_empty() && m.len() <= 31 && m.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'_')
 }
 
-/// What a mode offers without its own list (gm_customweapons `load_offer`).
-pub fn default_offer(mode: &str, list: &[Weapon]) -> Vec<Offer> {
-    if NO_DEFAULT_MODES.contains(&mode) {
-        return vec![];
-    }
-    list.iter()
-        .filter(|w| w.modes.trim().is_empty() || w.modes.split([' ', ',']).any(|m| m == mode))
-        .map(|w| Offer { weapon: w.name.clone(), price: None, team: None, give: "buy".into() })
-        .collect()
-}
-
 // ---- the files on disk --------------------------------------------------------------------------
 
 #[derive(Clone)]
@@ -1404,7 +1390,8 @@ pub fn template_logic(template: &str, name: &str) -> Option<Value> {
     }))
 }
 
-/// Modes this game has, each with what it offers (its own list, or the default).
+/// Modes this game has, each with the custom weapons that are on in it: those its list names, and no
+/// others (gm_customweapons `load_offer`: no list, none).
 pub fn modes_status(f: &Files) -> Result<Value, String> {
     let text = read_text(&f.ini())?.unwrap_or_default();
     let (own, installed) = split(&text);
@@ -1415,11 +1402,8 @@ pub fn modes_status(f: &Files) -> Result<Value, String> {
     for (id, name) in modes {
         let file = read_text(&f.offers(&id))?;
         let own_list = file.is_some();
-        let offers = match &file {
-            Some(t) => parse_offers(t),
-            None => default_offer(&id, &all),
-        };
-        out.push(json!({"id": id, "name": name, "own": own_list, "noDefault": NO_DEFAULT_MODES.contains(&id.as_str()), "offers": offers}));
+        let offers = file.as_deref().map(parse_offers).unwrap_or_default();
+        out.push(json!({"id": id, "name": name, "own": own_list, "offers": offers}));
     }
     Ok(json!({"modes": out, "weapons": all.iter().map(|w| json!({"name": w.name, "display": w.display, "cost": w.cost, "team": w.team})).collect::<Vec<_>>()}))
 }
@@ -1428,7 +1412,7 @@ pub fn modes_status(f: &Files) -> Result<Value, String> {
 pub struct OffersReq {
     pub mode: String,
     pub offers: Vec<Offer>,
-    /// true: the file goes (back to the default offer)
+    /// true: the file goes (no custom weapon is on in the mode)
     #[serde(default)]
     pub reset: bool,
 }
@@ -1440,7 +1424,7 @@ pub fn save_offers(f: &Files, r: &OffersReq) -> Result<bool, String> {
     let p = f.offers(&r.mode);
     if r.reset {
         if p.is_file() {
-            crate::safety::before(TOOL, "Put a mode's weapons back", &p);
+            crate::safety::before(TOOL, "Take a mode's custom weapons away", &p);
             std::fs::remove_file(&p).map_err(|e| format!("Couldn't remove {}: {e}", p.display()))?;
             return Ok(true);
         }
@@ -1952,10 +1936,26 @@ mod tests {
         assert_eq!(o[0], Offer { weapon: "plasma".into(), price: Some(2000), team: Some("t".into()), give: "off".into() });
         assert_eq!(o[1], Offer { weapon: "shotty".into(), price: None, team: None, give: "spawn".into() });
         assert_eq!(parse_offers(&write_offers("classic", &o)), o);
-        let list = vec![defaults("a"), Weapon { modes: "br".into(), ..defaults("b") }];
-        assert_eq!(default_offer("classic", &list).len(), 1);
-        assert_eq!(default_offer("br", &list).len(), 2);
-        assert!(default_offer("knife", &list).is_empty());
+    }
+
+    /// A custom weapon is on only in the modes whose list names it: not in a mode without a list,
+    /// not because its own modes= names one, and not for being installed.
+    #[test]
+    fn weapons_are_off_until_a_mode_lists_them() {
+        let dir = std::env::temp_dir().join(format!("ls-weapon-off-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let f = Files { hl: dir.clone(), game: "cstrike".into(), dir: dir.join("cstrike"), label: "Test".into() };
+        std::fs::create_dir_all(f.dir.join(MODES_DIR)).unwrap();
+        std::fs::write(f.dir.join(MODES_DIR).join("modes.ini"), "classic \"Classic\"\nbr \"Battle Royale\"\nmine \"My Mode\"\n").unwrap();
+        std::fs::write(f.ini(), write("", &[defaults("plain"), Weapon { modes: "br".into(), ..defaults("silly") }])).unwrap();
+        let on = || -> Vec<(String, usize)> { modes_status(&f).unwrap()["modes"].as_array().unwrap().iter().map(|m| (m["id"].as_str().unwrap().to_string(), m["offers"].as_array().unwrap().len())).collect() };
+        assert!(on().iter().all(|(_, n)| *n == 0), "{:?}", on());
+        let offer = Offer { weapon: "silly".into(), price: None, team: None, give: "buy".into() };
+        assert!(save_offers(&f, &OffersReq { mode: "mine".into(), offers: vec![offer], reset: false }).unwrap());
+        assert_eq!(on().into_iter().filter(|(_, n)| *n > 0).collect::<Vec<_>>(), vec![("mine".to_string(), 1)]);
+        assert!(save_offers(&f, &OffersReq { mode: "mine".into(), offers: vec![], reset: true }).unwrap());
+        assert!(on().iter().all(|(_, n)| *n == 0));
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
