@@ -1,5 +1,5 @@
 //! Map hints for agents (tools/hints.rs): the marks a person, or an imported waypoint file,
-//! puts on a map for the bot brain (camp, sniper, hold, button, jump, duck, avoid, route),
+//! puts on a map for the bot brain (camp, sniper, hold, button, jump, duck, avoid, route, base),
 //! kept in maps/<map>.lsh next to the nav. The Nav fixer's and the Map editor's Hints layer edit
 //! the same file. Reading is free; saving and importing ask the person, as app_call does.
 
@@ -8,7 +8,7 @@ use super::Ctx;
 use serde_json::{json, Value};
 
 /// The kinds a hint can be (tools/hints.rs KINDS), with what each does for the bots.
-const KINDS: &[(&str, &str)] = &[
+pub(super) const KINDS: &[(&str, &str)] = &[
     ("camp", "a spot to hold from cover (yaw: where to look)"),
     ("sniper", "a spot for a scoped rifle (yaw)"),
     ("hold", "a point defending bots stand near (r: how far, yaw)"),
@@ -17,17 +17,20 @@ const KINDS: &[(&str, &str)] = &[
     ("duck", "bots crouch through here (r)"),
     ("avoid", "bots take another way round if there is one (r)"),
     ("route", "a way bots like: 2 to 64 points, paths along it cost a bit less (r)"),
+    ("base", "a Base spot: where Base Builder's bots build (w and l: a box of walls on open ground that size, its door facing yaw; without them the bots use the walls there)"),
 ];
 
-fn hint_schema() -> Value {
+pub(super) fn hint_schema() -> Value {
     json!({
         "type": "object",
         "properties": {
             "kind": {"type": "string", "enum": KINDS.iter().map(|k| k.0).collect::<Vec<_>>(), "description": KINDS.iter().map(|(k, d)| format!("{k}: {d}")).collect::<Vec<_>>().join(" | ")},
             "pts": {"type": "array", "items": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}, "description": "[[x, y, z]]: one point; a route 2 to 64 in order"},
             "r": {"type": "number", "minimum": 8, "maximum": 4096, "description": "How far it reaches (units)"},
-            "yaw": {"type": "number", "description": "Which way (degrees, GoldSrc: 0 east, 90 north)"},
+            "yaw": {"type": "number", "description": "Which way to look or jump; base: the side its door is on, to the nearest quarter turn (degrees, GoldSrc: 0 east, 90 north)"},
             "team": {"type": "string", "enum": ["t", "ct"], "description": "Only that side uses it"},
+            "w": {"type": "number", "minimum": 128, "maximum": 512, "description": "base: the box's width, across the way its door faces (units)"},
+            "l": {"type": "number", "minimum": 128, "maximum": 512, "description": "base: the box's length, along the way its door faces (units)"},
             "ent": {"type": "string", "description": "use: the button's model (*12) or name"},
             "note": {"type": "string"},
         },
@@ -40,7 +43,7 @@ pub fn specs() -> Vec<Spec> {
     use Kind::*;
     vec![
         Spec { name: "hints_read", title: "Map hints: read", kind: Read, schema: || obj(json!({"map": map_prop()}), &["map"]),
-            description: "The map's bot hints (maps/<map>.lsh, the Hints layer of the Nav fixer and Map editor): each hint's kind, points, size, direction, team and note, plus lines the file has that were skipped. Hints only steer bots on top of the nav; the brain reads them at map start (bot_ls_hints 1, the default)." },
+            description: "The map's bot hints (maps/<map>.lsh, the Hints layer of the Nav fixer and Map editor): each hint's kind, points, size, direction, team and note, plus lines the file has that were skipped. Hints only steer bots on top of the nav; the brain reads them at map start (bot_ls_hints 1, the default), and Base Builder's plugin the Base spots (base)." },
         Spec { name: "hints_save", title: "Map hints: save", kind: Risky,
             schema: || obj(json!({"map": map_prop(), "hints": {"type": "array", "items": hint_schema(), "maxItems": 2000, "description": "The map's whole list of hints (it replaces the file; [] removes it)"}}), &["map", "hints"]),
             description: "Saves the map's whole list of hints (replaces maps/<map>.lsh; an empty list removes it, and the map plays as it does without). Checked like the page checks them. Asks the person first. Bots use them from the next map start. If the Nav fixer or Map editor has unsaved hint edits for this map, saving there later replaces these: read with hints_read, change the list, save it whole." },

@@ -1681,3 +1681,30 @@ fn one_question_names_everything_a_request_changes() {
     let q = ask("/api/cmd", json!({"cmd": "gm_player", "args": ["kick", "ban"]}));
     assert!(q.contains("kick") && q.contains("ban"), "{q}");
 }
+
+/// The hint tools know every kind and field the hints file has (the Base spot and its box too),
+/// and a Base spot goes to the app as given and reads back the same.
+#[tokio::test]
+async fn hint_tools_know_every_kind_and_field() {
+    use crate::tools::hints::{self, Hint};
+    assert_eq!(hints_tools::KINDS.iter().map(|k| k.0).collect::<Vec<_>>(), hints::KINDS);
+    let schema = hints_tools::hint_schema();
+    assert!(schema["properties"]["kind"]["enum"].as_array().unwrap().contains(&json!("base")));
+    assert!(schema["properties"]["kind"]["description"].as_str().unwrap().contains("base: a Base spot"));
+    let full = Hint { kind: "base".into(), pts: vec![[900.0, -768.0, 32.0]], r: Some(64.0), yaw: Some(90.0), team: Some("ct".into()), w: Some(192.0), l: Some(256.0), ent: Some("x".into()), note: Some("n".into()) };
+    for k in serde_json::to_value(&full).unwrap().as_object().unwrap().keys() {
+        assert!(schema["properties"].get(k).is_some(), "the schema lacks {k}");
+    }
+    let given = json!([{"kind": "base", "pts": [[900.0, -768.0, 32.0]], "yaw": 90.0, "w": 192.0, "l": 256.0}, {"kind": "base", "pts": [[0.0, 0.0, 0.0]]}]);
+    let yes = t(true, true, false, 0);
+    let _ = call_tool(&yes, "hints_save", json!({"map": "bb_box", "hints": given})).await;
+    let calls = yes.calls.lock().unwrap().clone();
+    let body = calls.iter().find_map(|c| c.strip_prefix("POST /api/tools/hints/bb_box/save ")).unwrap_or_else(|| panic!("{calls:?}"));
+    let body: Value = serde_json::from_str(&body[body.find('{').unwrap()..]).unwrap();
+    assert_eq!(body["hints"], given);
+    let list: Vec<Hint> = serde_json::from_value(body["hints"].clone()).unwrap();
+    assert!(list.iter().all(|h| hints::problem(h).is_none()));
+    let (back, skipped) = hints::parse(&hints::write(&list)).unwrap();
+    assert!(skipped.is_empty());
+    assert_eq!(serde_json::to_value(&back).unwrap(), given);
+}

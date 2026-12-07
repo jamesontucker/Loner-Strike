@@ -174,7 +174,8 @@ With changes on, any single console line goes and is logged, but `quit`, `exit`,
 ## New in 1.2.0
 - **Map hints** (the Hints layer of the Nav fixer and Map editor, `maps/<map>.lsh`): `hints_read` (R),
   `hints_save` (A: the whole list; `[]` removes the file), `hints_import` (A: a SyPB, YaPB, E-Bot or PODBot
-  waypoint file, base64, into hints; nothing is saved until `hints_save`). `editor_state` and
+  waypoint file, base64, into hints; nothing is saved until `hints_save`). A `base` hint is a Base spot
+  (Base Builder), with `w`, `l` and `yaw` for a box of walls. `editor_state` and
   `map_nav_summary` say how many hints the map has, by kind. Routes: GET `/api/tools/hints/:name` (read),
   POST `/save` and `/import` (ask).
 - **Mode balance tester**: `balance_start` (A: runs x skills x about minutes+1 of a hidden server),
