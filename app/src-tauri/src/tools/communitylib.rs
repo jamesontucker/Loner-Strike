@@ -1170,8 +1170,8 @@ pub fn apply_update(st: &Shared, it: &Installed, file: i64) -> Result<Value, Str
                 let (names, users) = lost(&g.dir, it, &had);
                 if !users.is_empty() {
                     let new = load(&dir, it.model, it.gb).unwrap_or_else(|| it.clone());
-                    let _ = remove_files_as(Some(g), &new, true);
-                    let _ = restore_previous(Some(g), Some(st), &dir, &it.key());
+                    let _ = remove_files_as(Some(&**g), &new, true);
+                    let _ = restore_previous(Some(&**g), Some(st), &dir, &it.key());
                     return Err(format!("The new version doesn't bring {} any more, which {} still use{}; you still have the one you had.", names.join(", "), users.join(", "), if users.len() == 1 { "s" } else { "" }));
                 }
             }
