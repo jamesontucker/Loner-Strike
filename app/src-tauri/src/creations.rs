@@ -284,7 +284,8 @@ pub fn restore(to: &Place, paths: &[&str], read: &mut dyn FnMut(&str, Option<&Pa
                 Ok(())
             }
             What::Snippet | What::Library => {
-                let (dir, check): (&Path, fn(&Value) -> Result<(), String>) = if w == What::Snippet { (to.dirs.snippets.as_path(), studio::check_snippet) } else { (to.dirs.library.as_path(), studio::check_library_item) };
+                let check: fn(&Value) -> Result<(), String> = if w == What::Snippet { studio::check_snippet } else { studio::check_library_item };
+                let dir = if w == What::Snippet { &to.dirs.snippets } else { &to.dirs.library };
                 let v: Value = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
                 check(&v)?;
                 let name = path.rsplit('/').next().unwrap_or(path);
