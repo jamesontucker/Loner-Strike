@@ -597,6 +597,9 @@ def creature_name_ok(n):
     return not rest.isdigit() and n not in BUILTIN_CREATURES
 
 
+_CREATURE_DROPS = re.compile(r"^(?:lsw:)?[a-z0-9_]{1,24} [0-9]{1,3}(?: (?:lsw:)?[a-z0-9_]{1,24} [0-9]{1,3})*$")
+
+
 def creatures_ini_problem(data):
     """Why a package's creatures.ini can't be installed (None: it can). It must be text, small,
     every [type] namespaced and none a built-in type; `model` lists models/....mdl paths and the
@@ -636,7 +639,9 @@ def creatures_ini_problem(data):
             continue  # (the brain skips keys before the first [type], and lines without =)
         key, value = (x.strip() for x in line.split("=", 1))
         key = key.lower()
-        if "\\" in value or ":" in value or ".." in value:
+        # (drops name custom weapons as lsw:<name> <percent>: the only : a value may hold)
+        drops = key == "drops" and _CREATURE_DROPS.match(value.lower())
+        if "\\" in value or (":" in value and not drops) or ".." in value:
             return f"[{names[-1]}] names a file outside the game's folders"
         if value.startswith("/") or value.startswith("\\\\"):
             return f"[{names[-1]}] names a file outside the game's folders"

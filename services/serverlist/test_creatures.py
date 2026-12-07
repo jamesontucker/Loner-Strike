@@ -302,6 +302,24 @@ class Registration(unittest.TestCase):
         ini = GOOD_INI.replace(b"models/gb1001/runner_x.mdl models/zombie.mdl", b"models/zombie.mdl")
         self.refused(zip_of(ASSETS, {"creatures/creatures.ini": ini, "models/zombie.mdl": model(), "loner-strike.json": manifest(man)}), "game's own models/zombie.mdl")
 
+    def test_a_creature_that_drops_its_own_weapon(self):
+        ini = GOOD_INI.replace(b"hp = 80", b"hp = 80\ndrops = lsw:gb1001_plasma 50 ak47 10")
+        man = {"kind": "creature", "name": "Fast One", "creatures": CREATURES, "weapons": [{"name": "gb1001_plasma", "model": True, "sounds": 1}], "logicCapabilities": []}
+        files = {"weapons/weapons.ini": b"[gb1001_plasma]\nname = Plasma\n", "models/lsw/gb1001/v.mdl": model(), "sprites/weapon_lsw_gb1001_plasma.txt": b"1\n",
+                 "weapons/logic/lsw_gb1001_plasma.graph.json": b"{}"}
+
+        def zipped(man=man, files=files):
+            return zip_of(ASSETS + ["sound/lsw/gb1001/zap.wav"], dict(FILES, **dict(files, **{"creatures/creatures.ini": ini, "loner-strike.json": manifest(man)})))
+        c = self.setup(zipped())
+        code, ans = c.submit(body(creature_item()), "ann")
+        self.assertEqual(code, 200, ans)
+        # its files but no weapon listed, and another maker's folder: not
+        self.refused(zipped(man={k: v for k, v in man.items() if k != "weapons"}), "isn't used by any")
+        self.refused(zipped(files=dict(files, **{"models/lsw/gb9/v.mdl": model()})), "gb9's own folder")
+        for bad in (b"c:/x 50", b"lsw:../x 50", b"lsw:a:b 50", b"lsw:a"):
+            self.assertIsNotNone(formats.creatures_ini_problem(b"[gb1.x]\ndrops = " + bad + b"\n"), bad)
+        self.assertIsNotNone(formats.creatures_ini_problem(b"[gb1.x]\nname = lsw:a 50\n"), "only drops")
+
     def test_carried_files_must_match_the_owners(self):
         c = self.setup(creature_zip())
         self.assertEqual(c.submit(body(creature_item()), "ann")[0], 200)

@@ -48,6 +48,12 @@ class WeaponKind(unittest.TestCase):
         self.assertTrue(cm.allowed_path("mode", "weapons/logic/lsw_gb42_disc.graph.json"))
         self.assertTrue(cm.allowed_path("creature", "weapons/logic/lsw_gb42_disc.graph.json"))
         self.assertFalse(cm.allowed_path("map", "weapons/logic/lsw_gb42_disc.graph.json"))
+        self.assertTrue(cm.allowed_path("class", "weapons/logic/lsw_gb42_disc.graph.json"))
+        self.assertFalse(cm.allowed_path("class", "weapons/logic/other.graph.json"))
+        # an NPC's or marker's sprite in a prefab, as in a map or mode
+        for kind in ("map", "mode", "prefab"):
+            self.assertTrue(cm.allowed_path(kind, "sprites/gb42/goal.spr"), kind)
+        self.assertFalse(cm.allowed_path("prefab", "sprites/gb42/goal.txt"))
         # prefabs carry the weapons and items they place, with their logic
         self.assertTrue(cm.allowed_path("prefab", "weapons/weapons.ini"))
         self.assertTrue(cm.allowed_path("prefab", "weapons/logic/lsw_gb42_disc.graph.json"))
