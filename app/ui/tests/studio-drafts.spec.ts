@@ -1,0 +1,83 @@
+// Weapon Studio and Class Studio: unsaved work survives the app closing (common/drafts.tsx), however it
+// was made: a start card, a preset, the Modes parts. Recover brings it back unsaved, saving forgets
+// the copy, and the Modes parts ask before another mode or tab takes their edits.
+import { fakeModels } from "./range-models";
+import { expect, test, type Page } from "@playwright/test";
+import { classStatus, fakeStudios, weaponStatus } from "./studio-fakes";
+
+type Kept = { name: string; data: { game?: string; mode?: string; list?: unknown } };
+async function open(page: Page, studio: string) {
+  const sent = await fakeStudios(page, { weapons: weaponStatus(), classes: classStatus() });
+  const kept: Record<string, Kept> = {};
+  await page.route("**/api/tools/drafts/**", (r) => {
+    const [, tool, gone] = /drafts\/([a-z-]+)(\/discard)?$/.exec(new URL(r.request().url()).pathname)!;
+    if (gone) delete kept[tool];
+    else if (r.request().method() === "POST") kept[tool] = r.request().postDataJSON() as Kept;
+    else return r.fulfill({ json: kept[tool] ? { found: true, time: 1_796_000_000, ...kept[tool] } : { found: false } });
+    return r.fulfill({ json: { ok: true } });
+  });
+  await fakeModels(page);
+  await start(page, studio);
+  return { sent, kept };
+}
+const start = async (page: Page, studio: string) => {
+  await page.goto(`/tools-dev.html?open=${studio}`);
+  await expect(page.getByRole("button", { name: /^New (class|weapon)…/ })).toBeVisible({ timeout: 30_000 });
+};
+const recover = (page: Page) => page.locator(".tools-draft").getByRole("button", { name: "Recover" });
+
+for (const s of [{ studio: "weapons", starter: "rocket_launcher", modes: "weapon-modes" }, { studio: "classes", starter: "medic", modes: "class-modes" }]) {
+  test(`${s.studio}: a new one from a card (and a class's presets) comes back after a crash`, async ({ page }) => {
+    const { sent, kept } = await open(page, s.studio);
+    await page.getByRole("button", { name: /^New (class|weapon)…/ }).click();
+    await page.locator(`[data-starter="${s.starter}"]`).click();
+    await page.getByRole("alertdialog").getByRole("textbox").fill("Keep me");
+    await page.getByRole("alertdialog").getByRole("button", { name: "Make" }).click();
+    await expect(page.getByRole("option", { name: /Keep me.*keep_me/ })).toBeVisible();
+    if (s.studio === "classes") await page.getByRole("button", { name: "Tough" }).click();
+    await expect.poll(() => kept[s.studio]?.data.list, { timeout: 25_000 }).toContainEqual(expect.objectContaining({ name: "keep_me", ...(s.studio === "classes" ? { health: 200 } : {}) }));
+    // (closed without saving)
+    await start(page, s.studio);
+    await expect(page.getByRole("option", { name: /Keep me/ })).toHaveCount(0);
+    await recover(page).click();
+    await expect(page.getByRole("option", { name: /Keep me.*keep_me/ })).toBeVisible();
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await expect.poll(() => (sent[s.studio][0]?.[s.studio] as { name: string }[])?.some((x) => x.name === "keep_me")).toBe(true);
+    await expect.poll(() => kept[s.studio]).toBeUndefined();
+  });
+
+  test(`${s.studio}: a mode's list comes back after a crash, and isn't lost to another mode or tab`, async ({ page }) => {
+    const { sent, kept } = await open(page, s.studio);
+    const tab = (name: string) => page.locator(".tl-head").getByRole("button", { name, exact: true }).click();
+    const mode = (name: string) => page.getByRole("option", { name: new RegExp(`^${name}`) });
+    const box = page.locator(".ws-offers input[type=checkbox]").first();
+    const ask = page.getByRole("alertdialog");
+    await tab("Modes");
+    await expect(box).not.toBeChecked();
+    await box.check();
+    await expect.poll(() => kept[s.modes]?.data, { timeout: 25_000 }).toMatchObject({ mode: "classic", game: "Counter-Strike 1.6" });
+    // another mode, the other tab: asked first; Cancel keeps the edit and its copy
+    await mode("Deathmatch").click();
+    await ask.getByRole("button", { name: "Cancel" }).click();
+    await tab(s.studio === "weapons" ? "Weapons & items" : "Classes");
+    await ask.getByRole("button", { name: "Cancel" }).click();
+    await expect(box).toBeChecked();
+    expect(kept[s.modes]).toBeTruthy();
+    // closed without saving: back from another mode's list too
+    await start(page, s.studio);
+    await tab("Modes");
+    await mode("Deathmatch").click();
+    await expect(page.getByRole("heading", { name: "Deathmatch" })).toBeVisible();
+    await recover(page).click();
+    await expect(page.getByRole("heading", { name: "Classic" })).toBeVisible();
+    await expect(box).toBeChecked();
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await expect.poll(() => sent[s.studio === "weapons" ? "weaponModes" : "classModes"][0]).toMatchObject({ mode: "classic" });
+    await expect.poll(() => kept[s.modes]).toBeUndefined();
+    // Leave: the edit and its copy go, the list in the other tab stays as it is
+    await box.uncheck();
+    await mode("Deathmatch").click();
+    await ask.getByRole("button", { name: "Leave" }).click();
+    await expect(page.getByRole("heading", { name: "Deathmatch" })).toBeVisible();
+  });
+}
