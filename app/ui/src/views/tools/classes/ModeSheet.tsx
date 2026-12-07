@@ -1,90 +1,32 @@
 // One mode's whole class list: which classes it has, who may pick each, how players get one (a
 // pick menu, by team, at random or set by the mode), when (each spawn or once a round) and when a
 // new pick applies: <mode>.classes.ini beside the mode's other files. Classes are opt-in: a mode
-// without a list has none. Opened from a class's "Where it's used".
+// without a list has none. Opened from a class's "Where it's used"; like everything on the page, what's
+// changed here is kept by the page's Save.
 
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
-import { useDirty, useSaveOnQuit } from "../../../store";
-import { BusyButton, Segmented, Sheet, useConfirm, useToast } from "../../../ui";
-import { Loading } from "../common";
-import { errorText, useBusy } from "../common/api";
-import { discardDraft, mayLeave, useDraft } from "../common/drafts";
-import { keepInGraph } from "../common/modeGraph";
-import { modesStatus, saveModeClasses, type ModeClasses } from "./classesApi";
-import { modeName } from "../../../gameText";
-import { serverText, tr, type Vars } from "../../../i18n";
+import { useState } from "react";
+import { Segmented, Sheet } from "../../../ui";
+import { listsOf, type Class, type ModeLists, type ModesStatus } from "./classesApi";
+import type { ModeRow } from "./WhereTab";
+import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "classes");
 
-export type ModeDraft = { mode: string; list: Draft };
-type Draft = Pick<ModeClasses, "pick" | "when" | "change" | "classes">;
-const draftOf = (m: ModeClasses): Draft => JSON.parse(JSON.stringify({ pick: m.pick, when: m.when, change: m.change, classes: m.classes }));
-
-export function ModeSheet({ game, start, draft, onClose }: { game: string; /** the mode to show first */ start?: string; /** unsaved edits that were kept (drafts.tsx) */ draft?: ModeDraft | null; onClose: () => void }) {
-  const toast = useToast();
-  const ask = useConfirm();
-  const qc = useQueryClient();
-  const { working, run } = useBusy();
-  const q = useQuery({ queryKey: ["tools", "classes", "modes"], queryFn: ({ signal }) => modesStatus(signal) });
-  const [mode, setMode] = useState(draft?.mode ?? start ?? "");
-  const [d, setD] = useState<Draft | null>(null);
-  // (the mode the list being edited is of: while another comes up, the old one's list isn't its edit)
-  const [at, setAt] = useState("");
-  const recovered = useRef<ModeDraft | null>(draft ?? null);
-  const m = q.data?.modes.find((x) => x.id === mode) ?? q.data?.modes[0];
-  useEffect(() => {
-    if (!m) return;
-    // (a recovered list, once its mode is on show)
-    const back = recovered.current?.mode === m.id ? recovered.current.list : null;
-    recovered.current = null;
-    setAt(m.id);
-    setD(back ?? draftOf(m));
-  }, [m?.id, q.data]); // eslint-disable-line react-hooks/exhaustive-deps
-  // unsaved edits: asked about on the way out (QuitGuard), with a recovery copy (common/drafts.tsx)
-  const dirty = !!m && at === m.id && !!d && JSON.stringify(d) !== JSON.stringify(draftOf(m));
-  const saveNow = useRef<() => Promise<boolean>>(async () => true);
-  useDirty("class-modes", dirty);
-  useSaveOnQuit("class-modes", () => saveNow.current(), () => void discardDraft("class-modes"));
-  useDraft("class-modes", dirty, () => (m && d ? { name: modeName({ id: m.id, name: m.name }), data: { game, mode: m.id, list: d } } : null));
-
-  const close = () => void mayLeave("class-modes", ask).then((ok) => ok && onClose());
-  if (!q.data || !m || !d)
-    return (
-      <Sheet label={tx("modes.title")} className="sheet wide cl-mode" onClose={onClose}>
-        <div className="sheet-body">
-          {q.isPending ? <Loading text={tx("modes.reading")} /> : q.isError ? <p className="cs-error">{errorText(q.error, tx("couldntRead"))}</p> : <p className="muted">{tx("modes.none")}</p>}
-          <div className="row">
-            <button type="button" className="btn" onClick={onClose}>
-              {tx("close")}
-            </button>
-          </div>
-        </div>
-      </Sheet>
-    );
-  const data = q.data;
+export function ModeSheet({ modes, classes, choices, start, onChange, onClose }: { /** as they are now, unsaved changes and all */ modes: ModeRow[]; /** every class there is */ classes: Class[]; choices: Pick<ModesStatus, "picks" | "whens" | "changes">; /** the mode to show first */ start?: string; onChange: (mode: string, lists: ModeLists) => void; onClose: () => void }) {
+  const [mode, setMode] = useState(start ?? "");
+  const m = modes.find((x) => x.id === mode) ?? modes[0];
+  if (!m) return null;
+  const d = listsOf(m);
+  const setD = (n: ModeLists) => onChange(m.id, n);
+  const data = { ...choices, classes };
   const lineOf = (name: string) => d.classes.find((x) => x.class === name);
   const setLine = (name: string, team: string | null) =>
     setD({ ...d, classes: team === null ? d.classes.filter((x) => x.class !== name) : lineOf(name) ? d.classes.map((x) => (x.class === name ? { ...x, team } : x)) : [...d.classes, { class: name, team }] });
-  const save = (reset = false) =>
-    run(reset ? tx("modes.resetting") : tx("busy.saving"), async () => {
-      const r = await saveModeClasses({ mode: m.id, ...d }, reset);
-      if (r.error) return toast(serverText(r), true), false;
-      // (a mode made in Game Mode Studio: its graph has the list too)
-      const kept = await keepInGraph(m.id, { classes: reset || !d.classes.length ? null : d });
-      if (kept) toast(kept, true);
-      else toast(r.message ? serverText(r, "message") : tx("saved"));
-      if (r.status) qc.setQueryData(["tools", "classes", "modes"], r.status);
-      else void qc.invalidateQueries({ queryKey: ["tools", "classes", "modes"] });
-      return true;
-    });
-  // what would be saved, said in one line
   const offered = data.classes.filter((c) => lineOf(c.name)).map((c) => c.display || c.name);
   const teamWord = d.pick === "team" || d.pick === "forced" ? "modes.whoGets" : "modes.whoMay";
 
-  saveNow.current = async () => !!(await save());
 
   return (
-    <Sheet label={tx("modes.title")} className="sheet wide cl-mode" onClose={working ? undefined : close}>
+    <Sheet label={tx("modes.title")} className="sheet wide cl-mode" onClose={onClose}>
       <div className="sheet-body">
         <h2>{tx("modes.title")}</h2>
         <label className="cl-field">
@@ -92,15 +34,11 @@ export function ModeSheet({ game, start, draft, onClose }: { game: string; /** t
           <select
             value={m.id}
             aria-label={tx("modes.mode")}
-            disabled={!!working}
-            onChange={(e) => {
-              const id = e.target.value;
-              void mayLeave("class-modes", ask).then((ok) => ok && setMode(id));
-            }}
+            onChange={(e) => setMode(e.target.value)}
           >
-            {data.modes.map((x) => (
+            {modes.map((x) => (
               <option key={x.id} value={x.id}>
-                {modeName({ id: x.id, name: x.name })} ({x.classes.length ? tx("modes.offers", { count: x.classes.length }) : tx("modes.offersNone")})
+                {x.name} ({x.classes.length ? tx("modes.offers", { count: x.classes.length }) : tx("modes.offersNone")})
               </option>
             ))}
           </select>
@@ -178,16 +116,15 @@ export function ModeSheet({ game, start, draft, onClose }: { game: string; /** t
           </div>
         )}
         <div className="row cl-mode-foot">
-          <BusyButton className="btn primary" busy={working === tx("busy.saving")} disabled={!!working || !dirty} label={tx("save")} busyLabel={tx("busy.saving")} onClick={() => void save()} />
-          <button type="button" className="btn" disabled={!!working} onClick={close}>
-            {tx("close")}
+          <button type="button" className="btn primary" onClick={onClose}>
+            {tx("done")}
           </button>
-          {dirty && (
-            <button type="button" className="btn" disabled={!!working} onClick={() => setD(draftOf(m))}>
-              {tx("undo")}
+          <span className="cl-note">{tx("keptOnSave")}</span>
+          {d.classes.length > 0 && (
+            <button type="button" className="btn danger cl-end" onClick={() => setD({ ...d, classes: [] })}>
+              {tx("modes.reset")}
             </button>
           )}
-          {m.own && <BusyButton className="btn danger cl-end" busy={working === tx("modes.resetting")} disabled={!!working} label={tx("modes.reset")} busyLabel={tx("modes.resetting")} onClick={() => void save(true)} />}
         </div>
       </div>
     </Sheet>

@@ -12,7 +12,7 @@ const tx = (k: string, v?: Vars) => tr(k, v, "classes");
 export type ModeRow = ModeClasses & { name: string };
 const words = (v: string) => v.split(/[\s,]+/).filter(Boolean);
 
-export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, loadsNext, teamChanged, onServers, onSave, onAdd, onRemove, onEveryone, onMode }: TabProps & {
+export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, loadsNext, pending, onServers, onSave, onAdd, onRemove, onEveryone, onMode }: TabProps & {
   /** this game's modes; none yet: still read */
   modes: ModeRow[] | null;
   /** a mode's list is being saved */
@@ -20,24 +20,20 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
   unsaved: boolean;
   /** the running game doesn't have it yet */
   loadsNext: boolean;
-  /** who can pick it isn't what's saved */
-  teamChanged: boolean;
+  /** the modes it's in, or who can pick it, will be like this once it's saved */
+  pending: boolean;
   onServers?: () => void;
   onSave: () => void;
   /** picks the modes it's in */
   onAdd: () => void;
   onRemove: (id: string) => void;
-  /** both teams may have it: in the class and in these modes' own lists */
-  onEveryone: (ids: string[]) => void;
+  /** both teams may have it, in every mode it's in */
+  onEveryone: () => void;
   /** a mode's whole list and settings (none: pick one there) */
   onMode: (id?: string) => void;
 }) {
   const only = words(c.modes);
-  // (its team was just changed: saving takes the modes' own team limits off it)
-  const inIt = (m: ModeRow) => {
-    const x = m.classes.find((y) => y.class === c.name);
-    return x && teamChanged ? { ...x, team: "any" } : x;
-  };
+  const inIt = (m: ModeRow) => m.classes.find((x) => x.class === c.name);
   const on = (modes ?? []).filter(inIt);
   const works = on.filter((m) => !only.length || only.includes(m.id));
   const seg = (k: "team" | "side" | "role", list: string[]) => <Segmented label={tx(`key.${k}`)} values={list.join(" ")} labels={list.map((x) => tx(`${k}.${x}`)).join("|")} current={c[k]} onPick={(v) => set(k, v)} />;
@@ -70,7 +66,7 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
     works.length ? { ok: true, text: tx("check.mode", { modes: works.map((m) => m.name).join(", ") }) } : { ok: false, text: tx("check.noMode") },
     unsaved ? { ok: false, text: tx("check.unsaved"), fix: tx("save"), run: onSave } : { ok: true, text: tx("check.saved") },
     // (the class's own team and the modes': one thing to whoever is kept out, so one way out)
-    c.team === "any" && !narrowed.length ? { ok: true, text: tx("check.team.any") } : { ok: false, text: c.team !== "any" ? tx(`check.team.${c.team}`) : narrowed.map((m) => tx("check.modeTeam", { mode: m.name, who: tx(`team.${inIt(m)!.team}`) })).join(" "), ...(readOnly && c.team !== "any" ? {} : { fix: tx("check.fix.everyone"), run: () => onEveryone(narrowed.map((m) => m.id)) }) },
+    c.team === "any" && !narrowed.length ? { ok: true, text: tx("check.team.any") } : { ok: false, text: c.team !== "any" ? tx(`check.team.${c.team}`) : narrowed.map((m) => tx("check.modeTeam", { mode: m.name, who: tx(`team.${inIt(m)!.team}`) })).join(" "), ...(readOnly && c.team !== "any" ? {} : { fix: tx("check.fix.everyone"), run: onEveryone }) },
     ...works.filter((m) => m.pick !== "menu").map((m): Check => ({ ok: false, text: `${m.name}: ${tx(`where.how.${m.pick}`)}`, fix: tx("where.change"), run: () => onMode(m.id) })),
     ...(c.limit > 0 ? [{ ok: false, text: tx("check.limit", { count: c.limit }), ...fixable("limit", () => set("limit", 0)) }] : []),
     ...(c.side !== "any" ? [{ ok: false, text: tx(`check.side.${c.side}`), ...fixable("both", () => set("side", "any")) }] : []),
@@ -87,7 +83,7 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
         ) : (
           <>
             <p className={`cl-line${works.length ? " on" : ""}`} role="status">
-              {line}
+              {line} {pending && <em className="cl-soon">{tx("where.onceSaved")}</em>}
             </p>
             {on.length > 0 && (
               <ul className="cl-loadout cl-on">
@@ -100,7 +96,7 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
                         <small className={h.bad ? "cs-warning" : undefined}>{h.text}</small>
                       </span>
                       {h.narrow && (
-                        <button type="button" className="btn small" disabled={busy} onClick={() => onEveryone([m.id])}>
+                        <button type="button" className="btn small" disabled={busy} onClick={onEveryone}>
                           {tx("check.fix.everyone")}
                         </button>
                       )}
@@ -116,7 +112,7 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
               </ul>
             )}
             <button type="button" className={`btn cl-add${works.length ? "" : " next"}`} disabled={busy || !modes.length} onClick={onAdd}>
-              {busy ? tx("busy.turningOn") : tx("plusMode")}
+              {tx("plusMode")}
             </button>
           </>
         )}

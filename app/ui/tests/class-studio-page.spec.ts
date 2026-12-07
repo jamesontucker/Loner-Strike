@@ -189,7 +189,7 @@ test("the sheets fit a phone", async ({ page }) => {
   await see("weapons", () => page.getByRole("button", { name: "+ Add a weapon" }).click());
   await page.locator('[data-tab="abilities"]').click();
   await see("powers", () => page.locator(".cl-slot-empty").click());
-  await see("play", () => page.getByRole("button", { name: "Play it" }).click());
+  await see("play", () => page.getByRole("button", { name: /play|Play it/ }).first().click());
   await page.locator('[data-tab="where"]').click();
   await page.getByRole("tabpanel").getByText("More", { exact: true }).click();
   await see("a mode", () => page.getByRole("button", { name: "See every mode" }).click());

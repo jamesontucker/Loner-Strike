@@ -56,7 +56,7 @@ export function ViewMenu({ place, layers, measures = [], cameras, camera, onCame
           </fieldset>
         )}
         <fieldset>
-          <legend>{tx("show")}</legend>
+          <legend>{tx(place === "class" ? "showHere" : "show")}</legend>
           {layers.map(box)}
         </fieldset>
         {measures.length > 0 && (

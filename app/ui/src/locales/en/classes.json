@@ -26,7 +26,6 @@
     "saving": "Saving…",
     "remixing": "Making your copy…",
     "trying": "Switching…",
-    "turningOn": "Saving the mode…",
     "starting": "Starting…"
   },
   "save": "Save",
@@ -262,7 +261,6 @@
     "offerFor": "{{name}} in this mode",
     "teamFor": "Who may pick {{name}}",
     "reset": "Take all out",
-    "resetting": "Resetting…",
     "title": "How a mode gives out classes",
     "mode": "Mode"
   },
@@ -490,7 +488,8 @@
         "ct": "CTs are given it in {{modes}}."
       }
     },
-    "change": "Change"
+    "change": "Change",
+    "onceSaved": "(once you save)"
   },
   "plusMode": "Add to a mode…",
   "check": {
@@ -525,10 +524,9 @@
     }
   },
   "state": {
-    "off": "Not in any mode yet"
+    "off": "Not in any mode yet",
+    "soon": "once saved"
   },
-  "turnedOn": "Saved. {{name}} is on in {{mode}}.",
-  "turnedOff": "{{name}} is out of {{mode}}.",
   "serverOff": "The server isn't running a map.",
   "moreActions": "Duplicate, share, remove…",
   "play": {
@@ -539,13 +537,14 @@
     "mode": "Game mode",
     "onIn": "It's on in",
     "others": "Turn it on in",
-    "turnsOn": "This also turns it on in {{mode}}.",
+    "turnsOn": "This also turns it on in {{mode}}, and saves.",
     "restartNote": "Your game is open: it restarts to load the class.",
     "how": "In the game, pick it from the menu (or say /class).",
     "start": "Start the game",
     "restart": "Restart the game",
     "switch": "Switch without restarting",
-    "starting": "Starting the game. Pick your class from the menu."
+    "starting": "Starting the game. Pick your class from the menu.",
+    "saveButton": "Save and play"
   },
   "moreHints": {
     "look": "A look per team, a sound",
@@ -579,7 +578,6 @@
   },
   "resetAll": "Reset all classes…",
   "newShort": "+ New",
-  "everyoneCan": "Everyone can have {{name}} now.",
   "trgWhen": {
     "spawn": "When they spawn",
     "kill": "When they kill",
@@ -603,5 +601,9 @@
   "menuKey": "The ability menu opens with",
   "menuKeyAuto": "Automatic ({{key}})",
   "menuKeyNote": "Each key holds one ability. The rest are on a quick menu: {{key}}, then a number.",
-  "modesFor": "Modes with {{name}}"
+  "modesFor": "Modes with {{name}}",
+  "done": "Done",
+  "keptOnSave": "Press Save to keep the changes.",
+  "saveShare": "Save and share…",
+  "saveSend": "Save and send to servers…"
 }

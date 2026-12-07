@@ -112,6 +112,9 @@ export type TimelineRow = { slot: number; name: string; key: string; passive: bo
 export type Viz = { stats: Stats; compare: Stats[]; timeline: { secs: number; abilities: TimelineRow[]; timer: number[]; triggers: string[] }; summary: string; error?: string };
 
 export type ModeClasses = { id: string; name: string; own: boolean; pick: string; when: string; change: string; classes: { class: string; team: string }[] };
+/** What a mode's class list has in it. */
+export type ModeLists = Pick<ModeClasses, "pick" | "when" | "change" | "classes">;
+export const listsOf = (m: ModeLists): ModeLists => ({ pick: m.pick, when: m.when, change: m.change, classes: m.classes.map(({ class: c, team }) => ({ class: c, team })) });
 export type ModesStatus = { modes: ModeClasses[]; classes: { name: string; display: string; team: string }[]; picks: string[]; whens: string[]; changes: string[] };
 export type Live = { running: boolean; plugin?: boolean; message?: string; classes?: string[] };
 

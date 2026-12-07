@@ -25,15 +25,21 @@ test("a first class from an empty studio: name it, put it in a mode of your own,
   let saved: { graph: Record<string, unknown> } | null = null;
   await page.route("**/api/tools/studio/graphs", (r) => r.fulfill({ json: { graphs: [{ id: "mymode", name: "My mode", modified: 0, installed: true }] } }));
   await page.route("**/api/tools/studio/graph/mymode", (r) => (r.request().method() === "POST" ? ((saved = r.request().postDataJSON()), r.fulfill({ json: { ok: true } })) : r.fulfill({ json: { graph } })));
-  // (it isn't saved yet: adding a mode saves it first)
   await tab(page, "Where");
   await page.getByRole("button", { name: "Add to a mode…" }).click();
   await page.getByRole("dialog").getByRole("checkbox", { name: "My mode" }).check();
-  await page.getByRole("dialog").getByRole("button", { name: "Save", exact: true }).click();
-  await expect(page.getByText("Everyone can pick it in My mode.")).toBeVisible();
-  expect((sent.classes[0].classes as { name: string; display: string }[])[0]).toMatchObject({ name: "speedy_pete", display: "Speedy Pete" });
-  expect(sent.classModes[0]).toMatchObject({ mode: "mymode", pick: "menu", classes: [{ class: "speedy_pete", team: "any" }] });
-  await expect.poll(() => saved?.graph).toMatchObject({ mode: { id: "mymode" }, classes: { classes: [{ class: "speedy_pete", team: "any" }] } });
+  await page.getByRole("dialog").getByRole("button", { name: "Done" }).click();
+  await expect(page.getByText(/Everyone can pick it in My mode\. \(once you save\)/)).toBeVisible();
+  expect(sent.classes).toEqual([]);
+  // renamed before it's ever saved: the mode has it by its new name
+  await tab(page, "Look");
+  await page.getByRole("textbox", { name: "Name", exact: true }).fill("Speedy Pete Jr");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect.poll(() => sent.classModes.length).toBe(1);
+  await expect(page.getByText("On in My mode")).toBeVisible();
+  expect((sent.classes[0].classes as { name: string; display: string }[])[0]).toMatchObject({ name: "speedy_pete_jr", display: "Speedy Pete Jr" });
+  expect(sent.classModes[0]).toMatchObject({ mode: "mymode", pick: "menu", classes: [{ class: "speedy_pete_jr", team: "any" }] });
+  await expect.poll(() => saved?.graph).toMatchObject({ mode: { id: "mymode" }, classes: { classes: [{ class: "speedy_pete_jr", team: "any" }] } });
   // Play it: in the mode it's on in
   const launched: unknown[] = [];
   await page.route("**/api/app/launch", (r) => (launched.push(r.request().postDataJSON()), r.fulfill({ json: { ok: true } })));
@@ -48,7 +54,7 @@ test("Play it saves, turns it on in the mode picked and starts the game, all in 
   await page.locator('[data-starter="scout"]').click();
   const launched: unknown[] = [];
   await page.route("**/api/app/launch", (r) => (launched.push(r.request().postDataJSON()), r.fulfill({ json: { ok: true } })));
-  await page.getByRole("button", { name: "Play it" }).click();
+  await page.getByRole("button", { name: "Save and play" }).click();
   await page.getByRole("button", { name: "Start the game" }).click();
   await expect.poll(() => launched).toEqual([{ mode: "classic", lang: "en" }]);
   expect(sent.classes).toHaveLength(1);
@@ -65,7 +71,7 @@ test("Play it: the running game's class at once, or a restart once it's been cha
   expect(tried).toEqual([{ name: "plain" }]);
   await tab(page, "Stats");
   await page.getByRole("button", { name: "Tough" }).click();
-  await page.getByRole("button", { name: "Play it" }).click();
+  await page.getByRole("button", { name: "Save and play" }).click();
   await page.getByRole("button", { name: "Restart the game" }).click();
   await expect.poll(() => launched).toEqual([{ mode: "classic", lang: "en", restart: true }]);
 });

@@ -96,7 +96,8 @@
     "refilled": "Out of ammo. Filled up again here.",
     "gotShot": "After three 30 damage hits (the last in the head) and a blast: {{mine}} health left, a stock player {{stock}}.",
     "deflects": "Projectiles turn back to whoever fired them.",
-    "lasts": "It lasts {{secs}} s."
+    "lasts": "It lasts {{secs}} s.",
+    "undrawn": "The game draws nothing for it. Give it an effect under More to be seen."
   },
   "said": {
     "bounce": "bounce {{n}}",
@@ -246,5 +247,6 @@
       "speed": "Speed: {{v}} units a second",
       "wait": "Ready: {{v}}"
     }
-  }
+  },
+  "showHere": "Shown here, not in the game"
 }

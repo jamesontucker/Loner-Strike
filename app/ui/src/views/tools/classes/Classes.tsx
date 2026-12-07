@@ -19,11 +19,11 @@ import { PickSheet } from "../common/PickSheet";
 import { listGraphs } from "../studio/studioApi";
 import { useResetDefaults } from "../common/resetDefaults";
 import { useToolCrumbs } from "../common/shell";
-import { checkClasses, classStatus, liveStatus, modesStatus, plain, remixClass, saveClasses, saveModeClasses, tryInGame, type Checked, type Class, type ModeClasses, type Problem, type Status } from "./classesApi";
+import { checkClasses, classStatus, liveStatus, listsOf, modesStatus, plain, remixClass, saveClasses, saveModeClasses, tryInGame, type Checked, type Class, type ModeLists, type Problem, type Status } from "./classesApi";
 import { ClassList, Face } from "./ClassList";
 import { ClassStage, type MenuRow, type StageHandle } from "./ClassStage";
 import { Editor } from "./Editor";
-import { ModeSheet, type ModeDraft } from "./ModeSheet";
+import { ModeSheet } from "./ModeSheet";
 import { Gallery } from "./parts";
 import { PlaySheet } from "./PlaySheet";
 import { SendClasses } from "./SendClasses";
@@ -107,7 +107,9 @@ export default function Classes() {
   const [checked, setChecked] = useState<Checked | null>(null);
   const [checkError, setCheckError] = useState<string | null>(null);
   const [sheet, setSheet] = useState<"" | "new" | "send" | "play" | "list" | "modes">("");
-  const [modeSheet, setModeSheet] = useState<{ start?: string; draft?: ModeDraft } | null>(null);
+  const [modeSheet, setModeSheet] = useState<{ start?: string } | null>(null);
+  /** the modes' class lists changed here, by mode: like the classes, they wait for Save */
+  const [edits, setEdits] = useState<Record<string, ModeLists>>({});
   /** the mode whose pick menu is on show (the last one it was put in) */
   const [menuMode, setMenuMode] = useState("");
   const [flat, setFlat] = useState(false);
@@ -150,47 +152,58 @@ export default function Classes() {
   const installed = status.data?.installed.find((x) => x.name === inst) ?? null;
   const shown: Class | null = installed ?? c;
 
-  const dirty = !!list && !!saved && JSON.stringify(list) !== JSON.stringify(saved);
+  const classesDirty = !!list && !!saved && JSON.stringify(list) !== JSON.stringify(saved);
+  const changedModes = (e: Record<string, ModeLists>) => (modes.data?.modes ?? []).filter((m) => e[m.id] && JSON.stringify(e[m.id]) !== JSON.stringify(listsOf(m)));
+  const modesDirty = changedModes(edits).length > 0;
+  const dirty = classesDirty || modesDirty;
   useDirty("classes", dirty);
   // Save on the way out (QuitGuard), and a recovery copy while it's unsaved (common/drafts.tsx)
   const draftGame = status.data?.game ?? "";
-  /** Takes these classes' own team limits out of the modes' lists (`only`: of these modes). */
-  const widen = async (names: string[], only?: string[]) => {
-    const has = (x: { class: string; team: string }) => names.includes(x.class) && x.team !== "any";
-    for (const m of (modes.data?.modes ?? []).filter((x) => (!only || only.includes(x.id)) && x.classes.some(has))) {
-      const lists = { pick: m.pick, when: m.when, change: m.change, classes: m.classes.map((x) => (has(x) ? { ...x, team: "any" } : x)) };
-      const r = await saveModeClasses({ mode: m.id, ...lists });
-      const bad = r.error ? serverText(r) : await keepInGraph(m.id, { classes: lists });
-      if (bad) toast(bad, true);
-      if (r.status) qc.setQueryData(["tools", "classes", "modes"], r.status);
-    }
-  };
-  /** Saves what's here (or `l`); says what went wrong. */
-  const put = async (l: Class[], quiet = false): Promise<boolean> => {
+  /** Saves everything: the classes (or `l`), then the modes' lists (or `e`), which only take classes that are
+   *  saved. Says what went wrong; what wasn't saved is still here, unsaved. */
+  const put = async (l: Class[], quiet = false, e = edits): Promise<boolean> => {
     if (numberProblems(l).length) {
       toast(tx("typeNumber"), true);
       return false;
     }
-    const r = await saveClasses(l);
-    if (r.error) {
-      toast(serverText(r), true);
-      return false;
+    let said = "";
+    if (JSON.stringify(l) !== JSON.stringify(saved)) {
+      const r = await saveClasses(l);
+      if (r.error) {
+        toast(serverText(r), true);
+        return false;
+      }
+      if (live.data?.running) stale.current = true;
+      if (r.message) said = serverText(r, "message");
+      if (r.status) {
+        qc.setQueryData(["tools", "classes"], r.status);
+        reset(r.status);
+      } else reset(await qc.fetchQuery({ queryKey: ["tools", "classes"], queryFn: ({ signal }) => classStatus(signal) }));
     }
-    if (live.data?.running) stale.current = true;
-    // who can pick it was changed: modes that kept it to a team don't any more
-    await widen(l.filter((x) => saved?.some((y) => y.name === x.name && y.team !== x.team)).map((x) => x.name));
-    if (!quiet) toast(r.message ? serverText(r, "message") : tx("saved"));
-    if (r.status) {
-      qc.setQueryData(["tools", "classes"], r.status);
-      reset(r.status);
-    } else reset(await qc.fetchQuery({ queryKey: ["tools", "classes"], queryFn: ({ signal }) => classStatus(signal) }));
-    void qc.invalidateQueries({ queryKey: ["tools", "classes", "modes"] });
+    const have = new Set([...l, ...(status.data?.installed ?? [])].map((x) => x.name));
+    for (const m of changedModes(e)) {
+      // (a class that's gone can't be in a list)
+      const lists = { ...e[m.id], classes: e[m.id].classes.filter((x) => have.has(x.class)) };
+      const r = await saveModeClasses({ mode: m.id, ...lists });
+      if (r.error) {
+        setEdits(e);
+        toast(`${modeName({ id: m.id, name: m.name })}: ${serverText(r)}`, true);
+        return false;
+      }
+      // (a mode made in Game Mode Studio: its graph has the list too)
+      const kept = await keepInGraph(m.id, { classes: lists.classes.length ? lists : null });
+      if (kept) toast(kept, true);
+      if (r.status) qc.setQueryData(["tools", "classes", "modes"], r.status);
+    }
+    setEdits({});
+    if (!quiet) toast(said || tx("saved"));
+    await qc.invalidateQueries({ queryKey: ["tools", "classes", "modes"] });
     return true;
   };
   const resetter = useResetDefaults("classes", { match: ["addons/amxmodx/configs/gamemodes/classes.ini"], dirty, label: tx("resetAll") });
   const box = useRoom();
   useSaveOnQuit("classes", async () => !list || put(list, true), () => void discardDraft("classes"));
-  useDraft("classes", dirty, () => (list && !numberProblems(list).length ? { name: draftText("yourClasses"), data: { game: draftGame, list } } : null));
+  useDraft("classes", dirty, () => (list && !numberProblems(list).length ? { name: draftText("yourClasses"), data: { game: draftGame, list, modes: edits } } : null));
   useToolCrumbs("classes", shown ? [{ label: shown.display || shown.name }] : null);
 
   if (status.isPending) return <Loading text={tx("reading")} />;
@@ -218,6 +231,38 @@ export default function Classes() {
     for (let k = 2; taken(name, but); k++) name = `${want.slice(0, st.limits.maxName - 3)}_${k}`;
     return name;
   };
+  // ---- the modes -------------------------------------------------------------------------------
+  // as they'll be once it's saved
+  const modeList: ModeRow[] | null = modes.data?.modes ? modes.data.modes.map((m) => ({ ...m, ...edits[m.id], name: modeName({ id: m.id, name: m.name }) })) : null;
+  const editMode = (id: string, change: (l: ModeLists) => ModeLists) => {
+    const m = modes.data?.modes.find((x) => x.id === id);
+    if (m) setEdits((e) => ({ ...e, [id]: change(e[id] ?? listsOf(m)) }));
+  };
+  const only = (shown?.modes ?? "").split(/[\s,]+/).filter(Boolean);
+  const inIds = (modeList ?? []).filter((m) => shown && m.classes.some((x) => x.class === shown.name)).map((m) => m.id);
+  const onIn = (modeList ?? []).filter((m) => inIds.includes(m.id) && (!only.length || only.includes(m.id)));
+  /** The modes this class is in: exactly these. */
+  const setModes = (ids: string[]) => {
+    if (!shown) return;
+    const came = ids.filter((id) => !inIds.includes(id));
+    for (const id of came) editMode(id, (l) => ({ ...l, classes: [...l.classes, { class: shown.name, team: "any" }] }));
+    for (const id of inIds) if (!ids.includes(id)) editMode(id, (l) => ({ ...l, classes: l.classes.filter((x) => x.class !== shown.name) }));
+    // (its own "only in these modes" mustn't keep it out)
+    const more = only.length ? came.filter((id) => !only.includes(id)) : [];
+    if (c && more.length) setList(list.map((x) => (x === c ? { ...x, modes: [...only, ...more].join(" ") } : x)));
+    if (came.length) setMenuMode(came[0]);
+  };
+  const everyone = () => {
+    if (c && c.team !== "any") setList(list.map((x) => (x === c ? { ...x, team: "any" } : x)));
+    for (const id of inIds) editMode(id, (l) => ({ ...l, classes: l.classes.map((x) => (x.class === shown?.name ? { ...x, team: "any" } : x)) }));
+  };
+  /** Saved first if need be, then on. */
+  const onceSaved = (next: () => void) =>
+    act(tx("busy.saving"), async () => {
+      if (errors.length) return toast(errors[0].text, true), showError();
+      if (!dirty || (await put(list, true))) next();
+    });
+
   const pick = (i: number) => {
     setInst(null);
     setSel(i);
@@ -237,6 +282,7 @@ export default function Classes() {
   const remove = async () => {
     if (!c || !(await ask(tx("removeAsk", { name: nameOf(c) }), { ok: tx("remove"), danger: true }))) return;
     setList(list.filter((x) => x.name !== c.name));
+    for (const m of modeList ?? []) if (m.classes.some((x) => x.class === c.name)) editMode(m.id, (l) => ({ ...l, classes: l.classes.filter((x) => x.class !== c.name) }));
     setSel(Math.max(0, sel - 1));
     toast(tx("removedNote", { name: nameOf(c) }));
   };
@@ -245,6 +291,10 @@ export default function Classes() {
     // (until it's first saved, the name in files follows the one typed)
     const name = !savedNames.includes(c.name) && n.display !== c.display ? idFor(n.display, c.name, c.name) : n.name;
     setList(list.map((x) => (x === c ? { ...n, name } : x)));
+    // (the modes it's about to be in follow its name; choosing who can pick it is for all of them)
+    const all = n.team !== c.team;
+    if (name !== c.name || all)
+      for (const m of modeList ?? []) if (m.classes.some((x) => x.class === c.name)) editMode(m.id, (l) => ({ ...l, classes: l.classes.map((x) => (x.class === c.name ? { class: name, team: all ? "any" : x.team } : x)) }));
   };
   const save = () => act(tx("busy.saving"), () => put(list));
   const showError = () => {
@@ -267,57 +317,6 @@ export default function Classes() {
       pick(i);
       setTab("look");
       setFresh(true);
-    });
-
-  // ---- the modes -------------------------------------------------------------------------------
-  const modeList: ModeRow[] | null = modes.data?.modes ? modes.data.modes.map((m) => ({ ...m, name: modeName({ id: m.id, name: m.name }) })) : null;
-  const only = (shown?.modes ?? "").split(/[\s,]+/).filter(Boolean);
-  const onIn = (modeList ?? []).filter((m) => shown && m.classes.some((x) => x.class === shown.name) && (!only.length || only.includes(m.id)));
-  const inIds = (modeList ?? []).filter((m) => shown && m.classes.some((x) => x.class === shown.name)).map((m) => m.id);
-  /** The modes this class is in: exactly these. Saves it first if need be (a mode only takes classes that are
-   *  saved); its own "only in these modes" mustn't keep it out. */
-  const setModes = async (ids: string[], added = ids.filter((id) => !inIds.includes(id))): Promise<boolean> => {
-    if (!shown || !modes.data) return false;
-    const here = (m: ModeClasses) => m.classes.some((x) => x.class === shown.name);
-    if (c && added.length) {
-      const more = only.length ? added.filter((id) => !only.includes(id)) : [];
-      if (errors.length) return toast(errors[0].text, true), showError(), false;
-      if ((dirty || more.length) && !(await put(more.length ? list.map((x) => (x === c ? { ...x, modes: [...only, ...more].join(" ") } : x)) : list, true))) return false;
-    }
-    const gone: ModeClasses[] = [], came: ModeClasses[] = [];
-    for (const m of modes.data.modes) {
-      const on = ids.includes(m.id);
-      if (on === here(m)) continue;
-      const lists = { pick: m.pick, when: m.when, change: m.change, classes: on ? [...m.classes, { class: shown.name, team: "any" }] : m.classes.filter((x) => x.class !== shown.name) };
-      const r = await saveModeClasses({ mode: m.id, ...lists });
-      if (r.error) return toast(serverText(r), true), void modes.refetch(), false;
-      const kept = await keepInGraph(m.id, { classes: lists.classes.length ? lists : null });
-      if (kept) toast(kept, true);
-      (on ? came : gone).push(m);
-      if (r.status) qc.setQueryData(["tools", "classes", "modes"], r.status);
-      else await modes.refetch();
-    }
-    const names = (l: ModeClasses[]) => l.map((m) => modeName({ id: m.id, name: m.name })).join(", ");
-    if (came.length) setMenuMode(came[0].id);
-    if (came.length) toast(tx("turnedOn", { name: nameOf(shown), mode: names(came) }));
-    else if (gone.length) toast(tx("turnedOff", { name: nameOf(shown), mode: names(gone) }));
-    return true;
-  };
-  const everyone = async (ids: string[]) => {
-    if (!shown) return;
-    if (c && (dirty || c.team !== "any")) {
-      const next = list.map((x) => (x === c ? { ...x, team: "any" } : x));
-      if (errors.length) return toast(errors[0].text, true), showError();
-      if (!(await put(next, true))) return;
-    }
-    await widen([shown.name], ids);
-    toast(tx("everyoneCan", { name: nameOf(shown) }));
-  };
-  /** Saved first if need be, then on. */
-  const onceSaved = (next: () => void) =>
-    act(tx("busy.saving"), async () => {
-      if (errors.length) return toast(errors[0].text, true), showError();
-      if (!dirty || (await put(list, true))) next();
     });
 
   // ---- playing it --------------------------------------------------------------------------------
@@ -348,7 +347,15 @@ export default function Classes() {
     });
   const start = (mode: string, restart: boolean) =>
     act(tx("busy.starting"), async () => {
-      if (!onIn.some((m) => m.id === mode) && !(await setModes([...new Set([...inIds, mode])], [mode]))) return;
+      const m = modes.data?.modes.find((x) => x.id === mode);
+      if (shown && m && !onIn.some((x) => x.id === mode)) {
+        // (turned on there, and saved: the game's about to read it)
+        const now = edits[mode] ?? listsOf(m);
+        const next = { ...edits, [mode]: { ...now, classes: [...now.classes.filter((x) => x.class !== shown.name), { class: shown.name, team: "any" }] } };
+        const l = c && only.length && !only.includes(mode) ? list.map((x) => (x === c ? { ...x, modes: [...only, mode].join(" ") } : x)) : list;
+        setEdits(next);
+        if (!(await put(l, true, next))) return;
+      }
       const r = await post<{ ok?: boolean; error?: string }>("/api/app/launch", { mode, lang: gameLanguage(), ...(restart ? { restart: true } : {}) });
       if (r.error) return toast(serverText(r), true);
       stale.current = false;
@@ -356,6 +363,9 @@ export default function Classes() {
       setSheet("");
     });
 
+  const was = (modes.data?.modes ?? []).filter((m) => m.classes.some((x) => x.class === shown?.name)).map((m) => m.id);
+  /** the modes it's in, or who can pick it, aren't what's saved */
+  const pending = !!shown && (JSON.stringify(was) !== JSON.stringify(inIds) || (!!c && (!savedNames.includes(c.name) || saved?.find((x) => x.name === c.name)?.team !== c.team)) || changedModes(edits).some((m) => inIds.includes(m.id)));
   const isNew = !!c && !savedNames.includes(c.name);
   const menuItems: MenuItem[] = c
     ? [
@@ -363,8 +373,8 @@ export default function Classes() {
         ...(st.server
           ? []
           : [
-              { label: tx("share"), onClick: () => onceSaved(() => setTimeout(() => useNav.getState().go("tools", `community:publish:class:${c.name}`))) },
-              { label: tx("sendServers"), onClick: () => onceSaved(() => setSheet("send")) },
+              { label: tx(dirty ? "saveShare" : "share"), onClick: () => onceSaved(() => setTimeout(() => useNav.getState().go("tools", `community:publish:class:${c.name}`))) },
+              { label: tx(dirty ? "saveSend" : "sendServers"), onClick: () => onceSaved(() => setSheet("send")) },
             ]),
         { label: tx("remove"), danger: true, separator: true, onClick: remove },
       ]
@@ -397,7 +407,7 @@ export default function Classes() {
 
   return (
     <div className="cs ws cl tl-page">
-      <DraftBanner<{ game?: string; list?: Class[] }>
+      <DraftBanner<{ game?: string; list?: Class[]; modes?: Record<string, ModeLists> }>
         tool="classes"
         hidden={dirty}
         onRecover={(d) => {
@@ -405,14 +415,17 @@ export default function Classes() {
           if (d.game !== st.game) return toast(draftText("otherGame", { game: d.game ?? "" }), true);
           // (back with its changes unsaved: Save keeps them)
           if (Array.isArray(d.list)) setList(clone(d.list));
+          if (d.modes && typeof d.modes === "object") setEdits(clone(d.modes));
         }}
       />
-      <DraftBanner<{ game?: string } & ModeDraft>
+      {/* (a mode's list from before they were kept with the classes) */}
+      <DraftBanner<{ game?: string; mode?: string; list?: ModeLists }>
         tool="class-modes"
-        hidden={!!modeSheet}
+        hidden={dirty}
         onRecover={(d) => {
           if (d.game !== st.game) return toast(draftText("otherGame", { game: d.game ?? "" }), true);
-          if (d.list && modes.data?.modes.some((x) => x.id === d.mode)) setModeSheet({ draft: { mode: d.mode, list: d.list } });
+          const { mode, list: kept } = d;
+          if (mode && kept) setEdits((e) => ({ ...e, [mode]: kept }));
         }}
       />
       {st.server && (
@@ -458,12 +471,13 @@ export default function Classes() {
                   {modeList && (
                     <button type="button" className={`sk-state cl-state${onIn.length ? " on" : ""}`} title={tx("tab.where")} onClick={() => setTab("where")}>
                       <i className="sk-dot" aria-hidden="true" />
-                      {onIn.length === 0 ? tx("state.off") : onIn.length === modeList.length ? kit("onAll") : onIn.length === 1 ? kit("onOne", { mode: onIn[0].name }) : kit("onSome", { count: onIn.length })}
+                      {onIn.length === 0 ? tx("state.off") :  onIn.length === modeList.length ? kit("onAll") : onIn.length === 1 ? kit("onOne", { mode: onIn[0].name }) : kit("onSome", { count: onIn.length })}
+                      {onIn.length > 0 && pending && ` ${tx("state.soon")}`}
                     </button>
                   )}
                   <div className="cl-acts">
                     {menuItems.length > 0 && <MenuButton label={<span className="cl-more-word">{tx("options")}</span>} title={tx("moreActions")} items={menuItems} />}
-                    <BusyButton className={`btn cl-playit${dirty ? "" : " primary"}`} busy={!!working && sheet !== "play"} disabled={!!working} title={tx(dirty ? "play.savesFirst" : "play.hint")} label={<><PlayIcon /> {tx("play.button")}</>} busyLabel={working ?? ""} onClick={play} />
+                    <BusyButton className={`btn cl-playit${dirty ? "" : " primary"}`} busy={!!working && sheet !== "play"} disabled={!!working} title={tx(dirty ? "play.savesFirst" : "play.hint")} label={<><PlayIcon /> {tx(dirty ? "play.saveButton" : "play.button")}</>} busyLabel={working ?? ""} onClick={play} />
                   </div>
                 </header>
                 <ClassStage ref={stage} c={shown} tab={tab} caption={spawnsWith} menu={menuOf(onIn.find((m) => m.id === menuMode) ?? onIn[0])} onFlat={() => setFlat(true)} />
@@ -486,10 +500,10 @@ export default function Classes() {
                       {...t}
                       modes={modeList} busy={!!working} unsaved={!!c && (dirty || isNew)} loadsNext={!!live.data?.running && (!loaded || stale.current)}
                       onAdd={() => setSheet("modes")}
-                      onEveryone={(ids) => act(tx("busy.turningOn"), () => everyone(ids))}
+                      pending={pending}
+                      onEveryone={everyone}
                       onSave={save}
-                      onRemove={(id) => act(tx("busy.turningOn"), () => setModes(inIds.filter((x) => x !== id)))}
-                      teamChanged={!!c && (saved ?? []).some((x) => x.name === c.name && x.team !== c.team)}
+                      onRemove={(id) => setModes(inIds.filter((x) => x !== id))}
                       onMode={(id) => (id && setMenuMode(id), setModeSheet({ start: id }))}
                       onServers={c && !st.server ? () => onceSaved(() => setSheet("send")) : undefined}
                     />
@@ -529,11 +543,13 @@ export default function Classes() {
           start={inIds}
           empty={tx("modes.none")}
           busyLabel={tx("busy.saving")}
-          onSave={async (ids) => !!(await run(tx("busy.turningOn"), () => setModes(ids).catch((e) => (toast(errorText(e), true), false))))}
+          saveLabel={tx("done")}
+          intro={tx("keptOnSave")}
+          onSave={async (ids) => (setModes(ids), true)}
           onClose={() => setSheet("")}
         />
       )}
-      {modeSheet && <ModeSheet game={st.game} start={modeSheet.start} draft={modeSheet.draft} onClose={() => setModeSheet(null)} />}
+      {modeSheet && modeList && modes.data && <ModeSheet modes={modeList} classes={all} choices={modes.data} start={modeSheet.start} onChange={(id, l) => editMode(id, () => l)} onClose={() => setModeSheet(null)} />}
 
       {(list.length > 0 || dirty || st.installed.length > 0) && (
         <ActionBar
@@ -548,7 +564,7 @@ export default function Classes() {
             )
           }
           save={{ onClick: save, busyLabel: tx("busy.saving") }}
-          undo={() => reset(st)}
+          undo={() => (reset(st), setEdits({}))}
         />
       )}
     </div>

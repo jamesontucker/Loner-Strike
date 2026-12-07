@@ -562,8 +562,8 @@ export class RangeSim {
     const from = this.t + (this.setup.cls && !a.pace ? 0.35 : 0), slow = from + Math.min(time, 4);
     a.pace = { from, slow, by, until: slow + 1, dir: a.pace?.dir ?? 1 };
     if (this.setup.cls) {
+      // (said, not drawn: the game has no glow for it)
       this.tag(a, "slow", time, { pct: Math.round(by * 100) }, from);
-      this.later(from - this.t, () => (a.shell = { rgb: [60, 130, 255], until: slow }));
     }
   }
 
@@ -1721,6 +1721,8 @@ export class RangeSim {
     this.newShot();
     for (const b of list) ran += this.behave(null, "ability", b, hit, null, at, [0, 0, 1], 0) ? 1 : 0;
     if (!ran) return this.note("nothingNow");
+    // what players won't see any of, unless it's given an effect
+    if (!parseFx(a.fx).length && list.every((b) => UNDRAWN.has(b.kind))) this.note("undrawn");
     const passive = a.key === "passive";
     this.used[i] = (this.used[i] ?? 0) + 1;
     const o = add(this.me.pos, [0, 0, MID]);
@@ -1749,6 +1751,9 @@ export class RangeSim {
  *  from above at what's around it, or close; and everywhere anyone gets to, to have it all in the
  *  picture (found by playing it through once, unseen). */
 export type Shot = { kind: "move" | "enemy" | "area" | "close"; points: V3[]; /** the class's own way */ path: V3[] };
+/** powers the game draws nothing of (ls_abilities.inc): freezing, burning, poison and marking glow, going
+ *  invisible fades, a grapple has its rope, a blast its explosion, and moving is seen */
+const UNDRAWN = new Set(["slow", "speed", "heal", "aura", "power", "armor", "ammo", "steal_ammo", "lifesteal", "gravity", "scream", "damage"]);
 const AREA = new Set(["aura", "scream"]), ENEMY = new Set(["freeze", "slow", "burn", "poison", "mark", "knockback", "damage", "explode", "lifesteal", "steal_ammo", "shield", "power"]), MOVES = new Set(["dash", "speed", "grapple", "pull", "boost", "jetpack", "teleport", "double_jump", "wall_climb", "gravity"]);
 export function shotOf(setup: Setup, act: Act): Shot {
   const cls = setup.cls!;

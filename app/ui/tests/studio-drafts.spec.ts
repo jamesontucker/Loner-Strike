@@ -50,9 +50,16 @@ const recover = (page: Page) => page.locator(".tools-draft").getByRole("button",
     const { sent, kept } = await open(page, s.studio);
     const tab = (name: string) => page.locator(".tl-head").getByRole("button", { name, exact: true }).click();
     const mode = (name: string) => page.getByRole("option", { name: new RegExp(`^${name}`) });
-    const how = page.locator(".ws-offers tbody tr").first().locator("select, input").first();
-    const set = (on: boolean) => how.selectOption(on ? "buy" : "off");
-    const offered = (on: boolean) => expect(how).toHaveValue(on ? "buy" : "off");
+    // (a weapon's off in a mode until it's added)
+    const rows = page.locator(".ws-offers tbody tr");
+    const set = async (on: boolean) => {
+      if (!on) return rows.first().getByRole("button").last().click();
+      await page.locator(".ws-modes-main .ws-add").click();
+      const sheet = page.getByRole("dialog");
+      await sheet.getByRole("checkbox").first().check();
+      await sheet.locator(".btn.primary").click();
+    };
+    const offered = (on: boolean) => expect(rows).toHaveCount(on ? 1 : 0);
     const ask = page.getByRole("alertdialog");
     await tab("Modes");
     await offered(false);
@@ -107,37 +114,39 @@ test("classes: a new one from a card (and its presets) comes back after a crash"
   await expect.poll(() => kept.classes).toBeUndefined();
 });
 
-test("classes: a mode's list comes back after a crash, and isn't lost to another mode or Close", async ({ page }) => {
+test("classes: what's changed in the modes waits for Save, comes back after a crash, and Undo takes it back", async ({ page }) => {
   const { sent, kept } = await open(page, "classes");
-  const sheet = page.getByRole("dialog", { name: "How a mode gives out classes" }), ask = page.getByRole("alertdialog");
-  const mode = sheet.getByRole("combobox", { name: "Mode", exact: true });
-  const box = sheet.getByRole("checkbox").first();
+  const sheet = page.getByRole("dialog");
+  const look = async () => {
+    await page.getByRole("tab", { name: "Where" }).click();
+    await page.getByRole("button", { name: "Add to a mode…" }).click();
+  };
+  await look();
+  await sheet.getByRole("checkbox", { name: "Classic" }).check();
+  await sheet.getByRole("button", { name: "Done" }).click();
+  await expect.poll(() => kept.classes?.data, { timeout: 25_000 }).toMatchObject({ game: "Counter-Strike 1.6", modes: { classic: { classes: [{ class: "scout", team: "any" }] } } });
+  expect(sent.classModes).toEqual([]);
+  // closed without saving
+  await start(page, "classes");
   await page.getByRole("tab", { name: "Where" }).click();
-  await page.getByRole("tabpanel").getByText("More", { exact: true }).click();
-  await page.getByRole("button", { name: "See every mode" }).click();
-  await expect(mode).toHaveValue("classic");
-  await box.check();
-  await expect.poll(() => kept["class-modes"]?.data, { timeout: 25_000 }).toMatchObject({ mode: "classic", game: "Counter-Strike 1.6" });
-  // another mode, Close: asked first; Cancel keeps the edit and its copy
-  await mode.selectOption("deathmatch");
-  await ask.getByRole("button", { name: "Cancel" }).click();
-  await sheet.getByRole("button", { name: "Close" }).click();
-  await ask.getByRole("button", { name: "Cancel" }).click();
-  await expect(box).toBeChecked();
-  await expect(mode).toHaveValue("classic");
-  expect(kept["class-modes"]).toBeTruthy();
-  // closed without saving: back on that mode's list
+  await expect(page.getByText("Nobody can pick it yet")).toBeVisible();
+  await recover(page).click();
+  await expect(page.getByText(/Everyone can pick it in Classic/)).toBeVisible();
+  await page.getByRole("button", { name: "Undo changes" }).click();
+  await expect(page.getByText("Nobody can pick it yet")).toBeVisible();
+  await look();
+  await sheet.getByRole("checkbox", { name: "Classic" }).check();
+  await sheet.getByRole("button", { name: "Done" }).click();
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect.poll(() => sent.classModes[0]).toMatchObject({ mode: "classic" });
+  await expect.poll(() => kept.classes).toBeUndefined();
+});
+
+test("classes: a mode's list kept by an earlier version can still be recovered", async ({ page }) => {
+  const { sent, kept } = await open(page, "classes");
+  kept["class-modes"] = { name: "Classic", data: { game: "Counter-Strike 1.6", mode: "classic", list: { pick: "random", when: "spawn", change: "next", classes: [{ class: "tank", team: "ct" }] } } };
   await start(page, "classes");
   await recover(page).click();
-  await expect(mode).toHaveValue("classic");
-  await expect(box).toBeChecked();
-  await sheet.getByRole("button", { name: "Save", exact: true }).click();
-  await expect.poll(() => sent.classModes[0]).toMatchObject({ mode: "classic" });
-  await expect.poll(() => kept["class-modes"]).toBeUndefined();
-  await expect(sheet.getByRole("button", { name: "Save", exact: true })).toBeDisabled();
-  // Leave: the edit and its copy go
-  await box.uncheck();
-  await mode.selectOption("deathmatch");
-  await ask.getByRole("button", { name: "Leave" }).click();
-  await expect(mode).toHaveValue("deathmatch");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect.poll(() => sent.classModes[0]).toMatchObject({ mode: "classic", pick: "random", classes: [{ class: "tank", team: "ct" }] });
 });
