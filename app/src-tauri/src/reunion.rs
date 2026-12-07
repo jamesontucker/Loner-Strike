@@ -110,7 +110,7 @@ pub fn cfg_to_write(existing: Option<&str>) -> Option<String> {
 pub fn salt_in(text: &str) -> Option<String> {
     text.lines().find_map(|l| {
         let (k, v) = l.split_once('=')?;
-        (k.trim() == "SteamIdHashSalt").then(|| v.trim().to_string())
+        k.trim().eq_ignore_ascii_case("SteamIdHashSalt").then(|| v.trim().to_string())
     })
     .filter(|v| v.len() >= 16 && v != SALT_SLOT)
 }
@@ -151,29 +151,65 @@ pub fn without_plugins_line(text: &[u8]) -> Option<Vec<u8>> {
     Some(out)
 }
 
-/// What's wrong with a reunion.cfg that isn't Loner-Strike's own (the owner's, kept as it is):
-/// a kind of client without Steam given a STEAM_ ID (1 or 3: it could take a Steam player's
-/// ID, their bans, roles or ownership), or no salt (empty: Reunion won't start; 0: hashing
-/// off, IDs anyone can work out). Empty: nothing.
-pub fn cfg_warnings(text: &str) -> Vec<String> {
-    let mut out = Vec::new();
-    let mut salt = None;
+/// The settings that make a reunion.cfg unsafe with "Allow players with their own copy of the
+/// game", as they should be ("cid_RevEmu = 2"); none: it's safe. A kind of client that isn't
+/// Steam's has to get a VALVE_ ID (2 or 4) or be turned away (5), or it could take a Steam
+/// player's ID, with their bans, roles or ownership. One that isn't set counts as unsafe
+/// (Reunion's own default), and so does one set in a section or twice with one bad value. A salt
+/// of 16 or more has to be there (none: Reunion won't start; 0: IDs anyone can work out).
+/// Names in any case, as Reunion reads them.
+pub fn cfg_problems(text: &str) -> Vec<String> {
+    let mut set: Vec<(String, String)> = Vec::new();
+    let mut top = true;
     for l in text.lines() {
-        let l = l.split('#').next().unwrap_or_default();
+        let l = l.split('#').next().unwrap_or_default().trim();
+        if l.starts_with('[') {
+            top = false;
+        }
         let Some((k, v)) = l.split_once('=') else { continue };
-        let (k, v) = (k.trim(), v.trim().trim_end_matches(';').trim());
-        if k == "SteamIdHashSalt" {
-            salt = Some(v.to_string());
-        } else if k.starts_with("cid_") && !matches!(k, "cid_Steam" | "cid_HLTV") && (v == "1" || v == "3") {
-            out.push(format!("reunion.cfg gives {k} a SteamID ({v}): players without Steam could take a Steam player's ID. Set it to 2 or 4."));
+        let v = if top { v.trim().trim_end_matches(';').trim() } else { "" };
+        set.push((k.trim().to_string(), v.to_string()));
+    }
+    let values = |key: &str| set.iter().filter(|(k, _)| k.eq_ignore_ascii_case(key)).map(|(_, v)| v.as_str()).collect::<Vec<&str>>();
+    let wanted: Vec<(&str, &str)> = TEMPLATE.lines().filter(|l| l.starts_with("cid_")).filter_map(|l| l.split_once(" = ")).collect();
+    let mut out = Vec::new();
+    for (key, want) in &wanted {
+        let ok = |v: &str| match *key {
+            "cid_Steam" => v == "1",
+            "cid_HLTV" => matches!(v, "2" | "4" | "5" | "7"),
+            _ => matches!(v, "2" | "4" | "5"),
+        };
+        let got = values(key);
+        if got.is_empty() || !got.into_iter().all(ok) {
+            out.push(format!("{key} = {want}"));
         }
     }
-    match salt.as_deref() {
-        None | Some("") => out.push("reunion.cfg has no SteamIdHashSalt: Reunion won't start. Set one of 32 letters and digits.".into()),
-        Some("0") => out.push("reunion.cfg turns SteamIdHashSalt off (0): players' IDs can be worked out. Set one of 32 letters and digits.".into()),
-        _ => {}
+    // a kind of client Loner-Strike doesn't know of
+    for (k, v) in &set {
+        let known = wanted.iter().any(|(w, _)| k.eq_ignore_ascii_case(w));
+        if !known && k.to_ascii_lowercase().starts_with("cid_") && !matches!(v.as_str(), "2" | "4" | "5") {
+            out.push(format!("{k} = 2"));
+        }
+    }
+    let salt = values("SteamIdHashSalt");
+    if salt.is_empty() || salt.iter().any(|v| v.len() < 16) {
+        out.push("SteamIdHashSalt".into());
     }
     out
+}
+
+/// Whether a reunion.cfg can be used with the setting on: the refusal, naming what to change.
+pub fn cfg_check(text: &str) -> Result<(), String> {
+    let bad = cfg_problems(text);
+    if bad.is_empty() {
+        return Ok(());
+    }
+    Err(crate::i18n::Msg::new(
+        "servers.reunionCfgUnsafe",
+        "This server's own reunion.cfg isn't safe with \"Allow players with their own copy of the game\": a player could take someone else's ID. Keep that setting off, delete the file (Loner-Strike makes a safe one), or set these in it (SteamIdHashSalt: 32 letters and digits): {{settings}}"
+    )
+    .arg("settings", &bad.join(", "))
+    .en())
 }
 
 /// For a Linux server's setup script (remote.rs): TEMPLATE in base64, put in place with a salt
@@ -211,18 +247,39 @@ mod tests {
             assert!(v == "2" || v == "4", "{l}");
         }
         assert!(TEMPLATE.contains("\ncid_SteamPending = 5\n") && TEMPLATE.contains("\nIDClientsLimit = 3\n"));
-        assert!(cfg_warnings(&fresh).is_empty(), "ours is fine");
+        assert!(cfg_problems(&fresh).is_empty(), "ours is fine");
     }
 
     #[test]
     fn someone_elses_reunion_cfg_is_checked() {
-        // Reunion's own defaults: emulators get STEAM_ IDs, and no salt
-        let stock = "cid_Steam = 1\ncid_SteamPending = 5\ncid_RevEmu = 1\ncid_Setti = 3\ncid_NoSteam47 = 5\nSteamIdHashSalt =\n";
-        let w = cfg_warnings(stock);
-        assert_eq!(w.len(), 3, "{w:?}");
-        assert!(w.iter().any(|x| x.contains("cid_RevEmu")) && w.iter().any(|x| x.contains("cid_Setti")) && w.iter().any(|x| x.contains("no SteamIdHashSalt")));
-        assert!(cfg_warnings("cid_RevEmu = 2 # fine\nSteamIdHashSalt = 0\n").iter().any(|x| x.contains("off (0)")));
-        assert!(cfg_warnings("cid_Steam = 1\ncid_HLTV = 7\ncid_RevEmu = 2\nSteamIdHashSalt = abcdefghijklmnopqrstuvwxyz012345\n").is_empty());
+        // nothing set at all: every kind of client, and the salt
+        assert_eq!(cfg_problems("").len(), TEMPLATE.lines().filter(|l| l.starts_with("cid_")).count() + 1);
+        let fine = cfg_to_write(None).unwrap().replace(MARK, "# mine");
+        assert!(cfg_problems(&fine).is_empty() && cfg_check(&fine).is_ok());
+        // names in any case, a note after the value, a kind turned away
+        assert!(cfg_problems(&fine.to_ascii_lowercase()).is_empty());
+        assert!(cfg_problems(&fine.replace("cid_RevEmu = 2", "CID_REVEMU=5 # no")).is_empty());
+        for (was, now, says) in [
+            ("cid_RevEmu = 2", "cid_RevEmu = 1", "cid_RevEmu = 2"),
+            ("cid_RevEmu = 2", "cid_revemu = 3", "cid_RevEmu = 2"),
+            ("cid_Setti = 4\n", "", "cid_Setti = 4"),
+            ("cid_Setti = 4", "; cid_Setti = 4", "cid_Setti = 4"),
+            ("cid_Steam = 1", "cid_Steam = 3", "cid_Steam = 1"),
+            ("cid_HLTV = 7", "cid_HLTV = 1", "cid_HLTV = 7"),
+            // twice: the bad one counts; in a section: not where Reunion reads it
+            ("AuthVersion = 4", "cid_SXEI = 1", "cid_SXEI = 2"),
+            ("cid_Steam = 1", "[x]\ncid_Steam = 1", "cid_Steam = 1"),
+            ("AuthVersion = 4", "cid_NewKind = 1", "cid_NewKind = 2"),
+            ("SteamIdHashSalt = ", "SteamIdHashSalt = 0 # ", "SteamIdHashSalt"),
+            ("SteamIdHashSalt = ", "Salt = ", "SteamIdHashSalt"),
+        ] {
+            let text = fine.replace(was, now);
+            assert_ne!(text, fine);
+            assert!(cfg_problems(&text).iter().any(|p| p == says), "{now}: {:?}", cfg_problems(&text));
+        }
+        let why = cfg_check(&fine.replace("cid_RevEmu = 2", "cid_RevEmu = 1")).unwrap_err();
+        assert!(why.contains("cid_RevEmu = 2") && why.contains("their own copy of the game"), "{why}");
+        assert_eq!(salt_in("steamidhashsalt = abcdefghijklmnop\n").as_deref(), Some("abcdefghijklmnop"));
         // turning it off: its line goes, the others stay
         let ini = b"linux addons/reunion/reunion_mm_i386.so\nlinux addons/amxmodx/dlls/amxmodx_mm_i386.so\n";
         assert_eq!(without_plugins_line(ini).unwrap(), b"linux addons/amxmodx/dlls/amxmodx_mm_i386.so\n");

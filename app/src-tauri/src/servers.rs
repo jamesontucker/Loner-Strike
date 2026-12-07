@@ -2267,6 +2267,7 @@ fn remote_setup(entry: Entry, source: Option<PathBuf>, components: Vec<String>, 
             if code != 0 {
                 return Err(crate::i18n::Msg::new("servers.couldntSetUpService", "Couldn't set up the service ({{failed}}).").arg("failed", &failed).en());
             }
+            check_own_copies(&entry)?;
             crate::remote::systemctl(&r, &entry.id, "start")?;
             // shared control on the server itself (helpers don't need this computer on);
             // the server works without it, so a problem here is only noted
@@ -2355,7 +2356,7 @@ pub fn update_files(e: Entry, res: Option<PathBuf>) -> Result<String, String> {
 /// Loner-Strike's server engine on a dedicated server on this computer: our ReHLDS (Valve's
 /// engine with ReHLDS's fixes, and it tells the bots who is talking on voice), ReAPI for
 /// plugins, and Reunion when the server allows players with their own copy of the game
-/// (`own_copies`, reunion.rs; off: its plugins.ini line goes). Everything is downloaded first,
+/// (`own_copies`, reunion.rs; off: see set_reunion). Everything is downloaded first,
 /// so a failed download changes nothing. The Valve files it replaces are kept in .valve-engine
 /// the first time, to go back to.
 /// relocalizebugfix, which earlier versions put in, is taken out of Metamod's list: it was
@@ -2363,6 +2364,10 @@ pub fn update_files(e: Entry, res: Option<PathBuf>) -> Result<String, String> {
 /// bot brain does its job now ('#' in chat drawn as a fullwidth sign; '%' and '#' in names).
 fn install_engine(job: &dyn setup::Progress, dir: &Path, game: &str, own_copies: bool) -> Result<(), String> {
     use setup::foundation::{REAPI, REHLDS};
+    // (someone's own reunion.cfg that isn't safe with the setting: said before anything changes)
+    if own_copies {
+        reunion_cfg_now(&dir.join(game))?;
+    }
     let tmp = setup::TempDir::new()?;
     let get = |p: &setup::foundation::Pinned, sub: &str| -> Result<PathBuf, String> {
         let file = setup::fetch::download(p.url, Some(p.sha256), p.what, job)?;
@@ -2393,7 +2398,7 @@ fn install_engine(job: &dyn setup::Progress, dir: &Path, game: &str, own_copies:
     let reapi = if crate::gamebin::LINUX { "addons/amxmodx/modules/reapi_amxx_i386.so" } else { "addons/amxmodx/modules/reapi_amxx.dll" };
     copy_engine_file(&ra.join(reapi), &gdir.join(reapi))?;
 
-    for w in set_reunion(&gdir, reu.as_deref())? {
+    for w in set_reunion(&gdir, reu.as_deref(), false)? {
         job.note(&w);
     }
     let _ = std::fs::remove_dir_all(gdir.join("addons/relocalizebugfix"));
@@ -2407,12 +2412,55 @@ fn copy_engine_file(from: &Path, to: &Path) -> Result<(), String> {
     std::fs::copy(from, to).map(|_| ()).map_err(|e| crate::i18n::Msg::new("servers.couldntCopyIfServer", "Couldn't copy {{file}} ({{reason}}). If the server is running, stop it and try again.").arg("file", &to.display()).arg("reason", &e).en())
 }
 
-/// Reunion in a game folder on this computer, from its unpacked download `reu` (None: turned
-/// off, its plugins.ini line taken out; its files and reunion.cfg stay, so its salt and the
-/// players' IDs do). Also takes relocalizebugfix out of plugins.ini. What the owner should
-/// know comes back: someone's own reunion.cfg that lets clients without Steam take SteamIDs or
-/// has no salt. A missing plugins.ini is an error (Metamod isn't set up).
-fn set_reunion(gdir: &Path, reu: Option<&Path>) -> Result<Vec<String>, String> {
+/// The reunion.cfg a game folder on this computer has to get (reunion::cfg_to_write; None: the
+/// one there stays), or why the one it would have can't be used with the setting on.
+fn reunion_cfg_now(gdir: &Path) -> Result<Option<String>, String> {
+    let existing = match sys::read_latin1(&gdir.join(crate::reunion::CFG)) {
+        Ok(t) => Some(t),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => None,
+        // (there, but nobody can tell what's in it)
+        Err(e) => return Err(crate::i18n::Msg::new("fastdl.couldntRead", "Couldn't read {{path}} ({{reason}}).").arg("path", &crate::reunion::CFG).arg("reason", &e).en()),
+    };
+    let new = crate::reunion::cfg_to_write(existing.as_deref());
+    crate::reunion::cfg_check(new.as_deref().or(existing.as_deref()).unwrap_or_default())?;
+    Ok(new)
+}
+
+/// Before every start of a server with "Allow players with their own copy of the game" on: its
+/// reunion.cfg checked again (it may have been edited), Loner-Strike's own put back as it should
+/// be. An Err doesn't start it. Nothing at all for a server with the setting off.
+fn check_own_copies(e: &Entry) -> Result<(), String> {
+    if !e.own_copies {
+        return Ok(());
+    }
+    let Some(r) = &e.remote else {
+        let gdir = e.dir.join(&e.game);
+        if let Some(t) = reunion_cfg_now(&gdir)? {
+            sys::write_atomic(&gdir.join(crate::reunion::CFG), t.as_bytes()).map_err(|err| err.to_string())?;
+        }
+        return Ok(());
+    };
+    match remote_reunion_cfg(r, e)? {
+        Some(t) if crate::reunion::cfg_problems(&t).is_empty() => Ok(()),
+        // (ours, edited or gone: the machine's setup step writes it again)
+        t if t.as_deref().is_none_or(|t| t.starts_with(crate::reunion::MARK)) => apply_own_copies(e).map(|_| ()),
+        t => crate::reunion::cfg_check(&t.unwrap_or_default()),
+    }
+}
+
+/// A Linux server's reunion.cfg, as its machine has it
+fn remote_reunion_cfg(r: &crate::remote::RemoteInfo, e: &Entry) -> Result<Option<String>, String> {
+    Ok(crate::remote::read_file_opt(r, &format!("{}/{}/{}", crate::remote::server_dir(&e.id), e.game, crate::reunion::CFG))?.map(|b| crate::rcon::latin1(&b)))
+}
+
+/// Reunion in a game folder on this computer, from its unpacked download `reu` (refused with
+/// someone's own reunion.cfg that isn't safe, with nothing changed), or None: the setting's off.
+/// Off, its plugins.ini line is taken out when the owner just turned it off (`turned_off`) or the
+/// setting was on here before (reunion.cfg is ours); a line the owner added themselves, with
+/// their own reunion.cfg, stays through setup and updates. Its files and reunion.cfg always
+/// stay, so its salt and the players' IDs do. Also takes relocalizebugfix out of plugins.ini.
+/// What the owner should know comes back. A missing plugins.ini is an error (Metamod isn't set up).
+fn set_reunion(gdir: &Path, reu: Option<&Path>, turned_off: bool) -> Result<Vec<String>, String> {
     let linux = crate::gamebin::LINUX;
     let ini = gdir.join("addons/metamod/plugins.ini");
     // as bytes: the file may not be UTF-8, and its other lines must stay as they are
@@ -2424,25 +2472,23 @@ fn set_reunion(gdir: &Path, reu: Option<&Path>) -> Result<Vec<String>, String> {
             None => Ok(vec![missing().into()]),
         };
     };
-    let mut warnings = Vec::new();
     let out = without_relocalizebugfix(&text).unwrap_or_else(|| text.clone());
     let out = match reu {
         Some(reu) => {
+            let cfg = reunion_cfg_now(gdir)?;
             copy_engine_file(&reu.join(crate::reunion::dll(linux)), &gdir.join(crate::reunion::dll(linux)))?;
-            let cfg = gdir.join(crate::reunion::CFG);
-            let existing = std::fs::read_to_string(&cfg).ok();
-            match crate::reunion::cfg_to_write(existing.as_deref()) {
-                Some(t) => sys::write_atomic(&cfg, t.as_bytes()).map_err(|e| e.to_string())?,
-                None => warnings.extend(existing.as_deref().filter(|t| !t.starts_with(crate::reunion::MARK)).map(crate::reunion::cfg_warnings).unwrap_or_default()),
+            if let Some(t) = cfg {
+                sys::write_atomic(&gdir.join(crate::reunion::CFG), t.as_bytes()).map_err(|e| e.to_string())?;
             }
             crate::reunion::with_plugins_line(&out, linux).unwrap_or(out)
         }
-        None => crate::reunion::without_plugins_line(&out).unwrap_or(out),
+        None if turned_off || sys::read_latin1(&gdir.join(crate::reunion::CFG)).is_ok_and(|t| t.starts_with(crate::reunion::MARK)) => crate::reunion::without_plugins_line(&out).unwrap_or(out),
+        None => out,
     };
     if out != text {
         sys::write_atomic(&ini, &out).map_err(|e| e.to_string())?;
     }
-    Ok(warnings)
+    Ok(Vec::new())
 }
 
 /// Setup's progress where nobody watches it (a setting's download)
@@ -2455,12 +2501,13 @@ impl setup::Progress for Unwatched {
 
 /// "Allow players with their own copy of the game" as `e` has it now, put in place: Reunion
 /// downloaded and loaded first, or its plugins.ini line taken out (on this computer, or the
-/// machine's own setup step for a Linux server). From the next start. Returns what the owner
-/// should know about a reunion.cfg of their own.
+/// machine's own setup step for a Linux server). From the next start. Refused, with nothing
+/// changed, when a reunion.cfg of the owner's isn't safe with it on.
 pub(crate) fn apply_own_copies(e: &Entry) -> Result<Vec<String>, String> {
     let gdir = e.dir.join(&e.game);
     let Some(r) = &e.remote else {
         let reu = if e.own_copies {
+            reunion_cfg_now(&gdir)?;
             let p = &setup::foundation::REUNION;
             let file = setup::fetch::download(p.url, Some(p.sha256), p.what, &Unwatched)?;
             let tmp = setup::TempDir::new()?;
@@ -2469,11 +2516,17 @@ pub(crate) fn apply_own_copies(e: &Entry) -> Result<Vec<String>, String> {
         } else {
             None
         };
-        return set_reunion(&gdir, reu.as_ref().map(|t| t.0.as_path()));
+        return set_reunion(&gdir, reu.as_ref().map(|t| t.0.as_path()), !e.own_copies);
     };
+    // (someone's own file: before the machine changes anything)
+    if e.own_copies {
+        if let Some(t) = remote_reunion_cfg(r, e)?.filter(|t| !t.starts_with(crate::reunion::MARK)) {
+            crate::reunion::cfg_check(&t)?;
+        }
+    }
     let sh = crate::remote::setup_stage("reunion").ok_or_else(|| crate::i18n::Msg::new("remote.appsSetupScriptMissing", "The app's setup script is missing a part.").en())?;
     let (mut failed, mut last) = (String::new(), String::new());
-    let code = crate::remote::exec_stream(r, &format!("{} bash -s", crate::remote::setup_env(&e.id, &e.game)), sh.as_bytes(), |l| {
+    let code = crate::remote::exec_stream(r, &format!("REU_OFF={} {} bash -s", if e.own_copies { 0 } else { 1 }, crate::remote::setup_env(&e.id, &e.game)), sh.as_bytes(), |l| {
         if let Some(why) = l.strip_prefix("@@FAIL ") {
             failed = why.to_string();
         } else if !l.starts_with("@@") && !l.trim().is_empty() {
@@ -2483,11 +2536,10 @@ pub(crate) fn apply_own_copies(e: &Entry) -> Result<Vec<String>, String> {
     if code != 0 {
         return Err(if failed.is_empty() { crate::i18n::Msg::new("servers.didntWorkMachine", "It didn't work on the machine ({{last}}).").arg("last", &last).en().into() } else { failed });
     }
-    if !e.own_copies {
-        return Ok(Vec::new());
+    if e.own_copies {
+        crate::reunion::cfg_check(&remote_reunion_cfg(r, e)?.unwrap_or_default())?;
     }
-    let cfg = crate::remote::read_file_opt(r, &format!("{}/{}/{}", crate::remote::server_dir(&e.id), e.game, crate::reunion::CFG))?.map(|b| crate::rcon::latin1(&b)).unwrap_or_default();
-    Ok(if cfg.starts_with(crate::reunion::MARK) { Vec::new() } else { crate::reunion::cfg_warnings(&cfg) })
+    Ok(Vec::new())
 }
 
 /// Metamod's plugins.ini without its relocalizebugfix lines (None when it has none)
@@ -2990,6 +3042,7 @@ pub fn start(id: &str) -> Result<(), String> {
     if !e.ready {
         return Err(crate::i18n::Msg::new("servers.serverIsntFinishedSetting", "This server isn't finished setting up.").en().into());
     }
+    check_own_copies(&e)?;
     // whoever runs Loner-Strike is Owner on their own server (their Steam account here, when
     // the game here goes through Steam; for a game started directly, the ID they claimed in game)
     migrate_local_secrets(&e);
@@ -3831,7 +3884,7 @@ async fn api_change(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option
         })?;
         let now = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
         // Reunion in or out (a download, or the machine's setup step): the setting goes back if
-        // that didn't work. Someone's own reunion.cfg is checked (warnings).
+        // that didn't work (someone's own reunion.cfg that isn't safe refuses it).
         let warnings = if now.own_copies != e.own_copies && now.ready {
             match apply_own_copies(&now) {
                 Ok(w) => w,
@@ -5389,7 +5442,7 @@ mod tests {
 
     /// "Allow players with their own copy of the game": on puts Reunion first in plugins.ini with
     /// our reunion.cfg, off takes only its line out (the salt stays); someone's own reunion.cfg
-    /// is kept and checked; no plugins.ini is an error when turning it on
+    /// that isn't safe refuses it, at a start too, and their own line stays through an update; no plugins.ini is an error when turning it on
     #[test]
     fn reunion_on_and_off_on_this_computer() {
         let root = std::env::temp_dir().join(format!("ls-reunion-{}", std::process::id()));
@@ -5399,23 +5452,51 @@ mod tests {
         std::fs::create_dir_all(reu.join("addons/reunion")).unwrap();
         std::fs::write(reu.join(crate::reunion::dll(linux)), b"lib").unwrap();
         std::fs::create_dir_all(&g).unwrap();
-        assert!(set_reunion(&g, Some(&reu)).is_err(), "no Metamod: said, nothing done");
-        assert_eq!(set_reunion(&g, None).unwrap().len(), 1);
+        assert!(set_reunion(&g, Some(&reu), false).is_err(), "no Metamod: said, nothing done");
+        assert_eq!(set_reunion(&g, None, true).unwrap().len(), 1);
         std::fs::create_dir_all(g.join("addons/metamod")).unwrap();
         let ini = g.join("addons/metamod/plugins.ini");
         std::fs::write(&ini, "linux addons/amxmodx/dlls/amxmodx_mm_i386.so\n").unwrap();
-        assert!(set_reunion(&g, Some(&reu)).unwrap().is_empty());
+        assert!(set_reunion(&g, Some(&reu), false).unwrap().is_empty());
         assert!(std::fs::read_to_string(&ini).unwrap().starts_with(&crate::reunion::plugins_line(linux)));
         assert!(g.join(crate::reunion::dll(linux)).is_file());
         let salt = crate::reunion::salt_in(&std::fs::read_to_string(g.join("reunion.cfg")).unwrap()).unwrap();
-        assert!(set_reunion(&g, None).unwrap().is_empty());
+        assert!(set_reunion(&g, None, true).unwrap().is_empty());
         assert_eq!(std::fs::read_to_string(&ini).unwrap(), "linux addons/amxmodx/dlls/amxmodx_mm_i386.so\n");
         assert_eq!(crate::reunion::salt_in(&std::fs::read_to_string(g.join("reunion.cfg")).unwrap()), Some(salt), "kept for next time");
-        // the owner's own reunion.cfg: kept, and what's unsafe in it said
-        std::fs::write(g.join("reunion.cfg"), "cid_RevEmu = 1\nSteamIdHashSalt = 0\n").unwrap();
-        let w = set_reunion(&g, Some(&reu)).unwrap();
-        assert_eq!(w.len(), 2, "{w:?}");
-        assert_eq!(std::fs::read_to_string(g.join("reunion.cfg")).unwrap(), "cid_RevEmu = 1\nSteamIdHashSalt = 0\n");
+        let ours = std::fs::read_to_string(g.join("reunion.cfg")).unwrap();
+        // the setting on before (ours is there) and off now: an update takes a line left over out
+        std::fs::write(&ini, format!("{}\n", crate::reunion::plugins_line(linux))).unwrap();
+        set_reunion(&g, None, false).unwrap();
+        assert!(!std::fs::read_to_string(&ini).unwrap().contains("reunion_mm"));
+        // a start puts ours back as it should be; with the setting off it's never looked at
+        let mut e: Entry = serde_json::from_str(&json!({"id": "x", "name": "x", "game": "cstrike", "port": 27016, "dir": root, "kind": "windows", "bottle": null}).to_string()).unwrap();
+        let edited = ours.replace("cid_RevEmu = 2", "cid_RevEmu = 1");
+        std::fs::write(g.join("reunion.cfg"), &edited).unwrap();
+        check_own_copies(&e).unwrap();
+        assert_eq!(std::fs::read_to_string(g.join("reunion.cfg")).unwrap(), edited);
+        e.own_copies = true;
+        check_own_copies(&e).unwrap();
+        assert_eq!(std::fs::read_to_string(g.join("reunion.cfg")).unwrap(), ours);
+        // the owner's own unsafe reunion.cfg: refused with nothing changed, at a start too
+        let theirs = "cid_RevEmu = 1\nSteamIdHashSalt = 0\n";
+        std::fs::write(g.join("reunion.cfg"), theirs).unwrap();
+        let before = std::fs::read(&ini).unwrap();
+        let why = set_reunion(&g, Some(&reu), false).unwrap_err();
+        assert!(why.contains("cid_RevEmu = 2") && why.contains("SteamIdHashSalt"), "{why}");
+        assert_eq!(std::fs::read(&ini).unwrap(), before);
+        assert!(check_own_copies(&e).is_err());
+        assert_eq!(std::fs::read_to_string(g.join("reunion.cfg")).unwrap(), theirs);
+        // with the setting off, their own line and file stay through an update, and it starts
+        e.own_copies = false;
+        let own = format!("{}\nlinux addons/amxmodx/dlls/amxmodx_mm_i386.so\n", crate::reunion::plugins_line(linux));
+        std::fs::write(&ini, &own).unwrap();
+        set_reunion(&g, None, false).unwrap();
+        assert_eq!(std::fs::read_to_string(&ini).unwrap(), own);
+        check_own_copies(&e).unwrap();
+        // turning the setting off by hand takes it out
+        set_reunion(&g, None, true).unwrap();
+        assert!(!std::fs::read_to_string(&ini).unwrap().contains("reunion_mm"));
         let _ = std::fs::remove_dir_all(&root);
     }
 

@@ -906,7 +906,7 @@ rm -rf "$TMP"
 
 step reunion
 # Reunion ("Allow players with their own copy of the game", per server: REU_ON, the app's
-# reunion.rs): VALVE_ IDs for clients without Steam, first in Metamod's list. Off: its line
+# reunion.rs): VALVE_ IDs for clients without Steam, first in Metamod's list. Off: our line
 # goes (its files and reunion.cfg stay: the same salt, the same IDs when it's on again)
 cd "$SRV/$G"
 PI=addons/metamod/plugins.ini
@@ -929,7 +929,9 @@ if [ "${REU_ON:-0}" = 1 ]; then
     sed -i '1i linux addons/reunion/reunion_mm_i386.so' "$PI"
   fi
   rm -rf "$TMP"
-else
+elif [ "${REU_OFF:-0}" = 1 ] || { [ -f reunion.cfg ] && head -n1 reunion.cfg | grep -qF "$REU_MARK"; }; then
+  # just turned off (REU_OFF), or on here before (reunion.cfg is ours). A line the owner added
+  # themselves, with their own reunion.cfg, stays
   sed -i '/reunion_mm/Id' "$PI"
 fi
 step ready
@@ -1894,7 +1896,7 @@ mod tests {
         assert!(setup_stage("nonsense").is_none());
         // Reunion: its own step (the setting runs it alone), off unless the server allows it
         let reu = setup_stage("reunion").unwrap();
-        assert!(reu.contains("fetch() {") && reu.contains("REU_ON") && reu.contains("sed -i '/reunion_mm/Id'") && reu.contains("plugins.ini is missing"));
+        assert!(reu.contains("fetch() {") && reu.contains("REU_ON") && reu.contains("sed -i '/reunion_mm/Id'") && reu.contains("elif [ \"${REU_OFF:-0}\" = 1 ] || { [ -f reunion.cfg ] && head -n1 reunion.cfg | grep -qF \"$REU_MARK\"; }; then") && reu.contains("plugins.ini is missing"));
         assert!(!setup_stage("foundation").unwrap().contains("reunion_mm_i386.so"));
         assert!(setup_env("not-a-server", "cstrike").contains("REU_ON=0"));
         for sh in [security_check_sh("friday"), SSH_KEYS_ONLY_SH.to_string()] {
