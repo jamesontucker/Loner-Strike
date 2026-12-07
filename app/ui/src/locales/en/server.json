@@ -2135,6 +2135,7 @@
       "couldntRemoveTheHintsFile": "Couldn't remove the hints file ({{reason}}).",
       "couldntSaveTheHints": "Couldn't save the hints ({{reason}}).",
       "mapHints": "A map can have up to {{max}} hints.",
+      "notSavedOver": "The map's hints file couldn't be read, so nothing was saved over it ({{reason}}).",
       "savedHints_one": "Saved {{count}} hint for {{name}}.",
       "savedHints_other": "Saved {{count}} hints for {{name}}.",
       "thatHintsFileHasNo": "That hints file has no version.",

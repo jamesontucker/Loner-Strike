@@ -4,7 +4,7 @@
 
 import { useRef, useState } from "react";
 import { BusyButton, Info, Sheet, useConfirm, useToast } from "../../../ui";
-import { importWaypoints, isDirty, kindInfo, KINDS, PLOT_SIZE, useHints, type Hint, type Imported } from "./hints";
+import { canEdit, importWaypoints, isDirty, kindInfo, KINDS, PLOT_SIZE, useHints, type Hint, type Imported } from "./hints";
 import "./hints.css";
 import { tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
@@ -55,7 +55,16 @@ export function HintsPanel({ map, where }: { map: string; where: "navfix" | "edi
         {tx("mapHints")} <Info text={LIKE_WAYPOINTS()} />
       </h3>
       <p className="small-note">{tx("likeWaypointsTopNav")}</p>
-      {s.error && <p className="small-note hints-error">{s.error}</p>}
+      {s.error && (
+        <div className="hints-row" role="alert">
+          <p className="small-note hints-error">{s.error}</p>
+          {s.failed && (
+            <button type="button" className="btn small" onClick={() => void s.load(map, true)}>
+              {tr("common:retry")}
+            </button>
+          )}
+        </div>
+      )}
       <div className="hints-kinds" role="group" aria-label={tx("hintPlace")}>
         {KINDS().map((k) => (
           <button key={k.kind} type="button" aria-pressed={s.kind === k.kind} title={k.help} onClick={() => s.set({ kind: k.kind, route: [], armed: null })}>
@@ -86,7 +95,7 @@ export function HintsPanel({ map, where }: { map: string; where: "navfix" | "edi
         )) : <span className="small-note">{tx("noHintsMapYet")}</span>}
       </div>
       <div className="hints-row">
-        <BusyButton busy={importing} label={tx("importWaypoints")} busyLabel={tx("reading")} className="btn small" title={tx("yapbGraphPodbotSypb")} onClick={() => fileBox.current?.click()} disabled={!!s.busy} />
+        <BusyButton busy={importing} label={tx("importWaypoints")} busyLabel={tx("reading")} className="btn small" title={tx("yapbGraphPodbotSypb")} onClick={() => fileBox.current?.click()} disabled={!canEdit(s)} />
         <input ref={fileBox} type="file" hidden accept=".graph,.pwf,.ewp,.wpt" aria-label={tx("waypointFile")} onChange={(e) => void pick(e.target.files?.[0]).then(() => (e.target.value = ""))} />
         <button type="button" className="btn small" disabled={!s.past.length || !!s.busy} onClick={s.undo} title={tx("undoLastHintChange")}>
           {tx("undo")}
@@ -95,7 +104,7 @@ export function HintsPanel({ map, where }: { map: string; where: "navfix" | "edi
           {tx("redo")}
         </button>
         <span className="push" />
-        <BusyButton busy={s.busy === tx("saving")} label={tx("saveHints")} busyLabel={tx("saving")} className="btn small primary" disabled={!dirty || !!s.busy} onClick={() => void save()} title={s.file ?? undefined} />
+        <BusyButton busy={s.busy === tx("saving")} label={tx("saveHints")} busyLabel={tx("saving")} className="btn small primary" disabled={!dirty || !canEdit(s)} onClick={() => void save()} title={s.file ?? undefined} />
       </div>
       {s.file && <p className="small-note muted hints-file">{dirty ? `${tx("notSavedYet")} · ` : ""}{s.file}</p>}
       {got && <ImportSheet got={got} have={s.hints.length} onKeep={(r) => void keep(r)} onClose={() => setGot(null)} />}
