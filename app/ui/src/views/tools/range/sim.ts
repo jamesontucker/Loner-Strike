@@ -178,7 +178,7 @@ export class RangeSim {
       this.actor("target", [dist, 0, 0], 180, "theirs");
       const friendly = this.anyBehavior((b) => b.kind === "aura" && !b.flag && b.a > 0);
       if (this.anyBehavior((b) => ["heal", "lifesteal", "armor"].includes(b.kind)) || friendly) a.hp = Math.round(cls.health * 0.4);
-      if (friendly) this.actor("extra", [60, -60, 0], 0, "mine", 40);
+      if (friendly) this.actor("extra", this.setup.alone ? [20, 75, 0] : [60, -60, 0], 0, "mine", 40);
       return;
     }
     if (!w) return;

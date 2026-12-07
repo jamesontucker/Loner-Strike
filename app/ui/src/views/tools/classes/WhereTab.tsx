@@ -13,7 +13,7 @@ const tx = (k: string, v?: Vars) => tr(k, v, "classes");
 export type ModeRow = ModeClasses & { name: string };
 const words = (v: string) => v.split(/[\s,]+/).filter(Boolean);
 
-export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, loadsNext, onServers, onAdd, onRemove, onMode }: TabProps & {
+export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, loadsNext, onServers, onSave, onAdd, onRemove, onEveryone, onMode }: TabProps & {
   /** this game's modes; none yet: still read */
   modes: ModeRow[] | null;
   /** a mode's list is being saved */
@@ -22,8 +22,11 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
   /** the running game doesn't have it yet */
   loadsNext: boolean;
   onServers?: () => void;
+  onSave: () => void;
   onAdd: (id: string) => void;
   onRemove: (id: string) => void;
+  /** a mode's own list narrows it to a team: not any more */
+  onEveryone: (id: string) => void;
   /** a mode's whole list and settings (none: pick one there) */
   onMode: (id?: string) => void;
 }) {
@@ -33,27 +36,40 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
   const works = on.filter((m) => !only.length || only.includes(m.id));
   const off = (modes ?? []).filter((m) => !works.includes(m));
   const seg = (k: "team" | "side" | "role", list: string[]) => <Segmented label={tx(`key.${k}`)} values={list.join(" ")} labels={list.map((x) => tx(`${k}.${x}`)).join("|")} current={c[k]} onPick={(v) => set(k, v)} />;
+  /** the team that really can: the class's own and the mode's, both */
+  const teamIn = (m: ModeRow) => {
+    const team = inIt(m)?.team ?? "any";
+    return team === "any" ? c.team : c.team === "any" || c.team === team ? team : "none";
+  };
   /** what a mode's own list says about it */
   const how = (m: ModeRow) => {
     const team = inIt(m)?.team ?? "any";
-    const clash = team !== "any" && c.team !== "any" && team !== c.team;
-    const bits = [only.length && !only.includes(m.id) ? tx("where.keptOut") : "", clash ? tx("where.clash") : team !== "any" ? tx(`where.only.${team}`) : "", tx(`where.how.${m.pick}`)].filter(Boolean);
-    return { text: bits.join(" "), bad: clash || (only.length > 0 && !only.includes(m.id)) };
+    const out = only.length > 0 && !only.includes(m.id);
+    // (the mode narrows it further than the class does)
+    const narrow = team !== "any" && team !== c.team;
+    return { text: [out ? tx("where.keptOut") : "", narrow ? tx(`where.only.${team}`) : "", tx(`where.how.${m.pick}`)].filter(Boolean).join(" "), bad: out || narrow, narrow };
   };
-  const who = tx(`who.${c.team}`);
-  const line = !modes ? "" : !works.length ? tx("where.nobody") : tx("where.somebody", { who, modes: works.map((m) => m.name).join(", ") });
+  // who can, where: one sentence for each group of modes that's alike
+  const groups = new Map<string, string[]>();
+  for (const m of works) {
+    const k = teamIn(m) === "none" ? "none" : `${m.pick === "menu" ? "pick" : "get"}.${teamIn(m)}`;
+    groups.set(k, [...(groups.get(k) ?? []), m.name]);
+  }
+  const line = !works.length ? tx("where.nobody") : [...groups].map(([k, names]) => tx(`where.line.${k}`, { modes: names.join(", ") })).join(" ");
   const limits2 = [only.length ? tx("key.modes") : "", c.limit > 0 ? tx("key.limit") : "", c.side !== "any" ? tx(`side.${c.side}`) : "", c.role !== "any" ? tx(`role.${c.role}`) : ""].filter(Boolean).join(", ");
-  // what could keep someone from picking it, each with what it is for this class
-  const checks: [boolean, string][] = [
-    [works.length > 0, works.length ? tx("check.mode", { modes: works.map((m) => m.name).join(", ") }) : tx("check.noMode")],
-    [!unsaved, unsaved ? tx("check.unsaved") : tx("check.saved")],
-    [c.team === "any", tx(`check.team.${c.team}`)],
-    ...(c.limit > 0 ? ([[false, tx("check.limit", { count: c.limit })]] as [boolean, string][]) : []),
-    ...(c.side !== "any" ? ([[false, tx(`check.side.${c.side}`)]] as [boolean, string][]) : []),
-    ...(c.role !== "any" ? ([[false, tx(`check.role.${c.role}`)]] as [boolean, string][]) : []),
-    ...works.filter((m) => m.pick !== "menu").map((m): [boolean, string] => [false, `${m.name}: ${tx(`where.how.${m.pick}`)}`]),
-    ...works.filter((m) => (inIt(m)?.team ?? "any") !== "any").map((m): [boolean, string] => [false, `${m.name}: ${tx(`where.only.${inIt(m)!.team}`)}`]),
-    ...(loadsNext ? ([[false, tx("check.map")]] as [boolean, string][]) : []),
+  // what could keep someone from picking it, each with what it is for this class and the way out
+  type Check = { ok: boolean; text: string; fix?: string; run?: () => void };
+  const fixable = (k: string, run: () => void) => (readOnly ? {} : { fix: tx(`check.fix.${k}`), run });
+  const checks: Check[] = [
+    works.length ? { ok: true, text: tx("check.mode", { modes: works.map((m) => m.name).join(", ") }) } : { ok: false, text: tx("check.noMode") },
+    unsaved ? { ok: false, text: tx("check.unsaved"), fix: tx("save"), run: onSave } : { ok: true, text: tx("check.saved") },
+    { ok: c.team === "any", text: tx(`check.team.${c.team}`), ...(c.team !== "any" ? fixable("everyone", () => set("team", "any")) : {}) },
+    ...works.filter((m) => how(m).narrow).map((m): Check => ({ ok: false, text: tx("check.modeTeam", { mode: m.name, who: tx(`team.${inIt(m)!.team}`) }), fix: tx("check.fix.everyone"), run: () => onEveryone(m.id) })),
+    ...works.filter((m) => m.pick !== "menu").map((m): Check => ({ ok: false, text: `${m.name}: ${tx(`where.how.${m.pick}`)}`, fix: tx("where.change"), run: () => onMode(m.id) })),
+    ...(c.limit > 0 ? [{ ok: false, text: tx("check.limit", { count: c.limit }), ...fixable("limit", () => set("limit", 0)) }] : []),
+    ...(c.side !== "any" ? [{ ok: false, text: tx(`check.side.${c.side}`), ...fixable("both", () => set("side", "any")) }] : []),
+    ...(c.role !== "any" ? [{ ok: false, text: tx(`check.role.${c.role}`), ...fixable("both", () => set("role", "any")) }] : []),
+    ...(loadsNext ? [{ ok: false, text: tx("check.map") }] : []),
   ];
   return (
     <>
@@ -77,8 +93,13 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
                         <strong>{m.name}</strong>
                         <small className={h.bad ? "cs-warning" : undefined}>{h.text}</small>
                       </span>
+                      {h.narrow && (
+                        <button type="button" className="btn small" disabled={busy} onClick={() => onEveryone(m.id)}>
+                          {tx("check.fix.everyone")}
+                        </button>
+                      )}
                       <button type="button" className="btn small" disabled={busy} aria-label={tx("where.settingsOf", { mode: m.name })} onClick={() => onMode(m.id)}>
-                        {tx("where.settings")}
+                        {tx("where.change")}
                       </button>
                       <button type="button" className="cl-x" disabled={busy} aria-label={tx("where.takeOut", { mode: m.name })} title={tx("where.takeOut", { mode: m.name })} onClick={() => onRemove(m.id)}>
                         ×
@@ -99,9 +120,14 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
       </fieldset>
       <More label={tx("check.title")}>
         <ul className="cl-checks">
-          {checks.map(([ok, text], i) => (
-            <li key={i} className={ok ? "ok" : "no"}>
-              <span aria-hidden="true">{ok ? "✓" : "!"}</span> {text}
+          {checks.map((k, i) => (
+            <li key={i} className={k.ok ? "ok" : "no"}>
+              <span aria-hidden="true">{k.ok ? "✓" : "!"}</span> {k.text}{" "}
+              {k.fix && (
+                <button type="button" className="btn small" disabled={busy} onClick={k.run}>
+                  {k.fix}
+                </button>
+              )}
             </li>
           ))}
           <li>

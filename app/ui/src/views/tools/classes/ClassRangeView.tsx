@@ -1,7 +1,7 @@
 // The 3D view of the class (its own chunk, with three.js): the test range's picture, what happened
 // said in it, and the few buttons that go with what's on show.
 
-import { forwardRef, useImperativeHandle, useRef, useState } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { RangeView, type Handle, type Note, type Paths } from "../range/RangeView";
 import type { Act, Setup } from "../range/sim";
 import { tr, type Vars } from "../../../i18n";
@@ -13,6 +13,11 @@ export default forwardRef<{ act: (a: Act) => void }, { setup: Setup; paths: Path
   const [slow, setSlow] = useState(false);
   const [notes, setNotes] = useState<Note[]>([]);
   const [played, setPlayed] = useState(false);
+  // (another tab: what was played there is over)
+  useEffect(() => {
+    setPlayed(false);
+    setSlow(false);
+  }, [moves]);
   const act = (a: Act) => {
     setPlayed(true);
     view.current?.act(a);

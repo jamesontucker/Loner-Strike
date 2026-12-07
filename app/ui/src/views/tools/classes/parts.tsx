@@ -90,7 +90,7 @@ export function More({ label, hint, open: force = false, children }: { label?: s
         <svg className="cl-chev" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M8 5l8 7-8 7z" fill="currentColor" />
         </svg>
-        {label ?? tx("more")}
+        <strong>{label ?? tx("more")}</strong>
         {hint && !open && <span>{hint}</span>}
       </summary>
       {open && <div className="cl-more-in">{children}</div>}

@@ -9,62 +9,105 @@ async function open(page: Page, studio: string, o: Parameters<typeof fakeStudios
   const sent = await fakeStudios(page, o);
   await fakeModels(page);
   await page.goto(`/tools-dev.html?open=${studio}`);
-  await expect(page.getByRole("button", { name: /^New (class|weapon)…/ })).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator(studio === "classes" ? ".cl-first, .cl-tabs" : ".cs-new").first()).toBeVisible({ timeout: 30_000 });
   return sent;
 }
-const steps = (page: Page) => page.getByRole("list", { name: "Getting it into the game" }).getByRole("listitem");
+const tab = (page: Page, name: string) => page.getByRole("tab", { name }).click();
 
-test("a first class from an empty studio: start, save, turn it on in a mode of your own", async ({ page }) => {
+test("a first class from an empty studio: name it, put it in a mode of your own, play it", async ({ page }) => {
   const sent = await open(page, "classes", { classes: classStatus({ classes: [], installed: [] }) });
-  await expect(page.getByText("Make your first class")).toBeVisible();
-  await page.locator('.sk-start [data-starter="scout"]').click();
-  await page.getByRole("alertdialog").getByRole("textbox").fill("Speedy Pete");
-  await page.getByRole("alertdialog").getByRole("button", { name: "Make" }).click();
-  await expect(page.getByRole("option", { name: /Speedy Pete.*speedy_pete/ })).toBeVisible();
-  await expect(steps(page).nth(0)).toHaveAttribute("data-done", "false");
-  await expect(steps(page).nth(1)).toContainText("players can't pick it yet");
-  await expect(page.getByRole("combobox", { name: "Turn it on in…" })).toBeDisabled();
-  await steps(page).nth(0).getByRole("button", { name: "Save now" }).click();
-  await expect(steps(page).nth(0)).toHaveAttribute("data-done", "true");
-  expect((sent.classes[0].classes as { name: string; display: string }[])[0]).toMatchObject({ name: "speedy_pete", display: "Speedy Pete" });
+  await expect(page.getByText("A class is a kind of player")).toBeVisible();
+  await page.locator('[data-starter="scout"]').click();
+  await page.keyboard.type("Speedy Pete");
+  await expect(page.getByText("Not in any mode yet")).toBeVisible();
   // a mode made in Game Mode Studio: its graph gets the list too (building it writes the list again)
   const graph = { schema: "loner-strike/graph", version: 4, mode: { id: "mymode", name: "My mode", description: "" }, variables: [], comments: [], nodes: [], edges: [] };
   let saved: { graph: Record<string, unknown> } | null = null;
   await page.route("**/api/tools/studio/graphs", (r) => r.fulfill({ json: { graphs: [{ id: "mymode", name: "My mode", modified: 0, installed: true }] } }));
   await page.route("**/api/tools/studio/graph/mymode", (r) => (r.request().method() === "POST" ? ((saved = r.request().postDataJSON()), r.fulfill({ json: { ok: true } })) : r.fulfill({ json: { graph } })));
-  await page.getByRole("combobox", { name: "Turn it on in…" }).selectOption("mymode");
-  await expect(steps(page).nth(1)).toHaveAttribute("data-done", "true");
-  await expect(steps(page).nth(1)).toContainText("My mode");
+  // (it isn't saved yet: adding a mode saves it first)
+  await tab(page, "Where");
+  await page.getByRole("button", { name: "+ Add a mode" }).click();
+  await page.getByRole("menuitem", { name: "My mode" }).click();
+  await expect(page.getByText("Everyone can pick it in My mode.")).toBeVisible();
+  expect((sent.classes[0].classes as { name: string; display: string }[])[0]).toMatchObject({ name: "speedy_pete", display: "Speedy Pete" });
   expect(sent.classModes[0]).toMatchObject({ mode: "mymode", pick: "menu", classes: [{ class: "speedy_pete", team: "any" }] });
-  expect(saved!.graph).toMatchObject({ mode: { id: "mymode" }, classes: { classes: [{ class: "speedy_pete", team: "any" }] } });
+  await expect.poll(() => saved?.graph).toMatchObject({ mode: { id: "mymode" }, classes: { classes: [{ class: "speedy_pete", team: "any" }] } });
+  // Play it: in the mode it's on in
+  const launched: unknown[] = [];
+  await page.route("**/api/app/launch", (r) => (launched.push(r.request().postDataJSON()), r.fulfill({ json: { ok: true } })));
+  await page.getByRole("button", { name: "Play it" }).click();
+  await expect(page.getByRole("dialog").getByRole("combobox", { name: "Game mode" })).toHaveValue("mymode");
+  await page.getByRole("button", { name: "Start the game" }).click();
+  await expect.poll(() => launched).toEqual([{ mode: "mymode", lang: "en" }]);
 });
 
-test("a class is for any mode: zombie and Jailbreak settings are folded away, unless they're set", async ({ page }) => {
+test("Play it saves, turns it on in the mode picked and starts the game, all in one", async ({ page }) => {
+  const sent = await open(page, "classes", { classes: classStatus({ classes: [], installed: [] }) });
+  await page.locator('[data-starter="scout"]').click();
+  const launched: unknown[] = [];
+  await page.route("**/api/app/launch", (r) => (launched.push(r.request().postDataJSON()), r.fulfill({ json: { ok: true } })));
+  await page.getByRole("button", { name: "Play it" }).click();
+  await page.getByRole("button", { name: "Start the game" }).click();
+  await expect.poll(() => launched).toEqual([{ mode: "classic", lang: "en" }]);
+  expect(sent.classes).toHaveLength(1);
+  expect(sent.classModes[0]).toMatchObject({ mode: "classic", classes: [{ class: "my_scout", team: "any" }] });
+});
+
+test("Play it: the running game's class at once, or a restart once it's been changed", async ({ page }) => {
+  await open(page, "classes", { classes: classStatus({ classes: [cls("plain", { display: "Plain" })] }), live: { running: true, plugin: true, classes: ["plain"] } });
+  const tried: unknown[] = [], launched: unknown[] = [];
+  await page.route("**/api/tools/classes/try", (r) => (tried.push(r.request().postDataJSON()), r.fulfill({ json: { ok: true } })));
+  await page.route("**/api/app/launch", (r) => (launched.push(r.request().postDataJSON()), r.fulfill({ json: { ok: true } })));
+  await page.getByRole("button", { name: "Play it" }).click();
+  await expect(page.getByText("You're Plain now.")).toBeVisible();
+  expect(tried).toEqual([{ name: "plain" }]);
+  await tab(page, "Stats");
+  await page.getByRole("button", { name: "Tough" }).click();
+  await page.getByRole("button", { name: "Play it" }).click();
+  await page.getByRole("button", { name: "Restart the game" }).click();
+  await expect.poll(() => launched).toEqual([{ mode: "classic", lang: "en", restart: true }]);
+});
+
+test("a class is for any mode: zombie and Jailbreak settings are folded away", async ({ page }) => {
   await open(page, "classes", { classes: classStatus({ classes: [cls("plain", { display: "Plain" }), cls("guard", { display: "Guard", role: "guard" })] }) });
-  await page.getByRole("option", { name: /Plain/ }).click();
-  const part = page.locator('[data-section="cl-modes"]');
-  await expect(part).not.toHaveAttribute("open", "");
-  await expect(page.getByRole("group", { name: "Jailbreak" })).toBeHidden();
-  await expect(page.locator('[data-section="cl-identity"]')).not.toContainText(/Zombie|Jailbreak/);
-  await expect(page.getByText(/Classes work in any mode, including ones you make in Game Mode Studio/)).toBeVisible();
-  await page.getByRole("option", { name: /Guard/ }).click();
-  await expect(part).toHaveAttribute("open", "");
-  await expect(part.locator("summary")).toContainText("Guards");
+  for (const t of ["Look", "Stats", "Weapons", "Abilities"]) {
+    await tab(page, t);
+    await expect(page.getByRole("tabpanel")).not.toContainText(/Zombie|Jailbreak/i);
+  }
+  await tab(page, "Where");
+  await expect(page.getByRole("group", { name: "In Jailbreak" })).toHaveCount(0);
+  const guard = page.getByRole("option", { name: /Guard/ });
+  if (!(await guard.isVisible())) await page.locator(".cl-switch").click();
+  await guard.click();
+  await expect(page.locator(".cl-more > summary").last()).toContainText("Guards");
 });
 
 test("a tank for CTs with a double jump: one click each", async ({ page }) => {
   const sent = await open(page, "classes", { classes: classStatus({ classes: [cls("plain", { display: "Plain" })] }) });
+  await tab(page, "Stats");
   await page.getByRole("button", { name: "Tough" }).click();
+  await tab(page, "Where");
   await page.getByRole("group", { name: "Who can pick it" }).getByRole("button", { name: "CTs" }).click();
-  await page.locator('[data-section="cl-ability1"] [data-preset="double_jump"]').click();
-  await page.locator('[data-section="cl-ability2"] [data-preset="dash"]').click();
-  // (a third slot shows, and no more)
-  await expect(page.locator('[data-section="cl-ability3"]')).toBeVisible();
+  await tab(page, "Abilities");
+  for (const [n, p] of [[1, "double_jump"], [2, "dash"]]) {
+    await page.locator(`[data-slot="${n}"]`).click();
+    await page.locator(`[data-preset="${p}"]`).click();
+  }
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect.poll(() => sent.classes.length).toBe(1);
   const c = (sent.classes[0].classes as Record<string, unknown>[])[0];
   expect(c).toMatchObject({ health: 200, armor: 100, helmet: 1, team: "ct", side: "any", role: "any" });
   expect(c.abilities).toMatchObject([{ behaviors: "double_jump jumps=1 up=300", key: "jump_air" }, { behaviors: "dash force=700 up=120", key: "flashlight" }, { behaviors: "" }]);
+});
+
+test("someone can't pick it: the reasons, in a line and one by one", async ({ page }) => {
+  await open(page, "classes", { classes: classStatus({ classes: [cls("tank", { display: "Tank", team: "ct", limit: 2 })] }), live: { running: true, plugin: true, classes: [] } });
+  await tab(page, "Where");
+  await expect(page.getByText("CTs can pick it in Deathmatch.")).toBeVisible();
+  await page.getByText("Someone can't pick it?").click();
+  const list = page.locator(".cl-checks");
+  for (const t of ["It's on in Deathmatch.", "It's saved.", "Only CTs can pick it.", "Only 2 players on each team can have it.", "Your running game gets it with the next map.", "say /class"]) await expect(list).toContainText(t);
 });
 
 test("a first gun from one of the game's", async ({ page }) => {

@@ -105,6 +105,39 @@ export function ModeSheet({ game, start, draft, onClose }: { game: string; /** t
             ))}
           </select>
         </label>
+        {offered.length > 0 && (
+        <div className="cs-fields">
+          <div className="cs-field">
+            <div className="cs-label">
+              <span className="cs-label-name">{tx("modes.pick")}</span>
+              <span className="cs-label-note">{tx(`modes.pickNote.${d.pick}`)}</span>
+            </div>
+            <div className="cs-ctl">
+              <Segmented label={tx("modes.pick")} values={data.picks.join(" ")} labels={data.picks.map((x) => tx(`modes.pickWord.${x}`)).join("|")} current={d.pick} onPick={(v) => setD({ ...d, pick: v })} />
+            </div>
+          </div>
+          <div className="cs-field">
+            <div className="cs-label">
+              <span className="cs-label-name">{tx("modes.when")}</span>
+              <span className="cs-label-note">{tx(`modes.whenNote.${d.when}`)}</span>
+            </div>
+            <div className="cs-ctl">
+              <Segmented label={tx("modes.when")} values={data.whens.join(" ")} labels={data.whens.map((x) => tx(`modes.whenWord.${x}`)).join("|")} current={d.when} onPick={(v) => setD({ ...d, when: v })} />
+            </div>
+          </div>
+          {d.pick === "menu" && (
+            <div className="cs-field">
+              <div className="cs-label">
+                <span className="cs-label-name">{tx("modes.change")}</span>
+                <span className="cs-label-note">{tx(`modes.changeNote.${d.change}`)}</span>
+              </div>
+              <div className="cs-ctl">
+                <Segmented label={tx("modes.change")} values={data.changes.join(" ")} labels={data.changes.map((x) => tx(`modes.changeWord.${x}`)).join("|")} current={d.change} onPick={(v) => setD({ ...d, change: v })} />
+              </div>
+            </div>
+          )}
+        </div>
+        )}
         {data.classes.length === 0 ? (
           <p className="muted">{tx("modes.noClasses")}</p>
         ) : (
@@ -143,37 +176,6 @@ export function ModeSheet({ game, start, draft, onClose }: { game: string; /** t
               </tbody>
             </table>
           </div>
-        )}
-        {offered.length > 0 && (
-        <div className="cs-fields">
-          <div className="cs-field">
-            <div className="cs-label">
-              <span className="cs-label-name">{tx("modes.pick")}</span>
-              <span className="cs-label-note">{tx(`modes.pickNote.${d.pick}`)}</span>
-            </div>
-            <div className="cs-ctl">
-              <Segmented label={tx("modes.pick")} values={data.picks.join(" ")} labels={data.picks.map((x) => tx(`modes.pickWord.${x}`)).join("|")} current={d.pick} onPick={(v) => setD({ ...d, pick: v })} />
-            </div>
-          </div>
-          <div className="cs-field">
-            <div className="cs-label">
-              <span className="cs-label-name">{tx("modes.when")}</span>
-              <span className="cs-label-note">{tx(`modes.whenNote.${d.when}`)}</span>
-            </div>
-            <div className="cs-ctl">
-              <Segmented label={tx("modes.when")} values={data.whens.join(" ")} labels={data.whens.map((x) => tx(`modes.whenWord.${x}`)).join("|")} current={d.when} onPick={(v) => setD({ ...d, when: v })} />
-            </div>
-          </div>
-          <div className="cs-field">
-            <div className="cs-label">
-              <span className="cs-label-name">{tx("modes.change")}</span>
-              <span className="cs-label-note">{tx(`modes.changeNote.${d.change}`)}</span>
-            </div>
-            <div className="cs-ctl">
-              <Segmented label={tx("modes.change")} values={data.changes.join(" ")} labels={data.changes.map((x) => tx(`modes.changeWord.${x}`)).join("|")} current={d.change} onPick={(v) => setD({ ...d, change: v })} />
-            </div>
-          </div>
-        </div>
         )}
         <div className="row cl-mode-foot">
           <BusyButton className="btn primary" busy={working === tx("busy.saving")} disabled={!!working || !dirty} label={tx("save")} busyLabel={tx("busy.saving")} onClick={() => void save()} />

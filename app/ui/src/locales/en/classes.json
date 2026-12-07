@@ -227,9 +227,9 @@
       "menu": "A menu opens (say /class reopens it).",
       "team": "The first class listed for the player's team.",
       "random": "One of the offered classes at random.",
-      "forced": "Game Mode Studio's Set Class decides."
+      "forced": "For modes made in Game Mode Studio: Set Class decides."
     },
-    "when": "When",
+    "when": "How often",
     "whenWord": {
       "spawn": "Each spawn",
       "round": "Each round"
@@ -238,7 +238,7 @@
       "spawn": "Each spawn can change it.",
       "round": "Once a round, at round start."
     },
-    "change": "A new pick applies",
+    "change": "A new pick counts",
     "changeWord": {
       "next": "Next spawn",
       "now": "At once"
@@ -256,7 +256,7 @@
     "teamFor": "Who may pick {{name}}",
     "reset": "Take all out",
     "resetting": "Resetting…",
-    "title": "A mode's classes",
+    "title": "How a mode gives out classes",
     "mode": "Mode"
   },
   "send": {
@@ -454,28 +454,34 @@
   "where": {
     "modes": "Game modes",
     "nobody": "Nobody can pick it yet. Add it to a mode.",
-    "somebody": "{{who}} can pick it in {{modes}}.",
     "keptOut": "Kept out by \"Only in these modes\".",
-    "clash": "Nobody: its team and this mode's don't match.",
     "only": {
-      "t": "Terrorists only.",
-      "ct": "CTs only."
+      "t": "Only Terrorists in this mode.",
+      "ct": "Only CTs in this mode."
     },
     "how": {
       "menu": "Players pick it from a menu.",
-      "team": "Given out by team.",
-      "random": "Given out at random.",
-      "forced": "Given out by the mode."
+      "team": "Given to its team, no picking.",
+      "random": "Given out at random, no picking.",
+      "forced": "Given out by the mode, no picking."
     },
-    "settings": "Settings",
-    "settingsOf": "{{mode}} settings",
+    "settingsOf": "Change how {{mode}} gives out classes",
     "takeOut": "Take it out of {{mode}}",
-    "lists": "Every mode's classes"
-  },
-  "who": {
-    "any": "Everyone",
-    "t": "Terrorists",
-    "ct": "CTs"
+    "lists": "See every mode",
+    "line": {
+      "none": "Nobody can pick it in {{modes}}: its team and the mode's don't match.",
+      "pick": {
+        "any": "Everyone can pick it in {{modes}}.",
+        "t": "Terrorists can pick it in {{modes}}.",
+        "ct": "CTs can pick it in {{modes}}."
+      },
+      "get": {
+        "any": "Players are given it in {{modes}}.",
+        "t": "Terrorists are given it in {{modes}}.",
+        "ct": "CTs are given it in {{modes}}."
+      }
+    },
+    "change": "Change"
   },
   "plusMode": "+ Add a mode",
   "check": {
@@ -501,7 +507,13 @@
     },
     "map": "Your running game gets it with the next map.",
     "menu": "In the game, say /class to open the menu.",
-    "server": "Playing on your server? It has to be there too."
+    "server": "Playing on your server? It has to be there too.",
+    "modeTeam": "In {{mode}}: {{who}} only.",
+    "fix": {
+      "everyone": "Let everyone",
+      "limit": "No limit",
+      "both": "Let both"
+    }
   },
   "state": {
     "off": "Not in any mode yet",
@@ -509,7 +521,7 @@
     "some_one": "On in {{count}} mode",
     "some_other": "On in {{count}} modes"
   },
-  "turnedOn": "{{name}} is on in {{mode}}.",
+  "turnedOn": "Saved. {{name}} is on in {{mode}}.",
   "turnedOff": "{{name}} is out of {{mode}}.",
   "serverOff": "The server isn't running a map.",
   "moreActions": "Duplicate, share, remove…",
@@ -552,5 +564,11 @@
   },
   "dragIt": "Drag to turn",
   "pressPlay": "Press ▶ to see an ability",
-  "spawnsWith": "Spawns with {{list}}"
+  "spawnsWith": "Spawns with {{list}}",
+  "everyoneIn": "Everyone can have {{name}} in {{mode}}.",
+  "menuGiven": {
+    "team": "In {{mode}} nobody picks: each team gets its class.",
+    "random": "In {{mode}} nobody picks: everyone gets one at random.",
+    "forced": "In {{mode}} nobody picks: the mode gives them out."
+  }
 }

@@ -1,0 +1,58 @@
+# Class Studio: the page's design (2026-12-07, branch class-ux)
+
+The page was called a mess twice (STUDIO-UX.md was the first repair). This is the rethink: what
+people come to do, what got in the way, the layouts tried, and how the page is put together now.
+
+## What people come to do
+
+| Job | What got in the way before |
+|---|---|
+| Make a class (fast, double jumps) and play it | Seven things with a claim to be next: page tabs, a three-step strip, preview tabs, play buttons, a long form, Save, New. Saving, turning it on and starting the game were three errands in three places, in one right order. |
+| Make it theirs: a name, a look | The look was a file path in a dropdown (`player/arctic/arctic.mdl`). |
+| Make it tough, quick, high-jumping | Numbers ("1.15×") with a note each; the comparison was on another tab. |
+| Give it powers | "Behaviors", "triggers", a box per raw number. |
+| Give it a gun, also a custom one | A dropdown per weapon. |
+| Say who may pick it, and in which modes | Team in one section, modes on another page, limits in two more; nothing summed up. |
+| "Why can't my friend pick it?" | Six possible reasons, in six places. |
+
+## Layouts tried (static mock-ups)
+
+1. **Character creator.** Cards on the left, the class tall in the middle, its steps as tabs on the right.
+2. **Stage on top.** The class across the page, a strip of faces on it, tabs and settings underneath.
+   A standing figure in a wide, low picture is small, and the settings start below the fold at 680 px.
+3. **Character sheet.** The figure in the middle with stats, weapons and abilities as boxes around it,
+   each with "Edit". Everything open at once is the old page's problem again, and each edit is a popup over
+   the thing being edited.
+
+The first was built: a standing figure is tall, so is its column; only one step's settings are
+on screen; and it folds well (three columns, two with the cards behind a button, one).
+
+## How it works now
+
+- **One class at a time, one step at a time**: Look, Stats, Weapons, Abilities, Where it's used (`tabs.ts`
+  says which field is where). Each holds its few settings; the rest is under More in the same tab, which
+  says what's inside and opens by itself on something to fix.
+- **The picture never leaves** (`ClassStage`) and shows what the tab is about: the look by itself, speed and
+  jump beside a normal player, the gun in its hands, abilities played, the menu players will see.
+- **Play it** is the one main button (`Classes.tsx` `play`). It does whatever's left: saves, asks for the mode and
+  turns the class on there, starts the game, or makes you the class in the running one. With unsaved
+  changes Save (the app's own bar) is the main button instead.
+- **Adding a mode saves first** if need be: a mode only takes saved classes, and nobody should have
+  to know that.
+- **Where it's used** replaces the Modes page for one class. A mode's whole list and how it hands
+  classes out is a sheet (`ModeSheet`), from the mode's Settings or More.
+- **A new class needs no dialog**: it's there at once with its name selected. Until it's first saved, its
+  name in files follows the one typed.
+- **Words**: player, look, ability, mode. Not: behavior, trigger, factor, stock, model file, offer.
+
+## Parts
+
+`Classes.tsx` (state, saving, playing), `ClassList` (cards), `ClassStage` + `ClassRangeView` (the picture, on
+`range/`), `Editor` and the five tabs, `parts.tsx` (Slide, More, Block, Gallery), `powers.tsx` (an ability's icon
+and plain sliders), `portraits.tsx` (pictures of player models, drawn once each), `ModeSheet`, `PlaySheet`.
+
+`range/` got one addition: `Setup.alone` (no normal player beside the class, the camera closer).
+`range/ClassRange.tsx` isn't used any more.
+
+## What fresh testers stumbled on
+

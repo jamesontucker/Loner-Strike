@@ -6,7 +6,9 @@ import { useQuery } from "@tanstack/react-query";
 import { forwardRef, lazy, Suspense, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { Segmented } from "../../../ui";
 import { errorText } from "../common/api";
+import { customName } from "../common/WeaponPicker";
 import { STOCK } from "../weapons/stock";
+import { isItem, weaponStatus } from "../weapons/weaponsApi";
 import type { Paths } from "../range/RangeView";
 import type { Act, Setup } from "../range/sim";
 import { modelCheck, modelPath, STOCK_CT, STOCK_T, type Class } from "./classesApi";
@@ -49,7 +51,7 @@ export type StageHandle = { play: (a: Act) => void };
 /** One row of the pick menu as the game draws it. */
 export type MenuRow = { name: string; desc: string; line: string; me: boolean };
 
-export const ClassStage = forwardRef<StageHandle, { c: Class; tab: TabId; /** said in the picture on Weapons */ caption: string; /** the pick menu (Where it's used) */ menu: { title: string; rows: MenuRow[] } | null; /** the 3D view can't be drawn: abilities can't be played */ onFlat: () => void }>(function ClassStage({ c, tab, caption, menu, onFlat }, ref) {
+export const ClassStage = forwardRef<StageHandle, { c: Class; tab: TabId; /** said in the picture on Weapons */ caption: string; /** the pick menu (Where it's used) */ menu: { title: string; rows: MenuRow[]; /** nobody picks there */ given?: boolean } | null; /** the 3D view can't be drawn: abilities can't be played */ onFlat: () => void }>(function ClassStage({ c, tab, caption, menu, onFlat }, ref) {
   const [team, setTeam] = useState<Team>("any");
   const [flat, setFlat] = useState(false);
   const range = useRef<{ act: (a: Act) => void } | null>(null);
@@ -60,13 +62,20 @@ export const ClassStage = forwardRef<StageHandle, { c: Class; tab: TabId; /** sa
   const setup: Setup = useMemo(
     () => ({
       w: null, all: [], dist: 420, stance: "still", aim: "target", seed: 7, alone,
-      cls: { speed: c.speed || 1, jump: c.jump || 0, gravity: c.gravity || 1, knockback: c.knockback, health: c.health || 100, abilities: c.abilities.map((a) => ({ behaviors: a.behaviors, fx: a.fx, key: a.key, cd: a.cd || 0, snd: a.snd })), triggers: c.triggers },
+      cls: { speed: c.speed || 1, jump: c.jump || 0, gravity: c.gravity || 1, knockback: c.knockback, health: c.health || 100, // (on the other tabs nothing is played: nobody to heal, no one hurt)
+        abilities: tab === "abilities" ? c.abilities.map((a) => ({ behaviors: a.behaviors, fx: a.fx, key: a.key, cd: a.cd || 0, snd: a.snd })) : [], triggers: tab === "abilities" ? c.triggers : {} },
     }),
-    [c, alone],
+    [c, alone, tab],
   );
-  // the first gun of the game's it starts with, in its hands
-  const gun = tab === "weapons" ? c.weapons.split(/\s+/).find((w) => STOCK.some((s) => s.id === w)) : undefined;
-  const paths: Paths = useMemo(() => ({ me: path, stock: /\/gign\.mdl$/.test(path) ? undefined : "models/player/gign/gign.mdl", target: "models/player/leet/leet.mdl", gun: gun && `models/p_${gun === "mp5navy" ? "mp5" : gun}.mdl`, projs: [] }), [path, gun]);
+  // the last gun it was given, in its hands (your own: its model, or the gun it's made from)
+  const guns = c.weapons.split(/\s+/).filter((w) => customName(w) || STOCK.some((s) => s.id === w));
+  const held = tab === "weapons" ? guns[guns.length - 1] : undefined;
+  const own = held ? customName(held) : null;
+  const yours = useQuery({ queryKey: ["tools", "weapons"], queryFn: ({ signal }) => weaponStatus(signal), enabled: !!own, staleTime: 30_000, retry: false });
+  const mine = own ? [...(yours.data?.weapons ?? []), ...(yours.data?.installed ?? [])].find((w) => w.name === own) : undefined;
+  const pModel = (w: string) => `models/p_${w === "mp5navy" ? "mp5" : w}.mdl`;
+  const gun = !held ? undefined : !own ? pModel(held) : !mine || isItem(mine) ? undefined : mine.model_p.trim() || (mine.picked?.base ? pModel(mine.picked.base) : undefined);
+  const paths: Paths = useMemo(() => ({ me: path, stock: /\/gign\.mdl$/.test(path) ? undefined : "models/player/gign/gign.mdl", target: "models/player/leet/leet.mdl", gun, projs: [] }), [path, gun]);
   useImperativeHandle(ref, () => ({ play: (a) => range.current?.act(a) }));
   const wait = (
     <p className="muted cl-wait">
@@ -100,9 +109,9 @@ export const ClassStage = forwardRef<StageHandle, { c: Class; tab: TabId; /** sa
           </div>
         )}
         {tab === "where" && menu && (
-          <div className="cl-menu" role="img" aria-label={tx("menuAria", { list: menu.rows.map((r) => r.name).join(", ") })}>
-            <p className="cl-menu-title">{tx("menuTitle")}</p>
-            <ol>
+          <div className="cl-menu" role="img" aria-label={menu.given ? menu.title : tx("menuAria", { list: menu.rows.map((r) => r.name).join(", ") })}>
+            {!menu.given && <p className="cl-menu-title">{tx("menuTitle")}</p>}
+            <ol hidden={menu.given}>
               {menu.rows.slice(0, 5).map((r, i) => (
                 <li key={i} className={r.me ? "me" : undefined}>
                   <b>{i + 1}.</b> {r.name} {r.desc && <i>- {r.desc}</i>}

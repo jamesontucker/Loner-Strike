@@ -4,17 +4,18 @@
 // turns it on in a mode, starts the game or makes you that class in the one that's running.
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useDirty, useNav, useSaveOnQuit } from "../../../store";
 import { DOCS_URL } from "../../DocsLink";
 import { BusyButton, LoadError, Sheet, useConfirm, useToast } from "../../../ui";
 import { Loading } from "../common";
 import { ActionBar } from "../common/ActionBar";
-import { MenuButton } from "../common/Menu";
+import { MenuButton, type MenuItem } from "../common/Menu";
 import { keepInGraph } from "../common/modeGraph";
 import { modeName } from "../../../gameText";
 import { errorText, post, useBusy } from "../common/api";
 import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts";
+import { useResetDefaults } from "../common/resetDefaults";
 import { useToolCrumbs } from "../common/shell";
 import { checkClasses, classStatus, liveStatus, modesStatus, plain, remixClass, saveClasses, saveModeClasses, tryInGame, type Checked, type Class, type ModeClasses, type Problem, type Status } from "./classesApi";
 import { ClassList, Face } from "./ClassList";
@@ -58,6 +59,28 @@ function blank(name: string): Class {
   };
 }
 
+/** How tall the page's own part can be without scrolling: what's over it (the app's bars, the tool's
+ *  title) and the save bar under it differ from window to window. */
+function useRoom() {
+  return useCallback((el: HTMLDivElement | null) => {
+    let sc = el?.parentElement ?? null;
+    while (sc && !/(auto|scroll)/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;
+    if (!el || !sc || typeof ResizeObserver === "undefined") return;
+    const scroller = sc;
+    const measure = () => {
+      if (!el.isConnected) return see.disconnect();
+      const bar = el.parentElement?.querySelector<HTMLElement>(".tl-actionbar")?.offsetHeight ?? 0;
+      const top = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+      el.style.setProperty("--cl-room", `${Math.max(340, Math.round(scroller.clientHeight - top - bar - 20))}px`);
+    };
+    const see = new ResizeObserver(measure);
+    see.observe(scroller);
+    // (a banner over it comes and goes)
+    if (el.parentElement) see.observe(el.parentElement);
+    measure();
+  }, []);
+}
+
 export default function Classes() {
   const toast = useToast();
   const ask = useConfirm();
@@ -78,6 +101,8 @@ export default function Classes() {
   const [checkError, setCheckError] = useState<string | null>(null);
   const [sheet, setSheet] = useState<"" | "new" | "send" | "play" | "list">("");
   const [modeSheet, setModeSheet] = useState<{ start?: string; draft?: ModeDraft } | null>(null);
+  /** the mode whose pick menu is on show (the last one it was put in) */
+  const [menuMode, setMenuMode] = useState("");
   const [flat, setFlat] = useState(false);
   const stage = useRef<StageHandle>(null);
   /** saved since the running game read its classes: it has them as they were */
@@ -142,6 +167,8 @@ export default function Classes() {
     void qc.invalidateQueries({ queryKey: ["tools", "classes", "modes"] });
     return true;
   };
+  const resetter = useResetDefaults("classes", { match: ["addons/amxmodx/configs/gamemodes/classes.ini"], dirty });
+  const box = useRoom();
   useSaveOnQuit("classes", async () => !list || put(list, true), () => void discardDraft("classes"));
   useDraft("classes", dirty, () => (list && !numberProblems(list).length ? { name: draftText("yourClasses"), data: { game: draftGame, list } } : null));
   useToolCrumbs("classes", shown ? [{ label: shown.display || shown.name }] : null);
@@ -222,7 +249,7 @@ export default function Classes() {
   const only = (shown?.modes ?? "").split(/[\s,]+/).filter(Boolean);
   const onIn = (modeList ?? []).filter((m) => shown && m.classes.some((x) => x.class === shown.name) && (!only.length || only.includes(m.id)));
   /** A mode's list with this class in it, or out of it. */
-  const inMode = async (id: string, on: boolean): Promise<boolean> => {
+  const inMode = async (id: string, on: boolean, said = on ? "turnedOn" : "turnedOff"): Promise<boolean> => {
     if (!shown) return false;
     if (on && c) {
       // a mode only takes classes that are saved, and the class's own "only in these modes" mustn't keep it out
@@ -233,12 +260,13 @@ export default function Classes() {
     const m: ModeClasses | undefined = modes.data?.modes.find((x) => x.id === id);
     if (!m) return false;
     const rest = m.classes.filter((x) => x.class !== shown.name);
-    const lists = { pick: m.pick, when: m.when, change: m.change, classes: on ? [...rest, { class: shown.name, team: "any" }] : rest };
+    if (on) setMenuMode(id);
+    const lists = { pick: m.pick, when: m.when, change: m.change, classes: on ? (rest.length < m.classes.length ? m.classes.map((x) => (x.class === shown.name ? { ...x, team: "any" } : x)) : [...rest, { class: shown.name, team: "any" }]) : rest };
     const r = await saveModeClasses({ mode: id, ...lists });
     if (r.error) return toast(serverText(r), true), false;
     const kept = await keepInGraph(id, { classes: lists.classes.length ? lists : null });
     if (kept) toast(kept, true);
-    else toast(tx(on ? "turnedOn" : "turnedOff", { name: nameOf(shown), mode: modeName({ id: m.id, name: m.name }) }));
+    else toast(tx(said, { name: nameOf(shown), mode: modeName({ id: m.id, name: m.name }) }));
     if (r.status) qc.setQueryData(["tools", "classes", "modes"], r.status);
     else await modes.refetch();
     return true;
@@ -283,7 +311,7 @@ export default function Classes() {
   const isSaved = !!c && savedNames.includes(c.name) && !dirty;
   const isNew = !!c && !savedNames.includes(c.name);
   const why = isSaved ? undefined : tx("saveFirst");
-  const menuItems = c
+  const menuItems: MenuItem[] = c
     ? [
         { label: tx("duplicate"), onClick: () => add(c), disabled: list.length + st.installed.length >= st.limits.maxClasses },
         ...(st.server
@@ -295,11 +323,12 @@ export default function Classes() {
         { label: tx("remove"), danger: true, separator: true, onClick: remove },
       ]
     : [];
+  if (resetter.available) menuItems.push({ label: resetter.label, danger: true, separator: true, onClick: () => void resetter.open() });
   const all: Class[] = [...list, ...st.installed];
   const gameLine = (x: Class) => [tx("menuStats", { hp: x.health, speed: (x.speed || 0).toFixed(2), jump: (x.jump || 0).toFixed(1) }), x.abilities.filter((a) => a.behaviors.trim()).map((a) => `${a.name || a.behaviors.split(" ")[0]} (${tx(`abKeyShort.${a.key}`)})`).join(", ")].filter(Boolean).join(" | ");
   const menuOf = (m?: ModeRow) => {
     const rows = m ? m.classes.map((x) => all.find((y) => y.name === x.class)).filter((x): x is Class => !!x) : shown ? [shown] : [];
-    return { title: m ? tx("menuIn", { mode: m.name }) : tx("menuNone"), rows: rows.map((x): MenuRow => ({ name: nameOf(x), desc: x.desc, line: gameLine(x), me: x.name === shown?.name })) };
+    return { given: !!m && m.pick !== "menu", title: !m ? tx("menuNone") : m.pick === "menu" ? tx("menuIn", { mode: m.name }) : tx(`menuGiven.${m.pick}`, { mode: m.name }), rows: rows.map((x): MenuRow => ({ name: nameOf(x), desc: x.desc, line: gameLine(x), me: x.name === shown?.name })) };
   };
   // (a class's weapons by the names players know)
   const given = (shown?.weapons ?? "").split(/\s+/).filter(Boolean);
@@ -347,7 +376,7 @@ export default function Classes() {
       )}
       {checkError && <p className="cs-error">{checkError}</p>}
 
-      <div className="cl-box">
+      <div className="cl-box" ref={box}>
         {!shown && !st.installed.length ? (
           <section className="panel cl-first">
             <h3>{tx("startTitle")}</h3>
@@ -388,7 +417,7 @@ export default function Classes() {
                     <BusyButton className={`btn cl-playit${dirty ? "" : " primary"}`} busy={!!working && sheet !== "play"} disabled={!!working} title={tx(dirty ? "play.savesFirst" : "play.hint")} label={<><PlayIcon /> {tx("play.button")}</>} busyLabel={working ?? ""} onClick={play} />
                   </div>
                 </header>
-                <ClassStage ref={stage} c={shown} tab={tab} caption={spawnsWith} menu={menuOf(onIn[0])} onFlat={() => setFlat(true)} />
+                <ClassStage ref={stage} c={shown} tab={tab} caption={spawnsWith} menu={menuOf(onIn.find((m) => m.id === menuMode) ?? onIn[0])} onFlat={() => setFlat(true)} />
                 <Editor
                   key={installed ? "i:" + installed.name : "c:" + sel}
                   c={shown} limits={st.limits} problems={problems.filter((p) => p.at === shown.name)} readOnly={!!installed} tab={tab} fresh={fresh} weapons={st.weapons.map((w) => w.name)} canPlay={!flat}
@@ -408,6 +437,8 @@ export default function Classes() {
                       {...t}
                       modes={modeList} busy={!!working} unsaved={!!c && (dirty || isNew)} loadsNext={!!live.data?.running && (!loaded || stale.current)}
                       onAdd={(id) => act(tx("busy.turningOn"), () => inMode(id, true))}
+                      onEveryone={(id) => act(tx("busy.turningOn"), () => inMode(id, true, "everyoneIn"))}
+                      onSave={save}
                       onRemove={(id) => act(tx("busy.turningOn"), () => inMode(id, false))}
                       onMode={(id) => setModeSheet({ start: id })}
                       onServers={c && !st.server ? () => (isSaved ? setSheet("send") : toast(tx("saveFirst"), true)) : undefined}
@@ -420,6 +451,7 @@ export default function Classes() {
         )}
       </div>
 
+      {resetter.sheet}
       {sheet === "new" && (
         <Gallery title={tx("newFrom")} onClose={() => setSheet("")}>
           <StartCards templates={st.templates} onPick={add} />
@@ -445,7 +477,7 @@ export default function Classes() {
         <ActionBar
           dirty={dirty}
           errors={errors.length}
-          working={working}
+          working={working || resetter.working}
           where={
             errors.length > 0 && (
               <button type="button" className="link inline" onClick={showError}>
@@ -455,7 +487,6 @@ export default function Classes() {
           }
           save={{ onClick: save, busyLabel: tx("busy.saving") }}
           undo={() => reset(st)}
-          reset={{ tool: "classes", match: ["addons/amxmodx/configs/gamemodes/classes.ini"] }}
         />
       )}
     </div>
