@@ -118,6 +118,7 @@ async function fake(page: Page) {
   await page.route("**/api/tools/classes/servers", (r) =>
     json(r, { servers: [{ id: "s1", name: "My pub", remote: false, game: "cstrike", sameGame: true, classes: [{ name: "scout", state: "changed" }] }] }),
   );
+  await page.route("**/api/tools/classes/send-preview**", (r) => json(r, { servers: [{ id: "s1", name: "My pub", plan: "p", modes: [] }] }));
   await page.route("**/api/tools/classes/send", async (r) => {
     seen.send.push(r.request().postDataJSON());
     await new Promise((ok) => setTimeout(ok, 400));
@@ -280,7 +281,7 @@ test("send to servers", async ({ page }, info) => {
   await sheet.getByRole("button", { name: "Send", exact: true }).click();
   await expect(sheet.getByRole("button", { name: /Sending to 1 server…/ })).toBeVisible();
   await expect(sheet.getByRole("list", { name: "What was sent" })).toContainText("sent scout; with the weapons plasma");
-  expect(seen.send[0]).toEqual({ servers: ["s1"], classes: ["scout"], remove: [], modes: true });
+  expect(seen.send[0]).toEqual({ servers: ["s1"], classes: ["scout"], remove: [], modes: true, plans: { s1: "p" } });
   await page.screenshot({ path: info.outputPath("classes-send.png"), fullPage: false });
   expect(errors).toEqual([]);
 });

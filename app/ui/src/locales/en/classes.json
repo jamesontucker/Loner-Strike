@@ -297,7 +297,8 @@
       "missing": "Not there",
       "theirs": "The server's own",
       "gone": "Not on this computer"
-    }
+    },
+    "failed": "Couldn't send it."
   },
   "startTitle": "Make your first class",
   "startText": "A class is a kind of player, like a fast Scout or a tough Tank. Pick one to start from, then change anything.",
