@@ -906,7 +906,7 @@ rm -rf "$TMP"
 
 step reunion
 # Reunion ("Allow players with their own copy of the game", per server: REU_ON, the app's
-# reunion.rs): VALVE_ IDs for clients without Steam, first in Metamod's list. Off: its line
+# reunion.rs): VALVE_ IDs for clients without Steam, first in Metamod's list. Off: our line
 # goes (its files and reunion.cfg stay: the same salt, the same IDs when it's on again)
 cd "$SRV/$G"
 PI=addons/metamod/plugins.ini
@@ -920,16 +920,20 @@ if [ "${REU_ON:-0}" = 1 ]; then
   fetch "$REU_URL" reunion.zip "$REU_SHA"; unzip -o -q "$TMP/reunion.zip" "addons/reunion/reunion_mm_i386.so" -d .
   # Loner-Strike's own settings (this version's), with the salt it has (made once and kept);
   # someone's own reunion.cfg stays as it is (the app checks it)
-  if [ ! -f reunion.cfg ] || head -n1 reunion.cfg | grep -qF "$REU_MARK"; then
-    SALT=$(sed -n 's/^SteamIdHashSalt = \([A-Za-z0-9]\{16,\}\)$/\1/p' reunion.cfg 2>/dev/null | head -n1)
-    [ -n "$SALT" ] || SALT=$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 48)
+  # (in the game folder, or in the server's root when there's none here)
+  if { [ ! -f reunion.cfg ] && [ ! -f ../reunion.cfg ]; } || { [ -f reunion.cfg ] && head -n1 reunion.cfg | grep -qF "$REU_MARK"; }; then
+    # (a salt that starts with 0 is hashing off)
+    SALT=$(sed -n 's/^SteamIdHashSalt = \([A-Za-z1-9][A-Za-z0-9]\{15,\}\)$/\1/p' reunion.cfg 2>/dev/null | head -n1)
+    [ -n "$SALT" ] || SALT=S$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 47)
     printf '%s' "$REU_CFG" | base64 -d | sed "s/@SALT@/$SALT/" > reunion.cfg.new && mv -f reunion.cfg.new reunion.cfg
   fi
   if ! grep -v '^[[:space:]]*[;/]' "$PI" | grep -qF reunion_mm_i386.so; then
     sed -i '1i linux addons/reunion/reunion_mm_i386.so' "$PI"
   fi
   rm -rf "$TMP"
-else
+elif [ "${REU_OFF:-0}" = 1 ] || { [ -f reunion.cfg ] && head -n1 reunion.cfg | grep -qF "$REU_MARK"; }; then
+  # just turned off (REU_OFF), or on here before (reunion.cfg is ours). A line the owner added
+  # themselves, with their own reunion.cfg, stays
   sed -i '/reunion_mm/Id' "$PI"
 fi
 step ready
@@ -1013,6 +1017,24 @@ fn watch_address(args: &[String]) -> String {
 /// every start the unit puts it back on the list (lsregister), when its friends.cfg says ls_list
 /// 1, so a restart on the machine (a reboot, a crash, lsctl) never leaves it off. Empty: none.
 pub fn service_sh(id: &str, game: &str, args: &[String], list: &str) -> String {
+    service_sh_for(id, game, args, list, crate::servers::get(id).is_some_and(|e| e.own_copies))
+}
+
+/// service_sh, with "Allow players with their own copy of the game" on or not (`own_copies`): on,
+/// the machine checks reunion.cfg before every start and doesn't start the server with one that
+/// isn't safe (reunion::check_py). Off, the unit has nothing of it.
+fn service_sh_for(id: &str, game: &str, args: &[String], list: &str, own_copies: bool) -> String {
+    let (reunion_line, reunion_check) = if own_copies {
+        (
+            // the condition: not met, systemd leaves the server stopped, with no restart every few
+            // seconds (Restart=always doesn't count it as a failure). A systemd before 243 skips
+            // that line, so the check is before the start too.
+            format!("ExecCondition=/usr/local/bin/lsreunion $SRV {game} 3\nExecStartPre=/usr/local/bin/lsreunion $SRV {game}\n"),
+            format!("sudo tee /usr/local/bin/lsreunion >/dev/null <<'LSREUNION'\n{}LSREUNION\nsudo chmod 755 /usr/local/bin/lsreunion\n", crate::reunion::check_py()),
+        )
+    } else {
+        (String::new(), String::new())
+    };
     let unit = unit(id);
     let list_line = if list.is_empty() { String::new() } else { format!("ExecStartPost=-/usr/local/bin/lsregister {} $SRV/{game}\n", shell_quote(list)) };
     let dir = server_dir(id);
@@ -1040,12 +1062,14 @@ PW="$SRV/{game}/addons/amxmodx/data/gamemodes/panel_rcon.ini"
 if [ -f "$PW" ]; then
   umask 077
   printf 'rcon_password "%s"\n' "$(tr -d '\r\n"' < "$PW")" > "$SRV/{game}/lsrcon.cfg"
+  # (one from an earlier version keeps its mode otherwise; the service runs as this user)
+  chmod 600 "$SRV/{game}/lsrcon.cfg"
 fi
 # the ban lists are the server's own (never uploaded): empty ones to start with, so the
 # game doesn't say it couldn't load them
 for f in banned.cfg listip.cfg; do [ -e "$SRV/{game}/$f" ] || : > "$SRV/{game}/$f"; done
 {sandbox_paths}
-sudo tee /etc/systemd/system/{unit}.service >/dev/null <<EOF
+{reunion_check}sudo tee /etc/systemd/system/{unit}.service >/dev/null <<EOF
 [Unit]
 # {rev}
 Description=Loner-Strike server {id}
@@ -1062,7 +1086,7 @@ Environment=LD_LIBRARY_PATH=$SRV
 ExecStartPre=-/bin/sh -c 'f="$HOME/loner-strike/bin/hamsandwich_fixed_i386.so"; m="$SRV/{game}/addons/amxmodx/modules/hamsandwich_amxx_i386.so"; if [ -f "\$\$f" ] && [ -f "\$\$m" ] && ! cmp -s "\$\$f" "\$\$m"; then cp "\$\$f" "\$\$m.new" && mv -f "\$\$m.new" "\$\$m"; fi'
 ExecStartPre=-/usr/local/bin/lscrashinfo start $SRV {game} {unit}
 ExecStopPost=-/usr/local/bin/lscrashinfo stop $SRV {game} {unit}
-{list_line}ExecStart=$SRV/hlds_linux {args}
+{list_line}{reunion_line}ExecStart=$SRV/hlds_linux {args}
 Restart=always
 RestartSec=5
 {sandbox}
@@ -1081,7 +1105,10 @@ units() {{ for f in /etc/systemd/system/lonerstrike-*.service; do grep -q '^Exec
 case "$cmd" in
   list) units ;;
   status) systemctl is-active "lonerstrike-$id" ;;
-  start|stop|restart) sudo systemctl "$cmd" "lonerstrike-$id" ;;
+  stop) sudo systemctl stop "lonerstrike-$id" ;;
+  start|restart) sudo systemctl "$cmd" "lonerstrike-$id" || exit
+    # (a start its check refused isn't an error to systemctl: say why)
+    [ "$(systemctl show -p Result --value "lonerstrike-$id")" != exec-condition ] || {{ sudo journalctl -u "lonerstrike-$id" -n 5 --no-pager -o cat; exit 1; }} ;;
   logs) tail -n "${{3:-100}}" "$HOME/loner-strike/servers/$id/"*/qconsole.log ;;
   *) echo "usage: lsctl list | status | start | stop | restart | logs [server] [lines]" ;;
 esac
@@ -1353,7 +1380,7 @@ echo "@@STEP ready"
 
 /// A line in the game's unit naming how it's written: a unit without it is written again
 /// before the server's next start (raise it whenever service_sh's unit changes)
-pub const SERVICE_REV: &str = "loner-strike unit 9";
+pub const SERVICE_REV: &str = "loner-strike unit 10";
 
 /// Whether the server's HLTV unit on the machine is the one this version writes (true when it
 /// has none).
@@ -1395,9 +1422,20 @@ pub fn unit_state(r: &RemoteInfo, u: &str) -> Result<(bool, u64), String> {
     Ok((on, secs))
 }
 
+/// The command for `systemctl`: a start the unit's own check refused (ExecCondition) is no error
+/// to systemctl, so it's made one, with what the check said.
+fn systemctl_sh(id: &str, action: &str) -> String {
+    let u = unit(id);
+    let run = format!("sudo systemctl {action} {u}");
+    if !matches!(action, "start" | "restart") {
+        return run;
+    }
+    format!("{run} && {{ [ \"$(systemctl show -p Result --value {u})\" != exec-condition ] || {{ sudo journalctl -u {u} -n 5 --no-pager -o cat | grep '^Not started'; false; }}; }}")
+}
+
 pub fn systemctl(r: &RemoteInfo, id: &str, action: &str) -> Result<(), String> {
     // on the quick connection: Start and Stop don't wait for an upload to finish
-    let (code, out) = exec_quick_for(r, &format!("sudo systemctl {action} {}", unit(id)), 90)?;
+    let (code, out) = exec_quick_for(r, &systemctl_sh(id, action), 90)?;
     if code != 0 {
         let m = match action {
             "start" => crate::i18n::Msg::new("remote.serverDidntStart", "The server didn't start ({{details}})."),
@@ -1834,6 +1872,26 @@ mod tests {
         assert!(svc.contains("ExecStart=/usr/local/bin/lswatchdog 27016 lonerstrike-x 10.0.0.5\n"));
     }
 
+    /// The machine checks reunion.cfg before a start only with the setting on: any other server's
+    /// unit has nothing that could stop it
+    #[test]
+    fn reunion_checked_on_the_machine_when_on() {
+        let args = ["-game".to_string(), "cstrike".to_string()];
+        let on = service_sh_for("x", "cstrike", &args, "", true);
+        let unit = &on[on.find("Description=Loner-Strike server x\n").unwrap()..];
+        let (check, start) = (unit.find("ExecStartPre=/usr/local/bin/lsreunion $SRV cstrike\n").unwrap(), unit.find("ExecStart=$SRV").unwrap());
+        assert!(check < start);
+        // refused: left stopped, not started again every 5 seconds
+        assert!(unit.contains("ExecCondition=/usr/local/bin/lsreunion $SRV cstrike 3\n") && unit.contains("\nRestart=always\n"));
+        let start = systemctl_sh("x", "start");
+        assert!(start.starts_with("sudo systemctl start lonerstrike-x && ") && start.contains("exec-condition"), "{start}");
+        assert_eq!(systemctl_sh("x", "stop"), "sudo systemctl stop lonerstrike-x");
+        assert!(on.contains("<<'LSREUNION'\n#!/usr/bin/env python3\n") && on.contains("\nLSREUNION\nsudo chmod 755 /usr/local/bin/lsreunion\n") && !on.contains("@KINDS@"));
+        let off = service_sh_for("x", "cstrike", &args, "", false);
+        assert!(!off.contains("lsreunion"));
+        assert_eq!(service_sh("x", "cstrike", &args, ""), off);
+    }
+
     /// lsctl's list (and the server it picks with no name) is the game servers only, not the
     /// other lonerstrike-* units the machine has
     #[test]
@@ -1892,7 +1950,7 @@ mod tests {
         assert!(setup_stage("nonsense").is_none());
         // Reunion: its own step (the setting runs it alone), off unless the server allows it
         let reu = setup_stage("reunion").unwrap();
-        assert!(reu.contains("fetch() {") && reu.contains("REU_ON") && reu.contains("sed -i '/reunion_mm/Id'") && reu.contains("plugins.ini is missing"));
+        assert!(reu.contains("fetch() {") && reu.contains("REU_ON") && reu.contains("sed -i '/reunion_mm/Id'") && reu.contains("elif [ \"${REU_OFF:-0}\" = 1 ] || { [ -f reunion.cfg ] && head -n1 reunion.cfg | grep -qF \"$REU_MARK\"; }; then") && reu.contains("plugins.ini is missing"));
         assert!(!setup_stage("foundation").unwrap().contains("reunion_mm_i386.so"));
         assert!(setup_env("not-a-server", "cstrike").contains("REU_ON=0"));
         for sh in [security_check_sh("friday"), SSH_KEYS_ONLY_SH.to_string()] {

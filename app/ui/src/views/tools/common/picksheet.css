@@ -1,0 +1,14 @@
+.ps-sheet.sheet { width: min(520px, 100%); }
+.ps-sheet .sheet-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.ps-sheet h2, .ps-sheet p { margin: 0; }
+.ps-sheet .search { width: 100%; max-width: none; }
+.ps-list { display: grid; align-content: start; gap: 10px; max-height: min(420px, 52vh); overflow: hidden auto; padding: 6px 10px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; }
+.ps-list h4 { margin: 4px 0 2px; font-size: 13px; font-weight: 600; color: var(--bone-faint); }
+.ps-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 34px; }
+.ps-row > label { display: flex; align-items: center; gap: 10px; flex: 1 1 160px; min-width: 0; padding: 4px 0; cursor: pointer; }
+.ps-row label > span { min-width: 0; overflow-wrap: anywhere; }
+.ps-row small { color: var(--bone-faint); font-size: 13px; }
+.ps-tune { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; }
+.ps-tune :is(select, input) { font-size: 13px; padding-block: 3px; }
+.ps-tune input { width: 76px; }
+.ps-sheet .row { margin: 0; }

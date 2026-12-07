@@ -8,7 +8,7 @@ import { placePopup } from "../../../ui";
 import "./popover.css";
 
 /** Put it beside its button, in a wrapper of the two. */
-export function Popover({ open, onClose, children, label }: { open: boolean; onClose: () => void; children: ReactNode; label: string }) {
+export function Popover({ open, onClose, children, label, className = "" }: { className?: string; open: boolean; onClose: () => void; children: ReactNode; label: string }) {
   const mark = useRef<HTMLSpanElement>(null);
   const pop = useRef<HTMLDivElement>(null);
   const close = useRef(onClose);
@@ -62,7 +62,7 @@ export function Popover({ open, onClose, children, label }: { open: boolean; onC
     <span ref={mark} hidden>
       {open &&
         createPortal(
-          <div ref={pop} className="cs-pop panel" role="dialog" aria-label={label}>
+          <div ref={pop} className={`cs-pop panel ${className}`} role="dialog" aria-label={label}>
             {children}
           </div>,
           document.body,

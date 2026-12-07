@@ -743,6 +743,7 @@
     "claimWaiting": "Waiting for your game to join and claim this server as yours ({{secs}} s left)",
     "claimDone": "Your game claimed this server: you're its Owner when you join from this computer",
     "claimRefused": "The server turned down your game's claim. Press Join again",
+    "claimOtherId": "Another copy of the game claimed this server before. To claim it with this one, remove the old Owner on its Admins page, then press Join again",
     "claimExpired": "Your game didn't claim the server in time. Press Join again"
   }
 }

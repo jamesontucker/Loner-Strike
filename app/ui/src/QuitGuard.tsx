@@ -55,13 +55,20 @@ export function QuitGuard() {
           return { why, done: resolve };
         });
       });
-    // the app's question: the window's close button, Quit, the update at start
+    // the app's question: the window's close button, Quit, the update at start. The same one
+    // again (Quit clicked twice) is only asking whether it's still here.
+    let last: { id: number; said: "asking" | "yes" | "no" } | null = null;
     const onAsk = (e: Event) => {
       const d = (e as CustomEvent<{ id: number; why: Why }>).detail;
       if (!d || typeof d.id !== "number") return;
-      if (!unsavedKeys().length) return void answer(d.id, "yes");
-      void answer(d.id, "asking");
-      void openQuestion!(d.why).then((ok) => answer(d.id, ok ? "yes" : "no"));
+      if (last?.id === d.id) return void answer(d.id, last.said);
+      const say = (said: "asking" | "yes" | "no") => {
+        last = { id: d.id, said };
+        void answer(d.id, said);
+      };
+      if (!unsavedKeys().length) return say("yes");
+      say("asking");
+      void openQuestion!(d.why).then((ok) => say(ok ? "yes" : "no"));
     };
     window.addEventListener("ls-quit-ask", onAsk);
     return () => {

@@ -396,13 +396,13 @@ test("the picture: slow runs an enemy at the speed and time asked; explode hurts
   await expect(page.locator(".rg-view")).toHaveAttribute("data-state", "idle", { timeout: 20_000 });
   await page.getByRole("button", { name: "Play Blast" }).click();
   await expect(range.getByRole("status")).toContainText("Blast radius 150 units");
-  await expect(page.locator(".rg-num")).toHaveCount(1);
+  await expect(page.locator(".rg-num:not([hidden])")).toHaveCount(1);
   await expect(page.locator(".rg-view")).toHaveAttribute("data-state", "idle", { timeout: 20_000 });
   // at the class itself: the enemy near is hurt, the class isn't
   await page.getByText("Happens by itself").click();
   await page.getByRole("button", { name: "Play it in the preview", exact: true }).last().click();
   await expect(range.getByRole("status")).toContainText("Blast radius 200 units");
-  await expect(page.locator(".rg-num")).toHaveCount(1);
+  await expect(page.locator(".rg-num:not([hidden])")).toHaveCount(1);
   expect(errors).toEqual([]);
 });
 

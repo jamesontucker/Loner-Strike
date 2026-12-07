@@ -153,7 +153,7 @@ fn live(g: &Game, mode: &str) -> Value {
 const STATUS_MARK: &str = "\n@@LS-SCRIM-FILE@@\n";
 
 fn mode_installed(g: &Game) -> bool {
-    crate::extras::parse_modes(&crate::sys::read_latin1(&g.dir.join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default())
+    crate::extras::parse_modes(&crate::sys::read_game_text(&g.dir.join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default())
         .iter()
         .any(|(id, _)| id == MODE)
 }

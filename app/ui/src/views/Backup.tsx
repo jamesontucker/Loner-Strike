@@ -4,7 +4,8 @@ import { queryClient } from "../queries";
 import type { ServerInfo } from "../types";
 import { BusyButton, Info, Sheet, useConfirm, useToast } from "../ui";
 import { JobProgress } from "./JobProgress";
-import type { Job } from "./Setup";
+import type { Job, ToBuild } from "./Setup";
+import { useNav } from "../store";
 import { capName, NameLeft } from "../serverName";
 import { serverText, tr, Trans, fmtDate, fmtFixed } from "../i18n";
 
@@ -243,6 +244,53 @@ export function BackupSheet({ only, scope = "all", onClose }: { only?: string[];
 
 // ---- restoring ---------------------------------------------------------------------------
 
+/** After a restore: the Game Mode Studio modes that have to be built again. "Build" is the Studio's
+ *  own (into this computer's game); one that does more than a click should allow is opened there. */
+export function ModesToBuild({ modes, onLeave }: { modes: ToBuild[]; onLeave: () => void }) {
+  const toast = useToast();
+  const go = useNav((s) => s.go);
+  const [built, setBuilt] = useState<Set<string>>(new Set());
+  const [busy, setBusy] = useState<string | null>(null);
+  const build = async (m: ToBuild) => {
+    setBusy(m.id);
+    try {
+      const g = await getJsonAt<{ graph?: unknown; error?: string }>(`/api/tools/studio/graph/${encodeURIComponent(m.id)}`, null).catch(() => ({ error: tr("backup:unreachable") }) as { graph?: unknown; error?: string });
+      const r = g.error ? g : await post("/api/tools/studio/compile", { graph: g.graph });
+      if (r.error) return toast(serverText(r as Record<string, unknown>), true);
+      if (!(r as { ok?: boolean }).ok) return toast(tr("backup:toBuild.failed", { name: m.name }), true);
+      setBuilt((s) => new Set(s).add(m.id));
+      toast(tr("backup:toBuild.built", { name: m.name }));
+    } finally {
+      setBusy(null);
+    }
+  };
+  const open = (m: ToBuild) => {
+    onLeave();
+    go("tools", m.how === "community" ? "community" : `studio:${m.id}`);
+  };
+  return (
+    <div className="field">
+      <span>{tr("backup:toBuild.title")}</span>
+      <div className="pick-list" role="list" aria-label={tr("backup:toBuild.title")}>
+        {modes.map((m) => (
+          <div key={m.id} className="pick-row" role="listitem">
+            <span className="grow">{m.name}</span>
+            {built.has(m.id) ? (
+              <span className="muted small-note">{tr("backup:toBuild.done")}</span>
+            ) : m.how === "build" ? (
+              <BusyButton className="btn small" busy={busy === m.id} disabled={busy !== null} label={tr("backup:toBuild.build")} busyLabel={tr("backup:toBuild.building")} onClick={() => void build(m)} />
+            ) : (
+              <button type="button" className="btn small" disabled={busy !== null} onClick={() => open(m)}>
+                {tr(m.how === "community" ? "backup:toBuild.community" : "backup:toBuild.studio")}
+              </button>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 type InFile = { index: number; source: "game" | "server"; name: string; game: "cstrike" | "czero"; content: "light" | "full"; secrets: boolean; secrets_kept?: boolean; bytes: number; app_version: string; created: string; parts: string[]; components: number; maps: number; files: number; plugin_code?: number };
 type AppPrefs = { manual_updates: boolean; keep_servers: boolean; mute_joins: boolean; mute_helpers?: boolean; smart_chat: boolean };
 type Opened = { file: string; name?: string; sources: InFile[]; machines: Machine[]; app_prefs?: AppPrefs | null };
@@ -305,7 +353,7 @@ export function RestoreSheet({ to, scope = "all", servers, onClose, onChanged }:
   const [updateMods, setUpdateMods] = useState(true);
   const [problem, setProblem] = useState("");
   const [running, setRunning] = useState(false);
-  const [ended, setEnded] = useState<{ ok: boolean; notes: string[]; error?: string } | null>(null);
+  const [ended, setEnded] = useState<{ ok: boolean; notes: string[]; toBuild: ToBuild[]; error?: string } | null>(null);
   const { run, busy } = useActions();
   const opening = busy("restore:open");
   const starting = busy("restore:start");
@@ -383,7 +431,7 @@ export function RestoreSheet({ to, scope = "all", servers, onClose, onChanged }:
   const finished = (ok: boolean) => {
     const job = queryClient.getQueryData<Job>(["setupJob"]);
     setRunning(false);
-    setEnded({ ok, notes: job?.notes ?? [], error: ok ? undefined : job?.error });
+    setEnded({ ok, notes: job?.notes ?? [], toBuild: job?.to_build ?? [], error: ok ? undefined : job?.error });
     toast(ok ? tr("backup:restored") : tr("backup:stopped"), !ok);
     onChanged();
   };
@@ -399,6 +447,7 @@ export function RestoreSheet({ to, scope = "all", servers, onClose, onChanged }:
             <p>{ended.ok ? tr("backup:doneDot") : tr("backup:stoppedPart")}</p>
             {!ended.ok && ended.error && <p className="err-text" role="alert">{serverText(ended)}</p>}
             {ended.notes.length > 0 && <ul className="plain-list">{ended.notes.map((n) => <li key={n}>{n}</li>)}</ul>}
+            {ended.toBuild.length > 0 && <ModesToBuild modes={ended.toBuild} onLeave={onClose} />}
             {!ended.ok && where.startsWith("new") && <p className="muted small-note">{tr("backup:newNotFinished")}</p>}
             <div className="row">
               {opened && opened.sources.length > 1 && <button className="btn" onClick={() => setEnded(null)}>{tr("backup:another")}</button>}

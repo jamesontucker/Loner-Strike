@@ -27,8 +27,9 @@ use std::path::Path;
 pub const ID: &str = "own:weapons";
 const TOOL: &str = "Weapon Studio";
 
+/// (UTF-8 since 1.2, with Latin-1 lines from before: sys::game_text)
 fn read_latin1(p: &Path) -> String {
-    std::fs::read(p).map(|b| b.iter().map(|c| *c as char).collect()).unwrap_or_default()
+    std::fs::read(p).map(|b| crate::sys::game_text(&b)).unwrap_or_default()
 }
 
 /// Each section's text by name (header to the next header), several of one name joined.
@@ -80,6 +81,41 @@ pub fn status(local_game: &Path, server_game: &Path) -> Vec<Value> {
     out
 }
 
+/// A block's own files as its weapons name them, whole; and the words of any name with a space in
+/// it (an old list of files reads those as files of their own: they're someone else's).
+pub fn named_files(list: &[Weapon]) -> (Vec<String>, Vec<String>) {
+    let named = list.iter().flat_map(files_of).collect();
+    let mut pieces: Vec<String> = Vec::new();
+    for w in list {
+        let one = [&w.model_v, &w.model_p, &w.model_w, &w.proj_model, &w.hud].into_iter().cloned().chain(super::weaponlayer::files(&w.more));
+        for f in one.filter(|f| f.trim().contains(char::is_whitespace)) {
+            pieces.extend(f.split_whitespace().map(String::from));
+        }
+    }
+    (named, pieces)
+}
+
+/// Removes the files a block going (`gone`) wrote: each only when the block's own sections name
+/// exactly that file (`named`; never one of `pieces`) or it was noted as it was written, it's still what was written there, it's in
+/// its maker's own folder (a block from Community), and no other block (`rest`) needs it. The
+/// safety net keeps each first.
+pub fn remove_written(dir: &Path, gone: &cp::Block, rest: &[cp::Block], named: &[String], pieces: &[String], tool: &str, why: &str) {
+    let has = |list: &[String], f: &str| list.iter().any(|x| x.eq_ignore_ascii_case(f));
+    for f in &gone.wrote {
+        // (a file whose content was noted was noted whole, one to a line)
+        let whole = (has(named, f) && !has(pieces, f)) || gone.sums.keys().any(|k| k.eq_ignore_ascii_case(f));
+        if !whole || rest.iter().any(|b| has(&b.files, f)) || (!gone.owner.is_empty() && !super::weaponkind::at_home(f, &gone.owner)) {
+            continue;
+        }
+        // (only a safe path inside the folder)
+        let Some(p) = weapons::inside(dir, f) else { continue };
+        if p.is_file() && gone.unchanged(f, &p) {
+            crate::safety::before(tool, why, &p);
+            let _ = std::fs::remove_file(&p);
+        }
+    }
+}
+
 /// The game files a weapon needs on a server: its models, sounds, sprites and HUD entry.
 pub fn files_of(w: &Weapon) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
@@ -108,17 +144,8 @@ pub fn drop_block(server_game: &Path, id: &str) -> Result<(), String> {
     let (user, blocks) = cp::split_blocks(&text);
     let Some(gone) = blocks.iter().find(|b| b.id == id).cloned() else { return Ok(()) };
     let rest: Vec<cp::Block> = blocks.into_iter().filter(|b| b.id != id).collect();
-    for f in &gone.wrote {
-        if rest.iter().any(|b| b.files.iter().any(|x| x.eq_ignore_ascii_case(f))) {
-            continue;
-        }
-        // (only a safe path inside the server's folder; the safety net keeps it first)
-        let Some(p) = weapons::inside(server_game, f) else { continue };
-        if p.is_file() {
-            crate::safety::before(TOOL, "remove a weapon's file from a server", &p);
-            let _ = std::fs::remove_file(&p);
-        }
-    }
+    let (named, pieces) = named_files(&weapons::parse(&gone.body));
+    remove_written(server_game, &gone, &rest, &named, &pieces, TOOL, "remove a weapon's file from a server");
     // (the weapons' logic plugins go with them, and the creature types only they brought: carry_used)
     let names: Vec<String> = weapons::parse(&gone.body).into_iter().map(|w| w.name).collect();
     super::studio::uninstall_logic_of(server_game, &names)?;
@@ -126,6 +153,24 @@ pub fn drop_block(server_game: &Path, id: &str) -> Result<(), String> {
         cp::uninstall_pack(server_game, &cid)?;
     }
     write_ini(&p, &cp::join_blocks(&user, &rest), "Take your weapons off a server")
+}
+
+/// The custom files a weapon's logic graph uses, for a server: what its package wrote here for
+/// `block` besides its weapons' own files, or (your own weapon) what your graph names.
+fn logic_extra(local_game: &Path, weapon: &str, block: Option<&cp::Block>) -> Vec<String> {
+    let lines = crate::sys::read_latin1(&local_game.join("addons/amxmodx/configs").join(super::studio::WEAPON_LOGIC_INI)).unwrap_or_default();
+    if !super::studio::parse_logic_lines(&lines).iter().any(|(_, w, _)| w == weapon) {
+        return vec![];
+    }
+    match block {
+        Some(b) => {
+            let (named, _) = named_files(&weapons::parse(&b.body));
+            b.wrote.iter().filter(|f| weapons::safe_rel(f) && !named.iter().any(|n| n.eq_ignore_ascii_case(f))).cloned().collect()
+        }
+        // (tests never read the app's own graphs folder)
+        None if cfg!(test) => vec![],
+        None => super::weaponkind::logic_graph(&super::studio::graphs_dir(), weapon).ok().flatten().map(|g| super::weaponkind::logic_files(&g)).unwrap_or_default(),
+    }
 }
 
 /// A weapon's logic plugin (Game Mode Studio) onto a server beside it: the plugin this game
@@ -139,10 +184,12 @@ fn carry_logic(local_game: &Path, server_game: &Path, weapon: &str) -> Result<Op
         return Ok(None);
     }
     let dest = server_game.join("addons/amxmodx/plugins").join(&name);
+    let id = plugin.strip_prefix("studio_").unwrap_or(&plugin).to_string();
+    let uid = if uid == "-" { "" } else { uid.as_str() };
+    super::studio::check_weapon_logic(&server_game.join("addons/amxmodx/configs"), weapon, uid, &id, &plugin)?;
     crate::safety::before(TOOL, "put a weapon's logic on a server", &dest);
     std::fs::copy(&src, &dest).map_err(|e| format!("Couldn't copy {name} to the server ({e})."))?;
-    let id = plugin.strip_prefix("studio_").unwrap_or(&plugin).to_string();
-    super::studio::register_weapon_logic(&server_game.join("addons/amxmodx/configs"), weapon, if uid == "-" { "" } else { &uid }, &id, &plugin)?;
+    super::studio::register_weapon_logic(&server_game.join("addons/amxmodx/configs"), weapon, uid, &id, &plugin)?;
     Ok(Some(plugin))
 }
 
@@ -154,7 +201,7 @@ pub fn write_ini(p: &Path, text: &str, why: &str) -> Result<(), String> {
     crate::sys::make_writable(p);
     // (the block's note names what it is)
     let text = text.replace("(shared creatures: Loner-Strike", "(shared weapons: Loner-Strike");
-    crate::sys::write_latin1_atomic(p, &text).map_err(|e| format!("Couldn't save weapons.ini ({e})."))
+    crate::sys::write_game_text_atomic(p, &text).map_err(|e| format!("Couldn't save weapons.ini ({e})."))
 }
 
 /// Puts the weapons `want` names on a server as the block `id`, in place of the one it had:
@@ -178,7 +225,7 @@ pub fn carry(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<St
         names.push(n.clone());
         body.push_str(s);
         for w in weapons::parse(s) {
-            for f in files_of(&w) {
+            for f in files_of(&w).into_iter().chain(logic_extra(local_game, &w.name, None)) {
                 if !files.iter().any(|x| x.eq_ignore_ascii_case(&f)) {
                     files.push(f);
                 }
@@ -211,6 +258,7 @@ pub fn carry(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<St
     let (user, mut blocks) = cp::split_blocks(&read_latin1(&p));
     let b = format!("; >>> from {id}\n; types: {}\n{}{}{}; <<< end {id}\n", names.join(" "), if files.is_empty() { String::new() } else { format!("; files: {}\n", files.join(" ")) }, if wrote.is_empty() { String::new() } else { format!("; wrote: {}\n", wrote.join(" ")) }, body);
     let (_, mut new) = cp::split_blocks(&b);
+    new.iter_mut().for_each(|b| b.note_sums(server_game, &wrote));
     blocks.append(&mut new);
     write_ini(&p, &cp::join_blocks(&user, &blocks), "Add your weapons to a server")?;
     let mut logic: Vec<String> = Vec::new();
@@ -255,12 +303,12 @@ pub fn carry_used(local_game: &Path, server_game: &Path, id: &str, used: &BTreeS
             continue;
         }
         let (body, files) = if let Some(b) = own.get(&n) {
-            let fs: Vec<String> = weapons::parse(b).iter().flat_map(files_of).collect();
+            let fs: Vec<String> = weapons::parse(b).iter().flat_map(files_of).chain(logic_extra(local_game, &n, None)).collect();
             (b.clone(), fs)
         } else if let Some(blk) = local_blocks.iter().find(|b| sections(&b.body).contains_key(&n)) {
             let b = sections(&blk.body).remove(&n).unwrap_or_default();
             // (an installed weapon's files: only those its package wrote here, never a player's own)
-            let fs: Vec<String> = weapons::parse(&b).iter().flat_map(files_of).filter(|f| blk.wrote.iter().any(|w| w.eq_ignore_ascii_case(f)) || f.starts_with("sprites/weapon_lsw_")).collect();
+            let fs: Vec<String> = weapons::parse(&b).iter().flat_map(files_of).filter(|f| blk.wrote.iter().any(|w| w.eq_ignore_ascii_case(f)) || f.starts_with("sprites/weapon_lsw_")).chain(logic_extra(local_game, &n, Some(blk))).collect();
             (b, fs)
         } else {
             // (not on this computer: the server plays without it, as here)
@@ -308,6 +356,7 @@ pub fn carry_used(local_game: &Path, server_game: &Path, id: &str, used: &BTreeS
     let (user, mut blocks) = cp::split_blocks(&read_latin1(&p));
     let b = format!("; >>> from {id}\n; types: {}\n{}{}{}; <<< end {id}\n", names.join(" "), if files.is_empty() { String::new() } else { format!("; files: {}\n", files.join(" ")) }, if wrote.is_empty() { String::new() } else { format!("; wrote: {}\n", wrote.join(" ")) }, body);
     let (_, mut new) = cp::split_blocks(&b);
+    new.iter_mut().for_each(|b| b.note_sums(server_game, &wrote));
     blocks.append(&mut new);
     write_ini(&p, &cp::join_blocks(&user, &blocks), "Add custom weapons to a server")?;
     let mut logic: Vec<String> = Vec::new();
@@ -386,6 +435,39 @@ pub fn send(local_game: &Path, server_game: &Path, add: &[String], remove: &[Str
     Ok(v)
 }
 
+/// Turns weapons on on a server in the modes they're on in here: their lines go into the server's
+/// `<mode>.weapons.ini`, where it has none for them (its own lines stay). Returns the modes changed.
+pub fn carry_modes(local_game: &Path, server_game: &Path, names: &[String]) -> Result<Vec<String>, String> {
+    let mut out: Vec<String> = Vec::new();
+    let Ok(dir) = std::fs::read_dir(local_game.join(weapons::MODES_DIR)) else { return Ok(out) };
+    for e in dir.flatten() {
+        let file = e.file_name().to_string_lossy().to_string();
+        let Some(mode) = file.strip_suffix(".weapons.ini").filter(|m| weapons::mode_ok(m)) else { continue };
+        let p = server_game.join(weapons::MODES_DIR).join(&file);
+        let there = read_latin1(&p);
+        let have = weapons::parse_offers(&there);
+        let new: Vec<weapons::Offer> = weapons::parse_offers(&read_latin1(&e.path()))
+            .into_iter()
+            .filter(|o| o.give != "off" && names.iter().any(|n| n.eq_ignore_ascii_case(&o.weapon)) && !have.iter().any(|h| h.weapon == o.weapon))
+            .collect();
+        if new.is_empty() {
+            continue;
+        }
+        let lines = weapons::write_offers(mode, &new);
+        let text = if there.trim().is_empty() {
+            lines
+        } else {
+            // (under the server's own, without the heading again)
+            let more: String = lines.lines().filter(|l| !l.starts_with(';')).map(|l| format!("{l}\n")).collect();
+            format!("{}\n{more}", there.trim_end())
+        };
+        write_ini(&p, &text, "Turned weapons on in a mode")?;
+        out.push(mode.to_string());
+    }
+    out.sort();
+    Ok(out)
+}
+
 // ---- routes -----------------------------------------------------------------------------------
 
 fn forbidden() -> Response {
@@ -428,6 +510,10 @@ struct SendReq {
     weapons: Vec<String>,
     #[serde(default)]
     remove: Vec<String>,
+    /// turn them on there in the modes they're on in here (a weapon is off in a mode until its list
+    /// names it, and a server on another computer has no Weapon Studio of its own)
+    #[serde(default)]
+    modes: bool,
 }
 
 async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>) -> Response {
@@ -448,7 +534,13 @@ async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>
                     continue;
                 };
                 let game_dir = e.dir.join(&e.game);
-                let mut one = match send(&g.dir, &game_dir, &r.weapons, &r.remove) {
+                let sent = send(&g.dir, &game_dir, &r.weapons, &r.remove).and_then(|mut v| {
+                    if r.modes {
+                        v["modes"] = json!(carry_modes(&g.dir, &game_dir, &r.weapons)?);
+                    }
+                    Ok(v)
+                });
+                let mut one = match sent {
                     Ok(v) => v,
                     Err(err) => {
                         results.push(json!({"id": e.id, "name": e.name, "ok": false, "error": err}));
@@ -565,5 +657,74 @@ mod tests {
         assert_eq!(std::fs::read_to_string(&sini).unwrap(), "[shotty]\nname = Their shotty\n");
         let _ = std::fs::remove_dir_all(&local);
         let _ = std::fs::remove_dir_all(&server);
+    }
+
+    #[test]
+    fn sent_weapons_are_on_in_the_same_modes_when_asked() {
+        let local = tmp("modes-local");
+        let server = tmp("modes-server");
+        for d in [&local, &server] {
+            std::fs::create_dir_all(d.join(weapons::MODES_DIR)).unwrap();
+        }
+        let at = |d: &Path, m: &str| d.join(weapons::MODES_DIR).join(format!("{m}.weapons.ini"));
+        std::fs::write(at(&local, "classic"), "plasma 900 ct buy\nshotty - - buy\nother - - buy\n").unwrap();
+        std::fs::write(at(&local, "br"), "plasma - - off\n").unwrap();
+        std::fs::write(at(&local, "mine"), "plasma - - spawn\n").unwrap();
+        // the server's own line for one of them stays
+        std::fs::write(at(&server, "classic"), "; theirs\nshotty 100 t buy\n").unwrap();
+        let names = ["plasma".to_string(), "shotty".to_string()];
+        assert_eq!(carry_modes(&local, &server, &names).unwrap(), vec!["classic".to_string(), "mine".to_string()]);
+        let text = std::fs::read_to_string(at(&server, "classic")).unwrap();
+        assert!(text.starts_with("; theirs\nshotty 100 t buy\n"), "{text}");
+        let on = weapons::parse_offers(&text);
+        assert_eq!(on.len(), 2);
+        assert_eq!((on[1].weapon.as_str(), on[1].price), ("plasma", Some(900)));
+        assert!(!at(&server, "br").exists());
+        // again: nothing left to do
+        assert!(carry_modes(&local, &server, &names).unwrap().is_empty());
+        let _ = std::fs::remove_dir_all(&local);
+        let _ = std::fs::remove_dir_all(&server);
+    }
+
+    #[test]
+    fn only_the_files_a_block_wrote_are_removed() {
+        for bad in ["models/a b.mdl", "models/a.mdl models/b.mdl", "models/lsw/a .mdl", "sound/a\tb.wav", "models/a\nb.mdl"] {
+            assert!(!weapons::safe_rel(bad), "{bad:?}");
+        }
+        let dir = tmp("wrote");
+        let put = |rel: &str, body: &str| {
+            let p = dir.join(rel);
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(p, body).unwrap();
+        };
+        let all = ["models/mine.mdl", "models/lsw/gb7/v.mdl", "models/lsw/gb7/w.mdl", "models/lsw/gb7/p.mdl", "models/lsw/gb9/v.mdl", "models/v_ak47.mdl", "sound/lsw/gb7/x.wav"];
+        all.iter().for_each(|f| put(f, f));
+        // an old list: a model path with a space in it reads as two files, one of them someone
+        // else's; a path its weapons don't name, another maker's, the game's own
+        let ini = "; >>> from mod-1\n; owner: gb7\n; types: gb7_x\n; wrote: models/lsw/gb7/q.mdl models/lsw/gb7/w.mdl models/lsw/gb7/v.mdl models/mine.mdl models/lsw/gb9/v.mdl models/v_ak47.mdl models/lsw/gb7/p.mdl sound/lsw/gb7/x.wav\n[gb7_x]\nname = X\nmodel_v = models/lsw/gb7/v.mdl\nmodel_p = models/v_ak47.mdl\nmodel_w = models/lsw/gb7/q.mdl models/lsw/gb7/w.mdl\nproj_model = models/lsw/gb7/w.mdl\nhud = models/lsw/gb9/v.mdl\n; <<< end mod-1\n";
+        put(FILE_REL, ini);
+        drop_block(&dir, "mod-1").unwrap();
+        let left: Vec<&str> = all.into_iter().filter(|f| dir.join(f).is_file()).collect();
+        assert_eq!(left, ["models/mine.mdl", "models/lsw/gb7/w.mdl", "models/lsw/gb7/p.mdl", "models/lsw/gb9/v.mdl", "models/v_ak47.mdl", "sound/lsw/gb7/x.wav"], "only the one it names whole");
+        // a file changed since it was written stays; one that isn't goes
+        let local = tmp("wrote-local");
+        for (f, b) in [("models/a.mdl", "a"), ("models/b.mdl", "b")] {
+            std::fs::create_dir_all(local.join("models")).unwrap();
+            std::fs::write(local.join(f), b).unwrap();
+        }
+        let lini = local.join(FILE_REL);
+        std::fs::create_dir_all(lini.parent().unwrap()).unwrap();
+        std::fs::write(&lini, "[ab]\nname = AB\nmodel_v = models/a.mdl\nmodel_p = models/b.mdl\n").unwrap();
+        send(&local, &dir, &["ab".into()], &[]).unwrap();
+        let text = std::fs::read_to_string(dir.join(FILE_REL)).unwrap();
+        assert_eq!(text.matches("; sum: ").count(), 2, "{text}");
+        assert!(text.lines().filter(|l| l.starts_with("; sum:")).all(|l| l.len() < 200));
+        assert_eq!(cp::join_blocks("", &cp::split_blocks(&text).1), cp::join_blocks("", &cp::split_blocks(&cp::join_blocks("", &cp::split_blocks(&text).1)).1), "read back the same");
+        std::fs::write(dir.join("models/b.mdl"), "the server's own now").unwrap();
+        send(&local, &dir, &[], &["ab".into()]).unwrap();
+        assert!(!dir.join("models/a.mdl").exists() && dir.join("models/b.mdl").is_file());
+        for d in [dir, local] {
+            let _ = std::fs::remove_dir_all(d);
+        }
     }
 }

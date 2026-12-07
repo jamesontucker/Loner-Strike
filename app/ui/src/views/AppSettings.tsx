@@ -185,7 +185,9 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
   const install = () => run("app:update:install", async () => {
     // (unsaved work in a tool: Save / Don't save / Cancel first, QuitGuard.tsx)
     if (!(await askBeforeQuit("update"))) return;
-    const r = await postJson<{ ok?: boolean; error?: string }>("/api/app/update/install").catch(() => ({ error: t("updates.notInstalled") }));
+    const r = await postJson<{ ok?: boolean; later?: boolean; error?: string }>("/api/app/update/install").catch((): { later?: boolean; error?: string } => ({ error: t("updates.notInstalled") }));
+    // (edited while it downloaded, and Cancel at the question before the restart: it waits)
+    if (r.later) return;
     if (r.error) toast(serverText(r), true);
     else {
       setRestarting(true);

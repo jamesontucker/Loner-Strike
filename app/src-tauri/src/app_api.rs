@@ -346,6 +346,62 @@ fn linux_package_update() -> Option<&'static str> {
         .then_some("This copy of Loner-Strike came from the AUR, so update it with your AUR helper (for example yay -Syu), or download the AppImage from lonerstrike.com.")
 }
 
+/// An update that's downloaded but not installed (the person went back to their unsaved work):
+/// its version and the package, so installing it later doesn't download it again.
+static DOWNLOADED: Mutex<Option<(String, Vec<u8>)>> = Mutex::new(None);
+
+/// How installing an update went.
+pub(crate) enum Update {
+    /// it's in: restart
+    Installed,
+    /// Cancel at the question about unsaved work: it's downloaded, for later
+    Later,
+    /// a setup or a restore is running, which the restart would cut off
+    Busy,
+    Failed(String),
+}
+
+/// Why a downloaded update has to wait, if it does: `busy`, or the person said Cancel (`ask`).
+/// Something can begin while the question is up, so `busy` is looked at again after it.
+async fn hold_restart(busy: impl Fn() -> bool, ask: impl std::future::Future<Output = bool>) -> Option<Update> {
+    if busy() {
+        return Some(Update::Busy);
+    }
+    if !ask.await {
+        return Some(Update::Later);
+    }
+    busy().then_some(Update::Busy)
+}
+
+/// Downloads an update and installs it, asking about unsaved work in a tool once it's
+/// downloaded: what's edited during the download mustn't go with the restart. (On Windows
+/// the installer ends the app itself, so the question comes before it.)
+pub(crate) async fn install_update(app: &tauri::AppHandle, update: &tauri_plugin_updater::Update) -> Update {
+    let busy = || crate::setup::current().state == "running" || crate::backup::restoring_any();
+    let have = DOWNLOADED.lock().unwrap_or_else(|e| e.into_inner()).take().filter(|(v, _)| *v == update.version);
+    let package = match have {
+        Some((_, b)) => b,
+        None => match update.download(|_, _| {}, || {}).await {
+            Ok(b) => b,
+            Err(e) => return Update::Failed(e.to_string()),
+        },
+    };
+    if let Some(why) = hold_restart(busy, crate::quitguard::page_allows(app, "update")).await {
+        if matches!(why, Update::Busy) {
+            crate::quitguard::stay();
+        }
+        *DOWNLOADED.lock().unwrap_or_else(|e| e.into_inner()) = Some((update.version.clone(), package));
+        return why;
+    }
+    match update.install(&package) {
+        Ok(()) => Update::Installed,
+        Err(e) => {
+            crate::quitguard::stay();
+            Update::Failed(e.to_string())
+        }
+    }
+}
+
 async fn api_update_install(State(st): State<Shared>, headers: HeaderMap) -> (StatusCode, Json<Value>) {
     if !from_panel(&headers) {
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
@@ -362,8 +418,13 @@ async fn api_update_install(State(st): State<Shared>, headers: HeaderMap) -> (St
     let (Some(update), Some(app)) = (update, st.app.get().cloned()) else {
         return (StatusCode::BAD_REQUEST, Json(json!({"error": crate::i18n::Msg::new("appApi.checkForUpdatesFirst", "Check for updates first.").en()})));
     };
-    match update.download_and_install(|_, _| {}, || {}).await {
-        Ok(()) => {
+    let done = install_update(&app, &update).await;
+    if !matches!(done, Update::Installed) {
+        // still offered
+        PENDING.lock().unwrap().get_or_insert(update);
+    }
+    match done {
+        Update::Installed => {
             // answer first, then restart into the new version
             tauri::async_runtime::spawn(async move {
                 tokio::time::sleep(std::time::Duration::from_millis(600)).await;
@@ -371,7 +432,9 @@ async fn api_update_install(State(st): State<Shared>, headers: HeaderMap) -> (St
             });
             (StatusCode::OK, Json(json!({"ok": true})))
         }
-        Err(e) => (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("appApi.theUpdateDidntInstall", "The update didn't install ({{reason}}).").arg("reason", &e).en()}))),
+        Update::Later => (StatusCode::OK, Json(json!({"later": true}))),
+        Update::Busy => (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("appApi.somethingBeingSetRestored", "Something is being set up or restored. Wait for it to finish, then update.").en()}))),
+        Update::Failed(e) => (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("appApi.theUpdateDidntInstall", "The update didn't install ({{reason}}).").arg("reason", &e).en()}))),
     }
 }
 
@@ -774,7 +837,7 @@ async fn api_start_options(State(st): State<Shared>) -> Json<Value> {
     let v = tokio::task::spawn_blocking(move || {
         // (the description and flags too, for the same mode cards as in a game)
         let about = crate::saved::modes(&g);
-        let modes: Vec<Value> = crate::extras::parse_modes(&crate::sys::read_latin1(&g.dir.join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default())
+        let modes: Vec<Value> = crate::extras::parse_modes(&crate::sys::read_game_text(&g.dir.join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default())
             .into_iter()
             .map(|(id, name)| {
                 let settings: serde_json::Map<String, Value> = START_SETTINGS.iter().map(|(c, _, _)| (c.to_string(), json!(effective(&g, &id, c)))).collect();
@@ -820,7 +883,7 @@ pub(crate) fn write_mode_plugins(cfg: &std::path::Path, mode: &str) -> std::io::
 /// the map it starts on and premode.txt goes, so the preset check leaves it alone.
 fn start_in(g: &crate::game::Game, mode: &str, map: Option<&str>, settings: &std::collections::HashMap<String, String>) -> Result<(), String> {
     let cfg = g.dir.join("addons/amxmodx/configs");
-    let known = crate::extras::parse_modes(&crate::sys::read_latin1(&cfg.join("gamemodes/modes.ini")).unwrap_or_default());
+    let known = crate::extras::parse_modes(&crate::sys::read_game_text(&cfg.join("gamemodes/modes.ini")).unwrap_or_default());
     if !known.iter().any(|(id, _)| id == mode) {
         return Err(crate::i18n::Msg::new("saved.thatModeIsntInstalled", "That mode isn't installed.").en().into());
     }
@@ -1108,6 +1171,19 @@ mod remove_tests {
 #[cfg(test)]
 mod start_tests {
     use super::*;
+
+    /// Edits made while an update downloads: the restart waits for the person's answer.
+    #[tokio::test]
+    async fn an_update_asks_again_before_it_restarts() {
+        assert!(matches!(hold_restart(|| false, async { false }).await, Some(Update::Later)));
+        assert!(hold_restart(|| false, async { true }).await.is_none());
+        // a setup running: not even asked
+        assert!(matches!(hold_restart(|| true, std::future::pending::<bool>()).await, Some(Update::Busy)));
+        // one that began while the question was up
+        let began = std::cell::Cell::new(false);
+        assert!(matches!(hold_restart(|| began.get(), async { began.set(true); true }).await, Some(Update::Busy)));
+    }
+
 
     #[test]
     fn cfg_lines_replaced() {

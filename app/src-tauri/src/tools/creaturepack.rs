@@ -384,7 +384,7 @@ pub fn types_for_mode(g: &super::studio::graph::Graph, game_dir: Option<&Path>) 
     let mut t = types_in_graph(g);
     let secs = wave_sections_in_graph(g);
     if let (false, Some(d)) = (secs.is_empty(), game_dir) {
-        let text = crate::sys::read_latin1(&d.join(creatures::WAVES_REL)).unwrap_or_default();
+        let text = crate::sys::read_game_text(&d.join(creatures::WAVES_REL)).unwrap_or_default();
         t.extend(types_in_wave_sections(&text, &secs));
     }
     t.into_iter().collect()
@@ -573,6 +573,8 @@ fn safe_rel(rel: &str) -> bool {
         && parts.len() >= 2
         && parts.len() <= 6
         && rel.len() <= 120
+        // (lists of files have spaces between them: creatures.ini's "; wrote:")
+        && !rel.contains(char::is_whitespace)
         && parts.iter().all(|p| crate::content::safe_part(p) && !crate::setup::record::windows_unsafe(p))
 }
 
@@ -688,7 +690,7 @@ pub fn pack_types(hl: &Path, game: &str, names: &[String], namespace: &str) -> R
     if wanted.is_empty() {
         return Ok(Pack::default());
     }
-    let ini = crate::sys::read_latin1(&hl.join(game).join(creatures::FILE_REL)).unwrap_or_default();
+    let ini = crate::sys::read_game_text(&hl.join(game).join(creatures::FILE_REL)).unwrap_or_default();
     let have: BTreeSet<String> = sections_in(&ini).into_iter().collect();
     // each wanted type and the custom types behind it, bases first
     let mut order: Vec<String> = Vec::new();
@@ -848,6 +850,11 @@ pub struct Parsed {
 }
 
 pub fn parse_pack(text: &str) -> Result<Parsed, String> {
+    parse_pack_with(text, &[])
+}
+
+/// `parse_pack`, where a type may also be based on these (the game it's for has them).
+fn parse_pack_with(text: &str, known: &[String]) -> Result<Parsed, String> {
     if text.len() > 64 << 10 || text.lines().any(|l| l.len() > 511) {
         return Err(crate::i18n::Msg::new("tools.creaturepack.creatureListDownloadToo", "The creature list in this download is too big.").en().into());
     }
@@ -940,7 +947,7 @@ pub fn parse_pack(text: &str) -> Result<Parsed, String> {
                         refs.push(if model { w } else { format!("sound/{w}") });
                     }
                 }
-                if low == "base" && !is_builtin(&v) && !p.types.contains(&v.to_ascii_lowercase()) {
+                if low == "base" && !is_builtin(&v) && !p.types.contains(&v.to_ascii_lowercase()) && !known.contains(&v.to_ascii_lowercase()) {
                     return Err(crate::i18n::Msg::new("tools.creaturepack.creatureDownloadBasedDoesnt", "A creature in the download is based on {{base}}, which it doesn't bring.").arg("base", &v).en());
                 }
                 p.body.push_str(&format!("{k} = {v}\n"));
@@ -984,7 +991,7 @@ pub fn find_pack(src: &Path) -> Option<(PathBuf, String)> {
     if !meta.is_file() || meta.len() > 64 << 10 {
         return None;
     }
-    crate::sys::read_latin1(&p).ok().map(|t| (p, t))
+    crate::sys::read_game_text(&p).ok().map(|t| (p, t))
 }
 
 /// A model or sound value's word, as the community list checks it (formats.py):
@@ -1016,6 +1023,9 @@ pub struct Block {
     pub files: Vec<String>,
     /// files the app put in the game for it (removed when no block needs them)
     pub wrote: Vec<String>,
+    /// what's in them as the app put them there (path -> SHA-256), for the ones it's known of: one
+    /// changed since isn't removed
+    pub sums: BTreeMap<String, String>,
     /// the app added a line break before the block (the file didn't end with one)
     joined: bool,
     pub body: String,
@@ -1025,7 +1035,28 @@ pub struct Block {
     pub npc: Vec<String>,
 }
 
+/// A file's SHA-256, as `; sum:` lines have it.
+fn file_sum(p: &Path) -> Option<String> {
+    let sum = super::credits::sha256_file(p);
+    (sum.len() == 64).then_some(sum)
+}
+
 impl Block {
+    /// Notes what's in the files it wrote (`rels`, just put in `dir`).
+    pub fn note_sums(&mut self, dir: &Path, rels: &[String]) {
+        for r in rels {
+            if let Some(sum) = file_sum(&dir.join(r)) {
+                self.sums.insert(r.clone(), sum);
+            }
+        }
+    }
+    /// Is the file at `p` still what the block wrote there (as far as it's known)?
+    pub fn unchanged(&self, rel: &str, p: &Path) -> bool {
+        match self.sums.iter().find(|(k, _)| k.eq_ignore_ascii_case(rel)) {
+            Some((_, sum)) => file_sum(p).as_ref() == Some(sum),
+            None => true,
+        }
+    }
     fn render(&self) -> String {
         let mut s = format!("{BLOCK_START}{}{} (shared creatures: Loner-Strike adds and removes this block)\n", self.id, if self.joined { " +nl" } else { "" });
         if !self.owner.is_empty() {
@@ -1040,6 +1071,11 @@ impl Block {
         }
         if !self.wrote.is_empty() {
             s.push_str(&format!("; wrote: {}\n", self.wrote.join(" ")));
+        }
+        for w in &self.wrote {
+            if let Some(sum) = self.sums.get(w) {
+                s.push_str(&format!("; sum: {sum} {w}\n"));
+            }
         }
         s.push_str(&self.body);
         s.push_str(&format!("{BLOCK_END}{}\n", self.id));
@@ -1068,6 +1104,8 @@ pub fn split_blocks(text: &str) -> (String, Vec<Block>) {
                 b.npc = r.split_whitespace().map(String::from).collect();
             } else if let Some(r) = t.strip_prefix("; wrote:") {
                 b.wrote = r.split_whitespace().map(String::from).collect();
+            } else if let Some((sum, rel)) = t.strip_prefix("; sum:").and_then(|r| r.trim().split_once(' ')) {
+                b.sums.insert(rel.to_string(), sum.to_string());
             } else {
                 b.body.push_str(t);
                 b.body.push('\n');
@@ -1120,7 +1158,7 @@ fn read_ini(game_dir: &Path) -> Result<String, String> {
     if !p.exists() {
         return Ok(String::new());
     }
-    crate::sys::read_latin1(&p).map_err(|e| crate::i18n::Msg::new("tools.creaturepack.couldntReadCreaturesIni", "Couldn't read creatures.ini ({{reason}}).").arg("reason", &e).en())
+    crate::sys::read_game_text(&p).map_err(|e| crate::i18n::Msg::new("tools.creaturepack.couldntReadCreaturesIni", "Couldn't read creatures.ini ({{reason}}).").arg("reason", &e).en())
 }
 
 fn write_ini(game_dir: &Path, text: &str, why: &str) -> Result<(), String> {
@@ -1130,7 +1168,7 @@ fn write_ini(game_dir: &Path, text: &str, why: &str) -> Result<(), String> {
         std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.creaturepack.couldntSaveCreaturesIni", "Couldn't save creatures.ini ({{reason}}).").arg("reason", &e).en())?;
     }
     crate::sys::make_writable(&p);
-    crate::sys::write_latin1_atomic(&p, text).map_err(|e| crate::i18n::Msg::new("tools.creaturepack.couldntSaveCreaturesIni", "Couldn't save creatures.ini ({{reason}}).").arg("reason", &e).en())
+    crate::sys::write_game_text_atomic(&p, text).map_err(|e| crate::i18n::Msg::new("tools.creaturepack.couldntSaveCreaturesIni", "Couldn't save creatures.ini ({{reason}}).").arg("reason", &e).en())
 }
 
 /// Whether a pack would go in (before anything else of the download is installed): it reads,
@@ -1142,7 +1180,7 @@ pub fn check_pack(game_dir: &Path, text: &str, namespace: &str) -> Result<Parsed
 }
 
 /// `replacing`: the package being updated (its own older block doesn't vouch for anything).
-fn check_for(game_dir: &Path, text: &str, namespace: &str, replacing: &str) -> Result<Parsed, String> {
+pub(super) fn check_for(game_dir: &Path, text: &str, namespace: &str, replacing: &str) -> Result<Parsed, String> {
     let p = parse_pack(text)?;
     let (user, blocks) = split_blocks(&read_ini(game_dir)?);
     let own: BTreeSet<String> = sections_in(&user).into_iter().collect();
@@ -1161,8 +1199,9 @@ fn check_for(game_dir: &Path, text: &str, namespace: &str, replacing: &str) -> R
     Ok(p)
 }
 
-/// A package may only define types named for whoever uploaded it. A type named for someone else
-/// is accepted only as a carried copy of one already installed from them, key for key.
+/// A package may only define types named for whoever uploaded it. A type named for someone else is
+/// a carried copy: its maker's own, installed here, is the one that's used, whatever version it is
+/// (the copy is never written: install_inner). Without that, the package can't go in.
 fn namespace_problem(p: &Parsed, installed: &[Block], namespace: &str) -> Option<String> {
     let slug = namespace.to_string();
     if !author_part(&slug) {
@@ -1174,12 +1213,10 @@ fn namespace_problem(p: &Parsed, installed: &[Block], namespace: &str) -> Option
             continue;
         }
         // (only its maker's own block vouches for it)
-        let mine = keys_of(&p.body, t);
-        if installed.iter().any(|b| b.owner == author && b.types.iter().any(|x| x == t) && keys_of(&b.body, t) == mine) {
+        if installed.iter().any(|b| b.owner == author && b.types.iter().any(|x| x == t)) {
             continue;
         }
-        let _ = author;
-        return Some(format!("{t} isn't the uploader's (theirs are named {slug}.…) and isn't the same as that creator's installed one, so it wasn't added. Install that creator's own item first."));
+        return Some(format!("It uses the creature {t}, which isn't the uploader's, and this game doesn't have it from its own maker. Get that creature from Community first (if it isn't there any more, this can't be installed)."));
     }
     None
 }
@@ -1213,8 +1250,10 @@ fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publ
         None => {
             // (a block already checked here: its own owner line says whose it is)
             let owner = split_blocks(text).1.first().map(|b| b.owner.clone()).unwrap_or_default();
-            let p = parse_pack(text)?;
-            let (user, _) = split_blocks(&read_ini(game_dir)?);
+            // (it may be based on another maker's type, which is there as its own block)
+            let here = read_ini(game_dir)?;
+            let p = parse_pack_with(text, &sections_in(&here))?;
+            let (user, _) = split_blocks(&here);
             if let Some(n) = p.types.iter().find(|t| sections_in(&user).contains(t)) {
                 return Err(crate::i18n::Msg::new("tools.creaturepack.theresAlreadyACreatureType", "There's already a creature type called {{name}} there, so it wasn't added.").arg("name", &n).en());
             }
@@ -1255,6 +1294,7 @@ fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publ
     let prev = blocks.iter().position(|b| b.id == id).map(|i| blocks.remove(i));
     let mut done = Done { types: p.types.clone(), ..Default::default() };
     let mut wrote: Vec<String> = Vec::new();
+    let mut fresh: Vec<String> = Vec::new(); // (those that are the download's right now)
     // (a map's files came in with the map: the store keeps them; nothing to copy or hand over)
     let copying: Vec<String> = if src.is_some() { own_files.iter().chain(own_npc.iter()).cloned().collect() } else { vec![] };
     for rel in &copying {
@@ -1267,6 +1307,7 @@ fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publ
             (Some(f), true) if crate::archive::same_file(f, &dest) => {
                 if ours {
                     wrote.push(rel.clone());
+                    fresh.push(rel.clone());
                 }
             }
             (Some(f), true) if ours => {
@@ -1277,6 +1318,7 @@ fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publ
                 crate::safety::before(TOOL, "update a shared creature's file", &dest);
                 std::fs::copy(&real, &dest).map_err(|e| crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
                 wrote.push(rel.clone());
+                fresh.push(rel.clone());
             }
             (Some(_), true) => done.kept.push(rel.clone()),
             (Some(f), false) => {
@@ -1289,6 +1331,7 @@ fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publ
                 }
                 std::fs::copy(&real, &dest).map_err(|e| crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
                 wrote.push(rel.clone());
+                fresh.push(rel.clone());
             }
             (None, true) => {}
             (None, false) => done.missing.push(rel.clone()),
@@ -1309,10 +1352,13 @@ fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publ
             }
         }
         let gone: Vec<String> = b.wrote.iter().filter(|w| !wrote.iter().any(|x| x.eq_ignore_ascii_case(w))).cloned().collect();
-        drop_files(game_dir, &gone, &mut blocks);
+        drop_files(game_dir, &gone, b, &mut blocks);
     }
     done.wrote = wrote.clone();
-    blocks.push(Block { id: id.to_string(), types: own_types, files: block_files, wrote, joined: false, body, owner, npc: own_npc });
+    let sums = prev.map(|b| b.sums).unwrap_or_default();
+    let mut block = Block { id: id.to_string(), types: own_types, files: block_files, wrote, sums, joined: false, body, owner, npc: own_npc };
+    block.note_sums(game_dir, &fresh);
+    blocks.push(block);
     let new = join_blocks(&user, &blocks);
     if new != old {
         write_ini(game_dir, &new, &format!("Add shared creatures from {id}"))?;
@@ -1327,19 +1373,22 @@ pub fn install_trusted(game_dir: &Path, id: &str, block: &str, src: Option<&Path
     install_inner(game_dir, id, block, src, None)
 }
 
-/// Files a block wrote that it no longer needs: passed to another block that needs them, else
-/// removed from the game.
-fn drop_files(game_dir: &Path, gone: &[String], others: &mut [Block]) -> Vec<String> {
+/// Files a block (`from`) wrote that it no longer needs: passed to another block that needs them,
+/// else removed from the game (one changed since it was written stays).
+fn drop_files(game_dir: &Path, gone: &[String], from: &Block, others: &mut [Block]) -> Vec<String> {
     let mut removed = Vec::new();
     for f in gone {
         if let Some(o) = others.iter_mut().find(|o| o.files.iter().chain(o.npc.iter()).any(|x| x.eq_ignore_ascii_case(f))) {
             if !o.wrote.iter().any(|x| x.eq_ignore_ascii_case(f)) {
                 o.wrote.push(f.clone());
+                if let Some(sum) = from.sums.get(f) {
+                    o.sums.insert(f.clone(), sum.clone());
+                }
             }
             continue;
         }
         let p = game_dir.join(f);
-        if safe_rel(f) && p.is_file() {
+        if safe_rel(f) && p.is_file() && from.unchanged(f, &p) {
             // (kept by the safety net first)
             crate::safety::before(TOOL, "remove a shared creature's file", &p);
             if std::fs::remove_file(&p).is_ok() {
@@ -1357,7 +1406,7 @@ pub fn uninstall_pack(game_dir: &Path, id: &str) -> Result<Vec<String>, String> 
     let (user, mut blocks) = split_blocks(&old);
     let Some(i) = blocks.iter().position(|b| b.id == id) else { return Ok(vec![]) };
     let b = blocks.remove(i);
-    let removed = drop_files(game_dir, &b.wrote, &mut blocks);
+    let removed = drop_files(game_dir, &b.wrote, &b, &mut blocks);
     write_ini(game_dir, &join_blocks(&user, &blocks), &format!("Remove shared creatures from {id}"))?;
     Ok(removed)
 }
@@ -1366,6 +1415,13 @@ pub fn uninstall_pack(game_dir: &Path, id: &str) -> Result<Vec<String>, String> 
 pub fn block_text(game_dir: &Path, id: &str) -> Option<String> {
     let (_, blocks) = split_blocks(&read_ini(game_dir).ok()?);
     blocks.into_iter().find(|b| b.id == id).map(|b| b.render())
+}
+
+/// The types a package's block is based on that aren't its own or the game's.
+pub fn bases_in_block(game_dir: &Path, id: &str) -> Vec<String> {
+    let (_, blocks) = split_blocks(&read_ini(game_dir).unwrap_or_default());
+    let Some(b) = blocks.into_iter().find(|b| b.id == id) else { return vec![] };
+    bases_of(&b.body).into_values().filter(|t| !is_builtin(t) && !b.types.contains(t)).collect()
 }
 
 /// Puts a kept block back as it was (Go back, or an update that failed), or takes the block
@@ -1382,14 +1438,17 @@ pub fn restore_block(game_dir: &Path, id: &str, kept: Option<&str>) -> Result<()
             for w in &n.wrote {
                 if b.files.iter().any(|x| x.eq_ignore_ascii_case(w)) && !b.wrote.iter().any(|x| x.eq_ignore_ascii_case(w)) {
                     b.wrote.push(w.clone());
+                    if let Some(sum) = n.sums.get(w) {
+                        b.sums.insert(w.clone(), sum.clone());
+                    }
                 }
             }
             let gone: Vec<String> = n.wrote.iter().filter(|w| !b.files.iter().any(|x| x.eq_ignore_ascii_case(w))).cloned().collect();
-            drop_files(game_dir, &gone, &mut blocks);
+            drop_files(game_dir, &gone, n, &mut blocks);
         }
         blocks.push(b);
     } else if let Some(n) = &now {
-        drop_files(game_dir, &n.wrote, &mut blocks);
+        drop_files(game_dir, &n.wrote, n, &mut blocks);
     }
     let new = join_blocks(&user, &blocks);
     if new != old {
@@ -1509,7 +1568,8 @@ pub fn repack_zip_with(zip_path: &Path, pack: &Pack, more: Vec<(String, Vec<u8>)
             let mut b = Vec::new();
             e.read_to_end(&mut b).map_err(|e| e.to_string())?;
             if name.to_ascii_lowercase().ends_with(".map") {
-                b = rewrite(&pack.rewrite_entities(&String::from_utf8_lossy(&b))).into_bytes();
+                // (a character a byte: its text can be in any alphabet or encoding)
+                b = byte_text(&rewrite(&pack.rewrite_entities(&crate::rcon::latin1(&b))));
             }
             w.start_file(name.as_str(), opts).map_err(|e| e.to_string())?;
             w.write_all(&b).map_err(|e| e.to_string())?;
@@ -1811,6 +1871,8 @@ pub fn npc_files_in_zip_maps(zip_path: &Path) -> Result<BTreeSet<String>, String
 
 /// A BSP (version 30) with its entity lump replaced: the new lump goes at the end (4-byte
 /// aligned) and the header points at it. The engine's map checksum skips the entity lump.
+/// `ents`: the lump as `bsp_entities` (or rcon::latin1) reads it, a character a byte, so text in
+/// any alphabet goes back as the bytes it was.
 pub fn bsp_with_entities(bsp: &[u8], ents: &str) -> Result<Vec<u8>, String> {
     if bsp.len() < 124 || u32::from_le_bytes([bsp[0], bsp[1], bsp[2], bsp[3]]) != 30 {
         return Err(crate::i18n::Msg::new("tools.creaturepack.thatMapFileIsntA", "That map file isn't a Half-Life map.").en().into());
@@ -1820,15 +1882,22 @@ pub fn bsp_with_entities(bsp: &[u8], ents: &str) -> Result<Vec<u8>, String> {
         out.push(0);
     }
     let off = out.len() as u32;
-    out.extend_from_slice(ents.as_bytes());
+    let lump = byte_text(ents);
+    out.extend_from_slice(&lump);
     out.push(0);
-    let len = ents.len() as u32 + 1;
+    let len = lump.len() as u32 + 1;
     out[4..8].copy_from_slice(&off.to_le_bytes());
     out[8..12].copy_from_slice(&len.to_le_bytes());
     Ok(out)
 }
 
-/// A BSP's entity lump as text.
+/// Text read a character a byte (rcon::latin1), as those bytes again. (Text that can't have been
+/// read that way: UTF-8.)
+fn byte_text(t: &str) -> Vec<u8> {
+    t.chars().map(|c| u8::try_from(c as u32).ok()).collect::<Option<Vec<u8>>>().unwrap_or_else(|| t.as_bytes().to_vec())
+}
+
+/// A BSP's entity lump as text, a character a byte.
 pub fn bsp_entities(bsp: &[u8]) -> Option<String> {
     if bsp.len() < 124 {
         return None;
@@ -1855,6 +1924,35 @@ mod tests {
     }
 
     const INI: &str = "; mine\n[tough_base]\nbase = brute\nhp = 900\n\n[runner_x]\nbase = tough_base\nmodel = models/qa/runner_x.mdl models/zombie.mdl\nsnd_die = qa/die.wav\nspeed = 320 ; fast\n\n[loner]\nbase = zombie\n";
+
+    /// A shared map's or prefab's text in other alphabets is the same after its creatures and
+    /// weapons are renamed.
+    #[test]
+    fn map_text_in_any_alphabet_survives_sharing() {
+        let renames: BTreeMap<String, String> = [("runner_x".to_string(), "gb11.runner_x".to_string())].into();
+        let weapons: BTreeMap<String, String> = [("plasma".to_string(), "gb11_plasma".to_string())].into();
+        let both = |t: &str| super::super::weaponkind::rewrite_refs(&rewrite_entity_text(t, &renames), &weapons);
+        for said in ["Добро пожаловать в подвал, хх", "Zażółć gęślą jaźń, Łódź", "欢迎", "Café à"] {
+            let text = |ty: &str, w: &str| format!("{{\n\"classname\" \"worldspawn\"\n\"message\" \"{said}\"\n}}\n{{\n\"classname\" \"ls_creature\"\n\"type\" \"{ty}\"\n\"weapon\" \"lsw:{w}\"\n\"note\" \"{said}\"\n}}\n");
+            for old_encoding in [false, true] {
+                // (one byte a letter, as an old Hammer wrote it)
+                let bytes = |t: String| -> Vec<u8> { if old_encoding { t.chars().map(|c| if c.is_ascii() { c as u8 } else { 0xE6 }).collect() } else { t.into_bytes() } };
+                let (before, after) = (bytes(text("runner_x", "plasma")), bytes(both(&text("runner_x", "plasma"))));
+                let mut bsp = vec![0u8; 124];
+                bsp[0] = 30;
+                bsp[4..8].copy_from_slice(&124u32.to_le_bytes());
+                bsp[8..12].copy_from_slice(&(before.len() as u32).to_le_bytes());
+                bsp.extend_from_slice(&before);
+                let new = bsp_with_entities(&bsp, &both(&bsp_entities(&bsp).unwrap())).unwrap();
+                let (off, len) = (u32::from_le_bytes(new[4..8].try_into().unwrap()) as usize, u32::from_le_bytes(new[8..12].try_into().unwrap()) as usize);
+                assert_eq!(&new[off..off + len - 1], &after[..], "{said}");
+                assert_eq!(new[off + len - 1], 0);
+                assert!(crate::rcon::latin1(&after).contains("lsw:gb11_plasma"));
+                // twice: still the same
+                assert_eq!(byte_text(&bsp_entities(&new).unwrap()), after);
+            }
+        }
+    }
 
     #[test]
     fn detection_in_graphs_entities_waves_and_bases() {
@@ -2171,8 +2269,20 @@ mod tests {
         install_pack(&gd, "mod-1", "[gb22.y]\nbase = runner\nhp = 5\n", None, "gb22").unwrap();
         install_pack(&gd, "mod-2", "[gb22.y]\nbase = runner\nhp = 5\n[gb11.z]\nbase = gb22.y\n", None, "gb11").unwrap();
         install_pack(&gd, "mod-1", "[gb22.y]\nbase = runner\nhp = 9\n", None, "gb22").unwrap();
-        // re-installing the old carried copy doesn't pin it again
-        assert!(install_pack(&gd, "mod-2", "[gb22.y]\nbase = runner\nhp = 5\n[gb11.z]\nbase = gb22.y\n", None, "gb11").unwrap_err().contains("isn't the uploader's"));
+        // re-installing the old carried copy doesn't pin it again: the maker's v2 is the one used
+        install_pack(&gd, "mod-2", "[gb22.y]\nbase = runner\nhp = 5\n[gb11.z]\nbase = gb22.y\n", None, "gb11").unwrap();
+        let t = std::fs::read_to_string(gd.join(creatures::FILE_REL)).unwrap();
+        assert!(t.matches("[gb22.y]").count() == 1 && t.contains("hp = 9") && !t.contains("hp = 5"), "{t}");
+        // (the maker's going takes it away, so the carrier can't go in again)
+        uninstall_pack(&gd, "mod-1").unwrap();
+        assert!(install_pack(&gd, "mod-2", "[gb22.y]\nbase = runner\nhp = 5\n[gb11.z]\nbase = gb22.y\n", None, "gb11").unwrap_err().contains("gb22.y"));
+        // its own block goes to a server where the maker's type is
+        let (hl2, server) = game("");
+        let block = block_text(&gd, "mod-2").unwrap();
+        assert!(install_trusted(&server, "mod-2", &block, None).is_err(), "nothing to be based on");
+        install_pack(&server, "mod-1", "[gb22.y]\nbase = runner\nhp = 9\n", None, "gb22").unwrap();
+        install_trusted(&server, "mod-2", &block, None).unwrap();
+        let _ = std::fs::remove_dir_all(&hl2);
         // and a block that isn't the owner's never vouches (one written by hand, say)
         let t = std::fs::read_to_string(gd.join(creatures::FILE_REL)).unwrap();
         let (u, mut b) = split_blocks(&t);
@@ -2215,8 +2325,12 @@ mod tests {
         install_pack(&gd, "mod-1", pack, None, "gb11").unwrap();
         // Bob's mode carries gb11.x: fine when it's the same as the one installed from Jam
         install_pack(&gd, "mod-2", "[gb11.x]\nbase = runner\nhp = 50\n[gb22.y]\nbase = gb11.x\n", None, "gb22").unwrap();
-        // ... but not a changed copy (that would replace Jam's creature)
-        assert!(install_pack(&gd, "mod-3", "[gb11.x]\nbase = runner\nhp = 9999\n", None, "gb22").unwrap_err().contains("isn't the uploader's"));
+        // ... and a changed copy never replaces Jam's creature: Jam's is the one that's used
+        install_pack(&gd, "mod-3", "[gb11.x]\nbase = runner\nhp = 9999\n[gb22.w]\nbase = gb11.x\n", None, "gb22").unwrap();
+        let t = std::fs::read_to_string(gd.join(creatures::FILE_REL)).unwrap();
+        assert!(!t.contains("9999") && t.matches("[gb11.x]").count() == 1, "{t}");
+        let (_, blocks) = split_blocks(&t);
+        assert_eq!(blocks.iter().find(|b| b.id == "mod-3").unwrap().types, vec!["gb22.w"]);
         let _ = std::fs::remove_dir_all(&hl);
     }
 
@@ -2560,5 +2674,29 @@ mod tests {
         assert!(!gd.join("models/gb7/qa/joe.mdl").exists());
         assert_eq!(std::fs::read_to_string(gd.join(creatures::FILE_REL)).unwrap(), before);
         let _ = std::fs::remove_dir_all(&hl);
+    }
+
+    #[test]
+    fn a_creatures_file_changed_since_stays() {
+        assert!(!safe_rel("models/gb7/a b.mdl") && !safe_rel("sound/a\tb.wav") && safe_rel("models/gb7/a.mdl"));
+        let root = std::env::temp_dir().join(format!("ls-cpack-sums-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let (gd, src) = (root.join("cstrike"), root.join("src"));
+        std::fs::create_dir_all(gd.join(creatures::FILE_REL).parent().unwrap()).unwrap();
+        std::fs::create_dir_all(src.join("models/gb7")).unwrap();
+        for f in ["a", "b"] {
+            std::fs::write(src.join(format!("models/gb7/{f}.mdl")), f).unwrap();
+        }
+        let text = "; files: models/gb7/a.mdl models/gb7/b.mdl\n[gb7.a]\nbase = zombie\nmodel = models/gb7/a.mdl\n[gb7.b]\nbase = zombie\nmodel = models/gb7/b.mdl\n";
+        // (twice: an update keeps what it knows)
+        for _ in 0..2 {
+            install_pack(&gd, "mod-1", text, Some(&src), "gb7").unwrap();
+        }
+        let b = split_blocks(&read_ini(&gd).unwrap()).1.remove(0);
+        assert_eq!((b.wrote.len(), b.sums.len()), (2, 2));
+        std::fs::write(gd.join("models/gb7/b.mdl"), "mine now").unwrap();
+        assert_eq!(uninstall_pack(&gd, "mod-1").unwrap(), vec!["models/gb7/a.mdl"]);
+        assert!(gd.join("models/gb7/b.mdl").is_file());
+        let _ = std::fs::remove_dir_all(&root);
     }
 }

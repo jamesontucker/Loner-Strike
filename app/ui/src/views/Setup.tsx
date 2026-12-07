@@ -28,7 +28,9 @@ export type Scan = { installs: SetupInstall[]; catalog: CatalogItem[]; native_ma
  *  `rate` is bytes a second, `left` seconds to go; both optional. */
 export type Transfer = { sent: number; total: number; rate?: number; left?: number };
 export type Step = { id: string; label: string; state: "pending" | "running" | "done" | "error"; detail?: string; game?: string; transfer?: Transfer; upload?: Transfer };
-export type Job = { id?: string; state: "idle" | "running" | "done" | "error"; kind?: string; steps: Step[]; progress: number; error?: string; failed_compiles?: string[]; notes?: string[]; other_brain?: string[] };
+export type Job = { id?: string; state: "idle" | "running" | "done" | "error"; kind?: string; steps: Step[]; progress: number; error?: string; failed_compiles?: string[]; notes?: string[]; other_brain?: string[]; to_build?: ToBuild[] };
+/** A Game Mode Studio mode a restore brought back that has to be built again (creations.rs). */
+export type ToBuild = { id: string; name: string; how: "build" | "studio" | "community" };
 
 const ratingOf = (c: CatalogItem) => {
   if (c.kind !== "mode") return null;

@@ -170,6 +170,56 @@ pub fn tighten(path: &Path) {
     let _ = path;
 }
 
+/// write_private for a secret in a game or server folder (gamesecrets.rs, users.ini): only this
+/// user can read it, as the game and every server the app starts run as this user. In a folder
+/// another user owns (an imported server that runs as its own user), the file is written in
+/// place and keeps its owner and mode, so that user's server can still read it. A link is
+/// followed, not replaced.
+pub fn write_secret(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    let path = &real_file(path);
+    if another_users(path) {
+        return std::fs::write(path, bytes);
+    }
+    write_private(path, bytes)
+}
+
+/// write_secret for Latin-1 text
+pub fn write_secret_latin1(path: &Path, text: &str) -> std::io::Result<()> {
+    write_secret(path, &latin1_bytes(text))
+}
+
+/// A secret written before write_secret existed: only this user can read it (left alone in
+/// another user's folder).
+pub fn tighten_secret(path: &Path) {
+    let path = &real_file(path);
+    if path.is_file() && !another_users(path) {
+        tighten(path);
+    }
+}
+
+/// What a link points at; any other path as it is
+fn real_file(path: &Path) -> PathBuf {
+    if std::fs::symlink_metadata(path).is_ok_and(|m| m.file_type().is_symlink()) {
+        return std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
+    }
+    path.to_path_buf()
+}
+
+/// Whether a file or the folder it's in is another user's
+fn another_users(path: &Path) -> bool {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        let me = unsafe { libc::geteuid() };
+        [Some(path), path.parent()].into_iter().flatten().any(|p| std::fs::metadata(p).is_ok_and(|m| m.uid() != me))
+    }
+    #[cfg(not(unix))]
+    {
+        let _ = path;
+        false
+    }
+}
+
 /// Moves a finished temporary file over `path`. On Windows an antivirus scan or the game
 /// reading the file can hold it for a moment, which fails the rename: tried a few times
 /// before giving up. The temporary file is removed when it fails.
@@ -387,6 +437,50 @@ pub fn write_latin1_atomic(path: &Path, text: &str) -> std::io::Result<()> {
 
 fn latin1_bytes(text: &str) -> Vec<u8> {
     text.chars().map(|c| if (c as u32) < 256 { c as u8 } else { b'?' }).collect()
+}
+
+/// A settings file with names people typed (weapons.ini, classes.ini, creatures.ini, modes.ini):
+/// UTF-8, which the plugins pass on as it is and the game draws (docs/notes/I18N-SCRIPTS.md).
+/// A line that isn't (Latin-1, from before 1.2 or by hand) is read as Latin-1.
+pub fn read_game_text(path: &Path) -> std::io::Result<String> {
+    std::fs::read(path).map(|b| game_text(&b))
+}
+
+/// read_game_text's decoding.
+pub fn game_text(bytes: &[u8]) -> String {
+    if let Ok(t) = std::str::from_utf8(bytes) {
+        return t.to_string();
+    }
+    let mut out = String::with_capacity(bytes.len() + 16);
+    for line in bytes.split_inclusive(|b| *b == b'\n') {
+        match std::str::from_utf8(line) {
+            Ok(t) => out.push_str(t),
+            Err(_) => out.extend(line.iter().map(|b| *b as char)),
+        }
+    }
+    out
+}
+
+/// Writes a file read_game_text reads, whole or not at all.
+pub fn write_game_text_atomic(path: &Path, text: &str) -> std::io::Result<()> {
+    write_atomic(path, &game_bytes(text))
+}
+
+/// write_game_text_atomic's encoding: UTF-8. A line read as Latin-1 by code that doesn't know
+/// better (each byte of its UTF-8 a character) goes back as the bytes it was, not encoded twice.
+pub fn game_bytes(text: &str) -> Vec<u8> {
+    if text.is_ascii() {
+        return text.as_bytes().to_vec();
+    }
+    let mut out = Vec::with_capacity(text.len());
+    for line in text.split_inclusive('\n') {
+        let raw: Option<Vec<u8>> = if line.is_ascii() { None } else { line.chars().map(|c| u8::try_from(c as u32).ok()).collect() };
+        match raw.filter(|b| std::str::from_utf8(b).is_ok()) {
+            Some(b) => out.extend(b),
+            None => out.extend_from_slice(line.as_bytes()),
+        }
+    }
+    out
 }
 
 /// A program the app ships for Linux servers, read whole: the file itself, or its .gz (the
@@ -919,5 +1013,29 @@ mod path_tests {
             assert!(same_game_dir(r"C:\Program Files (x86)\Steam\steamapps\common\Half-Life", ours));
             assert!(!same_game_dir(r"F:\Counter-Strike Condition Zero 1.2 build 2771", ours));
         }
+    }
+}
+
+#[cfg(test)]
+mod game_text_tests {
+    use super::*;
+
+    #[test]
+    fn names_in_any_alphabet_survive_a_game_file() {
+        let d = make_temp_dir(&std::env::temp_dir(), "ls-gametext").unwrap();
+        let p = d.join("weapons.ini");
+        for name in ["Мышь", "Ёх", "等离子步枪", "Łódź ćma", "Işık Ğ", "Café", "日本語", "à"] {
+            let text = format!("[a]\r\nname = {name}\r\n");
+            write_game_text_atomic(&p, &text).unwrap();
+            assert_eq!(std::fs::read(&p).unwrap(), text.as_bytes(), "{name}");
+            assert_eq!(read_game_text(&p).unwrap(), text);
+            // read the old way and written back: the same file
+            write_game_text_atomic(&p, &read_latin1(&p).unwrap()).unwrap();
+            assert_eq!(read_game_text(&p).unwrap(), text, "{name}");
+        }
+        // a line from before, in Latin-1, next to a new one
+        std::fs::write(&p, b"name = Caf\xe9\nname = \xd0\x9c\n").unwrap();
+        assert_eq!(read_game_text(&p).unwrap(), "name = Café\nname = М\n");
+        let _ = std::fs::remove_dir_all(&d);
     }
 }

@@ -1012,6 +1012,12 @@ impl MapStore {
                 continue;
             }
             let full = self.cstrike.join(dest);
+            // map hints that are here already (someone's own, or restored from a backup) stay,
+            // whichever game folder they're in: the download's are for a map with none
+            if hints_file(dest) && !full.exists() && game_dirs.iter().any(|d| exists_ci(d, dest)) {
+                kept.push(dest.clone());
+                continue;
+            }
             if full.exists() {
                 if dest.to_lowercase().ends_with(".bsp") {
                     already.push(stem(dest));
@@ -1340,6 +1346,11 @@ impl MapStore {
                     continue;
                 }
                 if let Some(full) = inside(&self.cstrike, &dest) {
+                    // map hints someone changed since are theirs: they outlive the download (and
+                    // an update, which takes the old version out first)
+                    if hints_file(&dest) && r["hashes"][dest.as_str()].as_str().is_none_or(|h| h != crate::tools::credits::sha256_file(&full)) {
+                        continue;
+                    }
                     if full.is_file() {
                         let _ = std::fs::remove_file(full);
                     }
@@ -1394,6 +1405,11 @@ impl AppFiles {
         });
         named_for_ours || self.0.contains(&r)
     }
+}
+
+/// A map's hints for the bots (tools/hints.rs).
+fn hints_file(rel: &str) -> bool {
+    rel.to_ascii_lowercase().ends_with(".lsh")
 }
 
 /// base/rel, only if rel stays inside base (no .., no absolute paths).
@@ -1625,6 +1641,38 @@ mod tests {
         assert!(hl.join("liblist.gam").exists());
         assert!(store.uninstall_section("maps", 1).is_err());
         assert!(store.records().contains_key("2"));
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// Map hints someone made or changed aren't removed with the map; the map's own are.
+    #[test]
+    fn uninstall_keeps_peoples_hints() {
+        let root = sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "storehints-").unwrap();
+        let (hl, app) = (root.join("hl"), root.join("app"));
+        let cs = hl.join("cstrike");
+        std::fs::create_dir_all(cs.join("maps")).unwrap();
+        std::fs::create_dir_all(&app).unwrap();
+        for m in ["de_same", "de_edited", "de_old"] {
+            std::fs::write(cs.join(format!("maps/{m}.bsp")), b"x").unwrap();
+            std::fs::write(cs.join(format!("maps/{m}.lsh")), b"lsh 1\ncamp 1 2 3\n").unwrap();
+        }
+        let sum = crate::tools::credits::sha256_file(&cs.join("maps/de_same.lsh"));
+        std::fs::write(cs.join("maps/de_edited.lsh"), b"lsh 1\ncamp 9 9 9\n").unwrap();
+        // (de_old: from before installs noted what's in their files)
+        let rec = json!({
+            "1": {"name": "A", "maps": ["de_same"], "files": ["maps/de_same.bsp", "maps/de_same.lsh"], "hashes": {"maps/de_same.lsh": sum.clone()}},
+            "2": {"name": "B", "maps": ["de_edited"], "files": ["maps/de_edited.bsp", "maps/de_edited.lsh"], "hashes": {"maps/de_edited.lsh": sum}},
+            "3": {"name": "C", "maps": ["de_old"], "files": ["maps/de_old.bsp", "maps/de_old.lsh"]},
+        });
+        std::fs::write(app.join("installed_maps.json"), rec.to_string()).unwrap();
+        let store = MapStore::new(&hl, &cs, &app, Arc::new(Mutex::new(None)));
+        for id in 1..=3 {
+            store.uninstall_section("maps", id).unwrap();
+        }
+        let has = |f: &str| cs.join("maps").join(f).exists();
+        assert!(!has("de_same.bsp") && !has("de_edited.bsp") && !has("de_old.bsp"));
+        assert!(!has("de_same.lsh") && has("de_edited.lsh") && has("de_old.lsh"));
+        assert_eq!(std::fs::read(cs.join("maps/de_edited.lsh")).unwrap(), b"lsh 1\ncamp 9 9 9\n");
         let _ = std::fs::remove_dir_all(&root);
     }
 

@@ -142,3 +142,46 @@ test("chain lightning: every link's beam is drawn, whatever the hit effects", as
   expect(beams.links[3][0]).toEqual(beams.links[2][1]);
   expect(beams.fx).toBeLessThanOrEqual(4 + 6);
 });
+
+test("a weapon is off until it's added to a mode: several at once, fine-tuned, and the Modes tab shows what's on", async ({ page }) => {
+  const sent = await open(page, "weapons", { live: { running: false } });
+  // a mode of your own comes first
+  await page.route("**/api/tools/studio/graphs", (r) => r.fulfill({ json: { graphs: [{ id: "mymode", name: "My mode", modified: 0, installed: true }] } }));
+  let graph: { graph: { weapons: unknown } } | null = null;
+  await page.route("**/api/tools/studio/graph/mymode", (r) => (r.request().method() === "POST" ? ((graph = r.request().postDataJSON()), r.fulfill({ json: { ok: true } })) : r.fulfill({ json: { graph: { schema: "loner-strike/graph", version: 4, mode: { id: "mymode", name: "My mode", description: "" }, variables: [], comments: [], nodes: [], edges: [] } } })));
+  await page.locator("button.cs-item").nth(1).click();
+  const head = page.locator(".sk-head");
+  await expect(head).toContainText("Not in any mode yet");
+  // nowhere yet: no way into a game to look for it
+  await expect(head.getByRole("button", { name: "Start a game" })).toHaveCount(0);
+  await head.getByRole("button", { name: "Add to a mode…" }).click();
+  const sheet = page.getByRole("dialog");
+  await expect(sheet.getByRole("checkbox").first()).not.toBeChecked();
+  await expect(sheet.locator(".ps-row").first()).toContainText("My mode");
+  await sheet.getByRole("checkbox", { name: "My mode" }).check();
+  await sheet.getByRole("checkbox", { name: "Classic" }).check();
+  await sheet.getByRole("spinbutton", { name: /Classic/ }).fill("1200");
+  await sheet.getByRole("button", { name: "Save" }).click();
+  await expect(page.locator(".toast")).toContainText("players type /weapons to buy it");
+  await expect(head).toContainText("On in 2 modes");
+  await expect(head.getByRole("button", { name: "Start a game" })).toBeVisible();
+  expect(sent.weaponModes).toEqual(expect.arrayContaining([expect.objectContaining({ mode: "classic", offers: [{ weapon: "pump", price: 1200, team: null, give: "buy" }] }), expect.objectContaining({ mode: "mymode", offers: [{ weapon: "pump", price: null, team: null, give: "buy" }] })]));
+  expect(graph!.graph.weapons).toEqual([{ weapon: "pump", price: null, team: null, give: "buy" }]);
+  // its modes open the same thing; taking it out of one
+  await head.getByRole("button", { name: "On in 2 modes" }).click();
+  await sheet.getByRole("checkbox", { name: "My mode" }).uncheck();
+  await sheet.getByRole("button", { name: "Save" }).click();
+  await expect(head).toContainText("On in Classic");
+  // the Modes tab: what's on, and nothing else; more added from a list
+  await page.getByRole("button", { name: "Modes", exact: true }).click();
+  await page.getByRole("option", { name: /Classic/ }).click();
+  await expect(page.locator(".ws-offers tr")).toHaveCount(1);
+  await page.getByRole("option", { name: /My mode/ }).click();
+  await expect(page.getByText("No custom weapons in this mode.")).toBeVisible();
+  await page.getByRole("button", { name: "Add weapons…" }).click();
+  await sheet.getByRole("checkbox", { name: /Medkit/ }).check();
+  await sheet.getByRole("button", { name: "Done" }).click();
+  await expect(page.locator(".ws-offers tr")).toHaveCount(1);
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect.poll(() => sent.weaponModes[sent.weaponModes.length - 1]).toMatchObject({ mode: "mymode", offers: [{ weapon: "medkit", give: "buy" }] });
+});

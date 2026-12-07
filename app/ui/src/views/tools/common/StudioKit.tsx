@@ -4,7 +4,6 @@
 import { Component, useId, type ReactNode } from "react";
 import { useNav } from "../../../store";
 import { BusyButton, Sheet } from "../../../ui";
-import { MenuButton } from "./Menu";
 import "./studiokit.css";
 import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
@@ -115,9 +114,9 @@ export function StudioHead({ name, state, action }: { name: string; /** none: no
   );
 }
 
-/** What a studio's head says and offers (both work alike): the modes it's on in, then Try it, Turn it
- *  on or Start a game, whichever comes next. */
-export function useHead({ modes, onIn, part, saved, live, loaded, busy, trying, server, texts, onModes, onTurnOn, onTry }: {
+/** What a studio's head says and offers (both work alike): the modes it's on in, then Try it, Add to
+ *  a mode or Start a game, whichever comes next. */
+export function useHead({ modes, onIn, part, saved, live, loaded, busy, trying, server, texts, onModes, onTry }: {
   /** this game's modes (none yet: not read) */
   modes: { id: string; name: string }[] | null;
   onIn: { id: string; name: string }[];
@@ -130,9 +129,9 @@ export function useHead({ modes, onIn, part, saved, live, loaded, busy, trying, 
   busy: boolean;
   trying: boolean;
   server?: boolean;
-  texts: { saveFirst: string; changeMap: string; noPlugin: string; notRunning: string; trying: string; turningOn: string };
+  texts: { saveFirst: string; changeMap: string; noPlugin: string; notRunning: string; trying: string };
+  /** opens the modes to choose from */
   onModes: () => void;
-  onTurnOn: (id: string) => void;
   onTry: () => void;
 }) {
   const state = part
@@ -140,7 +139,6 @@ export function useHead({ modes, onIn, part, saved, live, loaded, busy, trying, 
     : !modes
       ? null
       : { on: onIn.length > 0, onClick: onModes, text: !onIn.length ? tx("kit.offAll") : onIn.length === modes.length ? tx("kit.onAll") : onIn.length === 1 ? tx("kit.onOne", { mode: onIn[0].name }) : tx("kit.onSome", { count: onIn.length }) };
-  const off = (modes ?? []).filter((m) => !onIn.some((x) => x.id === m.id));
   const small = "btn small";
   const action =
     live?.running && live.plugin && loaded && saved ? (
@@ -148,7 +146,9 @@ export function useHead({ modes, onIn, part, saved, live, loaded, busy, trying, 
     ) : !saved ? (
       <WaitButton className={small} label={tx("kit.try")} why={texts.saveFirst} />
     ) : modes && !part && !onIn.length ? (
-      <MenuButton className={`${small} primary`} icon={false} disabled={busy} label={busy ? texts.turningOn : tx("kit.turnOn")} items={off.map((m) => ({ label: m.name, onClick: () => onTurnOn(m.id) }))} />
+      <button type="button" className={`${small} primary`} disabled={busy} onClick={onModes}>
+        {tx("kit.turnOn")}
+      </button>
     ) : live && !live.running && !server ? (
       <button type="button" className={small} title={texts.notRunning} onClick={() => useNav.getState().go("play")}>
         {tx("kit.play")}

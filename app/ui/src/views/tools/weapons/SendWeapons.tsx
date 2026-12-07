@@ -16,13 +16,14 @@ export function SendWeapons({ own, start, onClose }: { own: string[]; start?: st
   const servers = q.data?.servers ?? [];
   const [picked, setPicked] = useState<string[]>([]);
   const [names, setNames] = useState<string[]>(start && own.includes(start) ? [start] : []);
+  const [modes, setModes] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
   const [summary, setSummary] = useState<SendResult | null>(null);
   const toggle = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
   const run = async (label: string, ids: string[], add: string[], remove: string[]) => {
     setBusy(label);
     try {
-      const r = await sendWeapons(ids, add, remove);
+      const r = await sendWeapons(ids, add, remove, modes && add.length > 0);
       if (r.error) return toast(serverText(r), true);
       setSummary(r);
       toast(r.message ? serverText(r, "message") : tx("send.sent"), !r.ok);
@@ -64,6 +65,11 @@ export function SendWeapons({ own, start, onClose }: { own: string[]; start?: st
               ))}
             </fieldset>
           </div>
+        )}
+        {servers.length > 0 && (
+          <label className="tl-check cs-check">
+            <input type="checkbox" checked={modes} onChange={(e) => setModes(e.target.checked)} /> {tx("send.modes")}
+          </label>
         )}
         <div className="row">
           <BusyButton className="btn primary" busy={busy === "send"} disabled={!!busy || !picked.length || !names.length} label={tx("send.send")} busyLabel={tx("send.sending", { count: picked.length })} onClick={() => void run("send", picked, names, [])} />

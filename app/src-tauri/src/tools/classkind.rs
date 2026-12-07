@@ -68,7 +68,7 @@ fn credit_key(name: &str) -> String {
 }
 
 fn read_ini(dir: &Path) -> String {
-    crate::sys::read_latin1(&dir.join(FILE_REL)).unwrap_or_default()
+    crate::sys::read_game_text(&dir.join(FILE_REL)).unwrap_or_default()
 }
 
 fn m(key: &'static str, en: &'static str) -> String {
@@ -84,10 +84,11 @@ pub fn is_shared_name(name: &str) -> bool {
     weaponkind::is_shared_name(name)
 }
 
-/// A shared player model's name: `gb<id>_<m>` (31 at most), or the name as it is when it's
-/// someone's shared one already.
+/// A shared player model's name: `gb<id>_<m>` (31 at most), or the name as it is when it's under
+/// your name already. (One that came with someone else's class, in a remix of it, is packed under
+/// yours, like a weapon's files: a class may only bring models in its sharer's own folders.)
 pub fn shared_model(ns: &str, model: &str) -> String {
-    if is_shared_name(model) {
+    if model.starts_with(&format!("{ns}_")) {
         return model.to_string();
     }
     let mut n = format!("{ns}_{model}");
@@ -108,13 +109,6 @@ fn own_class(ini: &str, name: &str) -> Result<Class, String> {
 /// A file that isn't the game's own (doctor's stock lists): it goes with the class.
 fn custom(rel: &str) -> bool {
     !rel.is_empty() && weapons::safe_rel(rel) && !crate::fastdl::valves(rel)
-}
-
-/// Where a custom sound or sprite goes in the package (and the game it's installed in).
-fn relocated(rel: &str, ns: &str) -> String {
-    let top = rel.split('/').next().unwrap_or("");
-    let file = rel.rsplit('/').next().unwrap_or(rel);
-    format!("{top}/lsc/{ns}/{file}")
 }
 
 /// The files of a player model `m` that `dir` has: its .mdl and its textures file (<m>T.mdl).
@@ -164,6 +158,11 @@ pub fn files_of(c: &Class, dir: &Path) -> Vec<String> {
 /// and the weapons it names through `renames` (your own as they're shared); with the files to
 /// pack (path in the game → path in the package).
 pub fn pack(c: &Class, ns: &str, dir: &Path, renames: &BTreeMap<String, String>) -> (Class, Vec<(String, String)>) {
+    pack_in(c, ns, dir, renames, &mut weaponkind::Places::default())
+}
+
+/// `pack`, with where the rest of the package's files go (weaponkind::Places).
+fn pack_in(c: &Class, ns: &str, dir: &Path, renames: &BTreeMap<String, String>, places: &mut weaponkind::Places) -> (Class, Vec<(String, String)>) {
     let mut out = c.clone();
     out.name = shared_name(ns, &c.name);
     let mut files: Vec<(String, String)> = Vec::new();
@@ -195,7 +194,7 @@ pub fn pack(c: &Class, ns: &str, dir: &Path, renames: &BTreeMap<String, String>)
         if !custom(rel) {
             return rel.to_string();
         }
-        let to = relocated(rel, ns);
+        let to = places.place(rel, "lsc", ns);
         if !files.iter().any(|(_, t)| *t == to) {
             files.push((rel.to_string(), to.clone()));
         }
@@ -422,7 +421,7 @@ pub fn read_pack(src: &Path, namespace: &str, known: &[String]) -> Result<Option
     if !meta.is_file() || meta.len() > 256 << 10 {
         return Err(unreadable());
     }
-    let text = std::fs::read(&p).map(|b| b.iter().map(|c| *c as char).collect::<String>()).map_err(|_| unreadable())?;
+    let text = std::fs::read(&p).map(|b| crate::sys::game_text(&b)).map_err(|_| unreadable())?;
     let list = classes::parse(&text);
     if list.is_empty() {
         return Err(m("tools.classes.share.empty", "This download has no class in it (classes/classes.ini)."));
@@ -447,6 +446,10 @@ pub fn read_pack(src: &Path, namespace: &str, known: &[String]) -> Result<Option
     }
     if let Some(p) = classes::check(&list, &known).into_iter().find(|p| p.error) {
         return Err(format!("{}: {}", p.at, p.text));
+    }
+    // every file it brings is in its sharer's own folders, never the game's or another maker's
+    if let Some(f) = list.iter().flat_map(|c| files_of(c, src)).find(|f| !weaponkind::at_home(f, namespace) && src.join(f).exists()) {
+        return Err(Msg::new("tools.classes.share.fileNotTheirs", "The download brings {{file}}, which isn't in its sharer's own folder: it wasn't installed.").arg("file", &f).en());
     }
     Ok(Some(list))
 }
@@ -479,7 +482,7 @@ pub fn write_ini(p: &Path, text: &str, why: &str) -> Result<(), String> {
         std::fs::create_dir_all(d).map_err(fail)?;
     }
     crate::sys::make_writable(p);
-    crate::sys::write_latin1_atomic(p, &classes::block_note(text)).map_err(fail)
+    crate::sys::write_game_text_atomic(p, &classes::block_note(text)).map_err(fail)
 }
 
 /// Puts a block (id `id`) of shared classes into `game_dir` from an unpacked package `src`: only
@@ -510,9 +513,10 @@ pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> 
             }
         }
     }
+    // (only files in its sharer's own folders, like a creature's: read_pack refused any other)
     let mut wrote: Vec<String> = Vec::new();
     let mut kept: Vec<String> = Vec::new();
-    for rel in &files {
+    for rel in files.iter().filter(|f| weaponkind::at_home(f, namespace)) {
         let (Some(from), Some(dest)) = (weapons::inside(src, rel), weapons::inside(game_dir, rel)) else { continue };
         if !from.is_file() || std::fs::symlink_metadata(&from).map(|m| !m.is_file()).unwrap_or(true) {
             continue;
@@ -541,6 +545,7 @@ pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> 
     let p = game_dir.join(FILE_REL);
     let (user, mut blocks) = cp::split_blocks(&read_ini(game_dir));
     let (_, mut new) = cp::split_blocks(&b);
+    new.iter_mut().for_each(|b| b.note_sums(game_dir, &wrote));
     blocks.append(&mut new);
     write_ini(&p, &cp::join_blocks(&user, &blocks), "Install a shared class")?;
     Ok((names, kept))
@@ -617,16 +622,8 @@ pub fn drop_block(game_dir: &Path, id: &str) -> Result<(), String> {
     let (user, blocks) = cp::split_blocks(&text);
     let Some(gone) = blocks.iter().find(|b| b.id == id).cloned() else { return Ok(()) };
     let rest: Vec<cp::Block> = blocks.into_iter().filter(|b| b.id != id).collect();
-    for f in &gone.wrote {
-        if rest.iter().any(|b| b.files.iter().any(|x| x.eq_ignore_ascii_case(f))) {
-            continue;
-        }
-        let Some(path) = weapons::inside(game_dir, f) else { continue };
-        if path.is_file() {
-            crate::safety::before(TOOL, "remove a shared class's file", &path);
-            std::fs::remove_file(&path).map_err(|e| Msg::new("tools.classes.share.cantRemove", "Couldn't remove {{path}} ({{reason}}).").arg("path", f).arg("reason", &e).en())?;
-        }
-    }
+    let named: Vec<String> = classes::parse(&gone.body).iter().flat_map(|c| files_of(c, game_dir)).collect();
+    super::weaponsend::remove_written(game_dir, &gone, &rest, &named, &[], TOOL, "remove a shared class's file");
     write_ini(&p, &cp::join_blocks(&user, &rest), "Remove a shared class")
 }
 
@@ -675,6 +672,14 @@ pub fn own_users(game_dir: &Path, name: &str) -> Vec<String> {
     users(game_dir, graphs().as_deref(), &[name.to_string()], &Except::default(), "")
 }
 
+/// What else here uses one of these classes (besides the package `block`).
+pub fn users_here(game_dir: &Path, names: &[String], except: &Except, block: &str) -> Vec<String> {
+    if names.is_empty() {
+        return vec![];
+    }
+    users(game_dir, graphs().as_deref(), names, except, block)
+}
+
 /// The class names a value lists (space or comma between, `lsc:` allowed), lower case.
 fn names_in(v: &str) -> Vec<String> {
     v.split([' ', ',', '\t']).filter(|w| !w.is_empty()).map(|w| { let w = w.to_ascii_lowercase(); w.strip_prefix("lsc:").map(str::to_string).unwrap_or(w) }).collect()
@@ -703,7 +708,7 @@ pub fn users(game_dir: &Path, graphs: Option<&Path>, names: &[String], except: &
             if !except.mode.is_empty() && mode == except.mode.to_ascii_lowercase() {
                 continue;
             }
-            let Ok(body) = crate::sys::read_latin1(&e.path()) else { continue };
+            let Ok(body) = crate::sys::read_game_text(&e.path()) else { continue };
             if classes::parse_mode(&body).classes.iter().any(|o| names.contains(&o.class)) {
                 add(format!("the mode {mode}"));
             }
@@ -754,7 +759,7 @@ pub fn users(game_dir: &Path, graphs: Option<&Path>, names: &[String], except: &
         }
     }
     // custom weapons only these classes may hold (weapons.ini `classes =`)
-    let wini = crate::sys::read_latin1(&game_dir.join(weapons::FILE_REL)).unwrap_or_default();
+    let wini = crate::sys::read_game_text(&game_dir.join(weapons::FILE_REL)).unwrap_or_default();
     let (wuser, wblocks) = cp::split_blocks(&wini);
     for (n, body) in super::weaponsend::sections(&wuser) {
         if key_values(&body, "classes").iter().any(|v| named(v)) {
@@ -769,7 +774,7 @@ pub fn users(game_dir: &Path, graphs: Option<&Path>, names: &[String], except: &
         }
     }
     // creatures that hate (or ignore) players of one (`class:<name>`)
-    let cini = crate::sys::read_latin1(&game_dir.join(super::creatures::FILE_REL)).unwrap_or_default();
+    let cini = crate::sys::read_game_text(&game_dir.join(super::creatures::FILE_REL)).unwrap_or_default();
     let (cuser, cblocks) = cp::split_blocks(&cini);
     let hates = |body: &str| {
         let low = body.to_ascii_lowercase();
@@ -879,8 +884,9 @@ impl ClassBundle {
         self.classes.clear();
         self.files.clear();
         self.renames.clear();
+        let mut places = weaponkind::Places::default();
         for c in &self.own {
-            let (sc, files) = pack(c, ns, game_dir, weapon_renames);
+            let (sc, files) = pack_in(c, ns, game_dir, weapon_renames, &mut places);
             let sc = classes::rename_creatures(&sc, creature_renames);
             self.renames.insert(c.name.clone(), sc.name.clone());
             for f in files {
@@ -992,7 +998,7 @@ pub fn keep_block(game_dir: &Path, id: &str, keep: &Path) -> Result<bool, String
     let fail = |e: std::io::Error| Msg::new("tools.classes.share.cantKeep", "Couldn't keep the classes you have ({{reason}}).").arg("reason", &e).en();
     let _ = std::fs::remove_dir_all(keep);
     std::fs::create_dir_all(keep.join("files")).map_err(fail)?;
-    crate::sys::write_latin1_atomic(&keep.join("block.ini"), &cp::join_blocks("", std::slice::from_ref(b))).map_err(fail)?;
+    crate::sys::write_game_text_atomic(&keep.join("block.ini"), &cp::join_blocks("", std::slice::from_ref(b))).map_err(fail)?;
     for rel in &b.wrote {
         let Some(src) = weapons::inside(game_dir, rel).filter(|p| p.is_file()) else { continue };
         let dst = keep.join("files").join(rel);
@@ -1007,7 +1013,7 @@ pub fn keep_block(game_dir: &Path, id: &str, keep: &Path) -> Result<bool, String
 /// Puts block `id` back as `keep` has it, in place of whatever block `id` the game has now (an
 /// update's); without a kept block the current one just goes.
 pub fn restore_kept(game_dir: &Path, id: &str, keep: &Path) -> Result<(), String> {
-    let kept = std::fs::read(keep.join("block.ini")).ok().map(|b| b.iter().map(|c| *c as char).collect::<String>());
+    let kept = std::fs::read(keep.join("block.ini")).ok().map(|b| crate::sys::game_text(&b));
     drop_block(game_dir, id)?;
     let Some(kept) = kept else { return Ok(()) };
     let (_, mut old) = cp::split_blocks(&kept);
@@ -1495,5 +1501,54 @@ mod tests {
         let dir = tmp("k-game");
         assert_eq!(creature_types_for(&dir, &c), vec!["imp"]);
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_class_only_brings_files_in_its_makers_folders() {
+        let (game, src) = (tmp("home-game"), tmp("home-src"));
+        put(&src.join(PACK_INI), b"[gb42_x]\nname = X\nsnd_pick = weapons/ak47-1.wav\n");
+        put(&src.join("sound/weapons/ak47-1.wav"), b"RIFF not the game's");
+        assert!(install_block(&game, &src, "mod-1", "gb42").unwrap_err().contains("own folder"));
+        assert!(!game.join("sound/weapons/ak47-1.wav").exists() && !game.join(FILE_REL).exists());
+        std::fs::remove_file(src.join("sound/weapons/ak47-1.wav")).unwrap();
+        install_block(&game, &src, "mod-1", "gb42").unwrap();
+        // a remix of someone's class packs their model under the remixer's name
+        assert_eq!((shared_model("gb7", "gb42_guy"), shared_model("gb7", "gb7_guy"), shared_model("gb7", "guy")), ("gb7_gb42_guy".into(), "gb7_guy".into(), "gb7_guy".into()));
+        for d in [game, src] {
+            let _ = std::fs::remove_dir_all(d);
+        }
+    }
+
+    /// A community mode's classes go to a server with it: installed ones with their files, the
+    /// custom weapons they give, the creatures they spawn; all of it comes off again.
+    #[test]
+    fn a_modes_classes_go_to_a_server_with_it() {
+        use super::super::{classsend, creatures, weaponsend};
+        let (local, server, src) = (tmp("srv-hl").join("cstrike"), tmp("srv-hlds").join("cstrike"), tmp("srv-src"));
+        for d in [&local, &server] {
+            std::fs::create_dir_all(d.join(classes::MODES_DIR)).unwrap();
+        }
+        put(&src.join(weaponkind::BUNDLE_INI), b"[gb42_plasma]\nname = Plasma\n");
+        put(&src.join("sound/lsc/gb42/hi.wav"), b"RIFF hi");
+        put(&src.join(PACK_INI), b"[gb42_medic]\nname = Medic\nweapons = knife lsw:gb42_plasma\nsnd_pick = lsc/gb42/hi.wav\nability1 = creature type=gb42.imp count=1\n[gb42_tank]\nname = Tank\n");
+        weaponkind::install_bundle(&local, &src, "mod-5", "gb42").unwrap();
+        install_block(&local, &src, "mod-5", "gb42").unwrap();
+        put(&local.join(creatures::FILE_REL), b"; >>> from mod-5\n; owner: gb42\n; types: gb42.imp\n[gb42.imp]\nbase = zombie\n; <<< end mod-5\n");
+        put(&server.join(FILE_REL), b"[gb42_tank]\nname = The server's own\n");
+        let used: BTreeSet<String> = ["gb42_medic", "gb42_tank", "gb9_gone"].into_iter().map(String::from).collect();
+        let w = classsend::weapons_of(&local, &used);
+        assert_eq!(w.iter().collect::<Vec<_>>(), ["gb42_plasma"]);
+        weaponsend::carry_used(&local, &server, "mod-5", &w).unwrap();
+        for _ in 0..2 {
+            let v = classsend::carry_used(&local, &server, "mod-5", &used).unwrap();
+            assert_eq!((v["types"].clone(), v["skipped"].clone(), v["creatures"].clone()), (json!(["gb42_medic"]), json!(["gb42_tank"]), json!(["gb42.imp"])));
+        }
+        assert!(server.join("sound/lsc/gb42/hi.wav").is_file());
+        assert_eq!(weapons::parse(&std::fs::read_to_string(server.join(weapons::FILE_REL)).unwrap()).len(), 1);
+        classsend::drop_all(&server, "mod-5").unwrap();
+        assert!(!server.join("sound/lsc/gb42/hi.wav").exists());
+        assert_eq!(std::fs::read_to_string(server.join(FILE_REL)).unwrap(), "[gb42_tank]\nname = The server's own\n");
+        assert!(!std::fs::read_to_string(server.join(creatures::FILE_REL)).unwrap().contains("[gb42.imp]"));
+        assert!(classsend::carry_used(&local, &server, "bad id", &used).is_err());
     }
 }

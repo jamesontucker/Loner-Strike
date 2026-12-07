@@ -29,7 +29,7 @@ pub const ID: &str = "own:creatures";
 const INI: &str = "addons/amxmodx/configs/gamemodes/creatures.ini";
 
 fn read_ini(game_dir: &Path) -> String {
-    std::fs::read(game_dir.join(INI)).map(|b| b.iter().map(|c| *c as char).collect()).unwrap_or_default()
+    std::fs::read(game_dir.join(INI)).map(|b| crate::sys::game_text(&b)).unwrap_or_default()
 }
 
 /// Sections by lower-case name, several of one name joined (the game reads them in order).
@@ -81,8 +81,9 @@ pub fn status(local_game: &Path, server_game: &Path) -> Vec<Value> {
 
 const GM: &str = "addons/amxmodx/configs/gamemodes";
 
+/// (UTF-8 since 1.2, with Latin-1 lines from before: sys::game_text)
 fn read_latin1(p: &Path) -> String {
-    std::fs::read(p).map(|b| b.iter().map(|c| *c as char).collect()).unwrap_or_default()
+    std::fs::read(p).map(|b| crate::sys::game_text(&b)).unwrap_or_default()
 }
 
 /// The server's modes (modes.ini): (id, shown name).
@@ -172,7 +173,7 @@ pub fn add_to_mode(server_game: &Path, mode: &str, types: &[String]) -> Result<V
         std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveWhy", "Couldn't save it ({{reason}}).").arg("reason", &e).en())?;
     }
     crate::sys::make_writable(&path);
-    crate::sys::write_latin1_atomic(&path, &new).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveWhy", "Couldn't save it ({{reason}}).").arg("reason", &e).en())?;
+    crate::sys::write_game_text_atomic(&path, &new).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveWhy", "Couldn't save it ({{reason}}).").arg("reason", &e).en())?;
     Ok(add)
 }
 

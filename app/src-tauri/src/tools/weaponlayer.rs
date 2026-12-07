@@ -363,7 +363,7 @@ pub fn check(at: &str, more: &std::collections::BTreeMap<String, String>, names:
                             out.push(p(key, format!("{word}: there's no weapon named {v2} in this list."), true));
                         } else if k2 == "to" && word == "teleport" && !["proj", "hit", "aim"].contains(&v2.as_str()) {
                             out.push(p(key, "teleport: to is proj, hit or aim.".into(), true));
-                        } else if k2 == "type" && !super::weapons::valid_name(v2) {
+                        } else if k2 == "type" && !super::weapons::valid_name(v2) && !super::creaturepack::is_shared_name(v2) {
                             out.push(p(key, "creature: type is a Creature Studio type's name.".into(), true));
                         } else if k2 == "who" && word == "aura" && !["team", "enemy"].contains(&v2.to_ascii_lowercase().as_str()) {
                             out.push(p(key, "aura: who is team or enemy.".into(), true));

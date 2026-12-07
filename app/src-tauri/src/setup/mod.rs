@@ -319,11 +319,15 @@ pub struct JobView {
     /// The server a server job is setting up (None: not known, or not for one server)
     #[serde(skip_serializing_if = "Option::is_none")]
     pub server: Option<String>,
+    /// After a restore: the Game Mode Studio modes that have to be built again before they can be
+    /// played ({id, name, how}: creations.rs ToBuild)
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub to_build: Vec<crate::creations::ToBuild>,
 }
 
 impl JobView {
     pub fn idle() -> JobView {
-        JobView { id: String::new(), state: "idle".into(), kind: String::new(), game: None, steps: vec![], progress: 0.0, error: None, failed_compiles: vec![], notes: vec![], other_brain: vec![], server: None }
+        JobView { id: String::new(), state: "idle".into(), kind: String::new(), game: None, steps: vec![], progress: 0.0, error: None, failed_compiles: vec![], notes: vec![], other_brain: vec![], server: None, to_build: vec![] }
     }
 }
 
@@ -340,6 +344,11 @@ impl Job {
         v.kind = kind.into();
         v.steps = steps;
         Arc::new(Job { view: Mutex::new(v), current: Mutex::new(None) })
+    }
+
+    /// The modes a restore brought back unbuilt.
+    pub fn to_build(&self, modes: Vec<crate::creations::ToBuild>) {
+        self.view.lock().unwrap_or_else(|e| e.into_inner()).to_build = modes;
     }
 
     pub fn view(&self) -> JobView {
@@ -595,7 +604,8 @@ fn run_step<T>(job: &Job, id: &str, f: impl FnOnce() -> Result<T, String>) -> Re
     r
 }
 
-fn install_game(job: &Job, plan: &InstallPlan, ctx: &Ctx, g: &str) -> Result<(), String> {
+/// Ok(true): all of Loner-Strike's always-on plugins are this version's (install_game_with)
+fn install_game(job: &Job, plan: &InstallPlan, ctx: &Ctx, g: &str) -> Result<bool, String> {
     let mut rec = open_record(&plan.install, g)?;
     let r = install_game_with(job, plan, ctx, g, &mut rec);
     if r.is_err() {
@@ -605,7 +615,7 @@ fn install_game(job: &Job, plan: &InstallPlan, ctx: &Ctx, g: &str) -> Result<(),
     r
 }
 
-fn install_game_with(job: &Job, plan: &InstallPlan, ctx: &Ctx, g: &str, rec: &mut Record) -> Result<(), String> {
+fn install_game_with(job: &Job, plan: &InstallPlan, ctx: &Ctx, g: &str, rec: &mut Record) -> Result<bool, String> {
     let has = |id: &str| plan.steps.iter().any(|s| s.id == format!("{g}/{id}"));
     if has("metamod") {
         rec.begin("foundation");
@@ -674,10 +684,26 @@ fn install_game_with(job: &Job, plan: &InstallPlan, ctx: &Ctx, g: &str, rec: &mu
             Ok(())
         })?;
     }
-    rec.done("core", json!(shipped_version(ctx.res, "core")))?;
+    // (the game keeps an always-on plugin's last build when the new one didn't build: not up to
+    // date, so it's offered again)
+    let old = core::always_on_failed(&failed);
+    rec.done("core", core_version(ctx.res, &old))?;
+    if !old.is_empty() {
+        ctx.progress.note(&crate::i18n::Msg::new("setup.pluginsNotUpdated", "Loner-Strike's plugins aren't all up to date: these didn't build, so the game keeps the versions it had: {{plugins}}. Update again to retry.").arg("plugins", &old.join(", ")).en());
+    }
     // the Admins page's people in users.ini again (as at app start)
     crate::admins::sync_users_file(&rec.game);
-    Ok(())
+    Ok(old.is_empty())
+}
+
+/// What "core" is noted as: this version, or no version (so it counts as outdated) when always-on
+/// plugins didn't build (`failed`).
+fn core_version(res: &Path, failed: &[String]) -> Value {
+    if failed.is_empty() {
+        json!(shipped_version(res, "core"))
+    } else {
+        json!("")
+    }
 }
 
 /// Runs an install plan on this thread, reporting to job.
@@ -997,9 +1023,11 @@ pub fn install_into(job: &Job, plan: &InstallPlan, res: &Path, store: Option<Arc
     WATCH_GAME.store(!plan.install.dedicated && !cfg!(test), std::sync::atomic::Ordering::Relaxed);
     let r = (|| {
         for g in &plan.games {
-            install_game(job, plan, &ctx, g)?;
             // its plugins read the secret files' .ini names now: the old .txt/.json ones moved
-            crate::gamesecrets::migrate(&plan.install.hl.join(g).join("addons/amxmodx/data/gamemodes"));
+            // (not while one of them is still an older build)
+            if install_game(job, plan, &ctx, g)? {
+                crate::gamesecrets::migrate(&plan.install.hl.join(g).join("addons/amxmodx/data/gamemodes"));
+            }
         }
         Ok(())
     })();

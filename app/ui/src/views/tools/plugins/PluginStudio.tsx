@@ -7,7 +7,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePoll } from "../../../api";
 import { useDirty, useNav, useSaveOnQuit } from "../../../store";
-import { DraftBanner, discardDraft, useDraft } from "../common/drafts"; // 1.2
+import { gameTitle } from "../../../games";
+import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts"; // 1.2
 import { useToolArg } from "../../../stores/tools";
 import { useReportAddress } from "../common/address";
 import { useToolCrumbs } from "../common/shell";
@@ -361,14 +362,22 @@ export default function PluginStudio(_: ToolProps) {
     () => void discardDraft("plugins"),
   );
   // and a recovery copy while any is unsaved
+  // (for the game it was begun in: another game has its own plugins under the same names)
+  const draftGame = useRef("");
+  if (!dirty.size && ov.data) draftGame.current = ov.data.game;
   useDraft("plugins", dirty.size > 0, () => {
     const files = unsavedFiles();
-    return files.length ? { name: files.length === 1 ? files[0].name : tx("draftFiles", { count: files.length }), data: { files } } : null;
+    return files.length ? { name: files.length === 1 ? files[0].name : tx("draftFiles", { count: files.length }), data: { game: draftGame.current, files } } : null;
   });
   /** The recovery copy's files back in the editor, unsaved; the first one opened. */
-  const recover = async (d: { files?: DraftFile[] }) => {
+  const recover = async (d: { game?: string; files?: DraftFile[] }) => {
     const files = (d.files ?? []).filter((f) => ["mine", "game", "include"].includes(f.folder) && typeof f.text === "string");
-    if (!files.length || !mod.current) return;
+    if (!files.length || !mod.current) return false;
+    // (My plugins are the same in every game; the rest belong to the one they were opened in)
+    if (d.game !== ov.data?.game && files.some((f) => f.folder !== "mine")) {
+      toast(draftText("otherGame", { game: d.game ? gameTitle(d.game) : "" }), true);
+      return false;
+    }
     for (const f of files) {
       const k = keyOf(f.folder, f.name);
       // (what's on disk is the saved text, so going back to it reads as unchanged)
@@ -386,6 +395,7 @@ export default function PluginStudio(_: ToolProps) {
     dirtyRef.current = next;
     setDirty(next);
     setOpenAfter(files[0]);
+    return true;
   };
   // (opened once the page knows it's unsaved, so opening keeps the recovered text)
   const [openAfter, setOpenAfter] = useState<DraftFile | null>(null);
@@ -500,7 +510,7 @@ export default function PluginStudio(_: ToolProps) {
 
   return (
     <div className="ps">
-      <DraftBanner<{ files?: DraftFile[] }> tool="plugins" hidden={!editorReady} onRecover={recover} />
+      <DraftBanner<{ game?: string; files?: DraftFile[] }> tool="plugins" hidden={!editorReady || dirty.size > 0} onRecover={recover} />
       {!data.compiler && data.compilerProblem && <p className="ps-note warn"><Trans t={tx} k="youCanStillWriteAnd" vars={{ compilerProblem: data.compilerProblem }} /></p>}
       <div className="ps-main">
         <aside id="ps-files" className={`ps-files panel${filesOpen ? " open" : ""}`} aria-label={tx("pluginFiles")}>

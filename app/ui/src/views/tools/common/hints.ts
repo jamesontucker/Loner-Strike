@@ -99,6 +99,9 @@ type HintsState = {
   future: Hint[][];
   busy: string | null;
   error: string | null;
+  /** the map's hints couldn't be read: none can be placed or saved (they'd take the place of the
+   *  ones in the file) until a load works */
+  failed: boolean;
   load: (map: string, force?: boolean) => Promise<void>;
   set: (p: Partial<HintsState>) => void;
   /** a change you can undo */
@@ -116,6 +119,9 @@ type HintsState = {
 };
 
 export const isDirty = (s: Pick<HintsState, "hints" | "savedJson">) => JSON.stringify(s.hints) !== s.savedJson;
+
+/** Whether the map's hints are here to edit: read, and nothing on its way. */
+export const canEdit = (s: Pick<HintsState, "busy" | "failed">) => !s.busy && !s.failed;
 
 const round = (p: Vec3): Vec3 => [Math.round(p[0]), Math.round(p[1]), Math.round(p[2])];
 const yawTo = (from: Vec3, to: Vec3) => ((Math.round((Math.atan2(to[1] - from[1], to[0] - from[0]) * 180) / Math.PI) % 360) + 360) % 360;
@@ -149,25 +155,27 @@ export const useHints = create<HintsState>((set, get) => ({
   future: [],
   busy: null,
   error: null,
+  failed: false,
   load: async (map, force) => {
-    if (!force && get().map === map) return;
-    set({ map, file: null, hints: [], savedJson: "[]", sel: null, armed: null, route: [], past: [], future: [], busy: tx("readingHints"), error: null });
+    if (!force && get().map === map && !get().failed) return;
+    set({ map, file: null, hints: [], savedJson: "[]", sel: null, armed: null, route: [], past: [], future: [], busy: tx("readingHints"), error: null, failed: false });
     try {
       const r = await loadHints(map);
       if (get().map !== map) return;
       set({ file: r.file, hints: r.hints, savedJson: JSON.stringify(r.hints), busy: null });
     } catch (e) {
-      if (get().map === map) set({ busy: null, error: e instanceof Error ? e.message : String(e) });
+      if (get().map === map) set({ busy: null, failed: true, error: e instanceof Error ? e.message : String(e) });
     }
   },
   set: (p) => set(p),
   change: (next, sel) => {
     const s = get();
+    if (s.failed) return;
     set({ hints: next, past: [...s.past.slice(-99), s.hints], future: [], sel: sel === undefined ? s.sel : sel });
   },
   click: (p, pickRange = 40) => {
     const s = get();
-    if (s.busy) return;
+    if (!canEdit(s)) return;
     const at = round(p);
     if (s.armed && s.sel != null && s.hints[s.sel]) {
       const h = s.hints[s.sel];
@@ -220,6 +228,7 @@ export const useHints = create<HintsState>((set, get) => ({
   },
   save: async () => {
     const s = get();
+    if (s.failed) throw new Error(s.error ?? "");
     if (!s.map || s.busy) return "";
     const map = s.map;
     const hints = s.hints;

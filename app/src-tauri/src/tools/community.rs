@@ -1512,16 +1512,100 @@ pub fn start_try(st: &Shared, model: Model, id: i64, asked: Option<i64>, confirm
     start_try_with(st, model, id, asked, confirmed, said_yes_to, Some(false), 0)
 }
 
-/// The shared weapons an entry uses that this game doesn't have, as the question before
-/// installing: None when there's nothing to ask (none missing, or none Community has).
+/// Something shared an entry uses that this game doesn't have: what it is, its name, and the
+/// Community item that brings it (None: none on the list, or one that can't be installed).
+pub type Needed = (Kind, String, Option<Item>);
+
+/// The creature types of other makers an entry uses (its package carries a copy that only goes in
+/// once its maker's own is here) that this game doesn't have from them. Only the member a type is
+/// named for may provide it.
+fn creature_deps(it: &Item, idx: &Index, game_dir: &Path) -> Vec<(String, Option<Item>)> {
+    let mine = super::creaturepack::namespace_of(it.owner_id).unwrap_or_default();
+    let ini = crate::sys::read_game_text(&game_dir.join(super::creatures::FILE_REL)).unwrap_or_default();
+    let (_, blocks) = super::creaturepack::split_blocks(&ini);
+    it.creatures
+        .iter()
+        .filter_map(|c| c.name.split_once('.').map(|(ns, _)| (ns, &c.name)))
+        .filter(|(ns, n)| *ns != mine && !blocks.iter().any(|b| b.owner == *ns && b.types.contains(n)))
+        .map(|(ns, n)| {
+            let by = idx
+                .items
+                .iter()
+                .find(|i| i.kind == Kind::Creature && i.creatures.iter().any(|c| c.name == *n) && super::creaturepack::namespace_of(i.owner_id).as_deref() == Some(ns) && try_refusal(i.status).is_none() && !is_revoked(idx, i))
+                .cloned();
+            (n.clone(), by)
+        })
+        .collect()
+}
+
+/// What an entry itself uses that this game doesn't have: creatures, weapons, then classes (each
+/// may use the ones before it).
+pub fn needed(it: &Item, idx: &Index, game_dir: &Path) -> Vec<Needed> {
+    let kind = |k: Kind| move |(n, i): (String, Option<Item>)| (k, n, i);
+    let mut out: Vec<Needed> = creature_deps(it, idx, game_dir).into_iter().map(kind(Kind::Creature)).collect();
+    out.extend(super::weaponkind::deps(&it.needs_weapons, idx, game_dir).into_iter().map(kind(Kind::Weapon)));
+    out.extend(super::classkind::deps(&it.needs_classes, idx, game_dir).into_iter().map(kind(Kind::Class)));
+    out
+}
+
+/// `needed`, and what those items need in turn (as deep as an install goes), each once.
+pub fn all_needed(it: &Item, idx: &Index, game_dir: &Path) -> Vec<Needed> {
+    let mut out: Vec<Needed> = Vec::new();
+    let mut level: Vec<Item> = vec![it.clone()];
+    for _ in 0..MAX_DEPTH {
+        let mut next: Vec<Item> = Vec::new();
+        for i in &level {
+            for d in needed(i, idx, game_dir) {
+                if out.iter().any(|o| o.0 == d.0 && o.1 == d.1) {
+                    continue;
+                }
+                if let Some(by) = d.2.as_ref().filter(|by| (by.model, by.gb) != (it.model, it.gb)) {
+                    next.push(by.clone());
+                }
+                out.push(d);
+            }
+        }
+        level = next;
+    }
+    out
+}
+
+/// What an entry's install would also get from Community, in words ("gb7_disc (Disc by Ann)").
+pub fn needed_words(it: &Item, idx: &Index, game_dir: &Path) -> Vec<String> {
+    all_needed(it, idx, game_dir).iter().filter_map(|(_, n, i)| i.as_ref().map(|i| format!("{n} ({} by {})", i.name, i.author))).collect()
+}
+
+/// `needed_words` for a page, from the list as it's known.
+pub fn needed_for(model: &str, id: i64, game_dir: &Path) -> Vec<String> {
+    let idx = index_cached();
+    let Some(model) = Model::parse(model) else { return vec![] };
+    idx.items.iter().find(|i| i.model == model && i.gb == id).map(|i| needed_words(i, &idx, game_dir)).unwrap_or_default()
+}
+
+/// A package's own creature types against what its listing named before the player said yes:
+/// None to go on, else the question naming the ones it didn't (said yes to as "creature:<type>").
+pub fn creatures_gate(src: &Path, listed: &[super::creaturepack::ItemCreature], said_yes_to: &[String]) -> Result<Option<Value>, String> {
+    let Some((_, text)) = super::creaturepack::find_pack(src) else { return Ok(None) };
+    let types = super::creaturepack::parse_pack(&text)?.types;
+    let new: Vec<&String> = types.iter().filter(|t| !listed.iter().any(|c| c.name == **t) && !said_yes_to.contains(&format!("creature:{t}"))).collect();
+    if new.is_empty() {
+        return Ok(None);
+    }
+    let mut codes = said_yes_to.to_vec();
+    codes.extend(new.iter().map(|t| format!("creature:{t}")));
+    let q = format!("It brings creature types its listing doesn't name: {}. They go into your creatures.ini as its own block (removed with it). Install it?", new.iter().map(|t| t.as_str()).collect::<Vec<_>>().join(", "));
+    Ok(Some(json!({"ok": false, "needsConfirm": q, "riskCodes": codes, "creatures": new})))
+}
+
+/// How deep what's shared may use what's shared.
+const MAX_DEPTH: u8 = 3;
+
+/// The shared things an entry uses (and what they use) that this game doesn't have, as the question
+/// before installing: None when there's nothing to ask (none missing, or none Community has).
 pub fn weapons_question(it: &Item, idx: &Index, game_dir: &Path) -> Option<Value> {
     // (and the shared classes it uses: Class Studio's, asked in the same question, kind "class")
-    let deps: Vec<(Kind, String, Option<Item>)> = super::weaponkind::deps(&it.needs_weapons, idx, game_dir)
-        .into_iter()
-        .map(|(n, i)| (Kind::Weapon, n, i))
-        .chain(super::classkind::deps(&it.needs_classes, idx, game_dir).into_iter().map(|(n, i)| (Kind::Class, n, i)))
-        .collect();
-    let can: Vec<&(Kind, String, Option<Item>)> = deps.iter().filter(|(_, _, i)| i.is_some()).collect();
+    let deps = all_needed(it, idx, game_dir);
+    let can: Vec<&Needed> = deps.iter().filter(|(_, _, i)| i.is_some()).collect();
     if can.is_empty() {
         return None;
     }
@@ -1529,16 +1613,35 @@ pub fn weapons_question(it: &Item, idx: &Index, game_dir: &Path) -> Option<Value
         .iter()
         .map(|(k, n, i)| {
             let tr = i.as_ref().map(|x| trust(*k, Some(x), false));
-            json!({"name": n, "kind": if *k == Kind::Class { "class" } else { "weapon" }, "item": i.as_ref().map(|x| json!({"model": x.model, "id": x.gb, "name": x.name, "author": x.author})), "note": tr.and_then(|t| t.confirm)})
+            json!({"name": n, "kind": k, "item": i.as_ref().map(|x| json!({"model": x.model, "id": x.gb, "name": x.name, "author": x.author})), "note": tr.and_then(|t| t.confirm)})
         })
         .collect();
-    let names: Vec<String> = can.iter().map(|(_, n, i)| format!("{n} ({} by {})", i.as_ref().map(|x| x.name.as_str()).unwrap_or(""), i.as_ref().map(|x| x.author.as_str()).unwrap_or(""))).collect();
-    let what = match (can.iter().any(|d| d.0 == Kind::Weapon), can.iter().any(|d| d.0 == Kind::Class)) {
-        (true, true) => "custom weapons and classes",
-        (false, true) => "classes",
-        _ => "custom weapons",
-    };
+    let names = needed_words(it, idx, game_dir);
+    let words: Vec<&str> = [(Kind::Creature, "creatures"), (Kind::Weapon, "custom weapons"), (Kind::Class, "classes")].into_iter().filter(|(k, _)| can.iter().any(|d| d.0 == *k)).map(|(_, w)| w).collect();
+    let what = words.join(" and ");
     Some(json!({"ok": false, "askWeapons": list, "question": format!("It uses {what} this game doesn't have: {}. Get them from Community too?", names.join(", "))}))
+}
+
+/// Gets the shared creature types of other makers an entry uses that this game doesn't have, each
+/// from the Community creature that brings it. Returns the names added; Err names the one that
+/// didn't come.
+fn fetch_creatures(st: &Shared, entry: &Item, idx: &Index, game_dir: &Path, depth: u8) -> Result<Vec<String>, String> {
+    let missing = |n: &str| creature_deps(entry, idx, game_dir).iter().any(|(x, _)| x == n);
+    let mut added: Vec<String> = Vec::new();
+    for (n, it) in creature_deps(entry, idx, game_dir) {
+        let Some(it) = it.filter(|_| missing(&n)) else { continue };
+        let v = start_try_with(st, it.model, it.gb, None, true, &[], Some(true), depth + 1).map_err(|e| format!("Couldn't get the creature {n} from Community ({e})."))?;
+        if v["ok"] != json!(true) {
+            let why = v["needsConfirm"].as_str().map(|q| format!(" It asks first: {q} Open {} on Community to install it.", it.name)).unwrap_or_default();
+            return Err(format!("Couldn't get the creature {n} from Community.{why}"));
+        }
+        // (what it brought must really be the creature that was needed)
+        if missing(&n) {
+            return Err(format!("{} from Community didn't bring the creature {n} it's listed with, so the rest wasn't installed.", it.name));
+        }
+        added.extend(v["types"].as_array().into_iter().flatten().filter_map(|x| x.as_str().map(String::from)));
+    }
+    Ok(added)
 }
 
 /// Gets the shared classes `needs` names that this game doesn't have, each from the Community
@@ -1597,7 +1700,7 @@ fn fetch_weapons(st: &Shared, needs: &[String], idx: &Index, game_dir: &Path, de
 /// `start_try`, with the shared weapons it uses: `with_weapons` true gets the missing ones first
 /// (each its own Community weapon, noted in the library), false skips them, None asks.
 pub fn start_try_with(st: &Shared, model: Model, id: i64, asked: Option<i64>, confirmed: bool, said_yes_to: &[String], with_weapons: Option<bool>, depth: u8) -> Result<Value, String> {
-    if depth > 3 {
+    if depth > MAX_DEPTH {
         return Err("Its custom weapons need each other in a loop, so they weren't installed.".into());
     }
     let game = st.local_game().ok_or(NO_GAME)?;
@@ -1626,7 +1729,7 @@ pub fn start_try_with(st: &Shared, model: Model, id: i64, asked: Option<i64>, co
     // the shared custom weapons it uses that aren't here: asked, then fetched first (each its own
     // Community weapon), or left out
     let mut weapons_added: Vec<String> = Vec::new();
-    if let Some(i) = it.as_ref().filter(|i| !i.needs_weapons.is_empty() || !i.needs_classes.is_empty()) {
+    if let Some(i) = it.as_ref() {
         match with_weapons {
             None => {
                 if let Some(q) = weapons_question(i, &idx, &game.dir) {
@@ -1634,7 +1737,8 @@ pub fn start_try_with(st: &Shared, model: Model, id: i64, asked: Option<i64>, co
                 }
             }
             Some(true) => {
-                weapons_added = fetch_weapons(st, &i.needs_weapons, &idx, &game.dir, depth)?;
+                weapons_added = fetch_creatures(st, i, &idx, &game.dir, depth)?;
+                weapons_added.extend(fetch_weapons(st, &i.needs_weapons, &idx, &game.dir, depth)?);
                 // (the classes after the weapons: a shared class may carry one of them too)
                 weapons_added.extend(fetch_classes(st, &i.needs_classes, &idx, &game.dir, depth)?);
             }
@@ -1708,6 +1812,7 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
             }
         }
         let r = install_namespace(it.as_ref()).and_then(|ns| {
+            super::weaponkind::precheck(&game.dir, &src, &src.join(super::weaponkind::BUNDLE_LOGIC), &key, &ns)?;
             // the custom weapons its drops name (packed with it): in first, with their logic
             let names = super::weaponkind::install_bundle(&game.dir, &src, &key, &ns)?;
             let logic = super::weaponkind::install_logic(st, &src.join(super::weaponkind::BUNDLE_LOGIC), &names, &key);
@@ -1747,10 +1852,20 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
         // the creature types its behaviors spawn first (creatures/creatures.ini, the same checks as a
         // map's or mode's creatures: its own types under its uploader's name), then the weapons
         let key = note.key();
+        match creatures_gate(&src, it.as_ref().map(|i| i.creatures.as_slice()).unwrap_or_default(), said_yes_to) {
+            Ok(None) => {}
+            other => {
+                let _ = std::fs::remove_dir_all(&tmp);
+                return other.map(|q| q.unwrap_or_default());
+            }
+        }
         let r = install_namespace(it.as_ref()).and_then(|ns| {
+            // (everything it brings is checked before any of it is written)
+            super::weaponkind::precheck(&game.dir, &src, &src, &key, &ns)?;
             let pack = super::creaturepack::find_pack(&src).map(|(_, t)| t);
+            let mut types: Vec<String> = Vec::new();
             if let Some(t) = &pack {
-                super::creaturepack::install_pack(&game.dir, &key, t, Some(&src), &ns)?;
+                types = super::creaturepack::install_pack(&game.dir, &key, t, Some(&src), &ns)?.types;
             }
             let r = super::weaponkind::install(&game.dir, &src, &ns, note.clone());
             if r.is_err() && pack.is_some() {
@@ -1758,7 +1873,6 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
             }
             r.map(|mut v| {
                 if pack.is_some() {
-                    let types: Vec<String> = it.as_ref().map(|i| i.creatures.iter().map(|c| c.name.clone()).collect()).unwrap_or_default();
                     if !types.is_empty() {
                         let m = format!("{} Brings the creatures it spawns: {}.", v["message"].as_str().unwrap_or(""), types.join(", "));
                         v["message"] = json!(m);
@@ -1782,7 +1896,7 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
                     Ok(v)
                 }
                 Err(e) => {
-                    let _ = super::weaponkind::uninstall(&game.dir, &note.key());
+                    let _ = super::weaponsend::drop_block(&game.dir, &note.key());
                     let _ = super::creaturepack::uninstall_pack(&game.dir, &note.key());
                     Err(e)
                 }
@@ -1810,7 +1924,17 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
         }
         // (named for the uploader the community list verified: never what the package says;
         // anything failing takes all of it back out)
-        let r = install_namespace(it.as_ref()).and_then(|ns| super::classkind::install(st, &game.dir, &src, &ns, note.clone()));
+        match creatures_gate(&src, it.as_ref().map(|i| i.creatures.as_slice()).unwrap_or_default(), said_yes_to) {
+            Ok(None) => {}
+            other => {
+                let _ = std::fs::remove_dir_all(&tmp);
+                return other.map(|q| q.unwrap_or_default());
+            }
+        }
+        let r = install_namespace(it.as_ref()).and_then(|ns| {
+            super::weaponkind::precheck(&game.dir, &src, &src.join(super::weaponkind::BUNDLE_LOGIC), &note.key(), &ns)?;
+            super::classkind::install(st, &game.dir, &src, &ns, note.clone())
+        });
         let _ = std::fs::remove_dir_all(&tmp);
         return r;
     }
@@ -1856,6 +1980,9 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
             }
             // its creatures (creatures/creatures.ini) go in the game, where maps made with it play
             let pack = super::creaturepack::find_pack(&src).map(|(_, t)| t);
+            if pack.is_some() || src.join(super::weaponkind::BUNDLE_INI).is_file() {
+                super::weaponkind::precheck(&game.dir, &src, &src.join(super::weaponkind::BUNDLE_LOGIC), &note.key(), &install_namespace(it.as_ref())?)?;
+            }
             if let Some(t) = &pack {
                 super::creaturepack::install_pack(&game.dir, &note.key(), t, Some(&src), &install_namespace(it.as_ref())?)?;
             }
@@ -2047,7 +2174,7 @@ fn sha256_file(p: &Path) -> std::io::Result<String> {
 pub fn mode_choices(game_dir: &Path, graphs: &Path, lib: &[super::communitylib::Installed]) -> Vec<Value> {
     let gm = game_dir.join("addons/amxmodx/configs/gamemodes");
     let mut seen = std::collections::HashSet::new();
-    crate::extras::parse_modes(&crate::sys::read_latin1(&gm.join("modes.ini")).unwrap_or_default())
+    crate::extras::parse_modes(&crate::sys::read_game_text(&gm.join("modes.ini")).unwrap_or_default())
         .into_iter()
         .filter(|(id, _)| safe_mode_id(id) && seen.insert(id.clone()))
         .filter_map(|(id, name)| {
@@ -2376,7 +2503,7 @@ pub fn build_package(m: &MapFile, r: &Readiness, req: &PublishReq, out_dir: &Pat
     let mut map = r.map.clone();
     map.modes = req.modes.iter().map(|x| x.trim().to_ascii_lowercase()).filter(|x| safe_mode_id(x)).take(12).collect();
     map.modes.dedup();
-    let names = crate::extras::parse_modes(&crate::sys::read_latin1(&m.hl.join(&m.game).join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default());
+    let names = crate::extras::parse_modes(&crate::sys::read_game_text(&m.hl.join(&m.game).join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default());
     let known = r.map.mode_refs.clone();
     map.mode_refs = map
         .modes
@@ -4968,5 +5095,51 @@ mod unlist_tests {
         // an older app's reader would take both as hidden; ours too where it matters (out of lists)
         let old = parse_index(br#"{"schema": 1, "items": [{"kind": "map", "gb": 4, "name": "d", "map": {"name": "d"}, "status": "something-new"}]}"#).unwrap();
         assert_eq!(old.items[0].status, Status::Hidden);
+    }
+
+    #[test]
+    fn everything_an_install_would_also_get_is_named() {
+        let game = std::env::temp_dir().join(format!("ls-comm-needed-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&game);
+        let ini = game.join(super::super::creatures::FILE_REL);
+        std::fs::create_dir_all(ini.parent().unwrap()).unwrap();
+        let creature = |n: &str| super::super::creaturepack::ItemCreature { name: n.into(), ..Default::default() };
+        let weapon = |n: &str| super::super::weaponkind::ItemWeapon { name: n.into(), ..Default::default() };
+        let item = |gb: i64, owner: i64, kind: Kind, name: &str| Item { gb, owner_id: owner, kind, name: name.into(), author: "Ann".into(), ..Default::default() };
+        // a mode that uses a weapon, which spawns someone's creature and switches to another weapon
+        let mode = Item { needs_weapons: vec!["gb7_disc".into()], ..item(1, 42, Kind::Mode, "Discs") };
+        let disc = Item { weapons: vec![weapon("gb7_disc")], creatures: vec![creature("gb7.own"), creature("gb9.wolf")], needs_weapons: vec!["gb8_saw".into()], ..item(2, 7, Kind::Weapon, "Disc") };
+        let saw = Item { weapons: vec![weapon("gb8_saw")], needs_weapons: vec!["gb7_disc".into(), "gb6_gone".into()], ..item(3, 8, Kind::Weapon, "Saw") };
+        let wolf = Item { creatures: vec![creature("gb9.wolf")], ..item(4, 9, Kind::Creature, "Wolf") };
+        let fake = Item { creatures: vec![creature("gb9.wolf")], ..item(5, 66, Kind::Creature, "Not theirs") };
+        let idx = Index { schema: 1, items: vec![fake, mode.clone(), disc, saw, wolf], ..Default::default() };
+        let names = |it: &Item| all_needed(it, &idx, &game).into_iter().map(|(_, n, i)| (n, i.map(|i| i.gb))).collect::<Vec<_>>();
+        assert_eq!(names(&mode), [("gb7_disc".to_string(), Some(2)), ("gb9.wolf".into(), Some(4)), ("gb8_saw".into(), Some(3)), ("gb6_gone".into(), None)]);
+        let q = weapons_question(&mode, &idx, &game).unwrap();
+        for w in ["gb7_disc (Disc by Ann)", "gb9.wolf (Wolf by Ann)", "gb8_saw (Saw by Ann)", "creatures"] {
+            assert!(q["question"].as_str().unwrap().contains(w), "{q}");
+        }
+        assert_eq!(q["askWeapons"].as_array().unwrap().len(), 4);
+        assert_eq!(q["askWeapons"][1]["kind"], "creature");
+        // there already, from its own maker: not asked about (another's block doesn't count)
+        std::fs::write(&ini, "; >>> from mod-5\n; owner: gb66\n; types: gb9.wolf\n[gb9.wolf]\n; <<< end mod-5\n").unwrap();
+        assert!(names(&mode).iter().any(|(n, _)| n == "gb9.wolf"));
+        std::fs::write(&ini, "; >>> from mod-4\n; owner: gb9\n; types: gb9.wolf\n[gb9.wolf]\n; <<< end mod-4\n").unwrap();
+        assert!(!names(&mode).iter().any(|(n, _)| n == "gb9.wolf"));
+        assert!(weapons_question(&item(9, 1, Kind::Map, "Plain"), &idx, &game).is_none());
+
+        // the package's own creatures, not the listing's, are what's asked about
+        let src = game.join("pkg");
+        std::fs::create_dir_all(src.join("creatures")).unwrap();
+        assert!(creatures_gate(&src, &[], &[]).unwrap().is_none());
+        std::fs::write(src.join(super::super::creaturepack::PACK_FILE), "[gb7.a]\nbase = zombie\n[gb7.b]\nbase = zombie\n").unwrap();
+        assert!(creatures_gate(&src, &[creature("gb7.a"), creature("gb7.b")], &[]).unwrap().is_none());
+        let ask = creatures_gate(&src, &[creature("gb7.a")], &["server_commands".into()]).unwrap().unwrap();
+        assert!(ask["needsConfirm"].as_str().unwrap().contains("gb7.b") && !ask["needsConfirm"].as_str().unwrap().contains("gb7.a"));
+        assert_eq!(ask["riskCodes"], json!(["server_commands", "creature:gb7.b"]));
+        assert!(creatures_gate(&src, &[creature("gb7.a")], &["creature:gb7.b".into()]).unwrap().is_none());
+        std::fs::write(src.join(super::super::creaturepack::PACK_FILE), "[zombie]\nhp = 1\n").unwrap();
+        assert!(creatures_gate(&src, &[], &[]).is_err());
+        let _ = std::fs::remove_dir_all(&game);
     }
 }

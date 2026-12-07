@@ -41,9 +41,6 @@ pub const EFFECTS: [&str; 5] = ["none", "tracer", "explode", "fire", "freeze"];
 pub const TEAMS: [&str; 3] = ["any", "t", "ct"];
 /// how a mode hands a weapon out (<mode>.weapons.ini)
 pub const GIVES: [&str; 3] = ["buy", "spawn", "off"];
-/// gm_customweapons' lsw_no_default_modes: modes whose point is one stock weapon offer none
-/// unless their own list says so
-pub const NO_DEFAULT_MODES: &[&str] = &["knife", "grenadewar", "deagle", "awp", "scoutz", "pistols", "gungame", "gungame_team", "gungame_solo", "hns", "kreedz", "surf", "soccerjam", "race", "deathrun", "jailbreak"];
 
 /// A stock weapon a custom one stands on. Mirrors BASES in gm_customweapons.sma.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize)]
@@ -739,12 +736,47 @@ pub fn name_problem(n: &str) -> Option<String> {
     None
 }
 
+/// Why a shown name doesn't fit: the game counts bytes, so `max` English letters, but half as many
+/// Cyrillic or a third as many Chinese ones (more would be cut off in the middle of a letter).
+pub fn shown_too_long(v: &str, max: usize) -> Option<String> {
+    use crate::i18n::Msg;
+    if v.len() <= max {
+        return None;
+    }
+    Some(if v.chars().count() > max {
+        Msg::new("tools.classes.shownLong", "Keep it to {{max}} characters.").arg("max", max).en()
+    } else {
+        Msg::new("tools.weapons.shownBytes", "That's too long for the game. It has room for {{max}} plain letters (A to Z), or about {{half}} with accents or in Cyrillic or Greek, or {{third}} in Chinese, Japanese or Korean.").arg("max", max).arg("half", max / 2).arg("third", max / 3).en()
+    })
+}
+
+/// A note on a shown name in letters the game's own text can't draw (docs/notes/I18N-SCRIPTS.md):
+/// it's saved as it was typed, but players see boxes, or the letters in the wrong order.
+pub fn shown_undrawn(v: &str) -> Option<String> {
+    let undrawn = |c: char| {
+        matches!(c as u32,
+            0x0530..=0x08FF // Armenian, Hebrew, Arabic
+            | 0x0900..=0x0DFF // Devanagari and India's other scripts
+            | 0x0E00..=0x0E7F // Thai
+            | 0x10A0..=0x10FF | 0x1C90..=0x1CBF // Georgian
+            | 0xFB1D..=0xFDFF | 0xFE70..=0xFEFC // Hebrew and Arabic again
+            | 0x1F000.. // emoji
+        )
+    };
+    v.chars().any(undrawn).then(|| crate::i18n::Msg::new("tools.weapons.shownUndrawn", "The game can't draw some of these letters: players see boxes, or the letters in the wrong order. English, accented, Greek, Cyrillic, Chinese, Japanese and Korean letters work.").en())
+}
+
 fn file_ok(p: &str, dir: &str, ext: &str) -> bool {
     safe_rel(p) && p.to_ascii_lowercase().starts_with(&format!("{dir}/")) && p.to_ascii_lowercase().ends_with(ext) && p.len() < 96
 }
 
 /// What's wrong with these weapons, before anything is written. Errors stop a save; notes don't.
 pub fn check(list: &[Weapon]) -> Vec<Problem> {
+    check_with(list, &[])
+}
+
+/// `check`, for a list whose weapons may also name these (they come on their own).
+pub fn check_with(list: &[Weapon], others: &[String]) -> Vec<Problem> {
     let mut out = Vec::new();
     if list.len() > MAX_WEAPONS {
         out.push(problem("", "", format!("The game takes {MAX_WEAPONS} custom weapons: remove some."), true));
@@ -759,10 +791,13 @@ pub fn check(list: &[Weapon]) -> Vec<Problem> {
         }
         if w.display.trim().is_empty() {
             out.push(problem(at, "display", "Give it a name players see.", true));
-        } else if w.display.len() > MAX_DISPLAY {
-            out.push(problem(at, "display", format!("Keep the shown name to {MAX_DISPLAY} characters."), true));
+        } else if let Some(t) = shown_too_long(&w.display, MAX_DISPLAY) {
+            out.push(problem(at, "display", t, true));
         } else if w.display.contains(['"', ';', '%', '[', ']', '=', '|']) || w.display.chars().any(char::is_control) {
             out.push(problem(at, "display", crate::i18n::Msg::new("tools.weapons.displayChars", "The shown name can't have \" ; % [ ] = | or line breaks.").en(), true));
+        }
+        if let Some(t) = shown_undrawn(&w.display) {
+            out.push(problem(at, "display", t, false));
         }
         if w.base != "auto" && base(&w.base).is_none() {
             out.push(problem(at, "base", format!("{} isn't a stock weapon.", w.base), true));
@@ -820,7 +855,7 @@ pub fn check(list: &[Weapon]) -> Vec<Problem> {
             out.push(problem(at, "modes", "Mode ids are small letters, digits and _, space between.", true));
         }
         // the creative layer: effects, physics, behaviors, items
-        let names: Vec<&str> = list.iter().map(|x| x.name.as_str()).collect();
+        let names: Vec<&str> = list.iter().map(|x| x.name.as_str()).chain(others.iter().map(String::as_str)).collect();
         out.extend(super::weaponlayer::check(at, &w.more, &names, w.is_item()));
         if w.more.contains_key("proj_split") && w.projectile == "none" {
             out.push(problem(at, "proj_split", "Only a projectile splits: pick a projectile first.", false));
@@ -841,7 +876,8 @@ pub fn check(list: &[Weapon]) -> Vec<Problem> {
 
 /// A game file a weapon may name, write or remove: a relative path under models/ (.mdl), sound/
 /// (.wav), sprites/ (.spr, or its HUD entry weapon_lsw_<name>.txt), plain parts only: never
-/// absolute, no drive letter or `:`, no backslash, no `..`, no names Windows can't hold.
+/// absolute, no drive letter or `:`, no backslash, no `..`, no spaces (lists of files have those
+/// between them), no names Windows can't hold.
 pub fn safe_rel(rel: &str) -> bool {
     let low = rel.to_ascii_lowercase();
     let parts: Vec<&str> = rel.split('/').collect();
@@ -852,6 +888,7 @@ pub fn safe_rel(rel: &str) -> bool {
     kind_ok
         && !rel.starts_with('/')
         && !rel.contains(['\\', ':'])
+        && !rel.contains(char::is_whitespace)
         && (2..=6).contains(&parts.len())
         && rel.len() <= 120
         && parts.iter().all(|p| *p != ".." && *p != "." && crate::content::safe_part(p) && !crate::setup::record::windows_unsafe(p))
@@ -952,7 +989,8 @@ pub fn write_offers(mode: &str, offers: &[Offer]) -> String {
             "{} {} {} {}\n",
             o.weapon,
             o.price.map(|p| p.to_string()).unwrap_or_else(|| "-".into()),
-            o.team.clone().unwrap_or_else(|| "-".into()),
+            // (a shared mode's graph says it: only a word the file takes)
+            o.team.as_deref().filter(|t| TEAMS.contains(t)).unwrap_or("-"),
             o.give
         ));
     }
@@ -961,17 +999,6 @@ pub fn write_offers(mode: &str, offers: &[Offer]) -> String {
 
 pub fn mode_ok(m: &str) -> bool {
     !m.is_empty() && m.len() <= 31 && m.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'_')
-}
-
-/// What a mode offers without its own list (gm_customweapons `load_offer`).
-pub fn default_offer(mode: &str, list: &[Weapon]) -> Vec<Offer> {
-    if NO_DEFAULT_MODES.contains(&mode) {
-        return vec![];
-    }
-    list.iter()
-        .filter(|w| w.modes.trim().is_empty() || w.modes.split([' ', ',']).any(|m| m == mode))
-        .map(|w| Offer { weapon: w.name.clone(), price: None, team: None, give: "buy".into() })
-        .collect()
 }
 
 // ---- the files on disk --------------------------------------------------------------------------
@@ -1000,7 +1027,7 @@ pub fn read_text(p: &Path) -> Result<Option<String>, String> {
     match std::fs::metadata(p) {
         Err(_) => Ok(None),
         Ok(m) if m.len() > MAX_FILE => Err("That file is too big to be a settings file.".into()),
-        Ok(_) => crate::sys::read_latin1(p).map(Some).map_err(|e| format!("Couldn't read {}: {e}", p.display())),
+        Ok(_) => crate::sys::read_game_text(p).map(Some).map_err(|e| format!("Couldn't read {}: {e}", p.display())),
     }
 }
 
@@ -1011,7 +1038,7 @@ fn put(path: &Path, text: &str, reason: &str) -> Result<(), String> {
         std::fs::create_dir_all(d).map_err(|e| format!("Couldn't save {file}: {e}"))?;
     }
     crate::sys::make_writable(path);
-    crate::sys::write_latin1_atomic(path, text).map_err(|e| match e.kind() {
+    crate::sys::write_game_text_atomic(path, text).map_err(|e| match e.kind() {
         std::io::ErrorKind::PermissionDenied => format!("Loner-Strike isn't allowed to change {file}."),
         _ => format!("Couldn't save {file}: {e}"),
     })
@@ -1029,8 +1056,9 @@ fn stock_hud(f: &Files, base: &str) -> Option<String> {
 }
 
 /// Does a game file exist (the game's folder, cstrike, or Half-Life's)?
+/// (never outside them: a path that isn't one a weapon may name isn't looked for)
 fn game_has(f: &Files, rel: &str) -> bool {
-    [f.dir.clone(), f.hl.join("cstrike"), f.hl.join("valve")].iter().any(|d| d.join(rel).is_file())
+    safe_rel(rel) && [f.dir.clone(), f.hl.join("cstrike"), f.hl.join("valve")].iter().any(|d| d.join(rel).is_file())
 }
 
 /// Files a weapon names that the game doesn't have.
@@ -1404,7 +1432,8 @@ pub fn template_logic(template: &str, name: &str) -> Option<Value> {
     }))
 }
 
-/// Modes this game has, each with what it offers (its own list, or the default).
+/// Modes this game has, each with the custom weapons that are on in it: those its list names, and no
+/// others (gm_customweapons `load_offer`: no list, none).
 pub fn modes_status(f: &Files) -> Result<Value, String> {
     let text = read_text(&f.ini())?.unwrap_or_default();
     let (own, installed) = split(&text);
@@ -1415,11 +1444,8 @@ pub fn modes_status(f: &Files) -> Result<Value, String> {
     for (id, name) in modes {
         let file = read_text(&f.offers(&id))?;
         let own_list = file.is_some();
-        let offers = match &file {
-            Some(t) => parse_offers(t),
-            None => default_offer(&id, &all),
-        };
-        out.push(json!({"id": id, "name": name, "own": own_list, "noDefault": NO_DEFAULT_MODES.contains(&id.as_str()), "offers": offers}));
+        let offers = file.as_deref().map(parse_offers).unwrap_or_default();
+        out.push(json!({"id": id, "name": name, "own": own_list, "offers": offers}));
     }
     Ok(json!({"modes": out, "weapons": all.iter().map(|w| json!({"name": w.name, "display": w.display, "cost": w.cost, "team": w.team})).collect::<Vec<_>>()}))
 }
@@ -1428,7 +1454,7 @@ pub fn modes_status(f: &Files) -> Result<Value, String> {
 pub struct OffersReq {
     pub mode: String,
     pub offers: Vec<Offer>,
-    /// true: the file goes (back to the default offer)
+    /// true: the file goes (no custom weapon is on in the mode)
     #[serde(default)]
     pub reset: bool,
 }
@@ -1440,7 +1466,7 @@ pub fn save_offers(f: &Files, r: &OffersReq) -> Result<bool, String> {
     let p = f.offers(&r.mode);
     if r.reset {
         if p.is_file() {
-            crate::safety::before(TOOL, "Put a mode's weapons back", &p);
+            crate::safety::before(TOOL, "Take a mode's custom weapons away", &p);
             std::fs::remove_file(&p).map_err(|e| format!("Couldn't remove {}: {e}", p.display()))?;
             return Ok(true);
         }
@@ -1952,10 +1978,26 @@ mod tests {
         assert_eq!(o[0], Offer { weapon: "plasma".into(), price: Some(2000), team: Some("t".into()), give: "off".into() });
         assert_eq!(o[1], Offer { weapon: "shotty".into(), price: None, team: None, give: "spawn".into() });
         assert_eq!(parse_offers(&write_offers("classic", &o)), o);
-        let list = vec![defaults("a"), Weapon { modes: "br".into(), ..defaults("b") }];
-        assert_eq!(default_offer("classic", &list).len(), 1);
-        assert_eq!(default_offer("br", &list).len(), 2);
-        assert!(default_offer("knife", &list).is_empty());
+    }
+
+    /// A custom weapon is on only in the modes whose list names it: not in a mode without a list,
+    /// not because its own modes= names one, and not for being installed.
+    #[test]
+    fn weapons_are_off_until_a_mode_lists_them() {
+        let dir = std::env::temp_dir().join(format!("ls-weapon-off-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let f = Files { hl: dir.clone(), game: "cstrike".into(), dir: dir.join("cstrike"), label: "Test".into() };
+        std::fs::create_dir_all(f.dir.join(MODES_DIR)).unwrap();
+        std::fs::write(f.dir.join(MODES_DIR).join("modes.ini"), "classic \"Classic\"\nbr \"Battle Royale\"\nmine \"My Mode\"\n").unwrap();
+        std::fs::write(f.ini(), write("", &[defaults("plain"), Weapon { modes: "br".into(), ..defaults("silly") }])).unwrap();
+        let on = || -> Vec<(String, usize)> { modes_status(&f).unwrap()["modes"].as_array().unwrap().iter().map(|m| (m["id"].as_str().unwrap().to_string(), m["offers"].as_array().unwrap().len())).collect() };
+        assert!(on().iter().all(|(_, n)| *n == 0), "{:?}", on());
+        let offer = Offer { weapon: "silly".into(), price: None, team: None, give: "buy".into() };
+        assert!(save_offers(&f, &OffersReq { mode: "mine".into(), offers: vec![offer], reset: false }).unwrap());
+        assert_eq!(on().into_iter().filter(|(_, n)| *n > 0).collect::<Vec<_>>(), vec![("mine".to_string(), 1)]);
+        assert!(save_offers(&f, &OffersReq { mode: "mine".into(), offers: vec![], reset: true }).unwrap());
+        assert!(on().iter().all(|(_, n)| *n == 0));
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

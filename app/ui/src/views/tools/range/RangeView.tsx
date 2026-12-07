@@ -7,6 +7,7 @@ import { Stopped, useRevive } from "../assets/context3d";
 import { canDraw } from "../assets/modelMesh";
 import { soundUrl } from "../creatures/creaturesApi";
 import { loadKit, type Kit } from "./kits";
+import { isOn, useLayers } from "./layers";
 import { RangeSim, type Act, type Event, type Setup } from "./sim";
 import { RangeStage, type Angle, type Kits, type Turned, type View } from "./stage";
 import { SoundPlayer } from "./sounds";
@@ -189,6 +190,9 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
       stage.current?.setView(view);
     }
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+  // a layer switched in the View menu
+  const shown = useLayers();
+  useEffect(() => stage.current?.layersOn(), [shown]);
   useEffect(() => stage.current?.setView(view), [view]);
   useEffect(() => {
     if (stage.current) stage.current.speed = speed;
@@ -228,7 +232,7 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
   return (
     <div ref={box} className="rg-view" data-state="idle" role="group" aria-label={label}>
       <div ref={over} className="rg-over" aria-hidden="true" />
-      {inset && <span className={`rg-inset rg-inset-${view}`} aria-hidden="true" />}
+      {inset && isOn(place, "inset") && <span className={`rg-inset rg-inset-${view}`} aria-hidden="true" />}
       {revive.stopped && <Stopped onRetry={revive.retry} />}
       {turned && !revive.stopped && (place === "class" || view === "side") && (
         <button type="button" className="btn small v3d-home" onClick={() => stage.current?.resetView()}>

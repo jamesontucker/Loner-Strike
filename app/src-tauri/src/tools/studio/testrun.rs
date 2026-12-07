@@ -409,7 +409,7 @@ fn run(st: &Shared, g: Graph) -> Result<Value, String> {
     let text = crate::sys::read_latin1(&pini).unwrap_or_default().replace(&format!("{plugin}.amxx"), &format!("{plugin}.amxx debug"));
     write(&pini, &text)?;
     // bots only, no limits; the baseline first: Classic (or the first mode listed)
-    let modes = crate::extras::parse_modes(&crate::sys::read_latin1(&am.join("configs/gamemodes/modes.ini")).unwrap_or_default());
+    let modes = crate::extras::parse_modes(&crate::sys::read_game_text(&am.join("configs/gamemodes/modes.ini")).unwrap_or_default());
     let base = modes.iter().map(|(m, _)| m.clone()).find(|m| m == "classic").or_else(|| modes.iter().map(|(m, _)| m.clone()).find(|m| *m != g.mode.id)).unwrap_or_else(|| g.mode.id.clone());
     use_mode(&am, &base)?;
     let data = am.join("data/gamemodes");
