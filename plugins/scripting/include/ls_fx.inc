@@ -100,6 +100,95 @@ stock g_lsfxShotN[33], g_lsfxSecN[33], Float:g_lsfxSecAt[33], g_lsfxSkipped;
 /* ---- stock sprites ---- */
 stock g_lsfxBeam, g_lsfxSmoke, g_lsfxExplode, g_lsfxBlood, g_lsfxSpray, g_lsfxRing, g_lsfxGlow, g_lsfxShake, g_lsfxFade;
 
+/* ---- files: a broken model or one too many stops the server, so both are checked first ---- */
+
+/* what's left for the game and the mode's own plugins of the engine's 512 models and 512 sounds
+   (they come after ours: some 190 and 310 with a stock mode), besides the map's own brush models */
+#define LSFX_MODEL_ROOM 240
+#define LSFX_SOUND_ROOM 380
+stock g_lsfxMapModels = -1;
+
+/* how many brush models (doors, walls, buttons...) this map has: the engine counts each as a model */
+stock lsfx_map_models()
+{
+	if (g_lsfxMapModels >= 0)
+		return g_lsfxMapModels;
+	g_lsfxMapModels = 0;
+	new p[80], map[64], len = 0;
+	get_mapname(map, charsmax(map));
+	formatex(p, charsmax(p), "maps/%s.bsp", map);
+	new f = fopen(p, "rb", true);
+	if (f)
+	{
+		/* (a .bsp: the version, then 15 lumps' place and length; the 15th is the models, 64 bytes each) */
+		fseek(f, 4 + 14 * 8 + 4, SEEK_SET);
+		fread(f, len, BLOCK_INT);
+		fclose(f);
+		g_lsfxMapModels = clamp(len / 64, 0, 512);
+	}
+	return g_lsfxMapModels;
+}
+
+stock bool:g_lsfxModelsFull, bool:g_lsfxSoundsFull;
+
+/* does this model (.mdl) or sprite (.spr) read as one? (the engine ends the server on one that doesn't) */
+stock bool:lsfx_file_good(const p[])
+{
+	new n = strlen(p);
+	if (n < 5)
+		return false;
+	new size = file_size(p, FSOPT_BYTES_COUNT, true), f = fopen(p, "rb", true);
+	if (!f)
+		return false;
+	new id = 0, ver = 0, len = 0;
+	fread(f, id, BLOCK_INT);
+	fread(f, ver, BLOCK_INT);
+	new bool:good;
+	if (equali(p[n - 4], ".mdl"))
+	{
+		/* "IDST", version 10, and no shorter than it says it is */
+		fseek(f, 72, SEEK_SET);
+		fread(f, len, BLOCK_INT);
+		good = id == 0x54534449 && ver == 10 && size >= 244 && 0 < len <= size;
+	}
+	else
+		good = id == 0x50534449 && ver == 2 && size > 44;
+	fclose(f);
+	return good;
+}
+
+/* precaches a model or sprite (call it in plugin_precache): its number, 0 when it can't be used (logged) */
+stock lsfx_model(const p[])
+{
+	if (!lsfx_file_good(p))
+	{
+		log_amx("[effects] %s is broken (not a whole model or sprite): not used", p);
+		return 0;
+	}
+	if (g_lsfxModelsFull || lsfx_map_models() >= 510 - LSFX_MODEL_ROOM)
+	{
+		log_amx("[effects] %s isn't loaded: the game's 512 models are nearly used up", p);
+		return 0;
+	}
+	new i = precache_model(p);
+	if (i >= 510 - LSFX_MODEL_ROOM - lsfx_map_models())
+		g_lsfxModelsFull = true;
+	return i;
+}
+
+/* the same for a sound (its file already found): 1, or 0 when there's no room */
+stock lsfx_sound(const p[])
+{
+	if (g_lsfxSoundsFull)
+	{
+		log_amx("[effects] sound %s isn't loaded: the game's 512 sounds are nearly used up", p);
+		return 0;
+	}
+	if (precache_sound(p) >= 511 - LSFX_SOUND_ROOM)
+		g_lsfxSoundsFull = true;
+	return 1;
+}
+
 stock lsfx_precache()
 {
 	g_lsfxBeam = precache_model("sprites/laserbeam.spr");
@@ -289,7 +378,7 @@ stock lsfx_sprite_file(const p[])
 		log_amx("[effects] missing %s: the effect's stock sprite is used", p);
 		return 0;
 	}
-	return precache_model(p);
+	return lsfx_model(p);
 }
 
 /* "kind key=value ... | kind ..." into out (max at most); call it in plugin_precache (a named
