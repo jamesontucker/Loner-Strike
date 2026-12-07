@@ -29,6 +29,8 @@ export function ViewMenu({ place, layers, measures = [], cameras, camera, onCame
   useEffect(() => {
     if (open) first.current?.querySelector<HTMLElement>("input:checked, input")?.focus();
   }, [open]);
+  // (a weapon's marks, trails and ammo are the game's; a class's path is the studio's)
+  const game: Layer[] = place === "weapon" ? layers.filter((l) => l === "hits" || l === "path" || l === "ammo") : [];
   const all = [...layers, ...measures];
   const box = (l: Layer) => (
     <label key={l} className="vm-row">
@@ -55,9 +57,15 @@ export function ViewMenu({ place, layers, measures = [], cameras, camera, onCame
             ))}
           </fieldset>
         )}
+        {game.length > 0 && (
+          <fieldset>
+            <legend>{tx("inGame")}</legend>
+            {game.map(box)}
+          </fieldset>
+        )}
         <fieldset>
-          <legend>{tx(place === "class" ? "showHere" : "show")}</legend>
-          {layers.map(box)}
+          <legend>{tx("showHere")}</legend>
+          {layers.filter((l) => !game.includes(l)).map(box)}
         </fieldset>
         {measures.length > 0 && (
           <fieldset>

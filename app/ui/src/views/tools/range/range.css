@@ -72,3 +72,5 @@
 .rg-say { position: absolute; left: 0; top: 0; padding: 0 5px; border-radius: 2px; background: rgb(0 0 0 / 0.62); font-size: 12.5px; line-height: 17px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .rg-say[hidden] { display: none; }
 .rg-read { position: absolute; left: 8px; top: 48px; margin: 0; padding: 4px 8px; border: 0; border-radius: 3px; background: rgb(0 0 0 / 0.62); color: #fff; font: inherit; font-size: 13px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+/* (the studio's word, not the game's) */
+.rg-num.rg-said { padding: 1px 6px; border: 1px dashed currentColor; border-radius: 3px; background: rgb(0 0 0 / 0.6); }

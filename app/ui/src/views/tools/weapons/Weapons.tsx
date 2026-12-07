@@ -18,10 +18,11 @@ import { pickBase } from "./pickBase";
 import { safeWeapon } from "./safeWeapon";
 import { fromStock } from "./fromStock";
 import { errorText, useBusy } from "../common/api";
-import { DraftBanner, discardDraft, draftText, mayLeave, useDraft } from "../common/drafts";
+import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts";
+import { keepInGraph } from "../common/modeGraph";
 import { matches, searchWords } from "../common/search";
 import { useToolCrumbs } from "../common/shell";
-import { checkWeapons, giveInGame, liveStatus, modesStatus, plain, saveWeapons, weaponStatus, type Checked, type Problem, type Status, type Weapon, type WeaponRow } from "./weaponsApi";
+import { checkWeapons, giveInGame, liveStatus, modesStatus, plain, saveModeOffers, saveWeapons, weaponStatus, type Checked, type Offer, type Problem, type Status, type Weapon, type WeaponRow } from "./weaponsApi";
 import { WeaponForm } from "./WeaponForm";
 import { LayerForm } from "./LayerForm";
 import { findLogic, LogicGraph, logicId } from "./LogicGraph";
@@ -68,6 +69,8 @@ export default function Weapons() {
   const [sending, setSending] = useState(false);
   const [making, setMaking] = useState(false);
   const [choosing, setChoosing] = useState(false);
+  /** the modes' weapon lists changed here, by mode: like the weapons, they wait for Save (as in Class Studio) */
+  const [edits, setEdits] = useState<Record<string, Offer[]>>({});
   const modes = useQuery({ queryKey: ["tools", "weapons", "modes"], queryFn: ({ signal }) => modesStatus(signal) });
 
   const reset = (st: Status) => {
@@ -98,32 +101,51 @@ export default function Weapons() {
 
   const w = inst ? null : (list?.[Math.min(sel, (list?.length ?? 1) - 1)] ?? null);
   const installed = status.data?.installed.find((x) => x.name === inst) ?? null;
-  const dirty = !!list && !!saved && JSON.stringify(list) !== JSON.stringify(saved);
+  const changedModes = (e: Record<string, Offer[]>) => (modes.data?.modes ?? []).filter((m) => e[m.id] && JSON.stringify(e[m.id]) !== JSON.stringify(m.offers));
+  const changed = changedModes(edits).map((m) => m.id);
+  const dirty = (!!list && !!saved && JSON.stringify(list) !== JSON.stringify(saved)) || changed.length > 0;
   useDirty("weapons", dirty);
   // Save on the way out (QuitGuard), and a recovery copy while it's unsaved (common/drafts.tsx)
   const draftGame = status.data?.game ?? "";
-  useSaveOnQuit(
-    "weapons",
-    async () => {
-      if (!list) return true;
-      if (numberProblems(list).length) {
-        toast(tx("typeNumber"), true);
-        return false;
-      }
-      const r = await saveWeapons(list);
+  /** Saves everything: the weapons, then the modes' lists. Says what went wrong; what wasn't saved is still
+   *  here, unsaved. */
+  const put = async (l: Weapon[], quiet = false): Promise<boolean> => {
+    if (numberProblems(l).length) {
+      toast(tx("typeNumber"), true);
+      return false;
+    }
+    let said = "";
+    if (JSON.stringify(l) !== JSON.stringify(saved)) {
+      const r = await saveWeapons(l);
       if (r.error) {
         toast(serverText(r), true);
         return false;
       }
+      if (r.message) said = serverText(r, "message");
       if (r.status) {
         qc.setQueryData(["tools", "weapons"], r.status);
         reset(r.status);
-      } else setSaved(clone(list));
-      return true;
-    },
-    () => void discardDraft("weapons"),
-  );
-  useDraft("weapons", dirty, () => (list && !numberProblems(list).length ? { name: draftText("yourWeapons"), data: { game: draftGame, list } } : null));
+      } else setSaved(clone(l));
+    }
+    for (const m of changedModes(edits)) {
+      const offers = edits[m.id];
+      const r = await saveModeOffers(m.id, offers, !offers.length).catch((e) => ({ error: errorText(e) }) as Awaited<ReturnType<typeof saveModeOffers>>);
+      if (r.error) {
+        toast(tx("where.failed", { mode: modeName({ id: m.id, name: m.name }), why: serverText(r) }), true);
+        return false;
+      }
+      // (a mode made in Game Mode Studio: its graph has the list too)
+      const kept = await keepInGraph(m.id, { weapons: offers.length ? offers : null });
+      if (kept) toast(kept, true);
+      if (r.status) qc.setQueryData(["tools", "weapons", "modes"], r.status);
+    }
+    setEdits({});
+    if (!quiet) toast(said || tx("saved"));
+    await qc.invalidateQueries({ queryKey: ["tools", "weapons", "modes"] });
+    return true;
+  };
+  useSaveOnQuit("weapons", async () => !list || put(list, true), () => void discardDraft("weapons"));
+  useDraft("weapons", dirty, () => (list && !numberProblems(list).length ? { name: draftText("yourWeapons"), data: { game: draftGame, list, modes: edits } } : null));
   useToolCrumbs("weapons", tab === "modes" ? [{ label: tx("tab.modes") }] : installed ? [{ label: installed.display }] : w ? [{ label: w.display || w.name }] : null);
 
   const filtered = useMemo(() => {
@@ -195,20 +217,17 @@ export default function Weapons() {
   };
   const remove = async () => {
     if (!w) return;
-    if (!(await ask(tx("removeAsk", { weapon: w.display || w.name }), { ok: tx("remove"), danger: true }))) return;
+    if (!(await ask(tr("classes:removeAsk", { name: w.display || w.name }), { ok: tx("remove"), danger: true }))) return;
     setList(list.filter((x) => x.name !== w.name));
+    for (const m of modeList) if (m.offers.some((o) => o.weapon === w.name)) editMode(m.id, m.offers.filter((o) => o.weapon !== w.name));
     setSel(Math.max(0, sel - 1));
   };
-  const save = () =>
+  const save = () => run(tx("busy.saving"), () => put(list).catch((e) => toast(errorText(e), true)));
+  /** Saved first if need be, then on. */
+  const onceSaved = (next: () => void) =>
     run(tx("busy.saving"), async () => {
-      const r = await saveWeapons(list);
-      if (r.error) return toast(serverText(r), true);
-      toast(r.message ? serverText(r, "message") : tx("saved"));
-      if (r.status) {
-        qc.setQueryData(["tools", "weapons"], r.status);
-        reset(r.status);
-      }
-      void qc.invalidateQueries({ queryKey: ["tools", "weapons", "modes"] });
+      if (errors.length) return toast(errors[0].text, true);
+      if (!dirty || (await put(list, true).catch((e) => (toast(errorText(e), true), false)))) next();
     });
   // an installed (community) weapon copied into your own (credited), then opened
   const remixIt = (name: string) =>
@@ -270,16 +289,21 @@ export default function Weapons() {
       </select>
     </label>
   );
-  // the modes it's on in: those whose list has it, and no others
-  const modeList = (modes.data?.modes ?? []).map((m) => ({ ...m, name: modeName({ id: m.id, name: m.name }) }));
+  // the modes it's on in, once it's saved: those whose list has it, and no others
+  const modeList = (modes.data?.modes ?? []).map((m) => ({ ...m, offers: edits[m.id] ?? m.offers, name: modeName({ id: m.id, name: m.name }) }));
+  const editMode = (id: string, offers: Offer[]) => setEdits((e) => ({ ...e, [id]: offers }));
   const part = w?.more?.part === "1";
   const inMode = (m: (typeof modeList)[number]) => !!w && m.offers.some((o) => o.weapon === w.name && o.give !== "off");
   const onIn = modeList.filter(inMode);
+  const offerFor = (list: Offer[]) => JSON.stringify(list.find((o) => o.weapon === w?.name));
+  /** its modes aren't what's saved */
+  const pending = !!w && ((onIn.length > 0 && !savedNames.includes(w.name)) || (modes.data?.modes ?? []).some((m) => changed.includes(m.id) && offerFor(m.offers) !== offerFor(edits[m.id])));
   const isSaved = !!w && savedNames.includes(w.name) && !dirty;
   const head = useHead({
     modes: modes.data?.modes ? modeList : null,
     onIn,
     part,
+    pending,
     saved: isSaved,
     live: live.isError ? { running: false } : live.data,
     loaded,
@@ -294,7 +318,7 @@ export default function Weapons() {
 
   return (
     <div className="cs ws tl-page">
-      <DraftBanner<{ game?: string; list?: Weapon[] }>
+      <DraftBanner<{ game?: string; list?: Weapon[]; modes?: Record<string, Offer[]> }>
         tool="weapons"
         hidden={dirty}
         onRecover={(d) => {
@@ -302,10 +326,20 @@ export default function Weapons() {
           if (d.game !== st.game) return toast(draftText("otherGame", { game: d.game ?? "" }), true);
           // (back with its changes unsaved: Save keeps them)
           if (Array.isArray(d.list)) setList(clone(d.list));
+          if (d.modes && typeof d.modes === "object") setEdits(clone(d.modes));
+        }}
+      />
+      {/* (a mode's list kept by an earlier version) */}
+      <DraftBanner<{ game?: string; mode?: string; list?: Offer[] }>
+        tool="weapon-modes"
+        hidden={dirty}
+        onRecover={(d) => {
+          if (d.game !== st.game) return toast(draftText("otherGame", { game: d.game ?? "" }), true);
+          if (d.mode && Array.isArray(d.list)) editMode(d.mode, clone(d.list));
         }}
       />
       <div className="tl-head cs-head-row">
-        <Segmented label={tx("part")} values="weapons modes" labels={[tx("tab.weaponsItems"), tx("tab.modes")].join("|")} current={tab} onPick={(v) => void mayLeave("weapon-modes", ask).then((ok) => ok && setTab(v as Tab))} />
+        <Segmented label={tx("part")} values="weapons modes" labels={[tx("tab.weaponsItems"), tx("tab.modes")].join("|")} current={tab} onPick={(v) => setTab(v as Tab)} />
         <p className="cs-target" role="note">
           {tx("whatIsIt")} {st.server && <Trans t={tx} k="editingServer" vars={{ game: st.game }} components={{ b: <strong /> }} />}{" "}
           <a href={`${DOCS_URL}#weapons-how`} target="_blank" rel="noreferrer">
@@ -314,7 +348,7 @@ export default function Weapons() {
         </p>
       </div>
 
-      {tab === "modes" && <ModesTab game={st.game} />}
+      {tab === "modes" && (modes.isPending ? <Loading text={tx("modes.reading")} /> : modes.isError ? <LoadError text={errorText(modes.error, tx("couldntRead"))} onRetry={() => modes.refetch()} /> : <ModesTab modes={modeList} weapons={[...list, ...st.installed].map((x) => ({ name: x.name, display: x.display || x.name, cost: x.cost }))} changed={changed} onChange={editMode} />)}
 
       {tab === "weapons" && (
         <div className="ws-grid">
@@ -344,8 +378,7 @@ export default function Weapons() {
               {list.length > 0 && filtered.length === 0 && <li className="muted cs-none">{tx("noMatch")}</li>}
             </ul>
             {making && <NewSheet title={tx("newFrom")} groups={starters} extra={copyStock} onPick={pickStarter} onClose={() => setMaking(false)} />}
-            {choosing && w && <WeaponModes w={w} status={modes.data} onClose={() => setChoosing(false)} />}
-            {sending && <SendWeapons own={savedNames} start={w?.name} onClose={() => setSending(false)} />}
+            {choosing && w && <WeaponModes w={w} modes={modeList} onChange={editMode} onClose={() => setChoosing(false)} />}
             {list.length + st.installed.length > st.limits.maxWeapons * 0.75 && (
               <p className="cs-note">
                 {tx("countOfMax", { count: list.length + st.installed.length, max: st.limits.maxWeapons })} <Info text={tx("countInfo")} />
@@ -429,23 +462,22 @@ export default function Weapons() {
         </div>
       )}
 
-      {tab === "weapons" && (
-        <ActionBar
-          dirty={dirty}
-          errors={errors.length}
-          working={working}
-          where={errors.length > 0 && errors[0] ? `${errors[0].at ? errors[0].at + ": " : ""}${errors[0].text}` : tx("fileFor", { game: st.game })}
-          save={{ onClick: save, busyLabel: tx("busy.saving") }}
-          undo={() => reset(st)}
-          actions={st.server ? [] : [{ label: tx("sendServers"), onClick: () => setSending(true), disabled: dirty || !savedNames.length, title: dirty ? tx("saveFirst") : !savedNames.length ? tx("makeOneFirst") : tx("sendNote") }]}
-          more={[
-            { label: tx("duplicate"), hidden: !w, onClick: () => w && void addFrom(w) },
-            { label: tx("share"), hidden: !w || st.server, note: dirty ? tx("saveFirst") : tx("shareNote"), disabled: dirty || !w || !savedNames.includes(w.name), onClick: () => w && useNav.getState().go("tools", `community:publish:weapon:${w.name}`) },
-            { label: tx("remove"), hidden: !w, danger: true, onClick: remove },
-          ]}
-          reset={{ tool: "weapons", match: ["addons/amxmodx/configs/gamemodes/weapons.ini"] }}
-        />
-      )}
+      {sending && <SendWeapons own={savedNames} start={w?.name} onClose={() => setSending(false)} />}
+      <ActionBar
+        dirty={dirty}
+        errors={errors.length}
+        working={working}
+        where={errors.length > 0 && errors[0] ? `${errors[0].at ? errors[0].at + ": " : ""}${errors[0].text}` : tx("fileFor", { game: st.game })}
+        save={{ onClick: save, busyLabel: tx("busy.saving") }}
+        undo={() => (reset(st), setEdits({}))}
+        actions={st.server ? [] : [{ label: dirty ? tr("classes:saveSend") : tx("sendServers"), onClick: () => onceSaved(() => setSending(true)), disabled: !list.length, title: !list.length ? tx("makeOneFirst") : tx("sendNote") }]}
+        more={[
+          { label: tx("duplicate"), hidden: !w || tab === "modes", onClick: () => w && void addFrom(w) },
+          { label: dirty ? tr("classes:saveShare") : tx("share"), hidden: !w || st.server || tab === "modes", note: tx("shareNote"), onClick: () => w && onceSaved(() => setTimeout(() => useNav.getState().go("tools", `community:publish:weapon:${w.name}`))) },
+          { label: tx("remove"), hidden: !w || tab === "modes", danger: true, onClick: remove },
+        ]}
+        reset={{ tool: "weapons", match: ["addons/amxmodx/configs/gamemodes/weapons.ini"] }}
+      />
     </div>
   );
 }

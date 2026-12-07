@@ -136,3 +136,7 @@ Make sprite started at 64 x 64, which is too small: it starts at 176 x 48 there 
   place.
 - **A weapon is off in a mode until it's added.** Sending to a server can add it to the same modes there
   (`common/SendModes.tsx`, `tools/modelists.rs`).
+- **Nothing is kept until Save**, the modes included, as in Class Studio: "(once you save)" beside what isn't
+  saved, one Undo and one recovery copy (`Weapons.tsx` `edits`), and Save and share / Save and send.
+- **The View menu says what only the studio draws** ("Shown here, not in the game"); its words over the
+  picture have a dashed edge.

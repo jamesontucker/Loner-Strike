@@ -168,8 +168,12 @@ test("a weapon is off until it's added to a mode: several at once, fine-tuned, a
   await sheet.getByRole("checkbox", { name: "My mode" }).check();
   await sheet.getByRole("checkbox", { name: "Classic" }).check();
   await sheet.getByRole("spinbutton", { name: /Classic/ }).fill("1200");
-  await sheet.getByRole("button", { name: "Save" }).click();
-  await expect(page.locator(".toast")).toContainText("players type /weapons to buy it");
+  await sheet.getByRole("button", { name: "Done" }).click();
+  // nothing is kept until Save, and it says so
+  await expect(head).toContainText("On in 2 modes (once you save)");
+  expect(sent.weaponModes).toEqual([]);
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(head).not.toContainText("once you save");
   await expect(head).toContainText("On in 2 modes");
   await expect(head.getByRole("button", { name: "Start a game" })).toBeVisible();
   expect(sent.weaponModes).toEqual(expect.arrayContaining([expect.objectContaining({ mode: "classic", offers: [{ weapon: "pump", price: 1200, team: null, give: "buy" }] }), expect.objectContaining({ mode: "mymode", offers: [{ weapon: "pump", price: null, team: null, give: "buy" }] })]));
@@ -177,8 +181,8 @@ test("a weapon is off until it's added to a mode: several at once, fine-tuned, a
   // its modes open the same thing; taking it out of one
   await head.getByRole("button", { name: "On in 2 modes" }).click();
   await sheet.getByRole("checkbox", { name: "My mode" }).uncheck();
-  await sheet.getByRole("button", { name: "Save" }).click();
-  await expect(head).toContainText("On in Classic");
+  await sheet.getByRole("button", { name: "Done" }).click();
+  await expect(head).toContainText("On in Classic (once you save)");
   // the Modes tab: what's on, and nothing else; more added from a list
   await page.getByRole("button", { name: "Modes", exact: true }).click();
   await page.getByRole("option", { name: /Classic/ }).click();
@@ -189,6 +193,9 @@ test("a weapon is off until it's added to a mode: several at once, fine-tuned, a
   await sheet.getByRole("checkbox", { name: /Medkit/ }).check();
   await sheet.getByRole("button", { name: "Done" }).click();
   await expect(page.locator(".ws-offers tr")).toHaveCount(1);
+  await expect(page.getByText("buy these. (once you save)")).toBeVisible();
+  // what saves first says so
+  await expect(page.getByRole("button", { name: "Save and send to servers…" })).toBeVisible();
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect.poll(() => sent.weaponModes[sent.weaponModes.length - 1]).toMatchObject({ mode: "mymode", offers: [{ weapon: "medkit", give: "buy" }] });
 });

@@ -32,3 +32,5 @@ button.sk-state:hover { color: var(--bone); text-decoration: underline; }
 
 .sk-failed { display: grid; justify-items: start; gap: 8px; padding: 16px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; }
 .sk-failed p { margin: 0; }
+/* not saved yet */
+.sk-soon { font-style: normal; font-size: 14px; font-weight: 600; color: var(--warn); }

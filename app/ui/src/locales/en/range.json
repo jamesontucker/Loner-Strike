@@ -251,5 +251,6 @@
       "wait": "Ready: {{v}}"
     }
   },
+  "inGame": "In the game too",
   "showHere": "Shown here, not in the game"
 }

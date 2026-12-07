@@ -49,6 +49,9 @@ test("only what applies is listed, and it fits a small window", async ({ page })
   await menu(page).click();
   const pop = page.getByRole("dialog", { name: "View" });
   await expect(pop.getByLabel("Damage numbers")).toBeVisible();
+  // what the game draws itself is apart from what only the studio does
+  await expect(pop.getByRole("group", { name: "Shown here, not in the game" }).getByLabel("Damage numbers")).toBeVisible();
+  await expect(pop.getByRole("group", { name: "In the game too" }).getByLabel("Hit marks")).toBeVisible();
   await expect(pop.getByLabel("Blast and reach circles")).toHaveCount(0);
   await expect(pop.getByLabel("Trails and paths")).toHaveCount(0);
   const b = (await pop.boundingBox())!;
