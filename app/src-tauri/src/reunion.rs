@@ -49,9 +49,10 @@ pub const TEMPLATE: &str = "# Loner-Strike's Reunion settings
 # Steam players keep their SteamID; any other client gets a VALVE_ ID (2 = from its own
 # hardware key, 4 = from its address), so it can't take a Steam player's ID.
 # Keep SteamIdHashSalt as it is: a new one gives every VALVE_ ID a new value.
-# IDClientsLimit 0: two players behind one address (one home) both get in.
+# cid_SteamPending 5: a Steam player whose ID didn't come through is turned away (try again).
+# IDClientsLimit 3: at most three players under one ID (one home behind one address).
 cid_Steam = 1
-cid_SteamPending = 4
+cid_SteamPending = 5
 cid_HLTV = 7
 cid_NoSteam47 = 4
 cid_NoSteam48 = 4
@@ -75,7 +76,7 @@ EnableQueryLimiter = 1
 QueryFloodBanLevel = 400
 QueryFloodBanTime = 10
 AllowSplitPackets = 0
-IDClientsLimit = 0
+IDClientsLimit = 3
 LoggingMode = 0
 
 [QueryLimiterExceptIP]
@@ -89,12 +90,17 @@ pub fn new_salt() -> String {
     (0..48).map(|_| CHARS[rng.gen_range(0..CHARS.len())] as char).collect()
 }
 
-/// The reunion.cfg to write: None when the one there stays (anyone's own file, or ours with a
-/// salt already in it). Ours without a salt, or none at all, gets TEMPLATE with a new salt.
+/// The reunion.cfg to write: None when the one there stays (anyone's own file, or ours as
+/// TEMPLATE has it now). Ours with a salt gets this version's TEMPLATE with the same salt (the
+/// same IDs); ours without a salt, or none at all, gets TEMPLATE with a new salt.
 pub fn cfg_to_write(existing: Option<&str>) -> Option<String> {
     if let Some(text) = existing {
-        if !text.starts_with(MARK) || salt_in(text).is_some() {
+        if !text.starts_with(MARK) {
             return None;
+        }
+        if let Some(salt) = salt_in(text) {
+            let now = TEMPLATE.replace(SALT_SLOT, &salt);
+            return (now != text).then_some(now);
         }
     }
     Some(TEMPLATE.replace(SALT_SLOT, &new_salt()))
@@ -128,6 +134,48 @@ pub fn with_plugins_line(text: &[u8], linux: bool) -> Option<Vec<u8>> {
     Some(out)
 }
 
+/// Metamod's plugins.ini without Reunion's line (None when it has none): turning "Allow players
+/// with their own copy of the game" off. Its files and reunion.cfg (the salt) stay, so the same
+/// players get the same IDs when it's turned on again.
+pub fn without_plugins_line(text: &[u8]) -> Option<Vec<u8>> {
+    let has = |l: &[u8]| l.windows(10).any(|w| w.eq_ignore_ascii_case(b"reunion_mm"));
+    if !text.split(|&b| b == b'\n').any(has) {
+        return None;
+    }
+    let mut out = Vec::with_capacity(text.len());
+    for line in text.split_inclusive(|&b| b == b'\n') {
+        if !has(line) {
+            out.extend_from_slice(line);
+        }
+    }
+    Some(out)
+}
+
+/// What's wrong with a reunion.cfg that isn't Loner-Strike's own (the owner's, kept as it is):
+/// a kind of client without Steam given a STEAM_ ID (1 or 3: it could take a Steam player's
+/// ID, their bans, roles or ownership), or no salt (empty: Reunion won't start; 0: hashing
+/// off, IDs anyone can work out). Empty: nothing.
+pub fn cfg_warnings(text: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut salt = None;
+    for l in text.lines() {
+        let l = l.split('#').next().unwrap_or_default();
+        let Some((k, v)) = l.split_once('=') else { continue };
+        let (k, v) = (k.trim(), v.trim().trim_end_matches(';').trim());
+        if k == "SteamIdHashSalt" {
+            salt = Some(v.to_string());
+        } else if k.starts_with("cid_") && !matches!(k, "cid_Steam" | "cid_HLTV") && (v == "1" || v == "3") {
+            out.push(format!("reunion.cfg gives {k} a SteamID ({v}): players without Steam could take a Steam player's ID. Set it to 2 or 4."));
+        }
+    }
+    match salt.as_deref() {
+        None | Some("") => out.push("reunion.cfg has no SteamIdHashSalt: Reunion won't start. Set one of 32 letters and digits.".into()),
+        Some("0") => out.push("reunion.cfg turns SteamIdHashSalt off (0): players' IDs can be worked out. Set one of 32 letters and digits.".into()),
+        _ => {}
+    }
+    out
+}
+
 /// For a Linux server's setup script (remote.rs): TEMPLATE in base64, put in place with a salt
 /// made on the machine when the server has no reunion.cfg of its own.
 pub fn template_b64() -> String {
@@ -147,17 +195,39 @@ mod tests {
         assert!(fresh.starts_with(MARK) && !fresh.contains(SALT_SLOT));
         // ours with a salt: kept (the same IDs on every start)
         assert_eq!(cfg_to_write(Some(&fresh)), None);
+        // ours from an earlier version: this version's settings, the same salt
+        let older = fresh.replace("IDClientsLimit = 3", "IDClientsLimit = 0");
+        assert_eq!(cfg_to_write(Some(&older)).as_deref(), Some(fresh.as_str()));
         // someone's own: kept
         assert_eq!(cfg_to_write(Some("cid_Steam = 1\nSteamIdHashSalt =\n")), None);
         // ours without a salt: a salt put in
         assert!(cfg_to_write(Some(TEMPLATE)).is_some_and(|t| salt_in(&t).is_some()));
         // a different salt each time a server gets one
         assert_ne!(salt_in(&cfg_to_write(None).unwrap()), Some(salt));
-        // other kinds never get a STEAM_ ID (1 or 3) and none is turned away (5)
-        for l in TEMPLATE.lines().filter(|l| l.starts_with("cid_") && !l.starts_with("cid_Steam ") && !l.starts_with("cid_HLTV")) {
+        // other kinds never get a STEAM_ ID (1 or 3) and none is turned away (5); a Steam
+        // player without an ID is (5)
+        for l in TEMPLATE.lines().filter(|l| l.starts_with("cid_") && !l.starts_with("cid_Steam ") && !l.starts_with("cid_HLTV") && !l.starts_with("cid_SteamPending")) {
             let v = l.split('=').nth(1).unwrap().trim();
             assert!(v == "2" || v == "4", "{l}");
         }
+        assert!(TEMPLATE.contains("\ncid_SteamPending = 5\n") && TEMPLATE.contains("\nIDClientsLimit = 3\n"));
+        assert!(cfg_warnings(&fresh).is_empty(), "ours is fine");
+    }
+
+    #[test]
+    fn someone_elses_reunion_cfg_is_checked() {
+        // Reunion's own defaults: emulators get STEAM_ IDs, and no salt
+        let stock = "cid_Steam = 1\ncid_SteamPending = 5\ncid_RevEmu = 1\ncid_Setti = 3\ncid_NoSteam47 = 5\nSteamIdHashSalt =\n";
+        let w = cfg_warnings(stock);
+        assert_eq!(w.len(), 3, "{w:?}");
+        assert!(w.iter().any(|x| x.contains("cid_RevEmu")) && w.iter().any(|x| x.contains("cid_Setti")) && w.iter().any(|x| x.contains("no SteamIdHashSalt")));
+        assert!(cfg_warnings("cid_RevEmu = 2 # fine\nSteamIdHashSalt = 0\n").iter().any(|x| x.contains("off (0)")));
+        assert!(cfg_warnings("cid_Steam = 1\ncid_HLTV = 7\ncid_RevEmu = 2\nSteamIdHashSalt = abcdefghijklmnopqrstuvwxyz012345\n").is_empty());
+        // turning it off: its line goes, the others stay
+        let ini = b"linux addons/reunion/reunion_mm_i386.so\nlinux addons/amxmodx/dlls/amxmodx_mm_i386.so\n";
+        assert_eq!(without_plugins_line(ini).unwrap(), b"linux addons/amxmodx/dlls/amxmodx_mm_i386.so\n");
+        assert_eq!(without_plugins_line(b"win32 addons\\amxmodx\\dlls\\amxmodx_mm.dll\r\n"), None);
+        assert_eq!(without_plugins_line(b"win32 addons\\reunion\\reunion_mm.dll\r\nwin32 x.dll\r\n").unwrap(), b"win32 x.dll\r\n");
     }
 
     #[test]

@@ -179,6 +179,10 @@ export type ServerInfo = {
   uploads_held?: boolean;
   /** on the Loner-Strike server list (Find servers) */
   ls_listed?: boolean;
+  /** "Allow players with their own copy of the game" (Reunion on the server) */
+  own_copies?: boolean;
+  /** the owner's claim from their own copy of the game, while there's one to tell */
+  owner_claim?: { state: "waiting" | "claimed" | "refused" | "expired"; left?: number; id?: string; why?: string } | null;
   /** the join password ("" for none) */
   password?: string;
   /** component ids installed on it */

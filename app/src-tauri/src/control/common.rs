@@ -11,6 +11,14 @@ pub fn valid_steamid(s: &str) -> bool {
     digits(x, 1) && x.as_bytes()[0] <= b'5' && (y == "0" || y == "1") && digits(z, 10) && z.parse::<u32>().is_ok() && !(z.len() > 1 && z.starts_with('0'))
 }
 
+/// A player's ID for moderation (bans, mutes, a Moderator's kick, who joined): a SteamID, or a
+/// VALVE_ one ("VALVE_1:0:123456") that Reunion gives a client without Steam. Never a
+/// STEAM_ID_* / VALVE_ID_* one (LAN, pending: anyone can have those). Roles and ownership keep
+/// valid_steamid.
+pub fn valid_playerid(s: &str) -> bool {
+    valid_steamid(s) || s.strip_prefix("VALVE_").is_some_and(|rest| valid_steamid(&format!("STEAM_{rest}")))
+}
+
 /// What a Moderator is told when the player is the owner, an Admin, a Moderator or a helper.
 pub const OUTRANKED: &str = "Moderators can't ban, mute, kick, slap or slay the server's owner, its Admins or Moderators, or anyone helping run it.";
 

@@ -321,10 +321,16 @@ pub fn build(f: &Facts) -> String {
 fn folder_secrets(game_dir: &Path) -> Vec<String> {
     let data = game_dir.join("addons/amxmodx/data/gamemodes");
     let mut out = Vec::new();
-    if let Ok(t) = std::fs::read_to_string(data.join("panel_rcon.txt")) {
-        out.push(t.trim().to_string());
+    // (the old names too: a folder not moved over yet)
+    for f in ["panel_rcon.txt", crate::gamesecrets::PANEL_RCON] {
+        if let Ok(t) = std::fs::read_to_string(data.join(f)) {
+            out.push(t.trim().to_string());
+        }
     }
-    if let Some(p) = std::fs::read_to_string(data.join("friends.json")).ok().and_then(|t| serde_json::from_str::<serde_json::Value>(&t).ok()).and_then(|v| v["password"].as_str().map(String::from)) {
+    if let Ok(t) = std::fs::read_to_string(data.join(crate::gamesecrets::OWNER_PASSWORDS)) {
+        out.extend(t.lines().filter_map(|l| l.split_whitespace().nth(1)).map(String::from));
+    }
+    if let Some(p) = std::fs::read_to_string(crate::gamesecrets::path(&data, crate::gamesecrets::FRIENDS)).ok().and_then(|t| serde_json::from_str::<serde_json::Value>(&t).ok()).and_then(|v| v["password"].as_str().map(String::from)) {
         out.push(p);
     }
     out

@@ -92,6 +92,7 @@ GM_MAIN_ADDONS = Add-ons: \y%d on
 GM_MAIN_ADMIN = Admin tools
 GM_MAIN_HELP = Help
 GM_HELP_TITLE = Game Mode Menu - Help
+GM_CLAIM_REFUSED = Your owner claim for this server was turned down. Use Join in Loner-Strike again.
 GM_HELP_MENU_TITLE = \yGame Mode Menu \d> \yHelp
 GM_HELP_THIS_MODE = This mode: \y%s
 GM_HELP_GENERAL = The menu, voting and chat

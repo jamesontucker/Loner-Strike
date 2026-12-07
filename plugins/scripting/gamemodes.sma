@@ -54,6 +54,7 @@ native gm_chat_blocked(id, const text[])
 #define TASK_EDICTS   4900
 #define TASK_PAUSE    5000
 #define TASK_RECLAIM  5100
+#define TASK_CLAIMNOTE 5200
 
 // Help pages are shown as an HTML MOTD: the page's text, escaped, between these (kept in step
 // with scripts/help-pages-check.py, which checks every page fits the MOTD in every language)
@@ -466,8 +467,10 @@ new g_NavPolls
 new g_CfgDir[128], g_DataDir[128]
 // the Owner's claim in game (claim_owner)
 #define OWNER_FLAGS "abcdefghijklmnopqrstu"
-#define CLAIM_SECS 900
+// (the app writes the code just before the game starts joining: a slow start still fits)
+#define CLAIM_SECS 120
 new bool:g_Claimed[MAX_PLAYERS + 1]
+new g_ClaimNote[MAX_PLAYERS + 1][16]
 new g_pWeapons, g_pBotWeapons, g_pInfAmmo, g_pHsOnly, g_pLoadout
 new g_pGGOrder, g_pZPSpecials, g_pNoBomb, g_pImpacts, g_pNadeTrail
 new bool:g_Recording, g_DemoName[64]
@@ -660,6 +663,7 @@ public plugin_init()
 	if (g_FirstMap)
 		set_localinfo("gm_up", "1")
 
+	migrate_secret_files()
 	apply_panel_rcon()
 
 	g_Career = detect_career()
@@ -750,13 +754,44 @@ check_first_profile(const map[])
 	}
 }
 
-// The control panel stores its RCON password here (written by the panel helper).
+// The control panel stores its RCON password here (written by the panel helper). Secret files
+// have .ini names, which the engine never lets a player download (it serves .txt and .json).
 apply_panel_rcon()
 {
 	new pw[64]
-	read_data_line("panel_rcon.txt", pw, charsmax(pw))
+	read_data_line("panel_rcon.ini", pw, charsmax(pw))
+	if (!pw[0])
+		read_data_line("panel_rcon.txt", pw, charsmax(pw))
 	if (pw[0])
 		set_cvar_string("rcon_password", pw)
+	// a claimed Owner's password comes in "_pw": a userinfo key starting with "_" stays between
+	// the client and the server, any other goes to every player (the app pins it in friends.cfg too)
+	new f = get_cvar_pointer("amx_password_field")
+	if (f)
+		set_pcvar_string(f, "_pw")
+}
+
+// Secret files from before 1.2 under .txt/.json names: moved to their .ini names (the app does
+// the same), the old ones deleted. An old plain-text claim code is only deleted.
+migrate_secret_files()
+{
+	migrate_secret("panel_rcon.txt", "panel_rcon.ini", true)
+	migrate_secret("friends.json", "friends.ini", true)
+	migrate_secret("owner_claimed.txt", "owner_claimed.ini", true)
+	migrate_secret("owner_claim.txt", "owner_claim.ini", false)
+	migrate_secret("lslink/answers.txt", "lslink/answers.ini", true)
+}
+
+migrate_secret(const old[], const now[], bool:keep)
+{
+	new from[192], to[192]
+	formatex(from, charsmax(from), "%s/%s", g_DataDir, old)
+	if (!file_exists(from))
+		return
+	formatex(to, charsmax(to), "%s/%s", g_DataDir, now)
+	if (keep && !file_exists(to) && rename_file(from, to, 1))
+		return
+	delete_file(from)
 }
 
 // A saved roster whose file isn't installed (Enhanced never was): back to Classic
@@ -2770,6 +2805,8 @@ public client_putinserver(id)
 	// (admin.amxx may have set this player's access again since the claim)
 	if (g_Claimed[id])
 		set_user_flags(id, read_flags(OWNER_FLAGS))
+	if (g_ClaimNote[id][0])
+		set_task(5.0, "task_claim_note", id + TASK_CLAIMNOTE)
 	ls_fix_game_lang(id)
 	if (!is_user_bot(id))
 		set_task(8.0, "task_hint", id + TASK_HINT)
@@ -2779,12 +2816,15 @@ public client_putinserver(id)
 
 // ---------------------------------------------------------------------------
 // The Owner's claim in game, for an Owner without a SteamID the app knows: the app writes
-// a one-time code to owner_claim.txt and starts the game joining with it (setinfo _lsclaim,
-// which only the server sees). Taken once, within 15 minutes, from a VALVE_ ID that Reunion made
-// from the copy's own hardware key (never one made from an address, which others behind it share,
-// and never a STEAM_ one). That player gets the Owner's access now; owner_claimed.txt tells the
-// app, which makes the ID Owner on the admin list at the next start. Without a valid claim, a
-// VALVE_ ID never gets the Owner's access (the app lists no other).
+// the SHA-256 of a one-time code to owner_claim.ini (a name the engine never lets a player
+// download) and starts the game joining with the code (setinfo _lsclaim, which only the server
+// sees). The code is hashed here and compared; a matching try uses the file up whatever comes
+// of it. Taken within CLAIM_SECS, from a VALVE_ ID that Reunion made from the copy's own
+// hardware key (never one made from an address, which others behind it share, never a STEAM_
+// one or a *_ID_* one). That player gets the Owner's access now; owner_claimed.ini tells the
+// app ("<ID>^t<name>", or "-^t<why>" for a claim turned down), which makes the ID Owner on the
+// admin list with a password of its own. Without a valid claim, a VALVE_ ID never gets the
+// Owner's access (the app lists no other).
 // ---------------------------------------------------------------------------
 
 // Reunion's word on where the player's ID came from: their own hardware key (from their
@@ -2803,38 +2843,75 @@ bool:id_from_hardware(id)
 	return false
 }
 
+// A player's ID that's really theirs: a SteamID or a VALVE_ one from Reunion, never
+// STEAM_ID_LAN / STEAM_ID_PENDING / VALVE_ID_LAN / BOT / HLTV (anyone can have those)
+stock bool:valid_playerid(const auth[])
+{
+	if (!equal(auth, "STEAM_", 6) && !equal(auth, "VALVE_", 6))
+		return false
+	return contain(auth, "_ID_") == -1 && auth[6] >= '0' && auth[6] <= '9'
+}
+
 claim_owner(id)
 {
 	g_Claimed[id] = false
-	new code[32]
+	g_ClaimNote[id][0] = 0
+	new code[40]
 	get_user_info(id, "_lsclaim", code, charsmax(code))
-	if (strlen(code) < 16)
+	if (!code[0])
 		return
-	new auth[40]
-	get_user_authid(id, auth, charsmax(auth))
-	if (!equal(auth, "VALVE_", 6) || equal(auth, "VALVE_ID", 8))
-		return
-	new path[192], want[40]
-	formatex(path, charsmax(path), "%s/owner_claim.txt", g_DataDir)
+	new path[192], want[72], got[72]
+	formatex(path, charsmax(path), "%s/owner_claim.ini", g_DataDir)
+	// nothing waiting: an old code the game kept in its config.cfg, said nothing about
 	if (!file_exists(path))
 		return
-	if (get_systime() - GetFileTime(path, FileTime_LastChange) > CLAIM_SECS)
+	read_data_line("owner_claim.ini", want, charsmax(want))
+	hash_string(code, Hash_Sha256, got, charsmax(got))
+	if (strlen(want) != 64 || !equali(want, got))
 	{
-		delete_file(path)
+		claim_refused(id, "wrong code")
 		return
 	}
-	read_data_line("owner_claim.txt", want, charsmax(want))
-	if (strlen(want) < 16 || !equal(want, code) || !id_from_hardware(id))
-		return
-	// once
+	// the right code: used up now, whatever comes of it
+	new age = get_systime() - GetFileTime(path, FileTime_LastChange)
 	delete_file(path)
+	if (age > CLAIM_SECS)
+	{
+		claim_refused(id, "too late")
+		return
+	}
+	new auth[40]
+	get_user_authid(id, auth, charsmax(auth))
+	if (!equal(auth, "VALVE_", 6) || !valid_playerid(auth) || !id_from_hardware(id))
+	{
+		claim_refused(id, equal(auth, "STEAM_", 6) ? "steam" : "no own id")
+		return
+	}
 	new name[32]
 	get_user_name(id, name, charsmax(name))
 	replace_all(name, charsmax(name), "^t", " ")
-	write_data_line("owner_claimed.txt", fmt("%s^t%s", auth, name))
+	write_data_line("owner_claimed.ini", fmt("%s^t%s", auth, name))
 	g_Claimed[id] = true
 	set_user_flags(id, read_flags(OWNER_FLAGS))
 	log_amx("Owner claimed in game by %s", auth)
+}
+
+// A claim turned down: the app is told (owner_claimed.ini) and the player sees why in chat
+// once they're in
+claim_refused(id, const why[])
+{
+	write_data_line("owner_claimed.ini", fmt("-^t%s", why))
+	copy(g_ClaimNote[id], charsmax(g_ClaimNote[]), why)
+	log_amx("Owner claim turned down (%s)", why)
+}
+
+public task_claim_note(taskid)
+{
+	new id = taskid - TASK_CLAIMNOTE
+	if (!is_user_connected(id) || !g_ClaimNote[id][0])
+		return
+	client_print(id, print_chat, "[%L] %L", id, "GM_HOST", id, "GM_CLAIM_REFUSED")
+	g_ClaimNote[id][0] = 0
 }
 
 // (a name change makes admin.amxx look the player's access up again); a game language the client
@@ -2862,8 +2939,8 @@ public client_authorized(id)
 	claim_owner(id)
 	new auth[40], name[32]
 	get_user_authid(id, auth, charsmax(auth))
-	// real SteamIDs only: not STEAM_ID_LAN / STEAM_ID_PENDING / BOT
-	if (!equal(auth, "STEAM_", 6) || equal(auth, "STEAM_ID", 8))
+	// real IDs only (SteamIDs, Reunion's VALVE_ ones): not STEAM_ID_LAN / STEAM_ID_PENDING / BOT
+	if (!valid_playerid(auth))
 		return
 	get_user_name(id, name, charsmax(name))
 	new f = fopen(fmt("%s/seen.log", g_DataDir), "at")
@@ -2893,8 +2970,10 @@ public task_bot_hams(id)
 public client_disconnected(id)
 {
 	g_Claimed[id] = false
+	g_ClaimNote[id][0] = 0
 	ls_motd_disconnected(id)
 	remove_task(id + TASK_RECLAIM)
+	remove_task(id + TASK_CLAIMNOTE)
 	// per-player tasks must not carry over to whoever takes the slot next
 	remove_task(id + TASK_HINT)
 	remove_task(id + TASK_LOADOUT)

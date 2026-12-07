@@ -218,7 +218,7 @@ pub fn check(a: &Ask, known_setting: &dyn Fn(&str, &str) -> bool) -> Verdict {
 const CONSOLE_NEVER: &[&str] = &[
     "exec", "alias", "writecfg", "cfg", "unbind", "bind", "quit", "exit", "sv_downloadurl", "sv_allowupload", "sv_allowdownload", "log", "developer",
     "meta", "amxx", "amx_rcon", "amx_cvar", "amx_cfg", "amx_addadmin", "amx_reloadadmins", "amx_execall", "amx_exec", "amx_execteam", "amx_pausecfg", "amx_on", "amx_off",
-    "amx_plugincmd", "gm_crash", "gm_fastdl", "gm_ai_url", "gm_ai_model", "mapchangecfgfile", "motd_write", "ls_list", "setinfo", "localinfo", "motdfile", "mapcyclefile", "servercfgfile", "lservercfgfile", "bannedcfgfile", "listipcfgfile",
+    "amx_plugincmd", "user", "sv_allow_dlfile", "gm_crash", "gm_fastdl", "gm_ai_url", "gm_ai_model", "mapchangecfgfile", "motd_write", "ls_list", "setinfo", "localinfo", "motdfile", "mapcyclefile", "servercfgfile", "lservercfgfile", "bannedcfgfile", "listipcfgfile",
 ];
 /// What a Moderator types: talk, look, kick, ban and mute for up to 7 days, change the map
 /// (kicks, slaps and slays by SteamID, like bans).
@@ -302,7 +302,7 @@ pub fn mod_target(line: &str) -> Option<String> {
         _ => return None,
     };
     let id = who.to_ascii_uppercase();
-    crate::admins::valid_steamid(&id).then_some(id)
+    crate::admins::valid_playerid(&id).then_some(id)
 }
 
 /// Settings that are keys or passwords, never set by a helper anywhere.
@@ -399,7 +399,7 @@ mod tests {
             assert!(console_line(a, ok).is_ok(), "admin: {ok}");
         }
         for bad in ["\"exec\" x.cfg", "\"logaddress_add\" 1.2.3.4 27500", "\"alias\" x quit", "gm_fastdl http://x", "gm_ai_url 1.2.3.4:80", "gm_ai_model 1.2.3.4:80", "\u{e9}exec x", "rcon_password x", "sv_password abc", "say hi; rcon_password x", "exec evil.cfg", "alias x quit", "amx_cvar sv_password x", "amx_rcon status", "amx_addadmin me abcdefghijklmnopqrstu", "sv_downloadurl http://x", "logaddress_add 1.2.3.4 1", "meta unload amxx", "amxx pause admin.amxx", "quit", "echo hi
-quit", "SV_PASSWORD x", "sv_rcon_banpenalty 0", "amx_pluginsdisable x"] {
+quit", "SV_PASSWORD x", "sv_rcon_banpenalty 0", "amx_pluginsdisable x", "user Bob", "user #2", "sv_allow_dlfile 1"] {
             assert!(console_line(a, bad).is_err(), "admin: {bad}");
         }
         assert!(console_line(m, "say hi").is_ok() && console_line(m, "changelevel de_dust2").is_ok());
@@ -410,6 +410,9 @@ quit", "SV_PASSWORD x", "sv_rcon_banpenalty 0", "amx_pluginsdisable x"] {
         assert!(console_line(m, "banid 60 STEAM_0:1:1 kick").is_ok() && console_line(m, "amx_ban STEAM_0:1:2 10080 spam").is_ok());
         assert!(console_line(m, "amx_ban bob 60 spam").is_err() && console_line(m, "banid 60 #5").is_err(), "by SteamID only");
         assert_eq!(mod_target("amx_gag steam_0:0:7 60"), Some("STEAM_0:0:7".into()));
+        // players with their own copy of the game (Reunion's VALVE_ IDs) too; never a LAN one
+        assert_eq!(mod_target("amx_kick valve_1:0:9 afk"), Some("VALVE_1:0:9".into()));
+        assert_eq!(mod_target("amx_kick VALVE_ID_LAN"), None);
         assert!(secret_setting("amx_sql_pass") && !secret_setting("wc3_cham_passive"));
         assert!(console_line(m, "banid 0 STEAM_0:1:1").is_err(), "for good: admins only");
         assert!(console_line(m, "amx_ban bob 99999").is_err() && console_line(m, "amx_ban bob").is_err());

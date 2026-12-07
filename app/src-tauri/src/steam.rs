@@ -28,23 +28,39 @@ pub const HL25_BUILD: u32 = 9000;
 /// build when that can be read, else by its own game (hl.exe there) without the SDL2.dll that
 /// update added. Dedicated server folders aren't asked.
 pub fn too_old(hl: &Path) -> bool {
-    if !hl.join("hl.exe").is_file() && !hl.join("hl_linux").is_file() {
+    let (exe, linux) = (find_ci(hl, "hl.exe").is_some(), find_ci(hl, "hl_linux").is_some());
+    if !exe && !linux {
         return false;
     }
     match engine_build(hl) {
         Some(b) => b < FIRST_2013_BUILD,
         // (a Linux copy has hl_linux, and SDL2 under its own name)
-        None => hl.join("hl.exe").is_file() && !hl.join("SDL2.dll").is_file() && !hl.join("hl_linux").is_file(),
+        None => exe && find_ci(hl, "SDL2.dll").is_none() && !linux,
     }
+}
+
+/// `name` in `dir` whatever its letters' case (HL.EXE, Hw.dll, DLLS: copies of the game that
+/// went through Windows or a zip come in any case, and Linux's file names are case-sensitive).
+/// The exact name first. A file or a folder.
+pub fn find_ci(dir: &Path, name: &str) -> Option<PathBuf> {
+    let exact = dir.join(name);
+    if exact.exists() {
+        return Some(exact);
+    }
+    std::fs::read_dir(dir).ok()?.flatten().map(|e| e.path()).find(|p| p.file_name().is_some_and(|n| n.to_string_lossy().eq_ignore_ascii_case(name)))
 }
 
 pub const TOO_OLD: &str = "This copy of the game is older than Loner-Strike supports (from before Valve's 2013 update), so its mods can't load on it. Use an up-to-date copy of Counter-Strike 1.6 or Condition Zero.";
 
-/// Whether this copy is started through Steam: one in a Steam library
-/// (.../steamapps/common/Half-Life). Any other folder (chosen in Settings) is the player's own
-/// copy and is started as its own program (launch).
+/// Whether this copy is started through Steam: one Steam installed, in a Steam library
+/// (.../steamapps/common/Half-Life) whose steamapps folder has Steam's record of Half-Life,
+/// Counter-Strike or Condition Zero (appmanifest_70/10/80.acf). Any other folder (chosen in
+/// Settings, or a copy put into a steamapps folder by hand) is the player's own copy and is
+/// started as its own program (launch).
 pub fn via_steam(hl: &Path) -> bool {
-    hl.to_string_lossy().replace('\\', "/").to_lowercase().contains("/steamapps/common/")
+    let Some(common) = hl.parent().filter(|c| c.file_name().is_some_and(|n| n.eq_ignore_ascii_case("common"))) else { return false };
+    let Some(apps) = common.parent().filter(|a| a.file_name().is_some_and(|n| n.eq_ignore_ascii_case("steamapps"))) else { return false };
+    ["appmanifest_70.acf", "appmanifest_10.acf", "appmanifest_80.acf"].iter().any(|m| find_ci(apps, m).is_some_and(|p| p.is_file()))
 }
 
 /// The engine's build number ("BUILD 10210" in the game's console), worked out the way the
@@ -56,7 +72,7 @@ pub fn engine_build(hl: &Path) -> Option<u32> {
     use std::sync::Mutex;
     type Key = (PathBuf, u64, Option<std::time::SystemTime>);
     static CACHE: Mutex<Option<HashMap<Key, Option<u32>>>> = Mutex::new(None);
-    let file = ["hw.dll", "sw.dll", "hw.so"].iter().map(|f| hl.join(f)).find(|p| p.is_file())?;
+    let file = ["hw.dll", "sw.dll", "hw.so"].iter().filter_map(|f| find_ci(hl, f)).find(|p| p.is_file())?;
     let meta = std::fs::metadata(&file).ok()?;
     let key = (file.clone(), meta.len(), meta.modified().ok());
     if let Some(b) = CACHE.lock().ok().and_then(|c| c.as_ref().and_then(|m| m.get(&key).copied())) {
@@ -106,7 +122,7 @@ pub fn is_hl25(hl: &Path) -> Option<bool> {
 fn games_in(hl: &Path) -> Vec<String> {
     ["czero", "cstrike"]
         .iter()
-        .filter(|g| hl.join(g).join("liblist.gam").is_file())
+        .filter(|g| find_ci(&hl.join(g), "liblist.gam").is_some_and(|p| p.is_file()))
         .map(|g| g.to_string())
         .collect()
 }
@@ -379,47 +395,40 @@ pub fn launch(hl: &Path, appid: &str, args: &[String]) -> Result<(), String> {
 
 /// The program that starts a copy of the game on its own (not through Steam), with what goes
 /// before the game's own arguments: hl.exe (under CrossOver's Wine on a Mac, under Wine on Linux
-/// when the copy is the Windows one), or the native Linux game (hl.sh, which sets the library
-/// path, else hl_linux).
+/// when the copy is the Windows one), or the native Linux game: hl_linux itself with the game
+/// folder on the library path (what hl.sh does, without a shell script in between).
 fn direct_command(hl: &Path) -> Result<std::process::Command, String> {
-    let exe = hl.join("hl.exe");
+    let exe = find_ci(hl, "hl.exe");
     #[cfg(target_os = "macos")]
     {
-        if !exe.is_file() {
-            return Err(crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en());
-        }
+        let exe = exe.ok_or_else(|| crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en())?;
+        let not_bottle = || crate::i18n::Msg::new("steam.gameIsntInCrossoverBottle", "The game isn't in a CrossOver bottle.").en();
         let s = hl.to_string_lossy().to_string();
-        let i = s.find("/Bottles/").ok_or("The game isn't in a CrossOver bottle.")?;
+        let i = s.find("/Bottles/").ok_or_else(not_bottle)?;
         let bottle = s[i + 9..].split('/').next().unwrap_or_default().to_string();
         let drive_c = format!("{}/drive_c/", &s[..i + 9 + bottle.len()]);
         // as the bottle names it (C:\...), like Steam's own start above
-        let win = exe.to_string_lossy().strip_prefix(&drive_c).map(|rel| format!("C:\\{}", rel.replace('/', "\\"))).ok_or("The game isn't in a CrossOver bottle.")?;
+        let win = exe.to_string_lossy().strip_prefix(&drive_c).map(|rel| format!("C:\\{}", rel.replace('/', "\\"))).ok_or_else(not_bottle)?;
         let mut cmd = std::process::Command::new("/Applications/CrossOver.app/Contents/SharedSupport/CrossOver/bin/wine");
         cmd.args(["--bottle", &bottle, &win]);
         Ok(cmd)
     }
     #[cfg(windows)]
     {
-        if !exe.is_file() {
-            return Err(crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en());
-        }
+        let exe = exe.ok_or_else(|| crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en())?;
         Ok(crate::sys::command(&exe))
     }
     #[cfg(target_os = "linux")]
     {
-        if hl.join("hl.sh").is_file() {
-            let mut cmd = std::process::Command::new("sh");
-            cmd.arg(hl.join("hl.sh"));
+        if let Some(bin) = find_ci(hl, "hl_linux").filter(|p| p.is_file()) {
+            make_executable(&bin)?;
+            let mut cmd = std::process::Command::new(&bin);
+            cmd.env("LD_LIBRARY_PATH", library_path(hl, std::env::var("LD_LIBRARY_PATH").ok().as_deref()));
             return Ok(cmd);
         }
-        if hl.join("hl_linux").is_file() {
-            let mut cmd = std::process::Command::new(hl.join("hl_linux"));
-            let old = std::env::var("LD_LIBRARY_PATH").unwrap_or_default();
-            cmd.env("LD_LIBRARY_PATH", if old.is_empty() { hl.to_string_lossy().to_string() } else { format!("{}:{old}", hl.display()) });
-            return Ok(cmd);
-        }
-        if !exe.is_file() {
-            return Err(crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en());
+        let exe = exe.ok_or_else(|| crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en())?;
+        if !on_path("wine") {
+            return Err(crate::i18n::Msg::new("steam.wineMissing", "This copy of the game is the Windows one, which needs Wine to run here. Install Wine (wine from your system's packages) and try again.").en());
         }
         let mut cmd = std::process::Command::new("wine");
         cmd.arg(&exe);
@@ -427,13 +436,103 @@ fn direct_command(hl: &Path) -> Result<std::process::Command, String> {
     }
 }
 
+/// LD_LIBRARY_PATH for the native Linux game: its own folder first (hl.sh's way), then what was set
+#[cfg(any(target_os = "linux", test))]
+fn library_path(hl: &Path, old: Option<&str>) -> String {
+    match old.filter(|o| !o.is_empty()) {
+        Some(o) => format!("{}:{o}", hl.display()),
+        None => hl.to_string_lossy().to_string(),
+    }
+}
+
+/// hl_linux allowed to run (a copy unpacked from a zip often isn't); a clear message when it
+/// can't be
+#[cfg(target_os = "linux")]
+fn make_executable(bin: &Path) -> Result<(), String> {
+    use std::os::unix::fs::PermissionsExt;
+    let meta = std::fs::metadata(bin).map_err(|e| e.to_string())?;
+    let mode = meta.permissions().mode();
+    if mode & 0o111 == 0o111 {
+        return Ok(());
+    }
+    std::fs::set_permissions(bin, std::fs::Permissions::from_mode(mode | 0o755)).map_err(|e| {
+        crate::i18n::Msg::new("steam.gameNotExecutable", "The game (hl_linux) isn't allowed to run, and Loner-Strike couldn't change that ({{reason}}). Run chmod +x on it in its folder.").arg("reason", &e).en()
+    })
+}
+
+/// Whether a program is on PATH
+#[cfg(any(target_os = "linux", test))]
+fn on_path(program: &str) -> bool {
+    std::env::var_os("PATH").is_some_and(|p| std::env::split_paths(&p).any(|d| d.join(program).is_file()))
+}
+
+/// Where a game started directly writes what it says on stderr (the app's folder): what went
+/// wrong when it quits right away
+fn direct_log() -> PathBuf {
+    crate::sys::app_dir().join("game-direct.log")
+}
+
 /// Starts a copy of the game that isn't in a Steam library as its own program, in `game`
-/// (cstrike or czero), with `args` (already checked by launch).
+/// (cstrike or czero), with `args` (already checked by launch; never written anywhere, as they
+/// may hold a password). Its stderr goes to direct_log; one that quits within about two seconds
+/// with an error is said so.
 fn launch_direct(hl: &Path, game: &str, args: &[String]) -> Result<(), String> {
     let mut cmd = direct_command(hl)?;
     cmd.arg("-game").arg(game).args(args).current_dir(hl);
-    cmd.stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
-    cmd.spawn().map(crate::sys::reap).map_err(|e| format!("Couldn't start the game ({e})."))
+    let log = direct_log();
+    let err = std::fs::File::create(&log).map(std::process::Stdio::from).unwrap_or_else(|_| std::process::Stdio::null());
+    cmd.stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(err);
+    let child = match cmd.spawn() {
+        Ok(c) => c,
+        // Windows: hl.exe marked to run as administrator (ERROR_ELEVATION_REQUIRED): Windows
+        // itself asks, through the shell
+        #[cfg(windows)]
+        Err(e) if e.raw_os_error() == Some(740) => return launch_elevated(hl, game, args),
+        Err(e) => return Err(crate::i18n::Msg::new("steam.couldntStartTheGame", "Couldn't start the game ({{reason}}).").arg("reason", &e).en()),
+    };
+    check_started(child, std::time::Duration::from_secs(2), &log)
+}
+
+/// A game just started: still running after `wait` is fine (left to run); one that quit with
+/// an error by then is said so, with the end of what it wrote (`log`).
+fn check_started(mut child: std::process::Child, wait: std::time::Duration, log: &Path) -> Result<(), String> {
+    let until = std::time::Instant::now() + wait;
+    loop {
+        match child.try_wait() {
+            Ok(Some(st)) if st.success() => return Ok(()),
+            Ok(Some(st)) => {
+                let text = std::fs::read(log).map(|b| String::from_utf8_lossy(&b).to_string()).unwrap_or_default();
+                let tail: String = text.lines().filter(|l| !l.trim().is_empty()).last().unwrap_or_default().chars().take(200).collect();
+                let code = st.code().map(|c| c.to_string()).unwrap_or_else(|| "a signal".into());
+                return Err(if tail.is_empty() {
+                    crate::i18n::Msg::new("steam.gameQuitRightAway", "The game quit right after starting (exit {{code}}).").arg("code", &code).en()
+                } else {
+                    crate::i18n::Msg::new("steam.gameQuitRightAwaySaid", "The game quit right after starting (exit {{code}}): {{said}}").arg("code", &code).arg("said", &tail).en()
+                });
+            }
+            Ok(None) if std::time::Instant::now() < until => std::thread::sleep(std::time::Duration::from_millis(100)),
+            _ => {
+                crate::sys::reap(child);
+                return Ok(());
+            }
+        }
+    }
+}
+
+/// hl.exe that asks to run as administrator, started through the Windows shell (which asks
+/// the player); a clear message when that doesn't work either
+#[cfg(windows)]
+fn launch_elevated(hl: &Path, game: &str, args: &[String]) -> Result<(), String> {
+    let exe = find_ci(hl, "hl.exe").ok_or_else(|| crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en())?;
+    // (start goes through ShellExecute; the arguments were checked: letters, digits, + - _ . : /)
+    let mut cmd = crate::sys::command("cmd");
+    cmd.arg("/C").arg("start").arg("").arg("/D").arg(hl).arg(&exe).arg("-game").arg(game).args(args);
+    let ok = cmd.status().is_ok_and(|s| s.success());
+    if ok {
+        Ok(())
+    } else {
+        Err(crate::i18n::Msg::new("steam.gameNeedsAdmin", "Windows only starts this copy of the game as administrator. Turn off \"Run this program as an administrator\" in hl.exe's Properties (Compatibility), then try again.").en())
+    }
 }
 
 /// The name the game here plays under, for a game started directly: its `name` setting in
@@ -614,9 +713,66 @@ mod too_old_tests {
     }
     #[test]
     fn steam_library_or_own_copy() {
-        assert!(super::via_steam(std::path::Path::new("/home/me/.local/share/Steam/steamapps/common/Half-Life")));
-        assert!(super::via_steam(std::path::Path::new(r"D:\SteamLibrary\steamapps\common\Half-Life")));
+        let root = std::env::temp_dir().join(format!("ls-viasteam-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let hl = root.join("Steam/steamapps/common/Half-Life");
+        std::fs::create_dir_all(&hl).unwrap();
+        // a steamapps folder without Steam's record of the game: someone's own copy put there
+        assert!(!super::via_steam(&hl));
+        for m in ["appmanifest_10.acf", "APPMANIFEST_70.ACF", "appmanifest_80.acf"] {
+            std::fs::write(root.join("Steam/steamapps").join(m), "\"AppState\"{}").unwrap();
+            assert!(super::via_steam(&hl), "{m}");
+            std::fs::remove_file(root.join("Steam/steamapps").join(m)).unwrap();
+        }
         assert!(!super::via_steam(std::path::Path::new(r"C:\Games\Counter-Strike 1.6")));
+        let other = root.join("Games/Counter-Strike 1.6");
+        std::fs::create_dir_all(&other).unwrap();
+        std::fs::write(root.join("Games/appmanifest_10.acf"), "").unwrap();
+        assert!(!super::via_steam(&other), "only in a steamapps/common folder");
+        let _ = std::fs::remove_dir_all(&root);
+    }
+    #[test]
+    fn files_found_whatever_their_case() {
+        let d = std::env::temp_dir().join(format!("ls-findci-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(d.join("DLLS")).unwrap();
+        std::fs::write(d.join("HL.EXE"), b"").unwrap();
+        std::fs::write(d.join("Hw.dll"), b"x").unwrap();
+        assert!(super::find_ci(&d, "hl.exe").is_some_and(|p| p.is_file()));
+        assert!(super::find_ci(&d, "dlls").is_some_and(|p| p.is_dir()));
+        assert!(super::find_ci(&d, "hw.dll").is_some());
+        assert!(super::find_ci(&d, "sdl2.dll").is_none());
+        // a copy with HL.EXE and no SDL2.dll: from before 2013, whatever the case
+        assert!(super::too_old(&d));
+        std::fs::write(d.join("sdl2.DLL"), b"").unwrap();
+        assert!(!super::too_old(&d));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+    #[test]
+    fn linux_game_library_path() {
+        let hl = std::path::Path::new("/g/Half-Life");
+        assert_eq!(super::library_path(hl, None), "/g/Half-Life");
+        assert_eq!(super::library_path(hl, Some("")), "/g/Half-Life");
+        assert_eq!(super::library_path(hl, Some("/usr/lib32")), "/g/Half-Life:/usr/lib32");
+        assert!(!super::on_path("surely-not-a-program-ls"));
+    }
+    #[cfg(unix)]
+    #[test]
+    fn a_game_that_quits_right_away_is_said() {
+        let d = std::env::temp_dir().join(format!("ls-launch-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        let log = d.join("err.log");
+        let run = |sh: &str| {
+            let err = std::fs::File::create(&log).unwrap();
+            std::process::Command::new("sh").arg("-c").arg(sh).stderr(err).spawn().unwrap()
+        };
+        let e = super::check_started(run("echo 'libSDL2.so: not found' >&2; exit 127"), std::time::Duration::from_secs(2), &log).unwrap_err();
+        assert!(e.contains("127") && e.contains("libSDL2.so: not found"), "{e}");
+        assert!(super::check_started(run("exit 0"), std::time::Duration::from_secs(2), &log).is_ok(), "quit fine (a launcher)");
+        let t = std::time::Instant::now();
+        assert!(super::check_started(run("sleep 5"), std::time::Duration::from_millis(500), &log).is_ok(), "still running: fine");
+        assert!(t.elapsed() < std::time::Duration::from_secs(2));
+        let _ = std::fs::remove_dir_all(&d);
     }
     #[test]
     fn name_from_config_cfg() {

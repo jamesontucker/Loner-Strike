@@ -55,7 +55,7 @@
 	  data/gamemodes/lslink/requests.txt (a file only the server writes, so nothing a player says
 	  or is called can fake one, and it works with logging off). The host's Loner-Strike (or a
 	  Linux server's ls-control) asks Loner-Strike's list service for a code and puts the answer in
-	  data/gamemodes/lslink/answers.txt, "<userid> <SteamID> show <code>" or "<userid> <SteamID>
+	  data/gamemodes/lslink/answers.ini, "<userid> <SteamID> show <code>" or "<userid> <SteamID>
 	  fail <away|limit|unclaimed|steamid|error>", which this plugin reads and removes (no RCON, so
 	  no console password in the console log). Nothing within 15 seconds: the server can't make
 	  codes. (ls_link_show / ls_link_fail <userid> ... still work as server commands.) ls_claim
@@ -719,7 +719,7 @@ public cmd_link(id)
 public task_link_poll()
 {
 	new path[180]
-	formatex(path, charsmax(path), "%s/lslink/answers.txt", g_DataDir)
+	formatex(path, charsmax(path), "%s/lslink/answers.ini", g_DataDir)
 	if (file_exists(path))
 	{
 		new line[96], len, uid[12], auth[40], what[8], arg[16]
@@ -1179,6 +1179,26 @@ apply_fastdl()
 		// only clear what we set: a URL from server.cfg stays
 		set_cvar_string("sv_downloadurl", "")
 		set_localinfo("gm_fastdl", "")
+	}
+	// With fast downloads (ours, or a URL from server.cfg) players get files over HTTP, so the
+	// engine's own file requests (dlfile) are turned off: nothing in the game folder can be
+	// fetched that way (ReHLDS's sv_allow_dlfile). Back on once the address is gone.
+	new dl = get_cvar_pointer("sv_allow_dlfile")
+	if (dl)
+	{
+		new now[128], off[4]
+		get_cvar_string("sv_downloadurl", now, charsmax(now))
+		get_localinfo("gm_nodlfile", off, charsmax(off))
+		if (now[0])
+		{
+			set_pcvar_num(dl, 0)
+			set_localinfo("gm_nodlfile", "1")
+		}
+		else if (off[0] == '1')
+		{
+			set_pcvar_num(dl, 1)
+			set_localinfo("gm_nodlfile", "")
+		}
 	}
 }
 

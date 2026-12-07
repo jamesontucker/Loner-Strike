@@ -783,6 +783,7 @@
     "macServerHasInside": "On a Mac the server has to be inside a CrossOver bottle (its drive_c), so it can run.",
     "macServersHaveInside": "On a Mac the servers have to be inside the same CrossOver bottle as the game (its drive_c folder).",
     "machineCounterStrikeServer": "That machine is {{arch}}. The Counter-Strike server only runs on x86 (AMD or Intel) machines.",
+    "metamodPluginsIniMissing": "Metamod's plugins.ini is missing from the server ({{path}}). Repair the server and try again.",
     "noCounterStrike1": "No Counter-Strike 1.6 or Condition Zero folder in there.",
     "onlyServerWhoseSetup": "Only a server whose setup didn't finish can be tried again.",
     "peopleArePlayingRestart": "People are playing on it. Restart the machine when they've left.",
@@ -955,6 +956,15 @@
     "unknownAdd": "Unknown add-on.",
     "unknownPack": "Unknown pack.",
     "unknownTrack": "Unknown track."
+  },
+  "steam": {
+    "couldntStartTheGame": "Couldn't start the game ({{reason}}).",
+    "gameIsntInCrossoverBottle": "The game isn't in a CrossOver bottle.",
+    "gameNeedsAdmin": "Windows only starts this copy of the game as administrator. Turn off \"Run this program as an administrator\" in hl.exe's Properties (Compatibility), then try again.",
+    "gameNotExecutable": "The game (hl_linux) isn't allowed to run, and Loner-Strike couldn't change that ({{reason}}). Run chmod +x on it in its folder.",
+    "gameQuitRightAway": "The game quit right after starting (exit {{code}}).",
+    "gameQuitRightAwaySaid": "The game quit right after starting (exit {{code}}): {{said}}",
+    "wineMissing": "This copy of the game is the Windows one, which needs Wine to run here. Install Wine (wine from your system's packages) and try again."
   },
   "tools": {
     "assetimport": {

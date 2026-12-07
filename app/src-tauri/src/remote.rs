@@ -897,22 +897,41 @@ mkdir -p addons/metamod
 # (the line added if missing: other Metamod plugins the owner put in stay)
 touch addons/metamod/plugins.ini
 grep -qF addons/amxmodx/dlls/amxmodx_mm_i386.so addons/metamod/plugins.ini || printf 'linux %s\n' addons/amxmodx/dlls/amxmodx_mm_i386.so >> addons/metamod/plugins.ini
-# Reunion (other clients, under VALVE_ IDs: the app's reunion.rs), first in
-# Metamod's list; reunion.cfg with a salt of this server's own, made once and kept
-fetch "$REU_URL" reunion.zip "$REU_SHA"; unzip -o -q "$TMP/reunion.zip" "addons/reunion/reunion_mm_i386.so" -d .
-if [ ! -f reunion.cfg ] || { head -n1 reunion.cfg | grep -qF "$REU_MARK" && grep -q '^SteamIdHashSalt = @SALT@' reunion.cfg; }; then
-  SALT=$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 48)
-  printf '%s' "$REU_CFG" | base64 -d | sed "s/@SALT@/$SALT/" > reunion.cfg.new && mv -f reunion.cfg.new reunion.cfg
-fi
-if ! grep -v '^[[:space:]]*[;/]' addons/metamod/plugins.ini | grep -qF reunion_mm_i386.so; then
-  sed -i '1i linux addons/reunion/reunion_mm_i386.so' addons/metamod/plugins.ini
-fi
 # relocalizebugfix, which earlier versions put in, never loads on ReHLDS API 3 ("fail" in meta
 # list): out. The bot brain does its job ('#' in chat, '%' and '#' in names)
 sed -i '/relocalizebugfix/Id' addons/metamod/plugins.ini; rm -rf addons/relocalizebugfix
 if grep -q '^gamedll_linux' liblist.gam; then sed -i 's|^gamedll_linux.*|gamedll_linux "addons/metamod/dlls/metamod.so"|' liblist.gam
 else echo 'gamedll_linux "addons/metamod/dlls/metamod.so"' >> liblist.gam; fi
 rm -rf "$TMP"
+
+step reunion
+# Reunion ("Allow players with their own copy of the game", per server: REU_ON, the app's
+# reunion.rs): VALVE_ IDs for clients without Steam, first in Metamod's list. Off: its line
+# goes (its files and reunion.cfg stay: the same salt, the same IDs when it's on again)
+cd "$SRV/$G"
+PI=addons/metamod/plugins.ini
+[ -f "$PI" ] || fail "Metamod's plugins.ini is missing on the server ($G/$PI). Repair the server (Update server files) and try again."
+if [ "${REU_ON:-0}" = 1 ]; then
+  TMP=$(mktemp -d)
+  fetch() {
+    if curl -fsSL --proto '=https' --max-time 300 "$MIRROR/${1##*/}" -o "$TMP/$2" 2>/dev/null && echo "$3  $TMP/$2" | sha256sum -c --quiet - 2>/dev/null; then return 0; fi
+    curl -fsSL --proto '=https' --retry 5 --retry-delay 3 "$1" -o "$TMP/$2" || fail "Couldn't download $2."; echo "$3  $TMP/$2" | sha256sum -c --quiet - || fail "$2 didn't match its checksum."
+  }
+  fetch "$REU_URL" reunion.zip "$REU_SHA"; unzip -o -q "$TMP/reunion.zip" "addons/reunion/reunion_mm_i386.so" -d .
+  # Loner-Strike's own settings (this version's), with the salt it has (made once and kept);
+  # someone's own reunion.cfg stays as it is (the app checks it)
+  if [ ! -f reunion.cfg ] || head -n1 reunion.cfg | grep -qF "$REU_MARK"; then
+    SALT=$(sed -n 's/^SteamIdHashSalt = \([A-Za-z0-9]\{16,\}\)$/\1/p' reunion.cfg 2>/dev/null | head -n1)
+    [ -n "$SALT" ] || SALT=$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 48)
+    printf '%s' "$REU_CFG" | base64 -d | sed "s/@SALT@/$SALT/" > reunion.cfg.new && mv -f reunion.cfg.new reunion.cfg
+  fi
+  if ! grep -v '^[[:space:]]*[;/]' "$PI" | grep -qF reunion_mm_i386.so; then
+    sed -i '1i linux addons/reunion/reunion_mm_i386.so' "$PI"
+  fi
+  rm -rf "$TMP"
+else
+  sed -i '/reunion_mm/Id' "$PI"
+fi
 step ready
 "#;
 
@@ -1016,7 +1035,8 @@ pub fn service_sh(id: &str, game: &str, args: &[String], list: &str) -> String {
         r#"set -eu
 [ "$(id -u)" = 0 ] && ! command -v sudo >/dev/null && sudo() {{ [ "$1" = -n ] && shift; "$@"; }}
 SRV="$HOME/{dir}"
-PW="$SRV/{game}/addons/amxmodx/data/gamemodes/panel_rcon.txt"
+PW="$SRV/{game}/addons/amxmodx/data/gamemodes/panel_rcon.ini"
+[ -f "$PW" ] || PW="$SRV/{game}/addons/amxmodx/data/gamemodes/panel_rcon.txt"
 if [ -f "$PW" ]; then
   umask 077
   printf 'rcon_password "%s"\n' "$(tr -d '\r\n"' < "$PW")" > "$SRV/{game}/lsrcon.cfg"
@@ -1630,6 +1650,21 @@ pub fn put_game_file(g: &crate::game::Game, rel: &str, data: &[u8]) -> Result<()
     crate::sys::write_atomic(&p, data).map_err(|e| crate::i18n::Msg::new("remote.couldntSave", "Couldn't save {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())
 }
 
+/// Removes a file of a game folder where the server has it (on the machine too, for a server
+/// there) and this computer's copy. A file that isn't there is fine.
+pub fn remove_game_file(g: &crate::game::Game, rel: &str) -> Result<(), String> {
+    if let Some((r, dir)) = &g.remote {
+        let (code, out) = exec_quick(r, &format!("rm -f {}", shell_quote(&format!("{dir}/{rel}"))))?;
+        if code != 0 {
+            return Err(out.trim().to_string());
+        }
+    }
+    match std::fs::remove_file(g.dir.join(rel)) {
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(e.to_string()),
+        _ => Ok(()),
+    }
+}
+
 /// For a server on another machine: what the plugin has added to a log there since last
 /// time (`rel`), moved aside, printed and removed in one command, and added to the end of
 /// this computer's copy of the log, where the usual reading takes it in. Nothing to do for
@@ -1757,6 +1792,8 @@ pub fn setup_env(id: &str, game: &str) -> String {
     let mut env = vec![format!("SRVDIR={}", shell_quote(&server_dir(id))), format!("GAME={}", shell_quote(game))];
     env.extend(FOUNDATION_ENV.iter().map(|(k, v)| format!("{k}={}", shell_quote(v))));
     env.push(format!("REU_CFG={}", shell_quote(&crate::reunion::template_b64())));
+    // "Allow players with their own copy of the game" (off for a server the app doesn't know)
+    env.push(format!("REU_ON={}", if crate::servers::get(id).is_some_and(|e| e.own_copies) { 1 } else { 0 }));
     env.join(" ")
 }
 
@@ -1853,6 +1890,11 @@ mod tests {
         }
         assert!(setup_stage("firewall").unwrap().contains("lonerstrike-firewall") && !setup_stage("firewall").unwrap().contains("fail2ban"));
         assert!(setup_stage("nonsense").is_none());
+        // Reunion: its own step (the setting runs it alone), off unless the server allows it
+        let reu = setup_stage("reunion").unwrap();
+        assert!(reu.contains("fetch() {") && reu.contains("REU_ON") && reu.contains("sed -i '/reunion_mm/Id'") && reu.contains("plugins.ini is missing"));
+        assert!(!setup_stage("foundation").unwrap().contains("reunion_mm_i386.so"));
+        assert!(setup_env("not-a-server", "cstrike").contains("REU_ON=0"));
         for sh in [security_check_sh("friday"), SSH_KEYS_ONLY_SH.to_string()] {
             let mut p = std::process::Command::new("bash").arg("-n").stdin(std::process::Stdio::piped()).spawn().unwrap();
             p.stdin.take().unwrap().write_all(sh.as_bytes()).unwrap();

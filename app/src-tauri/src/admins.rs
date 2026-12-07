@@ -21,6 +21,7 @@ use axum::routing::{get, post};
 use axum::{Json, Router};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
+use std::collections::HashMap;
 use std::net::Ipv4Addr;
 use std::path::Path;
 use std::sync::Mutex;
@@ -212,7 +213,7 @@ impl Default for SupporterPerks {
 // ---- checks ------------------------------------------------------------------
 
 /// STEAM_X:Y:Z only (no STEAM_ID_LAN, BOT, VALVE_ID_...).
-pub use crate::control::common::valid_steamid;
+pub use crate::control::common::{valid_playerid, valid_steamid};
 
 /// YYYY-MM-DD with a real month and day.
 pub fn valid_date(s: &str) -> bool {
@@ -289,15 +290,24 @@ fn save(data: &Path, a: &Admins) -> Result<(), String> {
     crate::sys::write_atomic(&data.join("admins.json"), text.as_bytes()).map_err(|e| crate::i18n::Msg::new("admins.couldntSaveTheAdminList", "Couldn't save the admin list ({{reason}}).").arg("reason", &e).en())
 }
 
-/// The Loner-Strike block for users.ini (expired people left out).
-fn users_block(people: &[Person], today: &str, nl: &str) -> String {
+/// The Loner-Strike block for users.ini (expired people left out). `pw`: claimed Owners'
+/// passwords (owner_passwords); a claimed Owner without one isn't listed.
+fn users_block(people: &[Person], today: &str, nl: &str, pw: &HashMap<String, String>) -> String {
     let mut out = vec![BEGIN.to_string()];
     for p in people.iter().filter(|p| listed(p) && !expired(p, today)) {
         let label = clean_text(if p.name.is_empty() { &p.id } else { &p.name }, 40);
         let until = p.expires.as_deref().map(|e| format!(", until {e}")).unwrap_or_default();
+        let line = if valid_steamid(&p.id) {
+            // "ce": the auth is a SteamID, no password
+            format!("\"{}\" \"\" \"{}\" \"ce\"", p.id, p.role.flags())
+        } else {
+            // a VALVE_ ID claimed in game: "c" and its password (amx_password_field, which
+            // the app sends when this computer's game joins: servers::owner_join_args)
+            let Some(word) = pw.get(&p.id).filter(|w| password_ok(w)) else { continue };
+            format!("\"{}\" \"{word}\" \"{}\" \"c\"", p.id, p.role.flags())
+        };
         out.push(format!("; {label} ({}{until})", p.role.word()));
-        // "ce": the auth is a SteamID, no password
-        out.push(format!("\"{}\" \"\" \"{}\" \"ce\"", p.id, p.role.flags()));
+        out.push(line);
     }
     out.push(END.to_string());
     out.join(nl)
@@ -318,8 +328,13 @@ pub fn strip_users(text: &str) -> String {
 }
 
 pub fn rewrite_users(text: &str, people: &[Person], today: &str) -> String {
+    rewrite_users_with(text, people, today, &HashMap::new())
+}
+
+/// rewrite_users with claimed Owners' passwords
+fn rewrite_users_with(text: &str, people: &[Person], today: &str, pw: &HashMap<String, String>) -> String {
     let nl = if text.contains("\r\n") || text.is_empty() { "\r\n" } else { "\n" };
-    let block = users_block(people, today, nl);
+    let block = users_block(people, today, nl, pw);
     if let (Some(s), Some(e)) = (text.find(BEGIN), text.find(END)) {
         if e > s {
             return format!("{}{block}{}", &text[..s], &text[e + END.len()..]);
@@ -372,7 +387,7 @@ fn write_files(g: &Game, a: &Admins) -> Result<bool, String> {
             Some(_) => crate::remote::game_file(g, USERS).map_err(|e| crate::i18n::Msg::new("admins.couldntReadTheServersUsers", "Couldn't read the server's users.ini ({{reason}}).").arg("reason", &e).en())?.map(|b| crate::rcon::latin1(&b)).unwrap_or_default(),
             None => crate::sys::read_latin1(&users).unwrap_or_default(),
         };
-        let new = rewrite_users(&old, &a.people, &today());
+        let new = rewrite_users_with(&old, &a.people, &today(), &ensure_owner_passwords(&g.data, &a.people));
         if new != old {
             if g.remote.is_some() {
                 let bytes: Vec<u8> = new.chars().map(|c| if (c as u32) < 256 { c as u8 } else { b'?' }).collect();
@@ -536,7 +551,7 @@ pub fn import_users(game_dir: &Path, data: &Path) -> usize {
     if save(data, &a).is_err() {
         return 0;
     }
-    let new = rewrite_users(&rest, &a.people, &today());
+    let new = rewrite_users_with(&rest, &a.people, &today(), &ensure_owner_passwords(data, &a.people));
     if crate::sys::write_latin1(&users, &new).is_err() {
         return 0;
     }
@@ -560,7 +575,8 @@ pub fn sync_users_file(game_dir: &Path) {
     }
     let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let old = crate::sys::read_latin1(&users).unwrap_or_default();
-    let new = rewrite_users(&old, &load(&data).people, &today());
+    let people = load(&data).people;
+    let new = rewrite_users_with(&old, &people, &today(), &ensure_owner_passwords(&data, &people));
     if new != old {
         let _ = crate::sys::write_latin1(&users, &new);
     }
@@ -605,7 +621,7 @@ pub fn parse_bans(text: &str, kind: &'static str) -> Vec<Ban> {
             let t: Vec<&str> = l.split_whitespace().collect();
             (t.len() >= 3 && t[0].eq_ignore_ascii_case(word)).then(|| t[2].to_string())
         })
-        .filter(|v| if kind == "ip" { v.parse::<Ipv4Addr>().is_ok() } else { valid_steamid(v) })
+        .filter(|v| if kind == "ip" { v.parse::<Ipv4Addr>().is_ok() } else { valid_playerid(v) })
         .map(|value| Ban { kind, value })
         .collect()
 }
@@ -687,7 +703,7 @@ pub fn fold_seen(mut list: Vec<Seen>, log: &str) -> Vec<Seen> {
         let mut parts = line.splitn(3, '\t');
         let (Some(t), Some(id), Some(name)) = (parts.next(), parts.next(), parts.next()) else { continue };
         let (Ok(t), id, name) = (t.trim().parse::<i64>(), id.trim(), clean_text(name, 32)) else { continue };
-        if !valid_steamid(id) {
+        if !valid_playerid(id) {
             continue;
         }
         match list.iter_mut().find(|s| s.id == id) {
@@ -856,6 +872,58 @@ fn listed(p: &Person) -> bool {
     valid_steamid(&p.id) || (valid_valveid(&p.id) && p.note == CLAIMED_NOTE)
 }
 
+/// A password the game's setinfo and users.ini both take as it is
+fn password_ok(w: &str) -> bool {
+    (12..=32).contains(&w.len()) && w.bytes().all(|b| b.is_ascii_alphanumeric())
+}
+
+/// Claimed Owners' AMX Mod X passwords ("<ID> <password>" lines in gamesecrets::OWNER_PASSWORDS,
+/// a name the engine never serves). Never in admins.json, the API, status or logs.
+pub(crate) fn owner_passwords(data: &Path) -> HashMap<String, String> {
+    let text = std::fs::read_to_string(data.join(crate::gamesecrets::OWNER_PASSWORDS)).unwrap_or_default();
+    text.lines()
+        .filter_map(|l| {
+            let mut w = l.split_whitespace();
+            let (id, pw) = (w.next()?, w.next()?);
+            (valid_valveid(id) && password_ok(pw)).then(|| (id.to_string(), pw.to_string()))
+        })
+        .collect()
+}
+
+/// Every claimed Owner in `people` with a password of its own (new ones made and kept; ones
+/// no longer on the list dropped). The passwords.
+fn ensure_owner_passwords(data: &Path, people: &[Person]) -> HashMap<String, String> {
+    let old = owner_passwords(data);
+    let mut now = HashMap::new();
+    for p in people.iter().filter(|p| valid_valveid(&p.id) && p.note == CLAIMED_NOTE) {
+        let w = old.get(&p.id).cloned().unwrap_or_else(|| {
+            use rand::Rng;
+            const CHARS: &[u8] = b"ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+            let mut rng = rand::thread_rng();
+            (0..20).map(|_| CHARS[rng.gen_range(0..CHARS.len())] as char).collect()
+        });
+        now.insert(p.id.clone(), w);
+    }
+    if now != old && (data.is_dir() || !now.is_empty()) {
+        let mut lines: Vec<String> = now.iter().map(|(id, w)| format!("{id} {w}")).collect();
+        lines.sort();
+        let file = data.join(crate::gamesecrets::OWNER_PASSWORDS);
+        let text = if lines.is_empty() { String::new() } else { format!("; Loner-Strike: passwords of Owners who claimed this server in game\n{}\n", lines.join("\n")) };
+        // (written where it's kept only once it's known; nothing kept: no file)
+        let ok = if text.is_empty() { std::fs::remove_file(&file).or_else(|e| if e.kind() == std::io::ErrorKind::NotFound { Ok(()) } else { Err(e) }) } else { crate::sys::write_atomic(&file, text.as_bytes()) };
+        if ok.is_err() {
+            return old;
+        }
+    }
+    now
+}
+
+/// The password this computer's game sends when it joins (the newest claimed Owner's), if any
+pub(crate) fn claimed_password(data: &Path) -> Option<String> {
+    let pw = owner_passwords(data);
+    load(data).people.iter().rev().filter(|p| p.note == CLAIMED_NOTE).find_map(|p| pw.get(&p.id).cloned())
+}
+
 /// The Owner who claimed this server in game with the one-time code (servers::owner_claim_args)
 /// with a VALVE_ ID: that ID added as Owner, like ensure_owner. A
 /// claimed ID that's already on the list keeps its role. Ok(true) when it added them.
@@ -1004,7 +1072,7 @@ async fn api_ban(State(st): State<Shared>, headers: HeaderMap, helper: Option<ax
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
     }
     let id = req.id.trim().to_uppercase();
-    if !valid_steamid(&id) {
+    if !valid_playerid(&id) {
         return bad(crate::i18n::Msg::new("admins.isntSteamidLooksLikeSteam", "That isn't a SteamID. It looks like STEAM_0:1:12345. LAN and bot IDs can't be banned.").en());
     }
     let minutes = req.minutes.min(525_600);
@@ -1046,7 +1114,7 @@ async fn api_unban(State(st): State<Shared>, headers: HeaderMap, helper: Option<
     }
     let value = req.value.trim().to_string();
     let kind = match req.kind.as_str() {
-        "id" if valid_steamid(&value) => "id",
+        "id" if valid_playerid(&value) => "id",
         "ip" if value.parse::<Ipv4Addr>().is_ok() => "ip",
         _ => return bad(crate::i18n::Msg::new("admins.isntSteamidIpAddress", "That isn't a SteamID or IP address.").en()),
     };
@@ -1206,7 +1274,7 @@ pub(crate) fn apply_bans(to: &Game, add: &[String], lift: &[String]) -> Result<(
     let parse = |l: &String| {
         l.split_once(' ')
             .map(|(k, v)| (if k == "ip" { "ip" } else { "id" }, v.to_string()))
-            .filter(|(k, v)| if *k == "ip" { v.parse::<Ipv4Addr>().is_ok() } else { valid_steamid(v) })
+            .filter(|(k, v)| if *k == "ip" { v.parse::<Ipv4Addr>().is_ok() } else { valid_playerid(v) })
     };
     let mut cmds = Vec::new();
     for kind in ["id", "ip"] {
@@ -1270,14 +1338,46 @@ mod tests {
     use super::*;
 
     #[test]
+    fn player_ids_for_moderation() {
+        for ok in ["STEAM_0:1:123", "VALVE_1:0:123456", "VALVE_0:1:5"] {
+            assert!(valid_playerid(ok), "{ok}");
+        }
+        for bad in ["STEAM_ID_LAN", "STEAM_ID_PENDING", "VALVE_ID_LAN", "VALVE_ID_PENDING", "BOT", "HLTV", "VALVE_1:0:1\"", "valve_1:0:1", ""] {
+            assert!(!valid_playerid(bad), "{bad}");
+        }
+        // roles and ownership stay SteamIDs
+        assert!(!valid_steamid("VALVE_1:0:123456"));
+        // bans and who joined take VALVE_ IDs too
+        assert_eq!(parse_bans("banid 0.0 VALVE_1:0:77\nbanid 0.0 VALVE_ID_LAN\n", "id").len(), 1);
+        let seen = fold_seen(vec![], "100\tVALVE_1:0:9\tMe\n101\tSTEAM_ID_PENDING\tX\n");
+        assert_eq!(seen.len(), 1);
+        assert_eq!(seen[0].id, "VALVE_1:0:9");
+    }
+
+    #[test]
     fn non_steam_ids_only_by_a_claim() {
         assert!(valid_valveid("VALVE_1:0:123456") && !valid_valveid("STEAM_0:0:1") && !valid_valveid("VALVE_ID_LAN") && !valid_valveid("VALVE_1:0:1\""));
         assert!(!valid_steamid("VALVE_1:0:123456"), "a VALVE_ ID is never a SteamID");
         let claimed = Person { id: "VALVE_1:0:42".into(), name: "me".into(), role: Role::Owner, expires: None, note: CLAIMED_NOTE.into() };
         let typed = Person { id: "VALVE_1:1:43".into(), name: "x".into(), role: Role::Owner, expires: None, note: String::new() };
-        let block = users_block(&[claimed, typed], "2026-12-05", "\n");
-        assert!(block.contains("\"VALVE_1:0:42\" \"\" \"abcdefghijklmnopqrstu\" \"ce\""));
+        let pw: HashMap<String, String> = [("VALVE_1:0:42".to_string(), "Pw0123456789abcd".to_string())].into();
+        let block = users_block(&[claimed.clone(), typed], "2026-12-05", "\n", &pw);
+        // a password of its own, checked (no "e"): a VALVE_ ID alone never gives access
+        assert!(block.contains("\"VALVE_1:0:42\" \"Pw0123456789abcd\" \"abcdefghijklmnopqrstu\" \"c\""), "{block}");
         assert!(!block.contains("VALVE_1:1:43"), "only a claim in game lists a VALVE_ ID");
+        assert!(!users_block(std::slice::from_ref(&claimed), "2026-12-05", "\n", &HashMap::new()).contains("VALVE_1:0:42"), "no password: not listed");
+        // the passwords: made once per claimed Owner, kept, never in admins.json
+        let d = std::env::temp_dir().join(format!("ls-ownerpw-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        let first = ensure_owner_passwords(&d, std::slice::from_ref(&claimed));
+        let w = first.get("VALVE_1:0:42").cloned().unwrap();
+        assert!(password_ok(&w));
+        assert_eq!(ensure_owner_passwords(&d, std::slice::from_ref(&claimed)).get("VALVE_1:0:42"), Some(&w), "kept");
+        assert_eq!(owner_passwords(&d).get("VALVE_1:0:42"), Some(&w));
+        assert!(!serde_json::to_string(&claimed).unwrap().contains(&w));
+        assert!(ensure_owner_passwords(&d, &[]).is_empty() && !d.join(crate::gamesecrets::OWNER_PASSWORDS).exists(), "gone with the entry");
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     #[test]

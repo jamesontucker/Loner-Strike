@@ -263,7 +263,7 @@ pub fn feed_port(e: &Entry) -> u16 {
 }
 
 fn password_file(e: &Entry) -> PathBuf {
-    e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes/panel_rcon.txt")
+    crate::gamesecrets::path(&e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes"), crate::gamesecrets::PANEL_RCON)
 }
 
 /// Whisper's threads on this computer: a quarter of its cores, 2 to 8 (the game and its server
@@ -369,7 +369,7 @@ fn remote_sh(e: &Entry, on: bool, p: &Prefs) -> String {
         );
     }
     let server = remote::unit(&e.id);
-    let pw = format!("{}/{}/addons/amxmodx/data/gamemodes/panel_rcon.txt", remote::server_dir(&e.id), e.game);
+    let pw = format!("{}/{}/addons/amxmodx/data/gamemodes/{}", remote::server_dir(&e.id), e.game, crate::gamesecrets::PANEL_RCON);
     let m = p.speech();
     // (the understanding model: English only)
     let english = p.lang() == "en";
@@ -1298,7 +1298,7 @@ mod tests {
         let a = args(&e);
         assert_eq!(&a[..4], &["--feed", "27617", "--rcon-port", "27017"]);
         // (as / on Windows too, where the joins put a \ in)
-        assert!(a[5].replace('\\', "/").ends_with("cstrike/addons/amxmodx/data/gamemodes/panel_rcon.txt"));
+        assert!(a[5].replace('\\', "/").ends_with("cstrike/addons/amxmodx/data/gamemodes/panel_rcon.ini"));
         assert!(a[7].replace('\\', "/").ends_with("voice/ggml-base.en.bin"));
         assert_eq!(&a[10..12], &["--language", "en"]);
     }

@@ -17,7 +17,7 @@
 //!    server, is refused
 //! 4. `rules::check`: nothing gets through unless their role allows it (deny by default)
 //! 5. what went through is done here through the game (RCON on 127.0.0.1 with the panel's
-//!    password from panel_rcon.txt, the plugin's commands, the game's own log), or refused
+//!    password from panel_rcon.ini, the plugin's commands, the game's own log), or refused
 //!    with "do that from the owner's app" when it needs the owner's files or downloads
 //! 6. a change goes in the server's activity log
 //!
@@ -33,9 +33,9 @@ mod rules;
 #[path = "../../src-tauri/src/control/common.rs"]
 mod common;
 
-/// rules.rs asks for `crate::admins::valid_steamid`, its place in the app
+/// rules.rs asks for `crate::admins::valid_playerid`, its place in the app
 mod admins {
-    pub use crate::common::valid_steamid;
+    pub use crate::common::valid_playerid;
 }
 
 mod api;

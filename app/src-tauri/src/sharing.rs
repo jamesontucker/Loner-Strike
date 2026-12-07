@@ -134,7 +134,7 @@ struct Run {
 
 /// The game being shared: dedicated servers each have their own port and settings.
 struct Target {
-    /// the game's data folder: friends.cfg (run by the plugin) and friends.json
+    /// the game's data folder: friends.cfg (run by the plugin) and friends.ini
     data: PathBuf,
     port: u16,
 }
@@ -235,10 +235,10 @@ impl Sharing {
         self.target.lock().unwrap().port
     }
 
-    /// The server name and password: per game (friends.json), or what the
+    /// The server name and password: per game (friends.ini), or what the
     /// Friends tab saved before servers had their own.
     fn server_settings(&self, data: &Path) -> (Value, Value) {
-        if let Some(v) = std::fs::read_to_string(data.join("friends.json")).ok().and_then(|t| serde_json::from_str::<Value>(&t).ok()) {
+        if let Some(v) = crate::servers::friends(data) {
             return (v["name"].clone(), v["password"].clone());
         }
         let saved = self.saved.lock().unwrap();
@@ -456,7 +456,8 @@ impl Sharing {
         if !password_ok(&password) {
             return Err(crate::i18n::Msg::new("browser.passwordsCanUseLettersNumbers", "Passwords can use letters, numbers, - and _ (up to 24).").en().into());
         }
-        let _ = std::fs::write(data.join("friends.json"), json!({"name": name, "password": password}).to_string());
+        let _ = std::fs::write(data.join(crate::gamesecrets::FRIENDS), json!({"name": name, "password": password}).to_string());
+        let _ = std::fs::remove_file(data.join("friends.json"));
         let mut lines = Vec::new();
         if !name.is_empty() {
             lines.push(format!("hostname \"{name}\""));

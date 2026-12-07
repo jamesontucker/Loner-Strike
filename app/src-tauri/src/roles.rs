@@ -529,15 +529,15 @@ pub fn lslink_dir(game_dir: &std::path::Path) -> std::path::PathBuf {
 }
 
 /// Answers for the plugin, "<userid> <SteamID> show <code>" or "<userid> <SteamID> fail <word>":
-/// written as answers.txt in one go when the plugin has taken the last one (it reads and removes
+/// written as answers.ini (a name the engine never serves) in one go when the plugin has taken the last one (it reads and removes
 /// it); until then they wait in `pending`.
 pub fn deliver(dir: &std::path::Path, pending: &mut Vec<String>) {
-    if pending.is_empty() || dir.join("answers.txt").exists() {
+    if pending.is_empty() || dir.join("answers.ini").exists() {
         return;
     }
-    let tmp = dir.join("answers.txt.new");
+    let tmp = dir.join("answers.new.ini");
     let text = pending.join("\n") + "\n";
-    if std::fs::write(&tmp, text).and_then(|_| std::fs::rename(&tmp, dir.join("answers.txt"))).is_ok() {
+    if std::fs::write(&tmp, text).and_then(|_| std::fs::rename(&tmp, dir.join("answers.ini"))).is_ok() {
         pending.clear();
     }
 }
@@ -689,14 +689,14 @@ mod tests {
         let mut pending = vec!["12 STEAM_0:1:123 show ABCD-EFGH".to_string()];
         deliver(&d, &mut pending);
         assert!(pending.is_empty());
-        assert_eq!(std::fs::read_to_string(d.join("answers.txt")).unwrap(), "12 STEAM_0:1:123 show ABCD-EFGH\n");
+        assert_eq!(std::fs::read_to_string(d.join("answers.ini")).unwrap(), "12 STEAM_0:1:123 show ABCD-EFGH\n");
         // the plugin hasn't taken it yet: the next waits
         pending.push("13 STEAM_0:1:5 fail away".into());
         deliver(&d, &mut pending);
         assert_eq!(pending.len(), 1);
-        std::fs::remove_file(d.join("answers.txt")).unwrap();
+        std::fs::remove_file(d.join("answers.ini")).unwrap();
         deliver(&d, &mut pending);
-        assert_eq!(std::fs::read_to_string(d.join("answers.txt")).unwrap(), "13 STEAM_0:1:5 fail away\n");
+        assert_eq!(std::fs::read_to_string(d.join("answers.ini")).unwrap(), "13 STEAM_0:1:5 fail away\n");
         assert!(plain_code("ABCD-EFGH") && !plain_code("ABCD EFGH") && !plain_code("ABCD-EFGH;"));
         std::fs::remove_dir_all(&d).unwrap();
     }

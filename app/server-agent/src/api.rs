@@ -439,7 +439,7 @@ fn act(ctx: &Ctx, config: &Config, files: &Files, io: &dyn GameIo, m: &Member, m
                 let Ok(status) = io.rcon("status") else { return err("The server didn't answer. Check that it's running.") };
                 let Some(who) = common::steamid_for_uid(&status, uid as u32) else { return err("That player isn't in the game any more.") };
                 // (an ID still pending, or a LAN one, can't be told apart from staff: not kicked)
-                if !common::valid_steamid(&who.to_uppercase()) && who != "BOT" && who != "HLTV" {
+                if !common::valid_playerid(&who.to_uppercase()) && who != "BOT" && who != "HLTV" {
                     return err("Moderators can't kick a player whose SteamID isn't known yet. Try again in a moment, or ask an Admin.");
                 }
                 if outranks(files, io, &who.to_uppercase()) {
@@ -472,7 +472,7 @@ fn act(ctx: &Ctx, config: &Config, files: &Files, io: &dyn GameIo, m: &Member, m
         ("POST", ["api", "community", "gag"]) => gag(io, m, b),
         ("POST", ["api", "community", "ungag"]) => {
             let id = b["id"].as_str().unwrap_or("").trim().to_uppercase();
-            if !common::valid_steamid(&id) {
+            if !common::valid_playerid(&id) {
                 return err("That isn't a SteamID. It looks like STEAM_0:1:12345.");
             }
             match io.rcon(&format!("amx_ungag {id}")) {
@@ -520,7 +520,7 @@ fn cmd(ctx: &Ctx, io: &dyn GameIo, b: &Value) -> Resp {
 /// written to banned.cfg so it outlasts a restart (as the app's admins.rs does it).
 fn ban(io: &dyn GameIo, b: &Value) -> Resp {
     let id = b["id"].as_str().unwrap_or("").trim().to_uppercase();
-    if !common::valid_steamid(&id) {
+    if !common::valid_playerid(&id) {
         return err("That isn't a SteamID. It looks like STEAM_0:1:12345. LAN and bot IDs can't be banned.");
     }
     let minutes = b["minutes"].as_u64().unwrap_or(0).min(525_600);
@@ -544,7 +544,7 @@ fn ban(io: &dyn GameIo, b: &Value) -> Resp {
 fn unban(io: &dyn GameIo, b: &Value) -> Resp {
     let value = b["value"].as_str().unwrap_or("").trim().to_string();
     let kind = match b["kind"].as_str() {
-        Some("id") if common::valid_steamid(&value) => "id",
+        Some("id") if common::valid_playerid(&value) => "id",
         Some("ip") if value.parse::<std::net::Ipv4Addr>().is_ok() => "ip",
         _ => return err("That isn't a SteamID or IP address."),
     };
@@ -562,7 +562,7 @@ fn unban(io: &dyn GameIo, b: &Value) -> Resp {
 /// mute that's there: never shorter, never less of it (lifting any of it is an Admin's call).
 fn gag(io: &dyn GameIo, m: &Member, b: &Value) -> Resp {
     let id = b["id"].as_str().unwrap_or("").trim().to_uppercase();
-    if !common::valid_steamid(&id) {
+    if !common::valid_playerid(&id) {
         return err("That isn't a SteamID. It looks like STEAM_0:1:12345. Bots and LAN players can't be muted from here.");
     }
     let (mut chat, mut voice) = (b["chat"].as_bool().unwrap_or(true), b["voice"].as_bool().unwrap_or(false));
@@ -880,7 +880,7 @@ mod tests {
         let (p, files, config) = temp("friday");
         let dir = p.server_dir().join("cstrike");
         std::fs::create_dir_all(game::data_dir(&dir)).unwrap();
-        std::fs::write(game::data_dir(&dir).join("panel_rcon.txt"), "Rcon0123456789Secret\n").unwrap();
+        std::fs::write(game::data_dir(&dir).join("panel_rcon.ini"), "Rcon0123456789Secret\n").unwrap();
         let fake = Arc::new(Fake { dir, sent: Mutex::new(vec![]), reply: reply.into() });
         Setup { ctx: Ctx::new(p, Some(fake.clone())), fake, files, config }
     }

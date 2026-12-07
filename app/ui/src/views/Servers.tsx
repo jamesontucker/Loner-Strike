@@ -66,7 +66,7 @@ const RUNS_WHILE = () => (tr("servers:runsWhile.aServerOnThisComputer"));
 const PUBLIC_ADDRESS_INFO = () => (tr("servers:publicAddressInfo.aDomainNameThatPoints"));
 const WHO_CAN_JOIN = () => (tr("servers:whoCanJoin.thisNetworkOnlyPeopleOn"));
 
-type Reply = { ok?: boolean; error?: string; job?: string; id?: string; path?: string; note?: string | null; admins?: number; loner?: boolean; dir?: string | null; lines?: string[]; reply?: string; need_restart_game?: boolean; restart?: boolean; password?: string; public_address?: string | null; listing?: { ok: boolean; error?: string } | null };
+type Reply = { ok?: boolean; error?: string; job?: string; id?: string; path?: string; note?: string | null; admins?: number; loner?: boolean; dir?: string | null; lines?: string[]; reply?: string; need_restart_game?: boolean; restart?: boolean; password?: string; public_address?: string | null; listing?: { ok: boolean; error?: string } | null; warnings?: string[] };
 const post = (path: string, body: unknown = {}) =>
   postJson<Reply>(path, body)
     .then((r) => (r.error === "forbidden" ? { ...r, error: ON_COMPUTER_ONLY } : r))
@@ -892,7 +892,7 @@ export function ServerPage(props: {
           )}
           {tab === "overview" && (s.shared && s.maxplayers === undefined ? <Skeleton rows={3} /> : <ServerDetails key={s.shared ? "loaded" : s.id} server={s} maps={maps} onChanged={onChanged} />)}
           {tab === "join" && (
-            <Friends data={data} refresh={refresh} server={{ name: s.name, visibility: s.visibility }} settings={<JoinSettings key={s.id} server={s} onChanged={onChanged} />} />
+            <Friends data={data} refresh={refresh} server={{ name: s.name, visibility: s.visibility }} settings={<><JoinSettings key={s.id} server={s} onChanged={onChanged} /><OwnCopies key={`own-${s.id}`} server={s} onChanged={onChanged} /></>} />
           )}
           {tab === "health" && (
             <HealthTab server={s} others={others} installed={app?.game?.installed ?? []} act={act} rebuild={rebuild} wipeRebuild={wipeRebuild} busy={busy} onChanged={onChanged} />
@@ -1251,6 +1251,45 @@ function JoinSettings({ server, onChanged }: { server: ServerInfo; onChanged: ()
         <BusyButton className="btn primary" busy={saving} label={tr("servers:joinSettings.save")} busyLabel={server.host ? tr("servers:joinSettings.savingAndUploading") : tr("servers:updates.saving")} onClick={save} />
         {dirty && !saving && <span className="muted small-note">{tr("servers:joinSettings.unsavedChanges")}</span>}
       </div>
+    </div>
+  );
+}
+
+/** "Allow players with their own copy of the game" (Reunion on the server), and how the owner's
+ *  claim from their own copy went. Off by default; it applies from the next start. */
+function OwnCopies({ server, onChanged }: { server: ServerInfo; onChanged: () => void }) {
+  const toast = useToast();
+  const mark = useRestartNeeded((st) => st.mark);
+  const { run, busy } = useActions();
+  const [on, setOn] = useState(!!server.own_copies);
+  useEffect(() => setOn(!!server.own_copies), [server.own_copies]);
+  const key = `${server.id}:own-copies`;
+  const change = (v: boolean) => run(key, async () => {
+    setOn(v);
+    const r = await post(`/api/servers/${server.id}`, { own_copies: v });
+    if (r.error) {
+      setOn(!v);
+      return toast(serverText({ ...r }), true);
+    }
+    if (r.restart && server.uptime > 0) mark(server.id, server.uptime);
+    const warnings = r.warnings ?? [];
+    if (warnings.length) toast(warnings.join(" "), true);
+    else toast(v ? tr("servers:ownCopies.onFromTheNextStart") : tr("servers:ownCopies.offFromTheNextStart"));
+    onChanged();
+  }, tr("servers:updates.saving"));
+  const claim = server.owner_claim;
+  if (server.shared) return null;
+  return (
+    <div className="panel">
+      <div className="setting">
+        <span className="name"><Trans t={tr} k="servers:ownCopies.allowPlayersWithTheirOwn" components={{ span: <span className="note" /> }} /></span>
+        <Switch on={on} disabled={busy(key)} label={tr("servers:ownCopies.allowPlayersWithTheirOwn2")} onChange={change} />
+      </div>
+      {busy(key) && <p className="muted small-note"><span className="spinner" aria-hidden="true" /> {tr("servers:updates.saving")}</p>}
+      {claim?.state === "waiting" && <p className="muted small-note">{tr("servers:ownCopies.claimWaiting", { secs: claim.left ?? 0 })}</p>}
+      {claim?.state === "claimed" && <p className="muted small-note">{tr("servers:ownCopies.claimDone")}</p>}
+      {claim?.state === "refused" && <p className="err-text small-note">{tr("servers:ownCopies.claimRefused")}</p>}
+      {claim?.state === "expired" && <p className="err-text small-note">{tr("servers:ownCopies.claimExpired")}</p>}
     </div>
   );
 }

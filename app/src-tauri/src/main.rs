@@ -24,6 +24,7 @@ mod compat; // W2: format versions across 1.x (docs/notes/Compat.md)
 mod extras;
 mod fastdl; // W2: fast downloads from Loner-Strike's mirror (dl.lonerstrike.com/fastdl/<server>)
 mod game;
+mod gamesecrets; // secret files in game folders, under names the engine never serves
 mod gamebin; // the game's binaries by system: .dll (Windows game, CrossOver too) or .so (native Linux game)
 mod gamebanana;
 mod hltv;
