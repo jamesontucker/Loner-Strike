@@ -3663,7 +3663,8 @@ mod tests {
         let mut mode = studio::graph::parse(include_str!("../../ui/src/views/tools/studio/templates/team-dm.graph.json")).unwrap();
         mode.mode.id = "br_mode".into();
         mode.mode.name = "Мой режим".into();
-        mode.mode.uid = studio::graph::new_uid();
+        // (the same one every run: it is built over itself)
+        mode.mode.uid = "5c0f5f4e-6a53-4c1b-9d0e-3f6f0f4b7a11".into();
         let made: Vec<(String, &str)> = vec![
             (format!("{gm}/weapons.ini"), "; mine\n[my_shock]\nname = Плазма\nclass = rifle\nbase = ak47\nmodel_v = models/my/v_shock.mdl\nsnd_fire = my/shock.wav\n"),
             (format!("{gm}/classes.ini"), "[scout]\nname = 侦察兵\nmodel = myscout\nweapons = lsw:my_shock\nsnd_pick = my/pick.wav\n"),
