@@ -144,7 +144,8 @@
     "down": "Move down",
     "moveKeys": "Alt and the arrow keys move it",
     "keyTaken": "Another ability has {{key}}, so this one is on the ability menu.",
-    "opensMenu": "{{key}} opens the ability menu, so this one is on it."
+    "opensMenu": "{{key}} opens the ability menu, so this one is on it.",
+    "does": "What it does"
   },
   "abBot": {
     "fight": "In a fight",
@@ -296,7 +297,8 @@
       "missing": "Not there",
       "theirs": "The server's own",
       "gone": "Not on this computer"
-    }
+    },
+    "failed": "Couldn't send it."
   },
   "startTitle": "Make your first class",
   "startText": "A class is a kind of player, like a fast Scout or a tough Tank. Pick one to start from, then change anything.",
@@ -460,7 +462,7 @@
   "tuneOf": "{{power}}: {{what}}",
   "where": {
     "modes": "Game modes",
-    "nobody": "Nobody can pick it yet. Add it to a mode.",
+    "nobody": "Nobody can pick it yet: it's not in any mode.",
     "keptOut": "Kept out by \"Only in these modes\".",
     "only": {
       "t": "Only Terrorists in this mode.",
@@ -490,7 +492,7 @@
     },
     "change": "Change"
   },
-  "plusMode": "+ Add a mode",
+  "plusMode": "Add to a mode…",
   "check": {
     "title": "Someone can't pick it?",
     "mode": "It's on in {{modes}}.",
@@ -590,8 +592,7 @@
   "options": "Options",
   "removedNote": "{{name}} is removed once you save.",
   "angle": {
-    "label": "View",
-    "auto": "Auto view",
+    "auto": "Auto",
     "close": "Close",
     "side": "From the side",
     "above": "From above"
@@ -601,5 +602,6 @@
   "inMenu": "Ability menu ({{key}})",
   "menuKey": "The ability menu opens with",
   "menuKeyAuto": "Automatic ({{key}})",
-  "menuKeyNote": "Each key holds one ability. The rest are on a quick menu: {{key}}, then a number."
+  "menuKeyNote": "Each key holds one ability. The rest are on a quick menu: {{key}}, then a number.",
+  "modesFor": "Modes with {{name}}"
 }

@@ -444,7 +444,7 @@ export class RangeSim {
     if (a === this.me || a.frozen > this.t) return;
     // (shown for 4 seconds at most)
     // (a class's enemy runs first, so it's seen to slow down)
-    const from = this.t + (this.setup.cls && !a.pace ? 0.7 : 0), slow = from + Math.min(time, 4);
+    const from = this.t + (this.setup.cls && !a.pace ? 0.35 : 0), slow = from + Math.min(time, 4);
     a.pace = { from, slow, by, until: slow + 1, dir: a.pace?.dir ?? 1 };
     if (this.setup.cls) {
       this.tag(a, "slow", time, { pct: Math.round(by * 100) }, from);

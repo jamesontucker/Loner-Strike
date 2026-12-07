@@ -2,7 +2,6 @@
 // ("CTs can pick it in Classic"). A mode's whole class list and its settings are one click away.
 
 import { Segmented } from "../../../ui";
-import { MenuButton } from "../common/Menu";
 import { ModesField } from "../common/StudioKit";
 import type { ModeClasses } from "./classesApi";
 import { Block, More, Problems, Slide } from "./parts";
@@ -25,7 +24,8 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
   teamChanged: boolean;
   onServers?: () => void;
   onSave: () => void;
-  onAdd: (id: string) => void;
+  /** picks the modes it's in */
+  onAdd: () => void;
   onRemove: (id: string) => void;
   /** both teams may have it: in the class and in these modes' own lists */
   onEveryone: (ids: string[]) => void;
@@ -40,7 +40,6 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
   };
   const on = (modes ?? []).filter(inIt);
   const works = on.filter((m) => !only.length || only.includes(m.id));
-  const off = (modes ?? []).filter((m) => !works.includes(m));
   const seg = (k: "team" | "side" | "role", list: string[]) => <Segmented label={tx(`key.${k}`)} values={list.join(" ")} labels={list.map((x) => tx(`${k}.${x}`)).join("|")} current={c[k]} onPick={(v) => set(k, v)} />;
   /** the team that really can: the class's own and the mode's, both */
   const teamIn = (m: ModeRow) => {
@@ -116,7 +115,9 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
                 })}
               </ul>
             )}
-            {off.length > 0 && <MenuButton className={`btn cl-add${works.length ? "" : " next"}`} icon={false} align="start" disabled={busy} label={busy ? tx("busy.turningOn") : tx("plusMode")} items={off.map((m) => ({ label: m.name, onClick: () => onAdd(m.id) }))} />}
+            <button type="button" className={`btn cl-add${works.length ? "" : " next"}`} disabled={busy || !modes.length} onClick={onAdd}>
+              {busy ? tx("busy.turningOn") : tx("plusMode")}
+            </button>
           </>
         )}
       </Block>

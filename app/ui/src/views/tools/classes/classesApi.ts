@@ -4,6 +4,7 @@
 // the player's running game (lsc_set); send to servers; share and remix.
 
 import { get, post } from "../common/api";
+import type { ModesDone } from "../common/SendModes";
 import type { LayerSchema, Problem } from "../weapons/weaponsApi";
 export type { Problem } from "../weapons/weaponsApi";
 
@@ -127,9 +128,10 @@ export const liveStatus = (signal?: AbortSignal) => get<Live>("/api/tools/classe
 export const tryInGame = (name: string) => post<{ ok?: boolean; reply?: string; message?: string }>("/api/tools/classes/try", { name });
 
 export type ServerClasses = { id: string; name: string; remote: boolean; game: string; sameGame: boolean; classes: { name: string; state: "current" | "changed" | "missing" | "theirs" | "gone" }[] };
-export type SendResult = { ok?: boolean; error?: string; message?: string; results: { id: string; name?: string; ok: boolean; error?: string; types?: string[]; sent?: string[]; skipped?: string[]; kept?: string[]; weapons?: string[] }[] };
+export type SendResult = { ok?: boolean; error?: string; message?: string; results: ({ id: string; name?: string; ok: boolean; error?: string; types?: string[]; sent?: string[]; skipped?: string[]; kept?: string[]; weapons?: string[] } & ModesDone)[] };
 export const classServers = (signal?: AbortSignal) => get<{ servers: ServerClasses[]; error?: string }>("/api/tools/classes/servers", signal);
-export const sendClasses = (servers: string[], classes: string[], remove: string[]) => post<SendResult>("/api/tools/classes/send", { servers, classes, remove });
+/** `modes`: turned on there too, in the modes they're on in here; `plans`: what was said it would do (SendModes). */
+export const sendClasses = (servers: string[], classes: string[], remove: string[], modes: boolean, plans: Record<string, string>) => post<SendResult>("/api/tools/classes/send", { servers, classes, remove, modes, plans });
 
 /** An installed (community) class copied into your own (credited); `to` "" picks a free name. */
 export const remixClass = (name: string, to = "") => post<{ ok?: boolean; name?: string; message?: string }>("/api/tools/community/remix-class", { name, to });

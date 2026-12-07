@@ -178,6 +178,7 @@ export class RangeStage {
 
   setSim(sim: RangeSim, keepCamera = false) {
     this.sim = sim;
+    this.shot = null;
     this.fx.clear();
     this.nums.forEach((n) => this.putAway(n));
     this.nums = [];
