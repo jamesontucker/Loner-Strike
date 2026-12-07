@@ -397,12 +397,15 @@
       "gone": "Not on this computer"
     },
     "modes": "Also add them to the same modes there",
-    "modesIn": "{{server}}: {{list}}.",
     "modesNone": "No mode there changes.",
     "resultOn": "added to {{list}}",
     "resultOff": "taken out of {{list}}",
-    "offHint": "Also takes it out of {{list}}.",
-    "removeTitle": "Take {{name}} off {{server}}?"
+    "removeTitle": "Take {{name}} off {{server}}?",
+    "modesUnread": "couldn't read its modes' lists, so they stay as they are",
+    "modesLooking": "Looking at the modes…",
+    "noFit": "{{list}} won't fit in {{mode}}: its list is full",
+    "unread": "couldn't read {{mode}}'s list, so it stays as it is",
+    "failed": "That didn't work. Nothing was changed."
   },
   "default": "default",
   "none": "None",
