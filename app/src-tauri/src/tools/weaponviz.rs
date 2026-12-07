@@ -122,6 +122,7 @@ pub fn proj_path(w: &Weapon, all: &[Weapon], pitch: f32, wall: f32) -> Value {
         let waits = p.more.get("proj_remote").is_some_and(|v| v == "1") || num(p, "proj_mine", 0.0) > 0.0;
         let split = p.more.get("proj_split").and_then(|c| all.iter().find(|x| &x.name == c && x.name != p.name));
         let split_on = p.more.get("proj_split_on").map(String::as_str).unwrap_or("impact");
+        let split_time = num(p, "proj_split_time", 1.0);
         let mut points = vec![[x, y]];
         let mut bounced = 0;
         let mut split_at: Option<(f32, f32, f32, f32)> = None;
@@ -138,6 +139,10 @@ pub fn proj_path(w: &Weapon, all: &[Weapon], pitch: f32, wall: f32) -> Value {
             if fuse > 0.0 && t >= fuse {
                 ev("impact", x, y, out);
                 split_at = Some((x, y, 0.0, 1.0));
+                break;
+            }
+            if split_on == "timer" && split.is_some() && t >= split_time {
+                split_at = Some((x, y, if vx >= 0.0 { 1.0 } else { -1.0 }, 0.0));
                 break;
             }
             vy -= grav * DT;
@@ -184,6 +189,11 @@ pub fn proj_path(w: &Weapon, all: &[Weapon], pitch: f32, wall: f32) -> Value {
                 points.push([hx, hy]);
                 if sticky == "world" || sticky == "both" || waits || (bounces > 0 && fuse > 0.0) {
                     ev("stick", hx, hy, out);
+                    // (it waits there: the fuse sets it off)
+                    if fuse > 0.0 {
+                        ev("impact", hx, hy, out);
+                        split_at = Some((hx, hy, nnx, nny));
+                    }
                     break;
                 }
                 ev("impact", hx, hy, out);

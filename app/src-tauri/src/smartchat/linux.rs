@@ -563,14 +563,16 @@ mod tests {
     /// answer /health, and only then chatty.cfg and "ready".
     #[test]
     fn on_step_order() {
-        let on = remote_sh(&server("a", 27017, 11), true);
+        let e = server("a", 27017, 11);
+        let on = remote_sh(&e, true);
+        let fmt = format!("gm_ai_model_fmt {}", model_for(&e).fmt);
         let at = |s: &str| on.find(s).unwrap_or_else(|| panic!("no {s:?} in\n{on}"));
         assert!(at("umask 077") < at("@@STEP llama"));
         assert!(at("@@STEP llama") < at("missing() {") && at("missing() {") < at("@@STEP model"));
         assert!(at("@@STEP model") < at(THREADS_SH) && at(THREADS_SH) < at("sudo tee /etc/systemd/system/lonerstrike-a-chatty.service"));
         assert!(at("sudo systemctl enable lonerstrike-a-chatty") < at("sudo systemctl restart lonerstrike-a-chatty || true"));
         assert!(at("restart lonerstrike-a-chatty") < at("http://127.0.0.1:27717/health") && at("/health") < at("if [ -z \"$UP\" ]"));
-        assert!(at("if [ -z \"$UP\" ]") < at("gm_ai_model_fmt 8") && at("gm_ai_model_fmt 8") < at("@@STEP ready"));
+        assert!(at("if [ -z \"$UP\" ]") < at(&fmt) && at(&fmt) < at("@@STEP ready"));
         // (the old ending started it and said ready whatever happened)
         assert!(!on.contains("then sudo systemctl restart"));
         assert!(on.contains("systemctl is-active --quiet lonerstrike-a || sudo systemctl stop lonerstrike-a-chatty"), "{on}");

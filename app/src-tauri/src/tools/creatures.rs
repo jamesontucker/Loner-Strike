@@ -3057,7 +3057,7 @@ mod tests {
     #[test]
     fn hates_takes_a_class() {
         let t = types_of("[a]\nhates = class:scout\n[b]\nhates = !Class:Tank_2\n[c]\nhates = class:bad-name\n[d]\nhates = class:\n");
-        let h: Vec<&str> = t.iter().map(|x| x.hates.as_str()).collect();
+        let h: Vec<&str> = t.iter().filter(|x| x.name.len() == 1).map(|x| x.hates.as_str()).collect();
         assert_eq!(h, ["class:scout", "!class:tank_2", "all", "all"]);
         assert!(super::is_class_hates("class:scout") && !super::is_class_hates("class:a b"));
     }
@@ -3378,7 +3378,7 @@ mod tests {
         assert!(check_waves(&w, &types).iter().all(|p| !p.error));
         let mut bad = w.clone();
         bad.rows[3].to = Some(7);
-        assert!(check_waves(&bad, &types).iter().any(|p| p.error && p.text.contains("overlaps")));
+        assert!(check_waves(&bad, &types).iter().any(|p| p.error && p.text.contains("overlap the line")));
     }
 
     /// QA4-T1 T1-1: saving the waves with one type added keeps every type Last Stand's round

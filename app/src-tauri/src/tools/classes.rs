@@ -2166,7 +2166,7 @@ mod tests {
         assert_eq!(good["problems"], json!([]), "{good}");
         let bad = model_check(&f, "c", "model", "nohead");
         let p = bad["problems"].as_array().unwrap();
-        assert!(p.iter().any(|x| x["error"] == json!(true) && x["text"].as_str().unwrap().contains("no hitboxes for: head,")), "{bad}");
+        assert!(p.iter().any(|x| x["error"] == json!(true) && x["text"].as_str().unwrap().contains("no hitboxes for: head.")), "{bad}");
         assert!(p.iter().any(|x| x["error"] == json!(false) && x["text"].as_str().unwrap().contains("ref_aim_knife")), "{bad}");
         // the save refuses a class whose model can't take headshots; a missing model is a note
         let mut c = defaults("c");

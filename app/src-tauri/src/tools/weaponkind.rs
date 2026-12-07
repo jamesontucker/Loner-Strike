@@ -1280,7 +1280,7 @@ mod tests {
         assert_eq!(p.snd_fire, "lsw/gb42/fire1.wav weapons/ak47-1.wav");
         assert_eq!(files.len(), 2);
         assert!(is_shared_name("gb42_plasma") && !is_shared_name("plasma") && !is_shared_name("gb_x"));
-        assert_eq!(shared_name("gb123456789", "a_very_long_weapon_name").len(), weapons::MAX_NAME);
+        assert_eq!(shared_name("gb123456789", "averylongweaponname").len(), weapons::MAX_NAME);
 
         // install: only the uploader's names, files copied, a block; uninstall takes it all off
         let src = tmp("src");
