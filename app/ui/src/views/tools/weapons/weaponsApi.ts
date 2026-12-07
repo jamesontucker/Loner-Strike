@@ -3,6 +3,7 @@
 // (<mode>.weapons.ini); and "try it" in the player's running game (lsw_give).
 
 import { get, post } from "../common/api";
+import type { ServerMode } from "../common/SendModes";
 
 /** One custom weapon, as the game would use it. Keys are weapons.ini's (docs/WEAPONS.md §2). */
 export type Weapon = {
@@ -145,8 +146,8 @@ export const HIT_MULT = (w: Weapon) => ({ head: w.headshot, chest: 1, stomach: 1
 export const damageAt = (w: Weapon, dist: number) => w.damage * Math.pow(w.range_mod, dist / 500);
 
 /** "Send my weapons to…": your servers, and which of your weapons each has. */
-export type ServerWeapons = { id: string; name: string; remote: boolean; game: string; sameGame: boolean; weapons: { name: string; state: "current" | "changed" | "missing" | "theirs" | "gone" }[] };
-export type SendResult = { ok?: boolean; error?: string; message?: string; results: { id: string; name?: string; ok: boolean; error?: string; types?: string[]; sent?: string[]; skipped?: string[]; kept?: string[] }[] };
+export type ServerWeapons = { id: string; name: string; remote: boolean; game: string; sameGame: boolean; weapons: { name: string; state: "current" | "changed" | "missing" | "theirs" | "gone" }[]; modes?: ServerMode[] };
+export type SendResult = { ok?: boolean; error?: string; message?: string; results: { id: string; name?: string; ok: boolean; error?: string; types?: string[]; sent?: string[]; skipped?: string[]; kept?: string[]; modes?: string[]; modesOff?: string[] }[] };
 export const weaponServers = (signal?: AbortSignal) => get<{ servers: ServerWeapons[]; error?: string }>("/api/tools/weapons/servers", signal);
 /** `modes`: also turn them on there, in the modes they're on in here. */
 export const sendWeapons = (servers: string[], weapons: string[], remove: string[], modes = false) => post<SendResult>("/api/tools/weapons/send", { servers, weapons, remove, modes });

@@ -41,8 +41,8 @@ pub fn specs() -> Vec<Spec> {
         Spec { name: "class_try", title: "Classes: try it in the game", kind: Change, schema: || obj(json!({"name": name_prop()}), &["name"]),
             description: "Makes the person that class in the running game (Play or a local server with gm_classes), to try its abilities. The class must be saved and the map loaded after the save." },
         Spec { name: "class_send", title: "Classes: send to servers", kind: Risky,
-            schema: || obj(json!({"servers": {"type": "array", "items": {"type": "string"}, "description": "Server ids (class_servers lists them)"}, "classes": {"type": "array", "items": name_prop()}, "remove": {"type": "array", "items": name_prop()}}), &["servers"]),
-            description: "Sends classes (with their files and the custom weapons they carry) to the person's servers, or takes them off. Asks the person first." },
+            schema: || obj(json!({"servers": {"type": "array", "items": {"type": "string"}, "description": "Server ids (class_servers lists them)"}, "classes": {"type": "array", "items": name_prop()}, "remove": {"type": "array", "items": name_prop()}, "modes": {"type": "boolean", "description": "Also turn them on there, in the modes they're on in on this computer (default false). The server's own lists keep their entries"}}), &["servers"]),
+            description: "Sends classes (with their files and the custom weapons they carry) to the person's servers, or takes them off (and out of its modes' lists). A class is off in a mode until its list names it: modes adds them. Asks the person first, naming the modes." },
         Spec { name: "class_servers", title: "Classes: servers", kind: Read, schema: none,
             description: "The person's servers and which of their classes each has (up to date, changed, missing)." },
         Spec { name: "class_modes", title: "Classes: which modes offer them", kind: Read, schema: none,
@@ -163,8 +163,12 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
             if what.is_empty() {
                 return Err(err("Say which classes to send or take off."));
             }
-            ask(ctx, format!("An AI agent wants to {}: {on}. Allow it?", what.join(" and "))).await?;
-            post(ctx, "/api/tools/classes/send", json!({"servers": servers, "classes": classes, "remove": remove})).await
+            let modes = a.get("modes").and_then(Value::as_bool).unwrap_or(false);
+            let seen = get(ctx, "/api/tools/classes/servers").await.unwrap_or_default();
+            let lists = super::prompt::mode_changes(&seen, "classes", &names(&servers), &names(&classes), &names(&remove), modes);
+            let lists = if lists.is_empty() { String::new() } else { format!(" ({})", lists.join("; ")) };
+            ask(ctx, format!("An AI agent wants to {}: {on}{lists}. Allow it?", what.join(" and "))).await?;
+            post(ctx, "/api/tools/classes/send", json!({"servers": servers, "classes": classes, "remove": remove, "modes": modes})).await
         }
         .await,
         "class_modes" => get(ctx, "/api/tools/classes/modes").await,

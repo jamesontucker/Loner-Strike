@@ -36,8 +36,8 @@ pub fn specs() -> Vec<Spec> {
         Spec { name: "weapon_test_fire", title: "Weapons: try it in the game", kind: Change, schema: || obj(json!({"name": name_prop()}), &["name"]),
             description: "Puts the weapon in the person's hands in the running game (Play or a local server with gm_customweapons), to try. The weapon must be saved and the map loaded after the save." },
         Spec { name: "weapon_send", title: "Weapons: send to servers", kind: Risky,
-            schema: || obj(json!({"servers": {"type": "array", "items": {"type": "string"}, "description": "Server ids (weapon_servers lists them)"}, "weapons": {"type": "array", "items": name_prop()}, "remove": {"type": "array", "items": name_prop()}}), &["servers"]),
-            description: "Sends weapons (with their files and logic) to the person's servers, or takes them off. Asks the person first." },
+            schema: || obj(json!({"servers": {"type": "array", "items": {"type": "string"}, "description": "Server ids (weapon_servers lists them)"}, "weapons": {"type": "array", "items": name_prop()}, "remove": {"type": "array", "items": name_prop()}, "modes": {"type": "boolean", "description": "Also turn them on there, in the modes they're on in on this computer (default false). The server's own lists keep their entries"}}), &["servers"]),
+            description: "Sends weapons (with their files and logic) to the person's servers, or takes them off (and out of its modes' lists). A weapon is off in a mode until its list names it: modes adds them. Asks the person first, naming the modes." },
         Spec { name: "weapon_servers", title: "Weapons: servers", kind: Read, schema: none,
             description: "The person's servers and which of their weapons each has (up to date, changed, missing)." },
         Spec { name: "weapon_balance", title: "Weapons: balance test with bots", kind: Risky,
@@ -140,8 +140,12 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
             if what.is_empty() {
                 return Err(err("Say which weapons to send or take off."));
             }
-            ask(ctx, format!("An AI agent wants to {}: {on}. Allow it?", what.join(" and "))).await?;
-            post(ctx, "/api/tools/weapons/send", json!({"servers": servers, "weapons": weapons, "remove": remove})).await
+            let modes = a.get("modes").and_then(Value::as_bool).unwrap_or(false);
+            let seen = get(ctx, "/api/tools/weapons/servers").await.unwrap_or_default();
+            let lists = super::prompt::mode_changes(&seen, "weapons", &names(&servers), &names(&weapons), &names(&remove), modes);
+            let lists = if lists.is_empty() { String::new() } else { format!(" ({})", lists.join("; ")) };
+            ask(ctx, format!("An AI agent wants to {}: {on}{lists}. Allow it?", what.join(" and "))).await?;
+            post(ctx, "/api/tools/weapons/send", json!({"servers": servers, "weapons": weapons, "remove": remove, "modes": modes})).await
         }
         .await,
         "weapon_balance" => async {

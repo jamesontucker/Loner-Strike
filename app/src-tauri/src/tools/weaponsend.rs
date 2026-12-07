@@ -7,9 +7,10 @@
 //! - `GET  /api/tools/weapons/servers`: the servers, and for each which of the player's weapons
 //!   are there (up to date or changed), which are the server's own, which were sent but aren't on
 //!   this computer any more.
-//! - `POST /api/tools/weapons/send` {servers, weapons, remove}
+//! - `POST /api/tools/weapons/send` {servers, weapons, remove, modes}: `modes`, also turn them on there
 
 use super::creaturepack as cp;
+use super::modelists::{self, Kind};
 use super::weapons::{self, Weapon, FILE_REL};
 use super::{blocking, json_answer, Fail};
 use crate::server::Shared;
@@ -435,37 +436,30 @@ pub fn send(local_game: &Path, server_game: &Path, add: &[String], remove: &[Str
     Ok(v)
 }
 
-/// Turns weapons on on a server in the modes they're on in here: their lines go into the server's
-/// `<mode>.weapons.ini`, where it has none for them (its own lines stay). Returns the modes changed.
-pub fn carry_modes(local_game: &Path, server_game: &Path, names: &[String]) -> Result<Vec<String>, String> {
-    let mut out: Vec<String> = Vec::new();
-    let Ok(dir) = std::fs::read_dir(local_game.join(weapons::MODES_DIR)) else { return Ok(out) };
-    for e in dir.flatten() {
-        let file = e.file_name().to_string_lossy().to_string();
-        let Some(mode) = file.strip_suffix(".weapons.ini").filter(|m| weapons::mode_ok(m)) else { continue };
-        let p = server_game.join(weapons::MODES_DIR).join(&file);
-        let there = read_latin1(&p);
-        let have = weapons::parse_offers(&there);
-        let new: Vec<weapons::Offer> = weapons::parse_offers(&read_latin1(&e.path()))
-            .into_iter()
-            .filter(|o| o.give != "off" && names.iter().any(|n| n.eq_ignore_ascii_case(&o.weapon)) && !have.iter().any(|h| h.weapon == o.weapon))
-            .collect();
-        if new.is_empty() {
-            continue;
-        }
-        let lines = weapons::write_offers(mode, &new);
-        let text = if there.trim().is_empty() {
-            lines
-        } else {
-            // (under the server's own, without the heading again)
-            let more: String = lines.lines().filter(|l| !l.starts_with(';')).map(|l| format!("{l}\n")).collect();
-            format!("{}\n{more}", there.trim_end())
-        };
-        write_ini(&p, &text, "Turned weapons on in a mode")?;
-        out.push(mode.to_string());
-    }
-    out.sort();
-    Ok(out)
+/// `send`, and the server's mode lists after it: with `modes`, what's sent is turned on there in the
+/// modes it's on in here; what isn't there any more comes out of them (modelists.rs).
+pub fn send_listed(local_game: &Path, server_game: &Path, add: &[String], remove: &[String], modes: bool) -> Result<Value, String> {
+    let there = |only: Option<&str>| -> BTreeSet<String> {
+        let (user, blocks) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
+        let sent = blocks.iter().filter(|b| only.is_none_or(|id| b.id == id)).flat_map(|b| sections(&b.body).into_keys());
+        let own = if only.is_none() { sections(&user) } else { BTreeMap::new() };
+        sent.chain(own.into_keys()).collect()
+    };
+    let mut gone = there(Some(ID));
+    gone.extend(remove.iter().map(|n| n.to_ascii_lowercase()));
+    let mut v = send(local_game, server_game, add, remove)?;
+    // (one the server has another of, its own or a shared one, stays in its lists)
+    let left = there(None);
+    let gone: Vec<String> = gone.into_iter().filter(|n| !left.contains(n)).collect();
+    modelists::after_send(&mut v, local_game, server_game, Kind::Weapons, modes, &gone);
+    Ok(v)
+}
+
+/// Each mode of the server's with what sending would turn on in it and what's in its list now.
+fn mode_preview(local_game: &Path, server_game: &Path) -> Vec<Value> {
+    let st = status(local_game, server_game);
+    let of = |f: &dyn Fn(&str) -> bool| -> Vec<String> { st.iter().filter(|x| f(x["state"].as_str().unwrap_or(""))).filter_map(|x| x["name"].as_str()).map(String::from).collect() };
+    modelists::preview(local_game, server_game, Kind::Weapons, &of(&|s| s != "theirs" && s != "gone"), &of(&|s| s != "theirs"))
 }
 
 // ---- routes -----------------------------------------------------------------------------------
@@ -494,7 +488,7 @@ async fn api_servers(State(st): State<Shared>) -> Response {
                 .iter()
                 .map(|e| {
                     let game_dir = e.dir.join(&e.game);
-                    json!({"id": e.id, "name": e.name, "remote": e.remote.is_some(), "game": e.game, "sameGame": e.game == g.name, "weapons": status(&g.dir, &game_dir)})
+                    json!({"id": e.id, "name": e.name, "remote": e.remote.is_some(), "game": e.game, "sameGame": e.game == g.name, "weapons": status(&g.dir, &game_dir), "modes": mode_preview(&g.dir, &game_dir)})
                 })
                 .collect();
             Ok(json!({"servers": list}))
@@ -534,13 +528,7 @@ async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>
                     continue;
                 };
                 let game_dir = e.dir.join(&e.game);
-                let sent = send(&g.dir, &game_dir, &r.weapons, &r.remove).and_then(|mut v| {
-                    if r.modes {
-                        v["modes"] = json!(carry_modes(&g.dir, &game_dir, &r.weapons)?);
-                    }
-                    Ok(v)
-                });
-                let mut one = match sent {
+                let mut one = match send_listed(&g.dir, &game_dir, &r.weapons, &r.remove, r.modes) {
                     Ok(v) => v,
                     Err(err) => {
                         results.push(json!({"id": e.id, "name": e.name, "ok": false, "error": err}));
@@ -552,7 +540,11 @@ async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>
                 if let Value::Object(o) = &mut one {
                     o.insert("id".into(), json!(e.id));
                     o.insert("name".into(), json!(e.name));
-                    o.insert("ok".into(), json!(!matches!(uploaded, Some(Err(_)))));
+                    let list_error = o.get("listError").cloned();
+                    o.insert("ok".into(), json!(!matches!(uploaded, Some(Err(_))) && list_error.is_none()));
+                    if let Some(err) = list_error {
+                        o.insert("error".into(), err);
+                    }
                     if let Some(Err(err)) = &uploaded {
                         o.insert("error".into(), json!(format!("Saved in its copy here, but the upload failed ({err}). It goes up with the next upload.")));
                     }
@@ -667,21 +659,29 @@ mod tests {
             std::fs::create_dir_all(d.join(weapons::MODES_DIR)).unwrap();
         }
         let at = |d: &Path, m: &str| d.join(weapons::MODES_DIR).join(format!("{m}.weapons.ini"));
+        std::fs::write(local.join(FILE_REL), "[plasma]\nname = Plasma\n[shotty]\nname = Shotty\n").unwrap();
+        std::fs::write(server.join(FILE_REL), "[shotty]\nname = Theirs\n").unwrap();
         std::fs::write(at(&local, "classic"), "plasma 900 ct buy\nshotty - - buy\nother - - buy\n").unwrap();
         std::fs::write(at(&local, "br"), "plasma - - off\n").unwrap();
-        std::fs::write(at(&local, "mine"), "plasma - - spawn\n").unwrap();
-        // the server's own line for one of them stays
+        std::fs::write(at(&local, "mine"), "plasma - - spawn\nshotty - - buy\n").unwrap();
         std::fs::write(at(&server, "classic"), "; theirs\nshotty 100 t buy\n").unwrap();
         let names = ["plasma".to_string(), "shotty".to_string()];
-        assert_eq!(carry_modes(&local, &server, &names).unwrap(), vec!["classic".to_string(), "mine".to_string()]);
+        // not asked: no list is touched
+        let v = send_listed(&local, &server, &names, &[], false).unwrap();
+        assert_eq!((v["modes"].clone(), v["modesOff"].clone()), (json!([]), json!([])));
+        assert!(!at(&server, "mine").exists());
+        // asked: the server's own lines stay, and its own shotty isn't turned on anywhere
+        let v = send_listed(&local, &server, &names, &[], true).unwrap();
+        assert_eq!(v["modes"], json!(["classic", "mine"]));
         let text = std::fs::read_to_string(at(&server, "classic")).unwrap();
-        assert!(text.starts_with("; theirs\nshotty 100 t buy\n"), "{text}");
-        let on = weapons::parse_offers(&text);
-        assert_eq!(on.len(), 2);
-        assert_eq!((on[1].weapon.as_str(), on[1].price), ("plasma", Some(900)));
+        assert_eq!(text, "; theirs\nshotty 100 t buy\nplasma 900 ct buy\n");
+        assert_eq!(weapons::parse_offers(&std::fs::read_to_string(at(&server, "mine")).unwrap()).len(), 1);
         assert!(!at(&server, "br").exists());
-        // again: nothing left to do
-        assert!(carry_modes(&local, &server, &names).unwrap().is_empty());
+        assert_eq!(send_listed(&local, &server, &names, &[], true).unwrap()["modes"], json!([]), "nothing left to do");
+        // off the server: out of its lists; the server's own of that name stays in
+        let v = send_listed(&local, &server, &[], &names, false).unwrap();
+        assert_eq!(v["modesOff"], json!(["classic", "mine"]));
+        assert_eq!(std::fs::read_to_string(at(&server, "classic")).unwrap(), "; theirs\nshotty 100 t buy\n");
         let _ = std::fs::remove_dir_all(&local);
         let _ = std::fs::remove_dir_all(&server);
     }
