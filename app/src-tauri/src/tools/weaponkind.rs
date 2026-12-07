@@ -444,6 +444,21 @@ pub fn at_home(rel: &str, ns: &str) -> bool {
             || low.starts_with(&format!("sprites/weapon_lsw_{ns}_")))
 }
 
+/// The custom files the logic graphs in an unpacked package name, for the weapons `names` (a graph
+/// that can't be read names none: the capability gate refuses it).
+fn package_logic_files(src: &Path, names: &[String]) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    for dir in ["logic", BUNDLE_LOGIC].iter().map(|d| src.join(d)).filter(|d| d.is_dir()) {
+        for p in crate::archive::walk(&dir).into_iter().filter(|p| p.to_string_lossy().to_ascii_lowercase().ends_with(".graph.json")) {
+            let Some(g) = crate::caps::read_text(&p, "weapon's logic graph", 2 << 20).ok().and_then(|t| super::studio::graph::parse(&t).ok()) else { continue };
+            if names.contains(&g.mode.weapon) {
+                out.extend(logic_files(&g));
+            }
+        }
+    }
+    out
+}
+
 /// The shared weapons an unpacked package `src` brings (weapons/weapons.ini), checked: only
 /// weapons named for `namespace`, every value and file path as the Studio's checks want. None
 /// when it brings no weapons.
@@ -471,7 +486,8 @@ pub fn read_pack(src: &Path, namespace: &str) -> Result<Option<Vec<Weapon>>, Str
         return Err(format!("{}: {}", p.at, p.text));
     }
     // every file it brings is in its sharer's own folders, never the game's or another maker's
-    if let Some(f) = list.iter().flat_map(super::weaponsend::files_of).find(|f| !at_home(f, namespace) && src.join(f).exists()) {
+    let names: Vec<String> = list.iter().map(|w| w.name.clone()).collect();
+    if let Some(f) = list.iter().flat_map(super::weaponsend::files_of).chain(package_logic_files(src, &names)).find(|f| !at_home(f, namespace) && src.join(f).exists()) {
         return Err(format!("The download brings {f}, which isn't in its sharer's own folder: it wasn't installed."));
     }
     Ok(Some(list))
@@ -503,6 +519,13 @@ pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> 
             }
         }
     }
+    // (and what their logic uses: its plugin loads those files with the map)
+    let names: Vec<String> = list.iter().map(|w| w.name.clone()).collect();
+    for f in package_logic_files(src, &names) {
+        if at_home(&f, namespace) && !files.iter().any(|x| x.eq_ignore_ascii_case(&f)) {
+            files.push(f);
+        }
+    }
     let mut wrote: Vec<String> = Vec::new();
     let mut kept: Vec<String> = Vec::new();
     for rel in files.iter().filter(|f| at_home(f, namespace)) {
@@ -522,7 +545,6 @@ pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> 
         std::fs::copy(&from, &dest).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
         wrote.push(rel.clone());
     }
-    let names: Vec<String> = list.iter().map(|w| w.name.clone()).collect();
     let body = weapons::write("", &list);
     let b = format!("; >>> from {id}\n; owner: {namespace}\n; types: {}\n; files: {}\n{}{}; <<< end {id}\n", names.join(" "), files.join(" "), if wrote.is_empty() { String::new() } else { format!("; wrote: {}\n", wrote.join(" ")) }, body);
     let p = game_dir.join(FILE_REL);
@@ -774,6 +796,16 @@ impl Bundle {
         for w in self.weapons.iter_mut() {
             w.more = super::weaponlayer::rename_creatures(&w.more, renames);
         }
+        // (and the ones their logic graphs spawn)
+        self.edit_logic(&|v| cp::rewrite_graph_json(v, renames));
+    }
+    /// Changes the packed logic graphs, as JSON.
+    fn edit_logic(&mut self, f: &dyn Fn(&mut Value)) {
+        for (_, body) in self.texts.iter_mut().filter(|(p, _)| p.starts_with(BUNDLE_LOGIC)) {
+            let Ok(mut v) = serde_json::from_slice::<Value>(body) else { continue };
+            f(&mut v);
+            *body = serde_json::to_vec_pretty(&v).unwrap_or_else(|_| body.clone());
+        }
     }
     /// For a publish page: your weapons it packs, as you named them.
     pub fn summary(&self) -> Vec<String> {
@@ -789,7 +821,20 @@ impl Bundle {
 pub fn bundle(game_dir: &Path, graphs: &Path, used: &BTreeSet<String>, ns: Option<&str>, logic_ok: bool) -> Result<Bundle, String> {
     let ini = read_ini(game_dir);
     let roots: Vec<String> = used.iter().cloned().collect();
-    let (own, declared) = closure(&ini, &roots, 16)?;
+    // (with the weapons their logic graphs name)
+    let mut roots = roots;
+    let (own, declared) = loop {
+        let found = closure(&ini, &roots, 16)?;
+        let before = roots.len();
+        for w in &found.0 {
+            if let Some(g) = logic_graph(graphs, &w.name)? {
+                roots.extend(weapons_used(&g).into_iter().filter(|n| !roots.contains(n) && !found.0.iter().any(|w| w.name == *n)).collect::<Vec<_>>());
+            }
+        }
+        if roots.len() == before {
+            break found;
+        }
+    };
     let mut b = Bundle { declared, ..Default::default() };
     if own.is_empty() {
         return Ok(b);
@@ -829,6 +874,9 @@ pub fn bundle(game_dir: &Path, graphs: &Path, used: &BTreeSet<String>, ns: Optio
         b.from.push(w.name.clone());
         b.weapons.push(sw);
     }
+    // (their logic names the packed weapons as they're shared too)
+    let renames = b.renames.clone();
+    b.edit_logic(&|v| rewrite_graph(v, &renames));
     Ok(b)
 }
 
@@ -1965,5 +2013,40 @@ mod tests {
         assert_eq!(places, ["sprites/lsw/gb7/z.spr", "sprites/lsw/gb7/z_2.spr", "sprites/lsw/gb7/z_2_2.spr", "sprites/lsw/gb7/z_3.spr", "sprites/lsw/gb7/z_2.spr"]);
         assert_eq!(at.place("sprites/a/z.spr", "lsc", "gb7"), "sprites/lsc/gb7/z.spr", "a class's own");
         assert!(places.iter().all(|p| weapons::safe_rel(p) && at_home(p, "gb7")));
+    }
+
+    #[test]
+    fn what_a_weapons_logic_uses_comes_and_goes_with_it() {
+        let (src, game) = (tmp("lf-src"), tmp("lf-game"));
+        let put = |rel: &str, body: &str| {
+            std::fs::create_dir_all(src.join(rel).parent().unwrap()).unwrap();
+            std::fs::write(src.join(rel), body).unwrap();
+        };
+        let graph = |sprite: &str, sound: &str| format!(r#"{{"schema":"loner-strike/graph","version":4,"mode":{{"id":"lsw_gb7_x","name":"L","weapon":"gb7_x"}},"nodes":[{{"id":"a","type":"fx.sprite_at","pos":{{"x":0,"y":0}},"params":{{"sprite":"{sprite}"}}}},{{"id":"b","type":"snd.play_2d","pos":{{"x":0,"y":0}},"params":{{"sound":"{sound}"}}}}],"edges":[]}}"#);
+        put(PACK_INI, "[gb7_x]\nname = X\n");
+        for (place, f) in [("logic", "a"), (BUNDLE_LOGIC, "b")] {
+            let (spr, snd) = (format!("sprites/lsw/gb7/{f}.spr"), format!("lsw/gb7/{f}.wav"));
+            put(&format!("{place}/l.graph.json"), &graph(&spr, &snd));
+            put(&spr, f);
+            put(&format!("sound/{snd}"), f);
+            install_block(&game, &src, "mod-1", "gb7").unwrap();
+            assert!(game.join(&spr).is_file() && game.join("sound").join(&snd).is_file(), "{place}");
+            super::super::weaponsend::drop_block(&game, "mod-1").unwrap();
+            assert!(!game.join(&spr).exists() && !game.join("sound").join(&snd).exists(), "{place}");
+            std::fs::remove_dir_all(src.join(place)).unwrap();
+        }
+        // not its maker's folder, or not a file a weapon may bring
+        put("logic/l.graph.json", &graph("sprites/lsw/gb9/a.spr", "lsw/gb7/a.wav"));
+        put("sprites/lsw/gb9/a.spr", "x");
+        assert!(install_block(&game, &src, "mod-1", "gb7").unwrap_err().contains("own folder"));
+        for bad in ["../../x.spr", "addons/x.amxx", "sprites/lsw/gb7/a b.spr", "C:/x.spr"] {
+            put("logic/l.graph.json", &graph(bad, "lsw/gb7/a.wav"));
+            assert!(!package_logic_files(&src, &["gb7_x".into()]).iter().any(|f| f == bad), "{bad}");
+        }
+        // another weapon's graph brings nothing
+        assert!(package_logic_files(&src, &["gb7_y".into()]).is_empty());
+        for d in [src, game] {
+            let _ = std::fs::remove_dir_all(d);
+        }
     }
 }
