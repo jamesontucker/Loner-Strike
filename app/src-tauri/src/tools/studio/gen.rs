@@ -9046,6 +9046,35 @@ mod tests {
         assert!(!rel.contains("lsd_timer_wait"));
     }
 
+    /// Every Weapon Studio event, each wired to a node of its own: it checks clean, each is in the
+    /// plugin (release and debug) in its own lsw_ev_ forward, filtered by the weapon's name if given.
+    #[test]
+    fn every_weapon_event_generates() {
+        let kinds: Vec<&str> = registry().nodes.iter().map(|d| d.kind.as_str()).filter(|k| k.starts_with("wpn.on_")).collect();
+        assert_eq!(kinds.len(), 10, "{kinds:?}");
+        let (mut nodes, mut edges) = (Vec::new(), Vec::new());
+        for (i, k) in kinds.iter().enumerate() {
+            nodes.push(json!({"id": format!("w{i}"), "type": k, "pos": {"x": 0, "y": i * 200}, "params": {"name": if i % 2 == 0 { "plasma" } else { "" }}}));
+            nodes.push(json!({"id": format!("p{i}"), "type": "debug.print", "pos": {"x": 400, "y": i * 200}, "params": {"text": "x", "chat": false}}));
+            edges.push(json!({"id": format!("e{i}"), "from": {"node": format!("w{i}"), "pin": "then"}, "to": {"node": format!("p{i}"), "pin": "exec"}}));
+            edges.push(json!({"id": format!("v{i}"), "from": {"node": format!("w{i}"), "pin": "weapon"}, "to": {"node": format!("p{i}"), "pin": "value"}}));
+        }
+        let g = parse(&json!({
+            "schema": super::super::graph::SCHEMA, "version": super::super::graph::VERSION,
+            "mode": {"id": "wpn_every", "name": "Weapons"}, "variables": [], "comments": [], "nodes": nodes, "edges": edges
+        }).to_string()).unwrap();
+        let p = super::super::graph::validate_core(&g);
+        assert!(!p.iter().any(|p| p.level == "error"), "{p:#?}");
+        for debug in [false, true] {
+            let r = generate(&g, debug);
+            for n in &g.nodes {
+                assert!(r.spans.iter().any(|s| s.node == n.id), "{} isn't in the plugin", n.id);
+            }
+            assert_eq!(r.source.matches("public lsw_ev_").count(), 10, "{}", r.source);
+            assert!(r.source.contains("\"plasma\""));
+        }
+    }
+
     /// One graph with every node in the registry: it checks clean, every flow node becomes a
     /// function, and both builds are snapshotted (and compiled with amxxpc in mod.rs).
     #[test]
@@ -9085,6 +9114,10 @@ mod tests {
         // Class Studio: the class nodes are in gen/cls.rs's own test graph
         for k in cls::kinds() {
             used.insert(k);
+        }
+        // Weapon Studio: the weapon events are in every_weapon_event_generates
+        for d in registry().nodes.iter().filter(|d| d.kind.starts_with("wpn.on_")) {
+            used.insert(&d.kind);
         }
         // X-fx: the file nodes are in every_node_assets.graph.json (gen/assets.rs tests it)
         for k in assets::PURE {
