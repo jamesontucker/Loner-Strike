@@ -18,6 +18,7 @@ pub mod debug;
 pub mod editor_tools;
 pub mod hints_tools;
 pub mod more;
+pub mod prompt;
 pub mod routes;
 pub mod rpc;
 pub mod selection_tools;

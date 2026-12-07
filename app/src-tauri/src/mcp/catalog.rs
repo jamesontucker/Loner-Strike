@@ -334,6 +334,7 @@ pub fn lsmb_header(b: &[u8]) -> Option<Value> {
 
 /// The person at the computer says yes, or the tool stops.
 pub(super) async fn ask(ctx: &Ctx, text: String) -> Result<(), Fail> {
+    let text = super::prompt::question(&text).map_err(Fail::Refused)?;
     let confirm = ctx.confirm.clone();
     let yes = tokio::task::spawn_blocking(move || confirm(text)).await.unwrap_or(false);
     if yes {
@@ -996,7 +997,17 @@ pub(super) async fn people_on(ctx: &Ctx, target: Option<&str>) -> Option<usize> 
 pub(super) async fn server_name(ctx: &Ctx, id: Option<&str>) -> String {
     let Some(id) = id.filter(|id| *id != "local" && !id.starts_with("local:")) else { return "your game".into() };
     let name = get(ctx, "/api/servers").await.ok().and_then(|v| v["servers"].as_array()?.iter().find(|e| e["id"] == id)?["name"].as_str().map(String::from));
-    format!("the server {}", super::routes::quoted(name.as_deref().unwrap_or(id)))
+    format!("the server {}", super::prompt::quoted(name.as_deref().unwrap_or(id)))
+}
+
+/// Servers as a question names them: each once, "and N more" past the first 20.
+pub(super) async fn server_names(ctx: &Ctx, ids: &[&str]) -> String {
+    let (ids, more) = super::prompt::once(ids.iter().copied());
+    let mut out = vec![];
+    for id in &ids {
+        out.push(server_name(ctx, Some(id.as_str())).await);
+    }
+    super::prompt::with_more(out, more)
 }
 
 /// A server id that is one of the player's own on this computer.

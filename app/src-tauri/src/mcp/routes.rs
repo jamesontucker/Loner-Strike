@@ -624,18 +624,28 @@ fn user_only(why: &str) -> Policy {
     Policy::UserOnly(format!("{why} That's the person's call: ask them to do it in Loner-Strike."))
 }
 
-/// A name in a question: quoted, short, without characters that could pass for the question's
-/// own words.
-pub fn quoted(name: &str) -> String {
-    let n: String = name.chars().filter(|c| !c.is_control() && *c != '"').take(60).collect();
-    format!("\"{}\"", n.trim())
-}
+use super::prompt::{self, quoted};
 
 /// The server a request's path names.
 pub fn server_in(path: &str) -> Option<&str> {
     let rest = ["/api/servers/", "/api/roles/server/", "/api/control/server/", "/api/tools/community/server/", "/api/fastdl/"].iter().find_map(|p| path.strip_prefix(p))?;
     let id = rest.split('/').next().unwrap_or("");
     (!id.is_empty() && !["select", "import", "remote", "pick-folder", "pick-key", "machines"].contains(&id)).then_some(id)
+}
+
+/// The lists in a request's body that say what it's about, only the ones its route reads:
+/// (field, whether it names servers).
+pub fn lists_in(path: &str) -> &'static [(&'static str, bool)] {
+    match path {
+        "/api/lists" => &[("members", true)],
+        "/api/tools/weapons/send" => &[("servers", true), ("weapons", false), ("remove", false)],
+        "/api/tools/classes/send" => &[("servers", true), ("classes", false), ("remove", false)],
+        "/api/tools/creatures/send" => &[("servers", true), ("types", false), ("remove", false)],
+        "/api/tools/creatures/send-modes" => &[("servers", true), ("types", false), ("modes", false)],
+        "/api/mapcopy" => &[("servers", true), ("maps", false), ("update", false)],
+        "/api/setup/install" | "/api/setup/uninstall" => &[("components", false)],
+        _ => &[],
+    }
 }
 
 /// Routes about the game being played, or the server a request is aimed at.
@@ -774,14 +784,14 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
     // Weapon Studio: removing a weapon asks; the whole-list save (what the window uses) asks, since
     // a weapon left out of the list is removed (agents use /one, which keeps the others)
     if route == "/api/tools/weapons/one" && on("remove") {
-        return Policy::Ask(format!("remove the custom weapon {}", b("name").and_then(Value::as_str).unwrap_or("?")));
+        return Policy::Ask(format!("remove the custom weapon {}", prompt::shown(b("name").and_then(Value::as_str).unwrap_or("?"), 60)));
     }
     if route == "/api/tools/weapons/save" {
         return Policy::Ask("save the whole list of custom weapons (any weapon left out of it is removed)".into());
     }
     // Class Studio: the same (sending classes to servers asks, like weapons: the reviewed list below)
     if route == "/api/tools/classes/one" && on("remove") {
-        return Policy::Ask(format!("remove the class {}", b("name").and_then(Value::as_str).unwrap_or("?")));
+        return Policy::Ask(format!("remove the class {}", prompt::shown(b("name").and_then(Value::as_str).unwrap_or("?"), 60)));
     }
     if route == "/api/tools/classes/save" {
         return Policy::Ask("save the whole list of player classes (any class left out of it is removed)".into());
@@ -1006,45 +1016,80 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
         return Policy::Ask("remove a sound pack".into());
     }
     // who has which role: named, so the person sees who gets what (app_call adds the server)
-    let said = |k: &str| quoted(&match b(k) {
-        Some(Value::String(v)) => v.clone(),
-        None | Some(Value::Null) => "?".into(),
-        Some(v) => v.to_string(),
-    });
+    // (a SteamID or role the route wouldn't take as it's shown here is refused, not asked about)
+    let no_id = || Policy::UserOnly("That isn't a SteamID (it looks like STEAM_0:1:12345).".into());
     if route == "/api/admins/person" {
-        let name = b("name").and_then(Value::as_str).map(str::trim).filter(|n| !n.is_empty()).map(|n| format!("{} ", quoted(n))).unwrap_or_default();
-        let was = if given("was") && b("was") != b("id") { format!(" in place of {}", said("was")) } else { String::new() };
-        return Policy::Ask(format!("give the role {} to {name}({}){was}", said("role"), said("id")));
+        // as the route reads it (admins.rs api_person)
+        let steam = |k: &str| b(k).and_then(Value::as_str).map(|v| v.trim().to_uppercase()).filter(|v| crate::admins::valid_steamid(v));
+        let Some(id) = steam("id") else { return no_id() };
+        let was = match given("was") {
+            true => match steam("was") {
+                Some(w) if w != id => format!(" in place of {w}"),
+                Some(_) => String::new(),
+                None => return no_id(),
+            },
+            false => String::new(),
+        };
+        let Some(role) = b("role").and_then(Value::as_str).filter(|r| ["owner", "admin", "moderator", "vip"].contains(r)) else {
+            return Policy::UserOnly("role is owner, admin, moderator or vip.".into());
+        };
+        let name = b("name").and_then(Value::as_str).map(quoted).filter(|n| n != "\"\"").map(|n| format!("{n}, ")).unwrap_or_default();
+        return Policy::Ask(format!("give the role {} to {name}{id}{was}", if role == "vip" { "VIP" } else { role }));
     }
     if route == "/api/admins/remove" {
-        return Policy::Ask(format!("take away the role of {}", said("id")));
+        // (the route takes the ID just as it's given)
+        let Some(id) = b("id").and_then(Value::as_str).filter(|v| crate::admins::valid_steamid(v)) else { return no_id() };
+        return Policy::Ask(format!("take away the role of {id}"));
     }
     if route == "/api/admins/settings" && given("abilities") {
         return Policy::Ask("change what Admins and Moderators may do".into());
     }
     if route == "/api/lists" {
-        let what = match b("list").and_then(Value::as_str) {
-            Some("admins") => "Admins and VIPs (everyone on the list gets their role on each of these)".to_string(),
-            _ => said("list"),
+        let Some((id, name)) = crate::lists::LISTS.iter().find(|(id, _)| b("list").and_then(Value::as_str) == Some(*id)) else {
+            return Policy::UserOnly("That isn't one of the shared lists.".into());
         };
-        return Policy::Ask(format!("share the list {what} between servers, copying it from {}, or stop sharing it", said("from")));
+        let members = b("members").and_then(Value::as_array);
+        let (Some(members), Some(from)) = (members.filter(|m| m.iter().all(Value::is_string)), b("from").and_then(Value::as_str)) else {
+            return Policy::UserOnly("members is a list of server ids, and from is one of them.".into());
+        };
+        // (copies of one server are one: lists.rs)
+        if prompt::once(members.iter().filter_map(Value::as_str)).0.len() < 2 {
+            return Policy::Ask(format!("stop sharing the list {name} between servers"));
+        }
+        let roles = if *id == "admins" { ", so everyone on it gets their role on each of them" } else { "" };
+        return Policy::Ask(format!("share the list {name} between servers, copying the one of {} to the others{roles}", quoted(from)));
     }
     if route == "/api/servers/import" {
-        return Policy::Ask(format!("add the server in the folder {} to your servers", said("dir")));
+        // (app_call finds where the folder really is first, and sends exactly that)
+        return match prompt::folder(b("dir").and_then(Value::as_str).unwrap_or("")) {
+            Ok(dir) => Policy::Ask(format!("add the server in the folder \"{dir}\" to your servers")),
+            Err(why) => Policy::UserOnly(why),
+        };
     }
     if route == "/api/admins/kick" {
-        return Policy::Ask(format!("kick a player (user {})", said("uid")));
+        let Some(uid) = b("uid").and_then(Value::as_u64).filter(|u| *u > 0 && *u <= u32::MAX as u64) else {
+            return Policy::UserOnly("uid is the player's number in the game.".into());
+        };
+        return Policy::Ask(format!("kick a player (number {uid})"));
     }
     if route == "/api/admins/ban" {
-        let mins = b("minutes").and_then(Value::as_u64).unwrap_or(0);
-        return Policy::Ask(format!("ban a player: {} {}", said("id"), if mins == 0 { "for good".to_string() } else { format!("for {mins} minutes") }));
+        // as the route reads it (admins.rs api_ban)
+        let Some(id) = b("id").and_then(Value::as_str).map(|v| v.trim().to_uppercase()).filter(|v| crate::admins::valid_playerid(v)) else { return no_id() };
+        let mins = match b("minutes") {
+            None => 0,
+            Some(m) => match m.as_u64().filter(|m| *m <= u32::MAX as u64) {
+                Some(m) => m.min(525_600),
+                None => return Policy::UserOnly("minutes is a whole number (0: for good).".into()),
+            },
+        };
+        return Policy::Ask(format!("ban a player: {id} {}", if mins == 0 { "for good".to_string() } else { format!("for {mins} minutes") }));
     }
     if route == "/api/cmd" {
         let cmd = b("cmd").and_then(Value::as_str).unwrap_or("");
         let args: Vec<&str> = b("args").and_then(Value::as_array).map(|a| a.iter().filter_map(Value::as_str).collect()).unwrap_or_default();
         let done: Vec<&str> = ["kick", "ban", "slay"].into_iter().filter(|w| args.contains(w)).collect();
         if cmd == "gm_player" && !done.is_empty() {
-            return Policy::Ask(format!("{} a player ({})", done.join(" and "), quoted(&args.join(" "))));
+            return Policy::Ask(format!("{} a player ({})", done.join(" and "), prompt::shown(&args.join(" "), 200)));
         }
         if ["gm_map", "gm_mode", "gm_restartmap", "gm_votemode"].contains(&cmd) {
             return Policy::Ask(format!("change the map or mode ({cmd}; people playing would be moved)"));

@@ -1611,28 +1611,70 @@ async fn roles_and_imports_ask_naming_the_target() {
     let r = call_tool(&no, "app_call", json!({"method": "POST", "path": "/api/admins/person", "body": body, "target": "mine"})).await;
     assert_eq!(r["isError"], true);
     let q = said(0);
-    assert!(q.contains("\"owner\"") && q.contains("STEAM_0:1:5") && q.contains("the server \"Mine\"") && !q.contains("Bob\" for") && !q.contains('\n'), "{q}");
+    assert!(q.contains("role owner") && q.contains("STEAM_0:1:5") && q.contains("the server \"Mine\"") && !q.contains("Bob\" for") && !q.contains('\n'), "{q}");
     let _ = call_tool(&no, "app_call", json!({"method": "POST", "path": "/api/admins/person", "body": {"id": "STEAM_0:1:5", "role": "vip", "was": "STEAM_0:1:6"}})).await;
     assert!(said(1).contains("your game") && said(1).contains("STEAM_0:1:6"), "{}", said(1));
     let _ = call_tool(&no, "app_call", json!({"method": "POST", "path": "/api/lists", "body": {"list": "admins", "members": ["mine", "local:cstrike"], "from": "local:cstrike"}})).await;
-    assert!(said(2).contains("Admins and VIPs") && said(2).contains("\"Mine\""), "{}", said(2));
-    let _ = call_tool(&no, "app_call", json!({"method": "POST", "path": "/api/servers/import", "body": {"dir": "/x/hlds"}})).await;
-    assert!(said(3).contains("\"/x/hlds\""), "{}", said(3));
+    assert!(said(2).contains("Admins and VIPs") && said(2).contains("gets their role") && said(2).contains("\"Mine\"") && said(2).contains("your game"), "{}", said(2));
+    // the folder as it really is, in full
+    let d = scratch("import").join("x".repeat(70));
+    std::fs::create_dir_all(&d).unwrap();
+    let real = crate::sys::canonical(&d).unwrap();
+    let typed = format!("{}/../{}/", d.display(), "x".repeat(70));
+    let _ = call_tool(&no, "app_call", json!({"method": "POST", "path": "/api/servers/import", "body": {"dir": typed}})).await;
+    assert!(said(3).contains(&format!("\"{}\"", real.display())) && !said(3).contains(".."), "{}", said(3));
     let _ = call_tool(&no, "app_call", json!({"method": "POST", "path": "/api/servers/mine/delete", "target": "game"})).await;
     assert!(said(4).contains("the server \"Mine\""), "{}", said(4));
     let _ = call_tool(&no, "console_send", json!({"server": "mine", "command": "quit"})).await;
     assert!(said(5).contains("the server \"Mine\""), "{}", said(5));
     assert!(!no.calls.lock().unwrap().iter().any(|c| c.starts_with("POST")), "nothing sent");
-    // missing and wrong-typed fields are asked about too
-    for b in [json!({}), json!({"role": 1, "id": ["x"]}), json!({"role": null})] {
+    // an ID, role or list the route wouldn't read as it's shown: refused, never asked or let through
+    for b in [
+        json!({}), json!({"role": 1, "id": ["x"]}), json!({"role": "owner", "id": "STEAM_0:1:5\u{200b}"}), json!({"role": "owner", "id": "bob"}), json!({"role": "Owner", "id": "STEAM_0:1:5"}),
+        json!({"role": "owner", "id": "STEAM_0:1:5", "was": "\u{202e}x"}), json!({"role": "owner", "id": "STEAM_0:1:5", "was": 5}), json!({"list": "admins", "members": ["a", 5], "from": "a"}), json!({"list": "nosuch"}),
+        json!({"id": "STEAM_0:1:5 ", "dir": "x"}), json!({"dir": "/a\u{202e}b"}),
+    ] {
         for p in ["/api/admins/person", "/api/lists", "/api/servers/import", "/api/admins/remove"] {
-            assert!(matches!(routes::policy("POST", p, &b), routes::Policy::Ask(_)), "{p} {b}");
+            let only = b.get("id") == Some(&json!("STEAM_0:1:5")) && p == "/api/admins/remove";
+            assert!(only || matches!(routes::policy("POST", p, &b), routes::Policy::UserOnly(_)), "{p} {b}");
         }
     }
+    // read as the route reads it
+    let said_of = |p: &str, b: Value| match routes::policy("POST", p, &b) {
+        routes::Policy::Ask(q) => q,
+        other => panic!("{p} {b} -> {other:?}"),
+    };
+    let q = said_of("/api/admins/person", json!({"role": "admin", "id": "  steam_0:1:5 ", "was": " steam_0:1:6", "name": format!("{}STEAM_0:1:9", " ".repeat(90))}));
+    assert_eq!(q, "give the role admin to \"STEAM_0:1:9\", STEAM_0:1:5 in place of STEAM_0:1:6");
+    assert_eq!(said_of("/api/admins/ban", json!({"id": " steam_0:1:5", "minutes": 9999999})), "ban a player: STEAM_0:1:5 for 525600 minutes");
+    for b in [json!({"id": "STEAM_0:1:5", "minutes": "0"}), json!({"id": "STEAM_0:1:5", "minutes": -1}), json!({"id": "x"}), json!({})] {
+        assert!(matches!(routes::policy("POST", "/api/admins/ban", &b), routes::Policy::UserOnly(_)), "{b}");
+    }
+    assert!(said_of("/api/lists", json!({"list": "bans", "members": ["a", "a"], "from": "a"})).starts_with("stop sharing"));
+    // copies of one server, or a list the route doesn't read, can't push another out of the question
+    let mut many = vec!["mine"; 40];
+    many.push("far");
+    let _ = call_tool(&no, "app_call", json!({"method": "POST", "path": "/api/lists", "body": {"list": "admins", "members": many, "servers": ["lent"], "from": "mine"}})).await;
+    let q = no.asked.lock().unwrap().last().unwrap().clone();
+    assert!(q.contains("\"Mine\"") && q.contains("\"Far\"") && !q.contains("\"Lent\""), "{q}");
+    let ids: Vec<String> = (0..25).map(|i| format!("s{i}")).collect();
+    let _ = call_tool(&no, "app_call", json!({"method": "POST", "path": "/api/tools/weapons/send", "body": {"servers": ids, "weapons": ["plasma"], "members": ["far"]}})).await;
+    let q = no.asked.lock().unwrap().last().unwrap().clone();
+    assert!(q.contains("and 5 more") && q.contains("\"plasma\"") && !q.contains("\"Far\""), "{q}");
+    // the typed tools name them too
+    let _ = call_tool(&no, "weapon_send", json!({"servers": ["mine", "mine", "far"], "weapons": ["plasma"], "remove": ["old"]})).await;
+    let q = no.asked.lock().unwrap().last().unwrap().clone();
+    assert!(q.matches("\"Mine\"").count() == 1 && q.contains("\"Far\"") && q.contains("\"plasma\"") && q.contains("\"old\""), "{q}");
+    let before = no.asked.lock().unwrap().len();
+    assert_eq!(call_tool(&no, "class_send", json!({"servers": ["mine"], "classes": ["x", {"name": "y"}]})).await["isError"], true);
+    assert_eq!(call_tool(&no, "mode_settings_set", json!({"mode": "dm", "values": {"a": "x".repeat(5000)}})).await["isError"], true);
+    assert_eq!(no.asked.lock().unwrap().len(), before, "refused before asking");
+    assert!(!no.calls.lock().unwrap().iter().any(|c| c.starts_with("POST")), "nothing sent");
+    assert!(debug::console_policy("say a\u{202e}b", true).is_err());
     assert!(matches!(routes::policy("POST", "/api/admins/settings", &json!({"abilities": {}})), routes::Policy::Ask(_)));
     assert_eq!(routes::policy("POST", "/api/admins/settings", &json!({"donate": ""})), routes::Policy::Change);
     let off = t(false, true, false, 0);
-    let r = call_tool(&off, "app_call", json!({"method": "POST", "path": "/api/admins/person", "body": {}})).await;
+    let r = call_tool(&off, "app_call", json!({"method": "POST", "path": "/api/admins/person", "body": {"id": "STEAM_0:1:5", "role": "owner"}})).await;
     assert!(text(&r).contains("Changes are off") && off.asked.lock().unwrap().is_empty());
 }
 

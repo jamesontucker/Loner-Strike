@@ -996,7 +996,7 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
         "editor_place_prefab" => cmd(ctx, op("place_prefab", a, &["prefab", "point", "normal", "yaw", "grid"])).await,
         "prefab_save" => async {
             if a.get("replace").is_some_and(|r| !r.is_null()) {
-                ask(ctx, format!("An AI agent wants to save a prefab over your prefab \"{}\" in the library. Allow it?", s(a, "replace").unwrap_or(""))).await?;
+                ask(ctx, format!("An AI agent wants to save a prefab over your prefab {} in the library. Allow it?", super::prompt::quoted(s(a, "replace").unwrap_or("?")))).await?;
             }
             post(ctx, "/api/tools/editor/prefabs/save", Value::Object(pick(a, &["name", "brushes", "entities", "tags", "description", "replace"]))).await
         }

@@ -4,6 +4,7 @@
 //! whole app through its own routes (`app_call`, under routes.rs's rules).
 
 use super::catalog::{ask, err, get, id_arg, map_arg, obj, own_server, people_on, plural, s, server_name, Done, Fail, Kind, Spec};
+use super::prompt;
 use super::routes::{self, Policy};
 use super::Ctx;
 use crate::control::rules;
@@ -75,6 +76,9 @@ pub fn console_policy(line: &str, changes: bool) -> Result<Console, String> {
     let line = line.trim();
     if line.is_empty() || line.len() > 200 || line.chars().any(|c| c.is_control()) {
         return Err("That command can't be sent.".into());
+    }
+    if line.chars().any(prompt::hidden) {
+        return Err("That command has characters that don't show.".into());
     }
     if line.contains(';') {
         return Err("One command at a time (no ;).".into());
@@ -599,7 +603,7 @@ fn app_routes(search: &str) -> Value {
             words.iter().all(|w| text.contains(w.as_str()))
         })
         .map(|(m, p)| {
-            let may = match routes::policy(m, &p.replace(':', "x"), &json!({"components": ["x"]})) {
+            let may = match routes::policy(m, &p.replace(':', "x"), &json!({"components": ["x"], "id": "STEAM_0:1:1", "role": "vip", "uid": 1, "list": "bans", "members": [], "from": "", "dir": if cfg!(windows) { "C:\\x" } else { "/x" }})) {
                 Policy::Read => "reads",
                 Policy::Change => "changes (needs Allow changes)",
                 Policy::Ask(_) => "asks the person first",
@@ -616,7 +620,11 @@ async fn app_call(ctx: &Ctx, a: &Value) -> Done {
     let path = s(a, "path").ok_or_else(|| err("Say the path, e.g. /api/state."))?;
     // (checked once and sent exactly as checked)
     let path = routes::canonical(path).map_err(|e| err(&e))?;
-    let body = a.get("body").cloned().unwrap_or_else(|| json!({}));
+    let mut body = a.get("body").cloned().unwrap_or_else(|| json!({}));
+    // (the folder where it really is, so the one asked about is the one used)
+    if method == "POST" && path == "/api/servers/import" && ctx.changes && body.is_object() {
+        body = json!({"dir": prompt::resolve_folder(s(&body, "dir").unwrap_or("")).map_err(Fail::Error)?});
+    }
     let query = a.get("query").and_then(Value::as_object).filter(|q| !q.is_empty());
     if query.is_some() && !routes::route_for(&method, path).is_some_and(|r| routes::query_allowed(&method, r)) {
         return Err(err("A query only goes with GET requests (and the screenshot route)."));
@@ -662,13 +670,24 @@ async fn about(ctx: &Ctx, path: &str, target: Option<&str>, body: &Value) -> Str
     } else if routes::about_the_game(path) {
         out.push(server_name(ctx, target).await);
     }
-    for id in ["servers", "members"].iter().flat_map(|k| body[*k].as_array().into_iter().flatten()).filter_map(Value::as_str).take(20) {
-        out.push(server_name(ctx, Some(id)).await);
+    for (field, servers) in routes::lists_in(path) {
+        let (names, more) = prompt::once(prompt::strings(body.get(*field)));
+        if names.is_empty() {
+            continue;
+        }
+        let mut words = vec![];
+        for n in &names {
+            words.push(if *servers { server_name(ctx, Some(n.as_str())).await } else { prompt::quoted(n) });
+        }
+        out.push(format!("{field}: {}", prompt::with_more(words, more)));
+    }
+    if let (true, Some(model), Some(id)) = (path.starts_with("/api/tools/community/"), s(body, "model"), body["id"].as_i64()) {
+        out.push(format!("GameBanana {} {id}", prompt::quoted(model)));
     }
     if let Some(uid) = (path == "/api/admins/kick").then(|| body["uid"].as_u64()).flatten() {
         if let Ok(v) = super::catalog::call(ctx, Method::GET, "/api/state", target, None).await {
             let name = v["players"].as_array().into_iter().flatten().find(|p| p["uid"].as_u64() == Some(uid)).and_then(|p| p["name"].as_str());
-            out.extend(name.map(routes::quoted));
+            out.extend(name.map(prompt::quoted));
         }
     }
     out.iter().map(|o| format!("{o}; ")).collect()

@@ -271,14 +271,17 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
         "mode_settings_set" | "mode_settings_reset" => async {
             let mode = id_arg(a, "mode")?;
             let server = a["server"].as_str().filter(|s| !s.is_empty()).map(str::to_string);
-            let on = server.as_deref().map(|s| format!(" on the server {s}")).unwrap_or_default();
+            let on = match server.as_deref() {
+                Some(id) => format!(" on {}", super::catalog::server_name(ctx, Some(id)).await),
+                None => String::new(),
+            };
             let body = if name == "mode_settings_reset" {
                 let which: Vec<String> = a.get("settings").and_then(Value::as_array).map(|l| l.iter().filter_map(Value::as_str).map(str::to_string).collect()).unwrap_or_default();
-                ask(ctx, format!("An AI agent wants to put the \"{mode}\" mode's settings{on} back to the mode's defaults: {}. Allow it?", if which.is_empty() { "all of them".to_string() } else { which.join(", ") })).await?;
+                ask(ctx, format!("An AI agent wants to put the \"{mode}\" mode's settings{on} back to the mode's defaults: {}. Allow it?", if which.is_empty() { "all of them".to_string() } else { super::prompt::listed(which.iter().map(String::as_str)) })).await?;
                 if which.is_empty() { json!({"mode": mode, "reset_all": true}) } else { json!({"mode": mode, "reset": which}) }
             } else {
                 let values = a.get("values").cloned().unwrap_or_else(|| json!({}));
-                ask(ctx, format!("An AI agent wants to change the \"{mode}\" mode's settings{on}: {}. Allow it?", values.to_string().chars().take(300).collect::<String>())).await?;
+                ask(ctx, format!("An AI agent wants to change the \"{mode}\" mode's settings{on}: {}. Allow it?", values)).await?;
                 json!({"mode": mode, "values": values})
             };
             super::catalog::call(ctx, axum::http::Method::POST, "/api/tools/studio/mode-settings", server.as_deref(), Some(body)).await
