@@ -26,7 +26,6 @@
   "noDamage": "No damage.",
   "killed": "Killed {{secs}} s after the first hit.",
   "killedOne": "Killed in one hit.",
-  "honest": "Spread, damage and flight are the game's own rules; recoil and some effects are drawn close to the game's. Dashed circles are guides: the game doesn't draw them.",
   "note": {
     "fxCap": "Some effects were skipped: a shot sends 6 effect messages at most, a player 60 a second.",
     "projCap": "No more projectiles: {{n}} at once at most.",
@@ -159,5 +158,50 @@
     "areas": "Blast and reach",
     "bodies": "Hit areas",
     "forces": "Pushes and jumps"
+  },
+  "caption": {
+    "rpm": "{{n}} rounds a minute",
+    "onePress": "one shot a press",
+    "rpmWas": "{{was}} to {{n}} rounds a minute",
+    "to": "{{label}}: {{a}} to {{b}}",
+    "nothing": "nothing",
+    "spread": "Spread"
+  },
+  "holdToFire": "Hold to keep firing",
+  "pointBlank": "1 m (point blank)",
+  "target": "Target",
+  "targetAuto": "Auto ({{does}})",
+  "targets": {
+    "still": "Stands still",
+    "walk": "Walks at you",
+    "strafe": "Runs side to side",
+    "jump": "Jumps",
+    "crouch": "Crouches",
+    "into": "Walks into it"
+  },
+  "does": {
+    "still": "stands still",
+    "mine": "walks into the mine",
+    "slow": "runs when slowed",
+    "near": "comes near"
+  },
+  "doing": {
+    "still": "The target stands still (Target: Auto).",
+    "mine": "The target walks into the mine so you see it go off (Target: Auto).",
+    "slow": "The target runs while it's slowed so you see it (Target: Auto).",
+    "near": "The enemy comes near for powers that need one (Target: Auto)."
+  },
+  "staged": {
+    "others": "Other players nearby, for what reaches more than one",
+    "hurt": "Someone starts hurt, so healing is seen",
+    "revive": "The dead get up again after 3 seconds"
+  },
+  "shows": {
+    "title": "What this shows",
+    "real": "The game's own rules",
+    "realText": "Damage, spread, fire rate, reloads, how shots fly and bounce, blasts and healing.",
+    "close": "Close to the game",
+    "closeText": "Recoil, where bodies can be hit, lights and smoke, how far a push goes. Circles and lines are guides: the game doesn't draw them.",
+    "staged": "Set up for show"
   }
 }

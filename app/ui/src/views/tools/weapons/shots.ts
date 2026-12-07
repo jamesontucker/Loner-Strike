@@ -5,6 +5,8 @@ import { HIT_MULT, patternPoints, pelletsFired, type Weapon } from "./weaponsApi
 
 /** distances, in game units (about 2.5 cm each): 5, 15 and 30 m */
 export const DISTANCES = [200, 600, 1200];
+/** the range's: point blank (1 m: two players' middles, 32 wide each), those, and 60 m */
+export const RANGES = [40, ...DISTANCES, 2362];
 /** the plugin's spread on the move (spread_now) */
 export const STANCE = { still: 1, moving: 1.6, air: 3, ducking: 0.8 } as const;
 export type Stance = keyof typeof STANCE;

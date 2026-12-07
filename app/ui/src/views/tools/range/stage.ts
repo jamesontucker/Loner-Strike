@@ -46,7 +46,7 @@ export class RangeStage {
   private root = new THREE.Group();
   private hands = new THREE.Scene();
   private handRoot = new THREE.Group();
-  private cam = new THREE.PerspectiveCamera(FOV, 1.6, 2, 6000);
+  private cam = new THREE.PerspectiveCamera(FOV, 1.6, 2, 14000);
   private handCam = new THREE.PerspectiveCamera(FOV, 1.6, 0.5, 400);
   private close = new THREE.PerspectiveCamera(32, 1, 2, 4000);
   private orbit: OrbitControls;
@@ -162,6 +162,9 @@ export class RangeStage {
     this.ammo.className = "rg-ammo";
     this.ammo.append("");
     over.append(this.ammo);
+    this.ring.className = "rg-ring";
+    this.ring.hidden = true;
+    over.append(this.ring);
     for (let i = 0; i < NUMS; i++) {
       const el = document.createElement("span");
       el.className = "rg-num";
@@ -242,7 +245,7 @@ export class RangeStage {
   /** the floor, the wall behind, lines every 5 m */
   private buildSet() {
     for (const o of [...this.set.children]) this.drop(o);
-    const s = this.sim, x1 = s.wall, x0 = -400, wide = 910;
+    const s = this.sim, x1 = s.wall, x0 = -400, wide = Math.max(910, s.wall * 0.6);
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, wide * 2), new THREE.MeshLambertMaterial({ color: raw(0x77786c) }));
     floor.position.set((x0 + x1) / 2, 0, 0);
     const wall = new THREE.Mesh(new THREE.PlaneGeometry(wide * 2, 260), new THREE.MeshLambertMaterial({ color: raw(0x8d8775), side: THREE.DoubleSide }));
@@ -294,7 +297,7 @@ export class RangeStage {
     this.box.dataset.shot = p.kind;
     // the way it goes, faint, for as long as it takes
     const far = p.path.reduce((m, x) => Math.max(m, len(sub(x, p.path[0]))), 0);
-    if (p.kind === "move" && far > 40) {
+    if (p.kind === "move" && far > 40 && this.on("path")) {
       const o = new THREE.Line(new THREE.BufferGeometry().setFromPoints(p.path.map((x) => new THREE.Vector3(...x))), new THREE.LineDashedMaterial({ color: raw(0xfff3c4), dashSize: 7, gapSize: 6, transparent: true, opacity: 0.7 }));
       o.computeLineDistances();
       this.root.add(o);
@@ -369,7 +372,7 @@ export class RangeStage {
       const mid = three([a + (far - a) * (item ? 0.5 : 0.56), 0, item ? 34 : 30]);
       const ends = [a, far].flatMap((x) => [0, 92].map((z) => three([x, 0, z])));
       const right = item ? 0.8 : 0.98;
-      for (let d = 120; d < 4000; d += 15) {
+      for (let d = 120; d < 9000; d += 15) {
         c.position.copy(mid).add(new THREE.Vector3(Math.sin(turn) * d, 14 + d * 0.16, Math.cos(turn) * d));
         c.lookAt(mid);
         c.updateMatrixWorld();
@@ -383,6 +386,10 @@ export class RangeStage {
     }
     // (turned by hand: that angle stays, whatever is edited)
     if (this.turned && (s.setup.cls || this.view === "side")) c.position.copy(this.turned.dir).multiplyScalar(this.framed() * this.turned.zoom).add(this.orbit.target);
+    // (the haze starts past what's looked at, however far that is)
+    const fog = this.scene.fog as THREE.Fog, reach = s.setup.cls ? 0 : this.view === "side" ? this.base : s.wall;
+    fog.near = Math.max(1600, reach * 1.25);
+    fog.far = Math.max(4200, reach * 3);
     c.near = 2;
     c.updateProjectionMatrix();
     if (this.orbit.enabled) this.orbit.update();
@@ -426,13 +433,14 @@ export class RangeStage {
     this.last = now;
     const busy = this.sim.busy;
     const dt = Math.min(real, 0.05) * this.speed;
-    if (busy || this.fx.busy || this.nums.length || this.guides.length || this.handMove) {
+    if (busy || this.sim.strolls || this.fx.busy || this.nums.length || this.guides.length || this.handMove) {
       this.sim.advance(dt);
       this.clock += dt;
     }
     this.events();
-    const moving = this.update(dt, real) || this.sim.busy || this.fx.busy || this.nums.length > 0 || this.guides.length > 0 || !!this.handMove;
+    const moving = this.update(dt, real) || this.sim.busy || this.sim.strolls || this.fx.busy || this.nums.length > 0 || this.guides.length > 0 || !!this.handMove;
     this.ammoText();
+    this.ringNow();
     this.render();
     this.warm();
     if (now - this.tickAt > 90 || !moving) {
@@ -579,6 +587,16 @@ export class RangeStage {
     const n = this.ammo.firstChild as Text;
     if (n.data !== t) n.data = t;
   }
+  /** the wait for the next shot: a thin ring that fills around the aim */
+  private ring = document.createElement("i");
+  private ringNow() {
+    const s = this.sim, k = this.on("wait") ? s.waitNow : null;
+    if (this.ring.hidden !== (k == null)) this.ring.hidden = k == null;
+    if (k == null) return;
+    const at = this.view === "fp" ? { x: this.w / 2, y: this.h / 2 } : this.project(add(s.me.pos, [0, 0, 98]));
+    this.ring.style.transform = `translate(${at.x.toFixed(1)}px, ${at.y.toFixed(1)}px) translate(-50%, -50%)`;
+    this.ring.style.setProperty("--k", `${(k * 360).toFixed(0)}deg`);
+  }
   private strideT = 0;
 
   // ---- a frame's places and poses -------------------------------------------------------------------
@@ -617,7 +635,7 @@ export class RangeStage {
     if (a.frozen > t) return { seq: k.pick(0), t: 0, loop: true };
     if (sp > 140) return { seq: k.pick(2) ?? k.pick(1), t: t * Math.min(1.6, sp / 250), loop: true };
     // (slowly: the same run, slower. A Counter-Strike model's own walk moves only its legs, its arms out)
-    if (sp > 12 && (a.run || a.pace)) return { seq: k.pick(2) ?? k.pick(1), t: t * Math.max(0.35, sp / 250), loop: true };
+    if (sp > 12 && (a.run || a.pace || (a.role === "target" && this.sim.strolls))) return { seq: k.pick(2) ?? k.pick(1), t: t * Math.max(0.35, sp / 250), loop: true };
     return { seq: k.pick(0) ?? k.find(/^idle/i), t, loop: true };
   }
 
@@ -690,14 +708,14 @@ export class RangeStage {
     for (const a of this.kits.me || this.kits.target ? s.actors : []) {
       const p = this.person(a), o = p.fig.group;
       const stance = a.role === "me" && s.setup.w && !s.item && a.hp > 0 && a.ground ? s.setup.stance : "still";
-      o.position.set(a.pos[0], a.pos[1], a.pos[2] + (stance === "ducking" ? DUCK_MID : stance === "air" ? MID + AIR : MID));
+      o.position.set(a.pos[0], a.pos[1], a.pos[2] + (stance === "ducking" || s.low(a) ? DUCK_MID : stance === "air" ? MID + AIR : MID));
       // (a hit jolts the body back; the game blends its flinch over the walk, which alone looks odd)
       const jolt = a.hp > 0 && t - a.flinch < 0.25 ? Math.sin(((t - a.flinch) / 0.25) * Math.PI) * 0.22 : 0;
       o.rotation.set(0, -jolt, (a.yaw * Math.PI) / 180, "ZYX");
       o.visible = !(fp && a.role === "me") && !(a.role === "stock" && !this.on("stock")) && !(a.role === "target" && !!s.setup.cls && !this.targetShown()) && !(s.item && a.role === "target") && !(s.setup.alone && s.setup.cls && ((a.role === "stock" && !(s.busy && s.versus)) || (a.role === "extra" && !s.friend)));
       const k = p.fig.kit;
       const held =
-        stance === "ducking" ? { seq: k.find(/^crouch_?idle/i) ?? k.find(/^crouch/i), t, loop: true }
+        stance === "ducking" || (s.low(a) && a.hp > 0) ? { seq: k.find(/^crouch_?idle/i) ?? k.find(/^crouch/i), t, loop: true }
         : stance === "air" ? { seq: k.find(/^jump$/i) ?? k.find(/^jump/i), t: 0.45, loop: false }
         : stance === "moving" ? { seq: k.pick(2) ?? k.find(/^run/i), t: this.strideT, loop: true }
         : null;
@@ -707,7 +725,7 @@ export class RangeStage {
       p.fig.glow(a.shell && a.shell.until > t ? a.shell.rgb : null);
       p.fig.fade(a.alpha);
       p.gun?.pose(0, 0, true, (n) => p.fig.bone(n));
-      const at = this.project(add(a.pos, [0, 0, 84]));
+      const at = this.project(add(a.pos, [0, 0, s.low(a) ? 58 : 84]));
       const show = this.on("bars") && o.visible && at.ok && (a.role !== "stock" || a.hp < a.max) && (a.role !== "me" || (a.hp < a.max && (s.busy || !s.setup.cls)) || !!s.item);
       if (p.bar.hidden === show) p.bar.hidden = !show;
       const tag = this.on("labels") && o.visible && at.ok && a.tag && t >= a.tag.from ? a.tag : null;

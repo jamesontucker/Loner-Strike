@@ -219,10 +219,10 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
       quiet.current = false;
       const s = sim.current;
       if (!s) return;
-      const { seed, list } = s.recorded();
+      const { seed, list, start } = s.recorded();
       const next = fresh(seed, true);
       if (list[0]) stage.current?.aim(list[0].act);
-      next.play(list);
+      next.play(list, start);
       stage.current?.wake();
     },
     angle: (a) => stage.current?.setAngle(a),
