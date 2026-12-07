@@ -16,7 +16,8 @@ pub const FRIENDS: &str = "friends.ini";
 pub const OWNER_CLAIM: &str = "owner_claim.ini";
 /// What the plugin answered a claim with (servers::fold_claim)
 pub const OWNER_CLAIMED: &str = "owner_claimed.ini";
-/// The AMX Mod X passwords of claimed Owners without Steam ("<ID> <password>" lines)
+/// Claimed Owners' standing passwords from 1.2's first versions ("<ID> <password>" lines), on
+/// their way out (servers::retire_owner_passwords)
 pub const OWNER_PASSWORDS: &str = "owner_passwords.ini";
 /// The /link codes for the plugin to show (roles.rs deliver)
 pub const LSLINK_ANSWERS: &str = "lslink/answers.ini";

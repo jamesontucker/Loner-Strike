@@ -668,9 +668,8 @@ pub(crate) fn with_creature_lines(text: &str, max: u32) -> String {
     format!("{}\nls_creature_max {max}\nls_creature_adaptive 1\n", lines.join("\n"))
 }
 
-/// The userinfo key a claimed Owner's password travels in. Always "_pw": a key starting with
-/// "_" stays between the client and the server, any other is sent to every player there, so
-/// it's never taken from the server's own (editable) amx_password_field.
+/// The userinfo key admins' passwords travel in. Always "_pw": a key starting with "_" stays
+/// between the client and the server, any other is sent to every player there.
 pub(crate) const PASSWORD_FIELD: &str = "_pw";
 
 /// friends.cfg with its amx_password_field line: "_pw", whatever amxx.cfg says (friends.cfg runs
@@ -2595,6 +2594,7 @@ pub fn migrate_panel_rcon() {
         // one has its RCON password set already, and the next start passes it too (lsrcon.cfg)
         for e in load().iter().filter(|e| e.ready) {
             migrate_local_secrets(e);
+            retire_owner_passwords(e);
         }
         for e in load().iter().filter(|e| e.remote.is_none() && e.ready) {
             if !with_runs(|r| r.procs.contains_key(&e.id)) && !left_running(e) && ensure_panel_rcon(e) {
@@ -3056,6 +3056,7 @@ pub fn start(id: &str) -> Result<(), String> {
             let _ = crate::admins::ensure_owner(&g, &steam, &crate::steam::persona_name().unwrap_or_default());
         }
         fold_claim(&g);
+        retire_owner_passwords(&e);
     }
     // whether bots play on an empty server and whether it's listed (friends.cfg runs after every map)
     let bots_changed = write_bots_line(&e).unwrap_or(false);
@@ -3972,7 +3973,8 @@ async fn api_change(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option
 /// _lsclaim, which the server sees and other players don't). gamemodes.sma hashes what the
 /// player presents, uses the file up on any try with the right code, and takes it within
 /// CLAIM_SECS from a player with a hardware-based VALVE_ ID (Reunion's): they get the Owner's
-/// access for that visit and it writes OWNER_CLAIMED, which the app folds in (fold_claim) on
+/// access for that visit (once the server has claimed Owners, listed under the hash, only they
+/// do) and it writes OWNER_CLAIMED, which the app folds in (fold_claim) on
 /// the status read while a claim waits, and at a start. A code seen by another server is no
 /// use: only its hash is on this one, valid once, for that while.
 pub(crate) const OWNER_CLAIM: &str = "addons/amxmodx/data/gamemodes/owner_claim.ini";
@@ -3980,6 +3982,13 @@ pub(crate) const OWNER_CLAIM: &str = "addons/amxmodx/data/gamemodes/owner_claim.
 pub(crate) const OWNER_CLAIMED: &str = "addons/amxmodx/data/gamemodes/owner_claimed.ini";
 /// How long a claim waits (gamemodes.sma's CLAIM_SECS), and a little for the last status read
 const CLAIM_SECS: u64 = 120;
+/// The setting the game sends the code in. A key starting with "_" stays between the client and
+/// the server.
+const CLAIM_KEY: &str = "_lsclaim";
+/// gamemodes.sma's refusals that matter here: a try with another code, and the right code from an
+/// ID that isn't one of the server's claimed Owners
+const WRONG_CODE: &str = "wrong code";
+const OTHER_ID: &str = "other id";
 
 /// A claim's state, for the app (by the server's data folder on this computer)
 #[derive(Clone, Debug, PartialEq)]
@@ -4038,21 +4047,32 @@ fn own_copy_here() -> bool {
     crate::navs::local_hl().is_some_and(|hl| !crate::steam::via_steam(&hl))
 }
 
-/// The game's arguments that claim the Owner role on our own server `e` (its code's hash
-/// written on it first), when this computer's game is the player's own copy. Nothing when the
-/// game here goes through Steam, or the hash couldn't be written (joining still works).
+/// What goes in OWNER_CLAIM for a code's `hash`: it, and below it the IDs it may give Owner to
+/// (`owners`, the ones who claimed this server before). None: whoever has the code claims it.
+fn claim_file(hash: &str, owners: &[String]) -> String {
+    let mut out = format!("{hash}\n");
+    for id in owners {
+        out.push_str(&format!("{id}\n"));
+    }
+    out
+}
+
+/// The game's arguments that make this computer's player Owner on our own server `e` for the
+/// visit (a new code's hash written on it first), when the game here is the player's own copy:
+/// the first time they claim the server, after that only an ID that claimed it gets it. Nothing
+/// when the game here goes through Steam, or the hash couldn't be written (joining still works).
 pub(crate) fn owner_claim_args(e: &Entry) -> Vec<String> {
     if !own_copy_here() {
         return Vec::new();
     }
     let Some(g) = game_for(&e.id, || None) else { return Vec::new() };
     let (code, hash) = new_claim();
-    match crate::remote::put_game_file(&g, OWNER_CLAIM, format!("{hash}\n").as_bytes()) {
+    match crate::remote::put_game_file(&g, OWNER_CLAIM, claim_file(&hash, &crate::admins::claimed_owners(&g.data)).as_bytes()) {
         Ok(()) => {
             // an answer from an earlier claim isn't this one's
             let _ = crate::remote::remove_game_file(&g, OWNER_CLAIMED);
             set_claim(&g.data, Some(ClaimState::Waiting(Instant::now())));
-            vec!["+setinfo".into(), "_lsclaim".into(), code]
+            vec!["+setinfo".into(), CLAIM_KEY.into(), code]
         }
         Err(why) => {
             crate::diagnostics::log_error("owner claim", &why);
@@ -4061,21 +4081,87 @@ pub(crate) fn owner_claim_args(e: &Entry) -> Vec<String> {
     }
 }
 
-/// The password a claimed Owner's game sends when it joins from this computer (its own copy):
-/// `+setinfo _pw <password>` (users.ini checks it: admins.rs users_block; the server's
-/// amx_password_field is pinned to "_pw" by friends.cfg).
-/// Never logged, never in the server's view or status.
-pub(crate) fn owner_join_args(e: &Entry) -> Vec<String> {
-    if !own_copy_here() {
-        return Vec::new();
+/// A server whose claimed Owners had a standing password (1.2's first versions): out of its
+/// users.ini, then out of this computer's game (once it's closed), then its file. Tried again at
+/// app start, a start and a Join until it's all done.
+fn retire_owner_passwords(e: &Entry) {
+    if !e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes").join(crate::gamesecrets::OWNER_PASSWORDS).is_file() {
+        return;
     }
-    let Some(pw) = crate::admins::claimed_password(&e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes")) else { return Vec::new() };
-    password_setinfo(&pw)
+    let Some(g) = game_for(&e.id, || None) else { return };
+    if let Err(why) = crate::admins::drop_owner_passwords(&g) {
+        crate::diagnostics::log_error("owner passwords", &why);
+        return;
+    }
+    if sys::game_running() || crate::navs::local_hl().is_some_and(|hl| !clear_join_secrets(&hl)) {
+        return;
+    }
+    let _ = crate::remote::remove_game_file(&g, &format!("addons/amxmodx/data/gamemodes/{}", crate::gamesecrets::OWNER_PASSWORDS));
 }
 
-/// `+setinfo _pw <password>`: always PASSWORD_FIELD, never the server's amx_password_field
-fn password_setinfo(pw: &str) -> Vec<String> {
-    vec!["+setinfo".into(), PASSWORD_FIELD.into(), pw.into()]
+/// What a Join put in the game's settings taken out of its config.cfg, where the game saves it
+/// when it quits: it would be sent to every server joined later, and an old code there wins over
+/// the next Join's. For a game that isn't running. Whether it's all out.
+pub(crate) fn clear_join_secrets(hl: &Path) -> bool {
+    let old: std::collections::HashSet<String> = load().iter().flat_map(|e| crate::admins::owner_passwords(&e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes")).into_values()).collect();
+    let mut ok = true;
+    for game in ["cstrike", "czero"] {
+        let cfg = hl.join(game).join("config.cfg");
+        match std::fs::read(&cfg) {
+            Ok(text) => {
+                if let Some(new) = without_join_secrets(&text, &old) {
+                    ok &= sys::write_atomic(&cfg, &new).is_ok();
+                }
+            }
+            Err(e) => ok &= e.kind() == std::io::ErrorKind::NotFound,
+        }
+    }
+    ok
+}
+
+/// config.cfg's bytes without claim codes and the standing passwords in `old` (any other _pw is
+/// the player's own, for someone else's server), or None when it has none. As bytes: the rest
+/// may be in any encoding.
+fn without_join_secrets(text: &[u8], old: &std::collections::HashSet<String>) -> Option<Vec<u8>> {
+    let secret = |line: &[u8]| {
+        let line = String::from_utf8_lossy(line);
+        let mut words = line.split_whitespace().map(|w| w.trim_matches('"'));
+        if !words.next().is_some_and(|w| w.eq_ignore_ascii_case("setinfo")) {
+            return false;
+        }
+        match (words.next(), words.next()) {
+            (Some(k), _) if k.eq_ignore_ascii_case(CLAIM_KEY) => true,
+            (Some(k), Some(v)) => k.eq_ignore_ascii_case(PASSWORD_FIELD) && old.contains(v),
+            _ => false,
+        }
+    };
+    let mut out = Vec::with_capacity(text.len());
+    for line in text.split_inclusive(|&b| b == b'\n') {
+        if !secret(line) {
+            out.extend_from_slice(line);
+        }
+    }
+    (out.len() != text.len()).then_some(out)
+}
+
+/// clear_join_secrets once the game that's starting now has been closed again
+fn clear_after_game(hl: PathBuf) {
+    use std::sync::atomic::{AtomicBool, Ordering};
+    static WATCHING: AtomicBool = AtomicBool::new(false);
+    if WATCHING.swap(true, Ordering::SeqCst) {
+        return;
+    }
+    std::thread::spawn(move || {
+        // (a slow start: not taken for a closed game)
+        std::thread::sleep(Duration::from_secs(90));
+        while sys::game_running() {
+            std::thread::sleep(Duration::from_secs(15));
+        }
+        // (its last writes)
+        std::thread::sleep(Duration::from_secs(3));
+        WATCHING.store(false, Ordering::SeqCst);
+        clear_join_secrets(&hl);
+    });
 }
 
 /// What a claim's answer says (OWNER_CLAIMED's first line): None when there's nothing in it
@@ -4092,12 +4178,22 @@ pub(crate) fn parse_claimed(text: &str) -> Option<ClaimState> {
 }
 
 /// A claim's answer (OWNER_CLAIMED) taken in: a claimed Owner made Owner on the server's admin
-/// list (with a password of their own), a refusal noted for the app; the file removed. An empty
-/// file is only removed.
+/// list (unless others claimed it before: only they're its Owners), a refusal noted for the app;
+/// the file removed. An empty file is only removed. A wrong code while a claim waits is someone
+/// else's try (it doesn't use the code up): the right one can still come, so it goes on waiting,
+/// and the file stays for the plugin to write over (removing it could lose an answer just in).
 fn fold_claim(g: &Game) {
     let Ok(Some(bytes)) = crate::remote::game_file(g, OWNER_CLAIMED) else { return };
     let text = crate::rcon::latin1(&bytes);
-    let st = parse_claimed(&text);
+    let mut st = parse_claimed(&text);
+    let waiting = matches!(claim_of(&g.data), Some(ClaimState::Waiting(t)) if t.elapsed().as_secs() <= CLAIM_SECS + 15);
+    if waiting && matches!(&st, Some(ClaimState::Refused(why)) if why == WRONG_CODE) {
+        return;
+    }
+    let owners = crate::admins::claimed_owners(&g.data);
+    if matches!(&st, Some(ClaimState::Claimed(id)) if !owners.is_empty() && !owners.contains(id)) {
+        st = Some(ClaimState::Refused(OTHER_ID.into()));
+    }
     if let Some(ClaimState::Claimed(id)) = &st {
         let name = text.lines().next().unwrap_or_default().splitn(2, '\t').nth(1).unwrap_or_default().trim().to_string();
         if let Err(why) = crate::admins::ensure_claimed_owner(g, id, &name) {
@@ -4147,10 +4243,15 @@ pub(crate) fn launch_join(st: &Shared, game: &str, address: &str, password: Opti
     if let Some(p) = password {
         args.extend(["+password".to_string(), p]);
     }
+    let with_code = !claim.is_empty();
     args.extend(claim);
     args.extend(["+connect".to_string(), address.to_string()]);
     let appid = if game == "cstrike" { "10" } else { "80" };
-    crate::steam::launch(&client.hl, appid, &args).map(|_| json!({"ok": true}))
+    crate::steam::launch(&client.hl, appid, &args)?;
+    if with_code {
+        clear_after_game(client.hl.clone());
+    }
+    Ok(json!({"ok": true}))
 }
 
 /// The modes a server has (from its copy of modes.ini on this computer) and the one it was
@@ -4229,10 +4330,8 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
                 let restart = body["restart"].as_bool().unwrap_or(false);
                 // (the code only when the game will really start with it, not for the "close it first?" answer)
                 let starts = !sys::game_running() || restart;
-                let mut claim = if starts && on_computer { owner_join_args(&e) } else { Vec::new() };
-                if starts && on_computer {
-                    claim.extend(owner_claim_args(&e));
-                }
+                retire_owner_passwords(&e);
+                let claim = if starts && on_computer { owner_claim_args(&e) } else { Vec::new() };
                 launch_join(&st2, &e.game, &e.join_address(), pw, e.visibility == "unlisted", restart, on_computer, claim)
             }
             "rebuild" => {
@@ -5502,12 +5601,11 @@ mod tests {
 
     /// The owner claim: only the code's SHA-256 goes on the server (as the plugin's hash_string
     /// writes it), the answer is taken in once and its file removed (an empty one too)
-    /// The claimed Owner's password only ever goes in "_pw" (a private userinfo key), and every
+    /// Admins' passwords only ever go in "_pw" (a private userinfo key), and every
     /// friends.cfg the app writes pins amx_password_field to it, whatever was there
     #[test]
     fn owner_password_key_is_pinned() {
-        assert_eq!(password_setinfo("Secret123456"), vec!["+setinfo".to_string(), "_pw".into(), "Secret123456".into()]);
-        assert!(PASSWORD_FIELD.starts_with('_'));
+        assert!(PASSWORD_FIELD.starts_with('_') && CLAIM_KEY.starts_with('_'));
         let edited = "// mine\nhostname \"X\"\namx_password_field \"pw\"\nAMX_PASSWORD_FIELD setinfo\n";
         let out = with_password_field_line(edited);
         assert_eq!(out.matches("amx_password_field").count() + out.matches("AMX_PASSWORD_FIELD").count(), 1);
@@ -5517,6 +5615,18 @@ mod tests {
         write_join(&dir, "S", "", false, false).unwrap();
         assert!(std::fs::read_to_string(dir.join("friends.cfg")).unwrap().contains("amx_password_field \"_pw\""));
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// What a Join put in the game's config.cfg goes; the player's own _pw for another server,
+    /// and everything else, stays as it is
+    #[test]
+    fn join_secrets_leave_config_cfg() {
+        let old: std::collections::HashSet<String> = ["OldStanding12345".to_string()].into();
+        let cfg = b"name \"J\xe4ger\"\r\nsetinfo \"_lsclaim\" \"abc\"\r\nSETINFO _pw OldStanding12345\r\nsetinfo \"_vgui_menus\" \"1\"\r\n";
+        let out = without_join_secrets(cfg, &old).unwrap();
+        assert_eq!(out, b"name \"J\xe4ger\"\r\nsetinfo \"_vgui_menus\" \"1\"\r\n".to_vec());
+        assert_eq!(without_join_secrets(&out, &old), None);
+        assert_eq!(without_join_secrets(b"setinfo \"_pw\" \"mine\"\n", &old), None);
     }
 
     #[test]
@@ -5548,9 +5658,31 @@ mod tests {
         poll_claim(&g);
         assert!(!answer.exists(), "taken in once");
         assert_eq!(claim_of(&g.data), Some(ClaimState::Claimed("VALVE_1:0:42".into())));
-        let users = std::fs::read_to_string(hl.join("cstrike/addons/amxmodx/configs/users.ini")).unwrap();
-        let pw = crate::admins::claimed_password(&g.data).unwrap();
-        assert!(users.contains(&format!("\"VALVE_1:0:42\" \"{pw}\"")) && !std::fs::read_to_string(g.data.join("admins.json")).unwrap().contains(&pw));
+        // on the list, with no standing access: the next Join's code is for that ID alone
+        let users = std::fs::read_to_string(hl.join("cstrike/addons/amxmodx/configs/users.ini")).unwrap_or_default();
+        assert!(!users.contains("VALVE_") && !g.data.join(crate::gamesecrets::OWNER_PASSWORDS).exists());
+        assert_eq!(crate::admins::claimed_owners(&g.data), vec!["VALVE_1:0:42".to_string()]);
+        assert_eq!(claim_file("abc", &crate::admins::claimed_owners(&g.data)), "abc\nVALVE_1:0:42\n");
+        assert_eq!(claim_file("abc", &[]), "abc\n");
+        // the same ID again: fine. Another one: not taken in
+        set_claim(&g.data, Some(ClaimState::Waiting(Instant::now())));
+        std::fs::write(&answer, "VALVE_1:0:42\tMe\n").unwrap();
+        poll_claim(&g);
+        assert_eq!(claim_of(&g.data), Some(ClaimState::Claimed("VALVE_1:0:42".into())));
+        set_claim(&g.data, Some(ClaimState::Waiting(Instant::now())));
+        std::fs::write(&answer, "VALVE_1:0:99\tOther\n").unwrap();
+        poll_claim(&g);
+        assert_eq!(claim_of(&g.data), Some(ClaimState::Refused(OTHER_ID.into())));
+        assert_eq!(crate::admins::claimed_owners(&g.data), vec!["VALVE_1:0:42".to_string()]);
+        // someone's wrong code while it waits: the right one after it is still taken in
+        set_claim(&g.data, Some(ClaimState::Waiting(Instant::now())));
+        std::fs::write(&answer, "-\twrong code\n").unwrap();
+        poll_claim(&g);
+        assert!(matches!(claim_of(&g.data), Some(ClaimState::Waiting(_))));
+        std::fs::write(&answer, "VALVE_1:0:42\tMe\n").unwrap();
+        poll_claim(&g);
+        assert_eq!(claim_of(&g.data), Some(ClaimState::Claimed("VALVE_1:0:42".into())));
+        assert!(!answer.exists());
         // a refusal is noted; an empty answer is only removed
         set_claim(&g.data, Some(ClaimState::Waiting(Instant::now())));
         std::fs::write(&answer, "-\ttoo late\n").unwrap();

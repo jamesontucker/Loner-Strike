@@ -1288,7 +1288,7 @@ function OwnCopies({ server, onChanged }: { server: ServerInfo; onChanged: () =>
       {busy(key) && <p className="muted small-note"><span className="spinner" aria-hidden="true" /> {tr("servers:updates.saving")}</p>}
       {claim?.state === "waiting" && <p className="muted small-note">{tr("servers:ownCopies.claimWaiting", { secs: claim.left ?? 0 })}</p>}
       {claim?.state === "claimed" && <p className="muted small-note">{tr("servers:ownCopies.claimDone")}</p>}
-      {claim?.state === "refused" && <p className="err-text small-note">{tr("servers:ownCopies.claimRefused")}</p>}
+      {claim?.state === "refused" && <p className="err-text small-note">{tr(claim.why === "other id" ? "servers:ownCopies.claimOtherId" : "servers:ownCopies.claimRefused")}</p>}
       {claim?.state === "expired" && <p className="err-text small-note">{tr("servers:ownCopies.claimExpired")}</p>}
     </div>
   );

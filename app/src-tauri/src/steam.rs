@@ -353,6 +353,8 @@ pub fn launch(hl: &Path, appid: &str, args: &[String]) -> Result<(), String> {
     for g in ["cstrike", "czero"] {
         crate::gamesecrets::ready_game(&hl.join(g));
     }
+    // (and the last Join's code out of its config.cfg, which runs after these options)
+    crate::servers::clear_join_secrets(hl);
     if !via_steam(hl) {
         return launch_direct(hl, if appid == "80" { "czero" } else { "cstrike" }, args);
     }
