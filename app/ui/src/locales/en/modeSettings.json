@@ -383,6 +383,13 @@
       "1": "Off"
     }
   },
+  "gm_voice_heard": {
+    "name": "Show what voice heard",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
   "gm_botchat_obey": {
     "name": "Bots follow orders",
     "options": {

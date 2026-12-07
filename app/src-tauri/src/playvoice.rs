@@ -370,6 +370,8 @@ struct Runner {
     hosting: bool,
     /// what the last one said before it stopped
     last: Live,
+    /// the game was told voice can't run (once each time hosting starts)
+    told: bool,
 }
 
 static RUN: Mutex<Option<Runner>> = Mutex::new(None);
@@ -435,6 +437,7 @@ pub fn tick(st: &Shared) {
         r.hosting = game.is_some();
         if s {
             r.failed = None;
+            r.told = false;
         }
         s
     });
@@ -497,6 +500,25 @@ pub fn tick(st: &Shared) {
     });
     for pr in stop {
         pr.stop();
+    }
+    // on, but it can't run: the game tells the host (gm_extras, through the same files)
+    if let Some(g) = game.as_ref().filter(|_| mode != "off" && supported()) {
+        let why = with_run(|r| {
+            let why = if want.is_none() {
+                Some("missing")
+            } else if r.main.is_none() && r.failed.as_ref().is_some_and(|f| f.3 >= TRIES) {
+                Some("stopped")
+            } else {
+                None
+            };
+            why.filter(|_| !std::mem::replace(&mut r.told, true))
+        });
+        if let Some(why) = why {
+            let dir = g.data.join("lsvoice");
+            let _ = std::fs::create_dir_all(&dir);
+            let tmp = dir.join("app.tmp");
+            let _ = std::fs::write(&tmp, format!("state {why}\n")).and_then(|_| std::fs::rename(&tmp, dir.join("app.cmd")));
+        }
     }
 }
 
