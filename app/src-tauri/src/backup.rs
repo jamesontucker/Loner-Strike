@@ -3733,7 +3733,7 @@ mod tests {
     /// A real backup and restore of one local server onto another, through the app's own plan, file
     /// and restore job, comparing every file. Everything's under LS_BR (with LS_APP_DIR in it): `src`
     /// and `dst-<content>` are two copies of a server folder, and what people make is added to
-    /// `src` here. LS_BR=<folder> LS_APP_DIR=<folder>/app LS_BR_CONTENT=light|full|game
+    /// `src` here. LS_BR=<folder> LS_APP_DIR=<folder>/app LS_BR_CONTENT=light|full|game|nosecrets
     /// (game: as a backup of the player's own game, onto another folder as theirs)
     /// cargo test real_backup_and_restore -- --ignored --nocapture
     #[test]
@@ -3798,6 +3798,12 @@ mod tests {
         studio::register_mode(&from.join("addons/amxmodx/configs"), &mode, &plugin).unwrap();
         std::fs::copy(from.join(format!("addons/amxmodx/plugins/{}.amxx", studio::gen::plugin_name(&logic.mode.id))), from.join(format!("addons/amxmodx/plugins/{plugin}.amxx"))).unwrap();
 
+        // both have a join password of their own
+        let nosecrets = content == "nosecrets";
+        for (dir, pw) in [(&from, "SrcJoin12"), (&to, "DstJoin34")] {
+            servers::write_join(&dir.join(DATA), "br", pw, false, false).unwrap();
+        }
+
         // the backup, as Back up makes it
         let st: Shared = Arc::new(crate::server::AppState {
             current: std::sync::RwLock::new(None),
@@ -3820,6 +3826,17 @@ mod tests {
         }
         let file = root.join(format!("br-{content}.{EXT}"));
         let (bytes, gone) = write_backup(&file, &mut [p], None).unwrap();
+        // no password in it as plain text
+        let mut z = zip::ZipArchive::new(std::fs::File::open(&file).unwrap()).unwrap();
+        for i in 0..z.len() {
+            let mut f = z.by_index(i).unwrap();
+            let mut b = Vec::new();
+            if f.size() < 1 << 20 && f.read_to_end(&mut b).is_ok() {
+                for pw in ["SrcJoin12", "pw-test"] {
+                    assert!(!b.windows(pw.len()).any(|w| w == pw.as_bytes()), "{} has {pw}", f.name());
+                }
+            }
+        }
         println!("wrote {bytes} bytes, left out {gone:?}");
         // another computer: no graphs or plugin sources there
         let mut graphs = Vec::new();
@@ -3860,7 +3877,7 @@ mod tests {
             let (kind, steps) = r.steps();
             setup::start_job_for(kind, None, steps, move |job| r.run(job)).unwrap();
         } else {
-            let req: RestoreReq = serde_json::from_value(json!({"file": "br", "target": "server", "server": "brdst", "parts": all_parts(), "password": "br-password", "plugin_code": true, "update_mods": false})).unwrap();
+            let req: RestoreReq = serde_json::from_value(json!({"file": "br", "target": "server", "server": "brdst", "parts": all_parts(), "password": if nosecrets { "" } else { "br-password" }, "skip_secrets": nosecrets, "plugin_code": true, "update_mods": false})).unwrap();
             let r = start_restore(&st, req).unwrap();
             assert!(r["error"].is_null(), "{r}");
         }
@@ -3904,6 +3921,13 @@ mod tests {
             }
         }
         assert_eq!(job.state, "done");
+        // the join password: the backup's with its passwords, else the one that was there
+        let e = servers::get("brdst").unwrap();
+        let cfg = std::fs::read_to_string(to.join(DATA).join("friends.cfg")).unwrap();
+        let (is, isnt) = if nosecrets { ("DstJoin34", "SrcJoin12") } else { ("SrcJoin12", "DstJoin34") };
+        assert!(own || servers::join_password(&e) == is, "{}", servers::join_password(&e));
+        assert!(own || cfg.contains(&format!("sv_password \"{is}\"")) && !cfg.contains(isnt), "{cfg}");
+        println!("the join password is right");
         for (rel, _) in &made {
             assert!(a.contains_key(rel) && a.get(rel) == b.get(rel), "{rel}");
         }
