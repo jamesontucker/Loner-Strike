@@ -55,11 +55,8 @@
   "preview": "The weapon",
   "traits": "Traits",
   "loading3d": "Loading the 3D view…",
-  "putInHands": "Put it in my hands",
   "gameNotRunning": "The game isn't running a map. Start one (Play) to try it.",
   "gameNoPlugin": "The running game doesn't have custom weapons yet: restart the map.",
-  "gameRunning": "The game is running.",
-  "checkingGame": "Checking the game…",
   "changeMapFirst": "Change map first: new weapons load with the map.",
   "openingModel": "Opening the model…",
   "couldntReadModel": "Couldn't read this model.",
@@ -71,7 +68,6 @@
     "shoot": "Shoot",
     "reload": "Reload"
   },
-  "baseModel": "The {{base}}'s own view model (it has none of its own).",
   "testFire": "Test fire",
   "fire": "Fire",
   "stop": "Stop",
@@ -98,9 +94,9 @@
   "viz": {
     "view": "Show",
     "tab": {
-      "fire": "Test fire",
+      "fire": "Range",
       "damage": "Damage",
-      "timeline": "Timeline",
+      "timeline": "Timing",
       "spray": "Recoil",
       "arc": "Flight",
       "money": "Money",
@@ -741,8 +737,8 @@
   },
   "partTag": "Part (a split's child)",
   "logic": {
-    "title": "Logic graph (optional)",
-    "note": "Most weapons need only settings and behaviors. For anything else, give it a logic graph on Game Mode Studio's canvas: On Weapon Fire, On Weapon Hit, On Projectile Land and the other weapon events, with every Studio node. Compiled there, it runs in every mode with this weapon.",
+    "title": "Logic graph",
+    "note": "For anything the settings can't do: build it from nodes in Game Mode Studio. It runs in every mode with this weapon.",
     "open": "Open logic graph",
     "opening": "Opening…",
     "saveFirst": "Save the weapon first.",
@@ -753,8 +749,7 @@
     "game": "Game",
     "custom": "Custom"
   },
-  "betaShort": "In beta: keep copies of what you care about.",
-  "whatIsIt": "Make guns, launchers and items. They work in any mode, including ones you make in Game Mode Studio: the Modes tab says where they're sold.",
+  "whatIsIt": "Weapons work in any mode, yours included: Modes says where they're sold.",
   "startTitle": "Make your first weapon",
   "startText": "Copy one of the game's guns or pick a ready-made one, then change whatever you like. Players need nothing: the server sends it all.",
   "newWeapon": "New weapon…",
@@ -786,17 +781,7 @@
   "mySuggested": "My {{name}}",
   "nameChars": "These can't be in a name: \" ; % [ ] = |",
   "steps": {
-    "save": "Save it",
-    "mode": "On in modes",
-    "modeAll": "Every mode",
-    "modeMany": "{{count}} of {{of}} modes",
-    "modeNone": "Off in every mode: players can't get it yet.",
-    "turnOn": "Turn it on in…",
-    "turnedOn": "{{name}} is sold in {{mode}} now. It loads with the next map.",
-    "part": "Not needed: another weapon fires it.",
-    "play": "Play it",
-    "playNote": "Your game is running: take it on the spot.",
-    "saveNow": "Save now"
+    "turnedOn": "{{name}} is sold in {{mode}} now. It loads with the next map."
   },
   "setCount_one": "{{count}} set",
   "setCount_other": "{{count}} set"

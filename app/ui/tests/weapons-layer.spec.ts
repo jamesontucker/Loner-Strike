@@ -85,6 +85,7 @@ test("the creative layer: effects with pictures, physics, behaviors, items", asy
   let made: Record<string, unknown> | null = null;
   await page.route("**/api/tools/studio/graph/lsw_chain", (r) => (r.request().method() === "POST" ? ((made = r.request().postDataJSON()), json(r, { ok: true })) : r.fulfill({ status: 404, body: "{}" })));
   await page.getByText("chain", { exact: true }).first().click();
+  await page.locator('[data-section="logic"] summary').click();
   await page.getByRole("button", { name: "Open logic graph" }).click();
   await expect.poll(() => made).not.toBeNull();
   const g = (made as unknown as { graph: { mode: { weapon: string; id: string }; nodes: { type: string; params: { name: string } }[] } }).graph;
@@ -104,8 +105,8 @@ test("examples: a cluster grenade brings its bomblet, the shock rifle its logic 
   await page.getByRole("button", { name: "New weapon…" }).click();
   await page.locator('[data-starter="cluster_grenade"]').click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Make" }).click();
-  await expect(page.getByRole("option", { name: /my_cluster_grenade · Rifle/ })).toBeVisible();
-  await expect(page.getByRole("option", { name: /cluster_bomblet · Part/ })).toBeVisible();
+  await expect(page.getByRole("option", { name: /My Cluster grenade launcher/ })).toBeVisible();
+  await expect(page.getByRole("option", { name: /Cluster bomblet.*Part/ })).toBeVisible();
   await page.getByRole("button", { name: "New weapon…" }).click();
   await page.locator('[data-starter="shock_rifle"]').click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Make" }).click();
@@ -194,7 +195,7 @@ test("the preview panel's last line can be reached above the save bar", async ({
   await page.getByRole("radio", { name: "Path" }).or(page.getByRole("button", { name: "Path", exact: true })).first().click();
   const last = page.locator(".ws-show > :last-child");
   // the wheel over the panel: its own scroll to the end, then the page's (the panel sticks)
-  await page.locator(".rg-set").hover();
+  await page.locator(".ws-show").hover();
   for (let i = 0; i < 12; i++) {
     await page.mouse.wheel(0, 250);
     await page.waitForTimeout(120);

@@ -11,6 +11,7 @@ import { MakeSpriteButton } from "../common/SpriteMaker";
 import { listSounds, soundUrl } from "../creatures/creaturesApi";
 import { ModelPicker } from "../creatures/Pickers";
 import { checkAsset, patternPoints, pelletsFired, type Base, type Limits, type Picked, type Problem, type Weapon } from "./weaponsApi";
+import { safeWeapon } from "./safeWeapon";
 import { STOCK } from "./stock";
 import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
@@ -204,6 +205,8 @@ export function WeaponForm({ w, limits, bases, picked, modes, problems, onChange
   const words = (k: string, list: string[]) => list.map((x) => tx(`${k}.${x}`)).join("|");
   const base = bases.find((b) => b.name === picked?.base);
   const pts = patternPoints(w.pattern);
+  // (what the hints are worked out from: a number being typed may not be one yet)
+  const ok = safeWeapon(w, limits);
   const baseLabel = STOCK.find((x) => x.id === picked?.base)?.label ?? picked?.base ?? "AK-47";
   // an item isn't held or fired: its name, then where it's offered (the rest is in Item and power-up)
   const item = w.more?.kind === "item";
@@ -279,10 +282,10 @@ export function WeaponForm({ w, limits, bases, picked, modes, problems, onChange
         <Field name={tx("key.headshot")} note={tx("note.headshot")} problems={p("headshot")}>
           {num("headshot", { step: 0.1, unit: "×" })}
         </Field>
-        <Field name={tx("key.range_mod")} note={tx("note.range_mod", { pct: Math.round(w.range_mod * 100) })} problems={p("range_mod")}>
+        <Field name={tx("key.range_mod")} note={tx("note.range_mod", { pct: Math.round(ok.range_mod * 100) })} problems={p("range_mod")}>
           {num("range_mod", { step: 0.01 })}
         </Field>
-        <Field name={tx("key.range")} note={tx("note.range", { m: Math.round(w.range * 0.0254) })} problems={p("range")}>
+        <Field name={tx("key.range")} note={tx("note.range", { m: Math.round(ok.range * 0.0254) })} problems={p("range")}>
           {num("range", { step: 16, unit: tx("units") })}
         </Field>
       </Section>
@@ -303,7 +306,7 @@ export function WeaponForm({ w, limits, bases, picked, modes, problems, onChange
         <Field name={tx("key.fire_mode")} note={tx(`note.mode.${w.fire_mode}`)} problems={p("fire_mode")}>
           <Segmented label={tx("key.fire_mode")} values={limits.fireModes.join(" ")} labels={words("mode", limits.fireModes)} current={w.fire_mode} onPick={(v) => set("fire_mode", v)} />
         </Field>
-        <Field name={tx("key.rate")} note={tx("note.rate", { rpm: Number.isFinite(w.rate) && w.rate > 0 ? Math.round(60 / w.rate) : 0 })} problems={p("rate")}>
+        <Field name={tx("key.rate")} note={tx("note.rate", { rpm: Math.round(60 / ok.rate) })} problems={p("rate")}>
           {num("rate", { step: 0.005, unit: tx("seconds"), sliderMax: 2 })}
         </Field>
         {w.fire_mode === "burst" && (
@@ -338,7 +341,7 @@ export function WeaponForm({ w, limits, bases, picked, modes, problems, onChange
             <input className="search mono" value={w.pattern} aria-label={tx("key.pattern")} placeholder="0 0, -3 0, 3 0, 0 3" onChange={(e) => set("pattern", e.target.value)} />
           </Field>
         )}
-        <p className="cs-note">{tx("pelletsFired", { count: pelletsFired(w) })}</p>
+        <p className="cs-note">{tx("pelletsFired", { count: pelletsFired(ok) })}</p>
       </Section>
 
       <Section {...fold("files", ["base", "model_v", "model_p", "model_w", "snd_fire", "snd_reload"])} title={tx("section.files")} hint={tx("section.filesHint", { base: baseLabel })}>

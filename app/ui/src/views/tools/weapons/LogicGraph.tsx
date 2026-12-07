@@ -9,6 +9,7 @@ import { tr, type Vars } from "../../../i18n";
 import { errorText } from "../common/api";
 import { emptyGraph, type Graph } from "../studio/schema";
 import { openGraph, saveGraph } from "../studio/studioApi";
+import { Section, useOpen } from "./WeaponForm";
 const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
 
 /** The graph id a weapon's logic lives under (24 letters at most, like any mode id). */
@@ -17,6 +18,7 @@ export const logicId = (name: string) => `lsw_${name}`.slice(0, 24);
 export function LogicGraph({ name, display, saved }: { name: string; display: string; saved: boolean }) {
   const [busy, setBusy] = useState(false);
   const toast = useToast();
+  const { isOpen, toggle } = useOpen();
   const open = async () => {
     setBusy(true);
     try {
@@ -37,11 +39,10 @@ export function LogicGraph({ name, display, saved }: { name: string; display: st
     }
   };
   return (
-    <div className="cs-try">
-      <h4>{tx("logic.title")}</h4>
+    <Section id="logic" title={tx("logic.title")} hint={tx("section.hint.kind")} open={isOpen("logic", false)} onToggle={(o) => toggle("logic", o)} problems={0}>
       <p className="cs-note">{tx("logic.note")}</p>
       <BusyButton className="btn" busy={busy} disabled={busy || !saved} label={tx("logic.open")} busyLabel={tx("logic.opening")} onClick={() => void open()} />
       {!saved && <p className="cs-note">{tx("logic.saveFirst")}</p>}
-    </div>
+    </Section>
   );
 }
