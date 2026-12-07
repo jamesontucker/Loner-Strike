@@ -1178,7 +1178,7 @@ mod start_tests {
         assert!(matches!(hold_restart(|| false, async { false }).await, Some(Update::Later)));
         assert!(hold_restart(|| false, async { true }).await.is_none());
         // a setup running: not even asked
-        assert!(matches!(hold_restart(|| true, async { panic!("asked") }).await, Some(Update::Busy)));
+        assert!(matches!(hold_restart(|| true, std::future::pending::<bool>()).await, Some(Update::Busy)));
         // one that began while the question was up
         let began = std::cell::Cell::new(false);
         assert!(matches!(hold_restart(|| began.get(), async { began.set(true); true }).await, Some(Update::Busy)));
