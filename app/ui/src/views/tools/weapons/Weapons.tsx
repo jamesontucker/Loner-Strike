@@ -357,7 +357,7 @@ export default function Weapons() {
         <Segmented label={tx("part")} values="weapons modes" labels={[tx("tab.weaponsItems"), tx("tab.modes")].join("|")} current={tab} onPick={(v) => setTab(v as Tab)} />
         <p className="cs-target" role="note">
           {tx("whatIsIt")} {st.server && <Trans t={tx} k="editingServer" vars={{ game: st.game }} components={{ b: <strong /> }} />}{" "}
-          <a href={`${DOCS_URL}#weapons-how`} target="_blank" rel="noreferrer">
+          <a href={`${DOCS_URL}#first-weapon`} target="_blank" rel="noreferrer">
             {tx("howItWorks")}
           </a>
         </p>

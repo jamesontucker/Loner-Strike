@@ -5,7 +5,7 @@ import { SectionHead } from "../ui";
 // heading (misc:botCommands.group.<id>) and its examples (misc:botCommands.lines.<id>, comma
 // separated; English is what the bots understand). Kept in step with clause_intent in
 // plugins/scripting/gm_botchat.sma.
-const GROUPS = ["moving",  "buying",  "grenades",  "callouts",  "bomb",  "questions",  "fun"];
+const GROUPS = ["moving", "time", "teamwork", "buying", "grenades", "callouts", "bomb", "questions", "games", "fun"];
 
 export function BotCommands() {
   return (

@@ -336,6 +336,7 @@ export function WeaponForm({ w, limits, bases, picked, problems, onChange, readO
               {base && ` ${tx("baseSlot", { slot: base.slot === 0 ? tx("slotPrimary") : tx("slotSecondary") })}`}
             </span>
           )}
+          <span className="cs-label-note">{tx("carryNote")}</span>
         </Field>
         <Field name={tx("key.model_v")} note={tx("note.model_v", { base: baseLabel })} problems={p("model_v")}>
           <ModelPicker single emptyLabel={tx("theBases", { base: baseLabel })} clearLabel={tx("useBaseModel")} value={w.model_v} onChange={(v) => set("model_v", v)} />
