@@ -1084,6 +1084,8 @@ Environment=LD_LIBRARY_PATH=$SRV
 # put back from the machine's copy before every start, whoever starts it (the app, lsctl, a
 # restart after a crash), if anything replaced it ($$: systemd's own escape for a shell variable)
 ExecStartPre=-/bin/sh -c 'f="$HOME/loner-strike/bin/hamsandwich_fixed_i386.so"; m="$SRV/{game}/addons/amxmodx/modules/hamsandwich_amxx_i386.so"; if [ -f "\$\$f" ] && [ -f "\$\$m" ] && ! cmp -s "\$\$f" "\$\$m"; then cp "\$\$f" "\$\$m.new" && mv -f "\$\$m.new" "\$\$m"; fi'
+# an update of this server that isn't final is put back before any start (update_keep_sh)
+ExecStartPre=/bin/sh -c 'if [ -f $HOME/{tar} ]; then cd $SRV && tar xf $HOME/{tar}; fi'
 ExecStartPre=-/usr/local/bin/lscrashinfo start $SRV {game} {unit}
 ExecStopPost=-/usr/local/bin/lscrashinfo stop $SRV {game} {unit}
 {list_line}{reunion_line}ExecStart=$SRV/hlds_linux {args}
@@ -1373,6 +1375,7 @@ echo "@@STEP ready"
 "#,
         sandbox = SANDBOX,
         sandbox_paths = SANDBOX_PATHS,
+        tar = update_tar(id),
         rev = SERVICE_REV,
         ham_sha = HAM_LINUX_SHA
     )
@@ -1380,7 +1383,7 @@ echo "@@STEP ready"
 
 /// A line in the game's unit naming how it's written: a unit without it is written again
 /// before the server's next start (raise it whenever service_sh's unit changes)
-pub const SERVICE_REV: &str = "loner-strike unit 10";
+pub const SERVICE_REV: &str = "loner-strike unit 11";
 
 /// Whether the server's HLTV unit on the machine is the one this version writes (true when it
 /// has none).
@@ -1765,30 +1768,45 @@ pub fn ensure_ham(r: &RemoteInfo, id: &str, game: &str) -> Result<bool, String> 
     Ok(true)
 }
 
+/// Where a machine keeps what a server's update there changes while it goes in. Not in the server's
+/// folder: the game can't write here (SANDBOX), so what's put back is always what was kept.
+fn update_tar(id: &str) -> String {
+    format!("loner-strike/control/update-{id}.tar")
+}
+
+/// Held by a server's setup script on its machine as long as it runs, the app closed or not:
+/// nothing is put back under it.
+pub fn setup_lock(id: &str) -> String {
+    format!("\"$HOME\"/{}", shell_quote(&format!(".ls-setup-{id}.lock")))
+}
+
 /// On a Linux server's machine, before its update there: what that changes (the server's programs,
 /// the game folder's own files, its dlls and addons; not its data, logs, bans or admins) in one
-/// archive, complete or not there at all.
+/// archive, complete or not there at all. While it's there the update isn't in: any start on the
+/// machine (a reboot, lsctl) puts it back first (service_sh). Removing it is what makes it final.
 pub fn update_keep_sh(id: &str, game: &str) -> String {
     let g = shell_quote(&format!("./{game}"));
     let inner = format!(
-        "set -e -o pipefail; cd \"$HOME\"/{dir}; rm -f .ls-update.tar .ls-update.part; \
+        "set -e -o pipefail; mkdir -p -m 700 \"$HOME\"/loner-strike/control; t=\"$HOME\"/{tar}; cd \"$HOME\"/{dir}; rm -f \"$t\" \"$t.part\"; \
          {{ find . -maxdepth 1 -type f ! -name '.*' ! -name '*.log' -print0; \
          find {g} -maxdepth 1 -type f ! -name '*.log' ! -name '*.wad' ! -name banned.cfg ! -name listip.cfg ! -name lsrcon.cfg -print0; \
          for d in {g}/dlls {g}/addons; do if [ -d \"$d\" ]; then find \"$d\" -type f ! -path '*/amxmodx/data/*' ! -path '*/amxmodx/logs/*' ! -path '*/amxmodx/configs/users.ini' -print0; fi; done; }} \
-         | tar --null -T - -cf .ls-update.part; sync .ls-update.part 2>/dev/null || true; mv -f .ls-update.part .ls-update.tar",
+         | tar --null -T - -cf \"$t.part\"; sync; mv -f \"$t.part\" \"$t\"; sync",
+        tar = shell_quote(&update_tar(id)),
         dir = shell_quote(&server_dir(id))
     );
-    format!("bash -c {}", shell_quote(&inner))
+    format!("flock -w 240 {} bash -c {}", setup_lock(id), shell_quote(&inner))
 }
 
-/// ... put back (safe to do again: the archive stays)
+/// ... put back, if it isn't final (safe to do again: it's there until all of it is back)
 pub fn update_put_back_sh(id: &str) -> String {
-    format!("cd \"$HOME\"/{} && if [ -f .ls-update.tar ]; then tar xf .ls-update.tar; fi", shell_quote(&server_dir(id)))
+    let inner = format!("t=\"$HOME\"/{}; if [ -f \"$t\" ]; then cd \"$HOME\"/{} && tar xf \"$t\" && sync && rm -f \"$t\"; fi", shell_quote(&update_tar(id)), shell_quote(&server_dir(id)));
+    format!("flock -w 240 {} bash -c {}", setup_lock(id), shell_quote(&inner))
 }
 
-/// ... or not needed any more
-pub fn update_done_sh(id: &str) -> String {
-    format!("cd \"$HOME\"/{} && rm -f .ls-update.tar .ls-update.part", shell_quote(&server_dir(id)))
+/// ... or final: the update is in
+pub fn update_final_sh(id: &str) -> String {
+    format!("sync; rm -f \"$HOME\"/{}", shell_quote(&update_tar(id)))
 }
 
 /// The env assignments for SETUP_SH.
@@ -1942,13 +1960,28 @@ mod tests {
         for f in update.iter().chain(&own) {
             put(f, "new");
         }
-        // (twice: it can be cut off and done again)
+        // a start on the machine meanwhile puts it back too, and leaves it kept
+        let svc = service_sh("x", "cstrike", &["-game".into(), "cstrike".into()], "");
+        let pre = svc.lines().find(|l| l.starts_with("ExecStartPre=/bin/sh -c 'if [ -f $HOME/loner-strike/control/update-x.tar ]")).unwrap();
+        run(format!("SRV=\"$HOME\"/{}; {}", server_dir("x"), pre.trim_start_matches("ExecStartPre=/bin/sh -c '").trim_end_matches('\'')));
+        assert!(update.iter().all(|f| text(f) == "old") && home.join(update_tar("x")).is_file());
+        for f in update {
+            put(f, "new");
+        }
+        // (cut off part way and done again; then there's nothing left to do)
+        std::fs::write(d.join(update[0]), "old").unwrap();
         run(update_put_back_sh("x"));
+        assert!(!home.join(update_tar("x")).exists());
         run(update_put_back_sh("x"));
         assert!(update.iter().all(|f| text(f) == "old") && own.iter().all(|f| text(f) == "new"));
-        run(update_done_sh("x"));
-        assert!(!d.join(".ls-update.tar").exists());
+        // one that's final is never put back
+        run(update_keep_sh("x", "cstrike"));
+        for f in update {
+            put(f, "newer");
+        }
+        run(update_final_sh("x"));
         run(update_put_back_sh("x"));
+        assert!(update.iter().all(|f| text(f) == "newer"));
         let _ = std::fs::remove_dir_all(&home);
     }
 

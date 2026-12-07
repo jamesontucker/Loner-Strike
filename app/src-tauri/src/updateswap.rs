@@ -354,6 +354,15 @@ pub fn sent_record(dir: &Path) -> PathBuf {
     dir.join(WORK).join("uploaded.json")
 }
 
+/// Notes that the update of a Linux server's machine is a new bot brain's
+pub fn set_brain(dir: &Path) -> std::io::Result<()> {
+    put_bytes(&dir.join(WORK).join("brain"), b"1")
+}
+
+pub fn brain(dir: &Path) -> bool {
+    dir.join(WORK).join("brain").is_file()
+}
+
 /// The prepared files go in. An Err: the server is as it was (or, if a file couldn't be put back,
 /// `settle` does it later: it isn't started before).
 pub fn swap(dir: &Path, changes: &[Change]) -> Result<(), Why> {

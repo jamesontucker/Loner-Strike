@@ -342,6 +342,10 @@ mod tests {
 
     /// One update's steps, as they happened. `wishes`: what's pressed while it goes in
     fn steps(running: bool, wishes: &[bool], held: bool, fails: bool) -> (Result<(), String>, Vec<&'static str>) {
+        steps_starting(running, wishes, held, fails, true)
+    }
+
+    fn steps_starting(running: bool, wishes: &[bool], held: bool, fails: bool, starts: bool) -> (Result<(), String>, Vec<&'static str>) {
         let log = std::cell::RefCell::new(Vec::new());
         let run = std::cell::Cell::new(running);
         let say = |w: &'static str| log.borrow_mut().push(w);
@@ -360,7 +364,7 @@ mod tests {
                     wishes.iter().for_each(|w| run.set(*w));
                     if fails { Err("couldn't change metamod.dll".into()) } else { ok("put in") }
                 },
-                start: &|| ok("start"),
+                start: &|| if starts { ok("start") } else { Err("its port is in use".into()) },
                 done: &|| say("done"),
             },
         );
@@ -382,11 +386,109 @@ mod tests {
         // stopped to begin with
         assert_eq!(steps(false, &[], false, false).1, ["note", "free", "put in", "done"]);
         assert_eq!(steps(false, &[], false, true).1, ["note", "free", "done"]);
+        // it can't start yet: what's written down stays, so that's tried again
+        let (r, did) = steps_starting(true, &[], false, false, false);
+        assert!(r.unwrap_err().contains("port"));
+        assert_eq!(did, ["note", "stop", "free", "put in"]);
         // Stop, Start, or both, while it goes in
         assert!(!steps(true, &[false], false, false).1.contains(&"start"));
         assert!(steps(false, &[true], false, false).1.contains(&"start"));
         assert!(!steps(true, &[true, false], false, true).1.contains(&"start"));
         assert!(steps(true, &[false, true], false, true).1.contains(&"start"));
+    }
+
+    /// A machine's update cut off before every single thing it does, and again while it's settled:
+    /// never half updated without being put back by the next start there, and whole once settled
+    #[test]
+    fn a_machines_update_cut_off_at_any_point() {
+        use std::cell::Cell;
+        #[derive(Clone, Copy, PartialEq, Debug)]
+        enum Files {
+            Old,
+            Half,
+            New,
+        }
+        struct World {
+            left: Cell<usize>,
+            files: Cell<Files>,
+            kept: Cell<bool>,
+            begun: Cell<bool>,
+        }
+        impl World {
+            fn act(&self, f: impl FnOnce()) -> Result<(), String> {
+                if self.left.get() == 0 {
+                    return Err("cut off".into());
+                }
+                self.left.set(self.left.get() - 1);
+                f();
+                // (a start on the machine puts back what's kept: half a server always has that)
+                assert!(self.files.get() != Files::Half || self.kept.get());
+                Ok(())
+            }
+            fn put_back(&self) -> Result<(), String> {
+                if self.kept.get() {
+                    self.act(|| self.files.set(Files::Half))?;
+                    self.act(|| self.files.set(Files::Old))?;
+                    self.act(|| self.kept.set(false))?;
+                }
+                Ok(())
+            }
+            fn settled(&self) -> Result<(), String> {
+                self.act(|| self.begun.set(false))
+            }
+        }
+        let (mut old, mut new) = (0, 0);
+        for fails in [false, true] {
+            for n in 0..20 {
+                for m in 0..8 {
+                    let w = World { left: Cell::new(n), files: Cell::new(Files::Old), kept: Cell::new(false), begun: Cell::new(false) };
+                    let r = super::machine_steps(&super::MachineSteps {
+                        keep: &|| w.act(|| w.kept.set(true)),
+                        note: &|| w.act(|| w.begun.set(true)),
+                        put_in: &|| {
+                            w.act(|| w.files.set(Files::Half))?;
+                            if fails {
+                                return Err("no room".into());
+                            }
+                            w.act(|| w.files.set(Files::New))
+                        },
+                        last: &|| w.act(|| w.kept.set(false)),
+                        put_back: &|| w.put_back(),
+                        settled: &|| w.settled(),
+                    });
+                    if r.is_ok() {
+                        assert!(!fails && w.files.get() == Files::New && !w.kept.get());
+                    }
+                    // the app opens again: settled, cut off after m things, then for good
+                    for left in [m, 99] {
+                        w.left.set(left);
+                        if w.begun.get() {
+                            let _ = w.put_back().and_then(|_| w.settled());
+                        }
+                    }
+                    assert!(!w.begun.get() && !w.kept.get() && w.files.get() != Files::Half, "cut at {n}, then {m}: {:?}", w.files.get());
+                    match w.files.get() {
+                        Files::New => new += 1,
+                        _ => old += 1,
+                    }
+                }
+            }
+        }
+        assert!(old > 0 && new > 0);
+    }
+
+    /// Saves wait while files are swapped, and go on as soon as that's done
+    #[tokio::test]
+    async fn saves_wait_for_a_swap() {
+        use std::time::Duration;
+        super::updates(|u| u.swapping = true);
+        assert!(!super::swapped(Duration::from_millis(150)).await, "still going: refused");
+        let t = std::thread::spawn(|| {
+            std::thread::sleep(Duration::from_millis(300));
+            super::updates(|u| u.swapping = false);
+        });
+        assert!(super::swapped(Duration::from_secs(10)).await);
+        t.join().unwrap();
     }
 
     /// Start and Stop do what they say until it's stopped for its update, then wait for it
@@ -561,6 +663,11 @@ fn settle_all() {
 /// update_keep_sh)
 fn machine_put_back(e: &crate::servers::Entry) -> Result<(), String> {
     let Some(r) = &e.remote else { return Ok(()) };
+    // its new bot brain is offered again (and the plugins for it aren't sent meanwhile): first,
+    // as the update may have ended and only not be final
+    if crate::updateswap::brain(&e.dir) {
+        crate::servers::hold_engine_update(e)?;
+    }
     machine_run(r, &crate::remote::update_put_back_sh(&e.id))?;
     // what was sent since counts as not sent
     let sent = crate::updateswap::sent_record(&e.dir);
@@ -602,11 +709,8 @@ fn update_steps(running: bool, wanted: &dyn Fn() -> bool, s: &UpdateSteps) -> Re
             (s.done)();
             r
         }
-        (Err(e), Ok(())) => {
-            (s.done)();
-            Err(e)
-        }
-        // (what was written down stays: it's settled before it can start)
+        // (what was written down stays: starting it is tried again, settled first if it isn't)
+        (Err(e), Ok(())) => Err(e),
         (Err(e), Err(why)) => Err(format!("{why} {e}")),
     }
 }
@@ -811,35 +915,71 @@ fn put_in(res: &Path, e: &crate::servers::Entry, outdated: &[String], changes: &
     machine_part(res, e, brain)
 }
 
-/// A Linux server's update on its machine: what it changes is kept there first, and put back when
-/// it doesn't work (or, if the app closes meanwhile, when it's opened again).
+/// What a Linux server's update does on its machine, apart from who does it (the tests do their own)
+struct MachineSteps<'a> {
+    /// writes down here that it's begun
+    note: &'a dyn Fn() -> Result<(), String>,
+    /// keeps there what it changes
+    keep: &'a dyn Fn() -> Result<(), String>,
+    put_in: &'a dyn Fn() -> Result<(), String>,
+    /// makes it final there
+    last: &'a dyn Fn() -> Result<(), String>,
+    /// as it was there, unless it's final
+    put_back: &'a dyn Fn() -> Result<(), String>,
+    /// writes down here that it's settled
+    settled: &'a dyn Fn() -> Result<(), String>,
+}
+
+/// All of it goes in or the machine is as it was: an Err before `settled` is written down leaves
+/// that to settle (the machine itself does it at any start before).
+fn machine_steps(s: &MachineSteps) -> Result<(), String> {
+    // (written down first: what's kept there is never left behind, to be put back later)
+    (s.note)()?;
+    match (s.keep)().and_then(|_| (s.put_in)()).and_then(|_| (s.last)()) {
+        Ok(()) => (s.settled)(),
+        Err(why) => {
+            (s.put_back)().map_err(|worse| format!("{why} {worse}"))?;
+            (s.settled)()?;
+            Err(crate::i18n::Msg::new("setupApi.updatePutBack", "The update didn't go in, so the server was put back as it was. {{reason}}").arg("reason", &why).en())
+        }
+    }
+}
+
 fn machine_part(res: &Path, e: &crate::servers::Entry, brain: bool) -> Result<(), String> {
     use crate::updateswap::{self, State};
     let Some(r) = &e.remote else { return Ok(()) };
-    machine_run(r, &crate::remote::update_keep_sh(&e.id, &e.game))?;
-    let sent = e.dir.join(".uploaded.json");
-    if sent.is_file() {
-        crate::setup::record::copy2(&sent, &updateswap::sent_record(&e.dir)).map_err(|e| e.to_string())?;
-    }
-    updateswap::set_state(&e.dir, State::Machine)?;
-    let go = || {
-        if brain {
-            let job = crate::servers::update_files(e.clone(), Some(res.to_path_buf()))?;
-            set_phase("machine", Some(&job));
-            wait_job(&job)
-        } else {
-            set_phase("uploading", None);
-            crate::servers::sync(e, false).map(|_| ())
-        }
-    };
-    if let Err(why) = go() {
-        machine_put_back(e).map_err(|worse| format!("{why} {worse}"))?;
-        updateswap::set_state(&e.dir, State::Start)?;
-        return Err(crate::i18n::Msg::new("setupApi.updatePutBack", "The update didn't go in, so the server was put back as it was. {{reason}}").arg("reason", &why).en());
-    }
-    updateswap::set_state(&e.dir, State::Start)?;
-    let _ = machine_run(r, &crate::remote::update_done_sh(&e.id));
-    Ok(())
+    machine_steps(&MachineSteps {
+        keep: &|| {
+            // (a unit that puts it back at a start: one from an earlier version doesn't)
+            if !crate::remote::service_current(r, &e.id)? {
+                crate::servers::write_service(e)?;
+            }
+            machine_run(r, &crate::remote::update_keep_sh(&e.id, &e.game))
+        },
+        note: &|| {
+            let sent = e.dir.join(".uploaded.json");
+            if sent.is_file() {
+                crate::setup::record::copy2(&sent, &updateswap::sent_record(&e.dir)).map_err(|e| e.to_string())?;
+            }
+            if brain {
+                updateswap::set_brain(&e.dir).map_err(|e| e.to_string())?;
+            }
+            updateswap::set_state(&e.dir, State::Machine)
+        },
+        put_in: &|| {
+            if brain {
+                let job = crate::servers::update_files(e.clone(), Some(res.to_path_buf()))?;
+                set_phase("machine", Some(&job));
+                wait_job(&job)
+            } else {
+                set_phase("uploading", None);
+                crate::servers::sync(e, false).map(|_| ())
+            }
+        },
+        last: &|| machine_run(r, &crate::remote::update_final_sh(&e.id)),
+        put_back: &|| machine_put_back(e),
+        settled: &|| updateswap::set_state(&e.dir, State::Start),
+    })
 }
 
 fn edited(file: &str) -> String {

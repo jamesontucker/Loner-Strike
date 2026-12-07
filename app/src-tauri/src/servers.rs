@@ -1591,7 +1591,7 @@ pub fn engine_update_pending(e: &Entry) -> bool {
     engine_pending_path(e).exists()
 }
 
-fn hold_engine_update(e: &Entry) -> Result<(), String> {
+pub(crate) fn hold_engine_update(e: &Entry) -> Result<(), String> {
     sys::write_atomic(&engine_pending_path(e), b"1\n").map_err(|err| crate::i18n::Msg::new("servers.couldntNoteUpdateServers", "Couldn't note the update in the server's folder ({{reason}}).").arg("reason", &err).en())
 }
 
@@ -2196,7 +2196,7 @@ pub(crate) fn machine_setup(job: &setup::Job, r: &crate::remote::RemoteInfo, id:
     ];
     let mut failed = String::new();
     let mut last = String::new();
-    let script = format!("{} bash -s", crate::remote::setup_env(id, g));
+    let script = format!("{} flock {} bash -s", crate::remote::setup_env(id, g), crate::remote::setup_lock(id));
     let code = crate::remote::exec_stream(r, &script, crate::remote::SETUP_SH.as_bytes(), |line| {
         if let Some(stage) = line.strip_prefix("@@STEP ") {
             if let Some((_, f, text)) = STAGES.iter().find(|(s, _, _)| *s == stage) {
@@ -3340,6 +3340,10 @@ pub fn stop(id: &str) {
     // (being stopped for its update already: it stays stopped after)
     if crate::setup_api::wish(id, false) {
         return;
+    }
+    // (an update's start that didn't work yet isn't tried again)
+    if let Some(e) = get(id).filter(|e| crate::updateswap::pending(&e.dir)) {
+        let _ = crate::updateswap::want(&e.dir, false);
     }
     stop_now(id);
 }
