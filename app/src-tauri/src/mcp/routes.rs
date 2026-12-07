@@ -630,12 +630,13 @@ use super::prompt::{self, quoted};
 /// that say what it's done to, exactly as its handler reads them (a field it doesn't read could be
 /// anything an agent likes). "a.b": inside it. None: the question's own words say it all, or the
 /// path does. The test every_question_shows_what_its_route_acts_on checks this against the
-/// handlers' own structs: a new route that asks needs a line here.
+/// handlers' own structs: a new route that asks needs a line here, and a new field a place here or
+/// in NOT_SHOWN.
 pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/safety/restore", &["id", "seq"]),
     ("/api/safety/undo", &["from", "to"]),
-    ("/api/roles/server/:id/settings", &["settings"]),
-    ("/api/admins/supporters", &["honor", "slots"]),
+    ("/api/roles/server/:id/settings", &["applications", "discord_mods_decide", "honor_supporters", "settings"]),
+    ("/api/admins/supporters", &["honor", "tag", "scoreboard", "reserve", "joinmsg", "slots"]),
     ("/api/admins/settings", &["donate", "perks", "abilities"]),
     ("/api/admins/person", &["expires", "note"]),
     ("/api/admins/remove", &[]),
@@ -662,8 +663,8 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/mods/plugins/remove", &["name", "pack"]),
     ("/api/navs/learn", &["maps", "relearn"]),
     ("/api/navs/send", &["map"]),
-    ("/api/servers", &["name", "game", "visibility", "password"]),
-    ("/api/servers/:id", &["name", "visibility", "map", "maxplayers", "port", "password", "listen_ip", "public_address", "ls_listed", "own_copies"]),
+    ("/api/servers", &["name", "game", "template", "components", "visibility", "password"]),
+    ("/api/servers/:id", &["name", "visibility", "map", "maxplayers", "port", "password", "listen_ip", "public_address", "ls_listed", "own_copies", "tick_rate", "bots_when_empty", "keep_running", "notify_joins", "notify_helpers", "auto_update"]),
     ("/api/servers/:id/:action", &["mode", "force", "restart"]),
     ("/api/servers/:id/hltv/:action", &["name"]),
     ("/api/servers/:id/chatty", &["enabled", "model"]),
@@ -671,8 +672,8 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/servers/:id/console/send", &[]),
     ("/api/servers/:id/webstatus", &["enabled", "domain", "origins", "counter", "mode", "token", "discord_live", "discord_busy", "fastdl"]),
     ("/api/servers/import", &[]),
-    ("/api/servers/remote", &["name", "game", "host", "user", "key", "ssh_port", "port"]),
-    ("/api/servers/remote/probe", &["name", "game", "host", "user", "key", "ssh_port", "port"]),
+    ("/api/servers/remote", &["name", "game", "host", "user", "key", "ssh_port", "port", "template", "components", "visibility", "password"]),
+    ("/api/servers/remote/probe", &["host", "user", "key", "ssh_port"]),
     ("/api/setup/install", &["components", "games", "hl", "repair"]),
     ("/api/setup/uninstall", &["components", "games", "hl"]),
     ("/api/setup/use-our-brain", &["hl", "game"]),
@@ -684,32 +685,32 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/sounds/pack", &["id", "action"]),
     ("/api/tools/assets/add-file", &["kind"]),
     ("/api/tools/assets/adopt", &["kind", "project", "path", "rename"]),
-    ("/api/tools/assets/import", &["kind", "name", "rename"]),
+    ("/api/tools/assets/import", &["kind", "name", "files", "pick", "rename", "sound"]),
     ("/api/tools/assets/model/remove", &["folder", "path"]),
     ("/api/tools/assets/texture/save", &["name", "size", "wad"]),
     ("/api/tools/balance/start", &["map", "mode", "minutes", "bots", "server", "runs", "skills", "weapon", "against"]),
-    ("/api/tools/callouts/:name", &[]),
-    ("/api/tools/classes/one", &["name"]),
+    ("/api/tools/callouts/:name", &["changes"]),
+    ("/api/tools/classes/one", &["name", "from", "remove"]),
     ("/api/tools/classes/save", &["classes"]),
     ("/api/tools/classes/send", &["classes", "remove"]),
     ("/api/tools/community/go-back", &["key"]),
-    ("/api/tools/community/publish/:map", &["title", "author"]),
-    ("/api/tools/community/publish-class/:name", &["title", "author"]),
-    ("/api/tools/community/publish-creature/:name", &["title", "author"]),
-    ("/api/tools/community/publish-mode/:id", &["title", "author"]),
-    ("/api/tools/community/publish-prefab/:id", &["title", "author"]),
-    ("/api/tools/community/publish-weapon/:name", &["title", "author"]),
+    ("/api/tools/community/publish/:map", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source"]),
+    ("/api/tools/community/publish-class/:name", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source"]),
+    ("/api/tools/community/publish-creature/:name", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source"]),
+    ("/api/tools/community/publish-mode/:id", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source"]),
+    ("/api/tools/community/publish-prefab/:id", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source"]),
+    ("/api/tools/community/publish-weapon/:name", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source"]),
     ("/api/tools/community/register", &["url", "file"]),
     ("/api/tools/community/remix-map", &["model", "id"]),
     ("/api/tools/community/report", &["model", "id", "reason", "note"]),
     ("/api/tools/community/reveal", &["file"]),
     ("/api/tools/community/server/:id", &["maps", "modes"]),
-    ("/api/tools/community/try", &["model", "id", "file"]),
+    ("/api/tools/community/try", &["model", "id", "file", "confirmed"]),
     ("/api/tools/community/uninstall", &["key"]),
     ("/api/tools/community/unlist", &["key", "action"]),
     ("/api/tools/community/update", &["key"]),
     ("/api/tools/compile/logs/open", &["map", "which"]),
-    ("/api/tools/compile/start", &["name", "preset", "install"]),
+    ("/api/tools/compile/start", &["name", "preset", "install", "cordon", "cordons", "cordon_options", "all_cores"]),
     ("/api/tools/creatures/send", &["types", "remove"]),
     ("/api/tools/creatures/send-modes", &["modes", "types"]),
     ("/api/tools/creatures/waves/reset", &["mode"]),
@@ -725,18 +726,18 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/tools/editor/content/reveal", &["folder", "path"]),
     ("/api/tools/editor/open-recent", &["index"]),
     ("/api/tools/editor/prefabs/delete", &["id"]),
-    ("/api/tools/editor/prefabs/save", &["name", "replace"]),
+    ("/api/tools/editor/prefabs/save", &["name", "replace", "tags", "author", "description"]),
     ("/api/tools/editor/project/action", &["action", "path", "name"]),
     ("/api/tools/editor/save", &["as"]),
     ("/api/tools/health/start", &["map", "mode", "minutes", "bots", "server", "runs", "skills", "weapon", "against"]),
     ("/api/tools/hints/:name/import", &["name"]),
     ("/api/tools/hints/:name/save", &[]),
-    ("/api/tools/overview/:name/install", &["format", "res"]),
+    ("/api/tools/overview/:name/install", &["format", "res", "style", "roofs", "cut", "orient", "outline", "marks", "background"]),
     ("/api/tools/playercfg/remove", &["game"]),
     ("/api/tools/playercfg/restore", &["game"]),
-    ("/api/tools/playercfg/save", &["game"]),
+    ("/api/tools/playercfg/save", &["game", "choice"]),
     ("/api/tools/plugins/delete", &["folder", "name"]),
-    ("/api/tools/plugins/file", &["folder", "name"]),
+    ("/api/tools/plugins/file", &["folder", "name", "create"]),
     ("/api/tools/plugins/import", &["id", "renames"]),
     ("/api/tools/plugins/rename", &["folder", "name", "to"]),
     ("/api/tools/plugins/reset", &["folder", "name"]),
@@ -745,23 +746,69 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/tools/plugins/untry", &["name", "restart"]),
     ("/api/tools/spray/design/delete", &["id"]),
     ("/api/tools/spray/design/save", &["id", "name"]),
-    ("/api/tools/spray/install", &["games"]),
+    ("/api/tools/spray/install", &["games", "lock", "choice"]),
     ("/api/tools/spray/restore", &["game"]),
     ("/api/tools/spray/use", &["name"]),
     ("/api/tools/studio/compile", &["graph.mode.id", "graph.mode.name", "debug"]),
     ("/api/tools/studio/graph/:id", &["graph.mode.id", "graph.mode.name"]),
-    ("/api/tools/studio/library/:id", &[]),
+    ("/api/tools/studio/library/:id", &["item.name"]),
     ("/api/tools/studio/mode-settings", &["mode", "values", "reset", "reset_all"]),
-    ("/api/tools/studio/playtest", &["graph.mode.id", "graph.mode.name"]),
-    ("/api/tools/studio/snippet/:id", &[]),
+    ("/api/tools/studio/playtest", &["graph.mode.id", "graph.mode.name", "breakpoints"]),
+    ("/api/tools/studio/snippet/:id", &["snippet.name"]),
     ("/api/tools/studio/source", &["graph.mode.id", "graph.mode.name", "debug"]),
     ("/api/tools/studio/switch", &["mode", "map"]),
-    ("/api/tools/studio/testrun", &["graph.mode.id", "graph.mode.name"]),
-    ("/api/tools/weapons/one", &["name"]),
+    ("/api/tools/studio/testrun", &["graph.mode.id", "graph.mode.name", "debug"]),
+    ("/api/tools/weapons/one", &["name", "from", "remove"]),
     ("/api/tools/weapons/save", &["weapons"]),
     ("/api/tools/weapons/send", &["weapons", "remove"]),
-    ("/api/voice/:action", &[]),
+    ("/api/voice/:action", &["turn_on"]),
     ("/api/voice/prefs", &["lang", "size"]),
+];
+
+/// The rest of what those routes' handlers read, and why a question doesn't show it: everything a
+/// handler reads is here or in SHOWN (the same test).
+#[cfg(test)]
+pub const NOT_SHOWN: &[(&str, &[&str], &str)] = &[
+    ("/api/admins/ban", &["id", "minutes"], "in the question's own words"),
+    ("/api/admins/kick", &["uid"], "in the question's own words, with the player's name"),
+    ("/api/admins/person", &["id", "name", "role", "was"], "in the question's own words"),
+    ("/api/admins/remove", &["id"], "in the question's own words"),
+    ("/api/cmd", &["cmd", "args"], "in the question's own words"),
+    ("/api/lists", &["list", "members", "from"], "in the question's own words, the servers by name"),
+    ("/api/servers/:id/console/send", &["command"], "in the question's own words"),
+    ("/api/servers/import", &["dir"], "in the question's own words"),
+    ("/api/mapcopy", &["servers"], "named by what people call them (servers_in)"),
+    ("/api/tools/classes/send", &["servers"], "named by what people call them (servers_in)"),
+    ("/api/tools/creatures/send", &["servers"], "named by what people call them (servers_in)"),
+    ("/api/tools/creatures/send-modes", &["servers"], "named by what people call them (servers_in)"),
+    ("/api/tools/weapons/send", &["servers"], "named by what people call them (servers_in)"),
+    ("/api/servers/:id", &["extra_args"], "refused: never from an agent"),
+    ("/api/servers/remote", &["host_key"], "refused: the person confirms the fingerprint in the app"),
+    ("/api/servers/remote/probe", &["name", "game", "port", "template", "components", "visibility", "host_key", "password"], "only connecting: it takes no notice of these"),
+    ("/api/voice/prefs", &["app_lang"], "refused: never from an agent"),
+    ("/api/tools/community/try", &["risks", "withWeapons"], "in the question's own words"),
+    ("/api/tools/community/server/:id", &["stale"], "takes no notice of it"),
+    ("/api/tools/demos/delete", &["to"], "only renaming reads it"),
+    ("/api/tools/demos/play", &["to"], "only renaming reads it"),
+    ("/api/tools/demos/reveal", &["to"], "only renaming reads it"),
+    ("/api/tools/playercfg/remove", &["choice"], "only saving reads it"),
+    ("/api/tools/playercfg/restore", &["choice"], "only saving reads it"),
+    ("/api/tools/assets/import", &["data"], "the file's bytes"),
+    ("/api/tools/hints/:name/import", &["data"], "the file's bytes"),
+    ("/api/tools/hints/:name/save", &["hints"], "the hints themselves (the path says the map)"),
+    ("/api/tools/callouts/:name", &["stamp"], "which version of the nav was open"),
+    ("/api/tools/community/publish/:map", &["screenshots"], "pictures"),
+    ("/api/tools/community/publish-class/:name", &["screenshots", "preview"], "pictures"),
+    ("/api/tools/community/publish-creature/:name", &["screenshots", "preview"], "pictures"),
+    ("/api/tools/community/publish-mode/:id", &["screenshots"], "pictures"),
+    ("/api/tools/community/publish-prefab/:id", &["screenshots"], "pictures"),
+    ("/api/tools/community/publish-weapon/:name", &["screenshots", "preview"], "pictures"),
+    ("/api/tools/editor/prefabs/save", &["brushes", "entities", "thumb"], "what's in the prefab, and its picture"),
+    ("/api/tools/weapons/one", &["weapon"], "the weapon's settings (it asks only to remove one)"),
+    ("/api/tools/classes/one", &["class"], "the class's settings (it asks only to remove one)"),
+    ("/api/tools/plugins/file", &["text", "encoding"], "the source itself"),
+    ("/api/tools/spray/use", &["png"], "a picture"),
+    ("/api/tools/spray/design/save", &["doc", "thumb"], "the drawing itself"),
 ];
 
 /// What a request is for, from those fields: " (key "mod-5", restart true)", "" for none.
@@ -1056,13 +1103,21 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     if route == "/api/tools/credits/permission" || route == "/api/tools/credits/manual" {
         return user_only("Saying a creator gave permission (or who made a file) is a statement only the person can make.");
     }
-    if route == "/api/servers/:id" || route == "/api/servers" {
+    // which machine it really is: the person compares its fingerprint in the app (app_call fills in
+    // the one they confirmed before, and only then: servers::confirmed_key)
+    if route == "/api/servers/remote" && given("host_key") {
+        return user_only("Confirming a machine's fingerprint is off limits to agents (leave host_key out: a machine the person already confirmed is used as it is).");
+    }
+    if ["/api/servers/:id", "/api/servers", "/api/servers/remote"].contains(&route) {
         // start options can run anything on the machine (the phone can't set them either)
         if given("extra_args") {
             return user_only("A server's extra start options are off limits to agents.");
         }
         // every sensitive field of the request is named in the one question
         let mut asks = vec![];
+        if route == "/api/servers/remote" {
+            asks.push("add a server on another machine (SSH)");
+        }
         if given("password") && route == "/api/servers/:id" {
             asks.push("change the server's join password");
         }
@@ -1109,7 +1164,6 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
         ("/api/smartchat/download", "download a chat model (large)"),
         ("/api/browser/connect", "start the game and join a server on the internet"),
         ("/api/browser/favorite", "change your server favorites"),
-        ("/api/servers/remote", "add a server on another machine (SSH)"),
         ("/api/servers/remote/probe", "connect to another machine over SSH"),
         ("/api/navs/send", "send a nav to your servers"),
         ("/api/backup/restore", "put a backup back over your current settings"),

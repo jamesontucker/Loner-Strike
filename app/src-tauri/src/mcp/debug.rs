@@ -642,9 +642,28 @@ async fn app_call(ctx: &Ctx, a: &Value) -> Done {
         None | Some("") | Some("game") | Some("local") => None,
         Some(_) => Some(own_server(ctx, &json!({"server": a["target"]})).await?),
     };
+    // a server on another machine: only one whose fingerprint the person has confirmed in the app
+    let mut confirmed = None;
+    if method == "POST" && path == "/api/servers/remote" {
+        let host = s(&body, "host").unwrap_or("").to_string();
+        let port = match &body["ssh_port"] {
+            Value::Null => Some(22),
+            v => v.as_u64().and_then(|p| u16::try_from(p).ok()),
+        };
+        confirmed = match port {
+            Some(port) => tokio::task::spawn_blocking(move || crate::servers::confirmed_key(&crate::servers::load(), &host, port)).await.ok().flatten(),
+            None => None,
+        };
+        if confirmed.is_none() {
+            return Err(Fail::Refused("The person hasn't confirmed that machine's fingerprint yet. Ask them to add the first server on it in Loner-Strike (Servers), where they compare it; after that you can add more there.".into()));
+        }
+    }
     if let Policy::Ask(what) = &policy {
         let about = about(ctx, path, target.as_deref(), &body).await;
         ask(ctx, format!("An AI agent wants to {what} ({about}{method} {path}). Allow it?")).await?;
+    }
+    if let Some(key) = confirmed {
+        body["host_key"] = json!(key);
     }
     let mut full = path.to_string();
     if let Some(q) = query {

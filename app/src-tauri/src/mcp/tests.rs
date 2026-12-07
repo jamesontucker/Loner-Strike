@@ -1814,38 +1814,34 @@ impl Handlers {
         Some(out)
     }
 
-    /// What a route's POST reads of its body: None when it takes none; else its fields, and the
-    /// text to look in for one when the handler reads its JSON by hand.
+    /// What a route's POST reads of its body: None when it takes none; else its fields, and the text
+    /// of any handler that reads its JSON by hand ("" when none does).
     fn body_of(&self, path: &str) -> Option<(Vec<String>, String)> {
         let json = regex::Regex::new(r"Json<(?:\w+::)*(\w+)>").unwrap();
+        // (bytes, read into a struct of its own inside)
+        let inside = regex::Regex::new(r"let (?:mut )?\w+: (?:\w+::)*(\w+) = serde_json::from_slice").unwrap();
         let (mut takes, mut fields, mut by_hand) = (false, vec![], String::new());
         for (n, h) in self.of(path) {
             // (module::handler: in that module's file; else in the route's own)
             let (module, h) = h.rsplit_once("::").map(|(m, h)| (m.rsplit("::").next(), h)).unwrap_or((None, h.as_str()));
             let mut places = (0..self.files.len()).filter(|k| module.map_or(*k == n, |m| self.files[*k].0 == m));
             let found = places.find_map(|k| self.files[k].1.find(&format!("fn {h}(")).map(|at| (k, at)));
-            // (made by a macro: anything in its file)
             let Some((n, at)) = found else {
+                // (made by a macro)
                 takes = true;
                 by_hand.push_str(&self.files[n].1);
                 continue;
             };
             let t = &self.files[n].1[at..];
-            let sig = &t[..t.find("{\n").unwrap_or(t.len())];
-            let args = sig.split("->").next().unwrap_or("");
-            match json.captures(args).map(|c| c[1].to_string()) {
-                Some(ty) if ty != "Value" => {
-                    takes = true;
-                    fields.extend(self.fields(n, &ty).unwrap_or_else(|| panic!("{path}: {h} takes {ty}, which isn't found")));
-                }
-                Some(_) => {
-                    takes = true;
-                    by_hand.push_str(&t[..t.find("\n}\n").unwrap_or(t.len())]);
-                }
-                None if args.contains("Bytes") => {
-                    takes = true;
-                    by_hand.push_str(&self.files[n].1);
-                }
+            let whole = &t[..t.find("\n}\n").unwrap_or(t.len())];
+            let args = t[..t.find("{\n").unwrap_or(t.len())].split("->").next().unwrap_or("");
+            let ty = json.captures(args).map(|c| c[1].to_string()).filter(|ty| ty != "Value");
+            let ty = ty.or_else(|| inside.captures(whole).filter(|_| args.contains("Bytes")).map(|c| c[1].to_string()));
+            takes |= args.contains("Json<") || args.contains("Bytes");
+            match ty.and_then(|ty| self.fields(n, &ty)) {
+                Some(f) => fields.extend(f),
+                // (an enum, or a type that isn't found, counts as by hand)
+                None if args.contains("Json<") || args.contains("Bytes") => by_hand.push_str(whole),
                 None => {}
             }
         }
@@ -1853,13 +1849,40 @@ impl Handlers {
     }
 }
 
-/// Every route that asks and takes a body says in routes::SHOWN what its question shows of it, and
-/// shows only what the handler reads: checked against the handlers' own source, so a new route, a
-/// renamed field or a field that's only an agent's decoy fails here.
+/// What the handlers that read their JSON by hand (or are made by a macro) take, gone through one
+/// by one: their source has no struct to check against.
+const BY_HAND: &[(&str, &[&str])] = &[
+    ("/api/admins/supporters", &["honor", "tag", "scoreboard", "reserve", "joinmsg", "slots"]),
+    ("/api/cmd", &["cmd", "args"]),
+    ("/api/gb/install", &["mod", "file", "section"]),
+    ("/api/gb/uninstall", &["mod", "section"]),
+    ("/api/roles/server/:id/settings", &["applications", "discord_mods_decide", "honor_supporters", "settings"]),
+    ("/api/servers/:id/:action", &["mode", "force", "restart"]),
+    ("/api/setup/install", &["hl", "games", "components", "repair"]),
+    ("/api/setup/uninstall", &["hl", "games", "components"]),
+    ("/api/setup/use-our-brain", &["hl", "game"]),
+    ("/api/tools/playercfg/remove", &["game", "choice"]),
+    ("/api/tools/playercfg/restore", &["game", "choice"]),
+    ("/api/tools/playercfg/save", &["game", "choice"]),
+    ("/api/tools/studio/graph/:id", &["graph"]),
+    ("/api/tools/studio/library/:id", &["item"]),
+    ("/api/tools/studio/snippet/:id", &["snippet"]),
+];
+
+/// Every route that asks and takes a body says in routes::SHOWN what its question shows of it: only
+/// what the handler reads, and all of it but what routes::NOT_SHOWN gives a reason for. Checked
+/// against the handlers' own source, so a new route, a new or renamed field, or a field that's only
+/// an agent's decoy fails here.
 #[test]
 fn every_question_shows_what_its_route_acts_on() {
     let src = Handlers::read();
-    let (mut no_entry, mut not_read, mut seen) = (vec![], vec![], 0);
+    let (mut no_entry, mut not_read, mut left_out, mut seen) = (vec![], vec![], vec![], 0);
+    for (p, fields, why) in routes::NOT_SHOWN {
+        assert!(!why.is_empty() && !fields.is_empty() && routes::SHOWN.iter().any(|(x, _)| x == p), "{p}: a reason, and a line in SHOWN");
+        assert_eq!(routes::NOT_SHOWN.iter().filter(|(x, _, _)| x == p).count(), 1, "{p} twice");
+    }
+    // (a field read by hand: b["x"], b.get("x"), flag("x"))
+    let by_name = regex::Regex::new(r#"\b(?:req|body|b|r)(?:\[|\.get\()"(\w+)"|\bflag\("(\w+)"\)"#).unwrap();
     for (p, _) in routes::SHOWN {
         assert!(routes::ROUTES.contains(&("POST", p)), "{p} isn't a POST route");
         assert_eq!(routes::SHOWN.iter().filter(|(x, _)| x == p).count(), 1, "{p} twice");
@@ -1880,16 +1903,30 @@ fn every_question_shows_what_its_route_acts_on() {
         if asks && entry.is_none() {
             no_entry.push(*p);
         }
-        for f in entry.into_iter().flatten() {
-            let top = f.split('.').next().unwrap();
-            let hand = !by_hand.is_empty() && (by_hand.contains(&format!("\"{top}\"")) || by_hand.contains(&format!("{top}: ")));
-            if !fields.iter().any(|x| x == top) && !hand {
-                not_read.push(format!("{p}: {top}"));
+        let Some(entry) = entry else { continue };
+        let hand = BY_HAND.iter().find(|(x, _)| x == p).map(|(_, f)| *f);
+        if !by_hand.is_empty() {
+            let Some(hand) = hand else {
+                left_out.push(format!("{p}: reads its JSON by hand, so what it reads goes in BY_HAND"));
+                continue;
+            };
+            let macro_made = by_hand.contains("macro_rules!");
+            for c in by_name.captures_iter(&by_hand).filter(|_| !macro_made) {
+                let f = c.get(1).or_else(|| c.get(2)).unwrap().as_str();
+                if !hand.contains(&f) {
+                    left_out.push(format!("{p}: {f} (add it to BY_HAND)"));
+                }
             }
         }
+        let reads: Vec<&str> = fields.iter().map(String::as_str).chain(hand.into_iter().flatten().copied()).collect();
+        let shown: Vec<&str> = entry.iter().map(|f| f.split('.').next().unwrap()).collect();
+        let not: Vec<&str> = routes::NOT_SHOWN.iter().filter(|(x, _, _)| x == p).flat_map(|(_, f, _)| f.iter().copied()).collect();
+        not_read.extend(shown.iter().chain(&not).filter(|f| !reads.contains(f)).map(|f| format!("{p}: {f}")));
+        left_out.extend(reads.iter().filter(|f| shown.contains(f) == not.contains(f)).map(|f| format!("{p}: {f}")));
     }
+    assert!(left_out.is_empty(), "fields a handler reads that are in neither routes::SHOWN nor routes::NOT_SHOWN, or in both:\n{}", left_out.join("\n"));
     assert!(no_entry.is_empty(), "routes that ask with no line in routes::SHOWN:\n{}", no_entry.join("\n"));
-    assert!(not_read.is_empty(), "routes::SHOWN fields no handler reads:\n{}", not_read.join("\n"));
+    assert!(not_read.is_empty(), "routes::SHOWN or NOT_SHOWN fields no handler reads:\n{}", not_read.join("\n"));
     // the check itself sees the handlers (a change in how they're written would blind it)
     assert!(seen > 120, "only {seen} handlers found");
     let of = |p: &str| src.body_of(p).unwrap().0;
@@ -1899,6 +1936,42 @@ fn every_question_shows_what_its_route_acts_on() {
     assert!(of("/api/tools/community/publish-weapon/:name").contains(&"title".to_string()), "flattened");
     assert!(of("/api/tools/community/try").contains(&"withWeapons".to_string()));
     assert!(src.body_of("/api/tools/editor/new").is_none(), "takes no body");
+    assert_eq!(of("/api/voice/:action"), ["turn_on"], "read from bytes");
+}
+
+/// A server on another machine: everything it would do is in the question, going public in the same
+/// words as any server; and which machine it is stays the person's to confirm.
+#[tokio::test]
+async fn a_server_on_another_machine_is_asked_about_in_full() {
+    const P: &str = "/api/servers/remote";
+    let q = |b: Value| match routes::policy("POST", P, &b) {
+        routes::Policy::Ask(q) => q,
+        other => panic!("{b} -> {other:?}"),
+    };
+    let full = q(json!({"name": "Friday", "game": "cstrike", "host": "203.0.113.5", "user": "cs", "key": "/k", "ssh_port": 2222, "port": 27016, "template": "local", "components": ["addon-x"], "visibility": "listed", "password": "hunter2"}));
+    for w in ["add a server on another machine", "make the server public", "\"Friday\"", "\"203.0.113.5\"", "ssh_port 2222", "port 27016", "\"local\"", "\"addon-x\"", "\"listed\"", "password (hidden)"] {
+        assert!(full.contains(w), "{w}: {full}");
+    }
+    assert!(!full.contains("hunter2"));
+    for b in [json!({}), json!({"visibility": "unlisted"}), json!({"visibility": "lan"}), json!({"visibility": null, "host_key": null})] {
+        let said = q(b);
+        assert!(said.contains("another machine") && !said.contains("public"), "{said}");
+    }
+    for v in [json!("LISTED"), json!(1), json!(["lan"])] {
+        assert!(q(json!({"visibility": v})).contains("make the server public"));
+    }
+    // the fingerprint: never an agent's, whatever it looks like
+    for k in [json!("SHA256:abc"), json!(""), json!(5), json!(["SHA256:abc"]), json!(false)] {
+        assert!(matches!(routes::policy("POST", P, &json!({"host": "203.0.113.5", "host_key": k})), routes::Policy::UserOnly(_)));
+    }
+    // a machine the person hasn't confirmed: refused before asking
+    let on = t(true, true, false, 0);
+    for b in [json!({"host": "unconfirmed.example.invalid", "host_key": "SHA256:abc"}), json!({"host": "unconfirmed.example.invalid"}), json!({"host": ""}), json!({}), json!({"host": "unconfirmed.example.invalid", "ssh_port": "22"}), json!({"host": "unconfirmed.example.invalid", "ssh_port": 99999})] {
+        let r = call_tool(&on, "app_call", json!({"method": "POST", "path": P, "body": b})).await;
+        assert_eq!(r["isError"], true, "{b}");
+        assert!(text(&r).contains("fingerprint"), "{}", text(&r));
+    }
+    assert!(on.asked.lock().unwrap().is_empty() && !on.calls.lock().unwrap().iter().any(|c| c.starts_with("POST")));
 }
 
 /// What a question shows: each kind of value, what's hidden, and never a field that isn't read.

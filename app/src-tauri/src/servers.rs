@@ -1487,6 +1487,17 @@ fn clean_host(h: &str) -> String {
     h.trim().trim_matches(|c: char| c.is_whitespace() || ",;/".contains(c)).trim_end_matches('.').to_string()
 }
 
+/// The fingerprint of a machine the player has confirmed already: one a server of theirs is on
+/// (the same address and SSH port). Connecting checks it, so it's only ever good for that machine.
+pub fn confirmed_key(all: &[Entry], host: &str, ssh_port: u16) -> Option<String> {
+    let host = clean_host(host);
+    let here = |r: &crate::remote::RemoteInfo| !host.is_empty() && r.ssh_port == ssh_port && clean_host(&r.host).eq_ignore_ascii_case(&host);
+    let mut keys: Vec<String> = all.iter().filter_map(|e| e.remote.as_ref()).filter(|r| here(r)).filter_map(|r| r.host_key.clone()).filter(|k| k.starts_with("SHA256:")).collect();
+    keys.dedup();
+    // (two that don't agree: the person looks)
+    if keys.len() == 1 { keys.pop() } else { None }
+}
+
 /// The machine a NewRemote describes (checked; no identity yet).
 fn remote_of(req: &NewRemote) -> Result<crate::remote::RemoteInfo, String> {
     let host = clean_host(&req.host);
@@ -5241,6 +5252,22 @@ mod tests {
         assert_eq!(start_mode_for("br\n", &modes), "br");
         assert_eq!(start_mode_for("zombie", &modes), "classic", "a mode the copy doesn't have");
         assert_eq!(start_mode_for("", &modes), "classic", "no answer");
+    }
+
+    #[test]
+    fn only_a_confirmed_machines_fingerprint_is_used_again() {
+        let on = |host: &str, port: u16, key: Option<&str>| -> Entry {
+            serde_json::from_value(json!({"id": "a", "name": "a", "game": "cstrike", "port": 27015, "dir": "/tmp/x", "kind": "crossover", "ready": true,
+                "remote": {"host": host, "user": "cs", "key": "/k", "ssh_port": port, "host_key": key}})).unwrap()
+        };
+        let here: Entry = serde_json::from_value(json!({"id": "l", "name": "l", "game": "cstrike", "port": 27015, "dir": "/tmp/x", "kind": "crossover", "ready": true})).unwrap();
+        let all = [here, on("play.example.com", 22, Some("SHA256:one")), on("play.example.com", 22, Some("SHA256:one")), on("none.example.com", 22, None), on("odd.example.com", 22, Some("MD5:x")), on("two.example.com", 22, Some("SHA256:a")), on("two.example.com", 22, Some("SHA256:b"))];
+        assert_eq!(confirmed_key(&all, "play.example.com", 22).as_deref(), Some("SHA256:one"));
+        assert_eq!(confirmed_key(&all, " PLAY.example.com., ", 22).as_deref(), Some("SHA256:one"), "as it's typed");
+        for (host, port) in [("play.example.com", 2222), ("other.example.com", 22), ("example.com", 22), ("none.example.com", 22), ("odd.example.com", 22), ("two.example.com", 22), ("", 22), (" ", 22)] {
+            assert_eq!(confirmed_key(&all, host, port), None, "{host}:{port}");
+        }
+        assert_eq!(confirmed_key(&[], "play.example.com", 22), None);
     }
 
     #[test]
