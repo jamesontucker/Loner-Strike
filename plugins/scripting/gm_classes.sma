@@ -2127,6 +2127,16 @@ stock bot_choose(id)
 	return best;
 }
 
+/* a mode where the teams don't just fight (Jailbreak: only a rebel and the guards) */
+stock bool:at_war(id, p)
+{
+	if (callfunc_begin("api_fights", "gm_jail.amxx") != 1)
+		return true;
+	callfunc_push_int(id);
+	callfunc_push_int(p);
+	return callfunc_end() != 0;
+}
+
 /* the nearest enemy the bot can see in front of it (0 none), and its distance */
 stock bot_enemy(id, &Float:dist)
 {
@@ -2147,7 +2157,7 @@ stock bot_enemy(id, &Float:dist)
 			continue;
 		for (new k = 0; k < 3; k++)
 			d[k] = (e[k] - o[k]) / floatmax(l, 1.0);
-		if (d[0] * fwd[0] + d[1] * fwd[1] + d[2] * fwd[2] < 0.5 || !lsab_sees(id, p))
+		if (d[0] * fwd[0] + d[1] * fwd[1] + d[2] * fwd[2] < 0.5 || !lsab_sees(id, p) || !at_war(id, p))
 			continue;
 		best = p;
 		dist = l;

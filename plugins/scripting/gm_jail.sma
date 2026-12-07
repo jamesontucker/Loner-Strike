@@ -1788,6 +1788,17 @@ cells_opened(how, by)
 	g_NextOrderAt = get_gametime() + random_float(1.0, 3.0)
 }
 
+// Are these two fighting? A guard and a prisoner only once the prisoner rebels, or in their last
+// request's duel (gm_classes: when a bot may use its class's abilities on someone)
+public api_fights(a, b)
+{
+	if (!(1 <= a <= 32) || !(1 <= b <= 32))
+		return 0
+	if (g_DuelOn && ((a == g_Duel[0] && b == g_Duel[1]) || (a == g_Duel[1] && b == g_Duel[0])))
+		return 1
+	return g_Rebel[a] || g_Rebel[b]
+}
+
 public task_doors()
 {
 	for (new i = 0; i < g_CellDoorN; i++)
