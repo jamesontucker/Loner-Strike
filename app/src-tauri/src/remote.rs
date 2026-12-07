@@ -1026,7 +1026,10 @@ pub fn service_sh(id: &str, game: &str, args: &[String], list: &str) -> String {
 fn service_sh_for(id: &str, game: &str, args: &[String], list: &str, own_copies: bool) -> String {
     let (reunion_line, reunion_check) = if own_copies {
         (
-            format!("ExecStartPre=/usr/local/bin/lsreunion $SRV {game}\n"),
+            // the condition: not met, systemd leaves the server stopped, with no restart every few
+            // seconds (Restart=always doesn't count it as a failure). A systemd before 243 skips
+            // that line, so the check is before the start too.
+            format!("ExecCondition=/usr/local/bin/lsreunion $SRV {game} 3\nExecStartPre=/usr/local/bin/lsreunion $SRV {game}\n"),
             format!("sudo tee /usr/local/bin/lsreunion >/dev/null <<'LSREUNION'\n{}LSREUNION\nsudo chmod 755 /usr/local/bin/lsreunion\n", crate::reunion::check_py()),
         )
     } else {
@@ -1102,7 +1105,10 @@ units() {{ for f in /etc/systemd/system/lonerstrike-*.service; do grep -q '^Exec
 case "$cmd" in
   list) units ;;
   status) systemctl is-active "lonerstrike-$id" ;;
-  start|stop|restart) sudo systemctl "$cmd" "lonerstrike-$id" ;;
+  stop) sudo systemctl stop "lonerstrike-$id" ;;
+  start|restart) sudo systemctl "$cmd" "lonerstrike-$id" || exit
+    # (a start its check refused isn't an error to systemctl: say why)
+    [ "$(systemctl show -p Result --value "lonerstrike-$id")" != exec-condition ] || {{ sudo journalctl -u "lonerstrike-$id" -n 5 --no-pager -o cat; exit 1; }} ;;
   logs) tail -n "${{3:-100}}" "$HOME/loner-strike/servers/$id/"*/qconsole.log ;;
   *) echo "usage: lsctl list | status | start | stop | restart | logs [server] [lines]" ;;
 esac
@@ -1416,9 +1422,20 @@ pub fn unit_state(r: &RemoteInfo, u: &str) -> Result<(bool, u64), String> {
     Ok((on, secs))
 }
 
+/// The command for `systemctl`: a start the unit's own check refused (ExecCondition) is no error
+/// to systemctl, so it's made one, with what the check said.
+fn systemctl_sh(id: &str, action: &str) -> String {
+    let u = unit(id);
+    let run = format!("sudo systemctl {action} {u}");
+    if !matches!(action, "start" | "restart") {
+        return run;
+    }
+    format!("{run} && {{ [ \"$(systemctl show -p Result --value {u})\" != exec-condition ] || {{ sudo journalctl -u {u} -n 5 --no-pager -o cat | grep '^Not started'; false; }}; }}")
+}
+
 pub fn systemctl(r: &RemoteInfo, id: &str, action: &str) -> Result<(), String> {
     // on the quick connection: Start and Stop don't wait for an upload to finish
-    let (code, out) = exec_quick_for(r, &format!("sudo systemctl {action} {}", unit(id)), 90)?;
+    let (code, out) = exec_quick_for(r, &systemctl_sh(id, action), 90)?;
     if code != 0 {
         let m = match action {
             "start" => crate::i18n::Msg::new("remote.serverDidntStart", "The server didn't start ({{details}})."),
@@ -1864,6 +1881,11 @@ mod tests {
         let unit = &on[on.find("Description=Loner-Strike server x\n").unwrap()..];
         let (check, start) = (unit.find("ExecStartPre=/usr/local/bin/lsreunion $SRV cstrike\n").unwrap(), unit.find("ExecStart=$SRV").unwrap());
         assert!(check < start);
+        // refused: left stopped, not started again every 5 seconds
+        assert!(unit.contains("ExecCondition=/usr/local/bin/lsreunion $SRV cstrike 3\n") && unit.contains("\nRestart=always\n"));
+        let start = systemctl_sh("x", "start");
+        assert!(start.starts_with("sudo systemctl start lonerstrike-x && ") && start.contains("exec-condition"), "{start}");
+        assert_eq!(systemctl_sh("x", "stop"), "sudo systemctl stop lonerstrike-x");
         assert!(on.contains("<<'LSREUNION'\n#!/usr/bin/env python3\n") && on.contains("\nLSREUNION\nsudo chmod 755 /usr/local/bin/lsreunion\n") && !on.contains("@KINDS@"));
         let off = service_sh_for("x", "cstrike", &args, "", false);
         assert!(!off.contains("lsreunion"));

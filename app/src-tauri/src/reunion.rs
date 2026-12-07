@@ -271,8 +271,9 @@ pub fn check_py() -> String {
 
 const CHECK_PY: &str = r##"#!/usr/bin/env python3
 # lsreunion <server folder> <game>: whether Reunion's settings are safe with "Allow players with
-# their own copy of the game" (Loner-Strike's reunion.rs has the rules). Ends with 1 when not.
-import os, sys
+# their own copy of the game" (Loner-Strike's reunion.rs has the rules). Ends with 1 when not. A
+# number after them: how many times to look, 3 seconds apart.
+import os, sys, time
 KINDS = "@KINDS@".split()
 
 def read(path):
@@ -303,25 +304,34 @@ def problems(text):
 
 srv = sys.argv[1]
 game = os.path.join(srv, sys.argv[2])
-dirs = []
-for l in (read(os.path.join(game, "addons/metamod/plugins.ini")) or "").split("\n"):
-    l = l.strip()
-    if "reunion_mm" in l.lower() and not l.startswith((";", "#", "//")):
-        word = next(w for w in l.split() if "reunion_mm" in w.lower())
-        dirs.append(os.path.dirname(word.replace("\\", "/")))
-if not dirs:
-    sys.exit(0)  # Reunion isn't loaded
-files = [os.path.join(game, d, "reunion.cfg") for d in dirs]
-main = os.path.join(game, "reunion.cfg")
-files.append(main if os.path.lexists(main) else os.path.join(srv, "reunion.cfg"))
-unsafe = False
-for path in files:
-    text = read(path)
-    bad = problems(text) if text is not None else []
-    if bad:
-        unsafe = True
-        print("Not started: %s isn't safe with players' own copies of the game (%s). Open the server in Loner-Strike." % (path, ", ".join(bad)))
-sys.exit(1 if unsafe else 0)
+
+def unsafe():
+    dirs = []
+    for l in (read(os.path.join(game, "addons/metamod/plugins.ini")) or "").split("\n"):
+        l = l.strip()
+        if "reunion_mm" in l.lower() and not l.startswith((";", "#", "//")):
+            word = next(w for w in l.split() if "reunion_mm" in w.lower())
+            dirs.append(os.path.dirname(word.replace("\\", "/")))
+    if not dirs:
+        return []  # Reunion isn't loaded
+    files = [os.path.join(game, d, "reunion.cfg") for d in dirs]
+    main = os.path.join(game, "reunion.cfg")
+    files.append(main if os.path.lexists(main) else os.path.join(srv, "reunion.cfg"))
+    texts = [(path, read(path)) for path in files]
+    return [(path, bad) for path, bad in ((p, problems(t)) for p, t in texts if t is not None) if bad]
+
+# (a file being written just now: a few looks, when asked for)
+tries = int(sys.argv[3]) if len(sys.argv) > 3 else 1
+bad = unsafe()
+while bad and tries > 1:
+    tries -= 1
+    time.sleep(3)
+    bad = unsafe()
+for path, what in bad:
+    print("Not started: %s isn't safe with players' own copies of the game (%s). Open the server in Loner-Strike." % (path, ", ".join(what)))
+if bad and len(sys.argv) > 3:
+    print("It isn't tried again by itself: start it once that's fixed.")
+sys.exit(1 if bad else 0)
 "##;
 
 /// For a Linux server's setup script (remote.rs): TEMPLATE in base64, put in place with a salt
