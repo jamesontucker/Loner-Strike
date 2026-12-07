@@ -3210,6 +3210,9 @@ gate_rule(bool:callout, bool:asked, bool:place, bool:own, bool:team, bool:teams,
 
 chat_gate(const section[], const text[], bool:own, bool:team)
 {
+	// (Game Mode Studio's Bot Say: the mode's author picked all or team chat)
+	if (equal(section, "mode_say"))
+		return team ? GATE_TEAM : GATE_ALL
 	return gate_rule(equal(section, "callout", 7) || equal(section, "ghost"), bool:equal(section, "r_where"),
 		tells_place(text) || tells_spot(text), own, team, !teams_off(), callouts_ok())
 }
@@ -19108,6 +19111,9 @@ public cmd_selftest()
 			ok ? pass++ : fail++
 			server_print("[selftest] %s gate %d -> %d (want %d)", ok ? "PASS" : "FAIL", i, got, GR[i][7])
 		}
+		new bool:says = chat_gate("mode_say", "1 t at b", true, false) == GATE_ALL && chat_gate("mode_say", "hes long", true, true) == GATE_TEAM
+		says ? pass++ : fail++
+		server_print("[selftest] %s a mode's Bot Say goes where its author said", says ? "PASS" : "FAIL")
 		new bool:ok = watch_verdict(1500.0, 2.0, 3.0, false) == FT_GOING && watch_verdict(1500.0, 9.0, 9.0, false) == FT_STUCK && watch_verdict(1500.0, 1.0, 26.0, false) == FT_STUCK
 			&& watch_verdict(300.0, 20.0, 30.0, false) == FT_THERE && watch_verdict(500.0, 1.0, 1.0, true) == FT_THERE && watch_verdict(1500.0, 0.0, 0.0, true) == FT_STUCK
 		ok ? pass++ : fail++

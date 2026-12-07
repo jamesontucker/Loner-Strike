@@ -168,6 +168,9 @@ function goBack(up: string | null, ask: ReturnType<typeof useConfirm>) {
 
 const isField = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName) || !!t.closest(".monaco-editor"));
 
+/** Back's question about unsaved edits is up */
+let asking = false;
+
 /** Mounted once by Tools: the history steps, Back/Forward keys and buttons, the focus key. */
 export function useToolsShell(startFrom: (address: string | null) => void) {
   const ask = useConfirm();
@@ -186,7 +189,8 @@ export function useToolsShell(startFrom: (address: string | null) => void) {
   // every address is a step in the history
   useEffect(() => {
     const write = () => {
-      if (useNav.getState().section !== "tools") return;
+      // (Back asked about unsaved edits: whether it's a step isn't known yet)
+      if (useNav.getState().section !== "tools" || asking) return;
       const addr = here();
       const h = toolsEntry();
       // (a page loading says less than where it's going for a moment: not a step)
@@ -229,7 +233,6 @@ export function useToolsShell(startFrom: (address: string | null) => void) {
 
   // Back and Forward inside Tools
   useEffect(() => {
-    let asking = false;
     const onPop = async (e: PopStateEvent) => {
       if (asking) return;
       const to = e.state as ToolsEntry | null;
