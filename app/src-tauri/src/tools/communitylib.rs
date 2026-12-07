@@ -489,7 +489,7 @@ pub fn install_mode(st: &Shared, src: &Path, mut it: Installed) -> Result<Value,
     }
     // (the short id it has here, when its maker renamed it since)
     g.mode.id = super::studio::install_id(&game.dir, &g);
-    super::studio::check_mode(&game.dir.join("addons/amxmodx/configs"), &g, &super::studio::gen::plugin_name(&g.mode.id))?;
+    super::studio::check_shared_mode(&game.dir.join("addons/amxmodx/configs"), &g, &super::studio::gen::plugin_name(&g.mode.id))?;
     // its creatures (creatures/creatures.ini) go in first, so the build finds its types
     let pack = super::creaturepack::find_pack(src).map(|(_, t)| t);
     let entry = super::community::index_cached().items.iter().find(|i| i.model == it.model && i.gb == it.gb).cloned();
@@ -695,7 +695,7 @@ fn mode_to_server(st: &Shared, it: &Installed, server_game: &Path) -> Result<(),
     if !am.join("configs/gamemodes/modes.ini").is_file() {
         return Err(crate::i18n::Msg::new("tools.communitylib.thisServerHasNoGame", "This server has no Game Mode Menu yet. Set it up (Mods) first.").en().into());
     }
-    super::studio::check_mode(&am.join("configs"), &g, &plugin)?;
+    super::studio::check_shared_mode(&am.join("configs"), &g, &plugin)?;
     let dest = am.join("plugins").join(format!("{plugin}.amxx"));
     crate::safety::before(TOOL, "put a community mode on a server", &dest);
     std::fs::copy(local.dir.join("addons/amxmodx/plugins").join(format!("{plugin}.amxx")), &dest).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntCopyToTheServer", "Couldn't copy {{name}} to the server ({{reason}}).").arg("name", &it.name).arg("reason", &e).en())?;

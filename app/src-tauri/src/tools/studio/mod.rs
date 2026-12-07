@@ -451,6 +451,17 @@ pub fn check_mode(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> {
     Ok(())
 }
 
+/// `check_mode` for a mode from a package: the one installed under its id has to be the same mode.
+/// A graph without a permanent id isn't the same as one that has one. (Your own graphs from before
+/// those ids still build over themselves: check_mode.)
+pub fn check_shared_mode(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> {
+    check_mode(cfg, g, plugin)?;
+    match installed_uid(&cfg.join("gamemodes"), &g.mode.id) {
+        Some(u) if u != g.mode.uid => Err(crate::i18n::Msg::new("tools.studio.gameHasOtherMode", "The game already has another Game Mode Studio mode called “{{id}}”. Remove that one first.").arg("id", &g.mode.id).en()),
+        _ => Ok(()),
+    }
+}
+
 /// Why a graph's plugin can't go in (a mode, or a weapon's logic), before anything is written.
 fn check_any(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> {
     if g.mode.weapon.is_empty() {
@@ -2391,6 +2402,26 @@ mod tests {
         assert!(check_mode(&cfg, &b, "studio_rifle_reward").is_err() && register_mode(&cfg, &b, "studio_rifle_reward").is_err());
         assert_eq!(std::fs::read_to_string(gm.join("modes.ini")).unwrap(), before);
         assert!(check_mode(&cfg, &a, "studio_rifle_reward").is_ok(), "itself again");
+        // no permanent id: from a package it isn't the mode that has one
+        let mut none = a.clone();
+        none.mode.uid = String::new();
+        assert!(check_shared_mode(&cfg, &none, "studio_rifle_reward").is_err() && check_shared_mode(&cfg, &b, "studio_rifle_reward").is_err());
+        assert!(check_shared_mode(&cfg, &a, "studio_rifle_reward").is_ok());
+        // your own from before those ids: saved and built over itself, from a package too
+        let mut old = none.clone();
+        old.mode.id = "oldie".into();
+        for _ in 0..2 {
+            assert_eq!(install_id(&game, &old), "oldie");
+            register_mode(&cfg, &old, "studio_oldie").unwrap();
+            check_shared_mode(&cfg, &old, "studio_oldie").unwrap();
+        }
+        // (and with one, once it has it)
+        old.mode.uid = "44444444-4444-4444-8444-444444444444".into();
+        assert_eq!(install_id(&game, &old), "oldie");
+        register_mode(&cfg, &old, "studio_oldie").unwrap();
+        // your own whose graph lost it again (an earlier version put back) still builds
+        old.mode.uid = String::new();
+        register_mode(&cfg, &old, "studio_oldie").unwrap();
         // another id, a copied permanent id: only the same page's own may take its place
         let mut copy = a.clone();
         copy.mode.id = "innocent".into();
