@@ -452,7 +452,11 @@ pub async fn call_tool(ctx: &Ctx, name: &str, args: Value) -> Value {
                 v = json!({"image": v["mime"]});
             }
             // (never a password, token or key, whichever tool it came from)
-            super::routes::redact(&mut v);
+            if super::routes::is_source(name, &args) {
+                super::routes::redact_source(&mut v);
+            } else {
+                super::routes::redact(&mut v);
+            }
             (Outcome::Done, trimmed(v).to_string(), false)
         }
         Err(Fail::Refused(m)) => (Outcome::Refused, m, true),

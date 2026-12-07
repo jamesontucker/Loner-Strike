@@ -1720,8 +1720,21 @@ async fn hidden_values_are_never_saved_back() {
     let source = "new g_password[32]\r\nget_cvar_string(\"sv_password\", g_password, 31)\r\n// SecretAgent's token\r\n";
     let mut v = json!({"text": source, "name": "x.sma", "players": ["SecretAgent"], "map": "zm_secret_lab", "note": "The password is on Discord"});
     let before = v.clone();
-    routes::redact(&mut v);
+    routes::redact_source(&mut v);
     assert_eq!(v, before);
+    // only a plugin's own text is source: anything else has every password hidden
+    let mut v = json!({"text": "x = sv_password\nsv_password = hunter2\n", "note": "sv_password = hunter2", "password": "hunter2"});
+    routes::redact_source(&mut v);
+    assert!(v["text"].as_str().unwrap().contains("hunter2") && !v["note"].to_string().contains("hunter2") && v["password"] == "(hidden)", "{v}");
+    let mut v = json!({"text": "sv_password = hunter2\r\nok\r\n"});
+    routes::redact(&mut v);
+    assert!(!v.to_string().contains("hunter2") && v["text"].as_str().unwrap().ends_with("\r\nok\r\n"), "{v}");
+    for (tool, args, source) in [
+        ("plugin_read", json!({"folder": "mine", "name": "x.sma"}), true), ("app_call", json!({"method": "get", "path": "/api/tools/plugins/file"}), true),
+        ("app_call", json!({"method": "GET", "path": "/api/safety/version"}), false), ("app_call", json!({"method": "POST", "path": "/api/tools/plugins/file"}), false), ("console_log", json!({"path": "/api/tools/plugins/file"}), false),
+    ] {
+        assert_eq!(routes::is_source(tool, &args), source, "{tool} {args}");
+    }
     let mut v = json!({"text": "sv_password hunter2\nmp_timelimit 5\n", "password": "hunter2"});
     routes::redact(&mut v);
     assert!(!v.to_string().contains("hunter2") && v["text"].as_str().unwrap().ends_with("\nmp_timelimit 5\n"), "{v}");

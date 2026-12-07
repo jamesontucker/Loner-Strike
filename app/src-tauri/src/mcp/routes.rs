@@ -1293,15 +1293,36 @@ pub fn redact(v: &mut Value) {
         }
         Value::Array(a) => a.iter_mut().for_each(redact),
         Value::String(s) => {
-            // (a console's own lines were cleaned where they were read; here only a real password in a
-            // config or a source goes, and nothing else changes: agents save what they read)
-            let hidden = crate::control::common::hide_in_text(s);
+            let hidden = crate::control::common::hide_lines(s);
             if hidden != *s {
                 *s = hidden;
             }
         }
         _ => {}
     }
+}
+
+/// `redact` for a plugin's file: its source (`text`) is what an agent changes and saves back, so in
+/// it only what's plainly a password goes (and saving that is refused: has_mask).
+pub fn redact_source(v: &mut Value) {
+    let text = v.as_object_mut().and_then(|o| o.remove("text"));
+    redact(v);
+    if let (Some(o), Some(text)) = (v.as_object_mut(), text) {
+        let text = match text {
+            Value::String(s) => Value::String(crate::control::common::hide_in_text(&s)),
+            mut other => {
+                redact(&mut other);
+                other
+            }
+        };
+        o.insert("text".into(), text);
+    }
+}
+
+/// Whether a tool's answer is a plugin's file.
+pub fn is_source(tool: &str, args: &Value) -> bool {
+    let said = |k: &str| args[k].as_str().unwrap_or("");
+    tool == "plugin_read" || (tool == "app_call" && said("path") == "/api/tools/plugins/file" && (said("method").is_empty() || said("method").eq_ignore_ascii_case("GET")))
 }
 
 /// What was hidden from an agent, sent back in a change: saving it would put the mask in place of
