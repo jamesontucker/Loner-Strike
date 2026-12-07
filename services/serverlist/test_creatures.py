@@ -65,6 +65,28 @@ def creature_item(**kw):
     return it
 
 
+class Index(unittest.TestCase):
+    def test_the_index_says_what_an_entry_brings_and_needs(self):
+        studio = {"weapons": [{"name": "gb1001_plasma", "model": True, "sounds": 2}], "needsWeapons": ["gb7_disc"],
+                  "logicCapabilities": ["server_commands"]}
+        man = dict({"kind": "creature", "name": "Fast One", "creatures": CREATURES}, **studio)
+        gb, ff = FakeGB(), FakeFiles()
+        gb.pages[("Mod", 706630)] = creature_page()
+        ff.files[1789869] = creature_zip(man=man)
+        c = make(gb=gb, files=ff)[0]
+        code, ans = c.submit(body(creature_item()), "ann")
+        self.assertEqual(code, 200, ans)
+        it = json.loads(cm.build_index(c.store)[0])["items"][0]
+        for k, v in studio.items():
+            self.assertEqual(it[k], v, k)
+        self.assertNotIn("classes", it, "only what it has")
+        # every one of them, with the types the app reads
+        row = dict(c.store.rows(("listed",))[0])
+        more = dict(cm._j(row["item"]), classes=[{"name": "gb1001_medic", "model": False, "abilities": 1, "weapons": 1}], needsClasses=["gb7_tank"])
+        out = cm.index_item(dict(row, item=json.dumps(more)))
+        self.assertEqual((out["classes"], out["needsClasses"]), (more["classes"], ["gb7_tank"]))
+
+
 class Rules(unittest.TestCase):
     def test_names(self):
         for ok in ("gb1001.runner_x", "gb1.b", "gb123456789." + "y" * 19):

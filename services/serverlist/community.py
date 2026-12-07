@@ -2050,8 +2050,10 @@ def index_item(row):
         out["remixOf"] = it["remixOf"]
     if it.get("source"):
         out["source"] = True
-    if it.get("creatures"):
-        out["creatures"] = it["creatures"]
+    # what it brings and needs (Creature, Weapon and Class Studio): the app finds other makers' items by these
+    for k in ("creatures", "weapons", "needsWeapons", "classes", "needsClasses", "logicCapabilities"):
+        if it.get(k):
+            out[k] = it[k]
     out.update(screenshots=list(it.get("screenshots") or [])[:MAX_SHOTS], tags=list(it.get("tags") or []),
                featured=bool(row["featured"]), added=int(row["added"]), updated=int(row["updated"]), status=status)
     return out
