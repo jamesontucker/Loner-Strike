@@ -22,7 +22,8 @@ async function open(page: Page, studio: string) {
 }
 const start = async (page: Page, studio: string) => {
   await page.goto(`/tools-dev.html?open=${studio}`);
-  await expect(page.locator(studio === "classes" ? ".cl-tabs" : ".cs-new").first()).toBeVisible({ timeout: 30_000 });
+  // (opened again, it's on the tab it was on)
+  await expect(page.locator(studio === "classes" ? ".cl-tabs, .ws-modes" : ".cs-new, .ws-modes").first()).toBeVisible({ timeout: 30_000 });
 };
 const recover = (page: Page) => page.locator(".tools-draft").getByRole("button", { name: "Recover" });
 

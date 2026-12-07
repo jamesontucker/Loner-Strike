@@ -3,7 +3,7 @@
 // (1.2.0 preview: a model switched on Weapon Studio's Model tab made a new 3D view every second.)
 import { fakeModels } from "./range-models";
 import { expect, test, type Page } from "@playwright/test";
-import { classStatus, fakeStudios, weaponStatus } from "./studio-fakes";
+import { classStatus, fakeStudios, weaponStatus, openSections } from "./studio-fakes";
 
 /* eslint-disable */
 declare global {
@@ -25,6 +25,7 @@ async function open(page: Page, studio: "weapons" | "classes") {
       return get.apply(this, a);
     } as never;
   });
+  await openSections(page);
   await fakeStudios(page, { weapons: weaponStatus(), classes: classStatus() });
   await fakeModels(page);
   await page.goto(`/tools-dev.html?open=${studio}`);
