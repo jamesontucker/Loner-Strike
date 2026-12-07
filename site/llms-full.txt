@@ -27,7 +27,7 @@ People who still play CS 1.6 or Condition Zero, mostly against bots, and want th
 - Bots get tilted, panic, make radio calls, spray their logo, and learn new maps by themselves; the included maps and almost every stock map come with ready-made navigation and map knowledge.
 - Bot styles: Newbie lobby, Pub server (the default), Mixed lobby, LAN party, Matchmaking, Old-timers, Veterans, Locked In, Gods and Hackers (a hacking server where every bot cheats). Or Original, the game's stock bots, unchanged (robotic and predictable).
 - Bot settings: difficulty, style, personality strength, lobby mood, how much they chat (Normal to start with), whether they answer people, and players coming and going. Reset bot and fun settings puts them back to the defaults.
-- Talk to them in team chat, or by voice on a dedicated server: "rush b", "flash for me", "money?". The Bots page lists what they understand under What you can tell the bots.
+- Talk to them in team chat, or by voice: "rush b", "flash for me", "money?". The Bots page lists what they understand under What you can tell the bots.
 
 ## Modes and content
 
@@ -36,7 +36,7 @@ People who still play CS 1.6 or Condition Zero, mostly against bots, and want th
 - Thousands of maps from GameBanana with screenshots, favorites and search; weapon skins, player models, sprays, effects and HUD; round-end music, Quake sounds (off on a new setup) and classic sound packs. Every Get button opens the GameBanana browser (Get more) on that kind.
 - Maps for the game you play: Counter-Strike 1.6 leaves Condition Zero only maps out of its lists, rotations and votes; Condition Zero shows everything.
 - Mode voting: players type rtv, vote for the next mode, then for a map that suits it. The host picks which modes are in the vote.
-- Add your own maps, sounds and AMX Mod X plugins from a file.
+- Add your own maps, sounds and AMX Mod X plugins from a file, or a whole plugin download with its models and sounds.
 - Mods are downloaded from their original sources and checked against pinned checksums.
 
 ## New in 1.0: game modes
@@ -45,7 +45,7 @@ People who still play CS 1.6 or Condition Zero, mostly against bots, and want th
 - Battle Royale (map br_valley): drop in from high over a river valley with only a knife, loot crates and floor weapons, and be the last one or last squad standing while a six-stage zone closes. Solo, duos or squads of 4. Bots land, loot, hunt or camp by playstyle. Also set up on de_aztec, cs_italy, de_dust2, de_inferno and de_train.
 - Bots run deathrun courses (and a bot activator springs the traps) and surf.
 
-## New in 1.0: Tools (Beta)
+## New in 1.0: Tools
 
 A Tools section in the app for making things:
 - Map editor: brushes, entities and textures in one 3D view (or four, like Hammer), with Unreal, Blender or Hammer camera controls, live checks, prefabs, Hammer .rmf / J.A.C.K. .jmf / .map import (TrenchBroom's too, with its groups and layers) and .map export. Compiles with SDHLT (downloaded on first use; through CrossOver on a Mac) and playtests with bots in one click.
@@ -61,6 +61,17 @@ A Tools section in the app for making things:
 
 - Community browser (Tools, Share): maps, Game Mode Studio modes, prefabs, sprays and textures made with Loner-Strike, hosted on GameBanana (on GameBanana's Technical tab, under Tags, a Custom Tag with the value "LonerStrike"; the title can stay empty; press + and save) and moderated. Try one in a click. Only content and Studio modes can be shared; nothing that runs code is downloaded. Publishing is done from the app, which checks and packages a map with its nav, knowledge and overview, fills in the GameBanana credits and asks whether AI helped make it. Remix a creation with credit to the original; a shared map can carry its editable source. Docs: https://lonerstrike.com/docs#community
 - AI agents (Settings): an MCP connector so coding agents such as Claude Code, Codex, OpenCode, Cursor, Claude Desktop and VS Code can use the tools. Off by default, local only, read-only until "Allow changes", and it asks before anything destructive. Setup: https://lonerstrike.com/docs#mcp
+
+## New in 1.2
+
+- Weapon Studio (beta): custom guns, launchers, gadgets, items and power-ups built on a stock gun. Make one, try it on the 3D range, Add to a mode, Save, change the map, then say /weapons in a buy zone. A weapon is off in every mode until it's added. A player carries one primary and one pistol, as in the game. How-to: https://lonerstrike.com/docs#first-weapon
+- Class Studio (beta): player classes with a look, stats, weapons and up to 16 abilities (on the game's keys; hold E opens a menu with the rest). Off in every mode until added; players say /class. How-to: https://lonerstrike.com/docs#first-class
+- Modes: Jailbreak, Racing, Zombie Escape (bots can't finish most maps yet), Fun, Grenade War, Gun Game (Solo). Base Builder is in English, and its bots build.
+- Talking to bots: timed orders, teamwork and games in team chat; a microphone in Play (Windows and Mac) or voice on a dedicated server; AI Conversation (experimental; Light or Full model, run locally).
+- Languages: the app in 45, bots' chat and orders in 38, voice commands in 10, AI Conversation in English (Light) or 8 (Full).
+- Map hints show bots where to camp, snipe, press, jump or build (Base spots); YaPB, PODBot, SyPB and E-Bot waypoints import as hints. Callouts name places.
+- Plugin packs, Mode balance, Clip for Discord, safer updates for servers on your computer, recovery copies in the studios.
+- The map editor, Game Mode Studio, Creature Studio, Plugin Studio, Linux and the Steam Deck are out of beta.
 
 ## Playing with friends
 
