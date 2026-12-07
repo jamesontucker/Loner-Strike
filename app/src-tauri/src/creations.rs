@@ -1,6 +1,8 @@
 //! What people make in the studios, in a backup (backup.rs, the part "creations"): custom weapons,
 //! player classes, creatures and waves (their files in configs/gamemodes, and each mode's lists),
-//! the models, sounds and sprites they use, and Game Mode Studio's graphs, snippets and library.
+//! the models, sounds and sprites they use, Game Mode Studio's graphs, snippets, library and mode
+//! settings, Plugin Studio's My plugins (their source), and the notes of what was installed from
+//! Community, which Update and Remove need.
 //!
 //! A backup isn't trusted, so restoring checks each file the way its studio reads it, and no
 //! compiled code comes in this way: a weapon's logic is built again here from its graph, like a
@@ -43,7 +45,30 @@ pub enum What {
     Shared,
     Snippet,
     Library,
+    /// Plugin Studio's My plugins: source (studio/plugins/<name>.sma or .inc)
+    Plugin,
+    /// a host's values for a Studio mode's settings (data/studio_settings/<mode>.cfg)
+    Values,
+    /// what was installed from Community (studio/community/<key>.json)
+    Community,
+    /// the Studio modes that were installed (studio/modes.json)
+    Modes,
     Logic,
+}
+
+const MODES: &str = "studio/modes.json";
+/// A plugin's source can be this big (as Plugin Studio reads it)
+const MAX_SOURCE: usize = 2 << 20;
+
+/// A Game Mode Studio mode that has to be built again before it can be played.
+#[derive(serde::Serialize, Clone, Debug, PartialEq)]
+pub struct ToBuild {
+    pub id: String,
+    pub name: String,
+    /// "build" (a click builds it into this computer's game), "studio" (open it in Game Mode Studio:
+    /// it does more than a click should allow, has problems, or is for a server), "community" (get it
+    /// there again)
+    pub how: &'static str,
 }
 
 pub fn what(path: &str) -> Option<What> {
@@ -52,6 +77,12 @@ pub fn what(path: &str) -> Option<What> {
         if low == rel {
             return Some(w);
         }
+    }
+    if path == MODES {
+        return Some(What::Modes);
+    }
+    if studio::settings::values_mode(path).is_some() {
+        return Some(What::Values);
     }
     if let Some(name) = low.strip_prefix(weapons::MODES_DIR).and_then(|r| r.strip_prefix('/')) {
         let mode = name.strip_suffix(".weapons.ini").or_else(|| name.strip_suffix(".classes.ini"))?;
@@ -63,6 +94,8 @@ pub fn what(path: &str) -> Option<What> {
             "shared" => (What::Shared, ".graph.json"),
             "snippets" => (What::Snippet, ".snippet.json"),
             "library" => (What::Library, ".lib.json"),
+            "plugins" => return crate::tools::plugins::safe_file(file).then_some(What::Plugin),
+            "community" => return file.strip_suffix(".json").and_then(communitylib::parse_key).map(|_| What::Community),
             _ => return None,
         };
         return file.strip_suffix(ext).is_some_and(graph::valid_mode_id).then_some(w);
@@ -77,11 +110,13 @@ pub struct Dirs {
     pub library: PathBuf,
     /// Community's library (<key>/<id>.graph.json)
     pub community: PathBuf,
+    /// Plugin Studio's My plugins
+    pub plugins: PathBuf,
 }
 
 impl Dirs {
     pub fn here() -> Dirs {
-        Dirs { graphs: studio::graphs_dir(), snippets: studio::snippets_dir(), library: studio::library_dir(), community: communitylib::lib_dir() }
+        Dirs { graphs: studio::graphs_dir(), snippets: studio::snippets_dir(), library: studio::library_dir(), community: communitylib::lib_dir(), plugins: crate::sys::app_dir().join("plugin-studio").join("my-plugins") }
     }
 }
 
@@ -96,6 +131,7 @@ pub fn settings_files(gdir: &Path) -> Vec<String> {
         .filter(|e| e.path().is_file())
         .map(|e| format!("{}/{}", weapons::MODES_DIR, e.file_name().to_string_lossy()))
         .filter(|r| matches!(what(r), Some(What::Weapons | What::Classes | What::Creatures | What::Waves | What::ModeList)))
+        .chain(studio::settings::values_files(gdir).into_iter().filter(|r| gdir.join(r).is_file()))
         .collect();
     v.sort();
     v
@@ -138,15 +174,54 @@ pub fn studio_files(gdir: &Path, own_game: bool, dirs: &Dirs) -> Studio {
         v.sort();
         v
     };
+    let game = gdir.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+    // the Studio modes the folder has, yours and Community's
+    let mut modes: Vec<String> = Vec::new();
+    let mut note_mode = |b: &[u8]| {
+        let g = std::str::from_utf8(b).ok().and_then(|t| graph::parse(t).ok()).filter(|g| g.mode.weapon.is_empty());
+        let here = g.is_some_and(|g| {
+            let here = studio::installed(gdir, &studio::install_id(gdir, &g));
+            if here && !modes.contains(&g.mode.id) {
+                modes.push(g.mode.id);
+            }
+            here
+        });
+        here
+    };
     for (id, p) in list(&dirs.graphs, ".graph.json") {
         let used = || logic.iter().any(|(pl, _, _)| *pl == studio::gen::plugin_name(&id)) || studio::installed(gdir, &id);
         if own_game || used() {
             if let Some(b) = read_small(&p) {
+                note_mode(&b);
                 out.files.push((format!("studio/graphs/{id}.graph.json"), b));
             }
         }
     }
+    for it in communitylib::load_all(&dirs.community).into_iter().filter(|it| it.game == game) {
+        // (a mode from Community: its graph, when the folder has the mode)
+        if graph::valid_mode_id(&it.mode) {
+            if let Some(b) = read_small(&dirs.community.join(it.key()).join(format!("{}.graph.json", it.mode))) {
+                if note_mode(&b) || own_game {
+                    out.files.push((format!("studio/shared/{}.graph.json", it.mode), b));
+                }
+            }
+        }
+        if own_game {
+            out.files.push((format!("studio/community/{}.json", it.key()), serde_json::to_vec_pretty(&it).unwrap_or_default()));
+        }
+    }
+    if !modes.is_empty() {
+        out.files.push((MODES.into(), serde_json::to_vec(&modes).unwrap_or_default()));
+    }
     if own_game {
+        let mut mine: Vec<PathBuf> = std::fs::read_dir(&dirs.plugins).into_iter().flatten().flatten().map(|e| e.path()).collect();
+        mine.sort();
+        for p in mine {
+            let name = p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+            if let Some(b) = read_small(&p).filter(|b| crate::tools::plugins::safe_file(&name) && b.len() <= MAX_SOURCE) {
+                out.files.push((format!("studio/plugins/{name}"), b));
+            }
+        }
         for (dir, name, ext) in [(&dirs.snippets, "snippets", ".snippet.json"), (&dirs.library, "library", ".lib.json")] {
             for (id, p) in list(dir, ext) {
                 if let Some(b) = read_small(&p) {
@@ -230,12 +305,17 @@ pub struct Done {
     /// not used: the game's own files, or setup's
     pub refused: usize,
     pub notes: Vec<String>,
+    /// Studio modes to build again
+    pub to_build: Vec<ToBuild>,
 }
 
 /// Where a restore puts things, and what it may do.
 pub struct Place<'a> {
     pub gdir: &'a Path,
     pub dirs: &'a Dirs,
+    /// it's this computer's own game, and the one the app is using (Game Mode Studio builds into it)
+    pub own_game: bool,
+    pub builds_here: bool,
     /// files setup installed in the game folder (small letters): never written over
     pub setups: &'a HashSet<String>,
     /// compiled logic plugins the person let in (small letters, without .amxx)
@@ -254,6 +334,9 @@ pub fn restore(to: &Place, paths: &[&str], read: &mut dyn FnMut(&str, Option<&Pa
     list.sort();
     let mut logic: Vec<(String, String, String)> = Vec::new();
     let mut graphs: Vec<(What, graph::Graph, Vec<u8>)> = Vec::new();
+    let mut modes: Vec<String> = Vec::new();
+    // (a graph put next to yours: the id it's under in the Studio)
+    let mut under: Vec<(String, String)> = Vec::new();
     for (w, path) in list {
         if w == What::Asset {
             if to.setups.contains(&path.to_ascii_lowercase()) || !own_file(path, &game) {
@@ -276,7 +359,10 @@ pub fn restore(to: &Place, paths: &[&str], read: &mut dyn FnMut(&str, Option<&Pa
                 if w == What::Graph {
                     match studio::restore_graph(&to.dirs.graphs, &g)? {
                         studio::RestoredGraph::Kept => done.notes.push(Msg::new("backup.graphYoursKept", "{{name}} is different in Game Mode Studio here, so yours was kept.").arg("name", &g.mode.name).en()),
-                        studio::RestoredGraph::Beside(id) => done.notes.push(Msg::new("backup.graphBeside", "{{name}} is different in Game Mode Studio here. Yours was kept, and the backup's is next to it as {{id}}.").arg("name", &g.mode.name).arg("id", &id).en()),
+                        studio::RestoredGraph::Beside(id) => {
+                            done.notes.push(Msg::new("backup.graphBeside", "{{name}} is different in Game Mode Studio here. Yours was kept, and the backup's is next to it as {{id}}.").arg("name", &g.mode.name).arg("id", &id).en());
+                            under.push((g.mode.id.clone(), id));
+                        }
                         studio::RestoredGraph::Restored | studio::RestoredGraph::Same => {}
                     }
                 }
@@ -299,6 +385,25 @@ pub fn restore(to: &Place, paths: &[&str], read: &mut dyn FnMut(&str, Option<&Pa
                 }
                 std::fs::create_dir_all(dir).and_then(|_| crate::sys::write_atomic(&dest, &bytes)).map_err(|e| e.to_string())
             }
+            What::Plugin => restore_source(&to.dirs.plugins, path.rsplit('/').next().unwrap_or(path), &bytes).map(|beside| {
+                if let Some(n) = beside {
+                    done.notes.push(Msg::new("backup.pluginBeside", "{{name}} is different in Plugin Studio here. Yours was kept, and the backup's is next to it as {{other}}.").arg("name", path.rsplit('/').next().unwrap_or(path)).arg("other", &n).en());
+                }
+            }),
+            What::Modes => {
+                modes = serde_json::from_slice::<Vec<String>>(&bytes).map_err(|e| e.to_string())?.into_iter().filter(|m| graph::valid_mode_id(m)).take(128).collect();
+                Ok(())
+            }
+            // (the player's game's: a server has no notes of its own)
+            What::Community if !to.own_game => Ok(()),
+            What::Community => restore_note(to, path, &game, &bytes, &graphs),
+            What::Values => {
+                if bytes.len() > MAX_INI {
+                    return Err(Msg::new("backup.notStudioFile", "it isn't a settings file").en());
+                }
+                let dest = to.gdir.join(path);
+                std::fs::create_dir_all(dest.parent().unwrap_or(to.gdir)).and_then(|_| crate::sys::write_atomic(&dest, studio::settings::clean_values(&crate::rcon::latin1(&bytes)).as_bytes())).map_err(|e| e.to_string())
+            }
             _ => {
                 let (bytes, off) = checked_settings(w, &bytes, to.gdir)?;
                 let dest = to.gdir.join(path.to_ascii_lowercase());
@@ -315,9 +420,31 @@ pub fn restore(to: &Place, paths: &[&str], read: &mut dyn FnMut(&str, Option<&Pa
             }
         });
         match r {
-            Ok(()) => done.restored += usize::from(w != What::Logic),
+            Ok(()) => done.restored += usize::from(!matches!(w, What::Logic | What::Modes) && !(w == What::Community && !to.own_game)),
             Err(why) => done.failed.push(format!("{path} ({why})")),
         }
+    }
+    for id in modes {
+        // (yours before one of Community's with that id)
+        match graphs.iter().find(|(_, g, _)| g.mode.id == id && g.mode.weapon.is_empty()) {
+            Some((_, g, _)) if studio::installed(to.gdir, &studio::install_id(to.gdir, g)) => {}
+            Some((from, g, _)) => {
+                let plain = graph::capabilities(g).is_empty() && !graph::has_errors(&graph::validate(g));
+                let how = if *from == What::Shared { "community" } else if to.builds_here && plain { "build" } else { "studio" };
+                let id = under.iter().find(|(was, _)| *was == id).map(|(_, now)| now.clone()).unwrap_or(id);
+                done.to_build.push(ToBuild { id, name: g.mode.name.clone(), how });
+            }
+            None if studio::installed(to.gdir, &id) => {}
+            None => done.notes.push(Msg::new("backup.modeNoGraph", "The mode {{id}} isn't back: its graph isn't in the backup.").arg("id", &id).en()),
+        }
+    }
+    if !done.to_build.is_empty() {
+        let names: Vec<&str> = done.to_build.iter().map(|m| m.name.as_str()).collect();
+        done.notes.push(if to.own_game {
+            Msg::new("backup.modesToBuild", "These modes have to be built again before you can play them: {{names}}.").arg("names", names.join(", ")).en()
+        } else {
+            Msg::new("backup.modesToBuildServer", "These modes have to be built again on this computer, then added to the server again: {{names}}.").arg("names", names.join(", ")).en()
+        });
     }
     for l in &logic {
         if let Err(why) = restore_logic(to, l, &graphs) {
@@ -325,6 +452,61 @@ pub fn restore(to: &Place, paths: &[&str], read: &mut dyn FnMut(&str, Option<&Pa
         }
     }
     done
+}
+
+/// A plugin's source back in My plugins. One that's there already is never written over: a
+/// different one goes next to it, under the name returned. (Source only: nothing here is built.)
+fn restore_source(dir: &Path, name: &str, bytes: &[u8]) -> Result<Option<String>, String> {
+    if bytes.len() > MAX_SOURCE || bytes.contains(&0) {
+        return Err(Msg::new("backup.notSource", "it isn't a plugin's source").en());
+    }
+    std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+    let (stem, ext) = name.rsplit_once('.').unwrap_or((name, "sma"));
+    for n in 1..1000 {
+        let try_name = if n == 1 { name.to_string() } else { format!("{}_{n}.{ext}", &stem[..stem.len().min(50)]) };
+        let p = dir.join(&try_name);
+        if !p.exists() {
+            crate::sys::write_atomic(&p, bytes).map_err(|e| e.to_string())?;
+            return Ok((n > 1).then_some(try_name));
+        }
+        if std::fs::read(&p).is_ok_and(|b| b == bytes) {
+            return Ok(None);
+        }
+    }
+    Ok(None)
+}
+
+/// The note of something installed from Community, so Update and Remove work: checked
+/// (communitylib::note_from_backup), never over one that's here, and only with the creation
+/// itself restored too (a weapon's, class's or creature's block; a mode's graph).
+fn restore_note(to: &Place, path: &str, game: &str, bytes: &[u8], graphs: &[(What, graph::Graph, Vec<u8>)]) -> Result<(), String> {
+    use crate::tools::community::Kind;
+    let key = path.rsplit('/').next().and_then(|n| n.strip_suffix(".json")).unwrap_or("");
+    let it = communitylib::note_from_backup(key, game, bytes).ok_or_else(|| Msg::new("backup.noteUnusable", "it can't be used").en())?;
+    if communitylib::load(&to.dirs.community, it.model, it.gb).is_some() {
+        return Ok(());
+    }
+    let missing = || Msg::new("backup.noteMissing", "what it's for isn't here: get it again in Community").en();
+    let block = |rel: &str| cp::split_blocks(&crate::sys::read_game_text(&to.gdir.join(rel)).unwrap_or_default()).1.iter().any(|b| b.id == key);
+    let here = match it.kind {
+        Kind::Weapon => block(weapons::FILE_REL),
+        Kind::Class => block(classes::FILE_REL),
+        Kind::Creature => block(creatures::FILE_REL),
+        // (Remove takes the mode out: never one that's the player's own)
+        Kind::Mode => {
+            let g = graphs.iter().find(|(w, g, _)| *w == What::Shared && g.mode.id == it.mode && g.mode.weapon.is_empty()).filter(|_| !to.dirs.graphs.join(format!("{}.graph.json", it.mode)).exists());
+            let Some((_, _, b)) = g else { return Err(missing()) };
+            let dir = to.dirs.community.join(key);
+            std::fs::create_dir_all(&dir).and_then(|_| crate::sys::write_atomic(&dir.join(format!("{}.graph.json", it.mode)), b)).map_err(|e| e.to_string())?;
+            true
+        }
+        // (maps, sprays and textures: the store's own records say what Remove takes out)
+        _ => true,
+    };
+    if !here {
+        return Err(missing());
+    }
+    communitylib::save(&to.dirs.community, &it)
 }
 
 /// A graph from a backup: one the Studio reads, named as its file is.
@@ -460,7 +642,7 @@ mod tests {
     }
 
     fn dirs(root: &Path) -> Dirs {
-        Dirs { graphs: root.join("graphs"), snippets: root.join("snippets"), library: root.join("library"), community: root.join("community") }
+        Dirs { graphs: root.join("graphs"), snippets: root.join("snippets"), library: root.join("library"), community: root.join("community"), plugins: root.join("plugins") }
     }
 
     /// Restores files given as text.
@@ -468,7 +650,7 @@ mod tests {
         let setups: HashSet<String> = ["models/mode/zombie.mdl".to_string()].into();
         let plugins: HashSet<String> = plugins.iter().map(|p| p.to_string()).collect();
         let paths: Vec<&str> = files.iter().map(|(p, _)| *p).collect();
-        restore(&Place { gdir, dirs: d, setups: &setups, plugins: &plugins, build }, &paths, &mut |path, dest| {
+        restore(&Place { gdir, dirs: d, own_game: true, builds_here: true, setups: &setups, plugins: &plugins, build }, &paths, &mut |path, dest| {
             let body = files.iter().find(|(p, _)| *p == path).unwrap().1.as_bytes().to_vec();
             if let Some(dest) = dest {
                 std::fs::create_dir_all(dest.parent().unwrap()).unwrap();
@@ -502,6 +684,11 @@ mod tests {
             "studio/graphs/../x.graph.json",
             "studio/graphs/x.amxx",
             "studio/other/my_mode.graph.json",
+            "studio/plugins/x.amxx",
+            "studio/plugins/../x.sma",
+            "studio/community/mod-01.json",
+            "addons/amxmodx/data/studio_settings/../x.cfg",
+            "addons/amxmodx/data/studio_settings/x.ini",
             "models/../server.cfg",
             "models/x.dll",
             "server.cfg",
@@ -619,5 +806,81 @@ mod tests {
         assert_eq!(studio::restore_graph(&root, &g).unwrap(), studio::RestoredGraph::Same, "restored twice: once");
         assert_eq!(std::fs::read(root.join("my_mode.graph.json")).unwrap(), mine);
         let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// Plugin Studio's sources, a host's mode settings, Community's notes and the modes to build,
+    /// from one computer to an empty one.
+    #[test]
+    fn the_rest_of_the_studios_comes_along() {
+        use crate::tools::community::{Kind, Model};
+        let root = temp("rest");
+        let (a, b) = (root.join("a/cstrike"), root.join("b/cstrike"));
+        let (da, db) = (dirs(&root.join("app-a")), dirs(&root.join("app-b")));
+        let gm = "addons/amxmodx/configs/gamemodes";
+        put(&da.plugins, "hello.sma", "// Привет\n");
+        put(&da.plugins, "hello.amxx", "compiled");
+        put(&a, "addons/amxmodx/data/studio_settings/my_mode.cfg", "// this server's values for the mode's settings (the app and the admin menu write it; read, never run)\nlsm_my_mode_speed \"2.5\"\n");
+        put(&a, &format!("{gm}/modes.ini"), "my_mode  \"Mine\"  \"\"  \"\"  \"\"\nrisky  \"Risky\"  \"\"  \"\"  \"\"\n");
+        put(&a, weapons::FILE_REL, "; >>> from mod-7 (shared weapons: Loner-Strike adds and removes this block)\n; types: gb7_laser\n[gb7_laser]\nname = Laser\n; <<< end mod-7\n");
+        for id in ["my_mode", "risky", "unbuilt"] {
+            let mut v = json!({"schema": graph::SCHEMA, "version": graph::VERSION, "mode": {"id": id, "name": id}, "nodes": [], "edges": []});
+            if id == "risky" {
+                v["nodes"] = json!([{"id": "x", "type": "game.run_command", "pos": {"x": 0, "y": 0}, "params": {}}]);
+            }
+            studio::restore_graph(&da.graphs, &graph::from_value(v).unwrap()).unwrap();
+            if id != "unbuilt" {
+                put(&a, &format!("{gm}/{id}.plugins.ini"), &format!("studio_{id}.amxx\n"));
+            }
+        }
+        let laser = communitylib::Installed { kind: Kind::Weapon, model: Model::Mod, gb: 7, file: 9, name: "Laser".into(), game: "cstrike".into(), previous_file: 4, owner_id: 55, ..Default::default() };
+        communitylib::save(&da.community, &laser).unwrap();
+        let gone = communitylib::Installed { gb: 8, name: "Gone".into(), ..laser.clone() };
+        communitylib::save(&da.community, &gone).unwrap();
+
+        let packed = studio_files(&a, true, &da);
+        let mut files: Vec<(String, String)> = packed.files.iter().map(|(p, b)| (p.clone(), String::from_utf8(b.clone()).unwrap())).collect();
+        files.extend(settings_files(&a).into_iter().map(|p| (p.clone(), std::fs::read_to_string(a.join(&p)).unwrap())));
+        assert!(files.iter().all(|(p, _)| what(p).is_some()) && !files.iter().any(|(p, _)| p.ends_with(".amxx")), "{files:?}");
+        let given: Vec<(&str, &str)> = files.iter().map(|(p, t)| (p.as_str(), t.as_str())).collect();
+        let d = run(&b, &db, &[], &given, &|_| Ok(()));
+        for rel in ["addons/amxmodx/data/studio_settings/my_mode.cfg", weapons::FILE_REL] {
+            assert_eq!(std::fs::read(a.join(rel)).unwrap(), std::fs::read(b.join(rel)).unwrap(), "{rel}");
+        }
+        assert_eq!(std::fs::read(da.plugins.join("hello.sma")).unwrap(), std::fs::read(db.plugins.join("hello.sma")).unwrap());
+        assert!(!db.plugins.join("hello.amxx").exists());
+        // the modes that were playable, and only those; the one that runs commands isn't a click
+        let hows: Vec<(&str, &str)> = d.to_build.iter().map(|m| (m.id.as_str(), m.how)).collect();
+        assert!(hows.len() == 2 && hows.contains(&("risky", "studio")) && hows.iter().any(|(id, _)| *id == "my_mode"), "{hows:?}");
+        assert!(d.notes.iter().any(|n| n.contains("my_mode") && n.contains("built again")), "{:?}", d.notes);
+        // Community: the weapon that's back can be updated and removed; the one that isn't, isn't listed
+        let note = communitylib::load(&db.community, Model::Mod, 7).unwrap();
+        assert_eq!((note.file, note.previous_file, note.owner_id), (9, 0, 0));
+        assert!(communitylib::load(&db.community, Model::Mod, 8).is_none());
+        // again, with a different plugin here: both kept
+        put(&db.plugins, "hello.sma", "// mine\n");
+        run(&b, &db, &[], &given, &|_| Ok(()));
+        run(&b, &db, &[], &given, &|_| Ok(()));
+        assert_eq!(std::fs::read_to_string(db.plugins.join("hello.sma")).unwrap(), "// mine\n");
+        assert_eq!(std::fs::read_to_string(db.plugins.join("hello_2.sma")).unwrap(), "// Привет\n");
+        assert!(!db.plugins.join("hello_3.sma").exists());
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn hostile_notes_and_values() {
+        let ok = json!({"kind": "weapon", "model": "Mod", "gb": 7, "game": "cstrike", "name": "x", "prefabs": ["mine:a"], "maps": ["de_dust2"], "mode": "classic", "previousFile": 5, "pending": 6});
+        let read = |key: &str, v: &Value| communitylib::note_from_backup(key, "cstrike", v.to_string().as_bytes());
+        let kind = serde_json::to_value(crate::tools::community::Kind::Weapon).unwrap();
+        let model = serde_json::to_value(crate::tools::community::Model::Mod).unwrap();
+        let mut good = ok.clone();
+        good["kind"] = kind;
+        good["model"] = model;
+        let it = read("mod-7", &good).unwrap();
+        assert!(it.prefabs.is_empty() && it.maps.is_empty() && it.mode.is_empty() && it.previous_file == 0 && it.pending == 0);
+        assert!(read("mod-8", &good).is_none() && read("../mod-7", &good).is_none());
+        assert_eq!(communitylib::note_from_backup("mod-7", "czero", good.to_string().as_bytes()), None);
+        // values: names and numbers only
+        let t = studio::settings::clean_values("lsm_a_b \"1\"\nrcon_password \"x\"\nbad;name \"2\"\nexec \"x.cfg\"\n");
+        assert!(t.contains("lsm_a_b \"1\"") && !t.contains("rcon") && !t.contains("exec") && !t.contains("bad"), "{t}");
     }
 }

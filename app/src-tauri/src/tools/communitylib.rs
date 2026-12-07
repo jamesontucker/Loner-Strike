@@ -144,6 +144,38 @@ pub fn save(dir: &Path, it: &Installed) -> Result<(), String> {
     crate::sys::write_atomic(&d.join("meta.json"), &serde_json::to_vec_pretty(it).unwrap_or_default()).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntNoteTheInstall", "Couldn't note the install ({{reason}}).").arg("reason", &e).en())
 }
 
+/// An install note from a backup (untrusted), if it can be used: only what Update and Remove need,
+/// and nothing that would let them act on anything but the creation itself. Its files are checked
+/// where they're kept (the map store's records, the blocks in the studios' files); prefabs aren't
+/// in backups, so neither are their notes.
+pub fn note_from_backup(key: &str, game: &str, bytes: &[u8]) -> Option<Installed> {
+    let (model, gb) = parse_key(key)?;
+    let it: Installed = serde_json::from_slice(bytes).ok()?;
+    if it.model != model || it.gb != gb || it.game != game || matches!(it.kind, Kind::Prefab | Kind::Other) {
+        return None;
+    }
+    let mode = if it.kind == Kind::Mode { super::studio::graph::valid_mode_id(&it.mode).then_some(it.mode)? } else { String::new() };
+    let line = |s: &str| s.chars().filter(|c| !c.is_control()).take(120).collect::<String>();
+    Some(Installed {
+        kind: it.kind,
+        model,
+        gb,
+        file: it.file.max(0),
+        md5: it.md5.chars().filter(char::is_ascii_hexdigit).take(32).collect(),
+        name: line(&it.name),
+        author: line(&it.author),
+        game: it.game,
+        section: if crate::content::section(&it.section).is_some() { it.section } else { String::new() },
+        maps: if it.kind == Kind::Map { it.maps.into_iter().filter(|m| crate::archive::safe_map(m)).take(200).collect() } else { vec![] },
+        mode,
+        installed: it.installed,
+        uid: if super::studio::graph::valid_uid(&it.uid) { it.uid } else { String::new() },
+        // (who uploaded it is the community list's to say; no earlier version is kept here, and
+        // none is waiting)
+        ..Default::default()
+    })
+}
+
 fn forget(dir: &Path, model: Model, gb: i64) {
     let d = dir.join(dir_name(model, gb));
     if let Ok(rd) = std::fs::read_dir(&d) {

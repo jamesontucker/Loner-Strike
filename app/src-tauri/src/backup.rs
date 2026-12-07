@@ -1097,6 +1097,20 @@ fn plan(st: &Shared, src: &Source, full: bool, parts: &[String], read_machine: b
             items.push(Item { path: path.clone(), part: PART.into(), kind: KIND.into(), size: bytes.len() as u64 });
             config.insert(path, bytes);
         }
+        // a host's values for those modes' settings: a server's are on its machine
+        if let Some((e, r)) = src.entry.as_ref().filter(|_| read_machine).and_then(|e| Some((e, e.remote.as_ref()?))) {
+            let rels = crate::tools::studio::settings::values_files(&src.game_dir);
+            let names: Vec<&str> = rels.iter().map(String::as_str).collect();
+            let got = if names.is_empty() { vec![] } else { crate::remote::cat_files(r, &format!("{}/{}", crate::remote::server_dir(&e.id), e.game), &names)? };
+            for (rel, bytes) in rels.into_iter().zip(got) {
+                let Some(b) = bytes.filter(|b| b.len() as u64 <= MAX_CONFIG) else { continue };
+                match items.iter_mut().find(|i| i.path == rel) {
+                    Some(i) => i.size = b.len() as u64,
+                    None => items.push(Item { path: rel.clone(), part: PART.into(), kind: KIND.into(), size: b.len() as u64 }),
+                }
+                config.insert(rel, b);
+            }
+        }
         let size = |rel: &str| std::fs::metadata(src.game_dir.join(rel)).ok().filter(|m| m.is_file()).map(|m| m.len());
         if let Some(size) = size(LOGIC).filter(|n| *n <= MAX_CONFIG) {
             items.push(Item { path: LOGIC.into(), part: PART.into(), kind: KIND.into(), size });
@@ -2114,6 +2128,8 @@ impl Restore {
             let to = crate::creations::Place {
                 gdir,
                 dirs: &crate::creations::Dirs::here(),
+                own_game: matches!(self.target, Target::Game(_)),
+                builds_here: matches!(&self.target, Target::Game(i) if self.local.as_ref().is_some_and(|g| g.hl == i.hl && g.name == self.m.game && !g.dedicated)),
                 setups: &setups,
                 plugins: &let_in,
                 build: &|g| {
@@ -2128,6 +2144,7 @@ impl Restore {
             odd += d.refused;
             failed.extend(d.failed);
             notes.extend(d.notes);
+            job.to_build(d.to_build);
         }
         if !failed.is_empty() {
             let shown: Vec<String> = failed.iter().take(5).cloned().collect();
@@ -3600,9 +3617,9 @@ mod tests {
             }
             assert!(made.iter().all(|i| i.part == PART));
             let app = root.join("app");
-            let dirs = Dirs { graphs: app.join("g"), snippets: app.join("s"), library: app.join("l"), community: app.join("c") };
+            let dirs = Dirs { graphs: app.join("g"), snippets: app.join("s"), library: app.join("l"), community: app.join("c"), plugins: app.join("p") };
             let none = HashSet::new();
-            let d = restore_made(&Place { gdir: &to, dirs: &dirs, setups: &none, plugins: &none, build: &|_| Ok(()) }, prefix, &made, &mut r);
+            let d = restore_made(&Place { gdir: &to, dirs: &dirs, own_game, builds_here: false, setups: &none, plugins: &none, build: &|_| Ok(()) }, prefix, &made, &mut r);
             assert!(d.failed.is_empty() && d.notes.is_empty() && d.refused == 0, "{d:?}");
             for (rel, body) in &files {
                 assert_eq!(std::fs::read_to_string(to.join(rel)).ok().as_deref(), Some(*body), "{rel} (own game: {own_game})");

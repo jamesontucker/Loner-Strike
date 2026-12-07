@@ -159,3 +159,30 @@ test("map hints that couldn't be read aren't saved over", async ({ page }) => {
   expect(await step("edit")).toMatchObject({ hints: 1, failed: false, error: "" });
   expect(saves).toEqual([{ hints: [{ kind: "jump", pts: [[9, 9, 9]] }] }]);
 });
+
+test("after a restore: modes to build again, one click where that's safe", async ({ page }) => {
+  await openWeapons(page, []);
+  const built: unknown[] = [];
+  await page.route("**/api/tools/studio/graph/*", (r) => r.fulfill({ json: { graph: { mode: { id: r.request().url().split("/").at(-1) } } } }));
+  await page.route("**/api/tools/studio/compile", (r) => (built.push(r.request().postDataJSON()), r.fulfill({ json: { ok: true } })));
+  await page.evaluate(async () => {
+    const at = (p: string) => import(/* @vite-ignore */ p);
+    const { createElement: h } = (await at("/@id/react")).default;
+    const { createRoot } = (await at("/@id/react-dom/client")).default;
+    const { ToastProvider } = await at("/src/ui.tsx");
+    const { ModesToBuild } = await at("/src/views/Backup.tsx");
+    const box = document.createElement("div");
+    document.body.replaceChildren(box);
+    const modes = [{ id: "arena", name: "Arena", how: "build" }, { id: "risky", name: "Risky", how: "studio" }, { id: "lava", name: "Lava", how: "community" }];
+    createRoot(box).render(h(ToastProvider, null, h(ModesToBuild, { modes, onLeave: () => (document.title = "left") })));
+  });
+  const row = (name: string) => page.getByRole("listitem").filter({ hasText: name });
+  await expect(page.getByRole("button", { name: "Build" })).toHaveCount(1);
+  await expect(row("Lava").getByRole("button", { name: "Open Community" })).toBeVisible();
+  await row("Arena").getByRole("button", { name: "Build" }).click();
+  await expect(row("Arena")).toContainText("Built");
+  expect(built).toEqual([{ graph: { mode: { id: "arena" } } }]);
+  await row("Risky").getByRole("button", { name: "Open in Game Mode Studio" }).click();
+  await expect.poll(() => page.title()).toBe("left");
+  expect(built.length).toBe(1);
+});
