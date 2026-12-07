@@ -24,7 +24,8 @@ pub struct Limits {
 }
 
 /// Asks a machine: its account (from the system's own list), and whether it may run systemd-run
-const ASK: &str = r#"/bin/bash -c 'echo LS-FIRST; /usr/bin/getent passwd "$EUID"; if [ ! -x /usr/bin/systemd-run ]; then echo LS-NONE; elif [ "$EUID" = 0 ]; then /usr/bin/systemd-run --version; elif [ ! -x /usr/bin/sudo ]; then echo LS-NONE; else /usr/bin/sudo -n /usr/bin/systemd-run --version; fi 2>&1; echo LS-LAST'"#;
+/// (in English whatever the machine's language: `parse` knows sudo's no by its words)
+const ASK: &str = r#"/bin/bash -c 'export LC_ALL=C; echo LS-FIRST; /usr/bin/getent passwd "$EUID"; if [ ! -x /usr/bin/systemd-run ]; then echo LS-NONE; elif [ "$EUID" = 0 ]; then /usr/bin/systemd-run --version; elif [ ! -x /usr/bin/sudo ]; then echo LS-NONE; else /usr/bin/sudo -n /usr/bin/systemd-run --version; fi 2>&1; echo LS-LAST'"#;
 
 /// ASK's answer: how to do it, or None when the machine says it can't. An answer that's cut short
 /// or unclear is neither: an Err, asked again the next time.
@@ -39,7 +40,8 @@ fn parse(out: &str) -> Result<Option<Limits>, String> {
     }
     let rest = &said[1..];
     let version = rest.iter().find_map(|l| l.strip_prefix("systemd ")).and_then(|v| v.split(|c: char| !c.is_ascii_digit()).next()?.parse::<u32>().ok());
-    let no = rest.contains(&"LS-NONE") || rest.iter().any(|l| ["sudo: a password is required", "sudo: a terminal is required", "is not in the sudoers", "is not allowed to execute"].iter().any(|s| l.contains(s)));
+    // (sudo-rs says "interactive authentication")
+    let no = rest.contains(&"LS-NONE") || rest.iter().any(|l| ["sudo: a password is required", "sudo: interactive authentication is required", "sudo: a terminal is required", "is not in the sudoers", "is not allowed to execute"].iter().any(|s| l.contains(s)));
     match version {
         Some(v) if v >= SYSTEMD => Ok(Limits::new(who[0], who[5])),
         Some(_) => Ok(None),
@@ -68,10 +70,11 @@ impl Limits {
             .collect()
     }
 
-    /// Everything before the program it runs
+    /// Everything before the program it runs. (A service ignores SIGPIPE unless told not to: a
+    /// command whose connection was cut would go on to its end, where one over SSH stops.)
     fn start(&self) -> String {
         let sudo = if self.user == "root" { "" } else { "/usr/bin/sudo -n " };
-        let mut out = format!("{sudo}/usr/bin/systemd-run --quiet --pipe --wait --collect --description=Loner-Strike --uid={} --working-directory={h} --setenv=HOME={h}", self.user, h = self.home);
+        let mut out = format!("{sudo}/usr/bin/systemd-run --quiet --pipe --wait --collect --description=Loner-Strike -p IgnoreSIGPIPE=no --uid={} --working-directory={h} --setenv=HOME={h}", self.user, h = self.home);
         for p in self.properties() {
             out.push_str(" -p ");
             out.push_str(&crate::remote::shell_quote(&p));
@@ -180,6 +183,7 @@ mod tests {
         assert_eq!(parse(&OK.replace("systemd 249", "systemd 241")), Ok(None));
         assert_eq!(parse(&OK.replace("systemd 249 (249.11-0ubuntu3)\n+PAM", "LS-NONE")), Ok(None));
         assert_eq!(parse(&OK.replace("systemd 249 (249.11-0ubuntu3)\n+PAM", "sudo: a password is required")), Ok(None));
+        assert_eq!(parse(&OK.replace("systemd 249 (249.11-0ubuntu3)\n+PAM", "sudo: interactive authentication is required")), Ok(None));
         // it doesn't say: never taken for a no
         for out in ["", "LS-FIRST\n", "LS-FIRST\nLS-LAST\n", "bash: fork: retry: Resource temporarily unavailable\n", "LS-FIRST\ncs:x:1000:1000:,,,:/home/cs:/bin/bash\nbash: fork: Resource temporarily unavailable\nLS-LAST\n", "LS-LAST\nLS-FIRST\n"] {
             assert!(parse(out).is_err(), "{out:?}");
@@ -204,7 +208,7 @@ mod tests {
     #[test]
     fn it_has_the_games_limits() {
         let s = cs().start();
-        assert!(s.starts_with("/usr/bin/sudo -n /usr/bin/systemd-run ") && s.contains(" --uid=cs ") && s.contains(" --pipe --wait --collect "));
+        assert!(s.starts_with("/usr/bin/sudo -n /usr/bin/systemd-run ") && s.contains(" --uid=cs ") && s.contains(" --pipe --wait --collect ") && s.contains(" -p IgnoreSIGPIPE=no "));
         for l in crate::remote::SANDBOX.lines() {
             let (k, v) = l.split_once('=').unwrap();
             if k.ends_with("Paths") {

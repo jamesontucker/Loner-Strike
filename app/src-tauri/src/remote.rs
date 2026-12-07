@@ -355,10 +355,12 @@ pub fn exec_script(r: &RemoteInfo, text: &str, line: impl FnMut(&str)) -> Result
     exec_stream(r, "bash -s", crate::gamelimits::script(l.as_ref(), text).as_bytes(), line)
 }
 
-/// Writes a file in a server's folder (making the folders it's in), replacing what's in it
+/// Writes a file in a server's folder (making the folders it's in), replacing what's in it: only
+/// once all of it has come, so a connection cut part way leaves the file as it was. (Written into,
+/// not replaced: the file may be a link, or one that shared control's service holds.)
 pub fn write_in(r: &RemoteInfo, path: &str, data: &[u8]) -> Result<(), String> {
     let l = crate::gamelimits::of(r)?;
-    let cmd = format!("p={}; mkdir -p -- \"${{p%/*}}\" && cat > \"$p\"", shell_quote(path));
+    let cmd = write_in_sh(path, data.len());
     let mut last = String::new();
     let code = exec_stream(r, &crate::gamelimits::filter(l.as_ref(), &cmd), data, |l| {
         if !l.trim().is_empty() {
@@ -369,6 +371,13 @@ pub fn write_in(r: &RemoteInfo, path: &str, data: &[u8]) -> Result<(), String> {
         return Err(problem(&last).unwrap_or_else(|| crate::i18n::Msg::new("remote.couldntSave", "Couldn't save {{path}} ({{reason}}).").arg("path", path).arg("reason", &last).en()));
     }
     Ok(())
+}
+
+fn write_in_sh(path: &str, size: usize) -> String {
+    format!(
+        "p={}; t=$(mktemp) && cat > \"$t\" && [ \"$(stat -c %s \"$t\")\" = {size} ] && mkdir -p -- \"${{p%/*}}\" && cat \"$t\" > \"$p\"; c=$?; [ -z \"$t\" ] || rm -f -- \"$t\"; [ $c = 0 ]",
+        shell_quote(path)
+    )
 }
 
 /// After a file's content, when it came whole
