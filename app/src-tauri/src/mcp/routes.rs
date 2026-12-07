@@ -626,43 +626,184 @@ fn user_only(why: &str) -> Policy {
 
 use super::prompt::{self, quoted};
 
-/// What a request is for, from the fields its route acts on (never another an agent added to
-/// mislead): " (key "mod-5")", "" for none.
+/// What a question shows of a request's body: for every route that asks and takes one, the fields
+/// that say what it's done to, exactly as its handler reads them (a field it doesn't read could be
+/// anything an agent likes). "a.b": inside it. None: the question's own words say it all, or the
+/// path does. The test every_question_shows_what_its_route_acts_on checks this against the
+/// handlers' own structs: a new route that asks needs a line here.
+pub const SHOWN: &[(&str, &[&str])] = &[
+    ("/api/safety/restore", &["id", "seq"]),
+    ("/api/safety/undo", &["from", "to"]),
+    ("/api/roles/server/:id/settings", &["settings"]),
+    ("/api/admins/supporters", &["honor", "slots"]),
+    ("/api/admins/settings", &["donate", "perks", "abilities"]),
+    ("/api/admins/person", &["expires", "note"]),
+    ("/api/admins/remove", &[]),
+    ("/api/admins/kick", &["reason"]),
+    ("/api/admins/ban", &[]),
+    ("/api/app/direct", &["on"]),
+    ("/api/app/game", &["hl", "game"]),
+    ("/api/app/launch", &["map", "mode", "bots", "menu", "restart", "settings", "lang"]),
+    ("/api/app/mode-settings", &["mode", "cvar", "value"]),
+    ("/api/app/open-url", &["url"]),
+    ("/api/app/saved-settings/reset", &["what", "mode"]),
+    ("/api/app/servers-folder", &["dir"]),
+    ("/api/app/storage/clear", &["what"]),
+    ("/api/backup/app-prefs", &["file"]),
+    ("/api/backup/restore", &["file", "index", "target", "machine", "server", "name", "parts", "password", "skip_secrets", "plugin_code", "update_mods"]),
+    ("/api/browser/connect", &["address", "game", "password"]),
+    ("/api/browser/favorite", &["address", "on"]),
+    ("/api/cmd", &[]),
+    ("/api/gb/add-file", &["section"]),
+    ("/api/gb/install", &["mod", "file", "section"]),
+    ("/api/gb/uninstall", &["mod", "section"]),
+    ("/api/lists", &[]),
+    ("/api/mapcopy", &["maps", "update"]),
+    ("/api/mods/plugins/remove", &["name", "pack"]),
+    ("/api/navs/learn", &["maps", "relearn"]),
+    ("/api/navs/send", &["map"]),
+    ("/api/servers", &["name", "game", "visibility", "password"]),
+    ("/api/servers/:id", &["name", "visibility", "map", "maxplayers", "port", "password", "listen_ip", "public_address", "ls_listed", "own_copies"]),
+    ("/api/servers/:id/:action", &["mode", "force", "restart"]),
+    ("/api/servers/:id/hltv/:action", &["name"]),
+    ("/api/servers/:id/chatty", &["enabled", "model"]),
+    ("/api/servers/:id/crashes/alerts", &["discord"]),
+    ("/api/servers/:id/console/send", &[]),
+    ("/api/servers/:id/webstatus", &["enabled", "domain", "origins", "counter", "mode", "token", "discord_live", "discord_busy", "fastdl"]),
+    ("/api/servers/import", &[]),
+    ("/api/servers/remote", &["name", "game", "host", "user", "key", "ssh_port", "port"]),
+    ("/api/servers/remote/probe", &["name", "game", "host", "user", "key", "ssh_port", "port"]),
+    ("/api/setup/install", &["components", "games", "hl", "repair"]),
+    ("/api/setup/uninstall", &["components", "games", "hl"]),
+    ("/api/setup/use-our-brain", &["hl", "game"]),
+    ("/api/smartchat/download", &["id", "turn_on", "choose"]),
+    ("/api/smartchat/remove", &["id"]),
+    ("/api/smartchat/set", &["enabled", "model"]),
+    ("/api/sounds/add", &["pool"]),
+    ("/api/sounds/addon", &["id", "on"]),
+    ("/api/sounds/pack", &["id", "action"]),
+    ("/api/tools/assets/add-file", &["kind"]),
+    ("/api/tools/assets/adopt", &["kind", "project", "path", "rename"]),
+    ("/api/tools/assets/import", &["kind", "name", "rename"]),
+    ("/api/tools/assets/model/remove", &["folder", "path"]),
+    ("/api/tools/assets/texture/save", &["name", "size", "wad"]),
+    ("/api/tools/balance/start", &["map", "mode", "minutes", "bots", "server", "runs", "skills", "weapon", "against"]),
+    ("/api/tools/callouts/:name", &[]),
+    ("/api/tools/classes/one", &["name"]),
+    ("/api/tools/classes/save", &["classes"]),
+    ("/api/tools/classes/send", &["classes", "remove"]),
+    ("/api/tools/community/go-back", &["key"]),
+    ("/api/tools/community/publish/:map", &["title", "author"]),
+    ("/api/tools/community/publish-class/:name", &["title", "author"]),
+    ("/api/tools/community/publish-creature/:name", &["title", "author"]),
+    ("/api/tools/community/publish-mode/:id", &["title", "author"]),
+    ("/api/tools/community/publish-prefab/:id", &["title", "author"]),
+    ("/api/tools/community/publish-weapon/:name", &["title", "author"]),
+    ("/api/tools/community/register", &["url", "file"]),
+    ("/api/tools/community/remix-map", &["model", "id"]),
+    ("/api/tools/community/report", &["model", "id", "reason", "note"]),
+    ("/api/tools/community/reveal", &["file"]),
+    ("/api/tools/community/server/:id", &["maps", "modes"]),
+    ("/api/tools/community/try", &["model", "id", "file"]),
+    ("/api/tools/community/uninstall", &["key"]),
+    ("/api/tools/community/unlist", &["key", "action"]),
+    ("/api/tools/community/update", &["key"]),
+    ("/api/tools/compile/logs/open", &["map", "which"]),
+    ("/api/tools/compile/start", &["name", "preset", "install"]),
+    ("/api/tools/creatures/send", &["types", "remove"]),
+    ("/api/tools/creatures/send-modes", &["modes", "types"]),
+    ("/api/tools/creatures/waves/reset", &["mode"]),
+    ("/api/tools/demos/clip", &["at", "name", "from", "to", "format"]),
+    ("/api/tools/demos/delete", &["at", "name"]),
+    ("/api/tools/demos/play", &["at", "name"]),
+    ("/api/tools/demos/rename", &["at", "name", "to"]),
+    ("/api/tools/demos/reveal", &["at", "name"]),
+    ("/api/tools/doctor/:name/copy", &["files"]),
+    ("/api/tools/editor/assets/copy", &["to"]),
+    ("/api/tools/editor/components/save-pack", &["map", "mode"]),
+    ("/api/tools/editor/content/delete", &["path", "confirm"]),
+    ("/api/tools/editor/content/reveal", &["folder", "path"]),
+    ("/api/tools/editor/open-recent", &["index"]),
+    ("/api/tools/editor/prefabs/delete", &["id"]),
+    ("/api/tools/editor/prefabs/save", &["name", "replace"]),
+    ("/api/tools/editor/project/action", &["action", "path", "name"]),
+    ("/api/tools/editor/save", &["as"]),
+    ("/api/tools/health/start", &["map", "mode", "minutes", "bots", "server", "runs", "skills", "weapon", "against"]),
+    ("/api/tools/hints/:name/import", &["name"]),
+    ("/api/tools/hints/:name/save", &[]),
+    ("/api/tools/overview/:name/install", &["format", "res"]),
+    ("/api/tools/playercfg/remove", &["game"]),
+    ("/api/tools/playercfg/restore", &["game"]),
+    ("/api/tools/playercfg/save", &["game"]),
+    ("/api/tools/plugins/delete", &["folder", "name"]),
+    ("/api/tools/plugins/file", &["folder", "name"]),
+    ("/api/tools/plugins/import", &["id", "renames"]),
+    ("/api/tools/plugins/rename", &["folder", "name", "to"]),
+    ("/api/tools/plugins/reset", &["folder", "name"]),
+    ("/api/tools/plugins/reveal", &["folder", "name"]),
+    ("/api/tools/plugins/try", &["folder", "name"]),
+    ("/api/tools/plugins/untry", &["name", "restart"]),
+    ("/api/tools/spray/design/delete", &["id"]),
+    ("/api/tools/spray/design/save", &["id", "name"]),
+    ("/api/tools/spray/install", &["games"]),
+    ("/api/tools/spray/restore", &["game"]),
+    ("/api/tools/spray/use", &["name"]),
+    ("/api/tools/studio/compile", &["graph.mode.id", "graph.mode.name", "debug"]),
+    ("/api/tools/studio/graph/:id", &["graph.mode.id", "graph.mode.name"]),
+    ("/api/tools/studio/library/:id", &[]),
+    ("/api/tools/studio/mode-settings", &["mode", "values", "reset", "reset_all"]),
+    ("/api/tools/studio/playtest", &["graph.mode.id", "graph.mode.name"]),
+    ("/api/tools/studio/snippet/:id", &[]),
+    ("/api/tools/studio/source", &["graph.mode.id", "graph.mode.name", "debug"]),
+    ("/api/tools/studio/switch", &["mode", "map"]),
+    ("/api/tools/studio/testrun", &["graph.mode.id", "graph.mode.name"]),
+    ("/api/tools/weapons/one", &["name"]),
+    ("/api/tools/weapons/save", &["weapons"]),
+    ("/api/tools/weapons/send", &["weapons", "remove"]),
+    ("/api/voice/:action", &[]),
+    ("/api/voice/prefs", &["lang", "size"]),
+];
+
+/// What a request is for, from those fields: " (key "mod-5", restart true)", "" for none.
 fn named(route: &str, body: &Value) -> String {
-    let fields: &[&str] = match route {
-        "/api/gb/install" => &["mod", "file", "section"],
-        "/api/gb/uninstall" => &["mod", "section"],
-        // (a pack when one's given, else the plugin: plugins.rs)
-        "/api/mods/plugins/remove" if pack_of(body).is_some() => &["pack"],
-        "/api/mods/plugins/remove" => &["name"],
-        "/api/smartchat/remove" | "/api/tools/editor/prefabs/delete" => &["id"],
-        "/api/smartchat/download" => &["model"],
-        "/api/safety/restore" => &["id", "seq"],
-        "/api/navs/send" => &["map"],
-        "/api/tools/community/uninstall" | "/api/tools/community/update" | "/api/tools/community/go-back" => &["key"],
-        "/api/tools/community/unlist" => &["key", "action"],
-        "/api/tools/community/register" => &["url", "file"],
-        "/api/tools/community/report" => &["model", "id", "reason"],
-        "/api/tools/creatures/waves/reset" => &["mode"],
-        "/api/tools/demos/delete" | "/api/tools/demos/play" | "/api/tools/demos/reveal" | "/api/tools/demos/clip" => &["at", "name"],
-        "/api/tools/plugins/delete" | "/api/tools/plugins/reveal" => &["folder", "name"],
-        "/api/tools/editor/content/delete" => &["path"],
-        "/api/tools/assets/model/remove" => &["folder", "path"],
-        _ => &[],
-    };
+    let all = SHOWN.iter().find(|(p, _)| *p == route).map(|(_, f)| *f).unwrap_or_default();
+    // (a pack when one's given, else the plugin: plugins.rs)
+    let pack = pack_of(body).is_some();
+    let fields = all.iter().filter(|f| route != "/api/mods/plugins/remove" || (**f == "pack") == pack);
     let mut said: Vec<String> = fields
-        .iter()
-        .filter_map(|k| match &body[*k] {
-            Value::String(v) if !v.trim().is_empty() => Some(format!("{k} {}", quoted(v))),
-            Value::Number(n) => Some(format!("{k} {n}")),
-            _ => None,
+        .filter_map(|f| {
+            let k = f.rsplit('.').next().unwrap_or(f);
+            let v = f.split('.').fold(body, |v, k| &v[k]);
+            if secret_key(k) {
+                return (!v.is_null()).then(|| format!("{k} (hidden)"));
+            }
+            let v = value_shown(v)?;
+            Some(format!("{k} {v}"))
         })
         .collect();
     // (what it acts on when it isn't said)
-    if fields.contains(&"section") && body.get("section").is_none() {
+    if ["/api/gb/install", "/api/gb/uninstall"].contains(&route) && body.get("section").is_none() {
         said.push(format!("section {}", quoted("maps")));
     }
     if said.is_empty() { String::new() } else { format!(" ({})", said.join(", ")) }
+}
+
+/// One value of a body as a question shows it; None for nothing.
+fn value_shown(v: &Value) -> Option<String> {
+    const MAX: usize = 200;
+    match v {
+        Value::Null => None,
+        Value::Bool(b) => Some(b.to_string()),
+        Value::Number(n) => Some(n.to_string()),
+        Value::String(s) => (!s.trim().is_empty()).then(|| format!("\"{}\"", prompt::shown(s, MAX))),
+        Value::Array(a) if a.is_empty() => None,
+        Value::Array(a) => {
+            // (names, or things that have one)
+            let names: Vec<&str> = a.iter().filter_map(|x| x.as_str().or_else(|| x["name"].as_str())).collect();
+            Some(if names.len() == a.len() { prompt::listed(names) } else { prompt::shown(&v.to_string(), MAX) })
+        }
+        Value::Object(o) => (!o.is_empty()).then(|| prompt::shown(&v.to_string(), MAX)),
+    }
 }
 
 /// The plugin pack a removal is for, as its route reads it.
@@ -728,17 +869,11 @@ pub fn server_in(path: &str) -> Option<&str> {
     (!id.is_empty() && !["select", "import", "remote", "pick-folder", "pick-key", "machines"].contains(&id)).then_some(id)
 }
 
-/// The lists in a request's body that say what it's about, only the ones its route reads:
-/// (field, whether it names servers).
-pub fn lists_in(path: &str) -> &'static [(&'static str, bool)] {
+/// The lists of servers in a request's body, only the ones its route reads.
+pub fn servers_in(path: &str) -> &'static [&'static str] {
     match path {
-        "/api/lists" => &[("members", true)],
-        "/api/tools/weapons/send" => &[("servers", true), ("weapons", false), ("remove", false)],
-        "/api/tools/classes/send" => &[("servers", true), ("classes", false), ("remove", false)],
-        "/api/tools/creatures/send" => &[("servers", true), ("types", false), ("remove", false)],
-        "/api/tools/creatures/send-modes" => &[("servers", true), ("types", false), ("modes", false)],
-        "/api/mapcopy" => &[("servers", true), ("maps", false), ("update", false)],
-        "/api/setup/install" | "/api/setup/uninstall" => &[("components", false)],
+        "/api/lists" => &["members"],
+        "/api/tools/weapons/send" | "/api/tools/classes/send" | "/api/tools/creatures/send" | "/api/tools/creatures/send-modes" | "/api/mapcopy" => &["servers"],
         _ => &[],
     }
 }
@@ -753,8 +888,15 @@ fn ask_all(asks: &[&str]) -> Option<Policy> {
     (!asks.is_empty()).then(|| Policy::Ask(asks.join("; and ")))
 }
 
-/// What an agent may do with one request.
+/// What an agent may do with one request. A question says what it's done to (SHOWN).
 pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
+    match decide(method, path, body) {
+        Policy::Ask(what) => Policy::Ask(format!("{what}{}", named(route_for(method, path).unwrap_or(""), body))),
+        p => p,
+    }
+}
+
+fn decide(method: &str, path: &str, body: &Value) -> Policy {
     let Ok(path) = canonical(path) else {
         return Policy::UserOnly("That path isn't a plain route path (no query, %, \\, . or .. parts).".into());
     };
@@ -1012,7 +1154,7 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
         return Policy::Ask(what);
     }
     if let Some((_, what)) = outward.iter().find(|(p, _)| *p == route) {
-        return Policy::Ask(format!("{what}{}", named(route, body)));
+        return Policy::Ask(what.to_string());
     }
     // what the typed tools ask about (overwriting, replacing unsaved work, the game): asked
     // here too, so app_call is never the way round (test typed_tools_are_never_stronger_than_app_call)
@@ -1115,11 +1257,14 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
         }
     }
     if route == "/api/gb/uninstall" || route == "/api/mods/plugins/remove" || route == "/api/smartchat/remove" {
-        return Policy::Ask(format!("{}{}", match route {
-            "/api/gb/uninstall" => "remove a download from GameBanana",
-            "/api/mods/plugins/remove" => "remove a plugin or plugin pack of yours",
-            _ => "remove a chat model",
-        }, named(route, body)));
+        return Policy::Ask(
+            match route {
+                "/api/gb/uninstall" => "remove a download from GameBanana",
+                "/api/mods/plugins/remove" => "remove a plugin or plugin pack of yours",
+                _ => "remove a chat model",
+            }
+            .into(),
+        );
     }
     if route == "/api/sounds/pack" && b("action").and_then(Value::as_str) == Some("remove") {
         return Policy::Ask("remove a sound pack".into());
@@ -1217,10 +1362,10 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
     let last = parts.last().copied().unwrap_or("");
     let risky = ["delete", "remove", "uninstall", "clear", "reset", "restore", "rebuild", "untry", "unban"];
     if risky.iter().any(|w| last.contains(w)) && last != "unban" {
-        return Policy::Ask(format!("{}{} ({route})", last.replace('-', " "), named(route, body)));
+        return Policy::Ask(format!("{} ({route})", last.replace('-', " ")));
     }
     if route.contains("/delete") || route.contains("/remove") {
-        return Policy::Ask(format!("delete or remove something{} ({route})", named(route, body)));
+        return Policy::Ask(format!("delete or remove something ({route})"));
     }
     if CHANGES.contains(&route) {
         return Policy::Change;
