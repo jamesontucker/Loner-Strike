@@ -948,7 +948,7 @@ new userAcceptRestore[33];
 enum _:clanInfo { CLAN_ID, CLAN_LEVEL, CLAN_POINTS, CLAN_NUGGET,CLAN_KILLS, CLAN_MEMBERS, Trie:CLAN_STATUS, CLAN_NAME[64] , CLAN_HEALTH, CLAN_DAMAGECLASS, CLAN_DAMAGEPLAYER, CLAN_CRITIC,CLAN_COOLDOWN,CLAN_EXPDROP, CLAN_NUGGETDROP, CLAN_INFO[64], CLAN_MOTD[20], CLAN_UPGRADETIME};
 enum _:statusInfo { STATUS_NONE, STATUS_MEMBER, STATUS_DEPUTY, STATUS_LEADER };
 
-new chosenName[33][64], clan[33], chosenId[33], Array:bbClans;
+new chosenName[33][64], clan[33], chosenId[33], chosenFlag[33], Array:bbClans;
 new bool:pageClan[33];
 new userClanSend[33];
 

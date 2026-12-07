@@ -182,7 +182,7 @@ public settingAdmin(id){
 	if(isSuperAdmin(id)){
 	
 		menu_additem(menu, "A player's blocks");
-		menu_additem(menu, "\rPasswords");
+		menu_additem(menu, "\rClear a password");
 		menu_additem(menu, "\yBring back");
 	}
 	menu_display(id, menu, 0);
@@ -468,6 +468,57 @@ public offHelp(id){
 	set_rendering(id, kRenderFxGlowShell, 0, 0, 0, kRenderNormal, 0);
 }
 
+new userClearPassword[33];
+
+public clearPasswordMenu(id, target){
+	
+	if(!isSuperAdmin(id) || !is_user_connected(target)) return;
+	
+	if(strlen(userPassword[target]) < 2){
+		chatPrint(id, PREFIX_LINE, "^3%s^1 doesn't have a password", userName[target]);
+		return;
+	}
+	userClearPassword[id] = get_user_userid(target);
+	
+	new menu = menu_create(fmt("\r[BaseBuilder]\y Clear the password of\r %s\y?^n\wWhoever is playing under that name now gets the account", userName[target]), "clearPasswordMenu_2");
+	
+	menu_additem(menu, "Yes");
+	menu_additem(menu, "No");
+	
+	menu_display(id, menu, 0);
+}
+public clearPasswordMenu_2(id, menu, item){
+	
+	menu_destroy(menu);
+	
+	if(item != 0 || !isSuperAdmin(id) || !playerLogged(id)) return PLUGIN_HANDLED;
+	
+	new target = find_player("k", userClearPassword[id]);
+	
+	if(!target || !is_user_connected(target)){
+		chatPrint(id, PREFIX_LINE, "That player has left the server!");
+		return PLUGIN_HANDLED;
+	}
+	if(!sqlConnected || !userLoaded[target]){
+		chatPrint(id, PREFIX_LINE, "That account isn't loaded yet, try again");
+		return PLUGIN_HANDLED;
+	}
+	
+	// the automatic login goes with it
+	copy(userPassword[target], sizeof(userPassword[]) - 1, "_");
+	copy(userIp[target], sizeof(userIp[]) - 1, "_");
+	copy(userSid[target], sizeof(userSid[]) - 1, "_");
+	userLogged[target] = false;
+	saveStatsSql(target, 1);
+	
+	logBB(id, LOG_ACCOUNT, "clear", "cleared the password of [%s]", userName[target]);
+	
+	chatPrint(target, PREFIX_LINE, "Admin^3 %s^1 cleared your password, set a new one with^3 /account", userName[id]);
+	chatPrint(id, PREFIX_LINE, "You cleared the password of^3 %s", userName[target]);
+	
+	return PLUGIN_HANDLED;
+}
+
 public choosePlayer(id, item){
 	
 	if(!is_user_connected(id)) return;
@@ -622,9 +673,8 @@ public choosePlayer_2(id, menu, item){
 		
 		}
 		case MENU_PASSWORD:{
-			chatPrint(target, PREFIX_LINE, "Admin^3 %s^1 is giving you your password", userName[id]);
-			chatPrint(target, PREFIX_LINE, "Your password:^3 %s", userPassword[target]);
-			chatPrint(id, PREFIX_LINE, "You gave^3 %s^1 their password", userName[target]);
+			clearPasswordMenu(id, target);
+			return PLUGIN_CONTINUE;
 		}
 		case MENU_GIVING_VIP:{
 			cmd_execute(id, "messagemode Amount_to_add");

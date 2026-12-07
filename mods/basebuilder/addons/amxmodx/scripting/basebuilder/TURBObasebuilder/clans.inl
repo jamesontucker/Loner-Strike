@@ -458,6 +458,8 @@ public avansClanMenu(id){
 	showMenu(id, B1 | B2 | B3 | B0  , gText, -1, "avansClanMenu"  );
 }
 public avansClanMenu_2(id, item){
+	if (item > 1 || !hasClanRank(id, STATUS_DEPUTY)) return;
+	
 	switch(item){
 		case 0:{
 			new bbClan[clanInfo];
@@ -744,6 +746,7 @@ public leaderMenu_2(id, menu, item){
 		globalClanMenu(id);
 		return;
 	}
+	if (!hasClanRank(id, STATUS_DEPUTY)) return;
 	
 	switch (item) {
 		case 0: {
@@ -843,7 +846,7 @@ public motdClanMenu(id){
 
 
 public motdClanMenu_2(id, menu, item){
-	if (!is_user_connected(id) || !clan[id] || !(get_user_status(id) >  STATUS_MEMBER)) return;
+	if (!hasClanRank(id, STATUS_DEPUTY)) return;
 	
 	if(item == MENU_EXIT){
 		menu_destroy(menu);
@@ -876,7 +879,7 @@ public motdClanMenu_2(id, menu, item){
 	}
 }
 public checkCodeMotd(id){
-	if(!(get_user_status(id) > STATUS_MEMBER || is_user_connected(id) || clan[id])) return PLUGIN_CONTINUE;
+	if(!hasClanRank(id, STATUS_DEPUTY)) return PLUGIN_HANDLED;
 	
 	new bbClan[clanInfo];
 	ArrayGetArray(bbClans, get_clan_id(clan[id]), bbClan);
@@ -945,7 +948,7 @@ public disbandMenu_2(id, menu, item){
 }
 
 public checkNameClan(id){
-	if(!(get_user_status(id) == STATUS_LEADER || is_user_connected(id) || clan[id])) return;
+	if(!hasClanRank(id, STATUS_LEADER)) return;
 	
 	new nameClan[17];
 	read_args(nameClan, sizeof(nameClan) - 1);
@@ -993,7 +996,7 @@ public upgradeClanMenu(id){
 }
 
 public upgradeClanMenu_2(id, item){
-	if (!is_user_connected(id) || !clan[id]) return;
+	if (item > 6 || !hasClanRank(id, STATUS_DEPUTY)) return;
 	
 	new bbClan[clanInfo], upgradedSkill, upgradedSkillName[33];	
 	ArrayGetArray(bbClans, get_clan_id(clan[id]), bbClan);
@@ -1144,6 +1147,8 @@ public inviteMenu_2(id, menu, item){
 		return ;
 	}
 
+	if (!hasClanRank(id, STATUS_DEPUTY)) return;
+
 	new target = menuList[id][item];
 
 	if (!is_user_connected(target)) {
@@ -1188,6 +1193,12 @@ public inviteConfirmMenu_2(id, menu, item){
 		case 0:{
 			if (!is_user_connected(target)) {
 				chatPrint(id, PREFIX_NORMAL, "The player who invited you has left the server");
+				return;
+			}
+		
+			// still someone who can invite, and the invited player still without a clan
+			if (clan[id] || !playerLogged(id) || get_user_status(target) < STATUS_DEPUTY) {
+				chatPrint(id, PREFIX_NORMAL, "You can't join that clan now.");
 				return;
 			}
 		
@@ -1238,7 +1249,8 @@ public memberMenu_2(id, menu, item){
 		return PLUGIN_HANDLED;
 	}
 
-	if (clan[userId]) chosenId[id] = get_user_userid(userId);
+	chosenId[id] = (userId && clan[userId] == clan[id]) ? get_user_userid(userId) : 0;
+	chosenFlag[id] = flag;
 
 	if (flag == STATUS_LEADER) {
 		chatPrint(id, PREFIX_NORMAL, "You can't manage the clan's leader!");
@@ -1248,7 +1260,7 @@ public memberMenu_2(id, menu, item){
 		return PLUGIN_HANDLED;
 	}
 
-	if(get_user_status(id) == STATUS_DEPUTY && get_user_status(userId) == STATUS_DEPUTY){
+	if(get_user_status(id) == STATUS_DEPUTY && flag == STATUS_DEPUTY){
 		chatPrint(id, PREFIX_NORMAL, "You can't manage someone of your own rank!");
 		loadStatsSql(id, 8);
 		return PLUGIN_HANDLED;
@@ -1290,8 +1302,18 @@ public member_options_menu_handle(id, menu, item){
 
 	menu_item_getinfo(menu, item, itemAccess, itemData, sizeof(itemData), _, _, itemCallback);
 
+	new choice = str_to_num(itemData);
+	if (!hasClanRank(id, choice == 4 ? STATUS_DEPUTY : STATUS_LEADER)) return PLUGIN_HANDLED;
+
+	// the chosen member's rank now, not when the menu opened
+	new rank = chosenFlag[id], target = chosenId[id] ? find_player("k", chosenId[id]) : 0;
+	if (target) rank = (clan[target] == clan[id]) ? get_user_status(target) : STATUS_LEADER;
+	if (rank >= get_user_status(id)) {
+		chatPrint(id, PREFIX_NORMAL, "You can't do that!");
+		return PLUGIN_HANDLED;
+	}
 	
-	switch (str_to_num(itemData)) {
+	switch (choice) {
 		case 1:   update_member(id, STATUS_LEADER);
 		case 2:	update_member(id, STATUS_DEPUTY);
 		case 3:	update_member(id, STATUS_MEMBER);
@@ -1418,7 +1440,7 @@ public depositNuggetHandle(id){
 
 
 public  updateInfo(id){
-	if (!is_user_connected(id) || !clan[id]|| !playerLogged(id)) return;
+	if (!hasClanRank(id, STATUS_LEADER)) return;
 
 	
 	new bbClan[clanInfo];
@@ -1487,6 +1509,14 @@ stock get_user_status(id){
 	TrieGetCell(Trie:get_clan_info(clan[id], CLAN_STATUS), userName[id], status);
 	
 	return status;
+}
+// Checked when a clan action happens: its prompts are commands anyone can type, and ranks change under an open menu
+stock bool:hasClanRank(id, status){
+	if (!is_user_connected(id)) return false;
+	if (clan[id] && playerLogged(id) && get_clan_id(clan[id]) && get_user_status(id) >= status) return true;
+	
+	chatPrint(id, PREFIX_NORMAL, "You can't do that!");
+	return false;
 }
 stock save_member(id, status = 0, change = 0, const name[] = ""){
 	new queryData[256], safeName[130];
