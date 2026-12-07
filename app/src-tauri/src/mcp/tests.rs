@@ -906,14 +906,14 @@ fn the_console_allowlist() {
     }
     // a secret named anywhere, the owner's own commands, and anything unknown: asked
     for line in [
-        "amx_cvar sv_password x", "amx_cvar \"sv_password\" x", "\"sv_password\" x", "\"SV_Password\" \"x\"", "amx_sql_pass x", "say \"sv_password\"", "sv_lan 1", "sv_rcon_banpenalty 0",
+        "amx_cvar sv_password x", "amx_cvar \"sv_password\" x", "\"sv_password\" x", "\"SV_Password\" \"x\"", "amx_sql_pass x", "sv_lan 1", "sv_rcon_banpenalty 0",
         "\"quit\"", "\"exec\" x", "EXEC x", "exec\"x.cfg\"", "alias x y", "amx_rcon status", "amx_cvar mp_timelimit 5", "amx_addadmin me z", "amx_default_access z", "log on", "logaddress_add 1.2.3.4 1",
         "meta unload 1", "amxx pause x", "servercfgfile x.cfg", "gm_fastdl x", "sv_ls_voice_feed 1.2.3.4:1", "amx_whatever", "nosuchthing 1", "\"mp_timelimit\" 5", "say h\u{e9}",
     ] {
         assert!(matches!(console_policy(line, true), Ok(Console::Ask(_))), "{line} -> {:?}", console_policy(line, true));
         assert!(console_policy(line, false).is_err(), "{line} with changes off");
     }
-    for line in ["mp_timelimit 5", "sv_gravity 600", "hostname \"My server\"", "say hello", "bot_kick", "gm_bots count 4"] {
+    for line in ["mp_timelimit 5", "sv_gravity 600", "hostname \"My server\"", "say hello", "say the password is on our Discord", "say \"sv_password\"", "bot_kick", "gm_bots count 4"] {
         assert_eq!(console_policy(line, true), Ok(Console::Change), "{line}");
     }
 }
@@ -1686,6 +1686,67 @@ async fn roles_and_imports_ask_naming_the_target() {
     let off = t(false, true, false, 0);
     let r = call_tool(&off, "app_call", json!({"method": "POST", "path": "/api/admins/person", "body": {"id": "STEAM_0:1:5", "role": "owner"}})).await;
     assert!(text(&r).contains("Changes are off") && off.asked.lock().unwrap().is_empty());
+}
+
+/// Changing the map or mode, removing and uninstalling say what.
+#[tokio::test]
+async fn questions_name_the_map_the_mode_and_what_goes() {
+    let q = |p: &str, b: Value| match routes::policy("POST", p, &b) {
+        routes::Policy::Ask(q) => q,
+        other => panic!("{p} {b} -> {other:?}"),
+    };
+    for (p, b, words) in [
+        ("/api/cmd", json!({"cmd": "gm_map", "args": ["de_dust2"]}), vec!["map to de_dust2"]),
+        ("/api/cmd", json!({"cmd": "gm_mode", "args": ["gungame", "de_aztec"]}), vec!["mode to gungame de_aztec"]),
+        ("/api/cmd", json!({"cmd": "gm_restartmap"}), vec!["restart the map"]),
+        ("/api/cmd", json!({"cmd": "gm_presetdel", "args": ["friday"]}), vec!["\"friday\""]),
+        ("/api/gb/uninstall", json!({"mod": 42, "section": "skins"}), vec!["mod 42", "\"skins\""]),
+        ("/api/mods/plugins/remove", json!({"name": "my_plugin"}), vec!["\"my_plugin\""]),
+        ("/api/tools/community/uninstall", json!({"key": "mod-5"}), vec!["\"mod-5\""]),
+        ("/api/tools/plugins/delete", json!({"folder": "mine", "name": "x.sma"}), vec!["\"mine\"", "\"x.sma\""]),
+    ] {
+        let said = q(p, b);
+        assert!(words.iter().all(|w| said.contains(w)), "{said}");
+    }
+    // nothing to name, the wrong types, and names made to mislead
+    assert!(!q("/api/gb/uninstall", json!({})).contains("()") && !q("/api/gb/uninstall", json!({"mod": null, "section": ["x"]})).contains("()"));
+    let said = q("/api/mods/plugins/remove", json!({"name": "x\u{202e}\" and nothing else\n"}));
+    assert!(!said.contains('\u{202e}') && !said.contains('\n') && said.matches('"').count() == 2, "{said}");
+}
+
+/// A plugin's source reaches an agent as it is, and what was hidden from one is never saved back.
+#[tokio::test]
+async fn hidden_values_are_never_saved_back() {
+    let source = "new g_password[32]\r\nget_cvar_string(\"sv_password\", g_password, 31)\r\n// SecretAgent's token\r\n";
+    let mut v = json!({"text": source, "name": "x.sma", "players": ["SecretAgent"], "map": "zm_secret_lab", "note": "The password is on Discord"});
+    let before = v.clone();
+    routes::redact_source(&mut v);
+    assert_eq!(v, before);
+    // only a plugin's own text is source: anything else has every password hidden
+    let mut v = json!({"text": "x = sv_password\nsv_password = hunter2\n", "note": "sv_password = hunter2", "password": "hunter2"});
+    routes::redact_source(&mut v);
+    assert!(v["text"].as_str().unwrap().contains("hunter2") && !v["note"].to_string().contains("hunter2") && v["password"] == "(hidden)", "{v}");
+    let mut v = json!({"text": "sv_password = hunter2\r\nok\r\n"});
+    routes::redact(&mut v);
+    assert!(!v.to_string().contains("hunter2") && v["text"].as_str().unwrap().ends_with("\r\nok\r\n"), "{v}");
+    for (tool, args, source) in [
+        ("plugin_read", json!({"folder": "mine", "name": "x.sma"}), true), ("app_call", json!({"method": "get", "path": "/api/tools/plugins/file"}), true),
+        ("app_call", json!({"method": "GET", "path": "/api/safety/version"}), false), ("app_call", json!({"method": "POST", "path": "/api/tools/plugins/file"}), false), ("console_log", json!({"path": "/api/tools/plugins/file"}), false),
+    ] {
+        assert_eq!(routes::is_source(tool, &args), source, "{tool} {args}");
+    }
+    let mut v = json!({"text": "sv_password hunter2\nmp_timelimit 5\n", "password": "hunter2"});
+    routes::redact(&mut v);
+    assert!(!v.to_string().contains("hunter2") && v["text"].as_str().unwrap().ends_with("\nmp_timelimit 5\n"), "{v}");
+    let on = t(true, true, false, 0);
+    for body in [json!({"text": v["text"]}), json!({"a": [{"password": "(hidden)"}]}), json!({"x": "••••"})] {
+        assert!(routes::has_mask(&body), "{body}");
+        let r = call_tool(&on, "app_call", json!({"method": "POST", "path": "/api/servers/mine/start", "body": body})).await;
+        assert_eq!(r["isError"], true);
+        assert!(text(&r).contains("hidden"), "{}", text(&r));
+    }
+    assert!(!on.calls.lock().unwrap().iter().any(|c| c.starts_with("POST")), "nothing sent");
+    assert!(!routes::has_mask(&json!({"text": source, "name": "(hidden)"})));
 }
 
 /// One request that changes several sensitive things asks about all of them, a refused field

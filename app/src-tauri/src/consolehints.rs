@@ -144,8 +144,7 @@ fn parse_value(reply: &str, name: &str) -> Option<String> {
 
 /// A setting whose value isn't shown.
 fn secret(name: &str) -> bool {
-    let n = name.to_ascii_lowercase();
-    ["password", "passwd", "token", "secret", "webhook", "_key", "apikey"].iter().any(|w| n.contains(w))
+    crate::control::rules::secret_setting(name)
 }
 
 /// Never offered: the app refuses to send it (the app and the plugin share it).

@@ -1228,8 +1228,8 @@ impl MapStore {
         let rels: Vec<Vec<String>> = files.iter().map(|p| archive::rel_parts(&src, p)).collect();
         let existing = content::Existing::scan(&self.game_dirs());
         let (plan, mut skipped) = content::plan(sec.key, &rels, &existing);
-        // (a creature maker's own folder, models/gb<id>/ or sound/gb<id>/, only through that
-        // maker's own creature list: never planted by another download)
+        // (a creature, weapon or class maker's own folder, models/gb<id>/ and the like, only through
+        // that maker's own list: never planted by another download)
         let (plan, kept_out): (Vec<_>, Vec<_>) = plan.into_iter().partition(|(_, d)| !archive::creature_folder(d));
         skipped.extend(kept_out.into_iter().map(|(_, d)| format!("{d} (a creature maker's own folder)")));
         // never replace what the installer or a map download put there

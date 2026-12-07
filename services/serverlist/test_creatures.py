@@ -65,6 +65,28 @@ def creature_item(**kw):
     return it
 
 
+class Index(unittest.TestCase):
+    def test_the_index_says_what_an_entry_brings_and_needs(self):
+        studio = {"weapons": [{"name": "gb1001_plasma", "model": True, "sounds": 2}], "needsWeapons": ["gb7_disc"],
+                  "logicCapabilities": ["server_commands"]}
+        man = dict({"kind": "creature", "name": "Fast One", "creatures": CREATURES}, **studio)
+        gb, ff = FakeGB(), FakeFiles()
+        gb.pages[("Mod", 706630)] = creature_page()
+        ff.files[1789869] = creature_zip(man=man)
+        c = make(gb=gb, files=ff)[0]
+        code, ans = c.submit(body(creature_item()), "ann")
+        self.assertEqual(code, 200, ans)
+        it = json.loads(cm.build_index(c.store)[0])["items"][0]
+        for k, v in studio.items():
+            self.assertEqual(it[k], v, k)
+        self.assertNotIn("classes", it, "only what it has")
+        # every one of them, with the types the app reads
+        row = dict(c.store.rows(("listed",))[0])
+        more = dict(cm._j(row["item"]), classes=[{"name": "gb1001_medic", "model": False, "abilities": 1, "weapons": 1}], needsClasses=["gb7_tank"])
+        out = cm.index_item(dict(row, item=json.dumps(more)))
+        self.assertEqual((out["classes"], out["needsClasses"]), (more["classes"], ["gb7_tank"]))
+
+
 class Rules(unittest.TestCase):
     def test_names(self):
         for ok in ("gb1001.runner_x", "gb1.b", "gb123456789." + "y" * 19):
@@ -279,6 +301,24 @@ class Registration(unittest.TestCase):
         # the game's own model, shipped
         ini = GOOD_INI.replace(b"models/gb1001/runner_x.mdl models/zombie.mdl", b"models/zombie.mdl")
         self.refused(zip_of(ASSETS, {"creatures/creatures.ini": ini, "models/zombie.mdl": model(), "loner-strike.json": manifest(man)}), "game's own models/zombie.mdl")
+
+    def test_a_creature_that_drops_its_own_weapon(self):
+        ini = GOOD_INI.replace(b"hp = 80", b"hp = 80\ndrops = lsw:gb1001_plasma 50 ak47 10")
+        man = {"kind": "creature", "name": "Fast One", "creatures": CREATURES, "weapons": [{"name": "gb1001_plasma", "model": True, "sounds": 1}], "logicCapabilities": []}
+        files = {"weapons/weapons.ini": b"[gb1001_plasma]\nname = Plasma\n", "models/lsw/gb1001/v.mdl": model(), "sprites/weapon_lsw_gb1001_plasma.txt": b"1\n",
+                 "weapons/logic/lsw_gb1001_plasma.graph.json": b"{}"}
+
+        def zipped(man=man, files=files):
+            return zip_of(ASSETS + ["sound/lsw/gb1001/zap.wav"], dict(FILES, **dict(files, **{"creatures/creatures.ini": ini, "loner-strike.json": manifest(man)})))
+        c = self.setup(zipped())
+        code, ans = c.submit(body(creature_item()), "ann")
+        self.assertEqual(code, 200, ans)
+        # its files but no weapon listed, and another maker's folder: not
+        self.refused(zipped(man={k: v for k, v in man.items() if k != "weapons"}), "isn't used by any")
+        self.refused(zipped(files=dict(files, **{"models/lsw/gb9/v.mdl": model()})), "gb9's own folder")
+        for bad in (b"c:/x 50", b"lsw:../x 50", b"lsw:a:b 50", b"lsw:a"):
+            self.assertIsNotNone(formats.creatures_ini_problem(b"[gb1.x]\ndrops = " + bad + b"\n"), bad)
+        self.assertIsNotNone(formats.creatures_ini_problem(b"[gb1.x]\nname = lsw:a 50\n"), "only drops")
 
     def test_carried_files_must_match_the_owners(self):
         c = self.setup(creature_zip())
