@@ -4,7 +4,7 @@
  * In the Zombie Plague (4.x), Zombie Plague Advanced and Zombie Escape (ZP 5.0 based) modes, every
  * custom weapon the mode offers (gm_customweapons, <mode>.weapons.ini) shows in ZP's extra items
  * menu for humans, priced in ammo packs (lsw_zp_cost_div: dollars per pack), and is given by
- * gm_customweapons when bought. Which ZP runs is told by its cvars, as gm_botapi does.
+ * gm_customweapons when bought. Which ZP runs is told by its natives.
  * Loads anywhere: without ZP or gm_customweapons it does nothing.
  */
 
@@ -29,19 +29,29 @@ new g_name[MAX_W][32];
 new g_n;
 new g_zp;                 /* 4: ZP 4.x, 5: ZP 5.0, 0: none */
 new g_cDiv;
+new bool:g_no4, bool:g_no5;    /* that ZP's natives weren't there at load */
 
 public plugin_natives()
 	set_native_filter("native_filter");
 
-/* (ZP's natives missing: this plugin loads anyway and stays idle) */
+/* (ZP's natives missing: noted, and this plugin loads anyway) */
 public native_filter(const name[], index, trap)
-	return (!trap && equal(name, "zp_", 3)) ? PLUGIN_HANDLED : PLUGIN_CONTINUE;
+{
+	if (trap || !equal(name, "zp_", 3))
+		return PLUGIN_CONTINUE;
+	if (equal(name, "zp_register_extra_item"))
+		g_no4 = true;
+	else if (equal(name, "zp_items_register"))
+		g_no5 = true;
+	return PLUGIN_HANDLED;
+}
 
 public plugin_init()
 {
 	register_plugin("Loner-Strike Weapons for ZP", "0.1", "Loner-Strike");
 	g_cDiv = register_cvar("lsw_zp_cost_div", "150");
-	g_zp = get_cvar_pointer("zp_gamemode_delay") ? 5 : (get_cvar_pointer("zp_delay") ? 4 : 0);
+	/* (by its natives: the cvars of the ZP played before stay for as long as the server runs) */
+	g_zp = !g_no5 ? 5 : (!g_no4 ? 4 : 0);
 	for (new i = 0; i < MAX_W; i++)
 		g_item[i] = -1;
 	if (!g_zp || callfunc_begin("api_count", "gm_customweapons.amxx") != 1)
