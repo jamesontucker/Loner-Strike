@@ -37,7 +37,7 @@ export function PowerIcon({ of }: { of: string }) {
   );
 }
 
-type Tune = { key: string; word: string; min: number; max: number; step: number; pct?: boolean; unit?: string };
+type Tune = { key: string; word: string; min: number; max: number; step: number; pct?: boolean; /** shown as a share of this */ of?: number; unit?: string };
 const secs = (max = 15): Tune => ({ key: "time", word: "lasts", min: 0.5, max, step: 0.5, unit: "s" });
 /** The sliders, by power. `word`: tune.<word>. */
 const TUNES: Record<string, Tune[]> = {
@@ -46,7 +46,7 @@ const TUNES: Record<string, Tune[]> = {
   jetpack: [{ key: "force", word: "lift", min: 150, max: 800, step: 10 }, secs(10)],
   wall_climb: [{ key: "speed", word: "climb", min: 60, max: 400, step: 10 }],
   speed: [{ key: "factor", word: "speed", min: 1, max: 2.5, step: 0.05, pct: true }, secs(30)],
-  invisible: [{ key: "alpha", word: "seen", min: 0, max: 255, step: 5 }, secs(30)],
+  invisible: [{ key: "alpha", word: "seen", min: 0, max: 1, step: 0.01, pct: true, of: 255 }, secs(30)],
   heal: [{ key: "hps", word: "hps", min: 1, max: 50, step: 1 }, secs(15)],
   aura: [{ key: "hps", word: "hps", min: 1, max: 50, step: 1 }, { key: "radius", word: "reach", min: 50, max: 800, step: 10 }, secs(30)],
   shield: [{ key: "block", word: "block", min: 0.1, max: 1, step: 0.05, pct: true }, secs(15)],
@@ -70,17 +70,17 @@ export function PowerSliders({ value, onChange }: { value: string; onChange: (v:
       {list.map((e, i) =>
         (TUNES[e.word] ?? []).map((t) => {
           const set = getKv(e, t.key);
-          const now = set === "" ? (behaviorDefault(e.word, t.key) ?? t.min) : Number(set);
+          const now = (set === "" ? (behaviorDefault(e.word, t.key) ?? t.min) : Number(set)) / (t.of ?? 1);
           const name = tx(`tune.${t.word}`);
           return (
             <Slide
               key={i + t.key}
               label={list.length > 1 ? tx("tuneOf", { power: tr(`weapons:bh.${e.word}`), what: name }) : name}
               // (what's written already always fits on the slider)
-              value={now} min={Math.min(t.min, now)} max={Math.max(t.max, now)} step={t.step}
+              value={t.of ? Math.round(now * 100) / 100 : now} min={Math.min(t.min, now)} max={Math.max(t.max, now)} step={t.step}
               scale={t.pct ? 100 : 1}
               unit={t.pct ? "%" : t.unit === "s" ? tx("seconds") : undefined}
-              onChange={(v) => Number.isFinite(v) && onChange(joinEntries(list.map((x, j) => (j === i ? setKv(x, t.key, String(v)) : x))))}
+              onChange={(v) => Number.isFinite(v) && onChange(joinEntries(list.map((x, j) => (j === i ? setKv(x, t.key, String(t.of ? Math.round(v * t.of) : v)) : x))))}
             />
           );
         }),

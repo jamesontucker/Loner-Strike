@@ -4,10 +4,10 @@
    validated palette (--ws-c1..4), a normal player a neutral, other classes quieter still. */
 .cl { --ws-c1: #5ba8f5; --ws-c2: #f0803f; --ws-c3: #1fbf9e; --ws-c4: #e0a020; --cl-stage: #59645a; }
 .cl-box { container-type: inline-size; min-width: 0; min-height: var(--cl-room, 0); }
-/* (a longer tab brings a scroll bar: nothing moves over for it, and the save bar stays at the bottom) */
-.content:has(.cl-box) { scrollbar-gutter: stable; padding-bottom: 0; }
-.cl-grid { display: grid; grid-template-columns: 212px minmax(0, 1fr) minmax(340px, 400px); grid-template-rows: auto 1fr; gap: 12px 14px; align-items: start; }
-.cl-side { grid-row: 1 / 3; position: sticky; top: 8px; max-height: calc(100vh - 84px); overflow: auto; padding: 10px; display: grid; gap: 10px; min-width: 0; }
+/* (the save bar stays at the window's bottom under a short tab too) */
+.content:has(.cl-box) { padding-bottom: 0; }
+.cl-grid { display: grid; grid-template-columns: clamp(188px, 18cqw, 212px) minmax(0, 1fr) clamp(344px, 35cqw, 400px); grid-template-rows: auto 1fr; gap: 12px 14px; align-items: start; }
+.cl-side { grid-row: 1 / 3; position: sticky; top: 8px; max-height: max(340px, var(--cl-room, 80vh)); overflow: auto; padding: 10px; display: grid; gap: 10px; min-width: 0; }
 .cl-head { grid-column: 2 / 4; display: flex; align-items: center; gap: 6px 14px; min-width: 0; }
 .cl-grid > .cl-first { grid-column: 2 / 4; }
 .cl-stage { grid-column: 2; position: sticky; top: 8px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
@@ -40,6 +40,7 @@
 .cl-playit { display: inline-flex; align-items: center; gap: 7px; min-width: 104px; justify-content: center; white-space: nowrap; }
 .cl-playit svg { vertical-align: -2px; margin-inline-end: 3px; }
 .cl-switch { display: none; align-items: center; gap: 8px; min-width: 0; padding: 3px 10px 3px 3px; }
+.cl-new-too { display: none; flex: none; }
 .cl-switch strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cl-switch .cl-face { width: 32px; flex: none; }
 
@@ -195,18 +196,20 @@
 .cl-first .cl-start { padding: 18px 16px; }
 .cl-playsheet .sheet-body, .cl-mode .sheet-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .cl-playsheet h2, .cl-mode h2 { margin: 0; }
-.cl-mode .sheet-body { container-type: inline-size; }
+.cl-mode .sheet-body { container-type: inline-size; padding: 16px; }
+.cl-mode-foot { position: sticky; bottom: 0; margin: 0 -16px -16px; padding: 12px 16px; background: var(--panel); box-shadow: 0 -1px 0 var(--bevel-lo); }
+.cl-arm-list .btn[aria-pressed="true"] { color: var(--signal); background: var(--bg); box-shadow: var(--sunken); }
 .cl-mode-foot .cl-end { margin-inline-start: auto; }
 
 /* ---- less room: the cards behind the class's own button ---- */
-@container (max-width: 1020px) {
+@container (max-width: 940px) {
   .cl-grid { grid-template-columns: minmax(0, 1fr) minmax(320px, 380px); }
   .cl-grid:has(.cl-head) > .cl-side { display: none; }
   .cl-grid:not(:has(.cl-head)) { grid-template-columns: 212px minmax(0, 1fr); }
   .cl-grid:not(:has(.cl-head)) > .cl-first { grid-column: 2; }
   .cl-head { grid-column: 1 / -1; }
   .cl-head h3 { display: none; }
-  .cl-switch { display: inline-flex; }
+  .cl-switch, .cl-new-too { display: inline-flex; }
   .cl-stage { grid-column: 1; }
   .cl-edit { grid-column: 2; }
 }
@@ -216,9 +219,12 @@
   .cl-side, .cl-head, .cl-stage, .cl-edit, .cl-grid > .cl-first, .cl-grid:not(:has(.cl-head)) > .cl-first { grid-column: 1; grid-row: auto; }
   .cl-side, .cl-stage { position: static; max-height: none; }
   .cl-head { flex-wrap: wrap; }
-  .cl-switch { flex: 1 1 0; }
+  .cl-switch { flex: 1 1 90px; }
+  .cl-more-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cl-new-too { order: 4; margin-inline-start: auto; }
+
   .cl-switch > span[aria-hidden]:not(.cl-face) { margin-inline-start: auto; }
-  .cl-state { order: 3; flex-basis: 100%; max-width: 100%; padding: 0; }
+  .cl-state { order: 3; flex: 1 1 calc(100% - 110px); max-width: none; padding: 0; }
   .cl-view { height: clamp(200px, 29vh, 300px); }
   .cl-moves .btn { min-height: 34px; padding: 4px 10px; }
   .cl-tabs button { font-size: 14px; padding-inline: 3px; }

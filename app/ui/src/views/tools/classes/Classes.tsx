@@ -167,7 +167,7 @@ export default function Classes() {
     void qc.invalidateQueries({ queryKey: ["tools", "classes", "modes"] });
     return true;
   };
-  const resetter = useResetDefaults("classes", { match: ["addons/amxmodx/configs/gamemodes/classes.ini"], dirty });
+  const resetter = useResetDefaults("classes", { match: ["addons/amxmodx/configs/gamemodes/classes.ini"], dirty, label: tx("resetAll") });
   const box = useRoom();
   useSaveOnQuit("classes", async () => !list || put(list, true), () => void discardDraft("classes"));
   useDraft("classes", dirty, () => (list && !numberProblems(list).length ? { name: draftText("yourClasses"), data: { game: draftGame, list } } : null));
@@ -239,9 +239,13 @@ export default function Classes() {
       toast(r.message ? serverText(r, "message") : tx("remixed"));
       const now = await qc.fetchQuery({ queryKey: ["tools", "classes"], queryFn: ({ signal }) => classStatus(signal) });
       reset(now);
-      setInst(null);
       const i = now.classes.findIndex((x) => x.name === r.name);
-      if (i >= 0) pick(i);
+      if (i < 0) return setInst(null);
+      // (told apart from the one it's a copy of, and ready to be renamed)
+      setList(now.classes.map(plain).map((x, j) => (j === i ? { ...x, display: tx("mySuggested", { name: x.display || x.name }).slice(0, st.limits.maxDisplay) } : x)));
+      pick(i);
+      setTab("look");
+      setFresh(true);
     });
 
   // ---- the modes -------------------------------------------------------------------------------
@@ -249,7 +253,7 @@ export default function Classes() {
   const only = (shown?.modes ?? "").split(/[\s,]+/).filter(Boolean);
   const onIn = (modeList ?? []).filter((m) => shown && m.classes.some((x) => x.class === shown.name) && (!only.length || only.includes(m.id)));
   /** A mode's list with this class in it, or out of it. */
-  const inMode = async (id: string, on: boolean, said = on ? "turnedOn" : "turnedOff"): Promise<boolean> => {
+  const inMode = async (id: string, on: boolean): Promise<boolean> => {
     if (!shown) return false;
     if (on && c) {
       // a mode only takes classes that are saved, and the class's own "only in these modes" mustn't keep it out
@@ -261,16 +265,44 @@ export default function Classes() {
     if (!m) return false;
     const rest = m.classes.filter((x) => x.class !== shown.name);
     if (on) setMenuMode(id);
-    const lists = { pick: m.pick, when: m.when, change: m.change, classes: on ? (rest.length < m.classes.length ? m.classes.map((x) => (x.class === shown.name ? { ...x, team: "any" } : x)) : [...rest, { class: shown.name, team: "any" }]) : rest };
+    const lists = { pick: m.pick, when: m.when, change: m.change, classes: on ? [...rest, { class: shown.name, team: "any" }] : rest };
     const r = await saveModeClasses({ mode: id, ...lists });
     if (r.error) return toast(serverText(r), true), false;
     const kept = await keepInGraph(id, { classes: lists.classes.length ? lists : null });
     if (kept) toast(kept, true);
-    else toast(tx(said, { name: nameOf(shown), mode: modeName({ id: m.id, name: m.name }) }));
+    else toast(tx(on ? "turnedOn" : "turnedOff", { name: nameOf(shown), mode: modeName({ id: m.id, name: m.name }) }));
     if (r.status) qc.setQueryData(["tools", "classes", "modes"], r.status);
     else await modes.refetch();
     return true;
   };
+
+  const everyone = async (ids: string[]) => {
+    if (!shown) return;
+    if (c && c.team !== "any") {
+      const next = list.map((x) => (x === c ? { ...x, team: "any" } : x));
+      if (errors.length) return toast(errors[0].text, true), showError();
+      if (!(await put(next, true))) return;
+    }
+    let now = modes.data;
+    for (const id of ids) {
+      const m = now?.modes.find((x) => x.id === id);
+      if (!m) continue;
+      const lists = { pick: m.pick, when: m.when, change: m.change, classes: m.classes.map((x) => (x.class === shown.name ? { ...x, team: "any" } : x)) };
+      const r = await saveModeClasses({ mode: id, ...lists });
+      if (r.error) return toast(serverText(r), true);
+      const kept = await keepInGraph(id, { classes: lists });
+      if (kept) toast(kept, true);
+      if (r.status) qc.setQueryData(["tools", "classes", "modes"], r.status);
+      now = r.status ?? (await modes.refetch()).data;
+    }
+    toast(tx("everyoneCan", { name: nameOf(shown) }));
+  };
+  /** Saved first if need be, then on. */
+  const onceSaved = (next: () => void) =>
+    act(tx("busy.saving"), async () => {
+      if (errors.length) return toast(errors[0].text, true), showError();
+      if (!dirty || (await put(list, true))) next();
+    });
 
   // ---- playing it --------------------------------------------------------------------------------
   const loaded = !!shown && !!live.data?.plugin && !!live.data.classes?.includes(shown.name);
@@ -308,17 +340,15 @@ export default function Classes() {
       setSheet("");
     });
 
-  const isSaved = !!c && savedNames.includes(c.name) && !dirty;
   const isNew = !!c && !savedNames.includes(c.name);
-  const why = isSaved ? undefined : tx("saveFirst");
   const menuItems: MenuItem[] = c
     ? [
         { label: tx("duplicate"), onClick: () => add(c), disabled: list.length + st.installed.length >= st.limits.maxClasses },
         ...(st.server
           ? []
           : [
-              { label: tx("share"), note: why, disabled: !isSaved, onClick: () => useNav.getState().go("tools", `community:publish:class:${c.name}`) },
-              { label: tx("sendServers"), note: why, disabled: !isSaved, onClick: () => setSheet("send") },
+              { label: tx("share"), onClick: () => onceSaved(() => setTimeout(() => useNav.getState().go("tools", `community:publish:class:${c.name}`))) },
+              { label: tx("sendServers"), onClick: () => onceSaved(() => setSheet("send")) },
             ]),
         { label: tx("remove"), danger: true, separator: true, onClick: remove },
       ]
@@ -405,6 +435,9 @@ export default function Classes() {
                     <span aria-hidden="true">▾</span>
                     <span className="sr-only">{tx("otherClasses")}</span>
                   </button>
+                  <button type="button" className="btn cl-new-too" disabled={all.length >= st.limits.maxClasses} onClick={() => setSheet("new")}>
+                    {tx("newShort")}
+                  </button>
                   <h3 title={nameOf(shown)}>{nameOf(shown)}</h3>
                   {modeList && (
                     <button type="button" className={`cl-state${onIn.length ? " on" : ""}`} title={tx("tab.where")} onClick={() => setTab("where")}>
@@ -413,7 +446,7 @@ export default function Classes() {
                     </button>
                   )}
                   <div className="cl-acts">
-                    {menuItems.length > 0 && <MenuButton label={<span className="sr-only">{tx("moreActions")}</span>} title={tx("moreActions")} items={menuItems} />}
+                    {menuItems.length > 0 && <MenuButton label={<span className="cl-more-word">{tx("more")}</span>} title={tx("moreActions")} items={menuItems} />}
                     <BusyButton className={`btn cl-playit${dirty ? "" : " primary"}`} busy={!!working && sheet !== "play"} disabled={!!working} title={tx(dirty ? "play.savesFirst" : "play.hint")} label={<><PlayIcon /> {tx("play.button")}</>} busyLabel={working ?? ""} onClick={play} />
                   </div>
                 </header>
@@ -437,11 +470,11 @@ export default function Classes() {
                       {...t}
                       modes={modeList} busy={!!working} unsaved={!!c && (dirty || isNew)} loadsNext={!!live.data?.running && (!loaded || stale.current)}
                       onAdd={(id) => act(tx("busy.turningOn"), () => inMode(id, true))}
-                      onEveryone={(id) => act(tx("busy.turningOn"), () => inMode(id, true, "everyoneIn"))}
+                      onEveryone={(ids) => act(tx("busy.turningOn"), () => everyone(ids))}
                       onSave={save}
                       onRemove={(id) => act(tx("busy.turningOn"), () => inMode(id, false))}
                       onMode={(id) => setModeSheet({ start: id })}
-                      onServers={c && !st.server ? () => (isSaved ? setSheet("send") : toast(tx("saveFirst"), true)) : undefined}
+                      onServers={c && !st.server ? () => onceSaved(() => setSheet("send")) : undefined}
                     />
                   )}
                 />
@@ -460,6 +493,7 @@ export default function Classes() {
       {sheet === "list" && (
         <Sheet label={tx("classes")} onClose={() => setSheet("")}>
           <div className="sheet-body cl">
+            <h2>{tx("classes")}</h2>
             {classList}
             <div className="row">
               <button type="button" className="btn" onClick={() => setSheet("")}>

@@ -221,7 +221,7 @@
       "menu": "Pick menu",
       "team": "By team",
       "random": "At random",
-      "forced": "Set by the mode"
+      "forced": "By the mode itself"
     },
     "pickNote": {
       "menu": "A menu opens (say /class reopens it).",
@@ -391,7 +391,7 @@
     "pushedMore": "{{pct}}% more",
     "pushedLess": "{{pct}}% less",
     "perTeam": "on each team",
-    "withGravity": "with its gravity"
+    "withGravity": "(counting gravity)"
   },
   "noLimit": "no limit",
   "plusWeapon": "+ Add a weapon",
@@ -565,10 +565,21 @@
   "dragIt": "Drag to turn",
   "pressPlay": "Press ▶ to see an ability",
   "spawnsWith": "Spawns with {{list}}",
-  "everyoneIn": "Everyone can have {{name}} in {{mode}}.",
   "menuGiven": {
     "team": "In {{mode}} nobody picks: each team gets its class.",
     "random": "In {{mode}} nobody picks: everyone gets one at random.",
     "forced": "In {{mode}} nobody picks: the mode gives them out."
+  },
+  "resetAll": "Reset all classes…",
+  "newShort": "+ New",
+  "everyoneCan": "Everyone can have {{name}} now.",
+  "trgWhen": {
+    "spawn": "When they spawn",
+    "kill": "When they kill",
+    "hurt": "When they're hurt",
+    "hit": "When they hurt someone",
+    "low_health": "When low on health",
+    "death": "When they die",
+    "timer": "Every few seconds"
   }
 }

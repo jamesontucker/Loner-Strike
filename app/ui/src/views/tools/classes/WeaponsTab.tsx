@@ -23,7 +23,7 @@ export const weaponLabel = (w: string, custom: { name: string; display: string }
 const words = (v: string) => v.split(/\s+/).filter(Boolean);
 
 /** Every weapon there is, as buttons: yours first, then the game's by kind. */
-function WeaponGallery({ onPick, onClose }: { onPick: (v: string) => void; onClose: () => void }) {
+function WeaponGallery({ has, onPick, onClose }: { /** what it starts with already */ has: string[]; onPick: (v: string) => void; onClose: () => void }) {
   const custom = useCustomWeapons();
   const [q, setQ] = useState("");
   const w = searchWords(q);
@@ -45,7 +45,8 @@ function WeaponGallery({ onPick, onClose }: { onPick: (v: string) => void; onClo
               {hit.length ? (
                 <div className="cl-arm-list">
                   {hit.map(([v, l]) => (
-                    <button key={v} type="button" className="btn" data-weapon={v} onClick={() => onPick(v)}>
+                    <button key={v} type="button" className="btn" aria-pressed={has.includes(v)} data-weapon={v} onClick={() => onPick(v)}>
+                      {has.includes(v) && "✓ "}
                       {l}
                     </button>
                   ))}
@@ -166,6 +167,7 @@ export function WeaponsTab({ c, set, p, limits, readOnly }: TabProps) {
       </More>
       {adding && (
         <WeaponGallery
+          has={given}
           onClose={() => setAdding(false)}
           onPick={(v) => {
             set("weapons", [...given, v].join(" "));

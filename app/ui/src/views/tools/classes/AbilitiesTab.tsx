@@ -210,7 +210,7 @@ export function AbilitiesTab(t: TabProps & { weapons: string[]; canPlay: boolean
           ),
         )}
       </div>
-      <More label={tx("moreHints.moments")} hint={reacts.map((x) => tx(`trg.${x}`)).join(", ") || tx("moreHints.momentsHint")} open={triggerFields.some((f) => p(f).length > 0)}>
+      <More label={tx("moreHints.moments")} hint={reacts.map((x) => tx(`trgWhen.${x}`)).join(", ") || tx("moreHints.momentsHint")} open={triggerFields.some((f) => p(f).length > 0)}>
         <fieldset className="cl-plain" disabled={readOnly}>
           <Moments {...t} schema={schema} />
         </fieldset>

@@ -25,8 +25,8 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
   onSave: () => void;
   onAdd: (id: string) => void;
   onRemove: (id: string) => void;
-  /** a mode's own list narrows it to a team: not any more */
-  onEveryone: (id: string) => void;
+  /** both teams may have it: in the class and in these modes' own lists */
+  onEveryone: (ids: string[]) => void;
   /** a mode's whole list and settings (none: pick one there) */
   onMode: (id?: string) => void;
 }) {
@@ -60,11 +60,12 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
   // what could keep someone from picking it, each with what it is for this class and the way out
   type Check = { ok: boolean; text: string; fix?: string; run?: () => void };
   const fixable = (k: string, run: () => void) => (readOnly ? {} : { fix: tx(`check.fix.${k}`), run });
+  const narrowed = works.filter((m) => (inIt(m)?.team ?? "any") !== "any");
   const checks: Check[] = [
     works.length ? { ok: true, text: tx("check.mode", { modes: works.map((m) => m.name).join(", ") }) } : { ok: false, text: tx("check.noMode") },
     unsaved ? { ok: false, text: tx("check.unsaved"), fix: tx("save"), run: onSave } : { ok: true, text: tx("check.saved") },
-    { ok: c.team === "any", text: tx(`check.team.${c.team}`), ...(c.team !== "any" ? fixable("everyone", () => set("team", "any")) : {}) },
-    ...works.filter((m) => how(m).narrow).map((m): Check => ({ ok: false, text: tx("check.modeTeam", { mode: m.name, who: tx(`team.${inIt(m)!.team}`) }), fix: tx("check.fix.everyone"), run: () => onEveryone(m.id) })),
+    // (the class's own team and the modes': one thing to whoever is kept out, so one way out)
+    c.team === "any" && !narrowed.length ? { ok: true, text: tx("check.team.any") } : { ok: false, text: c.team !== "any" ? tx(`check.team.${c.team}`) : narrowed.map((m) => tx("check.modeTeam", { mode: m.name, who: tx(`team.${inIt(m)!.team}`) })).join(" "), ...(readOnly && c.team !== "any" ? {} : { fix: tx("check.fix.everyone"), run: () => onEveryone(narrowed.map((m) => m.id)) }) },
     ...works.filter((m) => m.pick !== "menu").map((m): Check => ({ ok: false, text: `${m.name}: ${tx(`where.how.${m.pick}`)}`, fix: tx("where.change"), run: () => onMode(m.id) })),
     ...(c.limit > 0 ? [{ ok: false, text: tx("check.limit", { count: c.limit }), ...fixable("limit", () => set("limit", 0)) }] : []),
     ...(c.side !== "any" ? [{ ok: false, text: tx(`check.side.${c.side}`), ...fixable("both", () => set("side", "any")) }] : []),
@@ -94,7 +95,7 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
                         <small className={h.bad ? "cs-warning" : undefined}>{h.text}</small>
                       </span>
                       {h.narrow && (
-                        <button type="button" className="btn small" disabled={busy} onClick={() => onEveryone(m.id)}>
+                        <button type="button" className="btn small" disabled={busy} onClick={() => onEveryone([m.id])}>
                           {tx("check.fix.everyone")}
                         </button>
                       )}
