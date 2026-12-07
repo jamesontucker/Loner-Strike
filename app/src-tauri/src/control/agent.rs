@@ -107,7 +107,11 @@ fail() {{ echo "@@FAIL $*"; exit 3; }}
 sudo -n true 2>/dev/null || fail "The user $(whoami) can't use sudo without a password, which this needs."
 install -d -m 700 "$HOME/loner-strike/control" "$HOME/{data}"
 # (the two files it may write: plain files, never links somewhere else)
-for f in banned.cfg listip.cfg; do p="$HOME/{dir}/{game}/$f"; [ -L "$p" ] && rm -f "$p"; [ -e "$p" ] || : > "$p"; done
+@IN
+for f in banned.cfg listip.cfg; do p="$HOME/{dir}/{game}/$f"; if [ -L "$p" ]; then rm -f "$p"; fi; [ -e "$p" ] || : > "$p"; done
+# the folder gm_extras and the roles unit talk through (/link requests and answers, who's here)
+install -d -m 755 "$HOME/{dir}/{game}/addons/amxmodx/data/gamemodes/lslink"
+@OUT
 sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
 [Unit]
 # {rev}
@@ -148,8 +152,6 @@ MemoryMax=128M
 [Install]
 WantedBy=multi-user.target
 EOF
-# the folder gm_extras and the roles unit talk through (/link requests and answers, who's here)
-install -d -m 755 "$HOME/{dir}/{game}/addons/amxmodx/data/gamemodes/lslink"
 # MCP: community roles (ls-control roles): the /link relay and supporters. It needs the internet
 # (Loner-Strike's list service, through curl), which the service above doesn't get; it may write
 # only its own folder and users.ini (in place)
@@ -223,7 +225,7 @@ pub fn install(e: &Entry, res: &Path) -> Result<(), String> {
     send_program(r, &sha, &bytes)?;
     write_config(r, e)?;
     let mut last = String::new();
-    let code = remote::exec_stream(r, "bash -s", install_sh(&e.id, &e.game, port(e)).as_bytes(), |l| {
+    let code = remote::exec_script(r, &install_sh(&e.id, &e.game, port(e)), |l| {
         if let Some(why) = l.strip_prefix("@@FAIL ") {
             last = why.to_string();
         } else if !l.starts_with("@@") && !l.trim().is_empty() {

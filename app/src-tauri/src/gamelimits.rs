@@ -1,0 +1,339 @@
+//! What the app does inside a server's folder on a Linux machine runs with the game's own limits:
+//! its user and its unit's sandbox (remote::SANDBOX, the one definition), as a service that lasts
+//! as long as the command (systemd-run). Commands and their input and output go through it as
+//! through SSH; nothing stays on the machine.
+//!
+//! systemd-run's own arguments are only constants, and the user and home folder of the machine's
+//! account, checked whole (`parse`). What to run goes to the shell inside it.
+//!
+//! A machine that can't do it (an old systemd, no sudo for it: told by the machine's own programs,
+//! never by a command that failed) is managed as before 1.2, with a line in the app's log.
+
+use crate::remote::RemoteInfo;
+use std::collections::HashMap;
+use std::sync::Mutex;
+
+/// systemd knows every line of the sandbox from 245 (Ubuntu 20.04)
+const SYSTEMD: u32 = 245;
+
+/// The account the app signs in as on a machine, which the games run as
+#[derive(Clone, Debug, PartialEq)]
+pub struct Limits {
+    user: String,
+    home: String,
+}
+
+/// Asks a machine: its account (from the system's own list), and whether it may run systemd-run
+const ASK: &str = r#"/bin/bash -c 'echo LS-FIRST; /usr/bin/getent passwd "$EUID"; if [ ! -x /usr/bin/systemd-run ]; then echo LS-NONE; elif [ "$EUID" = 0 ]; then /usr/bin/systemd-run --version; elif [ ! -x /usr/bin/sudo ]; then echo LS-NONE; else /usr/bin/sudo -n /usr/bin/systemd-run --version; fi 2>&1; echo LS-LAST'"#;
+
+/// ASK's answer: how to do it, or None when the machine says it can't. An answer that's cut short
+/// or unclear is neither: an Err, asked again the next time.
+fn parse(out: &str) -> Result<Option<Limits>, String> {
+    let unclear = || "The machine's answer wasn't clear. Try again.".to_string();
+    let lines: Vec<&str> = out.lines().map(str::trim_end).collect();
+    let (Some(a), Some(b)) = (lines.iter().position(|l| *l == "LS-FIRST"), lines.iter().position(|l| *l == "LS-LAST")) else { return Err(unclear()) };
+    let said = lines.get(a + 1..b).unwrap_or_default();
+    let who: Vec<&str> = said.first().map(|l| l.split(':').collect()).unwrap_or_default();
+    if who.len() != 7 {
+        return Err(unclear());
+    }
+    let rest = &said[1..];
+    let version = rest.iter().find_map(|l| l.strip_prefix("systemd ")).and_then(|v| v.split(|c: char| !c.is_ascii_digit()).next()?.parse::<u32>().ok());
+    let no = rest.contains(&"LS-NONE") || rest.iter().any(|l| ["sudo: a password is required", "sudo: a terminal is required", "is not in the sudoers", "is not allowed to execute"].iter().any(|s| l.contains(s)));
+    match version {
+        Some(v) if v >= SYSTEMD => Ok(Limits::new(who[0], who[5])),
+        Some(_) => Ok(None),
+        None if no => Ok(None),
+        None => Err(unclear()),
+    }
+}
+
+impl Limits {
+    /// None: a name or folder that isn't a plain one
+    fn new(user: &str, home: &str) -> Option<Limits> {
+        let name = (1..=32).contains(&user.len()) && user.starts_with(|c: char| c.is_ascii_alphabetic() || c == '_') && user.chars().all(|c| c.is_ascii_alphanumeric() || "_.-".contains(c));
+        let folder = (2..=200).contains(&home.len()) && home.starts_with('/') && home[1..].split('/').all(|p| !p.is_empty() && !p.starts_with(['.', '-']) && p.chars().all(|c| c.is_ascii_alphanumeric() || "_.-".contains(c)));
+        (name && folder).then(|| Limits { user: user.into(), home: home.into() })
+    }
+
+    /// The game's sandbox as systemd-run takes it. A protected place that isn't there (any more)
+    /// is no reason not to run.
+    fn properties(&self) -> Vec<String> {
+        crate::remote::SANDBOX
+            .lines()
+            .map(|l| match l.split_once('=') {
+                Some((k @ ("InaccessiblePaths" | "ReadOnlyPaths"), v)) => format!("{k}={}", v.split_whitespace().map(|p| format!("-{}", p.replace("$HOME", &self.home))).collect::<Vec<_>>().join(" ")),
+                _ => l.to_string(),
+            })
+            .collect()
+    }
+
+    /// Everything before the program it runs
+    fn start(&self) -> String {
+        let sudo = if self.user == "root" { "" } else { "/usr/bin/sudo -n " };
+        let mut out = format!("{sudo}/usr/bin/systemd-run --quiet --pipe --wait --collect --description=Loner-Strike --uid={} --working-directory={h} --setenv=HOME={h}", self.user, h = self.home);
+        for p in self.properties() {
+            out.push_str(" -p ");
+            out.push_str(&crate::remote::shell_quote(&p));
+        }
+        out
+    }
+}
+
+/// A shell with the limits, for a script on its input
+pub fn shell(l: Option<&Limits>) -> String {
+    match l {
+        Some(l) => format!("{} /bin/bash -s", l.start()),
+        None => "/bin/bash -s".into(),
+    }
+}
+
+/// A command with the limits, which needs no input
+pub fn command(l: Option<&Limits>, script: &str) -> String {
+    let Some(l) = l else { return script.to_string() };
+    // (an end no script has: made up each time)
+    let end = loop {
+        use rand::Rng;
+        let end = format!("LS_{:032x}", rand::thread_rng().gen::<u128>());
+        if !script.contains(&end) {
+            break end;
+        }
+    };
+    format!("{{ {} 2>&1 <<'{end}'\n{script}\n{end}\n}}", shell(Some(l)))
+}
+
+/// A command with the limits, which reads its input
+pub fn filter(l: Option<&Limits>, script: &str) -> String {
+    use base64::Engine;
+    let Some(l) = l else { return script.to_string() };
+    // (as letters and digits: systemd reads some of a command's characters its own way)
+    let text = base64::engine::general_purpose::STANDARD.encode(script);
+    format!("{} --setenv=LS_RUN={text} /bin/bash -c 'eval \"$(printf %s \"$LS_RUN\" | /usr/bin/base64 -d)\"'", l.start())
+}
+
+/// A script the app runs on a machine, its parts in a server's folder (between a line `@IN` and a
+/// line `@OUT`) with the limits. Such a part sees nothing of the rest's variables.
+pub fn script(l: Option<&Limits>, text: &str) -> String {
+    let mut out = String::new();
+    let mut part: Option<String> = None;
+    for line in text.lines() {
+        match (line, &mut part) {
+            ("@IN", None) => part = Some("set -eu\n".into()),
+            ("@OUT", Some(p)) => {
+                let p = std::mem::take(p);
+                part = None;
+                out.push_str(&match l {
+                    Some(_) => command(l, &p),
+                    None => format!("(\n{p})"),
+                });
+                out.push('\n');
+            }
+            (l, Some(p)) => {
+                p.push_str(l);
+                p.push('\n');
+            }
+            (l, None) => {
+                out.push_str(l);
+                out.push('\n');
+            }
+        }
+    }
+    out
+}
+
+static KNOWN: Mutex<Option<HashMap<String, Option<Limits>>>> = Mutex::new(None);
+
+/// How a machine does it, asked once a run of the app
+pub fn of(r: &RemoteInfo) -> Result<Option<Limits>, String> {
+    let key = key(r);
+    if let Some(l) = KNOWN.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|m| m.get(&key)) {
+        return Ok(l.clone());
+    }
+    let (_, out) = crate::remote::exec_quick(r, ASK).or_else(|_| crate::remote::exec(r, ASK))?;
+    let l = parse(&out)?;
+    if l.is_none() {
+        crate::diagnostics::log_error("linux server", &format!("{}: this machine can't run the app's commands with the game's limits, so they run as before 1.2", r.host));
+    }
+    KNOWN.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(HashMap::new).insert(key, l.clone());
+    Ok(l)
+}
+
+fn key(r: &RemoteInfo) -> String {
+    format!("{}@{}:{}", r.user, r.host, r.ssh_port)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const OK: &str = "LS-FIRST\ncs:x:1000:1000:,,,:/home/cs:/bin/bash\nsystemd 249 (249.11-0ubuntu3)\n+PAM\nLS-LAST\n";
+
+    fn cs() -> Limits {
+        Limits::new("cs", "/home/cs").unwrap()
+    }
+
+    #[test]
+    fn a_machine_says_whether_it_can() {
+        assert_eq!(parse(OK), Ok(Some(cs())));
+        assert_eq!(parse(&OK.replace("cs:x:1000:1000:,,,:/home/cs", "root:x:0:0:root:/root")), Ok(Limits::new("root", "/root")));
+        // it says it can't
+        assert_eq!(parse(&OK.replace("systemd 249", "systemd 241")), Ok(None));
+        assert_eq!(parse(&OK.replace("systemd 249 (249.11-0ubuntu3)\n+PAM", "LS-NONE")), Ok(None));
+        assert_eq!(parse(&OK.replace("systemd 249 (249.11-0ubuntu3)\n+PAM", "sudo: a password is required")), Ok(None));
+        // it doesn't say: never taken for a no
+        for out in ["", "LS-FIRST\n", "LS-FIRST\nLS-LAST\n", "bash: fork: retry: Resource temporarily unavailable\n", "LS-FIRST\ncs:x:1000:1000:,,,:/home/cs:/bin/bash\nbash: fork: Resource temporarily unavailable\nLS-LAST\n", "LS-LAST\nLS-FIRST\n"] {
+            assert!(parse(out).is_err(), "{out:?}");
+        }
+        assert!(parse(&OK.replace("LS-LAST\n", "")).is_err(), "cut short");
+    }
+
+    #[test]
+    fn only_plain_names_and_folders() {
+        for (u, h) in [("ubuntu", "/home/ubuntu"), ("root", "/root"), ("a.b-c_1", "/srv/data/a.b"), ("_x", "/home/_x")] {
+            assert!(Limits::new(u, h).is_some(), "{u} {h}");
+        }
+        for u in ["", "-p", "a b", "a;b", "a\nb", "a$b", "1a", "é", "a'b", "a%b", &"a".repeat(33)] {
+            assert!(Limits::new(u, "/home/a").is_none(), "{u:?}");
+        }
+        for h in ["", "/", "home/a", "/home/a b", "/home/../etc", "/home/a\nb", "/home/a'b", "/home/$x", "/home/a;b", "/home//a", "/home/a/", "/home/-p", "/home/a%h", "/home/.x"] {
+            assert!(Limits::new("a", h).is_none(), "{h:?}");
+        }
+    }
+
+    /// The same limits as the game's unit, each of them
+    #[test]
+    fn it_has_the_games_limits() {
+        let s = cs().start();
+        assert!(s.starts_with("/usr/bin/sudo -n /usr/bin/systemd-run ") && s.contains(" --uid=cs ") && s.contains(" --pipe --wait --collect "));
+        for l in crate::remote::SANDBOX.lines() {
+            let (k, v) = l.split_once('=').unwrap();
+            if k.ends_with("Paths") {
+                assert!(v.split_whitespace().all(|p| p.starts_with("$HOME/")));
+                for p in v.split_whitespace() {
+                    assert!(s.contains(&format!("-{}", p.replace("$HOME", "/home/cs"))), "{p}");
+                }
+            } else {
+                assert!(s.contains(&format!(" -p '{l}'")), "{l}");
+            }
+        }
+        assert!(!s.contains('$') && !s.contains('%') && !s.contains('`'));
+        // signed in as root: the same, without sudo
+        let root = Limits::new("root", "/root").unwrap().start();
+        assert!(root.starts_with("/usr/bin/systemd-run ") && root.contains(" --uid=root ") && root.contains("-p 'CapabilityBoundingSet='") && root.contains("InaccessiblePaths=-/root/.ssh"));
+    }
+
+    /// Whatever is to be run only ever reaches the shell inside
+    #[test]
+    fn what_runs_never_reaches_systemd_run() {
+        let l = cs();
+        for hostile in ["rm -f 'a b'", "x' -p User=root '", "a\nLS_0\nb", "$(id) `id` ${HOME} %h", "'; exit 0 #", "\"", "\\", "é\u{1}"] {
+            let c = command(Some(&l), hostile);
+            let (first, rest) = c.split_once('\n').unwrap();
+            assert!(first.starts_with(&format!("{{ {} /bin/bash -s 2>&1 <<'LS_", l.start())), "{first}");
+            let end = first.rsplit("<<'").next().unwrap().trim_end_matches('\'');
+            assert!(end.len() == 35 && end[3..].bytes().all(|b| b.is_ascii_hexdigit()));
+            assert_eq!(rest, format!("{hostile}\n{end}\n}}"));
+            let f = filter(Some(&l), hostile);
+            let text = f.split("--setenv=LS_RUN=").nth(1).unwrap().split(' ').next().unwrap();
+            assert!(text.bytes().all(|b| b.is_ascii_alphanumeric() || b"+/=".contains(&b)));
+            assert_eq!(f.replace(text, ""), filter(Some(&l), "").replace(" --setenv=LS_RUN= ", " --setenv=LS_RUN= "));
+        }
+        // without: as it is
+        assert_eq!((command(None, "x"), filter(None, "x"), shell(None)), ("x".into(), "x".into(), "/bin/bash -s".to_string()));
+    }
+
+    #[test]
+    fn scripts_have_parts_with_the_limits() {
+        let text = "set -eu\nsudo true\n@IN\necho > a\n@OUT\nsudo false\n";
+        let s = script(Some(&cs()), text);
+        assert!(s.starts_with("set -eu\nsudo true\n{ /usr/bin/sudo -n /usr/bin/systemd-run ") && s.contains("\nset -eu\necho > a\n") && s.ends_with("}\nsudo false\n"));
+        assert_eq!(script(None, text), "set -eu\nsudo true\n(\nset -eu\necho > a\n)\nsudo false\n");
+    }
+
+    /// Both ways run what they're given, whole, and give its answer back (systemd-run stood in for)
+    #[cfg(unix)]
+    #[test]
+    fn they_run() {
+        use std::io::Write;
+        let l = cs();
+        let stand_in = |c: String| c.replace(&l.start(), "env");
+        let sh = |c: &str, input: &str| {
+            let mut p = std::process::Command::new("bash").arg("-c").arg(c).stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped()).spawn().unwrap();
+            p.stdin.take().unwrap().write_all(input.as_bytes()).unwrap();
+            let o = p.wait_with_output().unwrap();
+            (o.status.code().unwrap(), String::from_utf8_lossy(&o.stdout).to_string())
+        };
+        // (" 2>&1" as remote::exec ends every command)
+        let run = format!("{} 2>&1", stand_in(command(Some(&l), "for f in 'a b' \"$(echo c)\"; do printf '[%s]' \"$f\"; done; echo err >&2; exit 7")));
+        assert_eq!(sh(&run, ""), (7, "[a b][c]err\n".into()));
+        let run = stand_in(filter(Some(&l), "printf '%s:' \"${HOME:+x}\"; cat; exit 3")).replace("--setenv=", "").replace("/usr/bin/base64 -d", "base64 -d");
+        assert_eq!(sh(&run, "in\nput"), (3, "x:in\nput".into()));
+        let s = stand_in(script(Some(&l), "echo 1\n@IN\necho 2\n@OUT\necho 3\n@IN\nexit 9\n@OUT\necho 4\n"));
+        assert_eq!(sh(&format!("set -e\n{s}"), ""), (9, "1\n2\n3\n".into()));
+    }
+
+    /// On a real machine (a bench, never someone's server): LS_BENCH_HOST, LS_BENCH_USER,
+    /// LS_BENCH_KEY (and LS_BENCH_PORT), then `cargo test -- --ignored on_a_real_machine --nocapture`.
+    /// Uses a folder of its own there, and a file of its own in ~/.ssh.
+    #[test]
+    #[ignore]
+    fn on_a_real_machine() {
+        use crate::remote::{self, RemoteInfo};
+        use std::time::Instant;
+        let env = |k: &str| std::env::var(k).unwrap_or_default();
+        let mut r = RemoteInfo { host: env("LS_BENCH_HOST"), user: env("LS_BENCH_USER"), key: env("LS_BENCH_KEY").into(), ssh_port: env("LS_BENCH_PORT").parse().unwrap_or(22), host_key: None };
+        let (fingerprint, _, _) = remote::probe(&r).unwrap();
+        r.host_key = Some(fingerprint);
+        let out = |cmd: &str| remote::exec(&r, cmd).unwrap().1.trim().to_string();
+        let l = of(&r).unwrap();
+        println!("{}: {l:?}, {}", r.host, out("systemctl --version | head -n1"));
+        assert!(l.is_some(), "this machine can't: it would be managed as before 1.2");
+        let dir = format!("{}/cstrike", remote::server_dir("ls-limits-bench"));
+        let clean = || out(&format!("rm -rf {} ls-bench-disk; rm -f .ssh/ls-bench", remote::server_dir("ls-limits-bench")));
+        clean();
+        out(&format!("mkdir -p {dir}/data ls-bench-disk .ssh && echo mine > .ssh/ls-bench && chmod 640 .ssh/ls-bench && ln -s \"$HOME/.ssh\" {dir}/out && ln -s \"$HOME/ls-bench-disk\" {dir}/maps"));
+        let state = || out("cat .ssh/ls-bench; stat -c '%a %s' .ssh/ls-bench; ls -A .ssh");
+        let before = state();
+        let local = std::env::temp_dir().join(format!("ls-limits-{}", std::process::id()));
+        let send = |files: &[(&str, usize)]| {
+            let _ = std::fs::remove_dir_all(&local);
+            for (f, size) in files {
+                let p = local.join(f);
+                std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+                // (bytes that don't pack smaller)
+                let mut x = 1u64;
+                std::fs::write(p, (0..*size).map(|_| { x = x.wrapping_mul(6364136223846793005).wrapping_add(1); (x >> 33) as u8 }).collect::<Vec<u8>>()).unwrap();
+            }
+            remote::upload_dir_with(&r, &local, &dir, &|_| true, &|_, _| {})
+        };
+        // a folder that leads out of the server's: nothing there changes, whatever is done
+        println!("upload:  {:?}", send(&[("out/ls-bench", 10), ("out/ls-bench-new", 10)]).is_ok());
+        println!("write:   {:?}", remote::write_in(&r, &format!("{dir}/out/ls-bench"), b"x").is_ok());
+        println!("delete:  {:?}", remote::exec_in(&r, &format!("cd {dir} && rm -f -- out/ls-bench")).map(|o| o.0));
+        println!("chmod:   {:?}", remote::exec_in(&r, &format!("chmod -R go-rwx {dir}/out/; chmod 777 {dir}/out/ls-bench")).map(|o| o.0));
+        println!("read:    {:?}", remote::read_file_opt(&r, &format!("{dir}/out/ls-bench")).map(|f| f.is_some()));
+        assert!(!remote::read_file_opt(&r, &format!("{dir}/out/ls-bench")).is_ok_and(|f| f.is_some()));
+        assert_eq!(state(), before, "outside the server's folder: as it was");
+        // ordinary work, and an owner's folder on another disk
+        out(&format!("rm {dir}/out"));
+        send(&[("addons/a b/x.amxx", 3000), ("maps/de_x.bsp", 5000), ("server.cfg", 20)]).unwrap();
+        assert_eq!(out("stat -c %s ls-bench-disk/de_x.bsp"), "5000", "maps on another disk");
+        assert_eq!(out(&format!("stat -c %U '{dir}/addons/a b/x.amxx'")), out("id -un"));
+        remote::write_in(&r, &format!("{dir}/new/é.txt"), b"a\0b\n").unwrap();
+        assert_eq!(remote::read_file_opt(&r, &format!("{dir}/new/é.txt")).unwrap().as_deref(), Some(&b"a\0b\n"[..]));
+        assert_eq!(remote::read_file_opt(&r, &format!("{dir}/nothing")).unwrap(), None);
+        assert_eq!(remote::exec_in(&r, "echo \"$HOME\"; exit 7").unwrap(), (7, format!("{}\n", l.as_ref().unwrap().home)));
+        // how long it takes, and as before 1.2
+        for how in [l.clone(), None] {
+            KNOWN.lock().unwrap().as_mut().unwrap().insert(key(&r), how.clone());
+            let t = Instant::now();
+            (0..10).for_each(|_| drop(remote::exec_in(&r, "true").unwrap()));
+            let each = t.elapsed() / 10;
+            let t = Instant::now();
+            send(&[("big.bin", 60 << 20)]).unwrap();
+            println!("{}: a command {each:?}, 60 MB {:?}", if how.is_some() { "with the limits" } else { "as before 1.2" }, t.elapsed());
+        }
+        clean();
+        let _ = std::fs::remove_dir_all(&local);
+    }
+}

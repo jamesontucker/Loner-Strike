@@ -484,6 +484,7 @@ pub fn collect_all(g: &Game, game: &str) -> Result<(Vec<File>, Vec<String>), Str
             }
         }
         Some((r, dir)) => {
+            let l = crate::gamelimits::of(r)?;
             let q = crate::remote::shell_quote(dir);
             let list = format!(
                 "cd {q} || exit 3; find -P {} -type f -printf '%p\\t%s\\n' 2>/dev/null; find -P . -maxdepth 1 -type f -iname '*.wad' -printf '%P\\t%s\\n'; true",
@@ -507,7 +508,7 @@ pub fn collect_all(g: &Game, game: &str) -> Result<(Vec<File>, Vec<String>), Str
             let mut maps: BTreeMap<String, MapNeeds> = names.iter().map(|m| (m.clone(), MapNeeds::default())).collect();
             if !names.is_empty() {
                 let mut text = String::new();
-                let code = crate::remote::exec_stream(r, &needs_cmd(&q), names.join("\n").as_bytes(), |l| text.push_str(l))?;
+                let code = crate::remote::exec_stream(r, &crate::gamelimits::filter(l.as_ref(), &needs_cmd(&q)), names.join("\n").as_bytes(), |l| text.push_str(l))?;
                 if code != 0 {
                     return Err(crate::i18n::Msg::new("fastdl.couldntReadTheServersMaps", "Couldn't read the server's maps on that machine (it needs python3, which Loner-Strike's setup installs).").en().into());
                 }
@@ -527,7 +528,7 @@ pub fn collect_all(g: &Game, game: &str) -> Result<(Vec<File>, Vec<String>), Str
             }
             let input: Vec<u8> = asked.iter().flat_map(|k| k.bytes().chain([0u8])).collect();
             let mut out = String::new();
-            let code = crate::remote::exec_stream(r, &hash_cmd(&q), &input, |l| {
+            let code = crate::remote::exec_stream(r, &crate::gamelimits::filter(l.as_ref(), &hash_cmd(&q)), &input, |l| {
                 out.push_str(l);
                 out.push('\n');
             })?;

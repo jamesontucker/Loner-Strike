@@ -861,7 +861,6 @@
     "couldntFind": "Couldn't find {{host}}.",
     "couldntFindCheckTheAddress": "Couldn't find {{host}}. Check the address.",
     "couldntKeepCopyFixed": "Couldn't keep a copy of the fixed Ham Sandwich ({{details}}).",
-    "couldntMakeTheServersFolder": "Couldn't make the server's folder for {{path}} ({{details}}).",
     "couldntPutTheFixedHam": "Couldn't put the fixed Ham Sandwich in place ({{details}}).",
     "couldntReachOnPortCheck": "Couldn't reach {{host}} on port {{ssh_port}}. Check the machine is running and SSH (TCP 22) is open.",
     "couldntReadTheServers": "Couldn't read the server's {{path}} ({{details}}).",

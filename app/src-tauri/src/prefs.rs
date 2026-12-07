@@ -339,7 +339,7 @@ pub(crate) fn machine_setup_files(g: &crate::game::Game) -> Option<Vec<(String, 
         crate::remote::shell_quote(dir),
         crate::remote::shell_quote(&FILE_MARK.replace('\n', "\\n"))
     );
-    let (code, out) = crate::remote::exec_quick_for(r, &cmd, 60).ok()?;
+    let (code, out) = crate::remote::exec_quick_in(r, &cmd, 60).ok()?;
     if code != 0 {
         return None;
     }

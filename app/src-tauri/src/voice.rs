@@ -411,7 +411,9 @@ if [ "$(sha256sum "$M" 2>/dev/null | cut -c1-64)" != "{sha}" ]; then
   [ "$(sha256sum "$M.part" | cut -c1-64)" = "{sha}" ] || {{ rm -f "$M.part"; fail "The speech model didn't download whole."; }}
   mv -f "$M.part" "$M"
 fi
-{intent_sh}install -d -m 755 "$HOME/{vdir}"
+{intent_sh}@IN
+install -d -m 755 "$HOME/{vdir}"
+@OUT
 sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
 [Unit]
 # {rev}
@@ -538,7 +540,7 @@ fn remote_apply(e: &Entry, on: bool, res: &std::path::Path) -> Result<(), String
         }
     }
     let mut last = String::new();
-    let code = remote::exec_stream(r, "bash -s", remote_sh(e, on, &p).as_bytes(), |l| {
+    let code = remote::exec_script(r, &remote_sh(e, on, &p), |l| {
         if let Some(why) = l.strip_prefix("@@FAIL ") {
             last = why.to_string();
         } else if let Some(step) = l.strip_prefix("@@STEP ") {
