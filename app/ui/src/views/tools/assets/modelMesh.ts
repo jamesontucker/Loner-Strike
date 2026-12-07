@@ -95,8 +95,19 @@ export function boneMatrices(b: ModelBundle, a: Animation | null, f: number, ove
   const local = new Float32Array(12);
   for (let i = 0; i < nb; i++) {
     const o = (f * a!.bones + i) * 7;
-    const [px, py, pz, x, y, z, w] = a!.data.subarray(o, o + 7);
-    local.set([1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y), px, 2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x), py, 2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y), pz]);
+    const D = a!.data, x = D[o + 3], y = D[o + 4], z = D[o + 5], w = D[o + 6];
+    local[0] = 1 - 2 * (y * y + z * z);
+    local[1] = 2 * (x * y - w * z);
+    local[2] = 2 * (x * z + w * y);
+    local[3] = D[o];
+    local[4] = 2 * (x * y + w * z);
+    local[5] = 1 - 2 * (x * x + z * z);
+    local[6] = 2 * (y * z - w * x);
+    local[7] = D[o + 1];
+    local[8] = 2 * (x * z - w * y);
+    local[9] = 2 * (y * z + w * x);
+    local[10] = 1 - 2 * (x * x + y * y);
+    local[11] = D[o + 2];
     const parent = b.bones[i].parent;
     if (parent >= 0 && parent < i) {
       const P = parent * 12, O = i * 12;

@@ -17,7 +17,7 @@ export type Hooks = { onNote: (e: Extract<Event, { t: "note" }>) => void; onSoun
 /** where the user turned the side view to: which way from what it looks at, and how much nearer than framed */
 export type Turned = { dir: THREE.Vector3; zoom: number };
 
-type Person = { fig: Figure; gun: Figure | null; bar: HTMLDivElement; fill: HTMLElement };
+type Person = { fig: Figure; gun: Figure | null; bar: HTMLDivElement; fill: HTMLElement; hp: number };
 type Num = { el: HTMLSpanElement; at: V3; born: number; dx: number };
 type Guide = { o: THREE.Object3D; until: number };
 
@@ -64,6 +64,11 @@ export class RangeStage {
   private follow = new THREE.Vector3();
   private back = 0;
   private base = 400;
+  /** the picture's size. Asked of the page only when it changes: asking each frame, after moving the
+   *  numbers and bars, made the browser lay the whole page out again for each of them */
+  private w = 1;
+  private h = 1;
+  private warmed = "";
   private held = false;
   private out = false;
   private offs: (() => void)[] = [];
@@ -233,6 +238,7 @@ export class RangeStage {
   }
   restored() {
     this.out = false;
+    this.warmed = "";
     this.wake();
   }
 
@@ -277,7 +283,7 @@ export class RangeStage {
   }
 
   private resize() {
-    const w = Math.max(1, this.box.clientWidth), h = Math.max(1, this.box.clientHeight);
+    const w = (this.w = Math.max(1, this.box.clientWidth)), h = (this.h = Math.max(1, this.box.clientHeight));
     this.gl.setSize(w, h, false);
     for (const c of [this.cam, this.handCam]) {
       c.aspect = w / h;
@@ -320,6 +326,7 @@ export class RangeStage {
     this.events();
     const moving = this.update(dt, real) || this.sim.busy || this.fx.busy || this.nums.length > 0 || this.guides.length > 0 || !!this.handMove;
     this.render();
+    this.warm();
     if (now - this.tickAt > 90 || !moving) {
       this.tickAt = now;
       this.hooks.onTick();
@@ -418,7 +425,7 @@ export class RangeStage {
     this.over.append(bar);
     const gun = a.role === "me" && this.kits.gun ? new Figure(this.kits.gun) : null;
     if (gun) fig.group.add(gun.group);
-    p = { fig, gun, bar, fill };
+    p = { fig, gun, bar, fill, hp: -1 };
     this.people.set(a.id, p);
     return p;
   }
@@ -437,7 +444,7 @@ export class RangeStage {
 
   private project(p: V3): { x: number; y: number; ok: boolean } {
     const v = three(p).project(this.cam);
-    return { x: ((v.x + 1) / 2) * this.box.clientWidth, y: ((1 - v.y) / 2) * this.box.clientHeight, ok: v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.2 };
+    return { x: ((v.x + 1) / 2) * this.w, y: ((1 - v.y) / 2) * this.h, ok: v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.2 };
   }
 
   /** returns whether something is still settling */
@@ -501,11 +508,15 @@ export class RangeStage {
       p.gun?.pose(0, 0, true, (n) => p.fig.bone(n));
       const at = this.project(add(a.pos, [0, 0, 84]));
       const show = o.visible && at.ok && (a.role !== "stock") && (a.role !== "me" || a.hp < a.max || !!s.item);
-      p.bar.hidden = !show;
+      if (p.bar.hidden === show) p.bar.hidden = !show;
       if (show) {
-        p.bar.style.transform = `translate(${Math.max(34, Math.min(this.box.clientWidth - 34, at.x)).toFixed(1)}px, ${Math.max(16, at.y).toFixed(1)}px) translate(-50%, -100%)`;
-        p.fill.style.width = `${Math.max(0, Math.min(100, (a.hp / a.max) * 100))}%`;
-        p.bar.lastElementChild!.textContent = String(Math.ceil(a.hp));
+        p.bar.style.transform = `translate(${Math.max(34, Math.min(this.w - 34, at.x)).toFixed(1)}px, ${Math.max(16, at.y).toFixed(1)}px) translate(-50%, -100%)`;
+        const hp = Math.ceil(a.hp);
+        if (p.hp !== hp) {
+          p.hp = hp;
+          p.fill.style.width = `${Math.max(0, Math.min(100, (a.hp / a.max) * 100))}%`;
+          p.bar.lastElementChild!.textContent = String(hp);
+        }
       }
     }
 
@@ -574,7 +585,7 @@ export class RangeStage {
         return false;
       }
       const at = this.project(add(n.at, [0, 0, 6]));
-      n.el.hidden = !at.ok;
+      if (n.el.hidden === at.ok) n.el.hidden = !at.ok;
       n.el.style.transform = `translate(${(at.x + n.dx).toFixed(1)}px, ${(at.y - (this.calm ? 22 : 22 + age * 26)).toFixed(1)}px) translate(-50%, -100%)`;
       n.el.style.opacity = String(Math.min(1, (1.2 - age) * 3));
       return true;
@@ -635,8 +646,28 @@ export class RangeStage {
     return { o: m, spin: 0 };
   }
 
+  /** What the first shot needs, made ready while nothing happens: the effects' shaders and textures,
+   *  the models' animations (making them at the shot froze it for a tenth of a second). */
+  private warm() {
+    if (this.sim.busy || this.fx.busy) return;
+    const key = `${this.fx.ready}|${!!this.kits.me}|${!!this.kits.view}|${[...this.kits.proj.values()].filter(Boolean).length}`;
+    if (key === this.warmed) return;
+    this.warmed = key;
+    for (const k of [this.kits.target, this.kits.me]) for (const i of [0, 1, 2, 5]) k?.anim(k.pick(i));
+    this.kits.me?.anim(this.kits.me.find(/^jump$/i));
+    // (a projectile drawn once, far below the floor)
+    const figs = [...this.kits.proj.values()].flatMap((k) => (k ? [new Figure(k)] : []));
+    for (const f of figs) {
+      f.group.position.set(0, 0, -9000);
+      this.root.add(f.group);
+    }
+    this.fx.warm(this.gl, () => this.gl.compile(this.scene, this.cam));
+    for (const k of this.kits.proj.values()) k?.textures.forEach((t) => t.image && this.gl.initTexture(t));
+    figs.forEach((f) => f.dispose());
+  }
+
   private render() {
-    const { gl } = this, w = this.box.clientWidth, h = this.box.clientHeight;
+    const { gl, w, h } = this;
     gl.setViewport(0, 0, w, h);
     gl.clear();
     gl.render(this.scene, this.cam);

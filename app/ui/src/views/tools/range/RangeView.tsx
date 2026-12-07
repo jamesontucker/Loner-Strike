@@ -2,13 +2,14 @@
 // browser takes its 3D context away. The models load through the app's routes; without 3D or a
 // player model it says so (onFail) and the studio shows its older preview instead.
 
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { Stopped, useRevive } from "../assets/context3d";
 import { canDraw } from "../assets/modelMesh";
 import { soundUrl } from "../creatures/creaturesApi";
 import { loadKit, type Kit } from "./kits";
 import { RangeSim, type Act, type Event, type Setup } from "./sim";
 import { RangeStage, type Kits, type Turned, type View } from "./stage";
+import { SoundPlayer } from "./sounds";
 import "./range.css";
 import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "range");
@@ -50,16 +51,17 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
     notes.current = [...list, { id: (list[list.length - 1]?.id ?? 0) + 1, text }].slice(-3);
     now.current.onNotes(notes.current);
   };
-  const sounds = useRef(new Set<HTMLAudioElement>());
+  const player = useRef<SoundPlayer | null>(null);
   const sound = (file: string) => {
     const f = file || now.current.baseSound;
-    if (!f || sounds.current.size > 6) return;
-    const a = new Audio(soundUrl(f));
-    a.volume = 0.6;
-    sounds.current.add(a);
-    a.onended = a.onerror = () => sounds.current.delete(a);
-    void a.play().catch(() => sounds.current.delete(a));
+    if (f) (player.current ??= new SoundPlayer()).play(soundUrl(f));
   };
+
+  // what it'll fire with, read before it's fired
+  const heard = setup.w && !loading ? setup.w.snd_fire.trim() || baseSound || "" : "";
+  useEffect(() => {
+    if (heard) (player.current ??= new SoundPlayer()).ready(heard.split(/\s+/).map((f) => soundUrl(f)));
+  }, [heard]);
 
   // the 3D view itself
   useEffect(() => {
@@ -94,8 +96,8 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
       stage.current = null;
       st.dispose();
       canvas.remove();
-      sounds.current.forEach((a) => a.pause());
-      sounds.current.clear();
+      player.current?.stop();
+      player.current = null;
     };
   }, [lost, revive.stopped]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -145,7 +147,7 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
 
   // a changed weapon, distance or aim: the range starts over
   // (not for a new name or note: those don't change what it does)
-  const key = JSON.stringify(setup, (k, v) => (QUIET.has(k) ? undefined : v));
+  const key = useMemo(() => JSON.stringify(setup, (k, v) => (QUIET.has(k) ? undefined : v)), [setup]);
   const fresh = (seed: number, keepCamera: boolean) => {
     const s = new RangeSim({ ...setup, seed });
     sim.current = s;

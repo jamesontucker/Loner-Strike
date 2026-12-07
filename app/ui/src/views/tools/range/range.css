@@ -4,7 +4,7 @@
 .rg-frame { position: relative; min-width: 0; }
 .rg-view { position: relative; aspect-ratio: 16 / 10; width: 100%; min-height: 240px; max-height: 56vh; border-radius: 2px; overflow: hidden; background: #59645a; box-shadow: var(--sunken); }
 .rg-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
-.rg-over { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.rg-over { position: absolute; inset: 0; overflow: hidden; pointer-events: none; contain: strict; }
 .rg-top { position: absolute; top: 8px; inset-inline-start: 8px; max-width: calc(74% - 20px); background: var(--panel); border-radius: 3px; }
 .rg-inset { position: absolute; width: min(150px, 26%); aspect-ratio: 1 / 1.15; border: 1px solid rgba(0, 0, 0, 0.55); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2); pointer-events: none; }
 .rg-inset-fp { top: 10px; right: 10px; }

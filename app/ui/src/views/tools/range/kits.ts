@@ -13,6 +13,7 @@ export class Kit {
   private anims = new Map<number, Animation | "loading" | "none">();
   private ac = new AbortController();
   readonly textures: THREE.Texture[];
+  readonly boneAt = new Map<string, number>();
   constructor(
     readonly item: { folder: string; path: string },
     readonly bundle: ModelBundle,
@@ -20,6 +21,7 @@ export class Kit {
     readonly picks: ModelLook["picks"],
     private changed: () => void,
   ) {
+    bundle.bones.forEach((b, i) => this.boneAt.has(b.name) || this.boneAt.set(b.name, i));
     this.textures = modelTextures(item, bundle, () => this.changed());
   }
   /** a sequence by name */
@@ -93,7 +95,7 @@ export class Figure {
     return true;
   }
   bone(name: string): Float32Array | null {
-    const i = this.kit.bundle.bones.findIndex((b) => b.name === name);
+    const i = this.kit.boneAt.get(name) ?? -1;
     return i >= 0 && this.bones ? this.bones.subarray(i * 12, i * 12 + 12) : null;
   }
   /** a glow shell as kRenderFxGlowShell draws it, or none */
