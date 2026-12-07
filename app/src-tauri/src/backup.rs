@@ -1197,7 +1197,9 @@ fn write_settings(rel: &str, dest: &Path, packed: &[u8], theirs: Option<&[(usize
             None => text,
         },
     };
-    crate::sys::write_atomic(dest, &latin1_bytes(&new)).map_err(|e| crate::i18n::Msg::new("backup.couldntWrite", "Couldn't write {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())
+    // (users.ini holds people's access, and can hold passwords: gamesecrets.rs)
+    let write = if is_users_ini(rel) { crate::sys::write_secret } else { crate::sys::write_atomic };
+    write(dest, &latin1_bytes(&new)).map_err(|e| crate::i18n::Msg::new("backup.couldntWrite", "Couldn't write {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())
 }
 
 /// After a restore: the newest 5 copies kept before restores of the same server or game as
@@ -2094,7 +2096,7 @@ impl Restore {
                 }
                 if let Some(s) = secrets {
                     if !s.rcon.is_empty() && s.rcon.len() <= 64 && s.rcon.chars().all(|c| c.is_ascii_graphic() && c != '"') {
-                        crate::sys::write_atomic(&data.join(crate::gamesecrets::PANEL_RCON), format!("{}\n", s.rcon).as_bytes()).map_err(|err| err.to_string())?;
+                        crate::sys::write_secret(&data.join(crate::gamesecrets::PANEL_RCON), format!("{}\n", s.rcon).as_bytes()).map_err(|err| err.to_string())?;
                         let _ = std::fs::remove_file(data.join("panel_rcon.txt"));
                     }
                     for (kind, url) in &s.discord {
@@ -2115,7 +2117,7 @@ impl Restore {
                     const CHARS: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
                     let mut rng = rand::thread_rng();
                     let pw: String = (0..24).map(|_| CHARS[rng.gen_range(0..CHARS.len())] as char).collect();
-                    std::fs::write(data.join(crate::gamesecrets::PANEL_RCON), format!("{pw}\n")).map_err(|err| err.to_string())?;
+                    crate::sys::write_secret(&data.join(crate::gamesecrets::PANEL_RCON), format!("{pw}\n").as_bytes()).map_err(|err| err.to_string())?;
                 }
             }
             None => {

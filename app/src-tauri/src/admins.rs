@@ -393,7 +393,7 @@ fn write_files(g: &Game, a: &Admins) -> Result<bool, String> {
                 let bytes: Vec<u8> = new.chars().map(|c| if (c as u32) < 256 { c as u8 } else { b'?' }).collect();
                 crate::remote::put_game_file(g, USERS, &bytes).map_err(|e| crate::i18n::Msg::new("admins.couldntWriteUsersIni", "Couldn't write users.ini ({{reason}}).").arg("reason", &e).en())?;
             } else {
-                crate::sys::write_latin1(&users, &new).map_err(|e| crate::i18n::Msg::new("admins.couldntWriteUsersIni", "Couldn't write users.ini ({{reason}}).").arg("reason", &e).en())?;
+                crate::sys::write_secret_latin1(&users, &new).map_err(|e| crate::i18n::Msg::new("admins.couldntWriteUsersIni", "Couldn't write users.ini ({{reason}}).").arg("reason", &e).en())?;
             }
             changed = true;
         }
@@ -458,7 +458,7 @@ pub fn set_supporters(g: &Game, steamids: &[String]) -> Result<bool, String> {
     if new == old {
         return Ok(false);
     }
-    crate::sys::write_latin1(&users, &new).map_err(|e| crate::i18n::Msg::new("admins.couldntWriteUsersIni", "Couldn't write users.ini ({{reason}}).").arg("reason", &e).en())?;
+    crate::sys::write_secret_latin1(&users, &new).map_err(|e| crate::i18n::Msg::new("admins.couldntWriteUsersIni", "Couldn't write users.ini ({{reason}}).").arg("reason", &e).en())?;
     // gm_extras reloads admins when it sees this (no RCON: it would put the password in the console log)
     let dir = crate::roles::lslink_dir(&g.dir);
     let _ = std::fs::create_dir_all(&dir);
@@ -552,7 +552,7 @@ pub fn import_users(game_dir: &Path, data: &Path) -> usize {
         return 0;
     }
     let new = rewrite_users_with(&rest, &a.people, &today(), &ensure_owner_passwords(data, &a.people));
-    if crate::sys::write_latin1(&users, &new).is_err() {
+    if crate::sys::write_secret_latin1(&users, &new).is_err() {
         return 0;
     }
     n
@@ -578,7 +578,7 @@ pub fn sync_users_file(game_dir: &Path) {
     let people = load(&data).people;
     let new = rewrite_users_with(&old, &people, &today(), &ensure_owner_passwords(&data, &people));
     if new != old {
-        let _ = crate::sys::write_latin1(&users, &new);
+        let _ = crate::sys::write_secret_latin1(&users, &new);
     }
 }
 

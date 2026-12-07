@@ -559,7 +559,7 @@ pub(crate) fn migrate_remote_secrets(r: &crate::remote::RemoteInfo, id: &str, ga
         "; f=/etc/systemd/system/{}.service; if [ -f \"$f\" ] && grep -q panel_rcon.txt \"$f\"; then sudo -n sed -i 's/panel_rcon[.]txt/panel_rcon.ini/g' \"$f\" && sudo -n systemctl daemon-reload; fi; true",
         crate::voice::unit(id)
     );
-    match crate::remote::exec_quick(r, &(crate::gamesecrets::migrate_sh(&data) + &voice)) {
+    match crate::remote::exec_quick(r, &(crate::gamesecrets::migrate_sh(&data) + "; " + &crate::gamesecrets::tighten_sh(&crate::remote::unit(id)) + &voice)) {
         Ok((0, _)) => {
             DONE.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(Default::default).insert(id.to_string());
         }
@@ -571,7 +571,9 @@ pub(crate) fn migrate_remote_secrets(r: &crate::remote::RemoteInfo, id: &str, ga
 /// A server's secret files on this computer moved to their .ini names (gamesecrets.rs).
 /// (A Linux server's copy here too: what goes up to its machine.)
 pub(crate) fn migrate_local_secrets(e: &Entry) {
-    crate::gamesecrets::migrate(&e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes"));
+    let g = e.dir.join(&e.game);
+    crate::gamesecrets::migrate(&g.join("addons/amxmodx/data/gamemodes"));
+    crate::gamesecrets::tighten(&g);
 }
 
 /// The join password, as the Friends tab keeps it (empty: none).
@@ -592,7 +594,7 @@ pub(crate) fn write_join(data: &Path, name: &str, password: &str, bots_empty: bo
     }
     let name = crate::sharing::clean_name(name);
     std::fs::create_dir_all(data).map_err(|e| e.to_string())?;
-    std::fs::write(data.join(crate::gamesecrets::FRIENDS), json!({"name": name, "password": password}).to_string()).map_err(|e| e.to_string())?;
+    sys::write_secret(&data.join(crate::gamesecrets::FRIENDS), json!({"name": name, "password": password}).to_string().as_bytes()).map_err(|e| e.to_string())?;
     let _ = std::fs::remove_file(data.join("friends.json"));
     let cfg = format!("// Written by Loner-Strike\nhostname \"{name}\"\nsv_password \"{password}\"\nbot_join_after_player {}\namx_password_field \"{PASSWORD_FIELD}\"\n", if bots_empty { 0 } else { 1 });
     std::fs::write(data.join("friends.cfg"), with_list_line(&cfg, listed)).map_err(|e| e.to_string())
@@ -2225,7 +2227,7 @@ fn remote_setup(entry: Entry, source: Option<PathBuf>, components: Vec<String>, 
                 const CHARS: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
                 let mut rng = rand::thread_rng();
                 let pw: String = (0..24).map(|_| CHARS[rng.gen_range(0..CHARS.len())] as char).collect();
-                std::fs::write(data.join(crate::gamesecrets::PANEL_RCON), format!("{pw}\n")).map_err(|e| e.to_string())?;
+                sys::write_secret(&data.join(crate::gamesecrets::PANEL_RCON), format!("{pw}\n").as_bytes()).map_err(|e| e.to_string())?;
             }
             for f in ["banned.cfg", "listip.cfg"] {
                 let p = gdir.join(f);
@@ -2511,7 +2513,7 @@ pub(crate) fn ensure_panel_rcon(e: &Entry) -> bool {
         (0..24).map(|_| CHARS[rng.gen_range(0..CHARS.len())] as char).collect()
     });
     let _ = std::fs::create_dir_all(&data);
-    sys::write_atomic(&file, format!("{pw}\n").as_bytes()).is_ok()
+    sys::write_secret(&file, format!("{pw}\n").as_bytes()).is_ok()
 }
 
 /// At the first start of 1.0 (and every start after: it's quick), the file for every server on
@@ -2628,11 +2630,11 @@ pub fn import(dir: &Path) -> Result<Value, String> {
     let data = dir.join(game).join("addons/amxmodx/data/gamemodes");
     let _ = std::fs::create_dir_all(&data);
     if friends(&data).is_none() {
-        let _ = std::fs::write(data.join(crate::gamesecrets::FRIENDS), json!({"name": name, "password": password}).to_string());
+        let _ = sys::write_secret(&data.join(crate::gamesecrets::FRIENDS), json!({"name": name, "password": password}).to_string().as_bytes());
     }
     // the panel uses the server's own RCON password, so existing admin tools keep working
     if let Some(pw) = cfg_value(&cfg, "rcon_password").filter(|p| !p.is_empty() && p.chars().all(|c| c.is_ascii_graphic() && c != '"')) {
-        let _ = std::fs::write(data.join(crate::gamesecrets::PANEL_RCON), format!("{pw}\n"));
+        let _ = sys::write_secret(&data.join(crate::gamesecrets::PANEL_RCON), format!("{pw}\n").as_bytes());
     }
     // whether bots play with nobody on: only that line in friends.cfg (and again before
     // each start), so the server's own name and password still come from server.cfg
@@ -2864,7 +2866,7 @@ fn spawn(e: &Entry) -> Result<Child, String> {
     // service_sh): the plugin sets it too, but one from before 1.2 reads its old file name
     let mut args = launch_args(e);
     if let Some(pw) = crate::gamesecrets::read(&e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes"), crate::gamesecrets::PANEL_RCON).filter(|p| p.chars().all(|c| c.is_ascii_graphic() && c != '"')) {
-        if sys::write_atomic(&e.dir.join(&e.game).join("lsrcon.cfg"), format!("rcon_password \"{pw}\"\n").as_bytes()).is_ok() {
+        if sys::write_secret(&e.dir.join(&e.game).join("lsrcon.cfg"), format!("rcon_password \"{pw}\"\n").as_bytes()).is_ok() {
             args.extend(["+exec".into(), "lsrcon.cfg".into()]);
         }
     }
@@ -4457,7 +4459,7 @@ async fn api_set_rcon_password(UrlPath(id): UrlPath<String>, headers: HeaderMap,
         }
         let data = e.dir.join(&e.game).join("addons/amxmodx/data/gamemodes");
         std::fs::create_dir_all(&data).map_err(|err| err.to_string())?;
-        sys::write_atomic(&data.join(crate::gamesecrets::PANEL_RCON), format!("{pw}\n").as_bytes()).map_err(|err| err.to_string())?;
+        sys::write_secret(&data.join(crate::gamesecrets::PANEL_RCON), format!("{pw}\n").as_bytes()).map_err(|err| err.to_string())?;
         let _ = std::fs::remove_file(data.join("panel_rcon.txt"));
         forget(&id);
         // on another machine: the file goes up, and the service's copy (read at start) too

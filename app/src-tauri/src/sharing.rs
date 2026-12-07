@@ -456,7 +456,7 @@ impl Sharing {
         if !password_ok(&password) {
             return Err(crate::i18n::Msg::new("browser.passwordsCanUseLettersNumbers", "Passwords can use letters, numbers, - and _ (up to 24).").en().into());
         }
-        let _ = std::fs::write(data.join(crate::gamesecrets::FRIENDS), json!({"name": name, "password": password}).to_string());
+        let _ = crate::sys::write_secret(&data.join(crate::gamesecrets::FRIENDS), json!({"name": name, "password": password}).to_string().as_bytes());
         let _ = std::fs::remove_file(data.join("friends.json"));
         let mut lines = Vec::new();
         if !name.is_empty() {

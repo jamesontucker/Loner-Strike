@@ -1040,6 +1040,8 @@ PW="$SRV/{game}/addons/amxmodx/data/gamemodes/panel_rcon.ini"
 if [ -f "$PW" ]; then
   umask 077
   printf 'rcon_password "%s"\n' "$(tr -d '\r\n"' < "$PW")" > "$SRV/{game}/lsrcon.cfg"
+  # (one from an earlier version keeps its mode otherwise; the service runs as this user)
+  chmod 600 "$SRV/{game}/lsrcon.cfg"
 fi
 # the ban lists are the server's own (never uploaded): empty ones to start with, so the
 # game doesn't say it couldn't load them

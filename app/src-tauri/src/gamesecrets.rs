@@ -91,6 +91,34 @@ pub fn migrate_sh(data: &str) -> String {
     out
 }
 
+/// The secret files in a game folder the app keeps to this user (sys::write_secret): the game
+/// runs as this user, so it still reads them
+const PRIVATE: &[&str] = &[
+    "addons/amxmodx/data/gamemodes/panel_rcon.ini",
+    "addons/amxmodx/data/gamemodes/friends.ini",
+    "addons/amxmodx/data/gamemodes/owner_passwords.ini",
+    "addons/amxmodx/configs/users.ini",
+    "lsrcon.cfg",
+];
+
+/// A game folder's secret files from before sys::write_secret made readable by this user only
+pub fn tighten(game_dir: &Path) {
+    for f in PRIVATE {
+        crate::sys::tighten_secret(&game_dir.join(f));
+    }
+}
+
+/// `tighten` for a Linux server's machine, after migrate_sh (its $D). Only when the server's
+/// service runs as the user we sign in as (as the app sets it up): one changed by hand to run
+/// as another user keeps its files readable to it.
+pub fn tighten_sh(unit: &str) -> String {
+    let files: Vec<String> = PRIVATE.iter().map(|f| format!("\"$D/../../../../{f}\"")).collect();
+    format!(
+        "if [ \"$(systemctl show -p User --value {unit} 2>/dev/null)\" = \"$(id -un)\" ]; then for f in {}; do if [ -f \"$f\" ] && [ -O \"$f\" ]; then chmod go-rwx \"$f\"; fi; done; fi; true",
+        files.join(" ")
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -121,6 +149,43 @@ mod tests {
         assert_eq!(read(&d, PANEL_RCON).as_deref(), Some("Rcon123"));
         assert_eq!(migrate(&d), 0);
         let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// The game's secrets are this user's alone, old ones too; a link is followed, not replaced
+    #[cfg(unix)]
+    #[test]
+    fn secrets_are_this_users_only() {
+        use std::os::unix::fs::PermissionsExt;
+        let g = std::env::temp_dir().join(format!("ls-private-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&g);
+        let mode = |p: &Path| std::fs::metadata(p).unwrap().permissions().mode() & 0o777;
+        for f in PRIVATE {
+            let p = g.join(f);
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(&p, "x").unwrap();
+            std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o644)).unwrap();
+        }
+        tighten(&g);
+        for f in PRIVATE {
+            assert_eq!(mode(&g.join(f)), 0o600, "{f}");
+        }
+        let rcon = g.join("addons/amxmodx/data/gamemodes").join(PANEL_RCON);
+        std::fs::set_permissions(&rcon, std::fs::Permissions::from_mode(0o644)).unwrap();
+        crate::sys::write_secret(&rcon, b"new\n").unwrap();
+        assert_eq!((mode(&rcon), std::fs::read_to_string(&rcon).unwrap().as_str()), (0o600, "new\n"));
+        let link = g.join("linked.ini");
+        std::os::unix::fs::symlink(&rcon, &link).unwrap();
+        crate::sys::write_secret_latin1(&link, "both\n").unwrap();
+        assert!(std::fs::symlink_metadata(&link).unwrap().file_type().is_symlink());
+        assert_eq!(std::fs::read_to_string(&rcon).unwrap(), "both\n");
+        let _ = std::fs::remove_dir_all(&g);
+    }
+
+    #[test]
+    fn a_machines_files_stay_readable_to_another_user() {
+        let sh = tighten_sh("lonerstrike-x");
+        assert!(sh.starts_with("if [ \"$(systemctl show -p User --value lonerstrike-x 2>/dev/null)\" = \"$(id -un)\" ]"));
+        assert!(sh.contains("[ -O \"$f\" ]") && sh.contains("\"$D/../../../../addons/amxmodx/configs/users.ini\"") && sh.contains("\"$D/../../../../lsrcon.cfg\""));
     }
 
     #[test]
