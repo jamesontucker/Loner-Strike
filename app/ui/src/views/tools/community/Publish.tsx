@@ -197,7 +197,7 @@ function ModeList({ onPick }: { onPick: (id: string) => void }) {
   const q = useQuery({ queryKey: ["tools", "community", "studio-graphs"], queryFn: () => studioGraphs(), retry: false });
   if (q.isPending) return <Loading text={tx("loadingModes")} />;
   if (q.data?.error) return <LoadError text={q.data.error} onRetry={() => q.refetch()} />;
-  const list = (q.data?.graphs ?? []).filter((g) => !g.damaged);
+  const list = (q.data?.graphs ?? []).filter((g) => !g.damaged && !g.weapon); // (a weapon's logic goes with its weapon)
   if (!list.length)
     return (
       <Empty title={tx("noGameModeStudio")} text={tx("makeOneToolsGame")}>

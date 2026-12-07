@@ -2935,7 +2935,12 @@ fn read_studio_graph(graphs: &Path, id: &str) -> Result<super::studio::graph::Gr
     if std::fs::metadata(&p).map(|m| m.len()).unwrap_or(u64::MAX) > 2 << 20 {
         return Err(crate::i18n::Msg::new("tools.community.isntOneGameMode", "That isn't one of your Game Mode Studio modes.").en().into());
     }
-    super::studio::graph::parse(&std::fs::read_to_string(&p).map_err(|_| crate::i18n::Msg::new("tools.community.isntOneGameMode", "That isn't one of your Game Mode Studio modes.").en())?)
+    let g = super::studio::graph::parse(&std::fs::read_to_string(&p).map_err(|_| crate::i18n::Msg::new("tools.community.isntOneGameMode", "That isn't one of your Game Mode Studio modes.").en())?)?;
+    // (a weapon's logic is shared with its weapon, never as a mode)
+    if !g.mode.weapon.is_empty() {
+        return Err(crate::i18n::Msg::new("tools.communitylib.modeIsWeaponLogic", "This graph is a weapon's logic, not a mode: it can only come with its weapon.").en());
+    }
+    Ok(g)
 }
 
 /// Builds the upload package for a Studio mode: `modes/<id>/<id>.graph.json` (only the graph:

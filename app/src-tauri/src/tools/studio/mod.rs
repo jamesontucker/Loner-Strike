@@ -229,7 +229,7 @@ fn list_graphs(dir: &Path, game_dir: Option<&Path>) -> Vec<Value> {
                     let g = std::fs::read_to_string(e.path()).ok().and_then(|t| graph::parse(&t).ok());
                     let installed = game_dir.is_some_and(|gd| installed(gd, &id));
                     Some((modified, match g {
-                        Some(g) => json!({"id": id, "name": g.mode.name, "description": g.mode.description, "nodes": g.nodes.len(), "modified": modified, "installed": installed}),
+                        Some(g) => json!({"id": id, "name": g.mode.name, "description": g.mode.description, "nodes": g.nodes.len(), "modified": modified, "installed": installed, "weapon": g.mode.weapon}),
                         None => json!({"id": id, "name": id, "damaged": true, "modified": modified, "installed": installed}),
                     }))
                 })

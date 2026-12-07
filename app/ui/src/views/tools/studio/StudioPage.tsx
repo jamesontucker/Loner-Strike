@@ -34,7 +34,7 @@ import { usePanels } from "./panels";
 import { DeleteDialogHost } from "./DeleteDialog";
 import { TableEditorHost } from "./TableEditor";
 import { StudioTour, TourOffer, startStudioTour } from "./Tour";
-import { YourModes } from "./YourModes";
+import { YourGraphs } from "./YourModes";
 import { applyLayout, autoLayout } from "./layout";
 import { nativeMenuOk } from "./ContextMenu";
 import { emptyGraph, newUid, parseGraph, type Graph } from "./schema";
@@ -682,7 +682,8 @@ function Studio({ maps }: ToolProps) {
         void keyActions.current.compileNow();
       } else if (e.key === "F5") {
         e.preventDefault();
-        if (!keyActions.current.working && !keyActions.current.errors) void keyActions.current.playtest();
+        // (a weapon's logic isn't a mode: nothing to play)
+        if (!st2.graph?.mode.weapon && !keyActions.current.working && !keyActions.current.errors) void keyActions.current.playtest();
       } else if (mod && k === "f") {
         e.preventDefault();
         document.querySelector<HTMLInputElement>(".st-find input")?.focus({ preventScroll: true });
@@ -724,7 +725,7 @@ function Studio({ maps }: ToolProps) {
         ) : list.length === 0 ? (
           <p className="st-muted">{tr("studio:studioPage.noneYetStartABlank")}</p>
         ) : (
-          <YourModes list={list} onOpen={(g) => void openId(g.id)} onUninstall={(g) => void uninstall(g)} onDelete={(g) => void removeGraph(g)} />
+          <YourGraphs list={list} none={tr("studio:studioPage.noneYetStartABlank")} onOpen={(g) => void openId(g.id)} onUninstall={(g) => void uninstall(g)} onDelete={(g) => void removeGraph(g)} />
         )}
       </>
     );
