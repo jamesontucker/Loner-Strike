@@ -1268,7 +1268,8 @@ fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publ
     // every file it brings is in its uploader's own folders (models/gb<id>/, sound/gb<id>/)
     let in_owner = |f: &str| {
         let low = f.to_ascii_lowercase();
-        owner.is_empty() || low.starts_with(&format!("models/{owner}/")) || low.starts_with(&format!("sound/{owner}/"))
+        // (sprites: an NPC's or an Objective Marker's own)
+        owner.is_empty() || ["models", "sound", "sprites"].iter().any(|top| low.starts_with(&format!("{top}/{owner}/")))
     };
     if let Some(f) = p.files.iter().find(|f| !in_owner(f)) {
         return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadBringsWhichIsnt", "The download brings {{file}}, which isn't in its uploader's own folder, so it wasn't installed.").arg("file", &f).en());
@@ -2284,6 +2285,14 @@ mod tests {
     #[test]
     fn no_download_plants_files_in_a_makers_folder() {
         assert!(crate::archive::creature_folder("models/gb123/x.mdl") && crate::archive::creature_folder("sound/gb9/a/b.wav") && crate::archive::creature_folder("MODELS\\GB1\\x.mdl"));
+        for theirs in ["sprites/gb7/x.spr", "models/lsw/gb7/v.mdl", "sound/lsw/gb7/a.wav", "Sprites/LSC/gb7/a.spr", "sound\\lsc\\gb7\\a.wav", "models/player/gb7_guy/gb7_guy.mdl", "sprites/weapon_lsw_gb7_x.txt", "models//lsw/./gb7/v.mdl"] {
+            assert!(crate::archive::creature_folder(theirs), "{theirs}");
+            // (and what the app itself puts there is only ever in one)
+            assert!(theirs.contains("gb7") && (!super::super::weaponkind::at_home(theirs, "gb7") || crate::archive::creature_folder(theirs)));
+        }
+        for free in ["models/lsw/v.mdl", "models/player/gign/gign.mdl", "models/player/gbx_y/gbx_y.mdl", "sprites/weapon_ak47.txt", "sprites/weapon_lsw_mine.txt", "maps/gb7/x.bsp", "sound/weapons/ak47-1.wav", "models/lsw", ""] {
+            assert!(!crate::archive::creature_folder(free), "{free}");
+        }
         assert!(!crate::archive::creature_folder("models/gbx/x.mdl") && !crate::archive::creature_folder("models/gb/x.mdl") && !crate::archive::creature_folder("models/x.mdl"));
         let rels: Vec<Vec<String>> = ["maps/m.bsp", "models/gb123/runner.mdl", "sound/gb123/die.wav", "models/mine/x.mdl"].iter().map(|r| r.split('/').map(String::from).collect()).collect();
         let (plan, skipped) = crate::archive::plan_rels(&rels);
@@ -2799,6 +2808,29 @@ mod tests {
         install_pack(&gd, "mod-1", t2, Some(&v2), "gb7").unwrap();
         restore_kept(&gd, "mod-1", &keep).unwrap();
         assert!(files() == ["", "", ""] && installed_types(&gd).is_empty());
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_packages_own_sprites_install_and_go() {
+        let root = std::env::temp_dir().join(format!("ls-cpack-spr-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let (gd, src) = (root.join("cstrike"), root.join("src"));
+        std::fs::create_dir_all(gd.join(creatures::FILE_REL).parent().unwrap()).unwrap();
+        for (f, body) in [("sprites/gb7/goal.spr", "goal"), ("sprites/gb9/goal.spr", "theirs"), ("modes/m/m.graph.json", r#"{"nodes": [{"id": "a", "type": "fx.marker", "params": {"sprite": "sprites/gb7/goal.spr"}}]}"#)] {
+            std::fs::create_dir_all(src.join(f).parent().unwrap()).unwrap();
+            std::fs::write(src.join(f), body).unwrap();
+        }
+        let named = npc_refs_in(&src).contains("sprites/gb7/goal.spr");
+        let r = install_pack(&gd, "mod-1", "; types:\n; npc: sprites/gb7/goal.spr\n", Some(&src), "gb7");
+        // (only what the package's own graphs or maps name)
+        assert_eq!(r.is_ok(), named, "{r:?}");
+        if named {
+            assert!(gd.join("sprites/gb7/goal.spr").is_file());
+            assert_eq!(uninstall_pack(&gd, "mod-1").unwrap(), vec!["sprites/gb7/goal.spr"]);
+        }
+        assert!(install_pack(&gd, "mod-1", "; types:\n; npc: sprites/gb9/goal.spr\n", Some(&src), "gb7").unwrap_err().contains("own folder"));
+        assert!(!gd.join("sprites/gb9/goal.spr").exists());
         let _ = std::fs::remove_dir_all(&root);
     }
 }

@@ -461,13 +461,22 @@ pub fn normalized_entry(name: &str) -> String {
     name.replace('\\', "/").split('/').filter(|p| !p.is_empty() && *p != ".").collect::<Vec<_>>().join("/").to_lowercase()
 }
 
-/// A creature maker's own folder (models/gb<id>/..., sound/gb<id>/...): only that maker's own
-/// creature list puts files there (creaturepack::install_pack), never a download's file plan.
+/// A creature, weapon or class maker's own folder (models/, sound/ and sprites/ with gb<id>/,
+/// lsw/gb<id>/ or lsc/gb<id>/, their player models and weapons' HUD entries): only that maker's own
+/// lists put files there (creaturepack::install_pack, weaponkind and classkind's install_block),
+/// never a download's file plan.
 pub fn creature_folder(dest: &str) -> bool {
     let low = dest.replace('\\', "/").to_ascii_lowercase();
-    ["models/", "sound/"].iter().any(|top| {
-        low.strip_prefix(top).and_then(|r| r.split('/').next()).and_then(|ns| ns.strip_prefix("gb")).is_some_and(|d| !d.is_empty() && d.bytes().all(|c| c.is_ascii_digit()))
-    })
+    let parts: Vec<&str> = low.split('/').filter(|p| !p.is_empty() && *p != ".").collect();
+    let digits = |d: &str| !d.is_empty() && d.bytes().all(|c| c.is_ascii_digit());
+    let maker = |p: Option<&&str>| p.and_then(|p| p.strip_prefix("gb")).is_some_and(digits);
+    // (gb<id>_name: a player model's folder, a HUD entry's name)
+    let named = |p: &str| p.strip_prefix("gb").and_then(|r| r.split_once('_')).is_some_and(|(d, _)| digits(d));
+    let Some(at) = parts.first().filter(|t| ["models", "sound", "sprites"].contains(t)).and_then(|_| parts.get(1)) else { return false };
+    maker(Some(at))
+        || (["lsw", "lsc"].contains(at) && maker(parts.get(2)))
+        || (*at == "player" && parts.get(2).is_some_and(|p| named(p)))
+        || at.strip_prefix("weapon_lsw_").is_some_and(named)
 }
 
 /// Files an installer acts on (a Loner-Strike package's manifest, its shared creatures, a map's
