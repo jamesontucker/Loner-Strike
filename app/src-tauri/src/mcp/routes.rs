@@ -693,7 +693,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/tools/callouts/:name", &[]),
     ("/api/tools/classes/one", &["name"]),
     ("/api/tools/classes/save", &["classes"]),
-    ("/api/tools/classes/send", &["classes", "remove"]),
+    ("/api/tools/classes/send", &["classes", "remove", "modes"]),
     ("/api/tools/community/go-back", &["key"]),
     ("/api/tools/community/publish/:map", &["title", "author"]),
     ("/api/tools/community/publish-class/:name", &["title", "author"]),
@@ -761,7 +761,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/tools/studio/testrun", &["graph.mode.id", "graph.mode.name"]),
     ("/api/tools/weapons/one", &["name"]),
     ("/api/tools/weapons/save", &["weapons"]),
-    ("/api/tools/weapons/send", &["weapons", "remove"]),
+    ("/api/tools/weapons/send", &["weapons", "remove", "modes"]),
     ("/api/voice/:action", &[]),
     ("/api/voice/prefs", &["lang", "size"]),
 ];
