@@ -221,7 +221,7 @@ new g_sprTrail, g_sprExplode, g_decal;
 new g_fwFire, g_fwKill, g_fwBuy, g_fwEvent, g_fwItem, g_hudSync;
 /* one forward a trigger for Game Mode Studio's weapon events (lsw_ev_<trigger>), equip, item */
 new g_fwEv[TRG_COUNT], g_fwEvEquip, g_fwEvItem;
-new g_cDebug, g_cDefault, g_cAnywhere, g_cNoDefault, g_cFree;
+new g_cDebug, g_cAnywhere, g_cFree;
 new g_msgWeaponList;
 new bool:g_brain;
 
@@ -274,10 +274,6 @@ public plugin_init()
 	ls_register_dictionaries();
 
 	g_cDebug = register_cvar("lsw_debug", "0");
-	/* a mode without its own <mode>.weapons.ini: 1 offers every weapon at its own price and team */
-	g_cDefault = register_cvar("lsw_default_offer", "1");
-	/* modes whose point is one stock weapon: none by default (a <mode>.weapons.ini still wins) */
-	g_cNoDefault = register_cvar("lsw_no_default_modes", "knife grenadewar deagle awp scoutz pistols gungame gungame_team gungame_solo hns kreedz surf soccerjam race deathrun jailbreak");
 	/* 1: buy anywhere, any time (deathmatch-style modes set it) */
 	g_cAnywhere = register_cvar("lsw_buy_anywhere", "0");
 	/* modes where guns are free and picked any time (Deathmatch's /guns): custom ones too */
@@ -1008,12 +1004,12 @@ stock precache_weapon(w)
 	}
 }
 
-/* <mode>.weapons.ini: "<name> <price> <any|t|ct> <buy|spawn|off>"; without it every weapon
-   (unless the mode is one of lsw_no_default_modes) at its own price and team */
+/* <mode>.weapons.ini: "<name> <price> <any|t|ct> <buy|spawn|off>". A weapon is on in the modes that
+   list it and nowhere else: no list, none (as classes). A weapon's own modes= turns nothing on. */
 stock load_offer()
 {
-	new path[160], file[48], bool:own = false;
-	formatex(file, charsmax(file), "%s.weapons.ini", g_modeId);
+	new path[160], file[48];
+	formatex(file, charsmax(file), "%s.weapons.ini", g_modeId[0] ? g_modeId : "classic");
 	config_path(path, charsmax(path), file);
 	for (new w = 0; w < g_n; w++)
 	{
@@ -1022,10 +1018,9 @@ stock load_offer()
 		g_offerTeam[w] = g_team[w];
 		g_give[w] = GIVE_BUY;
 	}
-	new f = g_modeId[0] ? fopen(path, "rt") : 0;
+	new f = fopen(path, "rt");
 	if (f)
 	{
-		own = true;
 		new line[256], name[32], price[16], team[8], give[8];
 		while (!feof(f))
 		{
@@ -1047,14 +1042,6 @@ stock load_offer()
 			g_give[w] = equali(give, "spawn") ? GIVE_SPAWN : (equali(give, "off") ? GIVE_OFF : GIVE_BUY);
 		}
 		fclose(f);
-	}
-	if (!own && get_pcvar_num(g_cDefault))
-	{
-		new skip[512];
-		get_pcvar_string(g_cNoDefault, skip, charsmax(skip));
-		if (!in_list(skip, g_modeId))
-			for (new w = 0; w < g_n; w++)
-				g_offer[w] = !g_modes[w][0] || in_list(g_modes[w], g_modeId);
 	}
 	/* a part (a split's child) is never sold or given */
 	for (new w = 0; w < g_n; w++)
