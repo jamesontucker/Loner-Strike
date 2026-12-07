@@ -29,6 +29,8 @@ const ZOOM = [FOV, 55, 20];
 /** a class's camera from what it follows, and how long that is */
 const CLASS_ARM = new THREE.Vector3(0.82, 0.22, 0.62);
 const ARM = CLASS_ARM.length();
+/** numbers over the picture at once, at most */
+const NUMS = 24;
 const three = (p: V3) => new THREE.Vector3(p[0], p[2], -p[1]);
 
 export class RangeStage {
@@ -47,6 +49,14 @@ export class RangeStage {
   private people = new Map<number, Person>();
   private projs = new Map<number, { o: THREE.Object3D; fig?: Figure; spin: number }>();
   private nums: Num[] = [];
+  /** the numbers not in use: made once and only ever hidden, and their text changed in place. (The app
+   *  has :has() styles, so an element or text added to or taken from the page restyles all of it: ten
+   *  milliseconds at every shot on a slow computer.) */
+  private spare: HTMLSpanElement[] = [];
+  private putAway(n: Num) {
+    n.el.hidden = true;
+    this.spare.push(n.el);
+  }
   private guides: Guide[] = [];
   private viewFig: Figure | null = null;
   private itemFig: Figure | null = null;
@@ -140,6 +150,17 @@ export class RangeStage {
     this.watch.observe(box);
     this.sized = new ResizeObserver(() => this.resize());
     this.sized.observe(box);
+    this.ammo.className = "rg-ammo";
+    this.ammo.append("");
+    over.append(this.ammo);
+    for (let i = 0; i < NUMS; i++) {
+      const el = document.createElement("span");
+      el.className = "rg-num";
+      el.hidden = true;
+      el.append("");
+      over.append(el);
+      this.spare.push(el);
+    }
     this.setSim(sim);
     this.resize();
   }
@@ -149,7 +170,7 @@ export class RangeStage {
   setSim(sim: RangeSim, keepCamera = false) {
     this.sim = sim;
     this.fx.clear();
-    this.nums.forEach((n) => n.el.remove());
+    this.nums.forEach((n) => this.putAway(n));
     this.nums = [];
     this.guides.forEach((g) => this.drop(g.o));
     this.guides = [];
@@ -334,6 +355,7 @@ export class RangeStage {
     }
     this.events();
     const moving = this.update(dt, real) || this.sim.busy || this.fx.busy || this.nums.length > 0 || this.guides.length > 0 || !!this.handMove;
+    this.ammoText();
     this.render();
     this.warm();
     if (now - this.tickAt > 90 || !moving) {
@@ -390,11 +412,11 @@ export class RangeStage {
     el.animate([{ opacity: alpha }, { opacity: 0 }], { duration: (life * 1000) / this.speed }).onfinish = () => el.remove();
   }
   private number(at: V3, text: string, kind: string) {
-    if (this.nums.length >= 24) this.nums.shift()!.el.remove();
-    const el = document.createElement("span");
+    if (this.nums.length >= NUMS) this.putAway(this.nums.shift()!);
+    const el = this.spare.pop()!;
     el.className = `rg-num rg-${kind}`;
-    el.textContent = text;
-    this.over.append(el);
+    (el.firstChild as Text).data = text;
+    el.hidden = false;
     // (beside each other, not on top: left and right by turns)
     const k = this.nums.filter((n) => this.sim.t - n.born < 0.6 && len(sub(n.at, at)) < 60).length;
     this.nums.push({ el, at, born: this.sim.t, dx: (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 24 });
@@ -448,6 +470,15 @@ export class RangeStage {
   }
   private poseUntil = 0;
   private bob = 0;
+  /** rounds left, written straight into the layer over the picture (as React's, each shot drew the page
+   *  beside it again: a 50 ms frame at the first one) */
+  private ammo = document.createElement("span");
+  private ammoText() {
+    const s = this.sim, w = s.setup.w;
+    const t = !w || s.item ? "" : s.reloading > s.t ? this.hooks.words("reload", Math.ceil((s.reloading - s.t) * 10) / 10) : more(w, "ammo_use") === "0" ? "∞" : `${s.ammo} / ${s.spare}`;
+    const n = this.ammo.firstChild as Text;
+    if (n.data !== t) n.data = t;
+  }
   private strideT = 0;
 
   // ---- a frame's places and poses -------------------------------------------------------------------
@@ -462,6 +493,7 @@ export class RangeStage {
     const bar = document.createElement("div");
     bar.className = `rg-bar${a.team === "mine" ? " rg-mine" : ""}${a.role === "extra" ? " rg-extra" : ""}`;
     const fill = document.createElement("i"), txt = document.createElement("b");
+    txt.append("");
     bar.append(fill, txt);
     this.over.append(bar);
     const gun = a.role === "me" && this.kits.gun ? new Figure(this.kits.gun) : null;
@@ -569,7 +601,7 @@ export class RangeStage {
         if (p.hp !== hp) {
           p.hp = hp;
           p.fill.style.width = `${Math.max(0, Math.min(100, (a.hp / a.max) * 100))}%`;
-          p.bar.lastElementChild!.textContent = String(hp);
+          (p.bar.lastElementChild!.firstChild as Text).data = String(hp);
         }
       }
     }
@@ -635,7 +667,7 @@ export class RangeStage {
     this.nums = this.nums.filter((n) => {
       const age = t - n.born;
       if (age > 1.2 || age < 0) {
-        n.el.remove();
+        this.putAway(n);
         return false;
       }
       const at = this.project(add(n.at, [0, 0, 6]));

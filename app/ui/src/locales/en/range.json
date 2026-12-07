@@ -113,10 +113,10 @@
     "bounce": "bounce {{n}}",
     "sticks": "sticks",
     "rests": "waits",
-    "armed": "armed"
+    "armed": "armed",
+    "reload": "reloading {{n}} s"
   },
   "aimHead": "Head",
-  "reloadIn": "reloading {{secs}} s",
   "getShot": "Get shot",
   "getShotNote": "Three 30 damage hits and a blast, beside a stock player",
   "onThem": "(the one hit)"

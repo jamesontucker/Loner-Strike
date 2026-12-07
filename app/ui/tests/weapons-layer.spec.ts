@@ -138,7 +138,7 @@ test("the range: shots hit, hurt and kill; it stops drawing when still; a lost 3
   await fire.click();
   await expect(range(page).getByRole("status")).toContainText(/1 of 1 hit, \d+ damage/);
   // numbers over the ones it hit: the target and the chain's next
-  await expect.poll(() => page.locator(".rg-num").count()).toBeGreaterThan(1);
+  await expect.poll(() => page.locator(".rg-num:not([hidden])").count()).toBeGreaterThan(1);
   await page.screenshot({ path: info.outputPath("range-chain.png") });
   for (let i = 0; i < 4; i++) {
     await fire.click();
