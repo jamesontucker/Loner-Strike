@@ -889,16 +889,18 @@ function Studio({ maps }: ToolProps) {
           onClick={async () => {
             if (dirty && !(await ask(tr("studio:studioPage.thisGraphHasChangesThat4"), { get ok() { return tr("studio:studioPage.closeWithoutSaving"); }, danger: true }))) return;
             st.close();
+            // (a weapon's logic came from Weapon Studio: back to that weapon)
+            if (weaponLogic) return useNav.getState().go("tools", `weapons:${graph.mode.weapon}`);
             void refreshList();
           }}
         >
-          {tr("studio:studioPage.modes")}
+          {weaponLogic ? tr("studio:studioPage.backToWeapon") : tr("studio:studioPage.modes")}
         </button>
         <strong className="st-name">
-          {graph.mode.name}
+          {weaponLogic ? tr("studio:studioPage.logicFor", { name: graph.mode.weapon }) : graph.mode.name}
           {dirty ? " •" : ""}
         </strong>
-        {!narrow && modeSettingsBtn}
+        {!narrow && !weaponLogic && modeSettingsBtn}
         </span>
         <span className="st-tgroup">
         {!narrow && undoBtn}
@@ -962,7 +964,7 @@ function Studio({ maps }: ToolProps) {
         )}
         {narrow && (
           <MoreMenu>
-            {modeSettingsBtn}
+            {!weaponLogic && modeSettingsBtn}
             <span className="st-more-row">
               {undoBtn}
               {redoBtn}
@@ -970,15 +972,19 @@ function Studio({ maps }: ToolProps) {
             {versionsBtn}
             {viewMenu}
             <HelpMenu onNodeHelp={() => setHelpFor("")} onTour={() => void tour()} label={tr("studio:studioPage.help")} />
-            <span className="st-more-row">
-              {testRunBtn}
-              {testStatusBtn}
-            </span>
+            {!weaponLogic && (
+              <span className="st-more-row">
+                {testRunBtn}
+                {testStatusBtn}
+              </span>
+            )}
             {onSaveBox}
-            <span className="st-more-row">
-              {mapPick}
-              {botsPick}
-            </span>
+            {!weaponLogic && (
+              <span className="st-more-row">
+                {mapPick}
+                {botsPick}
+              </span>
+            )}
           </MoreMenu>
         )}
         </span>

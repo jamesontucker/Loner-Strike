@@ -55,11 +55,8 @@
   "preview": "The weapon",
   "traits": "Traits",
   "loading3d": "Loading the 3D view…",
-  "putInHands": "Put it in my hands",
   "gameNotRunning": "The game isn't running a map. Start one (Play) to try it.",
   "gameNoPlugin": "The running game doesn't have custom weapons yet: restart the map.",
-  "gameRunning": "The game is running.",
-  "checkingGame": "Checking the game…",
   "changeMapFirst": "Change map first: new weapons load with the map.",
   "openingModel": "Opening the model…",
   "couldntReadModel": "Couldn't read this model.",
@@ -71,7 +68,6 @@
     "shoot": "Shoot",
     "reload": "Reload"
   },
-  "baseModel": "The {{base}}'s own view model (it has none of its own).",
   "testFire": "Test fire",
   "fire": "Fire",
   "stop": "Stop",
@@ -98,9 +94,9 @@
   "viz": {
     "view": "Show",
     "tab": {
-      "fire": "Test fire",
+      "fire": "Range",
       "damage": "Damage",
-      "timeline": "Timeline",
+      "timeline": "Timing",
       "spray": "Recoil",
       "arc": "Flight",
       "money": "Money",
@@ -186,15 +182,14 @@
     "spread": "Accuracy",
     "projectile": "What it shoots",
     "buying": "Price and who can buy it",
-    "hud": "HUD picture",
     "kind": "Weapon or item, special rules",
     "item": "Item and power-up",
     "effects": "Lights, sparks and smoke",
     "physics": "How the shot flies",
     "hitscan": "Bullet tricks",
     "behaviors": "Special powers",
-    "files": "Models and sounds",
-    "filesHint": "Now: {{base}}",
+    "files": "Models, sounds, icon",
+    "filesHint": "Looks like the {{base}}",
     "hint": {
       "kind": "Optional",
       "item": "",
@@ -242,16 +237,16 @@
     "team": "Who can buy it",
     "modes": "Only in these modes",
     "speed": "Walk speed",
-    "hud": "HUD picture"
+    "hud": "Weapon icon"
   },
   "note": {
     "display": "What players see in menus and on the HUD.",
     "class": "Bots and menus treat it as this kind of weapon.",
     "base": "The game's gun it's built on: how it's held, its slot and its animations. Automatic picks the closest.",
-    "model_v": "What you see when you hold it. Left empty: the {{base}}'s.",
-    "model_p": "What others see. Left empty: the {{base}}'s.",
-    "model_w": "When it's dropped. Left empty: the {{base}}'s.",
-    "snd_fire": "One or two, picked at random. Left empty: the {{base}}'s.",
+    "model_v": "What you see.",
+    "model_p": "What others see.",
+    "model_w": "When it's dropped.",
+    "snd_fire": "One or two, picked at random.",
     "damage": "Each bullet or pellet, on the chest, up close.",
     "headshot": "Times the damage on the head (stock weapons: 4).",
     "range_mod": "{{pct}}% is left every 13 m.",
@@ -277,7 +272,6 @@
     "pattern": "Points as \"across up\" in degrees, a comma between ({{n}} now, up to 12).",
     "projectile": "Bullets hit at once. Anything else flies there.",
     "proj_gravity": "0 flies straight, 1 falls like a grenade.",
-    "proj_model": "Empty: the stock rocket.",
     "fireDamage": "Over 2.5 seconds.",
     "effect": {
       "none": "Nothing extra.",
@@ -287,9 +281,8 @@
       "freeze": "Slows the player hit for 2 seconds."
     },
     "ammo_cost": "One clip's worth.",
-    "modes": "Leave empty for every mode.",
     "speed": "How fast its holder walks. 0: like the gun it's built on ({{base}}).",
-    "hud": "Its picture in the weapon list."
+    "hud": "The picture you see when switching weapons."
   },
   "baseAuto": "Automatic",
   "pickedAuto": "Picked: {{base}}.",
@@ -297,22 +290,18 @@
   "baseSlot": "It goes in the {{slot}} slot.",
   "slotPrimary": "primary",
   "slotSecondary": "pistol",
-  "findSound": "Find a sound",
   "removeSound": "Remove {{s}}",
   "zoom": {
     "0": "None",
     "1": "One level",
     "2": "Two levels"
   },
-  "pelletsFired_one": "{{count}} bullet a shot.",
-  "pelletsFired_other": "{{count}} bullets a shot.",
   "modesAll": "Every mode",
-  "hudBase": "the {{base}}'s picture",
+  "hudBase": "the {{base}}'s",
   "useBaseModel": "Use the game's",
   "theBases": "the {{base}}'s",
   "stockRocket": "the stock rocket",
   "useStockRocket": "Use the stock rocket",
-  "hudSize": "170 × 45 works best.",
   "killIconNote": "The kill feed shows the base's icon: the game can't get new kill icons from a server. The one killed sees the weapon's name.",
   "class": {
     "pistol": "Pistol",
@@ -725,7 +714,7 @@
       "utility": "Utility",
       "movement": "Movement",
       "none": "Nothing",
-      "world": "Walls",
+      "world": "Walls and floors",
       "players": "Players",
       "both": "Both",
       "impact": "Impact",
@@ -741,20 +730,23 @@
   },
   "partTag": "Part (a split's child)",
   "logic": {
-    "title": "Logic graph (optional)",
-    "note": "Most weapons need only settings and behaviors. For anything else, give it a logic graph on Game Mode Studio's canvas: On Weapon Fire, On Weapon Hit, On Projectile Land and the other weapon events, with every Studio node. Compiled there, it runs in every mode with this weapon.",
-    "open": "Open logic graph",
+    "title": "Logic graph",
+    "note": "For anything the settings can't do: rules built from blocks, like \"on a headshot, heal\". It opens in Game Mode Studio and runs in every mode with this weapon.",
+    "open": "Edit in Game Mode Studio",
     "opening": "Opening…",
     "saveFirst": "Save the weapon first.",
     "graphName": "{{name}} logic",
-    "madeWith": "{{name}} comes with a logic graph: open it with Open logic graph, compile it in Game Mode Studio."
+    "madeWith": "{{name}} comes with a logic graph: open it with Open logic graph, compile it in Game Mode Studio.",
+    "unreadable": "Couldn't read this weapon's logic. Nothing was changed.",
+    "damaged": "This weapon's logic file ({{id}}) is damaged. Nothing was changed: fix or delete it in Game Mode Studio.",
+    "others": "{{other}}'s logic already has this name: the two weapons' names start with the same 20 letters. Rename one of them.",
+    "kept": "There's logic for a weapon of this name already: it was kept."
   },
   "file": {
     "game": "Game",
     "custom": "Custom"
   },
-  "betaShort": "In beta: keep copies of what you care about.",
-  "whatIsIt": "Make guns, launchers and items. They work in any mode, including ones you make in Game Mode Studio: the Modes tab says where they're sold.",
+  "whatIsIt": "Weapons work in any mode, yours included: Modes says where they're sold.",
   "startTitle": "Make your first weapon",
   "startText": "Copy one of the game's guns or pick a ready-made one, then change whatever you like. Players need nothing: the server sends it all.",
   "newWeapon": "New weapon…",
@@ -786,18 +778,36 @@
   "mySuggested": "My {{name}}",
   "nameChars": "These can't be in a name: \" ; % [ ] = |",
   "steps": {
-    "save": "Save it",
-    "mode": "On in modes",
-    "modeAll": "Every mode",
-    "modeMany": "{{count}} of {{of}} modes",
-    "modeNone": "Off in every mode: players can't get it yet.",
-    "turnOn": "Turn it on in…",
-    "turnedOn": "{{name}} is sold in {{mode}} now. It loads with the next map.",
-    "part": "Not needed: another weapon fires it.",
-    "play": "Play it",
-    "playNote": "Your game is running: take it on the spot.",
-    "saveNow": "Save now"
+    "turnedOn": "{{name}} is sold in {{mode}} now. It loads with the next map."
   },
   "setCount_one": "{{count}} set",
-  "setCount_other": "{{count}} set"
+  "setCount_other": "{{count}} set",
+  "icon": {
+    "mock": "{{name}} in the game's weapon list",
+    "missing": "The game doesn't have this sprite.",
+    "small": "This sprite is {{w}} × {{h}}. The game shows 170 × 45 of it: make it 176 × 48."
+  },
+  "addSound": "Add another…",
+  "pickSound": "Pick a sound…",
+  "pair": {
+    "bounceStick_one": "Bounces once, then sticks. Set Bounces to 0 to stick right away.",
+    "bounceStick_other": "Bounces {{count}} times, then sticks. Set Bounces to 0 to stick right away.",
+    "bounceFuse": "After its bounces it rests until the fuse goes.",
+    "bounceEnd": "After its bounces it goes off on the next hit.",
+    "fuseHit": "Hitting something sets it off sooner. Give it bounces or make it stick, so it waits.",
+    "fusePlayer": "Hitting a player sets it off sooner.",
+    "lifeFuse": "It's gone after {{n}} s, before the fuse: raise Lifetime.",
+    "lifeReturn": "It's gone after {{n}} s, before it comes back: raise Lifetime.",
+    "remoteZoom": "Alt fire sets it off, so this weapon can't zoom.",
+    "remoteAlt": "Alt fire does its special power first: it only sets this off when the power does nothing.",
+    "mineFuse": "The fuse sets it off after {{n}} s, enemy or not.",
+    "pierceStick": "Goes through that many players first, then sticks.",
+    "orbitAll": "It circles you, so drop, homing and coming back don't count.",
+    "splitFuse": "With a fuse, Impact and Expire are the same moment.",
+    "coneAll": "Burns instead of firing bullets: pellets, spread and the settings above don't count.",
+    "healAll": "Its damage is healing now: nobody's hurt.",
+    "altZoom": "Alt fire does its special power, so it can't zoom.",
+    "armBounce": "Until then it bounces off players."
+  },
+  "whichModel": "Which model"
 }

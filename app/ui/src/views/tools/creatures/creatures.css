@@ -65,10 +65,10 @@
 .cs-error { color: #f0b9a6; font-weight: 600; font-size: 13.5px; }
 .cs-warning { color: var(--warn); font-weight: 600; font-size: 13.5px; }
 
-.cs-num { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; }
-.cs-num input[type="range"] { width: 180px; max-width: 32cqw; }
+.cs-num { display: flex; align-items: center; gap: 8px; justify-self: stretch; width: 100%; max-width: 330px; min-width: 0; }
+.cs-num input[type="range"] { flex: 1 1 60px; width: 60px; min-width: 0; margin: 0; }
 .cs .search.cs-numbox, .cs-numbox { flex: none; width: 84px; }
-.cs-unit { font-size: 13px; min-width: 2.5ch; }
+.cs-unit { flex: none; font-size: 13px; min-width: 2.5ch; white-space: nowrap; }
 .cs .search.cs-name { width: 260px; max-width: 100%; }
 .cs .search.cs-wide { width: 100%; max-width: 480px; }
 .cs-form select { max-width: 100%; }
@@ -80,7 +80,6 @@
 .cs-model-btn { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; }
 .cs-model-btn code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cs-pop-anchor { position: relative; display: inline-block; max-width: 100%; }
-.cs-pop { position: absolute; top: calc(100% + 4px); left: 0; z-index: 30; width: min(420px, 80vw); display: grid; gap: 6px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.45); }
 .cs-pop .search { width: 100%; }
 .cs-pop-list { list-style: none; margin: 0; padding: 0; max-height: 280px; overflow: auto; display: grid; gap: 1px; }
 .cs-pop-sound { display: flex; align-items: center; gap: 2px; }
@@ -131,8 +130,6 @@
 .cs-mixbar span { flex-basis: 0; min-width: 0; }
 .cs-wave-actions { gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 .cs-ctl > .cs-chips, .cs-ctl > .cs-model, .cs-ctl > .cs-problems { justify-self: stretch; }
-.cs-chips .cs-pop { left: auto; right: 0; }
-.cs-pop.up { top: auto; bottom: calc(100% + 4px); }
 
 /* "Placed by mappers": hazards added in the map editor, not in waves */
 .cs-placed { display: grid; gap: 4px; border-top: 1px solid var(--bevel-lo); padding-top: 8px; }

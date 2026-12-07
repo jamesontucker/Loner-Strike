@@ -37,19 +37,8 @@ export default function WeaponPreview({ w, baseName, compact = false, all }: { w
   const [flat, setFlat] = useState(false);
   if (compact) return <Model w={w} baseName={baseName} />;
   if (flat) return <FlatFire w={w} baseName={baseName} all={all} />;
-  return (
-    <div className="ws-preview">
-      <WeaponRange w={w} baseName={baseName} all={all ?? [w]} onFail={() => setFlat(true)} modelNote={isItem(w) || w.model_v.trim() ? "" : tx("baseModel", { base: baseName })} />
-      {!isItem(w) && (
-        <>
-          <ShotStats w={w} />
-          <Charts w={w} baseName={baseName} all={all} tabs={["damage", "model"]}>
-            {() => <Model w={w} baseName={baseName} />}
-          </Charts>
-        </>
-      )}
-    </div>
-  );
+  const range = <WeaponRange w={w} baseName={baseName} all={all ?? [w]} onFail={() => setFlat(true)} />;
+  return <div className="ws-preview">{isItem(w) ? range : <Charts w={w} baseName={baseName} all={all} range={range} />}</div>;
 }
 
 /** A shot's damage and how long a kill takes (100 health, no armor, every bullet in the chest, 15 m). */
@@ -71,48 +60,54 @@ function ShotStats({ w }: { w: Weapon }) {
   );
 }
 
-/** The charts as tabs. The first of `tabs` starts; a tab that isn't a chart is `children`'s. */
-function Charts({ w, baseName, all, tabs, extra, children }: { w: Weapon; baseName: string; all?: Weapon[]; tabs: [Chart, Chart]; /** beside the tabs, on the own tab */ extra?: ReactNode; children: () => ReactNode }) {
-  const own = tabs.find((t) => t === "fire" || t === "model")!;
-  const [picked, setView] = useState<Chart>(tabs[0]);
+/** The range (or the flat target in its place), the charts and the view model, a tab each. */
+function Charts({ w, baseName, all, range, flat }: { w: Weapon; baseName: string; all?: Weapon[]; range: ReactNode; /** the range can't be drawn: no model tab either (it's above) */ flat?: boolean }) {
+  const [picked, setView] = useState<Chart>("fire");
   const [vs, setVs] = useState<string>("");
-  const proj = w.projectile !== "none";
-  const list: Chart[] = [...(own === "fire" ? [own] : []), "damage", "timeline", "spray", ...(proj ? (["arc", "path"] as Chart[]) : []), "money", ...(own === "model" ? [own] : [])];
-  const view = list.includes(picked) ? picked : tabs[0];
+  const list: Chart[] = ["fire", "damage", "timeline", "spray", ...(w.projectile !== "none" ? (["arc", "path"] as Chart[]) : []), "money", ...(flat ? [] : (["model"] as Chart[]))];
+  const view = list.includes(picked) ? picked : "fire";
   const vsId = vs || (STOCK.some((x) => x.id === baseName) ? baseName : "ak47");
   return (
     <div className="ws-range">
       <div className="ws-range-head">
         <Segmented label={tx("viz.view")} values={list.join(" ")} labels={list.map((t) => tx(`viz.tab.${t}`)).join("|")} current={view} onPick={(v) => setView(v as Chart)} />
-        {view === own && extra}
+        {["damage", "timeline", "spray", "money"].includes(view) && (
+          <label className="ws-vs">
+            <span className="sr-only">{tx("viz.compare")}</span>
+            <select value={vsId} aria-label={tx("viz.compare")} onChange={(e) => setVs(e.target.value)}>
+              {STOCK.map((x) => (
+                <option key={x.id} value={x.id}>
+                  {x.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
       </div>
-      {view !== own && view !== "arc" && view !== "path" && (
-        <label className="ws-vs">
-          {tx("viz.compare")}
-          <select value={vsId} aria-label={tx("viz.compare")} onChange={(e) => setVs(e.target.value)}>
-            {STOCK.map((x) => (
-              <option key={x.id} value={x.id}>
-                {x.label}
-              </option>
-            ))}
-          </select>
-        </label>
+      {view === "fire" && range}
+      {view === "damage" && (
+        <>
+          <DamageChart w={w} stock={stockOf(vsId)} base={stockOf(baseName)} />
+          <ShotStats w={w} />
+        </>
       )}
-      {view === "damage" && <DamageChart w={w} stock={stockOf(vsId)} base={stockOf(baseName)} />}
       {view === "timeline" && <Timeline w={w} stock={stockOf(vsId)} base={stockOf(baseName)} />}
       {view === "spray" && <SprayChart w={w} stock={stockOf(vsId)} />}
       {view === "arc" && <ArcChart w={w} />}
       {view === "path" && <PathChart w={w} all={all ?? [w]} />}
       {view === "money" && <Economy w={w} stock={stockOf(vsId)} />}
-      {view === own && children()}
+      {view === "model" && <Model w={w} baseName={baseName} pick />}
     </div>
   );
 }
 
 /** The view model in the asset browser's viewer, playing what the game plays. `shoot` (a new number
  *  each shot) plays the shot. */
-function Model({ w, baseName, shoot = 0 }: { w: Weapon; baseName: string; shoot?: number }) {
-  const model = w.model_v.trim() || `models/v_${baseName}.mdl`;
+function Model({ w, baseName, shoot = 0, pick = false }: { w: Weapon; baseName: string; shoot?: number; /** the other two models too */ pick?: boolean }) {
+  // what you hold, what others see you hold, what lies on the ground
+  const [which, setWhich] = useState<"v" | "p" | "w">("v");
+  const own = { v: w.model_v, p: w.model_p, w: w.model_w }[which].trim();
+  const model = own || `models/${which}_${baseName === "mp5navy" ? "mp5" : baseName}.mdl`;
   const look = useQuery({ queryKey: ["tools", "weapons", "look", model], queryFn: ({ signal }) => lookModel(model, [], false, signal), staleTime: 60_000, retry: false });
   const item = look.data?.model;
   const key = item ? `${item.folder}/${item.path}` : "";
@@ -171,13 +166,21 @@ function Model({ w, baseName, shoot = 0 }: { w: Weapon; baseName: string; shoot?
         {(modelError || look.isError || (look.data && !item)) && <p className={`muted cs-preview-wait${bundle ? " over" : ""}`}>{modelError ?? look.data?.modelError ?? tx("noModel")}</p>}
       </div>
       <div className="cs-moves" role="group" aria-label={tx("play")}>
-        {MOVES.map((m) => (
-          <button key={m} type="button" className={`btn small${move === m ? " primary" : ""}`} aria-pressed={move === m} disabled={seqFor(m) == null} onClick={() => (setMove(m), setRound((r) => r + 1))}>
+        {MOVES.filter(() => which === "v").map((m) => (
+          <button key={m} type="button" className="btn" aria-pressed={move === m} disabled={seqFor(m) == null} onClick={() => (setMove(m), setRound((r) => r + 1))}>
             {tx(`move.${m}`)}
           </button>
         ))}
+        {pick && (
+          <select className="ws-which" value={which} aria-label={tx("whichModel")} onChange={(e) => setWhich(e.target.value as "v" | "p" | "w")}>
+            {(["v", "p", "w"] as const).map((k) => (
+              <option key={k} value={k}>
+                {tx(`key.model_${k}`)}
+              </option>
+            ))}
+          </select>
+        )}
       </div>
-      <p className="cs-note">{w.model_v.trim() ? model.replace(/^models\//, "") : tx("baseModel", { base: baseName })}</p>
     </div>
   );
 }
@@ -258,15 +261,12 @@ function FlatFire({ w, baseName, all }: { w: Weapon; baseName: string; all?: Wea
         w={w}
         baseName={baseName}
         all={all}
-        tabs={["fire", "damage"]}
-        extra={
-          <button type="button" className="btn primary" onClick={firing ? stop : testFire}>
-            {firing ? tx("stop") : tx("fire")}
-          </button>
-        }
-      >
-        {() => (
+        flat
+        range={
           <>
+        <button type="button" className="btn" onClick={firing ? stop : testFire}>
+          {firing ? tx("stop") : tx("fire")}
+        </button>
         <Segmented label={tx("distance")} values={DISTANCES.join(" ")} labels={DISTANCES.map((d) => tx("meters", { n: Math.round(d * 0.0254) })).join("|")} current={String(dist)} onPick={(v) => (setDist(Number(v)), setHits([]))} />
         <Segmented label={tx("stanceLabel")} values="still moving air ducking" labels={[tx("stance.still"), tx("stance.moving"), tx("stance.air"), tx("stance.ducking")].join("|")} current={stance} onPick={(v) => (setStance(v as Stance), setHits([]))} />
         {w.projectile !== "none" ? (
@@ -300,8 +300,8 @@ function FlatFire({ w, baseName, all }: { w: Weapon; baseName: string; all?: Wea
         </dl>
         <p className="cs-note muted">{tx("previewHonest")}</p>
           </>
-        )}
-      </Charts>
+        }
+      />
     </div>
   );
 }

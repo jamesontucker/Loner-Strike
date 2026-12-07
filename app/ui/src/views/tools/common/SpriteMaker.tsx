@@ -49,12 +49,12 @@ const cleanName = (n: string) =>
     .slice(0, 40) || "my_sprite";
 
 /** The maker in a sheet. `onMade` gets the finished file; it closes when that resolves true. */
-export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: { onClose: () => void; onMade: (file: File) => Promise<boolean>; saveLabel?: string }) {
+export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite"), size }: { /** what it starts at (multiples of 8) */ size?: [number, number]; onClose: () => void; onMade: (file: File) => Promise<boolean>; saveLabel?: string }) {
   const toast = useToast();
   const [frames, setFrames] = useState<Frame[]>([]);
   const [name, setName] = useState("my_sprite");
-  const [width, setWidth] = useState(64);
-  const [height, setHeight] = useState(64);
+  const [width, setWidth] = useState(size?.[0] ?? 64);
+  const [height, setHeight] = useState(size?.[1] ?? 64);
   const [fit, setFit] = useState("contain");
   const [orientation, setOrientation] = useState("2");
   const [format, setFormat] = useState("additive");
@@ -284,14 +284,14 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
 }
 
 /** "Make sprite…": opens the maker; the finished file goes to `onMade` (true: saved). */
-export function MakeSpriteButton({ onMade, className = "btn small" }: { onMade: (file: File) => Promise<boolean>; className?: string }) {
+export function MakeSpriteButton({ onMade, className = "btn small", size }: { size?: [number, number]; onMade: (file: File) => Promise<boolean>; className?: string }) {
   const [open, setOpen] = useState(false);
   return (
     <>
       <button type="button" className={className} onClick={() => setOpen(true)} title={tx("makeSpritePictures")}>
         {tx("makeSpriteNote")}
       </button>
-      {open && <SpriteMaker onClose={() => setOpen(false)} onMade={onMade} />}
+      {open && <SpriteMaker size={size} onClose={() => setOpen(false)} onMade={onMade} />}
     </>
   );
 }

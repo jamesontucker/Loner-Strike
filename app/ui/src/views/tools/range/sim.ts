@@ -6,7 +6,7 @@
 //
 // What can't be shown honestly in here isn't drawn: it's said in a note.
 
-import { AREAS, shotAngles, shotsAPull, type Stance } from "../weapons/shots";
+import { AREAS, shotAngles, shotsAPull, STANCE, type Stance } from "../weapons/shots";
 import { sprayClimb } from "../weapons/sprayClimb";
 import { bounceOff, DT, flyStep, GRAVITY, num } from "../weapons/projPath";
 import { damageAt, HIT_MULT, isItem, more, type Weapon } from "../weapons/weaponsApi";
@@ -23,6 +23,10 @@ const unit = (a: V3): V3 => {
 const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 /** a standing player's eyes and middle above the feet */
 export const EYE = 53;
+/** crouched: eyes and middle; how high "in the air" is held for the picture */
+export const DUCK_EYE = 30;
+export const DUCK_MID = 18;
+export const AIR = 40;
 export const MID = 36;
 const JUMP = 268.33;
 const RUN = 250;
@@ -93,11 +97,13 @@ export type Event =
   | { t: "sound"; file: string }
   | { t: "rope"; at: V3 }
   | { t: "muzzle" }
+  /** a word over where it happened (a bounce, where it sticks) */
+  | { t: "said"; at: V3; key: string; n?: number }
   | { t: "note"; key: string; vars?: Record<string, string | number>; behavior?: string };
 
-export type Act = "fire" | "alt" | "reload" | "reloadkey" | "held" | "timer" | "draw" | "pickup" | "use" | "race" | "jump" | `ability${number}` | `trigger_${string}`;
-export type Aim = "target" | "floor" | "wall";
-export type ClassKit = { speed: number; jump: number; gravity: number; knockback: number; health: number; abilities: { behaviors: string; fx: string; key: string; cd: number; snd: string }[]; triggers: Record<string, string> };
+export type Act = "fire" | "alt" | "reload" | "reloadkey" | "held" | "timer" | "draw" | "pickup" | "shot" | "use" | "race" | "jump" | `ability${number}` | `trigger_${string}`;
+export type Aim = "target" | "head" | "floor" | "wall";
+export type ClassKit = { speed: number; jump: number; gravity: number; knockback: number; health: number; armor?: number; helmet?: boolean; abilities: { behaviors: string; fx: string; key: string; cd: number; snd: string }[]; triggers: Record<string, string> };
 export type Setup = { w: Weapon | null; all: Weapon[]; dist: number; stance: Stance; aim: Aim; seed: number; cls?: ClassKit };
 
 const STEP = 0.01;
@@ -112,6 +118,14 @@ export class RangeSim {
   zoom = 0;
   /** the shooter's aim (view kick included), degrees up */
   kick = 0;
+  /** rounds in the clip and spare, and till when it reloads (from when) */
+  ammo = 0;
+  spare = 0;
+  reloading = 0;
+  reloadFrom = 0;
+  /** armor left: the class's own, the stock player has none */
+  armor = 0;
+  private nextShot = 0;
   shots = 0;
   bullets = 0;
   landed = 0;
@@ -159,6 +173,19 @@ export class RangeSim {
     this.seed = this.from = setup.seed >>> 0;
     this.wall = setup.dist + (setup.cls ? 260 : 170);
     this.place();
+    this.ammo = setup.w?.clip ?? 0;
+    this.spare = setup.w?.reserve ?? 0;
+    this.armor = setup.cls?.armor ?? 0;
+  }
+
+  /** the spread now, in degrees (the game's: the cone, wider on the move and in the air) */
+  spreadNow() {
+    const w = this.w;
+    return !w || w.spread === "laser" ? 0 : w.spread_deg * STANCE[this.setup.stance];
+  }
+  /** how fast its holder walks (the weapon's own, else the gun's it's built on) */
+  get walk() {
+    return this.w && this.w.speed > 0 ? this.w.speed : 221;
   }
 
   // ---- the people ------------------------------------------------------------------------------
@@ -263,7 +290,7 @@ export class RangeSim {
       this.queue.length > 0 ||
       this.projs.some((p) => !p.gone && (!p.stopped || num(p.w, "proj_fuse", 0) > 0 || (p.mine > 0 && this.target.hp > 0) || more(p.w, "proj_split_on") === "timer")) ||
       this.actors.some((a) => !a.ground || Math.abs(a.vel[0]) + Math.abs(a.vel[1]) > 1 || a.run !== 0 || !!a.pace || a.dots.some((d) => d.until > t) || (a.shell && a.shell.until > t) || a.frozen > t || a.diedAt >= 0 || t - a.flinch < 0.5 || (a.alpha < 1 && a.alphaUntil > t)) ||
-      !!this.hook || !!this.jet || (!!this.aura && this.aura.until > t) || (!!this.shield && this.shield.until > t) || this.kick > 0.05 || (!!this.item && this.item.taken >= 0 && t - this.item.taken < 1.5)
+      !!this.hook || !!this.jet || this.reloading > t || (!!this.aura && this.aura.until > t) || (!!this.shield && this.shield.until > t) || this.kick > 0.05 || (!!this.item && this.item.taken >= 0 && t - this.item.taken < 1.5)
     );
   }
 
@@ -423,6 +450,7 @@ export class RangeSim {
     if (act.startsWith("trigger_")) return this.classTrigger(act.slice(8));
     if (act === "race") return this.race();
     if (act === "jump") return this.bothJump();
+    if (act === "shot") return this.getShot();
     if (!w) return;
     this.holding = false;
     if (act === "pickup") {
@@ -436,11 +464,8 @@ export class RangeSim {
     }
     if (act === "use") return this.useItem();
     if (act === "draw" || act === "reload") {
-      this.out.push({ t: "view", move: act });
-      if (act === "reload") {
-        for (const s of w.snd_reload.split(/\s+/).filter(Boolean).slice(0, 1)) this.out.push({ t: "sound", file: s });
-        this.spent = 0;
-      }
+      if (act === "draw") this.out.push({ t: "view", move: act });
+      if (act === "reload") this.reload(true);
       return;
     }
     // back to the firing line
@@ -478,14 +503,43 @@ export class RangeSim {
   }
 
   eye(): V3 {
-    return add(this.me.pos, [0, 0, EYE]);
+    const s = this.setup.w && !this.item ? this.setup.stance : "still";
+    return add(this.me.pos, [0, 0, s === "ducking" ? DUCK_EYE : s === "air" ? EYE + AIR : EYE]);
+  }
+
+  /** the clip filled again: at once when it's out, or asked for */
+  private reload(asked: boolean) {
+    const w = this.w!;
+    if (this.reloading > this.t) return;
+    if (asked && this.ammo >= w.clip) this.note("full", { n: w.clip });
+    this.queue = this.queue.filter((q) => !q.shot);
+    this.holding = false;
+    this.reloadFrom = this.t;
+    this.reloading = this.t + Math.max(0.1, w.reload);
+    this.out.push({ t: "view", move: "reload" });
+    for (const s of w.snd_reload.split(/\s+/).filter(Boolean).slice(0, 1)) this.out.push({ t: "sound", file: s });
+    if (w.reload >= 0.5) this.note("reloading", { secs: w.reload });
+    this.spent = 0;
+    this.later(this.reloading - this.t, () => {
+      let take = Math.min(w.clip - this.ammo, this.spare);
+      if (take <= 0 && this.ammo <= 0) {
+        // (out of spare rounds too: the range hands out more)
+        this.note("refilled");
+        this.spare = w.reserve;
+        this.ammo = take = w.clip;
+      } else {
+        this.ammo += take;
+        this.spare -= take;
+      }
+    });
   }
 
   /** where the shooter aims from the eye, before spread (the aim of a player who means to hit) */
   aimAt(): V3 {
     const { w, aim, dist } = this.setup;
     const tg = this.target;
-    const chest: V3 = [tg.pos[0], tg.pos[1], tg.pos[2] + 50];
+    const chest: V3 = [tg.pos[0], tg.pos[1], tg.pos[2] + (aim === "head" ? 66 : 50)];
+    if (aim === "head") return chest;
     if (aim === "wall") return [this.wall, 45, 70];
     if (aim === "floor") return [dist * 0.55, 0, 0];
     if (!w) return chest;
@@ -525,6 +579,14 @@ export class RangeSim {
 
   private pull() {
     const w = this.w!;
+    const use = Math.max(0, Math.round(num(w, "ammo_use", 1)));
+    if (this.reloading > this.t) return;
+    if (use > 0 && this.ammo < use) return this.reload(false);
+    // (a click sooner than the weapon's pace waits for it)
+    if (this.t < this.nextShot - 1e-6) {
+      if (!this.queue.some((q) => q.shot)) this.later(this.nextShot - this.t, () => this.pull(), true);
+      return;
+    }
     this.queue = this.queue.filter((q) => !q.shot);
     if (this.spent === 0) this.firstHit = -1;
     const ch = parseBehaviors(more(w, "on_primary")).find((b) => b.kind === "charge");
@@ -538,13 +600,20 @@ export class RangeSim {
     this.holding = true;
     const one = () => {
       this.charge = 0;
+      if (use > 0 && this.ammo < use) return this.reload(false);
+      this.ammo -= use;
+      this.nextShot = this.t + Math.max(0.03, w.rate);
       // a dead target: two more rounds go by, then the trigger's let go
       if (this.target.hp <= 0 && w.fire_mode === "auto") n = Math.min(n, i + 2);
       this.kick = climb[Math.min(i, climb.length - 1)] ?? 0;
       this.fire(w, ch ? ch.b : 1);
       i++;
       if (i < n) this.later(Math.max(0.03, w.rate), one, true);
-      else this.holding = false;
+      else {
+        this.holding = false;
+        // the clip is empty: the game reloads by itself
+        if (use > 0 && this.ammo < use) this.later(0.35, () => this.reload(false));
+      }
     };
     if (wait) this.later(wait, one, true);
     else one();
@@ -970,6 +1039,7 @@ export class RangeSim {
         p.stuckTo = a.id;
         p.stopped = true;
         p.stuckOfs = sub(tr.at, a.pos);
+        this.out.push({ t: "said", at: tr.at, key: "sticks" });
         this.trigger(w, "stick", a.id, p, tr.at, tr.n);
         return;
       }
@@ -980,6 +1050,7 @@ export class RangeSim {
       bounceOff(p.vel, tr.n, num(w, "proj_elastic", 0.6), num(w, "proj_friction", 0.2));
       p.bounced++;
       p.pos = add(tr.at, tr.n, 2);
+      this.out.push({ t: "said", at: add(tr.at, tr.n, 6), key: "bounce", n: p.bounced });
       this.newShot();
       this.playFx(this.fxFor(w, "bounce"), p.pos, p.pos, tr.n);
       if (on === "bounce") this.splitNow(p, p.pos, tr.n);
@@ -990,6 +1061,7 @@ export class RangeSim {
       p.pos = add(tr.at, tr.n);
       p.vel = [0, 0, 0];
       p.stopped = true;
+      this.out.push({ t: "said", at: add(p.pos, [0, 0, 8]), key: p.mine > 0 ? "armed" : sticky === "none" ? "rests" : "sticks" });
       if (p.mine > 0 && !p.mineAt) p.mineAt = this.t + num(w, "proj_arm", 0);
       this.trigger(w, "stick", 0, p, p.pos, tr.n);
       return;
@@ -1031,7 +1103,8 @@ export class RangeSim {
       a.vel[2] += up;
       a.ground = a.pos[2] <= 0 && a.vel[2] <= 0;
     };
-    const say = (vars: Record<string, string | number> = {}) => this.note(`did.${b.kind}`, vars, b.kind);
+    // (for what can go either way, whose it is)
+    const say = (vars: Record<string, string | number> = {}) => this.note(`did.${b.kind}`, ["speed", "power", "armor", "ammo", "heal", "invisible", "gravity"].includes(b.kind) && on === "target" && who !== me ? { ...vars, them: 1 } : vars, b.kind);
     switch (b.kind) {
       case "teleport": {
         let to = pos;
@@ -1152,6 +1225,7 @@ export class RangeSim {
       case "shield":
         this.shield = { until: this.t + b.a, block: Math.max(0, Math.min(1, b.b)) };
         say({ pct: Math.round(b.b * 100), secs: b.a });
+        if (b.c > 0) this.note("deflects");
         // a shot from the front, so what it takes off is seen (the game draws nothing)
         this.later(Math.min(0.6, b.a * 0.5), () => {
           const left = 40 * (1 - (this.shield && this.shield.until > this.t ? this.shield.block : 0));
@@ -1227,27 +1301,32 @@ export class RangeSim {
         return true;
       case "power":
         if (!alive) return false;
-        this.power = { until: this.t + b.a, mult: b.b };
+        if (who === me) this.power = { until: this.t + b.a, mult: b.b };
         say({ mult: b.b, secs: b.a });
         return true;
       case "armor":
+        if (!alive) return false;
+        say({ n: b.a, max: b.c > 0 ? b.c : 100 });
+        return true;
       case "ammo":
         if (!alive) return false;
         say({ n: b.a });
         return true;
       case "double_jump":
         this.dj = { left: Math.max(1, Math.min(5, Math.round(b.a))), max: Math.max(1, Math.min(5, Math.round(b.a))), up: Math.max(100, Math.min(1000, b.b)), until: 1e9 };
-        say({ n: Math.round(b.a) });
-        if (cls) this.showJumps();
+        say({ n: Math.round(b.a), up: Math.round(b.b) });
+        if (b.c > 0) this.note("lasts", { secs: b.c }, b.kind);
+        this.showJumps();
         return true;
       case "wall_climb":
         say({ n: b.a });
-        if (cls) this.showClimb(Math.max(50, Math.min(800, b.a)));
+        if (b.b > 0) this.note("lasts", { secs: b.b }, b.kind);
+        this.showClimb(Math.max(50, Math.min(800, b.a)));
         return true;
       case "aura":
         // (shown for 5 seconds at most)
         this.aura = { until: this.t + Math.min(b.b > 0 ? b.b : 5, 5), r: Math.max(32, Math.min(1500, b.c)), hps: b.a, enemy: b.flag };
-        if (b.flag && this.target.hp > 0 && cls) this.step2(this.target, Math.min(b.c * 0.6, 160));
+        if (b.flag && this.target.hp > 0 && !this.item) this.step2(this.target, Math.min(b.c * 0.6, 160));
         this.note(b.a >= 0 ? "did.aura" : "did.auraHurt", { n: Math.abs(b.a), r: b.c }, "aura");
         return true;
       case "scream": {
@@ -1342,10 +1421,50 @@ export class RangeSim {
     this.hop(stock, JUMP);
     this.note("jumpBoth", { mine: Math.round((45 * c.jump) / Math.max(c.gravity, 0.01)), stock: 45 });
   }
+  /** the same three 30 damage hits (the last in the head) and a blast's push, for the class and the stock
+   *  player: what its health, armor, helmet and knockback come to */
+  private getShot() {
+    const c = this.setup.cls!;
+    this.home();
+    const me = this.me, stock = this.actors.find((a) => a.role === "stock")!;
+    me.hp = me.max;
+    stock.hp = stock.max;
+    this.armor = c.armor ?? 0;
+    const hit = (a: Actor, dmg: number, part: string, at: number) => this.later(at, () => {
+      if (a.hp <= 0) return;
+      let d = dmg;
+      // CBasePlayer::TakeDamage: half of it goes through kevlar (a helmet counts for the head), the
+      // armor loses half of the rest
+      if (a === me && this.armor > 0 && (part !== "head" || c.helmet)) {
+        const through = d * 0.5, cost = Math.min(this.armor, (d - through) * 0.5);
+        d = cost >= (d - through) * 0.5 ? through : d - cost * 2;
+        this.armor = Math.max(0, this.armor - cost);
+      }
+      const spot = add(a.pos, [0, 0, part === "head" ? 66 : 50]);
+      this.out.push({ t: "tracer", at: [a.pos[0] + 260, a.pos[1], 52], to: spot });
+      this.hurt(a, d, spot, part, null);
+    });
+    for (const a of [me, stock]) {
+      hit(a, 30, "chest", 0.1);
+      hit(a, 30, "chest", 0.5);
+      hit(a, 30, "head", 0.9);
+      this.later(1.5, () => {
+        if (a.hp <= 0) return;
+        a.vel = [-260 * (a === me ? c.knockback : 1), 0, 160 * (a === me ? c.knockback : 1)];
+        a.ground = a.vel[2] <= 0;
+      });
+    }
+    this.later(2.4, () => this.note("gotShot", { mine: Math.ceil(me.hp), stock: Math.ceil(stock.hp) }));
+    this.later(4, () => {
+      this.home();
+      for (const a of [me, stock]) a.hp = a.max;
+      this.armor = c.armor ?? 0;
+    });
+  }
   /** a jump, then the extra ones at the top of each */
   private showJumps() {
-    const c = this.setup.cls!, me = this.me, dj = this.dj!;
-    if (me.ground) this.hop(me, JUMP * Math.sqrt(Math.max(0, c.jump)));
+    const me = this.me, dj = this.dj!;
+    if (me.ground) this.hop(me, JUMP * Math.sqrt(Math.max(0, this.setup.cls?.jump ?? 1)));
     const again = () => {
       if (dj.left <= 0 || me.ground) return;
       if (me.vel[2] > 20) return this.later(0.02, again);
