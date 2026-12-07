@@ -20,7 +20,7 @@ public menuWeapon(id){
 	
 	new gText[128], iLen = 0;
 	
-	iLen += format(gText[iLen], sizeof(gText) - iLen - 1, "\r[BaseBuilder]\y Dostepne Bronie!^n^n");
+	iLen += format(gText[iLen], sizeof(gText) - iLen - 1, "\r[BaseBuilder]\y Guns^n^n");
 	iLen += format(gText[iLen], sizeof(gText) - iLen - 1, "\y%s^t^t\dLevel:\r %d\d /\r %d\d |^n", symbolsCustom[SYMBOL_DR_ARROW], userLevel[id], MAXLVL);
 	iLen += format(gText[iLen], sizeof(gText) - iLen - 1, "\y%s^t^t\dXp:\r %0.2f%%^t\d|\w", symbolsCustom[SYMBOL_DR_ARROW],  (userExp[id]*100.0/needXp(id, userLevel[id])));
 	
@@ -30,7 +30,7 @@ public menuWeapon(id){
 	for( new i = 0; i < sizeof(allGuns); i++ ){
 		if (str_to_num(allGuns[i][3]) > playedTime(id) || str_to_num(allGuns[i][2]) > userLevel[id])	
 	
-			format(gText, sizeof(gText), "\d%s\d [Niedostepna] - %s", allGuns[i][1],  allGuns[i][2]);
+			format(gText, sizeof(gText), "\d%s\d [Locked] - %s", allGuns[i][1],  allGuns[i][2]);
 
 		else if (str_to_num(allGuns[i][2]) <= userLevel[id] ) {	
 			if(userWeaponDamage[id][i])
@@ -40,11 +40,11 @@ public menuWeapon(id){
 		menu_additem(menu, gText);
 	
 	}
-	menu_additem(menu, "\yResetowanie Poziomu!");
+	menu_additem(menu, "\yReset your level");
 
-	menu_setprop(menu,MPROP_EXITNAME,"Wyjdz");
-	menu_setprop(menu,MPROP_BACKNAME,"Wroc");
-	menu_setprop(menu,MPROP_NEXTNAME,"Dalej");
+	menu_setprop(menu,MPROP_EXITNAME,"Exit");
+	menu_setprop(menu,MPROP_BACKNAME,"Back");
+	menu_setprop(menu,MPROP_NEXTNAME,"More");
 	
 	menu_display(id, menu, 0);
 	return PLUGIN_CONTINUE;
@@ -75,25 +75,25 @@ public selectWeapon(id, item){
 	new gamePlayUser2 = str_to_num(allGuns[gun][3]);
 	new availableWeaponHour[128], availableWeaponLevel[128]; 
 	
-	format(availableWeaponHour, sizeof(availableWeaponHour),  "\w|\d Dostepna za:\r %dh %s%dm %s%ds", gamePlayUser/HOUR, (gamePlayUser/MINUTE)<10?"0":"",gamePlayUser/MINUTE%MINUTE, gamePlayUser%MINUTE<10?"0":"", gamePlayUser%MINUTE);
-	format(availableWeaponLevel, sizeof(availableWeaponLevel),  "\w|\d Dostepna za:\r %d lvl!", str_to_num(allGuns[gun][2])-userLevel[id]);
+	format(availableWeaponHour, sizeof(availableWeaponHour),  "\w|\d Unlocks in:\r %dh %s%dm %s%ds", gamePlayUser/HOUR, (gamePlayUser/MINUTE)<10?"0":"",gamePlayUser/MINUTE%MINUTE, gamePlayUser%MINUTE<10?"0":"", gamePlayUser%MINUTE);
+	format(availableWeaponLevel, sizeof(availableWeaponLevel),  "\w|\d Unlocks in:\r %d lvl!", str_to_num(allGuns[gun][2])-userLevel[id]);
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\r[BaseBuilder]\y Informacje o Broni!^n^n");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\r[BaseBuilder]\y About this gun^n^n");
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dBron:\r %s^n", symbolsCustom[SYMBOL_DR_ARROW], allGuns[gun][1]);
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dGun:\r %s^n", symbolsCustom[SYMBOL_DR_ARROW], allGuns[gun][1]);
 	if(str_to_num(allGuns[gun][2]) != 0 && str_to_num(allGuns[gun][3]) != 0){
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dPoziom:\r %s %s^n", symbolsCustom[SYMBOL_DR_ARROW], allGuns[gun][2], (str_to_num(allGuns[gun][2]) > userLevel[id]) ? availableWeaponLevel : "\w| \yWymaganie spelnione!");
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dGodziny:\r %dh %s%dm %s%ds %s^n",symbolsCustom[SYMBOL_DR_ARROW], gamePlayUser2/HOUR, (gamePlayUser2/MINUTE)<10?"0":"",gamePlayUser2/MINUTE%MINUTE, gamePlayUser2%MINUTE<10?"0":"", gamePlayUser2%MINUTE, (str_to_num(allGuns[gun][3]) >  playedTime(id)) ? availableWeaponHour : "\w| \yWymaganie spelnione!");
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dLevel:\r %s %s^n", symbolsCustom[SYMBOL_DR_ARROW], allGuns[gun][2], (str_to_num(allGuns[gun][2]) > userLevel[id]) ? availableWeaponLevel : "\w| \yDone");
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dPlay time:\r %dh %s%dm %s%ds %s^n",symbolsCustom[SYMBOL_DR_ARROW], gamePlayUser2/HOUR, (gamePlayUser2/MINUTE)<10?"0":"",gamePlayUser2/MINUTE%MINUTE, gamePlayUser2%MINUTE<10?"0":"", gamePlayUser2%MINUTE, (str_to_num(allGuns[gun][3]) >  playedTime(id)) ? availableWeaponHour : "\w| \yDone");
 	}
 	if(str_to_num(allGuns[item][3]) > playedTime(id) ||  str_to_num(allGuns[item][2]) > userLevel[id]){
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\d1. Wybierz");
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\d2. Ulepsz");	
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\d1. Choose");
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\d2. Upgrade");	
 	
 	} else {
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r1.\w Wybierz");
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r2.\w Ulepsz");
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r1.\w Choose");
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r2.\w Upgrade");
 	}
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n^n\r0.\y Wroc");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n^n\r0.\y Back");
 	showMenu(id, B1 | B2 | B0 , gText, -1, "selectWeapon"  );
 }
 
@@ -105,26 +105,26 @@ public selectWeapon_2(id, item){
 		
 		case 0:{
 			if (str_to_num(allGuns[gun][3]) > playedTime(id) ||  str_to_num(allGuns[gun][2]) > userLevel[id]){	
-				chatPrint(id, PREFIX_NORMAL, "Najpierw ja oblokuj");
+				chatPrint(id, PREFIX_NORMAL, "Unlock it first");
 				return PLUGIN_CONTINUE;
 			}
 			if(buildTime  || roundEnd){
-				chatPrint(id, PREFIX_NORMAL, "Za wczesnie na to!");
+				chatPrint(id, PREFIX_NORMAL, "It's too early for that!");
 				return PLUGIN_CONTINUE;
 			}
 			
 			if(userSelectWeapon[id] >= 3 ){
-				chatPrint(id, PREFIX_NORMAL, "Wykozystales swoj limit na ta runde zmian Broni!");
+				chatPrint(id, PREFIX_NORMAL, "You've changed guns as often as you can this round!");
 				return PLUGIN_CONTINUE;
 			}
 			if(get_user_team(id) != USER_HUMAN){
 				menuWeapon(id);
-				chatPrint(id, PREFIX_NORMAL, "Musisz byc budowniczym!");
+				chatPrint(id, PREFIX_NORMAL, "You have to be a builder!");
 				return PLUGIN_CONTINUE;
 			}
 			if(userWeaponDamage[id][gun])
-				chatPrint(id, PREFIX_NORMAL, "Wybrales^4 %s^3 (^1 DMG:^4 +%0.2f%s^3 |^1 LV:^4 %d^3 )", allGuns[gun][1], userWeaponDamage[id][gun], "%%", userWeaponLevel[id][gun]);
-			else chatPrint(id, PREFIX_NORMAL, "Wybrales^4 %s^3 (^1 ...^3 )", allGuns[gun][1]);
+				chatPrint(id, PREFIX_NORMAL, "You chose^4 %s^3 (^1 DMG:^4 +%0.2f%s^3 |^1 LV:^4 %d^3 )", allGuns[gun][1], userWeaponDamage[id][gun], "%%", userWeaponLevel[id][gun]);
+			else chatPrint(id, PREFIX_NORMAL, "You chose^4 %s^3 (^1 ...^3 )", allGuns[gun][1]);
 			
 			saveInsert(id, 2, userWeaponSelect[id]);
 			
@@ -135,7 +135,7 @@ public selectWeapon_2(id, item){
 		case 1:{
 			if (str_to_num(allGuns[gun][3]) > playedTime(id) ||  str_to_num(allGuns[gun][2]) > userLevel[id]){	
 				selectWeapon(id, gun);
-				chatPrint(id, PREFIX_NORMAL, "Najpierw ja oblokuj");
+				chatPrint(id, PREFIX_NORMAL, "Unlock it first");
 			} else {
 				upgradeWeapon(id);
 			}
@@ -152,26 +152,26 @@ public upgradeWeapon(id){
 	new gun = userVarMenu[id];
 	new gText[512], iLen;
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\r[BaseBuilder]\y Ulepszenia Broni!^n^n");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\r[BaseBuilder]\y Upgrade this gun^n^n");
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dBrylki:\r %s^n^n", symbolsCustom[SYMBOL_DR_ARROW],formatNumber(userNugget[id]));
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dNuggets:\r %s^n^n", symbolsCustom[SYMBOL_DR_ARROW],formatNumber(userNugget[id]));
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dBron:\r %s^n", symbolsCustom[SYMBOL_DR_ARROW], allGuns[gun][1]);
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dPoziom:\r %d/%d^n", symbolsCustom[SYMBOL_DR_ARROW], userWeaponLevel[id][gun], str_to_num(allGuns[gun][4]));
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dGun:\r %s^n", symbolsCustom[SYMBOL_DR_ARROW], allGuns[gun][1]);
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dLevel:\r %d/%d^n", symbolsCustom[SYMBOL_DR_ARROW], userWeaponLevel[id][gun], str_to_num(allGuns[gun][4]));
 	
 	if( userWeaponLevel[id][gun] <  str_to_num(allGuns[gun][4]))
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dZabojstwa:\r %d %s %d^n", symbolsCustom[SYMBOL_DR_ARROW], userWeaponKill[id][gun], symbolsCustom[SYMBOL_LINE],  needKills(id , gun, userWeaponLevel[id][gun])-userWeaponKill[id][gun]);
-	else iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dZabojstwa:\r %d^n", symbolsCustom[SYMBOL_DR_ARROW], userWeaponKill[id][gun]);
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dKills:\r %d %s %d^n", symbolsCustom[SYMBOL_DR_ARROW], userWeaponKill[id][gun], symbolsCustom[SYMBOL_LINE],  needKills(id , gun, userWeaponLevel[id][gun])-userWeaponKill[id][gun]);
+	else iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dKills:\r %d^n", symbolsCustom[SYMBOL_DR_ARROW], userWeaponKill[id][gun]);
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dObrazenia:\r %0.2f%%^n", symbolsCustom[SYMBOL_DR_ARROW], userWeaponDamage[id][gun]);
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dDamage:\r %0.2f%%^n", symbolsCustom[SYMBOL_DR_ARROW], userWeaponDamage[id][gun]);
 
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\w- Przelicznik Miksowania!^n^n");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\w- What a mix gives^n^n");
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dCena:\r %d Brylek^n", symbolsCustom[SYMBOL_DR_ARROW], calcCostWeapon(id, gun));
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dPrice:\r %d nuggets^n", symbolsCustom[SYMBOL_DR_ARROW], calcCostWeapon(id, gun));
 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dMix:\r %0.2f%% - %0.2f%%^n", symbolsCustom[SYMBOL_DR_ARROW], calcDamageWeapon(id, gun, damage_MIN), calcDamageWeapon(id, gun, damage_MAX));
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r1.\w Miksuj");	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r0.\y Wroc");	
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r1.\w Mix");	
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r0.\y Back");	
 	
 	showMenu(id, B1 | B2 | B0 , gText, -1, "upgradeWeapon"  );
 }
@@ -184,14 +184,14 @@ public upgradeWeapon_2(id, item){
 		case 0:{
 			
 			if(calcCostWeapon(id, gun) > userNugget[id]){
-				chatPrint(id, PREFIX_LINE, "Nie posiadasz odpowiedniej ilosci^3 Brylek");
+				chatPrint(id, PREFIX_LINE, "You don't have enough^3 nuggets");
 				upgradeWeapon(id);
 				return;
 			}
 			new Float:DAMAGE = random_float(calcDamageWeapon(id, gun, damage_MIN), random(5) == 0 ? calcDamageWeapon(id, gun, damage_MAX) : calcDamageWeapon(id, gun, damage_MAX) * 0.75);
 			userNugget[id] -= calcCostWeapon(id, gun);
 			userWeaponDamage[id][gun] = DAMAGE;
-			chatPrint(id, PREFIX_LINE, "Zmiksowales:^3 %0.2f%s^1 obrazen na broni:^3 %s", DAMAGE, "%%",allGuns[gun][1]);
+			chatPrint(id, PREFIX_LINE, "You mixed:^3 %0.2f%s^1 damage on your^3 %s", DAMAGE, "%%",allGuns[gun][1]);
 			saveInsert(id, 2, gun);
 			upgradeWeapon(id);
 			
@@ -215,12 +215,12 @@ public calcCostWeapon(id, weapon){
 }
 public giveWeapons(id, item){
 	if (!gameTime){
-		chatPrint(id, PREFIX_NORMAL, "Otrzymasz bron przy wyjsciu zombie!");
+		chatPrint(id, PREFIX_NORMAL, "You get your gun when the zombies come out!");
 		userWeaponBool[id] = true;
 		return PLUGIN_CONTINUE;
 	}
 	if (get_user_team(id) != USER_HUMAN){
-		chatPrint(id, PREFIX_NORMAL, "To jest tylko dla^4 Budowniczych");
+		chatPrint(id, PREFIX_NORMAL, "That's only for^4 builders");
 		return PLUGIN_CONTINUE;
 	}
 	
@@ -246,7 +246,7 @@ public giveWeapons(id, item){
 
 public giveGranade(id){
 	if (get_user_team(id) != USER_HUMAN){
-		chatPrint(id, PREFIX_NORMAL, "To jest tylko dla^4 Budowniczych");
+		chatPrint(id, PREFIX_NORMAL, "That's only for^4 builders");
 		return PLUGIN_CONTINUE;
 	}
 	
@@ -313,26 +313,26 @@ public resetMenu(id){
 	new price = priceReset(id);
 		
 	new needLvl[60], needNugget[60];
-	format(needLvl, sizeof(needLvl),  "\y |\d Potrzebujesz:\r %d Lv.", MAXLVL - userLevel[id]);
-	format(needNugget, sizeof(needNugget),  "\y |\d Potrzebujesz:\r %d Brylek", price   - userNugget[id]);
+	format(needLvl, sizeof(needLvl),  "\y |\d You need:\r %d Lv.", MAXLVL - userLevel[id]);
+	format(needNugget, sizeof(needNugget),  "\y |\d You need:\r %d nuggets", price   - userNugget[id]);
 
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dIlosc Resetow:\r %d^n", symbolsCustom[SYMBOL_DR_ARROW], userReset[id]);
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dAby zresetowac poziom i dostac bonusy potrzebujesz:^n", symbolsCustom[SYMBOL_DR_ARROW]);
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dPoziom:\r %d%s^n", symbolsCustom[SYMBOL_DR_ARROW], MAXLVL, 	MAXLVL > userLevel[id] ? needLvl : "\y |\r Wymaganie Spelnione");
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dBrylki:\r %d%s^n", symbolsCustom[SYMBOL_DR_ARROW], price, 	price > userNugget[id] ? needNugget : "\y |\r Wymaganie Spelnione");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dResets:\r %d^n", symbolsCustom[SYMBOL_DR_ARROW], userReset[id]);
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dTo reset your level and get the bonuses you need:^n", symbolsCustom[SYMBOL_DR_ARROW]);
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dLevel:\r %d%s^n", symbolsCustom[SYMBOL_DR_ARROW], MAXLVL, 	MAXLVL > userLevel[id] ? needLvl : "\y |\r Done");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dNuggets:\r %d%s^n", symbolsCustom[SYMBOL_DR_ARROW], price, 	price > userNugget[id] ? needNugget : "\y |\r Done");
 
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\y%s Plusy:^n", symbolsCustom[SYMBOL_DOT]);
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\d-\r Wiecej EXP'a^n");
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\d-\r Wiecej Brylek^n");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\y%s Good:^n", symbolsCustom[SYMBOL_DOT]);
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\d-\r More XP^n");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\d-\r More nuggets^n");
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\y%s Minusy:^n", symbolsCustom[SYMBOL_DOT]);
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\d-\r Drozsze itemy w sklepie^n");
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\d-\r Wiecej EXP'a na poziom^n");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\y%s Bad:^n", symbolsCustom[SYMBOL_DOT]);
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\d-\r Shop items cost more^n");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\d-\r More XP for each level^n");
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\dW najblizszym czasie cos dodam jeszcze!^n");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n");
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r1.\w Biore!");
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r2.\w Rezygnuje");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r1.\w Reset it");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r2.\w Not now");
 	
 	
 	showMenu(id, B1 | B2 , gText, -1, "resetMenu"  );
@@ -344,15 +344,15 @@ public resetMenu_2(id, item){
 		case 0:{
 			new price = priceReset(id);
 			if(userNugget[id] <  price){
-				chatPrint(id, PREFIX_LINE, "Brakuje ci Brylek!^3 [^4%d - brylek^3]", price - userNugget[id]);
+				chatPrint(id, PREFIX_LINE, "You're short of nuggets!^3 [^4%d nuggets^3]", price - userNugget[id]);
 				return PLUGIN_CONTINUE;
 			}
 			if(userLevel[id] < MAXLVL){
-				chatPrint(id, PREFIX_LINE, "Brakuje ci poziomu!^3 [^4%d - poziomow^3]", MAXLVL - userLevel[id]);
+				chatPrint(id, PREFIX_LINE, "Your level is too low!^3 [^4%d levels^3]", MAXLVL - userLevel[id]);
 				return PLUGIN_CONTINUE;
 			}
 			
-			chatPrint(id, PREFIX_LINE, "Zresetowales swoj Poziom!^3 Otrzymales + 1 reset");
+			chatPrint(id, PREFIX_LINE, "You reset your level!^3 +1 reset");
 			userNugget[id] -= price;
 			userLevel[id] = 1;
 			userExp[id] = 0.0;
@@ -383,7 +383,7 @@ public addLevelKills(id, weapon, headShot){
 		while(userWeaponKill[id][weapon] >= needKills(id, weapon, userWeaponLevel[id][weapon])){			
 			if( userWeaponLevel[id][weapon] <  str_to_num(allGuns[userWeaponSelect[id]][4])){
 				userWeaponLevel[id][weapon] ++;
-				chatPrint(id, PREFIX_LINE, "Wbiles^3 %d Lv.^1 na broni:^3 %s" , userWeaponLevel[id][weapon] ,allGuns[userWeaponSelect[id]][1]);
+				chatPrint(id, PREFIX_LINE, "You reached^3 Lv. %d^1 with your^3 %s" , userWeaponLevel[id][weapon] ,allGuns[userWeaponSelect[id]][1]);
 				
 				if(get_user_weapon(id) == CSW_GLOCK && (userWeaponLevel[id][weapon] ==  str_to_num(allGuns[weapon][4]))){
 					addSecretMission(id, mission_secret_MASTER, 1);
