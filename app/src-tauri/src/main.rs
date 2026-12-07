@@ -237,6 +237,9 @@ fn main() {
                 .visible(false)
                 .background_color(tauri::window::Color(0x3e, 0x46, 0x37, 0xff))
                 .on_page_load(move |w, p| {
+                    if p.event() == tauri::webview::PageLoadEvent::Started {
+                        quitguard::page_loading();
+                    }
                     if p.event() == tauri::webview::PageLoadEvent::Finished {
                         PAGE_LOADED.store(true, std::sync::atomic::Ordering::SeqCst);
                         let _ = w.show();
