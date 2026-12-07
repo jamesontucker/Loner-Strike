@@ -6,7 +6,9 @@
 //!   ends after a pause. Silence, key clicks and breathing never reach Whisper.
 //! - Push to talk: a line is what's said while the key is held, with a little before the press
 //!   and after the release (the key's signal comes through the game, so it can lag a frame or
-//!   two, and people start talking as they press). A held key with nothing said is dropped.
+//!   two, and people start talking as they press). A held key with nothing said is dropped, but
+//!   only that: holding the key says "this is talk", so a quiet microphone, or the game's own
+//!   sound coming out of speakers into it, doesn't count against the line.
 //!
 //! Nothing here touches a device or a file: mic.rs feeds it, and the tests feed it made-up sound.
 
@@ -31,6 +33,13 @@ const FEWEST_VOICED: usize = 12; // 240 ms
 /// Talk is this much louder than the room (dB), and never quieter than SPEECH_MIN
 const OVER_FLOOR: f32 = 12.0;
 const SPEECH_MIN: f32 = -50.0;
+/// The same for push to talk, where the key already says it's talk: any sound over the room's
+const PTT_OVER_FLOOR: f32 = 3.0;
+const PTT_SPEECH_MIN: f32 = -65.0;
+/// A line whose loudest sample is under this is made louder before Whisper hears it (at most
+/// QUIET_GAIN times): Whisper hears nothing in very quiet talk
+const QUIET_PEAK: f32 = 0.25;
+const QUIET_GAIN: f32 = 20.0;
 /// The quietest a room is taken to be (a muted or perfectly clean mic reads -inf)
 const FLOOR_MIN: f32 = -75.0;
 /// The room's loudness is the quietest tenth of the last 5 s: talk has gaps, so it stays the
@@ -56,6 +65,15 @@ pub fn frame_db(frame: &[f32]) -> f32 {
     }
 }
 
+/// Quiet talk made louder (its loudest sample up to QUIET_PEAK), the rest left as it is.
+pub fn louder(audio: &mut [f32]) {
+    let peak = audio.iter().fold(0.0f32, |m, s| m.max(s.abs()));
+    if peak > 0.0 && peak < QUIET_PEAK {
+        let gain = (QUIET_PEAK / peak).min(QUIET_GAIN);
+        audio.iter_mut().for_each(|s| *s *= gain);
+    }
+}
+
 /// Loudness for the settings' meter, 0..1 (-60 dB and below is 0).
 pub fn meter(db: f32) -> f32 {
     ((db + 60.0) / 60.0).clamp(0.0, 1.0)
@@ -74,6 +92,8 @@ pub struct Segmenter {
     recent: VecDeque<bool>,
     /// Push to talk: the key was down on the last frame
     held: bool,
+    /// Push to talk: a key held, but nothing heard in it (seconds), until asked (take_dropped)
+    dropped: Option<f32>,
 }
 
 struct Line {
@@ -88,7 +108,7 @@ struct Line {
 
 impl Segmenter {
     pub fn new(mode: Mode) -> Segmenter {
-        Segmenter { mode, floor: -60.0, history: VecDeque::new(), pre: VecDeque::new(), cur: None, recent: VecDeque::new(), held: false }
+        Segmenter { mode, floor: -60.0, history: VecDeque::new(), pre: VecDeque::new(), cur: None, recent: VecDeque::new(), held: false, dropped: None }
     }
 
     /// A line is being heard (for the "hearing you" light).
@@ -96,8 +116,16 @@ impl Segmenter {
         self.cur.is_some()
     }
 
+    /// Push to talk: how long a key was held with nothing heard, once each time it happens.
+    pub fn take_dropped(&mut self) -> Option<f32> {
+        self.dropped.take()
+    }
+
     fn loud(&self, db: f32) -> bool {
-        db > (self.floor + OVER_FLOOR).max(SPEECH_MIN)
+        match self.mode {
+            Mode::Always => db > (self.floor + OVER_FLOOR).max(SPEECH_MIN),
+            Mode::PushToTalk => db > (self.floor + PTT_OVER_FLOOR).max(PTT_SPEECH_MIN),
+        }
     }
 
     fn track_floor(&mut self, db: f32) {
@@ -127,6 +155,9 @@ impl Segmenter {
     fn close(&mut self) -> Option<Vec<f32>> {
         let mut l = self.cur.take()?;
         if l.voiced < FEWEST_VOICED {
+            if self.mode == Mode::PushToTalk {
+                self.dropped = Some(l.frames as f32 / FRAMES_PER_SEC as f32);
+            }
             return None;
         }
         if self.mode == Mode::Always {
@@ -134,6 +165,9 @@ impl Segmenter {
             let extra = l.since.saturating_sub(10) * FRAME;
             let keep = l.audio.len().saturating_sub(extra);
             l.audio.truncate(keep);
+        }
+        if self.mode == Mode::PushToTalk {
+            louder(&mut l.audio);
         }
         Some(l.audio)
     }
@@ -429,6 +463,29 @@ mod tests {
         assert!(run(Mode::PushToTalk, &[(100, None, false), (100, None, true), (40, None, false)]).is_empty());
         // a tap with a short noise
         assert!(run(Mode::PushToTalk, &[(100, None, false), (5, Some(-20.0), true), (40, None, false)]).is_empty());
+    }
+
+    #[test]
+    fn push_to_talk_hears_over_speakers_and_on_a_quiet_microphone() {
+        // the game's sound from speakers at -34 dB, talk 6 dB over it (dropped before: 12 dB was
+        // wanted): the key is held, so it's a line
+        let lines = run(Mode::PushToTalk, &[(300, Some(-34.0), false), (60, Some(-28.0), true), (60, Some(-34.0), false)]);
+        assert_eq!(lines.len(), 1, "{lines:?}");
+        // a quiet microphone: talk at -56 dB
+        assert_eq!(run(Mode::PushToTalk, &[(100, None, false), (60, Some(-56.0), true), (40, None, false)]).len(), 1);
+        // only the speakers: still nothing, and it's said
+        let mut s = Segmenter::new(Mode::PushToTalk);
+        for n in 0..400 {
+            assert!(s.push(&frame(Some(-34.0), n), (300..350).contains(&n)).is_none());
+        }
+        assert!(s.take_dropped().is_some_and(|t| t > 0.9));
+        assert!(s.take_dropped().is_none());
+        let mut a = vec![0.01, -0.02];
+        louder(&mut a);
+        assert!((a[1] + 0.25).abs() < 1e-4);
+        let mut a = vec![0.5, -0.9];
+        louder(&mut a);
+        assert_eq!(a, vec![0.5, -0.9]);
     }
 
     #[test]
