@@ -95,7 +95,7 @@ pub fn carry(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<St
     let mine = own(local_game);
     let (server_user, _) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
     let theirs = sections(&server_user);
-    super::classkind::drop_block(server_game, id)?;
+    drop_used(server_game, id)?;
     let mut names: Vec<String> = Vec::new();
     let mut skipped: Vec<String> = Vec::new();
     let mut body = String::new();
@@ -123,9 +123,101 @@ pub fn carry(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<St
     if names.is_empty() {
         return Ok(json!({"types": [], "skipped": skipped, "weapons": weapons_v["types"]}));
     }
+    let (wrote, kept) = copy_files(local_game, server_game, &files)?;
+    add_block(server_game, id, &names, &files, &wrote, &body, "Add your classes to a server")?;
+    carry_creatures(local_game, server_game, id, &body)?;
+    Ok(json!({"types": names, "kept": kept, "skipped": skipped, "weapons": weapons_v["types"], "weaponsKept": weapons_v["kept"]}))
+}
+
+/// Takes the classes block `id` off a server, with the weapons that went with it.
+pub fn drop_all(server_game: &Path, id: &str) -> Result<(), String> {
+    drop_used(server_game, id)?;
+    super::weaponsend::drop_block(server_game, id)
+}
+
+/// Takes the classes block `id` off a server, with the creature types only they brought (the
+/// weapons that went with them are their own block: weaponsend).
+pub fn drop_used(server_game: &Path, id: &str) -> Result<(), String> {
+    super::classkind::drop_block(server_game, id)?;
+    match creature_block_id(id) {
+        Some(cid) => cp::uninstall_pack(server_game, &cid).map(|_| ()),
+        None => Ok(()),
+    }
+}
+
+/// The creatures.ini block the creature types carried classes spawn go in.
+fn creature_block_id(id: &str) -> Option<String> {
+    let c = format!("classes.{id}");
+    cp::valid_id(&c).then_some(c)
+}
+
+/// The creature types the classes in `body` spawn, onto a server as their own block (none: that
+/// block goes). Returns the types put there.
+fn carry_creatures(local_game: &Path, server_game: &Path, id: &str, body: &str) -> Result<Value, String> {
+    let Some(cid) = creature_block_id(id) else { return Ok(json!([])) };
+    let types: BTreeSet<String> = classes::parse(body).iter().flat_map(|c| c.creature_types()).collect();
+    let game = server_game.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "cstrike".into());
+    Ok(super::creaturesrv::carry_types(local_game, &game, server_game, &cid, &types, "player classes' creatures")?["types"].clone())
+}
+
+/// The custom weapons the classes `used` names give, allow or spawn (yours or installed here).
+pub fn weapons_of(local_game: &Path, used: &BTreeSet<String>) -> BTreeSet<String> {
+    classes::every(local_game).iter().filter(|c| used.contains(&c.name)).flat_map(|c| c.custom_weapons()).collect()
+}
+
+/// Puts the classes `used` names on a server as the block `id`, in place of the one it had, for a
+/// mode that went there: your own as you have them, installed ones with only the files their
+/// package wrote here, and the creature types they spawn. A class the server's own part defines,
+/// or another block there brings, isn't added again. (The weapons they name go with the mode's:
+/// `weapons_of`.) Nothing to put: the block just goes. Returns {"types", "kept", "skipped"}.
+pub fn carry_used(local_game: &Path, server_game: &Path, id: &str, used: &BTreeSet<String>) -> Result<Value, String> {
+    if !cp::valid_id(id) {
+        return Err(Msg::new("tools.classes.send.badId", "That can't be named in classes.ini.").en());
+    }
+    let (local_user, local_blocks) = cp::split_blocks(&read_latin1(&local_game.join(FILE_REL)));
+    let own = sections(&local_user);
+    let (server_user, server_blocks) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
+    let mut there: BTreeSet<String> = sections(&server_user).into_keys().collect();
+    there.extend(server_blocks.iter().filter(|b| b.id != id).flat_map(|b| sections(&b.body).into_keys()));
+    drop_used(server_game, id)?;
+    let (mut names, mut skipped, mut files): (Vec<String>, Vec<String>, Vec<String>) = (vec![], vec![], vec![]);
+    let mut body = String::new();
+    for n in used.iter().map(|n| n.to_ascii_lowercase()) {
+        if there.contains(&n) {
+            skipped.push(n);
+            continue;
+        }
+        let (s, wrote) = if let Some(s) = own.get(&n) {
+            (s.clone(), None)
+        } else if let Some(b) = local_blocks.iter().find(|b| sections(&b.body).contains_key(&n)) {
+            (sections(&b.body).remove(&n).unwrap_or_default(), Some(&b.wrote))
+        } else {
+            // (not on this computer: the mode plays without it, as here)
+            continue;
+        };
+        for f in classes::parse(&s).iter().flat_map(|c| super::classkind::files_of(c, local_game)) {
+            let theirs = wrote.is_none_or(|w| w.iter().any(|x| x.eq_ignore_ascii_case(&f)));
+            if theirs && !files.iter().any(|x| x.eq_ignore_ascii_case(&f)) {
+                files.push(f);
+            }
+        }
+        body.push_str(&s);
+        names.push(n);
+    }
+    if names.is_empty() {
+        return Ok(json!({"types": [], "skipped": skipped}));
+    }
+    let (wrote, kept) = copy_files(local_game, server_game, &files)?;
+    add_block(server_game, id, &names, &files, &wrote, &body, "Add player classes to a server")?;
+    let creatures = carry_creatures(local_game, server_game, id, &body)?;
+    Ok(json!({"types": names, "kept": kept, "skipped": skipped, "creatures": creatures}))
+}
+
+/// Copies files to a server where it has none: (the ones copied, the ones it has different).
+fn copy_files(local_game: &Path, server_game: &Path, files: &[String]) -> Result<(Vec<String>, Vec<String>), String> {
     let mut wrote: Vec<String> = Vec::new();
     let mut kept: Vec<String> = Vec::new();
-    for rel in &files {
+    for rel in files {
         let (Some(src), Some(dest)) = (weapons::inside(local_game, rel), weapons::inside(server_game, rel)) else { continue };
         if !src.is_file() || std::fs::symlink_metadata(&src).map(|m| !m.is_file()).unwrap_or(true) {
             continue;
@@ -142,6 +234,11 @@ pub fn carry(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<St
         std::fs::copy(&src, &dest).map_err(|e| Msg::new("tools.classes.send.cantCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", rel).arg("reason", &e).en())?;
         wrote.push(rel.clone());
     }
+    Ok((wrote, kept))
+}
+
+/// Adds a block of classes to a server's classes.ini.
+fn add_block(server_game: &Path, id: &str, names: &[String], files: &[String], wrote: &[String], body: &str, why: &str) -> Result<(), String> {
     let p = server_game.join(FILE_REL);
     let (user, mut blocks) = cp::split_blocks(&read_latin1(&p));
     let b = format!(
@@ -152,15 +249,9 @@ pub fn carry(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<St
         body
     );
     let (_, mut new) = cp::split_blocks(&b);
+    new.iter_mut().for_each(|b| b.note_sums(server_game, wrote));
     blocks.append(&mut new);
-    super::classkind::write_ini(&p, &cp::join_blocks(&user, &blocks), "Add your classes to a server")?;
-    Ok(json!({"types": names, "kept": kept, "skipped": skipped, "weapons": weapons_v["types"], "weaponsKept": weapons_v["kept"]}))
-}
-
-/// Takes the classes block `id` off a server, with the weapons that went with it.
-pub fn drop_all(server_game: &Path, id: &str) -> Result<(), String> {
-    super::classkind::drop_block(server_game, id)?;
-    super::weaponsend::drop_block(server_game, id)
+    super::classkind::write_ini(&p, &cp::join_blocks(&user, &blocks), why)
 }
 
 /// Puts `add` on a server and takes `remove` off, keeping (and bringing up to date) the rest of

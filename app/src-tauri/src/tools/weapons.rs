@@ -959,7 +959,8 @@ pub fn write_offers(mode: &str, offers: &[Offer]) -> String {
             "{} {} {} {}\n",
             o.weapon,
             o.price.map(|p| p.to_string()).unwrap_or_else(|| "-".into()),
-            o.team.clone().unwrap_or_else(|| "-".into()),
+            // (a shared mode's graph says it: only a word the file takes)
+            o.team.as_deref().filter(|t| TEAMS.contains(t)).unwrap_or("-"),
             o.give
         ));
     }

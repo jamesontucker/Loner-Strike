@@ -426,25 +426,51 @@ fn drop_graphs_list(p: &Path) {
     }
 }
 
+fn no_menu() -> String {
+    crate::i18n::Msg::new("tools.studio.gameModeMenuIsnt", "The Game Mode Menu isn't set up in this game (no modes.ini). Run setup again first.").en()
+}
+
+/// Why a mode can't go in under its id, before anything is written: an id a mode not made here
+/// uses, or another Studio mode (another permanent id) has, or a full menu.
+pub fn check_mode(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> {
+    let id = &g.mode.id;
+    let gm = cfg.join("gamemodes");
+    let ini = crate::sys::read_latin1(&gm.join("modes.ini")).map_err(|_| no_menu())?;
+    let modes = crate::extras::parse_modes(&ini);
+    let listed = modes.iter().any(|(m, _)| m == id);
+    let ours = crate::sys::read_latin1(&gm.join(format!("{id}.plugins.ini"))).is_ok_and(|t| t.lines().any(|l| l.trim() == format!("{plugin}.amxx")));
+    if listed && !ours {
+        return Err(crate::i18n::Msg::new("tools.studio.gameAlreadyHasModeId", "The game already has a mode called “{{id}}” that wasn't made in the Studio. Give this mode another id.").arg("id", &id).en());
+    }
+    if listed && !g.mode.uid.is_empty() && installed_uid(&gm, id).is_some_and(|u| u != g.mode.uid) {
+        return Err(crate::i18n::Msg::new("tools.studio.gameHasOtherMode", "The game already has another Game Mode Studio mode called “{{id}}”. Remove that one first.").arg("id", &id).en());
+    }
+    if !listed && modes.len() >= MAX_MODES {
+        return Err(crate::i18n::Msg::new("tools.studio.gameModeMenuHolds", "The Game Mode Menu holds {{max}} modes and this game has that many. Remove one first.").arg("max", &MAX_MODES).en());
+    }
+    Ok(())
+}
+
+/// Why a graph's plugin can't go in (a mode, or a weapon's logic), before anything is written.
+fn check_any(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> {
+    if g.mode.weapon.is_empty() {
+        check_mode(cfg, g, plugin)
+    } else {
+        check_weapon_logic(cfg, &g.mode.weapon, &g.mode.uid, &g.mode.id, plugin)
+    }
+}
+
 /// Writes the mode's files and its modes.ini line. Refuses an id a mode not made here uses.
 pub fn register_mode(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> {
     // (cfg is <game>/addons/amxmodx/configs)
     if let Some(game) = cfg.ancestors().nth(3) {
         guard_real_game(game)?;
     }
+    check_mode(cfg, g, plugin)?;
     let id = &g.mode.id;
     let gm = cfg.join("gamemodes");
     let ini_path = gm.join("modes.ini");
-    let ini = crate::sys::read_latin1(&ini_path).map_err(|_| crate::i18n::Msg::new("tools.studio.gameModeMenuIsnt", "The Game Mode Menu isn't set up in this game (no modes.ini). Run setup again first.").en())?;
-    let ours = |gm: &Path| crate::sys::read_latin1(&gm.join(format!("{id}.plugins.ini"))).is_ok_and(|t| t.lines().any(|l| l.trim() == format!("{plugin}.amxx")));
-    let modes = crate::extras::parse_modes(&ini);
-    let listed = modes.iter().any(|(m, _)| m == id);
-    if listed && !ours(&gm) {
-        return Err(crate::i18n::Msg::new("tools.studio.gameAlreadyHasModeId", "The game already has a mode called “{{id}}” that wasn't made in the Studio. Give this mode another id.").arg("id", &id).en());
-    }
-    if !listed && modes.len() >= MAX_MODES {
-        return Err(crate::i18n::Msg::new("tools.studio.gameModeMenuHolds", "The Game Mode Menu holds {{max}} modes and this game has that many. Remove one first.").arg("max", &MAX_MODES).en());
-    }
+    let ini = crate::sys::read_latin1(&ini_path).map_err(|_| no_menu())?;
     let nl = if ini.contains("\r\n") { "\r\n" } else { "\n" };
     // (mode settings: the Game Mode Menu's "options" opens their admin menu)
     let options = if graph::mode_settings(g).is_empty() { String::new() } else { graph::settings_menu_cmd(id) };
@@ -485,7 +511,7 @@ pub fn register_mode(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> 
     write(gm.join(format!("{id}.cfg")), &cfg_text)?;
     // the custom weapons it offers (Weapon Studio): none listed leaves the default offer
     let wpath = gm.join(format!("{id}.weapons.ini"));
-    let offers: Vec<crate::tools::weapons::Offer> = g.weapons.iter().filter(|o| crate::tools::weapons::valid_name(&o.weapon) && crate::tools::weapons::GIVES.contains(&o.give.as_str())).cloned().collect();
+    let offers: Vec<crate::tools::weapons::Offer> = g.weapons.iter().filter(|o| crate::tools::weapons::valid_name(&o.weapon) && crate::tools::weapons::GIVES.contains(&o.give.as_str()) && o.team.as_deref().is_none_or(|t| crate::tools::weapons::TEAMS.contains(&t))).cloned().collect();
     if !offers.is_empty() {
         write(wpath, &graphs_list(&crate::tools::weapons::write_offers(id, &offers)))?;
     } else if g.weapons.is_empty() {
@@ -542,12 +568,8 @@ pub fn parse_logic_lines(text: &str) -> Vec<(String, String, String)> {
         .collect()
 }
 
-/// Lists a weapon's logic plugin. Refused when the name is a mode's, or another weapon's logic
-/// (another weapon or another graph's uid) has it.
-pub fn register_weapon_logic(cfg: &Path, weapon: &str, uid: &str, id: &str, plugin: &str) -> Result<(), String> {
-    if let Some(game) = cfg.ancestors().nth(3) {
-        guard_real_game(game)?;
-    }
+/// Why a weapon's logic can't go in (register_weapon_logic), before anything is written.
+pub fn check_weapon_logic(cfg: &Path, weapon: &str, uid: &str, id: &str, plugin: &str) -> Result<(), String> {
     if !crate::tools::weapons::valid_name(weapon) {
         return Err(crate::i18n::Msg::new("tools.studio.weaponLogicName", "A weapon's logic needs the weapon's name (small letters, digits and _).").en());
     }
@@ -562,6 +584,18 @@ pub fn register_weapon_logic(cfg: &Path, weapon: &str, uid: &str, id: &str, plug
             return Err(crate::i18n::Msg::new("tools.studio.weaponLogicTaken", "Another weapon's logic already uses the id \u{201c}{{id}}\u{201d}.").arg("id", &id).en());
         }
     }
+    Ok(())
+}
+
+/// Lists a weapon's logic plugin. Refused when the name is a mode's, or another weapon's logic
+/// (another weapon or another graph's uid) has it.
+pub fn register_weapon_logic(cfg: &Path, weapon: &str, uid: &str, id: &str, plugin: &str) -> Result<(), String> {
+    if let Some(game) = cfg.ancestors().nth(3) {
+        guard_real_game(game)?;
+    }
+    check_weapon_logic(cfg, weapon, uid, id, plugin)?;
+    let p = cfg.join(WEAPON_LOGIC_INI);
+    let old = crate::sys::read_latin1(&p).unwrap_or_default();
     let line = format!("{plugin}.amxx ; weapon {weapon} uid {}", if uid.is_empty() { "-" } else { uid });
     let mut lines: Vec<String> = old.lines().map(|l| l.trim_end_matches('\r').to_string()).filter(|l| l.split_whitespace().next() != Some(&format!("{plugin}.amxx"))).collect();
     if lines.is_empty() {
@@ -761,6 +795,8 @@ pub fn compile(st: &Shared, mut g: Graph, debug: bool) -> Result<Value, String> 
     let out = gen::generate(&g, debug);
     let plugin = gen::plugin_name(&g.mode.id);
     let am = game.dir.join("addons/amxmodx");
+    // (refused before anything is written: the plugin there is another mode's or weapon's)
+    check_any(&am.join("configs"), &g, &plugin)?;
     let scripting = am.join("scripting");
     let work = scripting.join("studio");
     let inc = work.join("include");
@@ -2333,6 +2369,56 @@ mod tests {
         assert_eq!(read_graph(&d, "rifle_reward").unwrap(), g);
         assert!(read_graph(&d, "../etc").is_err());
         let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn another_modes_id_or_permanent_id_is_refused_before_writing() {
+        use crate::tools::communitylib::{uid_clash, Installed};
+        use crate::tools::community::{Kind, Model};
+        let game = temp("game_refuse");
+        let cfg = game.join("addons/amxmodx/configs");
+        let gm = cfg.join("gamemodes");
+        std::fs::create_dir_all(&gm).unwrap();
+        std::fs::write(gm.join("modes.ini"), "; modes\n").unwrap();
+        let mut a = graph::parse(TEMPLATE).unwrap();
+        a.mode.uid = "11111111-1111-4111-8111-111111111111".into();
+        register_mode(&cfg, &a, "studio_rifle_reward").unwrap();
+        let before = std::fs::read_to_string(gm.join("modes.ini")).unwrap();
+        // the same id, another mode
+        let mut b = a.clone();
+        b.mode.uid = "22222222-2222-4222-9222-222222222222".into();
+        b.mode.name = "Other".into();
+        assert!(check_mode(&cfg, &b, "studio_rifle_reward").is_err() && register_mode(&cfg, &b, "studio_rifle_reward").is_err());
+        assert_eq!(std::fs::read_to_string(gm.join("modes.ini")).unwrap(), before);
+        assert!(check_mode(&cfg, &a, "studio_rifle_reward").is_ok(), "itself again");
+        // another id, a copied permanent id: only the same page's own may take its place
+        let mut copy = a.clone();
+        copy.mode.id = "innocent".into();
+        assert!(uid_clash(&game, &[], &copy, Model::Mod, 5).is_some_and(|w| w.contains("rifle_reward")));
+        let lib = |gb: i64, mode: &str| vec![Installed { kind: Kind::Mode, model: Model::Mod, gb, mode: mode.into(), ..Default::default() }];
+        assert!(uid_clash(&game, &lib(4, "rifle_reward"), &copy, Model::Mod, 5).is_some());
+        assert!(uid_clash(&game, &lib(5, "another"), &copy, Model::Mod, 5).is_some());
+        assert!(uid_clash(&game, &lib(5, "rifle_reward"), &copy, Model::Mod, 5).is_none());
+        copy.mode.uid = "33333333-3333-4333-8333-333333333333".into();
+        assert!(uid_clash(&game, &[], &copy, Model::Mod, 5).is_none());
+        let _ = std::fs::remove_dir_all(&game);
+    }
+
+    #[test]
+    fn a_modes_weapon_teams_are_words_the_file_takes() {
+        use crate::tools::weapons::{parse_offers, write_offers, Offer};
+        let game = temp("game_teams");
+        let cfg = game.join("addons/amxmodx/configs");
+        std::fs::create_dir_all(cfg.join("gamemodes")).unwrap();
+        std::fs::write(cfg.join("gamemodes/modes.ini"), "; modes\n").unwrap();
+        let offer = |w: &str, team: Option<&str>| Offer { weapon: w.into(), price: None, team: team.map(String::from), give: "buy".into() };
+        let mut g = graph::parse(TEMPLATE).unwrap();
+        g.weapons = vec![offer("a", Some("ct")), offer("b", Some("t\nevil 0 any spawn")), offer("c", Some("")), offer("d", None)];
+        register_mode(&cfg, &g, "studio_rifle_reward").unwrap();
+        let text = std::fs::read_to_string(cfg.join("gamemodes/rifle_reward.weapons.ini")).unwrap();
+        assert_eq!(parse_offers(&text).iter().map(|o| o.weapon.as_str()).collect::<Vec<_>>(), ["a", "d"], "{text}");
+        assert!(!write_offers("m", &g.weapons).contains("evil"));
+        let _ = std::fs::remove_dir_all(&game);
     }
 
     #[test]
