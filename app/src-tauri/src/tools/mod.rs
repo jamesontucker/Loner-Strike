@@ -49,6 +49,7 @@ pub mod weaponviz;
 pub mod classes; // Class Studio (docs/CLASSES.md): classes.ini, per-mode lists, model check
 pub mod classviz;
 pub mod classkind; // Community's class kind
+pub mod modelists; // what "Send my weapons/classes to…" does to a server's mode lists
 pub mod classsend; // "Send my classes to…"
 pub mod creaturepack;
 pub mod creaturesrv;

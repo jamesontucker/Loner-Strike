@@ -41,6 +41,38 @@ pub fn quoted(name: &str) -> String {
     format!("\"{}\"", shown(name, 60))
 }
 
+/// What sending or taking off weapons or classes does to each server's mode lists, from the app's own
+/// look at them (GET /api/tools/<kind>/servers): the modes by name. `kind`: "weapons" or "classes".
+pub fn mode_changes(seen: &serde_json::Value, kind: &str, servers: &[&str], add: &[&str], remove: &[&str], modes: bool) -> Vec<String> {
+    let mut out = vec![];
+    let mut found = vec![];
+    for sv in seen["servers"].as_array().into_iter().flatten() {
+        let Some(id) = sv["id"].as_str().filter(|id| servers.contains(id)) else { continue };
+        found.push(id);
+        // (what was sent before and isn't on this computer any more goes with any send)
+        let gone = sv[kind].as_array().into_iter().flatten().filter(|x| x["state"] == "gone").filter_map(|x| x["name"].as_str());
+        let off: Vec<String> = remove.iter().copied().chain(gone).map(str::to_ascii_lowercase).collect();
+        let on: Vec<String> = add.iter().map(|n| n.to_ascii_lowercase()).filter(|n| !off.contains(n)).collect();
+        let in_modes = |key: &str, names: &[String]| -> Vec<&str> {
+            let hit = |m: &&Value| m[key].as_array().into_iter().flatten().filter_map(Value::as_str).any(|n| names.iter().any(|x| x == n));
+            sv["modes"].as_array().into_iter().flatten().filter(hit).filter_map(|m| m["name"].as_str()).collect()
+        };
+        let place = quoted(sv["name"].as_str().unwrap_or(id));
+        let on = if modes { in_modes("on", &on) } else { vec![] };
+        if !on.is_empty() {
+            out.push(format!("turned on in {} on {place}", listed(on)));
+        }
+        let off = in_modes("has", &off);
+        if !off.is_empty() {
+            out.push(format!("taken out of {} on {place}", listed(off)));
+        }
+    }
+    if modes && !add.is_empty() && servers.iter().any(|s| !found.contains(s)) {
+        out.push("turned on in the same modes there as on this computer".into());
+    }
+    out
+}
+
 /// Each once, the first LISTED quoted, then how many more there are.
 pub fn listed<'a>(items: impl IntoIterator<Item = &'a str>) -> String {
     let (names, more) = once(items);
@@ -182,5 +214,16 @@ mod tests {
         assert!(folder(&format!("{root}a/../net/x")).is_err());
         let d = std::env::temp_dir();
         assert_eq!(resolve_folder(&format!(" {}/ ", d.display())).unwrap(), crate::sys::canonical(&d).unwrap().to_str().unwrap());
+    }
+
+    #[test]
+    fn a_send_names_the_modes_it_changes() {
+        let seen = serde_json::json!({"servers": [
+            {"id": "a", "name": "Mine", "classes": [{"name": "scout", "state": "missing"}, {"name": "old", "state": "gone"}], "modes": [{"id": "classic", "name": "Classic", "on": ["scout"], "has": ["tank"]}, {"id": "zp", "name": "Zombie Plague", "on": ["scout"], "has": ["old"]}]},
+            {"id": "b", "name": "Other", "classes": [], "modes": [{"id": "classic", "name": "Classic", "on": ["scout"], "has": []}]}
+        ]});
+        assert_eq!(mode_changes(&seen, "classes", &["a"], &["Scout"], &["tank"], true), ["turned on in \"Classic\", \"Zombie Plague\" on \"Mine\"", "taken out of \"Classic\", \"Zombie Plague\" on \"Mine\""]);
+        assert_eq!(mode_changes(&seen, "classes", &["b"], &["scout"], &[], false), Vec::<String>::new());
+        assert_eq!(mode_changes(&Value::Null, "classes", &["b"], &["scout"], &[], true).len(), 1, "which ones couldn't be read: said so");
     }
 }

@@ -774,6 +774,10 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
         if any(list) || !any("remove") {
             asks.push(sends);
         }
+        // (wrong-typed counts as on)
+        if any(list) && on("modes") && list != "types" {
+            asks.push("turn them on there in the modes they're on in on your computer (changes those modes' lists)");
+        }
         if any("remove") {
             asks.push(takes);
         }
