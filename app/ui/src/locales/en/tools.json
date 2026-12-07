@@ -81,7 +81,7 @@
     },
     "classes": {
       "label": "Class Studio",
-      "blurb": "Make player classes with their own model, stats and abilities."
+      "blurb": "Make your own kinds of player, like a Scout or a Tank, for any game mode."
     },
     "creatures": {
       "label": "Creature Studio",

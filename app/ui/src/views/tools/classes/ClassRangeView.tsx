@@ -1,0 +1,56 @@
+// The 3D view of the class (its own chunk, with three.js): the test range's picture, what happened
+// said in it, and the few buttons that go with what's on show.
+
+import { forwardRef, useImperativeHandle, useRef, useState } from "react";
+import { RangeView, type Handle, type Note, type Paths } from "../range/RangeView";
+import type { Act, Setup } from "../range/sim";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "classes");
+const rx = (k: string) => tr(k, undefined, "range");
+
+export default forwardRef<{ act: (a: Act) => void }, { setup: Setup; paths: Paths; label: string; caption: string; /** "run": against a normal player; "replay": what was played */ moves: "" | "run" | "replay"; onFail: () => void }>(function ClassRangeView({ setup, paths, label, caption, moves, onFail }, ref) {
+  const view = useRef<Handle>(null);
+  const [slow, setSlow] = useState(false);
+  const [notes, setNotes] = useState<Note[]>([]);
+  const [played, setPlayed] = useState(false);
+  const act = (a: Act) => {
+    setPlayed(true);
+    view.current?.act(a);
+  };
+  useImperativeHandle(ref, () => ({ act }));
+  return (
+    <div className="cl-range" data-testid="range">
+      <RangeView ref={view} setup={setup} paths={paths} view="side" speed={slow && moves ? 0.2 : 1} inset={false} label={label} onTick={() => undefined} onNotes={setNotes} onFail={onFail} />
+      <div className="cl-says-what" role="status">
+        {notes.length ? notes.map((n) => <p key={n.id}>{n.text}</p>) : caption && <p>{caption}</p>}
+      </div>
+      {(moves === "run" || (moves && played)) && (
+        <div className="cl-moves" role="group" aria-label={tx("tryHere")}>
+          {moves === "run" && (
+            <>
+              <button type="button" className="btn small" onClick={() => act("race")}>
+                {tx("race")}
+              </button>
+              <button type="button" className="btn small" onClick={() => act("jump")}>
+                {tx("jump")}
+              </button>
+            </>
+          )}
+          {moves === "replay" && (
+            <>
+              <button type="button" className="btn small" onClick={() => view.current?.replay()}>
+                {rx("replay")}
+              </button>
+              <button type="button" className="btn small" onClick={() => view.current?.reset()}>
+                {rx("reset")}
+              </button>
+            </>
+          )}
+          <button type="button" className="btn small" aria-pressed={slow} onClick={() => setSlow(!slow)}>
+            {rx("slow")}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+});

@@ -1,34 +1,36 @@
-// Which classes each mode offers, how players get one (a pick menu, by team, at random or set by
-// the mode), when (each spawn or once a round) and when a new pick applies: <mode>.classes.ini
-// beside the mode's other files. Classes are opt-in: a mode without a list offers none.
+// One mode's whole class list: which classes it has, who may pick each, how players get one (a
+// pick menu, by team, at random or set by the mode), when (each spawn or once a round) and when a
+// new pick applies: <mode>.classes.ini beside the mode's other files. Classes are opt-in: a mode
+// without a list has none. Opened from a class's "Where it's used".
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { useDirty, useSaveOnQuit } from "../../../store";
-import { BusyButton, Segmented, useConfirm, useToast } from "../../../ui";
+import { BusyButton, Segmented, Sheet, useConfirm, useToast } from "../../../ui";
 import { Loading } from "../common";
 import { errorText, useBusy } from "../common/api";
-import { DraftBanner, discardDraft, draftText, mayLeave, useDraft } from "../common/drafts";
+import { discardDraft, mayLeave, useDraft } from "../common/drafts";
 import { keepInGraph } from "../common/modeGraph";
 import { modesStatus, saveModeClasses, type ModeClasses } from "./classesApi";
 import { modeName } from "../../../gameText";
 import { serverText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "classes");
 
+export type ModeDraft = { mode: string; list: Draft };
 type Draft = Pick<ModeClasses, "pick" | "when" | "change" | "classes">;
 const draftOf = (m: ModeClasses): Draft => JSON.parse(JSON.stringify({ pick: m.pick, when: m.when, change: m.change, classes: m.classes }));
 
-export function ModesTab({ game }: { game: string }) {
+export function ModeSheet({ game, start, draft, onClose }: { game: string; /** the mode to show first */ start?: string; /** unsaved edits that were kept (drafts.tsx) */ draft?: ModeDraft | null; onClose: () => void }) {
   const toast = useToast();
   const ask = useConfirm();
   const qc = useQueryClient();
   const { working, run } = useBusy();
   const q = useQuery({ queryKey: ["tools", "classes", "modes"], queryFn: ({ signal }) => modesStatus(signal) });
-  const [mode, setMode] = useState("");
+  const [mode, setMode] = useState(draft?.mode ?? start ?? "");
   const [d, setD] = useState<Draft | null>(null);
   // (the mode the list being edited is of: while another comes up, the old one's list isn't its edit)
   const [at, setAt] = useState("");
-  const recovered = useRef<{ mode: string; list: Draft } | null>(null);
+  const recovered = useRef<ModeDraft | null>(draft ?? null);
   const m = q.data?.modes.find((x) => x.id === mode) ?? q.data?.modes[0];
   useEffect(() => {
     if (!m) return;
@@ -45,10 +47,21 @@ export function ModesTab({ game }: { game: string }) {
   useSaveOnQuit("class-modes", () => saveNow.current(), () => void discardDraft("class-modes"));
   useDraft("class-modes", dirty, () => (m && d ? { name: modeName({ id: m.id, name: m.name }), data: { game, mode: m.id, list: d } } : null));
 
-  if (q.isPending) return <Loading text={tx("modes.reading")} />;
-  if (q.isError) return <p className="cs-error">{errorText(q.error, tx("couldntRead"))}</p>;
+  const close = () => void mayLeave("class-modes", ask).then((ok) => ok && onClose());
+  if (!q.data || !m || !d)
+    return (
+      <Sheet label={tx("modes.title")} className="sheet wide cl-mode" onClose={onClose}>
+        <div className="sheet-body">
+          {q.isPending ? <Loading text={tx("modes.reading")} /> : q.isError ? <p className="cs-error">{errorText(q.error, tx("couldntRead"))}</p> : <p className="muted">{tx("modes.none")}</p>}
+          <div className="row">
+            <button type="button" className="btn" onClick={onClose}>
+              {tx("close")}
+            </button>
+          </div>
+        </div>
+      </Sheet>
+    );
   const data = q.data;
-  if (!m || !d) return <p className="muted">{tx("modes.none")}</p>;
   const lineOf = (name: string) => d.classes.find((x) => x.class === name);
   const setLine = (name: string, team: string | null) =>
     setD({ ...d, classes: team === null ? d.classes.filter((x) => x.class !== name) : lineOf(name) ? d.classes.map((x) => (x.class === name ? { ...x, team } : x)) : [...d.classes, { class: name, team }] });
@@ -71,37 +84,27 @@ export function ModesTab({ game }: { game: string }) {
   saveNow.current = async () => !!(await save());
 
   return (
-    <>
-    <DraftBanner<{ game?: string; mode?: string; list?: Draft }>
-      tool="class-modes"
-      hidden={dirty}
-      onRecover={(b) => {
-        if (b.game !== game) return toast(draftText("otherGame", { game: b.game ?? "" }), true);
-        if (!b.list || !data.modes.some((x) => x.id === b.mode)) return;
-        if (b.mode === m.id) return setD(b.list);
-        recovered.current = { mode: b.mode!, list: b.list };
-        setMode(b.mode!);
-      }}
-    />
-    <div className="ws-modes">
-      <aside className="panel cs-list" aria-label={tx("modes.list")}>
-        <ul role="listbox" aria-label={tx("modes.list")}>
-          {data.modes.map((x) => (
-            <li key={x.id}>
-              <button type="button" role="option" aria-selected={x.id === m.id} className={`cs-item${x.id === m.id ? " on" : ""}`} onClick={() => x.id !== m.id && void mayLeave("class-modes", ask).then((ok) => ok && setMode(x.id))}>
-                <span className="cs-item-name">
-                  <strong>{modeName({ id: x.id, name: x.name })}</strong>
-                  <span className="muted">{x.classes.length ? tx("modes.offers", { count: x.classes.length }) : tx("modes.offersNone")}</span>
-                </span>
-                {x.own && <span className="cs-tag own">{tx("modes.ownList")}</span>}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </aside>
-      <section className="panel ws-modes-main" aria-label={modeName({ id: m.id, name: m.name })}>
-        <h3>{modeName({ id: m.id, name: m.name })}</h3>
-        <p className="cs-note">{tx("modes.intro")}</p>
+    <Sheet label={tx("modes.title")} className="sheet wide cl-mode" onClose={working ? undefined : close}>
+      <div className="sheet-body">
+        <h2>{tx("modes.title")}</h2>
+        <label className="cl-field">
+          <span>{tx("modes.mode")}</span>
+          <select
+            value={m.id}
+            aria-label={tx("modes.mode")}
+            disabled={!!working}
+            onChange={(e) => {
+              const id = e.target.value;
+              void mayLeave("class-modes", ask).then((ok) => ok && setMode(id));
+            }}
+          >
+            {data.modes.map((x) => (
+              <option key={x.id} value={x.id}>
+                {modeName({ id: x.id, name: x.name })} ({x.classes.length ? tx("modes.offers", { count: x.classes.length }) : tx("modes.offersNone")})
+              </option>
+            ))}
+          </select>
+        </label>
         {data.classes.length === 0 ? (
           <p className="muted">{tx("modes.noClasses")}</p>
         ) : (
@@ -120,7 +123,7 @@ export function ModesTab({ game }: { game: string }) {
                   return (
                     <tr key={c.name}>
                       <td>
-                        <strong>{c.display || c.name}</strong> <span className="muted mono">{c.name}</span>
+                        <strong>{c.display || c.name}</strong>
                       </td>
                       <td>
                         <input type="checkbox" aria-label={tx("modes.offerFor", { name: c.display || c.name })} checked={!!l} onChange={(e) => setLine(c.name, e.target.checked ? (c.team || "any") : null)} />
@@ -172,17 +175,19 @@ export function ModesTab({ game }: { game: string }) {
           </div>
         </div>
         )}
-        <div className="row">
+        <div className="row cl-mode-foot">
           <BusyButton className="btn primary" busy={working === tx("busy.saving")} disabled={!!working || !dirty} label={tx("save")} busyLabel={tx("busy.saving")} onClick={() => void save()} />
-          {m.own && <BusyButton className="btn" busy={working === tx("modes.resetting")} disabled={!!working} label={tx("modes.reset")} busyLabel={tx("modes.resetting")} onClick={() => void save(true)} />}
+          <button type="button" className="btn" disabled={!!working} onClick={close}>
+            {tx("close")}
+          </button>
           {dirty && (
-            <button type="button" className="btn" onClick={() => setD(draftOf(m))}>
+            <button type="button" className="btn" disabled={!!working} onClick={() => setD(draftOf(m))}>
               {tx("undo")}
             </button>
           )}
+          {m.own && <BusyButton className="btn danger cl-end" busy={working === tx("modes.resetting")} disabled={!!working} label={tx("modes.reset")} busyLabel={tx("modes.resetting")} onClick={() => void save(true)} />}
         </div>
-      </section>
-    </div>
-    </>
+      </div>
+    </Sheet>
   );
 }

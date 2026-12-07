@@ -98,7 +98,7 @@ export type Event =
 export type Act = "fire" | "alt" | "reload" | "reloadkey" | "held" | "timer" | "draw" | "pickup" | "use" | "race" | "jump" | `ability${number}` | `trigger_${string}`;
 export type Aim = "target" | "floor" | "wall";
 export type ClassKit = { speed: number; jump: number; gravity: number; knockback: number; health: number; abilities: { behaviors: string; fx: string; key: string; cd: number; snd: string }[]; triggers: Record<string, string> };
-export type Setup = { w: Weapon | null; all: Weapon[]; dist: number; stance: Stance; aim: Aim; seed: number; cls?: ClassKit };
+export type Setup = { w: Weapon | null; all: Weapon[]; dist: number; stance: Stance; aim: Aim; seed: number; cls?: ClassKit; /** the class by itself, with no stock player beside it */ alone?: boolean };
 
 const STEP = 0.01;
 const MAX_PROJ = 24;
@@ -174,7 +174,7 @@ export class RangeSim {
     if (cls) {
       const a = this.actor("me", [0, 0, 0], 0, "mine", cls.health, cls.health);
       a.gravity = cls.gravity;
-      this.actor("stock", [0, 70, 0], 0, "mine");
+      if (!this.setup.alone) this.actor("stock", [0, 70, 0], 0, "mine");
       this.actor("target", [dist, 0, 0], 180, "theirs");
       const friendly = this.anyBehavior((b) => b.kind === "aura" && !b.flag && b.a > 0);
       if (this.anyBehavior((b) => ["heal", "lifesteal", "armor"].includes(b.kind)) || friendly) a.hp = Math.round(cls.health * 0.4);

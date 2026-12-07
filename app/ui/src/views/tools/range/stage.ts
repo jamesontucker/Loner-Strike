@@ -253,8 +253,8 @@ export class RangeStage {
     const s = this.sim, c = this.cam;
     this.clock = 0;
     if (s.setup.cls) {
-      this.follow.copy(three(add(s.me.pos, [0, 24, 34])));
-      this.back = 150;
+      this.follow.copy(three(add(s.me.pos, [0, s.setup.alone ? 0 : 24, 34])));
+      this.back = s.setup.alone ? 122 : 150;
       c.fov = 40;
       c.position.copy(this.follow).add(CLASS_ARM.clone().multiplyScalar(this.back));
       this.orbit.target.copy(this.follow);
@@ -473,8 +473,8 @@ export class RangeStage {
       // follows the player, a little back while something happens
       // (between the two, when an enemy has stepped up)
       const near = s.busy && s.target.pos[0] - s.me.pos[0] < 250 && s.target.pos[0] !== s.target.home[0] ? 80 : 0;
-      const want = three(add(s.me.pos, [near, 24, 34 + Math.min(10, s.me.pos[2] * 0.1)]));
-      const far = s.busy ? 290 : 150;
+      const want = three(add(s.me.pos, [near, s.setup.alone ? 0 : 24, 34 + Math.min(10, s.me.pos[2] * 0.1)]));
+      const far = s.busy ? 290 : s.setup.alone ? 122 : 150;
       const k = 1 - Math.exp(-real * 5);
       const delta = want.clone().sub(this.follow).multiplyScalar(k);
       this.follow.add(delta);

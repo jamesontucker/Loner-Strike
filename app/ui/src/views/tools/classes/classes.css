@@ -1,37 +1,246 @@
-/* Class Studio: Weapon Studio's layout and chart look (weapons.css, creatures.css), plus the
-   player-model view, the comparison bars and the ability timeline. The bars and rows wear the
-   same validated categorical palette (--ws-c1..4, checked with dataviz validate_palette.js on the
-   chart surface), the stock player a neutral, other classes quieter still. */
-.cl { --ws-c1: #5ba8f5; --ws-c2: #f0803f; --ws-c3: #1fbf9e; --ws-c4: #e0a020; }
-.cl-view { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
-.cl-view .cs-preview { min-width: 0; }
-.cl-wait { align-self: center; justify-self: center; }
-.cl-check { display: grid; gap: 4px; }
-.cl-check .cs-problems { margin: 0; }
-.cl-ok { color: var(--bone-dim); }
-.cl-model { display: grid; gap: 4px; justify-items: start; }
-.cl-given { display: flex; flex-wrap: wrap; gap: 6px; }
-.cl-given-row { display: inline-flex; }
-.cl-pick { max-width: 180px; }
-.cl-ability { display: grid; gap: 0; }
+/* Class Studio: the classes as cards, the one being made big in the middle, its steps beside it
+   (docs/notes/CLASS-STUDIO.md). It goes by the room the page has, not the window's: three columns,
+   then two with the cards behind a button, then one. The charts wear Weapon Studio's look and
+   validated palette (--ws-c1..4), a normal player a neutral, other classes quieter still. */
+.cl { --ws-c1: #5ba8f5; --ws-c2: #f0803f; --ws-c3: #1fbf9e; --ws-c4: #e0a020; --cl-stage: #59645a; }
+.cl-box { container-type: inline-size; min-width: 0; }
+.cl-grid { display: grid; grid-template-columns: 212px minmax(0, 1fr) minmax(340px, 400px); grid-template-rows: auto 1fr; gap: 12px 14px; align-items: start; }
+.cl-side { grid-row: 1 / 3; position: sticky; top: 8px; max-height: calc(100vh - 84px); overflow: auto; padding: 10px; display: grid; gap: 10px; min-width: 0; }
+.cl-head { grid-column: 2 / 4; display: flex; align-items: center; gap: 6px 14px; min-width: 0; }
+.cl-grid > .cl-first { grid-column: 2 / 4; }
+.cl-stage { grid-column: 2; position: sticky; top: 8px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.cl-edit { grid-column: 3; min-width: 0; }
+
+/* ---- the cards ---- */
+.cl-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.cl-list h4 { margin: 6px 2px 0; font-size: 13px; color: var(--bone-faint); font-weight: 600; }
+.cl-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.cl-new { width: 100%; }
+.cl .cl-find, .cl-gallery .cl-find { width: 100%; max-width: none; box-sizing: border-box; }
+.cl-card { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; padding: 5px; border: 0; border-radius: 2px; background: none; color: var(--bone); font: inherit; text-align: start; cursor: pointer; }
+.cl-card:hover { background: var(--panel-2); }
+.cl-card.on { background: var(--bg); box-shadow: inset 2px 0 0 var(--signal); }
+.cl-card:focus-visible { outline: 2px solid var(--signal); outline-offset: -2px; }
+.cl-card-text { display: grid; min-width: 0; }
+.cl-card-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+.cl-card-text small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 12.5px; line-height: 1.25; color: var(--bone-faint); }
+.cl-face { display: block; aspect-ratio: 1; width: 100%; overflow: hidden; border-radius: 2px; background: var(--cl-stage); color: #7d897c; box-shadow: var(--sunken); }
+.cl-face img, .cl-face svg { display: block; width: 100%; height: 100%; }
+.cl-about { margin: 0; font-size: 13px; }
+
+/* ---- the line over it: which class, where it's on, play it ---- */
+.cl-head h3 { margin: 0; min-width: 0; font-size: 22px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-state { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 4px 0; border: 0; background: none; color: var(--bone-dim); font: inherit; font-size: 14px; cursor: pointer; max-width: 46%; }
+.cl-state:hover { color: var(--bone); text-decoration: underline; }
+.cl-state i { flex: none; width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--warn); }
+.cl-state.on i { background: var(--ok); box-shadow: none; }
+.cl-acts { flex: none; display: flex; gap: 8px; margin-inline-start: auto; }
+.cl-playit { display: inline-flex; align-items: center; gap: 7px; min-width: 104px; justify-content: center; white-space: nowrap; }
+.cl-playit svg { vertical-align: -2px; margin-inline-end: 3px; }
+.cl-switch { display: none; align-items: center; gap: 8px; min-width: 0; padding: 3px 10px 3px 3px; }
+.cl-switch strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-switch .cl-face { width: 32px; flex: none; }
+
+/* ---- the class itself ---- */
+.cl-view { position: relative; min-width: 0; height: clamp(300px, calc(100vh - 268px), 720px); border-radius: 3px; overflow: hidden; background: var(--cl-stage); box-shadow: var(--sunken); display: grid; grid-template-columns: minmax(0, 1fr); }
+.cl-view .cl-range, .cl-view .rg-view { position: absolute; inset: 0; width: auto; height: auto; min-height: 0; max-height: none; aspect-ratio: auto; border-radius: 0; }
+.cl-view > .cs-preview { align-content: start; overflow: auto; }
+.cl-view .cs-preview-view { height: auto; min-height: 260px; }
+.cl-view > .cs-error { margin: 14px; align-self: start; padding: 8px 10px; background: var(--panel); }
+.cl .cl-view .rg-view .v3d-home { top: 8px; right: 8px; left: auto; bottom: auto; }
+.cl-wait { place-self: center; }
+.cl-says-what { position: absolute; inset-inline: 0; bottom: 0; padding: 26px 12px 9px; display: grid; gap: 1px; font-size: 14px; line-height: 1.3; color: #fff; text-shadow: 0 0 3px #000, 0 0 2px #000; background: linear-gradient(transparent, rgb(0 0 0 / 0.55)); pointer-events: none; }
+.cl-says-what:empty { display: none; }
+.cl-says-what p { margin: 0; overflow-wrap: anywhere; }
+.cl-moves { position: absolute; top: 10px; inset-inline-start: 10px; right: 92px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cl-moves .btn { box-shadow: var(--raised), 0 1px 6px rgb(0 0 0 / 0.35); }
+.cl-moves .btn[aria-pressed="true"] { background: var(--bg); color: var(--signal); }
+.cl-stage-top { position: absolute; top: 10px; inset-inline-start: 10px; }
+.cl-check { margin: 0; }
+/* the game's own menu: yellow title, white lines, gray small print */
+.cl-menu { position: absolute; top: 10px; inset-inline-start: 10px; width: min(400px, calc(100% - 20px)); padding: 12px 14px; background: rgb(0 0 0 / 0.72); border-radius: 3px; font-size: 14px; line-height: 1.35; color: #fff; pointer-events: none; }
+.cl-menu p, .cl-menu ol { margin: 0; padding: 0; list-style: none; }
+.cl-menu-title { color: #ffd24a; font-weight: 700; }
+.cl-menu ol { display: grid; gap: 3px; padding: 6px 0; }
+.cl-menu li b { color: #ff9b8a; font-weight: 600; }
+.cl-menu li.me { color: #ffd24a; }
+.cl-menu li i, .cl-menu li span { font-style: normal; color: #c4c4c4; }
+.cl-menu li span { display: block; padding-inline-start: 16px; font-size: 12.5px; }
+.cl-menu-cap { font-size: 12.5px; color: #c4c4c4; border-top: 1px solid rgb(255 255 255 / 0.2); padding-top: 6px !important; }
+
+/* ---- its steps ---- */
+.cl-edit.panel { padding: 0; }
+.cl-tabs { display: flex; padding: 0 6px; border-bottom: 1px solid var(--bevel-lo); box-shadow: 0 1px 0 var(--bevel-hi); }
+.cl-tabs button { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 12px 5px 10px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--bone-dim); font: inherit; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.cl-tabs button:hover { color: var(--bone); }
+.cl-tabs button[aria-selected="true"] { color: var(--signal); border-bottom-color: var(--signal); }
+.cl-tabs button:focus-visible { outline: 2px solid var(--signal); outline-offset: -3px; }
+.cl-panel { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 16px; }
+.cl-plain { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.cl-block { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; justify-items: start; }
+.cl-block > * { max-width: 100%; }
+.cl-block > :is(.cl-field, .cl-loadout, .cl-tiles, .cl-find, .cs-problems, .ws-list, div:not(.seg)) { width: 100%; box-sizing: border-box; min-width: 0; }
+.cl h4 { margin: 0; font-size: 15px; font-weight: 600; }
+.cl-note { margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--bone-dim); }
+.cl-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; font-size: 14px; }
+.cl-field > span { font-weight: 600; }
+.cl-field > :is(input, select) { width: 100%; max-width: none; box-sizing: border-box; min-width: 0; }
+.cl-field > .cl-name { font-size: 18px; font-weight: 600; }
+.cl-under { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cl-sub { margin-top: -12px; justify-self: start; }
+.cl-copy { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin: 0; }
+.cl-copy p { margin: 0; flex: 1 1 180px; }
+
+/* a slider, with a mark where a normal player is */
+.cl-slide { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; min-width: 0; }
+.cl-slide-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.cl-slide-head label { font-size: 15px; font-weight: 600; }
+.cl-says { flex: 1; min-width: 0; font-size: 13.5px; color: var(--bone-faint); }
+.cl-num { flex: none; display: inline-flex; align-items: center; gap: 5px; margin-inline-start: auto; font-size: 13.5px; color: var(--bone-dim); }
+.cl .cl-num input { flex: none; width: 68px; min-height: 0; padding: 4px 6px; font-size: 15px; text-align: end; font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
+.cl-num input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.cl-num > span { min-width: 1.2em; }
+.cl-track { position: relative; padding: 5px 0; }
+.cl-track input { display: block; width: 100%; margin: 0; position: relative; }
+.cl-track i { position: absolute; top: 2px; bottom: 2px; width: 2px; margin-inline-start: -1px; background: var(--bone); }
+.cl-legend { display: flex; align-items: center; gap: 8px; margin: -6px 0 0; font-size: 13px; color: var(--bone-faint); }
+.cl-legend i { width: 2px; height: 14px; background: var(--bone); }
+
+/* More */
+.cl-more { border-top: 1px solid var(--bevel-lo); min-width: 0; }
+.cl-more + .cl-more { margin-top: -18px; }
+.cl-more-btn { display: flex; align-items: center; gap: 7px; padding: 10px 0; cursor: pointer; font-weight: 600; font-size: 14.5px; list-style: none; user-select: none; }
+.cl-more-btn::-webkit-details-marker { display: none; }
+.cl-more-btn:hover { color: var(--signal); }
+.cl-more-btn:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; }
+.cl-more-btn > span { min-width: 0; margin-inline-start: auto; padding-inline-start: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; font-size: 13px; color: var(--bone-faint); }
+.cl-chev { width: 12px; height: 12px; flex: none; transition: transform 0.12s; }
+.cl-more[open] > summary .cl-chev, [aria-expanded="true"] > .cl-chev { transform: rotate(90deg); }
+.cl-more-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 4px 0 8px; min-width: 0; }
+
+/* looks */
+.cl-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.cl-tiles.hot { outline: 2px dashed var(--signal); outline-offset: 3px; }
+.cl-tile { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; padding: 4px; border: 0; border-radius: 2px; background: var(--panel-2); box-shadow: var(--raised); color: var(--bone); font: inherit; cursor: pointer; }
+.cl-tile > span:not(.cl-face) { font-size: 12.5px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-tile em { position: absolute; top: 7px; left: 7px; padding: 0 5px; border-radius: 2px; background: rgb(0 0 0 / 0.6); color: #fff; font-style: normal; font-size: 11px; }
+.cl-tile:hover { background: var(--bg); }
+.cl-tile[aria-checked="true"] { background: var(--bg); box-shadow: inset 0 0 0 2px var(--signal); color: var(--signal); }
+.cl-tile:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+
+/* weapons and modes it has, one a line */
+.cl-loadout { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.cl-loadout li { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 4px 4px 4px 12px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; min-width: 0; }
+.cl-loadout li > :first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.cl-on li > span { display: grid; }
+.cl-on small { font-size: 13px; line-height: 1.3; color: var(--bone-faint); }
+.cl-on small.cs-warning { color: var(--warn); }
+.cl-x { flex: none; width: 30px; height: 30px; border: 0; border-radius: 2px; background: none; color: var(--bone-dim); font: inherit; font-size: 19px; line-height: 1; cursor: pointer; }
+.cl-x:hover { color: var(--danger); background: var(--panel-2); }
+.cl-x:focus-visible { outline: 2px solid var(--signal); }
+.cl-add.next { color: var(--signal); }
+.cl-line { margin: 0; line-height: 1.4; overflow-wrap: anywhere; }
+.cl-line:not(.on) { color: var(--warn); font-weight: 600; }
+.cl-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; line-height: 1.35; }
+.cl-checks li { padding-inline-start: 22px; position: relative; }
+.cl-checks li > span { position: absolute; inset-inline-start: 2px; font-weight: 700; }
+.cl-checks .ok > span { color: var(--ok); }
+.cl-checks .no { color: var(--warn); }
+
+/* abilities */
+.cl-icon { width: 24px; height: 24px; flex: none; }
+.cl-slots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.cl-slot { border-radius: 2px; background: var(--panel-2); box-shadow: var(--raised); min-width: 0; }
+.cl-slot-head { display: flex; align-items: center; gap: 4px; padding-inline-end: 10px; }
+.cl-slot-btn { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px 8px 8px 14px; border: 0; background: none; color: var(--bone); font: inherit; text-align: start; cursor: pointer; }
+.cl-slot-btn .cl-icon { width: 28px; height: 28px; color: var(--signal); }
+.cl-slot-btn > span:not(.cs-dot) { flex: 1; min-width: 0; display: grid; }
+.cl-slot-btn strong { font-size: 16px; overflow-wrap: anywhere; }
+.cl-slot-btn small { font-size: 13px; color: var(--bone-faint); }
+.cl-slot-btn:hover strong { color: var(--signal); }
+.cl-slot-btn:focus-visible { outline: 2px solid var(--signal); outline-offset: -2px; }
+.cl-play { display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 0; }
+.cl-play svg { width: 16px; height: 16px; }
+.cl-slot-in { border: 0; margin: 0; padding: 12px 14px 14px; min-width: 0; border-top: 1px solid var(--bevel-lo); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.cl-slot-in .cl-more { margin-top: 2px; }
+.cl-slot-empty { min-height: 58px; border: 1px dashed var(--bone-faint); background: none; box-shadow: none; color: var(--bone-dim); font: inherit; font-weight: 600; cursor: pointer; opacity: 1; }
+.cl-slot-empty:not(.next) { border-color: color-mix(in srgb, var(--bone-faint) 45%, transparent); }
+.cl-slot-empty:hover:not(:disabled) { color: var(--signal); border-color: var(--signal); }
+.cl-slot-empty:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+/* the sheets: something to pick from */
+.cl-gallery-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.cl-gallery-head h2 { margin: 0; }
+.cl-powers, .cl-starts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.cl-power, .cl-start { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; align-content: start; padding: 12px; border: 0; border-radius: 2px; background: var(--panel-2); box-shadow: var(--raised); color: var(--bone); font: inherit; text-align: start; cursor: pointer; }
+.cl-power:hover, .cl-start:hover { background: var(--bg); }
+.cl-power:focus-visible, .cl-start:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; }
+.cl-power .cl-icon, .cl-start .cl-icon { color: var(--signal); margin-bottom: 4px; }
+.cl-power strong, .cl-start strong { font-size: 16px; }
+.cl-power span, .cl-start > span:last-child { font-size: 13.5px; line-height: 1.35; color: var(--bone-dim); }
+.cl-start-icons { display: flex; gap: 8px; }
+.cl-arms { display: grid; gap: 14px; margin-top: 14px; }
+.cl-arms h3 { margin: 0 0 6px; font-size: 14px; color: var(--bone-faint); }
+.cl-arm-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.cl-arms .link { margin-top: 6px; }
+.cl-first { display: grid; gap: 12px; padding: 24px; }
+.cl-first h3 { margin: 0; font-size: 22px; }
+.cl-first > p { margin: 0; max-width: 60ch; line-height: 1.5; }
+.cl-first .cl-starts { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.cl-first .cl-start { padding: 18px 16px; }
+.cl-playsheet .sheet-body, .cl-mode .sheet-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.cl-playsheet h2, .cl-mode h2 { margin: 0; }
+.cl-mode .sheet-body { container-type: inline-size; }
+.cl-mode-foot .cl-end { margin-inline-start: auto; }
+
+/* ---- less room: the cards behind the class's own button ---- */
+@container (max-width: 1020px) {
+  .cl-grid { grid-template-columns: minmax(0, 1fr) minmax(320px, 380px); }
+  .cl-grid:has(.cl-head) > .cl-side { display: none; }
+  .cl-grid:not(:has(.cl-head)) { grid-template-columns: 212px minmax(0, 1fr); }
+  .cl-grid:not(:has(.cl-head)) > .cl-first { grid-column: 2; }
+  .cl-head { grid-column: 1 / -1; }
+  .cl-head h3 { display: none; }
+  .cl-switch { display: inline-flex; }
+  .cl-stage { grid-column: 1; }
+  .cl-edit { grid-column: 2; }
+}
+/* ---- a phone: one above the other ---- */
+@container (max-width: 660px) {
+  .cl-grid, .cl-grid:not(:has(.cl-head)) { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 10px; }
+  .cl-side, .cl-head, .cl-stage, .cl-edit, .cl-grid > .cl-first, .cl-grid:not(:has(.cl-head)) > .cl-first { grid-column: 1; grid-row: auto; }
+  .cl-side, .cl-stage { position: static; max-height: none; }
+  .cl-head { flex-wrap: wrap; }
+  .cl-switch { flex: 1 1 0; }
+  .cl-switch > span[aria-hidden]:not(.cl-face) { margin-inline-start: auto; }
+  .cl-state { order: 3; flex-basis: 100%; max-width: 100%; padding: 0; }
+  .cl-view { height: clamp(200px, 29vh, 300px); }
+  .cl-moves .btn { min-height: 34px; padding: 4px 10px; }
+  .cl-tabs button { font-size: 14px; padding-inline: 3px; }
+  .cl-panel { padding: 14px 12px; }
+}
+@container (max-width: 360px) {
+  .cl-tabs { padding: 0 2px; }
+  .cl-tabs button { font-size: 13px; padding-inline: 2px; }
+}
+
+/* ---- the charts (ClassCharts.tsx) ---- */
 .cl-bars { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
 .cl-bar { stroke: none; }
 .cl-bar-stock { fill: var(--bone-faint); opacity: 0.75; }
 .cl-bar-other { fill: var(--bone-faint); opacity: 0.6; }
 .cl-hit { fill: transparent; }
-.cl-strong { fill: var(--bone); font-weight: 600; }
 .cl-cool { stroke: none; opacity: 0.85; }
 .cl-active { stroke: none; }
 .cl-compare .row { gap: 10px; }
-.cl .ws-show > .seg, .cl .ws-show .segmented { justify-self: start; max-width: 100%; }
-.cl-bars .ws-svg { max-width: 560px; }
 .cl .ws-viz-table td { white-space: nowrap; }
 /* (effective health by weapon: eight columns scroll inside the panel, not past it) */
-.cl-ehp { overflow-x: auto; }
-.cl .ws-svg .ws-label, .cl .ws-svg .ws-axis { font-size: 11px; }
+.cl-ehp, .cl .ws-offers-wrap { overflow-x: auto; }
+.cl .ws-svg .ws-label, .cl .ws-svg .ws-axis { font-size: 12px; }
 .cl .ws-svg .cl-name, .cl .ws-svg .cl-val { fill: var(--bone-dim); }
 .cl .ws-svg .cl-strong { fill: var(--bone); font-weight: 600; }
-
-.cl-presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; padding: 4px 2px 8px; }
-.cl-presets .sk-card { min-height: 0; padding: 8px 10px; }
-.cl-take { margin: 8px 2px; justify-self: start; }
+/* (Weapon Studio's list editor and pickers, in a narrow panel) */
+.cl-panel .ws-entry-kv label { flex-wrap: wrap; }
+.cl-panel :is(.ws-sounds, .ws-sound-add, .cs-model) { max-width: 100%; min-width: 0; }
+.cl-panel .ws-sound-add .search { min-width: 0; width: 100%; }
+.cl-panel .ws-chip { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; min-width: 0; }
