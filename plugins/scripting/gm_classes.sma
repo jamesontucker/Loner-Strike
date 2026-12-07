@@ -37,6 +37,8 @@
 #include <ls_classes>
 
 #pragma semicolon 1
+/* (blasts that set off blasts run inside each other) */
+#pragma dynamic 16384
 
 #define PLUGIN  "Loner-Strike Classes"
 #define VERSION "0.1"
@@ -145,9 +147,15 @@ stock config_path(out[], len, const file[])
 	format(out, len, "%s/gamemodes/%s", out, file);
 }
 
+/* (a file full of mistakes: the first 20 are logged) */
+new g_badSaid;
+
 /* cuts a line at ; # or // (a value never holds them: the same rule as weapons.ini) */
 stock cut_comment(line[])
 {
+	/* (Notepad's UTF-8 mark at the start of a file) */
+	if ((line[0] & 0xFF) == 0xEF && (line[1] & 0xFF) == 0xBB && (line[2] & 0xFF) == 0xBF)
+		line[0] = line[1] = line[2] = ' ';
 	for (new i = 0; line[i]; i++)
 	{
 		if (line[i] == ';' || line[i] == '#' || (line[i] == '/' && line[i + 1] == '/'))
@@ -432,7 +440,9 @@ stock load_classes()
 	new line[512], key[32], value[400], cur = -1;
 	while (!feof(f))
 	{
-		fgets(f, line, charsmax(line));
+		/* (nothing read: the end, or not a file at all) */
+		if (!fgets(f, line, charsmax(line)))
+			break;
 		cut_comment(line);
 		if (!line[0])
 			continue;
@@ -445,7 +455,8 @@ stock load_classes()
 			cur = -1;
 			if (!valid_name(name))
 			{
-				log_amx("[classes] [%s] skipped: names are a-z 0-9 _, 24 letters at most", name);
+				if (g_badSaid++ < 20)
+					log_amx("[classes] [%s] skipped: names are a-z 0-9 _, 24 letters at most", name);
 				continue;
 			}
 			for (new i = 0; i < g_n; i++)
@@ -455,11 +466,13 @@ stock load_classes()
 			{
 				if (g_n >= MAX_C)
 				{
-					log_amx("[classes] [%s] skipped: %d classes at most", name, MAX_C);
+					if (g_badSaid++ < 20)
+						log_amx("[classes] [%s] skipped: %d classes at most", name, MAX_C);
 					continue;
 				}
 				cur = g_n++;
 				defaults(cur, name);
+				formatex(g_lsfxFor, charsmax(g_lsfxFor), "class %s", name);
 			}
 			continue;
 		}
@@ -531,6 +544,7 @@ stock precache_classes()
 	new raise = 0;
 	for (new c = 0; c < g_n; c++)
 	{
+		formatex(g_lsfxFor, charsmax(g_lsfxFor), "class %s (%s)", g_cDisp[c], g_cName[c]);
 		for (new k = 0; k < 3; k++)
 		{
 			if (!g_cModel[c][k][0])
@@ -543,17 +557,21 @@ stock precache_classes()
 				g_cModel[c][k][0] = 0;
 				continue;
 			}
-			precache_model(p);
+			if (!lsfx_model(p))
+			{
+				g_cModel[c][k][0] = 0;
+				continue;
+			}
 			/* (a model's separate textures) */
 			formatex(p, charsmax(p), "models/player/%s/%sT.mdl", g_cModel[c][k], g_cModel[c][k]);
 			if (file_exists(p, true))
-				precache_model(p);
+				lsfx_model(p);
 		}
 		for (new s = 0; s < LSC_SLOTS; s++)
-			if (g_abSnd[ABI(c, s)][0])
-				precache_sound(g_abSnd[ABI(c, s)]);
-		if (g_cSndPick[c][0])
-			precache_sound(g_cSndPick[c]);
+			if (g_abSnd[ABI(c, s)][0] && !lsfx_sound(g_abSnd[ABI(c, s)]))
+				g_abSnd[ABI(c, s)][0] = 0;
+		if (g_cSndPick[c][0] && !lsfx_sound(g_cSndPick[c]))
+			g_cSndPick[c][0] = 0;
 		raise = max(raise, floatround(260.0 * g_cSpeed[c] * 1.4));
 	}
 	/* (the server's cap on run speed: raised when a class runs faster; never lowered) */
@@ -591,7 +609,9 @@ stock load_offer()
 	new line[256];
 	while (!feof(f))
 	{
-		fgets(f, line, charsmax(line));
+		/* (nothing read: the end, or not a file at all) */
+		if (!fgets(f, line, charsmax(line)))
+			break;
 		cut_comment(line);
 		if (!line[0])
 			continue;
@@ -617,7 +637,8 @@ stock load_offer()
 		new c = find_class(name);
 		if (c < 0)
 		{
-			log_amx("[classes] %s lists %s, which isn't in classes.ini", file, name);
+			if (g_badSaid++ < 20)
+				log_amx("[classes] %s lists %s, which isn't in classes.ini", file, name);
 			continue;
 		}
 		if (g_offer[c])
@@ -664,15 +685,19 @@ public plugin_init()
 	lsab_init();
 	g_hudSync = CreateHudSyncObj();
 
-	RegisterHamPlayer(Ham_Spawn, "ham_spawn_post", 1);
-	RegisterHamPlayer(Ham_Killed, "ham_killed_post", 1);
-	RegisterHamPlayer(Ham_TakeDamage, "ham_takedamage");
-	RegisterHamPlayer(Ham_TakeDamage, "ham_takedamage_post", 1);
-	RegisterHamPlayer(Ham_CS_Player_ResetMaxSpeed, "ham_resetspeed_post", 1);
-	RegisterHam(Ham_Touch, "weaponbox", "ham_touch_box");
-	RegisterHam(Ham_Touch, "armoury_entity", "ham_touch_box");
-	register_forward(FM_CmdStart, "fm_cmdstart");
-	register_forward(FM_PlayerPostThink, "fm_postthink_post", 1);
+	/* (no classes: nothing to hook) */
+	if (g_n)
+	{
+		RegisterHamPlayer(Ham_Spawn, "ham_spawn_post", 1);
+		RegisterHamPlayer(Ham_Killed, "ham_killed_post", 1);
+		RegisterHamPlayer(Ham_TakeDamage, "ham_takedamage");
+		RegisterHamPlayer(Ham_TakeDamage, "ham_takedamage_post", 1);
+		RegisterHamPlayer(Ham_CS_Player_ResetMaxSpeed, "ham_resetspeed_post", 1);
+		RegisterHam(Ham_Touch, "weaponbox", "ham_touch_box");
+		RegisterHam(Ham_Touch, "armoury_entity", "ham_touch_box");
+		register_forward(FM_CmdStart, "fm_cmdstart");
+		register_forward(FM_PlayerPostThink, "fm_postthink_post", 1);
+	}
 	register_event("HLTV", "ev_new_round", "a", "1=0", "2=0");
 	register_logevent("ev_round_start", 2, "1=Round_Start");
 
@@ -902,7 +927,15 @@ stock give_one(id, const w[])
 			return ent > 0;
 		}
 		if (equal(w, "item_", 5))
-			return give_item(id, w) > 0;
+		{
+			/* (an item the game doesn't have is a run time error, not a refusal) */
+			static const ITEMS[][] = { "item_kevlar", "item_assaultsuit", "item_thighpack", "item_healthkit", "item_battery" };
+			for (new i = 0; i < sizeof ITEMS; i++)
+				if (equal(w, ITEMS[i]))
+					return give_item(id, w) > 0;
+			log_amx("[classes] no item %s to give", w);
+			return 0;
+		}
 		copy(custom, charsmax(custom), w);
 	}
 	if (callfunc_begin("api_give", "gm_customweapons.amxx") != 1)
@@ -1078,7 +1111,7 @@ public ham_takedamage(victim, inflictor, attacker, Float:damage, bits)
 	if (pev_valid(inflictor))
 	{
 		new Float:from[3];
-		pev(1 <= attacker <= MaxClients ? attacker : inflictor, pev_origin, from);
+		pev(is_user_connected(attacker) ? attacker : inflictor, pev_origin, from);
 		d = lsab_shielded(victim, d, from);
 	}
 	if (d != damage)
@@ -2024,6 +2057,10 @@ stock show_hud(id, Float:now)
 
 public server_frame()
 {
+	if (!g_n)
+		return;
+	/* (a run time error inside a trigger leaves it high) */
+	g_trDepth = 0;
 	lsab_think();
 	new Float:now = get_gametime();
 	for (new id = 1; id <= MaxClients; id++)
