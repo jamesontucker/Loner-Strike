@@ -49,6 +49,8 @@
 #define TASK_APPLY  7752100
 #define LSW_IMPULSE 47400
 #define XO_WEAPON   4
+#define XO_PLAYER   5
+#define m_LastHitGroup 75
 #define m_iId       43
 #define m_rgpPlayerItems_Box 34
 
@@ -1362,10 +1364,18 @@ stock area_damage(id, const Float:at[3], Float:r, Float:most)
 	{
 		if (!pev_valid(e) || pev(e, pev_takedamage) == DAMAGE_NO || e == id)
 			continue;
+		if (1 <= e <= MaxClients && !is_user_alive(e))
+			continue;
+		/* (teammates: the game's own friendly fire rule, in its TakeDamage) */
 		new Float:o[3];
 		pev(e, pev_origin, o);
 		new Float:d = most * (1.0 - floatmin(get_distance_f(o, at) / r, 1.0));
-		if (d >= 1.0 && lsab_deal(e, id, d, DMG_BLAST, 2))
+		if (d < 1.0)
+			continue;
+		/* (a blast is no headshot, whatever hit them last) */
+		if (1 <= e <= MaxClients)
+			set_pdata_int(e, m_LastHitGroup, HIT_GENERIC, XO_PLAYER);
+		if (lsab_deal(e, id, d, DMG_BLAST, 2))
 			n++;
 	}
 	return n;
@@ -1488,7 +1498,13 @@ stock run_ab(const ab[LsAb], owner, target, const Float:pos[3], Float:dmg)
 		}
 		case LSAB_EXPLODE:
 		{
-			lsfx_burst_one(LSFX_EXPLOSION, pos, 255, 160, 60, clamp(floatround(ab[LSAB_A] / 10.0), 5, 40), 10);
+			/* the game's explosion, sized to the blast (150 units: a weapon's, 20) */
+			new fx[LsFx], Float:up[3] = { 0.0, 0.0, 1.0 };
+			lsfx_defaults(fx, LSFX_EXPLOSION);
+			fx[LSFX_SIZE] = clamp(floatround(ab[LSAB_A] / 7.5), 8, 60);
+			lsfx_play(fx, pos, pos, 0, owner, 0, up);
+			if (debug_on())
+				log_amx("[classes] explode by %d at %.0f %.0f %.0f radius %.0f damage %.0f", owner, pos[0], pos[1], pos[2], ab[LSAB_A], ab[LSAB_B]);
 			return area_damage(owner, pos, ab[LSAB_A], ab[LSAB_B]) + 1;
 		}
 		case LSAB_DASH:
@@ -1549,6 +1565,10 @@ stock fire_trigger(id, t, other, Float:dmg)
 	if (g_trDepth > 2)
 		return 0;
 	g_trDepth++;
+	/* (a trigger's damage is no ability slot's: not of this player's, not of whoever set it off) */
+	new slot = g_curSlot;
+	g_curSlot = -1;
+	lsfx_shot(id);
 	new Float:o[3], Float:up[3] = { 0.0, 0.0, 1.0 };
 	pev(id, pev_origin, o);
 	new ran = g_trN[i] ? run_list(g_tr[i], g_trN[i], id, other, o, dmg) : 0;
@@ -1557,6 +1577,7 @@ stock fire_trigger(id, t, other, Float:dmg)
 		lsfx_shot(id);
 		lsfx_play_all(g_trFx[i], g_trFxN[i], o, o, id, id, other, up);
 	}
+	g_curSlot = slot;
 	g_trDepth--;
 	if (debug_on())
 		log_amx("[classes] trigger %s of %d (%s): %d behaviors ran", LSC_TR_WORDS[t], id, g_cName[c], ran);
@@ -1608,6 +1629,8 @@ stock run_ability(id, s, bool:passive = false, bool:quiet = false)
 	aim_end(id, pos, hit);
 	new target = (1 <= hit <= MaxClients && is_user_alive(hit)) ? hit : 0;
 	g_curSlot = s;
+	/* (what its behaviors draw starts a new effect count) */
+	lsfx_shot(id);
 	new ran = run_list(g_ab[i], g_abN[i], id, target, pos, 0.0);
 	g_curSlot = -1;
 	if (!ran)

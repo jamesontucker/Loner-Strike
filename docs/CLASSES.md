@@ -107,6 +107,12 @@ New shared behaviors (added to the end of `ls_abilities.inc`, so weapons and ite
 | `aura` | `hps= radius= time= who=team\|enemy` | heals (or with `hps<0` hurts) everyone near each half second |
 | `scream` | `radius= time= factor=` | stuns enemies near: slowed to `factor` (0 = frozen) and their screen shaken, through no walls |
 
+`slow time= factor=`: `time` seconds at `factor` times the speed. A class's `explode radius=
+damage=` goes off where the ability is aimed (a trigger's: at the class itself), drawn as the
+game's explosion: full damage in the middle falling to none at the radius, never to its owner, to
+teammates only with friendly fire on, kills to its owner. Blasts set off by blasts (`on_death =
+explode`, `on_kill = explode`) stop three triggers deep.
+
 ### 2.1 Per mode: <mode>.classes.ini
 
 ```ini
