@@ -339,6 +339,13 @@ telefrag option), knockback and self-boost, grapple / pull, freeze / slow, burn 
 over time, lifesteal, mine (sticky / proximity), remote detonate, homing, gravity change, shield /
 deflect, spawn a creature (Creature Studio type), zoom level, charge-up shot, alt-fire mode
 switch, steal ammo, mark / reveal target, play an effect.
+
+**What players see.** One look at a time, the first of: frozen (blue glow), burning (orange), poisoned
+(green), marked (its color), invisible, slowed (pale blue, thinner than frozen's). When one ends the next
+shows. It's worked out from gm_customweapons and gm_classes together (`lsab_glow` in `ls_abilities.inc`:
+each says what it wants, one draws). Something else's look (a mode's glow) comes back afterwards, and being
+slowed never covers one. "Slowed" is `slow`, `scream` with a factor, and `speed` with a factor under 1.
+
 weapons.ini: `on_<trigger> = <behavior> key=value ... | <behavior> ...` (up to 4 per trigger; `|` between entries because weapons.ini takes `;` and `#` as comments).
 
 ### 7.5 Weapon logic in Game Mode Studio's graph
@@ -542,7 +549,8 @@ the earlier rounds' items below.
 12. As a human: "buy me a <weapon>" from across the spawn: a bot buys it, walks over after freeze
     time and drops it at your feet; from somewhere it can't path to: it drops it where it stands
     and says so.
-13. Mode balance with Deathmatch picked: picking a weapon moves it to Classic, Deathmatch grayed out.
+13. A slowed player's pale blue glow: docs/CLASSES.md's in-game list, 12.
+14. Mode balance with Deathmatch picked: picking a weapon moves it to Classic, Deathmatch grayed out.
 
 **The 3D test range** (both studios' main preview, `app/ui/src/views/tools/range/`): `sim.ts` is the
 plugins' rules step by step (gm_customweapons' fire, bullet, chain, proj_think, run_behavior;

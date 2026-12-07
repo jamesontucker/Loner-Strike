@@ -123,6 +123,12 @@ game's explosion: full damage in the middle falling to none at the radius, never
 teammates only with friendly fire on, kills to its owner. Blasts set off by blasts (`on_death =
 explode`, `on_kill = explode`) stop three triggers deep.
 
+**What players see.** One look at a time, the first of: frozen (blue glow), burning (orange), poisoned
+(green), marked (its color), invisible, slowed (pale blue, thinner than frozen's). When one ends the next
+shows. It's worked out from gm_customweapons and gm_classes together (`lsab_glow` in `ls_abilities.inc`:
+each says what it wants, one draws). Something else's look (a mode's glow) comes back afterwards, and being
+slowed never covers one. "Slowed" is `slow`, `scream` with a factor, and `speed` with a factor under 1.
+
 ### 2.1 Per mode: <mode>.classes.ini
 
 ```ini
@@ -364,6 +370,13 @@ a tank and 520 from a scout went for a scout (`-> tariq_hs`, then `-> Luigi W.`)
 11. Jailbreak with `jailbreak.classes.ini` (a guard and a prisoner class): each side's menu, the
    guard class's weapons after the M4/deagle, a prisoner class weapon not making you a rebel, and a
    last request with the class's abilities and speed off until it ends.
+12. The slowed glow. Slow an enemy (a class's `slow`, a `scream` with factor 0.3, a weapon's `slow`; a
+   bot too): pale blue for as long as they run slowly, gone with it. Then: frozen while slowed (freeze's
+   blue, then pale again if the slow outlasts it), burning while slowed by the other plugin (a weapon's
+   burn on a class's slow: orange, then pale), killed while slowed (the body and the next spawn are plain),
+   a new round, a class change and leaving while slowed, and a slowed player who's invisible (stays
+   invisible) or wears a mode's glow (a jail rebel's red, Deathmatch's spawn protection: kept; frozen,
+   it's blue, then red again). No glow left on anyone at the end; the log quiet.
 
 **Abilities past three (in game; bench list).** An older plugin reading a newer file skips
 `ability4` on and `menu_key`, and an unknown `menu` key word keeps the slot's own key. Set `lsc_debug

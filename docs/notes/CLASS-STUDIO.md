@@ -44,9 +44,9 @@ on screen; and it folds well (three columns, two with the cards behind a button,
   of an installed class (the app makes the copy).
 - **What the picture adds is said to be the studio's**: the View menu lists it under "Shown here, not in
   the game", words over heads have a dashed edge, and an ability the game draws nothing for says so. The
-  game itself draws: the glow on someone frozen (blue), burning (orange), poisoned (green) or marked, going
+  game itself draws: the glow on someone frozen (blue), burning (orange), poisoned (green), marked or slowed (pale blue), going
   see-through, a grapple's rope, a blast, a scream's shaking screen (its victims'), and an ability's own
-  effects. Nothing for slow, speed, heal, aura, shield, power, armor, ammo or gravity.
+  effects. Nothing for speed, heal, aura, shield, power, armor, ammo or gravity.
 - **Where it's used** replaces the Modes page for one class. A mode's whole list and how it hands
   classes out is a sheet (`ModeSheet`), from the mode's Settings or More.
 - **A new class needs no dialog**: it's there at once with its name selected. Until it's first saved, its
@@ -79,6 +79,6 @@ Three rounds, a new tester each time with no explanation, then the owner.
 | New class hidden in a menu at 1280 px | The cards stay down to 940 px of room; "+ New" beside the class's button below that |
 | Two Ninjas after copying an installed one | The copy is "My Ninja", its name selected |
 | An added custom gun wasn't in its hands | The last gun given is |
-| Chill did nothing to see (the owner): the enemy was at the picture's edge, only its speed changed, and a Counter-Strike model's walk holds its arms straight out | Both in the picture; it runs, then slows, with "Slowed to 40%" over its head (the game has no glow for it) |
+| Chill did nothing to see (the owner): the enemy was at the picture's edge, only its speed changed, and a Counter-Strike model's walk holds its arms straight out | Both in the picture; it runs, then slows, with "Slowed to 40%" over its head and the game's own pale glow |
 | A dash too fast to follow with the camera moving (the owner) | A still camera with the whole way in it, marked with a dotted line; a view to choose; slow motion |
 | Build your own was named after its first power (the owner) | "My ability", name first and selected |

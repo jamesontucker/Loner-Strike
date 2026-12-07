@@ -31,6 +31,8 @@ const ZOOM = [FOV, 55, 20];
 /** a class's camera from what it follows, and how long that is */
 const CLASS_ARM = new THREE.Vector3(0.82, 0.22, 0.62);
 const ARM = CLASS_ARM.length();
+/** a slowed player's glow (ls_abilities.inc LSAB_SLOW_RGB) */
+const SLOW_RGB: [number, number, number] = [120, 170, 220];
 /** numbers over the picture at once, at most */
 const NUMS = 24;
 /** where a class is looked at from, by what's being shown (the way from it to the camera) */
@@ -826,8 +828,11 @@ export class RangeStage {
       if (stance === "moving" && !this.calm) this.strideT += real * (s.walk / 250);
       const m = held?.seq != null ? { ...held, seq: held.seq } : this.actorSeq(a, k);
       p.fig.pose(m.seq, m.t, m.loop);
-      p.fig.glow(a.shell && a.shell.until > t ? a.shell.rgb : null);
-      p.fig.fade(a.alpha);
+      // (one look at a time, as the game has it: a glow, else see-through, else slowed's pale glow)
+      const shell = a.shell && a.shell.until > t ? a.shell.rgb : null;
+      const chill = !shell && a.alpha >= 1 && a.chill && t >= a.chill.from && a.chill.until > t;
+      p.fig.glow(this.on("glows") ? (shell ?? (chill ? SLOW_RGB : null)) : null);
+      p.fig.fade(shell ? 1 : a.alpha);
       p.gun?.pose(0, 0, true, (n) => p.fig.bone(n));
       const at = this.project(add(a.pos, [0, 0, s.low(a) ? 58 : 84]));
       const show = this.on("bars") && o.visible && at.ok && (a.role !== "stock" || a.hp < a.max) && (a.role !== "me" || (a.hp < a.max && (s.busy || !s.setup.cls)) || !!s.item);

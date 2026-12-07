@@ -8,7 +8,7 @@ import { num } from "../weapons/projPath";
 import { more } from "../weapons/weaponsApi";
 
 export type Place = "weapon" | "class";
-export const LAYERS = ["caption", "numbers", "bars", "hits", "path", "circles", "spread", "wait", "ammo", "inset", "stock", "grid", "labels"] as const;
+export const LAYERS = ["caption", "numbers", "bars", "hits", "path", "circles", "spread", "wait", "ammo", "inset", "stock", "grid", "labels", "glows"] as const;
 /** the measurements: a group of their own, off until asked for */
 export const MEASURES = ["readout", "reach", "cones", "flight", "areas", "bodies", "forces"] as const;
 export type Layer = (typeof LAYERS)[number] | (typeof MEASURES)[number];
@@ -74,6 +74,12 @@ export const useLayers = () =>
 
 /** The layers that have something to show for this weapon, item or class. */
 export function layersFor(s: Setup): { layers: Layer[]; measures: Layer[] } {
+  const lists = s.cls ? [...s.cls.abilities.map((a) => a.behaviors), ...Object.values(s.cls.triggers)] : Object.entries(s.w?.more ?? {}).filter(([k]) => k.startsWith("on_")).map(([, v]) => v);
+  const glows = ["freeze", "fire"].includes(s.w?.effect ?? "") || lists.some((l) => parseBehaviors(l).some((b) => ["freeze", "slow", "burn", "poison", "mark", "scream"].includes(b.kind) || (b.kind === "speed" && b.b < 0.99)));
+  const o = over(s);
+  return glows ? { ...o, layers: [...o.layers, "glows"] } : o;
+}
+function over(s: Setup): { layers: Layer[]; measures: Layer[] } {
   const w = s.w;
   if (s.cls) {
     const all = [...s.cls.abilities.map((a) => a.behaviors), ...Object.values(s.cls.triggers)].flatMap((b) => parseBehaviors(b));

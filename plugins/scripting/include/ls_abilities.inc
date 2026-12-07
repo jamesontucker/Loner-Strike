@@ -5,7 +5,8 @@
  * normal) and to whom (docs/WEAPONS.md §7.4). gm_customweapons and gm_classes (Class Studio,
  * docs/CLASSES.md: dash, jetpack, double_jump, wall_climb, aura, scream) include the same file.
  * Each host keeps its own copy of the state below: an effect a plugin's behavior starts is
- * ended, and its speed applied, by that plugin's own lsab_think and max-speed hook.
+ * ended, and its speed applied, by that plugin's own lsab_think and max-speed hook. What a player
+ * looks like meanwhile (glows, invisibility) is worked out from all of them together (lsab_glow).
  *
  * Written behavior lists (weapons.ini on_<trigger> keys):
  *
@@ -113,12 +114,169 @@ stock Float:g_lsabMarkEnd[33];
 stock Float:g_lsabHookEnd[33], Float:g_lsabHookAt[33][3], Float:g_lsabHookSpeed[33], Float:g_lsabHookDraw[33];
 stock Float:g_lsabJetEnd[33], Float:g_lsabJetForce[33];
 stock Float:g_lsabMax[33];
-stock Float:g_lsabFastEnd[33], Float:g_lsabFastBy[33], Float:g_lsabInvisEnd[33], Float:g_lsabPowerEnd[33], Float:g_lsabPowerBy[33];
+stock Float:g_lsabFastEnd[33], Float:g_lsabFastBy[33], Float:g_lsabInvisEnd[33], g_lsabInvisBy[33], Float:g_lsabPowerEnd[33], Float:g_lsabPowerBy[33];
 /* double jump, wall climb, aura: an end of LSAB_TILL_RESET lasts till lsab_reset (death, spawn) */
 #define LSAB_TILL_RESET 100000000.0
 stock Float:g_lsabDjEnd[33], g_lsabDjMax[33], g_lsabDjLeft[33], Float:g_lsabDjUp[33], g_lsabLastBtn[33];
 stock Float:g_lsabWallEnd[33], Float:g_lsabWallSpeed[33];
 stock Float:g_lsabAuraEnd[33], Float:g_lsabAuraHps[33], Float:g_lsabAuraR[33], g_lsabAuraEnemy[33];
+/* ---- what a player looks like while something's done to them ----
+   One look at a time, the first of: frozen, burning, poisoned, marked, invisible, slowed. When it ends
+   the next one shows. Every plugin with this file says what it wants (lsab_fw_want) and one of them
+   draws it, so two plugins' effects on one player don't undo each other. The look something else gave
+   the player (a mode's own glow) comes back afterwards; being slowed never covers one. */
+#define LSAB_LOOK_SLOW   1
+#define LSAB_LOOK_INVIS  2
+#define LSAB_LOOK_MARK   3
+#define LSAB_LOOK_POISON 4
+#define LSAB_LOOK_BURN   5
+#define LSAB_LOOK_FREEZE 6
+/* frozen's blue, paler and thinner */
+#define LSAB_SLOW_RGB    0x78AADC
+/* a look is its number << 24 | its color (invisible: its alpha) */
+stock g_lsabMarkRgb[33], g_lsabFwWant = -1, g_lsabFwWho = -1, g_lsabFwGlow = -1, Float:g_lsabThought = -10.0, Float:g_lsabGlowNext;
+/* (the one that draws:) what it drew, what was there before, what something else has drawn over */
+stock g_lsabDrawn[33], g_lsabOver[33], g_lsabWasFx[33], g_lsabWasMode[33], g_lsabWasRgb[33], g_lsabWasAmt[33];
+
+/* what this plugin's effects make of a player now (0 nothing) */
+public lsab_fw_want(id)
+{
+	new Float:now = get_gametime();
+	if (g_lsabFreeze[id] > now)
+		return LSAB_LOOK_FREEZE << 24 | 0x0078FF;
+	if (g_lsabDotEnd[id][0] > now)
+		return LSAB_LOOK_BURN << 24 | 0xFF5A00;
+	if (g_lsabDotEnd[id][1] > now)
+		return LSAB_LOOK_POISON << 24 | 0x3CDC28;
+	if (g_lsabMarkEnd[id] > now)
+		return LSAB_LOOK_MARK << 24 | (g_lsabMarkRgb[id] & 0xFFFFFF);
+	if (g_lsabInvisEnd[id] > now)
+		return LSAB_LOOK_INVIS << 24 | g_lsabInvisBy[id];
+	/* (speed below 1 slows too) */
+	if ((g_lsabSlow[id] > now && g_lsabSlowBy[id] < 0.99) || (g_lsabFastEnd[id] > now && g_lsabFastBy[id] < 0.99))
+		return LSAB_LOOK_SLOW << 24 | LSAB_SLOW_RGB;
+	return 0;
+}
+
+/* who draws: the last of the plugins whose lsab_think runs (highest number wins) */
+public lsab_fw_who()
+	return get_gametime() - g_lsabThought < 1.0 ? get_plugin(-1) + 1 : 0;
+
+public lsab_fw_glow(id, force)
+{
+	if (lsab_draws())
+		lsab_glow(id, force != 0);
+}
+
+stock bool:lsab_draws()
+{
+	new who;
+	return ExecuteForward(g_lsabFwWho, who) && who == get_plugin(-1) + 1;
+}
+
+/* something started (force: it shows even over a mode's own look) or ended: at once, not at the next look */
+stock lsab_relook(id, bool:force = false)
+{
+	new ret;
+	if (g_lsabFwGlow >= 0)
+		ExecuteForward(g_lsabFwGlow, ret, id, force);
+}
+
+/* a look's renderfx, rendermode and renderamt */
+/* ...and its color back */
+stock lsab_look(look, &fx, &mode, &amt)
+{
+	fx = kRenderFxGlowShell;
+	mode = kRenderNormal;
+	switch (look >>> 24)
+	{
+		case LSAB_LOOK_FREEZE: amt = 12;
+		case LSAB_LOOK_MARK: amt = 25;
+		case LSAB_LOOK_SLOW: amt = 4;
+		case LSAB_LOOK_INVIS:
+		{
+			fx = kRenderFxNone;
+			mode = kRenderTransAlpha;
+			amt = look & 255;
+		}
+		default: amt = 10;
+	}
+	return (look >>> 24) == LSAB_LOOK_INVIS ? 0 : look & 0xFFFFFF;
+}
+
+stock lsab_glow(id, bool:force = false)
+{
+	if (!is_user_connected(id))
+	{
+		g_lsabDrawn[id] = 0;
+		g_lsabOver[id] = 0;
+		return;
+	}
+	new top, bool:alive = is_user_alive(id) != 0;
+	if (alive)
+		ExecuteForward(g_lsabFwWant, top, id);
+	new Float:c[3], Float:a, fx, mode, rgb, amt;
+	pev(id, pev_rendercolor, c);
+	pev(id, pev_renderamt, a);
+	fx = pev(id, pev_renderfx);
+	mode = pev(id, pev_rendermode);
+	rgb = clamp(floatround(c[0]), 0, 255) << 16 | clamp(floatround(c[1]), 0, 255) << 8 | clamp(floatround(c[2]), 0, 255);
+	amt = floatround(a);
+	/* still what was drawn? */
+	new bool:ours = false, f, m, n;
+	if (g_lsabDrawn[id])
+	{
+		new l = lsab_look(g_lsabDrawn[id], f, m, n);
+		ours = fx == f && mode == m && amt == n && rgb == l;
+	}
+	/* (drawn by the other plugin with this file, which has stopped since: nobody else would take it off) */
+	if (!ours && fx == kRenderFxGlowShell && mode == kRenderNormal && ((rgb == 0x0078FF && amt == 12) || (rgb == 0xFF5A00 && amt == 10) || (rgb == 0x3CDC28 && amt == 10) || (rgb == LSAB_SLOW_RGB && amt == 4)))
+	{
+		ours = true;
+		g_lsabDrawn[id] = -1;
+		g_lsabWasFx[id] = kRenderFxNone;
+		g_lsabWasMode[id] = kRenderNormal;
+	}
+	if (!top && !ours && !g_lsabDrawn[id])
+	{
+		g_lsabOver[id] = 0;
+		return;
+	}
+	if (!ours)
+	{
+		/* nothing drawn yet, or something else changed it since: that's what's theirs */
+		if (fx == kRenderFxNone && mode == kRenderNormal)
+			g_lsabOver[id] = 0;
+		else if (g_lsabDrawn[id])
+			g_lsabOver[id] = g_lsabDrawn[id];
+		g_lsabDrawn[id] = 0;
+		g_lsabWasFx[id] = fx;
+		g_lsabWasMode[id] = mode;
+		g_lsabWasRgb[id] = rgb;
+		g_lsabWasAmt[id] = amt;
+	}
+	else if (top == g_lsabDrawn[id])
+		return;
+	/* (theirs: slowed leaves it alone, and so does one they've drawn over, till it starts again) */
+	new bool:theirs = g_lsabWasFx[id] != kRenderFxNone || g_lsabWasMode[id] != kRenderNormal;
+	if (theirs && top && ((top >>> 24) == LSAB_LOOK_SLOW || (!force && top == g_lsabOver[id])))
+		top = 0;
+	else if (top)
+	{
+		rgb = lsab_look(top, f, m, n);
+		set_user_rendering(id, f, rgb >> 16 & 255, rgb >> 8 & 255, rgb & 255, m, n);
+		g_lsabDrawn[id] = top;
+		g_lsabOver[id] = 0;
+		return;
+	}
+	/* over: what was there before (a body's plain) */
+	if (ours && alive && theirs)
+		set_user_rendering(id, g_lsabWasFx[id], g_lsabWasRgb[id] >> 16 & 255, g_lsabWasRgb[id] >> 8 & 255, g_lsabWasRgb[id] & 255, g_lsabWasMode[id], g_lsabWasAmt[id]);
+	else if (ours)
+		set_user_rendering(id);
+	g_lsabDrawn[id] = 0;
+}
+
 /* stacking a timed effect: 0 the time starts over, 1 adds up, 2 a running one isn't touched */
 stock Float:lsab_until(Float:end, Float:time, stack)
 {
@@ -139,6 +297,7 @@ stock lsab_speedup(id, Float:factor, Float:time, stack = 0)
 		return 0;
 	g_lsabFastEnd[id] = lsab_until(g_lsabFastEnd[id], time, stack);
 	g_lsabFastBy[id] = floatclamp(factor, 0.1, 3.0);
+	lsab_relook(id);
 	ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
 	return 1;
 }
@@ -148,7 +307,8 @@ stock lsab_invisible(id, Float:time, alpha, stack = 0)
 	if (!is_user_alive(id))
 		return 0;
 	g_lsabInvisEnd[id] = lsab_until(g_lsabInvisEnd[id], time, stack);
-	set_user_rendering(id, kRenderFxNone, 0, 0, 0, kRenderTransAlpha, clamp(alpha, 0, 255));
+	g_lsabInvisBy[id] = clamp(alpha, 0, 255);
+	lsab_relook(id, true);
 	return 1;
 }
 
@@ -197,6 +357,10 @@ stock g_lsabBeamSpr;
 stock lsab_init()
 {
 	g_lsabBeamSpr = engfunc(EngFunc_ModelIndex, "sprites/laserbeam.spr");
+	/* (ET_CONTINUE: the highest answer) */
+	g_lsabFwWant = CreateMultiForward("lsab_fw_want", ET_CONTINUE, FP_CELL);
+	g_lsabFwWho = CreateMultiForward("lsab_fw_who", ET_CONTINUE);
+	g_lsabFwGlow = CreateMultiForward("lsab_fw_glow", ET_IGNORE, FP_CELL, FP_CELL);
 }
 
 stock lsab_kind(const word[])
@@ -504,10 +668,8 @@ stock lsab_dot(id, by, kind, Float:rate, Float:time)
 	g_lsabDotEnd[id][kind] = get_gametime() + floatclamp(time, 0.1, 60.0);
 	g_lsabDotRate[id][kind] = floatclamp(rate, 0.0, 500.0);
 	g_lsabDotBy[id][kind] = by;
-	if (kind == 0)
-		set_user_rendering(id, kRenderFxGlowShell, 255, 90, 0, kRenderNormal, 10);
-	else if (kind == 1)
-		set_user_rendering(id, kRenderFxGlowShell, 60, 220, 40, kRenderNormal, 10);
+	if (kind < 2)
+		lsab_relook(id, true);
 	return 1;
 }
 
@@ -529,7 +691,7 @@ stock lsab_freeze(id, Float:time)
 	if (!is_user_alive(id))
 		return 0;
 	g_lsabFreeze[id] = get_gametime() + floatclamp(time, 0.1, 30.0);
-	set_user_rendering(id, kRenderFxGlowShell, 0, 120, 255, kRenderNormal, 12);
+	lsab_relook(id, true);
 	ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
 	return 1;
 }
@@ -540,6 +702,7 @@ stock lsab_slow(id, Float:time, Float:factor)
 		return 0;
 	g_lsabSlow[id] = get_gametime() + floatclamp(time, 0.1, 30.0);
 	g_lsabSlowBy[id] = floatclamp(factor, 0.05, 1.0);
+	lsab_relook(id);
 	ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
 	return 1;
 }
@@ -570,7 +733,8 @@ stock lsab_mark(id, Float:time, color)
 	if (!is_user_alive(id))
 		return 0;
 	g_lsabMarkEnd[id] = get_gametime() + floatclamp(time, 0.1, 60.0);
-	set_user_rendering(id, kRenderFxGlowShell, (color >> 16) & 255, (color >> 8) & 255, color & 255, kRenderNormal, 25);
+	g_lsabMarkRgb[id] = color;
+	lsab_relook(id, true);
 	return 1;
 }
 
@@ -866,7 +1030,6 @@ stock lsab_reset(id)
 {
 	if (!(1 <= id <= 32))
 		return;
-	new bool:glow = g_lsabFreeze[id] > 0.0 || g_lsabMarkEnd[id] > 0.0 || g_lsabDotEnd[id][0] > 0.0 || g_lsabDotEnd[id][1] > 0.0;
 	g_lsabFreeze[id] = 0.0;
 	g_lsabSlow[id] = 0.0;
 	for (new k = 0; k < 3; k++)
@@ -880,14 +1043,11 @@ stock lsab_reset(id)
 	g_lsabJetEnd[id] = 0.0;
 	g_lsabFastEnd[id] = 0.0;
 	g_lsabPowerEnd[id] = 0.0;
-	if (g_lsabInvisEnd[id] > 0.0)
-		glow = true;
 	g_lsabInvisEnd[id] = 0.0;
 	g_lsabDjEnd[id] = 0.0;
 	g_lsabWallEnd[id] = 0.0;
 	g_lsabAuraEnd[id] = 0.0;
-	if (glow && is_user_connected(id))
-		set_user_rendering(id);
+	lsab_relook(id);
 }
 
 /* every frame: damage and healing over time, ends, the grapple's reel */
@@ -897,15 +1057,14 @@ stock lsab_think()
 	new bool:tick = now >= g_lsabDotNext[0];
 	if (tick)
 		g_lsabDotNext[0] = now + 0.5;
+	g_lsabThought = now;
 	for (new id = 1; id <= MaxClients; id++)
 	{
 		if (!is_user_alive(id))
 			continue;
-		new bool:unglow = false;
 		if (g_lsabFreeze[id] > 0.0 && g_lsabFreeze[id] <= now)
 		{
 			g_lsabFreeze[id] = 0.0;
-			unglow = true;
 			ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
 		}
 		if (g_lsabSlow[id] > 0.0 && g_lsabSlow[id] <= now)
@@ -926,15 +1085,9 @@ stock lsab_think()
 		if (g_lsabPowerEnd[id] > 0.0 && g_lsabPowerEnd[id] <= now)
 			g_lsabPowerEnd[id] = 0.0;
 		if (g_lsabInvisEnd[id] > 0.0 && g_lsabInvisEnd[id] <= now)
-		{
 			g_lsabInvisEnd[id] = 0.0;
-			unglow = true;
-		}
 		if (g_lsabMarkEnd[id] > 0.0 && g_lsabMarkEnd[id] <= now)
-		{
 			g_lsabMarkEnd[id] = 0.0;
-			unglow = true;
-		}
 		if (tick)
 		{
 			for (new k = 0; k < 3; k++)
@@ -944,8 +1097,6 @@ stock lsab_think()
 				if (g_lsabDotEnd[id][k] <= now)
 				{
 					g_lsabDotEnd[id][k] = 0.0;
-					if (k < 2)
-						unglow = true;
 					continue;
 				}
 				if (k == 2)
@@ -965,8 +1116,6 @@ stock lsab_think()
 		}
 		if (!is_user_alive(id))
 			continue;
-		if (unglow && g_lsabFreeze[id] <= now && g_lsabInvisEnd[id] <= now && g_lsabMarkEnd[id] <= now && g_lsabDotEnd[id][0] <= now && g_lsabDotEnd[id][1] <= now)
-			set_user_rendering(id);
 		/* the grapple reels its player in, the rope drawn each fifth of a second */
 		if (g_lsabHookEnd[id] > now)
 		{
@@ -1014,5 +1163,13 @@ stock lsab_think()
 			v[2] = floatmin(v[2], g_lsabJetForce[id]);
 			set_pev(id, pev_velocity, v);
 		}
+	}
+	/* ten times a second: looks that ended, and ones something else changed */
+	if (now >= g_lsabGlowNext && g_lsabFwWho >= 0)
+	{
+		g_lsabGlowNext = now + 0.1;
+		if (lsab_draws())
+			for (new id = 1; id <= MaxClients; id++)
+				lsab_glow(id);
 	}
 }

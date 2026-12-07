@@ -465,3 +465,36 @@ test("the picture: each kind of ability has its shot, with what happens in it an
   expect(apart(before, await cam())).toBeLessThan(3);
   expect(errors).toEqual([]);
 });
+
+test("a slowed enemy glows as in the game: under a freeze and never over someone see-through; the glow is in the View menu as the game's", async ({ page }) => {
+  await fake(page);
+  await fakeModels(page);
+  const one = cls("one", { display: "One", abilities: [slot("flashlight", { behaviors: "slow time=3 factor=0.4", name: "Chill", cd: 0 }), slot("nightvision"), slot("spray")] });
+  await page.route("**/api/tools/classes", (r) => json(r, { ...status(), classes: [one], installed: [] }));
+  await page.goto("/tools-dev.html?open=classes");
+  await ready(page);
+  const seen = await page.evaluate(async () => {
+    const { RangeSim } = await import(/* @vite-ignore */ "/src/views/tools/range/sim.ts" as string);
+    const play = (behaviors: string, at: number[]) => {
+      const s = new RangeSim({ w: null, all: [], dist: 420, stance: "still", aim: "target", seed: 7, alone: true, cls: { speed: 1, jump: 1, gravity: 1, knockback: 1, health: 100, abilities: [{ behaviors, fx: "", key: "flashlight", cd: 0, snd: "" }], triggers: {} } });
+      s.act("ability1");
+      let t = 0;
+      return at.map((to) => {
+        s.advance(to - t);
+        t = to;
+        const a = s.target;
+        return [!!a.shell, !!a.chill && s.t >= a.chill.from && s.t < a.chill.until];
+      });
+    };
+    return { slow: play("slow time=3 factor=0.4", [0.6, 3, 4.5]), scream: play("scream radius=300 time=2 factor=0.3", [1]), freeze: play("freeze time=1.5", [0.5]), none: play("slow time=3 factor=1", [1]) };
+  });
+  expect(seen).toEqual({ slow: [[false, true], [false, true], [false, false]], scream: [[false, true]], freeze: [[true, false]], none: [[false, false]] });
+  await tab(page, "Abilities");
+  await page.getByRole("button", { name: /^View/ }).click();
+  await expect(page.getByRole("group", { name: "In the game too" }).getByLabel(/Glow on players/)).toBeChecked();
+  await page.keyboard.press("Escape");
+  // (and it isn't said that nothing is drawn)
+  await page.getByRole("button", { name: "Play Chill" }).click();
+  await expect(page.getByTestId("range").getByRole("status")).toContainText("slowed to 40% speed");
+  await expect(page.getByTestId("range").getByRole("status")).not.toContainText("draws nothing");
+});
