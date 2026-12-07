@@ -3,8 +3,8 @@
 //! download a .ini or .cfg file (its download filter), while it does serve .txt and .json files
 //! from the game folder to anyone who asks (`dlfile`). 1.1.0 and earlier used .txt/.json names:
 //! `migrate` moves those over and deletes the old file (servers on this computer at app start,
-//! at a start and on the first status read; a Linux server's machine with `migrate_sh`; the
-//! plugin does the same as a map loads).
+//! at a start and on the first status read; the player's own game with `ready_own_game`; a Linux
+//! server's machine with `migrate_sh`; the plugin does the same as a map loads).
 
 use std::path::{Path, PathBuf};
 
@@ -77,6 +77,48 @@ pub fn migrate(data: &Path) -> usize {
         }
     }
     n
+}
+
+/// The player's own game, before the app hosts or launches from it (and when the app opens):
+/// its secret files under their .ini names, whatever version its plugins are. A plugin from
+/// before 1.2 only reads the RCON password from panel_rcon.txt, so panel control would be lost
+/// with that file; but every version runs friends.cfg as a map starts (and again 4 s in), so the
+/// password goes in there too (a .cfg is never served). A game without Loner-Strike's plugin is
+/// left alone.
+pub fn ready_own_game(game_dir: &Path) {
+    let data = game_dir.join("addons/amxmodx/data/gamemodes");
+    if !data.is_dir() || !game_dir.join("addons/amxmodx/plugins/gamemodes.amxx").is_file() {
+        return;
+    }
+    // friends.cfg first: if it can't be written, the old file stays for the old plugin
+    if let Some(pw) = read(&data, PANEL_RCON).filter(|p| p.chars().all(|c| c.is_ascii_graphic() && c != '"')) {
+        let cfg = data.join("friends.cfg");
+        let old = match crate::sys::read_latin1(&cfg) {
+            Ok(t) => t,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => String::new(),
+            Err(_) => return,
+        };
+        let new = with_rcon_line(&old, &pw);
+        if new != old && crate::sys::write_secret_latin1(&cfg, &new).is_err() {
+            return;
+        }
+    }
+    migrate(&data);
+    tighten(game_dir);
+}
+
+/// Whether a friends.cfg line is the one `ready_own_game` writes
+pub fn is_rcon_line(line: &str) -> bool {
+    line.trim_start().to_ascii_lowercase().starts_with("rcon_password")
+}
+
+/// friends.cfg with its rcon_password line set to `pw`, the rest kept as it is
+fn with_rcon_line(text: &str, pw: &str) -> String {
+    let mut lines: Vec<&str> = text.lines().filter(|l| !is_rcon_line(l)).collect();
+    if lines.is_empty() {
+        lines.push("// Written by Loner-Strike");
+    }
+    format!("{}\nrcon_password \"{pw}\"\n", lines.join("\n"))
 }
 
 /// `migrate` for a Linux server's machine, as a shell line (`data`: its data folder there,
@@ -178,6 +220,33 @@ mod tests {
         crate::sys::write_secret_latin1(&link, "both\n").unwrap();
         assert!(std::fs::symlink_metadata(&link).unwrap().file_type().is_symlink());
         assert_eq!(std::fs::read_to_string(&rcon).unwrap(), "both\n");
+        let _ = std::fs::remove_dir_all(&g);
+    }
+
+    /// The player's own game: moved over whatever its plugins are, with the RCON password where
+    /// a plugin that only knows the old file name still gets it (friends.cfg)
+    #[test]
+    fn own_game_moves_over_and_keeps_panel_control() {
+        let g = std::env::temp_dir().join(format!("ls-owngame-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&g);
+        let d = g.join("addons/amxmodx/data/gamemodes");
+        std::fs::create_dir_all(&d).unwrap();
+        std::fs::write(d.join("panel_rcon.txt"), "Rcon123\n").unwrap();
+        // no Loner-Strike there: nothing touched
+        ready_own_game(&g);
+        assert!(d.join("panel_rcon.txt").is_file() && !d.join("friends.cfg").exists());
+        std::fs::create_dir_all(g.join("addons/amxmodx/plugins")).unwrap();
+        std::fs::write(g.join("addons/amxmodx/plugins/gamemodes.amxx"), "x").unwrap();
+        std::fs::write(d.join("friends.json"), "{}").unwrap();
+        std::fs::write(d.join("friends.cfg"), "hostname \"Me\"\nrcon_password \"stale\"\nsv_password \"pw\"\n").unwrap();
+        ready_own_game(&g);
+        assert!(!d.join("panel_rcon.txt").exists() && !d.join("friends.json").exists());
+        assert_eq!(read(&d, PANEL_RCON).as_deref(), Some("Rcon123"));
+        let cfg = std::fs::read_to_string(d.join("friends.cfg")).unwrap();
+        assert_eq!(cfg, "hostname \"Me\"\nsv_password \"pw\"\nrcon_password \"Rcon123\"\n");
+        // again: the same
+        ready_own_game(&g);
+        assert_eq!(std::fs::read_to_string(d.join("friends.cfg")).unwrap(), cfg);
         let _ = std::fs::remove_dir_all(&g);
     }
 
