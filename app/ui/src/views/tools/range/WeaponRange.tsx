@@ -8,6 +8,8 @@ import { DISTANCES, type Stance } from "../weapons/shots";
 import { isItem, more, type Weapon } from "../weapons/weaponsApi";
 import { parseBehaviors } from "./rules";
 import { weaponEdit } from "./edited";
+import { layersFor } from "./layers";
+import { ViewMenu } from "./ViewMenu";
 import { useEditPlay } from "./useEditPlay";
 import { RangeView, type Handle, type Note } from "./RangeView";
 import type { Act, Aim, RangeSim, Setup } from "./sim";
@@ -78,11 +80,12 @@ export function WeaponRange({ w, baseName, all, onFail }: { w: Weapon; baseName:
     <div className="rg" data-testid="range">
       <div className={`rg-frame${cue ? " rg-edited" : ""}`}>
         <RangeView ref={ref} setup={setup} paths={paths} view={item ? "side" : view} speed={slow ? 0.2 : 1} inset={!item && dist >= 400} baseSound={BASE_SOUND[baseName] ? `weapons/${BASE_SOUND[baseName]}.wav` : undefined} label={tx(item ? "labelItem" : "label", { name: w.display || w.name })} onTick={tick} onNotes={setNotes} onFail={onFail} />
-        {!item && (
-          <div className="rg-top">
+        <div className="rg-top">
+          {!item && (
             <Segmented label={tx("view")} values="fp side" labels={[tx("viewFp"), tx("viewSide")].join("|")} current={view} onPick={(v) => setView(v as View)} />
-          </div>
-        )}
+          )}
+          <ViewMenu place="weapon" layers={layersFor(setup).layers} />
+        </div>
         <div className="rg-notes" role="status">
           <p>{result}</p>
           {notes.map((n) => (

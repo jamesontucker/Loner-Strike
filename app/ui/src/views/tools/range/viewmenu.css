@@ -1,0 +1,10 @@
+.vm-anchor { display: inline-flex; }
+.cs-pop.vm { width: auto; min-width: 210px; max-width: min(300px, calc(100vw - 16px)); gap: 10px; max-height: min(560px, calc(100vh - 16px)); }
+.vm fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 1px; min-width: 0; }
+.vm legend { padding: 0 0 2px; font-size: 13px; font-weight: 600; color: var(--bone-faint); }
+.vm-row { display: flex; align-items: center; gap: 8px; padding: 3px 4px; border-radius: 2px; font-size: 14.5px; cursor: pointer; }
+.vm-row:hover { background: var(--panel-2); }
+.vm-all { font-weight: 600; }
+.vm-foot { display: flex; gap: 4px; padding-top: 8px; border-top: 1px solid var(--bevel-lo); }
+.vm-foot .btn { white-space: nowrap; }
+.vm-in { display: grid; gap: 10px; }
