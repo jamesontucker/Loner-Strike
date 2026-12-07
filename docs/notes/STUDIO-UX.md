@@ -46,8 +46,6 @@ changed; what's left is at the end.
 - Creature Studio keeps its own "New from a template…" list and "Try it" block: its specs need the
   app's server, which can't be built on this Mac, so a change there couldn't be checked. It does get
   the 3D fixes (the same view).
-- Rust still deletes a mode's class and weapon lists when a graph without them is built
-  (studio/mod.rs): the tabs now write the graph too, but a list typed into the file by hand goes.
 - The Modes tabs save on their own, beside the studios' save bar.
 - The other languages' texts for these two studios aren't written yet (English only until 1.2.0).
 

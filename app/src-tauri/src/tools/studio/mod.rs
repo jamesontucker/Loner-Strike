@@ -401,6 +401,31 @@ fn wine_noise(line: &str) -> bool {
     l.is_empty() || ["fixme:", "err:", "warn:", "[mvk-", "MoltenVK", "Vulkan", "macOS GPU Family"].iter().any(|n| l.contains(n)) || l.starts_with("VK_") || l.starts_with("wine:")
 }
 
+/// The first line of a weapon or class list a build wrote from the graph, with the checksum of the
+/// rest: only such a list, untouched since, goes when the graph has none any more. One set in
+/// Weapon or Class Studio, or written by hand, stays.
+const GRAPHS_LIST: &str = "; from the mode's graph in Game Mode Studio, ";
+
+fn list_sum(body: &str) -> String {
+    use sha2::Digest;
+    let h = sha2::Sha256::digest(body.replace('\r', "").as_bytes());
+    h.iter().take(8).map(|b| format!("{b:02x}")).collect()
+}
+
+fn graphs_list(body: &str) -> String {
+    format!("{GRAPHS_LIST}{}\n{body}", list_sum(body))
+}
+
+/// Takes a mode's list out if it's the graph's own (GRAPHS_LIST).
+fn drop_graphs_list(p: &Path) {
+    let Ok(t) = crate::sys::read_latin1(p) else { return };
+    let Some((first, body)) = t.split_once('\n') else { return };
+    if first.trim_end().strip_prefix(GRAPHS_LIST) == Some(list_sum(body).as_str()) {
+        crate::safety::before("Game Mode Studio", "install a mode", p);
+        let _ = std::fs::remove_file(p);
+    }
+}
+
 /// Writes the mode's files and its modes.ini line. Refuses an id a mode not made here uses.
 pub fn register_mode(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> {
     // (cfg is <game>/addons/amxmodx/configs)
@@ -461,20 +486,17 @@ pub fn register_mode(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> 
     // the custom weapons it offers (Weapon Studio): none listed leaves the default offer
     let wpath = gm.join(format!("{id}.weapons.ini"));
     let offers: Vec<crate::tools::weapons::Offer> = g.weapons.iter().filter(|o| crate::tools::weapons::valid_name(&o.weapon) && crate::tools::weapons::GIVES.contains(&o.give.as_str())).cloned().collect();
-    if offers.is_empty() {
-        let _ = std::fs::remove_file(&wpath);
-    } else {
-        write(wpath, &crate::tools::weapons::write_offers(id, &offers))?;
+    if !offers.is_empty() {
+        write(wpath, &graphs_list(&crate::tools::weapons::write_offers(id, &offers)))?;
+    } else if g.weapons.is_empty() {
+        drop_graphs_list(&wpath);
     }
     // the classes it offers (Class Studio): none listed, no file (a mode offers no classes then)
     let cpath = gm.join(format!("{id}.classes.ini"));
-    if g.classes.is_empty() || crate::tools::classes::mode_problem(&g.classes).is_some() {
-        if cpath.is_file() {
-            crate::safety::before("Game Mode Studio", "install a mode", &cpath);
-        }
-        let _ = std::fs::remove_file(&cpath);
-    } else {
-        write(cpath, &crate::tools::classes::write_mode(id, &g.classes))?;
+    if g.classes.is_empty() {
+        drop_graphs_list(&cpath);
+    } else if crate::tools::classes::mode_problem(&g.classes).is_none() {
+        write(cpath, &graphs_list(&crate::tools::classes::write_mode(id, &g.classes)))?;
     }
     write(ini_path, &text)?;
     // the mode's map kit, for the map editor (a kit that can't be kept doesn't stop the install;
@@ -2376,6 +2398,54 @@ mod tests {
         let mut g = graph::parse(TEMPLATE).unwrap();
         g.mode.uid = "nope".into();
         assert!(graph::has_errors(&graph::validate(&g)));
+    }
+
+    /// Building a mode again keeps the weapon and class lists its graph doesn't own.
+    #[test]
+    fn a_rebuild_keeps_lists_the_graph_doesnt_own() {
+        let game = temp("lists");
+        let gm = game.join("addons/amxmodx/configs/gamemodes");
+        std::fs::create_dir_all(&gm).unwrap();
+        std::fs::write(gm.join("modes.ini"), "classic  \"Classic\"  \"Bombs\"  \"\"  \"w\"\n").unwrap();
+        let cfg = game.join("addons/amxmodx/configs");
+        let none = graph::parse(TEMPLATE).unwrap();
+        let build = |g: &Graph| register_mode(&cfg, g, "studio_rifle_reward").unwrap();
+        let (w, c) = (gm.join("rifle_reward.weapons.ini"), gm.join("rifle_reward.classes.ini"));
+        let read = |p: &Path| std::fs::read_to_string(p).ok();
+        let mut listed = none.clone();
+        listed.weapons = crate::tools::weapons::parse_offers("plasma 3000 any buy\n");
+        listed.classes = crate::tools::classes::parse_mode("pick = menu\nscout any\n");
+        assert!(!listed.weapons.is_empty() && !listed.classes.is_empty());
+        // written by hand, or by the studios' Modes tabs: kept byte for byte, build after build
+        for (wt, ct) in [
+            ("plasma 100 t buy ; mine\r\n".to_string(), "pick = team\r\nscout ct\r\n".to_string()),
+            (crate::tools::weapons::write_offers("rifle_reward", &listed.weapons), crate::tools::classes::write_mode("rifle_reward", &listed.classes)),
+        ] {
+            std::fs::write(&w, &wt).unwrap();
+            std::fs::write(&c, &ct).unwrap();
+            build(&none);
+            build(&none);
+            assert_eq!((read(&w).as_ref(), read(&c).as_ref()), (Some(&wt), Some(&ct)));
+        }
+        // the graph's own lists: written, read back the same, and gone once the graph has none
+        build(&listed);
+        assert_eq!(crate::tools::weapons::parse_offers(&read(&w).unwrap()), listed.weapons);
+        assert_eq!(crate::tools::classes::parse_mode(&read(&c).unwrap()), listed.classes);
+        build(&none);
+        assert_eq!((read(&w), read(&c)), (None, None));
+        // the graph's list changed by hand since isn't the graph's any more (line ends don't count)
+        build(&listed);
+        std::fs::write(&w, read(&w).unwrap() + "laser 500 any buy\n").unwrap();
+        std::fs::write(&c, read(&c).unwrap().replace('\n', "\r\n")).unwrap();
+        build(&none);
+        assert!(read(&w).unwrap().contains("laser") && read(&c).is_none());
+        // a list in the graph that isn't right doesn't take a good one's place
+        std::fs::write(&c, "pick = menu\nscout any\n").unwrap();
+        let mut bad = listed.clone();
+        bad.classes.pick = "nonsense".into();
+        bad.weapons[0].give = "nonsense".into();
+        build(&bad);
+        assert!(read(&w).unwrap().contains("laser") && read(&c).unwrap().contains("scout"));
     }
 
     #[test]
