@@ -14,7 +14,7 @@ fn name_prop() -> Value {
 }
 
 fn class_prop() -> Value {
-    json!({"type": "object", "description": "Keys to set, as class_read gives them: display, desc, model, health, armor, speed, gravity, jump, knockback, weapons, allow, forbid, team, side, role, bot, limit, modes...; abilities as [{behaviors, name, key, cd, uses, snd, fx, bot}] (or flat ability1, ability1_key...); passive triggers as triggers {on_spawn, fx_spawn...} (or flat). Left out: kept (or the template's / the defaults)"})
+    json!({"type": "object", "description": "Keys to set, as class_read gives them: display, desc, model, health, armor, speed, gravity, jump, knockback, weapons, allow, forbid, team, side, role, bot, limit, modes...; abilities as [{behaviors, name, key, cd, uses, snd, fx, bot}], 16 at most, each key one ability (a second one on it, or key menu, goes on the in-game ability menu; menu_key picks the key that opens it) (or flat ability1, ability1_key...); passive triggers as triggers {on_spawn, fx_spawn...} (or flat). Left out: kept (or the template's / the defaults)"})
 }
 
 pub fn specs() -> Vec<Spec> {
@@ -23,7 +23,7 @@ pub fn specs() -> Vec<Spec> {
         Spec { name: "class_list", title: "Classes: list", kind: Read, schema: none,
             description: "The person's player classes (Class Studio, classes.ini) and the community's installed ones: name, shown name, a summary, their abilities; the templates (scout, tank, medic, jumper) a new one can start from; problems; and the schema (every key's range and choices, the ability keys and bot uses, the triggers, and Weapon Studio's behaviors and effects that abilities are made of)." },
         Spec { name: "class_read", title: "Classes: read one", kind: Read, schema: || obj(json!({"name": name_prop()}), &["name"]),
-            description: "One class with every setting: stats, model, weapons given/allowed/forbidden (stock names, lsw:<custom weapon>, weapon classes in allow/forbid), its three ability slots (behaviors, name, key, cooldown, uses, sound, effects, how bots use it) and passive triggers, with its problems." },
+            description: "One class with every setting: stats, model, weapons given/allowed/forbidden (stock names, lsw:<custom weapon>, weapon classes in allow/forbid), its ability slots (three, or as many as it has up to 16: behaviors, name, key, cooldown, uses, sound, effects, how bots use it; abilityOn says the key each ends up on and menuOpens the ability menu's) and passive triggers, with its problems." },
         Spec { name: "class_create", title: "Classes: make one", kind: Change,
             schema: || obj(json!({"name": name_prop(), "from": {"type": "string", "description": "A template to start from: scout, tank, medic or jumper"}, "class": class_prop()}), &["name"]),
             description: "Makes a new class in classes.ini (refused when one of that name exists: use class_update), the others left as they are; checked first (errors stop it, notes come back). It loads with the next map; modes offer it once class_set_modes lists it." },

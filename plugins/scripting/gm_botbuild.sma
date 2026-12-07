@@ -3048,6 +3048,8 @@ end_build()
 	remove_task(TASK_CHECK)
 	for (new id = 1; id <= 32; id++)
 	{
+		// (its own base: whatever a loop over the bases left here may be past the last one)
+		g_S = g_BotBase[id] < g_ActN ? g_BotBase[id] : 0
 		// (one going into the wall goes in; one still carried is let go where it is)
 		if (g_Task[id] == T_PLACE && is_user_connected(id) && finish_place(id))
 		{

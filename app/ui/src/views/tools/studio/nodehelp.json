@@ -59145,7 +59145,7 @@
 "cls.on_ability":{
 "title":"On Ability Used",
 "category":"Classes",
-"what":"Runs after a player uses one of their class's abilities (slot 1, 2 or 3), by its key, a bot, or Use Ability. Leave the class name empty for any.",
+"what":"Runs after a player uses one of their class's abilities (slot 1 to 16), by its key, a bot, or Use Ability. Leave the class name empty for any.",
 "pins":[
 {
 "id":"then",
@@ -59583,7 +59583,7 @@
 "settings":[
 {
 "id":"slot",
-"help":"Pick one: Ability 1, Ability 2, Ability 3."
+"help":"Pick one: Ability 1, Ability 2, Ability 3, Ability 4, Ability 5, Ability 6, Ability 7, Ability 8, Ability 9, Ability 10, Ability 11, Ability 12, and 4 more."
 }
 ],
 "related":[
@@ -59678,7 +59678,7 @@
 "cls.reset_cooldown":{
 "title":"Reset Ability Cooldown",
 "category":"Classes",
-"what":"Ends the cooldown of a player's class ability now (or all three): it's ready again.",
+"what":"Ends the cooldown of a player's class ability now (or all of them): it's ready again.",
 "pins":[
 {
 "id":"exec",
@@ -59699,7 +59699,7 @@
 "settings":[
 {
 "id":"slot",
-"help":"Pick one: All three, Ability 1, Ability 2, Ability 3."
+"help":"Pick one: All of them, Ability 1, Ability 2, Ability 3, Ability 4, Ability 5, Ability 6, Ability 7, Ability 8, Ability 9, Ability 10, Ability 11, and 5 more."
 }
 ],
 "related":[

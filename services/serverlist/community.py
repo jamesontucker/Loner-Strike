@@ -457,7 +457,7 @@ def clean_item(raw):
             _bad("classes")
         if any(x["name"] == c["name"] for x in classes):
             continue
-        classes.append({"name": c["name"], "model": _bool(c, "model"), "abilities": _int(c, "abilities", 0, 3), "weapons": _int(c, "weapons", 0, 16)})
+        classes.append({"name": c["name"], "model": _bool(c, "model"), "abilities": _int(c, "abilities", 0, 16), "weapons": _int(c, "weapons", 0, 16)})
     if kind == "class" and not classes:
         _bad("classes")
     if classes:

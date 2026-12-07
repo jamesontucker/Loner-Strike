@@ -119,6 +119,8 @@ pub fn active_time(behaviors: &str) -> f32 {
 /// Each ability used as soon as it's ready over `secs` seconds, and the passive timer's ticks.
 pub fn timeline(c: &Class, secs: f32) -> Value {
     let mut rows = Vec::new();
+    // (the key each one ends up on: "menu" for the ability menu)
+    let (on, _) = c.resolved_keys();
     for i in 0..MAX_ABILITIES {
         let a = c.ability(i);
         if !a.is_set() {
@@ -144,7 +146,7 @@ pub fn timeline(c: &Class, secs: f32) -> Value {
             cools.push(json!({"from": r3(t), "to": r3((t + cd).min(secs))}));
             t += cd;
         }
-        rows.push(json!({"slot": i + 1, "name": name, "key": a.key, "passive": false, "cd": r3(cd), "activeTime": r3(active), "limit": limit, "uses": uses, "active": actives, "cooldown": cools, "count": uses.len()}));
+        rows.push(json!({"slot": i + 1, "name": name, "key": on.get(i).unwrap_or(&a.key), "passive": false, "cd": r3(cd), "activeTime": r3(active), "limit": limit, "uses": uses, "active": actives, "cooldown": cools, "count": uses.len()}));
     }
     let timer: Vec<f64> = if c.triggers.contains_key("on_timer") {
         let step = c.timer.max(1.0);
@@ -240,6 +242,14 @@ mod tests {
         assert_eq!(rows[1]["uses"], json!([0.0, 20.0]), "two uses a life");
         assert_eq!(rows[1]["activeTime"], json!(4.0));
         assert_eq!(rows[2]["passive"], json!(true));
+        // past the third: on the menu, every one drawn
+        for n in 4..=MAX_ABILITIES {
+            c.set(&format!("ability{n}"), "dash");
+        }
+        let full = timeline(&c, 60.0);
+        assert_eq!(full["abilities"].as_array().unwrap().len(), MAX_ABILITIES);
+        assert_eq!(full["abilities"][15]["key"], json!("menu"));
+        assert_eq!(full["abilities"][1]["key"], json!("nightvision"));
         assert_eq!(t["timer"], json!([15.0, 30.0, 45.0, 60.0]));
         assert_eq!(active_time("dash"), 0.0);
         // all of it, with the stock player first in the comparison

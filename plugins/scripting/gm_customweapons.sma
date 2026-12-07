@@ -42,6 +42,8 @@
 #include <ls_abilities>
 
 #pragma semicolon 1
+/* (blasts that set off blasts run inside each other) */
+#pragma dynamic 16384
 
 #define PLUGIN  "Loner-Strike Weapons"
 #define VERSION "0.1"
@@ -209,6 +211,7 @@ new bool:g_useHeld[33], Float:g_useTap[33], Float:g_botItemNext[33], Float:g_hur
 new Float:g_heldNext[33], Float:g_hudNext[33];
 new g_killW[33], Float:g_killAt[33];
 new g_abW[33];                     /* the weapon whose behavior last touched this player (kill credit) */
+new g_trDepth;                     /* triggers inside triggers right now */
 new g_ctxW = -1;                   /* the weapon whose behaviors are running */
 /* live projectiles */
 #define MAX_PROJ 256
@@ -295,40 +298,8 @@ public plugin_init()
 	g_msgWeaponList = get_user_msgid("WeaponList");
 	g_decal = engfunc(EngFunc_DecalIndex, "{shot1");
 
-	for (new b = 0; b < sizeof BASES; b++)
-	{
-		new cls[24];
-		formatex(cls, charsmax(cls), "weapon_%s", BASES[b][B_NAME]);
-		RegisterHam(Ham_Weapon_PrimaryAttack, cls, "ham_attack");
-		RegisterHam(Ham_Weapon_PrimaryAttack, cls, "ham_attack_post", 1);
-		RegisterHam(Ham_Weapon_SecondaryAttack, cls, "ham_secondary");
-		RegisterHam(Ham_Weapon_Reload, cls, "ham_reload");
-		RegisterHam(Ham_Weapon_Reload, cls, "ham_reload_post", 1);
-		RegisterHam(Ham_Item_PostFrame, cls, "ham_postframe");
-		RegisterHam(Ham_Item_Deploy, cls, "ham_deploy_post", 1);
-		RegisterHam(Ham_Item_AttachToPlayer, cls, "ham_attach_post", 1);
-		RegisterHam(Ham_CS_Item_GetMaxSpeed, cls, "ham_maxspeed_post", 1);
-		RegisterHam(Ham_Weapon_WeaponIdle, cls, "ham_idle");
-	}
-	/* the base's bullets, while its PrimaryAttack runs for a custom weapon */
-	RegisterHamPlayer(Ham_TraceAttack, "ham_trace");
-	new const OTHERS[][] = { "worldspawn", "func_breakable", "func_wall", "func_door", "func_door_rotating", "func_pushable",
-		"hostage_entity", "info_target", "ls_creature", "monster_scientist", "func_vehicle", "func_tank" };
-	for (new i = 0; i < sizeof OTHERS; i++)
-		RegisterHam(Ham_TraceAttack, OTHERS[i], "ham_trace");
-	RegisterHamPlayer(Ham_Killed, "ham_killed");
-	RegisterHamPlayer(Ham_Spawn, "ham_spawn_post", 1);
-	RegisterHamPlayer(Ham_RemovePlayerItem, "ham_remove_item_post", 1);
-	RegisterHamPlayer(Ham_TakeDamage, "ham_takedamage");
-	RegisterHamPlayer(Ham_CS_Player_ResetMaxSpeed, "ham_resetspeed_post", 1);
-
-	register_forward(FM_UpdateClientData, "fm_clientdata_post", 1);
-	register_forward(FM_PlaybackEvent, "fm_playback");
-	register_forward(FM_CmdStart, "fm_cmdstart");
-	register_forward(FM_SetModel, "fm_setmodel");
-	register_forward(FM_Touch, "fm_touch");
-	register_forward(FM_Think, "fm_think");
-	register_message(g_msgWeaponList, "msg_weaponlist");
+	if (g_n)
+		hook_game();
 	register_logevent("ev_round_start", 2, "1=Round_Start");
 	register_event("HLTV", "ev_new_round", "a", "1=0", "2=0");
 
@@ -370,6 +341,47 @@ public plugin_init()
 	creatures_init();
 }
 
+/* the game's hooks: only when there's a custom weapon or item to run them for */
+stock hook_game()
+{
+	for (new b = 0; b < sizeof BASES; b++)
+	{
+		new cls[24];
+		formatex(cls, charsmax(cls), "weapon_%s", BASES[b][B_NAME]);
+		RegisterHam(Ham_Weapon_PrimaryAttack, cls, "ham_attack");
+		RegisterHam(Ham_Weapon_PrimaryAttack, cls, "ham_attack_post", 1);
+		RegisterHam(Ham_Weapon_SecondaryAttack, cls, "ham_secondary");
+		RegisterHam(Ham_Weapon_Reload, cls, "ham_reload");
+		RegisterHam(Ham_Weapon_Reload, cls, "ham_reload_post", 1);
+		RegisterHam(Ham_Item_PostFrame, cls, "ham_postframe");
+		RegisterHam(Ham_Item_Deploy, cls, "ham_deploy_post", 1);
+		RegisterHam(Ham_Item_AttachToPlayer, cls, "ham_attach_post", 1);
+		RegisterHam(Ham_CS_Item_GetMaxSpeed, cls, "ham_maxspeed_post", 1);
+		RegisterHam(Ham_Weapon_WeaponIdle, cls, "ham_idle");
+	}
+	/* the base's bullets, while its PrimaryAttack runs for a custom weapon */
+	RegisterHamPlayer(Ham_TraceAttack, "ham_trace");
+	new const OTHERS[][] = { "worldspawn", "func_breakable", "func_wall", "func_door", "func_door_rotating", "func_pushable",
+		"hostage_entity", "info_target", "monster_scientist", "func_vehicle", "func_tank" };
+	for (new i = 0; i < sizeof OTHERS; i++)
+		RegisterHam(Ham_TraceAttack, OTHERS[i], "ham_trace");
+	/* (a game without our brain has none: hooking them there would end plugin_init) */
+	if (get_cvar_pointer("ls_creature_ver"))
+		RegisterHam(Ham_TraceAttack, "ls_creature", "ham_trace");
+	RegisterHamPlayer(Ham_Killed, "ham_killed");
+	RegisterHamPlayer(Ham_Spawn, "ham_spawn_post", 1);
+	RegisterHamPlayer(Ham_RemovePlayerItem, "ham_remove_item_post", 1);
+	RegisterHamPlayer(Ham_TakeDamage, "ham_takedamage");
+	RegisterHamPlayer(Ham_CS_Player_ResetMaxSpeed, "ham_resetspeed_post", 1);
+
+	register_forward(FM_UpdateClientData, "fm_clientdata_post", 1);
+	register_forward(FM_PlaybackEvent, "fm_playback");
+	register_forward(FM_CmdStart, "fm_cmdstart");
+	register_forward(FM_SetModel, "fm_setmodel");
+	register_forward(FM_Think, "fm_think");
+	register_message(g_msgWeaponList, "msg_weaponlist");
+}
+
 public plugin_cfg()
 {
 	/* the bots' brain learns every weapon (docs/WEAPONS.md §4) */
@@ -405,9 +417,15 @@ stock config_path(out[], len, const file[])
 	format(out, len, "%s/gamemodes/%s", out, file);
 }
 
+/* (a file full of mistakes: the first 20 are logged) */
+new g_badSaid;
+
 /* cuts a line at ; # or // (a value never holds them) */
 stock cut_comment(line[])
 {
+	/* (Notepad's UTF-8 mark at the start of a file) */
+	if ((line[0] & 0xFF) == 0xEF && (line[1] & 0xFF) == 0xBB && (line[2] & 0xFF) == 0xBF)
+		line[0] = line[1] = line[2] = ' ';
 	for (new i = 0; line[i]; i++)
 	{
 		if (line[i] == ';' || line[i] == '#' || (line[i] == '/' && line[i + 1] == '/'))
@@ -826,7 +844,9 @@ stock load_weapons()
 	new line[512], key[32], value[400], cur = -1;
 	while (!feof(f))
 	{
-		fgets(f, line, charsmax(line));
+		/* (nothing read: the end, or not a file at all) */
+		if (!fgets(f, line, charsmax(line)))
+			break;
 		cut_comment(line);
 		if (!line[0])
 			continue;
@@ -838,14 +858,24 @@ stock load_weapons()
 			strtolower(name);
 			cur = -1;
 			if (!valid_name(name))
+			{
+				if (g_badSaid++ < 20)
+					log_amx("[weapons] [%s] skipped: names are a-z 0-9 _, 24 letters at most", name);
 				continue;
+			}
 			for (new i = 0; i < g_n; i++)
 				if (equal(g_name[i], name))
 					cur = i;
-			if (cur < 0 && g_n < MAX_W)
+			if (cur < 0 && g_n >= MAX_W)
+			{
+				if (g_badSaid++ < 20)
+					log_amx("[weapons] [%s] skipped: %d weapons at most", name, MAX_W);
+			}
+			else if (cur < 0)
 			{
 				cur = g_n++;
 				defaults(cur, name);
+				formatex(g_lsfxFor, charsmax(g_lsfxFor), "weapon %s", name);
 			}
 			continue;
 		}
@@ -940,12 +970,12 @@ stock bool:precache_file_model(const p[])
 		log_amx("[weapons] missing %s: the base's own is used", p);
 		return false;
 	}
-	precache_model(p);
-	return true;
+	return lsfx_model(p) > 0;
 }
 
 stock precache_weapon(w)
 {
+	formatex(g_lsfxFor, charsmax(g_lsfxFor), "weapon %s (%s)", g_disp[w], g_name[w]);
 	if (!precache_file_model(g_vmodel[w]))
 		g_vmodel[w][0] = 0;
 	if (!precache_file_model(g_pmodel[w]))
@@ -958,38 +988,34 @@ stock precache_weapon(w)
 	{
 		new full[80];
 		formatex(full, charsmax(full), "sound/%s", g_sndUse[w]);
-		if (containi(g_sndUse[w], "..") < 0 && file_exists(full, true))
-			precache_sound(g_sndUse[w]);
-		else
+		if (containi(g_sndUse[w], "..") >= 0 || !file_exists(full, true) || !lsfx_sound(g_sndUse[w]))
 			g_sndUse[w][0] = 0;
 	}
 	if ((g_proj[w] != PJ_NONE || g_pSplitName[w][0]) && !(g_projModel[w][0] && precache_file_model(g_projModel[w])))
 	{
 		/* the stock rocket (every game has it) */
-		copy(g_projModel[w], charsmax(g_projModel[]), "models/rpgrocket.mdl");
+		/* (a server without Half-Life's: the grenade the game itself loads) */
+		copy(g_projModel[w], charsmax(g_projModel[]), file_exists("models/rpgrocket.mdl", true) ? "models/rpgrocket.mdl" : "models/w_hegrenade.mdl");
 		precache_model(g_projModel[w]);
 	}
 	else if (g_part[w] && !g_projModel[w][0])
 	{
-		copy(g_projModel[w], charsmax(g_projModel[]), "models/rpgrocket.mdl");
+		/* (a server without Half-Life's: the grenade the game itself loads) */
+		copy(g_projModel[w], charsmax(g_projModel[]), file_exists("models/rpgrocket.mdl", true) ? "models/rpgrocket.mdl" : "models/w_hegrenade.mdl");
 		precache_model(g_projModel[w]);
 	}
 	for (new i = 0; i < g_nSndFire[w]; i++)
 	{
 		new full[80];
 		formatex(full, charsmax(full), "sound/%s", g_sndFire[w][i]);
-		if (file_exists(full, true))
-			precache_sound(g_sndFire[w][i]);
-		else
+		if (!file_exists(full, true) || !lsfx_sound(g_sndFire[w][i]))
 			g_sndFire[w][i][0] = 0;
 	}
 	if (g_sndReload[w][0])
 	{
 		new full[80];
 		formatex(full, charsmax(full), "sound/%s", g_sndReload[w]);
-		if (file_exists(full, true))
-			precache_sound(g_sndReload[w]);
-		else
+		if (!file_exists(full, true) || !lsfx_sound(g_sndReload[w]))
 			g_sndReload[w][0] = 0;
 	}
 	/* the HUD entry: sprites/weapon_lsw_<name>.txt (the studio writes it) and its sheet */
@@ -1024,7 +1050,9 @@ stock load_offer()
 		new line[256], name[32], price[16], team[8], give[8];
 		while (!feof(f))
 		{
-			fgets(f, line, charsmax(line));
+			/* (nothing read: the end, or not a file at all) */
+			if (!fgets(f, line, charsmax(line)))
+				break;
 			cut_comment(line);
 			if (!line[0])
 				continue;
@@ -1033,7 +1061,11 @@ stock load_offer()
 			strtolower(name);
 			new w = find_weapon(name);
 			if (w < 0)
+			{
+				if (g_badSaid++ < 20)
+					log_amx("[weapons] %s lists %s, which isn't in weapons.ini", file, name);
 				continue;
+			}
 			g_offer[w] = !equali(give, "off");
 			if (price[0] && !equal(price, "-"))
 				g_price[w] = clamp(str_to_num(price), 0, 16000);
@@ -1979,7 +2011,8 @@ stock trigger(w, t, owner, target, ent, const Float:pos[3], const Float:normal[3
 	new ran = 0, i = BHI(w, t);
 	if (get_pcvar_num(g_cDebug) && (g_bhn[i] || t >= TRG_BOUNCE))
 		log_amx("[weapons] event %s %s owner %d target %d at %.0f %.0f %.0f", g_name[w], TRG_WORDS[t], owner, target, pos[0], pos[1], pos[2]);
-	if (g_bhn[i])
+	/* (a blast's kills set off blasts whose kills...: four deep at most) */
+	if (g_bhn[i] && g_trDepth < 4)
 	{
 		new ctx[LsAbCtx];
 		ctx[LSAB_OWNER] = owner;
@@ -1993,8 +2026,10 @@ stock trigger(w, t, owner, target, ent, const Float:pos[3], const Float:normal[3
 		ctx[LSAB_DMG] = dmg;
 		new was = g_ctxW;
 		g_ctxW = w;
+		g_trDepth++;
 		for (new k = 0; k < g_bhn[i]; k++)
 			ran += run_behavior(w, t, g_bh[i][k], ctx);
+		g_trDepth--;
 		g_ctxW = was;
 	}
 	new r, Float:p[3], Float:nn[3];
@@ -2265,7 +2300,7 @@ stock run_behavior(w, t, const ab[LsAb], const ctx[LsAbCtx])
 			if (their <= 0 || mine <= 0)
 				return 0;
 			new tid = get_pdata_int(their, m_iId, XW), mid = get_pdata_int(mine, m_iId, XW);
-			if (tid == CSW_KNIFE || tid == CSW_C4 || tid == CSW_HEGRENADE || tid == CSW_FLASHBANG || tid == CSW_SMOKEGRENADE)
+			if (!has_spare_ammo(tid) || !has_spare_ammo(mid))
 				return 0;
 			new take = min(cs_get_user_bpammo(who, tid), clamp(floatround(ab[LSAB_A]), 1, 100));
 			if (take <= 0)
@@ -2321,7 +2356,7 @@ stock run_behavior(w, t, const ab[LsAb], const ctx[LsAbCtx])
 			if (e <= 0)
 				return 0;
 			new csw = get_pdata_int(e, m_iId, XW), cw = custom_of(e);
-			if (csw == CSW_KNIFE || csw == CSW_C4)
+			if (!has_spare_ammo(csw))
 				return 0;
 			new clip = cw >= 0 ? g_clip[cw] : 30, most = cw >= 0 ? g_reserve[cw] : 200;
 			new have = cs_get_user_bpammo(who, csw);
@@ -2342,6 +2377,10 @@ stock run_behavior(w, t, const ab[LsAb], const ctx[LsAbCtx])
 	}
 	return 0;
 }
+
+/* a gun (a knife, the bomb and grenades have no clips to give or take) */
+stock bool:has_spare_ammo(csw)
+	return 0 < csw <= 30 && csw != 2 && csw != CSW_KNIFE && csw != CSW_C4 && csw != CSW_HEGRENADE && csw != CSW_FLASHBANG && csw != CSW_SMOKEGRENADE;
 
 /* how hard a push moves a player: their class's knockback (gm_classes), 1.0 otherwise */
 stock Float:class_knockback(id)
@@ -2412,6 +2451,7 @@ stock area_damage(id, w, const Float:at[3], Float:r, Float:most)
 #define PF_RETURN   32
 #define PF_STOPPED  64
 #define PF_SPLIT    128
+#define PF_GOING    256         /* going off right now (its own impact can't set it off again) */
 #define PROJ_THINK  0.02
 
 stock bool:proj_ok(e)
@@ -2669,8 +2709,9 @@ stock proj_split(e, const Float:at[3], const Float:normal[3])
    on_impact, and it's gone */
 stock proj_impact(e, other, const Float:normal[3])
 {
-	if (!proj_ok(e))
+	if (!proj_ok(e) || (pev(e, pev_iuser4) & PF_GOING))
 		return;
+	set_pev(e, pev_iuser4, pev(e, pev_iuser4) | PF_GOING);
 	new w = pev(e, pev_iuser1), id = pev(e, pev_owner);
 	new Float:at[3];
 	pev(e, pev_origin, at);
@@ -3123,9 +3164,6 @@ stock proj_think(e, w)
 	}
 }
 
-public fm_touch(e, other)
-	return FMRES_IGNORED;
-
 /* ======================================================================================== */
 /* ---- reloading ---- */
 
@@ -3389,7 +3427,7 @@ public ham_takedamage(victim, inflictor, attacker, Float:damage, bits)
 	if (1 <= victim <= MaxClients && pev_valid(inflictor))
 	{
 		new Float:from[3];
-		pev(1 <= attacker <= MaxClients ? attacker : inflictor, pev_origin, from);
+		pev(is_user_connected(attacker) ? attacker : inflictor, pev_origin, from);
 		d = lsab_shielded(victim, d, from);
 	}
 	if (d != damage)
@@ -3654,6 +3692,10 @@ stock show_hud(id)
 
 public server_frame()
 {
+	if (!g_n)
+		return;
+	/* (a run time error inside a trigger leaves it high) */
+	g_trDepth = 0;
 	lsab_think();
 	new Float:now = get_gametime();
 	for (new id = 1; id <= MaxClients; id++)
@@ -3728,9 +3770,16 @@ public server_frame()
 	}
 }
 
-/* a new round's freeze time: the buy time is open again */
+/* a new round's freeze time: the buy time is open again, and what the last round left flying,
+   stuck or waiting (rockets, mines, charges) is gone, as the game's own grenades are */
 public ev_new_round()
+{
 	g_roundStart = get_gametime();
+	new e = -1;
+	while ((e = engfunc(EngFunc_FindEntityByString, e, "classname", "lsw_proj")) > 0)
+		proj_remove(e);
+	g_nProjs = 0;
+}
 
 public ev_round_start()
 {
@@ -4088,8 +4137,14 @@ stock tell_brain()
 	server_cmd("ls_weapon clear");
 	for (new w = 0; w < g_n; w++)
 	{
+		/* what a hit takes in all: a rocket's blast counts too, and half of a chain's first link */
+		new Float:hit = g_damage[w];
+		if (g_fx[w] == FX_EXPLODE && g_fxDamage[w] > 0.0)
+			hit += g_fxDamage[w];
+		if (g_chain[w] > 0)
+			hit *= 1.0 + 0.5 * g_chainKeep[w];
 		server_cmd("ls_weapon def %d %s class=%s dmg=%.1f pellets=%d rate=%.3f spread=%.2f range=%.0f rmod=%.3f clip=%d reload=%.2f proj=%.0f mode=%s cost=%d team=%d fx=%s fxr=%.0f role=%s kind=%s",
-			w, BASES[g_base[w]][B_NAME], CLASS_WORDS[g_class[w]], g_damage[w], g_spread[w] == SP_PATTERN ? max(g_nPat[w], 1) : g_pellets[w],
+			w, BASES[g_base[w]][B_NAME], CLASS_WORDS[g_class[w]], hit, g_spread[w] == SP_PATTERN ? max(g_nPat[w], 1) : g_pellets[w],
 			g_rate[w], g_spread[w] == SP_LASER ? 0.0 : g_spreadDeg[w], g_range[w], g_rangeMod[w], g_clip[w], g_reload[w],
 			g_proj[w] != PJ_NONE ? g_projSpeed[w] : 0.0, MODE_WORDS[g_mode[w]], g_price[w], g_offerTeam[w], FX_WORDS[g_fx[w]], g_fxRadius[w], ROLE_WORDS[g_role[w]], KIND_WORDS[g_kind[w]]);
 		server_cmd("ls_weapon offer %d %d", w, g_offer[w] && g_give[w] == GIVE_BUY ? 1 : 0);
@@ -4443,7 +4498,9 @@ stock load_creature_keys()
 	new line[512], cur = -1;
 	while (!feof(f))
 	{
-		fgets(f, line, charsmax(line));
+		/* (nothing read: the end, or not a file at all) */
+		if (!fgets(f, line, charsmax(line)))
+			break;
 		cut_comment(line);
 		if (!line[0])
 			continue;

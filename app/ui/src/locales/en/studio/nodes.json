@@ -20248,7 +20248,7 @@
     },
     "cls~on_ability": {
       "title": "On Ability Used",
-      "help": "Runs after a player uses one of their class's abilities (slot 1, 2 or 3), by its key, a bot, or Use Ability. Leave the class name empty for any.",
+      "help": "Runs after a player uses one of their class's abilities (slot 1 to 16), by its key, a bot, or Use Ability. Leave the class name empty for any.",
       "example": "On Ability Used prints what it gives to the server console.",
       "out": {
         "then": {
@@ -20376,18 +20376,31 @@
       "params": {
         "slot": {
           "label": "Ability",
-          "help": "Pick one: Ability 1, Ability 2, Ability 3.",
+          "help": "Pick one: Ability 1, Ability 2, Ability 3, Ability 4, Ability 5, Ability 6, Ability 7, Ability 8, Ability 9, Ability 10, Ability 11, Ability 12, and 4 more.",
           "choices": {
             "1": "Ability 1",
             "2": "Ability 2",
-            "3": "Ability 3"
+            "3": "Ability 3",
+            "4": "Ability 4",
+            "5": "Ability 5",
+            "6": "Ability 6",
+            "7": "Ability 7",
+            "8": "Ability 8",
+            "9": "Ability 9",
+            "10": "Ability 10",
+            "11": "Ability 11",
+            "12": "Ability 12",
+            "13": "Ability 13",
+            "14": "Ability 14",
+            "15": "Ability 15",
+            "16": "Ability 16"
           }
         }
       }
     },
     "cls~reset_cooldown": {
       "title": "Reset Ability Cooldown",
-      "help": "Ends the cooldown of a player's class ability now (or all three): it's ready again.",
+      "help": "Ends the cooldown of a player's class ability now (or all of them): it's ready again.",
       "example": "When a player spawns, Reset Ability Cooldown runs.",
       "in": {
         "exec": {
@@ -20406,12 +20419,25 @@
       "params": {
         "slot": {
           "label": "Ability",
-          "help": "Pick one: All three, Ability 1, Ability 2, Ability 3.",
+          "help": "Pick one: All of them, Ability 1, Ability 2, Ability 3, Ability 4, Ability 5, Ability 6, Ability 7, Ability 8, Ability 9, Ability 10, Ability 11, and 5 more.",
           "choices": {
-            "0": "All three",
+            "0": "All of them",
             "1": "Ability 1",
             "2": "Ability 2",
-            "3": "Ability 3"
+            "3": "Ability 3",
+            "4": "Ability 4",
+            "5": "Ability 5",
+            "6": "Ability 6",
+            "7": "Ability 7",
+            "8": "Ability 8",
+            "9": "Ability 9",
+            "10": "Ability 10",
+            "11": "Ability 11",
+            "12": "Ability 12",
+            "13": "Ability 13",
+            "14": "Ability 14",
+            "15": "Ability 15",
+            "16": "Ability 16"
           }
         }
       }
