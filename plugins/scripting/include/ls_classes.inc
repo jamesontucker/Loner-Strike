@@ -27,6 +27,7 @@
  *   api_in(id, const list[])             1 when their class is one of list (names, space-separated)
  *   api_menu(id, const only[])           the pick menu as a class changer opens it: only those
  *                                        classes ("" the mode's offer), applied at once
+ *   api_open(id)                         the pick menu as /class opens it; 1 it opened
  *   api_suspend(id, on)                  the class off (1) / back (0): no abilities, stock stats
  *   api_equip(id)                        the class's weapons and armor again (after a mode's own equip)
  *   api_giving(id)                       1 while it's handing them the class's weapons

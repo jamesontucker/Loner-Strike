@@ -19441,3 +19441,46 @@ public task_votekick(tid)
 		g_HackerVoted[id] = false               // (they'll try again if it keeps going)
 	g_HackerKills[id] = 0
 }
+
+// ---- Game Mode Studio's Bot Say (callfunc, no native needed) ----
+
+// api_say(id, line, team): the bot says this line in chat, through the same queue as its own lines;
+// 1 when it's on its way. Nothing for a person, with bot chat off, or an afk bot. At most a line
+// every 1.5 s a bot and, over all of them, 5 at once and then one a second: a mode can't flood chat
+new Float:g_ModeSayAt[33], Float:g_ModeSayLast, Float:g_ModeSayRoom = 5.0
+
+public api_say(id, const line[], team)
+{
+	if (id < 1 || id > MaxClients || !is_user_connected(id) || !is_user_bot(id) || g_Career || !get_pcvar_num(g_pLevel) || bot_afk(id))
+		return 0
+	// plain text: no control or color codes, quotes or format codes ("%s"; "50%" is fine), and not
+	// a chat command, an admin's @ or one of the game's own #texts
+	new text[128], n, i
+	while (line[i] && (line[i] <= ' ' || line[i] == '/' || line[i] == '!' || line[i] == '.' || line[i] == '@' || line[i] == '#'))
+		i++
+	for (; line[i] && n < charsmax(text); i++)
+	{
+		new c = line[i] & 0xFF
+		if (c == '%' && (line[i + 1] == '%' || isalnum(line[i + 1])))
+			continue
+		text[n++] = (c < 32 || c == 127) ? ' ' : c == '"' ? 39 : c
+	}
+	text[n] = 0
+	if (n > 120)
+		utf8_cut(text, 120)
+	trim(text)
+	if (!text[0])
+		return 0
+	new bool:room
+	for (i = 0; i < MAX_PENDING && !room; i++)
+		room = !g_PendBot[i]
+	new Float:now = get_gametime()
+	g_ModeSayRoom = floatmin(g_ModeSayRoom + now - g_ModeSayLast, 5.0)
+	g_ModeSayLast = now
+	if (!room || g_ModeSayRoom < 1.0 || now - g_ModeSayAt[id] < 1.5)
+		return 0
+	g_ModeSayRoom -= 1.0
+	g_ModeSayAt[id] = now
+	queue(id, 0, text, MAX_CHAIN, team != 0, 0.3, "mode_say", true, true)
+	return 1
+}

@@ -59,3 +59,23 @@ export function WeaponPicker({ value, stock, onChange, label, className = "st-fi
     </select>
   );
 }
+
+/** A select of this game's custom weapons only (Game Mode Studio's custom weapon nodes), as
+ *  lsw:<name>; `empty` is what no weapon means there. A plain name (typed by hand, or an agent's)
+ *  is shown as that weapon. */
+export function CustomWeaponPicker({ value, onChange, label, empty, className = "st-field" }: { value: string; onChange: (v: string) => void; label: string; empty: string; className?: string }) {
+  const custom = useCustomWeapons();
+  const at = value && !customName(value) ? customValue(value) : value;
+  const missing = at && !custom.some((c) => customValue(c.name) === at) ? at : null;
+  return (
+    <select className={className} aria-label={label} value={at} onChange={(e) => onChange(e.target.value)}>
+      <option value="">{empty}</option>
+      {custom.map((c) => (
+        <option key={c.name} value={customValue(c.name)}>
+          {c.item ? tr("toolsCommon:weaponPicker.item", { name: c.display || c.name }) : c.display || c.name}
+        </option>
+      ))}
+      {missing && <option value={missing}>{tr("toolsCommon:weaponPicker.missing", { name: customName(missing) ?? "" })}</option>}
+    </select>
+  );
+}

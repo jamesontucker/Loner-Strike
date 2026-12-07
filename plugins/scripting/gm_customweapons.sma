@@ -225,7 +225,7 @@ new Float:g_roundStart;
 new g_sprTrail, g_sprExplode, g_decal;
 new g_fwFire, g_fwKill, g_fwBuy, g_fwEvent, g_fwItem, g_hudSync;
 /* one forward a trigger for Game Mode Studio's weapon events (lsw_ev_<trigger>), equip, item */
-new g_fwEv[TRG_COUNT], g_fwEvEquip, g_fwEvItem;
+new g_fwEv[TRG_COUNT], g_fwEvEquip, g_fwEvItem, g_fwEvBought;
 new g_cDebug, g_cAnywhere, g_cFree;
 new g_msgWeaponList;
 new bool:g_brain;
@@ -338,6 +338,7 @@ public plugin_init()
 	}
 	g_fwEvEquip = CreateMultiForward("lsw_ev_equip", ET_IGNORE, FP_STRING, FP_CELL, FP_CELL, FP_CELL, FP_CELL, FP_ARRAY, FP_ARRAY, FP_FLOAT);
 	g_fwEvItem = CreateMultiForward("lsw_ev_item", ET_IGNORE, FP_STRING, FP_CELL, FP_CELL, FP_CELL, FP_CELL, FP_ARRAY, FP_ARRAY, FP_FLOAT);
+	g_fwEvBought = CreateMultiForward("lsw_ev_bought", ET_IGNORE, FP_STRING, FP_CELL, FP_CELL, FP_CELL, FP_CELL, FP_ARRAY, FP_ARRAY, FP_FLOAT);
 
 	load_offer();
 	creatures_init();
@@ -3988,6 +3989,17 @@ stock why_not(id, w, price, reason[], len)
 	return 0;
 }
 
+/* a weapon or item was bought and paid for (not its ammo): Game Mode Studio's On Custom Weapon
+   Bought, the price as its number */
+stock tell_bought(id, w, price)
+{
+	if (g_fwEvBought <= 0)
+		return;
+	new r, Float:o[3], Float:none[3];
+	pev(id, pev_origin, o);
+	ExecuteForward(g_fwEvBought, r, g_name[w], w, id, id, 0, PrepareArray(_:o, 3), PrepareArray(_:none, 3), float(price));
+}
+
 stock buy(id, w, bool:quiet)
 {
 	if (!(0 <= w < g_n))
@@ -4015,6 +4027,7 @@ stock buy(id, w, bool:quiet)
 			return 0;
 		}
 		cs_set_user_money(id, cs_get_user_money(id) - price);
+		tell_bought(id, w, price);
 		return 1;
 	}
 	/* already holding it: ammo instead */
@@ -4060,6 +4073,7 @@ stock buy(id, w, bool:quiet)
 	cs_set_user_money(id, cs_get_user_money(id) - price);
 	if (get_pcvar_num(g_cDebug))
 		log_amx("[weapons] bought %s by %d for %d", g_name[w], id, price);
+	tell_bought(id, w, price);
 	return 1;
 }
 
@@ -4505,6 +4519,50 @@ public api_disp(w, out[])
 	if (!(0 <= w < g_n))
 		return 0;
 	copy(out, 47, g_disp[w]);
+	return 1;
+}
+
+/* ---- Game Mode Studio's weapon nodes (callfunc, no native needed) ---- */
+
+/* the name of the custom weapon in their hands; 0 and "" for none (or a dead player) */
+public api_held(id, out[])
+{
+	out[0] = 0;
+	new w = (1 <= id <= MaxClients) ? in_hand(id) : -1;
+	if (w < 0)
+		return 0;
+	copy(out, 31, g_name[w]);
+	return 1;
+}
+
+/* do they carry this custom weapon, or this item in the pocket? */
+public api_has(id, const name[])
+	return api_has_w(id, find_weapon(name)) ? 1 : 0;
+
+/* takes it away (all of an item); 1 when they had it. A custom knife leaves the game's own */
+public api_take(id, const name[])
+{
+	new w = find_weapon(name);
+	if (!api_has_w(id, w))
+		return 0;
+	if (g_kind[w] == KIND_ITEM)
+	{
+		g_carry[id][w] = 0;
+		g_hudNext[id] = 0.0;
+		return 1;
+	}
+	new csw = BASES[g_base[w]][B_ID], ent = weapon_ent(id, csw);
+	strip_one(id, ent);
+	if (user_has_weapon(id, csw))
+		return 0;
+	/* (the game removes it a moment later: theirs no more until then) */
+	if (pev_valid(ent))
+	{
+		set_pev(ent, pev_owner, 0);
+		set_pev(ent, pev_impulse, 0);
+	}
+	if (csw == CSW_KNIFE)
+		give_item(id, "weapon_knife");
 	return 1;
 }
 

@@ -484,6 +484,7 @@ One line each: Title (type, category): what it does. In: inputs. Out: outputs.
 - Bot Follow (bot.follow, Bots): Makes a bot follow a player for some seconds. Personality influence: 0 they obey exactly; 50 as usual; 100 each bot's personality and skill decide (a careful one may turn a risky job down, a slow one starts later). In: Bot Player, Follow Player, Personality influence Number.
 - Bot Nature (bot.skill, Bots): A bot's nature, as the bot brain plays it: Skill, Aggression, Teamwork and Greed (0-100) and its playstyle (rusher, lurker, careful, camper...). People read 0 and empty. In: Bot Player. Out: Skill Number, Aggression Number, Teamwork Number, Greed Number, Playstyle Text.
 - Bot Trait (bot.trait, Bots): Is the bot bold, cautious, a team player, a loner, greedy, skilled or a novice (as the bot brain sees it)? False for people. In: Bot Player. Out: Has it Yes/No.
+- Bot Say (bot.say, Bots): Makes a bot say a line in chat, to everyone or only its team. Wire Text from Format Text or a variable to build it; a Value wired in goes after the text. Nothing for a person. Said is no when it didn't (bot chat off, or too many lines at once). In: Bot Player, Text Text, Value Anything. Out: Said Yes/No.
 - Bot Free (bot.release, Bots): Lets a bot do as it likes again. In: Bot Player.
 - Load Map Pack (comp.load_pack, Components): Loads another mode's map pack for this map (configs/gamemodes/components/<map>.<pack>.ini): br, laststand...
 - Start Component (comp.start, Components): Starts a component that waits to be started (a zone shrinker with start_delay -1). In: Component Entity.
@@ -825,13 +826,20 @@ One line each: Title (type, category): what it does. In: inputs. Out: outputs.
 - On Weapon Equip (wpn.on_equip, Weapons): Runs when a player takes a custom weapon out. Out: Player Player, Weapon Text.
 - On Weapon Kill (wpn.on_kill, Weapons): Runs when a custom weapon kills: the killer, the victim and where they fell. Out: Killer Player, Weapon Text, Victim Player, Position Vector.
 - On Item Used (wpn.on_item, Weapons): Runs when a Weapon Studio item is picked up (touch items) or used from the pocket (carried items). Out: Player Player, Item Text, Used from the pocket Yes/No.
+- On Custom Weapon Bought (wpn.on_bought, Weapons): Runs when a player or bot buys a custom weapon or item (Weapon Studio): from the weapons menu, the console or a bot's own buying. Not its ammo, and not one they're given or find. Leave the weapon name empty for any. Out: Player Player, Weapon Text, Price Number.
+- Get Held Custom Weapon (wpn.held, Weapons): The custom weapon (Weapon Studio) in a player's hands: its name, like plasma_rifle. Empty text for one of the game's own weapons or a dead player. In: Player Player. Out: Weapon Text.
+- Is Holding Custom Weapon (wpn.is_holding, Weapons): Is this custom weapon (Weapon Studio) in the player's hands? Leave the weapon empty for any custom weapon. In: Player Player, Weapon Text. Out: Holding Yes/No.
+- Has Custom Weapon (wpn.has, Weapons): Does the player carry this custom weapon (in their hands or not), or have this item in their pocket? No for a dead player. In: Player Player, Weapon Text. Out: Has it Yes/No.
+- Take Custom Weapon (wpn.take, Weapons): Takes a custom weapon away from a player (or all they have of an item); their other weapons stay. Taken is no when they didn't have it, they're dead, or custom weapons aren't running. In: Player Player, Weapon Text. Out: Taken Yes/No.
+- Open Weapons Menu (wpn.menu, Weapons): Opens the custom weapons menu for a player, as saying /weapons does: the ones this mode offers their team. Buying still follows the mode's rules (buy zone, buy time, money). Opened is no for bots, or where the mode offers none. In: Player Player. Out: Opened Yes/No.
 - On Class Chosen (cls.on_chosen, Classes): Runs when a player gets a class (Class Studio): picked from the menu, handed out by the mode, or set by Set Class. It runs as the class is applied at spawn. Leave the class name empty for any. Out: Player Player, Class Text.
-- On Ability Used (cls.on_ability, Classes): Runs after a player uses one of their class's abilities (slot 1, 2 or 3), by its key, a bot, or Use Ability. Leave the class name empty for any. Out: Player Player, Class Text, Slot Number.
+- On Ability Used (cls.on_ability, Classes): Runs after a player uses one of their class's abilities (slot 1 to 16), by its key, a bot, or Use Ability. Leave the class name empty for any. Out: Player Player, Class Text, Slot Number.
 - Set Class (cls.set, Classes): Makes a player that class now (Class Studio's name, like medic): its health, speed, model, weapons and abilities. An empty class takes their class away. Done is no when gm_classes isn't running or there's no such class. In: Player Player, Class Text. Out: Done Yes/No.
 - Get Class (cls.get, Classes): The class a player has now (its name, like medic), or empty text for none. In: Player Player. Out: Class Text.
 - Class Is (cls.is, Classes): Is the player's class this one? Several names with spaces between: any of them. In: Player Player, Class Text. Out: Is it Yes/No.
 - Use Ability (cls.use_ability, Classes): Uses one of the player's class abilities as if they pressed its key (its cooldown and uses count). Ran is no when it's cooling down, out of uses, or they have no such ability. In: Player Player. Out: Ran Yes/No.
-- Reset Ability Cooldown (cls.reset_cooldown, Classes): Ends the cooldown of a player's class ability now (or all three): it's ready again. In: Player Player.
+- Reset Ability Cooldown (cls.reset_cooldown, Classes): Ends the cooldown of a player's class ability now (or all of them): it's ready again. In: Player Player.
+- Open Class Menu (cls.menu, Classes): Opens the class menu for a player, as saying /class does: the mode's classes, picked by its rules. Opened is no for bots, or where players don't pick (no classes, or the mode hands them out). In: Player Player. Out: Opened Yes/No.
 
 ## Game Mode Studio pin types (compact)
 

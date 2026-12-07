@@ -2905,6 +2905,21 @@ public api_menu(id, const only[])
 	return 1;
 }
 
+/* Game Mode Studio's Open Class Menu: the menu /class opens, with the mode's rules. 0, and nothing
+   said, where there's nothing to pick (a bot, no classes, a mode that hands them out, a ZP mode) */
+public api_open(id)
+{
+	if (!(1 <= id <= MaxClients) || !is_user_connected(id) || is_user_bot(id) || zp_owned(id))
+		return 0;
+	g_menuStation[id] = false;
+	g_menuOnly[id][0] = 0;
+	new list[MAX_C];
+	if (!menu_list(id, list) || (g_pick != PICK_MENU && g_modeFile))
+		return 0;
+	show_class_menu(id);
+	return 1;
+}
+
 /* 1 when the player's class is one of list[] (names, space-separated) */
 public api_in(id, const list[])
 {
