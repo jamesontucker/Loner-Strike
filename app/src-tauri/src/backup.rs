@@ -427,6 +427,12 @@ pub fn runtime(rel: &str) -> bool {
         || (l.starts_with(DATA) && (crate::prefs::SETUP_SKIP.contains(&name) || crate::gamesecrets::is_old_copy(name)))
 }
 
+/// The server's name and join password (friends.ini; friends.json in a backup from before 1.2).
+fn is_join_file(rel: &str) -> bool {
+    let low = rel.to_ascii_lowercase();
+    low.strip_prefix(DATA).is_some_and(|n| n == crate::gamesecrets::FRIENDS || crate::gamesecrets::RENAMED.iter().any(|(old, new, _)| *new == crate::gamesecrets::FRIENDS && n == *old))
+}
+
 /// A path from a backup, if it's safe to write inside a game folder: relative, "/"
 /// separated, plain names (no "..", no drive letters), and no scripts or programs that
 /// could be run. Program libraries are checked separately (`library`).
@@ -2023,7 +2029,6 @@ impl Restore {
     fn files(&self, job: &Job, gdir: &Path, reader: &mut Reader) -> Result<Vec<String>, String> {
         let mut notes = Vec::new();
         let remote = self.entry().is_some_and(|e| e.remote.is_some());
-        let friends = format!("{DATA}friends.json");
         let items: Vec<&Item> = self.m.files.iter().filter(|i| i.kind != "mod" && self.wants(&i.part)).collect();
         let mut counts: BTreeMap<String, usize> = BTreeMap::new();
         let (mut odd, mut owned, mut compiled) = (0, Vec::new(), 0);
@@ -2067,7 +2072,9 @@ impl Restore {
                 odd += 1;
                 continue;
             };
-            if it.path.eq_ignore_ascii_case(&friends) {
+            // the name and join password are written below: the backup's file has no password, and
+            // would take the live one away
+            if is_join_file(&it.path) {
                 continue;
             }
             if own_plugin_path(&it.path.to_ascii_lowercase()) && !own_plugin_ok(&it.path, &mine, &setups) {
@@ -2180,7 +2187,7 @@ impl Restore {
             .m
             .files
             .iter()
-            .find(|i| i.path.eq_ignore_ascii_case(&friends) && self.wants(&i.part))
+            .find(|i| is_join_file(&i.path) && self.wants(&i.part))
             .and_then(|i| reader.bytes(&zip_name(&self.prefix, i)))
             .and_then(|b| serde_json::from_slice::<Value>(&b).ok())
             .map(|v| text(&v["name"]))
@@ -2191,7 +2198,8 @@ impl Restore {
         std::fs::create_dir_all(&data).map_err(|e| e.to_string())?;
         match &entry {
             Some(e) => {
-                // the name and join password (friends.json and friends.cfg, as Server settings writes them)
+                // the name and join password (friends.ini and friends.cfg, as Server settings writes them):
+                // the one here stays unless the backup's passwords are being restored
                 let pw = join_pw.clone().unwrap_or_else(|| servers::join_password(e));
                 servers::write_join(&data, &e.name, &pw, servers::bots_when_empty(e), e.ls_listed)?;
                 for f in ["banned.cfg", "listip.cfg"] {
@@ -3440,6 +3448,28 @@ mod tests {
         assert!(rec.data.files["sound/zp/extra.wav"].backup.is_none());
         assert_eq!(std::fs::read_to_string(g.join("liblist.gam")).unwrap(), "valve");
         let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// No secret file here, under its old name or its new one, is ever replaced by a backup's:
+    /// each is left out altogether, or is the join file, which `files` writes itself.
+    #[test]
+    fn live_secrets_arent_replaced() {
+        use crate::gamesecrets::{FRIENDS, OWNER_PASSWORDS, RENAMED};
+        let names = RENAMED.iter().flat_map(|(old, new, _)| [*old, *new]).chain([OWNER_PASSWORDS, "friends.old.ini", "panel_rcon.old2.ini", "friends.cfg"]);
+        for n in names {
+            let path = format!("{DATA}{n}");
+            for p in [path.clone(), path.to_uppercase().replace(&DATA.to_uppercase(), DATA)] {
+                assert!(runtime(&p) || is_join_file(&p), "{p}");
+                assert!(checked(&item(&p, part_of(&p, false), "config")).is_none() || is_join_file(&p), "{p}");
+                for kind in ["custom", "pack", "mod", "studio"] {
+                    assert!(PARTS.iter().all(|(part, _)| checked(&item(&p, part, kind)).is_none()), "{p} as {kind}");
+                }
+            }
+        }
+        for n in [FRIENDS, "friends.json"] {
+            assert!(is_join_file(&format!("{DATA}{n}")));
+        }
+        assert!(!is_join_file("friends.ini") && !is_join_file(&format!("{DATA}x/friends.ini")));
     }
 
     #[test]
