@@ -1591,7 +1591,7 @@ pub fn engine_update_pending(e: &Entry) -> bool {
     engine_pending_path(e).exists()
 }
 
-pub(crate) fn hold_engine_update(e: &Entry) -> Result<(), String> {
+fn hold_engine_update(e: &Entry) -> Result<(), String> {
     sys::write_atomic(&engine_pending_path(e), b"1\n").map_err(|err| crate::i18n::Msg::new("servers.couldntNoteUpdateServers", "Couldn't note the update in the server's folder ({{reason}}).").arg("reason", &err).en())
 }
 
@@ -1887,15 +1887,6 @@ fn sync_files(e: &Entry, mode: Send, progress: &dyn Fn(u64, u64)) -> Result<(usi
         // a new server: the template's admins, mutes and map lists go up once
         changed.extend(MACHINE_KEPT.iter().filter(|k| e.dir.join(&e.game).join(k).is_file()).map(|k| k.to_string()));
     }
-    if !changed.is_empty() || !gone.is_empty() {
-        // what's sent is unpacked outside the game's sandbox: not over a link to what it may not
-        // touch. (Known limit, as before 1.2: a running hacked server could leave one between this
-        // and the upload. For 1.2.1: unpack in the sandbox too, owners' own links still followed.)
-        let (code, out) = crate::remote::exec(r, &crate::remote::links_sh(&e.id))?;
-        if code != 0 {
-            return Err(crate::remote::refused(&out).unwrap_or_else(|| crate::i18n::Msg::new("servers.didntWorkMachine", "It didn't work on the machine ({{last}}).").arg("last", &out.trim().chars().take(160).collect::<String>()).en()));
-        }
-    }
     if !changed.is_empty() {
         crate::remote::upload_dir_with(r, &e.dir.join(&e.game), &to, &|rel: &Path| changed.contains(&rel.to_string_lossy().replace('\\', "/")), progress)?;
     }
@@ -2100,7 +2091,7 @@ pub fn write_service(e: &Entry) -> Result<(), String> {
         }
         Ok(_) => {
             set(true);
-            Err(crate::remote::refused(&said).unwrap_or_else(|| crate::i18n::Msg::new("servers.savedHereButServers", "Saved here, but the server's service couldn't be updated. It's tried again before the server next starts.").en()))
+            Err(crate::remote::problem(&said).unwrap_or_else(|| crate::i18n::Msg::new("servers.savedHereButServers", "Saved here, but the server's service couldn't be updated. It's tried again before the server next starts.").en()))
         }
         Err(err) => {
             set(true);
@@ -2209,7 +2200,7 @@ pub(crate) fn machine_setup(job: &setup::Job, r: &crate::remote::RemoteInfo, id:
     ];
     let mut failed = String::new();
     let mut last = String::new();
-    let script = format!("{} flock {} bash -s", crate::remote::setup_env(id, g), crate::remote::setup_lock(id));
+    let script = format!("{} {} bash -s", crate::remote::setup_env(id, g), crate::remote::ONE_AT_A_TIME);
     let code = crate::remote::exec_stream(r, &script, crate::remote::SETUP_SH.as_bytes(), |line| {
         if let Some(stage) = line.strip_prefix("@@STEP ") {
             if let Some((_, f, text)) = STAGES.iter().find(|(s, _, _)| *s == stage) {
@@ -2224,7 +2215,10 @@ pub(crate) fn machine_setup(job: &setup::Job, r: &crate::remote::RemoteInfo, id:
         }
     })?;
     if code != 0 {
-        return Err(if !failed.is_empty() { failed } else if !last.is_empty() { format!("Setup on the server stopped: {last}") } else { "Setup on the server stopped.".into() });
+        if code == 75 {
+            return Err(crate::i18n::Msg::new("remote.setupBusy", "Another setup is still running on that machine. Try again in a few minutes.").en());
+        }
+        return Err(if !failed.is_empty() { failed } else if let Some(why) = crate::remote::problem(&last) { why } else if !last.is_empty() { format!("Setup on the server stopped: {last}") } else { "Setup on the server stopped.".into() });
     }
     Ok(())
 }

@@ -15,8 +15,8 @@
 //! - Swap: `files` are going in, the old ones are in .update/old. Found later (the app closed, the
 //!   power went), they're put back: each one that's as the update left it. One someone changed
 //!   since is kept. Safe to do again, from any point.
-//! - Machine: a Linux server's machine is being updated (setup_api.rs).
-//! - Start: that's settled (the update's in, or put back); only its start is left.
+//! - Start: that's settled (the update's in, or put back); only its start is left. (And for a Linux
+//!   server, whose copy here this is, its machine's part: setup_api.rs machine_part.)
 //! And .update/run: whether it's to run after (it was running, or the last Start or Stop pressed).
 
 use serde::{Deserialize, Serialize};
@@ -41,7 +41,6 @@ pub struct Change {
 pub enum State {
     Stopping,
     Swap,
-    Machine,
     Start,
 }
 
@@ -372,20 +371,6 @@ pub fn set_state(dir: &Path, state: State) -> Result<(), String> {
     write(dir, &Journal { state, files }).map_err(|e| e.to_string())
 }
 
-/// Where a Linux server's record of what was sent to its machine is kept meanwhile
-pub fn sent_record(dir: &Path) -> PathBuf {
-    dir.join(WORK).join("uploaded.json")
-}
-
-/// Notes that the update of a Linux server's machine is a new bot brain's
-pub fn set_brain(dir: &Path) -> std::io::Result<()> {
-    put_bytes(&dir.join(WORK).join("brain"), b"1")
-}
-
-pub fn brain(dir: &Path) -> bool {
-    dir.join(WORK).join("brain").is_file()
-}
-
 /// The prepared files go in. An Err: the server is as it was (or, if a file couldn't be put back,
 /// `settle` does it later: it isn't started before).
 pub fn swap(dir: &Path, changes: &[Change]) -> Result<(), Why> {
@@ -443,16 +428,11 @@ fn put_back(dir: &Path, files: &[Change]) -> Result<(), String> {
 
 /// An update that didn't finish is settled: what it changed is put back. Some: whether the server
 /// is to run (then `finish`); None: there's none. An Err: not yet (the server mustn't start).
-/// A machine's part is the caller's (`machine`).
-pub fn settle(dir: &Path, machine: impl FnOnce() -> Result<(), String>) -> Result<Option<bool>, String> {
+pub fn settle(dir: &Path) -> Result<Option<bool>, String> {
     let Some(j) = read(dir)? else { return Ok(None) };
     match j.state {
         State::Stopping => set_state(dir, State::Start)?,
         State::Swap => put_back(dir, &j.files)?,
-        State::Machine => {
-            machine()?;
-            set_state(dir, State::Start)?;
-        }
         State::Start => {}
     }
     Ok(Some(wanted(dir)))
@@ -535,10 +515,6 @@ mod tests {
         CUT.with(|c| c.set(n));
     }
 
-    fn no_machine() -> Result<(), String> {
-        Ok(())
-    }
-
     #[test]
     fn an_update_goes_in() {
         let d = server("in");
@@ -550,10 +526,10 @@ mod tests {
         assert!(begin(&d, true).is_err(), "never over one that isn't settled");
         swap(&d, &c).unwrap();
         assert!(is(&d, NEW));
-        assert_eq!(settle(&d, no_machine), Ok(Some(true)), "in: only its start is left");
+        assert_eq!(settle(&d), Ok(Some(true)), "in: only its start is left");
         assert!(is(&d, NEW));
         finish(&d);
-        assert_eq!(settle(&d, no_machine), Ok(None));
+        assert_eq!(settle(&d), Ok(None));
         assert!(is(&d, NEW) && !d.join(STAGE).exists() && !d.join(WORK).exists());
         let _ = std::fs::remove_dir_all(&d);
     }
@@ -575,16 +551,16 @@ mod tests {
             // putting it back is cut off too, at every point
             for m in 0.. {
                 cut(Some(m));
-                let r = settle(&d, no_machine);
+                let r = settle(&d);
                 cut(None);
                 if r.is_ok() {
                     break;
                 }
                 assert!(m < 100);
             }
-            let run = settle(&d, no_machine).unwrap();
+            let run = settle(&d).unwrap();
             assert_eq!(run, begun.then_some(true), "cut at {n}: whether it was running");
-            assert_eq!(settle(&d, no_machine).unwrap(), run, "safe to do again");
+            assert_eq!(settle(&d).unwrap(), run, "safe to do again");
             if is(&d, NEW) {
                 went_in += 1;
             } else {
@@ -620,7 +596,7 @@ mod tests {
         assert!(!is(&d, OLD) && !is(&d, NEW), "cut off in the middle");
         assert!(begin(&d, false).is_err());
         assert!(!is(&d, OLD));
-        assert_eq!(settle(&d, no_machine), Ok(Some(true)));
+        assert_eq!(settle(&d), Ok(Some(true)));
         assert!(is(&d, OLD));
         let _ = std::fs::remove_dir_all(&d);
     }
@@ -640,7 +616,7 @@ mod tests {
         begin(&d, true).unwrap();
         assert_eq!(swap(&d, &c), Err(Why::Edited("cstrike/motd.txt".into())));
         assert_eq!(text(&d, "swds.dll").as_deref(), Some("old engine"), "nothing changed");
-        settle(&d, no_machine).unwrap();
+        settle(&d).unwrap();
         finish(&d);
         put_text(&d, "cstrike/motd.txt", "old");
         // cut off in the middle, then edited, then put back: the edits stay
@@ -655,7 +631,7 @@ mod tests {
         for f in ["cstrike/addons/amxmodx/configs/weapons.ini", "cstrike/motd.txt"] {
             put_text(&d, f, "mine");
         }
-        settle(&d, no_machine).unwrap();
+        settle(&d).unwrap();
         for f in ["cstrike/addons/amxmodx/configs/weapons.ini", "cstrike/motd.txt"] {
             assert_eq!(text(&d, f).as_deref(), Some("mine"), "{f}");
         }
@@ -685,7 +661,7 @@ mod tests {
         assert!(matches!(swap(&d, &c), Err(Why::Failed(why)) if why.contains("cstrike/dlls/mp.dll")));
         assert!(untouched());
         assert_eq!(text(&d, "swds.dll").as_deref(), Some("old engine"));
-        settle(&d, no_machine).unwrap();
+        settle(&d).unwrap();
         finish(&d);
         // ... in the middle of it: not put back through it either, so not settled until it's gone
         std::fs::remove_file(d.join("cstrike/dlls")).unwrap();
@@ -698,10 +674,10 @@ mod tests {
         std::fs::rename(d.join("cstrike/dlls"), d.join("aside")).unwrap();
         put_text(&out, "mp.dll", "new");
         symlink(&out, d.join("cstrike/dlls")).unwrap();
-        assert!(settle(&d, no_machine).is_err() && text(&out, "mp.dll").as_deref() == Some("new"));
+        assert!(settle(&d).is_err() && text(&out, "mp.dll").as_deref() == Some("new"));
         std::fs::remove_file(d.join("cstrike/dlls")).unwrap();
         std::fs::rename(d.join("aside"), d.join("cstrike/dlls")).unwrap();
-        assert_eq!(settle(&d, no_machine), Ok(Some(true)));
+        assert_eq!(settle(&d), Ok(Some(true)));
         assert!(is(&d, OLD));
         finish(&d);
         // ... under the names of the copy, the journal's folder or a temporary file
@@ -724,16 +700,10 @@ mod tests {
         let d = server("wish");
         begin(&d, true).unwrap();
         want(&d, false).unwrap();
-        assert_eq!(settle(&d, no_machine), Ok(Some(false)));
+        assert_eq!(settle(&d), Ok(Some(false)));
         want(&d, true).unwrap();
-        assert_eq!(settle(&d, no_machine), Ok(Some(true)));
+        assert_eq!(settle(&d), Ok(Some(true)));
         finish(&d);
-        // a Linux server's machine that can't be reached yet: not settled, tried again
-        begin(&d, true).unwrap();
-        set_state(&d, State::Machine).unwrap();
-        assert!(settle(&d, || Err("away".into())).is_err() && pending(&d));
-        assert_eq!(settle(&d, no_machine), Ok(Some(true)));
-        assert_eq!(settle(&d, || panic!("only once")), Ok(Some(true)));
         let _ = std::fs::remove_dir_all(&d);
     }
 
@@ -754,7 +724,7 @@ mod tests {
         assert!(matches!(swap(&d, &c), Err(Why::Failed(why)) if why.contains("mp.dll")));
         drop(held);
         assert!(is(&d, OLD));
-        assert_eq!(settle(&d, no_machine), Ok(Some(true)));
+        assert_eq!(settle(&d), Ok(Some(true)));
         finish(&d);
         let c = prepare(&d);
         begin(&d, true).unwrap();
