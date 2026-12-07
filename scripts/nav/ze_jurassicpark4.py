@@ -192,10 +192,10 @@ def main():
         return z_at(b, *clamp(B)) - z_at(a, *clamp(A))
     dropped = 0
     for r in recs:
-        if r['box'][0] < -700 and r['box'][1] < -1200 and r['box'][2] < -880:
-            continue
+        lake = r['box'][0] < -700 and r['box'][1] < -1200 and r['box'][2] < -880
         for d in range(4):
-            keep = [j for j in r['dirs'][d] if j not in by or rise(r, by[j]) <= 62.0]
+            # (out of the lake: what stands no more than a hop over its water)
+            keep = [j for j in r['dirs'][d] if j not in by or rise(r, by[j]) <= 62.0 or (lake and by[j]['box'][2] < -890.0)]
             dropped += len(r['dirs'][d]) - len(keep)
             r['dirs'][d] = keep
     print(dropped, 'links up walls taken out')
