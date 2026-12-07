@@ -1304,11 +1304,11 @@ public globalHud(id){
 	
 	if(sql == Empty_Handle){
 		set_hudmessage(215, 15, 15, -1.0, 0.35, 0, 0.5, 1.0, 0.0, 1.0);
-		show_hudmessage(id, "Wystapil blad przy probie nawiazania polaczenia z baza danych!");
+		show_hudmessage(id, "Couldn't connect to the database!");
 		set_hudmessage(15, 215, 15, -1.0, 0.35, 0, 0.5, 1.0, 0.0, 1.0);
-		show_hudmessage(id, "^nNapisz do %s'a jesli to widzisz!", AUTHOR);
+		show_hudmessage(id, "^n(%s's Base Builder)", AUTHOR);
 		set_hudmessage(215, 215, 15, -1.0, 0.35, 0, 0.5, 1.0, 0.0, 1.0);
-		show_hudmessage(id, "^n^nTeraz nic sie nie zapisuje!");
+		show_hudmessage(id, "^n^nNothing is being saved now!");
 		set_task(1.0, "globalHud" ,id+ TASK_GLOBAL);
 		return PLUGIN_CONTINUE;
 	}
@@ -1327,10 +1327,10 @@ public globalHud(id){
 		if( get_user_team(id) == USER_ZOMBIE) iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n|^t%s Zombie^t|^n", classesZombies[userClass[id]][0]) ;
 		else if(get_user_team(id) == USER_HUMAN && hasClassHuman(id, userClassHuman[id])) iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n|^t%s - Lv: %d - XP: %0.2f%%^t|^n", classesHuman[userClassHuman[id]][0],  userHumanLevel[id][userClassHuman[id]], (userExpClass[id][userClassHuman[id]]*100.0/needXpClass(userHumanLevel[id][userClassHuman[id]])));
 		
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "|^tPostac - Lv: %d - XP: %0.2f%%^t|^n", userLevel[id], (userExp[id]*100.0/needXp(id, userLevel[id])));
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "|^tTwoje Zycie: %s^t|^n", formatNumber(get_user_health(id)));
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "|^tBrylki: %s^t|^tBilans: %s^t|^n",formatNumber(userNugget[id]), formatNumber( userNuggetCollectedRound[id]));
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "|^tKosci: %s^t|^n",formatNumber(userBone[id]));
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "|^tYou - Lv: %d - XP: %0.2f%%^t|^n", userLevel[id], (userExp[id]*100.0/needXp(id, userLevel[id])));
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "|^tHealth: %s^t|^n", formatNumber(get_user_health(id)));
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "|^tNuggets: %s^t|^tThis round: %s^t|^n",formatNumber(userNugget[id]), formatNumber( userNuggetCollectedRound[id]));
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "|^tBones: %s^t|^n",formatNumber(userBone[id]));
 		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n");
 		
 		static symbolLevel, weapon;
@@ -1339,25 +1339,25 @@ public globalHud(id){
 		
 		if(equal(allGuns[userWeaponSelect[id]][0], weapons[get_user_weapon(id)])){
 			
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^t%s^tBron: %s (Lv: %d/%d)^n", symbolsCustom[symbolLevel], allGuns[userWeaponSelect[id]][1], userWeaponLevel[id][weapon], str_to_num(allGuns[userWeaponSelect[id]][4]));
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^t%s^tGun: %s (Lv: %d/%d)^n", symbolsCustom[symbolLevel], allGuns[userWeaponSelect[id]][1], userWeaponLevel[id][weapon], str_to_num(allGuns[userWeaponSelect[id]][4]));
 			
 			if( userWeaponLevel[id][weapon] <  str_to_num(allGuns[userWeaponSelect[id]][4]))
-				iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^t%s^tZabici: %d %s %d^n",symbolsCustom[symbolLevel], userWeaponKill[id][weapon],symbolsCustom[SYMBOL_LINE],  needKills(id , weapon, userWeaponLevel[id][weapon])-userWeaponKill[id][weapon]);
-			 else iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^t%s^tZabici: %d^n",symbolsCustom[symbolLevel], userWeaponKill[id][weapon]);
+				iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^t%s^tKills: %d %s %d^n",symbolsCustom[symbolLevel], userWeaponKill[id][weapon],symbolsCustom[SYMBOL_LINE],  needKills(id , weapon, userWeaponLevel[id][weapon])-userWeaponKill[id][weapon]);
+			 else iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^t%s^tKills: %d^n",symbolsCustom[symbolLevel], userWeaponKill[id][weapon]);
 	
 			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^t%s^tDmg: +%0.2f%%^n^n", symbolsCustom[symbolLevel], userWeaponDamage[id][weapon]);
 		
 		}
-		if( newAwardLeft > 0)	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "-^tNagroda: %d:%s%d:%s%d^n", ( newAwardLeft / HOUR ), ( newAwardLeft / MINUTE % MINUTE )<10?"0":"", ( newAwardLeft / MINUTE % MINUTE ), (newAwardLeft%MINUTE)<10?"0":"", ( newAwardLeft %MINUTE ));
-		else			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "-^tNagroda: Do odebrania^n");
-		if(newLeftExp > 0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,"-^tZwoj Doswiadczenia: %d:%s%d:%s%d^n",  ( newLeftExp / HOUR ),(newLeftExp / MINUTE % MINUTE)<10?"0":"", ( newLeftExp / MINUTE % MINUTE ), (newLeftExp%MINUTE)<10?"0":"", ( newLeftExp %MINUTE ));
-		if(newLeftNugget > 0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,"-^tZwoj Szczescia: %d:%s%d:%s%d^n",  ( newLeftNugget / HOUR ),(newLeftNugget / MINUTE % MINUTE)<10?"0":"", ( newLeftNugget / MINUTE % MINUTE ), (newLeftNugget%MINUTE)<10?"0":"", ( newLeftNugget %MINUTE ));
+		if( newAwardLeft > 0)	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "-^tReward: %d:%s%d:%s%d^n", ( newAwardLeft / HOUR ), ( newAwardLeft / MINUTE % MINUTE )<10?"0":"", ( newAwardLeft / MINUTE % MINUTE ), (newAwardLeft%MINUTE)<10?"0":"", ( newAwardLeft %MINUTE ));
+		else			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "-^tReward: ready^n");
+		if(newLeftExp > 0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,"-^tXP scroll: %d:%s%d:%s%d^n",  ( newLeftExp / HOUR ),(newLeftExp / MINUTE % MINUTE)<10?"0":"", ( newLeftExp / MINUTE % MINUTE ), (newLeftExp%MINUTE)<10?"0":"", ( newLeftExp %MINUTE ));
+		if(newLeftNugget > 0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,"-^tLuck scroll: %d:%s%d:%s%d^n",  ( newLeftNugget / HOUR ),(newLeftNugget / MINUTE % MINUTE)<10?"0":"", ( newLeftNugget / MINUTE % MINUTE ), (newLeftNugget%MINUTE)<10?"0":"", ( newLeftNugget %MINUTE ));
 
 		if(!(bonus == -1)){
 			static Float:coolDown;
 			coolDown = floatsub(userClassUsed[id][bonus], get_gametime());
-			if(userSkillLast[id][bonus] > get_gametime() )  iLen += format(gText[iLen], sizeof(gText)-iLen-1,  "-^t%s: W trakcie^n",  bonusClass[bonus][0]);
-			else if( coolDown <= 0.0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,  "-^t%s: Do uzycia^n",  bonusClass[bonus][0]);
+			if(userSkillLast[id][bonus] > get_gametime() )  iLen += format(gText[iLen], sizeof(gText)-iLen-1,  "-^t%s: on now^n",  bonusClass[bonus][0]);
+			else if( coolDown <= 0.0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,  "-^t%s: ready^n",  bonusClass[bonus][0]);
 			else iLen += format(gText[iLen], sizeof(gText)-iLen-1,"-^t%s: %0.1f^n",  bonusClass[bonus][0], coolDown);
 		}
 		static Float:cdUn, Float:cdSn, Float:cdMg;
@@ -1366,9 +1366,9 @@ public globalHud(id){
 		cdMg = floatsub(userMiniGun[id], get_gametime());
 		
 		
-		if( cdUn >= 0.0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,"-^tBezlik: %0.1f^n",  cdUn);
-		if( cdSn >= 0.0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,"-^tAutoKampa: %0.1f^n",  cdSn);
-		if( cdMg >= 0.0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,"-^tKrowa: %0.1f^n",  cdMg);
+		if( cdUn >= 0.0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,"-^tUnlimited ammo: %0.1f^n",  cdUn);
+		if( cdSn >= 0.0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,"-^tAuto sniper: %0.1f^n",  cdSn);
+		if( cdMg >= 0.0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,"-^tM249: %0.1f^n",  cdMg);
 		
 		
 		if( iLen > 0  ){
@@ -1380,9 +1380,9 @@ public globalHud(id){
 		iLen=0;
 		if(userExpShow[id] > 0.0 || userNuggetShow[id] > 0 || userBoneShow[id] > 0){  
 			
-			if(userExpShow[id]) 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n[ +%0.2f EXP'a %s ]",userExpShow[id], (typeExpClass[userGiveClassExp[id]][1]));
-			if(userNuggetShow[id]) 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n[ +%d Brylek ]",userNuggetShow[id]);
-			if(userBoneShow[id]) 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n[ +%d Kosci ]",userBoneShow[id]);
+			if(userExpShow[id]) 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n[ +%0.2f XP %s ]",userExpShow[id], (typeExpClass[userGiveClassExp[id]][1]));
+			if(userNuggetShow[id]) 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n[ +%d nuggets ]",userNuggetShow[id]);
+			if(userBoneShow[id]) 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n[ +%d bones ]",userBoneShow[id]);
 			
 			if( iLen > 0  ){
 				set_hudmessage(userHud[id][PLAYER_HUD_RED], userHud[id][PLAYER_HUD_GREEN], userHud[id][PLAYER_HUD_BLUE],-1.0, -1.0, 0, 0.0, 0.2, 0.0, 0.05);
@@ -1396,10 +1396,10 @@ public globalHud(id){
 			
 			if( userNoClip[id] ) 	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "[NoClip]^n");
 			if( userGodMod[id] ) 	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "[GodMod]^n");
-			if( userAllowBuild[id] ) iLen += format(gText[iLen], sizeof(gText)-1-iLen, "[Budowanie]^n");
-			if( userPush[id]) 	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "[Odpychanie]^n");
+			if( userAllowBuild[id] ) iLen += format(gText[iLen], sizeof(gText)-1-iLen, "[Build]^n");
+			if( userPush[id]) 	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "[Push]^n");
 		
-			if( got >= 0.0 ) 		iLen += format(gText[iLen], sizeof(gText)-1-iLen, "[God + Odpychanie - %0.1f]^n",  got);
+			if( got >= 0.0 ) 		iLen += format(gText[iLen], sizeof(gText)-1-iLen, "[God + push - %0.1f]^n",  got);
 			
 			if( iLen > 0  ){
 				set_dhudmessage(userHud[id][PLAYER_HUD_RED], userHud[id][PLAYER_HUD_GREEN], userHud[id][PLAYER_HUD_BLUE], -1.0, 0.70, 0, 0.1, 0.1, 0.1, 0.1);
@@ -1409,7 +1409,7 @@ public globalHud(id){
 	
 		iLen = 0;
 		if( userHudMoving[id] != 0 ){
-			iLen += format(gText[iLen], sizeof(gText)-1-iLen, "Porusza Toba admin %s", userName[userHudMoving[id]]);
+			iLen += format(gText[iLen], sizeof(gText)-1-iLen, "An admin is moving you: %s", userName[userHudMoving[id]]);
 			
 			if(iLen > 0 ){
 				set_dhudmessage(85, 255, 170, -1.0, -1.0, 0, 0.0, 0.20, 0.01, 0.02);
@@ -1426,7 +1426,7 @@ public globalHud(id){
 				if( needHelp[i] == -1 ) continue;
 		
 				count ++;
-				if(count == 1) iLen += format(gText[iLen], sizeof(gText)-1-iLen, "Potrzebuje pomocy:^n");
+				if(count == 1) iLen += format(gText[iLen], sizeof(gText)-1-iLen, "Needs help:^n");
 				iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^t%d. %s^n", (count), userName[needHelp[i]]);
 			
 			}

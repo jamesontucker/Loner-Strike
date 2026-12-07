@@ -26,19 +26,19 @@ public timerStart(){
 	
 	if(hourTime)  format(happy, sizeof(happy), "[ HAPPY HOUR TIME - /happy ]^n", happyHourDesc[randomHappyHour][0]);
 	
-	if(clockStop) format(gRound, sizeof(gRound), "Zatrzymane");
+	if(clockStop) format(gRound, sizeof(gRound), "Stopped");
 	else  {	
 		if (buildTime){
 			if (!gTime) startPrep();
-			format(gRound, sizeof(gRound), "Budowanie");
+			format(gRound, sizeof(gRound), "Build");
 		}	
 		if(prepTime){
 			if (!gTime){
 				Release_Zombies();	// CZ panel: it already calls startRelease()
 			} 
-			format(gRound, sizeof(gRound), "Przygotowanie");
+			format(gRound, sizeof(gRound), "Get ready");
 		}
-		if(gameTime) format(gRound, sizeof(gRound), "Runda");
+		if(gameTime) format(gRound, sizeof(gRound), "Round");
 	}
 	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "%s[ %s - %d:%s%d ]", happy, gRound, gTime/60, (gTime%60 < 10 ? "0" : ""), gTime%60);
 	
@@ -192,7 +192,7 @@ public startRelease(){
 	
 
 	set_dhudmessage(255, 16, 255, -1.0, 0.20, 0, 0.5, 1.0, 0.5, 0.5);
-	show_dhudmessage(0,  "^n!! RUNDA WYSTARTOWALA !!");
+	show_dhudmessage(0,  "^n!! THE ROUND HAS STARTED !!");
 	
 	
 	removeNotUsedBlock();
@@ -257,7 +257,7 @@ public gameEnd(){
 		if( ctAlive > 0 ){
 	
 			set_dhudmessage(16, 16, 255, -1.0, 0.20, 0, 0.5, 3.0, 0.5, 0.5);
-			show_dhudmessage(0,  "^n!! BUDOWNICZY WYGRALI !!");
+			show_dhudmessage(0,  "^n!! THE BUILDERS WIN !!");
 			
 			
 			spkGameSound(0, sound_WINCT);
@@ -291,13 +291,13 @@ public gameEnd(){
 					addExpToFinal(i, randomExp);
 					addNuggetToFinal(i, randomNugget);
 						
-					chatPrint(i, PREFIX_NORMAL, "Otrzymales za przetrwanie rundy^4 |^1 Brylek:^3 %d^4 /^1 Expa:^3 %0.1f", randomNugget, randomExp);
+					chatPrint(i, PREFIX_NORMAL, "For surviving the round^4 |^1 Nuggets:^3 %d^4 /^1 XP:^3 %0.1f", randomNugget, randomExp);
 				}
 				
 			}
 		}else {
 			set_dhudmessage(255, 16, 16, -1.0, 0.20, 0, 0.5, 3.0, 0.5, 0.5);
-			show_dhudmessage(0, "^n!! ZOMBI WYGRALO !!");
+			show_dhudmessage(0, "^n!! THE ZOMBIES WIN !!");
 			
 			spkGameSound(0, sound_WINTT);
 		}	
@@ -314,7 +314,7 @@ public gameEnd(){
 			}
 			if( iCoinCollected > 0 ){
 				addMission(idMax, mission_BEST, 1);
-				chatPrint(0, PREFIX_LINE, "Gracz^3 %s^1 zdobyl najwiecej^3 brylek^1 w tej rundzie!^3 [^4 %d^3 ]", userName[idMax], iCoinCollected);
+				chatPrint(0, PREFIX_LINE, "Player^3 %s^1 got the most^3 nuggets^1 this round!^3 [^4 %d^3 ]", userName[idMax], iCoinCollected);
 			}
 			for( new i = 1; i < maxPlayers; i++ ){
 				if( !is_user_connected(i) || is_user_hltv(i)) continue;

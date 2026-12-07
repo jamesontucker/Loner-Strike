@@ -538,16 +538,16 @@ new userPassword[33][12];
 enum{class_CLASSIC, class_SPEED, class_FAT, class_TANK, class_DRACULA, class_SNOWMAN,  class_DEVIL, class_HEALTH, class_POISON, class_DEATH, class_TERMINATOR, class_DEMON, class_TOTAL};
 new const classesZombies[class_TOTAL][8][] = {
 	// NAZWA		| HP		| SPEED		| LVL		| GODZ / sek	| MODEL			| RECE						| OPIS					
-	{"Klasyczne",     		"2500",         	"250",         	"0",        	"0",        	"bb_classic",    		"models/basebuildervt/v_hands.mdl",		"Klasyczne Zombi | Balans"}
-	,{"Szybkie",     		"1600",         	"350",         	"3",        	"1800",    	"bb_nbh",    		"models/basebuildervt/v_knive_zombie.mdl",	"Bardzo szybkie"}
-	,{"Grube",     		"3500",         	"230",         	"7",        	"7200",    	"bb_ntank",    		"models/basebuildervt/v_cso_tank2.mdl",		"Posiada duzo HP, otrzymuje mniej dmg"}
+	{"Classic",     		"2500",         	"250",         	"0",        	"0",        	"bb_classic",    		"models/basebuildervt/v_hands.mdl",		"Klasyczne Zombi | Balans"}
+	,{"Fast",     		"1600",         	"350",         	"3",        	"1800",    	"bb_nbh",    		"models/basebuildervt/v_knive_zombie.mdl",	"Bardzo szybkie"}
+	,{"Fat",     		"3500",         	"230",         	"7",        	"7200",    	"bb_ntank",    		"models/basebuildervt/v_cso_tank2.mdl",		"Posiada duzo HP, otrzymuje mniej dmg"}
 	,{"Tank",     		"5500",         	"225",         	"10",       	"7800",     	"bb_ntanko",    		"models/basebuildervt/v_cso_tank2.mdl",		"Posiada Bardzo duzo HP ale jest powolne"}
 	,{"Dracula",     		"3000",         	"275",        	"20",        	"21500",     	"bb_nwitch",    		"models/basebuildervt/v_zombie_guerilla.mdl",	"Gdy ma zginac zaczyna sie leczyc szansa 25%!"}
-	,{"Balwan",     		"4000",         	"250",         	"25",        	"28000",     	"bb_snowman",    		"models/basebuildervt/v_snowman.mdl",		"Odporny na grananty zamrazajace!"}
-	,{"Plomyk",    		"4000",		"250",         	"27",        	"30500",     	"bb_devil",    		"models/basebuildervt/v_devil.mdl",		"Odporny na grananty podpalajace!"}
-	,{"Pielegniarka", 	"3500",		"250",		"35",		"40500",	"bb_nnurse",		"models/basebuildervt/v_nurse.mdl",		"Po smierci ulecza dookola siebie zombie 250HP z szansa 15%" }
-	,{"Truciciel",		"2750",		"250",		"39",		"50000",	"bb_npoisoner",		"models/basebuildervt/v_poison.mdl",		"Zatruwa CT na 5sek 2dmg/s - Nie zabija zostaje min-hp | Leczy go Fiolka" }
-	,{"Smierc",		"3000",		"275",		"44",		"60000",	"bb_ndeath",		"models/basebuildervt/v_death.mdl",		"Posiada 5% na zabicie Budowniczego 1/1" }
+	,{"Snowman",     		"4000",         	"250",         	"25",        	"28000",     	"bb_snowman",    		"models/basebuildervt/v_snowman.mdl",		"Odporny na grananty zamrazajace!"}
+	,{"Flame",    		"4000",		"250",         	"27",        	"30500",     	"bb_devil",    		"models/basebuildervt/v_devil.mdl",		"Odporny na grananty podpalajace!"}
+	,{"Nurse", 	"3500",		"250",		"35",		"40500",	"bb_nnurse",		"models/basebuildervt/v_nurse.mdl",		"Po smierci ulecza dookola siebie zombie 250HP z szansa 15%" }
+	,{"Poisoner",		"2750",		"250",		"39",		"50000",	"bb_npoisoner",		"models/basebuildervt/v_poison.mdl",		"Zatruwa CT na 5sek 2dmg/s - Nie zabija zostaje min-hp | Leczy go Fiolka" }
+	,{"Death",		"3000",		"275",		"44",		"60000",	"bb_ndeath",		"models/basebuildervt/v_death.mdl",		"Posiada 5% na zabicie Budowniczego 1/1" }
 	,{"Terminator",		"4000",		"300",		"50",		"70000",	"bb_nterminator",	"models/basebuildervt/v_terminator.mdl",	"Posiada szybsze rece zadaje po 10dmg" }
 	,{"Demon",		"5000",		"220",		"59",		"120000",	"bb_ndemon",		"models/basebuildervt/v_demon.mdl",		"Dostaje 15% mniej obrazenia"}
 
@@ -569,20 +569,20 @@ enum{ human_FREE, human_HEALER, human_ELEKTRYK, human_LAB, human_HUNTER,  human_
 new const defaultCostClass = 7500;
 new const classesHuman[human_TOTAL][5][] = {	
 	// NAZWA		| OPIS												| CENA 		| ULEPSZENIE CENA	| ID MOCY
-	  {"Budowniczy",		"Posiada szanse na dodatokwe Brylki podczas strzelania",					"0",		"1",			"-1"}
-	,{"Lekarz", 		"Posiada wiecej HP + wiekszy DMG! Mozliwosc uleczenia sojusznikow", 				"0",		"1",			"3"}
-	,{"Elektryk", 		"Posiada szanse, ze strzelisz piorunem oraz Posiada Stojak Elektryczny", 			"0",		"1",			"2"}
-	,{"Naukowiec", 		"Posiada butelke z trucinza! Oraz szanse na odnowienie", 					"0",		"1",			"0"}
-	,{"Mysliwy", 		"Posiada pulapke z kolcami na zombi! Oraz szanse na spowolnienie", 				"0",		"1",			"1"}
-	,{"Strzelec",		"Posiada szanse na dodatkowa amunicje! Posiada stacyjke z amunicja!",				"0",		"1",			"4"}
-	,{"Buldozer",		"Posiada szanse na odepchniecie Zombi! Posiada pierscien odpychajacy!",				"0",		"1",			"5"}
-	,{"Mag Ognia",		"Posiada kule ognia i moze nia strzelic! Posiada szasne na podpalenie Zombi!",			"0",		"1",			"6"}
-	,{"Lodowy Mag",		"Posiada kule lodowa i moze nia strzelic! Posiada szasne na zamrozenie Zombi!",			"0",		"1",			"7"}
+	  {"Builder",		"Posiada szanse na dodatokwe Brylki podczas strzelania",					"0",		"1",			"-1"}
+	,{"Medic", 		"Posiada wiecej HP + wiekszy DMG! Mozliwosc uleczenia sojusznikow", 				"0",		"1",			"3"}
+	,{"Electrician", 		"Posiada szanse, ze strzelisz piorunem oraz Posiada Stojak Elektryczny", 			"0",		"1",			"2"}
+	,{"Scientist", 		"Posiada butelke z trucinza! Oraz szanse na odnowienie", 					"0",		"1",			"0"}
+	,{"Hunter", 		"Posiada pulapke z kolcami na zombi! Oraz szanse na spowolnienie", 				"0",		"1",			"1"}
+	,{"Shooter",		"Posiada szanse na dodatkowa amunicje! Posiada stacyjke z amunicja!",				"0",		"1",			"4"}
+	,{"Bulldozer",		"Posiada szanse na odepchniecie Zombi! Posiada pierscien odpychajacy!",				"0",		"1",			"5"}
+	,{"Fire mage",		"Posiada kule ognia i moze nia strzelic! Posiada szasne na podpalenie Zombi!",			"0",		"1",			"6"}
+	,{"Ice mage",		"Posiada kule lodowa i moze nia strzelic! Posiada szasne na zamrozenie Zombi!",			"0",		"1",			"7"}
 	,{"Aimer",		"Posiada 100% na HSA oraz kilka % na trafienie w glowe strzelajac gdzies indziej!",		"0",		"1",			"8"}
 	,{"BomberMan",		"Posiada Bombe ktora wybucha! Oraz na pojawienie sie pulapki po zabiciu Zombi",			"0",		"1",			"9"}
-	,{"Truposz",		"Moze wlaczyc DMG x2! Wbudowany rykoszet + krytyk",						"0",		"1",			"10"}
-	,{"Poszukiwacz",	"Posiada wieksza szanse na dropniecie skrzyni! Oraz rakiete ktora moze sterowac",		"0",		"1",			"11"}
-	,{"Gornik",		"Ma szanse na wypadniecie brylek podczas strzelania! Oraz szybkostrzelnosc",			"0",		"1",			"12"}
+	,{"Deadman",		"Moze wlaczyc DMG x2! Wbudowany rykoszet + krytyk",						"0",		"1",			"10"}
+	,{"Seeker",	"Posiada wieksza szanse na dropniecie skrzyni! Oraz rakiete ktora moze sterowac",		"0",		"1",			"11"}
+	,{"Miner",		"Ma szanse na wypadniecie brylek podczas strzelania! Oraz szybkostrzelnosc",			"0",		"1",			"12"}
 	
 };
 new const classHumanKnifeModel[human_TOTAL][2][] = {
@@ -623,19 +623,19 @@ new const paramClassesHuman[human_TOTAL][4][] = {
 enum { bonus_BOTTLE, bonus_TRAP, bonus_FIELD , bonus_HEALTH, bonus_AMMO, bonus_PUSH,bonus_FIREBALL, bonus_ICEBOLT,  bonus_HS, bonus_BOMB, bonus_DAMAGE,bonus_ROCKET, bonus_SPEED, bonus_TOTAL };
 new const bonusClass[bonus_TOTAL][5][] = {
 	// NAZWA			| MIN	| MAX	| ODEJMIJ CZAS	| 	| OBRAZENIA
-	  { "Fiolka Radioakywna", 	"20", 	"250",	"6",			"20" }
-	,{ "Pulapka z kolcami",		"20",	"290",	"7",			"60" }
-	,{ "Stojak Elektryczny",		"20",	"275",	"5",			"5"   }
-	,{ "Leczenie",			"20",	"263",	"3",			"5"   }
-	,{ "Stacyjka z Amunicja",	"20",	"263",	"3",			"5"   }
-	,{ "Pierscien Odpychajacy",	"20",	"353",	"9",			"30" }
-	,{ "Kula Ognia",			"20",	"325",	"8",			"50" }
-	,{ "Kula Lodu",			"20",	"325",	"8",			"35" }
+	  { "Poison vial", 	"20", 	"250",	"6",			"20" }
+	,{ "Spike trap",		"20",	"290",	"7",			"60" }
+	,{ "Electric stand",		"20",	"275",	"5",			"5"   }
+	,{ "Healing",			"20",	"263",	"3",			"5"   }
+	,{ "Ammo station",	"20",	"263",	"3",			"5"   }
+	,{ "Push ring",	"20",	"353",	"9",			"30" }
+	,{ "Fireball",			"20",	"325",	"8",			"50" }
+	,{ "Ice ball",			"20",	"325",	"8",			"35" }
 	,{ "100% HS",			"20",	"215",	"5",			"1"   }
-	,{ "Bombka",			"20",	"150",	"2",			"22"  }
+	,{ "Bomb",			"20",	"150",	"2",			"22"  }
 	,{ "2x DMG",			"20",	"215",	"5",			"1"   }
-	,{ "Rakieta",			"20",	"237",	"6",			"46"   }
-	,{ "Szybkostrzelnosc",		"20",	"215",	"5",			"1"   }
+	,{ "Rocket",			"20",	"237",	"6",			"46"   }
+	,{ "Rapid fire",		"20",	"215",	"5",			"1"   }
 	
 };
 new Float:userClassUsed[33][bonus_TOTAL];
@@ -656,10 +656,10 @@ new userClassPoint[33];
 
 new typeExpClass[5][2][] = {
 	  { "0%",		"" }
-	,{ "25%",	"| 25% Klasa" }
-	,{ "50%",	"| 50% Klasa" }
-	,{ "75%",	"| 75% Klasa" }
-	,{ "100%",	"| 100% Klasa" }
+	,{ "25%",	"| 25% class" }
+	,{ "50%",	"| 50% class" }
+	,{ "75%",	"| 75% class" }
+	,{ "100%",	"| 100% class" }
 	
 };
 new userGiveClassExp[33];

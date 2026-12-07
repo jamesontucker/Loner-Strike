@@ -153,6 +153,17 @@ pub fn voice_key(binds: &BTreeMap<String, String>, bound: &BTreeMap<String, Stri
         .unwrap_or_else(|| "k".into())
 }
 
+/// Every key that does the game's voice (or did before ours): with no key picked, each of them
+/// talks to the bots too. A player can have two (C and V, say), and one that shows the game's
+/// voice icon but that the bots never hear looks broken.
+pub fn voice_keys(binds: &BTreeMap<String, String>, bound: &BTreeMap<String, String>) -> Vec<String> {
+    let voice = |c: &str| c.trim().eq_ignore_ascii_case("+voicerecord");
+    let mut keys: Vec<String> = bound.iter().chain(binds).filter(|(_, c)| voice(c)).map(|(k, _)| k.clone()).collect();
+    keys.sort();
+    keys.dedup();
+    keys
+}
+
 /// The push-to-talk key: the one picked, or the game's voice key.
 pub fn ptt_key(p: &Prefs, binds: &BTreeMap<String, String>, bound: &BTreeMap<String, String>) -> String {
     playercfg::key_name(&p.key).unwrap_or_else(|| voice_key(binds, bound))
@@ -165,18 +176,18 @@ fn quotable(c: &str) -> bool {
 /// What the block says, and the keys we've bound that are still remembered: our alias (doing the
 /// game's voice too, or only that once it's off), our key on it, and the keys we moved off put
 /// back. `cfg_binds`: config.cfg's own binds (it still has ours until the game saves it again).
-pub fn plan_block(on_key: Option<&str>, binds: &BTreeMap<String, String>, cfg_binds: &BTreeMap<String, String>, bound: &BTreeMap<String, String>) -> (Vec<String>, BTreeMap<String, String>) {
+pub fn plan_block(on_keys: &[&str], binds: &BTreeMap<String, String>, cfg_binds: &BTreeMap<String, String>, bound: &BTreeMap<String, String>) -> (Vec<String>, BTreeMap<String, String>) {
     let ours = |c: &str| c.trim().eq_ignore_ascii_case(ALIAS);
     let mut keep = bound.clone();
     // a key config.cfg no longer has on ours is back to normal: forgotten
-    keep.retain(|k, _| Some(k.as_str()) == on_key || cfg_binds.get(k).is_some_and(|c| ours(c)));
+    keep.retain(|k, _| on_keys.contains(&k.as_str()) || cfg_binds.get(k).is_some_and(|c| ours(c)));
     // ours that we don't remember (settings lost): put back as the voice key
     for (k, c) in cfg_binds {
-        if ours(c) && !keep.contains_key(k) && Some(k.as_str()) != on_key {
+        if ours(c) && !keep.contains_key(k) && !on_keys.contains(&k.as_str()) {
             keep.insert(k.clone(), "+voicerecord".into());
         }
     }
-    if let Some(k) = on_key {
+    for &k in on_keys {
         if !keep.contains_key(k) {
             let was = binds.get(k).filter(|c| !ours(c) && quotable(c)).cloned().unwrap_or_default();
             keep.insert(k.to_string(), was);
@@ -185,12 +196,12 @@ pub fn plan_block(on_key: Option<&str>, binds: &BTreeMap<String, String>, cfg_bi
     if keep.is_empty() {
         return (Vec::new(), keep);
     }
-    let mut lines = match on_key {
-        Some(_) => vec![format!("alias {ALIAS} \"+voicerecord; ls_ptt 1\""), "alias -ls_talk \"-voicerecord; ls_ptt 0\"".to_string()],
-        None => vec![format!("alias {ALIAS} \"+voicerecord\""), "alias -ls_talk \"-voicerecord\"".to_string()],
+    let mut lines = match on_keys.is_empty() {
+        false => vec![format!("alias {ALIAS} \"+voicerecord; ls_ptt 1\""), "alias -ls_talk \"-voicerecord; ls_ptt 0\"".to_string()],
+        true => vec![format!("alias {ALIAS} \"+voicerecord\""), "alias -ls_talk \"-voicerecord\"".to_string()],
     };
     for (k, was) in &keep {
-        if Some(k.as_str()) == on_key {
+        if on_keys.contains(&k.as_str()) {
             lines.push(format!("bind \"{k}\" \"{ALIAS}\""));
         } else if quotable(was) {
             lines.push(format!("bind \"{k}\" \"{was}\""));
@@ -210,8 +221,15 @@ pub fn sync_userconfig(dir: &Path) -> Result<Vec<String>, String> {
     let all = binds(dir);
     let mut cfg = playercfg::Sets::default();
     cfg.read(&read(&dir.join("config.cfg")));
-    let key = (p.mode() == "ptt").then(|| ptt_key(&p, &all, &bound));
-    let (lines, keep) = plan_block(key.as_deref(), &all, &cfg.binds, &bound);
+    let mut keys: Vec<String> = Vec::new();
+    if p.mode() == "ptt" {
+        keys.push(ptt_key(&p, &all, &bound));
+        if playercfg::key_name(&p.key).is_none() {
+            keys.extend(voice_keys(&all, &bound).into_iter().filter(|k| *k != keys[0]).collect::<Vec<_>>());
+        }
+    }
+    let keys: Vec<&str> = keys.iter().map(String::as_str).collect();
+    let (lines, keep) = plan_block(&keys, &all, &cfg.binds, &bound);
     let path = dir.join(playercfg::FILE);
     let old = read(&path);
     let new = with_block(&old, &lines);
@@ -758,38 +776,43 @@ mod tests {
     fn the_block_binds_and_puts_back() {
         let binds = map(&[("k", "+voicerecord"), ("v", "+voicerecord")]);
         // on, on the voice key
-        let (lines, keep) = plan_block(Some("k"), &binds, &binds, &BTreeMap::new());
+        let (lines, keep) = plan_block(&["k"], &binds, &binds, &BTreeMap::new());
         assert_eq!(lines, vec!["alias +ls_talk \"+voicerecord; ls_ptt 1\"", "alias -ls_talk \"-voicerecord; ls_ptt 0\"", "bind \"k\" \"+ls_talk\""]);
         assert_eq!(keep, map(&[("k", "+voicerecord")]));
         // the game saved it in config.cfg; moved to mouse4 (which was nothing): k goes back
         let cfg = map(&[("k", "+ls_talk"), ("v", "+voicerecord")]);
-        let (lines, keep) = plan_block(Some("mouse4"), &cfg, &cfg, &keep);
+        let (lines, keep) = plan_block(&["mouse4"], &cfg, &cfg, &keep);
         assert_eq!(&lines[2..], &["bind \"k\" \"+voicerecord\"", "bind \"mouse4\" \"+ls_talk\""]);
         assert_eq!(keep, map(&[("k", "+voicerecord"), ("mouse4", "")]));
         // turned off: the alias is only the voice now, both keys back as they were
         let cfg = map(&[("k", "+voicerecord"), ("mouse4", "+ls_talk")]);
-        let (lines, keep) = plan_block(None, &cfg, &cfg, &keep);
+        let (lines, keep) = plan_block(&[], &cfg, &cfg, &keep);
         assert_eq!(lines, vec!["alias +ls_talk \"+voicerecord\"", "alias -ls_talk \"-voicerecord\"", "unbind \"mouse4\""]);
         assert_eq!(keep, map(&[("mouse4", "")]));
         // the game saved that: nothing of ours left, no block
         let cfg = map(&[("k", "+voicerecord")]);
-        let (lines, keep) = plan_block(None, &cfg, &cfg, &keep);
+        let (lines, keep) = plan_block(&[], &cfg, &cfg, &keep);
         assert!(lines.is_empty() && keep.is_empty());
+        // two voice keys: both talk to the bots, both go back when it's off
+        let (lines, keep) = plan_block(&["k", "v"], &binds, &binds, &BTreeMap::new());
+        assert_eq!(&lines[2..], &["bind \"k\" \"+ls_talk\"", "bind \"v\" \"+ls_talk\""]);
+        assert_eq!(voice_keys(&binds, &BTreeMap::new()), vec!["k", "v"]);
+        assert_eq!(voice_keys(&map(&[("k", "+ls_talk"), ("v", "+ls_talk")]), &keep), vec!["k", "v"]);
         // never on: nothing at all
-        assert_eq!(plan_block(None, &binds, &binds, &BTreeMap::new()), (vec![], BTreeMap::new()));
+        assert_eq!(plan_block(&[], &binds, &binds, &BTreeMap::new()), (vec![], BTreeMap::new()));
     }
 
     #[test]
     fn ours_without_settings_goes_back_to_the_voice() {
         // settings.json lost, config.cfg still has ours: put back as the voice key
         let cfg = map(&[("k", "+ls_talk")]);
-        let (lines, _) = plan_block(None, &cfg, &cfg, &BTreeMap::new());
+        let (lines, _) = plan_block(&[], &cfg, &cfg, &BTreeMap::new());
         assert_eq!(lines.last().unwrap(), "bind \"k\" \"+voicerecord\"");
         // a bind that can't be written back in quotes is unbound instead
         let binds = map(&[("j", "say \"hi\"")]);
-        let (lines, keep) = plan_block(Some("j"), &binds, &binds, &BTreeMap::new());
+        let (lines, keep) = plan_block(&["j"], &binds, &binds, &BTreeMap::new());
         assert_eq!(keep, map(&[("j", "")]));
-        let (lines2, _) = plan_block(None, &map(&[("j", "+ls_talk")]), &map(&[("j", "+ls_talk")]), &keep);
+        let (lines2, _) = plan_block(&[], &map(&[("j", "+ls_talk")]), &map(&[("j", "+ls_talk")]), &keep);
         assert_eq!(lines2.last().unwrap(), "unbind \"j\"");
         assert_eq!(lines.last().unwrap(), "bind \"j\" \"+ls_talk\"");
     }
@@ -854,7 +877,7 @@ mod tests {
         std::fs::write(d.join("userconfig.cfg"), "bind \"q\" \"lastinv\"\r\n").unwrap();
         let all = binds(&d);
         assert_eq!(all.get("k").map(String::as_str), Some("+voicerecord"));
-        let (lines, _) = plan_block(Some("k"), &all, &all, &BTreeMap::new());
+        let (lines, _) = plan_block(&["k"], &all, &all, &BTreeMap::new());
         let path = d.join("userconfig.cfg");
         std::fs::write(&path, with_block(&read(&path), &lines)).unwrap();
         // our block doesn't count as the player's binds

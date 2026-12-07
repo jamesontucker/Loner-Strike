@@ -360,6 +360,9 @@ pub fn run(v: &[String]) {
                     std::process::exit(1);
                 }
             }
+            if let Some(secs) = seg.take_dropped() {
+                println!("ls-voice: the key was held ({secs:.1}s), but nothing was heard in it");
+            }
             if seg.talking() != talking {
                 talking = seg.talking();
                 println!("@talk {}", talking as u8);
