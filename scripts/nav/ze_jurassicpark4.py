@@ -159,6 +159,26 @@ def main():
     for a, b in ((3571, 415), (3571, 3486)):
         cut(a, b)
 
+    # out of the lake onto the pier (y -3072 to -2928, 32 over the water): up at its side, not from under it
+    piers = [r['id'] for r in recs if r['box'] and abs(r['box'][2] + 895) < 4 and -3060 < r['box'][1] and r['box'][4] < -2940 and r['box'][0] > -3000 and r['box'][3] < -700]
+    ways = 0
+    for r in list(recs):
+        if not r['box'] or r['box'][2] > -1000:
+            continue
+        for p in [j for d in r['dirs'] for j in d if j in piers]:
+            cut(r['id'], p)
+            P, A = by[p]['box'], r['box']
+            x0, x1 = max(P[0], A[0]), min(P[3], A[3])
+            if x1 - x0 < 60:
+                continue
+            for y0, y1, d in ((-3135.0, -3094.0, S), (-2906.0, -2865.0, N)):
+                if A[1] <= y0 and A[4] >= y1:
+                    w = new(x0, y0, x1, y1, A[2] + 1.0)
+                    link(r['id'], d, w)
+                    link(w, d, p)
+                    ways += 1
+    print(ways, 'ways up onto the pier')
+
     # links up what nobody climbs
     def z_at(r, x, y):
         x0, y0, zw, x1, y1, ze, zne, zsw = r['box']
