@@ -4,7 +4,8 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { BusyButton, Sheet, useToast } from "../../../ui";
+import { BusyButton, Sheet, useConfirm, useToast } from "../../../ui";
+import { modesDone, modesOff, SendModes } from "../common/SendModes";
 import { errorText } from "../common/api";
 import { classServers, sendClasses, type SendResult } from "./classesApi";
 import { serverText, tr, type Vars } from "../../../i18n";
@@ -12,6 +13,8 @@ const tx = (k: string, v?: Vars) => tr(k, v, "classes");
 
 export function SendClasses({ own, start, onClose }: { own: string[]; start?: string; onClose: () => void }) {
   const toast = useToast();
+  const ask = useConfirm();
+  const [modes, setModes] = useState(true);
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["tools", "classes", "servers"], queryFn: ({ signal }) => classServers(signal) });
   const servers = q.data?.servers ?? [];
@@ -20,10 +23,10 @@ export function SendClasses({ own, start, onClose }: { own: string[]; start?: st
   const [busy, setBusy] = useState<string | null>(null);
   const [summary, setSummary] = useState<SendResult | null>(null);
   const toggle = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
-  const run = async (label: string, ids: string[], add: string[], remove: string[]) => {
+  const run = async (label: string, ids: string[], add: string[], remove: string[], withModes = false) => {
     setBusy(label);
     try {
-      const r = await sendClasses(ids, add, remove);
+      const r = await sendClasses(ids, add, remove, withModes);
       if (r.error) return toast(serverText(r), true);
       setSummary(r);
       toast(r.message ? serverText(r, "message") : tx("send.sent"), !r.ok);
@@ -31,6 +34,11 @@ export function SendClasses({ own, start, onClose }: { own: string[]; start?: st
     } finally {
       setBusy(null);
     }
+  };
+  const takeOff = async (s: (typeof servers)[number], name: string) => {
+    const off = modesOff(s.modes, name);
+    if (off && !(await ask(off, { ok: tx("remove"), danger: true }))) return;
+    await run(`rm:${s.id}:${name}`, [s.id], [], [name]);
   };
   return (
     <Sheet className="sheet wide cs-send" label={tx("send.title")} onClose={busy ? undefined : onClose}>
@@ -68,8 +76,9 @@ export function SendClasses({ own, start, onClose }: { own: string[]; start?: st
             </fieldset>
           </div>
         )}
+        {servers.length > 0 && <SendModes servers={servers.filter((s) => picked.includes(s.id))} names={names} on={modes} onChange={setModes} />}
         <div className="row">
-          <BusyButton className="btn primary" busy={busy === "send"} disabled={!!busy || !picked.length || !names.length} label={tx("send.send")} busyLabel={tx("send.sending", { count: picked.length })} onClick={() => void run("send", picked, names, [])} />
+          <BusyButton className="btn primary" busy={busy === "send"} disabled={!!busy || !picked.length || !names.length} label={tx("send.send")} busyLabel={tx("send.sending", { count: picked.length })} onClick={() => void run("send", picked, names, [], modes)} />
           <button type="button" className="btn" disabled={!!busy} onClick={onClose}>
             {tx("close")}
           </button>
@@ -79,7 +88,7 @@ export function SendClasses({ own, start, onClose }: { own: string[]; start?: st
             {summary.results.map((r) => (
               <li key={r.id} className={r.ok ? "" : "cs-error"}>
                 <strong>{r.name ?? r.id}</strong>:{" "}
-                {r.error ? serverText(r) : [(r.sent ?? []).length ? tx("send.resultSent", { list: (r.sent ?? []).join(", ") }) : tx("send.resultNothing"), r.skipped?.length ? tx("send.resultTheirs", { list: r.skipped.join(", ") }) : "", r.kept?.length ? tx("send.resultKept", { list: r.kept.join(", ") }) : "", r.weapons?.length ? tx("send.resultWeapons", { list: r.weapons.join(", ") }) : ""].filter(Boolean).join("; ")}
+                {r.error ? serverText(r) : [(r.sent ?? []).length ? tx("send.resultSent", { list: (r.sent ?? []).join(", ") }) : tx("send.resultNothing"), r.skipped?.length ? tx("send.resultTheirs", { list: r.skipped.join(", ") }) : "", r.kept?.length ? tx("send.resultKept", { list: r.kept.join(", ") }) : "", r.weapons?.length ? tx("send.resultWeapons", { list: r.weapons.join(", ") }) : "", ...modesDone(r)].filter(Boolean).join("; ")}
               </li>
             ))}
           </ul>
@@ -100,7 +109,7 @@ export function SendClasses({ own, start, onClose }: { own: string[]; start?: st
                       <BusyButton className="btn small" busy={busy === `up:${s.id}:${t.name}`} disabled={!!busy} label={t.state === "changed" ? tx("send.update") : tx("send.add")} busyLabel={tx("send.updating")} onClick={() => void run(`up:${s.id}:${t.name}`, [s.id], [t.name], [])} />
                     )}
                     {(t.state === "current" || t.state === "changed" || t.state === "gone") && (
-                      <BusyButton className="btn small" busy={busy === `rm:${s.id}:${t.name}`} disabled={!!busy} label={tx("remove")} busyLabel={tx("send.removing")} onClick={() => void run(`rm:${s.id}:${t.name}`, [s.id], [], [t.name])} />
+                      <BusyButton className="btn small" busy={busy === `rm:${s.id}:${t.name}`} disabled={!!busy} label={tx("remove")} busyLabel={tx("send.removing")} onClick={() => void takeOff(s, t.name)} />
                     )}
                   </li>
                 ))}
