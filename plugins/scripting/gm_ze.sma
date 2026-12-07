@@ -63,6 +63,7 @@ new Float:g_roundStart
 new Float:g_spawn[33][3], Float:g_spawnAng[33][3], bool:g_hasSpawn[33]
 new bool:g_brain
 new g_hud
+new g_sentBack, g_sentBots
 new g_train[64], Float:g_trainSpeed[64], g_trains
 new bool:g_saved[33]
 new g_pRescue, g_pRescueMaps, bool:g_rescue, Float:g_endAt[3], Float:g_pressAt[3], Float:g_pressTime = -999.0
@@ -108,8 +109,10 @@ public plugin_init()
 	register_logevent("ev_round_start", 2, "1=Round_Start")
 	register_logevent("ev_round_end", 2, "1=Round_End")
 	register_event("TextMsg", "ev_round_end", "a", "2=#Game_will_restart_in")
-	RegisterHam(Ham_Spawn, "player", "fw_spawn_post", 1)
-	RegisterHam(Ham_Killed, "player", "fw_killed_post", 1)
+	// (RegisterHamPlayer: bots are another class, and RegisterHam on "player" misses them - the first
+	// zombies' bots had no spawn noted, so they turned where they stood while people were sent back)
+	RegisterHamPlayer(Ham_Spawn, "fw_spawn_post", 1)
+	RegisterHamPlayer(Ham_Killed, "fw_killed_post", 1)
 	RegisterHam(Ham_Use, "trigger_hurt", "fw_hurt_use_post", 1)
 	RegisterHam(Ham_Use, "func_button", "fw_button_use_post", 1)
 	RegisterHam(Ham_Use, "func_rot_button", "fw_button_use_post", 1)
@@ -243,6 +246,10 @@ public task_doors()
 public ev_round_start()
 {
 	g_roundStart = get_gametime()
+	// (one whose spawn was missed - the very first bot, in before the hook is: where it starts the round)
+	for (new id = 1; id <= MaxClients; id++)
+		if (!g_hasSpawn[id])
+			fw_spawn_post(id)
 }
 
 public ev_round_end()
@@ -306,16 +313,23 @@ public zp_fw_gamemodes_start(game_mode_id)
 		zp_core_infect(id, id)
 		set_pev(id, pev_health, float(get_pcvar_num(g_pHealth)) * mult)
 	}
+	g_sentBack = g_sentBots = 0
 	for (new id = 1; id <= MaxClients; id++)
 		if (is_user_alive(id) && zp_core_is_zombie(id))
 			send_back(id)
-	dbg("ze: infection started, %d humans", n)
+	dbg("ze: infection started, %d humans, %d first zombies sent back (%d bots)", n, g_sentBack, g_sentBots)
 }
 
 send_back(id)
 {
 	if (!g_hasSpawn[id])
+	{
+		log_amx("[ze] a first zombie (%d) has no spawn noted: not sent back", id)
 		return
+	}
+	g_sentBack++
+	if (is_user_bot(id))
+		g_sentBots++
 	new Float:zero[3]
 	set_pev(id, pev_velocity, zero)
 	engfunc(EngFunc_SetOrigin, id, g_spawn[id])
