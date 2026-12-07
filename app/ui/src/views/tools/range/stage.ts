@@ -514,7 +514,7 @@ export class RangeStage {
       p.fig.fade(a.alpha);
       p.gun?.pose(0, 0, true, (n) => p.fig.bone(n));
       const at = this.project(add(a.pos, [0, 0, 84]));
-      const show = o.visible && at.ok && (a.role !== "stock") && (a.role !== "me" || a.hp < a.max || !!s.item);
+      const show = o.visible && at.ok && (a.role !== "stock") && (a.role !== "me" || (a.hp < a.max && (s.busy || !s.setup.cls)) || !!s.item);
       if (p.bar.hidden === show) p.bar.hidden = !show;
       if (show) {
         p.bar.style.transform = `translate(${Math.max(34, Math.min(this.w - 34, at.x)).toFixed(1)}px, ${Math.max(16, at.y).toFixed(1)}px) translate(-50%, -100%)`;
@@ -692,7 +692,7 @@ export class RangeStage {
       this.close.updateProjectionMatrix();
       gl.setScissorTest(true);
       // top right in first person (the gun is below), bottom right from the side
-      const x = w - iw - 10, y = this.view === "fp" ? h - ih - 10 : 10;
+      const x = w - iw - 10, y = this.view === "fp" ? h - ih - 10 : 34;
       gl.setScissor(x, y, iw, ih);
       gl.setViewport(x, y, iw, ih);
       gl.clear();

@@ -11,6 +11,8 @@ const tx = (k: string, v?: Vars) => tr(k, v, "range");
 const cx = (k: string, v?: Vars) => tr(k, v, "classes");
 
 const DIST = 420;
+/** (a number being typed may be empty or out of range) */
+const within = (v: number, lo: number, hi: number, none: number) => (Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : none);
 
 export function ClassRange({ c, path, onFail }: { c: Class; /** the player model on show */ path: string; onFail: () => void }) {
   const ref = useRef<Handle>(null);
@@ -24,7 +26,7 @@ export function ClassRange({ c, path, onFail }: { c: Class; /** the player model
       stance: "still",
       aim: "target",
       seed: 7,
-      cls: { speed: c.speed || 1, jump: c.jump || 0, gravity: c.gravity || 1, knockback: c.knockback, health: c.health || 100, abilities: c.abilities.map((a) => ({ behaviors: a.behaviors, fx: a.fx, key: a.key, cd: a.cd || 0, snd: a.snd })), triggers: c.triggers },
+      cls: { speed: within(c.speed, 0.3, 2, 1), jump: within(c.jump, 0.5, 3, 1), gravity: within(c.gravity, 0.1, 3, 1), knockback: within(c.knockback, 0, 5, 1), health: within(c.health, 1, 10000, 100), abilities: c.abilities.map((a) => ({ behaviors: a.behaviors, fx: a.fx, key: a.key, cd: a.cd || 0, snd: a.snd })), triggers: c.triggers },
     }),
     [c],
   );
@@ -60,11 +62,18 @@ export function ClassRange({ c, path, onFail }: { c: Class; /** the player model
     <div className="rg" data-testid="range">
       <div className="rg-frame">
         <RangeView ref={ref} setup={setup} paths={paths} view="side" speed={slow ? 0.2 : 1} inset={false} label={tx("labelClass", { name: c.display || c.name })} onTick={tick} onNotes={setNotes} onFail={onFail} />
-        <p className="rg-who" aria-hidden="true">{tx("whoIsWho")}</p>
+        {!notes.length && <p className="rg-who" aria-hidden="true">{tx("whoIsWho")}</p>}
+        <div className="rg-notes" role="status">
+          {notes.map((n) => (
+            <p key={n.id} className="rg-note">
+              {n.text}
+            </p>
+          ))}
+        </div>
       </div>
       <div className="rg-buttons" role="group" aria-label={tx("doIt")}>
         {abilities.map(({ a, i }) => (
-          <button key={i} type="button" className="btn primary rg-ability" disabled={left(i) > 0} title={a.cd > 0 && a.key !== "passive" ? tx("cooldown", { secs: a.cd }) : undefined} onClick={() => go(`ability${i + 1}`)}>
+          <button key={i} type="button" className="btn rg-ability" disabled={left(i) > 0} title={a.cd > 0 && a.key !== "passive" ? tx("cooldown", { secs: a.cd }) : undefined} onClick={() => go(`ability${i + 1}`)}>
             {tx("playAbility", { name: a.name || tx("abilityN", { n: i + 1 }) })}
             <span className="rg-key">
               {cx(`abKeyShort.${a.key}`)}
@@ -77,31 +86,24 @@ export function ClassRange({ c, path, onFail }: { c: Class; /** the player model
             {tx("playTrigger", { name: cx(`trg.${t}`) })}
           </button>
         ))}
-        <button type="button" className={`btn${abilities.length ? "" : " primary"}`} onClick={() => go("race")}>
+        <button type="button" className="btn" onClick={() => go("race")}>
           {tx("race")}
         </button>
         <button type="button" className="btn" onClick={() => go("jump")}>
           {tx("jump")}
         </button>
-        <span className="rg-gap" />
-        <button type="button" className="btn small" onClick={() => ((again.current = true), ref.current?.replay())}>
+        <span className="rg-play">
+        <button type="button" className="btn" onClick={() => ((again.current = true), ref.current?.replay())}>
           {tx("replay")}
         </button>
-        <button type="button" className={`btn small${slow ? " primary" : ""}`} aria-pressed={slow} onClick={() => setSlow(!slow)}>
+        <button type="button" className="btn" aria-pressed={slow} onClick={() => setSlow(!slow)}>
           {tx("slow")}
         </button>
-        <button type="button" className="btn small" onClick={() => (ref.current?.reset(), setReady([]))}>
+        <button type="button" className="btn" onClick={() => (ref.current?.reset(), setReady([]))}>
           {tx("reset")}
         </button>
+        </span>
       </div>
-      <div className="rg-notes" role="status">
-        {notes.map((n) => (
-          <p key={n.id} className="rg-note">
-            {n.text}
-          </p>
-        ))}
-      </div>
-      <p className="cs-note muted">{tx("honestClass")}</p>
     </div>
   );
 }

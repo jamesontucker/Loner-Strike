@@ -1,18 +1,34 @@
-/* The studios' shared start (cards to copy) and their steps into the game (StudioKit.tsx). */
-.sk-sheet.sheet { padding: 20px; }
-.sk-sheet { width: min(860px, 94vw); max-height: 88vh; overflow: auto; display: grid; gap: 14px; align-content: start; }
-.sk-sheet h2 { margin: 0; }
+/* The studios' shared start (cards to copy), head over the preview and popups' bits (StudioKit.tsx). */
+.sk-sheet.sheet { width: min(680px, 100%); }
+.sk-sheet .sheet-body { display: grid; gap: 14px; }
+.sk-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sk-sheet-head h2 { margin: 0; }
 .sk-groups { display: grid; gap: 14px; }
-.sk-groups h4 { margin: 0 0 6px; font-size: 15px; }
-.sk-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
-.sk-card { display: grid; gap: 3px; align-content: start; padding: 10px 12px; border: 0; border-radius: 2px; background: var(--panel-2); box-shadow: var(--raised); color: var(--bone); font: inherit; text-align: start; cursor: pointer; min-height: 62px; }
+.sk-groups h4 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--bone-faint); }
+.sk-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+.sk-card { display: grid; gap: 1px; align-content: start; min-width: 0; padding: 8px 12px; border: 0; border-radius: 2px; background: var(--panel-2); box-shadow: var(--raised); color: var(--bone); font: inherit; text-align: start; cursor: pointer; }
 .sk-card:hover { background: var(--bg); }
-.sk-card strong { font-size: 15px; }
-.sk-card span { font-size: 13px; line-height: 1.35; color: var(--bone-dim); }
-.sk-start { display: grid; gap: 14px; max-width: 900px; }
+.sk-card.wide { grid-column: 1 / -1; }
+.sk-card strong { font-size: 15px; font-weight: 600; }
+.sk-card span { font-size: 13px; line-height: 1.35; color: var(--bone-faint); }
+.sk-start { display: grid; gap: 16px; max-width: 720px; }
 .sk-start h3, .sk-start p { margin: 0; }
-.sk-start p { max-width: 70ch; line-height: 1.5; }
+.sk-start p { max-width: 66ch; line-height: 1.5; color: var(--bone-dim); }
 .sk-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* the head: one line, the name giving way first */
+.sk-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 30px; min-width: 0; }
+.sk-head h3 { flex: 1 1 120px; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sk-state { display: inline-flex; align-items: center; gap: 6px; padding: 2px 0; border: 0; background: none; font: inherit; font-size: 13.5px; color: var(--bone-dim); white-space: nowrap; }
+button.sk-state:hover { color: var(--bone); text-decoration: underline; }
+.sk-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--bone-faint); }
+.sk-state.on .sk-dot { background: var(--ok); box-shadow: none; }
+.sk-act { flex: none; }
+.sk-act .btn { min-height: 28px; padding-inline: 12px; white-space: nowrap; }
+.sk-wait { position: relative; display: inline-block; }
+.sk-wait > [aria-disabled] { opacity: 0.8; cursor: default; color: var(--bone-dim); }
+.sk-tip { position: absolute; z-index: 20; top: calc(100% + 6px); inset-inline-end: 0; width: max-content; max-width: min(240px, 70vw); padding: 6px 10px; border-radius: 2px; background: var(--side); box-shadow: var(--raised), 0 6px 18px rgb(0 0 0 / 0.4); font-size: 13px; line-height: 1.35; white-space: normal; visibility: hidden; }
+.sk-wait:hover .sk-tip, .sk-wait:focus-within .sk-tip { visibility: visible; }
 
 .sk-steps { list-style: none; margin: 0; padding: 8px 10px; display: grid; grid-template-columns: minmax(76px, auto) repeat(2, minmax(0, 1fr)); gap: 8px 14px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; font-size: 13.5px; }
 .sk-steps li { display: flex; gap: 8px; min-width: 0; }
@@ -22,3 +38,5 @@
 .sk-step-n { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--signal); color: var(--signal-ink); }
 .sk-steps li.done .sk-step-n { background: transparent; color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
 @media (max-width: 480px) { .sk-steps { grid-template-columns: minmax(0, 1fr); } }
+.sk-failed { display: grid; justify-items: start; gap: 8px; padding: 16px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; }
+.sk-failed p { margin: 0; }

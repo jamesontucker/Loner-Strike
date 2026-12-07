@@ -3,7 +3,7 @@
 // use). Slow motion and replay. What it can't show honestly it says in a line under the picture.
 
 import { useMemo, useRef, useState } from "react";
-import { Segmented } from "../../../ui";
+import { Info, Segmented } from "../../../ui";
 import { DISTANCES, type Stance } from "../weapons/shots";
 import { isItem, more, type Weapon } from "../weapons/weaponsApi";
 import { parseBehaviors } from "./rules";
@@ -23,7 +23,7 @@ const file = (b: string) => (b === "mp5navy" ? "mp5" : b);
 
 type Seen = { shots: number; bullets: number; landed: number; dealt: number; killedIn: number | null; carrying: number; taken: boolean; busy: boolean };
 
-export function WeaponRange({ w, baseName, all, onFail, modelNote }: { w: Weapon; baseName: string; all: Weapon[]; onFail: () => void; /** under the picture */ modelNote: string }) {
+export function WeaponRange({ w, baseName, all, onFail }: { w: Weapon; baseName: string; all: Weapon[]; onFail: () => void }) {
   const item = isItem(w);
   const ref = useRef<Handle>(null);
   const [view, setView] = useState<View>("fp");
@@ -54,10 +54,10 @@ export function WeaponRange({ w, baseName, all, onFail, modelNote }: { w: Weapon
   const go = (a: Act) => ref.current?.act(a);
   const trg = (t: string) => parseBehaviors(more(w, `on_${t}`)).length > 0;
   const carry = more(w, "item_use") === "carry";
-  const buttons: { act: Act; label: string; primary?: boolean; off?: boolean }[] = item
-    ? [{ act: "pickup", label: tx(seen?.taken ? "pickupAgain" : "pickup"), primary: !seen?.carrying }, ...(carry ? [{ act: "use" as Act, label: tx("use"), primary: !!seen?.carrying, off: !seen?.carrying }] : [])]
+  const buttons: { act: Act; label: string; off?: boolean }[] = item
+    ? [{ act: "pickup", label: tx(seen?.taken ? "pickupAgain" : "pickup") }, ...(carry ? [{ act: "use" as Act, label: tx("use"), off: !seen?.carrying }] : [])]
     : [
-        { act: "fire", label: tx("fire"), primary: true },
+        { act: "fire", label: tx("fire") },
         ...(trg("secondary") || more(w, "proj_remote") === "1" || w.zoom > 0 ? [{ act: "alt" as Act, label: tx("alt") }] : []),
         ...(trg("reload") ? [{ act: "reloadkey" as Act, label: tx("reloadKey") }] : []),
         ...(trg("held") ? [{ act: "held" as Act, label: tx("held") }] : []),
@@ -65,7 +65,7 @@ export function WeaponRange({ w, baseName, all, onFail, modelNote }: { w: Weapon
         { act: "reload", label: wx("move.reload") },
         { act: "draw", label: wx("move.draw") },
       ];
-  const result = item ? "" : !seen?.shots ? tx("pressFire") : [seen.bullets ? tx("result", { hits: seen.landed, of: Math.max(seen.bullets, seen.landed), dmg: seen.dealt }) : seen.dealt ? tx("dealt", { dmg: seen.dealt }) : seen.busy ? "…" : tx("noDamage"), seen.killedIn != null ? tx(seen.killedIn < 0.01 ? "killedOne" : "killed", { secs: seen.killedIn.toFixed(2) }) : ""].filter(Boolean).join(" ");
+  const result = item || !seen?.shots ? "" : [seen.bullets ? tx("result", { hits: seen.landed, of: Math.max(seen.bullets, seen.landed), dmg: seen.dealt }) : seen.dealt ? tx("dealt", { dmg: seen.dealt }) : seen.busy ? "…" : tx("noDamage"), seen.killedIn != null ? tx(seen.killedIn < 0.01 ? "killedOne" : "killed", { secs: seen.killedIn.toFixed(2) }) : ""].filter(Boolean).join(" ");
   return (
     <div className="rg" data-testid="range">
       <div className="rg-frame">
@@ -75,42 +75,56 @@ export function WeaponRange({ w, baseName, all, onFail, modelNote }: { w: Weapon
             <Segmented label={tx("view")} values="fp side" labels={[tx("viewFp"), tx("viewSide")].join("|")} current={view} onPick={(v) => setView(v as View)} />
           </div>
         )}
+        <div className="rg-notes" role="status">
+          {result && <p>{result}</p>}
+          {notes.map((n) => (
+            <p key={n.id} className="rg-note">
+              {n.text}
+            </p>
+          ))}
+        </div>
       </div>
       <div className="rg-buttons" role="group" aria-label={tx("doIt")}>
         {buttons.map((b) => (
-          <button key={b.act} type="button" className={`btn${b.primary ? " primary" : ""}`} disabled={b.off} onClick={() => go(b.act)}>
+          <button key={b.act} type="button" className="btn" disabled={b.off} onClick={() => go(b.act)}>
             {b.label}
           </button>
         ))}
-        <span className="rg-gap" />
-        <button type="button" className="btn small" onClick={() => ref.current?.replay()}>
+        <span className="rg-play">
+        <button type="button" className="btn" onClick={() => ref.current?.replay()}>
           {tx("replay")}
         </button>
-        <button type="button" className={`btn small${slow ? " primary" : ""}`} aria-pressed={slow} onClick={() => setSlow(!slow)}>
+        <button type="button" className="btn" aria-pressed={slow} onClick={() => setSlow(!slow)}>
           {tx("slow")}
         </button>
-        <button type="button" className="btn small" onClick={() => ref.current?.reset()}>
+        <button type="button" className="btn" onClick={() => ref.current?.reset()}>
           {tx("reset")}
         </button>
-      </div>
-      <div className="rg-notes" role="status">
-        {result && <p>{result}</p>}
-        {notes.map((n) => (
-          <p key={n.id} className="rg-note">
-            {n.text}
-          </p>
-        ))}
+        </span>
       </div>
       {!item && (
         <div className="rg-set">
-          <Segmented label={wx("distance")} values={DISTANCES.join(" ")} labels={DISTANCES.map((d) => wx("meters", { n: Math.round(d * 0.0254) })).join("|")} current={String(dist)} onPick={(v) => setDist(Number(v))} />
-          <Segmented label={tx("aim")} values="target floor wall" labels={[tx("aimTarget"), tx("aimFloor"), tx("aimWall")].join("|")} current={aim} onPick={(v) => setAim(v as Aim)} />
-          <Segmented label={wx("stanceLabel")} values="still moving air ducking" labels={[wx("stance.still"), wx("stance.moving"), wx("stance.air"), wx("stance.ducking")].join("|")} current={stance} onPick={(v) => setStance(v as Stance)} />
+          <Pick label={wx("distance")} value={String(dist)} options={DISTANCES.map((d) => [String(d), wx("meters", { n: Math.round(d * 0.0254) })])} onPick={(v) => setDist(Number(v))} />
+          <Pick label={tx("aim")} value={aim} options={[["target", tx("aimTarget")], ["floor", tx("aimFloor")], ["wall", tx("aimWall")]]} onPick={(v) => setAim(v as Aim)} />
+          <Pick label={wx("stanceLabel")} value={stance} options={(["still", "moving", "air", "ducking"] as Stance[]).map((x) => [x, wx(`stance.${x}`)])} onPick={(v) => setStance(v as Stance)} />
+          <Info text={tx("honest")} />
         </div>
       )}
-      <p className="cs-note muted">
-        {modelNote} {tx(item ? "honestItem" : "honest")}
-      </p>
     </div>
+  );
+}
+
+function Pick({ label, value, options, onPick }: { label: string; value: string; options: [string, string][]; onPick: (v: string) => void }) {
+  return (
+    <label>
+      {label}
+      <select value={value} aria-label={label} onChange={(e) => onPick(e.target.value)}>
+        {options.map(([v, l]) => (
+          <option key={v} value={v}>
+            {l}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }

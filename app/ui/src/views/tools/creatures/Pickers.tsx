@@ -3,7 +3,8 @@
 // searchable list, fallbacks shown as a quieter second line).
 
 import { useQuery } from "@tanstack/react-query";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
+import { Popover } from "../common/Popover";
 import { matches, searchWords } from "../common/search";
 import { CreditLine, EmptyImport, ImportBar, ImportZone, ProjectFilesGroup, useAssetImport, useFocusRefresh, type AssetCredit } from "../common/AssetImport";
 import { listModels, listSounds, soundUrl, type Checked, type ModelItem, type SoundReport } from "./creaturesApi";
@@ -14,35 +15,6 @@ import { serverText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 
 const STAND_IN = "models/hostage.mdl";
-
-/** A small popover under its button; closes on Esc or a click outside. */
-function Popover({ open, onClose, children, label }: { open: boolean; onClose: () => void; children: React.ReactNode; label: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const down = (e: MouseEvent) => ref.current && !ref.current.contains(e.target as Node) && onClose();
-    const key = (e: KeyboardEvent) => e.key === "Escape" && (e.stopPropagation(), onClose());
-    document.addEventListener("mousedown", down);
-    document.addEventListener("keydown", key, true);
-    return () => {
-      document.removeEventListener("mousedown", down);
-      document.removeEventListener("keydown", key, true);
-    };
-  }, [open, onClose]);
-  // (opens upwards when there isn't room below: the save bar sits at the bottom)
-  const [up, setUp] = useState(false);
-  useLayoutEffect(() => {
-    if (!open || !ref.current) return setUp(false);
-    const anchor = ref.current.parentElement?.getBoundingClientRect();
-    if (anchor) setUp(anchor.bottom + 360 > window.innerHeight - 70 && anchor.top > 380);
-  }, [open]);
-  if (!open) return null;
-  return (
-    <div ref={ref} className={`cs-pop panel${up ? " up" : ""}`} role="dialog" aria-label={label}>
-      {children}
-    </div>
-  );
-}
 
 let audio: HTMLAudioElement | null = null;
 export function playSound(file: string) {
