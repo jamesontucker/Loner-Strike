@@ -226,7 +226,8 @@ skrytý server · stroj · AI konverzace (feature name) · „Nastavení > Zálo
 
 Tools: Editor map · Doktor map · Simulátor map · Opravář navu · Callouty · Tvůrce radaru · Zaměřovač a
 config · Lidé botů · Tvůrce sprejů · Prohlížeč map · Přehrávání (Replay) · Dema · Textury a modely ·
-Prohlížeč obsahu; groups Tvořit / Nástroje map / Přizpůsobení / Sledování a průzkum / Sdílení.
+Prohlížeč obsahu; groups (renamed in 1.2, the new ones not translated yet)
+Studios / Test & fix / Map extras / Watch / Customize / Sdílení (Share).
 
 Bot styles: Původní, Lobby nováčků, Pub server, Smíšené lobby, LAN party, Matchmaking, Staří kozáci,
 Veteráni, Plné soustředění, Bohové, Cheateři. Quota Pevný / Doplnit server / Na člověka. Obey

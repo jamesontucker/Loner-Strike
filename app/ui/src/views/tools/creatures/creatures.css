@@ -152,3 +152,11 @@
 .cs-send-changed, .cs-send-gone { color: var(--danger); }
 .cs-send-waves { display: grid; gap: 6px; justify-items: start; margin-top: 6px; padding: 8px 10px; border-left: 3px solid var(--signal); }
 .cs-send-waves p { margin: 0; }
+
+/* Drops and weapons: drop rows, then a grid of weapon classes with their damage times */
+.cs-drops { display: flex; flex-direction: column; gap: 6px; }
+.cs-drop-pick { min-width: 0; max-width: 220px; }
+.cs-resist { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px 12px; width: 100%; }
+.cs-resist .cs-inline { flex-wrap: nowrap; gap: 6px; }
+.cs-resist .cs-numbox { width: 64px; }
+.cs-resist-name { min-width: 58px; font-size: 0.92em; }

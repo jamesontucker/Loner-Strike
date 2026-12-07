@@ -1,0 +1,992 @@
+/*
+ * ls_abilities.inc - Loner-Strike's shared behaviors (abilities): what a weapon's trigger, and
+ * later a class's or character's ability key, can do to players without code. Nothing in here
+ * knows about weapons: every behavior takes who does it, where (a position and a surface's
+ * normal) and to whom (docs/WEAPONS.md §7.4). gm_customweapons and gm_classes (Class Studio,
+ * docs/CLASSES.md: dash, jetpack, double_jump, wall_climb, aura, scream) include the same file.
+ * Each host keeps its own copy of the state below: an effect a plugin's behavior starts is
+ * ended, and its speed applied, by that plugin's own lsab_think and max-speed hook.
+ *
+ * Written behavior lists (weapons.ini on_<trigger> keys):
+ *
+ *     <behavior> key=value ... | <behavior> ...        (up to LSAB_PER behaviors)
+ *
+ * The host plugin:
+ *   - calls lsab_init() in plugin_init and lsab_think() every server frame (or 0.05 s);
+ *   - calls lsab_cmd(id, buttons) from FM_CmdStart (double jump, wall climb: the jump key);
+ *   - calls lsab_reset(id) on spawn and death;
+ *   - returns lsab_speed(id, speed) from its max-speed hook (freeze and slow);
+ *   - may define LSAB_HOST_HURT before including this: then lsab_host_hurt(victim, by, kind) is
+ *     called before every damage a behavior deals over time (to credit its weapon in kills);
+ *   - runs the list with lsab_run(list, n, ctx) (ctx: owner, target, position, normal, damage).
+ */
+
+#if defined _ls_abilities_included
+	#endinput
+#endif
+#define _ls_abilities_included
+
+#include <amxmodx>
+#include <fakemeta>
+#include <hamsandwich>
+#include <fun>
+
+#define LSAB_PER 4
+
+enum
+{
+	LSAB_NONE = 0,
+	LSAB_TELEPORT,      /* to=proj|hit|aim  telefrag=0|1 */
+	LSAB_KNOCKBACK,     /* force= up=        (the target, away from the position) */
+	LSAB_BOOST,         /* force= up=        (the owner, away from the position: rocket jump) */
+	LSAB_PULL,          /* force=  who=self|target   (self: toward the position; target: toward the owner) */
+	LSAB_GRAPPLE,       /* speed= time=      (the owner reeled to the position while it lasts) */
+	LSAB_RELEASE,       /* ends a grapple, removes the owner's projectiles of the weapon */
+	LSAB_FREEZE,        /* time= */
+	LSAB_SLOW,          /* time= factor=     (A seconds, B times the speed) */
+	LSAB_BURN,          /* dps= time= */
+	LSAB_POISON,        /* dps= time= */
+	LSAB_HEAL,          /* hps= time= who=self|target  max= (time=0: at once) */
+	LSAB_LIFESTEAL,     /* part=  (of the damage dealt, back to the owner) */
+	LSAB_MINE,          /* radius= arm=      (the projectile waits, then goes off near an enemy) */
+	LSAB_DETONATE,      /* the owner's waiting projectiles of the weapon go off */
+	LSAB_HOMING,        /* strength= cone=   (the projectile turns toward enemies) */
+	LSAB_GRAVITY,       /* value= time= who=self|target */
+	LSAB_SHIELD,        /* time= block= deflect=0|1 */
+	LSAB_CREATURE,      /* type=<Creature Studio name> count= */
+	LSAB_ZOOM,          /* level=1|2 */
+	LSAB_CHARGE,        /* time= mult=       (hold the trigger to charge the next shot) */
+	LSAB_MODE,          /* to=<weapon>       (alt fire switches to another weapon's settings) */
+	LSAB_STEALAMMO,     /* amount= */
+	LSAB_MARK,          /* time= color=      (glows through the fight, shown on radar to the owner's team) */
+	LSAB_DAMAGE,        /* amount= radius=   (at the position) */
+	LSAB_EXPLODE,       /* radius= damage=   (the weapon's impact effects too) */
+	LSAB_SPAWN,         /* proj=<weapon> count= spread=   (child projectiles from the position) */
+	LSAB_DASH,          /* force= up=        (the owner, along the aim: abilities) */
+	LSAB_JETPACK,       /* force= time=      (the owner lifted while it lasts: abilities) */
+	LSAB_SPEED,         /* factor= time= who=  (runs faster or slower) */
+	LSAB_INVISIBLE,     /* time= alpha=       (0 unseen .. 255 seen) */
+	LSAB_POWER,         /* mult= time=        (damage dealt times mult: quad damage) */
+	LSAB_ARMOR,         /* amount= max= */
+	LSAB_AMMO,          /* amount=            (clips into the weapon in hand's reserve) */
+	LSAB_DOUBLEJUMP,    /* jumps= up= time=   (extra jumps in the air; time=0: till death, or as long as a passive lasts) */
+	LSAB_WALLCLIMB,     /* speed= time=       (moving into a wall holding jump climbs it; time=0 as above) */
+	LSAB_AURA,          /* hps= radius= time= who=team|enemy  (heals, or hps<0 hurts, everyone near each half second) */
+	LSAB_SCREAM,        /* radius= time= factor=  (enemies in sight slowed to factor, 0 frozen, screens shaken) */
+	LSAB_KINDS
+};
+
+stock const LSAB_WORDS[LSAB_KINDS][] = { "none", "teleport", "knockback", "boost", "pull", "grapple", "release", "freeze", "slow",
+	"burn", "poison", "heal", "lifesteal", "mine", "detonate", "homing", "gravity", "shield", "creature", "zoom", "charge",
+	"mode", "steal_ammo", "mark", "damage", "explode", "spawn", "dash", "jetpack", "speed", "invisible", "power", "armor", "ammo",
+	"double_jump", "wall_climb", "aura", "scream" };
+
+/* a behavior: its kind, numbers, a word (a weapon, creature or "to") */
+enum _:LsAb
+{
+	LSAB_KIND,
+	Float:LSAB_A,       /* force, time, dps, radius, strength, value, amount, level, part */
+	Float:LSAB_B,       /* up, factor, time (dot), arm, cone, block, mult, count, damage */
+	Float:LSAB_C,       /* max, deflect, spread */
+	LSAB_FLAG,          /* telefrag, who (0 target, 1 self) */
+	LSAB_COLOR,         /* r<<16|g<<8|b */
+	LSAB_WORD[24]
+};
+
+/* where and to whom a behavior happens */
+enum _:LsAbCtx
+{
+	LSAB_OWNER,
+	LSAB_TARGET,
+	LSAB_ENT,           /* the projectile (0 hitscan or a key) */
+	Float:LSAB_POS[3],
+	Float:LSAB_NORMAL[3],
+	Float:LSAB_DMG      /* the damage just dealt (on hit) */
+};
+
+/* over time, per player */
+stock Float:g_lsabFreeze[33], Float:g_lsabSlow[33], Float:g_lsabSlowBy[33];
+stock Float:g_lsabDotEnd[33][3], Float:g_lsabDotRate[33][3], g_lsabDotBy[33][3], Float:g_lsabDotNext[33];
+stock Float:g_lsabGravEnd[33], Float:g_lsabGravWas[33];
+stock Float:g_lsabShieldEnd[33], Float:g_lsabShieldBlock[33], g_lsabShieldDeflect[33];
+stock Float:g_lsabMarkEnd[33];
+stock Float:g_lsabHookEnd[33], Float:g_lsabHookAt[33][3], Float:g_lsabHookSpeed[33], Float:g_lsabHookDraw[33];
+stock Float:g_lsabJetEnd[33], Float:g_lsabJetForce[33];
+stock Float:g_lsabMax[33];
+stock Float:g_lsabFastEnd[33], Float:g_lsabFastBy[33], Float:g_lsabInvisEnd[33], Float:g_lsabPowerEnd[33], Float:g_lsabPowerBy[33];
+/* double jump, wall climb, aura: an end of LSAB_TILL_RESET lasts till lsab_reset (death, spawn) */
+#define LSAB_TILL_RESET 100000000.0
+stock Float:g_lsabDjEnd[33], g_lsabDjMax[33], g_lsabDjLeft[33], Float:g_lsabDjUp[33], g_lsabLastBtn[33];
+stock Float:g_lsabWallEnd[33], Float:g_lsabWallSpeed[33];
+stock Float:g_lsabAuraEnd[33], Float:g_lsabAuraHps[33], Float:g_lsabAuraR[33], g_lsabAuraEnemy[33];
+/* stacking a timed effect: 0 the time starts over, 1 adds up, 2 a running one isn't touched */
+stock Float:lsab_until(Float:end, Float:time, stack)
+{
+	new Float:now = get_gametime();
+	if (end > now)
+	{
+		if (stack == 1)
+			return floatmin(end + time, now + 600.0);
+		if (stack == 2)
+			return end;
+	}
+	return now + floatclamp(time, 0.1, 600.0);
+}
+
+stock lsab_speedup(id, Float:factor, Float:time, stack = 0)
+{
+	if (!is_user_alive(id))
+		return 0;
+	g_lsabFastEnd[id] = lsab_until(g_lsabFastEnd[id], time, stack);
+	g_lsabFastBy[id] = floatclamp(factor, 0.1, 3.0);
+	ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
+	return 1;
+}
+
+stock lsab_invisible(id, Float:time, alpha, stack = 0)
+{
+	if (!is_user_alive(id))
+		return 0;
+	g_lsabInvisEnd[id] = lsab_until(g_lsabInvisEnd[id], time, stack);
+	set_user_rendering(id, kRenderFxNone, 0, 0, 0, kRenderTransAlpha, clamp(alpha, 0, 255));
+	return 1;
+}
+
+stock lsab_power(id, Float:mult, Float:time, stack = 0)
+{
+	if (!is_user_alive(id))
+		return 0;
+	g_lsabPowerEnd[id] = lsab_until(g_lsabPowerEnd[id], time, stack);
+	g_lsabPowerBy[id] = floatclamp(mult, 0.1, 10.0);
+	return 1;
+}
+
+/* the damage a player deals now is times this (quad damage) */
+stock Float:lsab_power_now(id)
+	return (1 <= id <= 32 && g_lsabPowerEnd[id] > get_gametime()) ? g_lsabPowerBy[id] : 1.0;
+
+stock lsab_armor(id, Float:amount, Float:most)
+{
+	if (!is_user_alive(id))
+		return 0;
+	new Float:a;
+	pev(id, pev_armorvalue, a);
+	new Float:top = most > 0.0 ? floatmin(most, 255.0) : 100.0;
+	if (a >= top)
+		return 0;
+	set_pev(id, pev_armorvalue, floatmin(a + amount, top));
+	return 1;
+}
+
+/* what's left of a player's timed effects, for a HUD line: seconds (0 none) */
+stock Float:lsab_left(id, kind)
+{
+	new Float:now = get_gametime(), Float:end = 0.0;
+	switch (kind)
+	{
+		case LSAB_SPEED: end = g_lsabFastEnd[id];
+		case LSAB_INVISIBLE: end = g_lsabInvisEnd[id];
+		case LSAB_POWER: end = g_lsabPowerEnd[id];
+		case LSAB_SHIELD: end = g_lsabShieldEnd[id];
+		case LSAB_GRAVITY: end = g_lsabGravEnd[id];
+	}
+	return end > now ? end - now : 0.0;
+}
+stock g_lsabBeamSpr;
+
+stock lsab_init()
+{
+	g_lsabBeamSpr = engfunc(EngFunc_ModelIndex, "sprites/laserbeam.spr");
+}
+
+stock lsab_kind(const word[])
+{
+	for (new k = 1; k < LSAB_KINDS; k++)
+		if (equali(word, LSAB_WORDS[k]))
+			return k;
+	if (equali(word, "stealammo") || equali(word, "steal"))
+		return LSAB_STEALAMMO;
+	if (equali(word, "reveal"))
+		return LSAB_MARK;
+	return LSAB_NONE;
+}
+
+stock lsab_defaults(ab[LsAb], kind)
+{
+	ab[LSAB_KIND] = kind;
+	ab[LSAB_A] = 0.0;
+	ab[LSAB_B] = 0.0;
+	ab[LSAB_C] = 0.0;
+	ab[LSAB_FLAG] = 0;
+	ab[LSAB_COLOR] = (255 << 16) | (60 << 8) | 60;
+	ab[LSAB_WORD][0] = 0;
+	switch (kind)
+	{
+		case LSAB_KNOCKBACK: { ab[LSAB_A] = 400.0; ab[LSAB_B] = 150.0; }
+		case LSAB_BOOST: { ab[LSAB_A] = 500.0; ab[LSAB_B] = 250.0; }
+		case LSAB_PULL: { ab[LSAB_A] = 600.0; ab[LSAB_FLAG] = 1; }
+		case LSAB_GRAPPLE: { ab[LSAB_A] = 800.0; ab[LSAB_B] = 4.0; }
+		case LSAB_FREEZE: ab[LSAB_A] = 1.5;
+		case LSAB_SLOW: { ab[LSAB_A] = 2.0; ab[LSAB_B] = 0.5; }
+		case LSAB_BURN, LSAB_POISON: { ab[LSAB_A] = 6.0; ab[LSAB_B] = 3.0; }
+		case LSAB_HEAL: { ab[LSAB_A] = 10.0; ab[LSAB_B] = 0.0; ab[LSAB_C] = 100.0; }
+		case LSAB_LIFESTEAL: ab[LSAB_A] = 0.3;
+		case LSAB_MINE: { ab[LSAB_A] = 120.0; ab[LSAB_B] = 1.0; }
+		case LSAB_HOMING: { ab[LSAB_A] = 4.0; ab[LSAB_B] = 60.0; }
+		case LSAB_GRAVITY: { ab[LSAB_A] = 0.4; ab[LSAB_B] = 5.0; }
+		case LSAB_SHIELD: { ab[LSAB_A] = 2.0; ab[LSAB_B] = 0.6; }
+		case LSAB_CREATURE: ab[LSAB_B] = 1.0;
+		case LSAB_ZOOM: ab[LSAB_A] = 1.0;
+		case LSAB_CHARGE: { ab[LSAB_A] = 1.5; ab[LSAB_B] = 3.0; }
+		case LSAB_STEALAMMO: ab[LSAB_A] = 5.0;
+		case LSAB_MARK: ab[LSAB_A] = 6.0;
+		case LSAB_DAMAGE: { ab[LSAB_A] = 20.0; ab[LSAB_B] = 0.0; }
+		case LSAB_EXPLODE: { ab[LSAB_A] = 150.0; ab[LSAB_B] = 60.0; }
+		case LSAB_SPAWN: { ab[LSAB_B] = 4.0; ab[LSAB_C] = 30.0; }
+		case LSAB_DASH: { ab[LSAB_A] = 700.0; ab[LSAB_B] = 120.0; }
+		case LSAB_JETPACK: { ab[LSAB_A] = 380.0; ab[LSAB_B] = 1.5; }
+		case LSAB_SPEED: { ab[LSAB_A] = 10.0; ab[LSAB_B] = 1.4; ab[LSAB_FLAG] = 1; }
+		case LSAB_INVISIBLE: { ab[LSAB_A] = 10.0; ab[LSAB_B] = 20.0; ab[LSAB_FLAG] = 1; }
+		case LSAB_POWER: { ab[LSAB_A] = 15.0; ab[LSAB_B] = 4.0; ab[LSAB_FLAG] = 1; }
+		case LSAB_ARMOR: { ab[LSAB_A] = 25.0; ab[LSAB_C] = 100.0; ab[LSAB_FLAG] = 1; }
+		case LSAB_AMMO: { ab[LSAB_A] = 1.0; ab[LSAB_FLAG] = 1; }
+		/* (jumps, up 268: the stock jump's speed; time C) */
+		case LSAB_DOUBLEJUMP: { ab[LSAB_A] = 1.0; ab[LSAB_B] = 268.0; ab[LSAB_C] = 0.0; ab[LSAB_FLAG] = 1; }
+		case LSAB_WALLCLIMB: { ab[LSAB_A] = 200.0; ab[LSAB_B] = 0.0; ab[LSAB_FLAG] = 1; }
+		/* (hps A, time B, radius C; flag: 0 team, 1 enemy) */
+		case LSAB_AURA: { ab[LSAB_A] = 5.0; ab[LSAB_B] = 0.0; ab[LSAB_C] = 200.0; }
+		/* (radius A, factor B, time C) */
+		case LSAB_SCREAM: { ab[LSAB_A] = 300.0; ab[LSAB_B] = 0.3; ab[LSAB_C] = 2.0; }
+	}
+}
+
+/* "behavior key=value ... | ..." into out (max at most); returns how many */
+stock lsab_parse(const text[], out[][LsAb], max)
+{
+	new n = 0, rest[400], one[160], word[48], key[16], val[40];
+	copy(rest, charsmax(rest), text);
+	while (rest[0] && n < max)
+	{
+		/* (entries are split by | : weapons.ini takes ; as a comment) */
+		new tmp[400];
+		copy(tmp, charsmax(tmp), rest);
+		strtok(tmp, one, charsmax(one), rest, charsmax(rest), '|');
+		trim(one);
+		if (!one[0])
+			continue;
+		new pos = 0, first = 1, kind = LSAB_NONE;
+		while (one[pos])
+		{
+			new used = 0;
+			while (one[pos] == ' ' || one[pos] == 9)
+				pos++;
+			if (!one[pos])
+				break;
+			while (one[pos + used] && one[pos + used] != ' ' && one[pos + used] != 9 && used < charsmax(word))
+			{
+				word[used] = one[pos + used];
+				used++;
+			}
+			word[used] = 0;
+			pos += used;
+			if (first)
+			{
+				first = 0;
+				kind = lsab_kind(word);
+				if (kind == LSAB_NONE)
+					break;
+				lsab_defaults(out[n], kind);
+				continue;
+			}
+			new eq = contain(word, "=");
+			if (eq <= 0)
+				continue;
+			copy(key, min(eq, charsmax(key)), word);
+			copy(val, charsmax(val), word[eq + 1]);
+			new Float:f = str_to_float(val);
+			/* each key lands in the slot its kind reads */
+			if (equali(key, "telefrag") || equali(key, "deflect"))
+			{
+				out[n][LSAB_FLAG] = str_to_num(val) ? 1 : 0;
+				if (equali(key, "deflect"))
+					out[n][LSAB_C] = str_to_num(val) ? 1.0 : 0.0;
+			}
+			else if (equali(key, "who"))
+				out[n][LSAB_FLAG] = equali(val, kind == LSAB_AURA ? "enemy" : "self") ? 1 : 0;
+			else if (equali(key, "jumps"))
+				out[n][LSAB_A] = f;
+			else if (equali(key, "radius") && kind == LSAB_AURA)
+				out[n][LSAB_C] = f;
+			else if (equali(key, "to") || equali(key, "type") || equali(key, "proj"))
+			{
+				copy(out[n][LSAB_WORD], 23, val);
+				strtolower(out[n][LSAB_WORD]);
+			}
+			else if (equali(key, "color"))
+			{
+				new a[6], b[6], c[6], r2[20];
+				copy(r2, charsmax(r2), val);
+				strtok(r2, a, charsmax(a), r2, charsmax(r2), ',');
+				strtok(r2, b, charsmax(b), c, charsmax(c), ',');
+				out[n][LSAB_COLOR] = (clamp(str_to_num(a), 0, 255) << 16) | (clamp(str_to_num(b), 0, 255) << 8) | clamp(str_to_num(c), 0, 255);
+			}
+			else if (equali(key, "force") || equali(key, "speed") || equali(key, "dps") || equali(key, "hps") || equali(key, "radius")
+				|| equali(key, "strength") || equali(key, "value") || equali(key, "amount") || equali(key, "level") || equali(key, "part"))
+			{
+				/* (a grapple's or jetpack's time is B; a freeze's, slow's, shield's, mark's is A) */
+				out[n][LSAB_A] = f;
+			}
+			else if (equali(key, "time"))
+			{
+				switch (kind)
+				{
+					case LSAB_FREEZE, LSAB_SLOW, LSAB_SHIELD, LSAB_MARK, LSAB_CHARGE, LSAB_SPEED, LSAB_INVISIBLE, LSAB_POWER: out[n][LSAB_A] = f;
+					case LSAB_DOUBLEJUMP, LSAB_SCREAM: out[n][LSAB_C] = f;
+					default: out[n][LSAB_B] = f;
+				}
+			}
+			else if (equali(key, "alpha"))
+				out[n][LSAB_B] = f;
+			else if ((equali(key, "factor") || equali(key, "mult")) && (kind == LSAB_SPEED || kind == LSAB_POWER))
+				out[n][LSAB_B] = f;
+			else if (equali(key, "up") || equali(key, "factor") || equali(key, "arm") || equali(key, "cone") || equali(key, "block")
+				|| equali(key, "mult") || equali(key, "count") || equali(key, "damage"))
+				out[n][LSAB_B] = f;
+			else if (equali(key, "max") || equali(key, "spread"))
+				out[n][LSAB_C] = f;
+		}
+		if (kind != LSAB_NONE)
+		{
+			/* the ranges the game keeps */
+			out[n][LSAB_A] = floatclamp(out[n][LSAB_A], -5000.0, 5000.0);
+			out[n][LSAB_B] = floatclamp(out[n][LSAB_B], -5000.0, 5000.0);
+			out[n][LSAB_C] = floatclamp(out[n][LSAB_C], -5000.0, 5000.0);
+			n++;
+		}
+	}
+	return n;
+}
+
+/* ---- movement ---- */
+
+/* a safe spot for a player's hull at or near to (up, then around): true and the spot in out */
+stock bool:lsab_safe_spot(id, const Float:to[3], Float:out[3], &blocker)
+{
+	new hull = (pev(id, pev_flags) & FL_DUCKING) ? HULL_HEAD : HULL_HUMAN;
+	static const Float:TRY[][3] = { {0.0, 0.0, 0.0}, {0.0, 0.0, 18.0}, {0.0, 0.0, 36.0}, {24.0, 0.0, 8.0}, {-24.0, 0.0, 8.0},
+		{0.0, 24.0, 8.0}, {0.0, -24.0, 8.0}, {32.0, 32.0, 16.0}, {-32.0, -32.0, 16.0}, {32.0, -32.0, 16.0}, {-32.0, 32.0, 16.0}, {0.0, 0.0, -18.0} };
+	blocker = 0;
+	for (new i = 0; i < sizeof TRY; i++)
+	{
+		new Float:p[3];
+		for (new k = 0; k < 3; k++)
+			p[k] = to[k] + TRY[i][k];
+		engfunc(EngFunc_TraceHull, p, p, DONT_IGNORE_MONSTERS, hull, id, 0);
+		new Float:f;
+		get_tr2(0, TR_flFraction, f);
+		if (!get_tr2(0, TR_StartSolid) && !get_tr2(0, TR_AllSolid) && get_tr2(0, TR_InOpen))
+		{
+			out = p;
+			return true;
+		}
+		new hit = get_tr2(0, TR_pHit);
+		/* a player in the way at the spot itself: a telefrag may take it */
+		if (i == 0 && 1 <= hit <= MaxClients && hit != id && is_user_alive(hit))
+		{
+			/* (the world alone must have room there) */
+			engfunc(EngFunc_TraceHull, p, p, IGNORE_MONSTERS, hull, id, 0);
+			if (!get_tr2(0, TR_StartSolid) && !get_tr2(0, TR_AllSolid))
+			{
+				blocker = hit;
+				out = p;
+				return false;
+			}
+		}
+	}
+	return false;
+}
+
+/* moves a player to a spot (a hull check finds room; telefrag kills whoever stands right there,
+   else a blocked spot refuses). Returns 1 moved, 0 refused. */
+stock lsab_teleport(id, const Float:to[3], telefrag)
+{
+	if (!is_user_alive(id))
+		return 0;
+	new Float:spot[3], blocker;
+	if (!lsab_safe_spot(id, to, spot, blocker))
+	{
+		if (!blocker || !telefrag)
+			return 0;
+		/* telefrag: the one standing there dies, by the one arriving */
+		lsab_deal(blocker, id, 10000.0, DMG_CRUSH | DMG_ALWAYSGIB, 3);
+		if (is_user_alive(blocker))
+			return 0;
+	}
+	engfunc(EngFunc_SetOrigin, id, spot);
+	set_pev(id, pev_velocity, Float:{ 0.0, 0.0, 0.0 });
+	set_pev(id, pev_flags, pev(id, pev_flags) | FL_DUCKING);
+	return 1;
+}
+
+/* a push on ent away from a point (force along, up added) */
+stock lsab_push(ent, const Float:from[3], Float:force, Float:up)
+{
+	if (!pev_valid(ent))
+		return 0;
+	new Float:o[3], Float:v[3], Float:d[3];
+	pev(ent, pev_origin, o);
+	pev(ent, pev_velocity, v);
+	for (new i = 0; i < 3; i++)
+		d[i] = o[i] - from[i];
+	new Float:l = vector_length(d);
+	if (l < 1.0)
+	{
+		d[0] = 0.0; d[1] = 0.0; d[2] = 1.0; l = 1.0;
+	}
+	for (new i = 0; i < 3; i++)
+		v[i] += d[i] / l * force;
+	v[2] += up;
+	set_pev(ent, pev_velocity, v);
+	return 1;
+}
+
+/* a pull of ent toward a point */
+stock lsab_pull_to(ent, const Float:to[3], Float:speed)
+{
+	if (!pev_valid(ent))
+		return 0;
+	new Float:o[3], Float:d[3];
+	pev(ent, pev_origin, o);
+	for (new i = 0; i < 3; i++)
+		d[i] = to[i] - o[i];
+	new Float:l = vector_length(d);
+	if (l < 1.0)
+		return 0;
+	for (new i = 0; i < 3; i++)
+		d[i] = d[i] / l * speed;
+	set_pev(ent, pev_velocity, d);
+	return 1;
+}
+
+stock lsab_grapple(id, const Float:to[3], Float:speed, Float:time)
+{
+	if (!is_user_alive(id))
+		return 0;
+	g_lsabHookAt[id] = to;
+	g_lsabHookSpeed[id] = floatclamp(speed, 100.0, 2000.0);
+	/* off the ground first: ground friction would eat the pull */
+	if (pev(id, pev_flags) & FL_ONGROUND)
+	{
+		new Float:o[3];
+		pev(id, pev_origin, o);
+		o[2] += 2.0;
+		engfunc(EngFunc_SetOrigin, id, o);
+		set_pev(id, pev_flags, pev(id, pev_flags) & ~FL_ONGROUND);
+	}
+	g_lsabHookEnd[id] = get_gametime() + floatclamp(time, 0.2, 30.0);
+	g_lsabHookDraw[id] = 0.0;
+	return 1;
+}
+
+stock lsab_release(id)
+{
+	g_lsabHookEnd[id] = 0.0;
+	g_lsabJetEnd[id] = 0.0;
+}
+
+/* ---- over time ---- */
+
+/* kind: 0 burn, 1 poison, 2 heal; rate per second (heal: per second, by = who heals) */
+stock lsab_dot(id, by, kind, Float:rate, Float:time)
+{
+	if (!is_user_alive(id) || kind < 0 || kind > 2)
+		return 0;
+	g_lsabDotEnd[id][kind] = get_gametime() + floatclamp(time, 0.1, 60.0);
+	g_lsabDotRate[id][kind] = floatclamp(rate, 0.0, 500.0);
+	g_lsabDotBy[id][kind] = by;
+	if (kind == 0)
+		set_user_rendering(id, kRenderFxGlowShell, 255, 90, 0, kRenderNormal, 10);
+	else if (kind == 1)
+		set_user_rendering(id, kRenderFxGlowShell, 60, 220, 40, kRenderNormal, 10);
+	return 1;
+}
+
+stock lsab_heal(id, Float:amount, Float:most)
+{
+	if (!is_user_alive(id))
+		return 0;
+	new Float:hp;
+	pev(id, pev_health, hp);
+	new Float:top = most > 0.0 ? most : 100.0;
+	if (hp >= top)
+		return 0;
+	set_pev(id, pev_health, floatmin(hp + amount, top));
+	return 1;
+}
+
+stock lsab_freeze(id, Float:time)
+{
+	if (!is_user_alive(id))
+		return 0;
+	g_lsabFreeze[id] = get_gametime() + floatclamp(time, 0.1, 30.0);
+	set_user_rendering(id, kRenderFxGlowShell, 0, 120, 255, kRenderNormal, 12);
+	ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
+	return 1;
+}
+
+stock lsab_slow(id, Float:time, Float:factor)
+{
+	if (!is_user_alive(id))
+		return 0;
+	g_lsabSlow[id] = get_gametime() + floatclamp(time, 0.1, 30.0);
+	g_lsabSlowBy[id] = floatclamp(factor, 0.05, 1.0);
+	ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
+	return 1;
+}
+
+stock lsab_gravity(id, Float:value, Float:time)
+{
+	if (!is_user_alive(id))
+		return 0;
+	if (g_lsabGravEnd[id] <= get_gametime())
+		pev(id, pev_gravity, g_lsabGravWas[id]);
+	set_pev(id, pev_gravity, floatclamp(value, 0.05, 4.0));
+	g_lsabGravEnd[id] = get_gametime() + floatclamp(time, 0.1, 60.0);
+	return 1;
+}
+
+stock lsab_shield(id, Float:time, Float:block, deflect)
+{
+	if (!is_user_alive(id))
+		return 0;
+	g_lsabShieldEnd[id] = get_gametime() + floatclamp(time, 0.1, 30.0);
+	g_lsabShieldBlock[id] = floatclamp(block, 0.0, 1.0);
+	g_lsabShieldDeflect[id] = deflect;
+	return 1;
+}
+
+stock lsab_mark(id, Float:time, color)
+{
+	if (!is_user_alive(id))
+		return 0;
+	g_lsabMarkEnd[id] = get_gametime() + floatclamp(time, 0.1, 60.0);
+	set_user_rendering(id, kRenderFxGlowShell, (color >> 16) & 255, (color >> 8) & 255, color & 255, kRenderNormal, 25);
+	return 1;
+}
+
+stock bool:lsab_marked(id)
+	return 1 <= id <= 32 && g_lsabMarkEnd[id] > get_gametime();
+
+stock lsab_jetpack(id, Float:force, Float:time)
+{
+	if (!is_user_alive(id))
+		return 0;
+	g_lsabJetForce[id] = floatclamp(force, 50.0, 1500.0);
+	g_lsabJetEnd[id] = get_gametime() + floatclamp(time, 0.1, 10.0);
+	return 1;
+}
+
+/* the owner along the aim (a dash) */
+stock lsab_dash(id, Float:force, Float:up)
+{
+	if (!is_user_alive(id))
+		return 0;
+	new Float:ang[3], Float:fwd[3], Float:v[3];
+	pev(id, pev_v_angle, ang);
+	ang[0] = 0.0;
+	engfunc(EngFunc_MakeVectors, ang);
+	global_get(glb_v_forward, fwd);
+	pev(id, pev_velocity, v);
+	for (new i = 0; i < 2; i++)
+		v[i] = fwd[i] * force;
+	v[2] = floatmax(v[2], 0.0) + up;
+	set_pev(id, pev_velocity, v);
+	return 1;
+}
+
+/* ---- double jump, wall climb, aura, scream (Class Studio's, for weapons and items too) ---- */
+
+/* an end time: time 0 lasts till lsab_reset */
+stock Float:lsab_end_or_reset(Float:time)
+	return time > 0.0 ? get_gametime() + floatclamp(time, 0.1, 600.0) : LSAB_TILL_RESET;
+
+stock lsab_double_jump(id, jumps, Float:up, Float:time)
+{
+	if (!is_user_alive(id))
+		return 0;
+	g_lsabDjMax[id] = clamp(jumps, 1, 5);
+	g_lsabDjLeft[id] = g_lsabDjMax[id];
+	g_lsabDjUp[id] = floatclamp(up, 100.0, 1000.0);
+	g_lsabDjEnd[id] = lsab_end_or_reset(time);
+	return 1;
+}
+
+stock lsab_wall_climb(id, Float:speed, Float:time)
+{
+	if (!is_user_alive(id))
+		return 0;
+	g_lsabWallSpeed[id] = floatclamp(speed, 50.0, 800.0);
+	g_lsabWallEnd[id] = lsab_end_or_reset(time);
+	return 1;
+}
+
+/* enemy: 0 the owner's team (the owner too), 1 the other team */
+stock lsab_aura(id, Float:hps, Float:radius, Float:time, enemy)
+{
+	if (!is_user_alive(id))
+		return 0;
+	g_lsabAuraHps[id] = floatclamp(hps, -200.0, 200.0);
+	g_lsabAuraR[id] = floatclamp(radius, 32.0, 1500.0);
+	g_lsabAuraEnemy[id] = enemy ? 1 : 0;
+	g_lsabAuraEnd[id] = lsab_end_or_reset(time);
+	return 1;
+}
+
+/* can a see b's eyes (no walls between)? */
+stock bool:lsab_sees(a, b)
+{
+	new Float:s[3], Float:e[3], Float:o[3];
+	pev(a, pev_origin, s);
+	pev(a, pev_view_ofs, o);
+	for (new i = 0; i < 3; i++)
+		s[i] += o[i];
+	pev(b, pev_origin, e);
+	pev(b, pev_view_ofs, o);
+	for (new i = 0; i < 3; i++)
+		e[i] += o[i];
+	engfunc(EngFunc_TraceLine, s, e, IGNORE_MONSTERS, a, 0);
+	new Float:f;
+	get_tr2(0, TR_flFraction, f);
+	return f >= 1.0;
+}
+
+/* enemies near and in sight: slowed to factor (0: frozen) for time, screens shaken. Returns how many */
+stock lsab_scream(id, Float:radius, Float:time, Float:factor)
+{
+	if (!is_user_alive(id))
+		return 0;
+	new Float:o[3], Float:p[3], team = get_user_team(id), n = 0;
+	pev(id, pev_origin, o);
+	radius = floatclamp(radius, 32.0, 2000.0);
+	static msgShake;
+	if (!msgShake)
+		msgShake = get_user_msgid("ScreenShake");
+	for (new v = 1; v <= MaxClients; v++)
+	{
+		if (v == id || !is_user_alive(v) || get_user_team(v) == team)
+			continue;
+		pev(v, pev_origin, p);
+		if (get_distance_f(o, p) > radius || !lsab_sees(id, v))
+			continue;
+		if (factor <= 0.05)
+			lsab_freeze(v, time);
+		else
+			lsab_slow(v, time, factor);
+		if (!is_user_bot(v))
+		{
+			message_begin(MSG_ONE_UNRELIABLE, msgShake, _, v);
+			write_short(10 << 12);
+			write_short(clamp(floatround(floatclamp(time, 0.1, 10.0) * 4096.0), 0, 65535));
+			write_short(20 << 8);
+			message_end();
+		}
+		n++;
+	}
+	return n;
+}
+
+/* from FM_CmdStart: the jump key for double jumps and wall climbs. Returns 1 when it moved them */
+stock lsab_cmd(id, buttons)
+{
+	if (!(1 <= id <= 32))
+		return 0;
+	new last = g_lsabLastBtn[id];
+	g_lsabLastBtn[id] = buttons;
+	if (!is_user_alive(id))
+		return 0;
+	new Float:now = get_gametime(), flags = pev(id, pev_flags), did = 0;
+	new bool:ground = (flags & FL_ONGROUND) != 0;
+	if (g_lsabDjEnd[id] > 0.0)
+	{
+		if (g_lsabDjEnd[id] <= now)
+			g_lsabDjEnd[id] = 0.0;
+		else if (ground)
+			g_lsabDjLeft[id] = g_lsabDjMax[id];
+		else if ((buttons & IN_JUMP) && !(last & IN_JUMP) && g_lsabDjLeft[id] > 0 && pev(id, pev_movetype) == MOVETYPE_WALK
+			&& pev(id, pev_waterlevel) < 2)
+		{
+			new Float:v[3];
+			pev(id, pev_velocity, v);
+			v[2] = g_lsabDjUp[id];
+			set_pev(id, pev_velocity, v);
+			g_lsabDjLeft[id]--;
+			did = 1;
+		}
+	}
+	if (g_lsabWallEnd[id] > 0.0)
+	{
+		if (g_lsabWallEnd[id] <= now)
+			g_lsabWallEnd[id] = 0.0;
+		else if ((buttons & IN_JUMP) && (buttons & IN_FORWARD) && pev(id, pev_movetype) == MOVETYPE_WALK)
+		{
+			/* a wall right in front (steep, not a slope or a step) */
+			new Float:ang[3], Float:fwd[3], Float:o[3], Float:e[3];
+			pev(id, pev_v_angle, ang);
+			ang[0] = 0.0;
+			engfunc(EngFunc_MakeVectors, ang);
+			global_get(glb_v_forward, fwd);
+			pev(id, pev_origin, o);
+			for (new i = 0; i < 3; i++)
+				e[i] = o[i] + fwd[i] * 28.0;
+			engfunc(EngFunc_TraceLine, o, e, IGNORE_MONSTERS, id, 0);
+			new Float:f, Float:nrm[3];
+			get_tr2(0, TR_flFraction, f);
+			get_tr2(0, TR_vecPlaneNormal, nrm);
+			if (f < 1.0 && floatabs(nrm[2]) < 0.3)
+			{
+				new Float:v[3];
+				pev(id, pev_velocity, v);
+				v[2] = g_lsabWallSpeed[id];
+				set_pev(id, pev_velocity, v);
+				did = 1;
+			}
+		}
+	}
+	return did;
+}
+
+/* each half second: an aura heals (or hurts) the players near its owner */
+stock lsab_aura_tick(id, Float:now)
+{
+	if (g_lsabAuraEnd[id] <= 0.0)
+		return;
+	if (g_lsabAuraEnd[id] <= now)
+	{
+		g_lsabAuraEnd[id] = 0.0;
+		return;
+	}
+	new Float:o[3], Float:p[3], team = get_user_team(id), Float:amt = g_lsabAuraHps[id] * 0.5;
+	pev(id, pev_origin, o);
+	for (new v = 1; v <= MaxClients; v++)
+	{
+		if (!is_user_alive(v))
+			continue;
+		new bool:same = get_user_team(v) == team;
+		if (g_lsabAuraEnemy[id] ? same : !same)
+			continue;
+		pev(v, pev_origin, p);
+		if (get_distance_f(o, p) > g_lsabAuraR[id])
+			continue;
+		if (amt > 0.0)
+		{
+			new Float:most;
+			pev(v, pev_max_health, most);
+			lsab_heal(v, amt, most > 0.0 ? most : 100.0);
+		}
+		else if (amt < 0.0 && v != id)
+			lsab_deal(v, id, -amt, DMG_GENERIC, 2);
+	}
+}
+
+/* the speed a player may run (freeze stops, slow scales) */
+stock Float:lsab_speed(id, Float:speed)
+{
+	if (!(1 <= id <= 32))
+		return speed;
+	new Float:now = get_gametime();
+	if (g_lsabFreeze[id] > now)
+		return 1.0;
+	if (g_lsabSlow[id] > now)
+		speed *= g_lsabSlowBy[id];
+	if (g_lsabFastEnd[id] > now)
+		speed *= g_lsabFastBy[id];
+	return speed;
+}
+
+/* damage coming at a player: what a shield leaves (from: where it comes from) */
+stock Float:lsab_shielded(id, Float:damage, const Float:from[3])
+{
+	if (!(1 <= id <= 32) || g_lsabShieldEnd[id] <= get_gametime())
+		return damage;
+	/* only from the front (within 70 degrees of the aim) */
+	new Float:ang[3], Float:fwd[3], Float:o[3], Float:d[3];
+	pev(id, pev_v_angle, ang);
+	engfunc(EngFunc_MakeVectors, ang);
+	global_get(glb_v_forward, fwd);
+	pev(id, pev_origin, o);
+	for (new i = 0; i < 3; i++)
+		d[i] = from[i] - o[i];
+	new Float:l = vector_length(d);
+	if (l < 1.0)
+		return damage;
+	new Float:dot = (d[0] * fwd[0] + d[1] * fwd[1] + d[2] * fwd[2]) / l;
+	return dot > 0.34 ? damage * (1.0 - g_lsabShieldBlock[id]) : damage;
+}
+
+stock bool:lsab_deflects(id)
+	return 1 <= id <= 32 && g_lsabShieldEnd[id] > get_gametime() && g_lsabShieldDeflect[id] != 0;
+
+/* damage dealt by a behavior (kind: 0 burn, 1 poison, 2 other, 3 telefrag) */
+stock lsab_deal(victim, by, Float:dmg, bits, kind)
+{
+	if (!pev_valid(victim) || pev(victim, pev_takedamage) == DAMAGE_NO || dmg <= 0.0)
+		return 0;
+#if defined LSAB_HOST_HURT
+	lsab_host_hurt(victim, by, kind);
+#else
+	#pragma unused kind
+#endif
+	new att = is_user_connected(by) ? by : 0;
+	ExecuteHamB(Ham_TakeDamage, victim, att, att, dmg, bits);
+	return 1;
+}
+
+stock lsab_reset(id)
+{
+	if (!(1 <= id <= 32))
+		return;
+	new bool:glow = g_lsabFreeze[id] > 0.0 || g_lsabMarkEnd[id] > 0.0 || g_lsabDotEnd[id][0] > 0.0 || g_lsabDotEnd[id][1] > 0.0;
+	g_lsabFreeze[id] = 0.0;
+	g_lsabSlow[id] = 0.0;
+	for (new k = 0; k < 3; k++)
+		g_lsabDotEnd[id][k] = 0.0;
+	if (g_lsabGravEnd[id] > 0.0 && is_user_connected(id))
+		set_pev(id, pev_gravity, g_lsabGravWas[id] > 0.0 ? g_lsabGravWas[id] : 1.0);
+	g_lsabGravEnd[id] = 0.0;
+	g_lsabShieldEnd[id] = 0.0;
+	g_lsabMarkEnd[id] = 0.0;
+	g_lsabHookEnd[id] = 0.0;
+	g_lsabJetEnd[id] = 0.0;
+	g_lsabFastEnd[id] = 0.0;
+	g_lsabPowerEnd[id] = 0.0;
+	if (g_lsabInvisEnd[id] > 0.0)
+		glow = true;
+	g_lsabInvisEnd[id] = 0.0;
+	g_lsabDjEnd[id] = 0.0;
+	g_lsabWallEnd[id] = 0.0;
+	g_lsabAuraEnd[id] = 0.0;
+	if (glow && is_user_connected(id))
+		set_user_rendering(id);
+}
+
+/* every frame: damage and healing over time, ends, the grapple's reel */
+stock lsab_think()
+{
+	new Float:now = get_gametime();
+	new bool:tick = now >= g_lsabDotNext[0];
+	if (tick)
+		g_lsabDotNext[0] = now + 0.5;
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!is_user_alive(id))
+			continue;
+		new bool:unglow = false;
+		if (g_lsabFreeze[id] > 0.0 && g_lsabFreeze[id] <= now)
+		{
+			g_lsabFreeze[id] = 0.0;
+			unglow = true;
+			ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
+		}
+		if (g_lsabSlow[id] > 0.0 && g_lsabSlow[id] <= now)
+		{
+			g_lsabSlow[id] = 0.0;
+			ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
+		}
+		if (g_lsabGravEnd[id] > 0.0 && g_lsabGravEnd[id] <= now)
+		{
+			g_lsabGravEnd[id] = 0.0;
+			set_pev(id, pev_gravity, g_lsabGravWas[id] > 0.0 ? g_lsabGravWas[id] : 1.0);
+		}
+		if (g_lsabFastEnd[id] > 0.0 && g_lsabFastEnd[id] <= now)
+		{
+			g_lsabFastEnd[id] = 0.0;
+			ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
+		}
+		if (g_lsabPowerEnd[id] > 0.0 && g_lsabPowerEnd[id] <= now)
+			g_lsabPowerEnd[id] = 0.0;
+		if (g_lsabInvisEnd[id] > 0.0 && g_lsabInvisEnd[id] <= now)
+		{
+			g_lsabInvisEnd[id] = 0.0;
+			unglow = true;
+		}
+		if (g_lsabMarkEnd[id] > 0.0 && g_lsabMarkEnd[id] <= now)
+		{
+			g_lsabMarkEnd[id] = 0.0;
+			unglow = true;
+		}
+		if (tick)
+		{
+			for (new k = 0; k < 3; k++)
+			{
+				if (g_lsabDotEnd[id][k] <= 0.0)
+					continue;
+				if (g_lsabDotEnd[id][k] <= now)
+				{
+					g_lsabDotEnd[id][k] = 0.0;
+					if (k < 2)
+						unglow = true;
+					continue;
+				}
+				if (k == 2)
+					lsab_heal(id, g_lsabDotRate[id][k] * 0.5, 100.0);
+				else
+					lsab_deal(id, g_lsabDotBy[id][k], g_lsabDotRate[id][k] * 0.5, k == 0 ? DMG_BURN : DMG_POISON, k);
+				if (!is_user_alive(id))
+					break;
+			}
+			if (is_user_alive(id))
+				lsab_aura_tick(id, now);
+		}
+		if (!is_user_alive(id))
+			continue;
+		if (unglow && g_lsabFreeze[id] <= now && g_lsabInvisEnd[id] <= now && g_lsabMarkEnd[id] <= now && g_lsabDotEnd[id][0] <= now && g_lsabDotEnd[id][1] <= now)
+			set_user_rendering(id);
+		/* the grapple reels its player in, the rope drawn each fifth of a second */
+		if (g_lsabHookEnd[id] > now)
+		{
+			new Float:o[3];
+			pev(id, pev_origin, o);
+			if (get_distance_f(o, g_lsabHookAt[id]) < 40.0)
+				g_lsabHookEnd[id] = 0.0;
+			else
+			{
+				lsab_pull_to(id, g_lsabHookAt[id], g_lsabHookSpeed[id]);
+				if (now >= g_lsabHookDraw[id] && g_lsabBeamSpr)
+				{
+					g_lsabHookDraw[id] = now + 0.2;
+#if defined _ls_fx_included
+					if (lsfx_room("Beam", 1, id))
+#endif
+					{
+						message_begin(MSG_BROADCAST, SVC_TEMPENTITY);
+						write_byte(TE_BEAMENTPOINT);
+						write_short(id);
+						engfunc(EngFunc_WriteCoord, g_lsabHookAt[id][0]);
+						engfunc(EngFunc_WriteCoord, g_lsabHookAt[id][1]);
+						engfunc(EngFunc_WriteCoord, g_lsabHookAt[id][2]);
+						write_short(g_lsabBeamSpr);
+						write_byte(0);
+						write_byte(0);
+						write_byte(2);
+						write_byte(8);
+						write_byte(0);
+						write_byte(200);
+						write_byte(200);
+						write_byte(200);
+						write_byte(160);
+						write_byte(0);
+						message_end();
+					}
+				}
+			}
+		}
+		if (g_lsabJetEnd[id] > now)
+		{
+			new Float:v[3];
+			pev(id, pev_velocity, v);
+			v[2] = floatmax(v[2], 0.0) + g_lsabJetForce[id] * 0.05;
+			v[2] = floatmin(v[2], g_lsabJetForce[id]);
+			set_pev(id, pev_velocity, v);
+		}
+	}
+}

@@ -180,6 +180,8 @@ export const graphSchema = z.object({
     description: label(60).default(""),
     /** game settings for the mode's cfg (Set Setting's choices; the app checks them) */
     settings: z.array(z.object({ cvar: z.string().regex(/^[a-z_][a-z0-9_]{1,31}$/), value: z.number().finite().min(0).max(100000) })).max(32).optional(),
+    /** a weapon's logic graph (Weapon Studio): the custom weapon it belongs to; not a mode */
+    weapon: z.string().regex(/^[a-z0-9_]{1,24}$/).optional(),
   }),
   variables: z.array(variableSchema).max(64).default([]),
   nodes: z.array(nodeSchema).max(MAX_NODES).default([]),
@@ -247,6 +249,20 @@ export const graphSchema = z.object({
     .optional(),
   markers: z.array(markerSchema).max(32).optional(),
   mapKit: mapKitSchema.optional(),
+  /** the custom weapons (Weapon Studio) it offers: <mode>.weapons.ini (tools/weapons.rs Offer) */
+  weapons: z
+    .array(z.object({ weapon: z.string().regex(/^[a-z0-9_]{1,24}$/), price: z.number().int().min(0).max(16000).nullable(), team: z.enum(["any", "t", "ct"]).nullable(), give: z.enum(["buy", "spawn", "off"]) }))
+    .max(32)
+    .optional(),
+  /** the player classes (Class Studio) it offers and how players get one: <mode>.classes.ini (tools/classes.rs ModeClasses) */
+  classes: z
+    .object({
+      pick: z.enum(["menu", "team", "random", "forced"]).default("menu"),
+      when: z.enum(["spawn", "round"]).default("spawn"),
+      change: z.enum(["next", "now"]).default("next"),
+      classes: z.array(z.object({ class: z.string().regex(/^[a-z0-9_]{1,24}$/), team: z.enum(["any", "t", "ct"]).default("any") })).max(32).default([]),
+    })
+    .optional(),
 });
 
 export type Graph = z.infer<typeof graphSchema>;

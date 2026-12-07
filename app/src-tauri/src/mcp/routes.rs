@@ -425,6 +425,38 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/tools/creatures/spawn"),
     ("GET", "/api/tools/creatures/waves"),
     ("POST", "/api/tools/creatures/waves/save"),
+    ("GET", "/api/tools/weapons"),
+    ("POST", "/api/tools/weapons/check"),
+    ("POST", "/api/tools/weapons/give"),
+    ("GET", "/api/tools/weapons/live"),
+    ("GET", "/api/tools/weapons/modes"),
+    ("POST", "/api/tools/weapons/modes/save"),
+    ("GET", "/api/tools/weapons/names"),
+    ("POST", "/api/tools/weapons/save"),
+    ("POST", "/api/tools/weapons/one"),
+    ("POST", "/api/tools/weapons/viz"),
+    ("POST", "/api/tools/weapons/asset-check"),
+    ("GET", "/api/tools/weapons/servers"),
+    ("POST", "/api/tools/weapons/send"),
+    ("GET", "/api/tools/community/publish-weapon/:name"),
+    ("POST", "/api/tools/community/publish-weapon/:name"),
+    ("POST", "/api/tools/community/remix-weapon"),
+    ("GET", "/api/tools/classes"),
+    ("POST", "/api/tools/classes/check"),
+    ("POST", "/api/tools/classes/save"),
+    ("POST", "/api/tools/classes/one"),
+    ("POST", "/api/tools/classes/viz"),
+    ("POST", "/api/tools/classes/model-check"),
+    ("GET", "/api/tools/classes/modes"),
+    ("POST", "/api/tools/classes/modes/save"),
+    ("GET", "/api/tools/classes/live"),
+    ("POST", "/api/tools/classes/try"),
+    ("GET", "/api/tools/classes/names"),
+    ("GET", "/api/tools/classes/servers"),
+    ("POST", "/api/tools/classes/send"),
+    ("GET", "/api/tools/community/publish-class/:name"),
+    ("POST", "/api/tools/community/publish-class/:name"),
+    ("POST", "/api/tools/community/remix-class"),
     ("GET", "/api/tools/people"),
     ("POST", "/api/tools/people/check"),
     ("POST", "/api/tools/people/export"),
@@ -683,6 +715,21 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
             "take creature types off your servers (servers on other machines get an upload)".into()
         });
     }
+    // Weapon Studio: removing a weapon asks; the whole-list save (what the window uses) asks, since
+    // a weapon left out of the list is removed (agents use /one, which keeps the others)
+    if route == "/api/tools/weapons/one" && b("remove").and_then(Value::as_bool) == Some(true) {
+        return Policy::Ask(format!("remove the custom weapon {}", b("name").and_then(Value::as_str).unwrap_or("?")));
+    }
+    if route == "/api/tools/weapons/save" {
+        return Policy::Ask("save the whole list of custom weapons (any weapon left out of it is removed)".into());
+    }
+    // Class Studio: the same (sending classes to servers asks, like weapons: the reviewed list below)
+    if route == "/api/tools/classes/one" && b("remove").and_then(Value::as_bool) == Some(true) {
+        return Policy::Ask(format!("remove the class {}", b("name").and_then(Value::as_str).unwrap_or("?")));
+    }
+    if route == "/api/tools/classes/save" {
+        return Policy::Ask("save the whole list of player classes (any class left out of it is removed)".into());
+    }
     // a raw console line, a setting written into a config the game runs, start options:
     // through the console's own rules (never weaker than console_send)
     if route == "/api/servers/:id/console/send" {
@@ -744,6 +791,10 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
         ("/api/tools/community/server/:id", "change which community maps and modes a server carries (copies or removes files there)"),
         ("/api/tools/community/publish-mode/:id", "build a package of this game mode for publishing"),
         ("/api/tools/community/publish-prefab/:id", "build a package of this prefab for publishing"),
+        ("/api/tools/community/publish-weapon/:name", "build a package of this custom weapon (with its logic and files) for publishing"),
+        ("/api/tools/weapons/send", "send custom weapons to servers (copies their files there and changes the servers' weapons.ini)"),
+        ("/api/tools/classes/send", "send player classes to servers (copies their files and the custom weapons they carry there and changes the servers' classes.ini)"),
+        ("/api/tools/community/publish-class/:name", "build a package of this player class (with its custom weapons and files) for publishing"),
         ("/api/gb/install", "download and install something from GameBanana"),
         ("/api/smartchat/download", "download a chat model (large)"),
         ("/api/browser/connect", "start the game and join a server on the internet"),
@@ -798,7 +849,7 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
         ("/api/tools/compile/setup", "download and set up the map compilers"),
         ("/api/tools/navfix/:name/save", "save the map's nav (overwrites the bots' nav)"),
         ("/api/tools/health/start", "run a map simulation: bots play the map on a hidden server for about 6 minutes (heavy on the CPU)"),
-        ("/api/tools/balance/start", "run the mode balance tester: bots play the map on a hidden server several times at each skill (heavy on the CPU, often 20 minutes or more)"),
+        ("/api/tools/balance/start", "run the mode balance tester (or a weapon balance test): bots play the map on a hidden server several times at each skill (heavy on the CPU, often 20 minutes or more)"),
         ("/api/tools/hints/:name/save", "save the map's hints for the bots (replaces maps/<map>.lsh; no hints removes it)"),
         ("/api/tools/hints/:name/import", "read a waypoint file (SyPB, YaPB, E-Bot, PODBot) into hints for the map (nothing is saved until the hints are)"),
         ("/api/tools/creatures/waves/reset", "put a mode's creature waves back to the mode's own"),
@@ -1012,6 +1063,20 @@ pub const CHANGES: &[&str] = &[
     "/api/tools/creatures/save",
     "/api/tools/creatures/spawn",
     "/api/tools/creatures/waves/save",
+    "/api/tools/weapons/check",
+    "/api/tools/weapons/give",
+    "/api/tools/weapons/modes/save",
+    "/api/tools/weapons/one",
+    "/api/tools/weapons/viz",
+    "/api/tools/weapons/asset-check",
+    "/api/tools/community/remix-weapon",
+    "/api/tools/classes/check",
+    "/api/tools/classes/one",
+    "/api/tools/classes/viz",
+    "/api/tools/classes/model-check",
+    "/api/tools/classes/modes/save",
+    "/api/tools/classes/try",
+    "/api/tools/community/remix-class",
     "/api/tools/people/check",
     "/api/tools/people/export",
     "/api/tools/people/import",
@@ -1107,6 +1172,8 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/control", "shared control (reading only)"),
     ("/api/roles", "Loner-Strike community roles: server claim, moderator applications, invites (each change asks)"),
     ("/api/tools", "Tools: maps, viewer data, editor, nav fixer, doctor, map simulator, replay, studios, compile, radar, demos, community, people, config"),
+    ("/api/tools/classes", "Class Studio: player classes (classes.ini): one class at a time (one), which modes offer them (modes), the visualizer as data (viz), the checks and the player-model check, try one in the running game, send them to servers (asks)"),
+    ("/api/tools/weapons", "Weapon Studio: custom weapons, items and power-ups (weapons.ini): one weapon at a time (one), which ones each mode offers, the visualizer as data (viz), file checks (asset-check), give one in the running game, send to servers (asks)"),
     ("/thumb", "map pictures"),
     ("/api/mcp", "the AI agents settings (the person's alone)"),
     ("/api/safety", "the safety net: every game file the app changed, its earlier versions, compare, put back, undo"),

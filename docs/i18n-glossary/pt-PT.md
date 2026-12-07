@@ -369,7 +369,7 @@ respondem-te». Personality levels: Neutra, Suave, Normal, Forte, Exagerada.
 | English | pt-PT | Notes |
 |---|---|---|
 | tool names | Editor de mapas, Estúdio de modos, Estúdio de criaturas, Estúdio de plugins, Doutor de mapas, Simulador de mapas, Corretor de nav, Callouts, Criador de radar, Mira e config, Perfis dos bots, Criador de sprays, Visualizador de mapas, Replay, Demos, Texturas e modelos, Comunidade, Pessoas dos bots | same words everywhere |
-| tool groups | Criar, Ferramentas de mapa, Personalizar, Ver e inspecionar, Partilhar | |
+| tool groups | Studios, Test & fix, Map extras, Watch, Customize (renamed in 1.2, the new ones not translated yet), Partilhar (Share) | |
 | the game's own menus | «Find Servers», «New Game», LAN tab | kept English: CS 1.6 has no pt-PT UI |
 | server tabs | Visão geral, Quem pode entrar, Saúde, Rotação e extras, Espectadores e demos, Site, transferências e Discord, Controlo partilhado | |
 | On the Loner-Strike server list | Na lista de servidores do Loner-Strike | |

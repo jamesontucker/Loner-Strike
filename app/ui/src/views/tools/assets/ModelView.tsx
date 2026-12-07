@@ -8,7 +8,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { ElementRef } from "react";
 import * as THREE from "three";
 import { ROOT_ROTATION } from "../viewer/coords";
-import { modelTextureUrl, type Animation, type ModelBundle } from "./assetsApi";
+import { type Animation, type ModelBundle } from "./assetsApi";
+import { tr } from "../../../i18n";
+import { canDraw, modelGeometry, modelMaterials, modelTextures, pose, raw } from "./modelMesh";
 
 type Props = {
   item: { folder: string; path: string };
@@ -29,9 +31,15 @@ type Props = {
   /** Creature Studio: the entity's scale (pev->scale) and a kRenderFxGlowShell colour (rgb 0-255) with its renderamt */
   scale?: number;
   shell?: { color: [number, number, number]; amount: number } | null;
+  /** Weapon Studio: a new number plays the animation from its start again (test-fire shots) */
+  restart?: number;
 };
 
+const BACKGROUND = raw(0x3a4136);
+
 export function ModelView(p: Props) {
+  // (without 3D the view would take the whole page down)
+  if (!canDraw()) return <p className="muted cs-preview-wait">{tr("assets:no3d")}</p>;
   return (
     <Canvas
       onCreated={({ gl }) => gl.domElement.addEventListener("webglcontextlost", (e) => {
@@ -46,11 +54,11 @@ export function ModelView(p: Props) {
       gl={{ antialias: true, preserveDrawingBuffer: true }}
       camera={{ fov: 45, near: 0.5, far: 20000, position: [80, 40, 80] }}
     >
-      <color attach="background" args={["#2a2f27"]} />
-      {/* brighter: models were lit very dark (QA4-T2 UX-L1) */}
-      <ambientLight intensity={0.6} />
-      <hemisphereLight args={["#ffffff", "#5c6056", 1.5]} />
-      <directionalLight position={[0.6, 1, 0.8]} intensity={1.6} />
+      {/* (the view draws colors as they are, like the game: three would darken these otherwise) */}
+      <primitive attach="background" object={BACKGROUND} />
+      <ambientLight intensity={1.5} />
+      <hemisphereLight args={[0xffffff, 0x9a9a90, 1.4]} />
+      <directionalLight position={[0.6, 1, -0.8]} intensity={1.5} />
       <Floor bundle={p.bundle} />
       <group rotation={ROOT_ROTATION} scale={p.scale ?? 1}>
         <ModelMesh {...p} />
@@ -64,71 +72,46 @@ export function ModelView(p: Props) {
 function Floor({ bundle }: { bundle: ModelBundle }) {
   const [lo, hi] = bundle.bounds;
   const size = Math.max(hi[0] - lo[0], hi[1] - lo[1], 32) * 3;
-  return <gridHelper args={[size, 12, "#5c6353", "#3c4237"]} position={[(lo[0] + hi[0]) / 2, lo[2], -(lo[1] + hi[1]) / 2]} />;
+  return <gridHelper args={[size, 12, raw(0x6a7260), raw(0x4b5345)]} position={[(lo[0] + hi[0]) / 2, lo[2], -(lo[1] + hi[1]) / 2]} />;
 }
 
 /** Frames the model: in front of it (GoldSrc models face +x), a little above. */
 function Fit({ bundle, scale = 1 }: { bundle: ModelBundle; scale?: number }) {
   const ref = useRef<ElementRef<typeof OrbitControls>>(null);
   const camera = useThree((s) => s.camera);
+  const aspect = useThree((s) => s.size.width / Math.max(1, s.size.height));
   useEffect(() => {
     const [lo, hi] = bundle.bounds.map((v) => v.map((x) => x * scale)) as typeof bundle.bounds;
     const c = new THREE.Vector3((lo[0] + hi[0]) / 2, (lo[2] + hi[2]) / 2, -(lo[1] + hi[1]) / 2);
-    const r = Math.max(4, Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 2);
-    const d = r / Math.sin(((45 / 2) * Math.PI) / 180) * 1.1;
+    // (the tall or long side fills most of the view, whatever its shape: a sphere round it left
+    // long guns and standing players small)
+    const size: [number, number, number] = [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]];
+    const wide = Math.hypot(size[0] * 0.57, size[1] * 0.82);
+    const half = Math.max(3, size[2] * 0.55, wide / 2 / Math.max(aspect, 0.5));
+    const d = (half * 1.2) / Math.tan(((45 / 2) * Math.PI) / 180) + Math.min(Math.hypot(size[0], size[1]) / 4, 40);
     camera.position.set(c.x + d * 0.8, c.y + d * 0.25, c.z - d * 0.55);
     camera.near = Math.max(0.1, d / 200);
     camera.far = d * 50;
     camera.updateProjectionMatrix();
     ref.current?.target.copy(c);
     ref.current?.update();
-  }, [bundle, camera, scale]);
+  }, [bundle, camera, scale]); // eslint-disable-line react-hooks/exhaustive-deps
   return <OrbitControls ref={ref} makeDefault enableDamping dampingFactor={0.15} />;
 }
 
-/** The checker the game shows for a texture it can't find. */
-function missingTexture() {
-  const n = 8, data = new Uint8Array(n * n * 4);
-  for (let i = 0; i < n * n; i++) {
-    const on = ((i % n) + Math.floor(i / n)) % 2 === 0;
-    data.set(on ? [255, 0, 255, 255] : [0, 0, 0, 255], i * 4);
-  }
-  const t = new THREE.DataTexture(data, n, n);
-  t.magFilter = THREE.NearestFilter;
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.needsUpdate = true;
-  return t;
-}
-
-function ModelMesh({ item, bundle, skin, body, anim, playing, wire, loop, speed, onEnded, shell }: Props) {
+function ModelMesh({ item, bundle, skin, body, anim, playing, wire, loop, speed, onEnded, shell, restart }: Props) {
   const invalidate = useThree((s) => s.invalidate);
   // the vertex data we move when animating (copies; the bundle stays as it came)
-  const geometry = useMemo(() => {
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(bundle.positions), 3));
-    g.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(bundle.normals), 3));
-    g.setAttribute("uv", new THREE.BufferAttribute(bundle.uv, 2));
-    g.setIndex(new THREE.BufferAttribute(bundle.indices, 1));
-    return g;
-  }, [bundle]);
+  const geometry = useMemo(() => modelGeometry(bundle), [bundle]);
   useEffect(() => () => geometry.dispose(), [geometry]);
 
   // one texture per model texture, loaded once; the model shows once they're all in (not as a
   // black shape first)
   const [arrived, setArrived] = useState<{ of: unknown; n: number }>({ of: null, n: 0 });
   const textures = useMemo(() => {
-    const loader = new THREE.TextureLoader();
-    const list: THREE.Texture[] = [];
-    const done = () => {
+    const list = modelTextures(item, bundle, () => {
       setArrived((a) => ({ of: list, n: a.of === list ? a.n + 1 : 1 }));
       invalidate();
-    };
-    bundle.textures.forEach((_, i) => {
-      const t = loader.load(modelTextureUrl(item, i), done, undefined, done);
-      t.flipY = false;
-      t.wrapS = t.wrapT = THREE.RepeatWrapping;
-      t.anisotropy = 4;
-      list.push(t);
     });
     return list;
   }, [bundle, item, invalidate]);
@@ -137,31 +120,7 @@ function ModelMesh({ item, bundle, skin, body, anim, playing, wire, loop, speed,
 
   // a material per draw: its texture in this skin (sized to the texture skin 0 used, which
   // the uvs were divided by)
-  const materials = useMemo(() => {
-    const missing = missingTexture();
-    const pick = (row: number, ref: number) => bundle.skins[row]?.[ref] ?? bundle.skins[0]?.[ref] ?? (bundle.skins.length ? -1 : ref);
-    return bundle.draws.map((d) => {
-      const ti = pick(skin, d.skinRef);
-      const t0 = bundle.textures[pick(0, d.skinRef)];
-      const info = bundle.textures[ti];
-      let map: THREE.Texture = textures[ti] ?? missing;
-      if (info && t0 && (info.width !== t0.width || info.height !== t0.height) && textures[ti]) {
-        map = textures[ti].clone();
-        map.repeat.set(t0.width / info.width, t0.height / info.height);
-        map.needsUpdate = true;
-      }
-      const opts = {
-        map,
-        wireframe: wire,
-        side: THREE.DoubleSide,
-        alphaTest: info?.masked ? 0.5 : 0,
-        transparent: !!info?.additive,
-        blending: info?.additive ? THREE.AdditiveBlending : THREE.NormalBlending,
-        depthWrite: !info?.additive,
-      };
-      return info?.fullbright ? new THREE.MeshBasicMaterial(opts) : new THREE.MeshLambertMaterial(opts);
-    });
-  }, [bundle, textures, skin, wire]);
+  const materials = useMemo(() => modelMaterials(bundle, textures, skin, wire), [bundle, textures, skin, wire]);
   useEffect(() => () => materials.forEach((m) => m.dispose()), [materials]);
 
   // only the chosen model of each body part is drawn
@@ -187,6 +146,9 @@ function ModelMesh({ item, bundle, skin, body, anim, playing, wire, loop, speed,
     }
     invalidate();
   }, [anim, geometry, bundle, invalidate]);
+  useEffect(() => {
+    if (restart != null) clock.current = { t: 0, frame: -1 };
+  }, [restart]);
   // played once to the end, Play starts it over
   const loops = loop ?? anim?.loop ?? true;
   useEffect(() => {
@@ -231,45 +193,4 @@ function ModelMesh({ item, bundle, skin, body, anim, playing, wire, loop, speed,
       {shellMats && <mesh geometry={geometry} material={shellMats} frustumCulled={false} renderOrder={1} visible={ready} />}
     </>
   );
-}
-
-/** Moves the vertices to frame `f` of an animation. */
-function pose(g: THREE.BufferGeometry, b: ModelBundle, a: Animation, f: number) {
-  if (!b.bones.length) return;
-  const nb = Math.min(a.bones, b.bones.length);
-  const m = new Float32Array(b.bones.length * 12);
-  // identity for any bone the animation doesn't cover
-  for (let i = 0; i < b.bones.length; i++) m.set([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0], i * 12);
-  const local = new Float32Array(12);
-  for (let i = 0; i < nb; i++) {
-    const o = (f * a.bones + i) * 7;
-    const [px, py, pz, x, y, z, w] = a.data.subarray(o, o + 7);
-    local.set([1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y), px, 2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x), py, 2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y), pz]);
-    const parent = b.bones[i].parent;
-    if (parent >= 0 && parent < i) {
-      const P = parent * 12, O = i * 12;
-      for (let r = 0; r < 3; r++) {
-        for (let c = 0; c < 4; c++) {
-          m[O + r * 4 + c] = m[P + r * 4] * local[c] + m[P + r * 4 + 1] * local[4 + c] + m[P + r * 4 + 2] * local[8 + c] + (c === 3 ? m[P + r * 4 + 3] : 0);
-        }
-      }
-    } else m.set(local, i * 12);
-  }
-  const pos = g.attributes.position.array as Float32Array, nor = g.attributes.normal.array as Float32Array;
-  const L = b.local, N = b.localNormals;
-  for (let v = 0; v < b.bone.length; v++) {
-    const k = v * 3;
-    let o = Math.min(b.bone[v], b.bones.length - 1) * 12;
-    const x = L[k], y = L[k + 1], z = L[k + 2];
-    pos[k] = m[o] * x + m[o + 1] * y + m[o + 2] * z + m[o + 3];
-    pos[k + 1] = m[o + 4] * x + m[o + 5] * y + m[o + 6] * z + m[o + 7];
-    pos[k + 2] = m[o + 8] * x + m[o + 9] * y + m[o + 10] * z + m[o + 11];
-    o = Math.min(b.normalBone[v], b.bones.length - 1) * 12;
-    const nx = N[k], ny = N[k + 1], nz = N[k + 2];
-    nor[k] = m[o] * nx + m[o + 1] * ny + m[o + 2] * nz;
-    nor[k + 1] = m[o + 4] * nx + m[o + 5] * ny + m[o + 6] * nz;
-    nor[k + 2] = m[o + 8] * nx + m[o + 9] * ny + m[o + 10] * nz;
-  }
-  g.attributes.position.needsUpdate = true;
-  g.attributes.normal.needsUpdate = true;
 }

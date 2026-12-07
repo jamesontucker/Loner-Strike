@@ -9,7 +9,8 @@ import { BusyButton, LoadError, Segmented, Skeleton, SteamProgress, useToast } f
 import { Empty, Loading, Row, Rows } from "../common";
 import { matches, searchWords } from "../common/search";
 import type { ToolProps } from "../registry";
-import { balanceReports, healthOptions, healthProgress, startBalance, stopHealth, type BalanceReport, type Progress, type SkillResult } from "./healthApi";
+import { balanceReports, healthOptions, healthProgress, startBalance, stopHealth, type BalanceReport, type Progress, type SkillResult, type WeaponTest } from "./healthApi";
+import { useCustomWeapons } from "../common/WeaponPicker";
 import "./health.css";
 import { fmtDate, fmtNumber, serverText, tr, type Vars } from "../../../i18n";
 import { modeName } from "../../../gameText";
@@ -37,7 +38,10 @@ export function leanText(r: SkillResult, at: string) {
 }
 
 /** picks kept while the app is open (the form unmounts during a run) */
-const picks = { map: "", mode: null as string | null, runs: "3", minutes: "5", bots: "10", skills: [1] as number[] };
+const picks = { map: "", mode: null as string | null, runs: "3", minutes: "5", bots: "10", skills: [1] as number[], weapon: "", against: ["ak47", "m4a1"] as string[] };
+/** Stock weapons a custom one can be tested against (balance.rs STOCK, the common ones). */
+const STOCK = ["ak47", "m4a1", "famas", "galil", "aug", "sg552", "mp5navy", "p90", "ump45", "m3", "xm1014", "m249", "awp", "scout", "deagle", "usp", "glock18"];
+const sec = (v: number | null) => (v == null ? "–" : tx("wtSeconds", { s: fmtNumber(v, { maximumFractionDigits: 2 }) }));
 
 export default function Balance({ maps }: ToolProps) {
   const qc = useQueryClient();
@@ -113,10 +117,15 @@ function Setup({ maps, blocked: other, onStarted }: { maps: ToolProps["maps"]; b
   const [minutes, setMinutes] = useState(picks.minutes);
   const [bots, setBots] = useState(picks.bots);
   const [skills, setSkills] = useState<number[]>(picks.skills);
+  // the weapon balance test: a custom weapon ("" = test the mode, not a weapon) and the stock ones
+  const [weapon, setWeapon] = useState(picks.weapon);
+  const [against, setAgainst] = useState<string[]>(picks.against);
+  const custom = useCustomWeapons().filter((w) => !w.item);
   const [starting, setStarting] = useState(false);
   useEffect(() => {
-    Object.assign(picks, { map, mode, runs, minutes, bots, skills });
-  }, [map, mode, runs, minutes, bots, skills]);
+    Object.assign(picks, { map, mode, runs, minutes, bots, skills, weapon, against });
+  }, [map, mode, runs, minutes, bots, skills, weapon, against]);
+  const flip = (w: string) => setAgainst((v) => (v.includes(w) ? (v.length > 1 ? v.filter((x) => x !== w) : v) : v.length < 4 ? [...v, w] : v));
   const list = useMemo(() => {
     const w = searchWords(filter);
     return maps.filter((m) => !m.hidden && matches(w, m.name, m.title)).sort((a, b) => a.name.localeCompare(b.name));
@@ -128,10 +137,16 @@ function Setup({ maps, blocked: other, onStarted }: { maps: ToolProps["maps"]; b
   const total = Number(runs) * skills.length;
   const toggle = (s: number) => setSkills((v) => (v.includes(s) ? (v.length > 1 ? v.filter((x) => x !== s) : v) : [...v, s].sort()));
 
+  // a weapon test runs on a mode with rounds, two teams and buying: another pick moves to Classic
+  const duelModes = o?.duelModes ?? ["classic"];
+  useEffect(() => {
+    if (weapon && o && !duelModes.includes(pickedMode)) setMode("classic");
+  }, [weapon, o, pickedMode]); // eslint-disable-line react-hooks/exhaustive-deps
   const go = async () => {
     if (!o) return;
     setStarting(true);
-    const r = await startBalance({ map: o.map, mode: pickedMode, minutes: Number(minutes), bots: Number(bots), server: o.server, runs: Number(runs), skills });
+    const duelMode = weapon && !(o.duelModes ?? ["classic"]).includes(pickedMode) ? "classic" : pickedMode;
+    const r = await startBalance({ map: o.map, mode: duelMode, minutes: Number(minutes), bots: Number(bots), server: o.server, runs: Number(runs), skills, ...(weapon ? { weapon, against } : {}) });
     setStarting(false);
     if (r.error || !r.ok) return toast(serverText(r) || tx("balCouldntStart"), true);
     onStarted();
@@ -160,15 +175,36 @@ function Setup({ maps, blocked: other, onStarted }: { maps: ToolProps["maps"]; b
         {map && (opts.isError || opts.data?.error) && <LoadError text={opts.data?.error ?? tx("couldntReadMapsDetails")} onRetry={() => opts.refetch()} />}
         {o && (
           <>
-            <Row name={tx("gameMode")}>
-              <select value={pickedMode} onChange={(e) => setMode(e.target.value)} aria-label={tx("gameMode")}>
+            <Row name={tx("gameMode")} note={weapon ? tx("wtModeNote") : undefined}>
+              <select value={pickedMode} onChange={(e) => setMode(e.target.value)} aria-label={tx("gameMode")} data-testid="bal-mode">
                 {o.modes.map((m) => (
-                  <option key={m.id} value={m.id}>
+                  <option key={m.id} value={m.id} disabled={!!weapon && !(o.duelModes ?? ["classic"]).includes(m.id)}>
                     {modeName(m)}
                   </option>
                 ))}
               </select>
             </Row>
+            <Row name={tx("wtWeapon")} note={tx("wtWeaponNote")}>
+              <select value={weapon} onChange={(e) => setWeapon(e.target.value)} aria-label={tx("wtWeapon")} data-testid="bal-weapon">
+                <option value="">{tx("wtNoWeapon")}</option>
+                {custom.map((w) => (
+                  <option key={w.name} value={w.name}>
+                    {w.display || w.name}
+                  </option>
+                ))}
+              </select>
+            </Row>
+            {weapon && (
+              <Row name={tx("wtAgainst")} note={tx("wtAgainstNote")}>
+                <span className="bal-skills" role="group" aria-label={tx("wtAgainst")}>
+                  {STOCK.map((w) => (
+                    <button key={w} type="button" className="chip" aria-pressed={against.includes(w)} onClick={() => flip(w)}>
+                      {w}
+                    </button>
+                  ))}
+                </span>
+              </Row>
+            )}
             <Row name={tx("balSkills")} note={tx("balSkillsNote")}>
               <span className="bal-skills" role="group" aria-label={tx("balSkills")}>
                 {SKILLS.map((s) => (
@@ -269,6 +305,7 @@ function ReportView({ r, onBack }: { r: BalanceReport; onBack: () => void }) {
           ))}
         </ul>
       </div>
+      {r.weapons && <WeaponTable w={r.weapons} />}
       <div className="panel">
         <h3>{tx("numbers")}</h3>
         <table className="bal-table">
@@ -296,6 +333,47 @@ function ReportView({ r, onBack }: { r: BalanceReport; onBack: () => void }) {
           </tbody>
         </table>
       </div>
+    </div>
+  );
+}
+
+/** "Plasma rifle wins 71% of its rounds: looks stronger" and the numbers per weapon. */
+function WeaponTable({ w }: { w: WeaponTest }) {
+  const first = w.weapons[0];
+  const head = first ? tx(`wtLean_${first.lean}`, { weapon: first.weapon, share: pct(first.winShare), count: first.wins + first.losses }) : "";
+  return (
+    <div className="panel" data-testid="bal-weapons">
+      <h3>{tx("wtTitle", { weapon: w.custom })}</h3>
+      <p className={`bal-head${first && (first.lean === "stronger" || first.lean === "weaker") ? " lean" : ""}`}>{head}</p>
+      <table className="bal-table">
+        <thead>
+          <tr>
+            <th>{tx("wtCol")}</th>
+            <th>{tx("wtRounds")}</th>
+            <th>{tx("wtKills")}</th>
+            <th>{tx("wtDeaths")}</th>
+            <th>{tx("wtKd")}</th>
+            <th>{tx("wtTtk")}</th>
+            <th>{tx("wtWinShare")}</th>
+            <th>{tx("wtVs")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {w.weapons.map((s, i) => (
+            <tr key={s.weapon}>
+              <td>{i === 0 ? <strong>{s.weapon}</strong> : s.weapon}</td>
+              <td>{s.rounds}</td>
+              <td>{s.kills}</td>
+              <td>{s.deaths}</td>
+              <td>{fmtNumber(s.kd, { maximumFractionDigits: 2 })}</td>
+              <td title={tx("wtTtkN", { count: s.ttkN })}>{sec(s.ttk)}</td>
+              <td>{s.wins + s.losses ? tx("wtShare", { share: pct(s.winShare), low: pct(s.low), high: pct(s.high) }) : "–"}</td>
+              <td>{i === 0 ? tx("wtVsAll") : tx(`wtVs_${s.lean}`, { weapon: w.custom })}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="muted small-note">{tx("wtNote", { other: w.otherKills })}</p>
     </div>
   );
 }

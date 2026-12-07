@@ -1,6 +1,6 @@
 # viewer: Map viewer (3D) extras
 
-A few labels of the 3D map viewer and the Replay view (Tools, Watch & inspect). Players and
+A few labels of the 3D map viewer and the Replay view (Tools, Map extras and Watch). Players and
 map makers walk around a map in 3D, see what the bots see and learned, and watch bot replays.
 Most of the viewer's labels are in panels.md and tools.md; this file has the leftovers.
 

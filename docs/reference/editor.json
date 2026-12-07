@@ -176,6 +176,13 @@
           "where": ["Tool rail"]
         },
         {
+          "id": "hints",
+          "name": "Map hints",
+          "what": "Hints for the bots, like waypoints on top of the nav: camp and sniper spots, buttons, jumps and places to avoid. Pick a kind in the Hints panel, then click a floor. They're kept next to the map, as maps/<name>.lsh.",
+          "commands": ["tool.hint", "panel.hints"],
+          "where": ["Tool rail"]
+        },
+        {
           "id": "hollow",
           "name": "Hollow",
           "what": "Turns a solid brush into a room: walls of the thickness set in Inspect, with the inside empty.",
@@ -641,7 +648,7 @@
           "what": "Compiles the map, puts it in your game and starts it with bots, using the mode and bots set in the Compile panel.",
           "commands": ["map.playtest"],
           "where": ["Editor bar › Playtest", "Compile panel › Playtest"],
-          "good": "Leave Teach bots the map first ticked so bots know their way round.",
+          "good": "Leave Teach bots the map first checked so bots know their way round.",
           "docs": "#playtest"
         },
         {

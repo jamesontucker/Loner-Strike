@@ -107,7 +107,8 @@ export function readCell(c: TableColumn, text: string): Cell {
   }
   if (c.type === "weapon") {
     const w = s.toLowerCase().replace(/^weapon_/, "");
-    return WEAPONS.includes(w) ? w : "knife";
+    // (a custom weapon, Weapon Studio: lsw:<name>)
+    return WEAPONS.includes(w) || /^lsw:[a-z0-9_]{1,24}$/.test(w) ? w : "knife";
   }
   // assets (X-fx): a file of the column's kind, else none
   if (isAssetType(c.type)) return validAsset(c.type, s) ? s : "";
@@ -169,7 +170,7 @@ export function cellProblem(c: TableColumn, text: string, values?: string[]): st
     if (s && Number.isInteger(n) && n >= 0 && (!values || n < values.length)) return null;
     return values?.length ? tr("studio:tables.cell.notOneOf", { text: s, values: values.join(", ") }) : tr("studio:tables.cell.notItsValue", { text: s });
   }
-  if (c.type === "weapon") return WEAPONS.includes(s.toLowerCase().replace(/^weapon_/, "")) ? null : tr("studio:tables.cell.notWeapon", { text: s });
+  if (c.type === "weapon") return WEAPONS.includes(s.toLowerCase().replace(/^weapon_/, "")) || /^lsw:[a-z0-9_]{1,24}$/.test(s) ? null : tr("studio:tables.cell.notWeapon", { text: s });
   if (isAssetType(c.type)) return validAsset(c.type, s) ? null : tr(c.type === "sound" ? "studio:tables.cell.notSound" : c.type === "sprite" ? "studio:tables.cell.notSprite" : "studio:tables.cell.notModel", { text: s });
   if ([...s].length > LIMITS.text) return tr("studio:tables.cell.tooLong", { max: LIMITS.text });
   const bad = [...new Set([...s].filter((ch) => !/[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/u.test(ch)))];

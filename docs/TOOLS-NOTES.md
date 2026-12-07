@@ -768,7 +768,7 @@ narrow right column, "The picture's own" wraps onto three lines, checkbox labels
 - Ladders: confirm in game, with developer 1 for the "Unconnected ladder" messages, that cs_rats2's 8 and de_nuke's 2 are topless there too.
 
 ## Queued (user approved, 2026-11-12): Plugin Studio and an MCP connector
-- **Plugin Studio (Tools > Make):** easy AMX Mod X scripting. Monaco editor with Pawn highlighting; autocomplete and
+- **Plugin Studio (Tools > Studios):** easy AMX Mod X scripting. Monaco editor with Pawn highlighting; autocomplete and
   hover docs generated from the server's AMXX .inc files; one-click compile with the bundled amxxpc, errors inline in
   plain words; one-click "try it" (compile, load on the local server, reload, live log panel); templates/snippets
   (new mode, command, on player killed, give item, HUD message, menu); a Loner-Strike include (loner.inc) wrapping
@@ -1145,7 +1145,7 @@ per computer, not saved in the project; the FGD isn't user-replaceable from the 
 `cargo test` right now: 579 pass, 2 fail in `tools::studio` (someone's work in progress, not the editor).
 
 ### Agent R: Plugin Studio (Beta), 2026-11-12
-Tools > Make > **Plugin Studio**: write AMX Mod X plugins in the app.
+Tools > Studios > **Plugin Studio**: write AMX Mod X plugins in the app.
 
 **What's there**
 - UI `views/tools/plugins/`: files on the left (My plugins = `<app dir>/plugin-studio/my-plugins`, the game's
@@ -1310,7 +1310,7 @@ browser context so it doesn't disturb other agents' pages.
 
 **Try it:** `cargo test tools::playercfg tools::people` (12 tests: writer round trip without touching their lines, bad
 binds, save/backup/restore, people.ini round trip + edits on the real file, checks, names, regulars, who). In the app:
-Tools > Make > Crosshair & config / Bot people. Checked in Chromium against a copy of the real game files: the Pro
+Tools > Customize > Crosshair & config / Bot people. Checked in Chromium against a copy of the real game files: the Pro
 preset and Space as jump-duck wrote the expected block under the player's own lines; a people save changed only the
 one line, added the name at the end and removed the one regular.
 
@@ -2159,7 +2159,7 @@ invulnerable, solid to players once nobody stands in him, ignored by creatures a
 | Classic, CT bots | 40.6 % | 23.1 | 44.5 |
 All creatures were killed by bots in the sim (no human there); waves 1-3 held in 35-82 s.
 
-### Agent Z: Creature Studio (Beta, Tools > Make) — 2026-11-12
+### Agent Z: Creature Studio (Beta, Tools > Studios) — 2026-11-12
 
 **Built**
 - `tools/creatures.rs` (own routes, one mount line): creatures.ini read the way the fork's `LsLoadTypes`/`LsSetTypeKey` read it

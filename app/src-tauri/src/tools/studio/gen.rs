@@ -31,6 +31,7 @@ use std::collections::BTreeSet;
 #[path = "collide.rs"]
 mod collide;
 pub(crate) mod p5; // P5: input, cooldowns, pickups, weapon tuning, saving (gen/p5.rs)
+pub(crate) mod cls; // Class Studio: player classes through gm_classes (gen/cls.rs)
 
 // HUD & View: the engine nodes (Y), their own file
 pub(crate) mod engine;
@@ -361,6 +362,20 @@ const EVENTS: &[EventKind] = &[
     EventKind { kind: "npc.on_use", sig: "public ls_on_interact(id, ent)", register: &[], prelude: "", guard: "\tif (id < 1 || id > MaxClients)\n\t\treturn PLUGIN_CONTINUE", values: &[("player", "id"), ("entity", "ent")], tail: "\treturn PLUGIN_CONTINUE", named: Some("ent") },
     // T1fix: projectiles (gm_components)
     EventKind { kind: "proj.on_hit", sig: "public ls_on_proj_hit(proj, owner, const Float:pos[3], const Float:normal[3], hit, hitgroup)", register: &[], prelude: "", guard: "\t#pragma unused pos\n\t#pragma unused normal", values: &[("proj", "proj"), ("owner", "owner"), ("pos", "lsg_vfrom(pos)"), ("normal", "lsg_vfrom(normal)"), ("hit", "hit"), ("world", "(hit == 0 ? 1 : 0)"), ("hitgroup", "_:float(hitgroup)"), ("zone", "clamp(hitgroup, 0, 7)")], tail: "", named: None },
+    // Weapon Studio: a custom weapon's events (gm_customweapons lsw_ev_<trigger> forwards)
+    EventKind { kind: "wpn.on_fire", sig: "public lsw_ev_primary(const name[], w, owner, target, ent, const Float:pos[3], const Float:normal[3], Float:dmg)", register: &[], prelude: "", guard: "\t#pragma unused name\n\t#pragma unused w\n\t#pragma unused owner\n\t#pragma unused target\n\t#pragma unused ent\n\t#pragma unused pos\n\t#pragma unused normal\n\t#pragma unused dmg", values: &[("player", "owner"), ("weapon", "@str:name"), ("pos", "lsg_vfrom(pos)"), ("dir", "lsg_vfrom(normal)")], tail: "", named: Some("@weapon") },
+    EventKind { kind: "wpn.on_alt_fire", sig: "public lsw_ev_secondary(const name[], w, owner, target, ent, const Float:pos[3], const Float:normal[3], Float:dmg)", register: &[], prelude: "", guard: "\t#pragma unused name\n\t#pragma unused w\n\t#pragma unused owner\n\t#pragma unused target\n\t#pragma unused ent\n\t#pragma unused pos\n\t#pragma unused normal\n\t#pragma unused dmg", values: &[("player", "owner"), ("weapon", "@str:name"), ("pos", "lsg_vfrom(pos)"), ("target", "target")], tail: "", named: Some("@weapon") },
+    EventKind { kind: "wpn.on_hit", sig: "public lsw_ev_hit(const name[], w, owner, target, ent, const Float:pos[3], const Float:normal[3], Float:dmg)", register: &[], prelude: "", guard: "\t#pragma unused name\n\t#pragma unused w\n\t#pragma unused owner\n\t#pragma unused target\n\t#pragma unused ent\n\t#pragma unused pos\n\t#pragma unused normal\n\t#pragma unused dmg", values: &[("player", "owner"), ("weapon", "@str:name"), ("victim", "target"), ("pos", "lsg_vfrom(pos)"), ("damage", "_:dmg")], tail: "", named: Some("@weapon") },
+    EventKind { kind: "wpn.on_proj_land", sig: "public lsw_ev_impact(const name[], w, owner, target, ent, const Float:pos[3], const Float:normal[3], Float:dmg)", register: &[], prelude: "", guard: "\t#pragma unused name\n\t#pragma unused w\n\t#pragma unused owner\n\t#pragma unused target\n\t#pragma unused ent\n\t#pragma unused pos\n\t#pragma unused normal\n\t#pragma unused dmg", values: &[("player", "owner"), ("weapon", "@str:name"), ("proj", "ent"), ("pos", "lsg_vfrom(pos)"), ("normal", "lsg_vfrom(normal)"), ("hit", "target")], tail: "", named: Some("@weapon") },
+    EventKind { kind: "wpn.on_proj_touch", sig: "public lsw_ev_proj_hit(const name[], w, owner, target, ent, const Float:pos[3], const Float:normal[3], Float:dmg)", register: &[], prelude: "", guard: "\t#pragma unused name\n\t#pragma unused w\n\t#pragma unused owner\n\t#pragma unused target\n\t#pragma unused ent\n\t#pragma unused pos\n\t#pragma unused normal\n\t#pragma unused dmg", values: &[("player", "owner"), ("weapon", "@str:name"), ("proj", "ent"), ("victim", "target"), ("pos", "lsg_vfrom(pos)")], tail: "", named: Some("@weapon") },
+    EventKind { kind: "wpn.on_proj_bounce", sig: "public lsw_ev_bounce(const name[], w, owner, target, ent, const Float:pos[3], const Float:normal[3], Float:dmg)", register: &[], prelude: "", guard: "\t#pragma unused name\n\t#pragma unused w\n\t#pragma unused owner\n\t#pragma unused target\n\t#pragma unused ent\n\t#pragma unused pos\n\t#pragma unused normal\n\t#pragma unused dmg", values: &[("player", "owner"), ("weapon", "@str:name"), ("proj", "ent"), ("pos", "lsg_vfrom(pos)"), ("normal", "lsg_vfrom(normal)")], tail: "", named: Some("@weapon") },
+    EventKind { kind: "wpn.on_reload", sig: "public lsw_ev_reload(const name[], w, owner, target, ent, const Float:pos[3], const Float:normal[3], Float:dmg)", register: &[], prelude: "", guard: "\t#pragma unused name\n\t#pragma unused w\n\t#pragma unused owner\n\t#pragma unused target\n\t#pragma unused ent\n\t#pragma unused pos\n\t#pragma unused normal\n\t#pragma unused dmg", values: &[("player", "owner"), ("weapon", "@str:name")], tail: "", named: Some("@weapon") },
+    EventKind { kind: "wpn.on_equip", sig: "public lsw_ev_equip(const name[], w, owner, target, ent, const Float:pos[3], const Float:normal[3], Float:dmg)", register: &[], prelude: "", guard: "\t#pragma unused name\n\t#pragma unused w\n\t#pragma unused owner\n\t#pragma unused target\n\t#pragma unused ent\n\t#pragma unused pos\n\t#pragma unused normal\n\t#pragma unused dmg", values: &[("player", "owner"), ("weapon", "@str:name")], tail: "", named: Some("@weapon") },
+    EventKind { kind: "wpn.on_kill", sig: "public lsw_ev_kill(const name[], w, owner, target, ent, const Float:pos[3], const Float:normal[3], Float:dmg)", register: &[], prelude: "", guard: "\t#pragma unused name\n\t#pragma unused w\n\t#pragma unused owner\n\t#pragma unused target\n\t#pragma unused ent\n\t#pragma unused pos\n\t#pragma unused normal\n\t#pragma unused dmg", values: &[("player", "owner"), ("weapon", "@str:name"), ("victim", "target"), ("pos", "lsg_vfrom(pos)")], tail: "", named: Some("@weapon") },
+    EventKind { kind: "wpn.on_item", sig: "public lsw_ev_item(const name[], w, owner, target, ent, const Float:pos[3], const Float:normal[3], Float:dmg)", register: &[], prelude: "", guard: "\t#pragma unused name\n\t#pragma unused w\n\t#pragma unused owner\n\t#pragma unused target\n\t#pragma unused ent\n\t#pragma unused pos\n\t#pragma unused normal\n\t#pragma unused dmg", values: &[("player", "owner"), ("weapon", "@str:name"), ("used", "target")], tail: "", named: Some("@weapon") },
+    // Class Studio: gm_classes' forwards (lsc_on_chosen(id, c), lsc_on_ability(id, c, slot)); the class by its name
+    EventKind { kind: "cls.on_chosen", sig: "public lsc_on_chosen(id, c)", register: &[], prelude: "", guard: "\tnew cname[32]\n\tcopy(cname, charsmax(cname), lsg_lsc_name(c))", values: &[("player", "id"), ("class", "@str:cname")], tail: "", named: Some("@class") },
+    EventKind { kind: "cls.on_ability", sig: "public lsc_on_ability(id, c, slot)", register: &[], prelude: "", guard: "\tnew cname[32]\n\tcopy(cname, charsmax(cname), lsg_lsc_name(c))", values: &[("player", "id"), ("class", "@str:cname"), ("slot", "_:float(slot)")], tail: "", named: Some("@class") },
     EventKind { kind: "br.on_landed", sig: "public ls_on_landed(id)", register: &[], prelude: "", guard: "", values: &[("player", "id")], tail: "", named: None },
     EventKind { kind: "br.on_lobby_end", sig: "public ls_on_lobby_end(squads)", register: &[], prelude: "", guard: "", values: &[("squads", "_:float(squads)")], tail: "", named: None },
     EventKind { kind: "turret.on_placed", sig: "public ls_on_turret(ent, owner)", register: &[], prelude: "", guard: "", values: &[("turret", "ent"), ("owner", "owner >= 1 && owner <= MaxClients ? owner : 0")], tail: "", named: None },
@@ -771,6 +786,9 @@ impl<'a> Gen<'a> {
         // Get Bone / Attachment Position (engine.rs)
         if let Some(e) = p5::pure_value(self, node, n, def, pin) {
             return Val { expr: e, ty }; // P5
+        }
+        if let Some(e) = cls::pure_value(self, node, n, def) {
+            return Val { expr: e, ty }; // Class Studio
         }
         if let Some(e) = engine::pure_value(self, node, n, def, pin) {
             return Val { expr: e, ty };
@@ -1280,6 +1298,11 @@ pub fn generate(checked: &Graph, debug: bool) -> Generated {
     ));
     o.blank();
     o.line("#include <amxmodx>\n#include <cstrike>\n#include <fakemeta>\n#include <engine>\n#include <hamsandwich>\n#include <loner>");
+    // the effects (one system with Weapon Studio: ls_fx.inc, under this mode's message budget)
+    // (the fun helpers draw Effect Burst with it: wherever they're written)
+    if g.nodes.iter().any(|n| n.kind.starts_with("fun.")) {
+        o.line("#define LSFX_USE_LSG\n#include <ls_fx>");
+    }
     if graph_uses(g, &["save.get", "save.set", "save.add"]) || p5::used(g) || uses_v3 {
         o.line("#include <celltrie>");
     }
@@ -1532,6 +1555,7 @@ pub fn generate(checked: &Graph, debug: bool) -> Generated {
     fx::blocks(g, &mut o);
     assets::blocks(g, &mut o); // X-fx
     p5::helpers(g, &mut o); // P5 (after the saved values it builds on)
+    cls::helpers(g, &mut o); // Class Studio
     coverage::blocks(g, &mut o); // EC
     if uses_clock {
         o.line(CLOCK);
@@ -1726,7 +1750,12 @@ pub fn generate(checked: &Graph, debug: bool) -> Generated {
         o.line("stock lsg_precache_types(const want[])\n{\n\tnew cur[256], w[32], rest[256], padded[280], pw[36]\n\tget_cvar_string(\"ls_creature_precache\", cur, charsmax(cur))\n\tif (equali(cur, \"all\"))\n\t\treturn\n\tif (equali(want, \"all\"))\n\t{\n\t\tset_cvar_string(\"ls_creature_precache\", \"all\")\n\t\treturn\n\t}\n\tcopy(rest, charsmax(rest), want)\n\twhile (rest[0])\n\t{\n\t\tstrtok(rest, w, charsmax(w), rest, charsmax(rest), ' ')\n\t\tformatex(padded, charsmax(padded), \" %s \", cur)\n\t\tformatex(pw, charsmax(pw), \" %s \", w)\n\t\tif (w[0] && containi(padded, pw) < 0)\n\t\t{\n\t\t\tif (cur[0])\n\t\t\t\tadd(cur, charsmax(cur), \" \")\n\t\t\tadd(cur, charsmax(cur), w)\n\t\t}\n\t}\n\tset_cvar_string(\"ls_creature_precache\", cur)\n}\n");
     }
     o.line("public plugin_init()\n{");
-    o.line(format!("\tls_register_mode(LSG_MODE, {}, \"1.0\", \"Game Mode Studio\")", pawn_str(&safe_text(&g.mode.name, 40))));
+    if g.mode.weapon.is_empty() {
+        o.line(format!("\tls_register_mode(LSG_MODE, {}, \"1.0\", \"Game Mode Studio\")", pawn_str(&safe_text(&g.mode.name, 40))));
+    } else {
+        // (a weapon's logic: not a mode, it runs in every mode with its weapon)
+        o.line(format!("\tregister_plugin({}, \"1.0\", \"Weapon Studio\")", pawn_str(&safe_text(&g.mode.name, 40))));
+    }
     if debug {
         o.line("\tlsd_init()");
     }
@@ -2058,6 +2087,25 @@ pub fn generate(checked: &Graph, debug: bool) -> Generated {
         for id in gen.live.iter().filter(|id| v.defs[*id].kind == k.kind) {
             let call = format!("{}(ctx)", gen.fname(id));
             match k.named {
+                Some("@weapon") => {
+                    // (a weapon event: only that custom weapon's, or every one's when empty)
+                    // (a weapon's own logic: always its weapon's, whatever the node says)
+                    let name = if g.mode.weapon.is_empty() { name_text(gen.text(v.nodes[id], v.defs[id], "name")).to_ascii_lowercase() } else { g.mode.weapon.clone() };
+                    if name.is_empty() {
+                        o.line(format!("\t{call}"));
+                    } else {
+                        o.line(format!("\tif (equal(name, {}))\n\t\t{call}", pawn_str(&name)));
+                    }
+                }
+                Some("@class") => {
+                    // (a class event: only that class's, or every one's when empty)
+                    let name = cls::class_text(gen.text(v.nodes[id], v.defs[id], "name"));
+                    if name.is_empty() {
+                        o.line(format!("\t{call}"));
+                    } else {
+                        o.line(format!("\tif (equal(cname, {}))\n\t\t{call}", pawn_str(&name)));
+                    }
+                }
                 Some("@name") => {
                     // (a custom event: only the ones with this node's name)
                     let name = name_text(gen.text(v.nodes[id], v.defs[id], "name"));
@@ -2351,7 +2399,9 @@ fn node_code(gen: &Gen, id: &str, o: &mut Out) {
             let p = inp("player", "player");
             // a weapon's name wired in (a data table's, say): only a real weapon is given
             let wired = v.data_source(id, "weapon").is_some();
-            let w = if wired { inp("weapon", "text") } else { pawn_str(gen.choice(n, def, "weapon")) };
+            // (a custom weapon from Weapon Studio is picked by its name: not on the stock list)
+            let custom = n.params.get("weapon").and_then(Value::as_str).filter(|w| w.strip_prefix("lsw:").is_some_and(crate::tools::weapons::valid_name));
+            let w = if wired { inp("weapon", "text") } else if let Some(c) = custom { pawn_str(c) } else { pawn_str(gen.choice(n, def, "weapon")) };
             let ammo = if v.data_source(id, "ammo").is_some() { format!("clamp(floatround({}), 0, 250)", inp("ammo", "number")) } else { (gen.num(n, def, "ammo").round() as i64).to_string() };
             let give = if wired { format!("lsg_give_named({p}, {w}, {ammo})") } else { format!("ls_give_weapon({p}, {w}, {ammo})") };
             if debug {
@@ -4006,6 +4056,10 @@ fn node_code(gen: &Gen, id: &str, o: &mut Out) {
             p5::action(gen, id, n, def, &mut b, &inp, &exit, &next);
             then_line(&mut b, "then");
         }
+        k if cls::is_action(k) => {
+            cls::action(gen, id, n, def, &mut b, &inp, &exit, &err);
+            then_line(&mut b, "then");
+        }
         k if fx::is_action(k) => {
             // (it goes on to Then, or a spawn node's Then or Failed, itself)
             fx::action(gen, id, n, def, &mut b, &inp, &exit, &err, &next, &mut after);
@@ -4460,6 +4514,7 @@ const V3_KINDS: &[&str] = &[
     "creature.", "cast.", "fun.", "col.", "vol.", "timeline.", "table.", "player.transform", "player.set_transform", "player.set_rotation", "player.look_at", "ent.", "fx.",
     "marker.",
     "proj.", // T1fix
+    "wpn.on_", // Weapon Studio events (positions are vectors)
     "fn.", "macro.", "struct.", "enum.", "array.", "map.", "vec.", "flow.sequence", "flow.do_", "flow.gate", "flow.flipflop", "flow.for_loop", "flow.while", "flow.for_each_array", "flow.switch_", "flow.if_valid", "timer.retrigger", "timer.by_function",
     "timer.clear", "timer.is_active", "debug.print", "logic.equal", "logic.select", "cond.is_valid", "player.is_player", "creature.is", "math.fn", "math.clamp", "math.lerp", "math.in_range", "math.number", "text.literal", "text.append", "text.format", "text.contains", "text.length", "text.to_number", "text.from",
 ];
@@ -6753,8 +6808,11 @@ stock lsg_give_named(id, const name[], ammo)
 {
 	new w[32]
 	formatex(w, charsmax(w), "weapon_%s", name)
-	if (equal(name, "weapon_", 7) || !get_weaponid(w))
+	if (equal(name, "weapon_", 7))
 		return 0
+	// (a custom weapon from Weapon Studio by its name: ls_give_weapon hands it to gm_customweapons)
+	if (!get_weaponid(w))
+		return ls_give_weapon(id, name, ammo)
 	return ls_give_weapon(id, w, ammo)
 }
 
@@ -7886,96 +7944,19 @@ stock lsg_fun_left(id)
 }
 
 // effect: 0 sparks, 1 smoke, 2 blood, 3 firework, 4 implosion, 5 tar, 6 teleport, 7 lava, 8 a colored flash
+// (one effects system: Loner-Strike's ls_fx.inc draws it, the same code Weapon Studio's weapons use)
 stock lsg_burst(kind, const Float:o[3], count, r, g, b)
 {
+	static const LSG_FX[] = { LSFX_SPARKS, LSFX_SMOKE, LSFX_BLOOD, LSFX_FIREWORK, LSFX_IMPLOSION, LSFX_TAR, LSFX_TELEPORT, LSFX_LAVA, LSFX_LIGHT }
 	// (smoke and blood need their sprites: not there when the map loaded, no burst)
 	if ((kind == 1 && !g_lsgSprSmoke) || (kind == 2 && (!g_lsgSprBlood || !g_lsgSprSpray)))
 		return
+	g_lsfxSmoke = g_lsgSprSmoke
+	g_lsfxBlood = g_lsgSprBlood
+	g_lsfxSpray = g_lsgSprSpray
+	new k = LSG_FX[clamp(kind, 0, 8)]
 	for (new n = 0; n < count; n++)
-	{
-		message_begin(MSG_BROADCAST, SVC_TEMPENTITY)
-		switch (kind)
-		{
-			case 1:
-			{
-				write_byte(TE_SMOKE)
-				lsg_coords(o)
-				write_short(g_lsgSprSmoke)
-				write_byte(20)
-				write_byte(12)
-			}
-			case 2:
-			{
-				write_byte(TE_BLOODSPRITE)
-				lsg_coords(o)
-				write_short(g_lsgSprSpray)
-				write_short(g_lsgSprBlood)
-				write_byte(247)
-				write_byte(12)
-			}
-			case 3:
-			{
-				write_byte(TE_EXPLOSION2)
-				lsg_coords(o)
-				write_byte(random_num(0, 200))
-				write_byte(16)
-			}
-			case 4:
-			{
-				write_byte(TE_IMPLOSION)
-				lsg_coords(o)
-				write_byte(128)
-				write_byte(20)
-				write_byte(5)
-			}
-			case 5:
-			{
-				write_byte(TE_TAREXPLOSION)
-				lsg_coords(o)
-			}
-			case 6:
-			{
-				write_byte(TE_TELEPORT)
-				lsg_coords(o)
-			}
-			case 7:
-			{
-				write_byte(TE_LAVASPLASH)
-				lsg_coords(o)
-			}
-			case 8:
-			{
-				write_byte(TE_DLIGHT)
-				lsg_coords(o)
-				write_byte(30)
-				write_byte(r)
-				write_byte(g)
-				write_byte(b)
-				write_byte(8)
-				write_byte(30)
-			}
-			default:
-			{
-				write_byte(TE_SPARKS)
-				lsg_coords(o)
-			}
-		}
-		message_end()
-		// (a firework's light, in its color)
-		if (kind == 3)
-		{
-			message_begin(MSG_BROADCAST, SVC_TEMPENTITY)
-			write_byte(TE_DLIGHT)
-			lsg_coords(o)
-			write_byte(25)
-			write_byte(r)
-			write_byte(g)
-			write_byte(b)
-			write_byte(6)
-			write_byte(20)
-			message_end()
-		}
-	}
+		lsfx_burst_one(k, o, k == LSFX_BLOOD ? 247 : r, g, b, k == LSFX_BLOOD ? 12 : 10, 10)
 }
 
 stock lsg_coords(const Float:o[3])
@@ -9101,6 +9082,10 @@ mod tests {
         for k in p5::kinds() {
             used.insert(k);
         }
+        // Class Studio: the class nodes are in gen/cls.rs's own test graph
+        for k in cls::kinds() {
+            used.insert(k);
+        }
         // X-fx: the file nodes are in every_node_assets.graph.json (gen/assets.rs tests it)
         for k in assets::PURE {
             used.insert(k);
@@ -9149,7 +9134,7 @@ mod tests {
                 assert!(l.starts_with("\tls_announce(0, 20.0, \"%s\", \"") && l.ends_with("\")"), "{l}");
             }
             // (only the plugin's own includes: a spawn node brings the vector helpers' two more)
-            assert!(src.lines().filter(|l| l.trim_start().starts_with("#include")).all(|l| ["#include <amxmodx>", "#include <amxmisc>", "#include <fakemeta>", "#include <engine>", "#include <hamsandwich>", "#include <cstrike>", "#include <fun>", "#include <xs>", "#include <sqlx>", "#include <json>", "#include <cellarray>", "#include <celltrie>", "#include <loner>"].contains(&l.trim())), "{src}");
+            assert!(src.lines().filter(|l| l.trim_start().starts_with("#include")).all(|l| ["#include <amxmodx>", "#include <amxmisc>", "#include <fakemeta>", "#include <engine>", "#include <hamsandwich>", "#include <cstrike>", "#include <fun>", "#include <xs>", "#include <sqlx>", "#include <json>", "#include <cellarray>", "#include <celltrie>", "#include <loner>", "#include <ls_fx>"].contains(&l.trim())), "{src}");
             assert_eq!(src.matches("*/").count(), src.matches("/*").count());
             assert_eq!(src.matches("*/").count(), 1, "only the header comment closes");
             // every quote in the plugin's own lines is balanced (no string was cut open)

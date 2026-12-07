@@ -392,7 +392,7 @@ Mausrad hoch/runter, Ziffernblock.
 | Bot people / Crosshair & config / Textures & models | Bot-Leute / Crosshair & Config / Texturen & Models | |
 | Game Mode Studio, Creature Studio, Plugin Studio | Spielmodus-Studio, Kreaturen-Studio, Plugin-Studio | see Feature names below |
 | Replay, Demos, Callouts | stay | |
-| Watch & inspect / Personalize / Map tools / Create / Share | Ansehen & prüfen / Personalisieren / Map-Werkzeuge / Erstellen / Teilen | tool groups |
+| Studios / Test & fix / Map extras / Watch / Customize / Share | (English for now) / Teilen | tool groups, renamed in 1.2, the new ones not translated yet |
 | recording (Replay) / bot thoughts / trace | Aufnahme / Bot-Gedanken / Trace | |
 | History & restore / version | Verlauf & Wiederherstellen / Version | „die aktuelle Fassung“ = the file as it is now |
 | focus mode | Fokusmodus | |

@@ -542,7 +542,7 @@ Why kept: Malaysian gamers write these in English on Facebook groups, Lowyat and
 - Studio names used in studio.json (for nodes helper): Set Timer by {{name}} = Tetapkan pemasa melalui {{name}}; Switch on {{name}} = Switch pada {{name}}; Call {{name}} = Panggil {{name}}; Find Marker = Cari penanda; Custom Event = Event tersuai; Collapse to Function/Macro = Ringkaskan jadi fungsi/macro; Context Sensitive = Ikut konteks; Promote to Variable = Jadikan pemboleh ubah; Pure = tulen; local variable = pemboleh ubah setempat; Run pin = Jalankan; Looping = Berulang
 - bookmark (canvas view) = penanda halaman; Map advice = Saranan map; Details = Butiran
 - timer = pemasa (as nodes helper); Get Row = Dapatkan baris; Get Cell = Dapatkan sel; For Each Row = Untuk setiap baris; Make/Break = Buat/Pecahkan; Then N = Lepas itu N; Out N = Keluar N; Test run = Larian ujian; Quick/Full check = Semakan pantas/penuh; server cost = Beban server; Make it mine = Jadikan milik saya; Sequence = Urutan
-- Simulator map (Map simulator); Orang bot (Bot people); Larian ujian; Peribadikan (Personalize); Tonton & periksa
+- Simulator map (Map simulator); Orang bot (Bot people); Larian ujian; tool groups (renamed in 1.2, the new ones not translated yet): Studios, Test & fix, Map extras, Watch, Customize, Share
 
 ### Settled by the validation (2026-12)
 - Friendly (a creature or NPC on the players' side) = **sekutu** ("Sekutu", "{{what}} sekutu"); "Peramah" / "mesra" only for personality (bot mood, warmth).

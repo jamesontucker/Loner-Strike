@@ -74,6 +74,8 @@ const P: Record<string, string> = {
   "tool-editor": '<path d="M3.5 13l8.5-3.5 8.5 3.5-8.5 3.5z"/><path d="M3.5 13v4.5L12 21l8.5-3.5V13M12 16.5V21"/><path d="M12 7.5V2.5M9.8 4.5L12 2.5l2.2 2"/>',
   "tool-studio": '<rect x="2.5" y="4" width="8" height="6" rx="1.2"/><rect x="13.5" y="14" width="8" height="6" rx="1.2"/><path d="M10.5 7c5 0 0 10 3 10"/><circle cx="10.5" cy="7" r=".9" fill="currentColor"/><circle cx="13.5" cy="17" r=".9" fill="currentColor"/>',
   "tool-plugins": '<path d="M7.5 7L3 12l4.5 5M16.5 7L21 12l-4.5 5M13.5 4.5l-3 15"/>',
+  "tool-classes": '<circle cx="12" cy="6" r="3"/><path d="M6 21v-5a6 6 0 0 1 12 0v5"/><path d="M12 13l1.5 3h-3z"/>',
+  "tool-weapons": '<path d="M3 9h13l2-2h3v4h-2l-1 1h-4l-1 2h-3l-1 4H5l1-4H3z"/><path d="M12 12v2"/>',
   "tool-creatures": '<path d="M12 20.5c-3.4 0-5.3-1.6-5.3-3.7 0-2.6 2.5-4.8 5.3-4.8s5.3 2.2 5.3 4.8c0 2.1-1.9 3.7-5.3 3.7z"/><circle cx="5" cy="10.5" r="1.8"/><circle cx="9" cy="6" r="1.9"/><circle cx="15" cy="6" r="1.9"/><circle cx="19" cy="10.5" r="1.8"/>',
   "tool-radar": '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/><path d="M15.6 15.2h.01" stroke-width="2.6"/>',
   "tool-spray": '<rect x="6.5" y="9" width="8" height="12" rx="1.5"/><path d="M8.5 9V6.5h4V9M10.5 6.5V4.5h2.5"/><path d="M17 4.5h.01M19.5 3h.01M19.5 6h.01M17.5 8h.01M21 4.5h.01" stroke-width="2.2"/><path d="M6.5 13.5h8"/>',

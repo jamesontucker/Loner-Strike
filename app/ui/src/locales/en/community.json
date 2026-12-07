@@ -635,7 +635,9 @@
       "kicksPlayers": "can kick players"
     },
     "question": "This mode does more than its own game: it {{list}}. A Game Mode Studio mode can only run the commands its checks allow, but it acts on your server while it runs. Install it?",
-    "questionDiffers": "This mode does more than its listing says: it {{list}}. A Game Mode Studio mode can only run the commands its checks allow, but it acts on your server while it runs. Install it?"
+    "questionDiffers": "This mode does more than its listing says: it {{list}}. A Game Mode Studio mode can only run the commands its checks allow, but it acts on your server while it runs. Install it?",
+    "logicQuestion": "Its custom weapons have their own logic, built on your computer, that does more than its own game: it {{list}}. It can only run the commands the Studio's checks allow, but it acts on your server while it runs. Install it?",
+    "logicQuestionDiffers": "Its custom weapons' logic does more than its listing says: it {{list}}. It can only run the commands the Studio's checks allow, but it acts on your server while it runs. Install it?"
   },
   "trust": {
     "pulled": {
@@ -661,6 +663,14 @@
     "plugins": {
       "label": "Plugins",
       "note": "It runs plugins, and plugin modes can't be installed from the community yet. Modes made in Game Mode Studio can."
+    },
+    "contentRisky": {
+      "label": "Content",
+      "note": "Content, and custom weapons with their own logic that does more than its own game (see the badges)."
+    },
+    "contentCreatures": {
+      "label": "Content",
+      "note": "Only content is installed (a weapon, its creatures, models and sounds); nothing that runs code."
     }
   },
   "inPrefabLibrary": "In the map editor's prefab library",
@@ -672,5 +682,39 @@
   },
   "headKind": {
     "studioMode": "Game Mode Studio mode"
-  }
+  },
+  "weapon": "Weapon",
+  "kindWeapons": "Weapons",
+  "addedWeapons": "Added. Modes offer it from the next map.",
+  "weaponsAlt": "It's in your weapons (Weapon Studio, read only there; remix it to change it).",
+  "openWeaponStudio": "Open Weapon Studio",
+  "readingWeapon": "Reading the weapon…",
+  "couldntReadWeapon": "Couldn't read the weapon.",
+  "weaponAlt": "Weapon",
+  "weaponSharedUnder": "Shared under your GameBanana account, with its own files: {{files}}.",
+  "weaponNoOwnFiles": "none (it uses the game's)",
+  "nextUploadWeapons": "Next: upload it to GameBanana's Skins > Weapons.",
+  "customWeapons": "Custom weapons",
+  "weaponComesWithIt": "comes with it",
+  "weaponFrom": "from {{name}} by {{author}} (Community)",
+  "weaponNotOnCommunity": "not on Community: it plays without it",
+  "usesWeaponsQuestion": "It uses custom weapons this game doesn't have. Get them from Community too? Each one is installed as its own Community weapon.",
+  "usesClassesQuestion": "It uses player classes this game doesn't have. Get them from Community too? Each one is installed as its own Community class.",
+  "usesWeaponsClassesQuestion": "It uses custom weapons and player classes this game doesn't have. Get them from Community too? Each one is installed as its own Community item.",
+  "getWeaponsToo": "Get them too",
+  "installWithoutWeapons": "Install without them",
+  "gettingItsWeapons": "Getting its weapons…",
+  "includesWeaponsNamed": "Includes your weapons {{join}}, named for your GameBanana account.",
+  "usesSharedWeapons": "Uses {{join}} from Community: players' apps get them when they install it.",
+  "classKind": "Class",
+  "kindClasses": "Classes",
+  "addedClasses": "Added. Modes offer it once you list it in Class Studio > Modes.",
+  "classesAlt": "It's in your classes (Class Studio, read only there; remix it to change it).",
+  "openClassStudio": "Open Class Studio",
+  "readingClass": "Reading the class…",
+  "couldntReadClass": "Couldn't read the class.",
+  "classSharedUnder": "Shared under your GameBanana account, with its own files: {{files}}.",
+  "classNoOwnFiles": "none (it uses the game's)",
+  "nextUploadClasses": "Next: upload it to GameBanana's Skins > Players.",
+  "classInStudio": "In Class Studio"
 }

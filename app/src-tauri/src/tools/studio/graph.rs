@@ -213,6 +213,14 @@ pub struct Graph {
     /// the mode's data tables: typed columns and rows, read by the Data table nodes (tables.rs)
     #[serde(default, rename = "dataTables", skip_serializing_if = "Vec::is_empty")]
     pub data_tables: Vec<super::tables::DataTable>,
+    /// the custom weapons (Weapon Studio) the mode offers, each with its price, side and how
+    /// (buy, spawn, off): written to <mode>.weapons.ini when the mode is installed
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub weapons: Vec<crate::tools::weapons::Offer>,
+    /// the player classes (Class Studio) the mode offers and how players get one (pick, when,
+    /// change): written to <mode>.classes.ini when the mode is installed (none: no classes)
+    #[serde(default, skip_serializing_if = "crate::tools::classes::ModeClasses::is_empty")]
+    pub classes: crate::tools::classes::ModeClasses,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize, PartialEq)]
@@ -746,6 +754,11 @@ pub struct ModeInfo {
     /// the Set Setting node
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub settings: Vec<Setting>,
+    /// a weapon's logic graph (Weapon Studio): the custom weapon it belongs to. It isn't a mode:
+    /// its plugin always loads with the weapons (configs/plugins-lsw-logic.ini), and its weapon
+    /// events (On Weapon Fire...) are that weapon's
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub weapon: String,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize, PartialEq)]
@@ -1949,6 +1962,28 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
     if g.mode.name.trim().is_empty() || !valid_label(&g.mode.name, 40) {
         p.push(Problem::err(None, Msg::new("studio.check.nameMode", "Give the mode a name (up to 40 letters, digits, spaces or plain punctuation; no * / \\ \" ^).").en()));
     }
+    // a weapon's logic graph: it runs on its weapon's events only, so it does nothing unless that
+    // weapon is in play (no round, timer or player events: it loads in every mode)
+    if !g.mode.weapon.is_empty() {
+        if !crate::tools::weapons::valid_name(&g.mode.weapon) {
+            p.push(Problem::err(None, "A weapon's logic names its weapon: small letters, digits and _ (24 at most)."));
+        }
+        for n in g.nodes.iter().filter(|n| reg.get(n.kind.as_str()).is_some_and(|d| d.event) && !n.kind.starts_with("wpn.on_") && n.kind != "event.custom") {
+            p.push(Problem::err(Some(&n.id), "A weapon's logic starts from its weapon's events only (On Weapon Fire, On Weapon Hit...): it loads in every mode, so other events would run without the weapon."));
+        }
+        if !g.weapons.is_empty() {
+            p.push(Problem::err(None, "A weapon's logic doesn't offer weapons: that's a mode's list."));
+        }
+        if !g.classes.is_empty() {
+            p.push(Problem::err(None, "A weapon's logic doesn't offer classes: that's a mode's list."));
+        }
+    }
+    // the classes it offers (Class Studio): words the game knows, class names it can hold
+    if !g.classes.is_empty() {
+        if let Some(why) = crate::tools::classes::mode_problem(&g.classes) {
+            p.push(Problem::err(None, &format!("Classes: {why}")));
+        }
+    }
     if !g.mode.uid.is_empty() && !valid_uid(&g.mode.uid) {
         p.push(Problem::err(None, Msg::new("studio.check.modeUidUnknown", "The mode's uid isn't a UUID this app knows.").en()));
     }
@@ -2571,6 +2606,7 @@ fn advanced_problems(g: &Graph, v: &View, p: &mut Vec<Problem>) {
     super::gen::fx::problems(g, v, p);
     super::gen::assets::problems(g, v, p); // assets (X-fx)
     super::gen::p5::problems(g, v, p); // P5
+    super::gen::cls::problems(g, v, p); // Class Studio
     super::gen::coverage::problems(g, v, p); // EC
     for n in &g.nodes {
         let Some(def) = v.defs.get(n.id.as_str()) else { continue };
@@ -2957,6 +2993,8 @@ pub fn check_param(def: &ParamDef, v: &Value) -> Result<(), String> {
         },
         "choice" => match v.as_str() {
             Some(s) if def.choices.iter().any(|(k, _)| k == s) => Ok(()),
+            // a weapon choice also takes a custom weapon (Weapon Studio): lsw:<name>
+            Some(s) if def.choices.iter().any(|(k, _)| k == "ak47") && s.strip_prefix("lsw:").is_some_and(crate::tools::weapons::valid_name) => Ok(()),
             _ => Err(crate::i18n::Msg::new("tools.studio.graph.pickOneChoices", "Pick one of the choices for {{label}}.").arg("label", &def.label).en()),
         },
         "number" => match v.as_f64() {

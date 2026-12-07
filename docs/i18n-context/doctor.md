@@ -1,6 +1,6 @@
 # doctor: Map doctor
 
-Tools, Map tools, Map doctor: checks a map without playing it: missing textures (WADs),
+Tools, Test & fix, Map doctor: checks a map without playing it: missing textures (WADs),
 models, sounds, sky, the download list (.res), the bots' nav, place names, map knowledge and
 the overview; fixes what it safely can. Used by server hosts and map makers before putting a
 map on a server.

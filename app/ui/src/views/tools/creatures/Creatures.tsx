@@ -562,7 +562,7 @@ function PlacedView({ p, tpl, onEditType }: { p: Placed; tpl?: Creature; onEditT
   );
 }
 
-const USER_KIND: Record<TypeUser["kind"], string> = { map: "userMap", mode: "mode", waves: "waves" };
+const USER_KIND: Record<TypeUser["kind"], string> = { map: "userMap", mode: "mode", waves: "waves", weapon: "userWeapon" };
 
 /** Which of your maps, modes and waves use this type (also through another type's base). */
 function UsedBy({ name }: { name: string }) {

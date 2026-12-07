@@ -347,7 +347,7 @@ tangentbordet). In sentences: „Ctrl+Z ångrar“, „håll Skift“.
 |---|---|---|
 | Map editor / Map doctor / Map simulator / Map viewer | Baneditor / Bandoktor / Bansimulator / Banvisare | |
 | Bot people / Textures & models | Botfolk / Texturer & modeller | |
-| Watch & inspect / Personalize / Map tools / Create / Share | Titta & granska / Anpassa / Banverktyg / Skapa / Dela | tool groups |
+| Studios / Test & fix / Map extras / Watch / Customize / Share | (English for now) / Dela | tool groups, renamed in 1.2, the new ones not translated yet |
 | recording / bot thoughts / trace | inspelning / bottankar / spårning | |
 | History & restore | Historik & återställning | |
 | node / pin / wire | nod / stift / koppling | |

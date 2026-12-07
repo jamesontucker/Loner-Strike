@@ -170,6 +170,8 @@ const MODK = () => modPrefix();
 
 function Studio({ maps }: ToolProps) {
   const graph = useStudio((s) => s.graph);
+  // a weapon's logic graph (Weapon Studio): no playtest or test run, it isn't a mode
+  const weaponLogic = !!graph?.mode.weapon;
   const saved = useStudio((s) => s.saved);
   const playing = useStudio((s) => s.playing);
   const problems = useStudio((s) => s.problems);
@@ -927,13 +929,16 @@ function Studio({ maps }: ToolProps) {
               </button>
             );
           })()}
-          {!narrow && testRunBtn}
-          {!narrow && testStatusBtn}
+          {!narrow && !weaponLogic && testRunBtn}
+          {!narrow && !weaponLogic && testStatusBtn}
           {!narrow && onSaveBox}
         </span>
-        {!narrow && mapPick}
-        {!narrow && botsPick}
-        {step ? (
+        {!narrow && !weaponLogic && mapPick}
+        {!narrow && !weaponLogic && botsPick}
+        {weaponLogic ? (
+          // (a weapon's logic isn't a mode to play: Compile installs it, the weapon shows it in game)
+          <span className="st-step" data-testid="studio-weapon-logic">{tr("studio:studioPage.weaponLogicRun")}</span>
+        ) : step ? (
           <>
             <span className="st-step" role="status" aria-live="polite" data-testid="studio-step">
               <span className="spinner" /> {step.label}… {Math.floor((Date.now() - step.at) / 1000)} s
@@ -992,7 +997,7 @@ function Studio({ maps }: ToolProps) {
         {panels.left ? (
           <div className="st-panel">
             <div className="st-panel-head">
-              <span>{tr("studio:studioPage.myMode")}</span>
+              <span>{weaponLogic ? tr("studio:studioPage.myWeaponLogic") : tr("studio:studioPage.myMode")}</span>
               <button type="button" className="st-panel-fold" onClick={() => panels.set({ left: false })} title={tr("studio:studioPage.foldMyModeAwayMore")} aria-label={tr("studio:studioPage.foldMyMode")}>
                 ‹
               </button>

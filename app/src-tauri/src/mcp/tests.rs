@@ -1513,3 +1513,61 @@ fn brain_switches_of_1_2_0() {
         assert_eq!(debug::console_policy(&format!("{c} 1"), true), Ok(debug::Console::Change), "{c} 1");
     }
 }
+
+/// Weapon Studio (docs/WEAPONS.md §7.8): reading and the visualizer are free, saving one weapon
+/// is a change, removing one asks, the whole-list save asks (a weapon left out is removed), and
+/// sending to servers and publishing ask; nothing about weapons is let through unlisted.
+#[test]
+fn weapon_routes_follow_the_policy() {
+    let none = json!({});
+    for p in ["/api/tools/weapons", "/api/tools/weapons/modes", "/api/tools/weapons/live", "/api/tools/weapons/names", "/api/tools/weapons/servers", "/api/tools/community/publish-weapon/plasma"] {
+        assert_eq!(routes::policy("GET", p, &none), routes::Policy::Read, "{p}");
+    }
+    for p in ["/api/tools/weapons/one", "/api/tools/weapons/viz", "/api/tools/weapons/asset-check", "/api/tools/weapons/check", "/api/tools/weapons/give", "/api/tools/weapons/modes/save", "/api/tools/community/remix-weapon"] {
+        assert_eq!(routes::policy("POST", p, &json!({"name": "plasma", "weapon": {"damage": 40}})), routes::Policy::Change, "{p}");
+    }
+    match routes::policy("POST", "/api/tools/weapons/one", &json!({"name": "plasma", "remove": true})) {
+        routes::Policy::Ask(w) => assert!(w.contains("remove the custom weapon plasma"), "{w}"),
+        other => panic!("removing asks: {other:?}"),
+    }
+    for p in ["/api/tools/weapons/save", "/api/tools/weapons/send", "/api/tools/community/publish-weapon/plasma"] {
+        assert!(matches!(routes::policy("POST", p, &none), routes::Policy::Ask(w) if !w.contains("not reviewed")), "{p} asks");
+    }
+    // a route Weapon Studio doesn't have stays out
+    assert!(matches!(routes::policy("POST", "/api/tools/weapons/delete-everything", &none), routes::Policy::UserOnly(_)));
+}
+
+/// Class Studio (docs/CLASSES.md §5): reading, the checks and the visualizer are free, making or
+/// changing one class is a change, removing one asks, the whole-list save asks (a class left out is
+/// removed), publishing asks, and sending classes to servers asks (like weapons);
+/// nothing about classes is let through unlisted.
+#[test]
+fn class_routes_follow_the_policy() {
+    let none = json!({});
+    for p in ["/api/tools/classes", "/api/tools/classes/modes", "/api/tools/classes/live", "/api/tools/classes/names", "/api/tools/classes/servers", "/api/tools/community/publish-class/scout"] {
+        assert_eq!(routes::policy("GET", p, &none), routes::Policy::Read, "{p}");
+    }
+    for p in ["/api/tools/classes/one", "/api/tools/classes/viz", "/api/tools/classes/check", "/api/tools/classes/model-check", "/api/tools/classes/try", "/api/tools/classes/modes/save", "/api/tools/community/remix-class"] {
+        assert_eq!(routes::policy("POST", p, &json!({"name": "scout", "class": {"health": 90}})), routes::Policy::Change, "{p}");
+    }
+    match routes::policy("POST", "/api/tools/classes/one", &json!({"name": "scout", "remove": true})) {
+        routes::Policy::Ask(w) => assert!(w.contains("remove the class scout"), "{w}"),
+        other => panic!("removing asks: {other:?}"),
+    }
+    for p in ["/api/tools/classes/save", "/api/tools/classes/send", "/api/tools/community/publish-class/scout"] {
+        assert!(matches!(routes::policy("POST", p, &none), routes::Policy::Ask(w) if !w.contains("not reviewed")), "{p} asks");
+    }
+    // send asks, whatever the body
+    assert!(matches!(routes::policy("POST", "/api/tools/classes/send", &json!({"servers": ["a"], "classes": ["scout"]})), routes::Policy::Ask(_)));
+    assert!(matches!(routes::policy("POST", "/api/tools/classes/delete-everything", &none), routes::Policy::UserOnly(_)));
+    // the typed tools: reads are reads, changes are changes, removing and sending are risky (they ask)
+    let kind = |n: &str| catalog::specs().into_iter().find(|s| s.name == n).map(|s| s.kind);
+    for n in ["class_list", "class_read", "class_check", "class_viz", "class_modes", "class_servers"] {
+        assert_eq!(kind(n), Some(catalog::Kind::Read), "{n}");
+    }
+    for n in ["class_create", "class_update", "class_try", "class_set_modes"] {
+        assert_eq!(kind(n), Some(catalog::Kind::Change), "{n}");
+    }
+    assert_eq!(kind("class_delete"), Some(catalog::Kind::Risky));
+    assert_eq!(kind("class_send"), Some(catalog::Kind::Risky), "sending asks, like weapon_send");
+}

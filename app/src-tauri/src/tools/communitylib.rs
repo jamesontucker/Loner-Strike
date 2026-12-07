@@ -250,6 +250,23 @@ pub fn uninstall(game: Option<&crate::game::Game>, dir: &Path, it: &Installed) -
 /// library entry (an update or a rollback puts another version in its place).
 fn remove_files(game: Option<&crate::game::Game>, it: &Installed) -> Result<Vec<String>, String> {
     let mut removed: Vec<String> = Vec::new();
+    // the custom weapons it brought (its block in weapons.ini): nothing goes while something
+    // else here still uses one (its own maps, mode and creatures go with it, so they don't count)
+    if let (Some(g), false) = (game, it.kind == Kind::Weapon) {
+        let except = super::weaponkind::Except { maps: it.maps.clone(), mode: it.mode.clone(), creatures: true };
+        super::weaponkind::guard(&g.dir, &it.key(), &except)?;
+    }
+    // the creature types it brought: nothing goes while a custom weapon (other than its own) still
+    // spawns one
+    if let Some(g) = game {
+        if let Some(b) = super::creaturepack::block_text(&g.dir, &it.key()) {
+            let types: Vec<String> = super::creaturepack::split_blocks(&b).1.into_iter().flat_map(|b| b.types).collect();
+            let users = super::weaponkind::creature_users(&g.dir, &types, &it.key());
+            if !users.is_empty() {
+                return Err(format!("Not removed: {} still spawn{} its creatures. Remove or change {} first.", users.join(", "), if users.len() == 1 { "s" } else { "" }, if users.len() == 1 { "that" } else { "those" }));
+            }
+        }
+    }
     match it.kind {
         Kind::Map | Kind::Spray | Kind::Texture => {
             let g = game.ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
@@ -293,6 +310,8 @@ fn remove_files(game: Option<&crate::game::Game>, it: &Installed) -> Result<Vec<
         }
         Kind::Mode => {
             if let Some(g) = game {
+                // (the classes it brought stay while something else here names one)
+                super::classkind::guard(&g.dir, &it.key(), &super::weaponkind::Except { maps: it.maps.clone(), mode: it.mode.clone(), creatures: true })?;
                 if !it.mode.is_empty() && super::studio::installed(&g.dir, &it.mode) {
                     super::studio::uninstall(&g.dir, &it.mode)?;
                     removed.push(it.mode.clone());
@@ -307,10 +326,33 @@ fn remove_files(game: Option<&crate::game::Game>, it: &Installed) -> Result<Vec<
         }
         // (CP-kind: a creature is only its block, taken out below)
         Kind::Creature | Kind::Other => {}
+        // Class Studio: its block in classes.ini and the files only it wrote (refused while a
+        // mode, graph, map, weapon or creature still names one of its classes); its weapons and
+        // creatures go below
+        Kind::Class => {
+            if let Some(g) = game {
+                let except = super::weaponkind::Except { maps: it.maps.clone(), mode: it.mode.clone(), creatures: true };
+                super::classkind::uninstall(&g.dir, &it.key(), &except)?;
+            }
+        }
+        // Weapon Studio: its block in weapons.ini and the files only it wrote
+        Kind::Weapon => {
+            if let Some(g) = game {
+                super::weaponkind::uninstall(&g.dir, &it.key())?;
+            }
+        }
     }
     // its shared creatures' block in creatures.ini (types another installed item brings stay)
     if let Some(g) = game {
         removed.extend(super::creaturepack::uninstall_pack(&g.dir, &it.key())?);
+        // and the classes a mode brought (checked before anything went: Kind::Mode above)
+        if it.kind == Kind::Mode {
+            super::classkind::drop_block(&g.dir, &it.key())?;
+        }
+        // and the custom weapons it brought (with the files only they wrote, and their logic)
+        if it.kind != Kind::Weapon {
+            super::weaponsend::drop_block(&g.dir, &it.key())?;
+        }
     }
     Ok(removed)
 }
@@ -357,7 +399,7 @@ static UPDATE_GAME: std::sync::Mutex<Option<std::sync::Arc<crate::game::Game>>> 
 /// The Studio graph inside an unpacked mode package: `modes/<id>/<id>.graph.json` (or the only
 /// `*.graph.json` in it), parsed and checked like the Studio checks its own.
 pub fn mode_graph(src: &Path) -> Result<super::studio::graph::Graph, String> {
-    let found: Vec<PathBuf> = crate::archive::walk(src).into_iter().filter(|p| p.to_string_lossy().to_lowercase().ends_with(".graph.json")).collect();
+    let found: Vec<PathBuf> = mode_graph_files(src);
     let p = match found.as_slice() {
         [one] => one.clone(),
         [] => return Err(crate::i18n::Msg::new("tools.communitylib.theresNoGameModeStudio", "There's no Game Mode Studio graph in it.").en().into()),
@@ -368,6 +410,10 @@ pub fn mode_graph(src: &Path) -> Result<super::studio::graph::Graph, String> {
     }
     let text = std::fs::read_to_string(&p).map_err(|_| crate::i18n::Msg::new("tools.communitylib.itsGraphCouldntBeRead", "Its graph couldn't be read.").en())?;
     let g = super::studio::graph::parse(&text)?;
+    // (a weapon's logic loads in every mode: it only ever comes with its weapon, never as a mode)
+    if !g.mode.weapon.is_empty() {
+        return Err(crate::i18n::Msg::new("tools.communitylib.modeIsWeaponLogic", "This graph is a weapon's logic, not a mode: it can only come with its weapon.").en());
+    }
     let problems = super::studio::graph::validate(&g);
     if super::studio::graph::has_errors(&problems) {
         let first = problems.iter().find(|p| p.level == "error").map(|p| p.message.clone()).unwrap_or_default();
@@ -376,11 +422,18 @@ pub fn mode_graph(src: &Path) -> Result<super::studio::graph::Graph, String> {
     Ok(g)
 }
 
+/// The graphs in an unpacked mode package that could be its mode: every `*.graph.json` but its
+/// custom weapons' logic (`weapons/logic/`, built with the weapons).
+fn mode_graph_files(src: &Path) -> Vec<PathBuf> {
+    let logic = src.join(super::weaponkind::BUNDLE_LOGIC);
+    crate::archive::walk(src).into_iter().filter(|p| p.to_string_lossy().to_lowercase().ends_with(".graph.json") && !p.starts_with(&logic)).collect()
+}
+
 /// The `mode.uid` of the graph in an unpacked mode package ("" without one).
 pub fn mode_graph_uid(src: &Path) -> String {
-    crate::archive::walk(src)
+    mode_graph_files(src)
         .into_iter()
-        .find(|p| p.to_string_lossy().to_lowercase().ends_with(".graph.json"))
+        .next()
         .filter(|p| std::fs::metadata(p).map(|m| m.len() <= 2 << 20).unwrap_or(false))
         .and_then(|p| serde_json::from_slice::<Value>(&std::fs::read(p).ok()?).ok())
         .map(|v| v["mode"]["uid"].as_str().unwrap_or("").trim().to_ascii_lowercase())
@@ -405,6 +458,9 @@ pub fn mode_clash(game_dir: &Path, graphs: &Path, lib: &[Installed], id: &str, m
     if modes.iter().any(|(m, _)| m == id) {
         return Some(format!("Your game already has a mode called \"{id}\"."));
     }
+    if super::studio::weapon_logic_line(game_dir, &super::studio::gen::plugin_name(id)).is_some() {
+        return Some(format!("A custom weapon's logic already uses the id \"{id}\"."));
+    }
     None
 }
 
@@ -420,13 +476,50 @@ pub fn install_mode(st: &Shared, src: &Path, mut it: Installed) -> Result<Value,
     }
     // its creatures (creatures/creatures.ini) go in first, so the build finds its types
     let pack = super::creaturepack::find_pack(src).map(|(_, t)| t);
+    let entry = super::community::index_cached().items.iter().find(|i| i.model == it.model && i.gb == it.gb).cloned();
     if let Some(t) = &pack {
-        super::creaturepack::install_pack(&game.dir, &it.key(), t, Some(src), &super::community::install_namespace(super::community::index_cached().items.iter().find(|i| i.model == it.model && i.gb == it.gb))?)?;
+        super::creaturepack::install_pack(&game.dir, &it.key(), t, Some(src), &super::community::install_namespace(entry.as_ref())?)?;
     }
+    // and its own custom weapons (weapons/weapons.ini), with their logic built here
+    let weapons: Vec<String> = if src.join(super::weaponkind::BUNDLE_INI).is_file() {
+        let r = super::community::install_namespace(entry.as_ref())
+            .and_then(|ns| super::weaponkind::install_bundle(&game.dir, src, &it.key(), &ns))
+            .and_then(|names| super::weaponkind::install_logic(st, &src.join(super::weaponkind::BUNDLE_LOGIC), &names, &it.key()).map(|_| names));
+        match r {
+            Ok(n) => n,
+            Err(e) => {
+                let _ = super::weaponsend::drop_block(&game.dir, &it.key());
+                if pack.is_some() {
+                    let _ = super::creaturepack::uninstall_pack(&game.dir, &it.key());
+                }
+                return Err(e);
+            }
+        }
+    } else {
+        vec![]
+    };
+    // and its own player classes (classes/classes.ini: Class Studio), after the weapons they name
+    let classes: Vec<String> = if src.join(super::classkind::PACK_INI).is_file() {
+        match super::community::install_namespace(entry.as_ref()).and_then(|ns| super::classkind::install_block(&game.dir, src, &it.key(), &ns)) {
+            Ok((names, _)) => names,
+            Err(e) => {
+                let _ = super::classkind::drop_block(&game.dir, &it.key());
+                let _ = super::weaponsend::drop_block(&game.dir, &it.key());
+                if pack.is_some() {
+                    let _ = super::creaturepack::uninstall_pack(&game.dir, &it.key());
+                }
+                return Err(e);
+            }
+        }
+    } else {
+        vec![]
+    };
     let built = super::studio::compile(st, g.clone(), false);
     let r = match built {
         Ok(r) if r["ok"] == json!(true) => r,
         other => {
+            let _ = super::classkind::drop_block(&game.dir, &it.key());
+            let _ = super::weaponsend::drop_block(&game.dir, &it.key());
             if pack.is_some() {
                 let _ = super::creaturepack::uninstall_pack(&game.dir, &it.key());
             }
@@ -444,7 +537,31 @@ pub fn install_mode(st: &Shared, src: &Path, mut it: Installed) -> Result<Value,
     save(&dir, &it)?;
     let gp = dir.join(it.key()).join(format!("{}.graph.json", g.mode.id));
     crate::sys::write_atomic(&gp, serde_json::to_string_pretty(&g).unwrap_or_default().as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntKeepTheGraph", "Couldn't keep the graph ({{reason}}).").arg("reason", &e).en())?;
-    Ok(json!({"ok": true, "kind": "mode", "mode": g.mode.id, "name": g.mode.name}))
+    // the custom weapons it uses: the ones this game doesn't have are said (the mode runs; those
+    // weapons just aren't there until they're installed from Community too)
+    let missing = super::weaponkind::weapons_missing(&game.dir, &super::weaponkind::weapons_used(&g));
+    let mut v = json!({"ok": true, "kind": "mode", "mode": g.mode.id, "name": g.mode.name});
+    if !weapons.is_empty() {
+        v["weapons"] = json!(weapons);
+        v["message"] = json!(format!("Installed, with its custom weapons {}.", weapons.join(", ")));
+    }
+    if !missing.is_empty() {
+        v["missingWeapons"] = json!(missing);
+        v["message"] = json!(format!("Installed. It uses custom weapons this game doesn't have: {}. Get them from Community (Weapon Studio's kind) for the mode to offer them.", missing.join(", ")));
+    }
+    // its classes: the ones it brought, and the ones this game still doesn't have (said, not hidden)
+    if !classes.is_empty() {
+        v["classes"] = json!(classes);
+        let m = format!("{} Brings the classes {}.", v["message"].as_str().unwrap_or("Installed."), classes.join(", "));
+        v["message"] = json!(m);
+    }
+    let cmissing = super::classkind::classes_missing(&game.dir, &super::classkind::classes_used(&g).into_iter().collect::<Vec<_>>());
+    if !cmissing.is_empty() {
+        v["missingClasses"] = json!(cmissing);
+        let m = format!("{} It uses classes this game doesn't have: {}. Get them from Community (Class Studio's kind) for the mode to offer them.", v["message"].as_str().unwrap_or("Installed."), cmissing.join(", "));
+        v["message"] = json!(m);
+    }
+    Ok(v)
 }
 
 // ---- remix ---------------------------------------------------------------------------------------
@@ -544,6 +661,9 @@ pub fn pick_changes<'a>(lib: &'a [Installed], old: &ServerPick, new: &ServerPick
 fn mode_to_server(st: &Shared, it: &Installed, server_game: &Path) -> Result<(), String> {
     let gp = lib_dir().join(it.key()).join(format!("{}.graph.json", it.mode));
     let g = super::studio::graph::parse(&crate::caps::read_text(&gp, "mode's graph", 2 << 20).map_err(|e| if e.contains("too big") { e } else { format!("{}'s graph isn't in the library any more. Install it again.", it.name) })?)?; // [Caps]
+    if !g.mode.weapon.is_empty() {
+        return Err(crate::i18n::Msg::new("tools.communitylib.modeIsWeaponLogic", "This graph is a weapon's logic, not a mode: it can only come with its weapon.").en());
+    }
     let r = super::studio::compile(st, g.clone(), false)?;
     if r["ok"] != json!(true) {
         return Err(format!("{} couldn't be built on this computer.", it.name));
@@ -559,6 +679,10 @@ fn mode_to_server(st: &Shared, it: &Installed, server_game: &Path) -> Result<(),
     std::fs::copy(local.dir.join("addons/amxmodx/plugins").join(format!("{plugin}.amxx")), &dest).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntCopyToTheServer", "Couldn't copy {{name}} to the server ({{reason}}).").arg("name", &it.name).arg("reason", &e).en())?;
     // its shared creatures go with it (the block this computer's game has for it)
     super::creaturesrv::carry_block(&local.dir, server_game, &it.key())?;
+    // and the custom weapons it uses (offers, settings, its creatures' drops), with their logic
+    let mut used: std::collections::BTreeSet<String> = super::weaponkind::weapons_used(&g).into_iter().collect();
+    used.extend(super::weaponkind::refs_in_text(&super::creaturepack::block_text(&local.dir, &it.key()).unwrap_or_default()));
+    super::weaponsend::carry_used(&local.dir, server_game, &it.key(), &used)?;
     super::studio::register_mode(&am.join("configs"), &g, &plugin)
 }
 
@@ -607,8 +731,11 @@ pub fn apply_picks(st: &Shared, server: &crate::servers::Entry, new: ServerPick)
                 Err(e) => problems.push(format!("{}: {e}", it.name)),
             }
         }
-        // its shared creatures (types another item there brings stay)
+        // its shared creatures (types another item there brings stay), and its custom weapons
         if let Err(e) = super::creaturesrv::drop_block(&game_dir, &it.key()) {
+            problems.push(format!("{}: {e}", it.name));
+        }
+        if let Err(e) = super::weaponsend::drop_block(&game_dir, &it.key()) {
             problems.push(format!("{}: {e}", it.name));
         }
     }
@@ -806,6 +933,13 @@ pub fn keep_previous(game_root: Option<&Path>, records: &serde_json::Map<String,
             let _ = std::fs::copy(&g, pd.join(format!("{}.graph.json", it.mode)));
         }
     }
+    // its custom weapons' block as it is, with the files its package wrote and its logic (Go
+    // back, or an update that fails, puts exactly this back: weaponkind::restore_kept)
+    if let Some(root) = game_root {
+        super::weaponkind::keep_block(root, &dir.join(it.key()), &it.key(), &pd.join("weapons"))?;
+        // and its classes' block (Class Studio), the same way
+        super::classkind::keep_block(root, &it.key(), &pd.join("classes"))?;
+    }
     // its shared creatures' block as it is (Go back, or an update that fails, puts it back)
     if let Some(b) = game_root.and_then(|root| super::creaturepack::block_text(root, &it.key())) {
         std::fs::write(pd.join("creatures.block"), b).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntKeepVersionWhy", "Couldn't keep the version you have ({{reason}}).").arg("reason", &e).en())?;
@@ -824,6 +958,11 @@ pub fn restore_previous(game: Option<&crate::game::Game>, st: Option<&Shared>, d
     // its shared creatures' block as it was (first: a mode's build needs its types)
     if let (Some(g), Ok(b)) = (game, std::fs::read_to_string(pd.join("creatures.block"))) {
         super::creaturepack::restore_block(&g.dir, key, Some(&b))?;
+    }
+    // its custom weapons' block as it was (or none, when it had none: the update's goes)
+    if let Some(g) = game {
+        super::weaponkind::restore_kept(st, &g.dir, &dir.join(key), key, &pd.join("weapons"))?;
+        super::classkind::restore_kept(&g.dir, key, &pd.join("classes"))?;
     }
     if prev.kind == Kind::Map {
         let g = game.ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;

@@ -919,7 +919,10 @@ pub fn parse_pack(text: &str) -> Result<Parsed, String> {
                 // no value may hold .. \\ or : (whatever the key); file values are models/....mdl
                 // and sounds under sound/
                 let file_key = low == "model" || low.starts_with("snd_");
-                if v.contains("..") || v.contains('\\') || v.contains(':') {
+                // (drops name custom weapons as lsw:<name>: the only ':' a value may hold, and only
+                // when the whole value is what the Studio writes)
+                let drops_ok = low == "drops" && creatures::clean_drops(&v) == v.to_ascii_lowercase();
+                if v.contains("..") || v.contains('\\') || (v.contains(':') && !drops_ok) {
                     return Err(crate::i18n::Msg::new("tools.creaturepack.aCreatureInTheDownload", "A creature in the download names a file it can't use ({{file}}).").arg("file", &v).en());
                 }
                 if !file_key && low != "name" && v.contains('/') {
@@ -1461,11 +1464,36 @@ pub fn types_in_zip_maps(zip_path: &Path) -> Result<BTreeSet<String>, String> {
 
 /// Writes a zip again with its .map files' creature types renamed and the pack's entries added.
 pub fn repack_zip(zip_path: &Path, pack: &Pack, limit: u64) -> Result<(), String> {
+    repack_zip_with(zip_path, pack, vec![], &|t: &str| t.to_string(), limit)
+}
+
+/// The text of every .map file in a zip (a prefab package's), one after another.
+pub fn maps_text_in_zip(zip_path: &Path) -> Result<String, String> {
+    let f = std::fs::File::open(zip_path).map_err(|e| e.to_string())?;
+    let mut z = zip::ZipArchive::new(f).map_err(|e| e.to_string())?;
+    let mut out = String::new();
+    for i in 0..z.len() {
+        let mut e = z.by_index(i).map_err(|e| e.to_string())?;
+        if !e.name().map(|n| n.to_ascii_lowercase()).unwrap_or_default().ends_with(".map") || e.size() > 64 << 20 {
+            continue;
+        }
+        let mut b = Vec::new();
+        std::io::Read::read_to_end(&mut e, &mut b).map_err(|e| e.to_string())?;
+        out.push_str(&String::from_utf8_lossy(&b));
+        out.push('\n');
+    }
+    Ok(out)
+}
+
+/// `repack_zip`, with `more` entries added too (a prefab's custom weapons) and each .map file
+/// also passed through `rewrite` (their names as shared).
+pub fn repack_zip_with(zip_path: &Path, pack: &Pack, more: Vec<(String, Vec<u8>)>, rewrite: &dyn Fn(&str) -> String, limit: u64) -> Result<(), String> {
     use std::io::{Read, Write};
-    if pack.is_empty() {
+    if pack.is_empty() && more.is_empty() {
         return Ok(());
     }
-    let extra = pack.entries(limit)?;
+    let mut extra = pack.entries(limit)?;
+    extra.extend(more);
     let f = std::fs::File::open(zip_path).map_err(|e| e.to_string())?;
     let mut z = zip::ZipArchive::new(f).map_err(|e| e.to_string())?;
     let mut buf = std::io::Cursor::new(Vec::new());
@@ -1481,7 +1509,7 @@ pub fn repack_zip(zip_path: &Path, pack: &Pack, limit: u64) -> Result<(), String
             let mut b = Vec::new();
             e.read_to_end(&mut b).map_err(|e| e.to_string())?;
             if name.to_ascii_lowercase().ends_with(".map") {
-                b = pack.rewrite_entities(&String::from_utf8_lossy(&b)).into_bytes();
+                b = rewrite(&pack.rewrite_entities(&String::from_utf8_lossy(&b))).into_bytes();
             }
             w.start_file(name.as_str(), opts).map_err(|e| e.to_string())?;
             w.write_all(&b).map_err(|e| e.to_string())?;

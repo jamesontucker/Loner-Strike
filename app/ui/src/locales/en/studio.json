@@ -398,7 +398,61 @@
     },
     "on": "On",
     "playersTo": "to",
-    "detailsKind": "Details · {{kind}}"
+    "detailsKind": "Details · {{kind}}",
+    "weapons": {
+      "title": "Custom weapons",
+      "help": "What this mode offers from Weapon Studio: to buy (say /weapons), given at every spawn, or off; an empty price or side keeps the weapon's own.",
+      "none": "Add weapons made in Weapon Studio for this mode to offer. With none here, the mode offers every custom weapon at its own price.",
+      "how": "How the mode offers {{name}}",
+      "buy": "To buy",
+      "spawn": "Every spawn",
+      "off": "Off",
+      "ownPrice": "own price",
+      "price": "Price of {{name}}",
+      "side": "Who can have {{name}}",
+      "ownSide": "Own side",
+      "both": "Both",
+      "t": "Terrorists",
+      "ct": "Counter-Terrorists",
+      "add": "Add a weapon…",
+      "makeFirst": "Make weapons in Weapon Studio first."
+    },
+    "classes": {
+      "title": "Classes",
+      "none": "Add classes made in Class Studio for this mode to offer. With none here, the mode has no classes.",
+      "pick": "How players get one",
+      "when": "When",
+      "change": "A new pick applies",
+      "pickWord": {
+        "menu": "Pick from a menu",
+        "team": "By team",
+        "random": "At random",
+        "forced": "The mode sets it"
+      },
+      "pickNote": {
+        "menu": "Each player picks from a menu (say /class reopens it).",
+        "team": "Each player gets the first class listed for their team.",
+        "random": "Each player gets one of these at random.",
+        "forced": "Nobody picks: the mode's Set Class nodes hand them out."
+      },
+      "whenWord": {
+        "spawn": "Each spawn",
+        "round": "Once a round"
+      },
+      "changeWord": {
+        "next": "Next spawn",
+        "now": "At once"
+      },
+      "whoMay": "Who may pick {{name}}",
+      "whoGets": "Who gets {{name}}",
+      "missing": "(not in this game)",
+      "add": "Add a class…",
+      "makeFirst": "Make classes in Class Studio first."
+    },
+    "detailsWeapon": "Details · Weapon",
+    "thisWeapon": "This weapon's logic",
+    "weaponLogicTitle": "Weapon logic",
+    "weaponLogicNote": "The logic of {{weapon}} (Weapon Studio). It isn't a mode: compiled, it loads in every mode and reacts only to {{weapon}}'s events, so it starts from weapon events only (On Weapon Fire, On Weapon Hit, On Projectile Land...). It goes with the weapon when you share it or send it to a server."
   },
   "modelPointPicker": {
     "bone": "Bone",
@@ -937,7 +991,9 @@
     "runTheRealCompiler": "Run the real compiler on this mode, without installing it or starting the game ({{mod}}B or F7)",
     "graphHasChanges": "This graph has changes that aren't saved. Start a new one anyway?",
     "thisGraphHasChangesThatArent": "This graph has changes that aren't saved. Open the example anyway?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Weapon logic: Compile installs it; try the weapon in game",
+    "myWeaponLogic": "Weapon logic"
   },
   "tabBar": {
     "graphs": "Graphs",

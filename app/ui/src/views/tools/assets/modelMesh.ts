@@ -1,0 +1,140 @@
+// A GoldSrc model as three.js draws it: its geometry, textures and materials, and the bones that
+// move its vertices. Shared by the model viewer (ModelView) and the test range (range/).
+
+import * as THREE from "three";
+import { modelTextureUrl, type Animation, type ModelBundle } from "./assetsApi";
+
+let drawn: boolean | null = null;
+/** Whether this computer can draw 3D at all (asked once: trying makes a context). */
+export function canDraw() {
+  if (drawn != null) return drawn;
+  try {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    drawn = !!gl;
+  } catch {
+    drawn = false;
+  }
+  return drawn;
+}
+
+/** A color drawn as it is (these views write colors straight out, as the game does). */
+export const raw = (hex: number) => new THREE.Color().setHex(hex, THREE.LinearSRGBColorSpace);
+
+/** The checker the game shows for a texture it can't find. */
+function missingTexture() {
+  const n = 8, data = new Uint8Array(n * n * 4);
+  for (let i = 0; i < n * n; i++) {
+    const on = ((i % n) + Math.floor(i / n)) % 2 === 0;
+    data.set(on ? [255, 0, 255, 255] : [0, 0, 0, 255], i * 4);
+  }
+  const t = new THREE.DataTexture(data, n, n);
+  t.magFilter = THREE.NearestFilter;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.needsUpdate = true;
+  return t;
+}
+
+/** A model's geometry: copies of its vertices (animation moves them; the bundle stays as it came). */
+export function modelGeometry(bundle: ModelBundle) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(bundle.positions), 3));
+  g.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(bundle.normals), 3));
+  g.setAttribute("uv", new THREE.BufferAttribute(bundle.uv, 2));
+  g.setIndex(new THREE.BufferAttribute(bundle.indices, 1));
+  return g;
+}
+
+/** One texture per model texture; `done` is called as each one arrives (or fails). */
+export function modelTextures(item: { folder: string; path: string }, bundle: ModelBundle, done: () => void) {
+  const loader = new THREE.TextureLoader();
+  return bundle.textures.map((_, i) => {
+    const t = loader.load(modelTextureUrl(item, i), done, undefined, done);
+    t.flipY = false;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.anisotropy = 4;
+    return t;
+  });
+}
+
+/** A material per draw: its texture in this skin (sized to the texture skin 0 used, which the uvs
+ *  were divided by). */
+export function modelMaterials(bundle: ModelBundle, textures: THREE.Texture[], skin: number, wire: boolean) {
+  const missing = missingTexture();
+  const pick = (row: number, ref: number) => bundle.skins[row]?.[ref] ?? bundle.skins[0]?.[ref] ?? (bundle.skins.length ? -1 : ref);
+  return bundle.draws.map((d) => {
+    const ti = pick(skin, d.skinRef);
+    const t0 = bundle.textures[pick(0, d.skinRef)];
+    const info = bundle.textures[ti];
+    let map: THREE.Texture = textures[ti] ?? missing;
+    if (info && t0 && (info.width !== t0.width || info.height !== t0.height) && textures[ti]) {
+      map = textures[ti].clone();
+      map.repeat.set(t0.width / info.width, t0.height / info.height);
+      map.needsUpdate = true;
+    }
+    const opts = {
+      map,
+      wireframe: wire,
+      side: THREE.DoubleSide,
+      alphaTest: info?.masked ? 0.5 : 0,
+      transparent: !!info?.additive,
+      blending: info?.additive ? THREE.AdditiveBlending : THREE.NormalBlending,
+      depthWrite: !info?.additive,
+    };
+    return info?.fullbright ? new THREE.MeshBasicMaterial(opts) : new THREE.MeshLambertMaterial(opts);
+  });
+}
+
+/** Each bone's 3x4 matrix at frame `f`. `over` gives some bones their place from elsewhere (a
+ *  carried weapon's, from the player's bones of the same names, as the engine merges them). */
+export function boneMatrices(b: ModelBundle, a: Animation | null, f: number, over?: (bone: string) => Float32Array | null): Float32Array {
+  const nb = a ? Math.min(a.bones, b.bones.length) : 0;
+  const m = new Float32Array(b.bones.length * 12);
+  // identity for any bone the animation doesn't cover
+  for (let i = 0; i < b.bones.length; i++) m.set([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0], i * 12);
+  const local = new Float32Array(12);
+  for (let i = 0; i < nb; i++) {
+    const o = (f * a!.bones + i) * 7;
+    const [px, py, pz, x, y, z, w] = a!.data.subarray(o, o + 7);
+    local.set([1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y), px, 2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x), py, 2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y), pz]);
+    const parent = b.bones[i].parent;
+    if (parent >= 0 && parent < i) {
+      const P = parent * 12, O = i * 12;
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 4; c++) {
+          m[O + r * 4 + c] = m[P + r * 4] * local[c] + m[P + r * 4 + 1] * local[4 + c] + m[P + r * 4 + 2] * local[8 + c] + (c === 3 ? m[P + r * 4 + 3] : 0);
+        }
+      }
+    } else m.set(local, i * 12);
+    const given = over?.(b.bones[i].name);
+    if (given) m.set(given, i * 12);
+  }
+  return m;
+}
+
+/** Moves the vertices to the bones' matrices. */
+export function applyBones(g: THREE.BufferGeometry, b: ModelBundle, m: Float32Array) {
+  if (!b.bones.length) return;
+  const pos = g.attributes.position.array as Float32Array, nor = g.attributes.normal.array as Float32Array;
+  const L = b.local, N = b.localNormals;
+  for (let v = 0; v < b.bone.length; v++) {
+    const k = v * 3;
+    let o = Math.min(b.bone[v], b.bones.length - 1) * 12;
+    const x = L[k], y = L[k + 1], z = L[k + 2];
+    pos[k] = m[o] * x + m[o + 1] * y + m[o + 2] * z + m[o + 3];
+    pos[k + 1] = m[o + 4] * x + m[o + 5] * y + m[o + 6] * z + m[o + 7];
+    pos[k + 2] = m[o + 8] * x + m[o + 9] * y + m[o + 10] * z + m[o + 11];
+    o = Math.min(b.normalBone[v], b.bones.length - 1) * 12;
+    const nx = N[k], ny = N[k + 1], nz = N[k + 2];
+    nor[k] = m[o] * nx + m[o + 1] * ny + m[o + 2] * nz;
+    nor[k + 1] = m[o + 4] * nx + m[o + 5] * ny + m[o + 6] * nz;
+    nor[k + 2] = m[o + 8] * nx + m[o + 9] * ny + m[o + 10] * nz;
+  }
+  g.attributes.position.needsUpdate = true;
+  g.attributes.normal.needsUpdate = true;
+}
+
+/** Moves the vertices to frame `f` of an animation. */
+export function pose(g: THREE.BufferGeometry, b: ModelBundle, a: Animation, f: number) {
+  if (b.bones.length) applyBones(g, b, boneMatrices(b, a, f));
+}

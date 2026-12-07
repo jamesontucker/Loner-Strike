@@ -27,6 +27,8 @@ function where(it: Installed): string {
       return tx("sprayGame");
     case "texture":
       return tx("textureFilesGame");
+    case "class":
+      return tx("classInStudio");
     default:
       return "";
   }
@@ -39,7 +41,9 @@ export function InstalledActions({ d, it: given, onChanged }: { d?: Details; it?
   const lib = useQuery({ queryKey: ["tools", "community", "library"], queryFn: ({ signal }) => library(signal), staleTime: 30_000, retry: false, enabled: !given });
   const it = given ?? (d ? lib.data?.items.find((x) => x.key === keyOf(d.model, d.id)) : undefined);
   const [sure, setSure] = useState(false);
+  const [notes, setNotes] = useState(false);
   const { working, run } = useBusy();
+  // (every hook above this: the creation shows up here once it's installed while its page is open)
   if (!it) return null;
   const refresh = () => {
     qc.invalidateQueries({ queryKey: ["tools", "community"] });
@@ -54,7 +58,6 @@ export function InstalledActions({ d, it: given, onChanged }: { d?: Details; it?
       toast(r.kept?.length ? tx("comesLonerStrikeStays", { join: r.kept.join(", ") }) : tx("removed", { name: it.name }));
       refresh();
     });
-  const [notes, setNotes] = useState(false);
   const upd = () =>
     run(tx("updating"), async () => {
       const r = await update(it.key);
@@ -172,7 +175,7 @@ export default function InstalledList({ onOpen, onBrowse }: { onOpen: (model: Mo
   return (
     <div className="stack-tight">
       <div className="toolbar cm-toolbar">
-        <Segmented label={tx("kind")} values="all map mode prefab spray texture" labels={[tx("kindAll"), tx("kindMaps"), tx("kindModes"), tx("kindPrefabs"), tx("kindSprays"), tx("kindTextures")].join("|")} current={kind} onPick={setKind} />
+        <Segmented label={tx("kind")} values="all map mode prefab spray texture class" labels={[tx("kindAll"), tx("kindMaps"), tx("kindModes"), tx("kindPrefabs"), tx("kindSprays"), tx("kindTextures"), tx("kindClasses")].join("|")} current={kind} onPick={setKind} />
         <span className="muted small-note" aria-live="polite">
           {tx("installedCount", { count: q.data.items.length })}{updates ? tx("updatesAvailable", { count: updates }) : ""}
           {q.data.waiting ? tx("waitingNextMapChangeAlt", { waiting: q.data.waiting }) : ""}

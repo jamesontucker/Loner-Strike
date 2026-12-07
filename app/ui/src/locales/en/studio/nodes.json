@@ -19901,6 +19901,520 @@
           }
         }
       }
+    },
+    "wpn~on_fire": {
+      "title": "On Weapon Fire",
+      "help": "Runs when a custom weapon (Weapon Studio) fires a shot: the shooter, the weapon's name, and where the shot leaves and goes. Leave the weapon name empty for any.",
+      "example": "On Weapon Fire prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Shooter",
+          "help": "Shooter: a player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        },
+        "pos": {
+          "label": "Muzzle",
+          "help": "Muzzle: a position or direction (X, Y, Z)."
+        },
+        "dir": {
+          "label": "Aim",
+          "help": "Aim: a position or direction (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Weapon name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
+    },
+    "wpn~on_alt_fire": {
+      "title": "On Alt Fire",
+      "help": "Runs when a custom weapon's alt fire (the right button) is used: where the holder aims and who's there.",
+      "example": "On Alt Fire prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        },
+        "pos": {
+          "label": "Aim position",
+          "help": "Aim position: a position or direction (X, Y, Z)."
+        },
+        "target": {
+          "label": "Aimed at",
+          "help": "Aimed at: an entity (a thing in the map)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Weapon name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
+    },
+    "wpn~on_hit": {
+      "title": "On Weapon Hit",
+      "help": "Runs when a custom weapon's bullet, projectile or chain hits a player or anything that takes damage.",
+      "example": "On Weapon Hit prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Shooter",
+          "help": "Shooter: a player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        },
+        "victim": {
+          "label": "Hit",
+          "help": "Hit: an entity (a thing in the map)."
+        },
+        "pos": {
+          "label": "Hit position",
+          "help": "Hit position: a position or direction (X, Y, Z)."
+        },
+        "damage": {
+          "label": "Damage",
+          "help": "Damage: a number."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Weapon name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_land": {
+      "title": "On Projectile Land",
+      "help": "Runs when a custom weapon's projectile goes off (impact, fuse, remote): where, the surface's normal, and what it hit.",
+      "example": "On Projectile Land prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Owner",
+          "help": "Owner: a player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        },
+        "proj": {
+          "label": "Projectile",
+          "help": "Projectile: an entity (a thing in the map)."
+        },
+        "pos": {
+          "label": "Position",
+          "help": "The position."
+        },
+        "normal": {
+          "label": "Normal",
+          "help": "Normal: a position or direction (X, Y, Z)."
+        },
+        "hit": {
+          "label": "Hit",
+          "help": "Hit: an entity (a thing in the map)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Weapon name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_touch": {
+      "title": "On Projectile Touch",
+      "help": "Runs when a custom weapon's projectile touches a player (before it goes off, sticks or passes through).",
+      "example": "On Projectile Touch prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Owner",
+          "help": "Owner: a player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        },
+        "proj": {
+          "label": "Projectile",
+          "help": "Projectile: an entity (a thing in the map)."
+        },
+        "victim": {
+          "label": "Touched",
+          "help": "Touched: an entity (a thing in the map)."
+        },
+        "pos": {
+          "label": "Position",
+          "help": "The position."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Weapon name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_bounce": {
+      "title": "On Projectile Bounce",
+      "help": "Runs each time a custom weapon's projectile bounces (or a bullet ricochets).",
+      "example": "On Projectile Bounce prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Owner",
+          "help": "Owner: a player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        },
+        "proj": {
+          "label": "Projectile",
+          "help": "Projectile: an entity (a thing in the map)."
+        },
+        "pos": {
+          "label": "Position",
+          "help": "The position."
+        },
+        "normal": {
+          "label": "Normal",
+          "help": "Normal: a position or direction (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Weapon name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
+    },
+    "wpn~on_reload": {
+      "title": "On Weapon Reload",
+      "help": "Runs when a custom weapon starts reloading, or its reload key is pressed (with reload behaviors).",
+      "example": "On Weapon Reload prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Weapon name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
+    },
+    "wpn~on_equip": {
+      "title": "On Weapon Equip",
+      "help": "Runs when a player takes a custom weapon out.",
+      "example": "On Weapon Equip prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Weapon name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
+    },
+    "wpn~on_kill": {
+      "title": "On Weapon Kill",
+      "help": "Runs when a custom weapon kills: the killer, the victim and where they fell.",
+      "example": "On Weapon Kill prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Killer",
+          "help": "Killer: a player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        },
+        "victim": {
+          "label": "Victim",
+          "help": "Victim: a player."
+        },
+        "pos": {
+          "label": "Position",
+          "help": "The position."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Weapon name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
+    },
+    "wpn~on_item": {
+      "title": "On Item Used",
+      "help": "Runs when a Weapon Studio item is picked up (touch items) or used from the pocket (carried items).",
+      "example": "On Item Used prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player."
+        },
+        "weapon": {
+          "label": "Item",
+          "help": "Item: text."
+        },
+        "used": {
+          "label": "Used from the pocket",
+          "help": "Used from the pocket: yes or no."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Weapon name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
+    },
+    "cls~on_chosen": {
+      "title": "On Class Chosen",
+      "help": "Runs when a player gets a class (Class Studio): picked from the menu, handed out by the mode, or set by Set Class. It runs as the class is applied at spawn. Leave the class name empty for any.",
+      "example": "On Class Chosen prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player."
+        },
+        "class": {
+          "label": "Class",
+          "help": "Class: text."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Class name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
+    },
+    "cls~on_ability": {
+      "title": "On Ability Used",
+      "help": "Runs after a player uses one of their class's abilities (slot 1, 2 or 3), by its key, a bot, or Use Ability. Leave the class name empty for any.",
+      "example": "On Ability Used prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player."
+        },
+        "class": {
+          "label": "Class",
+          "help": "Class: text."
+        },
+        "slot": {
+          "label": "Slot",
+          "help": "Slot: a number."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Class name",
+          "help": "A name, as the map or the game knows it (letters, digits, _ . -)."
+        }
+      }
+    },
+    "cls~set": {
+      "title": "Set Class",
+      "help": "Makes a player that class now (Class Studio's name, like medic): its health, speed, model, weapons and abilities. An empty class takes their class away. Done is no when gm_classes isn't running or there's no such class.",
+      "example": "When a player spawns, Set Class runs and its result is printed.",
+      "in": {
+        "exec": {
+          "help": "Runs this node."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player. Needs a wire."
+        },
+        "class": {
+          "label": "Class",
+          "help": "Class: text. Leave it empty to use the setting."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "done": {
+          "label": "Done",
+          "help": "Done: yes or no."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Class",
+          "help": "Text: letters, digits, spaces and plain punctuation. A wire into the pin of the same name is used instead."
+        }
+      }
+    },
+    "cls~get": {
+      "title": "Get Class",
+      "help": "The class a player has now (its name, like medic), or empty text for none.",
+      "example": "When a player spawns, Get Class is read and printed to the server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "The player. Needs a wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Class",
+          "help": "Class: text."
+        }
+      }
+    },
+    "cls~is": {
+      "title": "Class Is",
+      "help": "Is the player's class this one? Several names with spaces between: any of them.",
+      "example": "When a player spawns, Class Is is read and printed to the server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "The player. Needs a wire."
+        },
+        "class": {
+          "label": "Class",
+          "help": "Class: text. Leave it empty to use the setting."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Is it",
+          "help": "Is it: yes or no."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Class",
+          "help": "Text: letters, digits, spaces and plain punctuation. A wire into the pin of the same name is used instead."
+        }
+      }
+    },
+    "cls~use_ability": {
+      "title": "Use Ability",
+      "help": "Uses one of the player's class abilities as if they pressed its key (its cooldown and uses count). Ran is no when it's cooling down, out of uses, or they have no such ability.",
+      "example": "When a player spawns, Use Ability runs and its result is printed.",
+      "in": {
+        "exec": {
+          "help": "Runs this node."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player. Needs a wire."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "ran": {
+          "label": "Ran",
+          "help": "Ran: yes or no."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Ability",
+          "help": "Pick one: Ability 1, Ability 2, Ability 3.",
+          "choices": {
+            "1": "Ability 1",
+            "2": "Ability 2",
+            "3": "Ability 3"
+          }
+        }
+      }
+    },
+    "cls~reset_cooldown": {
+      "title": "Reset Ability Cooldown",
+      "help": "Ends the cooldown of a player's class ability now (or all three): it's ready again.",
+      "example": "When a player spawns, Reset Ability Cooldown runs.",
+      "in": {
+        "exec": {
+          "help": "Runs this node."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player. Needs a wire."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Ability",
+          "help": "Pick one: All three, Ability 1, Ability 2, Ability 3.",
+          "choices": {
+            "0": "All three",
+            "1": "Ability 1",
+            "2": "Ability 2",
+            "3": "Ability 3"
+          }
+        }
+      }
     }
   }
 }

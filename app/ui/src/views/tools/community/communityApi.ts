@@ -5,7 +5,7 @@ import { fmtDate, fmtList, fmtNumber, hasText, tr, type Vars } from "../../../i1
 const tx = (k: string, v?: Vars) => tr(k, v, "community");
 import { get, post, tryGet } from "../common/api";
 
-export type Kind = "map" | "mode" | "prefab" | "spray" | "texture" | "creature" | "other";
+export type Kind = "map" | "mode" | "prefab" | "spray" | "texture" | "creature" | "weapon" | "class" | "other";
 export type Model = "Mod" | "Spray";
 
 export type Trust = {
@@ -29,16 +29,18 @@ const riskKey = (code: string) => code.replace(/_(\w)/g, (_, c: string) => c.toU
 /** A risk badge in the app's language ("Runs server commands"); the English when the code is new. */
 export const riskName = (code: string, en = code) => (hasText(`community:risk.${riskKey(code)}`) ? tr(`community:risk.${riskKey(code)}`) : en);
 /** The question before installing a mode that does these (the app's own words are English). */
-export function riskQuestion(codes: string[], differs: boolean): string {
+export function riskQuestion(codes: string[], differs: boolean, logic = false): string {
   const known = codes.filter((c) => hasText(`community:risk.inline.${riskKey(c)}`));
   const list = fmtList(known.map((c) => tr(`community:risk.inline.${riskKey(c)}`)));
+  // (custom weapons' logic graphs in a map, creature or weapon package: their own words)
+  if (logic) return tr(differs ? "community:risk.logicQuestionDiffers" : "community:risk.logicQuestion", { list });
   return tr(differs ? "community:risk.questionDiffers" : "community:risk.question", { list });
 }
 /** A trust case's label and note in the app's language (the backend's English for a case it doesn't know). */
 export const trustLabel = (t: Trust) => (t.id && hasText(`community:trust.${t.id}.label`) ? tr(`community:trust.${t.id}.label`) : t.label);
 export const trustNote = (t: Trust) => (t.id && hasText(`community:trust.${t.id}.note`) ? tr(`community:trust.${t.id}.note`) : t.note);
 /** The question a trust asks before installing, in the app's language. */
-export const trustConfirm = (t: Trust) => (t.confirm && t.riskCodes?.length ? riskQuestion(t.riskCodes, false) : t.confirm);
+export const trustConfirm = (t: Trust) => (t.confirm && t.riskCodes?.length ? riskQuestion(t.riskCodes, false, t.id === "contentRisky") : t.confirm);
 
 export type Badge = "featured" | "bots" | "nav" | "checked" | "data";
 
@@ -95,7 +97,17 @@ export type Item = {
   source?: boolean;
   /** the shared creatures it brings (creatures/creatures.ini in its package) */
   creatures?: { name: string; model: boolean; sounds: number }[];
+  /** Weapon Studio: the shared weapons it brings (weapons/weapons.ini in its package) */
+  weapons?: { name: string; model: boolean; sounds: number }[];
+  /** Weapon Studio: shared weapons it uses that come from Community on their own */
+  needsWeapons?: string[];
 };
+
+/** A shared custom weapon a creation uses: whether this game has it and the Community weapon that brings it. */
+export type WeaponNeed = { name: string; have: boolean; item: (NeedLink & { author?: string }) | null };
+/** Asked before installing: the custom weapons it uses that this game doesn't have (note: the weapon's own trust question). */
+/** A shared weapon (or Class Studio class: kind "class") a creation uses that this game lacks. */
+export type WeaponAsk = { name: string; kind?: "weapon" | "class"; item: (NeedLink & { author?: string }) | null; note?: string | null };
 
 export type GbFile = { id: number; file: string; size: number; added: number; md5: string; clean: boolean; supported: boolean };
 
@@ -109,6 +121,8 @@ export type Details = {
   otherGame?: string | null;
   /** a mode's "Plays on" and "Needs" (its requirements), each with whether you have it */
   needs?: Needs | null;
+  /** the shared custom weapons it uses (Weapon Studio), each with whether you have it */
+  needsWeapons?: WeaponNeed[] | null;
 };
 
 export type NeedLink = { model: Model; id: number; name: string };
@@ -139,6 +153,10 @@ export type Readiness = {
   assets: CreditAsset[]; credits: AssetCredit[];
   /** custom creatures it brings: "runner_x (with its model)" */
   creatures?: string[];
+  /** your custom weapons it brings (packed, named for your account) */
+  weapons?: string[];
+  /** shared custom weapons it uses (fetched from Community on install) */
+  needsWeapons?: string[];
   /** the publisher's GameBanana member id this computer knows (0: ask for the profile link) */
   member?: number;
   /** the warnings about the map's own files and textures (also in warnings) */
@@ -174,8 +192,10 @@ export const browse = (kind: string, q: string, sort: string, refresh = false, s
 
 export const details = (model: Model, id: number, signal?: AbortSignal) => get<Details>(`${base}/item/${model.toLowerCase()}/${id}`, signal);
 
-export const tryIt = (model: Model, id: number, confirmed: boolean, file?: number, risks?: string[]) =>
-  post<{ ok: boolean; job: string; section: string; map: string | null; kind?: "prefab" | "mode" | "creature"; types?: string[]; message?: string; prefabs?: string[]; wads?: string[]; mode?: string; name?: string; needsConfirm?: string; risks?: string[]; riskCodes?: string[]; differs?: boolean }>(`${base}/try`, { model, id, confirmed, ...(file ? { file } : {}), ...(risks ? { risks } : {}) });
+/** Try it / Get. `withWeapons`: the shared custom weapons it uses that aren't here: true gets them
+ *  from Community first, false installs without them, undefined asks (askWeapons). */
+export const tryIt = (model: Model, id: number, confirmed: boolean, file?: number, risks?: string[], withWeapons?: boolean) =>
+  post<{ ok: boolean; job: string; section: string; map: string | null; kind?: "prefab" | "mode" | "creature" | "weapon" | "class"; types?: string[]; message?: string; prefabs?: string[]; wads?: string[]; mode?: string; name?: string; needsConfirm?: string; risks?: string[]; riskCodes?: string[]; differs?: boolean; logic?: boolean; askWeapons?: WeaponAsk[]; question?: string; weaponsAdded?: string[]; missingWeapons?: string[]; weapons?: string[] }>(`${base}/try`, { model, id, confirmed, ...(file ? { file } : {}), ...(risks ? { risks } : {}), ...(withWeapons !== undefined ? { withWeapons } : {}) });
 
 export const readiness = (map: string, signal?: AbortSignal) =>
   get<{ ready: Readiness; suggestedModes: string[]; modeChoices?: { id: string; name: string; uid: string; studio: boolean }[]; tag: string; projects?: SourceProject[]; origin?: MapOrigin }>(`${base}/publish/${encodeURIComponent(map)}`, signal);
@@ -247,6 +267,10 @@ export type ModeReady = {
   requirementWarnings?: string[];
   /** custom creatures it brings: "runner_x (with its model)" */
   creatures?: string[];
+  /** your custom weapons it brings (packed, named for your account) */
+  weapons?: string[];
+  /** shared custom weapons it uses (fetched from Community on install) */
+  needsWeapons?: string[];
   /** the publisher's GameBanana member id this computer knows (0: ask for the profile link) */
   member?: number;
 };
@@ -270,7 +294,9 @@ export const setServerContent = (id: string, picks: { maps: string[]; modes: str
     modesNote?: string | null;
   }>(`${base}/server/${encodeURIComponent(id)}`, picks);
 
-export const KIND_LABEL = (): Record<Kind, string> => ({ map: tx("map"), mode: tx("gameModeAlt"), prefab: tx("prefab"), spray: tx("spray"), texture: tx("textures"), creature: tx("creature"), other: tx("other") });
+export const KIND_LABEL = (): Record<Kind, string> => ({ map: tx("map"), mode: tx("gameModeAlt"), prefab: tx("prefab"), spray: tx("spray"), texture: tx("textures"), creature: tx("creature"), weapon: tx("weapon"), class: tx("classKind"), other: tx("other") });
+/** Weapon Studio: an installed shared weapon as your own (credited); `to` "" picks a free name. */
+export const remixWeapon = (name: string, to = "") => post<{ ok?: boolean; name?: string; message?: string; error?: string }>("/api/tools/community/remix-weapon", { name, to });
 /** CP-kind: an installed shared creature as your own type (credited); `to` "" picks a free name. */
 export const remixCreature = (name: string, to = "") => post<{ ok?: boolean; name?: string; message?: string; error?: string }>("/api/tools/community/remix-creature", { name, to });
 

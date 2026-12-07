@@ -70,10 +70,23 @@ pub fn readiness(hl: &Path, game: &str, lib: &Path, name: &str) -> Result<Value,
     own_type(&ini, name)?;
     let n = name.trim().to_ascii_lowercase();
     let l = cp::listing(hl, game, std::slice::from_ref(&n));
-    let blockers: Vec<Value> = l["problem"].as_str().map(|p| json!(p)).into_iter().collect();
+    let mut blockers: Vec<Value> = l["problem"].as_str().map(|p| json!(p)).into_iter().collect();
+    // the custom weapons it drops: your own go with it, shared ones are named (fetched on install)
+    let text = cp::pack_types(hl, game, std::slice::from_ref(&n), "gb1").map(|p| p.text).unwrap_or_default();
+    let (mut weapons, mut needs_weapons) = (vec![], vec![]);
+    match super::weaponkind::bundle(&hl.join(game), &super::studio::graphs_dir(), &super::weaponkind::refs_in_text(&text), Some("gb1"), true) {
+        Ok(b) => {
+            for f in b.missing(&hl.join(game)) {
+                blockers.push(json!(format!("A custom weapon it drops names {f}, which the game doesn't have: put it back or pick another file in Weapon Studio.")));
+            }
+            weapons = b.summary();
+            needs_weapons = b.declared;
+        }
+        Err(e) => blockers.push(json!(e)),
+    }
     let credit = super::communitylib::credits(lib).get(&credit_key(&n)).cloned();
     // (the publisher's GameBanana member id when this computer knows it: their creatures' namespace)
-    Ok(json!({"name": n, "includes": l["includes"], "blockers": blockers, "remixOf": credit, "member": super::community::known_member()}))
+    Ok(json!({"name": n, "includes": l["includes"], "weapons": weapons, "needsWeapons": needs_weapons, "blockers": blockers, "remixOf": credit, "member": super::community::known_member()}))
 }
 
 #[derive(Deserialize, Default, Clone)]
@@ -98,10 +111,19 @@ pub fn build_package(hl: &Path, game: &str, lib: &Path, name: &str, req: &Creatu
     // named under your GameBanana member id ("gb<id>.<type>"): nobody else can publish under it
     let member = if req.publish.member > 0 { req.publish.member } else { super::community::known_member() };
     let ns = cp::namespace_of(member).ok_or_else(|| crate::i18n::Msg::new("tools.creaturekind.addYourGameBananaProfile", "Add your GameBanana profile link: your creatures are named for your GameBanana account.").en())?;
-    let pack = cp::pack_types(hl, game, std::slice::from_ref(&n), &ns)?;
-    if pack.is_empty() {
+    let first = cp::pack_types(hl, game, std::slice::from_ref(&n), &ns)?;
+    if first.is_empty() {
         return Err(format!("{n} couldn't be packed."));
     }
+    // the custom weapons its drops name: your own packed with it (with their logic), shared ones
+    // named; and the creature types those weapons spawn, packed with it too
+    let used = super::weaponkind::refs_in_text(&first.text);
+    let mut names = vec![n.clone()];
+    names.extend(super::weaponkind::creature_types_of(&hl.join(game), &used).into_iter().filter(|t| *t != n));
+    let mut pack = if names.len() > 1 { cp::pack_types(hl, game, &names, &ns)? } else { first };
+    let mut wb = super::weaponkind::bundle(&hl.join(game), &super::studio::graphs_dir(), &used, Some(ns.as_str()), true)?;
+    wb.rename_creatures(&pack.renames);
+    pack.text = wb.rewrite(&pack.text);
     let shared = pack.renames.get(&n).cloned().unwrap_or_else(|| pack.types.last().map(|t| t.name.clone()).unwrap_or_default());
     let (pic, ext) = if req.preview.data.is_empty() { return Err(crate::i18n::Msg::new("tools.creaturekind.addPreviewPictureD", "Add a preview picture (the 3D view).").en().into()) } else { decode_shot(&req.preview)? };
     let remix_of: Option<Credit> = super::communitylib::credits(lib).get(&credit_key(&n)).cloned();
@@ -111,6 +133,9 @@ pub fn build_package(hl: &Path, game: &str, lib: &Path, name: &str, req: &Creatu
         author: author.clone(),
         summary: one_line(&req.publish.summary, 400),
         creatures: pack.item_creatures(),
+        weapons: wb.item_weapons(),
+        needs_weapons: wb.declared.clone(),
+        logic_capabilities: wb.caps.clone(),
         remix_of: remix_of.clone(),
         added: now(),
         updated: now(),
@@ -127,6 +152,7 @@ pub fn build_package(hl: &Path, game: &str, lib: &Path, name: &str, req: &Creatu
     let manifest = json!({"schema": SCHEMA, "app": env!("CARGO_PKG_VERSION"), "item": item});
     let mut entries: Vec<(String, Vec<u8>)> = vec![("README.txt".into(), readme.into_bytes()), ("loner-strike.json".into(), serde_json::to_vec_pretty(&manifest).unwrap_or_default()), (format!("{PREVIEW}.{ext}"), pic.clone())];
     entries.extend(pack.entries(MAX_ZIP)?);
+    entries.extend(wb.entries(&hl.join(game), MAX_ZIP / 2)?);
     let contents: Vec<String> = entries.iter().map(|e| e.0.clone()).collect();
     if let Some(why) = package_refusal(&item, &contents) {
         return Err(why);
@@ -354,6 +380,8 @@ mod tests {
     fn kind_of_skins_and_models_is_a_creature() {
         use super::super::community::kind_of;
         assert_eq!(kind_of("Mod", "Skins", "Monsters"), Kind::Creature);
+        // (Class Studio: player skins are shared classes)
+        assert_eq!(kind_of("Mod", "Skins", "Players"), Kind::Class);
         assert_eq!(kind_of("Mod", "Models", ""), Kind::Creature);
         assert_eq!(kind_of("Mod", "Maps", "Deathrun"), Kind::Map);
         assert_eq!(kind_of("Mod", "Sounds", ""), Kind::Other);

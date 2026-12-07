@@ -79,6 +79,8 @@ const MAX_GRAPH_BYTES: u64 = 8 << 20;
 const INCLUDES: &[(&str, &str)] = &[
     ("loner.inc", include_str!("../../../../../plugins/scripting/include/loner.inc")),
     ("ls_components.inc", include_str!("../../../../../plugins/scripting/include/ls_components.inc")),
+    // the effects, one system with Weapon Studio
+    ("ls_fx.inc", include_str!("../../../../../plugins/scripting/include/ls_fx.inc")),
 ];
 
 fn write_includes(dir: &Path) -> std::io::Result<()> {
@@ -456,12 +458,131 @@ pub fn register_mode(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> 
         cfg_text.push_str(&format!("{} \"{v}\"{nl}", st.cvar));
     }
     write(gm.join(format!("{id}.cfg")), &cfg_text)?;
+    // the custom weapons it offers (Weapon Studio): none listed leaves the default offer
+    let wpath = gm.join(format!("{id}.weapons.ini"));
+    let offers: Vec<crate::tools::weapons::Offer> = g.weapons.iter().filter(|o| crate::tools::weapons::valid_name(&o.weapon) && crate::tools::weapons::GIVES.contains(&o.give.as_str())).cloned().collect();
+    if offers.is_empty() {
+        let _ = std::fs::remove_file(&wpath);
+    } else {
+        write(wpath, &crate::tools::weapons::write_offers(id, &offers))?;
+    }
+    // the classes it offers (Class Studio): none listed, no file (a mode offers no classes then)
+    let cpath = gm.join(format!("{id}.classes.ini"));
+    if g.classes.is_empty() || crate::tools::classes::mode_problem(&g.classes).is_some() {
+        if cpath.is_file() {
+            crate::safety::before("Game Mode Studio", "install a mode", &cpath);
+        }
+        let _ = std::fs::remove_file(&cpath);
+    } else {
+        write(cpath, &crate::tools::classes::write_mode(id, &g.classes))?;
+    }
     write(ini_path, &text)?;
     // the mode's map kit, for the map editor (a kit that can't be kept doesn't stop the install;
     // tests don't write into the app's folder)
     #[cfg(not(test))]
     if let Err(e) = kit::install_kit(&kit::kit_of(g)) {
         eprintln!("Game Mode Studio: {e}");
+    }
+    Ok(())
+}
+
+/// A mode goes in the Game Mode Menu; a weapon's logic graph (Graph.mode.weapon) in the list of
+/// plugins that always load with the weapons (it only reacts to its own weapon's events, so it
+/// does nothing where that weapon isn't in play).
+fn register_any(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> {
+    if g.mode.weapon.is_empty() {
+        register_mode(cfg, g, plugin)
+    } else {
+        register_weapon_logic(cfg, &g.mode.weapon, &g.mode.uid, &g.mode.id, plugin)
+    }
+}
+
+/// The always-loaded list of weapon logic plugins (AMX Mod X reads every configs/plugins-*.ini).
+/// A line: `<plugin>.amxx ; weapon <name> uid <uid>`.
+pub const WEAPON_LOGIC_INI: &str = "plugins-lsw-logic.ini";
+
+/// (weapon, uid) of a listed weapon logic plugin.
+pub fn weapon_logic_line(game_dir: &Path, plugin: &str) -> Option<(String, String)> {
+    let text = crate::sys::read_latin1(&game_dir.join("addons/amxmodx/configs").join(WEAPON_LOGIC_INI)).ok()?;
+    parse_logic_lines(&text).into_iter().find(|(p, _, _)| p == plugin).map(|(_, w, u)| (w, u))
+}
+
+/// (plugin, weapon, uid) of each line.
+pub fn parse_logic_lines(text: &str) -> Vec<(String, String, String)> {
+    text.lines()
+        .filter_map(|l| {
+            let (head, note) = l.split_once(';').unwrap_or((l, ""));
+            let plugin = head.trim().strip_suffix(".amxx")?.to_string();
+            let words: Vec<&str> = note.split_whitespace().collect();
+            let after = |k: &str| words.iter().position(|w| *w == k).and_then(|i| words.get(i + 1)).map(|x| x.to_string()).unwrap_or_default();
+            Some((plugin, after("weapon"), after("uid")))
+        })
+        .collect()
+}
+
+/// Lists a weapon's logic plugin. Refused when the name is a mode's, or another weapon's logic
+/// (another weapon or another graph's uid) has it.
+pub fn register_weapon_logic(cfg: &Path, weapon: &str, uid: &str, id: &str, plugin: &str) -> Result<(), String> {
+    if let Some(game) = cfg.ancestors().nth(3) {
+        guard_real_game(game)?;
+    }
+    if !crate::tools::weapons::valid_name(weapon) {
+        return Err(crate::i18n::Msg::new("tools.studio.weaponLogicName", "A weapon's logic needs the weapon's name (small letters, digits and _).").en());
+    }
+    let modes = crate::extras::parse_modes(&crate::sys::read_latin1(&cfg.join("gamemodes/modes.ini")).unwrap_or_default());
+    if modes.iter().any(|(m, _)| m == id) {
+        return Err(crate::i18n::Msg::new("tools.studio.weaponLogicClash", "A game mode already uses the id \u{201c}{{id}}\u{201d}: give this weapon's logic another.").arg("id", &id).en());
+    }
+    let p = cfg.join(WEAPON_LOGIC_INI);
+    let old = crate::sys::read_latin1(&p).unwrap_or_default();
+    if let Some((_, w, u)) = parse_logic_lines(&old).into_iter().find(|(pl, _, _)| pl == plugin) {
+        if w != weapon || (!u.is_empty() && !uid.is_empty() && u != uid) {
+            return Err(crate::i18n::Msg::new("tools.studio.weaponLogicTaken", "Another weapon's logic already uses the id \u{201c}{{id}}\u{201d}.").arg("id", &id).en());
+        }
+    }
+    let line = format!("{plugin}.amxx ; weapon {weapon} uid {}", if uid.is_empty() { "-" } else { uid });
+    let mut lines: Vec<String> = old.lines().map(|l| l.trim_end_matches('\r').to_string()).filter(|l| l.split_whitespace().next() != Some(&format!("{plugin}.amxx"))).collect();
+    if lines.is_empty() {
+        lines.push("; Weapon Studio: each custom weapon's logic graph (Game Mode Studio). Loaded in every mode; each reacts to its own weapon only. Made by the app.".into());
+    }
+    lines.push(line);
+    crate::safety::before("Game Mode Studio", "install a weapon's logic", &p);
+    crate::sys::write_atomic(&p, (lines.join("\n") + "\n").as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntInstallMode", "Couldn't install the mode ({{reason}}).").arg("reason", &e).en())
+}
+
+/// Takes a weapon logic plugin off the list and out of plugins/, only when its line matches
+/// (the weapon's name, and the graph's uid when one is given). Ok(false): no such line.
+pub fn uninstall_weapon_logic(game_dir: &Path, plugin: &str, weapon: Option<&str>, uid: Option<&str>) -> Result<bool, String> {
+    guard_real_game(game_dir)?;
+    let am = game_dir.join("addons/amxmodx");
+    let p = am.join("configs").join(WEAPON_LOGIC_INI);
+    let old = crate::sys::read_latin1(&p).unwrap_or_default();
+    let ours = |pl: &str, w: &str, u: &str| pl == plugin && weapon.map(|x| x == w).unwrap_or(true) && uid.map(|x| x == u || u == "-" || u.is_empty()).unwrap_or(true);
+    if !parse_logic_lines(&old).iter().any(|(pl, w, u)| ours(pl, w, u)) {
+        return Ok(false);
+    }
+    let kept: Vec<&str> = old
+        .lines()
+        .map(|l| l.trim_end_matches('\r'))
+        .filter(|l| !parse_logic_lines(l).first().is_some_and(|(pl, w, u)| ours(pl, w, u)))
+        .collect();
+    crate::safety::before("Game Mode Studio", "remove a weapon's logic", &p);
+    crate::sys::write_atomic(&p, (kept.join("\n") + "\n").as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntRemoveMode", "Couldn't remove the mode ({{reason}}).").arg("reason", &e).en())?;
+    let dest = am.join("plugins").join(format!("{plugin}.amxx"));
+    if dest.is_file() {
+        crate::safety::before("Game Mode Studio", "remove a weapon's logic", &dest);
+        let _ = std::fs::remove_file(dest);
+    }
+    Ok(true)
+}
+
+/// Every logic plugin of these weapons off the list (a weapon uninstalled takes its logic along).
+pub fn uninstall_logic_of(game_dir: &Path, weapons: &[String]) -> Result<(), String> {
+    let text = crate::sys::read_latin1(&game_dir.join("addons/amxmodx/configs").join(WEAPON_LOGIC_INI)).unwrap_or_default();
+    for (pl, w, _) in parse_logic_lines(&text) {
+        if weapons.contains(&w) {
+            uninstall_weapon_logic(game_dir, &pl, Some(&w), None)?;
+        }
     }
     Ok(())
 }
@@ -490,13 +611,19 @@ pub fn install_id(game_dir: &Path, g: &Graph) -> String {
     }
     // free, or our own install from before uids
     let mine = |m: &str| installed(game_dir, m) && installed_uid(&gm, m).is_none();
-    if !modes.contains(id) || mine(id) {
+    // (a weapon's logic keeps its id: register_weapon_logic refuses a clash)
+    if !g.mode.weapon.is_empty() {
+        return id.clone();
+    }
+    // (an id a weapon's logic has is taken too)
+    let logic = |m: &str| weapon_logic_line(game_dir, &gen::plugin_name(m)).is_some();
+    if (!modes.contains(id) && !logic(id)) || mine(id) {
         return id.clone();
     }
     for n in 2..1000 {
         let suffix = format!("_{n}");
         let cand = format!("{}{suffix}", &id[..id.len().min(24 - suffix.len())]);
-        if !modes.contains(&cand) {
+        if !modes.contains(&cand) && !logic(&cand) {
             return cand;
         }
     }
@@ -543,6 +670,15 @@ pub fn installed(game_dir: &Path, id: &str) -> bool {
 /// Removes a Studio mode from the game (never one it didn't make).
 pub fn uninstall(game_dir: &Path, id: &str) -> Result<(), String> {
     guard_real_game(game_dir)?;
+    // (a weapon's logic graph: off the always-loaded list, only when it's this graph's: the same
+    // uid as your graph of that id)
+    if let Some((w, _)) = weapon_logic_line(game_dir, &gen::plugin_name(id)) {
+        let uid = read_graph(&graphs_dir(), id).ok().map(|g| g.mode.uid).filter(|u| !u.is_empty());
+        if uninstall_weapon_logic(game_dir, &gen::plugin_name(id), Some(&w), Some(uid.as_deref().unwrap_or("?")))? {
+            return Ok(());
+        }
+        return Err(crate::i18n::Msg::new("tools.studio.weaponLogicNotYours", "That weapon logic came with a shared weapon: remove the weapon in Community instead.").en().into());
+    }
     if !installed(game_dir, id) {
         return Err(crate::i18n::Msg::new("tools.studio.modeIsntInstalledWasnt", "That mode isn't installed (or wasn't made in the Studio).").en().into());
     }
@@ -555,7 +691,7 @@ pub fn uninstall(game_dir: &Path, id: &str) -> Result<(), String> {
     crate::sys::write_atomic(&gm.join("modes.ini"), (kept.join(nl) + nl).as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntRemoveMode", "Couldn't remove the mode ({{reason}}).").arg("reason", &e).en())?;
     let plugin = gen::plugin_name(id);
     // (with its Mode settings: what they are and this server's values for them)
-    for p in [gm.join(format!("{id}.plugins.ini")), gm.join(format!("{id}.cfg")), am.join("plugins").join(format!("{plugin}.amxx")), game_dir.join(settings::manifest_rel(id)), game_dir.join(settings::values_rel(id))] {
+    for p in [gm.join(format!("{id}.plugins.ini")), gm.join(format!("{id}.cfg")), gm.join(format!("{id}.weapons.ini")), gm.join(format!("{id}.classes.ini")), am.join("plugins").join(format!("{plugin}.amxx")), game_dir.join(settings::manifest_rel(id)), game_dir.join(settings::values_rel(id))] {
         if p.is_file() {
             crate::safety::before("Game Mode Studio", "remove a mode", &p);
         }
@@ -618,7 +754,7 @@ pub fn compile(st: &Shared, mut g: Graph, debug: bool) -> Result<Value, String> 
     let stamp_path = work.join(format!("{plugin}.hash"));
     let stamp = source_hash(&out.source);
     if dest.is_file() && built.is_file() && std::fs::read_to_string(&stamp_path).is_ok_and(|s| s.trim() == stamp) {
-        register_mode(&am.join("configs"), &g, &plugin)?;
+        register_any(&am.join("configs"), &g, &plugin)?;
         return Ok(reload(json!({"ok": true, "problems": problems, "output": "Unchanged since the last compile: the installed plugin is used as it is.", "plugin": plugin, "installedAs": installed_as, "debug": debug, "cached": true, "secs": 0.0})));
     }
     let _ = std::fs::remove_file(&stamp_path);
@@ -635,7 +771,7 @@ pub fn compile(st: &Shared, mut g: Graph, debug: bool) -> Result<Value, String> 
     crate::safety::before("Game Mode Studio", "install a mode", &dest);
     std::fs::copy(&built, &dest).map_err(|e| crate::i18n::Msg::new("tools.studio.couldntInstallPlugin", "Couldn't install the plugin ({{reason}}).").arg("reason", &e).en())?;
     let _ = std::fs::write(&stamp_path, &stamp);
-    register_mode(&am.join("configs"), &g, &plugin)?;
+    register_any(&am.join("configs"), &g, &plugin)?;
     Ok(reload(json!({"ok": true, "problems": problems, "output": output, "plugin": plugin, "installedAs": installed_as, "debug": debug, "secs": (started.elapsed().as_secs_f64() * 10.0).round() / 10.0})))
 }
 

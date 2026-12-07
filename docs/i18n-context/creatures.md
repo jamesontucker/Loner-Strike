@@ -1,6 +1,6 @@
 # creatures: Creature Studio
 
-Tools, Create, Creature Studio: makes the creatures game modes throw at players (zombies,
+Tools, Studios, Creature Studio: makes the creatures game modes throw at players (zombies,
 aliens, turrets, bosses, wildlife): their model, health, speed, attack, senses, aggression,
 sounds, tiers and enrage; and the waves (which types come in which wave). Saves to the game
 and can send types to servers or share them in Community. Used by mode makers and hosts.

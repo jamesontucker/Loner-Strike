@@ -1,0 +1,1745 @@
+//! A shared custom weapon (Community's "weapon" kind): one of your Weapon Studio weapons packed
+//! with its own models, sounds and sprites under your name (`gb<member id>_<name>`), a preview
+//! picture, and the usual manifest and readme. Get installs it as a managed block in
+//! weapons.ini (the creatures' block format, tools/creaturepack.rs); uninstalling takes the block
+//! and the files only it wrote. Remix copies an installed one into your own part of weapons.ini,
+//! crediting the original.
+//!
+//! Package:
+//!   weapons/weapons.ini, models/lsw/gb<id>/….mdl, sound/lsw/gb<id>/….wav,
+//!   sprites/lsw/gb<id>/….spr, sprites/weapon_lsw_<name>.txt, weapons/preview.png|jpg,
+//!   loner-strike.json, README.txt
+//! Every path read from a package, written or removed goes through weapons::safe_rel and stays
+//! inside its folder (weapons::inside).
+
+use super::community::{decode_shot, md5_hex, package_refusal, Item, Kind, Package, PublishReq, Shot, SCHEMA, TAG_TITLE, TAG_VALUE};
+use super::communitylib::{Credit, Installed};
+use super::creaturepack as cp;
+use super::weapons::{self, Weapon, FILE_REL};
+use super::{blocking, json_answer, Fail};
+use crate::server::Shared;
+use axum::extract::{Path as UrlPath, State};
+use axum::http::{HeaderMap, StatusCode};
+use axum::response::{IntoResponse, Response};
+use axum::routing::{get, post};
+use axum::{Json, Router};
+use serde::{Deserialize, Serialize};
+use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
+use std::collections::{BTreeMap, BTreeSet};
+use std::io::Write;
+use std::path::{Path, PathBuf};
+
+pub const MAX_ZIP: u64 = 64 << 20;
+const PREVIEW: &str = "weapons/preview";
+const PACK_INI: &str = "weapons/weapons.ini";
+
+/// A shared weapon as the community list shows it (`weapons` on an entry).
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
+#[serde(default)]
+pub struct ItemWeapon {
+    pub name: String,
+    /// it brings its own view model
+    pub model: bool,
+    /// how many of its own sounds it brings
+    pub sounds: u32,
+}
+
+fn now() -> u64 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
+}
+
+fn one_line(s: &str, max: usize) -> String {
+    s.split_whitespace().collect::<Vec<_>>().join(" ").chars().take(max).collect()
+}
+
+fn credit_key(name: &str) -> String {
+    format!("weapon:{name}")
+}
+
+fn read_ini(dir: &Path) -> String {
+    crate::sys::read_latin1(&dir.join(FILE_REL)).unwrap_or_default()
+}
+
+/// A shared weapon's name: `gb<id>_<name>`, 24 at most (the HUD's weapon_lsw_ name).
+pub fn shared_name(ns: &str, name: &str) -> String {
+    let mut n = format!("{ns}_{name}");
+    n.truncate(weapons::MAX_NAME);
+    n.trim_end_matches('_').to_string()
+}
+
+/// Is `name` one of someone's shared weapons (`gb<digits>_…`)?
+pub fn is_shared_name(name: &str) -> bool {
+    name.strip_prefix("gb").and_then(|r| r.split_once('_')).is_some_and(|(d, rest)| !d.is_empty() && d.bytes().all(|c| c.is_ascii_digit()) && !d.starts_with('0') && !rest.is_empty())
+}
+
+/// Your weapon `name` (in your own part of weapons.ini, not one from Community).
+fn own_weapon(ini: &str, name: &str) -> Result<Weapon, String> {
+    let n = name.trim().to_ascii_lowercase();
+    if is_shared_name(&n) {
+        return Err(format!("{n} came from Community. Remix it to make your own copy, then share that."));
+    }
+    let (user, _) = cp::split_blocks(ini);
+    weapons::parse(&user).into_iter().find(|w| w.name == n).ok_or_else(|| format!("There's no weapon called {n} in your weapons. Save it in Weapon Studio first."))
+}
+
+/// A file the weapon names that isn't the game's own (doctor's stock lists): it goes with it.
+fn custom(rel: &str) -> bool {
+    !rel.is_empty() && weapons::safe_rel(rel) && !crate::fastdl::valves(rel)
+}
+
+/// Where a custom file goes in the package (and in the game it's installed in).
+fn relocated(rel: &str, ns: &str) -> String {
+    let mut parts = rel.splitn(2, '/');
+    let top = parts.next().unwrap_or("");
+    let file = rel.rsplit('/').next().unwrap_or(rel);
+    format!("{top}/lsw/{ns}/{file}")
+}
+
+/// The weapon renamed and its custom files moved under the namespace, with the files to pack
+/// (path in the game → path in the package).
+pub fn pack(w: &Weapon, ns: &str) -> (Weapon, Vec<(String, String)>) {
+    let mut out = w.clone();
+    out.name = shared_name(ns, &w.name);
+    let mut files: Vec<(String, String)> = Vec::new();
+    let mut take = |rel: &str| -> String {
+        if !custom(rel) {
+            return rel.to_string();
+        }
+        let to = relocated(rel, ns);
+        if !files.iter().any(|(_, t)| *t == to) {
+            files.push((rel.to_string(), to.clone()));
+        }
+        to
+    };
+    out.model_v = take(&w.model_v);
+    out.model_p = take(&w.model_p);
+    out.model_w = take(&w.model_w);
+    out.proj_model = take(&w.proj_model);
+    out.hud = take(&w.hud);
+    let snd = |list: &str, take: &mut dyn FnMut(&str) -> String| -> String {
+        list.split_whitespace().map(|s| take(&format!("sound/{s}")).trim_start_matches("sound/").to_string()).collect::<Vec<_>>().join(" ")
+    };
+    out.snd_fire = snd(&w.snd_fire, &mut take);
+    out.snd_reload = snd(&w.snd_reload, &mut take);
+    // the creative layer: effect sprites, the item's model and sound; other weapons it names
+    // (split children, mode switches) carry the same namespace (they're packed with it)
+    // (a weapon someone shared, installed here, keeps its name: it's declared, not packed)
+    out.more = super::weaponlayer::rewrite(&w.more, &mut |rel: &str| if weapons::safe_rel(rel) { take(rel) } else { rel.to_string() }, &|n: &str| if is_shared_name(n) { n.to_string() } else { shared_name(ns, n) });
+    (out, files)
+}
+
+/// A weapon and every weapon it needs (split children, mode switches, spawned projectiles),
+/// each once, the weapon first. A shared weapon installed here that one needs isn't in the list
+/// (it's declared: `with_needs_declared`). Err when one it needs isn't in this game at all.
+pub fn with_needs(ini: &str, name: &str) -> Result<Vec<Weapon>, String> {
+    with_needs_declared(ini, name).map(|(own, _)| own)
+}
+
+/// `with_needs`, and the shared weapons installed here it needs (they travel by name).
+pub fn with_needs_declared(ini: &str, name: &str) -> Result<(Vec<Weapon>, Vec<String>), String> {
+    let first = own_weapon(ini, name)?;
+    let (own, declared) = closure(ini, std::slice::from_ref(&first.name), 9)?;
+    if own.len() > 9 {
+        return Err("That weapon needs more than 8 others: share fewer at once.".into());
+    }
+    Ok((own, declared))
+}
+
+/// The weapons `roots` name and every weapon they need: your own (to pack, in order) and the
+/// shared ones installed here (declared). Err for a name this game doesn't have, or past `cap`.
+fn closure(ini: &str, roots: &[String], cap: usize) -> Result<(Vec<Weapon>, Vec<String>), String> {
+    let (user, blocks) = cp::split_blocks(ini);
+    let own = weapons::parse(&user);
+    let installed: Vec<String> = blocks.iter().flat_map(|b| weapons::parse(&b.body).into_iter().map(|w| w.name)).collect();
+    let mut out: Vec<Weapon> = Vec::new();
+    let mut declared: Vec<String> = Vec::new();
+    let mut queue: Vec<String> = roots.iter().map(|n| n.trim().to_ascii_lowercase()).collect();
+    let mut i = 0;
+    while i < queue.len() {
+        let n = queue[i].clone();
+        i += 1;
+        if out.iter().any(|w| w.name == n) || declared.contains(&n) {
+            continue;
+        }
+        if let Some(w) = own.iter().find(|w| w.name == n) {
+            queue.extend(super::weaponlayer::needs(&w.more));
+            out.push(w.clone());
+            if out.len() > cap {
+                return Err(format!("It uses more than {cap} of your own weapons: share fewer at once."));
+            }
+        } else if installed.contains(&n) {
+            declared.push(n);
+        } else {
+            let by = out.iter().find(|w| super::weaponlayer::needs(&w.more).contains(&n)).map(|w| w.name.clone());
+            return Err(match by {
+                Some(b) => format!("{b} needs {n}, which isn't in your weapons: save it in Weapon Studio first."),
+                None => format!("It uses the custom weapon {n}, which isn't in this game's weapons: make it in Weapon Studio (or get it from Community), or take it out."),
+            });
+        }
+    }
+    declared.sort();
+    Ok((out, declared))
+}
+
+pub fn readiness(dir: &Path, lib: &Path, name: &str) -> Result<Value, String> {
+    let (list, declared) = with_needs_declared(&read_ini(dir), name)?;
+    let w = list[0].clone();
+    let mut files: Vec<(String, String)> = Vec::new();
+    for x in &list {
+        for f in pack(x, "gb0").1 {
+            if !files.contains(&f) {
+                files.push(f);
+            }
+        }
+    }
+    let missing: Vec<String> = files.iter().filter(|(from, _)| weapons::inside(dir, from).map(|p| !p.is_file()).unwrap_or(true)).map(|(f, _)| f.clone()).collect();
+    let blockers: Vec<Value> = missing.iter().map(|f| json!(format!("The game doesn't have {f}: put it back or pick another file."))).collect();
+    let credit = super::communitylib::credits(lib).get(&credit_key(&w.name)).cloned();
+    let includes: Vec<String> = files.iter().map(|(f, _)| f.clone()).collect();
+    let needs: Vec<String> = list.iter().skip(1).map(|x| x.name.clone()).collect();
+    let mut blockers = blockers;
+    let mut logic: Vec<String> = Vec::new();
+    for x in &list {
+        match logic_graph(&super::studio::graphs_dir(), &x.name) {
+            Ok(Some(_)) => logic.push(x.name.clone()),
+            Ok(None) => {}
+            Err(e) => blockers.push(json!(e)),
+        }
+    }
+    // the creature types its behaviors spawn: packed with it (one that can't be shared stops it)
+    let ctypes: Vec<String> = list.iter().flat_map(|x| super::weaponlayer::creature_types(&x.more)).collect::<BTreeSet<_>>().into_iter().collect();
+    let game = dir.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+    let l = cp::listing(dir.parent().unwrap_or(dir), &game, &ctypes);
+    if let Some(p) = l["problem"].as_str() {
+        blockers.push(json!(p));
+    }
+    // (shared weapons it needs that are installed here: named in its listing, fetched on install)
+    Ok(json!({"name": w.name, "display": w.display, "includes": includes, "needs": needs, "declared": declared, "logic": logic, "creatures": l["includes"], "blockers": blockers, "remixOf": credit, "member": super::community::known_member()}))
+}
+
+#[derive(Deserialize, Default, Clone)]
+#[serde(default)]
+pub struct WeaponPublishReq {
+    #[serde(flatten)]
+    pub publish: PublishReq,
+    /// the preview picture (PNG or JPEG, base64): the studio's 3D view
+    pub preview: Shot,
+}
+
+pub fn build_package(dir: &Path, game: &str, lib: &Path, name: &str, req: &WeaponPublishReq, out_dir: &Path) -> Result<Package, String> {
+    let (list, declared) = with_needs_declared(&read_ini(dir), name)?;
+    let w = list[0].clone();
+    let title = one_line(&req.publish.title, 80);
+    let author = one_line(&req.publish.author, 40);
+    if title.is_empty() || author.is_empty() {
+        return Err("Give it a name and say who made it (your GameBanana name).".into());
+    }
+    let member = if req.publish.member > 0 { req.publish.member } else { super::community::known_member() };
+    let ns = cp::namespace_of(member).ok_or("Add your GameBanana profile link: shared weapons are named for your GameBanana account.")?;
+    // the weapon and what it needs (split children, mode switches), all under the namespace
+    let mut shared_list: Vec<Weapon> = Vec::new();
+    let mut files: Vec<(String, String)> = Vec::new();
+    for x in &list {
+        let (sx, fx) = pack(x, &ns);
+        shared_list.push(sx);
+        for f in fx {
+            if !files.contains(&f) {
+                files.push(f);
+            }
+        }
+    }
+    // the creature types its behaviors spawn (Creature Studio) travel in its creature pack, named
+    // for you as a creature shared on its own is (an installed one of someone else's as it came)
+    let ctypes: Vec<String> = list.iter().flat_map(|x| super::weaponlayer::creature_types(&x.more)).collect::<BTreeSet<_>>().into_iter().collect();
+    let hl = dir.parent().unwrap_or(dir).to_path_buf();
+    let cpack = cp::pack_types(&hl, game, &ctypes, &ns)?;
+    for sx in shared_list.iter_mut() {
+        sx.more = super::weaponlayer::rename_creatures(&sx.more, &cpack.renames);
+    }
+    let shared = shared_list[0].clone();
+    // each weapon's logic graph (Game Mode Studio) travels with it, renamed for the namespace,
+    // with the files it names; the app that installs it builds it (nothing compiled is shared)
+    let mut logic: Vec<(String, Vec<u8>)> = Vec::new();
+    let mut caps: Vec<String> = Vec::new();
+    for (x, sx) in list.iter().zip(shared_list.iter()) {
+        if let Some(g) = logic_graph(&super::studio::graphs_dir(), &x.name)? {
+            let (lg, lf) = pack_logic(&g, &sx.name, &ns);
+            for c in super::studio::graph::capabilities(&lg) {
+                if !caps.iter().any(|x| x == c) {
+                    caps.push(c.to_string());
+                }
+            }
+            for f in lf {
+                if !files.contains(&f) {
+                    files.push(f);
+                }
+            }
+            logic.push((format!("logic/{}.graph.json", lg.mode.id), serde_json::to_vec_pretty(&lg).map_err(|e| e.to_string())?));
+        }
+    }
+    let (pic, ext) = if req.preview.data.is_empty() { return Err("Add a preview picture (the 3D view).".into()) } else { decode_shot(&req.preview)? };
+    let remix_of: Option<Credit> = super::communitylib::credits(lib).get(&credit_key(&w.name)).cloned();
+    let item = Item {
+        kind: Kind::Weapon,
+        name: title.clone(),
+        author: author.clone(),
+        summary: one_line(&req.publish.summary, 400),
+        weapons: list
+            .iter()
+            .zip(shared_list.iter())
+            .map(|(x, sx)| ItemWeapon { name: sx.name.clone(), model: custom(&x.model_v), sounds: x.snd_fire.split_whitespace().chain(x.snd_reload.split_whitespace()).filter(|s| custom(&format!("sound/{s}"))).count() as u32 })
+            .collect(),
+        needs_weapons: declared,
+        logic_capabilities: caps,
+        creatures: cpack.item_creatures(),
+        remix_of: remix_of.clone(),
+        added: now(),
+        updated: now(),
+        ..Default::default()
+    };
+    let mut readme = format!(
+        "{title}\r\nby {author}\r\n\r\n{}\r\n\r\nA custom weapon for Counter-Strike 1.6 and Condition Zero with Loner-Strike (lonerstrike.com): no client mod, players download the files.\r\nIn the app: Tools > Community, Get. Its name is {}: modes offer it by that name.\r\n",
+        item.summary, shared.name
+    );
+    if let Some(r) = &remix_of {
+        readme.push_str(&format!("\r\nA remix of {} by {} (https://gamebanana.com/mods/{}).\r\n", r.name, r.author, r.gb));
+    }
+    if !item.needs_weapons.is_empty() {
+        readme.push_str(&format!("\r\nNeeds:\r\n- Custom weapons (Weapon Studio, from Community): {}\r\n", item.needs_weapons.join(", ")));
+    }
+    readme.push_str("\r\nBy hand: add weapons/weapons.ini to cstrike/addons/amxmodx/configs/gamemodes/weapons.ini and copy models/, sound/ and sprites/ into cstrike.\r\n");
+    let manifest = json!({"schema": SCHEMA, "app": env!("CARGO_PKG_VERSION"), "item": item});
+    let section = weapons::write("", &shared_list);
+    let mut entries: Vec<(String, Vec<u8>)> = vec![
+        ("README.txt".into(), readme.into_bytes()),
+        ("loner-strike.json".into(), serde_json::to_vec_pretty(&manifest).unwrap_or_default()),
+        (format!("{PREVIEW}.{ext}"), pic.clone()),
+        (PACK_INI.into(), section.into_bytes()),
+    ];
+    let mut size: u64 = 0;
+    for (from, to) in &files {
+        let p = weapons::inside(dir, from).filter(|p| p.is_file()).ok_or_else(|| format!("The game doesn't have {from}."))?;
+        let body = std::fs::read(&p).map_err(|e| format!("Couldn't read {from} ({e})."))?;
+        size += body.len() as u64;
+        if size > MAX_ZIP {
+            return Err("The weapon's files are too big to share (64 MB at most).".into());
+        }
+        entries.push((to.clone(), body));
+    }
+    // each weapon's HUD entry under its shared name (items and parts have none)
+    for (x, sx) in list.iter().zip(shared_list.iter()).filter(|(x, _)| !x.is_item() && !x.is_part()) {
+        let hud = std::fs::read_to_string(dir.join("sprites").join(format!("weapon_lsw_{}.txt", x.name))).unwrap_or_default();
+        let hud = if hud.is_empty() { weapons::hud_txt(sx, None) } else { hud_with_sheet(&hud, sx) };
+        entries.push((format!("sprites/weapon_lsw_{}.txt", sx.name), hud.into_bytes()));
+    }
+    entries.extend(logic);
+    entries.extend(cpack.entries(MAX_ZIP / 2)?);
+    let contents: Vec<String> = entries.iter().map(|e| e.0.clone()).collect();
+    if let Some(why) = package_refusal(&item, &contents) {
+        return Err(why);
+    }
+    std::fs::create_dir_all(out_dir).map_err(|e| format!("Couldn't make the packages folder ({e})."))?;
+    let stem = format!("{}-weapon-loner-strike", shared.name);
+    let mut buf = std::io::Cursor::new(Vec::new());
+    {
+        let mut z = zip::ZipWriter::new(&mut buf);
+        let opts = zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated);
+        for (path, body) in &entries {
+            z.start_file(path.as_str(), opts).map_err(|e| e.to_string())?;
+            z.write_all(body).map_err(|e| e.to_string())?;
+        }
+        z.finish().map_err(|e| e.to_string())?;
+    }
+    let bytes = buf.into_inner();
+    crate::sys::write_atomic(&out_dir.join(format!("{stem}.zip")), &bytes).map_err(|e| format!("Couldn't save the package ({e})."))?;
+    let shot_dir = out_dir.join(format!("{stem}-screenshots"));
+    let _ = std::fs::remove_dir_all(&shot_dir);
+    std::fs::create_dir_all(&shot_dir).map_err(|e| format!("Couldn't save the preview ({e})."))?;
+    let shot = format!("{stem}-1.{ext}");
+    std::fs::write(shot_dir.join(&shot), &pic).map_err(|e| format!("Couldn't save the preview ({e})."))?;
+    let pkg = Package {
+        file: format!("{stem}.zip"),
+        size: bytes.len() as u64,
+        md5: md5_hex(&bytes),
+        sha256: Sha256::digest(&bytes).iter().map(|b| format!("{b:02x}")).collect(),
+        contents,
+        screenshots: vec![shot],
+        item,
+        warnings: vec![],
+    };
+    let _ = std::fs::write(out_dir.join(format!("{stem}.json")), serde_json::to_vec_pretty(&pkg).unwrap_or_default());
+    Ok(pkg)
+}
+
+/// A HUD entry with its weapon-list picture pointed at the shared sheet.
+fn hud_with_sheet(txt: &str, w: &Weapon) -> String {
+    if w.hud.is_empty() {
+        return txt.to_string();
+    }
+    let sheet = w.hud.trim_start_matches("sprites/").trim_end_matches(".spr");
+    txt.lines()
+        .map(|l| {
+            let f: Vec<&str> = l.split_whitespace().collect();
+            if f.len() >= 7 && (f[0] == "weapon" || f[0] == "weapon_s") {
+                format!("{}\t\t\t{} {sheet}\t{}\t{}\t{}\t{}", f[0], f[1], f[3], f[4], f[5], f[6])
+            } else {
+                l.to_string()
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
+        + "\n"
+}
+
+pub fn gamebanana_form(p: &Package) -> Value {
+    let it = &p.item;
+    let name = it.weapons.first().map(|w| w.name.as_str()).unwrap_or("");
+    let mut text = format!(
+        "{}\n\nA custom weapon for Loner-Strike (lonerstrike.com): open Tools > Community in the app and click Get. Its name is {name}; modes offer it by that name, and bots buy and use it. No client mod: nothing in the download runs code, it's a weapons.ini section with its model, sounds and sprites.\n",
+        it.summary
+    );
+    if let Some(r) = &it.remix_of {
+        text.push_str(&format!("\n- A remix of {} by {} (https://gamebanana.com/mods/{})", r.name, r.author, r.gb));
+    }
+    json!({
+        "submitUrl": "https://gamebanana.com/mods/add", "game": "Counter-Strike 1.6", "category": "Skins > Weapons",
+        "title": it.name, "text": text, "tag": {"title": TAG_TITLE, "value": TAG_VALUE}, "file": p.file, "md5": p.md5,
+    })
+}
+
+/// The shared weapons an unpacked package `src` brings (weapons/weapons.ini), checked: only
+/// weapons named for `namespace`, every value and file path as the Studio's checks want. None
+/// when it brings no weapons.
+pub fn read_pack(src: &Path, namespace: &str) -> Result<Option<Vec<Weapon>>, String> {
+    let p = src.join(PACK_INI);
+    let Ok(meta) = std::fs::symlink_metadata(&p) else { return Ok(None) };
+    if !meta.is_file() || meta.len() > 256 << 10 {
+        return Err("The weapons in this download can't be read (weapons/weapons.ini).".into());
+    }
+    let text = std::fs::read(&p).map(|b| b.iter().map(|c| *c as char).collect::<String>()).map_err(|_| "The weapons in this download can't be read (weapons/weapons.ini).".to_string())?;
+    let list = weapons::parse(&text);
+    if list.is_empty() {
+        return Err("This download has no weapon in it (weapons/weapons.ini).".into());
+    }
+    if namespace.is_empty() || !cp::valid_id(namespace) {
+        return Err("Its weapons aren't named for who shared them: it wasn't installed.".into());
+    }
+    let prefix = format!("{namespace}_");
+    if let Some(w) = list.iter().find(|w| !w.name.starts_with(&prefix)) {
+        return Err(format!("{} isn't named for who shared it: it wasn't installed.", w.name));
+    }
+    if let Some(p) = weapons::check(&list).into_iter().find(|p| p.error) {
+        return Err(format!("{}: {}", p.at, p.text));
+    }
+    Ok(Some(list))
+}
+
+/// Puts a block (id `id`) of shared weapons into `game_dir` from an unpacked package `src`: only
+/// weapons named for `namespace`, their files where the game has none (a different file there is
+/// kept), the block replacing one of the same id. A weapon another block already brings stays
+/// that block's (a map and a mode bringing the same shared weapon: it's there once). Returns
+/// (names, kept files).
+pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> Result<(Vec<String>, Vec<String>), String> {
+    if !cp::valid_id(id) {
+        return Err("That package can't be named in weapons.ini.".into());
+    }
+    let mut list = read_pack(src, namespace)?.ok_or_else(|| "This download has no weapon in it (weapons/weapons.ini).".to_string())?;
+    // (the block's previous version first: an update replaces it)
+    super::weaponsend::drop_block(game_dir, id)?;
+    let (_, others) = cp::split_blocks(&read_ini(game_dir));
+    let elsewhere: Vec<String> = others.iter().flat_map(|b| weapons::parse(&b.body).into_iter().map(|w| w.name)).collect();
+    list.retain(|w| !elsewhere.contains(&w.name));
+    if list.is_empty() {
+        return Ok((vec![], vec![]));
+    }
+    let mut files: Vec<String> = Vec::new();
+    for w in &list {
+        for f in super::weaponsend::files_of(w) {
+            if !files.iter().any(|x| x.eq_ignore_ascii_case(&f)) {
+                files.push(f);
+            }
+        }
+    }
+    let mut wrote: Vec<String> = Vec::new();
+    let mut kept: Vec<String> = Vec::new();
+    for rel in &files {
+        let (Some(from), Some(dest)) = (weapons::inside(src, rel), weapons::inside(game_dir, rel)) else { continue };
+        if !from.is_file() || std::fs::symlink_metadata(&from).map(|m| !m.is_file()).unwrap_or(true) {
+            continue;
+        }
+        if dest.exists() {
+            if !crate::archive::same_file(&from, &dest) {
+                kept.push(rel.clone());
+            }
+            continue;
+        }
+        if let Some(d) = dest.parent() {
+            std::fs::create_dir_all(d).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
+        }
+        std::fs::copy(&from, &dest).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
+        wrote.push(rel.clone());
+    }
+    let names: Vec<String> = list.iter().map(|w| w.name.clone()).collect();
+    let body = weapons::write("", &list);
+    let b = format!("; >>> from {id}\n; owner: {namespace}\n; types: {}\n; files: {}\n{}{}; <<< end {id}\n", names.join(" "), files.join(" "), if wrote.is_empty() { String::new() } else { format!("; wrote: {}\n", wrote.join(" ")) }, body);
+    let p = game_dir.join(FILE_REL);
+    let (user, mut blocks) = cp::split_blocks(&read_ini(game_dir));
+    let (_, mut new) = cp::split_blocks(&b);
+    blocks.append(&mut new);
+    super::weaponsend::write_ini(&p, &cp::join_blocks(&user, &blocks), "Install a shared weapon")?;
+    Ok((names, kept))
+}
+
+pub fn install(game_dir: &Path, src: &Path, namespace: &str, mut note: Installed) -> Result<Value, String> {
+    let names: Vec<String> = crate::archive::walk(src).iter().filter_map(|p| p.strip_prefix(src).ok().map(|r| r.to_string_lossy().replace('\\', "/"))).collect();
+    if let Some(why) = package_refusal(&Item { kind: Kind::Weapon, ..Default::default() }, &names) {
+        return Err(why);
+    }
+    let (types, kept) = install_block(game_dir, src, &note.key(), namespace)?;
+    note.installed = now();
+    note.pending = 0;
+    super::communitylib::save(&super::communitylib::lib_dir(), &note)?;
+    let mut msg = if types.is_empty() { "Its weapons were already here (another installed item brings them).".to_string() } else { format!("Added {}. Modes offer it from the next map (Weapon Studio > Modes).", types.join(", ")) };
+    if !kept.is_empty() {
+        msg.push_str(&format!(" Kept your own {} (a different file of that name).", kept.join(", ")));
+    }
+    Ok(json!({"ok": true, "kind": "weapon", "types": types, "kept": kept, "message": msg}))
+}
+
+// ---- weapons other creations use (modes, maps, creatures: docs/WEAPONS.md §7.10) ----------------
+
+fn name_byte(c: u8) -> bool {
+    c.is_ascii_alphanumeric() || c == b'_'
+}
+
+/// The `lsw:<name>` spans in a text: (start of the name, end), each a valid weapon name.
+fn ref_spans(text: &str) -> Vec<(usize, usize)> {
+    // (ASCII lower-casing keeps every byte where it was)
+    let low = text.to_ascii_lowercase();
+    let b = low.as_bytes();
+    let mut out = Vec::new();
+    let mut i = 0;
+    while let Some(at) = low[i..].find("lsw:") {
+        let at = i + at;
+        let s = at + 4;
+        let mut e = s;
+        while e < b.len() && name_byte(b[e]) {
+            e += 1;
+        }
+        // (a word of its own: not "xlsw:", and the name ends at a non-name character)
+        if (at == 0 || !name_byte(b[at - 1])) && e > s && weapons::valid_name(&low[s..e]) {
+            out.push((s, e));
+        }
+        i = s;
+    }
+    out
+}
+
+/// The custom weapons a text names as `lsw:<name>` (map entity values, creatures.ini drops,
+/// loot lines, a graph's settings).
+pub fn refs_in_text(text: &str) -> BTreeSet<String> {
+    let low = text.to_ascii_lowercase();
+    ref_spans(text).into_iter().map(|(a, b)| low[a..b].to_string()).collect()
+}
+
+/// The text with `lsw:<old>` written `lsw:<new>` for each rename (nothing else touched).
+pub fn rewrite_refs(text: &str, renames: &BTreeMap<String, String>) -> String {
+    if renames.is_empty() {
+        return text.to_string();
+    }
+    let low = text.to_ascii_lowercase();
+    let mut out = text.to_string();
+    for (a, b) in ref_spans(text).into_iter().rev() {
+        if let Some(to) = renames.get(&low[a..b]) {
+            out.replace_range(a..b, to);
+        }
+    }
+    out
+}
+
+/// Every string in a JSON value (a graph), walked.
+fn json_strings_mut(v: &mut Value, f: &mut dyn FnMut(&mut String)) {
+    match v {
+        Value::String(s) => f(s),
+        Value::Array(a) => {
+            for x in a.iter_mut() {
+                json_strings_mut(x, &mut *f);
+            }
+        }
+        Value::Object(o) => {
+            for x in o.values_mut() {
+                json_strings_mut(x, &mut *f);
+            }
+        }
+        _ => {}
+    }
+}
+
+/// The custom weapons a mode graph uses: its offer list, and anything that names `lsw:<name>`
+/// (node settings, start values, table cells).
+pub fn weapons_used(g: &super::studio::graph::Graph) -> Vec<String> {
+    let mut out: BTreeSet<String> = g.weapons.iter().map(|o| o.weapon.trim().to_ascii_lowercase()).filter(|n| weapons::valid_name(n)).collect();
+    let mut v = serde_json::to_value(g).unwrap_or_default();
+    json_strings_mut(&mut v, &mut |s: &mut String| out.extend(refs_in_text(s.as_str())));
+    out.into_iter().collect()
+}
+
+/// A graph (as JSON) with its custom weapons renamed: the offer list and every `lsw:<name>`.
+pub fn rewrite_graph(v: &mut Value, renames: &BTreeMap<String, String>) {
+    if renames.is_empty() {
+        return;
+    }
+    if let Some(list) = v.get_mut("weapons").and_then(|w| w.as_array_mut()) {
+        for o in list.iter_mut() {
+            if let Some(to) = o.get("weapon").and_then(|n| n.as_str()).and_then(|n| renames.get(&n.trim().to_ascii_lowercase())).cloned() {
+                o["weapon"] = json!(to);
+            }
+        }
+    }
+    json_strings_mut(v, &mut |s: &mut String| {
+        if s.to_ascii_lowercase().contains("lsw:") {
+            *s = rewrite_refs(s.as_str(), renames);
+        }
+    });
+}
+
+/// Of these, the ones this game doesn't have (yours or installed, parts included).
+pub fn weapons_missing(game_dir: &Path, used: &[String]) -> Vec<String> {
+    let have: Vec<String> = weapons::parse(&read_ini(game_dir)).into_iter().map(|w| w.name).collect();
+    used.iter().filter(|n| !have.contains(n)).cloned().collect()
+}
+
+/// Your own weapons among `used` (what makes a publish need your GameBanana account).
+pub fn own_used(game_dir: &Path, used: &BTreeSet<String>) -> bool {
+    let (user, _) = cp::split_blocks(&read_ini(game_dir));
+    weapons::parse(&user).iter().any(|w| used.contains(&w.name))
+}
+
+/// The Creature Studio types the weapons `used` names (and every weapon they need, yours or
+/// installed) spawn: they travel in the creation's creature pack.
+pub fn creature_types_of(game_dir: &Path, used: &BTreeSet<String>) -> Vec<String> {
+    let all = weapons::parse(&read_ini(game_dir));
+    let mut queue: Vec<String> = used.iter().cloned().collect();
+    let mut seen: Vec<String> = Vec::new();
+    let mut out: Vec<String> = Vec::new();
+    while let Some(n) = queue.pop() {
+        if seen.contains(&n) {
+            continue;
+        }
+        seen.push(n.clone());
+        let Some(w) = all.iter().find(|w| w.name == n) else { continue };
+        queue.extend(super::weaponlayer::needs(&w.more));
+        out.extend(super::weaponlayer::creature_types(&w.more));
+    }
+    out.sort();
+    out.dedup();
+    out
+}
+
+/// What in weapons.ini spawns one of `types` (a creature block going would leave them spawning
+/// nothing): "your weapon x", "the installed weapon y"; `except` a weapons block going with it.
+pub fn creature_users(game_dir: &Path, types: &[String], except: &str) -> Vec<String> {
+    let (user, blocks) = cp::split_blocks(&read_ini(game_dir));
+    let mut out = Vec::new();
+    let uses = |w: &Weapon| super::weaponlayer::creature_types(&w.more).iter().any(|t| types.iter().any(|x| x.eq_ignore_ascii_case(t)));
+    for w in weapons::parse(&user).iter().filter(|w| uses(w)) {
+        out.push(format!("your weapon {}", w.name));
+    }
+    for b in blocks.iter().filter(|b| b.id != except) {
+        for w in weapons::parse(&b.body).iter().filter(|w| uses(w)) {
+            out.push(format!("the installed weapon {}", w.name));
+        }
+    }
+    out.sort();
+    out.dedup();
+    out
+}
+
+/// Where a creation's packed weapons sit in its package (beside its other files).
+pub const BUNDLE_INI: &str = PACK_INI;
+/// ...and their logic graphs (built by the app that installs it).
+pub const BUNDLE_LOGIC: &str = "weapons/logic";
+
+/// The custom weapons a creation (a map, a mode, a creature) brings or names: your own ones
+/// packed under your namespace, with their files and logic, and the shared ones installed here
+/// declared by name (the installing app fetches them from Community, asking first).
+#[derive(Debug, Clone, Default)]
+pub struct Bundle {
+    /// packed, renamed under the namespace, files relocated
+    pub weapons: Vec<Weapon>,
+    /// (game path here, path in the package)
+    pub files: Vec<(String, String)>,
+    /// (path in the package, text): HUD entries and logic graphs
+    pub texts: Vec<(String, Vec<u8>)>,
+    /// your name -> its shared name (for the creation's own references)
+    pub renames: BTreeMap<String, String>,
+    /// shared weapons it needs that come from Community on their own
+    pub declared: Vec<String>,
+    /// your weapons it packs (as you named them), for the publish checks
+    pub from: Vec<String>,
+    /// what their logic graphs do beyond their own game (the entry's logicCapabilities)
+    pub caps: Vec<String>,
+}
+
+impl Bundle {
+    pub fn is_empty(&self) -> bool {
+        self.weapons.is_empty() && self.declared.is_empty()
+    }
+    /// The entry's `weapons` list.
+    pub fn item_weapons(&self) -> Vec<ItemWeapon> {
+        self.weapons
+            .iter()
+            .filter(|w| !w.is_part())
+            .map(|w| ItemWeapon {
+                name: w.name.clone(),
+                model: w.model_v.contains("/lsw/"),
+                sounds: w.snd_fire.split_whitespace().chain(w.snd_reload.split_whitespace()).filter(|s| s.starts_with("lsw/")).count() as u32,
+            })
+            .collect()
+    }
+    /// A text (entities, creatures.ini) with your weapons' names as they're shared.
+    pub fn rewrite(&self, text: &str) -> String {
+        rewrite_refs(text, &self.renames)
+    }
+    /// What goes in the package: (path, bytes); the files read from `game_dir`, checked against `limit`.
+    pub fn entries(&self, game_dir: &Path, limit: u64) -> Result<Vec<(String, Vec<u8>)>, String> {
+        if self.weapons.is_empty() {
+            return Ok(vec![]);
+        }
+        let mut out: Vec<(String, Vec<u8>)> = vec![(BUNDLE_INI.to_string(), weapons::write("", &self.weapons).into_bytes())];
+        let mut size = 0u64;
+        for (from, to) in &self.files {
+            let p = weapons::inside(game_dir, from).filter(|p| p.is_file()).ok_or_else(|| format!("The game doesn't have {from}: put it back or pick another file in Weapon Studio."))?;
+            let body = std::fs::read(&p).map_err(|e| format!("Couldn't read {from} ({e})."))?;
+            size += body.len() as u64;
+            if size > limit {
+                return Err(format!("The custom weapons' files are over {} MB.", limit >> 20));
+            }
+            out.push((to.clone(), body));
+        }
+        out.extend(self.texts.iter().cloned());
+        Ok(out)
+    }
+    /// Files it would pack that this game doesn't have (a publish blocker).
+    pub fn missing(&self, game_dir: &Path) -> Vec<String> {
+        self.files.iter().filter(|(f, _)| weapons::inside(game_dir, f).map(|p| !p.is_file()).unwrap_or(true)).map(|(f, _)| f.clone()).collect()
+    }
+    /// The packed weapons with the creature types their behaviors spawn renamed as the
+    /// creation's creature pack shares them.
+    pub fn rename_creatures(&mut self, renames: &BTreeMap<String, String>) {
+        for w in self.weapons.iter_mut() {
+            w.more = super::weaponlayer::rename_creatures(&w.more, renames);
+        }
+    }
+    /// For a publish page: your weapons it packs, as you named them.
+    pub fn summary(&self) -> Vec<String> {
+        self.from.clone()
+    }
+}
+
+/// The bundle for a creation that uses `used`: your own weapons (and everything they need)
+/// packed under `ns`, shared ones installed here declared. `logic_ok`: a weapon with a logic
+/// graph can travel (a mode or a creature: the app that installs it builds it); a map can't
+/// (its install has no compiler), so it's said instead. Err for a weapon this game doesn't
+/// have, or your own weapons with no namespace (`ns` None: no GameBanana account known).
+pub fn bundle(game_dir: &Path, graphs: &Path, used: &BTreeSet<String>, ns: Option<&str>, logic_ok: bool) -> Result<Bundle, String> {
+    let ini = read_ini(game_dir);
+    let roots: Vec<String> = used.iter().cloned().collect();
+    let (own, declared) = closure(&ini, &roots, 16)?;
+    let mut b = Bundle { declared, ..Default::default() };
+    if own.is_empty() {
+        return Ok(b);
+    }
+    let ns = ns.filter(|n| !n.is_empty()).ok_or("It uses your own custom weapons: add your GameBanana profile link, so they're named for you.")?;
+    for w in &own {
+        let (sw, fx) = pack(w, ns);
+        b.renames.insert(w.name.clone(), sw.name.clone());
+        for f in fx {
+            if !b.files.contains(&f) {
+                b.files.push(f);
+            }
+        }
+        if !w.is_item() && !w.is_part() {
+            let hud = std::fs::read_to_string(game_dir.join("sprites").join(format!("weapon_lsw_{}.txt", w.name))).unwrap_or_default();
+            let hud = if hud.is_empty() { weapons::hud_txt(&sw, None) } else { hud_with_sheet(&hud, &sw) };
+            b.texts.push((format!("sprites/weapon_lsw_{}.txt", sw.name), hud.into_bytes()));
+        }
+        if let Some(g) = logic_graph(graphs, &w.name)? {
+            if !logic_ok {
+                return Err(format!("{} has its own logic graph, which can't travel inside a map. Share {} on its own first (Weapon Studio > Share), then use the shared one.", w.name, w.name));
+            }
+            let (lg, lf) = pack_logic(&g, &sw.name, ns);
+            for c in super::studio::graph::capabilities(&lg) {
+                if !b.caps.iter().any(|x| x == c) {
+                    b.caps.push(c.to_string());
+                }
+            }
+            for f in lf {
+                if !b.files.contains(&f) {
+                    b.files.push(f);
+                }
+            }
+            b.texts.push((format!("{BUNDLE_LOGIC}/{}.graph.json", lg.mode.id), serde_json::to_vec_pretty(&lg).map_err(|e| e.to_string())?));
+        }
+        b.from.push(w.name.clone());
+        b.weapons.push(sw);
+    }
+    Ok(b)
+}
+
+/// Installs the weapons a creation's package brings (`weapons/weapons.ini`) as the block `key`,
+/// named for `namespace`; their logic graphs are built by `install_logic` after. Returns the
+/// names (none when it brings none).
+pub fn install_bundle(game_dir: &Path, src: &Path, key: &str, namespace: &str) -> Result<Vec<String>, String> {
+    if read_pack(src, namespace)?.is_none() {
+        return Ok(vec![]);
+    }
+    install_block(game_dir, src, key, namespace).map(|(names, _)| names)
+}
+
+/// May this entry provide the shared weapon `name`? Only the member its name is named for
+/// (`gb<id>_`, the list's verified uploader of the entry): anyone can claim a name in a package.
+pub fn provides(it: &super::community::Item, name: &str) -> bool {
+    cp::namespace_of(it.owner_id).is_some_and(|ns| name.starts_with(&format!("{ns}_")))
+}
+
+/// The custom weapons an entry needs that this game doesn't have, each with the Community
+/// weapon that brings it (None: none on the list, or one that can't be installed).
+pub fn deps(needs: &[String], idx: &super::community::Index, game_dir: &Path) -> Vec<(String, Option<super::community::Item>)> {
+    let missing = weapons_missing(game_dir, needs);
+    missing
+        .into_iter()
+        .map(|n| {
+            let by = idx
+                .items
+                .iter()
+                .find(|i| i.kind == Kind::Weapon && i.weapons.iter().any(|w| w.name == n) && provides(i, &n) && super::community::try_refusal(i.status).is_none() && !super::community::is_revoked(idx, i))
+                .cloned();
+            (n, by)
+        })
+        .collect()
+}
+
+// ---- a weapon's logic graph (Game Mode Studio, docs/WEAPONS.md §7.5) ----------------------------
+
+/// The graph id a weapon's logic has (24 letters at most, like the UI's logicId).
+pub fn logic_id(name: &str) -> String {
+    let mut id = format!("lsw_{name}");
+    id.truncate(24);
+    id.trim_end_matches('_').to_string()
+}
+
+/// Your weapon `name`'s logic graph, when it has one (a graph `lsw_<name>` marked with it).
+/// Err when it has problems the Studio wouldn't build.
+pub fn logic_graph(graphs: &Path, name: &str) -> Result<Option<super::studio::graph::Graph>, String> {
+    let p = graphs.join(format!("{}.graph.json", logic_id(name)));
+    if !p.is_file() {
+        return Ok(None);
+    }
+    let text = crate::caps::read_text(&p, "weapon's logic graph", 2 << 20)?;
+    let g = super::studio::graph::parse(&text)?;
+    if g.mode.weapon != name {
+        return Ok(None);
+    }
+    if super::studio::graph::has_errors(&super::studio::graph::validate(&g)) {
+        return Err(format!("{name}'s logic graph has problems: fix them in Game Mode Studio first."));
+    }
+    Ok(Some(g))
+}
+
+/// A logic graph for its shared weapon: its id and weapon renamed, its weapon events filtered to
+/// it, its custom files moved under the namespace (path in the game, path in the package).
+pub fn pack_logic(g: &super::studio::graph::Graph, shared: &str, ns: &str) -> (super::studio::graph::Graph, Vec<(String, String)>) {
+    let mut out = g.clone();
+    out.mode.id = logic_id(shared);
+    out.mode.weapon = shared.to_string();
+    let mut files: Vec<(String, String)> = Vec::new();
+    for n in out.nodes.iter_mut() {
+        if n.kind.starts_with("wpn.on_") {
+            n.params.insert("name".into(), json!(shared));
+        }
+        for v in n.params.values_mut() {
+            let Some(t) = v.as_str().map(str::to_string) else { continue };
+            // (a game file a setting names: models/ and sprites/ as they are, a sound without sound/)
+            let (rel, snd) = if t.to_ascii_lowercase().ends_with(".wav") && !t.starts_with("sound/") { (format!("sound/{t}"), true) } else { (t.clone(), false) };
+            if !custom(&rel) {
+                continue;
+            }
+            let to = relocated(&rel, ns);
+            if !files.iter().any(|(_, x)| *x == to) {
+                files.push((rel.clone(), to.clone()));
+            }
+            *v = json!(if snd { to.trim_start_matches("sound/").to_string() } else { to });
+        }
+    }
+    (out, files)
+}
+
+/// What the logic graphs under `dir` do beyond their own game (Game Mode Studio's capability
+/// codes, as a mode's), each once; none when there are none. Err for a graph that can't be read:
+/// nothing gets built from a package whose graphs can't be checked.
+pub fn logic_caps_in(dir: &Path) -> Result<Vec<String>, String> {
+    if !dir.is_dir() {
+        return Ok(vec![]);
+    }
+    let mut out: Vec<String> = Vec::new();
+    for p in crate::archive::walk(dir).into_iter().filter(|p| p.to_string_lossy().to_ascii_lowercase().ends_with(".graph.json")) {
+        let text = crate::caps::read_text(&p, "weapon's logic graph", 2 << 20)?;
+        let g = super::studio::graph::parse(&text)?;
+        for c in super::studio::graph::capabilities(&g) {
+            if !out.iter().any(|x| x == c) {
+                out.push(c.to_string());
+            }
+        }
+    }
+    Ok(out)
+}
+
+/// Builds the logic graphs a weapon package carries (`logic/*.graph.json`), each only for a
+/// weapon `names` just installed, with the Studio's compiler on this computer, and keeps them in
+/// the library (`<lib>/<key>/`). Returns the weapons that have logic. A graph that isn't one of
+/// these weapons' logic, or won't build, stops the install.
+pub fn install_logic(st: &Shared, src: &Path, names: &[String], key: &str) -> Result<Vec<String>, String> {
+    if !src.is_dir() {
+        return Ok(vec![]);
+    }
+    let found: Vec<PathBuf> = crate::archive::walk(src).into_iter().filter(|p| p.to_string_lossy().to_ascii_lowercase().ends_with(".graph.json")).collect();
+    let mut done = Vec::new();
+    for p in found {
+        let text = crate::caps::read_text(&p, "weapon's logic graph", 2 << 20)?;
+        let g = super::studio::graph::parse(&text)?;
+        if g.mode.weapon.is_empty() || !names.contains(&g.mode.weapon) || g.mode.id != logic_id(&g.mode.weapon) {
+            return Err("Its logic graph isn't for one of its own weapons: it wasn't installed.".into());
+        }
+        if super::studio::graph::has_errors(&super::studio::graph::validate(&g)) {
+            return Err(format!("{}'s logic graph has problems the Studio won't build.", g.mode.weapon));
+        }
+        let r = super::studio::compile(st, g.clone(), false)?;
+        if r["ok"] != json!(true) {
+            return Err(format!("{}'s logic couldn't be built on this computer.", g.mode.weapon));
+        }
+        let dir = super::communitylib::lib_dir().join(key);
+        let _ = std::fs::create_dir_all(&dir);
+        crate::sys::write_atomic(&dir.join(format!("{}.graph.json", g.mode.id)), text.as_bytes()).map_err(|e| format!("Couldn't keep the logic graph ({e})."))?;
+        done.push(g.mode.weapon.clone());
+    }
+    Ok(done)
+}
+
+/// Takes an installed package's weapons (and the files only they wrote) off the game.
+pub fn uninstall(game_dir: &Path, id: &str) -> Result<(), String> {
+    guard(game_dir, id, &Except::default())?;
+    super::weaponsend::drop_block(game_dir, id)
+}
+
+/// Err with the plain sentence when something in this game still uses a weapon of block `id`
+/// (besides what `except` says is going with it).
+pub fn guard(game_dir: &Path, id: &str, except: &Except) -> Result<(), String> {
+    let users = used_by_except(game_dir, id, except);
+    if users.is_empty() {
+        return Ok(());
+    }
+    Err(format!("Not removed: {} still use{} its custom weapons. Remove or change {} first.", users.join(", "), if users.len() == 1 { "s" } else { "" }, if users.len() == 1 { "that" } else { "those" }))
+}
+
+/// What goes along with a block's owner when it's removed (its own uses don't count).
+#[derive(Debug, Clone, Default)]
+pub struct Except {
+    /// maps (names) removed with it
+    pub maps: Vec<String>,
+    /// a mode removed with it
+    pub mode: String,
+    /// its creature block in creatures.ini (the same key), removed with it
+    pub creatures: bool,
+}
+
+/// What else in this game uses a weapon of block `id` (see `used_by_except`).
+pub fn used_by(game_dir: &Path, id: &str) -> Vec<String> {
+    used_by_except(game_dir, id, &Except::default())
+}
+
+/// What else in this game uses a weapon of block `id`: your own weapons and other installed
+/// blocks that need one (split children, mode switches), modes that offer one
+/// (`<mode>.weapons.ini`), loot tables, creature types that drop one (creatures.ini, yours or
+/// installed), player classes that name one (classes.ini, yours or installed), and maps whose
+/// entities name one (a weapon spawner's `lsw:<name>`).
+pub fn used_by_except(game_dir: &Path, id: &str, except: &Except) -> Vec<String> {
+    let text = read_ini(game_dir);
+    let (user, blocks) = cp::split_blocks(&text);
+    let Some(block) = blocks.iter().find(|b| b.id == id) else { return vec![] };
+    let mine: Vec<String> = weapons::parse(&block.body).into_iter().map(|w| w.name).collect();
+    if mine.is_empty() {
+        return vec![];
+    }
+    let mut out: Vec<String> = Vec::new();
+    let mut add = |s: String| {
+        if !out.contains(&s) {
+            out.push(s);
+        }
+    };
+    for w in weapons::parse(&user) {
+        if super::weaponlayer::needs(&w.more).iter().any(|n| mine.contains(n)) {
+            add(format!("your weapon {}", w.name));
+        }
+    }
+    for b in blocks.iter().filter(|b| b.id != id) {
+        for w in weapons::parse(&b.body) {
+            if super::weaponlayer::needs(&w.more).iter().any(|n| mine.contains(n)) {
+                add(format!("the installed weapon {}", w.name));
+            }
+        }
+    }
+    let names_one = |t: &str| refs_in_text(t).iter().any(|n| mine.contains(n));
+    // files that name weapons: mode offers, loot tables
+    let cfg = game_dir.join(weapons::MODES_DIR);
+    if let Ok(rd) = std::fs::read_dir(&cfg) {
+        let mut files: Vec<_> = rd.flatten().collect();
+        files.sort_by_key(|e| e.file_name());
+        for e in files {
+            let f = e.file_name().to_string_lossy().to_string();
+            let low = f.to_ascii_lowercase();
+            let offers = low.ends_with(".weapons.ini");
+            if !(offers || low.ends_with(".loot.ini") || low == "loot.ini") {
+                continue;
+            }
+            if offers && !except.mode.is_empty() && low == format!("{}.weapons.ini", except.mode.to_ascii_lowercase()) {
+                continue;
+            }
+            let Ok(body) = crate::sys::read_latin1(&e.path()) else { continue };
+            let uses = body.lines().any(|l| {
+                let l = l.split(';').next().unwrap_or("").to_ascii_lowercase();
+                names_one(&l) || (offers && l.split_whitespace().next().is_some_and(|n| mine.iter().any(|m| m == n)))
+            });
+            if uses {
+                add(if offers { format!("the mode {}", f.trim_end_matches(".weapons.ini")) } else { f.clone() });
+            }
+        }
+    }
+    // creature types that drop one: yours, and each installed block (not the one going with it)
+    let cini = crate::sys::read_latin1(&game_dir.join(super::creatures::FILE_REL)).unwrap_or_default();
+    let (cuser, cblocks) = cp::split_blocks(&cini);
+    for (n, body) in super::creaturesrv::sections(&cuser) {
+        if names_one(&body) {
+            add(format!("your creature {n}"));
+        }
+    }
+    for b in cblocks.iter().filter(|b| !(except.creatures && b.id == id)) {
+        for (n, body) in super::creaturesrv::sections(&b.body) {
+            if names_one(&body) {
+                add(format!("the installed creature {n}"));
+            }
+        }
+    }
+    // player classes that give, allow, forbid or spawn one (Class Studio): yours, and installed
+    // ones (a class package's own weapons go with its classes, so its block doesn't count)
+    for u in super::classkind::weapon_users(game_dir, &mine, id) {
+        add(u);
+    }
+    // maps whose entities name one (the game's own maps never do)
+    if let Ok(rd) = std::fs::read_dir(game_dir.join("maps")) {
+        let mut bsps: Vec<_> = rd.flatten().filter(|e| e.file_name().to_string_lossy().to_ascii_lowercase().ends_with(".bsp")).collect();
+        bsps.sort_by_key(|e| e.file_name());
+        for e in bsps {
+            let f = e.file_name().to_string_lossy().to_string();
+            let map = f[..f.len() - 4].to_string();
+            if except.maps.iter().any(|m| m.eq_ignore_ascii_case(&map)) || crate::maps::is_stock_file(&format!("maps/{f}")) {
+                continue;
+            }
+            if crate::navs::entity_text(&e.path()).is_some_and(|t| t.to_ascii_lowercase().contains("lsw:") && names_one(&t)) {
+                add(format!("the map {map}"));
+            }
+        }
+    }
+    out
+}
+
+// ---- keeping a block across an update (communitylib keep_previous / restore_previous) -----------
+
+/// Keeps block `id` as it is now in `keep` (block.ini: its text; files/: the files its package
+/// wrote; logic/: its logic graphs from the library folder `lib_key`), so a failed update or Go
+/// back puts exactly this back. False when the game has no such block.
+pub fn keep_block(game_dir: &Path, lib_key: &Path, id: &str, keep: &Path) -> Result<bool, String> {
+    let text = read_ini(game_dir);
+    let (_, blocks) = cp::split_blocks(&text);
+    let Some(b) = blocks.iter().find(|b| b.id == id) else { return Ok(false) };
+    let _ = std::fs::remove_dir_all(keep);
+    std::fs::create_dir_all(keep.join("files")).map_err(|e| format!("Couldn't keep the weapons you have ({e})."))?;
+    let fail = |e: std::io::Error| format!("Couldn't keep the weapons you have ({e}).");
+    // (the block alone, written the way split_blocks reads it back)
+    crate::sys::write_latin1_atomic(&keep.join("block.ini"), &cp::join_blocks("", std::slice::from_ref(b))).map_err(fail)?;
+    for rel in &b.wrote {
+        let Some(src) = weapons::inside(game_dir, rel).filter(|p| p.is_file()) else { continue };
+        let dst = keep.join("files").join(rel);
+        if let Some(d) = dst.parent() {
+            std::fs::create_dir_all(d).map_err(fail)?;
+        }
+        std::fs::copy(&src, &dst).map_err(fail)?;
+    }
+    if lib_key.is_dir() {
+        for g in std::fs::read_dir(lib_key).map_err(fail)?.flatten().filter(|e| e.file_name().to_string_lossy().starts_with("lsw_") && e.file_name().to_string_lossy().ends_with(".graph.json")) {
+            let _ = std::fs::create_dir_all(keep.join("logic"));
+            std::fs::copy(g.path(), keep.join("logic").join(g.file_name())).map_err(fail)?;
+        }
+    }
+    Ok(true)
+}
+
+/// Puts block `id` back as `keep` has it, in place of whatever block `id` the game has now (an
+/// update's): one swap of weapons.ini (written to a temporary file, then renamed over it, the
+/// safety net keeping the old one first), its files where the game has none, its logic graphs
+/// back in the library and built again (`st`; none: built with the next install). Without a kept
+/// block (there was none before), the current one just goes.
+pub fn restore_kept(st: Option<&Shared>, game_dir: &Path, lib_key: &Path, id: &str, keep: &Path) -> Result<(), String> {
+    let kept = std::fs::read(keep.join("block.ini")).ok().map(|b| b.iter().map(|c| *c as char).collect::<String>());
+    // the update's block (its files and logic) out first
+    super::weaponsend::drop_block(game_dir, id)?;
+    let Some(kept) = kept else { return Ok(()) };
+    let (_, mut old) = cp::split_blocks(&kept);
+    old.retain(|b| b.id == id);
+    let Some(block) = old.first().cloned() else { return Err("The weapons kept from before can't be read.".into()) };
+    // (only what the block says, at safe paths inside the game: kept files are copied back where missing)
+    for rel in block.wrote.iter() {
+        let (Some(src), Some(dst)) = (weapons::inside(keep.join("files").as_path(), rel), weapons::inside(game_dir, rel)) else { continue };
+        if !src.is_file() || dst.exists() {
+            continue;
+        }
+        if let Some(d) = dst.parent() {
+            std::fs::create_dir_all(d).map_err(|e| format!("Couldn't put {rel} back ({e})."))?;
+        }
+        std::fs::copy(&src, &dst).map_err(|e| format!("Couldn't put {rel} back ({e})."))?;
+    }
+    let (user, mut blocks) = cp::split_blocks(&read_ini(game_dir));
+    blocks.retain(|b| b.id != id);
+    blocks.push(block.clone());
+    super::weaponsend::write_ini(&game_dir.join(FILE_REL), &cp::join_blocks(&user, &blocks), "Put the earlier weapons back")?;
+    // its logic: back in the library, and built again
+    let names: Vec<String> = weapons::parse(&block.body).into_iter().map(|w| w.name).collect();
+    if keep.join("logic").is_dir() {
+        let _ = std::fs::create_dir_all(lib_key);
+        for g in crate::archive::walk(&keep.join("logic")) {
+            if let Some(n) = g.file_name() {
+                let _ = std::fs::copy(&g, lib_key.join(n));
+            }
+        }
+        if let Some(st) = st {
+            let key = lib_key.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+            install_logic(st, &keep.join("logic"), &names, &key)?;
+        }
+    }
+    Ok(())
+}
+
+/// Copies the installed shared weapon `shared` into your own weapons as `new_name` (or its
+/// name without the namespace, made free), crediting where it came from.
+pub fn remix(game_dir: &Path, lib: &Path, shared: &str, new_name: Option<&str>) -> Result<String, String> {
+    let shared = shared.trim().to_ascii_lowercase();
+    let text = read_ini(game_dir);
+    let (user, blocks) = cp::split_blocks(&text);
+    let (block, w) = blocks.iter().find_map(|b| weapons::parse(&b.body).into_iter().find(|w| w.name == shared).map(|w| (b.id.clone(), w))).ok_or_else(|| format!("{shared} isn't installed."))?;
+    let mut own = weapons::parse(&user);
+    let taken = |n: &str| own.iter().any(|x| x.name == n) || weapons::base(n).is_some() || is_shared_name(n);
+    let name = match new_name.map(str::trim).filter(|n| !n.is_empty()) {
+        Some(n) => n.to_ascii_lowercase(),
+        None => {
+            let stem: String = shared.split_once('_').map(|(_, r)| r).unwrap_or(&shared).chars().take(weapons::MAX_NAME - 3).collect();
+            let mut n = 1;
+            loop {
+                let c = if n == 1 { stem.clone() } else { format!("{stem}_{n}") };
+                if !taken(&c) {
+                    break c;
+                }
+                n += 1;
+            }
+        }
+    };
+    if weapons::name_problem(&name).is_some() || taken(&name) {
+        return Err(format!("{name} can't be used: pick another name."));
+    }
+    let mut copy = w.clone();
+    copy.name = name.clone();
+    own.push(copy);
+    let new = cp::join_blocks(&format!("{}; Remixed from {shared}\n", weapons::write(&user, &own)), &blocks);
+    // its logic graph (from the library) becomes yours too, for your copy
+    let lg = lib.join(&block).join(format!("{}.graph.json", logic_id(&shared)));
+    if let Ok(text) = crate::caps::read_text(&lg, "weapon's logic graph", 2 << 20) {
+        if let Ok(mut g) = super::studio::graph::parse(&text) {
+            g.mode.id = logic_id(&name);
+            g.mode.weapon = name.clone();
+            g.mode.uid = super::studio::graph::new_uid();
+            for n in g.nodes.iter_mut().filter(|n| n.kind.starts_with("wpn.on_")) {
+                n.params.insert("name".into(), json!(name));
+            }
+            let dest = super::studio::graphs_dir().join(format!("{}.graph.json", g.mode.id));
+            if !dest.exists() {
+                let _ = std::fs::create_dir_all(super::studio::graphs_dir());
+                crate::sys::write_atomic(&dest, serde_json::to_string_pretty(&g).unwrap_or_default().as_bytes()).map_err(|e| format!("Couldn't copy its logic graph ({e})."))?;
+            }
+        }
+    }
+    super::weaponsend::write_ini(&game_dir.join(FILE_REL), &new, "Remix a shared weapon")?;
+    let credit = super::communitylib::parse_key(&block)
+        .map(|(model, gb)| {
+            let it = super::communitylib::load(lib, model, gb);
+            Credit { uid: String::new(), model, gb, name: it.as_ref().map(|i| i.name.clone()).unwrap_or_else(|| shared.clone()), author: it.map(|i| i.author).unwrap_or_default() }
+        })
+        .unwrap_or_else(|| Credit { name: shared.clone(), ..Default::default() });
+    let mut all: BTreeMap<String, Credit> = super::communitylib::credits(lib);
+    all.insert(credit_key(&name), credit);
+    std::fs::create_dir_all(lib).map_err(|e| e.to_string())?;
+    crate::sys::write_atomic(&lib.join("remixes.json"), &serde_json::to_vec_pretty(&all).unwrap_or_default()).map_err(|e| format!("Couldn't note where it came from ({e})."))?;
+    Ok(name)
+}
+
+// ---- routes --------------------------------------------------------------------------------------
+
+fn forbidden() -> Response {
+    (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"}))).into_response()
+}
+
+fn packages_dir() -> PathBuf {
+    crate::localdata::join(&crate::sys::app_dir().join("tools").join("community"), "packages")
+}
+
+fn own_game(st: &Shared) -> Result<std::sync::Arc<crate::game::Game>, Fail> {
+    st.local_game().ok_or_else(|| Fail::new(StatusCode::OK, "Set up the game on this computer first."))
+}
+
+async fn api_ready(State(st): State<Shared>, UrlPath(name): UrlPath<String>) -> Response {
+    json_answer(
+        blocking(move || {
+            let g = own_game(&st)?;
+            readiness(&g.dir, &super::communitylib::lib_dir(), &name).map_err(|e| Fail::new(StatusCode::OK, e))
+        })
+        .await,
+    )
+}
+
+async fn api_publish(State(st): State<Shared>, h: HeaderMap, UrlPath(name): UrlPath<String>, Json(req): Json<WeaponPublishReq>) -> Response {
+    if !crate::panel_api::from_panel(&h) {
+        return forbidden();
+    }
+    json_answer(
+        blocking(move || {
+            let g = own_game(&st)?;
+            let pkg = build_package(&g.dir, &g.name, &super::communitylib::lib_dir(), &name, &req, &packages_dir()).map_err(|e| Fail::new(StatusCode::OK, e))?;
+            Ok(json!({"package": pkg, "form": super::community::publish_form(&pkg, req.publish.member)}))
+        })
+        .await,
+    )
+}
+
+#[derive(Deserialize)]
+struct RemixReq {
+    name: String,
+    #[serde(default)]
+    to: String,
+}
+
+async fn api_remix(State(st): State<Shared>, h: HeaderMap, Json(r): Json<RemixReq>) -> Response {
+    if !crate::panel_api::from_panel(&h) {
+        return forbidden();
+    }
+    json_answer(
+        blocking(move || {
+            let g = own_game(&st)?;
+            let name = remix(&g.dir, &super::communitylib::lib_dir(), &r.name, Some(r.to.as_str())).map_err(|e| Fail::new(StatusCode::OK, e))?;
+            Ok(json!({"ok": true, "name": name, "message": format!("Made {name}, your own copy of {}. Share it when you've made it yours.", r.name)}))
+        })
+        .await,
+    )
+}
+
+pub fn routes() -> Router<Shared> {
+    Router::new()
+        .route("/api/tools/community/publish-weapon/:name", get(api_ready).post(api_publish).layer(axum::extract::DefaultBodyLimit::max(16 << 20)))
+        .route("/api/tools/community/remix-weapon", post(api_remix))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn tmp(tag: &str) -> PathBuf {
+        let d = std::env::temp_dir().join(format!("ls-wkind-{tag}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        d
+    }
+
+    #[test]
+    fn packs_under_the_namespace_and_installs_as_a_block() {
+        let mut w = weapons::defaults("plasma");
+        w.model_v = "models/mine/v_plasma.mdl".into();
+        w.model_p = "models/p_ak47.mdl".into();
+        w.snd_fire = "mine/fire1.wav weapons/ak47-1.wav".into();
+        let (p, files) = pack(&w, "gb42");
+        assert_eq!(p.name, "gb42_plasma");
+        assert_eq!(p.model_v, "models/lsw/gb42/v_plasma.mdl");
+        assert_eq!(p.model_p, "models/p_ak47.mdl", "the game's own stays");
+        assert_eq!(p.snd_fire, "lsw/gb42/fire1.wav weapons/ak47-1.wav");
+        assert_eq!(files.len(), 2);
+        assert!(is_shared_name("gb42_plasma") && !is_shared_name("plasma") && !is_shared_name("gb_x"));
+        assert_eq!(shared_name("gb123456789", "a_very_long_weapon_name").len(), weapons::MAX_NAME);
+
+        // install: only the uploader's names, files copied, a block; uninstall takes it all off
+        let src = tmp("src");
+        let game = tmp("game");
+        std::fs::create_dir_all(src.join("weapons")).unwrap();
+        std::fs::write(src.join(PACK_INI), weapons::write("", &[p.clone()])).unwrap();
+        std::fs::create_dir_all(src.join("models/lsw/gb42")).unwrap();
+        std::fs::write(src.join("models/lsw/gb42/v_plasma.mdl"), b"IDST").unwrap();
+        assert!(install_block(&game, &src, "mod-9", "gb7").unwrap_err().contains("isn't named"));
+        let (names, _) = install_block(&game, &src, "mod-9", "gb42").unwrap();
+        assert_eq!(names, vec!["gb42_plasma"]);
+        assert!(game.join("models/lsw/gb42/v_plasma.mdl").is_file());
+        let (own, installed) = weapons::split(&read_ini(&game));
+        assert!(own.is_empty() && installed.len() == 1);
+        // remix: your own copy, the shared one stays
+        let lib = tmp("lib");
+        assert_eq!(remix(&game, &lib, "gb42_plasma", None).unwrap(), "plasma");
+        let (own, installed) = weapons::split(&read_ini(&game));
+        assert_eq!((own.len(), installed.len()), (1, 1));
+        uninstall(&game, "mod-9").unwrap();
+        assert!(!game.join("models/lsw/gb42/v_plasma.mdl").exists());
+        let (own, installed) = weapons::split(&read_ini(&game));
+        assert_eq!((own.len(), installed.len()), (1, 0));
+        for d in [src, game, lib] {
+            let _ = std::fs::remove_dir_all(d);
+        }
+    }
+
+    #[test]
+    fn needs_travel_with_a_shared_weapon_and_used_by_guards_uninstall() {
+        // a cluster grenade needs its bomblet; a mode switch needs its other half
+        let ini = "[cluster]\nname = Cluster\nprojectile = grenade\nproj_split = bomb\nfx_impact = sprite sprite=sprites/mine/boom.spr\n[bomb]\nname = Bomb\npart = 1\nprojectile = grenade\n[lone]\nname = Lone\non_secondary = mode to=ghost\n";
+        let list = with_needs(ini, "cluster").unwrap();
+        assert_eq!(list.iter().map(|w| w.name.as_str()).collect::<Vec<_>>(), vec!["cluster", "bomb"]);
+        assert!(with_needs(ini, "lone").unwrap_err().contains("ghost"));
+        let (p, files) = pack(&list[0], "gb5");
+        assert_eq!(p.more["proj_split"], "gb5_bomb");
+        assert_eq!(p.more["fx_impact"], "sprite sprite=sprites/lsw/gb5/boom.spr");
+        assert!(files.iter().any(|(f, _)| f == "sprites/mine/boom.spr"));
+
+        // installed as one block: both weapons; a mode offering one, and your own weapon needing
+        // one, keep it from being removed
+        let src = tmp("nsrc");
+        let game = tmp("ngame");
+        std::fs::create_dir_all(src.join("weapons")).unwrap();
+        let shared: Vec<Weapon> = list.iter().map(|w| pack(w, "gb5").0).collect();
+        std::fs::write(src.join(PACK_INI), weapons::write("", &shared)).unwrap();
+        let (names, _) = install_block(&game, &src, "mod-5", "gb5").unwrap();
+        assert_eq!(names.len(), 2);
+        assert!(used_by(&game, "mod-5").is_empty());
+        let cfg = game.join(weapons::MODES_DIR);
+        std::fs::write(cfg.join("mymode.weapons.ini"), "gb5_cluster 3000 any buy\n").unwrap();
+        assert_eq!(used_by(&game, "mod-5"), vec!["the mode mymode"]);
+        assert!(uninstall(&game, "mod-5").unwrap_err().contains("mymode"));
+        std::fs::remove_file(cfg.join("mymode.weapons.ini")).unwrap();
+        std::fs::write(cfg.join("loot.ini"), "lsw:gb5_bomb 10 ; a drop\n").unwrap();
+        assert_eq!(used_by(&game, "mod-5"), vec!["loot.ini"]);
+        std::fs::remove_file(cfg.join("loot.ini")).unwrap();
+        let text = read_ini(&game);
+        std::fs::write(game.join(FILE_REL), format!("[mine]\nname = Mine\non_hit = spawn proj=gb5_bomb\n{text}")).unwrap();
+        assert_eq!(used_by(&game, "mod-5"), vec!["your weapon mine"]);
+        assert!(uninstall(&game, "mod-5").is_err());
+        let _ = std::fs::remove_dir_all(&src);
+        let _ = std::fs::remove_dir_all(&game);
+    }
+
+    #[test]
+    fn weapon_logic_is_only_a_weapons_and_only_its_own() {
+        use super::super::studio;
+        let game = tmp("logic");
+        let cfg = game.join("addons/amxmodx/configs");
+        std::fs::create_dir_all(cfg.join("gamemodes")).unwrap();
+        std::fs::create_dir_all(game.join("addons/amxmodx/plugins")).unwrap();
+        std::fs::write(cfg.join("gamemodes/modes.ini"), "classic  \"Classic\"  \"\"  \"\"  \"\"\n").unwrap();
+        studio::register_weapon_logic(&cfg, "disc", "uid-a", "lsw_disc", "studio_lsw_disc").unwrap();
+        // a rebuild is fine; another weapon, or another graph, with that id isn't
+        studio::register_weapon_logic(&cfg, "disc", "uid-a", "lsw_disc", "studio_lsw_disc").unwrap();
+        assert!(studio::register_weapon_logic(&cfg, "other", "uid-a", "lsw_disc", "studio_lsw_disc").is_err());
+        assert!(studio::register_weapon_logic(&cfg, "disc", "uid-b", "lsw_disc", "studio_lsw_disc").is_err());
+        // a mode's id is taken, and a weapon logic's id is taken for a mode
+        assert!(studio::register_weapon_logic(&cfg, "disc", "uid-a", "classic", "studio_classic").is_err());
+        let graphs = tmp("logicgraphs");
+        assert!(super::super::communitylib::mode_clash(&game, &graphs, &[], "lsw_disc", super::super::community::Model::Mod, 7).is_some());
+        assert_eq!(studio::weapon_logic_line(&game, "studio_lsw_disc"), Some(("disc".into(), "uid-a".into())));
+        // uninstall: only the line of that weapon and uid
+        std::fs::write(game.join("addons/amxmodx/plugins/studio_lsw_disc.amxx"), b"x").unwrap();
+        assert!(!studio::uninstall_weapon_logic(&game, "studio_lsw_disc", Some("other"), None).unwrap());
+        assert!(!studio::uninstall_weapon_logic(&game, "studio_lsw_disc", Some("disc"), Some("uid-b")).unwrap());
+        assert!(game.join("addons/amxmodx/plugins/studio_lsw_disc.amxx").is_file());
+        assert!(studio::uninstall_weapon_logic(&game, "studio_lsw_disc", Some("disc"), Some("uid-a")).unwrap());
+        assert!(!game.join("addons/amxmodx/plugins/studio_lsw_disc.amxx").exists());
+        assert!(studio::weapon_logic_line(&game, "studio_lsw_disc").is_none());
+        // a weapon's block coming off takes its logic along (weaponsend::drop_block)
+        studio::register_weapon_logic(&cfg, "gb5_disc", "u", "lsw_gb5_disc", "studio_lsw_gb5_disc").unwrap();
+        studio::uninstall_logic_of(&game, &["gb5_disc".to_string()]).unwrap();
+        assert!(studio::weapon_logic_line(&game, "studio_lsw_gb5_disc").is_none());
+        let _ = std::fs::remove_dir_all(&game);
+        let _ = std::fs::remove_dir_all(&graphs);
+    }
+
+    #[test]
+    fn a_mode_package_or_server_send_cant_be_weapon_logic() {
+        let src = tmp("modelogic");
+        std::fs::write(src.join("x.graph.json"), r#"{"schema":"loner-strike/graph","version":4,"mode":{"id":"lsw_x","name":"X","weapon":"x"},"nodes":[],"edges":[]}"#).unwrap();
+        let e = super::super::communitylib::mode_graph(&src).unwrap_err();
+        assert!(e.contains("weapon's logic"), "{e}");
+        let _ = std::fs::remove_dir_all(&src);
+    }
+
+    #[test]
+    fn logic_graphs_travel_renamed_with_their_files() {
+        let g = super::super::studio::graph::parse(
+            r#"{"schema":"loner-strike/graph","version":4,"mode":{"id":"lsw_disc","name":"Disc logic","weapon":"disc"},"nodes":[{"id":"n1","type":"wpn.on_hit","pos":{"x":0,"y":0},"params":{"name":"disc"}},{"id":"n2","type":"fx.sprite_at","pos":{"x":300,"y":0},"params":{"sprite":"sprites/mine/zap.spr"}}],"edges":[]}"#,
+        )
+        .unwrap();
+        let (p, files) = pack_logic(&g, "gb9_disc", "gb9");
+        assert_eq!((p.mode.id.as_str(), p.mode.weapon.as_str()), ("lsw_gb9_disc", "gb9_disc"));
+        assert_eq!(p.nodes[0].params["name"], json!("gb9_disc"));
+        assert_eq!(p.nodes[1].params["sprite"], json!("sprites/lsw/gb9/zap.spr"));
+        assert_eq!(files, vec![("sprites/mine/zap.spr".to_string(), "sprites/lsw/gb9/zap.spr".to_string())]);
+        assert_eq!(logic_id("a_very_long_weapon_name_xx"), "lsw_a_very_long_weapon_n");
+    }
+
+    #[test]
+    fn a_mode_says_which_custom_weapons_it_needs() {
+        let g = super::super::studio::graph::parse(
+            r#"{"schema":"loner-strike/graph","version":4,"mode":{"id":"mymode","name":"My mode"},"weapons":[{"weapon":"gb5_disc","price":null,"team":null,"give":"buy"}],"nodes":[{"id":"n1","type":"player.give_weapon","pos":{"x":0,"y":0},"params":{"weapon":"lsw:gb5_medkit"}}],"edges":[]}"#,
+        )
+        .unwrap();
+        assert_eq!(weapons_used(&g), vec!["gb5_disc", "gb5_medkit"]);
+        let game = tmp("needsgame");
+        std::fs::create_dir_all(game.join(weapons::MODES_DIR)).unwrap();
+        std::fs::write(game.join(FILE_REL), "[gb5_disc]\nname = Disc\n").unwrap();
+        assert_eq!(weapons_missing(&game, &weapons_used(&g)), vec!["gb5_medkit"]);
+        let _ = std::fs::remove_dir_all(&game);
+    }
+
+    /// A tiny Half-Life map file: version 30, the entity lump, nothing else.
+    fn bsp(ents: &str) -> Vec<u8> {
+        let mut b = vec![0u8; 124];
+        b[0..4].copy_from_slice(&30u32.to_le_bytes());
+        let off = b.len() as u32;
+        b.extend_from_slice(ents.as_bytes());
+        b.push(0);
+        b[4..8].copy_from_slice(&off.to_le_bytes());
+        b[8..12].copy_from_slice(&(ents.len() as u32 + 1).to_le_bytes());
+        b
+    }
+
+    /// Writes a package's entries into a folder (what the installer unpacks).
+    fn unpack(dir: &Path, entries: &[(String, Vec<u8>)]) {
+        for (p, body) in entries {
+            let f = dir.join(p);
+            std::fs::create_dir_all(f.parent().unwrap()).unwrap();
+            std::fs::write(f, body).unwrap();
+        }
+    }
+
+    #[test]
+    fn refs_are_found_and_renamed_as_words() {
+        let t = "\"item\" \"lsw:plasma\"\n\"x\" \"xlsw:plasma lsw:Plasma lsw:disc_2 lsw: lsw:a-b\"";
+        let r = refs_in_text(t);
+        assert_eq!(r.into_iter().collect::<Vec<_>>(), vec!["a", "disc_2", "plasma"]);
+        let mut ren = BTreeMap::new();
+        ren.insert("plasma".to_string(), "gb5_plasma".to_string());
+        assert_eq!(rewrite_refs(t, &ren), "\"item\" \"lsw:gb5_plasma\"\n\"x\" \"xlsw:plasma lsw:gb5_plasma lsw:disc_2 lsw: lsw:a-b\"");
+    }
+
+    /// Weapon Studio across the studios (docs/WEAPONS.md §7.10): a weapon with its own model and
+    /// sound, used by a Game Mode Studio mode and placed as a map pickup, shared with both, installed
+    /// into a clean game where everything resolves; used-by keeps it while the map or mode is there;
+    /// a remix keeps the credit; a send to a server carries it.
+    #[test]
+    fn cross_studio_round_trip() {
+        let maker = tmp("x-maker");
+        let graphs = tmp("x-graphs");
+        // the weapon, with custom files, and a split child it needs
+        std::fs::create_dir_all(maker.join(weapons::MODES_DIR)).unwrap();
+        std::fs::create_dir_all(maker.join("models/mine")).unwrap();
+        std::fs::create_dir_all(maker.join("sound/mine")).unwrap();
+        std::fs::write(maker.join("models/mine/v_plasma.mdl"), b"IDST plasma").unwrap();
+        std::fs::write(maker.join("sound/mine/zap.wav"), b"RIFF zap").unwrap();
+        std::fs::write(maker.join(FILE_REL), "[plasma]\nname = Plasma\nmodel_v = models/mine/v_plasma.mdl\nsnd_fire = mine/zap.wav\nprojectile = plasma\nproj_split = spark\n[spark]\nname = Spark\npart = 1\nprojectile = plasma\n").unwrap();
+        // the mode and the map that use it, and a shared weapon from someone else the map also names
+        let g = super::super::studio::graph::parse(
+            r#"{"schema":"loner-strike/graph","version":4,"mode":{"id":"plasmawar","name":"Plasma war"},"weapons":[{"weapon":"plasma","price":null,"team":null,"give":"buy"}],"nodes":[{"id":"n1","type":"player.give_weapon","pos":{"x":0,"y":0},"params":{"weapon":"lsw:plasma"}}],"edges":[]}"#,
+        )
+        .unwrap();
+        let ents = "{\n\"classname\" \"worldspawn\"\n}\n{\n\"classname\" \"ls_weapon_spawner\"\n\"item\" \"lsw:plasma\"\n}\n{\n\"classname\" \"ls_weapon_spawner\"\n\"item\" \"lsw:gb7_disc\"\n}\n";
+        // (someone's shared disc, installed on the maker's computer)
+        let disc_src = tmp("x-disc");
+        std::fs::create_dir_all(disc_src.join("weapons")).unwrap();
+        std::fs::write(disc_src.join(PACK_INI), "[gb7_disc]\nname = Disc\nprojectile = plasma\n").unwrap();
+        install_block(&maker, &disc_src, "mod-7", "gb7").unwrap();
+
+        // what each declares: your own packed under your name, the shared one by name
+        let mode_used: BTreeSet<String> = weapons_used(&g).into_iter().collect();
+        let mb = bundle(&maker, &graphs, &mode_used, Some("gb42"), true).unwrap();
+        assert_eq!(mb.from, vec!["plasma", "spark"], "the split child comes along");
+        assert_eq!(mb.renames["plasma"], "gb42_plasma");
+        assert!(mb.declared.is_empty());
+        let map_used = refs_in_text(ents);
+        let wb = bundle(&maker, &graphs, &map_used, Some("gb42"), false).unwrap();
+        assert_eq!(wb.declared, vec!["gb7_disc"]);
+        assert_eq!(wb.item_weapons().iter().map(|w| w.name.as_str()).collect::<Vec<_>>(), vec!["gb42_plasma"], "parts aren't listed");
+        assert!(wb.item_weapons()[0].model && wb.item_weapons()[0].sounds == 1);
+        // your own weapons need your account; a weapon this game doesn't have stops it
+        assert!(bundle(&maker, &graphs, &map_used, None, false).unwrap_err().contains("GameBanana"));
+        let mut ghost = map_used.clone();
+        ghost.insert("ghost".into());
+        assert!(bundle(&maker, &graphs, &ghost, Some("gb42"), false).unwrap_err().contains("ghost"));
+
+        // the packages: the map's entities and the mode's graph renamed to the shared names
+        let map_pkg = tmp("x-mappkg");
+        let mut entries = wb.entries(&maker, 64 << 20).unwrap();
+        entries.push(("maps/plasma_map.bsp".into(), super::super::creaturepack::bsp_with_entities(&bsp(ents), &wb.rewrite(ents)).unwrap()));
+        unpack(&map_pkg, &entries);
+        let packed_ents = super::super::creaturepack::bsp_entities(&std::fs::read(map_pkg.join("maps/plasma_map.bsp")).unwrap()).unwrap();
+        assert!(packed_ents.contains("lsw:gb42_plasma") && packed_ents.contains("lsw:gb7_disc") && !packed_ents.contains("lsw:plasma\""));
+        assert!(map_pkg.join("models/lsw/gb42/v_plasma.mdl").is_file() && map_pkg.join("sound/lsw/gb42/zap.wav").is_file());
+        assert!(map_pkg.join("sprites/weapon_lsw_gb42_plasma.txt").is_file());
+        let mode_pkg = tmp("x-modepkg");
+        let mut gv = serde_json::to_value(&g).unwrap();
+        rewrite_graph(&mut gv, &mb.renames);
+        assert_eq!(gv["weapons"][0]["weapon"], json!("gb42_plasma"));
+        assert_eq!(gv["nodes"][0]["params"]["weapon"], json!("lsw:gb42_plasma"));
+        unpack(&mode_pkg, &mb.entries(&maker, 64 << 20).unwrap());
+
+        // a clean game: the mode's and the map's weapons go in as their blocks (the same weapon
+        // once), the shared disc is what Get fetches (here: its own block)
+        let player = tmp("x-player");
+        std::fs::create_dir_all(player.join(weapons::MODES_DIR)).unwrap();
+        assert!(read_pack(&mode_pkg, "gb9").is_err(), "named for who shared it");
+        assert_eq!(install_bundle(&player, &mode_pkg, "mod-100", "gb42").unwrap(), vec!["gb42_plasma", "gb42_spark"]);
+        assert!(install_bundle(&player, &map_pkg, "mod-200", "gb42").unwrap().is_empty(), "already there from the mode");
+        let deps_left = weapons_missing(&player, &wb.declared);
+        assert_eq!(deps_left, vec!["gb7_disc"]);
+        install_block(&player, &disc_src, "mod-7", "gb7").unwrap();
+        assert!(weapons_missing(&player, &wb.declared).is_empty());
+        let have: Vec<String> = weapons::parse(&read_ini(&player)).into_iter().map(|w| w.name).collect();
+        for n in ["gb42_plasma", "gb42_spark", "gb7_disc"] {
+            assert!(have.contains(&n.to_string()), "{n} resolves");
+        }
+        let w = weapons::parse(&read_ini(&player)).into_iter().find(|w| w.name == "gb42_plasma").unwrap();
+        assert_eq!(w.more["proj_split"], "gb42_spark");
+        assert!(player.join(&w.model_v).is_file() && player.join("sound").join(&w.snd_fire).is_file());
+
+        // used-by: the installed map and the mode's offers keep the weapons; a creature's drop too
+        std::fs::create_dir_all(player.join("maps")).unwrap();
+        std::fs::write(player.join("maps/plasma_map.bsp"), std::fs::read(map_pkg.join("maps/plasma_map.bsp")).unwrap()).unwrap();
+        std::fs::write(player.join(weapons::MODES_DIR).join("plasmawar.weapons.ini"), "gb42_plasma 3000 any buy\n").unwrap();
+        let u = used_by(&player, "mod-100");
+        assert!(u.contains(&"the map plasma_map".to_string()) && u.contains(&"the mode plasmawar".to_string()), "{u:?}");
+        assert!(uninstall(&player, "mod-100").is_err());
+        // (the mode going with its own block: only the map still counts)
+        let except = Except { maps: vec![], mode: "plasmawar".into(), creatures: true };
+        assert_eq!(used_by_except(&player, "mod-100", &except), vec!["the map plasma_map"]);
+        std::fs::remove_file(player.join("maps/plasma_map.bsp")).unwrap();
+        std::fs::write(player.join(super::super::creatures::FILE_REL), "[tank]\nbase = brute\ndrops = lsw:gb7_disc 50\n").unwrap();
+        assert_eq!(used_by(&player, "mod-7"), vec!["your creature tank"]);
+        assert!(uninstall(&player, "mod-7").unwrap_err().contains("tank"));
+
+        // remix keeps the credit
+        let lib = tmp("x-lib");
+        let mine = remix(&player, &lib, "gb42_plasma", Some("my_plasma")).unwrap();
+        assert_eq!(mine, "my_plasma");
+        let credits = super::super::communitylib::credits(&lib);
+        assert!(credits.contains_key(&credit_key("my_plasma")));
+
+        // send to a server: the map's weapons as its block, with the files their package wrote
+        let server = tmp("x-server");
+        let mut used = BTreeSet::new();
+        used.insert("gb42_plasma".to_string());
+        let v = super::super::weaponsend::carry_used(&player, &server, "map.plasma_map", &used).unwrap();
+        assert_eq!(v["types"], json!(["gb42_plasma", "gb42_spark"]));
+        assert!(server.join(&w.model_v).is_file());
+        assert_eq!(weapons::parse(&read_ini(&server)).len(), 2);
+        // the map isn't on the server: its block goes
+        assert!(super::super::weaponsend::prune(&server).unwrap());
+        assert!(weapons::parse(&read_ini(&server)).is_empty());
+        assert!(!server.join(&w.model_v).exists());
+        for d in [maker, graphs, disc_src, map_pkg, mode_pkg, player, lib, server] {
+            let _ = std::fs::remove_dir_all(d);
+        }
+    }
+
+    #[test]
+    fn only_the_named_member_provides_a_shared_weapon() {
+        use super::super::community::{Index, Item};
+        let w = |name: &str| ItemWeapon { name: name.into(), model: false, sounds: 0 };
+        let real = Item { kind: Kind::Weapon, gb: 10, name: "Disc".into(), owner_id: 7, weapons: vec![w("gb7_disc")], ..Default::default() };
+        let fake = Item { kind: Kind::Weapon, gb: 11, name: "Disc (not theirs)".into(), owner_id: 99, weapons: vec![w("gb7_disc")], ..Default::default() };
+        assert!(provides(&real, "gb7_disc") && !provides(&fake, "gb7_disc"));
+        assert!(!provides(&Item { owner_id: 0, ..real.clone() }, "gb7_disc"), "an unknown owner provides nothing");
+        let game = tmp("prov");
+        std::fs::create_dir_all(game.join(weapons::MODES_DIR)).unwrap();
+        // the impostor listed first: still the real one is picked; only the impostor: none
+        let idx = Index { schema: 1, items: vec![fake.clone(), real.clone()], ..Default::default() };
+        assert_eq!(deps(&["gb7_disc".into()], &idx, &game)[0].1.as_ref().map(|i| i.gb), Some(10));
+        let idx = Index { schema: 1, items: vec![fake], ..Default::default() };
+        assert!(deps(&["gb7_disc".into()], &idx, &game)[0].1.is_none());
+        let _ = std::fs::remove_dir_all(&game);
+    }
+
+    #[test]
+    fn weapon_logic_in_any_package_meets_the_mode_capability_gate() {
+        use super::super::community::{logic_gate, trust, Item};
+        let src = tmp("gate");
+        let logic = src.join(BUNDLE_LOGIC);
+        std::fs::create_dir_all(&logic).unwrap();
+        // no logic: nothing to ask
+        assert!(logic_gate(&src.join("none"), &[], &[]).unwrap().is_none());
+        std::fs::write(logic.join("lsw_gb7_disc.graph.json"), r#"{"schema":"loner-strike/graph","version":4,"mode":{"id":"lsw_gb7_disc","name":"Disc logic","weapon":"gb7_disc"},"nodes":[{"id":"n1","type":"wpn.on_hit","pos":{"x":0,"y":0},"params":{"name":"gb7_disc"}},{"id":"n2","type":"game.run_command","pos":{"x":300,"y":0},"params":{"command":"sv_gravity 200"}}],"edges":[]}"#).unwrap();
+        assert_eq!(logic_caps_in(&logic).unwrap(), vec!["server_commands"]);
+        // asked when the player hasn't said yes to it (and said that the listing hid it)
+        let ask = logic_gate(&logic, &[], &[]).unwrap().expect("asked");
+        assert_eq!(ask["riskCodes"], json!(["server_commands"]));
+        assert_eq!((ask["differs"].clone(), ask["logic"].clone()), (json!(true), json!(true)));
+        assert!(ask["needsConfirm"].as_str().unwrap().contains("logic"));
+        assert!(logic_gate(&logic, &["server_commands".into()], &["server_commands".into()]).unwrap().is_none());
+        // a graph that can't be read: nothing gets built
+        std::fs::write(logic.join("lsw_gb7_bad.graph.json"), "{not json").unwrap();
+        assert!(logic_gate(&logic, &[], &["server_commands".into()]).is_err());
+        // the trust question names it for a creature or weapon entry, as for a mode
+        for kind in [Kind::Creature, Kind::Weapon, Kind::Map] {
+            let it = Item { kind, logic_capabilities: vec!["server_commands".into()], ..Default::default() };
+            let t = trust(kind, Some(&it), false);
+            assert!(t.allowed && t.confirm.is_some() && t.risk_codes == vec!["server_commands"], "{kind:?}");
+            let plain = trust(kind, Some(&Item { kind, ..Default::default() }), false);
+            assert!(plain.confirm.is_none());
+        }
+        // a weapon bringing the creature types it spawns says so first
+        let it = Item { kind: Kind::Weapon, creatures: vec![super::super::creaturepack::ItemCreature { name: "gb42.imp".into(), model: false, sounds: 0 }], ..Default::default() };
+        let t = trust(Kind::Weapon, Some(&it), false);
+        assert!(t.allowed && t.confirm.as_deref().is_some_and(|c| c.contains("gb42.imp")));
+        let _ = std::fs::remove_dir_all(&src);
+    }
+
+    #[test]
+    fn a_failed_update_puts_the_old_weapons_back() {
+        // version 1 installed, kept; version 2 goes in (another body, another file); it fails:
+        // version 1 is back exactly, with its file, and nothing of version 2 is left
+        let game = tmp("upd-game");
+        let v1 = tmp("upd-v1");
+        let v2 = tmp("upd-v2");
+        let keep = tmp("upd-keep");
+        let lib = tmp("upd-lib").join("mod-9");
+        for (src, dmg, file) in [(&v1, "30", "v_one.mdl"), (&v2, "99", "v_two.mdl")] {
+            std::fs::create_dir_all(src.join("weapons")).unwrap();
+            std::fs::create_dir_all(src.join("models/lsw/gb42")).unwrap();
+            std::fs::write(src.join(format!("models/lsw/gb42/{file}")), file.as_bytes()).unwrap();
+            std::fs::write(src.join(PACK_INI), format!("[gb42_plasma]\nname = Plasma\ndamage = {dmg}\nmodel_v = models/lsw/gb42/{file}\n")).unwrap();
+        }
+        std::fs::create_dir_all(game.join(weapons::MODES_DIR)).unwrap();
+        std::fs::write(game.join(FILE_REL), "[mine]\nname = Mine\n").unwrap();
+        install_block(&game, &v1, "mod-9", "gb42").unwrap();
+        let before = read_ini(&game);
+        assert!(keep_block(&game, &lib, "mod-9", &keep).unwrap());
+        install_block(&game, &v2, "mod-9", "gb42").unwrap();
+        assert!(game.join("models/lsw/gb42/v_two.mdl").is_file() && !game.join("models/lsw/gb42/v_one.mdl").exists());
+        restore_kept(None, &game, &lib, "mod-9", &keep).unwrap();
+        let after = read_ini(&game);
+        let w = weapons::parse(&after).into_iter().find(|w| w.name == "gb42_plasma").unwrap();
+        assert_eq!(w.damage, 30.0);
+        assert!(game.join("models/lsw/gb42/v_one.mdl").is_file(), "its file is back");
+        assert!(!game.join("models/lsw/gb42/v_two.mdl").exists(), "the update's file went");
+        assert!(after.starts_with("[mine]\nname = Mine\n"), "your own part untouched: {after}");
+        assert_eq!(weapons::split(&after).1.len(), weapons::split(&before).1.len());
+        // the block can be taken off again as normal (its wrote line was kept)
+        uninstall(&game, "mod-9").unwrap();
+        assert!(!game.join("models/lsw/gb42/v_one.mdl").exists());
+        // nothing kept (the first version brought no weapons): the update's block just goes
+        let empty = tmp("upd-none");
+        install_block(&game, &v2, "mod-9", "gb42").unwrap();
+        restore_kept(None, &game, &lib, "mod-9", &empty).unwrap();
+        assert!(weapons::split(&read_ini(&game)).1.is_empty());
+        for d in [game, v1, v2, keep, empty] {
+            let _ = std::fs::remove_dir_all(d);
+        }
+    }
+
+    #[test]
+    fn a_weapon_that_spawns_a_creature_brings_it() {
+        let hl = tmp("cr-hl");
+        let game = hl.join("cstrike");
+        std::fs::create_dir_all(game.join(weapons::MODES_DIR)).unwrap();
+        std::fs::create_dir_all(hl.join("valve")).unwrap();
+        std::fs::write(game.join(FILE_REL), "[summoner]\nname = Summoner\non_secondary = creature type=imp count=1 | knockback force=200\n[caster]\nname = Caster\non_hit = spawn proj=summoner\n").unwrap();
+        std::fs::write(game.join(super::super::creatures::FILE_REL), "[imp]\nbase = zombie\nhp = 50\n").unwrap();
+        assert_eq!(super::super::weaponlayer::creature_types(&weapons::parse(&read_ini(&game))[0].more), vec!["imp"]);
+        // (through the weapons it needs too)
+        let mut used = BTreeSet::new();
+        used.insert("caster".to_string());
+        assert_eq!(creature_types_of(&game, &used), vec!["imp"]);
+        // packed: the creature under your name, the weapon pointing at it
+        let pack = cp::pack_types(&hl, "cstrike", &creature_types_of(&game, &used), "gb42").unwrap();
+        assert_eq!(pack.renames["imp"], "gb42.imp");
+        let mut b = bundle(&game, &tmp("cr-graphs"), &used, Some("gb42"), true).unwrap();
+        b.rename_creatures(&pack.renames);
+        let s = b.weapons.iter().find(|w| w.name == "gb42_summoner").unwrap();
+        assert_eq!(s.more["on_secondary"], "creature type=gb42.imp count=1 | knockback force=200");
+        // used-by: a weapon spawning a type keeps a creature block that brought it
+        assert_eq!(creature_users(&game, &["imp".to_string()], ""), vec!["your weapon summoner"]);
+        assert!(creature_users(&game, &["zed".to_string()], "").is_empty());
+        // a server: the weapon and the creature type it spawns, as their own blocks; both go with it
+        let server = tmp("cr-server");
+        std::fs::create_dir_all(server.join(weapons::MODES_DIR)).unwrap();
+        let mut one = BTreeSet::new();
+        one.insert("summoner".to_string());
+        let v = super::super::weaponsend::carry_used(&game, &server, "map.cr_map", &one).unwrap();
+        assert_eq!(v["creatures"], json!(["imp"]));
+        let cini = std::fs::read_to_string(server.join(super::super::creatures::FILE_REL)).unwrap();
+        assert!(cini.contains("weapons.map.cr_map") && cini.contains("[imp]"), "{cini}");
+        super::super::weaponsend::drop_block(&server, "map.cr_map").unwrap();
+        let cini = std::fs::read_to_string(server.join(super::super::creatures::FILE_REL)).unwrap_or_default();
+        assert!(!cini.contains("[imp]"), "{cini}");
+        for d in [hl, server] {
+            let _ = std::fs::remove_dir_all(d);
+        }
+    }
+
+    #[test]
+    fn a_prefab_carries_the_weapons_it_places() {
+        use std::io::Read;
+        let game = tmp("pf-game");
+        std::fs::create_dir_all(game.join(weapons::MODES_DIR)).unwrap();
+        std::fs::create_dir_all(game.join("models/mine")).unwrap();
+        std::fs::write(game.join("models/mine/w_plasma.mdl"), b"IDST").unwrap();
+        std::fs::write(game.join(FILE_REL), "[plasma]\nname = Plasma\nmodel_w = models/mine/w_plasma.mdl\n").unwrap();
+        // the editor's package: a prefab .map with a spawner of it
+        let zip_path = tmp("pf-out").join("p.zip");
+        {
+            let mut z = zip::ZipWriter::new(std::fs::File::create(&zip_path).unwrap());
+            z.start_file("prefabs/arena.map", zip::write::SimpleFileOptions::default()).unwrap();
+            z.write_all(b"{\n\"classname\" \"ls_weapon_spawner\"\n\"item\" \"lsw:plasma\"\n\"origin\" \"0 0 0\"\n}\n").unwrap();
+            z.finish().unwrap();
+        }
+        let text = cp::maps_text_in_zip(&zip_path).unwrap();
+        let used = refs_in_text(&text);
+        let b = bundle(&game, &tmp("pf-graphs"), &used, Some("gb42"), true).unwrap();
+        cp::repack_zip_with(&zip_path, &cp::Pack::default(), b.entries(&game, 1 << 20).unwrap(), &|t: &str| b.rewrite(t), 1 << 20).unwrap();
+        let mut z = zip::ZipArchive::new(std::fs::File::open(&zip_path).unwrap()).unwrap();
+        let mut map = String::new();
+        z.by_name("prefabs/arena.map").unwrap().read_to_string(&mut map).unwrap();
+        assert!(map.contains("lsw:gb42_plasma"), "{map}");
+        assert!(z.by_name(BUNDLE_INI).is_ok() && z.by_name("models/lsw/gb42/w_plasma.mdl").is_ok());
+        let _ = std::fs::remove_dir_all(&game);
+    }
+
+    #[test]
+    fn a_hostile_package_writes_nothing_outside() {
+        let src = tmp("hsrc");
+        let game = tmp("hgame");
+        std::fs::create_dir_all(src.join("weapons")).unwrap();
+        std::fs::write(src.join(PACK_INI), "[gb42_x]\nname = X\nmodel_v = models/../../evil.mdl\n").unwrap();
+        // (the check refuses the path before anything is copied)
+        assert!(install_block(&game, &src, "mod-1", "gb42").is_err());
+        assert!(!game.join(FILE_REL).exists());
+        let _ = std::fs::remove_dir_all(&src);
+        let _ = std::fs::remove_dir_all(&game);
+    }
+}

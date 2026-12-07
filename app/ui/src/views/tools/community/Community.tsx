@@ -15,7 +15,7 @@ import { getJson } from "../../../api";
 import { useToolArg } from "../../../stores/tools";
 import { useNav } from "../../../store";
 import type { GbJob } from "../../../types";
-import type { BrainNeeds, NeedLink, Needs } from "./communityApi";
+import type { BrainNeeds, NeedLink, Needs, WeaponAsk, WeaponNeed } from "./communityApi";
 import { Banner, BusyButton, LoadError, Segmented, useToast } from "../../../ui";
 import { errorText, useBusy } from "../common/api";
 import { useReportAddress } from "../common/address";
@@ -50,7 +50,7 @@ function fromArg(arg: string | null): { tab: Tab; map?: string; open?: { model: 
   if (first && (arg === "installed" || arg === "yours" || arg === "publish")) return { tab: "browse" };
   const [a, b] = [arg.split(":")[0], arg.split(":").slice(1).join(":")];
   if (a === "publish") return { tab: "publish", map: b || undefined };
-  if (a === "browse") return { tab: "browse", kind: ["map", "mode", "prefab", "spray", "texture", "creature"].includes(b) ? b : "all" };
+  if (a === "browse") return { tab: "browse", kind: ["map", "mode", "prefab", "spray", "texture", "creature", "weapon", "class"].includes(b) ? b : "all" };
   if (a === "yours") return { tab: "yours" };
   if (a === "installed") return { tab: "installed" };
   if ((a === "mod" || a === "spray") && /^\d+$/.test(b)) return { tab: "browse", open: { model: a === "mod" ? "Mod" : "Spray", id: Number(b) } };
@@ -149,7 +149,7 @@ function BrowseList({ onOpen, kind, setKind }: { onOpen: (e: Entry) => void; kin
       </p>
       <div className="toolbar cm-toolbar">
         <input className="search" type="search" aria-label={tx("searchCreations")} placeholder={tx("searchNamesAuthorsModes")} value={text} onChange={(e) => setText(e.target.value)} />
-        <Segmented label={tx("kind")} values="all map mode prefab spray texture creature" labels={[tx("kindAll"), tx("kindMaps"), tx("kindModes"), tx("kindPrefabs"), tx("kindSprays"), tx("kindTextures"), tx("kindCreatures")].join("|")} current={kind} onPick={setKind} />
+        <Segmented label={tx("kind")} values="all map mode prefab spray texture creature weapon class" labels={[tx("kindAll"), tx("kindMaps"), tx("kindModes"), tx("kindPrefabs"), tx("kindSprays"), tx("kindTextures"), tx("kindCreatures"), tx("kindWeapons"), tx("kindClasses")].join("|")} current={kind} onPick={setKind} />
         <label className="cm-sort">
           <span className="muted small-note">{tx("sort")}</span>
           <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label={tx("sort")}>
@@ -282,6 +282,27 @@ function ModeNeeds({ needs }: { needs: Needs }) {
   );
 }
 
+/** The shared custom weapons a creation uses (Weapon Studio): each with whether this game has it
+ *  and the Community weapon Get fetches it from (asked first). */
+function WeaponNeeds({ list, brings }: { list: WeaponNeed[]; brings: string[] }) {
+  return (
+    <div className="cm-needs" data-testid="cm-needs-weapons">
+      <h4>{tx("customWeapons")}</h4>
+      <ul>
+        {brings.map((n) => (
+          <li key={n}>{n} <span className="muted small-note">{tx("weaponComesWithIt")}</span></li>
+        ))}
+        {list.map((w) => (
+          <li key={w.name}>
+            {w.name} <span className={`tag ${w.have ? "cm-badge-bots" : "cm-trust-unreviewed"}`}>{w.have ? tx("youHaveIt") : tx("missing")}</span>{" "}
+            {!w.have && (w.item ? <span className="muted small-note">{tx("weaponFrom", { name: w.item.name || tx("pageNumber", { id: w.item.id }), author: w.item.author ?? "" })}</span> : <span className="muted small-note">{tx("weaponNotOnCommunity")}</span>)}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 const CHECKED_HELP = () => tx("checkedHelp");
 
 function Badges({ list, trust, listed }: { list: Entry["badges"]; trust?: Trust; listed?: boolean }) {
@@ -332,7 +353,7 @@ function Card({ e, onOpen }: { e: Entry; onOpen: () => void }) {
 
 // ---- one creation ----------------------------------------------------------------------------
 
-type Stage = { state: "idle" } | { state: "asking" } | { state: "installing"; job: string; got?: number; size?: number; message?: string } | { state: "done"; map: string | null; prefabs?: string[]; mode?: string; creatures?: string[]; message?: string } | { state: "failed"; message: string };
+type Stage = { state: "idle" } | { state: "asking" } | { state: "askingWeapons"; list: WeaponAsk[]; question: string } | { state: "installing"; job: string; got?: number; size?: number; message?: string } | { state: "done"; map: string | null; prefabs?: string[]; mode?: string; creatures?: string[]; weapons?: string[]; classes?: string[]; message?: string } | { state: "failed"; message: string };
 
 function CreationPage({ model, id, onBack }: { model: Model; id: number; onBack: () => void }) {
   const q = useQuery({ queryKey: ["tools", "community", "item", model, id], queryFn: ({ signal }) => details(model, id, signal), retry: false });
@@ -432,15 +453,24 @@ function Creation({ d }: { d: Details }) {
     };
   }, [stage.state === "installing" ? stage.job : null]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const go = async (confirmed: boolean) => {
+  // the answer to "get its custom weapons too?" (undefined: not asked yet)
+  const [withWeapons, setWithWeapons] = useState<boolean | undefined>(undefined);
+  // (the weapons question comes after the trust one: its answer keeps that one's)
+  const confirmedRef = useRef(false);
+  const go = async (confirmed: boolean, weapons: boolean | undefined = withWeapons) => {
     if (d.trust.confirm && !confirmed) return setStage({ state: "asking" });
-    setStage({ state: "installing", job: "" });
+    confirmedRef.current = confirmed;
+    setWithWeapons(weapons);
+    setStage({ state: "installing", job: "", message: weapons ? tx("gettingItsWeapons") : undefined });
     // exactly the risks the question showed (none when nothing was asked)
     const codes = confirmed ? (askCodes ?? d.trust.riskCodes ?? []) : [];
-    const r = await tryIt(d.model, d.id, confirmed, undefined, codes);
+    const r = await tryIt(d.model, d.id, confirmed, undefined, codes, weapons);
+    // it uses shared custom weapons this game doesn't have: asked before anything installs
+    if (!r.error && r.askWeapons?.length) return setStage({ state: "askingWeapons", list: r.askWeapons, question: serverText(r, "question") });
+    if (!r.error && (r.weaponsAdded?.length || r.missingWeapons?.length)) qc.invalidateQueries({ queryKey: ["tools", "weapons"] });
     // the mode's own graph does more than what was shown: asked again before anything installs
     if (!r.error && r.needsConfirm) {
-      setAsk(r.riskCodes?.length ? riskQuestion(r.riskCodes, !!r.differs) : r.needsConfirm);
+      setAsk(r.riskCodes?.length ? riskQuestion(r.riskCodes, !!r.differs, !!r.logic) : r.needsConfirm);
       setAskCodes(r.riskCodes ?? []);
       return setStage({ state: "asking" });
     }
@@ -457,9 +487,24 @@ function Creation({ d }: { d: Details }) {
       qc.invalidateQueries({ queryKey: ["tools", "creatures"] });
       return;
     }
+    if (!r.error && r.kind === "weapon") {
+      // Weapon Studio: a weapon goes into weapons.ini as its own block (no install job)
+      setStage({ state: "done", map: null, weapons: r.types ?? [], message: serverText(r, "message") });
+      qc.invalidateQueries({ queryKey: ["tools", "community", "library"] });
+      qc.invalidateQueries({ queryKey: ["tools", "weapons"] });
+      return;
+    }
+    if (!r.error && r.kind === "class") {
+      // Class Studio: a class goes into classes.ini as its own block (no install job)
+      setStage({ state: "done", map: null, classes: r.types ?? [], message: serverText(r, "message") });
+      qc.invalidateQueries({ queryKey: ["tools", "community", "library"] });
+      qc.invalidateQueries({ queryKey: ["tools", "classes"] });
+      qc.invalidateQueries({ queryKey: ["tools", "weapons"] });
+      return;
+    }
     if (!r.error && r.kind === "mode") {
       // a Game Mode Studio mode, built on this computer (no install job)
-      setStage({ state: "done", map: null, mode: r.mode });
+      setStage({ state: "done", map: null, mode: r.mode, message: r.message ? serverText(r, "message") : undefined });
       qc.invalidateQueries({ queryKey: ["tools", "community"] });
       return;
     }
@@ -510,6 +555,7 @@ function Creation({ d }: { d: Details }) {
         <TrustNote trust={d.trust} listed={!!d.item} />
         {d.item?.map && <BotFacts d={d} />}
         {d.needs && <ModeNeeds needs={d.needs} />}
+        {((d.needsWeapons?.length ?? 0) > 0 || (d.kind !== "weapon" && (d.item?.weapons?.length ?? 0) > 0)) && <WeaponNeeds list={d.needsWeapons ?? []} brings={d.kind !== "weapon" ? (d.item?.weapons ?? []).map((w) => w.name) : []} />}
         {(d.item?.creatures?.length ?? 0) > 0 && (
           <div className="cm-needs" data-testid="cm-includes-creatures">
             <h4>{tx("includes")}</h4>
@@ -526,7 +572,25 @@ function Creation({ d }: { d: Details }) {
         )}
 
         <div className="cm-try">
-          {stage.state === "asking" && (ask || d.trust.confirm) ? (
+          {stage.state === "askingWeapons" ? (
+            <div className="cm-confirm" role="alertdialog" aria-label={tx("beforeInstalling")} data-testid="cm-ask-weapons">
+              <p>{stage.list.some((w) => w.kind === "class") ? tx(stage.list.some((w) => w.kind !== "class") ? "usesWeaponsClassesQuestion" : "usesClassesQuestion") : tx("usesWeaponsQuestion")}</p>
+              <ul>
+                {stage.list.map((w) => (
+                  <li key={w.name}>
+                    <strong>{w.name}</strong>{" "}
+                    {w.item ? <span className="muted small-note">{tx("weaponFrom", { name: w.item.name || tx("pageNumber", { id: w.item.id }), author: w.item.author ?? "" })}</span> : <span className="muted small-note">{tx("weaponNotOnCommunity")}</span>}
+                    {w.note && <span className="muted small-note"> {w.note}</span>}
+                  </li>
+                ))}
+              </ul>
+              <div className="row">
+                <button className="btn primary" onClick={() => go(confirmedRef.current, true)}>{tx("getWeaponsToo")}</button>
+                <button className="btn" onClick={() => go(confirmedRef.current, false)}>{tx("installWithoutWeapons")}</button>
+                <button className="btn" onClick={() => setStage({ state: "idle" })}>{tx("cancel")}</button>
+              </div>
+            </div>
+          ) : stage.state === "asking" && (ask || d.trust.confirm) ? (
             <div className="cm-confirm" role="alertdialog" aria-label={tx("beforeInstalling")}>
               <p>{ask || trustConfirm(d.trust)}</p>
               <div className="row">
@@ -555,6 +619,7 @@ function Creation({ d }: { d: Details }) {
           ) : (stage.state === "done" && stage.mode) || (d.kind === "mode" && d.installed?.mode && stage.state !== "done") ? (
             <div className="stack-tight">
               <p className="cm-ok">{stage.state === "done" ? tx("builtComputerAddedModes") : tx("modesAlt")}</p>
+              {stage.state === "done" && stage.message && <p className="muted small-note" data-testid="cm-done-note">{stage.message}</p>}
               <div className="row cm-play">
                 <button className="btn primary" onClick={() => play(stage.state === "done" ? stage.mode : d.installed!.mode)}>{tx("playBots")}</button>
               </div>
@@ -565,6 +630,20 @@ function Creation({ d }: { d: Details }) {
               <div className="row">
                 <button className="btn primary" onClick={() => useNav.getState().go("tools", "creatures")}>{tx("openCreatureStudio")}</button>
                 <RemixCreatureButton name={(stage.state === "done" ? stage.creatures?.[stage.creatures.length - 1] : undefined) ?? d.item?.creatures?.[d.item.creatures.length - 1]?.name ?? ""} title={d.name} />
+              </div>
+            </div>
+          ) : (stage.state === "done" && stage.weapons) || (d.kind === "weapon" && d.installed && stage.state !== "done") ? (
+            <div className="stack-tight" data-testid="cm-weapon-done">
+              <p className="cm-ok">{stage.state === "done" ? stage.message || tx("addedWeapons") : tx("weaponsAlt")}</p>
+              <div className="row">
+                <button className="btn primary" onClick={() => useNav.getState().go("tools", "weapons")}>{tx("openWeaponStudio")}</button>
+              </div>
+            </div>
+          ) : (stage.state === "done" && stage.classes) || (d.kind === "class" && d.installed && stage.state !== "done") ? (
+            <div className="stack-tight" data-testid="cm-class-done">
+              <p className="cm-ok">{stage.state === "done" ? stage.message || tx("addedClasses") : tx("classesAlt")}</p>
+              <div className="row">
+                <button className="btn primary" onClick={() => useNav.getState().go("tools", "classes")}>{tx("openClassStudio")}</button>
               </div>
             </div>
           ) : stage.state === "done" && stage.prefabs ? (
@@ -578,7 +657,7 @@ function Creation({ d }: { d: Details }) {
             <p className="cm-ok"><Trans t={tx} k="installed" vars={{ sprayNote: d.kind === "spray" ? tx("pickGetMoreSprays") : "" }} /></p>
           ) : (
             <>
-              <button className="btn primary cm-tryit" disabled={!d.canTry || getting !== null} title={!d.canTry ? d.why || (d.trust.allowed ? undefined : trustNote(d.trust)) : undefined} onClick={() => go(false)}>{missingNeeds.length ? tx("justMode") : d.kind === "creature" ? tx("get") : tx("try")}</button>
+              <button className="btn primary cm-tryit" disabled={!d.canTry || getting !== null} title={!d.canTry ? d.why || (d.trust.allowed ? undefined : trustNote(d.trust)) : undefined} onClick={() => go(false)}>{missingNeeds.length ? tx("justMode") : d.kind === "creature" || d.kind === "weapon" || d.kind === "class" ? tx("get") : tx("try")}</button>
               {d.kind === "map" && d.item?.source && <RemixButton model={d.model} id={d.id} name={d.name} />}
               {missingNeeds.length > 0 && (
                 <button className="btn" disabled={!d.canTry || getting !== null} onClick={() => void getEverything()} title={tx("modePlusMapsContent")}>

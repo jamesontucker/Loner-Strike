@@ -210,7 +210,7 @@ With changes on, any single console line goes and is logged, but `quit`, `exit`,
   check change); `compile/install` (asks), `compile/logs` (read), `compile/logs/open` (asks),
   `compile/playtest-log` (change).
 
-## Tools (184)
+## Tools (205)
 R = read (works with changes off). C = needs Allow changes (edits to the open map or draft are undoable).
 A = needs Allow changes and may ask the person.
 
@@ -223,6 +223,8 @@ A = needs Allow changes and may ask the person.
 | Mode balance tester | `balance_reports` (R); `balance_start` (A: several runs at each skill); progress and stop: `health_progress`, `health_cancel` |
 | Map hints | `hints_read` (R); `hints_save`, `hints_import` (A) |
 | Game settings | `settings_list` (R); `settings_set` (C: saved or live) |
+| Weapon Studio (weapons, items, power-ups) | `weapon_list`, `weapon_read`, `weapon_schema` (every key, effect kind, behavior, trigger and cap), `weapon_visualize` (spread points, timeline, damage and shots to kill, projectile path), `weapon_check_file`, `weapon_servers`, `weapon_share_check`, `weapon_balance_result` (kills, K/D, time to kill, win share per weapon) (R); `weapon_save` (one weapon, the others kept), `weapon_test_fire` (C); `weapon_delete`, `weapon_send`, `weapon_balance` (a custom weapon against stock ones with bots, on a hidden server) (A). A weapon's logic graph is a Studio graph: the `studio_*` tools |
+| Class Studio (player classes) | `class_list` (with the schema: ranges, choices, ability keys, triggers, behaviors), `class_read`, `class_check` (with the player-model check), `class_viz` (speed, effective health, jump, knockback against stock and the other classes; the 60 s ability timeline), `class_modes`, `class_servers` (R); `class_create`, `class_update` (one class, the others kept), `class_try`, `class_set_modes` (C); `class_delete`, `class_send` (A). Publishing is done in the app |
 | Map editor: files | `editor_state` (brushes, entities, groups, world keys, visgroups and cordon under `editor`), `editor_list_entities`, `editor_history` (R); `editor_export_map`, `editor_history_jump`, `editor_undo`, `editor_redo` (C); `editor_new`, `editor_open`, `editor_import_map`, `editor_save` (A) |
 | Map editor: building | `editor_add_box`, `editor_add_cylinder`, `editor_add_shape` (box, cylinder, wedge, spike, cone, sphere, arch, torus with every setting), `editor_add_entity`, `editor_set_key`, `editor_set_keys`, `editor_transform` (move, turn, stretch, pivot, texture lock, scale lock), `editor_move_face`, `editor_extrude_face`, `editor_vertices` (move, split, merge corners), `editor_clip`, `editor_hollow`, `editor_carve`, `editor_merge`, `editor_snap`, `editor_delete`, `editor_duplicate`, `editor_array`, `editor_paste`, `editor_group` (group, ungroup, hide, lock, rename, move into), `editor_tie` (to an entity / back to the world), `editor_world` (WADs and worldspawn keys), `editor_replace`, `editor_arrange` (align, distribute), `editor_settings` (visgroups, cordon), `editor_command` (any editor op) (C); `editor_find` (by text, texture, class, value, touching, inside) (R) |
 | Map editor: the selection | `editor_selection` (R: what the person has selected: brush, entity and face ids, each in a few words, bounds, center, tool and view); `editor_select` (C: select things in the person's editor; not an edit, no undo step). Edit tools take `selection: true` (below) |
@@ -309,6 +311,129 @@ server browser, backups, map copy and nav learning are all reachable through `ap
 Long answers are cut to about 48 KB. Logs, traces, debugger events and plugin logs take a `cursor`;
 docs, code and files take an `offset`.
 
+## Make a weapon with an agent
+
+Weapon Studio's weapons, items and power-ups are one `weapons.ini` section each. An agent makes
+them with the same keys the studio's form writes (`weapon_schema` lists them all, with ranges), one
+weapon at a time: `weapon_save` changes one and leaves the others alone. Removing one, sending to
+servers and publishing ask the person first. Lists of effects and behaviors are written
+`kind key=value ... | kind ...` (`|` between entries: weapons.ini takes `;` as a comment).
+
+The translocator, step by step:
+
+1. Start from the example, or from scratch:
+
+   ```json
+   weapon_save {"name": "my_transloc", "from": "translocator", "weapon": {"display": "My Translocator"}}
+   ```
+
+   or every key by hand:
+
+   ```json
+   weapon_save {"name": "my_transloc", "weapon": {
+     "display": "My Translocator", "class": "pistol", "base": "usp", "fire_mode": "semi",
+     "damage": 0, "clip": 1, "reserve": 0, "rate": 0.6, "cost": 1000,
+     "projectile": "grenade", "proj_speed": 900, "proj_gravity": 0.8,
+     "more": {
+       "role": "movement", "ammo_use": 0,
+       "proj_bounces": 4, "proj_elastic": 0.45, "proj_friction": 0.3,
+       "proj_sticky": "world", "proj_life": 30, "proj_max": 1,
+       "on_secondary": "teleport telefrag=1",
+       "fx_trail": "trail color=80,160,255 size=4 life=0.6",
+       "fx_bounce": "sparks"
+     }}}
+   ```
+
+   The answer has the weapon as the game will hold it, and any problems (errors stop the save,
+   notes don't). `role: movement` keeps bots from fighting with it; `proj_max: 1` means a new disc
+   takes the old one away; `ammo_use: 0` means it never runs out.
+
+2. See how it flies: `weapon_visualize {"name": "my_transloc", "pitch": 15}` gives the disc's path
+   in a side view (`bounces`, `events` with each bounce and where it rests).
+
+3. Check a model or sound you want on it: `weapon_check_file {"path": "models/mine/v_disc.mdl",
+   "slot": "model_v", "weapon": "my_transloc"}` (a first-person model needs idle, shoot, reload and
+   draw like its base's). Import new files with the Content Browser's import first.
+
+4. Try it: start the game (Play, a map) and `weapon_test_fire {"name": "my_transloc"}` puts it in
+   the person's hands. Throw, then alt fire: they land where the disc is (a hull check finds room;
+   with `telefrag=1` whoever stands right there dies).
+
+5. Optional logic: anything the settings and behaviors don't cover goes in a logic graph, a Game
+   Mode Studio graph with id `lsw_my_transloc` and `mode.weapon: "my_transloc"`, made of weapon
+   events (On Weapon Fire, On Projectile Land, On Weapon Hit...) and any Studio node:
+   `studio_draft_open`, `studio_edit`, then `studio_compile`. It travels with the weapon when it's
+   shared or sent to a server.
+
+6. Offer it in modes (`app_call` POST `/api/tools/weapons/modes/save`), send it to servers
+   (`weapon_send`, asks), and check it's ready to share (`weapon_share_check`); publishing is done
+   in the app (a preview picture and the person's GameBanana account).
+
+Limits, the same as the studio says: only the game's keys (fire, alt fire, reload, use); alt actions
+look right only if the first-person model has the animations; behaviors run on the server, so online
+they show a ping late; effects and projectiles have per-shot, per-second and per-server caps.
+
+## Make a class with an agent
+
+Class Studio's player classes are one `classes.ini` section each (docs/CLASSES.md): a player model,
+stats, the weapons given, allowed and forbidden, up to three abilities on the game's own keys and
+passive triggers. An agent makes them with the same keys the studio's form writes (`class_list`
+answers with the schema: every range and choice), one class at a time: `class_create` and
+`class_update` leave the others alone. Removing one asks the person first, and so does sending
+classes to servers (`class_send`, with their files and custom weapons; `class_servers` lists what
+each server has), as with weapons. Publishing stays in the app. Abilities are Weapon Studio's behaviors (the same schema:
+`dash`, `jetpack`, `heal`, `double_jump`, `wall_climb`, `aura`, `scream`...) and their effects
+Weapon Studio's effects, written `kind key=value ... | kind ...` (`|` between entries).
+
+The scout, step by step:
+
+1. Start from the template, or from scratch:
+
+   ```json
+   class_create {"name": "my_scout", "from": "scout", "class": {"display": "My Scout"}}
+   ```
+
+   or every key by hand:
+
+   ```json
+   class_create {"name": "my_scout", "class": {
+     "display": "My Scout", "desc": "Fast and light. Dashes and jumps twice.",
+     "health": 90, "speed": 1.15, "gravity": 0.9, "jump": 1.2,
+     "weapons": "knife usp", "forbid": "awp g3sg1 sg550", "bot": "scout",
+     "abilities": [
+       {"behaviors": "dash force=700 up=120", "name": "Dash", "key": "flashlight", "cd": 6,
+        "snd": "player/pl_jump2.wav", "fx": "trail color=80,200,255 size=6 life=1", "bot": "move"},
+       {"behaviors": "double_jump jumps=1 up=300", "name": "Double jump", "key": "jump_air", "cd": 1, "bot": "move"}
+     ],
+     "triggers": {"on_kill": "heal hps=10", "fx_kill": "light color=80,255,120 size=100 life=0.3"}
+   }}
+   ```
+
+   The answer has the class as the game will hold it (numbers clamped to the game's ranges) and its
+   problems: errors stop the save, notes don't. Keys are the game's own: F (`flashlight`), N
+   (`nightvision`), T (`spray`), holding E (`use_hold`), jumping in the air (`jump_air`) or
+   `passive`; two abilities can't share a key. A custom weapon is `lsw:<name>` (Weapon Studio's).
+
+2. Check a player model before using it: `class_check {"name": "my_scout", "class": {"model":
+   "gb12_scout"}}` reads `models/player/gb12_scout/gb12_scout.mdl`: without the player's hitboxes
+   (head, chest, stomach, arms, legs) it's an error (headshots wouldn't count); missing animations
+   are named in a note (those show the stock pose).
+
+3. See how it compares: `class_viz {"name": "my_scout"}` gives its run speed (knife 287.5, rifle 254.2),
+   effective health against a rifle (and per weapon), jump height (60 units), against a stock player
+   and the other classes, and the 60 s timeline (a dash every 6 s, the double jump on every jump).
+
+4. Offer it in a mode: `class_set_modes {"mode": "classic", "pick": "menu", "when": "spawn",
+   "classes": [{"class": "my_scout", "team": "any"}]}` (Game Mode Studio modes keep the list in the
+   graph's `classes` instead). Without a list a mode offers no classes.
+
+5. Try it: start the game (Play, Classic) and `class_try {"name": "my_scout"}` makes the person a
+   scout; press F to dash, jump twice.
+
+Limits, the same as the studio says: abilities only on the game's own keys; no client prediction,
+so online a dash or a double jump shows a ping late; the VGUI team menu stays as it is (classes are
+picked from the `/class` menu).
+
 ## Debugging with an agent
 This is what we do ourselves, step by step, with an agent. Example: bots keep falling on surf_ski_2 and
 get stuck on cs_rats2.
@@ -374,7 +499,7 @@ Any other client: `http://127.0.0.1:<port>/mcp` (Streamable HTTP), with the head
    - Turn the setting off: it should fail to connect.
    - With the HTTP setup and a wrong token you should get 401, "Wrong or missing token…".
    - Restart Loner-Strike: the stdio setup should still connect, with no change to the config.
-2. **List tools.** In Claude Code, run `/mcp` and pick loner-strike. You should see 184 tools, 10 resources
+2. **List tools.** In Claude Code, run `/mcp` and pick loner-strike. You should see 205 tools, 10 resources
    and 5 prompts.
 3. **Read a map.** Ask: "Use loner-strike to tell me about de_dust2: its spawns, nav and whether bots know
    it". The agent should call `map_info`, `map_nav_summary` and `map_knowledge`. Settings > AI agents >

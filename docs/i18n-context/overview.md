@@ -1,6 +1,6 @@
 # overview: Radar maker (map overview)
 
-Tools, Map tools, Radar maker: makes a map's overview, the top-down picture spectators and
+Tools, Map extras, Radar maker: makes a map's overview, the top-down picture spectators and
 HLTV viewers see (overview mode and the small map in the corner). Map makers and server
 hosts draw one from the map, install it into the game and send it to players.
 

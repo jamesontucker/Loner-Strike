@@ -82,15 +82,15 @@ test("On this page is off on narrow screens; groups fold and remember; Something
   // a first visit: only Basics and the open topic's group are open
   await page.goto("/docs.html#demos");
   const open = () => page.locator('.group-btn[aria-expanded="true"] > span:first-child').allTextContents();
-  expect((await open()).map((t) => t.trim())).toEqual(["Basics", "Watch & inspect"]);
+  expect((await open()).map((t) => t.trim())).toEqual(["Basics", "Watch"]);
   await expect(page.locator("#tree a[href='#bot-styles']")).toBeHidden();
   // a viewer's own choices win next time: The bots opened, Basics closed
   await page.locator(".group-btn", { hasText: "The bots" }).click();
   await page.locator(".group-btn", { hasText: "Basics" }).click();
   await page.goto("/docs.html#map-editor");
   await page.reload();
-  expect((await open()).map((t) => t.trim())).toEqual(["The bots", "Create"]);
-  const watch = page.locator(".group-btn", { hasText: "Watch & inspect" });
+  expect((await open()).map((t) => t.trim())).toEqual(["The bots", "Studios"]);
+  const watch = page.locator(".group-btn", { hasText: "Watch" });
   await expect(watch).toHaveAttribute("aria-expanded", "false");
   await expect(page.locator("#tree a[href='#demos']")).toBeHidden();
   // search still finds what's in a closed group
@@ -99,7 +99,7 @@ test("On this page is off on narrow screens; groups fold and remember; Something
   await page.locator("#q").fill("");
   // opening a topic opens its group
   await page.goto("/docs.html#demos");
-  await expect(page.locator(".group-btn", { hasText: "Watch & inspect" })).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator(".group-btn", { hasText: "Watch" })).toHaveAttribute("aria-expanded", "true");
   // Something's wrong? from the sidebar's top, every link going somewhere
   await page.locator(".wrong-link").click();
   await expect(page.locator("#something-wrong")).toBeVisible();

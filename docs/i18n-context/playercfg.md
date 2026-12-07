@@ -1,6 +1,6 @@
 # playercfg: Crosshair & config
 
-Tools, Personalize, Crosshair & config: a builder for the player's own game settings: the
+Tools, Customize, Crosshair & config: a builder for the player's own game settings: the
 crosshair (drawn live as the game draws it), keys, mouse, network rates, video/HUD and sound.
 It writes the lines into the game's `userconfig.cfg`. Used by players.
 

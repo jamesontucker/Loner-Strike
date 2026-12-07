@@ -211,8 +211,8 @@ config kept inside „Zameriavač a config“ (players say config / cfg).
 
 Tools page: Editor máp · Doktor máp · Simulátor máp · Opravár navu · Callouty · Tvorca radaru ·
 Zameriavač a config · Ľudia botov · Tvorca sprejov · Prehliadač máp · Prehrávanie · Demá · Textúry
-a modely · Prehliadač obsahu; groups Tvoriť / Nástroje máp / Prispôsobenie / Sledovanie a prieskum
-/ Zdieľanie.
+a modely · Prehliadač obsahu; groups (renamed in 1.2, the new ones not translated yet) Studios / Test & fix /
+Map extras / Watch / Customize / Zdieľanie (Share).
 
 ## Editor and Studio terms
 

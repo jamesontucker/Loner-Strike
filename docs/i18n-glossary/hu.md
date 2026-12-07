@@ -596,7 +596,7 @@ Pan: „pásztázás” in the map editor (where move and pan appear together), 
 English | Hungarian | note
 recording (Replay) | felvétel | as in health.json
 map knowledge / bot knowledge | pályatudás / a botok pályatudása | as in health/nav
-Watch & inspect / Personalize / Map tools / Create / Share | Nézés és vizsgálat / Személyre szabás / Pályaeszközök / Alkotás / Megosztás | tool groups
+Studios / Test & fix / Map extras / Watch / Customize / Share | (English for now) / Megosztás | tool groups, renamed in 1.2, the new ones not translated yet
 sprite frame | képkocka | „{{number}}. képkocka”
 frame (camera, verb) | … a nézetbe | „Minden a nézetbe”, „A kijelölés a nézetbe”
 History & restore | Előzmények és visszaállítás |

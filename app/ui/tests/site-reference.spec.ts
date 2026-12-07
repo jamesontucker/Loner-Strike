@@ -223,7 +223,7 @@ test("a sidebar group's triangle opens its items (mouse and keyboard); rows with
   await expect(eg.locator("ul li a", { hasText: "Leaks" })).toBeVisible();
   // the docs sidebar: a group's button opens its topics
   await page.goto("/docs.html");
-  const g = page.locator('.group[data-group="Create"]');
+  const g = page.locator('.group[data-group="Studios"]');
   await g.locator(".chev").click();
   await expect(g.locator("ul li a").first()).toBeVisible();
   await expect(g.locator(".group-btn")).toHaveAttribute("aria-expanded", "true");
@@ -262,7 +262,8 @@ test("the map editor reference: every card says what it does and where it is; me
   await expect(save.locator(".k-mac")).toHaveText("⌘S");
   await expect(save.locator(".k-win")).toBeHidden();
   await expect(page.locator("#ed-playtest .keys").first()).toHaveText("F5");
-  await expect(page.locator("#ed-compile-panel .alt-keys")).toContainText("F9");
+  // (F9 too, in every key set)
+  await expect(page.locator("#ed-compile-panel")).toContainText("F9");
   // the choice is kept
   await page.reload();
   await expect(page.locator('.ed-os button[data-os="mac"]')).toHaveAttribute("aria-pressed", "true");

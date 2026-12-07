@@ -278,8 +278,8 @@ Community คอมมูนิตี้ · Add-ons ส่วนเสริม 
 turret kit ชุดป้อมปืน) · Badges ป้าย (แบดจ์) · Beta เบต้า. Transliterations are what Thai players and
 software say; nothing stays in Latin letters except nav.
 Other tools: Map doctor ตรวจสุขภาพแมพ · Map simulator จำลองแมพ · Bot people คนบอท (ตัวตนของบอท) ·
-Textures & models เท็กซ์เจอร์และโมเดล. Tools groups: Create สร้าง · Map tools เครื่องมือแมพ · Personalize
-ปรับแต่ง · Watch & inspect ดูและตรวจ · Share แชร์.
+Textures & models เท็กซ์เจอร์และโมเดล. Tools groups (renamed in 1.2, the new ones not translated yet):
+Studios · Test & fix · Map extras · Watch · Customize · Share แชร์.
 
 ## Map editor
 

@@ -597,6 +597,19 @@
   },
   "hintFacingAny": "any",
   "hintButtonNearest": "nearest",
+  "weaponPicker": {
+    "stock": "Stock weapons",
+    "yours": "Your weapons (Weapon Studio)",
+    "missing": "{{name}} (not in this game)",
+    "item": "{{name}} (item)",
+    "pick": "Pick a weapon or item…"
+  },
+  "classPicker": {
+    "missing": "{{name}} (not in this game)",
+    "any": "Any class",
+    "none": "None (takes the class away)",
+    "add": "Add a class…"
+  },
   "drafts": {
     "kept": "Unsaved changes to {{name}} were kept when Loner-Strike closed.",
     "keptWhen": "Unsaved changes to {{name}} from {{when}} were kept when Loner-Strike closed.",

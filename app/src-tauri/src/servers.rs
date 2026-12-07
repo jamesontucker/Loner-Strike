@@ -2987,6 +2987,8 @@ pub fn start(id: &str) -> Result<(), String> {
     let bots_changed = write_bots_line(&e).unwrap_or(false);
     // the creatures of maps that aren't on it any more go (tools/creaturesrv.rs)
     let bots_changed = crate::tools::creaturesrv::prune(&e.dir.join(&e.game)).unwrap_or(false) || bots_changed;
+    // (and their custom weapons' blocks: tools/weaponsend.rs)
+    let bots_changed = crate::tools::weaponsend::prune(&e.dir.join(&e.game)).unwrap_or(false) || bots_changed;
     if e.ls_listed {
         // the list checks the server itself, so once it's had time to load a map
         let address = e.connect();

@@ -804,7 +804,7 @@ const TOOLS_FOLD = "ls.toolsOpen";
 
 /**
  * Tools in the sidebar: its own group after Hosting. The group heading
- * folds it; under it Overview (the cards page), then the tools grouped Create / Map tools / Personalize / Watch & inspect / Share
+ * folds it; under it Overview (the cards page), then the tools grouped Studios / Test & fix / Map extras / Watch / Customize / Share
  * (views/tools/registry.tsx), each straight to its page. Opening a tool unfolds it.
  */
 function ToolsNav({ section, onOpen }: { section: Section; onOpen: (focus: string) => void }) {

@@ -1,0 +1,647 @@
+// The test range on screen: the simulation (sim.ts) drawn with three.js. The scene is in the game's
+// axes under one turned group. It draws only while something moves: a still range costs nothing,
+// and neither does one scrolled out of view or behind another window.
+
+import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { raw } from "../assets/modelMesh";
+import { more } from "../weapons/weaponsApi";
+import { ROOT_ROTATION } from "../viewer/coords";
+import { FxLayer } from "./fx";
+import { Figure, type Kit } from "./kits";
+import { add, len, MID, sub, type Actor, type Event, type Proj, type RangeSim, type V3 } from "./sim";
+
+export type View = "fp" | "side";
+export type Kits = { view: Kit | null; me: Kit | null; stock: Kit | null; target: Kit | null; gun: Kit | null; proj: Map<string, Kit | null>; item: Kit | null };
+export type Hooks = { onNote: (e: Extract<Event, { t: "note" }>) => void; onSound: (file: string) => void; onTick: () => void; onLost: () => void };
+
+type Person = { fig: Figure; gun: Figure | null; bar: HTMLDivElement; fill: HTMLElement };
+type Num = { el: HTMLSpanElement; at: V3; born: number; dx: number };
+type Guide = { o: THREE.Object3D; until: number };
+
+/** GoldSrc view-model axes to the camera's, mirrored left to right as cl_righthand 1 does */
+const VIEW_BASIS = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0));
+/** CS's 90 degrees across 4:3 */
+const FOV = 73.74;
+const ZOOM = [FOV, 55, 20];
+const three = (p: V3) => new THREE.Vector3(p[0], p[2], -p[1]);
+
+export class RangeStage {
+  private gl: THREE.WebGLRenderer;
+  private scene = new THREE.Scene();
+  private root = new THREE.Group();
+  private hands = new THREE.Scene();
+  private handRoot = new THREE.Group();
+  private cam = new THREE.PerspectiveCamera(FOV, 1.6, 2, 6000);
+  private handCam = new THREE.PerspectiveCamera(FOV, 1.6, 0.5, 400);
+  private close = new THREE.PerspectiveCamera(32, 1, 2, 4000);
+  private orbit: OrbitControls;
+  private fx: FxLayer;
+  private set = new THREE.Group();
+  private people = new Map<number, Person>();
+  private projs = new Map<number, { o: THREE.Object3D; fig?: Figure; spin: number }>();
+  private nums: Num[] = [];
+  private guides: Guide[] = [];
+  private viewFig: Figure | null = null;
+  private itemFig: Figure | null = null;
+  private view: View = "side";
+  private handMove: { seq: number; at: number } | null = null;
+  private shake = { amp: 0, at: 0, life: 1 };
+  private raf = 0;
+  private last = 0;
+  private tickAt = 0;
+  private slow = 0;
+  private gone = false;
+  private watch: IntersectionObserver;
+  private sized: ResizeObserver;
+  private seen = true;
+  private clock = 0;
+  private follow = new THREE.Vector3();
+  private back = 0;
+  private offs: (() => void)[] = [];
+  speed = 1;
+  inset = false;
+
+  constructor(
+    private box: HTMLElement,
+    canvas: HTMLCanvasElement,
+    private over: HTMLElement,
+    private kits: Kits,
+    private sim: RangeSim,
+    private hooks: Hooks,
+    private calm: boolean,
+  ) {
+    this.gl = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "low-power" });
+    this.gl.outputColorSpace = THREE.LinearSRGBColorSpace;
+    this.gl.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+    this.gl.autoClear = false;
+    this.scene.background = raw(0x59645a);
+    this.scene.fog = new THREE.Fog(raw(0x59645a), 1600, 4200);
+    this.root.rotation.set(...ROOT_ROTATION);
+    this.scene.add(this.root);
+    for (const s of [this.scene, this.hands]) {
+      s.add(new THREE.AmbientLight(0xffffff, 1.35));
+      s.add(new THREE.HemisphereLight(0xffffff, raw(0x8a8578), 1.2));
+      const sun = new THREE.DirectionalLight(0xffffff, 1.5);
+      sun.position.set(-0.6, 1, 0.8);
+      s.add(sun);
+    }
+    this.handRoot.matrixAutoUpdate = false;
+    this.handRoot.matrix.copy(VIEW_BASIS);
+    this.hands.add(this.handRoot);
+    this.fx = new FxLayer(() => this.wake(), calm);
+    this.root.add(this.set, this.fx.group);
+    this.orbit = new OrbitControls(this.cam, canvas);
+    this.orbit.enabled = false;
+    this.orbit.enablePan = false;
+    this.orbit.maxPolarAngle = Math.PI * 0.52;
+    const on = <K extends keyof HTMLElementEventMap>(el: EventTarget, k: K | string, f: (e: globalThis.Event) => void) => {
+      el.addEventListener(k, f);
+      this.offs.push(() => el.removeEventListener(k, f));
+    };
+    const turned = () => this.wake();
+    this.orbit.addEventListener("change", turned);
+    on(canvas, "webglcontextlost", (e) => {
+      e.preventDefault();
+      this.stop();
+      this.hooks.onLost();
+    });
+    on(document, "visibilitychange", () => (document.hidden ? this.stop() : this.wake()));
+    this.watch = new IntersectionObserver(([e]) => {
+      this.seen = e.isIntersecting;
+      if (this.seen) this.wake();
+      else this.stop();
+    });
+    this.watch.observe(box);
+    this.sized = new ResizeObserver(() => this.resize());
+    this.sized.observe(box);
+    this.setSim(sim);
+    this.resize();
+  }
+
+  // ---- what's on show -------------------------------------------------------------------------------
+
+  setSim(sim: RangeSim, keepCamera = false) {
+    this.sim = sim;
+    this.fx.clear();
+    this.nums.forEach((n) => n.el.remove());
+    this.nums = [];
+    this.guides.forEach((g) => this.drop(g.o));
+    this.guides = [];
+    for (const p of this.people.values()) this.dropPerson(p);
+    this.people.clear();
+    for (const p of this.projs.values()) p.fig ? p.fig.dispose() : this.drop(p.o);
+    this.projs.clear();
+    this.handMove = null;
+    this.shake.amp = 0;
+    const w = sim.setup.w;
+    const kinds = new Set<string>(["muzzle"]), files: string[] = [];
+    const texts = sim.setup.cls ? [...sim.setup.cls.abilities.map((a) => a.fx), ...Object.entries(sim.setup.cls.triggers).filter(([k]) => k.startsWith("fx_")).map(([, v]) => v)] : sim.setup.all.flatMap((x) => (x === w || more(w ?? x, "proj_split") === x.name ? Object.entries(x.more ?? {}).filter(([k]) => k.startsWith("fx_")).map(([, v]) => v) : []));
+    for (const t of texts) for (const m of t.matchAll(/(?:^|\|)\s*(\w+)|sprite=(\S+)/g)) m[2] ? files.push(m[2]) : kinds.add(m[1]);
+    const acts = sim.setup.cls ? [...sim.setup.cls.abilities.map((a) => a.behaviors), ...Object.values(sim.setup.cls.triggers)] : [];
+    if (w?.effect === "explode" || acts.some((a) => /\bexplode\b/.test(a))) kinds.add("explosion");
+    if (w && Number(more(w, "chain")) > 0) kinds.add("beam");
+    if (texts.join().length || w) this.fx.want(kinds, files);
+    this.buildSet();
+    if (!keepCamera) this.frameCamera();
+    this.wake();
+  }
+  setKits() {
+    for (const p of this.people.values()) this.dropPerson(p);
+    this.people.clear();
+    this.viewFig?.dispose();
+    this.viewFig = null;
+    this.itemFig?.dispose();
+    this.itemFig = null;
+    this.wake();
+  }
+  setView(v: View) {
+    this.view = v;
+    this.orbit.enabled = v === "side";
+    this.frameCamera();
+    this.wake();
+  }
+  /** a view-model sequence for a move, by the names view models use */
+  private handSeq(move: "idle" | "shoot" | "reload" | "draw") {
+    const k = this.kits.view;
+    return k?.find({ idle: /^idle/i, shoot: /^shoot|^fire/i, reload: /^reload|start_reload/i, draw: /^draw|deploy/i }[move]) ?? null;
+  }
+
+  private drop(o: THREE.Object3D) {
+    o.removeFromParent();
+    o.traverse((x) => {
+      const m = x as THREE.Mesh;
+      m.geometry?.dispose();
+      if (m.material) for (const k of Array.isArray(m.material) ? m.material : [m.material]) k.dispose();
+    });
+  }
+  private dropPerson(p: Person) {
+    p.gun?.dispose();
+    p.fig.dispose();
+    p.bar.remove();
+  }
+
+  /** the floor, the wall behind, lines every 5 m */
+  private buildSet() {
+    for (const o of [...this.set.children]) this.drop(o);
+    const s = this.sim, x1 = s.wall, x0 = -400, wide = 910;
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, wide * 2), new THREE.MeshLambertMaterial({ color: raw(0x77786c) }));
+    floor.position.set((x0 + x1) / 2, 0, 0);
+    const wall = new THREE.Mesh(new THREE.PlaneGeometry(wide * 2, 260), new THREE.MeshLambertMaterial({ color: raw(0x8d8775), side: THREE.DoubleSide }));
+    wall.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(-1, 0, 0)));
+    wall.position.set(x1, 0, 130);
+    const line = (pts: number[], hex: number) => {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+      return new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: raw(hex) }));
+    };
+    const faint: number[] = [], strong: number[] = [];
+    for (let y = -wide; y <= wide; y += 65) faint.push(x0, y, 0.2, x1, y, 0.2, x1 - 0.2, y, 0, x1 - 0.2, y, 260);
+    for (let z = 65; z < 260; z += 65) faint.push(x1 - 0.2, -wide, z, x1 - 0.2, wide, z);
+    for (let x = 0; x < x1; x += 39.37) (Math.round(x / 39.37) % 5 ? faint : strong).push(x, -wide, 0.25, x, wide, 0.25);
+    this.set.add(floor, wall, line(faint, 0x6b6c61), line(strong, 0xa19d86));
+  }
+
+  private frameCamera() {
+    const s = this.sim, c = this.cam;
+    this.clock = 0;
+    if (s.setup.cls) {
+      this.follow.copy(three(add(s.me.pos, [0, 24, 34])));
+      this.back = 150;
+      c.fov = 40;
+      c.position.copy(this.follow).add(new THREE.Vector3(this.back * 0.82, this.back * 0.22, this.back * 0.62));
+      this.orbit.target.copy(this.follow);
+    } else if (this.view === "side") {
+      // from the shooter's right, turned a little toward the wall: as close as keeps the shooter and
+      // the wall in the picture, whatever its shape
+      const item = !!s.item;
+      const a = item ? -120 : -10, far = item ? 30 : s.wall;
+      c.fov = 40;
+      c.updateProjectionMatrix();
+      const turn = item ? 0.5 : -0.3;
+      const mid = three([a + (far - a) * (item ? 0.5 : 0.56), 0, item ? 34 : 30]);
+      const ends = [a, far].flatMap((x) => [0, 92].map((z) => three([x, 0, z])));
+      const right = item ? 0.8 : 0.98;
+      for (let d = 120; d < 4000; d += 15) {
+        c.position.copy(mid).add(new THREE.Vector3(Math.sin(turn) * d, 14 + d * 0.16, Math.cos(turn) * d));
+        c.lookAt(mid);
+        c.updateMatrixWorld();
+        if (ends.every((e) => {
+          const p = e.clone().project(c);
+          return p.x > -0.9 && p.x < right && Math.abs(p.y) < 0.8 && p.z < 1;
+        })) break;
+      }
+      this.orbit.target.copy(mid);
+    }
+    c.near = 2;
+    c.updateProjectionMatrix();
+    if (this.orbit.enabled) this.orbit.update();
+    else c.lookAt(this.orbit.target);
+  }
+
+  private resize() {
+    const w = Math.max(1, this.box.clientWidth), h = Math.max(1, this.box.clientHeight);
+    this.gl.setSize(w, h, false);
+    for (const c of [this.cam, this.handCam]) {
+      c.aspect = w / h;
+      c.updateProjectionMatrix();
+    }
+    if (this.view === "side") this.frameCamera();
+    this.wake();
+  }
+
+  // ---- the loop ---------------------------------------------------------------------------------------
+
+  /** draws again, and goes on for as long as something moves */
+  wake() {
+    if (this.gone || this.raf || !this.seen || document.hidden) return;
+    this.last = 0;
+    this.raf = requestAnimationFrame(this.frame);
+  }
+  private stop() {
+    cancelAnimationFrame(this.raf);
+    this.raf = 0;
+  }
+
+  private frame = (now: number) => {
+    this.raf = 0;
+    if (this.gone) return;
+    const real = this.last ? Math.min((now - this.last) / 1000, 0.1) : 0.016;
+    // a slow computer: fewer particles, then fewer pixels
+    if (this.last && now - this.last > 45) {
+      if (++this.slow === 30) this.fx.quality = 0.5;
+      if (this.slow === 60) (this.gl.setPixelRatio(1), this.resize());
+    }
+    this.last = now;
+    const busy = this.sim.busy;
+    const dt = Math.min(real, 0.05) * this.speed;
+    if (busy || this.fx.busy || this.nums.length || this.guides.length || this.handMove) {
+      this.sim.advance(dt);
+      this.clock += dt;
+    }
+    this.events();
+    const moving = this.update(dt, real) || this.sim.busy || this.fx.busy || this.nums.length > 0 || this.guides.length > 0 || !!this.handMove;
+    this.render();
+    if (now - this.tickAt > 90 || !moving) {
+      this.tickAt = now;
+      this.hooks.onTick();
+    }
+    this.box.dataset.state = moving ? "playing" : "idle";
+    this.box.dataset.frames = String(Number(this.box.dataset.frames ?? 0) + 1);
+    if (moving && this.seen && !document.hidden) this.raf ||= requestAnimationFrame(this.frame);
+  };
+
+  private events() {
+    const s = this.sim;
+    for (const e of s.out.splice(0)) {
+      if (e.t === "fx") {
+        const f = e.fx;
+        if (f.kind === "shake" || f.kind === "fade") {
+          const mine = f.who === "self" || e.target === s.me.id || (f.who === "near" && len(sub(e.at, add(s.me.pos, [0, 0, MID]))) <= 300);
+          if (!mine) this.hooks.onNote({ t: "note", key: `their.${f.kind}` });
+          else if (this.calm) this.hooks.onNote({ t: "note", key: `your.${f.kind}` });
+          else if (f.kind === "shake") this.shake = { amp: f.size, at: s.t, life: f.life };
+          else this.flash(f.rgb, f.size / 255, f.life);
+          // seen in the side view too: the words say it
+          if (mine && this.view === "side") this.hooks.onNote({ t: "note", key: `your.${f.kind}` });
+        } else this.fx.play(f, e.at, e.to, e.normal);
+      } else if (e.t === "tracer") this.fx.tracer(e.at, e.to);
+      else if (e.t === "decal") this.fx.decal(e.at, e.normal, !!e.scorch);
+      else if (e.t === "boom") this.fx.explosion(e.at, 2, 15);
+      else if (e.t === "blast") this.blast(e.at, e.r);
+      else if (e.t === "hit") this.number(e.at, String(Math.max(1, Math.round(e.n))), e.kill ? "kill" : e.part === "head" ? "head" : "hit");
+      else if (e.t === "heal") this.number(e.at, `+${Math.max(1, Math.round(e.n))}`, "heal");
+      else if (e.t === "rope") this.fx.beam(add(s.me.pos, [0, 0, 40]), e.at, [0.8, 0.8, 0.8], 1, 0.25, { alpha: 0.65 });
+      else if (e.t === "view") {
+        const seq = this.handSeq(e.move);
+        if (seq != null) this.handMove = { seq, at: s.t };
+      } else if (e.t === "muzzle") {
+        if (this.kits.view && !s.item) {
+          const eye = s.eye(), d = s.aimDir();
+          this.fx.puff("sprites/muzzleflash1.spr", add(add(eye, d, this.view === "fp" ? 44 : 34), [0, -7, -6]), { size: this.view === "fp" ? 20 : 18, life: 0.05, rgb: [1, 0.85, 0.5] });
+        }
+      } else if (e.t === "sound") this.hooks.onSound(e.file);
+      else if (e.t === "note") this.hooks.onNote(e);
+    }
+  }
+
+  private flash(rgb: [number, number, number], alpha: number, life: number) {
+    const el = document.createElement("div");
+    el.className = "rg-flash";
+    el.style.background = `rgb(${rgb.join(",")})`;
+    this.over.prepend(el);
+    el.animate([{ opacity: alpha }, { opacity: 0 }], { duration: (life * 1000) / this.speed }).onfinish = () => el.remove();
+  }
+  private number(at: V3, text: string, kind: string) {
+    if (this.nums.length >= 24) this.nums.shift()!.el.remove();
+    const el = document.createElement("span");
+    el.className = `rg-num rg-${kind}`;
+    el.textContent = text;
+    this.over.append(el);
+    // (beside each other, not on top: left and right by turns)
+    const k = this.nums.filter((n) => this.sim.t - n.born < 0.6 && len(sub(n.at, at)) < 60).length;
+    this.nums.push({ el, at, born: this.sim.t, dx: (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 24 });
+    if (kind !== "heal") {
+      // the hit itself, where it landed
+      this.fx.puff("", at, { size: 7, life: 0.5, rgb: [1, 0.25, 0.1], fade: true });
+    }
+  }
+  /** a blast's reach: a ring on the floor and a faint ball (a guide, not the game's) */
+  private blast(at: V3, r: number) {
+    const g = new THREE.Group();
+    const circle = new THREE.BufferGeometry().setFromPoints(Array.from({ length: 65 }, (_, i) => new THREE.Vector3(Math.cos((i / 32) * Math.PI) * r, Math.sin((i / 32) * Math.PI) * r, 0)));
+    const line = new THREE.Line(circle, new THREE.LineDashedMaterial({ color: raw(0xffc14d), dashSize: 9, gapSize: 6 }));
+    line.computeLineDistances();
+    line.position.z = 1 - at[2];
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 14), new THREE.MeshBasicMaterial({ color: raw(0xff9a2a), transparent: true, opacity: 0.1, depthWrite: false }));
+    g.add(line, ball);
+    g.position.set(...at);
+    this.root.add(g);
+    if (this.guides.length > 5) this.drop(this.guides.shift()!.o);
+    this.guides.push({ o: g, until: this.sim.t + 1.4 });
+    this.hooks.onNote({ t: "note", key: "blast", vars: { r: Math.round(r), m: (r * 0.0254).toFixed(1) } });
+  }
+  private auraGuide: THREE.Line | null = null;
+
+  // ---- a frame's places and poses -------------------------------------------------------------------
+
+  private person(a: Actor): Person {
+    let p = this.people.get(a.id);
+    if (p) return p;
+    const kit = a.role === "stock" ? this.kits.stock ?? this.kits.me : a.role === "me" ? this.kits.me ?? this.kits.target : this.kits.target ?? this.kits.me;
+    const use = a.role === "extra" && a.team === "mine" ? this.kits.me ?? kit : kit;
+    const fig = new Figure(use!);
+    this.root.add(fig.group);
+    const bar = document.createElement("div");
+    bar.className = `rg-bar${a.team === "mine" ? " rg-mine" : ""}${a.role === "extra" ? " rg-extra" : ""}`;
+    const fill = document.createElement("i"), txt = document.createElement("b");
+    bar.append(fill, txt);
+    this.over.append(bar);
+    const gun = a.role === "me" && this.kits.gun ? new Figure(this.kits.gun) : null;
+    if (gun) fig.group.add(gun.group);
+    p = { fig, gun, bar, fill };
+    this.people.set(a.id, p);
+    return p;
+  }
+
+  /** the player model's sequence for what it's doing */
+  private actorSeq(a: Actor, k: Kit): { seq: number | null; t: number; loop: boolean } {
+    const t = this.sim.t;
+    if (a.hp <= 0 && a.diedAt >= 0) return { seq: k.pick(5) ?? k.find(/^death|^die/i), t: t - a.diedAt, loop: false };
+    if (!a.ground) return { seq: k.find(/^jump$/i) ?? k.pick(0), t: 0.35 + Math.max(0, t) % 0.4, loop: true };
+    const sp = Math.hypot(a.vel[0], a.vel[1]);
+    if (a.frozen > t) return { seq: k.pick(0), t: 0, loop: true };
+    if (sp > 140) return { seq: k.pick(2) ?? k.pick(1), t: t * Math.min(1.6, sp / 250), loop: true };
+    if (sp > 12 && (a.run || a.pace)) return { seq: k.pick(1), t, loop: true };
+    return { seq: k.pick(0) ?? k.find(/^idle/i), t, loop: true };
+  }
+
+  private project(p: V3): { x: number; y: number; ok: boolean } {
+    const v = three(p).project(this.cam);
+    return { x: ((v.x + 1) / 2) * this.box.clientWidth, y: ((1 - v.y) / 2) * this.box.clientHeight, ok: v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.2 };
+  }
+
+  /** returns whether something is still settling */
+  private update(dt: number, real: number): boolean {
+    const s = this.sim, t = s.t, fp = this.view === "fp" && !s.setup.cls;
+    let moving = false;
+    // the camera
+    if (fp) {
+      const eye = s.eye(), d = s.setup.w && !s.item ? s.aimDir() : ([1, 0, 0] as V3);
+      const look = s.item ? add(eye, [100, 0, -22]) : add(eye, this.kicked([d[0], d[1], Math.max(-0.5, Math.min(0.35, d[2]))]), 100);
+      this.cam.position.copy(three(eye));
+      this.cam.lookAt(three(look));
+      const want = ZOOM[Math.min(s.zoom, 2)];
+      if (Math.abs(this.cam.fov - want) > 0.1) {
+        this.cam.fov = want;
+        this.cam.updateProjectionMatrix();
+      }
+    } else if (s.setup.cls) {
+      // follows the player, a little back while something happens
+      // (between the two, when an enemy has stepped up)
+      const near = s.busy && s.target.pos[0] - s.me.pos[0] < 250 && s.target.pos[0] !== s.target.home[0] ? 80 : 0;
+      const want = three(add(s.me.pos, [near, 24, 34 + Math.min(10, s.me.pos[2] * 0.1)]));
+      const far = s.busy ? 290 : 150;
+      const k = 1 - Math.exp(-real * 5);
+      const delta = want.clone().sub(this.follow).multiplyScalar(k);
+      this.follow.add(delta);
+      this.cam.position.add(delta);
+      const arm = this.cam.position.clone().sub(this.follow);
+      const was = this.back;
+      this.back += (far - this.back) * k;
+      if (Math.abs(was - this.back) > 0.05) arm.multiplyScalar(this.back / was);
+      this.cam.position.copy(this.follow).add(arm);
+      this.orbit.target.copy(this.follow);
+      this.cam.lookAt(this.follow);
+      if (delta.length() > 0.05 || Math.abs(far - this.back) > 1) moving = true;
+    }
+    if (this.shake.amp > 0) {
+      const k = (t - this.shake.at) / this.shake.life;
+      if (k >= 1) this.shake.amp = 0;
+      else if (fp || s.setup.cls) {
+        const a = this.shake.amp * (1 - k) * 0.35;
+        this.cam.position.add(new THREE.Vector3(Math.sin(t * 91) * a, Math.sin(t * 77) * a, Math.sin(t * 103) * a));
+      }
+      moving = true;
+    }
+    this.cam.updateMatrixWorld();
+
+    // the players
+    // (nobody yet while the player models load)
+    for (const a of this.kits.me || this.kits.target ? s.actors : []) {
+      const p = this.person(a), o = p.fig.group;
+      o.position.set(a.pos[0], a.pos[1], a.pos[2] + MID);
+      // (a hit jolts the body back; the game blends its flinch over the walk, which alone looks odd)
+      const jolt = a.hp > 0 && t - a.flinch < 0.25 ? Math.sin(((t - a.flinch) / 0.25) * Math.PI) * 0.22 : 0;
+      o.rotation.set(0, -jolt, (a.yaw * Math.PI) / 180, "ZYX");
+      o.visible = !(fp && a.role === "me") && !(a.role === "target" && !!s.setup.cls && !this.targetShown()) && !(s.item && a.role === "target");
+      const m = this.actorSeq(a, p.fig.kit);
+      p.fig.pose(m.seq, m.t, m.loop);
+      p.fig.glow(a.shell && a.shell.until > t ? a.shell.rgb : null);
+      p.fig.fade(a.alpha);
+      p.gun?.pose(0, 0, true, (n) => p.fig.bone(n));
+      const at = this.project(add(a.pos, [0, 0, 84]));
+      const show = o.visible && at.ok && (a.role !== "stock") && (a.role !== "me" || a.hp < a.max || !!s.item);
+      p.bar.hidden = !show;
+      if (show) {
+        p.bar.style.transform = `translate(${Math.max(34, Math.min(this.box.clientWidth - 34, at.x)).toFixed(1)}px, ${Math.max(16, at.y).toFixed(1)}px) translate(-50%, -100%)`;
+        p.fill.style.width = `${Math.max(0, Math.min(100, (a.hp / a.max) * 100))}%`;
+        p.bar.lastElementChild!.textContent = String(Math.ceil(a.hp));
+      }
+    }
+
+    // the projectiles
+    for (const p of s.projs) {
+      let x = this.projs.get(p.id);
+      if (!x) {
+        x = this.makeProj(p);
+        this.projs.set(p.id, x);
+        for (const f of p.trail) this.fx.trail(p.id, { rgb: [f.rgb[0] / 255, f.rgb[1] / 255, f.rgb[2] / 255], width: f.size, life: f.life, alpha: f.bright / 255 });
+        if (p.glow) this.fx.trail(p.id, { rgb: p.w.projectile === "plasma" ? [0.31, 0.78, 1] : [0.86, 0.78, 0.63], width: 3, life: 0.8, alpha: 0.7 });
+      }
+      x.o.position.set(...p.pos);
+      const spin = Number(more(p.w, "proj_spin")) || 0;
+      if (spin) {
+        x.spin += spin * dt * (Math.PI / 180) * (p.stopped ? 0 : 1);
+        x.o.rotation.set(0, 0, x.spin);
+      } else if (!p.stopped && len(p.vel) > 1) x.o.rotation.set(0, -Math.atan2(p.vel[2], Math.hypot(p.vel[0], p.vel[1])), Math.atan2(p.vel[1], p.vel[0]), "ZYX");
+    }
+    for (const [id, x] of this.projs)
+      if (!s.projs.some((p) => p.id === id && !p.gone)) {
+        x.fig ? x.fig.dispose() : this.drop(x.o);
+        this.projs.delete(id);
+      }
+
+    // an item on the floor
+    if (s.item && this.kits.item) {
+      this.itemFig ??= new Figure(this.kits.item);
+      if (!this.itemFig.group.parent) this.root.add(this.itemFig.group);
+      this.itemFig.group.position.set(...s.item.pos);
+      this.itemFig.group.visible = s.item.taken < 0;
+      this.itemFig.pose(0, 0, true);
+    } else if (this.itemFig) this.itemFig.group.visible = false;
+
+    // guides: blasts, and an aura's reach
+    this.guides = this.guides.filter((g) => {
+      if (g.until > t) return true;
+      this.drop(g.o);
+      return false;
+    });
+    const au = s.aura && s.aura.until > t ? s.aura : null;
+    if (au && !this.auraGuide) {
+      const g = new THREE.BufferGeometry().setFromPoints(Array.from({ length: 65 }, (_, i) => new THREE.Vector3(Math.cos((i / 32) * Math.PI), Math.sin((i / 32) * Math.PI), 0)));
+      this.auraGuide = new THREE.Line(g, new THREE.LineDashedMaterial({ color: raw(au.hps >= 0 ? 0x7be08a : 0xff8060), dashSize: 0.06, gapSize: 0.04 }));
+      this.auraGuide.computeLineDistances();
+      this.root.add(this.auraGuide);
+    }
+    if (!au && this.auraGuide) {
+      this.drop(this.auraGuide);
+      this.auraGuide = null;
+    }
+    if (au) {
+      this.auraGuide!.position.set(s.me.pos[0], s.me.pos[1], s.me.pos[2] + 1);
+      this.auraGuide!.scale.set(au.r, au.r, 1);
+    }
+
+    // the effects
+    const e = this.cam.position;
+    this.fx.update(t, dt, [e.x, -e.z, e.y], (id) => s.projs.find((p) => p.id === id && !p.gone)?.pos ?? null);
+
+    // numbers: up and gone in 1.2 seconds
+    this.nums = this.nums.filter((n) => {
+      const age = t - n.born;
+      if (age > 1.2 || age < 0) {
+        n.el.remove();
+        return false;
+      }
+      const at = this.project(add(n.at, [0, 0, 6]));
+      n.el.hidden = !at.ok;
+      n.el.style.transform = `translate(${(at.x + n.dx).toFixed(1)}px, ${(at.y - (this.calm ? 22 : 22 + age * 26)).toFixed(1)}px) translate(-50%, -100%)`;
+      n.el.style.opacity = String(Math.min(1, (1.2 - age) * 3));
+      return true;
+    });
+
+    // the hands
+    if (this.kits.view && !this.viewFig) {
+      this.viewFig = new Figure(this.kits.view);
+      this.handRoot.add(this.viewFig.group);
+      // (read before they're needed)
+      for (const m of ["shoot", "reload", "draw"] as const) this.kits.view.anim(this.handSeq(m));
+      for (const k of [this.kits.target, this.kits.me]) for (const i of [0, 1, 2, 5]) k?.anim(k.pick(i));
+      this.kits.me?.anim(this.kits.me.find(/^jump$/i));
+    }
+    if (this.viewFig) {
+      if (this.handMove) {
+        const a = this.kits.view!.anim(this.handMove.seq);
+        const age = t - this.handMove.at;
+        if (a && age * (a.fps || 30) >= a.frames - 1) this.handMove = null;
+        else if (!a && age > 1) this.handMove = null;
+        else this.viewFig.pose(this.handMove.seq, age, false);
+      }
+      if (!this.handMove) this.viewFig.pose(this.handSeq("idle") ?? 0, 0, true);
+    }
+    return moving;
+  }
+
+  private kicked(d: V3): V3 {
+    const p = Math.asin(d[2]) + (this.sim.kick * Math.PI) / 180, h = Math.hypot(d[0], d[1]) || 1;
+    return [(d[0] / h) * Math.cos(p), (d[1] / h) * Math.cos(p), Math.sin(p)];
+  }
+  /** a class's range shows the enemy only while something reaches for one */
+  private targetShown() {
+    return this.sim.target.pos[0] !== this.sim.target.home[0] || this.sim.target.hp < this.sim.target.max || this.sim.busy;
+  }
+
+  private makeProj(p: Proj): { o: THREE.Object3D; fig?: Figure; spin: number } {
+    const file = p.w.proj_model.trim() || "models/rpgrocket.mdl";
+    if (/\.spr$/i.test(file)) {
+      const sheet = this.fx.sheet(file);
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: sheet.frames[0], blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }));
+      const im = sheet.frames[0].image as { width: number; height: number };
+      s.scale.set(sheet.real ? im.width * 0.5 : 14, sheet.real ? im.height * 0.5 : 14, 1);
+      // (its material only: the sprite's shape is three's own, shared)
+      s.geometry = s.geometry.clone();
+      this.root.add(s);
+      return { o: s, spin: 0 };
+    }
+    const kit = this.kits.proj.get(file);
+    if (kit) {
+      const fig = new Figure(kit);
+      fig.pose(0, 0, true);
+      this.root.add(fig.group);
+      return { o: fig.group, fig, spin: 0 };
+    }
+    const m = new THREE.Mesh(new THREE.SphereGeometry(3, 12, 8), new THREE.MeshLambertMaterial({ color: raw(0x9aa08c) }));
+    this.root.add(m);
+    return { o: m, spin: 0 };
+  }
+
+  private render() {
+    const { gl } = this, w = this.box.clientWidth, h = this.box.clientHeight;
+    gl.setViewport(0, 0, w, h);
+    gl.clear();
+    gl.render(this.scene, this.cam);
+    if (this.view === "fp" && this.viewFig && !this.sim.item && this.sim.zoom < 1) {
+      gl.clearDepth();
+      gl.render(this.hands, this.handCam);
+    }
+    // the target close up, in the corner
+    if (this.inset && this.sim.target) {
+      const iw = Math.round(Math.min(150, w * 0.26)), ih = Math.round(iw * 1.15);
+      const t = this.sim.target.pos;
+      this.close.aspect = iw / ih;
+      this.close.position.copy(three([t[0] - 150, t[1] - 70, t[2] + 62]));
+      this.close.lookAt(three([t[0], t[1], t[2] + 38]));
+      this.close.updateProjectionMatrix();
+      gl.setScissorTest(true);
+      // top right in first person (the gun is below), bottom right from the side
+      const x = w - iw - 10, y = this.view === "fp" ? h - ih - 10 : 10;
+      gl.setScissor(x, y, iw, ih);
+      gl.setViewport(x, y, iw, ih);
+      gl.clear();
+      gl.render(this.scene, this.close);
+      gl.setScissorTest(false);
+    }
+  }
+
+  dispose() {
+    this.gone = true;
+    this.stop();
+    this.offs.forEach((f) => f());
+    this.watch.disconnect();
+    this.sized.disconnect();
+    this.orbit.dispose();
+    for (const p of this.people.values()) this.dropPerson(p);
+    for (const p of this.projs.values()) p.fig ? p.fig.dispose() : this.drop(p.o);
+    this.guides.forEach((g) => this.drop(g.o));
+    if (this.auraGuide) this.drop(this.auraGuide);
+    for (const o of [...this.set.children]) this.drop(o);
+    this.viewFig?.dispose();
+    this.itemFig?.dispose();
+    this.fx.dispose();
+    this.over.replaceChildren();
+    this.gl.dispose();
+    // (the context goes now: a browser only keeps a few)
+    this.gl.forceContextLoss();
+  }
+}

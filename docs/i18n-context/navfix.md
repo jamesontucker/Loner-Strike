@@ -1,6 +1,6 @@
 # navfix: Nav fixer
 
-Tools, Map tools, Nav fixer: edits the bots' navigation mesh by hand: draw walkable areas the
+Tools, Test & fix, Nav fixer: edits the bots' navigation mesh by hand: draw walkable areas the
 bots' own learning missed (beams, ledges), link areas, mark one-way drops, split and move areas,
 flag crouch/jump spots, place map hints, and check that bots can reach everything. Used by map
 makers and server hosts with custom maps.

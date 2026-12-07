@@ -60,6 +60,9 @@ ALLOW = [
     "viewer/Models.tsx:uniform vec3 colour",  # GLSL source: the uniform name is set from JS
 ]
 
+# real key names in generated lists: the reference names ls_creature's keys as the map file spells them
+KEY_NAMES = re.compile(r"(?<=\btype)(,? )behaviour(?=,? path\b)")
+
 KEYLIKE = re.compile(r"^[a-z0-9_.,:/#\-]+( [a-z0-9_\-]+)*$")  # keys, class lists, routes
 
 
@@ -234,7 +237,8 @@ def main(argv):
                 continue  # a JSON key
             if not (sp[2] if len(sp) > 2 else prose(text)) or any(rel.endswith(f) and nd in text for f, nd in (x.split(":", 1) for x in ALLOW)):
                 continue
-            for m in WORD_RE.finditer(text):
+            # (blanked, not cut: the places stay right)
+            for m in WORD_RE.finditer(KEY_NAMES.sub(lambda k: " " * len(k.group(0)), text)):
                 hits += 1
                 line = src.count("\n", 0, a + m.start()) + 1
                 if not fix:

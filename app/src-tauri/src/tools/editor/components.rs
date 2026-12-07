@@ -282,6 +282,27 @@ mod tests {
         }
     }
 
+    /// Class Studio's map keys (gm_components): a weapon spawner and a pickup take classes (who
+    /// may take it), a class changer offers classes; the pickup's keys as the plugin reads them.
+    #[test]
+    fn class_keys_are_in_the_fgd_and_the_library() {
+        let fgd = crate::editor::fgd::parse(&crate::editor::fgd::shipped()).unwrap();
+        let class = |n: &str| fgd.iter().find(|k| k.name == n).unwrap_or_else(|| panic!("{n}"));
+        for (n, keys) in [("ls_weapon_spawner", &["classes", "item"][..]), ("ls_class_changer", &["classes", "team", "model"][..]), ("ls_pickup", &["classes", "kind", "life", "radius", "team", "model", "bots"][..])] {
+            for k in keys {
+                assert!(class(n).keys.iter().any(|x| x.name == *k), "{n} {k}");
+            }
+            assert_eq!(class(n).kind, "point");
+        }
+        assert_eq!(class("ls_class_changer").keys.iter().find(|x| x.name == "model").unwrap().default, "models/w_kevlar.mdl");
+        assert_eq!(class("ls_pickup").keys.iter().find(|x| x.name == "life").unwrap().default, "25");
+        assert_eq!(class("ls_pickup").keys.iter().find(|x| x.name == "radius").unwrap().default, "56");
+        let lib = library();
+        for n in ["ls_class_changer", "ls_pickup"] {
+            assert!(lib["components"].as_array().unwrap().iter().any(|c| c["class"] == n), "{n} in the palette");
+        }
+    }
+
     #[test]
     fn npcs_and_interactables_are_in_the_library_and_the_fgd() {
         let fgd = crate::editor::fgd::parse(&crate::editor::fgd::shipped()).unwrap();

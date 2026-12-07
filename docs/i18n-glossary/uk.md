@@ -378,7 +378,7 @@ Ordinals in Ukrainian have no suffix forms: write `key_ordinal_other` only ("к�
 | English | Ukrainian | Notes |
 |---|---|---|
 | Tool names | Редактор мап, Студія режимів, Студія істот, Студія плагінів, Лікар мап, Симулятор мап, Виправлення nav, Колаути, Конструктор радара, Приціл і конфіг, Особистості ботів, Конструктор спреїв, Переглядач мап, Реплей, Демо, Текстури й моделі, Спільнота | `tools:registry.*.label` |
-| Tools groups | Створення, Інструменти для мап, Під себе, Перегляд і аналіз, Поділитися | |
+| Tools groups | Studios, Test & fix, Map extras, Watch, Customize (renamed in 1.2, the new ones not translated yet), Поділитися (Share) | |
 | On the computer only | Лише на комп'ютері | badge |
 | recording (Replay) / bot thoughts / trace | запис / думки ботів / трасування | |
 | History & restore / version | Історія й відновлення / версія | |

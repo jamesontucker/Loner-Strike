@@ -147,9 +147,20 @@ public ev_death()
 {
 	if (!g_File)
 		return
-	new weapon[24]
+	new weapon[40]
 	read_data(4, weapon, charsmax(weapon))
-	fprintf(g_File, "K,%.2f,%d,%d,%d,%s^n", get_gametime(), read_data(1), read_data(2), read_data(3), weapon)
+	// (a custom weapon (Weapon Studio) by its own name, lsw_<name>, as the game's log names it)
+	new killer = read_data(1)
+	if (callfunc_begin("api_kill_weapon_id", "gm_customweapons.amxx") == 1)
+	{
+		new own[40]
+		callfunc_push_int(killer)
+		callfunc_push_array(own, charsmax(own), true)
+		callfunc_push_int(charsmax(own))
+		if (callfunc_end() > 0 && own[0])
+			copy(weapon, charsmax(weapon), own)
+	}
+	fprintf(g_File, "K,%.2f,%d,%d,%d,%s^n", get_gametime(), killer, read_data(2), read_data(3), weapon)
 }
 
 public ev_round_start()

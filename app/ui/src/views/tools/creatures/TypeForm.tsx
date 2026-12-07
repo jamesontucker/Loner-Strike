@@ -5,9 +5,10 @@
 
 import { useState, type ReactNode } from "react";
 import { Segmented, Switch } from "../../../ui";
-import type { Checked, Creature, Limits, ModelLook, Problem, Vec3 } from "./creaturesApi";
-import { ModelPicker, SoundTable } from "./Pickers";
-import { ANIM_WORDS, ATTACK_WORDS, BEHAVIOUR_WORDS, BLOOD_WORDS, CATEGORY_WORDS, HATES_WORDS, TARGET_WORDS, aggressionWords } from "./words";
+import { pairsOf, RESIST_CLASSES, type Checked, type Creature, type Limits, type ModelLook, type Problem, type Vec3 } from "./creaturesApi";
+import { WeaponPicker } from "../common/WeaponPicker";
+import { HatesPicker, ModelPicker, SoundTable } from "./Pickers";
+import { ANIM_WORDS, ATTACK_WORDS, BEHAVIOUR_WORDS, BLOOD_WORDS, CATEGORY_WORDS, TARGET_WORDS, aggressionWords } from "./words";
 import { tr, Trans, type Vars, serverText } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 
@@ -53,6 +54,48 @@ function Field({ name, note, problems, children }: { name: ReactNode; note?: Rea
         <Problems list={problems} />
       </div>
     </div>
+  );
+}
+
+const DROP_STOCK: [string, string][] = ["", "ak47", "m4a1", "awp", "mp5navy", "m3", "deagle", "usp", "vesthelm", "hegrenade"].map((x) => [x, x || tx("dropNothing")]);
+
+/** What it drops (up to 4, each with its chance) and how much each weapon class hurts it. */
+function WeaponsSection({ t, set, problems }: { t: Creature; set: <K extends keyof Creature>(k: K, v: Creature[K]) => void; problems: Problem[] }) {
+  const drops = pairsOf(t.drops);
+  const rows: [string, string][] = drops.length < 4 ? [...drops, ["", "25"]] : drops;
+  const writeDrops = (next: [string, string][]) => set("drops", next.filter(([i]) => i).map(([i, c]) => `${i} ${c}`).join(" "));
+  const resist = new Map(pairsOf(t.resist));
+  const writeResist = (cls: string, v: string) => {
+    const m = new Map(resist);
+    if (v === "" || Number(v) === 1) m.delete(cls);
+    else m.set(cls, v);
+    set("resist", RESIST_CLASSES.filter((c) => m.has(c)).map((c) => `${c} ${m.get(c)}`).join(" "));
+  };
+  return (
+    <>
+      <Field name={tx("drops")} note={tx("dropsNote")} problems={problems.filter((x) => x.field === "drops")}>
+        <div className="cs-drops" data-testid="cs-drops">
+          {rows.map(([item, chance], i) => (
+            <span className="cs-inline" key={i}>
+              <WeaponPicker className="cs-drop-pick" label={tx("dropItem", { n: i + 1 })} value={item} stock={DROP_STOCK} onChange={(v) => writeDrops(rows.map((r, j) => (j === i ? [v, r[1]] : r)))} />
+              <input className="search cs-numbox" type="number" min={1} max={100} value={chance} aria-label={tx("dropChance", { n: i + 1 })} onChange={(e) => writeDrops(rows.map((r, j) => (j === i ? [r[0], String(Math.max(1, Math.min(100, Math.round(Number(e.target.value) || 1))))] : r)))} />
+              <span className="muted cs-unit">%</span>
+            </span>
+          ))}
+        </div>
+      </Field>
+      <Field name={tx("resist")} note={tx("resistNote")} problems={problems.filter((x) => x.field === "resist")}>
+        <div className="cs-resist" data-testid="cs-resist">
+          {RESIST_CLASSES.map((c) => (
+            <label className="cs-inline" key={c}>
+              <span className="cs-resist-name">{tx(`class.${c}`)}</span>
+              <input className="search cs-numbox" type="number" min={0} max={4} step={0.25} placeholder="1" value={resist.get(c) ?? ""} aria-label={tx("resistTimes", { cls: tx(`class.${c}`) })} onChange={(e) => writeResist(c, e.target.value)} />
+              <span className="muted cs-unit">×</span>
+            </label>
+          ))}
+        </div>
+      </Field>
+    </>
   );
 }
 
@@ -261,7 +304,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
           </Field>
           {!t.friendly && (
             <Field name={tx("enemies")} note={tx("modesSetPerCreature")} problems={p("hates")}>
-              <Segmented label={tx("enemies")} values="all t ct" labels={Object.values(HATES_WORDS()).join("|")} current={t.hates} onPick={(v) => set("hates", v)} />
+              <HatesPicker value={t.hates} onChange={(v) => set("hates", v)} />
             </Field>
           )}
           <Field name={tx("runsHurt")} note={t.flee_hp > 0 ? tx("belowHealthComesBack", { round: Math.round(t.flee_hp * 100) }) : tx("neverRuns")} problems={p("flee_hp")}>
@@ -333,6 +376,8 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
           </Field>
         </>
       ))}
+
+      {sec("weapons", tx("hint.weapons", { drops: pairsOf(t.drops).length, resists: pairsOf(t.resist).length }), ["drops", "resist"], <WeaponsSection t={t} set={set} problems={p("drops", "resist")} />)}
 
       {sec("finerPoints", tx("hint.finerPoints"), [...ANIM_KEYS, "hull_min", "hull_max", "skin", "body", "fallback_glow"], (
         <>

@@ -25,6 +25,8 @@ pub mod server_tools;
 pub mod settings_tools;
 pub mod stdio;
 pub mod studio_tools;
+pub mod weapon_tools;
+pub mod class_tools;
 
 use crate::server::Shared;
 use axum::body::Bytes;

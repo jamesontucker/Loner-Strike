@@ -159,6 +159,17 @@
 	item(string) : "Item" : "table:default" : "ak47, deagle, vesthelm, he, hp:50, ammo ... or table:<name> to roll from a loot table."
 	respawn_secs(float) : "Comes back after" : 30 : "Seconds (0 = once per round)."
 	once(choices) : "Once per round" : 0 : "The weapon comes once per round, not again after it's taken." = [ 0 : "No" 1 : "Yes" ]
+	classes(string) : "Only for classes" : : "Only players of these classes may take it (Class Studio names, a space between, like medic tank). Empty: anyone."
+]
+
+@PointClass base(LsName, LsTeam) size(-8 -8 0, 8 8 8) color(255 200 80) studio("models/w_9mmarclip.mdl") = ls_pickup : "Something a player walking over it takes (a mode hears it in Picked Up, by its kind). It goes after a while and blinks its last 5 seconds."
+[
+	kind(string) : "Kind" : "generic" : "What it is, for the mode's Picked Up event (health, ammo, coin...)."
+	life(float) : "Lasts" : 25 : "Seconds before it goes."
+	radius(float) : "Pickup radius" : 56 : "How close a player has to walk (units)."
+	classes(string) : "Only for classes" : : "Only players of these classes may take it (Class Studio names, a space between). Empty: anyone."
+	model(studio) : "Model" : : "Empty: an ammo clip."
+	bots(choices) : "Bots take it" : 1 : "Bots go for it when it helps them." = [ 1 : "Yes" 0 : "No" ]
 ]
 
 @PointClass base(LsName, LsTarget, LsTier) size(-16 -16 0, 16 16 24) color(255 170 0) studio("models/w_weaponbox.mdl") = ls_loot_container : "A crate players hold USE on to open; it gives a few items from a loot table."
@@ -213,6 +224,12 @@
 	creature_dps_pct(float) : "Creature damage a second (share of health)" : 0.16 : "While on, on top: 0.16 = 16 % of a creature's full health."
 	player_dps(float) : "Player damage a second" : 4 : "While on, to players inside (never below 5 health)."
 	bots_auto(choices) : "Bots switch it on" : 1 : "A bot close by with money to spare pays for it when 6+ creatures are near." = [ 1 : "Yes" 0 : "No (only by the bots' brain)" ]
+]
+
+@PointClass base(LsName, LsTeam) size(-8 -8 0, 8 8 16) color(200 160 255) studio("models/w_kevlar.mdl") = ls_class_changer : "A spot where players change their class (Class Studio): USE at it opens the class menu, applied at once. Needs gm_classes and a mode that offers classes."
+[
+	classes(string) : "Classes" : : "Which classes it offers (Class Studio names, a space between, like medic tank). Empty: the ones the mode offers."
+	model(studio) : "Model" : "models/w_kevlar.mdl" : "What it looks like."
 ]
 
 @PointClass base(LsName, LsTeam) size(-8 -8 0, 8 8 16) color(220 60 60) studio("models/w_medkit.mdl") = ls_perk_machine : "Sells one perk for as long as the player lives (lost when downed). Hold USE at it to buy."

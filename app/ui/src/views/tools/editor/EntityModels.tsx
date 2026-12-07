@@ -4,6 +4,7 @@
 // lazily through the asset browser's model route (agent H) and cached; the box stays for
 // clicking (invisible) and as the fallback when a model isn't found. View > Models toggles.
 
+import { customModels, useCustomWeapons } from "../common/WeaponPicker";
 import { Billboard } from "@react-three/drei";
 import { useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useState } from "react";
@@ -26,12 +27,21 @@ const CREATURE_MODELS: Record<string, string> = {
   miniturret: "models/miniturret.mdl models/sentry.mdl", assassin: "models/hassassin.mdl", soldier: "models/hgrunt.mdl", gonarch: "models/big_mom.mdl",
 };
 
+const STOCK_W = new Set(["ak47", "m4a1", "awp", "scout", "famas", "galil", "aug", "sg552", "sg550", "g3sg1", "mp5", "p90", "ump45", "mac10", "tmp", "m3", "xm1014", "m249", "deagle", "usp", "glock18", "p228", "fiveseven", "elite", "hegrenade", "flashbang", "smokegrenade"]);
+
 /** The model file(s) a point entity shows in the game (null: none we can draw). Several paths,
  *  space-separated, are tried in order (a creature type's stand-ins). */
 export function modelOf(e: DocEntity, creatures: Creature[] = []): string | null {
   const m = keyOf(e.keys, "model")?.trim().replace(/\\/g, "/");
   if (m && /\.mdl$/i.test(m) && !m.includes("..")) return m.replace(/^\/+/, "");
   switch (e.classname) {
+    // a weapon spawner shows what it hands out: a custom weapon's or item's floor model, a stock
+    // weapon's w_ model (a loot table: the FGD's box)
+    case "ls_weapon_spawner": {
+      const item = keyOf(e.keys, "item")?.trim().toLowerCase() ?? "";
+      if (item.startsWith("lsw:")) return customModels.get(item.slice(4)) || "models/w_weaponbox.mdl";
+      return /^[a-z0-9]+$/.test(item) && STOCK_W.has(item) ? `models/w_${item}.mdl` : null;
+    }
     case "ls_barnacle":
       return "models/barnacle.mdl";
     // NPC-editor: an NPC with no model of its own is Barney (the FGD's default)
@@ -117,7 +127,10 @@ export function useEntityModel(e: DocEntity): Got {
   useEffect(() => {
     if (on && isCreature && !useKits.getState().creatures.length) void loadCreatures();
   }, [on, isCreature]);
+  // (a spawner of a custom weapon or item: its floor model, once the list is read)
+  const custom = useCustomWeapons();
   const path = on ? modelOf(e, creatures) : null;
+  void custom;
   const [got, setGot] = useState<Got>(null);
   useEffect(() => {
     if (!path) return setGot(null);

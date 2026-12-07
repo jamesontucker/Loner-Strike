@@ -1,0 +1,36 @@
+/* Class Studio: Weapon Studio's layout and chart look (weapons.css, creatures.css), plus the
+   player-model view, the comparison bars and the ability timeline. The bars and rows wear the
+   same validated categorical palette (--ws-c1..4, checked with dataviz validate_palette.js on the
+   chart surface), the stock player a neutral, other classes quieter still. */
+.cl { --ws-c1: #338ced; --ws-c2: #e76624; --ws-c3: #00a888; --ws-c4: #d28e05; }
+.cl-view { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.cl-view .cs-preview { min-width: 0; }
+.cl-wait { align-self: center; justify-self: center; }
+.cl-check { display: grid; gap: 4px; }
+.cl-check .cs-problems { margin: 0; }
+.cl-ok { color: var(--bone-dim); }
+.cl-model { display: grid; gap: 4px; justify-items: start; }
+.cl-given { display: flex; flex-wrap: wrap; gap: 6px; }
+.cl-given-row { display: inline-flex; }
+.cl-pick { max-width: 180px; }
+.cl-ability { display: grid; gap: 0; }
+.cl-bars { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.cl-bar { stroke: none; }
+.cl-bar-stock { fill: var(--bone-faint); opacity: 0.75; }
+.cl-bar-other { fill: var(--bone-faint); opacity: 0.35; }
+.cl-hit { fill: transparent; }
+.cl-strong { fill: var(--bone); font-weight: 600; }
+.cl-cool { stroke: none; opacity: 0.28; }
+.cl-active { stroke: none; opacity: 0.85; }
+.cl-compare .row { gap: 10px; }
+.cl .ws-show > .seg, .cl .ws-show .segmented { justify-self: start; max-width: 100%; }
+.cl-bars .ws-svg { max-width: 560px; }
+.cl .ws-viz-table td { white-space: nowrap; }
+/* (effective health by weapon: eight columns scroll inside the panel, not past it) */
+.cl-ehp { overflow-x: auto; }
+.cl .ws-svg .ws-label, .cl .ws-svg .ws-axis { font-size: 11px; }
+.cl .ws-svg .cl-name, .cl .ws-svg .cl-val { fill: var(--bone-dim); }
+.cl .ws-svg .cl-strong { fill: var(--bone); font-weight: 600; }
+/* (the page grid is .ws-grid too, whose chart-grid stroke would outline every label) */
+.cl .ws-svg text { stroke: none; }
+

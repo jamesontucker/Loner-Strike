@@ -138,7 +138,7 @@ flee_hp = 0                 ; flee below this part of its health
 behaviour = chase           ; idle | wander | patrol | guard | chase | flee
 radius = 400                ; guard/wander/patrol range from home
 target = nearest            ; nearest | weakest | attacker | random
-hates = all                 ; all | t | ct
+hates = all                 ; all | t | ct | class:<name> (only that player class, gm_classes) | !class:<name> (all but it)
 respawn = 0                 ; seconds after death it comes back at home (0 = never)
 corpse_time = 8
 moves = 1                   ; 0 = a turret
@@ -321,7 +321,7 @@ That only makes sense after the MonsterMod spike (§6.3) confirms it runs under 
 ## 7. What's left
 
 Refreshed for 1.2 (2026-12-06). Done since this list was first written:
-- **Creature Studio** (Tools > Create) is out of beta in 1.2: types over creatures.ini, Waves & spawn groups, Apply to
+- **Creature Studio** (Tools > Studios) is out of beta in 1.2: types over creatures.ini, Waves & spawn groups, Apply to
   game / Spawn one on the running map, Send to servers, and sharing on Community. Unsaved edits are kept for recovery.
 - **Attacks and specials**: ranged attackers (spitter, zap, the gun-carrying types), the `shockwave` attack (radius hit
   with its own sprite), enraging below a share of health (`enrage_below`), tiers (skin, body and health per tier), the

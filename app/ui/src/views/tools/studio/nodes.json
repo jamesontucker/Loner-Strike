@@ -142,6 +142,7 @@
   "Input",
   "Cooldowns",
   "Weapons",
+  "Classes",
   "Damage",
   "Squads",
   "Buying",
@@ -31850,6 +31851,735 @@
    ],
    "keywords": "decal spray mark scorch blood bullet hole kind constant",
    "pure": true
+  },
+  {
+   "type": "wpn.on_fire",
+   "title": "On Weapon Fire",
+   "category": "Weapons",
+   "help": "Runs when a custom weapon (Weapon Studio) fires a shot: the shooter, the weapon's name, and where the shot leaves and goes. Leave the weapon name empty for any.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Shooter"
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Weapon"
+    },
+    {
+     "id": "pos",
+     "type": "vector",
+     "label": "Muzzle"
+    },
+    {
+     "id": "dir",
+     "type": "vector",
+     "label": "Aim"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Weapon name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "weapon gun shoot fire custom shot",
+   "event": true
+  },
+  {
+   "type": "wpn.on_alt_fire",
+   "title": "On Alt Fire",
+   "category": "Weapons",
+   "help": "Runs when a custom weapon's alt fire (the right button) is used: where the holder aims and who's there.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player"
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Weapon"
+    },
+    {
+     "id": "pos",
+     "type": "vector",
+     "label": "Aim position"
+    },
+    {
+     "id": "target",
+     "type": "entity",
+     "label": "Aimed at"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Weapon name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "weapon alt secondary right button custom",
+   "event": true
+  },
+  {
+   "type": "wpn.on_hit",
+   "title": "On Weapon Hit",
+   "category": "Weapons",
+   "help": "Runs when a custom weapon's bullet, projectile or chain hits a player or anything that takes damage.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Shooter"
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Weapon"
+    },
+    {
+     "id": "victim",
+     "type": "entity",
+     "label": "Hit"
+    },
+    {
+     "id": "pos",
+     "type": "vector",
+     "label": "Hit position"
+    },
+    {
+     "id": "damage",
+     "type": "number",
+     "label": "Damage"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Weapon name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "weapon hit damage custom bullet",
+   "event": true
+  },
+  {
+   "type": "wpn.on_proj_land",
+   "title": "On Projectile Land",
+   "category": "Weapons",
+   "help": "Runs when a custom weapon's projectile goes off (impact, fuse, remote): where, the surface's normal, and what it hit.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Owner"
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Weapon"
+    },
+    {
+     "id": "proj",
+     "type": "entity",
+     "label": "Projectile"
+    },
+    {
+     "id": "pos",
+     "type": "vector",
+     "label": "Position"
+    },
+    {
+     "id": "normal",
+     "type": "vector",
+     "label": "Normal"
+    },
+    {
+     "id": "hit",
+     "type": "entity",
+     "label": "Hit"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Weapon name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "weapon projectile land impact explode custom",
+   "event": true
+  },
+  {
+   "type": "wpn.on_proj_touch",
+   "title": "On Projectile Touch",
+   "category": "Weapons",
+   "help": "Runs when a custom weapon's projectile touches a player (before it goes off, sticks or passes through).",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Owner"
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Weapon"
+    },
+    {
+     "id": "proj",
+     "type": "entity",
+     "label": "Projectile"
+    },
+    {
+     "id": "victim",
+     "type": "entity",
+     "label": "Touched"
+    },
+    {
+     "id": "pos",
+     "type": "vector",
+     "label": "Position"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Weapon name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "weapon projectile touch hit player custom",
+   "event": true
+  },
+  {
+   "type": "wpn.on_proj_bounce",
+   "title": "On Projectile Bounce",
+   "category": "Weapons",
+   "help": "Runs each time a custom weapon's projectile bounces (or a bullet ricochets).",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Owner"
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Weapon"
+    },
+    {
+     "id": "proj",
+     "type": "entity",
+     "label": "Projectile"
+    },
+    {
+     "id": "pos",
+     "type": "vector",
+     "label": "Position"
+    },
+    {
+     "id": "normal",
+     "type": "vector",
+     "label": "Normal"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Weapon name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "weapon projectile bounce ricochet custom",
+   "event": true
+  },
+  {
+   "type": "wpn.on_reload",
+   "title": "On Weapon Reload",
+   "category": "Weapons",
+   "help": "Runs when a custom weapon starts reloading, or its reload key is pressed (with reload behaviors).",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player"
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Weapon"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Weapon name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "weapon reload custom",
+   "event": true
+  },
+  {
+   "type": "wpn.on_equip",
+   "title": "On Weapon Equip",
+   "category": "Weapons",
+   "help": "Runs when a player takes a custom weapon out.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player"
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Weapon"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Weapon name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "weapon equip deploy draw switch custom",
+   "event": true
+  },
+  {
+   "type": "wpn.on_kill",
+   "title": "On Weapon Kill",
+   "category": "Weapons",
+   "help": "Runs when a custom weapon kills: the killer, the victim and where they fell.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Killer"
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Weapon"
+    },
+    {
+     "id": "victim",
+     "type": "player",
+     "label": "Victim"
+    },
+    {
+     "id": "pos",
+     "type": "vector",
+     "label": "Position"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Weapon name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "weapon kill frag custom",
+   "event": true
+  },
+  {
+   "type": "wpn.on_item",
+   "title": "On Item Used",
+   "category": "Weapons",
+   "help": "Runs when a Weapon Studio item is picked up (touch items) or used from the pocket (carried items).",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player"
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Item"
+    },
+    {
+     "id": "used",
+     "type": "bool",
+     "label": "Used from the pocket"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Weapon name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "item power-up pickup use medkit custom",
+   "event": true
+  },
+  {
+   "type": "cls.on_chosen",
+   "title": "On Class Chosen",
+   "category": "Classes",
+   "help": "Runs when a player gets a class (Class Studio): picked from the menu, handed out by the mode, or set by Set Class. It runs as the class is applied at spawn. Leave the class name empty for any.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player"
+    },
+    {
+     "id": "class",
+     "type": "text",
+     "label": "Class"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Class name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "class chosen picked role hero spawn",
+   "event": true
+  },
+  {
+   "type": "cls.on_ability",
+   "title": "On Ability Used",
+   "category": "Classes",
+   "help": "Runs after a player uses one of their class's abilities (slot 1, 2 or 3), by its key, a bot, or Use Ability. Leave the class name empty for any.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player"
+    },
+    {
+     "id": "class",
+     "type": "text",
+     "label": "Class"
+    },
+    {
+     "id": "slot",
+     "type": "number",
+     "label": "Slot"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Class name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "class ability skill power used key",
+   "event": true
+  },
+  {
+   "type": "cls.set",
+   "title": "Set Class",
+   "category": "Classes",
+   "help": "Makes a player that class now (Class Studio's name, like medic): its health, speed, model, weapons and abilities. An empty class takes their class away. Done is no when gm_classes isn't running or there's no such class.",
+   "inputs": [
+    {
+     "id": "exec",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player",
+     "required": true
+    },
+    {
+     "id": "class",
+     "type": "text",
+     "label": "Class",
+     "param": "class"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "done",
+     "type": "bool",
+     "label": "Done"
+    }
+   ],
+   "params": [
+    {
+     "id": "class",
+     "label": "Class",
+     "kind": "text",
+     "default": "",
+     "max": 24
+    }
+   ],
+   "keywords": "class set give make role hero change force"
+  },
+  {
+   "type": "cls.get",
+   "title": "Get Class",
+   "category": "Classes",
+   "help": "The class a player has now (its name, like medic), or empty text for none.",
+   "inputs": [
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player",
+     "required": true
+    }
+   ],
+   "outputs": [
+    {
+     "id": "out",
+     "type": "text",
+     "label": "Class"
+    }
+   ],
+   "params": [],
+   "pure": true,
+   "keywords": "class of player role hero which"
+  },
+  {
+   "type": "cls.is",
+   "title": "Class Is",
+   "category": "Classes",
+   "help": "Is the player's class this one? Several names with spaces between: any of them.",
+   "inputs": [
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player",
+     "required": true
+    },
+    {
+     "id": "class",
+     "type": "text",
+     "label": "Class",
+     "param": "class"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "out",
+     "type": "bool",
+     "label": "Is it"
+    }
+   ],
+   "params": [
+    {
+     "id": "class",
+     "label": "Class",
+     "kind": "text",
+     "default": "",
+     "max": 60
+    }
+   ],
+   "pure": true,
+   "keywords": "class is check role hero which"
+  },
+  {
+   "type": "cls.use_ability",
+   "title": "Use Ability",
+   "category": "Classes",
+   "help": "Uses one of the player's class abilities as if they pressed its key (its cooldown and uses count). Ran is no when it's cooling down, out of uses, or they have no such ability.",
+   "inputs": [
+    {
+     "id": "exec",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player",
+     "required": true
+    }
+   ],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "ran",
+     "type": "bool",
+     "label": "Ran"
+    }
+   ],
+   "params": [
+    {
+     "id": "slot",
+     "label": "Ability",
+     "kind": "choice",
+     "default": "1",
+     "choices": [
+      [
+       "1",
+       "Ability 1"
+      ],
+      [
+       "2",
+       "Ability 2"
+      ],
+      [
+       "3",
+       "Ability 3"
+      ]
+     ]
+    }
+   ],
+   "keywords": "class ability skill power use trigger cast"
+  },
+  {
+   "type": "cls.reset_cooldown",
+   "title": "Reset Ability Cooldown",
+   "category": "Classes",
+   "help": "Ends the cooldown of a player's class ability now (or all three): it's ready again.",
+   "inputs": [
+    {
+     "id": "exec",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player",
+     "required": true
+    }
+   ],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    }
+   ],
+   "params": [
+    {
+     "id": "slot",
+     "label": "Ability",
+     "kind": "choice",
+     "default": "0",
+     "choices": [
+      [
+       "0",
+       "All three"
+      ],
+      [
+       "1",
+       "Ability 1"
+      ],
+      [
+       "2",
+       "Ability 2"
+      ],
+      [
+       "3",
+       "Ability 3"
+      ]
+     ]
+    }
+   ],
+   "keywords": "class ability cooldown reset refresh ready"
   }
  ]
 }

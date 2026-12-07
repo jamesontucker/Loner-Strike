@@ -40,6 +40,16 @@ pub mod requirements; // MCP: what a Studio mode plays on and needs
 pub mod playshots; // MCP: playtest screenshots for publishing a mode
 pub mod creatures;
 pub mod drafts; // 1.2: unsaved work in the Studios kept for recovery
+pub mod weapons;
+pub mod weaponsend;
+pub mod weaponkind;
+pub mod weaponlayer;
+pub mod weaponassets;
+pub mod weaponviz;
+pub mod classes; // Class Studio (docs/CLASSES.md): classes.ini, per-mode lists, model check
+pub mod classviz;
+pub mod classkind; // Community's class kind
+pub mod classsend; // "Send my classes to…"
 pub mod creaturepack;
 pub mod creaturesrv;
 pub mod creaturekind; // CP-kind: Community's creature kind
@@ -347,6 +357,12 @@ pub fn local_routes() -> Router<Shared> {
         .merge(playshots::routes()) // MCP
         .merge(creatures::routes())
         .merge(drafts::routes())
+        .merge(weapons::routes())
+        .merge(weaponsend::routes())
+        .merge(weaponkind::routes())
+        .merge(classes::routes())
+        .merge(classsend::routes())
+        .merge(classkind::routes())
 }
 
 /// Builds everything the viewer needs for one map file, uncached (tests and the real-map

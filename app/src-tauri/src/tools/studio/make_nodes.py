@@ -1422,6 +1422,43 @@ for t, first in [("ent.spawn_prop", ["solid", "As Solid says (a 32-unit box)"]),
         d["help"] += (" Collision: " + first[1] + "," if t == "ent.spawn_prop" else " Collision (a model class: cycler_sprite, cycler): " + first[1] + ",") + COLL_HELP
         d["keywords"] = (d.get("keywords", "") + " collision solid box clip block walk through").strip()
 # ==== end assets (X-fx) ====
+# ==== Weapon Studio: weapon events (gm_customweapons' lsw_ev_* forwards; docs/WEAPONS.md §7.5) ====
+# Any graph can use them (a mode reacting to a custom weapon); a weapon's own logic graph is one
+# with Weapon set (Mode panel), always loaded with the weapons. Weapon name empty: every custom weapon.
+wev = dict(event=True)
+_wname = prm("name", "Weapon name", "name", "")
+_wcat = "Weapons"
+node("wpn.on_fire", "On Weapon Fire", _wcat, "Runs when a custom weapon (Weapon Studio) fires a shot: the shooter, the weapon's name, and where the shot leaves and goes. Leave the weapon name empty for any.", outputs=[E(), P("player","player","Shooter"), P("weapon","text","Weapon"), P("pos","vector","Muzzle"), P("dir","vector","Aim")], params=[_wname], keywords="weapon gun shoot fire custom shot", **wev)
+node("wpn.on_alt_fire", "On Alt Fire", _wcat, "Runs when a custom weapon's alt fire (the right button) is used: where the holder aims and who's there.", outputs=[E(), P("player","player","Player"), P("weapon","text","Weapon"), P("pos","vector","Aim position"), P("target","entity","Aimed at")], params=[_wname], keywords="weapon alt secondary right button custom", **wev)
+node("wpn.on_hit", "On Weapon Hit", _wcat, "Runs when a custom weapon's bullet, projectile or chain hits a player or anything that takes damage.", outputs=[E(), P("player","player","Shooter"), P("weapon","text","Weapon"), P("victim","entity","Hit"), P("pos","vector","Hit position"), P("damage","number","Damage")], params=[_wname], keywords="weapon hit damage custom bullet", **wev)
+node("wpn.on_proj_land", "On Projectile Land", _wcat, "Runs when a custom weapon's projectile goes off (impact, fuse, remote): where, the surface's normal, and what it hit.", outputs=[E(), P("player","player","Owner"), P("weapon","text","Weapon"), P("proj","entity","Projectile"), P("pos","vector","Position"), P("normal","vector","Normal"), P("hit","entity","Hit")], params=[_wname], keywords="weapon projectile land impact explode custom", **wev)
+node("wpn.on_proj_touch", "On Projectile Touch", _wcat, "Runs when a custom weapon's projectile touches a player (before it goes off, sticks or passes through).", outputs=[E(), P("player","player","Owner"), P("weapon","text","Weapon"), P("proj","entity","Projectile"), P("victim","entity","Touched"), P("pos","vector","Position")], params=[_wname], keywords="weapon projectile touch hit player custom", **wev)
+node("wpn.on_proj_bounce", "On Projectile Bounce", _wcat, "Runs each time a custom weapon's projectile bounces (or a bullet ricochets).", outputs=[E(), P("player","player","Owner"), P("weapon","text","Weapon"), P("proj","entity","Projectile"), P("pos","vector","Position"), P("normal","vector","Normal")], params=[_wname], keywords="weapon projectile bounce ricochet custom", **wev)
+node("wpn.on_reload", "On Weapon Reload", _wcat, "Runs when a custom weapon starts reloading, or its reload key is pressed (with reload behaviors).", outputs=[E(), P("player","player","Player"), P("weapon","text","Weapon")], params=[_wname], keywords="weapon reload custom", **wev)
+node("wpn.on_equip", "On Weapon Equip", _wcat, "Runs when a player takes a custom weapon out.", outputs=[E(), P("player","player","Player"), P("weapon","text","Weapon")], params=[_wname], keywords="weapon equip deploy draw switch custom", **wev)
+node("wpn.on_kill", "On Weapon Kill", _wcat, "Runs when a custom weapon kills: the killer, the victim and where they fell.", outputs=[E(), P("player","player","Killer"), P("weapon","text","Weapon"), P("victim","player","Victim"), P("pos","vector","Position")], params=[_wname], keywords="weapon kill frag custom", **wev)
+node("wpn.on_item", "On Item Used", _wcat, "Runs when a Weapon Studio item is picked up (touch items) or used from the pocket (carried items).", outputs=[E(), P("player","player","Player"), P("weapon","text","Item"), P("used","bool","Used from the pocket")], params=[_wname], keywords="item power-up pickup use medkit custom", **wev)
+if _wcat not in data["categories"]:
+    data["categories"].insert(data["categories"].index("Projectiles") + 1, _wcat)
+# ==== end Weapon Studio ====
+# ==== Class Studio: player classes (gm_classes through callfunc; docs/CLASSES.md §3) ====
+# Any mode can use them: gm_classes' lsc_on_chosen / lsc_on_ability forwards, and its api_*
+# public functions (nothing happens where gm_classes isn't running). Class name empty: any class.
+cev = dict(event=True)
+_ccat = "Classes"
+_cname = prm("name", "Class name", "name", "")
+_cpick = prm("class", "Class", "text", "", max=24)
+_cslot = prm("slot", "Ability", "choice", "1", choices=[["1", "Ability 1"], ["2", "Ability 2"], ["3", "Ability 3"]])
+node("cls.on_chosen", "On Class Chosen", _ccat, "Runs when a player gets a class (Class Studio): picked from the menu, handed out by the mode, or set by Set Class. It runs as the class is applied at spawn. Leave the class name empty for any.", outputs=[E(), P("player","player","Player"), P("class","text","Class")], params=[_cname], keywords="class chosen picked role hero spawn", **cev)
+node("cls.on_ability", "On Ability Used", _ccat, "Runs after a player uses one of their class's abilities (slot 1, 2 or 3), by its key, a bot, or Use Ability. Leave the class name empty for any.", outputs=[E(), P("player","player","Player"), P("class","text","Class"), P("slot","number","Slot")], params=[_cname], keywords="class ability skill power used key", **cev)
+node("cls.set", "Set Class", _ccat, "Makes a player that class now (Class Studio's name, like medic): its health, speed, model, weapons and abilities. An empty class takes their class away. Done is no when gm_classes isn't running or there's no such class.", inputs=[X, P("player","player","Player",required=True), P("class","text","Class",param="class")], outputs=[E(), P("done","bool","Done")], params=[_cpick], keywords="class set give make role hero change force")
+node("cls.get", "Get Class", _ccat, "The class a player has now (its name, like medic), or empty text for none.", inputs=[P("player","player","Player",required=True)], outputs=[P("out","text","Class")], pure=True, keywords="class of player role hero which")
+node("cls.is", "Class Is", _ccat, "Is the player's class this one? Several names with spaces between: any of them.", inputs=[P("player","player","Player",required=True), P("class","text","Class",param="class")], outputs=[P("out","bool","Is it")], params=[prm("class", "Class", "text", "", max=60)], pure=True, keywords="class is check role hero which")
+node("cls.use_ability", "Use Ability", _ccat, "Uses one of the player's class abilities as if they pressed its key (its cooldown and uses count). Ran is no when it's cooling down, out of uses, or they have no such ability.", inputs=[X, P("player","player","Player",required=True)], outputs=[E(), P("ran","bool","Ran")], params=[_cslot], keywords="class ability skill power use trigger cast")
+node("cls.reset_cooldown", "Reset Ability Cooldown", _ccat, "Ends the cooldown of a player's class ability now (or all three): it's ready again.", inputs=[X, P("player","player","Player",required=True)], outputs=[E()], params=[prm("slot", "Ability", "choice", "0", choices=[["0", "All three"], ["1", "Ability 1"], ["2", "Ability 2"], ["3", "Ability 3"]])], keywords="class ability cooldown reset refresh ready")
+if _ccat not in data["categories"]:
+    data["categories"].insert(data["categories"].index("Weapons") + 1, _ccat)
+# ==== end Class Studio ====
 json.dump(data, open(sys.argv[1], "w"), indent=1, ensure_ascii=False)
 print(len(nodes), "nodes")
 # the node help (X2's node_help.py), remade with the registry
