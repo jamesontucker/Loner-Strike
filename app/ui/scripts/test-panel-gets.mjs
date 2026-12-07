@@ -48,7 +48,7 @@ const OTHER_SITES = [["views/Radio.tsx", "s.now"]];
 let fetches = 0;
 for (const f of sources) {
   const s = readFileSync(f, "utf8");
-  const rel = relative(join(ui, "src"), f);
+  const rel = relative(join(ui, "src"), f).replaceAll("\\", "/");
   for (const m of s.matchAll(/(?<![A-Za-z0-9_.])fetch\(/g)) {
     // the call's text up to its closing parenthesis
     let depth = 0;
