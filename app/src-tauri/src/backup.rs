@@ -3635,13 +3635,15 @@ mod tests {
     /// A real backup and restore of one local server onto another, through the app's own plan, file
     /// and restore job, comparing every file. Everything's under LS_BR (with LS_APP_DIR in it): `src`
     /// and `dst-<content>` are two copies of a server folder, and what people make is added to
-    /// `src` here. LS_BR=<folder> LS_APP_DIR=<folder>/app LS_BR_CONTENT=light|full
+    /// `src` here. LS_BR=<folder> LS_APP_DIR=<folder>/app LS_BR_CONTENT=light|full|game
+    /// (game: as a backup of the player's own game, onto another folder as theirs)
     /// cargo test real_backup_and_restore -- --ignored --nocapture
     #[test]
     #[ignore]
     fn real_backup_and_restore() {
         use crate::tools::{studio, weapons};
         let Some(root) = std::env::var_os("LS_BR").map(PathBuf::from) else { return };
+        let own = std::env::var("LS_BR_CONTENT").is_ok_and(|c| c == "game");
         let content = std::env::var("LS_BR_CONTENT").unwrap_or_else(|_| "light".into());
         let app = crate::sys::app_dir();
         assert!(app.starts_with(&root), "{} isn't under {}", app.display(), root.display());
@@ -3677,9 +3679,17 @@ mod tests {
             ("maps/de_dust2.lsh".into(), "lsh 1\ncamp 1 2 3 yaw=90\nbase 64 64 0 yaw=90 w=192 l=256\n"),
             ("maps/bb_aztec.lsh".into(), "lsh 1\nbase 1 2 3\n"),
         ];
+        // (a setting of the mode's a host changed)
+        let values = studio::settings::values_rel("br_mode");
+        let changed = studio::settings::clean_values("lsm_br_mode_kills \"7\"\n");
         for (rel, body) in &made {
             put(&from, rel, body);
         }
+        put(&from, &values, &changed);
+        // Plugin Studio's source: the player's, in the app's folder
+        let source_file = app.join("plugin-studio/my-plugins/br_tool.sma");
+        std::fs::create_dir_all(source_file.parent().unwrap()).unwrap();
+        std::fs::write(&source_file, "#include <amxmodx>\n// Привет\npublic plugin_init() register_plugin(\"br\", \"1\", \"me\")\n").unwrap();
         std::fs::create_dir_all(studio::graphs_dir()).unwrap();
         for g in [&logic, &mode] {
             std::fs::write(studio::graphs_dir().join(format!("{}.graph.json", g.mode.id)), serde_json::to_vec_pretty(g).unwrap()).unwrap();
@@ -3698,7 +3708,10 @@ mod tests {
             app: std::sync::OnceLock::new(),
             phone: Mutex::new(crate::app_api::Phone::default()),
         });
-        let src = source(&st, "brsrc").unwrap();
+        let mut src = source(&st, "brsrc").unwrap();
+        if own {
+            src = Source { id: "local:cstrike".into(), name: "Your game (CS 1.6)".into(), game: "cstrike".into(), game_dir: from.clone(), entry: None };
+        }
         let mut p = plan(&st, &src, content == "full", &all_parts(), true).unwrap();
         println!("backup: {} files, {} bytes, components {:?}, odd names {}", p.manifest.files.len(), p.manifest.bytes, p.manifest.components, p.odd_names);
         let mut secrets = gather_secrets(&src);
@@ -3709,8 +3722,10 @@ mod tests {
         let file = root.join(format!("br-{content}.{EXT}"));
         let (bytes, gone) = write_backup(&file, &mut [p], None).unwrap();
         println!("wrote {bytes} bytes, left out {gone:?}");
-        // another computer: no graphs there
+        // another computer: no graphs or plugin sources there
         let mut graphs = Vec::new();
+        let source_text = std::fs::read(&source_file).unwrap();
+        std::fs::remove_file(&source_file).unwrap();
         for g in [&logic, &mode] {
             let p = studio::graphs_dir().join(format!("{}.graph.json", g.mode.id));
             graphs.push((p.clone(), std::fs::read(&p).unwrap()));
@@ -3736,9 +3751,20 @@ mod tests {
         let opened = open_backup(&file).unwrap();
         let m = opened.sources[0].1.clone();
         OPENED.lock().unwrap().get_or_insert_with(HashMap::new).insert("br".into(), (1, Arc::new(opened)));
-        let req: RestoreReq = serde_json::from_value(json!({"file": "br", "target": "server", "server": "brdst", "parts": all_parts(), "password": "br-password", "plugin_code": true, "update_mods": false})).unwrap();
-        let r = start_restore(&st, req).unwrap();
-        assert!(r["error"].is_null(), "{r}");
+        if own {
+            // (as start_restore does for "game", with this folder instead of the one Steam has)
+            let opened = OPENED.lock().unwrap().as_ref().unwrap()["br"].1.clone();
+            let install = Install { dedicated: false, ..entry("brdst", &dst, 27092).install() };
+            let secrets = m.secrets.as_ref().map(|x| unseal(x, "br-password").unwrap());
+            let local = Arc::new(Game::with_app_dir(&dst, "cstrike", &app));
+            let r = Restore { st: st.clone(), plugin_code: true, update_mods: false, prefix: opened.sources[0].0.clone(), opened, m: m.clone(), parts: all_parts(), secrets, target: Target::Game(install), res: crate::setup_api::resources_for(&st).unwrap(), notes: vec![], local: Some(local) };
+            let (kind, steps) = r.steps();
+            setup::start_job_for(kind, None, steps, move |job| r.run(job)).unwrap();
+        } else {
+            let req: RestoreReq = serde_json::from_value(json!({"file": "br", "target": "server", "server": "brdst", "parts": all_parts(), "password": "br-password", "plugin_code": true, "update_mods": false})).unwrap();
+            let r = start_restore(&st, req).unwrap();
+            assert!(r["error"].is_null(), "{r}");
+        }
         while setup::current().state == "running" {
             std::thread::sleep(std::time::Duration::from_millis(300));
         }
@@ -3747,6 +3773,7 @@ mod tests {
         for n in &job.notes {
             println!("  note: {n}");
         }
+        println!("modes to build again: {:?}", job.to_build);
         let (a, b) = (hashes(&from), hashes(&to));
         let listed: HashSet<String> = m.files.iter().map(|i| i.path.clone()).collect();
         let (mut same, mut differ, mut missing) = (0, vec![], vec![]);
@@ -3788,7 +3815,13 @@ mod tests {
         let ini = |d: &Path| std::fs::read_to_string(d.join(crate::creations::LOGIC)).unwrap_or_default();
         assert!(ini(&from).contains("my_shock") && ini(&from) == ini(&to), "{} / {}", ini(&from), ini(&to));
         assert!(to.join(format!("addons/amxmodx/plugins/{}.amxx", studio::gen::plugin_name(&logic.mode.id))).is_file(), "the weapon's logic is built");
-        println!("the Studio mode is installed there: {}", studio::installed(&to, "br_mode"));
+        assert_eq!(std::fs::read_to_string(to.join(&values)).ok(), Some(changed), "the mode's changed setting");
+        // a server's backup has no plugin sources: they're the player's
+        assert_eq!(std::fs::read(&source_file).ok(), own.then_some(source_text), "Plugin Studio's source");
+        // the mode itself is code, so it's built again here: said so, with how
+        assert!(!studio::installed(&to, "br_mode"));
+        let want = crate::creations::ToBuild { id: "br_mode".into(), name: mode.mode.name.clone(), how: if own { "build" } else { "studio" } };
+        assert_eq!(job.to_build, vec![want]);
         // the copy kept of what was there is never touched
         assert!(app.join("servers.json").is_file());
     }
