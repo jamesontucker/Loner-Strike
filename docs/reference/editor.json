@@ -648,7 +648,7 @@
           "what": "Compiles the map, puts it in your game and starts it with bots, using the mode and bots set in the Compile panel.",
           "commands": ["map.playtest"],
           "where": ["Editor bar › Playtest", "Compile panel › Playtest"],
-          "good": "Leave Teach bots the map first ticked so bots know their way round.",
+          "good": "Leave Teach bots the map first checked so bots know their way round.",
           "docs": "#playtest"
         },
         {
