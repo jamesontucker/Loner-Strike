@@ -791,7 +791,7 @@ mod tests {
         assert_eq!(s.palette.len(), 256);
         assert_eq!(s.palette[255], KEY_BLUE);
         assert!(s.is_colour());
-        assert_eq!(s.pixels[0 * 64 + 63], 255, "clear side is index 255");
+        assert_eq!(s.pixels[63], 255, "clear side is index 255");
         let red = s.pixels[10 * 64 + 5];
         assert_ne!(red, 255);
         assert_eq!(s.palette[red as usize], [200, 20, 20]);

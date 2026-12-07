@@ -564,6 +564,10 @@ pub const USER_ONLY_LIST: &[&str] = &[
 pub const LEFT_OUT: &[(&str, &str, &str)] = &[
     ("POST", "/api/servers/:id/crashes/discord", "sets a server's Discord webhook address, a secret; posting crashes there is /crashes/alerts (asks)"),
     ("GET", "/api/servers/machines", "SSH hosts, users and key paths on this computer; the app window's own (it refuses requests without the panel header)"),
+    ("POST", "/api/app/quit-answer", "the person's own answer to whether to quit with unsaved work"),
+    ("GET", "/api/tools/drafts/:tool", "the person's unsaved work, kept for recovery by the tool's own page"),
+    ("POST", "/api/tools/drafts/:tool", "would overwrite the person's unsaved work kept for recovery"),
+    ("POST", "/api/tools/drafts/:tool/discard", "would throw away the person's unsaved work kept for recovery"),
 ];
 
 /// The parts of a path, matched against a pattern's (":x" matches any one part, but never an
@@ -767,6 +771,9 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
         }
         if b("password").is_some_and(|v| !v.is_null()) && route == "/api/servers/:id" {
             return Policy::Ask("change the server's join password".into());
+        }
+        if b("own_copies").is_some_and(|v| !v.is_null()) {
+            return Policy::Ask("change whether players with their own copy of the game can join the server (installs or turns off Reunion)".into());
         }
         if b("visibility").and_then(Value::as_str).is_some_and(|v| v == "listed") || b("ls_listed").and_then(Value::as_bool) == Some(true) {
             return Policy::Ask("make the server public / list it".into());

@@ -1035,7 +1035,7 @@ fn mcp_route_coverage() {
     }
     let mut files = vec![];
     walk(std::path::Path::new("src"), &mut files);
-    for f in files.iter().filter(|f| !f.to_string_lossy().contains("/mcp/")) {
+    for f in files.iter().filter(|f| !f.components().any(|c| c.as_os_str() == "mcp")) {
         let t = without_test_items(&std::fs::read_to_string(f).unwrap());
         for c in re.captures_iter(&t) {
             for m in ["get", "post"] {
@@ -1381,6 +1381,15 @@ fn routes_new_in_1_2_0() {
         ("POST", "/api/servers/abc/crashes/discord", json!({"url": "https://discord.com/api/webhooks/x"})), ("GET", "/api/servers/machines", none.clone()),
     ] {
         assert!(matches!(policy(m, p, &b), Policy::UserOnly(_)), "{m} {p} {b} -> {:?}", policy(m, p, &b));
+    }
+    for (m, p, b) in [
+        ("POST", "/api/app/quit-answer", json!({"answer": "yes"})), ("GET", "/api/tools/drafts/studio", none.clone()),
+        ("POST", "/api/tools/drafts/studio", none.clone()), ("POST", "/api/tools/drafts/studio/discard", none.clone()),
+    ] {
+        assert!(matches!(policy(m, p, &b), Policy::UserOnly(_)), "{m} {p} {b} -> {:?}", policy(m, p, &b));
+    }
+    for v in [true, false] {
+        assert!(matches!(policy("POST", "/api/servers/abc", &json!({"own_copies": v})), Policy::Ask(_)));
     }
     // the literal routes win over the wildcards they'd otherwise fall into
     assert_eq!(route_for("POST", "/api/servers/abc/chatty"), Some("/api/servers/:id/chatty"));
