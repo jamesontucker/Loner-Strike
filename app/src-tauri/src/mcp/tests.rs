@@ -826,7 +826,7 @@ fn what_agents_may_do_with_each_route() {
     // asked every time: deleting, removing, kicking, stopping, closing the game, outward
     for (m, p, b) in [
         ("POST", "/api/servers/abc/delete", none.clone()), ("POST", "/api/servers/abc/stop", none.clone()), ("POST", "/api/servers/abc/restart", none.clone()),
-        ("POST", "/api/servers/abc/join", json!({"restart": true})), ("POST", "/api/admins/kick", none.clone()), ("POST", "/api/admins/ban", none.clone()),
+        ("POST", "/api/servers/abc/join", json!({"restart": true})), ("POST", "/api/admins/kick", json!({"uid": 7})), ("POST", "/api/admins/ban", json!({"id": "STEAM_0:1:12345"})),
         ("POST", "/api/gb/uninstall", none.clone()), ("POST", "/api/gb/install", none.clone()), ("POST", "/api/app/launch", json!({"map": "de_dust2"})),
         ("POST", "/api/app/storage/clear", none.clone()), ("POST", "/api/tools/demos/delete", none.clone()), ("POST", "/api/tools/plugins/delete", none.clone()),
         ("POST", "/api/tools/editor/prefabs/delete", none.clone()), ("POST", "/api/tools/community/register", none.clone()), ("POST", "/api/tools/community/report", none.clone()), ("POST", "/api/tools/community/publish/de_x", none.clone()),
@@ -838,6 +838,10 @@ fn what_agents_may_do_with_each_route() {
         ("POST", "/api/tools/spray/use", none.clone()), ("POST", "/api/tools/spray/design/save", none.clone()), ("POST", "/api/tools/spray/design/delete", none.clone()),
     ] {
         assert!(asks(m, p, b.clone()), "{m} {p} {b} -> {:?}", policy(m, p, &b));
+    }
+    // a kick or ban that doesn't say whom has nothing to ask about: refused
+    for p in ["/api/admins/kick", "/api/admins/ban"] {
+        assert!(matches!(policy("POST", p, &none), Policy::UserOnly(_)), "{p}");
     }
     // plain changes and reads
     assert!(matches!(policy("POST", "/api/cmd", &json!({"cmd": "gm_map", "args": ["de_dust2"]})), Policy::Ask(_)), "people may be playing");
