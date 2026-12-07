@@ -26,6 +26,8 @@ export function ModesTab({ game }: { game: string }) {
   const q = useQuery({ queryKey: ["tools", "classes", "modes"], queryFn: ({ signal }) => modesStatus(signal) });
   const [mode, setMode] = useState("");
   const [d, setD] = useState<Draft | null>(null);
+  // (the mode the list being edited is of: while another comes up, the old one's list isn't its edit)
+  const [at, setAt] = useState("");
   const recovered = useRef<{ mode: string; list: Draft } | null>(null);
   const m = q.data?.modes.find((x) => x.id === mode) ?? q.data?.modes[0];
   useEffect(() => {
@@ -33,10 +35,11 @@ export function ModesTab({ game }: { game: string }) {
     // (a recovered list, once its mode is on show)
     const back = recovered.current?.mode === m.id ? recovered.current.list : null;
     recovered.current = null;
+    setAt(m.id);
     setD(back ?? draftOf(m));
   }, [m?.id, q.data]); // eslint-disable-line react-hooks/exhaustive-deps
   // unsaved edits: asked about on the way out (QuitGuard), with a recovery copy (common/drafts.tsx)
-  const dirty = !!m && !!d && JSON.stringify(d) !== JSON.stringify(draftOf(m));
+  const dirty = !!m && at === m.id && !!d && JSON.stringify(d) !== JSON.stringify(draftOf(m));
   const saveNow = useRef<() => Promise<boolean>>(async () => true);
   useDirty("class-modes", dirty);
   useSaveOnQuit("class-modes", () => saveNow.current(), () => void discardDraft("class-modes"));

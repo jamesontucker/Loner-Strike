@@ -71,12 +71,15 @@ for (const s of [{ studio: "weapons", starter: "rocket_launcher", modes: "weapon
     await tab("Modes");
     await mode("Deathmatch").click();
     await expect(page.getByRole("heading", { name: "Deathmatch" })).toBeVisible();
+    await page.waitForTimeout(500);
+    expect(kept[s.modes], "looking at another mode leaves the copy alone").toBeTruthy();
     await recover(page).click();
     await expect(page.getByRole("heading", { name: "Classic" })).toBeVisible();
     await offered(true);
     await page.getByRole("button", { name: "Save", exact: true }).click();
     await expect.poll(() => sent[s.studio === "weapons" ? "weaponModes" : "classModes"][0]).toMatchObject({ mode: "classic" });
     await expect.poll(() => kept[s.modes]).toBeUndefined();
+    await expect(page.getByRole("button", { name: "Save", exact: true })).toBeDisabled();
     // Leave: the edit and its copy go, the list in the other tab stays as it is
     await set(false);
     await mode("Deathmatch").click();
