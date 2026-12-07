@@ -7,12 +7,14 @@
 //! on another computer get it in their local copy, then the usual upload.
 //!
 //! - `GET  /api/tools/classes/servers` → {servers: [{id, name, remote, game, sameGame,
-//!   classes: [{name, state: current|changed|missing|theirs|gone}]}]}
-//! - `POST /api/tools/classes/send` {servers: [id], classes: [name], remove: [name]} →
-//!   {ok, message, results: [{id, name, ok, error?, types, kept, skipped, weapons, sent, removed, classes}]}
+//!   classes: [{name, state: current|changed|missing|theirs|gone}], modes: [{id, name, on, has}]}]}
+//! - `POST /api/tools/classes/send` {servers: [id], classes: [name], remove: [name], modes: also turn them on there} →
+//!   {ok, message, results: [{id, name, ok, error?, types, kept, skipped, weapons, sent, removed, classes,
+//!   modes: [turned on in], modesOff: [taken out of]}]}
 
 use super::classes::{self, FILE_REL};
 use super::creaturepack as cp;
+use super::modelists::{self, Kind};
 use super::weapons;
 use super::{blocking, json_answer, Fail};
 use crate::i18n::Msg;
@@ -283,6 +285,32 @@ pub fn send(local_game: &Path, server_game: &Path, add: &[String], remove: &[Str
     Ok(v)
 }
 
+/// `send`, and the server's mode lists after it: with `modes`, what's sent is turned on there in the
+/// modes it's on in here; what isn't there any more comes out of them (modelists.rs).
+pub fn send_listed(local_game: &Path, server_game: &Path, add: &[String], remove: &[String], modes: bool) -> Result<Value, String> {
+    let there = |only: Option<&str>| -> BTreeSet<String> {
+        let (user, blocks) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
+        let sent = blocks.iter().filter(|b| only.is_none_or(|id| b.id == id)).flat_map(|b| sections(&b.body).into_keys());
+        let own = if only.is_none() { sections(&user) } else { BTreeMap::new() };
+        sent.chain(own.into_keys()).collect()
+    };
+    let mut gone = there(Some(ID));
+    gone.extend(remove.iter().map(|n| n.to_ascii_lowercase()));
+    let mut v = send(local_game, server_game, add, remove)?;
+    // (one the server has another of, its own or a shared one, stays in its lists)
+    let left = there(None);
+    let gone: Vec<String> = gone.into_iter().filter(|n| !left.contains(n)).collect();
+    modelists::after_send(&mut v, local_game, server_game, Kind::Classes, modes, &gone);
+    Ok(v)
+}
+
+/// Each mode of the server's with what sending would turn on in it and what's in its list now.
+fn mode_preview(local_game: &Path, server_game: &Path) -> Vec<Value> {
+    let st = status(local_game, server_game);
+    let of = |f: &dyn Fn(&str) -> bool| -> Vec<String> { st.iter().filter(|x| f(x["state"].as_str().unwrap_or(""))).filter_map(|x| x["name"].as_str()).map(String::from).collect() };
+    modelists::preview(local_game, server_game, Kind::Classes, &of(&|s| s != "theirs" && s != "gone"), &of(&|s| s != "theirs"))
+}
+
 // ---- routes -----------------------------------------------------------------------------------
 
 fn forbidden() -> Response {
@@ -309,7 +337,7 @@ async fn api_servers(State(st): State<Shared>) -> Response {
                 .iter()
                 .map(|e| {
                     let game_dir = e.dir.join(&e.game);
-                    json!({"id": e.id, "name": e.name, "remote": e.remote.is_some(), "game": e.game, "sameGame": e.game == g.name, "classes": status(&g.dir, &game_dir)})
+                    json!({"id": e.id, "name": e.name, "remote": e.remote.is_some(), "game": e.game, "sameGame": e.game == g.name, "classes": status(&g.dir, &game_dir), "modes": mode_preview(&g.dir, &game_dir)})
                 })
                 .collect();
             Ok(json!({"servers": list}))
@@ -325,6 +353,10 @@ struct SendReq {
     classes: Vec<String>,
     #[serde(default)]
     remove: Vec<String>,
+    /// turn them on there in the modes they're on in here (a class is off in a mode until its list
+    /// names it, and a server on another computer has no Class Studio of its own)
+    #[serde(default)]
+    modes: bool,
 }
 
 async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>) -> Response {
@@ -345,7 +377,7 @@ async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>
                     continue;
                 };
                 let game_dir = e.dir.join(&e.game);
-                let mut one = match send(&g.dir, &game_dir, &r.classes, &r.remove) {
+                let mut one = match send_listed(&g.dir, &game_dir, &r.classes, &r.remove, r.modes) {
                     Ok(v) => v,
                     Err(err) => {
                         results.push(json!({"id": e.id, "name": e.name, "ok": false, "error": err}));
@@ -357,7 +389,11 @@ async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>
                 if let Value::Object(o) = &mut one {
                     o.insert("id".into(), json!(e.id));
                     o.insert("name".into(), json!(e.name));
-                    o.insert("ok".into(), json!(!matches!(uploaded, Some(Err(_)))));
+                    let list_error = o.get("listError").cloned();
+                    o.insert("ok".into(), json!(!matches!(uploaded, Some(Err(_))) && list_error.is_none()));
+                    if let Some(err) = list_error {
+                        o.insert("error".into(), err);
+                    }
                     if let Some(Err(err)) = &uploaded {
                         o.insert("error".into(), json!(Msg::new("tools.classes.send.uploadFailed", "Saved in its copy here, but the upload failed ({{reason}}). It goes up with the next upload.").arg("reason", err).en()));
                     }

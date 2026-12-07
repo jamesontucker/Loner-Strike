@@ -1885,6 +1885,14 @@ fn one_question_names_everything_a_request_changes() {
         let q = ask(p, json!({list: "x", "remove": "y"}));
         assert!(q.contains("send ") && q.contains("take "), "{q}");
     }
+    // turning them on there is asked too
+    for (p, list) in [("/api/tools/weapons/send", "weapons"), ("/api/tools/classes/send", "classes")] {
+        for v in [json!(true), json!("no"), json!(1)] {
+            let q = ask(p, json!({"servers": ["a"], list: ["x"], "modes": v}));
+            assert!(q.contains("send ") && q.contains("turn them on"), "{q}");
+        }
+        assert!(!ask(p, json!({"servers": ["a"], list: ["x"], "modes": false})).contains("turn them on"));
+    }
     // the other switches: wrong-typed counts as on
     for v in [json!(true), json!("true"), json!(1)] {
         assert!(ask("/api/tools/weapons/one", json!({"name": "x", "remove": v.clone()})).contains("remove"));

@@ -684,6 +684,12 @@ async fn about(ctx: &Ctx, path: &str, target: Option<&str>, body: &Value) -> Str
         }
         out.push(format!("{field}: {}", prompt::with_more(words, more)));
     }
+    // (the modes those servers would have them in, or not any more)
+    if let Some(kind) = ["weapons", "classes"].into_iter().find(|k| path == format!("/api/tools/{k}/send")) {
+        let list = |k: &str| prompt::strings(body.get(k));
+        let seen = get(ctx, &format!("/api/tools/{kind}/servers")).await.unwrap_or_default();
+        out.extend(prompt::mode_changes(&seen, kind, &list("servers"), &list(kind), &list("remove"), !matches!(body["modes"], Value::Null | Value::Bool(false))));
+    }
     if let (true, Some(model), Some(id)) = (path == "/api/tools/community/try", s(body, "model"), body["id"].as_i64()) {
         out.push(format!("GameBanana {} {id}", prompt::quoted(model)));
         // what comes along from Community, by name

@@ -396,7 +396,13 @@
       "theirs": "The server's own",
       "gone": "Not on this computer"
     },
-    "modes": "Also add them to the same modes there"
+    "modes": "Also add them to the same modes there",
+    "modesIn": "{{server}}: {{list}}.",
+    "modesNone": "No mode there changes.",
+    "resultOn": "added to {{list}}",
+    "resultOff": "taken out of {{list}}",
+    "offHint": "Also takes it out of {{list}}.",
+    "removeTitle": "Take {{name}} off {{server}}?"
   },
   "default": "default",
   "none": "None",
