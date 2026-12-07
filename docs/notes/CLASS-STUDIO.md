@@ -52,7 +52,24 @@ on screen; and it folds well (three columns, two with the cards behind a button,
 and plain sliders), `portraits.tsx` (pictures of player models, drawn once each), `ModeSheet`, `PlaySheet`.
 
 `range/` got one addition: `Setup.alone` (no normal player beside the class, the camera closer).
-`range/ClassRange.tsx` isn't used any more.
+The class's own cameras are in `range/` too: `shotOf` (sim.ts) plays what was pressed through once, unseen,
+to find everywhere anyone gets to and what kind of thing it is; `RangeStage.aim` fits all of that in the
+picture from where it's seen best, gets there before it starts (0.4 s), stays still, and goes back. A view
+turned by hand is left alone. What's done to someone is said over their head (`Actor.tag`).
 
 ## What fresh testers stumbled on
 
+Three rounds, a new tester each time with no explanation, then the owner.
+
+| Stumble | Now |
+|---|---|
+| "Everyone can pick it" over a mode that still said CTs only: two settings for one question (all three rounds) | The line says what's true in each mode; the checklist has one "Let everyone" for all of it; choosing who can pick it also lifts a mode's own team limit when it's saved |
+| Giving out at random, found only by luck under "Settings" | "Change", beside "Players pick it from a menu"; that choice is first in the sheet |
+| A second, giant medic in the picture; a health bar belonging to nobody | Nobody but the class unless an ability being played needs them; everyone starts fresh each time |
+| Share and Send refused until saved | They save first |
+| New class hidden in a menu at 1280 px | The cards stay down to 940 px of room; "+ New" beside the class's button below that |
+| Two Ninjas after copying an installed one | The copy is "My Ninja", its name selected |
+| An added custom gun wasn't in its hands | The last gun given is |
+| Chill did nothing to see (the owner): the enemy was at the picture's edge, only its speed changed, and a Counter-Strike model's walk holds its arms straight out | Both in the picture; it runs, then slows with a blue glow and "Slowed to 40%" over its head |
+| A dash too fast to follow with the camera moving (the owner) | A still camera with the whole way in it, marked with a dotted line; a view to choose; slow motion |
+| Build your own was named after its first power (the owner) | "My ability", name first and selected |
