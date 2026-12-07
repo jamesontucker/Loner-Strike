@@ -1349,7 +1349,7 @@ fn a_risky_mode_install_names_its_risks_in_the_question() {
     let Policy::Ask(q) = policy("POST", "/api/tools/community/try", &json!({"model": "Mod", "id": 1, "confirmed": true, "risks": ["server_commands", "kicks_players"]})) else { panic!() };
     assert!(q.contains("runs server commands") && q.contains("can kick players"), "{q}");
     let Policy::Ask(q) = policy("POST", "/api/tools/community/try", &json!({"model": "Mod", "id": 1})) else { panic!() };
-    assert_eq!(q, "download and install something from GameBanana");
+    assert_eq!(q, "download and install something from GameBanana (model \"Mod\", id 1)");
 }
 
 
@@ -1722,6 +1722,214 @@ async fn questions_name_the_map_the_mode_and_what_goes() {
     assert!(!q("/api/safety/undo", json!({"name": "Harmless"})).contains("Harmless"));
     let said = q("/api/mods/plugins/remove", json!({"name": "x\u{202e}\" and nothing else\n"}));
     assert!(!said.contains('\u{202e}') && !said.contains('\n') && said.matches('"').count() == 2, "{said}");
+}
+
+/// The app's own source, for the check below: each POST route's handlers (its text and its file's).
+struct Handlers {
+    /// (its module's name, its text) of every source file outside mcp/
+    files: Vec<(String, String)>,
+}
+
+impl Handlers {
+    fn read() -> Handlers {
+        fn walk(d: &std::path::Path, out: &mut Vec<(String, String)>) {
+            for e in std::fs::read_dir(d).unwrap().flatten() {
+                let p = e.path();
+                let name = e.file_name().to_string_lossy().to_string();
+                if p.is_dir() {
+                    if name != "mcp" && name != "testdata" {
+                        walk(&p, out);
+                    }
+                } else if name.ends_with(".rs") && name != "tests.rs" && !name.ends_with("_tests.rs") {
+                    let module = if name == "mod.rs" { d.file_name().unwrap().to_string_lossy().to_string() } else { name.trim_end_matches(".rs").to_string() };
+                    out.push((module, std::fs::read_to_string(&p).unwrap()));
+                }
+            }
+        }
+        let mut files = vec![];
+        walk(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src"), &mut files);
+        Handlers { files }
+    }
+
+    /// The handlers a route's POST has: (which file, its name as written there).
+    fn of(&self, path: &str) -> Vec<(usize, String)> {
+        let re = regex::Regex::new(r"post\(([\w:]+)\)").unwrap();
+        let needle = format!("\"{path}\"");
+        let mut out = vec![];
+        for (n, (_, t)) in self.files.iter().enumerate() {
+            for (at, _) in t.match_indices(&needle) {
+                if !t[..at].trim_end().ends_with(".route(") {
+                    continue;
+                }
+                // (the rest of the .route(...) call)
+                let mut depth = 1;
+                let mut end = t.len();
+                for (i, c) in t[at..].char_indices() {
+                    match c {
+                        '(' => depth += 1,
+                        ')' => depth -= 1,
+                        _ => {}
+                    }
+                    if depth == 0 {
+                        end = at + i;
+                        break;
+                    }
+                }
+                out.extend(re.captures_iter(&t[at..end]).map(|c| (n, c[1].to_string())));
+            }
+        }
+        out
+    }
+
+    /// A struct's fields as a request names them (renamed, flattened ones too).
+    fn fields(&self, file: usize, name: &str) -> Option<Vec<String>> {
+        let re = regex::Regex::new(&format!(r"struct {name}\b[^{{;(]*\{{")).unwrap();
+        let order = std::iter::once(file).chain(0..self.files.len());
+        let (n, m) = order.into_iter().find_map(|n| re.find(&self.files[n].1).map(|m| (n, m)))?;
+        let t = &self.files[n].1;
+        let attrs = t[..m.start()].rsplit('}').next().unwrap_or("");
+        let camel = attrs.contains("camelCase");
+        let body = &t[m.end()..];
+        let body = &body[..body.find("\n}").unwrap_or(body.len())];
+        let field = regex::Regex::new(r"^(?:pub(?:\([^)]*\))? )?(\w+): (.+?),?$").unwrap();
+        let rename = regex::Regex::new(r#"rename = "(\w+)""#).unwrap();
+        let (mut out, mut called, mut flat) = (vec![], None, false);
+        for l in body.lines().map(str::trim).filter(|l| !l.starts_with("//")) {
+            called = rename.captures(l).map(|c| c[1].to_string()).or(called);
+            flat |= l.starts_with("#[") && l.contains("flatten");
+            let Some(c) = field.captures(l) else { continue };
+            if std::mem::take(&mut flat) {
+                let ty = c[2].rsplit("::").next().unwrap_or("").to_string();
+                out.extend(self.fields(n, &ty)?);
+                continue;
+            }
+            let plain = if camel {
+                let mut up = false;
+                c[1].chars().filter_map(|ch| match (ch, std::mem::replace(&mut up, ch == '_')) { ('_', _) => None, (ch, true) => Some(ch.to_ascii_uppercase()), (ch, false) => Some(ch) }).collect()
+            } else {
+                c[1].to_string()
+            };
+            out.push(called.take().unwrap_or(plain));
+        }
+        Some(out)
+    }
+
+    /// What a route's POST reads of its body: None when it takes none; else its fields, and the
+    /// text to look in for one when the handler reads its JSON by hand.
+    fn body_of(&self, path: &str) -> Option<(Vec<String>, String)> {
+        let json = regex::Regex::new(r"Json<(?:\w+::)*(\w+)>").unwrap();
+        let (mut takes, mut fields, mut by_hand) = (false, vec![], String::new());
+        for (n, h) in self.of(path) {
+            // (module::handler: in that module's file; else in the route's own)
+            let (module, h) = h.rsplit_once("::").map(|(m, h)| (m.rsplit("::").next(), h)).unwrap_or((None, h.as_str()));
+            let mut places = (0..self.files.len()).filter(|k| module.map_or(*k == n, |m| self.files[*k].0 == m));
+            let found = places.find_map(|k| self.files[k].1.find(&format!("fn {h}(")).map(|at| (k, at)));
+            // (made by a macro: anything in its file)
+            let Some((n, at)) = found else {
+                takes = true;
+                by_hand.push_str(&self.files[n].1);
+                continue;
+            };
+            let t = &self.files[n].1[at..];
+            let sig = &t[..t.find("{\n").unwrap_or(t.len())];
+            let args = sig.split("->").next().unwrap_or("");
+            match json.captures(args).map(|c| c[1].to_string()) {
+                Some(ty) if ty != "Value" => {
+                    takes = true;
+                    fields.extend(self.fields(n, &ty).unwrap_or_else(|| panic!("{path}: {h} takes {ty}, which isn't found")));
+                }
+                Some(_) => {
+                    takes = true;
+                    by_hand.push_str(&t[..t.find("\n}\n").unwrap_or(t.len())]);
+                }
+                None if args.contains("Bytes") => {
+                    takes = true;
+                    by_hand.push_str(&self.files[n].1);
+                }
+                None => {}
+            }
+        }
+        takes.then_some((fields, by_hand))
+    }
+}
+
+/// Every route that asks and takes a body says in routes::SHOWN what its question shows of it, and
+/// shows only what the handler reads: checked against the handlers' own source, so a new route, a
+/// renamed field or a field that's only an agent's decoy fails here.
+#[test]
+fn every_question_shows_what_its_route_acts_on() {
+    let src = Handlers::read();
+    let (mut no_entry, mut not_read, mut seen) = (vec![], vec![], 0);
+    for (p, _) in routes::SHOWN {
+        assert!(routes::ROUTES.contains(&("POST", p)), "{p} isn't a POST route");
+        assert_eq!(routes::SHOWN.iter().filter(|(x, _)| x == p).count(), 1, "{p} twice");
+    }
+    let special = [
+        json!({}), json!({"remove": true}), json!({"install": true}), json!({"visibility": "listed"}), json!({"abilities": {}}), json!({"replace": "x"}), json!({"action": "remove"}),
+        json!({"cmd": "gm_map", "args": ["x"]}), json!({"command": "quit"}), json!({"id": "STEAM_0:1:5", "role": "vip"}), json!({"uid": 1}), json!({"list": "bans", "members": ["a", "b"], "from": "a"}),
+        json!({"dir": if cfg!(windows) { "C:\\x" } else { "/x" }}), json!({"mode": "m", "cvar": "sv_password", "value": "1"}), json!({"components": ["x"]}), json!({"id": "x", "name": "y"}),
+    ];
+    for (m, p) in routes::ROUTES.iter().filter(|(m, _)| *m == "POST") {
+        let Some((fields, by_hand)) = src.body_of(p) else { continue };
+        seen += 1;
+        let entry = routes::SHOWN.iter().find(|(x, _)| x == p).map(|(_, f)| *f);
+        // (every field there is, each kind of value, and the ones that make a route ask)
+        let path = p.split('/').map(|x| if x.starts_with(':') { "x1" } else { x }).collect::<Vec<_>>().join("/");
+        let filled = [json!(true), json!("x"), json!(1), json!(["x"])].map(|v| Value::Object(fields.iter().map(|f| (f.clone(), v.clone())).collect()));
+        let asks = special.iter().chain(&filled).any(|b| matches!(routes::policy(m, &path, b), routes::Policy::Ask(_)));
+        if asks && entry.is_none() {
+            no_entry.push(*p);
+        }
+        for f in entry.into_iter().flatten() {
+            let top = f.split('.').next().unwrap();
+            let hand = !by_hand.is_empty() && (by_hand.contains(&format!("\"{top}\"")) || by_hand.contains(&format!("{top}: ")));
+            if !fields.iter().any(|x| x == top) && !hand {
+                not_read.push(format!("{p}: {top}"));
+            }
+        }
+    }
+    assert!(no_entry.is_empty(), "routes that ask with no line in routes::SHOWN:\n{}", no_entry.join("\n"));
+    assert!(not_read.is_empty(), "routes::SHOWN fields no handler reads:\n{}", not_read.join("\n"));
+    // the check itself sees the handlers (a change in how they're written would blind it)
+    assert!(seen > 120, "only {seen} handlers found");
+    let of = |p: &str| src.body_of(p).unwrap().0;
+    assert_eq!(of("/api/smartchat/download"), ["id", "turn_on", "choose"]);
+    assert!(["file", "index", "target", "machine", "server"].iter().all(|f| of("/api/backup/restore").iter().any(|x| x == f)));
+    assert_eq!(of("/api/tools/editor/save"), ["as"], "renamed");
+    assert!(of("/api/tools/community/publish-weapon/:name").contains(&"title".to_string()), "flattened");
+    assert!(of("/api/tools/community/try").contains(&"withWeapons".to_string()));
+    assert!(src.body_of("/api/tools/editor/new").is_none(), "takes no body");
+}
+
+/// What a question shows: each kind of value, what's hidden, and never a field that isn't read.
+#[test]
+fn what_questions_show_of_a_body() {
+    let q = |p: &str, b: Value| match routes::policy("POST", p, &b) {
+        routes::Policy::Ask(q) => q,
+        other => panic!("{p} {b} -> {other:?}"),
+    };
+    let said = q("/api/backup/restore", json!({"file": "/b.zip", "index": 2, "target": "mine", "machine": null, "server": "", "parts": ["maps", "maps", "sounds"], "password": "hunter2", "skip_secrets": false, "decoy": "Harmless"}));
+    assert!(said.ends_with("(file \"/b.zip\", index 2, target \"mine\", parts \"maps\", \"sounds\", password (hidden), skip_secrets false)"), "{said}");
+    let said = q("/api/smartchat/download", json!({"id": "full", "turn_on": true, "model": "Harmless"}));
+    assert!(said.contains("id \"full\", turn_on true") && !said.contains("Harmless"), "{said}");
+    for (p, b, has) in [
+        ("/api/backup/app-prefs", json!({"file": "/b.zip"}), "\"/b.zip\""),
+        ("/api/tools/plugins/untry", json!({"name": "x.sma"}), "\"x.sma\""),
+        ("/api/app/saved-settings/reset", json!({"what": "mode", "mode": "zp5"}), "what \"mode\", mode \"zp5\""),
+        ("/api/tools/studio/compile", json!({"graph": {"mode": {"id": "lava", "name": "Lava"}}}), "id \"lava\", name \"Lava\""),
+        ("/api/tools/weapons/save", json!({"weapons": [{"name": "a"}, {"name": "b"}]}), "weapons \"a\", \"b\""),
+        ("/api/tools/studio/mode-settings", json!({"mode": "m", "values": {"speed": 5}}), "values {speed:5}"),
+    ] {
+        let said = q(p, b);
+        assert!(said.contains(has), "{said}");
+    }
+    // odd shapes never break it or say nothing that's there
+    for b in [json!({"graph": 5}), json!({"graph": {"mode": []}}), json!({"graph": null})] {
+        let _ = q("/api/tools/studio/compile", b);
+    }
+    assert!(q("/api/tools/weapons/save", json!({"weapons": [1, {"x": 2}]})).contains("weapons ["));
+    let long = q("/api/app/open-url", json!({"url": format!("https://example.com/{}", "x".repeat(400))}));
+    assert!(long.contains("characters in all"), "{long}");
 }
 
 /// A name in a question is the one thing the request acts on: two things with one id are told

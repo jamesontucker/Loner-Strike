@@ -681,19 +681,18 @@ async fn about(ctx: &Ctx, path: &str, target: Option<&str>, body: &Value) -> Str
     } else if routes::about_the_game(path) {
         out.push(server_name(ctx, target).await);
     }
-    for (field, servers) in routes::lists_in(path) {
+    for field in routes::servers_in(path) {
         let (names, more) = prompt::once(prompt::strings(body.get(*field)));
         if names.is_empty() {
             continue;
         }
         let mut words = vec![];
         for n in &names {
-            words.push(if *servers { server_name(ctx, Some(n.as_str())).await } else { prompt::quoted(n) });
+            words.push(server_name(ctx, Some(n.as_str())).await);
         }
         out.push(format!("{field}: {}", prompt::with_more(words, more)));
     }
     if let (true, Some(model), Some(id)) = (path == "/api/tools/community/try", s(body, "model"), body["id"].as_i64()) {
-        out.push(format!("GameBanana {} {id}", prompt::quoted(model)));
         // what comes along from Community, by name
         if let Some(game) = ctx.st.as_ref().filter(|_| !matches!(body["withWeapons"], Value::Null | Value::Bool(false))).and_then(|st| st.local_game()) {
             let model = model.to_string();
