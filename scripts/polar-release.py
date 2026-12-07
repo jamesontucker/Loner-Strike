@@ -19,6 +19,7 @@ import urllib.error
 import urllib.request
 
 API = os.environ.get("POLAR_API", "https://api.polar.sh")
+VERSION = "2026-10"         # the Polar API version this was written for (they drop old ones: move it up, after a sandbox test)
 CHUNK = 10_000_000          # bytes per uploaded part
 # (Polar's firewall turns away Python's own User-Agent)
 UA = "Loner-Strike-release/1.0 (+https://github.com/jamesontucker/Loner-Strike)"
@@ -36,7 +37,7 @@ def fail(msg):
 def call(method, path, body=None):
     req = urllib.request.Request(API + path, method=method, data=None if body is None else json.dumps(body).encode(),
                                  headers={"Authorization": "Bearer " + os.environ["POLAR_ACCESS_TOKEN"],
-                                          "Content-Type": "application/json", "Accept": "application/json", "User-Agent": UA})
+                                          "Content-Type": "application/json", "Accept": "application/json", "User-Agent": UA, "Polar-Version": VERSION})
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
             text = r.read().decode()
@@ -111,7 +112,7 @@ def main():
     for fid in old:
         if fid in new:
             continue
-        req = urllib.request.Request(f"{API}/v1/files/{fid}", method="DELETE", headers={"Authorization": "Bearer " + os.environ["POLAR_ACCESS_TOKEN"], "User-Agent": UA})
+        req = urllib.request.Request(f"{API}/v1/files/{fid}", method="DELETE", headers={"Authorization": "Bearer " + os.environ["POLAR_ACCESS_TOKEN"], "User-Agent": UA, "Polar-Version": VERSION})
         try:
             urllib.request.urlopen(req, timeout=60).close()
             print(f"deleted old file {fid}")
