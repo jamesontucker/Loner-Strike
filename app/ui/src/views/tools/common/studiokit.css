@@ -30,7 +30,7 @@ button.sk-state:hover { color: var(--bone); text-decoration: underline; }
 .sk-tip { position: absolute; z-index: 20; top: calc(100% + 6px); inset-inline-end: 0; width: max-content; max-width: min(240px, 70vw); padding: 6px 10px; border-radius: 2px; background: var(--side); box-shadow: var(--raised), 0 6px 18px rgb(0 0 0 / 0.4); font-size: 13px; line-height: 1.35; white-space: normal; visibility: hidden; }
 .sk-wait:hover .sk-tip, .sk-wait:focus-within .sk-tip { visibility: visible; }
 
-.sk-steps { list-style: none; margin: 0; padding: 8px 10px; display: grid; grid-template-columns: minmax(76px, auto) repeat(2, minmax(0, 1fr)); gap: 8px 14px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; font-size: 13.5px; }
+.sk-steps { list-style: none; margin: 0; padding: 8px 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 14px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; font-size: 13.5px; }
 .sk-steps li { display: flex; gap: 8px; min-width: 0; }
 .sk-steps li > div { display: grid; gap: 4px; justify-items: start; align-content: start; min-width: 0; }
 .sk-steps p { margin: 0; line-height: 1.35; overflow-wrap: anywhere; }
