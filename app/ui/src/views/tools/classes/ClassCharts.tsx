@@ -29,7 +29,7 @@ function Bars({ m, mine, stock, others, onHover }: { m: Measure; mine: Stats; st
         <span className="muted cs-label-note">{tx(`viz.unit.${m}`)}</span>
       </div>
       <svg className="ws-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tx("viz.barsAria", { what: tx(`viz.m.${m}`), name: label(mine, "mine"), v: fmt(mine[m]), stock: fmt(stock[m]) })} onMouseLeave={() => onHover(null)}>
-        <line className="ws-grid" x1={L} x2={L} y1={T} y2={H - 2} />
+        <line className="ws-gridline" x1={L} x2={L} y1={T} y2={H - 2} />
         <line className="ws-cross" x1={x(stock[m])} x2={x(stock[m])} y1={T} y2={H - 2} />
         {rows.map(({ s, kind }, i) => {
           const y = T + i * rowH;
@@ -168,7 +168,7 @@ export function AbilityTimeline({ viz }: { viz: Viz }) {
       <svg className="ws-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tx("viz.timelineAria", { list: t.abilities.map((a) => tx("viz.usesIn", { name: a.name, count: a.count })).join(", "), secs })} onMouseLeave={() => setHover(null)}>
         {[0, 15, 30, 45, 60].filter((s) => s <= secs).map((s) => (
           <g key={s}>
-            <line className="ws-grid" x1={x(s)} x2={x(s)} y1={0} y2={rows * rowH} />
+            <line className="ws-gridline" x1={x(s)} x2={x(s)} y1={0} y2={rows * rowH} />
             <text className="ws-axis" x={x(s)} y={rows * rowH + 14} textAnchor="middle">
               {s} s
             </text>

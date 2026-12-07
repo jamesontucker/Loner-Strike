@@ -1,0 +1,89 @@
+// Nothing in Weapon Studio or Class Studio is too dark to read: every tab of both, for every kind of
+// weapon and class, with every section open (tests/contrast.ts says how it's measured).
+import { expect, test, type Page } from "@playwright/test";
+import { unreadable } from "./contrast";
+import { fakeModels } from "./range-models";
+import { classStatus, fakeStudios, weaponStatus } from "./studio-fakes";
+
+async function open(page: Page, studio: string, o: Parameters<typeof fakeStudios>[1] = {}) {
+  await fakeStudios(page, o);
+  await fakeModels(page);
+  await page.goto(`/tools-dev.html?open=${studio}`);
+}
+/** Everything that folds is opened. */
+const unfold = (page: Page) => page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
+const found = new Map<string, string>();
+async function look(page: Page, where: string) {
+  await unfold(page);
+  for (const t of await unreadable(page)) if (!found.has(t)) found.set(t, where);
+}
+/** Each choice of a row of tabs in the preview, looked at. */
+async function tabs(page: Page, label: string, where: string) {
+  const group = page.locator(".ws-show").getByRole("group", { name: label, exact: true }).first();
+  if (!(await group.count())) return;
+  for (let i = 0; i < (await group.getByRole("button").count()); i++) {
+    const b = group.getByRole("button").nth(i);
+    await b.click();
+    await page.waitForTimeout(250);
+    const name = `${where} > ${await b.textContent()}`;
+    const svg = page.locator(".ws-show .ws-svg").first();
+    if (await svg.count()) await svg.hover({ position: { x: 120, y: 30 }, timeout: 500, force: true }).catch(() => undefined);
+    await look(page, name);
+    const table = page.getByRole("button", { name: "Show as a table" });
+    if (await table.count()) {
+      await table.first().click();
+      await look(page, `${name} (table)`);
+      await page.getByRole("button", { name: "Show the chart" }).first().click();
+    }
+  }
+}
+const say = () => [...found].map(([t, w]) => `${w}: ${t}`);
+
+test("Weapon Studio: everything can be read, on every tab", async ({ page }) => {
+  test.setTimeout(240_000);
+  found.clear();
+  await open(page, "weapons", { weapons: weaponStatus({ problems: [{ at: "rifle", field: "damage", text: "Too strong.", error: true }, { at: "rifle", field: "clip", text: "A big clip.", error: false }] }) });
+  const options = page.locator("button.cs-item");
+  await expect(options.first()).toBeVisible({ timeout: 30_000 });
+  for (let i = 0; i < (await options.count()); i++) {
+    await options.nth(i).click();
+    await page.waitForTimeout(500);
+    const name = (await options.nth(i).textContent()) ?? "";
+    await look(page, name);
+    await tabs(page, "Show", name);
+  }
+  await page.getByRole("button", { name: "Modes", exact: true }).first().click();
+  await page.waitForTimeout(500);
+  await look(page, "Modes");
+  expect(say()).toEqual([]);
+});
+
+test("Class Studio: everything can be read, on every tab", async ({ page }) => {
+  test.setTimeout(240_000);
+  found.clear();
+  await open(page, "classes", { classes: classStatus({ problems: [{ at: "scout", field: "health", text: "Too strong.", error: true }, { at: "scout", field: "speed", text: "Very fast.", error: false }] }) });
+  const options = page.locator("button.cs-item");
+  await expect(options.first()).toBeVisible({ timeout: 30_000 });
+  for (let i = 0; i < (await options.count()); i++) {
+    await options.nth(i).click();
+    await page.waitForTimeout(500);
+    const name = (await options.nth(i).textContent()) ?? "";
+    await look(page, name);
+    await tabs(page, "Show", name);
+  }
+  await page.getByRole("button", { name: "Modes", exact: true }).first().click();
+  await page.waitForTimeout(500);
+  await look(page, "Modes");
+  expect(say()).toEqual([]);
+});
+
+test("empty studios: everything can be read", async ({ page }) => {
+  found.clear();
+  for (const s of ["weapons", "classes"]) {
+    await page.unrouteAll();
+    await open(page, s, { weapons: weaponStatus({ weapons: [], installed: [] }), classes: classStatus({ classes: [], installed: [] }) });
+    await expect(page.locator(".ws-empty")).toBeVisible({ timeout: 30_000 });
+    await look(page, `${s}, empty`);
+  }
+  expect(say()).toEqual([]);
+});

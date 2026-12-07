@@ -99,7 +99,7 @@ export function DamageChart({ w, stock, base }: { w: Weapon; stock: Stock; base:
         <svg className="ws-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tx("viz.damageAria", { head: Math.round(shot(mult.head)), chest: Math.round(shot(1)) })} onMouseMove={move} onMouseLeave={() => setHover(null)}>
           {yTicks.map((v) => (
             <g key={v}>
-              <line className="ws-grid" x1={L} x2={W - R} y1={y(v)} y2={y(v)} />
+              <line className="ws-gridline" x1={L} x2={W - R} y1={y(v)} y2={y(v)} />
               <text className="ws-axis" x={L - 4} y={y(v) + 3} textAnchor="end">
                 {v}
               </text>
@@ -294,7 +294,7 @@ export function SprayChart({ w, stock }: { w: Weapon; stock: Stock }) {
       <svg className="ws-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tx("viz.sprayAria", { up: mine.climb[n - 1].toFixed(1), secs: mine.recover.toFixed(1) })}>
         {[0, maxY / 2, maxY].map((v) => (
           <g key={v}>
-            <line className="ws-grid" x1={L} x2={W - R} y1={y(v)} y2={y(v)} />
+            <line className="ws-gridline" x1={L} x2={W - R} y1={y(v)} y2={y(v)} />
             <text className="ws-axis" x={L - 4} y={y(v) + 3} textAnchor="end">
               {v.toFixed(0)}°
             </text>

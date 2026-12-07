@@ -118,7 +118,7 @@
   },
   "previewHonest": "Bullets land as the game spreads them, with the recoil only roughly drawn. Armor takes some damage off in the game.",
   "viz": {
-    "view": "View",
+    "view": "Show",
     "tab": {
       "fire": "Test fire",
       "damage": "Damage",
