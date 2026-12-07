@@ -5,6 +5,7 @@
 import { useRef, useState } from "react";
 import { BusyButton, Info, Sheet, useConfirm, useToast } from "../../../ui";
 import { canEdit, importWaypoints, isDirty, kindInfo, KINDS, PLOT_SIZE, useHints, type Hint, type Imported } from "./hints";
+import { DocsLink } from "../../DocsLink";
 import "./hints.css";
 import { tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
@@ -53,6 +54,7 @@ export function HintsPanel({ map, where }: { map: string; where: "navfix" | "edi
     <section className="tools-panel hints-panel" data-where={where}>
       <h3>
         {tx("mapHints")} <Info text={LIKE_WAYPOINTS()} />
+        <DocsLink to="map-hints" what={tx("mapHints")} />
       </h3>
       <p className="small-note">{tx("likeWaypointsTopNav")}</p>
       {s.error && (

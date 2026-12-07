@@ -9,6 +9,7 @@ import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import { Info, Segmented, useConfirm, useToast } from "../ui";
 import { serverText, tr, type Vars } from "../i18n";
 import { ModelLine, Progress, size, type Line } from "./SmarterChat";
+import { DocsLink } from "./DocsLink";
 import { VoiceChoice, type VoiceChoiceInfo } from "./VoiceChoice";
 import { keyFromCode, keyLabel, MOUSE } from "./tools/playercfg/catalog";
 import "./PlayVoice.css";
@@ -167,7 +168,9 @@ function PlayVoiceBlock() {
 
   const head = (
     <div className="sc-sub-head">
-      <h4>{tr("misc:voice.title")}</h4>
+      <h4>
+        {tr("misc:voice.title")} <DocsLink to="voice-play" what={tr("misc:voice.title")} />
+      </h4>
       <p className="muted small-note">
         {tx("note")} <Info text={tx("privacy")} />
       </p>

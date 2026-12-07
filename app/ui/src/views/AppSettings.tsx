@@ -11,6 +11,7 @@ import { applyScale, savedScale, BusyButton, Info, LoadError, SCALES, SectionHea
 import type { Scan } from "./Setup";
 import { BackupSheet, RestoreSheet } from "./Backup";
 import { serverText, tr, Trans, useT, fmtFixed, gameDraws, isPseudo, LANGUAGES, useLang } from "../i18n";
+import { DocsLink } from "./DocsLink";
 import { LanguagePicker } from "../i18n/LanguagePicker";
 import { askBeforeQuit } from "../QuitGuard"; // 1.2
 // AI agents (MCP): its own chunk, loaded when Settings opens
@@ -327,7 +328,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
           </div>
           <div className="row between setting-line">
             <div>
-              <b>{t("app.language")}</b>
+              <b>{t("app.language")}</b> <DocsLink to="language" what={t("app.language")} />
               <p className="muted">{ON_THIS_COMPUTER ? t("app.thisComputer") : t("app.thisPhone")}</p>
               {!isPseudo(lang) && !gameDraws(LANGUAGES[lang]) && <p className="muted">{t("app.gameStaysEnglish")}</p>}
             </div>

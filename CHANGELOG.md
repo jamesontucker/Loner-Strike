@@ -2,102 +2,134 @@
 
 What changed in each version. The downloads are on the [Releases](https://github.com/jamesontucker/Loner-Strike/releases) page.
 
-## 1.1.1
+<!-- DRAFT of 1.2.0 for the user's review. Before the release: check each line marked
+"confirm after bench" (keep it and remove the mark, or drop the line), then delete this note.
+The app's What's new shows what's above the "---" line and nothing below it: keep comments out of there. -->
 
-<!-- DRAFT for review: written from the git log since 1.1.0 (and the ui-gaps branch). Check
-the items, the order and the summary list before the version is bumped; delete this note then. -->
+## 1.2.0
 
-Ten languages, seven new modes, AI Conversation, bots that do what you ask, and bots for more modes:
-- Loner-Strike in 10 languages, with a language picker; the game follows the app's language, and bots chat, take orders and hear voice in all of them
+Make your own weapons and classes, play six new modes, and talk with your bots. How-tos for all of it: lonerstrike.com/docs
+
+- Weapon Studio and Class Studio (beta): make guns, gadgets, power-ups and kinds of player. Add one to a mode, then say /weapons or /class in the game
 - New modes: Jailbreak, Racing, Zombie Escape, Fun, Grenade War and Gun Game (Solo)
-- AI Conversation (experimental): bots talk back like real players, in your games and on your servers, with a Light or Full model
-- Orders and fun with your bots: timed orders, conga lines, stunts, duels, races, hide and seek and more
-- Talk to your bots on your microphone in Play
-- Bots build in Base Builder, play Zombie Plague, SoccerJam and Hide and Seek properly, ride trains and drive karts
-- Map hints: show the bots where to camp, snipe, press buttons and jump
-- Battle Royale heals in slot 5, a third-person drop, and a Parachute add-on
+- Talk with your bots: more orders, games like hide and seek, your microphone in Play, and AI Conversation (experimental)
+- 45 languages: pick yours in Settings, App
+- Map hints: show bots where to camp, snipe, jump and build
+- Bots build in Base Builder, drive karts, and play Zombie Plague, SoccerJam and Hide and Seek better
+- Safer updates, and no more lost work when the app closes
 
-### Languages
-- The app, the in-game menus and messages, and the Game Mode Studio in German, Spanish, Latvian, Polish, Brazilian Portuguese, Russian, Turkish, Ukrainian and Simplified Chinese, besides English. Pick one on setup's first screen or in Settings, App.
-- The game follows the app's language: Play starts it in that language every time.
-- Dedicated servers have a server language (Rules, Players) for players whose game doesn't say which language it uses.
-- In-game menus fit long translations: lines wrap and 8, 9 and 0 stay Back, Next and Exit.
-- Bots chat and understand orders in all 10 languages. A bot answers in the language you write in when it speaks it.
-- Bots from elsewhere (Bots page): a share of bots from other countries, like a real mixed pub. They chat in their own language and some get by in English; pick which languages they speak.
-- Voice commands in all 10 languages: pick the language you speak, or let it follow the app's language.
+### Important
+- Base Builder no longer writes account and admin passwords to its logs. If you ran Base Builder before 1.2.0, delete the server's addons/amxmodx/bbLogs folder and change your admin passwords.
+
+---
+
+The full list:
+
+### Weapon Studio (beta)
+- Make guns, launchers, gadgets, items and power-ups: copy one of the game's guns or start from a ready-made one, like a plasma launcher, a grappling hook or a medkit.
+- Try it on a 3D test range as you change it, with charts against the game's own guns.
+- Damage, ammo, recoil, accuracy, models, sounds and price, plus the fun part: shots that bounce, stick, home in or split, bullets that ricochet or go through walls, and powers like freeze, teleport and heal.
+- Logic graphs: your own rules for a weapon, made in Game Mode Studio.
+- A weapon is off until you add it to a mode, the game's or yours. Players say /weapons to buy it, and don't install anything.
+- Bots buy custom weapons and use them for what they are.
+- Send them to your servers, or share them in Community.
+
+### Class Studio (beta)
+- Make kinds of player: a look, health, speed, jump, starting weapons and up to 16 abilities, like a dash, a jetpack, a shield or a scream. Everything shows in 3D.
+- Abilities go on the game's keys. The rest are on a quick menu: hold E, then a number.
+- A class is off until you add it to a mode. Players pick one from a menu (/class), or the mode hands them out by team or at random.
+- Bots pick classes that suit them and use their abilities.
+- Classes work in Zombie Plague and Jailbreak, and creatures can go after one class or leave it alone.
 
 ### New modes
-- Jailbreak (jail_ and jb_ maps): prisoners and guards on Loner-Strike's own rules. The warden gives orders and runs games (Simon Says, red light green light, last to react, hide and seek), rebels are kill on sight after a warning, the last prisoner gets a last request duel, and there are freedays and special days. Bots play every role: the warden opens the cells and leads, guards escort and keep posts, some prisoners rebel, grab guns and use vents. Its settings are on the Rules and Bots pages.
-- Racing (kart and race maps): to the finish or laps of a circuit, with the finish order on the HUD and /race for the standings. Laps, fights and the wait after the winner are on the Rules page.
-- Zombie Escape (ze_ maps, with Zombie Plague Advanced): humans run for the map's escape while the zombies hunt them. Zombie health, knockback and how many first zombies are on the Rules page. Bots can't finish most escapes yet.
-- Fun (fun_ maps): the map as it's built, with its own buttons, teleports, arenas and guns. The core fun maps install with setup.
+- Jailbreak (jail_ and jb_ maps): the warden gives orders and runs games, prisoners rebel, and the last one gets a last request. Bots play every role.
+- Racing (kart and race maps): to the finish or laps. Bots drive.
+- Zombie Escape (ze_ maps, with Zombie Plague Advanced): run for the escape. Bots can't finish most maps yet.
+- Fun (fun_ maps): the map as it's built, with its own buttons, teleports and guns.
 - Grenade War (he_ maps): HE grenades only, a new one after every throw.
 - Gun Game (Solo): two teams, every player levels up alone.
-- New map packs for Gun Game, Grenade War and Fun.
-- The Maps page sorts Jailbreak, Zombie and Racing maps into types of their own, Mods has a Zombie Escape card, and in Jailbreak the Players page shows Prisoners, Guards and the warden.
-- In-game help has a page for each mode (/help), and pages for the menu and voting (/help general) and the add-ons (/help addons), in every language.
+- New map packs for Gun Game, Grenade War and Fun, and map types for Jailbreak, Zombie and Racing on the Maps page.
+- Help for every mode in the game (/help), in your language.
+
+### Talking with your bots
+- Orders with a time: "hold B for 2 minutes", "till the plant", "rest of the round", "till I say stop".
+- Teamwork: trade me, boost me, cover me while I plant, don't peek, you two stick together.
+- Games: knife fight me, race me, hide and seek, pistols only next round, teach me a spot.
+- Fun: do something crazy, conga line, dance, line up, bow to the MVP, a gun pile party, roast me.
+- Bots remember: a grudge after a rude line (sorry clears it), and favors they ask back.
+- A busy bot passes an order on or does it after the fight, and one that can't says why. Bots follow orders starts at Mostly.
+- On Always, bots don't ignore or turn down a teammate's order. <!-- confirm after bench -->
+- A new order ends the one before it, so a bot that was following you goes where you send it. <!-- confirm after bench -->
+- Bots tell where enemies are in team chat only, and only in modes where places matter. <!-- confirm after bench -->
+- Bots glance at whoever talks to them.
 
 ### AI Conversation (experimental)
-- Bots can write their own chat replies with Loner-Strike's own conversation model, so they talk back like real players and understand what you ask them. Game events still use the written lines.
-- Two models, both Loner-Strike's own and made for this game: Light is fast and works on most PCs; Full writes better stories and conversation but needs a strong PC. A "Recommended for this PC" tag shows which one fits, and ⓘ says what each is. Picking one you don't have downloads it and switches when it's done.
-- The outside test models are gone; if you had one picked, ours is used instead.
-- Better stories and banter: bots tell stories in parts, bring up what just happened on the map, and keep short back-and-forths going with each other.
-- Each way to play has its own switch and model: your own game on the Bots page, and each server on its AI & voice tab. On a Linux server the model runs on the server's machine. Light is a 550 MB download and needs about 1 GB of free memory while bots reply; Full is 1.3 GB and needs about 3 GB and several CPU cores.
-
-### Orders and fun
-- Orders with a time on them: "hold B for 2 minutes", "till the plant", "rest of the round" or "till I say stop".
-- Fun with your bots: do something crazy (stunts in each bot's own style), conga line, circle around me, dance, line up, bow to the MVP, a gun pile party.
-- Teamwork asks: trade me, boost me, cover me while I plant, fake with the nades, don't peek wait for me, where's the last guy and how hurt is he, you two stick together.
-- Games with your bots: knife fight me (with a crowd cheering), shoot each other with friendly fire on, race me, hide and seek with a bot seeker counting in chat, rules for a round (pistols, AWP, Deagle, knife, Scout or shotguns only).
-- Gift me this gun, teach me a spot (dust2, inferno, nuke and train), roast me, say something nice.
-- Bots remember: a grudge after a rude line (sorry clears it), favors they ask back, cocky and tilted moods, and clanmates stick up for each other.
-- Orders never feel ignored: a busy bot passes the order on or does it after the fight, and a bot that can't says why (broke, too far, buy time over). Bots follow orders at Always means any bot that can, does.
-- Bots follow orders now starts at Mostly.
-- Ask a bot to vote for a map or mode and bots lean that way; people's votes still decide.
+- Bots can write their own replies with Loner-Strike's own model, in your game and on your servers. It runs on your computer or server.
+- Two models: Light (550 MB, English) is fast and fine on most PCs. Full (1.3 GB, eight languages) is better company and needs a strong PC. A tag shows which fits yours.
 
 ### Voice
-- Talk to your bots on your microphone in Play, always on or push to talk, as host. Settings are under AI Conversation on the Bots page, with a microphone picker and level meter. Your voice stays on this computer.
-- A speech model choice: Base is fast and fine for most players; Small is more accurate, mostly with game noise or in languages Base gets wrong, but slower. "Recommended for this PC" shows which fits.
-- Voice no longer turns small talk or questions into orders it made up.
-- "Guys", "everyone" and "you two" reach the whole group.
-- Windows: voice hears each line much faster.
+- Talk to your bots with your microphone in Play (Windows and Mac), always on or push to talk. Your voice stays on your computer.
+- Ten languages, and a choice of speech model: Base is fast, Small hears better over noise.
+- Voice no longer turns small talk into orders. "Guys", "everyone" and "you two" reach the whole group.
+- Push to talk hears you over game sound and on a quiet microphone. <!-- confirm after bench -->
+- Windows: each line is heard much faster.
+
+### Languages
+- The app in 45 languages, right-to-left ones included. The game's menus and messages follow the one you pick.
+- Bots chat and take orders in 38 of them, and answer in the language you write in if they speak it.
+- Bots from elsewhere (Bots page): some bots come from other countries, like in a real pub.
+- Servers have a Server language, for players whose game doesn't say theirs.
 
 ### Bots
-- Base Builder: bots build bases from the map's blocks, hold the door and pick classes like players.
-- Zombie Plague: the bot brain plays both Zombie Plague modes, and human bots spend their ammo packs like good players.
-- SoccerJam: the bot brain plays it, with more goals and passes.
-- Hide and Seek: hiders flee by safe routes and sneak, seekers follow what they see.
-- Bots ride trains, lifts and track trains in Fun and Zombie Escape, and drive karts in Racing.
-- Bots get further on Zombie Escape maps.
-- Bots glance at whoever talks near them: the one you named, a few for a line to everyone. Not mid-fight or while planting.
-- Bot settings come in sections (Difficulty & style, Talking, Orders & teamwork, Skill & aim, and more), and ⓘ beside Bot style, game mode pickers and other choices explains every option, on the Bots and Play pages and each server's pages.
-- In Classic, bots use a map's teleports and keep out of one-way trap rooms.
-- Bots look around more cheaply, and our plugins run without the debug flag, so busy servers keep their frame rate.
+- Base Builder: bots build bases, hold the door and pick classes. Zombie bots crawl into tunnels people build.
+- Base Builder bots build neater, stronger bases, faster, and don't crowd the barrier before the round. <!-- confirm after bench -->
+- Zombie Plague: bots know who's a zombie, and spend their ammo packs well.
+- Zombie Escape: the first zombies go back to their spawn, bots and people alike. <!-- confirm after bench -->
+- Bots cross the canyon beams on ze_jurassicpark4. <!-- confirm after bench: the map's new nav has to ship too -->
+- SoccerJam: more goals and passes. Hide and Seek: hiders sneak and flee, seekers follow what they see.
+- Bots ride trains and lifts, drive karts, and use a map's teleports.
+- Last Stand: bots hold lanes and fall back together.
+- Bot settings in sections, with an ⓘ that explains each choice.
 
-### Maps and the bots
-- Map hints: a Hints layer in the Nav fixer (H) and a Hint tool in the map editor (Y) for camp, sniper and hold spots, buttons, jump and duck spots and areas to avoid. Send to my servers takes them along.
-- Base Builder zombie bots crawl into tunnels people build from blocks, turns included, and come back after each respawn instead of standing outside.
-- Base spots: a map hint for Base Builder that marks where bots build their base, in a room or a tunnel or as a box of walls on open ground.
-- Map downloads leave out files named like Half-Life's own, which would have replaced that sound or sprite on every map.
-- Mac: RAR map downloads unpack (the app brings 7-Zip).
+### Base Builder
+- Menus, messages and commands in English, like /guns, /shop and /commands. The old Polish commands still work.
+- Base spots: a map hint that says where bots build.
+
+### Maps
+- Map hints for camp, sniper and hold spots, buttons, jumps, routes and areas to avoid: in the Nav fixer (H) and the map editor (Y). Send to my servers takes them along.
+- Import waypoints from YaPB, PODBot, SyPB and E-Bot as hints.
+- Map downloads leave out files named like Half-Life's own, which changed that sound or sprite on every map.
+- Mac: RAR map downloads unpack.
 
 ### Battle Royale and add-ons
-- Healing items have their own slot (5): bandages, medkits and energy drinks.
-- Dropping in is seen in third person, and bots steer their glide.
+- Healing items are in slot 5.
+- You drop in in third person, and bots steer their glide.
 - Parachute add-on: hold jump while falling.
-- Last Stand: lanes, falling back together and spreading waves.
 
-### Mods
-- Your own plugins takes a whole plugin download (a zip or a folder): its models, sounds, sprites, maps and settings go where they belong. You see what's in it first, the game's own files are never replaced, and Remove takes it all out again.
+### Tools
+- Out of beta: the map editor, Game Mode Studio, Creature Studio and Plugin Studio, and Linux and the Steam Deck.
+- Mode balance: bots play a mode several times, and you see which side wins more. It also tests a custom weapon against the game's.
+- Clip for Discord (Demos): a video from part of a demo.
+- The Map simulator's report shows how smoothly the server ran.
+- Plugin packs: Your own plugins takes a whole download with its models, sounds and settings, shows what's in it first, and takes it all out again.
+- Game Mode Studio: events for custom weapons and classes, and Set Class.
+- Map editor: shortcuts follow your keyboard's letters (AZERTY, QWERTZ).
+- AI agents (MCP) can make weapons and classes, place map hints, test balance, make clips and change settings. What they ask you says exactly what they'll do.
+- For plugin makers: the Bot API (ls_bots.inc, docs/BOT-API.md).
 
-### For plugin makers
-- The Bot API (ls_bots.inc, docs/BOT-API.md): any plugin can drive Loner-Strike's bots.
-
-### Discord
-- The 'people are on' message names the server.
+### Safer updates and saves
+- Updates to servers on your computer are prepared first, then go in whole or not at all.
+- Quitting or updating with unsaved work asks first, and the studios offer a recovery copy after a crash.
+- Backups take your weapons, classes, creatures, modes and map hints along.
+- A map's hints stay when you download it again.
 
 ### Fixes
-- Servers get every plugin include file again, so bot chat updates instead of keeping the old version.
+- After Zombie Plague, bots no longer play the next mode as if it were zombies.
+- Fun maps that take your guns at spawn take the bots' too. <!-- confirm after bench -->
+- Servers get every plugin file again, so bot chat stays up to date.
+- A new server's first start no longer stops at "Unable to initialize Steam" (Windows and Mac).
+- Busy servers keep their frame rate better.
+- Discord's "people are on" message names the server.
 
 ## 1.1.0
 

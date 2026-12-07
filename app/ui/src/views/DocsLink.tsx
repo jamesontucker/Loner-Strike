@@ -8,10 +8,13 @@ export const DOCS_URL = "https://lonerstrike.com/docs";
 export const TOOL_DOCS: Record<string, string> = {
   editor: "map-editor",
   studio: "game-mode-studio",
+  weapons: "weapon-studio",
+  classes: "class-studio",
   creatures: "creature-studio",
   plugins: "plugin-studio",
   doctor: "map-doctor",
   health: "map-simulator",
+  balance: "mode-balance",
   navfix: "nav-fixer",
   callouts: "callouts",
   radar: "radar-maker",

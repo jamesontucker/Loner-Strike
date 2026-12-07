@@ -286,6 +286,7 @@
   "pickedAuto": "Picked: {{base}}.",
   "pickedYours": "Built on the {{base}}.",
   "baseSlot": "It goes in the {{slot}} slot.",
+  "carryNote": "Players carry one primary and one pistol, so buying another drops the one they have.",
   "slotPrimary": "primary",
   "slotSecondary": "pistol",
   "removeSound": "Remove {{s}}",
