@@ -33,6 +33,9 @@
 #include <ls_lang>
 #include <ls_motd>
 
+// (menus and messages build long texts on the stack: longer still in some languages)
+#pragma dynamic 16384
+
 // gm_community: true for chat that never shows (muted player, filtered out)
 native gm_chat_blocked(id, const text[])
 
