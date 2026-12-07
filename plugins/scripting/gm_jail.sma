@@ -6001,4 +6001,10 @@ public client_disconnected(id)
 		warden_gone()
 	if (g_DuelOn && (id == g_Duel[0] || id == g_Duel[1]))
 		end_duel(id == g_Duel[0] ? g_Duel[1] : g_Duel[0], "left")
+	// (one prisoner fewer may leave the last one: once this one's really gone)
+	set_task(0.5, "task_check_lr")
 }
+
+public task_check_lr()
+	check_lr()
+
