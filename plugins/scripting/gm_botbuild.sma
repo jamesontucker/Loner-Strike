@@ -4020,7 +4020,9 @@ keep_crossing(Float:gap, const Float:a[3], const Float:b[3])
 // A zombie on its own side, cut off from the builders': to the nearest place across, and over
 bool:cross_over(id, Float:me[3], Float:now)
 {
-	if (g_XState != 2 || !g_XN || !cut_off(botnav_area_at(me)))
+	// (for the people: let out straight at them, zombies are at a bots' base three times as fast
+	// and it never holds)
+	if (g_XState != 2 || !g_XN || !any_prey() || !cut_off(botnav_area_at(me)))
 	{
 		if (g_XWalk[id] >= 0)
 		{
@@ -4113,6 +4115,14 @@ bool:prey(h)
 	return is_user_alive(h) && get_user_team(h) == USER_HUMAN && get_pcvar_num(g_pCrawl) >= (is_user_bot(h) ? 2 : 1)
 }
 
+bool:any_prey()
+{
+	for (new h = 1; h <= MaxClients; h++)
+		if (prey(h))
+			return true
+	return false
+}
+
 crawl_reset()
 {
 	for (new f = 0; f < FIELDS; f++)
@@ -4195,7 +4205,7 @@ crawl_think()
 				g_FState[f] = F_NONE
 		}
 	}
-	if (!bb_game())
+	if (!bb_game() || !any_prey())
 		return
 	// each zombie ten times a second
 	for (new id = 1 + turn % 2; id <= MaxClients; id += 2)
