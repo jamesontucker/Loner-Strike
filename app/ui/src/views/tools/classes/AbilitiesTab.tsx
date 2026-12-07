@@ -87,6 +87,16 @@ function Slot({ i, a, c, limits, schema, weapons, problems, open, own, lands, op
     name.current?.focus({ preventScroll: true });
     name.current?.select();
   }, [own, open]);
+  // (built from scratch: what it does comes first, for as long as it's open)
+  const [built, setBuilt] = useState(own);
+  useEffect(() => {
+    if (own || !open) setBuilt(own);
+  }, [own, open]);
+  const does = (
+    <Block title={tx(built ? "ab.does" : "ab.behaviors")} note={tx("ab.behaviorsNote")} problems={p("")}>
+      <ListField value={a.behaviors} kind="behaviors" schema={schema} weapons={weapons} label={tx("ab.addBehavior", { n: i + 1 })} onChange={(v) => set("behaviors", v)} />
+    </Block>
+  );
   const keys = (e: KeyboardEvent) => {
     if (!e.altKey || readOnly) return;
     const go = e.key === "ArrowUp" ? onUp : e.key === "ArrowDown" ? onDown : undefined;
@@ -126,6 +136,7 @@ function Slot({ i, a, c, limits, schema, weapons, problems, open, own, lands, op
             <input ref={name} className="search" value={a.name} maxLength={limits.maxDisplay} aria-label={tx("ab.nameFor", { n: i + 1 })} placeholder={nameOf({ ...a, name: "" })} onChange={(e) => set("name", e.target.value)} />
           </label>
           <Problems list={p("name")} />
+          {built && does}
           <PowerSliders value={a.behaviors} onChange={(v) => set("behaviors", v)} />
           {!passive && <Slide label={tx("ab.cd")} value={a.cd} min={r("cd").min} max={r("cd").max} top={60} step={0.5} unit={tx("seconds")} problems={p("cd")} onChange={(v) => set("cd", v)} />}
           <label className="cl-field">
@@ -141,10 +152,8 @@ function Slot({ i, a, c, limits, schema, weapons, problems, open, own, lands, op
           {menu && a.key !== "menu" && <p className="cl-note">{a.key === opens ? tx("ab.opensMenu", { key: keyShort(a.key) }) : tx("ab.keyTaken", { key: keyShort(a.key) })}</p>}
           {same && <p className="cs-warning">{tx("ab.sameKey", { name: nameOf(same) })}</p>}
           <Problems list={p("key")} />
-          <More open={own || ["", "uses", "snd", "fx", "bot"].some((k) => p(k).length > 0)} hint={tx("moreHints.ability")}>
-            <Block title={tx("ab.behaviors")} note={tx("ab.behaviorsNote")} problems={p("")}>
-              <ListField value={a.behaviors} kind="behaviors" schema={schema} weapons={weapons} label={tx("ab.addBehavior", { n: i + 1 })} onChange={(v) => set("behaviors", v)} />
-            </Block>
+          <More open={["", "uses", "snd", "fx", "bot"].some((k) => p(k).length > 0)} hint={tx("moreHints.ability")}>
+            {!built && does}
             {!passive && <Slide label={tx("ab.uses")} value={a.uses} min={r("uses").min} max={r("uses").max} top={20} says={a.uses > 0 ? "" : tx("noLimit")} problems={p("uses")} onChange={(v) => set("uses", v)} />}
             <Block title={tx("ab.snd")} problems={p("snd")}>
               <SoundField value={a.snd} max={2} label={tx("ab.sndFor", { n: i + 1 })} onChange={(v) => set("snd", v)} />

@@ -144,7 +144,8 @@
     "down": "Move down",
     "moveKeys": "Alt and the arrow keys move it",
     "keyTaken": "Another ability has {{key}}, so this one is on the ability menu.",
-    "opensMenu": "{{key}} opens the ability menu, so this one is on it."
+    "opensMenu": "{{key}} opens the ability menu, so this one is on it.",
+    "does": "What it does"
   },
   "abBot": {
     "fight": "In a fight",
