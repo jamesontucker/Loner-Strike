@@ -251,6 +251,33 @@ pub fn transient_lock(e: &std::io::Error) -> bool {
     e.kind() == std::io::ErrorKind::PermissionDenied || matches!(e.raw_os_error(), Some(5 | 32 | 33))
 }
 
+/// A Windows error from changing a file another program holds: a lock, or a program or library
+/// that's loaded (1224)
+pub fn in_use(e: &std::io::Error) -> bool {
+    cfg!(windows) && (transient_lock(e) || e.raw_os_error() == Some(1224))
+}
+
+/// Does something to a file, again for a few seconds while another program holds it (a server
+/// that's just ended, an antivirus scan).
+pub fn retry_in_use<T>(op: impl FnMut() -> std::io::Result<T>) -> std::io::Result<T> {
+    retry_while(Duration::from_secs(5), in_use, op)
+}
+
+fn retry_while<T>(limit: Duration, again: impl Fn(&std::io::Error) -> bool, mut op: impl FnMut() -> std::io::Result<T>) -> std::io::Result<T> {
+    let until = Instant::now() + limit;
+    loop {
+        match op() {
+            Err(e) if again(&e) && Instant::now() < until => std::thread::sleep(Duration::from_millis(200)),
+            r => return r,
+        }
+    }
+}
+
+/// Whether another program holds a file so that it can't be changed (Windows; nothing is changed)
+pub fn locked(path: &Path) -> bool {
+    cfg!(windows) && matches!(std::fs::OpenOptions::new().write(true).open(path), Err(e) if matches!(e.raw_os_error(), Some(32 | 33 | 1224)))
+}
+
 /// Windows: no "has stopped working" or "can't find a file" boxes for this app and every
 /// program it starts (they inherit the error mode): a crashed hlds.exe exits at once, so the
 /// server watcher and the crash records see it, instead of sitting behind a dialog until
@@ -950,6 +977,28 @@ mod windows_tests {
         }
         assert!(transient_lock(&std::io::Error::from(std::io::ErrorKind::PermissionDenied)));
         assert!(!transient_lock(&std::io::Error::from(std::io::ErrorKind::NotFound)));
+    }
+
+    /// A file in use is tried again until it's free, or the time is up
+    #[test]
+    fn a_file_in_use_is_tried_again() {
+        let held = || std::io::Error::from_raw_os_error(32);
+        let mut tries = 0;
+        let r = retry_while(Duration::from_secs(5), |e| e.raw_os_error() == Some(32), || {
+            tries += 1;
+            if tries < 3 { Err(held()) } else { Ok(tries) }
+        });
+        assert_eq!(r.unwrap(), 3, "freed in time");
+        let t = Instant::now();
+        assert!(retry_while(Duration::from_millis(300), |_| true, || Err::<(), _>(held())).is_err());
+        assert!(t.elapsed() >= Duration::from_millis(300), "not freed: it gives up");
+        // another error isn't waited for
+        let mut tries = 0;
+        let r: std::io::Result<()> = retry_while(Duration::from_secs(5), |e| e.raw_os_error() == Some(32), || {
+            tries += 1;
+            Err(std::io::Error::from_raw_os_error(2))
+        });
+        assert!(r.is_err() && tries == 1);
     }
 
     #[test]

@@ -210,19 +210,24 @@ impl Record {
             }
         }
         let full = self.prepare(rel)?;
+        // (the same already: not written, so a program that has it open doesn't matter)
+        let len = |p: &Path| std::fs::metadata(p).map(|m| m.len()).ok();
+        if len(src).is_some() && len(src) == len(&full) && matches!((std::fs::read(src), std::fs::read(&full)), (Ok(a), Ok(b)) if a == b) {
+            return Ok(());
+        }
         copy2(src, &full).map_err(|e| couldnt("write", rel, e))
     }
 
     /// Writes text as Latin-1, exactly as given (no line ending changes).
     pub fn write(&mut self, rel: &str, text: &str) -> Result<(), String> {
         let full = self.prepare(rel)?;
-        crate::sys::write_latin1(&full, text).map_err(|e| couldnt("write", rel, e))
+        crate::sys::retry_in_use(|| crate::sys::write_latin1(&full, text)).map_err(|e| couldnt("write", rel, e))
     }
 
     /// `write`, for a file with names in any alphabet (sys::read_game_text).
     pub fn write_game_text(&mut self, rel: &str, text: &str) -> Result<(), String> {
         let full = self.prepare(rel)?;
-        std::fs::write(&full, crate::sys::game_bytes(text)).map_err(|e| couldnt("write", rel, e))
+        crate::sys::retry_in_use(|| std::fs::write(&full, crate::sys::game_bytes(text))).map_err(|e| couldnt("write", rel, e))
     }
 
     pub fn read(&self, rel: &str) -> Option<String> {
@@ -341,7 +346,7 @@ impl Record {
 
 fn couldnt(what: &str, rel: &str, e: std::io::Error) -> String {
     // (Windows: in use by another program, usually the game itself)
-    if matches!(e.raw_os_error(), Some(32 | 33)) && cfg!(windows) {
+    if matches!(e.raw_os_error(), Some(32 | 33 | 1224)) && cfg!(windows) {
         return format!("Couldn't {what} {rel}: another program has it open. Close Counter-Strike (and any server using this folder), then click Retry.");
     }
     format!("Couldn't {what} {rel} ({e}).")
@@ -352,7 +357,7 @@ pub fn copy2(src: &Path, dst: &Path) -> std::io::Result<()> {
     // (Windows: a read-only target can't be copied over, and the copy takes the source's
     // read-only flag, which would block the next update)
     crate::sys::make_writable(dst);
-    std::fs::copy(src, dst)?;
+    crate::sys::retry_in_use(|| std::fs::copy(src, dst))?;
     crate::sys::make_writable(dst);
     if let Ok(t) = std::fs::metadata(src).and_then(|m| m.modified()) {
         if let Ok(f) = std::fs::OpenOptions::new().write(true).open(dst) {

@@ -152,6 +152,7 @@ function UpdateNote({ s, busy, onUpdate }: { s: ServerInfo; busy: boolean; onUpd
         {tr("servers:updateNote.updatesWaiting", { what })}
         {s.auto_update === false ? tr("servers:updateNote.automaticUpdatesAreOffFor") : s.auto_update_stopped ? tr("servers:updateNote.theyDidntGoInBy") : tr("servers:updateNote.theyGoInByThemselves")}
         {s.uploads_held && tr("servers:updateNote.uploadsOtherThanItsSettings")}
+        {s.update_error && <span className="err-text" role="status"> {serverText(s.update_error)}</span>}
       </span>
       <BusyButton className="btn small" busy={busy} label={tr("servers:updateNote.updateNow")} busyLabel={tr("servers:servers.updating")} onClick={onUpdate} />
     </div>

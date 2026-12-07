@@ -46,6 +46,21 @@ pub fn parse_etime(s: &str) -> Option<u64> {
 /// The leftover is still the program the app started: then it's ended. `exe` is how the
 /// command line names it (CrossOver: wine's command line holds the Windows path too, `also`).
 pub fn end_if_ours(pid: u32, noted_start: Option<u64>, exe: &Path, also: Option<&str>) -> bool {
+    check(pid, noted_start, exe, also, true)
+}
+
+/// Whether it's still running, and still the program the app started (end_if_ours's checks)
+pub fn is_ours(pid: u32, noted_start: Option<u64>, exe: &Path, also: Option<&str>) -> bool {
+    check(pid, noted_start, exe, also, false)
+}
+
+/// Whether a program run by its full path is in `ps -axo command=` output
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+pub fn runs(ps: &str, exe: &str) -> bool {
+    ps.lines().any(|l| l.trim_start().strip_prefix(exe).is_some_and(|r| r.is_empty() || r.starts_with(char::is_whitespace)))
+}
+
+fn check(pid: u32, noted_start: Option<u64>, exe: &Path, also: Option<&str>, end: bool) -> bool {
     #[cfg(unix)]
     {
         let mut c = crate::sys::command("ps");
@@ -57,8 +72,10 @@ pub fn end_if_ours(pid: u32, noted_start: Option<u64>, exe: &Path, also: Option<
         let now = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
         let path_ok = cmdline.contains(&*exe.to_string_lossy()) || exe.parent().is_some_and(|d| cmdline.contains(&*d.to_string_lossy())) || also.is_some_and(|a| !a.is_empty() && cmdline.contains(a));
         if path_ok && same_start(noted_start, now.saturating_sub(elapsed)) {
-            // (SAFETY: kill only sends a signal to the pid just checked)
-            unsafe { libc::kill(pid as i32, libc::SIGKILL) };
+            if end {
+                // (SAFETY: kill only sends a signal to the pid just checked)
+                unsafe { libc::kill(pid as i32, libc::SIGKILL) };
+            }
             return true;
         }
         let _ = also;
@@ -67,7 +84,7 @@ pub fn end_if_ours(pid: u32, noted_start: Option<u64>, exe: &Path, also: Option<
     #[cfg(windows)]
     {
         let _ = also;
-        win::end_if_ours(pid, noted_start, exe)
+        win::check(pid, noted_start, exe, end)
     }
 }
 
@@ -134,7 +151,7 @@ pub fn end_wine_side(win_exe: &str, grace: std::time::Duration) -> bool {
 mod win {
     use std::path::Path;
     use windows_sys::Win32::Foundation::{CloseHandle, FILETIME};
-    use windows_sys::Win32::System::Threading::{GetProcessTimes, OpenProcess, QueryFullProcessImageNameW, TerminateProcess, PROCESS_QUERY_LIMITED_INFORMATION, PROCESS_TERMINATE};
+    use windows_sys::Win32::System::Threading::{GetExitCodeProcess, GetProcessTimes, OpenProcess, QueryFullProcessImageNameW, TerminateProcess, PROCESS_QUERY_LIMITED_INFORMATION, PROCESS_TERMINATE};
 
     /// FILETIME (100 ns since 1601) as seconds since 1970.
     fn unix_secs(f: &FILETIME) -> u64 {
@@ -142,10 +159,10 @@ mod win {
         (t / 10_000_000).saturating_sub(11_644_473_600)
     }
 
-    pub fn end_if_ours(pid: u32, noted_start: Option<u64>, exe: &Path) -> bool {
+    pub fn check(pid: u32, noted_start: Option<u64>, exe: &Path, end: bool) -> bool {
         // (SAFETY: plain Win32 calls on a handle opened here and closed before returning)
         unsafe {
-            let h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_TERMINATE, 0, pid);
+            let h = OpenProcess(if end { PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_TERMINATE } else { PROCESS_QUERY_LIMITED_INFORMATION }, 0, pid);
             if h.is_null() {
                 return false;
             }
@@ -157,9 +174,12 @@ mod win {
             let (mut created, mut exited, mut kernel, mut user) = (zero, zero, zero, zero);
             let timed = GetProcessTimes(h, &mut created, &mut exited, &mut kernel, &mut user) != 0;
             let ours = named && timed && crate::sys::same_windows_path(&path, &exe.to_string_lossy()) && super::same_start(noted_start, unix_secs(&created));
-            let ended = ours && TerminateProcess(h, 1) != 0;
+            // (one that has ended stays known while anything holds a handle to it: 259, still active)
+            let mut code = 0u32;
+            let alive = GetExitCodeProcess(h, &mut code) != 0 && code == 259;
+            let yes = ours && alive && (!end || TerminateProcess(h, 1) != 0);
             CloseHandle(h);
-            ended
+            yes
         }
     }
 }
@@ -209,6 +229,12 @@ mod tests {
 
 
     #[test]
+    fn a_program_is_found_by_its_path() {
+        let ps = "/srv/a b/hlds_linux -game cstrike\n  /srv/c/hlds_linux\n/bin/sh /srv/d/hlds_linux\n";
+        assert!(runs(ps, "/srv/a b/hlds_linux") && runs(ps, "/srv/c/hlds_linux") && !runs(ps, "/srv/d/hlds_linux") && !runs(ps, "/srv/a"));
+    }
+
+    #[test]
     fn pid_files_old_and_new() {
         assert_eq!(parse_pid_file("4242 1794636723\n"), Some((4242, Some(1_794_636_723))));
         assert_eq!(parse_pid_file("4242"), Some((4242, None)));
@@ -245,7 +271,9 @@ mod tests {
         let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs();
         assert!(!end_if_ours(pid, Some(now - 7200), exe, None), "a pid file from two hours ago");
         assert!(!end_if_ours(pid, Some(now), Path::new("/usr/bin/other"), None), "another program");
+        assert!(is_ours(pid, Some(now), exe, None) && is_ours(pid, Some(now), exe, None), "only looked at");
         assert!(end_if_ours(pid, Some(now), exe, None));
         let _ = child.wait();
+        assert!(!is_ours(pid, Some(now), exe, None));
     }
 }

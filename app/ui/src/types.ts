@@ -175,6 +175,8 @@ export type ServerInfo = {
   /** they go in by themselves once nobody is playing; not any more after failing too often */
   auto_update?: boolean;
   auto_update_stopped?: boolean;
+  /** why its last update didn't go in */
+  update_error?: { error: string } | null;
   /** on another machine, its bot brain update not in yet: uploads but settings wait for it */
   uploads_held?: boolean;
   /** on the Loner-Strike server list (Find servers) */

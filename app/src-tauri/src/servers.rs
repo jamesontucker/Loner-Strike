@@ -735,7 +735,7 @@ fn load_checked() -> Result<Vec<Entry>, String> {
 /// A running server on `port`, by name (the game's own port is 27015).
 /// Whether the server in this folder (on this computer) is running.
 pub fn running_at(dir: &Path) -> bool {
-    load().into_iter().any(|e| e.remote.is_none() && crate::steam::same_dir(&e.dir, dir) && running(&e.id))
+    load().into_iter().any(|e| e.remote.is_none() && crate::steam::same_dir(&e.dir, dir) && (running(&e.id) || process_alive(&e)))
 }
 
 pub fn running_on(port: u16) -> Option<String> {
@@ -1167,7 +1167,7 @@ pub(crate) fn copy_tree(from: &Path, to: &Path, overwrite: bool, filter: &dyn Fn
         if let Some(d) = dest.parent() {
             std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("servers.couldntMake", "Couldn't make {{folder}} ({{reason}}).").arg("folder", &d.display()).arg("reason", &e).en())?;
         }
-        std::fs::copy(&f, &dest).map_err(|e| crate::i18n::Msg::new("servers.couldntCopy", "Couldn't copy {{rel}} ({{reason}}).").arg("rel", &rel.display()).arg("reason", &e).en())?;
+        sys::retry_in_use(|| std::fs::copy(&f, &dest)).map_err(|e| crate::i18n::Msg::new("servers.couldntCopy", "Couldn't copy {{rel}} ({{reason}}).").arg("rel", &rel.display()).arg("reason", &e).en())?;
         n += 1;
     }
     Ok(n)
@@ -2305,7 +2305,7 @@ fn remote_setup(entry: Entry, source: Option<PathBuf>, components: Vec<String>, 
 
 /// Re-downloads Valve's files into the base copy and refreshes the server's engine files.
 pub fn update_files(e: Entry, res: Option<PathBuf>) -> Result<String, String> {
-    if running(&e.id) {
+    if running(&e.id) || process_alive(&e) {
         return Err(crate::i18n::Msg::new("servers.stopServerFirst", "Stop the server first.").en().into());
     }
     let g = e.game.clone();
@@ -2421,7 +2421,7 @@ fn copy_engine_file(from: &Path, to: &Path) -> Result<(), String> {
     if let Some(parent) = to.parent() {
         std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
     }
-    std::fs::copy(from, to).map(|_| ()).map_err(|e| crate::i18n::Msg::new("servers.couldntCopyIfServer", "Couldn't copy {{file}} ({{reason}}). If the server is running, stop it and try again.").arg("file", &to.display()).arg("reason", &e).en())
+    sys::retry_in_use(|| std::fs::copy(from, to)).map(|_| ()).map_err(|e| crate::i18n::Msg::new("servers.couldntCopyIfServer", "Couldn't copy {{file}} ({{reason}}). If the server is running, stop it and try again.").arg("file", &to.display()).arg("reason", &e).en())
 }
 
 /// A game folder's reunion.cfg files on this computer, in every place Reunion looks
@@ -3048,15 +3048,80 @@ fn pid_file(e: &Entry) -> PathBuf {
 fn end_leftover(e: &Entry) {
     let file = pid_file(e);
     let Ok(text) = std::fs::read_to_string(&file) else { return };
-    let _ = std::fs::remove_file(&file);
     // only the very program the app started: the pid, its executable and its start time
     // (Windows reuses pids quickly; another server or program may have this one now)
     if let Some((pid, started)) = crate::procmatch::parse_pid_file(&text) {
         // (CrossOver's wine is given the server's Windows path, C:\...\hlds.exe)
         let win = windows_path(&e.hlds());
-        crate::procmatch::end_if_ours(pid, started, &e.hlds(), win.as_deref());
+        // (ended, then waited for: Windows lets go of its files only once it's really gone)
+        if crate::procmatch::end_if_ours(pid, started, &e.hlds(), win.as_deref()) {
+            for _ in 0..50 {
+                if !crate::procmatch::is_ours(pid, started, &e.hlds(), win.as_deref()) {
+                    break;
+                }
+                std::thread::sleep(Duration::from_millis(100));
+            }
+        }
     }
+    let _ = std::fs::remove_file(&file);
     end_wine_side(e);
+}
+
+/// Whether this server's program is running on this computer, whether or not it answers: one
+/// the app started this session or an earlier one, or (a Mac, Linux) one started from its folder
+/// some other way. On Windows such a one shows in the files it holds (updateundo::in_use).
+pub(crate) fn process_alive(e: &Entry) -> bool {
+    if e.remote.is_some() {
+        return false;
+    }
+    if with_runs(|r| r.procs.get_mut(&e.id).is_some_and(|p| !matches!(p.child.try_wait(), Ok(Some(_))))) {
+        return true;
+    }
+    if left_alive(e) {
+        return true;
+    }
+    #[cfg(unix)]
+    {
+        let mut c = sys::command("ps");
+        c.args(["-axo", "pid=,command="]);
+        let ps = sys::run_output(c, Duration::from_secs(5)).map(|(_, out, _)| out).unwrap_or_default();
+        if let Some(win) = windows_path(&e.hlds()) {
+            return !crate::procmatch::wine_side_pids(&ps, &win, std::process::id()).is_empty();
+        }
+        let commands: String = ps.lines().filter_map(|l| l.trim_start().split_once(char::is_whitespace).map(|(_, c)| format!("{}\n", c.trim_start()))).collect();
+        return crate::procmatch::runs(&commands, &e.hlds().to_string_lossy());
+    }
+    #[cfg(not(unix))]
+    false
+}
+
+/// Whether the program the app started in an earlier session (its pid file) is still running
+fn left_alive(e: &Entry) -> bool {
+    let Some((pid, started)) = std::fs::read_to_string(pid_file(e)).ok().and_then(|t| crate::procmatch::parse_pid_file(&t)) else { return false };
+    crate::procmatch::is_ours(pid, started, &e.hlds(), windows_path(&e.hlds()).as_deref())
+}
+
+/// Waits until a server's program has really ended and nothing holds its files (a stop, or the
+/// server's answers ending, comes before that). An Err: what's still in the way, after `limit`.
+pub(crate) fn wait_files_free(e: &Entry, limit: Duration) -> Result<(), String> {
+    if e.remote.is_some() {
+        return Ok(());
+    }
+    let until = Instant::now() + limit;
+    loop {
+        let alive = process_alive(e);
+        let held = if alive { None } else { crate::updateundo::in_use(&e.dir, &e.game) };
+        if !alive && held.is_none() {
+            return Ok(());
+        }
+        if Instant::now() >= until {
+            return Err(match held {
+                Some(file) => crate::i18n::Msg::new("servers.updateFileInUse", "{{file}} is in use by another program, so the update didn't go in and nothing was changed. Close what has it open (this server started some other way, or an antivirus scan), then press Update now.").arg("file", &file.display()).en(),
+                None => crate::i18n::Msg::new("servers.updateStillRunning", "The server's program didn't end, so the update didn't go in and nothing was changed. Stop the server, then press Update now.").en(),
+            });
+        }
+        std::thread::sleep(Duration::from_millis(500));
+    }
 }
 
 /// Parity A (QA4-F F6): on a Mac, ending wine's launcher leaves the server itself (the
@@ -3118,6 +3183,21 @@ pub(crate) fn remote_starting(id: &str) -> bool {
 }
 
 pub fn start(id: &str) -> Result<(), String> {
+    start_as(id, false)
+}
+
+/// start, by the updater once a server's updates are in (or put back)
+pub(crate) fn start_after_update(id: &str) -> Result<(), String> {
+    start_as(id, true)
+}
+
+fn start_as(id: &str, by_update: bool) -> Result<(), String> {
+    // never under an update (a crash's restart, the daily one): it's started when that's done
+    let updating = || !by_update && crate::setup_api::start_when_updated(id);
+    let wait = || crate::i18n::Msg::new("servers.updatesAreGoingStarts2", "Its updates are going in. It starts again by itself when they're in.").en();
+    if updating() {
+        return Err(wait());
+    }
     let e = get(id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
     if crate::backup::restoring_server(id) {
         return Err(crate::backup::RESTORING_SERVER.into());
@@ -3194,15 +3274,25 @@ pub fn start(id: &str) -> Result<(), String> {
         return crate::remote::systemctl(r, &e.id, "start");
     }
     let _g = STARTING.lock().unwrap_or_else(|e| e.into_inner());
-    // checked again now that a restore can't begin in between
+    // checked again now that a restore (or an update: run_update) can't begin in between
     if crate::backup::restoring_server(id) {
         return Err(crate::backup::RESTORING_SERVER.into());
+    }
+    if updating() {
+        return Err(wait());
     }
     if with_runs(|r| r.procs.contains_key(id)) || left_running(&e) {
         return Ok(());
     }
     // one from before that doesn't answer (hung, or still shutting down) would hold the port
     end_leftover(&e);
+    // an update the app was closed in the middle of: the server as it was before it (a file that
+    // can't be put back doesn't keep the server down: the next start tries again)
+    if crate::updateundo::unfinished(&e.dir) && setup::current().state != "running" {
+        if let Err(why) = crate::updateundo::put_back(&e.dir, &e.game) {
+            crate::diagnostics::log_error("server update", &why);
+        }
+    }
     // the bots' newer navigation files from this computer's games
     crate::navs::copy_to_server(&e, None, true);
     // Half-Life's monster models as the players' games have them (hlmodels.rs)
@@ -3271,6 +3361,13 @@ pub fn stop(id: &str) {
                     break;
                 }
                 std::thread::sleep(Duration::from_millis(500));
+            }
+            // (it stops answering before it has ended: left to end by itself first)
+            for _ in 0..50 {
+                if !left_alive(e) {
+                    break;
+                }
+                std::thread::sleep(Duration::from_millis(200));
             }
             end_leftover(e);
         }
@@ -3652,6 +3749,8 @@ async fn api_list(State(st): State<Shared>, on: Option<axum::Extension<crate::se
                 v["update_phase"] = json!(phase);
                 v["update_job"] = json!(job.filter(|j| !j.is_empty()));
                 // (failed too often: tried again only with Update now)
+                // (why its last try didn't work)
+                v["update_error"] = json!(crate::setup_api::update_error(&e.id).map(|why| json!({"error": why})));
                 v["auto_update_stopped"] = json!(crate::setup_api::auto_update_stopped(e));
                 // on another machine, its bot brain update not in yet: uploads but settings wait
                 // for it (held_back)

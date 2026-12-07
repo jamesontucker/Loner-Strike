@@ -179,14 +179,16 @@ pub fn metamod(rec: &mut Record, ctx: &Ctx, tmp: &TempDir) -> Result<(), String>
             ctx.progress.note("Kept the Metamod that was already there.");
         } else {
             let mm = get(pins(f)[0], ctx, tmp, &sub_for(f, "mm"))?;
-            rec.copy(&need(mm.join(f.metamod), "Metamod-P")?, f.metamod)?;
-            // the same release with Loner-Strike's fix, where it needs one
+            let mut from = need(mm.join(f.metamod), "Metamod-P")?;
+            // the same release with Loner-Strike's fix, where it needs one (only that one is
+            // written: an update that has it already leaves the file alone)
             if let Some(res) = f.metamod_fixed_res {
                 match bundled(ctx, res) {
-                    Some(fixed) => rec.copy(&fixed, f.metamod)?,
+                    Some(fixed) => from = fixed,
                     None => ctx.progress.note("Loner-Strike's fixed Metamod is missing from the app, so the game may crash when you start a match. Reinstalling the app should fix it."),
                 }
             }
+            rec.copy(&from, f.metamod)?;
         }
     }
     let plugins_ini = rec.read("addons/metamod/plugins.ini").unwrap_or_default();

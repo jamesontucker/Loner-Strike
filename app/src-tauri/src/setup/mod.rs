@@ -710,13 +710,14 @@ fn core_version(res: &Path, failed: &[String]) -> Value {
 /// Runs an install plan on this thread, reporting to job.
 pub fn run_install(job: &Job, plan: &InstallPlan, res: &Path, store: Option<Arc<MapStore>>) {
     let ctx = Ctx { install: &plan.install, res, progress: job, store };
-    for g in &plan.games {
-        if let Err(e) = install_game(job, plan, &ctx, g) {
-            job.fail(&e);
-            return;
-        }
+    // (the player's own game opened meanwhile: each step waits for it to close)
+    WATCH_GAME.store(!plan.install.dedicated && !cfg!(test), std::sync::atomic::Ordering::Relaxed);
+    let r = plan.games.iter().try_for_each(|g| install_game(job, plan, &ctx, g).map(|_| ()));
+    WATCH_GAME.store(false, std::sync::atomic::Ordering::Relaxed);
+    match r {
+        Ok(()) => job.complete(),
+        Err(e) => job.fail(&e),
     }
-    job.complete();
 }
 
 // ---- uninstalling ---------------------------------------------------------------------

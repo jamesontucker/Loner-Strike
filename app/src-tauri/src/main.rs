@@ -66,6 +66,7 @@ mod safety;
 mod sounds;
 mod steam;
 mod sys;
+mod updateundo; // a server's files kept aside during its update, put back if it fails
 mod voice;
 
 use std::sync::{Arc, Mutex, OnceLock, RwLock};

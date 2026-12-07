@@ -128,6 +128,10 @@ async fn install(State(st): State<Shared>, headers: HeaderMap, raw: Bytes) -> Re
             return Err(crate::i18n::Msg::new("setupApi.stopServerFirstTry", "Stop the server first, then try again.").en().into());
         }
         let plan = setup::plan_install(install, &list(&req["games"]), &list(&req["components"]), &res, req["repair"].as_bool() == Some(true))?;
+        // (setup is putting it right by hand: an unfinished update isn't put back over that)
+        if plan.install.dedicated {
+            crate::updateundo::forget(&plan.install.hl);
+        }
         let held = held_server(&plan, &res);
         let store = store_for(target, &plan.install.hl, &plan.games[0], plan.install.dedicated);
         match held {
@@ -332,6 +336,53 @@ mod tests {
         assert_eq!(code, StatusCode::BAD_REQUEST);
     }
 
+    /// One update's steps, as they happened: `held` never freed, `fails` part way
+    fn steps(running: bool, wanted: bool, held: bool, fails: bool) -> (Result<(), String>, Vec<&'static str>) {
+        let log = std::cell::RefCell::new(Vec::new());
+        let say = |w: &'static str| log.borrow_mut().push(w);
+        let ok = |w: &'static str| {
+            say(w);
+            Ok(())
+        };
+        let r = super::update_steps(
+            running,
+            &|| wanted,
+            &super::UpdateSteps {
+                stop: &|| ok("stop"),
+                free: &|| if held { Err("metamod.dll is in use".into()) } else { ok("free") },
+                keep: &|| ok("keep"),
+                put_in: &|| if fails { Err("couldn't write metamod.dll".into()) } else { ok("put in") },
+                done: &|| say("done"),
+                put_back: &|| ok("put back"),
+                start: &|| ok("start"),
+            },
+        );
+        (r, log.into_inner())
+    }
+
+    /// All of an update goes in or none of it; a server that was running runs again either way,
+    /// one that was stopped stays stopped
+    #[test]
+    fn an_update_goes_in_whole_or_not_at_all() {
+        let (r, did) = steps(true, true, false, false);
+        assert!(r.is_ok());
+        assert_eq!(did, ["stop", "free", "keep", "put in", "done", "start"]);
+        // a file that's never freed: nothing changed, and it's started again
+        let (r, did) = steps(true, true, true, false);
+        assert!(r.unwrap_err().contains("metamod.dll"));
+        assert_eq!(did, ["stop", "start"]);
+        // one held part way through: put back, then started
+        let (r, did) = steps(true, true, false, true);
+        assert!(r.unwrap_err().contains("couldn't write metamod.dll"));
+        assert_eq!(did, ["stop", "free", "keep", "put back", "start"]);
+        // stopped to begin with: never started, whether it goes in or not
+        assert_eq!(steps(false, false, false, false).1, ["free", "keep", "put in", "done"]);
+        assert_eq!(steps(false, false, false, true).1, ["free", "keep", "put back"]);
+        assert!(steps(false, false, true, false).1.is_empty());
+        // (unless it would have been started meanwhile: a crash's restart that had to wait)
+        assert_eq!(steps(false, true, false, false).1.last(), Some(&"start"));
+    }
+
     /// A server whose updates keep failing isn't stopped every hour: 6 hours, a day, then only
     /// Update now; another app version's failures don't count.
     #[test]
@@ -374,6 +425,8 @@ struct Updates {
     job: String,
     queued: Vec<(String, bool)>,
     failed_at: std::collections::HashMap<String, std::time::Instant>,
+    /// why each one's last try didn't work
+    errors: std::collections::HashMap<String, String>,
 }
 static UPDATES: Mutex<Option<Updates>> = Mutex::new(None);
 
@@ -384,6 +437,64 @@ fn updates<T>(f: impl FnOnce(&mut Updates) -> T) -> T {
 /// Whether this server's updates are going in now, and whether it'll be started again after.
 pub fn updating(id: &str) -> Option<bool> {
     updates(|u| u.now.as_ref().filter(|(n, _)| n == id).map(|(_, w)| *w))
+}
+
+/// Why a server's last update didn't go in (until one does)
+pub fn update_error(id: &str) -> Option<String> {
+    updates(|u| u.errors.get(id).cloned())
+}
+
+/// Something wants a server started while its updates go in (a crash's restart, the daily one):
+/// true, and it's started once they're in.
+pub fn start_when_updated(id: &str) -> bool {
+    updates(|u| match u.now.as_mut() {
+        Some((n, again)) if n == id => {
+            *again = true;
+            true
+        }
+        _ => false,
+    })
+}
+
+/// What an update does to a server, apart from who does it (the tests do their own)
+struct UpdateSteps<'a> {
+    /// asks it to stop, and waits until it has
+    stop: &'a dyn Fn() -> Result<(), String>,
+    /// waits until its program has ended and nothing holds its files
+    free: &'a dyn Fn() -> Result<(), String>,
+    /// keeps what the update changes
+    keep: &'a dyn Fn() -> Result<(), String>,
+    put_in: &'a dyn Fn() -> Result<(), String>,
+    /// it's in: what was kept goes
+    done: &'a dyn Fn(),
+    /// it isn't: what was kept is put back
+    put_back: &'a dyn Fn() -> Result<(), String>,
+    start: &'a dyn Fn() -> Result<(), String>,
+}
+
+/// An update: all of it goes in, or the server is as it was before (and says why). One that was
+/// running is started again either way; one that was stopped stays stopped, unless `wanted`
+/// (something wanted it started meanwhile).
+fn update_steps(running: bool, wanted: &dyn Fn() -> bool, s: &UpdateSteps) -> Result<(), String> {
+    let stopped = if running { (s.stop)() } else { Ok(()) };
+    let r = stopped.and_then(|_| (s.free)()).and_then(|_| (s.keep)()).and_then(|_| match (s.put_in)() {
+        Ok(()) => {
+            (s.done)();
+            Ok(())
+        }
+        Err(why) => Err(match (s.put_back)() {
+            Ok(()) => crate::i18n::Msg::new("setupApi.updatePutBack", "The update didn't go in, so the server was put back as it was. {{reason}}").arg("reason", &why).en(),
+            Err(worse) => format!("{why} {worse}"),
+        }),
+    });
+    if !running && !wanted() {
+        return r;
+    }
+    match ((s.start)(), r) {
+        (Ok(()), r) => r,
+        (Err(e), Ok(())) => Err(e),
+        (Err(e), Err(why)) => Err(format!("{why} {e}")),
+    }
 }
 
 /// What the server updating now is doing, and the setup job it's in.
@@ -513,14 +624,15 @@ fn people_on(e: &crate::servers::Entry) -> Option<u32> {
 
 /// Waits for a setup job to end (up to 45 minutes): its error, if it had one.
 fn wait_job(job: &str) -> Result<(), String> {
-    for _ in 0..(45 * 60 / 2) {
+    for _ in 0..(45 * 60 * 2) {
         let now = setup::current();
         if now.id != job {
-            // (another job took its place: this one ended before it was seen)
-            return Ok(());
+            // (another job took its place before this one was seen to end: not known to have worked,
+            // so it's put back and tried again)
+            return Err("Something else was set up before the update was seen to finish.".into());
         }
         match now.state.as_str() {
-            "running" => std::thread::sleep(std::time::Duration::from_secs(2)),
+            "running" => std::thread::sleep(std::time::Duration::from_millis(500)),
             "error" => return Err(now.error.unwrap_or_else(|| "The update didn't finish.".into())),
             _ => return Ok(()),
         }
@@ -557,14 +669,14 @@ fn update_server(res: &Path, e: &crate::servers::Entry, outdated: &[String]) -> 
 /// The updater for one server, on its own thread: checks it can go ahead, stops it if it's
 /// running, puts the updates in, starts it again if it was running. False: another server's
 /// update is going (asked again later).
-fn run_update(res: PathBuf, id: String) -> bool {
+fn run_update(res: PathBuf, id: String, force: bool, asked: bool) -> bool {
     let Some(e) = crate::servers::get(&id) else { return true };
     let state = crate::servers::view(&e)["state"].as_str().unwrap_or("").to_string();
     // (a machine not heard from yet: whether it's running isn't known, so not now)
     if state != "running" && state != "stopped" && state != "crashed" {
         return false;
     }
-    let was_running = state == "running";
+    let was_running = is_up(&e);
     // (claimed under the one lock: never two at once)
     if !updates(|u| {
         if u.now.is_some() {
@@ -589,8 +701,19 @@ fn run_update(res: PathBuf, id: String) -> bool {
             }
         }
         let _done = Done(res.clone());
+        // a start that was going before it was claimed is let finish (none begins after:
+        // start_when_updated), so whether it's running is known for sure
+        drop(crate::servers::STARTING.lock().unwrap_or_else(|p| p.into_inner()));
+        let was_running = is_up(&e);
+        updates(|u| {
+            if let Some(n) = u.now.as_mut() {
+                n.1 |= was_running;
+            }
+        });
         // (past the checks: the server was stopped or its updates started going in)
         let mut tried = false;
+        // (someone joined since it was looked at: it waits until it's empty again)
+        let mut waits = false;
         let outcome = (|| -> Result<(), String> {
             let outdated = server_outdated(&res, &e);
             if outdated.is_empty() {
@@ -604,37 +727,54 @@ fn run_update(res: PathBuf, id: String) -> bool {
             }
             // (it can go ahead, before anything is stopped)
             find_install(&e.dir.to_string_lossy())?;
+            if was_running && !force && people_on(&e) != Some(0) {
+                waits = true;
+                return Ok(());
+            }
             tried = true;
-            if was_running {
-                crate::servers::stop(&id);
-                let mut stopped = false;
-                for _ in 0..60 {
-                    std::thread::sleep(std::time::Duration::from_secs(1));
-                    if crate::servers::view(&e)["state"] != "running" {
-                        stopped = true;
-                        break;
-                    }
-                }
-                if !stopped {
-                    // (it may still stop a moment later: started again, which does nothing if
-                    // it's still up)
-                    let _ = crate::servers::start(&id);
-                    return Err("it didn't stop".into());
-                }
-            }
-            let put_in = update_server(&res, &e, &outdated);
-            // started again whatever happened, as it was running
-            if was_running {
-                updates(|u| {
-                    if let Some(n) = u.now.as_mut() {
-                        n.1 = false;
-                    }
-                    u.phase = "starting".into();
-                    u.job.clear();
-                });
-                crate::servers::start(&id)?;
-            }
-            put_in?;
+            let here = e.remote.is_none();
+            update_steps(
+                was_running,
+                &|| updating(&id) == Some(true),
+                &UpdateSteps {
+                    stop: &|| {
+                        crate::servers::stop(&id);
+                        for _ in 0..60 {
+                            if crate::servers::view(&e)["state"] != "running" {
+                                return Ok(());
+                            }
+                            std::thread::sleep(std::time::Duration::from_secs(1));
+                        }
+                        Err(crate::i18n::Msg::new("servers.updateStillRunning", "The server's program didn't end, so the update didn't go in and nothing was changed. Stop the server, then press Update now.").en())
+                    },
+                    free: &|| {
+                        set_phase("preparing", None);
+                        crate::servers::wait_files_free(&e, std::time::Duration::from_secs(30))
+                    },
+                    keep: &|| if here { crate::updateundo::keep(&e.dir, &e.game) } else { Ok(()) },
+                    put_in: &|| update_server(&res, &e, &outdated),
+                    done: &|| crate::updateundo::forget(&e.dir),
+                    put_back: &|| if here { put_back(&e) } else { Ok(()) },
+                    start: &|| {
+                        updates(|u| {
+                            if let Some(n) = u.now.as_mut() {
+                                n.1 = false;
+                            }
+                            u.phase = "starting".into();
+                            u.job.clear();
+                        });
+                        // (its port can take a moment to be free)
+                        let mut r = crate::servers::start_after_update(&id);
+                        for _ in 0..2 {
+                            if r.is_err() {
+                                std::thread::sleep(std::time::Duration::from_secs(3));
+                                r = crate::servers::start_after_update(&id);
+                            }
+                        }
+                        r
+                    },
+                },
+            )?;
             // (still the same versions after a run that said it worked: counted as failed, so
             // it isn't tried every few minutes)
             if server_outdated(&res, &e) == outdated {
@@ -643,7 +783,14 @@ fn run_update(res: PathBuf, id: String) -> bool {
             Ok(())
         })();
         match outcome {
+            Ok(()) if waits => {
+                // (asked for: it keeps its place. By itself: the next round looks again)
+                if asked {
+                    updates(|u| u.queued.push((id.clone(), false)));
+                }
+            }
             Ok(()) => {
+                updates(|u| u.errors.remove(&id));
                 let _ = std::fs::remove_file(failed_path(&e));
             }
             Err(why) => {
@@ -651,12 +798,34 @@ fn run_update(res: PathBuf, id: String) -> bool {
                 updates(|u| u.failed_at.insert(id.clone(), std::time::Instant::now()));
                 // (a check that said not now isn't counted: nothing was stopped or changed)
                 if tried {
+                    updates(|u| u.errors.insert(id.clone(), why));
                     note_update_failed(&e);
                 }
             }
         }
     });
     true
+}
+
+/// Whether a server is up: it says so, or (on this computer) its program runs without answering,
+/// as one hung, changing maps, or with another console password does
+fn is_up(e: &crate::servers::Entry) -> bool {
+    crate::servers::view(e)["state"] == "running" || crate::servers::process_alive(e)
+}
+
+/// A server's files on this computer put back after an update that didn't go in. The update's
+/// setup has ended (one that's still going would write over them again).
+fn put_back(e: &crate::servers::Entry) -> Result<(), String> {
+    for _ in 0..60 {
+        if setup::current().state != "running" {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_secs(1));
+    }
+    if setup::current().state == "running" {
+        return Err("The server's files are put back at its next start.".into());
+    }
+    crate::updateundo::put_back(&e.dir, &e.game)
 }
 
 /// The next server asked for, if nothing is updating and no setup is running. One that wasn't
@@ -675,10 +844,10 @@ fn drain_queue(res: &Path) {
             updates(|u| u.queued.retain(|(q, _)| *q != id));
             continue;
         };
-        if !force && crate::servers::view(&e)["state"] == "running" && people_on(&e) != Some(0) {
+        if !force && is_up(&e) && people_on(&e) != Some(0) {
             continue;
         }
-        if run_update(res.to_path_buf(), id) {
+        if run_update(res.to_path_buf(), id, force, true) {
             return;
         }
     }
@@ -710,13 +879,13 @@ pub fn apply_updates(st: &Shared, id: &str, force: bool) -> Result<Value, String
     if crate::servers::unreachable(id).is_some() {
         return Err(format!("{} isn't answering, so its updates wait until it is.", e.name));
     }
-    if !force && crate::servers::view(&e)["state"] == "running" {
+    if !force && is_up(&e) {
         match people_on(&e) {
             Some(0) => {}
             people => return Ok(json!({"ok": false, "people": people})),
         }
     }
-    let busy = setup::current().state == "running" || !run_update(res, id.to_string());
+    let busy = setup::current().state == "running" || !run_update(res, id.to_string(), force, true);
     if busy {
         updates(|u| u.queued.push((id.to_string(), force)));
         return Ok(json!({"ok": true, "queued": true}));
@@ -756,10 +925,10 @@ pub fn auto_update_loop(st: Shared) {
                 if state != "running" && state != "stopped" {
                     continue;
                 }
-                if state == "running" && people_on(&e) != Some(0) {
+                if is_up(&e) && people_on(&e) != Some(0) {
                     continue;
                 }
-                if run_update(res.clone(), e.id.clone()) {
+                if run_update(res.clone(), e.id.clone(), false, false) {
                     break;
                 }
             }
