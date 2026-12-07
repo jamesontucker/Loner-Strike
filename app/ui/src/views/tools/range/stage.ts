@@ -30,7 +30,7 @@ const ZOOM = [FOV, 55, 20];
 const CLASS_ARM = new THREE.Vector3(0.82, 0.22, 0.62);
 const ARM = CLASS_ARM.length();
 /** where a class is looked at from, by what's being shown (the way from it to the camera) */
-const ANGLES = { close: CLASS_ARM.clone().normalize(), side: new THREE.Vector3(0.12, 0.24, 1).normalize(), enemy: new THREE.Vector3(0.3, 0.3, 1).normalize(), ahead: new THREE.Vector3(0.72, 0.34, 0.72).normalize(), above: new THREE.Vector3(-0.35, 1.05, 0.5).normalize() };
+const ANGLES = { close: CLASS_ARM.clone().normalize(), side: new THREE.Vector3(0.12, 0.24, 1).normalize(), enemy: new THREE.Vector3(0.3, 0.3, 1).normalize(), behind: new THREE.Vector3(-0.5, 0.3, 0.8).normalize(), ahead: new THREE.Vector3(0.72, 0.34, 0.72).normalize(), above: new THREE.Vector3(-0.35, 1.05, 0.5).normalize() };
 /** the class's views: by what's played, or always one of them */
 export type Angle = "auto" | "close" | "side" | "above";
 /** the things said over someone's head, by color */
@@ -281,7 +281,7 @@ export class RangeStage {
     if (this.angle === "close" || (this.angle === "auto" && p.kind === "close")) return;
     // (along the way it goes, whichever way has it biggest: from the side in a wide picture, from ahead
     // and to the side in a tall one)
-    const dirs = this.angle === "side" || this.angle === "above" ? [ANGLES[this.angle]] : p.kind === "area" ? [ANGLES.above] : p.kind === "enemy" ? [ANGLES.enemy, ANGLES.ahead] : [ANGLES.side, ANGLES.ahead];
+    const dirs = this.angle === "side" || this.angle === "above" ? [ANGLES[this.angle], ANGLES.behind] : p.kind === "area" ? [ANGLES.above] : p.kind === "enemy" ? [ANGLES.enemy, ANGLES.ahead, ANGLES.behind] : [ANGLES.side, ANGLES.ahead, ANGLES.behind];
     const pts = p.points.map(three);
     const look = new THREE.Box3().setFromPoints(pts).getCenter(new THREE.Vector3());
     const c = new THREE.PerspectiveCamera(40, this.w / this.h, 2, 6000);
@@ -299,7 +299,7 @@ export class RangeStage {
       }
       return 2400;
     };
-    const [best] = dirs.map((dir) => ({ dir, d: fit(dir) })).sort((a, b) => a.d - b.d);
+    const [best] = dirs.map((dir) => ({ dir, d: fit(dir) })).sort((a, b) => (a.d > 2400 ? 1 : 0) - (b.d > 2400 ? 1 : 0) || a.d + (a.dir === ANGLES.behind ? 400 : 0) - b.d - (b.dir === ANGLES.behind ? 400 : 0));
     this.shot = { look, dir: best.dir.clone(), back: best.d / ARM, over: 0 };
     this.wake();
   }

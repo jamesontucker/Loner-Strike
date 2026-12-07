@@ -102,7 +102,7 @@ function Slot({ i, a, c, limits, schema, weapons, problems, open, own, lands, op
           <span>
             <strong>{nameOf(a)}</strong>
             <small className={same ? "clash" : undefined}>
-              {menu ? tx("inMenu", { key: keyShort(opens) }) : keyName(a.key)}
+              {menu && opens ? tx("inMenu", { key: keyShort(opens) }) : keyName(a.key)}
               {same ? ` · ${tx("ab.alsoOn", { name: nameOf(same) })}` : !passive && Number.isFinite(a.cd) ? ` · ${tx("everySecs", { secs: a.cd })}` : ""}
             </small>
           </span>

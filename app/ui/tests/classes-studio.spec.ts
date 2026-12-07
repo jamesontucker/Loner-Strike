@@ -405,3 +405,48 @@ test("the picture: slow runs an enemy at the speed and time asked; explode hurts
   await expect(page.locator(".rg-num")).toHaveCount(1);
   expect(errors).toEqual([]);
 });
+
+test("the picture: each kind of ability has its shot, with what happens in it and said over their head", async ({ page }) => {
+  const errors = noErrors(page);
+  await fake(page);
+  await fakeModels(page);
+  const of = (i: number, behaviors: string, name: string) => slot(["flashlight", "nightvision", "spray"][i], { behaviors, name, cd: 0 });
+  const one = cls("one", { display: "One", abilities: [of(0, "dash force=700 up=120", "Dash"), of(1, "slow time=3 factor=0.4", "Chill"), of(2, "scream radius=300 time=2 factor=0.3", "Scream")] });
+  const two = cls("two", { display: "Two", abilities: [of(0, "speed factor=1.4 time=4 who=self", "Sprint"), of(1, "aura hps=5 radius=250 time=8 who=team", "Aura"), of(2, "invisible time=5 alpha=40 who=self", "Fade")] });
+  await page.route("**/api/tools/classes", (r) => json(r, { ...status(), classes: [one, two], installed: [] }));
+  await page.goto("/tools-dev.html?open=classes");
+  await ready(page);
+  await expect(page.locator(".rg-wait")).toHaveCount(0);
+  const view = page.locator(".rg-view"), tag = page.locator(".rg-tag:visible");
+  for (const [who, list] of [["One", [["Dash", "move", ""], ["Chill", "enemy", "Slowed to 40%"], ["Scream", "area", "Slowed to 30%"]]], ["Two", [["Sprint", "move", "140% speed"], ["Aura", "area", ""], ["Fade", "close", "16% visible"]]]] as [string, string[][]][]) {
+    await pick(page, new RegExp(who));
+    await tab(page, "Abilities");
+    for (const [name, shot, said] of list) {
+      await page.getByRole("button", { name: `Play ${name}`, exact: true }).click();
+      await expect(view).toHaveAttribute("data-shot", shot);
+      await expect(view).toHaveAttribute("data-state", "playing");
+      if (said) {
+        await expect(tag).toHaveText(said);
+        const b = (await tag.boundingBox())!, v = (await view.boundingBox())!;
+        expect(b.x >= v.x - 1 && b.x + b.width <= v.x + v.width + 1 && b.y >= v.y).toBe(true);
+      }
+      await expect(view).toHaveAttribute("data-state", "idle", { timeout: 20_000 });
+    }
+  }
+  // a still camera while it's dashing, and back where it was afterward
+  await pick(page, /One/);
+  await tab(page, "Abilities");
+  await page.waitForTimeout(1500);
+  const cam = async () => (await view.getAttribute("data-cam"))!.split(" ").map(Number);
+  const apart = (a: number[], b: number[]) => Math.hypot(...a.map((x, i) => x - b[i]));
+  const before = await cam();
+  await page.getByRole("button", { name: "Play Dash" }).click();
+  await page.waitForTimeout(900);
+  const a = await cam();
+  await page.waitForTimeout(400);
+  expect(apart(a, await cam())).toBeLessThan(4);
+  expect(apart(before, a)).toBeGreaterThan(50);
+  await expect(view).toHaveAttribute("data-state", "idle", { timeout: 20_000 });
+  expect(apart(before, await cam())).toBeLessThan(3);
+  expect(errors).toEqual([]);
+});

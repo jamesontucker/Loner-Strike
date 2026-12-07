@@ -142,7 +142,7 @@ export class RangeSim {
   charge = 0;
   carrying = 0;
   private firstHit = -1;
-  private queue: { at: number; seq: number; shot: boolean; run: () => void }[] = [];
+  private queue: { at: number; seq: number; shot: boolean; keep: boolean; run: () => void }[] = [];
   private qn = 0;
   private inputs: { at: number; act: Act }[] = [];
   private seed: number;
@@ -263,8 +263,15 @@ export class RangeSim {
     }
     this.inputs.push({ at: this.t, act: a });
     // (a class's: the camera gets there first)
-    if (this.setup.cls && this.lead > 0) this.later(this.lead, () => this.perform(a));
-    else this.perform(a);
+    if (!this.setup.cls) return this.perform(a);
+    const q = this.qn;
+    const go = () => {
+      // (what was still to come of the one before isn't any more; what was pressed since is)
+      if (this.setup.alone) this.queue = this.queue.filter((x) => x.keep || x.seq > q);
+      this.perform(a);
+    };
+    if (this.lead > 0) this.later(this.lead, go);
+    else go();
   }
   /** who what's playing has to do with (by itself, a class has nobody else there) */
   friend = false;
@@ -278,10 +285,10 @@ export class RangeSim {
   }
   /** a replay's inputs, at their times */
   play(list: { at: number; act: Act }[]) {
-    for (const i of list) this.later(i.at, () => this.act(i.act));
+    for (const i of list) this.later(i.at, () => this.act(i.act), false, true);
   }
-  private later(dt: number, run: () => void, shot = false) {
-    this.queue.push({ at: this.t + dt, seq: this.qn++, shot, run });
+  private later(dt: number, run: () => void, shot = false, keep = false) {
+    this.queue.push({ at: this.t + dt, seq: this.qn++, shot, keep, run });
     this.queue.sort((a, b) => a.at - b.at || a.seq - b.seq);
   }
 
@@ -1564,8 +1571,6 @@ export class RangeSim {
   private ability(i: number) {
     const a = this.setup.cls!.abilities[i];
     if (!a) return;
-    // (what was still to come of the last one isn't any more)
-    if (this.setup.alone) this.queue = [];
     this.fresh(parseBehaviors(a.behaviors));
     // the enemy back where it stands
     const tg = this.target;
@@ -1593,7 +1598,6 @@ export class RangeSim {
     else this.later(0.5, () => this.homeSoon());
   }
   private classTrigger(trg: string) {
-    if (this.setup.alone) this.queue = [];
     this.fresh(parseBehaviors(this.setup.cls!.triggers[`on_${trg}`]));
     // (at the class's own middle; whoever it hit, killed or was hurt by is the target)
     const hit = trg === "spawn" || trg === "timer" ? 0 : this.target.id;
@@ -1619,7 +1623,6 @@ export function shotOf(setup: Setup, act: Act): Shot {
   const s = new RangeSim(setup);
   s.act(act);
   const points: V3[] = [], path: V3[] = [];
-  const homes = new Map(s.actors.map((a) => [a.id, [...a.pos] as V3]));
   let was: V3 = [...s.me.pos];
   for (let t = 0; t < 4 && (t < 0.2 || s.busy); t += 0.05) {
     const me = s.me;
@@ -1627,7 +1630,10 @@ export function shotOf(setup: Setup, act: Act): Shot {
     if (t > 0.5 && len(sub(me.pos, was)) > 60 && len(sub(me.pos, me.home)) < 1) break;
     was = [...me.pos];
     path.push(add(me.pos, [0, 0, MID]));
-    for (const a of s.actors) if (a === me || (a.role === "stock" && (s.versus || !setup.alone)) || (a.role === "extra" && s.friend) || a.tag || len(sub(a.pos, homes.get(a.id)!)) > 1 || a.hp < a.max || (a === s.target && a.pos[0] !== a.home[0])) points.push([...a.pos], add(a.pos, [0, 0, 78]));
+    for (const a of s.actors) {
+      const there = a === me || (a.role === "stock" ? s.versus || !setup.alone : a.role === "extra" ? s.friend || !setup.alone : !!a.tag || a.hp < a.max || a.pos[0] !== a.home[0]);
+      if (there) points.push([...a.pos], add(a.pos, [0, 0, 78]));
+    }
     s.advance(0.05);
     s.out.length = 0;
   }
