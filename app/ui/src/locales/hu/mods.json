@@ -153,7 +153,7 @@
     "addon-hook": "Csáklya – köss egy billentyűt a +hook parancsra, és lengj körbe a pályán",
     "addon-parachute": "Ejtőernyő – zuhanás közben tartsd lenyomva az ugrást (vagy a +parachute-ra kötött billentyűt), hogy lebegve ereszkedj; a botok hosszú esésnél kinyitják a sajátjukat",
     "addon-roundmusic": "Klasszikus pub stílusú zene a győztes csapatnak kör végén (tedd a saját mp3-jaidat a sound/roundsound mappába)",
-    "mode-basebuilder": "Az emberek bázist építenek blokkokból, aztán kiengedik a zombikat (a menük lengyelül vannak)",
+    "mode-basebuilder": "Az emberek bázist építenek blokkokból, aztán kiengedik a zombikat",
     "mode-deathrun": "Egy játékos indítja a csapdákat, mindenki más végigfut a pályán (a botok is nyomják a csapdákat)",
     "mode-gungame": "Gun Game – killekkel lépkedj végig minden fegyveren; aki elsőként éri el a késszintet, nyer (mindenki mindenki ellen, csapatok közös szinttel, vagy két csapat, ahol mindenki egyedül lép szintet)",
     "mode-hns": "Bújócska: a terroristák gránátokkal bújnak, a CT-k késsel vadásznak rájuk; a csapatok cserélnek, ha a keresők nyernek",

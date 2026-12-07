@@ -153,7 +153,7 @@
     "addon-hook": "Gancho – faça bind de uma tecla em +hook e se balance pelo mapa",
     "addon-parachute": "Paraquedas – segure pulo enquanto cai (ou uma tecla com bind em +parachute) para descer flutuando; os bots abrem o deles em quedas longas",
     "addon-roundmusic": "Música clássica de servidor público para o time vencedor no fim do round (coloque seus mp3 em sound/roundsound)",
-    "mode-basebuilder": "Humanos constroem uma base com blocos, depois os zumbis são soltos (menus em polonês)",
+    "mode-basebuilder": "Humanos constroem uma base com blocos, depois os zumbis são soltos",
     "mode-deathrun": "Um jogador ativa as armadilhas, o resto corre o percurso (os bots também ativam armadilhas)",
     "mode-gungame": "Gun Game – passe por todas as armas fazendo kills; vence quem chegar primeiro ao nível da faca (cada um por si, times dividindo o nível ou dois times em que cada um sobe sozinho)",
     "mode-hns": "Esconde-esconde: os terroristas se escondem com granadas, os CTs caçam na faca; os times trocam quando os caçadores vencem",

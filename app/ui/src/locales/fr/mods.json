@@ -153,7 +153,7 @@
     "addon-hook": "Grappin - assigne une touche à +hook et balance-toi à travers la map",
     "addon-parachute": "Parachute - maintiens saut en tombant (ou une touche assignée à +parachute) pour descendre en douceur ; les bots ouvrent le leur sur les longues chutes",
     "addon-roundmusic": "La musique de fin de round typique des serveurs publics, pour l'équipe gagnante (mets tes propres mp3 dans sound/roundsound)",
-    "mode-basebuilder": "Les humains construisent une base avec des blocs, puis les zombies sont lâchés (menus en polonais)",
+    "mode-basebuilder": "Les humains construisent une base avec des blocs, puis les zombies sont lâchés",
     "mode-deathrun": "Un joueur déclenche les pièges, tous les autres font le parcours (les bots déclenchent aussi les pièges)",
     "mode-gungame": "Gun Game - passe par toutes les armes en faisant des kills ; le premier au niveau couteau gagne (chacun pour soi, équipes partageant un niveau, ou deux équipes où chacun progresse seul)",
     "mode-hns": "Cache-cache : les Terroristes se cachent avec des grenades, les CT les chassent au couteau ; les équipes s'inversent quand les chercheurs gagnent",

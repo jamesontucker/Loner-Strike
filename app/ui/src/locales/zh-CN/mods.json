@@ -153,7 +153,7 @@
     "addon-hook": "钩锁：给 +hook 绑一个键，在地图里荡来荡去",
     "addon-parachute": "降落伞：下落时按住跳跃（或绑定 +parachute 的键）缓缓飘落；机器人从高处落下时也会开伞",
     "addon-roundmusic": "回合结束时为获胜队伍播放经典公共服风格的音乐（自己的 mp3 放进 sound/roundsound）",
-    "mode-basebuilder": "人类用方块建造基地，然后放出僵尸（菜单是波兰语）",
+    "mode-basebuilder": "人类用方块建造基地，然后放出僵尸",
     "mode-deathrun": "一名玩家开陷阱，其他人跑图（机器人也会开陷阱）",
     "mode-gungame": "Gun Game：靠击杀把每把枪升一遍，最先升到刀的人获胜（个人混战、全队共享等级，或两队对抗但各自升级）",
     "mode-hns": "躲猫猫：恐怖分子带着手雷躲藏，CT 拿刀搜捕；搜捕方获胜后两队互换",

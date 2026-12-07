@@ -153,7 +153,7 @@
     "addon-hook": "Grappling hook – bind een toets aan +hook en zwier over de map",
     "addon-parachute": "Parachute – houd springen ingedrukt tijdens het vallen (of een toets gebonden aan +parachute) om naar beneden te zweven; bots openen hun parachute bij lange vallen",
     "addon-roundmusic": "Klassieke pubmuziek voor het winnende team aan het eind van de ronde (zet je eigen mp3's in sound/roundsound)",
-    "mode-basebuilder": "Mensen bouwen een basis van blokken, daarna worden de zombies losgelaten (de menu's zijn in het Pools)",
+    "mode-basebuilder": "Mensen bouwen een basis van blokken, daarna worden de zombies losgelaten",
     "mode-deathrun": "Eén speler activeert de vallen, de rest rent door het parcours (bots zetten ook vallen in werking)",
     "mode-gungame": "Gun Game – werk je door elk wapen heen door kills te maken; wie het eerst het meslevel haalt wint (free for all, teams die een level delen, of twee teams waarin iedereen alleen levelt)",
     "mode-hns": "Hide and Seek: Terroristen verstoppen zich met granaten, CT's jagen op ze met messen; de teams wisselen als de zoekers winnen",

@@ -153,7 +153,7 @@
     "addon-hook": "Kanca - bir tuşa +hook bind'la ve haritada sallan",
     "addon-parachute": "Paraşüt - düşerken zıplamayı (ya da +parachute bind'lı bir tuşu) basılı tut, yavaşça süzül; botlar uzun düşüşlerde kendi paraşütünü açar",
     "addon-roundmusic": "Raunt sonunda kazanan takıma eski public sunucu tarzı klasik müzik (kendi mp3'lerini sound/roundsound'a at)",
-    "mode-basebuilder": "İnsanlar bloklardan üs kurar, sonra zombiler salınır (menüler Lehçe)",
+    "mode-basebuilder": "İnsanlar bloklardan üs kurar, sonra zombiler salınır",
     "mode-deathrun": "Bir oyuncu tuzakları açar, diğerleri parkuru koşar (botlar da tuzaklara basar)",
     "mode-gungame": "Gun Game - öldürerek her silahı geç; bıçak seviyesine ilk ulaşan kazanır (herkes tek başına, seviyeyi paylaşan takımlar ya da herkesin kendi seviyesinde olduğu iki takım)",
     "mode-hns": "Saklambaç: teröristler el bombalarıyla saklanır, CT'ler onları bıçakla avlar; arayanlar kazanınca takımlar yer değiştirir",
