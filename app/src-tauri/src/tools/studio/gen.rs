@@ -9050,6 +9050,7 @@ mod tests {
     /// plugin (release and debug) in its own lsw_ev_ forward, filtered by the weapon's name if given.
     #[test]
     fn every_weapon_event_generates() {
+        use serde_json::json;
         let kinds: Vec<&str> = registry().nodes.iter().map(|d| d.kind.as_str()).filter(|k| k.starts_with("wpn.on_")).collect();
         assert_eq!(kinds.len(), 10, "{kinds:?}");
         let (mut nodes, mut edges) = (Vec::new(), Vec::new());
