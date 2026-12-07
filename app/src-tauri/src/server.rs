@@ -60,6 +60,8 @@ impl AppState {
             g.sharing.retarget(&g.data, g.port);
             // admins/VIPs whose time ran out leave users.ini
             crate::admins::sync(g);
+            // its secret files under names the game never serves
+            crate::gamesecrets::ready_game(&g.dir);
             // backups: this game's folder may be kept and written (safety.rs)
             crate::safety::use_game(g);
         }

@@ -975,6 +975,7 @@
     "portUsedHLTVPick": "Port {{port}} is used by HLTV. Pick another one.",
     "rebuildScratchServersAnother": "Rebuild from scratch is for servers on another machine.",
     "rehldsDownloadMissingEngine": "The ReHLDS download is missing its engine. Try again.",
+    "reunionCfgUnsafe": "This server's own reunion.cfg isn't safe with \"Allow players with their own copy of the game\": a player could take someone else's ID. Keep that setting off, delete the file (Loner-Strike makes a safe one), or set these in it (SteamIdHashSalt: 32 letters and digits): {{settings}}",
     "savedHereButServers": "Saved here, but the server's service couldn't be updated. It's tried again before the server next starts.",
     "savedHereButServers2": "Saved here, but the server's machine couldn't be reached to update its service ({{reason}}). It's tried again before the server next starts.",
     "securityCheckServersLinux": "The security check is for servers on a Linux machine.",
@@ -1055,6 +1056,7 @@
     "noteForGame": "{{game}}: {{note}}",
     "pickGameRemoveLoner": "Pick a game to remove Loner-Strike from.",
     "pickGameSetUp": "Pick a game to set up.",
+    "pluginsNotUpdated": "Loner-Strike's plugins aren't all up to date: these didn't build, so the game keeps the versions it had: {{plugins}}. Update again to retry.",
     "record": {
       "filesCouldntPutBack_one": "{{count}} file couldn't be put back (is the game running?): {{files}}",
       "filesCouldntPutBack_other": "{{count}} files couldn't be put back (is the game running?): {{files}}",

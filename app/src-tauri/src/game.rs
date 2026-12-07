@@ -177,7 +177,7 @@ impl Game {
             return;
         }
         let _ = std::fs::create_dir_all(&self.data);
-        let _ = std::fs::write(&pw_file, format!("{}\n", self.rcon.password()));
+        let _ = crate::sys::write_secret(&pw_file, format!("{}\n", self.rcon.password()).as_bytes());
     }
 
     fn state_now(&self) -> Value {

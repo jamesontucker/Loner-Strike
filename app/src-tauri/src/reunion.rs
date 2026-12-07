@@ -15,7 +15,9 @@
 
 use rand::Rng;
 
-/// The file Reunion reads its settings from (in the game folder; it also looks in the server's)
+/// The file Reunion reads its settings from. It looks in three places and uses the first one
+/// there (CReunionConfig::open in its source, 0.2.0.34): its own folder (where its library is),
+/// the game folder (ours), the server's root folder. See Cfgs.
 pub const CFG: &str = "reunion.cfg";
 
 /// Its library in the game folder, as Metamod's plugins.ini names it (Windows and Mac servers
@@ -87,7 +89,8 @@ LoggingMode = 0
 pub fn new_salt() -> String {
     const CHARS: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
     let mut rng = rand::thread_rng();
-    (0..48).map(|_| CHARS[rng.gen_range(0..CHARS.len())] as char).collect()
+    // (never "0" first: Reunion takes that as hashing off)
+    std::iter::once('S').chain((0..47).map(|_| CHARS[rng.gen_range(0..CHARS.len())] as char)).collect()
 }
 
 /// The reunion.cfg to write: None when the one there stays (anyone's own file, or ours as
@@ -106,13 +109,13 @@ pub fn cfg_to_write(existing: Option<&str>) -> Option<String> {
     Some(TEMPLATE.replace(SALT_SLOT, &new_salt()))
 }
 
-/// The salt set in a reunion.cfg (None: none, or "0", hashing off)
+/// The salt set in a reunion.cfg (None: none, or one starting with "0": hashing off)
 pub fn salt_in(text: &str) -> Option<String> {
     text.lines().find_map(|l| {
         let (k, v) = l.split_once('=')?;
-        (k.trim() == "SteamIdHashSalt").then(|| v.trim().to_string())
+        k.trim().eq_ignore_ascii_case("SteamIdHashSalt").then(|| v.trim().to_string())
     })
-    .filter(|v| v.len() >= 16 && v != SALT_SLOT)
+    .filter(|v| v.len() >= 16 && !v.starts_with('0') && v != SALT_SLOT)
 }
 
 /// Metamod's plugins.ini with Reunion's line first, as Reunion asks (None when it's there
@@ -151,30 +154,175 @@ pub fn without_plugins_line(text: &[u8]) -> Option<Vec<u8>> {
     Some(out)
 }
 
-/// What's wrong with a reunion.cfg that isn't Loner-Strike's own (the owner's, kept as it is):
-/// a kind of client without Steam given a STEAM_ ID (1 or 3: it could take a Steam player's
-/// ID, their bans, roles or ownership), or no salt (empty: Reunion won't start; 0: hashing
-/// off, IDs anyone can work out). Empty: nothing.
-pub fn cfg_warnings(text: &str) -> Vec<String> {
-    let mut out = Vec::new();
-    let mut salt = None;
+/// The settings that make a reunion.cfg unsafe with "Allow players with their own copy of the
+/// game", as they should be ("cid_RevEmu = 2"); none: it's safe. A kind of client that isn't
+/// Steam's has to get a VALVE_ ID (2 or 4) or be turned away (5), or it could take a Steam
+/// player's ID, with their bans, roles or ownership. One that isn't set counts as unsafe
+/// (Reunion's own default), and so does one set in a section or twice with one bad value. A salt
+/// of 16 or more has to be there (none: Reunion won't start; "0" first: IDs anyone can work out).
+/// Names in any case, as Reunion reads them.
+pub fn cfg_problems(text: &str) -> Vec<String> {
+    let mut set: Vec<(String, String)> = Vec::new();
+    let mut top = true;
     for l in text.lines() {
-        let l = l.split('#').next().unwrap_or_default();
+        let l = l.split('#').next().unwrap_or_default().trim();
+        if l.starts_with('[') {
+            top = false;
+        }
         let Some((k, v)) = l.split_once('=') else { continue };
-        let (k, v) = (k.trim(), v.trim().trim_end_matches(';').trim());
-        if k == "SteamIdHashSalt" {
-            salt = Some(v.to_string());
-        } else if k.starts_with("cid_") && !matches!(k, "cid_Steam" | "cid_HLTV") && (v == "1" || v == "3") {
-            out.push(format!("reunion.cfg gives {k} a SteamID ({v}): players without Steam could take a Steam player's ID. Set it to 2 or 4."));
+        let v = if top { v.trim().trim_end_matches(';').trim() } else { "" };
+        set.push((k.trim().to_string(), v.to_string()));
+    }
+    let values = |key: &str| set.iter().filter(|(k, _)| k.eq_ignore_ascii_case(key)).map(|(_, v)| v.as_str()).collect::<Vec<&str>>();
+    let wanted: Vec<(&str, &str)> = TEMPLATE.lines().filter(|l| l.starts_with("cid_")).filter_map(|l| l.split_once(" = ")).collect();
+    let mut out = Vec::new();
+    for (key, want) in &wanted {
+        let ok = |v: &str| match *key {
+            "cid_Steam" => v == "1",
+            "cid_HLTV" => matches!(v, "2" | "4" | "5" | "7"),
+            _ => matches!(v, "2" | "4" | "5"),
+        };
+        let got = values(key);
+        if got.is_empty() || !got.into_iter().all(ok) {
+            out.push(format!("{key} = {want}"));
         }
     }
-    match salt.as_deref() {
-        None | Some("") => out.push("reunion.cfg has no SteamIdHashSalt: Reunion won't start. Set one of 32 letters and digits.".into()),
-        Some("0") => out.push("reunion.cfg turns SteamIdHashSalt off (0): players' IDs can be worked out. Set one of 32 letters and digits.".into()),
-        _ => {}
+    // a kind of client Loner-Strike doesn't know of
+    for (k, v) in &set {
+        let known = wanted.iter().any(|(w, _)| k.eq_ignore_ascii_case(w));
+        if !known && k.to_ascii_lowercase().starts_with("cid_") && !matches!(v.as_str(), "2" | "4" | "5") {
+            out.push(format!("{k} = 2"));
+        }
+    }
+    let salt = values("SteamIdHashSalt");
+    if salt.is_empty() || salt.iter().any(|v| v.len() < 16 || v.starts_with('0')) {
+        out.push("SteamIdHashSalt".into());
     }
     out
 }
+
+/// Whether a reunion.cfg can be used with the setting on: the refusal, naming what to change.
+pub fn cfg_check(text: &str) -> Result<(), String> {
+    let bad = cfg_problems(text);
+    if bad.is_empty() {
+        return Ok(());
+    }
+    Err(crate::i18n::Msg::new(
+        "servers.reunionCfgUnsafe",
+        "This server's own reunion.cfg isn't safe with \"Allow players with their own copy of the game\": a player could take someone else's ID. Keep that setting off, delete the file (Loner-Strike makes a safe one), or set these in it (SteamIdHashSalt: 32 letters and digits): {{settings}}"
+    )
+    .arg("settings", &bad.join(", "))
+    .en())
+}
+
+/// The folders Metamod's plugins.ini loads Reunion from, in the game folder ("addons/reunion",
+/// where the app puts it, is always one): Reunion looks for its settings there first.
+pub fn cfg_dirs(plugins_ini: &[u8]) -> Vec<String> {
+    let mut out = vec!["addons/reunion".to_string()];
+    for l in crate::rcon::latin1(plugins_ini).lines() {
+        let l = l.trim();
+        if l.starts_with([';', '#']) || l.starts_with("//") || !l.to_ascii_lowercase().contains("reunion_mm") {
+            continue;
+        }
+        let path = l.split_whitespace().find(|w| w.to_ascii_lowercase().contains("reunion_mm")).unwrap_or_default().replace('\\', "/");
+        let dir = path.rsplit_once('/').map(|(d, _)| d).unwrap_or_default().to_string();
+        if !out.contains(&dir) {
+            out.push(dir);
+        }
+    }
+    out
+}
+
+/// The reunion.cfg files a server has in the places Reunion looks
+#[derive(Default)]
+pub struct Cfgs {
+    /// in the folders Reunion is loaded from: they win over the game folder's
+    pub own: Vec<String>,
+    /// in the game folder (where the app's goes)
+    pub game: Option<String>,
+    /// in the server's root folder: only read when there's none in the others
+    pub root: Option<String>,
+}
+
+impl Cfgs {
+    /// The one to write in the game folder (cfg_to_write; None: what's there stays), or why what
+    /// Reunion would read can't be used with the setting on. An owner's file in the root folder,
+    /// with none in the game folder, is the one that counts: ours isn't put over it.
+    pub fn needed(&self) -> Result<Option<String>, String> {
+        for t in &self.own {
+            cfg_check(t)?;
+        }
+        if let (None, Some(t)) = (&self.game, &self.root) {
+            return cfg_check(t).map(|_| None);
+        }
+        let new = cfg_to_write(self.game.as_deref());
+        cfg_check(new.as_deref().or(self.game.as_deref()).unwrap_or_default())?;
+        Ok(new)
+    }
+}
+
+/// `lsreunion <server folder> <game>` on a Linux server's machine: the same check before every
+/// start there (a reboot, a crash, lsctl), in the unit of a server with the setting on only
+/// (remote.rs service_sh). Not safe: says what's wrong and doesn't let it start.
+pub fn check_py() -> String {
+    let kinds: Vec<&str> = TEMPLATE.lines().filter(|l| l.starts_with("cid_")).filter_map(|l| l.split_once(" = ")).map(|(k, _)| k).collect();
+    CHECK_PY.replace("@KINDS@", &kinds.join(" "))
+}
+
+const CHECK_PY: &str = r##"#!/usr/bin/env python3
+# lsreunion <server folder> <game>: whether Reunion's settings are safe with "Allow players with
+# their own copy of the game" (Loner-Strike's reunion.rs has the rules). Ends with 1 when not.
+import os, sys
+KINDS = "@KINDS@".split()
+
+def read(path):
+    try:
+        with open(path, encoding="latin-1") as f:
+            return f.read()
+    except (FileNotFoundError, NotADirectoryError):
+        return None
+
+def problems(text):
+    got, top = {}, True
+    for l in text.split("\n"):
+        l = l.split("#")[0].strip()
+        if l.startswith("["):
+            top = False
+        if "=" not in l:
+            continue
+        k, v = l.split("=", 1)
+        got.setdefault(k.strip().lower(), []).append(v.strip().rstrip(";").strip() if top else "")
+    def ok(k, v):
+        return v in {"cid_steam": ("1",), "cid_hltv": ("2", "4", "5", "7")}.get(k, ("2", "4", "5"))
+    kinds = set(k.lower() for k in KINDS) | set(k for k in got if k.startswith("cid_"))
+    bad = sorted(k for k in kinds if not got.get(k) or not all(ok(k, v) for v in got[k]))
+    salt = got.get("steamidhashsalt")
+    if not salt or any(len(v) < 16 or v[0] == "0" for v in salt):
+        bad.append("steamidhashsalt")
+    return bad
+
+srv = sys.argv[1]
+game = os.path.join(srv, sys.argv[2])
+dirs = []
+for l in (read(os.path.join(game, "addons/metamod/plugins.ini")) or "").split("\n"):
+    l = l.strip()
+    if "reunion_mm" in l.lower() and not l.startswith((";", "#", "//")):
+        word = next(w for w in l.split() if "reunion_mm" in w.lower())
+        dirs.append(os.path.dirname(word.replace("\\", "/")))
+if not dirs:
+    sys.exit(0)  # Reunion isn't loaded
+files = [os.path.join(game, d, "reunion.cfg") for d in dirs]
+main = os.path.join(game, "reunion.cfg")
+files.append(main if os.path.lexists(main) else os.path.join(srv, "reunion.cfg"))
+unsafe = False
+for path in files:
+    text = read(path)
+    bad = problems(text) if text is not None else []
+    if bad:
+        unsafe = True
+        print("Not started: %s isn't safe with players' own copies of the game (%s). Open the server in Loner-Strike." % (path, ", ".join(bad)))
+sys.exit(1 if unsafe else 0)
+"##;
 
 /// For a Linux server's setup script (remote.rs): TEMPLATE in base64, put in place with a salt
 /// made on the machine when the server has no reunion.cfg of its own.
@@ -211,23 +359,107 @@ mod tests {
             assert!(v == "2" || v == "4", "{l}");
         }
         assert!(TEMPLATE.contains("\ncid_SteamPending = 5\n") && TEMPLATE.contains("\nIDClientsLimit = 3\n"));
-        assert!(cfg_warnings(&fresh).is_empty(), "ours is fine");
+        assert!(cfg_problems(&fresh).is_empty(), "ours is fine");
     }
 
     #[test]
     fn someone_elses_reunion_cfg_is_checked() {
-        // Reunion's own defaults: emulators get STEAM_ IDs, and no salt
-        let stock = "cid_Steam = 1\ncid_SteamPending = 5\ncid_RevEmu = 1\ncid_Setti = 3\ncid_NoSteam47 = 5\nSteamIdHashSalt =\n";
-        let w = cfg_warnings(stock);
-        assert_eq!(w.len(), 3, "{w:?}");
-        assert!(w.iter().any(|x| x.contains("cid_RevEmu")) && w.iter().any(|x| x.contains("cid_Setti")) && w.iter().any(|x| x.contains("no SteamIdHashSalt")));
-        assert!(cfg_warnings("cid_RevEmu = 2 # fine\nSteamIdHashSalt = 0\n").iter().any(|x| x.contains("off (0)")));
-        assert!(cfg_warnings("cid_Steam = 1\ncid_HLTV = 7\ncid_RevEmu = 2\nSteamIdHashSalt = abcdefghijklmnopqrstuvwxyz012345\n").is_empty());
+        // nothing set at all: every kind of client, and the salt
+        assert_eq!(cfg_problems("").len(), TEMPLATE.lines().filter(|l| l.starts_with("cid_")).count() + 1);
+        let fine = cfg_to_write(None).unwrap().replace(MARK, "# mine");
+        assert!(cfg_problems(&fine).is_empty() && cfg_check(&fine).is_ok());
+        // names in any case, a note after the value, a kind turned away
+        assert!(cfg_problems(&fine.to_ascii_lowercase()).is_empty());
+        assert!(cfg_problems(&fine.replace("cid_RevEmu = 2", "CID_REVEMU=5 # no")).is_empty());
+        for (was, now, says) in [
+            ("cid_RevEmu = 2", "cid_RevEmu = 1", "cid_RevEmu = 2"),
+            ("cid_RevEmu = 2", "cid_revemu = 3", "cid_RevEmu = 2"),
+            ("cid_Setti = 4\n", "", "cid_Setti = 4"),
+            ("cid_Setti = 4", "; cid_Setti = 4", "cid_Setti = 4"),
+            ("cid_Steam = 1", "cid_Steam = 3", "cid_Steam = 1"),
+            ("cid_HLTV = 7", "cid_HLTV = 1", "cid_HLTV = 7"),
+            // twice: the bad one counts; in a section: not where Reunion reads it
+            ("AuthVersion = 4", "cid_SXEI = 1", "cid_SXEI = 2"),
+            ("cid_Steam = 1", "[x]\ncid_Steam = 1", "cid_Steam = 1"),
+            ("AuthVersion = 4", "cid_NewKind = 1", "cid_NewKind = 2"),
+            ("SteamIdHashSalt = ", "SteamIdHashSalt = 0 # ", "SteamIdHashSalt"),
+            ("SteamIdHashSalt = ", "Salt = ", "SteamIdHashSalt"),
+        ] {
+            let text = fine.replace(was, now);
+            assert_ne!(text, fine);
+            assert!(cfg_problems(&text).iter().any(|p| p == says), "{now}: {:?}", cfg_problems(&text));
+        }
+        let why = cfg_check(&fine.replace("cid_RevEmu = 2", "cid_RevEmu = 1")).unwrap_err();
+        assert!(why.contains("cid_RevEmu = 2") && why.contains("their own copy of the game"), "{why}");
+        assert_eq!(salt_in("steamidhashsalt = abcdefghijklmnop\n").as_deref(), Some("abcdefghijklmnop"));
         // turning it off: its line goes, the others stay
         let ini = b"linux addons/reunion/reunion_mm_i386.so\nlinux addons/amxmodx/dlls/amxmodx_mm_i386.so\n";
         assert_eq!(without_plugins_line(ini).unwrap(), b"linux addons/amxmodx/dlls/amxmodx_mm_i386.so\n");
         assert_eq!(without_plugins_line(b"win32 addons\\amxmodx\\dlls\\amxmodx_mm.dll\r\n"), None);
         assert_eq!(without_plugins_line(b"win32 addons\\reunion\\reunion_mm.dll\r\nwin32 x.dll\r\n").unwrap(), b"win32 x.dll\r\n");
+    }
+
+    /// Every place Reunion reads its settings from is checked, the one it uses first
+    #[test]
+    fn every_reunion_cfg_is_checked() {
+        let ours = cfg_to_write(None).unwrap();
+        let (good, bad) = (ours.replace(MARK, "# mine"), ours.replace(MARK, "# mine").replace("cid_RevEmu = 2", "cid_RevEmu = 1"));
+        let c = |own: &[&str], game: Option<&str>, root: Option<&str>| Cfgs { own: own.iter().map(|s| s.to_string()).collect(), game: game.map(String::from), root: root.map(String::from) }.needed();
+        // none: ours; an owner's in the root alone is the one read: kept or refused, never covered
+        assert!(c(&[], None, None).unwrap().is_some());
+        assert_eq!(c(&[], None, Some(&good)), Ok(None));
+        assert!(c(&[], None, Some(&bad)).is_err());
+        // the game folder's wins over the root's
+        assert_eq!(c(&[], Some(&ours), Some(&bad)), Ok(None));
+        assert!(c(&[], Some(&bad), Some(&good)).is_err());
+        // Reunion's own folder wins over both
+        assert!(c(&[&bad], Some(&ours), None).is_err());
+        assert_eq!(c(&[&good], Some(&ours), Some(&bad)), Ok(None));
+        assert_eq!(cfg_dirs(b""), vec!["addons/reunion".to_string()]);
+        assert_eq!(cfg_dirs(b"; linux addons/off/reunion_mm_i386.so\nlinux addons/mine/reunion_mm_i386.so\nwin32 addons\\reunion\\reunion_mm.dll\r\n"), vec!["addons/reunion".to_string(), "addons/mine".into()]);
+        // a salt that starts with 0 is hashing off: never made, and not taken
+        assert!((0..200).all(|_| !new_salt().starts_with('0') && new_salt().len() == 48));
+        assert_eq!(salt_in("SteamIdHashSalt = 0bcdefghijklmnopqrst\n"), None);
+        assert_eq!(cfg_problems(&format!("{}\nSteamIdHashSalt = 0bcdefghijklmnopqrst\n", ours.split("\n[").next().unwrap())), vec!["SteamIdHashSalt".to_string()]);
+    }
+
+    /// The machine's own check says the same as the app's (where there's a python3)
+    #[cfg(unix)]
+    #[test]
+    fn the_machines_check_agrees() {
+        let root = std::env::temp_dir().join(format!("ls-lsreunion-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let g = root.join("cstrike");
+        std::fs::create_dir_all(g.join("addons/metamod")).unwrap();
+        std::fs::create_dir_all(g.join("addons/reunion")).unwrap();
+        let py = root.join("lsreunion");
+        std::fs::write(&py, check_py()).unwrap();
+        let Ok(v) = std::process::Command::new("python3").arg("--version").output() else { return };
+        if !v.status.success() {
+            return;
+        }
+        let safe = || std::process::Command::new("python3").arg(&py).arg(&root).arg("cstrike").output().unwrap().status.success();
+        let ours = cfg_to_write(None).unwrap();
+        let bad = ours.replace("cid_RevEmu = 2", "cid_RevEmu = 1");
+        // Reunion not loaded: nothing to check, whatever's there
+        std::fs::write(g.join("reunion.cfg"), &bad).unwrap();
+        assert!(safe());
+        std::fs::write(g.join("addons/metamod/plugins.ini"), "; linux addons/reunion/reunion_mm_i386.so\n").unwrap();
+        assert!(safe());
+        std::fs::write(g.join("addons/metamod/plugins.ini"), "linux addons/reunion/reunion_mm_i386.so\n").unwrap();
+        for text in [ours.clone(), bad.clone(), ours.to_ascii_lowercase(), ours.replace("cid_Setti = 4\n", ""), ours.replace("cid_Steam = 1", "[x]\ncid_Steam = 1"), ours.replace("AuthVersion", "cid_NewKind = 1\nAuthVersion"), ours.replace("SteamIdHashSalt = ", "SteamIdHashSalt = 0"), String::new()] {
+            std::fs::write(g.join("reunion.cfg"), &text).unwrap();
+            assert_eq!(safe(), cfg_problems(&text).is_empty(), "{text}");
+        }
+        std::fs::write(g.join("reunion.cfg"), &ours).unwrap();
+        std::fs::write(root.join("reunion.cfg"), &bad).unwrap();
+        assert!(safe(), "the game folder's wins over the root's");
+        std::fs::write(g.join("addons/reunion/reunion.cfg"), &bad).unwrap();
+        assert!(!safe(), "Reunion's own folder wins");
+        std::fs::remove_file(g.join("addons/reunion/reunion.cfg")).unwrap();
+        std::fs::remove_file(g.join("reunion.cfg")).unwrap();
+        assert!(!safe(), "the root's alone");
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     #[test]

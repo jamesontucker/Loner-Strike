@@ -170,6 +170,56 @@ pub fn tighten(path: &Path) {
     let _ = path;
 }
 
+/// write_private for a secret in a game or server folder (gamesecrets.rs, users.ini): only this
+/// user can read it, as the game and every server the app starts run as this user. In a folder
+/// another user owns (an imported server that runs as its own user), the file is written in
+/// place and keeps its owner and mode, so that user's server can still read it. A link is
+/// followed, not replaced.
+pub fn write_secret(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    let path = &real_file(path);
+    if another_users(path) {
+        return std::fs::write(path, bytes);
+    }
+    write_private(path, bytes)
+}
+
+/// write_secret for Latin-1 text
+pub fn write_secret_latin1(path: &Path, text: &str) -> std::io::Result<()> {
+    write_secret(path, &latin1_bytes(text))
+}
+
+/// A secret written before write_secret existed: only this user can read it (left alone in
+/// another user's folder).
+pub fn tighten_secret(path: &Path) {
+    let path = &real_file(path);
+    if path.is_file() && !another_users(path) {
+        tighten(path);
+    }
+}
+
+/// What a link points at; any other path as it is
+fn real_file(path: &Path) -> PathBuf {
+    if std::fs::symlink_metadata(path).is_ok_and(|m| m.file_type().is_symlink()) {
+        return std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
+    }
+    path.to_path_buf()
+}
+
+/// Whether a file or the folder it's in is another user's
+fn another_users(path: &Path) -> bool {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        let me = unsafe { libc::geteuid() };
+        [Some(path), path.parent()].into_iter().flatten().any(|p| std::fs::metadata(p).is_ok_and(|m| m.uid() != me))
+    }
+    #[cfg(not(unix))]
+    {
+        let _ = path;
+        false
+    }
+}
+
 /// Moves a finished temporary file over `path`. On Windows an antivirus scan or the game
 /// reading the file can hold it for a moment, which fails the rename: tried a few times
 /// before giving up. The temporary file is removed when it fails.
