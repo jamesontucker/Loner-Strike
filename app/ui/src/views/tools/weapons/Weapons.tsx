@@ -8,12 +8,17 @@ import { lazy, Suspense, useEffect, useMemo, useState, type KeyboardEvent } from
 import { useDirty, useNav } from "../../../store";
 import { DOCS_URL } from "../../DocsLink";
 import { BusyButton, Info, LoadError, Segmented, useAskText, useConfirm, useToast } from "../../../ui";
-import { Empty, Loading } from "../common";
+import { Loading } from "../common";
 import { ActionBar } from "../common/ActionBar";
+import { GameSteps, NewSheet, Starters, type StarterGroup } from "../common/StudioKit";
+import { keepInGraph } from "../common/modeGraph";
+import { modeName } from "../../../gameText";
+import { STOCK } from "./stock";
+import { fromStock } from "./fromStock";
 import { errorText, useBusy } from "../common/api";
 import { matches, searchWords } from "../common/search";
 import { useToolCrumbs } from "../common/shell";
-import { checkWeapons, giveInGame, liveStatus, plain, saveWeapons, weaponStatus, type Checked, type Problem, type Status, type Weapon, type WeaponRow } from "./weaponsApi";
+import { checkWeapons, giveInGame, liveStatus, modesStatus, plain, saveModeOffers, saveWeapons, weaponStatus, type Checked, type Problem, type Status, type Weapon, type WeaponRow } from "./weaponsApi";
 import { WeaponForm } from "./WeaponForm";
 import { LayerForm } from "./LayerForm";
 import { LogicGraph, logicId } from "./LogicGraph";
@@ -24,7 +29,7 @@ import { ModesTab } from "./ModesTab";
 import { SendWeapons } from "./SendWeapons";
 import "../creatures/creatures.css";
 import "./weapons.css";
-import { serverText, tr, Trans, type Vars } from "../../../i18n";
+import { hasText, serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
 
 const WeaponPreview = lazy(() => import("./WeaponPreview"));
@@ -55,6 +60,8 @@ export default function Weapons() {
   const [q, setQ] = useState("");
   const [checked, setChecked] = useState<Checked | null>(null);
   const [sending, setSending] = useState(false);
+  const [making, setMaking] = useState(false);
+  const modes = useQuery({ queryKey: ["tools", "weapons", "modes"], queryFn: ({ signal }) => modesStatus(signal) });
 
   const reset = (st: Status) => {
     const l = st.weapons.map(plain);
@@ -115,15 +122,18 @@ export default function Weapons() {
     let suggested = stem;
     while (taken(suggested)) suggested = `${stem}_${n++}`;
     const typed = await askText(
-      tx("nameNew", { from: from.display || from.name, suggested }),
-      { label: tx("weaponName"), placeholder: suggested, max: st.limits.maxName },
-      { ok: tx("make"), check: (v) => (!cleanName(v, suggested) ? tx("useALetter") : taken(cleanName(v, suggested)) ? tx("nameTaken", { name: cleanName(v, suggested) }) : null) },
+      tx("nameNew", { from: from.display || from.name }),
+      { label: tx("weaponName"), placeholder: tx("mySuggested", { name: from.display || from.name }), max: Math.min(31, st.limits.maxDisplay) },
+      { ok: tx("make"), check: (v) => (/[";%[\]=|]/.test(v) ? tx("nameChars") : null) },
     );
     if (typed === null) return;
-    const name = cleanName(typed, suggested);
-    if (!name || taken(name)) return;
-    if (typed.trim() && name !== typed.trim()) toast(tx("namedSmall", { name }));
-    const nw: Weapon = { ...clone(plain(from)), name };
+    const display = (typed.trim() || tx("mySuggested", { name: from.display || from.name })).slice(0, st.limits.maxDisplay);
+    // (the name files and commands use: its letters and digits, with a number if it's taken)
+    const want = typed.trim() ? cleanName(typed, "") || suggested : suggested;
+    let name = want;
+    for (let k = 2; taken(name); k++) name = `${want.slice(0, st.limits.maxName - 3)}_${k}`;
+    setMaking(false);
+    const nw: Weapon = { ...clone(plain(from)), name, display };
     // an example's split child comes along (a cluster grenade's bomblet), under a free name
     const added: Weapon[] = [nw];
     const child = nw.more?.proj_split;
@@ -136,6 +146,7 @@ export default function Weapons() {
     }
     setList([...list, ...added]);
     setInst(null);
+    setQ("");
     setSel(list.length);
     // the example with a logic graph: its graph, for this weapon, in your Game Mode Studio folder
     const logic = (from as WeaponRow & { logic?: Graph }).logic;
@@ -203,6 +214,49 @@ export default function Weapons() {
   };
 
   const shown = installed ?? w;
+  // ready-made ones to copy, by what they are
+  const kindOf = (x: Weapon) => (x.more?.kind === "item" ? "items" : x.more?.role === "movement" || x.more?.role === "utility" ? "gadgets" : x.projectile !== "none" ? "launchers" : "guns");
+  const starters: StarterGroup[] = ["guns", "launchers", "gadgets", "items"].map((g) => ({
+    title: tx(`starterGroup.${g}`),
+    cards: st.templates.filter((x) => x.more?.part !== "1" && kindOf(x) === g).map((x) => ({ id: x.name, title: x.display || x.name, text: hasText(`starter.${x.name}`, "weapons") ? tx(`starter.${x.name}`) : x.summary })),
+  }));
+  const pickStarter = (id: string) => {
+    const t = st.templates.find((x) => x.name === id);
+    if (t) void addFrom(t);
+  };
+  const copyStock = st.templates[0] && (
+    <label className="sk-copy">
+      {tx("copyStock")}
+      <select value="" onChange={(e) => e.target.value && void addFrom(fromStock(e.target.value, st.templates[0]))}>
+        <option value="">{tx("pickGun")}</option>
+        {STOCK.map((x) => (
+          <option key={x.id} value={x.id}>
+            {x.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+  // the modes that hand it out: those with a list that has it, and those that sell every weapon
+  const modeList = (modes.data?.modes ?? []).map((m) => ({ ...m, name: modeName({ id: m.id, name: m.name }) }));
+  const only = (w?.modes ?? "").split(/[\s,]+/).filter(Boolean);
+  const part = w?.more?.part === "1";
+  const inMode = (m: (typeof modeList)[number]) => !!w && (!only.length || only.includes(m.id)) && (m.own ? m.offers.some((o) => o.weapon === w.name && o.give !== "off") : !m.noDefault);
+  const onIn = modeList.filter(inMode);
+  const isSaved = !!w && savedNames.includes(w.name) && !dirty;
+  const turnOn = (id: string) =>
+    run(tx("busy.turningOn"), async () => {
+      const m = modes.data?.modes.find((x) => x.id === id);
+      if (!m || !w) return;
+      const offers = [...m.offers.filter((o) => o.weapon !== w.name), { weapon: w.name, price: null, team: null, give: "buy" }];
+      const r = await saveModeOffers(id, offers);
+      if (r.error) return toast(serverText(r), true);
+      const kept = await keepInGraph(id, { weapons: offers });
+      if (kept) toast(kept, true);
+      else toast(tx("steps.turnedOn", { name: w.display || w.name, mode: modeName({ id: m.id, name: m.name }) }));
+      if (r.status) qc.setQueryData(["tools", "weapons", "modes"], r.status);
+      else await modes.refetch();
+    });
   const shownPicked = installed ? installed.picked : w ? pickedOf(w.name) : undefined;
 
   return (
@@ -210,7 +264,7 @@ export default function Weapons() {
       <div className="tl-head cs-head-row">
         <Segmented label={tx("part")} values="weapons modes" labels={[tx("tab.weaponsItems"), tx("tab.modes")].join("|")} current={tab} onPick={(v) => setTab(v as Tab)} />
         <p className="cs-target" role="note">
-          {st.server ? <Trans t={tx} k="editingServer" vars={{ game: st.game }} components={{ b: <strong /> }} /> : <Trans t={tx} k="editingHost" vars={{ game: st.game }} components={{ b: <strong /> }} />} {tx("loadWithMap")} {tx("betaShort")}{" "}
+          {tx("whatIsIt")} {tx("betaShort")} {st.server && <Trans t={tx} k="editingServer" vars={{ game: st.game }} components={{ b: <strong /> }} />}{" "}
           <a href={`${DOCS_URL}#weapons-how`} target="_blank" rel="noreferrer">
             {tx("howItWorks")}
           </a>
@@ -222,6 +276,9 @@ export default function Weapons() {
       {tab === "weapons" && (
         <div className="ws-grid">
           <aside className="panel cs-list" aria-label={tx("weapons")}>
+            <button type="button" className="btn primary cs-new" onClick={() => setMaking(true)}>
+              {tx("newWeapon")}
+            </button>
             <input className="search" type="search" placeholder={tx("search")} aria-label={tx("searchWeapons")} value={q} onChange={(e) => setQ(e.target.value)} />
             <ul role="listbox" aria-label={tx("weapons")} onKeyDown={listKeys}>
               {filtered.map(({ x, i }) => {
@@ -243,22 +300,6 @@ export default function Weapons() {
               {list.length === 0 && <li className="muted cs-none">{tx("noneYet")}</li>}
               {list.length > 0 && filtered.length === 0 && <li className="muted cs-none">{tx("noMatch")}</li>}
             </ul>
-            <select
-              className="cs-new"
-              value=""
-              aria-label={tx("newFrom")}
-              onChange={(e) => {
-                const t = st.templates.find((x) => x.name === e.target.value);
-                if (t) void addFrom(t);
-              }}
-            >
-              <option value="">{tx("newFromAlt")}</option>
-              {st.templates.map((x) => (
-                <option key={x.name} value={x.name}>
-                  {tx(`template.${x.name}`)}
-                </option>
-              ))}
-            </select>
             <div className="cs-list-actions">
               <button type="button" className="btn small" disabled={!w} onClick={() => w && void addFrom(w)}>
                 {tx("duplicate")}
@@ -277,6 +318,7 @@ export default function Weapons() {
                 </button>
               )}
             </div>
+            {making && <NewSheet title={tx("newFrom")} groups={starters} extra={copyStock} onPick={pickStarter} onClose={() => setMaking(false)} />}
             {sending && <SendWeapons own={savedNames} start={w?.name} onClose={() => setSending(false)} />}
             <p className="cs-note">
               {tx("countOfMax", { count: list.length + st.installed.length, max: st.limits.maxWeapons })} <Info text={tx("countInfo")} />
@@ -308,17 +350,55 @@ export default function Weapons() {
               <section className="panel ws-show" aria-label={tx("preview")}>
                 <h3>{shown.display || shown.name}</h3>
                 <p className="cs-summary">{installed ? installed.summary : summaryOf(shown.name)}</p>
+                {w && !installed && (
+                  <GameSteps
+                    steps={[
+                      {
+                        title: tx("steps.save"),
+                        done: isSaved,
+                        children: isSaved ? null : (
+                          <button type="button" className="btn small" disabled={!!working || errors.length > 0} title={errors[0]?.text} onClick={save}>
+                            {tx("steps.saveNow")}
+                          </button>
+                        ),
+                      },
+                      {
+                        title: tx("steps.mode"),
+                        done: part || onIn.length > 0,
+                        children: part ? (
+                          <p>{tx("steps.part")}</p>
+                        ) : (
+                          <>
+                            <p>{!modes.data?.modes ? "…" : onIn.length === 0 ? tx("steps.modeNone") : onIn.length === modeList.length ? tx("steps.modeAll") : onIn.length > 3 ? tx("steps.modeMany", { count: onIn.length, of: modeList.length }) : onIn.map((m) => m.name).join(", ")}</p>
+                            {modeList.length > onIn.length && (
+                              <select value="" disabled={!isSaved || !!working} title={isSaved ? undefined : tx("saveFirst")} aria-label={tx("steps.turnOn")} onChange={(e) => e.target.value && void turnOn(e.target.value)}>
+                                <option value="">{working === tx("busy.turningOn") ? working : tx("steps.turnOn")}</option>
+                                {modeList.filter((m) => !inMode(m) && (!only.length || only.includes(m.id))).map((m) => (
+                                  <option key={m.id} value={m.id}>
+                                    {m.name}
+                                  </option>
+                                ))}
+                              </select>
+                            )}
+                          </>
+                        ),
+                      },
+                      {
+                        title: tx("steps.play"),
+                        done: false,
+                        children: (
+                          <>
+                            <BusyButton className="btn small" busy={working === tx("busy.giving")} disabled={!!working || !canTry} label={tx("putInHands")} busyLabel={tx("busy.giving")} onClick={tryIt} />
+                            <p>{canTry ? tx("steps.playNote") : tryWhy || liveText}</p>
+                          </>
+                        ),
+                      },
+                    ]}
+                  />
+                )}
                 <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /> {tx("loading3d")}</p>}>
                   <WeaponPreview w={shown} baseName={shownPicked?.base ?? "ak47"} all={installed ? st.installed : list} />
                 </Suspense>
-                {!installed && (
-                  <div className="cs-try">
-                    <h4>{tx("tryGame")}</h4>
-                    <p className="cs-note">{liveText}</p>
-                    <BusyButton className="btn" busy={working === tx("busy.giving")} disabled={!!working || !canTry} label={tx("putInHands")} busyLabel={tx("busy.giving")} onClick={tryIt} />
-                    {tryWhy && tryWhy !== liveText && <p className="cs-note">{tryWhy}</p>}
-                  </div>
-                )}
                 {!installed && <LogicGraph name={shown.name} display={shown.display || shown.name} saved={!!st.weapons.some((x) => x.name === shown.name)} />}
               </section>
               <section className="panel cs-main ws-traits" aria-label={tx("traits")}>
@@ -335,6 +415,7 @@ export default function Weapons() {
                   w={shown}
                   limits={st.limits}
                   bases={st.bases}
+                  modes={modeList}
                   picked={shownPicked}
                   problems={problems.filter((p) => p.at === shown.name)}
                   readOnly={!!installed}
@@ -355,7 +436,12 @@ export default function Weapons() {
             </>
           ) : (
             <section className="panel ws-empty">
-              <Empty plain title={tx("noneYet")} text={tx("makeOneFrom")} />
+              <div className="sk-start">
+                <h3>{tx("startTitle")}</h3>
+                <p>{tx("startText")}</p>
+                {copyStock}
+                <Starters groups={starters} onPick={pickStarter} />
+              </div>
             </section>
           )}
         </div>

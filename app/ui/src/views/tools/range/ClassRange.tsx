@@ -67,7 +67,7 @@ export function ClassRange({ c, path, onFail }: { c: Class; /** the player model
           <button key={i} type="button" className="btn primary rg-ability" disabled={left(i) > 0} title={a.cd > 0 && a.key !== "passive" ? tx("cooldown", { secs: a.cd }) : undefined} onClick={() => go(`ability${i + 1}`)}>
             {tx("playAbility", { name: a.name || tx("abilityN", { n: i + 1 }) })}
             <span className="rg-key">
-              {cx(`abKey.${a.key}`)}
+              {cx(`abKeyShort.${a.key}`)}
               {a.cd > 0 && a.key !== "passive" ? ` · ${left(i) > 0 ? tx("readyIn", { secs: left(i) }) : tx("secs", { n: a.cd })}` : ""}
             </span>
           </button>

@@ -32,3 +32,6 @@
 .cl .ws-svg .cl-name, .cl .ws-svg .cl-val { fill: var(--bone-dim); }
 .cl .ws-svg .cl-strong { fill: var(--bone); font-weight: 600; }
 
+.cl-presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; padding: 4px 2px 8px; }
+.cl-presets .sk-card { min-height: 0; padding: 8px 10px; }
+.cl-take { margin: 8px 2px; justify-self: start; }

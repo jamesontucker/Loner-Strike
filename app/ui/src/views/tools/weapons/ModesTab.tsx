@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { BusyButton, useToast } from "../../../ui";
 import { Loading } from "../common";
 import { errorText, useBusy } from "../common/api";
+import { keepInGraph } from "../common/modeGraph";
 import { modesStatus, saveModeOffers, type Offer } from "./weaponsApi";
 import { modeName } from "../../../gameText";
 import { serverText, tr, type Vars } from "../../../i18n";
@@ -41,7 +42,10 @@ export function ModesTab() {
     run(reset ? tx("modes.resetting") : tx("busy.saving"), async () => {
       const r = await saveModeOffers(m.id, offers, reset);
       if (r.error) return toast(serverText(r), true);
-      toast(r.message ? serverText(r, "message") : tx("saved"));
+      // (a mode made in Game Mode Studio: its graph has the list too)
+      const kept = await keepInGraph(m.id, { weapons: reset || !offers.length ? null : offers });
+      if (kept) toast(kept, true);
+      else toast(r.message ? serverText(r, "message") : tx("saved"));
       if (r.status) qc.setQueryData(["tools", "weapons", "modes"], r.status);
     });
 

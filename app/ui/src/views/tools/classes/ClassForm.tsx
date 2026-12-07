@@ -11,7 +11,9 @@ import { customName, customValue, useCustomWeapons, WeaponPicker } from "../comm
 import { ModelPicker } from "../creatures/Pickers";
 import { listModels } from "../creatures/creaturesApi";
 import { ListField } from "../weapons/LayerForm";
-import { Field, Num, Section, SoundField, useOpen } from "../weapons/WeaponForm";
+import { Field, More, Num, Section, SoundField, useOpen } from "../weapons/WeaponForm";
+import { ModesField } from "../common/StudioKit";
+import { ABILITIES, BUILDS, buildOf, presetFor } from "./presets";
 import { entries, type LayerSchema } from "../weapons/weaponsApi";
 import { STOCK } from "../weapons/stock";
 import { modelName, modelPath, type Ability, type Class, type Limits, type Problem } from "./classesApi";
@@ -93,59 +95,92 @@ function WordsField({ value, classes, label, onChange }: { value: string; classe
   );
 }
 
-function AbilitySlot({ i, a, limits, schema, weapons, problems, onChange }: { i: number; a: Ability; limits: Limits; schema: LayerSchema; weapons: string[]; problems: Problem[]; onChange: (a: Ability) => void }) {
+/** An empty slot: the ready-made abilities, or one built from scratch. */
+function AbilityPresets({ i, c, schema, onPick }: { i: number; c: Class; schema: LayerSchema; onPick: (a: Ability, build: boolean) => void }) {
+  return (
+    <div className="cl-presets" role="group" aria-label={tx("ab.pick", { n: i + 1 })}>
+      {ABILITIES.filter((p) => schema.behaviors.some((b) => b.behavior === p.ability.behaviors.split(" ")[0])).map((p) => (
+        <button key={p.id} type="button" className="sk-card" data-preset={p.id} onClick={() => onPick(presetFor(p.id, tx(`preset.${p.id}`), c, i), false)}>
+          <strong>{tx(`preset.${p.id}`)}</strong>
+          <span>{tx(`presetNote.${p.id}`)}</span>
+        </button>
+      ))}
+      <button type="button" className="sk-card" aria-label={tx("ab.addBehavior", { n: i + 1 })} onClick={() => onPick({ ...c.abilities[i], behaviors: "knockback" }, true)}>
+        <strong>{tx("preset.own")}</strong>
+        <span>{tx("presetNote.own")}</span>
+      </button>
+    </div>
+  );
+}
+
+function AbilitySlot({ i, a, c, limits, schema, weapons, problems, onChange }: { i: number; a: Ability; c: Class; limits: Limits; schema: LayerSchema; weapons: string[]; problems: Problem[]; onChange: (a: Ability) => void }) {
+  const [built, setBuilt] = useState(false);
   const set = <K extends keyof Ability>(k: K, v: Ability[K]) => onChange({ ...a, [k]: v });
   const f = (k: string) => `ability${i + 1}${k === "behaviors" ? "" : "_" + k}`;
   const p = (k: string) => problems.filter((x) => x.field === f(k));
   const r = (k: string) => limits.abilityRanges.find((x) => x.key === k) ?? { min: 0, max: 300, whole: false };
-  const on = a.behaviors.trim() !== "";
   const passive = a.key === "passive";
+  if (!a.behaviors.trim())
+    return (
+      <AbilityPresets
+        i={i}
+        c={c}
+        schema={schema}
+        onPick={(n, b) => {
+          setBuilt(b);
+          onChange(n);
+        }}
+      />
+    );
+  const same = c.abilities.some((x, j) => j !== i && x.behaviors.trim() && x.key === a.key && a.key !== "passive");
   return (
     <div className="cl-ability">
-      <Field wide name={tx("ab.behaviors")} note={tx("ab.behaviorsNote")} problems={p("behaviors")}>
-        <ListField value={a.behaviors} kind="behaviors" schema={schema} weapons={weapons} label={tx("ab.addBehavior", { n: i + 1 })} onChange={(v) => set("behaviors", v)} />
+      <Field name={tx("ab.name")} note={tx("ab.nameNote")} problems={p("name")}>
+        <input className="search" value={a.name} maxLength={limits.maxDisplay} aria-label={tx("ab.nameFor", { n: i + 1 })} placeholder={entries(a.behaviors)[0]?.word ?? ""} onChange={(e) => set("name", e.target.value)} />
       </Field>
-      {on && (
-        <>
-          <Field name={tx("ab.name")} note={tx("ab.nameNote")} problems={p("name")}>
-            <input className="search" value={a.name} maxLength={limits.maxDisplay} aria-label={tx("ab.nameFor", { n: i + 1 })} placeholder={entries(a.behaviors)[0]?.word ?? ""} onChange={(e) => set("name", e.target.value)} />
-          </Field>
-          <Field name={tx("ab.key")} note={tx(`abKeyNote.${a.key}`)} problems={p("key")}>
-            <select value={a.key} aria-label={tx("ab.keyFor", { n: i + 1 })} onChange={(e) => set("key", e.target.value)}>
-              {limits.abilityKeys.map((k) => (
-                <option key={k} value={k}>
-                  {tx(`abKey.${k}`)}
-                </option>
-              ))}
-            </select>
-          </Field>
-          {!passive && (
-            <>
-              <Field name={tx("ab.cd")} note={tx("ab.cdNote", { min: limits.minCd ?? 0.5 })} problems={p("cd")}>
-                <Num value={a.cd} min={r("cd").min} max={r("cd").max} step={0.5} sliderMax={120} unit={tx("seconds")} label={tx("ab.cdFor", { n: i + 1 })} onChange={(v) => set("cd", v)} />
-              </Field>
-              <Field name={tx("ab.uses")} note={tx("ab.usesNote")} problems={p("uses")}>
-                <Num value={a.uses} min={r("uses").min} max={r("uses").max} step={1} sliderMax={20} label={tx("ab.usesFor", { n: i + 1 })} onChange={(v) => set("uses", v)} />
-              </Field>
-            </>
-          )}
-          <Field name={tx("ab.snd")} problems={p("snd")}>
-            <SoundField value={a.snd} max={2} label={tx("ab.sndFor", { n: i + 1 })} onChange={(v) => set("snd", v)} />
-          </Field>
-          <Field wide name={tx("ab.fx")} note={tx("ab.fxNote")} problems={p("fx")}>
-            <ListField value={a.fx} kind="effects" schema={schema} weapons={weapons} label={tx("ab.addEffect", { n: i + 1 })} onChange={(v) => set("fx", v)} />
-          </Field>
-          <Field name={tx("ab.bot")} note={tx(`abBotNote.${a.bot}`)} problems={p("bot")}>
-            <select value={a.bot} aria-label={tx("ab.botFor", { n: i + 1 })} onChange={(e) => set("bot", e.target.value)}>
-              {limits.abilityBots.map((k) => (
-                <option key={k} value={k}>
-                  {tx(`abBot.${k}`)}
-                </option>
-              ))}
-            </select>
-          </Field>
-        </>
+      <Field name={tx("ab.key")} note={tx(`abKeyNote.${a.key}`)} problems={p("key")}>
+        <select value={a.key} aria-label={tx("ab.keyFor", { n: i + 1 })} onChange={(e) => set("key", e.target.value)}>
+          {limits.abilityKeys.map((k) => (
+            <option key={k} value={k}>
+              {tx(`abKey.${k}`)}
+            </option>
+          ))}
+        </select>
+        {same && <span className="cs-warning">{tx("ab.sameKey")}</span>}
+      </Field>
+      {!passive && (
+        <Field name={tx("ab.cd")} note={tx("ab.cdNote", { min: limits.minCd ?? 0.5 })} problems={p("cd")}>
+          <Num value={a.cd} min={r("cd").min} max={r("cd").max} step={0.5} sliderMax={120} unit={tx("seconds")} label={tx("ab.cdFor", { n: i + 1 })} onChange={(v) => set("cd", v)} />
+        </Field>
       )}
+      <More label={tx("ab.fine")} start={built || ["behaviors", "uses", "snd", "fx", "bot"].some((k) => p(k).length > 0)}>
+        <Field wide name={tx("ab.behaviors")} note={tx("ab.behaviorsNote")} problems={p("behaviors")}>
+          <ListField value={a.behaviors} kind="behaviors" schema={schema} weapons={weapons} label={tx("ab.addBehavior", { n: i + 1 })} onChange={(v) => set("behaviors", v)} />
+        </Field>
+        {!passive && (
+          <Field name={tx("ab.uses")} note={tx("ab.usesNote")} problems={p("uses")}>
+            <Num value={a.uses} min={r("uses").min} max={r("uses").max} step={1} sliderMax={20} label={tx("ab.usesFor", { n: i + 1 })} onChange={(v) => set("uses", v)} />
+          </Field>
+        )}
+        <Field name={tx("ab.snd")} problems={p("snd")}>
+          <SoundField value={a.snd} max={2} label={tx("ab.sndFor", { n: i + 1 })} onChange={(v) => set("snd", v)} />
+        </Field>
+        <Field wide name={tx("ab.fx")} note={tx("ab.fxNote")} problems={p("fx")}>
+          <ListField value={a.fx} kind="effects" schema={schema} weapons={weapons} label={tx("ab.addEffect", { n: i + 1 })} onChange={(v) => set("fx", v)} />
+        </Field>
+        <Field name={tx("ab.bot")} note={tx(`abBotNote.${a.bot}`)} problems={p("bot")}>
+          <select value={a.bot} aria-label={tx("ab.botFor", { n: i + 1 })} onChange={(e) => set("bot", e.target.value)}>
+            {limits.abilityBots.map((k) => (
+              <option key={k} value={k}>
+                {tx(`abBot.${k}`)}
+              </option>
+            ))}
+          </select>
+        </Field>
+      </More>
+      <button type="button" className="btn small cl-take" onClick={() => onChange({ ...a, behaviors: "", name: "", snd: "", fx: "" })}>
+        {tx("ab.takeOut")}
+      </button>
     </div>
   );
 }
@@ -195,7 +230,7 @@ function Triggers({ c, limits, schema, weapons, problems, onChange, num }: { c: 
   );
 }
 
-export function ClassForm({ c, limits, weapons, problems, onChange, readOnly }: { c: Class; limits: Limits; weapons: string[]; problems: Problem[]; onChange: (c: Class) => void; readOnly?: boolean }) {
+export function ClassForm({ c, limits, weapons, modes, problems, onChange, readOnly }: { c: Class; limits: Limits; weapons: string[]; /** this game's modes (the Modes field) */ modes: { id: string; name: string }[]; problems: Problem[]; onChange: (c: Class) => void; readOnly?: boolean }) {
   const { isOpen, toggle } = useOpen();
   const set = <K extends keyof Class>(k: K, v: Class[K]) => onChange({ ...c, [k]: v });
   const r = (k: string) => limits.ranges.find((x) => x.key === k) ?? { min: 0, max: 100, whole: false };
@@ -206,14 +241,25 @@ export function ClassForm({ c, limits, weapons, problems, onChange, readOnly }: 
     return <Num value={c[k]} onChange={(v) => set(k, v)} min={lim.min} max={lim.max} step={lim.whole ? 1 : 0.05} unit={unit} sliderMax={sliderMax} label={tx(`key.${k}`)} />;
   };
   const seg = (k: "team" | "side" | "role" | "bot", list: string[]) => <Segmented label={tx(`key.${k}`)} values={list.join(" ")} labels={list.map((x) => tx(`${k}.${x}`)).join("|")} current={c[k]} onPick={(v) => set(k, v)} />;
+  /** a folding section: open at first or not, and always while something in it needs fixing */
+  const fold = (id: string, keys: string[], first = true) => {
+    const n = count(keys);
+    return { id, problems: n, open: isOpen(id, first || n > 0), onToggle: (o: boolean) => toggle(id, o) };
+  };
   const given = words(c.weapons);
   const rows = given.length < limits.maxWeapons ? [...given, ""] : given;
   const schema = limits.layer;
   const abilityKeys = (i: number) => ["", "_name", "_key", "_cd", "_uses", "_snd", "_fx", "_bot"].map((s) => `ability${i + 1}${s}`);
   const setAbility = (i: number, a: Ability) => set("abilities", c.abilities.map((x, j) => (j === i ? a : x)));
+  const on = (i: number) => c.abilities[i].behaviors.trim() !== "";
+  // the abilities it has, and the next free slot
+  const free = c.abilities.findIndex((_, i) => !on(i));
+  const reacts = limits.triggers.filter((t) => entries(c.triggers[`on_${t}`]).length > 0);
+  // (what's set in a folded section is said beside its title)
+  const limitsSet = [c.side !== "any" ? tx(`side.${c.side}`) : "", c.role !== "any" ? tx(`role.${c.role}`) : "", c.modes.trim() ? tx("modesSome", { count: words(c.modes).length }) : ""].filter(Boolean).join(", ");
   return (
     <fieldset className="ws-form" disabled={readOnly}>
-      <Section id="cl-identity" title={tx("section.identity")} open={isOpen("cl-identity")} onToggle={(o) => toggle("cl-identity", o)} problems={count(["display", "desc", "team", "side", "role"])}>
+      <Section {...fold("cl-identity", ["display", "desc", "team", "model"])} title={tx("section.identity")}>
         <Field name={tx("key.display")} note={tx("note.display")} problems={p("display")}>
           <input className="search" value={c.display} maxLength={limits.maxDisplay} aria-label={tx("key.display")} onChange={(e) => set("display", e.target.value)} />
         </Field>
@@ -223,56 +269,48 @@ export function ClassForm({ c, limits, weapons, problems, onChange, readOnly }: 
         <Field name={tx("key.team")} problems={p("team")}>
           {seg("team", limits.teams)}
         </Field>
-        <Field name={tx("key.side")} note={tx("note.side")} problems={p("side")}>
-          {seg("side", limits.sides)}
-        </Field>
-        <Field name={tx("key.role")} note={tx("note.role")} problems={p("role")}>
-          {seg("role", limits.roles)}
-        </Field>
-      </Section>
-
-      <Section id="cl-model" title={tx("section.model")} open={isOpen("cl-model")} onToggle={(o) => toggle("cl-model", o)} problems={count(["model", "model_t", "model_ct", "snd_pick"])}>
         <Field name={tx("key.model")} note={tx("note.model")} problems={p("model")}>
           <PlayerModel value={c.model} empty={tx("model.teamOwn")} label={tx("key.model")} onChange={(v) => set("model", v)} />
         </Field>
-        <Field name={tx("key.model_t")} note={tx("note.model_team")} problems={p("model_t")}>
-          <PlayerModel value={c.model_t} empty={tx("model.same")} label={tx("key.model_t")} onChange={(v) => set("model_t", v)} />
-        </Field>
-        <Field name={tx("key.model_ct")} problems={p("model_ct")}>
-          <PlayerModel value={c.model_ct} empty={tx("model.same")} label={tx("key.model_ct")} onChange={(v) => set("model_ct", v)} />
-        </Field>
-        <Field name={tx("key.snd_pick")} note={tx("note.snd_pick")} problems={p("snd_pick")}>
-          <SoundField value={c.snd_pick} max={1} label={tx("key.snd_pick")} onChange={(v) => set("snd_pick", v)} />
-        </Field>
       </Section>
 
-      <Section id="cl-stats" title={tx("section.stats")} open={isOpen("cl-stats")} onToggle={(o) => toggle("cl-stats", o)} problems={count(["health", "armor", "helmet", "speed", "gravity", "jump", "knockback"])}>
+      <Section {...fold("cl-stats", ["health", "armor", "helmet", "speed", "gravity", "jump", "knockback"])} title={tx("section.stats")}>
+        <Field name={tx("build.label")} note={tx("build.note")} problems={[]}>
+          <Segmented label={tx("build.label")} values={BUILDS.map((b) => b.id)} labels={BUILDS.map((b) => tx(`build.${b.id}`))} current={buildOf(c)} onPick={(v) => onChange({ ...c, ...BUILDS.find((b) => b.id === v)!.stats })} />
+        </Field>
         <Field name={tx("key.health")} note={tx("note.health")} problems={p("health")}>
           {num("health", undefined, 500)}
         </Field>
-        <Field name={tx("key.armor")} note={tx("note.armor")} problems={p("armor")}>
+        <Field name={tx("key.armor")} note={tx("note.armor")} problems={[...p("armor"), ...p("helmet")]}>
           {num("armor")}
-        </Field>
-        <Field name={tx("key.helmet")} problems={p("helmet")}>
           <label className="tl-check">
             <input type="checkbox" checked={c.helmet >= 1} onChange={(e) => set("helmet", e.target.checked ? 1 : 0)} /> {tx("note.helmet")}
           </label>
         </Field>
-        <Field name={tx("key.speed")} note={tx("note.speed", { knife: Math.round(250 * (c.speed || 0)), rifle: Math.round(221 * (c.speed || 0)) })} problems={p("speed")}>
+        <Field name={tx("key.speed")} note={tx("note.speed", { pct: Math.round(100 * (c.speed || 0)) })} problems={p("speed")}>
           {num("speed", "×")}
+        </Field>
+        <Field name={tx("key.jump")} note={tx("note.jump", { pct: Math.round((100 * (c.jump || 0)) / Math.max(0.1, c.gravity || 1)) })} problems={p("jump")}>
+          {num("jump", "×")}
         </Field>
         <Field name={tx("key.gravity")} note={tx("note.gravity")} problems={p("gravity")}>
           {num("gravity", "×")}
-        </Field>
-        <Field name={tx("key.jump")} note={tx("note.jump", { u: Math.round((45 * (c.jump || 0)) / Math.max(0.1, c.gravity || 1)) })} problems={p("jump")}>
-          {num("jump", "×")}
         </Field>
         <Field name={tx("key.knockback")} note={tx("note.knockback")} problems={p("knockback")}>
           {num("knockback", "×")}
         </Field>
       </Section>
 
-      <Section id="cl-weapons" title={tx("section.weapons")} open={isOpen("cl-weapons")} onToggle={(o) => toggle("cl-weapons", o)} problems={count(["weapons", "strip", "allow", "forbid"])}>
+      {schema &&
+        c.abilities.map((a, i) =>
+          on(i) || i === free || count(abilityKeys(i)) > 0 ? (
+            <Section key={i} {...fold(`cl-ability${i + 1}`, abilityKeys(i))} title={on(i) ? tx("section.abilityNamed", { n: i + 1, name: a.name || entries(a.behaviors)[0]?.word || "" }) : tx("section.abilityAdd")} hint={on(i) ? tx(`abKeyShort.${a.key}`) : tx("ab.slots", { count: limits.maxAbilities ?? c.abilities.length })}>
+              <AbilitySlot i={i} a={a} c={c} limits={limits} schema={schema} weapons={weapons} problems={problems} onChange={(x) => setAbility(i, x)} />
+            </Section>
+          ) : null,
+        )}
+
+      <Section {...fold("cl-weapons", ["weapons", "strip", "allow", "forbid"])} title={tx("section.weapons")}>
         <Field name={tx("key.weapons")} note={tx("note.weapons", { max: limits.maxWeapons })} problems={p("weapons")}>
           <div className="cl-given">
             {rows.map((w, i) => (
@@ -287,8 +325,6 @@ export function ClassForm({ c, limits, weapons, problems, onChange, readOnly }: 
               </span>
             ))}
           </div>
-        </Field>
-        <Field name={tx("key.strip")} problems={p("strip")}>
           <label className="tl-check">
             <input type="checkbox" checked={c.strip >= 1} onChange={(e) => set("strip", e.target.checked ? 1 : 0)} /> {tx("note.strip")}
           </label>
@@ -301,27 +337,43 @@ export function ClassForm({ c, limits, weapons, problems, onChange, readOnly }: 
         </Field>
       </Section>
 
-      {schema &&
-        c.abilities.map((a, i) => (
-          <Section key={i} id={`cl-ability${i + 1}`} title={a.behaviors.trim() ? tx("section.abilityNamed", { n: i + 1, name: a.name || entries(a.behaviors)[0]?.word || "" }) : tx("section.ability", { n: i + 1 })} open={isOpen(`cl-ability${i + 1}`)} onToggle={(o) => toggle(`cl-ability${i + 1}`, o)} problems={count(abilityKeys(i))}>
-            <AbilitySlot i={i} a={a} limits={limits} schema={schema} weapons={weapons} problems={problems} onChange={(x) => setAbility(i, x)} />
-          </Section>
-        ))}
       {schema && (
-        <Section id="cl-passive" title={tx("section.passive")} open={isOpen("cl-passive")} onToggle={(o) => toggle("cl-passive", o)} problems={count([...limits.triggers.flatMap((t) => [`on_${t}`, `fx_${t}`]), "low_health", "timer"])}>
+        <Section {...fold("cl-passive", [...limits.triggers.flatMap((t) => [`on_${t}`, `fx_${t}`]), "low_health", "timer"], false)} title={tx("section.passive")} hint={reacts.map((t) => tx(`trg.${t}`)).join(", ") || tx("section.passiveHint")}>
           <Triggers c={c} limits={limits} schema={schema} weapons={weapons} problems={problems} onChange={(t) => set("triggers", t)} num={(k, unit) => num(k, unit)} />
         </Section>
       )}
 
-      <Section id="cl-play" title={tx("section.play")} open={isOpen("cl-play")} onToggle={(o) => toggle("cl-play", o)} problems={count(["limit", "bot", "modes"])}>
+      <Section {...fold("cl-model", ["model_t", "model_ct", "snd_pick"], false)} title={tx("section.model")} hint={tx("section.modelHint")}>
+        <Field name={tx("key.model_t")} note={tx("note.model_team")} problems={p("model_t")}>
+          <PlayerModel value={c.model_t} empty={tx("model.same")} label={tx("key.model_t")} onChange={(v) => set("model_t", v)} />
+        </Field>
+        <Field name={tx("key.model_ct")} problems={p("model_ct")}>
+          <PlayerModel value={c.model_ct} empty={tx("model.same")} label={tx("key.model_ct")} onChange={(v) => set("model_ct", v)} />
+        </Field>
+        <Field name={tx("key.snd_pick")} note={tx("note.snd_pick")} problems={p("snd_pick")}>
+          <SoundField value={c.snd_pick} max={1} label={tx("key.snd_pick")} onChange={(v) => set("snd_pick", v)} />
+        </Field>
+      </Section>
+
+      <Section {...fold("cl-play", ["limit", "bot"], false)} title={tx("section.play")}>
         <Field name={tx("key.limit")} note={tx("note.limit")} problems={p("limit")}>
           {num("limit")}
         </Field>
         <Field name={tx("key.bot")} note={tx(`botNote.${c.bot}`)} problems={p("bot")}>
           {seg("bot", limits.bots)}
         </Field>
+      </Section>
+
+      <Section {...fold("cl-modes", ["side", "role", "modes"], !!limitsSet)} title={tx("section.modes")} hint={limitsSet || tx("section.modesHint")}>
+        <p className="cs-note">{tx("note.anyMode")}</p>
         <Field name={tx("key.modes")} note={tx("note.modes")} problems={p("modes")}>
-          <input className="search mono" value={c.modes} aria-label={tx("key.modes")} placeholder={tx("modesAll")} onChange={(e) => set("modes", e.target.value)} />
+          <ModesField value={c.modes} modes={modes} label={tx("key.modes")} empty={tx("modesAll")} onChange={(v) => set("modes", v)} />
+        </Field>
+        <Field name={tx("key.side")} note={tx("note.side")} problems={p("side")}>
+          {seg("side", limits.sides)}
+        </Field>
+        <Field name={tx("key.role")} note={tx("note.role")} problems={p("role")}>
+          {seg("role", limits.roles)}
         </Field>
       </Section>
     </fieldset>

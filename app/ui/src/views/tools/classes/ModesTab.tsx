@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { BusyButton, Segmented, useToast } from "../../../ui";
 import { Loading } from "../common";
 import { errorText, useBusy } from "../common/api";
+import { keepInGraph } from "../common/modeGraph";
 import { modesStatus, saveModeClasses, type ModeClasses } from "./classesApi";
 import { modeName } from "../../../gameText";
 import { serverText, tr, type Vars } from "../../../i18n";
@@ -39,10 +40,15 @@ export function ModesTab() {
     run(reset ? tx("modes.resetting") : tx("busy.saving"), async () => {
       const r = await saveModeClasses({ mode: m.id, ...d }, reset);
       if (r.error) return toast(serverText(r), true);
-      toast(r.message ? serverText(r, "message") : tx("saved"));
+      // (a mode made in Game Mode Studio: its graph has the list too)
+      const kept = await keepInGraph(m.id, { classes: reset || !d.classes.length ? null : d });
+      if (kept) toast(kept, true);
+      else toast(r.message ? serverText(r, "message") : tx("saved"));
       if (r.status) qc.setQueryData(["tools", "classes", "modes"], r.status);
       else void qc.invalidateQueries({ queryKey: ["tools", "classes", "modes"] });
     });
+  // what would be saved, said in one line
+  const offered = data.classes.filter((c) => lineOf(c.name)).map((c) => c.display || c.name);
   const teamWord = d.pick === "team" || d.pick === "forced" ? "modes.whoGets" : "modes.whoMay";
 
   return (
@@ -64,36 +70,7 @@ export function ModesTab() {
       </aside>
       <section className="panel ws-modes-main" aria-label={modeName({ id: m.id, name: m.name })}>
         <h3>{modeName({ id: m.id, name: m.name })}</h3>
-        <p className="cs-note">{m.own ? tx("modes.ownNote") : tx("modes.optInNote")}</p>
-        <div className="cs-fields">
-          <div className="cs-field">
-            <div className="cs-label">
-              <span className="cs-label-name">{tx("modes.pick")}</span>
-              <span className="cs-label-note">{tx(`modes.pickNote.${d.pick}`)}</span>
-            </div>
-            <div className="cs-ctl">
-              <Segmented label={tx("modes.pick")} values={data.picks.join(" ")} labels={data.picks.map((x) => tx(`modes.pickWord.${x}`)).join("|")} current={d.pick} onPick={(v) => setD({ ...d, pick: v })} />
-            </div>
-          </div>
-          <div className="cs-field">
-            <div className="cs-label">
-              <span className="cs-label-name">{tx("modes.when")}</span>
-              <span className="cs-label-note">{tx(`modes.whenNote.${d.when}`)}</span>
-            </div>
-            <div className="cs-ctl">
-              <Segmented label={tx("modes.when")} values={data.whens.join(" ")} labels={data.whens.map((x) => tx(`modes.whenWord.${x}`)).join("|")} current={d.when} onPick={(v) => setD({ ...d, when: v })} />
-            </div>
-          </div>
-          <div className="cs-field">
-            <div className="cs-label">
-              <span className="cs-label-name">{tx("modes.change")}</span>
-              <span className="cs-label-note">{tx(`modes.changeNote.${d.change}`)}</span>
-            </div>
-            <div className="cs-ctl">
-              <Segmented label={tx("modes.change")} values={data.changes.join(" ")} labels={data.changes.map((x) => tx(`modes.changeWord.${x}`)).join("|")} current={d.change} onPick={(v) => setD({ ...d, change: v })} />
-            </div>
-          </div>
-        </div>
+        <p className="cs-note">{tx("modes.intro")}</p>
         {data.classes.length === 0 ? (
           <p className="muted">{tx("modes.noClasses")}</p>
         ) : (
@@ -132,6 +109,37 @@ export function ModesTab() {
               </tbody>
             </table>
           </div>
+        )}
+        {offered.length > 0 && (
+        <div className="cs-fields">
+          <div className="cs-field">
+            <div className="cs-label">
+              <span className="cs-label-name">{tx("modes.pick")}</span>
+              <span className="cs-label-note">{tx(`modes.pickNote.${d.pick}`)}</span>
+            </div>
+            <div className="cs-ctl">
+              <Segmented label={tx("modes.pick")} values={data.picks.join(" ")} labels={data.picks.map((x) => tx(`modes.pickWord.${x}`)).join("|")} current={d.pick} onPick={(v) => setD({ ...d, pick: v })} />
+            </div>
+          </div>
+          <div className="cs-field">
+            <div className="cs-label">
+              <span className="cs-label-name">{tx("modes.when")}</span>
+              <span className="cs-label-note">{tx(`modes.whenNote.${d.when}`)}</span>
+            </div>
+            <div className="cs-ctl">
+              <Segmented label={tx("modes.when")} values={data.whens.join(" ")} labels={data.whens.map((x) => tx(`modes.whenWord.${x}`)).join("|")} current={d.when} onPick={(v) => setD({ ...d, when: v })} />
+            </div>
+          </div>
+          <div className="cs-field">
+            <div className="cs-label">
+              <span className="cs-label-name">{tx("modes.change")}</span>
+              <span className="cs-label-note">{tx(`modes.changeNote.${d.change}`)}</span>
+            </div>
+            <div className="cs-ctl">
+              <Segmented label={tx("modes.change")} values={data.changes.join(" ")} labels={data.changes.map((x) => tx(`modes.changeWord.${x}`)).join("|")} current={d.change} onPick={(v) => setD({ ...d, change: v })} />
+            </div>
+          </div>
+        </div>
         )}
         <div className="row">
           <BusyButton className="btn primary" busy={working === tx("busy.saving")} disabled={!!working || !dirty} label={tx("save")} busyLabel={tx("busy.saving")} onClick={() => void save()} />

@@ -68,7 +68,7 @@ export async function fakeStudios(page: Page, o: { weapons?: unknown; classes?: 
   const sent: Record<string, Record<string, unknown>[]> = { weapons: [], classes: [], weaponModes: [], classModes: [] };
   const W = (o.weapons ?? weaponStatus()) as ReturnType<typeof weaponStatus>, C = (o.classes ?? classStatus()) as ReturnType<typeof classStatus>;
   const ids = [["classic", "Classic"], ["deathmatch", "Deathmatch"], ["mymode", "My mode"]];
-  let wm = ids.map(([id, name]) => ({ id, name, own: id === "deathmatch", noDefault: false, offers: id === "deathmatch" ? [{ weapon: "rifle", cost: 900, team: "any" }] : [] }));
+  let wm = ids.map(([id, name]) => ({ id, name, own: id === "deathmatch", noDefault: false, offers: id === "deathmatch" ? [{ weapon: "rifle", price: 900, team: null, give: "buy" }] : [] }));
   let cm = ids.map(([id, name]) => ({ id, name, own: id === "deathmatch", pick: "menu", when: "spawn", change: "next", classes: id === "deathmatch" ? [{ class: "tank", team: "ct" }] : [] }));
   await page.route("**/api/**", (r) => json(r, {}));
   await page.route("**/api/tools/assets/**", (r) => r.fulfill({ status: 404, body: "" }));

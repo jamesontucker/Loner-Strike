@@ -168,3 +168,6 @@
 .ws ::placeholder { color: var(--bone-faint); opacity: 1; }
 /* switched off, and a community one's read-only form: dimmer, still readable */
 .ws :is(.btn, input, textarea, select):disabled, .ws .seg button:disabled { opacity: 0.8; }
+.ws-more { padding: 8px 2px; border-top: 1px solid color-mix(in srgb, var(--bevel-lo) 50%, transparent); }
+.ws .cs-section-hint { color: var(--bone-faint); margin-inline-start: auto; }
+.ws .cs-new { width: 100%; }

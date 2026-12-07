@@ -6,10 +6,15 @@ import { useState } from "react";
 import { Segmented } from "../../../ui";
 import { hasText, tr, type Vars } from "../../../i18n";
 import { ModelPicker } from "../creatures/Pickers";
+import { behaviorDefault } from "../range/rules";
 import { FxPreview } from "./FxPreview";
 import { Field, Num, Section, SoundField, useOpen } from "./WeaponForm";
 import { entries, getKv, joinEntries, more, setKv, type Entry, type LayerKey, type LayerSchema, type Problem, type Weapon } from "./weaponsApi";
 const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
+
+/** what a behavior's number is in (bh.unit.*) */
+const UNITS: Record<string, string> = { time: "secs", arm: "secs", force: "speed", up: "speed", speed: "speed", radius: "units", dps: "hps", hps: "hps", max: "hp", amount: "none", damage: "hp", factor: "times", mult: "times", spread: "deg", cone: "deg" };
+const unitOf = (k: string) => UNITS[k] ?? "none";
 
 /** "r,g,b" or "#rrggbb" as the color input's "#rrggbb". */
 const hexOf = (v: string) => {
@@ -140,7 +145,14 @@ function BehaviorRow({ e, schema, weapons, onChange, onRemove }: { e: Entry; sch
       );
     if (k === "color") return <input type="color" value={hexOf(v)} onChange={(x) => set(rgbOfHex(x.target.value))} />;
     if (k === "type") return <input className="search mono ws-mid" value={v} placeholder={tx("bh.creaturePh")} onChange={(x) => set(x.target.value.trim().toLowerCase())} />;
-    return <input className="search ws-small" type="number" step="any" value={v} placeholder={tx("default")} onChange={(x) => set(x.target.value)} />;
+    const unit = tx(`bh.unit.${e.word === "gravity" && k === "value" ? "times" : unitOf(k)}`);
+    const d = behaviorDefault(e.word, k);
+    return (
+      <>
+        <input className="search ws-small" type="number" step="any" value={v} placeholder={d == null ? tx("default") : String(d)} onChange={(x) => set(x.target.value)} />
+        {unit && <span className="cs-unit">{unit}</span>}
+      </>
+    );
   };
   return (
     <div className="ws-entry ws-entry-bh">
@@ -242,6 +254,11 @@ export function LayerForm({ w, schema, weapons, problems, onChange, readOnly }: 
   const group = (g: string) => schema.keys.filter((k) => k.group === g);
   const count = (keys: string[]) => problems.filter((x) => keys.includes(x.field)).length;
   const item = more(w, "kind") === "item";
+  /** a folding section: open once it has something in it, and while something needs fixing */
+  const fold = (id: string, keys: string[], first?: boolean) => {
+    const n = count(keys), set = keys.filter((k) => more(w, k) !== "").length;
+    return { id, problems: n, hint: set ? tx("setCount", { count: set }) : tx(`section.hint.${id}`), open: isOpen(id, first ?? (set > 0 || n > 0)), onToggle: (o: boolean) => toggle(id, o) };
+  };
   const proj = w.projectile !== "none" || more(w, "part") === "1";
   const field = (k: LayerKey) => <KeyField key={k.key} k={k} w={w} weapons={weapons} problems={problems} onSet={(v) => setMore(k.key, v)} />;
   const fxKeys = schema.fxEvents.map((e) => `fx_${e}`);
@@ -252,18 +269,18 @@ export function LayerForm({ w, schema, weapons, problems, onChange, readOnly }: 
   const shownTrigger = triggers.includes(trigger) ? trigger : triggers[0];
   return (
     <fieldset className="ws-form" disabled={readOnly}>
-      <Section id="kind" title={tx("section.kind")} open={isOpen("kind")} onToggle={(o) => toggle("kind", o)} problems={count(group("other").map((k) => k.key))}>
+      <Section {...fold("kind", group("other").map((k) => k.key))} title={tx("section.kind")}>
         {group("other").filter((k) => !item || k.key === "kind").map(field)}
       </Section>
 
       {item && (
-        <Section id="item" title={tx("section.item")} open={isOpen("item")} onToggle={(o) => toggle("item", o)} problems={count(group("item").map((k) => k.key))}>
+        <Section {...fold("item", group("item").map((k) => k.key), true)} title={tx("section.item")}>
           {group("item").map(field)}
           <p className="cs-note">{tx("itemNote")}</p>
         </Section>
       )}
 
-      <Section id="effects" title={tx("section.effects")} open={isOpen("effects")} onToggle={(o) => toggle("effects", o)} problems={count(fxKeys)}>
+      <Section {...fold("effects", fxKeys)} title={tx("section.effects")}>
         {schema.fxEvents.filter((ev) => !item || ev === "fire").map((ev) => (
           <Field key={ev} wide name={item ? tx("fx.event.use") : tx(`fx.event.${ev}`)} note={item ? tx("fx.eventNote.use") : tx(`fx.eventNote.${ev}`)} problems={problems.filter((x) => x.field === `fx_${ev}`)}>
             <ListField value={more(w, `fx_${ev}`)} kind="effects" schema={schema} weapons={weapons} onChange={(v) => setMore(`fx_${ev}`, v)} />
@@ -273,7 +290,7 @@ export function LayerForm({ w, schema, weapons, problems, onChange, readOnly }: 
       </Section>
 
       {!item && proj && (
-        <Section id="physics" title={tx("section.physics")} open={isOpen("physics")} onToggle={(o) => toggle("physics", o)} problems={count(group("projectile").map((k) => k.key))}>
+        <Section {...fold("physics", group("projectile").map((k) => k.key))} title={tx("section.physics")}>
           {group("projectile")
             .filter((k) => !k.key.startsWith("proj_split_") || more(w, "proj_split") !== "")
             .filter((k) => k.key !== "proj_orbit_speed" || more(w, "proj_orbit") !== "")
@@ -284,12 +301,12 @@ export function LayerForm({ w, schema, weapons, problems, onChange, readOnly }: 
       )}
 
       {!item && !proj && (
-        <Section id="hitscan" title={tx("section.hitscan")} open={isOpen("hitscan")} onToggle={(o) => toggle("hitscan", o)} problems={count(group("hitscan").map((k) => k.key))}>
+        <Section {...fold("hitscan", group("hitscan").map((k) => k.key))} title={tx("section.hitscan")}>
           {group("hitscan").map(field)}
         </Section>
       )}
 
-      <Section id="behaviors" title={tx("section.behaviors")} open={isOpen("behaviors")} onToggle={(o) => toggle("behaviors", o)} problems={count(bhKeys)}>
+      <Section {...fold("behaviors", bhKeys, item || undefined)} title={tx("section.behaviors")}>
         <div className="ws-triggers" role="tablist" aria-label={tx("bh.triggers")}>
           {triggers.map((t) => (
             <button key={t} type="button" role="tab" aria-selected={t === shownTrigger} className={t === shownTrigger ? "ws-trg on" : "ws-trg"} onClick={() => setTrigger(t)}>
