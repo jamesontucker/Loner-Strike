@@ -40,3 +40,22 @@ changed; what's left is at the end.
 | 15 | S3 | Placeholders, switched-off buttons and quiet chart marks under AA contrast. | yes |
 | 16 | S3 | Chart letters under 12 px on screen. | yes |
 | 17 | S2 | Chain lightning hurts everyone but draws one link (game and range): hit effects used up the shot's effect room. | yes |
+
+## Left
+
+- Creature Studio keeps its own "New from a template…" list and "Try it" block: its specs need the
+  app's server, which can't be built on this Mac, so a change there couldn't be checked. It does get
+  the 3D fixes (the same view).
+- Rust still deletes a mode's class and weapon lists when a graph without them is built
+  (studio/mod.rs): the tabs now write the graph too, but a list typed into the file by hand goes.
+- The Modes tabs save on their own, beside the studios' save bar.
+- The other languages' texts for these two studios aren't written yet (English only until 1.2.0).
+
+## Check in the game (studio-ux)
+
+1. Chain lightning at four bots standing near each other: a beam from each to the next, with hit
+   effects on; nothing about skipped beams in the log at a normal rate of fire.
+2. A shotgun and a ricochet weapon with a trail effect; a cluster grenade with impact effects; a
+   flame cone: each draws its trails and the server log stays quiet.
+3. A mode made in Game Mode Studio: turn a class on from Class Studio, build the mode again, the
+   class is still offered.

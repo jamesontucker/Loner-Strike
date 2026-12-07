@@ -229,7 +229,7 @@ test("the Modes tab saves a mode's classes", async ({ page }, info) => {
   const seen = await fake(page);
   await page.goto("/tools-dev.html?open=classes");
   await page.getByRole("radio", { name: "Modes" }).or(page.getByRole("button", { name: "Modes", exact: true })).first().click();
-  await expect(page.getByText(/Tick the classes players can have/)).toBeVisible();
+  await expect(page.getByText(/Check the classes players can have/)).toBeVisible();
   await page.getByRole("checkbox", { name: "Offer Scout" }).check();
   await page.getByRole("combobox", { name: "Team for Scout" }).selectOption("t");
   await page.getByRole("radio", { name: "By team" }).or(page.getByRole("button", { name: "By team" })).first().click();

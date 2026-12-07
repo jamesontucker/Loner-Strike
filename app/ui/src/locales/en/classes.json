@@ -387,7 +387,7 @@
     "teamFor": "Team for {{name}}",
     "reset": "Back to no classes",
     "resetting": "Resetting…",
-    "intro": "Tick the classes players can have in this mode, then save. Nothing ticked: the mode plays as usual."
+    "intro": "Check the classes players can have in this mode, then save. None checked: the mode plays as usual."
   },
   "send": {
     "title": "Send my classes to…",
