@@ -287,8 +287,32 @@ pub fn with_intent(heard: &str, answer: Option<&str>, name_parts: &[String], lan
     }
     let a = Regex::new(r"\brelease\b").unwrap().replace_all(&a, "nvm").into_owned();
     // ("gil, go mid": the bot's name as the server has it)
-    let fixed = fix_names(&a, name_parts);
+    let fixed = said_to(heard, &fix_names(&a, name_parts), name_parts);
     fixed.replace('"', "'").replace(';', ",")
+}
+
+/// The model's command with who it was said to, when the model left that out: "Reaper, you go
+/// B." answered "go b" is Reaper's order, not the whole team's ("reaper, go b"); "You guys,
+/// follow me" answered "follow me" is everyone's, not the nearest one's. A question or a command
+/// that already names someone stays as it is.
+fn said_to(heard: &str, a: &str, name_parts: &[String]) -> String {
+    let words = |s: &str| -> Vec<String> { s.split(|c: char| !c.is_alphanumeric() && c != '\'').filter(|w| !w.is_empty()).map(str::to_lowercase).collect() };
+    let name = |w: &String| name_parts.iter().find(|p| p.eq_ignore_ascii_case(w));
+    let said = words(heard);
+    if a.contains('?') || words(a).iter().any(|w| name(w).is_some()) {
+        return a.to_string();
+    }
+    // (called by name: first, after a "hey" or "can" at most, or last)
+    const LEAD: &[&str] = &["hey", "yo", "ok", "okay", "and", "so", "no", "now", "can", "could", "please"];
+    let first = said.iter().find(|w| !LEAD.contains(&w.as_str()));
+    if let Some(n) = first.and_then(name).or_else(|| said.last().and_then(name)) {
+        return format!("{n}, {a}");
+    }
+    const ALL: &[&str] = &["guys", "everyone", "everybody", "y'all", "yall", "team", "boys"];
+    if said.iter().any(|w| ALL.contains(&w.as_str())) && Regex::new(r"^(follow me|come here|wait here)$").unwrap().is_match(a) {
+        return format!("everyone, {a}");
+    }
+    a.to_string()
 }
 
 /// Whether every part of the model's command `a` is backed by a word in what was `heard`.
@@ -413,6 +437,10 @@ mod tests {
         assert_eq!(with_intent("Can somebody get over to B real quick", Some("go b"), &n, "en"), "go b");
         assert_eq!(with_intent("Yo Gil hold mid for me", Some("gil, go mid"), &n, "en"), "Gill, go mid");
         assert_eq!(with_intent("Never mind", Some("release"), &n, "en"), "nvm");
+        // who it was said to isn't lost (a playtest: "Reaper, you go B." sent the whole team)
+        assert_eq!(with_intent("Gill, you go B.", Some("go b"), &n, "en"), "Gill, go b");
+        assert_eq!(with_intent("Go B, Gill.", Some("go b"), &n, "en"), "Gill, go b");
+        assert_eq!(with_intent("You guys, follow me, let's go long A.", Some("follow me"), &n, "en"), "everyone, follow me");
         assert_eq!(with_intent("You're trash", Some("nothing"), &n, "en"), "You're trash");
         assert_eq!(with_intent("Anyone play Warcraft 3", Some("fake warcraft"), &n, "en"), "Anyone play Warcraft 3");
         assert_eq!(with_intent("Money and HP?", Some("money? and hp?"), &n, "en"), "money? and hp?");

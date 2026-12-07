@@ -153,7 +153,7 @@
     "addon-hook": "Kuka za penjanje - veži tipku na +hook i ljuljaj se po mapi",
     "addon-parachute": "Padobran - drži skok dok padaš (ili tipku vezanu na +parachute) da lebdiš dolje; botovi otvaraju svoj pri dugim padovima",
     "addon-roundmusic": "Klasična glazba u stilu javnih servera za pobjednički tim na kraju runde (ubaci svoje mp3-ove u sound/roundsound)",
-    "mode-basebuilder": "Ljudi grade bazu od blokova, zatim se puštaju zombiji (izbornici su na poljskom)",
+    "mode-basebuilder": "Ljudi grade bazu od blokova, zatim se puštaju zombiji",
     "mode-deathrun": "Jedan igrač okida zamke, svi ostali trče stazom (botovi isto pritišću zamke)",
     "mode-gungame": "Gun Game - prođi kroz svako oružje killovima; prvi do razine noža pobjeđuje (svi protiv svih, timovi koji dijele razinu ili dva tima u kojima svatko napreduje sam)",
     "mode-hns": "Skrivača: teroristi se skrivaju s granatama, CT-ovi ih love noževima; timovi se mijenjaju kad tragači pobijede",

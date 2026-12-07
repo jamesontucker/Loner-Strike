@@ -1,0 +1,4 @@
+<html><head><style>body{background:#111;color:#ddd;font:14px Verdana,sans-serif;margin:14px}h3{color:#ff003c}b{color:#fff}</style></head><body>
+<h3>General rules</h3>
+Be decent to other players.<br>No cheats, scripts or map bugs.<br>No spam in chat or on the microphone.<br>Do what the admins ask.
+</body></html>

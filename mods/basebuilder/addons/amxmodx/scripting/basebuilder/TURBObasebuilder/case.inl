@@ -10,8 +10,8 @@ new activeMultiply;
 
 new freeChest; 
 new const createInfoMenu[][] = {
-	"Kursor",
-	"Gracz"
+	"Crosshair",
+	"Player"
 };
 
 public Float:dropChest(id){
@@ -29,17 +29,17 @@ public menuCreateCase(id){
 
 	if(!is_user_connected(id)) return;
 
-	new menu = menu_create("\r[BaseBuilder]\y Menu tworzenia skrzynek", "menuCreateCase_2");
+	new menu = menu_create("\r[BaseBuilder]\y Make a crate", "menuCreateCase_2");
 	
 	if(caseCreate[id][CREATE_CASE_PLAYER] == 0)
-		menu_additem(menu,"Wlasnosc:\y Serwera");
-	else menu_additem(menu, formatm("Wlasnosc:\r %s", userName[caseCreate[id][CREATE_CASE_PLAYER]]));
+		menu_additem(menu,"Owner:\y the server");
+	else menu_additem(menu, formatm("Owner:\r %s", userName[caseCreate[id][CREATE_CASE_PLAYER]]));
 	
-	menu_additem(menu,formatm("Pozycja:\y %s", createInfoMenu[caseCreate[id][CREATE_CASE_TYPE]]));
-	menu_additem(menu,formatm("Czas: %s", caseCreate[id][CREATE_CASE_TIME] ? "\rTAK" : "\dNIE"));
-	menu_additem(menu,"Stworz^n");
+	menu_additem(menu,formatm("Position:\y %s", createInfoMenu[caseCreate[id][CREATE_CASE_TYPE]]));
+	menu_additem(menu,formatm("Time: %s", caseCreate[id][CREATE_CASE_TIME] ? "\rYES" : "\dNO"));
+	menu_additem(menu,"Make it^n");
 	
-	menu_additem(menu, "Anuluj");
+	menu_additem(menu, "Cancel");
 	
 	menu_display(id, menu, 0);
 	
@@ -65,7 +65,7 @@ public menuCreateCase_2(id, menu, item){
 		}
 		case 3:{
 			if(caseCreate[id][CREATE_CASE_TYPE] && !caseCreate[id][CREATE_CASE_PLAYER]){
-				chatPrint(id, PREFIX_LINE, "Nie mozliwe");
+				chatPrint(id, PREFIX_LINE, "Not possible");
 				menuCreateCase(id);
 				return;
 			}
@@ -207,13 +207,13 @@ public caseInfo(id, ent, Float:cordx, Float:cordy){
 	
 	if( entClose > 0 && !userWarningHudStart[id]){
 		if( get_gametime()-userAimingHud[id] >= 0.2){
-			iLen += format(gText[iLen], sizeof(gText)-1-iLen, "Skrzynia | Kliknij 'E' aby otworzyc^n");
+			iLen += format(gText[iLen], sizeof(gText)-1-iLen, "Crate | press 'E' to open it^n");
 			if(pev(entClose, pev_iuser2) == 1)
-				iLen += format(gText[iLen], sizeof(gText)-1-iLen, "Za %d sek skrzynia zniknie!^n", floatround((pev(entClose, pev_fuser4)+1.0) - (get_gametime() - pev(entClose, pev_fuser3))));
+				iLen += format(gText[iLen], sizeof(gText)-1-iLen, "It goes in %d s!^n", floatround((pev(entClose, pev_fuser4)+1.0) - (get_gametime() - pev(entClose, pev_fuser3))));
 			
 			if( get_gametime() - pev(entClose, pev_fuser1) < pev(entClose, pev_fuser2)+1.0 && pev(entClose, pev_owner) != 0){
-				iLen += format(gText[iLen], sizeof(gText)-1-iLen, "Przez %d sek moze otworzyc ja tylko: %s^n", floatround(pev(entClose, pev_fuser2)+1.0 - (get_gametime() - pev(entClose, pev_fuser3))),  userName[pev(entClose, pev_owner)]);
-				iLen += format(gText[iLen], sizeof(gText)-1-iLen, "Po tym czasie moze ja otworzyc kazdy!^n");
+				iLen += format(gText[iLen], sizeof(gText)-1-iLen, "For %d s only this player can open it: %s^n", floatround(pev(entClose, pev_fuser2)+1.0 - (get_gametime() - pev(entClose, pev_fuser3))),  userName[pev(entClose, pev_owner)]);
+				iLen += format(gText[iLen], sizeof(gText)-1-iLen, "After that anyone can!^n");
 			}
 			set_hudmessage(userHud[id][PLAYER_HUD_RED], userHud[id][PLAYER_HUD_GREEN], userHud[id][PLAYER_HUD_BLUE], cordx, cordy, 0, 0.1, 0.1, 0.1, 0.1);
 			show_hudmessage(id, "%s", gText);
@@ -227,7 +227,7 @@ public caseInfo(id, ent, Float:cordx, Float:cordy){
 					if(pev(entClose, pev_owner) == id || pev(entClose, pev_owner) == 0 ||  get_gametime() - pev(entClose, pev_fuser1) > pev(entClose, pev_fuser2)){
 						openChest(id, entClose);
 					}
-				} else chatPrint(id, PREFIX_LINE, "Podejdz blizej zeby otworzyc");
+				} else chatPrint(id, PREFIX_LINE, "Come closer to open it");
 			}
 			userPressOpen[id] = true;
 		}else userPressOpen[id] = false;
@@ -242,8 +242,8 @@ public openChest(id,ent){
 	pev(ent, pev_origin, fOrigin);
 	
 	if(pev(ent, pev_owner) == 0)
-		chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 otworzyl^4 skrzynie", userName[id]);
-	else chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 otworzyl^4 skrzynie^3 |^1 Wlasnosc:^4 %s", userName[id], userName[pev(ent, pev_owner)]);
+		chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 opened a^4 crate", userName[id]);
+	else chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 opened a^4 crate^3 |^1 Owner:^4 %s", userName[id], userName[pev(ent, pev_owner)]);
 	
 	if(userClassHuman[id] == human_SEARCH) addPro(id, pro_CASE, 1);
 	
@@ -265,32 +265,32 @@ public openChest(id,ent){
 			case 0:{
 				RandomValue = random_num(0,1);
 				createNuggetOrigin(fOrigin, 1,RandomValue, BLACK_NUGGET, .owner=id);
-				if(RandomValue) iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "Czarna: %dx^n", RandomValue);
+				if(RandomValue) iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "Black: %dx^n", RandomValue);
 			}
 			case 1:{
 				RandomValue = random_num(1,2);
 				createNuggetOrigin(fOrigin, 1,RandomValue, PINK_NUGGET, .owner=id);
-				if(RandomValue) iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "Rozowa: %dx^n", RandomValue);
+				if(RandomValue) iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "Pink: %dx^n", RandomValue);
 			}
 			case 2:{
 				RandomValue = random_num(2,3);
 				createNuggetOrigin(fOrigin, 1,RandomValue, RED_NUGGET, .owner=id);
-				if(RandomValue) iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "Czerwona: %dx^n", RandomValue);
+				if(RandomValue) iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "Red: %dx^n", RandomValue);
 			}
 			case 3:{
 				RandomValue = random_num(3,4);
 				createNuggetOrigin(fOrigin, 1,RandomValue, YELLOW_NUGGET, .owner=id);
-				if(RandomValue) iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "Zolta: %dx^n", RandomValue);
+				if(RandomValue) iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "Yellow: %dx^n", RandomValue);
 			}
 			case 4:{
 				RandomValue = random_num(4,5);
 				createNuggetOrigin(fOrigin, 1,RandomValue, GREEN_NUGGET, .owner=id);
-				if(RandomValue) iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "Zielona: %dx^n", RandomValue);
+				if(RandomValue) iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "Green: %dx^n", RandomValue);
 			}
 			case 5:{
 				RandomValue = random_num(6,7);
 				createNuggetOrigin(fOrigin, 1,RandomValue, BLUE_NUGGET, .owner=id);
-				if(RandomValue) iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "Niebieska: %dx^n", RandomValue);
+				if(RandomValue) iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "Blue: %dx^n", RandomValue);
 			}
 				
 		}
@@ -305,11 +305,11 @@ public openChest(id,ent){
 	
 	addNuggetToFinal(id,  randomType[3] );
 	
-	iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "Calosc: %d", randomType[3]);
+	iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "In all: %d", randomType[3]);
 	iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "^n------------");
 	tutorMake(id, TUTOR_YELLOW, 2.0, "%s", gText);
 	
-	chatPrint(id, PREFIX_NORMAL, "Ekstra nagroda:^3 %d Brylek", randomType[3] );
+	chatPrint(id, PREFIX_NORMAL, "Extra reward:^3 %d nuggets", randomType[3] );
 	
 	removeChestEnt(ent);
 	

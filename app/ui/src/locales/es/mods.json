@@ -153,7 +153,7 @@
     "addon-hook": "Gancho: asigna una tecla a +hook y balancéate por el mapa",
     "addon-parachute": "Paracaídas: mantén saltar mientras caes (o una tecla asignada a +parachute) para bajar flotando; los bots abren el suyo en caídas largas",
     "addon-roundmusic": "Música clásica de servidor público para el equipo ganador al final de la ronda (pon tus propios mp3 en sound/roundsound)",
-    "mode-basebuilder": "Los humanos construyen una base con bloques y luego se liberan los zombies (los menús están en polaco)",
+    "mode-basebuilder": "Los humanos construyen una base con bloques y luego se liberan los zombies",
     "mode-deathrun": "Un jugador activa las trampas y el resto corre el recorrido (los bots también activan trampas)",
     "mode-gungame": "Gun Game: sube por todas las armas consiguiendo kills; gana el primero que llega al nivel del cuchillo (todos contra todos, equipos que comparten nivel o dos equipos donde cada uno sube solo)",
     "mode-hns": "Escondidas: los terroristas se esconden con granadas y los CT los cazan a cuchillo; los equipos cambian cuando ganan los buscadores",

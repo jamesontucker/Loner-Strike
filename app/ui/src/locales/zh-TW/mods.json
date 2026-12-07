@@ -153,7 +153,7 @@
     "addon-hook": "鉤索：把按鍵綁定到 +hook，在地圖上盪來盪去",
     "addon-parachute": "降落傘：下墜時按住跳躍（或綁定到 +parachute 的按鍵）慢慢飄下；機器人在長距離下墜時也會開傘",
     "addon-roundmusic": "回合結束時為獲勝隊伍播放經典路人伺服器風格的音樂（把你自己的 mp3 放進 sound/roundsound）",
-    "mode-basebuilder": "人類用方塊蓋基地，然後放出殭屍（選單是波蘭文）",
+    "mode-basebuilder": "人類用方塊蓋基地，然後放出殭屍",
     "mode-deathrun": "一個玩家觸發陷阱，其他人闖關（機器人也會按陷阱）",
     "mode-gungame": "Gun Game：靠擊殺把每把武器都升級過一遍，第一個到刀等級的贏（個人混戰、隊伍共享等級，或兩隊各自升級）",
     "mode-hns": "躲貓貓：恐怖分子拿著手榴彈躲，CT 拿刀找人；找的一方贏了就換邊",

@@ -1,0 +1,4 @@
+<html><head><style>body{background:#111;color:#ddd;font:14px Verdana,sans-serif;margin:14px}h3{color:#ff003c}b{color:#fff}</style></head><body>
+<h3>Base Builder commands</h3>
+<b>/guns</b> guns<br><b>/shop</b> shop<br><b>/bbclass</b> your class<br><b>/builder</b> builder classes<br><b>/zombi</b> zombie classes<br><b>/team</b> team up<br><b>/missions</b> missions<br><b>/reward</b> reward<br><b>/monthly</b> monthly nuggets<br><b>/mine</b> mine<br><b>/clan</b> clans<br><b>/costumes</b> costumes<br><b>/colors</b> color your blocks<br><b>/send name amount</b> give nuggets<br><b>/bounty</b> a price on your life<br><b>/silence</b> mute a player for yourself<br><b>/respawn</b> respawn<br><b>/stuck</b> get unstuck<br><b>/help</b> ask an admin for help<br><b>/time</b> play time<br><b>/top, /rank</b> top lists<br><b>/leavers</b> who left<br><b>/account, /register, /password</b> account<br><b>/bind</b> keys<br><b>/bbrules</b> rules<br><b>/commands</b> this page
+</body></html>

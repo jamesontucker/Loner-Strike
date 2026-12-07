@@ -15,10 +15,10 @@ public clearDataMenu(id){
 	
 	if(!isSuperAdmin(id)) return PLUGIN_CONTINUE;	
 	
-	new menu = menu_create("Restart Serwera", "clearDataMenu_2");
+	new menu = menu_create("Reset the server", "clearDataMenu_2");
 	
-	menu_additem(menu, formatm("Typ resetu: %s", userClearData[id] == DATA_CLEAR_TYPE_ALL ? "\rSQL + FVAULT" : userClearData[id] == DATA_CLEAR_TYPE_SQL ? "\ySQL" : "\dFVAULT" ));
-	menu_additem(menu, "Wykonaj reset!");
+	menu_additem(menu, formatm("What to reset: %s", userClearData[id] == DATA_CLEAR_TYPE_ALL ? "\rSQL + FVAULT" : userClearData[id] == DATA_CLEAR_TYPE_SQL ? "\ySQL" : "\dFVAULT" ));
+	menu_additem(menu, "Do the reset!");
 	
 	menu_display(id, menu, 0);
 	
@@ -40,7 +40,7 @@ public clearDataMenu_2(id, menu, item){
 		}
 		case 1:{
 			if(!clearData[DATA_ON]) resetAllDatabase(id);
-			else chatPrint(id, PREFIX_LINE, "Reset zostal juz odpalony! Poczekaj!");
+			else chatPrint(id, PREFIX_LINE, "The reset is already running! Wait!");
 		}
 	}
 }
@@ -70,9 +70,9 @@ public backUP_fVault(){
 		new filename[128];
 		_FormatVaultName(fVAULTFILE, filename, sizeof(filename) - 1);
 		
-		log_amx("=== Wykonano backup fvaulta: o godzinie: ~%s (%d) ===", szCurrentTime, fvault_size(fVAULTFILE));
+		log_amx("=== Backed up the fvault: at: ~%s (%d) ===", szCurrentTime, fvault_size(fVAULTFILE));
 		fcopy(filename, newName, 0);
-	} else log_amx("=== Plik backup'owy juz jest stworzony! ===");
+	} else log_amx("=== The backup file is already there! ===");
 	
 }
 
@@ -112,7 +112,7 @@ public resetAllDatabase(id){
 	clearData[DATA_TIME] = 10;
 	clearData[DATA_TYPE] = userClearData[id];
 	
-	chatPrint(0, PREFIX_LINE, "Zostal przeprowadzony restart^4 %s^1 przez^3 %s!", clearData[DATA_TYPE] == DATA_CLEAR_TYPE_ALL ? "SQL + FVAULT" : clearData[DATA_TYPE] == DATA_CLEAR_TYPE_SQL ? "SQL" : "FVAULT", userName[id]);
+	chatPrint(0, PREFIX_LINE, "A reset of^4 %s^1 was done by^3 %s!", clearData[DATA_TYPE] == DATA_CLEAR_TYPE_ALL ? "SQL + FVAULT" : clearData[DATA_TYPE] == DATA_CLEAR_TYPE_SQL ? "SQL" : "FVAULT", userName[id]);
 	
 	clearDatabaseTimer();
 	
@@ -121,7 +121,7 @@ public resetAllDatabase(id){
 
 public clearDatabaseTimer(){
 	
-	chatPrint(0, PREFIX_LINE, "Zmiana mapy nastapi za^3 %d^1 sekund", clearData[DATA_TIME]);
+	chatPrint(0, PREFIX_LINE, "The map changes in^3 %d^1 seconds", clearData[DATA_TIME]);
 
 	clearData[DATA_TIME] --;
 

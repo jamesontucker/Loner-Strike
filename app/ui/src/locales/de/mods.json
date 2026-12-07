@@ -153,7 +153,7 @@
     "addon-hook": "Enterhaken – binde eine Taste auf +hook und schwing dich über die Map",
     "addon-parachute": "Fallschirm – halte im Fall Sprung gedrückt (oder eine Taste auf +parachute), um runterzuschweben; Bots öffnen ihren bei langen Stürzen",
     "addon-roundmusic": "Klassische Pub-Musik für das Siegerteam am Rundenende (eigene MP3s in sound/roundsound legen)",
-    "mode-basebuilder": "Menschen bauen aus Blöcken eine Basis, dann werden die Zombies losgelassen (Menüs auf Polnisch)",
+    "mode-basebuilder": "Menschen bauen aus Blöcken eine Basis, dann werden die Zombies losgelassen",
     "mode-deathrun": "Ein Spieler löst die Fallen aus, alle anderen rennen den Kurs (auch Bots lösen Fallen aus)",
     "mode-gungame": "Gun Game – steig mit Kills durch alle Waffen auf; wer zuerst das Messer-Level schafft, gewinnt (Jeder gegen jeden, Teams mit gemeinsamem Level oder zwei Teams, in denen jeder allein levelt)",
     "mode-hns": "Hide and Seek: Terroristen verstecken sich mit Granaten, CTs jagen sie mit Messern; gewinnen die Sucher, werden die Teams getauscht",

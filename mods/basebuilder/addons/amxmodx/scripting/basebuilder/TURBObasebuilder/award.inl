@@ -2,16 +2,16 @@
 #include < amxmisc >
 
 new const freeAwards[10][]= {
-	"700 Brylek",
-	"200 Expa",
-	"200 Kosci",
-	"Skrzynka",
-	"Vip 1 godz.",
-	"1000 Brylek",
-	"Zwoj doswiadczenia 30 min",
-	"400 Expa",
-	"Zwoj szczescia 30 min",
-	"300 Kosci",
+	"700 nuggets",
+	"200 XP",
+	"200 bones",
+	"Crate",
+	"VIP, 1 hour",
+	"1000 nuggets",
+	"XP scroll, 30 min",
+	"400 XP",
+	"Luck scroll, 30 min",
+	"300 bones",
 
 };
 public menuFreeAward(id){
@@ -25,21 +25,21 @@ public menuFreeAward(id){
 	new awardWithin = get_systime() - userLastAwardFree[id];
 	new awardPlay = playedTime(id) - userLastAwardGot[id];
 	
-	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "\dOdbieraj codziennie nagrode aby odbierac coraz lepsze!^n");
-	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "\dAby moc odebrac nagrode, przegraj godzine dziennie na serwerze!^n");
+	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "\dTake your reward every day: they get better!^n");
+	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "\dPlay an hour a day on the server to get the reward!^n");
 	
 	
 	if( awardWithin < DAY )
-		iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "\y%s^t^t\dNastepna nagroda za:\r %d Minut", symbolsCustom[SYMBOL_DR_ARROW], (DAY-awardWithin)/MINUTE);
+		iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "\y%s^t^t\dNext reward in:\r %d minutes", symbolsCustom[SYMBOL_DR_ARROW], (DAY-awardWithin)/MINUTE);
 	else if( playedTime(id) - userLastAwardGot[id] < HOUR )
-		iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "\y%s^t^t\dMusisz przegrac:\r %d Min", symbolsCustom[SYMBOL_DR_ARROW], (HOUR-awardPlay)/MINUTE);		
-	else iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "\y%s^t^t\dNagroda:\r Do odebrania!", symbolsCustom[SYMBOL_DR_ARROW]);		
+		iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "\y%s^t^t\dStill to play:\r %d min", symbolsCustom[SYMBOL_DR_ARROW], (HOUR-awardPlay)/MINUTE);		
+	else iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "\y%s^t^t\dReward:\r ready!", symbolsCustom[SYMBOL_DR_ARROW]);		
 	
 	new menu = menu_create(gText, "menuFreeAward_2");
 	
 	for( new i = 0 ; i < min(sizeof(freeAwards), userLastAwardRow[id]+1 ); i++){
-		if((awardWithin < DAY) || (playedTime(id) - userLastAwardGot[id] < HOUR )) format(gText, sizeof(gText),"\dDzien\r %d:\d %s", (i+1), freeAwards[i] );
-		else format(gText, sizeof(gText),"\dDzien\r %d:\w %s", (i+1), freeAwards[i] );
+		if((awardWithin < DAY) || (playedTime(id) - userLastAwardGot[id] < HOUR )) format(gText, sizeof(gText),"\dDay\r %d:\d %s", (i+1), freeAwards[i] );
+		else format(gText, sizeof(gText),"\dDay\r %d:\w %s", (i+1), freeAwards[i] );
 		
 		menu_additem(menu, gText);
 	}
@@ -54,11 +54,11 @@ public menuFreeAward_2(id, menu, item){
 	new awardPlay = playedTime(id) - userLastAwardGot[id];
 	new awardWithin = get_systime() - userLastAwardFree[id];
 	if( awardWithin < DAY ){
-		chatPrint(id, PREFIX_NORMAL, "Nagroda dostepna za^3 %d Minut", (DAY-awardWithin)/MINUTE);
+		chatPrint(id, PREFIX_NORMAL, "The reward is ready in^3 %d minutes", (DAY-awardWithin)/MINUTE);
 		return PLUGIN_CONTINUE;
 	}
 	if( playedTime(id) - userLastAwardGot[id] < HOUR ){
-		chatPrint(id, PREFIX_NORMAL, "Musisz przegrac^3 %d Minut^1 aby moc odebrac^4 nagrode", (HOUR-awardPlay)/MINUTE);
+		chatPrint(id, PREFIX_NORMAL, "Play^3 %d more minutes^1 to get the^4 reward", (HOUR-awardPlay)/MINUTE);
 		return PLUGIN_CONTINUE;
 	}
 	switch(item){
@@ -95,14 +95,14 @@ public menuFreeAward_2(id, menu, item){
 		case 9: addExpToFinal(id, 300.0);
 	}
 
-	logBB(id, LOG_AWARD, "free", "odebral darmowa nagrode: %s | Dzien: %d",  freeAwards[item], userLastAwardRow[id]+1);
+	logBB(id, LOG_AWARD, "free", "took a free reward: %s | Day: %d",  freeAwards[item], userLastAwardRow[id]+1);
 	
 	userLastAwardGot[id]	=	playedTime(id);
 	userLastAwardFree[id]	=	get_systime();
 	userLastAwardRow[id] ++;
 	
-	chatPrint(id, PREFIX_NORMAL, "Nagroda odebrana^4 %d^1 raz z rzedu", userLastAwardRow[id]);
-	chatPrint(id, PREFIX_NORMAL, "Nastepna za:^3 %d Minut", (HOUR-awardPlay)/MINUTE);
+	chatPrint(id, PREFIX_NORMAL, "You've taken the reward^4 %d^1 times in a row", userLastAwardRow[id]);
+	chatPrint(id, PREFIX_NORMAL, "Next one in:^3 %d minutes", (HOUR-awardPlay)/MINUTE);
 	return PLUGIN_CONTINUE;
 }
 
@@ -110,14 +110,14 @@ public menuFreeAward_2(id, menu, item){
 public checkForAward(id){
 	
 	if( !playerLogged(id)){
-		chatPrint(id, PREFIX_NORMAL, "Zaloguj sie aby odebrac nagrode!");
+		chatPrint(id, PREFIX_NORMAL, "Log in to take your reward!");
 		return PLUGIN_CONTINUE;
 	}
 	
 	new newAwardLeft = userLastAwardTime[id] + userAwardTime - playedTime(id);
 	
 	if( userLastAwardTime[id] + userAwardTime > userTime[id] && newAwardLeft > 0){
-		chatPrint(id, PREFIX_NORMAL, "Jeszcze nie mozna odebrac nagrody! Nagroda za^4 %d:%s%d:%s%d", ( newAwardLeft / HOUR ), ( newAwardLeft / MINUTE % MINUTE )<10?"0":"", ( newAwardLeft / MINUTE % MINUTE ), (newAwardLeft%MINUTE)<10?"0":"", ( newAwardLeft %MINUTE ));
+		chatPrint(id, PREFIX_NORMAL, "Not yet! Your reward is ready in^4 %d:%s%d:%s%d", ( newAwardLeft / HOUR ), ( newAwardLeft / MINUTE % MINUTE )<10?"0":"", ( newAwardLeft / MINUTE % MINUTE ), (newAwardLeft%MINUTE)<10?"0":"", ( newAwardLeft %MINUTE ));
 		return PLUGIN_CONTINUE;
 	}
 	
@@ -131,20 +131,20 @@ public checkForAward(id){
 				
 				new vipRandom = random_num(1000,2500);
 				addNuggetToFinal(id, vipRandom);
-				chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 otrzymal^4 %d Brylek^1 z nagrody.", userName[id],vipRandom);
-				iLen += format(gText[iLen], sizeof(gText)-1-iLen,"dostal %d brylek z Nagrody!",vipRandom);
+				chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 got^4 %d nuggets^1 as a reward.", userName[id],vipRandom);
+				iLen += format(gText[iLen], sizeof(gText)-1-iLen,"got %d nuggets as a reward!",vipRandom);
 				empty	=	false;
 			}
 			case 2:{
 				new Float:expVipRandom = random_float(300.0, 700.0);
 				addExpToFinal(id, expVipRandom);
-				chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 otrzymal^4 %0.1f EXP'a^1 z nagrody.", userName[id],expVipRandom);
-				iLen += format(gText[iLen], sizeof(gText)-1-iLen, "dostal %0.1f EXP'a z Nagrody!",expVipRandom);
+				chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 got^4 %0.1f XP^1 as a reward.", userName[id],expVipRandom);
+				iLen += format(gText[iLen], sizeof(gText)-1-iLen, "got %0.1f XP as a reward!",expVipRandom);
 				empty	=	false;
 			}
 			case 3:{
 				new svipRandomVip = random_num(1,3);
-				chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 otrzymal^4 SVIP'a^1 na^4 %d %s^1 z nagrody!", userName[id], svipRandomVip, svipRandomVip == 1 ? "dzien" : "dni" );
+				chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 got^4 SVIP^1 for^4 %d %s^1 as a reward!", userName[id], svipRandomVip, svipRandomVip == 1 ? "day" : "days" );
 				timeSVip[id]	= 	max( timeSVip[id] + (DAY*svipRandomVip), get_systime() + (DAY*svipRandomVip) );
 				empty	=	false;
 			}
@@ -152,7 +152,7 @@ public checkForAward(id){
 				new Float:fOrigin[3];
 				pev(id, pev_origin, fOrigin);
 				
-				chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 otrzymal^4 Skrzynke^1 z nagrody.", userName[id]);
+				chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 got a^4 crate^1 as a reward.", userName[id]);
 				createCases(fOrigin, .disappear = 1, .owner = id);
 				empty	=	false;
 			}
@@ -164,7 +164,7 @@ public checkForAward(id){
 					userScrollExp[id] += svipTimeScrool;
 				} else userScrollExp[id] += svipTimeScrool;	
 				
-				chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 otrzymal^4 Zwoj Doswiadczenia^1 na^4 %d %s^1 z nagrody!", userName[id], (svipTimeScrool/HOUR), (svipTimeScrool/HOUR) == 1  ? "godzine" : (svipTimeScrool/HOUR) ==  5 ? "godzin" : "godziny" );
+				chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 got an^4 XP scroll^1 for^4 %d %s^1 as a reward!", userName[id], (svipTimeScrool/HOUR), (svipTimeScrool/HOUR) == 1  ? "hour" : (svipTimeScrool/HOUR) ==  5 ? "hours" : "hours" );
 				empty	=	false;
 			}
 			case 6:{
@@ -175,7 +175,7 @@ public checkForAward(id){
 					userScrollNugget[id] += svipTimeScrool;	
 				} else userScrollNugget[id] += svipTimeScrool;
 				
-				chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 otrzymal^4 Zwoj Szczescia^1 na^4 %d %s^1 z nagrody!", userName[id], (svipTimeScrool/HOUR), (svipTimeScrool/HOUR) == 1  ? "godzine" : (svipTimeScrool/HOUR) ==  5 ? "godzin" : "godziny" );
+				chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 got a^4 luck scroll^1 for^4 %d %s^1 as a reward!", userName[id], (svipTimeScrool/HOUR), (svipTimeScrool/HOUR) == 1  ? "hour" : (svipTimeScrool/HOUR) ==  5 ? "hours" : "hours" );
 				empty	=	false;
 			}	
 		}
@@ -185,20 +185,20 @@ public checkForAward(id){
 				
 				new vipRandom = random_num(750,2000);
 				addNuggetToFinal(id, vipRandom);
-				chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 otrzymal^4 %d Brylek^1 z nagrody.", userName[id],vipRandom);
-				iLen += format(gText[iLen], sizeof(gText)-1-iLen,"dostal %d brylek z Nagrody!",vipRandom);
+				chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 got^4 %d nuggets^1 as a reward.", userName[id],vipRandom);
+				iLen += format(gText[iLen], sizeof(gText)-1-iLen,"got %d nuggets as a reward!",vipRandom);
 				empty	=	false;
 			}
 			case 2:{
 				new Float:expVipRandom = random_float(200.0, 500.0);
 				addExpToFinal(id, expVipRandom);
-				chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 otrzymal^4 %0.1f EXP'a^1 z nagrody.", userName[id],expVipRandom);
-				iLen += format(gText[iLen], sizeof(gText)-1-iLen, "dostal %0.1f EXP'a z Nagrody!",expVipRandom);
+				chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 got^4 %0.1f XP^1 as a reward.", userName[id],expVipRandom);
+				iLen += format(gText[iLen], sizeof(gText)-1-iLen, "got %0.1f XP as a reward!",expVipRandom);
 				empty	=	false;
 			}
 			case 3:{
 				new vipRandomVip = random_num(1,10);
-				chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 otrzymal^4 VIP'a^1 na^4 %d %s^1 z nagrody!", userName[id], vipRandomVip, vipRandomVip == 1 ? "dzien" : "dni" );
+				chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 got^4 VIP^1 for^4 %d %s^1 as a reward!", userName[id], vipRandomVip, vipRandomVip == 1 ? "day" : "days" );
 				timeVip[id]	= 	max( timeVip[id] + (DAY*vipRandomVip), get_systime() + (DAY*vipRandomVip) );
 				empty	=	false;
 			}
@@ -206,7 +206,7 @@ public checkForAward(id){
 				new Float:fOrigin[3];
 				pev(id, pev_origin, fOrigin);
 				
-				chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 otrzymal^4 Skrzynke^1 z nagrody.", userName[id]);
+				chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 got a^4 crate^1 as a reward.", userName[id]);
 				createCases(fOrigin, .disappear = 1, .owner = id);
 				empty	=	false;
 			}
@@ -218,7 +218,7 @@ public checkForAward(id){
 					userScrollExp[id] += vipTimeScrool;
 				} else userScrollExp[id] += vipTimeScrool;	
 				
-				chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 otrzymal^4 Zwoj Doswiadczenia^1 na^4 %d %s^1 z nagrody!", userName[id], (vipTimeScrool/HOUR), (vipTimeScrool/HOUR) == 1  ? "godzine" : (vipTimeScrool/HOUR) ==  5 ? "godzin" : "godziny" );
+				chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 got an^4 XP scroll^1 for^4 %d %s^1 as a reward!", userName[id], (vipTimeScrool/HOUR), (vipTimeScrool/HOUR) == 1  ? "hour" : (vipTimeScrool/HOUR) ==  5 ? "hours" : "hours" );
 				empty	=	false;
 			}
 			case 6:{
@@ -229,7 +229,7 @@ public checkForAward(id){
 					userScrollNugget[id] += vipTimeScrool;	
 				} else userScrollNugget[id] += vipTimeScrool;
 				
-				chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 otrzymal^4 Zwoj Szczescia^1 na^4 %d %s^1 z nagrody!", userName[id], (vipTimeScrool/HOUR), (vipTimeScrool/HOUR) == 1  ? "godzine" : (vipTimeScrool/HOUR) ==  5 ? "godzin" : "godziny" );
+				chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 got a^4 luck scroll^1 for^4 %d %s^1 as a reward!", userName[id], (vipTimeScrool/HOUR), (vipTimeScrool/HOUR) == 1  ? "hour" : (vipTimeScrool/HOUR) ==  5 ? "hours" : "hours" );
 				empty	=	false;
 			}	
 		}
@@ -238,20 +238,20 @@ public checkForAward(id){
 			case 1:{
 				new userRandom = random_num(500,1000);
 				addNuggetToFinal(id, userRandom);
-				chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 otrzymal^4 %d Brylek^1 z nagrody.", userName[id],userRandom);
-				iLen += format(gText[iLen], sizeof(gText)-1-iLen, "dostal %d brylek z Nagrody!",userRandom);
+				chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 got^4 %d nuggets^1 as a reward.", userName[id],userRandom);
+				iLen += format(gText[iLen], sizeof(gText)-1-iLen, "got %d nuggets as a reward!",userRandom);
 				empty	=	false;
 			}
 			case 2:{
 				new Float:expRandom = random_float(100.0, 300.0);
 				addExpToFinal(id, expRandom);
-				chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 otrzymal^4 %0.1f EXP'a^1 z nagrody.", userName[id],expRandom);
-				iLen += format(gText[iLen], sizeof(gText)-1-iLen, "dostal %0.1f EXP'a z Nagrody!",expRandom);
+				chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 got^4 %0.1f XP^1 as a reward.", userName[id],expRandom);
+				iLen += format(gText[iLen], sizeof(gText)-1-iLen, "got %0.1f XP as a reward!",expRandom);
 				empty	=	false;
 			} 
 			case 3:{
 				new userRandomVip = random_num(1,5);
-				chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 otrzymal^4 VIP'a^1 na^4 %d %s^1 z nagrody!", userName[id], userRandomVip, userRandomVip == 1 ? "dzien" : "dni" );
+				chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 got^4 VIP^1 for^4 %d %s^1 as a reward!", userName[id], userRandomVip, userRandomVip == 1 ? "day" : "days" );
 				timeVip[id]	= 	max( timeVip[id] + (DAY*userRandomVip), get_systime() + (DAY*userRandomVip) );
 				empty	=	false;
 			}
@@ -259,7 +259,7 @@ public checkForAward(id){
 				new Float:fOrigin[3];
 				pev(id, pev_origin, fOrigin);
 				
-				chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 otrzymal^4 Skrzynke^1 z nagrody.", userName[id]);
+				chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 got a^4 crate^1 as a reward.", userName[id]);
 				createCases(fOrigin, .disappear = 1, .owner = id);
 				empty	=	false;
 			}
@@ -271,7 +271,7 @@ public checkForAward(id){
 					userScrollExp[id] += userTimeScrool;	
 				} else userScrollExp[id] += userTimeScrool;
 				
-				chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 otrzymal^4 Zwoj Doswiadczenia^1 na^4 %d %s^1 z nagrody!", userName[id], (userTimeScrool/HOUR), (userTimeScrool/HOUR) == 1  ? "godzine" : "godziny" );
+				chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 got an^4 XP scroll^1 for^4 %d %s^1 as a reward!", userName[id], (userTimeScrool/HOUR), (userTimeScrool/HOUR) == 1  ? "hour" : "hours" );
 				empty	=	false;
 			}
 			case 6:{
@@ -283,14 +283,14 @@ public checkForAward(id){
 					userScrollNugget[id] += userTimeScrool;
 				} else userScrollNugget[id] += userTimeScrool;
 					
-				chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 otrzymal^4 Zwoj Szczescia^1 na^4 %d %s^1 z nagrody!", userName[id], (userTimeScrool/HOUR), (userTimeScrool/HOUR) == 1  ? "godzine" : "godziny" );
+				chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 got a^4 luck scroll^1 for^4 %d %s^1 as a reward!", userName[id], (userTimeScrool/HOUR), (userTimeScrool/HOUR) == 1  ? "hour" : "hours" );
 				empty	=	false;
 			}
 		}
 	}
 	if( empty ){
-		chatPrint(id, PREFIX_NORMAL, "Ojejku :( Nic nie dostales.");
-		iLen += format(gText[iLen], sizeof(gText)-1-iLen, "nic nie dostal z Nagrody!");
+		chatPrint(id, PREFIX_NORMAL, "Oh no :( You got nothing.");
+		iLen += format(gText[iLen], sizeof(gText)-1-iLen, "got nothing as a reward!");
 	}
 	
 	logBB(id, LOG_AWARD, "award", gText);

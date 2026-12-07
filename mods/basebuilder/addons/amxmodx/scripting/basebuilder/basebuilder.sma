@@ -216,6 +216,7 @@ public plugin_init(){
 	gBarrier 	= 	find_ent_by_tname(-1, "barrier" );
 		
 	register_clcmd("Haslo",		             "readPassword");
+	register_clcmd("Your_password",		             "readPassword");
 	register_clcmd("say", 	   		"cmdSay");
 	register_clcmd("say_team",		"cmdSayClan");
 	register_clcmd( "+jetpack", 		"userJetPackOn" );
@@ -224,20 +225,31 @@ public plugin_init(){
 	register_clcmd("jointeam", 		"cmdChangeTeam");
 	register_clcmd("lastinv", 		"rotateBlock");
 	register_clcmd("KodZwrotny", 		"codeCheck");
+	register_clcmd("SMS_code", 		"codeCheck");
 	register_clcmd("Ilosc",		              "addValue");
+	register_clcmd("Amount_to_add",		              "addValue");
 	register_clcmd("Ilosc_Brylek", 		"addValueTransfer");
+	register_clcmd("Nuggets_to_send", 		"addValueTransfer");
 	register_clcmd("WartoscKoloruHud",	"readColor");
+	register_clcmd("Color_value",	"readColor");
 	register_clcmd("chat", 			"ChatOff");
 	register_clcmd("bb_offset", 		"cloneOffset");
 	register_clcmd("moc", 			"bindPower");
 	register_clcmd("moc2", 			"resetTime");
 	register_clcmd("PodajNazweKlanu", 	"createClanHandle");
+	register_clcmd("Clan_name", 	"createClanHandle");
 	register_clcmd("IloscBrylekKlan", 	"depositNuggetHandle");
+	register_clcmd("Nuggets_to_put_in", 	"depositNuggetHandle");
 	register_clcmd("Ogloszenie_Klanu", 	"updateInfo");
+	register_clcmd("Clan_notice", 	"updateInfo");
 	register_clcmd("Potwierdz_Nazwe_Klanu",  "checkNameClan");
+	register_clcmd("Confirm_clan_name",  "checkNameClan");
 	register_clcmd("Kod_Motd_Klanu", 	"checkCodeMotd");
+	register_clcmd("Picture_code", 	"checkCodeMotd");
 	register_clcmd("IlePlaceZaZgona", 	"priceDeath");
+	register_clcmd("Price_in_nuggets", 	"priceDeath");
 	register_clcmd("DoKiedyMozeZabic", 	"timeDeath");
+	register_clcmd("How_long", 	"timeDeath");
 	register_clcmd("warning", 		"writeWarning");
 	register_clcmd("change_desc", 		"updateWarning");
 		
@@ -359,14 +371,14 @@ public plugin_init(){
 	get_mapname(map, sizeof(map) -1);
 	
 	log_amx("+================================+");
-	log_amx("Autor: %s", AUTHOR);
-	log_amx("Nazwa: %s", PLUGIN);
-	log_amx("Werscja: %s", VERSION);
-	log_amx("Godzina: %s", globalTime);
-	log_amx("Mnoznik: %s", activeMultiply ? "TAK" : "NIE");
-	log_amx("HappyTime: %s", hourTime ? "TAK" : "NIE");
+	log_amx("Author: %s", AUTHOR);
+	log_amx("Name: %s", PLUGIN);
+	log_amx("Version: %s", VERSION);
+	log_amx("Time: %s", globalTime);
+	log_amx("Multiplier: %s", activeMultiply ? "YES" : "NO");
+	log_amx("HappyTime: %s", hourTime ? "YES" : "NO");
 	if(hourTime) log_amx("HappyTime Bonus: %s", happyHourDesc[randomHappyHour][0]);
-	log_amx("Mapa: %s", map);
+	log_amx("Map: %s", map);
 	log_amx("Entity: %d",entity_count());
 	log_amx("+================================+");
 		
@@ -558,19 +570,19 @@ public ham_UseButtonEnt(this, id, idactivator, use_type, Float:value){
 		time(hour);
 		if( !has_flag(id, "a") ){
 			if( hour >= bbCvar[cvarSchroomFrom] && hour < bbCvar[cvarSchroomTo] ) {    
-			chatPrint(id, PREFIX_LINE, "Grzybki poszly spac i wstana dopioro o 7");
+			chatPrint(id, PREFIX_LINE, "The mushrooms are asleep till 7");
 			return PLUGIN_CONTINUE;
 			    
 			}
 			if( !( prepTime ||  buildTime ) ){        
-				chatPrint(id, PREFIX_LINE, "Teraz nie wolno strzelac do grzybkow");
+				chatPrint(id, PREFIX_LINE, "No shooting mushrooms right now");
 				return PLUGIN_CONTINUE;
 			}
 			
 			new all  = numPlayers(USER_ALL, false);
 			
 			if( all < bbCvar[cvarSchroomPlayers] ){        
-				chatPrint(id, PREFIX_LINE, "Za malo graczy na grzybki");
+				chatPrint(id, PREFIX_LINE, "Not enough players for the mushrooms");
 				return PLUGIN_CONTINUE;
 			    
 			}
@@ -634,7 +646,7 @@ public teamCampTouching(id){
 			
 				if(!userWarningHudStart[id]){
 					set_dhudmessage(85, 255, 170, -1.0, 0.7, 0, 0.0, 1.0, 0.01, 0.02);
-					show_dhudmessage(id, "To nie twoj Blok!^nWlasciciel bloku: %s", userName[getOwner(ground)]);
+					show_dhudmessage(id, "That's not your block!^nIt belongs to: %s", userName[getOwner(ground)]);
 				}
 				
 				fTime[ id ] = get_gametime() ;
@@ -647,7 +659,7 @@ public teamCampTouching(id){
 			if(userDarkScreen[id] >= 275 ){						
 				ExecuteHamB(Ham_CS_RoundRespawn, id);
 				set_pev(id, pev_groundentity, 0);
-				chatPrint(id, PREFIX_LINE, "To nie twoja kampa");					
+				chatPrint(id, PREFIX_LINE, "That's not your base");					
 				userDarkScreen[id]-=70;
 			}					
 			Display_Fade(id,(1<<12),(1<<12),(1<<12),0, 0, 0, min( 255, userDarkScreen[id]));
@@ -664,7 +676,7 @@ public plugin_cfg(){
 	// CZ panel: hourly vault backups disabled (they pile up files and the copy leaks a file handle)
 	// backUP_fVault();
 	
-	log_amx("=== Zaladowano: %s/basebuilder.cfg ===", configPath);
+	log_amx("=== Loaded: %s/basebuilder.cfg ===", configPath);
 	log_amx("=== BaseBuilder Mod by KoRrNiK (%s) === ", VERSION);
 	
 	cfgClan();
@@ -692,13 +704,13 @@ public menuColor(id, item){
 	if(!is_user_connected(id)) return;
 	
 	if(!isVip(id) || !isSVip(id)){
-		chatPrint(id, PREFIX_NORMAL, "Kolorowanie dostepne tylko dla^3 VIP'a / SVIP'a");
+		chatPrint(id, PREFIX_NORMAL, "Coloring is only for^3 VIP / SVIP");
 		return;
 	}
 	new gText[512], iLen = 0;
 	new size = sizeof(gText) - iLen - 1;
-	iLen = format(gText[iLen], size, "\r[BaseBuilder]\y Kolorowanie Blokow^n");
-	iLen = format(gText[iLen], size, "\dZakaz Kolorowania podstway");
+	iLen = format(gText[iLen], size, "\r[BaseBuilder]\y Color the blocks^n");
+	iLen = format(gText[iLen], size, "\dBases can't be colored");
 	
 	new menu = menu_create(gText, "menuColor_2");
 	
@@ -722,7 +734,7 @@ public menuColor_2(id, menu, item){
 public coloredBlock(id, color){
 	
 	if(!isVip(id) || !isSVip(id)){
-		chatPrint(id, PREFIX_NORMAL, "Kolorowanie dostepne tylko dla^3 VIP'a / SVIP'a");
+		chatPrint(id, PREFIX_NORMAL, "Coloring is only for^3 VIP / SVIP");
 		return;
 	}
 	
@@ -731,15 +743,15 @@ public coloredBlock(id, color){
 	get_user_aiming(id, ent, body);
 	
 	if(get_user_team(id) == USER_ZOMBIE && !isAdmin(id)){
-		chatPrint(id, PREFIX_NORMAL, "Nie mozesz kolorowac bedac Zombi");
+		chatPrint(id, PREFIX_NORMAL, "Zombies can't color blocks");
 		return;
 	}
 	if(buildTime && !isAdmin(id)){
-		chatPrint(id, PREFIX_NORMAL, "Nie mozesz kolorowac podczas Budowania");
+		chatPrint(id, PREFIX_NORMAL, "You can't color blocks during build time");
 		return;
 	}
 	if(getOwner(ent) == 0){
-		chatPrint(id, PREFIX_NORMAL, "Nie mozesz tego pokolorowac!");
+		chatPrint(id, PREFIX_NORMAL, "You can't color that!");
 		return;	
 	}
 	
@@ -747,12 +759,12 @@ public coloredBlock(id, color){
 
 		if (!isAdmin(id)){
 			if (id != getOwner(ent) && (userTeam[id] != getOwner(ent))){
-				chatPrint(id, PREFIX_NORMAL, "Nie mozesz tego pokolorowac!");
+				chatPrint(id, PREFIX_NORMAL, "You can't color that!");
 				return;
 			}
 		}
 		if(!canBeMoved(id, ent)){
-			chatPrint(id, PREFIX_NORMAL, "Nie mozesz tego pokolorowac!");
+			chatPrint(id, PREFIX_NORMAL, "You can't color that!");
 			return;
 		}
 		
@@ -987,7 +999,7 @@ public fw_ClientUserInfoChanged(id) {
 	
 		if( !equal(szOldName, szNewName) ) { 
 			set_user_info(id, name, szOldName) ;
-			client_print(id, print_center, "Zakaz zmiany nicku!!");
+			client_print(id, print_center, "No changing names!!");
 			return FMRES_HANDLED ;
 		} 
 	} 
@@ -1059,6 +1071,7 @@ public client_disconnected(id){
 public client_connect(id){
 	userRoundTeam[id] = 0;
 	get_user_name(id, userName[id], sizeof(userName[]) -1 );
+	replace_all_string("_", userName[id], sizeof(userName[]) - 1);
 		
 	new bool:kick = false;
 	
@@ -1069,25 +1082,22 @@ public client_connect(id){
 		}
 	}
 	if(kick){
-		chatPrint(0, PREFIX_LINE, "Gracz^3 %s^1 zostal wyrzucony za niedozwolone znaki w Nicku!", userName[id]);
-		server_cmd("kick #%d ^"Niedozwolone znaki w nicku!!^"", get_user_userid(id));
+		chatPrint(0, PREFIX_LINE, "Player^3 %s^1 was kicked for characters that aren't allowed in names!", userName[id]);
+		server_cmd("kick #%d ^"Your name has characters that aren't allowed!!^"", get_user_userid(id));
 		return;
 	}
 	
-	replace_all_string("_", userName[id], sizeof(userName[]));
-		
-	new steam[35], ip[32], pw[33];
+	new steam[35], ip[32];
 	
 	get_user_ip(id, ip, sizeof(ip) - 1, 1);
 	get_user_authid(id, steam, sizeof(steam) - 1);
-	get_user_info(id, "_pw", pw, sizeof(pw) - 1);
 	
 	new day;
 	date(_,_, day);
 	
 	addToReconnect(id, 0);
 	
-	copy(userPassword[id], sizeof(userPassword[]), "_");
+	copy(userPassword[id], sizeof(userPassword[]) - 1, "_");
 	
 	userLoadVault[id]		= 	false;
 	userNugget[id] 			= 	0;
@@ -1217,7 +1227,7 @@ public client_connect(id){
 
 	if(is_user_connected(id) || !is_user_hltv(id)){
 			
-		logBB(id, LOG_CONNECT, "connect", "wchodzi [steam: %s][ip: %s][pw: %s]", steam, ip, pw);
+		logBB(id, LOG_CONNECT, "connect", "joins [steam: %s][ip: %s]", steam, ip);
 			
 	}
 	
@@ -1304,11 +1314,11 @@ public globalHud(id){
 	
 	if(sql == Empty_Handle){
 		set_hudmessage(215, 15, 15, -1.0, 0.35, 0, 0.5, 1.0, 0.0, 1.0);
-		show_hudmessage(id, "Wystapil blad przy probie nawiazania polaczenia z baza danych!");
+		show_hudmessage(id, "Couldn't connect to the database!");
 		set_hudmessage(15, 215, 15, -1.0, 0.35, 0, 0.5, 1.0, 0.0, 1.0);
-		show_hudmessage(id, "^nNapisz do %s'a jesli to widzisz!", AUTHOR);
+		show_hudmessage(id, "^n(%s's Base Builder)", AUTHOR);
 		set_hudmessage(215, 215, 15, -1.0, 0.35, 0, 0.5, 1.0, 0.0, 1.0);
-		show_hudmessage(id, "^n^nTeraz nic sie nie zapisuje!");
+		show_hudmessage(id, "^n^nNothing is being saved now!");
 		set_task(1.0, "globalHud" ,id+ TASK_GLOBAL);
 		return PLUGIN_CONTINUE;
 	}
@@ -1327,10 +1337,10 @@ public globalHud(id){
 		if( get_user_team(id) == USER_ZOMBIE) iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n|^t%s Zombie^t|^n", classesZombies[userClass[id]][0]) ;
 		else if(get_user_team(id) == USER_HUMAN && hasClassHuman(id, userClassHuman[id])) iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n|^t%s - Lv: %d - XP: %0.2f%%^t|^n", classesHuman[userClassHuman[id]][0],  userHumanLevel[id][userClassHuman[id]], (userExpClass[id][userClassHuman[id]]*100.0/needXpClass(userHumanLevel[id][userClassHuman[id]])));
 		
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "|^tPostac - Lv: %d - XP: %0.2f%%^t|^n", userLevel[id], (userExp[id]*100.0/needXp(id, userLevel[id])));
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "|^tTwoje Zycie: %s^t|^n", formatNumber(get_user_health(id)));
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "|^tBrylki: %s^t|^tBilans: %s^t|^n",formatNumber(userNugget[id]), formatNumber( userNuggetCollectedRound[id]));
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "|^tKosci: %s^t|^n",formatNumber(userBone[id]));
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "|^tYou - Lv: %d - XP: %0.2f%%^t|^n", userLevel[id], (userExp[id]*100.0/needXp(id, userLevel[id])));
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "|^tHealth: %s^t|^n", formatNumber(get_user_health(id)));
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "|^tNuggets: %s^t|^tThis round: %s^t|^n",formatNumber(userNugget[id]), formatNumber( userNuggetCollectedRound[id]));
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "|^tBones: %s^t|^n",formatNumber(userBone[id]));
 		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n");
 		
 		static symbolLevel, weapon;
@@ -1339,25 +1349,25 @@ public globalHud(id){
 		
 		if(equal(allGuns[userWeaponSelect[id]][0], weapons[get_user_weapon(id)])){
 			
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^t%s^tBron: %s (Lv: %d/%d)^n", symbolsCustom[symbolLevel], allGuns[userWeaponSelect[id]][1], userWeaponLevel[id][weapon], str_to_num(allGuns[userWeaponSelect[id]][4]));
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^t%s^tGun: %s (Lv: %d/%d)^n", symbolsCustom[symbolLevel], allGuns[userWeaponSelect[id]][1], userWeaponLevel[id][weapon], str_to_num(allGuns[userWeaponSelect[id]][4]));
 			
 			if( userWeaponLevel[id][weapon] <  str_to_num(allGuns[userWeaponSelect[id]][4]))
-				iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^t%s^tZabici: %d %s %d^n",symbolsCustom[symbolLevel], userWeaponKill[id][weapon],symbolsCustom[SYMBOL_LINE],  needKills(id , weapon, userWeaponLevel[id][weapon])-userWeaponKill[id][weapon]);
-			 else iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^t%s^tZabici: %d^n",symbolsCustom[symbolLevel], userWeaponKill[id][weapon]);
+				iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^t%s^tKills: %d %s %d^n",symbolsCustom[symbolLevel], userWeaponKill[id][weapon],symbolsCustom[SYMBOL_LINE],  needKills(id , weapon, userWeaponLevel[id][weapon])-userWeaponKill[id][weapon]);
+			 else iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^t%s^tKills: %d^n",symbolsCustom[symbolLevel], userWeaponKill[id][weapon]);
 	
 			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^t%s^tDmg: +%0.2f%%^n^n", symbolsCustom[symbolLevel], userWeaponDamage[id][weapon]);
 		
 		}
-		if( newAwardLeft > 0)	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "-^tNagroda: %d:%s%d:%s%d^n", ( newAwardLeft / HOUR ), ( newAwardLeft / MINUTE % MINUTE )<10?"0":"", ( newAwardLeft / MINUTE % MINUTE ), (newAwardLeft%MINUTE)<10?"0":"", ( newAwardLeft %MINUTE ));
-		else			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "-^tNagroda: Do odebrania^n");
-		if(newLeftExp > 0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,"-^tZwoj Doswiadczenia: %d:%s%d:%s%d^n",  ( newLeftExp / HOUR ),(newLeftExp / MINUTE % MINUTE)<10?"0":"", ( newLeftExp / MINUTE % MINUTE ), (newLeftExp%MINUTE)<10?"0":"", ( newLeftExp %MINUTE ));
-		if(newLeftNugget > 0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,"-^tZwoj Szczescia: %d:%s%d:%s%d^n",  ( newLeftNugget / HOUR ),(newLeftNugget / MINUTE % MINUTE)<10?"0":"", ( newLeftNugget / MINUTE % MINUTE ), (newLeftNugget%MINUTE)<10?"0":"", ( newLeftNugget %MINUTE ));
+		if( newAwardLeft > 0)	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "-^tReward: %d:%s%d:%s%d^n", ( newAwardLeft / HOUR ), ( newAwardLeft / MINUTE % MINUTE )<10?"0":"", ( newAwardLeft / MINUTE % MINUTE ), (newAwardLeft%MINUTE)<10?"0":"", ( newAwardLeft %MINUTE ));
+		else			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "-^tReward: ready^n");
+		if(newLeftExp > 0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,"-^tXP scroll: %d:%s%d:%s%d^n",  ( newLeftExp / HOUR ),(newLeftExp / MINUTE % MINUTE)<10?"0":"", ( newLeftExp / MINUTE % MINUTE ), (newLeftExp%MINUTE)<10?"0":"", ( newLeftExp %MINUTE ));
+		if(newLeftNugget > 0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,"-^tLuck scroll: %d:%s%d:%s%d^n",  ( newLeftNugget / HOUR ),(newLeftNugget / MINUTE % MINUTE)<10?"0":"", ( newLeftNugget / MINUTE % MINUTE ), (newLeftNugget%MINUTE)<10?"0":"", ( newLeftNugget %MINUTE ));
 
 		if(!(bonus == -1)){
 			static Float:coolDown;
 			coolDown = floatsub(userClassUsed[id][bonus], get_gametime());
-			if(userSkillLast[id][bonus] > get_gametime() )  iLen += format(gText[iLen], sizeof(gText)-iLen-1,  "-^t%s: W trakcie^n",  bonusClass[bonus][0]);
-			else if( coolDown <= 0.0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,  "-^t%s: Do uzycia^n",  bonusClass[bonus][0]);
+			if(userSkillLast[id][bonus] > get_gametime() )  iLen += format(gText[iLen], sizeof(gText)-iLen-1,  "-^t%s: on now^n",  bonusClass[bonus][0]);
+			else if( coolDown <= 0.0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,  "-^t%s: ready^n",  bonusClass[bonus][0]);
 			else iLen += format(gText[iLen], sizeof(gText)-iLen-1,"-^t%s: %0.1f^n",  bonusClass[bonus][0], coolDown);
 		}
 		static Float:cdUn, Float:cdSn, Float:cdMg;
@@ -1366,9 +1376,9 @@ public globalHud(id){
 		cdMg = floatsub(userMiniGun[id], get_gametime());
 		
 		
-		if( cdUn >= 0.0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,"-^tBezlik: %0.1f^n",  cdUn);
-		if( cdSn >= 0.0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,"-^tAutoKampa: %0.1f^n",  cdSn);
-		if( cdMg >= 0.0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,"-^tKrowa: %0.1f^n",  cdMg);
+		if( cdUn >= 0.0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,"-^tUnlimited ammo: %0.1f^n",  cdUn);
+		if( cdSn >= 0.0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,"-^tAuto sniper: %0.1f^n",  cdSn);
+		if( cdMg >= 0.0 ) iLen += format(gText[iLen], sizeof(gText)-iLen-1,"-^tM249: %0.1f^n",  cdMg);
 		
 		
 		if( iLen > 0  ){
@@ -1380,9 +1390,9 @@ public globalHud(id){
 		iLen=0;
 		if(userExpShow[id] > 0.0 || userNuggetShow[id] > 0 || userBoneShow[id] > 0){  
 			
-			if(userExpShow[id]) 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n[ +%0.2f EXP'a %s ]",userExpShow[id], (typeExpClass[userGiveClassExp[id]][1]));
-			if(userNuggetShow[id]) 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n[ +%d Brylek ]",userNuggetShow[id]);
-			if(userBoneShow[id]) 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n[ +%d Kosci ]",userBoneShow[id]);
+			if(userExpShow[id]) 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n[ +%0.2f XP %s ]",userExpShow[id], (typeExpClass[userGiveClassExp[id]][1]));
+			if(userNuggetShow[id]) 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n[ +%d nuggets ]",userNuggetShow[id]);
+			if(userBoneShow[id]) 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n[ +%d bones ]",userBoneShow[id]);
 			
 			if( iLen > 0  ){
 				set_hudmessage(userHud[id][PLAYER_HUD_RED], userHud[id][PLAYER_HUD_GREEN], userHud[id][PLAYER_HUD_BLUE],-1.0, -1.0, 0, 0.0, 0.2, 0.0, 0.05);
@@ -1396,10 +1406,10 @@ public globalHud(id){
 			
 			if( userNoClip[id] ) 	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "[NoClip]^n");
 			if( userGodMod[id] ) 	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "[GodMod]^n");
-			if( userAllowBuild[id] ) iLen += format(gText[iLen], sizeof(gText)-1-iLen, "[Budowanie]^n");
-			if( userPush[id]) 	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "[Odpychanie]^n");
+			if( userAllowBuild[id] ) iLen += format(gText[iLen], sizeof(gText)-1-iLen, "[Build]^n");
+			if( userPush[id]) 	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "[Push]^n");
 		
-			if( got >= 0.0 ) 		iLen += format(gText[iLen], sizeof(gText)-1-iLen, "[God + Odpychanie - %0.1f]^n",  got);
+			if( got >= 0.0 ) 		iLen += format(gText[iLen], sizeof(gText)-1-iLen, "[God + push - %0.1f]^n",  got);
 			
 			if( iLen > 0  ){
 				set_dhudmessage(userHud[id][PLAYER_HUD_RED], userHud[id][PLAYER_HUD_GREEN], userHud[id][PLAYER_HUD_BLUE], -1.0, 0.70, 0, 0.1, 0.1, 0.1, 0.1);
@@ -1409,7 +1419,7 @@ public globalHud(id){
 	
 		iLen = 0;
 		if( userHudMoving[id] != 0 ){
-			iLen += format(gText[iLen], sizeof(gText)-1-iLen, "Porusza Toba admin %s", userName[userHudMoving[id]]);
+			iLen += format(gText[iLen], sizeof(gText)-1-iLen, "An admin is moving you: %s", userName[userHudMoving[id]]);
 			
 			if(iLen > 0 ){
 				set_dhudmessage(85, 255, 170, -1.0, -1.0, 0, 0.0, 0.20, 0.01, 0.02);
@@ -1426,7 +1436,7 @@ public globalHud(id){
 				if( needHelp[i] == -1 ) continue;
 		
 				count ++;
-				if(count == 1) iLen += format(gText[iLen], sizeof(gText)-1-iLen, "Potrzebuje pomocy:^n");
+				if(count == 1) iLen += format(gText[iLen], sizeof(gText)-1-iLen, "Needs help:^n");
 				iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^t%d. %s^n", (count), userName[needHelp[i]]);
 			
 			}
@@ -1453,7 +1463,7 @@ public hudDealDmg(id, Float:dmg, szText[]){
 	new ammo[15];
 	new bool:isProAdd = didPro(id, pro_LARGEAMMO);
 	format(ammo, sizeof(ammo), "| %d Ammo", 1 + (isProAdd ? 1 : 0 ));
-	if(!userWarningHudStart[id]) show_dhudmessage(id, "%d %s%s %s", floatround(dmg), userCritical[id] ? "| Kryt" : "", userAddAmmo[id] ? ammo : "", szText);	
+	if(!userWarningHudStart[id]) show_dhudmessage(id, "%d %s%s %s", floatround(dmg), userCritical[id] ? "| Crit" : "", userAddAmmo[id] ? ammo : "", szText);	
 	
 	
 }
@@ -1548,10 +1558,10 @@ public checkCamping(id){
 	}
 		
 	if(userAfkValue[id] >= 100.00 ){
-		chatPrint(0, PREFIX_LINE, "Gracz^3 %s^1 zostal wyrzucony z powodu^3 AFK", userName[id]);
-		server_cmd("kick #%d ^"Zostales wyrzucony z powodu AFK!!^"", get_user_userid(id));
+		chatPrint(0, PREFIX_LINE, "Player^3 %s^1 was kicked for being^3 AFK", userName[id]);
+		server_cmd("kick #%d ^"You were kicked for being AFK!!^"", get_user_userid(id));
 		
-		logBB(id, LOG_AFK, "kick", "zostal wyrzucony za AFK'a");
+		logBB(id, LOG_AFK, "kick", "was kicked for being AFK");
 		
 		return PLUGIN_CONTINUE;
 	}
@@ -1740,7 +1750,7 @@ public ham_TakeDamage(victim, inflictor, attacker, Float:damage, damagebits){
 							Display_Fade(i, 2048, 2048, 2048, 255, 64, 64, 130);
 							if(!userWarningHudStart[i]){
 								set_dhudmessage(33, 255,32, -1.0, -1.0, 0, 0.3, 0.8, 0.3);
-								show_dhudmessage(i, "++ Zostales Ulczony ++");
+								show_dhudmessage(i, "++ You've Been Healed ++");
 							}
 							
 							BeamLight(fOrigin, fOriginTarget, spriteBeam, 0, 0, 3, 8, 5, 255, 32, 32, 255, 255)	;
@@ -1913,7 +1923,7 @@ public class_poison_active(id){
 		Display_Fade(id,1024,1024,1024,0,128,0, 200);
 		if(!userWarningHudStart[id]){
 			set_dhudmessage(33, 255,32, -1.0, -1.0, 0, 0.3, 0.8, 0.3);
-			show_dhudmessage(id, "!! Zostales Zatruty !!");
+			show_dhudmessage(id, "!! You're Poisoned !!");
 		}
 		userPoison[id] --;
 	}
@@ -1986,10 +1996,10 @@ public class_humanTakeDamage(victim, inflictor, attacker, Float:damage, damagebi
 					Display_Fade(attacker,1024,1024,1024,0,128,0, 200);
 					if(!userWarningHudStart[attacker]){
 						set_dhudmessage(33, 255,32, -1.0, -1.0, 0, 0.3, 0.8, 0.3);
-						show_dhudmessage(attacker, "!! Fiolka zostala uzupelniona !!");
+						show_dhudmessage(attacker, "!! Your vial is full again !!");
 					}
 		
-					chatPrint(attacker, PREFIX_LINE, "Fiolka zostala uzupelniona!");
+					chatPrint(attacker, PREFIX_LINE, "Your vial is full again!");
 				}
 			}
 		}
@@ -2291,15 +2301,56 @@ public removeGravity(id){
 	set_pev(id, pev_gravity, 1.0);
 }
 
+// English names for the commands that only have a Polish one (motd/commands.txt lists them)
+new const commandAlias[][2][] = {
+	 { "/account",	"/konto" }
+	,{ "/register",	"/konto" }
+	,{ "/password",	"/haslo" }
+	,{ "/stuck",	"/odblokuj" }
+	,{ "/bbclass",	"/klasa" }
+	,{ "/builder",	"/budowniczy" }
+	,{ "/missions",	"/misje" }
+	,{ "/mine",	"/kopalnia" }
+	,{ "/reward",	"/nagroda" }
+	,{ "/commands",	"/komendy" }
+	,{ "/bbrules",	"/regulamin" }
+	,{ "/clan",	"/klan" }
+	,{ "/send",	"/daj" }
+	,{ "/costumes",	"/kostium" }
+	,{ "/bounty",	"/zabij" }
+	,{ "/silence",	"/wycisz" }
+	,{ "/monthly",	"/miesiac" }
+	,{ "/leavers",	"/rozlaczeni" }
+};
+
+englishCommand(szMessage[], iLen){
+	if(szMessage[0] != '/') return;
+	new szWord[16], szRest[124], szOut[124];
+	new iSpace = contain(szMessage, " ");
+	if(iSpace < 0) copy(szWord, sizeof(szWord) - 1, szMessage);
+	else {
+		if(iSpace > sizeof(szWord) - 1) return;
+		copy(szWord, iSpace, szMessage);
+		copy(szRest, sizeof(szRest) - 1, szMessage[iSpace]);
+	}
+	for(new i = 0; i < sizeof(commandAlias); i ++){
+		if(!equali(szWord, commandAlias[i][0])) continue;
+		format(szOut, sizeof(szOut) - 1, "%s%s", commandAlias[i][1], szRest);
+		copy(szMessage, iLen, szOut);
+		return;
+	}
+}
+
 public cmdSay(id){
 	if( !isPlayer(id) ) return PLUGIN_HANDLED;
 	
 	new szMessage[124];
 	read_args(szMessage, sizeof( szMessage ) - 1); 
 	remove_quotes(szMessage);
+	englishCommand(szMessage, sizeof(szMessage) - 1);
 	
 	if( !isSuperAdmin(id) && (OX[OX_START] && OX[OX_TIME] > 0) ){
-		chatPrint(id, PREFIX_NORMAL, "Teraz nie wolno pisac! Trwa aktulanie OX.");
+		chatPrint(id, PREFIX_NORMAL, "No talking now! An OX quiz is on.");
 		return PLUGIN_HANDLED;
 	}
 	
@@ -2309,7 +2360,7 @@ public cmdSay(id){
 				mainMenuAccount(id);
 				return PLUGIN_HANDLED;
 			}
-			chatPrint(id, PREFIX_LINE, "Zaloguj sie aby wpisywac komendy!");
+			chatPrint(id, PREFIX_LINE, "Log in to use commands!");
 			mainMenuAccount(id);
 			return PLUGIN_HANDLED;
 		} else {
@@ -2343,15 +2394,15 @@ public cmdSay(id){
 			}
 			if( equal(szMessage, "/happy") ){
 				if(!(gameTime || buildTime || prepTime)){
-					chatPrint(id, PREFIX_NONE, "[HAPPY HOUR]^1 Runda jeszcze nie wystartowala!");
+					chatPrint(id, PREFIX_NONE, "[HAPPY HOUR]^1 The round hasn't started yet!");
 					return PLUGIN_HANDLED;
 				}
 				if(!hourTime){
-					chatPrint(id, PREFIX_NONE, "[HAPPY HOUR]^1 Przykro mi :( Aktualnie nie ma^4 happy hour!");
-					chatPrint(id, PREFIX_NONE, "[HAPPY HOUR]^1 Moze niedlugo sie trafi :)");
+					chatPrint(id, PREFIX_NONE, "[HAPPY HOUR]^1 Sorry :( There's no^4 happy hour^1 right now!");
+					chatPrint(id, PREFIX_NONE, "[HAPPY HOUR]^1 Maybe soon :)");
 					return PLUGIN_HANDLED;	
 				}
-				chatPrint(id, PREFIX_NONE, "[HAPPY HOUR]^1 Aktualnie trwa^4 happy hour!");
+				chatPrint(id, PREFIX_NONE, "[HAPPY HOUR]^1 It's^4 happy hour^1 right now!");
 				chatPrint(id, PREFIX_NONE, "[HAPPY HOUR]^1 Bonus:^3 %s", happyHourDesc[randomHappyHour][0]);
 				return PLUGIN_HANDLED;
 			}
@@ -2361,7 +2412,7 @@ public cmdSay(id){
 				return PLUGIN_HANDLED;
 			}	
 			if(equal(szMessage, "/drop")){
-				chatPrint(id, PREFIX_LINE, "Szansa na^3 drop skrzyni^1 wynosi^3 %0.2fproc.",dropChest(id));
+				chatPrint(id, PREFIX_LINE, "The chance of a^3 crate^1 is^3 %0.2f percent.",dropChest(id));
 				return PLUGIN_HANDLED;
 			}
 
@@ -2392,7 +2443,7 @@ public cmdSay(id){
 				} else if (( get_user_team(id) == USER_ZOMBIE) && get_user_health(id) == userMaxHealth[id]){
 					respawnPlayerAdmin(id);
 				} else {
-					chatPrint(id, PREFIX_LINE, "Komenda jest nie dostepna w tym momencie!");
+					chatPrint(id, PREFIX_LINE, "That command doesn't work right now!");
 				}
 				return PLUGIN_HANDLED;
 			}
@@ -2429,20 +2480,20 @@ public cmdSay(id){
 				return PLUGIN_HANDLED;
 			}
 			if (equal(szMessage, "/maxdmg")){
-				chatPrint(id, PREFIX_LINE, "Twoj najwiekszy zadany^3 DMG^1 to:^3 %d", userMaxDmg[id]);
+				chatPrint(id, PREFIX_LINE, "Your most^3 DMG^1 is:^3 %d", userMaxDmg[id]);
 				return PLUGIN_HANDLED;
 			}
 			if (equal(szMessage, "/resetdmg")){
 				if(userMaxDmg[id] == 0){
-					chatPrint(id, PREFIX_LINE, "Nie mozesz zresetowac^3 0^1 DMG", userMaxDmg[id]);
+					chatPrint(id, PREFIX_LINE, "You can't reset^3 0^1 DMG", userMaxDmg[id]);
 					return PLUGIN_HANDLED;		
 				}
-				chatPrint(0, PREFIX_LINE, "Gracz^3 %s^1 zresetowal^4 %d^1 DMG", userName[id], userMaxDmg[id]);
+				chatPrint(0, PREFIX_LINE, "Player^3 %s^1 reset^4 %d^1 DMG", userName[id], userMaxDmg[id]);
 				userMaxDmg[id] = 0;
 				return PLUGIN_HANDLED;
 			}
 			if (equal(szMessage, "/id")){
-				chatPrint(id, PREFIX_LINE, "Twoje^3 ID^1 konta:^3 %04d", userSqlId[id]);
+				chatPrint(id, PREFIX_LINE, "Your account^3 ID^1:^3 %04d", userSqlId[id]);
 				return PLUGIN_HANDLED;
 			}
 			if (equal(szMessage, "/nagroda")){
@@ -2454,11 +2505,11 @@ public cmdSay(id){
 				return PLUGIN_HANDLED;
 			}
 			if(equal(szMessage, "/komendy")){
-				show_motd(id, "motd/commands.txt", "Komendy");
+				show_motd(id, "motd/commands.txt", "Commands");
 				return PLUGIN_HANDLED;
 			}
 			if(equal(szMessage, "/bind",5)){
-				show_motd(id, "motd/binds.txt", "Bindy");
+				show_motd(id, "motd/binds.txt", "Binds");
 				return PLUGIN_HANDLED;
 			}
 			if(equal(szMessage, "/regulamin")){	
@@ -2480,10 +2531,10 @@ public cmdSay(id){
 			if (equal(szMessage, "/hide")){
 				if( hasOption(userSaveOption[id], save_INVIS) ){
 					removeOption(userSaveOption[id], save_INVIS);
-					chatPrint(id, PREFIX_LINE, "Widzenie osob wlaczone");
+					chatPrint(id, PREFIX_LINE, "Other players are shown");
 				}else{
 					addOption(userSaveOption[id], save_INVIS);
-					chatPrint(id, PREFIX_LINE, "Widzenie osob wylaczone");
+					chatPrint(id, PREFIX_LINE, "Other players are hidden");
 				}
 				return PLUGIN_HANDLED;
 			}
@@ -2501,10 +2552,10 @@ public cmdSay(id){
 										table{margin-top: 20px;margin-left: auto;margin-right: auto;width:710%}\
 									</style>",accentMotdColor,accentMotdColor,accentMotdColor);
 				
-				iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<p>Twoj EXP w klasach!</p><hr size=1 color=%s>",accentMotdColor);
+				iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<p>Your class XP!</p><hr size=1 color=%s>",accentMotdColor);
 					
 				iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<table>");	
-				iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<tr><td><b>Klasa</b></td><td><b>Lv</b></td><td><b>XP</b></td></tr>");
+				iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<tr><td><b>Class</b></td><td><b>Lv</b></td><td><b>XP</b></td></tr>");
 				
 				for( new i = 0;  i < sizeof(classesHuman); i ++ ){
 
@@ -2520,11 +2571,11 @@ public cmdSay(id){
 				iLen += format(gText[iLen], sizeof(gText)-iLen-1, "</table>");
 				
 				iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<table>");
-				iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<tr><td><b>Postac</b></td><td><b>Lv</b></td><td><b>XP</b></td></tr>");
+				iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<tr><td><b>You</b></td><td><b>Lv</b></td><td><b>XP</b></td></tr>");
 				iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<tr><td>%s</td><td>%d</td><td>%0.2f%%</td></tr></br>", userName[id], userLevel[id], needXp(id, userLevel[id]));
 				iLen += format(gText[iLen], sizeof(gText)-iLen-1, "</table>");
 				
-				show_motd(id, gText, "Twoj Exp!");
+				show_motd(id, gText, "Your XP!");
 				
 				//chatPrint(id, PREFIX_LINE, "Postac:^3 Lv: %d - XP: %0.1f / %0.1f",userLevel[id], userExp[id],needXp(id, userLevel[id]));
 				//chatPrint(id, PREFIX_LINE, "Klasa %s:^3 Lv: %d - XP: %0.1f / %0.1f",classesHuman[userClassHuman[id]][0],  userHumanLevel[id][userClassHuman[id]], userExpClass[id][userClassHuman[id]],needXpClass(userHumanLevel[id][userClassHuman[id]]));
@@ -2539,7 +2590,7 @@ public cmdSay(id){
 				);
 				new target = cmd_target(id, szPlayer, 0);
 				if( target == id ) {
-					chatPrint(id, PREFIX_NORMAL, "Sobie nie mozesz wyslac Brylek!");
+					chatPrint(id, PREFIX_NORMAL, "You can't send nuggets to yourself!");
 					return PLUGIN_HANDLED;
 				}
 				if( !target ) {
@@ -2550,20 +2601,20 @@ public cmdSay(id){
 				}
 				new gValue = abs(str_to_num(szValue));
 				if( gValue == 0){
-					chatPrint(id, PREFIX_NORMAL, "Nie mozesz dac 0 Brylek!");
+					chatPrint(id, PREFIX_NORMAL, "You can't give 0 nuggets!");
 					return PLUGIN_CONTINUE;
 				}
 				if( gValue > userNugget[id] ){
-					chatPrint(id, PREFIX_NORMAL, "Nie masz tyle Brylek!");
+					chatPrint(id, PREFIX_NORMAL, "You don't have that many nuggets!");
 					return PLUGIN_CONTINUE;
 				}
 				
-				logBB(id, LOG_TRANSFER, "send", "wyslal [%d] brylek graczowi [%s]", gValue, userName[target]);
+				logBB(id, LOG_TRANSFER, "send", "sent [%d] nuggets to [%s]", gValue, userName[target]);
 				
 				userNugget[id]		-=	gValue;
 				userNugget[target]	+=	gValue;
-				chatPrint(id, PREFIX_NORMAL, "Wyslales^3 %s^1 Brylek do gracza^4 %s!", formatNumber(gValue), userName[target] );
-				chatPrint(target, PREFIX_NORMAL, "Otrzymales^3 %s^1 Brylek do gracza^4 %s!", formatNumber(gValue), userName[id] );
+				chatPrint(id, PREFIX_NORMAL, "You sent^3 %s^1 nuggets to^4 %s!", formatNumber(gValue), userName[target] );
+				chatPrint(target, PREFIX_NORMAL, "You got^3 %s^1 nuggets from^4 %s!", formatNumber(gValue), userName[id] );
 				return PLUGIN_HANDLED;
 			}
 			if (equal(szMessage, "/kostium")){	
@@ -2599,7 +2650,7 @@ public cmdSay(id){
 			if( equal(szMessage, "/w", 2) ){
 				
 				if(equal(szMessage, "/w")){
-					chatPrint(id, PREFIX_LINE, "Poprawne uzycie: /w #id tresc");
+					chatPrint(id, PREFIX_LINE, "Use it like this: /w #id message");
 					return PLUGIN_HANDLED;
 				
 				}
@@ -2615,12 +2666,12 @@ public cmdSay(id){
 				format(szMess, sizeof(szMess) - 1, "%s", szMessage[4 + strlen(szId)]);
 				
 				if(!target){
-					chatPrint(id, PREFIX_LINE, "Wpisz ID gracza!");
+					chatPrint(id, PREFIX_LINE, "Type the player's ID!");
 					return PLUGIN_HANDLED;
 				}
 				
 				if(!strlen(szMess)) {
-					chatPrint(id, PREFIX_LINE, "Wpisz wiadomosc!");
+					chatPrint(id, PREFIX_LINE, "Type a message!");
 					return PLUGIN_HANDLED;
 				}
 
@@ -2630,22 +2681,22 @@ public cmdSay(id){
 					if(!is_user_connected(i)) continue;
 					
 					if(userSqlId[i] == target){
-						chatPrint(i, PREFIX_NONE, "^4[*PRIV*]^1 Od^3 [%s#^4%04d^3]^1 %s", userName[id], userSqlId[id], szMess );
-						chatPrint(id, PREFIX_NONE, "^4[*PRIV*]^1 Do^3 [%s#^4%04d^3]^1 %s", userName[i], target, szMess );
+						chatPrint(i, PREFIX_NONE, "^4[*PRIV*]^1 From^3 [%s#^4%04d^3]^1 %s", userName[id], userSqlId[id], szMess );
+						chatPrint(id, PREFIX_NONE, "^4[*PRIV*]^1 To^3 [%s#^4%04d^3]^1 %s", userName[i], target, szMess );
 						send = true;
 					}
 					
 					
 				}
 				
-				if(!send) chatPrint(id, PREFIX_LINE, "Nie znaleziono gracza!");
+				if(!send) chatPrint(id, PREFIX_LINE, "No such player!");
 				
 				return PLUGIN_HANDLED;
 			}
 			
 		}
 		
-		chatPrint(id, PREFIX_LINE, "Nie ma takiej komendy");
+		chatPrint(id, PREFIX_LINE, "No such command");
 		return PLUGIN_HANDLED;
 	}
 	
@@ -2653,25 +2704,25 @@ public cmdSay(id){
 	trim(szMessage);
 	if( strlen(szMessage) > 0 ){
 		if(!playerLogged(id)){
-			chatPrint(id, PREFIX_LINE, "Zaloguj sie aby moc pisac!");
+			chatPrint(id, PREFIX_LINE, "Log in to chat!");
 			mainMenuAccount(id);
 			return PLUGIN_HANDLED;
 		}
 		
 		if(serverOffChat && !isSuperAdmin(id)){
-			chatPrint(id, PREFIX_LINE, "Chat Zostal wylaczony przez Admina");
-			chatPrint(id, PREFIX_LINE, "Twoja wiadomosc:^3 '%s'", szMessage);
+			chatPrint(id, PREFIX_LINE, "An admin has turned chat off");
+			chatPrint(id, PREFIX_LINE, "Your message:^3 '%s'", szMessage);
 			return PLUGIN_HANDLED;
 		}
 		
 		new muteLeft = (userMute[id] - get_systime());	
 		if ((userMute[id] - get_systime() > 0)){
-			chatPrint(id, PREFIX_NONE, "^3Zostales zmutowany!^1 Koniec za:^4 %d godz %s%d min %s%d sek!",  ( muteLeft / HOUR ),(muteLeft / MINUTE % MINUTE)<10?"0":"", ( muteLeft / MINUTE % MINUTE ), (muteLeft%MINUTE)<10?"0":"", ( muteLeft %MINUTE ));
+			chatPrint(id, PREFIX_NONE, "^3You're muted!^1 Over in:^4 %d h %s%d min %s%d s!",  ( muteLeft / HOUR ),(muteLeft / MINUTE % MINUTE)<10?"0":"", ( muteLeft / MINUTE % MINUTE ), (muteLeft%MINUTE)<10?"0":"", ( muteLeft %MINUTE ));
 			return PLUGIN_HANDLED;
 		}
 		
 		if(equali( oldMessage[id], szMessage)){
-			chatPrint(id, PREFIX_NORMAL, "Nie powtarzaj tej samej^3 wiadomosci^1 kilka razy!");
+			chatPrint(id, PREFIX_NORMAL, "Don't say the same^3 thing^1 over and over!");
 			return PLUGIN_HANDLED;
 		} 
 		
@@ -2693,20 +2744,20 @@ public cmdSay(id){
 }
 
 new const regArray[][][] = {
-	 { "Ogolny", 		"reg_global",	"d" }
-	,{ "Budowniczych", 	"reg_human",	"y" }
-	,{ "Zombi", 		"reg_zombie",	"y" }
-	,{ "Admina", 		"reg_admin",	"r" }
+	 { "General", 		"reg_global",	"d" }
+	,{ "Builders", 	"reg_human",	"y" }
+	,{ "Zombies", 		"reg_zombie",	"y" }
+	,{ "Admins", 		"reg_admin",	"r" }
 };
 
 public regulamin(id){
 	
 	if(!is_user_connected(id)) return;
 
-	new menu = menu_create("\r[BaseBuilder]\y Regulamin!", "regulamin_2");	
+	new menu = menu_create("\r[BaseBuilder]\y Rules!", "regulamin_2");	
 
 	for(new i = 0; i < sizeof(regArray); i ++){
-		menu_additem(menu, formatm("Regulamin \%c%s", regArray[i][2], regArray[i][0]));
+		menu_additem(menu, formatm("Rules \%c%s", regArray[i][2], regArray[i][0]));
 	}
 	
 	menu_display(id, menu, 0);
@@ -2715,7 +2766,7 @@ public regulamin(id){
 public regulamin_2(id, menu, item){
 	if(item != MENU_EXIT){
 	
-		show_motd(id, formatm("motd/%s.txt", regArray[item][1]), formatm("Regulamin %s", regArray[item][0]));
+		show_motd(id, formatm("motd/%s.txt", regArray[item][1]), formatm("Rules %s", regArray[item][0]));
 		regulamin(id);
 	
 	} else menu_destroy(menu);
@@ -2726,17 +2777,17 @@ public cmdSayClan(id){
 	if( !isPlayer(id) ) return PLUGIN_HANDLED;
 	
 	if(!playerLogged(id)){
-		chatPrint(id, PREFIX_LINE, "Zaloguj sie aby moc pisac!");
+		chatPrint(id, PREFIX_LINE, "Log in to chat!");
 		mainMenuAccount(id);
 		return PLUGIN_HANDLED;
 	}
 	if(!clan[id]){
-		chatPrint(id, PREFIX_LINE, "Dolacz do klanu aby pisac tylko do klanu!");
+		chatPrint(id, PREFIX_LINE, "Join a clan to chat with the clan!");
 		return PLUGIN_HANDLED;
 	}
 	
 	if(OX[OX_START] && OX[OX_TIME] > 0){
-		chatPrint(id, PREFIX_NORMAL, "Teraz nie wolno pisac!");
+		chatPrint(id, PREFIX_NORMAL, "No chatting right now!");
 		return PLUGIN_HANDLED;
 	}
 		
@@ -2822,7 +2873,7 @@ public cmdUnstuck(id){
 					Display_Fade(id, 512,512,512, 255,32,32, 90);
 					if(!userWarningHudStart[id]){
 						set_dhudmessage(255, 32, 32, -1.0, 0.3, 0, 0.5, 0.9, 0.5, 0.5);
-						show_dhudmessage(id, "!! Odblokowano !!");
+						show_dhudmessage(id, "!! Unlocked !!");
 					}
 					set_pev(id,pev_velocity,{0.0,0.0,0.0});
 					o = sizeof(size);
@@ -2934,27 +2985,27 @@ public globalMenu(id){
 	
 	new gText[1536], iLen = 0;
 
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\r[BaseBuilder]\y Glowne Menu^n");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\r[BaseBuilder]\y Main menu^n");
 
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r1.\w Sklep");
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r2.\w Menu Broni\d [\r%d/3\d]", userSelectWeapon[id]);
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r3.\w Klasy Zombi:\r %s", classesZombies[userClass[id]][0]);
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r1.\w Shop");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r2.\w Guns\d [\r%d/3\d]", userSelectWeapon[id]);
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r3.\w Zombie class:\r %s", classesZombies[userClass[id]][0]);
 	
 	if(hasClassHuman(id, userClassHuman[id]))
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r4.\w Klasa Budowniczych:\r %s^n",  classesHuman[userClassHuman[id]][0]);
-	else iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r4.\w Klasa Budowniczych:\r Nie wybrano^n");
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r4.\w Builder class:\r %s^n",  classesHuman[userClassHuman[id]][0]);
+	else iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r4.\w Builder class:\r none^n");
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r5.\w Odblokuj & Odrodz");
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r6.\r Pomoc!\d [%d/%d]", userMaxHelp[id],bbCvar[cvarHelpMaxCount] );
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r5.\w Unstuck & respawn");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r6.\r Help!\d [%d/%d]", userMaxHelp[id],bbCvar[cvarHelpMaxCount] );
 	
 	if (userTeam[id])
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r7.\y Druzyna z:\r %s", userName[userTeam[id]]);
-	else iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r7.\y Zapros do druzyny");
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r7.\y Teamed up with:\r %s", userName[userTeam[id]]);
+	else iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r7.\y Team up");
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r8.\w Oddajesz EXP'a Klasie:\r %s", typeExpClass[userGiveClassExp[id]][0]);
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n^n\r9.\r Moce!");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r8.\w XP for your class:\r %s", typeExpClass[userGiveClassExp[id]][0]);
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n^n\r9.\r Powers!");
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n^n\r0.\w Wyjdz");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n^n\r0.\w Exit");
 	
 	showMenu(id, B1 | B2 | B3 | B4 | B5 | B6 | B7 | B8 | B9 | B0, gText, -1, "globalMenu", 1);	
 
@@ -2965,14 +3016,14 @@ public globalMenu_2(id, item){
 		
 		if(OX[OX_TIME] && OX[OX_START]){
 			if(item != 9){
-				chatPrint(id, PREFIX_LINE, "Teraz nic nie mozesz sprawdzic! Odpowiadaj na pytania.");
+				chatPrint(id, PREFIX_LINE, "You can't look at that now! Answer the questions.");
 				globalMenu(id);
 				return PLUGIN_HANDLED;
 			}	
 		}
 		
 		if(item == 0 || item == 1 || item == 4|| item == 5 || item == 6 || item == 8){	
-			chatPrint(id, PREFIX_LINE, "Teraz jest OX");
+			chatPrint(id, PREFIX_LINE, "OX is on");
 			globalMenu(id);
 			return PLUGIN_HANDLED;
 		}
@@ -2992,7 +3043,7 @@ public globalMenu_2(id, item){
 			if (!gameTime){
 				if (is_user_alive(id)) cmdUnstuck(id);
 				else respawnPlayerAdmin(id);
-			} else chatPrint(id, PREFIX_NORMAL, "Nie mozesz teraz sie odrodzic");
+			} else chatPrint(id, PREFIX_NORMAL, "You can't respawn now");
 		}
 		case 5: adminHelp(id);
 		case 6: teamOption(id);
@@ -3033,10 +3084,10 @@ public checkFPS(id){
 		color[2]  = random(45);
 		
 		Display_Fade(id, 4096,4096, 4096,color[0],color[1], color[2],255);
-		chatPrint(id, PREFIX_LINE, "Ustaw^3 fps_max^4 101^1 |^3 fps_modem^4 101^1 aby nie byc blokowanym");
+		chatPrint(id, PREFIX_LINE, "Set^3 fps_max^4 101^1 |^3 fps_modem^4 101^1 so you aren't blocked");
 		if(!userWarningHudStart[id]){
 			set_dhudmessage(color[0]*3, color[1]*3, color[2]*3, -1.0, -1.0, _, _, 0.9, _, _);
-			show_dhudmessage(id, "Wpisz w konsoli fps_max 101 | fps_modem 101 aby moc grac^n^n");
+			show_dhudmessage(id, "Type fps_max 101 | fps_modem 101 in the console to play^n^n");
 		}
 		
 		client_cmd(id, "fp%s%s 1%s", "s_m", "ax", "01");
@@ -3063,11 +3114,11 @@ public menuGlobalVip(id){
 
 	new menu = menu_create("\r[BaseBuilder]\y VIP/SVIP", "menuGlobalVip_2");
 	
-	menu_additem(menu, "Opis\r VIP'a");
-	menu_additem(menu, "Opis\y SVIP'a^n");
+	menu_additem(menu, "About\r VIP");
+	menu_additem(menu, "About\y SVIP^n");
 	
-	menu_additem(menu, "Kto posiada\r VIP'a");
-	menu_additem(menu, "Kto posiada\y SVIP'a");
+	menu_additem(menu, "Who has\r VIP");
+	menu_additem(menu, "Who has\y SVIP");
 	
 	menu_display(id, menu, 0);
 }
@@ -3089,7 +3140,7 @@ public showVipsOnline(id, type) {
 
 	new gText[1536];
 
-	format(gText, sizeof(gText) - 1, "\r[BaseBuilder]\y Lista Graczy co posiadaja %sVIP'a", type == 0 ? "" : "S");
+	format(gText, sizeof(gText) - 1, "\r[BaseBuilder]\y Players with %sVIP", type == 0 ? "" : "S");
 	new menu = menu_create(gText, "showVipsOnline_2");
 	for(new i = 1; i < maxPlayers; i ++){
 	
@@ -3123,7 +3174,7 @@ public showInfoVip(id, type){
 	new gText[612];
 	new size = sizeof(gText) - iLen - 1;
 	
-	iLen = format(gText[iLen], size, "\r[BaseBuilder]\y Opis %sVipa^n", type == 0 ? "" : "S");
+	iLen = format(gText[iLen], size, "\r[BaseBuilder]\y About %sVIP^n", type == 0 ? "" : "S");
 	
 	new daysLeft = 0;	
 	
@@ -3131,39 +3182,39 @@ public showInfoVip(id, type){
 		daysLeft = (timeVip[id] - get_systime());
 		
 		if(!isSVip(id)){
-			if(has_flag(id, flagVip))	iLen += format(gText[iLen],size, "^n\y%s^t^t\dPosiadasz Vipa:\r Bez Limitu Czasu^n", symbolsCustom[SYMBOL_DR_ARROW]);
-			else if((daysLeft) / HOUR > 0 )	iLen += format(gText[iLen],size, "^n\y%s^t^t\dPosiadasz Vipa:\r %d\d godz\r %d\d min^n", symbolsCustom[SYMBOL_DR_ARROW], (daysLeft) / HOUR, ((daysLeft) / MINUTE) %MINUTE);
-			else if( daysLeft / MINUTE > 0 ) 	iLen += format(gText[iLen],size, "^n\y%s^t^t\dPosiadasz Vipa:\r %d\d min^n", symbolsCustom[SYMBOL_DR_ARROW], (daysLeft / MINUTE) %MINUTE);
-			else 				iLen += format(gText[iLen],size, "^n\y%s^t^t\dNie posiadasz Vipa^n", symbolsCustom[SYMBOL_DR_ARROW]);
-		} else iLen += format(gText[iLen],size, "^n\y%s^t^t\dPosiadasz SVipa Aktualnie^n", symbolsCustom[SYMBOL_DR_ARROW]);	
+			if(has_flag(id, flagVip))	iLen += format(gText[iLen],size, "^n\y%s^t^t\dYou have VIP:\r no time limit^n", symbolsCustom[SYMBOL_DR_ARROW]);
+			else if((daysLeft) / HOUR > 0 )	iLen += format(gText[iLen],size, "^n\y%s^t^t\dYou have VIP:\r %d\d h\r %d\d min^n", symbolsCustom[SYMBOL_DR_ARROW], (daysLeft) / HOUR, ((daysLeft) / MINUTE) %MINUTE);
+			else if( daysLeft / MINUTE > 0 ) 	iLen += format(gText[iLen],size, "^n\y%s^t^t\dYou have VIP:\r %d\d min^n", symbolsCustom[SYMBOL_DR_ARROW], (daysLeft / MINUTE) %MINUTE);
+			else 				iLen += format(gText[iLen],size, "^n\y%s^t^t\dYou don't have VIP^n", symbolsCustom[SYMBOL_DR_ARROW]);
+		} else iLen += format(gText[iLen],size, "^n\y%s^t^t\dYou have SVIP right now^n", symbolsCustom[SYMBOL_DR_ARROW]);	
 		
-		iLen += format(gText[iLen], size, "^n^t\yWiecej\r Expa\y oraz\r Brylek");
-		iLen += format(gText[iLen], size, "^n^t\yCzas Mocy skrocony o\r 5%%");
-		iLen += format(gText[iLen], size, "^n^t\yHP\d (\r Budowniczy +%d\d ) (\r Zombi +%d\d )",  hpVipHuman, hpVipZombi);
-		iLen += format(gText[iLen], size, "^n^t\yZadajesz o\r 5%%\y wiecej DMG jako Budowniczy");
-		iLen += format(gText[iLen], size, "^n^t\yKolorowanie blokow:\r /kolor");
-		iLen += format(gText[iLen], size, "^n^t\yLepsze bonusy pod:\r /nagroda");
-		iLen += format(gText[iLen], size, "^n^t\yZwiekszony limit klockow do:\r %d", bbCvar[cvarMoveMaxBlockVip]);	
+		iLen += format(gText[iLen], size, "^n^t\yMore\r XP\y and\r nuggets");
+		iLen += format(gText[iLen], size, "^n^t\yPowers ready sooner:\r 5%%");
+		iLen += format(gText[iLen], size, "^n^t\yHP\d (\r builder +%d\d ) (\r zombie +%d\d )",  hpVipHuman, hpVipZombi);
+		iLen += format(gText[iLen], size, "^n^t\yYou do\r 5%%\y more damage as a builder");
+		iLen += format(gText[iLen], size, "^n^t\yColor your blocks:\r /colors");
+		iLen += format(gText[iLen], size, "^n^t\yBetter bonuses at:\r /reward");
+		iLen += format(gText[iLen], size, "^n^t\yMore blocks, up to:\r %d", bbCvar[cvarMoveMaxBlockVip]);	
 	} else {
 		daysLeft = (timeSVip[id] - get_systime());
 		
-		if(has_flag(id, flagSVip))	iLen += format(gText[iLen],size, "^n\y%s^t^t\dPosiadasz SVipa:\r Bez Limitu Czasu^n", symbolsCustom[SYMBOL_DR_ARROW]);
-		else if((daysLeft) / HOUR > 0 )	iLen += format(gText[iLen],size, "^n\y%s^t^t\dPosiadasz SVipa:\r %d\d godz\r %d\d min^n", symbolsCustom[SYMBOL_DR_ARROW], (daysLeft) / HOUR, ((daysLeft) / MINUTE) %MINUTE);
-		else if( daysLeft / MINUTE > 0 ) 	iLen += format(gText[iLen],size, "^n\y%s^t^t\dPosiadasz SVipa:\r %d\d min^n", symbolsCustom[SYMBOL_DR_ARROW], (daysLeft / MINUTE) %MINUTE);
-		else 				iLen += format(gText[iLen],size, "^n\y%s^t^t\dNie posiadasz SVipa^n", symbolsCustom[SYMBOL_DR_ARROW]);
+		if(has_flag(id, flagSVip))	iLen += format(gText[iLen],size, "^n\y%s^t^t\dYou have SVIP:\r no time limit^n", symbolsCustom[SYMBOL_DR_ARROW]);
+		else if((daysLeft) / HOUR > 0 )	iLen += format(gText[iLen],size, "^n\y%s^t^t\dYou have SVIP:\r %d\d h\r %d\d min^n", symbolsCustom[SYMBOL_DR_ARROW], (daysLeft) / HOUR, ((daysLeft) / MINUTE) %MINUTE);
+		else if( daysLeft / MINUTE > 0 ) 	iLen += format(gText[iLen],size, "^n\y%s^t^t\dYou have SVIP:\r %d\d min^n", symbolsCustom[SYMBOL_DR_ARROW], (daysLeft / MINUTE) %MINUTE);
+		else 				iLen += format(gText[iLen],size, "^n\y%s^t^t\dYou don't have SVIP^n", symbolsCustom[SYMBOL_DR_ARROW]);
 		
-		iLen += format(gText[iLen], size, "^n^t\yWiecej\r Expa\y oraz\r Brylek");
-		iLen += format(gText[iLen], size, "^n^t\yCzas Mocy skrocony o\r 10%%");
-		iLen += format(gText[iLen], size, "^n^t\yHP\d (\r Budowniczy +%d\d ) (\r Zombi +%d\d )", hpSVipHuman, hpSVipZombi);
-		iLen += format(gText[iLen], size, "^n^t\yZadajesz o\r 10%%\y wiecej DMG jako Budowniczy");
-		iLen += format(gText[iLen], size, "^n^t\yKolorowanie blokow:\r /kolor");
-		iLen += format(gText[iLen], size, "^n^t\yLepsze bonusy pod:\r /nagroda");
-		iLen += format(gText[iLen], size, "^n^t\yZwiekszony limit klockow do:\r %d", bbCvar[cvarMoveMaxBlockSVip]);		
+		iLen += format(gText[iLen], size, "^n^t\yMore\r XP\y and\r nuggets");
+		iLen += format(gText[iLen], size, "^n^t\yPowers ready sooner:\r 10%%");
+		iLen += format(gText[iLen], size, "^n^t\yHP\d (\r builder +%d\d ) (\r zombie +%d\d )", hpSVipHuman, hpSVipZombi);
+		iLen += format(gText[iLen], size, "^n^t\yYou do\r 10%%\y more damage as a builder");
+		iLen += format(gText[iLen], size, "^n^t\yColor your blocks:\r /colors");
+		iLen += format(gText[iLen], size, "^n^t\yBetter bonuses at:\r /reward");
+		iLen += format(gText[iLen], size, "^n^t\yMore blocks, up to:\r %d", bbCvar[cvarMoveMaxBlockSVip]);		
 	}
 	
 	
-	iLen += format(gText[iLen],size, "^n^n\r1.\w Kup %sVipa", type == 0 ? "" : "S");
-	iLen += format(gText[iLen],size, "^n\r0.\w Wyjdz");
+	iLen += format(gText[iLen],size, "^n^n\r1.\w Buy %sVIP", type == 0 ? "" : "S");
+	iLen += format(gText[iLen],size, "^n\r0.\w Exit");
 
 	showMenu(id, B1 | B0 , gText, -1, "showInfoVip" );
 }
@@ -3191,33 +3242,33 @@ public infoPlayer(id, target){
 						b{color:%s; text-shadow: 0 0 5px %s;}\
 					</style>",accentMotdColor,accentMotdColor,accentMotdColor,accentMotdColor);		
 							
-	iLen += format(gText[iLen], sizeText, "%s:<b> %s</b><br>",  isVip(target) ? "Vip" : "Gracz", userName[target]);
+	iLen += format(gText[iLen], sizeText, "%s:<b> %s</b><br>",  isVip(target) ? "Vip" : "Player", userName[target]);
 	iLen += format(gText[iLen], sizeText, "<hr size=1 color=%s>",accentMotdColor);	
 	iLen += format(gText[iLen], sizeText, "<table style=^"margin: 20px;width:600%;margin-left:auto;margin-right:auto;^">");	
 	
 	
-	iLen += format(gText[iLen], sizeText, "<tr><td>Pierwszy raz byl:</td><td><b>%s</b></td></tr>", userFirstLogin[target]);
-	iLen += format(gText[iLen], sizeText, "<tr><td>Poziom Postaci:</td><td><b>%d</b> %0.2f%%</td></tr>", userLevel[target], (userExp[target]*100.0/needXp(id, userLevel[target])));
-	iLen += format(gText[iLen], sizeText, "<tr><td>Aktualna Klasa %s:</td><td><b>%d</b> %0.2f%%</td></tr>",classesHuman[userClassHuman[target]][0],  userHumanLevel[target][userClassHuman[target]], (userExpClass[target][userClassHuman[target]]*100.0/needXpClass(userHumanLevel[target][userClassHuman[target]])));
+	iLen += format(gText[iLen], sizeText, "<tr><td>First seen:</td><td><b>%s</b></td></tr>", userFirstLogin[target]);
+	iLen += format(gText[iLen], sizeText, "<tr><td>Level:</td><td><b>%d</b> %0.2f%%</td></tr>", userLevel[target], (userExp[target]*100.0/needXp(id, userLevel[target])));
+	iLen += format(gText[iLen], sizeText, "<tr><td>Class now, %s:</td><td><b>%d</b> %0.2f%%</td></tr>",classesHuman[userClassHuman[target]][0],  userHumanLevel[target][userClassHuman[target]], (userExpClass[target][userClassHuman[target]]*100.0/needXpClass(userHumanLevel[target][userClassHuman[target]])));
 
-	iLen += format(gText[iLen], sizeText, "<tr><td>Czas Ogolny:</td><td><b>%d</b> godz <b>%s%d</b> min<b> %s%d</b> sek</td></tr>", playedTime(target)/HOUR, (playedTime(target)/MINUTE)<10?"0":"",playedTime(target)/MINUTE%MINUTE, playedTime(target)%MINUTE<10?"0":"", playedTime(target)%MINUTE);
-	iLen += format(gText[iLen], sizeText, "<tr><td>Czas Online:</td><td><b>%d</b> godz <b>%s%d</b> min<b> %s%d</b> sek</td></tr>", timeOnline/HOUR, (timeOnline/MINUTE)<10?"0":"",timeOnline/MINUTE%MINUTE, timeOnline%MINUTE<10?"0":"", timeOnline%MINUTE);
-	iLen += format(gText[iLen], sizeText, "<tr><td>Zdobyte Brylki:</td><td><b>%s</b></td></tr>",  formatNumber(userNuggetAll[target]));
-	iLen += format(gText[iLen], sizeText, "<tr><td>Brylki:</td><td><b>%s</b></td></tr>",  formatNumber(userNugget[target]));
-	iLen += format(gText[iLen], sizeText, "<tr><td>Zabici:</td><td><b>%s</b></td></tr>",  formatNumber(userKills[target]));
-	iLen += format(gText[iLen], sizeText, "<tr><td>Zgony:</td><td><b>%s</b></td></tr>",  formatNumber(userDeaths[target]));
-	iLen += format(gText[iLen], sizeText, "<tr><td>Punkty:</td><td><b>%d</b></td></tr>", userPoints[target]);
-	iLen += format(gText[iLen], sizeText, "<tr><td>Resety:</td><td><b>%d</b></td></tr>", userReset[target]);
-	iLen += format(gText[iLen], sizeText, "<tr><td>Calkowite Obrazenia:</td><td><b>%s</b></td></tr>", formatNumber(userAllDmg[target]));
+	iLen += format(gText[iLen], sizeText, "<tr><td>Time in all:</td><td><b>%d</b> h <b>%s%d</b> min<b> %s%d</b> s</td></tr>", playedTime(target)/HOUR, (playedTime(target)/MINUTE)<10?"0":"",playedTime(target)/MINUTE%MINUTE, playedTime(target)%MINUTE<10?"0":"", playedTime(target)%MINUTE);
+	iLen += format(gText[iLen], sizeText, "<tr><td>Time online:</td><td><b>%d</b> h <b>%s%d</b> min<b> %s%d</b> s</td></tr>", timeOnline/HOUR, (timeOnline/MINUTE)<10?"0":"",timeOnline/MINUTE%MINUTE, timeOnline%MINUTE<10?"0":"", timeOnline%MINUTE);
+	iLen += format(gText[iLen], sizeText, "<tr><td>Nuggets earned:</td><td><b>%s</b></td></tr>",  formatNumber(userNuggetAll[target]));
+	iLen += format(gText[iLen], sizeText, "<tr><td>Nuggets:</td><td><b>%s</b></td></tr>",  formatNumber(userNugget[target]));
+	iLen += format(gText[iLen], sizeText, "<tr><td>Kills:</td><td><b>%s</b></td></tr>",  formatNumber(userKills[target]));
+	iLen += format(gText[iLen], sizeText, "<tr><td>Deaths:</td><td><b>%s</b></td></tr>",  formatNumber(userDeaths[target]));
+	iLen += format(gText[iLen], sizeText, "<tr><td>Points:</td><td><b>%d</b></td></tr>", userPoints[target]);
+	iLen += format(gText[iLen], sizeText, "<tr><td>Resets:</td><td><b>%d</b></td></tr>", userReset[target]);
+	iLen += format(gText[iLen], sizeText, "<tr><td>Damage in all:</td><td><b>%s</b></td></tr>", formatNumber(userAllDmg[target]));
 	
-	iLen += format(gText[iLen], sizeText, "<tr><td>Kolor Hud:</td><td><b style=^"color: rgb(%d,%d,%d); text-shadow: 0 0 5px rgb(%d,%d,%d)^">%d,%d,%d</b></td></tr>", userHud[target][PLAYER_HUD_RED], userHud[target][PLAYER_HUD_GREEN], userHud[target][PLAYER_HUD_BLUE],userHud[target][PLAYER_HUD_RED], userHud[target][PLAYER_HUD_GREEN], userHud[target][PLAYER_HUD_BLUE],userHud[target][PLAYER_HUD_RED], userHud[target][PLAYER_HUD_GREEN], userHud[target][PLAYER_HUD_BLUE]);
+	iLen += format(gText[iLen], sizeText, "<tr><td>HUD color:</td><td><b style=^"color: rgb(%d,%d,%d); text-shadow: 0 0 5px rgb(%d,%d,%d)^">%d,%d,%d</b></td></tr>", userHud[target][PLAYER_HUD_RED], userHud[target][PLAYER_HUD_GREEN], userHud[target][PLAYER_HUD_BLUE],userHud[target][PLAYER_HUD_RED], userHud[target][PLAYER_HUD_GREEN], userHud[target][PLAYER_HUD_BLUE],userHud[target][PLAYER_HUD_RED], userHud[target][PLAYER_HUD_GREEN], userHud[target][PLAYER_HUD_BLUE]);
 	
 	iLen += format(gText[iLen], sizeText, "</table>")	;
 	iLen += format(gText[iLen], sizeText, "</html>");
 	
-	if(id != target) chatPrint(target, PREFIX_NORMAL, "Gracz^3 %s^1 przeglada twoje statystyki!", userName[id]);
+	if(id != target) chatPrint(target, PREFIX_NORMAL, "Player^3 %s^1 is looking at your stats!", userName[id]);
 	
-	show_motd(id, gText, formatm("Informacje o grcazu: %s",userName[target]));
+	show_motd(id, gText, formatm("About the player %s",userName[target]));
 	return PLUGIN_CONTINUE;
 }
 
@@ -3231,13 +3282,13 @@ public playerRandomInfo(){
 	if( iNum > 0 ){
 		new target = listPlayer[random(iNum)];
 		switch(random(7)){
-			case 0: chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 zabil juz lacznie^3 %d^1 osob!", userName[target], userKills[target]);
-			case 1: chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 zginal juz lacznie^3 %d^1 razy!", userName[target], userDeaths[target]);
-			case 2: chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 przegral juz lacznie^3 %dgodz %s%dmin %s%dsek^1!", userName[target],playedTime(target)/HOUR, (playedTime(target)/MINUTE)<10?"0":"",playedTime(target)/MINUTE%MINUTE, playedTime(target)%MINUTE<10?"0":"", playedTime(target)%MINUTE);
-			case 3: chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 zadal lacznie^3 %d^1 obrazen!", userName[target], userAllDmg[target]);
-			case 4: chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 odebral juz lacznie^3 %d^1 nagrod!", userName[target], userAllAward[target]);
-			case 5: chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 posiada^3 %d^1 punktow!", userName[target], userPoints[target]);
-			case 6: chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 poraz pierwszy zalogowal sie na serwer^3 %s!", userName[target], userFirstLogin[target]);
+			case 0: chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 has killed^3 %d^1 players in all!", userName[target], userKills[target]);
+			case 1: chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 has died^3 %d^1 times in all!", userName[target], userDeaths[target]);
+			case 2: chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 has played^3 %d h %s%d min %s%d s^1 in all!", userName[target],playedTime(target)/HOUR, (playedTime(target)/MINUTE)<10?"0":"",playedTime(target)/MINUTE%MINUTE, playedTime(target)%MINUTE<10?"0":"", playedTime(target)%MINUTE);
+			case 3: chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 has done^3 %d^1 damage in all!", userName[target], userAllDmg[target]);
+			case 4: chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 has taken^3 %d^1 rewards in all!", userName[target], userAllAward[target]);
+			case 5: chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 has^3 %d^1 points!", userName[target], userPoints[target]);
+			case 6: chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 first logged in on^3 %s!", userName[target], userFirstLogin[target]);
 		}
 	}	
 	

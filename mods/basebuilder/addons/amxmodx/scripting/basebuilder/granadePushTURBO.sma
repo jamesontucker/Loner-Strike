@@ -11,7 +11,7 @@
 
 #define TASK_GRANADE 555
 
-new const PLUGIN[] 		= 	"Push Granade"
+new const PLUGIN[] 		= 	"Push Grenade"
 new const AUTHOR[] 		= 	"KoRrNiK - amxx.pl/user/69614-korrnik/" 	
 
 new const colorGranade[] 	= 	{ 255, 255, 10 }

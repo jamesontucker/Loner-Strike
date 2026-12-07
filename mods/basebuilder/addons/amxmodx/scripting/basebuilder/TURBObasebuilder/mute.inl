@@ -13,12 +13,12 @@ public muteTrie(){
 
 
 public mutePlayerMenu(id){
-	new menu = menu_create("Menu mutowania:", "mutePlayerMenu_2");
+	new menu = menu_create("Mute menu:", "mutePlayerMenu_2");
 	
-	menu_additem(menu, "\wZmutuj \yGracza");
-	menu_additem(menu, "\wOdmutuj \yGracza");
+	menu_additem(menu, "\wMute a \yPlayer");
+	menu_additem(menu, "\wUnmute a \yPlayer");
 
-	menu_setprop(menu, MPROP_EXITNAME, "Wyjscie");
+	menu_setprop(menu, MPROP_EXITNAME, "Exit");
 
 	menu_display(id, menu, 0);
 	
@@ -38,12 +38,12 @@ public muteMenuType(id){
 
 	new target = userService[id];
 
-	new menu = menu_create(fmt("\yWybierz typ mute dla gracza\r %s", userName[target]), "muteMenuType_2");
+	new menu = menu_create(fmt("\yHow long to mute\r %s", userName[target]), "muteMenuType_2");
 
-	menu_additem(menu, "Na\y Mape");
-	menu_additem(menu, "Na\r Zawsze");
+	menu_additem(menu, "This\y Map");
+	menu_additem(menu, "For\r Good");
 		
-	menu_setprop(menu, MPROP_EXITNAME, "Wyjscie");
+	menu_setprop(menu, MPROP_EXITNAME, "Exit");
 
 	menu_display(id, menu, 0);
 			
@@ -56,7 +56,7 @@ public muteMenuType_2(id, menu, item){
 		new target = userService[id];
 			
 		if (!is_user_connected(target)) {
-			chatPrint(id, PREFIX_LINE, "Wybranego gracza nie ma juz na serwerze!");
+			chatPrint(id, PREFIX_LINE, "That player has left the server!");
 			return;
 		}
 		
@@ -64,24 +64,27 @@ public muteMenuType_2(id, menu, item){
 			case 0:{
 				TrieSetCell(userMutes[id], userName[target], 0);
 
-				chatPrint(id, PREFIX_LINE, "Zmutowales^4 na mape^1 gracza^3 %s^1.", userName[target]);
+				chatPrint(id, PREFIX_LINE, "You muted^4 for this map^1 the player^3 %s^1.", userName[target]);
 				
-				logBB(id, LOG_MUTE, "mute_player", "zmutowales sobie gracza [%s] na MAPE", userName[target]);
+				logBB(id, LOG_MUTE, "mute_player", "muted player [%s] for the MAP", userName[target]);
 			}
 			case 1:{
-				new queryData[128], tempId[2];
+				new queryData[256], safeName[67], safeTarget[67], tempId[2];
 				tempId[0] = id;
 				tempId[1] = target;
 				
-				format(queryData, sizeof(queryData) - 1, "INSERT INTO `mutedplayers` (`nameplayer`, `mutedplayer`) VALUES (^"%s^", ^"%s^");", userName[id], userName[target]);
+				sqlQuote(userName[id], safeName, sizeof(safeName) - 1);
+				sqlQuote(userName[target], safeTarget, sizeof(safeTarget) - 1);
+				
+				format(queryData, sizeof(queryData) - 1, "INSERT INTO `mutedplayers` (`nameplayer`, `mutedplayer`) VALUES ('%s', '%s');", safeName, safeTarget);
 	
 				SQL_ThreadQuery(sql, "saveStatsHandlerSql", queryData, tempId, sizeof(tempId));
 				
 				TrieSetCell(userMutes[id], userName[target], 1);
 	
-				chatPrint(id, PREFIX_LINE,  "Zmutowales^4 na zawsze^1 gracza^3 %s^1.", userName[target]);
+				chatPrint(id, PREFIX_LINE,  "You muted^4 for good^1 the player^3 %s^1.", userName[target]);
 				
-				logBB(id, LOG_MUTE, "mute_player", "zmutowales sobie gracza [%s] na ZAWSZE", userName[target]);
+				logBB(id, LOG_MUTE, "mute_player", "muted player [%s] for GOOD", userName[target]);
 			}
 		}
 			

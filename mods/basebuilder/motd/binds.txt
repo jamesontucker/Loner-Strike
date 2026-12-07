@@ -1,0 +1,4 @@
+<html><head><style>body{background:#111;color:#ddd;font:14px Verdana,sans-serif;margin:14px}h3{color:#ff003c}b{color:#fff}</style></head><body>
+<h3>Base Builder keys</h3>
+<b>E</b> (hold, on a block) grab and move it<br><b>Mouse buttons</b> (while holding it) closer, further<br><b>F</b> (on a block) copy it<br><b>Q</b> (while holding it) turn it<br><b>M</b> main menu<br><br>In the console:<br><b>bind x "moc"</b> your class's power<br><b>bind x "+jetpack"</b> jetpack, if you have it
+</body></html>

@@ -3128,6 +3128,39 @@ public task_tbag(tid)
 	}
 }
 
+// Where the enemy is only matters where a team plays for a place: bombs, hostages and the modes played
+// like them (pistols, Warcraft 3). Not in deathmatch or with one room or nothing to hold (Grenade War, the
+// arenas), everyone against everyone, or where a mode's plugin runs the bots
+bool:callouts_ok()
+{
+	if (teams_off() || dm_like() || g_SteeredMode)
+		return false
+	static const NONE[][] = { "grenadewar", "knife", "awp", "scoutz", "paintball", "fun", "br", "br_duo", "br_squads", "laststand" }
+	for (new i = 0; i < sizeof NONE; i++)
+		if (equal(g_ModeId, NONE[i]))
+			return false
+	return true
+}
+
+// A line that says where the enemy is, or how many, or how hurt ("1 t at b", "2 long", "theyre
+// mid"), which the other side mustn't read. The model's own lines; the written callouts are
+// always team chat
+bool:tells_place(const text[])
+{
+	if (!g_Regex)
+		return false
+	static Regex:rx = REGEX_PATTERN_FAIL, bool:made
+	new ret, err[64]
+	if (!made)
+	{
+		made = true
+		rx = regex_compile("\b(\d|one|two|three|four|five|both|all|couple|few)\s+((of them|guys?|ts?|cts?|enem\w+)\s+)?((is|are|still|just|was|were|pushing|coming|going|camping|hiding|rushing)\s+)*((at|in|on|from|near|to|by)\s+)?(the\s+)?(a|b|mid|middle|long|short|cat|cats|catwalk|tunnels?|tuns?|upper|lower|doors?|ramp|pit|lobby|palace|apps|apartments|banana|halls?|window|heaven|bridge|site|(ct|t) spawn|spawn)\b(?!\s+(lot|bit|few|sec|min|kill|time))|\b(saw|see|spotted|hes|he's|he is|theyre|they're|they are|enemy)\s+(\w+\s+){0,3}(at|in|on|near|by)\s+(the\s+)?(a|b|mid|long|short|cat|tunnels?|ramp|pit|palace|banana|site|(ct|t) spawn|spawn)\b|^^(a|b|mid|long|short|cat|ramp|(ct|t) spawn)\s*,?\s+(\d|one|two|three|hurt|lit|low)\b", ret, err, charsmax(err), "i")
+		if (rx < REGEX_OK)
+			log_amx("gm_ai_model: the callout check doesn't compile (%s)", err)
+	}
+	return rx >= REGEX_OK && regex_match_c(text, rx, ret) > 0
+}
+
 bool:team_section(const section[])
 {
 	static const TEAM[][] = { "teamkill", "teamkilled", "r_sorry_tk", "r_ok_tk", "teammate_clutch", "losing_streak_team", "winning_streak_team",
@@ -3442,6 +3475,8 @@ want(id, const section[], other, Float:base, Float:delay = -1.0, chain = 0, bool
 	if (!id || !is_user_connected(id) || !is_user_bot(id) || g_Career || !get_pcvar_num(g_pLevel) || bot_afk(id))
 		return
 	if (teams_off() && team_section(section))
+		return
+	if (equal(section, "callout", 7) && !callouts_ok())
 		return
 	new Float:now = get_gametime()
 	if (!chain && (now < g_NextAny || now < g_NextBot[id] || rate_capped(now)))
@@ -4391,6 +4426,14 @@ public task_say(task)
 	}
 	if (!text[0])
 		return
+	// the model telling everyone where the enemy is: the team's business (with no teams, or in a mode
+	// with no callouts, nobody's)
+	if (!team && g_PendRaw[slot] && tells_place(text))
+	{
+		if (!callouts_ok())
+			return
+		team = true
+	}
 	// (what it's speaking now: a bot answering it answers in that, when it can)
 	g_SaidLang[id] = g_PendLang[slot]
 	g_SaidLangAt[id] = get_gametime()
@@ -8228,6 +8271,8 @@ Float:info_heard(id, spot, const place[], bool:team, Float:extra, count)
 // How often this bot does its own thing when the team's told to go somewhere, on a pub
 Float:ignores_calls(bot)
 {
+	if (obey_always())
+		return 0.0
 	if (trait(bot, "style", "lurker") || trait(bot, "style", "roamer") || trait(bot, "style", "ninja"))
 		return 0.55
 	if (trait(bot, "style", "camper") || trait(bot, "style", "awper"))
@@ -9635,6 +9680,17 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 	replace_string(rest, charsmax(rest), " up and down", " updown")
 	replace_string(rest, charsmax(rest), "hide and seek", "hideandseek")
 	replace_string(rest, charsmax(rest), "hide & seek", "hideandseek")
+	// ("you go, b", as voice writes it: "you go b")
+	static const GOTO[][] = { "go, a", "go, b", "go, mid", "go, long", "go, short" }
+	for (new k = 0; k < sizeof GOTO; k++)
+	{
+		new at = contain(rest, GOTO[k]), l = strlen(GOTO[k])
+		if (at >= 0 && (at == 0 || rest[at - 1] == ' ') && !isalnum(rest[at + l]) && rest[at + l] != 39)
+		{
+			rest[at + 2] = ' '
+			replace_string(rest, charsmax(rest), "go  ", "go ")
+		}
+	}
 	replace_string(rest, charsmax(rest), " and ", ",")
 	replace_string(rest, charsmax(rest), " then ", ",")
 	replace_string(rest, charsmax(rest), "&", ",")
@@ -10049,7 +10105,10 @@ nearest_mate(human, const skip[], nskip)
 		pev(human, pev_origin, ho)
 	for (new i = 1; i <= MaxClients; i++)
 	{
-		if (i == human || !is_user_alive(i) || !is_user_bot(i) || get_user_team(i) != t || bot_afk(i) || g_AiState[i] || !can_answer(i, human))
+		if (i == human || !is_user_alive(i) || !is_user_bot(i) || get_user_team(i) != t || !can_answer(i, human))
+			continue
+		// (gm_botchat_obey 3: one writing an answer, or afk, still gets the order)
+		if (!obey_always() && (bot_afk(i) || g_AiState[i]))
 			continue
 		new bool:skipped
 		for (new k = 0; k < nskip; k++)
@@ -10692,6 +10751,7 @@ bool:answer_soon(bot, const what[], human, bool:team, Float:extra)
 }
 
 // How many times in a row this person has asked this bot for the same thing (within 25 s)
+new bool:g_FollowTold[33]                // its last order had it follow someone
 new g_RepFor[33], g_RepIt[33], g_RepN[33], Float:g_RepAt[33]
 
 asked_count(bot, human, it)
@@ -10794,7 +10854,7 @@ req_decide(bot, human, it, bool:named, section[], len)
 		copy(section, len, "r_req_mode")
 		return REQ_NOPE
 	}
-	if (match_like() && fun)
+	if (match_like() && fun && !obey_always())
 	{
 		copy(section, len, "r_req_match")
 		return REQ_NO
@@ -10816,7 +10876,8 @@ req_decide(bot, human, it, bool:named, section[], len)
 		copy(section, len, "r_req_nospray")
 		return REQ_NOPE
 	}
-	if (bot_afk(bot))
+	// (gm_botchat_obey 3: it's back at the keyboard for an order - req_do ends the afk)
+	if (bot_afk(bot) && !(obey_always() && !g_NoReleaseNative))
 		return REQ_NOPE
 	// still sore at them ("not after what you said")
 	if (grudge(bot, human) && it != I_RELEASE)
@@ -10855,14 +10916,14 @@ req_decide(bot, human, it, bool:named, section[], len)
 	}
 	// someone else's order taken a moment ago (go, follow, wait): most stick with the first
 	// call for a bit, as people do, and say so - not flip to whoever spoke last
-	if (it != I_SPRAY && !fun && g_ReqFor[bot] && g_ReqFor[bot] != human && get_gametime() - g_ReqSetAt[bot] < 10.0 && req_live(bot)
+	if (!obey_always() && it != I_SPRAY && !fun && g_ReqFor[bot] && g_ReqFor[bot] != human && get_gametime() - g_ReqSetAt[bot] < 10.0 && req_live(bot)
 		&& (g_ReqAct[bot] == I_GOTO || g_ReqAct[bot] == I_FOLLOW || g_ReqAct[bot] == I_COME || g_ReqAct[bot] == I_HOLD)
 		&& random_float(0.0, 1.0) < 0.7)
 	{
 		copy(section, len, "r_req_other")
 		return REQ_NO
 	}
-	if (random_float(0.0, 1.0) >= req_odds(bot, human, it, named))
+	if (!obey_always() && random_float(0.0, 1.0) >= req_odds(bot, human, it, named))
 	{
 		copy(section, len, it == I_HOLD ? "r_req_no_hold" : (it == I_FOLLOW || it == I_COME) ? "r_req_no_follow" : fun ? "r_req_no_fun" : "r_req_no")
 		// (in character: "im awping, no", "lurking rn", "pushing, after")
@@ -10942,6 +11003,9 @@ req_set(bot, human, it, arg, const place[], bool:team, bool:sayyes, bool:sayfail
 		g_ReqPrevFor[bot] = g_ReqFor[bot]
 		g_ReqPrevUser[bot] = g_ReqForUser[bot]
 	}
+	// the order before it is over, and what it still had coming (the second half of a stunt, the
+	// next step of a conga, a fake's other site) with it
+	req_stop_tasks(bot)
 	copy(g_ReqSite[bot], charsmax(g_ReqSite[]), it == I_GOTO ? g_CtxSite : "")
 	g_ReqAct[bot] = it
 	g_ReqArg[bot] = arg
@@ -10999,15 +11063,23 @@ req_clear(bot)
 {
 	g_ReqHoldEnd[bot] = 0.0
 	g_ReqAct[bot] = g_ReqFor[bot] = g_ReqPrevFor[bot] = 0
+	g_FollowTold[bot] = false
 	g_ReqWaitLive[bot] = false
 	g_ReqForce[bot] = false
 	g_ReqUntil[bot] = 0.0
 	remove_task(TASK_TIMER + bot)
+	remove_task(TASK_UTIL + bot)
+	req_stop_tasks(bot)
+}
+
+// What an order has still to do, called off
+req_stop_tasks(bot)
+{
+	g_ReqHoldEnd[bot] = 0.0
 	g_ReqWalk[bot] = false
 	g_ReqFakeTo[bot] = 0
 	g_ReqPush[bot] = 0
 	remove_task(TASK_FAKE + bot)
-	remove_task(TASK_UTIL + bot)
 	remove_task(TASK_REQ + bot)
 	remove_task(TASK_REQCHECK + bot)
 	remove_task(TASK_REQLIVE + bot)
@@ -11030,6 +11102,18 @@ req_do(bot, human, it, arg)
 	// gm_humanbots' own habits (a hold, a crouch, afk) give way to a person's order
 	if (g_HumanBots && !g_NoReleaseNative && it != I_SPRAY)
 		hb_release(bot)
+	// told to follow someone before, and this takes it elsewhere: the follow ends first (the brain
+	// goes back to a follow whenever the "go" pauses - a fight, a hold - or never leaves it, on a push)
+	new bool:follows = it == I_FOLLOW || it == I_PAIR || it == I_TRADE || (it == I_CONGA && arg)
+	new bool:stays = it == I_JUMP || it == I_CROUCH || it == I_SPRAY || it == I_SAYHI || it == I_SHOOT || it == I_LOOK
+	if (g_FollowTold[bot] && !stays)
+	{
+		g_FollowTold[bot] = false
+		if (g_Fork && !follows)
+			server_cmd("ls_bot %d release bc", bot)
+	}
+	if (follows)
+		g_FollowTold[bot] = true
 	switch (it)
 	{
 		case I_FOLLOW: server_cmd("ls_bot %d follow %d %d%s%s", bot, human, g_ReqUntil[bot] > 0.0 ? 30 : match_like() ? 45 : random_num(20, 40), force_arg(bot), long_arg(bot))
@@ -12322,6 +12406,7 @@ public task_clan_pairs()
 		for (new m = 1; m <= MaxClients; m++)
 			if (m != b && is_user_alive(m) && is_user_bot(m) && get_user_team(m) == get_user_team(b) && clanmates(b, m))
 			{
+				g_FollowTold[b] = true
 				server_cmd("ls_bot %d follow %d 30", b, m)
 				break
 			}
@@ -16161,7 +16246,7 @@ model_sighting(bot, out[], len)
 {
 	out[0] = 0
 	new bt = get_user_team(bot)
-	if (bt != 1 && bt != 2)
+	if ((bt != 1 && bt != 2) || !callouts_ok())
 		return
 	new Float:now = get_gametime(), who, n = 1, place[32], Float:at
 	if (now - g_BotSawAt[bot] < 30.0 && g_BotSawPlace[bot][0])
@@ -16868,6 +16953,19 @@ model_parse(bot)
 		model_done(bot, "", "contra")
 		return
 	}
+	// gm_botchat_obey 3: a teammate asked for something this plugin has no order for, and the model
+	// says no on its own: never a plain no, but why not ("idk how to do that one")
+	if (!g_AiAction[bot][0] && model_refuses(bot, said))
+	{
+		formatex(g_AiFirst[bot], charsmax(g_AiFirst[]), "%s (refused)", said)
+		g_CtxOther = g_AiHuman[bot]
+		copy(g_AiSection[bot], charsmax(g_AiSection[]), "r_req_unknown")
+		if (!pick_line(bot, "r_req_unknown", g_AiFallback[bot], charsmax(g_AiFallback[]), true))
+			g_AiFallback[bot][0] = 0
+		g_CtxOther = 0
+		model_done(bot, "", "refused")
+		return
+	}
 	// a yes in words to an order with no order picked ("ok, behind them"): the order the person
 	// asked for when that's clear (checked like a tag), else not its words - never a yes to nothing
 	if (!g_AiAction[bot][0] && model_fmt() >= 7)
@@ -16978,6 +17076,41 @@ Float:json_float(const s[])
 	new x = str_to_num(num[num[e + 1] == '+' ? e + 2 : e + 1])
 	num[e] = 0
 	return str_to_float(num) * floatpower(10.0, float(x))
+}
+
+// gm_botchat_obey 3: the model turned down a teammate's ask ("no crazy. just play"). Only a line
+// that asks for something to be done ("do something", "can you ...", "go ..."), not a question
+bool:model_refuses(bot, const said[])
+{
+	new human = g_AiHuman[bot]
+	if (!obey_always() || !g_Regex || teams_off() || !is_user_connected(human) || (is_user_bot(human) && !test_asker(human))
+		|| get_user_team(human) != get_user_team(bot))
+		return false
+	static Regex:no = REGEX_PATTERN_FAIL, Regex:ask = REGEX_PATTERN_FAIL, bool:made
+	new ret, err[64]
+	if (!made)
+	{
+		made = true
+		no = regex_compile("^^((ha)+h?|lol|lmao|eh+|um+|hm+|ok|dude|bro|man)?[ ,.]*(no+(?! (problem|prob|worries|money|idea|one|ammo|bullets))|nah+|nope|never|no way|not (now|today|doing|gonna|happening)|i wont|i won't|wont|won't|im not|i'm not|i refuse|do it (ur|your)self)\b|\bjust play\b|\bplay the game\b", ret, err, charsmax(err), "i")
+		ask = regex_compile("^^(hey|yo|ok|please|pls|everyone|everybody|guys|you guys|someone|somebody|all of you|team)?[ ,]*(((can|could|will|would) (you|u|someone|somebody|everyone|yall|we all)(?! (hear|see|understand|believe|tell))|i (want|need) (you|u|everyone)|you (should|go|guys|all|have to|need to)|lets|let's|please|pls)\b|(do|go|come|run|get|give|take|make|try|start|stop|keep|jump|crouch|dance|sing|say|shoot|kill|throw|drop|stand|sit|hide|hold|wait|camp|push|rush|follow|cover|help|show|lead|form|circle|climb|knife|act|pretend|be|buy|plant|defuse|turn|look|spin|walk|swim|fight|race|stay|move)\b(?! (you|u|they|we|i|he) (have|know|like|think|play|want)))", ret, err, charsmax(err), "i")
+		if (no < REGEX_OK || ask < REGEX_OK)
+			log_amx("gm_ai_model: the refusal check doesn't compile (%s)", err)
+	}
+	if (no < REGEX_OK || ask < REGEX_OK || regex_match_c(said, no, ret) <= 0)
+		return false
+	new asked[128]
+	strip_names(human, g_AiAsked[bot], asked, charsmax(asked))
+	// (the name and its comma first: "Reaper, do something crazy")
+	new names[4], cut = contain(asked, ",")
+	if (cut > 0 && cut < charsmax(asked))
+	{
+		new lead[128]
+		copy(lead, cut, asked)
+		if (named_bots(lead, names, 4, human))
+			copy(asked, charsmax(asked), asked[cut + 1])
+	}
+	trim(asked)
+	return regex_match_c(asked, ask, ret) > 0
 }
 
 // An order tag the model wrote: one of the fixed names, and on the [can] list it was given

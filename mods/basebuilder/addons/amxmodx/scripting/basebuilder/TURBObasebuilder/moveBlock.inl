@@ -52,10 +52,10 @@ public buildingInfo(id){
 			
 			if( canBeMoved(id, ent) && !isPlayer(ent)){
 				
-				if(userMoveAs[id] != id && isAdmin(id)) iLen += format(gText[iLen], sizeof(gText)-1-iLen,  "[ Przenosisz klocki jako: %s ]^n",userName[userMoveAs[id]] );
+				if(userMoveAs[id] != id && isAdmin(id)) iLen += format(gText[iLen], sizeof(gText)-1-iLen,  "[ Moving blocks as: %s ]^n",userName[userMoveAs[id]] );
 				
 				if( getOwner(ent) == 0 ){
-					iLen += format(gText[iLen], sizeof(gText)-1-iLen,  "Kliknij 'F' aby skopiowac^n");
+					iLen += format(gText[iLen], sizeof(gText)-1-iLen,  "Press 'F' to copy^n");
 					iLen += format(gText[iLen], sizeof(gText)-1-iLen, "-- ! --",pev(ent, pev_team) );
 					
 				}else{
@@ -64,13 +64,13 @@ public buildingInfo(id){
 						iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n[ %s ]", userName[getLastMover(ent)]);
 					}else{
 						if( !isPlayer(ent) && getRotateBlock(ent, 0))					
-							iLen += format(gText[iLen], sizeof(gText)-1-iLen, "Kliknij 'Q' aby obrocic^n");
+							iLen += format(gText[iLen], sizeof(gText)-1-iLen, "Press 'Q' to turn it^n");
 						iLen += format(gText[iLen], sizeof(gText)-1-iLen, "[ %s ]", userName[getMover(ent)]);
 					}
 				}
-				if( userClone[id] ) iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n[ Kopiujesz ]", userName[getMover(ent)]);
+				if( userClone[id] ) iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n[ Copying ]", userName[getMover(ent)]);
 				
-				if(userPushBlock[id]) iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n[ %s ]", userPushBlock[id] > 0 ? formatm("%d razy wolniej", floatround(userPushBlock[id])) : "");
+				if(userPushBlock[id]) iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n[ %s ]", userPushBlock[id] > 0 ? formatm("%d times slower", floatround(userPushBlock[id])) : "");
 				if( userBlocksUsed[id] > 0 && buildTime) iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n[ %d/%d ]", userBlocksUsed[id], (isSVip(id) ? bbCvar[cvarMoveMaxBlockSVip] : isVip(id) ? bbCvar[cvarMoveMaxBlockVip] : bbCvar[cvarMoveMaxBlock]));
 		
 				set_hudmessage(userHud[id][PLAYER_HUD_RED], userHud[id][PLAYER_HUD_GREEN], userHud[id][PLAYER_HUD_BLUE], cordx, cordy, 0, 0.1, 0.1, 0.1, 0.1);
@@ -83,19 +83,19 @@ public buildingInfo(id){
 					else set_hudmessage(255, 125, 25, cordx, cordy, 0, 0.1, 0.1, 0.1, 0.1);
 						
 					new zombie[33], human[33];
-					format(zombie, sizeof(zombie), "[ Klasa: %s ]", classesZombies[userClass[ent]][0]);
-					format(human, sizeof(human), "[ Klasa: %s ]", classesHuman[userClassHuman[ent]][0]);
+					format(zombie, sizeof(zombie), "[ Class: %s ]", classesZombies[userClass[ent]][0]);
+					format(human, sizeof(human), "[ Class: %s ]", classesHuman[userClassHuman[ent]][0]);
 						
-					iLen += format(gText[iLen], sizeof(gText)-iLen-1, "[ %s: %s#%04d | Zycie: %d ]^n%s", isVip(ent) ? "Vip" : "Gracz", userName[ent],userSqlId[ent],  get_user_health(ent), get_user_team( ent) == USER_ZOMBIE ? zombie : human);
+					iLen += format(gText[iLen], sizeof(gText)-iLen-1, "[ %s: %s#%04d | Health: %d ]^n%s", isVip(ent) ? "Vip" : "Player", userName[ent],userSqlId[ent],  get_user_health(ent), get_user_team( ent) == USER_ZOMBIE ? zombie : human);
 					if(has_flag(id, "a")) iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n~ [AFK: %0.2f%%] ~^n", userAfkValue[ ent ]);
 					if(userDeathPrice[ent][PRICE_START] && !userDeathPrice[ent][PRICE_LOST]){
-						iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n[ Placi: %d Brylek | Godowanie: %s ]^n", userDeathPrice[ent][PRICE_DEATH], userDeathPrice[ent][PRICE_GOD] ? "Tak" : "Nie");
+						iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n[ Pays: %d nuggets | God spots: %s ]^n", userDeathPrice[ent][PRICE_DEATH], userDeathPrice[ent][PRICE_GOD] ? "Yes" : "No");
 						if(userDeathPrice[ent][PRICE_CLASS] == class_TOTAL)
-							iLen += format(gText[iLen], sizeof(gText) - iLen - 1, "[ Wszystkie Zombie | ");
+							iLen += format(gText[iLen], sizeof(gText) - iLen - 1, "[ All zombies | ");
 						else iLen += format(gText[iLen], sizeof(gText) - iLen - 1, "[ Zombie: %s | ", classesZombies[userDeathPrice[ent][PRICE_CLASS]][0]);
 						if(userDeathPrice[ent][PRICE_TIME] == 0)
-							iLen += format(gText[iLen], sizeof(gText) - iLen - 1, "Czas: Cala Runda ]^n");
-						else iLen += format(gText[iLen], sizeof(gText) - iLen - 1, "Czas: %d:%s%d ]^n",userDeathPrice[ent][PRICE_TIME]/60, (userDeathPrice[ent][PRICE_TIME]%60 < 10 ? "0" : ""), userDeathPrice[ent][PRICE_TIME]%60);
+							iLen += format(gText[iLen], sizeof(gText) - iLen - 1, "Time: whole round ]^n");
+						else iLen += format(gText[iLen], sizeof(gText) - iLen - 1, "Time: %d:%s%d ]^n",userDeathPrice[ent][PRICE_TIME]/60, (userDeathPrice[ent][PRICE_TIME]%60 < 10 ? "0" : ""), userDeathPrice[ent][PRICE_TIME]%60);
 					}
 					show_hudmessage(id, "%s", gText);
 				}
@@ -115,7 +115,7 @@ public hookEnt(id){
 	}
 	
 	if (id != userMoveAs[id] && userMoveAs[id] && userAllowBuild[id]){
-		chatPrint(id, PREFIX_NORMAL, "Przenosisz klocki jako^3 %s", userName[userMoveAs[id]]);
+		chatPrint(id, PREFIX_NORMAL, "You're moving blocks as^3 %s", userName[userMoveAs[id]]);
 	}
 	
 	
@@ -124,7 +124,7 @@ public hookEnt(id){
 			if( getOwner(ent) == 0 || userClone[id] ){
 				if( userBlocksUsed[id] >= (isSVip(id) ? bbCvar[cvarMoveMaxBlockSVip] : isVip(id) ? bbCvar[cvarMoveMaxBlockVip] : bbCvar[cvarMoveMaxBlock]) ){
 					set_dhudmessage(255, 0, 0, -1.0, 0.40, 0, 6.0, 3.0);
-					show_dhudmessage(id, " Uzyto maxymalna ilosc blokow ");				
+					show_dhudmessage(id, " You've used every block you can ");				
 					return PLUGIN_CONTINUE;
 				}
 				if(!isSuperAdmin(id) && buildTime)
@@ -173,7 +173,7 @@ public selectAimingMoveAs(id){
 		}
 		if (userMoveAs[id] != ent){
 			userMoveAs[id] = ent;
-			chatPrint(id, PREFIX_NORMAL, "Przenosisz klocki jako^3 %s", userName[userMoveAs[id]]);
+			chatPrint(id, PREFIX_NORMAL, "You're moving blocks as^3 %s", userName[userMoveAs[id]]);
 		}
 		return PLUGIN_CONTINUE;
 	}
@@ -303,7 +303,7 @@ public buildingBuild(id){
 			if( userClone[id] && !isPlayer(userGrab[id])){
 				if( userBlocksUsed[id] >= (isSVip(id) ? bbCvar[cvarMoveMaxBlockSVip] : isVip(id) ? bbCvar[cvarMoveMaxBlockVip] : bbCvar[cvarMoveMaxBlock])){
 					set_dhudmessage(255, 0, 0, -1.0, 0.40, 0, 6.0, 3.0);
-					show_dhudmessage(id, " Uzyto maxymalna ilosc blokow ");	
+					show_dhudmessage(id, " You've used every block you can ");	
 				}else {
 					
 					new cloneEnt = createClone(userGrab[id]);
@@ -345,13 +345,13 @@ public buildingBuild(id){
 	}
 	if( (pev(id, pev_button)& IN_ATTACK) ){
 		if( userGrab[id] != 0 ){
-			if(!userWarningHudStart[id]) client_print(id, print_center, "--Oddalanie--");
+			if(!userWarningHudStart[id]) client_print(id, print_center, "--Further--");
 			userLength[id] += userLength[id] > 150 ? (userLength[id] > 700? 10.0:7.0) : 1.5;
 		}
 	}
 	if( (pev(id, pev_button) & IN_ATTACK2) ){
 		if( userGrab[id] != 0 ){
-			if(!userWarningHudStart[id]) client_print(id, print_center, "--Przyblizanie--");
+			if(!userWarningHudStart[id]) client_print(id, print_center, "--Closer--");
 			userLength[id] -= userLength[id] > 150 ? (userLength[id] > 700? 10.0:7.0) : 1.5;		
 		}
 	}
@@ -415,8 +415,8 @@ public impulsePush(id){
 	userPushBlock[id] += 2.0;
 	if(userPushBlock[id] > 6.0){
 		userPushBlock[id]  = 0.0;
-		chatPrint(id, PREFIX_LINE, "Przesuwasz klocki normalnie ");
-	} else chatPrint(id, PREFIX_LINE, "Przesuwasz klocki wolniej o^3 %d razy", floatround(userPushBlock[id]));
+		chatPrint(id, PREFIX_LINE, "You move blocks at normal speed ");
+	} else chatPrint(id, PREFIX_LINE, "You move blocks^3 %d times^1 slower", floatround(userPushBlock[id]));
 	
 	return PLUGIN_HANDLED;
 }
@@ -426,7 +426,7 @@ public impulseClone(id){
 	if(isPlayer(userGrab[id])) return PLUGIN_CONTINUE;
 	
 	if (!isAdmin(id) && userCloned[id] >= (isSVip(id) ? bbCvar[cvarMoveMaxBlockSVip] : isVip(id) ? bbCvar[cvarMoveMaxBlockVip] : bbCvar[cvarMoveMaxBlock])){
-		chatPrint(id, PREFIX_NORMAL, "Osiagnales juz limit blokow!");
+		chatPrint(id, PREFIX_NORMAL, "You've reached the block limit!");
 		return PLUGIN_HANDLED;
 	}
 	userClone[id] = !userClone[id];
