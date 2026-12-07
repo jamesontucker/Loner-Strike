@@ -84,6 +84,14 @@ const readOpen = (): Record<string, boolean> => {
     return {};
   }
 };
+/** Every section as it starts again (for a weapon just made). */
+export const forgetOpen = () => {
+  try {
+    localStorage.removeItem(OPEN_KEY);
+  } catch {
+    /* not kept */
+  }
+};
 /** Which sections are open: as they were left, else as they start (both studios'). */
 export function useOpen() {
   const [left, setLeft] = useState(readOpen);
@@ -96,7 +104,7 @@ export function useOpen() {
       /* not kept */
     }
   };
-  return { isOpen: (k: string, first = true) => left[k] ?? first, toggle };
+  return { isOpen: (k: string, first: boolean) => left[k] ?? first, toggle };
 }
 
 export function Section({ id, title, hint, open, onToggle, problems, children }: { id: string; title: string; /** beside the title: what's inside */ hint?: string; open: boolean; onToggle: (o: boolean) => void; problems: number; children: ReactNode }) {
@@ -165,11 +173,10 @@ export function WeaponForm({ w, limits, bases, picked, problems, onChange, readO
     const lim = r(k as string);
     return <Num value={w[k] as number} onChange={(v) => set(k, v as never)} min={lim.min} max={lim.max} step={opts.step ?? (lim.whole ? 1 : 0.01)} unit={opts.unit} sliderMax={opts.sliderMax} label={tx(`key.${k}`)} />;
   };
-  /** a folding section: open at first or not, and always while something in it needs fixing */
-  const used = { projectile: w.projectile !== "none" || w.effect !== "none", spread: true, hud: false, files: !!(w.model_v || w.model_p || w.model_w || w.snd_fire || w.snd_reload) } as Record<string, boolean>;
+  /** a folding section: only the name and kind are open at first, and one with something to fix */
   const fold = (id: string, keys: string[]) => {
     const n = count(keys);
-    return { id, problems: n, open: isOpen(id, (used[id] ?? true) || n > 0), onToggle: (o: boolean) => toggle(id, o) };
+    return { id, problems: n, open: isOpen(id, id === "look" || id === "itemname" || n > 0), onToggle: (o: boolean) => toggle(id, o) };
   };
   const words = (k: string, list: string[]) => list.map((x) => tx(`${k}.${x}`)).join("|");
   const base = bases.find((b) => b.name === picked?.base);

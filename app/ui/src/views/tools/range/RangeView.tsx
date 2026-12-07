@@ -10,7 +10,7 @@ import { loadKit, type Kit } from "./kits";
 import { isOn, useLayers } from "./layers";
 import { RangeSim, type Act, type Event, type Setup } from "./sim";
 import { RangeStage, type Angle, type Kits, type Turned, type View } from "./stage";
-import { SoundPlayer } from "./sounds";
+import { isMuted, SoundPlayer, useMuted } from "./sounds";
 import "./range.css";
 import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "range");
@@ -59,8 +59,13 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
   const player = useRef<SoundPlayer | null>(null);
   const sound = (file: string) => {
     const f = file || now.current.baseSound;
-    if (f && !quiet.current) (player.current ??= new SoundPlayer()).play(soundUrl(f));
+    if (f && !quiet.current && !isMuted()) (player.current ??= new SoundPlayer()).play(soundUrl(f));
   };
+
+  const muted = useMuted();
+  useEffect(() => {
+    if (muted) player.current?.hush();
+  }, [muted]);
 
   // what it'll fire with, read before it's fired
   const heard = setup.w && !loading ? setup.w.snd_fire.trim() || baseSound || "" : "";

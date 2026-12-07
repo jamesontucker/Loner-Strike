@@ -192,7 +192,10 @@ test("the sheets fit a phone", async ({ page }) => {
   await see("play", () => page.getByRole("button", { name: /play|Play it/ }).first().click());
   await page.locator('[data-tab="where"]').click();
   await page.getByRole("tabpanel").getByText("More", { exact: true }).click();
-  await see("a mode", () => page.getByRole("button", { name: "See every mode" }).click());
+  // (a mode's whole list is the Modes tab)
+  await page.getByRole("button", { name: "See every mode" }).click();
+  await expect(page.getByTestId("studio-modes")).toBeVisible();
+  expect(await sticksOut(page), "the modes").toEqual([]);
 });
 
 /** Safari's engine only stops at fields with Tab unless macOS's keyboard navigation is on; Option turns that

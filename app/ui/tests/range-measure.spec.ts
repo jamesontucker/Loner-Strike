@@ -1,7 +1,7 @@
 // The range's measurements: every number drawn is what the simulation then does.
 import { fakeModels } from "./range-models";
 import { expect, test, type Page } from "@playwright/test";
-import { classStatus, cls, fakeStudios, slot, weapon, weaponStatus } from "./studio-fakes";
+import { classStatus, cls, fakeStudios, slot, weapon, weaponStatus, openSections } from "./studio-fakes";
 
 const gun = (o: Record<string, unknown> = {}) => weapon("gun", { spread: "laser", damage: 40, clip: 30, reserve: 90, rate: 0.1, fire_mode: "semi", range_mod: 0.7, range: 8192, headshot: 4, recoil: 0, ...o });
 /** what's said for a setup with everything on, and what really happens when it fires */
@@ -79,6 +79,7 @@ test("pushes: how far and how high", async ({ page }) => {
 });
 
 test("on the page: switched on they're drawn and follow an edit, switched off they're gone; a setting in hand shows its own", async ({ page }) => {
+  await openSections(page);
   await fakeStudios(page, { weapons: weaponStatus({ weapons: [gun({ spread: "cone", spread_deg: 2 })] }), classes: classStatus({ classes: [cls("scout", { abilities: [slot("use")] })] }) });
   await fakeModels(page);
   await page.goto("/tools-dev.html?open=weapons");
@@ -91,7 +92,7 @@ test("on the page: switched on they're drawn and follow an edit, switched off th
   await expect(says).toHaveAttribute("data-says", /Spread 2°/);
   await expect(page.locator(".rg-read")).toContainText("Distance: 5.1 m");
   await page.keyboard.press("Escape");
-  await page.getByRole("spinbutton", { name: "Cone (number)" }).fill("5");
+  await page.getByRole("spinbutton", { name: "Cone (number)", exact: true }).fill("5");
   await expect(says).toHaveAttribute("data-says", /Spread 5°/);
   // no two words over each other
   const boxes = await page.locator(".rg-say:not([hidden])").evaluateAll((l) => l.map((e) => e.getBoundingClientRect()).map((r) => [r.left, r.top, r.right, r.bottom]));
@@ -101,8 +102,8 @@ test("on the page: switched on they're drawn and follow an edit, switched off th
   await pop.getByLabel("All measurements").uncheck();
   await page.keyboard.press("Escape");
   await expect(page.locator(".rg-say, .rg-read")).toHaveCount(0);
-  await page.getByRole("spinbutton", { name: "Cone (number)" }).focus();
+  await page.getByRole("spinbutton", { name: "Cone (number)", exact: true }).focus();
   await expect(says).toHaveAttribute("data-says", /^Spread 5°/);
-  await page.getByRole("spinbutton", { name: "Cone (number)" }).blur();
+  await page.getByRole("spinbutton", { name: "Cone (number)", exact: true }).blur();
   await expect(page.locator(".rg-say")).toHaveCount(0);
 });

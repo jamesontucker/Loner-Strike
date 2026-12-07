@@ -10,6 +10,7 @@
 .rg-top .vm-anchor { margin-inline-start: auto; }
 .rg-top .seg { background: var(--panel); }
 .rg-top .btn.small { min-height: 28px; }
+.rg-mute { display: inline-grid; place-items: center; padding-inline: 8px; }
 .rg-inset { position: absolute; width: min(150px, 26%); aspect-ratio: 1 / 1.15; border: 1px solid rgba(0, 0, 0, 0.55); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2); pointer-events: none; }
 .rg-inset-fp { top: 44px; right: 10px; }
 .rg-inset-side { bottom: 34px; right: 10px; }

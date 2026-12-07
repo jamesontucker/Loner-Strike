@@ -13,7 +13,7 @@
 // on it (its start page for a bare "<tool>"), so a tool only has to read useToolArg() when it
 // mounts. The app's unsaved-edits check (store.ts useDirty) is asked first.
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { create } from "zustand";
 import { confirmLeave, forgetUnsavedEdits, hasUnsavedEdits, isPageEntry, useNav } from "../../../store";
 import { useToolPage } from "../../../stores/toolPage";
@@ -129,9 +129,30 @@ let kick = () => {};
  *  tabs, "studio:<id>" and "studio:<id>/<tab>"): going between them loses no edits. */
 const sameEdits = (a: string, b: string) => a.startsWith("studio:") && a.split("/")[0] === b.split("/")[0];
 
+// a tool's pages that share its unsaved edits (a studio's Modes tab): the tool goes between them itself
+const steps = new Map<string, (arg: string) => boolean>();
+/** A tool says how it goes between pages of its own without starting over, so nothing in it is lost (true:
+ *  it's there now; `arg` is the address after "<tool>:"). Crumbs, Back and Forward then don't ask. */
+export function useToolSteps(tool: string, go: (arg: string) => boolean) {
+  const ref = useRef(go);
+  ref.current = go;
+  useEffect(() => {
+    const f = (arg: string) => ref.current(arg);
+    steps.set(tool, f);
+    return () => {
+      if (steps.get(tool) === f) steps.delete(tool);
+    };
+  }, [tool]);
+}
+const stepTo = (address: string) => {
+  const a = parseAddress(address);
+  return a.tool === useToolPage.getState().tool && !!steps.get(a.tool)?.(a.arg);
+};
+
 /** Goes to an address from a crumb or Back: asks first about unsaved edits. */
 async function leaveTo(address: string, ask: ReturnType<typeof useConfirm>) {
   if (address === here()) return;
+  if (stepTo(address)) return;
   if (sameEdits(address, here())) return openAddress(address, true);
   // (the question's sheet takes its history entry off as it closes; confirmLeave waits for that
   // and forgets the edits left behind, so that step can't bring this page straight back)
@@ -214,7 +235,7 @@ export function useToolsShell(startFrom: (address: string | null) => void) {
       const to = e.state as ToolsEntry | null;
       if (!isPageEntry(to) || to.section !== "tools" || !to.tools || useNav.getState().section !== "tools") return;
       const now = here();
-      if (to.tools === now) return;
+      if (to.tools === now || stepTo(to.tools)) return;
       if (hasUnsavedEdits() && !sameEdits(to.tools, now)) {
         asking = true;
         const leave = await ask(tx("leaveWithoutSavingChanges"), { ok: tx("leave"), danger: true });
@@ -347,10 +368,12 @@ export function Breadcrumbs() {
   const ask = useConfirm();
   const trail = useTrail();
   if (trail.length < 2) return null;
-  const up = [...trail].reverse().find((c) => c.address)?.address ?? null;
+  // (a tool names what's open in it, a class or a weapon, without a page of its own for it: the tool's
+  // crumb is then where you are already. Back is the next one up, and that crumb does what Back does.)
+  const back = () => goBack([...trail].reverse().find((c) => c.address && c.address !== here())?.address ?? null, ask);
   return (
     <nav className="tools-crumbs" aria-label={tx("whereTools")}>
-      <button type="button" className="tools-back" title={tx("backMousesBackButton", { BACK_KEY: backKey() })} aria-label={tx("back")} onClick={() => goBack(up, ask)}>
+      <button type="button" className="tools-back" title={tx("backMousesBackButton", { BACK_KEY: backKey() })} aria-label={tx("back")} onClick={back}>
         <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
           <path d="M15 6l-6 6 6 6" />
         </svg>
@@ -361,7 +384,7 @@ export function Breadcrumbs() {
           <li key={i}>
             {i > 0 && <Chevron />}
             {c.address ? (
-              <button type="button" className="tools-crumb" title={c.title} onClick={() => void leaveTo(c.address!, ask)}>
+              <button type="button" className="tools-crumb" title={c.title} onClick={() => (c.address === here() ? back() : void leaveTo(c.address!, ask))}>
                 {c.label}
               </button>
             ) : (

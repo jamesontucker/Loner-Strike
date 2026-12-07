@@ -364,7 +364,8 @@
     "addTo": "Weapons in {{mode}}",
     "addOk": "Done",
     "takeOut": "Take out {{name}}",
-    "offersNone": "None"
+    "offersNone": "None",
+    "howSpawn": "Players get these every time they spawn."
   },
   "send": {
     "title": "Send my weapons to…",
@@ -816,6 +817,9 @@
     "saved": "{{name}} is in. It loads with the next map: players type /weapons to buy it.",
     "savedSpawn": "{{name}} is in. It loads with the next map, and players get it each spawn.",
     "savedOff": "{{name}} isn't in any mode now.",
-    "failed": "{{mode}} wasn't saved: {{why}}"
-  }
+    "failed": "{{mode}} wasn't saved: {{why}}",
+    "savedMany": "{{name}} are in. They load with the next map: players type /weapons to buy them."
+  },
+  "howBuy": "In the game, say /weapons to buy it.",
+  "howSpawn": "In the game, players get it every time they spawn."
 }

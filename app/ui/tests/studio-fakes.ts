@@ -63,6 +63,10 @@ const viz = (name: string) => ({
   },
 });
 
+/** Weapon Studio's sections all open, as if left that way (a new weapon's still start closed). */
+export const openSections = (page: Page) =>
+  page.addInitScript(() => localStorage.setItem("ls.studio.sections", JSON.stringify(Object.fromEntries(["look", "itemname", "projectile", "damage", "ammo", "firing", "spread", "files", "buying", "kind", "item", "effects", "physics", "hitscan", "behaviors"].map((k) => [k, true])))));
+
 /** Both studios' routes; what's sent to save is kept. */
 export async function fakeStudios(page: Page, o: { weapons?: unknown; classes?: unknown; live?: Record<string, unknown> } = {}) {
   const sent: Record<string, Record<string, unknown>[]> = { weapons: [], classes: [], weaponModes: [], classModes: [] };

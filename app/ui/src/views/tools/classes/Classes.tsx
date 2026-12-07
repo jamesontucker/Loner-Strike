@@ -5,9 +5,10 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useToolArg } from "../../../stores/tools";
 import { useDirty, useNav, useSaveOnQuit } from "../../../store";
 import { DOCS_URL } from "../../DocsLink";
-import { BusyButton, LoadError, Sheet, useConfirm, useToast } from "../../../ui";
+import { BusyButton, LoadError, Segmented, Sheet, useConfirm, useToast } from "../../../ui";
 import { Loading } from "../common";
 import { ActionBar } from "../common/ActionBar";
 import { MenuButton, type MenuItem } from "../common/Menu";
@@ -18,12 +19,13 @@ import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts
 import { PickSheet } from "../common/PickSheet";
 import { listGraphs } from "../studio/studioApi";
 import { useResetDefaults } from "../common/resetDefaults";
-import { useToolCrumbs } from "../common/shell";
+import { useReportAddress } from "../common/address";
+import { useToolCrumbs, useToolSteps } from "../common/shell";
 import { checkClasses, classStatus, liveStatus, listsOf, modesStatus, plain, remixClass, saveClasses, saveModeClasses, tryInGame, type Checked, type Class, type ModeLists, type Problem, type Status } from "./classesApi";
 import { ClassList, Face } from "./ClassList";
 import { ClassStage, type MenuRow, type StageHandle } from "./ClassStage";
 import { Editor } from "./Editor";
-import { ModeSheet } from "./ModeSheet";
+import { ModesTab } from "./ModesTab";
 import { Gallery } from "./parts";
 import { PlaySheet } from "./PlaySheet";
 import { SendClasses } from "./SendClasses";
@@ -39,6 +41,8 @@ const tx = (k: string, v?: Vars) => tr(k, v, "classes");
 
 const kit = (k: string, v?: Vars) => tr(`kit.${k}`, v, "toolsCommon");
 
+/** the Modes tab's address */
+const MODES = "/modes";
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 
 /** Number fields left empty or not a number: "Type a number." under each. */
@@ -98,6 +102,10 @@ export default function Classes() {
   const graphs = useQuery({ queryKey: ["tools", "studio", "graphs"], queryFn: () => listGraphs(), staleTime: 30_000, retry: false });
   const mine = new Set((Array.isArray(graphs.data?.graphs) ? graphs.data.graphs : []).map((g) => g.id));
   const [tab, setTab] = useState<TabId>("look");
+  // (the Modes tab is a step of its own, so Back and the crumbs go between the two; the edits stay)
+  const [part, setPart] = useState<"classes" | "modes">(useToolArg() === MODES ? "modes" : "classes");
+  useReportAddress("classes", part === "modes" ? `classes:${MODES}` : null);
+  useToolSteps("classes", (to) => (to === "" || to === MODES) && (setPart(to ? "modes" : "classes"), true));
   const [list, setList] = useState<Class[] | null>(null);
   const [saved, setSaved] = useState<Class[] | null>(null);
   const [sel, setSel] = useState(0);
@@ -107,7 +115,6 @@ export default function Classes() {
   const [checked, setChecked] = useState<Checked | null>(null);
   const [checkError, setCheckError] = useState<string | null>(null);
   const [sheet, setSheet] = useState<"" | "new" | "send" | "play" | "list" | "modes">("");
-  const [modeSheet, setModeSheet] = useState<{ start?: string } | null>(null);
   /** the modes' class lists changed here, by mode: like the classes, they wait for Save */
   const [edits, setEdits] = useState<Record<string, ModeLists>>({});
   /** the mode whose pick menu is on show (the last one it was put in) */
@@ -204,7 +211,7 @@ export default function Classes() {
   const box = useRoom();
   useSaveOnQuit("classes", async () => !list || put(list, true), () => void discardDraft("classes"));
   useDraft("classes", dirty, () => (list && !numberProblems(list).length ? { name: draftText("yourClasses"), data: { game: draftGame, list, modes: edits } } : null));
-  useToolCrumbs("classes", shown ? [{ label: shown.display || shown.name }] : null);
+  useToolCrumbs("classes", part === "modes" ? [{ label: tx("part.modes") }] : shown ? [{ label: shown.display || shown.name }] : null);
 
   if (status.isPending) return <Loading text={tx("reading")} />;
   if (status.isError) return <LoadError text={errorText(status.error, tx("couldntRead"))} onRetry={() => status.refetch()} />;
@@ -251,6 +258,14 @@ export default function Classes() {
     const more = only.length ? came.filter((id) => !only.includes(id)) : [];
     if (c && more.length) setList(list.map((x) => (x === c ? { ...x, modes: [...only, ...more].join(" ") } : x)));
     if (came.length) setMenuMode(came[0]);
+  };
+  /** A mode's whole list (the Modes tab). */
+  const setLists = (id: string, l: ModeLists) => {
+    const came = l.classes.map((x) => x.class).filter((n) => !modeList?.find((m) => m.id === id)?.classes.some((x) => x.class === n));
+    editMode(id, () => l);
+    // (as in setModes: one's own "only in these modes" mustn't keep it out of one it's put in)
+    const kept = (x: Class) => came.includes(x.name) && x.modes.trim() !== "" && !x.modes.split(/[\s,]+/).includes(id);
+    if (list.some(kept)) setList(list.map((x) => (kept(x) ? { ...x, modes: `${x.modes.trim()} ${id}` } : x)));
   };
   const everyone = () => {
     if (c && c.team !== "any") setList(list.map((x) => (x === c ? { ...x, team: "any" } : x)));
@@ -301,6 +316,7 @@ export default function Classes() {
     const e = errors[0];
     const i = list.findIndex((x) => x.name === e?.at);
     if (i >= 0) pick(i);
+    setPart("classes");
     if (e) setTab(tabOf(e.field));
   };
   const remixIt = (name: string) =>
@@ -435,7 +451,16 @@ export default function Classes() {
       )}
       {checkError && <p className="cs-error">{checkError}</p>}
 
-      <div className="cl-box" ref={box}>
+      <div className="tl-head cs-head-row">
+        <Segmented label={tx("part.label")} values="classes modes" labels={[tx("part.classes"), tx("part.modes")].join("|")} current={part} onPick={(v) => setPart(v as "classes" | "modes")} />
+        <p className="cs-target" role="note">
+          {tx("whatIsIt")}
+        </p>
+      </div>
+
+      {part === "modes" && (modes.isError ? <LoadError text={errorText(modes.error, tx("couldntRead"))} onRetry={() => modes.refetch()} /> : !modeList || !modes.data ? <Loading text={tx("modes.reading")} /> : <ModesTab modes={modeList} classes={all} choices={modes.data} changed={changedModes(edits).map((m) => m.id)} start={menuMode} onPick={setMenuMode} onChange={setLists} />)}
+
+      {part === "classes" && <div className="cl-box" ref={box}>
         {!shown && !st.installed.length ? (
           <section className="panel cl-first">
             <h3>{tx("startTitle")}</h3>
@@ -504,7 +529,7 @@ export default function Classes() {
                       onEveryone={everyone}
                       onSave={save}
                       onRemove={(id) => setModes(inIds.filter((x) => x !== id))}
-                      onMode={(id) => (id && setMenuMode(id), setModeSheet({ start: id }))}
+                      onMode={(id) => (id && setMenuMode(id), setPart("modes"))}
                       onServers={c && !st.server ? () => onceSaved(() => setSheet("send")) : undefined}
                     />
                   )}
@@ -513,7 +538,7 @@ export default function Classes() {
             )}
           </div>
         )}
-      </div>
+      </div>}
 
       {resetter.sheet}
       {sheet === "new" && (
@@ -549,7 +574,6 @@ export default function Classes() {
           onClose={() => setSheet("")}
         />
       )}
-      {modeSheet && modeList && modes.data && <ModeSheet modes={modeList} classes={all} choices={modes.data} start={modeSheet.start} onChange={(id, l) => editMode(id, () => l)} onClose={() => setModeSheet(null)} />}
 
       {(list.length > 0 || dirty || st.installed.length > 0) && (
         <ActionBar

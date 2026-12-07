@@ -1,0 +1,247 @@
+// Getting around the studios: Back and the breadcrumbs always go somewhere (asking first about unsaved
+// edits), the Modes tabs are steps that keep what's unsaved, a new weapon starts simple and Automatic, the
+// save bar is at the window's bottom under a short page, the range's sound is muted and stays so, and Game
+// Mode Studio keeps weapons' logic apart from modes. Routes faked: it runs with Vite alone.
+import { expect, test, type Page } from "@playwright/test";
+import { fakeModels } from "./range-models";
+import { cls, classStatus, fakeStudios, weapon, weaponStatus } from "./studio-fakes";
+
+async function open(page: Page, at: string, o: Parameters<typeof fakeStudios>[1] = {}) {
+  const sent = await fakeStudios(page, o);
+  await fakeModels(page);
+  await page.goto(`/tools-dev.html?open=${at}`);
+  return sent;
+}
+const part = (page: Page, name: string) => page.getByRole("group", { name: "Part", exact: true }).getByRole("button", { name, exact: true });
+const crumbs = (page: Page) => page.locator(".tools-crumbs");
+const back = (page: Page) => crumbs(page).getByRole("button", { name: "Back" });
+const bar = (page: Page) => page.locator(".tl-actionbar");
+const overview = (page: Page) => expect(page.locator(".tools-cards").first()).toBeVisible();
+
+for (const [tool, label, tab] of [["weapons", "Weapon Studio", "Weapons & items"], ["classes", "Class Studio", "Classes"]] as const) {
+  test(`${label}: Back and the breadcrumb leave the Modes tab, and what's unsaved stays`, async ({ page }, info) => {
+    await open(page, tool);
+    const modes = page.getByTestId("studio-modes");
+    for (const leave of [back(page), crumbs(page).getByRole("button", { name: label })]) {
+      await part(page, "Modes").click();
+      await modes.getByRole("option", { name: /Classic/ }).click();
+      await modes.locator(".ws-add").click();
+      await page.getByRole("dialog").getByRole("checkbox").first().click();
+      await page.getByRole("dialog").getByRole("button", { name: "Done" }).click();
+      await page.screenshot({ path: info.outputPath("modes.png") });
+      await leave.click();
+      await expect(modes).toHaveCount(0);
+      await expect(part(page, tab)).toHaveAttribute("aria-pressed", "true");
+      await expect(page.locator(".sheet")).toHaveCount(0);
+    }
+    // (checked, then unchecked again)
+    await expect(bar(page)).toContainText("No unsaved changes");
+    await page.goBack();
+    await expect(modes).toBeVisible();
+    // opened again on the tab it was left on, with nothing before it
+    await page.evaluate(() => history.replaceState(null, ""));
+    await page.reload();
+    await expect(modes).toBeVisible();
+    await back(page).click();
+    await expect(modes).toHaveCount(0);
+  });
+
+  test(`${label}: its breadcrumb does what Back does, and asks first`, async ({ page }) => {
+    await open(page, tool);
+    const edit = async () => {
+      if (tool === "weapons") await page.locator('[data-section="look"]').getByRole("textbox").fill("Changed");
+      else await page.getByRole("textbox", { name: "Name", exact: true }).fill("Changed");
+      await expect(bar(page)).toContainText("Unsaved changes");
+    };
+    const crumb = crumbs(page).getByRole("button", { name: label });
+    await edit();
+    for (const go of [crumb, back(page)]) {
+      await go.click();
+      const ask = page.locator(".sheet");
+      await expect(ask).toContainText(/without saving/i);
+      await ask.getByRole("button", { name: "Cancel" }).click();
+      await expect(ask).toHaveCount(0);
+      await expect(bar(page)).toContainText("Unsaved changes");
+    }
+    await crumb.click();
+    await page.locator(".sheet").getByRole("button", { name: "Leave" }).click();
+    await overview(page);
+  });
+}
+
+const CREATURE = {
+  name: "tank", base: "brute", display: "Tank", category: "infected", hp: 900, speed: 200, walk_speed: 80, aggression: 1, detect_radius: 1200, detect_fov: 160, hearing: 1,
+  attack: "melee", damage: 30, attack_range: 64, attack_rate: 1, attack_delay: 0.4, spread: 3, flee_hp: 0, behaviour: "wander", radius: 400, target: "nearest", hates: "all",
+  respawn: 0, corpse_time: 8, moves: true, friendly: false, flee_home: true, frags: 1, money: 0, model: "models/zombie.mdl", skin: 0, body: 0, scale: 1,
+  hull_min: [-16, -16, 0], hull_max: [16, 16, 72], glow: [0, 0, 0], fallback_glow: [40, 140, 20], blood: "red", anim: ["", "", "", "", "", ""], snd: ["", "", "", "", "", "", ""],
+  enrage_below: 0, enrage_speed: 1.35, enrage_damage: 1.3, enrage_anim: 1.25, tier2_skin: -1, tier2_body: -1, tier2_hp: 1, tier3_skin: -1, tier3_body: -1, tier3_hp: 1,
+  drops: "lsw:gb7_medkit 50", resist: "explosive 0.5",
+};
+
+test("Creature Studio and a Game Mode Studio mode: the breadcrumb goes back too", async ({ page }) => {
+  await open(page, "creatures");
+  await page.route("**/api/tools/creatures", (r) => r.fulfill({ json: { game: "Counter-Strike", file: "x", exists: true, installed: [], problems: [], templates: [], placed: [], types: [{ ...CREATURE, builtin: false, inFile: true, set: [], skipped: false, summary: "" }], limits: { ranges: [], categories: ["infected"], behaviours: ["idle", "wander", "patrol", "guard", "chase", "flee"], attacks: ["none", "melee", "ranged"], targets: ["nearest"], maxTypes: 64, maxDisplay: 47, maxName: 31 } } }));
+  await page.reload();
+  await expect(crumbs(page).locator(".here")).toHaveText("Tank", { timeout: 20_000 });
+  await crumbs(page).getByRole("button", { name: "Creature Studio" }).click();
+  await overview(page);
+
+  await page.route("**/api/tools/studio/validate", (r) => r.fulfill({ json: { problems: [] } }));
+  await page.route("**/api/tools/studio/graphs", (r) => r.fulfill({ json: { graphs: [] } }));
+  await page.route("**/api/tools/studio/graph/mymode", (r) => r.fulfill({ json: { graph: { schema: "loner-strike/graph", version: 4, mode: { id: "mymode", name: "My mode", description: "", weapon: "rifle" }, variables: [], comments: [], nodes: [], edges: [] } } }));
+  await page.goto("/tools-dev.html?open=studio:mymode");
+  await expect(crumbs(page).locator(".here")).toHaveText("My mode", { timeout: 20_000 });
+  await crumbs(page).getByRole("button", { name: "Game Mode Studio" }).click();
+  await expect(page.getByTestId("studio-examples")).toBeVisible();
+});
+
+test("a new weapon: only its name and kind are open, and Works like is Automatic", async ({ page }, info) => {
+  const sent = await open(page, "weapons", { weapons: weaponStatus({ weapons: [weapon("old", { display: "Old one", base: "deagle", class: "pistol" })], templates: [weapon("hook", { display: "Hook", base: "deagle", class: "pistol", projectile: "bolt", more: { on_stick: "grapple speed=900 time=4", fx_fire: "smoke count=2" } })] }) });
+  const opened = () => page.locator(".ws-traits details[open]").evaluateAll((d) => d.map((x) => x.getAttribute("data-section")));
+  const like = page.getByRole("combobox", { name: "Works like" });
+  // (one opened before doesn't open in a new weapon)
+  await page.locator('[data-section="damage"] summary').click();
+  expect(await opened()).toEqual(["look", "damage"]);
+  await page.getByRole("button", { name: /New weapon/ }).click();
+  await page.locator('[data-starter="hook"]').click();
+  await page.locator(".sheet").last().getByRole("textbox").fill("Mine");
+  await page.locator(".sheet").last().getByRole("button", { name: "Make" }).click();
+  await expect(page.locator(".sk-head h3")).toHaveText("Mine");
+  await page.waitForTimeout(500);
+  expect(await opened()).toEqual(["look"]);
+  await page.screenshot({ path: info.outputPath("new-weapon.png") });
+  await expect(page.locator('[data-section="files"] .cs-section-hint')).toHaveText(/USP|Deagle|Desert/);
+  await page.getByRole("group", { name: "Kind" }).getByRole("button", { name: /Shotgun/ }).click();
+  await expect(page.locator('[data-section="files"] .cs-section-hint')).toContainText("M3");
+  await page.locator('[data-section="files"] summary').click();
+  await expect(like).toHaveValue("auto");
+  // your saved ones are as they were
+  await page.getByRole("option", { name: /Old one/ }).click();
+  await expect(like).toHaveValue("deagle");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect.poll(() => (sent.weapons[0]?.weapons as { name: string; base: string }[] | undefined)?.map((w) => [w.name, w.base])).toEqual([["old", "deagle"], ["mine", "auto"]]);
+});
+
+test("the save bar is at the window's bottom, on a short page and a long one", async ({ page }, info) => {
+  await open(page, "weapons", { weapons: weaponStatus({ weapons: [weapon("rifle")], installed: [] }) });
+  await expect(part(page, "Modes")).toBeVisible();
+  const size = page.viewportSize()!;
+  const low = async (what: string) => {
+    await page.waitForTimeout(400);
+    const b = (await bar(page).boundingBox())!;
+    expect(Math.abs(b.y + b.height - page.viewportSize()!.height), what).toBeLessThanOrEqual(1);
+    await page.screenshot({ path: info.outputPath(`bar-${what}.png`) });
+  };
+  for (const [w, h] of [[size.width, size.height], [1920, 1400], [800, 600]]) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto("/tools-dev.html?open=weapons");
+    await part(page, "Weapons & items").click();
+    await expect(page.locator(".ws-traits")).toBeVisible({ timeout: 20_000 });
+    await low(`weapon-${w}`);
+    await part(page, "Modes").click();
+    await low(`weapon-modes-${w}`);
+    await page.goto("/tools-dev.html?open=classes");
+    await part(page, "Classes").click();
+    await expect(page.locator(".cl-tabs")).toBeVisible({ timeout: 20_000 });
+    await low(`class-${w}`);
+    await part(page, "Modes").click();
+    await low(`class-modes-${w}`);
+  }
+});
+
+test("the range is muted in both studios, and stays muted", async ({ page }, info) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { heard: number };
+    w.heard = 0;
+    AudioContext.prototype.decodeAudioData = async function () {
+      return this.createBuffer(1, 4000, 22050);
+    } as typeof AudioContext.prototype.decodeAudioData;
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...a: []) {
+      w.heard++;
+      return start.apply(this, a);
+    };
+  });
+  await open(page, "weapons");
+  await page.route("**/api/tools/**sound**", (r) => r.fulfill({ body: "x" }));
+  const heard = () => page.evaluate(() => (window as unknown as { heard: number }).heard);
+  const fire = async () => {
+    await page.getByRole("button", { name: "Fire", exact: true }).click();
+    await page.waitForTimeout(1200);
+  };
+  await expect(page.locator(".rg-view canvas")).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator(".rg-wait")).toHaveCount(0);
+  await fire();
+  expect(await heard()).toBeGreaterThan(0);
+  await page.getByRole("button", { name: "Mute the sounds" }).click();
+  await page.screenshot({ path: info.outputPath("muted-weapon.png") });
+  const was = await heard();
+  await fire();
+  expect(await heard()).toBe(was);
+  await page.goto("/tools-dev.html?open=classes");
+  await page.locator('[data-tab="abilities"]').click();
+  await expect(page.getByRole("button", { name: "Turn the sounds on" })).toBeVisible({ timeout: 30_000 });
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: info.outputPath("muted-class.png") });
+});
+
+test("a weapon added to a mode says how to get it in the game", async ({ page }, info) => {
+  await open(page, "weapons", { weapons: weaponStatus({ weapons: [weapon("pump", { display: "Pump" })] }) });
+  await page.getByRole("button", { name: "Add to a mode…" }).click();
+  await page.getByRole("dialog").getByRole("checkbox", { name: "Classic" }).check();
+  await page.getByRole("dialog").getByRole("button", { name: "Done" }).click();
+  await expect(page.locator(".sk-how")).toHaveText("In the game, say /weapons to buy it.");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.locator(".toast")).toContainText("players type /weapons to buy it");
+  await page.screenshot({ path: info.outputPath("how-to-buy.png") });
+});
+
+test("Class Studio's Modes tab: off until added, and one's own limit doesn't keep it out", async ({ page }, info) => {
+  const sent = await open(page, "classes", { classes: classStatus({ classes: [cls("scout", { display: "Scout", modes: "classic" })], installed: [] }) });
+  await part(page, "Modes").click();
+  const modes = page.getByTestId("studio-modes");
+  await modes.getByRole("option", { name: /My mode/ }).click();
+  await expect(modes).toContainText("No classes in this mode.");
+  await modes.getByRole("button", { name: "Add classes…" }).click();
+  await page.getByRole("dialog").getByRole("checkbox", { name: "Scout" }).check();
+  await page.getByRole("dialog").getByRole("button", { name: "Done" }).click();
+  await expect(modes).toContainText("Players say /class to pick one of these. (once you save)");
+  expect(sent.classModes).toEqual([]);
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: info.outputPath("class-in-mode.png") });
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect.poll(() => sent.classModes.length).toBe(1);
+  expect(sent.classModes[0]).toMatchObject({ mode: "mymode", pick: "menu", classes: [{ class: "scout", team: "any" }] });
+  expect((sent.classes[0].classes as { modes: string }[])[0].modes).toBe("classic mymode");
+});
+
+test("Game Mode Studio keeps weapons' logic apart from the modes", async ({ page }, info) => {
+  await fakeStudios(page);
+  const g = (id: string, name: string, weapon: string) => ({ id, name, description: "", nodes: 4, modified: 1765000000, installed: !weapon, weapon });
+  await page.route("**/api/tools/studio/graphs", (r) => r.fulfill({ json: { graphs: [g("arena", "Arena", ""), g("lsw_rifle", "Field rifle logic", "rifle"), g("gun", "Gun race", "")] } }));
+  await page.route("**/api/tools/studio/validate", (r) => r.fulfill({ json: { problems: [] } }));
+  await page.route("**/api/tools/studio/graph/lsw_rifle", (r) => r.fulfill({ json: { graph: { schema: "loner-strike/graph", version: 4, mode: { id: "lsw_rifle", name: "Field rifle logic", description: "", weapon: "rifle" }, variables: [], comments: [], nodes: [{ id: "n1", type: "wpn.on_hit", pos: { x: 80, y: 80 }, params: { name: "rifle" } }], edges: [] } } }));
+  let played = 0;
+  await page.route("**/api/tools/studio/playtest", (r) => (played++, r.fulfill({ json: {} })));
+  await page.goto("/tools-dev.html?open=studio");
+  const logic = page.getByTestId("studio-weapon-graphs");
+  await expect(page.getByTestId("studio-your-modes").locator(".st-mode-card strong")).toHaveText(["Arena", "Gun race"], { timeout: 20_000 });
+  await expect(logic.locator(".st-mode-card strong")).toHaveText(["Field rifle logic"]);
+  await expect(logic.locator(".st-tag")).toHaveText("Weapon: rifle");
+  await logic.getByRole("button", { name: "More for Field rifle logic" }).click();
+  await expect(logic.getByRole("menuitem")).toHaveText(["Open in Weapon Studio", "Delete…"]);
+  await page.keyboard.press("Escape");
+  await page.screenshot({ path: info.outputPath("weapon-logic.png") });
+  // it can't be played (F5) or shared as a mode
+  await logic.getByRole("button", { name: "Open Field rifle logic" }).click();
+  await expect(page.getByTestId("studio-weapon-logic")).toBeVisible();
+  await page.locator(".st-toolbar").click({ position: { x: 2, y: 2 } });
+  await page.keyboard.press("F5");
+  await page.waitForTimeout(600);
+  expect(played).toBe(0);
+  await page.goto("/tools-dev.html?open=community:publish");
+  await page.getByRole("group", { name: "Community" }).getByRole("button", { name: "Publish" }).click();
+  await page.getByRole("button", { name: "A game mode", exact: true }).click();
+  await expect(page.locator(".tl-map", { hasText: "Arena" })).toBeVisible();
+  await expect(page.getByText("Field rifle logic")).toHaveCount(0);
+});

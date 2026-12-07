@@ -5,6 +5,7 @@ import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState }
 import { RangeView, type Handle, type Note, type Paths } from "../range/RangeView";
 import { RangeInfo } from "../range/RangeInfo";
 import { layersFor } from "../range/layers";
+import { MuteButton } from "../range/MuteButton";
 import { ViewMenu } from "../range/ViewMenu";
 import type { Act, Setup } from "../range/sim";
 import type { Angle } from "../range/stage";
@@ -74,6 +75,7 @@ export default forwardRef<{ act: (a: Act, by?: "edit") => void }, { setup: Setup
               view.current?.angle(a as Angle);
             }}
           />
+          <MuteButton />
           <RangeInfo setup={setup} onStaged={(k, on) => setStaged({ ...staged, [k]: on })} doing={moves === "replay" ? tr("range:shows.stagedClass") : undefined} />
         </div>
       )}

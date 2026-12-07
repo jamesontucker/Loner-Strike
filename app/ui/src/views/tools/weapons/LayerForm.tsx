@@ -290,10 +290,10 @@ export function LayerForm({ w, schema, weapons, problems, onChange, readOnly }: 
   const group = (g: string) => schema.keys.filter((k) => k.group === g);
   const count = (keys: string[]) => problems.filter((x) => keys.includes(x.field)).length;
   const item = more(w, "kind") === "item";
-  /** a folding section: open once it has something in it, and while something needs fixing */
-  const fold = (id: string, keys: string[], first?: boolean) => {
+  /** a folding section: closed at first (it says how much is set in it), open while something needs fixing */
+  const fold = (id: string, keys: string[]) => {
     const n = count(keys), set = keys.filter((k) => more(w, k) !== "").length;
-    return { id, problems: n, hint: set ? tx("setCount", { count: set }) : tx(`section.hint.${id}`), open: isOpen(id, first ?? (set > 0 || n > 0)), onToggle: (o: boolean) => toggle(id, o) };
+    return { id, problems: n, hint: set ? tx("setCount", { count: set }) : tx(`section.hint.${id}`), open: isOpen(id, n > 0), onToggle: (o: boolean) => toggle(id, o) };
   };
   const proj = w.projectile !== "none" || more(w, "part") === "1";
   const field = (k: LayerKey) => <KeyField key={k.key} k={k} w={w} weapons={weapons} problems={problems} onSet={(v) => setMore(k.key, v)} />;
@@ -310,7 +310,7 @@ export function LayerForm({ w, schema, weapons, problems, onChange, readOnly }: 
       </Section>
 
       {item && (
-        <Section {...fold("item", group("item").map((k) => k.key), true)} title={tx("section.item")}>
+        <Section {...fold("item", group("item").map((k) => k.key))} title={tx("section.item")}>
           {group("item").map(field)}
           <p className="cs-note">{tx("itemNote")}</p>
         </Section>
@@ -344,7 +344,7 @@ export function LayerForm({ w, schema, weapons, problems, onChange, readOnly }: 
         </Section>
       )}
 
-      <Section {...fold("behaviors", bhKeys, item || undefined)} title={tx("section.behaviors")}>
+      <Section {...fold("behaviors", bhKeys)} title={tx("section.behaviors")}>
         <div className="ws-triggers" role="tablist" aria-label={tx("bh.triggers")}>
           {triggers.map((t) => (
             <button key={t} type="button" role="tab" aria-selected={t === shownTrigger} className={t === shownTrigger ? "ws-trg on" : "ws-trg"} onClick={() => setTrigger(t)}>

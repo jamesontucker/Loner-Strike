@@ -12,6 +12,14 @@
   margin: 18px calc(-1 * var(--tl-bleed)) 0; padding: 8px var(--tl-bleed);
   background: var(--side); box-shadow: inset 0 1px 0 var(--bevel-hi), 0 -1px 0 var(--bevel-lo), 0 -6px 16px rgba(0, 0, 0, .22);
 }
+/* a page shorter than the window still has the bar at the window's bottom: the page fills the room there
+   is and the bar goes to its end (the map tools fill the window by themselves) */
+.content:has(> .tl-page > .tl-actionbar, > .tl-page > .cs-waves > .tl-actionbar) { display: flex; flex-direction: column; }
+.content:has(> .tl-page > .tl-actionbar, > .tl-page > .cs-waves > .tl-actionbar) > * { flex: none; }
+.content > .tl-page:has(> .tl-actionbar, > .cs-waves > .tl-actionbar) { flex: 1 0 auto; display: flex; flex-direction: column; }
+.content > .tl-page:has(> .tl-actionbar) > * { flex: none; }
+.content > .tl-page > .cs-waves:has(> .tl-actionbar) { flex: 1 0 auto; display: flex; flex-direction: column; }
+.content > .tl-page > .tl-actionbar, .content > .tl-page > .cs-waves > .tl-actionbar { margin-top: auto; }
 html[data-tools-focus] .tl-actionbar { --tl-bleed: 10px; }
 html[data-tools-focus] .content:has(.tl-actionbar) { padding-bottom: 0; }
 /* inside a grid/flex page the bar keeps the full row */

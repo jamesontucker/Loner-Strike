@@ -12,6 +12,7 @@ import { caption } from "./caption";
 import { useKept } from "./kept";
 import { RangeInfo } from "./RangeInfo";
 import { isOn, layers, layersFor, type Layer } from "./layers";
+import { MuteButton } from "./MuteButton";
 import { ViewMenu } from "./ViewMenu";
 import { useEditPlay } from "./useEditPlay";
 import { RangeView, type Handle, type Note } from "./RangeView";
@@ -103,6 +104,7 @@ export function WeaponRange({ w, baseName, all, onFail }: { w: Weapon; baseName:
             <Segmented label={tx("view")} values="fp side" labels={[tx("viewFp"), tx("viewSide")].join("|")} current={view} onPick={(v) => setView(v as View)} />
           )}
           <ViewMenu place="weapon" {...layersFor(setup)} />
+          <MuteButton />
         </div>
         <p className="rg-caption" role="status">
           {isOn("weapon", "caption") ? said : ""}
