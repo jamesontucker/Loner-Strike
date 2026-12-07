@@ -1074,6 +1074,10 @@ pub fn label_char(c: char) -> bool {
     c.is_alphanumeric() || " .,!?'()-:;+&%#@=<>[]_~$".contains(c)
 }
 
+/// Bytes the Game Mode Menu has for a mode's name and description (g_ModeName, g_ModeDesc).
+pub const MENU_NAME: usize = 47;
+pub const MENU_DESCRIPTION: usize = 63;
+
 /// Text that goes into modes.ini (quoted) or a Pawn string.
 pub fn valid_label(s: &str, max: usize) -> bool {
     s.chars().count() <= max && s.chars().all(label_char)
@@ -1958,6 +1962,13 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
     }
     if g.mode.name.trim().is_empty() || !valid_label(&g.mode.name, 40) {
         p.push(Problem::err(None, Msg::new("studio.check.nameMode", "Give the mode a name (up to 40 letters, digits, spaces or plain punctuation; no * / \\ \" ^).").en()));
+    }
+    // the Game Mode Menu keeps 47 bytes of a name and 63 of a description (gamemodes.sma), and would
+    // cut a longer one in the middle of a letter
+    for (text, room) in [(&g.mode.name, MENU_NAME), (&g.mode.description, MENU_DESCRIPTION)] {
+        if let Some(why) = crate::tools::weapons::shown_too_long(text, room).filter(|_| g.mode.weapon.is_empty()) {
+            p.push(Problem::err(None, Msg::new("studio.check.modeTextLong", "The mode's name or description: {{reason}}").arg("reason", &why).en()));
+        }
     }
     // a weapon's logic graph: it runs on its weapon's events only, so it does nothing unless that
     // weapon is in play (no round, timer or player events: it loads in every mode)

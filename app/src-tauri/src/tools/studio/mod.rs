@@ -2540,6 +2540,42 @@ mod tests {
         let _ = std::fs::remove_dir_all(&game);
     }
 
+    /// Setup rewriting modes.ini keeps Studio modes' lines whole, in any alphabet.
+    #[test]
+    fn setup_keeps_mode_names_in_any_alphabet() {
+        let game = temp("game_setup_alphabet");
+        let gm = game.join("addons/amxmodx/configs/gamemodes");
+        std::fs::create_dir_all(&gm).unwrap();
+        std::fs::write(gm.join("mine.plugins.ini"), "studio_mine.amxx\n").unwrap();
+        for name in ["Охота на хомяка", "Ёлка х", "酅模式", "Łódź à"] {
+            let line = format!("mine  \"{name}\"  \"{name}\"  \"\"  \"\"");
+            std::fs::write(gm.join("modes.ini"), format!("classic  \"Classic\"\r\n{line}\r\n")).unwrap();
+            for current in [crate::sys::read_game_text(&gm.join("modes.ini")).unwrap(), crate::sys::read_latin1(&gm.join("modes.ini")).unwrap()] {
+                let out = crate::setup::core::shape_config("modes.ini", "classic  \"Classic\"\r\n".into(), &|_| true, &|_| true, &current, &gm);
+                let text = String::from_utf8(crate::sys::game_bytes(&out)).unwrap();
+                assert!(text.contains(&format!("\r\n{line}\r\n")), "{text}");
+            }
+        }
+        let _ = std::fs::remove_dir_all(&game);
+    }
+
+    /// The game's menu counts a mode's name in bytes.
+    #[test]
+    fn mode_names_fit_the_menu() {
+        let sma = include_str!("../../../../../plugins/scripting/gamemodes.sma");
+        assert!(sma.contains(&format!("g_ModeName[MAX_MODES + 1][{}]", graph::MENU_NAME + 1)) && sma.contains(&format!("g_ModeDesc[MAX_MODES + 1][{}]", graph::MENU_DESCRIPTION + 1)));
+        let mut g = graph::parse(TEMPLATE).unwrap();
+        let long = |g: &Graph| graph::validate(g).iter().any(|p| p.level == "error" && p.message.contains("Cyrillic"));
+        g.mode.name = "Я".repeat(23);
+        g.mode.description = "Я".repeat(31);
+        assert!(!long(&g));
+        g.mode.name.push('Я');
+        assert!(long(&g));
+        g.mode.name = "x".repeat(40);
+        g.mode.description.push('Я');
+        assert!(long(&g));
+    }
+
     #[test]
     fn installs_match_by_uid_and_clashes_get_a_new_short_id() {
         let game = temp("game_uid");
