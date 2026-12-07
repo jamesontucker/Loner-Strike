@@ -243,8 +243,9 @@ test("a mode's class list: which classes, who may pick each, how players get one
   await page.goto("/tools-dev.html?open=classes");
   await ready(page);
   await tab(page, "Where");
-  await page.getByRole("button", { name: "+ Add a mode" }).click();
-  await page.getByRole("menuitem", { name: "Classic" }).click();
+  await page.getByRole("button", { name: "Add to a mode…" }).click();
+  await page.getByRole("dialog").getByRole("checkbox", { name: "Classic" }).check();
+  await page.getByRole("dialog").getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText("Everyone can pick it in Classic.")).toBeVisible();
   expect(seen.modes[0]).toEqual({ mode: "classic", pick: "menu", when: "spawn", change: "next", classes: [{ class: "scout", team: "any" }], reset: false });
   await page.getByRole("button", { name: "Change how Classic gives out classes" }).click();
@@ -260,7 +261,7 @@ test("a mode's class list: which classes, who may pick each, how players get one
   await sheet.getByRole("button", { name: "Close" }).click();
   await expect(page.locator(".cl-on li")).toContainText("Only Terrorists in this mode.");
   await page.getByRole("button", { name: "Take it out of Classic" }).click();
-  await expect(page.getByText("Nobody can pick it yet.")).toBeVisible();
+  await expect(page.getByText("Nobody can pick it yet")).toBeVisible();
   expect(seen.modes[2]).toMatchObject({ mode: "classic", classes: [{ class: "tank", team: "any" }] });
   await noWiderThanWindow(page);
   expect(errors).toEqual([]);

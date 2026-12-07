@@ -27,8 +27,9 @@ test("a first class from an empty studio: name it, put it in a mode of your own,
   await page.route("**/api/tools/studio/graph/mymode", (r) => (r.request().method() === "POST" ? ((saved = r.request().postDataJSON()), r.fulfill({ json: { ok: true } })) : r.fulfill({ json: { graph } })));
   // (it isn't saved yet: adding a mode saves it first)
   await tab(page, "Where");
-  await page.getByRole("button", { name: "+ Add a mode" }).click();
-  await page.getByRole("menuitem", { name: "My mode" }).click();
+  await page.getByRole("button", { name: "Add to a mode…" }).click();
+  await page.getByRole("dialog").getByRole("checkbox", { name: "My mode" }).check();
+  await page.getByRole("dialog").getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText("Everyone can pick it in My mode.")).toBeVisible();
   expect((sent.classes[0].classes as { name: string; display: string }[])[0]).toMatchObject({ name: "speedy_pete", display: "Speedy Pete" });
   expect(sent.classModes[0]).toMatchObject({ mode: "mymode", pick: "menu", classes: [{ class: "speedy_pete", team: "any" }] });

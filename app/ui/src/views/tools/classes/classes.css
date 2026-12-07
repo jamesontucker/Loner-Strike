@@ -57,7 +57,6 @@
 .cl-says-what p { margin: 0; overflow-wrap: anywhere; }
 .cl-moves { position: absolute; top: 10px; inset-inline-start: 10px; right: 92px; display: flex; flex-wrap: wrap; gap: 6px; }
 .cl-moves .btn { box-shadow: var(--raised), 0 1px 6px rgb(0 0 0 / 0.35); }
-.cl-moves .cl-angle { width: auto; min-height: 0; padding-block: 2px; font-size: 13px; box-shadow: var(--raised), 0 1px 6px rgb(0 0 0 / 0.35); background-color: var(--panel-2); }
 .cl-moves .btn[aria-pressed="true"] { background: var(--bg); color: var(--signal); }
 .cl-stage-top { position: absolute; top: 10px; inset-inline-start: 10px; }
 .cl-check { margin: 0; }
