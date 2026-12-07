@@ -111,13 +111,6 @@ fn custom(rel: &str) -> bool {
     !rel.is_empty() && weapons::safe_rel(rel) && !crate::fastdl::valves(rel)
 }
 
-/// Where a custom sound or sprite goes in the package (and the game it's installed in).
-fn relocated(rel: &str, ns: &str) -> String {
-    let top = rel.split('/').next().unwrap_or("");
-    let file = rel.rsplit('/').next().unwrap_or(rel);
-    format!("{top}/lsc/{ns}/{file}")
-}
-
 /// The files of a player model `m` that `dir` has: its .mdl and its textures file (<m>T.mdl).
 fn model_files(dir: &Path, model: &str) -> Vec<String> {
     let Some(rel) = classes::player_model_rel(model) else { return vec![] };
@@ -165,6 +158,11 @@ pub fn files_of(c: &Class, dir: &Path) -> Vec<String> {
 /// and the weapons it names through `renames` (your own as they're shared); with the files to
 /// pack (path in the game → path in the package).
 pub fn pack(c: &Class, ns: &str, dir: &Path, renames: &BTreeMap<String, String>) -> (Class, Vec<(String, String)>) {
+    pack_in(c, ns, dir, renames, &mut weaponkind::Places::default())
+}
+
+/// `pack`, with where the rest of the package's files go (weaponkind::Places).
+fn pack_in(c: &Class, ns: &str, dir: &Path, renames: &BTreeMap<String, String>, places: &mut weaponkind::Places) -> (Class, Vec<(String, String)>) {
     let mut out = c.clone();
     out.name = shared_name(ns, &c.name);
     let mut files: Vec<(String, String)> = Vec::new();
@@ -196,7 +194,7 @@ pub fn pack(c: &Class, ns: &str, dir: &Path, renames: &BTreeMap<String, String>)
         if !custom(rel) {
             return rel.to_string();
         }
-        let to = relocated(rel, ns);
+        let to = places.place(rel, "lsc", ns);
         if !files.iter().any(|(_, t)| *t == to) {
             files.push((rel.to_string(), to.clone()));
         }
@@ -674,6 +672,14 @@ pub fn own_users(game_dir: &Path, name: &str) -> Vec<String> {
     users(game_dir, graphs().as_deref(), &[name.to_string()], &Except::default(), "")
 }
 
+/// What else here uses one of these classes (besides the package `block`).
+pub fn users_here(game_dir: &Path, names: &[String], except: &Except, block: &str) -> Vec<String> {
+    if names.is_empty() {
+        return vec![];
+    }
+    users(game_dir, graphs().as_deref(), names, except, block)
+}
+
 /// The class names a value lists (space or comma between, `lsc:` allowed), lower case.
 fn names_in(v: &str) -> Vec<String> {
     v.split([' ', ',', '\t']).filter(|w| !w.is_empty()).map(|w| { let w = w.to_ascii_lowercase(); w.strip_prefix("lsc:").map(str::to_string).unwrap_or(w) }).collect()
@@ -878,8 +884,9 @@ impl ClassBundle {
         self.classes.clear();
         self.files.clear();
         self.renames.clear();
+        let mut places = weaponkind::Places::default();
         for c in &self.own {
-            let (sc, files) = pack(c, ns, game_dir, weapon_renames);
+            let (sc, files) = pack_in(c, ns, game_dir, weapon_renames, &mut places);
             let sc = classes::rename_creatures(&sc, creature_renames);
             self.renames.insert(c.name.clone(), sc.name.clone());
             for f in files {

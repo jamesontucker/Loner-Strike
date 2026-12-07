@@ -95,13 +95,15 @@ pub fn named_files(list: &[Weapon]) -> (Vec<String>, Vec<String>) {
 }
 
 /// Removes the files a block going (`gone`) wrote: each only when the block's own sections name
-/// exactly that file (`named`; never one of `pieces`), it's still what was written there, it's in
+/// exactly that file (`named`; never one of `pieces`) or it was noted as it was written, it's still what was written there, it's in
 /// its maker's own folder (a block from Community), and no other block (`rest`) needs it. The
 /// safety net keeps each first.
 pub fn remove_written(dir: &Path, gone: &cp::Block, rest: &[cp::Block], named: &[String], pieces: &[String], tool: &str, why: &str) {
     let has = |list: &[String], f: &str| list.iter().any(|x| x.eq_ignore_ascii_case(f));
     for f in &gone.wrote {
-        if !has(named, f) || has(pieces, f) || rest.iter().any(|b| has(&b.files, f)) || (!gone.owner.is_empty() && !super::weaponkind::at_home(f, &gone.owner)) {
+        // (a file whose content was noted was noted whole, one to a line)
+        let whole = (has(named, f) && !has(pieces, f)) || gone.sums.keys().any(|k| k.eq_ignore_ascii_case(f));
+        if !whole || rest.iter().any(|b| has(&b.files, f)) || (!gone.owner.is_empty() && !super::weaponkind::at_home(f, &gone.owner)) {
             continue;
         }
         // (only a safe path inside the folder)
@@ -150,6 +152,24 @@ pub fn drop_block(server_game: &Path, id: &str) -> Result<(), String> {
         cp::uninstall_pack(server_game, &cid)?;
     }
     write_ini(&p, &cp::join_blocks(&user, &rest), "Take your weapons off a server")
+}
+
+/// The custom files a weapon's logic graph uses, for a server: what its package wrote here for
+/// `block` besides its weapons' own files, or (your own weapon) what your graph names.
+fn logic_extra(local_game: &Path, weapon: &str, block: Option<&cp::Block>) -> Vec<String> {
+    let lines = crate::sys::read_latin1(&local_game.join("addons/amxmodx/configs").join(super::studio::WEAPON_LOGIC_INI)).unwrap_or_default();
+    if !super::studio::parse_logic_lines(&lines).iter().any(|(_, w, _)| w == weapon) {
+        return vec![];
+    }
+    match block {
+        Some(b) => {
+            let (named, _) = named_files(&weapons::parse(&b.body));
+            b.wrote.iter().filter(|f| weapons::safe_rel(f) && !named.iter().any(|n| n.eq_ignore_ascii_case(f))).cloned().collect()
+        }
+        // (tests never read the app's own graphs folder)
+        None if cfg!(test) => vec![],
+        None => super::weaponkind::logic_graph(&super::studio::graphs_dir(), weapon).ok().flatten().map(|g| super::weaponkind::logic_files(&g)).unwrap_or_default(),
+    }
 }
 
 /// A weapon's logic plugin (Game Mode Studio) onto a server beside it: the plugin this game
@@ -204,7 +224,7 @@ pub fn carry(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<St
         names.push(n.clone());
         body.push_str(s);
         for w in weapons::parse(s) {
-            for f in files_of(&w) {
+            for f in files_of(&w).into_iter().chain(logic_extra(local_game, &w.name, None)) {
                 if !files.iter().any(|x| x.eq_ignore_ascii_case(&f)) {
                     files.push(f);
                 }
@@ -282,12 +302,12 @@ pub fn carry_used(local_game: &Path, server_game: &Path, id: &str, used: &BTreeS
             continue;
         }
         let (body, files) = if let Some(b) = own.get(&n) {
-            let fs: Vec<String> = weapons::parse(b).iter().flat_map(files_of).collect();
+            let fs: Vec<String> = weapons::parse(b).iter().flat_map(files_of).chain(logic_extra(local_game, &n, None)).collect();
             (b.clone(), fs)
         } else if let Some(blk) = local_blocks.iter().find(|b| sections(&b.body).contains_key(&n)) {
             let b = sections(&blk.body).remove(&n).unwrap_or_default();
             // (an installed weapon's files: only those its package wrote here, never a player's own)
-            let fs: Vec<String> = weapons::parse(&b).iter().flat_map(files_of).filter(|f| blk.wrote.iter().any(|w| w.eq_ignore_ascii_case(f)) || f.starts_with("sprites/weapon_lsw_")).collect();
+            let fs: Vec<String> = weapons::parse(&b).iter().flat_map(files_of).filter(|f| blk.wrote.iter().any(|w| w.eq_ignore_ascii_case(f)) || f.starts_with("sprites/weapon_lsw_")).chain(logic_extra(local_game, &n, Some(blk))).collect();
             (b, fs)
         } else {
             // (not on this computer: the server plays without it, as here)

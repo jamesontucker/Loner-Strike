@@ -850,6 +850,11 @@ pub struct Parsed {
 }
 
 pub fn parse_pack(text: &str) -> Result<Parsed, String> {
+    parse_pack_with(text, &[])
+}
+
+/// `parse_pack`, where a type may also be based on these (the game it's for has them).
+fn parse_pack_with(text: &str, known: &[String]) -> Result<Parsed, String> {
     if text.len() > 64 << 10 || text.lines().any(|l| l.len() > 511) {
         return Err(crate::i18n::Msg::new("tools.creaturepack.creatureListDownloadToo", "The creature list in this download is too big.").en().into());
     }
@@ -942,7 +947,7 @@ pub fn parse_pack(text: &str) -> Result<Parsed, String> {
                         refs.push(if model { w } else { format!("sound/{w}") });
                     }
                 }
-                if low == "base" && !is_builtin(&v) && !p.types.contains(&v.to_ascii_lowercase()) {
+                if low == "base" && !is_builtin(&v) && !p.types.contains(&v.to_ascii_lowercase()) && !known.contains(&v.to_ascii_lowercase()) {
                     return Err(crate::i18n::Msg::new("tools.creaturepack.creatureDownloadBasedDoesnt", "A creature in the download is based on {{base}}, which it doesn't bring.").arg("base", &v).en());
                 }
                 p.body.push_str(&format!("{k} = {v}\n"));
@@ -1194,8 +1199,9 @@ pub(super) fn check_for(game_dir: &Path, text: &str, namespace: &str, replacing:
     Ok(p)
 }
 
-/// A package may only define types named for whoever uploaded it. A type named for someone else
-/// is accepted only as a carried copy of one already installed from them, key for key.
+/// A package may only define types named for whoever uploaded it. A type named for someone else is
+/// a carried copy: its maker's own, installed here, is the one that's used, whatever version it is
+/// (the copy is never written: install_inner). Without that, the package can't go in.
 fn namespace_problem(p: &Parsed, installed: &[Block], namespace: &str) -> Option<String> {
     let slug = namespace.to_string();
     if !author_part(&slug) {
@@ -1207,12 +1213,10 @@ fn namespace_problem(p: &Parsed, installed: &[Block], namespace: &str) -> Option
             continue;
         }
         // (only its maker's own block vouches for it)
-        let mine = keys_of(&p.body, t);
-        if installed.iter().any(|b| b.owner == author && b.types.iter().any(|x| x == t) && keys_of(&b.body, t) == mine) {
+        if installed.iter().any(|b| b.owner == author && b.types.iter().any(|x| x == t)) {
             continue;
         }
-        let _ = author;
-        return Some(format!("{t} isn't the uploader's (theirs are named {slug}.…) and isn't the same as that creator's installed one, so it wasn't added. Install that creator's own item first."));
+        return Some(format!("It uses the creature {t}, which isn't the uploader's, and this game doesn't have it from its own maker. Get that creature from Community first (if it isn't there any more, this can't be installed)."));
     }
     None
 }
@@ -1246,8 +1250,10 @@ fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publ
         None => {
             // (a block already checked here: its own owner line says whose it is)
             let owner = split_blocks(text).1.first().map(|b| b.owner.clone()).unwrap_or_default();
-            let p = parse_pack(text)?;
-            let (user, _) = split_blocks(&read_ini(game_dir)?);
+            // (it may be based on another maker's type, which is there as its own block)
+            let here = read_ini(game_dir)?;
+            let p = parse_pack_with(text, &sections_in(&here))?;
+            let (user, _) = split_blocks(&here);
             if let Some(n) = p.types.iter().find(|t| sections_in(&user).contains(t)) {
                 return Err(crate::i18n::Msg::new("tools.creaturepack.theresAlreadyACreatureType", "There's already a creature type called {{name}} there, so it wasn't added.").arg("name", &n).en());
             }
@@ -1409,6 +1415,13 @@ pub fn uninstall_pack(game_dir: &Path, id: &str) -> Result<Vec<String>, String> 
 pub fn block_text(game_dir: &Path, id: &str) -> Option<String> {
     let (_, blocks) = split_blocks(&read_ini(game_dir).ok()?);
     blocks.into_iter().find(|b| b.id == id).map(|b| b.render())
+}
+
+/// The types a package's block is based on that aren't its own or the game's.
+pub fn bases_in_block(game_dir: &Path, id: &str) -> Vec<String> {
+    let (_, blocks) = split_blocks(&read_ini(game_dir).unwrap_or_default());
+    let Some(b) = blocks.into_iter().find(|b| b.id == id) else { return vec![] };
+    bases_of(&b.body).into_values().filter(|t| !is_builtin(t) && !b.types.contains(t)).collect()
 }
 
 /// Puts a kept block back as it was (Go back, or an update that failed), or takes the block
@@ -2217,8 +2230,20 @@ mod tests {
         install_pack(&gd, "mod-1", "[gb22.y]\nbase = runner\nhp = 5\n", None, "gb22").unwrap();
         install_pack(&gd, "mod-2", "[gb22.y]\nbase = runner\nhp = 5\n[gb11.z]\nbase = gb22.y\n", None, "gb11").unwrap();
         install_pack(&gd, "mod-1", "[gb22.y]\nbase = runner\nhp = 9\n", None, "gb22").unwrap();
-        // re-installing the old carried copy doesn't pin it again
-        assert!(install_pack(&gd, "mod-2", "[gb22.y]\nbase = runner\nhp = 5\n[gb11.z]\nbase = gb22.y\n", None, "gb11").unwrap_err().contains("isn't the uploader's"));
+        // re-installing the old carried copy doesn't pin it again: the maker's v2 is the one used
+        install_pack(&gd, "mod-2", "[gb22.y]\nbase = runner\nhp = 5\n[gb11.z]\nbase = gb22.y\n", None, "gb11").unwrap();
+        let t = std::fs::read_to_string(gd.join(creatures::FILE_REL)).unwrap();
+        assert!(t.matches("[gb22.y]").count() == 1 && t.contains("hp = 9") && !t.contains("hp = 5"), "{t}");
+        // (the maker's going takes it away, so the carrier can't go in again)
+        uninstall_pack(&gd, "mod-1").unwrap();
+        assert!(install_pack(&gd, "mod-2", "[gb22.y]\nbase = runner\nhp = 5\n[gb11.z]\nbase = gb22.y\n", None, "gb11").unwrap_err().contains("gb22.y"));
+        // its own block goes to a server where the maker's type is
+        let (hl2, server) = game("");
+        let block = block_text(&gd, "mod-2").unwrap();
+        assert!(install_trusted(&server, "mod-2", &block, None).is_err(), "nothing to be based on");
+        install_pack(&server, "mod-1", "[gb22.y]\nbase = runner\nhp = 9\n", None, "gb22").unwrap();
+        install_trusted(&server, "mod-2", &block, None).unwrap();
+        let _ = std::fs::remove_dir_all(&hl2);
         // and a block that isn't the owner's never vouches (one written by hand, say)
         let t = std::fs::read_to_string(gd.join(creatures::FILE_REL)).unwrap();
         let (u, mut b) = split_blocks(&t);
@@ -2261,8 +2286,12 @@ mod tests {
         install_pack(&gd, "mod-1", pack, None, "gb11").unwrap();
         // Bob's mode carries gb11.x: fine when it's the same as the one installed from Jam
         install_pack(&gd, "mod-2", "[gb11.x]\nbase = runner\nhp = 50\n[gb22.y]\nbase = gb11.x\n", None, "gb22").unwrap();
-        // ... but not a changed copy (that would replace Jam's creature)
-        assert!(install_pack(&gd, "mod-3", "[gb11.x]\nbase = runner\nhp = 9999\n", None, "gb22").unwrap_err().contains("isn't the uploader's"));
+        // ... and a changed copy never replaces Jam's creature: Jam's is the one that's used
+        install_pack(&gd, "mod-3", "[gb11.x]\nbase = runner\nhp = 9999\n[gb22.w]\nbase = gb11.x\n", None, "gb22").unwrap();
+        let t = std::fs::read_to_string(gd.join(creatures::FILE_REL)).unwrap();
+        assert!(!t.contains("9999") && t.matches("[gb11.x]").count() == 1, "{t}");
+        let (_, blocks) = split_blocks(&t);
+        assert_eq!(blocks.iter().find(|b| b.id == "mod-3").unwrap().types, vec!["gb22.w"]);
         let _ = std::fs::remove_dir_all(&hl);
     }
 
