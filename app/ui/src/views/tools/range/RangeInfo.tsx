@@ -25,9 +25,9 @@ export function RangeInfo({ setup, onStaged, doing }: { setup: Setup; onStaged: 
         {open && (
           <>
             <h4>{tx("shows.real")}</h4>
-            <p>{tx("shows.realText")}</p>
+            <p>{tx(setup.cls ? "shows.realClass" : "shows.realText")}</p>
             <h4>{tx("shows.close")}</h4>
-            <p>{tx("shows.closeText")}</p>
+            <p>{tx(setup.cls ? "shows.closeClass" : "shows.closeText")}</p>
             <h4>{tx("shows.staged")}</h4>
             {doing && <p>{doing}</p>}
             {stagedFor(setup).map((k) => (

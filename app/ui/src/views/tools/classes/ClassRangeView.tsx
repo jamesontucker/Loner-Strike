@@ -1,8 +1,9 @@
 // The 3D view of the class (its own chunk, with three.js): the test range's picture, what happened
 // said in it, and the few buttons that go with what's on show.
 
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { RangeView, type Handle, type Note, type Paths } from "../range/RangeView";
+import { RangeInfo } from "../range/RangeInfo";
 import { layersFor } from "../range/layers";
 import { ViewMenu } from "../range/ViewMenu";
 import type { Act, Setup } from "../range/sim";
@@ -11,11 +12,13 @@ import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "classes");
 const rx = (k: string) => tr(k, undefined, "range");
 
-export default forwardRef<{ act: (a: Act, by?: "edit") => void }, { setup: Setup; paths: Paths; label: string; caption: string; /** "run": against a normal player; "replay": what was played */ moves: "" | "run" | "replay"; onFail: () => void }>(function ClassRangeView({ setup, paths, label, caption, moves, onFail }, ref) {
+export default forwardRef<{ act: (a: Act, by?: "edit") => void }, { setup: Setup; paths: Paths; label: string; caption: string; /** "run": against a normal player; "replay": what was played */ moves: "" | "run" | "replay"; onFail: () => void }>(function ClassRangeView({ setup: given, paths, label, caption, moves, onFail }, ref) {
   const view = useRef<Handle>(null);
   const [slow, setSlow] = useState(false);
   const [angle, setAngle] = useState<Angle>("auto");
   const [notes, setNotes] = useState<Note[]>([]);
+  const [staged, setStaged] = useState<Setup["staged"]>({});
+  const setup = useMemo(() => ({ ...given, staged }), [given, staged]);
   const [played, setPlayed] = useState(false);
   // (another tab: what was played there is over)
   useEffect(() => {
@@ -72,6 +75,7 @@ export default forwardRef<{ act: (a: Act, by?: "edit") => void }, { setup: Setup
               view.current?.angle(a as Angle);
             }}
           />
+          <RangeInfo setup={setup} onStaged={(k, on) => setStaged({ ...staged, [k]: on })} doing={moves === "replay" ? tr("range:shows.stagedClass") : undefined} />
         </div>
       )}
     </div>

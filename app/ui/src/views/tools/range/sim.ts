@@ -1687,7 +1687,7 @@ export class RangeSim {
     if (!this.setup.alone) return;
     this.friend = list.some((b) => b.kind === "aura" && !b.flag && b.a > 0);
     this.versus = list.some((b) => b.kind === "speed" && b.flag);
-    const hurt = this.friend || list.some((b) => ["heal", "lifesteal"].includes(b.kind));
+    const hurt = this.staged("hurt") && (this.friend || list.some((b) => ["heal", "lifesteal"].includes(b.kind)));
     for (const a of this.actors) {
       a.hp = a === this.me ? (hurt ? Math.round(a.max * 0.4) : a.max) : a.role === "extra" ? 40 : a.max;
       a.pos = [...a.home];

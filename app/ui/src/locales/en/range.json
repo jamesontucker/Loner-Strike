@@ -203,7 +203,10 @@
     "realText": "Damage, spread, fire rate, reloads, how shots fly and bounce, blasts and healing.",
     "close": "Close to the game",
     "closeText": "Recoil, where bodies can be hit, lights and smoke, how far a push goes. Circles and lines are guides: the game doesn't draw them.",
-    "staged": "Set up for show"
+    "staged": "Set up for show",
+    "realClass": "Speed, jumps, pushes, damage and healing, the effects an ability has, and the glow on someone frozen, burning, poisoned or marked.",
+    "closeClass": "Lights and smoke, how far a push goes. Words over heads, circles, dashed lines, numbers and bars are only here: the game doesn't draw them.",
+    "stagedClass": "An enemy steps up close, runs about or shoots, so there's something to see."
   },
   "m": {
     "dist": "{{m}} m ({{u}} units)",
