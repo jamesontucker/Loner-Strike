@@ -88,17 +88,40 @@ fn custom(rel: &str) -> bool {
     !rel.is_empty() && weapons::safe_rel(rel) && !crate::fastdl::valves(rel)
 }
 
-/// Where a custom file goes in the package (and in the game it's installed in).
-fn relocated(rel: &str, ns: &str) -> String {
-    let mut parts = rel.splitn(2, '/');
-    let top = parts.next().unwrap_or("");
-    let file = rel.rsplit('/').next().unwrap_or(rel);
-    format!("{top}/lsw/{ns}/{file}")
+/// Where a package's custom files go (and in the game it's installed in): all in the maker's own
+/// folder, each under its own name; another of that name, from another folder, gets a number
+/// (zap.wav, zap_2.wav). One of these for everything in a package, so every reference agrees.
+#[derive(Debug, Default)]
+pub struct Places(Vec<(String, String)>);
+
+impl Places {
+    /// Where the game file `rel` goes, in `home` (lsw, or lsc for a class's own files).
+    pub fn place(&mut self, rel: &str, home: &str, ns: &str) -> String {
+        if let Some((_, to)) = self.0.iter().find(|(r, t)| r.eq_ignore_ascii_case(rel) && t.split('/').nth(1) == Some(home)) {
+            return to.clone();
+        }
+        let top = rel.split('/').next().unwrap_or("");
+        let file = rel.rsplit('/').next().unwrap_or(rel);
+        let (stem, ext) = file.rsplit_once('.').unwrap_or((file, ""));
+        let mut to = format!("{top}/{home}/{ns}/{file}");
+        let mut n = 2;
+        while self.0.iter().any(|(_, t)| t.eq_ignore_ascii_case(&to)) {
+            to = format!("{top}/{home}/{ns}/{stem}_{n}.{ext}");
+            n += 1;
+        }
+        self.0.push((rel.to_string(), to.clone()));
+        to
+    }
 }
 
 /// The weapon renamed and its custom files moved under the namespace, with the files to pack
 /// (path in the game → path in the package).
 pub fn pack(w: &Weapon, ns: &str) -> (Weapon, Vec<(String, String)>) {
+    pack_in(w, ns, &mut Places::default())
+}
+
+/// `pack`, with where the rest of the package's files go.
+pub fn pack_in(w: &Weapon, ns: &str, places: &mut Places) -> (Weapon, Vec<(String, String)>) {
     let mut out = w.clone();
     out.name = shared_name(ns, &w.name);
     let mut files: Vec<(String, String)> = Vec::new();
@@ -106,7 +129,7 @@ pub fn pack(w: &Weapon, ns: &str) -> (Weapon, Vec<(String, String)>) {
         if !custom(rel) {
             return rel.to_string();
         }
-        let to = relocated(rel, ns);
+        let to = places.place(rel, "lsw", ns);
         if !files.iter().any(|(_, t)| *t == to) {
             files.push((rel.to_string(), to.clone()));
         }
@@ -240,8 +263,9 @@ pub fn build_package(dir: &Path, game: &str, lib: &Path, name: &str, req: &Weapo
     // the weapon and what it needs (split children, mode switches), all under the namespace
     let mut shared_list: Vec<Weapon> = Vec::new();
     let mut files: Vec<(String, String)> = Vec::new();
+    let mut places = Places::default();
     for x in &list {
-        let (sx, fx) = pack(x, &ns);
+        let (sx, fx) = pack_in(x, &ns, &mut places);
         shared_list.push(sx);
         for f in fx {
             if !files.contains(&f) {
@@ -264,7 +288,7 @@ pub fn build_package(dir: &Path, game: &str, lib: &Path, name: &str, req: &Weapo
     let mut caps: Vec<String> = Vec::new();
     for (x, sx) in list.iter().zip(shared_list.iter()) {
         if let Some(g) = logic_graph(&super::studio::graphs_dir(), &x.name)? {
-            let (lg, lf) = pack_logic(&g, &sx.name, &ns);
+            let (lg, lf) = pack_logic_in(&g, &sx.name, &ns, &mut places);
             for c in super::studio::graph::capabilities(&lg) {
                 if !caps.iter().any(|x| x == c) {
                     caps.push(c.to_string());
@@ -771,8 +795,9 @@ pub fn bundle(game_dir: &Path, graphs: &Path, used: &BTreeSet<String>, ns: Optio
         return Ok(b);
     }
     let ns = ns.filter(|n| !n.is_empty()).ok_or("It uses your own custom weapons: add your GameBanana profile link, so they're named for you.")?;
+    let mut places = Places::default();
     for w in &own {
-        let (sw, fx) = pack(w, ns);
+        let (sw, fx) = pack_in(w, ns, &mut places);
         b.renames.insert(w.name.clone(), sw.name.clone());
         for f in fx {
             if !b.files.contains(&f) {
@@ -788,7 +813,7 @@ pub fn bundle(game_dir: &Path, graphs: &Path, used: &BTreeSet<String>, ns: Optio
             if !logic_ok {
                 return Err(format!("{} has its own logic graph, which can't travel inside a map. Share {} on its own first (Weapon Studio > Share), then use the shared one.", w.name, w.name));
             }
-            let (lg, lf) = pack_logic(&g, &sw.name, ns);
+            let (lg, lf) = pack_logic_in(&g, &sw.name, ns, &mut places);
             for c in super::studio::graph::capabilities(&lg) {
                 if !b.caps.iter().any(|x| x == c) {
                     b.caps.push(c.to_string());
@@ -870,6 +895,41 @@ pub fn logic_graph(graphs: &Path, name: &str) -> Result<Option<super::studio::gr
 /// A logic graph for its shared weapon: its id and weapon renamed, its weapon events filtered to
 /// it, its custom files moved under the namespace (path in the game, path in the package).
 pub fn pack_logic(g: &super::studio::graph::Graph, shared: &str, ns: &str) -> (super::studio::graph::Graph, Vec<(String, String)>) {
+    pack_logic_in(g, shared, ns, &mut Places::default())
+}
+
+/// The game file a logic graph's value names, if it's a custom one: (its path, whether the value
+/// leaves out sound/).
+fn logic_file(t: &str) -> Option<(String, bool)> {
+    // (models/ and sprites/ as they are, a sound without sound/)
+    let snd = t.to_ascii_lowercase().ends_with(".wav") && !t.to_ascii_lowercase().starts_with("sound/");
+    let rel = if snd { format!("sound/{t}") } else { t.to_string() };
+    custom(&rel).then_some((rel, snd))
+}
+
+/// Every value of a logic graph that may name a game file: its nodes' settings, and its
+/// variables' starting files.
+fn logic_values(g: &mut super::studio::graph::Graph) -> Vec<&mut Value> {
+    let vars = g.variables.iter_mut().filter(|v| ["model", "sprite", "sound", "visual"].contains(&v.ty.as_str())).map(|v| &mut v.default);
+    g.nodes.iter_mut().flat_map(|n| n.params.values_mut()).chain(vars).collect()
+}
+
+/// The custom game files a logic graph names.
+pub fn logic_files(g: &super::studio::graph::Graph) -> Vec<String> {
+    let mut g = g.clone();
+    let mut out: Vec<String> = Vec::new();
+    for v in logic_values(&mut g) {
+        if let Some((rel, _)) = v.as_str().and_then(logic_file) {
+            if !out.iter().any(|x| x.eq_ignore_ascii_case(&rel)) {
+                out.push(rel);
+            }
+        }
+    }
+    out
+}
+
+/// `pack_logic`, with where the rest of the package's files go.
+pub fn pack_logic_in(g: &super::studio::graph::Graph, shared: &str, ns: &str, places: &mut Places) -> (super::studio::graph::Graph, Vec<(String, String)>) {
     let mut out = g.clone();
     out.mode.id = logic_id(shared);
     out.mode.weapon = shared.to_string();
@@ -878,19 +938,14 @@ pub fn pack_logic(g: &super::studio::graph::Graph, shared: &str, ns: &str) -> (s
         if n.kind.starts_with("wpn.on_") {
             n.params.insert("name".into(), json!(shared));
         }
-        for v in n.params.values_mut() {
-            let Some(t) = v.as_str().map(str::to_string) else { continue };
-            // (a game file a setting names: models/ and sprites/ as they are, a sound without sound/)
-            let (rel, snd) = if t.to_ascii_lowercase().ends_with(".wav") && !t.starts_with("sound/") { (format!("sound/{t}"), true) } else { (t.clone(), false) };
-            if !custom(&rel) {
-                continue;
-            }
-            let to = relocated(&rel, ns);
-            if !files.iter().any(|(_, x)| *x == to) {
-                files.push((rel.clone(), to.clone()));
-            }
-            *v = json!(if snd { to.trim_start_matches("sound/").to_string() } else { to });
+    }
+    for v in logic_values(&mut out) {
+        let Some((rel, snd)) = v.as_str().and_then(logic_file) else { continue };
+        let to = places.place(&rel, "lsw", ns);
+        if !files.iter().any(|(_, x)| *x == to) {
+            files.push((rel.clone(), to.clone()));
         }
+        *v = json!(if snd { to.trim_start_matches("sound/").to_string() } else { to });
     }
     (out, files)
 }
@@ -1890,5 +1945,25 @@ mod tests {
         for d in [src, game] {
             let _ = std::fs::remove_dir_all(d);
         }
+    }
+
+    #[test]
+    fn files_of_one_name_are_both_kept() {
+        let mut w = weapons::defaults("x");
+        w.model_v = "models/a/gun.mdl".into();
+        w.model_p = "models/b/gun.mdl".into();
+        w.model_w = "models/A/gun.mdl".into();
+        w.snd_fire = "a/zap.wav b/zap.wav a/zap.wav".into();
+        let (p, files) = pack(&w, "gb7");
+        assert_eq!((p.model_v.as_str(), p.model_p.as_str(), p.model_w.as_str()), ("models/lsw/gb7/gun.mdl", "models/lsw/gb7/gun_2.mdl", "models/lsw/gb7/gun.mdl"));
+        assert_eq!(p.snd_fire, "lsw/gb7/zap.wav lsw/gb7/zap_2.wav lsw/gb7/zap.wav");
+        assert_eq!(files.iter().find(|(_, t)| t == "sound/lsw/gb7/zap_2.wav").unwrap().0, "sound/b/zap.wav");
+        assert_eq!(files.len(), 4);
+        // across a package's weapons and their logic, and never a name that's taken already
+        let mut at = Places::default();
+        let places: Vec<String> = ["sprites/a/z.spr", "sprites/b/z.spr", "sprites/c/z_2.spr", "sprites/d/z.spr", "sprites/b/z.spr"].iter().map(|r| at.place(r, "lsw", "gb7")).collect();
+        assert_eq!(places, ["sprites/lsw/gb7/z.spr", "sprites/lsw/gb7/z_2.spr", "sprites/lsw/gb7/z_2_2.spr", "sprites/lsw/gb7/z_3.spr", "sprites/lsw/gb7/z_2.spr"]);
+        assert_eq!(at.place("sprites/a/z.spr", "lsc", "gb7"), "sprites/lsc/gb7/z.spr", "a class's own");
+        assert!(places.iter().all(|p| weapons::safe_rel(p) && at_home(p, "gb7")));
     }
 }
