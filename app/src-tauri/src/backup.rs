@@ -1818,6 +1818,9 @@ impl Restore {
                     if code != 0 {
                         return Err(crate::i18n::Msg::new("backup.couldntSetUpTheService", "Couldn't set up the service ({{reason}}).").arg("reason", &failed).en());
                     }
+                    if let Some(now) = servers::get(&e.id) {
+                        servers::check_own_copies(&now)?;
+                    }
                     crate::remote::systemctl(&r, &e.id, "start")
                 })?;
             }

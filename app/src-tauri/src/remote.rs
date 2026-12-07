@@ -920,9 +920,11 @@ if [ "${REU_ON:-0}" = 1 ]; then
   fetch "$REU_URL" reunion.zip "$REU_SHA"; unzip -o -q "$TMP/reunion.zip" "addons/reunion/reunion_mm_i386.so" -d .
   # Loner-Strike's own settings (this version's), with the salt it has (made once and kept);
   # someone's own reunion.cfg stays as it is (the app checks it)
-  if [ ! -f reunion.cfg ] || head -n1 reunion.cfg | grep -qF "$REU_MARK"; then
-    SALT=$(sed -n 's/^SteamIdHashSalt = \([A-Za-z0-9]\{16,\}\)$/\1/p' reunion.cfg 2>/dev/null | head -n1)
-    [ -n "$SALT" ] || SALT=$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 48)
+  # (in the game folder, or in the server's root when there's none here)
+  if { [ ! -f reunion.cfg ] && [ ! -f ../reunion.cfg ]; } || { [ -f reunion.cfg ] && head -n1 reunion.cfg | grep -qF "$REU_MARK"; }; then
+    # (a salt that starts with 0 is hashing off)
+    SALT=$(sed -n 's/^SteamIdHashSalt = \([A-Za-z1-9][A-Za-z0-9]\{15,\}\)$/\1/p' reunion.cfg 2>/dev/null | head -n1)
+    [ -n "$SALT" ] || SALT=S$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 47)
     printf '%s' "$REU_CFG" | base64 -d | sed "s/@SALT@/$SALT/" > reunion.cfg.new && mv -f reunion.cfg.new reunion.cfg
   fi
   if ! grep -v '^[[:space:]]*[;/]' "$PI" | grep -qF reunion_mm_i386.so; then
@@ -1015,6 +1017,21 @@ fn watch_address(args: &[String]) -> String {
 /// every start the unit puts it back on the list (lsregister), when its friends.cfg says ls_list
 /// 1, so a restart on the machine (a reboot, a crash, lsctl) never leaves it off. Empty: none.
 pub fn service_sh(id: &str, game: &str, args: &[String], list: &str) -> String {
+    service_sh_for(id, game, args, list, crate::servers::get(id).is_some_and(|e| e.own_copies))
+}
+
+/// service_sh, with "Allow players with their own copy of the game" on or not (`own_copies`): on,
+/// the machine checks reunion.cfg before every start and doesn't start the server with one that
+/// isn't safe (reunion::check_py). Off, the unit has nothing of it.
+fn service_sh_for(id: &str, game: &str, args: &[String], list: &str, own_copies: bool) -> String {
+    let (reunion_line, reunion_check) = if own_copies {
+        (
+            format!("ExecStartPre=/usr/local/bin/lsreunion $SRV {game}\n"),
+            format!("sudo tee /usr/local/bin/lsreunion >/dev/null <<'LSREUNION'\n{}LSREUNION\nsudo chmod 755 /usr/local/bin/lsreunion\n", crate::reunion::check_py()),
+        )
+    } else {
+        (String::new(), String::new())
+    };
     let unit = unit(id);
     let list_line = if list.is_empty() { String::new() } else { format!("ExecStartPost=-/usr/local/bin/lsregister {} $SRV/{game}\n", shell_quote(list)) };
     let dir = server_dir(id);
@@ -1049,7 +1066,7 @@ fi
 # game doesn't say it couldn't load them
 for f in banned.cfg listip.cfg; do [ -e "$SRV/{game}/$f" ] || : > "$SRV/{game}/$f"; done
 {sandbox_paths}
-sudo tee /etc/systemd/system/{unit}.service >/dev/null <<EOF
+{reunion_check}sudo tee /etc/systemd/system/{unit}.service >/dev/null <<EOF
 [Unit]
 # {rev}
 Description=Loner-Strike server {id}
@@ -1066,7 +1083,7 @@ Environment=LD_LIBRARY_PATH=$SRV
 ExecStartPre=-/bin/sh -c 'f="$HOME/loner-strike/bin/hamsandwich_fixed_i386.so"; m="$SRV/{game}/addons/amxmodx/modules/hamsandwich_amxx_i386.so"; if [ -f "\$\$f" ] && [ -f "\$\$m" ] && ! cmp -s "\$\$f" "\$\$m"; then cp "\$\$f" "\$\$m.new" && mv -f "\$\$m.new" "\$\$m"; fi'
 ExecStartPre=-/usr/local/bin/lscrashinfo start $SRV {game} {unit}
 ExecStopPost=-/usr/local/bin/lscrashinfo stop $SRV {game} {unit}
-{list_line}ExecStart=$SRV/hlds_linux {args}
+{list_line}{reunion_line}ExecStart=$SRV/hlds_linux {args}
 Restart=always
 RestartSec=5
 {sandbox}
@@ -1357,7 +1374,7 @@ echo "@@STEP ready"
 
 /// A line in the game's unit naming how it's written: a unit without it is written again
 /// before the server's next start (raise it whenever service_sh's unit changes)
-pub const SERVICE_REV: &str = "loner-strike unit 9";
+pub const SERVICE_REV: &str = "loner-strike unit 10";
 
 /// Whether the server's HLTV unit on the machine is the one this version writes (true when it
 /// has none).
@@ -1836,6 +1853,21 @@ mod tests {
         assert_eq!(watch_address(&a(&["+ip", "not;an ip"])), "127.0.0.1");
         let svc = service_sh("x", "cstrike", &a(&["-game", "cstrike", "-port", "27016", "+ip", "10.0.0.5"]), "");
         assert!(svc.contains("ExecStart=/usr/local/bin/lswatchdog 27016 lonerstrike-x 10.0.0.5\n"));
+    }
+
+    /// The machine checks reunion.cfg before a start only with the setting on: any other server's
+    /// unit has nothing that could stop it
+    #[test]
+    fn reunion_checked_on_the_machine_when_on() {
+        let args = ["-game".to_string(), "cstrike".to_string()];
+        let on = service_sh_for("x", "cstrike", &args, "", true);
+        let unit = &on[on.find("Description=Loner-Strike server x\n").unwrap()..];
+        let (check, start) = (unit.find("ExecStartPre=/usr/local/bin/lsreunion $SRV cstrike\n").unwrap(), unit.find("ExecStart=$SRV").unwrap());
+        assert!(check < start);
+        assert!(on.contains("<<'LSREUNION'\n#!/usr/bin/env python3\n") && on.contains("\nLSREUNION\nsudo chmod 755 /usr/local/bin/lsreunion\n") && !on.contains("@KINDS@"));
+        let off = service_sh_for("x", "cstrike", &args, "", false);
+        assert!(!off.contains("lsreunion"));
+        assert_eq!(service_sh("x", "cstrike", &args, ""), off);
     }
 
     /// lsctl's list (and the server it picks with no name) is the game servers only, not the

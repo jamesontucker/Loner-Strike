@@ -2411,24 +2411,29 @@ fn copy_engine_file(from: &Path, to: &Path) -> Result<(), String> {
     std::fs::copy(from, to).map(|_| ()).map_err(|e| crate::i18n::Msg::new("servers.couldntCopyIfServer", "Couldn't copy {{file}} ({{reason}}). If the server is running, stop it and try again.").arg("file", &to.display()).arg("reason", &e).en())
 }
 
-/// The reunion.cfg a game folder on this computer has to get (reunion::cfg_to_write; None: the
-/// one there stays), or why the one it would have can't be used with the setting on.
+/// The reunion.cfg a game folder on this computer has to get (None: what's there stays), or why
+/// what Reunion would read can't be used with the setting on (every place it looks: reunion::Cfgs).
 fn reunion_cfg_now(gdir: &Path) -> Result<Option<String>, String> {
-    let existing = match sys::read_latin1(&gdir.join(crate::reunion::CFG)) {
-        Ok(t) => Some(t),
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => None,
+    let read = |dir: &Path| match sys::read_latin1(&dir.join(crate::reunion::CFG)) {
+        Ok(t) => Ok(Some(t)),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
         // (there, but nobody can tell what's in it)
-        Err(e) => return Err(crate::i18n::Msg::new("fastdl.couldntRead", "Couldn't read {{path}} ({{reason}}).").arg("path", &crate::reunion::CFG).arg("reason", &e).en()),
+        Err(e) => Err(crate::i18n::Msg::new("fastdl.couldntRead", "Couldn't read {{path}} ({{reason}}).").arg("path", &crate::reunion::CFG).arg("reason", &e).en()),
     };
-    let new = crate::reunion::cfg_to_write(existing.as_deref());
-    crate::reunion::cfg_check(new.as_deref().or(existing.as_deref()).unwrap_or_default())?;
-    Ok(new)
+    let mut c = crate::reunion::Cfgs { game: read(gdir)?, ..Default::default() };
+    for d in crate::reunion::cfg_dirs(&std::fs::read(gdir.join("addons/metamod/plugins.ini")).unwrap_or_default()) {
+        c.own.extend(read(&gdir.join(d))?);
+    }
+    if let Some(root) = gdir.parent() {
+        c.root = read(root)?;
+    }
+    c.needed()
 }
 
 /// Before every start of a server with "Allow players with their own copy of the game" on: its
 /// reunion.cfg checked again (it may have been edited), Loner-Strike's own put back as it should
 /// be. An Err doesn't start it. Nothing at all for a server with the setting off.
-fn check_own_copies(e: &Entry) -> Result<(), String> {
+pub(crate) fn check_own_copies(e: &Entry) -> Result<(), String> {
     if !e.own_copies {
         return Ok(());
     }
@@ -2439,17 +2444,24 @@ fn check_own_copies(e: &Entry) -> Result<(), String> {
         }
         return Ok(());
     };
-    match remote_reunion_cfg(r, e)? {
-        Some(t) if crate::reunion::cfg_problems(&t).is_empty() => Ok(()),
-        // (ours, edited or gone: the machine's setup step writes it again)
-        t if t.as_deref().is_none_or(|t| t.starts_with(crate::reunion::MARK)) => apply_own_copies(e).map(|_| ()),
-        t => crate::reunion::cfg_check(&t.unwrap_or_default()),
+    let c = remote_reunion_cfgs(r, e)?;
+    let new = c.needed()?;
+    // (ours, edited or gone: the machine's setup step writes it again)
+    if new.is_some() && c.game.as_deref().is_none_or(|t| !crate::reunion::cfg_problems(t).is_empty()) {
+        apply_own_copies(e)?;
     }
+    Ok(())
 }
 
-/// A Linux server's reunion.cfg, as its machine has it
-fn remote_reunion_cfg(r: &crate::remote::RemoteInfo, e: &Entry) -> Result<Option<String>, String> {
-    Ok(crate::remote::read_file_opt(r, &format!("{}/{}/{}", crate::remote::server_dir(&e.id), e.game, crate::reunion::CFG))?.map(|b| crate::rcon::latin1(&b)))
+/// A Linux server's reunion.cfg files, as its machine has them in every place Reunion looks
+fn remote_reunion_cfgs(r: &crate::remote::RemoteInfo, e: &Entry) -> Result<crate::reunion::Cfgs, String> {
+    let dir = format!("{}/{}", crate::remote::server_dir(&e.id), e.game);
+    let ini = crate::remote::read_file_opt(r, &format!("{dir}/addons/metamod/plugins.ini"))?.unwrap_or_default();
+    let mut rels = vec![crate::reunion::CFG.to_string(), format!("../{}", crate::reunion::CFG)];
+    rels.extend(crate::reunion::cfg_dirs(&ini).iter().filter(|d| !d.is_empty()).map(|d| format!("{d}/{}", crate::reunion::CFG)));
+    let names: Vec<&str> = rels.iter().map(String::as_str).collect();
+    let mut got = crate::remote::cat_files(r, &dir, &names)?.into_iter().map(|f| f.map(|b| crate::rcon::latin1(&b)));
+    Ok(crate::reunion::Cfgs { game: got.next().flatten(), root: got.next().flatten(), own: got.flatten().collect() })
 }
 
 /// Reunion in a game folder on this computer, from its unpacked download `reu` (refused with
@@ -2519,9 +2531,7 @@ pub(crate) fn apply_own_copies(e: &Entry) -> Result<Vec<String>, String> {
     };
     // (someone's own file: before the machine changes anything)
     if e.own_copies {
-        if let Some(t) = remote_reunion_cfg(r, e)?.filter(|t| !t.starts_with(crate::reunion::MARK)) {
-            crate::reunion::cfg_check(&t)?;
-        }
+        remote_reunion_cfgs(r, e)?.needed()?;
     }
     let sh = crate::remote::setup_stage("reunion").ok_or_else(|| crate::i18n::Msg::new("remote.appsSetupScriptMissing", "The app's setup script is missing a part.").en())?;
     let (mut failed, mut last) = (String::new(), String::new());
@@ -2536,8 +2546,11 @@ pub(crate) fn apply_own_copies(e: &Entry) -> Result<Vec<String>, String> {
         return Err(if failed.is_empty() { crate::i18n::Msg::new("servers.didntWorkMachine", "It didn't work on the machine ({{last}}).").arg("last", &last).en().into() } else { failed });
     }
     if e.own_copies {
-        crate::reunion::cfg_check(&remote_reunion_cfg(r, e)?.unwrap_or_default())?;
+        remote_reunion_cfgs(r, e)?.needed()?;
     }
+    // its unit checks it before every start on the machine while it's on (remote.rs service_sh);
+    // if that couldn't be written now, it's tried again before the next start
+    let _ = write_service(e);
     Ok(Vec::new())
 }
 
@@ -5586,6 +5599,17 @@ mod tests {
         assert_eq!(std::fs::read(&ini).unwrap(), before);
         assert!(check_own_copies(&e).is_err());
         assert_eq!(std::fs::read_to_string(g.join("reunion.cfg")).unwrap(), theirs);
+        // one in the server's root, or Reunion's own folder: checked the same
+        std::fs::remove_file(g.join("reunion.cfg")).unwrap();
+        std::fs::write(root.join("reunion.cfg"), theirs).unwrap();
+        assert!(check_own_copies(&e).is_err() && set_reunion(&g, Some(&reu), false).is_err());
+        assert!(!g.join("reunion.cfg").exists(), "ours isn't put over it");
+        std::fs::write(g.join("reunion.cfg"), &ours).unwrap();
+        check_own_copies(&e).unwrap();
+        std::fs::write(g.join("addons/reunion/reunion.cfg"), theirs).unwrap();
+        assert!(check_own_copies(&e).is_err());
+        std::fs::remove_file(g.join("addons/reunion/reunion.cfg")).unwrap();
+        std::fs::write(g.join("reunion.cfg"), theirs).unwrap();
         // with the setting off, their own line and file stay through an update, and it starts
         e.own_copies = false;
         let own = format!("{}\nlinux addons/amxmodx/dlls/amxmodx_mm_i386.so\n", crate::reunion::plugins_line(linux));
