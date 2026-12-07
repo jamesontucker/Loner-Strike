@@ -50,13 +50,13 @@ const recover = (page: Page) => page.locator(".tools-draft").getByRole("button",
     const { sent, kept } = await open(page, s.studio);
     const tab = (name: string) => page.locator(".tl-head").getByRole("button", { name, exact: true }).click();
     const mode = (name: string) => page.getByRole("option", { name: new RegExp(`^${name}`) });
-    // (a weapon is off in a mode until it's added to its list)
-    const rows = page.locator(".ws-offers tr");
+    const rows = page.locator(".ws-offers tbody tr");
     const set = async (on: boolean) => {
-      if (!on) return rows.first().getByRole("button").last().click();
+      if (!on) return rows.first().getByRole("button", { name: /^Take out/ }).click();
       await page.getByRole("button", { name: "Add weapons…" }).click();
-      await page.getByRole("dialog").getByRole("checkbox").first().check();
-      await page.getByRole("dialog").getByRole("button", { name: "Done" }).click();
+      const sheet = page.getByRole("dialog", { name: /^Weapons in/ });
+      await sheet.getByRole("checkbox").first().check();
+      await sheet.getByRole("button", { name: "Done" }).click();
     };
     const offered = (on: boolean) => expect(rows).toHaveCount(on ? 1 : 0);
     const ask = page.getByRole("alertdialog");
