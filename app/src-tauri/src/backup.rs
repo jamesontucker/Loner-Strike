@@ -492,6 +492,15 @@ fn own_plugin_ok(path: &str, mine: &HashSet<String>, setups: &HashSet<String>) -
     own_plugin_path(&low) && !name.is_empty() && mine.contains(name) && !ours && !setups.contains(&low)
 }
 
+/// The plugins a restored my_plugins.json may say are the player's own (removing one deletes its
+/// files): ones that were on the list here (`had`), or whose files the restore brought (`brought`,
+/// small-letter paths). Source alone isn't enough when a compiled plugin of that name is `here`:
+/// that one is something else.
+fn trusted_plugins(names: &[String], had: &[String], brought: &HashSet<String>, here: &dyn Fn(&str) -> bool) -> Vec<String> {
+    let came = |n: &str, dir: &str, ext: &str| brought.contains(&format!("addons/amxmodx/{dir}/{}{ext}", n.to_ascii_lowercase()));
+    names.iter().filter(|n| had.iter().any(|h| h.eq_ignore_ascii_case(n)) || came(n, "plugins", ".amxx") || (came(n, "scripting", ".sma") && !here(n))).cloned().collect()
+}
+
 /// Where a mod file from a backup may go: setup's files under addons/ and the maps, models
 /// and sounds components bring, but never a settings file (those only come back through
 /// their own parts, with the passwords handled) or anything else at the top.
@@ -581,9 +590,9 @@ fn is_users_ini(rel: &str) -> bool {
 fn secret_key(users: bool, line: &str) -> Option<String> {
     let t = line.trim();
     if users {
-        let f: Vec<&str> = t.split('"').collect();
-        let ok = !t.starts_with(';') && !t.starts_with("//") && f.get(3).is_some_and(|pw| !pw.is_empty());
-        return ok.then(|| f[1].chars().filter(|c| !c.is_control()).take(64).collect());
+        let f = words(t);
+        let ok = !t.starts_with(';') && !t.starts_with("//") && f.get(1).is_some_and(|pw| !pw.is_empty());
+        return ok.then(|| f[0].chars().filter(|c| !c.is_control()).take(64).collect());
     }
     t.split(';')
         .find_map(|cmd| {
@@ -595,6 +604,28 @@ fn secret_key(users: bool, line: &str) -> Option<String> {
             })
         })
         .map(|v| v.to_string())
+}
+
+/// A users.ini line's words as AMX Mod X reads them: in quotes, or up to a space.
+fn words(line: &str) -> Vec<&str> {
+    let space = |c: char| c.is_ascii_whitespace();
+    let (mut out, mut rest) = (Vec::new(), line.trim_start_matches(space));
+    while !rest.is_empty() {
+        match rest.strip_prefix('"') {
+            Some(r) => {
+                let end = r.find('"').unwrap_or(r.len());
+                out.push(&r[..end]);
+                rest = r.get(end + 1..).unwrap_or("");
+            }
+            None => {
+                let end = rest.find(|c: char| space(c) || c == '"').unwrap_or(rest.len());
+                out.push(&rest[..end]);
+                rest = &rest[end..];
+            }
+        }
+        rest = rest.trim_start_matches(space);
+    }
+    out
 }
 
 /// A .cfg line's commands: split at each `;` outside quotes, as the game does (a quoted
@@ -2061,6 +2092,10 @@ impl Restore {
             .and_then(|i| reader.bytes(&zip_name(&self.prefix, i)))
             .map(|b| crate::pluginpack::files_listed(&String::from_utf8_lossy(&b)))
             .unwrap_or_default();
+        let list_path = gdir.join(DATA).join("my_plugins.json");
+        let listed = |p: &Path| std::fs::read_to_string(p).ok().and_then(|t| serde_json::from_str::<Vec<String>>(&t).ok());
+        let had = listed(&list_path).unwrap_or_default();
+        let mut brought: HashSet<String> = HashSet::new();
         let mut pack_files = crate::pluginpack::files_here(&gdir.join(DATA));
         let setups: HashSet<String> = setup::record::Record::open(gdir).data.files.keys().map(|k| k.replace('\\', "/").to_ascii_lowercase()).collect();
         let (mut failed, mut not_theirs) = (Vec::new(), 0);
@@ -2123,6 +2158,9 @@ impl Restore {
                 let_in.insert(p.to_string());
             }
             if it.kind == "pack" || own_plugin_path(&low) {
+                if own_plugin_path(&low) {
+                    brought.insert(low.clone());
+                }
                 pack_files.insert(low);
             }
             if remote && servers::server_owned(&it.path) {
@@ -2254,6 +2292,14 @@ impl Restore {
         }
         if counts.contains_key("plugins") {
             crate::pluginpack::trust_only(&data, &pack_files)?;
+            // and the backup's list of the player's own plugins, whose Remove deletes them
+            if let Some(names) = listed(&list_path) {
+                let here = |n: &str| gdir.join("addons/amxmodx/plugins").join(format!("{n}.amxx")).is_file();
+                let own = trusted_plugins(&names, &had, &brought, &here);
+                if own != names {
+                    crate::sys::write_atomic(&list_path, &serde_json::to_vec(&own).unwrap_or_default()).map_err(|e| e.to_string())?;
+                }
+            }
         }
         // your own plugins load in every mode again (their block in plugins.ini)
         if counts.contains_key("plugins") {
@@ -3319,6 +3365,28 @@ mod tests {
 
     /// The player's own plugins: only names the backup lists, never Loner-Strike's own or
     /// a file setup installed here.
+    #[test]
+    fn passwords_without_quotes() {
+        let ini = "; Boss pw abc a\nBoss secret1 abc a\r\n\"Two\" secret2 \"abc\" \"a\"\nThree \"secret3\" abc a\n\"Four words\"\tsecret4 abc a\nSTEAM_0:1:2 \"\" abc ce\n\"VALVE_1:0:3\" \"\" \"abc\" \"ce\"\nalone\n";
+        let (text, taken) = strip_passwords("users.ini", ini).unwrap();
+        assert!(!text.contains("secret") && text.contains("STEAM_0:1:2 \"\" abc ce") && text.contains("VALVE_1:0:3") && text.contains("\nalone\n"), "{text}");
+        assert_eq!(taken.len(), 4);
+        assert!(text.contains("(admin \"Four words\""), "{text}");
+        assert_eq!(put_back_passwords(&text, &taken), ini);
+        // restored without the backup's passwords: the one here stays, quoted or not
+        let (_, mine) = strip_passwords("users.ini", "\"Boss\" \"mine\" \"abc\" \"a\"\n").unwrap();
+        let out = keep_own_passwords("users.ini", &text, &mine);
+        assert!(out.contains("\"Boss\" \"mine\"") && out.matches("mine").count() == 1, "{out}");
+    }
+
+    #[test]
+    fn a_restored_list_only_owns_its_plugins() {
+        let s = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<String>>();
+        let brought: HashSet<String> = ["addons/amxmodx/plugins/mine.amxx", "addons/amxmodx/scripting/source.sma", "addons/amxmodx/scripting/admin.sma"].map(String::from).into();
+        let here = |n: &str| ["admin", "mine", "old", "other"].contains(&n);
+        assert_eq!(trusted_plugins(&s(&["Mine", "source", "admin", "old", "other", "gone"]), &s(&["old"]), &brought, &here), s(&["Mine", "source", "old"]));
+    }
+
     #[test]
     fn own_plugins_only() {
         let mine: HashSet<String> = ["mine".to_string(), "gamemodes".to_string(), "setups".to_string()].into_iter().collect();
