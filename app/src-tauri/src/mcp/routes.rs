@@ -901,6 +901,10 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
         } else {
             format!("download and install a game mode from GameBanana that {}", words.iter().map(|w| w.to_lowercase()).collect::<Vec<_>>().join(", "))
         };
+        let types: Vec<&str> = codes.iter().filter_map(|c| c.strip_prefix("creature:")).collect();
+        if !types.is_empty() {
+            what.push_str(&format!("; and the creature types {}", prompt::listed(types)));
+        }
         if on("withWeapons") {
             what.push_str("; and download the shared custom weapons and classes it uses");
         }

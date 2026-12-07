@@ -683,6 +683,14 @@ async fn about(ctx: &Ctx, path: &str, target: Option<&str>, body: &Value) -> Str
     }
     if let (true, Some(model), Some(id)) = (path.starts_with("/api/tools/community/"), s(body, "model"), body["id"].as_i64()) {
         out.push(format!("GameBanana {} {id}", prompt::quoted(model)));
+        // what comes along from Community, by name
+        if let Some(game) = ctx.st.as_ref().filter(|_| path.ends_with("/try") && !matches!(body["withWeapons"], Value::Null | Value::Bool(false))).and_then(|st| st.local_game()) {
+            let model = model.to_string();
+            let also = tokio::task::spawn_blocking(move || crate::tools::community::needed_for(&model, id, &game.dir)).await.unwrap_or_default();
+            if !also.is_empty() {
+                out.push(format!("with {}", prompt::listed(also.iter().map(String::as_str))));
+            }
+        }
     }
     if let Some(uid) = (path == "/api/admins/kick").then(|| body["uid"].as_u64()).flatten() {
         if let Ok(v) = super::catalog::call(ctx, Method::GET, "/api/state", target, None).await {
