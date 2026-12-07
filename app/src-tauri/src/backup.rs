@@ -3833,7 +3833,7 @@ mod tests {
             let mut b = Vec::new();
             if f.size() < 1 << 20 && f.read_to_end(&mut b).is_ok() {
                 for pw in ["SrcJoin12", "pw-test"] {
-                    assert!(!b.windows(pw.len()).any(|w| w == pw.as_bytes()), "{} has {pw}", f.name());
+                    assert!(!b.windows(pw.len()).any(|w| w == pw.as_bytes()), "{:?} has {pw}", f.name());
                 }
             }
         }
