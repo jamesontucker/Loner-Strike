@@ -334,6 +334,7 @@ public plugin_init()
 	register_forward(FM_Think, "fm_think");
 	register_message(g_msgWeaponList, "msg_weaponlist");
 	register_logevent("ev_round_start", 2, "1=Round_Start");
+	register_event("HLTV", "ev_new_round", "a", "1=0", "2=0");
 
 	register_clcmd("say /weapons", "cmd_menu");
 	register_clcmd("say_team /weapons", "cmd_menu");
@@ -3738,6 +3739,10 @@ public server_frame()
 		}
 	}
 }
+
+/* a new round's freeze time: the buy time is open again */
+public ev_new_round()
+	g_roundStart = get_gametime();
 
 public ev_round_start()
 {
