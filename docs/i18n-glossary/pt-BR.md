@@ -319,7 +319,7 @@ Das antigas (Old-timers), Veteranos, Concentrados (Locked in), Deuses, Hackers.
 | English | pt-BR | Notes |
 |---|---|---|
 | tool names | Editor de mapas, Estúdio de modos, Estúdio de criaturas, Estúdio de plugins, Doutor de mapas, Simulador de mapas, Corretor de nav, Callouts, Criador de radar, Mira e config, Perfis dos bots, Criador de spray, Visualizador de mapas, Replay, Demos, Texturas e modelos, Comunidade | registry.*.label; same words everywhere |
-| Tool groups | Criar, Ferramentas de mapa, Personalizar, Assistir e inspecionar, Compartilhar | |
+| Tool groups | Studios, Test & fix, Map extras, Watch, Customize (renamed in 1.2, the new ones not translated yet), Compartilhar (Share) | |
 | node / pin / wire / flow | node / pin / fio / fluxo | flow pins = pins de fluxo |
 | Event Graph / graph | Event Graph / grafo | event graph lowercase = event graph |
 | Function / Pure Function / Macro | Função / Função pura / Macro (a Macro) | capitalized as Blueprint names |

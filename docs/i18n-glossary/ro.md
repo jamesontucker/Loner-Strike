@@ -394,8 +394,8 @@ help is looked up in nodes.json (`lstr.py ro get studio/nodes nodes.<id>.title`)
   „sigilare”, keys sheet „fițuica de taste”, inline on / off toggles „da / nu”.
 - Tool cards: Editor de hărți, Doctor de hărți, Simulator de hărți, Reparator nav, Callout-uri,
   Creator de radar, Crosshair și config, Personajele boților, Creator de spray-uri,
-  Vizualizator de hărți, Replay, Demo-uri, Texturi și modele, Comunitate. Groups Creează,
-  Unelte pentru hărți, Personalizează, Privește și analizează, Partajează.
+  Vizualizator de hărți, Replay, Demo-uri, Texturi și modele, Comunitate. Groups (renamed in 1.2, the new ones not translated yet):
+  Studios, Test & fix, Map extras, Watch, Customize, Partajează (Share).
 - Nav fixer: area „zonă”, link „legătură” / „Leagă”, both ways / one way / drop „în ambele
   sensuri / într-un sens / cădere”, reach check „verificarea de acces”, hiding spot „ascunziș”,
   bot knowledge „cunoștințele boților”, crouch / jump / precise / no jump „Ghemuire / Săritură /

@@ -460,7 +460,7 @@ adjectives agreeing with "το bot" (Χαλαρό, Φλύαρο, Ψυχρό, Ζ�
 - data table = πίνακας δεδομένων; key column = στήλη κλειδιού; track (Timeline) = κανάλι; key (keyframe) = keyframe; tangent = εφαπτόμενη; interpolation = παρεμβολή
 - Details (panel) = Λεπτομέρειες; Game settings (inspector) = Ρυθμίσεις mode; map advice = Συμβουλές για maps; map makers = mappers
 - example mode names (Infection, Gun Game Lite, King of the Hill, One in the Chamber, Juggernaut, The Quest Giver, Rifle Reward) kept; Last Stand = Τελευταία άμυνα
-- Bot people (tool) = Άτομα bots; Map simulator = Προσομοιωτής maps; Textures & models = Υφές και μοντέλα; Personalize = Εξατομίκευση; Watch & inspect = Παρακολούθηση και εξέταση
+- Bot people (tool) = Άτομα bots; Map simulator = Προσομοιωτής maps; Textures & models = Υφές και μοντέλα; tool groups (renamed in 1.2, the new ones not translated yet): Studios, Test & fix, Map extras, Watch, Customize, Share = Κοινή χρήση
 - hint kinds: Σημείο camp, Σημείο sniper, Σημείο άμυνας, Κουμπί, Άλμα, Σκύψιμο, Ζώνη αποφυγής, Προτιμώμενη διαδρομή
 - focus mode = λειτουργία εστίασης; History & restore = Ιστορικό και επαναφορά
 - reach check = έλεγχος προσβασιμότητας; one way / both ways = μίας κατεύθυνσης / και προς τις δύο κατευθύνσεις; drop = πτώση

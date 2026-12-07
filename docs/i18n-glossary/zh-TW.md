@@ -193,8 +193,8 @@ Community 社群 · Add-ons 擴充功能 · Presets 預設集 · Kit 套件 (def
 turret kit 砲塔套件) · Badges 徽章 · Beta 測試版 (the CS beta era: 測試版老兵) · Effects 特效 · Rotation
 地圖輪替 · Overview 概覽 (map overview picture: 俯視圖) · Mods 模組 · Skins 造型.
 Other tools: Map doctor 地圖診斷 · Map simulator 地圖模擬器 · Bot people 機器人玩家 · Textures & models
-材質與模型. Tools groups: Create 創作 · Map tools 地圖工具 · Personalize 個人化 · Watch & inspect
-觀看與檢查 · Share 分享.
+材質與模型. Tools groups (renamed in 1.2, the new ones not translated yet):
+Studios · Test & fix · Map extras · Watch · Customize · Share 分享.
 
 ## Mode names (GM_MODE_NAME_*)
 

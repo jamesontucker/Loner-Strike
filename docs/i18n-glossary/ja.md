@@ -244,8 +244,8 @@ Game Mode Studio ゲームモードスタジオ · Studio スタジオ · Creatu
 turret kit タレットキット) · Badges バッジ · Beta ベータ. Katakana loanwords are what Japanese players and software
 say for all of these, so nothing stays in Latin letters except Nav.
 Other tools: Map doctor マップ診断 · Map simulator マップシミュレーター · Bot people ボットプレイヤー · Textures & models
-テクスチャ＆モデル. Tools groups: Create 作る · Map tools マップツール · Personalize カスタマイズ · Watch & inspect
-観る・調べる · Share 共有.
+テクスチャ＆モデル. Tools groups (renamed in 1.2, the new ones not translated yet):
+Studios · Test & fix · Map extras · Watch · Customize · Share 共有.
 
 ## Map editor (Hammer / J.A.C.K. words as Japanese mappers say them)
 

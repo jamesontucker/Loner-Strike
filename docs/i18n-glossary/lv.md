@@ -350,7 +350,7 @@ parentheses ("Kopīgot: {{label}}", "Nobanoja uz 5 minūtēm: {{who}}") rather t
 | map marker / map advice | kartes marķieris / ieteikumi kartēm |
 | server cost | servera slodze |
 | tool names | Karšu redaktors, Spēles režīmu studija (card: Režīmu studija), Radību studija, Spraudņu studija, Karšu ārsts, Karšu simulators, Nav failu labotājs, Kolauti, Radaru veidotājs, Tēmēklis un konfigs, Botu personas, Spreju veidotājs, Karšu skatītājs, Atkārtojums, Demo ieraksti, Tekstūras un modeļi, Kopiena |
-| Tools groups | Radīt, Karšu rīki, Personalizēt, Skatīties un pētīt, Kopīgot |
+| Tools groups | Studios, Test & fix, Map extras, Watch, Customize (renamed in 1.2, the new ones not translated yet), Kopīgot (Share) |
 | History & restore / focus mode | Vēsture un atjaunošana / fokusa režīms |
 | frame (sprite) / frame (camera, verb) | kadrs / fokusēt |
 | spot / Go to | vieta / Iet uz |

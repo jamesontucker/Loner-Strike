@@ -244,7 +244,7 @@ Entity 实体 · Texture 纹理 · Measure 测量 · Hint 提示 · shapes: wedg
 Tool names: Map editor 地图编辑器 · Game Mode Studio 游戏模式工作室 · Creature Studio 生物工作室 · Plugin Studio 插件工作室 · Map doctor 地图诊断 ·
 Map simulator 地图模拟器 · Nav fixer 导航修复器 · Callouts 报点 · Radar maker 雷达图制作 · Crosshair & config 准星和配置 ·
 Bot people 机器人玩家 · Spray maker 喷漆制作 · Map viewer 地图查看器 · Replay 回放 · Demos 录像 · Textures & models 纹理和模型.
-Tools groups: Create 创作 · Map tools 地图工具 · Personalize 个性化 · Watch & inspect 观看和检查 · Share 分享 · "On the computer only" 仅限电脑.
+Tools groups (renamed in 1.2, the new ones not translated yet): Studios · Test & fix · Map extras · Watch · Customize · Share 分享 · "On the computer only" 仅限电脑.
 Shared tool parts: History & restore 历史和恢复 · version 版本 · Loner-Strike's default Loner-Strike 的默认 · original 原始 ·
 focus mode 专注模式 · Go to 转到 · spot 位置 · bookmark / view 书签 / 视角 · frame (camera, verb) 聚焦 · sprite kept (sprite frame 帧) ·
 recording (Replay) 录像 · bot thoughts / trace 机器人思路 / 思路记录 · camera Orbit / Fly / Top-down 环绕 / 飞行 / 俯视 ·

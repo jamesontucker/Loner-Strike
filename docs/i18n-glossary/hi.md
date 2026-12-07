@@ -231,8 +231,8 @@ config क्रॉसहेयर और कॉन्फ़िग · Replay र
 turret kit टरेट किट) · Badges बैज · Beta बीटा. Indian players and software use these English words;
 they're written in Devanagari, nothing stays Latin except nav.
 Other tools: Map doctor मैप डॉक्टर · Map simulator मैप सिम्युलेटर · Bot people बॉट किरदार ·
-Textures & models टेक्सचर और मॉडल. Tools groups: Create बनाएँ · Map tools मैप टूल्स · Personalize
-अपना बनाएँ (पर्सनलाइज़) · Watch & inspect देखें और जाँचें · Share शेयर करें.
+Textures & models टेक्सचर और मॉडल. Tools groups (renamed in 1.2, the new ones not translated yet):
+Studios · Test & fix · Map extras · Watch · Customize · Share शेयर करें.
 
 ## Map editor
 

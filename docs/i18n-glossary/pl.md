@@ -304,8 +304,8 @@ Shapes: walec, klin, kolec, kula, łuk, stożek, torus · Render: Z teksturami, 
 Tool names: Map editor Edytor map · Game Mode Studio Studio trybów gry · Creature Studio Studio stworów · Plugin Studio Studio pluginów (declined: w Studiu…, ze Studia…) · Map doctor Doktor
 map · Map simulator Symulator map · Nav fixer Naprawiacz nava · Callouts Callouty · Radar maker Kreator radaru ·
 Crosshair & config Celownik i config · Bot people Ludzie-boty · Spray maker Kreator sprayów · Map viewer Podgląd
-map · Replay Powtórka · Demos Dema · Textures & models Tekstury i modele · Community Społeczność. Tool groups:
-Twórz, Narzędzia map, Personalizacja, Oglądaj i badaj, Udostępniaj. Beta Beta · On the computer only Tylko na
+map · Replay Powtórka · Demos Dema · Textures & models Tekstury i modele · Community Społeczność. Tool groups
+(renamed in 1.2, the new ones not translated yet): Studios, Test & fix, Map extras, Watch, Customize, Udostępniaj (Share). Beta Beta · On the computer only Tylko na
 komputerze · recording nagranie · bot thoughts / trace myśli botów / ślad · camera modes Orbita, Lot, Z góry ·
 Look (viewer tab) Wygląd: Jak w grze / Jasny · units jedn. (jednostki gry) · hp HP.
 Panels: Layers Warstwy · entity encja · heat map mapa cieplna · cover osłona · wallbangs wallbangi · corners rogi ·
