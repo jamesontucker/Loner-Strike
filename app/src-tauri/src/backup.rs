@@ -3680,7 +3680,7 @@ mod tests {
             ("maps/bb_aztec.lsh".into(), "lsh 1\nbase 1 2 3\n"),
         ];
         // (a setting of the mode's a host changed)
-        let values = studio::settings::values_rel("br_mode");
+        let values = "addons/amxmodx/data/studio_settings/br_mode.cfg".to_string();
         let changed = studio::settings::clean_values("lsm_br_mode_kills \"7\"\n");
         for (rel, body) in &made {
             put(&from, rel, body);
