@@ -184,6 +184,9 @@ native bb_bot_buy(id, item);
 // Loner-Strike: a class the bot has bought (bots can't open the buy menu)
 native bb_bot_unlock(id, class);
 
+// Loner-Strike: a copy of a block, as a player's F makes one (0 or -1: none made)
+native bb_bot_clone(ent);
+
 /**
 	 * Multiforward called on player spawn.
 	 *

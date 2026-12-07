@@ -459,6 +459,7 @@ public plugin_natives(){
 	register_native("bb_bot_class", 		"return_botClass",1);
 	register_native("bb_bot_buy", 		"return_botBuy",1);
 	register_native("bb_bot_unlock", 	"return_botUnlock",1);
+	register_native("bb_bot_clone", 	"return_botClone",1);
 }
 // Loner-Strike: a bot builder's class, as the class menu sets it (now in build and prep time,
 // at the next spawn after that); its level raised to "level" (what the bot's persona has
@@ -481,6 +482,18 @@ public return_botUnlock(id, class){
 	if(!is_user_connected(id) || !is_user_bot(id) || class < 0 || class >= human_TOTAL) return 0;
 	addClassHuman(id, class);
 	return 1;
+}
+// Loner-Strike: a copy of a block for a bot that rebuilds a saved base (a player's F; the same
+// limits on how many there are)
+public return_botClone(ent){
+	if(!pev_valid(ent)) return 0;
+	return createClone(ent);
+}
+// Loner-Strike: saved bases (gm_botbuild_bases.inc): who may save them, and their menu
+stock bool:lsBases(id, const func[]){
+	if(callfunc_begin(func, "gm_botbuild.amxx") != 1) return false;
+	callfunc_push_int(id);
+	return callfunc_end() > 0;
 }
 // Loner-Strike: a bot buys from its team's shop as the shop menu would (same price, limits
 // and checks); 1 when it bought it
@@ -2313,6 +2326,7 @@ public cmdSay(id){
 			mainMenuAccount(id);
 			return PLUGIN_HANDLED;
 		} else {
+			if((equal(szMessage, "/bases") || equal(szMessage, "/savebase")) && lsBases(id, "sb_menu_cf")) return PLUGIN_HANDLED;
 			if(isAdmin(id)){
 				if( adminCommands(id, szMessage) == PLUGIN_HANDLED )
 					return PLUGIN_HANDLED;
@@ -2945,7 +2959,9 @@ public globalMenu(id){
 	else iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r4.\w Klasa Budowniczych:\r Nie wybrano^n");
 	
 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r5.\w Odblokuj & Odrodz");
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r6.\r Pomoc!\d [%d/%d]", userMaxHelp[id],bbCvar[cvarHelpMaxCount] );
+	// (those who can save bases have nobody to ask for help)
+	if(lsBases(id, "sb_can_cf")) iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r6.\w %L", id, "BBS_TITLE");
+	else iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r6.\r Pomoc!\d [%d/%d]", userMaxHelp[id],bbCvar[cvarHelpMaxCount] );
 	
 	if (userTeam[id])
 		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r7.\y Druzyna z:\r %s", userName[userTeam[id]]);
@@ -2994,7 +3010,7 @@ public globalMenu_2(id, item){
 				else respawnPlayerAdmin(id);
 			} else chatPrint(id, PREFIX_NORMAL, "Nie mozesz teraz sie odrodzic");
 		}
-		case 5: adminHelp(id);
+		case 5: if(!lsBases(id, "sb_can_cf") || !lsBases(id, "sb_menu_cf")) adminHelp(id);
 		case 6: teamOption(id);
 		case 7:{
 			userGiveClassExp[id] 	= (userGiveClassExp[id]+1) 	% sizeof(typeExpClass);

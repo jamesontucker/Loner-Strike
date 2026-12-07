@@ -17,6 +17,8 @@
 	    more, little wall to close (about a dozen blocks); scores each pocket (openings, how
 	    wide, how far from the builders' spawn and from the zombies) and keeps the three best;
 	    each round takes one of them, the best most often
+	  - a saved base (gm_botbuild_bases.inc: someone built it and saved it, say /bases) comes before
+	    everything here: the bots rebuild that, block by block
 	  - Base spots (the map's hints file, maps/<map>.lsh: "base x y z" lines, placed in the app's
 	    Nav fixer or Map editor) replace all that: a pocket grown round each marked place, rounds
 	    going from one to another. A spot no base can be built at is left out, the log says which
@@ -105,6 +107,7 @@
 
 #include <amxmodx>
 #include <fakemeta>
+#include <ls_lang>
 
 #pragma dynamic 16384
 
@@ -119,7 +122,7 @@
 #define MAX_AREAS  6144
 #define MAX_ADJ    65536
 #define MAX_BLK    400
-#define MAX_CAND   8                                   // (Base spots: up to this many)
+#define MAX_CAND   10                                  // (Base spots: up to SBK, 8; the last two: saved bases)
 #define MAX_AUTO   3                                   // (the bots' own picks)
 #define MAX_SPOT   16
 #define SPOT_TRIES 4
@@ -311,6 +314,8 @@ new bool:g_FellBack[33]
 new Float:g_Post[33][3]                                // where it holds (prep and the fight)
 new Float:g_NextPower[33], Float:g_ReleaseAt
 
+#include <gm_botbuild_bases>
+
 public plugin_init()
 {
 	register_plugin(PLUGIN, VERSION, AUTHOR)
@@ -324,6 +329,7 @@ public plugin_init()
 	register_forward(FM_CmdStart, "fw_cmdstart")
 	register_event("HLTV", "ev_newround", "a", "1=0", "2=0")
 	register_srvcmd("gm_botbuild_info", "cmd_info")
+	sb_init()
 	for (new id = 1; id <= 32; id++)
 		g_Style[id] = -1
 }
@@ -335,7 +341,7 @@ public plugin_natives()
 
 public native_filter(const name[], index, trap)
 {
-	return (!trap && equal(name, "people_", 7)) ? PLUGIN_HANDLED : PLUGIN_CONTINUE
+	return (!trap && (equal(name, "people_", 7) || sb_native(name))) ? PLUGIN_HANDLED : PLUGIN_CONTINUE
 }
 
 public plugin_precache()
@@ -353,6 +359,7 @@ public plugin_cfg()
 	g_Shop = cvar_exists("bb_bot_weapon_min") != 0
 	if (g_Brain)
 		server_cmd("ls_mode set basebuilder")
+	sb_cfg()
 	// (gm_botnav reads the mesh in its plugin_cfg: work the base out a moment later)
 	set_task(1.5, "task_plan", TASK_PLAN)
 	set_task(TICK, "task_tick", TASK_TICK, _, _, "b")
@@ -486,6 +493,8 @@ bool:in_base(id)
 // Whether a spot is inside candidate base k
 bool:base_has(k, Float:p[3])
 {
+	if (sb_is(k))
+		return sb_inside(k, p)
 	if (g_Plot[k])
 		return in_plot(k, p, 0.0)
 	new a = botnav_area_at(p)
@@ -551,6 +560,11 @@ way_round(k, const Float:from[3], const Float:to[3], Float:out[3])
 way_step(const Float:from[3], const Float:to[3], Float:out[3])
 {
 	new k = g_Act[g_S], o = g_DoorOp[g_S]
+	if (sb_is(k))
+	{
+		sb_way_step(k, from, to, out)
+		return
+	}
 	vec_copy(to, out)
 	new bool:fromIn = in_plot(k, from, 0.0), bool:toIn = in_plot(k, to, 0.0)
 	if (o < 0 || (fromIn && toIn))
@@ -589,7 +603,7 @@ go_to(id, Float:to[3])
 {
 	vec_copy(to, g_Goal[id])
 	vec_copy(to, g_Step[id])
-	if (g_Act[g_S] >= 0 && g_Plot[g_Act[g_S]])
+	if (by_door(g_Act[g_S]))
 	{
 		new Float:me[3]
 		pev(id, pev_origin, me)
@@ -602,7 +616,7 @@ go_to(id, Float:to[3])
 go_status(id)
 {
 	new st = botnav_status(id)
-	if (g_Act[g_S] < 0 || !g_Plot[g_Act[g_S]])
+	if (!by_door(g_Act[g_S]))
 		return st
 	new Float:me[3], Float:step[3]
 	pev(id, pev_origin, me)
@@ -1216,8 +1230,8 @@ try_spot(i)
 				return spot_out(i, fmt("it's the same place as Base spot %d", g_SpotNo[j]))
 		}
 	}
-	if (g_CandN >= MAX_CAND)
-		return spot_out(i, fmt("%d are used at most", MAX_CAND))
+	if (g_CandN >= SBK)
+		return spot_out(i, fmt("%d are used at most", SBK))
 	// (one with a size is a plot; one without, or a size with no room for it, a pocket if there
 	// is one, else a plot if there's room)
 	new why[64]
@@ -1549,6 +1563,7 @@ public ev_newround()
 	g_ActN = 0
 	g_Act[0] = g_Act[1] = -1
 	g_Building = false
+	sb_newround()
 	if (g_Replan)
 	{
 		g_Replan = g_Marked = false
@@ -1609,7 +1624,7 @@ start_build()
 	remove_task(TASK_BUILD)
 	if (g_Plan == 0 || g_Plan == 1)
 		set_task(0.3, "task_build", TASK_BUILD)
-	if (g_Plan != 2)
+	if (g_Plan != 2 && !(g_Plan < 0 && sb_any()))
 		return
 	// the base: the best one most rounds, now and then one of the others
 	new order[MAX_CAND]
@@ -1659,15 +1674,18 @@ start_build()
 				g_Act[g_ActN++] = k
 		}
 	}
+	// (a saved base for this map comes before the Base spots and the bots' own places)
+	sb_take(nb, order, usable)
 	for (g_S = 0; g_S < g_ActN; g_S++)
 	{
 		start_slot()
 		g_Reached[g_S] = false
-		if (g_Marked)
+		if (g_Marked && !sb_is(g_Act[g_S]))
 			log_amx("[botbuild] building base %d, at Base spot %d", g_Act[g_S], g_CandSpot[g_Act[g_S]])
 	}
 
 	collect_blocks()
+	sb_blocks()
 	// (a marked base can be anywhere, upstairs from the blocks too: how far they really are)
 	if (g_Marked)
 		for (new sl = 0; sl < g_ActN; sl++)
@@ -1782,6 +1800,8 @@ bot_role(id)
 start_slot()
 {
 	new k = g_Act[g_S]
+	if (sb_slot())
+		return
 	g_OpN[k] = g_OpN0[k]
 	for (new o = 0; o < g_OpN[k]; o++)
 	{
@@ -1862,6 +1882,8 @@ start_slot()
 bool:outer_done()
 {
 	new k = g_Act[g_S]
+	if (sb_is(k) && sb_left(g_S))
+		return false
 	for (new o = 0; o < g_OpN[k]; o++)
 		if (!g_OpInner[k][o] && op_need(o))
 			return false
@@ -1893,7 +1915,7 @@ check_spots()
 	new left
 	for (new sl = 0; sl < g_ActN; sl++)
 	{
-		if (g_Reached[sl] || g_CandBad[g_Act[sl]])
+		if (sb_is(g_Act[sl]) || g_Reached[sl] || g_CandBad[g_Act[sl]])
 			continue
 		g_CandBad[g_Act[sl]] = true
 		log_amx("[botbuild] Base spot %d left out from now on: none of the builders got there", g_CandSpot[g_Act[sl]])
@@ -2049,7 +2071,7 @@ collect_blocks()
 			if (g_BSize[b][i] < 8.0 || g_BSize[b][i] > 320.0)
 				ok = false
 		}
-		if (!ok)
+		if (!ok && !sb_wants(ent))
 			continue
 		// its turned shapes (Base Builder's rotate: each twin points at the next)
 		vec_copy(g_BSize[b], g_BTurn[b][0])
@@ -2229,7 +2251,7 @@ build_tick(id, Float:now)
 		case T_PLACE: place_tick(id, now)
 		case T_LOITER:
 		{
-			if (g_Plot[g_Act[g_S]] && !in_base(id))
+			if (by_door(g_Act[g_S]) && !in_base(id))
 				go_status(id)
 			// (the lazy and the finished hang about in the base: the brain has them; one who
 			// called it a day too soon comes back to a wall the check found short)
@@ -2241,7 +2263,7 @@ build_tick(id, Float:now)
 		}
 		case T_WAIT:
 		{
-			if (g_Plot[g_Act[g_S]])
+			if (by_door(g_Act[g_S]))
 				go_status(id)
 			// (nothing came: off to fetch one itself)
 			if (now > g_TUntil[id])
@@ -2266,6 +2288,8 @@ op_need(o)
 
 pick_job(id, Float:now)
 {
+	if (sb_pick(id, now))
+		return
 	new k = g_Act[g_S]
 	new bool:sealer = g_Sealer[g_S] == id
 	// (enough: the lazy at what they meant to do; the others keep on while a wall of theirs is
@@ -2580,7 +2604,9 @@ loiter(id)
 	{
 		new Float:c[3]
 		vec_copy(g_Center[g_Act[g_S]], c)
-		if (g_Plot[g_Act[g_S]])
+		if (sb_is(g_Act[g_S]))
+			sb_spot(g_Act[g_S], c)
+		if (by_door(g_Act[g_S]))
 		{
 			go_to(id, c)
 			return
@@ -2682,6 +2708,8 @@ grab(id, b)
 // Where it'll stand to put the block in (inside, behind the opening), and the way in
 plan_carry(id, b)
 {
+	if (sb_carry(id))
+		return
 	new o = g_TOp[id], k = g_Act[g_S]
 	new axis = g_OpAxis[k][o]
 	new Float:depth = g_BSize[b][axis == 0 ? 1 : 0]
@@ -2924,6 +2952,9 @@ bool:blocks_door(b)
 // The place its block goes, in sight and near enough to put it in from here
 bool:sees_place(id, const Float:me[3])
 {
+	new saved = sb_sees(id, me)
+	if (saved >= 0)
+		return saved > 0
 	new b = g_TBlk[id], o = g_TOp[id], k = g_Act[g_S]
 	new Float:p[3], Float:d
 	op_point(o, g_OpA0[k][o] + g_PlanS[id] + g_PlanA[id] * 0.5, 0.0, p)
@@ -2939,6 +2970,8 @@ bool:sees_place(id, const Float:me[3])
 
 start_place(id, bool:afar = false)
 {
+	if (sb_start_place(id))
+		return
 	new b = g_TBlk[id], o = g_TOp[id], k = g_Act[g_S]
 	botnav_stop(id)
 	if (!afar && hand_over(id))
@@ -3099,7 +3132,7 @@ place_tick(id, Float:now)
 		lo[i] = g_PTo[id][i] - g_BSize[b][i] * 0.5 - 2.0
 		hi[i] = g_PTo[id][i] + g_BSize[b][i] * 0.5 + 2.0
 	}
-	if (box_taken(lo, hi))
+	if (box_taken(lo, hi) || sb_traps(id))
 	{
 		// (someone in the way: wait for them to move, then let go of it where it is)
 		if (now - g_TAt[id] < 6.0)
@@ -3379,6 +3412,7 @@ public task_check()
 	if (!g_Building)
 		return
 	new Float:left = g_BuildEnd - get_gametime()
+	sb_check()
 	// (every few seconds early on, every two at the end)
 	static n
 	if (left > 45.0 && (++n % 3))
@@ -3482,6 +3516,7 @@ report_build(const when[])
 	log_amx("[botbuild] %s: %d trips, %d blocks taken, %d put in (%d handed to a sealer); lost: %d out of reach, %d no way there, %d nowhere to go, %d someone in the way, %d taken by others, %d time up",
 		when, g_Stat[ST_TRIP], g_Stat[ST_TAKEN], g_Stat[ST_PLACED], g_Stat[ST_HANDED], g_Stat[ST_REACH], g_Stat[ST_WAY], g_Stat[ST_FULL],
 		g_Stat[ST_BLOCKED], g_Stat[ST_STOLEN], g_Stat[ST_LATE])
+	sb_report(when)
 	for (g_S = 0; g_S < g_ActN; g_S++)
 	{
 		new k = g_Act[g_S], walls, shut, held, gaps, layers, up, builders
@@ -3644,6 +3679,8 @@ public task_defend(id)
 	if (!base_has(k, spot))
 	{
 		vec_copy(g_Center[k], spot)
+		if (sb_is(k))
+			sb_spot(k, spot)
 		// (a plot has no more room than this: not all on one spot)
 		if (g_Plot[k])
 			for (new i = 0; i < 2; i++)
@@ -3651,7 +3688,7 @@ public task_defend(id)
 	}
 	vec_copy(spot, g_Post[id])
 	// (into a plot by its door: walked there first, the brain takes over inside)
-	if (g_Plot[k] && bb_prep() && !in_base(id))
+	if (by_door(k) && bb_prep() && !in_base(id))
 	{
 		g_WalkIn[id] = true
 		go_to(id, spot)
@@ -4394,7 +4431,7 @@ bool:hunt_others(id, const Float:me[3], Float:now)
 // A human the zombies look for a way in to
 bool:prey(h)
 {
-	return is_user_alive(h) && get_user_team(h) == USER_HUMAN && get_pcvar_num(g_pCrawl) >= (is_user_bot(h) ? 2 : 1)
+	return is_user_alive(h) && get_user_team(h) == USER_HUMAN && get_pcvar_num(g_pCrawl) >= (is_user_bot(h) && !sb_bot(h) ? 2 : 1)
 }
 
 bool:any_prey()

@@ -1,0 +1,2281 @@
+/*
+	gm_botbuild_bases.inc - saved bases (part of gm_botbuild; included once, after its globals)
+
+	A person builds a good base once and saves it; the bots rebuild that base.
+
+	What a block is called: its brush model in the map, "*N" (the number the map's compiler gave
+	it: the same every round, every load, on Windows and Linux, as long as it's the same .bsp).
+	The entity's number isn't kept (it moves with maxplayers and the plugins), and the maps'
+	blocks have no targetname. Its size is kept too: a block that's another size in this map's
+	version is left out. Its turned shape is the model it looks like (Base Builder's rotate swaps
+	modelindex, never model). A copy (Base Builder's F) is the same model again.
+
+	Files, one a map, plain text:
+	  data/gamemodes/bases/<map>.txt   the player's own (the app's backups take data/gamemodes,
+	                                   updates leave it alone)
+	  data/bases/<map>.txt             ours, installed with the app (can't be changed in game)
+
+	  lsbase 1
+	  base <name>
+	  in x y z                         the floor inside, where the saver stood
+	  room x0 y0 z0 x1 y1 z1           the inside (none: it never closed, so no sealing check)
+	  way x y z duck                   the way in, from outside: floor points, 1: crouched to the next
+	  open x y z axis in half seal     an opening; the first is the door (axis 0: the wall runs along x;
+	                                   in: the inside's side of it, 1 or -1)
+	  block N S x y z sx sy sz         block *N looking like *S, its middle, its size
+	  end
+	A line that can't be read, or doesn't fit the map, is left out; a base with no way in or fewer
+	than MIN_BLK blocks isn't used.
+
+	Which base the bots build: a saved one when there is one for the map (one near what the team
+	can build, not the last again), else the map's Base spots, else the bots' own pick. A big
+	team's second base: another saved one well away, else a Base spot or the bots' own pick.
+
+	How: gm_botbuild's builders, their jobs from the saved list (sb_pick) instead of the wall
+	plan - low blocks first, the ones by the door after the rest of the wall, high ones last.
+	Never one in the way in, on a person's block, on a player, or that shuts a player in. A block
+	a person took: another just like it, or it's left out. Once they're done (or time's running
+	out) the base is felt out from inside with a crouching player's box, as when it was saved: a
+	way out that isn't one of its openings becomes an opening of gm_botbuild's own, walled the
+	usual way.
+
+	Cvar: gm_botbuild_saved 1 (0: bots don't build saved bases)
+	Say /bases (Base Builder's chat, admins and the player in Play); console ls_bases
+	Server commands: gm_bases (the list), gm_bases_test (for sims: saves what stands round the
+	first base being built, as "TEST")
+*/
+
+#define SBK        8                                   // gm_botbuild's candidate slots from here are saved bases
+#define SB_MAX     16
+#define SB_BLK     64
+#define SB_WAY     16
+#define SB_OPEN    4
+#define SB_MODELS  512
+#define SB_NAME    28
+#define MIN_BLK    3
+#define SB_TASK    48727
+
+native bb_bot_clone(ent)
+
+// ---- the map's blocks, as they were when it loaded
+new bool:g_MOk[SB_MODELS], g_MIdx[SB_MODELS], g_MTeam[SB_MODELS]
+new Float:g_MLo[SB_MODELS][3], Float:g_MHi[SB_MODELS][3], Float:g_MHome[SB_MODELS][3], Float:g_MVec[SB_MODELS][3]
+new bool:g_SbNoClone
+
+// ---- the saved bases
+new bool:g_SbGone[SB_MAX]                              // deleted: out of the list at the round's end (it may be being built)
+new g_SbN, g_SbName[SB_MAX][SB_NAME], bool:g_SbOurs[SB_MAX]
+new Float:g_SbIn[SB_MAX][3], Float:g_SbLo[SB_MAX][3], Float:g_SbHi[SB_MAX][3], bool:g_SbRoom[SB_MAX]
+new g_SbWayN[SB_MAX], Float:g_SbWay[SB_MAX][SB_WAY][3], bool:g_SbDuck[SB_MAX][SB_WAY]
+new g_SbOpN[SB_MAX], Float:g_SbOp[SB_MAX][SB_OPEN][3], g_SbAx[SB_MAX][SB_OPEN], g_SbDir[SB_MAX][SB_OPEN]
+new Float:g_SbHalf[SB_MAX][SB_OPEN], Float:g_SbSeal[SB_MAX][SB_OPEN]
+new g_SbBN[SB_MAX], g_SbM[SB_MAX][SB_BLK], g_SbS[SB_MAX][SB_BLK], Float:g_SbAt[SB_MAX][SB_BLK][3], Float:g_SbSz[SB_MAX][SB_BLK][3]
+new g_SbBad, bool:g_SbFull                             // lines left out of the player's own file; it had more than fit
+new g_SbDir_[128], g_SbMap[64]
+new g_pSaved
+
+// ---- this round
+enum { I_TODO, I_SKIP }
+new g_SbBase[MAX_ACT] = { -1, -1 }, g_SbLast = -1, g_SbNext = -1
+new g_SbOrd[MAX_ACT][SB_BLK], g_SbState[MAX_ACT][SB_BLK], g_SbTries[MAX_ACT][SB_BLK], g_SbB[MAX_ACT][SB_BLK]
+new bool:g_SbCopy[MAX_ACT][SB_BLK]
+new g_SbItem[33]
+new Float:g_SbDoneAt[MAX_ACT], g_SbDone[MAX_ACT], g_SbTrap[MAX_ACT], g_SbWaits[MAX_ACT]
+new bool:g_SbChecked[MAX_ACT], bool:g_SbFinal[MAX_ACT]
+
+// ---- feeling out a base (one at a time)
+#define SF_MAX   3000
+#define SF_HASH  4096
+#define SF_STEP  16.0
+#define SF_TICK  50
+#define SF_PATH  512
+enum { SF_IDLE, SF_SAVE, SF_CHECK, SF_FINAL }
+new g_SfKind, g_SfSlot, g_SfWho, g_SfPass
+new g_SfN, g_SfAt, Float:g_SfP[SF_MAX][3], g_SfPar[SF_MAX], g_SfIx[SF_MAX], g_SfIy[SF_MAX], g_SfNx[SF_MAX], g_SfHash[SF_HASH]
+new g_SfEnd, g_SfPathN, g_SfPath[SF_PATH]
+new Float:g_SfFrom[3]
+new g_SfBoxN, Float:g_SfBLo[SB_BLK][3], Float:g_SfBHi[SB_BLK][3]
+new g_SfOpN, g_SfOp0, Float:g_SfOp[SB_OPEN + 4][3], g_SfAx[SB_OPEN + 4], g_SfDir[SB_OPEN + 4], Float:g_SfHalf[SB_OPEN + 4], Float:g_SfSeal[SB_OPEN + 4]
+new bool:g_SfMark, Float:g_SfMarkAt[3]
+// the base being saved
+new g_SvBN, g_SvM[SB_BLK], g_SvS[SB_BLK], Float:g_SvAt[SB_BLK][3], Float:g_SvSz[SB_BLK][3], bool:g_SvMore, g_SvName[SB_NAME]
+new g_SvWayN, Float:g_SvWay[SB_WAY][3], bool:g_SvDuck[SB_WAY]
+new bool:g_DoorMark[33], Float:g_DoorAt[33][3]
+new g_MenuBase[33], g_MenuName[33][SB_NAME]
+
+// ===========================================================================
+// Start, and gm_botbuild's hooks that aren't about building
+// ===========================================================================
+
+sb_init()
+{
+	ls_register_dictionaries()
+	g_pSaved = register_cvar("gm_botbuild_saved", "1")
+	register_clcmd("ls_bases", "cmd_bases")
+	register_clcmd("ls_basename", "cmd_basename")
+	register_srvcmd("gm_bases", "cmd_bases_info")
+	register_srvcmd("gm_bases_test", "cmd_bases_test")
+	register_forward(FM_CmdStart, "sb_cmdstart")
+}
+
+// (the natives an older Base Builder build doesn't have: bases are then built without copies)
+bool:sb_native(const name[])
+{
+	if (!equal(name, "bb_bot_clone"))
+		return false
+	g_SbNoClone = true
+	return true
+}
+
+sb_cfg()
+{
+	new ent = -1, n
+	while ((ent = engfunc(EngFunc_FindEntityByString, ent, "classname", "func_wall")) > 0)
+	{
+		n = sb_model(ent)
+		if (n <= 0 || g_MOk[n] || !is_block(ent))
+			continue
+		g_MOk[n] = true
+		g_MIdx[n] = pev(ent, pev_modelindex)
+		g_MTeam[n] = pev(ent, pev_team)
+		pev(ent, pev_mins, g_MLo[n])
+		pev(ent, pev_maxs, g_MHi[n])
+		pev(ent, pev_vuser1, g_MVec[n])
+		pev(ent, pev_origin, g_MHome[n])
+		for (new i = 0; i < 3; i++)
+			g_MHome[n][i] += (g_MLo[n][i] + g_MHi[n][i]) * 0.5
+	}
+	get_localinfo("amxx_datadir", g_SbDir_, charsmax(g_SbDir_))
+	if (!g_SbDir_[0])
+		copy(g_SbDir_, charsmax(g_SbDir_), "addons/amxmodx/data")
+	get_mapname(g_SbMap, charsmax(g_SbMap))
+	strtolower(g_SbMap)
+	// (the map's name goes into a path: plain ones only)
+	for (new i = 0; g_SbMap[i]; i++)
+		if (!isalnum(g_SbMap[i]) && g_SbMap[i] != '_' && g_SbMap[i] != '-')
+		{
+			log_amx("[botbuild] saved bases are off: the map's name can't be a file's name")
+			g_SbMap[0] = 0
+			return
+		}
+	sb_load_all()
+}
+
+// The number N of a block's model "*N" (0: it has none)
+sb_model(ent)
+{
+	new m[16]
+	pev(ent, pev_model, m, charsmax(m))
+	if (m[0] != '*')
+		return 0
+	new n = str_to_num(m[1])
+	return n > 0 && n < SB_MODELS ? n : 0
+}
+
+// The model a block looks like now (another's when it's been turned)
+sb_shape(ent)
+{
+	new m = sb_model(ent), idx = pev(ent, pev_modelindex)
+	if (!m || (g_MOk[m] && g_MIdx[m] == idx))
+		return m
+	for (new n = 1; n < SB_MODELS; n++)
+		if (g_MOk[n] && g_MIdx[n] == idx)
+			return n
+	return 0
+}
+
+bool:sb_is(k)
+{
+	return k >= SBK
+}
+
+// The saved base in candidate slot k (-1 none)
+sb_of(k)
+{
+	return k >= SBK && k < SBK + MAX_ACT ? g_SbBase[k - SBK] : -1
+}
+
+bool:sb_bot(id)
+{
+	return g_ActN > 0 && g_BotBase[id] < g_ActN && sb_is(g_Act[g_BotBase[id]])
+}
+
+// ===========================================================================
+// The files
+// ===========================================================================
+
+sb_path(out[], len, bool:ours, const ext[] = "txt")
+{
+	formatex(out, len, "%s/%sbases/%s.%s", g_SbDir_, ours ? "" : "gamemodes/", g_SbMap, ext)
+}
+
+sb_load_all()
+{
+	g_SbN = 0
+	g_SbNext = g_SbLast = -1
+	g_SbBad = 0
+	g_SbFull = false
+	if (!g_SbMap[0])
+		return
+	// (the player's own first: those are kept if there are more than fit)
+	sb_load(false)
+	sb_load(true)
+	if (g_SbN)
+		log_amx("[botbuild] %d saved base(s) for %s", g_SbN, g_SbMap)
+}
+
+sb_load(bool:ours)
+{
+	new path[192]
+	sb_path(path, charsmax(path), ours)
+	new f = fopen(path, "rt")
+	if (!f)
+		return
+	new line[256], kind[12], a[8][20], bad, bool:head, bool:open, bool:rest
+	for (new n = 0; n < 4096 && fgets(f, line, charsmax(line)) > 0; n++)
+	{
+		// (the rest of a line too long to be one of ours)
+		new bool:skip = rest
+		new len = strlen(line)
+		rest = len > 0 && line[len - 1] != '^n' && !feof(f)
+		if (skip)
+			continue
+		replace_string(line, charsmax(line), "^t", " ")
+		trim(line)
+		if (!line[0] || (line[0] == '/' && line[1] == '/'))
+			continue
+		if (!head)
+		{
+			if (!equal(line, "lsbase 1"))
+			{
+				log_amx("[botbuild] %s isn't a saved bases file this version can read: left alone", path)
+				fclose(f)
+				// (never written over)
+				if (!ours)
+					g_SbFull = true
+				return
+			}
+			head = true
+			continue
+		}
+		if (equal(line, "base", 4) && (!line[4] || line[4] == ' '))
+		{
+			if (open)
+				sb_keep()
+			open = false
+			if (g_SbN >= SB_MAX)
+			{
+				log_amx("[botbuild] more than %d saved bases: the rest of %s is left out", SB_MAX, path)
+				if (!ours)
+					g_SbFull = true
+				break
+			}
+			open = true
+			copy(g_SbName[g_SbN], SB_NAME - 1, line[min(5, strlen(line))])
+			sb_clean(g_SbName[g_SbN])
+			if (!g_SbName[g_SbN][0])
+				sb_new_name(g_SbName[g_SbN])
+			g_SbOurs[g_SbN] = ours
+			g_SbGone[g_SbN] = false
+			g_SbWayN[g_SbN] = g_SbOpN[g_SbN] = g_SbBN[g_SbN] = 0
+			g_SbRoom[g_SbN] = false
+			// (no place inside yet: sb_keep leaves it out)
+			g_SbIn[g_SbN][0] = 99999.0
+			continue
+		}
+		kind[0] = 0
+		for (new i = 0; i < sizeof a; i++)
+			a[i][0] = 0
+		parse(line, kind, charsmax(kind), a[0], charsmax(a[]), a[1], charsmax(a[]), a[2], charsmax(a[]), a[3], charsmax(a[]),
+			a[4], charsmax(a[]), a[5], charsmax(a[]), a[6], charsmax(a[]), a[7], charsmax(a[]))
+		if (equal(kind, "end"))
+		{
+			if (open)
+				sb_keep()
+			open = false
+			continue
+		}
+		if (!open || !sb_line(kind, a))
+			bad++
+	}
+	fclose(f)
+	if (open)
+		sb_keep()
+	if (bad)
+	{
+		log_amx("[botbuild] %s: %d line(s) left out (not readable, or not this map's blocks)", path, bad)
+		if (!ours)
+			g_SbBad = bad
+	}
+}
+
+// One line of the base being read (false: left out)
+bool:sb_line(const kind[], const a[8][20])
+{
+	new i = g_SbN, Float:v[8], n
+	for (n = 0; n < 8 && a[n][0]; n++)
+		if (!sb_num(a[n], v[n]))
+			return false
+	if (equal(kind, "in"))
+	{
+		if (n != 3)
+			return false
+		for (new j = 0; j < 3; j++)
+			g_SbIn[i][j] = v[j]
+		return true
+	}
+	if (equal(kind, "room"))
+	{
+		if (n != 6)
+			return false
+		for (new j = 0; j < 3; j++)
+		{
+			if (v[j + 3] - v[j] < 32.0 || v[j + 3] - v[j] > 2048.0)
+				return false
+			g_SbLo[i][j] = v[j]
+			g_SbHi[i][j] = v[j + 3]
+		}
+		g_SbRoom[i] = true
+		return true
+	}
+	if (equal(kind, "way"))
+	{
+		new w = g_SbWayN[i]
+		if (n != 4 || w >= SB_WAY)
+			return false
+		for (new j = 0; j < 3; j++)
+			g_SbWay[i][w][j] = v[j]
+		g_SbDuck[i][w] = v[3] > 0.5
+		g_SbWayN[i]++
+		return true
+	}
+	if (equal(kind, "open"))
+	{
+		new o = g_SbOpN[i]
+		if (n != 7 || o >= SB_OPEN || (v[3] != 0.0 && v[3] != 1.0) || floatabs(v[4]) != 1.0)
+			return false
+		for (new j = 0; j < 3; j++)
+			g_SbOp[i][o][j] = v[j]
+		g_SbAx[i][o] = floatround(v[3])
+		g_SbDir[i][o] = floatround(v[4])
+		g_SbHalf[i][o] = floatclamp(v[5], 16.0, 96.0)
+		g_SbSeal[i][o] = floatclamp(v[6], 16.0, 192.0)
+		g_SbOpN[i]++
+		return true
+	}
+	if (equal(kind, "block"))
+	{
+		new b = g_SbBN[i]
+		if (n != 8 || b >= SB_BLK || !(v[0] >= 1.0 && v[0] < SB_MODELS) || !(v[1] >= 1.0 && v[1] < SB_MODELS))
+			return false
+		new m = floatround(v[0]), s = floatround(v[1])
+		if (!g_MOk[m] || !g_MOk[s])
+			return false
+		for (new j = 0; j < 3; j++)
+			if (floatabs(g_MHi[s][j] - g_MLo[s][j] - v[5 + j]) > 2.0)
+				return false
+		g_SbM[i][b] = m
+		g_SbS[i][b] = s
+		for (new j = 0; j < 3; j++)
+		{
+			g_SbAt[i][b][j] = v[2 + j]
+			g_SbSz[i][b][j] = v[5 + j]
+		}
+		g_SbBN[i]++
+		return true
+	}
+	return false
+}
+
+// A number, all of it, where a map can have something (false: it isn't)
+bool:sb_num(const s[], &Float:v)
+{
+	new end
+	v = strtof(s, end)
+	return end > 0 && !s[end] && v > -8192.0 && v < 8192.0
+}
+
+// The base just read: kept when it can be used
+sb_keep()
+{
+	new i = g_SbN, why[48]
+	if (g_SbIn[i][0] > 90000.0)
+		copy(why, charsmax(why), "no place inside")
+	else if (!g_SbOpN[i] || g_SbWayN[i] < 2)
+		copy(why, charsmax(why), "no way in")
+	else if (g_SbBN[i] < MIN_BLK)
+		copy(why, charsmax(why), "too few of its blocks are on this map")
+	if (why[0])
+	{
+		log_amx("[botbuild] saved base ^"%s^" left out: %s", g_SbName[i], why)
+		if (!g_SbOurs[i])
+			g_SbBad++
+		return
+	}
+	if (!g_SbRoom[i])
+		sb_no_room(i)
+	g_SbN++
+}
+
+sb_no_room(i)
+{
+	for (new j = 0; j < 3; j++)
+	{
+		g_SbLo[i][j] = g_SbIn[i][j] - (j == 2 ? 24.0 : 128.0)
+		g_SbHi[i][j] = g_SbIn[i][j] + (j == 2 ? 96.0 : 128.0)
+	}
+}
+
+// The player's own bases, written anew (true: it's on the disk). To a new file first, so a
+// full disk doesn't lose the old one
+bool:sb_write()
+{
+	new dir[160], path[192], part[192]
+	formatex(dir, charsmax(dir), "%s/gamemodes", g_SbDir_)
+	if (!dir_exists(dir))
+		mkdir(dir)
+	add(dir, charsmax(dir), "/bases")
+	if (!dir_exists(dir))
+		mkdir(dir)
+	sb_path(path, charsmax(path), false)
+	sb_path(part, charsmax(part), false, "part")
+	new f = fopen(part, "wt")
+	if (!f)
+		return false
+	fprintf(f, "lsbase 1^n// Loner-Strike: bases saved on %s (say /bases in Base Builder)^n", g_SbMap)
+	for (new i = 0; i < g_SbN; i++)
+	{
+		if (g_SbOurs[i] || g_SbGone[i])
+			continue
+		fprintf(f, "base %s^n", g_SbName[i])
+		fprintf(f, "in %.1f %.1f %.1f^n", g_SbIn[i][0], g_SbIn[i][1], g_SbIn[i][2])
+		if (g_SbRoom[i])
+			fprintf(f, "room %.1f %.1f %.1f %.1f %.1f %.1f^n", g_SbLo[i][0], g_SbLo[i][1], g_SbLo[i][2], g_SbHi[i][0], g_SbHi[i][1], g_SbHi[i][2])
+		for (new w = 0; w < g_SbWayN[i]; w++)
+			fprintf(f, "way %.1f %.1f %.1f %d^n", g_SbWay[i][w][0], g_SbWay[i][w][1], g_SbWay[i][w][2], g_SbDuck[i][w] ? 1 : 0)
+		for (new o = 0; o < g_SbOpN[i]; o++)
+			fprintf(f, "open %.1f %.1f %.1f %d %d %.1f %.1f^n", g_SbOp[i][o][0], g_SbOp[i][o][1], g_SbOp[i][o][2], g_SbAx[i][o], g_SbDir[i][o],
+				g_SbHalf[i][o], g_SbSeal[i][o])
+		for (new b = 0; b < g_SbBN[i]; b++)
+			fprintf(f, "block %d %d %.2f %.2f %.2f %.1f %.1f %.1f^n", g_SbM[i][b], g_SbS[i][b], g_SbAt[i][b][0], g_SbAt[i][b][1], g_SbAt[i][b][2],
+				g_SbSz[i][b][0], g_SbSz[i][b][1], g_SbSz[i][b][2])
+		fputs(f, "end^n")
+	}
+	// (fclose can't say if the disk filled up: what's there is read back)
+	fputs(f, "// all of it^n")
+	fclose(f)
+	new bool:whole, line[64]
+	f = fopen(part, "rt")
+	if (f)
+	{
+		while (fgets(f, line, charsmax(line)) > 0)
+			whole = equal(line, "// all of it", 12) != 0
+		fclose(f)
+	}
+	if (!whole)
+	{
+		delete_file(part)
+		return false
+	}
+	if (file_exists(path))
+	{
+		// (lines this map's version doesn't have: the old file is kept beside it, not lost)
+		if (g_SbBad)
+		{
+			new old[192]
+			sb_path(old, charsmax(old), false, "old.txt")
+			if (file_exists(old))
+				delete_file(old)
+			rename_file(path, old, 1)
+			g_SbBad = 0
+		}
+		else
+			delete_file(path)
+	}
+	return rename_file(part, path, 1) != 0
+}
+
+// A name safe to show, log and write: plain characters, one line
+sb_clean(s[])
+{
+	new n
+	for (new i = 0; s[i] && n < SB_NAME - 1; i++)
+	{
+		new c = s[i]
+		if (c < 32 || c > 126 || c == '"' || c == '\' || c == '%' || c == ';' || c == '#' || c == '/')
+			continue
+		s[n++] = c
+	}
+	s[n] = 0
+	trim(s)
+}
+
+sb_new_name(out[SB_NAME])
+{
+	for (new n = 1; n <= SB_MAX + 1; n++)
+	{
+		formatex(out, charsmax(out), "Base %d", n)
+		new bool:had
+		for (new i = 0; i < g_SbN; i++)
+			if (equali(g_SbName[i], out))
+				had = true
+		if (!had)
+			return
+	}
+}
+
+// Base i out of the list (the file isn't touched)
+sb_remove(i)
+{
+	for (new j = i; j < g_SbN - 1; j++)
+		sb_copy(j + 1, j)
+	g_SbN--
+	if (g_SbNext == i)
+		g_SbNext = -1
+	else if (g_SbNext > i)
+		g_SbNext--
+	g_SbLast = -1
+}
+
+sb_copy(from, to)
+{
+	copy(g_SbName[to], SB_NAME - 1, g_SbName[from])
+	g_SbOurs[to] = g_SbOurs[from]
+	g_SbGone[to] = g_SbGone[from]
+	g_SbRoom[to] = g_SbRoom[from]
+	g_SbWayN[to] = g_SbWayN[from]
+	g_SbOpN[to] = g_SbOpN[from]
+	g_SbBN[to] = g_SbBN[from]
+	g_SbIn[to] = g_SbIn[from]
+	g_SbLo[to] = g_SbLo[from]
+	g_SbHi[to] = g_SbHi[from]
+	for (new w = 0; w < SB_WAY; w++)
+	{
+		vec_copy(g_SbWay[from][w], g_SbWay[to][w])
+		g_SbDuck[to][w] = g_SbDuck[from][w]
+	}
+	for (new o = 0; o < SB_OPEN; o++)
+	{
+		vec_copy(g_SbOp[from][o], g_SbOp[to][o])
+		g_SbAx[to][o] = g_SbAx[from][o]
+		g_SbDir[to][o] = g_SbDir[from][o]
+		g_SbHalf[to][o] = g_SbHalf[from][o]
+		g_SbSeal[to][o] = g_SbSeal[from][o]
+	}
+	for (new b = 0; b < SB_BLK; b++)
+	{
+		g_SbM[to][b] = g_SbM[from][b]
+		g_SbS[to][b] = g_SbS[from][b]
+		vec_copy(g_SbAt[from][b], g_SbAt[to][b])
+		vec_copy(g_SbSz[from][b], g_SbSz[to][b])
+	}
+}
+
+// ===========================================================================
+// Saving, in game
+// ===========================================================================
+
+bool:sb_can(id)
+{
+	return is_user_connected(id) && !is_user_bot(id) && ((get_user_flags(id) & (ADMIN_CFG | ADMIN_MAP)) || (id == 1 && !is_dedicated_server()))
+}
+
+// (for Base Builder's main menu and chat: callfunc)
+public sb_can_cf(id)
+{
+	return sb_can(id) ? 1 : 0
+}
+
+public sb_menu_cf(id)
+{
+	cmd_bases(id)
+	return 1
+}
+
+stock sb_say(id, const key[], any:...)
+{
+	new msg[190]
+	// (the key's text in the player's language, what follows put in it)
+	new text[160]
+	if (!ls_lookup(text, charsmax(text), key, id))
+		return
+	vformat(msg, charsmax(msg), text, 3)
+	client_print_color(id, print_team_default, "^4[BaseBuilder]^1 %s", msg)
+}
+
+public cmd_bases(id)
+{
+	if (!is_user_connected(id))
+		return PLUGIN_HANDLED
+	if (!sb_can(id))
+	{
+		sb_say(id, "BBS_NO_RIGHT")
+		return PLUGIN_HANDLED
+	}
+	if (!g_SbMap[0])
+	{
+		sb_say(id, "BBS_CANT_WRITE")
+		return PLUGIN_HANDLED
+	}
+	new menu = menu_create(fmt("\r[BaseBuilder]\y %L", id, "BBS_TITLE"), "sb_main_h")
+	menu_additem(menu, fmt("%L \d[\r%d\d]", id, "BBS_SAVE_MINE", sb_collect(id, false)))
+	menu_additem(menu, fmt("%L \d[\r%d\d]", id, "BBS_SAVE_NEAR", sb_collect(id, true)))
+	menu_additem(menu, fmt("%L \d[\r%L\d]^n", id, "BBS_DOOR", id, g_DoorMark[id] ? "BBS_DOOR_SET" : "BBS_DOOR_AUTO"))
+	menu_additem(menu, fmt("%L \d[\r%d\d]", id, "BBS_LIST", sb_count()))
+	menu_setprop(menu, MPROP_EXITNAME, fmt("%L", id, "BBS_EXIT"))
+	menu_display(id, menu)
+	return PLUGIN_HANDLED
+}
+
+public sb_main_h(id, menu, item)
+{
+	menu_destroy(menu)
+	if (item < 0 || !sb_can(id))
+		return PLUGIN_HANDLED
+	switch (item)
+	{
+		case 0, 1: sb_save(id, item == 1)
+		case 2:
+		{
+			if (!g_DoorMark[id] && is_user_alive(id))
+			{
+				pev(id, pev_origin, g_DoorAt[id])
+				g_DoorAt[id][2] = feet_of(id) + 18.0
+				g_DoorMark[id] = true
+			}
+			else
+				g_DoorMark[id] = false
+			cmd_bases(id)
+		}
+		case 3: sb_list(id)
+	}
+	return PLUGIN_HANDLED
+}
+
+sb_count()
+{
+	new n
+	for (new i = 0; i < g_SbN; i++)
+		if (!g_SbGone[i])
+			n++
+	return n
+}
+
+sb_list(id)
+{
+	if (!sb_count())
+	{
+		sb_say(id, "BBS_NONE")
+		return
+	}
+	new menu = menu_create(fmt("\r[BaseBuilder]\y %L", id, "BBS_LIST"), "sb_list_h")
+	for (new i = 0; i < g_SbN; i++)
+		if (!g_SbGone[i])
+			menu_additem(menu, fmt("%s \d[\r%d\d]%s", g_SbName[i], g_SbBN[i], i == g_SbNext ? " \y*" : ""), g_SbName[i])
+	menu_setprop(menu, MPROP_EXITNAME, fmt("%L", id, "BBS_EXIT"))
+	menu_setprop(menu, MPROP_NEXTNAME, fmt("%L", id, "BBS_MORE"))
+	menu_setprop(menu, MPROP_BACKNAME, fmt("%L", id, "BBS_BACK"))
+	menu_display(id, menu)
+}
+
+public sb_list_h(id, menu, item)
+{
+	new name[SB_NAME], access, cb
+	if (item >= 0)
+		menu_item_getinfo(menu, item, access, name, charsmax(name), _, _, cb)
+	menu_destroy(menu)
+	if (item < 0 || !sb_can(id))
+		return PLUGIN_HANDLED
+	for (new i = 0; i < g_SbN; i++)
+		if (!g_SbGone[i] && equal(g_SbName[i], name))
+		{
+			sb_one(id, i)
+			break
+		}
+	return PLUGIN_HANDLED
+}
+
+sb_one(id, i)
+{
+	g_MenuBase[id] = i
+	copy(g_MenuName[id], SB_NAME - 1, g_SbName[i])
+	new menu = menu_create(fmt("\r[BaseBuilder]\y %s", g_SbName[i]), "sb_one_h")
+	menu_additem(menu, fmt("%L", id, "BBS_NEXT"), "n")
+	if (!g_SbOurs[i])
+	{
+		menu_additem(menu, fmt("%L", id, "BBS_RENAME"), "r")
+		menu_additem(menu, fmt("%L", id, "BBS_DELETE"), "d")
+	}
+	else
+		menu_addtext(menu, fmt("\d%L", id, "BBS_OURS"), 0)
+	menu_setprop(menu, MPROP_EXITNAME, fmt("%L", id, "BBS_EXIT"))
+	menu_display(id, menu)
+}
+
+// The base this player's menu is about, if the list hasn't changed under it (-1)
+sb_mine(id)
+{
+	new i = g_MenuBase[id]
+	return i >= 0 && i < g_SbN && !g_SbGone[i] && equal(g_SbName[i], g_MenuName[id]) ? i : -1
+}
+
+public sb_one_h(id, menu, item)
+{
+	new what[4], access, cb
+	if (item >= 0)
+		menu_item_getinfo(menu, item, access, what, charsmax(what), _, _, cb)
+	menu_destroy(menu)
+	new i = sb_mine(id)
+	if (item < 0 || !sb_can(id) || i < 0)
+		return PLUGIN_HANDLED
+	switch (what[0])
+	{
+		case 'n':
+		{
+			g_SbNext = i
+			sb_say(id, "BBS_NEXT_SET", g_SbName[i])
+		}
+		case 'r':
+		{
+			sb_say(id, "BBS_TYPE_NAME")
+			client_cmd(id, "messagemode ls_basename")
+		}
+		case 'd':
+		{
+			new m = menu_create(fmt("\r[BaseBuilder]\y %L", id, "BBS_SURE", g_SbName[i]), "sb_del_h")
+			menu_additem(m, fmt("%L", id, "BBS_KEEP"))
+			menu_additem(m, fmt("\r%L", id, "BBS_DELETE"))
+			menu_setprop(m, MPROP_EXIT, MEXIT_NEVER)
+			menu_display(id, m)
+		}
+	}
+	return PLUGIN_HANDLED
+}
+
+public sb_del_h(id, menu, item)
+{
+	menu_destroy(menu)
+	new i = sb_mine(id)
+	if (item != 1 || !sb_can(id) || i < 0 || g_SbOurs[i])
+		return PLUGIN_HANDLED
+	if (g_SbFull)
+	{
+		sb_say(id, "BBS_CANT_WRITE")
+		return PLUGIN_HANDLED
+	}
+	g_SbGone[i] = true
+	if (g_SbNext == i)
+		g_SbNext = -1
+	if (sb_write())
+		sb_say(id, "BBS_DELETED", g_MenuName[id])
+	else
+	{
+		g_SbGone[i] = false
+		sb_say(id, "BBS_CANT_WRITE")
+	}
+	return PLUGIN_HANDLED
+}
+
+public cmd_basename(id)
+{
+	new i = sb_mine(id)
+	if (!sb_can(id) || i < 0 || g_SbOurs[i])
+		return PLUGIN_HANDLED
+	// (only once from the menu that asked)
+	g_MenuBase[id] = -1
+	if (g_SbFull)
+	{
+		sb_say(id, "BBS_CANT_WRITE")
+		return PLUGIN_HANDLED
+	}
+	new name[SB_NAME]
+	read_args(name, charsmax(name))
+	remove_quotes(name)
+	sb_clean(name)
+	if (!name[0])
+		return PLUGIN_HANDLED
+	for (new j = 0; j < g_SbN; j++)
+		if (j != i && equali(g_SbName[j], name))
+		{
+			sb_say(id, "BBS_NAME_TAKEN", name)
+			return PLUGIN_HANDLED
+		}
+	copy(g_SbName[i], SB_NAME - 1, name)
+	if (sb_write())
+		sb_say(id, "BBS_RENAMED", name)
+	else
+	{
+		copy(g_SbName[i], SB_NAME - 1, g_MenuName[id])
+		sb_say(id, "BBS_CANT_WRITE")
+	}
+	return PLUGIN_HANDLED
+}
+
+// The blocks to save, into g_Sv...: the player's own, or everyone's round them (how many)
+sb_collect(id, bool:near)
+{
+	new Float:at[3]
+	pev(id, pev_origin, at)
+	return sb_collect_at(id, at, near)
+}
+
+sb_collect_at(id, const Float:at[3], bool:near)
+{
+	new ent = -1, Float:c[3], Float:lo[3], Float:hi[3], Float:dist[SB_BLK]
+	// (while a base is being saved what it's made of stays; the menu's count may be that)
+	if (g_SfKind == SF_SAVE)
+		return g_SvBN
+	g_SvBN = 0
+	g_SvMore = false
+	while ((ent = engfunc(EngFunc_FindEntityByString, ent, "classname", "func_wall")) > 0)
+	{
+		new owner = pev(ent, pev_iuser1)
+		if (!owner || pev(ent, pev_iuser3) || !is_block(ent))
+			continue
+		if (!near && owner != id && pev(ent, pev_iuser2) != id)
+			continue
+		new m = sb_model(ent), s = sb_shape(ent)
+		if (!m || !s || !g_MOk[m])
+			continue
+		pev(ent, pev_origin, c)
+		for (new i = 0; i < 3; i++)
+		{
+			lo[i] = c[i] + g_MLo[s][i]
+			hi[i] = c[i] + g_MHi[s][i]
+			c[i] = (lo[i] + hi[i]) * 0.5
+		}
+		if (c[2] < -8000.0 || c[2] > 8000.0)
+			continue
+		// (only touched, not moved)
+		if (s == m && get_distance_f(c, g_MHome[m]) < 8.0)
+			continue
+		new Float:d = sb_box_dist(at, lo, hi)
+		if (d > (near ? 512.0 : 1000.0) || lo[2] - at[2] > 400.0 || at[2] - hi[2] > 400.0)
+			continue
+		// the nearest SB_BLK of them
+		new w = g_SvBN
+		if (w >= SB_BLK)
+		{
+			g_SvMore = true
+			w = 0
+			for (new b = 1; b < SB_BLK; b++)
+				if (dist[b] > dist[w])
+					w = b
+			if (dist[w] <= d)
+				continue
+		}
+		else
+			g_SvBN++
+		dist[w] = d
+		g_SvM[w] = m
+		g_SvS[w] = s
+		vec_copy(c, g_SvAt[w])
+		for (new i = 0; i < 3; i++)
+			g_SvSz[w][i] = hi[i] - lo[i]
+	}
+	return g_SvBN
+}
+
+// How far a spot is from a box, along the ground
+Float:sb_box_dist(const Float:p[3], const Float:lo[3], const Float:hi[3])
+{
+	new Float:dx = floatmax(0.0, floatmax(lo[0] - p[0], p[0] - hi[0]))
+	new Float:dy = floatmax(0.0, floatmax(lo[1] - p[1], p[1] - hi[1]))
+	return floatsqroot(dx * dx + dy * dy)
+}
+
+sb_save(id, bool:near)
+{
+	if (g_SbFull)
+	{
+		sb_say(id, "BBS_CANT_WRITE")
+		return
+	}
+	if (g_SfKind == SF_SAVE)
+	{
+		sb_say(id, "BBS_LATER")
+		return
+	}
+	if (!is_user_alive(id) || get_user_team(id) != USER_HUMAN || !(bb_build() || bb_prep() || bb_game()))
+	{
+		sb_say(id, "BBS_BUILDER")
+		return
+	}
+	if (g_SbN >= SB_MAX)
+	{
+		sb_say(id, "BBS_FULL", SB_MAX)
+		return
+	}
+	if (sb_collect(id, near) < MIN_BLK)
+	{
+		sb_say(id, "BBS_FEW", MIN_BLK)
+		return
+	}
+	new Float:at[3]
+	pev(id, pev_origin, at)
+	at[2] = feet_of(id)
+	g_SfMark = g_DoorMark[id]
+	g_SfMarkAt = g_DoorAt[id]
+	sb_new_name(g_SvName)
+	if (!sb_save_at(id, at))
+		sb_say(id, "BBS_INSIDE")
+	else
+		sb_say(id, "BBS_SAVING")
+}
+
+// What's collected, saved as seen from that floor spot (false: nowhere near it)
+bool:sb_save_at(id, const Float:feet[3])
+{
+	new Float:near = 99999.0
+	g_SfBoxN = g_SvBN
+	for (new b = 0; b < g_SvBN; b++)
+	{
+		for (new i = 0; i < 3; i++)
+		{
+			g_SfBLo[b][i] = g_SvAt[b][i] - g_SvSz[b][i] * 0.5
+			g_SfBHi[b][i] = g_SvAt[b][i] + g_SvSz[b][i] * 0.5
+		}
+		near = floatmin(near, sb_box_dist(feet, g_SfBLo[b], g_SfBHi[b]))
+	}
+	if (near > 300.0)
+		return false
+	g_SfOpN = g_SfOp0 = 0
+	g_SvWayN = 0
+	g_SfWho = id
+	g_SfKind = SF_SAVE
+	if (sf_start(feet))
+		return true
+	g_SfKind = SF_IDLE
+	return false
+}
+
+// The base has been felt out: kept, and written
+sb_saved(bool:closed)
+{
+	new id = g_SfWho
+	new bool:who = id && is_user_connected(id)
+	if (!g_SfOpN || g_SvWayN < 2)
+	{
+		// (shut all round: the builders, put back at the spawn when the prep starts, couldn't get in)
+		if (who)
+			sb_say(id, g_SfOpN ? "BBS_INSIDE" : closed ? "BBS_NO_DOOR" : "BBS_WIDE")
+		log_amx("[botbuild] base not saved: %s", closed ? "no way in" : "no door found, or the saver stood in it")
+		return
+	}
+	if (g_SbN >= SB_MAX)
+		return
+	new i = g_SbN
+	// (the player's own come first in the list, ours after: added at the end all the same)
+	copy(g_SbName[i], SB_NAME - 1, g_SvName)
+	g_SbOurs[i] = g_SbGone[i] = false
+	vec_copy(g_SfFrom, g_SbIn[i])
+	g_SbRoom[i] = closed
+	if (closed)
+	{
+		for (new j = 0; j < 3; j++)
+		{
+			g_SbLo[i][j] = 99999.0
+			g_SbHi[i][j] = -99999.0
+		}
+		for (new p = 0; p < g_SfN; p++)
+			for (new j = 0; j < 3; j++)
+			{
+				g_SbLo[i][j] = floatmin(g_SbLo[i][j], g_SfP[p][j] - (j == 2 ? 24.0 : 17.0))
+				g_SbHi[i][j] = floatmax(g_SbHi[i][j], g_SfP[p][j] + (j == 2 ? 60.0 : 17.0))
+			}
+	}
+	else
+		sb_no_room(i)
+	g_SbWayN[i] = g_SvWayN
+	for (new w = 0; w < g_SvWayN; w++)
+	{
+		vec_copy(g_SvWay[w], g_SbWay[i][w])
+		g_SbDuck[i][w] = g_SvDuck[w]
+	}
+	g_SbOpN[i] = min(g_SfOpN, SB_OPEN)
+	for (new o = 0; o < g_SbOpN[i]; o++)
+	{
+		vec_copy(g_SfOp[o], g_SbOp[i][o])
+		g_SbAx[i][o] = g_SfAx[o]
+		g_SbDir[i][o] = g_SfDir[o]
+		g_SbHalf[i][o] = g_SfHalf[o]
+		g_SbSeal[i][o] = g_SfSeal[o]
+	}
+	g_SbBN[i] = g_SvBN
+	for (new b = 0; b < g_SvBN; b++)
+	{
+		g_SbM[i][b] = g_SvM[b]
+		g_SbS[i][b] = g_SvS[b]
+		vec_copy(g_SvAt[b], g_SbAt[i][b])
+		vec_copy(g_SvSz[b], g_SbSz[i][b])
+	}
+	g_SbN++
+	if (!sb_write())
+	{
+		g_SbN--
+		if (who)
+			sb_say(id, "BBS_CANT_WRITE")
+		log_amx("[botbuild] base not saved: the file can't be written")
+		return
+	}
+	log_amx("[botbuild] base ^"%s^" saved: %d blocks, %d way(s) in%s", g_SbName[i], g_SbBN[i], g_SbOpN[i], closed ? "" : ", open besides")
+	if (!who)
+		return
+	g_DoorMark[id] = false
+	sb_say(id, "BBS_SAVED", g_SbName[i], g_SbBN[i], g_SbOpN[i])
+	if (g_SvMore)
+		sb_say(id, "BBS_MORE_BLOCKS", SB_BLK)
+	if (!closed)
+		sb_say(id, "BBS_LEAKY")
+}
+
+// ===========================================================================
+// Feeling out a base: from a floor spot inside, steps of SF_STEP with a crouching player's box
+// (a step up, or a jump), until there's nowhere left (shut) or it's clearly out (open). Open:
+// the tightest place by one of its blocks along the way out is an opening; that one shut, again
+// ===========================================================================
+
+bool:sf_hull(const Float:a[3], const Float:b[3], &Float:f, hull = HULL_HEAD)
+{
+	engfunc(EngFunc_TraceHull, a, b, IGNORE_MONSTERS, hull, 0, 0)
+	get_tr2(0, TR_flFraction, f)
+	return !get_tr2(0, TR_StartSolid) && !get_tr2(0, TR_AllSolid)
+}
+
+bool:sf_start(const Float:feet[3])
+{
+	vec_copy(feet, g_SfFrom)
+	g_SfPass = 0
+	if (!sf_again())
+		return false
+	remove_task(SB_TASK)
+	set_task(0.05, "task_feel", SB_TASK, _, _, "b")
+	return true
+}
+
+bool:sf_again()
+{
+	new Float:a[3], Float:b[3], Float:f
+	vec_copy(g_SfFrom, a)
+	a[2] += 19.0
+	vec_copy(a, b)
+	b[2] -= 80.0
+	if (!sf_hull(a, b, f))
+		return false
+	a[2] -= 80.0 * f
+	g_SfN = g_SfAt = 0
+	arrayset(g_SfHash, -1, SF_HASH)
+	sf_add(0, 0, a, -1)
+	return true
+}
+
+sf_key(ix, iy)
+{
+	return ((ix * 73 + iy * 1931) & 0x7fffffff) % SF_HASH
+}
+
+sf_add(ix, iy, const Float:p[3], from)
+{
+	new n = g_SfN++, h = sf_key(ix, iy)
+	vec_copy(p, g_SfP[n])
+	g_SfIx[n] = ix
+	g_SfIy[n] = iy
+	g_SfPar[n] = from
+	g_SfNx[n] = g_SfHash[h]
+	g_SfHash[h] = n
+}
+
+bool:sf_had(ix, iy, Float:z)
+{
+	for (new n = g_SfHash[sf_key(ix, iy)]; n >= 0; n = g_SfNx[n])
+		if (g_SfIx[n] == ix && g_SfIy[n] == iy && floatabs(g_SfP[n][2] - z) < 24.0)
+			return true
+	return false
+}
+
+// A player's way from point p over to there (its height in to[2]; false: none)
+bool:sf_step(const Float:p[3], Float:to[3])
+{
+	new Float:a[3], Float:b[3], Float:f, Float:top = -1.0
+	for (new t = 0; t < 2; t++)
+	{
+		// (up a step, or a crouched jump, as far as there's room overhead)
+		new Float:up = t == 0 ? 18.0 : 56.0
+		vec_copy(p, a)
+		vec_copy(p, b)
+		b[2] += up
+		if (!sf_hull(a, b, f))
+			return false
+		up *= f
+		if (t == 1 && up < top + 4.0)
+			return false
+		top = up
+		a[2] = p[2] + up
+		b[0] = to[0]
+		b[1] = to[1]
+		b[2] = a[2]
+		if (!sf_hull(a, b, f) || f < 1.0)
+			continue
+		// (and down again - no further than it's a jump back up)
+		a = b
+		b[2] = p[2] - 60.0
+		if (!sf_hull(a, b, f) || f >= 1.0)
+			return false
+		to[2] = a[2] + (b[2] - a[2]) * f
+		return true
+	}
+	return false
+}
+
+public task_feel()
+{
+	if (g_SfKind == SF_IDLE)
+	{
+		remove_task(SB_TASK)
+		return
+	}
+	new Float:q[3], Float:d[3]
+	for (new t = 0; t < SF_TICK; t++)
+	{
+		if (g_SfAt >= g_SfN)
+		{
+			sf_result(true)
+			return
+		}
+		new n = g_SfAt++
+		for (new w = 0; w < 4; w++)
+		{
+			new ix = g_SfIx[n] + (w == 0 ? 1 : w == 1 ? -1 : 0), iy = g_SfIy[n] + (w == 2 ? 1 : w == 3 ? -1 : 0)
+			q[0] = g_SfFrom[0] + ix * SF_STEP
+			q[1] = g_SfFrom[1] + iy * SF_STEP
+			q[2] = g_SfP[n][2]
+			if (sf_had(ix, iy, q[2]))
+				continue
+			new bool:shut
+			for (new o = 0; o < g_SfOpN && !shut; o++)
+			{
+				vec_copy(g_SfOp[o], d)
+				shut = dist2d(q, d) < g_SfSeal[o] && floatabs(q[2] - d[2] - 18.0) < 72.0
+			}
+			if (shut || !sf_step(g_SfP[n], q) || sf_had(ix, iy, q[2]))
+				continue
+			sf_add(ix, iy, q, n)
+			// (out: at the builders' spawn, or further than any base is big)
+			if (g_SfN >= SF_MAX - 4 || (g_AN > 0 && dist2d(q, g_HSpawn) < 120.0 && floatabs(q[2] - g_HSpawn[2]) < 90.0))
+			{
+				g_SfEnd = g_SfN - 1
+				sf_result(false)
+				return
+			}
+		}
+	}
+}
+
+// The way from inside to point g_SfEnd (as much of it as fits, from the inside)
+sf_way()
+{
+	new depth, n
+	for (n = g_SfEnd; n >= 0; n = g_SfPar[n])
+		depth++
+	g_SfPathN = min(depth, SF_PATH)
+	for (n = g_SfEnd; n >= 0; n = g_SfPar[n])
+	{
+		depth--
+		if (depth < SF_PATH)
+			g_SfPath[depth] = n
+	}
+}
+
+// The tightest place by a block on that way: its index on it (-1 none), as opening o
+sf_tightest(o)
+{
+	new best = -1, Float:bestV = 99999.0, Float:p[3], Float:q[3], Float:f
+	for (new i = 2; i < g_SfPathN; i++)
+	{
+		vec_copy(g_SfP[g_SfPath[i]], p)
+		new Float:near = 99999.0
+		for (new b = 0; b < g_SfBoxN; b++)
+			if (g_SfBLo[b][2] < p[2] + 72.0 && g_SfBHi[b][2] > p[2] - 24.0)
+				near = floatmin(near, sb_box_dist(p, g_SfBLo[b], g_SfBHi[b]))
+		if (near > 64.0)
+			continue
+		new s = g_SfPath[max(i - 3, 0)], e = g_SfPath[min(i + 3, g_SfPathN - 1)]
+		// (going along x: the wall runs along y)
+		new go = floatabs(g_SfP[e][0] - g_SfP[s][0]) >= floatabs(g_SfP[e][1] - g_SfP[s][1]) ? 0 : 1
+		new side = 1 - go, Float:w[2]
+		for (new l = 0; l < 2; l++)
+		{
+			vec_copy(p, q)
+			q[side] += l ? 96.0 : -96.0
+			engfunc(EngFunc_TraceLine, p, q, IGNORE_MONSTERS, 0, 0)
+			get_tr2(0, TR_flFraction, f)
+			w[l] = 96.0 * f
+		}
+		new Float:v = w[0] + w[1] + near * 0.25
+		// (a place to crouch through is a door if anything is)
+		vec_copy(p, q)
+		q[2] += 18.0
+		if (!sf_hull(q, q, f, HULL_HUMAN))
+			v -= 30.0
+		if (g_SfMark && g_SfKind == SF_SAVE && o == 0)
+		{
+			new Float:md = get_distance_f(p, g_SfMarkAt)
+			if (md < 96.0)
+				v = -1000.0 + md
+		}
+		if (v < bestV)
+		{
+			bestV = v
+			best = i
+			g_SfAx[o] = go == 0 ? 1 : 0
+			g_SfDir[o] = g_SfP[s][go] >= g_SfP[e][go] ? 1 : -1
+			g_SfHalf[o] = floatclamp((w[0] + w[1]) * 0.5, 16.0, 96.0)
+			g_SfSeal[o] = g_SfHalf[o] + 20.0
+			vec_copy(p, g_SfOp[o])
+			g_SfOp[o][side] += (w[1] - w[0]) * 0.5
+			g_SfOp[o][2] -= 18.0
+		}
+	}
+	return best
+}
+
+sf_result(bool:shut)
+{
+	if (shut)
+	{
+		sf_done(true)
+		return
+	}
+	new o = g_SfOpN
+	sf_way()
+	new at = o < sizeof g_SfOp ? sf_tightest(o) : -1
+	if (at < 0 || ++g_SfPass > 10)
+	{
+		sf_done(false)
+		return
+	}
+	// (right by one that's shut already: that one was wider than it looked)
+	new bool:same
+	for (new i = 0; i < o && !same; i++)
+	{
+		if (get_distance_f(g_SfOp[i], g_SfOp[o]) >= 100.0)
+			continue
+		same = true
+		g_SfSeal[i] += 32.0
+		if (g_SfSeal[i] > 180.0)
+		{
+			sf_done(false)
+			return
+		}
+	}
+	if (!same)
+	{
+		if (g_SfKind == SF_SAVE && o >= SB_OPEN)
+		{
+			sf_done(false)
+			return
+		}
+		if (dist2d(g_SfFrom, g_SfOp[o]) < g_SfSeal[o] + 8.0 && floatabs(g_SfFrom[2] - g_SfOp[o][2]) < 72.0)
+		{
+			// (standing in it)
+			if (g_SfKind == SF_SAVE && o == 0)
+				g_SfOpN = 1
+			sf_done(false)
+			return
+		}
+		if (g_SfKind == SF_SAVE && o == 0)
+			sb_way_in(at)
+		g_SfOpN++
+		if (g_SfKind == SF_CHECK)
+			sb_leak(o)
+	}
+	if (!sf_again())
+		sf_done(false)
+}
+
+sf_done(bool:closed)
+{
+	new kind = g_SfKind, s = g_SfSlot
+	g_SfKind = SF_IDLE
+	remove_task(SB_TASK)
+	switch (kind)
+	{
+		case SF_SAVE: sb_saved(closed)
+		case SF_CHECK: dbg("saved base, slot %d: felt out, %d opening(s) more, %s", s, g_SfOpN - g_SfOp0, closed ? "shut" : "still open")
+		case SF_FINAL:
+		{
+			if (s < g_ActN && sb_of(g_Act[s]) >= 0)
+				log_amx("[botbuild] saved base ^"%s^": %d opening(s) left besides its own%s", g_SbName[sb_of(g_Act[s])], g_SfOpN - g_SfOp0,
+					closed ? "" : ", and not shut with those")
+			sb_next_final()
+		}
+	}
+}
+
+// The way in, from the way out found (at: the door's place on it): from a bit outside to where
+// the saver stood, the corners only
+sb_way_in(at)
+{
+	new i = min(at + 8, g_SfPathN - 1), Float:a[3], Float:b[3], Float:f
+	g_SvWayN = 0
+	while (i >= 0 && g_SvWayN < SB_WAY)
+	{
+		new w = g_SvWayN++
+		vec_copy(g_SfP[g_SfPath[i]], g_SvWay[w])
+		g_SvWay[w][2] -= 18.0
+		g_SvDuck[w] = false
+		if (i == 0)
+			break
+		// the furthest on that's straight from here
+		new j = i - 1
+		vec_copy(g_SfP[g_SfPath[i]], a)
+		a[2] += 2.0
+		for (new t = i - 2; t >= 0; t--)
+		{
+			vec_copy(g_SfP[g_SfPath[t]], b)
+			b[2] += 2.0
+			if (floatabs(b[2] - a[2]) > 18.0 || !sf_hull(a, b, f) || f < 1.0)
+				break
+			j = t
+		}
+		for (new t = i; t >= j && !g_SvDuck[w]; t--)
+		{
+			vec_copy(g_SfP[g_SfPath[t]], b)
+			b[2] += 18.5
+			g_SvDuck[w] = !sf_hull(b, b, f, HULL_HUMAN)
+		}
+		i = j
+	}
+	// (more corners than fit: no good)
+	if (g_SvWayN >= SB_WAY && i > 0)
+		g_SvWayN = 0
+}
+
+// ===========================================================================
+// The bots: which base, and what's left of it
+// ===========================================================================
+
+sb_newround()
+{
+	if (g_SfKind != SF_IDLE)
+	{
+		if (g_SfKind == SF_SAVE && is_user_connected(g_SfWho))
+			sb_say(g_SfWho, "BBS_ROUND_OVER")
+		g_SfKind = SF_IDLE
+		remove_task(SB_TASK)
+	}
+	for (new id = 1; id <= 32; id++)
+	{
+		g_SbItem[id] = -1
+		g_DoorMark[id] = false
+	}
+	g_SbBase[0] = g_SbBase[1] = -1
+	for (new i = g_SbN - 1; i >= 0; i--)
+		if (g_SbGone[i])
+			sb_remove(i)
+}
+
+// Whether the bots can build base i here
+bool:sb_usable(i)
+{
+	if (g_AN <= 0 || g_SbGone[i])
+		return false
+	new Float:p[3]
+	vec_copy(g_SbWay[i][0], p)
+	p[2] += 8.0
+	new a = botnav_area_at(p)
+	return a >= 0 && a < g_AN && g_DH[a] >= 0.0 && !g_ZSide[a]
+}
+
+bool:sb_any()
+{
+	if (!get_pcvar_num(g_pSaved))
+		return false
+	for (new i = 0; i < g_SbN; i++)
+		if (sb_usable(i))
+			return true
+	return false
+}
+
+// The saved bases for this round, in place of what start_build picked (order: its picks, n of
+// them). nb: the builders
+sb_take(nb, const order[], n)
+{
+	g_SbBase[0] = g_SbBase[1] = -1
+	if (!sb_any())
+		return
+	new bool:split = nb >= get_pcvar_num(g_pSplit)
+	new each = max(1, split ? (nb + 1) / 2 : nb)
+	new first = g_SbNext >= 0 && g_SbNext < g_SbN && sb_usable(g_SbNext) ? g_SbNext : sb_draw(each, g_SbLast, -1)
+	if (first < 0)
+		first = sb_draw(each, -1, -1)
+	if (first < 0)
+		return
+	g_SbNext = -1
+	g_SbLast = first
+	g_SbBase[0] = first
+	g_ActN = 1
+	g_Act[0] = SBK
+	g_Act[1] = -1
+	if (split)
+	{
+		new second = sb_draw(each, -1, first)
+		if (second >= 0)
+		{
+			g_SbBase[1] = second
+			g_Act[1] = SBK + 1
+			g_ActN = 2
+		}
+		for (new i = 0; i < n && g_ActN < 2; i++)
+			if (get_distance_f(g_Center[order[i]], g_SbIn[first]) > 500.0)
+				g_Act[g_ActN++] = order[i]
+	}
+	for (new s = 0; s < g_ActN; s++)
+		if (sb_is(g_Act[s]))
+			log_amx("[botbuild] building the saved base ^"%s^" (%d blocks), %d builders", g_SbName[g_SbBase[s]], g_SbBN[g_SbBase[s]], nb)
+}
+
+// One of the saved bases: the nearer its size to what this many build, the likelier (-1 none)
+sb_draw(builders, not, awayFrom)
+{
+	new Float:w[SB_MAX], Float:all
+	for (new i = 0; i < g_SbN; i++)
+	{
+		w[i] = 0.0
+		if (i == not || !sb_usable(i) || (awayFrom >= 0 && (i == awayFrom || get_distance_f(g_SbIn[i], g_SbIn[awayFrom]) < 400.0)))
+			continue
+		new Float:want = builders * 5.0
+		w[i] = 1.0 / (0.3 + floatabs(g_SbBN[i] - want) / want)
+		all += w[i]
+	}
+	if (all <= 0.0)
+		return -1
+	new Float:r = random_float(0.0, all), last = -1
+	for (new i = 0; i < g_SbN; i++)
+	{
+		if (w[i] <= 0.0)
+			continue
+		last = i
+		r -= w[i]
+		if (r <= 0.0)
+			break
+	}
+	return last
+}
+
+// start_slot's part for a saved base: its openings as gm_botbuild keeps them (the door a gap all
+// along; the others can't be shut, they're held)
+bool:sb_slot()
+{
+	new k = g_Act[g_S], i = sb_of(k)
+	if (i < 0)
+		return false
+	vec_copy(g_SbIn[i], g_Center[k])
+	g_Plot[k] = false
+	g_CandSpot[k] = 0
+	g_RegN[k] = 0
+	new Float:c[3]
+	for (new a = 0; a < g_AN && g_RegN[k] < MAX_REG; a++)
+	{
+		c[0] = (g_X0[a] + g_X1[a]) * 0.5
+		c[1] = (g_Y0[a] + g_Y1[a]) * 0.5
+		c[2] = g_Z[a] + 36.0
+		if (sb_inside(k, c))
+			g_Reg[k][g_RegN[k]++] = a
+	}
+	g_OpN[k] = g_OpN0[k] = 0
+	for (new o = 0; o < g_SbOpN[i]; o++)
+	{
+		sb_opening(k, g_SbOp[i][o], g_SbAx[i][o], g_SbDir[i][o], o == 0 ? floatmax(g_SbHalf[i][o], DOOR_W * 0.5) : g_SbHalf[i][o], o == 0)
+		if (o > 0)
+			continue
+		for (new l = 0; l < g_Cells[g_S][0]; l++)
+			g_H[g_S][0][l] = -1.0
+	}
+	g_DoorOp[g_S] = 0
+	g_DoorBots[g_S] = 0
+	g_BreachUntil[g_S] = 0.0
+	g_FrostAt[g_S] = 0.0
+	arrayset(g_InnerOf[g_S], -1, MAX_OPEN)
+	g_SbDoneAt[g_S] = 0.0
+	g_SbDone[g_S] = g_SbTrap[g_S] = g_SbWaits[g_S] = 0
+	g_SbChecked[g_S] = g_SbFinal[g_S] = false
+	return true
+}
+
+// One more opening of the base in candidate slot k (round slot g_S); its number
+sb_opening(k, const Float:at[3], axis, dir, Float:half, bool:wall)
+{
+	new o = g_OpN[k]++
+	g_OpN0[k] = g_OpN[k]
+	new al = axis == 0 ? 0 : 1
+	g_OpAxis[k][o] = axis
+	g_OpIn[k][o] = dir
+	g_OpLine[k][o] = at[1 - al]
+	g_OpA0[k][o] = at[al] - half
+	g_OpA1[k][o] = at[al] + half
+	g_OpZ[k][o] = at[2]
+	g_OpTop[k][o] = 112.0
+	g_OpWall[k][o] = wall
+	g_OpInner[k][o] = false
+	g_OpOutD[k][o] = 0.0
+	g_Workers[g_S][o] = 0
+	g_Sealed[g_S][o] = false
+	g_Cells[g_S][o] = wall ? min(CELLS, floatround(half * 2.0 / CELL, floatround_ceil)) : 0
+	for (new c = 0; c < g_Cells[g_S][o]; c++)
+		g_H[g_S][o][c] = 0.0
+	return o
+}
+
+bool:sb_inside(k, const Float:p[3])
+{
+	new i = sb_of(k)
+	if (i < 0)
+		return false
+	for (new j = 0; j < 3; j++)
+		if (p[j] < g_SbLo[i][j] || p[j] > g_SbHi[i][j])
+			return false
+	return true
+}
+
+// Whether a saved base being built this round has this block in it (collect_blocks: the odd sizes
+// the bots' own walls don't use)
+bool:sb_wants(ent)
+{
+	new m = sb_model(ent)
+	for (new s = 0; s < g_ActN && m; s++)
+	{
+		new i = sb_of(g_Act[s])
+		for (new b = 0; i >= 0 && b < g_SbBN[i]; b++)
+			if (g_SbM[i][b] == m)
+				return true
+	}
+	return false
+}
+
+// The round's blocks known (collect_blocks): which of them each saved block is, and the order
+sb_blocks()
+{
+	static bool:used[MAX_BLK]
+	arrayset(used, false, MAX_BLK)
+	for (new id = 1; id <= 32; id++)
+		g_SbItem[id] = -1
+	for (new s = 0; s < g_ActN; s++)
+	{
+		new i = sb_of(g_Act[s])
+		if (i < 0)
+			continue
+		new Float:rank[SB_BLK], left
+		for (new t = 0; t < g_SbBN[i]; t++)
+		{
+			g_SbState[s][t] = I_TODO
+			g_SbTries[s][t] = 0
+			g_SbB[s][t] = -1
+			g_SbCopy[s][t] = false
+			for (new b = 0; b < g_BN && g_SbB[s][t] < 0; b++)
+				if (!used[b] && pev_valid(g_BEnt[b]) && sb_model(g_BEnt[b]) == g_SbM[i][t])
+				{
+					used[b] = true
+					g_SbB[s][t] = b
+				}
+			// (its model used already: the saver copied that block. A model that isn't there at all
+			// is one a person took, or no bot can get to: sb_like finds another)
+			if (g_SbB[s][t] < 0)
+				for (new u = 0; u < t; u++)
+					if (g_SbM[i][u] == g_SbM[i][t])
+						g_SbCopy[s][t] = true
+			if (sb_in_way(i, t))
+			{
+				g_SbState[s][t] = I_SKIP
+				left++
+			}
+			// low ones first, then the middle of the wall, the ones by the door, the high ones;
+			// the bigger first
+			new Float:lo[3], Float:hi[3], Float:door[3]
+			sb_box(i, t, lo, hi)
+			vec_copy(g_SbOp[i][0], door)
+			new Float:up = lo[2] - g_SbIn[i][2]
+			new Float:r = up > 90.0 ? 30000.0 : sb_box_dist(door, lo, hi) < 72.0 ? 20000.0 : up > 32.0 ? 10000.0 : 0.0
+			rank[t] = r - floatmax(g_SbSz[i][t][0], g_SbSz[i][t][1]) * g_SbSz[i][t][2] * 0.1
+			g_SbOrd[s][t] = t
+		}
+		for (new x = 1; x < g_SbBN[i]; x++)
+			for (new y = x; y > 0 && rank[g_SbOrd[s][y]] < rank[g_SbOrd[s][y - 1]]; y--)
+			{
+				new q = g_SbOrd[s][y]
+				g_SbOrd[s][y] = g_SbOrd[s][y - 1]
+				g_SbOrd[s][y - 1] = q
+			}
+		if (left)
+			log_amx("[botbuild] saved base ^"%s^": %d block(s) left out, they'd shut its way in", g_SbName[i], left)
+	}
+}
+
+sb_box(i, t, Float:lo[3], Float:hi[3])
+{
+	for (new j = 0; j < 3; j++)
+	{
+		lo[j] = g_SbAt[i][t][j] - g_SbSz[i][t][j] * 0.5
+		hi[j] = g_SbAt[i][t][j] + g_SbSz[i][t][j] * 0.5
+	}
+}
+
+// Whether a saved block stands in the base's way in (a file changed by hand)
+bool:sb_in_way(i, t)
+{
+	new Float:lo[3], Float:hi[3]
+	sb_box(i, t, lo, hi)
+	for (new w = 0; w < g_SbWayN[i]; w++)
+		if (g_SbWay[i][w][0] > lo[0] - 12.0 && g_SbWay[i][w][0] < hi[0] + 12.0 && g_SbWay[i][w][1] > lo[1] - 12.0 && g_SbWay[i][w][1] < hi[1] + 12.0
+			&& g_SbWay[i][w][2] + 4.0 < hi[2] - 4.0 && g_SbWay[i][w][2] + 32.0 > lo[2] + 4.0)
+			return true
+	return false
+}
+
+// Saved block t of slot s is where it goes
+bool:sb_placed(s, t)
+{
+	new b = g_SbB[s][t], i = sb_of(g_Act[s])
+	if (b < 0 || !pev_valid(g_BEnt[b]) || pev(g_BEnt[b], pev_iuser3) || g_BState[b] != B_PLACED)
+		return false
+	new Float:c[3]
+	block_center(b, c)
+	return get_distance_f(c, g_SbAt[i][t]) < 4.0
+}
+
+// Who has it in hand (0 nobody)
+sb_who(s, t)
+{
+	for (new p = 1; p <= MaxClients; p++)
+		if (g_SbItem[p] == t && g_BotBase[p] == s && g_TOp[p] < 0 && g_TBlk[p] >= 0 && g_Task[p] >= T_FETCH && g_Task[p] <= T_PLACE)
+			return p
+	return 0
+}
+
+// How many of slot s's blocks are still to be put in
+sb_left(s)
+{
+	new i = sb_of(g_Act[s]), n
+	for (new t = 0; i >= 0 && t < g_SbBN[i]; t++)
+		if (g_SbState[s][t] == I_TODO && !sb_placed(s, t))
+			n++
+	return n
+}
+
+// ===========================================================================
+// The bots: building it
+// ===========================================================================
+
+// pick_job's part: a block of the saved base for this builder (false: gm_botbuild's own walls -
+// the leaks the check found)
+bool:sb_pick(id, Float:now)
+{
+	new s = g_S, i = sb_of(g_Act[s])
+	if (i < 0)
+		return false
+	g_SbItem[id] = -1
+	if ((g_Style[id] == S_LAZY && g_Quota[id] <= 0) || g_Placed[id] >= max_blocks(id) || now > g_BuildEnd - 8.0)
+	{
+		loiter(id)
+		return true
+	}
+	new Float:me[3], Float:c[3], Float:at[3], bots[32], nb, all = human_bots(bots)
+	for (new x = 0; x < all; x++)
+		if (g_BotBase[bots[x]] == s)
+			nb++
+	pev(id, pev_origin, me)
+	// the quickest of the next few on the list (as many as there are builders, and a couple)
+	new best = -1, Float:bestV = 99999.0, seen
+	for (new x = 0; x < g_SbBN[i] && seen < nb + 2; x++)
+	{
+		new t = g_SbOrd[s][x]
+		if (g_SbState[s][t] != I_TODO || sb_placed(s, t))
+			continue
+		if (sb_who(s, t))
+			continue
+		if (g_SbTries[s][t] >= 3 || sb_persons(i, t))
+		{
+			g_SbState[s][t] = I_SKIP
+			continue
+		}
+		new b = sb_block(s, t, id)
+		if (b < 0)
+			continue
+		seen++
+		block_center(b, c)
+		vec_copy(g_SbAt[i][t], at)
+		new Float:v = dist2d(me, g_BFetch[b]) + dist2d(c, at)
+		if (v / 230.0 + 5.0 > g_BuildEnd - now)
+			continue
+		if (v < bestV)
+		{
+			bestV = v
+			best = t
+		}
+	}
+	if (best < 0)
+	{
+		// (all in, or in hand: the leaks next; one waits for what comes of the others')
+		for (new o = 0; o < g_OpN[g_Act[s]]; o++)
+			if (op_need(o))
+				return false
+		loiter(id)
+		g_NextJob[id] = now + random_float(2.0, 4.0)
+		return true
+	}
+	new b = sb_block(s, best, id)
+	if (g_SbCopy[s][best] && g_SbB[s][best] < 0)
+		b = sb_clone(b)
+	if (b < 0)
+	{
+		g_SbTries[s][best]++
+		g_NextJob[id] = now + 1.0
+		return true
+	}
+	g_SbB[s][best] = b
+	g_SbTries[s][best]++
+	g_SbItem[id] = best
+	g_BState[b] = B_TAKEN
+	g_BBy[b] = id
+	g_TBlk[id] = b
+	g_TOp[id] = -1
+	g_Task[id] = T_FETCH
+	g_TAt[id] = now
+	g_TUntil[id] = now + floatmax(18.0, dist2d(me, g_BFetch[b]) / 150.0 + 6.0)
+	g_Retry[id] = 0
+	g_Stat[ST_TRIP]++
+	go_to(id, g_BFetch[b])
+	dbg("%d: fetch block %d, saved block %d", id, g_BEnt[b], best)
+	return true
+}
+
+bool:sb_free(b, id)
+{
+	if (b < 0 || g_BState[b] != B_FREE || !pev_valid(g_BEnt[b]) || pev(g_BEnt[b], pev_iuser3))
+		return false
+	new owner = pev(g_BEnt[b], pev_iuser1)
+	return !owner || owner == id
+}
+
+// The block to fetch for saved block t: its own, the one to copy (wherever it stands), or one
+// just like it that nothing else needs (-1 none)
+sb_block(s, t, id)
+{
+	new i = sb_of(g_Act[s]), b = g_SbB[s][t]
+	if (b >= 0 && sb_free(b, id))
+		return b
+	if (g_SbCopy[s][t] && b < 0 && !g_SbNoClone)
+	{
+		for (new u = 0; u < g_BN; u++)
+			if (pev_valid(g_BEnt[u]) && !pev(g_BEnt[u], pev_iuser3) && sb_model(g_BEnt[u]) == g_SbM[i][t] && g_BState[u] != B_TAKEN && fetch_spot(u))
+				return u
+	}
+	for (new u = 0; u < g_BN; u++)
+	{
+		if (!sb_free(u, id) || sb_spoken(u))
+			continue
+		new sh = sb_shape(g_BEnt[u])
+		if (!sh)
+			continue
+		new bool:like = true
+		for (new j = 0; j < 3; j++)
+			if (floatabs(g_MHi[sh][j] - g_MLo[sh][j] - g_SbSz[i][t][j]) > 1.0)
+				like = false
+		if (like)
+		{
+			// (fetched as it is, no copy made of it)
+			g_SbCopy[s][t] = false
+			return u
+		}
+	}
+	return -1
+}
+
+// Block b is one a saved base needs itself
+bool:sb_spoken(b)
+{
+	for (new s = 0; s < g_ActN; s++)
+	{
+		new i = sb_of(g_Act[s])
+		for (new t = 0; i >= 0 && t < g_SbBN[i]; t++)
+			if (g_SbB[s][t] == b && g_SbState[s][t] == I_TODO)
+				return true
+	}
+	return false
+}
+
+// A copy of a block, as a player's F makes one: where the block stands, nobody's yet (Base
+// Builder takes it away at the prep if nobody moves it). Its number in gm_botbuild's list
+sb_clone(b)
+{
+	if (b < 0 || g_BN >= MAX_BLK || g_SbNoClone)
+		return -1
+	new ent = bb_bot_clone(g_BEnt[b])
+	if (ent <= MaxClients || !pev_valid(ent))
+		return -1
+	set_pev(ent, pev_iuser1, 0)
+	set_pev(ent, pev_iuser2, 0)
+	set_pev(ent, pev_iuser3, 0)
+	set_pev(ent, pev_movetype, MOVETYPE_PUSH)
+	set_pev(ent, pev_solid, SOLID_BSP)
+	new n = g_BN++
+	g_BEnt[n] = ent
+	g_BState[n] = B_FREE
+	g_BBy[n] = 0
+	vec_copy(g_BSize[b], g_BSize[n])
+	vec_copy(g_BOff[b], g_BOff[n])
+	vec_copy(g_BFetch[b], g_BFetch[n])
+	pev(ent, pev_origin, g_BHome[n])
+	g_BTurns[n] = g_BTurns[b]
+	for (new r = 0; r < 4; r++)
+		vec_copy(g_BTurn[b][r], g_BTurn[n][r])
+	for (new s = 0; s < MAX_ACT; s++)
+		g_BFar[s][n] = g_BFar[s][b]
+	return n
+}
+
+// A person built there: theirs, the saved block is left out
+bool:sb_persons(i, t)
+{
+	new ent = -1, Float:lo[3], Float:hi[3], Float:a[3], Float:b[3]
+	sb_box(i, t, lo, hi)
+	while ((ent = engfunc(EngFunc_FindEntityByString, ent, "classname", "func_wall")) > 0)
+	{
+		new p = pev(ent, pev_iuser1)
+		if (p < 1 || p > MaxClients || !is_user_connected(p) || is_user_bot(p))
+			continue
+		pev(ent, pev_absmin, a)
+		pev(ent, pev_absmax, b)
+		if (a[0] < hi[0] - 8.0 && b[0] > lo[0] + 8.0 && a[1] < hi[1] - 8.0 && b[1] > lo[1] + 8.0 && a[2] < hi[2] - 8.0 && b[2] > lo[2] + 8.0)
+			return true
+	}
+	return false
+}
+
+bool:sb_job(id)
+{
+	return g_TOp[id] < 0 && g_SbItem[id] >= 0 && sb_bot(id)
+}
+
+// plan_carry's part: somewhere to put it in from - in sight of its place, near enough
+bool:sb_carry(id)
+{
+	if (!sb_job(id))
+		return false
+	new i = sb_of(g_Act[g_BotBase[id]]), t = g_SbItem[id]
+	new Float:to[3], Float:me[3], Float:p[3], Float:eye[3], Float:bestV = 99999.0
+	vec_copy(g_SbAt[i][t], to)
+	pev(id, pev_origin, me)
+	new Float:half = floatmax(g_SbSz[i][t][0], g_SbSz[i][t][1]) * 0.5
+	for (new x = 0; x < 24; x++)
+	{
+		new Float:ang = (x % 12) * 0.5236, Float:r = half + (x < 12 ? 100.0 : 200.0)
+		p[0] = to[0] + floatcos(ang) * r
+		p[1] = to[1] + floatsin(ang) * r
+		p[2] = g_SbIn[i][2]
+		new a = spot_area(p)
+		if (a < 0 || g_DH[a] < 0.0 || g_ZSide[a])
+			continue
+		p[2] = g_Z[a] + 8.0
+		vec_copy(p, eye)
+		eye[2] += 46.0
+		if (!sb_reaches(eye, to))
+			continue
+		new Float:v = dist2d(me, p)
+		if (v < bestV)
+		{
+			bestV = v
+			vec_copy(p, g_TWork[id])
+		}
+	}
+	if (bestV > 99990.0)
+	{
+		if (in_base(id))
+			vec_copy(g_SbIn[i], g_TWork[id])
+		else
+			vec_copy(g_SbWay[i][0], g_TWork[id])
+	}
+	g_TLeg[id] = 2
+	go_to(id, g_TWork[id])
+	return true
+}
+
+// (a block's middle can be in the map's wall: near it is near enough)
+bool:sb_reaches(const Float:eye[3], const Float:to[3])
+{
+	new Float:end[3]
+	engfunc(EngFunc_TraceLine, eye, to, IGNORE_MONSTERS, 0, 0)
+	get_tr2(0, TR_vecEndPos, end)
+	return get_distance_f(end, to) < 48.0
+}
+
+// sees_place's part: 1 it can put it in from here, 0 not yet, -1 not a saved block
+sb_sees(id, const Float:me[3])
+{
+	if (!sb_job(id))
+		return -1
+	new i = sb_of(g_Act[g_BotBase[id]]), t = g_SbItem[id]
+	new Float:to[3], Float:eye[3], Float:lo[3], Float:hi[3]
+	vec_copy(g_SbAt[i][t], to)
+	sb_box(i, t, lo, hi)
+	// (not while it stands in the way itself)
+	if (get_distance_f(me, to) > 400.0 || sb_box_dist(me, lo, hi) < 40.0)
+		return 0
+	vec_copy(me, eye)
+	eye[2] += 17.0
+	return sb_reaches(eye, to) ? 1 : 0
+}
+
+// start_place's part: turned the way it was saved, and off to its place
+bool:sb_start_place(id)
+{
+	if (!sb_job(id))
+		return false
+	new s = g_BotBase[id], i = sb_of(g_Act[s]), t = g_SbItem[id], b = g_TBlk[id], ent = g_BEnt[b]
+	botnav_stop(id)
+	if (sb_persons(i, t))
+	{
+		g_SbState[s][t] = I_SKIP
+		g_Stat[ST_FULL]++
+		drop_stray(id)
+		give_up(id, false)
+		return true
+	}
+	new sh = g_SbS[i][t], Float:c[3]
+	block_center(b, c)
+	// (one just like it, from elsewhere, is its size already)
+	if (sb_model(ent) == g_SbM[i][t] && sb_shape(ent) != sh)
+	{
+		set_pev(ent, pev_mins, g_MLo[sh])
+		set_pev(ent, pev_maxs, g_MHi[sh])
+		set_pev(ent, pev_modelindex, g_MIdx[sh])
+		set_pev(ent, pev_team, g_MTeam[sh])
+		set_pev(ent, pev_vuser1, g_MVec[sh])
+		for (new j = 0; j < 3; j++)
+		{
+			g_BSize[b][j] = g_MHi[sh][j] - g_MLo[sh][j]
+			g_BOff[b][j] = (g_MLo[sh][j] + g_MHi[sh][j]) * 0.5
+		}
+		vec_copy(g_BSize[b], g_BTurn[b][0])
+		g_BTurns[b] = 1
+		set_block_center(b, c)
+	}
+	vec_copy(c, g_PFrom[id])
+	vec_copy(g_SbAt[i][t], g_PTo[id])
+	g_Task[id] = T_PLACE
+	g_TAt[id] = get_gametime()
+	return true
+}
+
+// place_tick's part: putting it in now would shut somebody in
+bool:sb_traps(id)
+{
+	if (!sb_job(id))
+		return false
+	new b = g_TBlk[id], ent = g_BEnt[b], bool:trap, Float:p[3], Float:old[3], Float:lo[3], Float:hi[3]
+	new list[32], n
+	for (new j = 0; j < 3; j++)
+	{
+		lo[j] = g_PTo[id][j] - g_BSize[b][j] * 0.5
+		hi[j] = g_PTo[id][j] + g_BSize[b][j] * 0.5
+	}
+	for (new h = 1; h <= MaxClients; h++)
+	{
+		if (!is_user_alive(h) || get_user_team(h) != USER_HUMAN)
+			continue
+		pev(h, pev_origin, p)
+		// (not one who's shut in as it is)
+		if (sb_box_dist(p, lo, hi) < 96.0 && p[2] > lo[2] - 96.0 && p[2] < hi[2] + 96.0 && !sb_shut_in(h))
+			list[n++] = h
+	}
+	if (!n)
+		return false
+	block_center(b, old)
+	set_pev(ent, pev_solid, SOLID_BSP)
+	set_pev(ent, pev_movetype, MOVETYPE_PUSH)
+	set_block_center(b, g_PTo[id])
+	for (new x = 0; x < n && !trap; x++)
+		trap = sb_shut_in(list[x])
+	set_pev(ent, pev_solid, SOLID_NOT)
+	set_pev(ent, pev_movetype, MOVETYPE_FLY)
+	set_block_center(b, old)
+	if (trap)
+		g_SbWaits[g_BotBase[id]]++
+	return trap
+}
+
+// A player who can't move any way, crouched or over a block
+bool:sb_shut_in(id)
+{
+	new Float:p[3], Float:q[3], Float:f
+	pev(id, pev_origin, p)
+	p[2] = feet_of(id) + 19.0
+	// (inside something: Base Builder's own unstuck is for that; off the ground: on the move)
+	if (!sf_hull(p, p, f))
+		return true
+	for (new h = 0; h < 2; h++)
+	{
+		if (h)
+		{
+			vec_copy(p, q)
+			q[2] += 56.0
+			sf_hull(p, q, f)
+			p[2] += 56.0 * f
+		}
+		for (new d = 0; d < 8; d++)
+		{
+			vec_copy(p, q)
+			q[0] += floatcos(d * 0.7854) * 48.0
+			q[1] += floatsin(d * 0.7854) * 48.0
+			if (sf_hull(p, q, f) && f >= 1.0)
+				return false
+		}
+	}
+	return true
+}
+
+// ---- in and out by the door ------------------------------------------------------------------
+
+// A builder's way of getting about this base is this file's (or a plot's): not through its walls
+bool:by_door(k)
+{
+	return k >= 0 && (g_Plot[k] || sb_is(k))
+}
+
+// way_step's part: the next point of the way in, or out
+sb_way_step(k, const Float:from[3], const Float:to[3], Float:out[3])
+{
+	new i = sb_of(k)
+	vec_copy(to, out)
+	if (i < 0)
+		return
+	new Float:there[3]
+	vec_copy(to, there)
+	// (a floor spot: base_has is about where a player's middle is)
+	if (there[2] < g_SbLo[i][2] + 24.0)
+		there[2] = g_SbLo[i][2] + 24.0
+	new bool:fromIn = sb_inside(k, from), bool:toIn = sb_inside(k, there)
+	if (fromIn == toIn)
+		return
+	new n = g_SbWayN[i], at = -1
+	new Float:near = 40.0
+	for (new w = 0; w < n - 1; w++)
+	{
+		new Float:d = sb_seg_dist(from, g_SbWay[i][w], g_SbWay[i][w + 1])
+		if (d < near)
+		{
+			near = d
+			at = w
+		}
+	}
+	if (toIn)
+	{
+		// (along it: the end of the piece it's on, or of the next once it's there)
+		if (at < 0)
+			vec_copy(g_SbWay[i][0], out)
+		else if (dist2d(from, g_SbWay[i][at + 1]) > 20.0)
+			vec_copy(g_SbWay[i][at + 1], out)
+		else if (at + 2 < n)
+			vec_copy(g_SbWay[i][at + 2], out)
+	}
+	else if (at < 0)
+		vec_copy(g_SbWay[i][n - 1], out)
+	else if (dist2d(from, g_SbWay[i][at]) > 20.0)
+		vec_copy(g_SbWay[i][at], out)
+	else if (at > 0)
+		vec_copy(g_SbWay[i][at - 1], out)
+}
+
+// How far a player is from the stretch a-b of a way (floor points), along the ground
+Float:sb_seg_dist(const Float:p[3], const Float:a[3], const Float:b[3])
+{
+	new Float:dx = b[0] - a[0], Float:dy = b[1] - a[1], Float:l = dx * dx + dy * dy
+	new Float:t = l > 1.0 ? floatclamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l, 0.0, 1.0) : 0.0
+	new Float:x = a[0] + dx * t - p[0], Float:y = a[1] + dy * t - p[1], Float:z = a[2] + (b[2] - a[2]) * t
+	if (p[2] < z - 8.0 || p[2] > z + 90.0)
+		return 99999.0
+	return floatsqroot(x * x + y * y)
+}
+
+// (crouched where the way in is low)
+public sb_cmdstart(id, uc, seed)
+{
+	if (id < 1 || id > 32 || !g_ActN || !sb_is(g_Act[0]) || !human_bot(id) || !sb_bot(id))
+		return FMRES_IGNORED
+	new i = sb_of(g_Act[g_BotBase[id]]), Float:p[3]
+	pev(id, pev_origin, p)
+	for (new w = 0; w < g_SbWayN[i] - 1; w++)
+		if (g_SbDuck[i][w] && sb_seg_dist(p, g_SbWay[i][w], g_SbWay[i][w + 1]) < 40.0)
+		{
+			set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) | IN_DUCK)
+			break
+		}
+	return FMRES_IGNORED
+}
+
+// task_defend's part: a spot of its own inside, with room to stand
+sb_spot(k, Float:spot[3])
+{
+	new i = sb_of(k), Float:p[3], Float:q[3], Float:f
+	for (new t = 0; t < 12; t++)
+	{
+		for (new j = 0; j < 2; j++)
+			p[j] = random_float(g_SbLo[i][j] + 16.0, g_SbHi[i][j] - 16.0)
+		p[2] = g_SbIn[i][2] + 22.0
+		vec_copy(p, q)
+		q[2] -= 60.0
+		if (!sf_hull(p, q, f) || f >= 1.0)
+			continue
+		// (in the same room: seen from the middle of it)
+		vec_copy(g_SbIn[i], q)
+		q[2] += 22.0
+		p[2] += 18.0
+		q[2] += 18.0
+		if (!sb_reaches(q, p))
+			continue
+		vec_copy(p, spot)
+		spot[2] = g_SbIn[i][2] + 8.0
+		return
+	}
+	vec_copy(g_SbIn[i], spot)
+}
+
+// ---- the check, and the log --------------------------------------------------------------------
+
+// task_check's part, every couple of seconds of the build
+sb_check()
+{
+	new Float:now = get_gametime()
+	for (new s = 0; s < g_ActN; s++)
+	{
+		new i = sb_of(g_Act[s])
+		if (i < 0)
+			continue
+		new shut
+		for (new h = 1; h <= MaxClients; h++)
+			if (is_user_alive(h) && get_user_team(h) == USER_HUMAN && (pev(h, pev_flags) & FL_ONGROUND) && sb_shut_in(h))
+				shut++
+		g_SbTrap[s] = max(g_SbTrap[s], shut)
+		new left = sb_left(s)
+		if (!left && g_SbDoneAt[s] <= 0.0)
+			g_SbDoneAt[s] = now
+		// (all in, or the last half minute: is it shut?)
+		if (!g_SbChecked[s] && g_SfKind == SF_IDLE && g_SbRoom[i] && (!left || g_BuildEnd - now < 30.0))
+		{
+			g_SbChecked[s] = true
+			sb_feel(s, SF_CHECK)
+		}
+	}
+}
+
+bool:sb_feel(s, kind)
+{
+	new i = sb_of(g_Act[s])
+	g_SfBoxN = 0
+	for (new t = 0; t < g_SbBN[i]; t++)
+	{
+		sb_box(i, t, g_SfBLo[g_SfBoxN], g_SfBHi[g_SfBoxN])
+		g_SfBoxN++
+	}
+	g_SfOpN = g_SfOp0 = g_SbOpN[i]
+	for (new o = 0; o < g_SbOpN[i]; o++)
+	{
+		vec_copy(g_SbOp[i][o], g_SfOp[o])
+		g_SfAx[o] = g_SbAx[i][o]
+		g_SfDir[o] = g_SbDir[i][o]
+		g_SfHalf[o] = g_SbHalf[i][o]
+		g_SfSeal[o] = g_SbSeal[i][o]
+	}
+	g_SfSlot = s
+	g_SfWho = 0
+	g_SfKind = kind
+	if (sf_start(g_SbIn[i]))
+		return true
+	g_SfKind = SF_IDLE
+	return false
+}
+
+// A way out the saved base hasn't got: one of gm_botbuild's own openings, walled up as those are
+sb_leak(o)
+{
+	new s = g_SfSlot, was = g_S
+	if (!g_Building || s >= g_ActN || !sb_is(g_Act[s]) || g_OpN[g_Act[s]] >= MAX_OPEN)
+		return
+	g_S = s
+	new k = g_Act[s]
+	new n = sb_opening(k, g_SfOp[o], g_SfAx[o], g_SfDir[o], floatmax(g_SfHalf[o], 24.0), true)
+	fit_opening(n)
+	if (g_OpWall[k][n])
+		g_Cells[s][n] = min(CELLS, floatround((g_OpA1[k][n] - g_OpA0[k][n]) / CELL, floatround_ceil))
+	else
+		g_Cells[s][n] = 0
+	dbg("saved base, slot %d: a way out at %.0f %.0f %.0f", s, g_SfOp[o][0], g_SfOp[o][1], g_SfOp[o][2])
+	g_S = was
+}
+
+// The build's over: what came of it, and the last look for ways in
+sb_report(const when[])
+{
+	new bool:any
+	for (new s = 0; s < g_ActN; s++)
+	{
+		new i = sb_of(g_Act[s])
+		if (i < 0)
+			continue
+		new done, skipped
+		for (new t = 0; t < g_SbBN[i]; t++)
+		{
+			if (sb_placed(s, t))
+				done++
+			else if (g_SbState[s][t] == I_SKIP)
+				skipped++
+		}
+		log_amx("[botbuild] %s: saved base ^"%s^": %d of %d blocks placed, %d left out, %s%.0f s, %d player(s) shut in at most, %d time(s) a block waited so as not to shut one in",
+			when, g_SbName[i], done, g_SbBN[i], skipped, g_SbDoneAt[s] > 0.0 ? "done after " : "not done in ",
+			(g_SbDoneAt[s] > 0.0 ? g_SbDoneAt[s] : g_BuildEnd) - g_BuildAt, g_SbTrap[s], g_SbWaits[s])
+		g_SbFinal[s] = equal(when, "prep") && g_SbRoom[i]
+		any = true
+	}
+	if (g_SfKind == SF_CHECK)
+		g_SfKind = SF_IDLE
+	if (any && g_SfKind == SF_IDLE)
+		sb_next_final()
+}
+
+sb_next_final()
+{
+	for (new s = 0; s < g_ActN; s++)
+	{
+		if (!g_SbFinal[s] || !sb_is(g_Act[s]))
+			continue
+		g_SbFinal[s] = false
+		if (sb_feel(s, SF_FINAL))
+			return
+	}
+}
+
+public cmd_bases_info()
+{
+	server_print("[botbuild] %d saved base(s) for %s", g_SbN, g_SbMap)
+	for (new i = 0; i < g_SbN; i++)
+		server_print("  %d ^"%s^"%s: %d blocks, %d way(s) in, inside at %.0f %.0f %.0f%s%s", i + 1, g_SbName[i], g_SbOurs[i] ? " (ours)" : "", g_SbBN[i],
+			g_SbOpN[i], g_SbIn[i][0], g_SbIn[i][1], g_SbIn[i][2], g_SbRoom[i] ? "" : ", never shut", sb_usable(i) ? "" : ", bots can't get there")
+	return PLUGIN_HANDLED
+}
+
+// (sims, with nobody there to save one: what the bots just built, to see them build it again)
+public cmd_bases_test()
+{
+	if (!g_ActN || g_SfKind != SF_IDLE || g_SbN >= SB_MAX || g_SbFull)
+	{
+		server_print("[botbuild] gm_bases_test: not now")
+		return PLUGIN_HANDLED
+	}
+	new Float:at[3]
+	vec_copy(g_Center[g_Act[0]], at)
+	g_SfMark = false
+	copy(g_SvName, charsmax(g_SvName), fmt("TEST %d", g_SbN + 1))
+	new n = sb_collect_at(0, at, true)
+	server_print("[botbuild] gm_bases_test: %d blocks%s", n, n >= MIN_BLK && sb_save_at(0, at) ? ", saving" : ", not saved")
+	return PLUGIN_HANDLED
+}
