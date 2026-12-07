@@ -394,22 +394,23 @@ public detect()
 	get_mapname(map, charsmax(map))
 	strtolower(map)
 
-	if (get_cvar_pointer("zp_gamemode_delay"))
+	// (its natives too: a mod's cvars stay when the server goes on to another mode without it)
+	if (get_cvar_pointer("zp_gamemode_delay") && !g_NoZp50)
 	{
 		g_Mod = LSB_MOD_ZP50
 		copy(id, charsmax(id), "zp50")
 	}
-	else if (get_cvar_pointer("zp_delay"))
+	else if (get_cvar_pointer("zp_delay") && !g_NoZp43)
 	{
 		g_Mod = LSB_MOD_ZP43
 		copy(id, charsmax(id), "zp43")
 	}
-	else if (get_cvar_pointer("bh_starttime"))
+	else if (get_cvar_pointer("bh_starttime") && !g_NoBh)
 	{
 		g_Mod = LSB_MOD_BIOHAZARD
 		copy(id, charsmax(id), "biohazard")
 	}
-	else if (get_cvar_pointer("ze_release_time"))
+	else if (get_cvar_pointer("ze_release_time") && !g_NoZe)
 	{
 		g_Mod = LSB_MOD_ZE
 		copy(id, charsmax(id), "ze")
