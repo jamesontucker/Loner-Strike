@@ -3615,6 +3615,167 @@ mod tests {
         let _ = std::fs::remove_dir_all(&root);
     }
 
+    /// A real backup and restore of one local server onto another, through the app's own plan, file
+    /// and restore job, comparing every file. Everything's under LS_BR (with LS_APP_DIR in it): `src`
+    /// and `dst-<content>` are two copies of a server folder, and what people make is added to
+    /// `src` here. LS_BR=<folder> LS_APP_DIR=<folder>/app LS_BR_CONTENT=light|full
+    /// cargo test real_backup_and_restore -- --ignored --nocapture
+    #[test]
+    #[ignore]
+    fn real_backup_and_restore() {
+        use crate::tools::{studio, weapons};
+        let Some(root) = std::env::var_os("LS_BR").map(PathBuf::from) else { return };
+        let content = std::env::var("LS_BR_CONTENT").unwrap_or_else(|_| "light".into());
+        let app = crate::sys::app_dir();
+        assert!(app.starts_with(&root), "{} isn't under {}", app.display(), root.display());
+        let dst = root.join(format!("dst-{content}"));
+        let (from, to) = (root.join("src/cstrike"), dst.join("cstrike"));
+        assert!(from.join("liblist.gam").is_file() && to.join("liblist.gam").is_file());
+        let entry = |id: &str, dir: &Path, port: u16| -> Entry { serde_json::from_value(json!({"id": id, "name": id, "game": "cstrike", "port": port, "dir": dir, "kind": if cfg!(windows) { "windows" } else { "linux" }, "bottle": null, "ready": true})).unwrap() };
+        servers::edit(|l| {
+            l.clear();
+            l.push(entry("brsrc", &root.join("src"), 27091));
+            l.push(entry("brdst", &dst, 27092));
+        })
+        .unwrap();
+        // what someone made: a weapon (with logic), a class, a creature, waves, hints, a Studio mode
+        let gm = "addons/amxmodx/configs/gamemodes";
+        let logic = studio::graph::parse(&weapons::template_logic("shock_rifle", "my_shock").unwrap().to_string()).unwrap();
+        let mut mode = studio::graph::parse(include_str!("../../ui/src/views/tools/studio/templates/team-dm.graph.json")).unwrap();
+        mode.mode.id = "br_mode".into();
+        mode.mode.name = "Мой режим".into();
+        mode.mode.uid = studio::graph::new_uid();
+        let made: Vec<(String, &str)> = vec![
+            (format!("{gm}/weapons.ini"), "; mine\n[my_shock]\nname = Плазма\nclass = rifle\nbase = ak47\nmodel_v = models/my/v_shock.mdl\nsnd_fire = my/shock.wav\n"),
+            (format!("{gm}/classes.ini"), "[scout]\nname = 侦察兵\nmodel = myscout\nweapons = lsw:my_shock\nsnd_pick = my/pick.wav\n"),
+            (format!("{gm}/creatures.ini"), "[crawler]\nbase = zombie\nname = Żmija\nmodel = models/my/crawler.mdl\n"),
+            (format!("{gm}/waves.ini"), "[laststand]\nwave 1 = crawler 10\n"),
+            (format!("{gm}/br_mode.weapons.ini"), "my_shock 3000 any buy\n"),
+            (format!("{gm}/br_mode.classes.ini"), "pick = menu\nscout any\n"),
+            ("models/my/v_shock.mdl".into(), "v"),
+            ("models/my/crawler.mdl".into(), "c"),
+            ("models/player/myscout/myscout.mdl".into(), "p"),
+            ("sound/my/shock.wav".into(), "s"),
+            ("sound/my/pick.wav".into(), "k"),
+            ("maps/de_dust2.lsh".into(), "lsh 1\ncamp 1 2 3 yaw=90\nbase 64 64 0 yaw=90 w=192 l=256\n"),
+            ("maps/bb_aztec.lsh".into(), "lsh 1\nbase 1 2 3\n"),
+        ];
+        for (rel, body) in &made {
+            put(&from, rel, body);
+        }
+        std::fs::create_dir_all(studio::graphs_dir()).unwrap();
+        for g in [&logic, &mode] {
+            std::fs::write(studio::graphs_dir().join(format!("{}.graph.json", g.mode.id)), serde_json::to_vec_pretty(g).unwrap()).unwrap();
+        }
+        studio::build_weapon_logic(&entry("brsrc", &root.join("src"), 27091).install(), &from, &logic).unwrap();
+        let plugin = studio::gen::plugin_name("br_mode");
+        studio::register_mode(&from.join("addons/amxmodx/configs"), &mode, &plugin).unwrap();
+        std::fs::copy(from.join(format!("addons/amxmodx/plugins/{}.amxx", studio::gen::plugin_name(&logic.mode.id))), from.join(format!("addons/amxmodx/plugins/{plugin}.amxx"))).unwrap();
+
+        // the backup, as Back up makes it
+        let st: Shared = Arc::new(crate::server::AppState {
+            current: std::sync::RwLock::new(None),
+            hosts: Default::default(),
+            lan_hosts: Default::default(),
+            token: Default::default(),
+            app: std::sync::OnceLock::new(),
+            phone: Mutex::new(crate::app_api::Phone::default()),
+        });
+        let src = source(&st, "brsrc").unwrap();
+        let mut p = plan(&st, &src, content == "full", &all_parts(), true).unwrap();
+        println!("backup: {} files, {} bytes, components {:?}, odd names {}", p.manifest.files.len(), p.manifest.bytes, p.manifest.components, p.odd_names);
+        let mut secrets = gather_secrets(&src);
+        secrets.lines = std::mem::take(&mut p.stripped);
+        if !secrets.is_empty() {
+            p.manifest.secrets = Some(seal(&secrets, "br-password").unwrap());
+        }
+        let file = root.join(format!("br-{content}.{EXT}"));
+        let (bytes, gone) = write_backup(&file, &mut [p], None).unwrap();
+        println!("wrote {bytes} bytes, left out {gone:?}");
+        // another computer: no graphs there
+        let mut graphs = Vec::new();
+        for g in [&logic, &mode] {
+            let p = studio::graphs_dir().join(format!("{}.graph.json", g.mode.id));
+            graphs.push((p.clone(), std::fs::read(&p).unwrap()));
+            std::fs::remove_file(&p).unwrap();
+        }
+        let hashes = |dir: &Path| -> BTreeMap<String, String> {
+            let mut v = BTreeMap::new();
+            let mut dirs = vec![dir.to_path_buf()];
+            while let Some(d) = dirs.pop() {
+                for e in std::fs::read_dir(&d).unwrap().flatten() {
+                    if e.path().is_dir() {
+                        dirs.push(e.path());
+                    } else {
+                        v.insert(e.path().strip_prefix(dir).unwrap().to_string_lossy().replace('\\', "/"), setup::fetch::sha256(&e.path()).unwrap_or_default());
+                    }
+                }
+            }
+            v
+        };
+        let before = hashes(&to);
+
+        // the restore, as Restore does it
+        let opened = open_backup(&file).unwrap();
+        let m = opened.sources[0].1.clone();
+        OPENED.lock().unwrap().get_or_insert_with(HashMap::new).insert("br".into(), (1, Arc::new(opened)));
+        let req: RestoreReq = serde_json::from_value(json!({"file": "br", "target": "server", "server": "brdst", "parts": all_parts(), "password": "br-password", "plugin_code": true, "update_mods": false})).unwrap();
+        let r = start_restore(&st, req).unwrap();
+        assert!(r["error"].is_null(), "{r}");
+        while setup::current().state == "running" {
+            std::thread::sleep(std::time::Duration::from_millis(300));
+        }
+        let job = setup::current();
+        println!("restore: {} {:?}", job.state, job.error);
+        for n in &job.notes {
+            println!("  note: {n}");
+        }
+        let (a, b) = (hashes(&from), hashes(&to));
+        let listed: HashSet<String> = m.files.iter().map(|i| i.path.clone()).collect();
+        let (mut same, mut differ, mut missing) = (0, vec![], vec![]);
+        for i in m.files.iter().filter(|i| !i.path.starts_with("studio/")) {
+            match (a.get(&i.path), b.get(&i.path)) {
+                (Some(x), Some(y)) if x == y => same += 1,
+                (_, None) => missing.push(format!("{} ({}, {})", i.path, i.part, i.kind)),
+                _ => differ.push(format!("{} ({}, {})", i.path, i.part, i.kind)),
+            }
+        }
+        println!("in the backup: {same} the same, {} differ, {} missing", differ.len(), missing.len());
+        for x in differ.iter().take(40) {
+            println!("  differs: {x}");
+        }
+        for x in missing.iter().take(40) {
+            println!("  missing: {x}");
+        }
+        for (k, v) in &b {
+            if !listed.contains(k) && before.get(k) != Some(v) {
+                println!("  also written: {k}");
+            }
+        }
+        for k in before.keys().filter(|k| !b.contains_key(*k)) {
+            println!("  gone: {k}");
+        }
+        for (k, v) in &a {
+            if !listed.contains(k) && b.get(k) != Some(v) && before.get(k) != Some(v) {
+                println!("  not in the backup, differs: {k}");
+            }
+        }
+        assert_eq!(job.state, "done");
+        for (rel, _) in &made {
+            assert!(a.contains_key(rel) && a.get(rel) == b.get(rel), "{rel}");
+        }
+        for (p, bytes) in &graphs {
+            let v = |b: &[u8]| serde_json::from_slice::<Value>(b).unwrap();
+            assert_eq!(std::fs::read(p).ok().map(|b| v(&b)), Some(v(bytes)), "{}", p.display());
+        }
+        let ini = |d: &Path| std::fs::read_to_string(d.join(crate::creations::LOGIC)).unwrap_or_default();
+        assert!(ini(&from).contains("my_shock") && ini(&from) == ini(&to), "{} / {}", ini(&from), ini(&to));
+        assert!(to.join(format!("addons/amxmodx/plugins/{}.amxx", studio::gen::plugin_name(&logic.mode.id))).is_file(), "the weapon's logic is built");
+        println!("the Studio mode is installed there: {}", studio::installed(&to, "br_mode"));
+        // the copy kept of what was there is never touched
+        assert!(app.join("servers.json").is_file());
+    }
+
     #[test]
     fn backup_file_round_trip() {
         let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "backupzip-").unwrap();
