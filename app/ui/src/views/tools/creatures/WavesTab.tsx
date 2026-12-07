@@ -4,7 +4,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNav, useDirty, useSaveOnQuit } from "../../../store";
-import { DraftBanner, discardDraft, useDraft } from "../common/drafts"; // 1.2
+import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts"; // 1.2
 import { Banner, Info, LoadError, useConfirm, useToast } from "../../../ui";
 import { Loading, Row, Rows } from "../common";
 import { ActionBar } from "../common/ActionBar";
@@ -37,7 +37,8 @@ function localProblems(w: WaveSet, types: string[]): string[] {
   return out;
 }
 
-export function WavesTab() {
+/** `game`: the game or server whose waves these are */
+export function WavesTab({ game }: { game: string }) {
   const toast = useToast();
   const ask = useConfirm();
   const qc = useQueryClient();
@@ -52,6 +53,8 @@ export function WavesTab() {
   const modeId = mode === "\u0000other" ? other.trim() : mode;
   // 1.2: a recovered wave set, used when its mode's lineup is read
   const recovered = useRef<WaveSet | null>(null);
+  // (which game or server the wave set on show was read from: its recovery copy is for that one)
+  const wavesGame = useRef(game);
   useEffect(() => {
     if (!st.data || !modeId) return;
     const have = st.data.sets.find((s) => s.mode === modeId);
@@ -59,6 +62,7 @@ export function WavesTab() {
     recovered.current = null;
     const start = back ?? have ?? (st.data.defaults[modeId] ? { ...st.data.defaults[modeId] } : { mode: modeId, boss: "", boss_every: 0, count_scale: 1, hp_scale: 1, type_hp: false, rows: [{ from: 1, to: null, mix: [["zombie", 10]] }] });
     setW(clone(start));
+    wavesGame.current = game;
     setSaved(have ? clone(have) : null);
   }, [st.data, modeId]);
 
@@ -79,8 +83,10 @@ export function WavesTab() {
     },
     () => void discardDraft("waves"),
   );
-  useDraft("waves", dirty, () => (w ? { name: w.mode, data: { waves: w } } : null));
-  const recover = (d: { waves?: WaveSet }) => {
+  useDraft("waves", dirty, () => (w ? { name: w.mode, data: { game: wavesGame.current, waves: w } } : null));
+  const recover = (d: { game?: string; waves?: WaveSet }) => {
+    // (another game's waves saved here would take this one's place)
+    if (d.game !== game) return toast(draftText("otherGame", { game: d.game ?? "" }), true);
     const back = d.waves;
     if (!back?.mode || !Array.isArray(back.rows) || !st.data) return;
     if (back.mode === modeId) return setW(clone(back));
@@ -140,7 +146,7 @@ export function WavesTab() {
 
   return (
     <div className="cs-waves">
-      <DraftBanner<{ waves?: WaveSet }> tool="waves" hidden={dirty} onRecover={recover} />
+      <DraftBanner<{ game?: string; waves?: WaveSet }> tool="waves" hidden={dirty} onRecover={recover} />
       {info && !info.reads && <Banner><Trans t={tx} k="savingNowMeansItS" vars={{ note: serverText(info, "note") }} /></Banner>}
       {info?.reads && (
         <p className="cs-hint muted" role="note">

@@ -68,7 +68,7 @@ fn credit_key(name: &str) -> String {
 }
 
 fn read_ini(dir: &Path) -> String {
-    crate::sys::read_latin1(&dir.join(FILE_REL)).unwrap_or_default()
+    crate::sys::read_game_text(&dir.join(FILE_REL)).unwrap_or_default()
 }
 
 fn m(key: &'static str, en: &'static str) -> String {
@@ -421,7 +421,7 @@ pub fn read_pack(src: &Path, namespace: &str, known: &[String]) -> Result<Option
     if !meta.is_file() || meta.len() > 256 << 10 {
         return Err(unreadable());
     }
-    let text = std::fs::read(&p).map(|b| b.iter().map(|c| *c as char).collect::<String>()).map_err(|_| unreadable())?;
+    let text = std::fs::read(&p).map(|b| crate::sys::game_text(&b)).map_err(|_| unreadable())?;
     let list = classes::parse(&text);
     if list.is_empty() {
         return Err(m("tools.classes.share.empty", "This download has no class in it (classes/classes.ini)."));
@@ -482,7 +482,7 @@ pub fn write_ini(p: &Path, text: &str, why: &str) -> Result<(), String> {
         std::fs::create_dir_all(d).map_err(fail)?;
     }
     crate::sys::make_writable(p);
-    crate::sys::write_latin1_atomic(p, &classes::block_note(text)).map_err(fail)
+    crate::sys::write_game_text_atomic(p, &classes::block_note(text)).map_err(fail)
 }
 
 /// Puts a block (id `id`) of shared classes into `game_dir` from an unpacked package `src`: only
@@ -708,7 +708,7 @@ pub fn users(game_dir: &Path, graphs: Option<&Path>, names: &[String], except: &
             if !except.mode.is_empty() && mode == except.mode.to_ascii_lowercase() {
                 continue;
             }
-            let Ok(body) = crate::sys::read_latin1(&e.path()) else { continue };
+            let Ok(body) = crate::sys::read_game_text(&e.path()) else { continue };
             if classes::parse_mode(&body).classes.iter().any(|o| names.contains(&o.class)) {
                 add(format!("the mode {mode}"));
             }
@@ -759,7 +759,7 @@ pub fn users(game_dir: &Path, graphs: Option<&Path>, names: &[String], except: &
         }
     }
     // custom weapons only these classes may hold (weapons.ini `classes =`)
-    let wini = crate::sys::read_latin1(&game_dir.join(weapons::FILE_REL)).unwrap_or_default();
+    let wini = crate::sys::read_game_text(&game_dir.join(weapons::FILE_REL)).unwrap_or_default();
     let (wuser, wblocks) = cp::split_blocks(&wini);
     for (n, body) in super::weaponsend::sections(&wuser) {
         if key_values(&body, "classes").iter().any(|v| named(v)) {
@@ -774,7 +774,7 @@ pub fn users(game_dir: &Path, graphs: Option<&Path>, names: &[String], except: &
         }
     }
     // creatures that hate (or ignore) players of one (`class:<name>`)
-    let cini = crate::sys::read_latin1(&game_dir.join(super::creatures::FILE_REL)).unwrap_or_default();
+    let cini = crate::sys::read_game_text(&game_dir.join(super::creatures::FILE_REL)).unwrap_or_default();
     let (cuser, cblocks) = cp::split_blocks(&cini);
     let hates = |body: &str| {
         let low = body.to_ascii_lowercase();
@@ -998,7 +998,7 @@ pub fn keep_block(game_dir: &Path, id: &str, keep: &Path) -> Result<bool, String
     let fail = |e: std::io::Error| Msg::new("tools.classes.share.cantKeep", "Couldn't keep the classes you have ({{reason}}).").arg("reason", &e).en();
     let _ = std::fs::remove_dir_all(keep);
     std::fs::create_dir_all(keep.join("files")).map_err(fail)?;
-    crate::sys::write_latin1_atomic(&keep.join("block.ini"), &cp::join_blocks("", std::slice::from_ref(b))).map_err(fail)?;
+    crate::sys::write_game_text_atomic(&keep.join("block.ini"), &cp::join_blocks("", std::slice::from_ref(b))).map_err(fail)?;
     for rel in &b.wrote {
         let Some(src) = weapons::inside(game_dir, rel).filter(|p| p.is_file()) else { continue };
         let dst = keep.join("files").join(rel);
@@ -1013,7 +1013,7 @@ pub fn keep_block(game_dir: &Path, id: &str, keep: &Path) -> Result<bool, String
 /// Puts block `id` back as `keep` has it, in place of whatever block `id` the game has now (an
 /// update's); without a kept block the current one just goes.
 pub fn restore_kept(game_dir: &Path, id: &str, keep: &Path) -> Result<(), String> {
-    let kept = std::fs::read(keep.join("block.ini")).ok().map(|b| b.iter().map(|c| *c as char).collect::<String>());
+    let kept = std::fs::read(keep.join("block.ini")).ok().map(|b| crate::sys::game_text(&b));
     drop_block(game_dir, id)?;
     let Some(kept) = kept else { return Ok(()) };
     let (_, mut old) = cp::split_blocks(&kept);

@@ -27,8 +27,9 @@ use std::path::Path;
 pub const ID: &str = "own:weapons";
 const TOOL: &str = "Weapon Studio";
 
+/// (UTF-8 since 1.2, with Latin-1 lines from before: sys::game_text)
 fn read_latin1(p: &Path) -> String {
-    std::fs::read(p).map(|b| b.iter().map(|c| *c as char).collect()).unwrap_or_default()
+    std::fs::read(p).map(|b| crate::sys::game_text(&b)).unwrap_or_default()
 }
 
 /// Each section's text by name (header to the next header), several of one name joined.
@@ -200,7 +201,7 @@ pub fn write_ini(p: &Path, text: &str, why: &str) -> Result<(), String> {
     crate::sys::make_writable(p);
     // (the block's note names what it is)
     let text = text.replace("(shared creatures: Loner-Strike", "(shared weapons: Loner-Strike");
-    crate::sys::write_latin1_atomic(p, &text).map_err(|e| format!("Couldn't save weapons.ini ({e})."))
+    crate::sys::write_game_text_atomic(p, &text).map_err(|e| format!("Couldn't save weapons.ini ({e})."))
 }
 
 /// Puts the weapons `want` names on a server as the block `id`, in place of the one it had:

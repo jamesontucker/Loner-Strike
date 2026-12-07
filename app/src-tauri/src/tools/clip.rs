@@ -420,20 +420,141 @@ fn kept_files(p: &Plan) -> Vec<PathBuf> {
     vec![p.dir.join("config.cfg"), p.dir.join("video.txt"), p.hl.join("video.txt")]
 }
 
-fn tidy(p: &Plan) {
-    for f in recorded(&p.dir).into_iter().chain(recorded(&p.hl)) {
+/// Takes away what making a clip leaves in the game: the pictures, the sound, the copy, the cfgs.
+fn tidy(hl: &Path, dir: &Path) {
+    for f in recorded(dir).into_iter().chain(recorded(hl)) {
         let _ = std::fs::remove_file(f);
     }
-    while let Some(w) = sound(&p.dir).or_else(|| sound(&p.hl)) {
+    while let Some(w) = sound(dir).or_else(|| sound(hl)) {
         if std::fs::remove_file(&w).is_err() {
             break;
         }
     }
     for f in [format!("{FRAMES}.wav"), format!("{STEM}.dem"), format!("{STEM}.cfg"), format!("{STEM}_ff.cfg"), format!("{STEM}_rec.cfg"), format!("{STEM}_end.cfg")] {
-        let _ = std::fs::remove_file(p.dir.join(&f));
-        let _ = std::fs::remove_file(p.hl.join(&f));
+        let _ = std::fs::remove_file(dir.join(&f));
+        let _ = std::fs::remove_file(hl.join(&f));
     }
-    let _ = std::fs::remove_dir_all(p.dir.join(format!("{STEM}_frames")));
+    let _ = std::fs::remove_dir_all(dir.join(format!("{STEM}_frames")));
+}
+
+// ---- a clip that was cut off --------------------------------------------------------------
+
+/// A clip being made, noted in the app's folder (clip-in-progress/, with copies of the game's own
+/// files) until it's done: the app can be quit or the power cut half way, and the next start then
+/// puts the game's settings back and takes the pictures away.
+#[derive(Serialize, Deserialize)]
+struct Left {
+    id: String,
+    hl: PathBuf,
+    dir: PathBuf,
+    /// the game's file, and its copy's name in the note's folder (None: the game had no such file)
+    kept: Vec<(PathBuf, Option<String>)>,
+}
+
+const LEFT_FILE: &str = "clip.json";
+
+/// One at a time: a clip noting itself, and one that was cut off being tidied up.
+static TIDYING: Mutex<()> = Mutex::new(());
+
+fn left_dir() -> PathBuf {
+    crate::sys::app_dir().join("clip-in-progress")
+}
+
+fn read_left(root: &Path) -> Option<Left> {
+    serde_json::from_str(&std::fs::read_to_string(root.join(LEFT_FILE)).ok()?).ok()
+}
+
+fn note_left(root: &Path, hl: &Path, dir: &Path, kept: &[(PathBuf, Option<Vec<u8>>)]) -> std::io::Result<()> {
+    let _one = TIDYING.lock().unwrap_or_else(|e| e.into_inner());
+    std::fs::create_dir_all(root)?;
+    let mut list = Vec::new();
+    for (i, (path, bytes)) in kept.iter().enumerate() {
+        let name = bytes.as_ref().map(|_| format!("{i}.copy"));
+        if let (Some(n), Some(b)) = (&name, bytes) {
+            crate::sys::write_atomic(&root.join(n), b)?;
+        }
+        list.push((path.clone(), name));
+    }
+    let left = Left { id: format!("{}-{:08x}", crate::sys::stamp(), rand::random::<u32>()), hl: hl.into(), dir: dir.into(), kept: list };
+    crate::sys::write_atomic(&root.join(LEFT_FILE), &serde_json::to_vec_pretty(&left)?)
+}
+
+/// What a game file should be after a clip that was cut off: `had` is how it was before the clip,
+/// `now` how it is. None: as it is. The person may have played since, so only what the clip itself
+/// changed goes back: the volume it turned off while it looked for its start, and its window's size.
+fn undo_clip(name: &str, had: Option<&[u8]>, now: Option<&[u8]>) -> Option<Option<Vec<u8>>> {
+    let empty = now.is_none_or(|b| b.is_empty());
+    if empty {
+        return had.filter(|b| !b.is_empty()).map(|b| Some(b.to_vec()));
+    }
+    let now = now?;
+    if name.eq_ignore_ascii_case("video.txt") {
+        let text = crate::rcon::latin1(now);
+        let clips = [WIDTH, HEIGHT].iter().all(|n| text.split(|c: char| !c.is_ascii_digit()).any(|w| w == n.to_string()));
+        return (clips && had != Some(now)).then(|| had.map(<[u8]>::to_vec));
+    }
+    let level = |b: &[u8]| {
+        crate::rcon::latin1(b).lines().find_map(|l| {
+            let mut it = l.split_whitespace();
+            (it.next()? == "volume").then(|| it.next().unwrap_or("").trim_matches('"').parse::<f32>().ok())?
+        })
+    };
+    let before = had.and_then(level).filter(|v| *v > 0.0)?;
+    if level(now)? > 0.0 {
+        return None;
+    }
+    let mut out = Vec::with_capacity(now.len() + 8);
+    for line in now.split_inclusive(|b| *b == b'\n') {
+        if line.split(|b| b.is_ascii_whitespace()).find(|w| !w.is_empty()) == Some(b"volume".as_slice()) {
+            out.extend(format!("volume \"{before}\"").bytes());
+            out.extend(line.iter().rev().take_while(|b| matches!(b, b'\r' | b'\n')).collect::<Vec<_>>().into_iter().rev());
+        } else {
+            out.extend_from_slice(line);
+        }
+    }
+    Some(Some(out))
+}
+
+/// Tidies up after a clip that was cut off (only the one called `id`, when given): the game's files
+/// as they were, the pictures gone. A file that can't be written leaves the note for next time.
+fn tidy_left(root: &Path, id: Option<&str>) {
+    let _one = TIDYING.lock().unwrap_or_else(|e| e.into_inner());
+    let Some(left) = read_left(root).filter(|l| id.is_none_or(|id| l.id == id)) else { return };
+    let mut done = true;
+    for (path, copy) in &left.kept {
+        // (a copy that can't be read: nothing to put back)
+        let had = match copy {
+            Some(n) => match std::fs::read(root.join(n)) {
+                Ok(b) => Some(b),
+                Err(_) => continue,
+            },
+            None => None,
+        };
+        let now = std::fs::read(path).ok();
+        let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+        done &= match undo_clip(&name, had.as_deref(), now.as_deref()) {
+            Some(Some(b)) => crate::sys::write_atomic(path, &b).is_ok(),
+            Some(None) => std::fs::remove_file(path).is_ok(),
+            None => true,
+        };
+    }
+    tidy(&left.hl, &left.dir);
+    if done {
+        let _ = std::fs::remove_dir_all(root);
+    }
+}
+
+/// At the app's start: a clip the app was quit in the middle of. The game may still be playing
+/// its demo (it quits at the clip's end, and writes its settings as it does): after that.
+pub fn tidy_at_start() {
+    let Some(left) = read_left(&left_dir()) else { return };
+    std::thread::spawn(move || {
+        while crate::sys::game_running() {
+            std::thread::sleep(Duration::from_secs(5));
+        }
+        std::thread::sleep(Duration::from_secs(1));
+        tidy_left(&left_dir(), Some(&left.id));
+    });
 }
 
 fn job(p: &Plan) -> Result<(), String> {
@@ -454,6 +575,9 @@ fn job(p: &Plan) -> Result<(), String> {
     if STOP.load(Ordering::SeqCst) {
         return Err("stopped".into());
     }
+    // what the game rewrites as it quits, as it is now (noted first, in case this is cut off)
+    let kept: Vec<(PathBuf, Option<Vec<u8>>)> = kept_files(p).into_iter().map(|f| (f.clone(), std::fs::read(&f).ok())).collect();
+    note_left(&left_dir(), &p.hl, &p.dir, &kept).map_err(|e| e.to_string())?;
     // the copy with its commands
     let mut src = std::fs::File::open(&p.demo).map_err(|_| demos::GONE.to_string())?;
     let mut cmds = Vec::new();
@@ -472,8 +596,6 @@ fn job(p: &Plan) -> Result<(), String> {
     w(&format!("{STEM}_ff.cfg"), format!("volume 0\r\nhost_framerate {FAST}\r\n"))?;
     w(&format!("{STEM}_rec.cfg"), format!("host_framerate 0\r\nvolume \"{}\"\r\nstartmovie {FRAMES} {FPS}\r\n", volume(&cfg)))?;
     w(&format!("{STEM}_end.cfg"), "endmovie\r\nhost_framerate 0\r\ndisconnect\r\nquit\r\n".to_string())?;
-    // what the game rewrites as it quits, as it is now
-    let kept: Vec<(PathBuf, Option<Vec<u8>>)> = kept_files(p).into_iter().map(|f| (f.clone(), std::fs::read(&f).ok())).collect();
     let put_back = || {
         for (f, b) in &kept {
             match b {
@@ -610,6 +732,8 @@ fn start(st: &Shared, places: &[Place], req: StartReq) -> Result<Value, String> 
     let gif = req.format.eq_ignore_ascii_case("gif");
     let stem = demos::file_part(req.name.trim_end_matches(".dem").trim_end_matches(".DEM"), true, "demo");
     let out = free_name(&clips_dir(), &format!("{stem}-{}s", from.round() as u32), if gif { "gif" } else { "mp4" });
+    // (one that was cut off before: its leftovers go, and the settings kept below are the player's)
+    tidy_left(&left_dir(), None);
     let plan = Plan { hl: game.hl.clone(), game: place.game.clone(), dir, demo: path, header, from, to, gif, out };
     *CLIP.lock().unwrap_or_else(|e| e.into_inner()) = Some(Clip {
         demo: req.name.clone(),
@@ -621,7 +745,8 @@ fn start(st: &Shared, places: &[Place], req: StartReq) -> Result<Value, String> 
     STOP.store(false, Ordering::SeqCst);
     std::thread::spawn(move || {
         let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| job(&plan))).unwrap_or_else(|_| Err("Loner-Strike hit an internal error making the clip.".into()));
-        tidy(&plan);
+        tidy(&plan.hl, &plan.dir);
+        tidy_left(&left_dir(), None);
         update(|c| match r {
             Ok(()) => {
                 c.phase = "done";
@@ -812,6 +937,55 @@ mod tests {
             println!("{}: {} bytes in {:?}", file.display(), n, t.elapsed());
             assert!(n > 1000 && n < DISCORD);
         }
+    }
+
+    /// The app quit in the middle of a clip: the next start puts the game back as it was.
+    #[test]
+    fn a_clip_cut_off_is_tidied_up() {
+        let tmp = crate::sys::make_temp_dir(&std::env::temp_dir(), "lsclip-left").unwrap();
+        let (root, hl) = (tmp.join("note"), tmp.join("hl"));
+        let dir = hl.join("cstrike");
+        std::fs::create_dir_all(dir.join("lsclip_frames")).unwrap();
+        let put = |p: &Path, t: &str| std::fs::write(p, t).unwrap();
+        let (cfg, video, hl_video) = (dir.join("config.cfg"), dir.join("video.txt"), hl.join("video.txt"));
+        put(&cfg, "bind w +forward\r\nvolume \"0.35\"\r\nsensitivity 3\r\n");
+        put(&video, "width 1920\nheight 1080\n");
+        let kept: Vec<_> = [&cfg, &video, &hl_video].into_iter().map(|f| (f.clone(), std::fs::read(f).ok())).collect();
+        note_left(&root, &hl, &dir, &kept).unwrap();
+        // the clip's game, and then the person changed a key
+        put(&cfg, "bind w +back\r\nvolume \"0\"\r\nsensitivity 3\r\n");
+        put(&video, "width 960\nheight 540\n");
+        put(&hl_video, "width 960\nheight 540\n");
+        for n in ["lsclip_f0001.bmp", "lsclip_f.wav", "lsclip.dem", "lsclip_ff.cfg", "lsclip_frames/000001.bmp", "mine.dem"] {
+            std::fs::write(dir.join(n), vec![0; 2000]).unwrap();
+        }
+        // another clip's note isn't this one's
+        tidy_left(&root, Some("other"));
+        assert!(dir.join("lsclip.dem").exists());
+        tidy_left(&root, None);
+        assert_eq!(std::fs::read_to_string(&cfg).unwrap(), "bind w +back\r\nvolume \"0.35\"\r\nsensitivity 3\r\n");
+        assert_eq!(std::fs::read_to_string(&video).unwrap(), "width 1920\nheight 1080\n");
+        assert!(!hl_video.exists(), "there was none before the clip");
+        for n in ["lsclip_f0001.bmp", "lsclip_f.wav", "lsclip.dem", "lsclip_ff.cfg", "lsclip_frames"] {
+            assert!(!dir.join(n).exists(), "{n}");
+        }
+        assert!(dir.join("mine.dem").exists());
+        assert!(!root.exists(), "once");
+        // nothing noted: nothing done
+        tidy_left(&root, None);
+        let _ = std::fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn a_clip_only_undoes_what_it_changed() {
+        // played since, with settings of their own: theirs stay
+        assert_eq!(undo_clip("config.cfg", Some(b"volume 0.3\n"), Some(b"volume 0.9\n")), None);
+        assert_eq!(undo_clip("video.txt", Some(b"w 1920 h 1080"), Some(b"w 1280 h 720")), None);
+        // silent before the clip too
+        assert_eq!(undo_clip("config.cfg", Some(b"volume 0\n"), Some(b"volume 0\n")), None);
+        // cut off as it was written
+        assert_eq!(undo_clip("config.cfg", Some(b"volume 0.3\n"), Some(b"")), Some(Some(b"volume 0.3\n".to_vec())));
+        assert_eq!(undo_clip("video.txt", None, None), None);
     }
 
     #[test]

@@ -31,8 +31,9 @@ use std::path::Path;
 /// weapons.ini).
 pub const ID: &str = "own:classes";
 
+/// (UTF-8 since 1.2, with Latin-1 lines from before: sys::game_text)
 fn read_latin1(p: &Path) -> String {
-    std::fs::read(p).map(|b| b.iter().map(|c| *c as char).collect()).unwrap_or_default()
+    std::fs::read(p).map(|b| crate::sys::game_text(&b)).unwrap_or_default()
 }
 
 /// Each section's text by name (header to the next header), several of one name joined.

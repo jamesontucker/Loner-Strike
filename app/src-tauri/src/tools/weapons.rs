@@ -739,6 +739,36 @@ pub fn name_problem(n: &str) -> Option<String> {
     None
 }
 
+/// Why a shown name doesn't fit: the game counts bytes, so `max` English letters, but half as many
+/// Cyrillic or a third as many Chinese ones (more would be cut off in the middle of a letter).
+pub fn shown_too_long(v: &str, max: usize) -> Option<String> {
+    use crate::i18n::Msg;
+    if v.len() <= max {
+        return None;
+    }
+    Some(if v.chars().count() > max {
+        Msg::new("tools.classes.shownLong", "Keep it to {{max}} characters.").arg("max", max).en()
+    } else {
+        Msg::new("tools.weapons.shownBytes", "That's too long for the game. It has room for {{max}} plain letters (A to Z), or about {{half}} with accents or in Cyrillic or Greek, or {{third}} in Chinese, Japanese or Korean.").arg("max", max).arg("half", max / 2).arg("third", max / 3).en()
+    })
+}
+
+/// A note on a shown name in letters the game's own text can't draw (docs/notes/I18N-SCRIPTS.md):
+/// it's saved as it was typed, but players see boxes, or the letters in the wrong order.
+pub fn shown_undrawn(v: &str) -> Option<String> {
+    let undrawn = |c: char| {
+        matches!(c as u32,
+            0x0530..=0x08FF // Armenian, Hebrew, Arabic
+            | 0x0900..=0x0DFF // Devanagari and India's other scripts
+            | 0x0E00..=0x0E7F // Thai
+            | 0x10A0..=0x10FF | 0x1C90..=0x1CBF // Georgian
+            | 0xFB1D..=0xFDFF | 0xFE70..=0xFEFC // Hebrew and Arabic again
+            | 0x1F000.. // emoji
+        )
+    };
+    v.chars().any(undrawn).then(|| crate::i18n::Msg::new("tools.weapons.shownUndrawn", "The game can't draw some of these letters: players see boxes, or the letters in the wrong order. English, accented, Greek, Cyrillic, Chinese, Japanese and Korean letters work.").en())
+}
+
 fn file_ok(p: &str, dir: &str, ext: &str) -> bool {
     safe_rel(p) && p.to_ascii_lowercase().starts_with(&format!("{dir}/")) && p.to_ascii_lowercase().ends_with(ext) && p.len() < 96
 }
@@ -764,10 +794,13 @@ pub fn check_with(list: &[Weapon], others: &[String]) -> Vec<Problem> {
         }
         if w.display.trim().is_empty() {
             out.push(problem(at, "display", "Give it a name players see.", true));
-        } else if w.display.len() > MAX_DISPLAY {
-            out.push(problem(at, "display", format!("Keep the shown name to {MAX_DISPLAY} characters."), true));
+        } else if let Some(t) = shown_too_long(&w.display, MAX_DISPLAY) {
+            out.push(problem(at, "display", t, true));
         } else if w.display.contains(['"', ';', '%', '[', ']', '=', '|']) || w.display.chars().any(char::is_control) {
             out.push(problem(at, "display", crate::i18n::Msg::new("tools.weapons.displayChars", "The shown name can't have \" ; % [ ] = | or line breaks.").en(), true));
+        }
+        if let Some(t) = shown_undrawn(&w.display) {
+            out.push(problem(at, "display", t, false));
         }
         if w.base != "auto" && base(&w.base).is_none() {
             out.push(problem(at, "base", format!("{} isn't a stock weapon.", w.base), true));
@@ -1008,7 +1041,7 @@ pub fn read_text(p: &Path) -> Result<Option<String>, String> {
     match std::fs::metadata(p) {
         Err(_) => Ok(None),
         Ok(m) if m.len() > MAX_FILE => Err("That file is too big to be a settings file.".into()),
-        Ok(_) => crate::sys::read_latin1(p).map(Some).map_err(|e| format!("Couldn't read {}: {e}", p.display())),
+        Ok(_) => crate::sys::read_game_text(p).map(Some).map_err(|e| format!("Couldn't read {}: {e}", p.display())),
     }
 }
 
@@ -1019,7 +1052,7 @@ fn put(path: &Path, text: &str, reason: &str) -> Result<(), String> {
         std::fs::create_dir_all(d).map_err(|e| format!("Couldn't save {file}: {e}"))?;
     }
     crate::sys::make_writable(path);
-    crate::sys::write_latin1_atomic(path, text).map_err(|e| match e.kind() {
+    crate::sys::write_game_text_atomic(path, text).map_err(|e| match e.kind() {
         std::io::ErrorKind::PermissionDenied => format!("Loner-Strike isn't allowed to change {file}."),
         _ => format!("Couldn't save {file}: {e}"),
     })

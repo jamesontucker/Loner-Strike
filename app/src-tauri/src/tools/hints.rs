@@ -178,9 +178,12 @@ pub fn installable(p: &std::path::Path) -> bool {
     if std::fs::metadata(p).map_or(true, |m| m.len() > MAX_FILE) {
         return false;
     }
-    let Ok(text) = std::fs::read(p).map(String::from_utf8) else { return false };
-    let Ok(text) = text else { return false };
-    !text.contains('\0') && parse(&text).is_ok_and(|(hints, _)| !hints.is_empty())
+    std::fs::read(p).is_ok_and(|b| is_hints(&b))
+}
+
+/// A hints file's bytes (one that came in a backup too).
+pub fn is_hints(bytes: &[u8]) -> bool {
+    bytes.len() as u64 <= MAX_FILE && std::str::from_utf8(bytes).is_ok_and(|text| !text.contains('\0') && parse(text).is_ok_and(|(hints, _)| !hints.is_empty()))
 }
 
 /// The hints in a file's text, and what was skipped (lines it couldn't read). A file that
@@ -305,6 +308,11 @@ pub fn save_to(p: &std::path::Path, hints: &[Hint]) -> Result<bool, String> {
     }
     if let Some(why) = hints.iter().find_map(problem) {
         return Err(why);
+    }
+    // hints that are there but can't be read (too big, damaged, not a hints file) were never on
+    // the page: saving would put what's on it in their place
+    if std::fs::metadata(p).is_ok_and(|m| m.len() > 0) {
+        read_file(p).map_err(|f| crate::i18n::Msg::new("tools.hints.notSavedOver", "The map's hints file couldn't be read, so nothing was saved over it ({{reason}}).").arg("reason", &f.msg).en())?;
     }
     if hints.is_empty() {
         if p.is_file() {
@@ -507,6 +515,25 @@ mod tests {
         let mut y = h("jump", vec![[0.0, 0.0, 0.0]]);
         y.yaw = Some(-725.0);
         assert!(problem(&y).is_none());
+    }
+
+    /// Hints that couldn't be read are never saved over (or removed).
+    #[test]
+    fn hints_that_cant_be_read_are_kept() {
+        let dir = std::env::temp_dir().join(format!("ls-hints-kept-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let p = dir.join("de_test.lsh");
+        let one = [h("jump", vec![[1.0, 2.0, 3.0]])];
+        for bad in ["someone's notes\ncamp 1 2 3\n".to_string(), format!("lsh 1\n{}", "// long\n".repeat(200_000))] {
+            std::fs::write(&p, &bad).unwrap();
+            assert!(save_to(&p, &one).is_err());
+            assert!(save_to(&p, &[]).is_err());
+            assert_eq!(std::fs::read_to_string(&p).unwrap(), bad);
+        }
+        // an empty file has nothing to lose
+        std::fs::write(&p, "").unwrap();
+        assert!(save_to(&p, &one).unwrap());
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

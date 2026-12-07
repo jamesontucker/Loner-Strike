@@ -57,6 +57,7 @@
     "backupMissing": "The backup is missing {{file}}.",
     "backupPasswordsWebhooksLocked": "This backup has passwords and webhooks locked with a password. Type it, or restore without them.",
     "backupRunsPickServer": "That backup is for {{game}} and {{name}} runs {{game2}}. Pick a server for the same game.",
+    "buildingLogic": "Building {{weapon}}'s logic",
     "compiledPluginsBackupWerent_one": "{{count}} compiled plugin from the backup wasn't restored, as you chose. Their source (.sma) is back if it was in the backup: build them again on the Mods page.",
     "compiledPluginsBackupWerent_other": "{{count}} compiled plugins from the backup weren't restored, as you chose. Their source (.sma) is back if it was in the backup: build them again on the Mods page.",
     "copyBeforeUndoRestore": "A copy of what was there before is in {{saved}}. To undo, restore that file (Settings, Backup & restore; its passwords come back too).",
@@ -85,11 +86,18 @@
     "files_one": "{{part}} ({{count}} file)",
     "files_other": "{{part}} ({{count}} files)",
     "gameIsntInstalledComputer": "That game isn't installed on this computer.",
+    "graphBeside": "{{name}} is different in Game Mode Studio here. Yours was kept, and the backup's is next to it as {{id}}.",
+    "graphYoursKept": "{{name}} is different in Game Mode Studio here, so yours was kept.",
     "hltvIsntSetMachine": "HLTV isn't set up on the machine yet: {{reason}}",
     "installRecordBackupDamaged": "The install record in the backup is damaged, so the mods couldn't be put back.",
     "isntBackup": "That isn't in the backup.",
     "itSharedSomeListsAdmins": "It shared some lists (admins, bans...) with other servers. {{game}} isn't the game the app is using now, so it wasn't added back: switch to it and set that up again in Admins if you want.",
     "leftOutAsYouChose": "Left out as you chose: {{skipped}}.",
+    "logicAsks": "it runs commands or other plugins, which a backup can't bring by itself. Open it in Game Mode Studio and build it there, or get the weapon again in Community.",
+    "logicNoGraph": "its graph isn't in the backup, and its compiled plugin was left out.",
+    "logicNoWeapon": "that weapon isn't here.",
+    "logicNotBack": "{{weapon}}'s own logic isn't back: {{reason}}",
+    "logicProblems": "its graph has problems. Fix them in Game Mode Studio and build it there.",
     "lonerStrikesInstallRecordHere": "Loner-Strike's install record here is damaged, so the mods couldn't be put back.",
     "lookingUpOnGamebanana": "Looking up {{name}} on GameBanana",
     "mapsDownloadsGamebananaDownloadingAgain_one": "{{count}} map and download from GameBanana are downloading again in the background (Maps and Get more show them).",
@@ -102,6 +110,7 @@
     "modFilesPutBack_other": "Put back {{count}} mod files from the backup, without downloading.",
     "notAvailable": "Not available.",
     "notPutBackVersion": "Not put back, as this version of Loner-Strike can't install them: {{names}}.",
+    "notStudioFile": "it isn't a settings file",
     "olderVersionLonerStrike": "From an older version of Loner-Strike, left as they were: {{names}}. Update all on its page brings them up to date.",
     "openBackupAgainLoner": "Open the backup again: Loner-Strike lost track of it.",
     "pickAtLeastOnePart": "Pick at least one part to back up.",
@@ -119,6 +128,8 @@
     "sharedListsNotHere": "It shared some lists (admins, bans...) with other servers, but not with any here, so it keeps its own. Set up sharing again in Admins if you want.",
     "somethingElseIsBeingSet": "Something else is being set up. Wait for it to finish, then restore.",
     "stopFirstThenRestore": "Stop {{name}} first, then restore.",
+    "studioLinesOff_one": "{{count}} line in {{file}} named a file that can't be used, so it was turned off.",
+    "studioLinesOff_other": "{{count}} lines in {{file}} named files that can't be used, so they were turned off.",
     "thatsBeingRestoredAlready": "That's being restored already.",
     "theBackupIsMissing": "The backup is missing {{name}}.",
     "thePasswordsInThisBackup": "The passwords in this backup were locked by a newer Loner-Strike. Update the app, or restore without them.",
@@ -2137,6 +2148,7 @@
       "couldntRemoveTheHintsFile": "Couldn't remove the hints file ({{reason}}).",
       "couldntSaveTheHints": "Couldn't save the hints ({{reason}}).",
       "mapHints": "A map can have up to {{max}} hints.",
+      "notSavedOver": "The map's hints file couldn't be read, so nothing was saved over it ({{reason}}).",
       "savedHints_one": "Saved {{count}} hint for {{name}}.",
       "savedHints_other": "Saved {{count}} hints for {{name}}.",
       "thatHintsFileHasNo": "That hints file has no version.",
@@ -2422,6 +2434,7 @@
       "variableIsntMode": "That variable isn't in the mode.",
       "versionIsntKeptAny": "That version isn't kept any more.",
       "weaponLogicClash": "A game mode already uses the id \\u{201c}{{id}}\\u{201d}: give this weapon's logic another.",
+      "weaponLogicDidntBuild": "it couldn't be built on this computer.",
       "weaponLogicName": "A weapon's logic needs the weapon's name (small letters, digits and _).",
       "weaponLogicNotYours": "That weapon logic came with a shared weapon: remove the weapon in Community instead.",
       "weaponLogicTaken": "Another weapon's logic already uses the id \\u{201c}{{id}}\\u{201d}."
@@ -2438,7 +2451,9 @@
       "theYapbGraphIsDamaged": "The YaPB graph is damaged or from a version this doesn't read."
     },
     "weapons": {
-      "displayChars": "The shown name can't have \" ; % [ ] = | or line breaks."
+      "displayChars": "The shown name can't have \" ; % [ ] = | or line breaks.",
+      "shownBytes": "That's too long for the game. It has room for {{max}} plain letters (A to Z), or about {{half}} with accents or in Cyrillic or Greek, or {{third}} in Chinese, Japanese or Korean.",
+      "shownUndrawn": "The game can't draw some of these letters: players see boxes, or the letters in the wrong order. English, accented, Greek, Cyrillic, Chinese, Japanese and Korean letters work."
     }
   },
   "voice": {

@@ -74,6 +74,7 @@ pub const PARTS: &[(&str, &str)] = &[
     ("bans", "Bans"),
     ("rotation", "Map rotation"),
     ("plugins", "Your own plugins"),
+    (crate::creations::PART, "Custom weapons, classes and creatures"),
     ("content", "Custom content and maps"),
     ("mods", "Mods"),
 ];
@@ -160,8 +161,9 @@ pub struct Manifest {
 
 /// A file in a backup: its path in the game folder, the part it belongs to, and what it
 /// is: "config" (a settings file, in files/), "custom" (the player's own or a download, in
-/// custom/), "pack" (what came with the player's plugins, in custom/) or "mod" (installed by
-/// setup, in custom/, Everything included only).
+/// custom/), "pack" (what came with the player's plugins, in custom/), "studio" (made in the
+/// studios, in custom/: creations.rs) or "mod" (installed by setup, in custom/, Everything
+/// included only).
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 pub struct Item {
     pub path: String,
@@ -516,6 +518,8 @@ fn checked(it: &Item) -> Option<&'static str> {
         // what came with the player's plugins (pluginpack.rs): the same files and folders a pack
         // may have, checked again
         "pack" if !code(&low) && crate::pluginpack::dest_ok(&it.path).is_ok() => "plugins",
+        // made in the studios (creations.rs): their own files, checked again as they're restored
+        crate::creations::KIND if !code(&low) && crate::creations::what(&it.path).is_some() => crate::creations::PART,
         "custom" => match part_of(&it.path, false) {
             "plugins" if own_plugin_path(&low) => "plugins",
             "content" if !code(&low) && servers::content_filter(Path::new(&it.path)) => "content",
@@ -760,6 +764,18 @@ pub fn pick(p: &Pick) -> Picked {
         }
     }
 
+    // what was made in the studios: its settings, and below, the models and sounds it uses
+    let mut made: HashSet<String> = HashSet::new();
+    if wanted(crate::creations::PART) {
+        for rel in crate::creations::settings_files(g) {
+            let size = std::fs::metadata(g.join(&rel)).map(|m| m.len()).unwrap_or(0);
+            if size <= MAX_CONFIG && seen.insert(rel.to_ascii_lowercase()) {
+                items.push(Item { path: rel, part: crate::creations::PART.into(), kind: crate::creations::KIND.into(), size });
+            }
+        }
+        made = crate::creations::assets(g, &crate::creations::studio_files(g, p.own_game, &crate::creations::Dirs::here()));
+    }
+
     // everything else: setup's files (Everything included), the player's own plugins,
     // and maps and content that aren't Valve's
     let mut rest = crate::archive::walk(g);
@@ -785,8 +801,15 @@ pub fn pick(p: &Pick) -> Picked {
         } else if packs.contains(&low) && !code(&low) {
             // what came with the player's own plugins: models, sounds, settings
             ("pack", "plugins")
+        } else if made.contains(&low) {
+            if p.stock.iter().any(|s| s.join(r).is_file()) {
+                continue;
+            }
+            (crate::creations::KIND, crate::creations::PART)
         } else if servers::content_filter(r) && (!p.own_game || maps_or_wad || p.known.contains(&low)) {
-            if p.known.contains(&low) {
+            if low.ends_with(".lsh") {
+                // map hints are people's own work, on Valve's maps and downloaded ones too
+            } else if p.known.contains(&low) {
                 // a download: listed and downloaded again, unless everything is included
                 if !p.full {
                     continue;
@@ -1063,6 +1086,26 @@ fn plan(st: &Shared, src: &Source, full: bool, parts: &[String], read_machine: b
             it.size = b.len() as u64;
             config.insert(it.path.clone(), b);
             stripped.insert(it.path.clone(), taken);
+        }
+    }
+    // Game Mode Studio's graphs (they're in the app's folder), and which weapons have logic made
+    // in it. Logic is built again from its graph; with the graph gone, only its plugin is left.
+    if wanted(crate::creations::PART) {
+        use crate::creations::{self, KIND, LOGIC, PART};
+        let studio = creations::studio_files(&src.game_dir, src.entry.is_none(), &creations::Dirs::here());
+        for (path, bytes) in studio.files {
+            items.push(Item { path: path.clone(), part: PART.into(), kind: KIND.into(), size: bytes.len() as u64 });
+            config.insert(path, bytes);
+        }
+        let size = |rel: &str| std::fs::metadata(src.game_dir.join(rel)).ok().filter(|m| m.is_file()).map(|m| m.len());
+        if let Some(size) = size(LOGIC).filter(|n| *n <= MAX_CONFIG) {
+            items.push(Item { path: LOGIC.into(), part: PART.into(), kind: KIND.into(), size });
+        }
+        for plugin in studio.compiled.iter().filter(|_| wanted("plugins")) {
+            let path = format!("addons/amxmodx/plugins/{plugin}.amxx");
+            if let Some(size) = size(&path) {
+                items.push(Item { path, part: "plugins".into(), kind: "custom".into(), size });
+            }
         }
     }
     let member = match &src.entry {
@@ -1973,7 +2016,7 @@ impl Restore {
         let lines = self.secrets.as_ref().map(|s| &s.lines);
         // the player's own plugins: only names the backup lists as theirs, never one of
         // Loner-Strike's or a file setup installed here
-        let mine: HashSet<String> = self
+        let mut mine: HashSet<String> = self
             .m
             .files
             .iter()
@@ -1984,6 +2027,11 @@ impl Restore {
             .into_iter()
             .map(|n| n.to_ascii_lowercase())
             .collect();
+        // and their custom weapons' logic plugins, whose graphs were gone (creations.rs)
+        let logic = self.m.files.iter().find(|i| i.kind == crate::creations::KIND && i.path == crate::creations::LOGIC && self.wants(crate::creations::PART));
+        if let Some(b) = logic.and_then(|i| reader.bytes(&zip_name(&self.prefix, i))) {
+            mine.extend(crate::creations::logic_lines(&crate::rcon::latin1(&b)).into_iter().map(|(plugin, _, _)| plugin));
+        }
         // the files their plugin packs brought: only ones the backup's own list of packs has, and
         // which files packs had put here before (trusted afterwards, see pluginpack::trust_only)
         let packed = self
@@ -1997,6 +2045,7 @@ impl Restore {
         let mut pack_files = crate::pluginpack::files_here(&gdir.join(DATA));
         let setups: HashSet<String> = setup::record::Record::open(gdir).data.files.keys().map(|k| k.replace('\\', "/").to_ascii_lowercase()).collect();
         let (mut failed, mut not_theirs) = (Vec::new(), 0);
+        let (mut made, mut let_in): (Vec<&Item>, HashSet<String>) = (Vec::new(), HashSet::new());
         for (i, it) in items.iter().enumerate() {
             job.fraction(i as f64 / items.len().max(1) as f64);
             // the part worked out again from the path: what the backup claims doesn't count
@@ -2012,6 +2061,11 @@ impl Restore {
                 continue;
             }
             let low = it.path.to_ascii_lowercase();
+            // made in the studios: together, below
+            if it.kind == crate::creations::KIND {
+                made.push(it);
+                continue;
+            }
             if it.kind == "pack" && (!packed.contains(&low) || setups.contains(&low)) {
                 not_theirs += 1;
                 continue;
@@ -2023,6 +2077,11 @@ impl Restore {
             }
             let dest = gdir.join(rel);
             let name = zip_name(&self.prefix, it);
+            // map hints: only a file the bots' brain would read as ones
+            if low.ends_with(".lsh") && !reader.bytes(&name).is_some_and(|b| crate::tools::hints::is_hints(&b)) {
+                failed.push(format!("{} (it isn't a map hints file)", it.path));
+                continue;
+            }
             let settings_file = (is_users_ini(&it.path) || it.path.to_ascii_lowercase().ends_with(".cfg")) && it.size <= MAX_CONFIG;
             let r = if !settings_file {
                 reader.copy(&name, &dest, it.size).map(|_| ())
@@ -2039,6 +2098,9 @@ impl Restore {
                 failed.push(format!("{} ({why})", it.path));
                 continue;
             }
+            if let Some(p) = low.strip_prefix("addons/amxmodx/plugins/").and_then(|p| p.strip_suffix(".amxx")) {
+                let_in.insert(p.to_string());
+            }
             if it.kind == "pack" || own_plugin_path(&low) {
                 pack_files.insert(low);
             }
@@ -2046,6 +2108,26 @@ impl Restore {
                 owned.push(it.path.clone());
             }
             *counts.entry(part.to_string()).or_default() += 1;
+        }
+        if !made.is_empty() {
+            let install = crate::tools::studio::compiler_install(&self.st, gdir).unwrap_or_else(|| self.install());
+            let to = crate::creations::Place {
+                gdir,
+                dirs: &crate::creations::Dirs::here(),
+                setups: &setups,
+                plugins: &let_in,
+                build: &|g| {
+                    job.detail(&crate::i18n::Msg::new("backup.buildingLogic", "Building {{weapon}}'s logic").arg("weapon", &g.mode.weapon).en());
+                    crate::tools::studio::build_weapon_logic(&install, gdir, g)
+                },
+            };
+            let d = restore_made(&to, &self.prefix, &made, reader);
+            if d.restored > 0 {
+                *counts.entry(crate::creations::PART.to_string()).or_default() += d.restored;
+            }
+            odd += d.refused;
+            failed.extend(d.failed);
+            notes.extend(d.notes);
         }
         if !failed.is_empty() {
             let shown: Vec<String> = failed.iter().take(5).cloned().collect();
@@ -2303,6 +2385,19 @@ impl Restore {
         }
         Ok(())
     }
+}
+
+/// Restores what was made in the studios (creations.rs), from the backup open in `reader`.
+fn restore_made(to: &crate::creations::Place, prefix: &str, items: &[&Item], reader: &mut Reader) -> crate::creations::Done {
+    let paths: Vec<&str> = items.iter().map(|i| i.path.as_str()).collect();
+    crate::creations::restore(to, &paths, &mut |path, dest| {
+        let it = items.iter().find(|i| i.path == path).ok_or(DAMAGED)?;
+        let name = zip_name(prefix, it);
+        match dest {
+            Some(dest) => reader.copy(&name, dest, it.size).map(|_| Vec::new()),
+            None => reader.bytes_up_to(&name, crate::creations::MAX_BYTES + 1).filter(|b| b.len() as u64 == it.size).ok_or_else(|| DAMAGED.to_string()),
+        }
+    })
 }
 
 /// An Everything included restore's mod files: those that may be restored (`checked`, and
@@ -3028,6 +3123,14 @@ mod tests {
             item("autoexec.cfg", "content", "config"),
             item("x.cfg", "settings", "custom"),
             item("maps/x.bsp", "content", "other"),
+            // passed off as made in a studio
+            item("addons/amxmodx/plugins/studio_lsw_x.amxx", "creations", "studio"),
+            item("addons/amxmodx/configs/plugins-x.ini", "creations", "studio"),
+            item("addons/amxmodx/configs/users.ini", "creations", "studio"),
+            item("maps/x.bsp", "creations", "studio"),
+            item("models/x.mdl", "content", "studio"),
+            item(crate::creations::LOGIC, "settings", "config"),
+            item(crate::creations::LOGIC, "plugins", "pack"),
         ] {
             assert_eq!(checked(&bad), None, "{bad:?}");
         }
@@ -3437,6 +3540,78 @@ mod tests {
         put(&cz, "maps/fromgb.bsp", "gb");
         let own = pick(&Pick { game_dir: &cz, full: true, parts: &parts, stock: &[], known: &known, own_game: true }).items;
         assert!(own.iter().any(|i| i.path == "maps/fromgb.bsp") && !own.iter().any(|i| i.path == "maps/custom.bsp"));
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// Everything made in the studios, backed up and restored to an empty server: the same files.
+    #[test]
+    fn creations_round_trip() {
+        use crate::creations::{Dirs, Place, KIND, PART};
+        let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "backupmade-").unwrap();
+        let (from, to) = (root.join("a").join("cstrike"), root.join("b").join("cstrike"));
+        let gm = "addons/amxmodx/configs/gamemodes";
+        let files: Vec<(String, &str)> = vec![
+            (format!("{gm}/weapons.ini"), "; mine\n[plasma]\nname = Плазма\nmodel_v = models/my/v_plasma.mdl\nsnd_fire = my/plasma.wav\nhud = sprites/my/plasma.spr\n; >>> from mod-7 (shared weapons: Loner-Strike adds and removes this block)\n; types: gb7_laser\n; files: models/lsw/gb7/v.mdl\n; wrote: models/lsw/gb7/v.mdl\n[gb7_laser]\nname = Laser\nmodel_v = models/lsw/gb7/v.mdl\n; <<< end mod-7\n"),
+            (format!("{gm}/classes.ini"), "[scout]\nname = 侦察兵\nmodel = myscout\nweapons = lsw:plasma\nsnd_pick = my/pick.wav\n"),
+            (format!("{gm}/creatures.ini"), "[crawler]\nbase = zombie\nname = Żmija\nmodel = models/my/crawler.mdl\nsnd_idle = my/hiss.wav\n"),
+            (format!("{gm}/waves.ini"), "[laststand]\nwave 1 = crawler 10\n"),
+            (format!("{gm}/mymode.weapons.ini"), "plasma 3000 any buy\n"),
+            (format!("{gm}/mymode.classes.ini"), "pick = menu\nscout any\n"),
+            ("models/my/v_plasma.mdl".into(), "v"),
+            ("models/my/crawler.mdl".into(), "c"),
+            ("models/my/crawlert.mdl".into(), "textures"),
+            ("models/lsw/gb7/v.mdl".into(), "l"),
+            ("models/player/myscout/myscout.mdl".into(), "p"),
+            ("models/player/myscout/myscoutT.mdl".into(), "pt"),
+            ("sound/my/plasma.wav".into(), "s"),
+            ("sound/my/pick.wav".into(), "k"),
+            ("sound/my/hiss.wav".into(), "h"),
+            ("sprites/my/plasma.spr".into(), "spr"),
+            ("sprites/weapon_lsw_plasma.txt".into(), "hud"),
+            // hints on one of Valve's own maps, and on one that's downloaded again
+            ("maps/de_dust2.lsh".into(), "lsh 1\ncamp 1 2 3\n"),
+            ("maps/fromgb.lsh".into(), "lsh 1\ncamp 4 5 6\n"),
+        ];
+        for (rel, body) in &files {
+            put(&from, rel, body);
+        }
+        put(&from, "models/unused.mdl", "x");
+        put(&from, "maps/de_dust2.bsp", "valve");
+        let known: HashSet<String> = ["maps/fromgb.lsh".to_string(), "models/my/crawler.mdl".to_string()].into();
+        // (the game's own folder, where nothing else tells people's models from Valve's, and a server's)
+        for own_game in [true, false] {
+            let _ = std::fs::remove_dir_all(&to);
+            let items = pick(&Pick { game_dir: &from, full: false, parts: &all_parts(), stock: &[], known: &known, own_game }).items;
+            assert_eq!(items.iter().any(|i| i.path == "models/unused.mdl"), !own_game);
+            let m = Manifest { format: FORMAT.into(), version: VERSION, game: "cstrike".into(), content: "light".into(), parts: all_parts(), files: items, ..Default::default() };
+            let file = root.join(format!("x.{EXT}"));
+            write_backup(&file, &mut [Planned { manifest: m, config: HashMap::new(), game_dir: from.clone(), odd_names: 0, stripped: BTreeMap::new() }], None).unwrap();
+            let opened = open_backup(&file).unwrap();
+            let (prefix, m) = &opened.sources[0];
+            let mut r = opened.reader().unwrap();
+            let mut made = Vec::new();
+            for it in &m.files {
+                assert_eq!(checked(it), Some(it.part.as_str()), "{it:?}");
+                if it.kind == KIND {
+                    made.push(it);
+                } else {
+                    r.copy(&zip_name(prefix, it), &to.join(&it.path), it.size).unwrap();
+                }
+            }
+            assert!(made.iter().all(|i| i.part == PART));
+            let app = root.join("app");
+            let dirs = Dirs { graphs: app.join("g"), snippets: app.join("s"), library: app.join("l"), community: app.join("c") };
+            let none = HashSet::new();
+            let d = restore_made(&Place { gdir: &to, dirs: &dirs, setups: &none, plugins: &none, build: &|_| Ok(()) }, prefix, &made, &mut r);
+            assert!(d.failed.is_empty() && d.notes.is_empty() && d.refused == 0, "{d:?}");
+            for (rel, body) in &files {
+                assert_eq!(std::fs::read_to_string(to.join(rel)).ok().as_deref(), Some(*body), "{rel} (own game: {own_game})");
+            }
+            // left out of the restore, or of the backup: none of it
+            let some: Vec<String> = vec!["settings".into()];
+            let items = pick(&Pick { game_dir: &from, full: true, parts: &some, stock: &[], known: &known, own_game }).items;
+            assert!(!items.iter().any(|i| i.kind == KIND));
+        }
         let _ = std::fs::remove_dir_all(&root);
     }
 

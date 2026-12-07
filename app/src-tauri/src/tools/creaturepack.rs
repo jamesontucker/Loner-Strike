@@ -384,7 +384,7 @@ pub fn types_for_mode(g: &super::studio::graph::Graph, game_dir: Option<&Path>) 
     let mut t = types_in_graph(g);
     let secs = wave_sections_in_graph(g);
     if let (false, Some(d)) = (secs.is_empty(), game_dir) {
-        let text = crate::sys::read_latin1(&d.join(creatures::WAVES_REL)).unwrap_or_default();
+        let text = crate::sys::read_game_text(&d.join(creatures::WAVES_REL)).unwrap_or_default();
         t.extend(types_in_wave_sections(&text, &secs));
     }
     t.into_iter().collect()
@@ -690,7 +690,7 @@ pub fn pack_types(hl: &Path, game: &str, names: &[String], namespace: &str) -> R
     if wanted.is_empty() {
         return Ok(Pack::default());
     }
-    let ini = crate::sys::read_latin1(&hl.join(game).join(creatures::FILE_REL)).unwrap_or_default();
+    let ini = crate::sys::read_game_text(&hl.join(game).join(creatures::FILE_REL)).unwrap_or_default();
     let have: BTreeSet<String> = sections_in(&ini).into_iter().collect();
     // each wanted type and the custom types behind it, bases first
     let mut order: Vec<String> = Vec::new();
@@ -991,7 +991,7 @@ pub fn find_pack(src: &Path) -> Option<(PathBuf, String)> {
     if !meta.is_file() || meta.len() > 64 << 10 {
         return None;
     }
-    crate::sys::read_latin1(&p).ok().map(|t| (p, t))
+    crate::sys::read_game_text(&p).ok().map(|t| (p, t))
 }
 
 /// A model or sound value's word, as the community list checks it (formats.py):
@@ -1158,7 +1158,7 @@ fn read_ini(game_dir: &Path) -> Result<String, String> {
     if !p.exists() {
         return Ok(String::new());
     }
-    crate::sys::read_latin1(&p).map_err(|e| crate::i18n::Msg::new("tools.creaturepack.couldntReadCreaturesIni", "Couldn't read creatures.ini ({{reason}}).").arg("reason", &e).en())
+    crate::sys::read_game_text(&p).map_err(|e| crate::i18n::Msg::new("tools.creaturepack.couldntReadCreaturesIni", "Couldn't read creatures.ini ({{reason}}).").arg("reason", &e).en())
 }
 
 fn write_ini(game_dir: &Path, text: &str, why: &str) -> Result<(), String> {
@@ -1168,7 +1168,7 @@ fn write_ini(game_dir: &Path, text: &str, why: &str) -> Result<(), String> {
         std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.creaturepack.couldntSaveCreaturesIni", "Couldn't save creatures.ini ({{reason}}).").arg("reason", &e).en())?;
     }
     crate::sys::make_writable(&p);
-    crate::sys::write_latin1_atomic(&p, text).map_err(|e| crate::i18n::Msg::new("tools.creaturepack.couldntSaveCreaturesIni", "Couldn't save creatures.ini ({{reason}}).").arg("reason", &e).en())
+    crate::sys::write_game_text_atomic(&p, text).map_err(|e| crate::i18n::Msg::new("tools.creaturepack.couldntSaveCreaturesIni", "Couldn't save creatures.ini ({{reason}}).").arg("reason", &e).en())
 }
 
 /// Whether a pack would go in (before anything else of the download is installed): it reads,

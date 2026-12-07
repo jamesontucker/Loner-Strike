@@ -848,7 +848,8 @@ fn what_agents_may_do_with_each_route() {
     assert_eq!(policy("POST", "/api/cmd", &json!({"cmd": "gm_bots", "args": ["count", "4"]})), Policy::Change);
     assert_eq!(policy("POST", "/api/servers/abc/start", &none), Policy::Change);
     assert_eq!(policy("POST", "/api/servers", &json!({"name": "x"})), Policy::Change);
-    assert_eq!(policy("POST", "/api/servers/import", &none), Policy::Change, "the literal route, not /api/servers/:id");
+    assert_eq!(routes::route_for("POST", "/api/servers/import"), Some("/api/servers/import"), "the literal route, not /api/servers/:id");
+    assert!(matches!(policy("POST", "/api/servers/import", &none), Policy::UserOnly(_)), "no folder named: nothing to ask about");
     assert_eq!(policy("POST", "/api/servers/abc/hltv", &none), Policy::Change);
     assert!(matches!(policy("POST", "/api/navs/learn", &none), Policy::Ask(_)), "a hidden server writes the nav into the game");
     assert_eq!(policy("GET", "/api/state", &none), Policy::Read);

@@ -1228,7 +1228,7 @@ fn carry_start_mode(entry: &Entry, game_dir: &Path) {
         return;
     }
     let playing = game_for(&template, || None).map(|g| crate::extras::current_mode(&g)).unwrap_or_default();
-    let modes = crate::extras::parse_modes(&sys::read_latin1(&game_dir.join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default());
+    let modes = crate::extras::parse_modes(&sys::read_game_text(&game_dir.join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default());
     let mode = start_mode_for(&playing, &modes);
     let _ = std::fs::write(game_dir.join("addons/amxmodx/data/gamemodes/current.txt"), format!("{mode}\n"));
     // and its plugin list, or the copy starts with the mode's settings but none of its plugins
@@ -4276,7 +4276,7 @@ async fn api_modes(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> (StatusC
     let r = tokio::task::spawn_blocking(move || -> Result<Value, String> {
         let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
         let am = e.dir.join(&e.game).join("addons/amxmodx");
-        let modes = crate::extras::parse_modes(&sys::read_latin1(&am.join("configs/gamemodes/modes.ini")).unwrap_or_default());
+        let modes = crate::extras::parse_modes(&sys::read_game_text(&am.join("configs/gamemodes/modes.ini")).unwrap_or_default());
         // the mode it was last in, as the server has it (a VPS server's copy here can be old)
         let saved = match game_for(&id, || None) {
             Some(g) if g.remote.is_some() => crate::remote::game_file(&g, "addons/amxmodx/data/gamemodes/current.txt").ok().flatten().map(|b| crate::rcon::latin1(&b)),

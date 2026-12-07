@@ -1,0 +1,623 @@
+//! What people make in the studios, in a backup (backup.rs, the part "creations"): custom weapons,
+//! player classes, creatures and waves (their files in configs/gamemodes, and each mode's lists),
+//! the models, sounds and sprites they use, and Game Mode Studio's graphs, snippets and library.
+//!
+//! A backup isn't trusted, so restoring checks each file the way its studio reads it, and no
+//! compiled code comes in this way: a weapon's logic is built again here from its graph, like a
+//! shared weapon's. The list of logic plugins (plugins-lsw-logic.ini, which AMX Mod X loads
+//! from) is never copied, only read to see which weapons had logic. A compiled logic plugin is
+//! only packed when its graph is gone, and then it's one of "your own plugins" (backup.rs), which
+//! come back only when the person says so.
+
+use crate::i18n::Msg;
+use crate::tools::creaturepack as cp;
+use crate::tools::studio::{self, graph};
+use crate::tools::{classes, classkind, communitylib, creatures, doctor, weaponkind, weapons, weaponsend};
+use serde_json::Value;
+use std::collections::{BTreeSet, HashSet};
+use std::path::{Path, PathBuf};
+
+/// The part of a backup they're in (backup::PARTS), and what kind of item (backup::Item).
+pub const PART: &str = "creations";
+pub const KIND: &str = "studio";
+/// The list of weapons' logic plugins, in the game folder.
+pub const LOGIC: &str = "addons/amxmodx/configs/plugins-lsw-logic.ini";
+/// Studio files bigger than these aren't (as the studios read them).
+const MAX_INI: usize = 1 << 20;
+pub const MAX_BYTES: u64 = 8 << 20;
+
+/// What a file of this part is, by its path in the backup.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub enum What {
+    /// a model, sound or sprite
+    Asset,
+    Weapons,
+    Classes,
+    Creatures,
+    Waves,
+    /// <mode>.weapons.ini, <mode>.classes.ini
+    ModeList,
+    /// Game Mode Studio's, in the app's folder (studio/... in the backup)
+    Graph,
+    /// the logic graph of a weapon from Community
+    Shared,
+    Snippet,
+    Library,
+    Logic,
+}
+
+pub fn what(path: &str) -> Option<What> {
+    let low = path.to_ascii_lowercase();
+    for (rel, w) in [(weapons::FILE_REL, What::Weapons), (classes::FILE_REL, What::Classes), (creatures::FILE_REL, What::Creatures), (creatures::WAVES_REL, What::Waves), (LOGIC, What::Logic)] {
+        if low == rel {
+            return Some(w);
+        }
+    }
+    if let Some(name) = low.strip_prefix(weapons::MODES_DIR).and_then(|r| r.strip_prefix('/')) {
+        let mode = name.strip_suffix(".weapons.ini").or_else(|| name.strip_suffix(".classes.ini"))?;
+        return weapons::mode_ok(mode).then_some(What::ModeList);
+    }
+    if let Some((dir, file)) = path.strip_prefix("studio/").and_then(|r| r.split_once('/')) {
+        let (w, ext) = match dir {
+            "graphs" => (What::Graph, ".graph.json"),
+            "shared" => (What::Shared, ".graph.json"),
+            "snippets" => (What::Snippet, ".snippet.json"),
+            "library" => (What::Library, ".lib.json"),
+            _ => return None,
+        };
+        return file.strip_suffix(ext).is_some_and(graph::valid_mode_id).then_some(w);
+    }
+    weapons::safe_rel(path).then_some(What::Asset)
+}
+
+/// The app's own folders these are kept in.
+pub struct Dirs {
+    pub graphs: PathBuf,
+    pub snippets: PathBuf,
+    pub library: PathBuf,
+    /// Community's library (<key>/<id>.graph.json)
+    pub community: PathBuf,
+}
+
+impl Dirs {
+    pub fn here() -> Dirs {
+        Dirs { graphs: studio::graphs_dir(), snippets: studio::snippets_dir(), library: studio::library_dir(), community: communitylib::lib_dir() }
+    }
+}
+
+// ---- backing up --------------------------------------------------------------------------
+
+/// The studios' settings files a game folder has.
+pub fn settings_files(gdir: &Path) -> Vec<String> {
+    let mut v: Vec<String> = std::fs::read_dir(gdir.join(weapons::MODES_DIR))
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter(|e| e.path().is_file())
+        .map(|e| format!("{}/{}", weapons::MODES_DIR, e.file_name().to_string_lossy()))
+        .filter(|r| matches!(what(r), Some(What::Weapons | What::Classes | What::Creatures | What::Waves | What::ModeList)))
+        .collect();
+    v.sort();
+    v
+}
+
+/// The weapons with logic in a list of logic plugins: (plugin, weapon, uid). Only lines as the
+/// app writes them, each plugin named for its weapon.
+pub fn logic_lines(text: &str) -> Vec<(String, String, String)> {
+    let mut v: Vec<(String, String, String)> = studio::parse_logic_lines(text).into_iter().filter(|(p, w, _)| weapons::valid_name(w) && *p == studio::gen::plugin_name(&weaponkind::logic_id(w))).collect();
+    v.dedup();
+    v
+}
+
+/// Game Mode Studio's files a backup of a game folder takes along.
+#[derive(Default)]
+pub struct Studio {
+    /// (path in the backup, the file)
+    pub files: Vec<(String, Vec<u8>)>,
+    /// logic plugins whose graph isn't here any more
+    pub compiled: Vec<String>,
+}
+
+fn read_small(p: &Path) -> Option<Vec<u8>> {
+    let m = std::fs::metadata(p).ok()?;
+    (m.is_file() && m.len() <= MAX_BYTES).then(|| std::fs::read(p).ok())?
+}
+
+/// `own_game`: this computer's own game takes everything in Game Mode Studio along; a server,
+/// the graphs of the modes and weapon logic it has.
+pub fn studio_files(gdir: &Path, own_game: bool, dirs: &Dirs) -> Studio {
+    let mut out = Studio::default();
+    let logic = logic_lines(&crate::sys::read_latin1(&gdir.join(LOGIC)).unwrap_or_default());
+    let list = |dir: &Path, ext: &str| -> Vec<(String, PathBuf)> {
+        let mut v: Vec<(String, PathBuf)> = std::fs::read_dir(dir)
+            .into_iter()
+            .flatten()
+            .flatten()
+            .filter_map(|e| Some((e.file_name().to_string_lossy().strip_suffix(ext).filter(|id| graph::valid_mode_id(id))?.to_string(), e.path())))
+            .collect();
+        v.sort();
+        v
+    };
+    for (id, p) in list(&dirs.graphs, ".graph.json") {
+        let used = || logic.iter().any(|(pl, _, _)| *pl == studio::gen::plugin_name(&id)) || studio::installed(gdir, &id);
+        if own_game || used() {
+            if let Some(b) = read_small(&p) {
+                out.files.push((format!("studio/graphs/{id}.graph.json"), b));
+            }
+        }
+    }
+    if own_game {
+        for (dir, name, ext) in [(&dirs.snippets, "snippets", ".snippet.json"), (&dirs.library, "library", ".lib.json")] {
+            for (id, p) in list(dir, ext) {
+                if let Some(b) = read_small(&p) {
+                    out.files.push((format!("studio/{name}/{id}{ext}"), b));
+                }
+            }
+        }
+    }
+    for (plugin, weapon, _) in &logic {
+        let is_its = |b: &[u8]| std::str::from_utf8(b).ok().and_then(|t| graph::parse(t).ok()).is_some_and(|g| g.mode.weapon == *weapon);
+        let file = format!("{}.graph.json", weaponkind::logic_id(weapon));
+        if out.files.iter().any(|(p, b)| *p == format!("studio/graphs/{file}") && is_its(b)) {
+            continue;
+        }
+        let shared = std::fs::read_dir(&dirs.community).into_iter().flatten().flatten().filter_map(|e| read_small(&e.path().join(&file))).find(|b| is_its(b));
+        match shared {
+            Some(b) => out.files.push((format!("studio/shared/{file}"), b)),
+            None => out.compiled.push(plugin.clone()),
+        }
+    }
+    out
+}
+
+/// The models, sounds and sprites of a game folder that its weapons, classes, creatures and
+/// graphs (`studio`) use and that aren't the game's own (paths in small letters).
+pub fn assets(gdir: &Path, studio: &Studio) -> HashSet<String> {
+    let game = gdir.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+    let mut v: Vec<String> = Vec::new();
+    for w in weapons::every(gdir) {
+        v.extend(weaponsend::files_of(&w));
+    }
+    for c in classes::every(gdir) {
+        v.extend(classkind::files_of(&c, gdir));
+    }
+    let text = crate::sys::read_game_text(&gdir.join(creatures::FILE_REL)).unwrap_or_default();
+    for r in creatures::resolve(&creatures::Doc::parse(&text)).into_iter().filter(|r| r.in_file) {
+        v.extend(r.t.model.split([' ', '|']).map(String::from));
+        v.extend(r.t.snd.iter().flat_map(|s| s.split([' ', '|'])).map(|s| format!("sound/{s}")));
+    }
+    for rel in [weapons::FILE_REL, classes::FILE_REL, creatures::FILE_REL] {
+        let text = crate::sys::read_game_text(&gdir.join(rel)).unwrap_or_default();
+        for b in cp::split_blocks(&text).1 {
+            v.extend(b.files.into_iter().chain(b.wrote).chain(b.npc));
+        }
+    }
+    for (_, b) in studio.files.iter().filter(|(p, _)| p.ends_with(".graph.json")) {
+        let Some(g) = std::str::from_utf8(b).ok().and_then(|t| graph::parse(t).ok()) else { continue };
+        for t in g.nodes.iter().flat_map(|n| n.params.values()).filter_map(Value::as_str) {
+            v.push(if t.to_ascii_lowercase().ends_with(".wav") && !t.starts_with("sound/") { format!("sound/{t}") } else { t.to_string() });
+        }
+    }
+    let mut out = HashSet::new();
+    for f in v.into_iter().map(|f| f.replace('\\', "/")) {
+        // a model's textures and extra animations are in files next to it
+        let beside: Vec<String> = match f.len().checked_sub(4).and_then(|at| f.is_char_boundary(at).then(|| f.split_at(at))) {
+            Some((stem, ext)) if ext.eq_ignore_ascii_case(".mdl") => ["t", "01", "02", "03"].iter().map(|x| format!("{stem}{x}.mdl")).collect(),
+            _ => vec![],
+        };
+        for f in std::iter::once(f).chain(beside) {
+            if own_file(&f, &game) {
+                out.insert(f.to_ascii_lowercase());
+            }
+        }
+    }
+    out
+}
+
+/// A model, sound or sprite that can be someone's own: a safe path, and not one of Valve's.
+pub fn own_file(rel: &str, game: &str) -> bool {
+    weapons::safe_rel(rel) && !doctor::is_stock(rel, game)
+}
+
+// ---- restoring ---------------------------------------------------------------------------
+
+/// What a restore did.
+#[derive(Default, Debug)]
+pub struct Done {
+    pub restored: usize,
+    /// "path (why)"
+    pub failed: Vec<String>,
+    /// not used: the game's own files, or setup's
+    pub refused: usize,
+    pub notes: Vec<String>,
+}
+
+/// Where a restore puts things, and what it may do.
+pub struct Place<'a> {
+    pub gdir: &'a Path,
+    pub dirs: &'a Dirs,
+    /// files setup installed in the game folder (small letters): never written over
+    pub setups: &'a HashSet<String>,
+    /// compiled logic plugins the person let in (small letters, without .amxx)
+    pub plugins: &'a HashSet<String>,
+    /// builds a weapon's logic from its graph, for this game folder
+    pub build: &'a dyn Fn(&graph::Graph) -> Result<(), String>,
+}
+
+/// Restores this part's files (paths already checked: backup::checked). `read` gives a file's
+/// bytes; with a place, it writes the file there instead.
+pub fn restore(to: &Place, paths: &[&str], read: &mut dyn FnMut(&str, Option<&Path>) -> Result<Vec<u8>, String>) -> Done {
+    let mut done = Done::default();
+    let game = to.gdir.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+    // the settings after the files they name, classes after the weapons they name, logic last
+    let mut list: Vec<(What, &str)> = paths.iter().filter_map(|p| Some((what(p)?, *p))).collect();
+    list.sort();
+    let mut logic: Vec<(String, String, String)> = Vec::new();
+    let mut graphs: Vec<(What, graph::Graph, Vec<u8>)> = Vec::new();
+    for (w, path) in list {
+        if w == What::Asset {
+            if to.setups.contains(&path.to_ascii_lowercase()) || !own_file(path, &game) {
+                done.refused += 1;
+                continue;
+            }
+            match read(path, Some(&to.gdir.join(path))) {
+                Ok(_) => done.restored += 1,
+                Err(why) => done.failed.push(format!("{path} ({why})")),
+            }
+            continue;
+        }
+        let r = read(path, None).and_then(|bytes| match w {
+            What::Logic => {
+                logic = logic_lines(&crate::rcon::latin1(&bytes));
+                Ok(())
+            }
+            What::Graph | What::Shared => {
+                let g = parse_graph(path, &bytes)?;
+                if w == What::Graph {
+                    match studio::restore_graph(&to.dirs.graphs, &g)? {
+                        studio::RestoredGraph::Kept => done.notes.push(Msg::new("backup.graphYoursKept", "{{name}} is different in Game Mode Studio here, so yours was kept.").arg("name", &g.mode.name).en()),
+                        studio::RestoredGraph::Beside(id) => done.notes.push(Msg::new("backup.graphBeside", "{{name}} is different in Game Mode Studio here. Yours was kept, and the backup's is next to it as {{id}}.").arg("name", &g.mode.name).arg("id", &id).en()),
+                        studio::RestoredGraph::Restored | studio::RestoredGraph::Same => {}
+                    }
+                }
+                graphs.push((w, g, bytes));
+                Ok(())
+            }
+            What::Snippet | What::Library => {
+                let check: fn(&Value) -> Result<(), String> = if w == What::Snippet { studio::check_snippet } else { studio::check_library_item };
+                let dir = if w == What::Snippet { &to.dirs.snippets } else { &to.dirs.library };
+                let v: Value = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
+                check(&v)?;
+                let name = path.rsplit('/').next().unwrap_or(path);
+                let dest = dir.join(name);
+                if dest.exists() {
+                    let mine = std::fs::read(&dest).ok().and_then(|b| serde_json::from_slice::<Value>(&b).ok());
+                    if mine.as_ref() != Some(&v) {
+                        done.notes.push(Msg::new("backup.graphYoursKept", "{{name}} is different in Game Mode Studio here, so yours was kept.").arg("name", v["name"].as_str().unwrap_or(name)).en());
+                    }
+                    return Ok(());
+                }
+                std::fs::create_dir_all(dir).and_then(|_| crate::sys::write_atomic(&dest, &bytes)).map_err(|e| e.to_string())
+            }
+            _ => {
+                let (bytes, off) = checked_settings(w, &bytes, to.gdir)?;
+                let dest = to.gdir.join(path.to_ascii_lowercase());
+                crate::safety::before("Backup", "restore a backup", &dest);
+                if let Some(d) = dest.parent() {
+                    std::fs::create_dir_all(d).map_err(|e| e.to_string())?;
+                }
+                crate::sys::make_writable(&dest);
+                crate::sys::write_atomic(&dest, &bytes).map_err(|e| e.to_string())?;
+                if off > 0 {
+                    done.notes.push(Msg::plural("backup.studioLinesOff", "{{count}} line in {{file}} named a file that can't be used, so it was turned off.", "{{count}} lines in {{file}} named files that can't be used, so they were turned off.").count(off).arg("file", path.rsplit('/').next().unwrap_or(path)).en());
+                }
+                Ok(())
+            }
+        });
+        match r {
+            Ok(()) => done.restored += usize::from(w != What::Logic),
+            Err(why) => done.failed.push(format!("{path} ({why})")),
+        }
+    }
+    for l in &logic {
+        if let Err(why) = restore_logic(to, l, &graphs) {
+            done.notes.push(Msg::new("backup.logicNotBack", "{{weapon}}'s own logic isn't back: {{reason}}").arg("weapon", &l.1).arg("reason", &why).en());
+        }
+    }
+    done
+}
+
+/// A graph from a backup: one the Studio reads, named as its file is.
+fn parse_graph(path: &str, bytes: &[u8]) -> Result<graph::Graph, String> {
+    let text = std::str::from_utf8(bytes).map_err(|e| e.to_string())?;
+    let g = graph::parse(text)?;
+    let id = path.rsplit('/').next().and_then(|n| n.strip_suffix(".graph.json")).unwrap_or("");
+    if g.mode.id != id || !graph::valid_mode_id(id) {
+        return Err(Msg::new("tools.studio.graph.isntGameModeStudio", "That isn't a Game Mode Studio graph.").en());
+    }
+    Ok(g)
+}
+
+/// A weapon's logic, built here from the backup's graph (never its compiled plugin, unless the
+/// person let that in and there's no graph).
+fn restore_logic(to: &Place, (plugin, weapon, uid): &(String, String, String), graphs: &[(What, graph::Graph, Vec<u8>)]) -> Result<(), String> {
+    let text = crate::sys::read_game_text(&to.gdir.join(weapons::FILE_REL)).unwrap_or_default();
+    let (own, shared) = weapons::split(&text);
+    if !own.iter().chain(shared.iter().map(|(w, _)| w)).any(|w| w.name == *weapon) {
+        return Err(Msg::new("backup.logicNoWeapon", "that weapon isn't here.").en());
+    }
+    let id = weaponkind::logic_id(weapon);
+    let Some((from, g, bytes)) = graphs.iter().find(|(_, g, _)| g.mode.weapon == *weapon && g.mode.id == id) else {
+        if to.plugins.contains(plugin) && to.gdir.join("addons/amxmodx/plugins").join(format!("{plugin}.amxx")).is_file() {
+            return studio::register_weapon_logic(&to.gdir.join("addons/amxmodx/configs"), weapon, if uid == "-" { "" } else { uid.as_str() }, &id, plugin);
+        }
+        return Err(Msg::new("backup.logicNoGraph", "its graph isn't in the backup, and its compiled plugin was left out.").en());
+    };
+    // what a shared weapon's logic needs the person's yes for isn't built by a restore either
+    if !graph::capabilities(g).is_empty() {
+        return Err(Msg::new("backup.logicAsks", "it runs commands or other plugins, which a backup can't bring by itself. Open it in Game Mode Studio and build it there, or get the weapon again in Community.").en());
+    }
+    if graph::has_errors(&graph::validate(g)) {
+        return Err(Msg::new("backup.logicProblems", "its graph has problems. Fix them in Game Mode Studio and build it there.").en());
+    }
+    (to.build)(g)?;
+    // (a Community weapon's: kept where Remix and the next backup look for it)
+    if let Some((_, block)) = shared.iter().find(|(w, b)| *from == What::Shared && w.name == *weapon && communitylib::parse_key(b).is_some()) {
+        let dest = to.dirs.community.join(block).join(format!("{id}.graph.json"));
+        if !dest.exists() {
+            let _ = dest.parent().map(std::fs::create_dir_all);
+            let _ = crate::sys::write_atomic(&dest, bytes);
+        }
+    }
+    Ok(())
+}
+
+/// A studio's settings file from a backup, checked the way the studio checks it: its own text as
+/// it was, except that lines naming files it couldn't save are turned into comments (the rest of
+/// that weapon, class or creature stays), and that a Community block can't claim files that
+/// aren't a creation's own (removing the block would take those away). Returns the file and how
+/// many lines and claims went.
+fn checked_settings(w: What, bytes: &[u8], gdir: &Path) -> Result<(Vec<u8>, usize), String> {
+    if bytes.len() > MAX_INI || bytes.contains(&0) {
+        return Err(Msg::new("backup.notStudioFile", "it isn't a settings file").en());
+    }
+    if !matches!(w, What::Weapons | What::Classes | What::Creatures) {
+        return Ok((bytes.to_vec(), 0));
+    }
+    let game = gdir.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+    let known = if w == What::Classes { classes::weapon_names(gdir) } else { vec![] };
+    let (user, mut blocks) = cp::split_blocks(&crate::sys::game_text(bytes));
+    let (user, mut off) = turn_off(&user, &bad_keys(w, &user, &known));
+    for b in &mut blocks {
+        let (body, n) = turn_off(&b.body, &bad_keys(w, &b.body, &known));
+        b.body = body;
+        off += n;
+        for files in [&mut b.files, &mut b.wrote, &mut b.npc] {
+            let had = files.len();
+            files.retain(|f| own_file(f, &game));
+            off += had - files.len();
+        }
+    }
+    if off == 0 {
+        return Ok((bytes.to_vec(), 0));
+    }
+    let note = match w {
+        What::Weapons => "(shared weapons: Loner-Strike",
+        What::Classes => "(shared classes: Loner-Strike",
+        _ => "(shared creatures: Loner-Strike",
+    };
+    let text = cp::join_blocks(&user, &blocks).replace("(shared creatures: Loner-Strike", note);
+    Ok((crate::sys::game_bytes(&text), off))
+}
+
+/// The (section, key) of each value the studio's own check refuses for the file it names.
+fn bad_keys(w: What, text: &str, known: &[String]) -> BTreeSet<(String, String)> {
+    let names_file = |f: &str| ["model", "snd_", "proj_model", "hud", "fx_"].iter().any(|p| f.starts_with(p)) || f.ends_with("_snd") || f.ends_with("_fx");
+    let problems: Vec<(String, String)> = match w {
+        What::Weapons => weapons::check(&weapons::parse(text)).into_iter().filter(|p| p.error).map(|p| (p.at, p.field)).collect(),
+        What::Classes => classes::check(&classes::parse(text), known).into_iter().filter(|p| p.error).map(|p| (p.at, p.field)).collect(),
+        _ => {
+            let types: Vec<creatures::Creature> = creatures::resolve(&creatures::Doc::parse(text)).into_iter().filter(|r| r.in_file).map(|r| r.t).collect();
+            creatures::check(&types).into_iter().filter(|p| p.error).map(|p| (p.at, p.field)).collect()
+        }
+    };
+    problems.into_iter().map(|(at, f)| (at.to_ascii_lowercase(), f.to_ascii_lowercase())).filter(|(_, f)| names_file(f)).collect()
+}
+
+fn turn_off(text: &str, bad: &BTreeSet<(String, String)>) -> (String, usize) {
+    if bad.is_empty() {
+        return (text.to_string(), 0);
+    }
+    let (mut out, mut n, mut section) = (String::with_capacity(text.len()), 0, String::new());
+    for line in text.split_inclusive('\n') {
+        let t = line.trim();
+        if let Some(r) = t.strip_prefix('[') {
+            section = r.split(']').next().unwrap_or("").trim().to_ascii_lowercase();
+        } else if let Some((k, _)) = t.split_once('=') {
+            if bad.contains(&(section.clone(), k.trim().to_ascii_lowercase())) {
+                out.push_str("; ");
+                n += 1;
+            }
+        }
+        out.push_str(line);
+    }
+    (out, n)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn put(root: &Path, rel: &str, body: &str) {
+        let p = root.join(rel);
+        std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+        std::fs::write(p, body).unwrap();
+    }
+
+    fn temp(name: &str) -> PathBuf {
+        crate::sys::make_temp_dir(&std::env::temp_dir(), &format!("ls-creations-{name}-")).unwrap()
+    }
+
+    fn dirs(root: &Path) -> Dirs {
+        Dirs { graphs: root.join("graphs"), snippets: root.join("snippets"), library: root.join("library"), community: root.join("community") }
+    }
+
+    /// Restores files given as text.
+    fn run(gdir: &Path, d: &Dirs, plugins: &[&str], files: &[(&str, &str)], build: &dyn Fn(&graph::Graph) -> Result<(), String>) -> Done {
+        let setups: HashSet<String> = ["models/mode/zombie.mdl".to_string()].into();
+        let plugins: HashSet<String> = plugins.iter().map(|p| p.to_string()).collect();
+        let paths: Vec<&str> = files.iter().map(|(p, _)| *p).collect();
+        restore(&Place { gdir, dirs: d, setups: &setups, plugins: &plugins, build }, &paths, &mut |path, dest| {
+            let body = files.iter().find(|(p, _)| *p == path).unwrap().1.as_bytes().to_vec();
+            if let Some(dest) = dest {
+                std::fs::create_dir_all(dest.parent().unwrap()).unwrap();
+                std::fs::write(dest, &body).unwrap();
+            }
+            Ok(body)
+        })
+    }
+
+    #[test]
+    fn only_the_studios_own_files() {
+        for (p, w) in [
+            (weapons::FILE_REL, What::Weapons),
+            ("addons/amxmodx/configs/gamemodes/mymode.weapons.ini", What::ModeList),
+            ("addons/amxmodx/configs/gamemodes/waves.ini", What::Waves),
+            (LOGIC, What::Logic),
+            ("studio/graphs/my_mode.graph.json", What::Graph),
+            ("models/mine/x.mdl", What::Asset),
+            ("sprites/weapon_lsw_plasma.txt", What::Asset),
+        ] {
+            assert_eq!(what(p), Some(w), "{p}");
+        }
+        for p in [
+            "addons/amxmodx/configs/plugins.ini",
+            "addons/amxmodx/configs/plugins-x.ini",
+            "addons/amxmodx/configs/gamemodes/modes.ini",
+            "addons/amxmodx/configs/gamemodes/classic.plugins.ini",
+            "addons/amxmodx/configs/gamemodes/../users.weapons.ini",
+            "addons/amxmodx/configs/gamemodes/a/b.weapons.ini",
+            "addons/amxmodx/plugins/studio_lsw_x.amxx",
+            "studio/graphs/../x.graph.json",
+            "studio/graphs/x.amxx",
+            "studio/other/my_mode.graph.json",
+            "models/../server.cfg",
+            "models/x.dll",
+            "server.cfg",
+        ] {
+            assert_eq!(what(p), None, "{p}");
+        }
+    }
+
+    /// A list of logic plugins can't name any other plugin.
+    #[test]
+    fn a_logic_list_only_names_its_weapons_plugins() {
+        let l = logic_lines("; x\nadmin.amxx\nevil.amxx ; weapon plasma uid -\nstudio_lsw_plasma.amxx ; weapon plasma uid u-1\nstudio_lsw_disc.amxx ; weapon plasma uid -\n../x.amxx ; weapon x uid -\n");
+        assert_eq!(l, vec![("studio_lsw_plasma".to_string(), "plasma".to_string(), "u-1".to_string())]);
+    }
+
+    /// A hostile backup: files it can't use are turned off, the rest of the work stays, and nothing
+    /// of the game's or setup's is written over or claimed.
+    #[test]
+    fn a_backups_files_are_checked() {
+        let root = temp("hostile");
+        let g = root.join("cstrike");
+        let ini = "; mine\n[plasma]\nname = Плазма\ndamage = 44\nmodel_v = models/../../../x.mdl\nsnd_fire = mine/ok.wav\n; >>> from mod-7 (shared weapons: Loner-Strike adds and removes this block)\n; types: gb7_laser\n; files: models/lsw/gb7/v.mdl\n; wrote: models/lsw/gb7/v.mdl models/v_ak47.mdl ../server.cfg\n[gb7_laser]\nname = Laser\nmodel_v = models/lsw/gb7/v.mdl\n; <<< end mod-7\n";
+        let files = [
+            (weapons::FILE_REL, ini),
+            (classes::FILE_REL, "[scout]\nname = Scout\0"),
+            ("models/v_ak47.mdl", "not valve's"),
+            ("models/mode/zombie.mdl", "not setup's"),
+            ("models/mine/ok.mdl", "mine"),
+            ("studio/graphs/my_mode.graph.json", "{\"schema\": \"else\"}"),
+            (LOGIC, "evil.amxx\nstudio_lsw_plasma.amxx ; weapon plasma uid -\n"),
+        ];
+        let d = run(&g, &dirs(&root), &[], &files, &|_| panic!("nothing to build"));
+        let text = std::fs::read_to_string(g.join(weapons::FILE_REL)).unwrap();
+        assert!(text.contains("name = Плазма\ndamage = 44\n; model_v = models/../../../x.mdl\nsnd_fire = mine/ok.wav\n"), "{text}");
+        assert!(text.contains("; wrote: models/lsw/gb7/v.mdl\n") && text.contains("(shared weapons:"), "{text}");
+        assert_eq!(weapons::every(&g).len(), 2);
+        assert!(!g.join("models/v_ak47.mdl").exists() && !g.join("models/mode/zombie.mdl").exists() && g.join("models/mine/ok.mdl").exists());
+        assert_eq!(d.refused, 2);
+        assert_eq!(d.failed.len(), 2, "{:?}", d.failed);
+        assert!(!g.join(classes::FILE_REL).exists() && !g.join(LOGIC).exists());
+        assert!(d.notes.iter().any(|n| n.contains("plasma's own logic")), "{:?}", d.notes);
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_good_file_is_restored_byte_for_byte() {
+        let root = temp("same");
+        let g = root.join("cstrike");
+        // (a block in the middle, Windows line ends, a key the app doesn't know)
+        let ini = "; >>> from mod-7 (shared weapons: Loner-Strike adds and removes this block)\r\n; types: gb7_laser\r\n[gb7_laser]\r\nname = Laser\r\n; <<< end mod-7\r\n[plasma]\r\nname = Café\r\nmystery = 1\r\n";
+        run(&g, &dirs(&root), &[], &[(weapons::FILE_REL, ini)], &|_| Ok(()));
+        assert_eq!(std::fs::read_to_string(g.join(weapons::FILE_REL)).unwrap(), ini);
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// A weapon's logic goes along as its graph, and is built again where it's restored.
+    #[test]
+    fn logic_is_built_from_its_graph() {
+        let root = temp("logic");
+        let (a, b) = (root.join("a/cstrike"), root.join("b/cstrike"));
+        let (da, db) = (dirs(&root.join("app-a")), dirs(&root.join("app-b")));
+        let list = "studio_lsw_plasma.amxx ; weapon plasma uid -\n";
+        let ini = "[plasma]\nname = Plasma\n";
+        put(&a, weapons::FILE_REL, ini);
+        put(&a, LOGIC, list);
+        // its graph is gone: the plugin is all there is
+        assert_eq!(studio_files(&a, false, &da).compiled, vec!["studio_lsw_plasma".to_string()]);
+        let g = graph::from_value(weapons::template_logic("shock_rifle", "plasma").unwrap()).unwrap();
+        assert_eq!(studio::restore_graph(&da.graphs, &g).unwrap(), studio::RestoredGraph::Restored);
+        let s = studio_files(&a, false, &da);
+        assert!(s.compiled.is_empty());
+        let (path, bytes) = &s.files[0];
+        assert_eq!((path.as_str(), s.files.len()), ("studio/graphs/lsw_plasma.graph.json", 1));
+        let text = String::from_utf8(bytes.clone()).unwrap();
+
+        let built = std::cell::RefCell::new(Vec::new());
+        let build = |g: &graph::Graph| {
+            built.borrow_mut().push(g.mode.weapon.clone());
+            Ok(())
+        };
+        let files = [(weapons::FILE_REL, ini), (LOGIC, list), (path.as_str(), text.as_str())];
+        let d = run(&b, &db, &[], &files, &build);
+        assert!(d.failed.is_empty() && d.notes.is_empty(), "{d:?}");
+        assert_eq!(*built.borrow(), vec!["plasma".to_string()]);
+        assert!(db.graphs.join("lsw_plasma.graph.json").is_file());
+        assert!(!b.join(LOGIC).exists(), "the list is only ever written by a build");
+        // one that runs commands waits for the person, in the Studio
+        let mut v: Value = serde_json::from_str(&text).unwrap();
+        v["nodes"].as_array_mut().unwrap().push(json!({"id": "x", "type": "game.run_command", "pos": {"x": 0, "y": 0}, "params": {}}));
+        let risky = v.to_string();
+        let d = run(&b, &dirs(&root.join("app-c")), &[], &[(weapons::FILE_REL, ini), (LOGIC, list), (path.as_str(), risky.as_str())], &|_| panic!("built"));
+        assert_eq!(d.notes.len(), 1, "{d:?}");
+        // without its graph: only a plugin the person let in is listed
+        std::fs::create_dir_all(b.join("addons/amxmodx/configs")).unwrap();
+        put(&b, "addons/amxmodx/plugins/studio_lsw_plasma.amxx", "x");
+        run(&b, &db, &[], &files[..2], &build);
+        assert!(!b.join(LOGIC).exists());
+        run(&b, &db, &["studio_lsw_plasma"], &files[..2], &build);
+        assert!(std::fs::read_to_string(b.join(LOGIC)).unwrap().contains("studio_lsw_plasma.amxx ; weapon plasma uid -"));
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// A graph that's here is never written over by a backup's.
+    #[test]
+    fn graphs_here_are_kept() {
+        let root = temp("graphs");
+        let mut g = graph::from_value(weapons::template_logic("shock_rifle", "plasma").unwrap()).unwrap();
+        g.mode.id = "my_mode".into();
+        g.mode.weapon.clear();
+        assert_eq!(studio::restore_graph(&root, &g).unwrap(), studio::RestoredGraph::Restored);
+        assert_eq!(studio::restore_graph(&root, &g).unwrap(), studio::RestoredGraph::Same);
+        let mine = std::fs::read(root.join("my_mode.graph.json")).unwrap();
+        g.mode.name = "Older".into();
+        assert_eq!(studio::restore_graph(&root, &g).unwrap(), studio::RestoredGraph::Beside("my_mode_2".into()));
+        assert_eq!(studio::restore_graph(&root, &g).unwrap(), studio::RestoredGraph::Same, "restored twice: once");
+        assert_eq!(std::fs::read(root.join("my_mode.graph.json")).unwrap(), mine);
+        let _ = std::fs::remove_dir_all(&root);
+    }
+}

@@ -93,7 +93,7 @@ pub fn check(ids: &[String], installed: &[(String, String)]) -> Result<Vec<Strin
 }
 
 fn installed(game_dir: &Path) -> Vec<(String, String)> {
-    crate::extras::parse_modes(&crate::sys::read_latin1(&game_dir.join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default())
+    crate::extras::parse_modes(&crate::sys::read_game_text(&game_dir.join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default())
 }
 
 fn listing(data: &Path, game_dir: &Path) -> Value {

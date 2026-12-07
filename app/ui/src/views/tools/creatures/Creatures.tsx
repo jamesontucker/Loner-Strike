@@ -5,7 +5,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useDirty, useNav, useSaveOnQuit } from "../../../store";
-import { DraftBanner, discardDraft, useDraft } from "../common/drafts"; // 1.2
+import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts"; // 1.2
 import { remixCreature } from "../community/communityApi"; // CP-kind
 import { DOCS_URL } from "../../DocsLink";
 import { BusyButton, Info, LoadError, Segmented, useAskText, useConfirm, useToast } from "../../../ui";
@@ -64,10 +64,13 @@ export default function Creatures() {
   /** the preview as tier 1, 2, 3 or enraged */
   const [as, setAs] = useState<"1" | "2" | "3" | "rage">("1");
 
+  /** the game or server the types on show were read from (its recovery copy is for that one) */
+  const typesGame = useRef("");
   const reset = (st: Status) => {
     const list = st.types.filter((t) => !t.skipped).map(plain);
     setTypes(clone(list));
     setSaved(clone(list));
+    typesGame.current = st.game;
   };
   useEffect(() => {
     if (status.data && !types) reset(status.data);
@@ -124,7 +127,7 @@ export default function Creatures() {
     },
     () => void discardDraft("creatures"),
   );
-  useDraft("creatures", dirty, () => (types ? { name: tx("draftName"), data: { types } } : null));
+  useDraft("creatures", dirty, () => (types ? { name: tx("draftName"), data: { game: typesGame.current, types } } : null));
   useToolCrumbs("creatures", tab === "waves" ? [{ label: tx("waves") }] : inst ? [{ label: inst.label ?? inst.name }] : placed ? [{ label: placed.title }] : t ? [{ label: t.display || t.name }] : null);
 
   const filtered = useMemo(() => {
@@ -276,10 +279,12 @@ export default function Creatures() {
 
   return (
     <div className="cs tl-page">
-      <DraftBanner<{ types?: Creature[] }>
+      <DraftBanner<{ game?: string; types?: Creature[] }>
         tool="creatures"
         hidden={dirty}
         onRecover={(d) => {
+          // (another game's list saved here would take this one's place)
+          if (d.game !== st.game) return toast(draftText("otherGame", { game: d.game ?? "" }), true);
           // (back with its changes unsaved: Save keeps them)
           if (Array.isArray(d.types) && d.types.length) setTypes(clone(d.types));
         }}
@@ -310,7 +315,7 @@ export default function Creatures() {
         />
       </p>
 
-      {tab === "waves" && <WavesTab />}
+      {tab === "waves" && <WavesTab game={st.game} />}
 
       {tab === "types" && (
         <div className="cs-grid">
