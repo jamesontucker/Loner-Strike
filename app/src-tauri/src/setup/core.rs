@@ -490,8 +490,10 @@ pub fn configs(rec: &mut Record, ctx: &Ctx, modes: &BTreeSet<String>, addons: &B
         if (base.ends_with(".plugins.ini") || (base.ends_with(".cfg") && !rel.contains('/') && base != "base.cfg")) && !mode_ok(&mode_id) {
             continue;
         }
-        let text = crate::sys::read_latin1(&full).map_err(|e| crate::i18n::Msg::new("setup.core.couldntReadFromLonerStrikes", "Couldn't read {{path}} from Loner-Strike's files ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
-        let current = if base == "modes.ini" { rec.read(&dest).unwrap_or_default() } else { String::new() };
+        // (modes.ini has the names of people's own modes, in any alphabet)
+        let modes_ini = base == "modes.ini";
+        let text = if modes_ini { crate::sys::read_game_text(&full) } else { crate::sys::read_latin1(&full) }.map_err(|e| crate::i18n::Msg::new("setup.core.couldntReadFromLonerStrikes", "Couldn't read {{path}} from Loner-Strike's files ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
+        let current = if modes_ini { crate::sys::read_game_text(&rec.full(&dest)?).unwrap_or_default() } else { String::new() };
         let text = shape_config(&base, text, &mode_ok, &|a| addons.contains(a), &current, &rec.full("addons/amxmodx/configs/gamemodes")?);
         if EDITABLE.contains(&rel.as_str()) {
             // as it'll be on disk (written as Latin-1)
@@ -516,7 +518,7 @@ pub fn configs(rec: &mut Record, ctx: &Ctx, modes: &BTreeSet<String>, addons: &B
         } else {
             // a shipped file the player edited by hand (laststand.cfg, mappresets.ini, ...) is
             // replaced: their version is kept first (Settings, Backups & defaults) and they're told
-            let bytes: Vec<u8> = text.chars().map(|c| if (c as u32) < 256 { c as u8 } else { b'?' }).collect();
+            let bytes: Vec<u8> = if modes_ini { crate::sys::game_bytes(&text) } else { text.chars().map(|c| if (c as u32) < 256 { c as u8 } else { b'?' }).collect() };
             let full = rec.full(&dest)?;
             if let Some(current) = std::fs::read(&full).ok().filter(|c| content_hash(c) != content_hash(&bytes)) {
                 let written = rec.data.extra.get(WRITTEN).and_then(|w| w.get(&dest)).and_then(|h| h.as_str()).map(String::from);
@@ -532,7 +534,11 @@ pub fn configs(rec: &mut Record, ctx: &Ctx, modes: &BTreeSet<String>, addons: &B
             }
             notes[dest.as_str()] = serde_json::json!(content_hash(&bytes));
         }
-        rec.write(&dest, &text)?;
+        if modes_ini {
+            rec.write_game_text(&dest, &text)?;
+        } else {
+            rec.write(&dest, &text)?;
+        }
         wanted.insert(dest);
     }
     // a mode or add-on that was removed: its settings go too

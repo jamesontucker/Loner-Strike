@@ -219,6 +219,12 @@ impl Record {
         crate::sys::write_latin1(&full, text).map_err(|e| couldnt("write", rel, e))
     }
 
+    /// `write`, for a file with names in any alphabet (sys::read_game_text).
+    pub fn write_game_text(&mut self, rel: &str, text: &str) -> Result<(), String> {
+        let full = self.prepare(rel)?;
+        std::fs::write(&full, crate::sys::game_bytes(text)).map_err(|e| couldnt("write", rel, e))
+    }
+
     pub fn read(&self, rel: &str) -> Option<String> {
         crate::sys::read_latin1(&inside(&self.game, rel)?).ok()
     }
