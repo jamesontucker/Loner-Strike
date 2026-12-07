@@ -92,7 +92,7 @@ test("Send to servers: modes that list their creature types say so, one click pe
   await page.getByRole("listbox", { name: "Creature types" }).getByRole("option", { name: /qa_crawler/ }).click();
   await page.getByRole("button", { name: "Send to servers…" }).click();
   const srv = page.getByRole("dialog", { name: "Send my creatures to…" }).getByRole("region", { name: "On Stand server" });
-  await expect(srv.getByRole("note")).toContainText("These modes on Stand server only load the creature types they list: Last Stand, Zombie Day. Add qa_crawler to their lists to use it there.");
+  await expect(srv.getByRole("note")).toContainText("These modes on Stand server only load the creature types they list: Last Stand and Zombie Day. Add qa_crawler to their lists to use it there.");
   await srv.getByRole("button", { name: "Add to Last Stand's creatures" }).click();
   await expect(page.locator(".toast", { hasText: "Added. The modes load them" })).toBeVisible();
   expect(calls[0]).toEqual({ servers: ["s1"], modes: ["laststand"], types: ["qa_crawler"] });
