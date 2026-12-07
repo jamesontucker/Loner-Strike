@@ -50,18 +50,21 @@ for (const s of [{ studio: "weapons", starter: "rocket_launcher", modes: "weapon
     const { sent, kept } = await open(page, s.studio);
     const tab = (name: string) => page.locator(".tl-head").getByRole("button", { name, exact: true }).click();
     const mode = (name: string) => page.getByRole("option", { name: new RegExp(`^${name}`) });
-    const box = page.locator(".ws-offers input[type=checkbox]").first();
+    // (the first one offered or not: a weapon's "how", a class's box)
+    const how = page.locator(".ws-offers tbody tr").first().locator("select, input").first();
+    const set = (on: boolean) => (s.studio === "weapons" ? how.selectOption(on ? "buy" : "off") : how.setChecked(on));
+    const offered = (on: boolean) => (s.studio === "weapons" ? expect(how).toHaveValue(on ? "buy" : "off") : expect(how).toBeChecked({ checked: on }));
     const ask = page.getByRole("alertdialog");
     await tab("Modes");
-    await expect(box).not.toBeChecked();
-    await box.check();
+    await offered(false);
+    await set(true);
     await expect.poll(() => kept[s.modes]?.data, { timeout: 25_000 }).toMatchObject({ mode: "classic", game: "Counter-Strike 1.6" });
     // another mode, the other tab: asked first; Cancel keeps the edit and its copy
     await mode("Deathmatch").click();
     await ask.getByRole("button", { name: "Cancel" }).click();
     await tab(s.studio === "weapons" ? "Weapons & items" : "Classes");
     await ask.getByRole("button", { name: "Cancel" }).click();
-    await expect(box).toBeChecked();
+    await offered(true);
     expect(kept[s.modes]).toBeTruthy();
     // closed without saving: back from another mode's list too
     await start(page, s.studio);
@@ -70,12 +73,12 @@ for (const s of [{ studio: "weapons", starter: "rocket_launcher", modes: "weapon
     await expect(page.getByRole("heading", { name: "Deathmatch" })).toBeVisible();
     await recover(page).click();
     await expect(page.getByRole("heading", { name: "Classic" })).toBeVisible();
-    await expect(box).toBeChecked();
+    await offered(true);
     await page.getByRole("button", { name: "Save", exact: true }).click();
     await expect.poll(() => sent[s.studio === "weapons" ? "weaponModes" : "classModes"][0]).toMatchObject({ mode: "classic" });
     await expect.poll(() => kept[s.modes]).toBeUndefined();
     // Leave: the edit and its copy go, the list in the other tab stays as it is
-    await box.uncheck();
+    await set(false);
     await mode("Deathmatch").click();
     await ask.getByRole("button", { name: "Leave" }).click();
     await expect(page.getByRole("heading", { name: "Deathmatch" })).toBeVisible();
