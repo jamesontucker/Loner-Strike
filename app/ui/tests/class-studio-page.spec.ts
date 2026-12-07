@@ -26,7 +26,7 @@ async function open(page: Page, classes: unknown[] = [START], more: Record<strin
   const sent = await fakeStudios(page, { classes: classStatus({ classes, installed: [], ...more }) });
   await fakeModels(page);
   await page.route("**/api/tools/creatures/models", (r) => r.fulfill({ json: { models: PLAYERS.map((m) => ({ path: `models/player/${m}/${m}.mdl`, folder: "cstrike", kind: m === "vader" ? "custom" : "game", note: "", group: "player", size: 1 })) } }));
-  await page.route("**/api/tools/creatures/sounds", (r) => r.fulfill({ json: { sounds: ["player/pl_jump2.wav", "items/medshot4.wav", "radio/go.wav"].map((file) => ({ file, folder: "cstrike" })) } }));
+  await page.route("**/list?kind=sound*", (r) => r.fulfill({ json: { items: ["player/pl_jump2.wav", "items/medshot4.wav", "radio/go.wav"].map((f) => ({ kind: "sound", folder: "cstrike", path: `sound/${f}` })), downloads: [], game: true } }));
   await page.route("**/api/tools/weapons/names", (r) => r.fulfill({ json: { weapons: [{ name: "plasma", display: "Plasma rifle" }] } }));
   await page.route("**/api/tools/classes/modes", (r) => r.fulfill({ json: { modes: [["classic", "Classic"], ["cow", "Capture the Cow"]].map(([id, name]) => ({ id, name, own: false, pick: "menu", when: "spawn", change: "next", classes: [] })), classes: [], picks: ["menu", "team", "random", "forced"], whens: ["spawn", "round"], changes: ["next", "now"] } }));
   await page.goto("/tools-dev.html?open=classes");
@@ -46,8 +46,8 @@ test("every field is still there, and saved as before", async ({ page }) => {
     await page.locator(".cs-pop-list .cs-pick", { hasText: `player/${m}/${m}.mdl` }).click();
   };
   const sound = async (label: string, q: string) => {
-    await page.getByRole("searchbox", { name: label }).fill(q);
-    await page.getByRole("option", { name: new RegExp(q) }).first().click();
+    await page.getByRole("button", { name: label, exact: true }).click();
+    await page.locator(".cs-pop .cs-pick", { hasText: q }).click();
   };
   const seg = (g: string, o: string) => page.getByRole("group", { name: g, exact: true }).getByRole("button", { name: o, exact: true }).click();
 

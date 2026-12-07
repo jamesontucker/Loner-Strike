@@ -1,13 +1,17 @@
 /* Weapon Studio: Creature Studio's look (creatures.css), with the weapon on show to the left of
    its traits: list | preview | traits. */
-.ws-grid { display: grid; gap: 14px; grid-template-columns: minmax(180px, 210px) minmax(280px, 1.2fr) minmax(0, 1fr); align-items: start; }
-/* (minmax 0: a wide chart or table must not push the column past the panel. The panel ends above
-   the save bar, with room under the last line) */
-.ws-show { position: sticky; top: 8px; max-height: calc(100vh - 96px); overflow: auto; scrollbar-gutter: stable; padding-bottom: 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; min-width: 0; }
+.ws-grid { display: grid; gap: 14px; grid-template-columns: 200px minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
+/* (the preview stays put beside a long form, as tall as the window; its own scrollbar is slim and only
+   there when a chart is taller than that) */
+.ws-show { position: sticky; top: 8px; max-height: calc(100vh - 96px); overflow: hidden auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; min-width: 0; scrollbar-width: thin; }
+.ws-show::-webkit-scrollbar { width: 8px; }
+.ws-show::-webkit-scrollbar-track { background: transparent; box-shadow: none; }
+.ws-show::-webkit-scrollbar-thumb { background: var(--panel-2); box-shadow: var(--raised); min-height: 28px; }
+.ws-show::-webkit-scrollbar-button { display: none; }
 .ws-traits { min-width: 0; }
 .ws-empty { grid-column: 2 / -1; }
 @media (max-width: 1180px) {
-  .ws-grid { grid-template-columns: minmax(180px, 220px) minmax(0, 1fr); }
+  .ws-grid { grid-template-columns: 200px minmax(0, 1fr); }
   .ws-traits { grid-column: 2; }
   .ws-show { position: static; max-height: none; }
 }
@@ -21,7 +25,7 @@
 .ws-preview-view { width: 100%; }
 .ws-form { border: 0; padding: 0; margin: 0; min-width: 0; }
 .ws-form:disabled .cs-ctl { opacity: 1; }
-.ws-range { border-top: 1px solid var(--line); padding-top: 10px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.ws-range { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .ws-range-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .ws-range-head h4 { margin: 0; }
 .ws-target { width: 100%; max-height: 260px; background: var(--bg); box-shadow: var(--sunken); border-radius: 4px; }
@@ -37,8 +41,8 @@
 .ws-stats dd { margin: 0; font-variant-numeric: tabular-nums; }
 .ws-sounds { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .ws-chip { display: inline-flex; gap: 6px; align-items: center; padding: 2px 8px; border-radius: 999px; background: var(--panel-2); }
-.ws-sound-add { position: relative; display: inline-flex; gap: 6px; align-items: center; }
-.ws-sound-list { position: absolute; top: 100%; left: 0; z-index: 5; list-style: none; margin: 2px 0 0; padding: 4px; min-width: 260px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; max-height: 220px; overflow: auto; }
+.ws-sound-add { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; flex: 1 1 100%; min-width: 0; }
+.ws-sound-list { flex-basis: 100%; list-style: none; margin: 0; padding: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; max-height: 220px; overflow: auto; }
 .ws-sound-list .link { display: block; width: 100%; text-align: left; padding: 3px 4px; }
 .ws-hud-make { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
 .ws-modes { display: grid; gap: 14px; grid-template-columns: minmax(160px, 220px) minmax(0, 1fr); align-items: start; }
@@ -65,7 +69,8 @@
 .ws-range { --ws-c1: #5ba8f5; --ws-c2: #f0803f; --ws-c3: #1fbf9e; --ws-c4: #e0a020; }
 .ws-chart { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .ws-chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; }
-.ws-chart-head h5 { margin: 0; font-size: 0.95em; }
+.ws-chart-head h5 { margin: 0; font-size: 14px; font-weight: 600; }
+.ws-chart-head .link { font-size: 13px; }
 .ws-svg { width: 100%; height: auto; background: var(--bg); box-shadow: var(--sunken); border-radius: 4px; display: block; }
 /* (a class of its own: .ws-grid is the page's layout, and its stroke outlined every chart label inside in black) */
 .ws-gridline { stroke: var(--line); stroke-width: 1; }
@@ -171,3 +176,65 @@
 .ws-more { padding: 8px 2px; border-top: 1px solid color-mix(in srgb, var(--bevel-lo) 50%, transparent); }
 .ws .cs-section-hint { color: var(--bone-faint); margin-inline-start: auto; }
 .ws .cs-new { width: 100%; }
+
+/* ---- the form: a label and its control on one line, the hint under both ------------------------- */
+.ws .cs-head-row { margin-bottom: 2px; }
+.ws .cs-section:first-child { border-top: 0; }
+.ws .cs-section:first-child > summary { padding-top: 0; }
+.ws-form + .ws-form > .cs-section:first-child, .ws-form + .cs-section { border-top: 1px solid var(--bevel-lo); }
+.ws-form + .ws-form > .cs-section:first-child > summary { padding-top: 10px; }
+.ws .cs-section > summary { padding: 10px 0; }
+.ws .cs-fields { gap: 12px; padding: 4px 0 18px; }
+.ws .cs-field { grid-template-columns: minmax(84px, 34%) minmax(0, 1fr); gap: 3px 12px; align-items: center; padding: 0; border-top: 0; }
+.ws .cs-label { display: contents; }
+.ws .cs-label-name { grid-column: 1; grid-row: 1; min-width: 0; overflow-wrap: anywhere; }
+.ws .cs-field > .cs-label > .cs-label-note { grid-column: 1 / -1; grid-row: 3; }
+.ws .cs-ctl { grid-column: 2; grid-row: 1; justify-items: stretch; }
+/* a row of choices, a list, files: under the label, the column's whole width */
+.ws .cs-field:is(.ws-wide, :has(> .cs-ctl > :is(.seg, .wi, .ws-sounds, .cs-model, .cl-model, .cl-given, .ws-list))) > .cs-label > .cs-label-name { grid-column: 1 / -1; }
+.ws .cs-field:is(.ws-wide, :has(> .cs-ctl > :is(.seg, .wi, .ws-sounds, .cs-model, .cl-model, .cl-given, .ws-list))) > .cs-ctl { grid-column: 1 / -1; grid-row: 2; padding-top: 2px; }
+.ws .cs-ctl > :is(input.search, select), .ws .ws-traits .search { width: 100%; max-width: none; min-width: 0; }
+.ws .ws-traits .search.cs-numbox { width: 72px; }
+.ws .cs-ctl > input[type="checkbox"] { justify-self: start; }
+.ws .ws-traits .seg { display: flex; }
+.ws .ws-traits .seg button { flex: 1 1 auto; padding-inline: 8px; }
+.ws .cs-num { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) 72px 46px; }
+.ws .cs-num input[type="range"] { width: 100%; }
+.ws .cs-unit { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; }
+.ws .ws-more { padding: 0; border: 0; }
+.ws .ws-more > .cs-fields { padding: 14px 0 0; }
+.ws .ws-traits > .banner { margin-bottom: 10px; }
+.ws .cs-model-btn code { font: inherit; font-weight: 600; }
+.ws :is(.ws-small) { width: 64px; }
+/* numbers and their words keep one height with buttons and selects */
+.ws :is(select, .search, .cs-numbox) { padding-block: 5px; min-height: 32px; }
+.ws .btn:not(.small) { min-height: 32px; padding-block: 4px; }
+
+/* ---- the list --------------------------------------------------------------------------------- */
+.ws .cs-list { padding: 12px; gap: 8px; }
+.ws .cs-item { padding: 6px 8px; }
+.ws .cs-item-name strong { font-weight: 600; font-size: 15px; }
+
+/* ---- the preview ------------------------------------------------------------------------------ */
+.ws .seg button { padding: 4px 10px; }
+.ws-vs { margin-inline-start: auto; }
+.ws-vs select { max-width: 108px; font-size: 13.5px; }
+.ws .cs-moves .btn { padding: 3px 10px; font-size: 13.5px; }
+.ws .cs-moves [aria-pressed="true"] { color: var(--signal); box-shadow: var(--sunken); background: var(--bg); }
+.ws-range-head > .seg { flex: none; max-width: 100%; }
+@media (max-width: 1180px) { .ws-show { overflow: visible; } }
+.ws .ws-traits .link.inline { font-size: 13.5px; justify-self: start; }
+.ws .cs-unit { font-size: 13px; }
+
+/* the weapon icon, as the game's weapon list shows it */
+.wi { display: grid; gap: 6px; justify-items: start; min-width: 0; }
+.wi-mock { display: grid; gap: 4px; padding: 8px 10px; border-radius: 2px; background: #2a2c26; }
+.wi-slots { display: flex; gap: 4px; }
+.wi-slots i { width: 18px; height: 16px; display: grid; place-items: center; font: 700 11px/1 var(--text); color: #c98a1a; border: 1px solid #6b4a0e; }
+.wi-slots i.on { background: #c98a1a; color: #1c1a12; }
+/* (drawn as the HUD does: what's bright in the picture, in the HUD's orange) */
+.wi-icon { position: relative; width: 170px; height: 45px; background: #000 no-repeat; isolation: isolate; overflow: hidden; display: grid; place-items: center; }
+.wi-icon::after { content: ""; position: absolute; inset: 0; background: #ffa500; mix-blend-mode: multiply; }
+.wi-icon span { font-size: 12px; color: #fff; }
+.ws-which { margin-inline-start: auto; font-size: 13.5px; }
+.ws-entry-file { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; align-items: center; font-size: 0.9em; color: var(--bone-dim); }

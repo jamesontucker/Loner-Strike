@@ -13,7 +13,7 @@ const tx = (k: string, v?: Vars) => tr(k, v, "classes");
 export type ModeRow = ModeClasses & { name: string };
 const words = (v: string) => v.split(/[\s,]+/).filter(Boolean);
 
-export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, loadsNext, onServers, onSave, onAdd, onRemove, onEveryone, onMode }: TabProps & {
+export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, loadsNext, teamChanged, onServers, onSave, onAdd, onRemove, onEveryone, onMode }: TabProps & {
   /** this game's modes; none yet: still read */
   modes: ModeRow[] | null;
   /** a mode's list is being saved */
@@ -21,6 +21,8 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
   unsaved: boolean;
   /** the running game doesn't have it yet */
   loadsNext: boolean;
+  /** who can pick it isn't what's saved */
+  teamChanged: boolean;
   onServers?: () => void;
   onSave: () => void;
   onAdd: (id: string) => void;
@@ -31,7 +33,11 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
   onMode: (id?: string) => void;
 }) {
   const only = words(c.modes);
-  const inIt = (m: ModeRow) => m.classes.find((x) => x.class === c.name);
+  // (its team was just changed: saving takes the modes' own team limits off it)
+  const inIt = (m: ModeRow) => {
+    const x = m.classes.find((y) => y.class === c.name);
+    return x && teamChanged ? { ...x, team: "any" } : x;
+  };
   const on = (modes ?? []).filter(inIt);
   const works = on.filter((m) => !only.length || only.includes(m.id));
   const off = (modes ?? []).filter((m) => !works.includes(m));

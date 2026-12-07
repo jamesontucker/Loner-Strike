@@ -6,14 +6,17 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useMemo, useState, type KeyboardEvent } from "react";
 import { useDirty, useNav, useSaveOnQuit } from "../../../store";
+import { useToolArg } from "../../../stores/tools";
 import { DOCS_URL } from "../../DocsLink";
 import { BusyButton, Info, LoadError, Segmented, useAskText, useConfirm, useToast } from "../../../ui";
 import { Loading } from "../common";
 import { ActionBar } from "../common/ActionBar";
-import { GameSteps, NewSheet, Starters, type StarterGroup } from "../common/StudioKit";
+import { NewSheet, PreviewBoundary, Starters, StudioHead, useHead, type StarterGroup } from "../common/StudioKit";
 import { keepInGraph } from "../common/modeGraph";
 import { modeName } from "../../../gameText";
 import { STOCK } from "./stock";
+import { pickBase } from "./pickBase";
+import { safeWeapon } from "./safeWeapon";
 import { fromStock } from "./fromStock";
 import { errorText, useBusy } from "../common/api";
 import { DraftBanner, discardDraft, draftText, mayLeave, useDraft } from "../common/drafts";
@@ -22,7 +25,7 @@ import { useToolCrumbs } from "../common/shell";
 import { checkWeapons, giveInGame, liveStatus, modesStatus, plain, saveModeOffers, saveWeapons, weaponStatus, type Checked, type Problem, type Status, type Weapon, type WeaponRow } from "./weaponsApi";
 import { WeaponForm } from "./WeaponForm";
 import { LayerForm } from "./LayerForm";
-import { LogicGraph, logicId } from "./LogicGraph";
+import { findLogic, LogicGraph, logicId } from "./LogicGraph";
 import { newUid, type Graph } from "../studio/schema";
 import { saveGraph } from "../studio/studioApi";
 import { remixWeapon } from "../community/communityApi";
@@ -57,6 +60,8 @@ export default function Weapons() {
   const [list, setList] = useState<Weapon[] | null>(null);
   const [saved, setSaved] = useState<Weapon[] | null>(null);
   const [sel, setSel] = useState(0);
+  // "weapons:<name>" opens that weapon (Game Mode Studio's way back from its logic)
+  const arg = useToolArg();
   const [inst, setInst] = useState<string | null>(null);
   const [q, setQ] = useState("");
   const [checked, setChecked] = useState<Checked | null>(null);
@@ -70,7 +75,10 @@ export default function Weapons() {
     setSaved(clone(l));
   };
   useEffect(() => {
-    if (status.data && !list) reset(status.data);
+    if (!status.data || list) return;
+    reset(status.data);
+    const i = arg ? status.data.weapons.findIndex((x) => x.name === arg) : -1;
+    if (i >= 0) setSel(i);
   }, [status.data]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // problems, summaries and the base picked, from the server (its rules are the game's)
@@ -131,7 +139,6 @@ export default function Weapons() {
   const problems = [...blanks, ...(checked?.problems ?? st.problems).filter((p) => !blanks.some((b) => b.at === p.at && b.field === p.field))];
   const errors = problems.filter((p) => p.error);
   const pickedOf = (name: string) => checked?.weapons.find((x) => x.name === name)?.picked ?? st.weapons.find((x) => x.name === name)?.picked;
-  const summaryOf = (name: string) => checked?.weapons.find((x) => x.name === name)?.summary ?? st.weapons.find((x) => x.name === name)?.summary ?? "";
   const taken = (n: string) => list.some((x) => x.name === n) || st.installed.some((x) => x.name === n) || st.bases.some((b) => b.name === n);
 
   const cleanName = (typed: string, fallback: string) =>
@@ -179,7 +186,8 @@ export default function Weapons() {
       const g: Graph = clone(logic);
       g.mode = { ...g.mode, id: logicId(name), weapon: name, uid: newUid() };
       g.nodes = g.nodes.map((n) => (n.type.startsWith("wpn.on_") ? { ...n, params: { ...n.params, name } } : n));
-      const r = await saveGraph(g).catch((e) => ({ error: errorText(e) }));
+      // (never over one that's there already)
+      const r = await findLogic(name).then((x) => (x === "none" ? saveGraph(g) : { error: tx("logic.kept") })).catch((e) => ({ error: errorText(e) }));
       if ((r as { error?: string }).error) toast((r as { error?: string }).error ?? "", true);
       else toast(tx("logic.madeWith", { name }));
     }
@@ -221,10 +229,7 @@ export default function Weapons() {
       else toast(r.message ? serverText(r, "message") : tx("given"));
     });
 
-  const liveText = live.data ? (!live.data.running ? tx("gameNotRunning") : !live.data.plugin ? tx("gameNoPlugin") : tx("gameRunning")) : tx("checkingGame");
   const loaded = !!w && !!live.data?.weapons?.includes(w.name);
-  const canTry = !!w && !!live.data?.plugin && !dirty && savedNames.includes(w.name) && loaded;
-  const tryWhy = !w ? "" : !live.data?.plugin ? liveText : dirty || !savedNames.includes(w.name) ? tx("saveFirst") : !loaded ? tx("changeMapFirst") : "";
 
   const listKeys = (e: KeyboardEvent<HTMLUListElement>) => {
     const at = filtered.findIndex(({ i }) => i === sel);
@@ -239,12 +244,14 @@ export default function Weapons() {
   };
 
   const shown = installed ?? w;
+  // (the preview gets numbers it can draw, whatever is being typed)
+  const drawn = shown && safeWeapon(shown, st.limits);
+  const drawnAll = (installed ? st.installed : list).map((x) => (x === shown ? drawn! : safeWeapon(x, st.limits)));
   // ready-made ones to copy, by what they are
   const kindOf = (x: Weapon) => (x.more?.kind === "item" ? "items" : x.more?.role === "movement" || x.more?.role === "utility" ? "gadgets" : x.projectile !== "none" ? "launchers" : "guns");
-  const starters: StarterGroup[] = ["guns", "launchers", "gadgets", "items"].map((g) => ({
-    title: tx(`starterGroup.${g}`),
-    cards: st.templates.filter((x) => x.more?.part !== "1" && kindOf(x) === g).map((x) => ({ id: x.name, title: x.display || x.name, text: hasText(`starter.${x.name}`, "weapons") ? tx(`starter.${x.name}`) : x.summary })),
-  }));
+  const starters: StarterGroup[] = [{
+    cards: ["guns", "launchers", "gadgets", "items"].flatMap((g) => st.templates.filter((x) => x.more?.part !== "1" && kindOf(x) === g)).map((x) => ({ id: x.name, title: x.display || x.name, text: hasText(`starter.${x.name}`, "weapons") ? tx(`starter.${x.name}`) : "" })),
+  }];
   const pickStarter = (id: string) => {
     const t = st.templates.find((x) => x.name === id);
     if (t) void addFrom(t);
@@ -282,7 +289,22 @@ export default function Weapons() {
       if (r.status) qc.setQueryData(["tools", "weapons", "modes"], r.status);
       else await modes.refetch();
     });
-  const shownPicked = installed ? installed.picked : w ? pickedOf(w.name) : undefined;
+  const head = useHead({
+    modes: modes.data?.modes ? modeList : null,
+    onIn,
+    part,
+    saved: isSaved,
+    live: live.isError ? { running: false } : live.data,
+    loaded,
+    busy: !!working,
+    trying: working === tx("busy.giving"),
+    server: st.server,
+    texts: { saveFirst: tx("saveFirst"), changeMap: tx("changeMapFirst"), noPlugin: tx("gameNoPlugin"), notRunning: tx("gameNotRunning"), trying: tx("busy.giving"), turningOn: tx("busy.turningOn") },
+    onModes: () => setTab("modes"),
+    onTurnOn: (id) => void turnOn(id),
+    onTry: () => void tryIt(),
+  });
+  const shownPicked = installed ? installed.picked : w ? (pickBase(safeWeapon(w, st.limits), st.bases) ?? pickedOf(w.name)) : undefined;
 
   return (
     <div className="cs ws tl-page">
@@ -299,7 +321,7 @@ export default function Weapons() {
       <div className="tl-head cs-head-row">
         <Segmented label={tx("part")} values="weapons modes" labels={[tx("tab.weaponsItems"), tx("tab.modes")].join("|")} current={tab} onPick={(v) => void mayLeave("weapon-modes", ask).then((ok) => ok && setTab(v as Tab))} />
         <p className="cs-target" role="note">
-          {tx("whatIsIt")} {tx("betaShort")} {st.server && <Trans t={tx} k="editingServer" vars={{ game: st.game }} components={{ b: <strong /> }} />}{" "}
+          {tx("whatIsIt")} {st.server && <Trans t={tx} k="editingServer" vars={{ game: st.game }} components={{ b: <strong /> }} />}{" "}
           <a href={`${DOCS_URL}#weapons-how`} target="_blank" rel="noreferrer">
             {tx("howItWorks")}
           </a>
@@ -311,20 +333,20 @@ export default function Weapons() {
       {tab === "weapons" && (
         <div className="ws-grid">
           <aside className="panel cs-list" aria-label={tx("weapons")}>
-            <button type="button" className="btn primary cs-new" onClick={() => setMaking(true)}>
+            <button type="button" className="btn cs-new" onClick={() => setMaking(true)}>
               {tx("newWeapon")}
             </button>
-            <input className="search" type="search" placeholder={tx("search")} aria-label={tx("searchWeapons")} value={q} onChange={(e) => setQ(e.target.value)} />
+            {(list.length > 8 || q) && <input className="search" type="search" placeholder={tx("search")} aria-label={tx("searchWeapons")} value={q} onChange={(e) => setQ(e.target.value)} />}
             <ul role="listbox" aria-label={tx("weapons")} onKeyDown={listKeys}>
               {filtered.map(({ x, i }) => {
                 const err = problems.some((p) => p.error && p.at === x.name);
                 return (
                   <li key={x.name + i}>
-                    <button type="button" role="option" data-i={i} tabIndex={i === sel ? 0 : -1} aria-selected={!inst && i === sel} className={`cs-item${!inst && i === sel ? " on" : ""}`} onClick={() => (setInst(null), setSel(i))}>
+                    <button type="button" role="option" data-i={i} title={x.name} tabIndex={i === sel ? 0 : -1} aria-selected={!inst && i === sel} className={`cs-item${!inst && i === sel ? " on" : ""}`} onClick={() => (setInst(null), setSel(i))}>
                       <span className="cs-item-name">
                         <strong>{x.display || x.name}</strong>
                         <span className="muted">
-                          {x.name} · {x.more?.kind === "item" ? tx("layer.word.item") : x.more?.part === "1" ? tx("partTag") : tx(`class.${x.class}`)}
+                          {x.more?.kind === "item" ? tx("layer.word.item") : x.more?.part === "1" ? tx("partTag") : tx(`class.${x.class}`)}
                         </span>
                       </span>
                       {err ? <span className="cs-dot err" title={tx("somethingToFix")} /> : !savedNames.includes(x.name) ? <span className="cs-tag own">{tx("tagNew")}</span> : null}
@@ -335,29 +357,13 @@ export default function Weapons() {
               {list.length === 0 && <li className="muted cs-none">{tx("noneYet")}</li>}
               {list.length > 0 && filtered.length === 0 && <li className="muted cs-none">{tx("noMatch")}</li>}
             </ul>
-            <div className="cs-list-actions">
-              <button type="button" className="btn small" disabled={!w} onClick={() => w && void addFrom(w)}>
-                {tx("duplicate")}
-              </button>
-              <button type="button" className="btn small danger" disabled={!w} onClick={remove}>
-                {tx("remove")}
-              </button>
-              {w && !st.server && (
-                <button type="button" className="btn small" disabled={dirty || !savedNames.includes(w.name)} title={dirty || !savedNames.includes(w.name) ? tx("saveFirst") : tx("shareNote")} onClick={() => useNav.getState().go("tools", `community:publish:weapon:${w.name}`)}>
-                  {tx("share")}
-                </button>
-              )}
-              {!st.server && (
-                <button type="button" className="btn small" disabled={dirty || !savedNames.length} title={dirty ? tx("saveFirst") : !savedNames.length ? tx("makeOneFirst") : tx("sendNote")} onClick={() => setSending(true)}>
-                  {tx("sendServers")}
-                </button>
-              )}
-            </div>
             {making && <NewSheet title={tx("newFrom")} groups={starters} extra={copyStock} onPick={pickStarter} onClose={() => setMaking(false)} />}
             {sending && <SendWeapons own={savedNames} start={w?.name} onClose={() => setSending(false)} />}
-            <p className="cs-note">
-              {tx("countOfMax", { count: list.length + st.installed.length, max: st.limits.maxWeapons })} <Info text={tx("countInfo")} />
-            </p>
+            {list.length + st.installed.length > st.limits.maxWeapons * 0.75 && (
+              <p className="cs-note">
+                {tx("countOfMax", { count: list.length + st.installed.length, max: st.limits.maxWeapons })} <Info text={tx("countInfo")} />
+              </p>
+            )}
             {st.installed.length > 0 && (
               <div className="cs-placed cs-installed" role="group" aria-label={tx("community")}>
                 <h4>
@@ -383,58 +389,12 @@ export default function Weapons() {
           {shown ? (
             <>
               <section className="panel ws-show" aria-label={tx("preview")}>
-                <h3>{shown.display || shown.name}</h3>
-                <p className="cs-summary">{installed ? installed.summary : summaryOf(shown.name)}</p>
-                {w && !installed && (
-                  <GameSteps
-                    steps={[
-                      {
-                        title: tx("steps.save"),
-                        done: isSaved,
-                        children: isSaved ? null : (
-                          <button type="button" className="btn small" disabled={!!working || errors.length > 0} title={errors[0]?.text} onClick={save}>
-                            {tx("steps.saveNow")}
-                          </button>
-                        ),
-                      },
-                      {
-                        title: tx("steps.mode"),
-                        done: part || onIn.length > 0,
-                        children: part ? (
-                          <p>{tx("steps.part")}</p>
-                        ) : (
-                          <>
-                            <p>{!modes.data?.modes ? "…" : onIn.length === 0 ? tx("steps.modeNone") : onIn.length === modeList.length ? tx("steps.modeAll") : onIn.length > 3 ? tx("steps.modeMany", { count: onIn.length, of: modeList.length }) : onIn.map((m) => m.name).join(", ")}</p>
-                            {modeList.length > onIn.length && (
-                              <select value="" disabled={!isSaved || !!working} title={isSaved ? undefined : tx("saveFirst")} aria-label={tx("steps.turnOn")} onChange={(e) => e.target.value && void turnOn(e.target.value)}>
-                                <option value="">{working === tx("busy.turningOn") ? working : tx("steps.turnOn")}</option>
-                                {modeList.filter((m) => !inMode(m) && (!only.length || only.includes(m.id))).map((m) => (
-                                  <option key={m.id} value={m.id}>
-                                    {m.name}
-                                  </option>
-                                ))}
-                              </select>
-                            )}
-                          </>
-                        ),
-                      },
-                      {
-                        title: tx("steps.play"),
-                        done: false,
-                        children: (
-                          <>
-                            <BusyButton className="btn small" busy={working === tx("busy.giving")} disabled={!!working || !canTry} label={tx("putInHands")} busyLabel={tx("busy.giving")} onClick={tryIt} />
-                            <p>{canTry ? tx("steps.playNote") : tryWhy || liveText}</p>
-                          </>
-                        ),
-                      },
-                    ]}
-                  />
-                )}
+                <StudioHead name={shown.display || shown.name} state={installed ? null : head.state} action={installed ? null : head.action} />
                 <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /> {tx("loading3d")}</p>}>
-                  <WeaponPreview w={shown} baseName={shownPicked?.base ?? "ak47"} all={installed ? st.installed : list} />
+                  <PreviewBoundary reset={JSON.stringify(shown)}>
+                    <WeaponPreview w={drawn!} baseName={shownPicked?.base ?? "ak47"} all={drawnAll} />
+                  </PreviewBoundary>
                 </Suspense>
-                {!installed && <LogicGraph name={shown.name} display={shown.display || shown.name} saved={!!st.weapons.some((x) => x.name === shown.name)} />}
               </section>
               <section className="panel cs-main ws-traits" aria-label={tx("traits")}>
                 {installed && (
@@ -467,6 +427,7 @@ export default function Weapons() {
                     onChange={(c) => setList(list.map((x, j) => (j === sel ? c : x)))}
                   />
                 )}
+                {!installed && <LogicGraph name={shown.name} display={shown.display || shown.name} saved={!!st.weapons.some((x) => x.name === shown.name)} />}
               </section>
             </>
           ) : (
@@ -490,6 +451,12 @@ export default function Weapons() {
           where={errors.length > 0 && errors[0] ? `${errors[0].at ? errors[0].at + ": " : ""}${errors[0].text}` : tx("fileFor", { game: st.game })}
           save={{ onClick: save, busyLabel: tx("busy.saving") }}
           undo={() => reset(st)}
+          actions={st.server ? [] : [{ label: tx("sendServers"), onClick: () => setSending(true), disabled: dirty || !savedNames.length, title: dirty ? tx("saveFirst") : !savedNames.length ? tx("makeOneFirst") : tx("sendNote") }]}
+          more={[
+            { label: tx("duplicate"), hidden: !w, onClick: () => w && void addFrom(w) },
+            { label: tx("share"), hidden: !w || st.server, note: dirty ? tx("saveFirst") : tx("shareNote"), disabled: dirty || !w || !savedNames.includes(w.name), onClick: () => w && useNav.getState().go("tools", `community:publish:weapon:${w.name}`) },
+            { label: tx("remove"), hidden: !w, danger: true, onClick: remove },
+          ]}
           reset={{ tool: "weapons", match: ["addons/amxmodx/configs/gamemodes/weapons.ini"] }}
         />
       )}

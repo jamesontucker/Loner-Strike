@@ -143,7 +143,7 @@ async function fake(page: Page) {
 
 const tab = (page: Page, name: string) => page.getByRole("tab", { name }).click();
 const menu = async (page: Page, item: string) => {
-  await page.getByRole("button", { name: "More", exact: true }).first().click();
+  await page.getByRole("button", { name: "Options" }).click();
   await page.getByRole("menuitem", { name: item }).click();
 };
 const pick = async (page: Page, name: RegExp) => {

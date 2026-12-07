@@ -8,7 +8,7 @@ import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "classes");
 const rx = (k: string) => tr(k, undefined, "range");
 
-export default forwardRef<{ act: (a: Act) => void }, { setup: Setup; paths: Paths; label: string; caption: string; /** "run": against a normal player; "replay": what was played */ moves: "" | "run" | "replay"; onFail: () => void }>(function ClassRangeView({ setup, paths, label, caption, moves, onFail }, ref) {
+export default forwardRef<{ act: (a: Act, by?: "edit") => void }, { setup: Setup; paths: Paths; label: string; caption: string; /** "run": against a normal player; "replay": what was played */ moves: "" | "run" | "replay"; onFail: () => void }>(function ClassRangeView({ setup, paths, label, caption, moves, onFail }, ref) {
   const view = useRef<Handle>(null);
   const [slow, setSlow] = useState(false);
   const [notes, setNotes] = useState<Note[]>([]);
@@ -18,9 +18,9 @@ export default forwardRef<{ act: (a: Act) => void }, { setup: Setup; paths: Path
     setPlayed(false);
     setSlow(false);
   }, [moves]);
-  const act = (a: Act) => {
+  const act = (a: Act, by?: "edit") => {
     setPlayed(true);
-    view.current?.act(a);
+    view.current?.act(a, by);
   };
   useImperativeHandle(ref, () => ({ act }));
   return (
@@ -38,6 +38,9 @@ export default forwardRef<{ act: (a: Act) => void }, { setup: Setup; paths: Path
               </button>
               <button type="button" className="btn small" onClick={() => act("jump")}>
                 {tx("jump")}
+              </button>
+              <button type="button" className="btn small" title={rx("getShotNote")} onClick={() => act("shot")}>
+                {rx("getShot")}
               </button>
             </>
           )}

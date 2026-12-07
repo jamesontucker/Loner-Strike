@@ -622,11 +622,24 @@
   },
   "kit": {
     "cancel": "Cancel",
-    "steps": "Getting it into the game",
-    "done": "(done)",
     "takeOut": "Take out {{name}}",
     "addMode": "Add a mode…",
-    "graphNotSaved": "Saved, but not in the mode's own graph: building it in Game Mode Studio will undo this. ({{why}})"
+    "graphNotSaved": "Saved, but not in the mode's own graph: building it in Game Mode Studio will undo this. ({{why}})",
+    "seeModes": "See the modes",
+    "partOnly": "Fired by another weapon",
+    "offAll": "Off in every mode",
+    "onAll": "On in every mode",
+    "onOne": "On in {{mode}}",
+    "onSome_one": "On in {{count}} mode",
+    "onSome_other": "On in {{count}} modes",
+    "turnOn": "Turn it on…",
+    "try": "Try it in game",
+    "play": "Start a game",
+    "previewFailed": "The preview can't show this right now. Your changes are safe.",
+    "tryAgain": "Try again",
+    "playFile": "Play {{file}}",
+    "orType": "Or type a path",
+    "use": "Use it"
   },
   "drafts": {
     "kept": "Unsaved changes to {{name}} were kept when Loner-Strike closed.",

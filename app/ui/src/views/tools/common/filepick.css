@@ -1,0 +1,8 @@
+.fp { display: flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.fp-anchor { min-width: 0; flex: 0 1 auto; }
+.fp-btn { display: flex; align-items: center; gap: 8px; max-width: 100%; }
+.fp-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fp-thumb { flex: none; width: 28px; height: 22px; object-fit: contain; background: #15170f; border-radius: 2px; }
+.cs-pick:has(.fp-thumb) { justify-content: flex-start; align-items: center; }
+.fp-type { display: flex; gap: 6px; padding-top: 6px; border-top: 1px solid var(--bevel-lo); }
+.fp-type .search { flex: 1; min-width: 0; width: auto; font-size: 13px; padding-block: 4px; }

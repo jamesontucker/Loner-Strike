@@ -35,6 +35,8 @@ import "./classes.css";
 import { gameLanguage, serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "classes");
 
+const kit = (k: string, v?: Vars) => tr(`kit.${k}`, v, "toolsCommon");
+
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 
 /** Number fields left empty or not a number: "Type a number." under each. */
@@ -147,6 +149,17 @@ export default function Classes() {
   useDirty("classes", dirty);
   // Save on the way out (QuitGuard), and a recovery copy while it's unsaved (common/drafts.tsx)
   const draftGame = status.data?.game ?? "";
+  /** Takes these classes' own team limits out of the modes' lists (`only`: of these modes). */
+  const widen = async (names: string[], only?: string[]) => {
+    const has = (x: { class: string; team: string }) => names.includes(x.class) && x.team !== "any";
+    for (const m of (modes.data?.modes ?? []).filter((x) => (!only || only.includes(x.id)) && x.classes.some(has))) {
+      const lists = { pick: m.pick, when: m.when, change: m.change, classes: m.classes.map((x) => (has(x) ? { ...x, team: "any" } : x)) };
+      const r = await saveModeClasses({ mode: m.id, ...lists });
+      const bad = r.error ? serverText(r) : await keepInGraph(m.id, { classes: lists });
+      if (bad) toast(bad, true);
+      if (r.status) qc.setQueryData(["tools", "classes", "modes"], r.status);
+    }
+  };
   /** Saves what's here (or `l`); says what went wrong. */
   const put = async (l: Class[], quiet = false): Promise<boolean> => {
     if (numberProblems(l).length) {
@@ -159,6 +172,8 @@ export default function Classes() {
       return false;
     }
     if (live.data?.running) stale.current = true;
+    // who can pick it was changed: modes that kept it to a team don't any more
+    await widen(l.filter((x) => saved?.some((y) => y.name === x.name && y.team !== x.team)).map((x) => x.name));
     if (!quiet) toast(r.message ? serverText(r, "message") : tx("saved"));
     if (r.status) {
       qc.setQueryData(["tools", "classes"], r.status);
@@ -218,6 +233,7 @@ export default function Classes() {
     if (!c || !(await ask(tx("removeAsk", { name: nameOf(c) }), { ok: tx("remove"), danger: true }))) return;
     setList(list.filter((x) => x.name !== c.name));
     setSel(Math.max(0, sel - 1));
+    toast(tx("removedNote", { name: nameOf(c) }));
   };
   const edit = (n: Class) => {
     if (!c) return;
@@ -278,23 +294,12 @@ export default function Classes() {
 
   const everyone = async (ids: string[]) => {
     if (!shown) return;
-    if (c && c.team !== "any") {
+    if (c && (dirty || c.team !== "any")) {
       const next = list.map((x) => (x === c ? { ...x, team: "any" } : x));
       if (errors.length) return toast(errors[0].text, true), showError();
       if (!(await put(next, true))) return;
     }
-    let now = modes.data;
-    for (const id of ids) {
-      const m = now?.modes.find((x) => x.id === id);
-      if (!m) continue;
-      const lists = { pick: m.pick, when: m.when, change: m.change, classes: m.classes.map((x) => (x.class === shown.name ? { ...x, team: "any" } : x)) };
-      const r = await saveModeClasses({ mode: id, ...lists });
-      if (r.error) return toast(serverText(r), true);
-      const kept = await keepInGraph(id, { classes: lists });
-      if (kept) toast(kept, true);
-      if (r.status) qc.setQueryData(["tools", "classes", "modes"], r.status);
-      now = r.status ?? (await modes.refetch()).data;
-    }
+    await widen([shown.name], ids);
     toast(tx("everyoneCan", { name: nameOf(shown) }));
   };
   /** Saved first if need be, then on. */
@@ -440,13 +445,13 @@ export default function Classes() {
                   </button>
                   <h3 title={nameOf(shown)}>{nameOf(shown)}</h3>
                   {modeList && (
-                    <button type="button" className={`cl-state${onIn.length ? " on" : ""}`} title={tx("tab.where")} onClick={() => setTab("where")}>
-                      <i aria-hidden="true" />
-                      {onIn.length === 0 ? tx("state.off") : onIn.length === 1 ? tx("state.one", { mode: onIn[0].name }) : tx("state.some", { count: onIn.length })}
+                    <button type="button" className={`sk-state cl-state${onIn.length ? " on" : ""}`} title={tx("tab.where")} onClick={() => setTab("where")}>
+                      <i className="sk-dot" aria-hidden="true" />
+                      {onIn.length === 0 ? tx("state.off") : onIn.length === modeList.length ? kit("onAll") : onIn.length === 1 ? kit("onOne", { mode: onIn[0].name }) : kit("onSome", { count: onIn.length })}
                     </button>
                   )}
                   <div className="cl-acts">
-                    {menuItems.length > 0 && <MenuButton label={<span className="cl-more-word">{tx("more")}</span>} title={tx("moreActions")} items={menuItems} />}
+                    {menuItems.length > 0 && <MenuButton label={<span className="cl-more-word">{tx("options")}</span>} title={tx("moreActions")} items={menuItems} />}
                     <BusyButton className={`btn cl-playit${dirty ? "" : " primary"}`} busy={!!working && sheet !== "play"} disabled={!!working} title={tx(dirty ? "play.savesFirst" : "play.hint")} label={<><PlayIcon /> {tx("play.button")}</>} busyLabel={working ?? ""} onClick={play} />
                   </div>
                 </header>
@@ -473,7 +478,8 @@ export default function Classes() {
                       onEveryone={(ids) => act(tx("busy.turningOn"), () => everyone(ids))}
                       onSave={save}
                       onRemove={(id) => act(tx("busy.turningOn"), () => inMode(id, false))}
-                      onMode={(id) => setModeSheet({ start: id })}
+                      teamChanged={!!c && (saved ?? []).some((x) => x.name === c.name && x.team !== c.team)}
+                      onMode={(id) => (id && setMenuMode(id), setModeSheet({ start: id }))}
                       onServers={c && !st.server ? () => onceSaved(() => setSheet("send")) : undefined}
                     />
                   )}

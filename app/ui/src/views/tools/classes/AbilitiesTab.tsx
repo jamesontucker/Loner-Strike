@@ -203,9 +203,9 @@ export function AbilitiesTab(t: TabProps & { weapons: string[]; canPlay: boolean
               onSwap={() => setPicking(i)}
               onChange={(x) => put(i, x)}
             />
-          ) : (
-            <button key={i} type="button" className={`cl-slot cl-slot-empty${i === free ? " next" : ""}`} data-slot={i + 1} disabled={readOnly} onClick={() => setPicking(i)}>
-              {tx("plusAbility")}
+          ) : i !== free ? null : (
+            <button key={i} type="button" className="cl-slot cl-slot-empty" data-slot={i + 1} disabled={readOnly} onClick={() => setPicking(i)}>
+              {tx("plusAbility")} <small>{tx("slotsLeft", { count: c.abilities.filter((x) => !x.behaviors.trim()).length, max: c.abilities.length })}</small>
             </button>
           ),
         )}
@@ -227,9 +227,6 @@ export function AbilitiesTab(t: TabProps & { weapons: string[]; canPlay: boolean
             setOwn(build ? picking : -1);
             setOpen(picking);
             setPicking(null);
-            // (seen at once: that's what it does)
-            const n = picking + 1;
-            setTimeout(() => onPlay(`ability${n}`), 350);
           }}
         />
       )}

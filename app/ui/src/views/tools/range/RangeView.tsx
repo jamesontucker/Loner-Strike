@@ -2,7 +2,7 @@
 // browser takes its 3D context away. The models load through the app's routes; without 3D or a
 // player model it says so (onFail) and the studio shows its older preview instead.
 
-import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState, type MutableRefObject } from "react";
 import { Stopped, useRevive } from "../assets/context3d";
 import { canDraw } from "../assets/modelMesh";
 import { soundUrl } from "../creatures/creaturesApi";
@@ -15,7 +15,7 @@ import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "range");
 
 export type Paths = { view?: string; gun?: string; me: string; stock?: string; target: string; projs: string[]; item?: string };
-export type Handle = { act: (a: Act) => void; replay: () => void; reset: () => void };
+export type Handle = { /** `by: "edit"`: played back by itself after an edit (no sound) */ act: (a: Act, by?: "edit") => void; replay: () => void; reset: () => void };
 export type Note = { id: number; text: string };
 
 const QUIET = new Set(["display", "desc", "summary", "picked", "cost", "ammo_cost", "hud", "modes"]);
@@ -26,7 +26,7 @@ const calm = () => typeof matchMedia === "function" && matchMedia("(prefers-redu
 
 /** A note's words; a behavior's name comes from the studio's own list. */
 function words(e: Extract<Event, { t: "note" }>) {
-  const t = tx(`note.${e.key}`, e.vars as Vars);
+  const t = tx(`note.${e.key}`, e.vars as Vars) + (e.vars?.them ? ` ${tx("onThem")}` : "");
   return e.behavior && e.key.startsWith("did.") ? `${tr(`weapons:bh.${e.behavior}`)}: ${t}` : t;
 }
 
@@ -51,10 +51,12 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
     notes.current = [...list, { id: (list[list.length - 1]?.id ?? 0) + 1, text }].slice(-3);
     now.current.onNotes(notes.current);
   };
+  // (an edit played back by itself makes no noise)
+  const quiet = useRef(false);
   const player = useRef<SoundPlayer | null>(null);
   const sound = (file: string) => {
     const f = file || now.current.baseSound;
-    if (f) (player.current ??= new SoundPlayer()).play(soundUrl(f));
+    if (f && !quiet.current) (player.current ??= new SoundPlayer()).play(soundUrl(f));
   };
 
   // what it'll fire with, read before it's fired
@@ -75,6 +77,7 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
     let st: RangeStage;
     try {
       st = new RangeStage(box.current!, canvas, over.current!, kits.current, s, {
+        words: (k, n) => tx(`said.${k}`, { n: n ?? 0 }),
         onNote: say,
         onSound: sound,
         onTick: () => sim.current && now.current.onTick(sim.current),
@@ -102,11 +105,18 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
   }, [lost, revive.stopped]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // the models: the players (they stay from weapon to weapon), then the weapon's own
-  const useKits = (names: string, load: (get: (p?: string) => Promise<Kit | null>) => Promise<Partial<Kits> | null>, none: Partial<Kits>) =>
+  const held = [useRef<Kit[]>([]), useRef<Kit[]>([])];
+  // (the view itself goes: runs before the models' own clean-up below)
+  const gone = useRef(false);
+  useEffect(() => {
+    gone.current = false;
+    return () => void (gone.current = true);
+  }, []);
+  const useKits = (was: MutableRefObject<Kit[]>, names: string, load: (get: (p?: string) => Promise<Kit | null>) => Promise<Partial<Kits> | null>, none: Partial<Kits>) =>
     // eslint-disable-next-line react-hooks/rules-of-hooks
     useEffect(() => {
       const ac = new AbortController();
-      const mine: Kit[] = [];
+      const mine: Kit[] = [], old = [...was.current];
       const get = async (p?: string) => {
         const k = p ? await loadKit(p, () => stage.current?.wake(), ac.signal) : null;
         if (k && ac.signal.aborted) k.dispose();
@@ -118,15 +128,22 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
         if (!got) return now.current.onFail();
         Object.assign(kits.current, got);
         stage.current?.setKits();
+        // (the last ones stayed up till now: a changed model isn't an empty hand for a moment)
+        old.forEach((k) => k.dispose());
+        was.current = mine;
       });
       return () => {
         ac.abort();
+        if (was.current !== mine) mine.forEach((k) => k.dispose());
+        if (!gone.current) return;
         Object.assign(kits.current, none);
         stage.current?.setKits();
-        mine.forEach((k) => k.dispose());
+        was.current.forEach((k) => k.dispose());
+        was.current = [];
       };
     }, [names]); // eslint-disable-line react-hooks/exhaustive-deps
   useKits(
+    held[0],
     [paths.me, paths.target, paths.stock].join("|"),
     async (get) => {
       setLoading(true);
@@ -137,6 +154,7 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
     { me: null, target: null, stock: null },
   );
   useKits(
+    held[1],
     [paths.view, paths.gun, paths.item, ...paths.projs].join("|"),
     async (get) => {
       const [v, gun, item, ...pj] = await Promise.all([get(paths.view), get(paths.gun), get(paths.item), ...paths.projs.map(get)]);
@@ -161,6 +179,7 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
     if (first.current) first.current = false;
     else {
       fresh(setup.seed, true);
+      stage.current?.poke();
       // a new distance is a new place to look from (the angle turned to stays)
       stage.current?.setView(view);
     }
@@ -176,11 +195,13 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
   }, [inset]);
 
   useImperativeHandle(ref, () => ({
-    act: (a) => {
+    act: (a, by) => {
+      quiet.current = by === "edit";
       sim.current?.act(a);
       stage.current?.wake();
     },
     replay: () => {
+      quiet.current = false;
       const s = sim.current;
       if (!s) return;
       const { seed, list } = s.recorded();

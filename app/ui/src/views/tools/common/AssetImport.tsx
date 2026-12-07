@@ -137,12 +137,13 @@ export function useFocusRefresh(refresh: () => void) {
 }
 
 /** The row under a picker's search: Import… and refresh, and the note. */
-export function ImportBar({ kind, imp, onRefresh, refreshing }: { kind: ImportKind; imp: ReturnType<typeof useAssetImport>; onRefresh: () => void; refreshing?: boolean }) {
+export function ImportBar({ kind, imp, onRefresh, refreshing, spriteSize }: { /** what a made sprite starts at */ spriteSize?: [number, number]; kind: ImportKind; imp: ReturnType<typeof useAssetImport>; onRefresh: () => void; refreshing?: boolean }) {
   return (
     <div className="ai-bar">
       <BusyButton className="btn small" busy={imp.busy === "import"} disabled={!!imp.busy} label={tx("import")} busyLabel={tx("importing")} onClick={() => void imp.importFile()} title={tx("addFileComputerDrop", { ext: EXT[kind] })} />
       {kind === "sprite" && (
         <MakeSpriteButton
+          size={spriteSize}
           onMade={async (f) => {
             await imp.importFile(f);
             return true;

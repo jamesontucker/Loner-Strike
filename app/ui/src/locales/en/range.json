@@ -2,7 +2,6 @@
   "loading": "Opening the models…",
   "label": "The test range: {{name}} fired at a player. What happens is said below.",
   "labelItem": "The test range: a player picks up {{name}}. What happens is said below.",
-  "labelClass": "The test range: {{name}} beside a stock player. What happens is said below.",
   "view": "View",
   "viewFp": "First person",
   "viewSide": "Side view",
@@ -22,24 +21,12 @@
   "aimTarget": "Auto",
   "aimFloor": "At the floor",
   "aimWall": "At the wall",
-  "pressFire": "Press Fire.",
   "result": "{{hits}} of {{of}} hit, {{dmg}} damage.",
   "dealt": "{{dmg}} damage.",
   "noDamage": "No damage.",
   "killed": "Killed {{secs}} s after the first hit.",
   "killedOne": "Killed in one hit.",
   "honest": "Spread, damage and flight are the game's own rules; recoil and some effects are drawn close to the game's. Dashed circles are guides: the game doesn't draw them.",
-  "honestItem": "What the item does is the game's own rules.",
-  "honestClass": "Speeds, jumps and pushes are the game's numbers, beside a stock player with a knife out. Dashed circles are guides: the game doesn't draw them. Drag to look around.",
-  "whoIsWho": "This class in front, a stock player behind",
-  "race": "Run",
-  "jump": "Jump",
-  "playAbility": "Play {{name}}",
-  "abilityN": "ability {{n}}",
-  "playTrigger": "{{name}} trigger",
-  "cooldown": "Ready again after {{secs}} s",
-  "readyIn": "ready in {{secs}} s",
-  "secs": "{{n}} s",
   "note": {
     "fxCap": "Some effects were skipped: a shot sends 6 effect messages at most, a player 60 a second.",
     "projCap": "No more projectiles: {{n}} at once at most.",
@@ -96,7 +83,7 @@
       "speed": "runs at {{pct}} % speed for {{secs}} s.",
       "invisible": "{{pct}} % visible for {{secs}} s.",
       "power": "{{mult}} times the damage for {{secs}} s.",
-      "armor": "{{n}} armor.",
+      "armor": "{{n}} armor, {{max}} at most.",
       "ammo": "{{n}} × a clip of spare ammo.",
       "double_jump": "{{n}} more in the air.",
       "wall_climb": "holding forward and jump at a wall climbs it at {{n}} units a second.",
@@ -104,6 +91,23 @@
       "auraHurt": "{{n}} damage a second to enemies within {{r}} units.",
       "scream": "enemies within {{r}} units run at {{pct}} % speed for {{secs}} s, their screens shaking.",
       "screamFreeze": "enemies within {{r}} units can't move for {{secs}} s, their screens shaking."
-    }
-  }
+    },
+    "full": "The clip is full ({{n}}): the game wouldn't reload.",
+    "reloading": "Reloading: {{secs}} s.",
+    "refilled": "Out of ammo. Filled up again here.",
+    "gotShot": "After three 30 damage hits (the last in the head) and a blast: {{mine}} health left, a stock player {{stock}}.",
+    "deflects": "Projectiles turn back to whoever fired them.",
+    "lasts": "It lasts {{secs}} s."
+  },
+  "said": {
+    "bounce": "bounce {{n}}",
+    "sticks": "sticks",
+    "rests": "waits",
+    "armed": "armed"
+  },
+  "aimHead": "Head",
+  "reloadIn": "reloading {{secs}} s",
+  "getShot": "Get shot",
+  "getShotNote": "Three 30 damage hits and a blast, beside a stock player",
+  "onThem": "(the one hit)"
 }

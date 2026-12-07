@@ -19,7 +19,7 @@
   "fromCommunity": "Installed from Community. Make your own copy to change it.",
   "remix": "Make my copy",
   "remixed": "Made your own copy.",
-  "removeAsk": "Remove {{name}}? Modes that offer it won't have it any more.",
+  "removeAsk": "Remove {{name}}? Modes won't have it any more, once you save.",
   "saved": "Saved.",
   "typeNumber": "Type a number.",
   "busy": {
@@ -516,10 +516,7 @@
     }
   },
   "state": {
-    "off": "Not in any mode yet",
-    "one": "On in {{mode}}",
-    "some_one": "On in {{count}} mode",
-    "some_other": "On in {{count}} modes"
+    "off": "Not in any mode yet"
   },
   "turnedOn": "Saved. {{name}} is on in {{mode}}.",
   "turnedOff": "{{name}} is out of {{mode}}.",
@@ -581,5 +578,9 @@
     "low_health": "When low on health",
     "death": "When they die",
     "timer": "Every few seconds"
-  }
+  },
+  "options": "Options",
+  "removedNote": "{{name}} is removed once you save.",
+  "slotsLeft_one": "{{count}} of {{max}} left",
+  "slotsLeft_other": "{{count}} of {{max}} left"
 }

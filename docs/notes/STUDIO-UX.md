@@ -57,3 +57,64 @@ changed; what's left is at the end.
    flame cone: each draws its trails and the server log stays quiet.
 3. A mode made in Game Mode Studio: turn a class on from Class Studio, build the mode again, the
    class is still offered.
+
+## Round two (2026-12-07, branch ui-120): Weapon Studio and the shared parts
+
+The three-step strip is one line (the name, where it's on, the one thing to do next); the range and the
+charts are tabs; labels and controls share a line; what was typed as a path is picked. Class Studio's
+pages are redesigned on class-ux; StudioHead, useHead, Popover, FilePick and PreviewBoundary are for it too.
+
+### What each setting changes in the preview
+
+`tests/range-fields.spec.ts` changes each one and checks the range comes out different. "Live" is at
+once, with the camera kept; after a moment the range plays the change by itself (no sound).
+
+| Setting | What's seen | Before | Now |
+|---|---|---|---|
+| Kind, Works like, fire mode and pace (auto base) | the gun in hand, its sounds, kick | after the server's check | live (pickBase, the app's own rule) |
+| In your hands / others' hands | first person / side view; Model tab | the gun vanished while loading | live, the last one stays up meanwhile |
+| On the ground | Model tab | not shown | shown |
+| Sounds | heard when fired or reloaded | yes | yes; the pickers play them |
+| Damage, headshot, distance, reach | hits and numbers | headshot only by luck | Aim: Head |
+| Clip, spare ammo, reload time | an ammo counter; it runs dry and reloads | nothing | live |
+| Time between shots, fire mode, burst | pace | clicks ignored the pace | kept |
+| Recoil, zoom | the view | yes | yes |
+| Spread, cone, pattern, pellets, stance | where shots land | only in the dots | a circle at the target, the cone from the side; the shooter runs, jumps, ducks |
+| Walk speed | stride and sway while Moving | nothing | live |
+| Shoots, speed, drop, model, blast, effect | the shot | yes | yes |
+| Projectile physics | the flight | yes | yes; bounces and sticking are labeled |
+| Ricochet, chain, cone, heal | the bullets | yes | yes |
+| Wall pass | said (the range's wall is too thick) | said | said |
+| Effects, each kind and number | drawn | yes | yes |
+| Powers, each kind and number | done or said | double jump, climb and aura not for weapons; "for you" powers shown wrong in the form | done or said |
+| Item: how used, powers, sound | picked up and used | yes | yes |
+| Class: speed, jump, gravity, abilities, reactions | Run, Jump, their buttons | yes | yes, by themselves after an edit |
+| Class: health, armor, helmet, knockback | Get shot, beside a stock player | nothing | live |
+| Class: first weapon | in its hands | nothing | live (stock guns) |
+| Price, who may buy, modes, limits, bots, names | can't be seen | - | - |
+
+### Where one setting overrides another
+
+Said under the setting (`weapons/pairs.ts`): bounces before sticking, a fuse and hits, lifetime shorter
+than the fuse or the return, remote and zoom or alt-fire powers, mines with a fuse, piercing before
+sticking, orbiting over everything else, flame cones over bullets.
+
+### The weapon icon (`hud`)
+
+It works: a .spr of at least 170 x 45; the app writes sprites/weapon_lsw_<name>.txt pointing at its top
+left corner for the plain and the picked icon, the plugin sends both files and renames the HUD entry.
+Make sprite started at 64 x 64, which is too small: it starts at 176 x 48 there now (its sizes go by 8).
+
+### Left
+
+- A knockback power on a bullet pushes from where it hit: above the middle, that's mostly down, so its
+  Up does little (plugin, as it was).
+- A weapon's name may be 24 letters, its logic graph's id has room for 20 of them: two that start alike
+  now get told (they silently shared one).
+- Building a mode's graph still deletes hand-written lists (round one's note).
+
+### Check in the game
+
+4. A weapon icon made with Make sprite: shown when switching weapons, at 640 x 480 and at a large
+   resolution (the 25th anniversary client), plain and picked.
+5. A custom weapon of each kind with Works like on Automatic is built on the gun the studio shows.

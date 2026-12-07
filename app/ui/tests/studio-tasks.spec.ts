@@ -115,7 +115,7 @@ test("a first gun from one of the game's", async ({ page }) => {
   await expect(page.getByText("Make your first weapon")).toBeVisible();
   await page.getByRole("combobox", { name: /Copy one of the game's guns/ }).selectOption("awp");
   await page.getByRole("alertdialog").getByRole("button", { name: "Make" }).click();
-  await expect(page.getByRole("option", { name: /My AWP.*my_awp/ })).toBeVisible();
+  await expect(page.getByRole("option", { name: /My AWP/ })).toBeVisible();
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect.poll(() => sent.weapons.length).toBe(1);
   expect((sent.weapons[0].weapons as unknown[])[0]).toMatchObject({ name: "my_awp", display: "My AWP", base: "awp", class: "sniper", damage: 115, clip: 10, zoom: 2, projectile: "none" });

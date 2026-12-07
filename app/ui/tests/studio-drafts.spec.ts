@@ -34,13 +34,13 @@ const recover = (page: Page) => page.locator(".tools-draft").getByRole("button",
     await page.locator(`[data-starter="${s.starter}"]`).click();
     await page.getByRole("alertdialog").getByRole("textbox").fill("Keep me");
     await page.getByRole("alertdialog").getByRole("button", { name: "Make" }).click();
-    await expect(page.getByRole("option", { name: /Keep me.*keep_me/ })).toBeVisible();
+    await expect(page.getByRole("option", { name: /Keep me/ })).toBeVisible();
     await expect.poll(() => kept[s.studio]?.data.list, { timeout: 25_000 }).toContainEqual(expect.objectContaining({ name: "keep_me" }));
     // (closed without saving)
     await start(page, s.studio);
     await expect(page.getByRole("option", { name: /Keep me/ })).toHaveCount(0);
     await recover(page).click();
-    await expect(page.getByRole("option", { name: /Keep me.*keep_me/ })).toBeVisible();
+    await expect(page.getByRole("option", { name: /Keep me/ })).toBeVisible();
     await page.getByRole("button", { name: "Save", exact: true }).click();
     await expect.poll(() => (sent[s.studio][0]?.[s.studio] as { name: string }[])?.some((x) => x.name === "keep_me")).toBe(true);
     await expect.poll(() => kept[s.studio]).toBeUndefined();
