@@ -43,6 +43,7 @@ export class RangeStage {
   private orbit: OrbitControls;
   private fx: FxLayer;
   private set = new THREE.Group();
+  private kept = new THREE.Group();
   private people = new Map<number, Person>();
   private projs = new Map<number, { o: THREE.Object3D; fig?: Figure; spin: number }>();
   private nums: Num[] = [];
@@ -105,6 +106,12 @@ export class RangeStage {
     this.hands.add(this.handRoot);
     this.fx = new FxLayer(() => this.wake(), calm);
     this.root.add(this.set, this.fx.group);
+    // (a blast's guide and an aura's are made and thrown away: one hidden copy of each keeps their
+    // shaders, which were built again at every explosion)
+    this.kept.visible = false;
+    this.kept.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(1, 0, 0)]), new THREE.LineDashedMaterial()).computeLineDistances());
+    this.kept.add(new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.1, depthWrite: false })));
+    this.root.add(this.kept);
     this.orbit = new OrbitControls(this.cam, canvas);
     this.orbit.enabled = false;
     this.orbit.enablePan = false;
@@ -706,6 +713,7 @@ export class RangeStage {
     this.guides.forEach((g) => this.drop(g.o));
     if (this.auraGuide) this.drop(this.auraGuide);
     for (const o of [...this.set.children]) this.drop(o);
+    this.drop(this.kept);
     this.viewFig?.dispose();
     this.itemFig?.dispose();
     this.fx.dispose();
