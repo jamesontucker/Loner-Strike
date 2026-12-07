@@ -173,6 +173,8 @@ fn main() {
             if let Some(res) = tauri::Manager::path(app).resolve("catalog", tauri::path::BaseDirectory::Resource).ok().and_then(|p| p.parent().map(std::path::Path::to_path_buf)) {
                 hamguard::init(res);
             }
+            // a clip the app was quit in the middle of making: the game's settings put back
+            tools::clip::tidy_at_start();
             // AI Conversation's llama-server: only while it's on and a game is hosted here
             smartchat::watch(state.clone());
             // Play voice: the host's microphone, only while it's on and the game hosts a map
