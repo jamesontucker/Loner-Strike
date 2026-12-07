@@ -81,13 +81,14 @@ pub fn status(local_game: &Path, server_game: &Path) -> Vec<Value> {
 
 const GM: &str = "addons/amxmodx/configs/gamemodes";
 
-fn read_text(p: &Path) -> String {
+/// (UTF-8 since 1.2, with Latin-1 lines from before: sys::game_text)
+fn read_latin1(p: &Path) -> String {
     std::fs::read(p).map(|b| crate::sys::game_text(&b)).unwrap_or_default()
 }
 
 /// The server's modes (modes.ini): (id, shown name).
 fn modes(server_game: &Path) -> Vec<(String, String)> {
-    read_text(&server_game.join(GM).join("modes.ini"))
+    read_latin1(&server_game.join(GM).join("modes.ini"))
         .lines()
         .filter_map(|l| {
             let t = l.trim();
@@ -116,7 +117,7 @@ fn cfg_list(text: &str) -> Option<Vec<String>> {
 /// waves.ini section, Last Stand's built-in table when it has none; "precache": its cfg's
 /// ls_creature_precache list) and what it lists. Modes that load every type aren't here.
 pub fn limiting_modes(server_game: &Path) -> Vec<Value> {
-    let waves = super::creatures::parse_waves(&read_text(&server_game.join(super::creatures::WAVES_REL)));
+    let waves = super::creatures::parse_waves(&read_latin1(&server_game.join(super::creatures::WAVES_REL)));
     let mut out = Vec::new();
     for (id, name) in modes(server_game) {
         let section = waves.iter().find(|w| w.mode == id).cloned();
@@ -125,7 +126,7 @@ pub fn limiting_modes(server_game: &Path) -> Vec<Value> {
             out.push(json!({"id": id, "name": name, "how": "waves", "types": super::creatures::wave_types(&w, 1000)}));
             continue;
         }
-        if let Some(list) = cfg_list(&read_text(&server_game.join(GM).join(format!("{id}.cfg")))) {
+        if let Some(list) = cfg_list(&read_latin1(&server_game.join(GM).join(format!("{id}.cfg")))) {
             out.push(json!({"id": id, "name": name, "how": "precache", "types": list}));
         }
     }
@@ -147,7 +148,7 @@ pub fn add_to_mode(server_game: &Path, mode: &str, types: &[String]) -> Result<V
     }
     let (path, new) = if m["how"] == "waves" {
         let path = server_game.join(super::creatures::WAVES_REL);
-        let old = read_text(&path);
+        let old = read_latin1(&path);
         let mut w = super::creatures::parse_waves(&old).into_iter().find(|w| w.mode == mode).unwrap_or_else(super::creatures::laststand_default);
         for r in w.rows.iter_mut() {
             let total: u32 = r.mix.iter().map(|(_, n)| *n).sum();
@@ -158,7 +159,7 @@ pub fn add_to_mode(server_game: &Path, mode: &str, types: &[String]) -> Result<V
         (path, super::creatures::write_waves(&old, &w))
     } else {
         let path = server_game.join(GM).join(format!("{mode}.cfg"));
-        let old = read_text(&path);
+        let old = read_latin1(&path);
         let mut list: Vec<String> = have.clone();
         list.extend(add.iter().cloned());
         let line = format!("ls_creature_precache \"{}\"", list.join(" "));
@@ -465,19 +466,19 @@ mod tests {
         assert!(!lim[0]["types"].as_array().unwrap().contains(&json!("qa_crawler")));
         // Last Stand with no section: its own lineup, own_rounds, other sections byte for byte
         assert_eq!(add_to_mode(&server, "laststand", &["qa_crawler".into()]).unwrap(), vec!["qa_crawler"]);
-        let text = read_text(&server.join(super::super::creatures::WAVES_REL));
+        let text = read_latin1(&server.join(super::super::creatures::WAVES_REL));
         assert!(text.starts_with(other), "{text}");
         let ls = super::super::creatures::parse_waves(&text).into_iter().find(|w| w.mode == "laststand").unwrap();
         assert!(ls.own_rounds);
         assert_eq!(ls.rows[0].mix, vec![("zombie".to_string(), 100), ("qa_crawler".into(), 10)]);
         // the cfg list: only its line changes
         assert_eq!(add_to_mode(&server, "zday", &["qa_crawler".into()]).unwrap(), vec!["qa_crawler"]);
-        assert_eq!(read_text(&gm.join("zday.cfg")), "// zday\nmp_roundtime 3\nls_creature_precache \"zombie runner qa_crawler\"\nsv_gravity 800\n");
+        assert_eq!(read_latin1(&gm.join("zday.cfg")), "// zday\nmp_roundtime 3\nls_creature_precache \"zombie runner qa_crawler\"\nsv_gravity 800\n");
         // both list it now; again: nothing written
         assert!(limiting_modes(&server).iter().all(|m| m["types"].as_array().unwrap().contains(&json!("qa_crawler"))));
         assert!(add_to_mode(&server, "laststand", &["qa_crawler".into()]).unwrap().is_empty());
         assert!(add_to_mode(&server, "zday", &["qa_crawler".into()]).unwrap().is_empty());
-        assert_eq!(read_text(&server.join(super::super::creatures::WAVES_REL)), text);
+        assert_eq!(read_latin1(&server.join(super::super::creatures::WAVES_REL)), text);
         // a mode that loads everything isn't one to add to
         assert!(add_to_mode(&server, "open", &["qa_crawler".into()]).is_err());
         let _ = std::fs::remove_dir_all(&root);

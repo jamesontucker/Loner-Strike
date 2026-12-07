@@ -31,7 +31,8 @@ use std::path::Path;
 /// weapons.ini).
 pub const ID: &str = "own:classes";
 
-fn read_text(p: &Path) -> String {
+/// (UTF-8 since 1.2, with Latin-1 lines from before: sys::game_text)
+fn read_latin1(p: &Path) -> String {
     std::fs::read(p).map(|b| crate::sys::game_text(&b)).unwrap_or_default()
 }
 
@@ -56,13 +57,13 @@ pub fn sections(text: &str) -> BTreeMap<String, String> {
 
 /// The player's own classes on this computer (their part of classes.ini, not installed blocks).
 pub fn own(local_game: &Path) -> BTreeMap<String, String> {
-    sections(&cp::split_blocks(&read_text(&local_game.join(FILE_REL))).0)
+    sections(&cp::split_blocks(&read_latin1(&local_game.join(FILE_REL))).0)
 }
 
 /// What one server has of the player's classes: [{name, state}].
 pub fn status(local_game: &Path, server_game: &Path) -> Vec<Value> {
     let mine = own(local_game);
-    let (user, blocks) = cp::split_blocks(&read_text(&server_game.join(FILE_REL)));
+    let (user, blocks) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
     let theirs = sections(&user);
     let sent = blocks.iter().find(|b| b.id == ID).map(|b| sections(&b.body)).unwrap_or_default();
     let mut out: Vec<Value> = Vec::new();
@@ -93,7 +94,7 @@ pub fn carry(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<St
         return Err(Msg::new("tools.classes.send.badId", "That can't be named in classes.ini.").en());
     }
     let mine = own(local_game);
-    let (server_user, _) = cp::split_blocks(&read_text(&server_game.join(FILE_REL)));
+    let (server_user, _) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
     let theirs = sections(&server_user);
     super::classkind::drop_block(server_game, id)?;
     let mut names: Vec<String> = Vec::new();
@@ -143,7 +144,7 @@ pub fn carry(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<St
         wrote.push(rel.clone());
     }
     let p = server_game.join(FILE_REL);
-    let (user, mut blocks) = cp::split_blocks(&read_text(&p));
+    let (user, mut blocks) = cp::split_blocks(&read_latin1(&p));
     let b = format!(
         "; >>> from {id}\n; types: {}\n{}{}{}; <<< end {id}\n",
         names.join(" "),
@@ -172,7 +173,7 @@ pub fn send(local_game: &Path, server_game: &Path, add: &[String], remove: &[Str
             return Err(Msg::new("tools.classes.send.notYours", "{{name}} isn't one of your classes.").arg("name", n).en());
         }
     }
-    let (_, blocks) = cp::split_blocks(&read_text(&server_game.join(FILE_REL)));
+    let (_, blocks) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
     let before: BTreeSet<String> = blocks.iter().find(|b| b.id == ID).map(|b| sections(&b.body).into_keys().collect()).unwrap_or_default();
     let drop: BTreeSet<String> = remove.iter().map(|n| n.to_ascii_lowercase()).collect();
     let mut want: BTreeSet<String> = before.into_iter().filter(|n| mine.contains_key(n)).collect();
