@@ -17495,7 +17495,15 @@ bool:says_yes(const said[])
 	new ret
 	if (!g_Regex || g_RxSayYes < REGEX_OK || contain(said, "?") != -1 || count_words(said) > 6)
 		return false
-	return regex_match_c(said, g_RxSayYes, ret) > 0 && regex_match_c(said, g_RxRefuse, ret) <= 0
+	if (regex_match_c(said, g_RxSayYes, ret) <= 0)
+		return false
+	// ("no problem" is a yes: its "no" doesn't turn anything down)
+	new rest[192]
+	copy(rest, charsmax(rest), said)
+	strtolower(rest)
+	replace_all(rest, charsmax(rest), "no problem", "ok")
+	replace_all(rest, charsmax(rest), "no prob", "ok")
+	return regex_match_c(rest, g_RxRefuse, ret) <= 0
 }
 
 // Said to an order the bot isn't doing: a yes, or on Always a no
