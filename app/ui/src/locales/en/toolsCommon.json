@@ -635,8 +635,6 @@
     "turnOn": "Add to a mode…",
     "try": "Try it in game",
     "play": "Start a game",
-    "steps": "Getting it into the game",
-    "done": "(done)",
     "previewFailed": "The preview can't show this right now. Your changes are safe.",
     "tryAgain": "Try again",
     "playFile": "Play {{file}}",

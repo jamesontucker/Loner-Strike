@@ -159,30 +159,6 @@ export function useHead({ modes, onIn, part, saved, live, loaded, busy, trying, 
   return { state, action };
 }
 
-export type Step = { title: string; done: boolean; /** what it says, and what to press */ children: ReactNode };
-
-/** The way into the game, step by step (the older head: Class Studio until it uses StudioHead). */
-export function GameSteps({ steps }: { steps: Step[] }) {
-  return (
-    <ol className="sk-steps" aria-label={tx("kit.steps")}>
-      {steps.map((s, i) => (
-        <li key={i} className={s.done ? "done" : ""} data-done={s.done}>
-          <span className="sk-step-n" aria-hidden="true">
-            {s.done ? "✓" : i + 1}
-          </span>
-          <div>
-            <strong>
-              {s.title}
-              {s.done && <span className="sr-only"> {tx("kit.done")}</span>}
-            </strong>
-            {s.children}
-          </div>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 /** Mode ids picked from the game's modes, as chips (a "modes" field: empty is every mode). */
 export function ModesField({ value, modes, label, empty, onChange }: { value: string; modes: { id: string; name: string }[]; label: string; empty: string; onChange: (v: string) => void }) {
   const list = value.split(/[\s,]+/).filter(Boolean);

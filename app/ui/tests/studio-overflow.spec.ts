@@ -43,7 +43,16 @@ async function open(page: Page, studio: string) {
   await fakeStudios(page);
   await fakeModels(page);
   await page.goto(`/tools-dev.html?open=${studio}`);
-  await expect(page.locator("button.cs-item").first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator(studio === "classes" ? ".cl-tabs" : "button.cs-item").first()).toBeVisible({ timeout: 30_000 });
+}
+/** Class Studio's tabs; the other studios have one long form. */
+const parts = (studio: string) => (studio === "classes" ? ["look", "stats", "weapons", "abilities", "where"] : [""]);
+async function part(page: Page, name: string) {
+  if (!name) return;
+  await page.locator(`[data-tab="${name}"]`).click();
+  const slot = page.locator(".cl-slot-btn").first();
+  if (await slot.count()) await slot.click();
+  await page.waitForTimeout(300);
 }
 
 for (const studio of ["weapons", "classes"])
@@ -53,14 +62,18 @@ for (const studio of ["weapons", "classes"])
     const bad: Record<string, string[]> = {};
     for (const item of studio === "weapons" ? [0, 2, 4] : [0, 1]) {
       await page.setViewportSize({ width: 1440, height: 900 });
-      await page.locator("button.cs-item").nth(item).click();
-      await page.waitForTimeout(400);
-      await unfold(page);
-      for (let w = 360; w <= 1920; w += 40) {
-        await page.setViewportSize({ width: w, height: 800 });
-        await page.waitForTimeout(40);
-        const o = await outside(page);
-        if (o.length) bad[`item ${item} at ${w}`] = o;
+      await page.locator("button.cs-item, .cl-card").nth(item).click();
+      for (const name of parts(studio)) {
+        await page.setViewportSize({ width: 1440, height: 900 });
+        await part(page, name);
+        await page.waitForTimeout(400);
+        await unfold(page);
+        for (let w = 360; w <= 1920; w += studio === "classes" ? 80 : 40) {
+          await page.setViewportSize({ width: w, height: 800 });
+          await page.waitForTimeout(40);
+          const o = await outside(page);
+          if (o.length) bad[`item ${item} ${name} at ${w}`] = o;
+        }
       }
     }
     // the app's own zoom
@@ -84,8 +97,10 @@ for (const studio of ["weapons", "classes"])
     if (studio === "weapons") await page.locator("button.cs-item").nth(2).click();
     for (const w of [390, 768, 1024, 1280, 1500, 1920]) {
       await page.setViewportSize({ width: w, height: 800 });
+      for (const name of parts(studio)) {
+      await part(page, name);
       await unfold(page);
-      const openers = page.locator(".ws-traits [aria-haspopup]:visible, .ws-traits .cs-model-btn:visible, .ws-traits .info-btn:visible, .ws-show .info-btn:visible, .ws-show [aria-haspopup]:visible, .tl-actionbar [aria-haspopup]:visible");
+      const openers = page.locator(".cl-panel .cs-model-btn:visible, .cl-panel [aria-haspopup]:visible, .cl-head [aria-haspopup=menu]:visible, .ws-traits [aria-haspopup]:visible, .ws-traits .cs-model-btn:visible, .ws-traits .info-btn:visible, .ws-show .info-btn:visible, .ws-show [aria-haspopup]:visible, .tl-actionbar [aria-haspopup]:visible");
       for (let i = 0; i < (await openers.count()); i++) {
         const b = openers.nth(i);
         await b.evaluate((e) => e.scrollIntoView({ block: "center" }));
@@ -95,6 +110,7 @@ for (const studio of ["weapons", "classes"])
         if (o.length) bad.push(`${w}, opener ${i}: ${o.join("; ")}`);
         await page.keyboard.press("Escape");
         await page.mouse.click(2, 2);
+      }
       }
     }
     expect(bad).toEqual([]);

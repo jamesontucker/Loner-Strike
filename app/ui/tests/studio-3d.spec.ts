@@ -28,7 +28,7 @@ async function open(page: Page, studio: "weapons" | "classes") {
   await fakeStudios(page, { weapons: weaponStatus(), classes: classStatus() });
   await fakeModels(page);
   await page.goto(`/tools-dev.html?open=${studio}`);
-  await expect(page.getByRole("option").first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator("[role=option], .cl-switch").filter({ visible: true }).first()).toBeVisible({ timeout: 30_000 });
   await expect(page.locator(".rg-view canvas")).toBeVisible({ timeout: 30_000 });
   await expect(page.locator(".rg-wait")).toHaveCount(0);
 }
@@ -139,7 +139,9 @@ for (const studio of ["weapons", "classes"] as const)
     await open(page, studio);
     const view = ".rg-view", canvas = ".rg-view canvas";
     if (studio === "weapons") await seg(page, "Side view").click();
-    await page.waitForTimeout(800);
+    else await page.getByRole("tab", { name: "Stats" }).click();
+    // (the models' little pictures are drawn by then)
+    await page.waitForTimeout(studio === "weapons" ? 800 : 4000);
     const first = await camera(page, view);
     await drag(page, canvas, 140);
     const turned = await camera(page, view);
