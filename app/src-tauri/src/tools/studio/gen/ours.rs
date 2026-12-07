@@ -274,12 +274,13 @@ mod tests {
             assert!(s.contains("= _:dmg // price") && s.contains("if (equal(name, \"plasma\"))"));
             assert!(s.contains("lsg_cw_call(\"api_take\", ") && s.contains(", \"plasma\")"));
             assert!(s.contains("lsg_cw_call(\"api_has\", ") && s.contains(", \"disc\")"));
-            assert!(s.contains("lsg_cw_held(ctx[") && s.contains("lsg_cw_holding(ctx[") && s.contains("lsg_cw_menu(ctx["));
+            // (a debug plugin keeps a node's inputs in locals first, for the watch values)
+            assert!(s.contains("lsg_cw_held(ctx[") && s.contains("lsg_cw_holding(ctx[") && s.contains(if debug { "lsg_cw_menu(lsi" } else { "lsg_cw_menu(ctx[" }), "{s}");
             // Taken is wired: kept where it's read
             assert!(s.lines().any(|l| l.trim_start().starts_with("g_lsgOut[") && l.ends_with("] = r")), "{s}");
             // the text is an argument, never the format
-            assert!(s.contains(", 1, \"%s %s\", \"nice 100%s\", lsg_cw_held("), "{s}");
-            assert!(s.contains(", 0, \"%s\", fmt(\"I paid %s\""), "{s}");
+            assert!(s.contains(if debug { "lsg_bot_say(lsi0, 1, \"%s %s\", lsi1, lsi2)" } else { ", 1, \"%s %s\", \"nice 100%s\", lsg_cw_held(" }), "{s}");
+            assert!(s.contains(if debug { "lsg_bot_say(lsi0, 0, \"%s\", lsi1)" } else { ", 0, \"%s\", fmt(\"I paid %s\"" }), "{s}");
             assert!(!s.contains("native lsw_") && !s.contains("native botchat_"));
         }
     }
