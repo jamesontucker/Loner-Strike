@@ -138,7 +138,8 @@ export class RangeStage {
     const kinds = new Set<string>(["muzzle"]), files: string[] = [];
     const texts = sim.setup.cls ? [...sim.setup.cls.abilities.map((a) => a.fx), ...Object.entries(sim.setup.cls.triggers).filter(([k]) => k.startsWith("fx_")).map(([, v]) => v)] : sim.setup.all.flatMap((x) => (x === w || more(w ?? x, "proj_split") === x.name ? Object.entries(x.more ?? {}).filter(([k]) => k.startsWith("fx_")).map(([, v]) => v) : []));
     for (const t of texts) for (const m of t.matchAll(/(?:^|\|)\s*(\w+)|sprite=(\S+)/g)) m[2] ? files.push(m[2]) : kinds.add(m[1]);
-    if (w?.effect === "explode") kinds.add("explosion");
+    const acts = sim.setup.cls ? [...sim.setup.cls.abilities.map((a) => a.behaviors), ...Object.values(sim.setup.cls.triggers)] : [];
+    if (w?.effect === "explode" || acts.some((a) => /\bexplode\b/.test(a))) kinds.add("explosion");
     if (w && Number(more(w, "chain")) > 0) kinds.add("beam");
     if (texts.join().length || w) this.fx.want(kinds, files);
     this.buildSet();
@@ -391,7 +392,7 @@ export class RangeStage {
     const sp = Math.hypot(a.vel[0], a.vel[1]);
     if (a.frozen > t) return { seq: k.pick(0), t: 0, loop: true };
     if (sp > 140) return { seq: k.pick(2) ?? k.pick(1), t: t * Math.min(1.6, sp / 250), loop: true };
-    if (sp > 12 && a.run) return { seq: k.pick(1), t, loop: true };
+    if (sp > 12 && (a.run || a.pace)) return { seq: k.pick(1), t, loop: true };
     return { seq: k.pick(0) ?? k.find(/^idle/i), t, loop: true };
   }
 
@@ -417,7 +418,9 @@ export class RangeStage {
       }
     } else if (s.setup.cls) {
       // follows the player, a little back while something happens
-      const want = three(add(s.me.pos, [0, 24, 34 + Math.min(10, s.me.pos[2] * 0.1)]));
+      // (between the two, when an enemy has stepped up)
+      const near = s.busy && s.target.pos[0] - s.me.pos[0] < 250 && s.target.pos[0] !== s.target.home[0] ? 80 : 0;
+      const want = three(add(s.me.pos, [near, 24, 34 + Math.min(10, s.me.pos[2] * 0.1)]));
       const far = s.busy ? 290 : 150;
       const k = 1 - Math.exp(-real * 5);
       const delta = want.clone().sub(this.follow).multiplyScalar(k);

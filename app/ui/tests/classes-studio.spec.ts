@@ -353,3 +353,27 @@ test("the range: abilities play on the model, with their cooldown; run and jump 
   expect(await page.locator(".ws-show").evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(1);
   expect(errors).toEqual([]);
 });
+
+test("the range: slow runs an enemy at the speed and time asked; explode hurts by its radius and not its owner", async ({ page }) => {
+  const errors = noErrors(page);
+  await fake(page);
+  await fakeModels(page);
+  const wizard = cls("wizard", { display: "Wizard", abilities: [slot("flashlight", { behaviors: "slow time=3 factor=0.4", name: "Chill", cd: 0 }), slot("nightvision", { behaviors: "explode radius=150 damage=80", name: "Blast", cd: 0 }), slot("spray")], triggers: { on_death: "explode radius=200 damage=60" } });
+  await page.route("**/api/tools/classes", (r) => json(r, { ...status(), classes: [wizard] }));
+  await page.goto("/tools-dev.html?open=classes");
+  await page.getByRole("option", { name: /Wizard/ }).first().click();
+  const range = page.getByTestId("range");
+  await expect(page.locator(".rg-wait")).toHaveCount(0);
+  await range.getByRole("button", { name: /Play Chill/ }).click();
+  await expect(range.getByRole("status")).toContainText("runs at 40 % speed for 3 s");
+  await expect(page.locator(".rg-view")).toHaveAttribute("data-state", "idle", { timeout: 20_000 });
+  await range.getByRole("button", { name: /Play Blast/ }).click();
+  await expect(range.getByRole("status")).toContainText("Blast radius 150 units");
+  await expect(page.locator(".rg-num")).toHaveCount(1);
+  await expect(page.locator(".rg-view")).toHaveAttribute("data-state", "idle", { timeout: 20_000 });
+  // at the class itself: the enemy near is hurt, the class isn't
+  await range.getByRole("button", { name: "Death trigger" }).click();
+  await expect(range.getByRole("status")).toContainText("Blast radius 200 units");
+  await expect(page.locator(".rg-num")).toHaveCount(1);
+  expect(errors).toEqual([]);
+});

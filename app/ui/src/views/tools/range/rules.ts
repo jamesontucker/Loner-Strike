@@ -61,7 +61,7 @@ const AB_DEFAULTS: Record<string, [number, number, number, boolean?]> = {
   spawn: [0, 4, 30], dash: [700, 120, 0], jetpack: [380, 1.5, 0], speed: [10, 1.4, 0, true], invisible: [10, 20, 0, true], power: [15, 4, 0, true], armor: [25, 0, 100, true], ammo: [1, 0, 0, true], double_jump: [1, 268, 0, true],
   wall_climb: [200, 0, 0, true], aura: [5, 0, 200], scream: [300, 0.3, 2],
 };
-const A_TIME = new Set(["freeze", "shield", "mark", "charge", "speed", "invisible", "power"]);
+const A_TIME = new Set(["freeze", "slow", "shield", "mark", "charge", "speed", "invisible", "power"]);
 
 export function parseBehaviors(text: string | undefined, max = 4): Ab[] {
   return entries(text)
