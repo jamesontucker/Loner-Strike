@@ -4,6 +4,7 @@
 //! decide who or what (a SteamID, a folder) are refused when they can't be shown in full.
 
 use serde_json::Value;
+use std::path::Path;
 
 /// The longest question (a longer one can't be read in a dialog, so it isn't asked).
 pub const MAX: usize = 2400;
@@ -80,12 +81,30 @@ pub fn question(text: &str) -> Result<String, String> {
     Ok(text.chars().map(|c| if hidden(c) { '\u{FFFD}' } else { c }).collect())
 }
 
+/// A path on another computer, or a device: looking at one makes this computer contact that
+/// address (and, on Windows, sign in to it), so it's refused before anything touches it. Two
+/// leading slashes or backslashes in any mix (`\\server\x`, `//server/x`, `\\?\UNC\`, `\\.\`), or
+/// anything but a plain drive on Windows; the folders that mount other computers elsewhere.
+pub fn network_or_device(path: &str) -> bool {
+    use std::path::{Component, Prefix};
+    let slash = |c: char| c == '/' || c == '\\';
+    let start: Vec<char> = path.chars().take(2).collect();
+    let low = path.to_ascii_lowercase();
+    start.len() == 2 && start.iter().all(|c| slash(*c))
+        || low.starts_with("\\??")
+        || Path::new(path).components().any(|c| matches!(c, Component::Prefix(p) if !matches!(p.kind(), Prefix::Disk(_))))
+        || low.starts_with('/') && low.split('/').find(|p| !p.is_empty() && *p != ".").is_some_and(|p| ["net", "dev", "proc", "network"].contains(&p))
+}
+
 /// A folder to add, exactly as it's asked about and then used: absolute, shown in full, nothing
 /// hidden in it, and not read differently by the route (sys::clean_path trims what's typed).
 pub fn folder(dir: &str) -> Result<String, String> {
     let bad = |why: &str| Err(format!("That folder can't be used here: {why}."));
-    if dir.is_empty() || !std::path::Path::new(dir).is_absolute() {
-        return bad("give its full path");
+    if network_or_device(dir) {
+        return bad("only one on this computer's own drives can be");
+    }
+    if dir.is_empty() || !Path::new(dir).is_absolute() || Path::new(dir).components().any(|c| c == std::path::Component::ParentDir) {
+        return bad("give its full path, with no ..");
     }
     if dir.chars().count() > MAX_PATH {
         return bad("its path is too long to show the person");
@@ -96,9 +115,14 @@ pub fn folder(dir: &str) -> Result<String, String> {
     Ok(dir.to_string())
 }
 
-/// A folder as it really is on disk (links followed), for `folder` and the route.
+/// A folder as it really is on disk (links followed), for `folder` and the route: what was typed
+/// is checked before anything looks at it, and where it leads is checked again.
 pub fn resolve_folder(dir: &str) -> Result<String, String> {
-    let p = crate::sys::canonical(std::path::Path::new(&crate::sys::clean_path(dir))).map_err(|_| "That folder isn't there.".to_string())?;
+    if network_or_device(dir) {
+        return folder(dir);
+    }
+    let typed = folder(&crate::sys::clean_path(dir))?;
+    let p = crate::sys::canonical(Path::new(&typed)).map_err(|_| "That folder isn't there.".to_string())?;
     if !p.is_dir() {
         return Err("That folder isn't there.".into());
     }
@@ -145,6 +169,17 @@ mod tests {
             assert!(folder(bad).is_err(), "{bad:?}");
         }
         assert!(resolve_folder("/no/such/folder/here").is_err());
+        // another computer's, or a device: refused as typed, without looking
+        for bad in [
+            r"\\192.0.2.1\share", "//192.0.2.1/share", r"\/192.0.2.1/share", r"/\192.0.2.1\share", r"\\?\UNC\192.0.2.1\share", r"\\?\C:\x", r"\\.\pipe\x", r"\??\UNC\x",
+            "\"\\\\192.0.2.1\\share\"", " //192.0.2.1/share ", "/net/192.0.2.1/x", "/NET/x", "/./net/x", "/dev/null", "///x",
+        ] {
+            let at = std::time::Instant::now();
+            assert!(resolve_folder(bad).is_err() && folder(bad).is_err(), "{bad}");
+            assert!(at.elapsed() < std::time::Duration::from_millis(500), "{bad} was looked for");
+        }
+        assert!(network_or_device(r"\\x") && network_or_device("/\\x") && !network_or_device("/networks/x") && !network_or_device("/home/net") && !network_or_device(r"C:\hlds"));
+        assert!(folder(&format!("{root}a/../net/x")).is_err());
         let d = std::env::temp_dir();
         assert_eq!(resolve_folder(&format!(" {}/ ", d.display())).unwrap(), crate::sys::canonical(&d).unwrap().to_str().unwrap());
     }

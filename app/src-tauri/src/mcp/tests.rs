@@ -1620,7 +1620,12 @@ async fn roles_and_imports_ask_naming_the_target() {
     let d = scratch("import").join("x".repeat(70));
     std::fs::create_dir_all(&d).unwrap();
     let real = crate::sys::canonical(&d).unwrap();
-    let typed = format!("{}/../{}/", d.display(), "x".repeat(70));
+    let typed = format!("{}/", d.display());
+    for bad in [r"\\192.0.2.1\share", "//192.0.2.1/share", "relative", "/net/x"] {
+        let r = call_tool(&no, "app_call", json!({"method": "POST", "path": "/api/servers/import", "body": {"dir": bad}})).await;
+        assert_eq!(r["isError"], true, "{bad}");
+    }
+    assert_eq!(no.asked.lock().unwrap().len(), 3, "refused before asking");
     let _ = call_tool(&no, "app_call", json!({"method": "POST", "path": "/api/servers/import", "body": {"dir": typed}})).await;
     assert!(said(3).contains(&format!("\"{}\"", real.display())) && !said(3).contains(".."), "{}", said(3));
     let _ = call_tool(&no, "app_call", json!({"method": "POST", "path": "/api/servers/mine/delete", "target": "game"})).await;
