@@ -298,6 +298,7 @@ new Float:g_TWork[33][3], Float:g_TDoor[33][3]
 new Float:g_PFrom[33][3], Float:g_PTo[33][3]
 new Float:g_PlanS[33], Float:g_PlanA[33]               // where along its opening the block it's bringing goes, and how long it is
 new g_Bought[33]                                       // shop items bought this round (bits)
+new Float:g_PlanTop[33], bool:g_Here                  // how high the wall will be there; find_slot for a block that's there
 new bool:g_SlotFront                                   // find_slot's last place is in front of the wall (a gap shorter than the block)
 new Float:g_GapAt
 new g_ZTarget[33], Float:g_ZUntil[33], bool:g_ZBash[33], Float:g_ZAt[33][3]
@@ -829,13 +830,9 @@ Float:room_needed()
 	for (new p = 1; p <= MaxClients; p++)
 		if (is_user_connected(p) && get_user_team(p) == USER_HUMAN)
 			n++
-	// (worked out a second or two into the map, most of the bots not in yet: the number to come)
-	new quota = get_cvar_pointer("bot_quota")
-	if (quota)
-		n = max(n, (get_pcvar_num(quota) + 1) / 2)
 	if (n >= get_pcvar_num(g_pSplit))
 		n = (n + 1) / 2
-	return floatclamp(float(max(n, 3)) * 5000.0, 22000.0, 60000.0)
+	return floatclamp(float(max(n, 3)) * 5000.0, 16000.0, 60000.0)
 }
 
 // (not the spawn itself: a base there walls the spawn's way out, which servers don't allow)
@@ -2312,8 +2309,14 @@ pick_job(id, Float:now)
 	{
 		val[o] = -1.0
 		new need = op_need(o)
-		if (!need || (outer && g_OpInner[k][o]))
+		if (!need)
 			continue
+		// (a second wall only once the first are up - or with no block that fits what's left of those)
+		if (outer && g_OpInner[k][o])
+		{
+			val[o] = 0.01 * float(need)
+			continue
+		}
 		val[o] = float(need) / float(1 + g_Workers[g_S][o]) + random_float(0.0, 2.0)
 		if (late && op_gap(o, 0) >= 0)
 			val[o] += 6.0
@@ -2440,6 +2443,7 @@ pick_job(id, Float:now)
 	}
 	g_PlanS[id] = slotS
 	g_PlanA[id] = turn_along(b, best)
+	g_PlanTop[id] = slotBase + turn_tall(b, best)
 	g_BState[b] = B_TAKEN
 	g_BBy[b] = id
 	g_TBlk[id] = b
@@ -2782,19 +2786,20 @@ bool:find_slot(id, b, o, &Float:bestS, &Float:bestBase)
 	new Float:along = g_BTurn[b][r][axis == 0 ? 0 : 1]
 	new Float:width = g_OpA1[k][o] - g_OpA0[k][o]
 	new cells = g_Cells[g_S][o]
-	// (the wall as it'll be: the cells a teammate's block is on its way to count as full)
+	// (the wall as it'll be, with the blocks teammates are bringing in it: the next one goes on top. One
+	// that's there with its block takes the lowest place, whoever else is still on the way)
 	new Float:h[CELLS]
 	for (new c = 0; c < cells; c++)
 		h[c] = g_H[g_S][o][c]
 	for (new p = 1; p <= MaxClients; p++)
 	{
-		if (p == id || g_TOp[p] != o || g_BotBase[p] != g_S || (g_Task[p] != T_FETCH && g_Task[p] != T_CARRY))
+		if (g_Here || p == id || g_TOp[p] != o || g_BotBase[p] != g_S || (g_Task[p] != T_FETCH && g_Task[p] != T_CARRY))
 			continue
 		for (new c = 0; c < cells; c++)
 		{
 			new Float:c0 = c * CELL
 			if (h[c] >= 0.0 && c0 + CELL > g_PlanS[p] + 2.0 && c0 < g_PlanS[p] + g_PlanA[p] - 2.0)
-				h[c] = g_OpTop[k][o]
+				h[c] = floatmax(h[c], g_PlanTop[p])
 		}
 	}
 	// the door, as a stretch along the opening
@@ -2806,10 +2811,15 @@ bool:find_slot(id, b, o, &Float:bestS, &Float:bestBase)
 			d1 = floatmax(d1, (c + 1) * CELL)
 		}
 	new Float:bestScore = 999999.0
-	for (new i = 0; i <= cells; i++)
+	for (new i = 0; i <= cells + 3; i++)
 	{
-		// (each cell's start, and the block put flush with the far end)
-		new Float:st = i < cells ? i * CELL : width - along
+		// (each cell's start, the block put flush with the far end, up against either side of the door,
+		// in the middle - a long one pushed into the map's own wall, as people do)
+		new Float:st = i < cells ? i * CELL : i == cells ? width - along : i == cells + 1 ? d0 - along : i == cells + 2 ? d1 : (width - along) * 0.5
+		if (i > cells && i < cells + 3 && d1 <= d0)
+			continue
+		if (st < -160.0 || st + along > width + 224.0)
+			continue
 		if (st + along > d0 && st < d1)
 			continue
 		new Float:base = 0.0, covered, needing
@@ -2885,6 +2895,12 @@ Float:turn_along(b, o)
 	return r < 0 ? 0.0 : g_BTurn[b][r][g_OpAxis[g_Act[g_S]][o] == 0 ? 0 : 1]
 }
 
+Float:turn_tall(b, o)
+{
+	new r = best_turn(b, o)
+	return r < 0 ? 0.0 : g_BTurn[b][r][2]
+}
+
 // A block lying in or right by the door's gap (dropped there, it shuts the builders out)
 bool:blocks_door(b)
 {
@@ -2928,7 +2944,10 @@ start_place(id, bool:afar = false)
 	if (!afar && hand_over(id))
 		return
 	new Float:bestS, Float:bestBase
-	if (!op_need(o) || !find_slot(id, b, o, bestS, bestBase))
+	g_Here = true
+	new bool:fits = op_need(o) > 0 && find_slot(id, b, o, bestS, bestBase)
+	g_Here = false
+	if (!fits)
 	{
 		// (filled up meanwhile: another opening with a place for it - the nearest - or the inner
 		// layer once the walls are up; else it goes back where it came from)
@@ -2960,6 +2979,7 @@ start_place(id, bool:afar = false)
 		g_TOp[id] = other
 		g_PlanS[id] = otherS
 		g_PlanA[id] = turn_along(b, other)
+		g_PlanTop[id] = g_OpTop[k][other]
 		plan_carry(id, b)
 		return
 	}
@@ -3051,6 +3071,7 @@ bool:hand_over(id)
 	// (the place it was bringing it to is the sealer's now)
 	g_PlanS[sl] = o == g_TOp[id] ? g_PlanS[id] : 0.0
 	g_PlanA[sl] = o == g_TOp[id] ? g_PlanA[id] : 0.0
+	g_PlanTop[sl] = g_PlanTop[id]
 	g_Task[sl] = T_CARRY
 	g_TAt[sl] = now
 	g_TUntil[sl] = now + 10.0
