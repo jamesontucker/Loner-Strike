@@ -8,3 +8,4 @@
 .vm-foot { display: flex; gap: 4px; padding-top: 8px; border-top: 1px solid var(--bevel-lo); }
 .vm-foot .btn { white-space: nowrap; }
 .vm-in { display: grid; gap: 10px; }
+.vm-swatch { width: 10px; height: 10px; border-radius: 2px; flex: none; }

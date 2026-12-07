@@ -82,6 +82,7 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
     try {
       st = new RangeStage(box.current!, canvas, over.current!, kits.current, s, {
         tag: (k, vars) => tx(`tag.${k}`, vars),
+        measure: (k, vars) => tx(`m.${k}`, vars),
         words: (k, n) => tx(`said.${k}`, { n: n ?? 0 }),
         onNote: say,
         onSound: sound,
@@ -219,10 +220,10 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
       quiet.current = false;
       const s = sim.current;
       if (!s) return;
-      const { seed, list } = s.recorded();
+      const { seed, list, start } = s.recorded();
       const next = fresh(seed, true);
       if (list[0]) stage.current?.aim(list[0].act);
-      next.play(list);
+      next.play(list, start);
       stage.current?.wake();
     },
     angle: (a) => stage.current?.setAngle(a),
