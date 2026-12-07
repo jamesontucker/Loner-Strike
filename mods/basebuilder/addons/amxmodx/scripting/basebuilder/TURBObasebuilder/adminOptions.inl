@@ -624,7 +624,7 @@ public choosePlayer_2(id, menu, item){
 		case MENU_PASSWORD:{
 			chatPrint(target, PREFIX_LINE, "Admin^3 %s^1 is giving you your password", userName[id]);
 			chatPrint(target, PREFIX_LINE, "Your password:^3 %s", userPassword[target]);
-			chatPrint(id, PREFIX_LINE, "You gave the password^3 %s^1 to^3 %s", userPassword[target], userName[target]);
+			chatPrint(id, PREFIX_LINE, "You gave^3 %s^1 their password", userName[target]);
 		}
 		case MENU_GIVING_VIP:{
 			cmd_execute(id, "messagemode Amount_to_add");

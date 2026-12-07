@@ -1088,11 +1088,10 @@ public client_connect(id){
 	
 	replace_all_string("_", userName[id], sizeof(userName[]));
 		
-	new steam[35], ip[32], pw[33];
+	new steam[35], ip[32];
 	
 	get_user_ip(id, ip, sizeof(ip) - 1, 1);
 	get_user_authid(id, steam, sizeof(steam) - 1);
-	get_user_info(id, "_pw", pw, sizeof(pw) - 1);
 	
 	new day;
 	date(_,_, day);
@@ -1229,7 +1228,7 @@ public client_connect(id){
 
 	if(is_user_connected(id) || !is_user_hltv(id)){
 			
-		logBB(id, LOG_CONNECT, "connect", "joins [steam: %s][ip: %s][pw: %s]", steam, ip, pw);
+		logBB(id, LOG_CONNECT, "connect", "joins [steam: %s][ip: %s]", steam, ip);
 			
 	}
 	
@@ -2303,12 +2302,53 @@ public removeGravity(id){
 	set_pev(id, pev_gravity, 1.0);
 }
 
+// English names for the commands that only have a Polish one (motd/commands.txt lists them)
+new const commandAlias[][2][] = {
+	 { "/account",	"/konto" }
+	,{ "/register",	"/konto" }
+	,{ "/password",	"/haslo" }
+	,{ "/stuck",	"/odblokuj" }
+	,{ "/bbclass",	"/klasa" }
+	,{ "/builder",	"/budowniczy" }
+	,{ "/missions",	"/misje" }
+	,{ "/mine",	"/kopalnia" }
+	,{ "/reward",	"/nagroda" }
+	,{ "/commands",	"/komendy" }
+	,{ "/bbrules",	"/regulamin" }
+	,{ "/clan",	"/klan" }
+	,{ "/send",	"/daj" }
+	,{ "/costumes",	"/kostium" }
+	,{ "/bounty",	"/zabij" }
+	,{ "/silence",	"/wycisz" }
+	,{ "/monthly",	"/miesiac" }
+	,{ "/leavers",	"/rozlaczeni" }
+};
+
+englishCommand(szMessage[], iLen){
+	if(szMessage[0] != '/') return;
+	new szWord[16], szRest[124], szOut[124];
+	new iSpace = contain(szMessage, " ");
+	if(iSpace < 0) copy(szWord, sizeof(szWord) - 1, szMessage);
+	else {
+		if(iSpace > sizeof(szWord) - 1) return;
+		copy(szWord, iSpace, szMessage);
+		copy(szRest, sizeof(szRest) - 1, szMessage[iSpace]);
+	}
+	for(new i = 0; i < sizeof(commandAlias); i ++){
+		if(!equali(szWord, commandAlias[i][0])) continue;
+		format(szOut, sizeof(szOut) - 1, "%s%s", commandAlias[i][1], szRest);
+		copy(szMessage, iLen, szOut);
+		return;
+	}
+}
+
 public cmdSay(id){
 	if( !isPlayer(id) ) return PLUGIN_HANDLED;
 	
 	new szMessage[124];
 	read_args(szMessage, sizeof( szMessage ) - 1); 
 	remove_quotes(szMessage);
+	englishCommand(szMessage, sizeof(szMessage) - 1);
 	
 	if( !isSuperAdmin(id) && (OX[OX_START] && OX[OX_TIME] > 0) ){
 		chatPrint(id, PREFIX_NORMAL, "No talking now! An OX quiz is on.");
@@ -3153,8 +3193,8 @@ public showInfoVip(id, type){
 		iLen += format(gText[iLen], size, "^n^t\yPowers ready sooner:\r 5%%");
 		iLen += format(gText[iLen], size, "^n^t\yHP\d (\r builder +%d\d ) (\r zombie +%d\d )",  hpVipHuman, hpVipZombi);
 		iLen += format(gText[iLen], size, "^n^t\yYou do\r 5%%\y more damage as a builder");
-		iLen += format(gText[iLen], size, "^n^t\yColor your blocks:\r /kolor");
-		iLen += format(gText[iLen], size, "^n^t\yBetter bonuses at:\r /nagroda");
+		iLen += format(gText[iLen], size, "^n^t\yColor your blocks:\r /colors");
+		iLen += format(gText[iLen], size, "^n^t\yBetter bonuses at:\r /reward");
 		iLen += format(gText[iLen], size, "^n^t\yMore blocks, up to:\r %d", bbCvar[cvarMoveMaxBlockVip]);	
 	} else {
 		daysLeft = (timeSVip[id] - get_systime());
@@ -3168,8 +3208,8 @@ public showInfoVip(id, type){
 		iLen += format(gText[iLen], size, "^n^t\yPowers ready sooner:\r 10%%");
 		iLen += format(gText[iLen], size, "^n^t\yHP\d (\r builder +%d\d ) (\r zombie +%d\d )", hpSVipHuman, hpSVipZombi);
 		iLen += format(gText[iLen], size, "^n^t\yYou do\r 10%%\y more damage as a builder");
-		iLen += format(gText[iLen], size, "^n^t\yColor your blocks:\r /kolor");
-		iLen += format(gText[iLen], size, "^n^t\yBetter bonuses at:\r /nagroda");
+		iLen += format(gText[iLen], size, "^n^t\yColor your blocks:\r /colors");
+		iLen += format(gText[iLen], size, "^n^t\yBetter bonuses at:\r /reward");
 		iLen += format(gText[iLen], size, "^n^t\yMore blocks, up to:\r %d", bbCvar[cvarMoveMaxBlockSVip]);		
 	}
 	

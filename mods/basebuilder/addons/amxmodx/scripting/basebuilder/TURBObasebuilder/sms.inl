@@ -13,7 +13,7 @@ public smsMainMenu(id){
 	new iLen;
 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "Welcome to the shop\r %s", userName[id]);
 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^nTo buy anything here you need coins first.");
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^nYou can also win coins with\y /nagroda.\r Good luck!");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^nYou can also win coins with\y /reward.\r Good luck!");
 	
 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n^n\y1.\w Top up your\r coins\w !");		
 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\y2.\w Spend your\r coins\w !");	

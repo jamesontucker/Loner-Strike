@@ -113,38 +113,39 @@ public readPassword(id){
 	if( strlen(szArg) < 3 ){
 		chatPrint(id, PREFIX_NORMAL, "That password is too short^3 ( 11 characters at most )" );
 		mainMenuAccount(id);
-		return PLUGIN_CONTINUE;
+		return PLUGIN_HANDLED;
 	}
 	if( strlen(szArg) > 11 ){
 		chatPrint(id, PREFIX_NORMAL, "That password is too long" );
 		mainMenuAccount(id);
-		return PLUGIN_CONTINUE;
+		return PLUGIN_HANDLED;
 	}
 	if (!userLogged[id] && strlen(userPassword[id]) > 1){
 		if( equal(szArg, userPassword[id]) ){
 			userLogged[id]=true;			
 			
-			logBB(id, LOG_ACCOUNT, "succes", "logged in, used - [Password now: %s]", szArg);
+			logBB(id, LOG_ACCOUNT, "succes", "logged in");
 			
 			chatPrint(id, PREFIX_NORMAL, "You're logged in" );
 			mainMenuAccount(id);
 		}else{
 			
-			logBB(id, LOG_ACCOUNT, "fail", "wrong password !! [Typed: %s][Password now: %s]",szArg, userPassword[id]);
+			logBB(id, LOG_ACCOUNT, "fail", "wrong password !!");
 			
-			chatPrint(id, PREFIX_NORMAL, "Wrong password:^3 %s", szArg );
+			chatPrint(id, PREFIX_NORMAL, "Wrong password!" );
 		}
 	} else {
 		userLogged[id]=true;	
-		chatPrint(id, PREFIX_NORMAL, "Your password is now:^4 %s", szArg );		
+		chatPrint(id, PREFIX_NORMAL, "Your password is set" );		
 
-		logBB(id, LOG_ACCOUNT, "change", "set [Password: %s]", szArg);
+		logBB(id, LOG_ACCOUNT, "change", "set a password");
 		
 		copy(userPassword[id], sizeof(userPassword[]), szArg);
 		mainMenuAccount(id);
 	}
 	
-	return PLUGIN_CONTINUE;
+	// (handled: the password goes no further)
+	return PLUGIN_HANDLED;
 }
 
 public settingAccount(id){
@@ -271,8 +272,8 @@ public startLogin(id){
 				set_dhudmessage(255, 102, 0, -1.0, 0.2, 0, 0.5, 0.9, 0.5, 0.5);
 				
 				if( strlen(userPassword[id]) < 2 )
-					show_dhudmessage(id, "[ Register ]^n[ Say /konto | /zarejestruj ]");
-				else show_dhudmessage(id, "[ Log in ]^n[ Say /konto | /login ]");
+					show_dhudmessage(id, "[ Register ]^n[ Say /account | /register ]");
+				else show_dhudmessage(id, "[ Log in ]^n[ Say /account | /login ]");
 			}
 		} else {
 			
