@@ -1675,8 +1675,9 @@ fn plan_sync(mode: Send, saved: Option<&Manifest>, now: &Manifest) -> (std::coll
         (_, Send::Everything) => (now.keys().cloned().collect(), vec![]),
         (Some(old), Send::Changes) => (
             now.iter().filter(|(k, v)| !old.get(*k).is_some_and(|o| same_file(o, v))).map(|(k, _)| k.clone()).collect(),
-            // a record from before a file became the server's own: it stays on the machine
-            old.keys().filter(|k| !now.contains_key(*k) && !server_owned(k)).cloned().collect(),
+            // a record from before a file became the server's own, or stopped being sent
+            // (upload_filter: 1.1.0 sent a host's own Reunion): it isn't gone, so it stays on the machine
+            old.keys().filter(|k| !now.contains_key(*k) && !server_owned(k) && upload_filter(Path::new(k))).cloned().collect(),
         ),
         (None, Send::Changes) => (std::collections::HashSet::new(), vec![]),
     }
@@ -5436,6 +5437,42 @@ mod tests {
         // a map cycle at the game folder's root is read as it's needed
         assert!(!needs_restart("mapcycle.txt") && !needs_restart("motd.txt"));
         assert!(needs_restart("maps/de_x.bsp") && needs_restart("addons/amxmodx/plugins/x.amxx") && !needs_restart("maps/de_x.nav"));
+    }
+
+    /// The first sync after 1.1.0, with the record it kept: what 1.2 doesn't send any more (a
+    /// host's own Reunion, lsrcon.cfg) stays on the machine; what's really gone here goes, and a
+    /// secret file's old name only together with its new one going up
+    #[test]
+    fn first_sync_after_1_1_0_keeps_the_machines_files() {
+        let root = std::env::temp_dir().join(format!("ls-sync110-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let g = root.join("cstrike");
+        let files = ["addons/reunion/reunion_mm_i386.so", "addons/reunion/reunion.cfg", "addons/Reunion/README.txt", "reunion.cfg", "lsrcon.cfg", "server.cfg", "maps/de_x.bsp",
+                     "addons/amxmodx/plugins/gamemodes.amxx", "addons/amxmodx/data/gamemodes/panel_rcon.txt", "addons/amxmodx/data/gamemodes/friends.json"];
+        for f in files {
+            let p = g.join(f);
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(&p, "x").unwrap();
+        }
+        // .uploaded.json as 1.1.0 wrote it: every one of them, and a map deleted here since
+        let mut record = serde_json::Map::new();
+        for f in files.iter().copied().chain(["maps/de_deleted.bsp"]) {
+            record.insert(f.into(), json!([1, 1_763_000_000_123_456_789u64]));
+        }
+        let old: Manifest = serde_json::from_str(&Value::Object(record).to_string()).unwrap();
+        let e: Entry = serde_json::from_str(&json!({"id": "x", "name": "x", "game": "cstrike", "port": 27016, "dir": root, "kind": "linux", "bottle": null}).to_string()).unwrap();
+        migrate_local_secrets(&e);
+        let (changed, gone) = plan_sync(Send::Changes, Some(&old), &current_files(&e));
+        assert_eq!(gone, vec!["addons/amxmodx/data/gamemodes/friends.json".to_string(), "addons/amxmodx/data/gamemodes/panel_rcon.txt".into(), "maps/de_deleted.bsp".into()]);
+        for new in ["panel_rcon.ini", "friends.ini"] {
+            assert!(changed.contains(&format!("addons/amxmodx/data/gamemodes/{new}")), "{new} goes up (before anything is removed)");
+        }
+        assert!(changed.iter().all(|k| !k.to_lowercase().contains("reunion") && k != "lsrcon.cfg"));
+        // gone from the copy here too (an update's clean-up): the machine's still stays
+        std::fs::remove_file(g.join("reunion.cfg")).unwrap();
+        std::fs::remove_dir_all(g.join("addons/reunion")).unwrap();
+        assert_eq!(plan_sync(Send::Changes, Some(&old), &current_files(&e)).1, gone);
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     /// While a bot brain update hasn't reached the machine, only settings go up, and the record
