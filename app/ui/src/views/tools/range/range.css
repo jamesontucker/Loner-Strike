@@ -45,3 +45,6 @@
 /* an edit being shown */
 .rg-frame::after { content: ""; position: absolute; inset: 0; border-radius: 2px; box-shadow: inset 0 0 0 2px var(--signal); opacity: 0; transition: opacity 0.5s; pointer-events: none; }
 .rg-edited::after { opacity: 1; transition-duration: 0.08s; }
+/* what's being done to someone, over their head */
+.rg-tag { position: absolute; left: 0; top: 0; padding: 2px 8px; border-radius: 3px; background: rgb(0 0 0 / 0.72); font-size: 14px; font-weight: 700; white-space: nowrap; }
+.rg-tag[hidden] { display: none; }

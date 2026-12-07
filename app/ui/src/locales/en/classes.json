@@ -582,5 +582,12 @@
   "options": "Options",
   "removedNote": "{{name}} is removed once you save.",
   "slotsLeft_one": "{{count}} of {{max}} left",
-  "slotsLeft_other": "{{count}} of {{max}} left"
+  "slotsLeft_other": "{{count}} of {{max}} left",
+  "angle": {
+    "label": "View",
+    "auto": "Auto view",
+    "close": "Close",
+    "side": "From the side",
+    "above": "From above"
+  }
 }
