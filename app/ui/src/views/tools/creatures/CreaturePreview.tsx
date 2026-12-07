@@ -15,7 +15,7 @@ const MOVES = ["idle", "walk", "run", "attack", "flinch", "die"];
 /** the brain's renderamt for a glow shell (creature.cpp Setup) */
 const SHELL_AMOUNT = 12;
 
-export default function CreaturePreview({ look, skin, glow, fallbackGlow, scale, shellOver, animScale = 1, waiting = false }: { look: ModelLook; skin: number; glow: Vec3; fallbackGlow: Vec3; scale: number; shellOver?: { color: Vec3; amount: number } | null; animScale?: number; /** the next type's model is still being looked up */ waiting?: boolean }) {
+export default function CreaturePreview({ look, skin, glow, fallbackGlow, scale, shellOver, animScale = 1, waiting = false, camera = "creature" }: { look: ModelLook; skin: number; glow: Vec3; fallbackGlow: Vec3; scale: number; shellOver?: { color: Vec3; amount: number } | null; animScale?: number; /** the next type's model is still being looked up */ waiting?: boolean; /** whose camera angle is remembered (ModelView) */ camera?: string }) {
   const item = look.model!;
   const key = `${item.folder}/${item.path}`;
   // the model on show, with the item it came from: while the next one loads (switching types
@@ -26,7 +26,6 @@ export default function CreaturePreview({ look, skin, glow, fallbackGlow, scale,
   const [error, setError] = useState<string | null>(null);
   const [move, setMove] = useState(1);
   const [anim, setAnim] = useState<{ key: string; seq: number; anim: Animation } | null>(null);
-  const [lost, setLost] = useState(0);
 
   useEffect(() => {
     const ac = new AbortController();
@@ -66,7 +65,6 @@ export default function CreaturePreview({ look, skin, glow, fallbackGlow, scale,
       <div className="cs-preview-view">
         {shown ? (
           <ModelView
-            key={lost}
             item={shown.item}
             bundle={shown.bundle}
             skin={skin}
@@ -79,7 +77,7 @@ export default function CreaturePreview({ look, skin, glow, fallbackGlow, scale,
             scale={scale}
             shell={shell}
             onEnded={() => once && move !== 5 && setMove(1)}
-            onLost={() => setTimeout(() => setLost((n) => n + 1), 500)}
+            camera={camera}
           />
         ) : null}
         {(!current || waiting) && (

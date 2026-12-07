@@ -148,7 +148,8 @@ test("make a class with a custom weapon and an ability, and save it", async ({ p
   await expect(page.getByRole("option", { name: /Scout/ }).first()).toBeVisible({ timeout: 20_000 });
   await expect(page.getByText(/In beta: keep copies/)).toBeVisible();
   await page.screenshot({ path: info.outputPath("classes-list.png"), fullPage: false });
-  await page.getByRole("combobox", { name: "New class from a starting point" }).selectOption("_blank");
+  await page.getByRole("button", { name: "New class…" }).click();
+  await page.locator('[data-starter="_blank"]').click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Make" }).click();
   await expect(page.getByRole("option", { name: /my_class/ })).toBeVisible();
   // a custom weapon to start with
@@ -156,9 +157,10 @@ test("make a class with a custom weapon and an ability, and save it", async ({ p
   await expect(page.getByRole("combobox", { name: "Starting weapon 2" })).toBeVisible();
   // ability 1: a dash on the flashlight key
   const ab = page.locator('[data-section="cl-ability1"]');
-  await ab.getByRole("button", { name: "Add a behavior to ability 1" }).click();
-  await ab.getByRole("combobox", { name: "Behavior" }).selectOption("dash");
-  await ab.getByRole("textbox", { name: "Ability 1 name" }).fill("Dash");
+  await ab.locator('[data-preset="dash"]').click();
+  await expect(ab.getByRole("textbox", { name: "Ability 1 name" })).toHaveValue("Dash");
+  await ab.getByRole("button", { name: /Fine-tune it/ }).click();
+  await expect(ab.getByRole("combobox", { name: "Power" })).toHaveValue("dash");
   await ab.getByRole("button", { name: "Add an effect to ability 1" }).click();
   await ab.scrollIntoViewIfNeeded();
   await page.screenshot({ path: info.outputPath("classes-ability.png"), fullPage: false });
@@ -171,7 +173,7 @@ test("make a class with a custom weapon and an ability, and save it", async ({ p
   expect(mine.weapons).toBe("lsw:plasma");
   expect(mine.abilities[0]).toMatchObject({ name: "Dash", key: "flashlight" });
   expect(mine.abilities[0].behaviors).toMatch(/^dash/);
-  expect(mine.abilities[0].fx).toMatch(/^sparks/);
+  expect(mine.abilities[0].fx).toMatch(/^trail .*\| sparks/);
   await noWiderThanWindow(page);
   expect(errors).toEqual([]);
 });
@@ -196,7 +198,7 @@ test("the model check: missing hit groups are errors, missing animations notes",
   await expect(check.locator(".cs-error")).toBeVisible();
   // a class with no model: the team's stock model, nothing to check
   await page.getByRole("option", { name: /Tank/ }).first().click();
-  await expect(page.getByText(/players keep the team's model/)).toBeVisible();
+  await expect(page.getByText(/Looks like its team's normal players/)).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -205,7 +207,7 @@ test("the visualizer: stat bars against a stock player and the ability timeline"
   await fake(page);
   await page.goto("/tools-dev.html?open=classes");
   await page.getByRole("option", { name: /Scout/ }).first().click();
-  await page.getByRole("radio", { name: "Stats" }).or(page.getByRole("button", { name: "Stats", exact: true })).first().click();
+  await page.getByRole("radio", { name: "Compare" }).or(page.getByRole("button", { name: "Compare", exact: true })).first().click();
   await expect(page.getByRole("img", { name: /Speed with a knife: Scout 288, a stock player 250/ })).toBeVisible();
   await expect(page.getByRole("img", { name: /Effective health/ })).toBeVisible();
   await expect(page.getByText(/Scout runs 287.5 with a knife/)).toBeVisible();
@@ -215,7 +217,7 @@ test("the visualizer: stat bars against a stock player and the ability timeline"
   await page.screenshot({ path: info.outputPath("classes-stats.png"), fullPage: false });
   await page.getByRole("button", { name: "Show a table" }).click();
   await expect(page.locator(".ws-show table").first()).toContainText("Stock player");
-  await page.getByRole("radio", { name: "Abilities" }).or(page.getByRole("button", { name: "Abilities", exact: true })).first().click();
+  await page.getByRole("radio", { name: "Ability timing" }).or(page.getByRole("button", { name: "Ability timing", exact: true })).first().click();
   await expect(page.getByRole("img", { name: /Over 60 s: Dash 10 uses, Shield 2 uses/ })).toBeVisible();
   await page.screenshot({ path: info.outputPath("classes-timeline.png"), fullPage: false });
   await noWiderThanWindow(page);
@@ -227,7 +229,7 @@ test("the Modes tab saves a mode's classes", async ({ page }, info) => {
   const seen = await fake(page);
   await page.goto("/tools-dev.html?open=classes");
   await page.getByRole("radio", { name: "Modes" }).or(page.getByRole("button", { name: "Modes", exact: true })).first().click();
-  await expect(page.getByText(/classes are opt-in per mode/)).toBeVisible();
+  await expect(page.getByText(/Check the classes players can have/)).toBeVisible();
   await page.getByRole("checkbox", { name: "Offer Scout" }).check();
   await page.getByRole("combobox", { name: "Team for Scout" }).selectOption("t");
   await page.getByRole("radio", { name: "By team" }).or(page.getByRole("button", { name: "By team" })).first().click();
@@ -348,7 +350,7 @@ test("the range: abilities play on the model, with their cooldown; run and jump 
   await expect(range.getByRole("status")).toContainText(/a stock player 45/);
   await expect(page.locator(".rg-view")).toHaveAttribute("data-state", "idle", { timeout: 20_000 });
   // nothing sticks out of the preview panel, the charts included
-  await page.getByRole("radio", { name: "Stats" }).or(page.getByRole("button", { name: "Stats", exact: true })).first().click();
+  await page.getByRole("radio", { name: "Compare" }).or(page.getByRole("button", { name: "Compare", exact: true })).first().click();
   await expect(page.getByRole("img", { name: /Effective health/ })).toBeVisible();
   expect(await page.locator(".ws-show").evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(1);
   expect(errors).toEqual([]);

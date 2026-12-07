@@ -6,10 +6,11 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { useDirty, useSaveOnQuit } from "../../../store";
-import { BusyButton, useToast } from "../../../ui";
+import { BusyButton, useConfirm, useToast } from "../../../ui";
 import { Loading } from "../common";
 import { errorText, useBusy } from "../common/api";
-import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts";
+import { DraftBanner, discardDraft, draftText, mayLeave, useDraft } from "../common/drafts";
+import { keepInGraph } from "../common/modeGraph";
 import { modesStatus, saveModeOffers, type Offer } from "./weaponsApi";
 import { modeName } from "../../../gameText";
 import { serverText, tr, type Vars } from "../../../i18n";
@@ -17,6 +18,7 @@ const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
 
 export function ModesTab({ game }: { game: string }) {
   const toast = useToast();
+  const ask = useConfirm();
   const qc = useQueryClient();
   const { working, run } = useBusy();
   const q = useQuery({ queryKey: ["tools", "weapons", "modes"], queryFn: ({ signal }) => modesStatus(signal) });
@@ -53,7 +55,10 @@ export function ModesTab({ game }: { game: string }) {
     run(reset ? tx("modes.resetting") : tx("busy.saving"), async () => {
       const r = await saveModeOffers(m.id, offers, reset);
       if (r.error) return toast(serverText(r), true), false;
-      toast(r.message ? serverText(r, "message") : tx("saved"));
+      // (a mode made in Game Mode Studio: its graph has the list too)
+      const kept = await keepInGraph(m.id, { weapons: reset || !offers.length ? null : offers });
+      if (kept) toast(kept, true);
+      else toast(r.message ? serverText(r, "message") : tx("saved"));
       if (r.status) qc.setQueryData(["tools", "weapons", "modes"], r.status);
       return true;
     });
@@ -78,7 +83,7 @@ export function ModesTab({ game }: { game: string }) {
         <ul role="listbox" aria-label={tx("modes.list")}>
           {data.modes.map((x) => (
             <li key={x.id}>
-              <button type="button" role="option" aria-selected={x.id === m.id} className={`cs-item${x.id === m.id ? " on" : ""}`} onClick={() => setMode(x.id)}>
+              <button type="button" role="option" aria-selected={x.id === m.id} className={`cs-item${x.id === m.id ? " on" : ""}`} onClick={() => x.id !== m.id && void mayLeave("weapon-modes", ask).then((ok) => ok && setMode(x.id))}>
                 <span className="cs-item-name">
                   <strong>{modeName({ id: x.id, name: x.name })}</strong>
                   <span className="muted">{tx("modes.offers", { count: x.offers.filter((o) => o.give !== "off").length })}</span>

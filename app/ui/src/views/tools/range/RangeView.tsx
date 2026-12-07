@@ -2,12 +2,14 @@
 // browser takes its 3D context away. The models load through the app's routes; without 3D or a
 // player model it says so (onFail) and the studio shows its older preview instead.
 
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
+import { Stopped, useRevive } from "../assets/context3d";
 import { canDraw } from "../assets/modelMesh";
 import { soundUrl } from "../creatures/creaturesApi";
 import { loadKit, type Kit } from "./kits";
 import { RangeSim, type Act, type Event, type Setup } from "./sim";
-import { RangeStage, type Kits, type View } from "./stage";
+import { RangeStage, type Kits, type Turned, type View } from "./stage";
+import { SoundPlayer } from "./sounds";
 import "./range.css";
 import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "range");
@@ -15,6 +17,10 @@ const tx = (k: string, v?: Vars) => tr(k, v, "range");
 export type Paths = { view?: string; gun?: string; me: string; stock?: string; target: string; projs: string[]; item?: string };
 export type Handle = { act: (a: Act) => void; replay: () => void; reset: () => void };
 export type Note = { id: number; text: string };
+
+const QUIET = new Set(["display", "desc", "summary", "picked", "cost", "ammo_cost", "hud", "modes"]);
+/** where each studio's side view was turned to: it stays through edits, other items and tabs */
+const TURNED: Record<string, Turned | null> = {};
 
 const calm = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -32,7 +38,10 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
   const kits = useRef<Kits>({ view: null, me: null, stock: null, target: null, gun: null, proj: new Map(), item: null });
   const notes = useRef<Note[]>([]);
   const [loading, setLoading] = useState(true);
-  const [lost, setLost] = useState(0);
+  const revive = useRevive();
+  const lost = revive.round;
+  const place = setup.cls ? "class" : "weapon";
+  const [turned, setTurned] = useState(() => !!TURNED[place]);
   const now = useRef({ onTick, onNotes, onFail, baseSound });
   now.current = { onTick, onNotes, onFail, baseSound };
 
@@ -42,19 +51,21 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
     notes.current = [...list, { id: (list[list.length - 1]?.id ?? 0) + 1, text }].slice(-3);
     now.current.onNotes(notes.current);
   };
-  const sounds = useRef(new Set<HTMLAudioElement>());
+  const player = useRef<SoundPlayer | null>(null);
   const sound = (file: string) => {
     const f = file || now.current.baseSound;
-    if (!f || sounds.current.size > 6) return;
-    const a = new Audio(soundUrl(f));
-    a.volume = 0.6;
-    sounds.current.add(a);
-    a.onended = a.onerror = () => sounds.current.delete(a);
-    void a.play().catch(() => sounds.current.delete(a));
+    if (f) (player.current ??= new SoundPlayer()).play(soundUrl(f));
   };
+
+  // what it'll fire with, read before it's fired
+  const heard = setup.w && !loading ? setup.w.snd_fire.trim() || baseSound || "" : "";
+  useEffect(() => {
+    if (heard) (player.current ??= new SoundPlayer()).ready(heard.split(/\s+/).map((f) => soundUrl(f)));
+  }, [heard]);
 
   // the 3D view itself
   useEffect(() => {
+    if (revive.stopped) return;
     if (!canDraw()) return now.current.onFail();
     const s = new RangeSim(setup);
     sim.current = s;
@@ -67,13 +78,17 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
         onNote: say,
         onSound: sound,
         onTick: () => sim.current && now.current.onTick(sim.current),
-        onLost: () => (lost < 3 ? setTimeout(() => setLost((n) => n + 1), 500) : now.current.onFail()),
-      }, calm());
+        onTurned: (t) => {
+          TURNED[place] = t;
+          setTurned(!!t);
+        },
+      }, calm(), TURNED[place]);
     } catch {
       canvas.remove();
       return now.current.onFail();
     }
     stage.current = st;
+    revive.watch(canvas, () => st.restored(), () => st.lost());
     st.setView(view);
     st.speed = speed;
     st.inset = inset;
@@ -81,10 +96,10 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
       stage.current = null;
       st.dispose();
       canvas.remove();
-      sounds.current.forEach((a) => a.pause());
-      sounds.current.clear();
+      player.current?.stop();
+      player.current = null;
     };
-  }, [lost]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [lost, revive.stopped]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // the models: the players (they stay from weapon to weapon), then the weapon's own
   const useKits = (names: string, load: (get: (p?: string) => Promise<Kit | null>) => Promise<Partial<Kits> | null>, none: Partial<Kits>) =>
@@ -110,7 +125,7 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
         stage.current?.setKits();
         mine.forEach((k) => k.dispose());
       };
-    }, [names, lost]); // eslint-disable-line react-hooks/exhaustive-deps
+    }, [names]); // eslint-disable-line react-hooks/exhaustive-deps
   useKits(
     [paths.me, paths.target, paths.stock].join("|"),
     async (get) => {
@@ -131,7 +146,8 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
   );
 
   // a changed weapon, distance or aim: the range starts over
-  const key = JSON.stringify(setup);
+  // (not for a new name or note: those don't change what it does)
+  const key = useMemo(() => JSON.stringify(setup, (k, v) => (QUIET.has(k) ? undefined : v)), [setup]);
   const fresh = (seed: number, keepCamera: boolean) => {
     const s = new RangeSim({ ...setup, seed });
     sim.current = s;
@@ -143,7 +159,11 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
   const first = useRef(true);
   useEffect(() => {
     if (first.current) first.current = false;
-    else fresh(setup.seed, false);
+    else {
+      fresh(setup.seed, true);
+      // a new distance is a new place to look from (the angle turned to stays)
+      stage.current?.setView(view);
+    }
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => stage.current?.setView(view), [view]);
   useEffect(() => {
@@ -171,10 +191,16 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
   }));
 
   return (
-    <div ref={box} className="rg-view" data-state="idle" role="img" aria-label={label}>
+    <div ref={box} className="rg-view" data-state="idle" role="group" aria-label={label}>
       <div ref={over} className="rg-over" aria-hidden="true" />
       {inset && <span className={`rg-inset rg-inset-${view}`} aria-hidden="true" />}
-      {loading && (
+      {revive.stopped && <Stopped onRetry={revive.retry} />}
+      {turned && !revive.stopped && (place === "class" || view === "side") && (
+        <button type="button" className="btn small v3d-home" onClick={() => stage.current?.resetView()}>
+          {tr("assets:resetView")}
+        </button>
+      )}
+      {loading && !revive.stopped && (
         <p className="muted cs-preview-wait rg-wait">
           <span className="spinner" aria-hidden="true" /> {tx("loading")}
         </p>

@@ -1,0 +1,4 @@
+/* over a 3D view: back to the first angle, and what's said when the view stopped */
+.v3d-home.btn { position: absolute; right: 8px; bottom: 8px; z-index: 2; }
+.v3d-stopped { position: absolute; inset: 0; z-index: 2; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 16px; text-align: center; background: var(--bg); }
+.v3d-stopped p { margin: 0; }

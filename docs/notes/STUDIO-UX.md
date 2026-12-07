@@ -1,0 +1,61 @@
+# Weapon Studio and Class Studio: UI/UX audit (2026-12-06, branch studio-ux)
+
+Looked at as a CS 1.6 player who never modded anything, and as a server admin, at 1440, 1024 and
+390 px. S1 stops people or loses their work, S2 makes them guess, S3 is polish. "Done" says what
+changed; what's left is at the end.
+
+## Tasks walked (before)
+
+| Task | Steps | Where it goes wrong |
+|---|---|---|
+| A first gun from a stock one | 6+ | No stock gun to copy: only invented examples, in a dropdown under the list called "New from…". The name asked for is the file name; the new gun still shows the example's name. 14 sections follow, most open. |
+| A rocket launcher | 8+ | "Projectile and effect" is folded by default, so the one thing needed is hidden, with two more sections ("Projectile physics", "Effects") further down. |
+| A medkit | 3 | Fine from the example; nothing says how players get one. |
+| A fast class with a double jump | 9 | "Add a behavior" starts as Knockback; double jump is one of 30 words; its numbers say "default" with no number or unit; the key has to be changed to "Jump in the air" by hand or it does nothing sensible. |
+| A tank only CTs can pick | 3 | Team, Side and Jailbreak role sit together and look like the same question three times. |
+| A class with a custom weapon | 2 | Fine. |
+| Turn a class on in a mode | 5 | Nothing on the Classes tab says it's needed. Modes tab has its own Save. |
+| Try it in the game | 3-5 | Below the 3D view, often off screen; a gray button and one reason at a time. |
+| Send to a server | 3 | Works; "Save first" is only in a tooltip. |
+| Why doesn't it show up? | - | No answer anywhere: unsaved, in no mode, map not changed and plugin missing all look the same. |
+
+## Findings
+
+| # | Sev | Finding | Done |
+|---|---|---|---|
+| 1 | S1 | The 3D model view reloads once a second, forever, after another weapon's model opens. Cause: the view is taken down while the next model is looked up; React Three Fiber drops the old view's WebGL context half a second later; the context-lost listener answered that by making a new view, which dropped the last one... | yes |
+| 2 | S1 | The angle is lost on every edit, resize, tab, item and recovery. | yes |
+| 3 | S1 | Chart labels black on dark green (Weapon Studio): `.ws-grid` is the page layout and the chart grid line, so the whole page inherited a dark stroke and every SVG letter was outlined with it. | yes |
+| 4 | S1 | A class does nothing until a mode offers it, and nothing says so. | yes |
+| 5 | S1 | A Game Mode Studio mode's class or weapon list set on the Modes tab is deleted when the mode is next built: the build writes its graph's own list, and the Modes tab only wrote the file. | yes (the tab writes the graph's list too) |
+| 6 | S2 | Where to start: one dropdown under the list; the empty page points at it in words. | yes |
+| 7 | S2 | Class Studio doesn't say what a class is or that it works in any mode; Zombie Plague and Jailbreak settings are among the first things asked. | yes |
+| 8 | S2 | One very long form, all of it open; what most people want isn't first. | yes |
+| 9 | S2 | Abilities are lists of "behaviors" with bare numbers. | yes (presets; the real default and unit in each box) |
+| 10 | S2 | The name asked for when making one is the file name, and the copy keeps the example's shown name (two "Scout"s). | yes |
+| 11 | S2 | First shot in the range stutters. | yes |
+| 12 | S2 | Jargon: "Stands on", "the base's", "View / Player / World model", "Passive triggers", "Use the team's model", "the team's own", "Its model". | yes |
+| 13 | S2 | "Modes" wants mode ids typed by hand. | yes (picked from the list) |
+| 14 | S2 | Class Studio's T/CT switch over the preview shows for classes that look the same on both teams. | yes |
+| 15 | S3 | Placeholders, switched-off buttons and quiet chart marks under AA contrast. | yes |
+| 16 | S3 | Chart letters under 12 px on screen. | yes |
+| 17 | S2 | Chain lightning hurts everyone but draws one link (game and range): hit effects used up the shot's effect room. | yes |
+
+## Left
+
+- Creature Studio keeps its own "New from a template…" list and "Try it" block: its specs need the
+  app's server, which can't be built on this Mac, so a change there couldn't be checked. It does get
+  the 3D fixes (the same view).
+- Rust still deletes a mode's class and weapon lists when a graph without them is built
+  (studio/mod.rs): the tabs now write the graph too, but a list typed into the file by hand goes.
+- The Modes tabs save on their own, beside the studios' save bar.
+- The other languages' texts for these two studios aren't written yet (English only until 1.2.0).
+
+## Check in the game (studio-ux)
+
+1. Chain lightning at four bots standing near each other: a beam from each to the next, with hit
+   effects on; nothing about skipped beams in the log at a normal rate of fire.
+2. A shotgun and a ricochet weapon with a trail effect; a cluster grenade with impact effects; a
+   flame cone: each draws its trails and the server log stays quiet.
+3. A mode made in Game Mode Studio: turn a class on from Class Studio, build the mode again, the
+   class is still offered.

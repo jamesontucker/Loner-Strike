@@ -2,7 +2,7 @@
    player-model view, the comparison bars and the ability timeline. The bars and rows wear the
    same validated categorical palette (--ws-c1..4, checked with dataviz validate_palette.js on the
    chart surface), the stock player a neutral, other classes quieter still. */
-.cl { --ws-c1: #338ced; --ws-c2: #e76624; --ws-c3: #00a888; --ws-c4: #d28e05; }
+.cl { --ws-c1: #5ba8f5; --ws-c2: #f0803f; --ws-c3: #1fbf9e; --ws-c4: #e0a020; }
 .cl-view { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
 .cl-view .cs-preview { min-width: 0; }
 .cl-wait { align-self: center; justify-self: center; }
@@ -17,11 +17,11 @@
 .cl-bars { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
 .cl-bar { stroke: none; }
 .cl-bar-stock { fill: var(--bone-faint); opacity: 0.75; }
-.cl-bar-other { fill: var(--bone-faint); opacity: 0.35; }
+.cl-bar-other { fill: var(--bone-faint); opacity: 0.6; }
 .cl-hit { fill: transparent; }
 .cl-strong { fill: var(--bone); font-weight: 600; }
-.cl-cool { stroke: none; opacity: 0.28; }
-.cl-active { stroke: none; opacity: 0.85; }
+.cl-cool { stroke: none; opacity: 0.85; }
+.cl-active { stroke: none; }
 .cl-compare .row { gap: 10px; }
 .cl .ws-show > .seg, .cl .ws-show .segmented { justify-self: start; max-width: 100%; }
 .cl-bars .ws-svg { max-width: 560px; }
@@ -31,6 +31,7 @@
 .cl .ws-svg .ws-label, .cl .ws-svg .ws-axis { font-size: 11px; }
 .cl .ws-svg .cl-name, .cl .ws-svg .cl-val { fill: var(--bone-dim); }
 .cl .ws-svg .cl-strong { fill: var(--bone); font-weight: 600; }
-/* (the page grid is .ws-grid too, whose chart-grid stroke would outline every label) */
-.cl .ws-svg text { stroke: none; }
 
+.cl-presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; padding: 4px 2px 8px; }
+.cl-presets .sk-card { min-height: 0; padding: 8px 10px; }
+.cl-take { margin: 8px 2px; justify-self: start; }

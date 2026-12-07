@@ -13,9 +13,11 @@ import { add, len, MID, sub, type Actor, type Event, type Proj, type RangeSim, t
 
 export type View = "fp" | "side";
 export type Kits = { view: Kit | null; me: Kit | null; stock: Kit | null; target: Kit | null; gun: Kit | null; proj: Map<string, Kit | null>; item: Kit | null };
-export type Hooks = { onNote: (e: Extract<Event, { t: "note" }>) => void; onSound: (file: string) => void; onTick: () => void; onLost: () => void };
+export type Hooks = { onNote: (e: Extract<Event, { t: "note" }>) => void; onSound: (file: string) => void; onTick: () => void; /** the user turned the view, or it's back where it was framed */ onTurned: (t: Turned | null) => void };
+/** where the user turned the side view to: which way from what it looks at, and how much nearer than framed */
+export type Turned = { dir: THREE.Vector3; zoom: number };
 
-type Person = { fig: Figure; gun: Figure | null; bar: HTMLDivElement; fill: HTMLElement };
+type Person = { fig: Figure; gun: Figure | null; bar: HTMLDivElement; fill: HTMLElement; hp: number };
 type Num = { el: HTMLSpanElement; at: V3; born: number; dx: number };
 type Guide = { o: THREE.Object3D; until: number };
 
@@ -24,6 +26,9 @@ const VIEW_BASIS = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), ne
 /** CS's 90 degrees across 4:3 */
 const FOV = 73.74;
 const ZOOM = [FOV, 55, 20];
+/** a class's camera from what it follows, and how long that is */
+const CLASS_ARM = new THREE.Vector3(0.82, 0.22, 0.62);
+const ARM = CLASS_ARM.length();
 const three = (p: V3) => new THREE.Vector3(p[0], p[2], -p[1]);
 
 export class RangeStage {
@@ -38,6 +43,7 @@ export class RangeStage {
   private orbit: OrbitControls;
   private fx: FxLayer;
   private set = new THREE.Group();
+  private kept = new THREE.Group();
   private people = new Map<number, Person>();
   private projs = new Map<number, { o: THREE.Object3D; fig?: Figure; spin: number }>();
   private nums: Num[] = [];
@@ -58,6 +64,14 @@ export class RangeStage {
   private clock = 0;
   private follow = new THREE.Vector3();
   private back = 0;
+  private base = 400;
+  /** the picture's size. Asked of the page only when it changes: asking each frame, after moving the
+   *  numbers and bars, made the browser lay the whole page out again for each of them */
+  private w = 1;
+  private h = 1;
+  private warmed = "";
+  private held = false;
+  private out = false;
   private offs: (() => void)[] = [];
   speed = 1;
   inset = false;
@@ -70,6 +84,7 @@ export class RangeStage {
     private sim: RangeSim,
     private hooks: Hooks,
     private calm: boolean,
+    private turned: Turned | null = null,
   ) {
     this.gl = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "low-power" });
     this.gl.outputColorSpace = THREE.LinearSRGBColorSpace;
@@ -91,6 +106,12 @@ export class RangeStage {
     this.hands.add(this.handRoot);
     this.fx = new FxLayer(() => this.wake(), calm);
     this.root.add(this.set, this.fx.group);
+    // (a blast's guide and an aura's are made and thrown away: one hidden copy of each keeps their
+    // shaders, which were built again at every explosion)
+    this.kept.visible = false;
+    this.kept.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(1, 0, 0)]), new THREE.LineDashedMaterial()).computeLineDistances());
+    this.kept.add(new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.1, depthWrite: false })));
+    this.root.add(this.kept);
     this.orbit = new OrbitControls(this.cam, canvas);
     this.orbit.enabled = false;
     this.orbit.enablePan = false;
@@ -99,12 +120,16 @@ export class RangeStage {
       el.addEventListener(k, f);
       this.offs.push(() => el.removeEventListener(k, f));
     };
-    const turned = () => this.wake();
-    this.orbit.addEventListener("change", turned);
-    on(canvas, "webglcontextlost", (e) => {
-      e.preventDefault();
-      this.stop();
-      this.hooks.onLost();
+    const keep = () => {
+      const arm = this.cam.position.clone().sub(this.orbit.target), l = arm.length() || 1;
+      this.turned = { dir: arm.divideScalar(l), zoom: l / this.framed() };
+      this.hooks.onTurned(this.turned);
+    };
+    this.orbit.addEventListener("change", () => this.wake());
+    this.orbit.addEventListener("start", () => (this.held = true));
+    this.orbit.addEventListener("end", () => {
+      this.held = false;
+      keep();
     });
     on(document, "visibilitychange", () => (document.hidden ? this.stop() : this.wake()));
     this.watch = new IntersectionObserver(([e]) => {
@@ -202,6 +227,28 @@ export class RangeStage {
     this.set.add(floor, wall, line(faint, 0x6b6c61), line(strong, 0xa19d86));
   }
 
+  /** the distance frameCamera would look from */
+  private framed() {
+    return this.sim.setup.cls ? this.back * ARM : this.base;
+  }
+  /** back to where the view was framed */
+  resetView() {
+    this.turned = null;
+    this.hooks.onTurned(null);
+    this.frameCamera();
+    this.wake();
+  }
+  /** the context went (the view waits) and came back (it draws again) */
+  lost() {
+    this.out = true;
+    this.stop();
+  }
+  restored() {
+    this.out = false;
+    this.warmed = "";
+    this.wake();
+  }
+
   private frameCamera() {
     const s = this.sim, c = this.cam;
     this.clock = 0;
@@ -209,7 +256,7 @@ export class RangeStage {
       this.follow.copy(three(add(s.me.pos, [0, 24, 34])));
       this.back = 150;
       c.fov = 40;
-      c.position.copy(this.follow).add(new THREE.Vector3(this.back * 0.82, this.back * 0.22, this.back * 0.62));
+      c.position.copy(this.follow).add(CLASS_ARM.clone().multiplyScalar(this.back));
       this.orbit.target.copy(this.follow);
     } else if (this.view === "side") {
       // from the shooter's right, turned a little toward the wall: as close as keeps the shooter and
@@ -232,7 +279,10 @@ export class RangeStage {
         })) break;
       }
       this.orbit.target.copy(mid);
+      this.base = c.position.distanceTo(mid);
     }
+    // (turned by hand: that angle stays, whatever is edited)
+    if (this.turned && (s.setup.cls || this.view === "side")) c.position.copy(this.turned.dir).multiplyScalar(this.framed() * this.turned.zoom).add(this.orbit.target);
     c.near = 2;
     c.updateProjectionMatrix();
     if (this.orbit.enabled) this.orbit.update();
@@ -240,13 +290,14 @@ export class RangeStage {
   }
 
   private resize() {
-    const w = Math.max(1, this.box.clientWidth), h = Math.max(1, this.box.clientHeight);
+    const w = (this.w = Math.max(1, this.box.clientWidth)), h = (this.h = Math.max(1, this.box.clientHeight));
     this.gl.setSize(w, h, false);
     for (const c of [this.cam, this.handCam]) {
       c.aspect = w / h;
       c.updateProjectionMatrix();
     }
-    if (this.view === "side") this.frameCamera();
+    // (the side view fits its shape; while it's being turned, never under the hand)
+    if (this.view === "side" && !this.held) this.frameCamera();
     this.wake();
   }
 
@@ -254,7 +305,7 @@ export class RangeStage {
 
   /** draws again, and goes on for as long as something moves */
   wake() {
-    if (this.gone || this.raf || !this.seen || document.hidden) return;
+    if (this.gone || this.out || this.raf || !this.seen || document.hidden) return;
     this.last = 0;
     this.raf = requestAnimationFrame(this.frame);
   }
@@ -282,10 +333,12 @@ export class RangeStage {
     this.events();
     const moving = this.update(dt, real) || this.sim.busy || this.fx.busy || this.nums.length > 0 || this.guides.length > 0 || !!this.handMove;
     this.render();
+    this.warm();
     if (now - this.tickAt > 90 || !moving) {
       this.tickAt = now;
       this.hooks.onTick();
     }
+    this.box.dataset.cam = this.cam.position.toArray().map((v) => v.toFixed(1)).join(" ");
     this.box.dataset.state = moving ? "playing" : "idle";
     this.box.dataset.frames = String(Number(this.box.dataset.frames ?? 0) + 1);
     if (moving && this.seen && !document.hidden) this.raf ||= requestAnimationFrame(this.frame);
@@ -379,7 +432,7 @@ export class RangeStage {
     this.over.append(bar);
     const gun = a.role === "me" && this.kits.gun ? new Figure(this.kits.gun) : null;
     if (gun) fig.group.add(gun.group);
-    p = { fig, gun, bar, fill };
+    p = { fig, gun, bar, fill, hp: -1 };
     this.people.set(a.id, p);
     return p;
   }
@@ -398,7 +451,7 @@ export class RangeStage {
 
   private project(p: V3): { x: number; y: number; ok: boolean } {
     const v = three(p).project(this.cam);
-    return { x: ((v.x + 1) / 2) * this.box.clientWidth, y: ((1 - v.y) / 2) * this.box.clientHeight, ok: v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.2 };
+    return { x: ((v.x + 1) / 2) * this.w, y: ((1 - v.y) / 2) * this.h, ok: v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.2 };
   }
 
   /** returns whether something is still settling */
@@ -462,11 +515,15 @@ export class RangeStage {
       p.gun?.pose(0, 0, true, (n) => p.fig.bone(n));
       const at = this.project(add(a.pos, [0, 0, 84]));
       const show = o.visible && at.ok && (a.role !== "stock") && (a.role !== "me" || a.hp < a.max || !!s.item);
-      p.bar.hidden = !show;
+      if (p.bar.hidden === show) p.bar.hidden = !show;
       if (show) {
-        p.bar.style.transform = `translate(${Math.max(34, Math.min(this.box.clientWidth - 34, at.x)).toFixed(1)}px, ${Math.max(16, at.y).toFixed(1)}px) translate(-50%, -100%)`;
-        p.fill.style.width = `${Math.max(0, Math.min(100, (a.hp / a.max) * 100))}%`;
-        p.bar.lastElementChild!.textContent = String(Math.ceil(a.hp));
+        p.bar.style.transform = `translate(${Math.max(34, Math.min(this.w - 34, at.x)).toFixed(1)}px, ${Math.max(16, at.y).toFixed(1)}px) translate(-50%, -100%)`;
+        const hp = Math.ceil(a.hp);
+        if (p.hp !== hp) {
+          p.hp = hp;
+          p.fill.style.width = `${Math.max(0, Math.min(100, (a.hp / a.max) * 100))}%`;
+          p.bar.lastElementChild!.textContent = String(hp);
+        }
       }
     }
 
@@ -535,7 +592,7 @@ export class RangeStage {
         return false;
       }
       const at = this.project(add(n.at, [0, 0, 6]));
-      n.el.hidden = !at.ok;
+      if (n.el.hidden === at.ok) n.el.hidden = !at.ok;
       n.el.style.transform = `translate(${(at.x + n.dx).toFixed(1)}px, ${(at.y - (this.calm ? 22 : 22 + age * 26)).toFixed(1)}px) translate(-50%, -100%)`;
       n.el.style.opacity = String(Math.min(1, (1.2 - age) * 3));
       return true;
@@ -596,8 +653,28 @@ export class RangeStage {
     return { o: m, spin: 0 };
   }
 
+  /** What the first shot needs, made ready while nothing happens: the effects' shaders and textures,
+   *  the models' animations (making them at the shot froze it for a tenth of a second). */
+  private warm() {
+    if (this.sim.busy || this.fx.busy) return;
+    const key = `${this.fx.ready}|${!!this.kits.me}|${!!this.kits.view}|${[...this.kits.proj.values()].filter(Boolean).length}`;
+    if (key === this.warmed) return;
+    this.warmed = key;
+    for (const k of [this.kits.target, this.kits.me]) for (const i of [0, 1, 2, 5]) k?.anim(k.pick(i));
+    this.kits.me?.anim(this.kits.me.find(/^jump$/i));
+    // (a projectile drawn once, far below the floor)
+    const figs = [...this.kits.proj.values()].flatMap((k) => (k ? [new Figure(k)] : []));
+    for (const f of figs) {
+      f.group.position.set(0, 0, -9000);
+      this.root.add(f.group);
+    }
+    this.fx.warm(this.gl, () => this.gl.compile(this.scene, this.cam));
+    for (const k of this.kits.proj.values()) k?.textures.forEach((t) => t.image && this.gl.initTexture(t));
+    figs.forEach((f) => f.dispose());
+  }
+
   private render() {
-    const { gl } = this, w = this.box.clientWidth, h = this.box.clientHeight;
+    const { gl, w, h } = this;
     gl.setViewport(0, 0, w, h);
     gl.clear();
     gl.render(this.scene, this.cam);
@@ -636,6 +713,7 @@ export class RangeStage {
     this.guides.forEach((g) => this.drop(g.o));
     if (this.auraGuide) this.drop(this.auraGuide);
     for (const o of [...this.set.children]) this.drop(o);
+    this.drop(this.kept);
     this.viewFig?.dispose();
     this.itemFig?.dispose();
     this.fx.dispose();

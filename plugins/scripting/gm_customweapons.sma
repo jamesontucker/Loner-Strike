@@ -1572,7 +1572,8 @@ stock fire(id, ent, w)
 		src[i] += ofs[i];
 
 	/* the muzzle's effects, a little in front of the eye */
-	lsfx_shot(id);
+	/* (a chain weapon keeps half its second for the links) */
+	lsfx_shot(id, g_chain[w] > 0 ? 30 : 0);
 	new Float:aim[3], Float:muzzle[3], Float:none[3];
 	aim_dir(id, 0.0, 0.0, aim);
 	for (new i = 0; i < 3; i++)
@@ -1644,6 +1645,11 @@ stock Float:hit_mult(w, group)
 /* a cone of fire: every one that takes damage within the angle and range, seen from the eye */
 stock cone_attack(id, w, const Float:src[3], const Float:aim[3])
 {
+	/* the flame itself first: the trail effects along the aim */
+	new Float:end[3];
+	for (new i = 0; i < 3; i++)
+		end[i] = src[i] + aim[i] * g_coneRange[w];
+	play_line(w, src, end, 0, id, aim);
 	new Float:c = floatcos(g_coneArea[w], degrees);
 	new e = -1;
 	while ((e = engfunc(EngFunc_FindEntityInSphere, e, src, g_coneRange[w])) > 0)
@@ -1680,11 +1686,6 @@ stock cone_attack(id, w, const Float:src[3], const Float:aim[3])
 		hit_effect(id, w, e, o);
 		trigger(w, TRG_HIT, id, e, 0, o, dn, dmg);
 	}
-	/* the flame itself: the trail effects along the aim */
-	new Float:end[3];
-	for (new i = 0; i < 3; i++)
-		end[i] = src[i] + aim[i] * g_coneRange[w];
-	play_fx(w, FXE_TRAIL, src, end, 0, id, 0, aim);
 }
 
 /* one bullet: up to its ricochets and wall passes, each leg its own trace */
@@ -1716,7 +1717,7 @@ stock bullet(id, ent, w, Float:src[3], Float:dir[3], Float:yaw, Float:pitch)
 
 		/* the trail: the weapon's own, else the old tracer */
 		if (g_fxn[FXI(w, FXE_TRAIL)])
-			play_fx(w, FXE_TRAIL, leg == 0 ? src : from, hit, 0, id, 0, d);
+			play_line(w, leg == 0 ? src : from, hit, 0, id, d);
 		else if (g_fx[w] == FX_TRACER || (g_fx[w] == FX_NONE && g_pellets[w] == 1 && random(3) == 0))
 			tracer(from, hit);
 
@@ -1855,22 +1856,23 @@ stock chain_from(id, w, first, Float:dmg)
 		pev(best, pev_origin, o);
 		for (new i = 0; i < 3; i++)
 			dn[i] = (o[i] - lo[i]) / floatmax(bd, 1.0);
+		/* the link: the trail effects between the two, else a stock blue beam (as a line, and ahead of
+		   the damage and its effects: every link is seen) */
+		if (g_fxn[FXI(w, FXE_TRAIL)])
+			play_line(w, lo, o, 0, id, dn);
+		else
+		{
+			new fx[1][LsFx];
+			lsfx_defaults(fx[0], LSFX_BEAM);
+			fx[0][LSFX_R] = 120;
+			fx[0][LSFX_G] = 170;
+			fx[0][LSFX_B] = 255;
+			fx[0][LSFX_SIZE] = 25;
+			lsfx_play_line(fx, 1, lo, o, 0, id, dn);
+		}
 		credit(best, w);
 		set_pdata_int(best, m_LastHitGroup, HIT_CHEST, XP);
 		ExecuteHamB(Ham_TakeDamage, best, id, id, dmg, DMG_SHOCK);
-		/* the link: the trail effects between the two, else a stock blue beam */
-		if (g_fxn[FXI(w, FXE_TRAIL)])
-			play_fx(w, FXE_TRAIL, lo, o, 0, id, 0, dn);
-		else
-		{
-			new fx[LsFx];
-			lsfx_defaults(fx, LSFX_BEAM);
-			fx[LSFX_R] = 120;
-			fx[LSFX_G] = 170;
-			fx[LSFX_B] = 255;
-			fx[LSFX_SIZE] = 25;
-			lsfx_play(fx, lo, o, 0, id, 0, dn);
-		}
 		play_fx(w, FXE_HIT, o, o, 0, id, best, dn);
 		trigger(w, TRG_HIT, id, best, 0, o, dn, dmg);
 		last = best;
@@ -1972,6 +1974,13 @@ stock play_fx(w, e, const Float:at[3], const Float:to[3], ent, owner, target, co
 		return 0;
 	new i = FXI(w, e);
 	return g_fxn[i] ? lsfx_play_all(g_fxl[i], g_fxn[i], at, to, ent, owner, target, normal) : 0;
+}
+
+/* fx_trail where a shot went (its first beam, trail or tracer doesn't wait for room: lsfx_play_line) */
+stock play_line(w, const Float:at[3], const Float:to[3], ent, owner, const Float:normal[3])
+{
+	new i = FXI(w, FXE_TRAIL);
+	return g_fxn[i] ? lsfx_play_line(g_fxl[i], g_fxn[i], at, to, ent, owner, normal) : 0;
 }
 
 /* a trigger happened: its behaviors run (on_<trigger>), then plugins hear it (lsw_on_event:
@@ -2566,11 +2575,14 @@ stock launch(id, w, const Float:src[3], const Float:dir[3], depth = 0)
 		g_projs[g_nProjs++] = e;
 	/* the look: the old presets' light and trail, or the weapon's own trail effects */
 	if (g_fxn[FXI(w, FXE_TRAIL)])
-		play_fx(w, FXE_TRAIL, o, o, e, id, 0, Float:{ 0.0, 0.0, 0.0 });
+		play_line(w, o, o, e, id, Float:{ 0.0, 0.0, 0.0 });
 	else if (g_proj[w] == PJ_PLASMA || g_proj[w] == PJ_ROCKET)
 	{
 		set_pev(e, pev_effects, EF_LIGHT);
-		if (lsfx_room("Trail", 1, id))
+		g_lsfxLine = true;
+		new room = lsfx_room("Trail", 1, id);
+		g_lsfxLine = false;
+		if (room)
 		{
 			message_begin(MSG_BROADCAST, SVC_TEMPENTITY);
 			write_byte(TE_BEAMFOLLOW);
@@ -2671,6 +2683,8 @@ stock proj_impact(e, other, const Float:normal[3])
 	new w = pev(e, pev_iuser1), id = pev(e, pev_owner);
 	new Float:at[3];
 	pev(e, pev_origin, at);
+	/* (what it does here isn't the shot's any more: a cluster's bomblets each have their own room) */
+	lsfx_shot(id);
 	play_fx(w, FXE_IMPACT, at, at, 0, id, other, normal);
 	hit_effect(id, w, other, at);
 	if (g_pSplitOn[w] == SPLIT_IMPACT || g_pSplitOn[w] == SPLIT_EXPIRE)
@@ -2697,6 +2711,7 @@ stock proj_hurt(e, w, id, other, const Float:at[3], const Float:dir[3])
 		log_amx("[weapons] proj %s by %d on %d dmg %.1f", g_name[w], id, other, d);
 	new att = is_user_connected(id) ? id : 0;
 	ExecuteHamB(Ham_TakeDamage, other, e, att, d, DMG_BULLET | DMG_NEVERGIB);
+	lsfx_shot(id);
 	play_fx(w, FXE_HIT, at, at, 0, id, other, dir);
 	trigger(w, TRG_PROJ_HIT, id, other, e, at, dir, d);
 	trigger(w, TRG_HIT, id, other, e, at, dir, d);
@@ -3070,6 +3085,7 @@ stock proj_think(e, w)
 					hit[i] += nrm[i] * 2.0;
 				engfunc(EngFunc_SetOrigin, e, hit);
 				at = hit;
+				lsfx_shot(id);
 				play_fx(w, FXE_BOUNCE, hit, hit, 0, id, other, nrm);
 				if (g_pSplitOn[w] == SPLIT_BOUNCE)
 					proj_split(e, hit, nrm);
@@ -3098,6 +3114,7 @@ stock proj_think(e, w)
 				engfunc(EngFunc_SetOrigin, e, hit);
 				if (!player)
 				{
+					lsfx_shot(id);
 					play_fx(w, FXE_WORLD, hit, hit, 0, id, other, nrm);
 					if (!g_fxn[FXI(w, FXE_IMPACT)] && g_fx[w] != FX_EXPLODE)
 						decal(hit, other);

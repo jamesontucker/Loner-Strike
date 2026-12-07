@@ -1,0 +1,24 @@
+/* The studios' shared start (cards to copy) and their steps into the game (StudioKit.tsx). */
+.sk-sheet.sheet { padding: 20px; }
+.sk-sheet { width: min(860px, 94vw); max-height: 88vh; overflow: auto; display: grid; gap: 14px; align-content: start; }
+.sk-sheet h2 { margin: 0; }
+.sk-groups { display: grid; gap: 14px; }
+.sk-groups h4 { margin: 0 0 6px; font-size: 15px; }
+.sk-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.sk-card { display: grid; gap: 3px; align-content: start; padding: 10px 12px; border: 0; border-radius: 2px; background: var(--panel-2); box-shadow: var(--raised); color: var(--bone); font: inherit; text-align: start; cursor: pointer; min-height: 62px; }
+.sk-card:hover { background: var(--bg); }
+.sk-card strong { font-size: 15px; }
+.sk-card span { font-size: 13px; line-height: 1.35; color: var(--bone-dim); }
+.sk-start { display: grid; gap: 14px; max-width: 900px; }
+.sk-start h3, .sk-start p { margin: 0; }
+.sk-start p { max-width: 70ch; line-height: 1.5; }
+.sk-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.sk-steps { list-style: none; margin: 0; padding: 8px 10px; display: grid; grid-template-columns: minmax(76px, auto) repeat(2, minmax(0, 1fr)); gap: 8px 14px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; font-size: 13.5px; }
+.sk-steps li { display: flex; gap: 8px; min-width: 0; }
+.sk-steps li > div { display: grid; gap: 4px; justify-items: start; align-content: start; min-width: 0; }
+.sk-steps p { margin: 0; line-height: 1.35; overflow-wrap: anywhere; }
+.sk-steps select { max-width: 100%; padding-block: 3px; font-size: 13.5px; }
+.sk-step-n { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--signal); color: var(--signal-ink); }
+.sk-steps li.done .sk-step-n { background: transparent; color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+@media (max-width: 480px) { .sk-steps { grid-template-columns: minmax(0, 1fr); } }

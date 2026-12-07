@@ -308,8 +308,10 @@ one system in code too, not just in vocabulary).
   (TE_BEAMCYLINDER), streak (TE_STREAK_SPLASH), Studio's Effect Burst kinds (firework,
   implosion, tar, teleport, lava), screen shake and fade (ScreenShake / ScreenFade).
 - Each with color, size and life within limits; a stock sprite or the player's own.
-- Caps (cvars): effect messages per shot (6), per player per second (60), per server frame (24);
-  over the cap the effect is skipped and logged once a second, never queued.
+- Caps (cvars): effect messages per shot (6, and each projectile going off), per player per second
+  (60), per server frame (48). The lines that show where a shot went (a bullet's, pellet's or chain
+  link's first beam, trail or tracer) have room of their own, 9 a shot, so hit effects never use it up
+  (a chain weapon also keeps half its second for them). Over the cap the effect is skipped and logged once a second, never queued.
 - The studio shows each effect as a short animated mock (SVG) or its sprite's first frame.
 
 ### 7.3 Projectiles and hitscan: general physics, not presets

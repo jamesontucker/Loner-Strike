@@ -6,10 +6,12 @@ import { useQuery } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { Segmented } from "../../../ui";
 import { useAssetImport } from "../common/AssetImport";
+import { ModesField } from "../common/StudioKit";
 import { MakeSpriteButton } from "../common/SpriteMaker";
 import { listSounds, soundUrl } from "../creatures/creaturesApi";
 import { ModelPicker } from "../creatures/Pickers";
 import { checkAsset, patternPoints, pelletsFired, type Base, type Limits, type Picked, type Problem, type Weapon } from "./weaponsApi";
+import { STOCK } from "./stock";
 import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
 
@@ -74,36 +76,61 @@ export function FileCheck({ path, slot, weapon }: { path: string; slot: string; 
   );
 }
 
-const OPEN_KEY = "ls.weapons.sections";
+const OPEN_KEY = "ls.studio.sections";
+const readOpen = (): Record<string, boolean> => {
+  try {
+    return JSON.parse(localStorage.getItem(OPEN_KEY) || "{}");
+  } catch {
+    return {};
+  }
+};
+/** Which sections are open: as they were left, else as they start (both studios'). */
 export function useOpen() {
-  const [closed, setClosed] = useState<string[]>(() => {
-    try {
-      return JSON.parse(localStorage.getItem(OPEN_KEY) || '["projectile","hud"]');
-    } catch {
-      return ["projectile", "hud"];
-    }
-  });
+  const [left, setLeft] = useState(readOpen);
   const toggle = (k: string, open: boolean) => {
-    const next = open ? closed.filter((x) => x !== k) : [...closed, k];
-    setClosed(next);
+    const next = { ...readOpen(), [k]: open };
+    setLeft(next);
     try {
       localStorage.setItem(OPEN_KEY, JSON.stringify(next));
     } catch {
       /* not kept */
     }
   };
-  return { isOpen: (k: string) => !closed.includes(k), toggle };
+  return { isOpen: (k: string, first = true) => left[k] ?? first, toggle };
 }
 
-export function Section({ id, title, open, onToggle, problems, children }: { id: string; title: string; open: boolean; onToggle: (o: boolean) => void; problems: number; children: ReactNode }) {
+export function Section({ id, title, hint, open, onToggle, problems, children }: { id: string; title: string; /** beside the title: what's inside */ hint?: string; open: boolean; onToggle: (o: boolean) => void; problems: number; children: ReactNode }) {
   return (
-    <details className="cs-section" open={open} onToggle={(e) => onToggle((e.currentTarget as HTMLDetailsElement).open)} data-section={id}>
+    <details
+      className="cs-section"
+      open={open}
+      onToggle={(e) => {
+        // (it also fires as the page is first drawn: only what the user did is kept)
+        const now = (e.currentTarget as HTMLDetailsElement).open;
+        if (now !== open) onToggle(now);
+      }}
+      data-section={id}
+    >
       <summary>
         <span className="cs-section-title">{title}</span>
+        {hint && <span className="cs-section-hint">{hint}</span>}
         {problems > 0 && <span className="cs-dot err" title={tx("somethingToFix")} />}
       </summary>
       <div className="cs-fields">{children}</div>
     </details>
+  );
+}
+
+/** The finer settings of something, folded away until asked for. */
+export function More({ label, start = false, children }: { label: string; start?: boolean; children: ReactNode }) {
+  const [open, setOpen] = useState(start);
+  return (
+    <div className="ws-more">
+      <button type="button" className="link inline" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {open ? "▾" : "▸"} {label}
+      </button>
+      {open && <div className="cs-fields">{children}</div>}
+    </div>
   );
 }
 
@@ -158,7 +185,7 @@ function HudSprite({ onPicked }: { onPicked: (path: string) => void }) {
   );
 }
 
-export function WeaponForm({ w, limits, bases, picked, problems, onChange, readOnly }: { w: Weapon; limits: Limits; bases: Base[]; picked?: Picked; problems: Problem[]; onChange: (w: Weapon) => void; readOnly?: boolean }) {
+export function WeaponForm({ w, limits, bases, picked, modes, problems, onChange, readOnly }: { w: Weapon; limits: Limits; bases: Base[]; picked?: Picked; /** this game's modes (the Modes field) */ modes: { id: string; name: string }[]; problems: Problem[]; onChange: (w: Weapon) => void; readOnly?: boolean }) {
   const { isOpen, toggle } = useOpen();
   const set = <K extends keyof Weapon>(k: K, v: Weapon[K]) => onChange({ ...w, [k]: v });
   const r = (k: string) => limits.ranges.find((x) => x.key === k) ?? { min: 0, max: 100, whole: false };
@@ -168,15 +195,22 @@ export function WeaponForm({ w, limits, bases, picked, problems, onChange, readO
     const lim = r(k as string);
     return <Num value={w[k] as number} onChange={(v) => set(k, v as never)} min={lim.min} max={lim.max} step={opts.step ?? (lim.whole ? 1 : 0.01)} unit={opts.unit} sliderMax={opts.sliderMax} label={tx(`key.${k}`)} />;
   };
+  /** a folding section: open at first or not, and always while something in it needs fixing */
+  const used = { projectile: w.projectile !== "none" || w.effect !== "none", spread: true, hud: false, files: !!(w.model_v || w.model_p || w.model_w || w.snd_fire || w.snd_reload) } as Record<string, boolean>;
+  const fold = (id: string, keys: string[]) => {
+    const n = count(keys);
+    return { id, problems: n, open: isOpen(id, (used[id] ?? true) || n > 0), onToggle: (o: boolean) => toggle(id, o) };
+  };
   const words = (k: string, list: string[]) => list.map((x) => tx(`${k}.${x}`)).join("|");
   const base = bases.find((b) => b.name === picked?.base);
   const pts = patternPoints(w.pattern);
+  const baseLabel = STOCK.find((x) => x.id === picked?.base)?.label ?? picked?.base ?? "AK-47";
   // an item isn't held or fired: its name, then where it's offered (the rest is in Item and power-up)
   const item = w.more?.kind === "item";
   return (
     <fieldset className="ws-form" disabled={readOnly}>
       {item && (
-        <Section id="itemname" title={tx("section.look")} open={isOpen("itemname")} onToggle={(o) => toggle("itemname", o)} problems={count(["display"])}>
+        <Section {...fold("itemname", ["display"])} title={tx("section.look")}>
           <Field name={tx("key.display")} note={tx("note.display")} problems={p("display")}>
             <input className="search" value={w.display} maxLength={limits.maxDisplay} aria-label={tx("key.display")} onChange={(e) => set("display", e.target.value)} />
           </Field>
@@ -184,119 +218,16 @@ export function WeaponForm({ w, limits, bases, picked, problems, onChange, readO
       )}
       {!item && (
       <>
-      <Section id="look" title={tx("section.look")} open={isOpen("look")} onToggle={(o) => toggle("look", o)} problems={count(["display", "base", "class", "model_v", "model_p", "model_w", "snd_fire", "snd_reload"])}>
+      <Section {...fold("look", ["display", "class"])} title={tx("section.look")}>
         <Field name={tx("key.display")} note={tx("note.display")} problems={p("display")}>
           <input className="search" value={w.display} maxLength={limits.maxDisplay} aria-label={tx("key.display")} onChange={(e) => set("display", e.target.value)} />
         </Field>
         <Field name={tx("key.class")} note={tx("note.class")} problems={p("class")}>
           <Segmented label={tx("key.class")} values={limits.classes.join(" ")} labels={words("class", limits.classes)} current={w.class} onPick={(v) => set("class", v)} />
         </Field>
-        <Field name={tx("key.base")} note={tx("note.base")} problems={p("base")}>
-          <select value={w.base} aria-label={tx("key.base")} onChange={(e) => set("base", e.target.value)}>
-            <option value="auto">{tx("baseAuto")}</option>
-            {bases.map((b) => (
-              <option key={b.name} value={b.name}>
-                {b.name} · {tx(`class.${b.class}`)} · {b.rate}s
-              </option>
-            ))}
-          </select>
-          {picked && (
-            <span className="cs-label-note">
-              {picked.auto ? tx("pickedAuto", { base: picked.base }) : tx("pickedYours", { base: picked.base })}
-              {base && ` ${tx("baseSlot", { slot: base.slot === 0 ? tx("slotPrimary") : tx("slotSecondary") })}`}
-            </span>
-          )}
-        </Field>
-        <Field name={tx("key.model_v")} note={tx("note.model_v")} problems={p("model_v")}>
-          <ModelPicker single emptyLabel={tx("theBases")} clearLabel={tx("useBaseModel")} value={w.model_v} onChange={(v) => set("model_v", v)} />
-          <FileCheck path={w.model_v} slot="model_v" weapon={w.name} />
-        </Field>
-        <Field name={tx("key.model_p")} note={tx("note.model_p")} problems={p("model_p")}>
-          <ModelPicker single emptyLabel={tx("theBases")} clearLabel={tx("useBaseModel")} value={w.model_p} onChange={(v) => set("model_p", v)} />
-          <FileCheck path={w.model_p} slot="model_p" weapon={w.name} />
-        </Field>
-        <Field name={tx("key.model_w")} note={tx("note.model_w")} problems={p("model_w")}>
-          <ModelPicker single emptyLabel={tx("theBases")} clearLabel={tx("useBaseModel")} value={w.model_w} onChange={(v) => set("model_w", v)} />
-          <FileCheck path={w.model_w} slot="model_w" weapon={w.name} />
-        </Field>
-        <Field name={tx("key.snd_fire")} note={tx("note.snd_fire")} problems={p("snd_fire")}>
-          <SoundField value={w.snd_fire} max={2} label={tx("key.snd_fire")} onChange={(v) => set("snd_fire", v)} />
-        </Field>
-        <Field name={tx("key.snd_reload")} problems={p("snd_reload")}>
-          <SoundField value={w.snd_reload} max={1} label={tx("key.snd_reload")} onChange={(v) => set("snd_reload", v)} />
-        </Field>
       </Section>
 
-      <Section id="damage" title={tx("section.damage")} open={isOpen("damage")} onToggle={(o) => toggle("damage", o)} problems={count(["damage", "headshot", "range_mod", "range"])}>
-        <Field name={tx("key.damage")} note={tx("note.damage")} problems={p("damage")}>
-          {num("damage", { step: 1, sliderMax: 200 })}
-        </Field>
-        <Field name={tx("key.headshot")} note={tx("note.headshot")} problems={p("headshot")}>
-          {num("headshot", { step: 0.1, unit: "×" })}
-        </Field>
-        <Field name={tx("key.range_mod")} note={tx("note.range_mod", { pct: Math.round(w.range_mod * 100) })} problems={p("range_mod")}>
-          {num("range_mod", { step: 0.01 })}
-        </Field>
-        <Field name={tx("key.range")} note={tx("note.range", { m: Math.round(w.range * 0.0254) })} problems={p("range")}>
-          {num("range", { step: 16, unit: tx("units") })}
-        </Field>
-      </Section>
-
-      <Section id="ammo" title={tx("section.ammo")} open={isOpen("ammo")} onToggle={(o) => toggle("ammo", o)} problems={count(["clip", "reserve", "reload"])}>
-        <Field name={tx("key.clip")} problems={p("clip")}>
-          {num("clip", { sliderMax: 120 })}
-        </Field>
-        <Field name={tx("key.reserve")} note={tx("note.reserve")} problems={p("reserve")}>
-          {num("reserve")}
-        </Field>
-        <Field name={tx("key.reload")} note={w.class === "shotgun" ? tx("note.reloadShotgun") : undefined} problems={p("reload")}>
-          {num("reload", { step: 0.1, unit: tx("seconds") })}
-        </Field>
-      </Section>
-
-      <Section id="firing" title={tx("section.firing")} open={isOpen("firing")} onToggle={(o) => toggle("firing", o)} problems={count(["fire_mode", "rate", "burst", "recoil", "zoom"])}>
-        <Field name={tx("key.fire_mode")} note={tx(`note.mode.${w.fire_mode}`)} problems={p("fire_mode")}>
-          <Segmented label={tx("key.fire_mode")} values={limits.fireModes.join(" ")} labels={words("mode", limits.fireModes)} current={w.fire_mode} onPick={(v) => set("fire_mode", v)} />
-        </Field>
-        <Field name={tx("key.rate")} note={tx("note.rate", { rpm: Number.isFinite(w.rate) && w.rate > 0 ? Math.round(60 / w.rate) : 0 })} problems={p("rate")}>
-          {num("rate", { step: 0.005, unit: tx("seconds"), sliderMax: 2 })}
-        </Field>
-        {w.fire_mode === "burst" && (
-          <Field name={tx("key.burst")} problems={p("burst")}>
-            {num("burst")}
-          </Field>
-        )}
-        <Field name={tx("key.recoil")} note={tx("note.recoil")} problems={p("recoil")}>
-          {num("recoil", { step: 0.05, unit: "×" })}
-        </Field>
-        <Field name={tx("key.zoom")} problems={p("zoom")}>
-          <Segmented label={tx("key.zoom")} values="0 1 2" labels={[tx("zoom.0"), tx("zoom.1"), tx("zoom.2")].join("|")} current={String(w.zoom)} onPick={(v) => set("zoom", Number(v))} />
-        </Field>
-      </Section>
-
-      <Section id="spread" title={tx("section.spread")} open={isOpen("spread")} onToggle={(o) => toggle("spread", o)} problems={count(["spread", "spread_deg", "pellets", "pattern"])}>
-        <Field name={tx("key.spread")} note={tx(`note.spread.${w.spread}`)} problems={p("spread")}>
-          <Segmented label={tx("key.spread")} values={limits.spreads.join(" ")} labels={words("spread", limits.spreads)} current={w.spread} onPick={(v) => set("spread", v)} />
-        </Field>
-        {w.spread !== "laser" && (
-          <Field name={w.spread === "pattern" ? tx("key.spread_deg_pattern") : tx("key.spread_deg")} note={tx("note.spread_deg")} problems={p("spread_deg")}>
-            {num("spread_deg", { step: 0.1, unit: "°", sliderMax: 15 })}
-          </Field>
-        )}
-        {w.spread === "cone" && (
-          <Field name={tx("key.pellets")} note={tx("note.pellets")} problems={p("pellets")}>
-            {num("pellets")}
-          </Field>
-        )}
-        {w.spread === "pattern" && (
-          <Field name={tx("key.pattern")} note={tx("note.pattern", { n: pts.length })} problems={p("pattern")}>
-            <input className="search mono" value={w.pattern} aria-label={tx("key.pattern")} placeholder="0 0, -3 0, 3 0, 0 3" onChange={(e) => set("pattern", e.target.value)} />
-          </Field>
-        )}
-        <p className="cs-note">{tx("pelletsFired", { count: pelletsFired(w) })}</p>
-      </Section>
-
-      <Section id="projectile" title={tx("section.projectile")} open={isOpen("projectile")} onToggle={(o) => toggle("projectile", o)} problems={count(["projectile", "proj_speed", "proj_gravity", "proj_model", "effect", "effect_radius", "effect_damage"])}>
+      <Section {...fold("projectile", ["projectile", "proj_speed", "proj_gravity", "proj_model", "effect", "effect_radius", "effect_damage"])} title={tx("section.projectile")}>
         <Field name={tx("key.projectile")} note={tx("note.projectile")} problems={p("projectile")}>
           <select value={w.projectile} aria-label={tx("key.projectile")} onChange={(e) => set("projectile", e.target.value)}>
             {limits.projectiles.map((x) => (
@@ -341,9 +272,115 @@ export function WeaponForm({ w, limits, bases, picked, problems, onChange, readO
         )}
       </Section>
 
+      <Section {...fold("damage", ["damage", "headshot", "range_mod", "range"])} title={tx("section.damage")}>
+        <Field name={tx("key.damage")} note={tx("note.damage")} problems={p("damage")}>
+          {num("damage", { step: 1, sliderMax: 200 })}
+        </Field>
+        <Field name={tx("key.headshot")} note={tx("note.headshot")} problems={p("headshot")}>
+          {num("headshot", { step: 0.1, unit: "×" })}
+        </Field>
+        <Field name={tx("key.range_mod")} note={tx("note.range_mod", { pct: Math.round(w.range_mod * 100) })} problems={p("range_mod")}>
+          {num("range_mod", { step: 0.01 })}
+        </Field>
+        <Field name={tx("key.range")} note={tx("note.range", { m: Math.round(w.range * 0.0254) })} problems={p("range")}>
+          {num("range", { step: 16, unit: tx("units") })}
+        </Field>
+      </Section>
+
+      <Section {...fold("ammo", ["clip", "reserve", "reload"])} title={tx("section.ammo")}>
+        <Field name={tx("key.clip")} problems={p("clip")}>
+          {num("clip", { sliderMax: 120 })}
+        </Field>
+        <Field name={tx("key.reserve")} note={tx("note.reserve")} problems={p("reserve")}>
+          {num("reserve")}
+        </Field>
+        <Field name={tx("key.reload")} note={w.class === "shotgun" ? tx("note.reloadShotgun") : undefined} problems={p("reload")}>
+          {num("reload", { step: 0.1, unit: tx("seconds") })}
+        </Field>
+      </Section>
+
+      <Section {...fold("firing", ["fire_mode", "rate", "burst", "recoil", "zoom"])} title={tx("section.firing")}>
+        <Field name={tx("key.fire_mode")} note={tx(`note.mode.${w.fire_mode}`)} problems={p("fire_mode")}>
+          <Segmented label={tx("key.fire_mode")} values={limits.fireModes.join(" ")} labels={words("mode", limits.fireModes)} current={w.fire_mode} onPick={(v) => set("fire_mode", v)} />
+        </Field>
+        <Field name={tx("key.rate")} note={tx("note.rate", { rpm: Number.isFinite(w.rate) && w.rate > 0 ? Math.round(60 / w.rate) : 0 })} problems={p("rate")}>
+          {num("rate", { step: 0.005, unit: tx("seconds"), sliderMax: 2 })}
+        </Field>
+        {w.fire_mode === "burst" && (
+          <Field name={tx("key.burst")} problems={p("burst")}>
+            {num("burst")}
+          </Field>
+        )}
+        <Field name={tx("key.recoil")} note={tx("note.recoil")} problems={p("recoil")}>
+          {num("recoil", { step: 0.05, unit: "×" })}
+        </Field>
+        <Field name={tx("key.zoom")} problems={p("zoom")}>
+          <Segmented label={tx("key.zoom")} values="0 1 2" labels={[tx("zoom.0"), tx("zoom.1"), tx("zoom.2")].join("|")} current={String(w.zoom)} onPick={(v) => set("zoom", Number(v))} />
+        </Field>
+      </Section>
+
+      <Section {...fold("spread", ["spread", "spread_deg", "pellets", "pattern"])} title={tx("section.spread")}>
+        <Field name={tx("key.spread")} note={tx(`note.spread.${w.spread}`)} problems={p("spread")}>
+          <Segmented label={tx("key.spread")} values={limits.spreads.join(" ")} labels={words("spread", limits.spreads)} current={w.spread} onPick={(v) => set("spread", v)} />
+        </Field>
+        {w.spread !== "laser" && (
+          <Field name={w.spread === "pattern" ? tx("key.spread_deg_pattern") : tx("key.spread_deg")} note={tx("note.spread_deg")} problems={p("spread_deg")}>
+            {num("spread_deg", { step: 0.1, unit: "°", sliderMax: 15 })}
+          </Field>
+        )}
+        {w.spread === "cone" && (
+          <Field name={tx("key.pellets")} note={tx("note.pellets")} problems={p("pellets")}>
+            {num("pellets")}
+          </Field>
+        )}
+        {w.spread === "pattern" && (
+          <Field name={tx("key.pattern")} note={tx("note.pattern", { n: pts.length })} problems={p("pattern")}>
+            <input className="search mono" value={w.pattern} aria-label={tx("key.pattern")} placeholder="0 0, -3 0, 3 0, 0 3" onChange={(e) => set("pattern", e.target.value)} />
+          </Field>
+        )}
+        <p className="cs-note">{tx("pelletsFired", { count: pelletsFired(w) })}</p>
+      </Section>
+
+      <Section {...fold("files", ["base", "model_v", "model_p", "model_w", "snd_fire", "snd_reload"])} title={tx("section.files")} hint={tx("section.filesHint", { base: baseLabel })}>
+        <Field name={tx("key.base")} note={tx("note.base")} problems={p("base")}>
+          <select value={w.base} aria-label={tx("key.base")} onChange={(e) => set("base", e.target.value)}>
+            <option value="auto">{tx("baseAuto")}</option>
+            {bases.map((b) => (
+              <option key={b.name} value={b.name}>
+                {STOCK.find((x) => x.id === b.name)?.label ?? b.name} ({tx(`class.${b.class}`)})
+              </option>
+            ))}
+          </select>
+          {picked && (
+            <span className="cs-label-note">
+              {picked.auto ? tx("pickedAuto", { base: baseLabel }) : tx("pickedYours", { base: baseLabel })}
+              {base && ` ${tx("baseSlot", { slot: base.slot === 0 ? tx("slotPrimary") : tx("slotSecondary") })}`}
+            </span>
+          )}
+        </Field>
+        <Field name={tx("key.model_v")} note={tx("note.model_v", { base: baseLabel })} problems={p("model_v")}>
+          <ModelPicker single emptyLabel={tx("theBases", { base: baseLabel })} clearLabel={tx("useBaseModel")} value={w.model_v} onChange={(v) => set("model_v", v)} />
+          <FileCheck path={w.model_v} slot="model_v" weapon={w.name} />
+        </Field>
+        <Field name={tx("key.model_p")} note={tx("note.model_p", { base: baseLabel })} problems={p("model_p")}>
+          <ModelPicker single emptyLabel={tx("theBases", { base: baseLabel })} clearLabel={tx("useBaseModel")} value={w.model_p} onChange={(v) => set("model_p", v)} />
+          <FileCheck path={w.model_p} slot="model_p" weapon={w.name} />
+        </Field>
+        <Field name={tx("key.model_w")} note={tx("note.model_w", { base: baseLabel })} problems={p("model_w")}>
+          <ModelPicker single emptyLabel={tx("theBases", { base: baseLabel })} clearLabel={tx("useBaseModel")} value={w.model_w} onChange={(v) => set("model_w", v)} />
+          <FileCheck path={w.model_w} slot="model_w" weapon={w.name} />
+        </Field>
+        <Field name={tx("key.snd_fire")} note={tx("note.snd_fire", { base: baseLabel })} problems={p("snd_fire")}>
+          <SoundField value={w.snd_fire} max={2} label={tx("key.snd_fire")} onChange={(v) => set("snd_fire", v)} />
+        </Field>
+        <Field name={tx("key.snd_reload")} problems={p("snd_reload")}>
+          <SoundField value={w.snd_reload} max={1} label={tx("key.snd_reload")} onChange={(v) => set("snd_reload", v)} />
+        </Field>
+      </Section>
+
       </>
       )}
-      <Section id="buying" title={tx("section.buying")} open={isOpen("buying")} onToggle={(o) => toggle("buying", o)} problems={count(["cost", "ammo_cost", "team", "modes", "speed"])}>
+      <Section {...fold("buying", ["cost", "ammo_cost", "team", "modes", "speed"])} title={tx("section.buying")}>
         <Field name={tx("key.cost")} problems={p("cost")}>
           {num("cost", { step: 50, unit: "$", sliderMax: 10000 })}
         </Field>
@@ -356,7 +393,7 @@ export function WeaponForm({ w, limits, bases, picked, problems, onChange, readO
           <Segmented label={tx("key.team")} values={limits.teams.join(" ")} labels={words("team", limits.teams)} current={w.team} onPick={(v) => set("team", v)} />
         </Field>
         <Field name={tx("key.modes")} note={tx("note.modes")} problems={p("modes")}>
-          <input className="search mono" value={w.modes} aria-label={tx("key.modes")} placeholder={tx("modesAll")} onChange={(e) => set("modes", e.target.value)} />
+          <ModesField value={w.modes} modes={modes} label={tx("key.modes")} empty={tx("modesAll")} onChange={(v) => set("modes", v)} />
         </Field>
         {!item && (
           <Field name={tx("key.speed")} note={tx("note.speed", { base: base?.speed ?? 250 })} problems={p("speed")}>
@@ -366,9 +403,9 @@ export function WeaponForm({ w, limits, bases, picked, problems, onChange, readO
       </Section>
 
       {!item && (
-      <Section id="hud" title={tx("section.hud")} open={isOpen("hud")} onToggle={(o) => toggle("hud", o)} problems={count(["hud"])}>
+      <Section {...fold("hud", ["hud"])} title={tx("section.hud")}>
         <Field name={tx("key.hud")} note={tx("note.hud")} problems={p("hud")}>
-          <input className="search mono" value={w.hud} aria-label={tx("key.hud")} placeholder={tx("hudBase")} onChange={(e) => set("hud", e.target.value)} />
+          <input className="search mono" value={w.hud} aria-label={tx("key.hud")} placeholder={tx("hudBase", { base: baseLabel })} onChange={(e) => set("hud", e.target.value)} />
           <HudSprite onPicked={(path) => set("hud", path)} />
           <FileCheck path={w.hud} slot="hud" weapon={w.name} />
         </Field>

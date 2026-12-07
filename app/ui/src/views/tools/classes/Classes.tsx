@@ -9,13 +9,16 @@ import { lazy, Suspense, useEffect, useMemo, useState, type KeyboardEvent } from
 import { useDirty, useNav, useSaveOnQuit } from "../../../store";
 import { DOCS_URL } from "../../DocsLink";
 import { BusyButton, Info, LoadError, Segmented, useAskText, useConfirm, useToast } from "../../../ui";
-import { Empty, Loading } from "../common";
+import { Loading } from "../common";
 import { ActionBar } from "../common/ActionBar";
+import { GameSteps, NewSheet, Starters } from "../common/StudioKit";
+import { keepInGraph } from "../common/modeGraph";
+import { modeName } from "../../../gameText";
 import { errorText, useBusy } from "../common/api";
-import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts";
+import { DraftBanner, discardDraft, draftText, mayLeave, useDraft } from "../common/drafts";
 import { matches, searchWords } from "../common/search";
 import { useToolCrumbs } from "../common/shell";
-import { checkClasses, classStatus, liveStatus, modelCheck, modelPath, plain, remixClass, saveClasses, STOCK_CT, STOCK_T, tryInGame, vizClass, type Checked, type Class, type ClassRow, type Problem, type Status, type Viz } from "./classesApi";
+import { checkClasses, classStatus, liveStatus, modelCheck, modelPath, modesStatus, plain, remixClass, saveClasses, saveModeClasses, STOCK_CT, STOCK_T, tryInGame, vizClass, type Checked, type Class, type Problem, type Status, type Viz } from "./classesApi";
 import { ClassForm } from "./ClassForm";
 import { AbilityTimeline, StatCompare } from "./ClassCharts";
 import { ModesTab } from "./ModesTab";
@@ -119,6 +122,9 @@ export default function Classes() {
   const [viz, setViz] = useState<Viz | null>(null);
   const [vizError, setVizError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
+  const [making, setMaking] = useState(false);
+  // which modes offer it: without one, players never see it
+  const modes = useQuery({ queryKey: ["tools", "classes", "modes"], queryFn: ({ signal }) => modesStatus(signal) });
 
   // a slow action: its label on the button, and a toast with what went wrong (nothing silent)
   const act = (label: string, fn: () => Promise<unknown>) => run(label, () => fn().catch((e) => toast(errorText(e), true)));
@@ -235,17 +241,21 @@ export default function Classes() {
     let suggested = stem;
     while (taken(suggested)) suggested = `${stem}_${n++}`;
     const typed = await askText(
-      from ? tx("nameNew", { from: from.display || from.name, suggested }) : tx("nameBlank", { suggested }),
-      { label: tx("className"), placeholder: suggested, max: st.limits.maxName },
-      { ok: tx("make"), check: (v) => (!cleanName(v, suggested) ? tx("useALetter") : taken(cleanName(v, suggested)) ? tx("nameTaken", { name: cleanName(v, suggested) }) : null) },
+      from ? tx("nameNew", { from: from.display || from.name }) : tx("nameBlank"),
+      { label: tx("className"), placeholder: from ? tx("mySuggested", { name: from.display || from.name }) : tx("myClass"), max: st.limits.maxDisplay },
+      { ok: tx("make"), check: (v) => (/[";%[\]=|]/.test(v) ? tx("nameChars") : null) },
     );
     if (typed === null) return;
-    const name = cleanName(typed, suggested);
-    if (!name || taken(name)) return;
-    if (typed.trim() && name !== typed.trim()) toast(tx("namedSmall", { name }));
-    const nc: Class = from ? { ...clone(plain(from)), name } : blank(name);
+    const display = typed.trim() || (from ? tx("mySuggested", { name: from.display || from.name }) : tx("myClass"));
+    // (the name files and commands use: its letters and digits, with a number if it's taken)
+    const want = typed.trim() ? cleanName(typed, "") || suggested : suggested;
+    let name = want;
+    for (let k = 2; taken(name); k++) name = `${want.slice(0, st.limits.maxName - 3)}_${k}`;
+    const nc: Class = { ...(from ? clone(plain(from)) : blank(name)), name, display: display.slice(0, st.limits.maxDisplay) };
+    setMaking(false);
     setList([...list, nc]);
     setInst(null);
+    setQ("");
     setSel(list.length);
   };
   const remove = async () => {
@@ -303,8 +313,29 @@ export default function Classes() {
     const ul = e.currentTarget;
     requestAnimationFrame(() => ul.querySelector<HTMLButtonElement>(`[data-i="${next}"]`)?.focus());
   };
-  const templateLabel = (x: ClassRow) => (hasText(`template.${x.name}`, "classes") ? tx(`template.${x.name}`) : x.display || x.name);
-  const model = shown ? shownModel(shown, team) : null;
+  const starters = [{ cards: [...st.templates.map((x) => ({ id: x.name, title: x.display || x.name, text: hasText(`starter.${x.name}`, "classes") ? tx(`starter.${x.name}`) : x.desc })), { id: "_blank", title: tx("blankClass"), text: tx("blankNote") }] }];
+  const pickStarter = (id: string) => void addFrom(id === "_blank" ? null : (st.templates.find((x) => x.name === id) ?? null));
+  const ownLook = !!shown && !!(shown.model_t || shown.model_ct);
+  const model = shown ? shownModel(shown, ownLook ? team : shown.team === "ct" || shown.team === "t" ? shown.team : "any") : null;
+  // the modes that offer it (its own "only in these modes" counts), and the others
+  const modeList = (modes.data?.modes ?? []).map((m) => ({ ...m, name: modeName({ id: m.id, name: m.name }) }));
+  const only = (c?.modes ?? "").split(/[\s,]+/).filter(Boolean);
+  const inMode = (m: (typeof modeList)[number]) => !!c && m.classes.some((x) => x.class === c.name) && (!only.length || only.includes(m.id));
+  const onIn = modeList.filter(inMode);
+  const isSaved = !!c && savedNames.includes(c.name) && !dirty;
+  const turnOn = (id: string) =>
+    act(tx("busy.turningOn"), async () => {
+      const m = modes.data?.modes.find((x) => x.id === id);
+      if (!m || !c) return;
+      const next = { pick: m.pick, when: m.when, change: m.change, classes: [...m.classes.filter((x) => x.class !== c.name), { class: c.name, team: c.team || "any" }] };
+      const r = await saveModeClasses({ mode: id, ...next });
+      if (r.error) return toast(serverText(r), true);
+      const kept = await keepInGraph(id, { classes: next });
+      if (kept) toast(kept, true);
+      else toast(tx("steps.turnedOn", { name: c.display || c.name, mode: modeName({ id: m.id, name: m.name }) }));
+      if (r.status) qc.setQueryData(["tools", "classes", "modes"], r.status);
+      else await modes.refetch();
+    });
 
   return (
     <div className="cs ws cl tl-page">
@@ -319,9 +350,9 @@ export default function Classes() {
         }}
       />
       <div className="tl-head cs-head-row">
-        <Segmented label={tx("part")} values="classes modes" labels={[tx("tab.classes"), tx("tab.modes")].join("|")} current={tab} onPick={(v) => setTab(v as Tab)} />
+        <Segmented label={tx("part")} values="classes modes" labels={[tx("tab.classes"), tx("tab.modes")].join("|")} current={tab} onPick={(v) => void mayLeave("class-modes", ask).then((ok) => ok && setTab(v as Tab))} />
         <p className="cs-target" role="note">
-          {st.server ? <Trans t={tx} k="editingServer" vars={{ game: st.game }} components={{ b: <strong /> }} /> : <Trans t={tx} k="editingHost" vars={{ game: st.game }} components={{ b: <strong /> }} />} {tx("loadWithMap")} {tx("betaShort")}{" "}
+          {tx("whatIsIt")} {tx("betaShort")} {st.server && <Trans t={tx} k="editingServer" vars={{ game: st.game }} components={{ b: <strong /> }} />}{" "}
           <a href={`${DOCS_URL}#classes-how`} target="_blank" rel="noreferrer">
             {tx("howItWorks")}
           </a>{" "}
@@ -334,6 +365,9 @@ export default function Classes() {
       {tab === "classes" && (
         <div className="ws-grid">
           <aside className="panel cs-list" aria-label={tx("classes")}>
+            <button type="button" className="btn primary cs-new" onClick={() => setMaking(true)}>
+              {tx("newClass")}
+            </button>
             <input className="search" type="search" placeholder={tx("search")} aria-label={tx("searchClasses")} value={q} onChange={(e) => setQ(e.target.value)} />
             <ul role="listbox" aria-label={tx("classes")} onKeyDown={listKeys}>
               {filtered.map(({ x, i }) => {
@@ -356,24 +390,6 @@ export default function Classes() {
               {list.length === 0 && <li className="muted cs-none">{tx("noneYet")}</li>}
               {list.length > 0 && filtered.length === 0 && <li className="muted cs-none">{tx("noMatch")}</li>}
             </ul>
-            <select
-              className="cs-new"
-              value=""
-              aria-label={tx("newFrom")}
-              onChange={(e) => {
-                if (e.target.value === "_blank") return void addFrom(null);
-                const t = st.templates.find((x) => x.name === e.target.value);
-                if (t) void addFrom(t);
-              }}
-            >
-              <option value="">{tx("newFromAlt")}</option>
-              <option value="_blank">{tx("blankClass")}</option>
-              {st.templates.map((x) => (
-                <option key={x.name} value={x.name}>
-                  {templateLabel(x)}
-                </option>
-              ))}
-            </select>
             <div className="cs-list-actions">
               <button type="button" className="btn small" disabled={!c} onClick={() => c && void addFrom(c)}>
                 {tx("duplicate")}
@@ -392,6 +408,7 @@ export default function Classes() {
                 </button>
               )}
             </div>
+            {making && <NewSheet title={tx("newFrom")} groups={starters} onPick={pickStarter} onClose={() => setMaking(false)} />}
             {sending && <SendClasses own={savedNames} start={c?.name} onClose={() => setSending(false)} />}
             <p className="cs-note">
               {tx("countOfMax", { count: list.length + st.installed.length, max: st.limits.maxClasses })} <Info text={tx("countInfo")} />
@@ -424,13 +441,57 @@ export default function Classes() {
               <section className="panel ws-show" aria-label={tx("preview")}>
                 <h3>{shown.display || shown.name}</h3>
                 <p className="cs-summary">{installed ? installed.summary : summaryOf(shown.name)}</p>
+                {c && (
+                  <GameSteps
+                    steps={[
+                      {
+                        title: tx("steps.save"),
+                        done: isSaved,
+                        children: isSaved ? null : (
+                          <button type="button" className="btn small" disabled={!!working || errors.length > 0} title={errors[0]?.text} onClick={save}>
+                            {tx("steps.saveNow")}
+                          </button>
+                        ),
+                      },
+                      {
+                        title: tx("steps.mode"),
+                        done: onIn.length > 0,
+                        children: (
+                          <>
+                            <p>{!modes.data?.modes ? "…" : onIn.length ? onIn.map((m) => m.name).join(", ") : tx("steps.modeNone")}</p>
+                            {modeList.length > onIn.length && (
+                              <select value="" disabled={!isSaved || !!working} title={isSaved ? undefined : tx("saveFirst")} aria-label={tx("steps.turnOn")} onChange={(e) => e.target.value && void turnOn(e.target.value)}>
+                                <option value="">{working === tx("busy.turningOn") ? working : tx("steps.turnOn")}</option>
+                                {modeList.filter((m) => !inMode(m) && (!only.length || only.includes(m.id))).map((m) => (
+                                  <option key={m.id} value={m.id}>
+                                    {m.name}
+                                  </option>
+                                ))}
+                              </select>
+                            )}
+                          </>
+                        ),
+                      },
+                      {
+                        title: tx("steps.play"),
+                        done: false,
+                        children: (
+                          <>
+                            <BusyButton className="btn small" busy={working === tx("busy.trying")} disabled={!!working || !canTry} label={tx("becomeIt")} busyLabel={tx("busy.trying")} onClick={tryIt} />
+                            <p>{canTry ? tx("steps.playNote") : tryWhy || liveText}</p>
+                          </>
+                        ),
+                      },
+                    ]}
+                  />
+                )}
                 <Segmented label={tx("viewLabel")} values="model stats abilities" labels={[tx("view.model"), tx("view.stats"), tx("view.abilities")].join("|")} current={view} onPick={(v) => setView(v as View)} />
                 {view === "model" && (
                   <>
-                    <Segmented label={tx("teamLabel")} values="any t ct" labels={[tx("teamView.any"), tx("teamView.t"), tx("teamView.ct")].join("|")} current={team} onPick={(v) => setTeam(v as Team)} />
+                    {ownLook && <Segmented label={tx("teamLabel")} values="any t ct" labels={[tx("teamView.any"), tx("teamView.t"), tx("teamView.ct")].join("|")} current={team} onPick={(v) => setTeam(v as Team)} />}
                     <div className="cl-view">
                       <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /> {tx("loading3d")}</p>}>
-                        <ClassPreview key={model.name} path={modelPath(model.name)} c={shown} />
+                        <ClassPreview path={modelPath(model.name)} c={shown} />
                       </Suspense>
                     </div>
                     <p className="cs-note">{model.stock ? tx("stockModel", { model: model.name }) : tx("ownModel", { model: model.name })}</p>
@@ -449,14 +510,6 @@ export default function Classes() {
                   ) : (
                     <AbilityTimeline viz={viz} />
                   ))}
-                {!installed && (
-                  <div className="cs-try">
-                    <h4>{tx("tryGame")}</h4>
-                    <p className="cs-note">{liveText}</p>
-                    <BusyButton className="btn" busy={working === tx("busy.trying")} disabled={!!working || !canTry} label={tx("becomeIt")} busyLabel={tx("busy.trying")} onClick={tryIt} />
-                    {tryWhy && tryWhy !== liveText && <p className="cs-note">{tryWhy}</p>}
-                  </div>
-                )}
               </section>
               <section className="panel cs-main ws-traits" aria-label={tx("traits")}>
                 {installed && (
@@ -467,12 +520,16 @@ export default function Classes() {
                     <BusyButton className="btn small" busy={working === tx("busy.remixing")} disabled={!!working || dirty} title={dirty ? tx("saveFirst") : undefined} label={tx("remix")} busyLabel={tx("busy.remixing")} onClick={() => remixIt(installed.name)} />
                   </div>
                 )}
-                <ClassForm key={(installed ? "i:" : "c:") + shown.name + sel} c={shown} limits={st.limits} weapons={weaponNames} problems={problems.filter((p) => p.at === shown.name)} readOnly={!!installed} onChange={(n) => setList(list.map((x, j) => (j === sel ? n : x)))} />
+                <ClassForm key={(installed ? "i:" : "c:") + shown.name + sel} c={shown} limits={st.limits} weapons={weaponNames} modes={modeList} problems={problems.filter((p) => p.at === shown.name)} readOnly={!!installed} onChange={(n) => setList(list.map((x, j) => (j === sel ? n : x)))} />
               </section>
             </>
           ) : (
             <section className="panel ws-empty">
-              <Empty plain title={tx("noneYet")} text={tx("makeOneFrom")} />
+              <div className="sk-start">
+                <h3>{tx("startTitle")}</h3>
+                <p>{tx("startText")}</p>
+                <Starters groups={starters} onPick={pickStarter} />
+              </div>
             </section>
           )}
         </div>

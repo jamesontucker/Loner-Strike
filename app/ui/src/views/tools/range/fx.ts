@@ -27,10 +27,20 @@ function softDot() {
   return t;
 }
 
+/** (a beam without its sprite yet: the same shader as with it) */
+function whiteDot() {
+  const t = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+  t.needsUpdate = true;
+  return t;
+}
+
 class Sheets {
   private map = new Map<string, Sheet>();
   readonly dot = softDot();
+  readonly white = whiteDot();
   private gone = false;
+  /** how many have arrived */
+  ready = 0;
   constructor(private changed: () => void) {}
   get(path: string): Sheet {
     const have = this.map.get(path);
@@ -53,14 +63,19 @@ class Sheets {
       if (!frames.length) continue;
       s.frames = frames;
       s.real = true;
+      this.ready++;
       this.changed();
       return;
     }
+  }
+  all() {
+    return [this.dot, ...[...this.map.values()].flatMap((s) => (s.real ? s.frames : []))];
   }
   dispose() {
     this.gone = true;
     for (const s of this.map.values()) if (s.real) s.frames.forEach((t) => t.dispose());
     this.dot.dispose();
+    this.white.dispose();
   }
 }
 
@@ -84,6 +99,9 @@ export class FxLayer {
   private dotN = 0;
   private dotGeo = new THREE.BufferGeometry();
   private dotMat: THREE.PointsMaterial;
+  private dotPts: THREE.Points;
+  /** some are flying (or were last frame: they're put away once more) */
+  private dotsOn = true;
   private beams: Beam[] = [];
   private trails: Trail[] = [];
   private rings: Ring[] = [];
@@ -100,9 +118,9 @@ export class FxLayer {
     this.dotGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(MAX_DOTS * 3), 3).setUsage(THREE.DynamicDrawUsage));
     this.dotGeo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(MAX_DOTS * 3), 3).setUsage(THREE.DynamicDrawUsage));
     this.dotMat = new THREE.PointsMaterial({ size: 2.2, vertexColors: true, transparent: true, depthWrite: false, map: this.sheets.dot, blending: THREE.AdditiveBlending });
-    const pts = new THREE.Points(this.dotGeo, this.dotMat);
-    pts.frustumCulled = false;
-    this.group.add(pts);
+    this.dotPts = new THREE.Points(this.dotGeo, this.dotMat);
+    this.dotPts.frustumCulled = false;
+    this.group.add(this.dotPts);
     for (let i = 0; i < MAX_LIGHTS; i++) {
       // (always in the scene at no power: adding one would recompile every material)
       const l = new THREE.PointLight(0xffffff, 0, 100, 0);
@@ -123,6 +141,25 @@ export class FxLayer {
     }
     files.forEach((f) => this.sheets.get(f));
   }
+  get ready() {
+    return this.sheets.ready;
+  }
+  /** one of everything a shot may draw, built, compiled and its pictures sent to the card; then hidden */
+  warm(gl: THREE.WebGLRenderer, compile: () => void) {
+    const far: V3 = [0, 0, -9000], t = this.t;
+    for (const [list, n, make] of [
+      [this.puffs, 4, () => this.puff("", far, { size: 1, life: 1 })],
+      [this.beams, 6, () => this.beam(far, far, [1, 1, 1], 1, 1)],
+      [this.trails, 2, () => this.trail(-1, { rgb: [1, 1, 1], width: 1, life: 1, alpha: 1 })],
+      [this.rings, 1, () => this.ring(far, [1, 1, 1], 1, 1, 1)],
+    ] as [{ on: boolean }[], number, () => void][])
+      for (let i = list.length; i < n; i++) make();
+    if (!this.decals.length) this.decal(far, [0, 0, 1], false);
+    for (const x of this.sheets.all()) gl.initTexture(x);
+    compile();
+    this.clear();
+    this.t = t;
+  }
   sheet(path: string) {
     return this.sheets.get(path);
   }
@@ -142,7 +179,7 @@ export class FxLayer {
   puff(path: string, at: V3, o: { size: number; life: number; fps?: number; rgb?: V3; add?: boolean; vel?: V3; grow?: number; fade?: boolean; alpha?: number }) {
     const sheet = this.sheets.get(path);
     const p = this.take(this.puffs, Math.round(MAX_PUFFS * this.quality), (): Puff => {
-      const s = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false }));
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.sheets.dot, transparent: true, depthWrite: false }));
       this.group.add(s);
       return { s, born: 0, life: 0, sheet, fps: 0, size: 0, grow: 0, vel: [0, 0, 0], fade: false, on: false, ratio: 1 };
     });
@@ -157,6 +194,7 @@ export class FxLayer {
   }
 
   private spray(n: number, at: V3, vel: () => V3, rgb: V3 | (() => V3), life: number, grav = 800) {
+    this.dotsOn = true;
     n = Math.max(1, Math.round(n * this.quality));
     for (let i = 0; i < n; i++) {
       const d = this.dots[(this.dotN = (this.dotN + 1) % MAX_DOTS)];
@@ -180,7 +218,7 @@ export class FxLayer {
       const uv = new Float32Array(9 * 2 * 2);
       for (let i = 0; i < 9; i++) uv.set([0, i / 8, 1, i / 8], i * 4);
       g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
-      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: this.sheets.white, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
       m.frustumCulled = false;
       this.group.add(m);
       return { m, born: 0, life: 0, from, to, width, noise: 0, seed: 0, on: false, shoot: 0 };
@@ -189,7 +227,7 @@ export class FxLayer {
     b.m.material.color.setRGB(...rgb);
     b.m.material.opacity = o.alpha ?? 1;
     b.m.material.userData.a = o.alpha ?? 1;
-    b.m.material.map = this.sheets.get(STOCK.beam).real ? this.sheets.get(STOCK.beam).frames[0] : null;
+    b.m.material.map = this.sheets.get(STOCK.beam).real ? this.sheets.get(STOCK.beam).frames[0] : this.sheets.white;
     b.m.visible = true;
   }
 
@@ -294,6 +332,7 @@ export class FxLayer {
         for (let i = 0; i < fx.count; i++) this.spray(70, at, () => ball(260), () => new THREE.Color().setHSL(Math.random(), 1, 0.6).toArray() as V3, 0.9, 200);
         return this.light(at, c, 250, 0.6);
       case "implosion": {
+        this.dotsOn = true;
         const r = Math.max(16, Math.min(255, fx.size * 12.8));
         for (let i = 0; i < 20 * fx.count * this.quality; i++) {
           const p = ball(r), secs = Math.max(0.2, fx.life);
@@ -339,9 +378,7 @@ export class FxLayer {
       const f = p.sheet.real && p.fps ? Math.min(p.sheet.frames.length - 1, Math.floor(age * p.fps) % p.sheet.frames.length) : 0;
       const tex = p.sheet.frames[Math.max(0, f)];
       if (p.s.material.map !== tex) {
-        const first = !p.s.material.map;
         p.s.material.map = tex;
-        if (first) p.s.material.needsUpdate = true;
       }
       const img = tex.image as { width: number; height: number } | undefined;
       const size = p.size + p.grow * age;
@@ -351,24 +388,35 @@ export class FxLayer {
       p.s.position.z += p.vel[2] * dt;
       p.s.material.opacity = (p.s.material.userData.a ?? 1) * (p.fade ? 1 - age / p.life : 1);
     }
+    let live = false;
     const pos = this.dotGeo.attributes.position.array as Float32Array, col = this.dotGeo.attributes.color.array as Float32Array;
-    this.dots.forEach((d, i) => {
+    if (this.dotsOn) this.dots.forEach((d, i) => {
       const age = t - d.born;
       if (d.on && (age >= d.life || age < 0)) d.on = false;
       if (d.on) {
         d.vel[2] -= d.grav * dt;
-        d.pos = add3(d.pos, [d.vel[0] * dt, d.vel[1] * dt, d.vel[2] * dt]);
+        for (let k = 0; k < 3; k++) d.pos[k] += d.vel[k] * dt;
         if (d.pos[2] < 0.5 && d.vel[2] < 0) {
           d.pos[2] = 0.5;
           d.vel = [d.vel[0] * 0.5, d.vel[1] * 0.5, -d.vel[2] * 0.4];
         }
       }
       const k = d.on ? 1 - age / d.life : 0;
-      pos.set(d.on ? d.pos : [0, 0, -9999], i * 3);
-      col.set([d.rgb[0] * k, d.rgb[1] * k, d.rgb[2] * k], i * 3);
+      const o = i * 3;
+      pos[o] = d.on ? d.pos[0] : 0;
+      pos[o + 1] = d.on ? d.pos[1] : 0;
+      pos[o + 2] = d.on ? d.pos[2] : -9999;
+      col[o] = d.rgb[0] * k;
+      col[o + 1] = d.rgb[1] * k;
+      col[o + 2] = d.rgb[2] * k;
+      live ||= d.on;
     });
-    this.dotGeo.attributes.position.needsUpdate = true;
-    this.dotGeo.attributes.color.needsUpdate = true;
+    if (this.dotsOn) {
+      this.dotGeo.attributes.position.needsUpdate = true;
+      this.dotGeo.attributes.color.needsUpdate = true;
+    }
+    this.dotsOn = live;
+    this.dotPts.visible = live;
     for (const b of this.beams) {
       if (!b.on) continue;
       const age = t - b.born;
@@ -450,6 +498,7 @@ export class FxLayer {
   clear() {
     for (const p of this.puffs) p.on = p.s.visible = false;
     for (const d of this.dots) d.on = false;
+    this.dotsOn = true;
     for (const b of [...this.beams, ...this.trails, ...this.rings]) b.on = b.m.visible = false;
     for (const l of this.lights) (l.on = false), (l.l.intensity = 0);
     for (const d of this.decals) d.visible = false;

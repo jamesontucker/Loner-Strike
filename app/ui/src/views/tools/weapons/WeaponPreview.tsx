@@ -113,14 +113,15 @@ function Charts({ w, baseName, all, tabs, extra, children }: { w: Weapon; baseNa
  *  each shot) plays the shot. */
 function Model({ w, baseName, shoot = 0 }: { w: Weapon; baseName: string; shoot?: number }) {
   const model = w.model_v.trim() || `models/v_${baseName}.mdl`;
-  const look = useQuery({ queryKey: ["tools", "weapons", "look", model], queryFn: ({ signal }) => lookModel(model, [], false, signal), staleTime: 60_000 });
+  const look = useQuery({ queryKey: ["tools", "weapons", "look", model], queryFn: ({ signal }) => lookModel(model, [], false, signal), staleTime: 60_000, retry: false });
   const item = look.data?.model;
   const key = item ? `${item.folder}/${item.path}` : "";
-  const [bundle, setBundle] = useState<{ key: string; b: ModelBundle } | null>(null);
+  // the model on show, with the item it came from: it stays up (dimmed) while the next one opens, in
+  // the same 3D view (a view taken down for each weapon lost the angle it was turned to)
+  const [bundle, setBundle] = useState<{ key: string; item: NonNullable<typeof item>; b: ModelBundle } | null>(null);
   const [modelError, setModelError] = useState<string | null>(null);
   const [move, setMove] = useState<Move>("idle");
   const [anim, setAnim] = useState<{ key: string; seq: number; a: Animation } | null>(null);
-  const [lost, setLost] = useState(0);
   const [round, setRound] = useState(0);
   useEffect(() => {
     if (!shoot) return;
@@ -133,7 +134,7 @@ function Model({ w, baseName, shoot = 0 }: { w: Weapon; baseName: string; shoot?
     const ac = new AbortController();
     setModelError(null);
     getModel(item, ac.signal).then(
-      (b) => !ac.signal.aborted && setBundle({ key, b }),
+      (b) => !ac.signal.aborted && setBundle({ key, item, b }),
       () => !ac.signal.aborted && setModelError(tx("couldntReadModel")),
     );
     return () => ac.abort();
@@ -159,15 +160,15 @@ function Model({ w, baseName, shoot = 0 }: { w: Weapon; baseName: string; shoot?
   return (
     <div className="ws-preview">
       <div className="cs-preview-view ws-preview-view">
-        {bundle && item ? (
-          <ModelView key={lost} item={item} bundle={bundle.b} skin={0} body={[]} anim={playAnim} playing={!!playAnim} wire={false} loop={move === "idle"} restart={round} onEnded={() => move !== "idle" && setMove("idle")} onLost={() => setTimeout(() => setLost((n) => n + 1), 500)} />
+        {bundle ? (
+          <ModelView item={bundle.item} bundle={bundle.b} skin={0} body={[]} anim={playAnim} playing={!!playAnim} wire={false} loop={move === "idle"} restart={round} onEnded={() => move !== "idle" && setMove("idle")} camera="weapon" />
         ) : null}
-        {(look.isFetching || (item && !bundle)) && !modelError && (
+        {(look.isPending || (item && bundle?.key !== key)) && !modelError && (
           <p className={`muted cs-preview-wait${bundle ? " over" : ""}`}>
             <span className="spinner" aria-hidden="true" /> {tx("openingModel")}
           </p>
         )}
-        {(modelError || (look.data && !item)) && <p className="muted cs-preview-wait">{modelError ?? look.data?.modelError ?? tx("noModel")}</p>}
+        {(modelError || look.isError || (look.data && !item)) && <p className={`muted cs-preview-wait${bundle ? " over" : ""}`}>{modelError ?? look.data?.modelError ?? tx("noModel")}</p>}
       </div>
       <div className="cs-moves" role="group" aria-label={tx("play")}>
         {MOVES.map((m) => (

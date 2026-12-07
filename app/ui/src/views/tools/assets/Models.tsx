@@ -99,7 +99,6 @@ function ModelPanel({ item, onRemoved }: { item: ModelItem; onRemoved: () => voi
   const ask = useConfirm();
   const qc = useQueryClient();
   const webgl = useMemo(canDraw3d, []);
-  const [lost, setLost] = useState(0);
   const bundle = useQuery({ queryKey: ["tools", "assets", "model", item.folder, item.path, item.size], queryFn: ({ signal }) => getModel(item, signal), staleTime: Infinity, gcTime: 60_000 });
   const info = useModelInfo(item);
   const [skin, setSkin] = useState(0);
@@ -152,7 +151,7 @@ function ModelPanel({ item, onRemoved }: { item: ModelItem; onRemoved: () => voi
         ) : bundle.error ? (
           <LoadError text={(bundle.error as Error).message} onRetry={() => bundle.refetch()} />
         ) : b ? (
-          <ModelView key={lost} item={item} bundle={b} skin={skin} body={body} anim={anim.data ?? null} playing={playing && !!anim.data} loop={loop} speed={speed} onEnded={() => setPlaying(false)} wire={wire} onLost={() => setTimeout(() => setLost((n) => n + 1), 500)} />
+          <ModelView item={item} bundle={b} skin={skin} body={body} anim={anim.data ?? null} playing={playing && !!anim.data} loop={loop} speed={speed} onEnded={() => setPlaying(false)} wire={wire} />
         ) : null}
         {anim.isFetching && <span className="spinner assets-stage-busy" aria-label={tx("readingAnimation")} />}
       </div>

@@ -51,7 +51,7 @@ test("the creative layer: effects with pictures, physics, behaviors, items", asy
   await expect(page.locator('[data-section="hitscan"]')).toHaveCount(0);
   const bh = page.locator('[data-section="behaviors"]');
   await bh.getByRole("tab", { name: /Alt fire/ }).click();
-  await expect(bh.getByRole("combobox", { name: "Behavior" })).toHaveValue("teleport");
+  await expect(bh.getByRole("combobox", { name: "Power" })).toHaveValue("teleport");
   await expect(bh.getByRole("checkbox")).toBeChecked();
   // the path: bounces drawn
   await page.getByRole("radio", { name: "Path" }).or(page.getByRole("button", { name: "Path", exact: true })).first().click();
@@ -101,11 +101,13 @@ test("examples: a cluster grenade brings its bomblet, the shock rifle its logic 
   const saved: Record<string, unknown>[] = [];
   await page.route("**/api/tools/studio/graph/*", (r) => (saved.push(r.request().postDataJSON()), json(r, { ok: true })));
   await page.goto("/tools-dev.html?open=weapons");
-  await page.getByRole("combobox").filter({ hasText: /New from/ }).selectOption("cluster_grenade");
+  await page.getByRole("button", { name: "New weapon…" }).click();
+  await page.locator('[data-starter="cluster_grenade"]').click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Make" }).click();
   await expect(page.getByRole("option", { name: /my_cluster_grenade · Rifle/ })).toBeVisible();
   await expect(page.getByRole("option", { name: /cluster_bomblet · Part/ })).toBeVisible();
-  await page.getByRole("combobox").filter({ hasText: /New from/ }).selectOption("shock_rifle");
+  await page.getByRole("button", { name: "New weapon…" }).click();
+  await page.locator('[data-starter="shock_rifle"]').click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Make" }).click();
   await expect.poll(() => saved.length).toBe(1);
   const g = (saved[0] as { graph: { mode: { id: string; weapon: string }; nodes: { params: { name: string } }[] } }).graph;

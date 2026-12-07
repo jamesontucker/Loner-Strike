@@ -610,6 +610,14 @@
     "none": "None (takes the class away)",
     "add": "Add a class…"
   },
+  "kit": {
+    "cancel": "Cancel",
+    "steps": "Getting it into the game",
+    "done": "(done)",
+    "takeOut": "Take out {{name}}",
+    "addMode": "Add a mode…",
+    "graphNotSaved": "Saved, but not in the mode's own graph: building it in Game Mode Studio will undo this. ({{why}})"
+  },
   "drafts": {
     "kept": "Unsaved changes to {{name}} were kept when Loner-Strike closed.",
     "keptWhen": "Unsaved changes to {{name}} from {{when}} were kept when Loner-Strike closed.",

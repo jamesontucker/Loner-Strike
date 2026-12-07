@@ -20,15 +20,15 @@
 .ws-show .cs-summary { margin: 0; font-size: 14px; }
 .ws-preview-view { width: 100%; }
 .ws-form { border: 0; padding: 0; margin: 0; min-width: 0; }
-.ws-form:disabled .cs-ctl { opacity: 0.85; }
+.ws-form:disabled .cs-ctl { opacity: 1; }
 .ws-range { border-top: 1px solid var(--line); padding-top: 10px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .ws-range-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .ws-range-head h4 { margin: 0; }
-.ws-target { width: 100%; max-height: 260px; background: var(--sunken); border-radius: 6px; }
+.ws-target { width: 100%; max-height: 260px; background: var(--bg); box-shadow: var(--sunken); border-radius: 4px; }
 .ws-area { fill: rgba(127, 127, 127, 0.18); stroke: rgba(127, 127, 127, 0.45); stroke-width: 0.4; }
 .ws-area.ws-head { fill: rgba(220, 90, 60, 0.22); }
 .ws-area.ws-chest { fill: rgba(127, 127, 127, 0.26); }
-.ws-floor { stroke: rgba(127, 127, 127, 0.45); stroke-width: 0.5; }
+.ws-floor { stroke: var(--bone-faint); stroke-width: 0.6; opacity: 0.75; }
 .ws-hit { fill: var(--signal); }
 .ws-miss { fill: none; stroke: var(--bone-dim); stroke-width: 0.5; }
 .ws-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
@@ -60,25 +60,28 @@
 @media (max-width: 760px) { .cs-head-row .cs-target { flex-basis: 100%; } }
 
 /* the visualizer (WeaponCharts.tsx): hit areas wear the validated categorical palette (blue,
-   orange, aqua, yellow; dataviz validate_palette.js on the chart surface #3e4637: CVD and normal
-   vision pass, contrast under 3:1, so every line has a direct label and there's a table view) */
-.ws-range { --ws-c1: #338ced; --ws-c2: #e76624; --ws-c3: #00a888; --ws-c4: #d28e05; }
+   orange, aqua, yellow), each at least 3:1 on the chart surface #3e4637, with a direct label on every
+   line and a table view */
+.ws-range { --ws-c1: #5ba8f5; --ws-c2: #f0803f; --ws-c3: #1fbf9e; --ws-c4: #e0a020; }
 .ws-chart { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .ws-chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; }
 .ws-chart-head h5 { margin: 0; font-size: 0.95em; }
 .ws-svg { width: 100%; height: auto; background: var(--bg); box-shadow: var(--sunken); border-radius: 4px; display: block; }
-.ws-grid { stroke: var(--line); stroke-width: 1; }
-.ws-axis { fill: var(--bone-dim); font-size: 9px; font-variant-numeric: tabular-nums; }
-.ws-label { fill: var(--bone); font-size: 9px; }
-.ws-muted { color: var(--bone-faint); fill: var(--bone-faint); opacity: 0.8; }
+/* (a class of its own: .ws-grid is the page's layout, and its stroke outlined every chart label inside in black) */
+.ws-gridline { stroke: var(--line); stroke-width: 1; }
+.ws-svg text { stroke: none; fill: var(--bone-dim); font-size: 10px; }
+.ws-svg .ws-axis { fill: var(--bone-dim); font-size: 10px; font-variant-numeric: tabular-nums; }
+.ws-svg .ws-label { fill: var(--bone); font-size: 10px; }
+.ws-muted, .ws-svg .ws-label.ws-muted { color: var(--bone-faint); fill: var(--bone-faint); }
 .ws-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.ws-line.ws-stock { stroke: var(--bone-faint); stroke-dasharray: 4 3; stroke-width: 1.5; opacity: 0.8; }
+.ws-line.ws-stock { stroke: var(--bone-faint); stroke-dasharray: 4 3; stroke-width: 1.5; }
 .ws-c1 { stroke: var(--ws-c1); fill: var(--ws-c1); } .ws-line.ws-c1 { fill: none; }
 .ws-c2 { stroke: var(--ws-c2); fill: var(--ws-c2); } .ws-line.ws-c2 { fill: none; }
 .ws-c3 { stroke: var(--ws-c3); fill: var(--ws-c3); } .ws-line.ws-c3 { fill: none; }
 .ws-c4 { stroke: var(--ws-c4); fill: var(--ws-c4); } .ws-line.ws-c4 { fill: none; }
 .ws-dot { stroke: none; }
 .ws-mark { stroke: var(--bg); stroke-width: 2; }
+.ws circle.ws-mark { stroke: var(--bg); }
 .ws-cross { stroke: var(--bone-faint); stroke-width: 1; stroke-dasharray: 2 2; }
 .ws-tip { margin: 0; font-size: 0.85em; font-variant-numeric: tabular-nums; }
 .ws-viz-table { width: 100%; border-collapse: collapse; font-size: 0.85em; font-variant-numeric: tabular-nums; }
@@ -86,8 +89,8 @@
 .ws-viz-table th, .ws-viz-table td { text-align: right; padding: 3px 6px; border-top: 1px solid var(--line); }
 .ws-viz-table th:first-child, .ws-viz-table td:first-child { text-align: left; padding-left: 0; }
 .ws-span { stroke: none; }
-.ws-span-draw { fill: var(--bone-faint); opacity: 0.25; }
-.ws-span-reload { fill: var(--ws-c4); opacity: 0.45; }
+.ws-span-draw { fill: var(--bone-faint); opacity: 0.6; }
+.ws-span-reload { fill: var(--ws-c4); }
 .ws-tick { stroke-width: 1.5; }
 .ws-tick.ws-stock { stroke: var(--bone-faint); }
 .ws-stats-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -119,7 +122,7 @@
 .ws-triggers { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
 .ws-trg { padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: none; color: inherit; cursor: pointer; display: inline-flex; gap: 5px; align-items: center; }
 .ws-trg.on { background: var(--panel-2); border-color: var(--signal); }
-.ws-trg-n { font-size: 0.75em; padding: 0 5px; border-radius: 999px; background: var(--signal); color: var(--ink, #000); }
+.ws-trg-n { font-size: 0.75em; padding: 0 5px; border-radius: 999px; background: var(--signal); color: var(--signal-ink); }
 .ws-fx { width: 64px; height: 40px; display: block; }
 .ws-fx-bg { fill: #14161a; }
 .ws-fx-floor { stroke: #3a3f47; stroke-width: 1; }
@@ -152,7 +155,7 @@
 .ws-ev-bounce { fill: var(--bone-dim); }
 .ws-ev-stick { fill: var(--bone); }
 .ws-ev-split { fill: var(--signal); }
-.ws-ev-impact { fill: #e0603c; }
+.ws-ev-impact { fill: #f0803f; }
 .ws-ev-expire { fill: none; stroke: var(--bone-dim); }
 .ws-filecheck { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; margin-top: 4px; }
 .ws-badge { font-size: 0.75em; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); }
@@ -161,3 +164,10 @@
 /* (long checkbox labels wrap inside the traits) */
 .ws-traits .tl-check { white-space: normal; max-width: 100%; align-items: flex-start; }
 .ws-traits .tl-check input { flex: none; margin-top: 3px; }
+/* placeholders at reading contrast (the app's own are dimmer), in both studios */
+.ws ::placeholder { color: var(--bone-faint); opacity: 1; }
+/* switched off, and a community one's read-only form: dimmer, still readable */
+.ws :is(.btn, input, textarea, select):disabled, .ws .seg button:disabled { opacity: 0.8; }
+.ws-more { padding: 8px 2px; border-top: 1px solid color-mix(in srgb, var(--bevel-lo) 50%, transparent); }
+.ws .cs-section-hint { color: var(--bone-faint); margin-inline-start: auto; }
+.ws .cs-new { width: 100%; }

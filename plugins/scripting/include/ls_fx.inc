@@ -91,6 +91,10 @@ enum _:LsFx
 /* ---- limits (cvars, made by lsfx_precache) ---- */
 stock g_lsfxCvFrame, g_lsfxCvShot, g_lsfxCvSecond;
 stock Float:g_lsfxAt, g_lsfxN, Float:g_lsfxSaid;
+/* a shot's lines (the beams, trails and tracers that show where it went: a chain's links, pellets,
+   ricochets) have room of their own, so its hit effects can't use it up: a first line and 8 more */
+#define LSFX_LINES 9
+stock g_lsfxLineN[33], g_lsfxKeep[33], bool:g_lsfxLine;
 stock g_lsfxShotN[33], g_lsfxSecN[33], Float:g_lsfxSecAt[33], g_lsfxSkipped;
 
 /* ---- stock sprites ---- */
@@ -107,17 +111,37 @@ stock lsfx_precache()
 	g_lsfxGlow = precache_model("sprites/glow01.spr");
 	/* messages a server frame: Game Mode Studio's default budget */
 	g_lsfxCvFrame = register_cvar("ls_fx_frame", "48");
-	/* effect messages one shot may send (a 9-pellet shotgun with sparks on every pellet: 6) */
+	/* effect messages one shot may send besides its lines (a 9-pellet shotgun with sparks on every pellet: 6) */
 	g_lsfxCvShot = register_cvar("ls_fx_shot", "6");
 	/* effect messages one player's weapons and abilities may send a second */
 	g_lsfxCvSecond = register_cvar("ls_fx_second", "60");
 }
 
-/* a new shot (or one use of an ability) starts: the per-shot count starts over */
-stock lsfx_shot(owner)
+/* a new shot (one use of an ability, one projectile going off) starts: the per-shot count starts
+   over. keep: how much of the owner's second stays free for lines (-1: as it was). */
+stock lsfx_shot(owner, keep = -1)
 {
-	if (1 <= owner <= 32)
-		g_lsfxShotN[owner] = 0;
+	if (!(1 <= owner <= 32))
+		return;
+	g_lsfxShotN[owner] = 0;
+	g_lsfxLineN[owner] = 0;
+	if (keep >= 0)
+		g_lsfxKeep[owner] = keep;
+}
+
+/* an effect list that shows where a shot went: its first beam, trail or tracer is a line */
+stock lsfx_play_line(const list[][LsFx], n, const Float:at[3], const Float:to[3], ent, owner, const Float:normal[3])
+{
+	new drawn = 0, bool:had = false;
+	for (new k = 0; k < n; k++)
+	{
+		new kind = list[k][LSFX_KIND];
+		if (!had && (kind == LSFX_BEAM || kind == LSFX_TRAIL || kind == LSFX_TRACER))
+			had = g_lsfxLine = true;
+		drawn += lsfx_play(list[k], at, to, ent, owner, 0, normal);
+		g_lsfxLine = false;
+	}
+	return drawn;
 }
 
 stock lsfx_said(const what[], const why[])
@@ -135,9 +159,10 @@ stock lsfx_said(const what[], const why[])
 stock bool:lsfx_room(const what[], cost, owner)
 {
 	new Float:now = get_gametime();
+	new bool:line = g_lsfxLine && 1 <= owner <= 32 && g_lsfxLineN[owner] + cost <= LSFX_LINES;
 	if (1 <= owner <= 32)
 	{
-		if (g_lsfxShotN[owner] + cost > max(get_pcvar_num(g_lsfxCvShot), 1))
+		if (!line && g_lsfxShotN[owner] + cost > max(get_pcvar_num(g_lsfxCvShot), 1))
 		{
 			lsfx_said(what, "past the effects a shot may send (ls_fx_shot)");
 			return false;
@@ -147,7 +172,8 @@ stock bool:lsfx_room(const what[], cost, owner)
 			g_lsfxSecAt[owner] = now;
 			g_lsfxSecN[owner] = 0;
 		}
-		if (g_lsfxSecN[owner] + cost > max(get_pcvar_num(g_lsfxCvSecond), 1))
+		new second = max(get_pcvar_num(g_lsfxCvSecond), 1);
+		if (g_lsfxSecN[owner] + cost > (line ? second : max(second - g_lsfxKeep[owner], 1)))
 		{
 			lsfx_said(what, "past the effects a player may send a second (ls_fx_second)");
 			return false;
@@ -171,7 +197,10 @@ stock bool:lsfx_room(const what[], cost, owner)
 #endif
 	if (1 <= owner <= 32)
 	{
-		g_lsfxShotN[owner] += cost;
+		if (line)
+			g_lsfxLineN[owner] += cost;
+		else
+			g_lsfxShotN[owner] += cost;
 		g_lsfxSecN[owner] += cost;
 	}
 	return true;
