@@ -270,9 +270,10 @@ new g_FDist[FIELDS][PTS]                               // steps to the nearest h
 new g_FHash[FIELDS][HASH], g_FChain[FIELDS][PTS]
 new g_FQueue[PTS]
 // each zombie on its way in
+new Float:g_CYield[33], Float:g_CYieldTo[33][3], Float:g_CBehindAt[33]
 new Float:g_HopAt[33][3], Float:g_HopSince[33], Float:g_HopLo[33], Float:g_HopHi[33], Float:g_NoHop[33]
 new g_CF[33] = { -1, ... }, g_CN[33], bool:g_COn[33], bool:g_CDuck[33], bool:g_CJump[33], bool:g_CWait[33], bool:g_CBack[33]
-new Float:g_CTo[33][3], g_CBest[33], Float:g_CBestAt[33], Float:g_CUntil[33], Float:g_COff[33], Float:g_CBackUntil[33], Float:g_CWaitAt[33]
+new Float:g_CTo[33][3], g_CBest[33], Float:g_CBestAt[33], Float:g_CUntil[33], Float:g_COff[33], Float:g_CBackUntil[33]
 
 // ---- out of the zombies' side ----------------------------------------------------------------
 // (a mesh learned with the barrier shut has no way through it: the brain finds no path to the
@@ -4141,8 +4142,9 @@ crawl_off(id)
 	g_CBest[id] = 99999
 	g_CUntil[id] = 0.0
 	g_CBackUntil[id] = 0.0
-	g_CWaitAt[id] = 0.0
 	g_CBack[id] = false
+	g_CYield[id] = 0.0
+	g_CBehindAt[id] = 0.0
 }
 
 // (how long it takes, in the debug log)
@@ -4600,8 +4602,14 @@ crawl_tick(id, Float:now)
 	g_COn[id] = true
 	g_CUntil[id] = now + (low ? 0.6 : 4.0)
 	// nowhere for a while (not behind another): back out, and leave it a bit
-	new bool:behind = crawl_behind(id, f, dist, me)
-	if (behind)
+	// (waiting its turn isn't that - but not for ever)
+	new ahead = crawl_behind(id, f, dist, me)
+	new bool:behind = ahead > 0
+	if (!behind)
+		g_CBehindAt[id] = 0.0
+	else if (g_CBehindAt[id] == 0.0)
+		g_CBehindAt[id] = now
+	if (behind && now - g_CBehindAt[id] < 8.0)
 		g_CBestAt[id] = floatmax(g_CBestAt[id], now - 2.0)
 	if (!g_CBack[id] && now - g_CBestAt[id] > 5.0)
 	{
@@ -4613,18 +4621,49 @@ crawl_tick(id, Float:now)
 	}
 	// ducked from a little before it's low to its end
 	g_CDuck[id] = (lowAt <= 3)
-	// one behind the other at the mouth
+	// one behind the other at the mouth: two side by side there wedge each other, so the one
+	// farther from it steps back out of the way, and waits till the other's in
 	g_CWait[id] = false
-	if (behind && low && lowAt > 0 && lowAt < 8)
+	if (now < g_CYield[id])
 	{
-		if (g_CWaitAt[id] == 0.0)
-			g_CWaitAt[id] = now
-		g_CWait[id] = now - g_CWaitAt[id] < 2.0
-		if (now - g_CWaitAt[id] > 3.0)
-			g_CWaitAt[id] = 0.0
+		if (now < g_CYield[id] - 1.5)
+		{
+			vec_copy(g_CYieldTo[id], g_CTo[id])
+			g_CDuck[id] = g_CJump[id] = false
+		}
+		else if (behind)
+			g_CWait[id] = true
+		else
+			g_CYield[id] = 0.0
+		return
 	}
-	else if (!behind)
-		g_CWaitAt[id] = 0.0
+	if (behind && low && lowAt > 0 && lowAt < 10 && !g_CBack[id])
+	{
+		new Float:p2[3], Float:away[2]
+		pev(ahead, pev_origin, p2)
+		new Float:d = floatmax(1.0, dist2d(me, p2))
+		for (new i = 0; i < 2; i++)
+			away[i] = (me[i] - p2[i]) / d
+		// (and out, the way it came)
+		new o1 = n, od = -1
+		for (new i = 0; i < 5; i++)
+		{
+			new m = field_next(f, o1, od, true)
+			if (m < 0)
+				break
+			o1 = m
+		}
+		new Float:ox = g_FX[f][o1] - g_FX[f][n], Float:oy = g_FY[f][o1] - g_FY[f][n]
+		new Float:ol = floatmax(1.0, floatsqroot(ox * ox + oy * oy))
+		g_CYieldTo[id][0] = me[0] + (away[0] + ox / ol) * 80.0
+		g_CYieldTo[id][1] = me[1] + (away[1] + oy / ol) * 80.0
+		g_CYieldTo[id][2] = me[2]
+		// (a moment stepping back, then 1.5 s at most waiting)
+		g_CYield[id] = now + random_float(0.4, 0.7) + 1.5
+		vec_copy(g_CYieldTo[id], g_CTo[id])
+		g_CDuck[id] = g_CJump[id] = false
+		return
+	}
 	// the farthest of the next few points it gets straight to
 	new pts[6], np
 	at = n
@@ -4662,8 +4701,8 @@ crawl_tick(id, Float:now)
 	g_CTo[id][2] = g_FZ[f][pts[pick]]
 }
 
-// Another zombie right ahead on the same way
-bool:crawl_behind(id, f, dist, const Float:me[3])
+// Another zombie right ahead on the same way, or beside it (the lower number first): who (0 none)
+crawl_behind(id, f, dist, const Float:me[3])
 {
 	new Float:p[3]
 	for (new o = 1; o <= MaxClients; o++)
@@ -4671,14 +4710,14 @@ bool:crawl_behind(id, f, dist, const Float:me[3])
 		if (o == id || !is_user_alive(o) || get_user_team(o) != USER_ZOMBIE)
 			continue
 		pev(o, pev_origin, p)
-		if (get_distance_f(me, p) < 52.0)
+		if (get_distance_f(me, p) < 56.0)
 		{
 			new n = field_at(f, p[0], p[1], feet_of(o))
-			if (n >= 0 && g_FDist[f][n] >= 0 && g_FDist[f][n] < dist)
-				return true
+			if (n >= 0 && g_FDist[f][n] >= 0 && (g_FDist[f][n] < dist || (g_FDist[f][n] == dist && o < id)))
+				return o
 		}
 	}
-	return false
+	return 0
 }
 
 // The zombie's keys while it's walked in
