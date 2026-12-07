@@ -265,7 +265,7 @@ pub(crate) fn remote_apply(e: &Entry, on: bool) -> Result<(), String> {
     if on {
         allow_proxies(e);
     }
-    let code = crate::remote::exec_stream(r, "bash -s", crate::remote::hltv_sh(&e.id, cfg.trim_end(), &admin, port_of(e), on).as_bytes(), |_| {})?;
+    let code = crate::remote::exec_script(r, &crate::remote::hltv_sh(&e.id, cfg.trim_end(), &admin, port_of(e), on), |_| {})?;
     match code {
         // the copy here only once the machine has it: refresh_remote compares with it, so
         // a write that didn't reach the machine is tried again
@@ -557,11 +557,13 @@ fn console(e: &Entry) -> Vec<String> {
     if let Some(r) = &e.remote {
         // Linux HLTV prints its console to the service's journal rather than the log file
         let cmd = format!(
-            "f=\"$HOME/{}/{CONSOLE_LOG}\"; if [ -s \"$f\" ]; then tail -c 24576 \"$f\"; else sudo -n journalctl -u {} -n 400 --no-pager -o cat 2>/dev/null; fi",
-            crate::remote::server_dir(&e.id),
-            crate::remote::hltv_unit(&e.id)
+            "f=\"$HOME/{}/{CONSOLE_LOG}\"; if [ -s \"$f\" ]; then tail -c 24576 \"$f\"; fi",
+            crate::remote::server_dir(&e.id)
         );
-        let out = crate::remote::exec_quick(r, &cmd).map(|(_, o)| o).unwrap_or_default();
+        let mut out = crate::remote::exec_quick_in(r, &cmd, 15).map(|(_, o)| o).unwrap_or_default();
+        if out.trim().is_empty() {
+            out = crate::remote::exec_quick(r, &format!("sudo -n journalctl -u {} -n 400 --no-pager -o cat 2>/dev/null", crate::remote::hltv_unit(&e.id))).map(|(_, o)| o).unwrap_or_default();
+        }
         let lines: Vec<String> = drop_status_checks(&out);
         let skip = lines.len().saturating_sub(80);
         return lines[skip..].to_vec();
@@ -808,7 +810,7 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
                 if busy {
                     return Err(crate::i18n::Msg::new("hltv.hltvStillRecordingDemo", "HLTV is still recording that demo. Stop HLTV first.").en().into());
                 }
-                let (code, out) = crate::remote::exec(r, &format!("rm -f -- \"$HOME/\"{}", crate::remote::shell_quote(&path)))?;
+                let (code, out) = crate::remote::exec_in(r, &format!("rm -f -- \"$HOME/\"{}", crate::remote::shell_quote(&path)))?;
                 if code != 0 {
                     return Err(crate::i18n::Msg::new("hltv.couldntDelete", "Couldn't delete it ({{details}}).").arg("details", &out.trim()).en());
                 }

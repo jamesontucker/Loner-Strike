@@ -329,24 +329,79 @@ pub fn exec_quick_for(r: &RemoteInfo, cmd: &str, secs: u32) -> Result<(i32, Stri
     })
 }
 
-/// A file on the machine, or None if it isn't there. Any other failure is an error, never
+// ---- in a server's folder: with the game's own limits (gamelimits.rs) -------------------------
+
+/// exec, in a server's folder
+pub fn exec_in(r: &RemoteInfo, cmd: &str) -> Result<(i32, String), String> {
+    let l = crate::gamelimits::of(r)?;
+    exec(r, &crate::gamelimits::command(l.as_ref(), cmd))
+}
+
+/// exec_quick_for, in a server's folder
+pub fn exec_quick_in(r: &RemoteInfo, cmd: &str, secs: u32) -> Result<(i32, String), String> {
+    let l = crate::gamelimits::of(r)?;
+    exec_quick_for(r, &crate::gamelimits::command(l.as_ref(), cmd), secs)
+}
+
+/// A script all of which is in a server's folder, its output passed on line by line
+pub fn script_in(r: &RemoteInfo, text: &str, line: impl FnMut(&str)) -> Result<i32, String> {
+    let l = crate::gamelimits::of(r)?;
+    exec_stream(r, &crate::gamelimits::shell(l.as_ref()), text.as_bytes(), line)
+}
+
+/// A script with parts in a server's folder (gamelimits::script)
+pub fn exec_script(r: &RemoteInfo, text: &str, line: impl FnMut(&str)) -> Result<i32, String> {
+    let l = crate::gamelimits::of(r)?;
+    exec_stream(r, "bash -s", crate::gamelimits::script(l.as_ref(), text).as_bytes(), line)
+}
+
+/// Writes a file in a server's folder (making the folders it's in), replacing what's in it
+pub fn write_in(r: &RemoteInfo, path: &str, data: &[u8]) -> Result<(), String> {
+    let l = crate::gamelimits::of(r)?;
+    let cmd = format!("p={}; mkdir -p -- \"${{p%/*}}\" && cat > \"$p\"", shell_quote(path));
+    let mut last = String::new();
+    let code = exec_stream(r, &crate::gamelimits::filter(l.as_ref(), &cmd), data, |l| {
+        if !l.trim().is_empty() {
+            last = l.trim().to_string();
+        }
+    })?;
+    if code != 0 {
+        return Err(problem(&last).unwrap_or_else(|| crate::i18n::Msg::new("remote.couldntSave", "Couldn't save {{path}} ({{reason}}).").arg("path", path).arg("reason", &last).en()));
+    }
+    Ok(())
+}
+
+/// After a file's content, when it came whole
+const READ_END: &[u8] = b"\nLS-READ-END";
+
+/// A file in a server's folder, or None if it isn't there. Any other failure is an error, never
 /// an empty file.
 pub fn read_file_opt(r: &RemoteInfo, path: &str) -> Result<Option<Vec<u8>>, String> {
-    with_session(r, |s| {
-        let sftp = s.sftp()?;
-        let mut f = match sftp.open(Path::new(path)) {
-            Ok(f) => f,
-            // LIBSSH2_FX_NO_SUCH_FILE
-            Err(e) if e.code() == ssh2::ErrorCode::SFTP(2) => return Ok(None),
-            Err(e) => return Err(e),
-        };
+    let l = crate::gamelimits::of(r)?;
+    let p = shell_quote(path);
+    let cmd = crate::gamelimits::filter(l.as_ref(), &format!("export LC_ALL=C; if cat -- {p} 2>/dev/null; then printf '\\nLS-READ-END'; exit 0; fi; cat -- {p} 2>&1 >/dev/null | grep -q 'No such file' && exit 44; exit 45"));
+    let (code, mut v) = with_session(r, |s| {
+        s.set_timeout(120_000);
+        let mut ch = s.channel_session()?;
+        ch.exec(&cmd)?;
+        ch.send_eof()?;
         let mut v = Vec::new();
-        (&mut f).take(MAX_READ + 1).read_to_end(&mut v).map_err(|e| ssh2::Error::new(ssh2::ErrorCode::Session(-7), Box::leak(e.to_string().into_boxed_str())))?;
+        (&mut ch).take(MAX_READ + 1).read_to_end(&mut v).map_err(|e| ssh2::Error::new(ssh2::ErrorCode::Session(-7), Box::leak(e.to_string().into_boxed_str())))?;
         if v.len() as u64 > MAX_READ {
             return Err(too_big_read()); // [Caps]
         }
-        Ok(Some(v))
-    })
+        ch.wait_close()?;
+        Ok((ch.exit_status()?, v))
+    })?;
+    match code {
+        // (a read cut off part way is an error, not a shorter file)
+        0 if v.ends_with(READ_END) => {
+            v.truncate(v.len() - READ_END.len());
+            Ok(Some(v))
+        }
+        44 => Ok(None),
+        _ => Err(crate::i18n::Msg::new("remote.couldntReadTheServers", "Couldn't read the server's {{path}} ({{details}}).").arg("path", path).arg("details", code).en()),
+    }
 }
 
 /// Runs `f` on the quick checks' session if it's free within a few seconds (long work
@@ -504,18 +559,9 @@ fn exec_feed(r: &RemoteInfo, cmd: &str, feed: impl FnOnce(&mut dyn Write) -> Res
     })
 }
 
+/// A file in a server's folder, which has to be there
 pub fn read_file(r: &RemoteInfo, path: &str) -> Result<Vec<u8>, String> {
-    with_session(r, |s| {
-        let sftp = s.sftp()?;
-        let mut f = sftp.open(Path::new(path))?;
-        let mut v = Vec::new();
-        // a read cut off part way is an error, not a shorter file
-        (&mut f).take(MAX_READ + 1).read_to_end(&mut v).map_err(|e| ssh2::Error::new(ssh2::ErrorCode::Session(-7), Box::leak(e.to_string().into_boxed_str())))?;
-        if v.len() as u64 > MAX_READ {
-            return Err(too_big_read()); // [Caps]
-        }
-        Ok(v)
-    })
+    read_file_opt(r, path)?.ok_or_else(|| crate::i18n::Msg::new("remote.couldntReadTheServers", "Couldn't read the server's {{path}} ({{details}}).").arg("path", path).arg("details", "404").en())
 }
 
 /// W2 (fastdl.rs): `rel` under `root` is a plain file and no part of the way there is a link
@@ -547,7 +593,7 @@ pub fn list_files(r: &RemoteInfo, dir: &str) -> Result<std::collections::HashSet
     Ok(out.lines().filter(|l| !l.is_empty()).map(String::from).collect())
 }
 
-/// Writes a small file on the machine (replacing it).
+/// Writes a small file on the machine (replacing it): never in a server's folder (write_in).
 pub fn write_file(r: &RemoteInfo, path: &str, data: &[u8]) -> Result<(), String> {
     with_session(r, |s| {
         let sftp = s.sftp()?;
@@ -640,6 +686,7 @@ enum Piece {
 
 /// One piece of an upload: its files packed into the connection and unpacked there.
 fn upload_piece(r: &RemoteInfo, from: &Path, to: &str, files: &[PathBuf], sent: &std::cell::Cell<u64>, total: u64, progress: &dyn Fn(u64, u64)) -> Result<u64, Piece> {
+    let l = crate::gamelimits::of(r).map_err(Piece::Stalled)?;
     let mut count = 0u64;
     let mut last = String::new();
     let read_error = std::cell::RefCell::new(None::<String>);
@@ -651,10 +698,10 @@ fn upload_piece(r: &RemoteInfo, from: &Path, to: &str, files: &[PathBuf], sent: 
         // tar's own messages go to a file and only their end comes back once it's done:
         // nothing reads the connection while the files go up, and a warning for every file
         // would fill it, leave tar waiting to print and the upload waiting on tar for good
-        &format!(
+        &crate::gamelimits::filter(l.as_ref(), &format!(
             "mkdir -p {to} && o=$(mktemp) && {{ tar xzf - -C {to} >\"$o\" 2>&1; c=$?; tail -n 5 \"$o\"; rm -f \"$o\"; [ $c = 0 ]; }} && {{ chmod -R go-rwx {to}/addons/amxmodx/data 2>/dev/null || true; }}",
             to = shell_quote(to)
-        ),
+        )),
         |w| {
             let gz = flate2::write::GzEncoder::new(w, flate2::Compression::fast());
             let mut tar = tar::Builder::new(gz);
@@ -844,14 +891,17 @@ done
 exit 0
 LSLOGS
 sudo chmod 755 /usr/local/sbin/lonerstrike-logs
-printf '[Unit]\nDescription=Loner-Strike log upkeep\n\n[Service]\nType=oneshot\nUser=%s\nExecStart=/usr/local/sbin/lonerstrike-logs\nNice=19\nNoNewPrivileges=yes\nPrivateTmp=yes\n' "$(whoami)" | sudo tee /etc/systemd/system/lonerstrike-logs.service >/dev/null
+printf '[Unit]\nDescription=Loner-Strike log upkeep\n\n[Service]\nType=oneshot\nUser=%s\nExecStart=/usr/local/sbin/lonerstrike-logs\nNice=19\n%s\n' "$(whoami)" "$(printf '%s' "$LIMITS" | sed "s|[\$]HOME|$HOME|g")" | sudo tee /etc/systemd/system/lonerstrike-logs.service >/dev/null
 printf '[Unit]\nDescription=Loner-Strike log upkeep, daily\n\n[Timer]\nOnCalendar=daily\nPersistent=true\nRandomizedDelaySec=1h\n\n[Install]\nWantedBy=timers.target\n' | sudo tee /etc/systemd/system/lonerstrike-logs.timer >/dev/null
 sudo systemctl daemon-reload
 sudo systemctl enable --now lonerstrike-logs.timer >/dev/null 2>&1 || true
 
 step steamcmd
-mkdir -p "$BASE/steamcmd"; cd "$BASE/steamcmd"
-[ -x steamcmd.sh ] || curl -fsSL --proto '=https' https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz | tar xz
+S="$BASE/steamcmd"
+# (signed in as root, an earlier version unpacked it with its makers' owner: a new one then)
+if { [ -e "$S/steamcmd.sh" ] && [ ! -O "$S/steamcmd.sh" ]; } || { [ -e "$S/linux32/steamcmd" ] && [ ! -O "$S/linux32/steamcmd" ]; }; then S="$BASE/steam"; fi
+mkdir -p "$S"; cd "$S"
+[ -x steamcmd.sh ] || curl -fsSL --proto '=https' https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz | tar xz --no-same-owner
 
 step server
 mkdir -p "$SRV"
@@ -863,7 +913,7 @@ for i in 1 2 3 4 5; do
 done
 [ -f "$SRV/hlds_linux" ] && [ -f "$SRV/$G/liblist.gam" ] || fail "Valve's download didn't finish. Try again in a while."
 mkdir -p "$HOME/.steam/sdk32"
-ln -sf "$BASE/steamcmd/linux32/steamclient.so" "$HOME/.steam/sdk32/steamclient.so"
+ln -sf "$S/linux32/steamclient.so" "$HOME/.steam/sdk32/steamclient.so"
 
 step foundation
 cd "$SRV/$G"; TMP=$(mktemp -d)
@@ -872,7 +922,12 @@ fetch() {
   if curl -fsSL --proto '=https' --max-time 300 "$MIRROR/${1##*/}" -o "$TMP/$2" 2>/dev/null && echo "$3  $TMP/$2" | sha256sum -c --quiet - 2>/dev/null; then return 0; fi
   curl -fsSL --proto '=https' --retry 5 --retry-delay 3 "$1" -o "$TMP/$2" || fail "Couldn't download $2."; echo "$3  $TMP/$2" | sha256sum -c --quiet - || fail "$2 didn't match its checksum."
 }
-fetch "$MM_URL" mm.tar.xz "$MM_SHA"; tar xJf "$TMP/mm.tar.xz" -C .
+fetch "$MM_URL" mm.tar.xz "$MM_SHA"
+# (the same for Metamod's folder)
+if [ -d addons/metamod ] && [ ! -O addons/metamod ]; then
+  W="addons/metamod.was-$(date +%s)"; mv addons/metamod "$W"; mkdir addons/metamod; cp -R "$W/." addons/metamod/; rm -rf "$W" 2>/dev/null || true
+fi
+tar xJf "$TMP/mm.tar.xz" -C . --no-same-owner
 fetch "$AMXX_URL" amxx.tar.gz "$AMXX_SHA"; fetch "$AMXXCS_URL" amxxcs.tar.gz "$AMXXCS_SHA"
 # AMX Mod X's own settings already here stay as they are (users.ini with admins added in the
 # game, plugins.ini; the app sends its copy of the rest): only missing ones come from the download.
@@ -880,8 +935,8 @@ fetch "$AMXX_URL" amxx.tar.gz "$AMXX_SHA"; fetch "$AMXXCS_URL" amxxcs.tar.gz "$A
 # were): everything else first, then the settings without replacing any (GNU tar 1.27+), the
 # cstrike package's before the base's, as it went over the base's where both have one
 CFGS='addons/amxmodx/configs/*'
-tar xzf "$TMP/amxx.tar.gz" -C . --exclude="$CFGS"; tar xzf "$TMP/amxxcs.tar.gz" -C . --exclude="$CFGS"
-tar xzf "$TMP/amxxcs.tar.gz" -C . --skip-old-files --wildcards "$CFGS"; tar xzf "$TMP/amxx.tar.gz" -C . --skip-old-files --wildcards "$CFGS"
+tar xzf "$TMP/amxx.tar.gz" -C . --no-same-owner --exclude="$CFGS"; tar xzf "$TMP/amxxcs.tar.gz" -C . --no-same-owner --exclude="$CFGS"
+tar xzf "$TMP/amxxcs.tar.gz" -C . --no-same-owner --skip-old-files --wildcards "$CFGS"; tar xzf "$TMP/amxx.tar.gz" -C . --no-same-owner --skip-old-files --wildcards "$CFGS"
 fetch "$RG_URL" rg.zip "$RG_SHA"; unzip -o -q "$TMP/rg.zip" "bin/linux32/cstrike/*" -d "$TMP/rg"; cp -rf "$TMP/rg/bin/linux32/cstrike/." .
 # Loner-Strike's engine (ReHLDS, which also tells the bots who is talking on voice). Valve's
 # engine files, which steamcmd just checked, are kept in .valve-engine to go back to
@@ -1057,6 +1112,8 @@ fn service_sh_for(id: &str, game: &str, args: &[String], list: &str, own_copies:
         r#"set -eu
 [ "$(id -u)" = 0 ] && ! command -v sudo >/dev/null && sudo() {{ [ "$1" = -n ] && shift; "$@"; }}
 SRV="$HOME/{dir}"
+@IN
+SRV="$HOME/{dir}"
 PW="$SRV/{game}/addons/amxmodx/data/gamemodes/panel_rcon.ini"
 [ -f "$PW" ] || PW="$SRV/{game}/addons/amxmodx/data/gamemodes/panel_rcon.txt"
 if [ -f "$PW" ]; then
@@ -1067,7 +1124,9 @@ if [ -f "$PW" ]; then
 fi
 # the ban lists are the server's own (never uploaded): empty ones to start with, so the
 # game doesn't say it couldn't load them
+umask 022
 for f in banned.cfg listip.cfg; do [ -e "$SRV/{game}/$f" ] || : > "$SRV/{game}/$f"; done
+@OUT
 {sandbox_paths}
 {reunion_check}sudo tee /etc/systemd/system/{unit}.service >/dev/null <<EOF
 [Unit]
@@ -1119,7 +1178,9 @@ sudo tee /usr/local/bin/lsrcon >/dev/null <<'LSRCON'
 # lsrcon <port> <password file> <command>: a server command to a game on this machine,
 # for the Loner-Strike app (it sends commands over SSH, so the password stays here)
 import socket, sys
-port, pw = int(sys.argv[1]), open(sys.argv[2]).read().strip()
+port, pw = int(sys.argv[1]), open(sys.argv[2], encoding="latin-1").readline(200).strip()
+if not pw or not all("!" <= c <= "~" for c in pw):
+    sys.exit(2)
 P = b"\xff\xff\xff\xff"
 s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 s.settimeout(1.5)
@@ -1450,7 +1511,7 @@ pub fn systemctl(r: &RemoteInfo, id: &str, action: &str) -> Result<(), String> {
 
 /// The last lines of the server's console log.
 pub fn console(r: &RemoteInfo, id: &str, game: &str) -> Vec<String> {
-    exec_quick(r, &format!("tail -n 200 \"$HOME/{}/{game}/qconsole.log\" 2>/dev/null", server_dir(id)))
+    exec_quick_in(r, &format!("tail -n 200 \"$HOME/{}/{game}/qconsole.log\" 2>/dev/null", server_dir(id)), 15)
         .map(|(_, o)| o.lines().map(String::from).collect())
         .unwrap_or_default()
 }
@@ -1460,18 +1521,21 @@ pub fn console(r: &RemoteInfo, id: &str, game: &str) -> Vec<String> {
 /// its shared control service. `for_good`: the server is being deleted, so its visit count
 /// and the people helping run it go too (a rebuild keeps them).
 pub fn remove(r: &RemoteInfo, id: &str, for_good: bool) -> Result<(), String> {
-    let (code, out) = exec(
-        r,
-        &format!(
-            "{}{}{}{}{}rm -rf \"$HOME/{}\"",
-            if for_good { crate::webstatus::remove_sh(id) } else { crate::webstatus::off_sh(id) },
-            crate::control::agent::remove_sh(id, for_good),
-            crate::voice::remove_sh(id),
-            crate::smartchat::linux::remove_sh(id),
-            remove_units_sh(id),
-            server_dir(id)
-        ),
-    )?;
+    let dir = server_dir(id);
+    let units = format!(
+        "{}{}{}{}{}true",
+        if for_good { crate::webstatus::remove_sh(id) } else { crate::webstatus::off_sh(id) },
+        crate::control::agent::remove_sh(id, for_good),
+        crate::voice::remove_sh(id),
+        crate::smartchat::linux::remove_sh(id),
+        remove_units_sh(id)
+    );
+    let (mut code, mut out) = exec(r, &units)?;
+    if code == 0 {
+        // its folder, then what only its owner can remove of it (the folder itself, not through a link)
+        let _ = exec_in(r, &format!("rm -rf \"$HOME/{dir}\""));
+        (code, out) = exec(r, &format!("cd \"$HOME\" && if [ ! -L loner-strike ] && [ ! -L loner-strike/servers ]; then rm -rf {dir}; fi; [ ! -e {dir} ] && [ ! -L {dir} ]"))?;
+    }
     if code != 0 {
         return Err(crate::i18n::Msg::new("remote.couldntRemoveServer", "Couldn't remove it from the server ({{details}}).").arg("details", &out.trim()).en());
     }
@@ -1529,12 +1593,14 @@ pub fn hltv_sh(id: &str, cfg: &str, admin: &str, port: u16, on: bool) -> String 
 SRV="$HOME/{dir}"
 # Valve's Linux server comes with HLTV; an old or partial download may not
 [ -x "$SRV/hltv" ] || exit 3
+@IN
+SRV="$HOME/{dir}"
 umask 077
 cat > "$SRV/loner-strike-hltv.cfg" <<'LSCFG'
 {cfg}
 LSCFG
 printf '%s\n' {admin} > "$SRV/hltv_admin.txt"
-umask 022
+@OUT
 {sandbox_paths}
 sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
 [Unit]
@@ -1635,7 +1701,7 @@ pub fn cat_files(r: &RemoteInfo, dir: &str, rels: &[&str]) -> Result<Vec<Option<
         shell_quote(dir),
         shell_quote(&CAT_MARK.replace('\n', "\\n"))
     );
-    let (code, out) = exec_quick(r, &cmd)?;
+    let (code, out) = exec_quick_in(r, &cmd, 15)?;
     if code != 0 {
         return Err(crate::i18n::Msg::new("remote.couldntReadTheServersFiles", "Couldn't read the server's files ({{details}}).").arg("details", &out.trim()).en());
     }
@@ -1671,15 +1737,8 @@ pub fn game_file(g: &crate::game::Game, rel: &str) -> Result<Option<Vec<u8>>, St
 /// server there), and keeps this computer's copy the same.
 pub fn put_game_file(g: &crate::game::Game, rel: &str, data: &[u8]) -> Result<(), String> {
     if let Some((r, dir)) = &g.remote {
-        let path = format!("{dir}/{rel}");
         // (its folder may not be there yet: data/studio_settings before a mode's first save)
-        if let Some((parent, _)) = path.rsplit_once('/') {
-            let (code, out) = exec_quick(r, &format!("mkdir -p {}", shell_quote(parent)))?;
-            if code != 0 {
-                return Err(crate::i18n::Msg::new("remote.couldntMakeTheServersFolder", "Couldn't make the server's folder for {{path}} ({{details}}).").arg("path", &rel).arg("details", &out.trim()).en());
-            }
-        }
-        write_file(r, &path, data)?;
+        write_in(r, &format!("{dir}/{rel}"), data)?;
     }
     let p = g.dir.join(rel);
     if let Some(d) = p.parent() {
@@ -1692,7 +1751,7 @@ pub fn put_game_file(g: &crate::game::Game, rel: &str, data: &[u8]) -> Result<()
 /// there) and this computer's copy. A file that isn't there is fine.
 pub fn remove_game_file(g: &crate::game::Game, rel: &str) -> Result<(), String> {
     if let Some((r, dir)) = &g.remote {
-        let (code, out) = exec_quick(r, &format!("rm -f {}", shell_quote(&format!("{dir}/{rel}"))))?;
+        let (code, out) = exec_quick_in(r, &format!("rm -f {}", shell_quote(&format!("{dir}/{rel}"))), 15)?;
         if code != 0 {
             return Err(out.trim().to_string());
         }
@@ -1713,7 +1772,7 @@ pub fn take_log(g: &crate::game::Game, rel: &str) -> Result<(), String> {
     let t = shell_quote(&format!("{rel}.taking"));
     // (a .taking left by a dropped connection is printed first, next time)
     let cmd = format!("cd {} 2>/dev/null || exit 0; [ -e {t} ] || mv {f} {t} 2>/dev/null || exit 0; cat {t} && rm -f {t}", shell_quote(dir));
-    let (code, out) = exec_quick(r, &cmd)?;
+    let (code, out) = exec_quick_in(r, &cmd, 15)?;
     if code != 0 {
         return Err(crate::i18n::Msg::new("remote.couldntReadTheServers", "Couldn't read the server's {{path}} ({{details}}).").arg("path", &rel).arg("details", &out.trim()).en());
     }
@@ -1751,14 +1810,14 @@ pub fn ensure_ham(r: &RemoteInfo, id: &str, game: &str) -> Result<bool, String> 
     }
     let rel = format!("{}/{game}/addons/amxmodx/modules/hamsandwich_amxx_i386.so", server_dir(id));
     let q = shell_quote(&rel);
-    let (_, out) = exec_quick(r, &format!("cd \"$HOME\" && if [ -f {q} ]; then sha256sum {q} | cut -c1-64; else echo none; fi"))?;
+    let (_, out) = exec_quick_in(r, &format!("cd \"$HOME\" && if [ -f {q} ]; then sha256sum {q} | cut -c1-64; else echo none; fi"), 15)?;
     match out.trim() {
         HAM_LINUX_SHA | "none" => return Ok(false),
         _ => {}
     }
     let new = format!("{rel}.new");
-    write_file(r, &new, HAM_LINUX)?;
-    let (code, out) = exec_quick(r, &format!("cd \"$HOME\" && mv -f {} {q}", shell_quote(&new)))?;
+    write_in(r, &new, HAM_LINUX)?;
+    let (code, out) = exec_quick_in(r, &format!("cd \"$HOME\" && mv -f {} {q}", shell_quote(&new)), 15)?;
     if code != 0 {
         return Err(crate::i18n::Msg::new("remote.couldntPutTheFixedHam", "Couldn't put the fixed Ham Sandwich in place ({{details}}).").arg("details", &out.trim()).en());
     }
@@ -1792,6 +1851,28 @@ pub fn setup_stage(name: &str) -> Option<String> {
     let body = SETUP_SH.split(&format!("\nstep {name}\n")).nth(1)?;
     let body = body.split("\nstep ").next()?;
     Some(format!("{head}\n{apt}\n{body}\n"))
+}
+
+/// The setup script in two: the machine's part (packages, firewall, upkeep), and the server's (from
+/// Valve's download on), which is all in its own folders and needs nothing more than the game does.
+pub fn setup_machine_sh() -> &'static str {
+    SETUP_SH.split("\nstep steamcmd\n").next().unwrap_or_default()
+}
+
+pub fn setup_server_sh(id: &str, game: &str) -> String {
+    server_stage(id, game, SETUP_SH.split_once("\nstep steamcmd\n").map(|(_, t)| format!("step steamcmd\n{t}")).unwrap_or_default().as_str())
+}
+
+/// One stage of the server's part on its own (Reunion's), `extra` set for it
+pub fn setup_server_stage(id: &str, game: &str, name: &str, extra: &str) -> Option<String> {
+    let body = SETUP_SH.split_once("\nstep steamcmd\n")?.1.split(&format!("\nstep {name}\n")).nth(1)?.split("\nstep ").next()?;
+    Some(server_stage(id, game, &format!("{extra}\n{body}\n")))
+}
+
+fn server_stage(id: &str, game: &str, body: &str) -> String {
+    let head: String = SETUP_SH.lines().take_while(|l| !l.starts_with("[ \"$(uname -m)\"")).map(|l| format!("{l}\n")).collect();
+    // (one at a time on a machine, as ONE_AT_A_TIME)
+    format!("export {}\nexec 9<\"$HOME\"; flock -w 600 9 || exit 75\n{head}{body}", setup_env(id, game))
 }
 
 /// What the security check reads on the machine (one line each, key=value); nothing changes.
@@ -1828,7 +1909,7 @@ pub fn logs_now(r: &RemoteInfo, id: &str, game: &str) -> Result<(), String> {
         exec_stream(r, &format!("{} bash -s", setup_env(id, game)), sh.as_bytes(), |_| {})?;
     }
     // (as the servers' own user, the one the app logs in as: never root)
-    let (code, out) = exec(r, "/usr/local/sbin/lonerstrike-logs")?;
+    let (code, out) = exec_in(r, "/usr/local/sbin/lonerstrike-logs")?;
     if code != 0 {
         return Err(crate::i18n::Msg::new("remote.theLogUpkeepDidntRun", "The log upkeep didn't run ({{details}}).").arg("details", &out.trim()).en());
     }
@@ -1850,6 +1931,8 @@ pub fn setup_env(id: &str, game: &str) -> String {
     env.push(format!("REU_CFG={}", shell_quote(&crate::reunion::template_b64())));
     // "Allow players with their own copy of the game" (off for a server the app doesn't know)
     env.push(format!("REU_ON={}", if crate::servers::get(id).is_some_and(|e| e.own_copies) { 1 } else { 0 }));
+    // (the upkeep's unit has the game's limits too)
+    env.push(format!("LIMITS={}", shell_quote(SANDBOX)));
     env.join(" ")
 }
 
@@ -1916,6 +1999,48 @@ mod tests {
         let svc = service_sh_for("x", "cstrike", &["-game".to_string(), "cstrike".to_string()], "", true);
         let first: Vec<&str> = svc.lines().filter(|l| l.starts_with("#!") && l.contains("python")).collect();
         assert!(first.len() >= 5 && first.iter().all(|l| *l == "#!/usr/bin/python3 -IS"), "{first:?}");
+    }
+
+    /// The setup script's two parts are all of it; the server's needs no more than the game does
+    #[test]
+    #[cfg(unix)]
+    fn the_setup_scripts_parts() {
+        let (a, b) = (setup_machine_sh(), setup_server_sh("x", "cstrike"));
+        assert!(a.contains("\nstep security\n") && !a.contains("$SRV/") && !a.contains("step steamcmd"));
+        for s in ["steamcmd", "server", "foundation", "reunion", "ready"] {
+            assert!(b.contains(&format!("\nstep {s}\n")), "{s}");
+        }
+        let lines: usize = SETUP_SH.lines().count();
+        assert!(a.lines().count() + b.lines().count() >= lines);
+        assert!(!b.contains("sudo ") && !b.contains("apt-get"), "only the machine's part");
+        let reu = setup_server_stage("x", "cstrike", "reunion", "REU_OFF=1").unwrap();
+        assert!(reu.contains("\nREU_OFF=1\n") && reu.contains("sed -i '/reunion_mm/Id'") && !reu.contains("sudo ") && !reu.contains("\nstep "));
+        for sh in [a, b.as_str(), reu.as_str()] {
+            let o = std::process::Command::new("bash").arg("-n").arg("-c").arg(sh).output().unwrap();
+            assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+        }
+    }
+
+    /// Everything the app's scripts do in a server's folder is marked so (gamelimits::script)
+    #[test]
+    fn scripts_mark_their_parts_in_a_servers_folder() {
+        for sh in [service_sh_for("x", "cstrike", &["-game".to_string()], "", true), hltv_sh("x", "cfg", "pw", 27020, true), crate::control::agent::install_sh("x", "cstrike", 9090)] {
+            let mut inside = false;
+            let (mut parts, mut unit) = (0, false);
+            for l in sh.lines() {
+                match l {
+                    "@IN" => (inside, parts) = (true, parts + 1),
+                    "@OUT" => inside = false,
+                    _ => {
+                        unit = (unit || l.contains("<<")) && !matches!(l, "EOF" | "LSRCON" | "LSWATCH" | "LSCRASH" | "LSREG" | "LSREUNION" | "LSCFG");
+                        let writes = [" > \"$SRV", "> \"$p\"", "chmod", "install -d", "rm -f"].iter().any(|w| l.contains(w)) && (l.contains("$SRV") || l.contains("loner-strike/servers"));
+                        assert!(inside || unit || !writes, "{l}");
+                        assert!(!inside || !l.contains("sudo"), "{l}");
+                    }
+                }
+            }
+            assert!(parts == 1 && !inside);
+        }
     }
 
     /// What goes in a server's unit is the app's own and the machine's names, never read from the
