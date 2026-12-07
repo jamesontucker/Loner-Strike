@@ -319,11 +319,15 @@ pub struct JobView {
     /// The server a server job is setting up (None: not known, or not for one server)
     #[serde(skip_serializing_if = "Option::is_none")]
     pub server: Option<String>,
+    /// After a restore: the Game Mode Studio modes that have to be built again before they can be
+    /// played ({id, name, how}: creations.rs ToBuild)
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub to_build: Vec<crate::creations::ToBuild>,
 }
 
 impl JobView {
     pub fn idle() -> JobView {
-        JobView { id: String::new(), state: "idle".into(), kind: String::new(), game: None, steps: vec![], progress: 0.0, error: None, failed_compiles: vec![], notes: vec![], other_brain: vec![], server: None }
+        JobView { id: String::new(), state: "idle".into(), kind: String::new(), game: None, steps: vec![], progress: 0.0, error: None, failed_compiles: vec![], notes: vec![], other_brain: vec![], server: None, to_build: vec![] }
     }
 }
 
@@ -340,6 +344,11 @@ impl Job {
         v.kind = kind.into();
         v.steps = steps;
         Arc::new(Job { view: Mutex::new(v), current: Mutex::new(None) })
+    }
+
+    /// The modes a restore brought back unbuilt.
+    pub fn to_build(&self, modes: Vec<crate::creations::ToBuild>) {
+        self.view.lock().unwrap_or_else(|e| e.into_inner()).to_build = modes;
     }
 
     pub fn view(&self) -> JobView {

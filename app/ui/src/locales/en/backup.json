@@ -5,9 +5,19 @@
     "bans": "Banned players and IPs, and mutes",
     "rotation": "The map cycle, each mode's rotation and favorite maps",
     "plugins": "Plugins you added yourself on the Mods page",
-    "creations": "Weapons, classes, creatures and waves from the studios, with the models and sounds they use, and Game Mode Studio's graphs",
+    "creations": "Weapons, classes, creatures and waves from the studios, with the models and sounds they use, Game Mode Studio's graphs and mode settings, and Plugin Studio's source",
     "content": "Maps, models and sounds you added, round music and skins, and the GameBanana downloads. For your game, maps you copied in yourself are only told apart from Valve's when a server here has Valve's files to compare with",
     "mods": "The modes and add-ons installed"
+  },
+  "toBuild": {
+    "title": "Modes to build again",
+    "build": "Build",
+    "building": "Building…",
+    "built": "Built {{name}}. You can play it now.",
+    "done": "Built",
+    "failed": "{{name}} has problems to fix first. Open it in Game Mode Studio.",
+    "studio": "Open in Game Mode Studio",
+    "community": "Open Community"
   },
   "prefsNote": "Checking for updates when the app starts, keeping servers running when the app closes, and join and helper notifications. Not phone access, which game is picked, or folders: those belong to this computer.",
   "passwordsNote": "The console (RCON) password, the join password, the HLTV spectator password, Discord webhooks, the website status tunnel token, and passwords in settings files (rcon_password and sv_password in server.cfg, admins' passwords in users.ini). They're locked with the password you pick here, and asked for when restoring.",

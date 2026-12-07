@@ -116,6 +116,35 @@ pub fn read_values(text: &str) -> Map<String, Value> {
     out
 }
 
+/// The modes of a game folder with settings hosts can change: each one's values file.
+pub fn values_files(game_dir: &Path) -> Vec<String> {
+    let ids = |dir: &str, ext: &str| -> Vec<String> {
+        std::fs::read_dir(game_dir.join(dir)).into_iter().flatten().flatten().filter_map(|e| e.file_name().to_string_lossy().strip_suffix(ext).map(String::from)).collect()
+    };
+    let mut v: Vec<String> = ids("addons/amxmodx/configs/gamemodes", ".settings.json").into_iter().chain(ids("addons/amxmodx/data/studio_settings", ".cfg")).filter(|id| graph::valid_mode_id(id)).map(|id| values_rel(&id)).collect();
+    v.sort();
+    v.dedup();
+    v
+}
+
+/// The mode a values file is for.
+pub fn values_mode(rel: &str) -> Option<&str> {
+    rel.strip_prefix("addons/amxmodx/data/studio_settings/").and_then(|n| n.strip_suffix(".cfg")).filter(|id| graph::valid_mode_id(id))
+}
+
+/// A values file from a backup: its settings' names and numbers, and nothing else.
+pub fn clean_values(text: &str) -> String {
+    let mut out = String::from(VALUES_HEAD);
+    for (k, v) in read_values(text) {
+        if k.len() <= 64 && k.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_') {
+            out.push_str(&format!("{k} \"{}\"\n", v.as_f64().unwrap_or(0.0)));
+        }
+    }
+    out
+}
+
+const VALUES_HEAD: &str = "// this server's values for the mode's settings (the app and the admin menu write it; read, never run)\n";
+
 /// A host's value for a setting: the right type (a number; 0 or 1 for yes/no; a whole number
 /// for a choice), else refused. Outside the author's range is allowed (hosts are trusted),
 /// with a warning.
@@ -168,7 +197,7 @@ pub fn get(f: &(impl Files + ?Sized), mode: &str) -> Result<Value, String> {
 /// Writes a mode's values file: the given values (the rest at their defaults are left out, so
 /// the mode's defaults apply to them).
 fn write_values(f: &(impl Files + ?Sized), mode: &str, defs: &[Value], have: &Map<String, Value>) -> Result<(), String> {
-    let mut text = String::from("// this server's values for the mode's settings (the app and the admin menu write it; read, never run)\n");
+    let mut text = String::from(VALUES_HEAD);
     for d in defs {
         let cvar = d["cvar"].as_str().unwrap_or_default();
         if let Some(v) = have.get(cvar).and_then(Value::as_f64) {
