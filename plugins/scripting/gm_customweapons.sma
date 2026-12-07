@@ -1228,6 +1228,20 @@ stock drop_slot(id, slot)
 	}
 }
 
+/* the weapon (CSW_) carried in that slot, 0 for none */
+stock slot_weapon(id, slot)
+{
+	new weapons[32], num;
+	get_user_weapons(id, weapons, num);
+	for (new i = 0; i < num; i++)
+	{
+		new b = base_by_csw(weapons[i]);
+		if (b >= 0 && BASES[b][B_SLOT] == slot)
+			return weapons[i];
+	}
+	return 0;
+}
+
 stock give_weapon(id, w, bool:strip = false)
 {
 	if (!is_user_alive(id) || !(0 <= w < g_n))
@@ -3995,8 +4009,34 @@ stock buy(id, w, bool:quiet)
 		emit_sound(id, CHAN_ITEM, "items/9mmclip1.wav", VOL_NORM, ATTN_NORM, 0, PITCH_NORM);
 		return 1;
 	}
+	/* one weapon a slot, as in the game: the one carried is dropped at the feet first (never just
+	   taken), and the player's told which, or it looks like the new one ate it. One that can't be
+	   dropped now: not sold */
+	new slot = BASES[g_base[w]][B_SLOT], had = slot_weapon(id, slot), was[48];
+	if (had)
+	{
+		new hw = custom_of(weapon_ent(id, had));
+		if (hw >= 0)
+			copy(was, charsmax(was), g_disp[hw]);
+		else
+		{
+			get_weaponname(had, was, charsmax(was));
+			copy(was, charsmax(was), was[7]);
+			strtoupper(was);
+		}
+		drop_slot(id, slot);
+		/* (a free weapon, or a knife, which nobody can drop: give_weapon takes it, as it did) */
+		if (price > 0 && BASES[g_base[w]][B_ID] != CSW_KNIFE && slot_weapon(id, slot))
+		{
+			if (!quiet && !is_user_bot(id))
+				client_print(id, print_center, "%L", id, "LSW_CANT_SWAP", was);
+			return 0;
+		}
+	}
 	if (!give_weapon(id, w))
 		return 0;
+	if (had && had != CSW_KNIFE && price > 0 && !is_user_bot(id))
+		client_print(id, print_chat, "%L", id, "LSW_SWAPPED", was, g_disp[w]);
 	cs_set_user_money(id, cs_get_user_money(id) - price);
 	if (get_pcvar_num(g_cDebug))
 		log_amx("[weapons] bought %s by %d for %d", g_name[w], id, price);
