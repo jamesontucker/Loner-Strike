@@ -235,7 +235,7 @@ export function HatesPicker({ value, onChange }: { value: string; onChange: (v: 
     const st = classes.data;
     if (!st) return null;
     const seen = new Map<string, string>();
-    for (const c of [...st.classes, ...st.installed]) if (!seen.has(c.name)) seen.set(c.name, c.display || c.name);
+    for (const c of [...(st.classes ?? []), ...(st.installed ?? [])]) if (!seen.has(c.name)) seen.set(c.name, c.display || c.name);
     return [...seen].map(([name, display]) => ({ name, display }));
   }, [classes.data]);
   const except = value.startsWith("!class:");
