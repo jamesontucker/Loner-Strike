@@ -295,7 +295,7 @@ pub fn check_py() -> String {
     CHECK_PY.replace("@KINDS@", &kinds.join(" "))
 }
 
-const CHECK_PY: &str = r##"#!/usr/bin/env python3
+const CHECK_PY: &str = r##"#!/usr/bin/python3 -IS
 # lsreunion <server folder> <game>: whether Reunion's settings are safe with "Allow players with
 # their own copy of the game" (Loner-Strike's reunion.rs has the rules). Ends with 1 when not. A
 # number after them: how many times to look, 3 seconds apart.

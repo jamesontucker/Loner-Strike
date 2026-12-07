@@ -1888,7 +1888,9 @@ fn sync_files(e: &Entry, mode: Send, progress: &dyn Fn(u64, u64)) -> Result<(usi
         changed.extend(MACHINE_KEPT.iter().filter(|k| e.dir.join(&e.game).join(k).is_file()).map(|k| k.to_string()));
     }
     if !changed.is_empty() || !gone.is_empty() {
-        // (what's sent is unpacked outside the game's sandbox: not over a link to what it may not touch)
+        // what's sent is unpacked outside the game's sandbox: not over a link to what it may not
+        // touch. (Known limit, as before 1.2: a running hacked server could leave one between this
+        // and the upload. For 1.2.1: unpack in the sandbox too, owners' own links still followed.)
         let (code, out) = crate::remote::exec(r, &crate::remote::links_sh(&e.id))?;
         if code != 0 {
             return Err(crate::remote::refused(&out).unwrap_or_else(|| crate::i18n::Msg::new("servers.didntWorkMachine", "It didn't work on the machine ({{last}}).").arg("last", &out.trim().chars().take(160).collect::<String>()).en()));
@@ -2086,7 +2088,11 @@ pub fn write_service(e: &Entry) -> Result<(), String> {
     };
     // (from the list as it is now: the start options may have changed since `e` was read)
     let now = get(&e.id).unwrap_or_else(|| e.clone());
-    let ok = crate::remote::exec_stream(r, "bash -s", crate::remote::service_sh(&now.id, &now.game, &launch_args(&now), &now.connect()).as_bytes(), |_| {});
+    let mut said = String::new();
+    let ok = crate::remote::exec_stream(r, "bash -s", crate::remote::service_sh(&now.id, &now.game, &launch_args(&now), &now.connect()).as_bytes(), |l| {
+        said.push_str(l);
+        said.push('\n');
+    });
     match ok {
         Ok(0) => {
             set(false);
@@ -2094,7 +2100,7 @@ pub fn write_service(e: &Entry) -> Result<(), String> {
         }
         Ok(_) => {
             set(true);
-            Err(crate::i18n::Msg::new("servers.savedHereButServers", "Saved here, but the server's service couldn't be updated. It's tried again before the server next starts.").en().into())
+            Err(crate::remote::refused(&said).unwrap_or_else(|| crate::i18n::Msg::new("servers.savedHereButServers", "Saved here, but the server's service couldn't be updated. It's tried again before the server next starts.").en()))
         }
         Err(err) => {
             set(true);

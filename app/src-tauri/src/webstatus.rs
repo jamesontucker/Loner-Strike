@@ -690,7 +690,7 @@ pub fn install_sh(id: &str, s: &Settings, listen: u16, game_port: u16, token: Op
     }
     // fast downloads: the service has to see the game folder's maps
     let check = if s.fastdl {
-        format!("python3 -c 'import json,urllib.request,sys; sys.exit(0 if json.load(urllib.request.urlopen(\"http://127.0.0.1:{listen}/status\", timeout=5)).get(\"fastdl\") else 1)' || fail \"Fast downloads can't read the server's game folder. Is the server set up on this machine?\"\n")
+        format!("{} -c 'import json,urllib.request,sys; sys.exit(0 if json.load(urllib.request.urlopen(\"http://127.0.0.1:{listen}/status\", timeout=5)).get(\"fastdl\") else 1)' || fail \"Fast downloads can't read the server's game folder. Is the server set up on this machine?\"\n", crate::remote::PYTHON)
     } else {
         String::new()
     };

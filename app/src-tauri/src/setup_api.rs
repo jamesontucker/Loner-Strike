@@ -444,6 +444,7 @@ mod tests {
                     let w = World { left: Cell::new(n), files: Cell::new(Files::Old), kept: Cell::new(false), begun: Cell::new(false) };
                     let r = super::machine_steps(&super::MachineSteps {
                         keep: &|| w.act(|| w.kept.set(true)),
+                        kept: &|| true,
                         note: &|| w.act(|| w.begun.set(true)),
                         put_in: &|| {
                             w.act(|| w.files.set(Files::Half))?;
@@ -678,10 +679,14 @@ fn machine_put_back(e: &crate::servers::Entry) -> Result<(), String> {
 }
 
 fn machine_run(r: &crate::remote::RemoteInfo, cmd: &str) -> Result<(), String> {
-    match crate::remote::exec_quick_for(r, cmd, 300)? {
+    match crate::remote::exec_for(r, cmd, 600)? {
         (0, _) => Ok(()),
-        (_, out) => Err(crate::remote::refused(&out).unwrap_or_else(|| crate::i18n::Msg::new("servers.didntWorkMachine", "It didn't work on the machine ({{last}}).").arg("last", &out.trim().chars().take(160).collect::<String>()).en())),
+        (_, out) => Err(machine_said(&out)),
     }
+}
+
+fn machine_said(out: &str) -> String {
+    crate::remote::refused(out).unwrap_or_else(|| crate::i18n::Msg::new("servers.didntWorkMachine", "It didn't work on the machine ({{last}}).").arg("last", &out.trim().chars().take(160).collect::<String>()).en())
 }
 
 /// What an update does to a server, apart from who does it (the tests do their own)
@@ -921,6 +926,8 @@ struct MachineSteps<'a> {
     note: &'a dyn Fn() -> Result<(), String>,
     /// keeps there what it changes
     keep: &'a dyn Fn() -> Result<(), String>,
+    /// whether that could be done (else it goes in without, as before 1.2)
+    kept: &'a dyn Fn() -> bool,
     put_in: &'a dyn Fn() -> Result<(), String>,
     /// makes it final there
     last: &'a dyn Fn() -> Result<(), String>,
@@ -940,6 +947,9 @@ fn machine_steps(s: &MachineSteps) -> Result<(), String> {
         Err(why) => {
             (s.put_back)().map_err(|worse| format!("{why} {worse}"))?;
             (s.settled)()?;
+            if !(s.kept)() {
+                return Err(why);
+            }
             Err(crate::i18n::Msg::new("setupApi.updatePutBack", "The update didn't go in, so the server was put back as it was. {{reason}}").arg("reason", &why).en())
         }
     }
@@ -948,14 +958,24 @@ fn machine_steps(s: &MachineSteps) -> Result<(), String> {
 fn machine_part(res: &Path, e: &crate::servers::Entry, brain: bool) -> Result<(), String> {
     use crate::updateswap::{self, State};
     let Some(r) = &e.remote else { return Ok(()) };
+    let kept = std::cell::Cell::new(true);
     machine_steps(&MachineSteps {
         keep: &|| {
-            // (a unit that puts it back at a start: one from an earlier version doesn't)
-            if !crate::remote::service_current(r, &e.id)? {
-                crate::servers::write_service(e)?;
+            // (the unit that puts it back: this version's, for the server's folder as it is now)
+            crate::servers::write_service(e)?;
+            match crate::remote::exec_for(r, &crate::remote::update_keep_sh(&e.id, &e.game), 600)? {
+                (0, _) => Ok(()),
+                (_, out) => match crate::remote::unkept(&out) {
+                    Some(why) => {
+                        crate::diagnostics::log_error("server update", &format!("{}: its update goes in without a copy to put back if it fails, as {why}", e.name));
+                        kept.set(false);
+                        Ok(())
+                    }
+                    None => Err(machine_said(&out)),
+                },
             }
-            machine_run(r, &crate::remote::update_keep_sh(&e.id, &e.game))
         },
+        kept: &|| kept.get(),
         note: &|| {
             let sent = e.dir.join(".uploaded.json");
             if sent.is_file() {

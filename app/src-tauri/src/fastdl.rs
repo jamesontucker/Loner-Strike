@@ -268,7 +268,7 @@ for rel in sys.stdin.buffer.read().split(b'\0'):
 
 /// The command that hashes on the server's machine: `q` is the game folder, shell-quoted.
 fn hash_cmd(q: &str) -> String {
-    format!("python3 -I -S -c {} {q}", crate::remote::shell_quote(HASH_PY))
+    format!("{} -c {} {q}", crate::remote::PYTHON, crate::remote::shell_quote(HASH_PY))
 }
 
 /// HASH_PY's answer for the paths asked about (anything else it printed is ignored).
@@ -544,7 +544,7 @@ pub fn collect_all(g: &Game, game: &str) -> Result<(Vec<File>, Vec<String>), Str
 
 /// NEEDS_PY's command, like hash_cmd.
 fn needs_cmd(q: &str) -> String {
-    format!("python3 -I -S -c {} {q}", crate::remote::shell_quote(NEEDS_PY))
+    format!("{} -c {} {q}", crate::remote::PYTHON, crate::remote::shell_quote(NEEDS_PY))
 }
 
 fn read_manifest(p: &Path) -> Option<Manifest> {
@@ -880,7 +880,7 @@ mod tests {
             std::fs::write(dir.join(format!("{m}.py")), format!("open({:?}, 'w').write('imported')\nraise SystemExit(7)\n", root.join("planted_ran").to_string_lossy())).unwrap();
         }
         let cmd = hash_cmd(&crate::remote::shell_quote(&dir.to_string_lossy()));
-        assert!(cmd.starts_with("python3 -I -S -c ") && !cmd.contains("cd "), "{cmd}");
+        assert!(cmd.starts_with("/usr/bin/python3 -I -S -c ") && !cmd.contains("cd "), "{cmd}");
         let mut child = std::process::Command::new("sh").arg("-c").arg(&cmd).current_dir(&dir).env("PYTHONPATH", &dir).env("PYTHONSTARTUP", dir.join("os.py")).stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped()).spawn().expect("sh");
         child.stdin.take().unwrap().write_all(&input).unwrap();
         let out = child.wait_with_output().unwrap();
