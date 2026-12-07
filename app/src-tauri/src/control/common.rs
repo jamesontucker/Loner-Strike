@@ -258,6 +258,7 @@ fn hide_named(line: &str) -> String {
 /// Text that isn't a console's (a config, a plugin's source, a setting an AI agent reads) with its
 /// real passwords blanked and nothing else changed, line ends included: a setting set at the start
 /// of a line (`sv_password abc`), a quoted name with its quoted value, an `rcon` line.
+#[allow(dead_code)] // (ls-control doesn't use it)
 pub fn hide_in_text(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     for line in text.split_inclusive('\n') {
@@ -268,6 +269,7 @@ pub fn hide_in_text(text: &str) -> String {
     out
 }
 
+#[allow(dead_code)]
 fn hide_in_line(line: &str) -> String {
     let word = |c: char| c.is_ascii_alphanumeric() || c == '_';
     let start = line.trim_start().trim_start_matches('"');

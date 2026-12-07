@@ -1457,6 +1457,54 @@ pub fn restore_block(game_dir: &Path, id: &str, kept: Option<&str>) -> Result<()
     Ok(())
 }
 
+/// Keeps a package's block as it is now in `keep` (creatures.block, creatures/: the models and
+/// sounds the app wrote for it), so Go back or a failed update puts exactly this back.
+pub fn keep_block(game_dir: &Path, id: &str, keep: &Path) -> Result<(), String> {
+    let files = keep.join("creatures");
+    let _ = std::fs::remove_dir_all(&files);
+    let _ = std::fs::remove_file(keep.join("creatures.block"));
+    let (_, blocks) = split_blocks(&read_ini(game_dir)?);
+    let Some(b) = blocks.into_iter().find(|b| b.id == id) else { return Ok(()) };
+    let fail = |e: std::io::Error| crate::i18n::Msg::new("tools.communitylib.couldntKeepVersionWhy", "Couldn't keep the version you have ({{reason}}).").arg("reason", &e).en();
+    std::fs::create_dir_all(keep).map_err(fail)?;
+    for rel in b.wrote.iter().filter(|r| safe_rel(r)) {
+        let src = game_dir.join(rel);
+        if !src.is_file() {
+            continue;
+        }
+        let dst = files.join(rel);
+        if let Some(d) = dst.parent() {
+            std::fs::create_dir_all(d).map_err(fail)?;
+        }
+        std::fs::copy(&src, &dst).map_err(fail)?;
+    }
+    std::fs::write(keep.join("creatures.block"), b.render()).map_err(fail)
+}
+
+/// Puts back what `keep_block` kept (none: the package had no creatures, so a newer version's go),
+/// in place of the block the game has now: its files where the game has none, or still has the
+/// newer version's own.
+pub fn restore_kept(game_dir: &Path, id: &str, keep: &Path) -> Result<(), String> {
+    let kept = std::fs::read_to_string(keep.join("creatures.block")).ok();
+    let (_, blocks) = split_blocks(&read_ini(game_dir)?);
+    let now = blocks.into_iter().find(|b| b.id == id);
+    restore_block(game_dir, id, kept.as_deref())?;
+    let Some(old) = kept.and_then(|k| split_blocks(&k).1.into_iter().find(|b| b.id == id)) else { return Ok(()) };
+    for rel in old.wrote.iter().filter(|r| safe_rel(r)) {
+        let (src, dst) = (keep.join("creatures").join(rel), game_dir.join(rel));
+        let newer = now.as_ref().is_some_and(|n| n.wrote.iter().any(|w| w.eq_ignore_ascii_case(rel)) && n.unchanged(rel, &dst));
+        if !src.is_file() || (dst.exists() && !newer) {
+            continue;
+        }
+        let fail = |e: std::io::Error| crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", rel).arg("reason", &e).en();
+        if let Some(d) = dst.parent() {
+            std::fs::create_dir_all(d).map_err(fail)?;
+        }
+        std::fs::copy(&src, &dst).map_err(fail)?;
+    }
+    Ok(())
+}
+
 /// Each installed shared type and the packages that bring it.
 pub fn installed_types(game_dir: &Path) -> BTreeMap<String, Vec<String>> {
     let (_, blocks) = split_blocks(&read_ini(game_dir).unwrap_or_default());
@@ -2697,6 +2745,60 @@ mod tests {
         std::fs::write(gd.join("models/gb7/b.mdl"), "mine now").unwrap();
         assert_eq!(uninstall_pack(&gd, "mod-1").unwrap(), vec!["models/gb7/a.mdl"]);
         assert!(gd.join("models/gb7/b.mdl").is_file());
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn going_back_puts_a_creatures_files_back() {
+        let root = std::env::temp_dir().join(format!("ls-cpack-keep-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let (gd, keep) = (root.join("cstrike"), root.join("keep"));
+        std::fs::create_dir_all(gd.join(creatures::FILE_REL).parent().unwrap()).unwrap();
+        let src = |tag: &str, files: &[(&str, &str)]| {
+            let d = root.join(tag);
+            for (f, body) in files {
+                std::fs::create_dir_all(d.join(f).parent().unwrap()).unwrap();
+                std::fs::write(d.join(f), body).unwrap();
+            }
+            d
+        };
+        let v1 = src("v1", &[("models/gb7/a.mdl", "one"), ("sound/gb7/die.wav", "die"), ("sprites/gb7/x.spr", "x")]);
+        let v2 = src("v2", &[("models/gb7/a.mdl", "two"), ("models/gb7/b.mdl", "new")]);
+        let t1 = "; files: models/gb7/a.mdl sound/gb7/die.wav\n[gb7.x]\nbase = zombie\nmodel = models/gb7/a.mdl\nsnd_die = gb7/die.wav\n";
+        let t2 = "; files: models/gb7/a.mdl models/gb7/b.mdl\n[gb7.x]\nbase = zombie\nmodel = models/gb7/a.mdl models/gb7/b.mdl\n";
+        let files = || ["models/gb7/a.mdl", "models/gb7/b.mdl", "sound/gb7/die.wav"].map(|f| std::fs::read_to_string(gd.join(f)).unwrap_or_default());
+        // removed first (an update, Go back), replaced in place, or an update that half went in
+        for how in ["removed", "in place", "gone"] {
+            install_pack(&gd, "mod-1", t1, Some(&v1), "gb7").unwrap();
+            assert_eq!(files(), ["one", "", "die"]);
+            keep_block(&gd, "mod-1", &keep).unwrap();
+            let before = read_ini(&gd).unwrap();
+            if how != "in place" {
+                uninstall_pack(&gd, "mod-1").unwrap();
+                assert_eq!(files(), ["", "", ""]);
+            }
+            if how != "gone" {
+                install_pack(&gd, "mod-1", t2, Some(&v2), "gb7").unwrap();
+                assert_eq!(files(), ["two", "new", ""], "{how}");
+            }
+            restore_kept(&gd, "mod-1", &keep).unwrap();
+            assert_eq!(files(), ["one", "", "die"], "{how}");
+            assert_eq!(read_ini(&gd).unwrap(), before, "{how}");
+            uninstall_pack(&gd, "mod-1").unwrap();
+            assert_eq!(files(), ["", "", ""], "{how}: and it comes off whole");
+        }
+        // a file the player changed since stays; a package that had no creatures loses the new ones
+        install_pack(&gd, "mod-1", t1, Some(&v1), "gb7").unwrap();
+        keep_block(&gd, "mod-1", &keep).unwrap();
+        std::fs::write(gd.join("models/gb7/a.mdl"), "mine").unwrap();
+        restore_kept(&gd, "mod-1", &keep).unwrap();
+        assert_eq!(files()[0], "mine");
+        std::fs::remove_file(gd.join("models/gb7/a.mdl")).unwrap();
+        uninstall_pack(&gd, "mod-1").unwrap();
+        keep_block(&gd, "mod-1", &keep).unwrap();
+        install_pack(&gd, "mod-1", t2, Some(&v2), "gb7").unwrap();
+        restore_kept(&gd, "mod-1", &keep).unwrap();
+        assert!(files() == ["", "", ""] && installed_types(&gd).is_empty());
         let _ = std::fs::remove_dir_all(&root);
     }
 }

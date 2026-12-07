@@ -1068,8 +1068,9 @@ pub fn keep_previous(game_root: Option<&Path>, records: &serde_json::Map<String,
         super::classkind::keep_block(root, &it.key(), &pd.join("classes"))?;
     }
     // its shared creatures' block as it is (Go back, or an update that fails, puts it back)
-    if let Some(b) = game_root.and_then(|root| super::creaturepack::block_text(root, &it.key())) {
-        std::fs::write(pd.join("creatures.block"), b).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntKeepVersionWhy", "Couldn't keep the version you have ({{reason}}).").arg("reason", &e).en())?;
+    // (with its models and sounds)
+    if let Some(root) = game_root {
+        super::creaturepack::keep_block(root, &it.key(), &pd)?;
     }
     let rec = records.get(&it.gb.to_string()).cloned().unwrap_or(Value::Null);
     std::fs::write(pd.join("record.json"), serde_json::to_vec(&rec).unwrap_or_default()).map_err(|e| e.to_string())?;
@@ -1083,8 +1084,8 @@ pub fn restore_previous(game: Option<&crate::game::Game>, st: Option<&Shared>, d
     let pd = prev_dir(dir, key);
     let prev: Installed = std::fs::read(pd.join("meta.json")).ok().and_then(|b| serde_json::from_slice(&b).ok()).ok_or_else(|| crate::i18n::Msg::new("tools.communitylib.theresNoEarlierVersion", "There's no earlier version kept.").en())?;
     // its shared creatures' block as it was (first: a mode's build needs its types)
-    if let (Some(g), Ok(b)) = (game, std::fs::read_to_string(pd.join("creatures.block"))) {
-        super::creaturepack::restore_block(&g.dir, key, Some(&b))?;
+    if let Some(g) = game {
+        super::creaturepack::restore_kept(&g.dir, key, &pd)?;
     }
     // its custom weapons' block as it was (or none, when it had none: the update's goes)
     if let Some(g) = game {
