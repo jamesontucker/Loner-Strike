@@ -5,7 +5,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { Info, Segmented } from "../../../ui";
-import { ModesField } from "../common/StudioKit";
 import { FilePick } from "../common/FilePick";
 import { WeaponIcon } from "./WeaponIcon";
 import { ModelPicker, playSound } from "../creatures/Pickers";
@@ -156,7 +155,7 @@ export function SoundField({ value, max, onChange, label }: { value: string; max
   );
 }
 
-export function WeaponForm({ w, limits, bases, picked, modes, problems, onChange, readOnly }: { w: Weapon; limits: Limits; bases: Base[]; picked?: Picked; /** this game's modes (the Modes field) */ modes: { id: string; name: string }[]; problems: Problem[]; onChange: (w: Weapon) => void; readOnly?: boolean }) {
+export function WeaponForm({ w, limits, bases, picked, problems, onChange, readOnly }: { w: Weapon; limits: Limits; bases: Base[]; picked?: Picked; problems: Problem[]; onChange: (w: Weapon) => void; readOnly?: boolean }) {
   const { isOpen, toggle } = useOpen();
   const set = <K extends keyof Weapon>(k: K, v: Weapon[K]) => onChange({ ...w, [k]: v });
   const r = (k: string) => limits.ranges.find((x) => x.key === k) ?? { min: 0, max: 100, whole: false };
@@ -364,7 +363,7 @@ export function WeaponForm({ w, limits, bases, picked, modes, problems, onChange
 
       </>
       )}
-      <Section {...fold("buying", ["cost", "ammo_cost", "team", "modes", "speed"])} title={tx("section.buying")}>
+      <Section {...fold("buying", ["cost", "ammo_cost", "team", "speed"])} title={tx("section.buying")}>
         <Field name={tx("key.cost")} problems={p("cost")}>
           {num("cost", { step: 50, unit: "$", sliderMax: 10000 })}
         </Field>
@@ -375,9 +374,6 @@ export function WeaponForm({ w, limits, bases, picked, modes, problems, onChange
         )}
         <Field name={tx("key.team")} problems={p("team")}>
           <Segmented label={tx("key.team")} values={limits.teams.join(" ")} labels={words("team", limits.teams)} current={w.team} onPick={(v) => set("team", v)} />
-        </Field>
-        <Field name={tx("key.modes")} problems={p("modes")}>
-          <ModesField value={w.modes} modes={modes} label={tx("key.modes")} empty={tx("modesAll")} onChange={(v) => set("modes", v)} />
         </Field>
         {!item && (
           <Field name={tx("key.speed")} note={tx("note.speed", { base: base?.speed ?? 250 })} problems={p("speed")}>

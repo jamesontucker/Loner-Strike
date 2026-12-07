@@ -273,7 +273,7 @@ function ModeWeapons() {
   return (
     <>
       <h4 className="st-side-sub">{tr("studio:inspector.weapons.title")}</h4>
-      <p className="st-side-help">{list.length ? tr("studio:inspector.weapons.help") : tr("studio:inspector.weapons.none")}</p>
+      <p className="st-side-help">{list.length ? tr("studio:inspector.weapons.help") : tr("studio:inspector.weapons.noneOn")}</p>
       <ul className="st-vars-list">
         {list.map((o, k) => {
           const set = (patch: Partial<Offer>) => put(list.map((x, j) => (j === k ? { ...x, ...patch } : x)));

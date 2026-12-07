@@ -103,7 +103,7 @@ export type Status = { game: string; server?: boolean; file: string; exists: boo
 export type Checked = { problems: Problem[]; weapons: { name: string; summary: string; picked: Picked }[] };
 
 export type Offer = { weapon: string; price: number | null; team: string | null; give: string };
-export type ModeOffers = { id: string; name: string; own: boolean; noDefault: boolean; offers: Offer[] };
+export type ModeOffers = { id: string; name: string; own: boolean; offers: Offer[] };
 export type ModesStatus = { modes: ModeOffers[]; weapons: { name: string; display: string; cost: number; team: string }[] };
 
 export type Live = { running: boolean; plugin?: boolean; message?: string; weapons?: string[] };
@@ -148,7 +148,8 @@ export const damageAt = (w: Weapon, dist: number) => w.damage * Math.pow(w.range
 export type ServerWeapons = { id: string; name: string; remote: boolean; game: string; sameGame: boolean; weapons: { name: string; state: "current" | "changed" | "missing" | "theirs" | "gone" }[] };
 export type SendResult = { ok?: boolean; error?: string; message?: string; results: { id: string; name?: string; ok: boolean; error?: string; types?: string[]; sent?: string[]; skipped?: string[]; kept?: string[] }[] };
 export const weaponServers = (signal?: AbortSignal) => get<{ servers: ServerWeapons[]; error?: string }>("/api/tools/weapons/servers", signal);
-export const sendWeapons = (servers: string[], weapons: string[], remove: string[]) => post<SendResult>("/api/tools/weapons/send", { servers, weapons, remove });
+/** `modes`: also turn them on there, in the modes they're on in here. */
+export const sendWeapons = (servers: string[], weapons: string[], remove: string[], modes = false) => post<SendResult>("/api/tools/weapons/send", { servers, weapons, remove, modes });
 
 /** A file a weapon names, checked (weaponassets.rs): there, header, a v_ model's actions, size. */
 export type AssetCheck = { ok: boolean; path: string; custom?: boolean; size?: number; problems: string[]; sequences?: string[] };

@@ -402,7 +402,6 @@
     "weapons": {
       "title": "Custom weapons",
       "help": "What this mode offers from Weapon Studio: to buy (say /weapons), given at every spawn, or off; an empty price or side keeps the weapon's own.",
-      "none": "Add weapons made in Weapon Studio for this mode to offer. With none here, the mode offers every custom weapon at its own price.",
       "how": "How the mode offers {{name}}",
       "buy": "To buy",
       "spawn": "Every spawn",
@@ -415,7 +414,8 @@
       "t": "Terrorists",
       "ct": "Counter-Terrorists",
       "add": "Add a weapon…",
-      "makeFirst": "Make weapons in Weapon Studio first."
+      "makeFirst": "Make weapons in Weapon Studio first.",
+      "noneOn": "No custom weapons in this mode. Add ones made in Weapon Studio."
     },
     "classes": {
       "title": "Classes",

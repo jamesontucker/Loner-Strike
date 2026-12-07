@@ -1,7 +1,7 @@
 // Which custom weapons each mode offers, at what price, to which side, and how (bought from the
 // weapons menu, given at every spawn, or not at all): <mode>.weapons.ini beside the mode's other
-// files. A mode without its own list offers every weapon at its own price and side, except the
-// modes whose point is one stock weapon (knife, grenades, one-gun modes), which offer none.
+// files. A weapon is on only in the modes that list it: the tab shows what's on, and Add weapons… picks
+// from the rest.
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
@@ -11,6 +11,8 @@ import { Loading } from "../common";
 import { errorText, useBusy } from "../common/api";
 import { DraftBanner, discardDraft, draftText, mayLeave, useDraft } from "../common/drafts";
 import { keepInGraph } from "../common/modeGraph";
+import { PickSheet } from "../common/PickSheet";
+import { Tune } from "./WeaponModes";
 import { modesStatus, saveModeOffers, type Offer } from "./weaponsApi";
 import { modeName } from "../../../gameText";
 import { serverText, tr, type Vars } from "../../../i18n";
@@ -26,6 +28,7 @@ export function ModesTab({ game }: { game: string }) {
   const [offers, setOffers] = useState<Offer[] | null>(null);
   // (the mode the list being edited is of: while another comes up, the old one's list isn't its edit)
   const [at, setAt] = useState("");
+  const [adding, setAdding] = useState(false);
   const recovered = useRef<{ mode: string; list: Offer[] } | null>(null);
   const m = q.data?.modes.find((x) => x.id === mode) ?? q.data?.modes[0];
   useEffect(() => {
@@ -49,17 +52,14 @@ export function ModesTab({ game }: { game: string }) {
   if (!m || !offers) return <p className="muted">{tx("modes.none")}</p>;
   const weapons = data.weapons;
   const offerOf = (name: string) => offers.find((o) => o.weapon === name);
-  const setOffer = (name: string, patch: Partial<Offer> | null) => {
-    const has = offerOf(name);
-    if (patch === null) return setOffers(offers.filter((o) => o.weapon !== name));
-    setOffers(has ? offers.map((o) => (o.weapon === name ? { ...o, ...patch } : o)) : [...offers, { weapon: name, price: null, team: null, give: "buy", ...patch }]);
-  };
-  const save = (reset = false) =>
-    run(reset ? tx("modes.resetting") : tx("busy.saving"), async () => {
-      const r = await saveModeOffers(m.id, offers, reset);
+  // what's really on
+  const rows = weapons.filter((w) => offerOf(w.name) && offerOf(w.name)!.give !== "off");
+  const save = () =>
+    run(tx("busy.saving"), async () => {
+      const r = await saveModeOffers(m.id, offers, !offers.length);
       if (r.error) return toast(serverText(r), true), false;
       // (a mode made in Game Mode Studio: its graph has the list too)
-      const kept = await keepInGraph(m.id, { weapons: reset || !offers.length ? null : offers });
+      const kept = await keepInGraph(m.id, { weapons: offers.length ? offers : null });
       if (kept) toast(kept, true);
       else toast(r.message ? serverText(r, "message") : tx("saved"));
       if (r.status) qc.setQueryData(["tools", "weapons", "modes"], r.status);
@@ -89,9 +89,8 @@ export function ModesTab({ game }: { game: string }) {
               <button type="button" role="option" aria-selected={x.id === m.id} className={`cs-item${x.id === m.id ? " on" : ""}`} onClick={() => x.id !== m.id && void mayLeave("weapon-modes", ask).then((ok) => ok && setMode(x.id))}>
                 <span className="cs-item-name">
                   <strong>{modeName({ id: x.id, name: x.name })}</strong>
-                  <span className="muted">{tx("modes.offers", { count: x.offers.filter((o) => o.give !== "off").length })}</span>
+                  <span className="muted">{x.offers.some((o) => o.give !== "off") ? tx("modes.offers", { count: x.offers.filter((o) => o.give !== "off").length }) : tx("modes.offersNone")}</span>
                 </span>
-                {x.own && <span className="cs-tag own">{tx("modes.ownList")}</span>}
               </button>
             </li>
           ))}
@@ -99,57 +98,53 @@ export function ModesTab({ game }: { game: string }) {
       </aside>
       <section className="panel ws-modes-main" aria-label={modeName({ id: m.id, name: m.name })}>
         <h3>{modeName({ id: m.id, name: m.name })}</h3>
-        <p className="cs-note">{m.own ? tx("modes.ownNote") : m.noDefault ? tx("modes.noDefaultNote") : tx("modes.defaultNote")}</p>
-        {weapons.length === 0 ? (
-          <p className="muted">{tx("modes.noWeapons")}</p>
-        ) : (
+        <p className="cs-note">{!weapons.length ? tx("modes.noWeapons") : rows.length ? tx("modes.how") : tx("modes.nothing")}</p>
+        {rows.length > 0 && (
           <div className="ws-offers-wrap">
-          <table className="ws-offers">
-            <thead>
-              <tr>
-                <th>{tx("modes.weapon")}</th>
-                <th>{tx("modes.how")}</th>
-                <th>{tx("modes.price")}</th>
-                <th>{tx("modes.side")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {weapons.map((w) => {
-                const o = offerOf(w.name);
-                const give = o?.give ?? "off";
-                return (
+            <table className="ws-offers">
+              <tbody>
+                {rows.map((w) => (
                   <tr key={w.name}>
                     <td>
-                      <strong>{w.display}</strong> <span className="muted mono">{w.name}</span>
+                      <strong>{w.display}</strong>
                     </td>
                     <td>
-                      <select value={give} aria-label={tx("modes.howFor", { name: w.display })} onChange={(e) => setOffer(w.name, e.target.value === "off" ? null : { give: e.target.value })}>
-                        <option value="off">{tx("give.off")}</option>
-                        <option value="buy">{tx("give.buy")}</option>
-                        <option value="spawn">{tx("give.spawn")}</option>
-                      </select>
+                      <Tune o={offerOf(w.name)!} cost={w.cost} name={w.display} onChange={(o) => setOffers(offers.map((x) => (x.weapon === w.name ? o : x)))} />
                     </td>
                     <td>
-                      <input className="search cs-numbox" type="number" min={0} max={16000} step={50} disabled={!o} placeholder={String(w.cost)} aria-label={tx("modes.priceFor", { name: w.display })} value={o?.price ?? ""} onChange={(e) => setOffer(w.name, { price: e.target.value === "" ? null : Math.max(0, Math.min(16000, Math.round(Number(e.target.value)))) })} />
-                    </td>
-                    <td>
-                      <select value={o?.team ?? ""} disabled={!o} aria-label={tx("modes.sideFor", { name: w.display })} onChange={(e) => setOffer(w.name, { team: e.target.value || null })}>
-                        <option value="">{tx("modes.ownSide", { side: tx(`team.${w.team}`) })}</option>
-                        <option value="any">{tx("team.any")}</option>
-                        <option value="t">{tx("team.t")}</option>
-                        <option value="ct">{tx("team.ct")}</option>
-                      </select>
+                      <button type="button" className="btn small" aria-label={tx("modes.takeOut", { name: w.display })} title={tx("modes.takeOut", { name: w.display })} onClick={() => setOffers(offers.filter((x) => x.weapon !== w.name))}>
+                        ×
+                      </button>
                     </td>
                   </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                ))}
+              </tbody>
+            </table>
           </div>
+        )}
+        {weapons.length > 0 && (
+          <button type="button" className={`btn${rows.length || dirty ? "" : " primary"} ws-add`} onClick={() => setAdding(true)}>
+            {tx("modes.add")}
+          </button>
+        )}
+        {adding && (
+          <PickSheet
+            title={tx("modes.addTo", { mode: modeName({ id: m.id, name: m.name }) })}
+            items={weapons.map((w) => ({ id: w.name, name: w.display, note: `$${w.cost}` }))}
+            start={rows.map((w) => w.name)}
+            empty={tx("modes.noWeapons")}
+            busyLabel={tx("busy.saving")}
+            saveLabel={tx("modes.addOk")}
+            onSave={async (picked) => {
+              // (into the list being edited: the tab's own Save keeps it)
+              setOffers([...offers.filter((o) => picked.includes(o.weapon) && o.give !== "off"), ...picked.filter((n) => !rows.some((w) => w.name === n)).map((n) => ({ weapon: n, price: null, team: null, give: "buy" }))]);
+              return true;
+            }}
+            onClose={() => setAdding(false)}
+          />
         )}
         <div className="row">
           <BusyButton className="btn primary" busy={working === tx("busy.saving")} disabled={!!working || !dirty} label={tx("save")} busyLabel={tx("busy.saving")} onClick={() => void save()} />
-          {m.own && <BusyButton className="btn" busy={working === tx("modes.resetting")} disabled={!!working} label={tx("modes.reset")} busyLabel={tx("modes.resetting")} onClick={() => void save(true)} />}
           {dirty && (
             <button type="button" className="btn" onClick={() => setOffers(JSON.parse(JSON.stringify(m.offers)))}>
               {tx("undo")}
