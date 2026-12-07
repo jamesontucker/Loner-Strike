@@ -626,9 +626,31 @@ fn user_only(why: &str) -> Policy {
 
 use super::prompt::{self, quoted};
 
-/// What a request is for, from the fields that name it: " (name "x", id 5)", "" for none.
-fn named(body: &Value) -> String {
-    let said: Vec<String> = ["name", "key", "mode", "map", "pack", "plugin", "folder", "file", "path", "model", "id", "mod", "section"]
+/// What a request is for, from the fields its route acts on (never another an agent added to
+/// mislead): " (key "mod-5")", "" for none.
+fn named(route: &str, body: &Value) -> String {
+    let fields: &[&str] = match route {
+        "/api/gb/install" => &["mod", "file", "section"],
+        "/api/gb/uninstall" => &["mod", "section"],
+        // (a pack when one's given, else the plugin: plugins.rs)
+        "/api/mods/plugins/remove" if pack_of(body).is_some() => &["pack"],
+        "/api/mods/plugins/remove" => &["name"],
+        "/api/smartchat/remove" | "/api/tools/editor/prefabs/delete" => &["id"],
+        "/api/smartchat/download" => &["model"],
+        "/api/safety/restore" => &["id", "seq"],
+        "/api/navs/send" => &["map"],
+        "/api/tools/community/uninstall" | "/api/tools/community/update" | "/api/tools/community/go-back" => &["key"],
+        "/api/tools/community/unlist" => &["key", "action"],
+        "/api/tools/community/register" => &["url", "file"],
+        "/api/tools/community/report" => &["model", "id", "reason"],
+        "/api/tools/creatures/waves/reset" => &["mode"],
+        "/api/tools/demos/delete" | "/api/tools/demos/play" | "/api/tools/demos/reveal" | "/api/tools/demos/clip" => &["at", "name"],
+        "/api/tools/plugins/delete" | "/api/tools/plugins/reveal" => &["folder", "name"],
+        "/api/tools/editor/content/delete" => &["path"],
+        "/api/tools/assets/model/remove" => &["folder", "path"],
+        _ => &[],
+    };
+    let mut said: Vec<String> = fields
         .iter()
         .filter_map(|k| match &body[*k] {
             Value::String(v) if !v.trim().is_empty() => Some(format!("{k} {}", quoted(v))),
@@ -636,7 +658,67 @@ fn named(body: &Value) -> String {
             _ => None,
         })
         .collect();
+    // (what it acts on when it isn't said)
+    if fields.contains(&"section") && body.get("section").is_none() {
+        said.push(format!("section {}", quoted("maps")));
+    }
     if said.is_empty() { String::new() } else { format!(" ({})", said.join(", ")) }
+}
+
+/// The plugin pack a removal is for, as its route reads it.
+fn pack_of(body: &Value) -> Option<&str> {
+    body["pack"].as_str().map(str::trim).filter(|p| !p.is_empty())
+}
+
+/// Whether a request acts on the person's own game whatever server it's aimed at: downloads other
+/// than maps (panel_api.rs gb_install, gb_uninstall).
+pub fn own_game_only(path: &str, body: &Value) -> bool {
+    ["/api/gb/install", "/api/gb/uninstall"].contains(&path) && body.get("section").is_some_and(|s| s.as_str() != Some("maps"))
+}
+
+/// Where what people call a request's thing can be looked up.
+pub fn lookup(path: &str, body: &Value) -> Option<&'static str> {
+    match path {
+        "/api/gb/uninstall" => Some("/api/gb/installed"),
+        "/api/mods/plugins/remove" if pack_of(body).is_some() => Some("/api/mods/plugins"),
+        "/api/tools/community/uninstall" | "/api/tools/community/update" | "/api/tools/community/go-back" => Some("/api/tools/community/library"),
+        "/api/admins/kick" => Some("/api/state"),
+        _ => None,
+    }
+}
+
+/// What it's called, from that answer: matched on everything its route acts on, and only when
+/// exactly one thing there matches (else its id and the rest, which the question has, must do).
+pub fn looked_up(path: &str, body: &Value, answer: &Value) -> Option<String> {
+    type Same<'a> = Box<dyn Fn(&Value) -> bool + 'a>;
+    let (list, same): (&Value, Same) = match path {
+        "/api/gb/uninstall" => {
+            let id = body["mod"].as_i64()?;
+            let section = match body.get("section") {
+                None => "maps",
+                Some(s) => s.as_str()?,
+            };
+            (answer, Box::new(move |x: &Value| x["mod"].as_i64() == Some(id) && x["section"].as_str() == Some(section)))
+        }
+        "/api/mods/plugins/remove" => {
+            let id = pack_of(body)?;
+            (&answer["packs"], Box::new(move |x: &Value| x["id"].as_str() == Some(id)))
+        }
+        "/api/admins/kick" => {
+            let uid = body["uid"].as_u64()?;
+            (&answer["players"], Box::new(move |x: &Value| x["uid"].as_u64() == Some(uid)))
+        }
+        _ => {
+            let key = body["key"].as_str()?;
+            (&answer["items"], Box::new(move |x: &Value| x["key"].as_str() == Some(key)))
+        }
+    };
+    let mut hits = list.as_array()?.iter().filter(|x| same(x));
+    let one = hits.next()?;
+    if hits.next().is_some() {
+        return None;
+    }
+    one["name"].as_str().filter(|n| !n.trim().is_empty()).map(String::from)
 }
 
 /// The server a request's path names.
@@ -904,6 +986,12 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
         ("/api/safety/restore", "put an earlier version of a game file back"),
         ("/api/safety/undo", "undo the last change to game files"),
     ];
+    // (the route reads these loosely, "42" as 42: only what's asked about word for word)
+    if route == "/api/gb/install" || route == "/api/gb/uninstall" {
+        if ["mod", "file"].iter().any(|k| given(k) && b(k).and_then(Value::as_i64).is_none()) || b("section").is_some_and(|s| !s.is_string()) {
+            return Policy::UserOnly("mod and file are numbers, and section is a section's name (maps when it's left out).".into());
+        }
+    }
     // a mode's risky nodes the agent says yes to are named in the question, so the person
     // approves exactly what installs (community.rs installs only what's among them)
     if route == "/api/tools/community/try" {
@@ -924,7 +1012,7 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
         return Policy::Ask(what);
     }
     if let Some((_, what)) = outward.iter().find(|(p, _)| *p == route) {
-        return Policy::Ask(format!("{what}{}", named(body)));
+        return Policy::Ask(format!("{what}{}", named(route, body)));
     }
     // what the typed tools ask about (overwriting, replacing unsaved work, the game): asked
     // here too, so app_call is never the way round (test typed_tools_are_never_stronger_than_app_call)
@@ -1031,7 +1119,7 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
             "/api/gb/uninstall" => "remove a download from GameBanana",
             "/api/mods/plugins/remove" => "remove a plugin or plugin pack of yours",
             _ => "remove a chat model",
-        }, named(body)));
+        }, named(route, body)));
     }
     if route == "/api/sounds/pack" && b("action").and_then(Value::as_str) == Some("remove") {
         return Policy::Ask("remove a sound pack".into());
@@ -1129,10 +1217,10 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
     let last = parts.last().copied().unwrap_or("");
     let risky = ["delete", "remove", "uninstall", "clear", "reset", "restore", "rebuild", "untry", "unban"];
     if risky.iter().any(|w| last.contains(w)) && last != "unban" {
-        return Policy::Ask(format!("{}{} ({route})", last.replace('-', " "), named(body)));
+        return Policy::Ask(format!("{}{} ({route})", last.replace('-', " "), named(route, body)));
     }
     if route.contains("/delete") || route.contains("/remove") {
-        return Policy::Ask(format!("delete or remove something{} ({route})", named(body)));
+        return Policy::Ask(format!("delete or remove something{} ({route})", named(route, body)));
     }
     if CHANGES.contains(&route) {
         return Policy::Change;

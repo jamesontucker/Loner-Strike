@@ -667,6 +667,7 @@ async fn app_call(ctx: &Ctx, a: &Value) -> Done {
 /// one it's aimed at ("your game" for none), and a kicked player's name. "" when it's neither.
 async fn about(ctx: &Ctx, path: &str, target: Option<&str>, body: &Value) -> String {
     let mut out = vec![];
+    let target = target.filter(|_| !routes::own_game_only(path, body));
     if let Some(id) = routes::server_in(path) {
         out.push(server_name(ctx, Some(id)).await);
     } else if routes::about_the_game(path) {
@@ -683,10 +684,10 @@ async fn about(ctx: &Ctx, path: &str, target: Option<&str>, body: &Value) -> Str
         }
         out.push(format!("{field}: {}", prompt::with_more(words, more)));
     }
-    if let (true, Some(model), Some(id)) = (path.starts_with("/api/tools/community/"), s(body, "model"), body["id"].as_i64()) {
+    if let (true, Some(model), Some(id)) = (path == "/api/tools/community/try", s(body, "model"), body["id"].as_i64()) {
         out.push(format!("GameBanana {} {id}", prompt::quoted(model)));
         // what comes along from Community, by name
-        if let Some(game) = ctx.st.as_ref().filter(|_| path.ends_with("/try") && !matches!(body["withWeapons"], Value::Null | Value::Bool(false))).and_then(|st| st.local_game()) {
+        if let Some(game) = ctx.st.as_ref().filter(|_| !matches!(body["withWeapons"], Value::Null | Value::Bool(false))).and_then(|st| st.local_game()) {
             let model = model.to_string();
             let also = tokio::task::spawn_blocking(move || crate::tools::community::needed_for(&model, id, &game.dir)).await.unwrap_or_default();
             if !also.is_empty() {
@@ -694,41 +695,13 @@ async fn about(ctx: &Ctx, path: &str, target: Option<&str>, body: &Value) -> Str
             }
         }
     }
-    // what people call the thing: a plugin pack, a download, a community creation
-    let known = match path {
-        "/api/mods/plugins/remove" => Some(("/api/mods/plugins", "id", body["pack"].clone())),
-        "/api/gb/uninstall" => Some(("/api/gb/installed", "mod", body["mod"].clone())),
-        "/api/tools/community/uninstall" | "/api/tools/community/update" | "/api/tools/community/go-back" => Some(("/api/tools/community/library", "key", body["key"].clone())),
-        _ => None,
-    };
-    if let Some((from, field, value)) = known.filter(|(_, _, v)| !v.is_null()) {
+    // what people call the thing: a plugin pack, a download, a community creation, a player
+    if let Some(from) = routes::lookup(path, body) {
         if let Ok(v) = super::catalog::call(ctx, Method::GET, from, target, None).await {
-            out.extend(name_where(&v, field, &value).map(|n| prompt::quoted(&n)));
-        }
-    }
-    if let Some(uid) = (path == "/api/admins/kick").then(|| body["uid"].as_u64()).flatten() {
-        if let Ok(v) = super::catalog::call(ctx, Method::GET, "/api/state", target, None).await {
-            let name = v["players"].as_array().into_iter().flatten().find(|p| p["uid"].as_u64() == Some(uid)).and_then(|p| p["name"].as_str());
-            out.extend(name.map(prompt::quoted));
+            out.extend(routes::looked_up(path, body, &v).map(|n| prompt::quoted(&n)));
         }
     }
     out.iter().map(|o| format!("{o}; ")).collect()
-}
-
-/// The `name` of the first thing anywhere in an answer whose `field` is `value`.
-fn name_where(v: &Value, field: &str, value: &Value) -> Option<String> {
-    match v {
-        Value::Object(o) => {
-            if o.get(field) == Some(value) {
-                if let Some(n) = o.get("name").and_then(Value::as_str) {
-                    return Some(n.to_string());
-                }
-            }
-            o.values().find_map(|x| name_where(x, field, value))
-        }
-        Value::Array(a) => a.iter().find_map(|x| name_where(x, field, value)),
-        _ => None,
-    }
 }
 
 fn enc(v: &str) -> String {
