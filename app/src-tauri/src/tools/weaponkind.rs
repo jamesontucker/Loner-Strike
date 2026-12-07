@@ -231,7 +231,7 @@ pub fn readiness(dir: &Path, lib: &Path, name: &str) -> Result<Value, String> {
         }
     }
     // the creature types its behaviors spawn: packed with it (one that can't be shared stops it)
-    let ctypes: Vec<String> = list.iter().flat_map(|x| super::weaponlayer::creature_types(&x.more)).collect::<BTreeSet<_>>().into_iter().collect();
+    let ctypes: Vec<String> = list.iter().flat_map(|x| super::weaponlayer::creature_types(&x.more).into_iter().chain(logic_creatures(&x.name))).collect::<BTreeSet<_>>().into_iter().collect();
     let game = dir.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     let l = cp::listing(dir.parent().unwrap_or(dir), &game, &ctypes);
     if let Some(p) = l["problem"].as_str() {
@@ -275,7 +275,7 @@ pub fn build_package(dir: &Path, game: &str, lib: &Path, name: &str, req: &Weapo
     }
     // the creature types its behaviors spawn (Creature Studio) travel in its creature pack, named
     // for you as a creature shared on its own is (an installed one of someone else's as it came)
-    let ctypes: Vec<String> = list.iter().flat_map(|x| super::weaponlayer::creature_types(&x.more)).collect::<BTreeSet<_>>().into_iter().collect();
+    let ctypes: Vec<String> = list.iter().flat_map(|x| super::weaponlayer::creature_types(&x.more).into_iter().chain(logic_creatures(&x.name))).collect::<BTreeSet<_>>().into_iter().collect();
     let hl = dir.parent().unwrap_or(dir).to_path_buf();
     let cpack = cp::pack_types(&hl, game, &ctypes, &ns)?;
     for sx in shared_list.iter_mut() {
@@ -299,7 +299,11 @@ pub fn build_package(dir: &Path, game: &str, lib: &Path, name: &str, req: &Weapo
                     files.push(f);
                 }
             }
-            logic.push((format!("logic/{}.graph.json", lg.mode.id), serde_json::to_vec_pretty(&lg).map_err(|e| e.to_string())?));
+            // (the creatures and weapons it names, as they're shared)
+            let mut v = serde_json::to_value(&lg).map_err(|e| e.to_string())?;
+            cp::rewrite_graph_json(&mut v, &cpack.renames);
+            rewrite_graph(&mut v, &list.iter().zip(shared_list.iter()).map(|(x, sx)| (x.name.clone(), sx.name.clone())).collect());
+            logic.push((format!("logic/{}.graph.json", lg.mode.id), serde_json::to_vec_pretty(&v).map_err(|e| e.to_string())?));
         }
     }
     let (pic, ext) = if req.preview.data.is_empty() { return Err("Add a preview picture (the 3D view).".into()) } else { decode_shot(&req.preview)? };
@@ -696,10 +700,21 @@ pub fn creature_types_of(game_dir: &Path, used: &BTreeSet<String>) -> Vec<String
         let Some(w) = all.iter().find(|w| w.name == n) else { continue };
         queue.extend(super::weaponlayer::needs(&w.more));
         out.extend(super::weaponlayer::creature_types(&w.more));
+        out.extend(logic_creatures(&n));
     }
     out.sort();
     out.dedup();
     out
+}
+
+/// The custom creature types your weapon's logic graph spawns. (Tests never read the app's own
+/// graphs folder.)
+fn logic_creatures(weapon: &str) -> Vec<String> {
+    if cfg!(test) {
+        return vec![];
+    }
+    let g = logic_graph(&super::studio::graphs_dir(), weapon).ok().flatten();
+    g.map(|g| cp::types_in_graph(&g).into_iter().filter(|t| cp::has_custom(std::slice::from_ref(t))).collect()).unwrap_or_default()
 }
 
 /// What in weapons.ini spawns one of `types` (a creature block going would leave them spawning
