@@ -1729,11 +1729,11 @@ stock bullet(id, ent, w, Float:src[3], Float:dir[3], Float:yaw, Float:pitch)
 		if (victim > 0 && pev_valid(victim) && pev(victim, pev_takedamage) != DAMAGE_NO && pev(victim, pev_solid) != SOLID_BSP)
 		{
 			new Float:dd = dmg;
-			new bool:mate = 1 <= victim <= MaxClients && get_user_team(victim) == get_user_team(id) && !get_cvar_num("mp_friendlyfire");
+			new bool:mate = 1 <= victim <= MaxClients && !lsab_may_hurt(victim, id);
 			if (g_beamHeal[w])
 			{
 				/* a healing beam: teammates get the damage as health, nobody's hurt */
-				if (1 <= victim <= MaxClients && get_user_team(victim) == get_user_team(id))
+				if (1 <= victim <= MaxClients && lsab_mates(victim, id))
 				{
 					lsab_heal(victim, dd, 100.0);
 					play_fx(w, FXE_HIT, hit, hit, 0, id, victim, nrm);
@@ -1823,7 +1823,6 @@ stock chain_from(id, w, first, Float:dmg)
 	new done[33], last = first, n = 0;
 	if (1 <= first <= MaxClients)
 		done[first] = 1;
-	new team = get_user_team(id), ff = get_cvar_num("mp_friendlyfire");
 	while (n < g_chain[w])
 	{
 		new Float:lo[3];
@@ -1831,7 +1830,7 @@ stock chain_from(id, w, first, Float:dmg)
 		new best = 0, Float:bd = g_chainRange[w];
 		for (new p = 1; p <= MaxClients; p++)
 		{
-			if (done[p] || p == id || !is_user_alive(p) || (!ff && get_user_team(p) == team))
+			if (done[p] || p == id || !is_user_alive(p) || !lsab_may_hurt(p, id))
 				continue;
 			new Float:o[3];
 			pev(p, pev_origin, o);
@@ -1947,7 +1946,7 @@ stock explode(id, w, const Float:at[3])
 	{
 		if (!pev_valid(e) || pev(e, pev_takedamage) == DAMAGE_NO)
 			continue;
-		if (1 <= e <= MaxClients && !is_user_alive(e))
+		if (1 <= e <= MaxClients && (!is_user_alive(e) || !lsab_may_hurt(e, id)))
 			continue;
 		new Float:o[3];
 		pev(e, pev_origin, o);
@@ -2081,6 +2080,10 @@ stock run_behavior(w, t, const ab[LsAb], const ctx[LsAbCtx])
 	new bool:whoOk = 1 <= who <= MaxClients && is_user_alive(who);
 	if (whoOk && who != owner)
 		g_abW[who] = w;
+	/* (no freezing, burning or shoving a teammate, unless friendly fire is on) */
+	if (1 <= target <= MaxClients && target != owner && !lsab_may_hurt(target, owner) && lsab_harms(ab[LSAB_KIND]) && !ab[LSAB_FLAG]
+		&& !(ab[LSAB_KIND] == LSAB_DAMAGE && ab[LSAB_B] > 0.0))
+		return 0;
 	switch (ab[LSAB_KIND])
 	{
 		case LSAB_TELEPORT:
@@ -2395,7 +2398,7 @@ stock area_damage(id, w, const Float:at[3], Float:r, Float:most)
 	{
 		if (!pev_valid(e) || pev(e, pev_takedamage) == DAMAGE_NO)
 			continue;
-		if (1 <= e <= MaxClients && !is_user_alive(e))
+		if (1 <= e <= MaxClients && (!is_user_alive(e) || !lsab_may_hurt(e, id)))
 			continue;
 		new Float:o[3];
 		pev(e, pev_origin, o);
@@ -2729,11 +2732,9 @@ stock Float:pev_float(e, f)
 stock find_target(e, id, const Float:at[3], const Float:dir[3], Float:cone)
 {
 	new best = 0, Float:bestDot = floatcos(cone * 0.5, degrees);
-	new team = 1 <= id <= MaxClients ? get_user_team(id) : 0;
-	new ff = get_cvar_num("mp_friendlyfire");
 	for (new p = 1; p <= MaxClients; p++)
 	{
-		if (p == id || !is_user_alive(p) || (!ff && team && get_user_team(p) == team))
+		if (p == id || !is_user_alive(p) || !lsab_may_hurt(p, id))
 			continue;
 		new Float:o[3], Float:d[3];
 		pev(p, pev_origin, o);
@@ -2856,10 +2857,9 @@ stock proj_think(e, w)
 	{
 		if (now >= pev_float(e, pev_fuser4) && armed)
 		{
-			new team = get_user_team(id), ff = get_cvar_num("mp_friendlyfire");
 			for (new p = 1; p <= MaxClients; p++)
 			{
-				if (p == id || !is_user_alive(p) || (!ff && get_user_team(p) == team))
+				if (p == id || !is_user_alive(p) || !lsab_may_hurt(p, id))
 					continue;
 				new Float:o[3];
 				pev(p, pev_origin, o);

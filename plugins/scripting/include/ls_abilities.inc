@@ -665,7 +665,7 @@ stock lsab_scream(id, Float:radius, Float:time, Float:factor)
 {
 	if (!is_user_alive(id))
 		return 0;
-	new Float:o[3], Float:p[3], team = get_user_team(id), n = 0;
+	new Float:o[3], Float:p[3], n = 0;
 	pev(id, pev_origin, o);
 	radius = floatclamp(radius, 32.0, 2000.0);
 	static msgShake;
@@ -673,7 +673,7 @@ stock lsab_scream(id, Float:radius, Float:time, Float:factor)
 		msgShake = get_user_msgid("ScreenShake");
 	for (new v = 1; v <= MaxClients; v++)
 	{
-		if (v == id || !is_user_alive(v) || get_user_team(v) == team)
+		if (v == id || !is_user_alive(v) || lsab_mates(id, v))
 			continue;
 		pev(v, pev_origin, p);
 		if (get_distance_f(o, p) > radius || !lsab_sees(id, v))
@@ -765,13 +765,13 @@ stock lsab_aura_tick(id, Float:now)
 		g_lsabAuraEnd[id] = 0.0;
 		return;
 	}
-	new Float:o[3], Float:p[3], team = get_user_team(id), Float:amt = g_lsabAuraHps[id] * 0.5;
+	new Float:o[3], Float:p[3], Float:amt = g_lsabAuraHps[id] * 0.5;
 	pev(id, pev_origin, o);
 	for (new v = 1; v <= MaxClients; v++)
 	{
 		if (!is_user_alive(v))
 			continue;
-		new bool:same = get_user_team(v) == team;
+		new bool:same = v == id || lsab_mates(id, v);
 		if (g_lsabAuraEnemy[id] ? same : !same)
 			continue;
 		pev(v, pev_origin, p);
@@ -825,6 +825,27 @@ stock Float:lsab_shielded(id, Float:damage, const Float:from[3])
 
 stock bool:lsab_deflects(id)
 	return 1 <= id <= 32 && g_lsabShieldEnd[id] > get_gametime() && g_lsabShieldDeflect[id] != 0;
+
+/* are these two players on the same side (never in a free-for-all)? */
+stock bool:lsab_mates(a, b)
+	return 1 <= a <= MaxClients && 1 <= b <= MaxClients && is_user_connected(a) && is_user_connected(b)
+		&& get_user_team(a) == get_user_team(b) && !get_cvar_num("mp_freeforall");
+
+/* may by's weapon or ability hurt this player? Not a teammate with friendly fire off. The game
+   checks that itself for bullets and fire, but not for blasts (DMG_BLAST) */
+stock bool:lsab_may_hurt(victim, by)
+	return victim == by || !lsab_mates(victim, by) || get_cvar_num("mp_friendlyfire") != 0;
+
+/* a behavior that only ever harms whoever it's on */
+stock bool:lsab_harms(kind)
+{
+	switch (kind)
+	{
+		case LSAB_KNOCKBACK, LSAB_FREEZE, LSAB_SLOW, LSAB_BURN, LSAB_POISON, LSAB_STEALAMMO, LSAB_MARK, LSAB_DAMAGE:
+			return true;
+	}
+	return false;
+}
 
 /* damage dealt by a behavior (kind: 0 burn, 1 poison, 2 other, 3 telefrag) */
 stock lsab_deal(victim, by, Float:dmg, bits, kind)
@@ -928,7 +949,12 @@ stock lsab_think()
 					continue;
 				}
 				if (k == 2)
-					lsab_heal(id, g_lsabDotRate[id][k] * 0.5, 100.0);
+				{
+					/* (a class's own health, when it has more than 100) */
+					new Float:most;
+					pev(id, pev_max_health, most);
+					lsab_heal(id, g_lsabDotRate[id][k] * 0.5, floatmax(most, 100.0));
+				}
 				else
 					lsab_deal(id, g_lsabDotBy[id][k], g_lsabDotRate[id][k] * 0.5, k == 0 ? DMG_BURN : DMG_POISON, k);
 				if (!is_user_alive(id))

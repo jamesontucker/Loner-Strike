@@ -869,7 +869,10 @@ stock clear_class(id)
 			cs_reset_user_model(id);
 		g_modelSet[id] = false;
 		if (!g_lite[id])
+		{
 			set_pev(id, pev_gravity, 1.0);
+			set_pev(id, pev_max_health, 100.0);
+		}
 		if (is_user_alive(id))
 			ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
 	}
@@ -1366,7 +1369,8 @@ stock area_damage(id, const Float:at[3], Float:r, Float:most)
 			continue;
 		if (1 <= e <= MaxClients && !is_user_alive(e))
 			continue;
-		/* (teammates: the game's own friendly fire rule, in its TakeDamage) */
+		if (1 <= e <= MaxClients && !lsab_may_hurt(e, id))
+			continue;
 		new Float:o[3];
 		pev(e, pev_origin, o);
 		new Float:d = most * (1.0 - floatmin(get_distance_f(o, at) / r, 1.0));
@@ -1393,6 +1397,9 @@ stock run_ab(const ab[LsAb], owner, target, const Float:pos[3], Float:dmg)
 		whoOk = is_user_alive(owner) != 0;
 	}
 	new bool:tOk = 1 <= target <= MaxClients && is_user_alive(target);
+	/* (no freezing, burning or shoving a teammate, unless friendly fire is on) */
+	if (tOk && !lsab_may_hurt(target, owner) && lsab_harms(ab[LSAB_KIND]) && !ab[LSAB_FLAG] && !(ab[LSAB_KIND] == LSAB_DAMAGE && ab[LSAB_B] > 0.0))
+		return 0;
 	new Float:o[3];
 	pev(owner, pev_origin, o);
 	switch (ab[LSAB_KIND])
@@ -2123,7 +2130,7 @@ stock bot_choose(id)
 /* the nearest enemy the bot can see in front of it (0 none), and its distance */
 stock bot_enemy(id, &Float:dist)
 {
-	new Float:o[3], Float:ang[3], Float:fwd[3], team = get_user_team(id), best = 0;
+	new Float:o[3], Float:ang[3], Float:fwd[3], best = 0;
 	dist = 99999.0;
 	pev(id, pev_origin, o);
 	pev(id, pev_v_angle, ang);
@@ -2131,7 +2138,7 @@ stock bot_enemy(id, &Float:dist)
 	global_get(glb_v_forward, fwd);
 	for (new p = 1; p <= MaxClients; p++)
 	{
-		if (p == id || !is_user_alive(p) || get_user_team(p) == team)
+		if (p == id || !is_user_alive(p) || lsab_mates(id, p))
 			continue;
 		new Float:e[3], Float:d[3];
 		pev(p, pev_origin, e);
@@ -2158,11 +2165,11 @@ stock aimed_at(id)
 
 stock mates_near(id, Float:r, Float:below)
 {
-	new Float:o[3], team = get_user_team(id), n = 0;
+	new Float:o[3], n = 0;
 	pev(id, pev_origin, o);
 	for (new p = 1; p <= MaxClients; p++)
 	{
-		if (p == id || !is_user_alive(p) || get_user_team(p) != team)
+		if (p == id || !is_user_alive(p) || !lsab_mates(id, p))
 			continue;
 		new Float:e[3];
 		pev(p, pev_origin, e);
