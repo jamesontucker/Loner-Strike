@@ -233,6 +233,16 @@ pub fn cfg_dirs(plugins_ini: &[u8]) -> Vec<String> {
     out
 }
 
+/// Whether Metamod's plugins.ini loads Reunion on this kind of server: a line of it that isn't
+/// commented out or for the other system
+pub fn loaded(plugins_ini: &[u8], linux: bool) -> bool {
+    let other = if linux { "win32" } else { "linux" };
+    crate::rcon::latin1(plugins_ini).lines().map(|l| l.trim().to_ascii_lowercase()).any(|l| {
+        let comment = l.starts_with([';', '#']) || l.starts_with("//");
+        !comment && l.contains("reunion_mm") && l.split_whitespace().next() != Some(other)
+    })
+}
+
 /// The reunion.cfg files a server has in the places Reunion looks
 #[derive(Default)]
 pub struct Cfgs {
@@ -245,6 +255,22 @@ pub struct Cfgs {
 }
 
 impl Cfgs {
+    /// What isn't safe in the ones Reunion reads, for an owner's own setup (cfg_problems; empty:
+    /// safe). None: there isn't one, so Reunion doesn't start.
+    pub fn problems(&self) -> Option<Vec<String>> {
+        let read: Vec<&String> = self.own.iter().chain(self.game.as_ref().or(self.root.as_ref())).collect();
+        if read.is_empty() {
+            return None;
+        }
+        let mut out: Vec<String> = Vec::new();
+        for p in read.into_iter().flat_map(|t| cfg_problems(t)) {
+            if !out.contains(&p) {
+                out.push(p);
+            }
+        }
+        Some(out)
+    }
+
     /// The one to write in the game folder (cfg_to_write; None: what's there stays), or why what
     /// Reunion would read can't be used with the setting on. An owner's file in the root folder,
     /// with none in the game folder, is the one that counts: ours isn't put over it.
@@ -425,6 +451,16 @@ mod tests {
         // Reunion's own folder wins over both
         assert!(c(&[&bad], Some(&ours), None).is_err());
         assert_eq!(c(&[&good], Some(&ours), Some(&bad)), Ok(None));
+        // an owner's own setup: what isn't safe in the ones that are read, each said once
+        let p = |own: &[&str], game: Option<&str>, root: Option<&str>| Cfgs { own: own.iter().map(|s| s.to_string()).collect(), game: game.map(String::from), root: root.map(String::from) }.problems();
+        assert_eq!(p(&[], None, None), None);
+        assert_eq!(p(&[], Some(&good), Some(&bad)), Some(vec![]));
+        assert_eq!(p(&[], None, Some(&bad)), Some(vec!["cid_RevEmu = 2".to_string()]));
+        assert_eq!(p(&[&bad], Some(&bad), None), Some(vec!["cid_RevEmu = 2".to_string()]));
+        // loaded: not commented out, not the other system's line
+        let l = b"linux addons/reunion/reunion_mm_i386.so\n";
+        assert!(loaded(l, true) && !loaded(l, false) && !loaded(b"; linux addons/reunion/reunion_mm_i386.so\n", true));
+        assert!(loaded(b"WIN32 addons\\x\\Reunion_mm.dll\r\n", false) && !loaded(b"", false));
         assert_eq!(cfg_dirs(b""), vec!["addons/reunion".to_string()]);
         assert_eq!(cfg_dirs(b"; linux addons/off/reunion_mm_i386.so\nlinux addons/mine/reunion_mm_i386.so\nwin32 addons\\reunion\\reunion_mm.dll\r\n"), vec!["addons/reunion".to_string(), "addons/mine".into()]);
         // a salt that starts with 0 is hashing off: never made, and not taken

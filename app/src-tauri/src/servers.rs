@@ -2018,6 +2018,7 @@ pub fn sync_loop() {
                         if let Some(r) = &e.remote {
                             migrate_remote_secrets(r, &e.id, &e.game, false);
                         }
+                        look_at_own_reunion(&e, false);
                         // start options saved while the machine couldn't be reached, or its
                         // service and helpers (lsrcon) from an older Loner-Strike: written
                         // again now (checked once a run; it doesn't restart the server)
@@ -2412,9 +2413,8 @@ fn copy_engine_file(from: &Path, to: &Path) -> Result<(), String> {
     std::fs::copy(from, to).map(|_| ()).map_err(|e| crate::i18n::Msg::new("servers.couldntCopyIfServer", "Couldn't copy {{file}} ({{reason}}). If the server is running, stop it and try again.").arg("file", &to.display()).arg("reason", &e).en())
 }
 
-/// The reunion.cfg a game folder on this computer has to get (None: what's there stays), or why
-/// what Reunion would read can't be used with the setting on (every place it looks: reunion::Cfgs).
-fn reunion_cfg_now(gdir: &Path) -> Result<Option<String>, String> {
+/// A game folder's reunion.cfg files on this computer, in every place Reunion looks
+fn local_reunion_cfgs(gdir: &Path) -> Result<crate::reunion::Cfgs, String> {
     let read = |dir: &Path| match sys::read_latin1(&dir.join(crate::reunion::CFG)) {
         Ok(t) => Ok(Some(t)),
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
@@ -2428,7 +2428,65 @@ fn reunion_cfg_now(gdir: &Path) -> Result<Option<String>, String> {
     if let Some(root) = gdir.parent() {
         c.root = read(root)?;
     }
-    c.needed()
+    Ok(c)
+}
+
+/// The reunion.cfg a game folder on this computer has to get (None: what's there stays), or why
+/// what Reunion would read can't be used with the setting on (every place it looks: reunion::Cfgs).
+fn reunion_cfg_now(gdir: &Path) -> Result<Option<String>, String> {
+    local_reunion_cfgs(gdir)?.needed()
+}
+
+/// How an owner's own Reunion is set up (a line for it in plugins.ini while our setting is off),
+/// for the server's page: "safe", "unsafe" with what to change (reunion::cfg_problems), or
+/// "unknown" when it couldn't be read. Only said: it's theirs, so nothing is changed or refused.
+/// Null: it isn't loaded, or has no settings (it doesn't start then).
+fn own_reunion_state(loaded: bool, cfgs: impl FnOnce() -> Result<crate::reunion::Cfgs, String>) -> Value {
+    if !loaded {
+        return Value::Null;
+    }
+    match cfgs().map(|c| c.problems()) {
+        Ok(None) => Value::Null,
+        Ok(Some(p)) if p.is_empty() => json!({"state": "safe"}),
+        Ok(Some(p)) => json!({"state": "unsafe", "settings": p}),
+        Err(_) => json!({"state": "unknown"}),
+    }
+}
+
+/// own_reunion_state of servers on other machines, as last looked at (and when)
+static OWN_REUNION: Mutex<Option<HashMap<String, (Instant, Value)>>> = Mutex::new(None);
+
+/// own_reunion_state for the app's server view: read now on this computer, as last seen on a
+/// machine (look_at_own_reunion)
+fn own_reunion_view(e: &Entry) -> Value {
+    if e.own_copies || !e.ready {
+        return Value::Null;
+    }
+    if e.remote.is_some() {
+        return OWN_REUNION.lock().unwrap_or_else(|p| p.into_inner()).as_ref().and_then(|m| m.get(&e.id)).map(|(_, v)| v.clone()).unwrap_or(Value::Null);
+    }
+    let gdir = e.dir.join(&e.game);
+    let ini = std::fs::read(gdir.join("addons/metamod/plugins.ini")).unwrap_or_default();
+    own_reunion_state(crate::reunion::loaded(&ini, crate::gamebin::LINUX), || local_reunion_cfgs(&gdir))
+}
+
+/// Looks at an owner's own Reunion on a server's machine: every ten minutes in the background
+/// (sync_loop), and at a start (`now`). A machine that can't be reached keeps what was seen last.
+fn look_at_own_reunion(e: &Entry, now: bool) {
+    let Some(r) = e.remote.as_ref().filter(|_| !e.own_copies) else { return };
+    {
+        let mut m = OWN_REUNION.lock().unwrap_or_else(|p| p.into_inner());
+        let m = m.get_or_insert_with(HashMap::new);
+        let last = m.get(&e.id).map(|(_, v)| v.clone());
+        if !now && m.get(&e.id).is_some_and(|(t, _)| t.elapsed() < Duration::from_secs(600)) {
+            return;
+        }
+        // (noted first: one that can't be reached isn't asked again at once)
+        m.insert(e.id.clone(), (Instant::now(), last.unwrap_or(Value::Null)));
+    }
+    let Ok(ini) = crate::remote::read_file_opt(r, &format!("{}/{}/addons/metamod/plugins.ini", crate::remote::server_dir(&e.id), e.game)) else { return };
+    let v = own_reunion_state(crate::reunion::loaded(&ini.unwrap_or_default(), true), || remote_reunion_cfgs(r, e));
+    OWN_REUNION.lock().unwrap_or_else(|p| p.into_inner()).get_or_insert_with(HashMap::new).insert(e.id.clone(), (Instant::now(), v));
 }
 
 /// Before every start of a server with "Allow players with their own copy of the game" on: its
@@ -3057,6 +3115,7 @@ pub fn start(id: &str) -> Result<(), String> {
         return Err(crate::i18n::Msg::new("servers.serverIsntFinishedSetting", "This server isn't finished setting up.").en().into());
     }
     check_own_copies(&e)?;
+    look_at_own_reunion(&e, true);
     // whoever runs Loner-Strike is Owner on their own server (their Steam account here, when
     // the game here goes through Steam; for a game started directly, the ID they claimed in game)
     migrate_local_secrets(&e);
@@ -3487,7 +3546,7 @@ pub(crate) fn view(e: &Entry) -> Value {
            "restart_needs_app": e.remote.is_some() && e.restart.as_ref().is_some_and(|r| r.on),
            "service_stale": e.service_stale,
            "auto_update": e.auto_update != Some(false),
-           "own_copies": e.own_copies, "owner_claim": claim_view(e),
+           "own_copies": e.own_copies, "owner_claim": claim_view(e), "own_reunion": own_reunion_view(e),
            "installed": installed})
 }
 
@@ -5618,7 +5677,7 @@ mod tests {
         set_reunion(&g, None, false).unwrap();
         assert!(!std::fs::read_to_string(&ini).unwrap().contains("reunion_mm"));
         // a start puts ours back as it should be; with the setting off it's never looked at
-        let mut e: Entry = serde_json::from_str(&json!({"id": "x", "name": "x", "game": "cstrike", "port": 27016, "dir": root, "kind": "windows", "bottle": null}).to_string()).unwrap();
+        let mut e: Entry = serde_json::from_str(&json!({"id": "x", "name": "x", "game": "cstrike", "port": 27016, "dir": root, "kind": "windows", "bottle": null, "ready": true}).to_string()).unwrap();
         let edited = ours.replace("cid_RevEmu = 2", "cid_RevEmu = 1");
         std::fs::write(g.join("reunion.cfg"), &edited).unwrap();
         check_own_copies(&e).unwrap();
@@ -5653,6 +5712,18 @@ mod tests {
         set_reunion(&g, None, false).unwrap();
         assert_eq!(std::fs::read_to_string(&ini).unwrap(), own);
         check_own_copies(&e).unwrap();
+        // ... but what isn't safe in it is said on its page, and nothing is changed
+        let v = own_reunion_view(&e);
+        assert_eq!(v["state"], "unsafe");
+        assert!(v["settings"].as_array().unwrap().iter().any(|s| s == "cid_RevEmu = 2"), "{v}");
+        assert_eq!(std::fs::read_to_string(g.join("reunion.cfg")).unwrap(), theirs);
+        std::fs::write(g.join("reunion.cfg"), &ours).unwrap();
+        assert_eq!(own_reunion_view(&e), json!({"state": "safe"}));
+        std::fs::write(g.join("reunion.cfg"), theirs).unwrap();
+        // not with our setting on (that refuses it), nor with no line
+        assert!(own_reunion_view(&Entry { own_copies: true, ..e.clone() }).is_null());
+        assert_eq!(own_reunion_state(true, || Err("x".into())), json!({"state": "unknown"}));
+        assert!(own_reunion_state(false, || Err("x".into())).is_null());
         // turning the setting off by hand takes it out
         set_reunion(&g, None, true).unwrap();
         assert!(!std::fs::read_to_string(&ini).unwrap().contains("reunion_mm"));

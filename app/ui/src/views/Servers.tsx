@@ -1278,6 +1278,7 @@ function OwnCopies({ server, onChanged }: { server: ServerInfo; onChanged: () =>
     onChanged();
   }, tr("servers:updates.saving"));
   const claim = server.owner_claim;
+  const own = server.own_reunion;
   if (server.shared) return null;
   return (
     <div className="panel">
@@ -1286,6 +1287,14 @@ function OwnCopies({ server, onChanged }: { server: ServerInfo; onChanged: () =>
         <Switch on={on} disabled={busy(key)} label={tr("servers:ownCopies.allowPlayersWithTheirOwn2")} onChange={change} />
       </div>
       {busy(key) && <p className="muted small-note"><span className="spinner" aria-hidden="true" /> {tr("servers:updates.saving")}</p>}
+      {own?.state === "safe" && <p className="muted small-note">{tr("servers:ownCopies.ownReunionSafe")}</p>}
+      {own?.state === "unknown" && <p className="err-text small-note">{tr("servers:ownCopies.ownReunionUnknown")}</p>}
+      {own?.state === "unsafe" && (
+        <div className="err-text small-note" role="status">
+          <p>{tr("servers:ownCopies.ownReunionUnsafe")}</p>
+          <ul>{(own.settings ?? []).map((s) => <li key={s}><code className="mono">{s === "SteamIdHashSalt" ? `${s} = …` : s}</code>{s === "SteamIdHashSalt" && <> {tr("servers:ownCopies.ownReunionSalt")}</>}</li>)}</ul>
+        </div>
+      )}
       {claim?.state === "waiting" && <p className="muted small-note">{tr("servers:ownCopies.claimWaiting", { secs: claim.left ?? 0 })}</p>}
       {claim?.state === "claimed" && <p className="muted small-note">{tr("servers:ownCopies.claimDone")}</p>}
       {claim?.state === "refused" && <p className="err-text small-note">{tr(claim.why === "other id" ? "servers:ownCopies.claimOtherId" : "servers:ownCopies.claimRefused")}</p>}

@@ -181,6 +181,8 @@ export type ServerInfo = {
   ls_listed?: boolean;
   /** "Allow players with their own copy of the game" (Reunion on the server) */
   own_copies?: boolean;
+  /** the owner's own Reunion (our setting off), checked: what isn't safe in its reunion.cfg */
+  own_reunion?: { state: "safe" | "unsafe" | "unknown"; settings?: string[] } | null;
   /** the owner's claim from their own copy of the game, while there's one to tell */
   owner_claim?: { state: "waiting" | "claimed" | "refused" | "expired"; left?: number; id?: string; why?: string } | null;
   /** the join password ("" for none) */
