@@ -601,15 +601,12 @@ public Float:resetTime(id){
 
 
 public fw_touch(ent, toucher){	
-	if(!pev_valid(ent)) return HAM_IGNORED;
+	// (the other one may be gone already: another touch this frame removed it; 0 is the world)
+	if(!pev_valid(ent) || (toucher > 0 && !pev_valid(toucher))) return HAM_IGNORED;
 	
 	new szClass[18]; 
-	new szClassTouched[18];
-	new szTarget[10];
 	
 	entity_get_string(ent, EV_SZ_classname, szClass, sizeof(szClass));
-	entity_get_string(toucher, EV_SZ_classname, szClassTouched, sizeof(szClassTouched));
-	entity_get_string(ent, EV_SZ_targetname, szTarget, sizeof(szTarget));
 	
 	if(equal(szClass, classPoison)) poisonTouch(ent, toucher);
 	if(equal(szClass, classFireBall)) fireBallTouch(ent, toucher);
