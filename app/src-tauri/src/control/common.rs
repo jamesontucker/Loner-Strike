@@ -238,8 +238,8 @@ fn hide_named(line: &str) -> String {
         }
         let first = line[..start].trim_start_matches(['"', ' ', '\t']).is_empty();
         let flag = ["true", "false", "null"].iter().any(|f| rest.strip_prefix(*f).is_some_and(|r| !r.starts_with(word)));
-        // ("password abc" and nothing more, or a line that starts "password: abc")
-        let named = !plain || (first && (sep || !rest.trim_end().contains(char::is_whitespace))) || (quoted_name && sep);
+        // ("password abc", the command, and nothing more; or a line that starts "password: abc")
+        let named = !plain || (first && (sep || (name == "password" && !rest.trim_end().contains(char::is_whitespace)))) || (quoted_name && sep);
         if flag || code || !named || !rest.contains(|c: char| c.is_alphanumeric()) || rest.starts_with(')') {
             continue;
         }

@@ -370,7 +370,8 @@ pub fn secret_name(word: &str) -> bool {
         return true;
     }
     let parts: Vec<&str> = c.split('_').collect();
-    if parts.len() < 2 {
+    // (one word: a sentence isn't a name)
+    if parts.len() < 2 || !c.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_') {
         return false;
     }
     if parts.iter().any(|p| p.ends_with("password") || p.ends_with("passwd") || ["rcon", "sql", "webhook"].contains(p)) {
