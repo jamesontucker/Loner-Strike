@@ -3152,8 +3152,9 @@ public ham_reload(ent)
 		return HAM_IGNORED;
 	new b = g_base[w];
 	new clip = get_pdata_int(ent, m_iClip, XW);
-	/* the reload key with on_reload behaviors: those instead (an empty clip still reloads by itself) */
-	if (g_bhn[BHI(w, TRG_RELOAD)] && (pev(id, pev_button) & IN_RELOAD) && clip > 0)
+	/* the reload key with on_reload behaviors: those instead (an empty clip still reloads by itself).
+	   Players only: a bot presses it to reload, after every few shots (as with alt fire) */
+	if (g_bhn[BHI(w, TRG_RELOAD)] && !is_user_bot(id) && (pev(id, pev_button) & IN_RELOAD) && clip > 0)
 	{
 		new Float:now = get_gametime();
 		if (now >= g_altNext[id])
