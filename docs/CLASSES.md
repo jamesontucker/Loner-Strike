@@ -190,7 +190,7 @@ A new plugin, `gm_classes.sma`, natives and forwards in `include/ls_classes.inc`
 | Jailbreak (gm_jail) | `role=guard/prisoner` classes offered to that side in the pick menu | P1 |
 | Map editor | `ls_weapon_spawner`, `ls_pickup` key `classes=` (only those may take it); `ls_class_changer` point (use it to open the menu) | P1 |
 | Creature Studio | `hates = class:<name>` targets / ignores players of a class | P1 |
-| Weapon Studio | a weapon's `classes =` (only those classes may hold it); the class's `weapons`/`allow` name custom weapons | P1 |
+| Weapon Studio | the class's `weapons`/`allow`/`forbid` name custom weapons (a weapon has no list of classes of its own) | P1 |
 | Community | kind `class`: carries custom weapons and items, creature types, files, logic; owner namespace; used-by; Get asks | P1 |
 | Send to servers | `own:classes` block in the server's classes.ini, files, the weapons it carries | P1 |
 | FastDL | `models/player/<m>/` files already pass | P1 |
