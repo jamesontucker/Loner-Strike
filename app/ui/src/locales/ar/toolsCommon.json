@@ -724,5 +724,14 @@
     "checking": "جارٍ الفحص…"
   },
   "hintFacingAny": "أي اتجاه",
-  "hintButtonNearest": "الأقرب"
+  "hintButtonNearest": "الأقرب",
+  "drafts": {
+    "kept": "احتُفظ بتغييرات غير محفوظة في {{name}} عند إغلاق Loner-Strike.",
+    "keptWhen": "احتُفظ بتغييرات غير محفوظة في {{name}} من {{when}} عند إغلاق Loner-Strike.",
+    "recover": "استعادة",
+    "recovering": "جارٍ الاستعادة…",
+    "discard": "تجاهل",
+    "untitled": "بلا عنوان",
+    "writeFailed": "تعذّر الاحتفاظ بنسخة استعادة من تغييراتك غير المحفوظة: {{reason}} احفظ قريبًا حتى لا تضيع."
+  }
 }

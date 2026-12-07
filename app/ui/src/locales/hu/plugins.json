@@ -3,7 +3,7 @@
   "cancel": "Mégse",
   "changedLonerStrikesVersion": ", módosítva a Loner-Strike verziójához képest",
   "changedLonerStrikesVersionAlt": "Módosítva a Loner-Strike verziójához képest",
-  "checkCompilerCtrlEnter": "Ellenőrzés a fordítóval (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "Ellenőrzés a fordítóval ({{compile}})",
   "clear": "Törlés",
   "close": "Bezárás",
   "compile": "Fordítás",
@@ -141,7 +141,7 @@
   "renaming": "Átnevezés…",
   "deleteNote": "Törlés",
   "myPlugins": "Pluginjaim",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S ment, Ctrl/⌘+Enter fordít. Vidd az egeret egy függvény fölé, hogy lásd, mit csinál; gépelj a javaslatokért.",
+  "ctrlSSavesCtrl": "{{save}}: mentés, {{compile}}: fordítás. Vidd az egeret egy függvény fölé, hogy lásd, mit csinál; gépelj a javaslatokért.",
   "smaFilePostYourself": "A .sma fájl, hogy magad tedd közzé",
   "emptyPlugin": "Üres plugin",
   "basicsNamePluginInit": "Csak az alapok: egy név és a plugin_init.",
@@ -176,7 +176,7 @@
     "game": "A játék pluginjai",
     "include": "Include fájlok"
   },
-  "barInfo": "A mentés megtartja az előző verziót (Előzmények). A „Fordítás” ellenőrzi; a „Kipróbálás a játékomban” a játékodba teszi, és újraindítja a pályát. Ctrl/⌘+S ment, Ctrl/⌘+Enter fordít.",
+  "barInfo": "A mentés megtartja az előző verziót (Előzmények). A „Fordítás” ellenőrzi; a „Kipróbálás a játékomban” a játékodba teszi, és újraindítja a pályát. {{save}}: mentés, {{compile}}: fordítás.",
   "noHistory": "Még nincsenek korábbi verziók: attól kezdve maradnak meg, hogy a fájlt először itt mented.",
   "communityShareNote": "A Közösség nem fogad pluginokat. Ha megosztanál egyet, tedd fel a .sma fájlját magad a GameBananára vagy az AlliedModdersre ({{show}} a „Továbbiak” alatt). Ha itt osztanál meg módot, készítsd a <studio>Játékmód-stúdióban</studio>.",
   "wholePlugin": "teljes plugin",
@@ -253,5 +253,7 @@
     "snippet": "snippet",
     "searchEveryFunction": "keresés minden függvényben",
     "definedOnLine": "Ennek a fájlnak a(z) {{line}}. sorában van definiálva."
-  }
+  },
+  "draftFiles_one": "{{count}} pluginfájl",
+  "draftFiles_other": "{{count}} pluginfájl"
 }

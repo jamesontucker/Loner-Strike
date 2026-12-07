@@ -10,6 +10,7 @@ import { tr } from "../../../i18n";
 import { allVariables } from "./pins";
 import { shownVarName } from "./limits";
 import type { Graph } from "./schema";
+import { keyVars } from "../../../i18n/keys";
 
 export type Mods = { ctrl: boolean; alt: boolean };
 export type Make = { type: string; params: Record<string, string | number | boolean> };
@@ -25,7 +26,7 @@ const HINTS = ["var", "cevent", "event", "tline", "table", "enum", "struct"];
  *  "From My mode: drag the item onto the canvas: ..."). */
 export function dragHint(what: string, inHelp = false): string {
   if (!HINTS.includes(what)) return tr("studio:drop.toCall");
-  return tr(inHelp ? "studio:drop.leadInHelp" : "studio:drop.lead", { what: tr(`studio:drop.what.${what}`) });
+  return tr(inHelp ? "studio:drop.leadInHelp" : "studio:drop.lead", { what: tr(`studio:drop.what.${what}`, keyVars()) });
 }
 
 /** The event node already on this tab that matches (same kind and, for named events, the same

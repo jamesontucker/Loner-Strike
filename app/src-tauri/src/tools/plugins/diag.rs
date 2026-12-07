@@ -1,12 +1,13 @@
 //! The plugin compiler's (amxxpc) errors and warnings, read from its output and put in
 //! plain words, with the line they're on.
 
+use crate::i18n::Msg;
 use regex::Regex;
 use serde::Serialize;
 use std::sync::OnceLock;
 
-#[derive(Debug, Clone, Serialize, PartialEq)]
-#[serde(rename_all = "camelCase")]
+/// (Serialized by hand: `plain_key` / `plain_args` go beside the plain words; 1.2, i18n.rs key_of.)
+#[derive(Debug, Clone, PartialEq)]
 pub struct Diag {
     /// the file's name ("myplugin.sma", "loner.inc")
     pub file: String,
@@ -21,6 +22,22 @@ pub struct Diag {
     pub message: String,
     /// what it means, in plain words
     pub plain: String,
+}
+
+impl Serialize for Diag {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut m = s.serialize_map(None)?;
+        m.serialize_entry("file", &self.file)?;
+        m.serialize_entry("inSource", &self.in_source)?;
+        m.serialize_entry("line", &self.line)?;
+        m.serialize_entry("endLine", &self.end_line)?;
+        m.serialize_entry("severity", self.severity)?;
+        m.serialize_entry("code", &self.code)?;
+        m.serialize_entry("message", &self.message)?;
+        crate::i18n::put_text(&mut m, "plain", &self.plain)?;
+        m.end()
+    }
 }
 
 fn line_re() -> &'static Regex {
@@ -67,87 +84,145 @@ fn quoted(msg: &str) -> Option<&str> {
 
 /// What an error or warning means, in plain words.
 pub fn plain(code: u32, msg: &str) -> String {
-    let q = quoted(msg).map(|s| format!("\u{201c}{s}\u{201d}"));
-    let name = q.clone().unwrap_or_else(|| "this".into());
+    let q = quoted(msg);
+    // a message about a name (in curly quotes), or its own wording when the compiler gave none
+    let named = |with: Msg, without: Msg| match q {
+        Some(n) => with.arg("name", n).en(),
+        None => without.en(),
+    };
     match code {
         1 => {
             // expected token: "X", but found "Y"
-            let exp = quoted(msg).unwrap_or("something");
             let found = msg.rsplit_once("found").map(|(_, f)| f.trim().trim_matches('"').to_string()).unwrap_or_default();
-            if found.is_empty() {
-                format!("Something is missing here: the compiler expected \u{201c}{exp}\u{201d}. Often it's a ; ) or }} on this line or the one before.")
-            } else {
-                format!("Something is missing here: the compiler expected \u{201c}{exp}\u{201d} but found \u{201c}{found}\u{201d}. Often it's a ; ) or }} on this line or the one before.")
+            match (q, found.is_empty()) {
+                (Some(exp), true) => Msg::new("plugins.diag.c1Expected", "Something is missing here: the compiler expected “{{expected}}”. Often it's a ; ) or } on this line or the one before.").arg("expected", exp).en(),
+                (Some(exp), false) => Msg::new("plugins.diag.c1ExpectedFound", "Something is missing here: the compiler expected “{{expected}}” but found “{{found}}”. Often it's a ; ) or } on this line or the one before.").arg("expected", exp).arg("found", &found).en(),
+                (None, true) => Msg::new("plugins.diag.c1Missing", "Something is missing here. Often it's a ; ) or } on this line or the one before.").en(),
+                (None, false) => Msg::new("plugins.diag.c1Found", "Something is missing here: the compiler found “{{found}}”. Often it's a ; ) or } on this line or the one before.").arg("found", &found).en(),
             }
         }
-        2 => "Only a variable or a value can go after \u{201c}case\u{201d}; this one is something else.".into(),
-        4 => format!("The function {name} is declared but has no body. Add one, or remove the line."),
-        8 => "This must be a fixed value (a number or a #define), not a variable.".into(),
-        9 => "An array needs a size here: put a number between the [ ].".into(),
-        10 => "The compiler didn't understand this line as a function or a declaration. Look for a missing ( or a stray word, often just above.".into(),
-        12 => "This needs to be inside a function's body ({ ... }).".into(),
-        17 => format!("{name} isn't defined anywhere. Check the spelling (names are case-sensitive), or add the #include that has it."),
-        20 => format!("{name} isn't a valid name. Names start with a letter or _ and use only letters, numbers and _."),
-        21 => format!("{name} is already defined. Give one of them another name."),
-        22 => "The left side of = must be a variable you can change.".into(),
-        25 => format!("The function {name} is defined differently from its declaration (forward or native). Make the parameters match."),
-        27 => "That character constant is invalid: use one character between ' ', like 'a'.".into(),
-        28 => format!("{name} isn't an array (or has fewer dimensions), so it can't take [ ] here."),
-        29 => "The compiler couldn't read this expression. Look for a missing value, operator or bracket.".into(),
-        32 => "An array index is out of bounds: the number between [ ] is too big for the array's size.".into(),
+        2 => Msg::new("plugins.diag.c2Case", "Only a variable or a value can go after “case”; this one is something else.").en(),
+        4 => named(
+            Msg::new("plugins.diag.c4NoBody", "The function “{{name}}” is declared but has no body. Add one, or remove the line."),
+            Msg::new("plugins.diag.c4NoBodyUnnamed", "This function is declared but has no body. Add one, or remove the line."),
+        ),
+        8 => Msg::new("plugins.diag.c8Fixed", "This must be a fixed value (a number or a #define), not a variable.").en(),
+        9 => Msg::new("plugins.diag.c9ArraySize", "An array needs a size here: put a number between the [ ].").en(),
+        10 => Msg::new("plugins.diag.c10NotUnderstood", "The compiler didn't understand this line as a function or a declaration. Look for a missing ( or a stray word, often just above.").en(),
+        12 => Msg::new("plugins.diag.c12OutsideFunction", "This needs to be inside a function's body ({ ... }).").en(),
+        17 => named(
+            Msg::new("plugins.diag.c17NotDefined", "“{{name}}” isn't defined anywhere. Check the spelling (names are case-sensitive), or add the #include that has it."),
+            Msg::new("plugins.diag.c17NotDefinedUnnamed", "This name isn't defined anywhere. Check the spelling (names are case-sensitive), or add the #include that has it."),
+        ),
+        20 => named(
+            Msg::new("plugins.diag.c20BadName", "“{{name}}” isn't a valid name. Names start with a letter or _ and use only letters, numbers and _."),
+            Msg::new("plugins.diag.c20BadNameUnnamed", "This isn't a valid name. Names start with a letter or _ and use only letters, numbers and _."),
+        ),
+        21 => named(
+            Msg::new("plugins.diag.c21AlreadyDefined", "“{{name}}” is already defined. Give one of them another name."),
+            Msg::new("plugins.diag.c21AlreadyDefinedUnnamed", "This name is already defined. Give one of them another name."),
+        ),
+        22 => Msg::new("plugins.diag.c22NotChangeable", "The left side of = must be a variable you can change.").en(),
+        25 => named(
+            Msg::new("plugins.diag.c25Mismatch", "The function “{{name}}” is defined differently from its declaration (forward or native). Make the parameters match."),
+            Msg::new("plugins.diag.c25MismatchUnnamed", "This function is defined differently from its declaration (forward or native). Make the parameters match."),
+        ),
+        27 => Msg::new("plugins.diag.c27BadChar", "That character constant is invalid: use one character between ' ', like 'a'.").en(),
+        28 => named(
+            Msg::new("plugins.diag.c28NotArray", "“{{name}}” isn't an array (or has fewer dimensions), so it can't take [ ] here."),
+            Msg::new("plugins.diag.c28NotArrayUnnamed", "This isn't an array (or has fewer dimensions), so it can't take [ ] here."),
+        ),
+        29 => Msg::new("plugins.diag.c29BadExpression", "The compiler couldn't read this expression. Look for a missing value, operator or bracket.").en(),
+        32 => Msg::new("plugins.diag.c32OutOfBounds", "An array index is out of bounds: the number between [ ] is too big for the array's size.").en(),
         // (the compiler says "-unknown-" for a value with no name, like "a" in new x = "a")
-        33 if quoted(msg) == Some("-unknown-") => "This value is an array (text in quotes is one), so a plain variable can't hold it. Make the variable an array, like new x[32], and copy the text in with copy(x, charsmax(x), \"text\").".into(),
-        33 => format!("{name} is an array: use one element ({}[0]), or pass the whole array to a function that takes one.", quoted(msg).unwrap_or("x")),
-        34 => "Only the last parameters of a function can have default values.".into(),
-        35 => "A value passed to this function has the wrong type, e.g. a number where text (an array) is expected, or the other way round.".into(),
-        36 => "There's an empty statement here (a stray ;).".into(),
-        37 => "A text (string) isn't closed: add the closing \".".into(),
-        39 => "This constant symbol has no value given.".into(),
-        40 => "Two case labels in this switch have the same value.".into(),
-        44 => "A switch can have only one default.".into(),
-        46 => "This array's size is unknown here: give it a size.".into(),
-        47 => "The arrays' sizes don't match: the one being copied into is too small, or they're different lengths.".into(),
-        48 => "The arrays have different numbers of dimensions.".into(),
-        52 => "This array's size can't be worked out from its values here.".into(),
-        54 => "A } doesn't match: there's an extra one, or one is missing above.".into(),
-        55 => "A function's body starts without its header (the line before is probably missing its name or ( ).".into(),
-        67 => format!("{name} needs a value: a variable with & or an array can't be left empty."),
-        75 => "The text is longer than the array can hold.".into(),
-        76 => "A preprocessor line (#...) has a syntax error.".into(),
-        77 => "A #define here is malformed.".into(),
-        88 => "The number of values passed doesn't match what the function takes. Check its parameters (hover the name to see them).".into(),
-        90 => "A public function can't return an array.".into(),
-        92 | 100 => match quoted(msg) {
-            Some(f) => format!("Couldn't find the include \u{201c}{f}\u{201d}. Check the name, or put {f}.inc next to your plugin or in the game's include folder."),
-            None => "Couldn't read a file the plugin includes.".into(),
+        33 if q == Some("-unknown-") => Msg::new("plugins.diag.c33ArrayValue", "This value is an array (text in quotes is one), so a plain variable can't hold it. Make the variable an array, like new x[32], and copy the text in with copy(x, charsmax(x), \"text\").").en(),
+        33 => named(
+            Msg::new("plugins.diag.c33IsArray", "“{{name}}” is an array: use one element ({{name}}[0]), or pass the whole array to a function that takes one."),
+            Msg::new("plugins.diag.c33IsArrayUnnamed", "This is an array: use one element (x[0]), or pass the whole array to a function that takes one."),
+        ),
+        34 => Msg::new("plugins.diag.c34Defaults", "Only the last parameters of a function can have default values.").en(),
+        35 => Msg::new("plugins.diag.c35WrongType", "A value passed to this function has the wrong type, e.g. a number where text (an array) is expected, or the other way round.").en(),
+        36 => Msg::new("plugins.diag.c36Empty", "There's an empty statement here (a stray ;).").en(),
+        37 => Msg::new("plugins.diag.c37Unclosed", "A text (string) isn't closed: add the closing \".").en(),
+        39 => Msg::new("plugins.diag.c39NoValue", "This constant symbol has no value given.").en(),
+        40 => Msg::new("plugins.diag.c40SameCase", "Two case labels in this switch have the same value.").en(),
+        44 => Msg::new("plugins.diag.c44Defaults", "A switch can have only one default.").en(),
+        46 => Msg::new("plugins.diag.c46UnknownSize", "This array's size is unknown here: give it a size.").en(),
+        47 => Msg::new("plugins.diag.c47SizeMismatch", "The arrays' sizes don't match: the one being copied into is too small, or they're different lengths.").en(),
+        48 => Msg::new("plugins.diag.c48Dimensions", "The arrays have different numbers of dimensions.").en(),
+        52 => Msg::new("plugins.diag.c52SizeUnknown", "This array's size can't be worked out from its values here.").en(),
+        54 => Msg::new("plugins.diag.c54Brace", "A } doesn't match: there's an extra one, or one is missing above.").en(),
+        55 => Msg::new("plugins.diag.c55NoHeader", "A function's body starts without its header (the line before is probably missing its name or ( ).").en(),
+        67 => named(
+            Msg::new("plugins.diag.c67NeedsValue", "“{{name}}” needs a value: a variable with & or an array can't be left empty."),
+            Msg::new("plugins.diag.c67NeedsValueUnnamed", "This needs a value: a variable with & or an array can't be left empty."),
+        ),
+        75 => Msg::new("plugins.diag.c75TooLong", "The text is longer than the array can hold.").en(),
+        76 => Msg::new("plugins.diag.c76Preprocessor", "A preprocessor line (#...) has a syntax error.").en(),
+        77 => Msg::new("plugins.diag.c77BadDefine", "A #define here is malformed.").en(),
+        88 => Msg::new("plugins.diag.c88ArgCount", "The number of values passed doesn't match what the function takes. Check its parameters (hover the name to see them).").en(),
+        90 => Msg::new("plugins.diag.c90ReturnArray", "A public function can't return an array.").en(),
+        92 | 100 => match q {
+            Some(f) => Msg::new("plugins.diag.c100NoInclude", "Couldn't find the include “{{file}}”. Check the name, or put {{file}}.inc next to your plugin or in the game's include folder.").arg("file", f).en(),
+            None => Msg::new("plugins.diag.c100CantRead", "Couldn't read a file the plugin includes.").en(),
         },
-        101 | 102 => "There's a stray character the compiler doesn't understand here.".into(),
-        103 => "Too much nesting or recursion: simplify this part.".into(),
-        104 => "An #if has no matching #endif.".into(),
-        200 => format!("{name} is longer than 31 characters and gets cut. Use a shorter name."),
-        201 => "This #if section contains a redefinition.".into(),
-        202 => "The number of values passed doesn't match what the function takes.".into(),
-        203 => format!("{name} is never used. Remove it, or use it."),
-        204 => format!("{name} gets a value that's never used. Remove it, or use it."),
-        205 => "This code can never run (its condition is always false).".into(),
-        206 => "This test is always true or always false.".into(),
-        208 => format!("{name} is used before it's defined, and it returns a tagged value. Move it above where it's used."),
-        209 => format!("The function {name} should return a value on every path: add a return at the end."),
-        211 => "Possibly an unintended assignment: a single = in a test sets a value. Use == to compare.".into(),
-        213 => "The value's type (tag) doesn't match: a Float where a whole number is expected, or the other way round. Use float() or floatround(), or the right tag.".into(),
-        214 => format!("{name} could be const: it's an array the function never changes."),
-        215 => "This expression has no effect: it calculates something and throws it away.".into(),
-        216 => "A comment is nested inside another comment.".into(),
-        217 => "Loose indentation: this line's indentation is mixed or off. It works; tidy the tabs and spaces to silence it.".into(),
-        218 => "The old-style prototype here is missing a ;.".into(),
-        219 => format!("A local variable {name} has the same name as one outside it, and hides it. Rename one."),
-        220 => "This value has a tag but goes into a parameter without one.".into(),
-        225 => "This code can never be reached (it's after a return, break or continue).".into(),
-        226 => "A variable is assigned to itself.".into(),
-        232 => "A float value is used where a whole number is expected; it's cut to a whole number.".into(),
-        233 => format!("{name} is deprecated: it still works but may go away. Hover it to see what to use instead."),
-        234 => format!("{name} is deprecated: hover it to see what to use instead."),
-        235 => format!("The public function {name} has no forward declaration. Check the spelling of the forward's name (e.g. plugin_init, client_putinserver)."),
+        101 | 102 => Msg::new("plugins.diag.c101StrayChar", "There's a stray character the compiler doesn't understand here.").en(),
+        103 => Msg::new("plugins.diag.c103Nesting", "Too much nesting or recursion: simplify this part.").en(),
+        104 => Msg::new("plugins.diag.c104NoEndif", "An #if has no matching #endif.").en(),
+        200 => named(
+            Msg::new("plugins.diag.c200LongName", "“{{name}}” is longer than 31 characters and gets cut. Use a shorter name."),
+            Msg::new("plugins.diag.c200LongNameUnnamed", "This name is longer than 31 characters and gets cut. Use a shorter name."),
+        ),
+        201 => Msg::new("plugins.diag.c201Redefinition", "This #if section contains a redefinition.").en(),
+        202 => Msg::new("plugins.diag.c202ArgCount", "The number of values passed doesn't match what the function takes.").en(),
+        203 => named(
+            Msg::new("plugins.diag.c203Unused", "“{{name}}” is never used. Remove it, or use it."),
+            Msg::new("plugins.diag.c203UnusedUnnamed", "This is never used. Remove it, or use it."),
+        ),
+        204 => named(
+            Msg::new("plugins.diag.c204UnusedValue", "“{{name}}” gets a value that's never used. Remove it, or use it."),
+            Msg::new("plugins.diag.c204UnusedValueUnnamed", "This gets a value that's never used. Remove it, or use it."),
+        ),
+        205 => Msg::new("plugins.diag.c205NeverRuns", "This code can never run (its condition is always false).").en(),
+        206 => Msg::new("plugins.diag.c206AlwaysSame", "This test is always true or always false.").en(),
+        208 => named(
+            Msg::new("plugins.diag.c208UsedBefore", "“{{name}}” is used before it's defined, and it returns a tagged value. Move it above where it's used."),
+            Msg::new("plugins.diag.c208UsedBeforeUnnamed", "This function is used before it's defined, and it returns a tagged value. Move it above where it's used."),
+        ),
+        209 => named(
+            Msg::new("plugins.diag.c209NoReturn", "The function “{{name}}” should return a value on every path: add a return at the end."),
+            Msg::new("plugins.diag.c209NoReturnUnnamed", "This function should return a value on every path: add a return at the end."),
+        ),
+        211 => Msg::new("plugins.diag.c211Assignment", "Possibly an unintended assignment: a single = in a test sets a value. Use == to compare.").en(),
+        213 => Msg::new("plugins.diag.c213TagMismatch", "The value's type (tag) doesn't match: a Float where a whole number is expected, or the other way round. Use float() or floatround(), or the right tag.").en(),
+        214 => named(
+            Msg::new("plugins.diag.c214CouldBeConst", "“{{name}}” could be const: it's an array the function never changes."),
+            Msg::new("plugins.diag.c214CouldBeConstUnnamed", "This could be const: it's an array the function never changes."),
+        ),
+        215 => Msg::new("plugins.diag.c215NoEffect", "This expression has no effect: it calculates something and throws it away.").en(),
+        216 => Msg::new("plugins.diag.c216NestedComment", "A comment is nested inside another comment.").en(),
+        217 => Msg::new("plugins.diag.c217Indentation", "Loose indentation: this line's indentation is mixed or off. It works; tidy the tabs and spaces to silence it.").en(),
+        218 => Msg::new("plugins.diag.c218Prototype", "The old-style prototype here is missing a ;.").en(),
+        219 => named(
+            Msg::new("plugins.diag.c219Shadows", "A local variable “{{name}}” has the same name as one outside it, and hides it. Rename one."),
+            Msg::new("plugins.diag.c219ShadowsUnnamed", "A local variable has the same name as one outside it, and hides it. Rename one."),
+        ),
+        220 => Msg::new("plugins.diag.c220TagLost", "This value has a tag but goes into a parameter without one.").en(),
+        225 => Msg::new("plugins.diag.c225Unreachable", "This code can never be reached (it's after a return, break or continue).").en(),
+        226 => Msg::new("plugins.diag.c226SelfAssign", "A variable is assigned to itself.").en(),
+        232 => Msg::new("plugins.diag.c232FloatCut", "A float value is used where a whole number is expected; it's cut to a whole number.").en(),
+        233 => named(
+            Msg::new("plugins.diag.c233Deprecated", "“{{name}}” is deprecated: it still works but may go away. Hover it to see what to use instead."),
+            Msg::new("plugins.diag.c233DeprecatedUnnamed", "This is deprecated: it still works but may go away. Hover it to see what to use instead."),
+        ),
+        234 => named(
+            Msg::new("plugins.diag.c234Deprecated", "“{{name}}” is deprecated: hover it to see what to use instead."),
+            Msg::new("plugins.diag.c234DeprecatedUnnamed", "This is deprecated: hover it to see what to use instead."),
+        ),
+        235 => named(
+            Msg::new("plugins.diag.c235NoForward", "The public function “{{name}}” has no forward declaration. Check the spelling of the forward's name (e.g. plugin_init, client_putinserver)."),
+            Msg::new("plugins.diag.c235NoForwardUnnamed", "This public function has no forward declaration. Check the spelling of the forward's name (e.g. plugin_init, client_putinserver)."),
+        ),
         _ => String::new(),
     }
 }
@@ -156,7 +231,7 @@ pub fn plain(code: u32, msg: &str) -> String {
 pub fn summary(output: &str) -> String {
     let t = output.trim();
     if t.is_empty() {
-        return "The compiler gave no reason.".into();
+        return Msg::new("plugins.diag.noReason", "The compiler gave no reason.").en();
     }
     let from = t.char_indices().rev().nth(299).map(|(i, _)| i).unwrap_or(0);
     t[from..].to_string()

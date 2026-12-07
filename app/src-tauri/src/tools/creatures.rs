@@ -13,6 +13,7 @@
 //! writing, the result is read back as the game would and must give exactly the types asked
 //! for, or nothing is written.
 
+use crate::i18n::Msg;
 use crate::server::Shared;
 use axum::extract::{Query, State};
 use axum::http::{HeaderMap, StatusCode};
@@ -1022,7 +1023,8 @@ pub fn resolve(doc: &Doc) -> Vec<Resolved> {
 
 // ---- checking -------------------------------------------------------------------------------
 
-#[derive(Debug, Clone, Serialize, PartialEq)]
+/// (Serialized by hand: `text_key` / `text_args` go beside the English; 1.2, i18n.rs key_of.)
+#[derive(Debug, Clone, PartialEq)]
 pub struct Problem {
     /// the type's name ("" = the whole file)
     pub at: String,
@@ -1032,8 +1034,20 @@ pub struct Problem {
     pub error: bool,
 }
 
+impl Serialize for Problem {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut m = s.serialize_map(None)?;
+        m.serialize_entry("at", &self.at)?;
+        m.serialize_entry("field", &self.field)?;
+        crate::i18n::put_text(&mut m, "text", &self.text)?;
+        m.serialize_entry("error", &self.error)?;
+        m.end()
+    }
+}
+
 /// Shown on a type whose model list has a CS player model (the brain skips it for the hostage).
-pub const PLAYER_MODEL_WARNING: &str = "CS player models (gign, terror…) aren't supported for creatures yet: they'd stand in the floor. Use an NPC for human characters, or a Half-Life-style model (like hgrunt).";
+pub const PLAYER_MODEL_WARNING: Msg = Msg::new("creatures.check.playerModel", "CS player models (gign, terror…) aren't supported for creatures yet: they'd stand in the floor. Use an NPC for human characters, or a Half-Life-style model (like hgrunt).");
 
 fn problem(at: &str, field: &str, text: impl Into<String>, error: bool) -> Problem {
     Problem { at: at.into(), field: field.into(), text: text.into(), error }
@@ -1043,19 +1057,19 @@ fn problem(at: &str, field: &str, text: impl Into<String>, error: bool) -> Probl
 /// index) and not "all".
 pub fn name_problem(n: &str) -> Option<String> {
     if n.is_empty() {
-        return Some("Give it a name.".into());
+        return Some(Msg::new("creatures.check.giveName", "Give it a name.").en());
     }
     if n.len() > MAX_NAME {
-        return Some(format!("Keep the name to {MAX_NAME} characters."));
+        return Some(Msg::new("creatures.check.nameLength", "Keep the name to {{max}} characters.").arg("max", MAX_NAME).en());
     }
     if !n.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'_') {
-        return Some("Use small letters, digits and _ only (commands and plugins name it).".into());
+        return Some(Msg::new("creatures.check.nameChars", "Use small letters, digits and _ only (commands and plugins name it).").en());
     }
     if n.bytes().all(|c| c.is_ascii_digit()) {
-        return Some("A name can't be only digits: commands would read it as an entity number.".into());
+        return Some(Msg::new("creatures.check.nameDigits", "A name can't be only digits: commands would read it as an entity number.").en());
     }
     if n == "all" {
-        return Some("\"all\" means every creature in commands: pick another name.".into());
+        return Some(Msg::new("creatures.check.nameAll", "\"all\" means every creature in commands: pick another name.").en());
     }
     None
 }
@@ -1094,9 +1108,9 @@ pub fn check_with(types: &[Creature], installed: usize) -> Vec<Problem> {
             "",
             "",
             if installed > 0 {
-                format!("The game holds {MAX_TYPES} types at most ({} built in, {installed} installed, {extra} of yours): remove {over}.", builtin_names.len())
+                Msg::new("creatures.check.tooManyInstalled", "The game holds {{max}} types at most ({{builtin}} built in, {{installed}} installed, {{yours}} of yours): remove {{over}}.").arg("max", MAX_TYPES).arg("builtin", builtin_names.len()).arg("installed", installed).arg("yours", extra).arg("over", over).en()
             } else {
-                format!("The game holds {MAX_TYPES} types at most ({} built in + {} of yours): remove {over}.", builtin_names.len(), MAX_TYPES - builtin_names.len())
+                Msg::new("creatures.check.tooMany", "The game holds {{max}} types at most ({{builtin}} built in + {{yours}} of yours): remove {{over}}.").arg("max", MAX_TYPES).arg("builtin", builtin_names.len()).arg("yours", MAX_TYPES - builtin_names.len()).arg("over", over).en()
             },
             true,
         ));
@@ -1107,15 +1121,15 @@ pub fn check_with(types: &[Creature], installed: usize) -> Vec<Problem> {
             out.push(problem(at, "name", p, true));
         }
         if seen.contains(&t.name) {
-            out.push(problem(at, "name", format!("There's already a type called {}.", t.name), true));
+            out.push(problem(at, "name", Msg::new("creatures.check.nameTaken", "There's already a type called {{name}}.").arg("name", &t.name).en(), true));
         }
         seen.push(t.name.clone());
         if !t.base.is_empty() {
             let above = builtin_names.iter().any(|b| b.eq_ignore_ascii_case(&t.base)) || types[..i].iter().any(|x| x.name.eq_ignore_ascii_case(&t.base));
             if t.base.eq_ignore_ascii_case(&t.name) && !builtin_names.contains(&t.name) {
-                out.push(problem(at, "base", "A type can't start from itself.", true));
+                out.push(problem(at, "base", Msg::new("creatures.check.baseSelf", "A type can't start from itself.").en(), true));
             } else if !above {
-                out.push(problem(at, "base", format!("It starts from \"{}\", which isn't a built-in type or one listed above it.", t.base), true));
+                out.push(problem(at, "base", Msg::new("creatures.check.baseUnknown", "It starts from \"{{base}}\", which isn't a built-in type or one listed above it.").arg("base", &t.base).en(), true));
             }
         }
         // text: the file cuts a value at ; # or //, and each has a size
@@ -1124,20 +1138,20 @@ pub fn check_with(types: &[Creature], installed: usize) -> Vec<Problem> {
             // (the file's `name =` is the shown name: reported as "display", apart from the type's name)
             let k: &str = if *key == "name" { "display" } else { key };
             if comment_at(&v) < v.len() {
-                out.push(problem(at, k, "No ; # or // in a value: the game reads them as the start of a note and cuts the rest.", true));
+                out.push(problem(at, k, Msg::new("creatures.check.noComment", "No ; # or // in a value: the game reads them as the start of a note and cuts the rest.").en(), true));
             }
             if v.contains(['\r', '\n', '[', ']']) && k != "display" {
-                out.push(problem(at, k, "No line breaks or [ ] in a value.", true));
+                out.push(problem(at, k, Msg::new("creatures.check.noBreaks", "No line breaks or [ ] in a value.").en(), true));
             }
             if v.len() + key.len() + 3 > MAX_LINE {
-                out.push(problem(at, k, "Too long for one line of the file (511 characters).", true));
+                out.push(problem(at, k, Msg::new("creatures.check.lineTooLong", "Too long for one line of the file ({{max}} characters).").arg("max", MAX_LINE).en(), true));
             }
         }
         if t.display.len() > MAX_DISPLAY {
-            out.push(problem(at, "display", format!("The shown name is {} characters; the game keeps {MAX_DISPLAY}.", t.display.len()), true));
+            out.push(problem(at, "display", Msg::new("creatures.check.displayLength", "The shown name is {{length}} characters; the game keeps {{max}}.").arg("length", t.display.len()).arg("max", MAX_DISPLAY).en(), true));
         }
         if t.display.contains(['\r', '\n']) {
-            out.push(problem(at, "display", "No line breaks in the shown name.", true));
+            out.push(problem(at, "display", Msg::new("creatures.check.displayBreaks", "No line breaks in the shown name.").en(), true));
         }
         // numbers: the game clamps, so out of range is a mistake to fix here
         let nums: [(&str, f32); 31] = [
@@ -1152,86 +1166,86 @@ pub fn check_with(types: &[Creature], installed: usize) -> Vec<Problem> {
         for (k, v) in nums {
             let (lo, hi) = range(k);
             if !finite(v) {
-                out.push(problem(at, k, "That isn't a number.", true));
+                out.push(problem(at, k, Msg::new("creatures.check.notNumber", "That isn't a number.").en(), true));
             } else if v < lo || v > hi {
-                out.push(problem(at, k, format!("Keep it between {} and {}: the game would use {}.", fmt_num(lo), fmt_num(hi), fmt_num(v.clamp(lo, hi))), true));
+                out.push(problem(at, k, Msg::new("creatures.check.range", "Keep it between {{min}} and {{max}}: the game would use {{value}}.").arg("min", fmt_num(lo)).arg("max", fmt_num(hi)).arg("value", fmt_num(v.clamp(lo, hi))).en(), true));
             }
         }
         for (k, v) in [("glow", t.glow), ("fallback_glow", t.fallback_glow)] {
             if v.iter().any(|c| !finite(*c) || *c < 0.0 || *c > 255.0) {
-                out.push(problem(at, k, "Colors are three numbers from 0 to 255.", true));
+                out.push(problem(at, k, Msg::new("creatures.check.color", "Colors are three numbers from 0 to 255.").en(), true));
             }
         }
         let picks: [(&str, &str, &[&str]); 4] = [("category", &t.category, &CATEGORIES), ("attack", &t.attack, &ATTACKS), ("behaviour", &t.behaviour, &BEHAVIOURS), ("target", &t.target, &TARGETS)];
         for (k, v, list) in picks {
             if !list.contains(&v) {
-                out.push(problem(at, k, format!("Pick one of: {}.", list.join(", ")), true));
+                out.push(problem(at, k, Msg::new("creatures.check.pickOne", "Pick one of: {{choices}}.").arg("choices", list.join(", ")).en(), true));
             }
         }
         if !["all", "t", "ct"].contains(&t.hates.as_str()) {
-            out.push(problem(at, "hates", "Pick all, t or ct.", true));
+            out.push(problem(at, "hates", Msg::new("creatures.check.hates", "Pick all, t or ct.").en(), true));
         }
         if !["red", "yellow", "none"].contains(&t.blood.as_str()) {
-            out.push(problem(at, "blood", "Pick red, yellow or none.", true));
+            out.push(problem(at, "blood", Msg::new("creatures.check.blood", "Pick red, yellow or none.").en(), true));
         }
         // hull: a bad one falls back to the default, quietly in the form: say so
         let hv = t.hull_min.iter().chain(t.hull_max.iter()).all(|v| finite(*v) && v.abs() <= 8192.0);
         if !hv || !hull_ok(t.hull_min, t.hull_max) {
-            out.push(problem(at, "hull_min", "Its size doesn't work: the bottom must be at 0 or a little below (to -64), the top at least 30 up, each side smaller than the other and at most 256 across. The game would use a person's size instead.", true));
+            out.push(problem(at, "hull_min", Msg::new("creatures.check.hull", "Its size doesn't work: the bottom must be at 0 or a little below (to -64), the top at least 30 up, each side smaller than the other and at most 256 across. The game would use a person's size instead.").en(), true));
         }
         if hv && hull_ok(t.hull_min, t.hull_max) && (t.hull_min[0] < -16.0 || t.hull_min[1] < -16.0 || t.hull_max[0] > 16.0 || t.hull_max[1] > 16.0) {
-            out.push(problem(at, "hull_min", "Wider than a player: the game narrows it to 32 so it fits through the doors the bots' nav leads through. Make the model look bigger with Size instead.", false));
+            out.push(problem(at, "hull_min", Msg::new("creatures.check.hullWide", "Wider than a player: the game narrows it to 32 so it fits through the doors the bots' nav leads through. Make the model look bigger with Size instead.").en(), false));
         }
         // models
         let models: Vec<&str> = t.model.split_whitespace().collect();
         if models.is_empty() {
-            out.push(problem(at, "model", "Pick a model.", true));
+            out.push(problem(at, "model", Msg::new("creatures.check.pickModel", "Pick a model.").en(), true));
         }
         for m in &models {
             if !safe_model(m) {
-                out.push(problem(at, "model", format!("\"{m}\" isn't a model path like models/zombie.mdl."), true));
+                out.push(problem(at, "model", Msg::new("creatures.check.modelPath", "\"{{model}}\" isn't a model path like models/zombie.mdl.").arg("model", m).en(), true));
             }
         }
         // (the brain skips them: a player model's origin is the person's middle, a creature's its feet)
         if models.iter().any(|m| m.to_ascii_lowercase().starts_with("models/player/")) {
-            out.push(problem(at, "model", PLAYER_MODEL_WARNING, false));
+            out.push(problem(at, "model", PLAYER_MODEL_WARNING.en(), false));
         }
         for (i, a) in t.anim.iter().enumerate() {
             if a.contains(char::is_whitespace) {
-                out.push(problem(at, ANIMS[i], "One sequence name, no spaces.", true));
+                out.push(problem(at, ANIMS[i], Msg::new("creatures.check.animSpaces", "One sequence name, no spaces.").en(), true));
             }
             if a.len() > MAX_ANIM {
-                out.push(problem(at, ANIMS[i], format!("Sequence names are {MAX_ANIM} characters at most."), true));
+                out.push(problem(at, ANIMS[i], Msg::new("creatures.check.animLength", "Sequence names are {{max}} characters at most.").arg("max", MAX_ANIM).en(), true));
             }
         }
         for (i, s) in t.snd.iter().enumerate() {
             for f in s.split(|c: char| c.is_whitespace() || c == '|').filter(|x| !x.is_empty()) {
                 if !safe_sound(f) {
-                    out.push(problem(at, SOUNDS[i], format!("\"{f}\" isn't a sound path like zombie/zo_idle1.wav (inside sound/)."), true));
+                    out.push(problem(at, SOUNDS[i], Msg::new("creatures.check.soundPath", "\"{{sound}}\" isn't a sound path like zombie/zo_idle1.wav (inside sound/).").arg("sound", f).en(), true));
                 }
             }
             if s.len() > MAX_SOUND {
-                out.push(problem(at, SOUNDS[i], format!("Too many sounds: the game keeps {MAX_SOUND} characters of the list."), true));
+                out.push(problem(at, SOUNDS[i], Msg::new("creatures.check.soundsLength", "Too many sounds: the game keeps {{max}} characters of the list.").arg("max", MAX_SOUND).en(), true));
             }
         }
         // notes: allowed, but probably not what was meant
         if t.walk_speed > t.speed && t.moves {
-            out.push(problem(at, "walk_speed", "Walking is faster than running: the game walks it at its running speed.", false));
+            out.push(problem(at, "walk_speed", Msg::new("creatures.check.walkFaster", "Walking is faster than running: the game walks it at its running speed.").en(), false));
         }
         if !t.moves && t.behaviour != "guard" && t.behaviour != "idle" {
-            out.push(problem(at, "behaviour", "It doesn't move, so it can only stand guard or stand still.", false));
+            out.push(problem(at, "behaviour", Msg::new("creatures.check.stillBehaviour", "It doesn't move, so it can only stand guard or stand still.").en(), false));
         }
         if t.attack == "melee" && t.attack_range > 200.0 {
-            out.push(problem(at, "attack_range", "A melee attack that reaches this far looks odd: ranged, maybe?", false));
+            out.push(problem(at, "attack_range", Msg::new("creatures.check.meleeRange", "A melee attack that reaches this far looks odd: ranged, maybe?").en(), false));
         }
         if t.attack != "none" && t.damage == 0.0 {
-            out.push(problem(at, "damage", "It attacks but does no damage.", false));
+            out.push(problem(at, "damage", Msg::new("creatures.check.noDamage", "It attacks but does no damage.").en(), false));
         }
         if t.aggression == 0.0 && t.flee_hp == 0.0 && t.attack == "none" {
-            out.push(problem(at, "aggression", "It never fights and never runs: it'll just wander about.", false));
+            out.push(problem(at, "aggression", Msg::new("creatures.check.wanders", "It never fights and never runs away: it'll just wander about.").en(), false));
         }
         if t.detect_radius < 100.0 {
-            out.push(problem(at, "detect_radius", "It'll only notice someone almost touching it.", false));
+            out.push(problem(at, "detect_radius", Msg::new("creatures.check.detectClose", "It'll only notice someone almost touching it.").en(), false));
         }
     }
     out
@@ -1761,55 +1775,86 @@ pub fn check_waves(w: &WaveSet, types: &[String]) -> Vec<Problem> {
     let mut out = Vec::new();
     let at = "waves";
     if !mode_ok(&w.mode) {
-        out.push(problem(at, "mode", "A mode id is small letters, digits and _ (starting with a letter), 24 at most.", true));
+        out.push(problem(at, "mode", Msg::new("creatures.check.modeId", "A mode id is small letters, digits and _ (starting with a letter), 24 at most.").en(), true));
     }
     let flee_ok = |f: &Option<String>| f.as_deref().is_none_or(|f| f == "never" || f == "own");
     if !flee_ok(&w.flee) || w.rows.iter().any(|r| !flee_ok(&r.flee)) {
-        out.push(problem(at, "flee", "Flee when badly hurt is \"never\" or \"own\".", true));
+        out.push(problem(at, "flee", Msg::new("creatures.check.flee", "Flee when badly hurt is \"never\" or \"own\".").en(), true));
     }
     let known = |t: &str| types.iter().any(|x| x.eq_ignore_ascii_case(t));
     if !w.boss.is_empty() && !known(&w.boss) {
-        out.push(problem(at, "boss", format!("There's no creature type called {}.", w.boss), true));
+        out.push(problem(at, "boss", Msg::new("creatures.check.noSuchBoss", "There's no creature type called {{name}}.").arg("name", &w.boss).en(), true));
     }
     if w.rows.is_empty() {
-        out.push(problem(at, "rows", "Add at least one wave.", true));
+        out.push(problem(at, "rows", Msg::new("creatures.check.addWave", "Add at least one wave.").en(), true));
     }
     if w.rows.len() > 100 {
-        out.push(problem(at, "rows", "100 lines at most.", true));
+        out.push(problem(at, "rows", Msg::new("creatures.check.waveLines", "100 lines at most.").en(), true));
     }
     let mut rows = w.rows.clone();
     rows.sort_by_key(|r| r.from);
     for (i, r) in rows.iter().enumerate() {
-        let label = match r.to {
-            None => format!("Wave {} and after", r.from),
-            Some(t) if t == r.from => format!("Wave {}", r.from),
-            Some(t) => format!("Waves {}-{t}", r.from),
+        // one message per kind of label ("Wave 3 and after", "Wave 3", "Waves 3-5")
+        let label = |after: Msg, one: Msg, range: Msg| {
+            let m = match r.to {
+                None => after,
+                Some(t) if t == r.from => one,
+                Some(t) => range.arg("to", t),
+            };
+            m.arg("from", r.from)
         };
         if r.from == 0 || r.from > 1000 || r.to.is_some_and(|t| t < r.from || t > 1000) {
-            out.push(problem(at, "rows", format!("{label}: waves are numbered from 1, and the last can't come before the first."), true));
+            out.push(problem(at, "rows", label(
+                    Msg::new("creatures.check.waveOrderAfter", "Wave {{from}} and after: waves are numbered from 1, and the last can't come before the first."),
+                    Msg::new("creatures.check.waveOrderOne", "Wave {{from}}: waves are numbered from 1, and the last can't come before the first."),
+                    Msg::new("creatures.check.waveOrderRange", "Waves {{from}}-{{to}}: waves are numbered from 1, and the last can't come before the first."),
+                )
+                .en(), true));
         }
         if let Some(next) = rows.get(i + 1) {
             if r.to.is_none_or(|t| t >= next.from) {
-                out.push(problem(at, "rows", format!("{label} overlaps the line for wave {}.", next.from), true));
+                out.push(problem(at, "rows", label(
+                        Msg::new("creatures.check.waveOverlapAfter", "Wave {{from}} and after overlaps the line for wave {{next}}."),
+                        Msg::new("creatures.check.waveOverlapOne", "Wave {{from}} overlaps the line for wave {{next}}."),
+                        Msg::new("creatures.check.waveOverlapRange", "Waves {{from}}-{{to}} overlap the line for wave {{next}}."),
+                    )
+                    .arg("next", next.from)
+                    .en(), true));
             }
         }
         if r.mix.iter().all(|(_, n)| *n == 0) {
-            out.push(problem(at, "rows", format!("{label}: give at least one type a weight."), true));
+            out.push(problem(at, "rows", label(
+                    Msg::new("creatures.check.waveNoWeightAfter", "Wave {{from}} and after: give at least one type a weight."),
+                    Msg::new("creatures.check.waveNoWeightOne", "Wave {{from}}: give at least one type a weight."),
+                    Msg::new("creatures.check.waveNoWeightRange", "Waves {{from}}-{{to}}: give at least one type a weight."),
+                )
+                .en(), true));
         }
         for (t, n) in &r.mix {
             if !known(t) && *n > 0 {
-                out.push(problem(at, "rows", format!("{label}: there's no creature type called {t}."), true));
+                out.push(problem(at, "rows", label(
+                        Msg::new("creatures.check.waveNoTypeAfter", "Wave {{from}} and after: there's no creature type called {{name}}."),
+                        Msg::new("creatures.check.waveNoTypeOne", "Wave {{from}}: there's no creature type called {{name}}."),
+                        Msg::new("creatures.check.waveNoTypeRange", "Waves {{from}}-{{to}}: there's no creature type called {{name}}."),
+                    )
+                    .arg("name", t)
+                    .en(), true));
             }
             if *n > 1000 {
-                out.push(problem(at, "rows", format!("{label}: weights go up to 1000."), true));
+                out.push(problem(at, "rows", label(
+                        Msg::new("creatures.check.waveWeightAfter", "Wave {{from}} and after: weights go up to 1000."),
+                        Msg::new("creatures.check.waveWeightOne", "Wave {{from}}: weights go up to 1000."),
+                        Msg::new("creatures.check.waveWeightRange", "Waves {{from}}-{{to}}: weights go up to 1000."),
+                    )
+                    .en(), true));
             }
         }
     }
     if rows.first().is_some_and(|r| r.from > 1) {
-        out.push(problem(at, "rows", "There's no line for wave 1: the mode's own mix plays until the first line.", false));
+        out.push(problem(at, "rows", Msg::new("creatures.check.noWaveOne", "There's no line for wave 1: the mode's own mix plays until the first line.").en(), false));
     }
     if !(0.1..=10.0).contains(&w.count_scale) || !(0.1..=10.0).contains(&w.hp_scale) {
-        out.push(problem(at, "count_scale", "Keep the scales between 0.1 and 10.", true));
+        out.push(problem(at, "count_scale", Msg::new("creatures.check.scales", "Keep the scales between 0.1 and 10.").en(), true));
     }
     out
 }
@@ -2089,7 +2134,7 @@ pub fn status(f: &Files) -> Result<Value, String> {
     let plain: Vec<Creature> = types.iter().filter(|r| !r.skipped).map(|r| r.t.clone()).collect();
     let mut problems = check_with(&plain, installed.len());
     for r in types.iter().filter(|r| r.skipped) {
-        problems.push(problem(&r.t.name, "", format!("{} is past the game's {MAX_TYPES} types: the game skips it.", r.t.name), false));
+        problems.push(problem(&r.t.name, "", Msg::new("creatures.check.pastMax", "{{name}} is past the game's {{max}} types: the game skips it.").arg("name", &r.t.name).arg("max", MAX_TYPES).en(), false));
     }
     Ok(json!({
         "game": f.label,
@@ -2182,8 +2227,14 @@ pub struct SaveReq {
 pub fn save(f: &Files, req: &SaveReq) -> Result<bool, String> {
     let errors: Vec<Problem> = check(&req.types).into_iter().filter(|p| p.error).collect();
     if let Some(first) = errors.first() {
-        let who = if first.at.is_empty() { String::new() } else { format!("{}: ", first.at) };
-        return Err(if errors.len() == 1 { format!("Not saved: {who}{}", first.text) } else { format!("Not saved: {who}{} (and {} more to fix)", first.text, errors.len() - 1) });
+        // (the check's own words as {{text}}: translated as a message of their own; 1.2)
+        let more = errors.len() - 1;
+        return Err(match (first.at.is_empty(), more) {
+            (true, 0) => crate::i18n::Msg::new("tools.creatures.notSaved", "Not saved: {{text}}").arg("text", &first.text).en(),
+            (false, 0) => crate::i18n::Msg::new("tools.creatures.notSavedType", "Not saved ({{name}}): {{text}}").arg("name", &first.at).arg("text", &first.text).en(),
+            (true, _) => crate::i18n::Msg::plural("tools.creatures.notSavedMore", "Not saved: {{text}} (and {{count}} more to fix)", "Not saved: {{text}} (and {{count}} more to fix)").arg("text", &first.text).count(more).en(),
+            (false, _) => crate::i18n::Msg::plural("tools.creatures.notSavedTypeMore", "Not saved ({{name}}): {{text}} (and {{count}} more to fix)", "Not saved ({{name}}): {{text}} (and {{count}} more to fix)").arg("name", &first.at).arg("text", &first.text).count(more).en(),
+        });
     }
     let old = read_text(&f.ini())?.unwrap_or_default();
     // (community items' blocks aren't the player's: set aside, written back as they were)
@@ -3050,10 +3101,10 @@ mod tests {
     fn a_player_model_is_warned_about() {
         let mut t = builtin("zombie").unwrap();
         t.name = "my_zombie".into();
-        assert!(!check(std::slice::from_ref(&t)).iter().any(|p| p.text == PLAYER_MODEL_WARNING));
+        assert!(!check(std::slice::from_ref(&t)).iter().any(|p| p.text == PLAYER_MODEL_WARNING.en()));
         t.model = "models/hgrunt.mdl models/player/gign/gign.mdl".into();
         let p = check(std::slice::from_ref(&t));
-        assert!(p.iter().any(|p| p.text == PLAYER_MODEL_WARNING && p.field == "model" && !p.error), "{p:?}");
+        assert!(p.iter().any(|p| p.text == PLAYER_MODEL_WARNING.en() && p.field == "model" && !p.error), "{p:?}");
     }
 
     #[test]

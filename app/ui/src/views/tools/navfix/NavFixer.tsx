@@ -1,4 +1,4 @@
-// Nav fixer (Beta): fix a map's bot nav by hand, the way cs_rats2's beams were fixed. Draw the
+// Nav fixer: fix a map's bot nav by hand, the way cs_rats2's beams were fixed. Draw the
 // areas the learner missed, link them (both ways, or one way for a drop), mark how bots move
 // on them, name them; the problems list says what's still wrong. Save, then rebuild the bots'
 // map knowledge, which is made for one nav.

@@ -567,3 +567,17 @@ Bot people archetypes: natural nicknames, sentence case (Dziwka od AWP, Gracz mi
 Mądrala z ławki for backseat gamer, Ragequiter, Przeciętny Kowalski, Stary wyjadacz, Nocny marek). Nationalities as
 nouns (Polak, Szwed). Creature summary line uses the colon form „Typ: {{what}}, duża wytrzymałość, porusza się
 szybko, …” so any noun's gender fits.
+
+## Studio checks, plugin diagnostics, quit dialog (2026-12-06)
+
+Unsaved changes Niezapisane zmiany · quitGuard.where.* carry their preposition („w edytorze map”, „w Studiu
+pluginów”, „na innej stronie”) so `text` is „Masz niezapisane zmiany {{what}}.” · Don't save Nie zapisuj ·
+Quit / Update / Restart without saving Wyjdź / Aktualizuj / Restartuj bez zapisu · recovery copy kopia ratunkowa ·
+draft szkic · Recover / Discard Przywróć / Odrzuć · Untitled Bez nazwy · bad or repeated id błędne albo
+powtórzone id · orphaned osierocone · plain punctuation zwykła interpunkcja · Run-time error Błąd w trakcie
+działania · crashed scrashował się · Problems list: `{{node}}` mid-sentence in „…” or after „node'a”, at the start
+„{{node}}: …”; `{{label}}` (pin/setting) in colon form „{{label}}: potrzebna liczba.” · `studio.check.what.*`
+are nominative nouns (Funkcja, Makro, Struktura, Własne zdarzenie) used as „{{what}} „X”: …”.
+Pawn diagnostics: array tablica · include file plik include · declaration deklaracja · expression wyrażenie ·
+statement instrukcja · tag tag · const const · deprecated przestarzałe · indentation wcięcie · forward / native
+forward / natyw · public function funkcja public · nesting zagnieżdżenie · brace klamra.

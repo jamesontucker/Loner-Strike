@@ -40,3 +40,16 @@ export const modPrefix = () => (MAC ? "⌘" : `${keyName("Ctrl")}+`);
 export function keysText(text: string): string {
   return text.replace(/(?:\b(?:Mod|Ctrl|Cmd|Shift|Alt)\+)+(?:[^\s/+,]+|\+)|\b(?:Esc|Delete|Backspace|Enter|Space|Tab|Home|End|Page Up|Page Down)\b/g, (m) => (m.includes("+") ? shortcut(m) : keyName(m)));
 }
+
+/** 1.2: the shortcuts a sentence names, for {{mod}}, {{save}} and the like in it: Ctrl and Alt
+ *  ("Strg" in German), or ⌘ and ⌥ on a Mac. */
+export const keyVars = () => ({
+  mod: MAC ? "⌘" : keyName("Ctrl"),
+  alt: MAC ? "⌥" : keyName("Alt"),
+  save: shortcut("Mod+S"),
+  compile: shortcut("Mod+Enter"),
+  undo: shortcut("Mod+Z"),
+  redo: shortcut("Mod+Shift+Z"),
+  copy: shortcut("Mod+C"),
+  paste: shortcut("Mod+V"),
+});

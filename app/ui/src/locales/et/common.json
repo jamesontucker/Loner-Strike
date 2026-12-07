@@ -181,5 +181,33 @@
   "optionsInfo": {
     "label": "{{name}}: mida iga valik tähendab",
     "current": "Valitud"
+  },
+  "quitGuard": {
+    "title": "Salvestamata muudatused",
+    "text": "Sul on salvestamata muudatusi: {{what}}.",
+    "ask": {
+      "quit": "Kas salvestada need enne väljumist?",
+      "update": "Kas salvestada need enne, kui rakendus uuendamiseks taaskäivitub?",
+      "restart": "Kas salvestada need enne, kui rakendus taaskäivitub?"
+    },
+    "cantSave": {
+      "quit": "Osa neist ei saa siit salvestada. Kas väljuda ikkagi?",
+      "update": "Osa neist ei saa siit salvestada. Kas taaskäivitada ja uuendada ikkagi?",
+      "restart": "Osa neist ei saa siit salvestada. Kas taaskäivitada ikkagi?"
+    },
+    "leaveAnyway": {
+      "quit": "Välju salvestamata",
+      "update": "Uuenda salvestamata",
+      "restart": "Taaskäivita salvestamata"
+    },
+    "dontSave": "Ära salvesta",
+    "saveFailed": "Kõike ei õnnestunud salvestada, seega jääb rakendus avatuks. Sinu muudatused on alles.",
+    "where": {
+      "editor": "kaardiredaktor",
+      "studio": "Mängurežiimide stuudio",
+      "plugins": "Pluginastuudio",
+      "creatures": "Olendistuudio",
+      "other": "teine leht"
+    }
   }
 }

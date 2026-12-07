@@ -342,3 +342,15 @@ Not translated because a safety hook blocks shell commands containing the SSH fo
   brand names in help text stay Latin (Counter-Strike, Condition Zero, Half-Life).
 - Lists inside one choice use · ("권총·방어구·수류탄"), since help texts list choices with commas.
 - Example lines said in game use curly “…”.
+
+## Settled in the 1.2 tools graduation batch (2026-12-06)
+
+- Quit guard: Unsaved changes 저장하지 않은 변경 사항 · Don't save 저장 안 함 · Quit/Update/Restart without saving
+  저장하지 않고 종료/업데이트/다시 시작. Drafts: recovery copy 복구 사본 · draft 임시 저장본 · Recover 복구 · Discard 버리기 ·
+  Untitled 제목 없음.
+- Studio checks: bad or repeated id ID가 잘못됐거나 중복 · orphaned 고아 핀 / 고아 설정 · plain punctuation 일반 문장 부호 ·
+  hidden copy 숨은 사본 · Test run steps "…하는 중" (no …) · run-time error 실행 중 오류 · crash 크래시됐어요.
+- Compiler explanations (plugins.diag): deprecated 더 이상 권장되지 않아요(deprecated) · tag 태그 · nesting 중첩 ·
+  stray 엉뚱한 · loose indentation 들여쓰기가 어긋나요 · forward/native/public/const/case/switch/default kept.
+- Wave ranges: "{{from}}웨이브", "{{from}}웨이브부터", "{{from}}~{{to}}웨이브". Shortcut placeholders: "저장은 {{save}}",
+  "{{mod}} 키를 누른 채" (no particle right after a key placeholder).

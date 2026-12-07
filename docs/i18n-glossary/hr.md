@@ -392,3 +392,18 @@ wave val · Shared control Zajedničko upravljanje · Health (tab) Stanje · Ove
   mapi (dative) · „solo“ instead of gendered „sam“ for the user.
 - **Game toasts with %s:** colon or carrier noun as in the app („Mapa %s dodana je u omiljene.“,
   „Već nominirano: %s.“, „%s: isključeno u ovom načinu“, „Kraj igre „%s“: …“).
+
+## Settled in the tools graduation batch (checks, compiler, drafts)
+
+- bad or repeated id neispravan ili ponovljen ID · orphaned (pin / setting) napušten / napuštena (as
+  `ops.orphaned*`) · interactable interaktivni objekt · deprecated (Pawn) zastarjelo · tag / include kept ·
+  run-time error pogreška pri izvođenju · stock maps standardne mape · gibs komadi (gibs).
+- Drafts: recovery copy kopija za oporavak · draft nacrt · Recover Vrati · Discard Odbaci · Untitled Bez
+  naziva. Kept line in colon form: „Kad se Loner-Strike zatvorio, sačuvane su nespremljene promjene:
+  {{name}}.“ (`draftName` nominative „tvoje vrste stvorenja“, `draftFiles` „{{count}} datoteka plugina“).
+- Quit dialog: Unsaved changes Nespremljene promjene · Don't save Ne spremaj · Quit without saving Izađi
+  bez spremanja; `where.*` in the locative („uređivaču mapa“, „Studiju načina igre“, „Studiju plugina“,
+  „Studiju stvorenja“, „drugoj stranici“) for „Imaš nespremljene promjene u {{what}}.“
+- `studio.check.what.the*` nominative, capitalized (start the sentence): Funkcija, Makro, Struktura,
+  Vlastiti događaj. `studio.gen.what.*` nominative, used in parentheses („Previše različitih datoteka
+  ({{what}}): {{count}}.“) or after „mora biti“ / „Ovdje ide“.

@@ -35,7 +35,7 @@
     }
   },
   "lonerStrikeCantFind": "Loner-Strike ve tvé hře zatím nenašel žádné mapy. Přidej nějaké přes Získat další nebo stránku Mapy a pak se vrať a nahlédni do nich.",
-  "makeOwnMapsModes": "Vytvoř vlastní mapy a režimy, připrav jakoukoli mapu pro boty a udělej si hru po svém. Editor map a studia jsou v betě.",
+  "makeOwnMapsModes": "Vytvoř vlastní mapy a režimy, připrav jakoukoli mapu pro boty a udělej si hru po svém.",
   "min": "{{round}} min",
   "minS": "{{floor}} min {{sec}} s",
   "sec": "{{sec}} s",

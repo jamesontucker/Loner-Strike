@@ -1032,7 +1032,6 @@
     "working": "Bezig…",
     "openingTheEditor": "Editor wordt geopend…",
     "mapEditor": "Mapeditor",
-    "beta": "Bèta",
     "throwItAway": "Weggooien",
     "newMap": "Nieuwe map",
     "openAProject": "Project openen",
@@ -1065,7 +1064,8 @@
     "stillOpen": "“{{name}}” is nog open.",
     "stillOpenDirty": "“{{name}}” is nog open (met niet-opgeslagen wijzigingen).",
     "backTo": "Terug naar {{name}}",
-    "openName": "{{name}} openen"
+    "openName": "{{name}} openen",
+    "autosaveFailed": "Automatisch opslaan is mislukt: {{reason}} Sla snel op, zodat je wijzigingen niet verloren gaan."
   },
   "marquee": {
     "howABoxPicksDrag": "Hoe een selectiekader selecteert: naar rechts slepen voor volledig binnen, naar links voor rakend (Auto), of altijd op één manier",
@@ -1093,7 +1093,6 @@
     "saveTheProject": "Project opslaan",
     "widthXDepthYHeight": "Breedte (x) × diepte (y) × hoogte (z) van de selectie",
     "cameraNavigation": "Cameranavigatie",
-    "beta": "Bèta",
     "findACommand": "Zoek een opdracht",
     "find": "Zoeken",
     "save": "Opslaan",

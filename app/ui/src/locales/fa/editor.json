@@ -1032,7 +1032,6 @@
     "working": "در حال انجام…",
     "openingTheEditor": "در حال باز کردن ویرایشگر…",
     "mapEditor": "ویرایشگر نقشه",
-    "beta": "بتا",
     "throwItAway": "دور انداختن",
     "newMap": "نقشهٔ جدید",
     "openAProject": "باز کردن پروژه",
@@ -1065,7 +1064,8 @@
     "stillOpen": "«{{name}}» هنوز باز است.",
     "stillOpenDirty": "«{{name}}» هنوز باز است (با تغییرات ذخیره‌نشده).",
     "backTo": "بازگشت به {{name}}",
-    "openName": "باز کردن {{name}}"
+    "openName": "باز کردن {{name}}",
+    "autosaveFailed": "ذخیرهٔ خودکار انجام نشد: {{reason}} زود ذخیره کن تا تغییراتت از دست نرود."
   },
   "marquee": {
     "howABoxPicksDrag": "جعبه چطور انتخاب می‌کند: کشیدن به راست برای کاملاً داخل، به چپ برای در تماس (خودکار)، یا همیشه یک‌جور",
@@ -1093,7 +1093,6 @@
     "saveTheProject": "ذخیرهٔ پروژه",
     "widthXDepthYHeight": "عرض (x) × عمق (y) × ارتفاع (z) انتخاب",
     "cameraNavigation": "حرکت دوربین",
-    "beta": "بتا",
     "findACommand": "پیدا کردن دستور",
     "find": "پیدا کردن",
     "save": "ذخیره",

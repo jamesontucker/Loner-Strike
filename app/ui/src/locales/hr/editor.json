@@ -1068,7 +1068,6 @@
     "working": "Obrada…",
     "openingTheEditor": "Otvaranje uređivača…",
     "mapEditor": "Uređivač mapa",
-    "beta": "Beta",
     "throwItAway": "Odbaci",
     "newMap": "Nova mapa",
     "openAProject": "Otvori projekt",
@@ -1101,7 +1100,8 @@
     "stillOpen": "Mapa „{{name}}“ je još otvorena.",
     "stillOpenDirty": "Mapa „{{name}}“ je još otvorena (s nespremljenim promjenama).",
     "backTo": "Natrag na {{name}}",
-    "openName": "Otvori {{name}}"
+    "openName": "Otvori {{name}}",
+    "autosaveFailed": "Automatsko spremanje nije uspjelo: {{reason}} Spremi uskoro da ne izgubiš promjene."
   },
   "marquee": {
     "howABoxPicksDrag": "Kako okvir bira: povuci udesno za potpuno unutra, ulijevo za dodir (Auto) ili uvijek na jedan način",
@@ -1129,7 +1129,6 @@
     "saveTheProject": "Spremi projekt",
     "widthXDepthYHeight": "Širina (x) × dubina (y) × visina (z) odabranog",
     "cameraNavigation": "Navigacija kamere",
-    "beta": "Beta",
     "findACommand": "Pronađi naredbu",
     "find": "Traži",
     "save": "Spremi",

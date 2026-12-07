@@ -183,5 +183,33 @@
   "optionsInfo": {
     "label": "{{name}}: co oznacza każda opcja",
     "current": "Wybrane"
+  },
+  "quitGuard": {
+    "title": "Niezapisane zmiany",
+    "text": "Masz niezapisane zmiany {{what}}.",
+    "ask": {
+      "quit": "Zapisać je przed wyjściem?",
+      "update": "Zapisać je, zanim aplikacja zrestartuje się do aktualizacji?",
+      "restart": "Zapisać je przed restartem aplikacji?"
+    },
+    "cantSave": {
+      "quit": "Części z nich nie da się zapisać stąd. Wyjść mimo to?",
+      "update": "Części z nich nie da się zapisać stąd. Zrestartować i zaktualizować mimo to?",
+      "restart": "Części z nich nie da się zapisać stąd. Zrestartować mimo to?"
+    },
+    "leaveAnyway": {
+      "quit": "Wyjdź bez zapisu",
+      "update": "Aktualizuj bez zapisu",
+      "restart": "Restartuj bez zapisu"
+    },
+    "dontSave": "Nie zapisuj",
+    "saveFailed": "Nie wszystko udało się zapisać, więc aplikacja zostaje otwarta. Twoje zmiany nadal tu są.",
+    "where": {
+      "editor": "w edytorze map",
+      "studio": "w Studiu trybów gry",
+      "plugins": "w Studiu pluginów",
+      "creatures": "w Studiu stworów",
+      "other": "na innej stronie"
+    }
   }
 }

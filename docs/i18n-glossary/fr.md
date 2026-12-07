@@ -542,3 +542,12 @@ ce nœud." · "Goes on when it's done." "Continue une fois terminé." · "Option
 | Pick Random / Find (nodes) | Choisir… au hasard / Chercher… | |
 | Hammer mouse-look key | W | physical KeyZ on AZERTY |
 | date in a sentence ({{whenText}}) | parentheses: « la version ({{whenText}}) » | whenText can be « Aujourd'hui à 14:05 » |
+| wire X into Y (Studio checks) | brancher X sur Y / « branché » | as nodes.json pins (« Le joueur branché ») |
+| interactable | objet interactif | |
+| bad or repeated id | id invalide ou en double | |
+| Studio checks: node titles | quoted « … » when multi-word (« Délai redéclenchable », « Bots : offre ») | |
+| recovery copy / draft / Recover / Discard | copie de récupération / brouillon / Récupérer / Jeter | toolsCommon:drafts |
+| unsaved changes (quit dialog) | modifications non enregistrées; quitGuard.where.* carry the preposition (« dans l'éditeur de maps ») | |
+| run-time error / crashed | erreur d'exécution / a crashé | |
+| stock maps | maps de base | |
+| AMXX compiler diag: array / tag / deprecated | tableau / tag / obsolète | |

@@ -35,7 +35,7 @@
     }
   },
   "lonerStrikeCantFind": "Loner-Strike chưa tìm thấy map nào trong game của bạn. Thêm vài map từ “Tải thêm” hoặc trang Map, rồi quay lại để xem bên trong.",
-  "makeOwnMapsModes": "Tự làm map và chế độ, chuẩn bị map bất kỳ cho bot, và biến game thành của bạn. Trình sửa map và các studio đang ở bản beta.",
+  "makeOwnMapsModes": "Tự làm map và chế độ, chuẩn bị map bất kỳ cho bot, và biến game thành của bạn.",
   "min": "{{round}} phút",
   "minS": "{{floor}} phút {{sec}} giây",
   "sec": "{{sec}} giây",

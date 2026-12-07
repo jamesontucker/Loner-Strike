@@ -537,5 +537,6 @@
     "barnacleHow": "Karta muharriri: «O‘yin jarayoni» > «Komponentlar» > «Maxluqlar» > «Barnacle» yoki ls_barnacle entity. Uni aynan shift ostiga joylang.",
     "creatureHow": "Karta muharriri: «O‘yin jarayoni» > «Komponentlar» > «Maxluqlar» > turi «{{display}}» bo‘lgan «Maxluq» yoki type qiymati {{name}} bo‘lgan ls_creature entity. Bo‘sh sozlamalar turning o‘zinikini ishlatadi (turni yuqorida tahrirlang)."
   },
-  "windUp": "Siltanish"
+  "windUp": "Siltanish",
+  "draftName": "maxluq turlaringiz"
 }

@@ -596,5 +596,14 @@
     "checking": "მოწმდება…"
   },
   "hintFacingAny": "ნებისმიერი",
-  "hintButtonNearest": "უახლოესი"
+  "hintButtonNearest": "უახლოესი",
+  "drafts": {
+    "kept": "Loner-Strike-ის დახურვისას შეუნახავი ცვლილებები შენარჩუნდა: {{name}}.",
+    "keptWhen": "Loner-Strike-ის დახურვისას შეუნახავი ცვლილებები შენარჩუნდა: {{name}} ({{when}}).",
+    "recover": "აღდგენა",
+    "recovering": "აღდგება…",
+    "discard": "გაუქმება",
+    "untitled": "უსათაურო",
+    "writeFailed": "შეუნახავი ცვლილებების აღდგენის ასლის შექმნა ვერ მოხერხდა: {{reason}} შეინახე მალე, რომ არ დაიკარგოს."
+  }
 }

@@ -14,6 +14,7 @@
 
 use super::{pawn_str, Gen, Out};
 use crate::tools::studio::graph::{valid_path, Graph, Problem, View};
+use crate::i18n::Msg;
 use serde_json::Value;
 use std::cell::RefCell;
 use std::collections::BTreeSet;
@@ -124,12 +125,12 @@ pub fn valid_asset(kind: &str, s: &str) -> bool {
 }
 
 /// What the Problems message says a file of this kind must be.
-pub fn asset_rule(kind: &str) -> &'static str {
+pub fn asset_rule(kind: &str) -> String {
     match kind {
-        "model" => "a model file (models/….mdl)",
-        "sprite" => "a sprite file (sprites/….spr)",
-        "sound" => "a sound file from inside sound/ (….wav, without sound/)",
-        _ => "a model (models/….mdl) or a sprite (sprites/….spr)",
+        "model" => Msg::new("studio.gen.what.modelFile", "a model file (models/….mdl)").en(),
+        "sprite" => Msg::new("studio.gen.what.spriteFile", "a sprite file (sprites/….spr)").en(),
+        "sound" => Msg::new("studio.gen.what.soundFile", "a sound file from inside sound/ (….wav, without sound/)").en(),
+        _ => Msg::new("studio.gen.what.modelOrSprite", "a model (models/….mdl) or a sprite (sprites/….spr)").en(),
     }
 }
 
@@ -330,11 +331,11 @@ pub(crate) fn problems(g: &Graph, v: &View, p: &mut Vec<Problem>) {
             }
         }
     }
-    for (what, n, warn) in [("models and sprites", models.len(), WARN_MODELS), ("sounds", sounds.len(), WARN_SOUNDS)] {
+    for (what, n, warn) in [(Msg::new("studio.gen.what.modelsAndSprites", "models and sprites").en(), models.len(), WARN_MODELS), (Msg::new("studio.gen.what.sounds", "sounds").en(), sounds.len(), WARN_SOUNDS)] {
         if n > CAP {
-            p.push(prob("error", None, None, format!("Too many different {what} ({n}): the game would stop loading the map. Use at most {CAP}, or reuse them.")));
+            p.push(prob("error", None, None, Msg::new("studio.gen.tooManyDifferentFiles", "Too many different {{what}} ({{count}}): the game would stop loading the map. Use at most {{max}}, or reuse them.").arg("what", &what).arg("count", n).arg("max", CAP).en()));
         } else if n > warn {
-            p.push(prob("warning", None, None, format!("This mode loads {n} {what}. The game stops at 512 with the map's own and other plugins'; keep a mode under {warn}.")));
+            p.push(prob("warning", None, None, Msg::new("studio.gen.modeLoadsManyFiles", "This mode loads {{count}} {{what}}. The game stops at 512 with the map's own and other plugins'; keep a mode under {{max}}.").arg("count", n).arg("what", &what).arg("max", warn).en()));
         }
     }
     for n in &g.nodes {
@@ -344,7 +345,7 @@ pub(crate) fn problems(g: &Graph, v: &View, p: &mut Vec<Problem>) {
         if let Some((src, pin)) = v.data_source(&n.id, "file") {
             let t = v.out_type(src, pin).unwrap_or_default();
             if !is_type(&t) {
-                p.push(prob("error", Some(&n.id), Some("file"), format!("File Name Of takes a Model, Sprite or Sound; this is {}.", v.type_label(&t))));
+                p.push(prob("error", Some(&n.id), Some("file"), Msg::new("studio.gen.fileNameOfTakes", "File Name Of takes a Model, Sprite or Sound; this is {{type}}.").arg("type", v.type_label(&t)).en()));
             }
         }
     }
@@ -355,7 +356,7 @@ pub(crate) fn problems(g: &Graph, v: &View, p: &mut Vec<Problem>) {
         }
         let set = g.nodes.iter().any(|n| n.params.get("var").and_then(Value::as_str) == Some(x.id.as_str()) && n.kind != "var.get");
         if !set {
-            p.push(prob("warning", None, None, format!("\u{201c}{}\u{201d} is empty and nothing sets it: anything that uses it does nothing.", x.name)));
+            p.push(prob("warning", None, None, Msg::new("studio.gen.fileVariableEmpty", "“{{name}}” is empty and nothing sets it: anything that uses it does nothing.").arg("name", &x.name).en()));
         }
     }
 }
@@ -372,7 +373,7 @@ pub(crate) fn check_param(kind: &str, label: &str, v: &Value, may_be_empty: bool
         // (a sound setting saved with sound/ in front: the plugin always took it off)
         Some(s) if ty == "sound" && s.get(..6).is_some_and(|p| p.eq_ignore_ascii_case("sound/")) && s.get(6..).is_some_and(|r| valid_asset(ty, r)) => Ok(()),
         Some(s) if !s.is_empty() && valid_asset(ty, s) => Ok(()),
-        _ => Err(format!("{label} must be {}, up to 64 letters, digits, _ - . or /.", asset_rule(ty))),
+        _ => Err(Msg::new("studio.gen.assetMustBe", "{{label}} must be {{what}}, up to 64 letters, digits, _ - . or /.").arg("label", label).arg("what", asset_rule(ty)).en()),
     })
 }
 

@@ -1,4 +1,4 @@
-// Textures & models (Tools, Beta): every texture in the game's WADs and inside its maps,
+// Textures & models (Tools): every texture in the game's WADs and inside its maps,
 // every model in 3D, and adding your own or getting more from GameBanana.
 
 import { useState } from "react";

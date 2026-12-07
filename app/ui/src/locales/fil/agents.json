@@ -19,7 +19,7 @@
   "copyFailed": "Hindi makopya. Piliin ang text at kopyahin nang mano-mano.",
   "didnTWork": "Hindi gumana",
   "done": "Tapos",
-  "intro": "Payagan ang mga coding agent gaya ng Claude Code na gamitin ang Tools (Beta) ng Loner-Strike: magbasa ng map, i-check ang mga ito para sa mga bot, mag-build sa map editor, mag-ayos ng nav, patakbuhin ang mga server mo. Ang mga program lang sa computer na ito na may token ang makakakonekta.",
+  "intro": "Payagan ang mga coding agent gaya ng Claude Code na gamitin ang Tools ng Loner-Strike: magbasa ng map, i-check ang mga ito para sa mga bot, mag-build sa map editor, mag-ayos ng nav, patakbuhin ang mga server mo. Ang mga program lang sa computer na ito na may token ang makakakonekta.",
   "limits": {
     "secrets": "Hindi kailanman ipinapakita sa mga agent ang mga password, token at key.",
     "text": "Kaya ng mga agent ang kaya mo sa app, sa parehong patakaran ng mga page. Tatanungin ka muna dito bago ang anumang nagde-delete, nag-aalis, nagki-kick o nagba-ban, naghihinto ng server na may naglalaro, nagsasara ng game mo, o nagiging public o online. Sa iyo lang ang mga ito:",

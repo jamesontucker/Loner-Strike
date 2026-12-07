@@ -564,5 +564,14 @@
     "checking": "Kontrol ediliyor…"
   },
   "hintFacingAny": "herhangi",
-  "hintButtonNearest": "en yakın"
+  "hintButtonNearest": "en yakın",
+  "drafts": {
+    "kept": "Loner-Strike kapanırken saklanan kaydedilmemiş değişiklikler var: {{name}}.",
+    "keptWhen": "Loner-Strike kapanırken saklanan kaydedilmemiş değişiklikler var: {{name}} ({{when}}).",
+    "recover": "Kurtar",
+    "recovering": "Kurtarılıyor…",
+    "discard": "Sil",
+    "untitled": "Adsız",
+    "writeFailed": "Kaydedilmemiş değişikliklerin için kurtarma kopyası tutulamadı: {{reason}} Kaybolmasınlar diye birazdan kaydet."
+  }
 }

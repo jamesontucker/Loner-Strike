@@ -1032,7 +1032,6 @@
     "working": "Γίνεται επεξεργασία…",
     "openingTheEditor": "Άνοιγμα του επεξεργαστή…",
     "mapEditor": "Επεξεργαστής maps",
-    "beta": "Beta",
     "throwItAway": "Απόρριψη",
     "newMap": "Νέο map",
     "openAProject": "Άνοιγμα project",
@@ -1065,7 +1064,8 @@
     "stillOpen": "Το «{{name}}» είναι ακόμα ανοιχτό.",
     "stillOpenDirty": "Το «{{name}}» είναι ακόμα ανοιχτό (με μη αποθηκευμένες αλλαγές).",
     "backTo": "Πίσω στο {{name}}",
-    "openName": "Άνοιγμα: {{name}}"
+    "openName": "Άνοιγμα: {{name}}",
+    "autosaveFailed": "Η αυτόματη αποθήκευση απέτυχε: {{reason}} Αποθήκευσε σύντομα για να μη χαθούν οι αλλαγές σου."
   },
   "marquee": {
     "howABoxPicksDrag": "Πώς επιλέγει ένα κουτί: σύρε δεξιά για «Πλήρως μέσα», αριστερά για «Αγγίζει» (Αυτόματο), ή πάντα με έναν τρόπο",
@@ -1093,7 +1093,6 @@
     "saveTheProject": "Αποθήκευση του project",
     "widthXDepthYHeight": "Πλάτος (x) × βάθος (y) × ύψος (z) της επιλογής",
     "cameraNavigation": "Πλοήγηση κάμερας",
-    "beta": "Beta",
     "findACommand": "Εύρεση εντολής",
     "find": "Εύρεση",
     "save": "Αποθήκευση",

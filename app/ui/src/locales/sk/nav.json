@@ -32,7 +32,6 @@
     "tools": "Nástroje",
     "app": "Aplikácia"
   },
-  "beta": "Beta",
   "funTitle": "Zábava a efekty",
   "needsHostedGame": "Potrebuje hru, ktorú hostuješ",
   "needsGame": "Potrebuje hru",
@@ -70,7 +69,8 @@
     "install": "Nainštalovať",
     "restarting": "Reštartovanie…",
     "installing": "Inštalácia…",
-    "hide": "Skryť do ďalšej aktualizácie"
+    "hide": "Skryť do ďalšej aktualizácie",
+    "offer": "Vyšiel Loner-Strike {{version}} (máš {{current}}). Nainštalovať teraz? Aplikácia sa po dokončení reštartuje."
   },
   "attention": {
     "servers": "Na kontrolu: {{n}} (servery s čakajúcou aktualizáciou, neodpovedajúce, zastavené pádom, nedokončené alebo čakajúce na reštart)",

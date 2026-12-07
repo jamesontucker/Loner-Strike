@@ -996,7 +996,6 @@
     "working": "İşleniyor…",
     "openingTheEditor": "Editör açılıyor…",
     "mapEditor": "Harita editörü",
-    "beta": "Beta",
     "throwItAway": "Çöpe at",
     "newMap": "Yeni harita",
     "openAProject": "Proje aç",
@@ -1029,7 +1028,8 @@
     "stillOpen": "“{{name}}” hâlâ açık.",
     "stillOpenDirty": "“{{name}}” hâlâ açık (kaydedilmemiş değişikliklerle).",
     "backTo": "Geri dön: {{name}}",
-    "openName": "Aç: {{name}}"
+    "openName": "Aç: {{name}}",
+    "autosaveFailed": "Otomatik kayıt çalışmadı: {{reason}} Değişikliklerin kaybolmasın diye birazdan kaydet."
   },
   "marquee": {
     "howABoxPicksDrag": "Kutunun nasıl seçtiği: tamamen içindekiler için sağa, değenler için sola sürükle (Otomatik) ya da hep tek yönlü",
@@ -1057,7 +1057,6 @@
     "saveTheProject": "Projeyi kaydet",
     "widthXDepthYHeight": "Seçilenin genişliği (x) × derinliği (y) × yüksekliği (z)",
     "cameraNavigation": "Kamera hareketi",
-    "beta": "Beta",
     "findACommand": "Komut bul",
     "find": "Bul",
     "save": "Kaydet",

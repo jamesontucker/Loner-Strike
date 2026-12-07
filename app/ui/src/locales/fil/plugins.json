@@ -3,7 +3,7 @@
   "cancel": "Kanselahin",
   "changedLonerStrikesVersion": ", binago mula sa bersyon ng Loner-Strike",
   "changedLonerStrikesVersionAlt": "Binago mula sa bersyon ng Loner-Strike",
-  "checkCompilerCtrlEnter": "I-check ito gamit ang compiler (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "I-check ito gamit ang compiler ({{compile}})",
   "clear": "I-clear",
   "close": "Isara",
   "compile": "I-compile",
@@ -141,7 +141,7 @@
   "renaming": "Pinapalitan ang pangalan…",
   "deleteNote": "I-delete",
   "myPlugins": "Mga plugin ko",
-  "ctrlSSavesCtrl": "Nagse-save ang Ctrl/⌘+S, nagko-compile ang Ctrl/⌘+Enter. I-hover ang function para makita ang ginagawa nito; mag-type para sa mga suhestiyon.",
+  "ctrlSSavesCtrl": "Nagse-save ang {{save}}, nagko-compile ang {{compile}}. I-hover ang function para makita ang ginagawa nito; mag-type para sa mga suhestiyon.",
   "smaFilePostYourself": "Ang .sma file, para ikaw mismo ang mag-post",
   "emptyPlugin": "Blangkong plugin",
   "basicsNamePluginInit": "Basics lang: pangalan at plugin_init.",
@@ -176,7 +176,7 @@
     "game": "Mga plugin ng game",
     "include": "Mga include file"
   },
-  "barInfo": "Kapag nag-save, itinatabi ang naunang bersyon (History). Chine-check ito ng “I-compile”; inilalagay ito ng “Subukan sa game ko” sa game mo at nire-restart ang map. Nagse-save ang Ctrl/⌘+S, nagko-compile ang Ctrl/⌘+Enter.",
+  "barInfo": "Kapag nag-save, itinatabi ang naunang bersyon (History). Chine-check ito ng “I-compile”; inilalagay ito ng “Subukan sa game ko” sa game mo at nire-restart ang map. Nagse-save ang {{save}}, nagko-compile ang {{compile}}.",
   "noHistory": "Wala pang naunang bersyon: itinatabi sila simula sa unang pag-save ng file dito.",
   "communityShareNote": "Hindi tumatanggap ng plugin ang Komunidad. Para mag-share ng isa, ikaw mismo ang mag-post ng .sma nito sa GameBanana o AlliedModders ({{show}} sa “Iba pa”). Para mag-share ng mode dito, gawin ito sa <studio>Game Mode Studio</studio>.",
   "wholePlugin": "buong plugin",
@@ -253,5 +253,7 @@
     "snippet": "snippet",
     "searchEveryFunction": "hanapin ang bawat function",
     "definedOnLine": "Naka-define sa linya {{line}} ng file na ito."
-  }
+  },
+  "draftFiles_one": "{{count}} plugin file",
+  "draftFiles_other": "{{count}} plugin file"
 }

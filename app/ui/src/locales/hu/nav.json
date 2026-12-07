@@ -32,7 +32,6 @@
     "tools": "Eszközök",
     "app": "App"
   },
-  "beta": "Béta",
   "funTitle": "Fun és effektek",
   "needsHostedGame": "Saját hostolt játék kell hozzá",
   "needsGame": "Futó játék kell hozzá",
@@ -70,7 +69,8 @@
     "install": "Telepítés",
     "restarting": "Újraindítás…",
     "installing": "Telepítés…",
-    "hide": "Elrejtés a következő frissítésig"
+    "hide": "Elrejtés a következő frissítésig",
+    "offer": "Megjelent a Loner-Strike {{version}} (neked ez van: {{current}}). Telepíted most? Ha kész, az app újraindul."
   },
   "attention": {
     "servers": "{{n}} megnézendő: szerverek, amelyekre frissítés vár, nem válaszolnak, összeomlás miatt leálltak, nincs befejezve a beállításuk vagy újraindításra várnak",

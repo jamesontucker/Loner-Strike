@@ -3,7 +3,7 @@
   "cancel": "キャンセル",
   "changedLonerStrikesVersion": "、Loner-Strikeの版から変更あり",
   "changedLonerStrikesVersionAlt": "Loner-Strikeの版から変更あり",
-  "checkCompilerCtrlEnter": "コンパイラーで確認（Ctrl/⌘+Enter）",
+  "checkCompilerCtrlEnter": "コンパイラーで確認（{{compile}}）",
   "clear": "クリア",
   "close": "閉じる",
   "compile": "コンパイル",
@@ -138,7 +138,7 @@
   "renaming": "名前を変更中…",
   "deleteNote": "削除",
   "myPlugins": "マイプラグイン",
-  "ctrlSSavesCtrl": "Ctrl/⌘+Sで保存、Ctrl/⌘+Enterでコンパイル。関数にカーソルを合わせると説明が、入力すると候補が表示されます。",
+  "ctrlSSavesCtrl": "{{save}}で保存、{{compile}}でコンパイル。関数にカーソルを合わせると説明が、入力すると候補が表示されます。",
   "smaFilePostYourself": ".smaファイル（自分で投稿する用）",
   "emptyPlugin": "空のプラグイン",
   "basicsNamePluginInit": "基本だけ：名前とplugin_init。",
@@ -172,7 +172,7 @@
     "game": "ゲームのプラグイン",
     "include": "includeファイル"
   },
-  "barInfo": "保存すると直前の版が残ります（履歴）。「コンパイル」で確認し、「ゲームで試す」でゲームに入れてマップを再起動します。Ctrl/⌘+Sで保存、Ctrl/⌘+Enterでコンパイル。",
+  "barInfo": "保存すると直前の版が残ります（履歴）。「コンパイル」で確認し、「ゲームで試す」でゲームに入れてマップを再起動します。{{save}}で保存、{{compile}}でコンパイル。",
   "noHistory": "以前のバージョンはまだありません。ここで初めてファイルを保存したときから保存されます。",
   "communityShareNote": "コミュニティではプラグインを扱っていません。共有するには、.smaを自分でGameBananaかAlliedModdersに投稿してください（「その他」の「{{show}}」）。ここでモードを共有するには、<studio>ゲームモードスタジオ</studio>で作成してください。",
   "wholePlugin": "プラグイン全体",
@@ -249,5 +249,6 @@
     "snippet": "スニペット",
     "searchEveryFunction": "すべての関数を検索",
     "definedOnLine": "このファイルの{{line}}行目で定義されています。"
-  }
+  },
+  "draftFiles_other": "プラグインファイル{{count}}個"
 }

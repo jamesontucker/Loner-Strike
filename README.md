@@ -22,7 +22,7 @@ A free desktop app that sets up Counter-Strike 1.6 and Condition Zero like an ol
 - 32 modes: community classics patched for bots, plus Jailbreak, Racing, Last Stand and Battle Royale, made here ([all modes](https://lonerstrike.com/docs#modes))
 - 27 fun maps installed and thousands more from GameBanana, checked before they're installed
 
-**Make** (Beta)
+**Make**
 - Map editor: brushes and entities in 3D, live checks, Hammer, J.A.C.K. and TrenchBroom import, F5 to playtest with bots
 - Game Mode Studio: modes from typed node graphs, playtested with bots and debugged live in the game
 - Creature Studio for creatures and waves, and Plugin Studio for AMX Mod X plugins

@@ -280,7 +280,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <ul>
     <li><b>Your own copy of Counter-Strike 1.6 or Condition Zero</b> (bring your own game: Loner-Strike never includes or downloads it). Copies from before Valve's 2013 update can't run the mods (<a href="#old-copy">why</a>).</li>
     <li>Condition Zero's stock tutor tips are off on Loner-Strike servers (a mode's own hints still show); <code>ls_cz_tutor 1</code> turns them back on.</li>
-    <li><b>Windows 10 or 11</b>, <b>a Mac</b> with the Windows version of Steam and the game in CrossOver (<a href="#mac">Mac setup</a>), or <b>64-bit Linux</b> and the <b>Steam Deck</b> (beta, <a href="#linux">Linux setup</a>).</li>
+    <li><b>Windows 10 or 11</b>, <b>a Mac</b> with the Windows version of Steam and the game in CrossOver (<a href="#mac">Mac setup</a>), or <b>64-bit Linux</b> and the <b>Steam Deck</b> (<a href="#linux">Linux setup</a>).</li>
   </ul>
   <h2 id="install">Install</h2>
   <ol>
@@ -297,7 +297,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <li>Open Loner-Strike. It finds Steam in your bottles, and asks which one if there are several.</li>
   </ol>
   <p>A folder you pick by hand must be inside the bottle's <code>drive_c</code>. With Parallels, install the Windows version of Loner-Strike inside Windows instead.</p>
-  <h2 id="linux" data-keywords="linux steam deck steamos proton ubuntu mint fedora arch appimage deb rpm">Linux and the Steam Deck (beta)</h2>
+  <h2 id="linux" data-keywords="linux steam deck steamos proton ubuntu mint fedora arch appimage deb rpm">Linux and the Steam Deck</h2>
   <p>Loner-Strike works with Steam's own Counter-Strike on Linux, the native version or the Windows one through Proton:</p>
   <ol>
     <li>Download one of these from <a href="/#get">lonerstrike.com</a>:
@@ -310,7 +310,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <li>Press Play.</li>
   </ol>
   <p><b>Native or Proton.</b> Setup puts in the mods for both, so you can switch any time: in Steam, right-click Counter-Strike, Properties, Compatibility. The native version has open crash reports in online play; if it crashes on you, try Proton.</p>
-  <p><b>Steam Deck.</b> Run setup in desktop mode (hold the power button, Switch to Desktop), then go back to Game Mode and start Counter-Strike as usual: the modes and bots come with it. The menus are on <span class="kbd">F3</span> and <span class="kbd">F4</span>: map two spare buttons (the back grips work well) to those keys in the game's controller settings.</p>
+  <p><b>Steam Deck.</b> Run setup in desktop mode (hold the power button, Switch to Desktop), then go back to Game Mode and start Counter-Strike as usual: the modes and bots come with it. The menus are on <span class="kbd">F3</span> and <span class="kbd">F4</span>: map two spare buttons (the back grips work well) to those keys in the game's controller settings. The tools (the map editor and the studios) are for desktop mode, with a mouse and keyboard; playing works in Game Mode too.</p>
   <p><b>Good to know.</b></p>
   <ul>
     <li>Servers on your computer run Valve's Linux server, and the map editor's compiler runs natively (it needs Ubuntu 20.04, Debian 11 or newer).</li>
@@ -919,7 +919,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
 <section class="topic" id="tools" data-group="Create">
   <p class="crumb">Create</p>
   <h1>The Tools</h1>
-  <p class="lead">Everything for making things, under <b>Tools</b> in the app's sidebar. The map editor, Game Mode Studio, Creature Studio and Plugin Studio are marked <b>Beta</b> while they settle in.</p>
+  <p class="lead">Everything for making things, under <b>Tools</b> in the app's sidebar.</p>
   <figure class="shot">
     <picture><source srcset="img/1.0/tools.webp" type="image/webp"><img src="img/1.0/tools.png" alt="The Tools page: cards for every tool, grouped Create, Map tools, Personalize, Watch and inspect, and Share" width="1440" height="900" loading="lazy"></picture>
     <figcaption>Tools, with a card for each one.</figcaption>
@@ -943,7 +943,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <li>A tool opens on the map you last used it on.</li>
   </ul>
   <h2 id="tools-safe">Your files are backed up</h2>
-  <p>Tools back up game files before changing them; most have <b>Put back the previous file</b> in <b>More</b>. While the map editor and the studios are in beta, keep your own copy of work you care about, and tell us on <a href="/discord">Discord</a> when something's off.</p>
+  <p>Tools back up game files before changing them; most have <b>Put back the previous file</b> in <b>More</b>. Keep your own copy of work you care about, and tell us on <a href="/discord">Discord</a> when something's off.</p>
 </section>
 
 <section class="topic" id="map-editor" data-group="Create">
@@ -2558,7 +2558,7 @@ args = ["--mcp-stdio"]</code></pre>
   <p><b>Playtest</b> waits until <b>Problems</b> is empty: click each to go to its node. If nothing happens, check the events are wired (a node only runs when a wire leads to it).</p>
   <h2 id="plugin-compile" data-keywords="compiler amxx error sma include" data-short="Plugin won't compile">A plugin won't compile <a class="anchor" href="#plugin-compile" aria-label="Link to this">#</a></h2>
   <p>Errors under <b>Problems</b> are explained and marked on their lines. "Couldn't find your game's install to run the compiler" means Loner-Strike isn't set up in the game yet: run setup first.</p>
-  <h2 id="tools-report" data-keywords="bug report beta" data-short="Report a tools bug">Something else is off <a class="anchor" href="#tools-report" aria-label="Link to this">#</a></h2>
+  <h2 id="tools-report" data-keywords="bug report" data-short="Report a tools bug">Something else is off <a class="anchor" href="#tools-report" aria-label="Link to this">#</a></h2>
   <p>Tell us on <a href="/discord">Discord</a> or in a <a href="https://github.com/jamesontucker/Loner-Strike/issues">GitHub issue</a>, with <a href="#diagnostics">diagnostics</a> and the map or mode if you can share it.</p>
 </section>
 
@@ -2583,8 +2583,6 @@ args = ["--mcp-stdio"]</code></pre>
   </ul>
   <h2 id="tools-mac">Do the tools work on a Mac or Linux? <a class="anchor" href="#tools-mac" aria-label="Link to this">#</a></h2>
   <p>Yes, all of them. On a Mac the map compiler runs through CrossOver, in your game's bottle; on Linux it runs natively (<a href="#linux">more</a>).</p>
-  <h2 id="tools-beta">What does Beta mean on the tools? <a class="anchor" href="#tools-beta" aria-label="Link to this">#</a></h2>
-  <p>The map editor, Game Mode Studio, Creature Studio and Plugin Studio are new and still settling in (<a href="#tools-safe">more</a>). The other tools are out of beta.</p>
   <h2 id="where-files">Where are its files? <a class="anchor" href="#where-files" aria-label="Link to this">#</a></h2>
   <p>Settings › <b>Storage</b> (where you can also clear downloads) and <b>Servers folder</b>.</p>
   <h2 id="diagnostics">Still stuck? Send diagnostics <a class="anchor" href="#diagnostics" aria-label="Link to this">#</a></h2>

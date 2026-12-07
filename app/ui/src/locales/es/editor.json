@@ -1068,7 +1068,6 @@
     "working": "Trabajando…",
     "openingTheEditor": "Abriendo el editor…",
     "mapEditor": "Editor de mapas",
-    "beta": "Beta",
     "throwItAway": "Descartarlo",
     "newMap": "Nuevo mapa",
     "openAProject": "Abrir un proyecto",
@@ -1101,7 +1100,8 @@
     "stillOpen": "\"{{name}}\" sigue abierto.",
     "stillOpenDirty": "\"{{name}}\" sigue abierto (con cambios sin guardar).",
     "backTo": "Volver a {{name}}",
-    "openName": "Abrir {{name}}"
+    "openName": "Abrir {{name}}",
+    "autosaveFailed": "El autoguardado no funcionó: {{reason}} Guarda pronto para no perder tus cambios."
   },
   "marquee": {
     "howABoxPicksDrag": "Cómo selecciona una caja: arrastra a la derecha para lo que queda completamente dentro, a la izquierda para lo que toca (Auto), o siempre de una forma",
@@ -1129,7 +1129,6 @@
     "saveTheProject": "Guardar el proyecto",
     "widthXDepthYHeight": "Ancho (x) × profundidad (y) × alto (z) de la selección",
     "cameraNavigation": "Navegación de cámara",
-    "beta": "Beta",
     "findACommand": "Buscar un comando",
     "find": "Buscar",
     "save": "Guardar",

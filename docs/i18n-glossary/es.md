@@ -688,3 +688,12 @@ Bot people archetypes are short masculine nicknames as players say them: Habitua
 callado, Uno del montón, Picado (salty), Copiloto molesto (backseat gamer), Adicto a la AWP,
 Clutchero, Rata de LAN; CS slang kept: Lurker, Camper, Tryhard, Rager, Rage quitter, Coach,
 Leetspeak. Cheat names stay English (wallhack, aimbot, no recoil...).
+| wire X into Y (Studio checks) | conectar X a Y / "conectado" | as nodes.json pins ("El jugador conectado") |
+| (node) runs | se ejecuta | not "corre" (a creature "corre") |
+| bad or repeated id | id inválido o repetido | |
+| recovery copy / draft / Recover / Discard | copia de recuperación / borrador / Recuperar / Descartar | toolsCommon:drafts |
+| unsaved changes (quit dialog) | cambios sin guardar; quitGuard.where.* carry the preposition ("en el Editor de mapas") | |
+| run-time error / crashed (server) | error en ejecución / crasheó | |
+| stock maps | mapas originales | |
+| AMXX compiler diag: array / tag / deprecated / indentation | array / tag / obsoleto / sangría | |
+| hosts (people) | quienes hostean / el host | |

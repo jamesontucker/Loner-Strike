@@ -628,5 +628,14 @@
     "checking": "Pārbauda…"
   },
   "hintFacingAny": "jebkurš",
-  "hintButtonNearest": "tuvākā"
+  "hintButtonNearest": "tuvākā",
+  "drafts": {
+    "kept": "Kad Loner-Strike aizvērās, tika paturētas nesaglabātas izmaiņas: {{name}}.",
+    "keptWhen": "Kad Loner-Strike aizvērās, tika paturētas nesaglabātas izmaiņas ({{when}}): {{name}}.",
+    "recover": "Atjaunot",
+    "recovering": "Atjauno…",
+    "discard": "Atmest",
+    "untitled": "Bez nosaukuma",
+    "writeFailed": "Neizdevās paturēt nesaglabāto izmaiņu atkopšanas kopiju: {{reason}} Drīz saglabā, lai tās nepazustu."
+  }
 }

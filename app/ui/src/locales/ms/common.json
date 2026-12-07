@@ -180,5 +180,33 @@
   "optionsInfo": {
     "label": "{{name}}: maksud setiap pilihan",
     "current": "Dipilih"
+  },
+  "quitGuard": {
+    "title": "Perubahan belum disimpan",
+    "text": "Ada perubahan yang belum disimpan dalam {{what}}.",
+    "ask": {
+      "quit": "Simpan dahulu sebelum keluar?",
+      "update": "Simpan dahulu sebelum aplikasi dimulakan semula untuk kemas kini?",
+      "restart": "Simpan dahulu sebelum aplikasi dimulakan semula?"
+    },
+    "cantSave": {
+      "quit": "Sebahagiannya tidak boleh disimpan dari sini. Keluar juga?",
+      "update": "Sebahagiannya tidak boleh disimpan dari sini. Mula semula untuk kemas kini juga?",
+      "restart": "Sebahagiannya tidak boleh disimpan dari sini. Mula semula juga?"
+    },
+    "leaveAnyway": {
+      "quit": "Keluar tanpa simpan",
+      "update": "Kemas kini tanpa simpan",
+      "restart": "Mula semula tanpa simpan"
+    },
+    "dontSave": "Jangan simpan",
+    "saveFailed": "Tidak semua dapat disimpan, jadi aplikasi kekal terbuka. Perubahan anda masih ada.",
+    "where": {
+      "editor": "editor map",
+      "studio": "Studio mode game",
+      "plugins": "Studio plugin",
+      "creatures": "Studio makhluk",
+      "other": "halaman lain"
+    }
   }
 }

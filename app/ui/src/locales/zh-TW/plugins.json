@@ -3,7 +3,7 @@
   "cancel": "取消",
   "changedLonerStrikesVersion": "，已修改自 Loner-Strike 的版本",
   "changedLonerStrikesVersionAlt": "已修改自 Loner-Strike 的版本",
-  "checkCompilerCtrlEnter": "用編譯器檢查（Ctrl/⌘+Enter）",
+  "checkCompilerCtrlEnter": "用編譯器檢查（{{compile}}）",
   "clear": "清除",
   "close": "關閉",
   "compile": "編譯",
@@ -138,7 +138,7 @@
   "renaming": "重新命名中…",
   "deleteNote": "刪除",
   "myPlugins": "我的插件",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S 儲存，Ctrl/⌘+Enter 編譯。滑鼠移到函式上可以看它的作用；打字會出現建議。",
+  "ctrlSSavesCtrl": "{{save}} 儲存，{{compile}} 編譯。滑鼠移到函式上可以看它的作用；打字會出現建議。",
   "smaFilePostYourself": ".sma 檔，讓你自己發佈",
   "emptyPlugin": "空白插件",
   "basicsNamePluginInit": "只有基本的：名稱和 plugin_init。",
@@ -172,7 +172,7 @@
     "game": "遊戲的插件",
     "include": "include 檔"
   },
-  "barInfo": "儲存時會保留前一個版本（歷史記錄）。「編譯」會檢查它；「在我的遊戲裡試玩」會把它放進你的遊戲並重開地圖。Ctrl/⌘+S 儲存，Ctrl/⌘+Enter 編譯。",
+  "barInfo": "儲存時會保留前一個版本（歷史記錄）。「編譯」會檢查它；「在我的遊戲裡試玩」會把它放進你的遊戲並重開地圖。{{save}} 儲存，{{compile}} 編譯。",
   "noHistory": "還沒有之前的版本：從這個檔案第一次在這裡儲存時開始保留。",
   "communityShareNote": "社群不收插件。要分享插件的話，請自己把 .sma 發佈到 GameBanana 或 AlliedModders（「更多」底下的「{{show}}」）。要在這裡分享模式，請用<studio>遊戲模式工作室</studio>製作。",
   "wholePlugin": "完整插件",
@@ -249,5 +249,6 @@
     "snippet": "片段",
     "searchEveryFunction": "搜尋所有函式",
     "definedOnLine": "定義在這個檔案的第 {{line}} 行。"
-  }
+  },
+  "draftFiles_other": "{{count}} 個插件檔案"
 }

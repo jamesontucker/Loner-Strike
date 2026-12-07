@@ -1068,7 +1068,6 @@
     "working": "Pracujem…",
     "openingTheEditor": "Otváranie editora…",
     "mapEditor": "Editor máp",
-    "beta": "Beta",
     "throwItAway": "Zahodiť",
     "newMap": "Nová mapa",
     "openAProject": "Otvoriť projekt",
@@ -1101,7 +1100,8 @@
     "stillOpen": "Mapa „{{name}}“ je stále otvorená.",
     "stillOpenDirty": "Mapa „{{name}}“ je stále otvorená (s neuloženými zmenami).",
     "backTo": "Späť na {{name}}",
-    "openName": "Otvoriť {{name}}"
+    "openName": "Otvoriť {{name}}",
+    "autosaveFailed": "Automatické uloženie zlyhalo: {{reason}} Čoskoro ulož, nech o zmeny neprídeš."
   },
   "marquee": {
     "howABoxPicksDrag": "Ako rámček vyberá: ťahanie doprava pre celé vnútri, doľava pre dotknuté (Automaticky), alebo vždy jedným spôsobom",
@@ -1129,7 +1129,6 @@
     "saveTheProject": "Uložiť projekt",
     "widthXDepthYHeight": "Šírka (x) × hĺbka (y) × výška (z) výberu",
     "cameraNavigation": "Navigácia kamery",
-    "beta": "Beta",
     "findACommand": "Nájsť príkaz",
     "find": "Nájsť",
     "save": "Uložiť",

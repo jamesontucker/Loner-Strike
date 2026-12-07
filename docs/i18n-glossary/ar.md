@@ -467,3 +467,16 @@ Nothing kept in Latin letters: Arab players write these words in Arabic letters 
 | Stuck (heat map, sim) | مواضع الانحشار / الانحشار | |
 | internet attack bots | برامج آلية | البوتات are the game bots |
 
+
+## Settled in the 1.2 tools batch (2026-12-06)
+
+| English | العربية | Notes |
+|---|---|---|
+| unsaved changes / Don't save / Quit without saving | تغييرات غير محفوظة / عدم الحفظ / الخروج دون حفظ | quit dialog |
+| recovery copy / draft / Recover / Discard | نسخة استعادة / مسودة / استعادة / تجاهل | |
+| compiler / run-time error | المجمّع / خطأ أثناء التشغيل | |
+| wired / wire in | موصول / صِل | pins in « »: «المنفذ «اللاعب» غير موصول» |
+| orphaned (pin) | يتيم | |
+| deprecated / tag / declaration / parameter | مهمل (deprecated) / وسم (tag) / تصريح / معامل | forward, native, include, case, switch, const stay Latin |
+| N characters (limit with a placeholder) | «{{max}} من الأحرف» | avoids number agreement; literal numbers agree normally (31 حرفًا) |
+| {{node}} in checks | «العقدة {{node}}» + verb | never a verb agreeing with the bare title |

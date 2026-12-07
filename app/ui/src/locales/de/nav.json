@@ -32,7 +32,6 @@
     "tools": "Werkzeuge",
     "app": "App"
   },
-  "beta": "Beta",
   "funTitle": "Fun & Effekte",
   "needsHostedGame": "Braucht ein Spiel, das du hostest",
   "needsGame": "Braucht ein Spiel",
@@ -70,7 +69,8 @@
     "install": "Installieren",
     "restarting": "Startet neu…",
     "installing": "Wird installiert…",
-    "hide": "Bis zum nächsten Update ausblenden"
+    "hide": "Bis zum nächsten Update ausblenden",
+    "offer": "Loner-Strike {{version}} ist da (du hast {{current}}). Jetzt installieren? Die App startet danach neu."
   },
   "attention": {
     "servers": "{{n}} zum Ansehen: Server, die auf ein Update warten, nicht antworten, abgestürzt oder nicht fertig eingerichtet sind oder auf einen Neustart warten",

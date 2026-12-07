@@ -1032,7 +1032,6 @@
     "working": "Feldolgozás…",
     "openingTheEditor": "A szerkesztő megnyitása…",
     "mapEditor": "Pályaszerkesztő",
-    "beta": "Béta",
     "throwItAway": "Eldobás",
     "newMap": "Új pálya",
     "openAProject": "Projekt megnyitása",
@@ -1065,7 +1064,8 @@
     "stillOpen": "A(z) „{{name}}” még nyitva van.",
     "stillOpenDirty": "A(z) „{{name}}” még nyitva van (mentetlen módosításokkal).",
     "backTo": "Vissza ide: {{name}}",
-    "openName": "{{name}} megnyitása"
+    "openName": "{{name}} megnyitása",
+    "autosaveFailed": "Az automatikus mentés nem sikerült: {{reason}} Ments hamar, hogy ne vesszenek el a módosításaid."
   },
   "marquee": {
     "howABoxPicksDrag": "Hogyan jelöl ki a keret: jobbra húzva a teljesen belül lévőket, balra húzva az érintetteket (Auto), vagy mindig egyféleképpen",
@@ -1093,7 +1093,6 @@
     "saveTheProject": "A projekt mentése",
     "widthXDepthYHeight": "A kijelölés szélessége (x) × mélysége (y) × magassága (z)",
     "cameraNavigation": "Kameranavigáció",
-    "beta": "Béta",
     "findACommand": "Parancs keresése",
     "find": "Keresés",
     "save": "Mentés",

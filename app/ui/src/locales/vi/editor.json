@@ -996,7 +996,6 @@
     "working": "Đang xử lý…",
     "openingTheEditor": "Đang mở trình sửa…",
     "mapEditor": "Trình sửa map",
-    "beta": "Beta",
     "throwItAway": "Bỏ đi",
     "newMap": "Map mới",
     "openAProject": "Mở dự án",
@@ -1029,7 +1028,8 @@
     "stillOpen": "“{{name}}” vẫn đang mở.",
     "stillOpenDirty": "“{{name}}” vẫn đang mở (có thay đổi chưa lưu).",
     "backTo": "Quay lại {{name}}",
-    "openName": "Mở {{name}}"
+    "openName": "Mở {{name}}",
+    "autosaveFailed": "Tự động lưu không thành công: {{reason}} Lưu sớm để không mất thay đổi."
   },
   "marquee": {
     "howABoxPicksDrag": "Cách hộp chọn: kéo sang phải để chọn thứ nằm trọn bên trong, sang trái để chọn thứ chạm vào (Tự động), hoặc luôn một kiểu",
@@ -1057,7 +1057,6 @@
     "saveTheProject": "Lưu dự án",
     "widthXDepthYHeight": "Rộng (x) × sâu (y) × cao (z) của phần đang chọn",
     "cameraNavigation": "Điều khiển camera",
-    "beta": "Beta",
     "findACommand": "Tìm lệnh",
     "find": "Tìm",
     "save": "Lưu",

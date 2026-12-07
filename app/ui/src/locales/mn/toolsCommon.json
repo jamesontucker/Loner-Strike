@@ -596,5 +596,14 @@
     "checking": "Шалгаж байна…"
   },
   "hintFacingAny": "дурын",
-  "hintButtonNearest": "хамгийн ойрын"
+  "hintButtonNearest": "хамгийн ойрын",
+  "drafts": {
+    "kept": "Loner-Strike хаагдахад хадгалаагүй өөрчлөлтүүд үлдсэн: {{name}}.",
+    "keptWhen": "Loner-Strike хаагдахад хадгалаагүй өөрчлөлтүүд үлдсэн: {{name}} ({{when}}).",
+    "recover": "Сэргээх",
+    "recovering": "Сэргээж байна…",
+    "discard": "Устгах",
+    "untitled": "Нэргүй",
+    "writeFailed": "Хадгалаагүй өөрчлөлтийн сэргээх хуулбарыг хадгалж чадсангүй: {{reason}} Алдахгүйн тулд удахгүй хадгал."
+  }
 }

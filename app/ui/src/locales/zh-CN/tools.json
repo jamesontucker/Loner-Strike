@@ -35,7 +35,7 @@
     }
   },
   "lonerStrikeCantFind": "Loner-Strike 还没在你的游戏里找到任何地图。先从“获取更多”或“地图”页面加一些，再回来查看。",
-  "makeOwnMapsModes": "做你自己的地图和模式，让任何地图都适合机器人，打造属于你的游戏。地图编辑器和各个工作室还在测试阶段。",
+  "makeOwnMapsModes": "做你自己的地图和模式，让任何地图都适合机器人，打造属于你的游戏。",
   "min": "{{round}} 分钟",
   "minS": "{{floor}} 分 {{sec}} 秒",
   "sec": "{{sec}} 秒",

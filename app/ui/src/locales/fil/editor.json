@@ -1032,7 +1032,6 @@
     "working": "Pinoproseso…",
     "openingTheEditor": "Binubuksan ang editor…",
     "mapEditor": "Map editor",
-    "beta": "Beta",
     "throwItAway": "Itapon",
     "newMap": "Bagong map",
     "openAProject": "Magbukas ng project",
@@ -1065,7 +1064,8 @@
     "stillOpen": "Bukas pa ang “{{name}}”.",
     "stillOpenDirty": "Bukas pa ang “{{name}}” (may hindi pa na-save na pagbabago).",
     "backTo": "Balik sa {{name}}",
-    "openName": "Buksan ang {{name}}"
+    "openName": "Buksan ang {{name}}",
+    "autosaveFailed": "Hindi gumana ang autosave: {{reason}} Mag-save agad para hindi mawala ang mga pagbabago mo."
   },
   "marquee": {
     "howABoxPicksDrag": "Paano pumipili ang box: i-drag pakanan para sa buong nasa loob, pakaliwa para sa nadidikitan (Auto), o laging iisang paraan",
@@ -1093,7 +1093,6 @@
     "saveTheProject": "I-save ang project",
     "widthXDepthYHeight": "Lapad (x) × lalim (y) × taas (z) ng napili",
     "cameraNavigation": "Galaw ng camera",
-    "beta": "Beta",
     "findACommand": "Maghanap ng command",
     "find": "Hanapin",
     "save": "I-save",

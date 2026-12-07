@@ -1,10 +1,11 @@
-// Creature Studio (Beta): the creature types the bot brain's Creature Framework plays (zombies,
+// Creature Studio: the creature types the bot brain's Creature Framework plays (zombies,
 // aliens, wildlife, turrets, bosses), edited with real controls instead of in creatures.ini;
 // the wave mixes modes use; and "apply to game" / "spawn one" on the player's running map.
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { useDirty, useNav } from "../../../store";
+import { useDirty, useNav, useSaveOnQuit } from "../../../store";
+import { DraftBanner, discardDraft, useDraft } from "../common/drafts"; // 1.2
 import { remixCreature } from "../community/communityApi"; // CP-kind
 import { DOCS_URL } from "../../DocsLink";
 import { BusyButton, Info, LoadError, Segmented, useAskText, useConfirm, useToast } from "../../../ui";
@@ -105,6 +106,25 @@ export default function Creatures() {
 
   const dirty = !!types && !!saved && JSON.stringify(types) !== JSON.stringify(saved);
   useDirty("creatures", dirty);
+  // 1.2: Save on the way out (QuitGuard), and a recovery copy while it's unsaved
+  useSaveOnQuit(
+    "creatures",
+    async () => {
+      if (!types) return true;
+      const r = await saveTypes(types);
+      if (r.error) {
+        toast(serverText(r), true);
+        return false;
+      }
+      if (r.status) {
+        qc.setQueryData(["tools", "creatures"], r.status);
+        reset(r.status);
+      }
+      return true;
+    },
+    () => void discardDraft("creatures"),
+  );
+  useDraft("creatures", dirty, () => (types ? { name: tx("draftName"), data: { types } } : null));
   useToolCrumbs("creatures", tab === "waves" ? [{ label: tx("waves") }] : inst ? [{ label: inst.label ?? inst.name }] : placed ? [{ label: placed.title }] : t ? [{ label: t.display || t.name }] : null);
 
   const filtered = useMemo(() => {
@@ -256,6 +276,14 @@ export default function Creatures() {
 
   return (
     <div className="cs tl-page">
+      <DraftBanner<{ types?: Creature[] }>
+        tool="creatures"
+        hidden={dirty}
+        onRecover={(d) => {
+          // (back with its changes unsaved: Save keeps them)
+          if (Array.isArray(d.types) && d.types.length) setTypes(clone(d.types));
+        }}
+      />
       <div className="tl-head">
         <Segmented label={tx("part")} values="types waves" labels={[tx("partTypes"), tx("partWaves")].join("|")} current={tab} onPick={(v) => setTab(v as Tab)} />
       </div>
@@ -481,7 +509,7 @@ export default function Creatures() {
               {errors.slice(1, 4).map((p, i) => (
                 <li key={i} className="cs-error">
                   {p.at && <strong>{p.at}: </strong>}
-                  {p.text}
+                  {serverText(p, "text")}
                 </li>
               ))}
             </ul>

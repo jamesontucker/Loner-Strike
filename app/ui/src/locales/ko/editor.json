@@ -996,7 +996,6 @@
     "working": "처리 중…",
     "openingTheEditor": "에디터를 여는 중…",
     "mapEditor": "맵 에디터",
-    "beta": "베타",
     "throwItAway": "버리기",
     "newMap": "새 맵",
     "openAProject": "프로젝트 열기",
@@ -1029,7 +1028,8 @@
     "stillOpen": "“{{name}}” 맵이 아직 열려 있어요.",
     "stillOpenDirty": "“{{name}}” 맵이 아직 열려 있어요 (저장하지 않은 변경 사항 있음).",
     "backTo": "돌아가기: {{name}}",
-    "openName": "{{name}} 열기"
+    "openName": "{{name}} 열기",
+    "autosaveFailed": "자동 저장이 안 됐어요: {{reason}} 변경 사항을 잃지 않게 곧 저장하세요."
   },
   "marquee": {
     "howABoxPicksDrag": "박스 선택 방식: 오른쪽으로 드래그하면 완전히 안쪽, 왼쪽으로 드래그하면 닿은 것 (자동), 또는 항상 한 가지",
@@ -1057,7 +1057,6 @@
     "saveTheProject": "프로젝트 저장",
     "widthXDepthYHeight": "선택한 것의 너비 (x) × 깊이 (y) × 높이 (z)",
     "cameraNavigation": "카메라 조작",
-    "beta": "베타",
     "findACommand": "명령 찾기",
     "find": "찾기",
     "save": "저장",

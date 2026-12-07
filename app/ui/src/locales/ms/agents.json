@@ -19,7 +19,7 @@
   "copyFailed": "Gagal menyalin. Pilih teks dan salin secara manual.",
   "didnTWork": "Tidak berjaya",
   "done": "Siap",
-  "intro": "Benarkan ejen coding seperti Claude Code guna Alatan (Beta) Loner-Strike: baca map, semak map untuk bot, bina dalam editor map, baiki nav, jalankan server anda. Hanya program di komputer ini yang ada token boleh bersambung.",
+  "intro": "Benarkan ejen coding seperti Claude Code guna Alatan Loner-Strike: baca map, semak map untuk bot, bina dalam editor map, baiki nav, jalankan server anda. Hanya program di komputer ini yang ada token boleh bersambung.",
   "limits": {
     "secrets": "Kata laluan, token dan key tidak akan ditunjuk kepada ejen.",
     "text": "Ejen boleh buat apa yang anda boleh buat dalam aplikasi, ikut peraturan halaman yang sama. Anda akan ditanya di sini dulu sebelum apa-apa yang memadam, membuang, meng-kick atau mem-ban, menghentikan server yang ada pemain, menutup game anda, atau membuka sesuatu kepada umum atau online. Yang ini hanya anda boleh buat:",

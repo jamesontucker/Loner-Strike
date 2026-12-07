@@ -32,7 +32,6 @@
     "tools": "Công cụ",
     "app": "App"
   },
-  "beta": "Beta",
   "funTitle": "Vui nhộn & hiệu ứng",
   "needsHostedGame": "Cần một trận do bạn mở",
   "needsGame": "Cần mở game",
@@ -70,7 +69,8 @@
     "install": "Cài",
     "restarting": "Đang khởi động lại…",
     "installing": "Đang cài…",
-    "hide": "Ẩn đến bản cập nhật sau"
+    "hide": "Ẩn đến bản cập nhật sau",
+    "offer": "Đã có Loner-Strike {{version}} (bạn đang dùng {{current}}). Cài ngay? App sẽ khởi động lại khi xong."
   },
   "attention": {
     "servers": "{{n}} mục cần xem: server có bản cập nhật đang chờ, không phản hồi, bị dừng do crash, chưa thiết lập xong hoặc đang chờ khởi động lại",

@@ -181,5 +181,33 @@
   "optionsInfo": {
     "label": "{{name}}: o que significa cada opção",
     "current": "Selecionado"
+  },
+  "quitGuard": {
+    "title": "Alterações por guardar",
+    "text": "Tens alterações por guardar {{what}}.",
+    "ask": {
+      "quit": "Guardá-las antes de sair?",
+      "update": "Guardá-las antes de a app reiniciar para atualizar?",
+      "restart": "Guardá-las antes de a app reiniciar?"
+    },
+    "cantSave": {
+      "quit": "Algumas não podem ser guardadas a partir daqui. Sair na mesma?",
+      "update": "Algumas não podem ser guardadas a partir daqui. Reiniciar para atualizar na mesma?",
+      "restart": "Algumas não podem ser guardadas a partir daqui. Reiniciar na mesma?"
+    },
+    "leaveAnyway": {
+      "quit": "Sair sem guardar",
+      "update": "Atualizar sem guardar",
+      "restart": "Reiniciar sem guardar"
+    },
+    "dontSave": "Não guardar",
+    "saveFailed": "Não foi possível guardar tudo, por isso a app continua aberta. As tuas alterações continuam lá.",
+    "where": {
+      "editor": "no Editor de mapas",
+      "studio": "no Estúdio de modos",
+      "plugins": "no Estúdio de plugins",
+      "creatures": "no Estúdio de criaturas",
+      "other": "noutra página"
+    }
   }
 }

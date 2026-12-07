@@ -628,5 +628,14 @@
     "checking": "Se verifică…"
   },
   "hintFacingAny": "oricare",
-  "hintButtonNearest": "cel mai apropiat"
+  "hintButtonNearest": "cel mai apropiat",
+  "drafts": {
+    "kept": "Modificările nesalvate din {{name}} au fost păstrate când s-a închis Loner-Strike.",
+    "keptWhen": "Modificările nesalvate din {{name}}, de la {{when}}, au fost păstrate când s-a închis Loner-Strike.",
+    "recover": "Recuperează",
+    "recovering": "Se recuperează…",
+    "discard": "Renunță",
+    "untitled": "Fără titlu",
+    "writeFailed": "Nu s-a putut păstra o copie de recuperare a modificărilor nesalvate: {{reason}} Salvează cât mai repede ca să nu le pierzi."
+  }
 }

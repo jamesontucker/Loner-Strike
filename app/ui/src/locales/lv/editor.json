@@ -1068,7 +1068,6 @@
     "working": "Strādā…",
     "openingTheEditor": "Atver redaktoru…",
     "mapEditor": "Karšu redaktors",
-    "beta": "Beta",
     "throwItAway": "Izmest",
     "newMap": "Jauna karte",
     "openAProject": "Atvērt projektu",
@@ -1101,7 +1100,8 @@
     "stillOpen": "„{{name}}” joprojām ir atvērts.",
     "stillOpenDirty": "„{{name}}” joprojām ir atvērts (ar nesaglabātām izmaiņām).",
     "backTo": "Atpakaļ uz {{name}}",
-    "openName": "Atvērt {{name}}"
+    "openName": "Atvērt {{name}}",
+    "autosaveFailed": "Automātiskā saglabāšana neizdevās: {{reason}} Drīz saglabā, lai izmaiņas nepazustu."
   },
   "marquee": {
     "howABoxPicksDrag": "Kā kaste atlasa: velc pa labi – pilnībā iekšā, pa kreisi – pieskaras (Auto), vai vienmēr vienā veidā",
@@ -1129,7 +1129,6 @@
     "saveTheProject": "Saglabāt projektu",
     "widthXDepthYHeight": "Atlasītā platums (x) × dziļums (y) × augstums (z)",
     "cameraNavigation": "Kameras vadība",
-    "beta": "Beta",
     "findACommand": "Meklēt komandu",
     "find": "Meklēt",
     "save": "Saglabāt",

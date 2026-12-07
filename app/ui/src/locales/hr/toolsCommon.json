@@ -628,5 +628,14 @@
     "checking": "Provjera…"
   },
   "hintFacingAny": "bilo koji",
-  "hintButtonNearest": "najbliži"
+  "hintButtonNearest": "najbliži",
+  "drafts": {
+    "kept": "Kad se Loner-Strike zatvorio, sačuvane su nespremljene promjene: {{name}}.",
+    "keptWhen": "Kad se Loner-Strike zatvorio, sačuvane su nespremljene promjene od {{when}}: {{name}}.",
+    "recover": "Vrati",
+    "recovering": "Vraćanje…",
+    "discard": "Odbaci",
+    "untitled": "Bez naziva",
+    "writeFailed": "Spremanje kopije za oporavak tvojih nespremljenih promjena nije uspjelo: {{reason}} Spremi uskoro da ih ne izgubiš."
+  }
 }

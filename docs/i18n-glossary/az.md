@@ -525,3 +525,18 @@ Studio nodes, server.json and loner_az.txt.
 - hold an angle = bucaq tutmaq; panic = panikaya düşmək; loot = qənimət in game too.
 - Acc. (accuracy column) = «Dəqiq.» («Dəq.» is minutes).
 - Studio nodes: tolerance «Yol verilən fərq», multiplier «əmsal» ("əmsala vurur", "×"), health kit «Tibbi çanta», HUD cross «Tibbi xaç», map cycle «xəritə rotasiyası», hold USE «USE düyməsini basılı saxlamaq», Strip Weapons «Silahları əlindən al», perk names as the game's CP_PK_*.
+
+## Tools graduation batch (1.2: Studio checks, compiler help, drafts, quit dialog)
+
+| English | Azerbaijani | Notes |
+|---|---|---|
+| Unsaved changes / Don't save | Yadda saxlanılmamış dəyişikliklər / Saxlama | "Yadda saxlanılmamış dəyişikliklər var: {{what}}."; Quit/Update/Restart without saving = Saxlamadan çıx / yenilə / yenidən başlat |
+| recovery copy / draft | bərpa surəti / qaralama | Recover «Bərpa et» (busy «Bərpa olunur…»), Discard «Sil», Untitled «Adsız» |
+| bad or repeated id | id-si səhvdir və ya təkrarlanır | |
+| orphaned | yetim qalıb | |
+| run-time error | icra xətası | |
+| deprecated | köhnəlib (deprecated) | tag = teq (teqli, teqsiz); declaration = elan, defined = təyin olunub; indentation = abzas |
+| stock maps | oyunun öz xəritələri / standart xəritələr | |
+| *.what.theFunction... | Funksiya / Makros / Xüsusi hadisə / Struktur | '{{what}} «{{name}}»: ...' |
+| gen.what.* | "model faylı (…)", counts "model və sprayt", "səs" | fit "{{label}}: {{what}} olmalıdır" and "{{count}} {{what}} yükləyir" |
+| wave N / row N | Dalğa {{from}}, Dalğalar {{from}}-{{to}}, sətir {{row}} | no ordinal suffix on placeholders |

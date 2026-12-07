@@ -620,3 +620,17 @@ a config.
 | "first to 16" | ensimmäisenä 16 kierrosvoittoon yltänyt voittaa |
 | empty search result without a typed object | "Ei osumia." / "Hakua vastaavia X ei löytynyt." |
 | "under {{max}} characters" | alle {{max}} merkin pituisena (genitive after alle) |
+
+## Checks, plugin diagnostics, drafts (settled 2026-12, tools graduation)
+
+| English | Finnish |
+|---|---|
+| unsaved changes / Don't save / Quit without saving | tallentamattomia muutoksia / Älä tallenna / Lopeta tallentamatta (quit guard: `{{what}}` after a colon) |
+| recovery copy / draft / Recover / Discard | palautuskopio / luonnos / Palauta / Hylkää |
+| hidden server / stock map | piilopalvelin / vakiokartta (test run steps are passive: ”Ladataan tilaa”) |
+| run-time error | ajonaikainen virhe |
+| tag (Pawn) / deprecated / forward / native / public | tagi (tagattu arvo) / vanhentunut / forward / native / public |
+| orphaned (pin) | orpo |
+| interactable | vuorovaikutteinen kohde |
+| `{{node}}`, `{{label}}` in checks | in ”…”, never inflected: ”{{node}}” tarvitsee…, liittimeen ”{{label}}”, Solmulla ”{{node}}” |
+| `check.what.*` | bare nominative (Funktio, Makro, Tietue, Oma tapahtuma) before ”{{name}}”: |

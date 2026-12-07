@@ -32,7 +32,6 @@
     "tools": "Ferramentas",
     "app": "App"
   },
-  "beta": "Beta",
   "funTitle": "Diversão e efeitos",
   "needsHostedGame": "Precisa de um jogo alojado por ti",
   "needsGame": "Precisa de um jogo",
@@ -70,7 +69,8 @@
     "install": "Instalar",
     "restarting": "A reiniciar…",
     "installing": "A instalar…",
-    "hide": "Ocultar até à próxima atualização"
+    "hide": "Ocultar até à próxima atualização",
+    "offer": "Saiu o Loner-Strike {{version}} (tens a {{current}}). Instalar agora? A app reinicia quando terminar."
   },
   "attention": {
     "servers": "Para ver: {{n}} (servidores com atualizações à espera, sem resposta, parados por um crash, com a instalação por terminar ou à espera de reinício)",

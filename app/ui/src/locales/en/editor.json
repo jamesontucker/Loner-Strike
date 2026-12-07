@@ -1032,7 +1032,6 @@
     "working": "Working…",
     "openingTheEditor": "Opening the editor…",
     "mapEditor": "Map editor",
-    "beta": "Beta",
     "throwItAway": "Throw it away",
     "newMap": "New map",
     "openAProject": "Open a project",
@@ -1065,7 +1064,8 @@
     "stillOpen": "“{{name}}” is still open.",
     "stillOpenDirty": "“{{name}}” is still open (with unsaved changes).",
     "backTo": "Back to {{name}}",
-    "openName": "Open {{name}}"
+    "openName": "Open {{name}}",
+    "autosaveFailed": "Autosave didn't work: {{reason}} Save soon so your changes aren't lost."
   },
   "marquee": {
     "howABoxPicksDrag": "How a box picks: drag right for fully inside, left for touching (Auto), or always one way",
@@ -1093,7 +1093,6 @@
     "saveTheProject": "Save the project",
     "widthXDepthYHeight": "Width (x) × depth (y) × height (z) of what's picked",
     "cameraNavigation": "Camera navigation",
-    "beta": "Beta",
     "findACommand": "Find a command",
     "find": "Find",
     "save": "Save",

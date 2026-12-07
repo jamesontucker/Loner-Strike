@@ -3,7 +3,7 @@
   "cancel": "Odustani",
   "changedLonerStrikesVersion": ", promijenjeno u odnosu na verziju Loner-Strikea",
   "changedLonerStrikesVersionAlt": "Promijenjeno u odnosu na verziju Loner-Strikea",
-  "checkCompilerCtrlEnter": "Provjeri kompajlerom (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "Provjeri kompajlerom ({{compile}})",
   "clear": "Očisti",
   "close": "Zatvori",
   "compile": "Kompajliraj",
@@ -144,7 +144,7 @@
   "renaming": "Preimenovanje…",
   "deleteNote": "Izbriši",
   "myPlugins": "Moji plugini",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S sprema, Ctrl/⌘+Enter kompajlira. Zadrži pokazivač na funkciji da vidiš što radi; tipkaj za prijedloge.",
+  "ctrlSSavesCtrl": "{{save}} sprema, {{compile}} kompajlira. Zadrži pokazivač na funkciji da vidiš što radi; tipkaj za prijedloge.",
   "smaFilePostYourself": ".sma datoteka, za vlastitu objavu",
   "emptyPlugin": "Prazan plugin",
   "basicsNamePluginInit": "Samo osnove: naziv i plugin_init.",
@@ -180,7 +180,7 @@
     "game": "Plugini igre",
     "include": "Include datoteke"
   },
-  "barInfo": "Spremanje čuva prethodnu verziju (Povijest). „Kompajliraj“ ga provjerava; „Isprobaj u mojoj igri“ stavlja ga u tvoju igru i restarta mapu. Ctrl/⌘+S sprema, Ctrl/⌘+Enter kompajlira.",
+  "barInfo": "Spremanje čuva prethodnu verziju (Povijest). „Kompajliraj“ ga provjerava; „Isprobaj u mojoj igri“ stavlja ga u tvoju igru i restarta mapu. {{save}} sprema, {{compile}} kompajlira.",
   "noHistory": "Još nema ranijih verzija: čuvaju se od prvog spremanja datoteke ovdje.",
   "communityShareNote": "Zajednica ne prima plugine. Da ga podijeliš, objavi njegov .sma na GameBanani ili AlliedModdersu ({{show}} pod „Više“). Da ovdje podijeliš način, napravi ga u <studio>Studiju načina igre</studio>.",
   "wholePlugin": "cijeli plugin",
@@ -257,5 +257,8 @@
     "snippet": "isječak",
     "searchEveryFunction": "pretraži svaku funkciju",
     "definedOnLine": "Definirano u retku {{line}} ove datoteke."
-  }
+  },
+  "draftFiles_one": "{{count}} datoteka plugina",
+  "draftFiles_few": "{{count}} datoteke plugina",
+  "draftFiles_other": "{{count}} datoteka plugina"
 }

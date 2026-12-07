@@ -195,6 +195,24 @@ fn words() -> &'static std::collections::HashMap<String, String> {
     })
 }
 
+/// The key and values of an English message, when it's one of the templates: for replies
+/// whose messages sit in fields `annotate` doesn't look at, or that are too big for it (the
+/// Studio's and Creature Studio's problems, Plugin Studio's plain words). 1.2.
+pub fn key_of(text: &str) -> Option<(&'static str, Value)> {
+    recognize(text)
+}
+
+/// Serializes `text` under `field`, with `<field>_key` and `<field>_args` beside it when it's
+/// one of the templates (for a hand-written Serialize).
+pub fn put_text<M: serde::ser::SerializeMap>(m: &mut M, field: &'static str, text: &str) -> Result<(), M::Error> {
+    m.serialize_entry(field, text)?;
+    if let Some((key, args)) = recognize(text) {
+        m.serialize_entry(&format!("{field}_key"), key)?;
+        m.serialize_entry(&format!("{field}_args"), &args)?;
+    }
+    Ok(())
+}
+
 /// The key and values of a message in English, when it's one of the templates.
 fn recognize(text: &str) -> Option<(&'static str, Value)> {
     if !text.contains(' ') {

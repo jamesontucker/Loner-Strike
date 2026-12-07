@@ -3,7 +3,7 @@
   "cancel": "Annulla",
   "changedLonerStrikesVersion": ", modificato rispetto alla versione di Loner-Strike",
   "changedLonerStrikesVersionAlt": "Modificato rispetto alla versione di Loner-Strike",
-  "checkCompilerCtrlEnter": "Controllalo con il compilatore (Ctrl/⌘+Invio)",
+  "checkCompilerCtrlEnter": "Controllalo con il compilatore ({{compile}})",
   "clear": "Cancella",
   "close": "Chiudi",
   "compile": "Compila",
@@ -141,7 +141,7 @@
   "renaming": "Rinomina in corso…",
   "deleteNote": "Elimina",
   "myPlugins": "I miei plugin",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S salva, Ctrl/⌘+Invio compila. Passa sopra una funzione per vedere cosa fa; scrivi per ricevere suggerimenti.",
+  "ctrlSSavesCtrl": "{{save}} salva, {{compile}} compila. Passa sopra una funzione per vedere cosa fa; scrivi per ricevere suggerimenti.",
   "smaFilePostYourself": "Il file .sma, per pubblicarlo tu",
   "emptyPlugin": "Plugin vuoto",
   "basicsNamePluginInit": "Solo le basi: un nome e plugin_init.",
@@ -176,7 +176,7 @@
     "game": "Plugin del gioco",
     "include": "File include"
   },
-  "barInfo": "Salvando si conserva la versione precedente (cronologia). «Compila» lo controlla; «Prova nel mio gioco» lo mette nel tuo gioco e riavvia la mappa. Ctrl/⌘+S salva, Ctrl/⌘+Invio compila.",
+  "barInfo": "Salvando si conserva la versione precedente (cronologia). «Compila» lo controlla; «Prova nel mio gioco» lo mette nel tuo gioco e riavvia la mappa. {{save}} salva, {{compile}} compila.",
   "noHistory": "Ancora nessuna versione precedente: vengono conservate dalla prima volta che il file viene salvato qui.",
   "communityShareNote": "La Community non accetta plugin. Per condividerne uno, pubblica tu il suo .sma su GameBanana o AlliedModders ({{show}} in «Altro»). Per condividere una modalità qui, creala nello <studio>Studio delle modalità</studio>.",
   "wholePlugin": "plugin intero",
@@ -253,5 +253,7 @@
     "snippet": "snippet",
     "searchEveryFunction": "cerca tra tutte le funzioni",
     "definedOnLine": "Definito alla riga {{line}} di questo file."
-  }
+  },
+  "draftFiles_one": "{{count}} file di plugin",
+  "draftFiles_other": "{{count}} file di plugin"
 }

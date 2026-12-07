@@ -420,3 +420,11 @@ in game. On / Off เปิด / ปิด. Setting values "5 วินาที
 - event titles say what happened: ยิงอาวุธแล้ว, รีโหลดแล้ว, ปาระเบิดแล้ว, สลับอาวุธแล้ว, ทิ้งของแล้ว
 - HP stays พลังชีวิต (Studio and columns); world (editor/viewer) stays โลก (บรัชโลก); night vision stays กล้องมองกลางคืน
 
+
+## Settled in the 1.2 tools batch (2026-12-06)
+
+- unsaved changes การเปลี่ยนแปลงที่ยังไม่บันทึก · Don't save ไม่บันทึก · quit dialog "มีการเปลี่ยนแปลงที่ยังไม่บันทึกใน{{what}}" (what = ตัวแก้ไขแมพ / สตูดิโอ… / หน้าอื่น, glued after ใน)
+- recovery copy สำเนากู้คืน · draft แบบร่าง · Recover กู้คืน · Discard ทิ้ง · Untitled ไม่มีชื่อ
+- compiler: declare/declaration ประกาศ/การประกาศ · expression นิพจน์ · deprecated เลิกแนะนำแล้ว (deprecated) · tag, forward, native, include, const, case, switch, public, prototype stay Latin · run-time error ข้อผิดพลาดตอนรัน
+- orphaned (pin/setting) กำพร้า · stock maps แมพดั้งเดิม · hidden copy สำเนาเบื้องหลัง · Setup (app job) การติดตั้ง
+- studio.check what.* = ฟังก์ชัน / มาโคร / สตรักต์ / อีเวนต์ที่สร้างเอง, at the start: {{what}} “{{name}}” …

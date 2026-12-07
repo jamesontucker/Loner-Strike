@@ -996,7 +996,6 @@
     "working": "Memproses…",
     "openingTheEditor": "Membuka editor…",
     "mapEditor": "Editor map",
-    "beta": "Beta",
     "throwItAway": "Buang",
     "newMap": "Map baharu",
     "openAProject": "Buka projek",
@@ -1029,7 +1028,8 @@
     "stillOpen": "“{{name}}” masih dibuka.",
     "stillOpenDirty": "“{{name}}” masih dibuka (dengan perubahan belum disimpan).",
     "backTo": "Kembali ke {{name}}",
-    "openName": "Buka {{name}}"
+    "openName": "Buka {{name}}",
+    "autosaveFailed": "Simpan automatik tidak berjaya: {{reason}} Simpan segera supaya perubahan anda tidak hilang."
   },
   "marquee": {
     "howABoxPicksDrag": "Cara kotak memilih: seret ke kanan untuk yang sepenuhnya di dalam, ke kiri untuk yang bersentuhan (Auto), atau sentiasa satu cara",
@@ -1057,7 +1057,6 @@
     "saveTheProject": "Simpan projek",
     "widthXDepthYHeight": "Lebar (x) × dalam (y) × tinggi (z) bagi yang dipilih",
     "cameraNavigation": "Navigasi kamera",
-    "beta": "Beta",
     "findACommand": "Cari arahan",
     "find": "Cari",
     "save": "Simpan",

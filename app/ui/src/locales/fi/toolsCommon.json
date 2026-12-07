@@ -596,5 +596,14 @@
     "checking": "Tarkistetaan…"
   },
   "hintFacingAny": "mikä tahansa",
-  "hintButtonNearest": "lähin"
+  "hintButtonNearest": "lähin",
+  "drafts": {
+    "kept": "Tallentamattomat muutokset säilytettiin, kun Loner-Strike suljettiin: {{name}}.",
+    "keptWhen": "Tallentamattomat muutokset ({{when}}) säilytettiin, kun Loner-Strike suljettiin: {{name}}.",
+    "recover": "Palauta",
+    "recovering": "Palautetaan…",
+    "discard": "Hylkää",
+    "untitled": "Nimetön",
+    "writeFailed": "Tallentamattomista muutoksistasi ei voitu tehdä palautuskopiota: {{reason}} Tallenna pian, etteivät ne katoa."
+  }
 }

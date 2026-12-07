@@ -1176,7 +1176,6 @@
     "working": "جارٍ المعالجة…",
     "openingTheEditor": "جارٍ فتح المحرر…",
     "mapEditor": "محرر الخرائط",
-    "beta": "بيتا",
     "throwItAway": "التخلص منه",
     "newMap": "خريطة جديدة",
     "openAProject": "فتح مشروع",
@@ -1209,7 +1208,8 @@
     "stillOpen": "«{{name}}» لا يزال مفتوحًا.",
     "stillOpenDirty": "«{{name}}» لا يزال مفتوحًا (مع تغييرات غير محفوظة).",
     "backTo": "العودة إلى {{name}}",
-    "openName": "فتح {{name}}"
+    "openName": "فتح {{name}}",
+    "autosaveFailed": "تعذّر الحفظ التلقائي: {{reason}} احفظ قريبًا حتى لا تضيع تغييراتك."
   },
   "marquee": {
     "howABoxPicksDrag": "كيف يحدد الصندوق: السحب لليمين لما بداخله كليًا، ولليسار لما يلمسه (تلقائي)، أو دائمًا بطريقة واحدة",
@@ -1237,7 +1237,6 @@
     "saveTheProject": "حفظ المشروع",
     "widthXDepthYHeight": "العرض (x) × العمق (y) × الارتفاع (z) للمحدد",
     "cameraNavigation": "تنقل الكاميرا",
-    "beta": "بيتا",
     "findACommand": "البحث عن أمر",
     "find": "بحث",
     "save": "حفظ",

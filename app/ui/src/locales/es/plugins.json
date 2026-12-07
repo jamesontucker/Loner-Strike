@@ -3,7 +3,7 @@
   "cancel": "Cancelar",
   "changedLonerStrikesVersion": ", modificado respecto de la versión de Loner-Strike",
   "changedLonerStrikesVersionAlt": "Modificado respecto de la versión de Loner-Strike",
-  "checkCompilerCtrlEnter": "Revisarlo con el compilador (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "Revisarlo con el compilador ({{compile}})",
   "clear": "Borrar",
   "close": "Cerrar",
   "compile": "Compilar",
@@ -144,7 +144,7 @@
   "renaming": "Renombrando…",
   "deleteNote": "Borrar",
   "myPlugins": "Mis plugins",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S guarda, Ctrl/⌘+Enter compila. Pasa el mouse sobre una función para ver qué hace; escribe para obtener sugerencias.",
+  "ctrlSSavesCtrl": "{{save}} guarda, {{compile}} compila. Pasa el mouse sobre una función para ver qué hace; escribe para obtener sugerencias.",
   "smaFilePostYourself": "El archivo .sma, para publicarlo tú mismo",
   "emptyPlugin": "Plugin vacío",
   "basicsNamePluginInit": "Solo lo básico: un nombre y plugin_init.",
@@ -180,7 +180,7 @@
     "game": "Plugins del juego",
     "include": "Includes"
   },
-  "barInfo": "Al guardar se conserva la versión anterior (Historial). Compilar lo revisa; Probarlo en mi juego lo pone en tu juego y reinicia el mapa. Ctrl/⌘+S guarda, Ctrl/⌘+Enter compila.",
+  "barInfo": "Al guardar se conserva la versión anterior (Historial). Compilar lo revisa; Probarlo en mi juego lo pone en tu juego y reinicia el mapa. {{save}} guarda, {{compile}} compila.",
   "noHistory": "Todavía no hay versiones anteriores: se conservan desde la primera vez que se guarda el archivo aquí.",
   "communityShareNote": "Comunidad no acepta plugins. Para compartir uno, publica tú mismo su .sma en GameBanana o AlliedModders ({{show}} en Más). Para compartir un modo aquí, créalo en el <studio>Estudio de modos</studio>.",
   "wholePlugin": "plugin completo",
@@ -257,5 +257,8 @@
     "snippet": "snippet",
     "searchEveryFunction": "buscar en todas las funciones",
     "definedOnLine": "Definido en la línea {{line}} de este archivo."
-  }
+  },
+  "draftFiles_one": "{{count}} archivo de plugin",
+  "draftFiles_many": "{{count}} archivos de plugin",
+  "draftFiles_other": "{{count}} archivos de plugin"
 }

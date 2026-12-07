@@ -35,7 +35,7 @@
     }
   },
   "lonerStrikeCantFind": "A Loner-Strike még nem talál pályát a játékodban. Adj hozzá néhányat a „Továbbiak” vagy a „Pályák” oldalról, aztán gyere vissza belenézni.",
-  "makeOwnMapsModes": "Készíts saját pályákat és módokat, készíts fel bármelyik pályát botoknak, és tedd a játékot a sajátoddá. A Pályaszerkesztő és a stúdiók béta állapotban vannak.",
+  "makeOwnMapsModes": "Készíts saját pályákat és módokat, készíts fel bármelyik pályát botoknak, és tedd a játékot a sajátoddá.",
   "min": "{{round}} perc",
   "minS": "{{floor}} perc {{sec}} mp",
   "sec": "{{sec}} mp",

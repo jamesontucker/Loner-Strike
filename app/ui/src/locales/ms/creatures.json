@@ -531,5 +531,6 @@
     "barnacleHow": "Editor map: “Permainan > Komponen > Creatures > Barnacle”, atau entity ls_barnacle. Letakkannya betul-betul di bawah siling.",
     "creatureHow": "Editor map: “Permainan > Komponen > Creatures > Creature” dengan Type ‘{{display}}’, atau entity ls_creature dengan type {{name}}. Tetapan kosong guna asal jenis itu (sunting jenis di atas)."
   },
-  "windUp": "Masa bersedia"
+  "windUp": "Masa bersedia",
+  "draftName": "jenis makhluk anda"
 }

@@ -32,7 +32,6 @@
     "tools": "Verktyg",
     "app": "App"
   },
-  "beta": "Beta",
   "funTitle": "Kul & effekter",
   "needsHostedGame": "Kräver ett spel som du hostar",
   "needsGame": "Kräver ett spel",
@@ -70,7 +69,8 @@
     "install": "Installera",
     "restarting": "Startar om…",
     "installing": "Installerar…",
-    "hide": "Dölj till nästa uppdatering"
+    "hide": "Dölj till nästa uppdatering",
+    "offer": "Loner-Strike {{version}} är ute (du har {{current}}). Installera nu? Appen startar om när den är klar."
   },
   "attention": {
     "servers": "Att titta på: {{n}}. Servrar med väntande uppdateringar, som inte svarar, som stoppats av en krasch, som inte är färdiginstallerade eller som väntar på omstart",

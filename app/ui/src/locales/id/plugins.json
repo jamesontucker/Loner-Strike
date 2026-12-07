@@ -3,7 +3,7 @@
   "cancel": "Batal",
   "changedLonerStrikesVersion": ", diubah dari versi Loner-Strike",
   "changedLonerStrikesVersionAlt": "Diubah dari versi Loner-Strike",
-  "checkCompilerCtrlEnter": "Cek dengan compiler (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "Cek dengan compiler ({{compile}})",
   "clear": "Bersihkan",
   "close": "Tutup",
   "compile": "Compile",
@@ -138,7 +138,7 @@
   "renaming": "Mengganti nama…",
   "deleteNote": "Hapus",
   "myPlugins": "Plugin-ku",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S menyimpan, Ctrl/⌘+Enter meng-compile. Arahkan kursor ke fungsi untuk melihat kegunaannya; ketik untuk dapat saran.",
+  "ctrlSSavesCtrl": "{{save}} menyimpan, {{compile}} meng-compile. Arahkan kursor ke fungsi untuk melihat kegunaannya; ketik untuk dapat saran.",
   "smaFilePostYourself": "File .sma-nya, untuk kamu posting sendiri",
   "emptyPlugin": "Plugin kosong",
   "basicsNamePluginInit": "Dasarnya saja: nama dan plugin_init.",
@@ -172,7 +172,7 @@
     "game": "Plugin game",
     "include": "File include"
   },
-  "barInfo": "Saat disimpan, versi sebelumnya tetap ada di Riwayat. “Compile” mengeceknya; “Coba di game-ku” memasangnya di game kamu dan me-restart map. Ctrl/⌘+S menyimpan, Ctrl/⌘+Enter meng-compile.",
+  "barInfo": "Saat disimpan, versi sebelumnya tetap ada di Riwayat. “Compile” mengeceknya; “Coba di game-ku” memasangnya di game kamu dan me-restart map. {{save}} menyimpan, {{compile}} meng-compile.",
   "noHistory": "Belum ada versi lama: disimpan mulai pertama kali file disimpan di sini.",
   "communityShareNote": "Komunitas tidak menerima plugin. Untuk membagikannya, posting .sma-nya sendiri di GameBanana atau AlliedModders ({{show}} di “Lainnya”). Untuk membagikan mode di sini, buat di <studio>Studio mode game</studio>.",
   "wholePlugin": "plugin utuh",
@@ -249,5 +249,6 @@
     "snippet": "snippet",
     "searchEveryFunction": "cari semua fungsi",
     "definedOnLine": "Didefinisikan di baris {{line}} file ini."
-  }
+  },
+  "draftFiles_other": "{{count}} file plugin"
 }

@@ -537,5 +537,6 @@
     "barnacleHow": "Karttaeditori: ”Pelattavuus > Komponentit > Olennot > Barnacle” tai ls_barnacle-entiteetti. Sijoita se aivan katon alle.",
     "creatureHow": "Karttaeditori: ”Pelattavuus > Komponentit > Olennot > Olento” tyypillä ”{{display}}” tai ls_creature-entiteetti, jonka type on {{name}}. Tyhjät asetukset käyttävät tyypin omia (muokkaa tyyppiä yllä)."
   },
-  "windUp": "Valmistelu"
+  "windUp": "Valmistelu",
+  "draftName": "olentotyyppisi"
 }

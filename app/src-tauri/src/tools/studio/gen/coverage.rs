@@ -18,6 +18,7 @@
 
 use super::*;
 use crate::tools::studio::graph::Problem;
+use crate::i18n::Msg;
 
 pub(crate) const PURE: [&str; 7] = ["ent.prop_get", "player.move_state", "game.map_type", "player.in_zone", "player.has_flag", "game.vote_count", "hostage.is_following"];
 pub(crate) const EVENTS: [&str; 6] = ["event.grenade_thrown", "event.grenade_exploded", "event.map_fired", "event.weapon_switched", "event.zone_enter", "event.zone_leave"];
@@ -688,85 +689,85 @@ pub(crate) fn problems(g: &Graph, v: &View, p: &mut Vec<Problem>) {
                 let pk = prm(n, def, "pick");
                 let (pf, _) = pick_of(pk.as_str().unwrap_or(""));
                 if matches!(f, "rendermode" | "renderfx" | "movetype" | "solid") && pf != f {
-                    p.push(err(&n.id, "Pick one of this property's own values (the Pick list names the property first: Render mode, Effect, Movement, Collision)."));
+                    p.push(err(&n.id, &Msg::new("studio.gen.pickOneProperty", "Pick one of this property's own values (the Pick list names the property first: Render mode, Effect, Movement, Collision).").en()));
                 }
                 if f == "movetype" {
-                    p.push(warn(&n.id, "Movement on a map's brush entity (a door, a train) or a player is refused: they need their own. Use No Clip or Freeze for players."));
+                    p.push(warn(&n.id, &Msg::new("studio.gen.movementOnBrushRefused", "Movement on a map's brush entity (a door, a train) or a player is refused: they need their own. Use No Clip or Freeze for players.").en()));
                 }
             }
             "damage.deal" => {
                 let a = prm(n, def, "amount").as_f64().unwrap_or(0.0);
                 if !wired(n, "amount") && a <= 0.0 {
-                    p.push(warn(&n.id, "Amount 0 hurts nobody."));
+                    p.push(warn(&n.id, &Msg::new("studio.gen.amount0Hurts", "Amount 0 hurts nobody.").en()));
                 }
             }
             "player.push" => {
                 let al = prm(n, def, "along");
                 match al.as_str() {
-                    Some("dir") if !wired(n, "dir") => p.push(err(&n.id, "Along The Direction needs a direction wired into Direction.")),
-                    Some("away") if !wired(n, "point") => p.push(err(&n.id, "Away from the Point needs a position wired into Away from point.")),
+                    Some("dir") if !wired(n, "dir") => p.push(err(&n.id, &Msg::new("studio.gen.alongDirectionNeeds", "Along set to “The Direction” needs a direction wired into Direction.").en())),
+                    Some("away") if !wired(n, "point") => p.push(err(&n.id, &Msg::new("studio.gen.awayFromPoint", "Along set to “Away from the Point” needs a position wired into Away from point.").en())),
                     _ => {}
                 }
             }
             "player.jump_rules" => {
                 if prm(n, def, "nojump").as_bool() == Some(true) && (prm(n, def, "bhop").as_bool() == Some(true) || prm(n, def, "air").as_f64().unwrap_or(0.0) > 0.0) {
-                    p.push(warn(&n.id, "Jumping is blocked, so air jumps and bunny hops never start."));
+                    p.push(warn(&n.id, &Msg::new("studio.gen.jumpingBlockedSo", "Jumping is blocked, so air jumps and bunny hops never start.").en()));
                 }
             }
             "ent.play_anim" => {
                 let s = prm(n, def, "sequence");
                 if !wired(n, "number") && s.as_str().unwrap_or("").is_empty() {
-                    p.push(err(&n.id, "Name a sequence, or wire a number into Sequence number."));
+                    p.push(err(&n.id, &Msg::new("studio.gen.nameSequenceWire", "Name a sequence, or wire a number into Sequence number.").en()));
                 }
             }
             "npc.move_to" => {
                 if !wired(n, "to") && !wired(n, "pos") {
-                    p.push(err(&n.id, "Wire an entity into To entity or a position into Or point."));
+                    p.push(err(&n.id, &Msg::new("studio.gen.wireEntityInto", "Wire an entity into To entity or a position into Or point.").en()));
                 }
             }
             "npc.follow_path" => {
                 let t = prm(n, def, "track");
                 if !wired(n, "points") && t.as_str().unwrap_or("").is_empty() {
-                    p.push(err(&n.id, "Wire an array of positions into Points, or name the first path_track."));
+                    p.push(err(&n.id, &Msg::new("studio.gen.wireArrayPositions", "Wire an array of positions into Points, or name the first path_track.").en()));
                 }
                 if prm(n, def, "loop").as_bool() == Some(true) && v.exec_target(&n.id, "finished").is_some() {
-                    p.push(warn(&n.id, "With Loop on, Finished never runs."));
+                    p.push(warn(&n.id, &Msg::new("studio.gen.withLoopFinished", "With Loop on, Finished never runs.").en()));
                 }
             }
             "game.voice_rules" => {
                 if prm(n, def, "who").as_str() == Some("near") && prm(n, def, "dist").as_f64().unwrap_or(0.0) <= 0.0 {
-                    p.push(warn(&n.id, "Only within the distance with distance 0 lets everyone hear everyone."));
+                    p.push(warn(&n.id, &Msg::new("studio.gen.onlyWithinDistance", "Only within the distance with distance 0 lets everyone hear everyone.").en()));
                 }
             }
             "game.remove_objectives" => {
                 if prm(n, def, "buy").as_bool() == Some(true) {
-                    p.push(warn(&n.id, "With the buy zones gone nobody can buy (a far away stand-in keeps the game from buying at spawn). Use Buying to choose where instead."));
+                    p.push(warn(&n.id, &Msg::new("studio.gen.withBuyZones", "With the buy zones gone nobody can buy (a far away stand-in keeps the game from buying at spawn). Use Buying to choose where instead.").en()));
                 }
             }
             "game.start_vote" => {
                 let c = prm(n, def, "count").as_f64().unwrap_or(2.0).round().clamp(2.0, 8.0) as usize;
                 for k in 1..=c {
                     if prm(n, def, &format!("o{k}")).as_str().unwrap_or("").trim().is_empty() {
-                        p.push(err(&n.id, &format!("Answer {k} is empty (Answers is {c}).")));
+                        p.push(err(&n.id, &Msg::new("studio.gen.answerIsEmpty", "Answer {{n}} is empty (Answers is {{count}}).").arg("n", k).arg("count", c).en()));
                     }
                 }
                 for k in (c + 1)..=8 {
                     if v.exec_target(&n.id, &format!("w{k}")).is_some() {
-                        p.push(warn(&n.id, &format!("Output {k} is wired but there are only {c} answers: it never runs.")));
+                        p.push(warn(&n.id, &Msg::new("studio.gen.outputPastAnswers", "Output {{n}} is wired but there are only {{count}} answers: it never runs.").arg("n", k).arg("count", c).en()));
                     }
                 }
             }
             "botctl.add" => {
                 let c = prm(n, def, "count").as_f64().unwrap_or(1.0);
                 if !wired(n, "count") && c > 10.0 {
-                    p.push(warn(&n.id, "That's a lot of bots at once: the host's server may not have the slots (only free ones are used)."));
+                    p.push(warn(&n.id, &Msg::new("studio.gen.lotOfBotsAtOnce", "That's a lot of bots at once: the host's server may not have the slots (only free ones are used).").en()));
                 }
             }
             "msg.info_window" => {
                 let t = prm(n, def, "text");
                 let low = t.as_str().unwrap_or("").to_ascii_lowercase();
                 if low.contains("http") || low.contains("www.") {
-                    p.push(warn(&n.id, "The info window shows plain text: a web address stays words, never a link or a page."));
+                    p.push(warn(&n.id, &Msg::new("studio.gen.infoWindowShows", "The info window shows plain text: a web address stays words, never a link or a page.").en()));
                 }
             }
             _ => {}

@@ -596,5 +596,14 @@
     "checking": "जाँचा जा रहा है…"
   },
   "hintFacingAny": "कोई भी",
-  "hintButtonNearest": "सबसे पास वाला"
+  "hintButtonNearest": "सबसे पास वाला",
+  "drafts": {
+    "kept": "Loner-Strike बंद होते समय {{name}} के बिना सहेजे बदलाव रख लिए गए थे।",
+    "keptWhen": "Loner-Strike बंद होते समय {{name}} के बिना सहेजे बदलाव ({{when}}) रख लिए गए थे।",
+    "recover": "वापस लाएँ",
+    "recovering": "वापस लाया जा रहा है…",
+    "discard": "छोड़ दें",
+    "untitled": "बिना नाम",
+    "writeFailed": "बिना सहेजे बदलावों की रिकवरी कॉपी नहीं रखी जा सकी: {{reason}} जल्दी सहेज लें, ताकि वे खो न जाएँ।"
+  }
 }

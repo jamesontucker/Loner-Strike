@@ -596,5 +596,14 @@
     "checking": "Vérification…"
   },
   "hintFacingAny": "toutes",
-  "hintButtonNearest": "le plus proche"
+  "hintButtonNearest": "le plus proche",
+  "drafts": {
+    "kept": "Des modifications non enregistrées de {{name}} ont été gardées à la fermeture de Loner-Strike.",
+    "keptWhen": "Des modifications non enregistrées de {{name}} du {{when}} ont été gardées à la fermeture de Loner-Strike.",
+    "recover": "Récupérer",
+    "recovering": "Récupération…",
+    "discard": "Jeter",
+    "untitled": "Sans titre",
+    "writeFailed": "Impossible de garder une copie de récupération de tes modifications non enregistrées : {{reason}} Enregistre vite pour ne pas les perdre."
+  }
 }

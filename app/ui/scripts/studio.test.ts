@@ -558,7 +558,7 @@ test("the bots note's fixes: Bots may use on, bots=1 in the keys, a Bots: Offer 
       { id: "w3", from: { node: "sam", pin: "then" }, to: { node: "p", pin: "exec" } },
     ],
   };
-  assert.ok(isBotsNote("Bots won't know about \u201cSam\u201d. Add an Offer to bots or a Bot goal."));
+  assert.ok(isBotsNote("Bots won't know about \u201cSam\u201d. Add a “Bots: Offer” or “Bots: Goal” node."));
   assert.equal(botFixLabel(g0, "lever"), "Let bots use it");
   assert.equal(botFixLabel(g0, "sam"), "Offer it to bots");
   assert.equal(botFixLabel(g0, "rs"), null);

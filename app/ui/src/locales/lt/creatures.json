@@ -543,5 +543,6 @@
     "barnacleHow": "Žemėlapių redaktorius: „Žaidimas > Komponentai > Būtybės > Barnacle“ arba esybė ls_barnacle. Padėk ją tiesiai po lubomis.",
     "creatureHow": "Žemėlapių redaktorius: „Žaidimas > Komponentai > Būtybės > Būtybė“ su tipu „{{display}}“ arba esybė ls_creature su type {{name}}. Tušti nustatymai imami iš tipo (redaguok tipą aukščiau)."
   },
-  "windUp": "Įsimojimas"
+  "windUp": "Įsimojimas",
+  "draftName": "tavo būtybių tipai"
 }

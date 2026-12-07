@@ -35,7 +35,7 @@
     }
   },
   "lonerStrikeCantFind": "Loner-Strike oyununuzda hələ heç bir xəritə tapmır. «Daha çox» və ya «Xəritələr» səhifəsindən bir neçəsini əlavə edin, sonra içinə baxmaq üçün qayıdın.",
-  "makeOwnMapsModes": "Öz xəritələrinizi və rejimlərinizi yaradın, istənilən xəritəni botlar üçün hazırlayın və oyunu özünüzə uyğunlaşdırın. Xəritə redaktoru və studiyalar Beta mərhələsindədir.",
+  "makeOwnMapsModes": "Öz xəritələrinizi və rejimlərinizi yaradın, istənilən xəritəni botlar üçün hazırlayın və oyunu özünüzə uyğunlaşdırın.",
   "min": "{{round}} dəq",
   "minS": "{{floor}} dəq {{sec}} s",
   "sec": "{{sec}} s",

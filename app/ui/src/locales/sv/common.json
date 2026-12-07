@@ -181,5 +181,33 @@
   "optionsInfo": {
     "label": "{{name}}: vad varje val betyder",
     "current": "Vald"
+  },
+  "quitGuard": {
+    "title": "Osparade ändringar",
+    "text": "Du har osparade ändringar i {{what}}.",
+    "ask": {
+      "quit": "Spara dem innan du avslutar?",
+      "update": "Spara dem innan appen startar om för att uppdatera?",
+      "restart": "Spara dem innan appen startar om?"
+    },
+    "cantSave": {
+      "quit": "En del av dem går inte att spara härifrån. Avsluta ändå?",
+      "update": "En del av dem går inte att spara härifrån. Starta om och uppdatera ändå?",
+      "restart": "En del av dem går inte att spara härifrån. Starta om ändå?"
+    },
+    "leaveAnyway": {
+      "quit": "Avsluta utan att spara",
+      "update": "Uppdatera utan att spara",
+      "restart": "Starta om utan att spara"
+    },
+    "dontSave": "Spara inte",
+    "saveFailed": "Allt gick inte att spara, så appen förblir öppen. Dina ändringar finns kvar.",
+    "where": {
+      "editor": "baneditorn",
+      "studio": "Spellägesstudion",
+      "plugins": "Pluginstudion",
+      "creatures": "Varelsestudion",
+      "other": "en annan sida"
+    }
   }
 }

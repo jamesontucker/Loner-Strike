@@ -3,7 +3,7 @@
   "cancel": "Anulează",
   "changedLonerStrikesVersion": ", schimbat față de versiunea Loner-Strike",
   "changedLonerStrikesVersionAlt": "Schimbat față de versiunea Loner-Strike",
-  "checkCompilerCtrlEnter": "Verifică-l cu compilatorul (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "Verifică-l cu compilatorul ({{compile}})",
   "clear": "Golește",
   "close": "Închide",
   "compile": "Compilează",
@@ -144,7 +144,7 @@
   "renaming": "Se redenumește…",
   "deleteNote": "Șterge",
   "myPlugins": "Pluginurile mele",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S salvează, Ctrl/⌘+Enter compilează. Ține mouse-ul pe o funcție ca să vezi ce face; scrie ca să primești sugestii.",
+  "ctrlSSavesCtrl": "{{save}} salvează, {{compile}} compilează. Ține mouse-ul pe o funcție ca să vezi ce face; scrie ca să primești sugestii.",
   "smaFilePostYourself": "Fișierul .sma, ca să-l postezi tu",
   "emptyPlugin": "Plugin gol",
   "basicsNamePluginInit": "Doar baza: un nume și plugin_init.",
@@ -180,7 +180,7 @@
     "game": "Pluginurile jocului",
     "include": "Fișiere include"
   },
-  "barInfo": "Salvarea păstrează versiunea dinainte (Istoric). „Compilează” îl verifică; „Încearcă-l în joc” îl pune în joc și repornește harta. Ctrl/⌘+S salvează, Ctrl/⌘+Enter compilează.",
+  "barInfo": "Salvarea păstrează versiunea dinainte (Istoric). „Compilează” îl verifică; „Încearcă-l în joc” îl pune în joc și repornește harta. {{save}} salvează, {{compile}} compilează.",
   "noHistory": "Încă nicio versiune anterioară: sunt păstrate de la prima salvare a fișierului aici.",
   "communityShareNote": "Comunitatea nu primește pluginuri. Ca să distribui unul, postează tu fișierul .sma pe GameBanana sau AlliedModders ({{show}} din Mai mult). Ca să distribui un mod aici, creează-l în <studio>Studioul de moduri</studio>.",
   "wholePlugin": "plugin întreg",
@@ -257,5 +257,8 @@
     "snippet": "snippet",
     "searchEveryFunction": "caută orice funcție",
     "definedOnLine": "Definit la linia {{line}} din acest fișier."
-  }
+  },
+  "draftFiles_one": "{{count}} fișier de plugin",
+  "draftFiles_few": "{{count}} fișiere de plugin",
+  "draftFiles_other": "{{count}} de fișiere de plugin"
 }

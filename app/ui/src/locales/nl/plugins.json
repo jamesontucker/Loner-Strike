@@ -3,7 +3,7 @@
   "cancel": "Annuleren",
   "changedLonerStrikesVersion": ", gewijzigd ten opzichte van de versie van Loner-Strike",
   "changedLonerStrikesVersionAlt": "Gewijzigd ten opzichte van de versie van Loner-Strike",
-  "checkCompilerCtrlEnter": "Controleren met de compiler (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "Controleren met de compiler ({{compile}})",
   "clear": "Wissen",
   "close": "Sluiten",
   "compile": "Compileren",
@@ -141,7 +141,7 @@
   "renaming": "Bezig met hernoemen…",
   "deleteNote": "Wissen",
   "myPlugins": "Mijn plugins",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S slaat op, Ctrl/⌘+Enter compileert. Ga met de muis over een functie om te zien wat hij doet; typ om suggesties te krijgen.",
+  "ctrlSSavesCtrl": "{{save}} slaat op, {{compile}} compileert. Ga met de muis over een functie om te zien wat hij doet; typ om suggesties te krijgen.",
   "smaFilePostYourself": "Het .sma-bestand, om het zelf te posten",
   "emptyPlugin": "Lege plugin",
   "basicsNamePluginInit": "Alleen de basis: een naam en plugin_init.",
@@ -176,7 +176,7 @@
     "game": "Plugins van het spel",
     "include": "Include-bestanden"
   },
-  "barInfo": "Opslaan bewaart de vorige versie (“Geschiedenis”). “Compileren” controleert hem; “Uitproberen in mijn spel” zet hem in je spel en herstart de map. Ctrl/⌘+S slaat op, Ctrl/⌘+Enter compileert.",
+  "barInfo": "Opslaan bewaart de vorige versie (“Geschiedenis”). “Compileren” controleert hem; “Uitproberen in mijn spel” zet hem in je spel en herstart de map. {{save}} slaat op, {{compile}} compileert.",
   "noHistory": "Nog geen eerdere versies: die worden bewaard vanaf de eerste keer dat het bestand hier wordt opgeslagen.",
   "communityShareNote": "Community neemt geen plugins aan. Wil je er een delen, post de .sma dan zelf op GameBanana of AlliedModders ({{show}} onder “Meer”). Wil je hier een modus delen, maak hem dan in de <studio>Spelmodusstudio</studio>.",
   "wholePlugin": "hele plugin",
@@ -253,5 +253,7 @@
     "snippet": "snippet",
     "searchEveryFunction": "in alle functies zoeken",
     "definedOnLine": "Gedefinieerd op regel {{line}} van dit bestand."
-  }
+  },
+  "draftFiles_one": "{{count}} pluginbestand",
+  "draftFiles_other": "{{count}} pluginbestanden"
 }

@@ -537,5 +537,6 @@
     "barnacleHow": "Map editor: “Gameplay > Components > Creatures > Barnacle”, o ls_barnacle na entity. Ilagay ito sa mismong ilalim ng kisame.",
     "creatureHow": "Map editor: “Gameplay > Components > Creatures > Creature” na may Type na “{{display}}”, o ls_creature na entity na may type na {{name}}. Ginagamit ng blangkong setting ang sa type (i-edit ang type sa itaas)."
   },
-  "windUp": "Pag-ipon ng lakas"
+  "windUp": "Pag-ipon ng lakas",
+  "draftName": "mga creature type mo"
 }

@@ -996,7 +996,6 @@
     "working": "處理中…",
     "openingTheEditor": "正在開啟編輯器…",
     "mapEditor": "地圖編輯器",
-    "beta": "測試版",
     "throwItAway": "丟棄",
     "newMap": "新地圖",
     "openAProject": "開啟專案",
@@ -1029,7 +1028,8 @@
     "stillOpen": "「{{name}}」仍在開啟中。",
     "stillOpenDirty": "「{{name}}」仍在開啟中（有未儲存的變更）。",
     "backTo": "返回 {{name}}",
-    "openName": "開啟 {{name}}"
+    "openName": "開啟 {{name}}",
+    "autosaveFailed": "自動儲存失敗：{{reason}} 請盡快儲存，免得變更遺失。"
   },
   "marquee": {
     "howABoxPicksDrag": "框選方式：往右拖曳選取完全在內的，往左選取有碰到的（自動），或固定一種方式",
@@ -1057,7 +1057,6 @@
     "saveTheProject": "儲存專案",
     "widthXDepthYHeight": "選取項目的寬（x）× 深（y）× 高（z）",
     "cameraNavigation": "攝影機操作",
-    "beta": "測試版",
     "findACommand": "尋找指令",
     "find": "尋找",
     "save": "儲存",

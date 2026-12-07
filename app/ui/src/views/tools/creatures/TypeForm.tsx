@@ -8,7 +8,7 @@ import { Segmented, Switch } from "../../../ui";
 import type { Checked, Creature, Limits, ModelLook, Problem, Vec3 } from "./creaturesApi";
 import { ModelPicker, SoundTable } from "./Pickers";
 import { ANIM_WORDS, ATTACK_WORDS, BEHAVIOUR_WORDS, BLOOD_WORDS, CATEGORY_WORDS, HATES_WORDS, TARGET_WORDS, aggressionWords } from "./words";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { tr, Trans, type Vars, serverText } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 
 export const hex = (c: Vec3) => "#" + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
@@ -33,7 +33,7 @@ function Problems({ list }: { list: Problem[] }) {
     <ul className="cs-problems">
       {list.map((p, i) => (
         <li key={i} className={p.error ? "cs-error" : "cs-warning"}>
-          {p.text}
+          {serverText(p, "text")}
         </li>
       ))}
     </ul>

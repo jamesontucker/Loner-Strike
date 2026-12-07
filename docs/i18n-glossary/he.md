@@ -617,3 +617,11 @@ Scoutz & Knivez. Translated: קלאסי, כולם נגד כולם (Free for all)
 - Switch on X (node title) = סוויץ' לפי X.
 - "{{name}} is yours to change" = "את {{name}} אפשר לשנות".
 - "too big" with a placeholder = "הגודל של {{what}} גדול מדי".
+
+## Settled in the 1.2 tools batch (2026-12-06)
+
+- unsaved changes = שינויים שלא נשמרו; Don't save = לא לשמור; quit dialog lists places in a colon form ("יש שינויים שלא נשמרו: {{what}}.")
+- recovery copy / draft = עותק שחזור / טיוטה; Recover = שחזור; Discard (draft) = מחיקה; Untitled = ללא שם
+- compiler diagnostics: deprecated = מיושן; declaration = הצהרה; tag, forward, native, include, const, case, switch kept Latin; run-time error = שגיאת זמן ריצה
+- orphaned (pin/setting) = יתום; stock maps = מפות מקוריות; hidden copy = עותק מוסתר
+- studio.check what.* carry the article (הפונקציה, המאקרו, ה־Struct, האירוע המותאם) and start their sentences: '{{what}} "{{name}}": …'

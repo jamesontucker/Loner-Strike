@@ -322,9 +322,9 @@ fn diag_problems(diags: &[Diag], out: &gen::Generated) -> Vec<Problem> {
             pin: None,
             edge: None,
             message: if out.node_at(d.line).is_some() {
-                format!("The compiler said (line {}): {}", d.line, d.message)
+                crate::i18n::Msg::new("studio.check.compile.compilerSaid", "The compiler said (line {{line}}): {{said}}").arg("line", d.line).arg("said", &d.message).en()
             } else {
-                format!("The compiler said (line {} of the plugin, not tied to a node; Show code in the menu shows that line): {}", d.line, d.message)
+                crate::i18n::Msg::new("studio.check.compile.compilerSaidShared", "The compiler said (line {{line}} of the plugin, not tied to a node; Show code in the menu shows that line): {{said}}").arg("line", d.line).arg("said", &d.message).en()
             },
         })
         .collect()
@@ -628,7 +628,7 @@ pub fn compile(st: &Shared, mut g: Graph, debug: bool) -> Result<Value, String> 
     if !ok {
         if diags.iter().all(|d| d.level == "warning") {
             crate::diagnostics::log_error("studio: compile", &output.chars().rev().take(3000).collect::<String>().chars().rev().collect::<String>());
-            problems.push(Problem { level: "error", node: None, pin: None, edge: None, message: "The compiler stopped without saying why. Try again; Copy diagnostics in Settings has its output.".into() });
+            problems.push(Problem { level: "error", node: None, pin: None, edge: None, message: crate::i18n::Msg::new("studio.check.compile.compilerStoppedSilently", "The compiler stopped without saying why. Try again; Copy diagnostics in Settings has its output.").en() });
         }
         return Ok(json!({"ok": false, "problems": problems, "output": output}));
     }
@@ -677,7 +677,7 @@ pub fn check_compile(st: &Shared, mut g: Graph) -> Result<Value, String> {
     let mut compiler = diag_problems(&diags, &out);
     let ok = ran && !diags.iter().any(|d| d.level == "error");
     if !ran && diags.iter().all(|d| d.level == "warning") {
-        compiler.push(Problem { level: "error", node: None, pin: None, edge: None, message: "The compiler stopped without saying why. Try again; Copy diagnostics in Settings has its output.".into() });
+        compiler.push(Problem { level: "error", node: None, pin: None, edge: None, message: crate::i18n::Msg::new("studio.check.compile.compilerStoppedSilently", "The compiler stopped without saying why. Try again; Copy diagnostics in Settings has its output.").en() });
     }
     let _ = std::fs::write(&last, json!({"hash": stamp, "ok": ok, "compiler": compiler, "output": output}).to_string());
     Ok(json!({"ok": ok, "problems": problems, "compiler": compiler, "output": output, "secs": (started.elapsed().as_secs_f64() * 10.0).round() / 10.0}))

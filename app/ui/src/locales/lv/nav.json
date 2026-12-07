@@ -32,7 +32,6 @@
     "tools": "Rīki",
     "app": "Lietotne"
   },
-  "beta": "Beta",
   "funTitle": "Izklaide un efekti",
   "needsHostedGame": "Vajag tevis hostētu spēli",
   "needsGame": "Vajag spēli",
@@ -70,7 +69,8 @@
     "install": "Instalēt",
     "restarting": "Restartē…",
     "installing": "Instalē…",
-    "hide": "Paslēpt līdz nākamajam atjauninājumam"
+    "hide": "Paslēpt līdz nākamajam atjauninājumam",
+    "offer": "Iznākusi Loner-Strike {{version}} (tev ir {{current}}). Instalēt tagad? Pēc tam lietotne restartēsies."
   },
   "attention": {
     "servers": "Jāapskata: {{n}}. Serveri, kam gaida atjauninājumi, kas neatbild, ko apturējusi avārija, kam nav pabeigta uzstādīšana vai kas gaida restartu",

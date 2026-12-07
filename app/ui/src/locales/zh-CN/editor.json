@@ -996,7 +996,6 @@
     "working": "处理中…",
     "openingTheEditor": "正在打开编辑器…",
     "mapEditor": "地图编辑器",
-    "beta": "测试版",
     "throwItAway": "丢弃",
     "newMap": "新建地图",
     "openAProject": "打开项目",
@@ -1029,7 +1028,8 @@
     "stillOpen": "“{{name}}”仍然开着。",
     "stillOpenDirty": "“{{name}}”仍然开着（有未保存的修改）。",
     "backTo": "返回 {{name}}",
-    "openName": "打开 {{name}}"
+    "openName": "打开 {{name}}",
+    "autosaveFailed": "自动保存失败：{{reason}} 请尽快保存，以免丢失更改。"
   },
   "marquee": {
     "howABoxPicksDrag": "框选方式：向右拖动选完全在内的，向左拖动选碰到的（自动），或者始终用一种方式",
@@ -1057,7 +1057,6 @@
     "saveTheProject": "保存项目",
     "widthXDepthYHeight": "所选内容的宽（x）× 深（y）× 高（z）",
     "cameraNavigation": "镜头操作",
-    "beta": "测试版",
     "findACommand": "查找命令",
     "find": "查找",
     "save": "保存",

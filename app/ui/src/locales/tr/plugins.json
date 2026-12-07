@@ -3,7 +3,7 @@
   "cancel": "İptal",
   "changedLonerStrikesVersion": ", Loner-Strike'ın sürümünden değiştirilmiş",
   "changedLonerStrikesVersionAlt": "Loner-Strike'ın sürümünden değiştirilmiş",
-  "checkCompilerCtrlEnter": "Derleyiciyle kontrol et (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "Derleyiciyle kontrol et ({{compile}})",
   "clear": "Temizle",
   "close": "Kapat",
   "compile": "Derle",
@@ -138,7 +138,7 @@
   "renaming": "Yeniden adlandırılıyor…",
   "deleteNote": "Sil",
   "myPlugins": "Pluginlerim",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S kaydeder, Ctrl/⌘+Enter derler. Ne yaptığını görmek için bir fonksiyonun üstüne gel; öneri almak için yaz.",
+  "ctrlSSavesCtrl": "{{save}} kaydeder, {{compile}} derler. Ne yaptığını görmek için bir fonksiyonun üstüne gel; öneri almak için yaz.",
   "smaFilePostYourself": "Kendin paylaşman için .sma dosyası",
   "emptyPlugin": "Boş plugin",
   "basicsNamePluginInit": "Sadece temel: bir ad ve plugin_init.",
@@ -172,7 +172,7 @@
     "game": "Oyunun pluginleri",
     "include": "Include dosyaları"
   },
-  "barInfo": "Kaydetmek önceki sürümü saklar (Geçmiş). \"Derle\" kontrol eder; \"Oyunumda dene\" oyununa koyup haritayı yeniden başlatır. Ctrl/⌘+S kaydeder, Ctrl/⌘+Enter derler.",
+  "barInfo": "Kaydetmek önceki sürümü saklar (Geçmiş). \"Derle\" kontrol eder; \"Oyunumda dene\" oyununa koyup haritayı yeniden başlatır. {{save}} kaydeder, {{compile}} derler.",
   "noHistory": "Henüz önceki sürüm yok: dosya burada ilk kaydedildiğinden itibaren saklanır.",
   "communityShareNote": "Topluluk plugin kabul etmiyor. Paylaşmak için .sma dosyasını GameBanana ya da AlliedModders'a kendin yükle (\"Daha fazla\" menüsünde: {{show}}). Burada bir mod paylaşmak için onu <studio>Oyun Modu Stüdyosu</studio> ile yap.",
   "wholePlugin": "tüm plugin",
@@ -249,5 +249,6 @@
     "snippet": "snippet",
     "searchEveryFunction": "tüm fonksiyonlarda ara",
     "definedOnLine": "Bu dosyanın {{line}}. satırında tanımlı."
-  }
+  },
+  "draftFiles_other": "{{count}} plugin dosyası"
 }

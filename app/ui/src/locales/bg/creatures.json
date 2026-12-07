@@ -537,5 +537,6 @@
     "barnacleHow": "Редактор на карти: Gameplay > Components > Creatures > Barnacle или ентити ls_barnacle. Постави го точно под тавана.",
     "creatureHow": "Редактор на карти: Gameplay > Components > Creatures > Creature с Type „{{display}}“ или ентити ls_creature с type {{name}}. Празните настройки ползват собствените на типа (редактирай типа отгоре)."
   },
-  "windUp": "Засилване"
+  "windUp": "Засилване",
+  "draftName": "твоите типове същества"
 }

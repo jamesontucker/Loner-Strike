@@ -19,7 +19,7 @@
   "copyFailed": "Couldn't copy. Select the text and copy it by hand.",
   "didnTWork": "Didn't work",
   "done": "Done",
-  "intro": "Let coding agents like Claude Code use Loner-Strike's Tools (Beta): read maps, check them for bots, build in the map editor, fix navs, run your servers. Only programs on this computer with the token can connect.",
+  "intro": "Let coding agents like Claude Code use Loner-Strike's Tools: read maps, check them for bots, build in the map editor, fix navs, run your servers. Only programs on this computer with the token can connect.",
   "limits": {
     "secrets": "Passwords, tokens and keys are never shown to agents.",
     "text": "Agents can do what you can in the app, through the same pages' rules. You're asked here first before anything that deletes, removes, kicks or bans, stops a server people are on, closes your game, or goes public or online. These stay yours alone:",

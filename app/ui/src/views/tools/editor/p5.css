@@ -48,8 +48,8 @@
 .ed-layouts button { display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; font-size: 12px; }
 @container (max-width: 900px) { .ed-layout-label { display: none; } }
 @media (max-width: 1100px) { .ed-layout-label { display: none; } }
-/* 1.0.1: eight menus still fit one row at 1024: tighter titles, no Beta tag or Find key */
-@media (max-width: 1100px) { .ed-menu-title { padding: 4px 6px; } .ed-bar-name .tools-beta { display: none; } .ed-menu-find kbd { display: none; } }
+/* 1.0.1: eight menus still fit one row at 1024: tighter titles, no Find key */
+@media (max-width: 1100px) { .ed-menu-title { padding: 4px 6px; } .ed-menu-find kbd { display: none; } }
 .ed-selsize { color: var(--bone-dim); white-space: nowrap; }
 
 /* command palette */
@@ -358,7 +358,7 @@ body.ed-popped { margin: 0; padding: 8px; background: var(--bg, #22271e); overfl
 .ed-dock-fold { margin-right: 2px; }
 /* (one row at common widths: the layout picker drops its words first, then Find's) */
 .ed-bar-name .map-title { font-size: 15px; line-height: 1.1; margin: 0; }
-/* the map's name, its Beta tag, then a labeled Find button; the rest sits on the right */
+/* the map's name, then a labeled Find button; the rest sits on the right */
 .ed-bar-name { flex: 0 1 auto; min-width: 40px; overflow: hidden; display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; }
 .ed-bar-name .map-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ed-menubar > .ed-menu-find { margin-right: auto; flex: none; white-space: nowrap; }

@@ -35,7 +35,7 @@
     }
   },
   "lonerStrikeCantFind": "Loner-Strike belum jumpa sebarang map dalam game anda. Tambah dari “Tambah kandungan” atau halaman “Map”, kemudian kembali untuk melihat isinya.",
-  "makeOwnMapsModes": "Buat map dan mode anda sendiri, sediakan mana-mana map untuk bot, dan jadikan game milik anda. Editor map dan studio masih beta.",
+  "makeOwnMapsModes": "Buat map dan mode anda sendiri, sediakan mana-mana map untuk bot, dan jadikan game milik anda.",
   "min": "{{round}} min",
   "minS": "{{floor}} min {{sec}} s",
   "sec": "{{sec}} s",

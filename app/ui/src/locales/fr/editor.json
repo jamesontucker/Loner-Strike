@@ -1032,7 +1032,6 @@
     "working": "En cours…",
     "openingTheEditor": "Ouverture de l'éditeur…",
     "mapEditor": "Éditeur de maps",
-    "beta": "Bêta",
     "throwItAway": "Le jeter",
     "newMap": "Nouvelle map",
     "openAProject": "Ouvrir un projet",
@@ -1065,7 +1064,8 @@
     "stillOpen": "La map « {{name}} » est toujours ouverte.",
     "stillOpenDirty": "La map « {{name}} » est toujours ouverte (avec des modifications non enregistrées).",
     "backTo": "Revenir à {{name}}",
-    "openName": "Ouvrir {{name}}"
+    "openName": "Ouvrir {{name}}",
+    "autosaveFailed": "La sauvegarde auto n'a pas marché : {{reason}} Enregistre vite pour ne pas perdre tes modifications."
   },
   "marquee": {
     "howABoxPicksDrag": "Comment un cadre sélectionne : glisser vers la droite pour ce qui est entièrement dedans, vers la gauche pour ce qu'il touche (Auto), ou toujours d'une seule façon",
@@ -1093,7 +1093,6 @@
     "saveTheProject": "Enregistrer le projet",
     "widthXDepthYHeight": "Largeur (x) × profondeur (y) × hauteur (z) de la sélection",
     "cameraNavigation": "Navigation de la caméra",
-    "beta": "Bêta",
     "findACommand": "Trouver une commande",
     "find": "Rechercher",
     "save": "Enregistrer",

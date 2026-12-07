@@ -19,7 +19,7 @@
   "copyFailed": "Nem sikerült kimásolni. Jelöld ki a szöveget, és másold ki kézzel.",
   "didnTWork": "Nem sikerült",
   "done": "Kész",
-  "intro": "Engedd, hogy az olyan kódolóügynökök, mint a Claude Code, használják a Loner-Strike eszközeit (béta): pályák olvasása, ellenőrzése botokhoz, építés a pályaszerkesztőben, navok javítása, a szervereid futtatása. Csak a tokennel rendelkező, ezen a gépen futó programok csatlakozhatnak.",
+  "intro": "Engedd, hogy az olyan kódolóügynökök, mint a Claude Code, használják a Loner-Strike eszközeit: pályák olvasása, ellenőrzése botokhoz, építés a pályaszerkesztőben, navok javítása, a szervereid futtatása. Csak a tokennel rendelkező, ezen a gépen futó programok csatlakozhatnak.",
   "limits": {
     "secrets": "Jelszavakat, tokeneket és kulcsokat soha nem mutatunk az ügynököknek.",
     "text": "Az ügynökök azt csinálhatják, amit te az appban, ugyanazon oldalak szabályai szerint. Itt előbb rákérdezünk mindenre, ami töröl, eltávolít, kirúg vagy bannol, leállít egy szervert, amin játszanak, bezárja a játékodat, vagy nyilvánossá tesz, illetve netre visz valamit. Ezek csak a tieid maradnak:",

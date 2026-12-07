@@ -78,7 +78,8 @@ What the user asked for (feature freeze notes):
 | The graphs, kept as **version 3** so the run also goes through the v4 migration | `scripts/finalcheck/graphs/` (written by `scripts/finalcheck/make_graphs.py`; don't re-run it once the check has started) |
 | Installer: the Studio's own code writes each graph's plugin, include files, modes.ini line and plugin list into a sim copy | `app/src-tauri/src/tools/studio/finalcheck_tests.rs` (`finalcheck_install`, ignored) |
 | The game harness: clone, compile, install, Classic vs Studio cost, coverage, the janky set, BR squads | `scripts/finalcheck.mjs` |
-| Studio UI on the biggest graph it opens (400 nodes) | `app/ui/tests/studio-final-perf.spec.ts` |
+| Studio UI on a 400-node graph | `app/ui/tests/studio-final-perf.spec.ts` |
+| Studio UI at 1000 and 2000 nodes (2000 is the cap; 400 as a baseline) | `app/ui/tests/studio-cap-perf.spec.ts` |
 | The node kinds this round added (what coverage counts): 163 since 3782f0ae | `scripts/finalcheck/graphs/new_kinds.json` |
 
 ### The graphs
@@ -94,7 +95,7 @@ What the user asked for (feature freeze notes):
 | `stress_burst` | `fc_st_burst` | 10,000 × (color chat, big HUD, 2D sound) in one frame at round start. |
 | `stress_precache160` | `fc_st_pre160` | 110 sounds and 50 models of its own: the most a mode may load. Played on de_dust2 (one map, the trimmed scope; `--stress-maps de_dust2,cs_italy` for a busy map). |
 | `stress_precache170` | `fc_st_pre170` | 170 files: the Studio must refuse it ("the most is 160"). It isn't installed. |
-| `big` | — | The cover graphs side by side, cut to the 400-node cap: 400 nodes, 536 wires. UI only, never compiled. A graph holds at most 400 nodes (graph.rs `MAX_NODES`, schema.ts), so "500+" isn't possible today; see the dry-run findings. |
+| `big` | — | The cover graphs side by side, cut to 400 nodes (the cap when this was written): 400 nodes, 536 wires. UI only, never compiled. The cap is 2000 nodes now (graph.rs `MAX_NODES`, schema.ts); `studio-cap-perf.spec.ts` copies this graph side by side up to 1000 and 2000. |
 
 Every stress graph has every comfort limit (`lim_*`, read from limits.rs) set to its max.
 

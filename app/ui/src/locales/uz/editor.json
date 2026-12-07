@@ -1032,7 +1032,6 @@
     "working": "Ishlanmoqda…",
     "openingTheEditor": "Muharrir ochilmoqda…",
     "mapEditor": "Karta muharriri",
-    "beta": "Beta",
     "throwItAway": "Tashlab yuborish",
     "newMap": "Yangi karta",
     "openAProject": "Loyihani ochish",
@@ -1065,7 +1064,8 @@
     "stillOpen": "«{{name}}» hali ochiq.",
     "stillOpenDirty": "«{{name}}» hali ochiq (saqlanmagan o‘zgarishlar bor).",
     "backTo": "Qaytish: {{name}}",
-    "openName": "Ochish: {{name}}"
+    "openName": "Ochish: {{name}}",
+    "autosaveFailed": "Avtosaqlash ishlamadi: {{reason}} O‘zgarishlar yo‘qolmasligi uchun tezroq saqlang."
   },
   "marquee": {
     "howABoxPicksDrag": "Quti qanday tanlaydi: o‘ngga sudrash — to‘liq ichidagilar, chapga — tegib turganlar (Avto) yoki doim bir xil",
@@ -1093,7 +1093,6 @@
     "saveTheProject": "Loyihani saqlash",
     "widthXDepthYHeight": "Tanlanganning eni (x) × chuqurligi (y) × balandligi (z)",
     "cameraNavigation": "Kamera boshqaruvi",
-    "beta": "Beta",
     "findACommand": "Buyruq qidirish",
     "find": "Qidirish",
     "save": "Saqlash",

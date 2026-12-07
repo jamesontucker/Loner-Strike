@@ -1032,7 +1032,6 @@
     "working": "Arbetar…",
     "openingTheEditor": "Öppnar editorn…",
     "mapEditor": "Baneditor",
-    "beta": "Beta",
     "throwItAway": "Släng det",
     "newMap": "Ny bana",
     "openAProject": "Öppna ett projekt",
@@ -1065,7 +1064,8 @@
     "stillOpen": "”{{name}}” är fortfarande öppen.",
     "stillOpenDirty": "”{{name}}” är fortfarande öppen (med osparade ändringar).",
     "backTo": "Tillbaka till {{name}}",
-    "openName": "Öppna {{name}}"
+    "openName": "Öppna {{name}}",
+    "autosaveFailed": "Autosparningen fungerade inte: {{reason}} Spara snart så att dina ändringar inte går förlorade."
   },
   "marquee": {
     "howABoxPicksDrag": "Hur en låda markerar: dra åt höger för helt inuti, åt vänster för det den rör (Auto), eller alltid på ett sätt",
@@ -1093,7 +1093,6 @@
     "saveTheProject": "Spara projektet",
     "widthXDepthYHeight": "Bredd (x) × djup (y) × höjd (z) för det markerade",
     "cameraNavigation": "Kameranavigering",
-    "beta": "Beta",
     "findACommand": "Hitta ett kommando",
     "find": "Hitta",
     "save": "Spara",

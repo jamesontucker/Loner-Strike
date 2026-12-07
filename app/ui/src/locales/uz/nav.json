@@ -32,7 +32,6 @@
     "tools": "Vositalar",
     "app": "Ilova"
   },
-  "beta": "Beta",
   "funTitle": "Ko‘ngilochar effektlar",
   "needsHostedGame": "Siz ochgan o‘yin kerak",
   "needsGame": "O‘yin kerak",
@@ -70,7 +69,8 @@
     "install": "O‘rnatish",
     "restarting": "Qayta ishga tushirilmoqda…",
     "installing": "O‘rnatilmoqda…",
-    "hide": "Keyingi yangilanishgacha yashirish"
+    "hide": "Keyingi yangilanishgacha yashirish",
+    "offer": "Loner-Strike {{version}} chiqdi (sizda {{current}}). Hozir o‘rnatilsinmi? Tugagach, ilova qayta ishga tushadi."
   },
   "attention": {
     "servers": "Ko‘rib chiqish kerak: {{n}}. Yangilanish kutayotgan, javob bermayotgan, qulab to‘xtagan, sozlanishi tugamagan yoki qayta ishga tushirishni kutayotgan serverlar",

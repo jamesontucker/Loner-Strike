@@ -1,4 +1,4 @@
-// Map editor (Beta): a modern take on Hammer over agent E's brush core. One 3D view first
+// Map editor: a modern take on Hammer over agent E's brush core. One 3D view first
 // (top/front/side are 1-4 away), a toolbar, push/pull faces, W/E/R gizmos with snapping
 // (Alt ignores it), live checks, undo for every gesture, save/open and .map import/export.
 // The document lives in the app (tools/editor.rs); this page draws it and sends commands.
@@ -17,7 +17,7 @@ import { Dialogs } from "./Dialogs";
 import { useOutsideChanges } from "./extras";
 import { useToolCrumbs } from "../common/shell";
 import { useReportAddress } from "../common/address";
-import { useDirty } from "../../../store";
+import { useDirty, useSaveOnQuit } from "../../../store";
 import { useToolArg } from "../../../stores/tools";
 // P5: menu bar + keys + palette, outliner, project files, undo history, selection size
 import { MenuBar, SelectionSize } from "./MenuBar";
@@ -63,6 +63,18 @@ export default function MapEditor(_: ToolProps) {
   // P4 (P6's request): the open map's name in the breadcrumb, and a check before leaving with unsaved changes
   useToolCrumbs("editor", showing ? [{ label: doc.name }] : null);
   useDirty("editor", showing && !!doc?.dirty);
+  // 1.2: Save on the way out (QuitGuard): an unnamed map asks where, as Save does
+  useSaveOnQuit(
+    "editor",
+    async () => {
+      const s = useEditor.getState();
+      // (a file action already running finishes first)
+      for (let i = 0; i < 600 && useEditor.getState().fileBusy; i++) await new Promise((r) => setTimeout(r, 100));
+      await s.file("save");
+      return !useEditor.getState().doc?.dirty;
+    },
+    () => void api.discardRecovery(),
+  );
   const loadError = useEditor((s) => s.loadError);
   const fileBusy = useEditor((s) => s.fileBusy);
   const toast = useToast();
@@ -114,7 +126,7 @@ function Start({ onPick, busy, error, open }: { onPick: (w: Pick) => void; busy:
     <div className="tools-page">
       <section className="panel editor-start">
         <h3>
-          {tr("editor:mapEditor.mapEditor")} <span className="tag tools-beta">{tr("editor:mapEditor.beta")}</span>
+          {tr("editor:mapEditor.mapEditor")}
         </h3>
         <p className="muted measure">
           {tr("editor:mapEditor.buildCounterStrikeMaps")}
@@ -329,11 +341,19 @@ function Status() {
 /** Every few minutes, unsaved changes go to the autosave file (recovered after a crash). */
 function useAutosave() {
   useEffect(() => {
+    let failed = false;
     const id = setInterval(async () => {
       const s = useEditor.getState();
       if (!s.doc?.dirty || s.fileBusy) return;
       const r = await api.autosave();
-      if (r.saved) useEditor.setState({ autosavedAt: fmtDate(new Date(), { hour: "2-digit", minute: "2-digit" }) });
+      if (r.saved) {
+        failed = false;
+        useEditor.setState({ autosavedAt: fmtDate(new Date(), { hour: "2-digit", minute: "2-digit" }) });
+      } else if (r.error && !failed) {
+        // 1.2: said once (not every few minutes), until an autosave works again
+        failed = true;
+        s.notify(tr("editor:mapEditor.autosaveFailed", { reason: serverText(r) }), true);
+      }
     }, AUTOSAVE_MS);
     return () => clearInterval(id);
   }, []);

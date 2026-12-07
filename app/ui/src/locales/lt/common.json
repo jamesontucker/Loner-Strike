@@ -182,5 +182,33 @@
   "optionsInfo": {
     "label": "{{name}}: ką reiškia kiekvienas pasirinkimas",
     "current": "Pasirinkta"
+  },
+  "quitGuard": {
+    "title": "Neišsaugoti pakeitimai",
+    "text": "Yra neišsaugotų pakeitimų: {{what}}.",
+    "ask": {
+      "quit": "Išsaugoti juos prieš išeinant?",
+      "update": "Išsaugoti juos prieš programai pasileidžiant iš naujo atnaujinimui?",
+      "restart": "Išsaugoti juos prieš programai pasileidžiant iš naujo?"
+    },
+    "cantSave": {
+      "quit": "Kai kurių iš čia išsaugoti nepavyks. Vis tiek išeiti?",
+      "update": "Kai kurių iš čia išsaugoti nepavyks. Vis tiek paleisti iš naujo ir atnaujinti?",
+      "restart": "Kai kurių iš čia išsaugoti nepavyks. Vis tiek paleisti iš naujo?"
+    },
+    "leaveAnyway": {
+      "quit": "Išeiti neišsaugojus",
+      "update": "Atnaujinti neišsaugojus",
+      "restart": "Paleisti iš naujo neišsaugojus"
+    },
+    "dontSave": "Neišsaugoti",
+    "saveFailed": "Ne viską pavyko išsaugoti, todėl programa lieka atidaryta. Tavo pakeitimai niekur nedingo.",
+    "where": {
+      "editor": "žemėlapių redaktorius",
+      "studio": "Žaidimo režimų studija",
+      "plugins": "Pluginų studija",
+      "creatures": "Būtybių studija",
+      "other": "kitas puslapis"
+    }
   }
 }

@@ -182,5 +182,33 @@
   "optionsInfo": {
     "label": "{{name}}: čo znamená každá voľba",
     "current": "Vybrané"
+  },
+  "quitGuard": {
+    "title": "Neuložené zmeny",
+    "text": "Máš neuložené zmeny {{what}}.",
+    "ask": {
+      "quit": "Uložiť ich pred ukončením?",
+      "update": "Uložiť ich predtým, ako sa aplikácia kvôli aktualizácii reštartuje?",
+      "restart": "Uložiť ich pred reštartom aplikácie?"
+    },
+    "cantSave": {
+      "quit": "Niektoré z nich sa odtiaľto uložiť nedajú. Napriek tomu ukončiť?",
+      "update": "Niektoré z nich sa odtiaľto uložiť nedajú. Napriek tomu reštartovať a aktualizovať?",
+      "restart": "Niektoré z nich sa odtiaľto uložiť nedajú. Napriek tomu reštartovať?"
+    },
+    "leaveAnyway": {
+      "quit": "Ukončiť bez uloženia",
+      "update": "Aktualizovať bez uloženia",
+      "restart": "Reštartovať bez uloženia"
+    },
+    "dontSave": "Neukladať",
+    "saveFailed": "Nie všetko sa podarilo uložiť, preto aplikácia zostáva otvorená. Tvoje zmeny sú stále tu.",
+    "where": {
+      "editor": "v editore máp",
+      "studio": "v Štúdiu herných režimov",
+      "plugins": "v Štúdiu pluginov",
+      "creatures": "v Štúdiu tvorov",
+      "other": "na inej stránke"
+    }
   }
 }

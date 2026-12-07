@@ -182,5 +182,33 @@
   "optionsInfo": {
     "label": "{{name}}: ce înseamnă fiecare opțiune",
     "current": "Selectat"
+  },
+  "quitGuard": {
+    "title": "Modificări nesalvate",
+    "text": "Ai modificări nesalvate în {{what}}.",
+    "ask": {
+      "quit": "Le salvezi înainte să ieși?",
+      "update": "Le salvezi înainte ca aplicația să repornească pentru actualizare?",
+      "restart": "Le salvezi înainte ca aplicația să repornească?"
+    },
+    "cantSave": {
+      "quit": "Unele nu pot fi salvate de aici. Ieși oricum?",
+      "update": "Unele nu pot fi salvate de aici. Repornești pentru actualizare oricum?",
+      "restart": "Unele nu pot fi salvate de aici. Repornești oricum?"
+    },
+    "leaveAnyway": {
+      "quit": "Ieși fără să salvezi",
+      "update": "Actualizează fără să salvezi",
+      "restart": "Repornește fără să salvezi"
+    },
+    "dontSave": "Nu salva",
+    "saveFailed": "Nu s-a putut salva tot, așa că aplicația rămâne deschisă. Modificările tale sunt încă acolo.",
+    "where": {
+      "editor": "editorul de hărți",
+      "studio": "Studioul de moduri",
+      "plugins": "Studioul de pluginuri",
+      "creatures": "Studioul de creaturi",
+      "other": "altă pagină"
+    }
   }
 }

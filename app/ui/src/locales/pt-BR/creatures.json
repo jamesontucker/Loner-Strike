@@ -545,5 +545,6 @@
     "barnacleHow": "Editor de mapas: Gameplay > Componentes > Criaturas > Barnacle, ou uma entidade ls_barnacle. Coloque logo abaixo do teto.",
     "creatureHow": "Editor de mapas: Gameplay > Componentes > Criaturas > Criatura com Tipo \"{{display}}\", ou uma entidade ls_creature com type {{name}}. Configurações vazias usam as do próprio tipo (edite o tipo acima)."
   },
-  "windUp": "Preparação"
+  "windUp": "Preparação",
+  "draftName": "seus tipos de criatura"
 }

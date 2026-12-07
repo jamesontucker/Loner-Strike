@@ -456,3 +456,15 @@ Half-Life track names stay English. Bot command examples (go b, rush a) stay Eng
 - **Studio**: input pin შესასვლელი; reload გადატენვა (not გადატენა); Drop in ჩამოშვება; finish off მიკვლა; hold position ადგილზე დგომა; keyframe საკვანძო კადრი; play a timeline/animation გაშვება (not დაკვრა/უკრავს); Hit Position მოხვედრის პოზიცია; Strip Weapons განიარაღება; Vest ჯავშანჟილეტი; Rank (leaderboard) ადგილი.
 - **Editor/tools**: space character ჰარი; one way / both ways ცალმხრივი / ორმხრივი; beam კოჭი; health (creatures) ჯანმრთელობა, damage დაზიანება; shear ძვრა; flip არეკვლა; nudge ოდნავ გაწევა; pan გაწევა; Tops / Bottoms ზედა / ქვედა კიდეები; One tap ვანთაპი; machine (creature) მექანიზმი; magenta checker ვარდისფერ-შავი ჭადრაკი.
 
+
+## Settled in the graduation batch (2026-12)
+
+- **Unsaved changes / Don't save / Quit without saving**: შეუნახავი ცვლილებები / არ შეინახო / გასვლა შენახვის გარეშე; quitGuard „გაქვს შეუნახავი ცვლილებები: {{what}}.“ (list after a colon).
+- **recovery copy / Recover / Discard / Untitled**: აღდგენის ასლი / აღდგენა / გაუქმება / უსათაურო; drafts banner „…შენარჩუნდა: {{name}} ({{when}}).“
+- **compiler diagnostics**: კომპილერი; include ფაილი, გამოცხადება (declaration), ტეგი, მოძველებული (deprecated), forward გამოცხადება; „მოსალოდნელი იყო „{{expected}}““ (no ending on the quoted token).
+- **pure Function / orphaned pin**: სუფთა ფუნქცია / ობოლი.
+- **plain punctuation**: უბრალო პუნქტუაცია („30-მდე ასო, ციფრი, ჰარი ან უბრალო პუნქტუაცია“).
+- **{{what}} in studio.check** (The Function…): bare noun ფუნქცია / მაკროსი / სტრუქტურა / საკუთარი მოვლენა; sentence „{{what}} „{{name}}“: …“.
+- **gen.what plurals**: modelsAndSprites / sounds are plural nouns used in parentheses („{{count}} ფაილს ({{what}})“).
+- **Waves**: „მე-{{from}} ტალღა“, ranges „ტალღები {{from}}–{{to}}“; lines „ხაზი {{line}}“, rows „მწკრივი {{row}}“.
+- **Hyphen endings**: fine after numbers and key names („{{max}}-მდე“, „{{times}}-ჯერ“, „{{mod}}-ით“); never after names/quoted text: put a helper noun before it („ცვლადში „{{name}}““).

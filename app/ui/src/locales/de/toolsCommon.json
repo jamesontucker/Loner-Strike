@@ -596,5 +596,14 @@
     "checking": "Prüft…"
   },
   "hintFacingAny": "beliebig",
-  "hintButtonNearest": "nächster"
+  "hintButtonNearest": "nächster",
+  "drafts": {
+    "kept": "{{name}}: Ungespeicherte Änderungen wurden beim Schließen von Loner-Strike aufbewahrt.",
+    "keptWhen": "{{name}}: Ungespeicherte Änderungen vom {{when}} wurden beim Schließen von Loner-Strike aufbewahrt.",
+    "recover": "Wiederherstellen",
+    "recovering": "Wird wiederhergestellt…",
+    "discard": "Verwerfen",
+    "untitled": "Unbenannt",
+    "writeFailed": "Konnte keine Wiederherstellungskopie deiner ungespeicherten Änderungen anlegen: {{reason}} Speichere bald, damit sie nicht verloren gehen."
+  }
 }

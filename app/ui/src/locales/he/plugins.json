@@ -3,7 +3,7 @@
   "cancel": "ביטול",
   "changedLonerStrikesVersion": ", שונה מהגרסה של Loner-Strike",
   "changedLonerStrikesVersionAlt": "שונה מהגרסה של Loner-Strike",
-  "checkCompilerCtrlEnter": "בדיקה עם הקומפיילר (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "בדיקה עם הקומפיילר ({{compile}})",
   "clear": "ניקוי",
   "close": "סגירה",
   "compile": "קומפילציה",
@@ -144,7 +144,7 @@
   "renaming": "שינוי שם…",
   "deleteNote": "מחיקה",
   "myPlugins": "הפלאגינים שלי",
-  "ctrlSSavesCtrl": "שמירה: Ctrl/⌘+S, קומפילציה: Ctrl/⌘+Enter. ריחוף מעל פונקציה מראה מה היא עושה; הקלדה נותנת הצעות.",
+  "ctrlSSavesCtrl": "שמירה: {{save}}, קומפילציה: {{compile}}. ריחוף מעל פונקציה מראה מה היא עושה; הקלדה נותנת הצעות.",
   "smaFilePostYourself": "קובץ ה־.sma, כדי לפרסם בעצמך",
   "emptyPlugin": "פלאגין ריק",
   "basicsNamePluginInit": "רק הבסיס: שם ו־plugin_init.",
@@ -180,7 +180,7 @@
     "game": "הפלאגינים של המשחק",
     "include": "קבצי include"
   },
-  "barInfo": "שמירה משאירה את הגרסה הקודמת (\"היסטוריה\"). \"קומפילציה\" בודקת; \"לנסות במשחק שלי\" שם את זה במשחק שלך ומתחיל את המפה מחדש. Ctrl/⌘+S שומר, Ctrl/⌘+Enter מקמפל.",
+  "barInfo": "שמירה משאירה את הגרסה הקודמת (\"היסטוריה\"). \"קומפילציה\" בודקת; \"ניסיון במשחק שלי\" שם את זה במשחק שלך ומתחיל את המפה מחדש. שמירה: {{save}}, קומפילציה: {{compile}}.",
   "noHistory": "עוד אין גרסאות קודמות: הן נשמרות מהפעם הראשונה שהקובץ נשמר כאן.",
   "communityShareNote": "הקהילה לא מקבלת פלאגינים. כדי לשתף אחד, לפרסם את ה־.sma שלו ב־GameBanana או ב־AlliedModders בעצמך ({{show}} תחת \"עוד\"). כדי לשתף מצב כאן, ליצור אותו ב<studio>סטודיו מצבי משחק</studio>.",
   "wholePlugin": "פלאגין שלם",
@@ -257,5 +257,8 @@
     "snippet": "קטע",
     "searchEveryFunction": "חיפוש בכל הפונקציות",
     "definedOnLine": "מוגדר בשורה {{line}} של הקובץ הזה."
-  }
+  },
+  "draftFiles_one": "קובץ פלאגין אחד",
+  "draftFiles_two": "{{count}} קובצי פלאגין",
+  "draftFiles_other": "{{count}} קובצי פלאגין"
 }

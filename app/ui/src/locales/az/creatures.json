@@ -537,5 +537,6 @@
     "barnacleHow": "Xəritə redaktoru: «Oyun prosesi > Komponentlər > Məxluqlar > Barnacle» və ya ls_barnacle entity-si. Onu düz tavanın altına qoyun.",
     "creatureHow": "Xəritə redaktoru: «Oyun prosesi > Komponentlər > Məxluqlar > Creature», Type = «{{display}}», və ya type dəyəri {{name}} olan ls_creature entity-si. Boş ayarlar növün özününkünü işlədir (növü yuxarıda redaktə edin)."
   },
-  "windUp": "Yellənmə"
+  "windUp": "Yellənmə",
+  "draftName": "məxluq növləriniz"
 }

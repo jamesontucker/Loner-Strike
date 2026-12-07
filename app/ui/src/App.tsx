@@ -32,6 +32,7 @@ import { TOOL_GROUPS, toolGroupLabel, TOOLS } from "./views/tools/registry";
 import { CountBadge, useCommunityUpdateNotice, useCommunityUpdates } from "./views/tools/community/chip";
 import { serverText, tr, Trans, useT } from "./i18n";
 import { modeName } from "./gameText";
+import { askBeforeQuit, QuitGuard } from "./QuitGuard"; // 1.2
 
 // The bigger pages load the first time they're opened, so the app starts on a smaller bundle
 const Servers = lazyPage(() => import("./views/Servers").then((m) => ({ default: m.Servers })));
@@ -48,7 +49,7 @@ const Tools = lazyPage(() => import("./views/tools/Tools"));
 // Your own game's pages, grouped like a server's tabs (Game, People), then the rest.
 // ⌘1-⌘9 follow this order.
 // (names: nav.json section.<id>, group.<group>)
-const NAV: { id: Section; icon: string; group?: string; live?: boolean; beta?: boolean }[] = [
+const NAV: { id: Section; icon: string; group?: string; live?: boolean }[] = [
   { id: "play", icon: "play", group: "game" },
   { id: "bots", icon: "bots", live: true },
   { id: "match", icon: "rules", live: true },
@@ -84,6 +85,8 @@ export default function App() {
       <ToastProvider>
         <ConfirmProvider>
           <Shell />
+          {/* 1.2: unsaved work in a tool is asked about before the app quits */}
+          {ON_THIS_COMPUTER && <QuitGuard />}
           {/* one radio for the whole app, setup included: what's playing carries on from
               setup into the panel (on this computer; phones control the game, not music) */}
           {ON_THIS_COMPUTER && <Radio />}
@@ -404,7 +407,6 @@ function Shell() {
     >
       <Icon name={n.icon} />
       {t(`section.${n.id}`)}
-      {n.beta && <span className="tag nav-beta">{t("beta")}</span>}
       {/* the title above doesn't show on touch: the More sheet says it */}
       {sub && n.live && !localOnline && !worksSaved(n.id) && <small className="nav-sub">{t("needsGame")}</small>}
       {n.id === "players" && myPlayers > 0 && <span className="count">{myPlayers}</span>}
@@ -495,7 +497,7 @@ function Shell() {
           {lost && state && !state.online && <LoadError title={state.reason === SIGNED_OUT ? t("splash.signedOut") : t("splash.cantReach")} text={state.reason} onRetry={() => queryClient.invalidateQueries()} />}
           <HomeScreenHint />
           <WhatsNew version={app?.version} />
-          {section !== "settings" && <AppUpdateBar app={localApp} />}
+          <AppUpdateBar app={localApp} barHidden={section === "settings"} />
           {/* (not on the servers list: it's about your servers, which show their own updates) */}
           {!setupOpen && !current?.shared && !(section === "servers" && !openServer) && <FilesUpdate key={openServer ?? "local"} app={app} scan={scan} gameOpen={gameOpen || !!online} reloadApp={reloadApp} server={current?.name} withOthers={!openServer && section !== "servers"} />}
           {state === null ? (
@@ -611,7 +613,8 @@ function Shell() {
 /** A newer Loner-Strike: one line at the top of every page (Settings has its own Updates
  *  section), with the same install as Settings. Hidden for that version once closed. */
 const UPDATE_HIDDEN = "ls.updateHidden";
-function AppUpdateBar({ app }: { app: AppInfo | null }) {
+/** `barHidden`: Settings shows its own Updates section (the app's offer at start still comes here). */
+function AppUpdateBar({ app, barHidden }: { app: AppInfo | null; barHidden?: boolean }) {
   const { t } = useT("nav");
   const toast = useToast();
   const { run, busy } = useActions();
@@ -625,7 +628,32 @@ function AppUpdateBar({ app }: { app: AppInfo | null }) {
   });
   // the update installed and the app is restarting: the button stays busy until it does
   const [restarting, setRestarting] = useState(false);
-  if (!ON_THIS_COMPUTER || !version || hidden === version) return null;
+  const ask = useConfirm();
+  const installRef = useRef<() => void>(() => {});
+  // 1.2: the update found when the app started, offered here in the player's language (the
+  // app sends it once the page is up; main.rs check_for_update)
+  useEffect(() => {
+    const offer = (e: Event) => {
+      const d = (e as CustomEvent<{ version?: string; current?: string }>).detail ?? {};
+      void ask(tr("nav:update.offer", { version: d.version ?? "", current: d.current ?? "" }), { ok: tr("nav:update.install") }).then((yes) => yes && installRef.current());
+    };
+    window.addEventListener("ls-update-offer", offer);
+    return () => window.removeEventListener("ls-update-offer", offer);
+  }, [ask]);
+  // (the same key and words as Settings' Install, so both show it's going in)
+  const install = () => run("app:update:install", async () => {
+    // (unsaved work in a tool: Save / Don't save / Cancel first, QuitGuard.tsx)
+    if (!(await askBeforeQuit("update"))) return;
+    const r = await postJson<{ ok?: boolean; error?: string }>("/api/app/update/install").catch(() => ({ error: tr("nav:update.didntInstall") }));
+    if (r.error) toast(serverText(r), true);
+    else {
+      setRestarting(true);
+      toast(tr("nav:update.installedRestarting"));
+    }
+  }, tr("nav:update.installingVersion", { version: version ?? "" }));
+  installRef.current = install;
+  // (after the hooks and the install, which the app's offer uses even with the bar hidden)
+  if (!ON_THIS_COMPUTER || !version || hidden === version || barHidden) return null;
   const hide = () => {
     try {
       localStorage.setItem(UPDATE_HIDDEN, version);
@@ -634,15 +662,6 @@ function AppUpdateBar({ app }: { app: AppInfo | null }) {
     }
     setHidden(version);
   };
-  // (the same key and words as Settings' Install, so both show it's going in)
-  const install = () => run("app:update:install", async () => {
-    const r = await postJson<{ ok?: boolean; error?: string }>("/api/app/update/install").catch(() => ({ error: tr("nav:update.didntInstall") }));
-    if (r.error) toast(serverText(r), true);
-    else {
-      setRestarting(true);
-      toast(tr("nav:update.installedRestarting"));
-    }
-  }, tr("nav:update.installingVersion", { version }));
   return (
     <div className="files-bar app-update-bar" role="status">
       <span>{t("update.out", { version })}</span>

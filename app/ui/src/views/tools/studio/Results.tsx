@@ -9,7 +9,8 @@ import { nodeTitle } from "./pins";
 import type { Problem, TestRunState } from "./studioApi";
 import { botFix, botFixLabel, isBotsNote, quietNode } from "./botNotes";
 import { cancelTestRun } from "./studioApi";
-import { tr } from "../../../i18n";
+import { tr, serverText } from "../../../i18n";
+import { problemText } from "./problemText"; // 1.2
 
 /** "Full check: ..." for the status line and the toolbar icon's hover text. */
 /** A sentence's end: none after an ellipsis ("compiling…", not "compiling….") */
@@ -63,7 +64,7 @@ function TestRunTab({ focus, titleOf, onStart }: { focus: (id: string) => void; 
           const last = i === run.steps.length - 1 && run.phase === "running";
           return (
             <li key={i} className={last ? "on" : ""}>
-              {last ? <span className="spinner" /> : <span className="st-test-done">{"\u2713"}</span>} {s.label}
+              {last ? <span className="spinner" /> : <span className="st-test-done">{"\u2713"}</span>} {serverText(s, "label")}
               {last ? ` … ${tr("studio:results.secs", { secs: Math.floor((now - s.at) / 1000) })}` : s.secs != null ? ` (${tr("studio:results.secs", { secs: s.secs })})` : ""}
             </li>
           );
@@ -80,7 +81,7 @@ function TestRunTab({ focus, titleOf, onStart }: { focus: (id: string) => void; 
         </button>
       )}
       {run.phase === "stopped" && <p className="st-muted">{tr("studio:results.canceledTheHiddenServer")}</p>}
-      {run.phase === "failed" && <p className="st-test-verdict fail">{tr("studio:results.theTestRunCouldntFinish", { error: run.error })}</p>}
+      {run.phase === "failed" && <p className="st-test-verdict fail">{tr("studio:results.theTestRunCouldntFinish", { error: serverText(run, "error") })}</p>}
       {run.phase === "done" && r && (
         <>
           <p className={`st-test-verdict ${r.verdict}`} data-testid="studio-test-verdict" data-verdict={r.verdict}>
@@ -88,7 +89,7 @@ function TestRunTab({ focus, titleOf, onStart }: { focus: (id: string) => void; 
           </p>
           <ul className="st-test-summary">
             {r.summary.map((l, i) => (
-              <li key={i}>{l}</li>
+              <li key={i}>{serverText({ m: l, m_key: r.summary_keys?.[i], m_args: r.summary_args?.[i] }, "m")}</li>
             ))}
           </ul>
           {r.problems.length > 0 && (
@@ -103,7 +104,7 @@ function TestRunTab({ focus, titleOf, onStart }: { focus: (id: string) => void; 
                   ) : (
                     <span className="st-muted">{tr("studio:results.theMode")}</span>
                   )}{" "}
-                  {p.message}
+                  {problemText(p)}
                 </li>
               ))}
             </ul>
@@ -230,7 +231,7 @@ export function Results({ focus, onTestRun }: { focus: (id: string) => void; onT
               ) : (
                 <span className="st-muted">{tr("studio:results.theMode")}</span>
               )}{" "}
-              {p.message}
+              {problemText(p)}
               {from === "quick" && p.node && isBotsNote(p.message) && <BotsNoteActions node={p.node} />}
             </li>
           ))}

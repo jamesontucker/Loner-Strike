@@ -1,4 +1,4 @@
-// Game Mode Studio (Beta): a mode's rules as nodes and wires, compiled into an AMX Mod X plugin
+// Game Mode Studio: a mode's rules as nodes and wires, compiled into an AMX Mod X plugin
 // and installed as a mode of the Game Mode Menu; Playtest starts the game in it with bots and
 // shows the nodes running. The graph is our own JSON (schema.ts); the app does the checks,
 // the Pawn and the compiling (app/src-tauri/src/tools/studio/).
@@ -6,14 +6,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ReactFlowProvider, useReactFlow } from "@xyflow/react";
 import type { ToolProps } from "../registry";
-import { Sheet, useAskText, useConfirm, useToast } from "../../../ui";
+import { afterSheetBack, Sheet, useAskText, useConfirm, useToast } from "../../../ui";
 import { Empty, Loading } from "../common";
 import { busy, errorText } from "../common/api";
 import { useToolCrumbs } from "../common/shell";
 import { ActionBar } from "../common/ActionBar";
 import { useReportAddress } from "../common/address";
 import { useToolArg } from "../../../stores/tools";
-import { useDirty, useNav } from "../../../store";
+import { useDirty, useNav, useSaveOnQuit } from "../../../store";
+import { DraftBanner, discardDraft, useDraft } from "../common/drafts"; // 1.2
 import { useStudio, activeBreakpoints, checkKey } from "./store";
 import { Canvas, type CanvasApi } from "./Canvas";
 import { builtInSnippets, mySnippets } from "./snippets";
@@ -46,6 +47,7 @@ import { nodeDef } from "./registry";
 import "./studio.css";
 import { serverText, tr } from "../../../i18n";
 import { modPrefix } from "../../../i18n/keys";
+import { problemText } from "./problemText"; // 1.2
 
 const PREFS = "ls.studio.playtest";
 
@@ -224,6 +226,12 @@ function Studio({ maps }: ToolProps) {
     (window as unknown as { __studioSkin?: (s: "a" | "none") => void }).__studioSkin = setSkin;
   }, []);
   useDirty("studio", dirty);
+  // 1.2: Save on the way out (QuitGuard), and a recovery copy while it's unsaved
+  useSaveOnQuit("studio", () => save(false), () => void discardDraft("studio"));
+  useDraft("studio", dirty, () => {
+    const g = useStudio.getState().graph;
+    return g ? { name: g.mode.name || g.mode.id, data: { graph: g } } : null;
+  });
   // the open graph is the address ("studio:<id>"), so Back and the crumbs step in and out of it
   // (an open Function's or Macro's tab too: "studio:<id>/<tab>", so Back steps out of it and
   // the mode's crumb goes back to the Event Graph)
@@ -319,6 +327,9 @@ function Studio({ maps }: ToolProps) {
     if (dirty && !(await ask(tr("studio:studioPage.graphHasChanges"), { get ok() { return tr("studio:studioPage.startANewOne"); }, danger: true }))) return;
     const name = named ?? (await askText(tr("studio:studioPage.whatsTheModeCalled"), { get label() { return tr("studio:studioPage.name"); }, placeholder: template?.label ?? tr("studio:studioPage.myMode"), max: 40 }, { ok: tr("studio:studioPage.create") }));
     if (name == null) return;
+    // (the name dialog's Back lands first: late, on WebKit, it would take the address back to
+    // the page before, after the new mode had opened)
+    if (named == null) await afterSheetBack();
     const clean = [...name.trim()].filter((c) => /[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/u.test(c)).join("").slice(0, 40) || template?.label || tr("studio:studioPage.myMode");
     const id = idFrom(clean, new Set((list ?? []).map((g) => g.id)));
     let g: Graph;
@@ -338,7 +349,10 @@ function Studio({ maps }: ToolProps) {
   /** An example opened to look at: not saved (nothing is made in Your modes) until Make it mine
    *  (UX review M10). The tour opens Infection this way. */
   const openExample = async (ex: (typeof EXAMPLES)[number], label = "example") => {
-    if (dirty && !(await ask(tr("studio:studioPage.thisGraphHasChangesThatArent"), { ok: tr("studio:studioPage.open"), danger: true }))) return false;
+    if (dirty) {
+      if (!(await ask(tr("studio:studioPage.thisGraphHasChangesThatArent"), { ok: tr("studio:studioPage.open"), danger: true }))) return false;
+      await afterSheetBack();
+    }
     const p = parseGraph(JSON.parse(ex.raw));
     if ("error" in p) return toast(serverText(p), true), false;
     const id = idFrom(`${ex.label} ${label}`, new Set((list ?? []).map((g) => g.id)));
@@ -352,6 +366,10 @@ function Studio({ maps }: ToolProps) {
     if (!g) return;
     const name = await askText(tr("studio:studioPage.whatsYourCopyCalled"), { get label() { return tr("studio:studioPage.name"); }, placeholder: exampleOpen ?? tr("studio:studioPage.myMode"), max: 40 }, { get ok() { return tr("studio:studioPage.makeItMine"); } });
     if (name == null) return;
+    // 1.2: the name dialog's Back lands first. Late (WebKit, seen on Linux), it took the address
+    // back to the example's after the copy was renamed, and the example's id was opened: "That
+    // graph isn't there any more."
+    await afterSheetBack();
     const clean = [...name.trim()].filter((c) => /[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/u.test(c)).join("").slice(0, 40) || exampleOpen || tr("studio:studioPage.myMode");
     const id = idFrom(clean, new Set((list ?? []).map((x) => x.id)));
     const mine = { ...g, mode: { ...g.mode, id, name: clean } };
@@ -504,7 +522,7 @@ function Studio({ maps }: ToolProps) {
     if (r.problems) st.setProblems(r.problems);
     if (!r.ok) {
       const first = r.problems?.find((p) => p.level === "error");
-      toast(first ? tr("studio:studioPage.notCompiled", { message: first.message }) : tr("studio:studioPage.notCompiledTheCompilerSaid"), true);
+      toast(first ? tr("studio:studioPage.notCompiled", { message: problemText(first) }) : tr("studio:studioPage.notCompiledTheCompilerSaid"), true);
       if (first?.node) focusRef.current(first.node);
       return false;
     }
@@ -687,6 +705,15 @@ function Studio({ maps }: ToolProps) {
     const returning = !list || list.length > 0;
     const yours = (
       <>
+        <DraftBanner<{ graph: unknown }>
+          tool="studio"
+          onRecover={(d) => {
+            const p = parseGraph(d.graph);
+            if ("error" in p) return toast(serverText(p), true);
+            // opened with its changes unsaved: Save keeps them
+            st.open(p.graph, false);
+          }}
+        />
         <h3 className="st-start-head">{tr("studio:studioPage.yourModes")}</h3>
         {listError ? (
           <p className="st-bad-text">{listError}</p>
@@ -715,7 +742,7 @@ function Studio({ maps }: ToolProps) {
           </div>
         ) : (
           <>
-            <Empty title={tr("studio:studioPage.gameModeStudioBeta")} text={tr("studio:studioPage.makeAGameModeOut")}>
+            <Empty title={tr("studio:studioPage.gameModeStudioTitle")} text={tr("studio:studioPage.makeAGameModeOut")}>
               <button type="button" className="btn primary" onClick={() => void newGraph()}>
                 {tr("studio:studioPage.blankMode")}
               </button>

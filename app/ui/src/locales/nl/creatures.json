@@ -537,5 +537,6 @@
     "barnacleHow": "Mapeditor: “Gameplay > Componenten > Wezens > Barnacle”, of een ls_barnacle-entity. Plaats hem vlak onder het plafond.",
     "creatureHow": "Mapeditor: “Gameplay > Componenten > Wezens > Wezen” met type “{{display}}”, of een ls_creature-entity met type {{name}}. Lege instellingen gebruiken die van het type zelf (bewerk het type hierboven)."
   },
-  "windUp": "Aanloop"
+  "windUp": "Aanloop",
+  "draftName": "je wezentypes"
 }

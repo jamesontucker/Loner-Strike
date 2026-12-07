@@ -3,7 +3,7 @@
   "cancel": "Atšaukti",
   "changedLonerStrikesVersion": ", pakeista, palyginti su Loner-Strike versija",
   "changedLonerStrikesVersionAlt": "Pakeista, palyginti su Loner-Strike versija",
-  "checkCompilerCtrlEnter": "Patikrinti kompiliatoriumi (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "Patikrinti kompiliatoriumi ({{compile}})",
   "clear": "Išvalyti",
   "close": "Uždaryti",
   "compile": "Kompiliuoti",
@@ -144,7 +144,7 @@
   "renaming": "Pervadinama…",
   "deleteNote": "Ištrinti",
   "myPlugins": "Mano pluginai",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S išsaugo, Ctrl/⌘+Enter kompiliuoja. Užvesk pelę ant funkcijos, kad pamatytum, ką ji daro; rašyk, kad gautum pasiūlymų.",
+  "ctrlSSavesCtrl": "{{save}} išsaugo, {{compile}} kompiliuoja. Užvesk pelę ant funkcijos, kad pamatytum, ką ji daro; rašyk, kad gautum pasiūlymų.",
   "smaFilePostYourself": ".sma failas, kad galėtum jį paskelbti savarankiškai",
   "emptyPlugin": "Tuščias pluginas",
   "basicsNamePluginInit": "Tik pagrindai: pavadinimas ir plugin_init.",
@@ -180,7 +180,7 @@
     "game": "Žaidimo pluginai",
     "include": "Include failai"
   },
-  "barInfo": "Išsaugant pasiliekama ankstesnė versija (istorija). „Kompiliuoti“ patikrina; „Išbandyti mano žaidime“ įdeda į tavo žaidimą ir paleidžia žemėlapį iš naujo. Ctrl/⌘+S išsaugo, Ctrl/⌘+Enter kompiliuoja.",
+  "barInfo": "Išsaugant pasiliekama ankstesnė versija (istorija). „Kompiliuoti“ patikrina; „Išbandyti mano žaidime“ įdeda į tavo žaidimą ir paleidžia žemėlapį iš naujo. {{save}} išsaugo, {{compile}} kompiliuoja.",
   "noHistory": "Ankstesnių versijų dar nėra: jos saugomos nuo pirmo karto, kai failas čia išsaugomas.",
   "communityShareNote": "„Bendruomenė“ pluginų nepriima. Norint pasidalinti, paskelbk jo .sma GameBanana arba AlliedModders ({{show}} meniu „Daugiau“). Norint pasidalinti režimu čia, sukurk jį <studio>Žaidimo režimų studijoje</studio>.",
   "wholePlugin": "visas pluginas",
@@ -257,5 +257,8 @@
     "snippet": "fragmentas",
     "searchEveryFunction": "ieškoti visų funkcijų",
     "definedOnLine": "Apibrėžta šio failo eilutėje {{line}}."
-  }
+  },
+  "draftFiles_one": "{{count}} plugino failas",
+  "draftFiles_few": "{{count}} plugino failai",
+  "draftFiles_other": "{{count}} plugino failų"
 }

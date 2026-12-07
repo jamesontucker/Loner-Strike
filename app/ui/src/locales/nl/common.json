@@ -181,5 +181,33 @@
   "optionsInfo": {
     "label": "{{name}}: wat elke keuze betekent",
     "current": "Geselecteerd"
+  },
+  "quitGuard": {
+    "title": "Niet-opgeslagen wijzigingen",
+    "text": "Je hebt niet-opgeslagen wijzigingen in {{what}}.",
+    "ask": {
+      "quit": "Opslaan voordat je afsluit?",
+      "update": "Opslaan voordat de app herstart om te updaten?",
+      "restart": "Opslaan voordat de app herstart?"
+    },
+    "cantSave": {
+      "quit": "Een deel ervan kan hier niet worden opgeslagen. Toch afsluiten?",
+      "update": "Een deel ervan kan hier niet worden opgeslagen. Toch herstarten om te updaten?",
+      "restart": "Een deel ervan kan hier niet worden opgeslagen. Toch herstarten?"
+    },
+    "leaveAnyway": {
+      "quit": "Afsluiten zonder opslaan",
+      "update": "Updaten zonder opslaan",
+      "restart": "Herstarten zonder opslaan"
+    },
+    "dontSave": "Niet opslaan",
+    "saveFailed": "Niet alles kon worden opgeslagen, dus de app blijft open. Je wijzigingen zijn er nog.",
+    "where": {
+      "editor": "de mapeditor",
+      "studio": "de Spelmodusstudio",
+      "plugins": "de Pluginstudio",
+      "creatures": "de Wezenstudio",
+      "other": "een andere pagina"
+    }
   }
 }

@@ -474,3 +474,16 @@ help is looked up in nodes.json (`lstr.py ro get studio/nodes nodes.<id>.title`)
 - "You're asked before…" = „Aplicația te întreabă înainte de orice acțiune care…” (no „Ești
   întrebat”).
 - Jailbreak "out" „a pierdut”; kill feed "out" „e eliminat”; vote to keep „Rămânem pe %s”.
+
+## Studio checks, compiler diagnostics, quit guard, drafts (2026-12-06)
+
+- Unsaved changes „Modificări nesalvate”; Don't save „Nu salva”; Quit / Update / Restart without saving „Ieși /
+  Actualizează / Repornește fără să salvezi”; quitGuard.where.* are bare nouns after „în” („editorul de hărți”,
+  „Studioul de moduri”, „altă pagină”).
+- Drafts: recovery copy „copie de recuperare”, drafts „ciorne”, Recover / Discard „Recuperează / Renunță”,
+  Untitled „Fără titlu”; autosave „salvare automată”.
+- Compiler: deprecated „învechit”, include „includeul / #include-ul”, tag „tag”, run-time error „eroare la rulare”,
+  crashed „a crăpat”, stock maps „hărți originale”, weight (wave mix) „pondere”, interactable „interactiv”.
+- Counts with a variable number and a noun: colon or parenthesis form so „de” is never wrong („Lungimea maximă a
+  numelui: {{max}}.”, „multe noduri ({{count}})”, „foarte des ({{times}} pe secundă)”).
+- Studio {{what}} words: „Funcția”, „Macroul”, „Evenimentul personalizat”, „Structul” (sentence start).

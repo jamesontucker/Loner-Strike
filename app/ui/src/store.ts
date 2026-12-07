@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { create } from "zustand";
 import { tr } from "./i18n";
 
@@ -195,7 +195,11 @@ export function useDirty(key: string, dirty: boolean) {
 export const hasUnsavedEdits = () => Object.values(useDirtyStore.getState().dirty).some(Boolean);
 /** After "Leave without saving": the edits being left behind no longer count, so nothing on the
  *  way out (a history step the question's sheet takes back, the page about to close) asks again. */
-export const forgetUnsavedEdits = () => useDirtyStore.setState({ dirty: {} });
+export const forgetUnsavedEdits = () => {
+  useDirtyStore.setState({ dirty: {} });
+  // (1.2: the tools' recovery copies of those edits go too: tools/common/drafts.tsx)
+  window.dispatchEvent(new CustomEvent("ls-edits-forgotten"));
+};
 /** Asks before leaving unsaved edits; true when it's fine to go (then, once the question's sheet
  *  has taken its history step back, nothing will ask again). */
 export async function confirmLeave(ask: (q: string, o: { ok: string; danger?: boolean }) => Promise<boolean>, q = tr("common:shared.leaveAsk")): Promise<boolean> {
@@ -205,3 +209,25 @@ export async function confirmLeave(ask: (q: string, o: { ok: string; danger?: bo
   await new Promise((r) => setTimeout(r, 50));
   return true;
 }
+
+// ---- saving everything before the app quits (1.2: QuitGuard.tsx) -------------------------
+/** What a page with unsaved edits does when the person picks Save on the way out: `save`
+ *  resolves true once it's saved (false: it couldn't, and said why), `discard` forgets its
+ *  recovery copy after Don't save. */
+type SaveHandler = { save: () => Promise<boolean>; discard?: () => void };
+const saveHandlers = new Map<string, SaveHandler>();
+/** A page registers how its unsaved edits (the same `key` as useDirty) are saved on the way out. */
+export function useSaveOnQuit(key: string, save: () => Promise<boolean>, discard?: () => void) {
+  const ref = useRef<SaveHandler>({ save, discard });
+  ref.current = { save, discard };
+  useEffect(() => {
+    const h: SaveHandler = { save: () => ref.current.save(), discard: () => ref.current.discard?.() };
+    saveHandlers.set(key, h);
+    return () => {
+      if (saveHandlers.get(key) === h) saveHandlers.delete(key);
+    };
+  }, [key]);
+}
+/** The keys with unsaved edits right now. */
+export const unsavedKeys = () => Object.entries(useDirtyStore.getState().dirty).filter(([, v]) => v).map(([k]) => k);
+export const saveHandlerFor = (key: string) => saveHandlers.get(key);

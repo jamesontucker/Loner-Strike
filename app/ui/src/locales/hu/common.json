@@ -181,5 +181,33 @@
   "optionsInfo": {
     "label": "{{name}}: mit jelentenek a lehetőségek",
     "current": "Kiválasztva"
+  },
+  "quitGuard": {
+    "title": "Mentetlen módosítások",
+    "text": "Mentetlen módosításaid vannak itt: {{what}}.",
+    "ask": {
+      "quit": "Mented őket kilépés előtt?",
+      "update": "Mented őket, mielőtt az app a frissítéshez újraindul?",
+      "restart": "Mented őket, mielőtt az app újraindul?"
+    },
+    "cantSave": {
+      "quit": "Néhányat közülük innen nem lehet menteni. Kilépsz így is?",
+      "update": "Néhányat közülük innen nem lehet menteni. Újraindítod így is a frissítéshez?",
+      "restart": "Néhányat közülük innen nem lehet menteni. Újraindítod így is?"
+    },
+    "leaveAnyway": {
+      "quit": "Kilépés mentés nélkül",
+      "update": "Frissítés mentés nélkül",
+      "restart": "Újraindítás mentés nélkül"
+    },
+    "dontSave": "Mentés nélkül",
+    "saveFailed": "Nem sikerült mindent menteni, ezért az app nyitva marad. A módosításaid megvannak.",
+    "where": {
+      "editor": "a pályaszerkesztő",
+      "studio": "Játékmód-stúdió",
+      "plugins": "Pluginstúdió",
+      "creatures": "Lénystúdió",
+      "other": "egy másik oldal"
+    }
   }
 }

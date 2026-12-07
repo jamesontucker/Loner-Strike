@@ -19,7 +19,7 @@
   "copyFailed": "Kopiëren lukte niet. Selecteer de tekst en kopieer hem zelf.",
   "didnTWork": "Werkte niet",
   "done": "Klaar",
-  "intro": "Laat coding agents zoals Claude Code de Tools (bèta) van Loner-Strike gebruiken: maps lezen, ze controleren op bots, bouwen in de mapeditor, navs repareren, je servers draaien. Alleen programma's op deze computer met de token kunnen verbinden.",
+  "intro": "Laat coding agents zoals Claude Code de Tools van Loner-Strike gebruiken: maps lezen, ze controleren op bots, bouwen in de mapeditor, navs repareren, je servers draaien. Alleen programma's op deze computer met de token kunnen verbinden.",
   "limits": {
     "secrets": "Wachtwoorden, tokens en sleutels worden nooit aan agents getoond.",
     "text": "Agents kunnen wat jij in de app kunt, via de regels van dezelfde pagina's. Hier word je eerst gevraagd voor alles wat iets wist, verwijdert, kickt of bant, een server stopt waar mensen op zitten, je spel sluit, of openbaar of online gaat. Deze blijven alleen van jou:",

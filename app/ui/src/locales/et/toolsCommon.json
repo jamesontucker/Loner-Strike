@@ -596,5 +596,14 @@
     "checking": "Kontrollimine…"
   },
   "hintFacingAny": "mis tahes",
-  "hintButtonNearest": "lähim"
+  "hintButtonNearest": "lähim",
+  "drafts": {
+    "kept": "Salvestamata muudatused jäid Loner-Strike'i sulgemisel alles: {{name}}.",
+    "keptWhen": "Salvestamata muudatused ({{when}}) jäid Loner-Strike'i sulgemisel alles: {{name}}.",
+    "recover": "Taasta",
+    "recovering": "Taastamine…",
+    "discard": "Hülga",
+    "untitled": "Nimetu",
+    "writeFailed": "Salvestamata muudatustest ei õnnestunud taastekoopiat teha: {{reason}} Salvesta varsti, et need kaotsi ei läheks."
+  }
 }

@@ -524,3 +524,16 @@ Estonian players call a config.
 | unnamed | nimetu(d) |
 | Duplicate | Tee koopia |
 | percent | no space: „40%“ |
+
+## Checks, plugin diagnostics, drafts (settled 2026-12, tools graduation)
+
+| English | Estonian |
+|---|---|
+| unsaved changes / Don't save / Quit without saving | salvestamata muudatused / Ära salvesta / Välju salvestamata (quit guard: `{{what}}` after a colon) |
+| recovery copy / draft / Recover / Discard | taastekoopia / mustand / Taasta / Hülga (not „Loobu“, that's Cancel) |
+| hidden server / stock map | peidetud server / tavakaart (test run steps are -mine nouns: „Režiimi laadimine“) |
+| run-time error | käitusaegne viga |
+| tag (Pawn) / deprecated / forward / native / public | tag / aegunud / forward / native / public |
+| orphaned (pin) | orb |
+| `{{node}}`, `{{label}}` in checks | in „…“, never inflected: „{{node}}“ vajab…, viiku „{{label}}“, Sõlmel „{{node}}“ |
+| `check.what.*` | bare nominative (Funktsioon, Makro, Struktuur, Oma sündmus) before „{{name}}“: |

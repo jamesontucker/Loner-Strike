@@ -511,3 +511,11 @@ adjectives agreeing with "το bot" (Χαλαρό, Φλύαρο, Ψυχρό, Ζ�
   Χτύπησε κάτι, Hit (entity) = Τι χτύπησε; Lit by = Φωτιά από; Attack (fire) = Επίθεση (βολή)
 - editor: Tops / Bottoms (line up) = Πάνω άκρες / Κάτω άκρες (κορυφή is the vertex); In / From
   (content details) = Φάκελος / Προέλευση
+
+## Studio checks, compiler notes, recovery (2026-12)
+
+- recovery copy / draft = αντίγραφο ανάκτησης / πρόχειρο; Recover / Discard = Ανάκτηση / Απόρριψη (busy «Γίνεται ανάκτηση…»)
+- Quit guard: Έξοδος / Επανεκκίνηση / Ενημέρωση χωρίς αποθήκευση; Don't save = Χωρίς αποθήκευση
+- Plugin Studio compiler notes: «ο compiler» (Latin, as plugins.json), include, tag, array, forward, native, public, const, deprecated kept; expression = έκφραση, statement = εντολή, indentation = εσοχή, declaration = δήλωση
+- Studio checks: {{node}}, {{label}}, {{pin}} always in «…» with a neuter article in front («Το «X» χρειάζεται…»); inner quotes inside «…» are “…”; counts with no plural key in colon form («κόμβους: {{count}}»)
+- run-time error = σφάλμα εκτέλεσης; stock maps = βασικά maps; orphaned = ορφανό; crashed = κράσαρε

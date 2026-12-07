@@ -1032,7 +1032,6 @@
     "working": "Käsitellään…",
     "openingTheEditor": "Avataan editoria…",
     "mapEditor": "Karttaeditori",
-    "beta": "Beta",
     "throwItAway": "Hylkää",
     "newMap": "Uusi kartta",
     "openAProject": "Avaa projekti",
@@ -1065,7 +1064,8 @@
     "stillOpen": "”{{name}}” on yhä auki.",
     "stillOpenDirty": "”{{name}}” on yhä auki (tallentamattomia muutoksia).",
     "backTo": "Takaisin: {{name}}",
-    "openName": "Avaa {{name}}"
+    "openName": "Avaa {{name}}",
+    "autosaveFailed": "Automaattinen tallennus ei onnistunut: {{reason}} Tallenna pian, ettei muutoksesi katoa."
   },
   "marquee": {
     "howABoxPicksDrag": "Miten laatikko valitsee: veto oikealle valitsee kokonaan sisällä olevat, vasemmalle koskettavat (Auto), tai aina samalla tavalla",
@@ -1093,7 +1093,6 @@
     "saveTheProject": "Tallenna projekti",
     "widthXDepthYHeight": "Valinnan leveys (x) × syvyys (y) × korkeus (z)",
     "cameraNavigation": "Kameran liikkuminen",
-    "beta": "Beta",
     "findACommand": "Etsi komento",
     "find": "Etsi",
     "save": "Tallenna",

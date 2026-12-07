@@ -181,5 +181,33 @@
   "optionsInfo": {
     "label": "{{name}} : ce que signifie chaque choix",
     "current": "Sélectionné"
+  },
+  "quitGuard": {
+    "title": "Modifications non enregistrées",
+    "text": "Tu as des modifications non enregistrées {{what}}.",
+    "ask": {
+      "quit": "Les enregistrer avant de quitter ?",
+      "update": "Les enregistrer avant que l'app redémarre pour la mise à jour ?",
+      "restart": "Les enregistrer avant que l'app redémarre ?"
+    },
+    "cantSave": {
+      "quit": "Certaines ne peuvent pas être enregistrées d'ici. Quitter quand même ?",
+      "update": "Certaines ne peuvent pas être enregistrées d'ici. Redémarrer pour la mise à jour quand même ?",
+      "restart": "Certaines ne peuvent pas être enregistrées d'ici. Redémarrer quand même ?"
+    },
+    "leaveAnyway": {
+      "quit": "Quitter sans enregistrer",
+      "update": "Mettre à jour sans enregistrer",
+      "restart": "Redémarrer sans enregistrer"
+    },
+    "dontSave": "Ne pas enregistrer",
+    "saveFailed": "Tout n'a pas pu être enregistré, donc l'app reste ouverte. Tes modifications sont toujours là.",
+    "where": {
+      "editor": "dans l'éditeur de maps",
+      "studio": "dans le Studio de modes",
+      "plugins": "dans le Studio de plugins",
+      "creatures": "dans le Studio de créatures",
+      "other": "sur une autre page"
+    }
   }
 }

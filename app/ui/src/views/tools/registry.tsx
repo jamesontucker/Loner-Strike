@@ -20,17 +20,19 @@ export const TOOL_GROUP_BLURBS: Record<ToolGroup, string> = {
   "Watch & inspect": "Look around maps, watch bot matches and demos, browse textures and models.",
   "Share": "Find what others made with Loner-Strike and share your own.",
 };
-/** blurb: one line on the overview card and under the tool's title; icon: an icons.tsx name for the sidebar */
+/** blurb: one line on the overview card and under the tool's title; icon: an icons.tsx name for the sidebar;
+ *  beta: a Beta tag on its card and in the sidebar (none in 1.2: the editor and the studios left beta;
+ *  kept for tools that start out in beta, like Weapon Studio) */
 export type ToolEntry = { id: string; label: string; group: ToolGroup; blurb: string; icon?: string; beta?: boolean; load: () => Promise<{ default: ComponentType<ToolProps> }> };
 
 export const TOOLS: ToolEntry[] = [
-  { id: "editor", label: "Map editor", group: "Create", icon: "tool-editor", blurb: "Build your own maps with brushes, like Hammer, in one 3D view.", beta: true, load: () => import("./editor/MapEditor") },
-  { id: "studio", label: "Game Mode Studio", group: "Create", icon: "tool-studio", blurb: "Make a game mode from nodes and wires, then playtest it with bots and watch it run.", beta: true, load: () => import("./studio/StudioPage") },
-  { id: "creatures", label: "Creature Studio", group: "Create", icon: "tool-creatures", blurb: "Make the creatures that modes throw at you: zombies, aliens, turrets and bosses, with their waves.", beta: true, load: () => import("./creatures/Creatures") },
-  { id: "plugins", label: "Plugin Studio", group: "Create", icon: "tool-plugins", blurb: "Write AMX Mod X plugins with suggestions and docs, then try them in your game in a click.", beta: true, load: () => import("./plugins/PluginStudio") },
+  { id: "editor", label: "Map editor", group: "Create", icon: "tool-editor", blurb: "Build your own maps with brushes, like Hammer, in one 3D view.", load: () => import("./editor/MapEditor") },
+  { id: "studio", label: "Game Mode Studio", group: "Create", icon: "tool-studio", blurb: "Make a game mode from nodes and wires, then playtest it with bots and watch it run.", load: () => import("./studio/StudioPage") },
+  { id: "creatures", label: "Creature Studio", group: "Create", icon: "tool-creatures", blurb: "Make the creatures that modes throw at you: zombies, aliens, turrets and bosses, with their waves.", load: () => import("./creatures/Creatures") },
+  { id: "plugins", label: "Plugin Studio", group: "Create", icon: "tool-plugins", blurb: "Write AMX Mod X plugins with suggestions and docs, then try them in your game in a click.", load: () => import("./plugins/PluginStudio") },
   { id: "doctor", label: "Map doctor", group: "Map tools", icon: "tool-doctor", blurb: "Find a map's missing textures, models, sounds, download list or nav without playing it, and fix them.", load: () => import("./doctor/Doctor") },
   { id: "health", label: "Map simulator", group: "Map tools", icon: "tool-health", blurb: "Bots play a match on a map for a few minutes; a report shows where they fight, fall, get stuck or never go.", load: () => import("./health/HealthCheck") },
-  { id: "balance", label: "Mode balance", group: "Map tools", icon: "tool-balance", blurb: "Bots play a mode a few times at each skill; see which side wins more, and by how much.", beta: true, load: () => import("./health/Balance") },
+  { id: "balance", label: "Mode balance", group: "Map tools", icon: "tool-balance", blurb: "Bots play a mode a few times at each skill; see which side wins more, and by how much.", load: () => import("./health/Balance") },
   { id: "navfix", label: "Nav fixer", group: "Map tools", icon: "tool-navfix", blurb: "Fix where bots can walk: add the beams and ledges they missed, link areas, mark drops.", load: () => import("./navfix/NavFixer") },
   { id: "callouts", label: "Callouts", group: "Map tools", icon: "tool-callouts", blurb: "Name places on a map, so bots say where they are and understand where you mean.", load: () => import("./callouts/Callouts") },
   { id: "radar", label: "Radar maker", group: "Map tools", icon: "tool-radar", blurb: "Make a map's overview: the top-down picture spectators and HLTV viewers see, drawn from the map.", load: () => import("./overview/Overview") },

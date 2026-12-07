@@ -35,7 +35,7 @@
     }
   },
   "lonerStrikeCantFind": "Loner-Strike vindt nog geen maps in je spel. Voeg er een paar toe via “Meer halen” of de pagina “Maps” en kom dan terug om erin te kijken.",
-  "makeOwnMapsModes": "Maak je eigen maps en modi, maak elke map klaar voor bots en maak het spel van jou. De mapeditor en de studio's zijn in bèta.",
+  "makeOwnMapsModes": "Maak je eigen maps en modi, maak elke map klaar voor bots en maak het spel van jou.",
   "min": "{{round}} min",
   "minS": "{{floor}} min {{sec}} s",
   "sec": "{{sec}} s",

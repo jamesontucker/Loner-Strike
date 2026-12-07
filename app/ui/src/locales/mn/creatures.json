@@ -537,5 +537,6 @@
     "barnacleHow": "Мап засварлагч: Gameplay > Components > Creatures > Barnacle, эсвэл ls_barnacle энтити. Таазны яг доор байрлуул.",
     "creatureHow": "Мап засварлагч: Gameplay > Components > Creatures > Creature, Type нь «{{display}}», эсвэл type нь {{name}} байх ls_creature энтити. Хоосон тохиргоо нь төрлийн өөрийнхийг ашиглана (төрлийг дээрээс зас)."
   },
-  "windUp": "Савалт"
+  "windUp": "Савалт",
+  "draftName": "чиний амьтдын төрлүүд"
 }

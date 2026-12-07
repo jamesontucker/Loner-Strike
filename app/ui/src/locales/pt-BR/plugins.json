@@ -3,7 +3,7 @@
   "cancel": "Cancelar",
   "changedLonerStrikesVersion": ", alterado em relação à versão do Loner-Strike",
   "changedLonerStrikesVersionAlt": "Alterado em relação à versão do Loner-Strike",
-  "checkCompilerCtrlEnter": "Verificar com o compilador (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "Verificar com o compilador ({{compile}})",
   "clear": "Limpar",
   "close": "Fechar",
   "compile": "Compilar",
@@ -145,7 +145,7 @@
   "renaming": "Renomeando…",
   "deleteNote": "Excluir",
   "myPlugins": "Meus plugins",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S salva, Ctrl/⌘+Enter compila. Passe o mouse numa função para ver o que ela faz; digite para ter sugestões.",
+  "ctrlSSavesCtrl": "{{save}} salva, {{compile}} compila. Passe o mouse numa função para ver o que ela faz; digite para ter sugestões.",
   "smaFilePostYourself": "O arquivo .sma, para você postar",
   "emptyPlugin": "Plugin vazio",
   "basicsNamePluginInit": "Só o básico: um nome e o plugin_init.",
@@ -181,7 +181,7 @@
     "game": "Plugins do jogo",
     "include": "Arquivos include"
   },
-  "barInfo": "Salvar guarda a versão anterior (Histórico). Compilar verifica; Testar no meu jogo coloca no seu jogo e reinicia o mapa. Ctrl/⌘+S salva, Ctrl/⌘+Enter compila.",
+  "barInfo": "Salvar guarda a versão anterior (Histórico). Compilar verifica; Testar no meu jogo coloca no seu jogo e reinicia o mapa. {{save}} salva, {{compile}} compila.",
   "noHistory": "Nenhuma versão anterior ainda: elas são guardadas a partir da primeira vez que o arquivo é salvo aqui.",
   "communityShareNote": "A Comunidade não aceita plugins. Para compartilhar um, poste o .sma dele no GameBanana ou no AlliedModders você mesmo ({{show}} em Mais). Para compartilhar um modo aqui, crie-o no <studio>Estúdio de modos</studio>.",
   "wholePlugin": "plugin inteiro",
@@ -258,5 +258,8 @@
     "snippet": "snippet",
     "searchEveryFunction": "buscar em todas as funções",
     "definedOnLine": "Definido na linha {{line}} deste arquivo."
-  }
+  },
+  "draftFiles_one": "{{count}} arquivo de plugin",
+  "draftFiles_many": "{{count}} arquivos de plugin",
+  "draftFiles_other": "{{count}} arquivos de plugin"
 }

@@ -537,5 +537,6 @@
     "barnacleHow": "मैप एडिटर: “गेमप्ले > कंपोनेंट > Creatures > Barnacle”, या ls_barnacle एंटिटी। इसे ठीक छत के नीचे रखें।",
     "creatureHow": "मैप एडिटर: “गेमप्ले > कंपोनेंट > Creatures > Creature” जिसका Type “{{display}}” हो, या type {{name}} वाली ls_creature एंटिटी। खाली सेटिंग्स टाइप की अपनी इस्तेमाल करती हैं (ऊपर टाइप एडिट करें)।"
   },
-  "windUp": "तैयारी का समय"
+  "windUp": "तैयारी का समय",
+  "draftName": "आपके क्रीचर टाइप"
 }

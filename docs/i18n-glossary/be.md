@@ -566,3 +566,22 @@ Cheat names in «As a hacker» lines come from `people:cheat.*`, so they use the
 | Decimals | Знакаў пасля кропкі | |
 | Hit (yes/no output) / Alive (count) | Трапіў / Жывых | |
 | any type (wildcard pin) | тып «Што заўгодна» | |
+
+## Studio checks, compiler hints, drafts (2026-12-06)
+
+| English | Belarusian | Notes |
+|---|---|---|
+| bad or repeated id | няправільны або паўторны id | |
+| plain punctuation | простыя знакі прыпынку | «да 30 сімвалаў: літары, лічбы, прабелы або простыя знакі прыпынку» |
+| small letters (ids) | малыя лацінскія літары | |
+| orphaned (pin/value) | асірацелы / асірацелае | |
+| counts in Problems text | «вузлоў: {{count}}», «радкоў: {{count}}» | colon form |
+| run-time error | памылка выканання | |
+| deprecated | састарэла | |
+| always true / always false (compiler) | «заўсёды дае адзін і той жа вынік», «умова ніколі не спраўджваецца» | avoids «хлусны» |
+| hidden server | схаваны сервер | as in server.json |
+| track (Timeline) | дарожка | |
+| recovery copy / draft | копія для аднаўлення / чарнавік | Recover «Аднавіць», Discard «Адкінуць», Untitled «Без назвы» |
+| unsaved changes (quit dialog) | незахаваныя змены | where.* in the locative: «у рэдактары мап», «у Студыі рэжымаў» |
+| `{{what}}` = The Function / Macro / struct / Custom Event | Функцыя / Макрас / Структура / Свая падзея | always at the start: «{{what}} «{{name}}»: …» |
+| keeps spawning (entities) | стварае аб'екты без спынку | not «спаўніць» in prose |

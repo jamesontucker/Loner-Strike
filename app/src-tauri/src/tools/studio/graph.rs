@@ -36,6 +36,8 @@ use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::sync::OnceLock;
 
+use crate::i18n::Msg;
+
 pub const SCHEMA: &str = "loner-strike/graph";
 /// 4: the typed values (Model, Sprite, Sound, Decal, Color, the entity handles, Sound Loop, the
 /// Weapon / Hit Zone / Damage Kind enums, Transform). Versions 1-3 are read forward (migrate).
@@ -53,7 +55,7 @@ pub const MAX_ENUMS: usize = 32;
 pub const MAX_STRUCTS: usize = 32;
 /// Why a graph is too big to save (and so to open again), or None.
 pub fn size_error(g: &Graph) -> Option<String> {
-    (g.nodes.len() > MAX_NODES || g.edges.len() > MAX_EDGES).then(|| format!("That graph is too big to save: it has {} nodes and {} wires, and a graph can have at most {MAX_NODES} nodes and {MAX_EDGES} wires. Move some of it into a Function or Macro, or remove what you don't need.", g.nodes.len(), g.edges.len()))
+    (g.nodes.len() > MAX_NODES || g.edges.len() > MAX_EDGES).then(|| Msg::new("studio.check.graphTooBigToSave", "That graph is too big to save: it has {{nodes}} nodes and {{wires}} wires, and a graph can have at most {{maxNodes}} nodes and {{maxWires}} wires. Move some of it into a Function or Macro, or remove what you don't need.").arg("nodes", g.nodes.len()).arg("wires", g.edges.len()).arg("maxNodes", MAX_NODES).arg("maxWires", MAX_EDGES).en())
 }
 /// Inputs or outputs of a Function or Macro, fields of a struct, values of an enum.
 pub const MAX_MEMBERS: usize = 12;
@@ -317,39 +319,39 @@ impl Track {
 /// The checks on the Timelines: sizes, keys within the length, values of the track's kind.
 fn timeline_problems(g: &Graph, p: &mut Vec<Problem>) {
     if g.timelines.len() > 16 {
-        p.push(Problem::err(None, "A mode has at most 16 Timelines."));
+        p.push(Problem::err(None, Msg::new("studio.check.timelinesMax", "A mode has at most 16 Timelines.").en()));
     }
     let mut ids = HashSet::new();
     for tl in &g.timelines {
         let name = short(&tl.name);
         if !valid_id(&tl.id) || !ids.insert(tl.id.as_str()) {
-            p.push(Problem::err(None, "A Timeline has a bad or repeated id."));
+            p.push(Problem::err(None, Msg::new("studio.check.timelineBadId", "A Timeline has a bad or repeated id.").en()));
         }
         if tl.name.trim().is_empty() || !valid_label(&tl.name, 30) {
-            p.push(Problem::err(None, "Give each Timeline a name (up to 30 letters, digits, spaces or plain punctuation)."));
+            p.push(Problem::err(None, Msg::new("studio.check.nameEachTimeline", "Give each Timeline a name (up to 30 letters, digits, spaces or plain punctuation).").en()));
         }
         if !(0.1..=600.0).contains(&tl.length) {
-            p.push(Problem::err(None, format!("The Timeline \u{201c}{name}\u{201d} lasts 0.1 to 600 seconds.")));
+            p.push(Problem::err(None, Msg::new("studio.check.timelineLasts", "The Timeline “{{name}}” lasts 0.1 to 600 seconds.").arg("name", &name).en()));
         }
         if !(0.02..=0.5).contains(&tl.tick) {
-            p.push(Problem::err(None, format!("The Timeline \u{201c}{name}\u{201d} updates every 0.02 to 0.5 seconds.")));
+            p.push(Problem::err(None, Msg::new("studio.check.timelineUpdatesEvery", "The Timeline “{{name}}” updates every 0.02 to 0.5 seconds.").arg("name", &name).en()));
         }
         if tl.tracks.len() > 8 {
-            p.push(Problem::err(None, format!("The Timeline \u{201c}{name}\u{201d} has more than 8 tracks.")));
+            p.push(Problem::err(None, Msg::new("studio.check.timelineTooManyTracks", "The Timeline “{{name}}” has more than 8 tracks.").arg("name", &name).en()));
         }
         let mut tids = HashSet::new();
         for tr in &tl.tracks {
             if !valid_id(&tr.id) || !tids.insert(tr.id.as_str()) || RESERVED_PINS.contains(&tr.id.as_str()) || ["update", "finished", "forward", "time", "play_start", "stop", "reverse", "reverse_end", "set_time", "new_time"].contains(&tr.id.as_str()) {
-                p.push(Problem::err(None, format!("The Timeline \u{201c}{name}\u{201d} has a bad or repeated track id.")));
+                p.push(Problem::err(None, Msg::new("studio.check.timelineBadTrackId", "The Timeline “{{name}}” has a bad or repeated track id.").arg("name", &name).en()));
             }
             if !valid_label(&tr.name, 30) || tr.name.trim().is_empty() {
-                p.push(Problem::err(None, format!("Give each track of \u{201c}{name}\u{201d} a name.")));
+                p.push(Problem::err(None, Msg::new("studio.check.nameEachTrack", "Give each track of “{{name}}” a name.").arg("name", &name).en()));
             }
             if !["float", "vector", "color", "event"].contains(&tr.kind.as_str()) {
-                p.push(Problem::err(None, format!("A track of \u{201c}{name}\u{201d} isn't a number, position, color or event track.")));
+                p.push(Problem::err(None, Msg::new("studio.check.trackKindUnknown", "A track of “{{name}}” isn't a number, position, color or event track.").arg("name", &name).en()));
             }
             if tr.keys.len() > 64 {
-                p.push(Problem::err(None, format!("The track \u{201c}{}\u{201d} has more than 64 keys.", short(&tr.name))));
+                p.push(Problem::err(None, Msg::new("studio.check.trackTooManyKeys", "The track “{{name}}” has more than 64 keys.").arg("name", short(&tr.name)).en()));
             }
             for k in &tr.keys {
                 let in_range = |x: f64| x.is_finite() && x.abs() <= NUMBER_LIMIT;
@@ -360,7 +362,7 @@ fn timeline_problems(g: &Graph, p: &mut Vec<Problem>) {
                     _ => true,
                 };
                 if !k.t.is_finite() || k.t < 0.0 || k.t > tl.length.max(0.1) || !ok_v || k.ease.as_deref().is_some_and(|e| !EASES.contains(&e)) || !tangent_ok(&k.tin, &tr.kind) || !tangent_ok(&k.tout, &tr.kind) {
-                    p.push(Problem::err(None, format!("A key of the track \u{201c}{}\u{201d} is out of range: its time must be between 0 and the length, and its value must fit the track (a number, a position, or a color from 0 to 255), with a known curve.", short(&tr.name))));
+                    p.push(Problem::err(None, Msg::new("studio.check.trackKeyOutOfRange", "A key of the track “{{name}}” is out of range: its time must be between 0 and the length, and its value must fit the track (a number, a position, or a color from 0 to 255), with a known curve.").arg("name", short(&tr.name)).en()));
                     break;
                 }
             }
@@ -544,32 +546,32 @@ pub fn valid_marker_id(s: &str) -> bool {
 pub fn marker_problems(g: &Graph) -> Vec<String> {
     let mut out = Vec::new();
     if g.markers.len() > 32 {
-        out.push("A mode can have at most 32 map markers.".to_string());
+        out.push(Msg::new("studio.check.mapMarkersMax", "A mode can have at most 32 map markers.").en());
         return out;
     }
     let mut ids = HashSet::new();
     for m in &g.markers {
         let name = short(&m.label);
         if !valid_marker_id(&m.id) || !ids.insert(m.id.as_str()) || m.id.starts_with("ls_") {
-            out.push(format!("The map marker \u{201c}{name}\u{201d} needs its own id: 1 to 24 small letters, digits or _ (not starting with ls_)."));
+            out.push(Msg::new("studio.check.markerNeedsId", "The map marker “{{name}}” needs its own id: 1 to 24 small letters, digits or _ (not starting with ls_).").arg("name", &name).en());
         }
         if m.label.trim().is_empty() || !valid_label(&m.label, 30) || !valid_label(&m.description, 200) {
-            out.push(format!("The map marker \u{201c}{name}\u{201d} needs a name (up to 30 letters) and a description of up to 200 (plain punctuation)."));
+            out.push(Msg::new("studio.check.markerNeedsName", "The map marker “{{name}}” needs a name (up to 30 letters) and a description of up to 200 (plain punctuation).").arg("name", &name).en());
         }
         if !MARKER_TYPES.contains(&m.ty.as_str()) {
-            out.push(format!("The map marker \u{201c}{name}\u{201d} is a point, an area or a path."));
+            out.push(Msg::new("studio.check.markerKind", "The map marker “{{name}}” is a point, an area or a path.").arg("name", &name).en());
         }
         if m.min > 64 || m.max.is_some_and(|x| x == 0 || x > 64 || x < m.min) {
-            out.push(format!("The map marker \u{201c}{name}\u{201d}: at least 0 to 64, at most 1 to 64 and not under the least."));
+            out.push(Msg::new("studio.check.markerMinMax", "The map marker “{{name}}”: its fewest is 0 to 64, its most is 1 to 64, and the most can't be under the fewest.").arg("name", &name).en());
         }
         if !(m.colour.is_empty() || (m.colour.len() == 7 && m.colour.starts_with('#') && m.colour[1..].chars().all(|c| c.is_ascii_hexdigit()))) || !(m.icon.is_empty() || MARKER_ICONS.contains(&m.icon.as_str())) {
-            out.push(format!("The map marker \u{201c}{name}\u{201d} has a color or icon this app doesn't know."));
+            out.push(Msg::new("studio.check.markerColorIcon", "The map marker “{{name}}” has a color or icon this app doesn't know.").arg("name", &name).en());
         }
         if m.size.is_some_and(|s| s.iter().any(|x| !x.is_finite() || *x < 1.0 || *x > 16384.0)) || m.radius.is_some_and(|r| !r.is_finite() || !(1.0..=16384.0).contains(&r)) {
-            out.push(format!("The map marker \u{201c}{name}\u{201d}: a size or radius is 1 to 16384 units."));
+            out.push(Msg::new("studio.check.markerSize", "The map marker “{{name}}”: a size or radius is 1 to 16384 units.").arg("name", &name).en());
         }
         if m.keys.len() > 8 {
-            out.push(format!("The map marker \u{201c}{name}\u{201d} can have at most 8 keys."));
+            out.push(Msg::new("studio.check.markerTooManyKeys", "The map marker “{{name}}” can have at most 8 keys.").arg("name", &name).en());
         }
         let mut kn = HashSet::new();
         for k in &m.keys {
@@ -583,14 +585,14 @@ pub fn marker_problems(g: &Graph) -> Vec<String> {
             let ok_choices = k.choices.len() <= 16 && k.choices.iter().all(|(v, l)| valid_marker_id(v) && valid_label(l, 30)) && (k.ty != "choice" || !k.choices.is_empty());
             let ok_range = k.min.map_or(true, f64::is_finite) && k.max.map_or(true, f64::is_finite) && k.min.zip(k.max).map_or(true, |(a, b)| a <= b);
             if !valid_marker_id(&k.name) || MARKER_RESERVED.contains(&k.name.as_str()) || !kn.insert(k.name.as_str()) || !MARKER_KEY_TYPES.contains(&k.ty.as_str()) || !ok_default || !ok_choices || !ok_range || !valid_label(&k.help, 120) {
-                out.push(format!("The map marker \u{201c}{name}\u{201d}: the key \u{201c}{}\u{201d} needs its own name (small letters, digits, _; not a key maps use themselves), a type and a default that fits it.", short(&k.name)));
+                out.push(Msg::new("studio.check.markerKeyBad", "The map marker “{{name}}”: the key “{{key}}” needs its own name (small letters, digits, _; not a key maps use themselves), a type and a default that fits it.").arg("name", &name).arg("key", short(&k.name)).en());
             }
         }
     }
     if let Some(k) = &g.map_kit {
         let players = |x: Option<u32>| x.map_or(true, |p| (1..=32).contains(&p));
         if !["", "small", "medium", "large"].contains(&k.size.as_str()) || !players(k.players_min) || !players(k.players_max) || k.players_min.zip(k.players_max).is_some_and(|(a, b)| a > b) || !valid_label(&k.notes, 600) {
-            out.push("The map advice: a size of small, medium or large, players 1 to 32, and notes of up to 600 letters.".to_string());
+            out.push(Msg::new("studio.check.mapAdvice", "The map advice: a size of small, medium or large, players 1 to 32, and notes of up to 600 letters.").en());
         }
     }
     out
@@ -979,12 +981,18 @@ pub fn migrate(v: &mut Value) {
 }
 
 /// An orphan: a wire to a pin, or a value of a setting, that the node doesn't have any more.
+/// (The checks' messages spell these out inside their templates, studio.check.orphan*, so the
+/// collector sees one literal; keep them the same.)
+#[allow(dead_code)]
 pub const ORPHAN_PIN: &str = "This pin was removed in an update. Re-wire or delete it.";
+#[allow(dead_code)]
 pub const ORPHAN_VALUE: &str = "This setting was removed in an update. Clear it or delete the node.";
 
 // ---- checks --------------------------------------------------------------------------------
 
-#[derive(Debug, Clone, Serialize, PartialEq)]
+/// (Serialized by hand: `message_key` / `message_args` go beside the English, so the page shows
+/// it in the player's language; 1.2, i18n.rs key_of.)
+#[derive(Debug, Clone, PartialEq)]
 pub struct Problem {
     /// "error" stops a compile; "warning" doesn't
     pub level: &'static str,
@@ -995,6 +1003,25 @@ pub struct Problem {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub edge: Option<String>,
     pub message: String,
+}
+
+impl Serialize for Problem {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut m = s.serialize_map(None)?;
+        m.serialize_entry("level", self.level)?;
+        if let Some(v) = &self.node {
+            m.serialize_entry("node", v)?;
+        }
+        if let Some(v) = &self.pin {
+            m.serialize_entry("pin", v)?;
+        }
+        if let Some(v) = &self.edge {
+            m.serialize_entry("edge", v)?;
+        }
+        crate::i18n::put_text(&mut m, "message", &self.message)?;
+        m.end()
+    }
 }
 
 impl Problem {
@@ -1701,18 +1728,18 @@ fn short(s: &str) -> String {
 /// The members of a Function or Macro (or a struct's fields): ids, names, types.
 fn check_members(g: &Graph, what: &str, owner: &str, ms: &[Member], exec_ok: bool, p: &mut Vec<Problem>) {
     if ms.len() > MAX_MEMBERS {
-        p.push(Problem::err(None, format!("{what} \u{201c}{}\u{201d} has more than {MAX_MEMBERS} inputs, outputs or fields.", short(owner))));
+        p.push(Problem::err(None, Msg::new("studio.check.membersTooMany", "{{what}} “{{name}}” has more than {{max}} inputs, outputs or fields.").arg("what", what).arg("name", short(owner)).arg("max", MAX_MEMBERS).en()));
     }
     let mut ids = HashSet::new();
     for m in ms {
         if !valid_id(&m.id) || !ids.insert(m.id.as_str()) || RESERVED_PINS.contains(&m.id.as_str()) {
-            p.push(Problem::err(None, format!("{what} \u{201c}{}\u{201d} has a bad or repeated input, output or field id.", short(owner))));
+            p.push(Problem::err(None, Msg::new("studio.check.memberBadId", "{{what}} “{{name}}” has a bad or repeated input, output or field id.").arg("what", what).arg("name", short(owner)).en()));
         }
         if m.name.trim().is_empty() || !valid_label(&m.name, 30) {
-            p.push(Problem::err(None, format!("Name each input, output and field of {what} \u{201c}{}\u{201d} (up to 30 letters, digits, spaces or plain punctuation).", short(owner))));
+            p.push(Problem::err(None, Msg::new("studio.check.nameEachMember", "{{what}} “{{name}}”: name each input, output and field (up to 30 letters, digits, spaces or plain punctuation).").arg("what", what).arg("name", short(owner)).en()));
         }
         if !(type_ok(g, &m.ty) || (exec_ok && m.ty == "exec")) {
-            p.push(Problem::err(None, format!("{what} \u{201c}{}\u{201d}: \u{201c}{}\u{201d} has a type this app doesn't know.", short(owner), short(&m.name))));
+            p.push(Problem::err(None, Msg::new("studio.check.memberTypeUnknown", "{{what}} “{{name}}”: “{{member}}” has a type this app doesn't know.").arg("what", what).arg("name", short(owner)).arg("member", short(&m.name)).en()));
         }
     }
 }
@@ -1721,21 +1748,21 @@ fn check_members(g: &Graph, what: &str, owner: &str, ms: &[Member], exec_ok: boo
 fn check_variable(g: &Graph, x: &Variable, local: bool, p: &mut Vec<Problem>) {
     let name = short(&x.name);
     if x.name.trim().is_empty() || !valid_label(&x.name, 30) {
-        p.push(Problem::err(None, "Give each variable a name (up to 30 letters, digits, spaces or plain punctuation)."));
+        p.push(Problem::err(None, Msg::new("studio.check.nameEachVariable", "Give each variable a name (up to 30 letters, digits, spaces or plain punctuation).").en()));
     }
     let complex = container(&x.ty).is_some() || x.ty.starts_with("struct:");
     if !type_ok(g, &x.ty) || !["mode", "player", "team"].contains(&x.scope.as_str()) || !["never", "round"].contains(&x.reset.as_str()) {
-        p.push(Problem::err(None, format!("The variable \u{201c}{name}\u{201d} has a type or scope this app doesn't know.")));
+        p.push(Problem::err(None, Msg::new("studio.check.variableTypeUnknown", "The variable “{{name}}” has a type or scope this app doesn't know.").arg("name", &name).en()));
         return;
     }
     if complex && x.scope != "mode" {
-        p.push(Problem::err(None, format!("The variable \u{201c}{name}\u{201d}: arrays, maps and structs are kept for the whole mode (not per player or team).")));
+        p.push(Problem::err(None, Msg::new("studio.check.variableComplexScope", "The variable “{{name}}”: arrays, maps and structs are kept for the whole mode (not per player or team).").arg("name", &name).en()));
     }
     if local && (x.scope != "mode" || x.reset != "never") {
-        p.push(Problem::err(None, format!("The local variable \u{201c}{name}\u{201d} is the Function's own: not per player, team or round.")));
+        p.push(Problem::err(None, Msg::new("studio.check.localVariableOwn", "The local variable “{{name}}” is the Function's own: not per player, team or round.").arg("name", &name).en()));
     }
     if !x.default.is_null() && !default_fits(g, &x.ty, &x.default) {
-        p.push(Problem::err(None, format!("The variable \u{201c}{name}\u{201d} starts with a value that doesn't fit its type.")));
+        p.push(Problem::err(None, Msg::new("studio.check.variableBadStart", "The variable “{{name}}” starts with a value that doesn't fit its type.").arg("name", &name).en()));
     }
 }
 
@@ -1769,9 +1796,14 @@ pub fn validate(g: &Graph) -> Vec<Problem> {
     for n in g.nodes.iter().filter(|n| n.kind == "player.set_transform") {
         let wired = |pin: &str| g.edges.iter().any(|e| e.to.node == n.id && e.to.pin == pin);
         if wired("transform") {
-            for (pin, label) in [("pos", "Position"), ("angles", "Angles"), ("vel", "Velocity")] {
+            for pin in ["pos", "angles", "vel"] {
                 if wired(pin) {
-                    p.push(Problem::warn(Some(&n.id), format!("Both Transform and {label} are wired: {label} wins.")).pin(pin));
+                    let m = match pin {
+                        "pos" => Msg::new("studio.check.bothTransformPosition", "Both Transform and Position are wired: Position wins."),
+                        "angles" => Msg::new("studio.check.bothTransformAngles", "Both Transform and Angles are wired: Angles wins."),
+                        _ => Msg::new("studio.check.bothTransformVelocity", "Both Transform and Velocity are wired: Velocity wins."),
+                    };
+                    p.push(Problem::warn(Some(&n.id), m.en()).pin(pin));
                 }
             }
         }
@@ -1803,27 +1835,31 @@ pub fn bot_awareness(g: &Graph, v: &View) -> Vec<Problem> {
     let key = |keys: &str, k: &str| keys.split_whitespace().find_map(|kv| kv.strip_prefix(&format!("{k}=")).map(str::to_string));
     let mut p = Vec::new();
     for n in g.nodes.iter().filter(|n| !n.quiet && !told.contains(n.id.as_str())) {
-        let name = match n.kind.as_str() {
+        // (each starts with BOTS_NOTE)
+        let this_interactable = || Msg::new("studio.check.botsThisInteractable", "Bots won't know about this interactable. Add a “Bots: Offer” or “Bots: Goal” node.").en();
+        let this_npc = || Msg::new("studio.check.botsThisNpc", "Bots won't know about this NPC. Add a “Bots: Offer” or “Bots: Goal” node.").en();
+        let named = |x: &str| Msg::new("studio.check.botsNamed", "Bots won't know about “{{name}}”. Add a “Bots: Offer” or “Bots: Goal” node.").arg("name", x).en();
+        let message = match n.kind.as_str() {
             "npc.spawn_use" if !n.params.get("bots").and_then(Value::as_bool).unwrap_or(false) => {
                 let prompt = text(n, "prompt");
-                if prompt.is_empty() { "this interactable".to_string() } else { format!("the interactable \u{201c}{prompt}\u{201d}") }
+                if prompt.is_empty() { this_interactable() } else { Msg::new("studio.check.botsInteractableNamed", "Bots won't know about the interactable “{{name}}”. Add a “Bots: Offer” or “Bots: Goal” node.").arg("name", &prompt).en() }
             }
             "npc.spawn" if talks => {
                 let name = text(n, "name");
-                if name.is_empty() { "this NPC".to_string() } else { format!("\u{201c}{name}\u{201d}") }
+                if name.is_empty() { this_npc() } else { named(&name) }
             }
             "comp.create" => {
                 let keys = text(n, "keys");
-                let named = key(&keys, "name").map(|x| format!("\u{201c}{x}\u{201d}"));
+                let name = key(&keys, "name");
                 match text(n, "kind").as_str() {
-                    "ls_interactable" if key(&keys, "bots").as_deref() != Some("1") => named.unwrap_or_else(|| "this interactable".into()),
-                    "ls_npc" if talks => named.unwrap_or_else(|| "this NPC".into()),
+                    "ls_interactable" if key(&keys, "bots").as_deref() != Some("1") => name.map_or_else(this_interactable, |x| named(&x)),
+                    "ls_npc" if talks => name.map_or_else(this_npc, |x| named(&x)),
                     _ => continue,
                 }
             }
             _ => continue,
         };
-        p.push(Problem::warn(Some(&n.id), format!("{BOTS_NOTE} {name}. Add an Offer to bots or a Bot goal.")));
+        p.push(Problem::warn(Some(&n.id), message));
     }
     p
 }
@@ -1837,10 +1873,10 @@ fn nothing_happens(g: &Graph) -> Option<Problem> {
     if events.is_empty() {
         // (with other nodes but no event, "Nothing starts this graph yet" says it already)
         let only_entries = g.nodes.iter().all(|n| n.kind == "fn.entry" || n.kind == "macro.entry" || n.kind == "fn.return" || n.kind == "macro.exit");
-        return (only_entries && g.mode.settings.is_empty()).then(|| Problem::warn(None, "Nothing happens yet: add an event (right-click the Event Graph: Round Started, Player Killed...) and wire what it does after it."));
+        return (only_entries && g.mode.settings.is_empty()).then(|| Problem::warn(None, Msg::new("studio.check.nothingHappensAddEvent", "Nothing happens yet: add an event (right-click the Event Graph: Round Started, Player Killed...) and wire what it does after it.").en()));
     }
     let wired = events.iter().any(|n| g.edges.iter().any(|e| e.from.node == n.id));
-    (!wired).then(|| Problem::warn(Some(&events[0].id), "Nothing happens yet: none of the events has anything wired after it."))
+    (!wired).then(|| Problem::warn(Some(&events[0].id), Msg::new("studio.check.nothingHappensNoneWired", "Nothing happens yet: none of the events has anything wired after it.").en()))
 }
 
 /// The extra event graphs: good ids and names, no wire from one graph to another, and a note
@@ -1851,23 +1887,23 @@ fn event_graph_problems(g: &Graph) -> Vec<Problem> {
         return p;
     }
     if g.event_graphs.len() > 16 {
-        p.push(Problem::err(None, "A mode has at most 16 event graphs."));
+        p.push(Problem::err(None, Msg::new("studio.check.eventGraphsMax", "A mode has at most 16 event graphs.").en()));
     }
     let mut seen = HashSet::new();
     let parts: HashSet<&str> = g.functions.iter().map(|f| f.id.as_str()).chain(g.macros.iter().map(|m| m.id.as_str())).collect();
     for e in &g.event_graphs {
         if !valid_id(&e.id) || !seen.insert(e.id.as_str()) || parts.contains(e.id.as_str()) {
-            p.push(Problem::err(None, "An event graph has a bad or repeated id."));
+            p.push(Problem::err(None, Msg::new("studio.check.eventGraphBadId", "An event graph has a bad or repeated id.").en()));
         }
         if e.name.trim().is_empty() || !valid_label(&e.name, 30) {
-            p.push(Problem::err(None, "Give each event graph a name (up to 30 letters, digits, spaces or plain punctuation)."));
+            p.push(Problem::err(None, Msg::new("studio.check.nameEachEventGraph", "Give each event graph a name (up to 30 letters, digits, spaces or plain punctuation).").en()));
         }
     }
     let home: HashMap<&str, &str> = g.nodes.iter().map(|n| (n.id.as_str(), n.graph.as_deref().unwrap_or(""))).collect();
     for e in &g.edges {
         if let (Some(a), Some(b)) = (home.get(e.from.node.as_str()), home.get(e.to.node.as_str())) {
             if a != b {
-                p.push(Problem { level: "error", node: None, pin: None, edge: Some(e.id.clone()), message: "A wire can't go from one graph to another.".into() });
+                p.push(Problem { level: "error", node: None, pin: None, edge: Some(e.id.clone()), message: Msg::new("studio.check.wireCrossGraph", "A wire can't go from one graph to another.").en() });
             }
         }
     }
@@ -1894,7 +1930,7 @@ fn event_graph_problems(g: &Graph) -> Vec<Problem> {
         hs.sort_by_key(|h| if h.is_empty() { 0 } else { g.event_graphs.iter().position(|e| e.id == *h).map(|i| i + 1).unwrap_or(99) });
         let title = reg.get(k).map(|d| d.title.clone()).unwrap_or_default();
         let names: Vec<String> = hs.iter().map(|h| name(h)).collect();
-        p.push(Problem { level: "warning", node: g.nodes.iter().find(|n| n.kind == k && n.graph.as_deref().unwrap_or("") == hs[1]).map(|n| n.id.clone()), pin: None, edge: None, message: format!("{title} is on {}: they all run, in that order (the tabs' order, then top to bottom).", names.join(", ")) });
+        p.push(Problem { level: "warning", node: g.nodes.iter().find(|n| n.kind == k && n.graph.as_deref().unwrap_or("") == hs[1]).map(|n| n.id.clone()), pin: None, edge: None, message: Msg::new("studio.check.eventOnSeveralGraphs", "{{node}} is on {{names}}: they all run, in that order (the tabs' order, then top to bottom).").arg("node", &title).arg("names", names.join(", ")).en() });
     }
     p
 }
@@ -1904,27 +1940,27 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
     let reg = registry();
     let mut p = Vec::new();
     if g.schema != SCHEMA || g.version != VERSION {
-        p.push(Problem::err(None, "That graph's version isn't one this app knows."));
+        p.push(Problem::err(None, Msg::new("tools.studio.graph.graphsVersionIsntOne", "That graph's version isn't one this app knows.").en()));
         return p;
     }
     if !valid_mode_id(&g.mode.id) {
-        p.push(Problem::err(None, "The mode's id needs 2 to 24 small letters, digits or _ (starting with a letter)."));
+        p.push(Problem::err(None, Msg::new("studio.check.modeIdNeeds", "The mode's id needs 2 to 24 small letters, digits or _ (starting with a letter).").en()));
     }
     if g.mode.name.trim().is_empty() || !valid_label(&g.mode.name, 40) {
-        p.push(Problem::err(None, "Give the mode a name (up to 40 letters, digits, spaces or plain punctuation; no * / \\ \" ^)."));
+        p.push(Problem::err(None, Msg::new("studio.check.nameMode", "Give the mode a name (up to 40 letters, digits, spaces or plain punctuation; no * / \\ \" ^).").en()));
     }
     if !g.mode.uid.is_empty() && !valid_uid(&g.mode.uid) {
-        p.push(Problem::err(None, "The mode's uid isn't a UUID this app knows."));
+        p.push(Problem::err(None, Msg::new("studio.check.modeUidUnknown", "The mode's uid isn't a UUID this app knows.").en()));
     }
     // the data tables' own checks (cells, keys, the size limits)
     p.extend(super::tables::validate(&g.data_tables, &g.enums.iter().map(|e| (e.id.clone(), e.values.len())).collect::<Vec<_>>()));
     if !valid_label(&g.mode.description, 60) {
-        p.push(Problem::err(None, "The mode's description can be up to 60 letters, digits, spaces or plain punctuation (no * / \\ \" ^)."));
+        p.push(Problem::err(None, Msg::new("studio.check.modeDescriptionLength", "The mode's description can be up to 60 letters, digits, spaces or plain punctuation (no * / \\ \" ^).").en()));
     }
     let allowed = allowed_settings();
     for st in &g.mode.settings {
         if !allowed.contains(&st.cvar.as_str()) || !st.value.is_finite() || !(0.0..=NUMBER_LIMIT).contains(&st.value) {
-            p.push(Problem::err(None, format!("The mode's setting \u{201c}{}\u{201d} isn't one the Studio can set (or its value is out of range).", short(&st.cvar))));
+            p.push(Problem::err(None, Msg::new("studio.check.modeSettingUnknown", "The mode's setting “{{name}}” isn't one the Studio can set (or its value is out of range).").arg("name", short(&st.cvar)).en()));
         }
     }
     let mut n_settings = 0;
@@ -1933,19 +1969,19 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
         n_settings += 1;
         let name = short(&x.name);
         if x.scope != "mode" || !matches!(x.ty.as_str(), "number" | "bool") {
-            p.push(Problem::err(None, format!("\u{201c}{name}\u{201d} can't be a mode setting: only a whole-mode number or yes/no can.")));
+            p.push(Problem::err(None, Msg::new("studio.check.notModeSetting", "“{{name}}” can't be a mode setting: only a whole-mode number or yes/no can.").arg("name", &name).en()));
             continue;
         }
         if st.label.trim().is_empty() || !valid_label(&st.label, 30) || !valid_label(&st.help, 120) || !valid_label(&st.group, 20) {
-            p.push(Problem::err(None, format!("The setting \u{201c}{name}\u{201d} needs a label (30), and its help (120) and group (20) plain text.")));
+            p.push(Problem::err(None, Msg::new("studio.check.settingNeedsLabel", "The setting “{{name}}” needs a label (30), and its help (120) and group (20) plain text.").arg("name", &name).en()));
         }
         if st.choices.len() > 12 || st.choices.iter().any(|c| c.trim().is_empty() || !valid_label(c, 30)) || (!st.choices.is_empty() && x.ty != "number") {
-            p.push(Problem::err(None, format!("The setting \u{201c}{name}\u{201d} has up to 12 named choices (30 letters each), for a number.")));
+            p.push(Problem::err(None, Msg::new("studio.check.settingChoices", "The setting “{{name}}” has up to 12 named choices (30 letters each), for a number.").arg("name", &name).en()));
         }
         let (lo, hi) = st.range(&x.ty);
         let in_range = |v: f64| v.is_finite() && v.abs() <= NUMBER_LIMIT;
         if !in_range(st.min) || !in_range(st.max) || lo >= hi || !in_range(st.step) || st.step < 0.0 {
-            p.push(Problem::err(None, format!("The setting \u{201c}{name}\u{201d} needs its smallest below its largest (and a step of 0 or more).")));
+            p.push(Problem::err(None, Msg::new("studio.check.settingRange", "The setting “{{name}}” needs its smallest below its largest (and a step of 0 or more).").arg("name", &name).en()));
         }
         let d = match &x.default {
             Value::Bool(b) => Some(if *b { 1.0 } else { 0.0 }),
@@ -1954,24 +1990,24 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
             _ => None,
         };
         if d.is_none_or(|d| d < lo || d > hi) {
-            p.push(Problem::err(None, format!("The setting \u{201c}{name}\u{201d} starts at a value outside its range.")));
+            p.push(Problem::err(None, Msg::new("studio.check.settingStartOutside", "The setting “{{name}}” starts at a value outside its range.").arg("name", &name).en()));
         }
         if setting_cvar(&g.mode.id, &x.id).len() > 60 {
-            p.push(Problem::err(None, format!("The setting \u{201c}{name}\u{201d}'s name is too long: give the variable a shorter id.")));
+            p.push(Problem::err(None, Msg::new("studio.check.settingNameTooLong", "The setting “{{name}}”'s name is too long: give the variable a shorter id.").arg("name", &name).en()));
         }
     }
     if n_settings > 32 {
-        p.push(Problem::err(None, "A mode has at most 32 settings hosts can change."));
+        p.push(Problem::err(None, Msg::new("studio.check.hostSettingsMax", "A mode has at most 32 settings hosts can change.").en()));
     }
     if g.mode.settings.len() > 32 {
-        p.push(Problem::err(None, "A mode can have at most 32 settings."));
+        p.push(Problem::err(None, Msg::new("studio.check.modeSettingsMax", "A mode can have at most 32 settings.").en()));
     }
     if g.nodes.len() > MAX_NODES || g.edges.len() > MAX_EDGES || g.comments.len() > MAX_COMMENTS || g.variables.len() > MAX_VARIABLES {
-        p.push(Problem::err(None, format!("That graph is too big (at most {MAX_NODES} nodes, {MAX_EDGES} wires, {MAX_COMMENTS} comments and {MAX_VARIABLES} variables).")));
+        p.push(Problem::err(None, Msg::new("studio.check.graphTooBig", "That graph is too big (at most {{nodes}} nodes, {{wires}} wires, {{comments}} comments and {{variables}} variables).").arg("nodes", MAX_NODES).arg("wires", MAX_EDGES).arg("comments", MAX_COMMENTS).arg("variables", MAX_VARIABLES).en()));
         return p;
     }
     if g.functions.len() > MAX_FUNCTIONS || g.macros.len() > MAX_MACROS || g.enums.iter().filter(|e| !e.builtin).count() > MAX_ENUMS || g.structs.len() > MAX_STRUCTS {
-        p.push(Problem::err(None, format!("That graph has too many parts (at most {MAX_FUNCTIONS} Functions, {MAX_MACROS} Macros, {MAX_ENUMS} enums and {MAX_STRUCTS} structs).")));
+        p.push(Problem::err(None, Msg::new("studio.check.graphTooManyParts", "That graph has too many parts (at most {{functions}} Functions, {{macros}} Macros, {{enums}} enums and {{structs}} structs).").arg("functions", MAX_FUNCTIONS).arg("macros", MAX_MACROS).arg("enums", MAX_ENUMS).arg("structs", MAX_STRUCTS).en()));
         return p;
     }
 
@@ -1979,31 +2015,31 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
     let mut tids = HashSet::new();
     for e in &g.enums {
         if !valid_id(&e.id) || !tids.insert(("enum", e.id.as_str())) {
-            p.push(Problem::err(None, "An enum has a bad or repeated id."));
+            p.push(Problem::err(None, Msg::new("studio.check.enumBadId", "An enum has a bad or repeated id.").en()));
         }
         if e.name.trim().is_empty() || !valid_label(&e.name, 30) {
-            p.push(Problem::err(None, "Give each enum a name (up to 30 letters, digits, spaces or plain punctuation)."));
+            p.push(Problem::err(None, Msg::new("studio.check.nameEachEnum", "Give each enum a name (up to 30 letters, digits, spaces or plain punctuation).").en()));
         }
         if e.values.is_empty() || e.values.len() > 32 || e.values.iter().any(|x| x.trim().is_empty() || !valid_label(x, 30)) {
-            p.push(Problem::err(None, format!("The enum \u{201c}{}\u{201d} needs 1 to 32 values, each a name of up to 30 letters, digits, spaces or plain punctuation.", short(&e.name))));
+            p.push(Problem::err(None, Msg::new("studio.check.enumNeedsValues", "The enum “{{name}}” needs 1 to 32 values, each a name of up to 30 letters, digits, spaces or plain punctuation.").arg("name", short(&e.name)).en()));
         }
     }
     for s in &g.structs {
         if !valid_id(&s.id) || !tids.insert(("struct", s.id.as_str())) {
-            p.push(Problem::err(None, "A struct has a bad or repeated id."));
+            p.push(Problem::err(None, Msg::new("studio.check.structBadId", "A struct has a bad or repeated id.").en()));
         }
         if s.name.trim().is_empty() || !valid_label(&s.name, 30) {
-            p.push(Problem::err(None, "Give each struct a name (up to 30 letters, digits, spaces or plain punctuation)."));
+            p.push(Problem::err(None, Msg::new("studio.check.nameEachStruct", "Give each struct a name (up to 30 letters, digits, spaces or plain punctuation).").en()));
         }
         if s.fields.is_empty() {
-            p.push(Problem::err(None, format!("The struct \u{201c}{}\u{201d} needs at least one field.", short(&s.name))));
+            p.push(Problem::err(None, Msg::new("studio.check.structNeedsField", "The struct “{{name}}” needs at least one field.").arg("name", short(&s.name)).en()));
         }
-        check_members(g, "The struct", &s.name, &s.fields, false, &mut p);
+        check_members(g, &Msg::new("studio.check.what.theStruct", "The struct").en(), &s.name, &s.fields, false, &mut p);
         if s.fields.iter().any(|f| !item_type_ok(g, &f.ty, false)) {
-            p.push(Problem::err(None, format!("The struct \u{201c}{}\u{201d}: a field is one value: a number, yes/no, text, vector, color, file (model, sprite, sound, decal), player, entity or entity handle (NPC, creature...), team, timer, sound loop or enum (not an array, map or struct).", short(&s.name))));
+            p.push(Problem::err(None, Msg::new("studio.check.structFieldOneValue", "The struct “{{name}}”: a field is one value: a number, yes/no, text, vector, color, file (model, sprite, sound, decal), player, entity or entity handle (NPC, creature...), team, timer, sound loop or enum (not an array, map or struct).").arg("name", short(&s.name)).en()));
         }
         if s.fields.iter().filter(|f| f.ty == "text").count() > MAX_TEXT_FIELDS {
-            p.push(Problem::err(None, format!("The struct \u{201c}{}\u{201d} can have at most {MAX_TEXT_FIELDS} text fields.", short(&s.name))));
+            p.push(Problem::err(None, Msg::new("studio.check.structTextFields", "The struct “{{name}}” can have at most {{max}} text fields.").arg("name", short(&s.name)).arg("max", MAX_TEXT_FIELDS).en()));
         }
     }
 
@@ -2014,7 +2050,7 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
     // library marks: an item id and a version
     let froms = g.enums.iter().map(|x| &x.from).chain(g.structs.iter().map(|x| &x.from)).chain(g.functions.iter().map(|x| &x.from)).chain(g.macros.iter().map(|x| &x.from));
     if froms.flatten().any(|f| !valid_mode_id(&f.lib) || f.version > 100_000) {
-        p.push(Problem::err(None, "A part's library mark isn't one this app knows."));
+        p.push(Problem::err(None, Msg::new("studio.check.libraryMarkUnknown", "A part's library mark isn't one this app knows.").en()));
     }
 
     // Functions and Macros: their graphs share one set of ids
@@ -2024,54 +2060,54 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
     let mut cnames = HashSet::new();
     for c in &g.custom_events {
         if !valid_id(&c.id) || !gids.insert(c.id.as_str()) {
-            p.push(Problem::err(None, "A Custom Event has a bad or repeated id."));
+            p.push(Problem::err(None, Msg::new("studio.check.customEventBadId", "A Custom Event has a bad or repeated id.").en()));
         }
         if c.name.trim().is_empty() || !valid_label(&c.name, 26) || !cnames.insert(c.map_name()) {
-            p.push(Problem::err(None, format!("Give each Custom Event its own name (up to 26 letters, digits, spaces or plain punctuation): \u{201c}{}\u{201d}.", short(&c.name))));
+            p.push(Problem::err(None, Msg::new("studio.check.nameEachCustomEvent", "Give each Custom Event its own name (up to 26 letters, digits, spaces or plain punctuation): “{{name}}”.").arg("name", short(&c.name)).en()));
         }
-        check_members(g, "The Custom Event", &c.name, &c.inputs, false, &mut p);
+        check_members(g, &Msg::new("studio.check.what.theCustomEvent", "The Custom Event").en(), &c.name, &c.inputs, false, &mut p);
         if c.inputs.len() > 8 {
-            p.push(Problem::err(None, format!("The Custom Event \u{201c}{}\u{201d} has more than 8 inputs.", short(&c.name))));
+            p.push(Problem::err(None, Msg::new("studio.check.customEventInputs", "The Custom Event “{{name}}” has more than 8 inputs.").arg("name", short(&c.name)).en()));
         }
         if c.map && c.inputs.iter().any(|m| !["player", "number", "text", "bool"].contains(&m.ty.as_str())) {
-            p.push(Problem::err(None, format!("The map can fire \u{201c}{}\u{201d} only with Player, number, text and yes/no inputs.", short(&c.name))));
+            p.push(Problem::err(None, Msg::new("studio.check.mapFireInputs", "The map can fire “{{name}}” only with Player, number, text and yes/no inputs.").arg("name", short(&c.name)).en()));
         }
     }
     if g.custom_events.len() > 32 {
-        p.push(Problem::err(None, "A mode has at most 32 Custom Events."));
+        p.push(Problem::err(None, Msg::new("studio.check.customEventsMax", "A mode has at most 32 Custom Events.").en()));
     }
     for f in &g.functions {
         if !valid_id(&f.id) || !gids.insert(f.id.as_str()) {
-            p.push(Problem::err(None, "A Function has a bad or repeated id."));
+            p.push(Problem::err(None, Msg::new("studio.check.functionBadId", "A Function has a bad or repeated id.").en()));
         }
         if f.name.trim().is_empty() || !valid_label(&f.name, 30) || !fnames.insert(f.name.trim().to_lowercase()) {
-            p.push(Problem::err(None, format!("Give each Function its own name (up to 30 letters, digits, spaces or plain punctuation): \u{201c}{}\u{201d}.", short(&f.name))));
+            p.push(Problem::err(None, Msg::new("studio.check.nameEachFunction", "Give each Function its own name (up to 30 letters, digits, spaces or plain punctuation): “{{name}}”.").arg("name", short(&f.name)).en()));
         }
-        check_members(g, "The Function", &f.name, &f.inputs, false, &mut p);
-        check_members(g, "The Function", &f.name, &f.outputs, false, &mut p);
+        check_members(g, &Msg::new("studio.check.what.theFunction", "The Function").en(), &f.name, &f.inputs, false, &mut p);
+        check_members(g, &Msg::new("studio.check.what.theFunction", "The Function").en(), &f.name, &f.outputs, false, &mut p);
         if f.pure && f.outputs.is_empty() {
-            p.push(Problem::warn(None, format!("The pure Function \u{201c}{}\u{201d} has no outputs, so nothing ever runs it.", short(&f.name))));
+            p.push(Problem::warn(None, Msg::new("studio.check.pureFunctionNoOutputs", "The pure Function “{{name}}” has no outputs, so nothing ever runs it.").arg("name", short(&f.name)).en()));
         }
         if f.locals.len() > 16 {
-            p.push(Problem::err(None, format!("The Function \u{201c}{}\u{201d} has more than 16 local variables.", short(&f.name))));
+            p.push(Problem::err(None, Msg::new("studio.check.functionTooManyLocals", "The Function “{{name}}” has more than 16 local variables.").arg("name", short(&f.name)).en()));
         }
     }
     for m in &g.macros {
         if !valid_id(&m.id) || !gids.insert(m.id.as_str()) {
-            p.push(Problem::err(None, "A Macro has a bad or repeated id."));
+            p.push(Problem::err(None, Msg::new("studio.check.macroBadId", "A Macro has a bad or repeated id.").en()));
         }
         if m.name.trim().is_empty() || !valid_label(&m.name, 30) || !fnames.insert(m.name.trim().to_lowercase()) {
-            p.push(Problem::err(None, format!("Give each Macro its own name (up to 30 letters, digits, spaces or plain punctuation): \u{201c}{}\u{201d}.", short(&m.name))));
+            p.push(Problem::err(None, Msg::new("studio.check.nameEachMacro", "Give each Macro its own name (up to 30 letters, digits, spaces or plain punctuation): “{{name}}”.").arg("name", short(&m.name)).en()));
         }
-        check_members(g, "The Macro", &m.name, &m.inputs, true, &mut p);
-        check_members(g, "The Macro", &m.name, &m.outputs, true, &mut p);
+        check_members(g, &Msg::new("studio.check.what.theMacro", "The Macro").en(), &m.name, &m.inputs, true, &mut p);
+        check_members(g, &Msg::new("studio.check.what.theMacro", "The Macro").en(), &m.name, &m.outputs, true, &mut p);
     }
 
     // variables (and locals)
     let mut vids = HashSet::new();
     for x in &g.variables {
         if !valid_id(&x.id) || !vids.insert(x.id.as_str()) {
-            p.push(Problem::err(None, "A variable has a bad or repeated id."));
+            p.push(Problem::err(None, Msg::new("studio.check.variableBadId", "A variable has a bad or repeated id.").en()));
             continue;
         }
         check_variable(g, x, false, &mut p);
@@ -2079,14 +2115,14 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
     for f in &g.functions {
         for x in &f.locals {
             if !valid_id(&x.id) || !vids.insert(x.id.as_str()) {
-                p.push(Problem::err(None, format!("A local variable of \u{201c}{}\u{201d} has a bad or repeated id.", short(&f.name))));
+                p.push(Problem::err(None, Msg::new("studio.check.localBadId", "A local variable of “{{name}}” has a bad or repeated id.").arg("name", short(&f.name)).en()));
                 continue;
             }
             check_variable(g, x, true, &mut p);
         }
     }
     if g.variables.len() + g.functions.iter().map(|f| f.locals.len()).sum::<usize>() > MAX_VARIABLES * 2 {
-        p.push(Problem::err(None, "That graph has too many variables and locals."));
+        p.push(Problem::err(None, Msg::new("studio.check.tooManyVariablesLocals", "That graph has too many variables and locals.").en()));
     }
 
     // nodes and their params
@@ -2096,15 +2132,15 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
     let mut exits: HashMap<&str, usize> = HashMap::new();
     for n in &g.nodes {
         if !valid_id(&n.id) {
-            p.push(Problem::err(None, format!("A node has a bad id ({:?}).", short(&n.id))));
+            p.push(Problem::err(None, Msg::new("studio.check.nodeBadId", "A node has a bad id ({{id}}).").arg("id", format!("{:?}", short(&n.id))).en()));
             continue;
         }
         if !ids.insert(n.id.as_str()) {
-            p.push(Problem::err(Some(&n.id), "Two nodes share this id."));
+            p.push(Problem::err(Some(&n.id), Msg::new("studio.check.twoNodesShareId", "Two nodes share this id.").en()));
             continue;
         }
         let Some(def) = reg.get(&n.kind) else {
-            p.push(Problem::err(Some(&n.id), format!("This app doesn't know the node \u{201c}{}\u{201d}.", n.kind.chars().take(40).collect::<String>())));
+            p.push(Problem::err(Some(&n.id), Msg::new("studio.check.unknownNode", "This app doesn't know the node “{{kind}}”.").arg("kind", n.kind.chars().take(40).collect::<String>()).en()));
             continue;
         };
         // where it is
@@ -2112,30 +2148,30 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
         let in_fn = v.funcs.contains_key(home);
         let in_macro = v.macros.contains_key(home);
         if !home.is_empty() && !in_fn && !in_macro {
-            p.push(Problem::err(Some(&n.id), "This node is on the graph of a Function or Macro that isn't there."));
+            p.push(Problem::err(Some(&n.id), Msg::new("studio.check.nodeOnMissingGraph", "This node is on the graph of a Function or Macro that isn't there.").en()));
             continue;
         }
         match def.kind.as_str() {
-            "fn.entry" | "fn.return" if !in_fn => p.push(Problem::err(Some(&n.id), format!("{} only goes in a Function's graph.", def.title))),
-            "macro.entry" | "macro.exit" if !in_macro => p.push(Problem::err(Some(&n.id), format!("{} only goes in a Macro's graph.", def.title))),
+            "fn.entry" | "fn.return" if !in_fn => p.push(Problem::err(Some(&n.id), Msg::new("studio.check.onlyInFunction", "{{node}} only goes in a Function's graph.").arg("node", &def.title).en())),
+            "macro.entry" | "macro.exit" if !in_macro => p.push(Problem::err(Some(&n.id), Msg::new("studio.check.onlyInMacro", "{{node}} only goes in a Macro's graph.").arg("node", &def.title).en())),
             "fn.entry" | "macro.entry" => *entries.entry(home).or_default() += 1,
             "macro.exit" => *exits.entry(home).or_default() += 1,
-            k if def.event && !home.is_empty() => p.push(Problem::err(Some(&n.id), format!("{} goes on the Event Graph, not in a Function or Macro.", reg.get(k).map_or("An event", |d| d.title.as_str())))),
-            k if in_fn && latent(k) => p.push(Problem::err(Some(&n.id), format!("{} waits, and a Function runs straight through: use it on the Event Graph or in a Macro.", def.title))),
+            k if def.event && !home.is_empty() => p.push(Problem::err(Some(&n.id), match reg.get(k) { Some(d) => Msg::new("studio.check.goesOnEventGraph", "{{node}} goes on the Event Graph, not in a Function or Macro.").arg("node", &d.title).en(), None => Msg::new("studio.check.eventGoesOnEventGraph", "An event goes on the Event Graph, not in a Function or Macro.").en() })),
+            k if in_fn && latent(k) => p.push(Problem::err(Some(&n.id), Msg::new("studio.check.waitsInFunction", "{{node}} waits, and a Function runs straight through: use it on the Event Graph or in a Macro.").arg("node", &def.title).en())),
             _ => {}
         }
         // (a whole-number setting with a fraction: rounded where it's used, said here)
         for prm in def.params.iter().filter(|p| p.whole) {
             if let Some(x) = n.params.get(&prm.id).and_then(Value::as_f64).filter(|x| x.fract() != 0.0) {
-                p.push(Problem::warn(Some(&n.id), format!("{} is a whole number: {x} becomes {}.", prm.label, x.round())).pin(&prm.id));
+                p.push(Problem::warn(Some(&n.id), Msg::new("studio.check.wholeNumber", "{{label}} is a whole number: {{value}} becomes {{rounded}}.").arg("label", &prm.label).arg("value", x).arg("rounded", x.round()).en()).pin(&prm.id));
             }
         }
         if let Some(instead) = &def.deprecated {
-            p.push(Problem { level: "info", node: Some(n.id.clone()), pin: None, edge: None, message: format!("{} is from an older version and still works; {instead} does it now.", def.title) });
+            p.push(Problem { level: "info", node: Some(n.id.clone()), pin: None, edge: None, message: Msg::new("studio.check.olderVersionNode", "{{node}} is from an older version and still works; {{instead}} does it now.").arg("node", &def.title).arg("instead", instead).en() });
         }
         for k in n.params.keys() {
             if def.param(k).is_none() {
-                p.push(Problem::err(Some(&n.id), format!("{} has a value for \u{201c}{}\u{201d}, which it doesn't have (orphaned): {ORPHAN_VALUE}", def.title, short(k))).pin(k));
+                p.push(Problem::err(Some(&n.id), Msg::new("studio.check.orphanValue", "{{node}} has a value for “{{name}}”, which it doesn't have (orphaned): This setting was removed in an update. Clear it or delete the node.").arg("node", &def.title).arg("name", short(k)).en()).pin(k));
             }
         }
         for prm in &def.params {
@@ -2147,9 +2183,9 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
                     match chosen {
                         None => Err(crate::i18n::Msg::new("tools.studio.graph.pickVariableDetailsNo", "Pick a variable for {{title}} in its Details (no variable yet? the + next to Variables, in the My mode panel on the left).").arg("title", &def.title).en()),
                         Some(x) if prm.var_type.as_deref().is_some_and(|t| !(t == x.ty || (t == "struct" && x.ty.starts_with("struct:")) || (t == "array" && x.ty.starts_with("array<")))) => {
-                            Err(format!("{} needs a {} variable.", def.title, prm.var_type.as_deref().unwrap_or("")))
+                            Err(Msg::new("studio.check.needsVariableType", "{{node}} needs a {{type}} variable.").arg("node", &def.title).arg("type", prm.var_type.as_deref().unwrap_or("")).en())
                         }
-                        Some(x) if v.local_of.get(x.id.as_str()).is_some_and(|f| *f != home) => Err(format!("\u{201c}{}\u{201d} is a local variable of another Function.", short(&x.name))),
+                        Some(x) if v.local_of.get(x.id.as_str()).is_some_and(|f| *f != home) => Err(Msg::new("studio.check.localOfOtherFunction", "“{{name}}” is a local variable of another Function.").arg("name", short(&x.name)).en()),
                         _ => Ok(()),
                     }
                 }
@@ -2159,8 +2195,8 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
                 },
                 "fn" => match sval.and_then(|id| v.funcs.get(id)) {
                     None => Err(crate::i18n::Msg::new("tools.studio.graph.pickWhichFunctionCall2", "Pick which Function to call.").en().into()),
-                    Some(f) if def.kind == "fn.call_pure" && !f.pure => Err(format!("\u{201c}{}\u{201d} isn't a pure Function: call it with flow.", short(&f.name))),
-                    Some(f) if def.kind != "fn.call_pure" && f.pure => Err(format!("\u{201c}{}\u{201d} is a pure Function: it has no flow pins.", short(&f.name))),
+                    Some(f) if def.kind == "fn.call_pure" && !f.pure => Err(Msg::new("studio.check.notPureFunction", "“{{name}}” isn't a pure Function: call it with flow.").arg("name", short(&f.name)).en()),
+                    Some(f) if def.kind != "fn.call_pure" && f.pure => Err(Msg::new("studio.check.isPureFunction", "“{{name}}” is a pure Function: it has no flow pins.").arg("name", short(&f.name)).en()),
                     _ => Ok(()),
                 },
                 "macro" => match sval.and_then(|id| v.macros.get(id)) {
@@ -2181,7 +2217,7 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
                 },
                 "cevent" => match sval.and_then(|id| g.custom_events.iter().find(|c| c.id == id)) {
                     None => Err(crate::i18n::Msg::new("tools.studio.graph.pickCustomEventDetails", "Pick a Custom Event for {{title}} in its Details (no Custom Event yet? the + next to Custom events, in the My mode panel on the left).").arg("title", &def.title).en()),
-                    Some(c) if def.kind == "timer.by_event" && !c.inputs.is_empty() => Err(format!("\u{201c}{}\u{201d} has inputs: a timer can only run a Custom Event without any (call it from a Delay instead).", short(&c.name))),
+                    Some(c) if def.kind == "timer.by_event" && !c.inputs.is_empty() => Err(Msg::new("studio.check.timerEventHasInputs", "“{{name}}” has inputs: a timer can only run a Custom Event without any (call it from a Delay instead).").arg("name", short(&c.name)).en()),
                     _ => Ok(()),
                 },
                 "marker" => match sval {
@@ -2198,7 +2234,7 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
                 },
                 "type" => match sval {
                     Some(t) if item_type_ok(g, t, !def.kind.starts_with("map.")) => Ok(()),
-                    _ => Err(format!("{}: pick what kind of value it holds.", def.title)),
+                    _ => Err(Msg::new("studio.check.pickValueKind", "{{node}}: pick what kind of value it holds.").arg("node", &def.title).en()),
                 },
                 "field" => match v.field_of(&n.id) {
                     None => Err(crate::i18n::Msg::new("tools.studio.graph.pickWhichFieldSets", "Pick which field {{title}} sets.").arg("title", &def.title).en()),
@@ -2216,13 +2252,13 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
                     _ => Err(crate::i18n::Msg::new("tools.studio.graph.pickWhichTimerStop", "Pick which timer to stop.").en().into()),
                 },
                 "varvalue" => match (val, v.var_of(&n.id)) {
-                    (Some(x), Some(var)) if !(x.is_string() && x.as_str() == Some("")) && !default_fits(g, &var.ty, x) => Err(format!("{} doesn't fit the variable \u{201c}{}\u{201d}.", prm.label, short(&var.name))),
+                    (Some(x), Some(var)) if !(x.is_string() && x.as_str() == Some("")) && !default_fits(g, &var.ty, x) => Err(Msg::new("studio.check.valueDoesntFitVariable", "{{label}} doesn't fit the variable “{{name}}”.").arg("label", &prm.label).arg("name", short(&var.name)).en()),
                     _ => Ok(()),
                 },
                 "cases" => match sval {
                     Some(t) if valid_label(t, 120) && (def.kind != "flow.switch_num" || t.split(',').map(str::trim).filter(|c| !c.is_empty()).all(|c| c.parse::<f64>().is_ok_and(|x| x.is_finite() && x.abs() <= NUMBER_LIMIT))) => Ok(()),
                     None => Ok(()),
-                    _ => Err(format!("{}: the cases are {} split by commas.", def.title, if def.kind == "flow.switch_num" { "numbers" } else { "words" })),
+                    _ => Err(if def.kind == "flow.switch_num" { Msg::new("studio.check.casesNumbers", "{{node}}: the cases are numbers split by commas.").arg("node", &def.title).en() } else { Msg::new("studio.check.casesWords", "{{node}}: the cases are words split by commas.").arg("node", &def.title).en() }),
                 },
                 _ => val.map_or(Ok(()), |x| check_param(prm, x)),
             };
@@ -2232,40 +2268,40 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
         }
         // a Macro can't be used inside itself
         if def.kind == "macro.use" && v.param_str(&n.id, "macro") == Some(home) && in_macro {
-            p.push(Problem::err(Some(&n.id), "A Macro can't use itself."));
+            p.push(Problem::err(Some(&n.id), Msg::new("studio.check.macroUsesItselfDirect", "A Macro can't use itself.").en()));
         }
     }
     for f in &g.functions {
         match entries.get(f.id.as_str()) {
             Some(1) => {}
-            Some(_) => p.push(Problem::err(None, format!("The Function \u{201c}{}\u{201d} has more than one Function Entry.", short(&f.name)))),
-            None => p.push(Problem::err(None, format!("The Function \u{201c}{}\u{201d} needs its Function Entry node (open its tab).", short(&f.name)))),
+            Some(_) => p.push(Problem::err(None, Msg::new("studio.check.functionManyEntries", "The Function “{{name}}” has more than one Function Entry.").arg("name", short(&f.name)).en())),
+            None => p.push(Problem::err(None, Msg::new("studio.check.functionNeedsEntry", "The Function “{{name}}” needs its Function Entry node (open its tab).").arg("name", short(&f.name)).en())),
         }
     }
     for m in &g.macros {
         if entries.get(m.id.as_str()) != Some(&1) {
-            p.push(Problem::err(None, format!("The Macro \u{201c}{}\u{201d} needs exactly one Macro Entry node.", short(&m.name))));
+            p.push(Problem::err(None, Msg::new("studio.check.macroNeedsEntry", "The Macro “{{name}}” needs exactly one Macro Entry node.").arg("name", short(&m.name)).en()));
         }
         if exits.get(m.id.as_str()).copied().unwrap_or(0) > 1 || (!m.outputs.is_empty() && exits.get(m.id.as_str()).is_none()) {
-            p.push(Problem::err(None, format!("The Macro \u{201c}{}\u{201d} needs one Macro Exit node (for its outputs).", short(&m.name))));
+            p.push(Problem::err(None, Msg::new("studio.check.macroNeedsExit", "The Macro “{{name}}” needs one Macro Exit node (for its outputs).").arg("name", short(&m.name)).en()));
         }
     }
     if let Some(m) = find_macro_cycle(&v) {
-        p.push(Problem::err(None, format!("The Macro \u{201c}{}\u{201d} ends up using itself.", short(&m))));
+        p.push(Problem::err(None, Msg::new("studio.check.macroUsesItself", "The Macro “{{name}}” ends up using itself.").arg("name", short(&m)).en()));
     }
     let mut cids = HashSet::new();
     for c in &g.comments {
         if !valid_id(&c.id) || !cids.insert(c.id.as_str()) {
-            p.push(Problem::err(None, "A comment has a bad or repeated id."));
+            p.push(Problem::err(None, Msg::new("studio.check.commentBadId", "A comment has a bad or repeated id.").en()));
         }
         if c.color.as_deref().is_some_and(|k| !(k.len() == 7 && k.starts_with('#') && k[1..].chars().all(|h| h.is_ascii_hexdigit()))) {
-            p.push(Problem::err(None, "A comment's color isn't a color (#rrggbb)."));
+            p.push(Problem::err(None, Msg::new("studio.check.commentColorBad", "A comment's color isn't a color (#rrggbb).").en()));
         }
         if !valid_note(&c.text) {
-            p.push(Problem::err(None, "A comment is too long (2000 characters at most) or uses a character that isn't allowed (* / \\ \" ^)."));
+            p.push(Problem::err(None, Msg::new("studio.check.commentTooLong", "A comment is too long (2000 characters at most) or uses a character that isn't allowed (* / \\ \" ^).").en()));
         }
         if c.graph.as_deref().is_some_and(|h| !gids.contains(h)) {
-            p.push(Problem::err(None, "A comment is on the graph of a Function or Macro that isn't there."));
+            p.push(Problem::err(None, Msg::new("studio.check.commentOnMissingGraph", "A comment is on the graph of a Function or Macro that isn't there.").en()));
         }
     }
 
@@ -2273,47 +2309,47 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
     let mut eids = HashSet::new();
     for e in &g.edges {
         if !valid_id(&e.id) || !eids.insert(e.id.as_str()) {
-            p.push(Problem::err(None, "A wire has a bad or repeated id.").edge(&e.id));
+            p.push(Problem::err(None, Msg::new("studio.check.wireBadId", "A wire has a bad or repeated id.").en()).edge(&e.id));
             continue;
         }
         let (Some(fd), Some(td)) = (v.defs.get(e.from.node.as_str()), v.defs.get(e.to.node.as_str())) else {
-            p.push(Problem::err(None, "A wire goes to a node that isn't there.").edge(&e.id));
+            p.push(Problem::err(None, Msg::new("studio.check.wireToMissingNode", "A wire goes to a node that isn't there.").en()).edge(&e.id));
             continue;
         };
         if v.graph_of(&e.from.node) != v.graph_of(&e.to.node) {
-            p.push(Problem::err(Some(&e.to.node), "A wire can't go from one graph to another.").edge(&e.id));
+            p.push(Problem::err(Some(&e.to.node), Msg::new("studio.check.wireCrossGraph", "A wire can't go from one graph to another.").en()).edge(&e.id));
             continue;
         }
         if v.output(&e.from.node, &e.from.pin).is_none() {
-            p.push(Problem::err(Some(&e.from.node), format!("{} has no output \u{201c}{}\u{201d} (orphaned): {ORPHAN_PIN}", fd.title, short(&e.from.pin))).pin(&e.from.pin).edge(&e.id));
+            p.push(Problem::err(Some(&e.from.node), Msg::new("studio.check.orphanOutput", "{{node}} has no output “{{pin}}” (orphaned): This pin was removed in an update. Re-wire or delete it.").arg("node", &fd.title).arg("pin", short(&e.from.pin)).en()).pin(&e.from.pin).edge(&e.id));
             continue;
         }
         let Some(tp) = v.input(&e.to.node, &e.to.pin) else {
-            p.push(Problem::err(Some(&e.to.node), format!("{} has no input \u{201c}{}\u{201d} (orphaned): {ORPHAN_PIN}", td.title, short(&e.to.pin))).pin(&e.to.pin).edge(&e.id));
+            p.push(Problem::err(Some(&e.to.node), Msg::new("studio.check.orphanInput", "{{node}} has no input “{{pin}}” (orphaned): This pin was removed in an update. Re-wire or delete it.").arg("node", &td.title).arg("pin", short(&e.to.pin)).en()).pin(&e.to.pin).edge(&e.id));
             continue;
         };
         if e.from.node == e.to.node {
-            p.push(Problem::err(Some(&e.to.node), "A wire can't go back into the same node.").edge(&e.id));
+            p.push(Problem::err(Some(&e.to.node), Msg::new("studio.check.wireSameNode", "A wire can't go back into the same node.").en()).edge(&e.id));
             continue;
         }
         let from_ty = v.out_type(&e.from.node, &e.from.pin).unwrap_or_else(|| "any".into());
         let to_ty = if td.reroute { "any".to_string() } else { tp.ty.clone() };
         if !compatible(&from_ty, &to_ty) {
             let (fl, tl) = (v.type_label(&from_ty), v.type_label(&to_ty));
-            p.push(Problem::err(Some(&e.to.node), format!("{fl} can't go into {} (a {fl} wire into a {tl} pin).", pin_label(td, tp))).pin(&tp.id).edge(&e.id));
+            p.push(Problem::err(Some(&e.to.node), Msg::new("studio.check.wireTypeMismatch", "{{from}} can't go into {{label}} (a {{from}} wire into a {{to}} pin).").arg("from", &fl).arg("label", pin_label(td, tp)).arg("to", &tl).en()).pin(&tp.id).edge(&e.id));
         }
     }
     // one wire per flow output and per data input
     for ((node, pin), es) in &v.out_edges {
         if es.len() > 1 && v.out_type(node, pin).as_deref() == Some("exec") {
-            p.push(Problem::err(Some(node), "A flow output can only go to one place. Add the steps one after another instead (or a Sequence).").pin(pin));
+            p.push(Problem::err(Some(node), Msg::new("studio.check.flowOutputOnePlace", "A flow output can only go to one place. Add the steps one after another instead (or a Sequence).").en()).pin(pin));
         }
     }
     for ((node, pin), es) in &v.in_edges {
         let Some(def) = v.defs.get(node.as_str()) else { continue };
         let data_in = v.input(node, pin).is_some_and(|ip| ip.ty != "exec");
         if es.len() > 1 && (data_in || def.reroute) {
-            p.push(Problem::err(Some(node), "Only one wire can go into this pin.").pin(pin));
+            p.push(Problem::err(Some(node), Msg::new("studio.check.oneWireIntoPin", "Only one wire can go into this pin.").en()).pin(pin));
         }
     }
 
@@ -2322,7 +2358,7 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
         let Some(def) = v.defs.get(n.id.as_str()) else { continue };
         if def.reroute {
             if v.ins(&n.id, "in").is_empty() {
-                p.push(Problem::warn(Some(&n.id), "Nothing goes into this reroute."));
+                p.push(Problem::warn(Some(&n.id), Msg::new("studio.check.nothingIntoReroute", "Nothing goes into this reroute.").en()));
             }
             continue;
         }
@@ -2332,7 +2368,7 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
             }
             let wired = !v.ins(&n.id, &ip.id).is_empty();
             if ip.required && !wired {
-                p.push(Problem::err(Some(&n.id), format!("{} needs something wired into {}.", def.title, pin_label(def, ip))).pin(&ip.id));
+                p.push(Problem::err(Some(&n.id), Msg::new("studio.check.needsWiredInto", "{{node}} needs something wired into {{label}}.").arg("node", &def.title).arg("label", pin_label(def, ip)).en()).pin(&ip.id));
             }
         }
         // Set Variable of a type without a written value: the value has to be wired
@@ -2341,7 +2377,7 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
                 // (assets (X-fx): a file variable takes a picked file too)
                 let literal = matches!(var.ty.as_str(), "number" | "bool" | "text") || var.ty.starts_with("enum:") || super::gen::assets::is_value_type(&var.ty);
                 if !literal && v.ins(&n.id, "value").is_empty() {
-                    p.push(Problem::err(Some(&n.id), format!("Wire in the value to put in \u{201c}{}\u{201d}.", short(&var.name))).pin("value"));
+                    p.push(Problem::err(Some(&n.id), Msg::new("studio.check.wireInValue", "Wire in the value to put in “{{name}}”.").arg("name", short(&var.name)).en()).pin("value"));
                 }
             }
         }
@@ -2349,14 +2385,14 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
             let wired = !v.ins(&n.id, "player").is_empty();
             let team_wired = !v.ins(&n.id, "team").is_empty();
             if var.scope == "player" && !wired {
-                p.push(Problem::err(Some(&n.id), format!("\u{201c}{}\u{201d} is kept per player: wire in whose.", var.name)).pin("player"));
+                p.push(Problem::err(Some(&n.id), Msg::new("studio.check.keptPerPlayer", "“{{name}}” is kept per player: wire in whose.").arg("name", &var.name).en()).pin("player"));
             } else if var.scope != "player" && wired {
-                p.push(Problem::warn(Some(&n.id), format!("\u{201c}{}\u{201d} isn't kept per player: the Player wired in is ignored.", var.name)).pin("player"));
+                p.push(Problem::warn(Some(&n.id), Msg::new("studio.check.notKeptPerPlayer", "“{{name}}” isn't kept per player: the Player wired in is ignored.").arg("name", &var.name).en()).pin("player"));
             }
             if var.scope == "team" && !team_wired {
-                p.push(Problem::err(Some(&n.id), format!("\u{201c}{}\u{201d} is kept per team: wire in which.", var.name)).pin("team"));
+                p.push(Problem::err(Some(&n.id), Msg::new("studio.check.keptPerTeam", "“{{name}}” is kept per team: wire in which.").arg("name", &var.name).en()).pin("team"));
             } else if var.scope != "team" && team_wired {
-                p.push(Problem::warn(Some(&n.id), format!("\u{201c}{}\u{201d} isn't kept per team: the Team wired in is ignored.", var.name)).pin("team"));
+                p.push(Problem::warn(Some(&n.id), Msg::new("studio.check.notKeptPerTeam", "“{{name}}” isn't kept per team: the Team wired in is ignored.").arg("name", &var.name).en()).pin("team"));
             }
         }
     }
@@ -2366,22 +2402,22 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
     for n in g.nodes.iter().filter(|n| n.kind == "func.define") {
         let name = n.params.get("name").and_then(Value::as_str).unwrap_or("my_function");
         if !fnames.insert(name) {
-            p.push(Problem::err(Some(&n.id), "Two Functions have this name."));
+            p.push(Problem::err(Some(&n.id), Msg::new("studio.check.twoFunctionsName", "Two Functions have this name.").en()));
         }
     }
     if let Some(node) = find_call_cycle(&v) {
-        p.push(Problem::err(Some(node), "This Function ends up calling itself, which would never end."));
+        p.push(Problem::err(Some(node), Msg::new("studio.check.functionCallsItself", "This Function ends up calling itself, which would never end.").en()));
     }
 
     // flow: loops (flow and data), nodes nothing reaches, values used outside their event
     if !g.nodes.iter().any(|n| v.defs.get(n.id.as_str()).is_some_and(|d| d.event && d.kind != "fn.entry" && d.kind != "macro.entry")) && !g.nodes.is_empty() {
-        p.push(Problem::warn(None, "Nothing starts this graph yet: add an event, like Round Started."));
+        p.push(Problem::warn(None, Msg::new("studio.check.nothingStartsGraph", "Nothing starts this graph yet: add an event, like Round Started.").en()));
     }
     if let Some(node) = find_cycle(&v) {
-        p.push(Problem::err(Some(node), "The flow loops back to here. Wires can't go round in a circle: use a For Loop, While Loop or Repeat."));
+        p.push(Problem::err(Some(node), Msg::new("studio.check.flowLoopsBack", "The flow loops back to here. Wires can't go round in a circle: use a For Loop, While Loop or Repeat.").en()));
     }
     if let Some(node) = find_data_cycle(&v) {
-        p.push(Problem::err(Some(node), "This value depends on itself."));
+        p.push(Problem::err(Some(node), Msg::new("studio.check.valueDependsOnItself", "This value depends on itself.").en()));
     }
     let reached = v.reached_from();
     for n in &g.nodes {
@@ -2390,12 +2426,12 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
             continue;
         }
         if v.has_exec_in(&n.id) && !reached.contains_key(n.id.as_str()) {
-            p.push(Problem::warn(Some(&n.id), "Nothing runs this node: wire an event's flow into it."));
+            p.push(Problem::warn(Some(&n.id), Msg::new("studio.check.nothingRunsNode", "Nothing runs this node: wire an event's flow into it.").en()));
         }
         let Some(events) = reached.get(n.id.as_str()) else { continue };
         // damage can only be changed while it's about to happen
         if def.kind.starts_with("dmg.") && events.iter().any(|(ev, timed)| *timed || v.defs.get(ev).map(|d| d.kind.as_str()) != Some("event.player_about_hurt")) {
-            p.push(Problem::err(Some(&n.id), format!("{} only works in a Player About To Be Hurt flow, before any Delay, Repeat or Countdown.", def.title)));
+            p.push(Problem::err(Some(&n.id), Msg::new("studio.check.onlyAboutToBeHurt", "{{node}} only works in a Player About To Be Hurt flow, before any Delay, Repeat or Countdown.").arg("node", &def.title).en()));
         }
         for ip in v.inputs(&n.id).iter().filter(|i| i.ty != "exec") {
             for (src, spin) in v.flow_values(&n.id, &ip.id) {
@@ -2404,14 +2440,14 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
                 if !sdef.event {
                     // a loop's or a pick's value, or what an action made: only after it has run
                     if !v.runs_after(src, &n.id) {
-                        p.push(Problem::err(Some(&n.id), format!("{label} is only known after {} runs: wire the flow through it first.", sdef.title)).pin(&ip.id));
+                        p.push(Problem::err(Some(&n.id), Msg::new("studio.check.knownAfterRuns", "{{label}} is only known after {{node}} runs: wire the flow through it first.").arg("label", &label).arg("node", &sdef.title).en()).pin(&ip.id));
                     }
                     continue;
                 }
                 if events.len() != 1 || !events.contains_key(src) {
-                    p.push(Problem::err(Some(&n.id), format!("{label} is only known while {} runs, but this node also runs from another event.", sdef.title)).pin(&ip.id));
+                    p.push(Problem::err(Some(&n.id), Msg::new("studio.check.knownWhileRuns", "{{label}} is only known while {{node}} runs, but this node also runs from another event.").arg("label", &label).arg("node", &sdef.title).en()).pin(&ip.id));
                 } else if events[src] && v.output(src, spin).is_some_and(|o| short_lived(&o.ty)) {
-                    p.push(Problem::err(Some(&n.id), format!("{label} ({}) doesn't last through a Delay, Repeat or Countdown: keep it in a variable first.", v.type_label(&v.output(src, spin).map(|o| o.ty.clone()).unwrap_or_default()))).pin(&ip.id));
+                    p.push(Problem::err(Some(&n.id), Msg::new("studio.check.doesntLastDelay", "{{label}} ({{type}}) doesn't last through a Delay, Repeat or Countdown: keep it in a variable first.").arg("label", &label).arg("type", v.type_label(&v.output(src, spin).map(|o| o.ty.clone()).unwrap_or_default())).en()).pin(&ip.id));
                 }
             }
         }
@@ -2472,40 +2508,40 @@ pub mod cmd_rules {
 
 /// Why a mode's server command (or, with `amx`, AMX Mod X command) is refused; None: it's fine.
 /// The same rules as the plugin's `lsg_safe_cmd` (both from `cmd_rules`).
-pub fn cmd_refused(cmd: &str, amx: bool) -> Option<&'static str> {
+pub fn cmd_refused(cmd: &str, amx: bool) -> Option<String> {
     use cmd_rules::*;
     // (trimmed of ASCII whitespace at the ends, as the plugin's trim() does)
     let c = cmd.trim_ascii();
     if c.is_empty() {
-        return Some("it's empty");
+        return Some(Msg::new("studio.check.what.cmdEmpty", "it's empty").en());
     }
     if c.len() > 120 || !c.chars().all(allowed_char) {
-        return Some("only letters, digits, spaces and _ . - + ! ? @ # (no quotes, ; or other punctuation), up to 120");
+        return Some(Msg::new("studio.check.what.cmdChars", "only letters, digits, spaces and _ . - + ! ? @ # (no quotes, ; or other punctuation), up to 120").en());
     }
     let low = c.to_ascii_lowercase();
     let mut words = low.split(' ').filter(|w| !w.is_empty());
     let w = words.next().unwrap_or("");
     let w2 = words.next().unwrap_or("");
     if w.len() > WORD_MAX || w2.len() > WORD_MAX {
-        return Some("a word is too long");
+        return Some(Msg::new("studio.check.what.cmdWordTooLong", "a word is too long").en());
     }
     if amx {
         if !AMX_WORDS.contains(&w) {
-            return Some("only amx_slap, amx_slay, amx_kick, amx_say, amx_psay, amx_tsay, amx_csay, amx_chat, amx_cvar, amx_map and amx_nextmap");
+            return Some(Msg::new("studio.check.what.cmdAmxOnly", "only amx_slap, amx_slay, amx_kick, amx_say, amx_psay, amx_tsay, amx_csay, amx_chat, amx_cvar, amx_map and amx_nextmap").en());
         }
         if w == "amx_cvar" && !server_word(w2) {
-            return Some("amx_cvar can only change the settings Run Server Command may (mp_, gameplay sv_ and bot_ settings)");
+            return Some(Msg::new("studio.check.what.cmdAmxCvar", "amx_cvar can only change the settings Run Server Command may (mp_, gameplay sv_ and bot_ settings)").en());
         }
         if w == "amx_map" && !map_name(w2) {
-            return Some("amx_map takes a map name (letters, digits, _ - .)");
+            return Some(Msg::new("studio.check.what.cmdAmxMap", "amx_map takes a map name (letters, digits, _ - .)").en());
         }
         return None;
     }
     if w.starts_with("amx_") {
-        return Some("AMX Mod X commands go in Run AMX Command");
+        return Some(Msg::new("studio.check.what.cmdAmxElsewhere", "AMX Mod X commands go in Run AMX Command").en());
     }
     if !server_word(w) {
-        return Some("only game rules (mp_), gameplay sv_ settings, bot settings and commands, our plugins' gameplay commands, say and humans_join_team");
+        return Some(Msg::new("studio.check.what.cmdServerOnly", "only game rules (mp_), gameplay sv_ settings, bot settings and commands, our plugins' gameplay commands, say and humans_join_team").en());
     }
     None
 }
@@ -2542,7 +2578,7 @@ fn advanced_problems(g: &Graph, v: &View, p: &mut Vec<Problem>) {
             "game.get_setting" => {
                 let c = n.params.get("cvar").and_then(Value::as_str).unwrap_or("");
                 if super::gen::secret_cvar(c) {
-                    p.push(Problem::err(Some(&n.id), "That setting can't be read by a mode (passwords, rcon, files and logs)."));
+                    p.push(Problem::err(Some(&n.id), Msg::new("studio.check.settingCantBeRead", "That setting can't be read by a mode (passwords, rcon, files and logs).").en()));
                 }
             }
             "game.run_command" | "game.amx_command" => {
@@ -2550,68 +2586,68 @@ fn advanced_problems(g: &Graph, v: &View, p: &mut Vec<Problem>) {
                 if v.data_source(&n.id, "cmd").is_none() {
                     let c = n.params.get("cmd").and_then(Value::as_str).unwrap_or("");
                     if let Some(why) = cmd_refused(c, amx) {
-                        p.push(Problem::err(Some(&n.id), format!("That command is refused: {why}.")));
+                        p.push(Problem::err(Some(&n.id), Msg::new("studio.check.commandRefused", "That command is refused: {{what}}.").arg("what", &why).en()));
                     }
                 }
-                p.push(Problem::warn(Some(&n.id), "Advanced: this runs a command on the server. Commands that reach passwords, files, plugins, bans or quit the server are refused when it runs; community players see \"runs server commands\"."));
+                p.push(Problem::warn(Some(&n.id), Msg::new("studio.check.advancedRunsCommand", "Advanced: this runs a command on the server. Commands that reach passwords, files, plugins, bans or quit the server are refused when it runs; community players see \"runs server commands\".").en()));
             }
-            "amx.call" => p.push(Problem::warn(Some(&n.id), "Advanced: this calls into another plugin, which can do anything. Community players see \"calls other plugins\".")),
-            "player.kick" => p.push(Problem::warn(Some(&n.id), "This kicks people from the server. Community players see \"kicks players\".")),
-            "game.change_map" => p.push(Problem::warn(Some(&n.id), "This changes the map for everyone.")),
+            "amx.call" => p.push(Problem::warn(Some(&n.id), Msg::new("studio.check.advancedCallsPlugin", "Advanced: this calls into another plugin, which can do anything. Community players see \"calls other plugins\".").en())),
+            "player.kick" => p.push(Problem::warn(Some(&n.id), Msg::new("studio.check.kicksPeople", "This kicks people from the server. On Community, players see \"Can kick players\" on it.").en())),
+            "game.change_map" => p.push(Problem::warn(Some(&n.id), Msg::new("studio.check.changesMap", "This changes the map for everyone.").en())),
             "fx.marker" => {
                 let spr = n.params.get("sprite").and_then(Value::as_str).unwrap_or("sprites/arrow1.spr").to_ascii_lowercase();
                 if !(spr.starts_with("sprites/") && spr.ends_with(".spr")) {
-                    p.push(Problem::err(Some(&n.id), "Objective Marker's sprite is a sprites/....spr file."));
+                    p.push(Problem::err(Some(&n.id), Msg::new("studio.check.markerSpriteFile", "Objective Marker's sprite is a sprites/....spr file.").en()));
                 }
                 if v.data_source(&n.id, "follow").is_none() && v.data_source(&n.id, "pos").is_none() {
-                    p.push(Problem::err(Some(&n.id), "Objective Marker needs something to follow (an entity wired into Follow) or a Position."));
+                    p.push(Problem::err(Some(&n.id), Msg::new("studio.check.objectiveMarkerFollow", "Objective Marker needs something to follow (an entity wired into Follow) or a Position.").en()));
                 }
                 if n.params.get("who").and_then(Value::as_str) == Some("player") && v.data_source(&n.id, "player").is_none() {
-                    p.push(Problem::err(Some(&n.id), "Objective Marker is for one player: wire the player into Player."));
+                    p.push(Problem::err(Some(&n.id), Msg::new("studio.check.objectiveMarkerOnePlayer", "Objective Marker is for one player: wire the player into Player.").en()));
                 }
             }
             // ---- collision, overlap and hits (W2) ----
             "col.semiclip" => {
                 if n.params.get("mode").and_then(Value::as_str) == Some("chosen") && v.data_source(&n.id, "player").is_none() {
-                    p.push(Problem::err(Some(&n.id), "Players Pass Through Each Other on chosen players needs the player wired into Player."));
+                    p.push(Problem::err(Some(&n.id), Msg::new("studio.check.passThroughNeedsPlayer", "Players Pass Through Each Other on chosen players needs the player wired into Player.").en()));
                 }
             }
             "col.set_size" => {
                 let num = |k: &str, d: f64| n.params.get(k).and_then(Value::as_f64).unwrap_or(d);
                 if num("minx", -16.0) >= num("maxx", 16.0) || num("miny", -16.0) >= num("maxy", 16.0) || num("minz", 0.0) >= num("maxz", 32.0) {
-                    p.push(Problem::err(Some(&n.id), "Set Entity Size needs each Min below its Max."));
+                    p.push(Problem::err(Some(&n.id), Msg::new("studio.check.entitySizeMinMax", "Set Entity Size needs each Min below its Max.").en()));
                 }
             }
             "vol.spawn" => {
                 if v.data_source(&n.id, "at_ent").is_none() && v.data_source(&n.id, "pos").is_none() {
-                    p.push(Problem::err(Some(&n.id), "Spawn Trigger Volume needs a Position or an entity wired into At entity."));
+                    p.push(Problem::err(Some(&n.id), Msg::new("studio.check.triggerVolumeNeedsPosition", "Spawn Trigger Volume needs a Position or an entity wired into At entity.").en()));
                 }
             }
             "vol.on_begin" | "vol.on_end" | "vol.remove" | "vol.is_overlapping" => {
                 if !g.nodes.iter().any(|m| m.kind == "vol.spawn") {
-                    p.push(Problem::warn(Some(&n.id), "There's no Spawn Trigger Volume in this mode: nothing makes a volume for this node."));
+                    p.push(Problem::warn(Some(&n.id), Msg::new("studio.check.noTriggerVolume", "There's no Spawn Trigger Volume in this mode: nothing makes a volume for this node.").en()));
                 }
             }
             "bots.avoid" => {
                 if v.data_source(&n.id, "at_ent").is_none() && v.data_source(&n.id, "pos").is_none() {
-                    p.push(Problem::err(Some(&n.id), "Bots Avoid Area needs a Position or an entity wired into At entity."));
+                    p.push(Problem::err(Some(&n.id), Msg::new("studio.check.botsAvoidNeedsPosition", "Bots Avoid Area needs a Position or an entity wired into At entity.").en()));
                 }
             }
             // ---- end collision, overlap and hits ----
             "fun.burst" => {
                 if v.data_source(&n.id, "at").is_none() && v.data_source(&n.id, "pos").is_none() {
-                    p.push(Problem::err(Some(&n.id), "Effect Burst needs an entity wired into At or a Position."));
+                    p.push(Problem::err(Some(&n.id), Msg::new("studio.check.effectBurstNeedsAt", "Effect Burst needs an entity wired into At or a Position.").en()));
                 }
             }
             "fun.swap" => {
                 if v.data_source(&n.id, "a").is_some() && v.data_source(&n.id, "a") == v.data_source(&n.id, "b") {
-                    p.push(Problem::warn(Some(&n.id), "Swap Places has the same player in A and B: nothing happens."));
+                    p.push(Problem::warn(Some(&n.id), Msg::new("studio.check.swapSamePlayer", "Swap Places has the same player in A and B: nothing happens.").en()));
                 }
             }
             "msg.status_icon" | "msg.killfeed" => {
                 let (k, list): (&str, &[&str]) = if def.kind == "msg.status_icon" { ("icon", &super::gen::STATUS_ICONS) } else { ("weapon", &super::gen::KILL_ICONS) };
                 if n.params.get(k).and_then(Value::as_str).is_some_and(|x| !list.contains(&x)) {
-                    p.push(Problem::err(Some(&n.id), format!("{} only shows the game's own icons: pick one from the list.", def.title)));
+                    p.push(Problem::err(Some(&n.id), Msg::new("studio.check.gameIconsOnly", "{{node}} only shows the game's own icons: pick one from the list.").arg("node", &def.title).en()));
                 }
             }
             _ => {}
@@ -2677,19 +2713,19 @@ pub fn cost_warnings(g: &Graph, v: &View) -> Vec<Problem> {
         let body = flow_from(v, id, &["then"]);
         for n in &body {
             match kind(n) {
-                "flow.for_each_entity" | "flow.pick_entity" => warn(&mut p, n, "scan", format!("This runs on every {title}, and each time it looks through every entity on the map (about 0.1 ms, more on big maps). Keep what it finds in a variable at round start instead.")),
-                "creature.for_each" => warn(&mut p, n, "scan", format!("This runs on every {title}, and each time it goes through every creature (with 60 alive, every frame adds up). Use Creature Idle or a Repeat timer once a second instead.")),
-                "timer.delay" => warn(&mut p, n, "delay", format!("A Delay in {title} starts another timer on every fire (they pile up). Use Retrigger Delay, which starts over instead.")),
+                "flow.for_each_entity" | "flow.pick_entity" => warn(&mut p, n, "scan", Msg::new("studio.check.costScanEntities", "This runs on every {{node}}, and each time it looks through every entity on the map (about 0.1 ms, more on big maps). Keep what it finds in a variable at round start instead.").arg("node", &title).en()),
+                "creature.for_each" => warn(&mut p, n, "scan", Msg::new("studio.check.costScanCreatures", "This runs on every {{node}}, and each time it goes through every creature (with 60 alive, every frame adds up). Use Creature Idle or a Repeat timer once a second instead.").arg("node", &title).en()),
+                "timer.delay" => warn(&mut p, n, "delay", Msg::new("studio.check.costDelayInEvent", "A Delay in {{node}} starts another timer on every fire (they pile up). Use Retriggerable Delay, which starts over instead.").arg("node", &title).en()),
                 _ => {}
             }
         }
         if HURT.contains(&kind(id)) && (body.len() > 15 || body.iter().any(|n| is_loop(n))) {
-            warn(&mut p, id, "heavy", format!("{title} runs once per hit: with shotguns and creatures, hundreds of times a second. This flow is long or loops; keep it short (a few nodes), or move the work to a timer."));
+            warn(&mut p, id, "heavy", Msg::new("studio.check.costPerHit", "{{node}} runs once per hit: with shotguns and creatures, hundreds of times a second. This flow is long or loops; keep it short (a few nodes), or move the work to a timer.").arg("node", &title).en());
         }
         for l in body.iter().filter(|n| kind(n) == "flow.for_each_player") {
             let pin = LOOPS.iter().find(|(k, _)| *k == kind(l)).map(|(_, p)| *p).unwrap_or("each");
             for m in flow_from(v, l, &[pin]).into_iter().filter(|m| is_msg(m)) {
-                warn(&mut p, m, "msgs", format!("A message to every player on every {title}: about 32 network messages each time. Show it once a second at most (a Repeat timer), or only to the players who need it."));
+                warn(&mut p, m, "msgs", Msg::new("studio.check.costMessageEveryPlayer", "A message to every player on every {{node}}: about 32 network messages each time. Show it once a second at most (a Repeat timer), or only to the players who need it.").arg("node", &title).en());
             }
         }
     }
@@ -2700,10 +2736,10 @@ pub fn cost_warnings(g: &Graph, v: &View) -> Vec<Problem> {
         let big = |id: &str| matches!(kind(id), "flow.for_loop" | "flow.for_loop_break" | "flow.while" | "flow.for_each_array" | "flow.for_each_entity" | "creature.for_each");
         for n in flow_from(v, &l.id, &[pin]) {
             if big(&l.id) && big(n) {
-                warn(&mut p, n, "nested", "A loop inside a loop: up to 10,000 x 10,000 passes in one server frame can freeze the server. Loop over less, or Break out early.".into());
+                warn(&mut p, n, "nested", Msg::new("studio.check.costNestedLoop", "A loop inside a loop: up to 10,000 x 10,000 passes in one server frame can freeze the server. Loop over less, or Break out early.").en());
             }
             if kind(n) == "timer.delay" {
-                warn(&mut p, n, "delay", "A Delay inside a loop starts another timer on every pass (they pile up). Use Retrigger Delay, or do the waiting outside the loop.".into());
+                warn(&mut p, n, "delay", Msg::new("studio.check.costDelayInLoop", "A Delay inside a loop starts another timer on every pass (they pile up). Use Retriggerable Delay, or do the waiting outside the loop.").en());
             }
         }
     }
@@ -2735,7 +2771,7 @@ pub fn cost_warnings(g: &Graph, v: &View) -> Vec<Problem> {
         let scans = body.iter().any(|n| matches!(kind(n), "flow.for_each_entity" | "flow.pick_entity"));
         let work = body.iter().any(|n| is_loop(n) || is_msg(n) || kind(n).starts_with("bots.") || kind(n).starts_with("bot."));
         if scans || (every < 0.5 && work) {
-            warn(&mut p, &t.id, "fast", format!("This runs {} times a second{}. Every 1 s is usually enough; HUD text faster than that is also network spam.", (1.0 / every.max(0.1)).round(), if scans { " and looks through every entity each time" } else { " with loops, messages or bot orders inside" }));
+            warn(&mut p, &t.id, "fast", if scans { Msg::new("studio.check.costFastTimerScans", "This runs {{times}} times a second and looks through every entity each time. Every 1 s is usually enough; HUD text faster than that is also network spam.").arg("times", (1.0 / every.max(0.1)).round()).en() } else { Msg::new("studio.check.costFastTimerWork", "This runs {{times}} times a second with loops, messages or bot orders inside. Every 1 s is usually enough; HUD text faster than that is also network spam.").arg("times", (1.0 / every.max(0.1)).round()).en() });
         }
     }
     p
@@ -2914,14 +2950,10 @@ fn pin_label(def: &NodeDef, pin: &PinDef) -> String {
 
 /// A param value against its definition (`var` and `varvalue` need the graph: see validate).
 pub fn check_param(def: &ParamDef, v: &Value) -> Result<(), String> {
-    let range = || match (def.min, def.max) {
-        (Some(a), Some(b)) => format!(" from {a} to {b}"),
-        _ => String::new(),
-    };
     match def.kind.as_str() {
         "color" => match v.as_str().and_then(color_hex) {
             Some(_) => Ok(()),
-            None => Err(format!("{} needs a color (#rrggbb or #rrggbbaa).", def.label)),
+            None => Err(Msg::new("studio.check.needsColor", "{{label}} needs a color (#rrggbb or #rrggbbaa).").arg("label", &def.label).en()),
         },
         "choice" => match v.as_str() {
             Some(s) if def.choices.iter().any(|(k, _)| k == s) => Ok(()),
@@ -2929,50 +2961,50 @@ pub fn check_param(def: &ParamDef, v: &Value) -> Result<(), String> {
         },
         "number" => match v.as_f64() {
             Some(n) if n.is_finite() && n.abs() <= NUMBER_LIMIT && def.min.map_or(true, |m| n >= m) && def.max.map_or(true, |m| n <= m) => Ok(()),
-            _ => Err(format!("{} needs a number{}.", def.label, range())),
+            _ => Err(match (def.min, def.max) { (Some(a), Some(b)) => Msg::new("studio.check.needsNumberRange", "{{label}} needs a number from {{min}} to {{max}}.").arg("label", &def.label).arg("min", a).arg("max", b).en(), _ => Msg::new("studio.check.needsNumber", "{{label}} needs a number.").arg("label", &def.label).en() }),
         },
         "bool" => match v {
             Value::Bool(_) => Ok(()),
-            _ => Err(format!("{} is yes or no.", def.label)),
+            _ => Err(Msg::new("studio.check.isYesOrNo", "{{label}} is yes or no.").arg("label", &def.label).en()),
         },
         "text" => match v.as_str() {
             Some(s) if valid_label(s, def.max.unwrap_or(100.0) as usize) => Ok(()),
-            _ => Err(format!("{} can be up to {} letters, digits, spaces or plain punctuation (no * / \\ \" ^).", def.label, def.max.unwrap_or(100.0))),
+            _ => Err(Msg::new("studio.check.textUpTo", "{{label}} can be up to {{max}} letters, digits, spaces or plain punctuation (no * / \\ \" ^).").arg("label", &def.label).arg("max", def.max.unwrap_or(100.0)).en()),
         },
         "name" => match v.as_str() {
             Some(s) if valid_name(s) => Ok(()),
-            _ => Err(format!("{} is a name of up to 32 letters, digits, _ - or .", def.label)),
+            _ => Err(Msg::new("studio.check.isNameUpTo32", "{{label}} is a name of up to 32 letters, digits, _ - or .").arg("label", &def.label).en()),
         },
         // assets (X-fx): Model, Sprite, Sound and Model-or-sprite settings
         k @ ("model" | "sprite" | "sound" | "visual") => super::gen::assets::check_param(k, &def.label, v, true).unwrap_or(Ok(())), // (empty: the node's own checks say what it does then, as before)
         "path" => match v.as_str() {
             Some(s) if valid_path(s) => Ok(()),
-            _ => Err(format!("{} is a file path of up to 64 letters, digits, _ - . or /.", def.label)),
+            _ => Err(Msg::new("studio.check.isFilePath", "{{label}} is a file path of up to 64 letters, digits, _ - . or /.").arg("label", &def.label).en()),
         },
         // a model's bone (by name) and attachment (0-3): Get Bone / Attachment Position
         "bone" => match v.as_str() {
             Some(s) if !s.is_empty() && valid_ent_name(s) => Ok(()),
-            _ => Err(format!("{} is a bone's name of up to 32 letters, digits, spaces, _ - or . (pick one from the list).", def.label)),
+            _ => Err(Msg::new("studio.check.isBoneName", "{{label}} is a bone's name of up to 32 letters, digits, spaces, _ - or . (pick one from the list).").arg("label", &def.label).en()),
         },
         "attachment" => match v.as_f64() {
             Some(n) if (0.0..=3.0).contains(&n) && n.fract() == 0.0 => Ok(()),
-            _ => Err(format!("{} is an attachment's number, 0 to 3.", def.label)),
+            _ => Err(Msg::new("studio.check.isAttachment", "{{label}} is an attachment's number, 0 to 3.").arg("label", &def.label).en()),
         },
         "entname" => match v.as_str() {
             Some(s) if valid_ent_name(s) => Ok(()),
-            _ => Err(format!("{} is a name of up to 32 letters, digits, spaces, _ - or .", def.label)),
+            _ => Err(Msg::new("studio.check.isEntityName", "{{label}} is a name of up to 32 letters, digits, spaces, _ - or .").arg("label", &def.label).en()),
         },
         // Spawn Entity's key=value pairs (gen/fx.rs): keys with file paths (/), never ".."
         "kvpath" => match v.as_str() {
             Some(s) if s.len() <= def.max.unwrap_or(400.0) as usize && !s.contains("..") && s.chars().all(|c| c.is_ascii_alphanumeric() || " _-.=:,|;@/".contains(c)) => Ok(()),
-            _ => Err(format!("{} are pairs like model=sprites/glow01.spr|rendermode=5 (letters, digits, _ - . = : , ; @ / and spaces; | between pairs; no quotes or ..).", def.label)),
+            _ => Err(Msg::new("studio.check.arePairs", "{{label}} are pairs like model=sprites/glow01.spr|rendermode=5 (letters, digits, _ - . = : , ; @ / and spaces; | between pairs; no quotes or ..).").arg("label", &def.label).en()),
         },
         "keys" => match v.as_str() {
             Some(s) if valid_keys(s, def.max.unwrap_or(120.0) as usize) => Ok(()),
-            _ => Err(format!("{} are words like radius=160 (letters, digits, _ - . = : and spaces; no quotes).", def.label)),
+            _ => Err(Msg::new("studio.check.areWords", "{{label}} are words like radius=160 (letters, digits, _ - . = : and spaces; no quotes).").arg("label", &def.label).en()),
         },
         "var" | "varvalue" | "func" | "timer" | "fn" | "macro" | "struct" | "enum" | "type" | "field" | "enumvalue" | "cases" | "marker" | "cevent" | "tline" => Ok(()),
-        _ => Err(format!("{} has a setting this app doesn't know.", def.label)),
+        _ => Err(Msg::new("studio.check.unknownSetting", "{{label}} has a setting this app doesn't know.").arg("label", &def.label).en()),
     }
 }
 
@@ -3067,7 +3099,7 @@ mod tests {
         let got = notes(&g);
         assert_eq!(got.iter().map(|x| x.1.as_str()).collect::<Vec<_>>(), ["lever", "term"], "{got:#?}");
         assert!(got.iter().all(|x| x.0 == "warning"));
-        assert_eq!(got[0].2, "Bots won't know about the interactable \u{201c}Pull the lever\u{201d}. Add an Offer to bots or a Bot goal.");
+        assert_eq!(got[0].2, "Bots won't know about the interactable \u{201c}Pull the lever\u{201d}. Add a “Bots: Offer” or “Bots: Goal” node.");
         assert!(got[1].2.contains("\u{201c}terminal\u{201d}"));
         // an NPC counts once the mode talks through NPCs; a Bots: Offer at it tells the bots
         let mut talk = base.clone();

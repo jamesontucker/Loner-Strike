@@ -32,7 +32,6 @@
     "tools": "Alati",
     "app": "Aplikacija"
   },
-  "beta": "Beta",
   "funTitle": "Zabava i efekti",
   "needsHostedGame": "Treba igra koju hostaš",
   "needsGame": "Treba igra",
@@ -70,7 +69,8 @@
     "install": "Instaliraj",
     "restarting": "Ponovno pokretanje…",
     "installing": "Instaliranje…",
-    "hide": "Sakrij do sljedećeg ažuriranja"
+    "hide": "Sakrij do sljedećeg ažuriranja",
+    "offer": "Dostupan je Loner-Strike {{version}} (ti imaš {{current}}). Instalirati ga sada? Aplikacija se restarta kad završi."
   },
   "attention": {
     "servers": "Za pregled: {{n}} (serveri s ažuriranjima na čekanju, koji ne odgovaraju, zaustavljeni rušenjem, nedovršeno postavljeni ili čekaju restart)",

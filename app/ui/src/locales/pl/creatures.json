@@ -549,5 +549,6 @@
     "barnacleHow": "Edytor map: „Rozgrywka > Komponenty > Stwory > Barnacle” albo encja ls_barnacle. Postaw go tuż pod sufitem.",
     "creatureHow": "Edytor map: „Rozgrywka > Komponenty > Stwory > Stwór” z typem „{{display}}” albo encja ls_creature z typem {{name}}. Puste ustawienia biorą wartości z typu (edytuj typ powyżej)."
   },
-  "windUp": "Zamach"
+  "windUp": "Zamach",
+  "draftName": "twoje typy stworów"
 }

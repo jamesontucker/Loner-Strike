@@ -628,5 +628,14 @@
     "checking": "Provera…"
   },
   "hintFacingAny": "bilo koji",
-  "hintButtonNearest": "najbliže"
+  "hintButtonNearest": "najbliže",
+  "drafts": {
+    "kept": "Kad se Loner-Strike zatvorio, zadržane su nesačuvane izmene: {{name}}.",
+    "keptWhen": "Kad se Loner-Strike zatvorio, zadržane su nesačuvane izmene od {{when}}: {{name}}.",
+    "recover": "Vrati",
+    "recovering": "Vraćanje…",
+    "discard": "Odbaci",
+    "untitled": "Bez imena",
+    "writeFailed": "Čuvanje kopije za oporavak tvojih nesačuvanih izmena nije uspelo: {{reason}} Sačuvaj uskoro da ih ne izgubiš."
+  }
 }

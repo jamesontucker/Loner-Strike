@@ -628,5 +628,14 @@
     "checking": "Kontrola…"
   },
   "hintFacingAny": "jakékoli",
-  "hintButtonNearest": "nejbližší"
+  "hintButtonNearest": "nejbližší",
+  "drafts": {
+    "kept": "Při zavření Loner-Strike se uchovaly neuložené změny ({{name}}).",
+    "keptWhen": "Při zavření Loner-Strike se uchovaly neuložené změny ({{name}}, {{when}}).",
+    "recover": "Obnovit",
+    "recovering": "Obnovování…",
+    "discard": "Zahodit",
+    "untitled": "Bez názvu",
+    "writeFailed": "Záchrannou kopii neuložených změn se nepodařilo uchovat: {{reason}} Brzy ulož, ať o ně nepřijdeš."
+  }
 }

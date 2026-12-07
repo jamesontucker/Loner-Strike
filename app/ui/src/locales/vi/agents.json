@@ -19,7 +19,7 @@
   "copyFailed": "Không sao chép được. Hãy chọn đoạn chữ và sao chép thủ công.",
   "didnTWork": "Không thành công",
   "done": "Xong",
-  "intro": "Cho các coding agent như Claude Code dùng Công cụ (Beta) của Loner-Strike: đọc map, kiểm tra map cho bot, dựng trong Trình sửa map, sửa nav, chạy server của bạn. Chỉ chương trình trên máy tính này có token mới kết nối được.",
+  "intro": "Cho các coding agent như Claude Code dùng Công cụ của Loner-Strike: đọc map, kiểm tra map cho bot, dựng trong Trình sửa map, sửa nav, chạy server của bạn. Chỉ chương trình trên máy tính này có token mới kết nối được.",
   "limits": {
     "secrets": "Mật khẩu, token và khóa không bao giờ được hiện cho agent.",
     "text": "Agent làm được những gì bạn làm được trong app, theo cùng quy tắc của các trang. Bạn sẽ được hỏi ở đây trước bất cứ việc gì xóa, gỡ, kick hay ban, dừng server đang có người chơi, đóng game của bạn, hoặc công khai lên mạng. Những thứ sau chỉ bạn được làm:",

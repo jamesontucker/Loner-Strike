@@ -1068,7 +1068,6 @@
     "working": "בביצוע…",
     "openingTheEditor": "פתיחת העורך…",
     "mapEditor": "עורך מפות",
-    "beta": "בטא",
     "throwItAway": "ביטול השינויים",
     "newMap": "מפה חדשה",
     "openAProject": "פתיחת פרויקט",
@@ -1101,7 +1100,8 @@
     "stillOpen": "המפה \"{{name}}\" עדיין פתוחה.",
     "stillOpenDirty": "המפה \"{{name}}\" עדיין פתוחה (עם שינויים שלא נשמרו).",
     "backTo": "חזרה אל {{name}}",
-    "openName": "פתיחת {{name}}"
+    "openName": "פתיחת {{name}}",
+    "autosaveFailed": "השמירה האוטומטית לא עבדה: {{reason}} כדאי לשמור בקרוב כדי שהשינויים לא ילכו לאיבוד."
   },
   "marquee": {
     "howABoxPicksDrag": "איך קופסה בוחרת: גרירה ימינה לנמצא כולו בפנים, שמאלה לנוגע (אוטומטי), או תמיד באותה דרך",
@@ -1129,7 +1129,6 @@
     "saveTheProject": "שמירת הפרויקט",
     "widthXDepthYHeight": "רוחב (x) × עומק (y) × גובה (z) של הבחירה",
     "cameraNavigation": "ניווט מצלמה",
-    "beta": "בטא",
     "findACommand": "חיפוש פקודה",
     "find": "חיפוש",
     "save": "שמירה",

@@ -19,7 +19,7 @@
   "copyFailed": "Nepodarilo sa skopírovať. Označ text a skopíruj ho ručne.",
   "didnTWork": "Nepodarilo sa",
   "done": "Hotovo",
-  "intro": "Nechaj kódovacích agentov ako Claude Code používať Nástroje Loner-Strike (Beta): čítať mapy, kontrolovať ich pre botov, stavať v editore máp, opravovať navy, spravovať tvoje servery. Pripojiť sa môžu len programy na tomto počítači s tokenom.",
+  "intro": "Nechaj kódovacích agentov ako Claude Code používať Nástroje Loner-Strike: čítať mapy, kontrolovať ich pre botov, stavať v editore máp, opravovať navy, spravovať tvoje servery. Pripojiť sa môžu len programy na tomto počítači s tokenom.",
   "limits": {
     "secrets": "Heslá, tokeny a kľúče sa agentom nikdy neukazujú.",
     "text": "Agenti môžu robiť to, čo ty v aplikácii, podľa pravidiel tých istých stránok. Pred čímkoľvek, čo maže, odoberá, dáva kick alebo ban, zastavuje server, na ktorom sú ľudia, zatvára tvoju hru alebo ide verejne či online, sa ťa tu najprv opýtame. Toto zostáva len tebe:",

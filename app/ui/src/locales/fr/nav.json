@@ -32,7 +32,6 @@
     "tools": "Outils",
     "app": "App"
   },
-  "beta": "Bêta",
   "funTitle": "Fun et effets",
   "needsHostedGame": "Nécessite une partie que tu héberges",
   "needsGame": "Nécessite une partie",
@@ -70,7 +69,8 @@
     "install": "Installer",
     "restarting": "Redémarrage…",
     "installing": "Installation…",
-    "hide": "Masquer jusqu'à la prochaine mise à jour"
+    "hide": "Masquer jusqu'à la prochaine mise à jour",
+    "offer": "Loner-Strike {{version}} est sorti (tu as la {{current}}). L'installer maintenant ? L'app redémarre une fois terminé."
   },
   "attention": {
     "servers": "À vérifier : {{n}} (serveurs avec une mise à jour en attente, qui ne répondent pas, arrêtés par un crash, pas finis d'installer ou en attente de redémarrage)",

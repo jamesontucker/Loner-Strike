@@ -39,6 +39,7 @@ mod panel_api;
 mod playvoice; // voice commands to bots from the host's microphone in Play
 mod plugins;
 mod prefs;
+mod quitguard; // 1.2: asks before quitting with unsaved work in a tool
 mod rcon;
 mod remote;
 mod reunion; // Reunion on our dedicated servers (ReHLDS): other clients, under VALVE_ IDs
@@ -124,6 +125,16 @@ fn main() {
         .plugin(tauri_plugin_window_state::Builder::default().with_state_flags(tauri_plugin_window_state::StateFlags::all() & !tauri_plugin_window_state::StateFlags::VISIBLE).build())
         .plugin(tauri_plugin_notification::init())
         .on_menu_event(|app, event| menu_clicked(app, event.id().as_ref()))
+        // 1.2: closing the window with unsaved work in a tool asks first (quitguard.rs)
+        .on_window_event(|window, event| {
+            use tauri::Manager;
+            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                if window.label() == "main" && !quitguard::leaving() {
+                    api.prevent_close();
+                    quitguard::quit_when_allowed(window.app_handle(), "close");
+                }
+            }
+        })
         .setup(move |app| {
             let _ = state.app.set(app.handle().clone());
             deep_links(app);
@@ -243,7 +254,19 @@ fn main() {
         })
         .build(tauri::generate_context!())
         .expect("Loner-Strike couldn't start")
-        .run(move |_, event| {
+        .run(move |app, event| {
+            // 1.2: a quit by the person from outside the window (the Dock's Quit, the system's
+            // Cmd+Q, the last window going) asks about unsaved work first (quitguard.rs). Only
+            // those (code None): the app's own exits and restarts carry a code and have asked
+            // already, and a restart from another thread waits on its exit, so holding it would
+            // hang. Once the page agrees, quit_when_allowed exits with a code: no loop.
+            if let tauri::RunEvent::ExitRequested { code: None, api, .. } = &event {
+                if !quitguard::leaving() {
+                    api.prevent_exit();
+                    quitguard::quit_when_allowed(app, "quit");
+                    return;
+                }
+            }
             // stop dedicated servers and close the router port when the app quits
             if let tauri::RunEvent::Exit = event {
                 smartchat::shutdown(&state_at_exit);
@@ -261,6 +284,10 @@ fn main() {
 
 /// The main window's page has finished loading at least once.
 static PAGE_LOADED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+pub fn page_loaded() -> bool {
+    PAGE_LOADED.load(std::sync::atomic::Ordering::SeqCst)
+}
 
 /// The window shows when its page has loaded (on_page_load), else after 2 s anyway (a dark window
 /// beats none: people start the app again); a page still not loaded after 8 s is reloaded, once
@@ -343,6 +370,27 @@ async fn check_for_update(app: tauri::AppHandle) {
     if busy() {
         return;
     }
+    // 1.2: asked in the page, in the player's language, once it's up (App.tsx AppUpdateBar;
+    // its Install asks about unsaved work in a tool first). The dialog below is for a page
+    // that never loaded.
+    for _ in 0..60 {
+        if page_loaded() {
+            break;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(250)).await;
+    }
+    if page_loaded() {
+        use tauri::Manager;
+        let safe = |v: &str| v.chars().filter(|c| c.is_ascii_alphanumeric() || ".+-".contains(*c)).collect::<String>();
+        if let Some(w) = app.get_webview_window("main") {
+            let _ = w.eval(&format!(
+                "window.dispatchEvent(new CustomEvent('ls-update-offer', {{ detail: {{ version: '{}', current: '{}' }} }}))",
+                safe(&update.version),
+                safe(&update.current_version)
+            ));
+            return;
+        }
+    }
     let install = app
         .dialog()
         .message(format!(
@@ -356,9 +404,15 @@ async fn check_for_update(app: tauri::AppHandle) {
         app.dialog().message("Something is being set up or restored. Update from Settings once it's finished.").title("Update later").blocking_show();
         return;
     }
+    // 1.2: unsaved work in a tool: Save / Don't save / Cancel first (Cancel: install it later
+    // from Settings; the update stays offered there)
+    if install && !quitguard::page_allows(&app, "update").await {
+        return;
+    }
     if install && update.download_and_install(|_, _| {}, || {}).await.is_ok() {
         app.restart();
     }
+    quitguard::stay();
 }
 
 /// The macOS menu bar: the usual app, Edit and Window menus, plus the panel's sections.
@@ -385,7 +439,8 @@ fn mac_menu(app: &tauri::AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wr
         .hide_others()
         .show_all()
         .separator()
-        .quit()
+        // 1.2: the app's own Quit, so unsaved work in a tool is asked about first (quitguard.rs)
+        .item(&MenuItemBuilder::with_id("app:quit", "Quit Loner-Strike").accelerator("CmdOrCtrl+Q").build(app)?)
         .build()?;
     let edit = SubmenuBuilder::new(app, "Edit").undo().redo().separator().cut().copy().paste().select_all().build()?;
     // ⌘1-⌘9 go to the first nine sections, the same as the keys in the window
@@ -463,6 +518,10 @@ fn menu_clicked(app: &tauri::AppHandle, id: &str) {
         "link:github" => Some("https://github.com/jamesontucker/Loner-Strike"),
         _ => None,
     };
+    if id == "app:quit" {
+        quitguard::quit_when_allowed(app, "quit");
+        return;
+    }
     if let Some(url) = link {
         #[cfg(target_os = "macos")]
         let _ = std::process::Command::new("open").arg(url).spawn().map(crate::sys::reap);

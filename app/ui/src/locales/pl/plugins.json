@@ -3,7 +3,7 @@
   "cancel": "Anuluj",
   "changedLonerStrikesVersion": ", zmieniony względem wersji Loner-Strike",
   "changedLonerStrikesVersionAlt": "Zmieniony względem wersji Loner-Strike",
-  "checkCompilerCtrlEnter": "Sprawdź kompilatorem (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "Sprawdź kompilatorem ({{compile}})",
   "clear": "Wyczyść",
   "close": "Zamknij",
   "compile": "Kompiluj",
@@ -147,7 +147,7 @@
   "renaming": "Zmienianie nazwy…",
   "deleteNote": "Usuń",
   "myPlugins": "Moje pluginy",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S zapisuje, Ctrl/⌘+Enter kompiluje. Najedź na funkcję, żeby zobaczyć, co robi; pisz, żeby dostać podpowiedzi.",
+  "ctrlSSavesCtrl": "{{save}} zapisuje, {{compile}} kompiluje. Najedź na funkcję, żeby zobaczyć, co robi; pisz, żeby dostać podpowiedzi.",
   "smaFilePostYourself": "Plik .sma, żeby wrzucić go samodzielnie",
   "emptyPlugin": "Pusty plugin",
   "basicsNamePluginInit": "Same podstawy: nazwa i plugin_init.",
@@ -184,7 +184,7 @@
     "game": "Pluginy gry",
     "include": "Pliki include"
   },
-  "barInfo": "Zapis zachowuje poprzednią wersję (Historia). „Kompiluj” sprawdza kod, a „Wypróbuj w mojej grze” wrzuca plugin do gry i restartuje mapę. Ctrl/⌘+S zapisuje, Ctrl/⌘+Enter kompiluje.",
+  "barInfo": "Zapis zachowuje poprzednią wersję (Historia). „Kompiluj” sprawdza kod, a „Wypróbuj w mojej grze” wrzuca plugin do gry i restartuje mapę. {{save}} zapisuje, {{compile}} kompiluje.",
   "noHistory": "Na razie brak wcześniejszych wersji: są zachowywane od pierwszego zapisu pliku tutaj.",
   "communityShareNote": "Społeczność nie przyjmuje pluginów. Żeby się nim podzielić, wrzuć jego .sma samodzielnie na GameBanana albo AlliedModders ({{show}} w menu Więcej). Żeby udostępnić tutaj tryb, zrób go w <studio>Studiu trybów gry</studio>.",
   "wholePlugin": "cały plugin",
@@ -261,5 +261,9 @@
     "snippet": "snippet",
     "searchEveryFunction": "szukaj we wszystkich funkcjach",
     "definedOnLine": "Zdefiniowane w wierszu {{line}} tego pliku."
-  }
+  },
+  "draftFiles_one": "{{count}} plik pluginu",
+  "draftFiles_few": "{{count}} pliki pluginów",
+  "draftFiles_many": "{{count}} plików pluginów",
+  "draftFiles_other": "{{count}} pliku pluginów"
 }

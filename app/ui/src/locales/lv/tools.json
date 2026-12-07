@@ -35,7 +35,7 @@
     }
   },
   "lonerStrikeCantFind": "Loner-Strike tavā spēlē vēl neatrod nevienu karti. Pievieno kādu no „Iegūt vairāk” vai lapas „Kartes”, tad nāc atpakaļ un ieskaties tajās.",
-  "makeOwnMapsModes": "Taisi savas kartes un režīmus, sagatavo jebkuru karti botiem un padari spēli par savu. Karšu redaktors un studijas ir beta versijā.",
+  "makeOwnMapsModes": "Taisi savas kartes un režīmus, sagatavo jebkuru karti botiem un padari spēli par savu.",
   "min": "{{round}} min",
   "minS": "{{floor}} min {{sec}} s",
   "sec": "{{sec}} s",

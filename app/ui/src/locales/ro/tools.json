@@ -35,7 +35,7 @@
     }
   },
   "lonerStrikeCantFind": "Loner-Strike nu găsește încă nicio hartă în jocul tău. Adaugă câteva din „Descarcă mai mult” sau de pe pagina Hărți, apoi revino să te uiți în ele.",
-  "makeOwnMapsModes": "Fă-ți propriile hărți și moduri, pregătește orice hartă pentru boți și fă jocul al tău. Editorul de hărți și studiourile sunt în beta.",
+  "makeOwnMapsModes": "Fă-ți propriile hărți și moduri, pregătește orice hartă pentru boți și fă jocul al tău.",
   "min": "{{round}} min",
   "minS": "{{floor}} min {{sec}} s",
   "sec": "{{sec}} s",

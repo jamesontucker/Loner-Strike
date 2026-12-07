@@ -583,3 +583,14 @@ Indonesian forms ("tayangan ulang", "rekaman demo", "prasetel", "pengaya") read 
 - in game: meeting (Among Us style) = meeting; knocked down = tumbang / menumbangkan; wave held = berhasil ditahan / beres; cleared = beres / tersapu; Unfreeze = Lepas beku; footrace start = LARI!
 - prewritten bot lines = kalimat bawaan; Latency column = Ping; Friday night = Jumat malam; Laurel = daun laurel; clan = clan; Backseat gamer = Tukang ngatur; nerd = Maniak
 
+
+## Settled in the 1.2 tools graduation batch (2026-12-06)
+
+- Quit guard: Unsaved changes Perubahan belum disimpan · Don't save Jangan simpan · Quit/Update/Restart without saving
+  Keluar / Update / Restart tanpa menyimpan. Drafts: recovery copy salinan pemulihan · draft draf · Recover Pulihkan ·
+  Discard Buang · Untitled Tanpa judul · kept (when the app closed) sudah diamankan.
+- Studio checks: bad or repeated id id yang salah atau dobel · plain punctuation tanda baca biasa · hidden copy salinan
+  tersembunyi · run-time error error saat jalan · crash crash · stock maps map bawaan · Advanced (risk note) Lanjutan.
+- Compiler explanations (plugins.diag): deprecated kept · tag kept (ber-tag) · nesting kept · stray nyasar · assignment kept ·
+  forward/native/public/const/case/switch/default kept.
+- Waves: "Gelombang {{from}} dan seterusnya", "Gelombang {{from}}-{{to}}"; overlap bertumpuk.

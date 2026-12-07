@@ -19,7 +19,7 @@
   "copyFailed": "Kopiranje nije uspelo. Označi tekst i kopiraj ga ručno.",
   "didnTWork": "Nije uspelo",
   "done": "Gotovo",
-  "intro": "Dozvoli agentima za kodiranje kao što je Claude Code da koriste Loner-Strike Alate (Beta): čitaju mape, proveravaju ih za botove, grade u editoru mapa, popravljaju navove, upravljaju tvojim serverima. Mogu da se povežu samo programi na ovom računaru koji imaju token.",
+  "intro": "Dozvoli agentima za kodiranje kao što je Claude Code da koriste Alate Loner-Strike-a: čitaju mape, proveravaju ih za botove, grade u editoru mapa, popravljaju navove, upravljaju tvojim serverima. Mogu da se povežu samo programi na ovom računaru koji imaju token.",
   "limits": {
     "secrets": "Lozinke, tokeni i ključevi se nikad ne prikazuju agentima.",
     "text": "Agenti mogu da rade ono što ti možeš u aplikaciji, po pravilima istih stranica. Aplikacija te ovde prvo pita pre svega što briše, uklanja, kikuje ili banuje, zaustavlja server na kom su ljudi, zatvara tvoju igru ili ide javno ili online. Ovo ostaje samo tvoje:",

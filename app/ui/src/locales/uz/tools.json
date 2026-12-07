@@ -35,7 +35,7 @@
     }
   },
   "lonerStrikeCantFind": "Loner-Strike o‘yiningizda hali birorta karta topmadi. «Ko‘proq kontent» yoki «Kartalar» sahifasidan qo‘shing, keyin ichini ko‘rish uchun qaytib keling.",
-  "makeOwnMapsModes": "O‘z kartalaringiz va rejimlaringizni yarating, istalgan kartani botlar uchun tayyorlang va o‘yinni o‘zingizga moslang. Karta muharriri va studiyalar beta holatida.",
+  "makeOwnMapsModes": "O‘z kartalaringiz va rejimlaringizni yarating, istalgan kartani botlar uchun tayyorlang va o‘yinni o‘zingizga moslang.",
   "min": "{{round}} daq",
   "minS": "{{floor}} daq {{sec}} s",
   "sec": "{{sec}} s",

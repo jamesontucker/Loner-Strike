@@ -19,7 +19,7 @@
   "copyFailed": "Gagal menyalin. Pilih teksnya dan salin manual.",
   "didnTWork": "Tidak berhasil",
   "done": "Selesai",
-  "intro": "Izinkan agen coding seperti Claude Code memakai Alat (Beta) Loner-Strike: membaca map, mengecek apakah map cocok untuk bot, membangun di editor map, memperbaiki nav, menjalankan server kamu. Cuma program di komputer ini yang punya token yang bisa terhubung.",
+  "intro": "Izinkan agen coding seperti Claude Code memakai Alat Loner-Strike: membaca map, mengecek apakah map cocok untuk bot, membangun di editor map, memperbaiki nav, menjalankan server kamu. Cuma program di komputer ini yang punya token yang bisa terhubung.",
   "limits": {
     "secrets": "Password, token dan key tidak pernah ditampilkan ke agen.",
     "text": "Agen bisa melakukan apa yang bisa kamu lakukan di app, dengan aturan halaman yang sama. Kamu ditanya di sini dulu sebelum apa pun yang menghapus, melepas, kick atau ban pemain, menghentikan server yang ada pemainnya, menutup game kamu, atau membuat sesuatu jadi publik atau online. Ini tetap hanya bisa kamu lakukan:",

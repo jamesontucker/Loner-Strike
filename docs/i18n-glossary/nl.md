@@ -507,3 +507,16 @@ Zombienacht, Surfsessie, Relaxed oefenen.
 | Bot command examples (misc botCommands.lines.*) | stay English | bots read English |
 | „before“ where „voor“ could read as „for“ | vóór („Waarschuwing vóór KOS“, „er vóór deze kwamen“) | |
 | other English loan participles | gespawnd, gerespawnd, gedefused, geüpdatet | |
+
+## Studio checks, compiler help, recovery (2026-12-06)
+
+| English | Dutch | Note |
+|---|---|---|
+| bad or repeated id | ongeldige of dubbele id | Studio checks |
+| plain punctuation | gewone leestekens | |
+| orphaned (pin) | verweesd | |
+| recovery copy / draft | herstelkopie / concept | Recover „Herstellen“, Discard „Weggooien“, Untitled „Naamloos“ |
+| Unsaved changes (quit dialog) | Niet-opgeslagen wijzigingen; Don't save „Niet opslaan“ | `quitGuard.where.*` with article („de mapeditor“, „een andere pagina“) |
+| `studio.check.what.*` | „De functie“, „Het eigen event“, „De macro“, „De struct“ | `nameEachMember` reworded to start with {{what}} |
+| deprecated / declaration / body (Pawn) | verouderd / declaratie / body | public, forward, native, const, tag stay |
+| run-time error / hidden server / stock maps | runtimefout / verborgen server / standaardmaps | |

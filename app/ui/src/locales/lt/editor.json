@@ -1068,7 +1068,6 @@
     "working": "Vykdoma…",
     "openingTheEditor": "Atidaromas redaktorius…",
     "mapEditor": "Žemėlapių redaktorius",
-    "beta": "Beta",
     "throwItAway": "Išmesti",
     "newMap": "Naujas žemėlapis",
     "openAProject": "Atidaryti projektą",
@@ -1101,7 +1100,8 @@
     "stillOpen": "„{{name}}“ vis dar atidarytas.",
     "stillOpenDirty": "„{{name}}“ vis dar atidarytas (su neišsaugotais pakeitimais).",
     "backTo": "Grįžti: {{name}}",
-    "openName": "Atidaryti {{name}}"
+    "openName": "Atidaryti {{name}}",
+    "autosaveFailed": "Automatinis išsaugojimas nepavyko: {{reason}} Netrukus išsaugok, kad neprarastum pakeitimų."
   },
   "marquee": {
     "howABoxPicksDrag": "Kaip žymi dėžė: vilk į dešinę – tik kas visiškai viduje, į kairę – ką paliečia (Auto), arba visada vienaip",
@@ -1129,7 +1129,6 @@
     "saveTheProject": "Išsaugoti projektą",
     "widthXDepthYHeight": "Pažymėtų objektų plotis (x) × gylis (y) × aukštis (z)",
     "cameraNavigation": "Kameros valdymas",
-    "beta": "Beta",
     "findACommand": "Rasti komandą",
     "find": "Rasti",
     "save": "Išsaugoti",

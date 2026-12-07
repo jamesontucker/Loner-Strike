@@ -596,5 +596,14 @@
     "checking": "Verifica…"
   },
   "hintFacingAny": "qualsiasi",
-  "hintButtonNearest": "più vicino"
+  "hintButtonNearest": "più vicino",
+  "drafts": {
+    "kept": "Alla chiusura di Loner-Strike sono state conservate modifiche non salvate: {{name}}.",
+    "keptWhen": "Alla chiusura di Loner-Strike sono state conservate modifiche non salvate del {{when}}: {{name}}.",
+    "recover": "Recupera",
+    "recovering": "Recupero…",
+    "discard": "Scarta",
+    "untitled": "Senza titolo",
+    "writeFailed": "Impossibile conservare una copia di recupero delle modifiche non salvate: {{reason}} Salva presto per non perderle."
+  }
 }

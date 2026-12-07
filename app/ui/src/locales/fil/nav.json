@@ -32,7 +32,6 @@
     "tools": "Tools",
     "app": "App"
   },
-  "beta": "Beta",
   "funTitle": "Katuwaan at effects",
   "needsHostedGame": "Kailangan ng game na hino-host mo",
   "needsGame": "Kailangan ng game",
@@ -70,7 +69,8 @@
     "install": "I-install",
     "restarting": "Nire-restart…",
     "installing": "Ini-install…",
-    "hide": "Itago hanggang sa susunod na update"
+    "hide": "Itago hanggang sa susunod na update",
+    "offer": "Labas na ang Loner-Strike {{version}} (nasa {{current}} ka). I-install na ngayon? Magre-restart ang app kapag tapos na."
   },
   "attention": {
     "servers": "{{n}} na dapat tingnan: mga server na may naghihintay na update, hindi sumasagot, huminto dahil sa crash, hindi pa tapos i-set up, o naghihintay ng restart",

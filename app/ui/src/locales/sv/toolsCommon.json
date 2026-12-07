@@ -596,5 +596,14 @@
     "checking": "Kontrollerar…"
   },
   "hintFacingAny": "valfri",
-  "hintButtonNearest": "närmaste"
+  "hintButtonNearest": "närmaste",
+  "drafts": {
+    "kept": "Osparade ändringar i {{name}} sparades undan när Loner-Strike stängdes.",
+    "keptWhen": "Osparade ändringar i {{name}} från {{when}} sparades undan när Loner-Strike stängdes.",
+    "recover": "Återställ",
+    "recovering": "Återställer…",
+    "discard": "Släng",
+    "untitled": "Namnlös",
+    "writeFailed": "Kunde inte spara en återställningskopia av dina osparade ändringar: {{reason}} Spara snart så att de inte går förlorade."
+  }
 }

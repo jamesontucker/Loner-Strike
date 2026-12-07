@@ -3,7 +3,7 @@
   "cancel": "ยกเลิก",
   "changedLonerStrikesVersion": " แก้จากเวอร์ชันของ Loner-Strike",
   "changedLonerStrikesVersionAlt": "แก้จากเวอร์ชันของ Loner-Strike",
-  "checkCompilerCtrlEnter": "ตรวจด้วยคอมไพเลอร์ (Ctrl/⌘+Enter)",
+  "checkCompilerCtrlEnter": "ตรวจด้วยคอมไพเลอร์ ({{compile}})",
   "clear": "ล้าง",
   "close": "ปิด",
   "compile": "คอมไพล์",
@@ -138,7 +138,7 @@
   "renaming": "กำลังเปลี่ยนชื่อ…",
   "deleteNote": "ลบ",
   "myPlugins": "ปลั๊กอินของฉัน",
-  "ctrlSSavesCtrl": "Ctrl/⌘+S บันทึก Ctrl/⌘+Enter คอมไพล์ ชี้ที่ฟังก์ชันเพื่อดูว่าทำอะไร พิมพ์เพื่อดูคำแนะนำ",
+  "ctrlSSavesCtrl": "{{save}} บันทึก {{compile}} คอมไพล์ ชี้ที่ฟังก์ชันเพื่อดูว่าทำอะไร พิมพ์เพื่อดูคำแนะนำ",
   "smaFilePostYourself": "ไฟล์ .sma สำหรับโพสต์เอง",
   "emptyPlugin": "ปลั๊กอินเปล่า",
   "basicsNamePluginInit": "แค่พื้นฐาน: ชื่อและ plugin_init",
@@ -172,7 +172,7 @@
     "game": "ปลั๊กอินของเกม",
     "include": "ไฟล์ include"
   },
-  "barInfo": "การบันทึกจะเก็บเวอร์ชันก่อนหน้าไว้ (ประวัติ) “คอมไพล์” ตรวจโค้ด “ลองในเกมของฉัน” ใส่ลงเกมแล้วรีสตาร์ทแมพ Ctrl/⌘+S บันทึก Ctrl/⌘+Enter คอมไพล์",
+  "barInfo": "การบันทึกจะเก็บเวอร์ชันก่อนหน้าไว้ (ประวัติ) “คอมไพล์” ตรวจโค้ด “ลองในเกมของฉัน” ใส่ลงเกมแล้วรีสตาร์ทแมพ {{save}} บันทึก {{compile}} คอมไพล์",
   "noHistory": "ยังไม่มีเวอร์ชันก่อนหน้า: จะเริ่มเก็บตั้งแต่ครั้งแรกที่บันทึกไฟล์ที่นี่",
   "communityShareNote": "คอมมูนิตี้ไม่รับปลั๊กอิน ถ้าจะแชร์ ให้โพสต์ .sma บน GameBanana หรือ AlliedModders เอง ({{show}} ในเมนู “เพิ่มเติม”) ถ้าจะแชร์โหมดที่นี่ ให้สร้างใน <studio>สตูดิโอโหมดเกม</studio>",
   "wholePlugin": "ทั้งปลั๊กอิน",
@@ -249,5 +249,6 @@
     "snippet": "สนิปเพ็ต",
     "searchEveryFunction": "ค้นหาทุกฟังก์ชัน",
     "definedOnLine": "ประกาศไว้ที่บรรทัด {{line}} ของไฟล์นี้"
-  }
+  },
+  "draftFiles_other": "ไฟล์ปลั๊กอิน {{count}} ไฟล์"
 }

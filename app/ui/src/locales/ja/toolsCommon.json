@@ -564,5 +564,14 @@
     "checking": "確認中…"
   },
   "hintFacingAny": "任意",
-  "hintButtonNearest": "最寄り"
+  "hintButtonNearest": "最寄り",
+  "drafts": {
+    "kept": "Loner-Strikeの終了時に、{{name}}の未保存の変更が保持されました。",
+    "keptWhen": "Loner-Strikeの終了時に、{{name}}の未保存の変更（{{when}}）が保持されました。",
+    "recover": "復元",
+    "recovering": "復元中…",
+    "discard": "破棄",
+    "untitled": "無題",
+    "writeFailed": "未保存の変更の復元用コピーを保持できませんでした：{{reason}} 失わないよう、早めに保存してください。"
+  }
 }

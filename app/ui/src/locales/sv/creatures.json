@@ -538,5 +538,6 @@
     "barnacleHow": "Baneditorn: ”Gameplay > Komponenter > Varelser > Barnacle”, eller en ls_barnacle-entitet. Placera den precis under taket.",
     "creatureHow": "Baneditorn: ”Gameplay > Komponenter > Varelser > Varelse” med typen ”{{display}}”, eller en ls_creature-entitet med type {{name}}. Tomma inställningar använder typens egna (redigera typen ovan)."
   },
-  "windUp": "Uppladdning"
+  "windUp": "Uppladdning",
+  "draftName": "dina varelsetyper"
 }

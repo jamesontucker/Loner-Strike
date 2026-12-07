@@ -1032,7 +1032,6 @@
     "working": "İşlənir…",
     "openingTheEditor": "Redaktor açılır…",
     "mapEditor": "Xəritə redaktoru",
-    "beta": "Beta",
     "throwItAway": "Sil",
     "newMap": "Yeni xəritə",
     "openAProject": "Layihə aç",
@@ -1065,7 +1064,8 @@
     "stillOpen": "«{{name}}» hələ açıqdır.",
     "stillOpenDirty": "«{{name}}» hələ açıqdır (yadda saxlanmamış dəyişikliklərlə).",
     "backTo": "Geri qayıt: {{name}}",
-    "openName": "Aç: {{name}}"
+    "openName": "Aç: {{name}}",
+    "autosaveFailed": "Avtomatik saxlama alınmadı: {{reason}} Dəyişikliklər itməsin deyə tezliklə yadda saxlayın."
   },
   "marquee": {
     "howABoxPicksDrag": "Çərçivə necə seçir: tam içəridəkilər üçün sağa, toxunanlar üçün sola dartın (Avto), və ya həmişə bir cür",
@@ -1093,7 +1093,6 @@
     "saveTheProject": "Layihəni yadda saxla",
     "widthXDepthYHeight": "Seçilənin eni (x) × dərinliyi (y) × hündürlüyü (z)",
     "cameraNavigation": "Kamera idarəsi",
-    "beta": "Beta",
     "findACommand": "Əmr axtar",
     "find": "Tap",
     "save": "Yadda saxla",

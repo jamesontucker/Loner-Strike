@@ -636,5 +636,14 @@
     "checking": "Verificando…"
   },
   "hintFacingAny": "qualquer",
-  "hintButtonNearest": "mais próximo"
+  "hintButtonNearest": "mais próximo",
+  "drafts": {
+    "kept": "As alterações não salvas em {{name}} foram guardadas quando o Loner-Strike fechou.",
+    "keptWhen": "As alterações não salvas em {{name}} de {{when}} foram guardadas quando o Loner-Strike fechou.",
+    "recover": "Recuperar",
+    "recovering": "Recuperando…",
+    "discard": "Descartar",
+    "untitled": "Sem título",
+    "writeFailed": "Não foi possível guardar uma cópia de recuperação das suas alterações não salvas: {{reason}} Salve logo para não perdê-las."
+  }
 }

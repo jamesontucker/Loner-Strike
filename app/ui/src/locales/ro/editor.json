@@ -1068,7 +1068,6 @@
     "working": "Se lucrează…",
     "openingTheEditor": "Se deschide editorul…",
     "mapEditor": "Editor de hărți",
-    "beta": "Beta",
     "throwItAway": "Aruncă-l",
     "newMap": "Hartă nouă",
     "openAProject": "Deschide un proiect",
@@ -1101,7 +1100,8 @@
     "stillOpen": "„{{name}}” e încă deschisă.",
     "stillOpenDirty": "„{{name}}” e încă deschisă (cu modificări nesalvate).",
     "backTo": "Înapoi la {{name}}",
-    "openName": "Deschide {{name}}"
+    "openName": "Deschide {{name}}",
+    "autosaveFailed": "Salvarea automată n-a mers: {{reason}} Salvează cât mai repede ca să nu pierzi modificările."
   },
   "marquee": {
     "howABoxPicksDrag": "Cum selectează o cutie: trage spre dreapta pentru ce e complet înăuntru, spre stânga pentru ce atinge (Auto) sau mereu într-un fel",
@@ -1129,7 +1129,6 @@
     "saveTheProject": "Salvează proiectul",
     "widthXDepthYHeight": "Lățime (x) × adâncime (y) × înălțime (z) a selecției",
     "cameraNavigation": "Navigarea camerei",
-    "beta": "Beta",
     "findACommand": "Caută o comandă",
     "find": "Caută",
     "save": "Salvează",
