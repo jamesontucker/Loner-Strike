@@ -140,6 +140,7 @@ export class RangeSim {
   };
   private spent = 0;
   private shotFx = 0;
+  private lines = 0;
   private secFx: [number, number] = [0, 0];
   private nextId = 1;
   private acc = 0;
@@ -456,7 +457,7 @@ export class RangeSim {
     }
     const { at, hit } = this.aimEnd();
     const dir = unit(sub(at, this.eye()));
-    this.shotFx = 0;
+    this.newShot();
     if (act === "held") {
       // the trigger is held: it runs each tenth of a second
       for (let i = 0; i < 10; i++) this.later(i * 0.1, () => this.trigger(w, "held", hit, null, at, dir));
@@ -554,15 +555,27 @@ export class RangeSim {
     return (this.fx[k] ??= parseFx(more(w, `fx_${e}`)));
   }
   /** one event's effects, within the caps (ls_fx_shot 6, ls_fx_second 60) */
-  private playFx(list: Fx[], at: V3, to: V3, normal: V3, o: { proj?: number; target?: number } = {}) {
+  /** a new shot, or a projectile going off (lsfx_shot) */
+  private newShot() {
+    this.shotFx = this.lines = 0;
+  }
+  /** `line`: the effects show where a shot went; the first beam, trail or tracer has room of its own
+   *  (lsfx_play_line: 9 a shot), and a chain weapon keeps half its second for them */
+  private playFx(list: Fx[], at: V3, to: V3, normal: V3, o: { proj?: number; target?: number; line?: boolean } = {}) {
+    let first = !!o.line;
+    const keep = this.w && num(this.w, "chain", 0) > 0 ? 30 : 0;
     for (const fx of list) {
       const c = fxCost(fx);
+      const isLine = first && /^(beam|trail|tracer)$/.test(fx.kind);
+      if (isLine) first = false;
+      const line = isLine && this.lines + c <= 9;
       if (this.t - this.secFx[0] >= 1) this.secFx = [this.t, 0];
-      if (this.shotFx + c > 6 || this.secFx[1] + c > 60) {
+      if ((!line && this.shotFx + c > 6) || this.secFx[1] + c > (line ? 60 : 60 - keep)) {
         this.note("fxCap");
         continue;
       }
-      this.shotFx += c;
+      if (line) this.lines += c;
+      else this.shotFx += c;
       this.secFx[1] += c;
       this.out.push({ t: "fx", fx, at, to, normal, proj: o.proj, target: o.target ?? 0 });
     }
@@ -578,11 +591,13 @@ export class RangeSim {
     const snd = w.snd_fire.split(/\s+/).filter(Boolean);
     this.out.push({ t: "sound", file: snd.length ? snd[Math.floor(this.rnd() * snd.length)] : "" });
     const src = this.eye(), aim = this.turned(0, 0), muzzle = add(src, aim, 20);
-    this.shotFx = 0;
+    this.newShot();
     this.playFx(this.fxFor(w, "fire"), muzzle, muzzle, aim);
     const cone = num(w, "cone_area", 0);
     if (cone > 0) {
-      const reach = num(w, "cone_range", 300), c = Math.cos((cone * Math.PI) / 180);
+      const reach = num(w, "cone_range", 300);
+      this.playFx(this.fxFor(w, "trail"), src, add(src, aim, reach), aim, { line: true });
+      const c = Math.cos((cone * Math.PI) / 180);
       for (const a of this.actors) {
         if (a === me || a.hp <= 0) continue;
         const o = add(a.pos, [0, 0, MID]), d = sub(o, src), l = len(d);
@@ -593,7 +608,6 @@ export class RangeSim {
         this.hitEffect(w, a, o);
         this.trigger(w, "hit", a.id, null, o, dn, dmg);
       }
-      this.playFx(this.fxFor(w, "trail"), src, add(src, aim, reach), aim);
       this.trigger(w, "primary", 0, null, muzzle, aim);
       return;
     }
@@ -656,7 +670,7 @@ export class RangeSim {
       left -= l;
       const dmg = damageAt(w, gone) * mul;
       const trail = this.fxFor(w, "trail");
-      if (trail.length) this.playFx(trail, from, at, d);
+      if (trail.length) this.playFx(trail, from, at, d, { line: true });
       else if (w.effect === "tracer" || (w.effect === "none" && w.pellets === 1 && this.rnd() < 1 / 3)) this.out.push({ t: "tracer", at: from, to: at });
       if (!tr) return;
       if (tr.actor) {
@@ -708,9 +722,8 @@ export class RangeSim {
       const o = add(next.a.pos, [0, 0, MID]), dn = unit(sub(o, lo));
       const dd = dmg;
       const trail = this.fxFor(w, "trail");
+      this.playFx(trail.length ? trail : parseFx("beam color=120,170,255 size=25"), lo, o, dn, { line: true });
       this.hurt(next.a, dd, o, "chest", w);
-      if (trail.length) this.playFx(trail, lo, o, dn);
-      else this.playFx(parseFx("beam color=120,170,255 size=25"), lo, o, dn);
       this.playFx(this.fxFor(w, "hit"), o, o, dn, { target: next.a.id });
       this.trigger(w, "hit", next.a.id, null, o, dn, dd);
       last = next.a;
@@ -759,7 +772,7 @@ export class RangeSim {
     if (a === this.me) return this.note("killedYourself");
     const o = add(a.pos, [0, 0, MID]);
     if (w) {
-      this.shotFx = 0;
+      this.newShot();
       this.playFx(this.fxFor(w, "kill"), o, o, [0, 0, 0], { target: a.id });
       if (part === "head") this.playFx(this.fxFor(w, "headshot"), o, o, [0, 0, 0], { target: a.id });
       this.trigger(w, "kill", a.id, null, o, [0, 0, 0]);
@@ -831,7 +844,7 @@ export class RangeSim {
   private impact(p: Proj, other: Actor | null, n: V3) {
     if (p.gone) return;
     const on = more(p.w, "proj_split_on") || "impact";
-    this.shotFx = 0;
+    this.newShot();
     this.playFx(this.fxFor(p.w, "impact"), p.pos, p.pos, n, { target: other?.id });
     if (p.w.effect === "explode" && p.pos[2] < 30) this.out.push({ t: "decal", at: [p.pos[0], p.pos[1], 0], normal: [0, 0, 1], scorch: true });
     this.hitEffect(p.w, other, p.pos);
@@ -935,7 +948,7 @@ export class RangeSim {
     }
     if (tr.actor && armed) {
       const a = tr.actor, dir = unit(p.vel), d = w.damage * Math.max(0.1, p.mul);
-      this.shotFx = 0;
+      this.newShot();
       if (d > 0) {
         this.bullets++;
         this.landed++;
@@ -967,7 +980,7 @@ export class RangeSim {
       bounceOff(p.vel, tr.n, num(w, "proj_elastic", 0.6), num(w, "proj_friction", 0.2));
       p.bounced++;
       p.pos = add(tr.at, tr.n, 2);
-      this.shotFx = 0;
+      this.newShot();
       this.playFx(this.fxFor(w, "bounce"), p.pos, p.pos, tr.n);
       if (on === "bounce") this.splitNow(p, p.pos, tr.n);
       this.trigger(w, "bounce", tr.actor?.id ?? 0, p, p.pos, tr.n);
@@ -983,7 +996,7 @@ export class RangeSim {
     }
     p.pos = tr.at;
     if (!tr.actor) {
-      this.shotFx = 0;
+      this.newShot();
       this.playFx(this.fxFor(w, "world"), tr.at, tr.at, tr.n);
       if (!this.fxFor(w, "impact").length && w.effect !== "explode") this.out.push({ t: "decal", at: tr.at, normal: tr.n });
     }
@@ -1272,7 +1285,7 @@ export class RangeSim {
   }
   private doItem() {
     const w = this.w!, me = this.me, o = add(me.pos, [0, 0, MID]);
-    this.shotFx = 0;
+    this.newShot();
     const want = more(w, "item_use") === "carry" ? "use" : "pickup";
     const trg = parseBehaviors(more(w, `on_${want}`)).length ? want : want === "use" ? "pickup" : "use";
     const ran = this.trigger(w, trg, me.id, null, o, [0, 0, 1]);
@@ -1369,7 +1382,7 @@ export class RangeSim {
     const { at, hit } = this.aimEnd();
     // (Not now: nothing to do, not spent)
     let ran = 0;
-    this.shotFx = 0;
+    this.newShot();
     for (const b of list) ran += this.behave(null, "ability", b, hit, null, at, [0, 0, 1], 0) ? 1 : 0;
     if (!ran) return this.note("nothingNow");
     const passive = a.key === "passive";
@@ -1387,7 +1400,7 @@ export class RangeSim {
     // (at the class's own middle; whoever it hit, killed or was hurt by is the target)
     const hit = trg === "spawn" || trg === "timer" ? 0 : this.target.id;
     let ran = 0;
-    this.shotFx = 0;
+    this.newShot();
     const o = add(this.me.pos, [0, 0, MID]);
     for (const b of parseBehaviors(this.setup.cls!.triggers[`on_${trg}`])) ran += this.behave(null, trg, b, hit, null, o, [0, 0, 1], trg === "hit" ? 30 : 0) ? 1 : 0;
     this.playFx(parseFx(this.setup.cls!.triggers[`fx_${trg}`]), o, o, [0, 0, 1], { target: hit });
