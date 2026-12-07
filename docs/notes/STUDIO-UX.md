@@ -118,3 +118,21 @@ Make sprite started at 64 x 64, which is too small: it starts at 176 x 48 there 
 4. A weapon icon made with Make sprite: shown when switching weapons, at 640 x 480 and at a large
    resolution (the 25th anniversary client), plain and picked.
 5. A custom weapon of each kind with Works like on Automatic is built on the gun the studio shows.
+
+## Round 3: the test range's controls (December 2026)
+
+- **View menu** (`range/ViewMenu.tsx`, `layers.ts`): each thing drawn over the range is a layer, on or
+  off, remembered for each studio on this computer. Only layers with something to show are listed.
+  A hidden layer isn't made. Words like "Bounce 2" start off in Weapon Studio.
+- **Measurements** (`range/measure.ts`): the numbers come from playing the shot or power through the
+  range's own simulation once, unseen. Focusing a setting that has one shows it meanwhile.
+- **Fire is a trigger**: held, an automatic fires till dry; let go, it stops. A quick click is a short
+  spray. The other fire modes fire once a press. A ring shows the wait on slow weapons and reloads.
+- **Target**: Auto says what it does. Anything else is exactly what the target does. The "?" lists what
+  is the game's rule, what's close to it and what's set up for show, with switches for the last.
+- **Distances** 1, 5, 15, 30 and 60 m. 1 m is 40 units between two players' middles (they're 32 wide).
+- **No restyling at a shot**: the app's `:has()` styles restyle the whole page when an element or text
+  is added to it or taken away. Over the range, elements are kept and hidden, and text is changed in
+  place.
+- **A weapon is off in a mode until it's added.** Sending to a server can add it to the same modes there
+  (`common/SendModes.tsx`, `tools/modelists.rs`).
