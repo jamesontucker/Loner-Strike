@@ -5,7 +5,8 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { BusyButton, Sheet, useConfirm, useToast } from "../../../ui";
-import { modesDone, modesOff, SendModes } from "../common/SendModes";
+import { errorText } from "../common/api";
+import { askOff, modesDone, planFor, useSendModes } from "../common/SendModes";
 import { sendWeapons, weaponServers, type SendResult } from "./weaponsApi";
 import { serverText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
@@ -18,18 +19,20 @@ export function SendWeapons({ own, start, onClose }: { own: string[]; start?: st
   const servers = q.data?.servers ?? [];
   const [picked, setPicked] = useState<string[]>([]);
   const [names, setNames] = useState<string[]>(start && own.includes(start) ? [start] : []);
-  const [modes, setModes] = useState(true);
+  const on = useSendModes("weapons", picked, names);
   const [busy, setBusy] = useState<string | null>(null);
   const [summary, setSummary] = useState<SendResult | null>(null);
   const toggle = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
-  const run = async (label: string, ids: string[], add: string[], remove: string[], on = false) => {
+  const run = async (label: string, ids: string[], add: string[], remove: string[], plan?: () => Promise<Record<string, string>>) => {
     setBusy(label);
     try {
-      const r = await sendWeapons(ids, add, remove, on);
+      const r = await sendWeapons(ids, add, remove, !plan && on.modes, plan ? await plan() : on.plans);
       if (r.error) return toast(serverText(r), true);
       setSummary(r);
       toast(r.message ? serverText(r, "message") : tx("send.sent"), !r.ok);
       await qc.invalidateQueries({ queryKey: ["tools", "weapons", "servers"] });
+    } catch (e) {
+      toast(errorText(e, tx("send.failed")), true);
     } finally {
       setBusy(null);
     }
@@ -68,11 +71,9 @@ export function SendWeapons({ own, start, onClose }: { own: string[]; start?: st
             </fieldset>
           </div>
         )}
-        {servers.length > 0 && (
-          <SendModes servers={servers.filter((s) => picked.includes(s.id))} names={names} on={modes} onChange={setModes} />
-        )}
+        {servers.length > 0 && on.field}
         <div className="row">
-          <BusyButton className="btn primary" busy={busy === "send"} disabled={!!busy || !picked.length || !names.length} label={tx("send.send")} busyLabel={tx("send.sending", { count: picked.length })} onClick={() => void run("send", picked, names, [], modes)} />
+          <BusyButton className="btn primary" busy={busy === "send"} disabled={!!busy || !on.ready} label={tx("send.send")} busyLabel={tx("send.sending", { count: picked.length })} onClick={() => void run("send", picked, names, [])} />
           <button type="button" className="btn" disabled={!!busy} onClick={onClose}>
             {tx("close")}
           </button>
@@ -100,13 +101,13 @@ export function SendWeapons({ own, start, onClose }: { own: string[]; start?: st
                     <span className="cs-send-name">{t.name}</span>
                     <span className={`cs-tag cs-send-${t.state}`}>{tx(`send.state.${t.state}`)}</span>
                     {(t.state === "changed" || t.state === "missing") && (
-                      <BusyButton className="btn small" busy={busy === `up:${s.id}:${t.name}`} disabled={!!busy} label={t.state === "changed" ? tx("send.update") : tx("send.add")} busyLabel={tx("send.updating")} onClick={() => void run(`up:${s.id}:${t.name}`, [s.id], [t.name], [])} />
+                      <BusyButton className="btn small" busy={busy === `up:${s.id}:${t.name}`} disabled={!!busy} label={t.state === "changed" ? tx("send.update") : tx("send.add")} busyLabel={tx("send.updating")} onClick={() => void run(`up:${s.id}:${t.name}`, [s.id], [t.name], [], () => planFor("weapons", s.id, t.name))} />
                     )}
                     {(t.state === "current" || t.state === "changed" || t.state === "gone") && (
                       <BusyButton className="btn small" busy={busy === `rm:${s.id}:${t.name}`} disabled={!!busy} label={tx("remove")} busyLabel={tx("send.removing")} onClick={async () => {
-                        const off = modesOff(s.modes, t.name);
-                        if (off && !(await ask(`${tx("send.removeTitle", { name: t.name, server: s.name })} ${off}`, { ok: tx("remove"), danger: true }))) return;
-                        void run(`rm:${s.id}:${t.name}`, [s.id], [], [t.name]);
+                        const off = await askOff("weapons", s, t.name).catch((e: unknown) => void toast(errorText(e, tx("send.failed")), true));
+                        if (!off || (off.text && !(await ask(off.text, { ok: tx("remove"), danger: true })))) return;
+                        void run(`rm:${s.id}:${t.name}`, [s.id], [], [t.name], async () => off.plans);
                       }} />
                     )}
                   </li>

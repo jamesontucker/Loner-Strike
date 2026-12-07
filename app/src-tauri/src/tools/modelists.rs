@@ -2,10 +2,17 @@
 //! to…" and "Send my classes to…": a weapon or class is off in a mode until its list names it, and a
 //! server on another computer has no Studio of its own. What's sent can be turned on there in the
 //! modes it's on in here (the server's own lines all stay), and what's taken off comes out of them.
+//!
+//! One function, `changes`, says what happens: the question shown first (`look`) and the send both go
+//! by it, and a send told what the question said (`plan`) does nothing when that isn't so any more.
+//!
+//! - `GET /api/tools/<weapons|classes>/send-preview?q={servers, add, remove, modes}` → {servers: [{id,
+//!   name, plan, modes: [{id, name, on, off, noFit, unread}], error?}]}
 
 use super::{classes, classkind, weapons, weaponsend};
+use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
 #[derive(Clone, Copy, PartialEq)]
@@ -21,18 +28,25 @@ impl Kind {
             Kind::Classes => ".classes.ini",
         }
     }
-    /// Every name a list has (a weapon it says is off too).
-    fn listed(self, text: &str) -> Vec<String> {
+    /// The name a list's line has (a weapon it says is off too).
+    fn line(self, l: &str) -> Option<String> {
         match self {
-            Kind::Weapons => weapons::parse_offers(text).into_iter().map(|o| o.weapon).collect(),
-            Kind::Classes => classes::parse_mode(text).classes.into_iter().map(|o| o.class).collect(),
+            Kind::Weapons => weapons::parse_offers(l).into_iter().map(|o| o.weapon).next(),
+            Kind::Classes => classes::parse_mode(l).classes.into_iter().map(|o| o.class).next(),
+        }
+    }
+    /// How many names a list takes.
+    fn room(self) -> usize {
+        match self {
+            Kind::Weapons => usize::MAX,
+            Kind::Classes => classes::MAX_CLASSES,
         }
     }
     /// The names that are on in a list.
     fn on(self, text: &str) -> Vec<String> {
         match self {
             Kind::Weapons => weapons::parse_offers(text).into_iter().filter(|o| o.give != "off").map(|o| o.weapon).collect(),
-            Kind::Classes => self.listed(text),
+            Kind::Classes => classes::parse_mode(text).classes.into_iter().map(|o| o.class).collect(),
         }
     }
     /// A list with only `names` of the one here, as the Studio writes it.
@@ -57,134 +71,188 @@ impl Kind {
     }
 }
 
-/// The lists in a game's folder: mode id, file.
-fn lists(game: &Path, kind: Kind) -> BTreeMap<String, PathBuf> {
-    let Ok(dir) = std::fs::read_dir(game.join(weapons::MODES_DIR)) else { return BTreeMap::new() };
-    dir.flatten()
-        .filter_map(|e| {
-            let file = e.file_name().to_string_lossy().to_string();
-            let mode = file.strip_suffix(kind.suffix()).filter(|m| weapons::mode_ok(m))?.to_string();
-            Some((mode, e.path()))
-        })
-        .collect()
+/// A list's text, none when there's no such file. (Anything else that keeps it from being read is an
+/// error: a list that can't be read is never written over.)
+fn read(p: &Path) -> Result<Option<String>, String> {
+    match std::fs::symlink_metadata(p) {
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(e) => Err(format!("Couldn't read {}: {e}", p.display())),
+        Ok(_) => weapons::read_text(p)?.map(Some).ok_or_else(|| format!("Couldn't read {}.", p.display())),
+    }
 }
 
-/// The modes a game has, id and shown name (empty: no modes.ini).
-fn modes_of(game: &Path) -> BTreeMap<String, String> {
-    let text = weapons::read_text(&game.join(weapons::MODES_DIR).join("modes.ini")).ok().flatten().unwrap_or_default();
-    crate::extras::parse_modes(&text).into_iter().collect()
+fn file(game: &Path, kind: Kind, mode: &str) -> PathBuf {
+    game.join(weapons::MODES_DIR).join(format!("{mode}{}", kind.suffix()))
 }
 
-fn shown(modes: &BTreeMap<String, String>, id: &str) -> String {
-    modes.get(id).cloned().unwrap_or_else(|| id.to_string())
-}
-
-/// What turning `names` on would add to each of the server's lists: mode id, the server's text, the
-/// names. (Only modes the server has; a list that can't be read is an error, never written over.)
-fn plan(local_game: &Path, server_game: &Path, kind: Kind, names: &[String]) -> Result<Vec<(String, String, Vec<String>)>, String> {
-    let have = modes_of(server_game);
-    let mut out = Vec::new();
-    for (mode, file) in lists(local_game, kind) {
-        if !have.is_empty() && !have.contains_key(&mode) {
-            continue;
-        }
-        let here = weapons::read_text(&file)?.unwrap_or_default();
-        let mut new: Vec<String> = kind.on(&here).into_iter().filter(|n| names.iter().any(|x| x.eq_ignore_ascii_case(n))).collect();
-        if new.is_empty() {
-            continue;
-        }
-        let there = weapons::read_text(&server_game.join(weapons::MODES_DIR).join(format!("{mode}{}", kind.suffix())))?.unwrap_or_default();
-        let listed = kind.listed(&there);
-        new.retain(|n| !listed.contains(n));
-        if kind == Kind::Classes {
-            new.truncate(classes::MAX_CLASSES.saturating_sub(listed.len()));
-        }
-        if !new.is_empty() {
-            out.push((mode, there, new));
+/// The modes with a list in a game's folder.
+fn lists(game: &Path, kind: Kind) -> Result<BTreeSet<String>, String> {
+    let d = game.join(weapons::MODES_DIR);
+    let bad = |e: std::io::Error| format!("Couldn't read {}: {e}", d.display());
+    let dir = match std::fs::read_dir(&d) {
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(BTreeSet::new()),
+        r => r.map_err(bad)?,
+    };
+    let mut out = BTreeSet::new();
+    for e in dir {
+        let name = e.map_err(bad)?.file_name().to_string_lossy().to_string();
+        if let Some(m) = name.strip_suffix(kind.suffix()).filter(|m| weapons::mode_ok(m)) {
+            out.insert(m.to_string());
         }
     }
     Ok(out)
 }
 
-/// For the question, before anything is sent: each mode of the server's with what would be turned on
-/// in it (`on`, of `names`) and what's in its list now (`has`, of `sent`).
-pub fn preview(local_game: &Path, server_game: &Path, kind: Kind, names: &[String], sent: &[String]) -> Vec<Value> {
-    let modes = modes_of(server_game);
-    let mut all: BTreeMap<String, (Vec<String>, Vec<String>)> = BTreeMap::new();
-    for (mode, _, new) in plan(local_game, server_game, kind, names).unwrap_or_default() {
-        all.entry(mode).or_default().0 = new;
-    }
-    for (mode, file) in lists(server_game, kind) {
-        let text = weapons::read_text(&file).ok().flatten().unwrap_or_default();
-        let has: Vec<String> = kind.listed(&text).into_iter().filter(|n| sent.contains(n)).collect();
-        if !has.is_empty() {
-            all.entry(mode).or_default().1 = has;
-        }
-    }
-    all.into_iter().map(|(id, (on, has))| json!({"id": id, "name": shown(&modes, &id), "on": on, "has": has})).collect()
+/// What a send does to one of the server's modes' lists.
+#[derive(Debug, Clone, Default, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Change {
+    pub id: String,
+    pub name: String,
+    /// turned on in it
+    pub on: Vec<String>,
+    /// taken out of it
+    pub off: Vec<String>,
+    /// not turned on: the list is full
+    pub no_fit: Vec<String>,
+    /// the list can't be read: it's left alone
+    pub unread: bool,
 }
 
-/// Turns `names` on on a server in the modes they're on in here: their lines go under the server's
-/// own, where it has none for them. Returns the shown names of the modes changed.
-pub fn turn_on(local_game: &Path, server_game: &Path, kind: Kind, names: &[String]) -> Result<Vec<String>, String> {
-    let modes = modes_of(server_game);
+/// What turning `on` on and taking `off` out does to the server's lists, mode by mode (only modes the
+/// server has are turned on in).
+pub fn changes(local_game: &Path, server_game: &Path, kind: Kind, on: &[String], off: &[String]) -> Result<Vec<Change>, String> {
     let mut out = Vec::new();
-    for (mode, there, new) in plan(local_game, server_game, kind, names)? {
-        let file = format!("{mode}{}", kind.suffix());
-        let here = weapons::read_text(&local_game.join(weapons::MODES_DIR).join(&file))?.unwrap_or_default();
-        let lines = kind.write(&mode, &here, &new);
-        let text = if there.trim().is_empty() {
+    if on.is_empty() && off.is_empty() {
+        return Ok(out);
+    }
+    let modes: BTreeMap<String, String> = crate::extras::parse_modes(&read(&server_game.join(weapons::MODES_DIR).join("modes.ini"))?.unwrap_or_default()).into_iter().collect();
+    let here = if on.is_empty() { BTreeSet::new() } else { lists(local_game, kind)? };
+    let there = lists(server_game, kind)?;
+    for id in here.union(&there) {
+        let mut c = Change { id: id.clone(), name: modes.get(id).cloned().unwrap_or_else(|| id.clone()), ..Change::default() };
+        let mut want: Vec<String> = vec![];
+        if here.contains(id) && (modes.is_empty() || modes.contains_key(id)) {
+            match read(&file(local_game, kind, id)) {
+                Ok(t) => want = kind.on(&t.unwrap_or_default()).into_iter().filter(|n| on.contains(n)).collect(),
+                Err(_) => c.unread = true,
+            }
+        }
+        if !c.unread && (!want.is_empty() || (!off.is_empty() && there.contains(id))) {
+            match read(&file(server_game, kind, id)) {
+                Err(_) => c.unread = true,
+                Ok(t) => {
+                    let listed: BTreeSet<String> = t.unwrap_or_default().lines().filter_map(|l| kind.line(l)).collect();
+                    c.off = listed.iter().filter(|n| off.contains(n)).cloned().collect();
+                    let room = kind.room().saturating_sub(listed.len() - c.off.len());
+                    c.on = want.into_iter().filter(|n| !listed.contains(n)).collect();
+                    if c.on.len() > room {
+                        c.no_fit = c.on.split_off(room);
+                    }
+                }
+            }
+        }
+        if c.unread || !(c.on.is_empty() && c.off.is_empty() && c.no_fit.is_empty()) {
+            out.push(c);
+        }
+    }
+    Ok(out)
+}
+
+/// `changes`, and it all as one word: the same when nothing about it has changed.
+pub fn plan(local_game: &Path, server_game: &Path, kind: Kind, on: &[String], off: &[String]) -> (String, Result<Vec<Change>, String>) {
+    let r = changes(local_game, server_game, kind, on, off);
+    let word = r.as_ref().ok().and_then(|c| serde_json::to_string(c).ok()).unwrap_or_else(|| UNREAD.into());
+    (word, r)
+}
+/// The plan when the lists can't be read.
+pub const UNREAD: &str = "unread";
+
+fn apply(local_game: &Path, server_game: &Path, kind: Kind, c: &Change) -> Result<(), String> {
+    let p = file(server_game, kind, &c.id);
+    let was = read(&p)?.unwrap_or_default();
+    let mut text: String = was.split_inclusive('\n').filter(|l| !kind.line(l).is_some_and(|n| c.off.contains(&n))).collect();
+    if !c.on.is_empty() {
+        let lines = kind.write(&c.id, &read(&file(local_game, kind, &c.id))?.unwrap_or_default(), &c.on);
+        text = if text.trim().is_empty() {
             lines
         } else {
             // (without the heading and how it's picked: those are the server's)
             let more: String = lines.lines().filter(|l| !l.starts_with(';') && !l.contains('=')).map(|l| format!("{l}\n")).collect();
-            format!("{}\n{more}", there.trim_end())
+            format!("{}\n{more}", text.trim_end())
         };
-        kind.save(&server_game.join(weapons::MODES_DIR).join(&file), &text, "Added to a mode's list")?;
-        out.push(shown(&modes, &mode));
     }
-    Ok(out)
+    if text == was {
+        return Ok(());
+    }
+    kind.save(&p, &text, "Changed a mode's list with a send")
 }
 
-/// Takes `names` out of every list on a server; all its other lines stay as they are. Returns the
-/// shown names of the modes changed.
-pub fn take_out(server_game: &Path, kind: Kind, names: &[String]) -> Result<Vec<String>, String> {
-    let mut out = Vec::new();
-    if names.is_empty() {
-        return Ok(out);
-    }
-    let modes = modes_of(server_game);
-    for (mode, file) in lists(server_game, kind) {
-        let text = weapons::read_text(&file)?.unwrap_or_default();
-        // (a line is the name it lists, read as the whole list is)
-        let left: String = text.split_inclusive('\n').filter(|l| !kind.listed(l).iter().any(|n| names.contains(n))).collect();
-        if left == text {
-            continue;
+/// The lists' part of a send, into its result `v`: `modes` and `modesOff` (the modes changed), `noFit`
+/// and `unread` (what wasn't), `listError`. `planned`: what `plan` said before the send.
+pub fn finish(v: &mut Value, local_game: &Path, server_game: &Path, kind: Kind, on: &[String], off: &[String], planned: &str) {
+    let (word, list) = plan(local_game, server_game, kind, on, off);
+    let mut errors: Vec<String> = vec![];
+    let mut done: Vec<Change> = vec![];
+    match list {
+        Err(e) => errors.push(e),
+        Ok(_) if word != planned => errors.push("The modes' lists changed while it was being sent, so they were left as they are.".into()),
+        Ok(list) => {
+            for c in list {
+                // (one that can't be read is left alone)
+                if c.unread {
+                    done.push(c);
+                    continue;
+                }
+                match apply(local_game, server_game, kind, &c) {
+                    Ok(()) => done.push(c),
+                    Err(e) => errors.push(e),
+                }
+            }
         }
-        kind.save(&file, &left, "Taken out of a mode's list")?;
-        out.push(shown(&modes, &mode));
     }
-    Ok(out)
+    let of = |f: &dyn Fn(&Change) -> bool| -> Vec<&str> { done.iter().filter(|c| f(*c)).map(|c| c.name.as_str()).collect() };
+    let lists = json!({
+        "modes": of(&|c| !c.on.is_empty()),
+        "modesOff": of(&|c| !c.off.is_empty()),
+        "unread": of(&|c| c.unread),
+        "noFit": done.iter().filter(|c| !c.no_fit.is_empty()).map(|c| json!({"mode": c.name, "names": c.no_fit})).collect::<Vec<_>>(),
+    });
+    if let (Value::Object(o), Value::Object(l)) = (v, lists) {
+        o.extend(l);
+        if !errors.is_empty() {
+            o.insert("listError".into(), json!(errors.join(" ")));
+        }
+    }
 }
 
-/// The lists' part of a send, into its result `v`: `modes` and `modesOff` (the modes changed), or
-/// `listError`. `gone`: what isn't on the server any more.
-pub fn after_send(v: &mut Value, local_game: &Path, server_game: &Path, kind: Kind, on: bool, gone: &[String]) {
-    let strings = |x: &Value| -> Vec<String> { x.as_array().into_iter().flatten().filter_map(Value::as_str).map(String::from).collect() };
-    // (what's really there as ours: not one the server has its own of)
-    let there = strings(&v["types"]);
-    let names: Vec<String> = strings(&v["sent"]).into_iter().filter(|n| there.contains(n)).collect();
-    let done = take_out(server_game, kind, gone).and_then(|off| Ok((if on { turn_on(local_game, server_game, kind, &names)? } else { vec![] }, off)));
-    if let Value::Object(o) = v {
-        match done {
-            Ok((on, off)) => {
-                o.insert("modes".into(), json!(on));
-                o.insert("modesOff".into(), json!(off));
-            }
-            Err(e) => {
-                o.insert("listError".into(), json!(e));
-            }
-        }
+/// What a send refused because of `plan` says.
+pub const MOVED_ON: &str = "That server's modes changed since you were asked, so nothing was sent to it. Look again.";
+
+// ---- the question, before a send ---------------------------------------------------------------
+
+#[derive(Deserialize)]
+pub struct Ask {
+    /// LookReq as JSON
+    pub q: String,
+}
+
+#[derive(Deserialize)]
+pub struct LookReq {
+    pub servers: Vec<String>,
+    #[serde(default)]
+    pub add: Vec<String>,
+    #[serde(default)]
+    pub remove: Vec<String>,
+    #[serde(default)]
+    pub modes: bool,
+}
+
+/// One server's part of the answer.
+pub fn look(id: &str, name: &str, local_game: &Path, server_game: &Path, kind: Kind, on: &[String], off: &[String]) -> Value {
+    match plan(local_game, server_game, kind, on, off) {
+        (word, Ok(list)) => json!({"id": id, "name": name, "plan": word, "modes": list}),
+        (word, Err(e)) => json!({"id": id, "name": name, "plan": word, "modes": [], "error": e}),
     }
 }
 
@@ -198,36 +266,46 @@ mod tests {
         std::fs::create_dir_all(d.join(weapons::MODES_DIR)).unwrap();
         d
     }
-    fn at(d: &Path, file: &str) -> PathBuf {
-        d.join(weapons::MODES_DIR).join(file)
+    fn put(d: &Path, file: &str, text: &str) {
+        std::fs::write(d.join(weapons::MODES_DIR).join(file), text).unwrap();
+    }
+    fn get(d: &Path, file: &str) -> String {
+        std::fs::read_to_string(d.join(weapons::MODES_DIR).join(file)).unwrap()
+    }
+    fn names(l: &[&str]) -> Vec<String> {
+        l.iter().map(|n| n.to_string()).collect()
+    }
+    /// What a send does: looked at first, then done.
+    fn run(local: &Path, server: &Path, kind: Kind, on: &[String], off: &[String]) -> Value {
+        let (word, _) = plan(local, server, kind, on, off);
+        let mut v = json!({});
+        finish(&mut v, local, server, kind, on, off, &word);
+        v
     }
 
     #[test]
     fn a_servers_own_class_list_keeps_its_entries() {
         let (local, server) = (tmp("c-local"), tmp("c-server"));
-        std::fs::write(at(&local, "classic.classes.ini"), "pick = random\nwhen = round\nscout any\ntank ct\nother any\n").unwrap();
-        std::fs::write(at(&local, "zp.classes.ini"), "pick = team\nscout t\n").unwrap();
-        std::fs::write(at(&local, "nothere.classes.ini"), "scout any\n").unwrap();
-        std::fs::write(at(&server, "modes.ini"), "classic \"Classic\"\nzp \"Zombie Plague\"\n").unwrap();
+        put(&local, "classic.classes.ini", "pick = random\nwhen = round\nscout any\ntank ct\nother any\n");
+        put(&local, "zp.classes.ini", "pick = team\nscout t\n");
+        put(&local, "nothere.classes.ini", "scout any\n");
+        put(&server, "modes.ini", "classic \"Classic\"\nzp \"Zombie Plague\"\n");
         let theirs = "; ours\npick = menu\nmedic any ; the healer\ntank t\n";
-        std::fs::write(at(&server, "classic.classes.ini"), theirs).unwrap();
-        let names = ["scout".to_string(), "tank".to_string()];
-        let on = |m: &Value| m["on"].clone();
-        let p = preview(&local, &server, Kind::Classes, &names, &names);
-        assert_eq!(p.iter().map(|m| m["name"].as_str().unwrap()).collect::<Vec<_>>(), ["Classic", "Zombie Plague"]);
-        assert_eq!((on(&p[0]), p[0]["has"].clone(), on(&p[1])), (json!(["scout"]), json!(["tank"]), json!(["scout"])));
-        assert_eq!(turn_on(&local, &server, Kind::Classes, &names).unwrap(), ["Classic", "Zombie Plague"]);
+        put(&server, "classic.classes.ini", theirs);
+        let on = names(&["scout", "tank"]);
+        let c = changes(&local, &server, Kind::Classes, &on, &[]).unwrap();
+        assert_eq!(c.iter().map(|c| (c.name.as_str(), c.on.clone())).collect::<Vec<_>>(), [("Classic", names(&["scout"])), ("Zombie Plague", names(&["scout"]))]);
+        assert_eq!(run(&local, &server, Kind::Classes, &on, &[])["modes"], json!(["Classic", "Zombie Plague"]));
         // theirs whole, ours under it; how players pick stays theirs
-        let text = std::fs::read_to_string(at(&server, "classic.classes.ini")).unwrap();
-        assert_eq!(text, format!("{theirs}scout any\n"));
+        assert_eq!(get(&server, "classic.classes.ini"), format!("{theirs}scout any\n"));
         // a new list has the pick it has here
-        let mc = classes::parse_mode(&std::fs::read_to_string(at(&server, "zp.classes.ini")).unwrap());
+        let mc = classes::parse_mode(&get(&server, "zp.classes.ini"));
         assert_eq!((mc.pick.as_str(), mc.classes.len()), ("team", 1));
-        assert!(!at(&server, "nothere.classes.ini").exists(), "a mode the server doesn't have");
-        assert!(turn_on(&local, &server, Kind::Classes, &names).unwrap().is_empty());
+        assert!(!file(&server, Kind::Classes, "nothere").exists(), "a mode the server doesn't have");
+        assert!(changes(&local, &server, Kind::Classes, &on, &[]).unwrap().is_empty());
         // and out again: only its line
-        assert_eq!(take_out(&server, Kind::Classes, &["scout".to_string()]).unwrap(), ["Classic", "Zombie Plague"]);
-        assert_eq!(std::fs::read_to_string(at(&server, "classic.classes.ini")).unwrap(), theirs);
+        assert_eq!(run(&local, &server, Kind::Classes, &[], &names(&["scout"]))["modesOff"], json!(["Classic", "Zombie Plague"]));
+        assert_eq!(get(&server, "classic.classes.ini"), theirs);
         for d in [local, server] {
             let _ = std::fs::remove_dir_all(d);
         }
@@ -236,9 +314,84 @@ mod tests {
     #[test]
     fn a_weapon_taken_off_comes_out_of_the_lists() {
         let server = tmp("w-server");
-        std::fs::write(at(&server, "classic.weapons.ini"), "; mine\nlsw:plasma 900 ct buy\nplasma2 - - buy\n; plasma is strong\nPLASMA - - off").unwrap();
-        assert_eq!(take_out(&server, Kind::Weapons, &["plasma".to_string()]).unwrap(), ["classic"]);
-        assert_eq!(std::fs::read_to_string(at(&server, "classic.weapons.ini")).unwrap(), "; mine\nplasma2 - - buy\n; plasma is strong\n");
+        put(&server, "classic.weapons.ini", "; mine\nlsw:plasma 900 ct buy\nplasma2 - - buy\n; plasma is strong\nPLASMA - - off");
+        assert_eq!(run(&server, &server, Kind::Weapons, &[], &names(&["plasma"]))["modesOff"], json!(["classic"]));
+        assert_eq!(get(&server, "classic.weapons.ini"), "; mine\nplasma2 - - buy\n; plasma is strong\n");
         let _ = std::fs::remove_dir_all(server);
+    }
+
+    #[test]
+    fn a_list_that_cant_be_read_is_said_and_left_alone() {
+        let (local, server) = (tmp("u-local"), tmp("u-server"));
+        put(&local, "classic.weapons.ini", "plasma - - buy\n");
+        put(&local, "gg.weapons.ini", "plasma - - buy\n");
+        // (a folder where the list would be: it's there and can't be read)
+        std::fs::create_dir(file(&server, Kind::Weapons, "classic")).unwrap();
+        let on = names(&["plasma"]);
+        let c = changes(&local, &server, Kind::Weapons, &on, &[]).unwrap();
+        assert_eq!(c.iter().map(|c| (c.id.as_str(), c.unread, c.on.len())).collect::<Vec<_>>(), [("classic", true, 0), ("gg", false, 1)]);
+        let v = run(&local, &server, Kind::Weapons, &on, &[]);
+        assert_eq!((v["unread"].clone(), v["modes"].clone(), v.get("listError")), (json!(["classic"]), json!(["gg"]), None));
+        assert!(file(&server, Kind::Weapons, "classic").is_dir());
+        // none of them can: an error, not an empty list, and the send leaves them
+        let m = server.join(weapons::MODES_DIR).join("modes.ini");
+        std::fs::create_dir(&m).unwrap();
+        let (word, r) = plan(&local, &server, Kind::Weapons, &on, &[]);
+        assert!(r.is_err() && word == UNREAD);
+        let l = look("a", "A", &local, &server, Kind::Weapons, &on, &[]);
+        assert!(l["error"].is_string() && l["plan"] == UNREAD, "{l}");
+        assert!(run(&local, &server, Kind::Weapons, &on, &[])["listError"].is_string());
+        for d in [local, server] {
+            let _ = std::fs::remove_dir_all(d);
+        }
+    }
+
+    #[test]
+    fn a_full_list_says_what_doesnt_fit() {
+        let (local, server) = (tmp("f-local"), tmp("f-server"));
+        put(&local, "classic.classes.ini", "scout any\ntank any\n");
+        let full: String = (0..classes::MAX_CLASSES - 1).map(|i| format!("c{i} any\n")).collect();
+        put(&server, "classic.classes.ini", &full);
+        let on = names(&["scout", "tank"]);
+        let c = changes(&local, &server, Kind::Classes, &on, &[]).unwrap();
+        assert_eq!((c[0].on.clone(), c[0].no_fit.clone()), (names(&["scout"]), names(&["tank"])));
+        // one out makes room
+        let c = changes(&local, &server, Kind::Classes, &on, &names(&["c0"])).unwrap();
+        assert_eq!((c[0].on.len(), c[0].no_fit.len()), (2, 0));
+        let v = run(&local, &server, Kind::Classes, &on, &[]);
+        assert_eq!(v["noFit"], json!([{"mode": "classic", "names": ["tank"]}]));
+        // now nothing fits: still said
+        let v = run(&local, &server, Kind::Classes, &on, &[]);
+        assert_eq!((v["modes"].clone(), v["noFit"][0]["names"].clone()), (json!([]), json!(["tank"])));
+        assert_eq!(classes::parse_mode(&get(&server, "classic.classes.ini")).classes.len(), classes::MAX_CLASSES);
+        for d in [local, server] {
+            let _ = std::fs::remove_dir_all(d);
+        }
+    }
+
+    #[test]
+    fn a_list_that_changed_since_the_question_is_left_alone() {
+        let (local, server) = (tmp("m-local"), tmp("m-server"));
+        put(&local, "classic.weapons.ini", "plasma - - buy\n");
+        put(&local, "gg.weapons.ini", "plasma - - buy\n");
+        let on = names(&["plasma"]);
+        let (word, _) = plan(&local, &server, Kind::Weapons, &on, &[]);
+        // the server's own line for it, since
+        put(&server, "classic.weapons.ini", "plasma 1 t off\n");
+        let mut v = json!({});
+        finish(&mut v, &local, &server, Kind::Weapons, &on, &[], &word);
+        assert!(v["listError"].is_string() && v["modes"] == json!([]), "{v}");
+        assert_eq!(get(&server, "classic.weapons.ini"), "plasma 1 t off\n");
+        assert!(!file(&server, Kind::Weapons, "gg").exists());
+        // another line, that has nothing to do with it: kept, and it goes ahead
+        let (word, _) = plan(&local, &server, Kind::Weapons, &on, &[]);
+        put(&server, "gg.weapons.ini", "other - - buy\n");
+        let mut v = json!({});
+        finish(&mut v, &local, &server, Kind::Weapons, &on, &[], &word);
+        assert_eq!(v["modes"], json!(["gg"]));
+        assert_eq!(get(&server, "gg.weapons.ini"), "other - - buy\nplasma - - buy\n");
+        for d in [local, server] {
+            let _ = std::fs::remove_dir_all(d);
+        }
     }
 }

@@ -141,11 +141,10 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
                 return Err(err("Say which weapons to send or take off."));
             }
             let modes = a.get("modes").and_then(Value::as_bool).unwrap_or(false);
-            let seen = get(ctx, "/api/tools/weapons/servers").await.unwrap_or_default();
-            let lists = super::prompt::mode_changes(&seen, "weapons", &names(&servers), &names(&weapons), &names(&remove), modes);
+            let (lists, plans) = super::catalog::send_plan(ctx, "weapons", &names(&servers), &names(&weapons), &names(&remove), modes).await;
             let lists = if lists.is_empty() { String::new() } else { format!(" ({})", lists.join("; ")) };
             ask(ctx, format!("An AI agent wants to {}: {on}{lists}. Allow it?", what.join(" and "))).await?;
-            post(ctx, "/api/tools/weapons/send", json!({"servers": servers, "weapons": weapons, "remove": remove, "modes": modes})).await
+            post(ctx, "/api/tools/weapons/send", json!({"servers": servers, "weapons": weapons, "remove": remove, "modes": modes, "plans": plans})).await
         }
         .await,
         "weapon_balance" => async {

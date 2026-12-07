@@ -164,11 +164,10 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
                 return Err(err("Say which classes to send or take off."));
             }
             let modes = a.get("modes").and_then(Value::as_bool).unwrap_or(false);
-            let seen = get(ctx, "/api/tools/classes/servers").await.unwrap_or_default();
-            let lists = super::prompt::mode_changes(&seen, "classes", &names(&servers), &names(&classes), &names(&remove), modes);
+            let (lists, plans) = super::catalog::send_plan(ctx, "classes", &names(&servers), &names(&classes), &names(&remove), modes).await;
             let lists = if lists.is_empty() { String::new() } else { format!(" ({})", lists.join("; ")) };
             ask(ctx, format!("An AI agent wants to {}: {on}{lists}. Allow it?", what.join(" and "))).await?;
-            post(ctx, "/api/tools/classes/send", json!({"servers": servers, "classes": classes, "remove": remove, "modes": modes})).await
+            post(ctx, "/api/tools/classes/send", json!({"servers": servers, "classes": classes, "remove": remove, "modes": modes, "plans": plans})).await
         }
         .await,
         "class_modes" => get(ctx, "/api/tools/classes/modes").await,

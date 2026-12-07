@@ -1017,6 +1017,14 @@ pub(super) async fn server_names(ctx: &Ctx, ids: &[&str]) -> String {
     super::prompt::with_more(out, more)
 }
 
+/// What a send of `kind` ("weapons", "classes") does to the servers' mode lists: the question's words,
+/// and the plans the send must still find so.
+pub(super) async fn send_plan(ctx: &Ctx, kind: &str, servers: &[&str], add: &[&str], remove: &[&str], modes: bool) -> (Vec<String>, Value) {
+    let q = json!({"servers": servers, "add": add, "remove": remove, "modes": modes}).to_string();
+    let seen = get(ctx, &format!("/api/tools/{kind}/send-preview?q={}", super::debug::enc(&q))).await.unwrap_or_default();
+    (super::prompt::mode_changes(&seen, servers, add, modes), super::prompt::mode_plans(&seen, servers))
+}
+
 /// A server id that is one of the player's own on this computer.
 pub(super) async fn own_server(ctx: &Ctx, a: &Value) -> Result<String, Fail> {
     let id = id_arg(a, "server")?;
