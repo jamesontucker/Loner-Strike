@@ -54,6 +54,7 @@
 #define TASK_SPAWN  7741100
 #define TASK_BOTITEMS 7741400
 #define TASK_BALANCE  7741500
+#define TASK_HINT     7741600
 
 /* ---- pdata (CS 1.6; linux adds 4 on weapons, 5 on players) ---- */
 #define XW 4
@@ -194,6 +195,7 @@ new bool:g_hasHud[MAX_W];
 
 /* ---- this mode's offer ---- */
 new bool:g_offer[MAX_W], g_price[MAX_W], g_offerTeam[MAX_W], g_give[MAX_W];
+new bool:g_hinted[33];
 new g_modeId[32];
 
 /* ---- per player ---- */
@@ -3479,6 +3481,8 @@ public ham_spawn_post(id)
 	remove_task(TASK_BOTITEMS + id);
 	if (is_user_bot(id))
 		set_task(random_float(0.8, 1.8), "task_bot_items", TASK_BOTITEMS + id);
+	else if (!g_hinted[id] && !task_exists(TASK_HINT + id))
+		set_task(4.0, "task_hint", TASK_HINT + id);
 	for (new w = 0; w < g_n; w++)
 		if (g_offer[w] && g_give[w] == GIVE_SPAWN)
 		{
@@ -3487,6 +3491,22 @@ public ham_spawn_post(id)
 			break;
 		}
 	return HAM_IGNORED;
+}
+
+/* once a map, when there's something for their team to buy: how */
+public task_hint(id)
+{
+	id -= TASK_HINT;
+	if (!is_user_connected(id) || is_user_bot(id) || is_user_hltv(id) || g_hinted[id])
+		return;
+	new team = get_user_team(id);
+	for (new w = 0; w < g_n; w++)
+		if (g_offer[w] && g_give[w] == GIVE_BUY && (!g_offerTeam[w] || g_offerTeam[w] == team))
+		{
+			g_hinted[id] = true;
+			client_print(id, print_chat, "%L", id, "LSW_HINT");
+			return;
+		}
 }
 
 public task_spawn_give(task)
@@ -4493,6 +4513,8 @@ public client_disconnected(id)
 	if (1 <= id <= 32)
 	{
 		arrayset(g_carry[id], 0, MAX_W);
+		g_hinted[id] = false;
+		remove_task(TASK_HINT + id);
 		g_charging[id] = false;
 		g_botTaste[id] = 0.0;
 		lsab_reset(id);

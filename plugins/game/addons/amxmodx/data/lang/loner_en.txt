@@ -1572,6 +1572,7 @@ CP_NPC_STRANGER = Stranger
 CP_PRESS_E_TO_USE = Press E to use
 LSW_MENU_TITLE = \yWeapons
 LSW_NONE_HERE = No custom weapons in this mode.
+LSW_HINT = Say /weapons to buy custom weapons.
 LSW_NOT_ALIVE = You need to be alive to buy.
 LSW_NOT_HERE = That weapon isn't in this mode.
 LSW_OTHER_TEAM = That weapon is for the other team.

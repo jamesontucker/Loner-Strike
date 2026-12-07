@@ -196,12 +196,46 @@ fn mark(p: &Path, rel: &str) -> std::io::Result<String> {
 /// The copy an update is prepared in (`rel` -> what it was, for `changes`)
 pub type Before = BTreeMap<String, String>;
 
+/// Whether the server's drive can link files (some, like exFAT ones, copy them instead)
+fn links_work(dir: &Path) -> bool {
+    let (a, b) = (dir.join(".lsupdate-a.tmp"), dir.join(".lsupdate-b.tmp"));
+    let _ = (std::fs::remove_file(&a), std::fs::remove_file(&b));
+    let ok = std::fs::OpenOptions::new().write(true).create_new(true).open(&a).and_then(|_| std::fs::hard_link(&a, &b)).is_ok();
+    let _ = (std::fs::remove_file(&a), std::fs::remove_file(&b));
+    ok
+}
+
+/// What an update can take on the server's drive: the copy, the files it replaces kept meanwhile
+/// (at most the copied ones again), and what it brings
+fn space(dir: &Path, game: &str, links: bool) -> u64 {
+    let (mut copied, mut big) = (0, 0);
+    for f in crate::archive::walk(dir) {
+        let Some(rel) = f.strip_prefix(dir).ok().map(|r| r.to_string_lossy().replace('\\', "/")).filter(|r| staged(r, game)) else { continue };
+        let len = std::fs::metadata(&f).map(|m| m.len()).unwrap_or(0);
+        if linked(&rel) && !links {
+            big += len;
+        } else if !linked(&rel) {
+            copied += len;
+        }
+    }
+    copied * 2 + big + (200 << 20)
+}
+
+/// Not begun on a drive that's too full (one that doesn't say is tried)
+fn room(free: Option<u64>, need: u64) -> Result<(), String> {
+    match free {
+        Some(free) if free < need => Err(crate::i18n::Msg::new("updateswap.disk", "The drive the server is on is too full to update it: that needs about {{need}} MB free, and it has {{free}}. Nothing was changed. Make some room, then press Update now.").arg("need", &(need.div_ceil(1 << 20))).arg("free", &(free >> 20)).en()),
+        _ => Ok(()),
+    }
+}
+
 /// Makes the copy. Nothing of the server's is changed.
 pub fn stage(dir: &Path, game: &str) -> Result<Before, String> {
     let to = dir.join(STAGE);
     // (a link under that name goes, never what it leads to)
     let _ = std::fs::remove_dir_all(&to).or_else(|_| std::fs::remove_file(&to));
     no_link(dir, STAGE)?;
+    room(crate::backup::free_space(dir), space(dir, game, links_work(dir)))?;
     let copy = || -> std::io::Result<Before> {
         let mut before = Before::new();
         for f in crate::archive::walk(dir) {
@@ -649,6 +683,24 @@ mod tests {
         for f in ["swds.dll", "cstrike/addons/metamod/dlls/metamod.dll", "cstrike/addons/loner-strike/record.json"] {
             assert_eq!(text(&d, f).as_deref(), OLD.iter().find(|(x, _)| *x == f).map(|(_, t)| *t), "{f}");
         }
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// It isn't begun on a drive without room for it
+    #[test]
+    fn a_full_drive() {
+        let d = server("full");
+        std::fs::write(d.join("cstrike/addons/big.bin"), vec![0; 1 << 20]).unwrap();
+        std::fs::write(d.join("cstrike/models/big.mdl"), vec![0; 3 << 20]).unwrap();
+        std::fs::write(d.join("cstrike/big.log"), vec![0; 1 << 20]).unwrap();
+        // (copied and kept; a linked one counts only where links don't work; a log isn't copied)
+        let (with, without) = (space(&d, "cstrike", true), space(&d, "cstrike", false));
+        assert!((202 << 20..203 << 20).contains(&with) && (205 << 20..206 << 20).contains(&without), "{with} {without}");
+        assert!(room(Some(with), with).is_ok() && room(None, with).is_ok());
+        let why = room(Some(50 << 20), with).unwrap_err();
+        assert!(why.contains("203 MB") && why.contains("it has 50"), "{why}");
+        let _ = links_work(&d);
+        assert!(std::fs::read_dir(&d).unwrap().flatten().all(|f| !f.file_name().to_string_lossy().contains("lsupdate-")));
         let _ = std::fs::remove_dir_all(&d);
     }
 
