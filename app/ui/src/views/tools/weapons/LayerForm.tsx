@@ -2,7 +2,7 @@
 // hitscan extras, behaviors on triggers, items and power-ups. Every field comes from the server's
 // schema (weaponlayer.rs), so the studio, MCP and the plugin read the same keys and ranges.
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Segmented } from "../../../ui";
 import { hasText, tr, type Vars } from "../../../i18n";
 import { ModelPicker } from "../creatures/Pickers";
@@ -36,6 +36,26 @@ const ORDER = "proj_accel proj_drag proj_spin proj_size proj_homing proj_home_co
 const BURSTS = new Set(["smoke", "sparks", "firework", "implosion", "tar", "teleport", "lava"]);
 const TINTED = new Set(["light", "beam", "trail", "ring", "fade", "sprite", "firework", "mark"]);
 
+/** A color. (Safari's engine never stops at a color field with Tab: what's around it does.) */
+function ColorWell({ value, label, onChange }: { value: string; label: string; onChange: (v: string) => void }) {
+  const input = useRef<HTMLInputElement>(null);
+  return (
+    <span
+      className="ws-color"
+      role="button"
+      tabIndex={0}
+      aria-label={`${label}: ${value}`}
+      onKeyDown={(e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        input.current?.click();
+      }}
+    >
+      <input ref={input} type="color" tabIndex={-1} value={value} aria-label={label} onChange={(e) => onChange(e.target.value)} />
+    </span>
+  );
+}
+
 function EffectRow({ e, schema, onChange, onRemove }: { e: Entry; schema: LayerSchema; onChange: (e: Entry) => void; onRemove: () => void }) {
   const kind = e.word;
   const title = schema.fxKinds.find((k) => k.kind === kind)?.title ?? kind;
@@ -60,7 +80,7 @@ function EffectRow({ e, schema, onChange, onRemove }: { e: Entry; schema: LayerS
           {TINTED.has(kind) && (
             <label>
               {tx("fx.key.color")}
-              <input type="color" value={hexOf(getKv(e, "color"))} onChange={(x) => onChange(setKv(e, "color", rgbOfHex(x.target.value)))} />
+              <ColorWell label={tx("fx.key.color")} value={hexOf(getKv(e, "color"))} onChange={(v) => onChange(setKv(e, "color", rgbOfHex(v)))} />
             </label>
           )}
           <label>
@@ -157,7 +177,7 @@ function BehaviorRow({ e, schema, weapons, onChange, onRemove }: { e: Entry; sch
           ))}
         </select>
       );
-    if (k === "color") return <input type="color" value={hexOf(v)} onChange={(x) => set(rgbOfHex(x.target.value))} />;
+    if (k === "color") return <ColorWell label={tx("fx.key.color")} value={hexOf(v)} onChange={(x) => set(rgbOfHex(x))} />;
     if (k === "type") return <CreaturePicker value={v} placeholder={tx("bh.creaturePh")} onChange={(x) => set(x.trim().toLowerCase())} />;
     const unit = tx(`bh.unit.${e.word === "gravity" && k === "value" ? "times" : unitOf(k)}`);
     const d = behaviorDefault(e.word, k);

@@ -195,7 +195,41 @@ test("the sheets fit a phone", async ({ page }) => {
   await see("a mode", () => page.getByRole("button", { name: "See every mode" }).click());
 });
 
-test("all of it from the keyboard", async ({ page }) => {
+/** Safari's engine only stops at fields with Tab unless macOS's keyboard navigation is on; Option turns that
+ *  around, which is the same as having it on. */
+const tabKey = (browser: string) => (browser === "webkit" ? "Alt+Tab" : "Tab");
+
+test("Tab reaches everything", async ({ page, browserName }) => {
+  test.setTimeout(180_000);
+  await open(page, [LONG, START], { problems: [] });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.waitForTimeout(1500);
+  for (const t of ["look", "stats", "weapons", "abilities", "where"]) {
+    await page.locator(`[data-tab="${t}"]`).click();
+    if (t === "abilities") await page.locator(".cl-slot-btn").first().click();
+    for (let i = 0; i < 2; i++) await page.evaluate(() => document.querySelectorAll<HTMLDetailsElement>(".cl details").forEach((d) => (d.open = true))), await page.waitForTimeout(500);
+    await page.evaluate(() => {
+      document.querySelectorAll("[data-seen]").forEach((e) => e.removeAttribute("data-seen"));
+      const w = window as unknown as { seeing?: boolean };
+      if (!w.seeing) document.addEventListener("focusin", (e) => (e.target as HTMLElement).setAttribute("data-seen", ""));
+      w.seeing = true;
+      (document.querySelector(".cl-new") as HTMLElement).focus();
+    });
+    for (let i = 0; i < 260; i++) {
+      await page.keyboard.press(tabKey(browserName));
+      if (await page.evaluate(() => document.activeElement === document.body || !!document.activeElement?.closest(".tl-actionbar"))) break;
+    }
+    const missed = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>(".cl-box :is(button, input, select, textarea, summary, a[href], [tabindex])")]
+        .filter((e) => e.tabIndex >= 0 && !e.matches(":disabled") && !e.hasAttribute("data-seen") && e.checkVisibility({ visibilityProperty: true }) && e.getBoundingClientRect().width > 0)
+        .map((e) => `${e.tagName}${e.getAttribute("type") ? "[" + e.getAttribute("type") + "]" : ""}.${e.className} "${(e.getAttribute("aria-label") || e.textContent || "").trim().slice(0, 30)}"`),
+    );
+    expect(missed, t).toEqual([]);
+  }
+});
+
+test("all of it from the keyboard", async ({ page, browserName }) => {
+  const Tab = tabKey(browserName);
   const sent = await open(page, [START, cls("tank", { display: "Tank" })]);
   await page.setViewportSize({ width: 1440, height: 900 });
   const at = () => page.evaluate(() => { const e = document.activeElement!; return (e.getAttribute("aria-label") || e.textContent || "").trim().slice(0, 40); });
@@ -212,12 +246,12 @@ test("all of it from the keyboard", async ({ page }) => {
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowRight");
   await expect(page.locator('[data-tab="stats"]')).toHaveAttribute("aria-selected", "true");
-  await page.keyboard.press("Tab");
+  await page.keyboard.press(Tab);
   expect(await at()).toBe("Normal");
-  for (let i = 0; i < 4; i++) await page.keyboard.press("Tab");
+  for (let i = 0; i < 4; i++) await page.keyboard.press(Tab);
   // (the number box, then its slider)
   await expect(page.getByRole("spinbutton", { name: "Health (number)" })).toBeFocused();
-  await page.keyboard.press("Tab");
+  await page.keyboard.press(Tab);
   await page.keyboard.press("ArrowRight");
   // an ability: the empty slot, the gallery, Escape gives the focus back
   await page.locator('[data-tab="abilities"]').focus();
