@@ -493,10 +493,16 @@ fn restore_source(dir: &Path, name: &str, bytes: &[u8]) -> Result<Option<String>
 fn restore_note(to: &Place, path: &str, game: &str, bytes: &[u8], graphs: &[(What, graph::Graph, Vec<u8>)]) -> Result<(), String> {
     use crate::tools::community::Kind;
     let key = path.rsplit('/').next().and_then(|n| n.strip_suffix(".json")).unwrap_or("");
-    let it = communitylib::note_from_backup(key, game, bytes).ok_or_else(|| Msg::new("backup.noteUnusable", "it can't be used").en())?;
+    let mut it = communitylib::note_from_backup(key, game, bytes).ok_or_else(|| Msg::new("backup.noteUnusable", "it can't be used").en())?;
     if communitylib::load(&to.dirs.community, it.model, it.gb).is_some() {
         return Ok(());
     }
+    // a mode or map is one creation's: a note can't claim what another one here has
+    let others = communitylib::load_all(&to.dirs.community);
+    if !it.mode.is_empty() && (others.iter().any(|o| o.mode == it.mode) || studio::installed(to.gdir, &it.mode)) {
+        return Err(Msg::new("backup.noteTaken", "the mode {{id}} here is something else's").arg("id", &it.mode).en());
+    }
+    it.maps.retain(|m| !others.iter().any(|o| o.maps.iter().any(|x| x.eq_ignore_ascii_case(m))));
     let missing = || Msg::new("backup.noteMissing", "what it's for isn't here: get it again in Community").en();
     let block = |rel: &str| cp::split_blocks(&crate::sys::read_game_text(&to.gdir.join(rel)).unwrap_or_default()).1.iter().any(|b| b.id == key);
     let here = match it.kind {
@@ -924,6 +930,40 @@ mod tests {
         assert_eq!(std::fs::read_to_string(db.plugins.join("hello.sma")).unwrap(), "// mine\n");
         assert_eq!(std::fs::read_to_string(db.plugins.join("hello_2.sma")).unwrap(), "// Привет\n");
         assert!(!db.plugins.join("hello_3.sma").exists());
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// A note can't take another creation's mode or map, so removing it can't remove theirs.
+    #[test]
+    fn a_note_cant_claim_anothers_mode() {
+        use crate::tools::community::Kind;
+        let root = temp("notes");
+        let (g, d) = (root.join("cstrike"), dirs(&root.join("app")));
+        let item = |gb: i64, kind: Kind, mode: &str, map: &str| communitylib::Installed { kind, gb, name: format!("n{gb}"), game: "cstrike".into(), mode: mode.into(), maps: if map.is_empty() { vec![] } else { vec![map.into()] }, ..Default::default() };
+        communitylib::save(&d.community, &item(1, Kind::Mode, "lava", "")).unwrap();
+        communitylib::save(&d.community, &item(2, Kind::Map, "", "de_Lonely")).unwrap();
+        let graph = |id: &str| json!({"schema": graph::SCHEMA, "version": graph::VERSION, "mode": {"id": id, "name": id}, "nodes": [], "edges": []}).to_string();
+        let note = |i: &communitylib::Installed| serde_json::to_string(i).unwrap();
+        let (lava, fresh, map) = (item(91, Kind::Mode, "lava", ""), item(92, Kind::Mode, "fresh", ""), item(93, Kind::Map, "", "de_lonely"));
+        let built = item(94, Kind::Mode, "built", "");
+        put(&g, "addons/amxmodx/configs/gamemodes/modes.ini", "built  \"Built\"  \"\"  \"\"  \"\"\n");
+        put(&g, "addons/amxmodx/configs/gamemodes/built.plugins.ini", "studio_built.amxx\n");
+        let texts = [
+            ("studio/shared/lava.graph.json", graph("lava")),
+            ("studio/shared/fresh.graph.json", graph("fresh")),
+            ("studio/shared/built.graph.json", graph("built")),
+            ("studio/community/mod-91.json", note(&lava)),
+            ("studio/community/mod-92.json", note(&fresh)),
+            ("studio/community/mod-93.json", note(&map)),
+            ("studio/community/mod-94.json", note(&built)),
+        ];
+        let files: Vec<(&str, &str)> = texts.iter().map(|(p, t)| (*p, t.as_str())).collect();
+        let done = run(&g, &d, &[], &files, &|_| Ok(()));
+        let has = |gb: i64| communitylib::load(&d.community, Default::default(), gb);
+        assert!(has(91).is_none() && has(94).is_none() && has(92).is_some_and(|i| i.mode == "fresh"), "{done:?}");
+        assert!(has(93).is_some_and(|i| i.maps.is_empty()));
+        assert_eq!(has(1).unwrap().mode, "lava");
+        assert_eq!(done.failed.len(), 2, "{done:?}");
         let _ = std::fs::remove_dir_all(&root);
     }
 
