@@ -284,8 +284,7 @@ def read(path):
 
 def problems(text):
     got, top = {}, True
-    for l in text.split("
-"):
+    for l in text.split("\n"):
         l = l.split("#")[0].strip()
         if l.startswith("["):
             top = False
@@ -305,12 +304,11 @@ def problems(text):
 srv = sys.argv[1]
 game = os.path.join(srv, sys.argv[2])
 dirs = []
-for l in (read(os.path.join(game, "addons/metamod/plugins.ini")) or "").split("
-"):
+for l in (read(os.path.join(game, "addons/metamod/plugins.ini")) or "").split("\n"):
     l = l.strip()
     if "reunion_mm" in l.lower() and not l.startswith((";", "#", "//")):
         word = next(w for w in l.split() if "reunion_mm" in w.lower())
-        dirs.append(os.path.dirname(word.replace("\", "/")))
+        dirs.append(os.path.dirname(word.replace("\\", "/")))
 if not dirs:
     sys.exit(0)  # Reunion isn't loaded
 files = [os.path.join(game, d, "reunion.cfg") for d in dirs]
