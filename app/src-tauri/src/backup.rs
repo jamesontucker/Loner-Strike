@@ -427,6 +427,12 @@ pub fn runtime(rel: &str) -> bool {
         || (l.starts_with(DATA) && (crate::prefs::SETUP_SKIP.contains(&name) || crate::gamesecrets::is_old_copy(name)))
 }
 
+/// The server's name and join password (friends.ini; friends.json in a backup from before 1.2).
+fn is_join_file(rel: &str) -> bool {
+    let low = rel.to_ascii_lowercase();
+    low.strip_prefix(DATA).is_some_and(|n| n == crate::gamesecrets::FRIENDS || crate::gamesecrets::RENAMED.iter().any(|(old, new, _)| *new == crate::gamesecrets::FRIENDS && n == *old))
+}
+
 /// A path from a backup, if it's safe to write inside a game folder: relative, "/"
 /// separated, plain names (no "..", no drive letters), and no scripts or programs that
 /// could be run. Program libraries are checked separately (`library`).
@@ -484,6 +490,15 @@ fn own_plugin_ok(path: &str, mine: &HashSet<String>, setups: &HashSet<String>) -
     let name = low.rsplit('/').next().and_then(|n| n.rsplit_once('.')).map(|(n, _)| n).unwrap_or("");
     let ours = setup::core::OUR_PLUGINS.iter().chain(setup::core::ALWAYS_ON).any(|p| p.eq_ignore_ascii_case(name));
     own_plugin_path(&low) && !name.is_empty() && mine.contains(name) && !ours && !setups.contains(&low)
+}
+
+/// The plugins a restored my_plugins.json may say are the player's own (removing one deletes its
+/// files): ones that were on the list here (`had`), or whose files the restore brought (`brought`,
+/// small-letter paths). Source alone isn't enough when a compiled plugin of that name is `here`:
+/// that one is something else.
+fn trusted_plugins(names: &[String], had: &[String], brought: &HashSet<String>, here: &dyn Fn(&str) -> bool) -> Vec<String> {
+    let came = |n: &str, dir: &str, ext: &str| brought.contains(&format!("addons/amxmodx/{dir}/{}{ext}", n.to_ascii_lowercase()));
+    names.iter().filter(|n| had.iter().any(|h| h.eq_ignore_ascii_case(n)) || came(n, "plugins", ".amxx") || (came(n, "scripting", ".sma") && !here(n))).cloned().collect()
 }
 
 /// Where a mod file from a backup may go: setup's files under addons/ and the maps, models
@@ -575,9 +590,9 @@ fn is_users_ini(rel: &str) -> bool {
 fn secret_key(users: bool, line: &str) -> Option<String> {
     let t = line.trim();
     if users {
-        let f: Vec<&str> = t.split('"').collect();
-        let ok = !t.starts_with(';') && !t.starts_with("//") && f.get(3).is_some_and(|pw| !pw.is_empty());
-        return ok.then(|| f[1].chars().filter(|c| !c.is_control()).take(64).collect());
+        let f = words(t);
+        let ok = !t.starts_with(';') && !t.starts_with("//") && f.get(1).is_some_and(|pw| !pw.is_empty());
+        return ok.then(|| f[0].chars().filter(|c| !c.is_control()).take(64).collect());
     }
     t.split(';')
         .find_map(|cmd| {
@@ -589,6 +604,28 @@ fn secret_key(users: bool, line: &str) -> Option<String> {
             })
         })
         .map(|v| v.to_string())
+}
+
+/// A users.ini line's words as AMX Mod X reads them: in quotes, or up to a space.
+fn words(line: &str) -> Vec<&str> {
+    let space = |c: char| c.is_ascii_whitespace();
+    let (mut out, mut rest) = (Vec::new(), line.trim_start_matches(space));
+    while !rest.is_empty() {
+        match rest.strip_prefix('"') {
+            Some(r) => {
+                let end = r.find('"').unwrap_or(r.len());
+                out.push(&r[..end]);
+                rest = r.get(end + 1..).unwrap_or("");
+            }
+            None => {
+                let end = rest.find(|c: char| space(c) || c == '"').unwrap_or(rest.len());
+                out.push(&rest[..end]);
+                rest = &rest[end..];
+            }
+        }
+        rest = rest.trim_start_matches(space);
+    }
+    out
 }
 
 /// A .cfg line's commands: split at each `;` outside quotes, as the game does (a quoted
@@ -2023,7 +2060,6 @@ impl Restore {
     fn files(&self, job: &Job, gdir: &Path, reader: &mut Reader) -> Result<Vec<String>, String> {
         let mut notes = Vec::new();
         let remote = self.entry().is_some_and(|e| e.remote.is_some());
-        let friends = format!("{DATA}friends.json");
         let items: Vec<&Item> = self.m.files.iter().filter(|i| i.kind != "mod" && self.wants(&i.part)).collect();
         let mut counts: BTreeMap<String, usize> = BTreeMap::new();
         let (mut odd, mut owned, mut compiled) = (0, Vec::new(), 0);
@@ -2056,6 +2092,10 @@ impl Restore {
             .and_then(|i| reader.bytes(&zip_name(&self.prefix, i)))
             .map(|b| crate::pluginpack::files_listed(&String::from_utf8_lossy(&b)))
             .unwrap_or_default();
+        let list_path = gdir.join(DATA).join("my_plugins.json");
+        let listed = |p: &Path| std::fs::read_to_string(p).ok().and_then(|t| serde_json::from_str::<Vec<String>>(&t).ok());
+        let had = listed(&list_path).unwrap_or_default();
+        let mut brought: HashSet<String> = HashSet::new();
         let mut pack_files = crate::pluginpack::files_here(&gdir.join(DATA));
         let setups: HashSet<String> = setup::record::Record::open(gdir).data.files.keys().map(|k| k.replace('\\', "/").to_ascii_lowercase()).collect();
         let (mut failed, mut not_theirs) = (Vec::new(), 0);
@@ -2067,7 +2107,9 @@ impl Restore {
                 odd += 1;
                 continue;
             };
-            if it.path.eq_ignore_ascii_case(&friends) {
+            // the name and join password are written below: the backup's file has no password, and
+            // would take the live one away
+            if is_join_file(&it.path) {
                 continue;
             }
             if own_plugin_path(&it.path.to_ascii_lowercase()) && !own_plugin_ok(&it.path, &mine, &setups) {
@@ -2116,6 +2158,9 @@ impl Restore {
                 let_in.insert(p.to_string());
             }
             if it.kind == "pack" || own_plugin_path(&low) {
+                if own_plugin_path(&low) {
+                    brought.insert(low.clone());
+                }
                 pack_files.insert(low);
             }
             if remote && servers::server_owned(&it.path) {
@@ -2180,7 +2225,7 @@ impl Restore {
             .m
             .files
             .iter()
-            .find(|i| i.path.eq_ignore_ascii_case(&friends) && self.wants(&i.part))
+            .find(|i| is_join_file(&i.path) && self.wants(&i.part))
             .and_then(|i| reader.bytes(&zip_name(&self.prefix, i)))
             .and_then(|b| serde_json::from_slice::<Value>(&b).ok())
             .map(|v| text(&v["name"]))
@@ -2191,7 +2236,8 @@ impl Restore {
         std::fs::create_dir_all(&data).map_err(|e| e.to_string())?;
         match &entry {
             Some(e) => {
-                // the name and join password (friends.json and friends.cfg, as Server settings writes them)
+                // the name and join password (friends.ini and friends.cfg, as Server settings writes them):
+                // the one here stays unless the backup's passwords are being restored
                 let pw = join_pw.clone().unwrap_or_else(|| servers::join_password(e));
                 servers::write_join(&data, &e.name, &pw, servers::bots_when_empty(e), e.ls_listed)?;
                 for f in ["banned.cfg", "listip.cfg"] {
@@ -2246,6 +2292,14 @@ impl Restore {
         }
         if counts.contains_key("plugins") {
             crate::pluginpack::trust_only(&data, &pack_files)?;
+            // and the backup's list of the player's own plugins, whose Remove deletes them
+            if let Some(names) = listed(&list_path) {
+                let here = |n: &str| gdir.join("addons/amxmodx/plugins").join(format!("{n}.amxx")).is_file();
+                let own = trusted_plugins(&names, &had, &brought, &here);
+                if own != names {
+                    crate::sys::write_atomic(&list_path, &serde_json::to_vec(&own).unwrap_or_default()).map_err(|e| e.to_string())?;
+                }
+            }
         }
         // your own plugins load in every mode again (their block in plugins.ini)
         if counts.contains_key("plugins") {
@@ -3312,6 +3366,28 @@ mod tests {
     /// The player's own plugins: only names the backup lists, never Loner-Strike's own or
     /// a file setup installed here.
     #[test]
+    fn passwords_without_quotes() {
+        let ini = "; Boss pw abc a\nBoss secret1 abc a\r\n\"Two\" secret2 \"abc\" \"a\"\nThree \"secret3\" abc a\n\"Four words\"\tsecret4 abc a\nSTEAM_0:1:2 \"\" abc ce\n\"VALVE_1:0:3\" \"\" \"abc\" \"ce\"\nalone\n";
+        let (text, taken) = strip_passwords("users.ini", ini).unwrap();
+        assert!(!text.contains("secret") && text.contains("STEAM_0:1:2 \"\" abc ce") && text.contains("VALVE_1:0:3") && text.contains("\nalone\n"), "{text}");
+        assert_eq!(taken.len(), 4);
+        assert!(text.contains("(admin \"Four words\""), "{text}");
+        assert_eq!(put_back_passwords(&text, &taken), ini);
+        // restored without the backup's passwords: the one here stays, quoted or not
+        let (_, mine) = strip_passwords("users.ini", "\"Boss\" \"mine\" \"abc\" \"a\"\n").unwrap();
+        let out = keep_own_passwords("users.ini", &text, &mine);
+        assert!(out.contains("\"Boss\" \"mine\"") && out.matches("mine").count() == 1, "{out}");
+    }
+
+    #[test]
+    fn a_restored_list_only_owns_its_plugins() {
+        let s = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<String>>();
+        let brought: HashSet<String> = ["addons/amxmodx/plugins/mine.amxx", "addons/amxmodx/scripting/source.sma", "addons/amxmodx/scripting/admin.sma"].map(String::from).into();
+        let here = |n: &str| ["admin", "mine", "old", "other"].contains(&n);
+        assert_eq!(trusted_plugins(&s(&["Mine", "source", "admin", "old", "other", "gone"]), &s(&["old"]), &brought, &here), s(&["Mine", "source", "old"]));
+    }
+
+    #[test]
     fn own_plugins_only() {
         let mine: HashSet<String> = ["mine".to_string(), "gamemodes".to_string(), "setups".to_string()].into_iter().collect();
         let setups: HashSet<String> = ["addons/amxmodx/plugins/setups.amxx".to_string()].into_iter().collect();
@@ -3440,6 +3516,28 @@ mod tests {
         assert!(rec.data.files["sound/zp/extra.wav"].backup.is_none());
         assert_eq!(std::fs::read_to_string(g.join("liblist.gam")).unwrap(), "valve");
         let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// No secret file here, under its old name or its new one, is ever replaced by a backup's:
+    /// each is left out altogether, or is the join file, which `files` writes itself.
+    #[test]
+    fn live_secrets_arent_replaced() {
+        use crate::gamesecrets::{FRIENDS, OWNER_PASSWORDS, RENAMED};
+        let names = RENAMED.iter().flat_map(|(old, new, _)| [*old, *new]).chain([OWNER_PASSWORDS, "friends.old.ini", "panel_rcon.old2.ini", "friends.cfg"]);
+        for n in names {
+            let path = format!("{DATA}{n}");
+            for p in [path.clone(), path.to_uppercase().replace(&DATA.to_uppercase(), DATA)] {
+                assert!(runtime(&p) || is_join_file(&p), "{p}");
+                assert!(checked(&item(&p, part_of(&p, false), "config")).is_none() || is_join_file(&p), "{p}");
+                for kind in ["custom", "pack", "mod", "studio"] {
+                    assert!(PARTS.iter().all(|(part, _)| checked(&item(&p, part, kind)).is_none()), "{p} as {kind}");
+                }
+            }
+        }
+        for n in [FRIENDS, "friends.json"] {
+            assert!(is_join_file(&format!("{DATA}{n}")));
+        }
+        assert!(!is_join_file("friends.ini") && !is_join_file(&format!("{DATA}x/friends.ini")));
     }
 
     #[test]
