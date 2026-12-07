@@ -1,0 +1,4 @@
+<html><head><style>body{background:#111;color:#ddd;font:14px Verdana,sans-serif;margin:14px}h3{color:#ff003c}b{color:#fff}</style></head><body>
+<h3>Base Builder commands</h3>
+<b>/guns</b> guns<br><b>/shop</b> shop<br><b>/klasa</b> your class<br><b>/zombi</b> zombie class<br><b>/budowniczy</b> builder class<br><b>/team</b> team up<br><b>/misje</b> missions<br><b>/nagroda</b> daily reward<br><b>/kopalnia</b> mine<br><b>/klan</b> clans<br><b>/kostium</b> costumes<br><b>/kolor</b> color your blocks<br><b>/respawn</b> respawn<br><b>/odblokuj</b> get unstuck<br><b>/help</b> ask an admin for help<br><b>/time</b> play time<br><b>/top</b>, <b>/rank</b> top lists<br><b>/konto</b> account and settings<br><b>/bind</b> keys<br><b>/regulamin</b> rules
+</body></html>

@@ -9,7 +9,7 @@ public logCreate(){
 	format(firstFolder, sizeof(firstFolder) - 1, "%s/%s", szDir, folderLogs);
 	
 	if(!dir_exists(firstFolder)){
-		log_amx("=== Stworzono glowny folder logow: %s ===", folderLogs);
+		log_amx("=== Made the main log folder: %s ===", folderLogs);
 		mkdir(firstFolder);
 	}
 
@@ -23,7 +23,7 @@ public logCreate(){
 		
 		mkdir(logFolder);
 		
-		log_amx("=== Stworzono folder logow: %s ===", foldersLogs[i]);
+		log_amx("=== Made a log folder: %s ===", foldersLogs[i]);
 	}
 	
 	
@@ -64,11 +64,11 @@ public logBB(id, type, const secondFile[], szText[], any:...){
 									.tdh:hover{background: #0e0e0e; padding: 6px; color: #fff;}\
 								</style>",accentMotdColor,accentMotdColor,accentMotdColor, accentMotdColor);
 								
-		iLen += format(gStyle[iLen], sizeof(gStyle)-iLen-1, "<p>Logi '%s' z dnia<b> %s</b></p><hr size=1 color=%s>",secondFile, szData, accentMotdColor);
+		iLen += format(gStyle[iLen], sizeof(gStyle)-iLen-1, "<p>'%s' log for<b> %s</b></p><hr size=1 color=%s>",secondFile, szData, accentMotdColor);
 		iLen += format(gStyle[iLen], sizeof(gStyle)-iLen-1, "<table>");	
 		
-		if(!error) iLen += format(gStyle[iLen], sizeof(gStyle)-iLen-1, "<tr><td><b>Godzina</b></td><td><b>Nazwa</b></td><td><b>IP</b></td><td><b>Tresc</b></td></tr>");
-		else iLen += format(gStyle[iLen], sizeof(gStyle)-iLen-1, "<tr><td><b>Godzina</b></td><td><b>Plik</b></td><td><b>Typ</b></td></tr>"); 
+		if(!error) iLen += format(gStyle[iLen], sizeof(gStyle)-iLen-1, "<tr><td><b>Time</b></td><td><b>Name</b></td><td><b>IP</b></td><td><b>What</b></td></tr>");
+		else iLen += format(gStyle[iLen], sizeof(gStyle)-iLen-1, "<tr><td><b>Time</b></td><td><b>File</b></td><td><b>Type</b></td></tr>"); 
 		
 		write_file(szDir, gStyle, 0);
 

@@ -39,7 +39,7 @@ public plugin_init()
 
 
 	// FIRE THE EVENT TO CREATE THIS SUPERHERO!
-	shCreateHero(gHeroName, "Iron Body", "Godmode in X sek on keydown", true, "colossus_level")
+	shCreateHero(gHeroName, "Iron Body", "God mode for a few seconds on keydown", true, "colossus_level")
 
 	// REGISTER EVENTS THIS HERO WILL RESPOND TO! (AND SERVER COMMANDS)
 	register_event("ResetHUD","newRound","b")

@@ -24,7 +24,7 @@ stock addCostumes(id, hat){
 	new type = typeHat(hat);
 	userHat[id][type] |= (1<< ( hat - 32 * type));
 	
-	logBB(id, LOG_COSTUME, "add", "otrzymal kostium: %s od: %s", costumesNames[hat][0], userName[id]);
+	logBB(id, LOG_COSTUME, "add", "got the costume: %s from: %s", costumesNames[hat][0], userName[id]);
 	
 	
 }
@@ -32,7 +32,7 @@ stock removeCostumes(id, hat){
 	new type = typeHat(hat);
 	userHat[id][type]  &= ~(1<< ( hat - 32 * type));
 	
-	logBB(id, LOG_COSTUME, "delete", "otrzymal kostium: %s od: %s", costumesNames[hat][0], userName[id]);
+	logBB(id, LOG_COSTUME, "delete", "got the costume: %s from: %s", costumesNames[hat][0], userName[id]);
 	
 }
 stock typeHat(i) return i >= 96 ? 3 : i >= 64 ? 2 : i >= 32 ? 1 : 0;
@@ -52,10 +52,10 @@ public globalMenuCostumes(id){
 		menuCostumes(id);
 		return;
 	}
-	new menu = menu_create("\r[BaseBuilder]\y Kostiumy!", "globalMenuCostumes_2");
+	new menu = menu_create("\r[BaseBuilder]\y Costumes!", "globalMenuCostumes_2");
 	
-	menu_additem(menu, "Twoje Kostiumy");
-	menu_additem(menu, "Wszystkie Kostiumy");
+	menu_additem(menu, "Your costumes");
+	menu_additem(menu, "All costumes");
 	
 	menu_display(id, menu, 0);
 }
@@ -75,15 +75,15 @@ public menuCostumes(id){
 	if(!is_user_connected(id)) return;
 	
 	new gText[512], iLen = 0;
-	iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "\r[BaseBuilder]\y Twoje Kostiumy!\d [ %d/%d ]^n^n",allunlockHat(id), MAXHAT);
+	iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "\r[BaseBuilder]\y Your costumes!\d [ %d/%d ]^n^n",allunlockHat(id), MAXHAT);
 	
 	if(userSelectHat[id] != -1)
-		iLen 	+=	format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dAktualny Kostium:\r %s^n", symbolsCustom[SYMBOL_DR_ARROW], costumesNames[userSelectHat[id]][0]);
-	else iLen 	+=	format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dAktualny Kostium:\r %s^n", symbolsCustom[SYMBOL_DR_ARROW], "Nie ubrane");
+		iLen 	+=	format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dWearing:\r %s^n", symbolsCustom[SYMBOL_DR_ARROW], costumesNames[userSelectHat[id]][0]);
+	else iLen 	+=	format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dWearing:\r %s^n", symbolsCustom[SYMBOL_DR_ARROW], "Nothing");
 	
 	if((userSelectNewHat[id] != userSelectHat[id])) 
-		iLen 	+=	format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dNowy Kostium:\r %s^n", symbolsCustom[SYMBOL_DR_ARROW], costumesNames[userSelectNewHat[id]][0]);
-	iLen 	+=	format(gText[iLen], sizeof(gText)-iLen-1, "^n\d\y Twoja lista kostiumow\w ");
+		iLen 	+=	format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dNext costume:\r %s^n", symbolsCustom[SYMBOL_DR_ARROW], costumesNames[userSelectNewHat[id]][0]);
+	iLen 	+=	format(gText[iLen], sizeof(gText)-iLen-1, "^n\d\y Your costumes\w ");
 		
 	new menu = menu_create(gText, "menuCostumes_2");
 	
@@ -102,7 +102,7 @@ public menuCostumes(id){
 		
 		selectHat[id][x++] = i;
 	}
-	if(!x) chatPrint(id, PREFIX_LINE, "Nie posiadasz kostiumow!");
+	if(!x) chatPrint(id, PREFIX_LINE, "You don't have any costumes!");
 	else menu_display(id, menu, menuPage[id][0]/7);
 	
 }
@@ -127,17 +127,17 @@ public infoCostumes(id){
 	new hat = userVarMenu[id];
 	new gText[512], iLen;
 
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\r[BaseBuilder]\y Informacje o Kostiumie!^n^n");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\r[BaseBuilder]\y About this costume^n^n");
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dKostium:\r %s^n", symbolsCustom[SYMBOL_DR_ARROW],costumesNames[hat][0]);
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dCostume:\r %s^n", symbolsCustom[SYMBOL_DR_ARROW],costumesNames[hat][0]);
 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dBonus:\r %s^n", symbolsCustom[SYMBOL_DR_ARROW],costumesNames[hat][1]);
 	
-	if(userSelectHat[id] != -1) iLen 	+=	format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dAktualnie ubrany masz:\r %s^n", symbolsCustom[SYMBOL_DR_ARROW], costumesNames[userSelectHat[id]][0]);
+	if(userSelectHat[id] != -1) iLen 	+=	format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dYou're wearing:\r %s^n", symbolsCustom[SYMBOL_DR_ARROW], costumesNames[userSelectHat[id]][0]);
 	
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r1. Zaloz");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r1. Wear it");
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r2.\y Wroc");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r2.\y Back");
 
 	showMenu(id, B1 | B2  , gText, -1, "infoCostumes"  );
 	return PLUGIN_CONTINUE;
@@ -151,14 +151,14 @@ public infoCostumes_2(id, item){
 		case 0:{
 			if( userSelectHat[id] != hat ){
 				if( buildTime || prepTime ){
-					chatPrint(id, PREFIX_LINE, "Twoj nowy kostium:^3 %s", costumesNames[hat][0] );
+					chatPrint(id, PREFIX_LINE, "Your new costume:^3 %s", costumesNames[hat][0] );
 								
 					userSelectHat[id] = hat;
 					userSelectNewHat[id] = hat;
 					chechHat(id, hat);
 				}else{
 					userSelectNewHat[id] = hat;
-					chatPrint(id, PREFIX_LINE, "Twoj kostium zmieni sie po odrodzeniu na:^3 %s",  costumesNames[hat][0]  );
+					chatPrint(id, PREFIX_LINE, "When you respawn, your costume will be:^3 %s",  costumesNames[hat][0]  );
 				}
 							
 			} else {
@@ -166,11 +166,11 @@ public infoCostumes_2(id, item){
 					userSelectHat[id] = -1;
 					userSelectNewHat[id] = -1;
 					removeHat(id);
-					chatPrint(id, PREFIX_LINE, "Zdjales kostium"); 
+					chatPrint(id, PREFIX_LINE, "You took the costume off"); 
 				} else {
 					if(userSelectHat[id] == hat){
-						chatPrint(id, PREFIX_LINE, "Aktualnie masz to ubrane!"); 
-						chatPrint(id, PREFIX_LINE, "Zdejmowac kostiumy mozesz tylko podczas^3 budowania^1 i^3 przygotowania!"); 
+						chatPrint(id, PREFIX_LINE, "You're wearing that already!"); 
+						chatPrint(id, PREFIX_LINE, "You can only take costumes off during^3 build^1 and^3 prep time!"); 
 					}
 				}
 			}
@@ -184,11 +184,11 @@ public menuCostumesAll(id){
 	
 	if(!is_user_connected(id)) return;
 	
-	new gText[128], menu = menu_create("\r[BaseBuilder]\y Kostiumy!", "menuCostumesAll_2");
+	new gText[128], menu = menu_create("\r[BaseBuilder]\y Costumes!", "menuCostumesAll_2");
 	
 	for(new i = 0; i < MAXHAT; i ++){
 		
-		format(gText, sizeof(gText), "%s^t%s\d |\w ID TYPE:\r %d", costumesNames[i][0], hasCostumes(id, i) ? "\r[ Posiadasz ]" : "", typeHat(i));
+		format(gText, sizeof(gText), "%s^t%s\d |\w ID TYPE:\r %d", costumesNames[i][0], hasCostumes(id, i) ? "\r[ Yours ]" : "", typeHat(i));
 		menu_additem(menu, gText);
 		
 	}
@@ -204,9 +204,9 @@ public menuCostumesAll_2(id, menu, item){
 	
 	if(hasCostumes(id, item)){
 		removeCostumes(id, item);
-		chatPrint(id, PREFIX_NORMAL, "Usunales sobie kostuim: %s", costumesNames[item][0]);
+		chatPrint(id, PREFIX_NORMAL, "You took away your costume: %s", costumesNames[item][0]);
 	} else {
-		chatPrint(id, PREFIX_NORMAL, "Dodales sobie kostuim: %s", costumesNames[item][0]);
+		chatPrint(id, PREFIX_NORMAL, "You gave yourself the costume: %s", costumesNames[item][0]);
 		addCostumes(id, item);
 	}
 	menuCostumesAll(id);

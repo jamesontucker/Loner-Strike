@@ -28,24 +28,24 @@ public adminLockBlock(id){
 	if( !has_flag(id, "a" ) ) return 0;
 		
 	new gText[128], iLen;
-	iLen = format(gText[iLen], sizeof(gText)-iLen-1, "Menu Blokow");
+	iLen = format(gText[iLen], sizeof(gText)-iLen-1, "Block menu");
 	iLen = format(gText[iLen], sizeof(gText)-iLen-1, "\d^nOffset: %d",cloneBlockOffset);
 	new menu=menu_create(gText, "adminLockBlock_2");
-	menu_additem(menu, "Zablokuj/Odblokuj klocek");	
-	menu_additem(menu, "Usun blok");
-	menu_additem(menu, "Zapisz");
-	menu_additem(menu, "Wczytaj");	
-	menu_additem(menu, "Zresetuj");
-	format(gText, sizeof(gText), "Zmien offset: %d",cloneBlockOffset);
+	menu_additem(menu, "Lock/unlock a block");	
+	menu_additem(menu, "Remove a block");
+	menu_additem(menu, "Save");
+	menu_additem(menu, "Load");	
+	menu_additem(menu, "Reset");
+	format(gText, sizeof(gText), "Change the offset: %d",cloneBlockOffset);
 	menu_additem(menu, gText);
 	if( !userBlockStart[id][0] )
-		menu_additem(menu, "Zaznacz klocek");
-	else menu_additem(menu, "Polacz klocki");
-	menu_additem(menu, "Odwroc vec");
-	menu_additem(menu, "Wyzeruj vec");
+		menu_additem(menu, "Select a block");
+	else menu_additem(menu, "Join the blocks");
+	menu_additem(menu, "Flip vec");
+	menu_additem(menu, "Zero vec");
 	format(gText, sizeof(gText),"ExtraClone:%s", extraClone?"\rON":"\dOFF");
 	menu_additem(menu, gText);
-	menu_additem(menu, "Usun czas");
+	menu_additem(menu, "Delete timer");
 
 	menu_display(id,menu,0);
 	return 1;
@@ -65,13 +65,13 @@ public adminLockBlock_2(id, menu, item){
 			get_user_aiming(id, ent, body);
 			
 			if( !pev_valid(ent) ){
-				chatPrint(id, PREFIX_LINE, "Najedz na cos");
+				chatPrint(id, PREFIX_LINE, "Aim at something");
 				adminLockBlock(id);			
 				return PLUGIN_HANDLED;
 			}
 			if( !canBeMoved(id, ent) ){		
 				
-				chatPrint(id, PREFIX_LINE, "Tego nie wolno");	
+				chatPrint(id, PREFIX_LINE, "Not that one");	
 				adminLockBlock(id);			
 				return PLUGIN_HANDLED;
 			}
@@ -81,7 +81,7 @@ public adminLockBlock_2(id, menu, item){
 					set_pev(ent,pev_rendercolor, Float:{163.0, 1.0, 37.0} );
 					set_pev(ent,pev_renderamt, 240.0 );	
 					setLock(ent, 1);
-					chatPrint(id, PREFIX_LINE, "Zablokowano [^4%d^1]", ent);
+					chatPrint(id, PREFIX_LINE, "Locked [^4%d^1]", ent);
 					set_task(0.5, "removeColor", ent);
 				}
 				case 1:{					
@@ -89,7 +89,7 @@ public adminLockBlock_2(id, menu, item){
 					set_pev(ent,pev_rendercolor, Float:{37.0, 167.0, 1.0} );
 					set_pev(ent,pev_renderamt, 240.0 );
 					delLock(ent);
-					chatPrint(id, PREFIX_LINE, "Odblokowano [^4%d^1]", ent);
+					chatPrint(id, PREFIX_LINE, "Unlocked [^4%d^1]", ent);
 					set_task(0.5, "removeColor", ent);
 				}
 			}		
@@ -101,12 +101,12 @@ public adminLockBlock_2(id, menu, item){
 			if( ent == 0 ) return PLUGIN_HANDLED;
 				
 			if( !pev_valid(ent) ){
-				chatPrint(id, PREFIX_LINE, "Najedz na cos");	
+				chatPrint(id, PREFIX_LINE, "Aim at something");	
 				adminLockBlock(id);
 				return PLUGIN_HANDLED;
 			}
 			if( !canBeMoved(id, ent) ){	
-				chatPrint(id, PREFIX_LINE, "Tego nie wolno");	
+				chatPrint(id, PREFIX_LINE, "Not that one");	
 				adminLockBlock(id);	
 				return PLUGIN_HANDLED;
 			}
@@ -114,11 +114,11 @@ public adminLockBlock_2(id, menu, item){
 		}
 		case 2:{
 			saveCloneBlock();
-			chatPrint(id, PREFIX_LINE, "Zapisano Bloki");
+			chatPrint(id, PREFIX_LINE, "Blocks saved");
 		}
 		case 3:{
 			loadCloneBlock();
-			chatPrint(id, PREFIX_LINE, "Wczytano Bloki");	
+			chatPrint(id, PREFIX_LINE, "Blocks loaded");	
 		}
 		case 4:{
 			new file = fopen(szFile, "wt");	
@@ -132,7 +132,7 @@ public adminLockBlock_2(id, menu, item){
 			new ent, body;
 			get_user_aiming(id, ent, body);
 			if( !ent ){
-				chatPrint(id, PREFIX_LINE, "Najedz na cos");
+				chatPrint(id, PREFIX_LINE, "Aim at something");
 				adminLockBlock(id);
 				return PLUGIN_CONTINUE;
 			}
@@ -167,7 +167,7 @@ public adminLockBlock_2(id, menu, item){
 					
 					BeamLight(userBlockConnectOrigin[0], userBlockConnectOrigin[1], spriteBeam, 0, 0, 20, 10, 0, 255, 128, 75, 255, 255);
 	
-					chatPrint(id, PREFIX_LINE, "Bloki zostaly polaczone");
+					chatPrint(id, PREFIX_LINE, "The blocks are joined");
 					adminLockBlock(id);
 				
 					userBlockConnect[id] = 0;
@@ -178,7 +178,7 @@ public adminLockBlock_2(id, menu, item){
 		}
 		case 7:{
 			if( userBlockConnect[id] == 0){				
-				chatPrint(id, PREFIX_LINE, "Schowek jest pusty");
+				chatPrint(id, PREFIX_LINE, "The clipboard is empty");
 				adminLockBlock(id);
 				return PLUGIN_CONTINUE;
 			}
@@ -197,7 +197,7 @@ public adminLockBlock_2(id, menu, item){
 		}
 		case 8:{
 			if( userBlockConnect[id] == 0){				
-				chatPrint(id, PREFIX_LINE, "Schowek jest pusty");
+				chatPrint(id, PREFIX_LINE, "The clipboard is empty");
 				adminLockBlock(id);
 				return PLUGIN_CONTINUE;
 			}
@@ -234,7 +234,7 @@ public rotateBlock(id){
 		new entNew 	= entity_get_int(ent, EV_INT_team);
 		if( entNew == 0 ){
 			set_dhudmessage(255, 42, 85, -1.0, 0.65, 0, 6.0, 12.0);
-			show_dhudmessage(id, " Nie mozna tego obrocic ");
+			show_dhudmessage(id, " That can't be turned ");
 			return;
 		}	
 		new entNext 	= entity_get_int(entNew, EV_INT_team);
@@ -271,8 +271,8 @@ public cloneBlockFolder(){
 	get_configsdir(szDir, sizeof(szDir));	
 	
 	new cloneBlock[][][] = {
-		{ "Offsetu", 	"CloneOffset" },
-		{ "Klonowania", "CloneBlock" }
+		{ "for the offset", 	"CloneOffset" },
+		{ "for cloning", "CloneBlock" }
 		
 	};
 	
@@ -283,7 +283,7 @@ public cloneBlockFolder(){
 		format(firstFolder, sizeof(firstFolder) - 1, "%s/%s", szDir, cloneBlock[i][1]);
 	
 		if(!dir_exists(firstFolder)){
-			log_amx("=== Stworzono glowny folder %s: %s ===", cloneBlock[i][0], cloneBlock[i][1]);
+			log_amx("=== Made the main folder %s: %s ===", cloneBlock[i][0], cloneBlock[i][1]);
 			mkdir(firstFolder);
 		}
 	}

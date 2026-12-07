@@ -32,13 +32,13 @@ public plugin_init_sql(){
 	connection = SQL_Connect(sql, errorNum, error, sizeof(error));
 
 	if (errorNum) {
-		log_amx("[SQL-LOG] Blad zapytania.[%d] %s", errorNum, error);
+		log_amx("[SQL-LOG] Query error.[%d] %s", errorNum, error);
 		sql = Empty_Handle;
 		set_task(5.0, "plugin_init_sql");
 		return;
 	}
 	
-	log_amx("Polaczono z baza danych");
+	log_amx("Connected to the database");
 
 	new queryData[1536];
 	new Handle:query;
@@ -175,7 +175,7 @@ public loadStatsSql(id, typeLoad){
 	if(is_user_hltv(id)) return PLUGIN_CONTINUE;
 		
 	if (!sqlConnected) {
-		log_amx("[SQL-LOG] Brak polaczenia");
+		log_amx("[SQL-LOG] No connection");
 		return PLUGIN_CONTINUE;
 	}
 	new queryData[256];
@@ -315,8 +315,8 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 
 	
 	if (failState){
-		if (failState == TQUERY_CONNECT_FAILED)  log_amx("[SQL-LOG] Nie mozna polaczyc si� z baz� danych SQL. Blad: %s (%d)", error, errorNum);
-		else if (failState == TQUERY_QUERY_FAILED)log_amx("[SQL-LOG] Zapytanie watkowe nie powiodlo sie. Blad: %s (%d)", error, errorNum);
+		if (failState == TQUERY_CONNECT_FAILED)  log_amx("[SQL-LOG] Couldn't connect to the SQL database. Error: %s (%d)", error, errorNum);
+		else if (failState == TQUERY_QUERY_FAILED)log_amx("[SQL-LOG] A threaded query failed. Error: %s (%d)", error, errorNum);
 		return PLUGIN_HANDLED;
 	}	
 	
@@ -359,7 +359,7 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 					
 					if( equal(szSavedIP, szIp ) && equal(szSavedSID, szSid ) ){	
 						userLogged[id]=true;
-						chatPrint(id, PREFIX_NORMAL, "Zostales zalogowany automatycznie!");
+						chatPrint(id, PREFIX_NORMAL, "You were logged in automatically!");
 					}else{
 						userLogged[id]=false;								
 					}
@@ -426,10 +426,10 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 									b{color:%s; text-shadow: 0 0 5px %s;}\
 								</style>",accentMotdColor,accentMotdColor,accentMotdColor);
 			
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<p>TOP 10 graczy!</p><hr size=1 color=%s>",accentMotdColor);
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<p>TOP 10 players!</p><hr size=1 color=%s>",accentMotdColor);
 				
 			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<table style=^"margin-top: 20px;margin-left: auto;margin-right: auto;width:710%^">");	
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<tr><td><b>#</b></td><td><b>Nazwa</b></td><td><b>Zabici</b></td><td><b>Zgony</b></td><td><b>Punkty</b></td><td><b>Stosunek</b></td></tr></br>");
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<tr><td><b>#</b></td><td><b>Name</b></td><td><b>Kills</b></td><td><b>Deaths</b></td><td><b>Points</b></td><td><b>Ratio</b></td></tr></br>");
 			
 			
 			while(SQL_MoreResults(query)){	
@@ -455,7 +455,7 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 				
 			}
 			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "</table>");
-			show_motd(id, gText, "Top 10 Graczy");
+			show_motd(id, gText, "Top 10 players");
 
 		}
 		case 2:{
@@ -463,7 +463,7 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 			rank = SQL_ReadResult(query, SQL_FieldNameToNum(query, "rank")) + 1;
 			count = SQL_ReadResult(query, SQL_FieldNameToNum(query, "count")); 
     
-			chatPrint(id, PREFIX_LINE, "Twoj ranking:^3 %d/%d^4 |^1 Twoje punkty:^3 %d^4 |^1 Kile:^3 %d^4 /^1 Dedy:^3 %d",rank,count,  userPoints[id] ,userKills[id], userDeaths[id] );
+			chatPrint(id, PREFIX_LINE, "Your rank:^3 %d/%d^4 |^1 Points:^3 %d^4 |^1 Kills:^3 %d^4 /^1 Deaths:^3 %d",rank,count,  userPoints[id] ,userKills[id], userDeaths[id] );
 		}
 		case 3:{
 			static szTime, szName[33];		
@@ -478,13 +478,13 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 									b{color:%s; text-shadow: 0 0 5px %s;}\
 								</style>",accentMotdColor,accentMotdColor,accentMotdColor);
 							
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<p>Twoj laczny czas na serwerze</p>");
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<p><b>%d</b> godz <b>%s%d</b> min<b> %s%d</b> sek</p>",playedTime(id)/HOUR, (playedTime(id)/MINUTE)<10?"0":"",playedTime(id)/MINUTE%MINUTE, playedTime(id)%MINUTE<10?"0":"", playedTime(id)%MINUTE);
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<p>Your time on the server</p>");
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<p><b>%d</b> h <b>%s%d</b> min<b> %s%d</b> s</p>",playedTime(id)/HOUR, (playedTime(id)/MINUTE)<10?"0":"",playedTime(id)/MINUTE%MINUTE, playedTime(id)%MINUTE<10?"0":"", playedTime(id)%MINUTE);
 			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<hr size=1 color=%s>", accentMotdColor);
 			
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<p>TOP 10 graczy!</p><hr size=1 color=%s>", accentMotdColor);
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<p>TOP 10 players!</p><hr size=1 color=%s>", accentMotdColor);
 			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<table style=^"margin-top: 20px;margin-left: auto;margin-right: auto;width:710%^">");	
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<tr><td><b>#</b></td><td><b>Nazwa</b></td><td><b>Czas</b></td></tr></br>");
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<tr><td><b>#</b></td><td><b>Name</b></td><td><b>Time</b></td></tr></br>");
 			
 			while(SQL_MoreResults(query)){	
 				top ++;
@@ -498,14 +498,14 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 				replace_all(szName, sizeof(szName), "%", "%%");	
 				
 				if(szTime > 0)
-				iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<tr><td>%d</td><td>%s</td><td>%d<b> godz</b> %s%d<b> min</b> %s%d<b> sek</b></td></tr>",top, szName,szTime/HOUR, (szTime/MINUTE)<10?"0":"",szTime/MINUTE%MINUTE,szTime%MINUTE<10?"0":"", szTime%MINUTE);
+				iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<tr><td>%d</td><td>%s</td><td>%d<b> h</b> %s%d<b> min</b> %s%d<b> s</b></td></tr>",top, szName,szTime/HOUR, (szTime/MINUTE)<10?"0":"",szTime/MINUTE%MINUTE,szTime%MINUTE<10?"0":"", szTime%MINUTE);
 				
 				SQL_NextRow(query);
 				
 			}
 			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "</table>");
 			
-			show_motd(id, gText, "Info Czasu");
+			show_motd(id, gText, "Play time");
 
 		}
 		case 4:{
@@ -570,9 +570,9 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 									b{color:%s; text-shadow: 0 0 5px %s;}\
 							</style>",accentMotdColor,accentMotdColor,accentMotdColor);		
 											
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<p>Top 10 Klanow!</p><hr size=1 color=%s>",accentMotdColor);
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<p>Top 10 clans!</p><hr size=1 color=%s>",accentMotdColor);
 			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<table style=^"margin-top: 20px;margin-left: auto;margin-right: auto;width:710%^">");	
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<tr><td><b>#</b></td><td><b>Nazwa</b></td><td><b>Czlonkowie</b></td><td><b>Poziom</b></td><td><b>Zabojstwa</b></td><td><b>Data Zalozenia</b></td></tr></br>");
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<tr><td><b>#</b></td><td><b>Name</b></td><td><b>Members</b></td><td><b>Level</b></td><td><b>Kills</b></td><td><b>Started</b></td></tr></br>");
 					
 					
 			while(SQL_MoreResults(query)){	
@@ -597,7 +597,7 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 					
 			}
 			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "</table>");
-			show_motd(id, gText, "Top 10 Klanow");
+			show_motd(id, gText, "Top 10 clans");
 		}
 		case 6:{
 			static nugget, szName[33];		
@@ -614,9 +614,9 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 									b{color:%s; text-shadow: 0 0 5px %s;}\
 							</style>",accentMotdColor,accentMotdColor,accentMotdColor);		
 											
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<p>Lista Wplacajacych!</p><hr size=1 color=%s>",accentMotdColor);
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<p>Who put in what!</p><hr size=1 color=%s>",accentMotdColor);
 			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<table style=^"margin-top: 20px;margin-left: auto;margin-right: auto;width:710%^">");
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<tr><td><b>#</b></td><td><b>Nazwa</b></td><td><b>Brylki</b></td></tr></br>");
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "<tr><td><b>#</b></td><td><b>Name</b></td><td><b>Nuggets</b></td></tr></br>");
 					
 					
 			while(SQL_MoreResults(query)){	
@@ -636,13 +636,13 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 					
 			}
 			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "</table>");
-			show_motd(id, gText, "Lista Wplacajacych");
+			show_motd(id, gText, "Who put in what");
 		}
 		case 7:{
 			static gText[128], clanName[33], szName[33], count;
 			clanName = "", count = 0;
 			
-			format(gText, sizeof(gText), "\r[BaseBuilder]\y Lista Klanow!\d ");
+			format(gText, sizeof(gText), "\r[BaseBuilder]\y All clans!\d ");
 			new menu = menu_create(gText, "listClanMenu_2");
 		
 			while (SQL_MoreResults(query)) {
@@ -650,7 +650,7 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 				SQL_ReadResult(query, SQL_FieldNameToNum(query, "clan"), 	clanName, 	sizeof(clanName));
 				SQL_ReadResult(query, SQL_FieldNameToNum(query, "name"), 	szName, 		sizeof(szName));
 			
-				format(gText, sizeof(gText), "\d%s \w |\y Przywodca:\r %s", clanName, szName);
+				format(gText, sizeof(gText), "\d%s \w |\y Leader:\r %s", clanName, szName);
 				
 				menu_additem(menu, gText );
 		
@@ -659,17 +659,17 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 				SQL_NextRow(query);
 			}
 		
-			menu_setprop(menu, MPROP_BACKNAME, "Poprzednie");
-			menu_setprop(menu, MPROP_NEXTNAME, "Nastepne");
-			menu_setprop(menu, MPROP_EXITNAME, "Wyjscie");
+			menu_setprop(menu, MPROP_BACKNAME, "Back");
+			menu_setprop(menu, MPROP_NEXTNAME, "More");
+			menu_setprop(menu, MPROP_EXITNAME, "Exit");
 		
 			if (!count) {
 				menu_destroy(menu);
-				chatPrint(id, PREFIX_NORMAL,"Nie ma zadnego klanu!");
+				chatPrint(id, PREFIX_NORMAL,"There are no clans!");
 			} else menu_display(id, menu, 0);
 		}
 		case 8:{
-			new itemData[64], szName[33], status, menu = menu_create("\r[BaseBuilder]\y Zarzadzaj Czlonkami", "memberMenu_2");
+			new itemData[64], szName[33], status, menu = menu_create("\r[BaseBuilder]\y Manage members", "memberMenu_2");
 	
 			while (SQL_MoreResults(query)) {
 				SQL_ReadResult(query, SQL_FieldNameToNum(query, "name"), szName, sizeof(szName));
@@ -679,9 +679,9 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 				format(itemData, sizeof(itemData), "%s#%d", szName, status);
 				
 				switch (status) {
-					case STATUS_MEMBER: add(szName, sizeof(szName), " \d[Czlonek]");
-					case STATUS_DEPUTY: add(szName, sizeof(szName), " \y[Zastepca]");
-					case STATUS_LEADER: add(szName, sizeof(szName), " \r[Przywodca]");
+					case STATUS_MEMBER: add(szName, sizeof(szName), " \d[Member]");
+					case STATUS_DEPUTY: add(szName, sizeof(szName), " \y[Deputy]");
+					case STATUS_LEADER: add(szName, sizeof(szName), " \r[Leader]");
 				}
 				
 				menu_additem(menu, szName, itemData);
@@ -689,9 +689,9 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 				SQL_NextRow(query);
 			}
 			
-			menu_setprop(menu, MPROP_EXITNAME, "Wyjscie");
-			menu_setprop(menu, MPROP_BACKNAME, "Poprzednie");
-			menu_setprop(menu, MPROP_NEXTNAME, "Nastepne");
+			menu_setprop(menu, MPROP_EXITNAME, "Exit");
+			menu_setprop(menu, MPROP_BACKNAME, "Back");
+			menu_setprop(menu, MPROP_NEXTNAME, "More");
 			
 			menu_display(id, menu, 0);
 		}
@@ -705,7 +705,7 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 			new count = 0;
 			
 			
-			new menu = menu_create( formatm("\r[BaseBuilder]\y Ostrzezenia Gracza:\r %s\d [\w%d\d/\w%d\d]", userName[target], userWarningAmount[id], MAXWAR), "warningList_2" );
+			new menu = menu_create( formatm("\r[BaseBuilder]\y Warnings of\r %s\d [\w%d\d/\w%d\d]", userName[target], userWarningAmount[id], MAXWAR), "warningList_2" );
 			
 			new szInfo[2][MAXLEN];
 			
@@ -732,14 +732,14 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 			
 			}
 			
-			menu_setprop(menu, MPROP_EXITNAME, "Wyjscie");
-			menu_setprop(menu, MPROP_BACKNAME, "Poprzednie");
-			menu_setprop(menu, MPROP_NEXTNAME, "Nastepne");
+			menu_setprop(menu, MPROP_EXITNAME, "Exit");
+			menu_setprop(menu, MPROP_BACKNAME, "Back");
+			menu_setprop(menu, MPROP_NEXTNAME, "More");
 			
 			if(!count) {
 				menu_destroy(menu);
 				warningInfo(id);
-				chatPrint(id, PREFIX_LINE, "Gracz nie posiada rzadnych ostrzezen!");
+				chatPrint(id, PREFIX_LINE, "That player has no warnings!");
 			} else menu_display(id, menu, 0 );
 			
 			
@@ -790,9 +790,9 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 									b{color:%s; text-shadow: 0 0 5px %s;}\
 							</style>",accentMotdColor,accentMotdColor,accentMotdColor);		
 											
-			iLen += format(gText[iLen], sizeText, "<p>TOP 10 najwiekszych poziomow Postaci!</p><hr size=1 color=%s>",accentMotdColor);
+			iLen += format(gText[iLen], sizeText, "<p>TOP 10 player levels!</p><hr size=1 color=%s>",accentMotdColor);
 			iLen += format(gText[iLen], sizeText, "<table style=^"margin-top: 20px;margin-left: auto;margin-right: auto;width:710%^">");	
-			iLen += format(gText[iLen], sizeText, "<tr><td><b>#</b></td><td><b>Nazwa</b></td><td><b>Poziom</b></td><td><b>XP</b></td></tr></br>");
+			iLen += format(gText[iLen], sizeText, "<tr><td><b>#</b></td><td><b>Name</b></td><td><b>Level</b></td><td><b>XP</b></td></tr></br>");
 					
 					
 			while(SQL_MoreResults(query)){	
@@ -813,7 +813,7 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 					
 			}
 			iLen += format(gText[iLen], sizeText, "</table>");
-			show_motd(id, gText, "Top 10 Postaci");
+			show_motd(id, gText, "Top 10 levels");
 		}
 		case 14:{
 			
@@ -830,9 +830,9 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 									b{color:%s; text-shadow: 0 0 5px %s;}\
 							</style>",accentMotdColor,accentMotdColor,accentMotdColor);		
 											
-			iLen += format(gText[iLen], sizeText, "<p>TOP 10 najwiekszych poziomow Klas!</p><hr size=1 color=%s>",accentMotdColor);
+			iLen += format(gText[iLen], sizeText, "<p>TOP 10 class levels!</p><hr size=1 color=%s>",accentMotdColor);
 			iLen += format(gText[iLen], sizeText, "<table style=^"margin-top: 20px;margin-left: auto;margin-right: auto;width:710%^">");	
-			iLen += format(gText[iLen], sizeText, "<tr><td><b>#</b></td><td><b>Nazwa</b></td><td><b>Klasa</b></td><td><b>Poziom</b></td><td><b>XP</b></td></tr></br>");
+			iLen += format(gText[iLen], sizeText, "<tr><td><b>#</b></td><td><b>Name</b></td><td><b>Class</b></td><td><b>Level</b></td><td><b>XP</b></td></tr></br>");
 					
 					
 			while(SQL_MoreResults(query)){	
@@ -854,7 +854,7 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 					
 			}
 			iLen += format(gText[iLen], sizeText, "</table>");
-			show_motd(id, gText, "Top 10 Klas");
+			show_motd(id, gText, "Top 10 classes");
 		}
 		case 15:{
 			
@@ -871,9 +871,9 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 									b{color:%s; text-shadow: 0 0 5px %s;}\
 							</style>",accentMotdColor,accentMotdColor,accentMotdColor);		
 											
-			iLen += format(gText[iLen], sizeText, "<p>TOP 10 najwiekszych Obrazen!</p><hr size=1 color=%s>",accentMotdColor);
+			iLen += format(gText[iLen], sizeText, "<p>TOP 10 damage!</p><hr size=1 color=%s>",accentMotdColor);
 			iLen += format(gText[iLen], sizeText, "<table style=^"margin-top: 20px;margin-left: auto;margin-right: auto;width:710%^">");
-			iLen += format(gText[iLen], sizeText, "<tr><td><b>#</b></td><td><b>Nazwa</b></td><td><b>Obrazenia</b></td></tr></br>");
+			iLen += format(gText[iLen], sizeText, "<tr><td><b>#</b></td><td><b>Name</b></td><td><b>Damage</b></td></tr></br>");
 					
 					
 			while(SQL_MoreResults(query)){	
@@ -892,7 +892,7 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 					
 			}
 			iLen += format(gText[iLen], sizeText, "</table>");
-			show_motd(id, gText, "Top 10 Obrazen");
+			show_motd(id, gText, "Top 10 damage");
 		}
 		case 16:{
 
@@ -900,22 +900,22 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 			new count = SQL_ReadResult(query, SQL_FieldNameToNum(query, "count"));
 			
 			
-			new menu = menu_create(formatm("\r[BaseBuilder]\y Topka Serwerowa"), "topMenu_2");
+			new menu = menu_create(formatm("\r[BaseBuilder]\y Server top lists"), "topMenu_2");
 	
-			menu_additem(menu, formatm("Twoj Rank\d [\r %d\y /\r %d\d ]", rank, count));
-			menu_additem(menu, "Top 10 Punktow");
-			menu_additem(menu, "Top 10 Czasu");
-			menu_additem(menu, "Top 10 Postaci");
-			menu_additem(menu, "Top 10 Klas");
-			menu_additem(menu, "Top 10 Obrazen");
-			menu_additem(menu, "Top 10 Klanow");
-			menu_additem(menu, "Top 10 Zabojst Bronia");
+			menu_additem(menu, formatm("Your rank\d [\r %d\y /\r %d\d ]", rank, count));
+			menu_additem(menu, "Top 10 points");
+			menu_additem(menu, "Top 10 play time");
+			menu_additem(menu, "Top 10 levels");
+			menu_additem(menu, "Top 10 classes");
+			menu_additem(menu, "Top 10 damage");
+			menu_additem(menu, "Top 10 clans");
+			menu_additem(menu, "Top 10 gun kills");
 		
 			menu_display(id, menu, 0);
 		
-			menu_setprop(menu, MPROP_EXITNAME, "Wyjscie");
-			menu_setprop(menu, MPROP_BACKNAME, "Poprzednie");
-			menu_setprop(menu, MPROP_NEXTNAME, "Nastepne");
+			menu_setprop(menu, MPROP_EXITNAME, "Exit");
+			menu_setprop(menu, MPROP_BACKNAME, "Back");
+			menu_setprop(menu, MPROP_NEXTNAME, "More");
 			
 		}
 		case 17:{
@@ -952,9 +952,9 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 									b{color:%s; text-shadow: 0 0 5px %s;}\
 							</style>",accentMotdColor,accentMotdColor,accentMotdColor);		
 											
-			iLen += format(gText[iLen], sizeText, "<p>TOP 10 Zabojst Bronia!</p><hr size=1 color=%s>",accentMotdColor);
+			iLen += format(gText[iLen], sizeText, "<p>TOP 10 gun kills!</p><hr size=1 color=%s>",accentMotdColor);
 			iLen += format(gText[iLen], sizeText, "<table style=^"margin-top: 20px;margin-left: auto;margin-right: auto;width:710%^">");
-			iLen += format(gText[iLen], sizeText, "<tr><td><b>#</b></td><td><b>Nazwa</b></td><td><b>Bron</b></td><td><b>Zabojstwa</b></td><td><b>Hs</b></td></tr></br>");
+			iLen += format(gText[iLen], sizeText, "<tr><td><b>#</b></td><td><b>Name</b></td><td><b>Gun</b></td><td><b>Kills</b></td><td><b>Hs</b></td></tr></br>");
 					
 					
 			while(SQL_MoreResults(query)){	
@@ -979,7 +979,7 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 					
 			}
 			iLen += format(gText[iLen], sizeText, "</table>");
-			show_motd(id, gText, "TOP 10 Zabojst Bronia");
+			show_motd(id, gText, "TOP 10 gun kills");
 		}
 		case 19:{
 			new muteName[33];
@@ -1115,8 +1115,8 @@ public saveInsert(id, typeSave, typeSlot){
 }
 public saveStatsHandlerSql(failState, Handle:query, error[], errorNum, data[], dataSize){
 	if (failState){
-		if (failState == TQUERY_CONNECT_FAILED) log_amx("[SQL-LOG] Nie mozna polaczyc si� z baz� danych SQL. Blad: %s (%d)", error, errorNum);
-		else if (failState == TQUERY_QUERY_FAILED) log_amx("[SQL-LOG] Zapytanie watkowe nie powiodlo sie. Blad: %s (%d)", error, errorNum);
+		if (failState == TQUERY_CONNECT_FAILED) log_amx("[SQL-LOG] Couldn't connect to the SQL database. Error: %s (%d)", error, errorNum);
+		else if (failState == TQUERY_QUERY_FAILED) log_amx("[SQL-LOG] A threaded query failed. Error: %s (%d)", error, errorNum);
 		return PLUGIN_HANDLED;
 	}
 	return PLUGIN_CONTINUE;

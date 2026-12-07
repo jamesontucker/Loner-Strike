@@ -32,12 +32,12 @@ public mainMenuAdmin(id){
 	
 	new gText[1756], iLen;
 
-	iLen = format(gText[iLen], sizeof(gText)-iLen-1, "\r[BaseBuilder]\y Menu Admina:^n");
+	iLen = format(gText[iLen], sizeof(gText)-iLen-1, "\r[BaseBuilder]\y Admin menu:^n");
 
 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r1.\y NoClip:\w [ %s%s\w ]", userNoClip[id] ? "\r" : "\d", symbolsCustom[SYMBOL_DOT]);
 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r2.\y GodMod:\w [ %s%s\w ]", userGodMod[id] ? "\r" : "\d", symbolsCustom[SYMBOL_DOT]);
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r3.\y Budowanie:\w [ %s%s\w ]", userAllowBuild[id] ? "\r" : "\d",symbolsCustom[SYMBOL_DOT]);
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r4.\y Odpychanie:\w [ %s%s\w ]^n", userPush[id] ? "\r" : "\d", symbolsCustom[SYMBOL_DOT]);
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r3.\y Build:\w [ %s%s\w ]", userAllowBuild[id] ? "\r" : "\d",symbolsCustom[SYMBOL_DOT]);
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r4.\y Push:\w [ %s%s\w ]^n", userPush[id] ? "\r" : "\d", symbolsCustom[SYMBOL_DOT]);
 	
 	new iNum = 0;
 	for( new i = 0; i < sizeof(needHelp); i ++ ){
@@ -46,17 +46,17 @@ public mainMenuAdmin(id){
 		iNum++;
 	}
 
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r5.%s Pomoc%s (%d Graczy)", iNum > 0 ?"\y":"\d",iNum > 0 ?"\r":"\d",  iNum);
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r6.\w Przeszuwasz jako:\r %s^n", userMoveAs[id] ? userName[userMoveAs[id]] : userName[id]);
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r7.\y Uprawnienia\d ( Zacznij Pomagac )");
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r8.\y Zmiana druzyny");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r5.%s Help%s (%d players)", iNum > 0 ?"\y":"\d",iNum > 0 ?"\r":"\d",  iNum);
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r6.\w Moving blocks as:\r %s^n", userMoveAs[id] ? userName[userMoveAs[id]] : userName[id]);
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r7.\y Powers\d ( start helping )");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r8.\y Change team");
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r9.\y Ustawienia^n");
-	
-	
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r9.\y Settings^n");
 	
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r0.\w Wyjdz");
+	
+	
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r0.\w Exit");
 	
 	showMenu(id, B1 | B2 | B3 | B4 | B5 | B6 | B7 | B8 | B9 | B0, gText, -1, "mainMenuAdmin", 1  );
 	return PLUGIN_HANDLED;
@@ -86,7 +86,7 @@ public mainMenuAdmin_2(id, item){
 		}
 		case 3:{
 			if(buildTime || prepTime){
-				chatPrint(id, PREFIX_LINE, "Funkcja^3 dostepna^1 tylko podczas rundy!");
+				chatPrint(id, PREFIX_LINE, "That only^3 works^1 during the round!");
 				mainMenuAdmin(id);
 				return PLUGIN_CONTINUE;
 			}
@@ -100,7 +100,7 @@ public mainMenuAdmin_2(id, item){
 		}
 		case 4:{
 			if( menuAdminHelp(id) == 0 ){				
-				chatPrint(id, PREFIX_LINE, "Nikt nie potrzebuje pomocy");	
+				chatPrint(id, PREFIX_LINE, "Nobody needs help");	
 				mainMenuAdmin(id);
 			}
 		}
@@ -114,7 +114,7 @@ public mainMenuAdmin_2(id, item){
 			if (id != userMoveAs[id] && userMoveAs[id]){
 				menuPerrmissions(id);
 			}else{
-				chatPrint(id, PREFIX_LINE, "Pierw najedz na^3 gracza^1 lub na^3 blok^1 gracza!");
+				chatPrint(id, PREFIX_LINE, "Aim at a^3 player^1 or a player's^3 block^1 first!");
 				mainMenuAdmin(id);
 			}
 		}
@@ -171,19 +171,19 @@ public settingAdmin(id){
 	
 	if(!is_user_connected(id)) return;
 
-	new menu = menu_create("\r[BaseBuilder]\y Ustawienia:", "settingAdmin_2");
+	new menu = menu_create("\r[BaseBuilder]\y Settings:", "settingAdmin_2");
 	new gText[128];	
-	menu_additem(menu, "Przywroc Klocki");
-	menu_additem(menu, "Usun Klocki");
+	menu_additem(menu, "Put the blocks back");
+	menu_additem(menu, "Remove the blocks");
 	
-	format(gText, sizeof(gText), "Odliczanie: %s^n^n", !clockStop ? "\rNormalne" : "\dZatrzymane");
+	format(gText, sizeof(gText), "Countdown: %s^n^n", !clockStop ? "\rRunning" : "\dStopped");
 	menu_additem(menu, gText);
 
 	if(isSuperAdmin(id)){
 	
-		menu_additem(menu, "Bloki gracza");
-		menu_additem(menu, "\rHasla");
-		menu_additem(menu, "\yPrzywroc");
+		menu_additem(menu, "A player's blocks");
+		menu_additem(menu, "\rPasswords");
+		menu_additem(menu, "\yBring back");
 	}
 	menu_display(id, menu, 0);
 }
@@ -199,18 +199,18 @@ public settingAdmin_2(id, menu, item){
 		case 0:{
 			adminResetBlock(1, 0, 0);
 			mainMenuAdmin(id);
-			chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 przywrocil^4 klocki^1 na mapie", userName[id]);
+			chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 put the map's^4 blocks^1 back", userName[id]);
 			settingAdmin(id);
 		}
 		case 1:{
 			adminResetBlock(0, 0, 0);
 			mainMenuAdmin(id);
-			chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 usunal^4 klocki^1 z mapy",  userName[id]);
+			chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 removed the map's^4 blocks^1",  userName[id]);
 			settingAdmin(id);
 		}
 		case 2:{
 			clockStop =! clockStop;
-			chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 %s odliczanie",  userName[id], clockStop ? "zatrzymal" : "wznowil");
+			chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 %s the countdown",  userName[id], clockStop ? "stopped" : "resumed");
 			settingAdmin(id);
 		}
 		case 3:{
@@ -223,12 +223,12 @@ public settingAdmin_2(id, menu, item){
 			get_user_aiming(id, ent);
 		
 			if(getOwner(ent) == 0){
-				chatPrint(id, PREFIX_NORMAL, "Nie mozesz tego zaznaczyc!");
+				chatPrint(id, PREFIX_NORMAL, "You can't select that!");
 				settingAdmin(id);
 				return PLUGIN_CONTINUE;	
 			}
 			if(!canBeMoved(id, ent)){
-				chatPrint(id, PREFIX_NORMAL, "Nie mozesz tego zaznaczyc!");
+				chatPrint(id, PREFIX_NORMAL, "You can't select that!");
 				settingAdmin(id);
 				return PLUGIN_CONTINUE;
 			}
@@ -266,7 +266,7 @@ public menuPerrmissions(id){
 
 	new target = userMoveAs[id];
 
-	format(gText, sizeof(gText), "\r[BaseBuilder]\y Pomagasz graczowi:\r %s\d", userName[target]);
+	format(gText, sizeof(gText), "\r[BaseBuilder]\y Helping:\r %s\d", userName[target]);
 	
 	new menu = menu_create(gText, "menuPerrmissions_2");
 	
@@ -274,28 +274,28 @@ public menuPerrmissions(id){
 	menu_additem(menu, gText);
 	format(gText, sizeof(gText), "\yGodMod:\w [ %s%s\w ]", userGodMod[target] ? "\r" : "\d", symbolsCustom[SYMBOL_DOT]);
 	menu_additem(menu, gText);
-	format(gText, sizeof(gText), "\yBudowanie:\w [ %s%s\w ]^n^n\d[Twoje Atrybuty]", userAllowBuild[target] ? "\r" : "\d", symbolsCustom[SYMBOL_DOT]);
+	format(gText, sizeof(gText), "\yBuild:\w [ %s%s\w ]^n^n\d[Your own]", userAllowBuild[target] ? "\r" : "\d", symbolsCustom[SYMBOL_DOT]);
 	menu_additem(menu, gText);
 	format(gText, sizeof(gText), "\wNoClip:\w [ %s%s\w ]", userNoClip[id] ? "\r" : "\d", symbolsCustom[SYMBOL_DOT]);
 	menu_additem(menu, gText);
 	format(gText, sizeof(gText), "\wGodMod:\w [ %s%s\w ]", userGodMod[id] ? "\r" : "\d", symbolsCustom[SYMBOL_DOT]);
 	menu_additem(menu, gText);
-	format(gText, sizeof(gText), "\wBudowanie:\w [ %s%s\w ]", userAllowBuild[id] ? "\r" : "\d", symbolsCustom[SYMBOL_DOT]);
+	format(gText, sizeof(gText), "\wBuild:\w [ %s%s\w ]", userAllowBuild[id] ? "\r" : "\d", symbolsCustom[SYMBOL_DOT]);
 	menu_additem(menu, gText);
-	format(gText, sizeof(gText), "\wOdpychanie:\w [ %s%s\w ]^n", userPush[id] ? "\r" : "\d", symbolsCustom[SYMBOL_DOT]);
+	format(gText, sizeof(gText), "\wPush:\w [ %s%s\w ]^n", userPush[id] ? "\r" : "\d", symbolsCustom[SYMBOL_DOT]);
 	menu_additem(menu, gText);
 	
-	menu_additem(menu, "\wPrzywroc Klocki");
-	menu_additem(menu, "\wUsun Klocki");
+	menu_additem(menu, "\wPut the blocks back");
+	menu_additem(menu, "\wRemove the blocks");
 	
-	format(gText, sizeof(gText), "\yGod + Odpychanie\d (\w%dsek\d)", timeHelpGod);
+	format(gText, sizeof(gText), "\yGod + push\d (\w%d s\d)", timeHelpGod);
 	menu_additem(menu, gText);
-	menu_additem(menu, "\rZakoncz pomoc!");
+	menu_additem(menu, "\rStop helping!");
 	
 
-	menu_setprop(menu, MPROP_EXITNAME, "Wyjscie");
-	menu_setprop(menu, MPROP_BACKNAME, "Poprzednie");
-	menu_setprop(menu, MPROP_NEXTNAME, "Nastepne");
+	menu_setprop(menu, MPROP_EXITNAME, "Exit");
+	menu_setprop(menu, MPROP_BACKNAME, "Back");
+	menu_setprop(menu, MPROP_NEXTNAME, "More");
 	
 	menu_display(id, menu, userPageHelp[id]/7);
 	return PLUGIN_HANDLED;
@@ -307,7 +307,7 @@ public menuPerrmissions_2(id, menu, item){
 	if(!is_user_connected(target)){
 		stopHelp(id);
 		mainMenuAdmin(id);
-		chatPrint(id, PREFIX_LINE, "Gracz ktoremu pomagales wyszedl z serwera!");
+		chatPrint(id, PREFIX_LINE, "The player you were helping left!");
 		menu_destroy(menu);
 		return PLUGIN_CONTINUE;
 	}
@@ -323,20 +323,20 @@ public menuPerrmissions_2(id, menu, item){
 			userNoClip[target] =! userNoClip[target];
 			set_user_noclip(target, userNoClip[target]);
 					
-			chatPrint(target, PREFIX_LINE, "Twoj^4 Noclip^1 zostal %s przez Admina^3 %s", userNoClip[target] ? "wlaczony" : "wylaczony" , userName[id]);
+			chatPrint(target, PREFIX_LINE, "Your^4 noclip^1 was turned %s by admin^3 %s", userNoClip[target] ? "on" : "off" , userName[id]);
 			menuPerrmissions(id);
 		}
 		case 1:{
 			userGodMod[target] =! userGodMod[target];
 			set_user_godmode(target, userGodMod[target]);
 			
-			chatPrint(target, PREFIX_LINE, "Twoj^4 GodMod^1 zostal %s przez Admina^3 %s", userGodMod[target] ? "wlaczony" : "wylaczony" , userName[id]);
+			chatPrint(target, PREFIX_LINE, "Your^4 god mode^1 was turned %s by admin^3 %s", userGodMod[target] ? "on" : "off" , userName[id]);
 			menuPerrmissions(id);
 		}
 		case 2:{
 			userAllowBuild[target] =! userAllowBuild[target];
 			
-			chatPrint(target, PREFIX_LINE, "Twoje^4 Budowanie^1 zostalo %s przez Admina^3 %s", userAllowBuild[target] ? "wlaczone" : "wylaczone" , userName[id]);
+			chatPrint(target, PREFIX_LINE, "Your^4 building^1 was turned %s by admin^3 %s", userAllowBuild[target] ? "on" : "off" , userName[id]);
 			
 			stopEnt(target);
 			menuPerrmissions(id);
@@ -359,7 +359,7 @@ public menuPerrmissions_2(id, menu, item){
 		}
 		case 6:{
 			if(buildTime || prepTime){
-				chatPrint(id, PREFIX_LINE, "Funkcja^3 dostepna^1 tylko podczas rundy!");
+				chatPrint(id, PREFIX_LINE, "That only^3 works^1 during the round!");
 				menuPerrmissions(id);
 				return PLUGIN_CONTINUE;
 			}
@@ -376,14 +376,14 @@ public menuPerrmissions_2(id, menu, item){
 		case 7:{
 			adminResetBlock(1, 0, 0);
 			menuPerrmissions(id);
-			chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 przywrocil^4 klocki^1 na mapie", userName[id]);
+			chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 put the map's^4 blocks^1 back", userName[id]);
 			
 			menuPerrmissions(id);
 		}
 		case 8:{
 			adminResetBlock(0, 0, 0);
 			menuPerrmissions(id);
-			chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 usunal^4 klocki^1 z mapy",  userName[id]);
+			chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 removed the map's^4 blocks^1",  userName[id]);
 			
 			menuPerrmissions(id);
 		}
@@ -391,7 +391,7 @@ public menuPerrmissions_2(id, menu, item){
 			
 			if(get_gametime() < userTimeAdmin[target]){
 				new Float:got = floatsub(userTimeAdmin[target], get_gametime());
-				chatPrint(id, PREFIX_LINE, "Gracz^3 %s^1 juz ma to wlaczone^4 |^1 Czas:^3 %0.1f", userName[target], got);
+				chatPrint(id, PREFIX_LINE, "Player^3 %s^1 already has that^4 |^1 Time:^3 %0.1f", userName[target], got);
 				return PLUGIN_CONTINUE;
 				
 			}
@@ -405,8 +405,8 @@ public menuPerrmissions_2(id, menu, item){
 				remove_task(target+TASK_PUSH);
 			else set_task(0.1, "adminHelpPush", target+TASK_PUSH);
 			
-			chatPrint(id, PREFIX_LINE, "Wlaczyles^3 GodMod + Opdychanie^1 na^3 %dsek^1 graczowi^3 %s", timeHelpGod, userName[target]);
-			chatPrint(target, PREFIX_LINE, "Admin^3 %s^1 wlaczyl Ci GodMod + Odpychanie^1 na^3 %d sek!", userName[id], timeHelpGod);
+			chatPrint(id, PREFIX_LINE, "You turned on^3 god mode + push^1 for^3 %d s^1 for^3 %s", timeHelpGod, userName[target]);
+			chatPrint(target, PREFIX_LINE, "Admin^3 %s^1 turned on god mode + push^1 for you for^3 %d s!", userName[id], timeHelpGod);
 			
 			userTimeAdmin[target] = get_gametime() + float(timeHelpGod);
 			
@@ -432,8 +432,8 @@ public menuPerrmissions_2(id, menu, item){
 			
 				mainMenuAdmin(id);
 				
-				chatPrint(target, PREFIX_LINE, "Admin^3 %s^1 konczy tobie pomagac", userName[id]);
-				chatPrint(id, PREFIX_LINE, "Konczysz pomagac graczowi^3 %s", userName[target]);
+				chatPrint(target, PREFIX_LINE, "Admin^3 %s^1 stopped helping you", userName[id]);
+				chatPrint(id, PREFIX_LINE, "You stopped helping^3 %s", userName[target]);
 			}
 		} 
 		default:{}
@@ -463,7 +463,7 @@ public offHelp(id){
 	
 	set_user_godmode(id, userGodMod[id]);
 	
-	chatPrint(id, PREFIX_LINE, "Twoj^3 GodMod + Odpychanie^1 zostalo wylaczone!");
+	chatPrint(id, PREFIX_LINE, "Your^3 god mode + push^1 is off!");
 	
 	set_rendering(id, kRenderFxGlowShell, 0, 0, 0, kRenderNormal, 0);
 }
@@ -473,7 +473,7 @@ public choosePlayer(id, item){
 	if(!is_user_connected(id)) return;
 	
 	new gText[128];
-	new menu=menu_create("\r[BaseBuilder]\y Wybierz gracza:", "choosePlayer_2");
+	new menu=menu_create("\r[BaseBuilder]\y Choose a player:", "choosePlayer_2");
 	
 	new daysLeft = 0;	
 	new players;
@@ -496,25 +496,25 @@ public choosePlayer(id, item){
 			case MENU_GIVING_VIP:{
 				daysLeft = (timeVip[i] - get_systime());
 			
-				if(has_flag(i, flagVip))	format(gText, sizeof(gText), "\y%s -\w [Bez Limitu]", userName[i]);
-				else if( daysLeft <= 0)	format(gText, sizeof(gText), "\d%s - [Brak Vipa]", userName[i]);
-				else 			format(gText, sizeof(gText), "\y%s -\d [Pozostalo\r %d:%s%d:%s%d\d]", userName[i],  (daysLeft / HOUR ), ( daysLeft / MINUTE % MINUTE )<10?"0":"", ( daysLeft / MINUTE % MINUTE ), (daysLeft%MINUTE)<10?"0":"", ( daysLeft %MINUTE ));	
+				if(has_flag(i, flagVip))	format(gText, sizeof(gText), "\y%s -\w [No limit]", userName[i]);
+				else if( daysLeft <= 0)	format(gText, sizeof(gText), "\d%s - [No VIP]", userName[i]);
+				else 			format(gText, sizeof(gText), "\y%s -\d [Left:\r %d:%s%d:%s%d\d]", userName[i],  (daysLeft / HOUR ), ( daysLeft / MINUTE % MINUTE )<10?"0":"", ( daysLeft / MINUTE % MINUTE ), (daysLeft%MINUTE)<10?"0":"", ( daysLeft %MINUTE ));	
 			}
 			case MENU_GIVING_SVIP:{
 				daysLeft = (timeSVip[i] - get_systime());
 			
-				if(has_flag(i, flagSVip))	format(gText, sizeof(gText), "\y%s -\w [Bez Limitu]", userName[i]);
-				else if( daysLeft <= 0)	format(gText, sizeof(gText), "\d%s - [Brak SVipa]", userName[i]);
-				else 			format(gText, sizeof(gText), "\y%s -\d [Pozostalo\r %d:%s%d:%s%d\d]", userName[i],  (daysLeft / HOUR ), ( daysLeft / MINUTE % MINUTE )<10?"0":"", ( daysLeft / MINUTE % MINUTE ), (daysLeft%MINUTE)<10?"0":"", ( daysLeft %MINUTE ));	
+				if(has_flag(i, flagSVip))	format(gText, sizeof(gText), "\y%s -\w [No limit]", userName[i]);
+				else if( daysLeft <= 0)	format(gText, sizeof(gText), "\d%s - [No SVIP]", userName[i]);
+				else 			format(gText, sizeof(gText), "\y%s -\d [Left:\r %d:%s%d:%s%d\d]", userName[i],  (daysLeft / HOUR ), ( daysLeft / MINUTE % MINUTE )<10?"0":"", ( daysLeft / MINUTE % MINUTE ), (daysLeft%MINUTE)<10?"0":"", ( daysLeft %MINUTE ));	
 			}
 			case MENU_GIVING_LUZCOIN:{
-				format(gText, sizeof(gText), "\w%s -\d [\r%d Luzaczkow\d]", userName[i], userLuzCoin[i] );
+				format(gText, sizeof(gText), "\w%s -\d [\r%d coins\d]", userName[i], userLuzCoin[i] );
 			}
 			case MENU_GIVING_NUGGET:{
-				format(gText, sizeof(gText), "\w%s -\d [\r%d Brylek\d]", userName[i], userNugget[i] );
+				format(gText, sizeof(gText), "\w%s -\d [\r%d nuggets\d]", userName[i], userNugget[i] );
 			}
 			case MENU_GIVING_SKILLPOINT:{
-				format(gText, sizeof(gText), "\w%s -\d [\r%d Pkt. Umiej.\d]", userName[i], userClassPoint[i] );
+				format(gText, sizeof(gText), "\w%s -\d [\r%d skill points\d]", userName[i], userClassPoint[i] );
 			}
 			case MENU_GIVING_LVL:{
 				format(gText, sizeof(gText), "\w%s -\d [\r%d Lv.\d]", userName[i], userLevel[i] );
@@ -523,7 +523,7 @@ public choosePlayer(id, item){
 				format(gText, sizeof(gText), "\y%s -\d [\r%d:%s%d:%s%d\d]", userName[i],  (playedTime(i) / HOUR ), ( playedTime(i)  / MINUTE % MINUTE )<10?"0":"", ( playedTime(i)  / MINUTE % MINUTE ), (playedTime(i) %MINUTE)<10?"0":"", ( playedTime(i) %MINUTE ));
 			}
 			case MENU_GIVING_RESET:{
-				format(gText, sizeof(gText), "\w%s -\d [\r%d Reset\d]", userName[i], userReset[i] );
+				format(gText, sizeof(gText), "\w%s -\d [\r%d resets\d]", userName[i], userReset[i] );
 			}
 			case MENU_GIVING_EXP:{
 				format(gText, sizeof(gText), "\w%s", userName[i]);
@@ -540,7 +540,7 @@ public choosePlayer(id, item){
 			case MENU_PLAYER_STAMINA:{
 				if(!unlockCave[i]) continue;
 				new newStaminaLeft  =  userLastStaminaTime[i] + staminaTime + ( userUpgradeMine[i][up_STAMINA] * 720 )  - playedTime(i);
-				if(newStaminaLeft <= 0) format(gText, sizeof(gText), "\y%s -\d [\rNie posiada staminy\d]", userName[i]);
+				if(newStaminaLeft <= 0) format(gText, sizeof(gText), "\y%s -\d [\rNo stamina\d]", userName[i]);
 				else format(gText, sizeof(gText), "\y%s -\d [\r%d:%s%d:%s%d\d]", userName[i],  (newStaminaLeft / HOUR ), ( newStaminaLeft  / MINUTE % MINUTE )<10?"0":"", ( newStaminaLeft  / MINUTE % MINUTE ), (newStaminaLeft %MINUTE)<10?"0":"", (newStaminaLeft %MINUTE ));
 			}
 			
@@ -561,14 +561,14 @@ public choosePlayer(id, item){
 				
 				TrieGetCell(userMutes[id], userName[i], typeMute);
 				
-				format(gText, sizeof(gText) - 1, "\w%s %s", userName[i], typeMute ? "\r[Na Zawsze]" : "\r[Na Mape]");
+				format(gText, sizeof(gText) - 1, "\w%s %s", userName[i], typeMute ? "\r[For good]" : "\r[This map]");
 			}
 			
 			
 			
 			
 			case MENU_PLAYER_WARNING:{
-				if(userWarningAmount[i] == 0) format(gText, sizeof(gText), "\w%s\d |\r Brak Ostrzezen", userName[i]);
+				if(userWarningAmount[i] == 0) format(gText, sizeof(gText), "\w%s\d |\r No warnings", userName[i]);
 				else format(gText, sizeof(gText), "\w%s\d |\r %d\w/\r%d", userName[i] ,userWarningAmount[i], MAXWAR);
 			}	
 			
@@ -582,7 +582,7 @@ public choosePlayer(id, item){
 				format(gText, sizeof(gText), "%s", userName[i]);
 			}
 			case MENU_GIVING_BONES:{
-				format(gText, sizeof(gText), "\w%s -\d [\r%d Kosci\d]", userName[i], userBone[i]);
+				format(gText, sizeof(gText), "\w%s -\d [\r%d bones\d]", userName[i], userBone[i]);
 			}
 			case MENU_CASE_CREATE:{
 				format(gText, sizeof(gText), "%s", userName[i]);
@@ -595,7 +595,7 @@ public choosePlayer(id, item){
 	}
 	if (!players) {
 		menu_destroy(menu);
-		chatPrint(id, PREFIX_LINE, "Na serwerze nie ma gracza!");
+		chatPrint(id, PREFIX_LINE, "That player isn't on the server!");
 	} else menu_display(id, menu, item/7);
 }
 public choosePlayer_2(id, menu, item){
@@ -609,7 +609,7 @@ public choosePlayer_2(id, menu, item){
 	switch(userMenuPlayer[id]){
 		case MENU_VIEW_BLOCK:{
 			userMoveAs[id] = target;
-			chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 przenosi klocki jako^3 %s!", userName[id], userName[target]);
+			chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 is moving blocks as^3 %s!", userName[id], userName[target]);
 			return PLUGIN_CONTINUE;
 		}
 		case MENU_CHANGE_TEAM:{
@@ -617,51 +617,51 @@ public choosePlayer_2(id, menu, item){
 			cs_set_user_team(target, get_user_team(target) == USER_ZOMBIE ? USER_HUMAN : USER_ZOMBIE );
 			respawnPlayerAdmin(target);
 			userRoundTeam[target] = get_user_team(target);			
-			chatPrint(0, PREFIX_NORMAL, "^4 %s^1 przeniesiony do^4 %s^1 przez^4 %s ", userName[target], teamNames[get_user_team(target)][1], userName[id]);
+			chatPrint(0, PREFIX_NORMAL, "^4 %s^1 was moved to^4 %s^1 by^4 %s ", userName[target], teamNames[get_user_team(target)][1], userName[id]);
 			choosePlayer(id, item);
 		
 		}
 		case MENU_PASSWORD:{
-			chatPrint(target, PREFIX_LINE, "Admin^3 %s^1 podaje Ci haslo", userName[id]);
-			chatPrint(target, PREFIX_LINE, "Twoje Haslo:^3 %s", userPassword[target]);
-			chatPrint(id, PREFIX_LINE, "Podales haslo:^3 %s^1 graczowi:^3 %s", userPassword[target], userName[target]);
+			chatPrint(target, PREFIX_LINE, "Admin^3 %s^1 is giving you your password", userName[id]);
+			chatPrint(target, PREFIX_LINE, "Your password:^3 %s", userPassword[target]);
+			chatPrint(id, PREFIX_LINE, "You gave the password^3 %s^1 to^3 %s", userPassword[target], userName[target]);
 		}
 		case MENU_GIVING_VIP:{
-			cmd_execute(id, "messagemode Ilosc");
+			cmd_execute(id, "messagemode Amount_to_add");
 		} 
 		case MENU_GIVING_SVIP:{
-			cmd_execute(id, "messagemode Ilosc");
+			cmd_execute(id, "messagemode Amount_to_add");
 		} 
 		case MENU_GIVING_LUZCOIN:{
-			cmd_execute(id, "messagemode Ilosc");
+			cmd_execute(id, "messagemode Amount_to_add");
 		}
 		case MENU_GIVING_NUGGET:{
-			cmd_execute(id, "messagemode Ilosc");
+			cmd_execute(id, "messagemode Amount_to_add");
 		}
 		case MENU_GIVING_SKILLPOINT:{
-			cmd_execute(id, "messagemode Ilosc");
+			cmd_execute(id, "messagemode Amount_to_add");
 		}
 		case MENU_GIVING_LVL:{
-			cmd_execute(id, "messagemode Ilosc");
+			cmd_execute(id, "messagemode Amount_to_add");
 		}
 		case MENU_GIVING_TIME:{
-			cmd_execute(id, "messagemode Ilosc");
+			cmd_execute(id, "messagemode Amount_to_add");
 		}
 		case MENU_GIVING_RESET:{
-			cmd_execute(id, "messagemode Ilosc");
+			cmd_execute(id, "messagemode Amount_to_add");
 		}
 		case MENU_GIVING_EXP:{
-			cmd_execute(id, "messagemode Ilosc");
+			cmd_execute(id, "messagemode Amount_to_add");
 		}
 		case MENU_PLAYER_NUGGET:{
-			cmd_execute(id, "messagemode Ilosc_Brylek");
+			cmd_execute(id, "messagemode Nuggets_to_send");
 		}
 		case MENU_PLAYER_AWARD:{
 		
 			userLastAwardTime[target]		=	playedTime(target);
-			chatPrint(id, PREFIX_NORMAL, "Zresetowales nagrode gracza^4 %s!", userName[target] ) ;
-			chatPrint(target, PREFIX_NORMAL, "Twoja nagroda zostala zresetowana przez Admina^4 %s!", userName[id] ) ;
-			logBB(id, LOG_SMS, "reset", "zresetowal nagrode [%s]", userName[target]);
+			chatPrint(id, PREFIX_NORMAL, "You reset the reward of^4 %s!", userName[target] ) ;
+			chatPrint(target, PREFIX_NORMAL, "Your reward was reset by admin^4 %s!", userName[id] ) ;
+			logBB(id, LOG_SMS, "reset", "reset the reward of [%s]", userName[target]);
 	
 			
 		}
@@ -672,22 +672,22 @@ public choosePlayer_2(id, menu, item){
 			}
 			
 			userLastStaminaTime[target] 	= playedTime(target);
-			chatPrint(id, PREFIX_NORMAL, "Zresetowales wyczerpanie gracza^4 %s!", userName[target] ) ;
-			chatPrint(target, PREFIX_NORMAL, "Twoje wyczerpanie zostala zresetowana przez Admina^4 %s!", userName[id] ) ;
-			logBB(id, LOG_SMS, "reset", "zresetowal wyczerpanie [%s]", userName[target]);
+			chatPrint(id, PREFIX_NORMAL, "You reset the stamina of^4 %s!", userName[target] ) ;
+			chatPrint(target, PREFIX_NORMAL, "Your goblins' stamina was reset by admin^4 %s!", userName[id] ) ;
+			logBB(id, LOG_SMS, "reset", "reset the stamina of [%s]", userName[target]);
 	
 			
 		}
 		case MENU_PLAYER_MUTE:{
 			
 			if(!is_user_connected(target)){
-				chatPrint(id, PREFIX_NORMAL, "Wybranego gracza nie ma juz na serwerze!");
+				chatPrint(id, PREFIX_NORMAL, "That player has left the server!");
 				choosePlayer(id, 0);
 				return PLUGIN_CONTINUE;
 			}
 			
 			if(isSuperAdmin(target)){
-				chatPrint(id, PREFIX_NORMAL, "Nie mozesz wyciszyc opiekuna!");
+				chatPrint(id, PREFIX_NORMAL, "You can't mute the server's keeper!");
 				choosePlayer(id, 0);
 				return PLUGIN_CONTINUE;
 			}
@@ -709,7 +709,7 @@ public choosePlayer_2(id, menu, item){
 		case MENU_PLAYER_UNMUTE:{
 			
 			if(!is_user_connected(target)){
-				chatPrint(id, PREFIX_NORMAL, "Wybranego gracza nie ma juz na serwerze!");
+				chatPrint(id, PREFIX_NORMAL, "That player has left the server!");
 				choosePlayer(id, 0);
 				return PLUGIN_CONTINUE;
 			}
@@ -724,9 +724,9 @@ public choosePlayer_2(id, menu, item){
 	
 			SQL_ThreadQuery(sql, "saveStatsHandlerSql", queryData, tempId, sizeof(tempId));
 			
-			logBB(id, LOG_MUTE, "unmute_player", "odmutowal sobie gracza [%s]", userName[target]);
+			logBB(id, LOG_MUTE, "unmute_player", "unmuted player [%s] for themselves", userName[target]);
 			
-			chatPrint(id, PREFIX_LINE,  "Odmutowales gracza^3 %s^1.", userName[target]);
+			chatPrint(id, PREFIX_LINE,  "You unmuted^3 %s^1.", userName[target]);
 			
 			return PLUGIN_CONTINUE;
 			
@@ -742,7 +742,7 @@ public choosePlayer_2(id, menu, item){
 		case MENU_PLAYER_CAMP:{
 			adminResetBlock(4, id, target);
 			userCheckCamp[target] = false;
-			chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 przywrocil sobie kampe gracza:^3 %s", userName[id], userName[target]);
+			chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 brought back the base of^3 %s", userName[id], userName[target]);
 		}
 		case MENU_SELECT_PLAYER:{
 			viewBlock[id] = target;
@@ -750,7 +750,7 @@ public choosePlayer_2(id, menu, item){
 			return PLUGIN_CONTINUE;
 		}
 		case MENU_GIVING_BONES:{
-			cmd_execute(id, "messagemode Ilosc");
+			cmd_execute(id, "messagemode Amount_to_add");
 		}
 		case MENU_CASE_CREATE:{
 			caseCreate[id][CREATE_CASE_PLAYER] = target;
@@ -845,17 +845,17 @@ public adminCommands(id, szMessage[]){
 			new gValue = str_to_num(szValue);
 				
 			if(!target){
-				chatPrint(id, PREFIX_NORMAL, "Nie znaleziono takiego gracza!");
+				chatPrint(id, PREFIX_NORMAL, "No such player!");
 				return PLUGIN_HANDLED;
 			}
 			if(!gValue){
-				chatPrint(id, PREFIX_NORMAL, "Wpisz ile chcesz dodac!");
+				chatPrint(id, PREFIX_NORMAL, "Type how much to add!");
 				return PLUGIN_HANDLED;
 			}
 			set_user_health(target, get_user_health(target) + gValue);			
-			chatPrint(0, PREFIX_LINE, "Gracz^3 %s^1 dostal^4 %dHP^1 od^3 %s", userName[target], gValue, userName[id]);
+			chatPrint(0, PREFIX_LINE, "Player^3 %s^1 got^4 %d HP^1 from^3 %s", userName[target], gValue, userName[id]);
 			
-			logBB(id, LOG_ADMIN, "health", "dodal [+%dHP] graczowi [%s] | Aktualnie posiada [%dHP]", gValue, userName[target], get_user_health(target));
+			logBB(id, LOG_ADMIN, "health", "added [+%dHP] to [%s] | now has [%dHP]", gValue, userName[target], get_user_health(target));
 			
 			return PLUGIN_HANDLED;
 		}
@@ -867,7 +867,7 @@ public adminCommands(id, szMessage[]){
 			);
 			new target = cmd_target(id, szName, 0);
 			if(!target){
-				chatPrint(id, PREFIX_NORMAL, "Nie znaleziono takiego gracza!");
+				chatPrint(id, PREFIX_NORMAL, "No such player!");
 				userVarMenu[id] = 1 ;
 				menuSpecifyUser(id, szName);
 				return PLUGIN_HANDLED;
@@ -879,7 +879,7 @@ public adminCommands(id, szMessage[]){
 			pev(target, pev_origin, fOrigin);
 			set_pev(id, pev_origin, fOrigin);
 			
-			logBB(id, LOG_ADMIN, "teleport", "teleportuje sie do gracza [%s]", userName[target]);
+			logBB(id, LOG_ADMIN, "teleport", "teleported to player [%s]", userName[target]);
 			
 			return PLUGIN_HANDLED;
 		}
@@ -899,7 +899,7 @@ public adminCommands(id, szMessage[]){
 					set_pev(i, pev_origin, fOrigin);	
 					
 				}
-				logBB(id, LOG_ADMIN, "teleport", "teleportuje do siebie gracza [@ALL]");
+				logBB(id, LOG_ADMIN, "teleport", "teleported to themselves [@ALL]");
 				return PLUGIN_CONTINUE;
 			} else if(equal(szName, "#tt")){
 				for(new i = 1; i < maxPlayers; i++){
@@ -913,7 +913,7 @@ public adminCommands(id, szMessage[]){
 					set_pev(i, pev_origin, fOrigin);	
 						
 				}
-				logBB(id, LOG_ADMIN, "teleport", "teleportuje do siebie gracza [@TT]");
+				logBB(id, LOG_ADMIN, "teleport", "teleported to themselves [@TT]");
 				return PLUGIN_CONTINUE;
 			} else if(equal(szName, "#ct")){
 				for(new i = 1; i < maxPlayers; i++){
@@ -926,14 +926,14 @@ public adminCommands(id, szMessage[]){
 					set_pev(i, pev_origin, fOrigin);		
 				}
 				
-				logBB(id, LOG_ADMIN, "teleport", "teleportuje do siebie gracza [@CT]");
+				logBB(id, LOG_ADMIN, "teleport", "teleported to themselves [@CT]");
 	
 				
 				return PLUGIN_CONTINUE;
 			} 
 			new target = cmd_target(id, szName, 0);
 			if(!target){
-				chatPrint(id, PREFIX_NORMAL, "Nie znaleziono takiego gracza!");
+				chatPrint(id, PREFIX_NORMAL, "No such player!");
 				userVarMenu[id] = 2;
 				menuSpecifyUser(id, szName);
 				return PLUGIN_HANDLED;
@@ -947,7 +947,7 @@ public adminCommands(id, szMessage[]){
 				pev(id, pev_origin, fOrigin);
 				set_pev(target, pev_origin, fOrigin);
 				
-				logBB(id, LOG_ADMIN, "teleport", "teleportuje do siebie gracza [%s]", userName[target]);
+				logBB(id, LOG_ADMIN, "teleport", "teleported to themselves [%s]", userName[target]);
 	
 				
 			}
@@ -968,9 +968,9 @@ public adminCommands(id, szMessage[]){
 	if(equal(szMessage, "/release")){	
 		if( buildTime || prepTime ){
 			Release_Zombies();	
-			chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 rozpoczal runde przed czasem^4  ", userName[id]);
-			logBB(id, LOG_ADMIN, "release", "rozpoczal runde przed czasem");
-		}else chatPrint(id, PREFIX_LINE, "Runda juz zostala rozpoczeta^4  ");
+			chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 started the round early^4  ", userName[id]);
+			logBB(id, LOG_ADMIN, "release", "started the round early");
+		}else chatPrint(id, PREFIX_LINE, "The round has already started^4  ");
 		return PLUGIN_HANDLED;
 	}
 	if(equal(szMessage, "/revive", 7)){	
@@ -987,9 +987,9 @@ public adminCommands(id, szMessage[]){
 		}
 		
 		respawnPlayerAdmin(target);
-		chatPrint(0, PREFIX_LINE, "Gracz^3 %s^1 zostal ozywiony przez^3 %s", userName[target], userName[id]);
+		chatPrint(0, PREFIX_LINE, "Player^3 %s^1 was revived by^3 %s", userName[target], userName[id]);
 		
-		logBB(id, LOG_ADMIN, "revive", "ozywil: [%s]", userName[target]);
+		logBB(id, LOG_ADMIN, "revive", "revived: [%s]", userName[target]);
 		
 		
 		return PLUGIN_HANDLED;
@@ -1010,9 +1010,9 @@ public adminCommands(id, szMessage[]){
 		cs_set_user_team(target, get_user_team(target) == USER_ZOMBIE ? USER_HUMAN : USER_ZOMBIE );
 		respawnPlayerAdmin(target);
 		userRoundTeam[target] = get_user_team(target);				
-		chatPrint(0, PREFIX_LINE, "Gracz^3 %s^1 zostal przeniesiony do^4 %s^1 przez^3 %s", userName[target], teamNames[get_user_team(target)][1], userName[id]);
+		chatPrint(0, PREFIX_LINE, "Player^3 %s^1 was moved to^4 %s^1 by^3 %s", userName[target], teamNames[get_user_team(target)][1], userName[id]);
 		
-		logBB(id, LOG_ADMIN, "swap", "przeniosl gracza [%s] do [%s]", userName[target], teamNames[get_user_team(target)][1]);
+		logBB(id, LOG_ADMIN, "swap", "moved player [%s] to [%s]", userName[target], teamNames[get_user_team(target)][1]);
 		
 		return PLUGIN_HANDLED;
 	}
@@ -1027,23 +1027,23 @@ public adminCommands(id, szMessage[]){
 		new gValue = str_to_num(szValue);
 			
 		if(!target){
-			chatPrint(id, PREFIX_NORMAL, "Nie znaleziono takiego gracza!");
+			chatPrint(id, PREFIX_NORMAL, "No such player!");
 			return PLUGIN_CONTINUE;
 		}
 		if(gValue){
 		
-			logBB(id, LOG_MUTE, "mute", "zostal zmutowany na [%d min] przez [%s]", gValue, userName[target]);
+			logBB(id, LOG_MUTE, "mute", "was muted for [%d min] by [%s]", gValue, userName[target]);
 			
 			userMute[target]	= 	max( userMute[target] + (MINUTE*gValue), get_systime() + (MINUTE*gValue) );
 			
-			chatPrint(target, PREFIX_NORMAL, "Zostales^4 wyciszony^1 na^4 %d^1 minut! [Admin:^4 %s^1]", gValue, userName[id]);
-			chatPrint(id, PREFIX_NORMAL, "Gracz^4 %s^1 zostal^4 wyciszony^1 na^4 %d^1 minut", userName[target], gValue);
+			chatPrint(target, PREFIX_NORMAL, "You're^4 muted^1 for^4 %d^1 minutes! [Admin:^4 %s^1]", gValue, userName[id]);
+			chatPrint(id, PREFIX_NORMAL, "Player^4 %s^1 is^4 muted^1 for^4 %d^1 minutes", userName[target], gValue);
 		} else {
 			
-			logBB(id, LOG_MUTE, "unmute", "zostal odciszony przez [%s]", userName[target]);
+			logBB(id, LOG_MUTE, "unmute", "was unmuted by [%s]", userName[target]);
 	
-			chatPrint(target, PREFIX_NORMAL, "Zostales^4 odciszony^1! [Admin:^4 %s^1]", userName[id]);
-			chatPrint(id, PREFIX_NORMAL, "Gracz^4 %s^1 zostal^4 odciszony", userName[target]);
+			chatPrint(target, PREFIX_NORMAL, "You're^4 unmuted^1! [Admin:^4 %s^1]", userName[id]);
+			chatPrint(id, PREFIX_NORMAL, "Player^4 %s^1 is^4 unmuted", userName[target]);
 			userMute[target] = 0;
 		}
 		return PLUGIN_HANDLED;
@@ -1055,7 +1055,7 @@ public menuSpecifyUser(id, szName[]){
 	if(!is_user_connected(id)) return;
 	
 	new gText[128], szNameEdit[48];
-	new menu = menu_create("\r[BaseBuilder]\y O kogo Ci chodzi?", "menuSpecifyUser_2");
+	new menu = menu_create("\r[BaseBuilder]\y Which one?", "menuSpecifyUser_2");
 	strToLower(szName);
 	for( new i = 1, x = 0;  i < maxPlayers; i ++ ){
 		
@@ -1102,9 +1102,9 @@ public menuSpecifyUser_2(id, menu, item){
 	switch(userVarMenu[id]){
 		case 0:{
 			respawnPlayerAdmin(target);
-			chatPrint(0, PREFIX_LINE, "Gracz^3 %s^1 zostal ozywiony przez^3 %s", userName[target], userName[id]);
+			chatPrint(0, PREFIX_LINE, "Player^3 %s^1 was revived by^3 %s", userName[target], userName[id]);
 			
-			logBB(id, LOG_ADMIN, "respawn", "ozywil gracza [%s] ", userName[target]);
+			logBB(id, LOG_ADMIN, "respawn", "revived player [%s] ", userName[target]);
 		
 		}
 		case 1:{
@@ -1129,42 +1129,42 @@ public menuSpecifyUser_2(id, menu, item){
 public adminHelp(id){
 	
 	if(!bbCvar[cvarHelpEnable]){
-		chatPrint(id, PREFIX_NORMAL, "Pomoc jest wylaczona! Aby to wlaczyc zglos sie do Wlasciciela serwera.");
+		chatPrint(id, PREFIX_NORMAL, "Asking for help is off. The server's owner can turn it on.");
 		return 1;
 	}
 	
 	if (!prepTime){
-		chatPrint(id, PREFIX_NORMAL, "Poczekaj na czas przygotowania");
+		chatPrint(id, PREFIX_NORMAL, "Wait for the prep time");
 		return 1;
 	}
 	if (gameTime){
-		chatPrint(id, PREFIX_NORMAL, "Juz minal czas na pomoc!");
+		chatPrint(id, PREFIX_NORMAL, "It's too late to ask for help!");
 		return 1;
 	}
 	if (get_user_team(id) != USER_HUMAN){
-		chatPrint(id, PREFIX_NORMAL, "Musisz byc w budowniczych");
+		chatPrint(id, PREFIX_NORMAL, "You have to be a builder");
 		return 1;
 	}
 	
 	if(userMaxHelp[id] <= 0){
-		chatPrint(id, PREFIX_NORMAL, "Juz nie mozesz wiecej razy wezwac POMOC");
+		chatPrint(id, PREFIX_NORMAL, "You can't ask for help any more today");
 		return 1;
 	}
 	if(userHelp[id]){
-		chatPrint(id, PREFIX_NORMAL, "Prosiles juz o pomoc!");
+		chatPrint(id, PREFIX_NORMAL, "You've already asked for help!");
 		return 1;
 	}
 	new space = firstFree();
 	
 	if(space == -1){
-		chatPrint(id, PREFIX_NORMAL, "Za duzo osob prosilo o pomoc");
+		chatPrint(id, PREFIX_NORMAL, "Too many players have asked for help");
 		return 1;
 		
 	}
 	userHelp[id] 		= 	true;
 	needHelp[space] 		= 	id ;
-	chatPrint(id, PREFIX_NORMAL, "Jeszcze tylko^4 %d^1 razy mozesz prosic dzis o pomoc", userMaxHelp[id]);
-	chatPrint(0, PREFIX_NORMAL, "Gracz^3 %s^1 prosi o pomoc!", userName[id]);
+	chatPrint(id, PREFIX_NORMAL, "You can ask for help^4 %d^1 more times today", userMaxHelp[id]);
+	chatPrint(0, PREFIX_NORMAL, "Player^3 %s^1 is asking for help!", userName[id]);
 	return 0;
 }
 public bool:isInHelp(id){
@@ -1194,7 +1194,7 @@ public menuAdminHelp(id){
 	
 	if(!is_user_connected(id)) return 0;
 	
-	new menu = menu_create("Kto prosil:", "menuAdminHelp_2");
+	new menu = menu_create("Who asked:", "menuAdminHelp_2");
 	new target =  0;
 	for( new i = 0, x = 0; i < sizeof( needHelp ); i++ ){
 		if( needHelp[i] == 0 ) break;
@@ -1236,8 +1236,8 @@ public menuAdminHelp_2(id,menu,item){
 	set_user_noclip(id, userNoClip[id]);
 	set_user_godmode(id, userGodMod[id]);
 		
-	chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 pomaga graczowi^3 %s", userName[id], userName[target]);
-	logBB(id, LOG_ADMIN, "help", "pomaga graczowi [%s]", userName[target]);
+	chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 is helping^3 %s", userName[id], userName[target]);
+	logBB(id, LOG_ADMIN, "help", "is helping [%s]", userName[target]);
 		
 	
 	menuPerrmissions(id);
@@ -1249,8 +1249,8 @@ public light(id){
 	if(!is_user_connected(id)) return;
 	
 	new gText[256], bar[256];
-	if(!lightType[0] ) format(gText, sizeof(gText),"\dSwiatlo:\r Zwyczajne");
-	else format(gText, sizeof(gText),"\dSwiatlo:\r %d%%\w [\d %d/%d\w -\d %c\w ]",  ( lightType[0] * 100 / strlen(lightCharacter)), lightType[0], strlen(lightCharacter), lightCharacter[lightType[0]-1]);
+	if(!lightType[0] ) format(gText, sizeof(gText),"\dLight:\r Normal");
+	else format(gText, sizeof(gText),"\dLight:\r %d%%\w [\d %d/%d\w -\d %c\w ]",  ( lightType[0] * 100 / strlen(lightCharacter)), lightType[0], strlen(lightCharacter), lightCharacter[lightType[0]-1]);
 	new menu = menu_create(gText, "light_2");
 	barMenu(bar, sizeof(bar), lightType[0] , strlen(lightCharacter), "|", "|") ;   
 
@@ -1295,22 +1295,22 @@ public  selectAllBlockMenu(id){
 	
 	if(!is_user_connected(id)) return;
 	
-	new menu = menu_create(formatm("\r[BaseBuilder]\y Boki Gracza:\w %s", userName[viewBlock[id]]), "selectAllBlockMenu_2");
+	new menu = menu_create(formatm("\r[BaseBuilder]\y Player's blocks:\w %s", userName[viewBlock[id]]), "selectAllBlockMenu_2");
 	
-	menu_additem(menu, formatm("\yCzy bloki sa podswietlone:\d[ %s\d ]^n", selectBlock[id] ? "\rTak" : "\wNie"));
-	menu_additem(menu, "Zmien gracza");
-	menu_additem(menu, "Usun bloki^n");
+	menu_additem(menu, formatm("\yBlocks lit up:\d[ %s\d ]^n", selectBlock[id] ? "\rYes" : "\wNo"));
+	menu_additem(menu, "Change player");
+	menu_additem(menu, "Remove the blocks^n");
 	
 	menu_additem(menu, formatm("%s++ \w -%s --^n", typeMoveBlock[id] ? "\d" : "\r", typeMoveBlock[id] ? "\r" : "\d"));
 	
 	if(typeMoveBlock[id]){
-		menu_additem(menu, "Przesuwanie\y X-");
-		menu_additem(menu, "Przesuwanie\y Y-");
-		menu_additem(menu, "Przesuwanie\y Dol");
+		menu_additem(menu, "Move\y X-");
+		menu_additem(menu, "Move\y Y-");
+		menu_additem(menu, "Move\y Down");
 	} else {
-		menu_additem(menu, "Przesuwanie\r X+");
-		menu_additem(menu, "Przesuwanie\r Y+");
-		menu_additem(menu, "Przesuwanie\r Gora");
+		menu_additem(menu, "Move\r X+");
+		menu_additem(menu, "Move\r Y+");
+		menu_additem(menu, "Move\r Up");
 	}
 	menu_display(id, menu, 0);
 }
@@ -1330,7 +1330,7 @@ public selectAllBlockMenu_2(id, menu, item){
 			get_user_aiming(id, ent);
 		
 			if(getOwner(ent) == 0 || !canBeMoved(id, ent)){
-				chatPrint(id, PREFIX_NORMAL, "Nie mozesz tego zaznaczyc!");
+				chatPrint(id, PREFIX_NORMAL, "You can't select that!");
 				selectAllBlockMenu(id);
 				return;	
 			}
@@ -1343,7 +1343,7 @@ public selectAllBlockMenu_2(id, menu, item){
 			if(selectBlock[id]){
 				selectBlock[id] = false;
 				adminResetBlock(2, viewBlock[id], viewBlock[id]);
-			} else chatPrint(id, PREFIX_NORMAL, "Zaznacz najpierw a potem usuwaj!");
+			} else chatPrint(id, PREFIX_NORMAL, "Select them first, then remove!");
 		}
 		case 3:{
 			typeMoveBlock[id] =! typeMoveBlock[id];
@@ -1434,9 +1434,9 @@ public adminsPointHelp(id){
 			 				b{color:%s; text-shadow: 0 0 5px %s;}\
 					</style>",accentMotdColor,accentMotdColor,accentMotdColor);		
 									
-	iLen += format(gText[iLen], sizeText, "<p>Pomoce Adminow ( Online )</p><hr size=1 color=%s>",accentMotdColor);
+	iLen += format(gText[iLen], sizeText, "<p>Help by admins ( online )</p><hr size=1 color=%s>",accentMotdColor);
 	iLen += format(gText[iLen], sizeText, "<table style=^"margin: 20px;width:710%^">");	
-	iLen += format(gText[iLen], sizeText, "<tr><td><b>Admin</b></td><td><b>Pomocy</b></td></tr></br>");
+	iLen += format(gText[iLen], sizeText, "<tr><td><b>Admin</b></td><td><b>Helped</b></td></tr></br>");
 
 	for(new i = 1; i < maxPlayers; i++){
 		if(!is_user_connected(i) || is_user_hltv(i) || is_user_bot(i) || !isAdmin(i)) continue;
@@ -1444,12 +1444,12 @@ public adminsPointHelp(id){
 		iLen += format(gText[iLen], sizeText, "<tr><td>%s</td><td>%d</td></tr>",userName[i], userHelpPoint[i]);
 	}
 	iLen += format(gText[iLen], sizeText, "</table>");
-	show_motd(id, gText, "Lista Adminow");
+	show_motd(id, gText, "Admins");
 }
 
 public lastPlayerMenu(id){
 
-	new menu = menu_create("Rozlaczeni gracze:", "lastPlayerMenu_2");
+	new menu = menu_create("Players who left:", "lastPlayerMenu_2");
 	
 	new szName[33];
 	new szDate[10];
@@ -1465,7 +1465,7 @@ public lastPlayerMenu(id){
 		i ++;
 	}
 	
-	if(!i) chatPrint(id, PREFIX_LINE, "Brak rozlaczonych graczy!"); 
+	if(!i) chatPrint(id, PREFIX_LINE, "Nobody has left!"); 
 	else menu_display(id, menu, 0);
 }	
 

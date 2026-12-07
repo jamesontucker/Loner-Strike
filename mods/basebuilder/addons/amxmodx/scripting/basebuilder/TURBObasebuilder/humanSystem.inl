@@ -20,24 +20,24 @@ public classHuman(id){
 	if(!is_user_connected(id)) return;
 
 	new gText[170];
-	format(gText, sizeof(gText), "\dKliknij na Czlowieka aby sprawdzic co posiada! ");
+	format(gText, sizeof(gText), "\dClick a class to see what it has! ");
 				
 				
 	new menu = menu_create(gText, "classHuman_2");
 	
 	menu_additem(menu, formatm("\
-					%sZakup losowa klase %s^n\
-					\y%s^t^t\dCena klasy:\r %d^n",
-	userBuyClassAccept[id] ? "\r" : "\w",userBuyClassAccept[id] ? "\r[POTWIERDZ]":"",symbolsCustom[SYMBOL_DR_ARROW], (allClassHumman(id)+ defaultCostClass)));
+					%sBuy a random class %s^n\
+					\y%s^t^t\dPrice of a class:\r %d^n",
+	userBuyClassAccept[id] ? "\r" : "\w",userBuyClassAccept[id] ? "\r[CONFIRM]":"",symbolsCustom[SYMBOL_DR_ARROW], (allClassHumman(id)+ defaultCostClass)));
 	
 	new iNum = 1;
 	for( new i = 0;  i < sizeof(classesHuman); i ++ ){
 
 		if(!(hasClassHuman(id, i))) 		
-			format(gText, sizeof(gText), "\d%s\r [Zablokowana]", classesHuman[i][0]); 	
+			format(gText, sizeof(gText), "\d%s\r [Locked]", classesHuman[i][0]); 	
 		else if( userNewClassHuman[id] == i && userNewClassHuman[id] != userClassHuman[id])	
-			format(gText, sizeof(gText), "\r*%s\y [Zakupiona]\d (\rLv. %d\d)", classesHuman[i][0], userHumanLevel[id][i]);	
-		else 	format(gText, sizeof(gText), "%s%s\y [Zakupiona]\d (\rLv. %d\d)",  userClassHuman[id] == i ? "\r" :"\w", classesHuman[i][0], userHumanLevel[id][i]);  
+			format(gText, sizeof(gText), "\r*%s\y [Bought]\d (\rLv. %d\d)", classesHuman[i][0], userHumanLevel[id][i]);	
+		else 	format(gText, sizeof(gText), "%s%s\y [Bought]\d (\rLv. %d\d)",  userClassHuman[id] == i ? "\r" :"\w", classesHuman[i][0], userHumanLevel[id][i]);  
 		
 		userVarClass[id][iNum++] = i;	
 			
@@ -70,7 +70,7 @@ public randomClassAll(id){
 		all ++;
 	}
 	if(all == sizeof(classesHuman)){
-		chatPrint(id, PREFIX_LINE, "Masz juz kupione wszystkie klasy!");
+		chatPrint(id, PREFIX_LINE, "You've bought every class!");
 		return PLUGIN_CONTINUE;
 	}
 	
@@ -84,7 +84,7 @@ public randomClassAll(id){
 	new cost = defaultCostClass + (allClassHumman(id));
 		
 	if(userNugget[id] < cost){
-		chatPrint(id, PREFIX_LINE, "Nie posiadasz Brylek aby kupic ta klase!");
+		chatPrint(id, PREFIX_LINE, "You don't have the nuggets for that class!");
 		return PLUGIN_CONTINUE;
 	}
 	if(!userBuyClassAccept[id]){
@@ -93,11 +93,11 @@ public randomClassAll(id){
 		return PLUGIN_CONTINUE;
 	}
 	
-	logBB(id, LOG_CLASS, "buy", "kupil klase [%s]", classesHuman[class][0]);
+	logBB(id, LOG_CLASS, "buy", "bought the class [%s]", classesHuman[class][0]);
 	
 	
 	addClassHuman(id, class);
-	chatPrint(id, PREFIX_LINE, "Zakupiles klase^3 %s!", classesHuman[class][0]);
+	chatPrint(id, PREFIX_LINE, "You bought the class^3 %s!", classesHuman[class][0]);
 	userNugget[id] -= cost;
 	userHumanLevel[id][class] ++;
 	userBuyClassAccept[id] = false;
@@ -121,68 +121,68 @@ public upgradeClass(id, item){
 
 	
 	new lvl = userHumanLevel[id][class];
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\r[BaseBuilder]\y Informacje o Klasie!^n");
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\d| Dodatki z Misji nie pojawiaja sie tutaj |^n^n");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\r[BaseBuilder]\y About this class^n");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\d| Extras from missions aren't shown here |^n^n");
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dNazwa:\r %s^n",   symbolsCustom[SYMBOL_DR_ARROW], classesHuman[class][0]);
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dOpis:\r %s^n", symbolsCustom[SYMBOL_DR_ARROW], classesHuman[class][1]);
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dName:\r %s^n",   symbolsCustom[SYMBOL_DR_ARROW], classesHuman[class][0]);
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dAbout:\r %s^n", symbolsCustom[SYMBOL_DR_ARROW], classesHuman[class][1]);
 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dLevel:\r %d^n", symbolsCustom[SYMBOL_DR_ARROW], userHumanLevel[id][class]);
 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dXp:\r %0.2f / %0.2f^n^n",  symbolsCustom[SYMBOL_DR_ARROW],userExpClass[id][class],needXpClass(lvl));
 	
 	new bonus = str_to_num(classesHuman[class][4]);
 	
 	if(!(bonus == -1)){
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\w- Moc^n");
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\d%s:\r %0.1f odnowa^n",  bonusClass[bonus][0],  coolDownClass(id, class, bonus));
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\w- Power^n");
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\d%s:\r ready again in %0.1f^n",  bonusClass[bonus][0],  coolDownClass(id, class, bonus));
 
 		
 		if( bonus == bonus_HEALTH){
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dLeczenie opszarowe:\r %d HP^n", str_to_num( bonusClass[bonus][4]) *  userHumanLevel[id][class]);
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dHeals around it:\r %d HP^n", str_to_num( bonusClass[bonus][4]) *  userHumanLevel[id][class]);
 		}	
 		if(bonus == bonus_BOTTLE){
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dObrazenia z Fiolki:\r %d^n", str_to_num( bonusClass[bonus][4]) *  userHumanLevel[id][class]);
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dVial damage:\r %d^n", str_to_num( bonusClass[bonus][4]) *  userHumanLevel[id][class]);
 		}
 		if(bonus == bonus_TRAP){
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dObrazenia z Pulapki:\r %d^n", str_to_num( bonusClass[bonus][4]) *  userHumanLevel[id][class]);	
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dTrap damage:\r %d^n", str_to_num( bonusClass[bonus][4]) *  userHumanLevel[id][class]);	
 		}
 		if(bonus == bonus_FIELD){
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dObrazenia z Stojaka:\r %d^n", str_to_num( bonusClass[bonus][4]) *  userHumanLevel[id][class]);	
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dCzas Stania:\r %0.2f sek^n", float(2  + (userHumanLevel[id][human_ELEKTRYK]/2)));	
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dStand damage:\r %d^n", str_to_num( bonusClass[bonus][4]) *  userHumanLevel[id][class]);	
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dStands for:\r %0.2f s^n", float(2  + (userHumanLevel[id][human_ELEKTRYK]/2)));	
 		}
 		if(bonus == bonus_AMMO){	
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dCzas Stania:\r %0.2f sek^n", float(1  + (userHumanLevel[id][human_SHOOTER]/3)));	
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dStands for:\r %0.2f s^n", float(1  + (userHumanLevel[id][human_SHOOTER]/3)));	
 		}
 		if(bonus == bonus_PUSH){	
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dMoc odepchniecia:\r %d^n",  str_to_num( bonusClass[bonus][4]) *  userHumanLevel[id][class]);	
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dObrazenia z Pierscienia:\r %d^n",  200);	
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dPush strength:\r %d^n",  str_to_num( bonusClass[bonus][4]) *  userHumanLevel[id][class]);	
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dRing damage:\r %d^n",  200);	
 		}
 		if(bonus == bonus_FIREBALL ){
 			new minDmg	= 	( str_to_num( bonusClass[bonus_FIREBALL][4]) *  userHumanLevel[id][human_MAG] ) / 2;
 			new maxDmg	=	( str_to_num( bonusClass[bonus_FIREBALL][4]) *  userHumanLevel[id][human_MAG] );
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dObrazenia z Kuli Ognia:\r %d - %d^n", minDmg, maxDmg);
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dFireball damage:\r %d - %d^n", minDmg, maxDmg);
 			
 		}
 		if(bonus == bonus_ICEBOLT ){
 			new minDmg	= 	( str_to_num( bonusClass[bonus_ICEBOLT][4]) *  userHumanLevel[id][human_ICEMAG] ) / 2;
 			new maxDmg	=	( str_to_num( bonusClass[bonus_ICEBOLT][4]) *  userHumanLevel[id][human_ICEMAG] ); 
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dObrazenia z Kuli Lodu:\r %d - %d^n", minDmg, maxDmg);
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dIce ball damage:\r %d - %d^n", minDmg, maxDmg);
 			
 		}
 		if(bonus == bonus_HS){
 			new timeBonus = str_to_num( bonusClass[bonus_HS][4]) *  (userHumanLevel[id][human_AIM] / 4) + 1;
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dCzas Trwania:\r %0.2f sek^n", float(timeBonus));	
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dLasts:\r %0.2f s^n", float(timeBonus));	
 		}
 		if(bonus == bonus_BOMB){
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dObrazenia z Bombki:\r %d^n", str_to_num( bonusClass[bonus][4]) *  userHumanLevel[id][class]);	
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dBomb damage:\r %d^n", str_to_num( bonusClass[bonus][4]) *  userHumanLevel[id][class]);	
 		}
 		if(bonus == bonus_DAMAGE){
 			new timeBonus = str_to_num( bonusClass[bonus_DAMAGE][4]) *  (userHumanLevel[id][human_TRUPOSZ] / 4) + 1;
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dCzas Trwania:\r %0.2f sek^n", float(timeBonus));	
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dLasts:\r %0.2f s^n", float(timeBonus));	
 		}
 		
 		if(bonus == bonus_SPEED){
 			new timeBonus = str_to_num( bonusClass[bonus_SPEED][4]) *  (userHumanLevel[id][human_MINER] / 4) + 1;
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dCzas Trwania:\r %0.2f sek^n", float(timeBonus));	
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dLasts:\r %0.2f s^n", float(timeBonus));	
 		}
 		
 		if(bonus == bonus_ROCKET){
@@ -190,73 +190,73 @@ public upgradeClass(id, item){
 			
 			new minDmg	= 	( str_to_num( bonusClass[bonus_ROCKET][4]) *  userHumanLevel[id][human_SEARCH] ) / 2;
 			new maxDmg	=	( str_to_num( bonusClass[bonus_ROCKET][4]) *  userHumanLevel[id][human_SEARCH] ); 
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dObrazenia z Rakiety:\r %d - %d^n", minDmg, maxDmg);
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dRocket damage:\r %d - %d^n", minDmg, maxDmg);
 			
-			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dCzas Trwania:\r %0.2f sek^n", float(timeBonus));	
+			iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dLasts:\r %0.2f s^n", float(timeBonus));	
 		}
 	}
 	
 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\w- Bonus^n");
 	if( class == human_FREE ){
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dSzansa na Brylke:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dNugget chance:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
 	}
 	
 	
 	if( class == human_HEALER ){
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dZycie:\r +%d HP^n",  str_to_num(paramClassesHuman[class][1])*lvl);
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dObrazenia:\r +%d DMG^n", str_to_num(paramClassesHuman[class][3])*lvl);	
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dHealth:\r +%d HP^n",  str_to_num(paramClassesHuman[class][1])*lvl);
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dDamage:\r +%d DMG^n", str_to_num(paramClassesHuman[class][3])*lvl);	
 	}
 	
 	if( class == human_ELEKTRYK ){
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dSzansa na Piorun:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dObrazenia z Pioruna:\r %d^n", str_to_num(paramClassesHuman[class][1])*lvl);
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dLightning chance:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dLightning damage:\r %d^n", str_to_num(paramClassesHuman[class][1])*lvl);
 	}
 	if( class == human_LAB ){
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dSzansa na Odowienie:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dRefill chance:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
 	}
 	if( class == human_HUNTER ){
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dSzansa na Spowolnienie:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dSlowing chance:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
 	}
 	
 	if( class == human_SHOOTER ) {
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dSzansa na Dodatkowa amunicje:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dExtra ammo chance:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
 	}	
 	if( class == human_BULLDOZER ) {
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dSzansa na Odepchniecie:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dMoc odepchniecia:\r %d^n",  str_to_num(paramClassesHuman[class][2])*lvl);
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dPush chance:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dPush strength:\r %d^n",  str_to_num(paramClassesHuman[class][2])*lvl);
 	}
 	
 	if( class == human_MAG ) {
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dSzansa na Podpalenie:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dBurning chance:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
 	}
 
 	if( class == human_ICEMAG ) {
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dSzansa na Zamrozenie:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dFreezing chance:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
 	}
 	if( class == human_AIM ) {
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dSzansa na 100%HS:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\d100%HS chance:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
 	}
 	if( class == human_BOOMBERMA ) {
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dSzansa na Pulapke:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dObrazenia z Pulapki:\r %d^n", str_to_num(paramClassesHuman[class][1])*lvl);
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dTrap chance:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dTrap damage:\r %d^n", str_to_num(paramClassesHuman[class][1])*lvl);
 	}
 
 	if( class == human_TRUPOSZ ) {
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dSzansa na Rykoszet:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dSzansa na Krytyk:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][2])*lvl+ 0.00001);
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dRicochet chance:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dCrit chance:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][2])*lvl+ 0.00001);
 	}
 	if( class == human_SEARCH ) {
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dWieksza szansa na skrzynke:\r +%0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dBetter crate chance:\r +%0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
 	}
 	
 	if( class == human_MINER ) {
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dSzansa na brylke:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\dNugget chance:\r %0.2f%%^n",  str_to_float(paramClassesHuman[class][0])*lvl+ 0.00001);
 	}
 	
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r1.\w Wybierz!");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r1.\w Choose!");
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r2.\w Wroc");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r2.\w Back");
 	
 	showMenu(id, B1 | B2, gText, -1, "upgradeClass");
 	return PLUGIN_HANDLED;
@@ -270,18 +270,18 @@ public upgradeClass_2(id, item){
 			if( userClassHuman[id] != class ){
 				if( buildTime || prepTime ){
 					
-					chatPrint(id, PREFIX_LINE, "Twoja nowa klasa:^3 %s", classesHuman[class][0] );
+					chatPrint(id, PREFIX_LINE, "Your new class:^3 %s", classesHuman[class][0] );
 							
 					userClassHuman[id] = class;
 					userNewClassHuman[id] = class;
 					setHumanClass(id);
 				}else{
 					userNewClassHuman[id] = class;
-					chatPrint(id, PREFIX_LINE, "Twoja klasa zmieni sie po odrodzeniu na:^3 %s", classesHuman[class][0] );
+					chatPrint(id, PREFIX_LINE, "When you respawn, your class will be:^3 %s", classesHuman[class][0] );
 				}
 					
 			} else { 
-				chatPrint(id, PREFIX_LINE, "Aktualnie grasz ta klasa"); 
+				chatPrint(id, PREFIX_LINE, "You're playing that class"); 
 				classHuman(id);
 			}
 		}
@@ -302,12 +302,12 @@ public buyClass(id, item){
 	
 	new gText[1756], iLen;
 	
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\r[BaseBuilder]\y Informacje o Klasie!^n^n");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\r[BaseBuilder]\y About this class^n^n");
 
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dNazwa:\r %s^n",  symbolsCustom[SYMBOL_DR_ARROW],classesHuman[class][0]);
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dOpis:\r %s^n", symbolsCustom[SYMBOL_DR_ARROW], classesHuman[class][1]);
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dName:\r %s^n",  symbolsCustom[SYMBOL_DR_ARROW],classesHuman[class][0]);
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dAbout:\r %s^n", symbolsCustom[SYMBOL_DR_ARROW], classesHuman[class][1]);
 
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r2.\w Wroc");
+	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r2.\w Back");
 	
 	
 	showMenu(id, B1 | B2 , gText, -1, "buyClass"  );
@@ -399,11 +399,11 @@ public atributeMenu(id){
 	if(!is_user_connected(id)) return PLUGIN_CONTINUE;
 	
 	if(get_user_team(id) != USER_HUMAN){
-		chatPrint(id, PREFIX_NORMAL, "Moce sa przeznaczone tylko dla klas Budowniczych!");
+		chatPrint(id, PREFIX_NORMAL, "Only builders have powers!");
 		return PLUGIN_CONTINUE;
 	}
 	
-	new menu = menu_create("\r[BaseBuilder]\y Twoje Moce!", "atributeMenu_2");
+	new menu = menu_create("\r[BaseBuilder]\y Your powers!", "atributeMenu_2");
 	
 	new bonus = str_to_num(classesHuman[userClassHuman[id]][4]);
 	
@@ -414,17 +414,17 @@ public atributeMenu(id){
 	if(!(bonus == -1)){
 		coolDown = floatsub(userClassUsed[id][bonus], get_gametime());
 		if (!gameTime){
-			format(gText, sizeof(gText), "\w%s:\r [\y Poczekaj na runde\r ]", bonusClass[bonus][0]);
+			format(gText, sizeof(gText), "\w%s:\r [\y Wait for the round\r ]", bonusClass[bonus][0]);
 		}else {
 			if(userClassLast[id][bonus] > get_gametime()){
-				format(gText, sizeof(gText), "\r\w%s:\r [\y W trakcie\r ]",  bonusClass[bonus][0]);
+				format(gText, sizeof(gText), "\r\w%s:\r [\y On now\r ]",  bonusClass[bonus][0]);
 			}
 			
-			if(userSkillLast[id][bonus] > get_gametime() ) format(gText, sizeof(gText), "\r\w%s:\r [\y W trakcjie\r ]",  bonusClass[bonus][0]);
-			else if( coolDown <= 0.0 )format(gText, sizeof(gText), "\r\w%s:\r [\y Do uzycia\r ]",  bonusClass[bonus][0]);
-			else format(gText, sizeof(gText), "\r\d%s:\r %0.1f sek",  bonusClass[bonus][0], coolDown);
+			if(userSkillLast[id][bonus] > get_gametime() ) format(gText, sizeof(gText), "\r\w%s:\r [\y On now\r ]",  bonusClass[bonus][0]);
+			else if( coolDown <= 0.0 )format(gText, sizeof(gText), "\r\w%s:\r [\y Ready\r ]",  bonusClass[bonus][0]);
+			else format(gText, sizeof(gText), "\r\d%s:\r %0.1f s",  bonusClass[bonus][0], coolDown);
 		}
-	} else format(gText, sizeof(gText), "\rBrak Mocy");
+	} else format(gText, sizeof(gText), "\rNo powers");
 	
 	menu_additem(menu, gText);
 		
@@ -442,13 +442,13 @@ public atributeMenu_2(id, menu, item){
 	new bonus = str_to_num(classesHuman[userClassHuman[id]][4]);
 	
 	if(get_user_team(id) != USER_HUMAN){
-		chatPrint(id, PREFIX_NORMAL, "Moce sa przeznaczone tylko dla klas Budowniczych!");
+		chatPrint(id, PREFIX_NORMAL, "Only builders have powers!");
 		return PLUGIN_CONTINUE;
 	}
 	
 	
 	if(bonus == -1){
-		chatPrint(id, PREFIX_NORMAL, "Ta klasa nie posiada dodatkowych mocy!");
+		chatPrint(id, PREFIX_NORMAL, "This class has no powers!");
 		return PLUGIN_CONTINUE;
 	}
 	usePower(id, bonus);
@@ -472,18 +472,18 @@ public bool:usePower(id, bonus){
 	if (0 >  bonus) return false;
 	
 	if (!gameTime){
-		chatPrint(id, PREFIX_NORMAL, "Poczekaj az rozpocznie sie runda");
+		chatPrint(id, PREFIX_NORMAL, "Wait for the round to start");
 		return false;
 	}
 	
 	if(get_user_team(id) != USER_HUMAN){
-		chatPrint(id, PREFIX_NORMAL, "Moce sa przeznaczone tylko dla klas Budowniczych!");
+		chatPrint(id, PREFIX_NORMAL, "Only builders have powers!");
 		return false;
 	}
 	
 	
 	if (userClassUsed[id][bonus] > get_gametime()){
-		chatPrint(id, PREFIX_NORMAL, "Moc^3 %s^1 odnowi sie za:^3 %0.1f sek", bonusClass[bonus][0], floatsub(userClassUsed[id][bonus], get_gametime()));
+		chatPrint(id, PREFIX_NORMAL, "^3 %s^1 is ready again in^3 %0.1f s", bonusClass[bonus][0], floatsub(userClassUsed[id][bonus], get_gametime()));
 		return false;
 	}
 
@@ -500,11 +500,11 @@ public bool:usePower(id, bonus){
 public Float:useBonus(id, idBonus, bool:staticTime){
 	
 	if(get_user_team(id) != USER_HUMAN){
-		chatPrint(id, PREFIX_NORMAL, "Moce sa przeznaczone tylko dla klas Budowniczych!");
+		chatPrint(id, PREFIX_NORMAL, "Only builders have powers!");
 		return -1.0;
 	}
 	if(!is_user_alive(id)){
-		chatPrint(id, PREFIX_NORMAL, "Musisz byc zywy aby uzyc Mocy!");
+		chatPrint(id, PREFIX_NORMAL, "You have to be alive to use a power!");
 		return -1.0;
 	}
 	
@@ -586,7 +586,7 @@ public Float:useBonus(id, idBonus, bool:staticTime){
 	#endif
 
 	addMission(id, mission_MAGIC, 1);
-	chatPrint(id, PREFIX_NORMAL, "Uzyto:^3 %s", bonusClass[idBonus][0]);
+	chatPrint(id, PREFIX_NORMAL, "Used:^3 %s", bonusClass[idBonus][0]);
 	return 0.0;
 }
 
@@ -668,7 +668,7 @@ public poisonTouch(ent, toucher){
 				
 				if(!userWarningHudStart[i]){
 					set_dhudmessage(33, 255,32, -1.0, -1.0, 0, 0.3, 0.8, 0.3);
-					show_dhudmessage(i, "++ Zostales Ulczony Trucizna ++");
+					show_dhudmessage(i, "++ Cured of Poison ++");
 				}
 			} else  {
 				ExecuteHamB( Ham_TakeDamage, i, owner, owner, float(dmg), DMG_POISON );
@@ -765,7 +765,7 @@ public trapThink(ent){
 					Display_Fade(i, 2048, 2048, 2048, 255, 255, 64, 60);
 					if(!userWarningHudStart[i]){
 						set_dhudmessage(255, 255,32, -1.0, -1.0, 0, 0.3, 0.8, 0.3);
-						show_dhudmessage(i, "!! Zostales Zatrzymany !!");
+						show_dhudmessage(i, "!! You've Been Stopped !!");
 					}
 					new bool:isProTime = didPro(owner, pro_BEAR);
 					new Float:timeTrap = 1.5 + ( isProTime ? 2.0 : 0.0);

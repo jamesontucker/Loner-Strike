@@ -1,0 +1,4 @@
+<html><head><style>body{background:#111;color:#ddd;font:14px Verdana,sans-serif;margin:14px}h3{color:#ff003c}b{color:#fff}</style></head><body>
+<h3>Rules for builders</h3>
+Build with your own blocks and leave other players' bases alone.<br>Leave the zombies a way in: no base they can never reach.<br>Don't block other builders in, or the zombies' spawn.
+</body></html>

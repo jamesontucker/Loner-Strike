@@ -25,12 +25,12 @@ public happyMenu(id){
 	copy(nameNew, sizeof(nameNew), happyHourDesc[randomHappyHour][0]);
 	replace_all(nameNew, sizeof(nameNew) - 1, "%%", "%");
 	
-	format(gText, sizeof(gText), "\r[BaseBuilder]\y Menu HappyHour^n\y%s^t^t\dTeraz:\r %s\w | \d", symbolsCustom[SYMBOL_DR_ARROW], hourTime ? nameNew : "Wlacz najpierw");
+	format(gText, sizeof(gText), "\r[BaseBuilder]\y Happy Hour menu^n\y%s^t^t\dNow:\r %s\w | \d", symbolsCustom[SYMBOL_DR_ARROW], hourTime ? nameNew : "Turn it on first");
 	new menu = menu_create(gText, "happyMenu_2");
 	format(gText, sizeof(gText), "\yHappy:\w [ %s%s\w ]", hourTime ? "\r" : "\d", symbolsCustom[SYMBOL_DOT]);
 	menu_additem(menu, gText);
 	
-	menu_additem(menu, "\rLosowy Happy^n");
+	menu_additem(menu, "\rRandom Happy^n");
 	
 	for(new i = 0; i < sizeof(happyHourDesc); i++){
 		format(gText, sizeof(gText), "%s", happyHourDesc[i][1]);
@@ -51,37 +51,37 @@ public happyMenu_2(id, menu, item){
 		case 0:{
 			hourTime =! hourTime;
 			randomHappyHour = random(happy_TOTAL);
-			chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 %s^3 HappyTime", userName[id], hourTime ? "wlaczy" : "wylaczyl" );
+			chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 %s^3 HappyTime", userName[id], hourTime ? "turned on" : "turned off" );
 			happyMenu(id);
 		}
 		case 1:{
 			if(!hourTime){
-				chatPrint(id, PREFIX_LINE, "Wlacz najpierw HappyTime");
+				chatPrint(id, PREFIX_LINE, "Turn HappyTime on first");
 				happyMenu(id);
 				return;
 			}
 			new randomHappy = random(happy_TOTAL);
 			
-			chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 zmienil^3 HappyTime", userName[id]);
-			chatPrint(0, PREFIX_LINE, "Teraz jest:^3 %s", happyHourDesc[randomHappy][0]);
+			chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 changed the^3 HappyTime", userName[id]);
+			chatPrint(0, PREFIX_LINE, "Now on:^3 %s", happyHourDesc[randomHappy][0]);
 			
 			randomHappyHour = randomHappy;
 			happyMenu(id);
 		}
 		default:{
 			if(!hourTime){
-				chatPrint(id, PREFIX_LINE, "Wlacz najpierw HappyTime");
+				chatPrint(id, PREFIX_LINE, "Turn HappyTime on first");
 				happyMenu(id);
 				return;
 			}
 			if(randomHappyHour == item-2){
-				chatPrint(id, PREFIX_LINE, "Juz jest wlaczone!");
+				chatPrint(id, PREFIX_LINE, "It's already on!");
 				happyMenu(id);
 				return;
 			}
 			randomHappyHour = item-2;
-			chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 wlaczyl^3 HappyTime", userName[id]);
-			chatPrint(0, PREFIX_LINE, "Teraz jest:^3 %s", happyHourDesc[item-2][0]);
+			chatPrint(0, PREFIX_LINE, "Admin^3 %s^1 turned on^3 HappyTime", userName[id]);
+			chatPrint(0, PREFIX_LINE, "Now on:^3 %s", happyHourDesc[item-2][0]);
 			happyMenu(id);
 		}
 	}

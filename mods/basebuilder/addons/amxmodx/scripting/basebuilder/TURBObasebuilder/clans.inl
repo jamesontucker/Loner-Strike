@@ -9,7 +9,7 @@ new const MOTDNONE[]	=	"d8y8puu";
 	
 public cfgClan(){
 	new bbClan[clanInfo];
-	bbClan[CLAN_NAME] = "Brak";
+	bbClan[CLAN_NAME] = "None";
 	ArrayPushArray(bbClans, bbClan);
 }
 public endClan(){
@@ -18,7 +18,7 @@ public endClan(){
 
 public globalClanMenu(id){	
 	if( !playerLogged(id)){
-		chatPrint(id, PREFIX_NORMAL, "Zaloguj sie aby kozystac z klanow!");
+		chatPrint(id, PREFIX_NORMAL, "Log in to use clans!");
 		return;
 	}
 	if (clan[id]){
@@ -31,25 +31,25 @@ public createClanMenu(id){
 	new gText[512], iLen = 0;	
 	new availableNugget[256], availableLevel[256], availableLuzaczki[256]; 
 	
-	format(availableNugget, 		sizeof(availableNugget),  	"\w|\d Potrzebujesz jeszcze:\r %d Brylek!", 	bbCvar[cvarClansCostNugget]-userNugget[id]);
-	format(availableLevel,		sizeof(availableLevel),  	"\w|\d Potrzebujesz jeszcze:\r %d Level!", 	bbCvar[cvarClansCostLevel]-userLevel[id]);
-	format(availableLuzaczki, 	sizeof(availableLuzaczki),  	"\w|\d Potrzebujesz jeszcze:\r %d Luzaczkow!", 	bbCvar[cvarClansCostLuzaczki]-userLuzCoin[id]);
+	format(availableNugget, 		sizeof(availableNugget),  	"\w|\d You still need:\r %d nuggets!", 	bbCvar[cvarClansCostNugget]-userNugget[id]);
+	format(availableLevel,		sizeof(availableLevel),  	"\w|\d You still need:\r %d levels!", 	bbCvar[cvarClansCostLevel]-userLevel[id]);
+	format(availableLuzaczki, 	sizeof(availableLuzaczki),  	"\w|\d You still need:\r %d coins!", 	bbCvar[cvarClansCostLuzaczki]-userLuzCoin[id]);
 	
-	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "\r[BaseBuilder]\y Stworz klan:^n");
-	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y-^t^t\dNazwa klanu musi miec co najmniej\r %d\d znaki", minSymbolClan);
-	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y-^t^t\dNazwa nie moze miec wiecej niz\r %d\d znakow", maxSymbolClan);
-	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y-^t^t\dZakaz\r obrazliwych\d nazw klanow");
-	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y-^t^t\dDozwolone znaki\r [A-Z0-9_]^n");
+	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "\r[BaseBuilder]\y Start a clan:^n");
+	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y-^t^t\dThe name needs at least\r %d\d characters", minSymbolClan);
+	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y-^t^t\dIt can't have more than\r %d\d characters", maxSymbolClan);
+	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y-^t^t\dNo\r offensive\d clan names");
+	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y-^t^t\dAllowed characters\r [A-Z0-9_]^n");
 	
-	if(bbCvar[cvarClansCostNugget]) 		iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t^t\dBrylki:\r %d %s",symbolsCustom[SYMBOL_DR_ARROW], bbCvar[cvarClansCostNugget], (bbCvar[cvarClansCostNugget] > userNugget[id]) ? availableNugget : "\w| \yWymaganie spelnione!");
-	if(bbCvar[cvarClansCostLevel]) 		iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t^t\dPoziom:\r %d %s", symbolsCustom[SYMBOL_DR_ARROW], bbCvar[cvarClansCostLevel], (bbCvar[cvarClansCostLevel] > userLevel[id]) ? availableLevel : "\w| \yWymaganie spelnione!");
-	if(bbCvar[cvarClansCostLuzaczki]) 	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t^t\dLuzaczki:\r %d %s", symbolsCustom[SYMBOL_DR_ARROW], bbCvar[cvarClansCostLuzaczki], (bbCvar[cvarClansCostLuzaczki] > userLuzCoin[id]) ? availableLuzaczki : "\w| \yWymaganie spelnione!");
+	if(bbCvar[cvarClansCostNugget]) 		iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t^t\dNuggets:\r %d %s",symbolsCustom[SYMBOL_DR_ARROW], bbCvar[cvarClansCostNugget], (bbCvar[cvarClansCostNugget] > userNugget[id]) ? availableNugget : "\w| \yDone!");
+	if(bbCvar[cvarClansCostLevel]) 		iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t^t\dLevel:\r %d %s", symbolsCustom[SYMBOL_DR_ARROW], bbCvar[cvarClansCostLevel], (bbCvar[cvarClansCostLevel] > userLevel[id]) ? availableLevel : "\w| \yDone!");
+	if(bbCvar[cvarClansCostLuzaczki]) 	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t^t\dCoins:\r %d %s", symbolsCustom[SYMBOL_DR_ARROW], bbCvar[cvarClansCostLuzaczki], (bbCvar[cvarClansCostLuzaczki] > userLuzCoin[id]) ? availableLuzaczki : "\w| \yDone!");
 
-	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\r1.\w Stworz Klan");
-	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\r2.\w Top 10 Klanow");
-	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\r3.\w Lista Klanow");
+	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\r1.\w Start a clan");
+	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\r2.\w Top 10 clans");
+	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\r3.\w All clans");
 	
-	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\r0.\y Wyjdz");
+	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\r0.\y Exit");
 	
 	showMenu(id, B1 | B2 | B3 | B0  , gText, -1, "createClanMenu", 1);
 }
@@ -59,19 +59,19 @@ public createClanMenu_2(id, item){
 	switch(item){
 		case 0: {
 			if (userNugget[id] < bbCvar[cvarClansCostNugget]) {
-				chatPrint(id, PREFIX_NORMAL, "Brakuje Ci Brylek!");
+				chatPrint(id, PREFIX_NORMAL, "You don't have enough nuggets!");
 				return;
 			}
 			if(userLevel[id] < bbCvar[cvarClansCostLevel]){
-				chatPrint(id, PREFIX_NORMAL, "Brakuje Ci Poziomu!");
+				chatPrint(id, PREFIX_NORMAL, "Your level is too low!");
 				return;
 			}
 			if(userLuzCoin[id] < bbCvar[cvarClansCostLuzaczki]){
-				chatPrint(id, PREFIX_NORMAL, "Brakuje Ci Luzaczkow!");
+				chatPrint(id, PREFIX_NORMAL, "You don't have enough coins!");
 				return;
 			}
 			
-			client_cmd(id, "messagemode PodajNazweKlanu");
+			client_cmd(id, "messagemode Clan_name");
 		}
 		case 1: loadStatsSql(id,5 );
 		case 2: loadStatsSql(id,7 );
@@ -96,7 +96,7 @@ public loadDescClan(id){
 	if(is_user_hltv(id)) return PLUGIN_CONTINUE;
 		
 	if (!sqlConnected) {
-		log_amx("[SQL-LOG] Brak polaczenia");
+		log_amx("[SQL-LOG] No connection");
 		return PLUGIN_CONTINUE;
 	}
 
@@ -122,8 +122,8 @@ public loadClanInfoDesc_2(failState, Handle:query, error[], errorNum, tempId[], 
 	new id 		= 	tempId[0];
 	
 	if (failState){
-		if (failState == TQUERY_CONNECT_FAILED) log_amx("[SQL-LOG] Nie mozna polaczyc siê z baz¹ danych SQL. Blad: %s (%d)", error, errorNum);
-		else if (failState == TQUERY_QUERY_FAILED) log_amx("[SQL-LOG] Zapytanie watkowe nie powiodlo sie. Blad: %s (%d)", error, errorNum);
+		if (failState == TQUERY_CONNECT_FAILED) log_amx("[SQL-LOG] Couldn't connect to the SQL database. Error: %s (%d)", error, errorNum);
+		else if (failState == TQUERY_QUERY_FAILED) log_amx("[SQL-LOG] A threaded query failed. Error: %s (%d)", error, errorNum);
 		return PLUGIN_HANDLED;
 	}	
 	
@@ -142,23 +142,23 @@ public loadClanInfoDesc_2(failState, Handle:query, error[], errorNum, tempId[], 
 	
 	skillBarMenu(skillbar, sizeof(skillbar), level, bbCvar[cvarClansLevelMax], symbolsCustom[SYMBOL_SMALL_DOT], symbolsCustom[SYMBOL_SMALL_DOT]);	
 	
-	iLen = format(gText[iLen], sizeof(gText)-iLen-1, "\r[BaseBuilder]\y Informacje o Klanie!^n");
+	iLen = format(gText[iLen], sizeof(gText)-iLen-1, "\r[BaseBuilder]\y About this clan^n");
 	
 	iLen += format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s\w %s\d %s\w %s\y %s^n", symbolsCustom[SYMBOL_R_ARROW], symbolsCustom[SYMBOL_VERTICAL_LINE], skillbar, symbolsCustom[SYMBOL_VERTICAL_LINE], symbolsCustom[SYMBOL_L_ARROW]);
 	
-	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\y%s^t^t\dNazwa Klanu:\r %s", symbolsCustom[SYMBOL_DR_ARROW], szName);
-	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\y%s^t^t\dPrzywodca Klanu:\r %s", symbolsCustom[SYMBOL_DR_ARROW], szLider);
-	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\y%s^t^t\dCzlonkowie:\r %d/%d", symbolsCustom[SYMBOL_DR_ARROW], members,(  level / 3 ) + bbCvar[cvarClansStartMember]);
-	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\y%s^t^t\dZabojstwa:\r %d", symbolsCustom[SYMBOL_DR_ARROW], kills);
-	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\y%s^t^t\dPoziom:\r %d^n", symbolsCustom[SYMBOL_DR_ARROW], level);
+	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\y%s^t^t\dClan:\r %s", symbolsCustom[SYMBOL_DR_ARROW], szName);
+	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\y%s^t^t\dLeader:\r %s", symbolsCustom[SYMBOL_DR_ARROW], szLider);
+	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\y%s^t^t\dMembers:\r %d/%d", symbolsCustom[SYMBOL_DR_ARROW], members,(  level / 3 ) + bbCvar[cvarClansStartMember]);
+	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\y%s^t^t\dKills:\r %d", symbolsCustom[SYMBOL_DR_ARROW], kills);
+	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\y%s^t^t\dLevel:\r %d^n", symbolsCustom[SYMBOL_DR_ARROW], level);
 	
-	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\y%s^t^t\dData Stworzenia:\r %s", symbolsCustom[SYMBOL_DR_ARROW], szDate);
+	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\y%s^t^t\dStarted:\r %s", symbolsCustom[SYMBOL_DR_ARROW], szDate);
 
-	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n^n\r7.\r Zdjecie Informacyjne");
-	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\r8.\w Czlonkowie^n");
+	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n^n\r7.\r Clan picture");
+	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\r8.\w Members^n");
 	
-	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\r9.\y Wroc");
-	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\r0.\y Wyjdz");
+	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\r9.\y Back");
+	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\r0.\y Exit");
 	
 	showMenu(id, B7 | B8 | B9| B0, gText, -1, "clanInfoDesc")	;
 	return PLUGIN_HANDLED;
@@ -177,7 +177,7 @@ public loadMotdClan(id){
 	if(is_user_hltv(id)) return PLUGIN_CONTINUE;
 		
 	if (!sqlConnected) {
-		log_amx("[SQL-LOG] Brak polaczenia");
+		log_amx("[SQL-LOG] No connection");
 		return PLUGIN_CONTINUE;
 	}
 
@@ -211,7 +211,7 @@ public loadMotdClan_2(failState, Handle:query, error[], errorNum, tempId[], data
 	iLen += format(gText[iLen], sizeText, "<html>");
 	iLen += format(gText[iLen], sizeText, "<body style=^"background: url('https://i.imgur.com/%s.png') top center #000000;margin:0px;padding:0px;background-size:100%% 100%%;background-repeat:no-repeat;^"></body>", strlen(gMotd) > 1 ? formatm("%s", gMotd) : formatm("%s", MOTDNONE));				
 	iLen += format(gText[iLen], sizeText, "</html>");
-	show_motd(id, gText, formatm("Klan: %s", clanName));
+	show_motd(id, gText, formatm("Clan: %s", clanName));
 }
 
 public loadMembersClan(id){
@@ -219,7 +219,7 @@ public loadMembersClan(id){
 	if(is_user_hltv(id)) return PLUGIN_CONTINUE;
 		
 	if (!sqlConnected) {
-		log_amx("[SQL-LOG] Brak polaczenia");
+		log_amx("[SQL-LOG] No connection");
 		return PLUGIN_CONTINUE;
 	}
 
@@ -244,8 +244,8 @@ public loadMembersClan_2(failState, Handle:query, error[], errorNum, tempId[], d
 	new id 		= 	tempId[0];
 	
 	if (failState){
-		if (failState == TQUERY_CONNECT_FAILED) log_amx("[SQL-LOG] Nie mozna polaczyc siê z baz¹ danych SQL. Blad: %s (%d)", error, errorNum);
-		else if (failState == TQUERY_QUERY_FAILED) log_amx("[SQL-LOG] Zapytanie watkowe nie powiodlo sie. Blad: %s (%d)", error, errorNum);
+		if (failState == TQUERY_CONNECT_FAILED) log_amx("[SQL-LOG] Couldn't connect to the SQL database. Error: %s (%d)", error, errorNum);
+		else if (failState == TQUERY_QUERY_FAILED) log_amx("[SQL-LOG] A threaded query failed. Error: %s (%d)", error, errorNum);
 		return PLUGIN_HANDLED;
 	}	
 	
@@ -254,7 +254,7 @@ public loadMembersClan_2(failState, Handle:query, error[], errorNum, tempId[], d
 	new copyName[11];
 	new status;
 	
-	iLen = format(gText[iLen], sizeof(gText)-iLen-1, "\r[BaseBuilder]\y Lista Czlonkow!^n");
+	iLen = format(gText[iLen], sizeof(gText)-iLen-1, "\r[BaseBuilder]\y Members^n");
 	
 	while (SQL_MoreResults(query)) {
 		SQL_ReadResult(query, SQL_FieldNameToNum(query, "name"), szName, sizeof(szName));
@@ -264,13 +264,13 @@ public loadMembersClan_2(failState, Handle:query, error[], errorNum, tempId[], d
 		
 		if(strlen(szName) > 10 && status <= STATUS_DEPUTY)
 			iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\w-\d %s...", copyName);
-		else iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\w-%s %s", status == STATUS_LEADER ? "\y [Przywodca]\r" : "\d", szName);
+		else iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\w-%s %s", status == STATUS_LEADER ? "\y [Leader]\r" : "\d", szName);
 
 		SQL_NextRow(query);
 	}
 	
-	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n^n\r9.\y Wroc");
-	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\r0.\y Wyjdz");
+	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n^n\r9.\y Back");
+	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "^n\r0.\y Exit");
 	
 	showMenu(id, B9| B0, gText, -1, "clanInfoMember");
 	return PLUGIN_HANDLED;
@@ -287,7 +287,7 @@ public showClanMenu(id, next){
 	if (!is_user_connected(id))  return;
 	
 	if( !playerLogged(id)){
-		chatPrint(id, PREFIX_NORMAL, "Zaloguj sie aby kozystac z klanow!");
+		chatPrint(id, PREFIX_NORMAL, "Log in to use clans!");
 		return;
 	}
 	
@@ -299,44 +299,44 @@ public showClanMenu(id, next){
 		
 	skillBarMenu(skillbar, sizeof(skillbar), bbClan[CLAN_LEVEL], bbCvar[cvarClansLevelMax], symbolsCustom[SYMBOL_SMALL_DOT], symbolsCustom[SYMBOL_SMALL_DOT]);	
 	
-	iLen 	+= 	format(gText[iLen], sizeof(gText) - iLen - 1, "\r[BaseBuilder]\y Menu Klanu\d [\w %s/2\d ]^n", !next ? "1" : "2");
+	iLen 	+= 	format(gText[iLen], sizeof(gText) - iLen - 1, "\r[BaseBuilder]\y Clan menu\d [\w %s/2\d ]^n", !next ? "1" : "2");
 	
 	if(!next){
 		
-		iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dOgloszenie:\r %s",symbolsCustom[SYMBOL_DR_ARROW],bbClan[CLAN_INFO]);
+		iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dNotice:\r %s",symbolsCustom[SYMBOL_DR_ARROW],bbClan[CLAN_INFO]);
 	
-		iLen 	+= 	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dNazwa:\r %s", symbolsCustom[SYMBOL_DR_ARROW], bbClan[CLAN_NAME]);
-		iLen 	+= 	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dCzlonkowie:\r %d/%d",symbolsCustom[SYMBOL_DR_ARROW],  bbClan[CLAN_MEMBERS],(  bbClan[CLAN_LEVEL] / 3 ) + bbCvar[cvarClansStartMember]);
-		iLen 	+= 	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dPoziom:\r %d",symbolsCustom[SYMBOL_DR_ARROW], bbClan[CLAN_LEVEL]);
-		iLen 	+= 	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dBrylki:\r %s",symbolsCustom[SYMBOL_DR_ARROW],formatNumber(bbClan[CLAN_NUGGET]));
-		iLen 	+= 	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dZabojstwa:\r %s",symbolsCustom[SYMBOL_DR_ARROW],formatNumber(bbClan[CLAN_KILLS]));
+		iLen 	+= 	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dName:\r %s", symbolsCustom[SYMBOL_DR_ARROW], bbClan[CLAN_NAME]);
+		iLen 	+= 	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dMembers:\r %d/%d",symbolsCustom[SYMBOL_DR_ARROW],  bbClan[CLAN_MEMBERS],(  bbClan[CLAN_LEVEL] / 3 ) + bbCvar[cvarClansStartMember]);
+		iLen 	+= 	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dLevel:\r %d",symbolsCustom[SYMBOL_DR_ARROW], bbClan[CLAN_LEVEL]);
+		iLen 	+= 	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dNuggets:\r %s",symbolsCustom[SYMBOL_DR_ARROW],formatNumber(bbClan[CLAN_NUGGET]));
+		iLen 	+= 	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dKills:\r %s",symbolsCustom[SYMBOL_DR_ARROW],formatNumber(bbClan[CLAN_KILLS]));
 	
 		
 		if (get_user_status(id) > STATUS_MEMBER){
-			if(bbClan[CLAN_LEVEL] >= bbCvar[cvarClansLevelMax] ) iLen += format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\d1. Awansuj: Maksymalny Poziom");
-			else iLen += format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\r1.\w Awansuj");
+			if(bbClan[CLAN_LEVEL] >= bbCvar[cvarClansLevelMax] ) iLen += format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\d1. Level up: at the top level");
+			else iLen += format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\r1.\w Level up");
 		} else {
-			if(bbClan[CLAN_LEVEL] >= bbCvar[cvarClansLevelMax] ) iLen += format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\d[ Awans Klanu: Maksymalny Poziom ]");
-			else iLen += format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\w[\d Awans Klanu");
+			if(bbClan[CLAN_LEVEL] >= bbCvar[cvarClansLevelMax] ) iLen += format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\d[ Clan level: at the top ]");
+			else iLen += format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\w[\d Clan level");
 		}
 		
-		iLen 	 += 	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n%s2.%s Zarzadzaj Klanem", (get_user_status(id) > STATUS_MEMBER) ? "\r" : "\d", (get_user_status(id) > STATUS_MEMBER) ? "\w" : "\d");
-		iLen 	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n%s3.%s Opusc Klan", (get_user_status(id) == STATUS_LEADER) ? "\d" : "\r", (get_user_status(id) == STATUS_LEADER) ? "\d" : "\w");
-		iLen  	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\r4.\w Wplac Brylki");
+		iLen 	 += 	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n%s2.%s Manage the clan", (get_user_status(id) > STATUS_MEMBER) ? "\r" : "\d", (get_user_status(id) > STATUS_MEMBER) ? "\w" : "\d");
+		iLen 	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n%s3.%s Leave the clan", (get_user_status(id) == STATUS_LEADER) ? "\d" : "\r", (get_user_status(id) == STATUS_LEADER) ? "\d" : "\w");
+		iLen  	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\r4.\w Put in nuggets");
 		
 		
 		pageClan[id] = true;
 	} else {
-		iLen 	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\r1.\w Czlonkowie Online");
-		iLen 	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\r2.\w Lista Wplacajacych");
-		iLen  	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\r3.\w Top 10 Klanow");
-		iLen 	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\r4.\w Lista Klanow");
-		iLen 	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\r5.\w Zdjecie Informacyjne");
+		iLen 	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\r1.\w Members online");
+		iLen 	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\r2.\w Who put in what");
+		iLen  	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\r3.\w Top 10 clans");
+		iLen 	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\r4.\w All clans");
+		iLen 	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\r5.\w Clan picture");
 	}
 	
 	
-	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\r9.\y %s" ,next ? "Wroc" : "Dalej");	
-	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\r0.\y Wyjdz");
+	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\r9.\y %s" ,next ? "Back" : "More");	
+	iLen 	+=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\r0.\y Exit");
 	
 	
 	showMenu(id, B1 | B2 | B3 | B4 | B5 | B6 | B7 | B8 | B9 | B0, gText, -1, "showClanMenu"  );
@@ -362,7 +362,7 @@ public showClanMenu_2(id, item){
 					leaderMenu(id);
 				} else {
 					globalClanMenu(id);
-					chatPrint(id, PREFIX_NORMAL, "Nie posiadasz dostepu!");	
+					chatPrint(id, PREFIX_NORMAL, "You can't do that!");	
 				}
 			}else loadStatsSql(id,6 );	
 		}
@@ -370,16 +370,16 @@ public showClanMenu_2(id, item){
 			if(pageClan[id]){
 				
 				if (get_user_status(id) == STATUS_LEADER) {
-					chatPrint(id, PREFIX_NORMAL, "Oddaj przywodctwo klanu jednemu z czlonkow zanim go upuscisz");	
+					chatPrint(id, PREFIX_NORMAL, "Hand the clan over to a member before you leave it");	
 					globalClanMenu(id);
 				} else leaveConfimMenu(id);	
 			} else loadStatsSql(id,5 );	
 		}
 		case 3: {
 			if(pageClan[id]){
-				client_cmd(id, "messagemode IloscBrylekKlan");
-				client_print(id, print_center, "Wpisz ilosc Brylek, ktora chcesz wplacic");
-				chatPrint(id, PREFIX_NORMAL, "Wpisz ilosc Brylek, ktora chcesz wplacic.");
+				client_cmd(id, "messagemode Nuggets_to_put_in");
+				client_print(id, print_center, "Type how many nuggets to put in");
+				chatPrint(id, PREFIX_NORMAL, "Type how many nuggets to put in.");
 			} else loadStatsSql(id,7 );
 		}
 		case 4:{
@@ -394,7 +394,7 @@ public showClanMenu_2(id, item){
 				iLen += format(gText[iLen], sizeText, "<html>");
 				iLen += format(gText[iLen], sizeText, "<body style=^"background: url('https://i.imgur.com/%s.png') top center #000000;margin:0px;padding:0px;background-size:100%% 100%%;background-repeat:no-repeat;^"></body>", strlen(bbClan[CLAN_MOTD]) > 1 ? formatm("%s", bbClan[CLAN_MOTD]) : formatm("%s", MOTDNONE));				
 				iLen += format(gText[iLen], sizeText, "</html>");
-				show_motd(id, gText, formatm("Klan: %s", bbClan[CLAN_NAME]));
+				show_motd(id, gText, formatm("Clan: %s", bbClan[CLAN_NAME]));
 			} else showClanMenu(id, true);	
 		}
 		case 5..7:pageClan[id] ? showClanMenu(id, false) : showClanMenu(id, true);
@@ -411,49 +411,49 @@ public avansClanMenu(id){
 
 	new availableNugget[256], availableKill[256]; 
 	
-	format(availableNugget, 		sizeof(availableNugget),"\w|\d Potrzebujesz:\r %d Brylek!", 	costNugget-bbClan[CLAN_NUGGET]);
-	format(availableKill,		sizeof(availableKill),  	"\w|\d Potrzebujesz:\r %d Zabojstw!", 	killsClan-bbClan[CLAN_KILLS]);
+	format(availableNugget, 		sizeof(availableNugget),"\w|\d You need:\r %d nuggets!", 	costNugget-bbClan[CLAN_NUGGET]);
+	format(availableKill,		sizeof(availableKill),  	"\w|\d You need:\r %d kills!", 	killsClan-bbClan[CLAN_KILLS]);
 	
-	iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "\r[BaseBuilder]\y Awansowanie Klanu^n");
+	iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "\r[BaseBuilder]\y Level up the clan^n");
 	
-	iLen 	+= 	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dPoziom Klanu:\r %d",symbolsCustom[SYMBOL_DR_ARROW],bbClan[CLAN_LEVEL]);
-	iLen 	+= 	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dBrylki Klanowe:\r %s",symbolsCustom[SYMBOL_DR_ARROW],formatNumber(bbClan[CLAN_NUGGET]));
-	iLen 	+= 	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dZabojstwa Klanowe:\r %s",symbolsCustom[SYMBOL_DR_ARROW],formatNumber(bbClan[CLAN_KILLS]));
+	iLen 	+= 	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dClan level:\r %d",symbolsCustom[SYMBOL_DR_ARROW],bbClan[CLAN_LEVEL]);
+	iLen 	+= 	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dClan nuggets:\r %s",symbolsCustom[SYMBOL_DR_ARROW],formatNumber(bbClan[CLAN_NUGGET]));
+	iLen 	+= 	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dClan kills:\r %s",symbolsCustom[SYMBOL_DR_ARROW],formatNumber(bbClan[CLAN_KILLS]));
 	
 	
 	new upgradeLeft = (bbClan[CLAN_UPGRADETIME] - get_systime());
 			
 	if(bbClan[CLAN_LEVEL] < bbCvar[cvarClansLevelMax]){
 		
-		iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\w- Potrzebne wymagania do Awansu Klanu");
+		iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\w- What the next level needs");
 		
-		iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dPotrzebne Brylki:\r %s %s",symbolsCustom[SYMBOL_DR_ARROW], formatNumber(costNugget), (costNugget > bbClan[CLAN_NUGGET]) ? availableNugget : "\w| \yWymaganie spelnione!");
-		iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dPotrzebne Zabojstwa:\r %s %s", symbolsCustom[SYMBOL_DR_ARROW], formatNumber(killsClan), (killsClan > bbClan[CLAN_KILLS]) ? availableKill: "\w| \yWymaganie spelnione!");
+		iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dNuggets:\r %s %s",symbolsCustom[SYMBOL_DR_ARROW], formatNumber(costNugget), (costNugget > bbClan[CLAN_NUGGET]) ? availableNugget : "\w| \yDone!");
+		iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dKills:\r %s %s", symbolsCustom[SYMBOL_DR_ARROW], formatNumber(killsClan), (killsClan > bbClan[CLAN_KILLS]) ? availableKill: "\w| \yDone!");
 				
 		if(upgradeLeft <= 0){
-			if((timeUpgrade) / DAY > 0 )  	iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dCzas Oczekiwania:\r %d dzien", symbolsCustom[SYMBOL_DR_ARROW], (timeUpgrade / HOUR) % HOUR);
-			else if((timeUpgrade) / HOUR > 0 )  iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dCzas Oczekiwania:\r %d godz %s%d min", symbolsCustom[SYMBOL_DR_ARROW], (timeUpgrade) / HOUR, ( timeUpgrade / MINUTE % MINUTE )<10?"0":"", ((timeUpgrade) / MINUTE) %MINUTE);
-			else if( timeUpgrade / MINUTE > 0 ) iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dCzas Oczekiwania:\r %d min", symbolsCustom[SYMBOL_DR_ARROW], (timeUpgrade / MINUTE) %MINUTE);
-			else iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dCzas Oczekiwania:\r %d sek", symbolsCustom[SYMBOL_DR_ARROW], timeUpgrade);
+			if((timeUpgrade) / DAY > 0 )  	iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dTakes:\r %d days", symbolsCustom[SYMBOL_DR_ARROW], (timeUpgrade / HOUR) % HOUR);
+			else if((timeUpgrade) / HOUR > 0 )  iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dTakes:\r %d h %s%d min", symbolsCustom[SYMBOL_DR_ARROW], (timeUpgrade) / HOUR, ( timeUpgrade / MINUTE % MINUTE )<10?"0":"", ((timeUpgrade) / MINUTE) %MINUTE);
+			else if( timeUpgrade / MINUTE > 0 ) iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dTakes:\r %d min", symbolsCustom[SYMBOL_DR_ARROW], (timeUpgrade / MINUTE) %MINUTE);
+			else iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dTakes:\r %d s", symbolsCustom[SYMBOL_DR_ARROW], timeUpgrade);
 		} else {
-			if((upgradeLeft) / DAY > 0 )  	iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dOdczekaj:\r %d dzien", symbolsCustom[SYMBOL_DR_ARROW], (upgradeLeft / HOUR) % HOUR);
-			else if((upgradeLeft) / HOUR > 0 )  iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dOdczekaj:\r %d godz %s%d min", symbolsCustom[SYMBOL_DR_ARROW], (upgradeLeft) / HOUR, ( upgradeLeft / MINUTE % MINUTE )<10?"0":"", ((upgradeLeft) / MINUTE) %MINUTE);
-			else if( upgradeLeft / MINUTE > 0 ) iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dOdczekaj:\r %d min", symbolsCustom[SYMBOL_DR_ARROW], (upgradeLeft / MINUTE) %MINUTE);
-			else iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dOdczekaj:\r %d sek", symbolsCustom[SYMBOL_DR_ARROW], upgradeLeft);
+			if((upgradeLeft) / DAY > 0 )  	iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dWait:\r %d days", symbolsCustom[SYMBOL_DR_ARROW], (upgradeLeft / HOUR) % HOUR);
+			else if((upgradeLeft) / HOUR > 0 )  iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dWait:\r %d h %s%d min", symbolsCustom[SYMBOL_DR_ARROW], (upgradeLeft) / HOUR, ( upgradeLeft / MINUTE % MINUTE )<10?"0":"", ((upgradeLeft) / MINUTE) %MINUTE);
+			else if( upgradeLeft / MINUTE > 0 ) iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dWait:\r %d min", symbolsCustom[SYMBOL_DR_ARROW], (upgradeLeft / MINUTE) %MINUTE);
+			else iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dWait:\r %d s", symbolsCustom[SYMBOL_DR_ARROW], upgradeLeft);
 		}
 	} else {
-		iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\w[ Twoj klan jest juz ulepszony Maksymalnie ]");
+		iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\w[ Your clan is at the top level ]");
 	}
 	
 	if(upgradeLeft > 0 || bbClan[CLAN_LEVEL] >= bbCvar[cvarClansLevelMax])
-		iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\d1. Zacznij Ulepszac %s", upgradeLeft > 0 ? "[ ODCZEKAJ ]" : bbClan[CLAN_LEVEL] >= bbCvar[cvarClansLevelMax] ? "[ MAX ]" : "");
-	else iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\r1.\w Zacznij Ulepszac");
+		iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\d1. Level up %s", upgradeLeft > 0 ? "[ WAIT ]" : bbClan[CLAN_LEVEL] >= bbCvar[cvarClansLevelMax] ? "[ MAX ]" : "");
+	else iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\r1.\w Level up");
 	
 	
-	iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\d2. Reset czasu");
+	iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\d2. Reset the wait");
 	
 	
-	iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\r0.\y Wyjdz");
+	iLen 	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n^n\r0.\y Exit");
 	
 	showMenu(id, B1 | B2 | B3 | B0  , gText, -1, "avansClanMenu"  );
 }
@@ -465,7 +465,7 @@ public avansClanMenu_2(id, item){
 			new upgradeLeft = 0;
 			
 			if (bbClan[CLAN_LEVEL] >= bbCvar[cvarClansLevelMax]) {
-				chatPrint(id, PREFIX_NORMAL, "Twoj klan ma juz maksymalny Poziom.");
+				chatPrint(id, PREFIX_NORMAL, "Your clan is at the top level.");
 				avansClanMenu(id);
 				return;
 			}
@@ -474,12 +474,12 @@ public avansClanMenu_2(id, item){
 			if(upgradeLeft > 0){
 				new gText[128], iLen = 0;
 				
-				iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "Nie mozesz ulepszyc!^4 |^1 Musisz poczekac^3 ");
+				iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "You can't level up yet!^4 |^1 Wait^3 ");
 				
-				if((upgradeLeft) / DAY > 0 ) iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "%d dzien", (upgradeLeft / HOUR) % HOUR);
-				else if((upgradeLeft) / HOUR > 0 ) iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "%d godz %s%d min", (upgradeLeft) / HOUR, ( upgradeLeft / MINUTE % MINUTE )<10?"0":"", ((upgradeLeft) / MINUTE) %MINUTE);
+				if((upgradeLeft) / DAY > 0 ) iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "%d days", (upgradeLeft / HOUR) % HOUR);
+				else if((upgradeLeft) / HOUR > 0 ) iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "%d h %s%d min", (upgradeLeft) / HOUR, ( upgradeLeft / MINUTE % MINUTE )<10?"0":"", ((upgradeLeft) / MINUTE) %MINUTE);
 				else if( upgradeLeft / MINUTE > 0 ) iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "%d min", (upgradeLeft / MINUTE) %MINUTE);
-				else  iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "%d sek", upgradeLeft);
+				else  iLen += format(gText[iLen], sizeof(gText) - 1 - iLen, "%d s", upgradeLeft);
 
 				
 				chatPrint(id, PREFIX_LINE, gText);
@@ -490,12 +490,12 @@ public avansClanMenu_2(id, item){
 			new killsClan = bbClan[CLAN_KILLS] - (bbCvar[cvarClansLevelKill] + bbCvar[cvarClansLevelKillNext] * bbClan[CLAN_LEVEL]);
 					
 			if (costNugget < 0) {		
-				chatPrint(id, PREFIX_NORMAL, "Twoj klan nie ma wystarczajacej ilosci Brylek."  );
+				chatPrint(id, PREFIX_NORMAL, "Your clan doesn't have enough nuggets."  );
 				avansClanMenu(id);
 				return;
 			}		
 			if (killsClan < 0) {		
-				chatPrint(id, PREFIX_NORMAL, "Twoj klan nie ma wystarczajacej ilosci Zabojstw."  );
+				chatPrint(id, PREFIX_NORMAL, "Your clan doesn't have enough kills."  );
 				avansClanMenu(id);
 				return;
 			}
@@ -513,9 +513,9 @@ public avansClanMenu_2(id, item){
 			
 			new clanName[64];
 			get_clan_info(clan[id], CLAN_NAME, clanName, sizeof(clanName));		
-			logBB(id, LOG_CLAN, "promotion", "awansowal na poziom: %d | klan: %s", bbClan[CLAN_LEVEL], clanName);
+			logBB(id, LOG_CLAN, "promotion", "reached level: %d | clan: %s", bbClan[CLAN_LEVEL], clanName);
 		
-			chatPrint(0, PREFIX_NORMAL, "^4^3 %s^1 ulepszyl klan^4 %s^1 na poziom^3 %d", userName[id],bbClan[CLAN_NAME], bbClan[CLAN_LEVEL]);
+			chatPrint(0, PREFIX_NORMAL, "^4^3 %s^1 took the clan^4 %s^1 to level^3 %d", userName[id],bbClan[CLAN_NAME], bbClan[CLAN_LEVEL]);
 			avansClanMenu(id);
 			return;
 			
@@ -542,15 +542,15 @@ public createClanHandle(id){
 		
 	
 	if (userNugget[id] < bbCvar[cvarClansCostNugget]) {
-		chatPrint(id, PREFIX_NORMAL, "Brakuje Ci Brylek!");
+		chatPrint(id, PREFIX_NORMAL, "You don't have enough nuggets!");
 		return;
 	}
 	if(userLevel[id] < bbCvar[cvarClansCostLevel]){
-		chatPrint(id, PREFIX_NORMAL, "Brakuje Ci Poziomu!");
+		chatPrint(id, PREFIX_NORMAL, "Your level is too low!");
 		return;
 	}
 	if(userLuzCoin[id] < bbCvar[cvarClansCostLuzaczki]){
-		chatPrint(id, PREFIX_NORMAL, "Brakuje Ci Luzaczkow!");
+		chatPrint(id, PREFIX_NORMAL, "You don't have enough coins!");
 		return;
 	}
 	
@@ -565,17 +565,17 @@ public createClanHandle(id){
 		
 	switch(reg) {
 		case REGEX_MATCH_FAIL: {
-			chatPrint(id, PREFIX_NORMAL, "Dozwolone znaki to^3 [A-Z0-9_]");
+			chatPrint(id, PREFIX_NORMAL, "The allowed characters are^3 [A-Z0-9_]");
 			globalClanMenu(id);
 			return;
 		}
 		case REGEX_PATTERN_FAIL: {
-			chatPrint(id, PREFIX_NORMAL, "Dozwolone znaki to^3 [A-Z0-9_]");
+			chatPrint(id, PREFIX_NORMAL, "The allowed characters are^3 [A-Z0-9_]");
 			globalClanMenu(id);
 			return;
 		}
 		case REGEX_NO_MATCH: {
-			chatPrint(id, PREFIX_NORMAL, "Dozwolone znaki to^3 [A-Z0-9_]");
+			chatPrint(id, PREFIX_NORMAL, "The allowed characters are^3 [A-Z0-9_]");
 			globalClanMenu(id);
 			return;
 		}
@@ -591,41 +591,41 @@ public createClanHandle(id){
 		equal(clanName, "\", 1) ||
 		equal(clanName, "-", 1)) {
 			
-		chatPrint(id, PREFIX_NORMAL, "Dozwolone znaki to^3 [A-Z0-9_]");
+		chatPrint(id, PREFIX_NORMAL, "The allowed characters are^3 [A-Z0-9_]");
 		globalClanMenu(id);
 		return ;
 	}	
 	if (equal(clanName, "")) {
-		chatPrint(id, PREFIX_NORMAL, "Nie wpisales nazwy klanu");
+		chatPrint(id, PREFIX_NORMAL, "You didn't type a clan name");
 		globalClanMenu(id);
 		return ;
 	}
 	if (strlen(clanName) >  maxSymbolClan) {
-		chatPrint(id, PREFIX_NORMAL, "Nazwa klanu nie moze miec wiecej niz %d znakow", maxSymbolClan);
+		chatPrint(id, PREFIX_NORMAL, "A clan's name can't have more than %d characters", maxSymbolClan);
 		globalClanMenu(id);
 		return ;
 	}
 	if (strlen(clanName) < minSymbolClan) {
-		chatPrint(id, PREFIX_NORMAL, "Nazwa klanu musi miec co najmniej %d znaki", minSymbolClan);
+		chatPrint(id, PREFIX_NORMAL, "A clan's name needs at least %d characters", minSymbolClan);
 		globalClanMenu(id);
 		return ;
 	}
 	if(equali(clanName, "admin", 3) || equali(clanName, "opiekun serwera", 7) || equali(clanName, "Wlasciciel", 10)){
-		chatPrint(id, PREFIX_NORMAL, "Zakaz nazwy kalnu: Admin");
+		chatPrint(id, PREFIX_NORMAL, "A clan can't be called Admin");
 		globalClanMenu(id);
 		return;
 	}
 	if (check_clan_name(clanName)) {
-		chatPrint(id, PREFIX_NORMAL, "Klan z taka nazwa juz istnieje");
+		chatPrint(id, PREFIX_NORMAL, "There's already a clan with that name");
 		globalClanMenu(id);
 		return ;
 	}
 
 	createClan(id, clanName);
 	
-	logBB(id, LOG_CLAN, "create", "stworzyl klan %s", clanName);
+	logBB(id, LOG_CLAN, "create", "started the clan %s", clanName);
 
-	chatPrint(0, PREFIX_LINE, "Gracz^3 %s^1 zalozyl klan:^4 [^3 %s^4 ] ", userName[id], clanName);
+	chatPrint(0, PREFIX_LINE, "Player^3 %s^1 started a clan:^4 [^3 %s^4 ] ", userName[id], clanName);
 	
 	userNugget[id] -= bbCvar[cvarClansCostNugget];
 	userLuzCoin[id] -= bbCvar[cvarClansCostLuzaczki];
@@ -637,12 +637,12 @@ public createClanHandle(id){
 public leaveConfimMenu(id){
 	if (!is_user_connected(id) || !clan[id]) return;
 	
-	new menu = menu_create("\r[BaseBuilder]\y Jestes pewien, ze chcesz opuscic klan?", "leaveConfimMenu_2");
+	new menu = menu_create("\r[BaseBuilder]\y Leave the clan? Are you sure?", "leaveConfimMenu_2");
 	
-	menu_additem(menu, "Tak");
-	menu_additem(menu, "Nie");
+	menu_additem(menu, "Yes");
+	menu_additem(menu, "No");
 	
-	menu_setprop(menu, MPROP_EXITNAME, "Wyjscie");
+	menu_setprop(menu, MPROP_EXITNAME, "Exit");
 	
 	menu_display(id, menu, 0);
 
@@ -658,15 +658,15 @@ public leaveConfimMenu_2(id, menu, item){
 	switch (item) {
 		case 0: {
 			if (get_user_status(id) == STATUS_LEADER) {
-				chatPrint(id, PREFIX_NORMAL, "Oddaj przywodctwo klanu jednemu z czlonkow zanim go upuscisz");
+				chatPrint(id, PREFIX_NORMAL, "Hand the clan over to a member before you leave it");
 				globalClanMenu(id);
 				return;
 			}
-			chatPrint(id, PREFIX_NORMAL, "Opusciles swoj klan");
+			chatPrint(id, PREFIX_NORMAL, "You left your clan");
 			
 			new clanName[64];
 			get_clan_info(clan[id], CLAN_NAME, clanName, sizeof(clanName));	
-			logBB(id, LOG_CLAN, "leave", "opuscil klan %s",  clanName);
+			logBB(id, LOG_CLAN, "leave", "left the clan %s",  clanName);
 	
 			set_user_clan(id);
 			globalClanMenu(id);
@@ -680,7 +680,7 @@ public membersOnlineMenu(id){
 	
 	new gText[128], online = 0;
 	
-	new menu = menu_create("\r[BaseBuilder]\y Czlonkowie Online:", "membersOnlineMenu_2");
+	new menu = menu_create("\r[BaseBuilder]\y Members online:", "membersOnlineMenu_2");
 	
 	for (new i = 1; i < maxPlayers; i++) {
 		if (!is_user_connected(id) || clan[id] != clan[i])  continue;
@@ -688,17 +688,17 @@ public membersOnlineMenu(id){
 		online++;
 		
 		switch (get_user_status(i)) {
-			case STATUS_MEMBER: format(gText, sizeof(gText), "%s\d [Czlonek]", userName[i]);
-			case STATUS_DEPUTY: format(gText, sizeof(gText), "%s\y [Zastepca]", userName[i]);
-			case STATUS_LEADER: format(gText, sizeof(gText), "%s\r [Przywodca]", userName[i]);
+			case STATUS_MEMBER: format(gText, sizeof(gText), "%s\d [Member]", userName[i]);
+			case STATUS_DEPUTY: format(gText, sizeof(gText), "%s\y [Deputy]", userName[i]);
+			case STATUS_LEADER: format(gText, sizeof(gText), "%s\r [Leader]", userName[i]);
 		}
 		menu_additem(menu, gText);
 	}
-	menu_setprop(menu, MPROP_EXITNAME, "Wyjscie");
-	menu_setprop(menu, MPROP_BACKNAME, "Poprzednie");
-	menu_setprop(menu, MPROP_NEXTNAME, "Nastepne");
+	menu_setprop(menu, MPROP_EXITNAME, "Exit");
+	menu_setprop(menu, MPROP_BACKNAME, "Back");
+	menu_setprop(menu, MPROP_NEXTNAME, "More");
 	
-	if (!online) chatPrint(id, PREFIX_NORMAL, "Na serwerze nie ma zadnego czlonka twojego klanu!");
+	if (!online) chatPrint(id, PREFIX_NORMAL, "Nobody from your clan is on the server!");
 	else menu_display(id, menu);
 }
 
@@ -717,20 +717,20 @@ public leaderMenu(id){
 	
 	new gText[128];
 	
-	new menu = menu_create("\r[BaseBuilder]\y Zarzadzaj Klanem", "leaderMenu_2");
+	new menu = menu_create("\r[BaseBuilder]\y Manage the clan", "leaderMenu_2");
 
-	menu_additem(menu, "\wRozwiaz Klan");
-	menu_additem(menu, "\wUlepsz Umiejetnosci");
-	menu_additem(menu, "\wZapros Gracza");
-	menu_additem(menu, "\wZarzadzaj Czlonkami");
+	menu_additem(menu, "\wBreak up the clan");
+	menu_additem(menu, "\wUpgrade skills");
+	menu_additem(menu, "\wInvite a player");
+	menu_additem(menu, "\wManage members");
 	
-	format(gText, sizeof(gText), "\wZresetuj Umiejetnosci:\d [\r %d Brylek\d ] %s", bbCvar[cvarClansRestore], userAcceptRestore[id] ? "\r[POTWIERDZ]" : "");
+	format(gText, sizeof(gText), "\wReset the skills:\d [\r %d nuggets\d ] %s", bbCvar[cvarClansRestore], userAcceptRestore[id] ? "\r[CONFIRM]" : "");
 	menu_additem(menu, gText);
 	
-	menu_additem(menu, "Ogloszenie Klanowe\d (\r MAX 42 symbole\d )");
-	menu_additem(menu, "MOTD KLANU");
+	menu_additem(menu, "Clan notice\d (\r 42 characters at most\d )");
+	menu_additem(menu, "Clan picture");
 	
-	menu_setprop(menu, MPROP_EXITNAME, "Wyjscie");
+	menu_setprop(menu, MPROP_EXITNAME, "Exit");
 	
 	menu_display(id, menu, 0);
 
@@ -748,11 +748,11 @@ public leaderMenu_2(id, menu, item){
 	switch (item) {
 		case 0: {
 			if(get_user_status(id) == STATUS_LEADER) disbandMenu(id);
-			else chatPrint(id, PREFIX_NORMAL, "Tylko wlasciciel klanu moze to zrobic!");
+			else chatPrint(id, PREFIX_NORMAL, "Only the clan's leader can do that!");
 		}
 		case 1: {
 			if(get_user_status(id) > STATUS_MEMBER) upgradeClanMenu(id);
-			else chatPrint(id, PREFIX_NORMAL, "Tylko wlasciciel oraz zastepca klanu moze ulepszac!");
+			else chatPrint(id, PREFIX_NORMAL, "Only the clan's leader and deputy can upgrade!");
 		}
 		case 2: inviteMenu(id);
 		case 3: loadStatsSql(id,8);
@@ -764,7 +764,7 @@ public leaderMenu_2(id, menu, item){
 				if(userAcceptRestore[id]){
 				
 					if(bbClan[CLAN_NUGGET] < bbCvar[cvarClansRestore]){
-						chatPrint(id, PREFIX_NORMAL, "Brakuje Brylek");
+						chatPrint(id, PREFIX_NORMAL, "Not enough nuggets");
 						userAcceptRestore[id] = false;
 						return;
 					}
@@ -780,7 +780,7 @@ public leaderMenu_2(id, menu, item){
 					bbClan[CLAN_EXPDROP] = 0;
 					bbClan[CLAN_NUGGETDROP] = 0;
 					
-					chatPrint(id, PREFIX_NORMAL, "Zresetowales Umiejetnosci!");
+					chatPrint(id, PREFIX_NORMAL, "You reset the skills!");
 				
 					ArraySetArray(bbClans, get_clan_id(clan[id]), bbClan);
 					save_clan(get_clan_id(clan[id]));
@@ -788,7 +788,7 @@ public leaderMenu_2(id, menu, item){
 					
 					new clanName[64];
 					get_clan_info(clan[id], CLAN_NAME, clanName, sizeof(clanName));	
-					logBB(id, LOG_CLAN, "reset", "zresetowal statystyki | klan: %s",  clanName);
+					logBB(id, LOG_CLAN, "reset", "reset the skills | clan: %s",  clanName);
 	
 					
 					return;
@@ -797,20 +797,20 @@ public leaderMenu_2(id, menu, item){
 				leaderMenu(id);
 				return;
 	
-			} else chatPrint(id, PREFIX_NORMAL, "Tylko wlasciciel klanu moze to zrobic!");
+			} else chatPrint(id, PREFIX_NORMAL, "Only the clan's leader can do that!");
 		}
 		case 5:{
 			if(get_user_status(id) == STATUS_LEADER){
-				client_print(id, print_center, "Wpisz teraz nowe ogloszenie dla Klanowiczow!");
-				cmd_execute(id, "messagemode Ogloszenie_Klanu");
+				client_print(id, print_center, "Type the new notice for your clan!");
+				cmd_execute(id, "messagemode Clan_notice");
 				leaderMenu(id);
-			} else chatPrint(id, PREFIX_NORMAL, "Tylko wlasciciel klanu moze to zrobic!");
+			} else chatPrint(id, PREFIX_NORMAL, "Only the clan's leader can do that!");
 			
 		}
 		case 6:{
 			if(get_user_status(id) > STATUS_MEMBER){
 				motdClanMenu(id);
-			} else chatPrint(id, PREFIX_NORMAL, "Tylko wlasciciel oraz zastepca klanu moze ulepszac!");
+			} else chatPrint(id, PREFIX_NORMAL, "Only the clan's leader and deputy can upgrade!");
 		}
 	}
 }
@@ -823,20 +823,20 @@ public motdClanMenu(id){
 	new bbClan[clanInfo];
 	ArrayGetArray(bbClans, get_clan_id(clan[id]), bbClan);
 		
-	iLen 	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "\r[BaseBuilder]\y MOTD KLANU^n");
-	iLen 	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\dWpisz symbole z linku do zdjecia\r ( imgur.com )");
-	iLen 	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\yhttps://imgur.com/\rxyz\w ( podajesz te symbole po\r /...\w )");
-	iLen 	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\dCzyli w tym przypadku tylko wpisujesz\r xyz^n");
+	iLen 	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "\r[BaseBuilder]\y Clan picture^n");
+	iLen 	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\dType the code from the picture's link\r ( imgur.com )");
+	iLen 	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\yhttps://imgur.com/\rxyz\w ( the part after\r /...\w )");
+	iLen 	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\dHere you'd only type\r xyz^n");
 
 	if(equal(bbClan[CLAN_MOTD], "_") || strlen(bbClan[CLAN_MOTD]) <  1)
-		iLen 	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dTwoj Aktualny kod:\r %s", symbolsCustom[SYMBOL_DR_ARROW], "Nie wpisales jeszcze");
-	else iLen 	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dTwoj Aktualny kod:\y %s", symbolsCustom[SYMBOL_DR_ARROW], bbClan[CLAN_MOTD]);
+		iLen 	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dYour code now:\r %s", symbolsCustom[SYMBOL_DR_ARROW], "None yet");
+	else iLen 	 +=	 format(gText[iLen], sizeof(gText) - iLen - 1, "^n\y%s^t\dYour code now:\y %s", symbolsCustom[SYMBOL_DR_ARROW], bbClan[CLAN_MOTD]);
 
 
 	new menu = menu_create(gText, "motdClanMenu_2");
 	
-	menu_additem(menu, "Wpisz kod do zdjecia");
-	menu_additem(menu, "Resetuj");
+	menu_additem(menu, "Type the picture's code");
+	menu_additem(menu, "Reset");
 	
 	menu_display(id, menu, 0);
 }	
@@ -853,7 +853,7 @@ public motdClanMenu_2(id, menu, item){
 	
 	switch(item){
 		case 0:{
-			cmd_execute(id, "messagemode Kod_Motd_Klanu");
+			cmd_execute(id, "messagemode Picture_code");
 			motdClanMenu(id);
 		}
 		case 1:{
@@ -862,13 +862,13 @@ public motdClanMenu_2(id, menu, item){
 			
 			bbClan[CLAN_MOTD] = "_";
 			
-			chatPrint(id, PREFIX_LINE, "Zresetowales^3 MOTD^1 klanu!");
+			chatPrint(id, PREFIX_LINE, "You reset the clan's^3 picture^1!");
 			
 			ArraySetArray(bbClans, get_clan_id(clan[id]), bbClan);
 			
 			save_clan(get_clan_id(clan[id]));
 			
-			logBB(id, LOG_CLAN, "motd", "zresetowal motd klanu");
+			logBB(id, LOG_CLAN, "motd", "reset the clan picture");
 		
 			
 			motdClanMenu(id);
@@ -887,24 +887,24 @@ public checkCodeMotd(id){
 	trim(codeMotd);
 	
 	if (equal(codeMotd, "") || strlen(codeMotd) <  1 ) {
-		chatPrint(id, PREFIX_LINE, "Nic nie wpisales!");
+		chatPrint(id, PREFIX_LINE, "You didn't type anything!");
 		return PLUGIN_HANDLED;
 		
 	}
 	if (strlen(codeMotd) >= 20+1 ) {
-		chatPrint(id, PREFIX_LINE, "Za dlugi kod");
+		chatPrint(id, PREFIX_LINE, "That code is too long");
 		return PLUGIN_HANDLED;
 	}
 	
 	bbClan[CLAN_MOTD] = codeMotd;
 	
-	chatPrint(id, PREFIX_LINE, "Ustawiles^3 MOTD^1 klanu!^3 (^4%s^3)", codeMotd);
+	chatPrint(id, PREFIX_LINE, "You set the clan's^3 picture^1!^3 (^4%s^3)", codeMotd);
 	
 	ArraySetArray(bbClans, get_clan_id(clan[id]), bbClan);
 	
 	save_clan(get_clan_id(clan[id]));
 	
-	logBB(id, LOG_CLAN, "motd", "ustawil motd klanu: [%s]", codeMotd);
+	logBB(id, LOG_CLAN, "motd", "set the clan picture: [%s]", codeMotd);
 		
 	
 	motdClanMenu(id);
@@ -914,12 +914,12 @@ public checkCodeMotd(id){
 public disbandMenu(id){
 	if (!is_user_connected(id) || !clan[id]) return;
 	
-	new menu = menu_create("\r[BaseBuilder]\y Czy na pewno chcesz rozwiazac klan?", "disbandMenu_2");
+	new menu = menu_create("\r[BaseBuilder]\y Break up the clan? Are you sure?", "disbandMenu_2");
 	
-	menu_additem(menu, "Tak");
-	menu_additem(menu, "Nie");
+	menu_additem(menu, "Yes");
+	menu_additem(menu, "No");
 	
-	menu_setprop(menu, MPROP_EXITNAME, "Wyjscie");
+	menu_setprop(menu, MPROP_EXITNAME, "Exit");
 	
 	menu_display(id, menu);
 
@@ -935,9 +935,9 @@ public disbandMenu_2(id, menu, item){
 
 	switch (item) {
 		case 0: {
-			chatPrint(id, PREFIX_NORMAL, "Wpisz swoja nazwe klanu aby go usunac!");
-			client_print(id, print_center, "Wpisz swoja nazwe klanu aby go usunac!");
-			client_cmd(id, "messagemode Potwierdz_Nazwe_Klanu");
+			chatPrint(id, PREFIX_NORMAL, "Type your clan's name to delete it!");
+			client_print(id, print_center, "Type your clan's name to delete it!");
+			client_cmd(id, "messagemode Confirm_clan_name");
 
 		}
 		case 1: globalClanMenu(id);
@@ -956,14 +956,14 @@ public checkNameClan(id){
 	ArrayGetArray(bbClans, get_clan_id(clan[id]), bbClan);
 				
 	if(equal(nameClan, bbClan[CLAN_NAME])){
-		chatPrint(id, PREFIX_NORMAL, "Rozwiazales swoj klan!");
+		chatPrint(id, PREFIX_NORMAL, "You broke up your clan!");
 	
 		new clanName[64];
 		get_clan_info(clan[id], CLAN_NAME, clanName, sizeof(clanName));	
-		logBB(id, LOG_CLAN, "delete", "usunal klan: %s",  clanName);
+		logBB(id, LOG_CLAN, "delete", "deleted the clan: %s",  clanName);
 		
 		removeClan(id);
-	} else  chatPrint(id, PREFIX_NORMAL, "Wpisz poprawna nazwe klanu!");
+	} else  chatPrint(id, PREFIX_NORMAL, "That's not your clan's name!");
 }
 
 public upgradeClanMenu(id){
@@ -973,20 +973,20 @@ public upgradeClanMenu(id){
 
 	ArrayGetArray(bbClans, get_clan_id(clan[id]), bbClan);
 	
-	iLen	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "\r[BaseBuilder]\y Ulepszanie^n^n");
-	iLen	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "\y%s^t^t\dKoszt:\r 1 punkt^n", symbolsCustom[SYMBOL_DR_ARROW]);
-	iLen	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "\y%s^t^t\dPunkty:\r %d\w^n^n", symbolsCustom[SYMBOL_DR_ARROW], bbClan[CLAN_POINTS]);
+	iLen	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "\r[BaseBuilder]\y Upgrades^n^n");
+	iLen	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "\y%s^t^t\dCost:\r 1 point^n", symbolsCustom[SYMBOL_DR_ARROW]);
+	iLen	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "\y%s^t^t\dPoints:\r %d\w^n^n", symbolsCustom[SYMBOL_DR_ARROW], bbClan[CLAN_POINTS]);
 
 
-	iLen	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "\r1.\w Exp\r [\d%d/%d\r]^n", bbClan[CLAN_EXPDROP], bbCvar[cvarClansUpgradeExp]);
-	iLen	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "\r2.\w Brylki\r [\d%d/%d\r]^n", bbClan[CLAN_NUGGETDROP], bbCvar[cvarClansUpgradeNugget]);
+	iLen	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "\r1.\w XP\r [\d%d/%d\r]^n", bbClan[CLAN_EXPDROP], bbCvar[cvarClansUpgradeExp]);
+	iLen	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "\r2.\w Nuggets\r [\d%d/%d\r]^n", bbClan[CLAN_NUGGETDROP], bbCvar[cvarClansUpgradeNugget]);
 	iLen	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "\r3.\w HP\r [\d%d/%d\r]^n", bbClan[CLAN_HEALTH], bbCvar[cvarClansUpgradeHealth]);
-	iLen	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "\r4.\w Kryt\r [\d%d/%d\r]^n",  bbClan[CLAN_CRITIC], bbCvar[cvarClansUpgradeCritic]);
+	iLen	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "\r4.\w Crit\r [\d%d/%d\r]^n",  bbClan[CLAN_CRITIC], bbCvar[cvarClansUpgradeCritic]);
 	iLen	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "\r5.\w DMG\r [\d%d/%d\r]^n", bbClan[CLAN_DAMAGEPLAYER], bbCvar[cvarClansUpgradeDamagePlayer]);
-	iLen	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "\r6.\w DMG Klasy\r [\d%d/%d\r]^n",  bbClan[CLAN_DAMAGECLASS], bbCvar[cvarClansUpgradeDamageClass]);
-	iLen	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "\r7.\w CoolDown\r [\d%d/%d\r] ^n", bbClan[CLAN_COOLDOWN], bbCvar[cvarClansUpgradeCoolDown]);
+	iLen	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "\r6.\w Class DMG\r [\d%d/%d\r]^n",  bbClan[CLAN_DAMAGECLASS], bbCvar[cvarClansUpgradeDamageClass]);
+	iLen	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "\r7.\w Cooldown\r [\d%d/%d\r] ^n", bbClan[CLAN_COOLDOWN], bbCvar[cvarClansUpgradeCoolDown]);
 	
-	iLen	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\r0.\y Wyjscie");
+	iLen	+=	format(gText[iLen], sizeof(gText) - iLen - 1, "^n\r0.\y Exit");
 	
 	showMenu(id, B1 | B2 | B3 | B4 | B5 | B6 | B7 |  B9 | B0, gText, -1, "upgradeClanMenu"  );
 
@@ -999,7 +999,7 @@ public upgradeClanMenu_2(id, item){
 	ArrayGetArray(bbClans, get_clan_id(clan[id]), bbClan);
 
 	if ((item ==  0 || item ==  1 || item ==  2 || item ==  3 || item ==  4 || item ==  5 || item ==  6 || item ==  7 || item ==  8 ) && bbClan[CLAN_POINTS] < 1) {
-		chatPrint(id, PREFIX_NORMAL, "Twoj klan nie ma wystarczajacej ilosci Punktow");
+		chatPrint(id, PREFIX_NORMAL, "Your clan doesn't have enough points");
 		upgradeClanMenu(id);
 		return;
 	}
@@ -1007,86 +1007,86 @@ public upgradeClanMenu_2(id, item){
 		case 0: {
 			upgradedSkill = CLAN_EXPDROP;
 			if (bbClan[upgradedSkill] == bbCvar[cvarClansUpgradeExp]) {
-				chatPrint(id, PREFIX_NORMAL, "Twoj klan ma juz maksymalny poziom tej umiejetnosci");
+				chatPrint(id, PREFIX_NORMAL, "Your clan has that skill at the top level");
 				upgradeClanMenu(id);
 				return;
 			}
-			upgradedSkillName = "Dodatkowy EXP";
+			upgradedSkillName = "Extra XP";
 			bbClan[upgradedSkill]++;
 		
-			chatPrint(id, PREFIX_NORMAL, "Ulepszyles umiejetnosc^3 %s^1 na^3 %d^1 poziom!", upgradedSkillName, bbClan[upgradedSkill]);
+			chatPrint(id, PREFIX_NORMAL, "You upgraded^3 %s^1 to level^3 %d^1!", upgradedSkillName, bbClan[upgradedSkill]);
 		}
 		case 1: {
 			upgradedSkill = CLAN_NUGGETDROP;
 			if (bbClan[upgradedSkill] == bbCvar[cvarClansUpgradeNugget]) {
-				chatPrint(id, PREFIX_NORMAL, "Twoj klan ma juz maksymalny poziom tej umiejetnosci");
+				chatPrint(id, PREFIX_NORMAL, "Your clan has that skill at the top level");
 				upgradeClanMenu(id);
 				return;
 			}
-			upgradedSkillName = "Dodatkowe Brylki";
+			upgradedSkillName = "Extra nuggets";
 			bbClan[upgradedSkill]++;
 		
-			chatPrint(id, PREFIX_NORMAL, "Ulepszyles umiejetnosc^3 %s^1 na^3 %d^1 poziom!", upgradedSkillName, bbClan[upgradedSkill]);
+			chatPrint(id, PREFIX_NORMAL, "You upgraded^3 %s^1 to level^3 %d^1!", upgradedSkillName, bbClan[upgradedSkill]);
 		}
 		case 2: {
 			upgradedSkill = CLAN_HEALTH;
 			if (bbClan[upgradedSkill] == bbCvar[cvarClansUpgradeHealth]) {
-				chatPrint(id, PREFIX_NORMAL, "Twoj klan ma juz maksymalny poziom tej umiejetnosci");
+				chatPrint(id, PREFIX_NORMAL, "Your clan has that skill at the top level");
 				upgradeClanMenu(id);
 				return;
 			}
-			upgradedSkillName = "Dodatkowe Zycie";
+			upgradedSkillName = "Extra health";
 			bbClan[upgradedSkill]++;
 		
-			chatPrint(id, PREFIX_NORMAL, "Ulepszyles umiejetnosc^3 %s^1 na^3 %d^1 poziom!", upgradedSkillName, bbClan[upgradedSkill]);
+			chatPrint(id, PREFIX_NORMAL, "You upgraded^3 %s^1 to level^3 %d^1!", upgradedSkillName, bbClan[upgradedSkill]);
 		}
 		case 3: {
 			upgradedSkill = CLAN_CRITIC;
 			if (bbClan[upgradedSkill] == bbCvar[cvarClansUpgradeCritic]) {
-				chatPrint(id, PREFIX_NORMAL, "Twoj klan ma juz maksymalny poziom tej umiejetnosci");
+				chatPrint(id, PREFIX_NORMAL, "Your clan has that skill at the top level");
 				upgradeClanMenu(id);
 				return;
 			}
-			upgradedSkillName = "Krytyk";
+			upgradedSkillName = "Crit";
 			bbClan[upgradedSkill]++;
 		
-			chatPrint(id, PREFIX_NORMAL, "Ulepszyles umiejetnosc^3 %s^1 na^3 %d^1 poziom!", upgradedSkillName, bbClan[upgradedSkill]);
+			chatPrint(id, PREFIX_NORMAL, "You upgraded^3 %s^1 to level^3 %d^1!", upgradedSkillName, bbClan[upgradedSkill]);
 		}
 		case 4: {
 			upgradedSkill = CLAN_DAMAGEPLAYER;
 			if (bbClan[upgradedSkill] == bbCvar[cvarClansUpgradeDamagePlayer]) {
-				chatPrint(id, PREFIX_NORMAL, "Twoj klan ma juz maksymalny poziom tej umiejetnosci");
+				chatPrint(id, PREFIX_NORMAL, "Your clan has that skill at the top level");
 				upgradeClanMenu(id);
 				return;
 			}
-			upgradedSkillName = "Obrazenia Postaci";
+			upgradedSkillName = "Player damage";
 			bbClan[upgradedSkill]++;
 		
-			chatPrint(id, PREFIX_NORMAL, "Ulepszyles umiejetnosc^3 %s^1 na^3 %d^1 poziom!", upgradedSkillName, bbClan[upgradedSkill]);
+			chatPrint(id, PREFIX_NORMAL, "You upgraded^3 %s^1 to level^3 %d^1!", upgradedSkillName, bbClan[upgradedSkill]);
 		}
 		case 5: {
 			upgradedSkill = CLAN_DAMAGECLASS;
 			if (bbClan[upgradedSkill] == bbCvar[cvarClansUpgradeDamageClass]) {
-				chatPrint(id, PREFIX_NORMAL, "Twoj klan ma juz maksymalny poziom tej umiejetnosci");
+				chatPrint(id, PREFIX_NORMAL, "Your clan has that skill at the top level");
 				upgradeClanMenu(id);
 				return;
 			}
-			upgradedSkillName = "Obrazenia Klasy";
+			upgradedSkillName = "Class damage";
 			bbClan[upgradedSkill]++;
 		
-			chatPrint(id, PREFIX_NORMAL, "Ulepszyles umiejetnosc^3 %s^1 na^3 %d^1 poziom!", upgradedSkillName, bbClan[upgradedSkill]);
+			chatPrint(id, PREFIX_NORMAL, "You upgraded^3 %s^1 to level^3 %d^1!", upgradedSkillName, bbClan[upgradedSkill]);
 		}
 		case 6: {
 			upgradedSkill = CLAN_COOLDOWN;
 			if (bbClan[upgradedSkill] == bbCvar[cvarClansUpgradeCoolDown]) {
-				chatPrint(id, PREFIX_NORMAL, "Twoj klan ma juz maksymalny poziom tej umiejetnosci");
+				chatPrint(id, PREFIX_NORMAL, "Your clan has that skill at the top level");
 				upgradeClanMenu(id);
 				return;
 			}
-			upgradedSkillName = "Czas odnowy";
+			upgradedSkillName = "Cooldown";
 			bbClan[upgradedSkill]++;
 
-			chatPrint(id, PREFIX_NORMAL, "Ulepszyles umiejetnosc^3 %s^1 na^3 %d^1 poziom!", upgradedSkillName, bbClan[upgradedSkill]);
+			chatPrint(id, PREFIX_NORMAL, "You upgraded^3 %s^1 to level^3 %d^1!", upgradedSkillName, bbClan[upgradedSkill]);
 		}
 		
 		default:{ return; }
@@ -1103,13 +1103,13 @@ public upgradeClanMenu_2(id, item){
 	for (new i = 1; i < maxPlayers; i++) {
 		if (!is_user_connected(id) || i == id || clan[i] != clan[id]) continue;
 			
-		chatPrint(i,PREFIX_NORMAL, "%s^1 ulepszyl %s na^3 %d Poziom^1!", userName[id], upgradedSkillName, bbClan[upgradedSkill]);
+		chatPrint(i,PREFIX_NORMAL, "%s^1 upgraded %s to^3 level %d^1!", userName[id], upgradedSkillName, bbClan[upgradedSkill]);
 	}
 	
 	
 	new clanName[64];
 	get_clan_info(clan[id], CLAN_NAME, clanName, sizeof(clanName));	
-	logBB(id, LOG_CLAN, "upgrade", "ulepszyl %s na poziom %d | klan: %s", upgradedSkillName, bbClan[upgradedSkill], clanName);
+	logBB(id, LOG_CLAN, "upgrade", "upgraded %s to level %d | clan: %s", upgradedSkillName, bbClan[upgradedSkill], clanName);
 	
 	upgradeClanMenu(id);
 	
@@ -1120,7 +1120,7 @@ public inviteMenu(id){
 	
 	new gText[128], online = 0;
 	
-	new menu = menu_create("\yWybierz \rGracza \ydo zaproszenia:", "inviteMenu_2");
+	new menu = menu_create("\yChoose a \rplayer \yto invite:", "inviteMenu_2");
 	
 	for (new i = 1, x = 0; i < maxPlayers; i++) {
 		if (!is_user_connected(i) || is_user_hltv(i) || is_user_bot(id) || i == id || clan[i]) continue;
@@ -1133,7 +1133,7 @@ public inviteMenu(id){
 		menuList[id][x++] = i;
 	}	
 	
-	if (!online) chatPrint(id, PREFIX_NORMAL, "Na serwerze nie ma gracza, ktorego moglbys zaprosic!");
+	if (!online) chatPrint(id, PREFIX_NORMAL, "There's nobody on the server to invite!");
 	else menu_display(id, menu ,0);
 }
 
@@ -1147,14 +1147,14 @@ public inviteMenu_2(id, menu, item){
 	new target = menuList[id][item];
 
 	if (!is_user_connected(target)) {
-		chatPrint(id, PREFIX_NORMAL, "Wybranego gracza nie ma juz na serwerze.");
+		chatPrint(id, PREFIX_NORMAL, "That player has left the server.");
 		return;
 	} 
 	userClanSend[target] = id;
 	
 	inviteConfirmMenu(target);
 
-	chatPrint(id, PREFIX_NORMAL, "Zaprosiles^3 %s^1 do do twojego klanu.", userName[target]);
+	chatPrint(id, PREFIX_NORMAL, "You invited^3 %s^1 to your clan.", userName[target]);
 	
 	globalClanMenu(id);
 }
@@ -1166,12 +1166,12 @@ public inviteConfirmMenu(id){
 	new gText[128], clanName[64];
 	get_clan_info(clan[userClanSend[id]], CLAN_NAME, clanName, sizeof(clanName));
 	
-	format(gText, sizeof(gText), "\r[BaseBuilder]\y Zostales zaproszony do klnau:\r %s\y przez\r %s", clanName, userName[userClanSend[id]]);
+	format(gText, sizeof(gText), "\r[BaseBuilder]\y You're invited to the clan\r %s\y by\r %s", clanName, userName[userClanSend[id]]);
 	
 	new menu = menu_create(gText, "inviteConfirmMenu_2");
 
-	menu_additem(menu, "Dolacz");
-	menu_additem(menu, "Odrzuc");
+	menu_additem(menu, "Join");
+	menu_additem(menu, "Decline");
 	
 	menu_display(id, menu, 0);	
 }
@@ -1187,12 +1187,12 @@ public inviteConfirmMenu_2(id, menu, item){
 	switch(item){
 		case 0:{
 			if (!is_user_connected(target)) {
-				chatPrint(id, PREFIX_NORMAL, "Gracza, ktory cie zaprosil nie ma juz na serwerze");
+				chatPrint(id, PREFIX_NORMAL, "The player who invited you has left the server");
 				return;
 			}
 		
 			if (((get_clan_info(clan[target], CLAN_LEVEL) / 3 ) + bbCvar[cvarClansStartMember]) <= get_clan_info(clan[target], CLAN_MEMBERS)) {
-				chatPrint(id, PREFIX_NORMAL, "Niestety, w tym klanie nie ma juz wolnego miejsca.");
+				chatPrint(id, PREFIX_NORMAL, "Sorry, that clan is full.");
 				return;
 			}
 		
@@ -1202,9 +1202,9 @@ public inviteConfirmMenu_2(id, menu, item){
 			
 			set_user_clan(id, clan[target]);
 			
-			chatPrint(id, PREFIX_NORMAL, "Dolaczyles do klanu^3 %s^01.", clanName);
+			chatPrint(id, PREFIX_NORMAL, "You joined the clan^3 %s^01.", clanName);
 			
-			logBB(id, LOG_CLAN, "add", "dodal: %s | klan: %s", userName[id],  clanName);
+			logBB(id, LOG_CLAN, "add", "added: %s | clan: %s", userName[id],  clanName);
 	
 			
 		}
@@ -1231,7 +1231,7 @@ public memberMenu_2(id, menu, item){
 	new flag = str_to_num(tempFlag), userId = get_user_index(szName);
 
 	if (userId == id) {
-		chatPrint(id, PREFIX_NORMAL, "Nie mozesz zarzadzac soba!");
+		chatPrint(id, PREFIX_NORMAL, "You can't manage yourself!");
 
 		loadStatsSql(id, 8);
 
@@ -1241,7 +1241,7 @@ public memberMenu_2(id, menu, item){
 	if (clan[userId]) chosenId[id] = get_user_userid(userId);
 
 	if (flag == STATUS_LEADER) {
-		chatPrint(id, PREFIX_NORMAL, "Nie mozna zarzadzac przywodca klanu!");
+		chatPrint(id, PREFIX_NORMAL, "You can't manage the clan's leader!");
 
 		loadStatsSql(id, 8);
 
@@ -1249,25 +1249,25 @@ public memberMenu_2(id, menu, item){
 	}
 
 	if(get_user_status(id) == STATUS_DEPUTY && get_user_status(userId) == STATUS_DEPUTY){
-		chatPrint(id, PREFIX_NORMAL, "Nie mozna zarzadzac osoba co ma taka sama range!");
+		chatPrint(id, PREFIX_NORMAL, "You can't manage someone of your own rank!");
 		loadStatsSql(id, 8);
 		return PLUGIN_HANDLED;
 	}
 	
 	format(chosenName[id], sizeof(chosenName), szName);
 
-	new menu = menu_create("\r[BaseBuilder]\y Opcje Gracza", "member_options_menu_handle");
+	new menu = menu_create("\r[BaseBuilder]\y Member", "member_options_menu_handle");
 
 	if (get_user_status(id) == STATUS_LEADER) {
-		menu_additem(menu, "Przekaz Przywodctwo", "1");
+		menu_additem(menu, "Hand over the clan", "1");
 
-		if (flag == STATUS_MEMBER) menu_additem(menu, "Mianuj \yZastepce", "2");
-		if (flag == STATUS_DEPUTY) menu_additem(menu, "Degraduj \yZastepce", "3");
+		if (flag == STATUS_MEMBER) menu_additem(menu, "Make \yDeputy", "2");
+		if (flag == STATUS_DEPUTY) menu_additem(menu, "Demote \yDeputy", "3");
 	}
 
-	menu_additem(menu, "Wyrzuc \yGracza", "4");
+	menu_additem(menu, "Kick \yPlayer", "4");
 
-	menu_setprop(menu, MPROP_EXITNAME, "Wyjscie");
+	menu_setprop(menu, MPROP_EXITNAME, "Exit");
 
 	menu_display(id, menu, 0);
 
@@ -1320,32 +1320,32 @@ public update_member(id, status){
 					set_user_status(id, STATUS_DEPUTY);
 					set_user_status(i, STATUS_LEADER);
 			
-					chatPrint(i, PREFIX_NORMAL, "Zostales mianowany przywodca klanu.");
+					chatPrint(i, PREFIX_NORMAL, "You're the clan's leader now.");
 					
-					format(logText, sizeof(logText), "mianowal nowego przywodce klanu: %s |  klan: %s", userName[i],  clanName);
+					format(logText, sizeof(logText), "made a new clan leader: %s |  clan: %s", userName[i],  clanName);
 					
 				}
 				case STATUS_DEPUTY: {
 					set_user_status(i, STATUS_DEPUTY);
 	
-					chatPrint(i, PREFIX_NORMAL, "Zostales zastepca przywodcy klanu!");		
+					chatPrint(i, PREFIX_NORMAL, "You're the clan's deputy now!");		
 						
-					format(logText, sizeof(logText), "mianowal nowego zastepce klanu: %s |  klan: %s", userName[i],  clanName);
+					format(logText, sizeof(logText), "made a new clan deputy: %s |  clan: %s", userName[i],  clanName);
 						
 				}
 				case STATUS_MEMBER: {
 					set_user_status(i, STATUS_MEMBER);
 	
-					chatPrint(i, PREFIX_NORMAL, "Zostales zdegradowany do rangi czlonka klanu.");
+					chatPrint(i, PREFIX_NORMAL, "You're an ordinary clan member again.");
 			
-					format(logText, sizeof(logText), "zdegradowal: %s do czlonka klanu | klan: %s", userName[i],  clanName);	
+					format(logText, sizeof(logText), "demoted: %s to member | clan: %s", userName[i],  clanName);	
 				}
 				case STATUS_NONE: {
 					set_user_clan(i);
 	
-					chatPrint(i, PREFIX_NORMAL, "Zostales wyrzucony z klanu.");
+					chatPrint(i, PREFIX_NORMAL, "You were kicked out of the clan.");
 						
-					format(logText, sizeof(logText), "usunal gracza: %s | klan: %s", userName[i],  clanName);
+					format(logText, sizeof(logText), "kicked: %s | clan: %s", userName[i],  clanName);
 				}
 			}
 	
@@ -1355,10 +1355,10 @@ public update_member(id, status){
 		}
 			
 		switch (status) {
-			case STATUS_LEADER: chatPrint(i, PREFIX_NORMAL, "%s^01 zostal nowym przywodca klanu.", chosenName[id]);
-			case STATUS_DEPUTY: chatPrint(i, PREFIX_NORMAL, "%s^1 zostal zastepca przywodcy klanu.",  chosenName[id]);
-			case STATUS_MEMBER: chatPrint(i, PREFIX_NORMAL, "%s^1 zostal zdegradowany do rangi czlonka klanu.", chosenName[id]);
-			case STATUS_NONE: chatPrint(i, PREFIX_NORMAL, "%s^01 zostal wyrzucony z klanu.", chosenName[id]);
+			case STATUS_LEADER: chatPrint(i, PREFIX_NORMAL, "%s^01 is the clan's new leader.", chosenName[id]);
+			case STATUS_DEPUTY: chatPrint(i, PREFIX_NORMAL, "%s^1 is the clan's deputy now.",  chosenName[id]);
+			case STATUS_MEMBER: chatPrint(i, PREFIX_NORMAL, "%s^1 is an ordinary member again.", chosenName[id]);
+			case STATUS_NONE: chatPrint(i, PREFIX_NORMAL, "%s^01 was kicked out of the clan.", chosenName[id]);
 		}
 	}
 	
@@ -1388,12 +1388,12 @@ public depositNuggetHandle(id){
 	nuggetAmount = str_to_num(nuggetData);
 
 	if (nuggetAmount <= 0) { 
-		chatPrint(id, PREFIX_NORMAL, "Nie mozesz wplacic mniej niz^3 1 Brylek^1!");
+		chatPrint(id, PREFIX_NORMAL, "You can't put in less than^3 1 nugget^1!");
 		return PLUGIN_HANDLED;
 	}
 	
 	if (userNugget[id] < nuggetAmount) { 
-		chatPrint(id, PREFIX_NORMAL, "Nie masz tyle^3 Brylek^1!");
+		chatPrint(id, PREFIX_NORMAL, "You don't have that many^3 nuggets^1!");
 		return PLUGIN_HANDLED;
 	}
 
@@ -1403,13 +1403,13 @@ public depositNuggetHandle(id){
 
 	add_deposited_nugget(id, nuggetAmount);
 	
-	chatPrint(id, PREFIX_NORMAL, "Wplaciles^3 %s^1 Brylek do klanu.", formatNumber(nuggetAmount));
-	chatPrint(id, PREFIX_NORMAL, "Aktualnie twoj klan ma^3 %s^1 Brylek.", formatNumber(get_clan_info(clan[id], CLAN_NUGGET)));
+	chatPrint(id, PREFIX_NORMAL, "You put^3 %s^1 nuggets into the clan.", formatNumber(nuggetAmount));
+	chatPrint(id, PREFIX_NORMAL, "Your clan now has^3 %s^1 nuggets.", formatNumber(get_clan_info(clan[id], CLAN_NUGGET)));
 	
 
 	new clanName[64];	
 
-	logBB(id, LOG_CLAN, "deposit", "wplacil [ %d Brylek ( Aktualnie: %d ) ] | klan: %s", nuggetAmount, get_clan_info(clan[id], CLAN_NUGGET), clanName);
+	logBB(id, LOG_CLAN, "deposit", "put in [ %d nuggets ( now: %d ) ] | clan: %s", nuggetAmount, get_clan_info(clan[id], CLAN_NUGGET), clanName);
 	
 	return PLUGIN_HANDLED;
 }
@@ -1431,12 +1431,12 @@ public  updateInfo(id){
 	trim(szArg);
 	
 	if (equal(szArg, "") || strlen(szArg) <  1 ) {
-		chatPrint(id, PREFIX_LINE, "Nic nie wpisales!");
+		chatPrint(id, PREFIX_LINE, "You didn't type anything!");
 		return ;
 		
 	}
 	if (strlen(szArg) >= 43 ) {
-		chatPrint(id, PREFIX_LINE, "Za dluga wiadomosc");
+		chatPrint(id, PREFIX_LINE, "That message is too long");
 		return ;
 	}
 	bbClan[CLAN_INFO] = szArg;
@@ -1444,10 +1444,10 @@ public  updateInfo(id){
 	ArraySetArray(bbClans, get_clan_id(clan[id]), bbClan);
 	save_clan(get_clan_id(clan[id]));
 	
-	logBB(id, LOG_CLAN, "info", "nowe ogloszenie: [%s]", szArg);
+	logBB(id, LOG_CLAN, "info", "new notice: [%s]", szArg);
 		
 	
-	chatPrint(id, PREFIX_LINE, "Nowe ogloszenie:^3 %s", szArg);
+	chatPrint(id, PREFIX_LINE, "New notice:^3 %s", szArg);
 	
 }
 
@@ -1532,7 +1532,7 @@ stock check_clan_name(const clanName[]){
 	new Handle:connectHandle = SQL_Connect(sql, errorNum, error, sizeof(error));
 	
 	if (errorNum) {
-		log_amx("[SQL-LOG] Blad: %s (%d)", error, errorNum);
+		log_amx("[SQL-LOG] Error: %s (%d)", error, errorNum);
 		return false;
 	}
 	
@@ -1557,7 +1557,7 @@ stock check_user_clan(const userName[]){
 	new Handle:connectHandle = SQL_Connect(sql, errorNum, error, sizeof(error));
 	
 	if (errorNum) {
-		log_amx("[SQL-LOG] Blad: %s (%d)", error);
+		log_amx("[SQL-LOG] Error: %s (%d)", error);
 		return false;
 	}
 	
@@ -1582,7 +1582,7 @@ stock createClan(id, const clanName[]){
 	new Handle:connectHandle = SQL_Connect(sql, errorNum, error, sizeof(error));
 	
 	if (errorNum) {
-		log_amx("[SQL-LOG] Blad: %s (%d)", error, errorNum);
+		log_amx("[SQL-LOG] Error: %s (%d)", error, errorNum);
 		return;
 	}
 
@@ -1595,7 +1595,7 @@ stock createClan(id, const clanName[]){
 	connectHandle = SQL_Connect(sql, errorNum, error, sizeof(error));
 	
 	if (errorNum) {
-		log_amx("[SQL-LOG] Blad: %s (%d)", error, errorNum);
+		log_amx("[SQL-LOG] Error: %s (%d)", error, errorNum);
 		return;
 	}
 
@@ -1622,7 +1622,7 @@ stock removeClan(id){
 		if (!is_user_connected(i) || is_user_hltv(i) || is_user_bot(i) || i == id) continue;
 		if (clan[i] == clan[id]) {
 			clan[i] = 0;
-			chatPrint(i, PREFIX_NORMAL, "Twoj klan zostal rozwiazany.");
+			chatPrint(i, PREFIX_NORMAL, "Your clan was broken up.");
 		}
 	}
 
