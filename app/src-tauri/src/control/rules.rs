@@ -221,6 +221,9 @@ const CONSOLE_NEVER: &[&str] = &[
     "amx_plugincmd", "user", "sv_allow_dlfile", "gm_crash", "gm_fastdl", "gm_ai_url", "gm_ai_model", "mapchangecfgfile", "motd_write", "ls_list", "setinfo", "localinfo", "motdfile", "mapcyclefile", "servercfgfile", "lservercfgfile", "bannedcfgfile", "listipcfgfile",
     // where players' voices are sent
     "sv_ls_voice_feed",
+    // what proves who owns the server or who a player is to the list service and Discord, and
+    // ends an owner's claim
+    "ls_claim", "ls_link_show", "ls_link_fail", "gm_ownerend",
 ];
 /// Settings and commands that decide who has admin access in the game: what everyone without a
 /// role may do (amx_default_access), how people log in (amx_mode), a plugin's admin level.
@@ -232,7 +235,7 @@ fn gives_access(name: &str) -> bool {
 pub fn owner_only(name: &str) -> bool {
     let c = name.to_ascii_lowercase();
     let starts = ["log", "logaddress", "sv_log", "sv_rcon", "rcon", "amx_plugin", "amx_pause", "amx_unpause"];
-    CONSOLE_NEVER.contains(&c.as_str()) || starts.iter().any(|p| c.starts_with(p)) || gives_access(&c) || secret_setting(&c)
+    CONSOLE_NEVER.contains(&c.as_str()) || starts.iter().any(|p| c.starts_with(p)) || gives_access(&c) || c.starts_with("ls_claim") || c.starts_with("ls_link") || c.starts_with("gm_owner") || secret_setting(&c)
 }
 
 /// The names in a console line however it's quoted or joined up, lowercase: its runs of
@@ -501,6 +504,17 @@ quit", "SV_PASSWORD x", "sv_rcon_banpenalty 0", "amx_pluginsdisable x", "user Bo
         assert!(!ok(&ask(a, "POST", "/api/app/mode-settings", Some(&json!({"mode": "zp5", "cvar": "rcon_password", "value": "a"})))));
         assert!(!ok(&ask(a, "POST", "/api/app/mode-settings", Some(&json!({"mode": "zp5", "cvar": "servercfgfile", "value": "x.cfg"})))));
         assert!(!ok(&ask(a, "POST", "/api/app/mode-settings", Some(&json!({"mode": "zp5", "cvar": "mapchangecfgfile", "value": "x.cfg"})))));
+    }
+
+    #[test]
+    fn helpers_never_prove_ownership() {
+        for line in ["ls_claim lsc-abc", "LS_CLAIM x", "ls_claim", "ls_link_show 5 ABCD", "ls_link_fail 5 x", "gm_ownerend \"STEAM_0:1:5\"", "gm_ownerend x", "ls_list 1"] {
+            for role in [Role::Admin, Role::Moderator] {
+                assert!(console_line(role, line).is_err(), "{line}");
+            }
+        }
+        let set = json!({"mode": "zp5", "cvar": "ls_claim", "value": "x"});
+        assert!(!ok(&check(&Ask { role: Role::Admin, method: "POST", path: "/api/app/mode-settings", server: "friday", body: Some(&set) }, &|_, _| true)));
     }
 
     #[test]
