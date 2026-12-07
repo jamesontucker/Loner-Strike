@@ -215,11 +215,6 @@ stock lsab_glow(id, bool:force = false)
 	new top, bool:alive = is_user_alive(id) != 0;
 	if (alive)
 		ExecuteForward(g_lsabFwWant, top, id);
-	if (!top && !g_lsabDrawn[id])
-	{
-		g_lsabOver[id] = 0;
-		return;
-	}
 	new Float:c[3], Float:a, fx, mode, rgb, amt;
 	pev(id, pev_rendercolor, c);
 	pev(id, pev_renderamt, a);
@@ -233,6 +228,19 @@ stock lsab_glow(id, bool:force = false)
 	{
 		new l = lsab_look(g_lsabDrawn[id], f, m, n);
 		ours = fx == f && mode == m && amt == n && rgb == l;
+	}
+	/* (drawn by the other plugin with this file, which has stopped since: nobody else would take it off) */
+	if (!ours && fx == kRenderFxGlowShell && mode == kRenderNormal && ((rgb == 0x0078FF && amt == 12) || (rgb == 0xFF5A00 && amt == 10) || (rgb == 0x3CDC28 && amt == 10) || (rgb == LSAB_SLOW_RGB && amt == 4)))
+	{
+		ours = true;
+		g_lsabDrawn[id] = -1;
+		g_lsabWasFx[id] = kRenderFxNone;
+		g_lsabWasMode[id] = kRenderNormal;
+	}
+	if (!top && !ours && !g_lsabDrawn[id])
+	{
+		g_lsabOver[id] = 0;
+		return;
 	}
 	if (!ours)
 	{
