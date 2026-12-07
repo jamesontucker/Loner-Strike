@@ -123,6 +123,12 @@ Routes that hand the game a raw console line or a setting it runs (`/api/servers
 `/api/app/mode-settings`) go through the same classifier as `console_send`. No route is weaker through
 `app_call` than through its typed tool: `typed_tools_are_never_stronger_than_app_call` runs every typed
 tool and classifies each request it makes.
+
+A console line asks when it names a password or key anywhere (quoted, or through another command), is one
+kept for a server's owner, or isn't one Loner-Strike knows. Giving or taking a role, sharing a list between
+servers and adding a server's folder ask too. Questions are worded through `mcp/prompt.rs`: the person sees
+the server, the player and the folder exactly as they're then used, or the request is refused.
+
    `cargo test mcp_route_coverage -- --ignored` lists any route that isn't classified yet. It skips
    `#[cfg(test)]` items wherever they are in a file (not just everything after the first one), so a router
    below a test module is still checked. Routes left out on purpose are in `routes::LEFT_OUT` with why:

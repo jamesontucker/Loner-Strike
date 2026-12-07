@@ -525,15 +525,28 @@ fn check_started(mut child: std::process::Child, wait: std::time::Duration, log:
     }
 }
 
+/// What cmd runs for launch_elevated: the folders always in quotes (cmd reads & and ( in one as
+/// its own, even with no space to make Rust quote it), the game's arguments only plain ones. None
+/// when one can't be put safely: cmd reads " and % even inside quotes.
+#[cfg(any(windows, test))]
+fn start_line(hl: &str, exe: &str, game: &str, args: &[String]) -> Option<String> {
+    let path = |p: &str| !p.is_empty() && !p.contains(['"', '%']) && !p.chars().any(char::is_control);
+    let plain = |a: &str| !a.is_empty() && a.chars().all(|c| c.is_ascii_alphanumeric() || "+-_.:/".contains(c));
+    if !path(hl) || !path(exe) || !plain(game) || !args.iter().all(|a| plain(a)) {
+        return None;
+    }
+    let args: String = args.iter().map(|a| format!(" {a}")).collect();
+    Some(format!("/V:OFF /C start \"\" /D \"{hl}\" \"{exe}\" -game {game}{args}"))
+}
+
 /// hl.exe that asks to run as administrator, started through the Windows shell (which asks
 /// the player); a clear message when that doesn't work either
 #[cfg(windows)]
 fn launch_elevated(hl: &Path, game: &str, args: &[String]) -> Result<(), String> {
     let exe = find_ci(hl, "hl.exe").ok_or_else(|| crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en())?;
-    // (start goes through ShellExecute; the arguments were checked: letters, digits, + - _ . : /)
-    let mut cmd = crate::sys::command("cmd");
-    cmd.arg("/C").arg("start").arg("").arg("/D").arg(hl).arg(&exe).arg("-game").arg(game).args(args);
-    let ok = cmd.status().is_ok_and(|s| s.success());
+    use std::os::windows::process::CommandExt;
+    // (start goes through ShellExecute)
+    let ok = start_line(&hl.to_string_lossy(), &exe.to_string_lossy(), game, args).is_some_and(|line| crate::sys::command("cmd").raw_arg(line).status().is_ok_and(|s| s.success()));
     if ok {
         Ok(())
     } else {
@@ -779,6 +792,17 @@ mod too_old_tests {
         assert!(super::check_started(run("sleep 5"), std::time::Duration::from_millis(500), &log).is_ok(), "still running: fine");
         assert!(t.elapsed() < std::time::Duration::from_secs(2));
         let _ = std::fs::remove_dir_all(&d);
+    }
+    #[test]
+    fn the_elevated_start_quotes_the_games_folder() {
+        let line = |hl: &str, args: &[&str]| super::start_line(hl, &format!("{hl}\\hl.exe"), "cstrike", &args.iter().map(|a| a.to_string()).collect::<Vec<_>>());
+        assert_eq!(line(r"C:\Games&calc\HL (x)", &["-console", "+connect", "1.2.3.4:27015"]).unwrap(), r#"/V:OFF /C start "" /D "C:\Games&calc\HL (x)" "C:\Games&calc\HL (x)\hl.exe" -game cstrike -console +connect 1.2.3.4:27015"#);
+        for bad in [r#"C:\x" & calc ""#, r"C:\%TEMP%", "", "C:\\a\nb"] {
+            assert!(line(bad, &[]).is_none(), "{bad}");
+        }
+        for bad in ["&calc", "a b", "\"x\"", "%x%", "", "x|y", "^"] {
+            assert!(line(r"C:\HL", &[bad]).is_none(), "{bad}");
+        }
     }
     #[test]
     fn name_from_config_cfg() {

@@ -90,7 +90,7 @@ enum _:LsAb
 	Float:LSAB_C,       /* max, deflect, spread */
 	LSAB_FLAG,          /* telefrag, who (0 target, 1 self) */
 	LSAB_COLOR,         /* r<<16|g<<8|b */
-	LSAB_WORD[24]
+	LSAB_WORD[32]
 };
 
 /* where and to whom a behavior happens */
@@ -319,7 +319,7 @@ stock lsab_parse(const text[], out[][LsAb], max)
 				out[n][LSAB_C] = f;
 			else if (equali(key, "to") || equali(key, "type") || equali(key, "proj"))
 			{
-				copy(out[n][LSAB_WORD], 23, val);
+				copy(out[n][LSAB_WORD], 31, val);
 				strtolower(out[n][LSAB_WORD]);
 			}
 			else if (equali(key, "color"))

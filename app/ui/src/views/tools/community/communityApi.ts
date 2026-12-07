@@ -107,7 +107,7 @@ export type Item = {
 export type WeaponNeed = { name: string; have: boolean; item: (NeedLink & { author?: string }) | null };
 /** Asked before installing: the custom weapons it uses that this game doesn't have (note: the weapon's own trust question). */
 /** A shared weapon (or Class Studio class: kind "class") a creation uses that this game lacks. */
-export type WeaponAsk = { name: string; kind?: "weapon" | "class"; item: (NeedLink & { author?: string }) | null; note?: string | null };
+export type WeaponAsk = { name: string; kind?: "weapon" | "class" | "creature"; item: (NeedLink & { author?: string }) | null; note?: string | null };
 
 export type GbFile = { id: number; file: string; size: number; added: number; md5: string; clean: boolean; supported: boolean };
 
@@ -195,7 +195,7 @@ export const details = (model: Model, id: number, signal?: AbortSignal) => get<D
 /** Try it / Get. `withWeapons`: the shared custom weapons it uses that aren't here: true gets them
  *  from Community first, false installs without them, undefined asks (askWeapons). */
 export const tryIt = (model: Model, id: number, confirmed: boolean, file?: number, risks?: string[], withWeapons?: boolean) =>
-  post<{ ok: boolean; job: string; section: string; map: string | null; kind?: "prefab" | "mode" | "creature" | "weapon" | "class"; types?: string[]; message?: string; prefabs?: string[]; wads?: string[]; mode?: string; name?: string; needsConfirm?: string; risks?: string[]; riskCodes?: string[]; differs?: boolean; logic?: boolean; askWeapons?: WeaponAsk[]; question?: string; weaponsAdded?: string[]; missingWeapons?: string[]; weapons?: string[] }>(`${base}/try`, { model, id, confirmed, ...(file ? { file } : {}), ...(risks ? { risks } : {}), ...(withWeapons !== undefined ? { withWeapons } : {}) });
+  post<{ ok: boolean; job: string; section: string; map: string | null; kind?: "prefab" | "mode" | "creature" | "weapon" | "class"; types?: string[]; message?: string; prefabs?: string[]; wads?: string[]; mode?: string; name?: string; needsConfirm?: string; risks?: string[]; riskCodes?: string[]; differs?: boolean; logic?: boolean; askWeapons?: WeaponAsk[]; question?: string; weaponsAdded?: string[]; missingWeapons?: string[]; weapons?: string[]; creatures?: string[] }>(`${base}/try`, { model, id, confirmed, ...(file ? { file } : {}), ...(risks ? { risks } : {}), ...(withWeapons !== undefined ? { withWeapons } : {}) });
 
 export const readiness = (map: string, signal?: AbortSignal) =>
   get<{ ready: Readiness; suggestedModes: string[]; modeChoices?: { id: string; name: string; uid: string; studio: boolean }[]; tag: string; projects?: SourceProject[]; origin?: MapOrigin }>(`${base}/publish/${encodeURIComponent(map)}`, signal);

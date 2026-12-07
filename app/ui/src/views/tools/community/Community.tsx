@@ -470,7 +470,7 @@ function Creation({ d }: { d: Details }) {
     if (!r.error && (r.weaponsAdded?.length || r.missingWeapons?.length)) qc.invalidateQueries({ queryKey: ["tools", "weapons"] });
     // the mode's own graph does more than what was shown: asked again before anything installs
     if (!r.error && r.needsConfirm) {
-      setAsk(r.riskCodes?.length ? riskQuestion(r.riskCodes, !!r.differs, !!r.logic) : r.needsConfirm);
+      setAsk(r.riskCodes?.length && !r.creatures?.length ? riskQuestion(r.riskCodes, !!r.differs, !!r.logic) : r.needsConfirm);
       setAskCodes(r.riskCodes ?? []);
       return setStage({ state: "asking" });
     }
@@ -574,7 +574,7 @@ function Creation({ d }: { d: Details }) {
         <div className="cm-try">
           {stage.state === "askingWeapons" ? (
             <div className="cm-confirm" role="alertdialog" aria-label={tx("beforeInstalling")} data-testid="cm-ask-weapons">
-              <p>{stage.list.some((w) => w.kind === "class") ? tx(stage.list.some((w) => w.kind !== "class") ? "usesWeaponsClassesQuestion" : "usesClassesQuestion") : tx("usesWeaponsQuestion")}</p>
+              <p>{stage.list.some((w) => w.kind === "creature") ? stage.question : stage.list.some((w) => w.kind === "class") ? tx(stage.list.some((w) => w.kind !== "class") ? "usesWeaponsClassesQuestion" : "usesClassesQuestion") : tx("usesWeaponsQuestion")}</p>
               <ul>
                 {stage.list.map((w) => (
                   <li key={w.name}>

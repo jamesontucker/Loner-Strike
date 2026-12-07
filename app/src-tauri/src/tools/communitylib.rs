@@ -464,19 +464,39 @@ pub fn mode_clash(game_dir: &Path, graphs: &Path, lib: &[Installed], id: &str, m
     None
 }
 
+/// Why a community mode can't go in though its id is free: the permanent id it carries (uid) is
+/// one this game has installed as another mode, which building it would replace (a copied uid).
+pub fn uid_clash(game_dir: &Path, lib: &[Installed], g: &super::studio::graph::Graph, model: Model, gb: i64) -> Option<String> {
+    let at = super::studio::install_id(game_dir, g);
+    if at == g.mode.id || lib.iter().any(|i| i.kind == Kind::Mode && i.mode == at && i.model == model && i.gb == gb) {
+        return None;
+    }
+    Some(format!("It says it's the same mode as \"{at}\", which your game already has from somewhere else. Remove that one first if you want this one."))
+}
+
 /// Installs a community Studio mode: the graph kept in the library, then built and installed by
 /// the Studio's compiler like one of your own (nothing compiled is ever downloaded).
 pub fn install_mode(st: &Shared, src: &Path, mut it: Installed) -> Result<Value, String> {
-    let g = mode_graph(src)?;
+    let mut g = mode_graph(src)?;
     let game = st.local_game().ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
     let dir = lib_dir();
     let lib = load_all(&dir);
     if let Some(why) = mode_clash(&game.dir, &super::studio::graphs_dir(), &lib, &g.mode.id, it.model, it.gb) {
         return Err(why);
     }
+    if let Some(why) = uid_clash(&game.dir, &lib, &g, it.model, it.gb) {
+        return Err(why);
+    }
+    // (the short id it has here, when its maker renamed it since)
+    g.mode.id = super::studio::install_id(&game.dir, &g);
+    super::studio::check_mode(&game.dir.join("addons/amxmodx/configs"), &g, &super::studio::gen::plugin_name(&g.mode.id))?;
     // its creatures (creatures/creatures.ini) go in first, so the build finds its types
     let pack = super::creaturepack::find_pack(src).map(|(_, t)| t);
     let entry = super::community::index_cached().items.iter().find(|i| i.model == it.model && i.gb == it.gb).cloned();
+    // (what it brings is all checked before any of it is written)
+    if pack.is_some() || src.join(super::weaponkind::BUNDLE_INI).is_file() {
+        super::weaponkind::precheck(&game.dir, src, &src.join(super::weaponkind::BUNDLE_LOGIC), &it.key(), &super::community::install_namespace(entry.as_ref())?)?;
+    }
     if let Some(t) = &pack {
         super::creaturepack::install_pack(&game.dir, &it.key(), t, Some(src), &super::community::install_namespace(entry.as_ref())?)?;
     }
@@ -670,10 +690,12 @@ fn mode_to_server(st: &Shared, it: &Installed, server_game: &Path) -> Result<(),
     }
     let local = st.local_game().ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
     let plugin = super::studio::gen::plugin_name(&g.mode.id);
+    // (what the server has under that id may be another mode: refused before anything is copied)
     let am = server_game.join("addons/amxmodx");
     if !am.join("configs/gamemodes/modes.ini").is_file() {
         return Err(crate::i18n::Msg::new("tools.communitylib.thisServerHasNoGame", "This server has no Game Mode Menu yet. Set it up (Mods) first.").en().into());
     }
+    super::studio::check_mode(&am.join("configs"), &g, &plugin)?;
     let dest = am.join("plugins").join(format!("{plugin}.amxx"));
     crate::safety::before(TOOL, "put a community mode on a server", &dest);
     std::fs::copy(local.dir.join("addons/amxmodx/plugins").join(format!("{plugin}.amxx")), &dest).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntCopyToTheServer", "Couldn't copy {{name}} to the server ({{reason}}).").arg("name", &it.name).arg("reason", &e).en())?;
@@ -682,7 +704,11 @@ fn mode_to_server(st: &Shared, it: &Installed, server_game: &Path) -> Result<(),
     // and the custom weapons it uses (offers, settings, its creatures' drops), with their logic
     let mut used: std::collections::BTreeSet<String> = super::weaponkind::weapons_used(&g).into_iter().collect();
     used.extend(super::weaponkind::refs_in_text(&super::creaturepack::block_text(&local.dir, &it.key()).unwrap_or_default()));
+    // and its player classes, with the custom weapons they give
+    let classes = super::classkind::classes_used(&g);
+    used.extend(super::classsend::weapons_of(&local.dir, &classes));
     super::weaponsend::carry_used(&local.dir, server_game, &it.key(), &used)?;
+    super::classsend::carry_used(&local.dir, server_game, &it.key(), &classes)?;
     super::studio::register_mode(&am.join("configs"), &g, &plugin)
 }
 
@@ -731,11 +757,11 @@ pub fn apply_picks(st: &Shared, server: &crate::servers::Entry, new: ServerPick)
                 Err(e) => problems.push(format!("{}: {e}", it.name)),
             }
         }
-        // its shared creatures (types another item there brings stay), and its custom weapons
+        // its shared creatures (types another item there brings stay), its classes and custom weapons
         if let Err(e) = super::creaturesrv::drop_block(&game_dir, &it.key()) {
             problems.push(format!("{}: {e}", it.name));
         }
-        if let Err(e) = super::weaponsend::drop_block(&game_dir, &it.key()) {
+        if let Err(e) = super::classsend::drop_all(&game_dir, &it.key()) {
             problems.push(format!("{}: {e}", it.name));
         }
     }

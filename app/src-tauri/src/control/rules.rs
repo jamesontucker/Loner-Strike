@@ -115,7 +115,7 @@ pub fn check(a: &Ask, known_setting: &dyn Fn(&str, &str) -> bool) -> Verdict {
             // (game.rs only passes Loner-Strike's own commands, with plain arguments, and
             // gm_set only its settings table; a setting that's a key or password is refused
             // here too, as in the console, in case one is ever added there)
-            let secret_arg = a.body.and_then(|b| b["args"].as_array()).into_iter().flatten().filter_map(|v| v.as_str()).any(secret_setting);
+            let secret_arg = a.body.and_then(|b| b["args"].as_array()).into_iter().flatten().filter_map(|v| v.as_str()).any(|w| secret_setting(w) || gives_access(&w.to_ascii_lowercase()));
             if NEVER_CMDS.contains(&cmd) || secret_arg {
                 deny(NOT_ROLE)
             } else if admin || MOD_CMDS.contains(&cmd) {
@@ -219,7 +219,42 @@ const CONSOLE_NEVER: &[&str] = &[
     "exec", "alias", "writecfg", "cfg", "unbind", "bind", "quit", "exit", "sv_downloadurl", "sv_allowupload", "sv_allowdownload", "log", "developer",
     "meta", "amxx", "amx_rcon", "amx_cvar", "amx_cfg", "amx_addadmin", "amx_reloadadmins", "amx_execall", "amx_exec", "amx_execteam", "amx_pausecfg", "amx_on", "amx_off",
     "amx_plugincmd", "user", "sv_allow_dlfile", "gm_crash", "gm_fastdl", "gm_ai_url", "gm_ai_model", "mapchangecfgfile", "motd_write", "ls_list", "setinfo", "localinfo", "motdfile", "mapcyclefile", "servercfgfile", "lservercfgfile", "bannedcfgfile", "listipcfgfile",
+    // where players' voices are sent
+    "sv_ls_voice_feed",
 ];
+/// Settings and commands that decide who has admin access in the game: what everyone without a
+/// role may do (amx_default_access), how people log in (amx_mode), a plugin's admin level.
+fn gives_access(name: &str) -> bool {
+    name == "amx_mode" || name.contains("access") || ["amx_addadmin", "amx_sqladd", "amx_import"].iter().any(|p| name.starts_with(p))
+}
+
+/// Whether a console command or setting stays with the server's owner (any case).
+pub fn owner_only(name: &str) -> bool {
+    let c = name.to_ascii_lowercase();
+    let starts = ["log", "logaddress", "sv_log", "sv_rcon", "rcon", "amx_plugin", "amx_pause", "amx_unpause"];
+    CONSOLE_NEVER.contains(&c.as_str()) || starts.iter().any(|p| c.starts_with(p)) || gives_access(&c) || secret_setting(&c)
+}
+
+/// The names in a console line however it's quoted or joined up, lowercase: its runs of
+/// letters, digits and _, read with the quotes as breaks and again with them taken out.
+pub fn names_in(line: &str) -> Vec<String> {
+    let lower = line.to_ascii_lowercase();
+    let mut out: Vec<String> = vec![];
+    for text in [lower.replace('"', ""), lower] {
+        for w in text.split(|c: char| !c.is_ascii_alphanumeric() && c != '_').filter(|w| !w.is_empty()) {
+            if !out.iter().any(|o| o == w) {
+                out.push(w.to_string());
+            }
+        }
+    }
+    out
+}
+
+/// Whether a console line names a key or password anywhere, quoted or not.
+pub fn names_secret(line: &str) -> bool {
+    names_in(line).iter().any(|w| secret_setting(w))
+}
+
 /// What a Moderator types: talk, look, kick, ban and mute for up to 7 days, change the map
 /// (kicks, slaps and slays by SteamID, like bans).
 /// (Lifting a mute is an Admin's call, as on the Community page: no amx_ungag.)
@@ -253,12 +288,11 @@ pub fn console_line(role: Role, line: &str) -> Result<(), String> {
     if role == Role::Moderator && line.contains('"') {
         return Err(crate::i18n::Msg::new("control.rules.moderatorsSendCommandsWithoutQuotes", "Moderators send commands without quotes.").en().into());
     }
-    let starts = ["log", "logaddress", "sv_log", "sv_rcon", "rcon", "amx_plugin", "amx_pause", "amx_unpause"];
-    if CONSOLE_NEVER.contains(&cmd.as_str()) || starts.iter().any(|p| cmd.starts_with(p)) || secret_setting(&cmd) {
+    if owner_only(&cmd) {
         return Err(format!("{cmd} stays with the server's owner."));
     }
     // a setting named in the line (amx_cvar is out already): no keys or passwords either
-    if words.iter().skip(1).any(|w| secret_setting(w.trim_matches('"'))) {
+    if words.iter().skip(1).any(|w| secret_setting(w.trim_matches('"'))) || names_secret(line) {
         return Err(crate::i18n::Msg::new("control.rules.passwordsKeysStayServers", "Passwords and keys stay with the server's owner.").en().into());
     }
     if role == Role::Admin {
@@ -467,6 +501,30 @@ quit", "SV_PASSWORD x", "sv_rcon_banpenalty 0", "amx_pluginsdisable x", "user Bo
         assert!(!ok(&ask(a, "POST", "/api/app/mode-settings", Some(&json!({"mode": "zp5", "cvar": "rcon_password", "value": "a"})))));
         assert!(!ok(&ask(a, "POST", "/api/app/mode-settings", Some(&json!({"mode": "zp5", "cvar": "servercfgfile", "value": "x.cfg"})))));
         assert!(!ok(&ask(a, "POST", "/api/app/mode-settings", Some(&json!({"mode": "zp5", "cvar": "mapchangecfgfile", "value": "x.cfg"})))));
+    }
+
+    #[test]
+    fn helpers_never_raise_access() {
+        for line in ["amx_default_access abcdefghijklmnopqrstu", "AMX_DEFAULT_ACCESS z", "amx_mode 0", "sh_adminaccess z", "amx_addadmin x", "amx_sqladdadmin x", "sv_ls_voice_feed 1.2.3.4:5"] {
+            assert!(console_line(Role::Admin, line).is_err(), "{line}");
+        }
+        for cvar in ["amx_default_access", "amx_mode", "sh_adminaccess"] {
+            for c in [cvar.to_string(), cvar.to_uppercase()] {
+                let body = json!({"mode": "zp5", "cvar": c, "value": "z"});
+                assert!(!ok(&check(&Ask { role: Role::Admin, method: "POST", path: "/api/app/mode-settings", server: "friday", body: Some(&body) }, &|_, _| true)), "{c}");
+                assert!(!ok(&ask(Role::Admin, "POST", "/api/cmd", Some(&json!({"cmd": "gm_set", "args": [c, "z"]})))), "{c}");
+            }
+        }
+    }
+
+    #[test]
+    fn secrets_named_anywhere() {
+        for line in ["amx_cvar sv_password x", "amx_cvar \"SV_Password\" x", "x \"y sv_lan\"", "say sv_pass\"word\"", "a,rcon_password,b", "echo \"amx_sql_pass"] {
+            assert!(names_secret(line), "{line}");
+            assert!(console_line(Role::Admin, line).is_err(), "{line}");
+        }
+        assert!(!names_secret("mp_timelimit 30") && !names_secret("say \"hello there\"") && !names_secret("wc3_cham_passive 1"));
+        assert_eq!(names_in("A \"b c\";d"), ["a", "b", "c", "d"]);
     }
 
     #[test]

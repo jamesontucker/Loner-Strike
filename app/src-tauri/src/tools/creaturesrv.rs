@@ -233,6 +233,7 @@ pub fn carry_types(local_game: &Path, game: &str, server_game: &Path, id: &str, 
     let now = std::fs::read(&server_ini_path).map(|b| b.iter().map(|c| *c as char).collect::<String>()).unwrap_or_default();
     let (user, mut blocks) = cp::split_blocks(&now);
     let (_, mut new) = cp::split_blocks(&b);
+    new.iter_mut().for_each(|b| b.note_sums(server_game, &wrote));
     blocks.append(&mut new);
     let text = cp::join_blocks(&user, &blocks);
     crate::safety::before(TOOL, &format!("Add {what} to a server"), &server_ini_path);

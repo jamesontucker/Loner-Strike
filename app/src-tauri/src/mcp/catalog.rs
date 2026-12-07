@@ -334,6 +334,7 @@ pub fn lsmb_header(b: &[u8]) -> Option<Value> {
 
 /// The person at the computer says yes, or the tool stops.
 pub(super) async fn ask(ctx: &Ctx, text: String) -> Result<(), Fail> {
+    let text = super::prompt::question(&text).map_err(Fail::Refused)?;
     let confirm = ctx.confirm.clone();
     let yes = tokio::task::spawn_blocking(move || confirm(text)).await.unwrap_or(false);
     if yes {
@@ -754,10 +755,11 @@ async fn run(ctx: &Ctx, name: &str, a: &Value) -> Done {
         }
         "server_stop" => {
             let id = own_server(ctx, a).await?;
+            let name = server_name(ctx, Some(&id)).await;
             match people_on(ctx, Some(&id)).await {
                 Some(0) => {}
-                Some(n) => ask(ctx, format!("An AI agent wants to stop the server \"{id}\". {} on it right now. Allow it?", plural(n))).await?,
-                None => ask(ctx, format!("An AI agent wants to stop the server \"{id}\". Loner-Strike couldn't tell who's on it. Allow it?")).await?,
+                Some(n) => ask(ctx, format!("An AI agent wants to stop {name}. {} on it right now. Allow it?", plural(n))).await?,
+                None => ask(ctx, format!("An AI agent wants to stop {name}. Loner-Strike couldn't tell who's on it. Allow it?")).await?,
             }
             post(ctx, &format!("/api/servers/{id}/stop"), json!({})).await
         }
@@ -781,7 +783,7 @@ async fn run(ctx: &Ctx, name: &str, a: &Value) -> Done {
             };
             let people = people_on(ctx, t.as_deref()).await;
             if people != Some(0) {
-                let where_ = t.as_deref().map(|id| format!("the server \"{id}\"")).unwrap_or_else(|| "your game".into());
+                let where_ = server_name(ctx, t.as_deref()).await;
                 let to = [mode.as_deref().map(|m| format!("mode {m}")), map.as_deref().map(|m| format!("map {m}"))].into_iter().flatten().collect::<Vec<_>>().join(", ");
                 let who = people.map(|n| format!("{} playing.", plural(n))).unwrap_or_else(|| "Loner-Strike couldn't tell who's playing.".into());
                 ask(ctx, format!("An AI agent wants to change {where_} to {to}. {who} Allow it?")).await?;
@@ -989,6 +991,23 @@ pub(super) async fn people_on(ctx: &Ctx, target: Option<&str>) -> Option<usize> 
         Ok(v) if v["online"] == true => v["players"].as_array().map(|l| l.iter().filter(|p| p["bot"].as_i64() != Some(1)).count()),
         _ => None,
     }
+}
+
+/// What a question calls a server ("the server "Friday night""), or the game they host from Play.
+pub(super) async fn server_name(ctx: &Ctx, id: Option<&str>) -> String {
+    let Some(id) = id.filter(|id| *id != "local" && !id.starts_with("local:")) else { return "your game".into() };
+    let name = get(ctx, "/api/servers").await.ok().and_then(|v| v["servers"].as_array()?.iter().find(|e| e["id"] == id)?["name"].as_str().map(String::from));
+    format!("the server {}", super::prompt::quoted(name.as_deref().unwrap_or(id)))
+}
+
+/// Servers as a question names them: each once, "and N more" past the first 20.
+pub(super) async fn server_names(ctx: &Ctx, ids: &[&str]) -> String {
+    let (ids, more) = super::prompt::once(ids.iter().copied());
+    let mut out = vec![];
+    for id in &ids {
+        out.push(server_name(ctx, Some(id.as_str())).await);
+    }
+    super::prompt::with_more(out, more)
 }
 
 /// A server id that is one of the player's own on this computer.

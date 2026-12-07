@@ -65,6 +65,10 @@ fn row(c: &Value) -> Value {
     json!({"name": c["name"], "display": c["display"], "summary": c["summary"], "abilities": abilities, "from": c.get("from")})
 }
 
+fn names(v: &[Value]) -> Vec<&str> {
+    v.iter().filter_map(Value::as_str).collect()
+}
+
 pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
     Some(match name {
         "class_list" => async {
@@ -113,7 +117,7 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
         .await,
         "class_delete" => async {
             let n = s(a, "name").ok_or_else(|| err("Say the class's name."))?;
-            ask(ctx, format!("An AI agent wants to remove your class {n} from classes.ini. Allow it?")).await?;
+            ask(ctx, format!("An AI agent wants to remove your class {} from classes.ini. Allow it?", super::prompt::quoted(n))).await?;
             post(ctx, "/api/tools/classes/one", json!({"name": n, "remove": true})).await
         }
         .await,
@@ -144,7 +148,22 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
             if servers.is_empty() {
                 return Err(err("Say which servers (class_servers lists them)."));
             }
-            ask(ctx, format!("An AI agent wants to send {} class(es) to {} server(s){} (their files and custom weapons go there too). Allow it?", classes.len(), servers.len(), if remove.is_empty() { String::new() } else { format!(" and take {} off", remove.len()) })).await?;
+            // (all names, so what's asked is all there is)
+            if servers.iter().chain(&classes).chain(&remove).any(|v| !v.is_string()) {
+                return Err(err("servers, classes and remove are lists of names."));
+            }
+            let on = super::catalog::server_names(ctx, &names(&servers)).await;
+            let mut what = vec![];
+            if !classes.is_empty() {
+                what.push(format!("send the classes {} (their files and custom weapons go there too)", super::prompt::listed(names(&classes))));
+            }
+            if !remove.is_empty() {
+                what.push(format!("take off the classes {}", super::prompt::listed(names(&remove))));
+            }
+            if what.is_empty() {
+                return Err(err("Say which classes to send or take off."));
+            }
+            ask(ctx, format!("An AI agent wants to {}: {on}. Allow it?", what.join(" and "))).await?;
             post(ctx, "/api/tools/classes/send", json!({"servers": servers, "classes": classes, "remove": remove})).await
         }
         .await,

@@ -127,6 +127,12 @@ pub fn with_commands<R: Read + Seek, W: Write + Seek>(r: &mut R, h: &Header, out
     let bad = || "This demo is damaged, so a clip can't be made from it.".to_string();
     let io = |e: std::io::Error| e.to_string();
     let pi = playback_index(h).ok_or_else(bad)?;
+    // (parts one after another, never the same bytes twice: the copy can't outgrow the demo)
+    let mut spans: Vec<(u64, u64)> = h.segments.iter().filter(|s| s.length > 0).map(|s| (s.offset as u64, s.offset as u64 + s.length as u64)).collect();
+    spans.sort();
+    if spans.windows(2).any(|w| w[1].0 < w[0].1) {
+        return Err(bad());
+    }
     for (_, c) in cmds {
         if c.len() >= 64 {
             return Err(bad());
@@ -718,6 +724,34 @@ mod tests {
         // the one at 1.0 s comes after the frame at 0.95 and before 1.0's, the last before the end frame
         let before_end = nb.len() - 4 - 2 * 92 - 9;
         assert_eq!(&nb[before_end - 64..before_end - 64 + 19], b"exec lsclip_end.cfg");
+    }
+
+    #[test]
+    fn parts_that_overlap_are_refused() {
+        let b = demos::fixture::build();
+        let h = demos::read_header(&mut Cursor::new(&b), b.len() as u64).unwrap();
+        let cmds = vec![(0.0, "exec x.cfg".to_string())];
+        let refused = |h: &Header| {
+            let mut out = Cursor::new(Vec::new());
+            let r = with_commands(&mut Cursor::new(b.clone()), h, &mut out, &cmds);
+            assert!(out.into_inner().is_empty() || r.is_ok(), "nothing copied first");
+            r.is_err()
+        };
+        assert!(!refused(&h));
+        // the same part many times, one inside another, one a byte into the next; in any order
+        let mut many = h.clone();
+        for _ in 0..50 {
+            many.segments.push(demos::Segment { title: "more".into(), ..h.segments[0].clone() });
+        }
+        assert!(refused(&many));
+        let mut byte = h.clone();
+        byte.segments[0].length += 1;
+        assert!(refused(&byte));
+        byte.segments.reverse();
+        assert!(refused(&byte));
+        let mut empty = h.clone();
+        empty.segments.push(demos::Segment { title: "empty".into(), length: 0, ..h.segments[0].clone() });
+        assert!(!refused(&empty), "an empty part is nothing twice");
     }
 
     /// On a computer with ffmpeg (1.1.1): LS_CLIP_FFMPEG (its path) or LS_CLIP_DOWNLOAD=1, LS_CLIP_DEMO (a real demo, put

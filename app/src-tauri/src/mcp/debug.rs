@@ -3,9 +3,11 @@
 //! cursor, the bot brain's trace and report switches, its trace file, recordings, plus the
 //! whole app through its own routes (`app_call`, under routes.rs's rules).
 
-use super::catalog::{ask, err, get, id_arg, map_arg, obj, own_server, people_on, plural, s, Done, Fail, Kind, Spec};
+use super::catalog::{ask, err, get, id_arg, map_arg, obj, own_server, people_on, plural, s, server_name, Done, Fail, Kind, Spec};
+use super::prompt;
 use super::routes::{self, Policy};
 use super::Ctx;
+use crate::control::rules;
 use axum::http::Method;
 use serde_json::{json, Map, Value};
 use std::path::{Path, PathBuf};
@@ -75,19 +77,29 @@ pub fn console_policy(line: &str, changes: bool) -> Result<Console, String> {
     if line.is_empty() || line.len() > 200 || line.chars().any(|c| c.is_control()) {
         return Err("That command can't be sent.".into());
     }
+    if line.chars().any(prompt::hidden) {
+        return Err("That command has characters that don't show.".into());
+    }
     if line.contains(';') {
         return Err("One command at a time (no ;).".into());
     }
     let norm = line.split_whitespace().collect::<Vec<_>>().join(" ");
     let lower = norm.to_ascii_lowercase();
-    let first = lower.split(' ').next().unwrap_or("");
-    if first.trim_matches('"').starts_with("rcon_password") || first == "rcon" {
+    // the command as the game reads it: a quoted name is the command itself ("quit")
+    let first = match lower.strip_prefix('"') {
+        Some(rest) => rest.split('"').next().unwrap_or("").trim(),
+        None => lower.split([' ', '"']).next().unwrap_or(""),
+    };
+    let names = rules::names_in(line);
+    if first == "rcon" || names.iter().any(|w| w.starts_with("rcon_password")) {
         return Err("The console password is the person's to set.".into());
     }
+    let secret = rules::names_secret(line);
     let words = lower.split(' ').count();
-    let read = READ_COMMANDS.contains(&lower.as_str())
-        || (first == "cvarlist" && words <= 2 && lower.chars().all(|c| c.is_ascii_alphanumeric() || " _".contains(c)))
-        || (words == 1 && reads_cvar(first));
+    let read = !secret
+        && (READ_COMMANDS.contains(&lower.as_str())
+            || (first == "cvarlist" && words <= 2 && lower.chars().all(|c| c.is_ascii_alphanumeric() || " _".contains(c)))
+            || (words == 1 && reads_cvar(lower.as_str())));
     if read {
         return Ok(Console::Read);
     }
@@ -101,11 +113,31 @@ pub fn console_policy(line: &str, changes: bool) -> Result<Console, String> {
         ("sv_password", "change the join password"), ("changelevel", "change the map"), ("map", "change the map"), ("restart", "restart the map"),
         ("sv_downloadurl", "change where players download from"), ("exec", "run a config file"),
     ];
-    if let Some((_, what)) = asks.iter().find(|(c, _)| *c == first) {
+    let what = asks.iter().find(|(c, _)| *c == first).map(|(_, what)| *what);
+    if secret && !["sv_password", "sv_downloadurl"].contains(&first) {
+        return Ok(Console::Ask(format!("{}use a password, key or other protected setting", what.map(|w| format!("{w} and ")).unwrap_or_default())));
+    }
+    if let Some(what) = what {
         return Ok(Console::Ask(what.to_string()));
     }
-    Ok(Console::Change)
+    if rules::owner_only(first) {
+        return Ok(Console::Ask("run a command kept for the server's owner".into()));
+    }
+    // what's known to only change a setting, the bots or what Loner-Strike's own panel changes;
+    // anything else (another plugin's command, a typo) is asked about
+    let plain = line.chars().all(|c| c.is_ascii_graphic() || c == ' ') && !lower.starts_with('"');
+    if plain && (BRAIN_CVARS.iter().any(|b| b.0 == first) || first.starts_with("bot_") || PLAIN_COMMANDS.contains(&first) || reads_cvar(first)) {
+        return Ok(Console::Change);
+    }
+    Ok(Console::Ask("run a console command Loner-Strike doesn't know".into()))
 }
+
+/// Console commands that are plain changes: talking, the brain's and the studios' own commands,
+/// and Loner-Strike's panel commands that app_call's /api/cmd doesn't ask about either.
+const PLAIN_COMMANDS: &[&str] = &[
+    "say", "echo", "users", "cvarlist", "cmdlist", "ls_mark", "ls_mode", "ls_creature", "lsw_give", "lsw_list", "lsw_reload", "lsc_list", "lsc_use", "lsc_reload",
+    "gm_status", "gm_set", "gm_addon", "gm_addonset", "gm_bots", "gm_match", "gm_nav", "gm_pause", "gm_team", "gm_preset", "gm_presetsave", "gm_pos", "gm_do", "gm_announce",
+];
 
 fn reads_cvar(name: &str) -> bool {
     let ok_chars = !name.is_empty() && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_');
@@ -295,7 +327,7 @@ fn more_specs() -> Vec<Spec> {
             description: "Calls one of the app's own routes (see app_routes), exactly as the app window does: local play (launch, the web panel's controls via /api/cmd), dedicated servers (make, settings, start/stop, rotation, HLTV, admins), GetMore / GameBanana installs, add-ons, nav learning, sounds, preferences... GET reads (works with changes off); POST needs \"Allow changes\"; deleting, kicking/banning, stopping what people play on, closing the game and anything public ask the person first; the person's own settings (AI agents, updates, setup repair, phone, sharing, passwords) are refused. Secrets are never shown." },
         Spec { name: "console_send", title: "Console: run a command", kind: Read,
             schema: || obj(json!({"server": server_prop(), "command": {"type": "string", "description": "One console line, e.g. status, bot_ls_trace, ls_mode status, ls_creature list"}}), &["server", "command"]),
-            description: "Runs one console command on the person's game or one of their servers on this computer and returns its answer. With changes off only reads work (status, amxx list, meta list, ls_mode status, ls_creature list, cvarlist <prefix>, or a setting's name to read it); anything else needs \"Allow changes\", and kicking, banning, changing the map, quitting or exec ask first. Logged." },
+            description: "Runs one console command on the person's game or one of their servers on this computer and returns its answer. With changes off only reads work (status, amxx list, meta list, ls_mode status, ls_creature list, cvarlist <prefix>, or a setting's name to read it); anything else needs \"Allow changes\", and kicking, banning, changing the map, quitting, exec, passwords and commands Loner-Strike doesn't know ask first. Logged." },
         Spec { name: "brain_settings", title: "Bot brain: settings", kind: Read, schema: server_only,
             description: "The bot brain's switches on a running game or server (bot_ls_trace, bot_ls_surf, bot_ls_fight...) with their values and what each does." },
         Spec { name: "brain_set", title: "Bot brain: set a switch", kind: Change,
@@ -371,7 +403,8 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
                             Some(n) => format!("{} playing.", plural(n)),
                             None => "Loner-Strike couldn't tell who's playing.".into(),
                         };
-                        ask(ctx, format!("An AI agent wants to {what} with the console line \"{line}\". {who} Allow it?")).await?;
+                        let on = server_name(ctx, t.as_deref()).await;
+                        ask(ctx, format!("An AI agent wants to {what} on {on} with the console line \"{line}\". {who} Allow it?")).await?;
                     }
                     let reply = rcon(ctx, t.as_deref(), &line).await?;
                     Ok(json!({"command": line, "reply": clean_reply(&reply)}))
@@ -570,7 +603,7 @@ fn app_routes(search: &str) -> Value {
             words.iter().all(|w| text.contains(w.as_str()))
         })
         .map(|(m, p)| {
-            let may = match routes::policy(m, &p.replace(':', "x"), &json!({"components": ["x"]})) {
+            let may = match routes::policy(m, &p.replace(':', "x"), &json!({"components": ["x"], "id": "STEAM_0:1:1", "role": "vip", "uid": 1, "list": "bans", "members": [], "from": "", "dir": if cfg!(windows) { "C:\\x" } else { "/x" }})) {
                 Policy::Read => "reads",
                 Policy::Change => "changes (needs Allow changes)",
                 Policy::Ask(_) => "asks the person first",
@@ -587,7 +620,11 @@ async fn app_call(ctx: &Ctx, a: &Value) -> Done {
     let path = s(a, "path").ok_or_else(|| err("Say the path, e.g. /api/state."))?;
     // (checked once and sent exactly as checked)
     let path = routes::canonical(path).map_err(|e| err(&e))?;
-    let body = a.get("body").cloned().unwrap_or_else(|| json!({}));
+    let mut body = a.get("body").cloned().unwrap_or_else(|| json!({}));
+    // (the folder where it really is, so the one asked about is the one used)
+    if method == "POST" && path == "/api/servers/import" && ctx.changes && body.is_object() {
+        body = json!({"dir": prompt::resolve_folder(s(&body, "dir").unwrap_or("")).map_err(Fail::Error)?});
+    }
     let query = a.get("query").and_then(Value::as_object).filter(|q| !q.is_empty());
     if query.is_some() && !routes::route_for(&method, path).is_some_and(|r| routes::query_allowed(&method, r)) {
         return Err(err("A query only goes with GET requests (and the screenshot route)."));
@@ -597,13 +634,16 @@ async fn app_call(ctx: &Ctx, a: &Value) -> Done {
         Policy::UserOnly(why) => return Err(Fail::Refused(why.clone())),
         Policy::Read => {}
         _ if !ctx.changes => return Err(Fail::Refused("Changes are off. The person can turn on \"Allow changes\" under AI agents in Loner-Strike's Settings; until then only GET works.".into())),
-        Policy::Ask(what) => ask(ctx, format!("An AI agent wants to {what} ({method} {path}). Allow it?")).await?,
-        Policy::Change => {}
+        _ => {}
     }
     let target = match s(a, "target") {
         None | Some("") | Some("game") | Some("local") => None,
         Some(_) => Some(own_server(ctx, &json!({"server": a["target"]})).await?),
     };
+    if let Policy::Ask(what) = &policy {
+        let about = about(ctx, path, target.as_deref(), &body).await;
+        ask(ctx, format!("An AI agent wants to {what} ({about}{method} {path}). Allow it?")).await?;
+    }
     let mut full = path.to_string();
     if let Some(q) = query {
         let parts: Vec<String> = q
@@ -619,6 +659,46 @@ async fn app_call(ctx: &Ctx, a: &Value) -> Done {
     }
     let m = if method == "POST" { Method::POST } else { Method::GET };
     super::catalog::call(ctx, m, &full, target.as_deref(), (method == "POST").then_some(body)).await
+}
+
+/// Who or what a request is about, for the question: the server its path or body names, or the
+/// one it's aimed at ("your game" for none), and a kicked player's name. "" when it's neither.
+async fn about(ctx: &Ctx, path: &str, target: Option<&str>, body: &Value) -> String {
+    let mut out = vec![];
+    if let Some(id) = routes::server_in(path) {
+        out.push(server_name(ctx, Some(id)).await);
+    } else if routes::about_the_game(path) {
+        out.push(server_name(ctx, target).await);
+    }
+    for (field, servers) in routes::lists_in(path) {
+        let (names, more) = prompt::once(prompt::strings(body.get(*field)));
+        if names.is_empty() {
+            continue;
+        }
+        let mut words = vec![];
+        for n in &names {
+            words.push(if *servers { server_name(ctx, Some(n.as_str())).await } else { prompt::quoted(n) });
+        }
+        out.push(format!("{field}: {}", prompt::with_more(words, more)));
+    }
+    if let (true, Some(model), Some(id)) = (path.starts_with("/api/tools/community/"), s(body, "model"), body["id"].as_i64()) {
+        out.push(format!("GameBanana {} {id}", prompt::quoted(model)));
+        // what comes along from Community, by name
+        if let Some(game) = ctx.st.as_ref().filter(|_| path.ends_with("/try") && !matches!(body["withWeapons"], Value::Null | Value::Bool(false))).and_then(|st| st.local_game()) {
+            let model = model.to_string();
+            let also = tokio::task::spawn_blocking(move || crate::tools::community::needed_for(&model, id, &game.dir)).await.unwrap_or_default();
+            if !also.is_empty() {
+                out.push(format!("with {}", prompt::listed(also.iter().map(String::as_str))));
+            }
+        }
+    }
+    if let Some(uid) = (path == "/api/admins/kick").then(|| body["uid"].as_u64()).flatten() {
+        if let Ok(v) = super::catalog::call(ctx, Method::GET, "/api/state", target, None).await {
+            let name = v["players"].as_array().into_iter().flatten().find(|p| p["uid"].as_u64() == Some(uid)).and_then(|p| p["name"].as_str());
+            out.extend(name.map(prompt::quoted));
+        }
+    }
+    out.iter().map(|o| format!("{o}; ")).collect()
 }
 
 fn enc(v: &str) -> String {

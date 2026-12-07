@@ -122,12 +122,17 @@ UPBEAT, CHILL = 0xC4B550, 0x4C5844
 
 
 # a link a DJ put in the title ("[www.instagram.com/someone]")
-_JUNK = re.compile(r"\s*[\[(][^\])]*(?:www\.|https?://|\.com)[^\])]*[\])]", re.I)
+_BRACKETS = re.compile(r"[\[(]([^\[\]()]*)[\])]")
+_LINK = re.compile(r"www\.|https?://|\.com", re.I)
+# a title is a line or two: more isn't read at all
+RAW_CHARS = 2000
 
 
 def clean(text, limit=TRACK_CHARS):
     """A track name made safe for Discord: one line, no links, no markdown, no pings, not too long."""
-    text = " ".join(_JUNK.sub("", str(text)).split())
+    # (each bracket is looked at once, so no title can make this slow)
+    text = _BRACKETS.sub(lambda m: "" if _LINK.search(m[1]) else m[0], str(text)[:RAW_CHARS])
+    text = " ".join(text.split())
     text = text.replace("@", "@\u200b")
     if len(text) > limit:
         text = text[: limit - 1].rstrip() + "…"

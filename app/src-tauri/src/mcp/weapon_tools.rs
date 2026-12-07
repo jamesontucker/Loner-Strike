@@ -51,6 +51,10 @@ pub fn specs() -> Vec<Spec> {
     ]
 }
 
+fn names(v: &[Value]) -> Vec<&str> {
+    v.iter().filter_map(Value::as_str).collect()
+}
+
 pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
     Some(match name {
         "weapon_list" => async {
@@ -87,7 +91,7 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
         .await,
         "weapon_delete" => async {
             let n = s(a, "name").ok_or_else(|| err("Say the weapon's name."))?;
-            ask(ctx, format!("An AI agent wants to remove your custom weapon {n} from weapons.ini. Allow it?")).await?;
+            ask(ctx, format!("An AI agent wants to remove your custom weapon {} from weapons.ini. Allow it?", super::prompt::quoted(n))).await?;
             post(ctx, "/api/tools/weapons/one", json!({"name": n, "remove": true})).await
         }
         .await,
@@ -121,7 +125,22 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
             if servers.is_empty() {
                 return Err(err("Say which servers (weapon_servers lists them)."));
             }
-            ask(ctx, format!("An AI agent wants to send {} weapon(s) to {} server(s){} (their files go there too). Allow it?", weapons.len(), servers.len(), if remove.is_empty() { String::new() } else { format!(" and take {} off", remove.len()) })).await?;
+            // (all names, so what's asked is all there is)
+            if servers.iter().chain(&weapons).chain(&remove).any(|v| !v.is_string()) {
+                return Err(err("servers, weapons and remove are lists of names."));
+            }
+            let on = super::catalog::server_names(ctx, &names(&servers)).await;
+            let mut what = vec![];
+            if !weapons.is_empty() {
+                what.push(format!("send the weapons {} (their files go there too)", super::prompt::listed(names(&weapons))));
+            }
+            if !remove.is_empty() {
+                what.push(format!("take off the weapons {}", super::prompt::listed(names(&remove))));
+            }
+            if what.is_empty() {
+                return Err(err("Say which weapons to send or take off."));
+            }
+            ask(ctx, format!("An AI agent wants to {}: {on}. Allow it?", what.join(" and "))).await?;
             post(ctx, "/api/tools/weapons/send", json!({"servers": servers, "weapons": weapons, "remove": remove})).await
         }
         .await,

@@ -28,15 +28,28 @@ pub(crate) fn list_path(g: &crate::game::Game) -> std::path::PathBuf {
     g.data.join("my_plugins.json")
 }
 
+/// The player's own plugins, in order: only plain names, each once (the list can come from a
+/// backup or be edited by hand, and its names become lines of plugins.ini and files to delete).
 pub fn load(g: &crate::game::Game) -> Vec<String> {
-    std::fs::read_to_string(list_path(g)).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default()
+    std::fs::read_to_string(list_path(g)).map(|t| parse(&t)).unwrap_or_default()
+}
+
+fn parse(text: &str) -> Vec<String> {
+    let all: Vec<Value> = serde_json::from_str(text).unwrap_or_default();
+    let mut out: Vec<String> = vec![];
+    for n in all.iter().filter_map(Value::as_str).filter(|n| safe_name(n)) {
+        if !out.iter().any(|o| o == n) {
+            out.push(n.to_string());
+        }
+    }
+    out
 }
 
 /// plugins.ini with our block listing `names` (replaced in place, or added at the end).
 pub fn rewrite_ini(text: &str, names: &[String]) -> String {
     let nl = if text.contains("\r\n") || text.is_empty() { "\r\n" } else { "\n" };
     let mut block = vec![BEGIN.to_string()];
-    block.extend(names.iter().map(|n| format!("{n}.amxx")));
+    block.extend(names.iter().filter(|n| safe_name(n)).map(|n| format!("{n}.amxx")));
     block.push(END.to_string());
     let block = block.join(nl);
     if let (Some(s), Some(e)) = (text.find(BEGIN), text.find(END)) {
@@ -127,6 +140,9 @@ pub fn add(g: &crate::game::Game, file: &Path) -> Result<String, String> {
 
 pub fn remove(g: &crate::game::Game, name: &str) -> Result<(), String> {
     let _one = lock();
+    if !safe_name(name) {
+        return Err(crate::i18n::Msg::new("plugins.pluginIsntOneAdded", "That plugin isn't one you added.").en().into());
+    }
     let mut names = load(g);
     if let Some(pack) = crate::pluginpack::pack_of(&g.data, name) {
         return Err(crate::i18n::Msg::new("plugins.partOfPack", "{{name}} came with {{pack}}. Remove {{pack}} to take it out.").arg("name", name).arg("pack", &pack).en());
@@ -302,5 +318,17 @@ mod tests {
         assert_eq!(twice.matches(BEGIN).count(), 1);
         assert!(!twice.contains("myplugin") && twice.contains("a.amxx") && twice.contains("b.amxx"));
         assert!(safe_name("my_plugin-2") && !safe_name("../x") && !safe_name("a b") && !safe_name(""));
+    }
+
+    #[test]
+    fn a_list_with_other_than_plain_names() {
+        let bad = r#"["ok", "x.amxx\nevil", "../../x", "a b", "", ".x", "c:x", 5, null, "ok", "two", "x;y", "x\\y"]"#;
+        assert_eq!(parse(bad), ["ok", "two"]);
+        for t in ["", "{}", "null", "\"x\"", "[[\"x\"]]", "[", "5"] {
+            assert!(parse(t).is_empty(), "{t}");
+        }
+        // what's handed to plugins.ini is checked there too
+        let ini = rewrite_ini("", &["ok".into(), "x.amxx\r\nevil".into(), "../x".into()]);
+        assert!(ini.contains("ok.amxx") && !ini.contains("evil") && !ini.contains("../x"), "{ini}");
     }
 }

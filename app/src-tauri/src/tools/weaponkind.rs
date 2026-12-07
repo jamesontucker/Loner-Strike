@@ -408,6 +408,18 @@ pub fn gamebanana_form(p: &Package) -> Value {
     })
 }
 
+/// Is a file in `ns`'s own folders: under lsw/<ns>/ or lsc/<ns>/ (models, sounds, sprites), its
+/// player models (models/player/<ns>_…/) and its weapons' HUD entries. Nothing else may come from
+/// what `ns` shares, so it never stands in for the game's own file or another maker's.
+pub fn at_home(rel: &str, ns: &str) -> bool {
+    let low = rel.to_ascii_lowercase();
+    !ns.is_empty()
+        && !crate::fastdl::valves(&low)
+        && (["models", "sound", "sprites"].iter().any(|top| low.starts_with(&format!("{top}/lsw/{ns}/")) || low.starts_with(&format!("{top}/lsc/{ns}/")))
+            || low.starts_with(&format!("models/player/{ns}_"))
+            || low.starts_with(&format!("sprites/weapon_lsw_{ns}_")))
+}
+
 /// The shared weapons an unpacked package `src` brings (weapons/weapons.ini), checked: only
 /// weapons named for `namespace`, every value and file path as the Studio's checks want. None
 /// when it brings no weapons.
@@ -429,8 +441,14 @@ pub fn read_pack(src: &Path, namespace: &str) -> Result<Option<Vec<Weapon>>, Str
     if let Some(w) = list.iter().find(|w| !w.name.starts_with(&prefix)) {
         return Err(format!("{} isn't named for who shared it: it wasn't installed.", w.name));
     }
-    if let Some(p) = weapons::check(&list).into_iter().find(|p| p.error) {
+    // (a shared weapon of another maker's it needs comes on its own: declared, not packed)
+    let others: Vec<String> = list.iter().flat_map(|w| super::weaponlayer::needs(&w.more)).filter(|n| is_shared_name(n) && !n.starts_with(&prefix)).collect();
+    if let Some(p) = weapons::check_with(&list, &others).into_iter().find(|p| p.error) {
         return Err(format!("{}: {}", p.at, p.text));
+    }
+    // every file it brings is in its sharer's own folders, never the game's or another maker's
+    if let Some(f) = list.iter().flat_map(super::weaponsend::files_of).find(|f| !at_home(f, namespace) && src.join(f).exists()) {
+        return Err(format!("The download brings {f}, which isn't in its sharer's own folder: it wasn't installed."));
     }
     Ok(Some(list))
 }
@@ -463,7 +481,7 @@ pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> 
     }
     let mut wrote: Vec<String> = Vec::new();
     let mut kept: Vec<String> = Vec::new();
-    for rel in &files {
+    for rel in files.iter().filter(|f| at_home(f, namespace)) {
         let (Some(from), Some(dest)) = (weapons::inside(src, rel), weapons::inside(game_dir, rel)) else { continue };
         if !from.is_file() || std::fs::symlink_metadata(&from).map(|m| !m.is_file()).unwrap_or(true) {
             continue;
@@ -486,6 +504,7 @@ pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> 
     let p = game_dir.join(FILE_REL);
     let (user, mut blocks) = cp::split_blocks(&read_ini(game_dir));
     let (_, mut new) = cp::split_blocks(&b);
+    new.iter_mut().for_each(|b| b.note_sums(game_dir, &wrote));
     blocks.append(&mut new);
     super::weaponsend::write_ini(&p, &cp::join_blocks(&user, &blocks), "Install a shared weapon")?;
     Ok((names, kept))
@@ -896,6 +915,55 @@ pub fn logic_caps_in(dir: &Path) -> Result<Vec<String>, String> {
     Ok(out)
 }
 
+/// Whether a package's logic graph is to be built: one for a weapon it just brought (`names`) is;
+/// one for a weapon another installed item already brings (`elsewhere`) has come with that one.
+/// Err when it's neither, or the Studio wouldn't build it.
+pub fn wants_logic(g: &super::studio::graph::Graph, names: &[String], elsewhere: &[String]) -> Result<bool, String> {
+    if g.mode.weapon.is_empty() || g.mode.id != logic_id(&g.mode.weapon) || !(names.contains(&g.mode.weapon) || elsewhere.contains(&g.mode.weapon)) {
+        return Err("Its logic graph isn't for one of its own weapons: it wasn't installed.".into());
+    }
+    if !names.contains(&g.mode.weapon) {
+        return Ok(false);
+    }
+    if super::studio::graph::has_errors(&super::studio::graph::validate(g)) {
+        return Err(format!("{}'s logic graph has problems the Studio won't build.", g.mode.weapon));
+    }
+    Ok(true)
+}
+
+/// The weapons this game has from blocks other than `key`.
+fn brought_elsewhere(game_dir: &Path, key: &str) -> Vec<String> {
+    let (_, blocks) = cp::split_blocks(&read_ini(game_dir));
+    blocks.iter().filter(|b| b.id != key).flat_map(|b| weapons::parse(&b.body).into_iter().map(|w| w.name)).collect()
+}
+
+/// Everything about an unpacked package's creatures, weapons and their logic (graphs under
+/// `logic_dir`) that would stop its install as block `key`, found before anything is written.
+pub fn precheck(game_dir: &Path, src: &Path, logic_dir: &Path, key: &str, namespace: &str) -> Result<(), String> {
+    if let Some((_, t)) = cp::find_pack(src) {
+        cp::check_for(game_dir, &t, namespace, key)?;
+    }
+    let pack: Vec<String> = read_pack(src, namespace)?.unwrap_or_default().into_iter().map(|w| w.name).collect();
+    if !logic_dir.is_dir() {
+        return Ok(());
+    }
+    let elsewhere = brought_elsewhere(game_dir, key);
+    let names: Vec<String> = pack.iter().filter(|n| !elsewhere.contains(n)).cloned().collect();
+    // (the same package's earlier version: its logic goes with it)
+    let (_, blocks) = cp::split_blocks(&read_ini(game_dir));
+    let before: Vec<String> = blocks.iter().filter(|b| b.id == key).flat_map(|b| weapons::parse(&b.body).into_iter().map(|w| w.name)).collect();
+    for p in crate::archive::walk(logic_dir).into_iter().filter(|p| p.to_string_lossy().to_ascii_lowercase().ends_with(".graph.json")) {
+        let g = super::studio::graph::parse(&crate::caps::read_text(&p, "weapon's logic graph", 2 << 20)?)?;
+        // (a weapon that's another item's has to be in this package too)
+        let here: Vec<String> = elsewhere.iter().filter(|n| pack.contains(n)).cloned().collect();
+        if wants_logic(&g, &names, &here)? {
+            let uid = if before.contains(&g.mode.weapon) { "" } else { g.mode.uid.as_str() };
+            super::studio::check_weapon_logic(&game_dir.join("addons/amxmodx/configs"), &g.mode.weapon, uid, &g.mode.id, &super::studio::gen::plugin_name(&g.mode.id))?;
+        }
+    }
+    Ok(())
+}
+
 /// Builds the logic graphs a weapon package carries (`logic/*.graph.json`), each only for a
 /// weapon `names` just installed, with the Studio's compiler on this computer, and keeps them in
 /// the library (`<lib>/<key>/`). Returns the weapons that have logic. A graph that isn't one of
@@ -905,15 +973,13 @@ pub fn install_logic(st: &Shared, src: &Path, names: &[String], key: &str) -> Re
         return Ok(vec![]);
     }
     let found: Vec<PathBuf> = crate::archive::walk(src).into_iter().filter(|p| p.to_string_lossy().to_ascii_lowercase().ends_with(".graph.json")).collect();
+    let elsewhere = st.local_game().map(|g| brought_elsewhere(&g.dir, key)).unwrap_or_default();
     let mut done = Vec::new();
     for p in found {
         let text = crate::caps::read_text(&p, "weapon's logic graph", 2 << 20)?;
         let g = super::studio::graph::parse(&text)?;
-        if g.mode.weapon.is_empty() || !names.contains(&g.mode.weapon) || g.mode.id != logic_id(&g.mode.weapon) {
-            return Err("Its logic graph isn't for one of its own weapons: it wasn't installed.".into());
-        }
-        if super::studio::graph::has_errors(&super::studio::graph::validate(&g)) {
-            return Err(format!("{}'s logic graph has problems the Studio won't build.", g.mode.weapon));
+        if !wants_logic(&g, names, &elsewhere)? {
+            continue;
         }
         let r = super::studio::compile(st, g.clone(), false)?;
         if r["ok"] != json!(true) {
@@ -1741,5 +1807,83 @@ mod tests {
         assert!(!game.join(FILE_REL).exists());
         let _ = std::fs::remove_dir_all(&src);
         let _ = std::fs::remove_dir_all(&game);
+    }
+
+    #[test]
+    fn a_package_only_brings_files_in_its_makers_folders() {
+        for ok in ["models/lsw/gb7/v.mdl", "sound/lsw/gb7/a.wav", "sprites/lsc/gb7/s.spr", "models/player/gb7_guy/gb7_guy.mdl", "sprites/weapon_lsw_gb7_x.txt", "MODELS/LSW/GB7/v.mdl"] {
+            assert!(at_home(ok, "gb7"), "{ok}");
+        }
+        for bad in ["models/v_ak47.mdl", "models/lsw/gb77/v.mdl", "models/lsw/v.mdl", "models/gb7/v.mdl", "models/player/gb77_guy/gb77_guy.mdl", "sprites/weapon_lsw_gb77_x.txt", "sound/weapons/ak47-1.wav"] {
+            assert!(!at_home(bad, "gb7"), "{bad}");
+        }
+        assert!(!at_home("models/lsw//v.mdl", ""));
+        for file in ["models/v_ak47.mdl", "models/lsw/gb9/v.mdl", "models/anything.mdl"] {
+            let (src, game) = (tmp("home-src"), tmp("home-game"));
+            for f in [file.to_string(), PACK_INI.to_string()] {
+                std::fs::create_dir_all(src.join(&f).parent().unwrap()).unwrap();
+            }
+            std::fs::write(src.join(file), b"IDST").unwrap();
+            std::fs::write(src.join(PACK_INI), format!("[gb7_x]\nname = X\nmodel_v = {file}\n")).unwrap();
+            let e = install_block(&game, &src, "mod-1", "gb7").unwrap_err();
+            assert!(e.contains("own folder"), "{e}");
+            assert!(!game.join(file).exists() && !game.join(FILE_REL).exists());
+            // named, not brought (the game's own file): fine
+            std::fs::remove_file(src.join(file)).unwrap();
+            install_block(&game, &src, "mod-1", "gb7").unwrap();
+            for d in [src, game] {
+                let _ = std::fs::remove_dir_all(d);
+            }
+        }
+    }
+
+    #[test]
+    fn shared_things_that_use_other_shared_things_install() {
+        let (src, game) = (tmp("dep-src"), tmp("dep-game"));
+        std::fs::create_dir_all(src.join("weapons")).unwrap();
+        // its own shared creature, another maker's weapon to switch to, another maker's creature
+        std::fs::write(src.join(PACK_INI), "[gb7_x]\nname = X\non_secondary = mode to=gb9_y\non_hit = creature type=gb7.imp count=1 | creature type=gb9.wolf count=1\n").unwrap();
+        assert_eq!(install_block(&game, &src, "mod-1", "gb7").unwrap().0, vec!["gb7_x"]);
+        // a weapon that's neither shared nor brought, or should be its own, still isn't there
+        for ini in ["[gb7_x]\nname = X\non_secondary = mode to=y\n", "[gb7_x]\nname = X\non_secondary = mode to=gb7_y\n", "[gb7_x]\nname = X\non_hit = creature type=../x\n", "[gb7_x]\nname = X\non_hit = creature type=gb7.a.b\n"] {
+            std::fs::write(src.join(PACK_INI), ini).unwrap();
+            assert!(read_pack(&src, "gb7").is_err(), "{ini}");
+        }
+        for d in [src, game] {
+            let _ = std::fs::remove_dir_all(d);
+        }
+    }
+
+    #[test]
+    fn logic_another_item_brought_isnt_in_the_way() {
+        let graph = |id: &str, weapon: &str| super::super::studio::graph::parse(&format!(r#"{{"schema":"loner-strike/graph","version":4,"mode":{{"id":"{id}","name":"L","weapon":"{weapon}"}},"nodes":[],"edges":[]}}"#)).unwrap();
+        let g = graph("lsw_gb7_x", "gb7_x");
+        let x = vec!["gb7_x".to_string()];
+        assert_ne!(wants_logic(&g, &x, &[]), Ok(false), "its own is built (or refused for its own problems)");
+        assert_eq!(wants_logic(&g, &[], &x), Ok(false), "the other item's logic stays");
+        assert!(wants_logic(&g, &[], &[]).is_err() && wants_logic(&graph("other", "gb7_x"), &x, &x).is_err());
+
+        // before anything is written: a graph for a weapon that isn't in the package, or a plugin
+        // that's another weapon's
+        let (src, game) = (tmp("pre-src"), tmp("pre-game"));
+        let cfg = game.join("addons/amxmodx/configs");
+        std::fs::create_dir_all(cfg.join("gamemodes")).unwrap();
+        std::fs::create_dir_all(src.join("weapons")).unwrap();
+        let logic = src.join(BUNDLE_LOGIC);
+        std::fs::create_dir_all(&logic).unwrap();
+        std::fs::write(src.join(PACK_INI), "[gb7_x]\nname = X\n").unwrap();
+        let put = |id: &str, weapon: &str| std::fs::write(logic.join("l.graph.json"), format!(r#"{{"schema":"loner-strike/graph","version":4,"mode":{{"id":"{id}","name":"L","weapon":"{weapon}"}},"nodes":[],"edges":[]}}"#)).unwrap();
+        put("lsw_gb9_y", "gb9_y");
+        assert!(precheck(&game, &src, &logic, "mod-1", "gb7").is_err());
+        std::fs::write(game.join(FILE_REL), "; >>> from mod-9\n; owner: gb9\n; types: gb9_y\n[gb9_y]\nname = Y\n; <<< end mod-9\n").unwrap();
+        assert!(precheck(&game, &src, &logic, "mod-1", "gb7").is_err(), "another's weapon, not in this package");
+        put("lsw_gb7_x", "gb7_x");
+        std::fs::write(cfg.join(super::super::studio::WEAPON_LOGIC_INI), "studio_lsw_gb7_x.amxx ; weapon other uid u\n").unwrap();
+        assert!(precheck(&game, &src, &logic, "mod-1", "gb7").is_err());
+        assert!(precheck(&game, &src, &logic, "mod-1", "gb8").is_err(), "another maker's names");
+        assert!(weapons::split(&read_ini(&game)).1.len() == 1, "nothing written");
+        for d in [src, game] {
+            let _ = std::fs::remove_dir_all(d);
+        }
     }
 }

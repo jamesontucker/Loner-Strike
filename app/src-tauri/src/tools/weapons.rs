@@ -745,6 +745,11 @@ fn file_ok(p: &str, dir: &str, ext: &str) -> bool {
 
 /// What's wrong with these weapons, before anything is written. Errors stop a save; notes don't.
 pub fn check(list: &[Weapon]) -> Vec<Problem> {
+    check_with(list, &[])
+}
+
+/// `check`, for a list whose weapons may also name these (they come on their own).
+pub fn check_with(list: &[Weapon], others: &[String]) -> Vec<Problem> {
     let mut out = Vec::new();
     if list.len() > MAX_WEAPONS {
         out.push(problem("", "", format!("The game takes {MAX_WEAPONS} custom weapons: remove some."), true));
@@ -820,7 +825,7 @@ pub fn check(list: &[Weapon]) -> Vec<Problem> {
             out.push(problem(at, "modes", "Mode ids are small letters, digits and _, space between.", true));
         }
         // the creative layer: effects, physics, behaviors, items
-        let names: Vec<&str> = list.iter().map(|x| x.name.as_str()).collect();
+        let names: Vec<&str> = list.iter().map(|x| x.name.as_str()).chain(others.iter().map(String::as_str)).collect();
         out.extend(super::weaponlayer::check(at, &w.more, &names, w.is_item()));
         if w.more.contains_key("proj_split") && w.projectile == "none" {
             out.push(problem(at, "proj_split", "Only a projectile splits: pick a projectile first.", false));
@@ -841,7 +846,8 @@ pub fn check(list: &[Weapon]) -> Vec<Problem> {
 
 /// A game file a weapon may name, write or remove: a relative path under models/ (.mdl), sound/
 /// (.wav), sprites/ (.spr, or its HUD entry weapon_lsw_<name>.txt), plain parts only: never
-/// absolute, no drive letter or `:`, no backslash, no `..`, no names Windows can't hold.
+/// absolute, no drive letter or `:`, no backslash, no `..`, no spaces (lists of files have those
+/// between them), no names Windows can't hold.
 pub fn safe_rel(rel: &str) -> bool {
     let low = rel.to_ascii_lowercase();
     let parts: Vec<&str> = rel.split('/').collect();
@@ -852,6 +858,7 @@ pub fn safe_rel(rel: &str) -> bool {
     kind_ok
         && !rel.starts_with('/')
         && !rel.contains(['\\', ':'])
+        && !rel.contains(char::is_whitespace)
         && (2..=6).contains(&parts.len())
         && rel.len() <= 120
         && parts.iter().all(|p| *p != ".." && *p != "." && crate::content::safe_part(p) && !crate::setup::record::windows_unsafe(p))
@@ -952,7 +959,8 @@ pub fn write_offers(mode: &str, offers: &[Offer]) -> String {
             "{} {} {} {}\n",
             o.weapon,
             o.price.map(|p| p.to_string()).unwrap_or_else(|| "-".into()),
-            o.team.clone().unwrap_or_else(|| "-".into()),
+            // (a shared mode's graph says it: only a word the file takes)
+            o.team.as_deref().filter(|t| TEAMS.contains(t)).unwrap_or("-"),
             o.give
         ));
     }
@@ -1029,8 +1037,9 @@ fn stock_hud(f: &Files, base: &str) -> Option<String> {
 }
 
 /// Does a game file exist (the game's folder, cstrike, or Half-Life's)?
+/// (never outside them: a path that isn't one a weapon may name isn't looked for)
 fn game_has(f: &Files, rel: &str) -> bool {
-    [f.dir.clone(), f.hl.join("cstrike"), f.hl.join("valve")].iter().any(|d| d.join(rel).is_file())
+    safe_rel(rel) && [f.dir.clone(), f.hl.join("cstrike"), f.hl.join("valve")].iter().any(|d| d.join(rel).is_file())
 }
 
 /// Files a weapon names that the game doesn't have.

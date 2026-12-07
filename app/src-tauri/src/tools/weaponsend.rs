@@ -80,6 +80,39 @@ pub fn status(local_game: &Path, server_game: &Path) -> Vec<Value> {
     out
 }
 
+/// A block's own files as its weapons name them, whole; and the words of any name with a space in
+/// it (an old list of files reads those as files of their own: they're someone else's).
+pub fn named_files(list: &[Weapon]) -> (Vec<String>, Vec<String>) {
+    let named = list.iter().flat_map(files_of).collect();
+    let mut pieces: Vec<String> = Vec::new();
+    for w in list {
+        let one = [&w.model_v, &w.model_p, &w.model_w, &w.proj_model, &w.hud].into_iter().cloned().chain(super::weaponlayer::files(&w.more));
+        for f in one.filter(|f| f.trim().contains(char::is_whitespace)) {
+            pieces.extend(f.split_whitespace().map(String::from));
+        }
+    }
+    (named, pieces)
+}
+
+/// Removes the files a block going (`gone`) wrote: each only when the block's own sections name
+/// exactly that file (`named`; never one of `pieces`), it's still what was written there, it's in
+/// its maker's own folder (a block from Community), and no other block (`rest`) needs it. The
+/// safety net keeps each first.
+pub fn remove_written(dir: &Path, gone: &cp::Block, rest: &[cp::Block], named: &[String], pieces: &[String], tool: &str, why: &str) {
+    let has = |list: &[String], f: &str| list.iter().any(|x| x.eq_ignore_ascii_case(f));
+    for f in &gone.wrote {
+        if !has(named, f) || has(pieces, f) || rest.iter().any(|b| has(&b.files, f)) || (!gone.owner.is_empty() && !super::weaponkind::at_home(f, &gone.owner)) {
+            continue;
+        }
+        // (only a safe path inside the folder)
+        let Some(p) = weapons::inside(dir, f) else { continue };
+        if p.is_file() && gone.unchanged(f, &p) {
+            crate::safety::before(tool, why, &p);
+            let _ = std::fs::remove_file(&p);
+        }
+    }
+}
+
 /// The game files a weapon needs on a server: its models, sounds, sprites and HUD entry.
 pub fn files_of(w: &Weapon) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
@@ -108,17 +141,8 @@ pub fn drop_block(server_game: &Path, id: &str) -> Result<(), String> {
     let (user, blocks) = cp::split_blocks(&text);
     let Some(gone) = blocks.iter().find(|b| b.id == id).cloned() else { return Ok(()) };
     let rest: Vec<cp::Block> = blocks.into_iter().filter(|b| b.id != id).collect();
-    for f in &gone.wrote {
-        if rest.iter().any(|b| b.files.iter().any(|x| x.eq_ignore_ascii_case(f))) {
-            continue;
-        }
-        // (only a safe path inside the server's folder; the safety net keeps it first)
-        let Some(p) = weapons::inside(server_game, f) else { continue };
-        if p.is_file() {
-            crate::safety::before(TOOL, "remove a weapon's file from a server", &p);
-            let _ = std::fs::remove_file(&p);
-        }
-    }
+    let (named, pieces) = named_files(&weapons::parse(&gone.body));
+    remove_written(server_game, &gone, &rest, &named, &pieces, TOOL, "remove a weapon's file from a server");
     // (the weapons' logic plugins go with them, and the creature types only they brought: carry_used)
     let names: Vec<String> = weapons::parse(&gone.body).into_iter().map(|w| w.name).collect();
     super::studio::uninstall_logic_of(server_game, &names)?;
@@ -139,10 +163,12 @@ fn carry_logic(local_game: &Path, server_game: &Path, weapon: &str) -> Result<Op
         return Ok(None);
     }
     let dest = server_game.join("addons/amxmodx/plugins").join(&name);
+    let id = plugin.strip_prefix("studio_").unwrap_or(&plugin).to_string();
+    let uid = if uid == "-" { "" } else { uid.as_str() };
+    super::studio::check_weapon_logic(&server_game.join("addons/amxmodx/configs"), weapon, uid, &id, &plugin)?;
     crate::safety::before(TOOL, "put a weapon's logic on a server", &dest);
     std::fs::copy(&src, &dest).map_err(|e| format!("Couldn't copy {name} to the server ({e})."))?;
-    let id = plugin.strip_prefix("studio_").unwrap_or(&plugin).to_string();
-    super::studio::register_weapon_logic(&server_game.join("addons/amxmodx/configs"), weapon, if uid == "-" { "" } else { &uid }, &id, &plugin)?;
+    super::studio::register_weapon_logic(&server_game.join("addons/amxmodx/configs"), weapon, uid, &id, &plugin)?;
     Ok(Some(plugin))
 }
 
@@ -211,6 +237,7 @@ pub fn carry(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<St
     let (user, mut blocks) = cp::split_blocks(&read_latin1(&p));
     let b = format!("; >>> from {id}\n; types: {}\n{}{}{}; <<< end {id}\n", names.join(" "), if files.is_empty() { String::new() } else { format!("; files: {}\n", files.join(" ")) }, if wrote.is_empty() { String::new() } else { format!("; wrote: {}\n", wrote.join(" ")) }, body);
     let (_, mut new) = cp::split_blocks(&b);
+    new.iter_mut().for_each(|b| b.note_sums(server_game, &wrote));
     blocks.append(&mut new);
     write_ini(&p, &cp::join_blocks(&user, &blocks), "Add your weapons to a server")?;
     let mut logic: Vec<String> = Vec::new();
@@ -308,6 +335,7 @@ pub fn carry_used(local_game: &Path, server_game: &Path, id: &str, used: &BTreeS
     let (user, mut blocks) = cp::split_blocks(&read_latin1(&p));
     let b = format!("; >>> from {id}\n; types: {}\n{}{}{}; <<< end {id}\n", names.join(" "), if files.is_empty() { String::new() } else { format!("; files: {}\n", files.join(" ")) }, if wrote.is_empty() { String::new() } else { format!("; wrote: {}\n", wrote.join(" ")) }, body);
     let (_, mut new) = cp::split_blocks(&b);
+    new.iter_mut().for_each(|b| b.note_sums(server_game, &wrote));
     blocks.append(&mut new);
     write_ini(&p, &cp::join_blocks(&user, &blocks), "Add custom weapons to a server")?;
     let mut logic: Vec<String> = Vec::new();
@@ -565,5 +593,47 @@ mod tests {
         assert_eq!(std::fs::read_to_string(&sini).unwrap(), "[shotty]\nname = Their shotty\n");
         let _ = std::fs::remove_dir_all(&local);
         let _ = std::fs::remove_dir_all(&server);
+    }
+
+    #[test]
+    fn only_the_files_a_block_wrote_are_removed() {
+        for bad in ["models/a b.mdl", "models/a.mdl models/b.mdl", "models/lsw/a .mdl", "sound/a\tb.wav", "models/a\nb.mdl"] {
+            assert!(!weapons::safe_rel(bad), "{bad:?}");
+        }
+        let dir = tmp("wrote");
+        let put = |rel: &str, body: &str| {
+            let p = dir.join(rel);
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(p, body).unwrap();
+        };
+        let all = ["models/mine.mdl", "models/lsw/gb7/v.mdl", "models/lsw/gb7/w.mdl", "models/lsw/gb7/p.mdl", "models/lsw/gb9/v.mdl", "models/v_ak47.mdl", "sound/lsw/gb7/x.wav"];
+        all.iter().for_each(|f| put(f, f));
+        // an old list: a model path with a space in it reads as two files, one of them someone
+        // else's; a path its weapons don't name, another maker's, the game's own
+        let ini = "; >>> from mod-1\n; owner: gb7\n; types: gb7_x\n; wrote: models/lsw/gb7/q.mdl models/lsw/gb7/w.mdl models/lsw/gb7/v.mdl models/mine.mdl models/lsw/gb9/v.mdl models/v_ak47.mdl models/lsw/gb7/p.mdl sound/lsw/gb7/x.wav\n[gb7_x]\nname = X\nmodel_v = models/lsw/gb7/v.mdl\nmodel_p = models/v_ak47.mdl\nmodel_w = models/lsw/gb7/q.mdl models/lsw/gb7/w.mdl\nproj_model = models/lsw/gb7/w.mdl\nhud = models/lsw/gb9/v.mdl\n; <<< end mod-1\n";
+        put(FILE_REL, ini);
+        drop_block(&dir, "mod-1").unwrap();
+        let left: Vec<&str> = all.into_iter().filter(|f| dir.join(f).is_file()).collect();
+        assert_eq!(left, ["models/mine.mdl", "models/lsw/gb7/w.mdl", "models/lsw/gb7/p.mdl", "models/lsw/gb9/v.mdl", "models/v_ak47.mdl", "sound/lsw/gb7/x.wav"], "only the one it names whole");
+        // a file changed since it was written stays; one that isn't goes
+        let local = tmp("wrote-local");
+        for (f, b) in [("models/a.mdl", "a"), ("models/b.mdl", "b")] {
+            std::fs::create_dir_all(local.join("models")).unwrap();
+            std::fs::write(local.join(f), b).unwrap();
+        }
+        let lini = local.join(FILE_REL);
+        std::fs::create_dir_all(lini.parent().unwrap()).unwrap();
+        std::fs::write(&lini, "[ab]\nname = AB\nmodel_v = models/a.mdl\nmodel_p = models/b.mdl\n").unwrap();
+        send(&local, &dir, &["ab".into()], &[]).unwrap();
+        let text = std::fs::read_to_string(dir.join(FILE_REL)).unwrap();
+        assert_eq!(text.matches("; sum: ").count(), 2, "{text}");
+        assert!(text.lines().filter(|l| l.starts_with("; sum:")).all(|l| l.len() < 200));
+        assert_eq!(cp::join_blocks("", &cp::split_blocks(&text).1), cp::join_blocks("", &cp::split_blocks(&cp::join_blocks("", &cp::split_blocks(&text).1)).1), "read back the same");
+        std::fs::write(dir.join("models/b.mdl"), "the server's own now").unwrap();
+        send(&local, &dir, &[], &["ab".into()]).unwrap();
+        assert!(!dir.join("models/a.mdl").exists() && dir.join("models/b.mdl").is_file());
+        for d in [dir, local] {
+            let _ = std::fs::remove_dir_all(d);
+        }
     }
 }
