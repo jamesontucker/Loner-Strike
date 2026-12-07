@@ -178,9 +178,12 @@ pub fn installable(p: &std::path::Path) -> bool {
     if std::fs::metadata(p).map_or(true, |m| m.len() > MAX_FILE) {
         return false;
     }
-    let Ok(text) = std::fs::read(p).map(String::from_utf8) else { return false };
-    let Ok(text) = text else { return false };
-    !text.contains('\0') && parse(&text).is_ok_and(|(hints, _)| !hints.is_empty())
+    std::fs::read(p).is_ok_and(|b| is_hints(&b))
+}
+
+/// A hints file's bytes (one that came in a backup too).
+pub fn is_hints(bytes: &[u8]) -> bool {
+    bytes.len() as u64 <= MAX_FILE && std::str::from_utf8(bytes).is_ok_and(|text| !text.contains('\0') && parse(text).is_ok_and(|(hints, _)| !hints.is_empty()))
 }
 
 /// The hints in a file's text, and what was skipped (lines it couldn't read). A file that

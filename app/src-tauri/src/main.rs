@@ -8,6 +8,7 @@ mod connect;
 mod archive;
 mod caps; // [Caps]
 mod backup;
+mod creations; // what people make in the studios, in a backup
 mod browser;
 mod community;
 mod consolehints;

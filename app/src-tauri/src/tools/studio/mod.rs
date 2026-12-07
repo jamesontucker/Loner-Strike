@@ -282,6 +282,46 @@ fn save_graph(dir: &Path, id: &str, g: &Graph) -> Result<(), String> {
     Ok(())
 }
 
+/// What putting a graph from a backup back did.
+#[derive(Debug, PartialEq)]
+pub enum RestoredGraph {
+    Restored,
+    /// the one here is the same
+    Same,
+    /// the one here is different and was kept (a weapon's logic, whose id is its weapon's)
+    Kept,
+    /// the one here is different and was kept, and the backup's is next to it under this id
+    Beside(String),
+}
+
+/// Puts a graph from a backup in the Studio. One that's here already is never written over.
+pub fn restore_graph(dir: &Path, g: &Graph) -> Result<RestoredGraph, String> {
+    let id = &g.mode.id;
+    let there = |id: &str| dir.join(format!("{id}.graph.json")).exists();
+    if !there(id) {
+        return save_graph(dir, id, g).map(|_| RestoredGraph::Restored);
+    }
+    if read_graph(dir, id).is_ok_and(|have| have == *g) {
+        return Ok(RestoredGraph::Same);
+    }
+    if !g.mode.weapon.is_empty() {
+        return Ok(RestoredGraph::Kept);
+    }
+    let mut copy = g.clone();
+    for n in 2..1000 {
+        let suffix = format!("_{n}");
+        copy.mode.id = format!("{}{suffix}", &id[..id.len().min(24 - suffix.len())]);
+        if !there(&copy.mode.id) {
+            return save_graph(dir, &copy.mode.id, &copy).map(|_| RestoredGraph::Beside(copy.mode.id.clone()));
+        }
+        // (restored before)
+        if read_graph(dir, &copy.mode.id).is_ok_and(|have| have == copy) {
+            return Ok(RestoredGraph::Same);
+        }
+    }
+    Ok(RestoredGraph::Kept)
+}
+
 // ---- compiling -----------------------------------------------------------------------------
 
 /// One compiler message, mapped back to a node when it came from one.
@@ -795,6 +835,33 @@ pub fn compile(st: &Shared, mut g: Graph, debug: bool) -> Result<Value, String> 
     let _ = std::fs::write(&stamp_path, &stamp);
     register_any(&am.join("configs"), &g, &plugin)?;
     Ok(reload(json!({"ok": true, "problems": problems, "output": output, "plugin": plugin, "installedAs": installed_as, "debug": debug, "secs": (started.elapsed().as_secs_f64() * 10.0).round() / 10.0})))
+}
+
+/// Builds a weapon's logic graph into a game folder (the game's or a server's, a restore's
+/// target) with that folder's own compiler, and lists it there.
+pub fn build_weapon_logic(install: &crate::steam::Install, game_dir: &Path, g: &Graph) -> Result<(), String> {
+    guard_real_game(game_dir)?;
+    let failed = |e: std::io::Error| crate::i18n::Msg::new("tools.studio.couldntWritePlugin", "Couldn't write the plugin ({{reason}}).").arg("reason", &e).en();
+    let _one = COMPILING.lock().unwrap_or_else(|e| e.into_inner());
+    let out = gen::generate(g, false);
+    let plugin = gen::plugin_name(&g.mode.id);
+    let am = game_dir.join("addons/amxmodx");
+    let scripting = am.join("scripting");
+    let work = scripting.join("studio");
+    let inc = work.join("include");
+    write_includes(&inc).map_err(failed)?;
+    let src = scripting.join(format!("{plugin}.sma"));
+    crate::sys::write_atomic(&src, out.source.as_bytes()).map_err(failed)?;
+    let built = work.join(format!("{plugin}.amxx"));
+    let (ok, output) = run_amxxpc(install, &scripting, &src, &inc, &built)?;
+    if !ok {
+        crate::diagnostics::log_error("studio: weapon logic", &output.chars().take(3000).collect::<String>());
+        return Err(crate::i18n::Msg::new("tools.studio.weaponLogicDidntBuild", "it couldn't be built on this computer.").en());
+    }
+    let dest = am.join("plugins").join(format!("{plugin}.amxx"));
+    crate::safety::before("Game Mode Studio", "install a weapon's logic", &dest);
+    std::fs::copy(&built, &dest).map_err(failed)?;
+    register_weapon_logic(&am.join("configs"), &g.mode.weapon, &g.mode.uid, &g.mode.id, &plugin)
 }
 
 /// Compile (the full check): the real amxxpc on the mode's plugin, without installing it or
