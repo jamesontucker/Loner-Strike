@@ -12,7 +12,6 @@ import { BusyButton, Info, LoadError, Segmented, useAskText, useConfirm, useToas
 import { Loading } from "../common";
 import { ActionBar } from "../common/ActionBar";
 import { NewSheet, PreviewBoundary, Starters, StudioHead, useHead, type StarterGroup } from "../common/StudioKit";
-import { keepInGraph } from "../common/modeGraph";
 import { modeName } from "../../../gameText";
 import { STOCK } from "./stock";
 import { pickBase } from "./pickBase";
@@ -22,7 +21,7 @@ import { errorText, useBusy } from "../common/api";
 import { DraftBanner, discardDraft, draftText, mayLeave, useDraft } from "../common/drafts";
 import { matches, searchWords } from "../common/search";
 import { useToolCrumbs } from "../common/shell";
-import { checkWeapons, giveInGame, liveStatus, modesStatus, plain, saveModeOffers, saveWeapons, weaponStatus, type Checked, type Problem, type Status, type Weapon, type WeaponRow } from "./weaponsApi";
+import { checkWeapons, giveInGame, liveStatus, modesStatus, plain, saveWeapons, weaponStatus, type Checked, type Problem, type Status, type Weapon, type WeaponRow } from "./weaponsApi";
 import { WeaponForm } from "./WeaponForm";
 import { LayerForm } from "./LayerForm";
 import { findLogic, LogicGraph, logicId } from "./LogicGraph";
@@ -30,6 +29,7 @@ import { newUid, type Graph } from "../studio/schema";
 import { saveGraph } from "../studio/studioApi";
 import { remixWeapon } from "../community/communityApi";
 import { ModesTab } from "./ModesTab";
+import { WeaponModes } from "./WeaponModes";
 import { SendWeapons } from "./SendWeapons";
 import "../creatures/creatures.css";
 import "./weapons.css";
@@ -67,6 +67,7 @@ export default function Weapons() {
   const [checked, setChecked] = useState<Checked | null>(null);
   const [sending, setSending] = useState(false);
   const [making, setMaking] = useState(false);
+  const [choosing, setChoosing] = useState(false);
   const modes = useQuery({ queryKey: ["tools", "weapons", "modes"], queryFn: ({ signal }) => modesStatus(signal) });
 
   const reset = (st: Status) => {
@@ -269,26 +270,12 @@ export default function Weapons() {
       </select>
     </label>
   );
-  // the modes that hand it out: those with a list that has it, and those that sell every weapon
+  // the modes it's on in: those whose list has it, and no others
   const modeList = (modes.data?.modes ?? []).map((m) => ({ ...m, name: modeName({ id: m.id, name: m.name }) }));
-  const only = (w?.modes ?? "").split(/[\s,]+/).filter(Boolean);
   const part = w?.more?.part === "1";
-  const inMode = (m: (typeof modeList)[number]) => !!w && (!only.length || only.includes(m.id)) && (m.own ? m.offers.some((o) => o.weapon === w.name && o.give !== "off") : !m.noDefault);
+  const inMode = (m: (typeof modeList)[number]) => !!w && m.offers.some((o) => o.weapon === w.name && o.give !== "off");
   const onIn = modeList.filter(inMode);
   const isSaved = !!w && savedNames.includes(w.name) && !dirty;
-  const turnOn = (id: string) =>
-    run(tx("busy.turningOn"), async () => {
-      const m = modes.data?.modes.find((x) => x.id === id);
-      if (!m || !w) return;
-      const offers = [...m.offers.filter((o) => o.weapon !== w.name), { weapon: w.name, price: null, team: null, give: "buy" }];
-      const r = await saveModeOffers(id, offers);
-      if (r.error) return toast(serverText(r), true);
-      const kept = await keepInGraph(id, { weapons: offers });
-      if (kept) toast(kept, true);
-      else toast(tx("steps.turnedOn", { name: w.display || w.name, mode: modeName({ id: m.id, name: m.name }) }));
-      if (r.status) qc.setQueryData(["tools", "weapons", "modes"], r.status);
-      else await modes.refetch();
-    });
   const head = useHead({
     modes: modes.data?.modes ? modeList : null,
     onIn,
@@ -299,9 +286,8 @@ export default function Weapons() {
     busy: !!working,
     trying: working === tx("busy.giving"),
     server: st.server,
-    texts: { saveFirst: tx("saveFirst"), changeMap: tx("changeMapFirst"), noPlugin: tx("gameNoPlugin"), notRunning: tx("gameNotRunning"), trying: tx("busy.giving"), turningOn: tx("busy.turningOn") },
-    onModes: () => setTab("modes"),
-    onTurnOn: (id) => void turnOn(id),
+    texts: { saveFirst: tx("saveFirst"), changeMap: tx("changeMapFirst"), noPlugin: tx("gameNoPlugin"), notRunning: tx("gameNotRunning"), trying: tx("busy.giving") },
+    onModes: () => setChoosing(true),
     onTry: () => void tryIt(),
   });
   const shownPicked = installed ? installed.picked : w ? (pickBase(safeWeapon(w, st.limits), st.bases) ?? pickedOf(w.name)) : undefined;
@@ -358,6 +344,7 @@ export default function Weapons() {
               {list.length > 0 && filtered.length === 0 && <li className="muted cs-none">{tx("noMatch")}</li>}
             </ul>
             {making && <NewSheet title={tx("newFrom")} groups={starters} extra={copyStock} onPick={pickStarter} onClose={() => setMaking(false)} />}
+            {choosing && w && <WeaponModes w={w} status={modes.data} onClose={() => setChoosing(false)} />}
             {sending && <SendWeapons own={savedNames} start={w?.name} onClose={() => setSending(false)} />}
             {list.length + st.installed.length > st.limits.maxWeapons * 0.75 && (
               <p className="cs-note">
@@ -410,7 +397,6 @@ export default function Weapons() {
                   w={shown}
                   limits={st.limits}
                   bases={st.bases}
-                  modes={modeList}
                   picked={shownPicked}
                   problems={problems.filter((p) => p.at === shown.name)}
                   readOnly={!!installed}

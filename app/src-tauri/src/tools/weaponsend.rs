@@ -435,6 +435,39 @@ pub fn send(local_game: &Path, server_game: &Path, add: &[String], remove: &[Str
     Ok(v)
 }
 
+/// Turns weapons on on a server in the modes they're on in here: their lines go into the server's
+/// `<mode>.weapons.ini`, where it has none for them (its own lines stay). Returns the modes changed.
+pub fn carry_modes(local_game: &Path, server_game: &Path, names: &[String]) -> Result<Vec<String>, String> {
+    let mut out: Vec<String> = Vec::new();
+    let Ok(dir) = std::fs::read_dir(local_game.join(weapons::MODES_DIR)) else { return Ok(out) };
+    for e in dir.flatten() {
+        let file = e.file_name().to_string_lossy().to_string();
+        let Some(mode) = file.strip_suffix(".weapons.ini").filter(|m| weapons::mode_ok(m)) else { continue };
+        let p = server_game.join(weapons::MODES_DIR).join(&file);
+        let there = read_latin1(&p);
+        let have = weapons::parse_offers(&there);
+        let new: Vec<weapons::Offer> = weapons::parse_offers(&read_latin1(&e.path()))
+            .into_iter()
+            .filter(|o| o.give != "off" && names.iter().any(|n| n.eq_ignore_ascii_case(&o.weapon)) && !have.iter().any(|h| h.weapon == o.weapon))
+            .collect();
+        if new.is_empty() {
+            continue;
+        }
+        let lines = weapons::write_offers(mode, &new);
+        let text = if there.trim().is_empty() {
+            lines
+        } else {
+            // (under the server's own, without the heading again)
+            let more: String = lines.lines().filter(|l| !l.starts_with(';')).map(|l| format!("{l}\n")).collect();
+            format!("{}\n{more}", there.trim_end())
+        };
+        write_ini(&p, &text, "Turned weapons on in a mode")?;
+        out.push(mode.to_string());
+    }
+    out.sort();
+    Ok(out)
+}
+
 // ---- routes -----------------------------------------------------------------------------------
 
 fn forbidden() -> Response {
@@ -477,6 +510,10 @@ struct SendReq {
     weapons: Vec<String>,
     #[serde(default)]
     remove: Vec<String>,
+    /// turn them on there in the modes they're on in here (a weapon is off in a mode until its list
+    /// names it, and a server on another computer has no Weapon Studio of its own)
+    #[serde(default)]
+    modes: bool,
 }
 
 async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>) -> Response {
@@ -497,7 +534,13 @@ async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>
                     continue;
                 };
                 let game_dir = e.dir.join(&e.game);
-                let mut one = match send(&g.dir, &game_dir, &r.weapons, &r.remove) {
+                let sent = send(&g.dir, &game_dir, &r.weapons, &r.remove).and_then(|mut v| {
+                    if r.modes {
+                        v["modes"] = json!(carry_modes(&g.dir, &game_dir, &r.weapons)?);
+                    }
+                    Ok(v)
+                });
+                let mut one = match sent {
                     Ok(v) => v,
                     Err(err) => {
                         results.push(json!({"id": e.id, "name": e.name, "ok": false, "error": err}));
@@ -612,6 +655,33 @@ mod tests {
         send(&local, &server, &[], &["plasma".into()]).unwrap();
         assert!(!server.join("models/lsw/v_plasma.mdl").exists());
         assert_eq!(std::fs::read_to_string(&sini).unwrap(), "[shotty]\nname = Their shotty\n");
+        let _ = std::fs::remove_dir_all(&local);
+        let _ = std::fs::remove_dir_all(&server);
+    }
+
+    #[test]
+    fn sent_weapons_are_on_in_the_same_modes_when_asked() {
+        let local = tmp("modes-local");
+        let server = tmp("modes-server");
+        for d in [&local, &server] {
+            std::fs::create_dir_all(d.join(weapons::MODES_DIR)).unwrap();
+        }
+        let at = |d: &Path, m: &str| d.join(weapons::MODES_DIR).join(format!("{m}.weapons.ini"));
+        std::fs::write(at(&local, "classic"), "plasma 900 ct buy\nshotty - - buy\nother - - buy\n").unwrap();
+        std::fs::write(at(&local, "br"), "plasma - - off\n").unwrap();
+        std::fs::write(at(&local, "mine"), "plasma - - spawn\n").unwrap();
+        // the server's own line for one of them stays
+        std::fs::write(at(&server, "classic"), "; theirs\nshotty 100 t buy\n").unwrap();
+        let names = ["plasma".to_string(), "shotty".to_string()];
+        assert_eq!(carry_modes(&local, &server, &names).unwrap(), vec!["classic".to_string(), "mine".to_string()]);
+        let text = std::fs::read_to_string(at(&server, "classic")).unwrap();
+        assert!(text.starts_with("; theirs\nshotty 100 t buy\n"), "{text}");
+        let on = weapons::parse_offers(&text);
+        assert_eq!(on.len(), 2);
+        assert_eq!((on[1].weapon.as_str(), on[1].price), ("plasma", Some(900)));
+        assert!(!at(&server, "br").exists());
+        // again: nothing left to do
+        assert!(carry_modes(&local, &server, &names).unwrap().is_empty());
         let _ = std::fs::remove_dir_all(&local);
         let _ = std::fs::remove_dir_all(&server);
     }

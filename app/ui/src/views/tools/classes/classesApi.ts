@@ -33,6 +33,8 @@ export type Class = {
   allow: string;
   forbid: string;
   abilities: Ability[];
+  /** the key that opens the ability menu ("": picked by the game) */
+  menu_key?: string;
   low_health: number;
   timer: number;
   limit: number;
@@ -42,7 +44,7 @@ export type Class = {
   /** "on_<trigger>": behaviors, "fx_<trigger>": effects */
   triggers: Record<string, string>;
 };
-export type ClassRow = Class & { summary: string; from?: string };
+export type ClassRow = Class & { summary: string; from?: string; abilityOn?: string[]; menuOpens?: string };
 
 type Range = { key: string; min: number; max: number; whole: boolean };
 export type Limits = {
@@ -65,6 +67,10 @@ export type Limits = {
   maxDesc: number;
   maxWeapons: number;
   maxAbilities?: number;
+  /** how many places wait for a class's first abilities */
+  shownAbilities?: number;
+  /** the keys the ability menu can open with, in the order they're tried (none: no such menu) */
+  menuKeys?: string[];
   maxTriggers: number;
   maxList?: number;
   layer?: LayerSchema;
@@ -130,7 +136,7 @@ export const remixClass = (name: string, to = "") => post<{ ok?: boolean; name?:
 
 /** The fields a Class has (what's saved), from a row that also has summary/from. */
 export const plain = (r: ClassRow | Class): Class => {
-  const { summary: _s, from: _f, ...c } = r as ClassRow;
+  const { summary: _s, from: _f, abilityOn: _a, menuOpens: _m, ...c } = r as ClassRow;
   return c;
 };
 

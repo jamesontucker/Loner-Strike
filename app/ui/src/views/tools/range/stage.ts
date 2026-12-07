@@ -9,15 +9,16 @@ import { more } from "../weapons/weaponsApi";
 import { ROOT_ROTATION } from "../viewer/coords";
 import { FxLayer } from "./fx";
 import { Figure, type Kit } from "./kits";
-import { add, AIR, DUCK_MID, len, MID, sub, type Actor, type Event, type Proj, type RangeSim, type V3 } from "./sim";
+import { isOn, LAYERS, MEASURES, type Layer } from "./layers";
+import { add, AIR, DUCK_MID, len, MID, shotOf, sub, type Act, type Actor, type Event, type Proj, type RangeSim, type V3 } from "./sim";
 
 export type View = "fp" | "side";
 export type Kits = { view: Kit | null; me: Kit | null; stock: Kit | null; target: Kit | null; gun: Kit | null; proj: Map<string, Kit | null>; item: Kit | null };
-export type Hooks = { /** a word over the picture */ words: (key: string, n?: number) => string; onNote: (e: Extract<Event, { t: "note" }>) => void; onSound: (file: string) => void; onTick: () => void; /** the user turned the view, or it's back where it was framed */ onTurned: (t: Turned | null) => void };
+export type Hooks = { /** a word over the picture */ words: (key: string, n?: number) => string; /** over someone's head, while it lasts */ tag: (key: string, vars: Record<string, string | number>) => string; onNote: (e: Extract<Event, { t: "note" }>) => void; onSound: (file: string) => void; onTick: () => void; /** the user turned the view, or it's back where it was framed */ onTurned: (t: Turned | null) => void };
 /** where the user turned the side view to: which way from what it looks at, and how much nearer than framed */
 export type Turned = { dir: THREE.Vector3; zoom: number };
 
-type Person = { fig: Figure; gun: Figure | null; bar: HTMLDivElement; fill: HTMLElement; hp: number };
+type Person = { fig: Figure; gun: Figure | null; bar: HTMLDivElement; fill: HTMLElement; hp: number; tag: HTMLSpanElement; said: string };
 type Num = { el: HTMLSpanElement; at: V3; born: number; dx: number };
 type Guide = { o: THREE.Object3D; until: number };
 
@@ -29,6 +30,14 @@ const ZOOM = [FOV, 55, 20];
 /** a class's camera from what it follows, and how long that is */
 const CLASS_ARM = new THREE.Vector3(0.82, 0.22, 0.62);
 const ARM = CLASS_ARM.length();
+/** numbers over the picture at once, at most */
+const NUMS = 24;
+/** where a class is looked at from, by what's being shown (the way from it to the camera) */
+const ANGLES = { close: CLASS_ARM.clone().normalize(), side: new THREE.Vector3(0.12, 0.24, 1).normalize(), enemy: new THREE.Vector3(0.3, 0.3, 1).normalize(), behind: new THREE.Vector3(-0.5, 0.3, 0.8).normalize(), ahead: new THREE.Vector3(0.72, 0.34, 0.72).normalize(), above: new THREE.Vector3(-0.35, 1.05, 0.5).normalize() };
+/** the class's views: by what's played, or always one of them */
+export type Angle = "auto" | "close" | "side" | "above";
+/** the things said over someone's head, by color */
+const TAGS: Record<string, string> = { slow: "#8fc1ff", freeze: "#8fc1ff", burn: "#ffb070", poison: "#9be87a", heal: "#8df59b", mark: "#ff9b8a" };
 const three = (p: V3) => new THREE.Vector3(p[0], p[2], -p[1]);
 
 export class RangeStage {
@@ -47,6 +56,14 @@ export class RangeStage {
   private people = new Map<number, Person>();
   private projs = new Map<number, { o: THREE.Object3D; fig?: Figure; spin: number }>();
   private nums: Num[] = [];
+  /** the numbers not in use: made once and only ever hidden, and their text changed in place. (The app
+   *  has :has() styles, so an element or text added to or taken from the page restyles all of it: ten
+   *  milliseconds at every shot on a slow computer.) */
+  private spare: HTMLSpanElement[] = [];
+  private putAway(n: Num) {
+    n.el.hidden = true;
+    this.spare.push(n.el);
+  }
   private guides: Guide[] = [];
   private viewFig: Figure | null = null;
   private itemFig: Figure | null = null;
@@ -122,6 +139,8 @@ export class RangeStage {
     };
     const keep = () => {
       const arm = this.cam.position.clone().sub(this.orbit.target), l = arm.length() || 1;
+      // (turned while something was shown from afar: near again once it's over)
+      this.shot = null;
       this.turned = { dir: arm.divideScalar(l), zoom: l / this.framed() };
       this.hooks.onTurned(this.turned);
     };
@@ -140,6 +159,17 @@ export class RangeStage {
     this.watch.observe(box);
     this.sized = new ResizeObserver(() => this.resize());
     this.sized.observe(box);
+    this.ammo.className = "rg-ammo";
+    this.ammo.append("");
+    over.append(this.ammo);
+    for (let i = 0; i < NUMS; i++) {
+      const el = document.createElement("span");
+      el.className = "rg-num";
+      el.hidden = true;
+      el.append("");
+      over.append(el);
+      this.spare.push(el);
+    }
     this.setSim(sim);
     this.resize();
   }
@@ -149,7 +179,7 @@ export class RangeStage {
   setSim(sim: RangeSim, keepCamera = false) {
     this.sim = sim;
     this.fx.clear();
-    this.nums.forEach((n) => n.el.remove());
+    this.nums.forEach((n) => this.putAway(n));
     this.nums = [];
     this.guides.forEach((g) => this.drop(g.o));
     this.guides = [];
@@ -168,7 +198,7 @@ export class RangeStage {
     if (w && Number(more(w, "chain")) > 0) kinds.add("beam");
     if (texts.join().length || w) this.fx.want(kinds, files);
     this.buildSet();
-    this.spreadOn();
+    this.layersOn();
     if (!keepCamera) this.frameCamera();
     this.wake();
   }
@@ -206,6 +236,7 @@ export class RangeStage {
     p.gun?.dispose();
     p.fig.dispose();
     p.bar.remove();
+    p.tag.remove();
   }
 
   /** the floor, the wall behind, lines every 5 m */
@@ -226,13 +257,77 @@ export class RangeStage {
     for (let y = -wide; y <= wide; y += 65) faint.push(x0, y, 0.2, x1, y, 0.2, x1 - 0.2, y, 0, x1 - 0.2, y, 260);
     for (let z = 65; z < 260; z += 65) faint.push(x1 - 0.2, -wide, z, x1 - 0.2, wide, z);
     for (let x = 0; x < x1; x += 39.37) (Math.round(x / 39.37) % 5 ? faint : strong).push(x, -wide, 0.25, x, wide, 0.25);
-    this.set.add(floor, wall, line(faint, 0x6b6c61), line(strong, 0xa19d86));
+    const grid = [line(faint, 0x6b6c61), line(strong, 0xa19d86)];
+    for (const g of grid) g.userData.grid = true;
+    this.set.add(floor, wall, ...grid);
   }
 
   /** the distance frameCamera would look from */
   private framed() {
     return this.sim.setup.cls ? this.back * ARM : this.base;
   }
+  // ---- a class's camera ---------------------------------------------------------------------------
+
+  private shot: { look: THREE.Vector3; dir: THREE.Vector3; back: number; over: number } | null = null;
+  private arm = ANGLES.close.clone();
+  angle: Angle = "auto";
+  private rest() {
+    return this.angle === "above" ? 190 : this.angle === "side" ? 160 : this.angle === "close" ? 100 : this.sim.setup.alone ? 122 : 150;
+  }
+  private restPose() {
+    const s = this.sim, a = this.angle;
+    return { look: three(add(s.me.pos, [0, s.setup.alone ? 0 : 24, 34])), dir: ANGLES[a === "auto" ? "close" : a], back: this.rest() };
+  }
+  setAngle(a: Angle) {
+    this.angle = a;
+    this.shot = null;
+    this.turned = null;
+    this.hooks.onTurned(null);
+    this.wake();
+  }
+  /** Looks at what's about to be played: all of it in the picture, from where it's seen best. */
+  aim(act: Act) {
+    const s = this.sim;
+    this.shot = null;
+    if (!s.setup.cls) return;
+    const p = shotOf(s.setup, act);
+    this.box.dataset.shot = p.kind;
+    // the way it goes, faint, for as long as it takes
+    const far = p.path.reduce((m, x) => Math.max(m, len(sub(x, p.path[0]))), 0);
+    if (p.kind === "move" && far > 40) {
+      const o = new THREE.Line(new THREE.BufferGeometry().setFromPoints(p.path.map((x) => new THREE.Vector3(...x))), new THREE.LineDashedMaterial({ color: raw(0xfff3c4), dashSize: 7, gapSize: 6, transparent: true, opacity: 0.7 }));
+      o.computeLineDistances();
+      this.root.add(o);
+      this.guides.push({ o, until: s.t + 0.4 + p.path.length * 0.05 });
+    }
+    if (this.turned || this.held) return;
+    // (close: it goes along with the class)
+    if (this.angle === "close" || (this.angle === "auto" && p.kind === "close")) return;
+    // (along the way it goes, whichever way has it biggest: from the side in a wide picture, from ahead
+    // and to the side in a tall one)
+    const dirs = this.angle === "side" || this.angle === "above" ? [ANGLES[this.angle], ANGLES.behind] : p.kind === "area" ? [ANGLES.above] : p.kind === "enemy" ? [ANGLES.enemy, ANGLES.ahead, ANGLES.behind] : [ANGLES.side, ANGLES.ahead, ANGLES.behind];
+    const pts = p.points.map(three);
+    const look = new THREE.Box3().setFromPoints(pts).getCenter(new THREE.Vector3());
+    const c = new THREE.PerspectiveCamera(40, this.w / this.h, 2, 6000);
+    const fit = (dir: THREE.Vector3) => {
+      for (let d = 150; d < 2400; d += 12) {
+      c.position.copy(look).addScaledVector(dir, d);
+      // (not through the wall)
+      if (c.position.x > s.wall - 30) return 9999;
+      c.lookAt(look);
+      c.updateMatrixWorld();
+      if (pts.every((x) => {
+        const v = x.clone().project(c);
+        return Math.abs(v.x) < 0.84 && v.y < 0.84 && v.y > -0.76 && v.z < 1;
+      })) return d;
+      }
+      return 2400;
+    };
+    const [best] = dirs.map((dir) => ({ dir, d: fit(dir) })).sort((a, b) => (a.d > 2400 ? 1 : 0) - (b.d > 2400 ? 1 : 0) || a.d + (a.dir === ANGLES.behind ? 400 : 0) - b.d - (b.dir === ANGLES.behind ? 400 : 0));
+    this.shot = { look, dir: best.dir.clone(), back: best.d / ARM, over: 0 };
+    this.wake();
+  }
+
   /** back to where the view was framed */
   resetView() {
     this.turned = null;
@@ -255,10 +350,13 @@ export class RangeStage {
     const s = this.sim, c = this.cam;
     this.clock = 0;
     if (s.setup.cls) {
-      this.follow.copy(three(add(s.me.pos, [0, 24, 34])));
-      this.back = 150;
+      // (what's being shown goes on being looked at)
+      const to = this.shot ?? this.restPose();
+      this.follow.copy(to.look);
+      this.back = to.back;
+      this.arm.copy(to.dir);
       c.fov = 40;
-      c.position.copy(this.follow).add(CLASS_ARM.clone().multiplyScalar(this.back));
+      c.position.copy(this.follow).addScaledVector(this.arm, this.back * ARM);
       this.orbit.target.copy(this.follow);
     } else if (this.view === "side") {
       // from the shooter's right, turned a little toward the wall: as close as keeps the shooter and
@@ -334,6 +432,7 @@ export class RangeStage {
     }
     this.events();
     const moving = this.update(dt, real) || this.sim.busy || this.fx.busy || this.nums.length > 0 || this.guides.length > 0 || !!this.handMove;
+    this.ammoText();
     this.render();
     this.warm();
     if (now - this.tickAt > 90 || !moving) {
@@ -362,7 +461,7 @@ export class RangeStage {
           if (mine && this.view === "side") this.hooks.onNote({ t: "note", key: `your.${f.kind}` });
         } else this.fx.play(f, e.at, e.to, e.normal);
       } else if (e.t === "tracer") this.fx.tracer(e.at, e.to);
-      else if (e.t === "decal") this.fx.decal(e.at, e.normal, !!e.scorch);
+      else if (e.t === "decal") this.on("hits") && this.fx.decal(e.at, e.normal, !!e.scorch);
       else if (e.t === "boom") this.fx.explosion(e.at, 2, 15);
       else if (e.t === "blast") this.blast(e.at, e.r);
       else if (e.t === "hit") this.number(e.at, String(Math.max(1, Math.round(e.n))), e.kill ? "kill" : e.part === "head" ? "head" : "hit");
@@ -390,21 +489,21 @@ export class RangeStage {
     el.animate([{ opacity: alpha }, { opacity: 0 }], { duration: (life * 1000) / this.speed }).onfinish = () => el.remove();
   }
   private number(at: V3, text: string, kind: string) {
-    if (this.nums.length >= 24) this.nums.shift()!.el.remove();
-    const el = document.createElement("span");
+    if (kind !== "heal" && kind !== "said" && this.on("hits")) this.fx.puff("", at, { size: 7, life: 0.5, rgb: [1, 0.25, 0.1], fade: true });
+    if (!this.on(kind === "said" ? "labels" : "numbers")) return;
+    if (this.nums.length >= NUMS) this.putAway(this.nums.shift()!);
+    const el = this.spare.pop()!;
     el.className = `rg-num rg-${kind}`;
-    el.textContent = text;
-    this.over.append(el);
+    (el.firstChild as Text).data = text;
+    el.hidden = false;
     // (beside each other, not on top: left and right by turns)
     const k = this.nums.filter((n) => this.sim.t - n.born < 0.6 && len(sub(n.at, at)) < 60).length;
     this.nums.push({ el, at, born: this.sim.t, dx: (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 24 });
-    if (kind !== "heal" && kind !== "said") {
-      // the hit itself, where it landed
-      this.fx.puff("", at, { size: 7, life: 0.5, rgb: [1, 0.25, 0.1], fade: true });
-    }
   }
   /** a blast's reach: a ring on the floor and a faint ball (a guide, not the game's) */
   private blast(at: V3, r: number) {
+    this.hooks.onNote({ t: "note", key: "blast", vars: { r: Math.round(r), m: (r * 0.0254).toFixed(1) } });
+    if (!this.on("circles")) return;
     const g = new THREE.Group();
     const circle = new THREE.BufferGeometry().setFromPoints(Array.from({ length: 65 }, (_, i) => new THREE.Vector3(Math.cos((i / 32) * Math.PI) * r, Math.sin((i / 32) * Math.PI) * r, 0)));
     const line = new THREE.Line(circle, new THREE.LineDashedMaterial({ color: raw(0xffc14d), dashSize: 9, gapSize: 6 }));
@@ -416,7 +515,6 @@ export class RangeStage {
     this.root.add(g);
     if (this.guides.length > 5) this.drop(this.guides.shift()!.o);
     this.guides.push({ o: g, until: this.sim.t + 1.4 });
-    this.hooks.onNote({ t: "note", key: "blast", vars: { r: Math.round(r), m: (r * 0.0254).toFixed(1) } });
   }
   private auraGuide: THREE.Line | null = null;
   private spreadGuide = new THREE.Group();
@@ -427,7 +525,7 @@ export class RangeStage {
     for (const o of [...g.children]) this.drop(o);
     const deg = w && !s.item ? s.spreadNow() : 0;
     this.box.dataset.spread = deg.toFixed(2);
-    if (!w || deg <= 0) return;
+    if (!w || deg <= 0 || !this.on("spread")) return;
     const eye = s.eye(), f = new THREE.Vector3(...sub(s.aimAt(), eye)), l = f.length();
     f.normalize();
     const right = new THREE.Vector3(f.y, -f.x, 0).normalize(), up = new THREE.Vector3().crossVectors(right, f);
@@ -441,6 +539,30 @@ export class RangeStage {
     const m = new THREE.Vector3(...eye);
     g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([ring[16], ring[48], ring[0], ring[32]].flatMap((p) => [m, p])), mat(0.35)));
   }
+  /** whether a layer is shown (layers.ts) */
+  private on(l: Layer) {
+    return isOn(this.sim.setup.cls ? "class" : "weapon", l);
+  }
+  /** a layer was switched */
+  layersOn() {
+    for (const o of this.set.children) if (o.userData.grid) o.visible = this.on("grid");
+    this.ammo.hidden = !this.on("ammo");
+    this.spreadOn();
+    if (!this.on("circles") && this.auraGuide) {
+      this.drop(this.auraGuide);
+      this.auraGuide = null;
+    }
+    for (const [l, kinds] of [["numbers", /rg-(hit|head|kill|heal)/], ["labels", /rg-said/]] as [Layer, RegExp][])
+      if (!this.on(l))
+        this.nums = this.nums.filter((n) => {
+          if (!kinds.test(n.el.className)) return true;
+          this.putAway(n);
+          return false;
+        });
+    if (!this.on("hits")) this.fx.noDecals();
+    this.box.dataset.layers = [...LAYERS, ...MEASURES].filter((l) => this.on(l)).join(" ");
+    this.wake();
+  }
   /** a moment of the new stance, so it's seen */
   poke() {
     this.poseUntil = performance.now() + 2500;
@@ -448,6 +570,15 @@ export class RangeStage {
   }
   private poseUntil = 0;
   private bob = 0;
+  /** rounds left, written straight into the layer over the picture (as React's, each shot drew the page
+   *  beside it again: a 50 ms frame at the first one) */
+  private ammo = document.createElement("span");
+  private ammoText() {
+    const s = this.sim, w = s.setup.w;
+    const t = !w || s.item ? "" : s.reloading > s.t ? this.hooks.words("reload", Math.ceil((s.reloading - s.t) * 10) / 10) : more(w, "ammo_use") === "0" ? "∞" : `${s.ammo} / ${s.spare}`;
+    const n = this.ammo.firstChild as Text;
+    if (n.data !== t) n.data = t;
+  }
   private strideT = 0;
 
   // ---- a frame's places and poses -------------------------------------------------------------------
@@ -462,11 +593,17 @@ export class RangeStage {
     const bar = document.createElement("div");
     bar.className = `rg-bar${a.team === "mine" ? " rg-mine" : ""}${a.role === "extra" ? " rg-extra" : ""}`;
     const fill = document.createElement("i"), txt = document.createElement("b");
+    txt.append("");
     bar.append(fill, txt);
     this.over.append(bar);
     const gun = a.role === "me" && this.kits.gun ? new Figure(this.kits.gun) : null;
     if (gun) fig.group.add(gun.group);
-    p = { fig, gun, bar, fill, hp: -1 };
+    const tag = document.createElement("span");
+    tag.append("");
+    tag.className = "rg-tag";
+    tag.hidden = true;
+    this.over.append(tag);
+    p = { fig, gun, bar, fill, hp: -1, tag, said: "" };
     this.people.set(a.id, p);
     return p;
   }
@@ -479,7 +616,8 @@ export class RangeStage {
     const sp = Math.hypot(a.vel[0], a.vel[1]);
     if (a.frozen > t) return { seq: k.pick(0), t: 0, loop: true };
     if (sp > 140) return { seq: k.pick(2) ?? k.pick(1), t: t * Math.min(1.6, sp / 250), loop: true };
-    if (sp > 12 && (a.run || a.pace)) return { seq: k.pick(1), t, loop: true };
+    // (slowly: the same run, slower. A Counter-Strike model's own walk moves only its legs, its arms out)
+    if (sp > 12 && (a.run || a.pace)) return { seq: k.pick(2) ?? k.pick(1), t: t * Math.max(0.35, sp / 250), loop: true };
     return { seq: k.pick(0) ?? k.find(/^idle/i), t, loop: true };
   }
 
@@ -508,24 +646,33 @@ export class RangeStage {
         this.cam.updateProjectionMatrix();
       }
     } else if (s.setup.cls) {
-      // follows the player, a little back while something happens
-      // (between the two, when an enemy has stepped up)
-      const near = s.busy && s.target.pos[0] - s.me.pos[0] < 250 && s.target.pos[0] !== s.target.home[0] ? 80 : 0;
-      const want = three(add(s.me.pos, [near, 24, 34 + Math.min(10, s.me.pos[2] * 0.1)]));
-      // (a view turned by hand stays as near as it was put)
-      const far = s.busy && !this.turned ? 290 : 150;
-      const k = 1 - Math.exp(-real * 5);
-      const delta = want.clone().sub(this.follow).multiplyScalar(k);
-      this.follow.add(delta);
-      this.cam.position.add(delta);
-      const arm = this.cam.position.clone().sub(this.follow);
-      const was = this.back;
-      this.back += (far - this.back) * k;
-      if (Math.abs(was - this.back) > 0.05) arm.multiplyScalar(this.back / was);
-      this.cam.position.copy(this.follow).add(arm);
+      if (this.turned || this.held) {
+        // turned by hand: it goes along with the class, as near as it was put
+        const k = 1 - Math.exp(-real * 5);
+        const want = three(add(s.me.pos, [0, s.setup.alone ? 0 : 24, 34 + Math.min(10, s.me.pos[2] * 0.1)]));
+        const delta = want.sub(this.follow).multiplyScalar(k);
+        this.follow.add(delta);
+        this.cam.position.add(delta);
+        const arm = this.cam.position.clone().sub(this.follow), was = this.back;
+        this.back += (this.rest() - this.back) * k;
+        if (Math.abs(was - this.back) > 0.05) arm.multiplyScalar(this.back / was);
+        this.cam.position.copy(this.follow).add(arm);
+        if (delta.length() > 0.05 || Math.abs(this.rest() - this.back) > 1) moving = true;
+      } else {
+        // there before it starts, still while it goes on, and back a moment after
+        if (this.shot && !s.busy) this.shot.over += real;
+        if (this.shot && this.shot.over > 0.7) this.shot = null;
+        const to = this.shot ?? this.restPose();
+        const q = this.calm ? 1 : 1 - Math.exp(-real * (this.shot ? 9 : 4));
+        this.follow.lerp(to.look, q);
+        this.arm.lerp(to.dir, q).normalize();
+        const was = this.back;
+        this.back += (to.back - this.back) * q;
+        this.cam.position.copy(this.follow).addScaledVector(this.arm, this.back * ARM);
+        if (this.shot || this.follow.distanceTo(to.look) > 0.1 || this.arm.distanceTo(to.dir) > 0.002 || Math.abs(was - this.back) > 0.02) moving = true;
+      }
       this.orbit.target.copy(this.follow);
       this.cam.lookAt(this.follow);
-      if (delta.length() > 0.05 || Math.abs(far - this.back) > 1) moving = true;
     }
     if (this.shake.amp > 0) {
       const k = (t - this.shake.at) / this.shake.life;
@@ -547,7 +694,7 @@ export class RangeStage {
       // (a hit jolts the body back; the game blends its flinch over the walk, which alone looks odd)
       const jolt = a.hp > 0 && t - a.flinch < 0.25 ? Math.sin(((t - a.flinch) / 0.25) * Math.PI) * 0.22 : 0;
       o.rotation.set(0, -jolt, (a.yaw * Math.PI) / 180, "ZYX");
-      o.visible = !(fp && a.role === "me") && !(a.role === "target" && !!s.setup.cls && !this.targetShown()) && !(s.item && a.role === "target");
+      o.visible = !(fp && a.role === "me") && !(a.role === "stock" && !this.on("stock")) && !(a.role === "target" && !!s.setup.cls && !this.targetShown()) && !(s.item && a.role === "target") && !(s.setup.alone && s.setup.cls && ((a.role === "stock" && !(s.busy && s.versus)) || (a.role === "extra" && !s.friend)));
       const k = p.fig.kit;
       const held =
         stance === "ducking" ? { seq: k.find(/^crouch_?idle/i) ?? k.find(/^crouch/i), t, loop: true }
@@ -561,15 +708,25 @@ export class RangeStage {
       p.fig.fade(a.alpha);
       p.gun?.pose(0, 0, true, (n) => p.fig.bone(n));
       const at = this.project(add(a.pos, [0, 0, 84]));
-      const show = o.visible && at.ok && (a.role !== "stock" || a.hp < a.max) && (a.role !== "me" || (a.hp < a.max && (s.busy || !s.setup.cls)) || !!s.item);
+      const show = this.on("bars") && o.visible && at.ok && (a.role !== "stock" || a.hp < a.max) && (a.role !== "me" || (a.hp < a.max && (s.busy || !s.setup.cls)) || !!s.item);
       if (p.bar.hidden === show) p.bar.hidden = !show;
+      const tag = this.on("labels") && o.visible && at.ok && a.tag && t >= a.tag.from ? a.tag : null;
+      if (p.tag.hidden === !!tag) p.tag.hidden = !tag;
+      if (tag) {
+        const said = this.hooks.tag(tag.key, tag.vars);
+        if (p.said !== said) {
+          (p.tag.firstChild as Text).data = p.said = said;
+          p.tag.style.color = TAGS[tag.key] ?? "#ffe08a";
+        }
+        p.tag.style.transform = `translate(${Math.max(60, Math.min(this.w - 60, at.x)).toFixed(1)}px, ${Math.max(72, at.y - 17).toFixed(1)}px) translate(-50%, -100%)`;
+      }
       if (show) {
-        p.bar.style.transform = `translate(${Math.max(34, Math.min(this.w - 34, at.x)).toFixed(1)}px, ${Math.max(16, at.y).toFixed(1)}px) translate(-50%, -100%)`;
+        p.bar.style.transform = `translate(${Math.max(34, Math.min(this.w - 34, at.x)).toFixed(1)}px, ${Math.max(s.setup.cls ? 52 : 16, at.y).toFixed(1)}px) translate(-50%, -100%)`;
         const hp = Math.ceil(a.hp);
         if (p.hp !== hp) {
           p.hp = hp;
           p.fill.style.width = `${Math.max(0, Math.min(100, (a.hp / a.max) * 100))}%`;
-          p.bar.lastElementChild!.textContent = String(hp);
+          (p.bar.lastElementChild!.firstChild as Text).data = String(hp);
         }
       }
     }
@@ -580,8 +737,8 @@ export class RangeStage {
       if (!x) {
         x = this.makeProj(p);
         this.projs.set(p.id, x);
-        for (const f of p.trail) this.fx.trail(p.id, { rgb: [f.rgb[0] / 255, f.rgb[1] / 255, f.rgb[2] / 255], width: f.size, life: f.life, alpha: f.bright / 255 });
-        if (p.glow) this.fx.trail(p.id, { rgb: p.w.projectile === "plasma" ? [0.31, 0.78, 1] : [0.86, 0.78, 0.63], width: 3, life: 0.8, alpha: 0.7 });
+        if (this.on("path")) for (const f of p.trail) this.fx.trail(p.id, { rgb: [f.rgb[0] / 255, f.rgb[1] / 255, f.rgb[2] / 255], width: f.size, life: f.life, alpha: f.bright / 255 });
+        if (p.glow && this.on("path")) this.fx.trail(p.id, { rgb: p.w.projectile === "plasma" ? [0.31, 0.78, 1] : [0.86, 0.78, 0.63], width: 3, life: 0.8, alpha: 0.7 });
       }
       x.o.position.set(...p.pos);
       const spin = Number(more(p.w, "proj_spin")) || 0;
@@ -611,7 +768,7 @@ export class RangeStage {
       this.drop(g.o);
       return false;
     });
-    const au = s.aura && s.aura.until > t ? s.aura : null;
+    const au = s.aura && s.aura.until > t && this.on("circles") ? s.aura : null;
     if (au && !this.auraGuide) {
       const g = new THREE.BufferGeometry().setFromPoints(Array.from({ length: 65 }, (_, i) => new THREE.Vector3(Math.cos((i / 32) * Math.PI), Math.sin((i / 32) * Math.PI), 0)));
       this.auraGuide = new THREE.Line(g, new THREE.LineDashedMaterial({ color: raw(au.hps >= 0 ? 0x7be08a : 0xff8060), dashSize: 0.06, gapSize: 0.04 }));
@@ -635,7 +792,7 @@ export class RangeStage {
     this.nums = this.nums.filter((n) => {
       const age = t - n.born;
       if (age > 1.2 || age < 0) {
-        n.el.remove();
+        this.putAway(n);
         return false;
       }
       const at = this.project(add(n.at, [0, 0, 6]));
@@ -673,7 +830,7 @@ export class RangeStage {
   }
   /** a class's range shows the enemy only while something reaches for one */
   private targetShown() {
-    return this.sim.target.pos[0] !== this.sim.target.home[0] || this.sim.target.hp < this.sim.target.max || this.sim.busy;
+    return this.sim.target.pos[0] !== this.sim.target.home[0] || this.sim.target.hp < this.sim.target.max || !!this.sim.target.tag || (this.sim.busy && !this.sim.setup.alone);
   }
 
   private makeProj(p: Proj): { o: THREE.Object3D; fig?: Figure; spin: number } {
@@ -730,7 +887,7 @@ export class RangeStage {
       gl.render(this.hands, this.handCam);
     }
     // the target close up, in the corner
-    if (this.inset && this.sim.target) {
+    if (this.inset && this.sim.target && this.on("inset")) {
       const iw = Math.round(Math.min(150, w * 0.26)), ih = Math.round(iw * 1.15);
       const t = this.sim.target.pos;
       this.close.aspect = iw / ih;
@@ -739,7 +896,7 @@ export class RangeStage {
       this.close.updateProjectionMatrix();
       gl.setScissorTest(true);
       // top right in first person (the gun is below), bottom right from the side
-      const x = w - iw - 10, y = this.view === "fp" ? h - ih - 10 : 34;
+      const x = w - iw - 10, y = this.view === "fp" ? h - ih - 44 : 34;
       gl.setScissor(x, y, iw, ih);
       gl.setViewport(x, y, iw, ih);
       gl.clear();

@@ -13,9 +13,9 @@ async function open(page: Page, studio: string, o: Parameters<typeof fakeStudios
 /** Everything that folds is opened. */
 const unfold = (page: Page) => page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
 const found = new Map<string, string>();
-async function look(page: Page, where: string) {
+async function look(page: Page, where: string, root?: string) {
   await unfold(page);
-  for (const t of await unreadable(page)) if (!found.has(t)) found.set(t, where);
+  for (const t of await unreadable(page, root)) if (!found.has(t)) found.set(t, where);
 }
 /** Each choice of a row of tabs in the preview, looked at. */
 async function tabs(page: Page, label: string, where: string) {
@@ -62,18 +62,40 @@ test("Class Studio: everything can be read, on every tab", async ({ page }) => {
   test.setTimeout(240_000);
   found.clear();
   await open(page, "classes", { classes: classStatus({ problems: [{ at: "scout", field: "health", text: "Too strong.", error: true }, { at: "scout", field: "speed", text: "Very fast.", error: false }] }) });
-  const options = page.locator("button.cs-item");
-  await expect(options.first()).toBeVisible({ timeout: 30_000 });
-  for (let i = 0; i < (await options.count()); i++) {
-    await options.nth(i).click();
-    await page.waitForTimeout(500);
-    const name = (await options.nth(i).textContent()) ?? "";
-    await look(page, name);
-    await tabs(page, "Show", name);
+  await expect(page.locator(".cl-tabs")).toBeVisible({ timeout: 30_000 });
+  await page.waitForTimeout(800);
+  for (const who of [/Scout/, /Tank/, /Ninja/]) {
+    const card = page.getByRole("option", { name: who });
+    if (!(await card.isVisible())) {
+      await page.locator(".cl-switch").click();
+      await look(page, "the cards", ".sheet, .sheet");
+    }
+    await card.click();
+    for (const t of ["look", "stats", "weapons", "abilities", "where"]) {
+      await page.locator(`[data-tab="${t}"]`).click();
+      const slot = page.locator(".cl-slot-btn").first();
+      if (await slot.count()) await slot.click();
+      await page.waitForTimeout(600);
+      await unfold(page);
+      await page.waitForTimeout(500);
+      await look(page, `${who} > ${t}`);
+    }
   }
-  await page.getByRole("button", { name: "Modes", exact: true }).first().click();
-  await page.waitForTimeout(500);
-  await look(page, "Modes");
+  const sheet = async (name: string, openIt: () => Promise<unknown>) => {
+    await openIt();
+    await page.waitForTimeout(300);
+    await look(page, name, ".sheet, .sheet");
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(300);
+  };
+  const tank = page.getByRole("option", { name: /Tank/ });
+  if (!(await tank.isVisible())) await page.locator(".cl-switch").click();
+  await tank.click();
+  await sheet("a mode", () => page.getByRole("button", { name: "Change how Deathmatch gives out classes" }).click());
+  await page.locator('[data-tab="weapons"]').click();
+  await sheet("weapons", () => page.getByRole("button", { name: "+ Add a weapon" }).click());
+  await page.locator('[data-tab="abilities"]').click();
+  await sheet("powers", () => page.locator('[data-slot="1"]').click());
   expect(say()).toEqual([]);
 });
 
@@ -82,7 +104,7 @@ test("empty studios: everything can be read", async ({ page }) => {
   for (const s of ["weapons", "classes"]) {
     await page.unrouteAll();
     await open(page, s, { weapons: weaponStatus({ weapons: [], installed: [] }), classes: classStatus({ classes: [], installed: [] }) });
-    await expect(page.locator(".ws-empty")).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator(".ws-empty, .cl-first")).toBeVisible({ timeout: 30_000 });
     await look(page, `${s}, empty`);
   }
   expect(say()).toEqual([]);

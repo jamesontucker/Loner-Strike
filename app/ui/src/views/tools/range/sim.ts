@@ -56,8 +56,10 @@ export type Actor = {
   diedAt: number;
   backAt: number;
   /** a slowed player, running back and forth so it's seen: slow till, at this much speed, all done at */
-  pace: { slow: number; by: number; until: number; dir: number } | null;
+  pace: { from: number; slow: number; by: number; until: number; dir: number } | null;
   dots: { kind: "burn" | "poison" | "heal"; rate: number; until: number }[];
+  /** what's being done to it, said over its head (a class's range) */
+  tag: { key: string; vars: Record<string, string | number>; from: number; until: number } | null;
 };
 export type Proj = {
   id: number;
@@ -104,7 +106,7 @@ export type Event =
 export type Act = "fire" | "alt" | "reload" | "reloadkey" | "held" | "timer" | "draw" | "pickup" | "shot" | "use" | "race" | "jump" | `ability${number}` | `trigger_${string}`;
 export type Aim = "target" | "head" | "floor" | "wall";
 export type ClassKit = { speed: number; jump: number; gravity: number; knockback: number; health: number; armor?: number; helmet?: boolean; abilities: { behaviors: string; fx: string; key: string; cd: number; snd: string }[]; triggers: Record<string, string> };
-export type Setup = { w: Weapon | null; all: Weapon[]; dist: number; stance: Stance; aim: Aim; seed: number; cls?: ClassKit };
+export type Setup = { w: Weapon | null; all: Weapon[]; dist: number; stance: Stance; aim: Aim; seed: number; cls?: ClassKit; /** the class by itself, with no stock player beside it */ alone?: boolean };
 
 const STEP = 0.01;
 const MAX_PROJ = 24;
@@ -140,7 +142,7 @@ export class RangeSim {
   charge = 0;
   carrying = 0;
   private firstHit = -1;
-  private queue: { at: number; seq: number; shot: boolean; run: () => void }[] = [];
+  private queue: { at: number; seq: number; shot: boolean; keep: boolean; run: () => void }[] = [];
   private qn = 0;
   private inputs: { at: number; act: Act }[] = [];
   private seed: number;
@@ -191,7 +193,7 @@ export class RangeSim {
   // ---- the people ------------------------------------------------------------------------------
 
   private actor(role: Actor["role"], pos: V3, yaw: number, team: Actor["team"], hp = 100, max = 100): Actor {
-    const a: Actor = { id: this.nextId++, role, pos: [...pos], vel: [0, 0, 0], home: pos, yaw, hp, max, team, ground: true, gravity: 1, run: 0, shell: null, alpha: 1, alphaUntil: 0, frozen: 0, flinch: -9, shot: -9, diedAt: -1, backAt: 0, pace: null, dots: [] };
+    const a: Actor = { id: this.nextId++, role, pos: [...pos], vel: [0, 0, 0], home: pos, yaw, hp, max, team, ground: true, gravity: 1, run: 0, shell: null, alpha: 1, alphaUntil: 0, frozen: 0, flinch: -9, shot: -9, diedAt: -1, backAt: 0, pace: null, dots: [], tag: null };
     this.actors.push(a);
     return a;
   }
@@ -201,11 +203,12 @@ export class RangeSim {
     if (cls) {
       const a = this.actor("me", [0, 0, 0], 0, "mine", cls.health, cls.health);
       a.gravity = cls.gravity;
-      this.actor("stock", [0, 70, 0], 0, "mine");
+      // (one that makes it faster is seen against a normal player)
+      if (!this.setup.alone || this.anyBehavior((b) => b.kind === "speed" && b.flag)) this.actor("stock", [0, 70, 0], 0, "mine");
       this.actor("target", [dist, 0, 0], 180, "theirs");
       const friendly = this.anyBehavior((b) => b.kind === "aura" && !b.flag && b.a > 0);
-      if (this.anyBehavior((b) => ["heal", "lifesteal", "armor"].includes(b.kind)) || friendly) a.hp = Math.round(cls.health * 0.4);
-      if (friendly) this.actor("extra", [60, -60, 0], 0, "mine", 40);
+      if (!this.setup.alone && (this.anyBehavior((b) => ["heal", "lifesteal", "armor"].includes(b.kind)) || friendly)) a.hp = Math.round(cls.health * 0.4);
+      if (friendly) this.actor("extra", this.setup.alone ? [0, 44, 0] : [60, -60, 0], 0, "mine", 40);
       return;
     }
     if (!w) return;
@@ -259,8 +262,22 @@ export class RangeSim {
       this.killedIn = null;
     }
     this.inputs.push({ at: this.t, act: a });
-    this.perform(a);
+    // (a class's: the camera gets there first)
+    if (!this.setup.cls) return this.perform(a);
+    const q = this.qn;
+    const go = () => {
+      // (what was still to come of the one before isn't any more; what was pressed since is)
+      if (this.setup.alone) this.queue = this.queue.filter((x) => x.keep || x.seq > q);
+      this.perform(a);
+    };
+    if (this.lead > 0) this.later(this.lead, go);
+    else go();
   }
+  /** who what's playing has to do with (by itself, a class has nobody else there) */
+  friend = false;
+  versus = false;
+  /** seconds before what was pressed happens (a class's) */
+  lead = 0;
   /** what was pressed and the luck it had, for a replay */
   recorded() {
     const t0 = this.inputs[0]?.at ?? 0;
@@ -268,10 +285,10 @@ export class RangeSim {
   }
   /** a replay's inputs, at their times */
   play(list: { at: number; act: Act }[]) {
-    for (const i of list) this.later(i.at, () => this.act(i.act));
+    for (const i of list) this.later(i.at, () => this.act(i.act), false, true);
   }
-  private later(dt: number, run: () => void, shot = false) {
-    this.queue.push({ at: this.t + dt, seq: this.qn++, shot, run });
+  private later(dt: number, run: () => void, shot = false, keep = false) {
+    this.queue.push({ at: this.t + dt, seq: this.qn++, shot, keep, run });
     this.queue.sort((a, b) => a.at - b.at || a.seq - b.seq);
   }
 
@@ -289,7 +306,7 @@ export class RangeSim {
     return (
       this.queue.length > 0 ||
       this.projs.some((p) => !p.gone && (!p.stopped || num(p.w, "proj_fuse", 0) > 0 || (p.mine > 0 && this.target.hp > 0) || more(p.w, "proj_split_on") === "timer")) ||
-      this.actors.some((a) => !a.ground || Math.abs(a.vel[0]) + Math.abs(a.vel[1]) > 1 || a.run !== 0 || !!a.pace || a.dots.some((d) => d.until > t) || (a.shell && a.shell.until > t) || a.frozen > t || a.diedAt >= 0 || t - a.flinch < 0.5 || (a.alpha < 1 && a.alphaUntil > t)) ||
+      this.actors.some((a) => !a.ground || Math.abs(a.vel[0]) + Math.abs(a.vel[1]) > 1 || a.run !== 0 || !!a.pace || a.dots.some((d) => d.until > t) || (a.shell && a.shell.until > t) || a.frozen > t || a.diedAt >= 0 || t - a.flinch < 0.5 || (a.alpha < 1 && a.alphaUntil > t) || (a.tag && a.tag.until > t)) ||
       !!this.hook || !!this.jet || this.reloading > t || (!!this.aura && this.aura.until > t) || (!!this.shield && this.shield.until > t) || this.kick > 0.05 || (!!this.item && this.item.taken >= 0 && t - this.item.taken < 1.5)
     );
   }
@@ -340,6 +357,7 @@ export class RangeSim {
   private move(a: Actor) {
     const t = this.t;
     if (a.shell && a.shell.until <= t) a.shell = null;
+    if (a.tag && a.tag.until <= t) a.tag = null;
     if (a.alpha < 1 && a.alphaUntil <= t) a.alpha = 1;
     if (a.diedAt >= 0 && t >= a.backAt) {
       a.hp = a.max;
@@ -402,7 +420,7 @@ export class RangeSim {
     if (a.pos[0] < -300) a.vel[0] = Math.max(0, a.vel[0]);
   }
 
-  /** slow: back and forth across the range at the slowed speed, then a second at full, then home */
+  /** slow: across the range at full speed for a moment, at the slowed speed, at full again, then home */
   private pacing(a: Actor, frozen: boolean) {
     const p = a.pace!;
     const back = a.team === "theirs" ? 180 : 0;
@@ -417,7 +435,7 @@ export class RangeSim {
     else if (a.pos[1] < a.home[1] - 80) p.dir = 1;
     a.yaw = p.dir > 0 ? 90 : -90;
     a.vel[0] = 0;
-    a.vel[1] = p.dir * RUN * (this.t < p.slow ? p.by : 1);
+    a.vel[1] = p.dir * RUN * (this.t >= p.from && this.t < p.slow ? p.by : 1);
   }
   /** lsab_slow: seconds, times the speed */
   private slow(a: Actor, time: number, by: number) {
@@ -425,10 +443,19 @@ export class RangeSim {
     by = Math.max(0.05, Math.min(1, by));
     if (a === this.me || a.frozen > this.t) return;
     // (shown for 4 seconds at most)
-    const slow = this.t + Math.min(time, 4);
-    a.pace = { slow, by, until: slow + 1, dir: a.pace?.dir ?? 1 };
+    // (a class's enemy runs first, so it's seen to slow down)
+    const from = this.t + (this.setup.cls && !a.pace ? 0.7 : 0), slow = from + Math.min(time, 4);
+    a.pace = { from, slow, by, until: slow + 1, dir: a.pace?.dir ?? 1 };
+    if (this.setup.cls) {
+      this.tag(a, "slow", time, { pct: Math.round(by * 100) }, from);
+      this.later(from - this.t, () => (a.shell = { rgb: [60, 130, 255], until: slow }));
+    }
   }
 
+  /** said over its head for as long as it lasts (4 seconds at most) */
+  private tag(a: Actor | undefined, key: string, secs: number, vars: Record<string, string | number> = {}, from = this.t) {
+    if (a && this.setup.cls) a.tag = { key, vars, from, until: from + Math.max(1.2, Math.min(secs, 4)) };
+  }
   private hop(a: Actor, up: number) {
     a.vel[2] = up;
     a.ground = false;
@@ -1135,6 +1162,7 @@ export class RangeSim {
       case "knockback":
         if (!tg || tg.hp <= 0) return false;
         push(tg, cls ? add(me.pos, [0, 0, MID]) : pos, b.a, b.b);
+        this.tag(tg, "knockback", 1.5);
         say();
         return true;
       case "boost": {
@@ -1151,6 +1179,7 @@ export class RangeSim {
         if (!a || a.hp <= 0) return false;
         a.vel = unit(sub(b.flag ? pos : add(me.pos, [0, 0, MID]), add(a.pos, [0, 0, MID]))).map((x) => x * b.a) as V3;
         a.ground = a.pos[2] <= 0 && a.vel[2] <= 0;
+        if (a !== me) this.tag(a, "pull", 1.5);
         say();
         return true;
       }
@@ -1169,6 +1198,7 @@ export class RangeSim {
       case "freeze":
         if (!alive) return false;
         this.freeze(who!, b.a);
+        this.tag(who!, "freeze", b.a);
         say({ secs: b.a });
         return true;
       case "slow":
@@ -1184,11 +1214,13 @@ export class RangeSim {
       case "poison":
         if (!alive) return false;
         this.dot(who!, b.kind, b.a, b.b);
+        this.tag(who!, b.kind, b.b);
         say({ dps: b.a, secs: b.b });
         return true;
       case "heal":
         if (!alive) return false;
         say({ n: b.a });
+        this.tag(who!, "heal", b.b > 0 ? b.b : 1.5);
         if (b.b > 0) this.dot(who!, "heal", b.a, b.b);
         else return this.heal(who!, b.a, cls ? (b.c !== 100 ? b.c : Math.max(who!.max, 100)) : b.c > 0 ? b.c : 100);
         return true;
@@ -1218,6 +1250,7 @@ export class RangeSim {
           const a = who!, was = a.gravity;
           a.gravity = Math.max(0.05, Math.min(4, b.a));
           this.later(b.b, () => (a.gravity = was));
+          this.tag(a, "gravity", b.b, { pct: Math.round(b.a * 100) });
           if (a.ground && a === me) this.later(0.2, () => this.hop(a, JUMP * Math.sqrt(this.setup.cls?.jump ?? 1)));
         }
         say({ pct: Math.round(b.a * 100), secs: b.b });
@@ -1225,6 +1258,9 @@ export class RangeSim {
       case "shield":
         this.shield = { until: this.t + b.a, block: Math.max(0, Math.min(1, b.b)) };
         say({ pct: Math.round(b.b * 100), secs: b.a });
+        this.tag(me, "shield", b.a, { pct: Math.round(b.b * 100) });
+        // (the one who shoots, in the picture)
+        if (cls && this.target.hp > 0) this.step2(this.target, 170);
         if (b.c > 0) this.note("deflects");
         // a shot from the front, so what it takes off is seen (the game draws nothing)
         this.later(Math.min(0.6, b.a * 0.5), () => {
@@ -1248,11 +1284,13 @@ export class RangeSim {
         return true;
       case "steal_ammo":
         if (!alive || who === me) return false;
+        this.tag(who!, "steal_ammo", 2, { n: Math.round(b.a) });
         say({ n: Math.round(b.a) });
         return true;
       case "mark":
         if (!alive) return false;
         who!.shell = { rgb: b.rgb, until: this.t + b.a };
+        this.tag(who!, "mark", b.a);
         say({ secs: b.a });
         return true;
       case "damage":
@@ -1282,6 +1320,7 @@ export class RangeSim {
         return true;
       case "jetpack":
         this.jet = { force: Math.max(50, Math.min(1500, b.a)), until: this.t + Math.max(0.1, Math.min(10, b.b)) };
+        this.tag(me, "jetpack", b.b);
         say({ secs: b.b });
         return true;
       case "speed":
@@ -1290,6 +1329,7 @@ export class RangeSim {
         if (cls && on === "self") {
           this.speedUp = { until: this.t + b.a, by: Math.max(0.1, Math.min(3, b.b)) };
           this.race();
+          this.tag(me, "speed", b.a, { pct: Math.round(b.b * 100) });
         }
         return true;
       case "invisible":
@@ -1297,19 +1337,33 @@ export class RangeSim {
         who!.alpha = Math.max(0, Math.min(255, b.b)) / 255;
         // (seen here for 4 seconds at most)
         who!.alphaUntil = this.t + Math.min(b.a, 4);
+        this.tag(who!, "invisible", b.a, { pct: Math.round((b.b / 255) * 100) });
         say({ pct: Math.round((b.b / 255) * 100), secs: b.a });
         return true;
       case "power":
         if (!alive) return false;
         if (who === me) this.power = { until: this.t + b.a, mult: b.b };
+        this.tag(who!, "power", b.a, { mult: b.b });
+        // a hit, so it's seen what it comes to
+        if (cls && who === me && this.target.hp > 0) {
+          this.step2(this.target, 170);
+          this.later(0.8, () => {
+            const at = add(this.target.pos, [0, 0, 50]);
+            this.out.push({ t: "tracer", at: add(me.pos, [14, 0, 50]), to: at });
+            // (a 20 damage hit)
+            this.hurt(this.target, 20 * Math.max(0, b.b), at, "chest", null);
+          });
+        }
         say({ mult: b.b, secs: b.a });
         return true;
       case "armor":
         if (!alive) return false;
+        this.tag(who!, "armor", 2, { n: b.a });
         say({ n: b.a, max: b.c > 0 ? b.c : 100 });
         return true;
       case "ammo":
         if (!alive) return false;
+        this.tag(who!, "ammo", 2);
         say({ n: b.a });
         return true;
       case "double_jump":
@@ -1321,6 +1375,7 @@ export class RangeSim {
       case "wall_climb":
         say({ n: b.a });
         if (b.b > 0) this.note("lasts", { secs: b.b }, b.kind);
+        this.tag(me, "wall_climb", 1.5);
         this.showClimb(Math.max(50, Math.min(800, b.a)));
         return true;
       case "aura":
@@ -1334,8 +1389,10 @@ export class RangeSim {
         if (cls) this.step2(this.target, Math.min(b.a * 0.6, 160));
         for (const a of this.actors) if (a.team === "theirs" && a.hp > 0 && len(sub(a.pos, me.pos)) <= b.a) {
           k++;
-          if (b.b <= 0.05) this.freeze(a, b.c);
-          else this.slow(a, b.c, b.b);
+          if (b.b <= 0.05) {
+            this.freeze(a, b.c);
+            this.tag(a, "freeze", b.c);
+          } else this.slow(a, b.c, b.b);
         }
         this.note(b.b <= 0.05 ? "did.screamFreeze" : "did.scream", { n: k, pct: Math.round(b.b * 100), secs: b.c, r: b.a }, "scream");
         return k > 0;
@@ -1392,7 +1449,7 @@ export class RangeSim {
   private race() {
     const c = this.setup.cls!;
     this.home();
-    const me = this.me, stock = this.actors.find((a) => a.role === "stock")!;
+    const me = this.me, stock = this.actors.find((a) => a.role === "stock");
     const t0 = this.t, run = () => {
       const far = this.setup.dist - 60;
       let left = 2;
@@ -1408,17 +1465,18 @@ export class RangeSim {
         };
         watch();
       };
+      if (!stock) left = 1;
       go(me, RUN * c.speed, "me");
-      go(stock, RUN, "stock");
+      if (stock) go(stock, RUN, "stock");
     };
     run();
   }
   private bothJump() {
     const c = this.setup.cls!;
     this.home();
-    const me = this.me, stock = this.actors.find((a) => a.role === "stock")!;
+    const me = this.me, stock = this.actors.find((a) => a.role === "stock");
     this.hop(me, JUMP * Math.sqrt(Math.max(0, c.jump)));
-    this.hop(stock, JUMP);
+    if (stock) this.hop(stock, JUMP);
     this.note("jumpBoth", { mine: Math.round((45 * c.jump) / Math.max(c.gravity, 0.01)), stock: 45 });
   }
   /** the same three 30 damage hits (the last in the head) and a blast's push, for the class and the stock
@@ -1426,8 +1484,9 @@ export class RangeSim {
   private getShot() {
     const c = this.setup.cls!;
     this.home();
-    const me = this.me, stock = this.actors.find((a) => a.role === "stock")!;
+    const me = this.me, stock = this.actors.find((a) => a.role === "stock");
     me.hp = me.max;
+    if (!stock) return;
     stock.hp = stock.max;
     this.armor = c.armor ?? 0;
     const hit = (a: Actor, dmg: number, part: string, at: number) => this.later(at, () => {
@@ -1487,9 +1546,32 @@ export class RangeSim {
     };
     hold();
   }
+  /** everyone as they were, before something is played: nobody hurt, slowed or dead from the last time
+   *  (the class itself hurt, when it's about to heal) */
+  private fresh(list: Ab[]) {
+    if (!this.setup.alone) return;
+    this.friend = list.some((b) => b.kind === "aura" && !b.flag && b.a > 0);
+    this.versus = list.some((b) => b.kind === "speed" && b.flag);
+    const hurt = this.friend || list.some((b) => ["heal", "lifesteal"].includes(b.kind));
+    for (const a of this.actors) {
+      a.hp = a === this.me ? (hurt ? Math.round(a.max * 0.4) : a.max) : a.role === "extra" ? 40 : a.max;
+      a.pos = [...a.home];
+      a.vel = [0, 0, 0];
+      a.yaw = a.team === "theirs" ? 180 : 0;
+      a.ground = true;
+      a.gravity = a === this.me ? this.setup.cls!.gravity : 1;
+      a.run = a.frozen = 0;
+      a.alpha = 1;
+      a.diedAt = -1;
+      a.dots = [];
+      a.pace = a.shell = a.tag = null;
+    }
+    this.hook = this.jet = this.aura = this.shield = this.power = this.speedUp = null;
+  }
   private ability(i: number) {
     const a = this.setup.cls!.abilities[i];
     if (!a) return;
+    this.fresh(parseBehaviors(a.behaviors));
     // the enemy back where it stands
     const tg = this.target;
     if (tg.hp > 0) tg.pos = [...tg.home];
@@ -1497,7 +1579,7 @@ export class RangeSim {
     const moves = list.some((b) => ["dash", "speed", "grapple", "pull", "boost", "jetpack", "teleport", "double_jump", "wall_climb", "gravity"].includes(b.kind));
     if (moves) this.home();
     // one that's aimed at somebody: the enemy near enough to see both
-    if (tg.hp > 0 && list.some((b) => ["freeze", "slow", "burn", "poison", "mark", "knockback", "damage", "explode", "lifesteal", "steal_ammo"].includes(b.kind) && !b.flag)) this.step2(tg, 170);
+    if (tg.hp > 0 && list.some((b) => ["freeze", "slow", "burn", "poison", "mark", "knockback", "damage", "explode", "lifesteal", "steal_ammo", "pull", "gravity", "invisible", "speed"].includes(b.kind) && !b.flag)) this.step2(tg, 170);
     const { at, hit } = this.aimEnd();
     // (Not now: nothing to do, not spent)
     let ran = 0;
@@ -1516,6 +1598,7 @@ export class RangeSim {
     else this.later(0.5, () => this.homeSoon());
   }
   private classTrigger(trg: string) {
+    this.fresh(parseBehaviors(this.setup.cls!.triggers[`on_${trg}`]));
     // (at the class's own middle; whoever it hit, killed or was hurt by is the target)
     const hit = trg === "spawn" || trg === "timer" ? 0 : this.target.id;
     let ran = 0;
@@ -1525,4 +1608,39 @@ export class RangeSim {
     this.playFx(parseFx(this.setup.cls!.triggers[`fx_${trg}`]), o, o, [0, 0, 1], { target: hit });
     if (!ran) this.note("nothingNow");
   }
+}
+
+/** How a class's range looks at what was pressed: from the side along the way it moves, at both people,
+ *  from above at what's around it, or close; and everywhere anyone gets to, to have it all in the
+ *  picture (found by playing it through once, unseen). */
+export type Shot = { kind: "move" | "enemy" | "area" | "close"; points: V3[]; /** the class's own way */ path: V3[] };
+const AREA = new Set(["aura", "scream"]), ENEMY = new Set(["freeze", "slow", "burn", "poison", "mark", "knockback", "damage", "explode", "lifesteal", "steal_ammo", "shield", "power"]), MOVES = new Set(["dash", "speed", "grapple", "pull", "boost", "jetpack", "teleport", "double_jump", "wall_climb", "gravity"]);
+export function shotOf(setup: Setup, act: Act): Shot {
+  const cls = setup.cls!;
+  const list = parseBehaviors(act.startsWith("ability") ? cls.abilities[Number(act.slice(7)) - 1]?.behaviors : cls.triggers[`on_${act.slice(8)}`]);
+  const has = (k: Set<string>) => list.some((b) => k.has(b.kind));
+  const kind = act === "race" || act === "jump" || act === "shot" ? "move" : has(AREA) ? "area" : has(MOVES) ? "move" : has(ENEMY) ? "enemy" : "close";
+  const s = new RangeSim(setup);
+  s.act(act);
+  const points: V3[] = [], path: V3[] = [];
+  let was: V3 = [...s.me.pos];
+  for (let t = 0; t < 4 && (t < 0.2 || s.busy); t += 0.05) {
+    const me = s.me;
+    // (put back where it started: it's over)
+    if (t > 0.5 && len(sub(me.pos, was)) > 60 && len(sub(me.pos, me.home)) < 1) break;
+    was = [...me.pos];
+    path.push(add(me.pos, [0, 0, MID]));
+    for (const a of s.actors) {
+      const there = a === me || (a.role === "stock" ? s.versus || !setup.alone : a.role === "extra" ? s.friend || !setup.alone : !!a.tag || a.hp < a.max || a.pos[0] !== a.home[0]);
+      if (there) points.push([...a.pos], add(a.pos, [0, 0, 78]));
+    }
+    s.advance(0.05);
+    s.out.length = 0;
+  }
+  // an aura's or a scream's reach, as far as it helps
+  if (kind === "area") for (const b of list.filter((x) => AREA.has(x.kind))) {
+    const r = Math.min(260, b.kind === "aura" ? b.c : b.a);
+    for (let i = 0; i < 12; i++) points.push([Math.cos((i / 6) * Math.PI) * r, Math.sin((i / 6) * Math.PI) * r, 0]);
+  }
+  return { kind, points, path };
 }

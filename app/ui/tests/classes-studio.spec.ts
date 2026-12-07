@@ -1,6 +1,6 @@
-// Class Studio (docs/CLASSES.md, beta): make a class with a custom weapon and an ability and save
-// it, the player-model check (missing hit groups are errors, missing animations notes), the
-// visualizer, the Modes tab, Send to servers, the publish page and Remix, and an uninstall the app
+// Class Studio (docs/CLASSES.md, docs/notes/CLASS-STUDIO.md, beta): make a class with a custom weapon
+// and an ability and save it, the player-model check (missing hit groups are errors, missing
+// animations notes), the charts, a mode's class list, Send to servers, the publish page and Remix, and an uninstall the app
 // refuses because something still uses the class. Every route is faked (the shapes are
 // tools/classes.rs, classviz.rs, classsend.rs and classkind.rs), so it runs with Vite alone.
 // Screenshots of every view in test-results/ at both window sizes.
@@ -141,38 +141,55 @@ async function fake(page: Page) {
   return seen;
 }
 
+const tab = (page: Page, name: string) => page.getByRole("tab", { name }).click();
+const menu = async (page: Page, item: string) => {
+  await page.getByRole("button", { name: "Options" }).click();
+  await page.getByRole("menuitem", { name: item }).click();
+};
+const pick = async (page: Page, name: RegExp) => {
+  const card = page.getByRole("option", { name }).first();
+  // (a small window has the cards behind the class's own button)
+  if (!(await card.isVisible())) await page.locator(".cl-switch").click();
+  await card.click();
+};
+const ready = (page: Page) => expect(page.getByRole("tablist", { name: "Steps" })).toBeVisible({ timeout: 20_000 });
+
 test("make a class with a custom weapon and an ability, and save it", async ({ page }, info) => {
   const errors = noErrors(page);
   const seen = await fake(page);
   await page.goto("/tools-dev.html?open=classes");
-  await expect(page.getByRole("option", { name: /Scout/ }).first()).toBeVisible({ timeout: 20_000 });
-  await expect(page.getByText(/In beta: keep copies/)).toBeVisible();
-  await page.screenshot({ path: info.outputPath("classes-list.png"), fullPage: false });
-  await page.getByRole("button", { name: "New class…" }).click();
+  await ready(page);
+  await page.screenshot({ path: info.outputPath("classes-list.png") });
+  const fresh = page.getByRole("button", { name: "+ New class" });
+  if (!(await fresh.isVisible())) await page.locator(".cl-switch").click();
+  await fresh.click();
   await page.locator('[data-starter="_blank"]').click();
-  await page.getByRole("alertdialog").getByRole("button", { name: "Make" }).click();
-  await expect(page.getByRole("option", { name: /my_class/ })).toBeVisible();
+  // it's there at once, its name ready to be typed
+  await expect(page.getByRole("textbox", { name: "Name", exact: true })).toBeFocused();
   // a custom weapon to start with
-  await page.getByRole("combobox", { name: "Starting weapon 1" }).selectOption("lsw:plasma");
-  await expect(page.getByRole("combobox", { name: "Starting weapon 2" })).toBeVisible();
-  // ability 1: a dash on the flashlight key
-  const ab = page.locator('[data-section="cl-ability1"]');
-  await ab.locator('[data-preset="dash"]').click();
-  await expect(ab.getByRole("textbox", { name: "Ability 1 name" })).toHaveValue("Dash");
-  await ab.getByRole("button", { name: /Fine-tune it/ }).click();
-  await expect(ab.getByRole("combobox", { name: "Power" })).toHaveValue("dash");
-  await ab.getByRole("button", { name: "Add an effect to ability 1" }).click();
-  await ab.scrollIntoViewIfNeeded();
-  await page.screenshot({ path: info.outputPath("classes-ability.png"), fullPage: false });
-  const save = page.getByRole("button", { name: "Save", exact: true });
-  await save.click();
-  await expect(page.getByRole("button", { name: /Saving…/ })).toBeVisible();
+  await tab(page, "Weapons");
+  await page.getByRole("button", { name: "+ Add a weapon" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Plasma rifle" }).click();
+  await expect(page.locator(".cl-loadout li")).toHaveText(/Plasma rifle\s*Yours/);
+  // a dash on the flashlight key
+  await tab(page, "Abilities");
+  await page.locator('[data-slot="1"]').click();
+  await page.locator('[data-preset="dash"]').click();
+  const slot1 = page.locator('[data-slot="1"]');
+  await expect(slot1).toContainText("F, the flashlight key");
+  await expect(slot1).toContainText("every 6 s");
+  await slot1.getByRole("slider", { name: "Power" }).fill("900");
+  await slot1.getByText("More", { exact: true }).click();
+  await expect(slot1.getByRole("combobox", { name: "Power" })).toHaveValue("dash");
+  await slot1.getByRole("button", { name: "Add an effect to ability 1" }).click();
+  await page.screenshot({ path: info.outputPath("classes-ability.png") });
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.locator(".tl-actionbar").getByRole("button", { name: /Saving…/ })).toBeVisible();
   await expect(page.getByText("Saved 3 classes.")).toBeVisible();
   const body = seen.save[0] as { classes: ReturnType<typeof cls>[] };
   const mine = body.classes.find((c) => c.name === "my_class")!;
   expect(mine.weapons).toBe("lsw:plasma");
-  expect(mine.abilities[0]).toMatchObject({ name: "Dash", key: "flashlight" });
-  expect(mine.abilities[0].behaviors).toMatch(/^dash/);
+  expect(mine.abilities[0]).toMatchObject({ name: "Dash", key: "flashlight", behaviors: "dash force=900 up=120" });
   expect(mine.abilities[0].fx).toMatch(/^trail .*\| sparks/);
   await noWiderThanWindow(page);
   expect(errors).toEqual([]);
@@ -182,64 +199,69 @@ test("the model check: missing hit groups are errors, missing animations notes",
   const errors = noErrors(page);
   await fake(page);
   await page.goto("/tools-dev.html?open=classes");
-  await page.getByRole("option", { name: /Scout/ }).first().click();
+  await ready(page);
   const check = page.getByTestId("cl-model-check");
+  // as a T: no model of its own for T, the class's own (broken) one
   await expect(check.locator(".cs-error")).toContainText("has no hitboxes for: head, chest");
   await expect(check.locator(".cs-warning")).toContainText("ref_aim_knife");
-  await check.scrollIntoViewIfNeeded();
-  await page.screenshot({ path: info.outputPath("classes-model.png"), fullPage: false });
+  await page.screenshot({ path: info.outputPath("classes-model.png") });
   // as a CT: its own model, all hit groups there, one animation missing (a note only)
-  await page.getByRole("radio", { name: "As a CT" }).or(page.getByRole("button", { name: "As a CT" })).first().click();
-  await expect(check.locator(".cs-error")).toHaveCount(0);
-  await expect(check).toContainText("Every hit group is there");
+  await page.getByRole("button", { name: "As a CT" }).click();
   await expect(check.locator(".cs-warning")).toContainText("crouch_aim_c4");
-  // as a T: no model of its own for T, the class's own (broken) one
-  await page.getByRole("radio", { name: "As a T" }).or(page.getByRole("button", { name: "As a T" })).first().click();
-  await expect(check.locator(".cs-error")).toBeVisible();
-  // a class with no model: the team's stock model, nothing to check
-  await page.getByRole("option", { name: /Tank/ }).first().click();
-  await expect(page.getByText(/Looks like its team's normal players/)).toBeVisible();
+  await expect(check.locator(".cs-error")).toHaveCount(0);
+  // a class with no model: a normal player's, nothing to check
+  await pick(page, /Tank/);
+  await expect(page.getByRole("radio", { name: "Normal player" })).toBeChecked();
+  await expect(check).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
-test("the visualizer: stat bars against a stock player and the ability timeline", async ({ page }, info) => {
+test("the charts: stats against a stock player, and the ability timeline", async ({ page }, info) => {
   const errors = noErrors(page);
   await fake(page);
   await page.goto("/tools-dev.html?open=classes");
-  await page.getByRole("option", { name: /Scout/ }).first().click();
-  await page.getByRole("radio", { name: "Compare" }).or(page.getByRole("button", { name: "Compare", exact: true })).first().click();
+  await ready(page);
+  await tab(page, "Stats");
+  const panel = page.getByRole("tabpanel");
+  await panel.locator(".cl-more > summary").click();
   await expect(page.getByRole("img", { name: /Speed with a knife: Scout 288, a stock player 250/ })).toBeVisible();
-  await expect(page.getByRole("img", { name: /Effective health/ })).toBeVisible();
-  await expect(page.getByText(/Scout runs 287.5 with a knife/)).toBeVisible();
-  await page.getByRole("img", { name: /Effective health/ }).scrollIntoViewIfNeeded();
   await page.getByRole("img", { name: /Effective health/ }).hover();
   await expect(page.getByRole("status").filter({ hasText: /Effective health/ })).toBeVisible();
-  await page.screenshot({ path: info.outputPath("classes-stats.png"), fullPage: false });
+  await page.screenshot({ path: info.outputPath("classes-stats.png") });
   await page.getByRole("button", { name: "Show a table" }).click();
-  await expect(page.locator(".ws-show table").first()).toContainText("Stock player");
-  await page.getByRole("radio", { name: "Ability timing" }).or(page.getByRole("button", { name: "Ability timing", exact: true })).first().click();
+  await expect(panel.locator("table").first()).toContainText("Stock player");
+  await tab(page, "Abilities");
+  await panel.getByText("Timing", { exact: true }).click();
   await expect(page.getByRole("img", { name: /Over 60 s: Dash 10 uses, Shield 2 uses/ })).toBeVisible();
-  await page.screenshot({ path: info.outputPath("classes-timeline.png"), fullPage: false });
   await noWiderThanWindow(page);
   expect(errors).toEqual([]);
 });
 
-test("the Modes tab saves a mode's classes", async ({ page }, info) => {
+test("a mode's class list: which classes, who may pick each, how players get one", async ({ page }, info) => {
   const errors = noErrors(page);
   const seen = await fake(page);
   await page.goto("/tools-dev.html?open=classes");
-  await page.getByRole("radio", { name: "Modes" }).or(page.getByRole("button", { name: "Modes", exact: true })).first().click();
-  await expect(page.getByText(/Check the classes players can have/)).toBeVisible();
-  await page.getByRole("checkbox", { name: "Offer Scout" }).check();
-  await page.getByRole("combobox", { name: "Team for Scout" }).selectOption("t");
-  await page.getByRole("radio", { name: "By team" }).or(page.getByRole("button", { name: "By team" })).first().click();
-  await page.getByRole("radio", { name: "Each round" }).or(page.getByRole("button", { name: "Each round" })).first().click();
-  await page.screenshot({ path: info.outputPath("classes-modes.png"), fullPage: false });
-  await page.getByRole("button", { name: "Save", exact: true }).click();
-  await expect(page.getByRole("button", { name: /Saving…/ })).toBeVisible();
+  await ready(page);
+  await tab(page, "Where");
+  await page.getByRole("button", { name: "+ Add a mode" }).click();
+  await page.getByRole("menuitem", { name: "Classic" }).click();
+  await expect(page.getByText("Everyone can pick it in Classic.")).toBeVisible();
+  expect(seen.modes[0]).toEqual({ mode: "classic", pick: "menu", when: "spawn", change: "next", classes: [{ class: "scout", team: "any" }], reset: false });
+  await page.getByRole("button", { name: "Change how Classic gives out classes" }).click();
+  const sheet = page.getByRole("dialog");
+  await sheet.getByRole("checkbox", { name: "Tank in this mode" }).check();
+  await sheet.getByRole("combobox", { name: "Who may pick Scout" }).selectOption("t");
+  await sheet.getByRole("button", { name: "By team" }).click();
+  await sheet.getByRole("button", { name: "Each round" }).click();
+  await page.screenshot({ path: info.outputPath("classes-modes.png") });
+  await sheet.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText("Saved Classic's classes.")).toBeVisible();
-  expect(seen.modes[0]).toEqual({ mode: "classic", pick: "team", when: "round", change: "next", classes: [{ class: "scout", team: "t" }], reset: false });
-  await expect(page.getByRole("option", { name: /Classic/ })).toContainText("Offers 1 class");
+  expect(seen.modes[1]).toEqual({ mode: "classic", pick: "team", when: "round", change: "next", classes: [{ class: "scout", team: "t" }, { class: "tank", team: "any" }], reset: false });
+  await sheet.getByRole("button", { name: "Close" }).click();
+  await expect(page.locator(".cl-on li")).toContainText("Only Terrorists in this mode.");
+  await page.getByRole("button", { name: "Take it out of Classic" }).click();
+  await expect(page.getByText("Nobody can pick it yet.")).toBeVisible();
+  expect(seen.modes[2]).toMatchObject({ mode: "classic", classes: [{ class: "tank", team: "any" }] });
   await noWiderThanWindow(page);
   expect(errors).toEqual([]);
 });
@@ -248,8 +270,8 @@ test("send to servers", async ({ page }, info) => {
   const errors = noErrors(page);
   const seen = await fake(page);
   await page.goto("/tools-dev.html?open=classes");
-  await page.getByRole("option", { name: /Scout/ }).first().click();
-  await page.getByRole("button", { name: "Send to servers…" }).click();
+  await ready(page);
+  await menu(page, "Send to servers…");
   const sheet = page.getByRole("dialog", { name: "Send my classes to…" });
   await expect(sheet).toContainText("Changed here");
   await sheet.getByRole("checkbox", { name: /My pub/ }).check();
@@ -266,17 +288,20 @@ test("Share opens the publish page; an installed class is read only with Remix",
   const errors = noErrors(page);
   const seen = await fake(page);
   await page.goto("/tools-dev.html?open=classes");
-  // an installed one: read only, Remix makes your own copy
-  await page.getByRole("option", { name: /Ninja/ }).click();
-  await expect(page.getByText(/From the community/).first()).toBeVisible();
-  await expect(page.locator(".ws-traits fieldset.ws-form")).toHaveAttribute("disabled", "");
-  await page.getByRole("button", { name: "Remix" }).click();
+  await ready(page);
+  // an installed one: read only (its More still opens), and your own copy of it is one click away
+  await pick(page, /Ninja/);
+  await expect(page.getByText("Installed from Community.")).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Name", exact: true })).toBeDisabled();
+  await page.locator(".cl-more > summary").first().click();
+  await expect(page.getByText("Look as a CT")).toBeVisible();
+  await page.getByRole("button", { name: "Make my copy" }).click();
   await expect(page.getByText(/Made ninja, your own copy of gb42_ninja/)).toBeVisible();
   expect(seen.remix[0]).toEqual({ name: "gb42_ninja", to: "" });
-  await expect(page.getByRole("listbox", { name: "Classes" }).getByRole("option", { name: /ninja/ })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("textbox", { name: "Name", exact: true })).toBeEnabled();
   // Share: the class's publish page
-  await page.getByRole("listbox", { name: "Classes" }).getByRole("option", { name: /Scout/ }).click();
-  await page.getByRole("button", { name: "Share" }).click();
+  await pick(page, /Scout/);
+  await menu(page, "Share…");
   const pub = page.getByTestId("cm-pub-class");
   await expect(pub).toContainText("models/player/broken/broken.mdl", { timeout: 30_000 });
   await expect(pub).toContainText("plasma");
@@ -326,56 +351,102 @@ test("an uninstall is refused while a mode still uses the class, naming it", asy
   expect(errors).toEqual([]);
 });
 
-test("the range: abilities play on the model, with their cooldown; run and jump against a stock player", async ({ page }, info) => {
+test("the picture: abilities play, run and jump against a normal player, what it's about on each tab", async ({ page }, info) => {
   const errors = noErrors(page);
   await fake(page);
   await fakeModels(page);
   await page.goto("/tools-dev.html?open=classes");
-  await page.getByRole("option", { name: /Scout/ }).first().click();
+  await ready(page);
   const range = page.getByTestId("range");
   await expect(range).toBeVisible({ timeout: 20_000 });
   await expect(page.locator(".rg-wait")).toHaveCount(0);
-  const dash = range.getByRole("button", { name: /Play Dash/ });
-  await dash.click();
+  await tab(page, "Abilities");
+  await expect(range.getByRole("button", { name: "Replay" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Play Dash" }).click();
   await expect(range.getByRole("status")).toContainText("Dash: pushed forward at 700 units a second.");
-  await expect(dash).toBeDisabled();
-  await expect(dash).toContainText(/ready in \d s/);
+  await expect(range.getByRole("button", { name: "Replay" })).toBeVisible();
   await page.screenshot({ path: info.outputPath("classes-range.png") });
   await range.getByRole("button", { name: "Reset" }).click();
-  await expect(dash).toBeEnabled();
-  await range.getByRole("button", { name: "Run", exact: true }).click();
+  await tab(page, "Stats");
+  await range.getByRole("button", { name: "Race a normal player" }).click();
   await expect(range.getByRole("status")).toContainText(/This class ran 9 m in/);
   await expect(range.getByRole("status")).toContainText(/The stock player ran 9 m in/);
   await range.getByRole("button", { name: "Jump", exact: true }).click();
   await expect(range.getByRole("status")).toContainText(/a stock player 45/);
-  await expect(page.locator(".rg-view")).toHaveAttribute("data-state", "idle", { timeout: 20_000 });
-  // nothing sticks out of the preview panel, the charts included
-  await page.getByRole("radio", { name: "Compare" }).or(page.getByRole("button", { name: "Compare", exact: true })).first().click();
-  await expect(page.getByRole("img", { name: /Effective health/ })).toBeVisible();
-  expect(await page.locator(".ws-show").evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(1);
+  await tab(page, "Weapons");
+  await expect(range.getByRole("status")).toHaveText("Spawns with Knife, USP");
+  await tab(page, "Where");
+  await expect(page.getByRole("img", { name: /The menu players pick a class from: Scout/ })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
-test("the range: slow runs an enemy at the speed and time asked; explode hurts by its radius and not its owner", async ({ page }) => {
+test("the picture: slow runs an enemy at the speed and time asked; explode hurts by its radius and not its owner", async ({ page }) => {
   const errors = noErrors(page);
   await fake(page);
   await fakeModels(page);
   const wizard = cls("wizard", { display: "Wizard", abilities: [slot("flashlight", { behaviors: "slow time=3 factor=0.4", name: "Chill", cd: 0 }), slot("nightvision", { behaviors: "explode radius=150 damage=80", name: "Blast", cd: 0 }), slot("spray")], triggers: { on_death: "explode radius=200 damage=60" } });
   await page.route("**/api/tools/classes", (r) => json(r, { ...status(), classes: [wizard] }));
   await page.goto("/tools-dev.html?open=classes");
-  await page.getByRole("option", { name: /Wizard/ }).first().click();
+  await ready(page);
+  await tab(page, "Abilities");
   const range = page.getByTestId("range");
   await expect(page.locator(".rg-wait")).toHaveCount(0);
-  await range.getByRole("button", { name: /Play Chill/ }).click();
-  await expect(range.getByRole("status")).toContainText("runs at 40 % speed for 3 s");
+  await page.getByRole("button", { name: "Play Chill" }).click();
+  await expect(range.getByRole("status")).toContainText("slowed to 40% speed for 3 s");
   await expect(page.locator(".rg-view")).toHaveAttribute("data-state", "idle", { timeout: 20_000 });
-  await range.getByRole("button", { name: /Play Blast/ }).click();
+  await page.getByRole("button", { name: "Play Blast" }).click();
   await expect(range.getByRole("status")).toContainText("Blast radius 150 units");
-  await expect(page.locator(".rg-num")).toHaveCount(1);
+  await expect(page.locator(".rg-num:not([hidden])")).toHaveCount(1);
   await expect(page.locator(".rg-view")).toHaveAttribute("data-state", "idle", { timeout: 20_000 });
   // at the class itself: the enemy near is hurt, the class isn't
-  await range.getByRole("button", { name: "Death trigger" }).click();
+  await page.getByText("Happens by itself").click();
+  await page.getByRole("button", { name: "Play it in the preview", exact: true }).last().click();
   await expect(range.getByRole("status")).toContainText("Blast radius 200 units");
-  await expect(page.locator(".rg-num")).toHaveCount(1);
+  await expect(page.locator(".rg-num:not([hidden])")).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
+
+test("the picture: each kind of ability has its shot, with what happens in it and said over their head", async ({ page }) => {
+  const errors = noErrors(page);
+  await fake(page);
+  await fakeModels(page);
+  const of = (i: number, behaviors: string, name: string) => slot(["flashlight", "nightvision", "spray"][i], { behaviors, name, cd: 0 });
+  const one = cls("one", { display: "One", abilities: [of(0, "dash force=700 up=120", "Dash"), of(1, "slow time=3 factor=0.4", "Chill"), of(2, "scream radius=300 time=2 factor=0.3", "Scream")] });
+  const two = cls("two", { display: "Two", abilities: [of(0, "speed factor=1.4 time=4 who=self", "Sprint"), of(1, "aura hps=5 radius=250 time=8 who=team", "Aura"), of(2, "invisible time=5 alpha=40 who=self", "Fade")] });
+  await page.route("**/api/tools/classes", (r) => json(r, { ...status(), classes: [one, two], installed: [] }));
+  await page.goto("/tools-dev.html?open=classes");
+  await ready(page);
+  await expect(page.locator(".rg-wait")).toHaveCount(0);
+  const view = page.locator(".rg-view"), tag = page.locator(".rg-tag:visible");
+  for (const [who, list] of [["One", [["Dash", "move", ""], ["Chill", "enemy", "Slowed to 40%"], ["Scream", "area", "Slowed to 30%"]]], ["Two", [["Sprint", "move", "140% speed"], ["Aura", "area", ""], ["Fade", "close", "16% visible"]]]] as [string, string[][]][]) {
+    await pick(page, new RegExp(who));
+    await tab(page, "Abilities");
+    for (const [name, shot, said] of list) {
+      await page.getByRole("button", { name: `Play ${name}`, exact: true }).click();
+      await expect(view).toHaveAttribute("data-shot", shot);
+      await expect(view).toHaveAttribute("data-state", "playing");
+      if (said) {
+        await expect(tag).toHaveText(said);
+        const b = (await tag.boundingBox())!, v = (await view.boundingBox())!;
+        expect(b.x >= v.x - 1 && b.x + b.width <= v.x + v.width + 1 && b.y >= v.y).toBe(true);
+      }
+      await expect(view).toHaveAttribute("data-state", "idle", { timeout: 20_000 });
+    }
+  }
+  // a still camera while it's dashing, and back where it was afterward
+  await pick(page, /One/);
+  await tab(page, "Abilities");
+  await page.waitForTimeout(1500);
+  const cam = async () => (await view.getAttribute("data-cam"))!.split(" ").map(Number);
+  const apart = (a: number[], b: number[]) => Math.hypot(...a.map((x, i) => x - b[i]));
+  const before = await cam();
+  await page.getByRole("button", { name: "Play Dash" }).click();
+  await page.waitForTimeout(900);
+  const a = await cam();
+  await page.waitForTimeout(400);
+  expect(apart(a, await cam())).toBeLessThan(4);
+  expect(apart(before, a)).toBeGreaterThan(50);
+  await expect(view).toHaveAttribute("data-state", "idle", { timeout: 20_000 });
+  expect(apart(before, await cam())).toBeLessThan(3);
   expect(errors).toEqual([]);
 });

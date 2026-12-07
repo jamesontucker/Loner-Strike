@@ -281,6 +281,10 @@ export class FxLayer {
     m.visible = true;
   }
 
+  noDecals() {
+    for (const d of this.decals) d.visible = false;
+  }
+
   explosion(at: V3, scale: number, fps: number, sprite = STOCK.explosion) {
     const sheet = this.sheets.get(sprite);
     const n = sheet.real ? sheet.frames.length : 12;

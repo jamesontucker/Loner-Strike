@@ -7,18 +7,21 @@ import { Stopped, useRevive } from "../assets/context3d";
 import { canDraw } from "../assets/modelMesh";
 import { soundUrl } from "../creatures/creaturesApi";
 import { loadKit, type Kit } from "./kits";
+import { isOn, useLayers } from "./layers";
 import { RangeSim, type Act, type Event, type Setup } from "./sim";
-import { RangeStage, type Kits, type Turned, type View } from "./stage";
+import { RangeStage, type Angle, type Kits, type Turned, type View } from "./stage";
 import { SoundPlayer } from "./sounds";
 import "./range.css";
 import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "range");
 
 export type Paths = { view?: string; gun?: string; me: string; stock?: string; target: string; projs: string[]; item?: string };
-export type Handle = { /** `by: "edit"`: played back by itself after an edit (no sound) */ act: (a: Act, by?: "edit") => void; replay: () => void; reset: () => void };
+export type Handle = { /** `by: "edit"`: played back by itself after an edit (no sound) */ act: (a: Act, by?: "edit") => void; replay: () => void; reset: () => void; /** a class's camera */ angle: (a: Angle) => void };
 export type Note = { id: number; text: string };
 
 const QUIET = new Set(["display", "desc", "summary", "picked", "cost", "ammo_cost", "hud", "modes"]);
+/** a class's camera goes there first (seconds) */
+const LEAD = 0.4;
 /** where each studio's side view was turned to: it stays through edits, other items and tabs */
 const TURNED: Record<string, Turned | null> = {};
 
@@ -70,6 +73,7 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
     if (revive.stopped) return;
     if (!canDraw()) return now.current.onFail();
     const s = new RangeSim(setup);
+    if (setup.cls) s.lead = LEAD;
     sim.current = s;
     // (a canvas of its own each time: one that lost its context can't draw again)
     const canvas = document.createElement("canvas");
@@ -77,6 +81,7 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
     let st: RangeStage;
     try {
       st = new RangeStage(box.current!, canvas, over.current!, kits.current, s, {
+        tag: (k, vars) => tx(`tag.${k}`, vars),
         words: (k, n) => tx(`said.${k}`, { n: n ?? 0 }),
         onNote: say,
         onSound: sound,
@@ -168,6 +173,7 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
   const key = useMemo(() => JSON.stringify(setup, (k, v) => (QUIET.has(k) ? undefined : v)), [setup]);
   const fresh = (seed: number, keepCamera: boolean) => {
     const s = new RangeSim({ ...setup, seed });
+    if (setup.cls) s.lead = LEAD;
     sim.current = s;
     notes.current = [];
     now.current.onNotes([]);
@@ -184,6 +190,9 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
       stage.current?.setView(view);
     }
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+  // a layer switched in the View menu
+  const shown = useLayers();
+  useEffect(() => stage.current?.layersOn(), [shown]);
   useEffect(() => stage.current?.setView(view), [view]);
   useEffect(() => {
     if (stage.current) stage.current.speed = speed;
@@ -197,6 +206,12 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
   useImperativeHandle(ref, () => ({
     act: (a, by) => {
       quiet.current = by === "edit";
+      // (a class's: only what's said about this one)
+      if (setup.cls) {
+        notes.current = [];
+        now.current.onNotes([]);
+      }
+      stage.current?.aim(a);
       sim.current?.act(a);
       stage.current?.wake();
     },
@@ -205,16 +220,19 @@ export const RangeView = forwardRef<Handle, { setup: Setup; paths: Paths; view: 
       const s = sim.current;
       if (!s) return;
       const { seed, list } = s.recorded();
-      fresh(seed, true).play(list);
+      const next = fresh(seed, true);
+      if (list[0]) stage.current?.aim(list[0].act);
+      next.play(list);
       stage.current?.wake();
     },
+    angle: (a) => stage.current?.setAngle(a),
     reset: () => void fresh((sim.current?.setup.seed ?? 1) + 1, true),
   }));
 
   return (
     <div ref={box} className="rg-view" data-state="idle" role="group" aria-label={label}>
       <div ref={over} className="rg-over" aria-hidden="true" />
-      {inset && <span className={`rg-inset rg-inset-${view}`} aria-hidden="true" />}
+      {inset && isOn(place, "inset") && <span className={`rg-inset rg-inset-${view}`} aria-hidden="true" />}
       {revive.stopped && <Stopped onRetry={revive.retry} />}
       {turned && !revive.stopped && (place === "class" || view === "side") && (
         <button type="button" className="btn small v3d-home" onClick={() => stage.current?.resetView()}>
