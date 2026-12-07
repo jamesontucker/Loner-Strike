@@ -16,8 +16,8 @@ use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
-/// The tools that keep drafts ("waves": Creature Studio's Waves part).
-const TOOLS: [&str; 4] = ["studio", "plugins", "creatures", "waves"];
+/// The tools that keep drafts ("waves": Creature Studio's Waves part; "-modes": Weapon and Class Studio's Modes parts).
+const TOOLS: [&str; 8] = ["studio", "plugins", "creatures", "waves", "weapons", "weapon-modes", "classes", "class-modes"];
 /// A Game Mode Studio graph at the node cap is a few MB; plugins are text.
 const MAX_BYTES: usize = 24 << 20;
 

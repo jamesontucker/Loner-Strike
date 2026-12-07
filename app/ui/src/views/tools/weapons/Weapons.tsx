@@ -5,12 +5,13 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useMemo, useState, type KeyboardEvent } from "react";
-import { useDirty, useNav } from "../../../store";
+import { useDirty, useNav, useSaveOnQuit } from "../../../store";
 import { DOCS_URL } from "../../DocsLink";
 import { BusyButton, Info, LoadError, Segmented, useAskText, useConfirm, useToast } from "../../../ui";
 import { Empty, Loading } from "../common";
 import { ActionBar } from "../common/ActionBar";
 import { errorText, useBusy } from "../common/api";
+import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts";
 import { matches, searchWords } from "../common/search";
 import { useToolCrumbs } from "../common/shell";
 import { checkWeapons, giveInGame, liveStatus, plain, saveWeapons, weaponStatus, type Checked, type Problem, type Status, type Weapon, type WeaponRow } from "./weaponsApi";
@@ -83,6 +84,30 @@ export default function Weapons() {
   const installed = status.data?.installed.find((x) => x.name === inst) ?? null;
   const dirty = !!list && !!saved && JSON.stringify(list) !== JSON.stringify(saved);
   useDirty("weapons", dirty);
+  // Save on the way out (QuitGuard), and a recovery copy while it's unsaved (common/drafts.tsx)
+  const draftGame = status.data?.game ?? "";
+  useSaveOnQuit(
+    "weapons",
+    async () => {
+      if (!list) return true;
+      if (numberProblems(list).length) {
+        toast(tx("typeNumber"), true);
+        return false;
+      }
+      const r = await saveWeapons(list);
+      if (r.error) {
+        toast(serverText(r), true);
+        return false;
+      }
+      if (r.status) {
+        qc.setQueryData(["tools", "weapons"], r.status);
+        reset(r.status);
+      } else setSaved(clone(list));
+      return true;
+    },
+    () => void discardDraft("weapons"),
+  );
+  useDraft("weapons", dirty, () => (list && !numberProblems(list).length ? { name: draftText("yourWeapons"), data: { game: draftGame, list } } : null));
   useToolCrumbs("weapons", tab === "modes" ? [{ label: tx("tab.modes") }] : installed ? [{ label: installed.display }] : w ? [{ label: w.display || w.name }] : null);
 
   const filtered = useMemo(() => {
@@ -207,6 +232,16 @@ export default function Weapons() {
 
   return (
     <div className="cs ws tl-page">
+      <DraftBanner<{ game?: string; list?: Weapon[] }>
+        tool="weapons"
+        hidden={dirty}
+        onRecover={(d) => {
+          // (another game's list saved here would take this one's place)
+          if (d.game !== st.game) return toast(draftText("otherGame", { game: d.game ?? "" }), true);
+          // (back with its changes unsaved: Save keeps them)
+          if (Array.isArray(d.list)) setList(clone(d.list));
+        }}
+      />
       <div className="tl-head cs-head-row">
         <Segmented label={tx("part")} values="weapons modes" labels={[tx("tab.weaponsItems"), tx("tab.modes")].join("|")} current={tab} onPick={(v) => setTab(v as Tab)} />
         <p className="cs-target" role="note">
@@ -217,7 +252,7 @@ export default function Weapons() {
         </p>
       </div>
 
-      {tab === "modes" && <ModesTab />}
+      {tab === "modes" && <ModesTab game={st.game} />}
 
       {tab === "weapons" && (
         <div className="ws-grid">

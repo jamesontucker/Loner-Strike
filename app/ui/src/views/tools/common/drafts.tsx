@@ -10,7 +10,9 @@ import { post, tryGet } from "./api";
 
 const tx = (k: string, v?: Vars) => tr(`drafts.${k}`, v, "toolsCommon");
 
-export type DraftTool = "studio" | "plugins" | "creatures" | "waves";
+export type DraftTool = "studio" | "plugins" | "creatures" | "waves" | "weapons" | "weapon-modes" | "classes" | "class-modes";
+/** The words of this part, for the pages' own drafts. */
+export const draftText = tx;
 export type Draft<T> = { found: boolean; name?: string; time?: number; data?: T };
 
 /** How often unsaved work is written to its recovery copy. */

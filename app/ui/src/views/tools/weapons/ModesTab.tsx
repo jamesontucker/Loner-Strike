@@ -4,33 +4,45 @@
 // modes whose point is one stock weapon (knife, grenades, one-gun modes), which offer none.
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useDirty, useSaveOnQuit } from "../../../store";
 import { BusyButton, useToast } from "../../../ui";
 import { Loading } from "../common";
 import { errorText, useBusy } from "../common/api";
+import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts";
 import { modesStatus, saveModeOffers, type Offer } from "./weaponsApi";
 import { modeName } from "../../../gameText";
 import { serverText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
 
-export function ModesTab() {
+export function ModesTab({ game }: { game: string }) {
   const toast = useToast();
   const qc = useQueryClient();
   const { working, run } = useBusy();
   const q = useQuery({ queryKey: ["tools", "weapons", "modes"], queryFn: ({ signal }) => modesStatus(signal) });
   const [mode, setMode] = useState<string>("");
   const [offers, setOffers] = useState<Offer[] | null>(null);
+  const recovered = useRef<{ mode: string; list: Offer[] } | null>(null);
   const m = q.data?.modes.find((x) => x.id === mode) ?? q.data?.modes[0];
   useEffect(() => {
-    if (m) setOffers(JSON.parse(JSON.stringify(m.offers)));
+    if (!m) return;
+    // (a recovered list, once its mode is on show)
+    const back = recovered.current?.mode === m.id ? recovered.current.list : null;
+    recovered.current = null;
+    setOffers(back ?? JSON.parse(JSON.stringify(m.offers)));
   }, [m?.id, q.data]); // eslint-disable-line react-hooks/exhaustive-deps
+  // unsaved edits: asked about on the way out (QuitGuard), with a recovery copy (common/drafts.tsx)
+  const dirty = !!m && !!offers && JSON.stringify(offers) !== JSON.stringify(m.offers);
+  const saveNow = useRef<() => Promise<boolean>>(async () => true);
+  useDirty("weapon-modes", dirty);
+  useSaveOnQuit("weapon-modes", () => saveNow.current(), () => void discardDraft("weapon-modes"));
+  useDraft("weapon-modes", dirty, () => (m && offers ? { name: modeName({ id: m.id, name: m.name }), data: { game, mode: m.id, list: offers } } : null));
 
   if (q.isPending) return <Loading text={tx("modes.reading")} />;
   if (q.isError) return <p className="cs-error">{errorText(q.error, tx("couldntRead"))}</p>;
   const data = q.data!;
   if (!m || !offers) return <p className="muted">{tx("modes.none")}</p>;
   const weapons = data.weapons;
-  const dirty = JSON.stringify(offers) !== JSON.stringify(m.offers);
   const offerOf = (name: string) => offers.find((o) => o.weapon === name);
   const setOffer = (name: string, patch: Partial<Offer> | null) => {
     const has = offerOf(name);
@@ -40,12 +52,27 @@ export function ModesTab() {
   const save = (reset = false) =>
     run(reset ? tx("modes.resetting") : tx("busy.saving"), async () => {
       const r = await saveModeOffers(m.id, offers, reset);
-      if (r.error) return toast(serverText(r), true);
+      if (r.error) return toast(serverText(r), true), false;
       toast(r.message ? serverText(r, "message") : tx("saved"));
       if (r.status) qc.setQueryData(["tools", "weapons", "modes"], r.status);
+      return true;
     });
 
+  saveNow.current = async () => !!(await save());
+
   return (
+    <>
+    <DraftBanner<{ game?: string; mode?: string; list?: Offer[] }>
+      tool="weapon-modes"
+      hidden={dirty}
+      onRecover={(b) => {
+        if (b.game !== game) return toast(draftText("otherGame", { game: b.game ?? "" }), true);
+        if (!b.list || !data.modes.some((x) => x.id === b.mode)) return;
+        if (b.mode === m.id) return setOffers(b.list);
+        recovered.current = { mode: b.mode!, list: b.list };
+        setMode(b.mode!);
+      }}
+    />
     <div className="ws-modes">
       <aside className="panel cs-list" aria-label={tx("modes.list")}>
         <ul role="listbox" aria-label={tx("modes.list")}>
@@ -123,5 +150,6 @@ export function ModesTab() {
         </div>
       </section>
     </div>
+    </>
   );
 }

@@ -20,6 +20,10 @@ const TOOL_OF: Record<string, string> = {
   plugins: "plugins",
   creatures: "creatures",
   "creatures-waves": "creatures",
+  weapons: "weapons",
+  "weapon-modes": "weapons",
+  classes: "classes",
+  "class-modes": "classes",
 };
 
 let openQuestion: ((why: Why) => Promise<boolean>) | null = null;
@@ -91,6 +95,8 @@ export function QuitGuard() {
         ok = false;
       }
     }
+    // (a page says it's clean once it has drawn what was saved)
+    for (let i = 0; ok && unsavedKeys().length && i < 20; i++) await new Promise((r) => setTimeout(r, 50));
     // (a page can still have edits after saving: a map saved under no name, Save As cancelled)
     ok = ok && unsavedKeys().length === 0;
     setSaving(false);

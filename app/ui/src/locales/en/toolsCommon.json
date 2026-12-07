@@ -617,6 +617,9 @@
     "recovering": "Recovering…",
     "discard": "Discard",
     "untitled": "Untitled",
+    "yourWeapons": "your custom weapons",
+    "yourClasses": "your player classes",
+    "otherGame": "Those changes are for {{game}}. Pick it in Loner-Strike, then come back here to recover them.",
     "writeFailed": "Couldn't keep a recovery copy of your unsaved changes: {{reason}} Save soon so they aren't lost."
   }
 }

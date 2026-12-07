@@ -207,6 +207,8 @@
       "studio": "Game Mode Studio",
       "plugins": "Plugin Studio",
       "creatures": "Creature Studio",
+      "weapons": "Weapon Studio",
+      "classes": "Class Studio",
       "other": "another page"
     }
   }

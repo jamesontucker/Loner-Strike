@@ -6,12 +6,13 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useMemo, useState, type KeyboardEvent } from "react";
-import { useDirty, useNav } from "../../../store";
+import { useDirty, useNav, useSaveOnQuit } from "../../../store";
 import { DOCS_URL } from "../../DocsLink";
 import { BusyButton, Info, LoadError, Segmented, useAskText, useConfirm, useToast } from "../../../ui";
 import { Empty, Loading } from "../common";
 import { ActionBar } from "../common/ActionBar";
 import { errorText, useBusy } from "../common/api";
+import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts";
 import { matches, searchWords } from "../common/search";
 import { useToolCrumbs } from "../common/shell";
 import { checkClasses, classStatus, liveStatus, modelCheck, modelPath, plain, remixClass, saveClasses, STOCK_CT, STOCK_T, tryInGame, vizClass, type Checked, type Class, type ClassRow, type Problem, type Status, type Viz } from "./classesApi";
@@ -178,6 +179,30 @@ export default function Classes() {
 
   const dirty = !!list && !!saved && JSON.stringify(list) !== JSON.stringify(saved);
   useDirty("classes", dirty);
+  // Save on the way out (QuitGuard), and a recovery copy while it's unsaved (common/drafts.tsx)
+  const draftGame = status.data?.game ?? "";
+  useSaveOnQuit(
+    "classes",
+    async () => {
+      if (!list) return true;
+      if (numberProblems(list).length) {
+        toast(tx("typeNumber"), true);
+        return false;
+      }
+      const r = await saveClasses(list);
+      if (r.error) {
+        toast(serverText(r), true);
+        return false;
+      }
+      if (r.status) {
+        qc.setQueryData(["tools", "classes"], r.status);
+        reset(r.status);
+      } else setSaved(clone(list));
+      return true;
+    },
+    () => void discardDraft("classes"),
+  );
+  useDraft("classes", dirty, () => (list && !numberProblems(list).length ? { name: draftText("yourClasses"), data: { game: draftGame, list } } : null));
   useToolCrumbs("classes", tab === "modes" ? [{ label: tx("tab.modes") }] : installed ? [{ label: installed.display || installed.name }] : c ? [{ label: c.display || c.name }] : null);
 
   const filtered = useMemo(() => {
@@ -283,6 +308,16 @@ export default function Classes() {
 
   return (
     <div className="cs ws cl tl-page">
+      <DraftBanner<{ game?: string; list?: Class[] }>
+        tool="classes"
+        hidden={dirty}
+        onRecover={(d) => {
+          // (another game's list saved here would take this one's place)
+          if (d.game !== st.game) return toast(draftText("otherGame", { game: d.game ?? "" }), true);
+          // (back with its changes unsaved: Save keeps them)
+          if (Array.isArray(d.list)) setList(clone(d.list));
+        }}
+      />
       <div className="tl-head cs-head-row">
         <Segmented label={tx("part")} values="classes modes" labels={[tx("tab.classes"), tx("tab.modes")].join("|")} current={tab} onPick={(v) => setTab(v as Tab)} />
         <p className="cs-target" role="note">
@@ -294,7 +329,7 @@ export default function Classes() {
         </p>
       </div>
 
-      {tab === "modes" && <ModesTab />}
+      {tab === "modes" && <ModesTab game={st.game} />}
 
       {tab === "classes" && (
         <div className="ws-grid">
