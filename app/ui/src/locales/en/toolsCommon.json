@@ -638,7 +638,10 @@
     "steps": "Getting it into the game",
     "done": "(done)",
     "previewFailed": "The preview can't show this right now. Your changes are safe.",
-    "tryAgain": "Try again"
+    "tryAgain": "Try again",
+    "playFile": "Play {{file}}",
+    "orType": "Or type a path",
+    "use": "Use it"
   },
   "drafts": {
     "kept": "Unsaved changes to {{name}} were kept when Loner-Strike closed.",

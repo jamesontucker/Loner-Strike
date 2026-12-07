@@ -993,7 +993,9 @@
     "thisGraphHasChangesThatArent": "This graph has changes that aren't saved. Open the example anyway?",
     "crumb": "{{kind}}: {{name}}",
     "weaponLogicRun": "Weapon logic: Compile installs it; try the weapon in game",
-    "myWeaponLogic": "Weapon logic"
+    "myWeaponLogic": "Weapon logic",
+    "backToWeapon": "Back to Weapon Studio",
+    "logicFor": "Logic for {{name}}"
   },
   "tabBar": {
     "graphs": "Graphs",

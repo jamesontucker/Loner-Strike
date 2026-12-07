@@ -39,12 +39,14 @@ export function Popover({ open, onClose, children, label }: { open: boolean; onC
     if (!open) return;
     const anchor = mark.current?.parentElement;
     const down = (e: MouseEvent) => {
-      const t = e.target as Node;
+      const t = e.target as Element;
+      // (a question or the sprite maker opened from it: it waits behind)
+      if (t.closest?.('[role="alertdialog"], .sheet-backdrop')) return;
       // (its own button opens and closes it)
       if (!pop.current?.contains(t) && !anchor?.contains(t)) close.current();
     };
     const key = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
+      if (e.key !== "Escape" || document.querySelector('[role="alertdialog"]')) return;
       e.stopPropagation();
       close.current();
       anchor?.querySelector<HTMLElement>("button")?.focus();

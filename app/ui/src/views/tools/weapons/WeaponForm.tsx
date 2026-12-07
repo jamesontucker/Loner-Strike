@@ -4,13 +4,13 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
-import { Segmented } from "../../../ui";
-import { useAssetImport } from "../common/AssetImport";
+import { Info, Segmented } from "../../../ui";
 import { ModesField } from "../common/StudioKit";
-import { MakeSpriteButton } from "../common/SpriteMaker";
-import { listSounds, soundUrl } from "../creatures/creaturesApi";
-import { ModelPicker } from "../creatures/Pickers";
+import { FilePick } from "../common/FilePick";
+import { WeaponIcon } from "./WeaponIcon";
+import { ModelPicker, playSound } from "../creatures/Pickers";
 import { checkAsset, patternPoints, pelletsFired, type Base, type Limits, type Picked, type Problem, type Weapon } from "./weaponsApi";
+import { pairNote } from "./pairs";
 import { safeWeapon } from "./safeWeapon";
 import { STOCK } from "./stock";
 import { tr, type Vars } from "../../../i18n";
@@ -135,54 +135,24 @@ export function More({ label, start = false, children }: { label: string; start?
   );
 }
 
-/** One or two sounds under sound/: chips with play and remove, a search to add. */
+/** One or two sounds under sound/: each with Play and Remove, and a picker to add. */
 export function SoundField({ value, max, onChange, label }: { value: string; max: number; onChange: (v: string) => void; label: string }) {
   const list = value.split(/\s+/).filter(Boolean);
-  const [q, setQ] = useState("");
-  const sounds = useQuery({ queryKey: ["tools", "creatures", "sounds"], queryFn: ({ signal }) => listSounds(signal), staleTime: 300_000, enabled: q.length > 1 });
-  const found = q.length > 1 ? (sounds.data?.sounds ?? []).filter((s) => s.file.toLowerCase().includes(q.toLowerCase())).slice(0, 8) : [];
   return (
     <div className="ws-sounds">
       {list.map((s, i) => (
         <span key={s + i} className="ws-chip">
-          <button type="button" className="link inline" title={tx("play")} onClick={() => void new Audio(soundUrl(s)).play().catch(() => undefined)}>
+          <button type="button" className="link inline" aria-label={tr("toolsCommon:kit.playFile", { file: s })} onClick={() => playSound(s)}>
             ▶
           </button>
-          <span className="mono">{s}</span>
+          <span>{s.replace(/\.wav$/i, "")}</span>
           <button type="button" className="link inline" aria-label={tx("removeSound", { s })} onClick={() => onChange(list.filter((_, j) => j !== i).join(" "))}>
             ×
           </button>
         </span>
       ))}
-      {list.length < max && (
-        <span className="ws-sound-add">
-          <input className="search" type="search" placeholder={tx("findSound")} aria-label={label} value={q} onChange={(e) => setQ(e.target.value)} />
-          {found.length > 0 && (
-            <ul className="ws-sound-list" role="listbox" aria-label={label}>
-              {found.map((s) => (
-                <li key={s.folder + s.file}>
-                  <button type="button" role="option" aria-selected={false} className="link" onClick={() => (onChange([...list, s.file].join(" ")), setQ(""))}>
-                    {s.file}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-          {sounds.isFetching && <span className="spinner" aria-hidden="true" />}
-        </span>
-      )}
+      {list.length < max && <FilePick kind="sound" adding value="" label={label} empty={list.length ? tx("addSound") : tx("pickSound")} onChange={(v) => v && onChange([...list, v].join(" "))} />}
     </div>
-  );
-}
-
-/** "Make sprite…" (pictures in, a .spr into the game's sprites/custom/), then it's the HUD's. */
-function HudSprite({ onPicked }: { onPicked: (path: string) => void }) {
-  const imp = useAssetImport("sprite", (path) => onPicked(path));
-  return (
-    <span className="ws-hud-make">
-      <MakeSpriteButton onMade={async (f) => (await imp.importFile(f), true)} />
-      <span className="cs-label-note">{tx("hudSize")}</span>
-    </span>
   );
 }
 
@@ -204,6 +174,7 @@ export function WeaponForm({ w, limits, bases, picked, modes, problems, onChange
   };
   const words = (k: string, list: string[]) => list.map((x) => tx(`${k}.${x}`)).join("|");
   const base = bases.find((b) => b.name === picked?.base);
+  const zoomNote = pairNote(w, "zoom");
   const pts = patternPoints(w.pattern);
   // (what the hints are worked out from: a number being typed may not be one yet)
   const ok = safeWeapon(w, limits);
@@ -317,7 +288,7 @@ export function WeaponForm({ w, limits, bases, picked, modes, problems, onChange
         <Field name={tx("key.recoil")} note={tx("note.recoil")} problems={p("recoil")}>
           {num("recoil", { step: 0.05, unit: "×" })}
         </Field>
-        <Field name={tx("key.zoom")} problems={p("zoom")}>
+        <Field name={tx("key.zoom")} note={zoomNote ? tx(`pair.${zoomNote.k}`) : undefined} problems={p("zoom")}>
           <Segmented label={tx("key.zoom")} values="0 1 2" labels={[tx("zoom.0"), tx("zoom.1"), tx("zoom.2")].join("|")} current={String(w.zoom)} onPick={(v) => set("zoom", Number(v))} />
         </Field>
       </Section>
@@ -344,7 +315,7 @@ export function WeaponForm({ w, limits, bases, picked, modes, problems, onChange
         <p className="cs-note">{tx("pelletsFired", { count: pelletsFired(ok) })}</p>
       </Section>
 
-      <Section {...fold("files", ["base", "model_v", "model_p", "model_w", "snd_fire", "snd_reload"])} title={tx("section.files")} hint={tx("section.filesHint", { base: baseLabel })}>
+      <Section {...fold("files", ["base", "model_v", "model_p", "model_w", "snd_fire", "snd_reload", "hud"])} title={tx("section.files")} hint={tx("section.filesHint", { base: baseLabel })}>
         <Field name={tx("key.base")} note={tx("note.base")} problems={p("base")}>
           <select value={w.base} aria-label={tx("key.base")} onChange={(e) => set("base", e.target.value)}>
             <option value="auto">{tx("baseAuto")}</option>
@@ -379,6 +350,17 @@ export function WeaponForm({ w, limits, bases, picked, modes, problems, onChange
         <Field name={tx("key.snd_reload")} problems={p("snd_reload")}>
           <SoundField value={w.snd_reload} max={1} label={tx("key.snd_reload")} onChange={(v) => set("snd_reload", v)} />
         </Field>
+        <Field
+          name={
+            <>
+              {tx("key.hud")} <Info text={tx("killIconNote")} />
+            </>
+          }
+          note={tx("note.hud")}
+          problems={p("hud")}
+        >
+          <WeaponIcon value={w.hud} base={picked?.base ?? "ak47"} baseLabel={baseLabel} name={w.display || w.name} onChange={(v) => set("hud", v)} />
+        </Field>
       </Section>
 
       </>
@@ -405,16 +387,6 @@ export function WeaponForm({ w, limits, bases, picked, modes, problems, onChange
         )}
       </Section>
 
-      {!item && (
-      <Section {...fold("hud", ["hud"])} title={tx("section.hud")}>
-        <Field name={tx("key.hud")} note={tx("note.hud")} problems={p("hud")}>
-          <input className="search mono" value={w.hud} aria-label={tx("key.hud")} placeholder={tx("hudBase", { base: baseLabel })} onChange={(e) => set("hud", e.target.value)} />
-          <HudSprite onPicked={(path) => set("hud", path)} />
-          <FileCheck path={w.hud} slot="hud" weapon={w.name} />
-        </Field>
-        <p className="cs-note">{tx("killIconNote")}</p>
-      </Section>
-      )}
     </fieldset>
   );
 }

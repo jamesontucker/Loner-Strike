@@ -86,7 +86,7 @@ test("the creative layer: effects with pictures, physics, behaviors, items", asy
   await page.route("**/api/tools/studio/graph/lsw_chain", (r) => (r.request().method() === "POST" ? ((made = r.request().postDataJSON()), json(r, { ok: true })) : r.fulfill({ status: 404, body: "{}" })));
   await page.getByText("chain", { exact: true }).first().click();
   await page.locator('[data-section="logic"] summary').click();
-  await page.getByRole("button", { name: "Open logic graph" }).click();
+  await page.getByRole("button", { name: "Edit in Game Mode Studio" }).click();
   await expect.poll(() => made).not.toBeNull();
   const g = (made as unknown as { graph: { mode: { weapon: string; id: string }; nodes: { type: string; params: { name: string } }[] } }).graph;
   expect(g.mode).toMatchObject({ id: "lsw_chain", weapon: "chain" });
@@ -100,7 +100,7 @@ test("examples: a cluster grenade brings its bomblet, the shock rifle its logic 
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const saved: Record<string, unknown>[] = [];
-  await page.route("**/api/tools/studio/graph/*", (r) => (saved.push(r.request().postDataJSON()), json(r, { ok: true })));
+  await page.route("**/api/tools/studio/graph/*", (r) => (r.request().method() === "POST" ? (saved.push(r.request().postDataJSON()), json(r, { ok: true })) : r.fulfill({ status: 404, body: "{}" })));
   await page.goto("/tools-dev.html?open=weapons");
   await page.getByRole("button", { name: "New weapon…" }).click();
   await page.locator('[data-starter="cluster_grenade"]').click();

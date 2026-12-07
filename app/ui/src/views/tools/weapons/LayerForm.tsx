@@ -7,8 +7,11 @@ import { Segmented } from "../../../ui";
 import { hasText, tr, type Vars } from "../../../i18n";
 import { ModelPicker } from "../creatures/Pickers";
 import { behaviorDefault, parseBehaviors } from "../range/rules";
+import { CreaturePicker } from "../common/CreaturePicker";
+import { FilePick } from "../common/FilePick";
 import { FxPreview } from "./FxPreview";
 import { Field, Num, Section, SoundField, useOpen } from "./WeaponForm";
+import { pairNote } from "./pairs";
 import { entries, getKv, joinEntries, more, setKv, type Entry, type LayerKey, type LayerSchema, type Problem, type Weapon } from "./weaponsApi";
 const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
 
@@ -26,6 +29,10 @@ const hexOf = (v: string) => {
 };
 const rgbOfHex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(",");
 
+/** the game's own bullet holes, burns and blood */
+const DECALS = ["{shot1", "{shot2", "{shot3", "{bigshot1", "{bigshot2", "{scorch1", "{scorch2", "{scorch3", "{smscorch1", "{smscorch2", "{blood1", "{blood2", "{blood3", "{yblood1", "{yblood2", "{spit1", "{break1", "{break2"];
+/** how it flies, what it does when it lands (bounces, then sticks), when it goes off, splits */
+const ORDER = "proj_accel proj_drag proj_spin proj_size proj_homing proj_home_cone proj_retarget proj_return proj_orbit proj_orbit_speed proj_bounces proj_sticky proj_elastic proj_friction proj_pierce proj_fuse proj_life proj_arm proj_mine proj_remote proj_max proj_split proj_split_count proj_split_on proj_split_spread proj_split_time".split(" ");
 const BURSTS = new Set(["smoke", "sparks", "firework", "implosion", "tar", "teleport", "lava"]);
 const TINTED = new Set(["light", "beam", "trail", "ring", "fade", "sprite", "firework", "mark"]);
 
@@ -85,15 +92,20 @@ function EffectRow({ e, schema, onChange, onRemove }: { e: Entry; schema: LayerS
             </label>
           )}
           {(kind === "sprite" || kind === "explosion" || kind === "beam" || kind === "trail" || kind === "ring") && (
-            <label className="ws-entry-wide">
+            <div className="ws-entry-wide ws-entry-file">
               {tx("fx.key.sprite")}
-              <input className="search mono" value={getKv(e, "sprite")} placeholder={tx("fx.stockSprite")} onChange={(x) => onChange(setKv(e, "sprite", x.target.value.trim()))} />
-            </label>
+              <FilePick kind="sprite" value={getKv(e, "sprite")} label={tx("fx.key.sprite")} empty={tx("fx.stockSprite")} onChange={(v) => onChange(setKv(e, "sprite", v.trim().replace(/\s+/g, "")))} />
+            </div>
           )}
           {kind === "decal" && (
             <label className="ws-entry-wide">
               {tx("fx.key.decal")}
-              <input className="search mono" value={getKv(e, "decal")} placeholder="{shot1" onChange={(x) => onChange(setKv(e, "decal", x.target.value.trim()))} />
+              <input className="search mono" value={getKv(e, "decal")} list="ws-decals" placeholder="{shot1" onChange={(x) => onChange(setKv(e, "decal", x.target.value.trim()))} />
+              <datalist id="ws-decals">
+                {DECALS.map((d) => (
+                  <option key={d} value={d} />
+                ))}
+              </datalist>
             </label>
           )}
         </span>
@@ -146,7 +158,7 @@ function BehaviorRow({ e, schema, weapons, onChange, onRemove }: { e: Entry; sch
         </select>
       );
     if (k === "color") return <input type="color" value={hexOf(v)} onChange={(x) => set(rgbOfHex(x.target.value))} />;
-    if (k === "type") return <input className="search mono ws-mid" value={v} placeholder={tx("bh.creaturePh")} onChange={(x) => set(x.target.value.trim().toLowerCase())} />;
+    if (k === "type") return <CreaturePicker value={v} placeholder={tx("bh.creaturePh")} onChange={(x) => set(x.trim().toLowerCase())} />;
     const unit = tx(`bh.unit.${e.word === "gravity" && k === "value" ? "times" : unitOf(k)}`);
     const d = behaviorDefault(e.word, k);
     return (
@@ -215,7 +227,9 @@ export function ListField({ value, kind, schema, weapons, onChange, label }: { v
 function KeyField({ k, w, weapons, problems, onSet }: { k: LayerKey; w: Weapon; weapons: string[]; problems: Problem[]; onSet: (v: string) => void }) {
   const v = more(w, k.key);
   const name = tx(`layer.key.${k.key}`);
-  const note = hasText(`layer.note.${k.key}`, "weapons") ? tx(`layer.note.${k.key}`) : "";
+  // (what another setting makes of it, with the numbers; else what it does)
+  const pair = pairNote(w, k.key);
+  const note = pair ? tx(`pair.${pair.k}`, pair.vars) : hasText(`layer.note.${k.key}`, "weapons") ? tx(`layer.note.${k.key}`) : "";
   const p = problems.filter((x) => x.field === k.key);
   let ctl;
   if (k.type === "num") {
@@ -293,7 +307,9 @@ export function LayerForm({ w, schema, weapons, problems, onChange, readOnly }: 
 
       {!item && proj && (
         <Section {...fold("physics", group("projectile").map((k) => k.key))} title={tx("section.physics")}>
-          {group("projectile")
+          {[...group("projectile")]
+            // (what happens when it lands, together)
+            .sort((a, b) => ORDER.indexOf(a.key) - ORDER.indexOf(b.key))
             .filter((k) => !k.key.startsWith("proj_split_") || more(w, "proj_split") !== "")
             .filter((k) => k.key !== "proj_orbit_speed" || more(w, "proj_orbit") !== "")
             .filter((k) => !["proj_home_cone", "proj_retarget"].includes(k.key) || more(w, "proj_homing") !== "")

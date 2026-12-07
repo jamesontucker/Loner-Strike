@@ -6,6 +6,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useMemo, useState, type KeyboardEvent } from "react";
 import { useDirty, useNav, useSaveOnQuit } from "../../../store";
+import { useToolArg } from "../../../stores/tools";
 import { DOCS_URL } from "../../DocsLink";
 import { BusyButton, Info, LoadError, Segmented, useAskText, useConfirm, useToast } from "../../../ui";
 import { Loading } from "../common";
@@ -24,7 +25,7 @@ import { useToolCrumbs } from "../common/shell";
 import { checkWeapons, giveInGame, liveStatus, modesStatus, plain, saveModeOffers, saveWeapons, weaponStatus, type Checked, type Problem, type Status, type Weapon, type WeaponRow } from "./weaponsApi";
 import { WeaponForm } from "./WeaponForm";
 import { LayerForm } from "./LayerForm";
-import { LogicGraph, logicId } from "./LogicGraph";
+import { findLogic, LogicGraph, logicId } from "./LogicGraph";
 import { newUid, type Graph } from "../studio/schema";
 import { saveGraph } from "../studio/studioApi";
 import { remixWeapon } from "../community/communityApi";
@@ -59,6 +60,8 @@ export default function Weapons() {
   const [list, setList] = useState<Weapon[] | null>(null);
   const [saved, setSaved] = useState<Weapon[] | null>(null);
   const [sel, setSel] = useState(0);
+  // "weapons:<name>" opens that weapon (Game Mode Studio's way back from its logic)
+  const arg = useToolArg();
   const [inst, setInst] = useState<string | null>(null);
   const [q, setQ] = useState("");
   const [checked, setChecked] = useState<Checked | null>(null);
@@ -72,7 +75,10 @@ export default function Weapons() {
     setSaved(clone(l));
   };
   useEffect(() => {
-    if (status.data && !list) reset(status.data);
+    if (!status.data || list) return;
+    reset(status.data);
+    const i = arg ? status.data.weapons.findIndex((x) => x.name === arg) : -1;
+    if (i >= 0) setSel(i);
   }, [status.data]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // problems, summaries and the base picked, from the server (its rules are the game's)
@@ -180,7 +186,8 @@ export default function Weapons() {
       const g: Graph = clone(logic);
       g.mode = { ...g.mode, id: logicId(name), weapon: name, uid: newUid() };
       g.nodes = g.nodes.map((n) => (n.type.startsWith("wpn.on_") ? { ...n, params: { ...n.params, name } } : n));
-      const r = await saveGraph(g).catch((e) => ({ error: errorText(e) }));
+      // (never over one that's there already)
+      const r = await findLogic(name).then((x) => (x === "none" ? saveGraph(g) : { error: tx("logic.kept") })).catch((e) => ({ error: errorText(e) }));
       if ((r as { error?: string }).error) toast((r as { error?: string }).error ?? "", true);
       else toast(tx("logic.madeWith", { name }));
     }
