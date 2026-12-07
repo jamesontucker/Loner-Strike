@@ -91,10 +91,12 @@ pub fn console_policy(line: &str, changes: bool) -> Result<Console, String> {
         None => lower.split([' ', '"']).next().unwrap_or(""),
     };
     let names = rules::names_in(line);
-    if first == "rcon" || names.iter().any(|w| w.starts_with("rcon_password")) {
+    // (what's said to people is text, whatever it names)
+    let text = rules::only_text(first);
+    if first == "rcon" || !text && names.iter().any(|w| w.starts_with("rcon_password")) {
         return Err("The console password is the person's to set.".into());
     }
-    let secret = rules::names_secret(line);
+    let secret = !text && (rules::names_secret(line) || rules::secret_setting(first));
     let words = lower.split(' ').count();
     let read = !secret
         && (READ_COMMANDS.contains(&lower.as_str())

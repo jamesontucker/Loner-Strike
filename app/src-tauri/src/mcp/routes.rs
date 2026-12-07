@@ -1247,8 +1247,9 @@ pub const CHANGES: &[&str] = &[
 /// Keys whose values are never shown to agents.
 fn secret_key(k: &str) -> bool {
     let k = k.to_ascii_lowercase();
-    ["password", "passwd", "rcon", "token", "secret", "apikey", "api_key", "webhook", "cookie", "privatekey", "private_key", "invite", "steamid", "steam_id", "qr", "owner_code"]
+    crate::control::rules::SECRET_WORDS
         .iter()
+        .chain(&["api_key", "cookie", "privatekey", "private_key", "invite", "steamid", "steam_id", "qr", "owner_code"])
         .any(|w| k.contains(w))
         && !k.starts_with("has")
         && !k.ends_with("set")
@@ -1269,12 +1270,25 @@ pub fn redact(v: &mut Value) {
         }
         Value::Array(a) => a.iter_mut().for_each(redact),
         Value::String(s) => {
-            let l = s.to_ascii_lowercase();
-            if l.contains("password") || l.contains("rcon") || l.contains("token") || l.contains("webhook") || l.contains("_pass") {
-                *s = s.lines().map(crate::control::common::hide_passwords).collect::<Vec<_>>().join("\n");
+            // (a console's own lines were cleaned where they were read; here only a real password in a
+            // config or a source goes, and nothing else changes: agents save what they read)
+            let hidden = crate::control::common::hide_in_text(s);
+            if hidden != *s {
+                *s = hidden;
             }
         }
         _ => {}
+    }
+}
+
+/// What was hidden from an agent, sent back in a change: saving it would put the mask in place of
+/// the real thing.
+pub fn has_mask(v: &Value) -> bool {
+    match v {
+        Value::Object(o) => o.iter().any(|(k, x)| has_mask(x) || (secret_key(k) && x.as_str() == Some("(hidden)"))),
+        Value::Array(a) => a.iter().any(has_mask),
+        Value::String(s) => s.contains(crate::control::common::HIDDEN),
+        _ => false,
     }
 }
 

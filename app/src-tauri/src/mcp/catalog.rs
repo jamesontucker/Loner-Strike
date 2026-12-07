@@ -275,6 +275,9 @@ pub(super) fn err(m: impl Into<String>) -> Fail {
 /// One request to the app's own routes, as the app window makes it.
 pub async fn call(ctx: &Ctx, method: Method, path: &str, target: Option<&str>, body: Option<Value>) -> Done {
     let post = method == Method::POST;
+    if post && body.as_ref().is_some_and(super::routes::has_mask) {
+        return Err(err("That has a hidden password or key in it (shown as •••• or (hidden)): saving it would lose the real one. Leave that out, or ask the person to change it."));
+    }
     let mut b = Request::builder().method(method).uri(path).header(header::HOST, &ctx.host);
     if post {
         b = b.header("x-panel", "1").header(header::CONTENT_TYPE, "application/json");
