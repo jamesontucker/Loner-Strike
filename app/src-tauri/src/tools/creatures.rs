@@ -3056,7 +3056,7 @@ fn is_class_hates(v: &str) -> bool {
 mod tests {
     #[test]
     fn hates_takes_a_class() {
-        let t = super::types_of("[a]\nhates = class:scout\n[b]\nhates = !Class:Tank_2\n[c]\nhates = class:bad-name\n[d]\nhates = class:\n");
+        let t = types_of("[a]\nhates = class:scout\n[b]\nhates = !Class:Tank_2\n[c]\nhates = class:bad-name\n[d]\nhates = class:\n");
         let h: Vec<&str> = t.iter().map(|x| x.hates.as_str()).collect();
         assert_eq!(h, ["class:scout", "!class:tank_2", "all", "all"]);
         assert!(super::is_class_hates("class:scout") && !super::is_class_hates("class:a b"));

@@ -46,7 +46,7 @@ pub const GIVES: [&str; 3] = ["buy", "spawn", "off"];
 pub const NO_DEFAULT_MODES: &[&str] = &["knife", "grenadewar", "deagle", "awp", "scoutz", "pistols", "gungame", "gungame_team", "gungame_solo", "hns", "kreedz", "surf", "soccerjam", "race", "deathrun", "jailbreak"];
 
 /// A stock weapon a custom one stands on. Mirrors BASES in gm_customweapons.sma.
-#[derive(Debug, Clone, Copy, Serialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Serialize)]
 pub struct Base {
     pub name: &'static str,
     pub class: &'static str,
