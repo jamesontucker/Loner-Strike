@@ -1036,18 +1036,69 @@ fn mcp_route_coverage() {
     let mut files = vec![];
     walk(std::path::Path::new("src"), &mut files);
     for f in files.iter().filter(|f| !f.to_string_lossy().contains("/mcp/")) {
-        let t = std::fs::read_to_string(f).unwrap();
-        let t = t.split("#[cfg(test)]").next().unwrap();
-        for c in re.captures_iter(t) {
+        let t = without_test_items(&std::fs::read_to_string(f).unwrap());
+        for c in re.captures_iter(&t) {
             for m in ["get", "post"] {
-                if c[2].contains(&format!("{m}(")) && !routes::ROUTES.iter().any(|(rm, rp)| rm.eq_ignore_ascii_case(m) && *rp == &c[1]) {
-                    missing.push(format!("{} {} ({})", m.to_uppercase(), &c[1], f.display()));
+                let (up, path) = (m.to_uppercase(), &c[1]);
+                let listed = routes::ROUTES.iter().any(|(rm, rp)| rm.eq_ignore_ascii_case(m) && *rp == path);
+                let left_out = routes::LEFT_OUT.iter().any(|(lm, lp, _)| *lm == up && *lp == path);
+                if c[2].contains(&format!("{m}(")) && !listed && !left_out {
+                    missing.push(format!("{up} {path} ({})", f.display()));
                 }
             }
         }
     }
     println!("{}", missing.join("\n"));
-    assert!(missing.is_empty(), "{} routes aren't listed in mcp/routes.rs", missing.len());
+    assert!(missing.is_empty(), "{} routes aren't listed in mcp/routes.rs (or routes::LEFT_OUT with why)", missing.len());
+    // the ones left out stay refused
+    for (m, p, why) in routes::LEFT_OUT {
+        assert!(!why.is_empty());
+        assert!(matches!(routes::policy(m, &p.replace(':', "x"), &json!({})), routes::Policy::UserOnly(_)), "{m} {p}");
+    }
+}
+
+/// A file's text without its #[cfg(test)] items (a test module anywhere in the file, a test-only
+/// function or block): a router after one is still seen.
+fn without_test_items(t: &str) -> String {
+    let mut out = String::new();
+    let mut rest = t;
+    while let Some(at) = rest.find("#[cfg(test)]") {
+        out.push_str(&rest[..at]);
+        let after = &rest[at + "#[cfg(test)]".len()..];
+        let (brace, semi) = (after.find('{'), after.find(';'));
+        rest = match (brace, semi) {
+            (Some(b), Some(s)) if s < b => &after[s + 1..],
+            (None, Some(s)) => &after[s + 1..],
+            (Some(b), _) => {
+                let mut depth = 0usize;
+                let mut end = after.len();
+                for (i, ch) in after[b..].char_indices() {
+                    match ch {
+                        '{' => depth += 1,
+                        '}' => {
+                            depth -= 1;
+                            if depth == 0 {
+                                end = b + i + 1;
+                                break;
+                            }
+                        }
+                        _ => {}
+                    }
+                }
+                &after[end..]
+            }
+            (None, None) => "",
+        };
+    }
+    out.push_str(rest);
+    out
+}
+
+#[test]
+fn test_items_are_skipped_but_routers_after_them_are_seen() {
+    let src = "fn a() {}\n#[cfg(test)]\nmod tests { fn x() { if y { } } }\n#[cfg(test)]\nfn helper();\npub fn routes() { r.route(\"/api/x\", get(f)) }\n";
+    let t = without_test_items(src);
+    assert!(t.contains("route(\"/api/x\"") && !t.contains("mod tests") && !t.contains("helper"), "{t}");
 }
 
 // ---- no way round the rules: raw console routes and path tricks -------------------------
@@ -1276,3 +1327,189 @@ fn a_risky_mode_install_names_its_risks_in_the_question() {
     assert_eq!(q, "download and install something from GameBanana");
 }
 
+
+// ---- 1.2.0: hints, balance, clips, AI Conversation, voice, settings, the backlog -------------
+
+/// Every route new in 1.2.0 (and the backlog listed with it) has the policy it was reviewed for:
+/// reads read, saves and starts ask, outward actions ask, the microphone and the game folder are
+/// the person's, and nothing reaches them through a wildcard.
+#[test]
+fn routes_new_in_1_2_0() {
+    use routes::{policy, route_for, Policy};
+    let none = json!({});
+    for p in [
+        "/api/tools/hints/de_x", "/api/tools/balance/reports", "/api/tools/demos/clip", "/api/servers/abc/chatty", "/api/voice/prefs",
+        "/api/playvoice", "/api/playvoice/mics", "/api/fastdl/abc", "/api/tools/creatures/names", "/api/tools/creatures/used-by",
+        "/api/tools/creatures/servers", "/api/tools/community/publish-creature/brute", "/api/tools/community/remix-updates",
+        "/api/tools/assets/project-files", "/api/tools/editor/content/folders", "/api/tools/studio/model-points", "/api/tools/compile/logs",
+        "/api/tools/studio/history/lava", "/api/tools/studio/history/lava/2",
+    ] {
+        assert_eq!(policy("GET", p, &none), Policy::Read, "GET {p}");
+    }
+    for (p, b) in [
+        ("/api/tools/hints/de_x/save", json!({"hints": []})), ("/api/tools/hints/de_x/import", json!({"name": "a.pwf", "data": "AA=="})),
+        ("/api/tools/balance/start", json!({"map": "de_x"})), ("/api/tools/demos/clip", json!({"at": "game", "name": "a.dem"})),
+        ("/api/tools/demos/clip/reveal", none.clone()), ("/api/servers/abc/chatty", json!({"enabled": false})), ("/api/servers/abc/chatty", json!({"enabled": true, "model": "full"})),
+        ("/api/voice/prefs", json!({"lang": "de"})), ("/api/voice/prefs", json!({"size": "small"})), ("/api/voice/install", none.clone()), ("/api/voice/uninstall", none.clone()),
+        ("/api/tools/creatures/send", json!({"servers": ["a"], "types": ["brute"]})), ("/api/tools/creatures/send", json!({"servers": ["a"], "types": [], "remove": ["brute"]})),
+        ("/api/tools/creatures/send-modes", json!({"servers": ["a"], "types": ["brute"]})), ("/api/tools/creatures/waves/reset", json!({"mode": "laststand"})),
+        ("/api/tools/community/publish-creature/brute", none.clone()), ("/api/tools/assets/import", json!({"kind": "model", "pick": true})),
+        ("/api/tools/assets/adopt", none.clone()), ("/api/tools/plugins/import", json!({"id": "1"})), ("/api/tools/plugins/reveal", none.clone()),
+        ("/api/tools/editor/content/delete", none.clone()), ("/api/tools/editor/content/reveal", none.clone()), ("/api/tools/compile/install", none.clone()),
+        ("/api/tools/compile/logs/open", none.clone()),
+    ] {
+        assert!(matches!(policy("POST", p, &b), Policy::Ask(_)), "POST {p} {b} -> {:?}", policy("POST", p, &b));
+    }
+    for (p, b) in [
+        ("/api/tools/demos/clip/cancel", none.clone()), ("/api/tools/editor/content/folder", none.clone()), ("/api/tools/editor/content/move", none.clone()),
+        ("/api/tools/editor/content/copy-to-mine", none.clone()), ("/api/tools/editor/content/import", none.clone()), ("/api/tools/editor/content/export", none.clone()),
+        ("/api/tools/plugins/export", none.clone()), ("/api/tools/plugins/import/pick", none.clone()), ("/api/tools/sprites/build", none.clone()),
+        ("/api/fastdl/abc/prepare", none.clone()), ("/api/fastdl/abc/check", none.clone()), ("/api/tools/community/remix-creature", none.clone()),
+        ("/api/tools/compile/playtest-log", none.clone()), ("/api/playvoice", json!({"mode": "off"})), ("/api/playvoice/meter", json!({"stop": true})),
+        ("/api/smartchat/set", json!({"enabled": true})),
+    ] {
+        assert_eq!(policy("POST", p, &b), Policy::Change, "POST {p} {b}");
+    }
+    for (m, p, b) in [
+        ("POST", "/api/playvoice", json!({"mode": "always"})), ("POST", "/api/playvoice", json!({"mode": "ptt"})), ("POST", "/api/playvoice", json!({"mode": "off", "mic": "USB"})),
+        ("POST", "/api/playvoice", json!({"key": "v"})), ("POST", "/api/playvoice", none.clone()), ("POST", "/api/playvoice/meter", none.clone()),
+        ("POST", "/api/voice/prefs", json!({"app_lang": "de"})), ("POST", "/api/app/game-folder", json!({"path": "/x"})), ("POST", "/api/app/game-folder/remove", none.clone()),
+        ("POST", "/api/servers/abc/crashes/discord", json!({"url": "https://discord.com/api/webhooks/x"})), ("GET", "/api/servers/machines", none.clone()),
+    ] {
+        assert!(matches!(policy(m, p, &b), Policy::UserOnly(_)), "{m} {p} {b} -> {:?}", policy(m, p, &b));
+    }
+    // the literal routes win over the wildcards they'd otherwise fall into
+    assert_eq!(route_for("POST", "/api/servers/abc/chatty"), Some("/api/servers/:id/chatty"));
+    assert_eq!(route_for("POST", "/api/voice/prefs"), Some("/api/voice/prefs"));
+    assert_eq!(route_for("POST", "/api/voice/install"), Some("/api/voice/:action"));
+    let Policy::Ask(q) = policy("POST", "/api/servers/abc/chatty", &none) else { panic!() };
+    assert!(q.contains("AI Conversation"), "{q}");
+    let Policy::Ask(q) = policy("POST", "/api/voice/prefs", &json!({"lang": "de"})) else { panic!() };
+    assert!(q.contains("language"), "{q}");
+    // and nothing near them slips through
+    for (m, p) in [
+        ("POST", "/api/tools/hints/de_x"), ("POST", "/api/tools/hints/de_x/delete"), ("POST", "/api/tools/hints/de_x/save/more"), ("GET", "/api/tools/hints"),
+        ("POST", "/api/tools/balance/reports"), ("POST", "/api/tools/balance/cancel"), ("POST", "/api/tools/demos/clip/other"), ("POST", "/api/playvoice/mics"),
+        ("POST", "/api/playvoice/x"), ("POST", "/api/fastdl/abc"), ("POST", "/api/fastdl/abc/upload"), ("POST", "/api/tools/studio/history/lava"),
+        ("POST", "/api/tools/editor/content/folders"), ("POST", "/api/tools/creatures/used-by"),
+    ] {
+        assert!(matches!(policy(m, p, &none), Policy::UserOnly(_)), "{m} {p} -> {:?}", policy(m, p, &none));
+    }
+    // a chat model that isn't here yet is a big download first: asked, as /api/smartchat/download is
+    for id in ["light", "full"] {
+        let p = policy("POST", "/api/smartchat/set", &json!({"model": id}));
+        match crate::smartchat::pick_model(id) {
+            Ok(m) if !crate::smartchat::runtime::has_model(m) => assert!(matches!(&p, Policy::Ask(q) if q.contains("download")), "{id}: {p:?}"),
+            _ => assert_eq!(p, Policy::Change, "{id}"),
+        }
+    }
+    assert_eq!(policy("POST", "/api/smartchat/set", &json!({"model": "no-such-model"})), Policy::Change, "the route refuses it itself");
+    assert!(matches!(policy("POST", "/api/smartchat/download", &none), Policy::Ask(_)));
+    // the words agents read
+    assert!(routes::area_of("/api/smartchat").contains("AI Conversation"));
+    assert!(!routes::area_of("/api/smartchat").contains("smarter"));
+    assert!(routes::USER_ONLY_LIST.iter().any(|l| l.contains("game folder")) && routes::USER_ONLY_LIST.iter().any(|l| l.contains("microphone")));
+}
+
+/// The typed tools of 1.2.0: what each may do, and the ones that ask stop at a no before
+/// anything reaches the app.
+#[tokio::test]
+async fn tools_new_in_1_2_0() {
+    let kinds: std::collections::HashMap<&str, catalog::Kind> = catalog::specs().iter().map(|s| (s.name, s.kind)).collect();
+    use catalog::Kind::*;
+    for (n, k) in [
+        ("hints_read", Read), ("hints_save", Risky), ("hints_import", Risky), ("balance_start", Risky), ("balance_reports", Read),
+        ("demo_clip", Risky), ("demo_clip_status", Read), ("settings_list", Read), ("settings_set", Change),
+    ] {
+        assert_eq!(kinds.get(n), Some(&k), "{n}");
+    }
+    let hr = catalog::specs().into_iter().find(|s| s.name == "health_report").unwrap();
+    assert!(hr.description.contains("perf"));
+    // a no stops each one before the app hears of it
+    let no = t(true, false, false, 0);
+    for (n, args, route) in [
+        ("hints_save", json!({"map": "de_box", "hints": [{"kind": "camp", "pts": [[0, 0, 0]]}]}), "/api/tools/hints/de_box/save"),
+        ("hints_import", json!({"map": "de_box", "name": "de_box.pwf", "data": "UE9EV0FZIQ=="}), "/api/tools/hints/de_box/import"),
+        ("balance_start", json!({"map": "de_box", "runs": 2, "skills": [1, 2]}), "/api/tools/balance/start"),
+        ("demo_clip", json!({"at": "game", "name": "match.dem"}), "/api/tools/demos/clip"),
+    ] {
+        let r = call_tool(&no, n, args).await;
+        assert_eq!(r["isError"], true, "{n}");
+        assert!(text(&r).contains("didn't allow"), "{n}: {}", text(&r));
+        assert!(!no.calls.lock().unwrap().iter().any(|c| c.contains(route)), "{n} reached {route}");
+    }
+    let asked = no.asked.lock().unwrap().clone();
+    assert!(asked[0].contains("1 bot hint") && asked[2].contains("4 time(s)") && asked[2].contains("24 minutes"), "{asked:?}");
+    // with a yes they go
+    let yes = t(true, true, false, 0);
+    let _ = call_tool(&yes, "hints_save", json!({"map": "de_box", "hints": []})).await;
+    assert!(yes.asked.lock().unwrap()[0].contains("remove all bot hints"));
+    assert!(yes.calls.lock().unwrap().iter().any(|c| c.starts_with("POST /api/tools/hints/de_box/save") && c.contains(r#"{"hints":[]}"#)));
+    // with changes off, only the reads
+    let off = t(false, true, false, 0);
+    let r = call_tool(&off, "hints_save", json!({"map": "de_box", "hints": []})).await;
+    assert!(text(&r).contains("Changes are off"));
+    // bad arguments never reach the app
+    let r = call_tool(&yes, "hints_read", json!({"map": "../x"})).await;
+    assert_eq!(r["isError"], true);
+    let r = call_tool(&yes, "demo_clip", json!({"at": "game", "name": "../a.dem"})).await;
+    assert_eq!(r["isError"], true);
+}
+
+/// settings_list comes from the game's own table (the modes' settings included) and
+/// settings_set takes only its choices, saved or live, through the pages' routes.
+#[tokio::test]
+async fn settings_tools_follow_the_table() {
+    let listed = settings_tools::listed();
+    for c in ["gm_ze_knockback", "gm_jb_ratio", "gm_race_laps", "gm_gg_order", "gm_botlang", "gm_botlang_mix", "gm_botlang_other", "amx_language", "ls_heal_slot", "gm_botstyle"] {
+        assert!(listed.iter().any(|l| l == c), "{c}");
+    }
+    assert!(!listed.iter().any(|l| l == "bot_quota"), "the bot count is server_set_bots");
+    let t0 = t(false, true, false, 0);
+    let v: Value = serde_json::from_str(&text(&call_tool(&t0, "settings_list", json!({"search": "gm_ze_knockback"})).await)).unwrap();
+    let s = &v["settings"][0];
+    assert_eq!((s["cvar"].as_str(), s["scope"].as_str(), s["page"].as_str()), (Some("gm_ze_knockback"), Some("per mode"), Some("rules")));
+    assert_eq!(s["modes"], json!(["ze"]));
+    assert_eq!(s["choices"][0], json!({"value": "1.5", "label": "1.5x"}));
+    assert!(s["about"].as_str().unwrap().contains("Only in: ze"));
+    let v: Value = serde_json::from_str(&text(&call_tool(&t0, "settings_list", json!({"search": "gm_botlang"})).await)).unwrap();
+    let lang = v["settings"].as_array().unwrap().iter().find(|x| x["cvar"] == "gm_botlang").unwrap();
+    assert!(lang["choices"].as_array().unwrap().len() > 30 && lang["choices"][0]["value"] == "auto");
+    // a mode filter keeps the modes' own only for that mode
+    let v: Value = serde_json::from_str(&text(&call_tool(&t0, "settings_list", json!({"mode": "jailbreak", "page": "rules"})).await)).unwrap();
+    let cvars: Vec<&str> = v["settings"].as_array().unwrap().iter().filter_map(|x| x["cvar"].as_str()).collect();
+    assert!(cvars.contains(&"gm_jb_ratio") && cvars.contains(&"mp_roundtime") && !cvars.contains(&"gm_ze_knockback"), "{cvars:?}");
+    // set: changes off refuses; a value that isn't a choice never reaches the app
+    assert!(text(&call_tool(&t0, "settings_set", json!({"cvar": "gm_jb_ratio", "value": "3", "where": "live"})).await).contains("Changes are off"));
+    let on = t(true, true, false, 0);
+    let r = call_tool(&on, "settings_set", json!({"cvar": "gm_jb_ratio", "value": "7", "where": "saved"})).await;
+    assert!(text(&r).contains("isn't a choice"), "{}", text(&r));
+    let r = call_tool(&on, "settings_set", json!({"cvar": "rcon_password", "value": "x", "where": "live"})).await;
+    assert!(text(&r).contains("isn't one of the game's settings"));
+    assert!(on.calls.lock().unwrap().is_empty(), "{:?}", on.calls.lock().unwrap());
+    // live: gm_set through /api/cmd (aimed at the server); saved: the pages' route, for a mode
+    let r = call_tool(&on, "settings_set", json!({"cvar": "gm_jb_ratio", "value": "3", "where": "live", "server": "mine"})).await;
+    assert_eq!(r["isError"], false, "{}", text(&r));
+    let _ = call_tool(&on, "settings_set", json!({"cvar": "gm_jb_ratio", "value": "4", "where": "saved", "mode": "jailbreak"})).await;
+    let calls = on.calls.lock().unwrap().clone();
+    assert!(calls.iter().any(|c| c.starts_with("POST /api/cmd @mine") && c.contains(r#"["gm_jb_ratio","3"]"#)), "{calls:?}");
+    assert!(calls.iter().any(|c| c.starts_with("POST /api/app/saved-settings ") && c.contains(r#""mode":"jailbreak""#) && c.contains(r#""value":"4""#)), "{calls:?}");
+    assert!(on.asked.lock().unwrap().is_empty(), "plain changes, as the routes are");
+    // both routes are plain changes for app_call too
+    assert_eq!(routes::policy("POST", "/api/app/saved-settings", &json!({"cvar": "gm_jb_ratio", "value": "4"})), routes::Policy::Change);
+    assert_eq!(routes::policy("POST", "/api/cmd", &json!({"cmd": "gm_set", "args": ["gm_jb_ratio", "3"]})), routes::Policy::Change);
+}
+
+/// The brain's 1.2.0 switches are typed (brain_set takes them) and readable with changes off.
+#[test]
+fn brain_switches_of_1_2_0() {
+    for c in [
+        "bot_ls_vcombat", "bot_ls_ride", "bot_ls_ride_joy", "bot_ls_drive", "bot_ls_hints", "bot_ls_ladder_queue", "bot_ls_ze_cover", "bot_ls_ze_ladder_queue",
+        "bot_ls_ze_fragile_cost", "bot_ls_ze_gap_cost", "bot_ls_ze_clip_cost", "bot_ls_ze_steps", "bot_ls_ze_off", "bot_ls_ze_safe", "mp_ls_vehicles",
+        "mp_ls_mounted_belt", "mp_ls_mounted_reload",
+    ] {
+        assert!(debug::BRAIN_CVARS.iter().any(|(n, d)| *n == c && !d.is_empty()), "{c}");
+        assert_eq!(debug::console_policy(c, false), Ok(debug::Console::Read), "{c} reads with changes off");
+        assert_eq!(debug::console_policy(&format!("{c} 1"), true), Ok(debug::Console::Change), "{c} 1");
+    }
+}

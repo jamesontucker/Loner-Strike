@@ -79,7 +79,7 @@ pub fn specs() -> Vec<Spec> {
             schema: || obj(json!({"map": map_prop(), "classname": {"type": "string", "description": "Only this class (prefix match, e.g. info_player or func_)"}, "limit": {"type": "integer", "minimum": 1, "maximum": 500}}), &["map"]),
             description: "A compiled map's entities: index, classname, origin, angles, model and keys." },
         Spec { name: "map_nav_summary", title: "Nav summary", kind: Read, schema: map_only,
-            description: "The map's bot navigation (.nav): version, whether it fits the map, area count, places with area counts, ladders, one-way and broken links, attribute counts." },
+            description: "The map's bot navigation (.nav): version, whether it fits the map, area count, places with area counts, ladders, one-way and broken links, attribute counts, and its bot hints file (maps/<map>.lsh) by kind." },
         Spec { name: "map_nav_areas", title: "Nav areas", kind: Read,
             schema: || obj(json!({"map": map_prop(), "ids": {"type": "array", "items": {"type": "integer"}}, "place": {"type": "string"}, "near": vec3("Areas whose middle is within radius of this point"), "radius": {"type": "number"}, "limit": {"type": "integer", "minimum": 1, "maximum": 300}}), &["map"]),
             description: "Nav areas by id, place name or distance from a point: corners (nw/se), heights, links per direction (N E S W), place, attributes." },
@@ -106,11 +106,17 @@ pub fn specs() -> Vec<Spec> {
         Spec { name: "health_reports", title: "Map simulation reports", kind: Read, schema: none, description: "Earlier map simulation reports (newest first)." },
         Spec { name: "health_report", title: "Map simulation report", kind: Read,
             schema: || obj(json!({"id": {"type": "string"}}), &["id"]),
-            description: "One map simulation report: verdict, findings in plain words, falls, stuck spots, deaths to the map, console errors, rounds and who won them, kills by side, where fights happen, heat grids (time, deaths, kills) and the nav areas and places nobody went." },
+            description: "One map simulation report: verdict, findings in plain words, falls, stuck spots, deaths to the map, console errors, rounds and who won them, kills by side, where fights happen, heat grids (time, deaths, kills), the nav areas and places nobody went, and perf: the bot brain's frame times (fps, p99, frames over 16 and 33 ms, spikes) and its costliest sections." },
+        Spec { name: "balance_start", title: "Start a mode balance test", kind: Risky,
+            schema: || obj(json!({"map": map_prop(), "mode": {"type": "string", "description": "Game mode id (default: the map's preset mode)"}, "minutes": {"type": "integer", "minimum": 1, "maximum": 15, "description": "Minutes a run (default 5)"}, "bots": {"type": "integer", "minimum": 2, "maximum": 20}, "runs": {"type": "integer", "minimum": 1, "maximum": 10, "description": "Runs at each skill (default 3)"}, "skills": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 3}, "description": "Bot skills to test: 0 Easy, 1 Normal, 2 Hard, 3 Expert (default [1])"}, "server": {"type": "string"}}), &["map"]),
+            description: "The mode balance tester: bots play a mode on a map on a hidden server, several runs at each skill, and the report says which side wins how often (with how sure that is), by skill and overall. Asks the person first (heavy on the CPU: runs x skills x about minutes+1). Poll health_progress (kind balance); health_cancel stops it; then balance_reports." },
+        Spec { name: "balance_reports", title: "Mode balance reports", kind: Read,
+            schema: || obj(json!({"id": {"type": "string", "description": "Only this report"}, "limit": {"type": "integer", "minimum": 1, "maximum": 50}}), &[]),
+            description: "Mode balance test reports, newest first: map, mode, runs, and for each skill and overall the rounds each side won, the lean and its interval, and whether it ended early." },
         // the map editor
         Spec { name: "editor_state", title: "Editor: the open map", kind: Read,
             schema: || obj(json!({"limit": {"type": "integer", "minimum": 1, "maximum": 500, "description": "How many brushes/entities to list (default 100)"}}), &[]),
-            description: "The map open in the map editor: name, saved/dirty, undo/redo, world keys and WADs, bounds, brushes (id, min, max) and entities (id, classname, keys)." },
+            description: "The map open in the map editor: name, saved/dirty, undo/redo, world keys and WADs, bounds, brushes (id, min, max) and entities (id, classname, keys), and the Hints layer: how many bot hints the map's hints file has, by kind (hints_read for them)." },
         Spec { name: "editor_list_entities", title: "Editor: entities", kind: Read,
             schema: || obj(json!({"classname": {"type": "string", "description": "Prefix match"}}), &[]),
             description: "Entities in the open editor map with their keys and brushes." },
@@ -213,6 +219,8 @@ pub fn specs() -> Vec<Spec> {
     .chain(super::studio_tools::specs())
     .chain(super::selection_tools::specs())
     .chain(super::server_tools::specs())
+    .chain(super::hints_tools::specs())
+    .chain(super::settings_tools::specs())
     .collect()
 }
 
@@ -465,8 +473,12 @@ async fn run(ctx: &Ctx, name: &str, a: &Value) -> Done {
             Ok(json!({"total": total, "matched": matched, "entities": picked.into_iter().take(limit(a, 200, 500)).collect::<Vec<_>>()}))
         }
         "map_nav_summary" => {
-            let v = get(ctx, &format!("/api/tools/map/{}/nav", map_arg(a)?)).await?;
-            Ok(nav_summary(&v))
+            let m = map_arg(a)?;
+            let v = get(ctx, &format!("/api/tools/map/{m}/nav")).await?;
+            let mut out = nav_summary(&v);
+            // (hints sit on top of the nav: the brain reads both)
+            out["hints"] = super::hints_tools::summary(ctx, &m).await;
+            Ok(out)
         }
         "map_nav_areas" => {
             let v = get(ctx, &format!("/api/tools/map/{}/nav", map_arg(a)?)).await?;
@@ -509,6 +521,26 @@ async fn run(ctx: &Ctx, name: &str, a: &Value) -> Done {
         "health_cancel" => post(ctx, "/api/tools/health/cancel", json!({})).await,
         "health_reports" => get(ctx, "/api/tools/health/reports").await,
         "health_report" => get(ctx, &format!("/api/tools/health/report/{}", id_arg(a, "id")?)).await,
+        "balance_start" => {
+            let m = map_arg(a)?;
+            let mut b = pick(a, &["mode", "minutes", "bots", "server", "runs", "skills"]);
+            b.insert("map".into(), json!(m));
+            let runs = a.get("runs").and_then(Value::as_u64).unwrap_or(3).clamp(1, 10);
+            let skills = a.get("skills").and_then(Value::as_array).map(|s| s.iter().filter(|k| k.as_u64().is_some_and(|k| k <= 3)).count()).filter(|n| *n > 0).unwrap_or(1) as u64;
+            let mins = (a.get("minutes").and_then(Value::as_u64).unwrap_or(5).clamp(1, 15) + 1) * runs * skills;
+            ask(ctx, format!("An AI agent wants to run a mode balance test on {m}: bots play it on a hidden server {} time(s), for about {mins} minutes in all, which uses a lot of CPU. Allow it?", runs * skills)).await?;
+            post(ctx, "/api/tools/balance/start", Value::Object(b)).await
+        }
+        "balance_reports" => {
+            let mut v = get(ctx, "/api/tools/balance/reports").await?;
+            if let Some(list) = v.get_mut("reports").and_then(Value::as_array_mut) {
+                if let Some(id) = s(a, "id") {
+                    list.retain(|r| r["id"].as_str() == Some(id));
+                }
+                list.truncate(limit(a, 10, 50));
+            }
+            Ok(v)
+        }
 
         "editor_state" => {
             let mut v = get(ctx, "/api/tools/editor/doc").await?;
@@ -519,6 +551,10 @@ async fn run(ctx: &Ctx, name: &str, a: &Value) -> Done {
                     list.truncate(n);
                     v[format!("{k}Total")] = json!(total);
                 }
+            }
+            // the Hints layer: the saved hints file of the map (the page keeps unsaved hint edits itself)
+            if let Some(name) = v["name"].as_str().filter(|m| crate::maps::safe_arg(m)).map(String::from) {
+                v["hints"] = super::hints_tools::summary(ctx, &name).await;
             }
             Ok(v)
         }
@@ -767,7 +803,13 @@ async fn run(ctx: &Ctx, name: &str, a: &Value) -> Done {
                             Some(r) => r,
                             None => match super::server_tools::run(ctx, name, a).await {
                                 Some(r) => r,
-                                None => Err(err(format!("Unknown tool: {name}"))),
+                                None => match super::hints_tools::run(ctx, name, a).await {
+                                    Some(r) => r,
+                                    None => match super::settings_tools::run(ctx, name, a).await {
+                                        Some(r) => r,
+                                        None => Err(err(format!("Unknown tool: {name}"))),
+                                    },
+                                },
                             },
                         },
                     },

@@ -128,6 +128,9 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/extras/rotation"),
     ("POST", "/api/extras/schedule"),
     ("POST", "/api/extras/settings"),
+    ("GET", "/api/fastdl/:id"),
+    ("POST", "/api/fastdl/:id/check"),
+    ("POST", "/api/fastdl/:id/prepare"),
     ("POST", "/api/gb/add-file"),
     ("GET", "/api/gb/browse"),
     ("POST", "/api/gb/install"),
@@ -159,6 +162,10 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/navs/learn"),
     ("POST", "/api/navs/learn/stop"),
     ("POST", "/api/navs/send"),
+    ("GET", "/api/playvoice"),
+    ("POST", "/api/playvoice"),
+    ("POST", "/api/playvoice/meter"),
+    ("GET", "/api/playvoice/mics"),
     ("GET", "/api/scrim"),
     ("POST", "/api/scrim/action"),
     ("POST", "/api/scrim/settings"),
@@ -169,6 +176,8 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/servers/:id"),
     ("POST", "/api/servers/:id/:action"),
     ("GET", "/api/servers/:id/console"),
+    ("GET", "/api/servers/:id/chatty"),
+    ("POST", "/api/servers/:id/chatty"),
     ("GET", "/api/servers/:id/crashes"),
     ("POST", "/api/servers/:id/crashes/alerts"),
     ("POST", "/api/servers/:id/console/hints"),
@@ -220,13 +229,16 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/sounds/track"),
     ("GET", "/api/state"),
     ("POST", "/api/tools/assets/add-file"),
+    ("POST", "/api/tools/assets/adopt"),
     ("POST", "/api/tools/assets/export"),
+    ("POST", "/api/tools/assets/import"),
     ("GET", "/api/tools/assets/model"),
     ("GET", "/api/tools/assets/model/anim"),
     ("GET", "/api/tools/assets/model/info"),
     ("POST", "/api/tools/assets/model/remove"),
     ("GET", "/api/tools/assets/model/tex"),
     ("GET", "/api/tools/assets/models"),
+    ("GET", "/api/tools/assets/project-files"),
     ("POST", "/api/tools/assets/texture/pick"),
     ("POST", "/api/tools/assets/texture/preview"),
     ("POST", "/api/tools/assets/texture/save"),
@@ -234,6 +246,8 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/tools/assets/wad/:folder/:wad"),
     ("GET", "/api/tools/assets/wad/:folder/:wad/tex/:file"),
     ("GET", "/api/tools/assets/wads"),
+    ("GET", "/api/tools/balance/reports"),
+    ("POST", "/api/tools/balance/start"),
     ("GET", "/api/tools/callouts/:name"),
     ("POST", "/api/tools/callouts/:name"),
     ("GET", "/api/tools/callouts/:name/suggest"),
@@ -253,6 +267,10 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/tools/community/publish-prefab/:id"),
     ("POST", "/api/tools/community/publish-prefab/:id"),
     ("POST", "/api/tools/community/publish-mode/:id"),
+    ("GET", "/api/tools/community/publish-creature/:name"),
+    ("POST", "/api/tools/community/publish-creature/:name"),
+    ("POST", "/api/tools/community/remix-creature"),
+    ("GET", "/api/tools/community/remix-updates"),
     ("POST", "/api/tools/community/remix"),
     ("GET", "/api/tools/community/server/:id"),
     ("POST", "/api/tools/community/server/:id"),
@@ -268,11 +286,19 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/tools/community/try"),
     ("POST", "/api/tools/community/remix-map"), // P5
     ("POST", "/api/tools/compile/cancel"),
+    ("POST", "/api/tools/compile/install"),
+    ("GET", "/api/tools/compile/logs"),
+    ("POST", "/api/tools/compile/logs/open"),
+    ("POST", "/api/tools/compile/playtest-log"),
     ("GET", "/api/tools/compile/progress"),
     ("POST", "/api/tools/compile/setup"),
     ("POST", "/api/tools/compile/start"),
     ("GET", "/api/tools/compile/status"),
     ("GET", "/api/tools/demos"),
+    ("GET", "/api/tools/demos/clip"),
+    ("POST", "/api/tools/demos/clip"),
+    ("POST", "/api/tools/demos/clip/cancel"),
+    ("POST", "/api/tools/demos/clip/reveal"),
     ("POST", "/api/tools/demos/delete"),
     ("GET", "/api/tools/demos/detail"),
     ("POST", "/api/tools/demos/play"),
@@ -294,7 +320,15 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/tools/editor/components/load-pack"),
     ("GET", "/api/tools/editor/components/pack"),
     ("POST", "/api/tools/editor/components/save-pack"),
+    ("POST", "/api/tools/editor/content/copy-to-mine"),
+    ("POST", "/api/tools/editor/content/delete"),
+    ("POST", "/api/tools/editor/content/export"),
+    ("POST", "/api/tools/editor/content/folder"),
+    ("GET", "/api/tools/editor/content/folders"),
+    ("POST", "/api/tools/editor/content/import"),
     ("GET", "/api/tools/editor/content/list"),
+    ("POST", "/api/tools/editor/content/move"),
+    ("POST", "/api/tools/editor/content/reveal"),
     ("GET", "/api/tools/editor/content/sound/info"),
     ("GET", "/api/tools/editor/content/sprite.png"),
     ("GET", "/api/tools/editor/content/sprite/info"),
@@ -348,6 +382,9 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/tools/health/report/:id"),
     ("GET", "/api/tools/health/reports"),
     ("POST", "/api/tools/health/start"),
+    ("GET", "/api/tools/hints/:name"),
+    ("POST", "/api/tools/hints/:name/import"),
+    ("POST", "/api/tools/hints/:name/save"),
     ("GET", "/api/tools/map/:name/entities"),
     ("GET", "/api/tools/map/:name/info"),
     ("GET", "/api/tools/map/:name/know"),
@@ -376,6 +413,12 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/tools/creatures/live"),
     ("GET", "/api/tools/creatures/model"),
     ("GET", "/api/tools/creatures/models"),
+    ("GET", "/api/tools/creatures/names"),
+    ("POST", "/api/tools/creatures/send"),
+    ("POST", "/api/tools/creatures/send-modes"),
+    ("GET", "/api/tools/creatures/servers"),
+    ("GET", "/api/tools/creatures/used-by"),
+    ("POST", "/api/tools/creatures/waves/reset"),
     ("POST", "/api/tools/creatures/reload"),
     ("POST", "/api/tools/creatures/save"),
     ("GET", "/api/tools/creatures/sounds"),
@@ -397,11 +440,15 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/tools/plugins"),
     ("POST", "/api/tools/plugins/compile"),
     ("POST", "/api/tools/plugins/delete"),
+    ("POST", "/api/tools/plugins/export"),
     ("GET", "/api/tools/plugins/file"),
     ("POST", "/api/tools/plugins/file"),
+    ("POST", "/api/tools/plugins/import"),
+    ("POST", "/api/tools/plugins/import/pick"),
     ("GET", "/api/tools/plugins/log"),
     ("POST", "/api/tools/plugins/rename"),
     ("POST", "/api/tools/plugins/reset"),
+    ("POST", "/api/tools/plugins/reveal"),
     ("POST", "/api/tools/plugins/try"),
     ("POST", "/api/tools/plugins/untry"),
     ("GET", "/api/tools/plugins/words"),
@@ -422,6 +469,7 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/tools/spray/design/delete"),
     ("GET", "/api/tools/spray/fonts"),
     ("GET", "/api/tools/spray/font"),
+    ("POST", "/api/tools/sprites/build"),
     ("POST", "/api/tools/studio/compile"),
     ("POST", "/api/tools/studio/check"),
     ("GET", "/api/tools/studio/mode-settings"),
@@ -432,6 +480,9 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/tools/studio/testrun"),
     ("POST", "/api/tools/studio/testrun/cancel"),
     ("POST", "/api/tools/studio/generate"),
+    ("GET", "/api/tools/studio/history/:id"),
+    ("GET", "/api/tools/studio/history/:id/:n"),
+    ("GET", "/api/tools/studio/model-points"),
     ("POST", "/api/tools/studio/source"),
     ("GET", "/api/tools/requirements/:id"),
     ("POST", "/api/tools/requirements/:id"),
@@ -452,6 +503,8 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/tools/studio/status"),
     ("POST", "/api/tools/studio/uninstall/:id"),
     ("POST", "/api/tools/studio/validate"),
+    ("GET", "/api/voice/prefs"),
+    ("POST", "/api/voice/prefs"),
     ("POST", "/api/voice/:action"),
     ("GET", "/api/welcome"),
     ("POST", "/api/welcome"),
@@ -467,6 +520,15 @@ pub const USER_ONLY_LIST: &[&str] = &[
     "A server's extra start options, putting back all of Loner-Strike's default files, and clearing old backups.",
     "Recording that a creator gave permission to use their asset, or typing a credit for a file (Publish credits).",
     "Applying or dropping a waiting update to one of their prefabs.",
+    "Which game folder Loner-Strike uses (its own game copy or another one).",
+    "Play voice's microphone: turning it on, its push-to-talk key, which mic, and the mic test (switching it off is fine).",
+];
+
+/// Routes in the source that agents deliberately can't use (mcp_route_coverage allows them):
+/// (method, path, why).
+pub const LEFT_OUT: &[(&str, &str, &str)] = &[
+    ("POST", "/api/servers/:id/crashes/discord", "sets a server's Discord webhook address, a secret; posting crashes there is /crashes/alerts (asks)"),
+    ("GET", "/api/servers/machines", "SSH hosts, users and key paths on this computer; the app window's own (it refuses requests without the panel header)"),
 ];
 
 /// The parts of a path, matched against a pattern's (":x" matches any one part, but never an
@@ -548,6 +610,10 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
     if route == "/api/app/deep-link" {
         return user_only("The app's waiting website link is for its own page, not for agents.");
     }
+    // the game copy Loner-Strike runs (its own folder or another): the person's to pick
+    if route.starts_with("/api/app/game-folder") {
+        return user_only("Which game folder Loner-Strike uses (or forgetting one) is the person's choice.");
+    }
     if route.starts_with("/api/app/phone") || route.starts_with("/api/control/") && method == "POST" || route == "/api/share" && method == "POST" {
         return user_only("Phone access, shared control and sharing links are off limits to agents.");
     }
@@ -578,6 +644,44 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
     }
     if method == "GET" {
         return Policy::Read;
+    }
+    // Play voice listens to the host's microphone: turning it on, picking a mic or testing one
+    // is the person's own; switching it off (and nothing else) is a plain change
+    if route == "/api/playvoice" {
+        let only_off = b("mode").and_then(Value::as_str) == Some("off") && b("key").is_none() && b("mic").is_none();
+        return if only_off { Policy::Change } else { user_only("Play voice uses the person's microphone: turning it on, its key and which mic are theirs to set.") };
+    }
+    if route == "/api/playvoice/meter" {
+        return if b("stop").and_then(Value::as_bool) == Some(true) { Policy::Change } else { user_only("Testing the microphone is the person's own.") };
+    }
+    if route == "/api/voice/prefs" {
+        if b("app_lang").is_some() {
+            return user_only("Only the app's own page says which language the app shows.");
+        }
+        return Policy::Ask("change voice commands' language or speech model (can download a model, and voice restarts on running servers)".into());
+    }
+    if route == "/api/voice/:action" {
+        return Policy::Ask(match parts.last().copied().unwrap_or("") {
+            "install" => "install the voice chat add-on (downloads it)".to_string(),
+            "uninstall" => "remove the voice chat add-on".to_string(),
+            other => format!("{other} the voice chat add-on"),
+        });
+    }
+    // a model that isn't here yet is a big download first (smartchat/mod.rs api_set)
+    if route == "/api/smartchat/set" {
+        if let Some(id) = b("model").and_then(Value::as_str) {
+            if !crate::smartchat::pick_model(id).map(crate::smartchat::runtime::has_model).unwrap_or(true) {
+                return Policy::Ask("download a chat model (large) and switch AI Conversation to it".into());
+            }
+        }
+    }
+    if route == "/api/tools/creatures/send" {
+        let adds = b("types").and_then(Value::as_array).is_some_and(|a| !a.is_empty());
+        return Policy::Ask(if adds {
+            "send your creature types to your servers (writes their creatures.ini; servers on other machines get an upload)".into()
+        } else {
+            "take creature types off your servers (servers on other machines get an upload)".into()
+        });
     }
     // a raw console line, a setting written into a config the game runs, start options:
     // through the console's own rules (never weaker than console_send)
@@ -651,6 +755,14 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
         ("/api/backup/app-prefs", "put back the app's preferences from a backup"),
         ("/api/tools/demos/play", "start the game to watch a demo"),
         ("/api/tools/demos/reveal", "open a folder on your computer"),
+        ("/api/tools/demos/clip", "make a clip from a demo: the game opens to play it and records it (downloads ffmpeg the first time)"),
+        ("/api/tools/demos/clip/reveal", "open a folder on your computer"),
+        ("/api/tools/plugins/reveal", "open a folder on your computer"),
+        ("/api/tools/editor/content/reveal", "open a folder on your computer"),
+        ("/api/tools/compile/logs/open", "open a compile log on your computer"),
+        ("/api/tools/community/publish-creature/:name", "build a package of this creature for publishing"),
+        ("/api/tools/creatures/send-modes", "add your creature types to modes' creature lists on your servers (servers on other machines get an upload)"),
+        ("/api/servers/:id/chatty", "turn AI Conversation on or off, or change its model, for this server's bots (can download a chat model; a Linux server's machine gets it set up)"),
         ("/api/tools/studio/playtest", "build a Studio mode with the debugger into your game"),
         ("/api/safety/restore", "put an earlier version of a game file back"),
         ("/api/safety/undo", "undo the last change to game files"),
@@ -686,8 +798,16 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
         ("/api/tools/compile/setup", "download and set up the map compilers"),
         ("/api/tools/navfix/:name/save", "save the map's nav (overwrites the bots' nav)"),
         ("/api/tools/health/start", "run a map simulation: bots play the map on a hidden server for about 6 minutes (heavy on the CPU)"),
+        ("/api/tools/balance/start", "run the mode balance tester: bots play the map on a hidden server several times at each skill (heavy on the CPU, often 20 minutes or more)"),
+        ("/api/tools/hints/:name/save", "save the map's hints for the bots (replaces maps/<map>.lsh; no hints removes it)"),
+        ("/api/tools/hints/:name/import", "read a waypoint file (SyPB, YaPB, E-Bot, PODBot) into hints for the map (nothing is saved until the hints are)"),
+        ("/api/tools/creatures/waves/reset", "put a mode's creature waves back to the mode's own"),
+        ("/api/tools/assets/import", "add a model, sprite or sound to your game's custom folders"),
+        ("/api/tools/assets/adopt", "copy a model, sprite or sound from one of your map projects into your game's custom folders"),
+        ("/api/tools/plugins/import", "copy the plugin files the person picked into My plugins"),
+        ("/api/tools/editor/content/delete", "delete a file from the editor project (it goes to the editor's deleted files)"),
+        ("/api/tools/compile/install", "install the last compiled map into your game (the old one is backed up)"),
         ("/api/app/game", "switch the game Loner-Strike runs (Counter-Strike or Condition Zero)"),
-        ("/api/app/game-folder", "change which game folder Loner-Strike uses"),
         ("/api/app/servers-folder", "move or change your servers' folder"),
         ("/api/backup/open", "open a backup file from your computer"),
         ("/api/gb/add-file", "add a file to your game"),
@@ -713,7 +833,6 @@ pub fn policy(method: &str, path: &str, body: &Value) -> Policy {
         ("/api/tools/plugins/rename", "rename a plugin source file"),
         ("/api/tools/spray/install", "install your spray into the game"),
         ("/api/tools/studio/source", "write a Studio mode's plugin source into your game (Open as code)"),
-        ("/api/voice/:action", "install, remove or change the voice chat add-on"),
         ("/api/tools/callouts/:name", "save place names into the map's nav (overwrites the bots' nav)"),
         ("/api/tools/studio/graph/:id", "save a Game Mode Studio graph (overwrites it)"),
         ("/api/tools/studio/uninstall/:id", "take a Studio mode out of the game"),
@@ -823,6 +942,8 @@ pub const CHANGES: &[&str] = &[
     "/api/extras/rotation",
     "/api/extras/schedule",
     "/api/extras/settings",
+    "/api/fastdl/:id/check",
+    "/api/fastdl/:id/prepare",
     "/api/lists",
     "/api/mapcopy/stop",
     "/api/mapflag",
@@ -854,13 +975,21 @@ pub const CHANGES: &[&str] = &[
     "/api/tools/assets/texture/pick",
     "/api/tools/assets/texture/preview",
     "/api/tools/community/remix",
+    "/api/tools/community/remix-creature",
     "/api/tools/compile/cancel",
+    "/api/tools/compile/playtest-log",
     "/api/tools/compile/start",
+    "/api/tools/demos/clip/cancel",
     "/api/tools/demos/replay",
     "/api/tools/editor/autosave",
     "/api/tools/editor/cmd",
     "/api/tools/editor/cmd2",
     "/api/tools/editor/components/load-pack",
+    "/api/tools/editor/content/copy-to-mine",
+    "/api/tools/editor/content/export",
+    "/api/tools/editor/content/folder",
+    "/api/tools/editor/content/import",
+    "/api/tools/editor/content/move",
     "/api/tools/editor/copy",
     "/api/tools/editor/export-map",
     "/api/tools/editor/fgd/pick",
@@ -889,10 +1018,13 @@ pub const CHANGES: &[&str] = &[
     "/api/tools/people/save",
     "/api/tools/playercfg/preview",
     "/api/tools/plugins/compile",
+    "/api/tools/plugins/export",
+    "/api/tools/plugins/import/pick",
     "/api/tools/recordings/open",
     "/api/tools/screenshot",
     "/api/tools/spray/pick",
     "/api/tools/spray/preview",
+    "/api/tools/sprites/build",
     "/api/tools/studio/check",
     "/api/tools/studio/debug/command",
     "/api/tools/studio/generate",
@@ -960,7 +1092,9 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/welcome", "the welcome message"),
     ("/api/sounds", "sounds, round music, announcer"),
     ("/api/voice", "voice chat add-on"),
-    ("/api/smartchat", "smarter bot chat (local model)"),
+    ("/api/voice/prefs", "voice commands: the language and speech model"),
+    ("/api/playvoice", "Play voice: voice commands to the bots from your microphone in a game hosted from Play (turning it on is the person's own)"),
+    ("/api/smartchat", "AI Conversation: the bots' own chat model on this computer (Light or Full)"),
     ("/api/botchat", "bot chat replies"),
     ("/api/gb", "GameBanana: browse, details, install jobs, installed, uninstall"),
     ("/api/mods/plugins", "the person's own AMX Mod X plugins in the game"),
@@ -976,6 +1110,11 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/thumb", "map pictures"),
     ("/api/mcp", "the AI agents settings (the person's alone)"),
     ("/api/safety", "the safety net: every game file the app changed, its earlier versions, compare, put back, undo"),
+    ("/api/servers/:id/chatty", "AI Conversation on one of your servers: on or off, Light or Full (changes ask)"),
+    ("/api/fastdl", "fast downloads from Loner-Strike's own mirror: a server's files players may need, prepared and checked (the mirror's owner only)"),
+    ("/api/tools/hints", "map hints for the bot brain (maps/<map>.lsh): read, save, import waypoint files (SyPB, YaPB, E-Bot, PODBot)"),
+    ("/api/tools/balance", "the mode balance tester: bots play a mode several times at each skill; reports say which side wins too often"),
+    ("/api/tools/demos/clip", "demo to clip: a stretch of a demo as an MP4 or GIF small enough for Discord"),
 ];
 
 pub fn area_of(path: &str) -> &'static str {

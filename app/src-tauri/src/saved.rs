@@ -23,14 +23,17 @@ use std::path::Path;
 use std::sync::OnceLock;
 
 const PLUGIN: &str = include_str!("../../../plugins/scripting/gamemodes.sma");
+/// The bots' languages (LS_LANG_CODE / LS_LANG_NAME), gm_botlang's choices.
+const BOTLANG: &str = include_str!("../../../plugins/scripting/include/ls_botlang.inc");
 
 /// The plugin's page numbers (CAT_*) and where a setting is saved (SC_*).
-const CAT_HIDDEN: u8 = 0;
-const CAT_BOT: u8 = 1;
-const CAT_FUN: u8 = 3;
-const SC_NONE: u8 = 0;
-const SC_GLOBAL: u8 = 1;
-const SC_MODE: u8 = 2;
+pub const CAT_HIDDEN: u8 = 0;
+pub const CAT_BOT: u8 = 1;
+pub const CAT_MATCH: u8 = 2;
+pub const CAT_FUN: u8 = 3;
+pub const SC_NONE: u8 = 0;
+pub const SC_GLOBAL: u8 = 1;
+pub const SC_MODE: u8 = 2;
 
 /// One row of gamemodes.sma's SETTINGS table.
 #[derive(Debug, Clone, PartialEq)]
@@ -41,6 +44,8 @@ pub struct Def {
     pub labels: String,
     pub cat: u8,
     pub scope: u8,
+    /// the mode flag it needs (modes.ini: "w" normal rounds, "g" GunGame, "z" Zombie Plague), or ""
+    pub flag: String,
 }
 
 /// The SETTINGS table's rows, from `{ "cvar", "Name", "values", "labels", CAT_X, SC_Y, "flag" }`.
@@ -59,15 +64,29 @@ pub fn parse_defs(src: &str) -> Vec<Def> {
         let cat = ["CAT_HIDDEN", "CAT_BOT", "CAT_MATCH", "CAT_FUN"].iter().position(|c| l.contains(c));
         let scope = ["SC_NONE", "SC_GLOBAL", "SC_MODE"].iter().position(|c| l.contains(c));
         if let (true, Some(cat), Some(scope)) = (quoted.len() >= 4, cat, scope) {
-            out.push(Def { cvar: quoted[0].into(), name: quoted[1].into(), values: quoted[2].into(), labels: quoted[3].into(), cat: cat as u8, scope: scope as u8 });
+            out.push(Def { cvar: quoted[0].into(), name: quoted[1].into(), values: quoted[2].into(), labels: quoted[3].into(), cat: cat as u8, scope: scope as u8, flag: quoted.get(4).copied().unwrap_or("").into() });
         }
     }
     out
 }
 
-fn defs() -> &'static [Def] {
+pub fn defs() -> &'static [Def] {
     static DEFS: OnceLock<Vec<Def>> = OnceLock::new();
     DEFS.get_or_init(|| parse_defs(PLUGIN))
+}
+
+/// gamemodes.sma's MODE_FAMILIES: a cvar prefix and the modes whose rows start with it (the
+/// first prefix that fits a cvar decides; any other row is every mode's).
+pub fn families() -> Vec<(String, Vec<String>)> {
+    let Some(i) = PLUGIN.find("new const MODE_FAMILIES[][][] =") else { return vec![] };
+    let r = &PLUGIN[i..];
+    let q: Vec<&str> = r[..r.find("\n}").unwrap_or(r.len())].split('"').skip(1).step_by(2).collect();
+    q.chunks(2).filter(|c| c.len() == 2).map(|c| (c[0].to_string(), c[1].split_whitespace().map(String::from).collect())).collect()
+}
+
+/// The modes a setting belongs to (None: every mode), as the plugin's family_ok decides.
+pub fn family_of(cvar: &str) -> Option<Vec<String>> {
+    families().into_iter().find(|(p, _)| cvar.starts_with(p.as_str())).map(|(_, m)| m)
 }
 
 /// The bot and fun settings every mode shares: what Reset bot and fun settings clears.
@@ -122,6 +141,39 @@ fn last_status(g: &Game) -> HashMap<String, String> {
 fn choices(g: &Game, d: &Def) -> (String, String) {
     if d.cvar == "bot_profile_db" && !g.dir.join("BotProfileEnhanced.db").is_file() {
         return ("BotProfile.db".into(), "Classic".into());
+    }
+    table_choices(d)
+}
+
+/// `new const NAME[] = "..."` from the plugin's source.
+fn const_str(src: &str, name: &str) -> String {
+    let key = format!("new const {name}[] = \"");
+    src.find(&key).map(|i| &src[i + key.len()..]).map(|r| r[..r.find('"').unwrap_or(r.len())].to_string()).unwrap_or_default()
+}
+
+/// The quoted items of `stock const NAME[..][] = { "a", "b", ... }`.
+fn const_list(src: &str, name: &str) -> Vec<String> {
+    let Some(i) = src.find(&format!("stock const {name}[")) else { return vec![] };
+    let r = &src[i..];
+    let (Some(a), Some(b)) = (r.find('{'), r.find('}')) else { return vec![] };
+    r[a + 1..b].split('"').skip(1).step_by(2).map(String::from).collect()
+}
+
+/// A setting's choices as the game's menu offers them (gamemodes.sma setting_choices): the
+/// server language's ("@lang") and the bots' languages filled in, else the table's own.
+pub fn table_choices(d: &Def) -> (String, String) {
+    if d.values == "@lang" {
+        return (const_str(PLUGIN, "LANG_VALUES"), const_str(PLUGIN, "LANG_LABELS"));
+    }
+    let main = d.cvar == "gm_botlang";
+    if main || d.cvar == "gm_botlang_other" {
+        let (codes, names) = (const_list(BOTLANG, "LS_LANG_CODE"), const_list(BOTLANG, "LS_LANG_NAME"));
+        let (mut values, mut labels) = if main { ("auto".to_string(), "Same as the app".to_string()) } else { ("en any".to_string(), "English|Any".to_string()) };
+        for (c, n) in codes.iter().zip(&names).skip(usize::from(!main)) {
+            values.push_str(&format!(" {c}"));
+            labels.push_str(&format!("|{n}"));
+        }
+        return (values, labels);
     }
     (d.values.clone(), d.labels.clone())
 }
@@ -411,6 +463,28 @@ mod tests {
         // the last row, without a comma after it
         assert!(d.iter().any(|d| d.cvar == "gm_infmoney"));
         assert_eq!(d.iter().find(|d| d.cvar == "bot_quota").unwrap().cat, CAT_HIDDEN);
+    }
+
+    /// The choices the game fills in itself (setting_choices): every server and bot language,
+    /// one label per value; ls_heal_slot is saved per mode.
+    #[test]
+    fn filled_in_choices() {
+        let row = |c: &str| defs().iter().find(|d| d.cvar == c).unwrap_or_else(|| panic!("{c}"));
+        for c in ["amx_language", "gm_botlang", "gm_botlang_other"] {
+            let (v, l) = table_choices(row(c));
+            let n = v.split_whitespace().count();
+            assert!(n > 30, "{c}: {v}");
+            assert_eq!(l.split('|').count(), n, "{c}: one label per value");
+        }
+        assert!(table_choices(row("gm_botlang")).0.starts_with("auto en de "));
+        assert!(table_choices(row("gm_botlang_other")).0.starts_with("en any de "));
+        assert!(table_choices(row("amx_language")).0.starts_with("en ru "));
+        assert_eq!(family_of("gm_ze_knockback"), Some(vec!["ze".to_string()]));
+        assert_eq!(family_of("gm_gg_order").map(|m| m.len()), Some(3));
+        assert_eq!(family_of("mp_roundtime"), None);
+        assert_eq!(row("gm_gg_order").flag, "g");
+        let heal = row("ls_heal_slot");
+        assert_eq!((heal.values.as_str(), heal.cat, heal.scope), ("1 0", CAT_MATCH, SC_MODE));
     }
 
     /// Reset brings every shared bot and fun setting back from base.cfg, so each needs its default there.
