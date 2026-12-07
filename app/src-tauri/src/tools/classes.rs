@@ -1967,6 +1967,7 @@ mod tests {
             assert_eq!(weapons::every(&f.dir)[0].display, name);
             // and sent to a server
             let server = hl.join("server");
+            std::fs::create_dir_all(&server).unwrap();
             let want = std::collections::BTreeSet::from(["rifle".to_string()]);
             super::super::weaponsend::carry(&f.dir, &server, super::super::weaponsend::ID, &want).unwrap();
             assert_eq!(weapons::every(&server)[0].display, name);
