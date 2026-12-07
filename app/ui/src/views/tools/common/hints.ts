@@ -9,8 +9,8 @@ import { post, tryGet } from "./api";
 import { serverText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
-export type HintKind = "camp" | "sniper" | "hold" | "use" | "jump" | "duck" | "avoid" | "route";
-export type Hint = { kind: HintKind; pts: Vec3[]; r?: number; yaw?: number; team?: "t" | "ct"; ent?: string; note?: string };
+export type HintKind = "camp" | "sniper" | "hold" | "use" | "jump" | "duck" | "avoid" | "route" | "base";
+export type Hint = { kind: HintKind; pts: Vec3[]; r?: number; yaw?: number; team?: "t" | "ct"; w?: number; l?: number; ent?: string; note?: string };
 
 export type KindInfo = {
   kind: HintKind;
@@ -35,8 +35,21 @@ export const KINDS = (): KindInfo[] => ([
   { kind: "duck", label: tx("duck"), color: "#c99bff", help: tx("botsCrouchThroughNav"), r: 40, sized: true, faces: false },
   { kind: "avoid", label: tx("avoidZone"), color: "#ff5fd2", help: tx("botsTakeAnotherWay"), r: 160, sized: true, faces: false },
   { kind: "route", label: tx("preferredRoute"), color: "#fff6b0", help: tx("wayBotsLikePaths"), r: 96, sized: true, faces: false },
+  { kind: "base", label: tx("baseSpot"), color: "#7ed957", help: tx("baseSpotHelp"), r: 32, sized: false, faces: true },
 ]);
 export const kindInfo = (k: HintKind) => KINDS().find((x) => x.kind === k) ?? KINDS()[0];
+
+/** A Base spot's plot: its side when only one is set (the bots' own default, gm_botbuild.sma). */
+export const PLOT_SIZE = 192;
+/** A Base spot's plot as the bots build it, its half sizes along x and y and the way its door
+ *  faces (quarter turns; null: the bots choose); null when the spot has no size. */
+export function plotOf(h: Hint): { hx: number; hy: number; turn: number | null } | null {
+  if (h.kind !== "base" || (h.w == null && h.l == null)) return null;
+  const clamp = (v: number | undefined) => Math.min(512, Math.max(128, v ?? PLOT_SIZE));
+  const w = clamp(h.w) / 2, l = clamp(h.l) / 2;
+  const turn = h.yaw == null ? null : ((Math.round(h.yaw / 90) % 4) + 4) % 4;
+  return turn != null && turn % 2 ? { hx: w, hy: l, turn } : { hx: l, hy: w, turn };
+}
 
 /** What a waypoint import found (shown before anything is kept). */
 export type Imported = { format: string; version: number; nodes: number; author: string; map: string; hints: Hint[]; counts: [string, number][]; skipped: string[] };

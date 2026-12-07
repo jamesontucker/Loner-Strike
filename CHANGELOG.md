@@ -76,6 +76,8 @@ Ten languages, seven new modes, AI Conversation, bots that do what you ask, and 
 
 ### Maps and the bots
 - Map hints: a Hints layer in the Nav fixer (H) and a Hint tool in the map editor (Y) for camp, sniper and hold spots, buttons, jump and duck spots and areas to avoid. Send to my servers takes them along.
+- Base Builder zombie bots crawl into tunnels people build from blocks, turns included, and come back after each respawn instead of standing outside.
+- Base spots: a map hint for Base Builder that marks where bots build their base, in a room or a tunnel or as a box of walls on open ground.
 - Map downloads leave out files named like Half-Life's own, which would have replaced that sound or sprite on every map.
 - Mac: RAR map downloads unpack (the app brings 7-Zip).
 

@@ -14,7 +14,13 @@
 //! duck 10 20 30 r=40
 //! avoid 0 0 0 r=200
 //! route 0 0 0 ; 200 0 0 ; 400 100 0 team=t
+//! base 512 -768 32
+//! base 900 -768 32 yaw=90 w=192 l=256
 //! ```
+//!
+//! `base` (a Base spot: where Base Builder's bots build) is read by the gm_botbuild plugin, not
+//! the brain, which skips it as a kind it doesn't know. With a size it's a plot on open ground:
+//! `w` across and `l` along the way its door faces (`yaw`, to the nearest quarter turn).
 //!
 //! A line is a kind, its point (a route: two or more points, split by `;`), then `key=value`
 //! settings; `note=` takes the rest of the line. Unknown kinds and keys are skipped by both
@@ -43,8 +49,11 @@ const MAX_FILE: u64 = 1 << 20;
 /// big custom maps' coordinates, and nothing silly).
 const MAX_COORD: f32 = 16384.0;
 
+/// A Base spot's plot, how long a side may be (gm_botbuild.sma).
+const PLOT_SIDES: std::ops::RangeInclusive<f32> = 128.0..=512.0;
+
 /// The kinds, in the order the page lists them.
-pub const KINDS: [&str; 8] = ["camp", "sniper", "hold", "use", "jump", "duck", "avoid", "route"];
+pub const KINDS: [&str; 9] = ["camp", "sniper", "hold", "use", "jump", "duck", "avoid", "route", "base"];
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Hint {
@@ -60,6 +69,11 @@ pub struct Hint {
     /// "t" or "ct": only that side uses it
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub team: Option<String>,
+    /// base: the plot's width and length (units), when it's one
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub w: Option<f32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub l: Option<f32>,
     /// use: the button's model ("*12") or name, when the nearest one isn't it
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ent: Option<String>,
@@ -96,6 +110,11 @@ pub fn problem(h: &Hint) -> Option<String> {
             return Some("A hint's size is 8 to 4096 units.".into());
         }
     }
+    for side in [h.w, h.l].into_iter().flatten() {
+        if !(side.is_finite() && PLOT_SIDES.contains(&side)) {
+            return Some("A base spot's width and length are 128 to 512 units.".into());
+        }
+    }
     if let Some(y) = h.yaw {
         // (the brain drops a yaw past 100000 too: angle loops never end on one that big)
         if !y.is_finite() || y.abs() > 100_000.0 {
@@ -128,6 +147,12 @@ pub fn write(hints: &[Hint]) -> String {
         }
         if let Some(y) = h.yaw {
             out.push_str(&format!(" yaw={}", num(y.rem_euclid(360.0))));
+        }
+        if let Some(w) = h.w {
+            out.push_str(&format!(" w={}", num(w)));
+        }
+        if let Some(l) = h.l {
+            out.push_str(&format!(" l={}", num(l)));
         }
         if let Some(t) = &h.team {
             out.push_str(&format!(" team={t}"));
@@ -198,7 +223,7 @@ fn parse_line(line: &str) -> Result<Option<Hint>, String> {
         // (a newer kind: skipped, not an error)
         return Ok(None);
     }
-    let mut h = Hint { kind, pts: vec![], r: None, yaw: None, team: None, ent: None, note: note.filter(|n| !n.is_empty()) };
+    let mut h = Hint { kind, pts: vec![], r: None, yaw: None, team: None, w: None, l: None, ent: None, note: note.filter(|n| !n.is_empty()) };
     let mut cur: Vec<f32> = vec![];
     let bad = || format!("Couldn't read \"{}\".", line.chars().take(60).collect::<String>());
     let flush = |cur: &mut Vec<f32>, pts: &mut Vec<[f32; 3]>| -> bool {
@@ -221,6 +246,8 @@ fn parse_line(line: &str) -> Result<Option<Hint>, String> {
             match k {
                 "r" => h.r = v.parse().ok(),
                 "yaw" => h.yaw = v.parse().ok(),
+                "w" => h.w = v.parse().ok(),
+                "l" => h.l = v.parse().ok(),
                 "team" => h.team = Some(v.to_ascii_lowercase()),
                 "ent" => h.ent = Some(v.to_string()),
                 _ => {}
@@ -377,7 +404,7 @@ mod tests {
     use super::*;
 
     fn h(kind: &str, pts: Vec<[f32; 3]>) -> Hint {
-        Hint { kind: kind.into(), pts, r: None, yaw: None, team: None, ent: None, note: None }
+        Hint { kind: kind.into(), pts, r: None, yaw: None, team: None, w: None, l: None, ent: None, note: None }
     }
 
     #[test]
@@ -405,6 +432,43 @@ mod tests {
         assert_eq!(back[1].pts.len(), 3);
         assert_eq!(back[2].ent.as_deref(), Some("*12"));
         assert_eq!(back[3].r, Some(200.0));
+    }
+
+    #[test]
+    fn hints_base_spots_round_trip() {
+        // (the plugin reads these lines: gm_botbuild.sma read_spots wants "base x y z" first)
+        let mut a = h("base", vec![[-512.0, 768.5, -32.0]]);
+        a.note = Some("the tunnel".into());
+        let mut plot = h("base", vec![[64.0, 64.0, 0.0]]);
+        plot.yaw = Some(90.0);
+        plot.w = Some(192.0);
+        plot.l = Some(256.0);
+        let all = vec![a, plot, h("base", vec![[0.0, 0.0, 0.0]])];
+        assert!(all.iter().all(|b| problem(b).is_none()));
+        let text = write(&all);
+        assert!(text.contains("\nbase -512 768.5 -32 note=the tunnel\n"), "{text}");
+        assert!(text.contains("\nbase 64 64 0 yaw=90 w=192 l=256\n"), "{text}");
+        assert!(text.ends_with("\nbase 0 0 0\n"), "{text}");
+        let mut big = h("base", vec![[0.0; 3]]);
+        big.w = Some(2000.0);
+        assert!(problem(&big).is_some());
+        let (back, skipped) = parse(&text).unwrap();
+        assert!(skipped.is_empty(), "{skipped:?}");
+        assert_eq!(back, all);
+        // one point each; a line without all three numbers isn't one
+        assert!(problem(&h("base", vec![[0.0; 3], [64.0, 0.0, 0.0]])).is_some());
+        let (none, skipped) = parse("lsh 1\nbase 1 2\nbase x y z\nbase\n").unwrap();
+        assert!(none.is_empty());
+        assert_eq!(skipped.len(), 3, "{skipped:?}");
+    }
+
+    /// A download whose hints file only has Base spots still installs it.
+    #[test]
+    fn hints_base_spots_alone_install() {
+        let p = std::env::temp_dir().join(format!("ls-hints-base-{}.lsh", std::process::id()));
+        std::fs::write(&p, "lsh 1\nbase 1 2 3\n").unwrap();
+        assert!(installable(&p));
+        let _ = std::fs::remove_file(&p);
     }
 
     #[test]

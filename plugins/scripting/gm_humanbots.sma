@@ -211,6 +211,7 @@ new bool:g_PeopleLib, g_Temper[33] = { -1, ... }, Float:g_UrgentAt[33]
 new Float:g_FollowOpenUntil[33], Float:g_NextFollowRoll[33]
 new Float:g_RoundStartAt, bool:g_BombPlanted, bool:g_IdleMode
 new Float:g_TeamRadioHeard[3]                  // when each team last radioed from this plugin
+new bool:g_Crowds
 new bool:g_MatchMode, bool:g_ClassicMode, g_pBotDm      // match mode, Classic, bot_deathmatch
 enum { PLAY_TEAM, PLAY_SOLO, PLAY_HOLD }                // gm_botplay (gamemodes, botplay.ini)
 enum { KIND_RUSHER, KIND_ROAMER, KIND_LURKER, KIND_CAREFUL }
@@ -726,6 +727,7 @@ public plugin_cfg()
 	for (new i = 0; i < sizeof NO_IDLE; i++)
 		if (equal(mode, NO_IDLE[i]))
 			g_IdleMode = false
+	g_Crowds = bool:equal(mode, "basebuilder")
 	g_MatchMode = bool:equal(mode, "match")
 	g_ClassicMode = bool:equal(mode, "classic")
 	g_pBotDm = get_cvar_pointer("bot_deathmatch")
@@ -1383,7 +1385,9 @@ bool:sight_hits(id, const Float:from[3], const Float:to[3], target)
 	// (a wall or brush in the way well short of them: the full trace would stop there too)
 	if (frac < 1.0 && (1.0 - frac) * len > 48.0)
 		return false
-	if (frac >= 1.0 && !box_on_line(id, target, from, to))
+	// (Base Builder: zombies pack up at a base, and a full trace each way past each of them costs
+	// 5-10 ms a scan; the others in the pack don't hide it)
+	if (frac >= 1.0 && (g_Crowds || !box_on_line(id, target, from, to)))
 		return true
 	engfunc(EngFunc_TraceLine, from, to, DONT_IGNORE_MONSTERS, id, 0)
 	get_tr2(0, TR_flFraction, frac)

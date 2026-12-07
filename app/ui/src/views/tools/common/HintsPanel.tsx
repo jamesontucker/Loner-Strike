@@ -4,7 +4,7 @@
 
 import { useRef, useState } from "react";
 import { BusyButton, Info, Sheet, useConfirm, useToast } from "../../../ui";
-import { importWaypoints, isDirty, kindInfo, KINDS, useHints, type Hint, type Imported } from "./hints";
+import { importWaypoints, isDirty, kindInfo, KINDS, PLOT_SIZE, useHints, type Hint, type Imported } from "./hints";
 import "./hints.css";
 import { tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
@@ -127,13 +127,20 @@ function Picked({ i, h }: { i: number; h: Hint }) {
             <input type="number" min={8} max={4096} step={8} value={h.r ?? ""} placeholder={String(info.r)} onChange={(e) => s.update(i, { r: num(e.target.value) })} />
           </label>
         )}
+        {h.kind === "base" &&
+          (["w", "l"] as const).map((k) => (
+            <label key={k} title={tx("basePlotSize")}>
+              {tx(k === "w" ? "basePlotWidth" : "basePlotLength")}
+              <input type="number" min={128} max={512} step={16} value={h[k] ?? ""} placeholder={h.w != null || h.l != null ? String(PLOT_SIZE) : tx("basePlotNone")} onChange={(e) => s.update(i, { [k]: num(e.target.value) })} />
+            </label>
+          ))}
         {info.faces && (
-          <label>
-            {tx("facing")}
-            <input type="number" min={0} max={359} step={15} value={h.yaw ?? ""} placeholder={tx("hintFacingAny")} onChange={(e) => s.update(i, { yaw: num(e.target.value) })} />
+          <label title={h.kind === "base" ? tx("baseDoorFacesHelp") : undefined}>
+            {h.kind === "base" ? tx("baseDoorFaces") : tx("facing")}
+            <input type="number" min={0} max={359} step={h.kind === "base" ? 90 : 15} value={h.yaw ?? ""} placeholder={tx("hintFacingAny")} onChange={(e) => s.update(i, { yaw: num(e.target.value) })} />
           </label>
         )}
-        {h.kind !== "use" && h.kind !== "jump" && h.kind !== "duck" && h.kind !== "avoid" ? (
+        {h.kind !== "use" && h.kind !== "jump" && h.kind !== "duck" && h.kind !== "avoid" && h.kind !== "base" ? (
           <label>
             {tx("team")}
             <select value={h.team ?? ""} onChange={(e) => s.update(i, { team: (e.target.value || undefined) as Hint["team"] })}>

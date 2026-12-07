@@ -6,7 +6,7 @@
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import type { Vec3 } from "../viewer/coords";
-import { kindInfo, useHints, type Hint } from "./hints";
+import { kindInfo, plotOf, useHints, type Hint } from "./hints";
 
 const POST = 56;
 const noRay = () => null;
@@ -30,9 +30,20 @@ function lines(h: Hint): number[] {
   }
   out.push(p[0], p[1], p[2], p[0], p[1], p[2] + POST);
   if (info.sized) ring(out, p, h.r ?? info.r, 2);
-  if (h.yaw != null && info.faces) {
-    const a = (h.yaw * Math.PI) / 180;
-    const len = 72;
+  const plot = plotOf(h);
+  if (plot) {
+    // (the walls the bots build: on the ground and at their height)
+    const c = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => [p[0] + x * plot.hx, p[1] + y * plot.hy]);
+    c.forEach((q, i) => {
+      const n = c[(i + 1) % 4];
+      for (const z of [2, 72]) out.push(q[0], q[1], p[2] + z, n[0], n[1], p[2] + z);
+      out.push(q[0], q[1], p[2] + 2, q[0], q[1], p[2] + 72);
+    });
+  }
+  // (a plain Base spot's base goes by the walls round it, whichever way it faces)
+  if (h.yaw != null && info.faces && (h.kind !== "base" || plot)) {
+    const a = plot?.turn != null ? (plot.turn * Math.PI) / 2 : (h.yaw * Math.PI) / 180;
+    const len = plot ? (plot.turn! % 2 ? plot.hy : plot.hx) + 64 : 72;
     const tip: Vec3 = [p[0] + Math.cos(a) * len, p[1] + Math.sin(a) * len, p[2] + 40];
     out.push(p[0], p[1], p[2] + 40, ...tip);
     for (const s of [0.5, -0.5]) out.push(...tip, tip[0] - Math.cos(a + s) * 16, tip[1] - Math.sin(a + s) * 16, tip[2]);
