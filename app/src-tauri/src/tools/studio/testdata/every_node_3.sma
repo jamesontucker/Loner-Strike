@@ -9,6 +9,8 @@
 #include <engine>
 #include <hamsandwich>
 #include <loner>
+#define LSFX_USE_LSG
+#include <ls_fx>
 #include <celltrie>
 #include <cellarray>
 
@@ -1252,8 +1254,11 @@ stock lsg_give_named(id, const name[], ammo)
 {
 	new w[32]
 	formatex(w, charsmax(w), "weapon_%s", name)
-	if (equal(name, "weapon_", 7) || !get_weaponid(w))
+	if (equal(name, "weapon_", 7))
 		return 0
+	// (a custom weapon from Weapon Studio by its name: ls_give_weapon hands it to gm_customweapons)
+	if (!get_weaponid(w))
+		return ls_give_weapon(id, name, ammo)
 	return ls_give_weapon(id, w, ammo)
 }
 
@@ -2549,96 +2554,19 @@ stock lsg_fun_left(id)
 }
 
 // effect: 0 sparks, 1 smoke, 2 blood, 3 firework, 4 implosion, 5 tar, 6 teleport, 7 lava, 8 a colored flash
+// (one effects system: Loner-Strike's ls_fx.inc draws it, the same code Weapon Studio's weapons use)
 stock lsg_burst(kind, const Float:o[3], count, r, g, b)
 {
+	static const LSG_FX[] = { LSFX_SPARKS, LSFX_SMOKE, LSFX_BLOOD, LSFX_FIREWORK, LSFX_IMPLOSION, LSFX_TAR, LSFX_TELEPORT, LSFX_LAVA, LSFX_LIGHT }
 	// (smoke and blood need their sprites: not there when the map loaded, no burst)
 	if ((kind == 1 && !g_lsgSprSmoke) || (kind == 2 && (!g_lsgSprBlood || !g_lsgSprSpray)))
 		return
+	g_lsfxSmoke = g_lsgSprSmoke
+	g_lsfxBlood = g_lsgSprBlood
+	g_lsfxSpray = g_lsgSprSpray
+	new k = LSG_FX[clamp(kind, 0, 8)]
 	for (new n = 0; n < count; n++)
-	{
-		message_begin(MSG_BROADCAST, SVC_TEMPENTITY)
-		switch (kind)
-		{
-			case 1:
-			{
-				write_byte(TE_SMOKE)
-				lsg_coords(o)
-				write_short(g_lsgSprSmoke)
-				write_byte(20)
-				write_byte(12)
-			}
-			case 2:
-			{
-				write_byte(TE_BLOODSPRITE)
-				lsg_coords(o)
-				write_short(g_lsgSprSpray)
-				write_short(g_lsgSprBlood)
-				write_byte(247)
-				write_byte(12)
-			}
-			case 3:
-			{
-				write_byte(TE_EXPLOSION2)
-				lsg_coords(o)
-				write_byte(random_num(0, 200))
-				write_byte(16)
-			}
-			case 4:
-			{
-				write_byte(TE_IMPLOSION)
-				lsg_coords(o)
-				write_byte(128)
-				write_byte(20)
-				write_byte(5)
-			}
-			case 5:
-			{
-				write_byte(TE_TAREXPLOSION)
-				lsg_coords(o)
-			}
-			case 6:
-			{
-				write_byte(TE_TELEPORT)
-				lsg_coords(o)
-			}
-			case 7:
-			{
-				write_byte(TE_LAVASPLASH)
-				lsg_coords(o)
-			}
-			case 8:
-			{
-				write_byte(TE_DLIGHT)
-				lsg_coords(o)
-				write_byte(30)
-				write_byte(r)
-				write_byte(g)
-				write_byte(b)
-				write_byte(8)
-				write_byte(30)
-			}
-			default:
-			{
-				write_byte(TE_SPARKS)
-				lsg_coords(o)
-			}
-		}
-		message_end()
-		// (a firework's light, in its color)
-		if (kind == 3)
-		{
-			message_begin(MSG_BROADCAST, SVC_TEMPENTITY)
-			write_byte(TE_DLIGHT)
-			lsg_coords(o)
-			write_byte(25)
-			write_byte(r)
-			write_byte(g)
-			write_byte(b)
-			write_byte(6)
-			write_byte(20)
-			message_end()
-		}
-	}
+		lsfx_burst_one(k, o, k == LSFX_BLOOD ? 247 : r, g, b, k == LSFX_BLOOD ? 12 : 10, 10)
 }
 
 stock lsg_coords(const Float:o[3])

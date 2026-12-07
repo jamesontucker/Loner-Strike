@@ -1569,8 +1569,11 @@ stock lsg_give_named(id, const name[], ammo)
 {
 	new w[32]
 	formatex(w, charsmax(w), "weapon_%s", name)
-	if (equal(name, "weapon_", 7) || !get_weaponid(w))
+	if (equal(name, "weapon_", 7))
 		return 0
+	// (a custom weapon from Weapon Studio by its name: ls_give_weapon hands it to gm_customweapons)
+	if (!get_weaponid(w))
+		return ls_give_weapon(id, name, ammo)
 	return ls_give_weapon(id, w, ammo)
 }
 
