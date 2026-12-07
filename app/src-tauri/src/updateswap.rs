@@ -103,7 +103,9 @@ fn put_bytes(to: &Path, bytes: &[u8]) -> std::io::Result<()> {
     let name = to.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     let tmp = to.with_file_name(format!(".{name}.lsupdate.tmp"));
     crate::sys::retry_in_use(|| {
-        let mut f = std::fs::File::create(&tmp)?;
+        // (a new file: never through a link left under that name)
+        let _ = std::fs::remove_file(&tmp);
+        let mut f = std::fs::OpenOptions::new().write(true).create_new(true).open(&tmp)?;
         f.write_all(bytes)?;
         f.sync_all()?;
         // (it keeps who may read and run it)
@@ -193,7 +195,9 @@ pub type Before = BTreeMap<String, String>;
 /// Makes the copy. Nothing of the server's is changed.
 pub fn stage(dir: &Path, game: &str) -> Result<Before, String> {
     let to = dir.join(STAGE);
-    let _ = std::fs::remove_dir_all(&to);
+    // (a link under that name goes, never what it leads to)
+    let _ = std::fs::remove_dir_all(&to).or_else(|_| std::fs::remove_file(&to));
+    no_link(dir, STAGE)?;
     let copy = || -> std::io::Result<Before> {
         let mut before = Before::new();
         for f in crate::archive::walk(dir) {
@@ -263,6 +267,22 @@ fn theirs(path: &str) -> bool {
     p.contains("/addons/amxmodx/data/") || ["/addons/amxmodx/configs/users.ini", "/addons/amxmodx/configs/plugins-gamemode.ini", "/addons/amxmodx/configs/plugins-gmaddons.ini", "/banned.cfg", "/listip.cfg", "/lsrcon.cfg", "/loner_start.cfg"].iter().any(|f| p.ends_with(f))
 }
 
+/// Whether a file of the server's is a link, or is reached through one: an update never writes there
+fn through_link(dir: &Path, path: &str) -> bool {
+    let mut p = dir.to_path_buf();
+    path.split('/').any(|part| {
+        p.push(part);
+        std::fs::symlink_metadata(&p).is_ok_and(|m| m.file_type().is_symlink())
+    })
+}
+
+fn no_link(dir: &Path, path: &str) -> Result<(), String> {
+    if through_link(dir, path) {
+        return Err(crate::i18n::Msg::new("updateswap.link", "{{path}} in the server's folder is a link, or in a folder that is one, so the update doesn't write there. Put a folder or file of its own in its place, then press Update now.").arg("path", &path).en());
+    }
+    Ok(())
+}
+
 /// The changes to make now, or the first file changed since the update was prepared
 fn still(dir: &Path, changes: &[Change]) -> Result<Vec<Change>, Why> {
     let mut out = Vec::new();
@@ -271,6 +291,7 @@ fn still(dir: &Path, changes: &[Change]) -> Result<Vec<Change>, Why> {
         if is == c.after || (is != c.before && theirs(&c.path)) {
             continue;
         }
+        no_link(dir, &c.path).map_err(Why::Failed)?;
         if is != c.before {
             return Err(Why::Edited(c.path.clone()));
         }
@@ -328,7 +349,9 @@ pub fn begin(dir: &Path, run: bool) -> Result<(), String> {
     }
     let w = || -> std::io::Result<()> {
         tick()?;
-        let _ = std::fs::remove_dir_all(dir.join(WORK));
+        let work = dir.join(WORK);
+        let _ = std::fs::remove_dir_all(&work).or_else(|_| std::fs::remove_file(&work));
+        no_link(dir, WORK).map_err(std::io::Error::other)?;
         want(dir, run)?;
         write(dir, &Journal { state: State::Stopping, files: vec![] })
     };
@@ -402,6 +425,7 @@ fn put_back(dir: &Path, files: &[Change]) -> Result<(), String> {
                 // as it was already, or someone changed it since: kept
                 return Ok(());
             }
+            no_link(dir, &c.path).map_err(std::io::Error::other)?;
             match &c.before {
                 Some(b) => put(&old.join(&c.path), &to, b),
                 None => remove(&to),
@@ -639,6 +663,59 @@ mod tests {
             assert_eq!(text(&d, f).as_deref(), OLD.iter().find(|(x, _)| *x == f).map(|(_, t)| *t), "{f}");
         }
         let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// A link in the server's folder never sends an update's files anywhere else
+    #[cfg(unix)]
+    #[test]
+    fn links_are_never_written_through() {
+        use std::os::unix::fs::symlink;
+        let d = server("links");
+        let out = d.with_extension("outside");
+        let _ = std::fs::remove_dir_all(&out);
+        for f in ["mp.dll", "swds.dll"] {
+            put_text(&out, f, "old");
+        }
+        let untouched = || text(&out, "mp.dll").as_deref() == Some("old") && text(&out, "swds.dll").as_deref() == Some("old") && std::fs::read_dir(&out).unwrap().count() == 2;
+        // a folder replaced by one once the update is prepared: refused, nothing changed
+        let c = prepare(&d);
+        std::fs::remove_dir_all(d.join("cstrike/dlls")).unwrap();
+        symlink(&out, d.join("cstrike/dlls")).unwrap();
+        begin(&d, true).unwrap();
+        assert!(matches!(swap(&d, &c), Err(Why::Failed(why)) if why.contains("cstrike/dlls/mp.dll")));
+        assert!(untouched());
+        assert_eq!(text(&d, "swds.dll").as_deref(), Some("old engine"));
+        settle(&d, no_machine).unwrap();
+        finish(&d);
+        // ... in the middle of it: not put back through it either, so not settled until it's gone
+        std::fs::remove_file(d.join("cstrike/dlls")).unwrap();
+        put_text(&d, "cstrike/dlls/mp.dll", "old");
+        let c = prepare(&d);
+        begin(&d, true).unwrap();
+        cut(Some(c.len() - 1 + 1 + c.len() - 1));
+        assert!(swap(&d, &c).is_err());
+        cut(None);
+        std::fs::rename(d.join("cstrike/dlls"), d.join("aside")).unwrap();
+        put_text(&out, "mp.dll", "new");
+        symlink(&out, d.join("cstrike/dlls")).unwrap();
+        assert!(settle(&d, no_machine).is_err() && text(&out, "mp.dll").as_deref() == Some("new"));
+        std::fs::remove_file(d.join("cstrike/dlls")).unwrap();
+        std::fs::rename(d.join("aside"), d.join("cstrike/dlls")).unwrap();
+        assert_eq!(settle(&d, no_machine), Ok(Some(true)));
+        assert!(is(&d, OLD));
+        finish(&d);
+        // ... under the names of the copy, the journal's folder or a temporary file
+        put_text(&out, "mp.dll", "old");
+        for l in [STAGE, WORK, "cstrike/dlls/.mp.dll.lsupdate.tmp"] {
+            let _ = std::fs::remove_dir_all(d.join(l));
+            symlink(if l.ends_with(".tmp") { out.join("mp.dll") } else { out.clone() }, d.join(l)).unwrap();
+        }
+        let c = prepare(&d);
+        begin(&d, true).unwrap();
+        swap(&d, &c).unwrap();
+        assert!(is(&d, NEW) && untouched());
+        let _ = std::fs::remove_dir_all(&d);
+        let _ = std::fs::remove_dir_all(&out);
     }
 
     /// The last Start or Stop is the one that counts, after a restart of the app too

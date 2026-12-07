@@ -871,6 +871,7 @@
     "couldntSeePortsUse": "Couldn't see which ports are in use on the machine.",
     "couldntSend": "Couldn't send {{name}} ({{reason}}).",
     "keyFileIsnt": "The key file {{key}} isn't there.",
+    "linkInFolder": "The server's folder on the machine has a link where Loner-Strike won't write ({{path}}): it could lead somewhere else. Remove the link on the machine, then try again.",
     "serverCommandFailed": "The server didn't do that ({{details}}).",
     "serverDidntAcceptKey": "The server didn't accept the key.",
     "serverDidntIdentifyItself": "The server didn't identify itself.",
@@ -879,6 +880,7 @@
     "serverDidntStop": "The server didn't stop ({{details}}).",
     "serversIdentityHasntBeen": "The server's identity hasn't been confirmed.",
     "sshDidntStart": "SSH didn't start ({{reason}}).",
+    "systemdTooOld": "This machine's system can't put a failed update back safely (it needs systemd 232 or newer, and Loner-Strike's service for it), so nothing was changed. Update the machine's system, then press Update now.",
     "thatsAPuttyKeyPpk": "That's a PuTTY key (.ppk). Export it as an OpenSSH key in PuTTYgen (Conversions, then Export OpenSSH key) and pick that.",
     "theConnectionToKeptStalling": "The connection to {{host}} kept stalling while sending files ({{reason}}). The route between your internet and the server may be having trouble: try again later.",
     "theLogUpkeepDidntRun": "The log upkeep didn't run ({{details}})."
@@ -2475,7 +2477,8 @@
   "updateswap": {
     "couldntChange": "Couldn't change {{file}} ({{reason}}). Close what has it open, then press Update now.",
     "couldntPrepare": "Couldn't prepare the update ({{reason}}), so nothing was changed.",
-    "couldntPutBack": "An update of this server didn't finish, and {{file}} couldn't be put back as it was ({{reason}}). Close what has it open, then start the server."
+    "couldntPutBack": "An update of this server didn't finish, and {{file}} couldn't be put back as it was ({{reason}}). Close what has it open, then start the server.",
+    "link": "{{path}} in the server's folder is a link, or in a folder that is one, so the update doesn't write there. Put a folder or file of its own in its place, then press Update now."
   },
   "voice": {
     "appsCopyVoiceProgram": "The app's copy of the voice program doesn't match its checksum. Reinstalling the app should fix it.",

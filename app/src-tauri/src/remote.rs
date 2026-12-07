@@ -1069,23 +1069,45 @@ fi
 # game doesn't say it couldn't load them
 for f in banned.cfg listip.cfg; do [ -e "$SRV/{game}/$f" ] || : > "$SRV/{game}/$f"; done
 {sandbox_paths}
-{reunion_check}sudo tee /etc/systemd/system/{unit}.service >/dev/null <<EOF
+{reunion_check}sudo tee /usr/local/bin/lsputback >/dev/null <<'LSPUTBACK'
+{put_back_py}LSPUTBACK
+sudo chmod 755 /usr/local/bin/lsputback
+# an update that isn't final put back (update_keep_sh), in the game's own sandbox, before the server
+# starts after a reboot or when the app asks. The archive is root's: only once every file is back
+# does root (+) remove it, by its fixed name
+sudo tee /etc/systemd/system/{put_back}.service >/dev/null <<EOF
+[Unit]
+Description=Loner-Strike server {id}: puts an unfinished update back
+ConditionPathExists={tar}
+Before={unit}.service
+
+[Service]
+Type=oneshot
+TimeoutStartSec=600
+User=$(whoami)
+ExecStart=/usr/local/bin/lsputback {tar} $HOME {dir}
+ExecStartPost=+/bin/rm -f {tar}
+{sandbox}
+EOF
+sudo tee /etc/systemd/system/{unit}.service >/dev/null <<EOF
 [Unit]
 # {rev}
 Description=Loner-Strike server {id}
-After=network-online.target
-Wants=network-online.target
+After=network-online.target {put_back}.service
+Wants=network-online.target {put_back}.service
 
 [Service]
 User=$(whoami)
 WorkingDirectory=$SRV
 Environment=LD_LIBRARY_PATH=$SRV
+# never half updated: not while an update of it waits to be put back (ExecCondition doesn't try
+# again every few seconds; a systemd before 243 skips that line)
+ExecCondition=/bin/sh -c '{pending}'
+ExecStartPre=/bin/sh -c '{pending}'
 # the fixed Ham Sandwich (the official one corrupts memory at map changes, see ensure_ham):
 # put back from the machine's copy before every start, whoever starts it (the app, lsctl, a
 # restart after a crash), if anything replaced it ($$: systemd's own escape for a shell variable)
 ExecStartPre=-/bin/sh -c 'f="$HOME/loner-strike/bin/hamsandwich_fixed_i386.so"; m="$SRV/{game}/addons/amxmodx/modules/hamsandwich_amxx_i386.so"; if [ -f "\$\$f" ] && [ -f "\$\$m" ] && ! cmp -s "\$\$f" "\$\$m"; then cp "\$\$f" "\$\$m.new" && mv -f "\$\$m.new" "\$\$m"; fi'
-# an update of this server that isn't final is put back before any start (update_keep_sh)
-ExecStartPre=/bin/sh -c 'if [ -f $HOME/{tar} ]; then cd $SRV && tar xf $HOME/{tar}; fi'
 ExecStartPre=-/usr/local/bin/lscrashinfo start $SRV {game} {unit}
 ExecStopPost=-/usr/local/bin/lscrashinfo stop $SRV {game} {unit}
 {list_line}{reunion_line}ExecStart=$SRV/hlds_linux {args}
@@ -1376,6 +1398,9 @@ echo "@@STEP ready"
         sandbox = SANDBOX,
         sandbox_paths = SANDBOX_PATHS,
         tar = update_tar(id),
+        put_back = put_back_unit(id),
+        put_back_py = PUT_BACK_PY,
+        pending = format!("if [ -e {} ]; then echo \"Not started: an update of it waits to be put back. Open the server in Loner-Strike.\"; exit 1; fi", update_tar(id)),
         rev = SERVICE_REV,
         ham_sha = HAM_LINUX_SHA
     )
@@ -1383,7 +1408,7 @@ echo "@@STEP ready"
 
 /// A line in the game's unit naming how it's written: a unit without it is written again
 /// before the server's next start (raise it whenever service_sh's unit changes)
-pub const SERVICE_REV: &str = "loner-strike unit 11";
+pub const SERVICE_REV: &str = "loner-strike unit 12";
 
 /// Whether the server's HLTV unit on the machine is the one this version writes (true when it
 /// has none).
@@ -1494,6 +1519,7 @@ fn server_units(id: &str) -> Vec<String> {
         crate::webstatus::tunnel_unit(id),
         crate::voice::unit(id),
         crate::smartchat::linux::unit(id),
+        put_back_unit(id),
     ]
 }
 
@@ -1505,7 +1531,11 @@ fn server_units(id: &str) -> Vec<String> {
 fn remove_units_sh(id: &str) -> String {
     let units = server_units(id);
     let names = units.iter().map(|u| format!("{u}.service")).collect::<Vec<_>>().join(" ");
-    let files = units.iter().flat_map(|u| [format!("/etc/systemd/system/{u}.service"), format!("/etc/systemd/system/{u}.service.wants")]).collect::<Vec<_>>().join(" ");
+    let files = units.iter().flat_map(|u| [format!("/etc/systemd/system/{u}.service"), format!("/etc/systemd/system/{u}.service.wants")])
+        // (and an update that waits to be put back: a new server of that name would wait for it)
+        .chain([update_tar(id)])
+        .collect::<Vec<_>>()
+        .join(" ");
     format!(
         "sudo systemctl stop {names} >/dev/null 2>&1; sudo systemctl disable {names} >/dev/null 2>&1; sudo rm -rf {files}; \
          sudo systemctl daemon-reload; sudo systemctl reset-failed {names} >/dev/null 2>&1; \
@@ -1768,11 +1798,22 @@ pub fn ensure_ham(r: &RemoteInfo, id: &str, game: &str) -> Result<bool, String> 
     Ok(true)
 }
 
-/// Where a machine keeps what a server's update there changes while it goes in. Not in the server's
-/// folder: the game can't write here (SANDBOX), so what's put back is always what was kept.
+/// Where a machine keeps what its servers' updates change while they go in: root's, so the game
+/// (the same user, in its sandbox without sudo) can't put anything else there. Anyone may see
+/// whether a file is there; only this user's group can read it.
+const UPDATE_DIR: &str = "/var/lib/lonerstrike";
+
 fn update_tar(id: &str) -> String {
-    format!("loner-strike/control/update-{id}.tar")
+    format!("{UPDATE_DIR}/update-{id}.tar")
 }
+
+/// The unit that puts an update back (service_sh writes it)
+fn put_back_unit(id: &str) -> String {
+    format!("{}-putback", unit(id))
+}
+
+/// sudo for a machine signed in to as root that doesn't have it
+const SUDO_SH: &str = r#"if [ "$(id -u)" = 0 ] && ! command -v sudo >/dev/null; then sudo() { if [ "$1" = -n ]; then shift; fi; "$@"; }; fi"#;
 
 /// Held by a server's setup script on its machine as long as it runs, the app closed or not:
 /// nothing is put back under it.
@@ -1780,33 +1821,152 @@ pub fn setup_lock(id: &str) -> String {
     format!("\"$HOME\"/{}", shell_quote(&format!(".ls-setup-{id}.lock")))
 }
 
+/// `lsputback <archive> <home> <server folder in it>`: every file of the archive put in the server's
+/// folder. Never through a link, whatever is in the folder by now: each folder on the way is
+/// opened as itself, and a file is written beside its place and renamed over whatever is there. (It
+/// runs in the game's sandbox too: put_back_unit.)
+const PUT_BACK_PY: &str = r##"#!/usr/bin/env python3
+# lsputback <archive> <home> <server folder>: puts an unfinished update back (Loner-Strike)
+import os, shutil, sys, tarfile
+FOLDER = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+TMP = ".lsputback.tmp"
+
+def link(path):
+    print("@@LINK " + path, flush=True)
+    sys.exit(4)
+
+def walk(start, parts, make):
+    fd = os.dup(start)
+    for i, name in enumerate(parts):
+        try:
+            if make:
+                try:
+                    os.mkdir(name, 0o755, dir_fd=fd)
+                except FileExistsError:
+                    pass
+            n = os.open(name, FOLDER, dir_fd=fd)
+        except OSError:
+            link("/".join(parts[: i + 1]))
+        os.close(fd)
+        fd = n
+    return fd
+
+archive, home, folder = sys.argv[1:4]
+top = os.open(os.path.realpath(home), os.O_RDONLY | os.O_DIRECTORY)
+srv = walk(top, folder.split("/"), False)
+with tarfile.open(archive) as t:
+    for m in t:
+        parts = [p for p in m.name.split("/") if p not in ("", ".")]
+        if not m.isfile() or not parts or ".." in parts or m.name.startswith("/"):
+            print("The kept files aren't right: " + m.name, flush=True)
+            sys.exit(5)
+        d = walk(srv, parts[:-1], True)
+        try:
+            os.unlink(TMP, dir_fd=d)
+        except FileNotFoundError:
+            pass
+        f = os.open(TMP, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=d)
+        with os.fdopen(f, "wb") as out:
+            shutil.copyfileobj(t.extractfile(m), out)
+            out.flush()
+            os.fchmod(out.fileno(), m.mode & 0o777)
+            os.fsync(out.fileno())
+        try:
+            os.replace(TMP, parts[-1], src_dir_fd=d, dst_dir_fd=d)
+        except OSError:
+            link("/".join(parts))
+        os.close(d)
+os.sync()
+"##;
+
+/// Before anything is written in a server's folder outside the game's sandbox: whether a link in it
+/// leads to where the game itself can't write (its sandbox's protected places), or the folder
+/// itself is one. Arguments: home, the server's folder in it, the protected places in home. An
+/// owner's own links (maps on another disk) are fine.
+const LINKS_PY: &str = r##"import os, sys
+home = os.path.realpath(sys.argv[1])
+def link(p):
+    print("@@LINK " + os.path.relpath(p, home))
+    sys.exit(4)
+srv = home
+for p in sys.argv[2].split("/"):
+    srv = os.path.join(srv, p)
+    if os.path.islink(srv):
+        link(srv)
+guard = [os.path.join(home, p) for p in sys.argv[3:]]
+guard += [os.path.realpath(p) for p in guard]
+def under(a, b):
+    return a == b or a.startswith(b.rstrip("/") + "/")
+for d, ds, fs in os.walk(srv):
+    for n in ds + fs:
+        p = os.path.join(d, n)
+        if os.path.islink(p):
+            t = os.path.realpath(p)
+            if not under(t, srv) and any(under(t, g) or under(g, t) for g in guard):
+                link(p)
+"##;
+
+/// The sandbox's protected places, in the home folder
+fn protected() -> Vec<&'static str> {
+    SANDBOX.lines().filter_map(|l| l.strip_prefix("InaccessiblePaths=").or_else(|| l.strip_prefix("ReadOnlyPaths="))).flat_map(str::split_whitespace).filter_map(|p| p.strip_prefix("$HOME/")).collect()
+}
+
+/// LINKS_PY for a server (prints "@@LINK <path>" and ends with 4 when there is one)
+pub fn links_sh(id: &str) -> String {
+    let guard = protected().into_iter().map(shell_quote).collect::<Vec<_>>().join(" ");
+    format!("python3 -c {} \"$HOME\" {} {guard}", shell_quote(LINKS_PY), shell_quote(&server_dir(id)))
+}
+
+/// What a machine's script said when it wouldn't go on (links_sh, update_keep_sh, the put-back)
+pub fn refused(out: &str) -> Option<String> {
+    if let Some(path) = out.lines().find_map(|l| l.trim().strip_prefix("@@LINK ")) {
+        return Some(crate::i18n::Msg::new("remote.linkInFolder", "The server's folder on the machine has a link where Loner-Strike won't write ({{path}}): it could lead somewhere else. Remove the link on the machine, then try again.").arg("path", &path).en());
+    }
+    out.contains("@@SYSTEMD").then(|| crate::i18n::Msg::new("remote.systemdTooOld", "This machine's system can't put a failed update back safely (it needs systemd 232 or newer, and Loner-Strike's service for it), so nothing was changed. Update the machine's system, then press Update now.").en())
+}
+
 /// On a Linux server's machine, before its update there: what that changes (the server's programs,
 /// the game folder's own files, its dlls and addons; not its data, logs, bans or admins) in one
-/// archive, complete or not there at all. While it's there the update isn't in: any start on the
-/// machine (a reboot, lsctl) puts it back first (service_sh). Removing it is what makes it final.
+/// archive, complete or not there at all. While it's there the update isn't in: the server doesn't
+/// start (service_sh) until it's put back. Removing it is what makes the update final.
 pub fn update_keep_sh(id: &str, game: &str) -> String {
     let g = shell_quote(&format!("./{game}"));
     let inner = format!(
-        "set -e -o pipefail; mkdir -p -m 700 \"$HOME\"/loner-strike/control; t=\"$HOME\"/{tar}; cd \"$HOME\"/{dir}; rm -f \"$t\" \"$t.part\"; \
+        "set -e -o pipefail; {sudo}; {links}; \
+         v=$(systemctl --version | sed -n '1s/[^0-9]*\\([0-9][0-9]*\\).*/\\1/p'); \
+         if [ \"${{v:-0}}\" -lt 232 ] || [ \"$(systemctl show -p NoNewPrivileges --value {unit}.service)\" != yes ] || [ ! -x /usr/local/bin/lsputback ]; then echo @@SYSTEMD; exit 5; fi; \
+         sudo -n install -d -m 711 -o root -g root {UPDATE_DIR}; t={tar}; cd \"$HOME\"/{dir}; sudo -n rm -f \"$t\" \"$t.part\"; \
+         sudo -n install -m 640 -o root -g \"$(id -g)\" /dev/null \"$t.part\"; \
          {{ find . -maxdepth 1 -type f ! -name '.*' ! -name '*.log' -print0; \
          find {g} -maxdepth 1 -type f ! -name '*.log' ! -name '*.wad' ! -name banned.cfg ! -name listip.cfg ! -name lsrcon.cfg -print0; \
          for d in {g}/dlls {g}/addons; do if [ -d \"$d\" ]; then find \"$d\" -type f ! -path '*/amxmodx/data/*' ! -path '*/amxmodx/logs/*' ! -path '*/amxmodx/configs/users.ini' -print0; fi; done; }} \
-         | tar --null -T - -cf \"$t.part\"; sync; mv -f \"$t.part\" \"$t\"; sync",
-        tar = shell_quote(&update_tar(id)),
+         | tar --hard-dereference --null -T - -cf - | sudo -n tee \"$t.part\" >/dev/null; sync; sudo -n mv -f \"$t.part\" \"$t\"; sync",
+        sudo = SUDO_SH,
+        links = links_sh(id),
+        unit = put_back_unit(id),
+        tar = update_tar(id),
         dir = shell_quote(&server_dir(id))
     );
     format!("flock -w 240 {} bash -c {}", setup_lock(id), shell_quote(&inner))
 }
 
-/// ... put back, if it isn't final (safe to do again: it's there until all of it is back)
+/// ... put back, if it isn't final: by its unit, in the game's sandbox. It's done only once the
+/// archive is gone, which the unit does after all of it is back (safe to do again until then).
 pub fn update_put_back_sh(id: &str) -> String {
-    let inner = format!("t=\"$HOME\"/{}; if [ -f \"$t\" ]; then cd \"$HOME\"/{} && tar xf \"$t\" && sync && rm -f \"$t\"; fi", shell_quote(&update_tar(id)), shell_quote(&server_dir(id)));
+    let inner = format!(
+        "{sudo}; t={tar}; if [ -e \"$t\" ]; then sudo -n systemctl start {unit}.service; fi; \
+         if [ -e \"$t\" ]; then sudo -n journalctl -u {unit}.service -n 8 --no-pager -o cat; exit 1; fi",
+        sudo = SUDO_SH,
+        tar = update_tar(id),
+        unit = put_back_unit(id)
+    );
     format!("flock -w 240 {} bash -c {}", setup_lock(id), shell_quote(&inner))
 }
 
 /// ... or final: the update is in
 pub fn update_final_sh(id: &str) -> String {
-    format!("sync; rm -f \"$HOME\"/{}", shell_quote(&update_tar(id)))
+    let inner = format!("{SUDO_SH}; sync; sudo -n rm -f {tar}; [ ! -e {tar} ]", tar = update_tar(id));
+    format!("bash -c {}", shell_quote(&inner))
 }
 
 /// The env assignments for SETUP_SH.
@@ -1936,53 +2096,143 @@ mod tests {
         assert_eq!(service_sh("x", "cstrike", &args, ""), off);
     }
 
-    /// A machine's files kept before its update and put back after a failed one, run for real: what
-    /// the update changed is as it was, the server's own data and bans stay
-    #[cfg(target_os = "linux")]
+    /// A folder of its own for a test, with the machine's scripts in it
+    #[cfg(unix)]
+    fn machine(name: &str) -> Option<(PathBuf, PathBuf)> {
+        let home = std::env::temp_dir().join(format!("ls-machine-{name}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&home);
+        std::fs::create_dir_all(home.join(server_dir("x")).join("cstrike/dlls")).unwrap();
+        // (as the machine sees it: no link on the way to it, as /tmp has on a Mac)
+        let home = std::fs::canonicalize(home).unwrap();
+        std::fs::write(home.join("lsputback"), PUT_BACK_PY).unwrap();
+        let python = std::process::Command::new("python3").arg("--version").output().is_ok_and(|o| o.status.success());
+        python.then(|| (home.clone(), home.join(server_dir("x"))))
+    }
+
+    /// What's put back goes in the server's folder or nowhere: a link planted there, in place of a
+    /// folder, a file or the temporary file, never sends it anywhere else
+    #[cfg(unix)]
     #[test]
-    fn a_machines_update_is_put_back() {
-        let home = std::env::temp_dir().join(format!("ls-machine-undo-{}", std::process::id()));
+    fn putting_back_never_follows_a_link() {
+        use std::os::unix::fs::symlink;
+        let Some((home, srv)) = machine("links") else { return };
+        std::fs::create_dir_all(home.join(".ssh")).unwrap();
+        std::fs::write(home.join(".ssh/key"), "mine").unwrap();
+        let tar = home.join("kept.tar");
+        let mut b = tar::Builder::new(std::fs::File::create(&tar).unwrap());
+        for f in ["./engine.so", "./cstrike/dlls/key"] {
+            let mut h = tar::Header::new_gnu();
+            h.set_size(3);
+            h.set_mode(0o755);
+            h.set_cksum();
+            b.append_data(&mut h, f, &b"old"[..]).unwrap();
+        }
+        b.finish().unwrap();
+        let run = || std::process::Command::new("python3").arg(home.join("lsputback")).arg(&tar).arg(&home).arg(server_dir("x")).output().unwrap();
+        let safe = || std::fs::read_to_string(home.join(".ssh/key")).unwrap() == "mine" && std::fs::read_dir(home.join(".ssh")).unwrap().count() == 1;
+        let text = |f: &str| std::fs::read_to_string(srv.join(f)).unwrap();
+        // in place of a folder: refused, and said where
+        std::fs::remove_dir(srv.join("cstrike/dlls")).unwrap();
+        symlink(home.join(".ssh"), srv.join("cstrike/dlls")).unwrap();
+        let o = run();
+        assert!(!o.status.success() && safe());
+        assert!(refused(&String::from_utf8_lossy(&o.stdout)).unwrap().contains("cstrike/dlls"));
+        // ... of a folder further up
+        std::fs::remove_file(srv.join("cstrike/dlls")).unwrap();
+        std::fs::remove_dir(srv.join("cstrike")).unwrap();
+        symlink(&home, srv.join("cstrike")).unwrap();
+        assert!(!run().status.success() && safe() && !home.join("dlls").exists());
+        std::fs::remove_file(srv.join("cstrike")).unwrap();
+        // ... of the file, or the temporary one: the link is replaced
+        std::fs::create_dir_all(srv.join("cstrike/dlls")).unwrap();
+        for f in ["key", ".lsputback.tmp"] {
+            symlink(home.join(".ssh/key"), srv.join("cstrike/dlls").join(f)).unwrap();
+        }
+        assert!(run().status.success() && safe());
+        assert!(text("cstrike/dlls/key") == "old" && text("engine.so") == "old" && !srv.join("cstrike/dlls/.lsputback.tmp").exists());
+        assert!(!std::fs::symlink_metadata(srv.join("cstrike/dlls/key")).unwrap().file_type().is_symlink());
+        // again: the same. The server's folder itself a link: refused
+        assert!(run().status.success());
+        std::fs::rename(&srv, home.join("moved")).unwrap();
+        symlink(home.join(".ssh"), &srv).unwrap();
+        assert!(!run().status.success() && safe());
+        // an archive with a link, or a way out, in it
+        std::fs::remove_file(&srv).unwrap();
+        std::fs::create_dir_all(&srv).unwrap();
+        for (kind, name) in [(tar::EntryType::Symlink, "a"), (tar::EntryType::Regular, "../../../.ssh/b")] {
+            let mut h = tar::Header::new_gnu();
+            h.set_size(0);
+            h.set_mode(0o644);
+            h.set_entry_type(kind);
+            let raw = h.as_gnu_mut().unwrap();
+            raw.name[..name.len()].copy_from_slice(name.as_bytes());
+            raw.linkname[..1].copy_from_slice(b"/");
+            h.set_cksum();
+            let mut b = tar::Builder::new(std::fs::File::create(&tar).unwrap());
+            b.append(&h, &b""[..]).unwrap();
+            b.finish().unwrap();
+            assert!(!run().status.success() && safe() && !srv.join("a").exists());
+        }
         let _ = std::fs::remove_dir_all(&home);
-        let d = home.join(server_dir("x"));
-        let put = |f: &str, t: &str| {
-            let p = d.join(f);
-            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
-            std::fs::write(p, t).unwrap();
-        };
-        let text = |f: &str| std::fs::read_to_string(d.join(f)).unwrap();
-        let run = |sh: String| assert!(std::process::Command::new("bash").arg("-c").arg(sh).env("HOME", &home).status().unwrap().success());
-        let update = ["engine_i486.so", "cstrike/liblist.gam", "cstrike/dlls/cs.so", "cstrike/addons/a b/x.so", "cstrike/addons/amxmodx/plugins/gamemodes.amxx"];
-        let own = ["cstrike/banned.cfg", "cstrike/addons/amxmodx/data/gamemodes/stats.json", "cstrike/addons/amxmodx/configs/users.ini"];
-        for f in update.iter().chain(&own) {
-            put(f, "old");
+    }
+
+    /// Nothing is written in a server's folder with a link to what its game may not touch; an
+    /// owner's own links are fine
+    #[cfg(unix)]
+    #[test]
+    fn links_out_of_a_servers_folder_are_found() {
+        use std::os::unix::fs::symlink;
+        assert!(protected().contains(&".ssh") && protected().contains(&"loner-strike/control") && protected().contains(&".bashrc"));
+        let Some((home, srv)) = machine("guard") else { return };
+        for d in [".ssh", "maps", "loner-strike/control"] {
+            std::fs::create_dir_all(home.join(d)).unwrap();
         }
-        run(update_keep_sh("x", "cstrike"));
-        for f in update.iter().chain(&own) {
-            put(f, "new");
+        let check = || std::process::Command::new("sh").arg("-c").arg(links_sh("x")).env("HOME", &home).output().unwrap();
+        symlink(home.join("maps"), srv.join("cstrike/maps")).unwrap();
+        symlink("dlls", srv.join("cstrike/inside")).unwrap();
+        let o = check();
+        assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+        // (one that isn't there yet, one to a folder above, and through another link, too)
+        symlink(home.join(".ssh"), home.join("maps/hop")).unwrap();
+        for to in [home.join(".ssh"), home.join(".bashrc"), home.join("loner-strike"), home.clone(), home.join("maps/hop")] {
+            let l = srv.join("cstrike/dlls/planted");
+            symlink(&to, &l).unwrap();
+            let o = check();
+            assert!(!o.status.success() && refused(&String::from_utf8_lossy(&o.stdout)).unwrap().contains("cstrike/dlls/planted"), "{}", to.display());
+            std::fs::remove_file(&l).unwrap();
         }
-        // a start on the machine meanwhile puts it back too, and leaves it kept
-        let svc = service_sh("x", "cstrike", &["-game".into(), "cstrike".into()], "");
-        let pre = svc.lines().find(|l| l.starts_with("ExecStartPre=/bin/sh -c 'if [ -f $HOME/loner-strike/control/update-x.tar ]")).unwrap();
-        run(format!("SRV=\"$HOME\"/{}; {}", server_dir("x"), pre.trim_start_matches("ExecStartPre=/bin/sh -c '").trim_end_matches('\'')));
-        assert!(update.iter().all(|f| text(f) == "old") && home.join(update_tar("x")).is_file());
-        for f in update {
-            put(f, "new");
-        }
-        // (cut off part way and done again; then there's nothing left to do)
-        std::fs::write(d.join(update[0]), "old").unwrap();
-        run(update_put_back_sh("x"));
-        assert!(!home.join(update_tar("x")).exists());
-        run(update_put_back_sh("x"));
-        assert!(update.iter().all(|f| text(f) == "old") && own.iter().all(|f| text(f) == "new"));
-        // one that's final is never put back
-        run(update_keep_sh("x", "cstrike"));
-        for f in update {
-            put(f, "newer");
-        }
-        run(update_final_sh("x"));
-        run(update_put_back_sh("x"));
-        assert!(update.iter().all(|f| text(f) == "newer"));
+        assert!(check().status.success());
+        std::fs::rename(&srv, home.join("moved")).unwrap();
+        symlink(home.join("moved"), &srv).unwrap();
+        assert!(!check().status.success(), "the folder itself");
         let _ = std::fs::remove_dir_all(&home);
+    }
+
+    /// The put-back runs in the game's sandbox, from an archive only root can change; the game
+    /// doesn't start while it's there, and it only goes once everything is back
+    #[test]
+    fn an_update_is_put_back_in_the_sandbox() {
+        let svc = service_sh_for("x", "cstrike", &["-game".to_string(), "cstrike".to_string()], "", false);
+        let at = |t: &str| svc.find(t).unwrap_or_else(|| panic!("{t}"));
+        let back = &svc[at("/etc/systemd/system/lonerstrike-x-putback.service")..at("/etc/systemd/system/lonerstrike-x.service")];
+        assert!(back.contains(SANDBOX) && back.contains("Type=oneshot\n") && back.contains("User=$(whoami)\n"));
+        let (go, gone) = (back.find("ExecStart=/usr/local/bin/lsputback /var/lib/lonerstrike/update-x.tar $HOME loner-strike/servers/x\n").unwrap(), back.find("ExecStartPost=+/bin/rm -f /var/lib/lonerstrike/update-x.tar\n").unwrap());
+        assert!(go < gone && back.matches("ExecStart").count() == 2);
+        let game = &svc[at("Description=Loner-Strike server x\n")..at("lsctl:")];
+        for l in ["ExecCondition", "ExecStartPre"] {
+            let check = game.find(&format!("{l}=/bin/sh -c 'if [ -e /var/lib/lonerstrike/update-x.tar ]; then echo \"Not started")).unwrap();
+            assert!(check < game.find("ExecStart=$SRV").unwrap(), "{l}");
+        }
+        assert!(game.contains("After=network-online.target lonerstrike-x-putback.service\n") && svc.contains("<<'LSPUTBACK'\n#!/usr/bin/env python3\n"));
+        assert!(server_units("x").contains(&put_back_unit("x")), "removed with the server");
+        // over SSH it's only ever the unit's: nothing is unpacked there
+        let sh = update_put_back_sh("x");
+        assert!(sh.contains("systemctl start lonerstrike-x-putback.service") && !sh.contains("tar x") && !sh.contains("rm -f"));
+        // kept as root, after the folder is checked and the machine can put it back
+        let keep = update_keep_sh("x", "cstrike");
+        let pos = |t: &str| keep.find(t).unwrap_or_else(|| panic!("{t}"));
+        assert!(pos("@@LINK") < pos("@@SYSTEMD") && pos("@@SYSTEMD") < pos("install -d -m 711 -o root") && pos("sudo -n tee") < pos("sudo -n mv -f"));
+        assert!(refused("x\n@@SYSTEMD\n").unwrap().contains("systemd 232") && refused("fine").is_none());
     }
 
     /// lsctl's list (and the server it picks with no name) is the game servers only, not the

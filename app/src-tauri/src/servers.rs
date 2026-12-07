@@ -1887,6 +1887,13 @@ fn sync_files(e: &Entry, mode: Send, progress: &dyn Fn(u64, u64)) -> Result<(usi
         // a new server: the template's admins, mutes and map lists go up once
         changed.extend(MACHINE_KEPT.iter().filter(|k| e.dir.join(&e.game).join(k).is_file()).map(|k| k.to_string()));
     }
+    if !changed.is_empty() || !gone.is_empty() {
+        // (what's sent is unpacked outside the game's sandbox: not over a link to what it may not touch)
+        let (code, out) = crate::remote::exec(r, &crate::remote::links_sh(&e.id))?;
+        if code != 0 {
+            return Err(crate::remote::refused(&out).unwrap_or_else(|| crate::i18n::Msg::new("servers.didntWorkMachine", "It didn't work on the machine ({{last}}).").arg("last", &out.trim().chars().take(160).collect::<String>()).en()));
+        }
+    }
     if !changed.is_empty() {
         crate::remote::upload_dir_with(r, &e.dir.join(&e.game), &to, &|rel: &Path| changed.contains(&rel.to_string_lossy().replace('\\', "/")), progress)?;
     }

@@ -680,7 +680,7 @@ fn machine_put_back(e: &crate::servers::Entry) -> Result<(), String> {
 fn machine_run(r: &crate::remote::RemoteInfo, cmd: &str) -> Result<(), String> {
     match crate::remote::exec_quick_for(r, cmd, 300)? {
         (0, _) => Ok(()),
-        (_, out) => Err(crate::i18n::Msg::new("servers.didntWorkMachine", "It didn't work on the machine ({{last}}).").arg("last", &out.trim().chars().take(160).collect::<String>()).en()),
+        (_, out) => Err(crate::remote::refused(&out).unwrap_or_else(|| crate::i18n::Msg::new("servers.didntWorkMachine", "It didn't work on the machine ({{last}}).").arg("last", &out.trim().chars().take(160).collect::<String>()).en())),
     }
 }
 
