@@ -50,6 +50,8 @@ export type Actor = {
   /** running on its own (units a second along x) */
   run: number;
   shell: Shell | null;
+  /** slowed: a pale glow, under any other look (ls_abilities.inc lsab_glow) */
+  chill: { from: number; until: number } | null;
   alpha: number;
   alphaUntil: number;
   frozen: number;
@@ -225,7 +227,7 @@ export class RangeSim {
   // ---- the people ------------------------------------------------------------------------------
 
   private actor(role: Actor["role"], pos: V3, yaw: number, team: Actor["team"], hp = 100, max = 100): Actor {
-    const a: Actor = { id: this.nextId++, role, pos: [...pos], vel: [0, 0, 0], home: pos, yaw, hp, max, team, ground: true, gravity: 1, run: 0, shell: null, alpha: 1, alphaUntil: 0, frozen: 0, flinch: -9, shot: -9, diedAt: -1, backAt: 0, pace: null, dots: [], tag: null };
+    const a: Actor = { id: this.nextId++, role, pos: [...pos], vel: [0, 0, 0], home: pos, yaw, hp, max, team, ground: true, gravity: 1, run: 0, shell: null, chill: null, alpha: 1, alphaUntil: 0, frozen: 0, flinch: -9, shot: -9, diedAt: -1, backAt: 0, pace: null, dots: [], tag: null };
     this.actors.push(a);
     return a;
   }
@@ -402,7 +404,7 @@ export class RangeSim {
       this.queue.length > 0 ||
       this.nextShot > t ||
       this.projs.some((p) => !p.gone && (!p.stopped || num(p.w, "proj_fuse", 0) > 0 || (p.mine > 0 && this.target.hp > 0) || more(p.w, "proj_split_on") === "timer")) ||
-      this.actors.some((a) => (!(a.role === "target" && this.strolls) && (!a.ground || Math.abs(a.vel[0]) + Math.abs(a.vel[1]) > 1 || a.run !== 0)) || !!a.pace || a.dots.some((d) => d.until > t) || (a.shell && a.shell.until > t) || a.frozen > t || (a.diedAt >= 0 && t - a.diedAt < 3.1) || t - a.flinch < 0.5 || (a.alpha < 1 && a.alphaUntil > t) || (a.tag && a.tag.until > t)) ||
+      this.actors.some((a) => (!(a.role === "target" && this.strolls) && (!a.ground || Math.abs(a.vel[0]) + Math.abs(a.vel[1]) > 1 || a.run !== 0)) || !!a.pace || a.dots.some((d) => d.until > t) || (a.shell && a.shell.until > t) || (a.chill && a.chill.until > t) || a.frozen > t || (a.diedAt >= 0 && t - a.diedAt < 3.1) || t - a.flinch < 0.5 || (a.alpha < 1 && a.alphaUntil > t) || (a.tag && a.tag.until > t)) ||
       !!this.hook || !!this.jet || this.reloading > t || (!!this.aura && this.aura.until > t) || (!!this.shield && this.shield.until > t) || this.kick > 0.05 || (!!this.item && this.item.taken >= 0 && t - this.item.taken < 1.5)
     );
   }
@@ -453,6 +455,7 @@ export class RangeSim {
   private move(a: Actor) {
     const t = this.t;
     if (a.shell && a.shell.until <= t) a.shell = null;
+    if (a.chill && a.chill.until <= t) a.chill = null;
     if (a.tag && a.tag.until <= t) a.tag = null;
     if (a.alpha < 1 && a.alphaUntil <= t) a.alpha = 1;
     if (a.diedAt >= 0 && t >= a.backAt && this.staged("revive")) {
@@ -461,7 +464,7 @@ export class RangeSim {
       a.pos = [...a.home];
       a.vel = [0, 0, 0];
       a.dots = [];
-      a.shell = null;
+      a.shell = a.chill = null;
       a.run = 0;
       a.pace = null;
     }
@@ -555,16 +558,15 @@ export class RangeSim {
     if (a.role === "target" && this.does !== "auto") {
       this.stroll.slow = this.t + time;
       this.stroll.by = by;
+      a.chill = { from: this.t, until: this.t + time };
       return;
     }
     // (shown for 4 seconds at most)
     // (a class's enemy runs first, so it's seen to slow down)
     const from = this.t + (this.setup.cls && !a.pace ? 0.35 : 0), slow = from + Math.min(time, 4);
     a.pace = { from, slow, by, until: slow + 1, dir: a.pace?.dir ?? 1 };
-    if (this.setup.cls) {
-      // (said, not drawn: the game has no glow for it)
-      this.tag(a, "slow", time, { pct: Math.round(by * 100) }, from);
-    }
+    if (by < 0.99) a.chill = { from, until: slow };
+    this.tag(a, "slow", time, { pct: Math.round(by * 100) }, from);
   }
 
   /** said over its head for as long as it lasts (4 seconds at most) */
@@ -997,7 +999,7 @@ export class RangeSim {
     a.diedAt = this.t;
     a.backAt = this.t + 3;
     a.frozen = 0;
-    a.shell = null;
+    a.shell = a.chill = null;
     if (a.role === "target") this.killedIn = this.t - this.firstHit;
     if (a === this.me) return this.note("killedYourself");
     const o = add(a.pos, [0, 0, MID]);
@@ -1341,6 +1343,7 @@ export class RangeSim {
         if (who !== me) this.slow(who!, b.a, b.b);
         else if (cls) {
           this.speedUp = { until: this.t + b.a, by: Math.max(0.05, Math.min(1, b.b)) };
+          if (b.b < 0.99) me.chill = { from: this.t, until: this.t + Math.min(b.a, 4) };
           this.race();
         }
         return true;
@@ -1462,6 +1465,7 @@ export class RangeSim {
         say({ pct: Math.round(b.b * 100), secs: b.a });
         if (cls && on === "self") {
           this.speedUp = { until: this.t + b.a, by: Math.max(0.1, Math.min(3, b.b)) };
+          if (b.b < 0.99) me.chill = { from: this.t, until: this.t + Math.min(b.a, 4) };
           this.race();
           this.tag(me, "speed", b.a, { pct: Math.round(b.b * 100) });
         }
@@ -1699,7 +1703,7 @@ export class RangeSim {
       a.alpha = 1;
       a.diedAt = -1;
       a.dots = [];
-      a.pace = a.shell = a.tag = null;
+      a.pace = a.shell = a.chill = a.tag = null;
     }
     this.hook = this.jet = this.aura = this.shield = this.power = this.speedUp = null;
   }
@@ -1722,7 +1726,7 @@ export class RangeSim {
     for (const b of list) ran += this.behave(null, "ability", b, hit, null, at, [0, 0, 1], 0) ? 1 : 0;
     if (!ran) return this.note("nothingNow");
     // what players won't see any of, unless it's given an effect
-    if (!parseFx(a.fx).length && list.every((b) => UNDRAWN.has(b.kind))) this.note("undrawn");
+    if (!parseFx(a.fx).length && list.every((b) => UNDRAWN.has(b.kind) && !(b.kind === "speed" && b.b < 0.99))) this.note("undrawn");
     const passive = a.key === "passive";
     this.used[i] = (this.used[i] ?? 0) + 1;
     const o = add(this.me.pos, [0, 0, MID]);
@@ -1751,9 +1755,9 @@ export class RangeSim {
  *  from above at what's around it, or close; and everywhere anyone gets to, to have it all in the
  *  picture (found by playing it through once, unseen). */
 export type Shot = { kind: "move" | "enemy" | "area" | "close"; points: V3[]; /** the class's own way */ path: V3[] };
-/** powers the game draws nothing of (ls_abilities.inc): freezing, burning, poison and marking glow, going
+/** powers the game draws nothing of (ls_abilities.inc): freezing, burning, poison, marking and slowing glow, going
  *  invisible fades, a grapple has its rope, a blast its explosion, and moving is seen */
-const UNDRAWN = new Set(["slow", "speed", "heal", "aura", "power", "armor", "ammo", "steal_ammo", "lifesteal", "gravity", "scream", "damage"]);
+const UNDRAWN = new Set(["speed", "heal", "aura", "power", "armor", "ammo", "steal_ammo", "lifesteal", "gravity", "damage"]);
 const AREA = new Set(["aura", "scream"]), ENEMY = new Set(["freeze", "slow", "burn", "poison", "mark", "knockback", "damage", "explode", "lifesteal", "steal_ammo", "shield", "power"]), MOVES = new Set(["dash", "speed", "grapple", "pull", "boost", "jetpack", "teleport", "double_jump", "wall_climb", "gravity"]);
 export function shotOf(setup: Setup, act: Act): Shot {
   const cls = setup.cls!;

@@ -66,8 +66,7 @@ export default forwardRef<{ act: (a: Act, by?: "edit") => void }, { setup: Setup
           </button>
           <ViewMenu
             place="class"
-            layers={layersFor(setup).layers}
-            measures={layersFor(setup).measures}
+            {...layersFor(setup)}
             cameras={(["auto", "close", "side", "above"] as Angle[]).map((a) => [a, tx(`angle.${a}`)] as const)}
             camera={angle}
             onCamera={(a) => {
