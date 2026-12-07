@@ -305,8 +305,9 @@ fn brought(game_dir: &Path, key: &str) -> Brought {
 }
 
 /// After an update: what the version before brought (`had`) that isn't in this game any more though
-/// something else here uses it. (names, who uses them.)
-fn lost(game_dir: &Path, it: &Installed, had: &Brought) -> (Vec<String>, Vec<String>) {
+/// something else here uses it: weapons, classes, creatures, maps and modes (`graphs`: the Game Mode
+/// Studio graphs to look in, `mode_graphs`). (names, who uses them.)
+fn lost(game_dir: &Path, it: &Installed, had: &Brought, graphs: &[PathBuf]) -> (Vec<String>, Vec<String>) {
     let except = super::weaponkind::Except { maps: it.maps.clone(), mode: it.mode.clone(), creatures: true };
     let weapons = super::weaponkind::weapons_missing(game_dir, &had.weapons);
     let classes = super::classkind::classes_missing(game_dir, &had.classes);
@@ -316,12 +317,57 @@ fn lost(game_dir: &Path, it: &Installed, had: &Brought) -> (Vec<String>, Vec<Str
     let mut users = super::weaponkind::users_of(game_dir, &weapons, &key, &except);
     users.extend(super::classkind::users_here(game_dir, &classes, &except, &key));
     users.extend(super::weaponkind::creature_users(game_dir, &creatures, &key));
+    users.extend(creatures_used_by(game_dir, &creatures, &key, &except));
+    for p in graphs {
+        let Some(g) = crate::caps::read_text(p, "mode graph", 4 << 20).ok().and_then(|t| super::studio::graph::parse(&t).ok()) else { continue };
+        let uses = super::weaponkind::weapons_used(&g).iter().any(|n| weapons.contains(n)) || super::classkind::classes_used(&g).iter().any(|n| classes.contains(n)) || super::creaturepack::types_in_graph(&g).iter().any(|n| creatures.contains(n));
+        if uses && (it.mode.is_empty() || g.mode.id != it.mode) {
+            users.push(format!("the Game Mode Studio mode {}", g.mode.id));
+        }
+    }
     users.sort();
     users.dedup();
     if users.is_empty() {
         return (vec![], vec![]);
     }
     ([weapons, classes, creatures].concat(), users)
+}
+
+/// What else here uses one of these creature types besides weapons (weaponkind::creature_users):
+/// player classes and other creatures (yours or installed), and maps.
+fn creatures_used_by(game_dir: &Path, types: &[String], key: &str, except: &super::weaponkind::Except) -> Vec<String> {
+    if types.is_empty() {
+        return vec![];
+    }
+    let mut out: Vec<String> = Vec::new();
+    let read = |rel: &str| super::creaturepack::split_blocks(&crate::sys::read_latin1(&game_dir.join(rel)).unwrap_or_default());
+    let one = |t: &String| types.iter().any(|x| x.eq_ignore_ascii_case(t));
+    let (user, blocks) = read(super::classes::FILE_REL);
+    for (body, whose) in std::iter::once((&user, "your")).chain(blocks.iter().filter(|b| b.id != key).map(|b| (&b.body, "the installed"))) {
+        out.extend(super::classes::parse(body).iter().filter(|c| c.creature_types().iter().any(one)).map(|c| format!("{whose} class {}", c.name)));
+    }
+    let (user, blocks) = read(super::creatures::FILE_REL);
+    for (body, whose) in std::iter::once((&user, "your")).chain(blocks.iter().filter(|b| b.id != key).map(|b| (&b.body, "the installed"))) {
+        out.extend(super::creaturesrv::sections(body).into_iter().filter(|(n, b)| one(&super::creaturepack::base_chain(b, n).first().cloned().unwrap_or_default())).map(|(n, _)| format!("{whose} creature {n}")));
+    }
+    for e in std::fs::read_dir(game_dir.join("maps")).into_iter().flatten().flatten() {
+        let f = e.file_name().to_string_lossy().to_string();
+        let Some(map) = f.to_ascii_lowercase().strip_suffix(".bsp").map(|_| f[..f.len() - 4].to_string()) else { continue };
+        if except.maps.iter().any(|m| m.eq_ignore_ascii_case(&map)) || crate::maps::is_stock_file(&format!("maps/{f}")) {
+            continue;
+        }
+        if crate::navs::entity_text(&e.path()).is_some_and(|t| super::creaturepack::types_in_entity_text(&t).iter().any(one)) {
+            out.push(format!("the map {map}"));
+        }
+    }
+    out
+}
+
+/// The Game Mode Studio graphs of the modes here: yours, and the library's besides `key`'s.
+fn mode_graphs(graphs: &Path, dir: &Path, key: &str) -> Vec<PathBuf> {
+    let yours = std::fs::read_dir(graphs).into_iter().flatten().flatten().map(|e| e.path()).filter(|p| p.to_string_lossy().ends_with(".graph.json"));
+    let theirs = load_all(dir).into_iter().filter(|i| i.kind == Kind::Mode && i.key() != key && !i.mode.is_empty()).map(|i| dir.join(i.key()).join(format!("{}.graph.json", i.mode)));
+    yours.chain(theirs).filter(|p| p.is_file()).collect()
 }
 
 /// `remove_files`, or (`updating`) the version before taken out for the next one to take its
@@ -1202,7 +1248,7 @@ pub fn apply_update(st: &Shared, it: &Installed, file: i64) -> Result<Value, Str
         Ok(mut v) => {
             // the new version has to bring what the rest here uses of the one before
             if let Some(g) = game.as_ref().filter(|_| it.kind != Kind::Map) {
-                let (names, users) = lost(&g.dir, it, &had);
+                let (names, users) = lost(&g.dir, it, &had, &mode_graphs(&super::studio::graphs_dir(), &dir, &it.key()));
                 if !users.is_empty() {
                     let new = load(&dir, it.model, it.gb).unwrap_or_else(|| it.clone());
                     let _ = remove_files_as(Some(&**g), &new, true);
@@ -1887,6 +1933,63 @@ mod tests {
         let _ = std::fs::remove_dir_all(&d);
     }
 
+    #[test]
+    fn an_update_that_drops_what_others_use_is_noticed() {
+        use crate::tools::{classes, creatures, studio, weapons};
+        let d = tmp("lost");
+        let game = d.join("cstrike");
+        let put = |p: PathBuf, body: &[u8]| {
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(p, body).unwrap();
+        };
+        let graph = |id: &str, weapon: &str, kind: &str, class: &str| {
+            json!({"schema": studio::graph::SCHEMA, "version": studio::graph::VERSION, "mode": {"id": id, "name": id}, "variables": [], "comments": [],
+                   "nodes": [{"id": "a", "type": "player.give_weapon", "pos": {"x": 0, "y": 0}, "params": {"weapon": weapon}}, {"id": "b", "type": "creature.spawn", "pos": {"x": 0, "y": 0}, "params": {"kind": kind}}, {"id": "c", "type": "cls.set", "pos": {"x": 0, "y": 0}, "params": {"class": class}}], "edges": []}).to_string()
+        };
+        let it = Installed { kind: Kind::Mode, model: Model::Mod, gb: 5, mode: "own".into(), ..Default::default() };
+        let had = Brought { weapons: vec!["gb7_gun".into()], creatures: vec!["gb7.imp".into()], classes: vec!["gb7_medic".into()] };
+        assert_eq!(lost(&game, &it, &had, &[]), (vec![], vec![]), "nothing uses them");
+        // (a map: version 30, the entity lump, nothing else)
+        let ents = "{\n\"classname\" \"worldspawn\"\n}\n{\n\"classname\" \"ls_creature\"\n\"type\" \"gb7.imp\"\n}\n";
+        let mut bsp = vec![0u8; 124];
+        bsp[0..4].copy_from_slice(&30u32.to_le_bytes());
+        bsp[4..8].copy_from_slice(&124u32.to_le_bytes());
+        bsp[8..12].copy_from_slice(&(ents.len() as u32 + 1).to_le_bytes());
+        bsp.extend(ents.as_bytes());
+        bsp.push(0);
+        put(game.join("maps/my_map.bsp"), &bsp);
+        put(game.join(classes::FILE_REL), b"[mine]\nname = Mine\nability1 = creature type=gb7.imp count=1\n; >>> from mod-5\n; types: gb7_x\n[gb7_x]\nability1 = creature type=gb7.imp count=1\n; <<< end mod-5\n");
+        put(game.join(creatures::FILE_REL), b"[mine]\nbase = gb7.imp\n[other]\nbase = zombie\n");
+        let files: Vec<PathBuf> = [("w", graph("w", "lsw:gb7_gun", "zombie", "")), ("k", graph("k", "ak47", "gb7.imp", "")), ("c", graph("c", "ak47", "zombie", "gb7_medic")), ("none", graph("none", "ak47", "zombie", "x")), ("own", graph("own", "lsw:gb7_gun", "gb7.imp", "gb7_medic"))]
+            .into_iter()
+            .map(|(n, g)| {
+                let p = d.join("graphs").join(format!("{n}.graph.json"));
+                put(p.clone(), g.as_bytes());
+                p
+            })
+            .chain([d.join("graphs/missing.graph.json")])
+            .collect();
+        put(d.join("graphs/bad.graph.json"), b"{nope");
+        let (names, users) = lost(&game, &it, &had, &files);
+        assert_eq!(names, ["gb7_gun", "gb7_medic", "gb7.imp"]);
+        assert_eq!(users, ["the Game Mode Studio mode c", "the Game Mode Studio mode k", "the Game Mode Studio mode w", "the map my_map", "your class mine", "your creature mine"]);
+        // the update's own map doesn't count, and nothing's lost once it's all there
+        assert!(!lost(&game, &Installed { maps: vec!["My_Map".into()], ..it.clone() }, &had, &[]).1.contains(&"the map my_map".to_string()));
+        put(game.join(weapons::FILE_REL), b"[gb7_gun]\nname = G\n");
+        put(game.join(classes::FILE_REL), b"; >>> from mod-5\n; types: gb7_medic\n[gb7_medic]\nname = M\n; <<< end mod-5\n");
+        put(game.join(creatures::FILE_REL), b"; >>> from mod-5\n; owner: gb7\n; types: gb7.imp\n[gb7.imp]\nbase = zombie\n; <<< end mod-5\n");
+        assert_eq!(lost(&game, &it, &had, &files), (vec![], vec![]));
+        // which graphs are looked in
+        save(&d.join("lib"), &it).unwrap();
+        save(&d.join("lib"), &Installed { gb: 6, mode: "six".into(), ..it.clone() }).unwrap();
+        for k in ["mod-5/own", "mod-6/six"] {
+            put(d.join(format!("lib/{k}.graph.json")), b"{}");
+        }
+        let found = mode_graphs(&d.join("graphs"), &d.join("lib"), "mod-5");
+        assert!(found.contains(&d.join("lib/mod-6/six.graph.json")) && !found.iter().any(|p| p.ends_with("own.graph.json") && p.starts_with(d.join("lib"))) && found.len() == 7, "{found:?}");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
     /// Sharing from end to end, without the network or the compiler: a mode that offers a custom
     /// weapon with logic, a class that carries it and a creature; packed as Publish does, unpacked
     /// and installed as Community does into an empty game, updated, and removed. Every file and
@@ -2078,9 +2181,9 @@ mod tests {
         assert_eq!((had.weapons.clone(), had.classes.clone(), had.creatures.clone()), (vec!["gb42_plasma".to_string()], vec!["gb42_medic".to_string()], vec!["gb42.imp".to_string()]));
         assert!(remove_files(Some(&game), &it).unwrap_err().contains("mine2"), "removing it would break that weapon");
         remove_files_as(Some(&game), &it, true).unwrap();
-        assert!(lost(&player, &it, &had).1.contains(&"your weapon mine2".to_string()), "until the new one's in");
+        assert!(lost(&player, &it, &had, &[]).1.contains(&"your weapon mine2".to_string()), "until the new one's in");
         install(&v2, false).unwrap();
-        assert_eq!(lost(&player, &it, &had), (vec![], vec![]));
+        assert_eq!(lost(&player, &it, &had, &[]), (vec![], vec![]));
         let w = check(&v2);
         kept();
         assert_eq!((w.damage, read(player.join(&w.model_v))), (44.0, "view v2".to_string()));
