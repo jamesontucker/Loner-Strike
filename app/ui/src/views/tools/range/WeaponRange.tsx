@@ -7,6 +7,8 @@ import { Info, Segmented } from "../../../ui";
 import { DISTANCES, type Stance } from "../weapons/shots";
 import { isItem, more, type Weapon } from "../weapons/weaponsApi";
 import { parseBehaviors } from "./rules";
+import { weaponEdit } from "./edited";
+import { useEditPlay } from "./useEditPlay";
 import { RangeView, type Handle, type Note } from "./RangeView";
 import type { Act, Aim, RangeSim, Setup } from "./sim";
 import type { View } from "./stage";
@@ -21,10 +23,12 @@ const BASE_SOUND: Record<string, string> = {
 };
 const file = (b: string) => (b === "mp5navy" ? "mp5" : b);
 
-type Seen = { shots: number; bullets: number; landed: number; dealt: number; killedIn: number | null; carrying: number; taken: boolean; busy: boolean };
+type Seen = { shots: number; bullets: number; landed: number; dealt: number; killedIn: number | null; carrying: number; taken: boolean; busy: boolean; ammo: number; spare: number; reload: number };
 
 export function WeaponRange({ w, baseName, all, onFail }: { w: Weapon; baseName: string; all: Weapon[]; onFail: () => void }) {
   const item = isItem(w);
+  // (moving, in the air or ducking only changes the spread)
+  const spreads = w.spread !== "laser" && w.spread_deg > 0;
   const ref = useRef<Handle>(null);
   const [view, setView] = useState<View>("fp");
   const [dist, setDist] = useState(DISTANCES[0]);
@@ -33,7 +37,7 @@ export function WeaponRange({ w, baseName, all, onFail }: { w: Weapon; baseName:
   const [slow, setSlow] = useState(false);
   const [notes, setNotes] = useState<Note[]>([]);
   const [seen, setSeen] = useState<Seen | null>(null);
-  const setup: Setup = useMemo(() => ({ w, all: all.some((x) => x.name === w.name) ? all.map((x) => (x.name === w.name ? w : x)) : [w, ...all], dist: item ? 200 : dist, stance, aim, seed: 7 }), [w, all, dist, stance, aim, item]);
+  const setup: Setup = useMemo(() => ({ w, all: all.some((x) => x.name === w.name) ? all.map((x) => (x.name === w.name ? w : x)) : [w, ...all], dist: item ? 200 : dist, stance: spreads ? stance : "still", aim, seed: 7 }), [w, all, dist, stance, aim, item, spreads]);
   const children = all.filter((x) => x.name === more(w, "proj_split") || Object.entries(w.more ?? {}).some(([k, v]) => k.startsWith("on_") && parseBehaviors(v).some((b) => b.kind === "spawn" && b.word === x.name)));
   const projs = [...new Set([w, ...children].filter((x) => x.projectile !== "none").map((x) => x.proj_model.trim() || "models/rpgrocket.mdl"))].filter((p) => /\.mdl$/i.test(p));
   const paths = useMemo(
@@ -48,10 +52,16 @@ export function WeaponRange({ w, baseName, all, onFail }: { w: Weapon; baseName:
     [item, w.model_v, w.model_p, w.model_w, w.more, baseName, projs.join()], // eslint-disable-line react-hooks/exhaustive-deps
   );
   const tick = (s: RangeSim) => {
-    const n: Seen = { shots: s.shots, bullets: s.bullets, landed: s.landed, dealt: Math.round(s.dealt), killedIn: s.killedIn, carrying: s.carrying, taken: !!s.item && s.item.taken >= 0, busy: s.busy };
+    const n: Seen = { shots: s.shots, bullets: s.bullets, landed: s.landed, dealt: Math.round(s.dealt), killedIn: s.killedIn, carrying: s.carrying, taken: !!s.item && s.item.taken >= 0, busy: s.busy, ammo: s.ammo, spare: s.spare, reload: s.reloading > s.t ? Math.ceil((s.reloading - s.t) * 10) / 10 : 0 };
     setSeen((o) => (o && JSON.stringify(o) === JSON.stringify(n) ? o : n));
   };
   const go = (a: Act) => ref.current?.act(a);
+  const cue = useEditPlay(w, weaponEdit, (e) => {
+    for (let i = 0; i < e.times; i++) ref.current?.act(e.act, "edit");
+    if (item && more(w, "item_use") === "carry") setTimeout(() => ref.current?.act("use", "edit"), 1600);
+  });
+  // (its shots use no rounds)
+  const endless = more(w, "ammo_use") === "0";
   const trg = (t: string) => parseBehaviors(more(w, `on_${t}`)).length > 0;
   const carry = more(w, "item_use") === "carry";
   const buttons: { act: Act; label: string; off?: boolean }[] = item
@@ -68,12 +78,17 @@ export function WeaponRange({ w, baseName, all, onFail }: { w: Weapon; baseName:
   const result = item || !seen?.shots ? "" : [seen.bullets ? tx("result", { hits: seen.landed, of: Math.max(seen.bullets, seen.landed), dmg: seen.dealt }) : seen.dealt ? tx("dealt", { dmg: seen.dealt }) : seen.busy ? "…" : tx("noDamage"), seen.killedIn != null ? tx(seen.killedIn < 0.01 ? "killedOne" : "killed", { secs: seen.killedIn.toFixed(2) }) : ""].filter(Boolean).join(" ");
   return (
     <div className="rg" data-testid="range">
-      <div className="rg-frame">
+      <div className={`rg-frame${cue ? " rg-edited" : ""}`}>
         <RangeView ref={ref} setup={setup} paths={paths} view={item ? "side" : view} speed={slow ? 0.2 : 1} inset={!item && dist >= 400} baseSound={BASE_SOUND[baseName] ? `weapons/${BASE_SOUND[baseName]}.wav` : undefined} label={tx(item ? "labelItem" : "label", { name: w.display || w.name })} onTick={tick} onNotes={setNotes} onFail={onFail} />
         {!item && (
           <div className="rg-top">
             <Segmented label={tx("view")} values="fp side" labels={[tx("viewFp"), tx("viewSide")].join("|")} current={view} onPick={(v) => setView(v as View)} />
           </div>
+        )}
+        {!item && (
+          <p className="rg-ammo" aria-hidden="true">
+            {seen?.reload ? tx("reloadIn", { secs: seen.reload.toFixed(1) }) : endless ? "∞" : `${seen?.ammo ?? w.clip} / ${seen?.spare ?? w.reserve}`}
+          </p>
         )}
         <div className="rg-notes" role="status">
           {result && <p>{result}</p>}
@@ -105,8 +120,8 @@ export function WeaponRange({ w, baseName, all, onFail }: { w: Weapon; baseName:
       {!item && (
         <div className="rg-set">
           <Pick label={wx("distance")} value={String(dist)} options={DISTANCES.map((d) => [String(d), wx("meters", { n: Math.round(d * 0.0254) })])} onPick={(v) => setDist(Number(v))} />
-          <Pick label={tx("aim")} value={aim} options={[["target", tx("aimTarget")], ["floor", tx("aimFloor")], ["wall", tx("aimWall")]]} onPick={(v) => setAim(v as Aim)} />
-          <Pick label={wx("stanceLabel")} value={stance} options={(["still", "moving", "air", "ducking"] as Stance[]).map((x) => [x, wx(`stance.${x}`)])} onPick={(v) => setStance(v as Stance)} />
+          <Pick label={tx("aim")} value={aim} options={[["target", tx("aimTarget")], ["head", tx("aimHead")], ["floor", tx("aimFloor")], ["wall", tx("aimWall")]]} onPick={(v) => setAim(v as Aim)} />
+          {spreads && <Pick label={wx("stanceLabel")} value={stance} options={(["still", "moving", "air", "ducking"] as Stance[]).map((x) => [x, wx(`stance.${x}`)])} onPick={(v) => setStance(v as Stance)} />}
           <Info text={tx("honest")} />
         </div>
       )}

@@ -14,6 +14,7 @@ import { NewSheet, PreviewBoundary, Starters, StudioHead, useHead, type StarterG
 import { keepInGraph } from "../common/modeGraph";
 import { modeName } from "../../../gameText";
 import { STOCK } from "./stock";
+import { pickBase } from "./pickBase";
 import { safeWeapon } from "./safeWeapon";
 import { fromStock } from "./fromStock";
 import { errorText, useBusy } from "../common/api";
@@ -296,7 +297,7 @@ export default function Weapons() {
     onTurnOn: (id) => void turnOn(id),
     onTry: () => void tryIt(),
   });
-  const shownPicked = installed ? installed.picked : w ? pickedOf(w.name) : undefined;
+  const shownPicked = installed ? installed.picked : w ? (pickBase(safeWeapon(w, st.limits), st.bases) ?? pickedOf(w.name)) : undefined;
 
   return (
     <div className="cs ws tl-page">

@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Segmented } from "../../../ui";
 import { hasText, tr, type Vars } from "../../../i18n";
 import { ModelPicker } from "../creatures/Pickers";
-import { behaviorDefault } from "../range/rules";
+import { behaviorDefault, parseBehaviors } from "../range/rules";
 import { FxPreview } from "./FxPreview";
 import { Field, Num, Section, SoundField, useOpen } from "./WeaponForm";
 import { entries, getKv, joinEntries, more, setKv, type Entry, type LayerKey, type LayerSchema, type Problem, type Weapon } from "./weaponsApi";
@@ -14,6 +14,7 @@ const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
 
 /** what a behavior's number is in (bh.unit.*) */
 const UNITS: Record<string, string> = { time: "secs", arm: "secs", force: "speed", up: "speed", speed: "speed", radius: "units", dps: "hps", hps: "hps", max: "hp", amount: "none", damage: "hp", factor: "times", mult: "times", spread: "deg", cone: "deg" };
+const whoDefault = (word: string) => (parseBehaviors(word)[0]?.flag ? "self" : "target");
 const unitOf = (k: string) => UNITS[k] ?? "none";
 
 /** "r,g,b" or "#rrggbb" as the color input's "#rrggbb". */
@@ -117,7 +118,8 @@ function BehaviorRow({ e, schema, weapons, onChange, onRemove }: { e: Entry; sch
       );
     if (k === "who")
       return (
-        <select value={v || "target"} onChange={(x) => set(x.target.value === "target" ? "" : x.target.value)}>
+        // (what's left out means: you, for speed, armor, a pull...; the one hit, for the rest)
+        <select value={v || whoDefault(e.word)} onChange={(x) => set(x.target.value === whoDefault(e.word) ? "" : x.target.value)}>
           <option value="target">{tx("bh.who.target")}</option>
           <option value="self">{tx("bh.who.self")}</option>
         </select>

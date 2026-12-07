@@ -39,3 +39,9 @@
   .rg-view { aspect-ratio: 4 / 3; min-height: 210px; }
 }
 .rg-view .v3d-home { top: 8px; bottom: auto; right: 8px; }
+.rg-num.rg-said { font-size: 13px; font-weight: 600; }
+.rg-ammo { position: absolute; inset-inline-end: 10px; bottom: 6px; z-index: 1; margin: 0; font-size: 15px; font-weight: 700; color: #ffd98a; text-shadow: 0 0 3px #000, 0 0 2px #000; font-variant-numeric: tabular-nums; pointer-events: none; }
+.rg-frame .rg-notes { padding-inline-end: 110px; }
+/* an edit being shown */
+.rg-frame::after { content: ""; position: absolute; inset: 0; border-radius: 2px; box-shadow: inset 0 0 0 2px var(--signal); opacity: 0; transition: opacity 0.5s; pointer-events: none; }
+.rg-edited::after { opacity: 1; transition-duration: 0.08s; }
