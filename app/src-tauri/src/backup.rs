@@ -160,7 +160,8 @@ pub struct Manifest {
 
 /// A file in a backup: its path in the game folder, the part it belongs to, and what it
 /// is: "config" (a settings file, in files/), "custom" (the player's own or a download, in
-/// custom/) or "mod" (installed by setup, in custom/, Everything included only).
+/// custom/), "pack" (what came with the player's plugins, in custom/) or "mod" (installed by
+/// setup, in custom/, Everything included only).
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 pub struct Item {
     pub path: String,
@@ -395,7 +396,7 @@ pub fn part_of(rel: &str, ours: bool) -> &'static str {
             "admins.json" | "vip.cfg" | "regulars.ini" => "admins",
             "gags.txt" => "bans",
             "favorites.txt" | "hidden_maps.txt" => "rotation",
-            "my_plugins.json" => "plugins",
+            "my_plugins.json" | crate::pluginpack::LIST => "plugins",
             "content.json" | "content.ini" => "content",
             _ if d.starts_with("rotation_") && d.ends_with(".txt") => "rotation",
             _ => "settings",
@@ -512,6 +513,9 @@ fn checked(it: &Item) -> Option<&'static str> {
             }
             part_of(&it.path, false)
         }
+        // what came with the player's plugins (pluginpack.rs): the same files and folders a pack
+        // may have, checked again
+        "pack" if !code(&low) && crate::pluginpack::dest_ok(&it.path).is_ok() => "plugins",
         "custom" => match part_of(&it.path, false) {
             "plugins" if own_plugin_path(&low) => "plugins",
             "content" if !code(&low) && servers::content_filter(Path::new(&it.path)) => "content",
@@ -715,6 +719,7 @@ pub fn pick(p: &Pick) -> Picked {
         .into_iter()
         .map(|n| n.to_ascii_lowercase())
         .collect();
+    let packs = crate::pluginpack::files_here(&g.join(DATA));
     let wanted = |part: &str| p.parts.iter().any(|x| x == part);
     let mut items = Vec::new();
     let mut seen: HashSet<String> = HashSet::new();
@@ -775,6 +780,9 @@ pub fn pick(p: &Pick) -> Picked {
             ("mod", "mods")
         } else if own_plugin(&low, &mine) {
             ("custom", "plugins")
+        } else if packs.contains(&low) && !code(&low) {
+            // what came with the player's own plugins: models, sounds, settings
+            ("pack", "plugins")
         } else if servers::content_filter(r) && (!p.own_game || maps_or_wad || p.known.contains(&low)) {
             if p.known.contains(&low) {
                 // a download: listed and downloaded again, unless everything is included
@@ -1968,6 +1976,17 @@ impl Restore {
             .into_iter()
             .map(|n| n.to_ascii_lowercase())
             .collect();
+        // the files their plugin packs brought: only ones the backup's own list of packs has, and
+        // which files packs had put here before (trusted afterwards, see pluginpack::trust_only)
+        let packed = self
+            .m
+            .files
+            .iter()
+            .find(|i| i.path.eq_ignore_ascii_case(&format!("{DATA}{}", crate::pluginpack::LIST)))
+            .and_then(|i| reader.bytes(&zip_name(&self.prefix, i)))
+            .map(|b| crate::pluginpack::files_listed(&String::from_utf8_lossy(&b)))
+            .unwrap_or_default();
+        let mut pack_files = crate::pluginpack::files_here(&gdir.join(DATA));
         let setups: HashSet<String> = setup::record::Record::open(gdir).data.files.keys().map(|k| k.replace('\\', "/").to_ascii_lowercase()).collect();
         let (mut failed, mut not_theirs) = (Vec::new(), 0);
         for (i, it) in items.iter().enumerate() {
@@ -1981,6 +2000,11 @@ impl Restore {
                 continue;
             }
             if own_plugin_path(&it.path.to_ascii_lowercase()) && !own_plugin_ok(&it.path, &mine, &setups) {
+                not_theirs += 1;
+                continue;
+            }
+            let low = it.path.to_ascii_lowercase();
+            if it.kind == "pack" && (!packed.contains(&low) || setups.contains(&low)) {
                 not_theirs += 1;
                 continue;
             }
@@ -2006,6 +2030,9 @@ impl Restore {
                 // one file that can't be restored doesn't stop the rest
                 failed.push(format!("{} ({why})", it.path));
                 continue;
+            }
+            if it.kind == "pack" || own_plugin_path(&low) {
+                pack_files.insert(low);
             }
             if remote && servers::server_owned(&it.path) {
                 owned.push(it.path.clone());
@@ -2109,6 +2136,9 @@ impl Restore {
                     }
                 }
             }
+        }
+        if counts.contains_key("plugins") {
+            crate::pluginpack::trust_only(&data, &pack_files)?;
         }
         // your own plugins load in every mode again (their block in plugins.ini)
         if counts.contains_key("plugins") {
@@ -2944,6 +2974,9 @@ mod tests {
         assert_eq!(checked(&item("server.cfg", "settings", "config")), Some("settings"));
         assert_eq!(checked(&item(&format!("{DATA}admins.json"), "admins", "config")), Some("admins"));
         assert_eq!(checked(&item("addons/amxmodx/plugins/mine.amxx", "plugins", "custom")), Some("plugins"));
+        assert_eq!(checked(&item("addons/amxmodx/configs/mine.ini", "plugins", "pack")), Some("plugins"));
+        assert_eq!(checked(&item("models/mine/x.mdl", "plugins", "pack")), Some("plugins"));
+        assert_eq!(checked(&item(&format!("{DATA}plugin_packs.json"), "plugins", "config")), Some("plugins"));
         assert_eq!(checked(&item("addons/amxmodx/scripting/mine.sma", "plugins", "custom")), Some("plugins"));
         assert_eq!(checked(&item("addons/amxmodx/data/lang/gm.txt", "mods", "mod")), Some("mods"));
         assert_eq!(checked(&item("sound/zp/x.wav", "mods", "mod")), Some("mods"));
@@ -2957,6 +2990,13 @@ mod tests {
             item("addons/metamod/dlls/metamod.so", "mods", "mod"),
             item("addons/amxmodx/plugins/gm_core.amxx", "mods", "mod"),
             item("maps/evil.dll", "content", "custom"),
+            // passed off as a plugin pack's
+            item("addons/amxmodx/plugins/mine.amxx", "plugins", "pack"),
+            item("addons/amxmodx/configs/users.ini", "plugins", "pack"),
+            item("addons/amxmodx/configs/plugins-x.ini", "plugins", "pack"),
+            item(&format!("{DATA}panel_rcon.txt"), "plugins", "pack"),
+            item("models/x.mdl", "content", "pack"),
+            item("server.cfg", "plugins", "pack"),
             item("sound/x.asi", "content", "custom"),
             item("addons/amxmodx/plugins/sub/x.amxx", "plugins", "custom"),
             item("addons/amxmodx/modules/x.dll", "content", "custom"),
@@ -3314,6 +3354,10 @@ mod tests {
         put(&g, "server.cfg", "hostname x");
         put(&g, "maps/custom.bsp", "bsp");
         put(&g, "maps/custom.nav", "nav");
+        // what a plugin pack brought goes along, whatever its list claims besides
+        put(&g, &format!("{DATA}plugin_packs.json"), r#"[{"id": "0", "name": "p", "plugins": ["mine"], "files": {"addons/amxmodx/configs/mine.ini": "0", "addons/amxmodx/configs/core.ini": "0"}}]"#);
+        put(&g, "addons/amxmodx/configs/mine.ini", "x");
+        put(&g, "addons/amxmodx/configs/core.ini", "x");
         put(&g, "maps/de_dust2.bsp", "valve");
         put(&stock, "maps/de_dust2.bsp", "valve");
         put(&g, "maps/fromgb.bsp", "gb");
@@ -3336,8 +3380,9 @@ mod tests {
         };
         let light = paths(false, &parts);
         let names: Vec<&str> = light.iter().map(|(p, _, _)| p.as_str()).collect();
-        let (global, mine) = (format!("{DATA}global.cfg"), format!("{DATA}my_plugins.json"));
-        assert_eq!(names, vec![global.as_str(), mine.as_str(), "addons/amxmodx/plugins/mine.amxx", "maps/custom.bsp", "server.cfg"]);
+        let (global, mine, packs) = (format!("{DATA}global.cfg"), format!("{DATA}my_plugins.json"), format!("{DATA}plugin_packs.json"));
+        assert_eq!(names, vec!["addons/amxmodx/configs/mine.ini", global.as_str(), mine.as_str(), packs.as_str(), "addons/amxmodx/plugins/mine.amxx", "maps/custom.bsp", "server.cfg"]);
+        assert!(light.iter().any(|(p, part, kind)| p == "addons/amxmodx/configs/mine.ini" && part == "plugins" && kind == "pack"));
         let full = paths(true, &parts);
         let names: Vec<&str> = full.iter().map(|(p, _, _)| p.as_str()).collect();
         for want in ["addons/loner-strike/record.json", "addons/amxmodx/data/lang/gm.txt", "maps/fromgb.bsp", "maps/custom.bsp"] {

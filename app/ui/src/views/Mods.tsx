@@ -11,6 +11,7 @@ import type { Job, Scan } from "./Setup";
 import { BOT_NOTE, BOT_RATING, BOT_RATING_INFO } from "../games";
 import { CommunityModes, OwnModes } from "./tools/community/Hooks";
 import { SourceBadge } from "./tools/community/chip";
+import { PluginPack, type OwnPack, type PackSummary } from "./PluginPack";
 import { tr, useT, serverText, serverList, stepText } from "../i18n";
 import { addonName, catalogDesc, catalogName, modeName } from "../gameText";
 
@@ -309,18 +310,26 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
   );
 }
 
-/** AMX Mod X plugins the player adds themselves: a .amxx, or a .sma compiled here. */
+/** AMX Mod X plugins the player adds themselves: a .amxx, a .sma compiled here, or a whole
+ *  download (its plugins and what comes with them). */
 function OwnPlugins() {
   const { t } = useT("mods");
   const toast = useToast();
   const ask = useConfirm();
   const [list, setList] = useState<string[] | null>(null);
+  const [packs, setPacks] = useState<OwnPack[]>([]);
+  const [pick, setPick] = useState<PackSummary | null>(null);
   const [failed, setFailed] = useState(false);
   const { run, busy } = useActions();
   const key = (what: string) => `mods:${targetKey()}:plugin:${what}`;
+  type Lists = { plugins?: string[]; packs?: OwnPack[] };
+  const show = (r: Lists) => {
+    setList(r.plugins ?? []);
+    setPacks(r.packs ?? []);
+  };
   const load = () => {
     setFailed(false);
-    getJson<{ plugins: string[] }>("/api/mods/plugins").then((r) => setList(r.plugins ?? [])).catch((e) => !isAbort(e) && setFailed(true));
+    getJson<Lists>("/api/mods/plugins").then(show).catch((e) => !isAbort(e) && setFailed(true));
   };
   useEffect(load, []);
   // made in the Plugin Studio (a source of that name in My plugins) or added from a file
@@ -331,35 +340,49 @@ function OwnPlugins() {
       .then((o) => setMine(new Set((o.folders?.find((f) => f.id === "mine")?.files ?? []).map((f) => f.name.replace(/\.sma$/i, "").toLowerCase()))))
       .catch(() => {});
   }, []);
-  type R = { ok?: boolean; error?: string; cancelled?: boolean; name?: string; plugins?: string[] };
-  const add = () => run(key("add"), async () => {
-    const r = await postJson<R>("/api/mods/plugins/add").catch((): R => ({ error: t("unreachable") }));
+  type R = Lists & { ok?: boolean; error?: string; cancelled?: boolean; name?: string; pack?: PackSummary; kept?: string[] };
+  const add = (folder: boolean) => run(key(folder ? "folder" : "add"), async () => {
+    const r = await postJson<R>("/api/mods/plugins/pick", { folder }).catch((): R => ({ error: t("unreachable") }));
     if (r.cancelled) return;
     if (r.error) return toast(serverText(r), true);
-    setList(r.plugins ?? []);
+    // a whole download: what's in it first
+    if (r.pack) return setPick(r.pack);
+    show(r);
     toast(t("addedNext", { name: r.name }));
   }, t("own.addingLong"));
-  const remove = async (name: string) => {
-    if (!(await ask(t("removeOwnAsk", { name }), { ok: t("remove"), danger: true }))) return;
-    await run(key(`remove:${name}`), async () => {
-      const r = await postJson<R>("/api/mods/plugins/remove", { name }).catch((): R => ({ error: t("unreachable") }));
+  const remove = async (name: string, pack?: OwnPack) => {
+    if (!(await ask(t(pack ? "own.removePackAsk" : "removeOwnAsk", { name }), { ok: t("remove"), danger: true }))) return;
+    await run(key(`remove:${pack?.id ?? name}`), async () => {
+      const r = await postJson<R>("/api/mods/plugins/remove", pack ? { pack: pack.id } : { name }).catch((): R => ({ error: t("unreachable") }));
       if (r.error) return toast(serverText(r), true);
-      setList(r.plugins ?? []);
-      toast(tr("mods:removedName", { name }));
+      show(r);
+      toast(r.kept?.length ? t("own.removedKept", { name, count: r.kept.length }) : tr("mods:removedName", { name }));
     }, tr("mods:removingName", { name }));
   };
+  const inPack = new Set(packs.flatMap((p) => p.plugins.map((n) => n.toLowerCase())));
+  const adding = busy(key("add")) || busy(key("folder"));
   return (
     <section>
       <SectionHead docs="own-plugins" title={t("own.title")} note={t("own.note")}>
-        {ON_THIS_COMPUTER && <BusyButton busy={busy(key("add"))} label={t("own.add")} busyLabel={t("adding")} onClick={add} />}
+        {ON_THIS_COMPUTER && <BusyButton busy={busy(key("add"))} disabled={adding} label={t("own.add")} busyLabel={t("adding")} onClick={() => add(false)} />}
+        {ON_THIS_COMPUTER && <BusyButton busy={busy(key("folder"))} disabled={adding} label={t("own.addFolder")} busyLabel={t("adding")} onClick={() => add(true)} />}
       </SectionHead>
       {list === null && failed ? (
         <LoadError text={t("own.loadFailed")} onRetry={load} />
       ) : list === null ? (
         <Skeleton rows={2} />
-      ) : list.length ? (
+      ) : list.length || packs.length ? (
         <ul className="people">
-          {list.map((n) => (
+          {packs.map((p) => (
+            <li key={p.id}>
+              <div className="person">
+                <span className="person-name">{p.name} <SourceBadge s={{ kind: "added", label: t("own.packTag"), title: t("own.packTagNote") }} /></span>
+                <span className="person-sub">{t("own.packFiles", { count: p.files, plugins: p.plugins.map((n) => `${n}.amxx`).join(tr("common:listSep")) })}</span>
+              </div>
+              {ON_THIS_COMPUTER && <BusyButton className="btn danger" busy={busy(key(`remove:${p.id}`))} label={t("remove")} busyLabel={t("removing")} onClick={() => remove(p.name, p)} />}
+            </li>
+          ))}
+          {list.filter((n) => !inPack.has(n.toLowerCase())).map((n) => (
             <li key={n}>
               <div className="person">
                 <span className="person-name">{n} <SourceBadge s={mine.has(n.toLowerCase()) ? { kind: "mine", label: t("own.madeByYou"), title: t("own.studioSource") } : { kind: "added", label: t("added"), title: t("own.fromFile") }} /></span>
@@ -372,6 +395,7 @@ function OwnPlugins() {
       ) : (
         <p className="muted">{ON_THIS_COMPUTER ? t("noneYet") : t("noneYetPhone")}</p>
       )}
+      {pick && <PluginPack key={pick.token} pack={pick} busyKey={key("install")} onDone={show} onClose={() => setPick(null)} />}
     </section>
   );
 }

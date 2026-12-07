@@ -1310,6 +1310,10 @@ fn every_route_has_an_explicit_policy() {
     }
     // the ones the review named
     let none = json!({});
+    for p in ["/api/mods/plugins/pick", "/api/mods/plugins/install", "/api/mods/plugins/cancel"] {
+        assert!(matches!(routes::policy("POST", p, &json!({"token": "x", "plugins": ["x"], "folder": true})), routes::Policy::UserOnly(_)), "{p}");
+    }
+    assert!(matches!(routes::policy("POST", "/api/mods/plugins/remove", &json!({"pack": "0"})), routes::Policy::Ask(_)));
     assert!(matches!(routes::policy("POST", "/api/tools/editor/prefabs/update", &none), routes::Policy::UserOnly(_)));
     for p in ["/api/tools/editor/assets/find", "/api/tools/editor/assets/copy", "/api/tools/studio/compile", "/api/tools/doctor/de_x/copy", "/api/tools/overview/de_x/install", "/api/tools/editor/project/action", "/api/tools/health/start"] {
         assert!(matches!(routes::policy("POST", p, &none), routes::Policy::Ask(_)), "{p}");

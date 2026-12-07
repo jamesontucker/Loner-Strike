@@ -1954,6 +1954,13 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
 .pick-row:hover { background: var(--panel); }
 .pick-row .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .pick-row input { flex: none; }
+.pack-row > label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.pack-name, .pack-row small { display: block; }
+.pack-name { font-weight: 600; }
+.pack-move { display: flex; gap: 4px; flex: none; }
+.pack-sheet > h3 { margin: 16px 0 4px; }
+.pack-files > ul { max-height: 30vh; overflow: auto; }
+.pack-files li { overflow-wrap: anywhere; font-size: 13px; }
 
 /* a banner's button keeps its size and stays on one line; the text gives way */
 .banner > .btn, .banner > button, .banner > .row { flex: none; white-space: nowrap; }

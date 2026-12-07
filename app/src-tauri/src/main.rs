@@ -37,6 +37,7 @@ mod modevote;
 mod notify;
 mod panel_api;
 mod playvoice; // voice commands to bots from the host's microphone in Play
+mod pluginpack;
 mod plugins;
 mod prefs;
 mod quitguard; // 1.2: asks before quitting with unsaved work in a tool

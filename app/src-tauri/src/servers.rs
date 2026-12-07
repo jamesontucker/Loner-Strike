@@ -1237,7 +1237,7 @@ fn settings_filter(rel: &Path) -> bool {
         // every server made from one had the same faces)
         | "regulars.ini" | "lastmap_people.txt"
     );
-    !matches!(name.as_str(), "status.json" | "friends.cfg" | "reunion.cfg")
+    !matches!(name.as_str(), "status.json" | "friends.cfg" | "reunion.cfg" | crate::pluginpack::LIST)
         && !crate::gamesecrets::is_secret(&name)
         && !history
         && !name.ends_with(".log")
@@ -5504,7 +5504,7 @@ mod tests {
     fn filters() {
         assert!(content_filter(Path::new("maps/de_x.bsp")) && content_filter(Path::new("halflife.wad")) && content_filter(Path::new("sound/a/b.wav")));
         assert!(!content_filter(Path::new("addons/amxmodx/x.amxx")) && !content_filter(Path::new("dlls/mp.dll")) && !content_filter(Path::new("sub/x.wad")));
-        assert!(settings_filter(Path::new("presets/a.cfg")) && !settings_filter(Path::new("panel_rcon.txt")) && !settings_filter(Path::new("friends.json")));
+        assert!(settings_filter(Path::new("presets/a.cfg")) && !settings_filter(Path::new("plugin_packs.json")) && !settings_filter(Path::new("panel_rcon.txt")) && !settings_filter(Path::new("friends.json")));
         for f in ["panel_rcon.ini", "friends.ini", "owner_claim.ini", "owner_claimed.ini", "owner_passwords.ini", "reunion.cfg"] {
             assert!(!settings_filter(Path::new(f)), "{f}");
         }
