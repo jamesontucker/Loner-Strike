@@ -32,6 +32,17 @@ class Parse(unittest.TestCase):
         self.assertEqual(radio.clean("@everyone *hi*"), "@​everyone \\*hi\\*")
         self.assertTrue(len(radio.clean("x" * 500)) <= radio.TRACK_CHARS)
         self.assertNotIn("\n", radio.clean("a\nb"))
+        for junk in ("[www.instagram.com/someone]", "(https://x.y/z)", "[Site.COM]", " ( see www.a.b )"):
+            self.assertEqual(radio.clean("Artist - Song" + junk), "Artist - Song")
+        self.assertEqual(radio.clean("Song (live)"), "Song (live)")
+        self.assertEqual(radio.clean("a [b (www.x.y) c"), "a \\[b c")
+
+    def test_clean_is_quick(self):
+        import time
+        for bad in ("[" * 200000, "[www." * 40000, " " * 200000 + "x", "(" + "www." * 50000, "[" + "a.com" * 40000 + "(" * 1000):
+            t = time.monotonic()
+            radio.clean(bad)
+            self.assertLess(time.monotonic() - t, 0.5)
 
 
 class Board(unittest.TestCase):
