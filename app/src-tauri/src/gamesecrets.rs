@@ -238,7 +238,7 @@ pub fn tighten(game_dir: &Path) {
 pub fn tighten_sh(unit: &str) -> String {
     let files: Vec<String> = PRIVATE.iter().map(|f| format!("\"$D/../../../../{f}\"")).collect();
     format!(
-        "for f in \"$D\"/*.old*.ini \"$D\"/lslink/*.old*.ini; do if [ -f \"$f\" ] && [ -O \"$f\" ]; then chmod 600 \"$f\"; fi; done; if [ \"$(systemctl show -p User --value {unit} 2>/dev/null)\" = \"$(id -un)\" ]; then for f in {}; do if [ -f \"$f\" ] && [ -O \"$f\" ]; then chmod go-rwx \"$f\"; fi; done; fi; true",
+        "for f in \"$D\"/*.old*.ini \"$D\"/lslink/*.old*.ini; do if [ -f \"$f\" ] && [ ! -L \"$f\" ] && [ -O \"$f\" ]; then chmod 600 \"$f\"; fi; done; if [ \"$(systemctl show -p User --value {unit} 2>/dev/null)\" = \"$(id -un)\" ]; then for f in {}; do if [ -f \"$f\" ] && [ ! -L \"$f\" ] && [ -O \"$f\" ]; then chmod go-rwx \"$f\"; fi; done; fi; true",
         files.join(" ")
     )
 }
@@ -436,7 +436,7 @@ mod tests {
     fn a_machines_files_stay_readable_to_another_user() {
         let sh = tighten_sh("lonerstrike-x");
         assert!(sh.contains("; if [ \"$(systemctl show -p User --value lonerstrike-x 2>/dev/null)\" = \"$(id -un)\" ]"));
-        assert!(sh.contains("[ -O \"$f\" ]") && sh.contains("\"$D/../../../../addons/amxmodx/configs/users.ini\"") && sh.contains("\"$D/../../../../lsrcon.cfg\""));
+        assert!(sh.contains("[ ! -L \"$f\" ] && [ -O \"$f\" ]") && sh.contains("\"$D/../../../../addons/amxmodx/configs/users.ini\"") && sh.contains("\"$D/../../../../lsrcon.cfg\""));
     }
 
     #[test]
