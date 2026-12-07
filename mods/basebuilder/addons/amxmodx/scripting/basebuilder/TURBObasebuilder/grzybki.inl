@@ -38,11 +38,11 @@ public menuGrzybki(id){
 
 	if(!is_user_connected(id)) return;
 
-	new menu=menu_create("Menu Grzybki", "menuGrzybki_2");
+	new menu=menu_create("Mushroom menu", "menuGrzybki_2");
 	
-	menu_additem(menu,"Stworz grzybka");
+	menu_additem(menu,"Make a mushroom");
 	menu_additem(menu,"Digital Counter");
-	menu_additem(menu,"Odswiez");
+	menu_additem(menu,"Refresh");
 	
 	
 	menu_display(id, menu, 0);
@@ -337,12 +337,12 @@ public clearQue(){
 public startShroomGame(id){	
 	if(get_gametime()-shroomBtn[id] < 2.0 ){
 		shroomBtn[id] = get_gametime();		
-		chatPrint(id, PREFIX_LINE, "Nie spamuj !");
+		chatPrint(id, PREFIX_LINE, "Don't spam !");
 		return PLUGIN_CONTINUE;
 	}
 	shroomZone = find_ent_by_tname(-1, "shroomZone");
 	if( !pev_valid(shroomZone) ){
-		chatPrint(id, PREFIX_LINE, "Nie mozna grac w grzybki :(");
+		chatPrint(id, PREFIX_LINE, "The mushrooms can't be played now :(");
 		return PLUGIN_CONTINUE;		
 	}
 	if( shroomPlayer == id ){
@@ -363,7 +363,7 @@ public startShroomGame(id){
 			
 			startWithPlayer();
 		}else{
-			chatPrint(id, PREFIX_LINE, "Twoje miejsce w kolejce to:^4 %d ", placeInQue);
+			chatPrint(id, PREFIX_LINE, "Your place in the line is:^4 %d ", placeInQue);
 		}
 	}
 	return PLUGIN_CONTINUE;
@@ -392,22 +392,22 @@ public endShroomGameAfk(id){
 	
 	if( task_exists(shroomTASK) ) remove_task(shroomTASK);
 		
-	chatPrint(0, PREFIX_LINE, "AFK !^4 %s^1 ! Na liczniku^4 %d^1, rekord^4 %d ", userName[shroomPlayer],totalPointsMooshrom, userShroomPoints[shroomPlayer]);
+	chatPrint(0, PREFIX_LINE, "AFK !^4 %s^1 ! Score^4 %d^1, best^4 %d ", userName[shroomPlayer],totalPointsMooshrom, userShroomPoints[shroomPlayer]);
 	endGame();
 }
 public endShroomGame(){
 	if( task_exists(shroomTASK)) remove_task(shroomTASK);
-	chatPrint(0, PREFIX_LINE, "Skucha !^4 %s^1 ! Na liczniku^4 %d^1, rekord^4 %d ", userName[shroomPlayer],totalPointsMooshrom, userShroomPoints[shroomPlayer]);
+	chatPrint(0, PREFIX_LINE, "Missed !^4 %s^1 ! Score^4 %d^1, best^4 %d ", userName[shroomPlayer],totalPointsMooshrom, userShroomPoints[shroomPlayer]);
 	endGame();
 }
 public endShroomGameTime(){
-	chatPrint(0, PREFIX_LINE, "Koniec Czasu^4 %s^1 ! Na liczniku^4 %d^1, rekord^4 %d ", userName[shroomPlayer],totalPointsMooshrom, userShroomPoints[shroomPlayer]);
+	chatPrint(0, PREFIX_LINE, "Time's up^4 %s^1 ! Score^4 %d^1, best^4 %d ", userName[shroomPlayer],totalPointsMooshrom, userShroomPoints[shroomPlayer]);
 	endGame();
 }
 public endShroomGameLeft(){
 	if( task_exists(shroomPlayer+TASK_SHROOMAFK)) remove_task(shroomPlayer+TASK_SHROOMAFK);
 		
-	chatPrint(0, PREFIX_LINE, "Gracz^4 %s^1 ! Wyszedl ", userName[shroomPlayer]);
+	chatPrint(0, PREFIX_LINE, "Player^4 %s^1 ! Left ", userName[shroomPlayer]);
 	endGame();
 }
 public endGame(){
@@ -424,27 +424,27 @@ public endGame(){
 		switch(random(100)){
 			case 0: 	{
 				createNuggetOrigin(fOrigin, award,award, BLACK_NUGGET, 	.owner=shroomPlayer);
-				chatPrint(0, PREFIX_LINE, "%s otrzymal^4 %d^1 Czarnych brylek ! Za ustrzelenie^4 %d^1 grzybkow", userName[shroomPlayer],award,totalPointsMooshrom);
+				chatPrint(0, PREFIX_LINE, "%s got^4 %d^1 black nuggets ! For shooting^4 %d^1 mushrooms", userName[shroomPlayer],award,totalPointsMooshrom);
 			}
 			case 1..5:{
 				createNuggetOrigin(fOrigin, award,award, PINK_NUGGET, 	.owner=shroomPlayer);	
-				chatPrint(0, PREFIX_LINE, "%s otrzymal^4 %d^1 Rozowych brylek ! Za ustrzelenie^4 %d^1 grzybkow", userName[shroomPlayer],award,totalPointsMooshrom);
+				chatPrint(0, PREFIX_LINE, "%s got^4 %d^1 pink nuggets ! For shooting^4 %d^1 mushrooms", userName[shroomPlayer],award,totalPointsMooshrom);
 			}
 			case 6..16: {
 				createNuggetOrigin(fOrigin, award,award, BLUE_NUGGET, 	.owner=shroomPlayer);
-				chatPrint(0, PREFIX_LINE, "%s otrzymal^4 %d^1 Niebieskich brylek ! Za ustrzelenie^4 %d^1 grzybkow", userName[shroomPlayer],award,totalPointsMooshrom);
+				chatPrint(0, PREFIX_LINE, "%s got^4 %d^1 blue nuggets ! For shooting^4 %d^1 mushrooms", userName[shroomPlayer],award,totalPointsMooshrom);
 			}
 			case 17..32:{
 				createNuggetOrigin(fOrigin, award,award, YELLOW_NUGGET, 	.owner=shroomPlayer);
-				chatPrint(0, PREFIX_LINE, "%s otrzymal^4 %d^1 Zoltych brylek ! Za ustrzelenie^4 %d^1 grzybkow", userName[shroomPlayer],award,totalPointsMooshrom);
+				chatPrint(0, PREFIX_LINE, "%s got^4 %d^1 yellow nuggets ! For shooting^4 %d^1 mushrooms", userName[shroomPlayer],award,totalPointsMooshrom);
 			}
 			case 33..53:{
 				createNuggetOrigin(fOrigin, award,award, GREEN_NUGGET, 	.owner=shroomPlayer);
-				chatPrint(0, PREFIX_LINE, "%s otrzymal^4 %d^1 Zielonych brylek ! Za ustrzelenie^4 %d^1 grzybkow", userName[shroomPlayer],award,totalPointsMooshrom);
+				chatPrint(0, PREFIX_LINE, "%s got^4 %d^1 green nuggets ! For shooting^4 %d^1 mushrooms", userName[shroomPlayer],award,totalPointsMooshrom);
 			}
 			default:{
 				createNuggetOrigin(fOrigin, award,award, RED_NUGGET, 	.owner=shroomPlayer);
-				chatPrint(0, PREFIX_LINE, "%s otrzymal^4 %d^1 Czerwonych brylek ! Za ustrzelenie^4 %d^1 grzybkow", userName[shroomPlayer],award,totalPointsMooshrom);
+				chatPrint(0, PREFIX_LINE, "%s got^4 %d^1 red nuggets ! For shooting^4 %d^1 mushrooms", userName[shroomPlayer],award,totalPointsMooshrom);
 			}
 		}		
 	}

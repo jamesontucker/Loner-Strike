@@ -353,7 +353,10 @@ For anything the blocks don't cover: a weapon may carry a small graph, edited on
 own canvas (no second graph system) and compiled with the Studio's generator into
 `lsw_<name>.amxx`, which listens to gm_customweapons' forwards. New events for everyone in the
 Studio: On Weapon Fire, Alt Fire, Hit, Projectile Land / Touch / Bounce, Reload, Equip, Kill
-(weapon, player, position, normal, target). Every existing node works inside them.
+(weapon, player, position, normal, target), and On Custom Weapon Bought (`lsw_ev_bought`, the price
+as its number). Every existing node works inside them. Nodes for any mode, through callfunc into
+gm_customweapons (`api_held`, `api_has`, `api_take`, `api_offered_count` + `api_menu`): Get Held
+Custom Weapon, Is Holding Custom Weapon, Has Custom Weapon, Take Custom Weapon, Open Weapons Menu.
 
 ### 7.6 Bots
 A weapon gets a role: `gun` (default), `utility` or `movement`. The brain never takes a

@@ -46,12 +46,12 @@ public menuOX(id){
 	
 	new menu = menu_create("\r[BaseBuilder]\y OX", "menuOX_2");
 	
-	menu_additem(menu, "Rozpocznij gre\r OX'a");
+	menu_additem(menu, "Start a game of\r OX");
 	if(OX[OX_START]){
-		menu_additem(menu, "Przenies wszystkich na\y OX'a");
-		menu_additem(menu, "Usun aktualne pytanie");
-		menu_additem(menu, "\rWyrzuc wszystkich z OX'a");
-		menu_additem(menu, formatm("Niewidzialnosc:\w [ %s%s\w ]", OX[OX_INVIS] ? "\r" : "\d", symbolsCustom[SYMBOL_DOT] ));
+		menu_additem(menu, "Bring everyone to\y OX");
+		menu_additem(menu, "Cancel this question");
+		menu_additem(menu, "\rThrow everyone out of OX");
+		menu_additem(menu, formatm("Invisible:\w [ %s%s\w ]", OX[OX_INVIS] ? "\r" : "\d", symbolsCustom[SYMBOL_DOT] ));
 	}
 	menu_display(id, menu, 0);
 }
@@ -66,14 +66,14 @@ public menuOX_2(id, menu, item){
 			userOX[id] = -2;
 
 			if(!ArraySize(entOXPlace)){
-				chatPrint(id, PREFIX_NORMAL, "Na tej mapie nie mozna zagrac w OX");
+				chatPrint(id, PREFIX_NORMAL, "OX can't be played on this map");
 			}else{
 				OX[OX_START] = true;
 	
 				new ent = find_ent_by_class(-1, "info_bomb_target");
 				if( pev_valid(ent) ) remove_entity(ent);		
 			
-				chatPrint(0, PREFIX_LINE, "Rozpoczynamy zabawe OX !!!");
+				chatPrint(0, PREFIX_LINE, "Let's play OX !!!");
 				server_cmd("sv_restartround 1");
 
 				createSprites();
@@ -95,7 +95,7 @@ public menuOX_2(id, menu, item){
 		case 1:{
 			if(OX[OX_START]){
 				transferPlayersToPlaceOX(id);
-			} else chatPrint(id, PREFIX_NORMAL, "Pierw rozpocznij konkurs^4 OX");
+			} else chatPrint(id, PREFIX_NORMAL, "Start the^4 OX^1 quiz first");
 		}
 		case 2:{
 			if(OX[OX_TIME] && OX[OX_START]){
@@ -107,13 +107,13 @@ public menuOX_2(id, menu, item){
 				changeRender(kRenderFxNone, fColor, 100.0, 2);
 				OX[OX_TIME] = 0;
 				OX[OX_ROUNDSTART] = false;
-				chatPrint(id, PREFIX_NORMAL, "Admin^3 %s^1 anulowal aktualne pytanie na OX'ie!", userName[id]);
+				chatPrint(id, PREFIX_NORMAL, "Admin^3 %s^1 cancelled the OX question!", userName[id]);
 				for( new i = 1  ; i < maxPlayers; i ++ ){
 					if( !is_user_connected(i) || is_user_hltv(i)) continue;
-					tutorMake(i, TUTOR_BLUE, 2.0, "Prawidlowa odpowiedz: Anulowana");
+					tutorMake(i, TUTOR_BLUE, 2.0, "Right answer: cancelled");
 				}
 				changeSpritesCounter(999);
-			} else chatPrint(id, PREFIX_NORMAL, "Aktualnie nie ma odpalonego pytania!");
+			} else chatPrint(id, PREFIX_NORMAL, "There's no question right now!");
 		}
 		case 3:{
 			for( new i = 1  ; i < maxPlayers; i ++ ){
@@ -127,8 +127,8 @@ public menuOX_2(id, menu, item){
 			if(OX[OX_START]){
 				if(OX[OX_INVIS]) OX[OX_INVIS] = false;
 				else OX[OX_INVIS] = true;
-				chatPrint(id, PREFIX_NORMAL, "%s niewidzialnosc osobom na OX'ie", OX[OX_INVIS] ? "Wlaczyles" : "Wylaczyles");
-			} else chatPrint(id, PREFIX_NORMAL, "Pierw rozpocznij konkurs^4 OX");
+				chatPrint(id, PREFIX_NORMAL, "%s invisibility for the players in OX", OX[OX_INVIS] ? "You turned on" : "You turned off");
+			} else chatPrint(id, PREFIX_NORMAL, "Start the^4 OX^1 quiz first");
 		}
 	}
 	menuOX(id);
@@ -222,17 +222,17 @@ public askQuestion(id){
 	if(!OX[OX_START]) return PLUGIN_CONTINUE;
 	
 	if(OX[OX_ROUNDSTART] || OX[OX_TIME] ){
-		client_print(id, print_console, "Aktualnie trwa pytanie!");
+		client_print(id, print_console, "A question is already on!");
 		return PLUGIN_HANDLED;
 	}
 	
 	client_print(id, print_console, "______________________________________________________^n");
-	client_print(id, print_console, "Jak uzyc komendy?");
-	client_print(id, print_console, "Schemat: bb_ox ^"Pytanie^" odpowiedz czas");
-	client_print(id, print_console, "Przyklad: bb_ox ^"Tak/Nie^" 2 15");
-	client_print(id, print_console, "Odpowiedz: 0 - falsz | 1 - prawda | 2> - losowe");
-	client_print(id, print_console, "Jesli nie wpiszesz odpowiedzi zostanie ona wylosowana");
-	client_print(id, print_console, "Jesli nie wpiszesz czasu defaultowa liczba jest: 15");
+	client_print(id, print_console, "How do you use this command?");
+	client_print(id, print_console, "Like this: bb_ox ^"question^" answer time");
+	client_print(id, print_console, "Example: bb_ox ^"Yes/No^" 2 15");
+	client_print(id, print_console, "Answer: 0 - false | 1 - true | 2> - random");
+	client_print(id, print_console, "With no answer given, one is picked at random");
+	client_print(id, print_console, "With no time given, it's 15 seconds");
 	client_print(id, print_console, "______________________________________________________^n");
 	
 	new szArg[128];
@@ -240,7 +240,7 @@ public askQuestion(id){
 	remove_quotes(szArg);
 	
 	if(equal(szArg, "")){
-		client_print(id, print_console, "Zle uzycie komendy!");
+		client_print(id, print_console, "That's not how the command works!");
 		return PLUGIN_HANDLED;
 	}
 	
@@ -267,9 +267,9 @@ public askQuestion(id){
 	fColor[1] = 255.0;
 	fColor[2] = 255.0;
 	changeRender(kRenderFxPulseFast, fColor, 150.0, 2);
-	client_print(id, print_console, "Pytanie: %s", OX[OX_QUESTION]);
-	client_print(id, print_console, "Czas: %d", OX[OX_TIME]);
-	client_print(id, print_console, "Odpowiedz: %s",OX[OX_ANSWER] == 0 ? "Falsz" : OX[OX_ANSWER] == 1 ? "Prawda" : "Losowa" );
+	client_print(id, print_console, "Question: %s", OX[OX_QUESTION]);
+	client_print(id, print_console, "Time: %d", OX[OX_TIME]);
+	client_print(id, print_console, "Answer: %s",OX[OX_ANSWER] == 0 ? "False" : OX[OX_ANSWER] == 1 ? "True" : "Random" );
 	client_print(id, print_console, "______________________________________________________^n");
 	return PLUGIN_HANDLED;
 }
@@ -281,8 +281,8 @@ public taskCountOx(){
 		replace_all(OX[OX_QUESTION], sizeof(OX[OX_QUESTION]), "\n", "^n");
 		
 		if( OX[OX_TIME] >=5){
-			show_dhudmessage(0, "%s^n%s Czas: %d Sek %s",OX[OX_QUESTION], symbolsCustom[SYMBOL_R_ARROW], OX[OX_TIME], symbolsCustom[SYMBOL_L_ARROW]);
-		}else show_dhudmessage(0, "%s^n%s Czas: ? Sek %s",OX[OX_QUESTION], symbolsCustom[SYMBOL_R_ARROW], symbolsCustom[SYMBOL_L_ARROW] );
+			show_dhudmessage(0, "%s^n%s Time: %d s %s",OX[OX_QUESTION], symbolsCustom[SYMBOL_R_ARROW], OX[OX_TIME], symbolsCustom[SYMBOL_L_ARROW]);
+		}else show_dhudmessage(0, "%s^n%s Time: ? s %s",OX[OX_QUESTION], symbolsCustom[SYMBOL_R_ARROW], symbolsCustom[SYMBOL_L_ARROW] );
 		
 		OX[OX_TIME] --;
 		set_task(0.9, "taskCountOx", OX_TASK);
@@ -292,13 +292,13 @@ public taskCountOx(){
 			if( !is_user_connected(i) ) continue;
 			if( !get_user_team(i) ) continue;
 			
-			tutorMake(i, OX[OX_ANSWER] == 0 ? TUTOR_RED : TUTOR_GREEN, 2.0, "Prawidlowa odpowiedz: %s", OX[OX_ANSWER] == 0 ? "Falsz" : "Prawda");
+			tutorMake(i, OX[OX_ANSWER] == 0 ? TUTOR_RED : TUTOR_GREEN, 2.0, "Right answer: %s", OX[OX_ANSWER] == 0 ? "False" : "True");
 			
 			if( userOX[i] == -2 ) continue;
 			
 			if( userOX[i]== OX[OX_ANSWER] || ( OX[OX_ANSWER] <0 && userOX[i] != abs(OX[OX_ANSWER]) && userOX[i] != -1) ){				
 				set_dhudmessage(127, 255, 85, -1.0, 0.20, 0, 6.0, 1.0) ;
-				show_dhudmessage(i, "Gratulacje przechodzisz dalej!");
+				show_dhudmessage(i, "Well done, you're through!");
 				client_cmd(i, "spk basebuildervt/correct.wav");
 			}else{			
 				playerDropFromBox(i);
@@ -393,7 +393,7 @@ public transferPlayersToPlaceOX(id){
 	}
 	
 	set_dhudmessage(25, 255, 0, -1.0, 0.30, 0, 7.0, 5.0);
-	show_dhudmessage(0, "Odpowiadaj na pytania stajac na odpowiednie pola!");
+	show_dhudmessage(0, "Answer by standing on the right field!");
 		
 }
 public oxDropPlayersFromTheBox(id){
@@ -410,7 +410,7 @@ public oxDropPlayersFromTheBox(id){
 public playerDropFromBox(id){			
 	userOX[id] = -2;
 	set_dhudmessage(25, 255, 0, -1.0, 0.30, 0, 7.0, 5.0);
-	show_dhudmessage(id, "Zostales wyrzucony z OX'a!");
+	show_dhudmessage(id, "You were thrown out of OX!");
 
 	respawnPlayerAdmin(id);
 }

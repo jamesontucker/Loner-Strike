@@ -85,6 +85,7 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
             <p className={`cl-line${works.length ? " on" : ""}`} role="status">
               {line} {pending && <em className="cl-soon">{tx("where.onceSaved")}</em>}
             </p>
+            {works.some((m) => m.pick === "menu") && <p className="cl-note">{tx("check.menu")}</p>}
             {on.length > 0 && (
               <ul className="cl-loadout cl-on">
                 {on.map((m) => {
@@ -134,9 +135,6 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
               )}
             </li>
           ))}
-          <li>
-            <span aria-hidden="true">›</span> {tx("check.menu")}
-          </li>
           {onServers && (
             <li>
               <span aria-hidden="true">›</span> {tx("check.server")}{" "}

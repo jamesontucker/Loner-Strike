@@ -21,9 +21,10 @@ import { errorText, useBusy } from "../common/api";
 import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts";
 import { keepInGraph } from "../common/modeGraph";
 import { matches, searchWords } from "../common/search";
-import { useToolCrumbs } from "../common/shell";
+import { useReportAddress } from "../common/address";
+import { useToolCrumbs, useToolSteps } from "../common/shell";
 import { checkWeapons, giveInGame, liveStatus, modesStatus, plain, saveModeOffers, saveWeapons, weaponStatus, type Checked, type Offer, type Problem, type Status, type Weapon, type WeaponRow } from "./weaponsApi";
-import { WeaponForm } from "./WeaponForm";
+import { forgetOpen, WeaponForm } from "./WeaponForm";
 import { LayerForm } from "./LayerForm";
 import { findLogic, LogicGraph, logicId } from "./LogicGraph";
 import { newUid, type Graph } from "../studio/schema";
@@ -40,6 +41,8 @@ const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
 const WeaponPreview = lazy(() => import("./WeaponPreview"));
 
 type Tab = "weapons" | "modes";
+/** the Modes tab's address (no weapon's name has a /) */
+const MODES = "/modes";
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 
 /** Number fields left empty or not a number: "Type a number." under each. */
@@ -57,12 +60,15 @@ export default function Weapons() {
   const { working, run } = useBusy();
   const status = useQuery({ queryKey: ["tools", "weapons"], queryFn: ({ signal }) => weaponStatus(signal) });
   const live = useQuery({ queryKey: ["tools", "weapons", "live"], queryFn: ({ signal }) => liveStatus(signal), refetchOnWindowFocus: true, staleTime: 5_000 });
-  const [tab, setTab] = useState<Tab>("weapons");
   const [list, setList] = useState<Weapon[] | null>(null);
   const [saved, setSaved] = useState<Weapon[] | null>(null);
   const [sel, setSel] = useState(0);
   // "weapons:<name>" opens that weapon (Game Mode Studio's way back from its logic)
   const arg = useToolArg();
+  // (the Modes tab is a step of its own, so Back and the crumbs go between the two; the edits stay)
+  const [tab, setTab] = useState<Tab>(arg === MODES ? "modes" : "weapons");
+  useReportAddress("weapons", tab === "modes" ? `weapons:${MODES}` : null);
+  useToolSteps("weapons", (to) => (to === "" || to === MODES) && (setTab(to ? "modes" : "weapons"), true));
   const [inst, setInst] = useState<string | null>(null);
   const [q, setQ] = useState("");
   const [checked, setChecked] = useState<Checked | null>(null);
@@ -127,8 +133,10 @@ export default function Weapons() {
         reset(r.status);
       } else setSaved(clone(l));
     }
+    const came: Offer[] = [];
     for (const m of changedModes(edits)) {
       const offers = edits[m.id];
+      came.push(...offers.filter((o) => o.give !== "off" && !m.offers.some((x) => x.weapon === o.weapon && x.give !== "off")));
       const r = await saveModeOffers(m.id, offers, !offers.length).catch((e) => ({ error: errorText(e) }) as Awaited<ReturnType<typeof saveModeOffers>>);
       if (r.error) {
         toast(tx("where.failed", { mode: modeName({ id: m.id, name: m.name }), why: serverText(r) }), true);
@@ -140,7 +148,9 @@ export default function Weapons() {
       if (r.status) qc.setQueryData(["tools", "weapons", "modes"], r.status);
     }
     setEdits({});
-    if (!quiet) toast(said || tx("saved"));
+    // (one that just went into a mode: how players get it there)
+    const names = [...new Set(came.map((o) => o.weapon))].map((n) => [...l, ...(status.data?.installed ?? [])].find((x) => x.name === n)?.display || n);
+    if (!quiet) toast(names.length ? tx(came.every((o) => o.give === "spawn") ? "where.savedSpawn" : names.length > 1 ? "where.savedMany" : "where.saved", { name: names.join(", "), count: names.length }) : said || tx("saved"));
     await qc.invalidateQueries({ queryKey: ["tools", "weapons", "modes"] });
     return true;
   };
@@ -171,7 +181,8 @@ export default function Weapons() {
       .replace(/_+/g, "_")
       .replace(/^_+|_+$/g, "")
       .slice(0, st.limits.maxName);
-  const addFrom = async (from: Weapon) => {
+  /** `copy`: of one of your own, as it is (a new one's "Works like" is Automatic, so it follows its kind) */
+  const addFrom = async (from: Weapon, copy = false) => {
     let n = 2;
     const stem = `my_${from.name}`.replace(/_\d+$/, "").slice(0, st.limits.maxName - 3);
     let suggested = stem;
@@ -189,6 +200,10 @@ export default function Weapons() {
     for (let k = 2; taken(name); k++) name = `${want.slice(0, st.limits.maxName - 3)}_${k}`;
     setMaking(false);
     const nw: Weapon = { ...clone(plain(from)), name, display };
+    // (a copy of a stock gun stays that gun where Automatic would pick another)
+    if (!copy && (!STOCK.some((s) => s.id === from.name) || pickBase({ ...nw, base: "auto" }, st.bases)?.base === nw.base)) nw.base = "auto";
+    // a new one starts simple: only its name and kind open
+    forgetOpen();
     // an example's split child comes along (a cluster grenade's bomblet), under a free name
     const added: Weapon[] = [nw];
     const child = nw.more?.proj_split;
@@ -342,7 +357,7 @@ export default function Weapons() {
         <Segmented label={tx("part")} values="weapons modes" labels={[tx("tab.weaponsItems"), tx("tab.modes")].join("|")} current={tab} onPick={(v) => setTab(v as Tab)} />
         <p className="cs-target" role="note">
           {tx("whatIsIt")} {st.server && <Trans t={tx} k="editingServer" vars={{ game: st.game }} components={{ b: <strong /> }} />}{" "}
-          <a href={`${DOCS_URL}#weapons-how`} target="_blank" rel="noreferrer">
+          <a href={`${DOCS_URL}#first-weapon`} target="_blank" rel="noreferrer">
             {tx("howItWorks")}
           </a>
         </p>
@@ -410,6 +425,7 @@ export default function Weapons() {
             <>
               <section className="panel ws-show" aria-label={tx("preview")}>
                 <StudioHead name={shown.display || shown.name} state={installed ? null : head.state} action={installed ? null : head.action} />
+                {!installed && !part && onIn.length > 0 && <p className="sk-how">{tx(onIn.some((m) => m.offers.some((o) => o.weapon === w!.name && o.give === "buy")) ? "howBuy" : "howSpawn")}</p>}
                 <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /> {tx("loading3d")}</p>}>
                   <PreviewBoundary reset={JSON.stringify(shown)}>
                     <WeaponPreview w={drawn!} baseName={shownPicked?.base ?? "ak47"} all={drawnAll} />
@@ -446,7 +462,7 @@ export default function Weapons() {
                     onChange={(c) => setList(list.map((x, j) => (j === sel ? c : x)))}
                   />
                 )}
-                {!installed && <LogicGraph name={shown.name} display={shown.display || shown.name} saved={!!st.weapons.some((x) => x.name === shown.name)} />}
+                {!installed && <LogicGraph key={"g:" + shown.name + sel} name={shown.name} display={shown.display || shown.name} saved={!!st.weapons.some((x) => x.name === shown.name)} />}
               </section>
             </>
           ) : (
@@ -472,7 +488,7 @@ export default function Weapons() {
         undo={() => (reset(st), setEdits({}))}
         actions={st.server ? [] : [{ label: dirty ? tr("classes:saveSend") : tx("sendServers"), onClick: () => onceSaved(() => setSending(true)), disabled: !list.length, title: !list.length ? tx("makeOneFirst") : tx("sendNote") }]}
         more={[
-          { label: tx("duplicate"), hidden: !w || tab === "modes", onClick: () => w && void addFrom(w) },
+          { label: tx("duplicate"), hidden: !w || tab === "modes", onClick: () => w && void addFrom(w, true) },
           { label: dirty ? tr("classes:saveShare") : tx("share"), hidden: !w || st.server || tab === "modes", note: tx("shareNote"), onClick: () => w && onceSaved(() => setTimeout(() => useNav.getState().go("tools", `community:publish:weapon:${w.name}`))) },
           { label: tx("remove"), hidden: !w || tab === "modes", danger: true, onClick: remove },
         ]}

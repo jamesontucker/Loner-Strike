@@ -18,36 +18,36 @@ public mainMenuAccount(id){
 		if (i % 3 || i < 2) hideIp[i] = '*';
 	}
 	if(!userLogged[id] && strlen(userPassword[id]) > 1){
-		format(gText, sizeof(gText), "\r[BaseBuilder]\y System Kont:^n\wZaloguj sie aby kozystac z konta^n");
+		format(gText, sizeof(gText), "\r[BaseBuilder]\y Accounts:^n\wLog in to use your account^n");
 	} else {
 		if( 1 >= strlen(userPassword[id])){
-			format(gText, sizeof(gText), "\r[BaseBuilder]\y System Kont:^n\wZarejestruj sie aby kozystac z konta^n");
+			format(gText, sizeof(gText), "\r[BaseBuilder]\y Accounts:^n\wRegister to use an account^n");
 		} else {
-			format(gText, sizeof(gText), "\r[BaseBuilder]\y System Kont:^n^n\
-						  \dWitaj\y [\r%s\y]\d Tutaj znajdziesz ustawienia do swojego konta!^n^n\
-						  \y%s^t^t\dTwoj Sid:\r %s^n\y%s^t^t\dTwoje ip:\r %s^n\y%s^t^t\dTwoje Haslo:\r %s", userName[id], symbolsCustom[SYMBOL_DR_ARROW], userSid[id],symbolsCustom[SYMBOL_DR_ARROW], hideIp, symbolsCustom[SYMBOL_DR_ARROW],  hidePass);
+			format(gText, sizeof(gText), "\r[BaseBuilder]\y Account:^n^n\
+						  \dHello\y [\r%s\y]\d, your account's settings are here!^n^n\
+						  \y%s^t^t\dYour SID:\r %s^n\y%s^t^t\dYour IP:\r %s^n\y%s^t^t\dYour password:\r %s", userName[id], symbolsCustom[SYMBOL_DR_ARROW], userSid[id],symbolsCustom[SYMBOL_DR_ARROW], hideIp, symbolsCustom[SYMBOL_DR_ARROW],  hidePass);
 		}
 	}
 	new menu = menu_create(gText, "mainMenuAccount_2");
 
 	if(!userLogged[id] && strlen(userPassword[id]) > 1){
-		format(gText, sizeof(gText), "Zaloguj");
+		format(gText, sizeof(gText), "Log in");
 	} else {
-		if( 1 >= strlen(userPassword[id])) format(gText, sizeof(gText), "Zarejestruj");
-		else format(gText, sizeof(gText), "Zmien haslo");
+		if( 1 >= strlen(userPassword[id])) format(gText, sizeof(gText), "Register");
+		else format(gText, sizeof(gText), "Change password");
 	}
 	menu_additem(menu, gText);
 	
 	if(playerLogged(id)){
-		menu_additem(menu, "Wyloguj Sie");
-		menu_additem(menu, "Ustawienia^n");
+		menu_additem(menu, "Log out");
+		menu_additem(menu, "Settings^n");
 		new szSavedIP[MAXBITIP], szSavedSID[MAXBITAUTHID];
 		get_user_ip(id, szSavedIP, sizeof(szSavedIP)-1, 1);
 		get_user_authid(id, szSavedSID, sizeof(szSavedSID)-1);
 					
 		if( equal(szSavedIP, userIp[id] ) && equal(szSavedSID, userSid[id] ) )	
-			menu_additem(menu, "\rAutomatyczne Logowanie");
-		else menu_additem(menu, "\yAutomatyczne Logowanie\d |\w Wylaczone");
+			menu_additem(menu, "\rAutomatic login");
+		else menu_additem(menu, "\yAutomatic login\d |\w Off");
 		
 	}
 	menu_display(id,menu,0);
@@ -60,7 +60,7 @@ public mainMenuAccount_2(id, menu, item){
 	}
 	
 	switch(item){
-		case 0: cmd_execute(id, "messagemode Haslo");
+		case 0: cmd_execute(id, "messagemode Your_password");
 		case 1:{	
 			if( !playerLogged(id) ){
 				mainMenuAccount(id);
@@ -68,9 +68,9 @@ public mainMenuAccount_2(id, menu, item){
 			}
 			userLogged[id] = false;
 			
-			logBB(id, LOG_ACCOUNT, "logout", "wylogowal sie !!");
+			logBB(id, LOG_ACCOUNT, "logout", "logged out !!");
 			
-			chatPrint(id, PREFIX_NORMAL, "Wylogowales sie!" );
+			chatPrint(id, PREFIX_NORMAL, "You're logged out!" );
 		}
 		case 2:{
 			settingAccount(id);	
@@ -81,15 +81,15 @@ public mainMenuAccount_2(id, menu, item){
 				get_user_ip(id, szSavedIP, sizeof(szSavedIP)-1, 1);
 				get_user_authid(id, szSavedSID, sizeof(szSavedSID)-1);
 				if(equal(szSavedIP, userIp[id] ) && equal(szSavedSID, userSid[id] ) ){
-					chatPrint(id, PREFIX_LINE, "Masz juz wlaczone^3 Automatyczne^1 Logowanie!");
+					chatPrint(id, PREFIX_LINE, "^3 Automatic^1 login is already on!");
 					mainMenuAccount(id);
 					return PLUGIN_CONTINUE; 
 				}
 				
-				logBB(id, LOG_ACCOUNT, "update", "wlaczyl automatyczne logowanie! (IP: %s | SID: %s)", userIp[id], userSid[id]);
+				logBB(id, LOG_ACCOUNT, "update", "turned on automatic login! (IP: %s | SID: %s)", userIp[id], userSid[id]);
 			
 				
-				chatPrint(id, PREFIX_LINE, "Zaktualizowales swoje^3 Automatyczne^1 Logowanie!");
+				chatPrint(id, PREFIX_LINE, "Your^3 automatic^1 login is updated!");
 				new ip[MAXBITIP], sid[MAXBITAUTHID];
 				get_user_ip(id, ip, sizeof(ip)-1, 1);
 				get_user_authid(id, sid, sizeof(sid)-1);
@@ -104,47 +104,48 @@ public mainMenuAccount_2(id, menu, item){
 }
 public readPassword(id){		
 	
-	new szArg[12];
+	new szArg[32];
 
-	read_argv(1, szArg, sizeof(szArg));
-	replace_all(szArg, sizeof(szArg), "^"", "");
-	replace_all(szArg, sizeof(szArg), " ", "");
+	read_argv(1, szArg, sizeof(szArg) - 1);
+	replace_all(szArg, sizeof(szArg) - 1, "^"", "");
+	replace_all(szArg, sizeof(szArg) - 1, " ", "");
 	
 	if( strlen(szArg) < 3 ){
-		chatPrint(id, PREFIX_NORMAL, "Podane haslo jest za krotkie^3 ( Limit 11 symboli )" );
+		chatPrint(id, PREFIX_NORMAL, "That password is too short^3 ( 11 characters at most )" );
 		mainMenuAccount(id);
-		return PLUGIN_CONTINUE;
+		return PLUGIN_HANDLED;
 	}
 	if( strlen(szArg) > 11 ){
-		chatPrint(id, PREFIX_NORMAL, "Podane haslo jest zadlugie" );
+		chatPrint(id, PREFIX_NORMAL, "That password is too long" );
 		mainMenuAccount(id);
-		return PLUGIN_CONTINUE;
+		return PLUGIN_HANDLED;
 	}
 	if (!userLogged[id] && strlen(userPassword[id]) > 1){
 		if( equal(szArg, userPassword[id]) ){
 			userLogged[id]=true;			
 			
-			logBB(id, LOG_ACCOUNT, "succes", "zalogowal sie, uzyl - [Aktualne haslo: %s]", szArg);
+			logBB(id, LOG_ACCOUNT, "succes", "logged in");
 			
-			chatPrint(id, PREFIX_NORMAL, "Zalogowano pomyslnie" );
+			chatPrint(id, PREFIX_NORMAL, "You're logged in" );
 			mainMenuAccount(id);
 		}else{
 			
-			logBB(id, LOG_ACCOUNT, "fail", "bledne haslo !! [Wpisal: %s][Aktualne haslo: %s]",szArg, userPassword[id]);
+			logBB(id, LOG_ACCOUNT, "fail", "wrong password !!");
 			
-			chatPrint(id, PREFIX_NORMAL, "Podales zle haslo:^3 %s", szArg );
+			chatPrint(id, PREFIX_NORMAL, "Wrong password!" );
 		}
 	} else {
 		userLogged[id]=true;	
-		chatPrint(id, PREFIX_NORMAL, "Ustawiles haslo:^4 %s", szArg );		
+		chatPrint(id, PREFIX_NORMAL, "Your password is set" );		
 
-		logBB(id, LOG_ACCOUNT, "change", "ustawil [Haslo: %s]", szArg);
+		logBB(id, LOG_ACCOUNT, "change", "set a password");
 		
-		copy(userPassword[id], sizeof(userPassword[]), szArg);
+		copy(userPassword[id], sizeof(userPassword[]) - 1, szArg);
 		mainMenuAccount(id);
 	}
 	
-	return PLUGIN_CONTINUE;
+	// (handled: the password goes no further)
+	return PLUGIN_HANDLED;
 }
 
 public settingAccount(id){
@@ -153,34 +154,34 @@ public settingAccount(id){
 	
 	new gText[64];
 	
-	format(gText, sizeof(gText), "\r[BaseBuilder]\y Ustawienia Kont:");
+	format(gText, sizeof(gText), "\r[BaseBuilder]\y Account settings:");
 	new menu = menu_create(gText, "settingAccount_2");	
 	
-	menu_additem(menu, "Ustawienia Hudu");
+	menu_additem(menu, "HUD settings");
 	
 	
-	format(gText, sizeof(gText), "JetPack Speed:\r %d", userJetpackSpeed[id]);
+	format(gText, sizeof(gText), "Jetpack speed:\r %d", userJetpackSpeed[id]);
 	menu_additem(menu, gText);
 	
 	
-	format(gText, sizeof(gText), "Rendering: %s", userMoverBlockColor[id] == BLOCK_COLOR ? "\rKolor" : userMoverBlockColor[id] == BLOCK_RENDER ? "\yRendering" : "\dTekstura");
+	format(gText, sizeof(gText), "Rendering: %s", userMoverBlockColor[id] == BLOCK_COLOR ? "\rColor" : userMoverBlockColor[id] == BLOCK_RENDER ? "\yRendering" : "\dTexture");
 	menu_additem(menu, gText);
 	
-	format(gText, sizeof(gText), "Modele Kosy: %s", hasOption(userSaveOption[id], save_MODELS) ? "\rWlaczone" : "\dWylaczone");
+	format(gText, sizeof(gText), "Knife models: %s", hasOption(userSaveOption[id], save_MODELS) ? "\rOn" : "\dOff");
 	menu_additem(menu, gText);
 	
-	if(userFov[id] == 90) format(gText, sizeof(gText), "Fov Broni:\y Normalny^n");
-	else format(gText, sizeof(gText), "Fov Broni:\r %d^n", userFov[id]);
+	if(userFov[id] == 90) format(gText, sizeof(gText), "Gun FOV:\y Normal^n");
+	else format(gText, sizeof(gText), "Gun FOV:\r %d^n", userFov[id]);
 	menu_additem(menu, gText);
 	
 	//format(gText, sizeof(gText), "Wiadomosci Kopalni: %s", hasOption(userSaveOption[id], save_CAVE) ? "\rWlaczone" : "\dWylaczone");
 	//menu_additem(menu, gText);
 	
-	format(gText, sizeof(gText), "Ludzie: %s", hasOption(userSaveOption[id], save_INVIS) ? "\rWlaczone" : "\dWylaczone");
+	format(gText, sizeof(gText), "Players: %s", hasOption(userSaveOption[id], save_INVIS) ? "\rOn" : "\dOff");
 	menu_additem(menu, gText);
 	
 	
-	format(gText, sizeof(gText), "Widok z trzeciej osoby: %s", userViewCamera[id] ? "\rWlaczone" : "\dWylaczone");
+	format(gText, sizeof(gText), "Third person view: %s", userViewCamera[id] ? "\rOn" : "\dOff");
 	menu_additem(menu, gText);
 	
 	menu_display(id, menu, 0);
@@ -214,16 +215,16 @@ public settingAccount_2(id, menu, item){
 		case 3:{
 			if( hasOption(userSaveOption[id], save_MODELS) ){
 				removeOption(userSaveOption[id], save_MODELS);
-				chatPrint(id, PREFIX_LINE, "Modele do kosy^3 wlaczone");
+				chatPrint(id, PREFIX_LINE, "Knife models^3 on");
 			}else{
 				addOption(userSaveOption[id], save_MODELS);
-				chatPrint(id, PREFIX_LINE, "Modele do kosy^3 wylaczone");
+				chatPrint(id, PREFIX_LINE, "Knife models^3 off");
 			}
 			settingAccount(id);
 		}
 		case 4:{
 			if(cs_get_user_zoom(id) == CS_SET_AUGSG552_ZOOM || cs_get_user_zoom(id) == CS_SET_FIRST_ZOOM || cs_get_user_zoom(id)  == CS_SET_SECOND_ZOOM){
-				chatPrint(id, PREFIX_LINE, "Wylacz^3 ZOOM'a^1 aby zmienic^3 FOV'a");
+				chatPrint(id, PREFIX_LINE, "Turn off the^3 zoom^1 to change the^3 FOV");
 				settingAccount(id);
 				return PLUGIN_CONTINUE;
 			}
@@ -238,10 +239,10 @@ public settingAccount_2(id, menu, item){
 		case 5:{
 			if( hasOption(userSaveOption[id], save_INVIS) ){
 				removeOption(userSaveOption[id], save_INVIS);
-				chatPrint(id, PREFIX_LINE, "Widzenie osob wlaczone");
+				chatPrint(id, PREFIX_LINE, "Other players are shown");
 			}else{
 				addOption(userSaveOption[id], save_INVIS);
-				chatPrint(id, PREFIX_LINE, "Widzenie osob wylaczone");
+				chatPrint(id, PREFIX_LINE, "Other players are hidden");
 			}
 			settingAccount(id);
 			
@@ -271,8 +272,8 @@ public startLogin(id){
 				set_dhudmessage(255, 102, 0, -1.0, 0.2, 0, 0.5, 0.9, 0.5, 0.5);
 				
 				if( strlen(userPassword[id]) < 2 )
-					show_dhudmessage(id, "[ Zarejestruj Sie ]^n[ Wpisz /konto | /zarejestruj ]");
-				else show_dhudmessage(id, "[ Zaloguj Sie ]^n[ Wpisz /konto | /login ]");
+					show_dhudmessage(id, "[ Register ]^n[ Say /account | /register ]");
+				else show_dhudmessage(id, "[ Log in ]^n[ Say /account | /login ]");
 			}
 		} else {
 			
@@ -304,32 +305,32 @@ public changeHud(id){
 	missionHud(id);
 		
 	new gText[128];
-	new menu 	= 	menu_create("\r[BaseBuilder]\y Konfiguracja HUD\w", "changeHud_2");
+	new menu 	= 	menu_create("\r[BaseBuilder]\y HUD color\w", "changeHud_2");
 	new cb 	= 		menu_makecallback("changeHud_3");
 	
-	format(gText, sizeof(gText), "\wKolor \yCzerwony: \r%d", userHud[id][PLAYER_HUD_RED]);
+	format(gText, sizeof(gText), "\wColor \yRed: \r%d", userHud[id][PLAYER_HUD_RED]);
 	menu_additem(menu, gText, .callback=cb);
 
-	format(gText, sizeof(gText), "\wKolor \yZielony: \r%d", userHud[id][PLAYER_HUD_GREEN]);
+	format(gText, sizeof(gText), "\wColor \yGreen: \r%d", userHud[id][PLAYER_HUD_GREEN]);
 	menu_additem(menu, gText, .callback=cb);
 
-	format(gText, sizeof(gText), "\wKolor \yNiebieski: \r%d^n", userHud[id][PLAYER_HUD_BLUE]);
+	format(gText, sizeof(gText), "\wColor \yBlue: \r%d^n", userHud[id][PLAYER_HUD_BLUE]);
 	menu_additem(menu, gText, .callback=cb);
 	
-	format(gText, sizeof(gText), "\wSposob dodawania: \r%s", userHudAdd[id][2] == 1 ? "Klikaj" : "Wpisz");
+	format(gText, sizeof(gText), "\wHow to change it: \r%s", userHudAdd[id][2] == 1 ? "Press" : "Type");
 	menu_additem(menu, gText, .callback=cb);
 	
-	format(gText, sizeof(gText), "\%cWartosc dodawania: \%c%d",  userHudAdd[id][2] == 1 ? 'w' : 'd',  userHudAdd[id][2] == 1 ? 'r' : 'd', pointAdd[userHudAdd[id][0]]);
+	format(gText, sizeof(gText), "\%cStep: \%c%d",  userHudAdd[id][2] == 1 ? 'w' : 'd',  userHudAdd[id][2] == 1 ? 'r' : 'd', pointAdd[userHudAdd[id][0]]);
 	menu_additem(menu, gText, .callback=cb);
 	
-	format(gText, sizeof(gText), "\%cTyp dodawania: \%c%s^n", userHudAdd[id][2] == 1 ? 'w' : 'd', userHudAdd[id][2] == 1 ? 'r' : 'd',  userHudAdd[id][1] == 0 ? "Odejmij" : "Dodaj");
+	format(gText, sizeof(gText), "\%cDirection: \%c%s^n", userHudAdd[id][2] == 1 ? 'w' : 'd', userHudAdd[id][2] == 1 ? 'r' : 'd',  userHudAdd[id][1] == 0 ? "Down" : "Up");
 	menu_additem(menu, gText, .callback=cb);
 	
-	format(gText, sizeof(gText), "\yDomyslne Ustawienia");
+	format(gText, sizeof(gText), "\yDefault colors");
 	menu_additem(menu, gText, .callback=cb);
 
 
-	menu_setprop(menu, MPROP_EXITNAME, "Wyjscie");
+	menu_setprop(menu, MPROP_EXITNAME, "Exit");
 
 	menu_display(id, menu);
 
@@ -367,7 +368,7 @@ public changeHud_2(id, menu, item){
 				}
 			} else {
 				userHudAdd[id][3] =0;
-				client_cmd(id, "messagemode WartoscKoloruHud");
+				client_cmd(id, "messagemode Color_value");
 			}
 			changeHud(id);
 		}
@@ -382,7 +383,7 @@ public changeHud_2(id, menu, item){
 				} 
 			} else {
 				userHudAdd[id][3] =1;
-				client_cmd(id, "messagemode WartoscKoloruHud");
+				client_cmd(id, "messagemode Color_value");
 			}
 			changeHud(id);
 		}
@@ -397,7 +398,7 @@ public changeHud_2(id, menu, item){
 				}
 			} else {
 				userHudAdd[id][3] =2;
-				client_cmd(id, "messagemode WartoscKoloruHud");
+				client_cmd(id, "messagemode Color_value");
 			}
 			changeHud(id);
 		}

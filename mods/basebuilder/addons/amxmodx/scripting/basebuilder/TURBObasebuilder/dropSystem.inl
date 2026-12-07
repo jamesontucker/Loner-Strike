@@ -77,7 +77,7 @@ public addFinalExp(id){
 	id -= TASK_ADDEXP;
 	
 	if (userExpShow[id] >= 500.0)
-		chatPrint(0, PREFIX_LINE, "Gracz^3 %s^1 mial^4 %0.2f EXP'a^1 na liczniku!", userName[id], userExpShow[id]);
+		chatPrint(0, PREFIX_LINE, "Player^3 %s^1 had^4 %0.2f XP^1 on the counter!", userName[id], userExpShow[id]);
 	
 	addExp(id, userExpShow[id]);
 	userExpShow[id] = 0.0;
@@ -175,7 +175,7 @@ public addFinalNugget(id){
 	id -= TASK_ADDNUGGET;
 	
 	if (userNuggetShow[id] >= 750)
-		chatPrint(0, PREFIX_LINE, "Gracz^3 %s^1 mial^4 %d Brylek^1 na liczniku!", userName[id], userNuggetShow[id]);
+		chatPrint(0, PREFIX_LINE, "Player^3 %s^1 had^4 %d nuggets^1 on the counter!", userName[id], userNuggetShow[id]);
 	
 	
 	addNugget(id, userNuggetShow[id]);
@@ -214,7 +214,7 @@ public addFinalBone(id){
 	id -= TASK_ADDBONE;
 
 	if (userBoneShow[id] >= 50)
-		chatPrint(0, PREFIX_LINE, "Gracz^3 %s^1 mial^4 %d Kosci^1 na liczniku!", userName[id], userBoneShow[id]);
+		chatPrint(0, PREFIX_LINE, "Player^3 %s^1 had^4 %d bones^1 on the counter!", userName[id], userBoneShow[id]);
 	
 	
 	addBone(id, userBoneShow[id]);
@@ -233,10 +233,10 @@ public addLevel(id, Float:Exp){
 		userExp[id] -= needXp(id, userLevel[id]);
 		if( userLevel[id] < MAXLVL ){
 			userLevel[id] ++;
-			chatPrint(0, PREFIX_LINE, "Gracz^3 %s^1 wbil^3 %d^1 lv.^3 [^4 Postac^3 ]", userName[id] , userLevel[id]);
+			chatPrint(0, PREFIX_LINE, "Player^3 %s^1 reached^3 %d^1 lv.^3 [^4 Player^3 ]", userName[id] , userLevel[id]);
 
 		} else {
-			chatPrint(id, PREFIX_LINE, "Posiadasz^4 maksymalny Lv.^1 otrzymales w nagrode^3 + 1 secret Point");
+			chatPrint(id, PREFIX_LINE, "You're at the^4 top level^1, your reward is^3 + 1 secret point");
 			userSecretPoint[id] ++;	
 		}
 	}
@@ -254,9 +254,9 @@ public addLevelClass(id, Float:Exp){
 		
 		if( userHumanLevel[id][class] < MAXLVLCLASS ){
 			userHumanLevel[id][class] ++;
-			chatPrint(0, PREFIX_LINE, "Gracz^3 %s^1 wbil^3 %d^1 lv.^3 [^4 %s^3 ]", userName[id] , userHumanLevel[id][class], classesHuman[class][0]);
+			chatPrint(0, PREFIX_LINE, "Player^3 %s^1 reached^3 %d^1 lv.^3 [^4 %s^3 ]", userName[id] , userHumanLevel[id][class], classesHuman[class][0]);
 		}else {
-			chatPrint(id, PREFIX_LINE, "Posiadasz^4 maksymalny Lv.^1 na klasie^3 %s^1 otrzymales w nagrode^3 + 1 secret Point^4 ", classesHuman[class][0]);
+			chatPrint(id, PREFIX_LINE, "You're at the^4 top level^1 with the class^3 %s^1, your reward is^3 + 1 secret point^4 ", classesHuman[class][0]);
 			userSecretPoint[id] ++;
 			
 		}

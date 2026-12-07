@@ -153,7 +153,7 @@
     "addon-hook": "Rampino: assegna un tasto a +hook e vola per la mappa",
     "addon-parachute": "Paracadute: tieni premuto salto mentre cadi (o un tasto assegnato a +parachute) per scendere planando; i bot aprono il loro nelle cadute lunghe",
     "addon-roundmusic": "La classica musica da pub per la squadra vincente a fine round (metti i tuoi mp3 in sound/roundsound)",
-    "mode-basebuilder": "Gli umani costruiscono una base con dei blocchi, poi vengono liberati gli zombie (i menu sono in polacco)",
+    "mode-basebuilder": "Gli umani costruiscono una base con dei blocchi, poi vengono liberati gli zombie",
     "mode-deathrun": "Un giocatore attiva le trappole, tutti gli altri corrono il percorso (anche i bot attivano le trappole)",
     "mode-gungame": "Gun Game: sali attraverso tutte le armi facendo kill; vince chi arriva per primo al livello del coltello (tutti contro tutti, squadre con un livello condiviso, o due squadre dove ognuno sale da solo)",
     "mode-hns": "Nascondino: i Terroristi si nascondono con le granate, i CT li cacciano col coltello; le squadre si scambiano quando vincono i cercatori",

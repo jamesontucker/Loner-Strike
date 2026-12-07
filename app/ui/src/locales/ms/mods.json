@@ -153,7 +153,7 @@
     "addon-hook": "Grappling hook - bind satu kekunci ke +hook dan berayun keliling map",
     "addon-parachute": "Payung terjun - tahan lompat semasa jatuh (atau kekunci yang di-bind ke +parachute) untuk melayang turun; bot buka payung mereka bila jatuh jauh",
     "addon-roundmusic": "Muzik klasik gaya server awam untuk pasukan yang menang di hujung round (letak mp3 anda sendiri dalam sound/roundsound)",
-    "mode-basebuilder": "Manusia bina base dari blok, kemudian zombie dilepaskan (menu dalam bahasa Poland)",
+    "mode-basebuilder": "Manusia bina base dari blok, kemudian zombie dilepaskan",
     "mode-deathrun": "Seorang pemain picu perangkap, semua yang lain lari melalui laluan (bot pun tekan perangkap)",
     "mode-gungame": "Gun Game - naik melalui setiap senjata dengan dapat kill; yang pertama sampai tahap pisau menang (semua lawan semua, pasukan berkongsi tahap, atau dua pasukan di mana setiap orang naik tahap sendiri)",
     "mode-hns": "Hide and Seek: Terrorist menyorok dengan grenade, CT memburu dengan pisau; pasukan bertukar bila pencari menang",

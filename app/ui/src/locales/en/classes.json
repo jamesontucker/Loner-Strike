@@ -262,7 +262,13 @@
     "teamFor": "Who may pick {{name}}",
     "reset": "Take all out",
     "title": "How a mode gives out classes",
-    "mode": "Mode"
+    "mode": "Mode",
+    "list": "Modes",
+    "nothing": "No classes in this mode.",
+    "how": "Players say /class to pick one of these.",
+    "add": "Add classes…",
+    "addTo": "Classes in {{mode}}",
+    "takeOut": "Take out {{name}}"
   },
   "send": {
     "title": "Send my classes to…",
@@ -605,5 +611,11 @@
   "done": "Done",
   "keptOnSave": "Press Save to keep the changes.",
   "saveShare": "Save and share…",
-  "saveSend": "Save and send to servers…"
+  "saveSend": "Save and send to servers…",
+  "part": {
+    "label": "Part",
+    "classes": "Classes",
+    "modes": "Modes"
+  },
+  "whatIsIt": "A class is off until you add it to a mode, yours or the game's."
 }

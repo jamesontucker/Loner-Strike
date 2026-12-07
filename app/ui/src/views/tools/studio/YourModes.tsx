@@ -3,6 +3,7 @@
 // game and Delete are in its small menu (Delete asks first, in StudioPage's removeGraph). With
 // more than a handful, a search box and a sort (last edited, newest first; or name).
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useNav } from "../../../store";
 import type { GraphInfo } from "./studioApi";
 import { fmtDate, tr } from "../../../i18n";
 
@@ -32,14 +33,34 @@ export function shownModes(list: GraphInfo[], find: string, sort: Sort): GraphIn
   return list.filter(hit).sort(by);
 }
 
-export function YourModes({ list, onOpen, onUninstall, onDelete }: { list: GraphInfo[]; onOpen: (g: GraphInfo) => void; onUninstall: (g: GraphInfo) => void; onDelete: (g: GraphInfo) => void }) {
+/** Opens a weapon in Weapon Studio. */
+const toWeapon = (g: GraphInfo) => useNav.getState().go("tools", `weapons:${g.weapon}`);
+
+/** Your modes, then the weapons' logic graphs under a heading of their own: those aren't modes. */
+export function YourGraphs({ list, none, ...on }: { list: GraphInfo[]; /** said when there's no mode yet */ none: string; onOpen: (g: GraphInfo) => void; onUninstall: (g: GraphInfo) => void; onDelete: (g: GraphInfo) => void }) {
+  const modes = list.filter((g) => !g.weapon), logic = list.filter((g) => g.weapon);
+  return (
+    <>
+      {modes.length ? <YourModes list={modes} {...on} /> : <p className="st-muted">{none}</p>}
+      {logic.length > 0 && (
+        <section aria-label={tr("studio:yourModes.weaponLogic")} data-testid="studio-weapon-graphs">
+          <h3 className="st-start-head">{tr("studio:yourModes.weaponLogic")}</h3>
+          <p className="st-muted">{tr("studio:yourModes.weaponLogicNote")}</p>
+          <YourModes list={logic} {...on} />
+        </section>
+      )}
+    </>
+  );
+}
+
+function YourModes({ list, onOpen, onUninstall, onDelete }: { list: GraphInfo[]; onOpen: (g: GraphInfo) => void; onUninstall: (g: GraphInfo) => void; onDelete: (g: GraphInfo) => void }) {
   const [find, setFind] = useState("");
   const [sort, setSort] = useState<Sort>("edited");
   const [menu, setMenu] = useState("");
   const many = list.length > FIND_ABOVE;
   const shown = useMemo(() => shownModes(list, many ? find : "", sort), [list, find, sort, many]);
   return (
-    <div className="st-your-modes" data-testid="studio-your-modes">
+    <div className="st-your-modes" data-testid={list[0]?.weapon ? undefined : "studio-your-modes"}>
       {many && (
         <div className="st-your-tools">
           <input className="search" type="search" placeholder={tr("studio:yourModes.findAMode")} aria-label={tr("studio:yourModes.findAMode")} value={find} onChange={(e) => setFind(e.target.value)} />
@@ -66,6 +87,7 @@ export function YourModes({ list, onOpen, onUninstall, onDelete }: { list: Graph
                 <span className="st-muted st-mode-what">{g.damaged ? tr("studio:yourModes.thisFileIsDamaged") : g.description || tr("studio:yourModes.nodes", { count: g.nodes ?? 0 })}</span>
                 <span className="st-mode-foot">
                   <span className="st-muted">{edited(g.modified)}</span>
+                  {g.weapon && <span className="st-tag weapon">{tr("studio:yourModes.forWeapon", { name: g.weapon })}</span>}
                   {g.installed && <span className="st-tag">{tr("studio:yourModes.installed")}</span>}
                 </span>
               </button>
@@ -102,6 +124,11 @@ function ModeMenu({ g, open, setOpen, onUninstall, onDelete }: { g: GraphInfo; o
       </button>
       {open && (
         <div className="st-mode-menu" role="menu" aria-label={`${g.name}`}>
+          {g.weapon && (
+            <button type="button" role="menuitem" onClick={pick(toWeapon)}>
+              {tr("studio:yourModes.openWeapon")}
+            </button>
+          )}
           {g.installed && (
             <button type="button" role="menuitem" onClick={pick(onUninstall)}>
               {tr("studio:yourModes.removeFromGame")}

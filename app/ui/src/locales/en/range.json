@@ -253,5 +253,7 @@
     }
   },
   "inGame": "In the game too",
-  "showHere": "Shown here, not in the game"
+  "showHere": "Shown here, not in the game",
+  "mute": "Mute the sounds",
+  "unmute": "Turn the sounds on"
 }

@@ -153,7 +153,7 @@
     "addon-hook": "Ilmoq (hook) — tugmaga +hook buyrug‘ini bog‘lab, karta bo‘ylab uching",
     "addon-parachute": "Parashyut — tushayotganda sakrashni (yoki +parachute bog‘langan tugmani) bosib turing va sekin tushing; botlar uzoq yiqilishda o‘zinikini ochadi",
     "addon-roundmusic": "Raund oxirida g‘olib jamoa uchun klassik pablik uslubidagi musiqa (o‘z mp3 fayllaringizni sound/roundsound jildiga tashlang)",
-    "mode-basebuilder": "Odamlar bloklardan baza quradi, so‘ng zombilar qo‘yib yuboriladi (menyular polyak tilida)",
+    "mode-basebuilder": "Odamlar bloklardan baza quradi, so‘ng zombilar qo‘yib yuboriladi",
     "mode-deathrun": "Bitta o‘yinchi tuzoqlarni ishga tushiradi, qolganlar yo‘lakdan yuguradi (botlar ham tuzoqlarni bosadi)",
     "mode-gungame": "Gun Game — fraglar orqali har bir quroldan o‘ting; pichoq darajasiga birinchi yetgan yutadi (hamma hammaga qarshi, darajani bo‘lishadigan jamoalar yoki har kim o‘zi daraja oshiradigan ikki jamoa)",
     "mode-hns": "Berkinmachoq: terroristlar granatalar bilan yashirinadi, CT ularni pichoq bilan ovlaydi; izlovchilar yutsa, jamoalar almashadi",

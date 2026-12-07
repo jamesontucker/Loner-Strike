@@ -153,7 +153,7 @@
     "addon-hook": "Hak z liną – zbinduj +hook pod klawisz i lataj po mapie",
     "addon-parachute": "Spadochron – trzymaj skok podczas spadania (albo klawisz z +parachute), żeby powoli opadać; boty otwierają swój przy długich upadkach",
     "addon-roundmusic": "Klasyczna muzyka jak z publicznych serwerów dla wygranej drużyny na koniec rundy (własne mp3 wrzuć do sound/roundsound)",
-    "mode-basebuilder": "Ludzie budują bazę z bloków, potem wypuszczane są zombie (menu są po polsku)",
+    "mode-basebuilder": "Ludzie budują bazę z bloków, potem wypuszczane są zombie",
     "mode-deathrun": "Jeden gracz odpala pułapki, reszta biegnie trasę (boty też odpalają pułapki)",
     "mode-gungame": "Gun Game – przejdź przez każdą broń, zdobywając fragi; wygrywa pierwszy, kto dojdzie do noża (każdy na każdego, drużyny ze wspólnym poziomem albo dwie drużyny, w których każdy awansuje sam)",
     "mode-hns": "Chowany: Terroryści chowają się z granatami, CT polują na nich z nożami; gdy szukający wygrają, drużyny się zamieniają",

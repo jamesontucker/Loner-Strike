@@ -153,7 +153,7 @@
     "addon-hook": "Änterhake – bind en tangent till +hook och svinga dig runt banan",
     "addon-parachute": "Fallskärm – håll inne hopp medan du faller (eller en tangent bunden till +parachute) för att sväva ner; bottarna öppnar sina vid långa fall",
     "addon-roundmusic": "Klassisk pubservermusik för det vinnande laget vid rondslut (lägg dina egna mp3-filer i sound/roundsound)",
-    "mode-basebuilder": "Människorna bygger en bas av block, sedan släpps zombierna ut (menyerna är på polska)",
+    "mode-basebuilder": "Människorna bygger en bas av block, sedan släpps zombierna ut",
     "mode-deathrun": "En spelare utlöser fällorna, alla andra springer banan (bottarna trycker också på fällor)",
     "mode-gungame": "Gun Game – klättra genom alla vapen genom att få kills; först till knivnivån vinner (alla mot alla, lag som delar nivå, eller två lag där alla levlar själva)",
     "mode-hns": "Kurragömma: terroristerna gömmer sig med granater, CT jagar dem med knivar; lagen byter när sökarna vinner",

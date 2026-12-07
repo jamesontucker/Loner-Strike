@@ -3,6 +3,7 @@
 // server's schema (tests/weapons-layer.schema.json mirrors weaponlayer.rs `schema`), so it runs
 // with Vite alone. Screenshots in test-results/ at both window sizes.
 import { expect, test, type Page, type Route } from "@playwright/test";
+import { openSections } from "./studio-fakes";
 import { fakeModels } from "./range-models";
 import schema from "./weapons-layer.schema.json" with { type: "json" };
 
@@ -21,6 +22,7 @@ export const WEAPONS = [
 ];
 
 test.beforeEach(async ({ page }) => {
+  await openSections(page);
   await page.route("**/api/**", (r) => json(r, {}));
   await page.route("**/api/tools/weapons", (r) =>
     json(r, {

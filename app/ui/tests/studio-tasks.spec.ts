@@ -114,7 +114,8 @@ test("someone can't pick it: the reasons, in a line and one by one", async ({ pa
   await expect(page.getByText("CTs can pick it in Deathmatch.")).toBeVisible();
   await page.getByText("Someone can't pick it?").click();
   const list = page.locator(".cl-checks");
-  for (const t of ["It's on in Deathmatch.", "It's saved.", "Only CTs can pick it.", "Only 2 players on each team can have it.", "Your running game gets it with the next map.", "say /class"]) await expect(list).toContainText(t);
+  for (const t of ["It's on in Deathmatch.", "It's saved.", "Only CTs can pick it.", "Only 2 players on each team can have it.", "Your running game gets it with the next map."]) await expect(list).toContainText(t);
+  await expect(page.locator(".cl-note").filter({ hasText: "/class" }).first()).toBeVisible();
 });
 
 test("a first gun from one of the game's", async ({ page }) => {
@@ -125,7 +126,7 @@ test("a first gun from one of the game's", async ({ page }) => {
   await expect(page.getByRole("option", { name: /My AWP/ })).toBeVisible();
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect.poll(() => sent.weapons.length).toBe(1);
-  expect((sent.weapons[0].weapons as unknown[])[0]).toMatchObject({ name: "my_awp", display: "My AWP", base: "awp", class: "sniper", damage: 115, clip: 10, zoom: 2, projectile: "none" });
+  expect((sent.weapons[0].weapons as unknown[])[0]).toMatchObject({ name: "my_awp", display: "My AWP", base: "auto", class: "sniper", damage: 115, clip: 10, zoom: 2, projectile: "none" });
 });
 
 test("chain lightning: every link's beam is drawn, whatever the hit effects", async ({ page }) => {

@@ -153,7 +153,7 @@
     "addon-hook": "Grappling hook - mag-bind ng key sa +hook at mag-swing sa buong map",
     "addon-parachute": "Parachute - i-hold ang jump habang nahuhulog (o key na naka-bind sa +parachute) para dahan-dahang bumaba; binubuksan din ng mga bot ang sa kanila sa mahabang bagsak",
     "addon-roundmusic": "Classic na pub-style music para sa nanalong team sa dulo ng round (ilagay ang sarili mong mp3 sa sound/roundsound)",
-    "mode-basebuilder": "Gumagawa ng base mula sa mga block ang mga tao, tapos pakakawalan ang mga zombie (Polish ang mga menu)",
+    "mode-basebuilder": "Gumagawa ng base mula sa mga block ang mga tao, tapos pakakawalan ang mga zombie",
     "mode-deathrun": "Isang player ang nagpapagana ng mga bitag, tumatakbo sa course ang lahat ng iba (pumipindot din ng bitag ang mga bot)",
     "mode-gungame": "Gun Game - akyatin ang bawat armas sa pagkuha ng kill; panalo ang unang makaabot sa knife level (free-for-all, team na magkapareho ng level, o dalawang team na kanya-kanyang level)",
     "mode-hns": "Taguan: nagtatago ang mga Terrorist na may granada, hinahanap sila ng mga CT gamit ang knife; nagpapalit ang team kapag nanalo ang mga naghahanap",

@@ -252,13 +252,16 @@ test("a mode's class list: which classes, who may pick each, how players get one
   await expect(line).toContainText("(once you save)");
   await expect(page.locator(".tl-actionbar")).toContainText("Unsaved changes");
   await page.getByRole("button", { name: "Change how Classic gives out classes" }).click();
-  const sheet = page.getByRole("dialog");
-  await sheet.getByRole("checkbox", { name: "Tank in this mode" }).check();
+  // its whole list, on the Modes tab
+  const sheet = page.getByTestId("studio-modes");
+  await sheet.getByRole("button", { name: "Add classes…" }).click();
+  await page.getByRole("dialog").getByRole("checkbox", { name: "Tank" }).check();
+  await page.getByRole("dialog").getByRole("button", { name: "Done" }).click();
   await sheet.getByRole("combobox", { name: "Who may pick Scout" }).selectOption("t");
   await sheet.getByRole("button", { name: "By team" }).click();
   await sheet.getByRole("button", { name: "Each round" }).click();
   await page.screenshot({ path: info.outputPath("classes-modes.png") });
-  await sheet.getByRole("button", { name: "Done" }).click();
+  await page.locator(".tools-crumbs").getByRole("button", { name: "Back" }).click();
   await expect(page.locator(".cl-on li")).toContainText("Only Terrorists in this mode.");
   expect(seen.modes).toEqual([]);
   await page.getByRole("button", { name: "Save", exact: true }).click();

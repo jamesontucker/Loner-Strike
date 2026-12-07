@@ -128,6 +128,7 @@ new const SETTINGS[][SettingData] =
 	{ "gm_botlang_other",   "Their language",   "", "", CAT_BOT, SC_GLOBAL, "" },
 	{ "gm_botchat_deadchat", "Dead bots' chat", "1 0",                      "Everyone sees it|Only the dead",      CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_botchat_stop",    "Bots stop to type", "1 0",                     "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
+	{ "gm_voice_heard",     "Show what voice heard", "1 0",                 "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_hb_reaction",     "Human reaction times", "1 0",                  "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_hb_aim",          "Human aim & bursts", "1 0",                    "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_hb_mistakes",     "Bot mistakes",     "1 0",                      "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
@@ -6499,6 +6500,25 @@ public ev_death()
 		kesc, kteam, vesc, vteam, weapon, hs))
 }
 
+// A password typed into chat after a mode's account command ("/login secret", Base Builder's):
+// the command alone is kept
+hide_password(msg[])
+{
+	if (msg[0] != '/' && msg[0] != '!')
+		return
+	static const CMDS[][] = { "login", "password", "register", "account", "haslo", "konto", "zaloguj", "zarejestruj" }
+	for (new i = 0; i < sizeof CMDS; i++)
+	{
+		// (the longest match isn't needed: anything run onto the word goes too, as "/loginsecret" works there)
+		new l = strlen(CMDS[i])
+		if (equali(msg[1], CMDS[i], l))
+		{
+			msg[1 + l] = 0
+			return
+		}
+	}
+}
+
 public hook_say(id)
 {
 	new msg[128], cmd[12], name[32], esc[160], nesc[64], team[6]
@@ -6513,6 +6533,7 @@ public hook_say(id)
 		return PLUGIN_CONTINUE
 	read_argv(0, cmd, charsmax(cmd))
 	get_user_name(id, name, charsmax(name))
+	hide_password(msg)
 	json_escape(msg, esc, charsmax(esc))
 	json_escape(name, nesc, charsmax(nesc))
 	team_code(id, team, charsmax(team))

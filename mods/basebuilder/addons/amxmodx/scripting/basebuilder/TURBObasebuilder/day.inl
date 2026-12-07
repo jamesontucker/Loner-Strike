@@ -18,12 +18,12 @@ public data(id){
 	if(userLastDay[id] != month){
 		new ran = random(100) * ( userLevel[id] == 0 ? userLevel[id]+1 :userLevel[id] + 1 ) * 2;
 		userNugget[id] += ran;
-		chatPrint(id, PREFIX_LINE, "Otrzymales darmowe %s Brylek", formatNumber(ran));
+		chatPrint(id, PREFIX_LINE, "You got %s free nuggets", formatNumber(ran));
 		userLastDay[id] = month;
 	
-	} else chatPrint(id, PREFIX_LINE, "Odebrales juz swoje darmowe brylki!");	
+	} else chatPrint(id, PREFIX_LINE, "You've already taken your free nuggets!");	
 	
-	chatPrint(id, PREFIX_NONE, "^3Nastepna nagroda w kolejnym miesiacu");	
+	chatPrint(id, PREFIX_NONE, "^3The next reward is next month");	
 	
 }
 /* AMXX-Studio Notes - DO NOT MODIFY BELOW HERE

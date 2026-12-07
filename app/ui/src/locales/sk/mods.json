@@ -153,7 +153,7 @@
     "addon-hook": "Hák - nabinduj kláves na +hook a lietaj po mape",
     "addon-parachute": "Padák - pri páde drž skok (alebo kláves nabindovaný na +parachute) a plachti dole; boti si ho otvárajú pri dlhých pádoch",
     "addon-roundmusic": "Klasická hudba ako na pub serveroch pre víťazný tím na konci kola (vlastné mp3 daj do sound/roundsound)",
-    "mode-basebuilder": "Ľudia postavia základňu z blokov, potom sa vypustia zombie (menu sú po poľsky)",
+    "mode-basebuilder": "Ľudia postavia základňu z blokov, potom sa vypustia zombie",
     "mode-deathrun": "Jeden hráč spúšťa pasce, všetci ostatní bežia trať (boti pasce tiež stláčajú)",
     "mode-gungame": "Gun Game - prejdi všetky zbrane cez fragy; vyhráva, kto prvý dôjde na úroveň noža (každý sám za seba, tímy so spoločnou úrovňou alebo dva tímy, kde každý postupuje sám)",
     "mode-hns": "Schovávačka: teroristi sa skrývajú s granátmi, CT ich lovia s nožmi; keď hľadači vyhrajú, tímy sa vymenia",

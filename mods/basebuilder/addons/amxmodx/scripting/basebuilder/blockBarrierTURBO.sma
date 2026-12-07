@@ -64,9 +64,12 @@ public plugin_init() {
 	//register_touch("blockBarrier", "func_wall", "checkBarrier")
 	register_clcmd("bb_barrier", "barrierSize")
 	register_clcmd("bariera", "barieraRead")
+	register_clcmd("Barrier_name", "barieraRead")
 	register_clcmd("jednostka", "moveRead")
+	register_clcmd("Barrier_step", "moveRead")
 	register_forward(FM_Touch, "fwd_touch")
 	register_clcmd("Wartosc_Koloru", "readColor")
+	register_clcmd("Barrier_color", "readColor")
 
 	
 	register_forward(FM_TraceLine, "fwTraceLine", 1);
@@ -119,7 +122,7 @@ public saveBarrier(id){
 			
 		}
 		fclose(file)
-		ColorChat(id, GREEN, "%s Zapisano Bariery", PREFIX)
+		ColorChat(id, GREEN, "%s Barriers saved", PREFIX)
 		
 
 	}
@@ -261,7 +264,7 @@ public fwd_touch(toucher, touched){
 			new Float:fOrigin[3]
 			entity_get_vector(touched, EV_VEC_vuser4, fOrigin)
 			if( fOrigin[0] != 0.0 || fOrigin[1] != 0.0 || fOrigin[2] != 0.0 ){
-				ColorChat(getLastMover(touched), GREEN, "---^x01 Klocek cofniety!^x04 |^x01 Nie wsadzaj klocka w bariere!^x04 ---")
+				ColorChat(getLastMover(touched), GREEN, "---^x01 Block put back!^x04 |^x01 Don't put blocks in the barrier!^x04 ---")
 				entity_set_origin(touched, fOrigin)
 			}else{
 				//bb_set_claimed(getOwner(touched), bb_get_claimed(getOwner(touched))-1)
@@ -330,7 +333,7 @@ public barieraRead(id){
 	if( !isBarrier(ent) ){
 		return PLUGIN_CONTINUE
 	}
-	ColorChat(id, GREEN, "%s Zminiono nazwe na:^x04 %s", PREFIX, szArg)
+	ColorChat(id, GREEN, "%s The name is now:^x04 %s", PREFIX, szArg)
 	set_pev(ent, pev_targetname, szArg)
 	return PLUGIN_CONTINUE
 		
@@ -340,7 +343,7 @@ public moveRead(id){
 	read_argv(1, szArg, sizeof(szArg))
 	remove_quotes(szArg)	
 	userMoveFor[id]=floatabs(str_to_float(szArg))
-	ColorChat(id, GREEN, "%s Zmieniles jednostke na:^x04 %0.1f", PREFIX, userMoveFor[id])		
+	ColorChat(id, GREEN, "%s The step is now:^x04 %0.1f", PREFIX, userMoveFor[id])		
 }
 public setColors(id){
 	new ent = gBarriers[gBarrier[id]]
@@ -350,7 +353,7 @@ public setColors(id){
 	pev(ent, pev_iuser2, 0)
 	pev(ent, pev_iuser3, 0)
 	gBarrierColorOffset[id]=0;
-	client_cmd(id, "messagemode Wartosc_Koloru")
+	client_cmd(id, "messagemode Barrier_color")
 }
 public readColor(id){
 	new ent = gBarriers[gBarrier[id]]
@@ -367,11 +370,11 @@ public readColor(id){
 	switch(gBarrierColorOffset[id]){
 		case 0:{
 			set_pev(ent, pev_iuser1, color)
-			client_cmd(id, "messagemode Wartosc_Koloru")
+			client_cmd(id, "messagemode Barrier_color")
 		}
 		case 1:{
 			set_pev(ent, pev_iuser2, color)			
-			client_cmd(id, "messagemode Wartosc_Koloru")
+			client_cmd(id, "messagemode Barrier_color")
 		}
 		case 2:{
 			set_pev(ent, pev_iuser3, color)			
@@ -387,16 +390,16 @@ public barrierSize(id){
 		return PLUGIN_CONTINUE
 	new gText[356], ilen=0
 	
-	ilen += format(gText[ilen], sizeof(gText)-ilen-1, "\r[BaseBuilder]\y Barriera")
-	ilen += format(gText[ilen], sizeof(gText)-ilen-1, "^n\r1.\w Zmien Rozmiar")
-	ilen += format(gText[ilen], sizeof(gText)-ilen-1, "^n\r2.\w Przesuwanie")
+	ilen += format(gText[ilen], sizeof(gText)-ilen-1, "\r[BaseBuilder]\y Barrier")
+	ilen += format(gText[ilen], sizeof(gText)-ilen-1, "^n\r1.\w Change the size")
+	ilen += format(gText[ilen], sizeof(gText)-ilen-1, "^n\r2.\w Move it")
 	
 	new ent = gBarriers[gBarrier[id]]
 	if( isBarrier(ent) ){
 		new szTargetName[LENNAME]
 		pev(ent, pev_targetname, szTargetName, sizeof(szTargetName))
-		ilen += format(gText[ilen], sizeof(gText)-ilen-1, "^n\r3.\w Nazwa:\y %s", szTargetName)
-	}else ilen += format(gText[ilen], sizeof(gText)-ilen-1, "^n\r3.\w Nazwa:\y Nie wybrano")
+		ilen += format(gText[ilen], sizeof(gText)-ilen-1, "^n\r3.\w Name:\y %s", szTargetName)
+	}else ilen += format(gText[ilen], sizeof(gText)-ilen-1, "^n\r3.\w Name:\y none chosen")
 	
 	
 	new numBarrier=0;
@@ -405,23 +408,23 @@ public barrierSize(id){
 			continue;
 		numBarrier++
 	}
-	ilen += format(gText[ilen], sizeof(gText)-ilen-1, "^n\r4.\w Lista Barrier:\y #%d/%d", numBarrier, MAXNUM)
+	ilen += format(gText[ilen], sizeof(gText)-ilen-1, "^n\r4.\w Barriers:\y #%d/%d", numBarrier, MAXNUM)
 		
 	
 	if( isBarrier(ent) )
-		ilen += format(gText[ilen], sizeof(gText)-ilen-1, "^n\r5.\w Zmien rodzaj barriery:\y %s", entity_get_int(ent, EV_INT_solid) == SOLID_TRIGGER ? "SOLID_NOT" : "SOLID_BBOX")		
-	else ilen += format(gText[ilen], sizeof(gText)-ilen-1, "^n\d5. Zmien rodzaj barriery: NONE");
-	ilen += format( gText[ilen], sizeof(gText)-ilen-1, "^n\r6.\w Zapisz/Wczytaj")	
+		ilen += format(gText[ilen], sizeof(gText)-ilen-1, "^n\r5.\w Kind of barrier:\y %s", entity_get_int(ent, EV_INT_solid) == SOLID_TRIGGER ? "SOLID_NOT" : "SOLID_BBOX")		
+	else ilen += format(gText[ilen], sizeof(gText)-ilen-1, "^n\d5. Kind of barrier: NONE");
+	ilen += format( gText[ilen], sizeof(gText)-ilen-1, "^n\r6.\w Save/load")	
 	if( isBarrier(ent) ){
-		ilen += format( gText[ilen], sizeof(gText)-ilen-1, "^n\r7.\w Kolor: [\r%d %d %d\w]", pev(ent, pev_iuser1), pev(ent, pev_iuser2), pev(ent, pev_iuser3))	
-	}else ilen += format( gText[ilen], sizeof(gText)-ilen-1, "^n\d7. Kolor")
+		ilen += format( gText[ilen], sizeof(gText)-ilen-1, "^n\r7.\w Color: [\r%d %d %d\w]", pev(ent, pev_iuser1), pev(ent, pev_iuser2), pev(ent, pev_iuser3))	
+	}else ilen += format( gText[ilen], sizeof(gText)-ilen-1, "^n\d7. Color")
 	if( isBarrier(ent) ){
 		new szTargetName[LENNAME]
 		pev(ent, pev_targetname, szTargetName, sizeof(szTargetName))
-		ilen += format( gText[ilen], sizeof(gText)-ilen-1, "^n\r8.\w Usun:\y %s",szTargetName)			
-	}else ilen += format( gText[ilen], sizeof(gText)-ilen-1, "^n\d8. Usun:\y Nie wybrano")	
-	ilen += format( gText[ilen], sizeof(gText)-ilen-1, "^n\r9.\w Jednostka:\y %0.1f", userMoveFor[id])	
-	ilen += format( gText[ilen], sizeof(gText)-ilen-1, "^n^n\r0.\w Wyjdz")
+		ilen += format( gText[ilen], sizeof(gText)-ilen-1, "^n\r8.\w Remove:\y %s",szTargetName)			
+	}else ilen += format( gText[ilen], sizeof(gText)-ilen-1, "^n\d8. Remove:\y none chosen")	
+	ilen += format( gText[ilen], sizeof(gText)-ilen-1, "^n\r9.\w Step:\y %0.1f", userMoveFor[id])	
+	ilen += format( gText[ilen], sizeof(gText)-ilen-1, "^n^n\r0.\w Exit")
 	show_menu(id, B1 | B2 | B3 | B4 | B5 | B6 | B7 | B8 | B9 | B0, gText, -1, "barrierSize")	
 	return PLUGIN_CONTINUE
 }
@@ -435,7 +438,7 @@ public barrierSize_2(id, item){
 			menuMove(id)
 		}
 		case 2:{
-			client_cmd(id, "messagemode bariera")
+			client_cmd(id, "messagemode Barrier_name")
 			barrierSize(id)
 		}
 		case 3:{
@@ -496,7 +499,7 @@ public barrierSize_2(id, item){
 			barrierSize(id)
 		}
 		case 8:{
-			client_cmd(id, "messagemode jednostka")
+			client_cmd(id, "messagemode Barrier_step")
 			barrierSize(id)
 		}
 		
@@ -505,10 +508,10 @@ public barrierSize_2(id, item){
 }
 public saveLoadMenu(id){
 	new gText[128]
-	new menu = menu_create("Wybierz akcje:", "saveLoadMenu_2")
+	new menu = menu_create("Choose:", "saveLoadMenu_2")
 	
-	menu_additem(menu, "Zapisz")
-	menu_additem(menu, "Wczytaj")
+	menu_additem(menu, "Save")
+	menu_additem(menu, "Load")
 	
 	new numBarrier=0;
 	for( new i = 0; i<MAXNUM; i++){
@@ -517,7 +520,7 @@ public saveLoadMenu(id){
 		numBarrier++
 	}
 	
-	format(gText, sizeof(gText), "%sDodaj Barriere",numBarrier == MAXNUM?"\d":"\w")		
+	format(gText, sizeof(gText), "%sAdd a barrier",numBarrier == MAXNUM?"\d":"\w")		
 	menu_additem(menu, gText)
 	
 	menu_display(id, menu, 0)
@@ -547,7 +550,7 @@ public saveLoadMenu_2(id,menu,item){
 			}
 			loadBarrier()
 			
-			ColorChat(id, GREEN, "%s Wczytano Bariery", PREFIX)
+			ColorChat(id, GREEN, "%s Barriers loaded", PREFIX)
 			
 			barrierSize(id)
 		}
@@ -577,14 +580,14 @@ public saveLoadMenu_2(id,menu,item){
 }
 public menuListBarrier(id){
 	new gText[128]
-	new menu=menu_create("\r[BaseBuilder]\y Bariery", "menuListBarrier_2")
+	new menu=menu_create("\r[BaseBuilder]\y Barriers", "menuListBarrier_2")
 	for( new i = 0,x=0; i<MAXNUM; i ++ ){
 		new ent = gBarriers[i]
 		if( !isBarrier(ent) )
 			continue;
 		new szTargetName[LENNAME]
 		pev(ent, pev_targetname, szTargetName, sizeof(szTargetName) )
-		format(gText, sizeof(gText), "Bariera:\y %s | #%d", szTargetName, ent)
+		format(gText, sizeof(gText), "Barrier:\y %s | #%d", szTargetName, ent)
 		menu_additem(menu, gText)
 		userListBarrier[id][x++]=i;
 	}
@@ -628,7 +631,7 @@ public createBarrier(Float:fOrigin[3], Float:fSizeMin[3], Float:fSizeMax[3], typ
 	}
 	changeSize(ent, fSizeMin, fSizeMax)
 	entity_set_origin(ent, fOrigin)
-	entity_set_string(ent, EV_SZ_targetname, "Nowa Bariera")
+	entity_set_string(ent, EV_SZ_targetname, "New barrier")
 	
 	set_pev(ent, pev_iuser1, 50)
 	set_pev(ent, pev_iuser2, 150)
@@ -645,24 +648,24 @@ public menuCreateBarrier(id){
 	croshh[id] = true;
 	new gText[512];
 	new iLen = 0
-	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "\d[Pozycja 1]:^t^t\rX\d (\y%d\d)^t^t^t^t\rY\d (\y%d\d)^t^t^t^t\rZ\d (\y%d\d)^n", floatround(userBuildBarrierOrigin[id][1][0]), floatround(userBuildBarrierOrigin[id][1][1]), floatround(userBuildBarrierOrigin[id][1][2]));
+	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "\d[Position 1]:^t^t\rX\d (\y%d\d)^t^t^t^t\rY\d (\y%d\d)^t^t^t^t\rZ\d (\y%d\d)^n", floatround(userBuildBarrierOrigin[id][1][0]), floatround(userBuildBarrierOrigin[id][1][1]), floatround(userBuildBarrierOrigin[id][1][2]));
 
-	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "\d[Pozycja 2]:^t^t\rX\d (\y%d\d)^t^t^t^t\rY\d (\y%d\d)^t^t^t^t\rZ\d (\y%d\d)", floatround(userBuildBarrierOrigin[id][0][0]), floatround(userBuildBarrierOrigin[id][0][1]), floatround(userBuildBarrierOrigin[id][0][2]));
+	iLen += format(gText[iLen], sizeof(gText)-1-iLen, "\d[Position 2]:^t^t\rX\d (\y%d\d)^t^t^t^t\rY\d (\y%d\d)^t^t^t^t\rZ\d (\y%d\d)", floatround(userBuildBarrierOrigin[id][0][0]), floatround(userBuildBarrierOrigin[id][0][1]), floatround(userBuildBarrierOrigin[id][0][2]));
 	
 	new menu = menu_create(gText, "menuCreateBarrier_2");
 
-	menu_additem(menu, "\wZaznacz pozycje\d (\r 1 - Celownik\d )")
-	menu_additem(menu, "\wZaznacz pozycje\d (\r 2 - Celownik\d )")
-	menu_additem(menu, "\wZaznacz pozycje\d (\r 1 - Twoja Pozycja\d )")
-	menu_additem(menu, "\wZaznacz pozycje\d (\r 2 - Twoja Pozycja\d )^n")
-	menu_additem(menu, "\wStworz Bariere\d (\r Pozycje\d )")
-	menu_additem(menu, "\wStworz Bariere\d (\r Tam gdzie stoisz\d )")
+	menu_additem(menu, "\wMark position\d (\r 1 - crosshair\d )")
+	menu_additem(menu, "\wMark position\d (\r 2 - crosshair\d )")
+	menu_additem(menu, "\wMark position\d (\r 1 - where you are\d )")
+	menu_additem(menu, "\wMark position\d (\r 2 - where you are\d )^n")
+	menu_additem(menu, "\wMake a barrier\d (\r the positions\d )")
+	menu_additem(menu, "\wMake a barrier\d (\r where you stand\d )")
 	
-	format(gText, sizeof(gText), "\wEDYCJA: %s", userEditing ? "\rON" : "\dOFF");
+	format(gText, sizeof(gText), "\wEDITING: %s", userEditing ? "\rON" : "\dOFF");
 	menu_additem(menu, gText)
 	
 	
-	menu_setprop(menu, MPROP_EXITNAME, "Wroc");
+	menu_setprop(menu, MPROP_EXITNAME, "Back");
 	
 	menu_display(id, menu, 0);
 
@@ -786,7 +789,7 @@ public menuCreateBarrier_2(id, menu, item){
 				userBuildBarrierOrigin[id][1][0] == 0.0 && userBuildBarrierOrigin[id][1][1] == 0.0 && userBuildBarrierOrigin[id][1][2] == 0.0 ||
 				userBuildBarrierOrigin[id][0][0] == 0.0 && userBuildBarrierOrigin[id][0][1] == 0.0 && userBuildBarrierOrigin[id][0][2] == 0.0
 			){
-				ColorChat(id, GREEN, "%s Podaj pozycje!", PREFIX)
+				ColorChat(id, GREEN, "%s Mark the positions!", PREFIX)
 				menuCreateBarrier(id)
 				return PLUGIN_CONTINUE;
 			}
@@ -827,7 +830,7 @@ public menuCreateBarrier_2(id, menu, item){
 				gBarriers[free] = createBarrier(fOrigin,  userBuildBarrierOrigin[id][0], userBuildBarrierOrigin[id][1],0)
 				gBarrier[id]=free;
 			}else{
-				ColorChat(id, GREEN, "%s Postawiono maxymalna ilosc barrier", PREFIX)
+				ColorChat(id, GREEN, "%s There are as many barriers as there can be", PREFIX)
 			}
 			
 			menuCreateBarrier(id)
@@ -857,7 +860,7 @@ public menuCreateBarrier_2(id, menu, item){
 				gBarriers[free] = createBarrierPlayer(id)
 				gBarrier[id]=free;
 			}else{
-				ColorChat(id, GREEN, "%s Postawiono maxymalna ilosc barrier", PREFIX)
+				ColorChat(id, GREEN, "%s There are as many barriers as there can be", PREFIX)
 			}
 			menuCreateBarrier(id)
 		}
@@ -1021,16 +1024,16 @@ public bool:changeSize(ent, Float:fBarrierSizeMin[3], Float:fBarrierSizeMax[3]){
 }
 public menuChangeSize(id){
 	new gText[256]
-	format(gText, sizeof(gText),"\r[BaseBuilder]\y Menu Rozmiaru^n\
-		^n\r1.\w Zwieksz Barriere\
-		^n\r2.\w Zwieksz Wysokosc\
-		^n\r3.\w Zmniejsz Barriere\
-		^n\r4.\w Zmniejsz Wysokosc\
-		^n\r5.\w Zwieksz\r X\
-		^n\r6.\w Zmniejsz\r X\
-		^n\r7.\w Zwieksz\r Y\
-		^n\r8.\w Zmniejsz\r Y\
-		^n^n\r0.\w Wyjdz\
+	format(gText, sizeof(gText),"\r[BaseBuilder]\y Change the size^n\
+		^n\r1.\w Bigger\
+		^n\r2.\w Taller\
+		^n\r3.\w Smaller\
+		^n\r4.\w Lower\
+		^n\r5.\w More\r X\
+		^n\r6.\w Less\r X\
+		^n\r7.\w More\r Y\
+		^n\r8.\w Less\r Y\
+		^n^n\r0.\w Exit\
 	")
 	
 	show_menu(id, B1 | B2 | B3 | B4 | B5 | B6 | B7 | B8 | B0, gText, -1, "menuChangeSize")
@@ -1080,21 +1083,21 @@ public menuChangeSize_2(id, item){
 	}
 	if( item < 8 )		
 		if( !changeSize( gBarriers[gBarrier[id]] , fBarrierSizeMin, fBarrierSizeMax) )
-			ColorChat(id, GREEN, "[BARRIER]^x03 Nie prawidlowa wielkosc")
+			ColorChat(id, GREEN, "[BARRIER]^x03 That size can't be used")
 	if( item >7 )
 		barrierSize(id)
 	else menuChangeSize(id)
 	return PLUGIN_CONTINUE
 }
 public menuMove(id){
-	new menu=menu_create("\r[BaseBuilder]\y Przesuwanie", "menuMove_2")
-	menu_additem(menu, "Przesun X+")	
-	menu_additem(menu, "Przesun \rX-")	
-	menu_additem(menu, "Przesun Y+")	
-	menu_additem(menu, "Przesun \rY-")	
-	menu_additem(menu, "Przesun w gore")	
-	menu_additem(menu, "Przesun w dol")	
-	menu_additem(menu, "Przesun do mnie")	
+	new menu=menu_create("\r[BaseBuilder]\y Move it", "menuMove_2")
+	menu_additem(menu, "Move X+")	
+	menu_additem(menu, "Move \rX-")	
+	menu_additem(menu, "Move Y+")	
+	menu_additem(menu, "Move \rY-")	
+	menu_additem(menu, "Move up")	
+	menu_additem(menu, "Move down")	
+	menu_additem(menu, "Move it to me")	
 	menu_display(id, menu, 0)
 }
 public menuMove_2(id, menu, item){
@@ -1252,13 +1255,13 @@ BOX_AnchorMoveProcess(id, ent){
 	
 	if( (pev(id, pev_button)& IN_ATTACK) ){
 		
-		client_print(id, print_center, "--Oddalanie--")
+		client_print(id, print_center, "--Further--")
 		gfDistance[id] +=  1.5;
 		
 	}
 	if( (pev(id, pev_button) & IN_ATTACK2) ){
 		
-		client_print(id, print_center, "--Przyblizanie--")
+		client_print(id, print_center, "--Closer--")
 		gfDistance[id] -= 1.5;		
 		
 	}

@@ -20,7 +20,7 @@ import { askDelete } from "./DeleteDialog";
 import { useFreshFocus } from "./freshFocus";
 import { splitList, tr, Trans } from "../../../i18n";
 import { CreaturePicker } from "../common/CreaturePicker"; // shared creatures (CP-ui)
-import { WeaponPicker, useCustomWeapons } from "../common/WeaponPicker"; // Weapon Studio
+import { CustomWeaponPicker, WeaponPicker, useCustomWeapons } from "../common/WeaponPicker"; // Weapon Studio
 import { ClassPicker, useClassNames } from "../common/ClassPicker"; // Class Studio
 import { AssetField, assetKindOf } from "../common/AssetField"; // T1fix: asset pickers
 import { AssetDefaultField } from "./AssetDefaultField"; // assets (X-fx)
@@ -29,6 +29,8 @@ import { keyVars } from "../../../i18n/keys";
 import { problemText } from "./problemText"; // 1.2
 
 /** Node params that name a creature type (tools/creatures.rs NODE_TYPE_PARAMS). */
+/** Weapon Studio: settings that name a custom weapon (lsw:<name>) */
+const CUSTOM_WEAPON_PARAMS = ["wpn.is_holding:weapon", "wpn.has:weapon", "wpn.take:weapon"];
 /** Class Studio: settings that name one class (a picker of this game's classes) */
 const CLASS_PARAMS = ["cls.set:class", "cls.on_chosen:name", "cls.on_ability:name"];
 const CREATURE_PARAMS = ["creature.spawn:kind", "turret.setup:type", "creature.for_each:type", "creature.of_type:type", "creature.nearest:type"];
@@ -233,6 +235,9 @@ function ParamField({ p, value, vars, nodeVar, nodes, onChange, graph, node }: {
   if (p.kind === "path" && assetKindOf(String(p.default ?? value)))
     return <AssetField kind={assetKindOf(String(p.default ?? value))!} value={String(value)} max={64} allowed={PATH_CHARS} label={p.label} onChange={onChange} />;
   if (p.kind === "path") return <TextField value={String(value)} max={64} allowed={PATH_CHARS} onChange={onChange} />;
+  // Weapon Studio: a custom weapon node's setting picks from this game's custom weapons
+  if (CUSTOM_WEAPON_PARAMS.includes(`${node.type}:${p.id}`))
+    return <CustomWeaponPicker value={String(value)} label={p.label} empty={tr(node.type === "wpn.is_holding" ? "toolsCommon:weaponPicker.any" : "toolsCommon:weaponPicker.pick")} onChange={onChange} />;
   // Class Studio: a class setting picks from this game's classes
   if (CLASS_PARAMS.includes(`${node.type}:${p.id}`))
     return <ClassPicker value={String(value)} label={p.label} empty={tr(node.type === "cls.set" ? "toolsCommon:classPicker.none" : "toolsCommon:classPicker.any")} onChange={(v) => /^[a-z0-9_]{0,24}$/.test(v) && onChange(v)} />;

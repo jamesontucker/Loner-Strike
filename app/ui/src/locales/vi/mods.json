@@ -153,7 +153,7 @@
     "addon-hook": "Móc kéo - gán một phím cho +hook và đu khắp map",
     "addon-parachute": "Dù - giữ nút nhảy khi đang rơi (hoặc phím gán cho +parachute) để lơ lửng xuống; bot mở dù khi rơi cao",
     "addon-roundmusic": "Nhạc kiểu server công cộng xưa cho đội thắng khi hết round (thả mp3 của bạn vào sound/roundsound)",
-    "mode-basebuilder": "Phe người dựng căn cứ bằng khối, rồi zombie được thả ra (menu bằng tiếng Ba Lan)",
+    "mode-basebuilder": "Phe người dựng căn cứ bằng khối, rồi zombie được thả ra",
     "mode-deathrun": "Một người kích hoạt bẫy, những người còn lại chạy qua đường đua (bot cũng bấm bẫy)",
     "mode-gungame": "Gun Game - leo qua mọi khẩu súng bằng cách lấy kill; ai lên cấp dao đầu tiên thì thắng (hỗn chiến, theo đội cùng chung cấp, hoặc hai đội nhưng mỗi người tự lên cấp)",
     "mode-hns": "Trốn tìm: Khủng bố trốn với lựu đạn, CT dùng dao săn; hai đội đổi phe khi phe tìm thắng",

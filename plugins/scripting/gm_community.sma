@@ -746,6 +746,25 @@ clean_field(text[], len)
 	replace_all(text, len, "^r", " ")
 }
 
+// A password typed into chat after a mode's account command ("/login secret", Base Builder's):
+// the command alone is kept
+hide_password(msg[])
+{
+	if (msg[0] != '/' && msg[0] != '!')
+		return
+	static const CMDS[][] = { "login", "password", "register", "account", "haslo", "konto", "zaloguj", "zarejestruj" }
+	for (new i = 0; i < sizeof CMDS; i++)
+	{
+		// (the longest match isn't needed: anything run onto the word goes too, as "/loginsecret" works there)
+		new l = strlen(CMDS[i])
+		if (equali(msg[1], CMDS[i], l))
+		{
+			msg[1 + l] = 0
+			return
+		}
+	}
+}
+
 log_chat(id, bool:team, const said[], const status[])
 {
 	if (!get_pcvar_num(g_pChatlog))
@@ -766,6 +785,7 @@ log_chat(id, bool:team, const said[], const status[])
 	get_user_name(id, name, charsmax(name))
 	clean_field(name, charsmax(name))
 	copy(text, charsmax(text), said)
+	hide_password(text)
 	clean_field(text, charsmax(text))
 	switch (cs_get_user_team(id))
 	{

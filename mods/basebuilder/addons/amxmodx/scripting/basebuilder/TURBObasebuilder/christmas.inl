@@ -734,7 +734,7 @@ public cmdUnstuckTree(id){
 					engfunc(EngFunc_SetOrigin, id, vec);
 					Display_Fade(id, 512,512,512, 255,32,32, 90);
 					set_dhudmessage(255, 32, 32, -1.0, 0.3, 0, 0.5, 0.9, 0.5, 0.5);
-					show_dhudmessage(id, "!! Odblokowano !!");
+					show_dhudmessage(id, "!! Unlocked !!");
 					set_pev(id,pev_velocity,{0.0,0.0,0.0});
 					o = sizeof size;
 				}	

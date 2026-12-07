@@ -40,6 +40,8 @@ const PAUSE: Duration = Duration::from_millis(600);
 const LONGEST: Duration = Duration::from_secs(12);
 /// Fewer packets than this is a key tap, not speech.
 const FEWEST: usize = 4;
+/// A key held this long (0.6 s at 16 kHz) with nothing heard in it: the player's told so.
+const MISS_SAMPLES: usize = 9600;
 
 struct Args {
     feed: u16,
@@ -93,6 +95,9 @@ struct Talk {
 pub(crate) struct Clip {
     pub who: String,
     pub sound: Sound,
+    /// said with a key held (push to talk, or a player's voice on a server): nothing heard in it
+    /// is worth saying so
+    pub key: bool,
 }
 
 pub(crate) enum Sound {
@@ -131,6 +136,7 @@ fn main() {
     let (tx, rx) = mpsc::channel::<Clip>();
     let data = a.rcon_password_file.clone();
     let how = Hearing::new(&a.model, a.threads, &a.language, &a.intent, &a.intent_model);
+    game::Game::beside(std::path::Path::new(&data)).send("state starting");
     let worker = thread::spawn(move || hear(rx, how, game::Game::beside(std::path::Path::new(&data)), false));
 
     let console = game::Game::beside(std::path::Path::new(&a.rcon_password_file));
@@ -189,7 +195,7 @@ fn main() {
             .collect();
         for userid in done {
             if let Some(t) = talking.remove(&userid) {
-                if t.packets.len() >= FEWEST && tx.send(Clip { who: userid.to_string(), sound: Sound::Packets(t.packets) }).is_err() {
+                if t.packets.len() >= FEWEST && tx.send(Clip { who: userid.to_string(), sound: Sound::Packets(t.packets), key: true }).is_err() {
                     eprintln!("ls-voice: the hearing stopped");
                     let _ = worker.join();
                     std::process::exit(1);
@@ -365,6 +371,7 @@ pub(crate) fn hear(rx: mpsc::Receiver<Clip>, how: Hearing, console: game::Game, 
     if app {
         println!("@ready");
     }
+    console.send("state ready");
     println!("ls-voice: hearing {}", how.lang);
     // who's on the server (bot names, the map), looked up now and then
     let mut names: Vec<String> = Vec::new();
@@ -408,7 +415,13 @@ pub(crate) fn hear(rx: mpsc::Receiver<Clip>, how: Hearing, console: game::Game, 
                 continue;
             }
         };
-        let Some((raw, line, answer)) = understand(&heard, &names, &map, how.lang, &mut understanding) else { continue };
+        let Some((raw, line, answer)) = understand(&heard, &names, &map, how.lang, &mut understanding) else {
+            // (a tap of the key isn't worth a "didn't catch that")
+            if clip.key && audio.len() >= MISS_SAMPLES {
+                console.send(&format!("miss {}", clip.who));
+            }
+            continue;
+        };
         println!("ls-voice: #{} ({:.1}s of talk, heard in {} ms): {}", clip.who, audio.len() as f32 / 16000.0, t0.elapsed().as_millis(), line);
         // (LS_VOICE_DUMP set: Whisper's own words too, and where the sound went, when the
         // understanding model changed them)
@@ -417,6 +430,8 @@ pub(crate) fn hear(rx: mpsc::Receiver<Clip>, how: Hearing, console: game::Game, 
         } else if raw != line {
             println!("ls-voice:   whisper heard: {:?}", raw);
         }
+        // (what was heard, shown to whoever said it alone; then to the bots, as the command it is)
+        console.send(&format!("heard {} {}", clip.who, raw));
         console.send(&format!("ask {} {}", clip.who, line));
         if app {
             println!("@heard {line}");

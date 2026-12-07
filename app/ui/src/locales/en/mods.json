@@ -161,7 +161,7 @@
     "addon-hook": "Grappling hook - bind a key to +hook and swing around the map",
     "addon-parachute": "Parachute - hold jump while falling (or a key bound to +parachute) to float down; bots open theirs on long falls",
     "addon-roundmusic": "Classic pub-style music for the winning team at round end (drop your own mp3s in sound/roundsound)",
-    "mode-basebuilder": "Humans build a base from blocks, then zombies are released (menus are in Polish)",
+    "mode-basebuilder": "Humans build a base from blocks, then zombies are released",
     "mode-deathrun": "One player triggers the traps, everyone else runs the course (bots press traps too)",
     "mode-gungame": "Gun Game - climb through every weapon by getting kills; first to the knife level wins (free-for-all, teams sharing a level, or two teams where everyone levels alone)",
     "mode-hns": "Hide and Seek: Terrorists hide with grenades, CTs hunt them with knives; teams swap when the seekers win",

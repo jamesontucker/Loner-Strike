@@ -338,6 +338,18 @@ NOTES.update({
     "game.start_vote": {"pins": {"none": "Runs when nobody voted, or when another vote was already running."}},
 })
 
+# custom weapons, classes and bot chat (gen/ours.rs, gen/cls.rs)
+NOTES.update({
+    "wpn.on_bought": {"pins": {"weapon": "Its name in Weapon Studio, like plasma_rifle.", "price": "What they paid (0 in a mode where weapons are free)."}, "related": ["wpn.menu", "wpn.has"]},
+    "wpn.held": {"pins": {"out": "Its name in Weapon Studio; empty for none."}, "related": ["wpn.is_holding", "wpn.has", "wpn.take"]},
+    "wpn.is_holding": {"related": ["wpn.held", "wpn.has"]},
+    "wpn.has": {"related": ["wpn.is_holding", "wpn.take", "player.give_weapon"]},
+    "wpn.take": {"more": "Wire Get Held Custom Weapon into Weapon to take whatever is in their hands. To give one, use Give Weapon.", "pins": {"done": "Yes when they had it and it's gone."}, "related": ["wpn.held", "wpn.has", "player.give_weapon"]},
+    "wpn.menu": {"more": "Which weapons are in it is the mode's Weapons list (the mode's panel, or Weapon Studio's Modes tab).", "pins": {"opened": "Yes when the menu opened."}, "related": ["wpn.on_bought", "cls.menu"]},
+    "cls.menu": {"more": "Which classes are in it, and whether a pick counts now or at the next spawn, is the mode's Classes list. Its How players get one must be the menu.", "pins": {"opened": "Yes when the menu opened."}, "related": ["cls.on_chosen", "cls.set", "wpn.menu"]},
+    "bot.say": {"more": "The line goes out with the bot's other chat, so it's said a moment later, and a dead bot talks as the dead do. Up to 120 characters; chat commands and color codes never get through. The host's bot chat setting counts: with it off, bots say nothing.", "pins": {"text": "The line to say. Leave it empty to use the setting.", "said": "Yes when the line is on its way."}, "cost": "A bot says a line at most every 1.5 seconds, and all bots together 5 at once and then one a second. More than that isn't said. After Player Said, check that the player isn't a bot, or bots answer each other.", "related": ["msg.chat", "text.format", "player.is_bot"]},
+})
+
 # flow outputs whose label alone says little (by pin id; numbered ones by node below)
 EXEC_OUT_NAMED = {"spawned": "Runs once it exists (with Retry, maybe later).", "failed": "Runs once it gives up.", "arrived": "Runs when it gets there.",
     "finished": "Runs when it reaches the end.", "timeout": "Runs when no reply was picked in time.", "away": "Runs when they walked away.",

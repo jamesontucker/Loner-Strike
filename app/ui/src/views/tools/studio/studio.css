@@ -156,6 +156,7 @@
 .st-graph-open { flex: 1; min-width: 0; display: grid; text-align: left; padding: 8px 10px; background: var(--raised, #262a30); color: var(--text); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; font: inherit; }
 .st-graph-open span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .st-tag { font-size: 12px; padding: 1px 7px; border-radius: 9px; background: color-mix(in srgb, var(--ok) 30%, transparent); white-space: nowrap; }
+.st-tag.weapon { background: color-mix(in srgb, var(--signal) 30%, transparent); }
 .st-code { padding: 16px; max-width: 900px; }
 .st-code pre { max-height: 60vh; overflow: auto; background: #111; color: #ddd; padding: 10px; border-radius: 6px; font-size: 12px; }
 
@@ -587,7 +588,7 @@ input[type="checkbox"].st-pin-value { width: 13px; height: 13px; padding: 0; acc
 .st-mode-more { position: absolute; top: 6px; right: 6px; }
 .st-mode-more-btn { min-width: 28px; padding: 0 6px; line-height: 22px; }
 .st-mode-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; display: grid; min-width: 170px; padding: 4px; background: #22272c; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 18px rgba(0, 0, 0, .5); }
-.st-mode-menu button { text-align: left; background: none; border: 0; color: var(--text); font: inherit; padding: 6px 10px; border-radius: 4px; cursor: pointer; }
+.st-mode-menu button { white-space: nowrap; text-align: left; background: none; border: 0; color: var(--text); font: inherit; padding: 6px 10px; border-radius: 4px; cursor: pointer; }
 .st-mode-menu button:hover, .st-mode-menu button:focus-visible { background: color-mix(in srgb, var(--signal, #6aa0ff) 18%, transparent); }
 .st-mode-menu button.danger { color: var(--bad, #e66); }
 /* a picker of the mode's own parts with its New button (Inspector withNew) */

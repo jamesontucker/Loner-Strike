@@ -1,0 +1,4 @@
+<html><head><style>body{background:#111;color:#ddd;font:14px Verdana,sans-serif;margin:14px}h3{color:#ff003c}b{color:#fff}</style></head><body>
+<h3>Rules for zombies</h3>
+Go for the builders: no hiding to drag the round out.<br>Don't tell builders where the other zombies are.<br>Don't block your own team's way out.
+</body></html>

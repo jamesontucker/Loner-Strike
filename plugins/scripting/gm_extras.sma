@@ -126,6 +126,11 @@ new g_VoteYes, g_VoteNo, g_VoteVoters, bool:g_CanVote[33], g_Voted[33], Float:g_
 #define LINK_COOLDOWN 30.0
 new Float:g_LinkAsked[33]
 new Float:g_LinkPollUntil
+// voice to the bots: the switch, what ls-voice last said of itself and when, when it last asked for
+// the engine's voice; per player: when "didn't catch that" was last said and how many running, and
+// who has had the note that voice isn't running (userid: whoever's next in the slot hasn't)
+new g_pVoiceHeard, g_VoiceState[12], Float:g_VoiceStateAt, Float:g_VoiceFeedAt
+new Float:g_VoiceMissAt[33], g_VoiceMisses[33], g_VoiceNoted[33]
 
 public plugin_init()
 {
@@ -161,6 +166,8 @@ public plugin_init()
 	g_pEmpty         = register_cvar("gm_empty", "0")
 	g_pEmptyMap      = register_cvar("gm_empty_map", "")
 	g_pEmptyMode     = register_cvar("gm_empty_mode", "")
+	// voice to the bots: what was heard (or that nothing was) shown to the one who said it
+	g_pVoiceHeard    = register_cvar("gm_voice_heard", "1")
 	g_pChattime    = get_cvar_pointer("mp_chattime")
 
 	register_srvcmd("gm_extrasreload", "srv_reload")
@@ -761,7 +768,12 @@ public task_lslink_files()
 	new dir[160]
 	formatex(dir, charsmax(dir), "%s/lsvoice", g_DataDir)
 	if (dir_exists(dir))
+	{
 		voice_status(dir)
+		// (Play voice that can't run: the host hears of it without having to talk)
+		if (!is_dedicated_server() && !equal(g_VoiceState, "starting") && is_user_alive(1))
+			voice_talked(1)
+	}
 	formatex(dir, charsmax(dir), "%s/lslink", g_DataDir)
 	if (!dir_exists(dir))
 		return
@@ -797,8 +809,9 @@ public task_lslink_files()
 // ---- ls-voice's requests, through data/gamemodes/lsvoice ----------------------------------
 // (looked at five times a second, so a heard line reaches the bots within 0.2 s)
 // ls-voice (the bots' voice helper) writes one file per request, "<number>.cmd": "feed <port>"
-// (where the engine sends players' voice) or "ask <userid> <words>" (a line the bots answer). Only
-// these two, checked here; every 10 s this plugin writes status.txt (the map, then the bots' names)
+// (where the engine sends players' voice), "ask <userid> <words>" (a line the bots answer), "heard
+// <userid> <words>" or "miss <userid>" (shown to that player alone), or "state <starting|ready|
+// missing|stopped>" (how voice is doing; the app writes the last two). Only these, checked here; every 10 s this plugin writes status.txt (the map, then the bots' names)
 // for it. The folder only exists when voice is on.
 
 public task_lsvoice()
@@ -841,6 +854,25 @@ voice_request(line[])
 		new port = str_to_num(rest)
 		if (port >= 0 && port <= 65535 && get_cvar_pointer("sv_ls_voice_feed"))
 			set_cvar_num("sv_ls_voice_feed", port)
+		g_VoiceFeedAt = get_gametime()
+	}
+	else if (equal(word, "heard") || equal(word, "miss"))
+	{
+		new uid[12], words[224]
+		strtok2(rest, uid, charsmax(uid), words, charsmax(words), ' ', TRIM_FULL)
+		new who = find_player("k", equal(uid, "host") ? voice_host_userid() : str_to_num(uid))
+		if (who && !is_user_bot(who))
+		{
+			if (word[0] == 'h')
+				voice_heard(who, words)
+			else
+				voice_missed(who)
+		}
+	}
+	else if (equal(word, "state"))
+	{
+		copy(g_VoiceState, charsmax(g_VoiceState), rest)
+		g_VoiceStateAt = get_gametime()
 	}
 	else if (equal(word, "ask"))
 	{
@@ -854,6 +886,82 @@ voice_request(line[])
 		if (who > 0 && words[0])
 			server_cmd("gm_botchat_ask %d ^"%s^" team", who, words)
 	}
+}
+
+// ---- voice to the bots: shown to the one talking, and nobody else ----
+
+// `Heard: "Reaper, go B"`
+voice_heard(id, words[])
+{
+	g_VoiceMisses[id] = 0
+	voice_plain(words)
+	if (words[0] && get_pcvar_num(g_pVoiceHeard))
+		client_print_color(id, print_team_default, "%L", id, "EX_VOICE_HEARD", words)
+}
+
+// The key was held and nothing came of it. Not over and over: a noisy open microphone gets it three
+// times, then no more until something's heard
+voice_missed(id)
+{
+	new Float:now = get_gametime()
+	if (!get_pcvar_num(g_pVoiceHeard) || g_VoiceMisses[id] >= 3 || (g_VoiceMissAt[id] > 0.0 && now - g_VoiceMissAt[id] < 5.0))
+		return
+	g_VoiceMissAt[id] = now
+	g_VoiceMisses[id]++
+	client_print_color(id, print_team_default, "%L", id, "EX_VOICE_MISSED")
+}
+
+// Plain text to show: no control or color codes, nothing the game's chat reads as its own (% and #),
+// no invisible or direction-changing letters; at most 110 bytes
+voice_plain(s[])
+{
+	new k
+	for (new i = 0; s[i] && k < 110; i++)
+	{
+		new c = s[i] & 0xFF
+		if (c < 32 || c == 127 || c == '%' || c == '#' || c == '"')
+			continue
+		new c2 = s[i + 1] & 0xFF, c3 = c2 ? s[i + 2] & 0xFF : 0
+		// U+0080-009F; U+200B-200F, U+2028-202E, U+2060-206F; U+FEFF
+		if (c == 0xC2 && 0x80 <= c2 <= 0x9F)
+		{
+			i++
+			continue
+		}
+		if ((c == 0xE2 && ((c2 == 0x80 && ((0x8B <= c3 <= 0x8F) || (0xA8 <= c3 <= 0xAE))) || (c2 == 0x81 && 0xA0 <= c3 <= 0xAF)))
+			|| (c == 0xEF && c2 == 0xBB && c3 == 0xBF))
+		{
+			i += 2
+			continue
+		}
+		s[k++] = s[i]
+	}
+	s[k] = 0
+	ls_utf8_trim(s)
+	trim(s)
+}
+
+// Someone talks to the bots (gm_botchat, from the engine; Play's push-to-talk key) and voice is on but
+// not running: says so, once each
+public voice_talked(id)
+{
+	if (id < 1 || id > MaxClients || !is_user_connected(id) || is_user_bot(id) || !get_pcvar_num(g_pVoiceHeard) || g_VoiceNoted[id] == get_user_userid(id))
+		return
+	new Float:now = get_gametime()
+	new bool:starting = equal(g_VoiceState, "starting") && now - g_VoiceStateAt < 90.0
+	new bool:down
+	if (is_dedicated_server())
+	{
+		// (the engine still sends voice, but ls-voice, which says so every 30 s, has gone quiet)
+		new feed = get_cvar_pointer("sv_ls_voice_feed")
+		down = feed && get_pcvar_num(feed) > 0 && now > 90.0 && now - g_VoiceFeedAt > 75.0
+	}
+	else
+		down = equal(g_VoiceState, "missing") || equal(g_VoiceState, "stopped")
+	if (!starting && !down)
+		return
+	g_VoiceNoted[id] = get_user_userid(id)
+	client_print_color(id, print_team_default, "%L", id, down ? "EX_VOICE_DOWN" : "EX_VOICE_STARTING")
 }
 
 // ---- Play voice (the app's microphone, playvoice.rs) -------------------------------------
@@ -880,6 +988,8 @@ public cmd_ls_ptt(id)
 	if (!dir_exists(dir))
 		return PLUGIN_HANDLED
 	read_argv(1, arg, charsmax(arg))
+	if (str_to_num(arg))
+		voice_talked(id)
 	formatex(path, charsmax(path), "%s/ptt.txt", dir)
 	formatex(tmp, charsmax(tmp), "%s/ptt.txt.new", dir)
 	new f = fopen(tmp, "wt")

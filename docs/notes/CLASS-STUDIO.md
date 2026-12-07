@@ -48,7 +48,7 @@ on screen; and it folds well (three columns, two with the cards behind a button,
   see-through, a grapple's rope, a blast, a scream's shaking screen (its victims'), and an ability's own
   effects. Nothing for speed, heal, aura, shield, power, armor, ammo or gravity.
 - **Where it's used** replaces the Modes page for one class. A mode's whole list and how it hands
-  classes out is a sheet (`ModeSheet`), from the mode's Settings or More.
+  classes out is the studio's Modes tab (`ModesTab`), also opened from the mode's Change or More.
 - **A new class needs no dialog**: it's there at once with its name selected. Until it's first saved, its
   name in files follows the one typed.
 - **Words**: player, look, ability, mode. Not: behavior, trigger, factor, stock, model file, offer.
@@ -57,7 +57,7 @@ on screen; and it folds well (three columns, two with the cards behind a button,
 
 `Classes.tsx` (state, saving, playing), `ClassList` (cards), `ClassStage` + `ClassRangeView` (the picture, on
 `range/`), `Editor` and the five tabs, `parts.tsx` (Slide, More, Block, Gallery), `powers.tsx` (an ability's icon
-and plain sliders), `portraits.tsx` (pictures of player models, drawn once each), `ModeSheet`, `PlaySheet`.
+and plain sliders), `portraits.tsx` (pictures of player models, drawn once each), `ModesTab` (the Modes tab, shared with Weapon Studio: common/ModesPage), `PlaySheet`.
 
 `range/` got one addition: `Setup.alone` (no normal player beside the class, the camera closer).
 The class's own cameras are in `range/` too: `shotOf` (sim.ts) plays what was pressed through once, unseen,

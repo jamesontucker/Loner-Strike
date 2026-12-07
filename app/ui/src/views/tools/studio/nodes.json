@@ -15272,6 +15272,75 @@
    "keywords": "personality bold careful"
   },
   {
+   "type": "bot.say",
+   "title": "Bot Say",
+   "category": "Bots",
+   "help": "Makes a bot say a line in chat, to everyone or only its team. Wire Text from Format Text or a variable to build it; a Value wired in goes after the text. Nothing for a person. Said is no when it didn't (bot chat off, or too many lines at once).",
+   "inputs": [
+    {
+     "id": "exec",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "bot",
+     "type": "player",
+     "label": "Bot",
+     "required": true
+    },
+    {
+     "id": "text",
+     "type": "text",
+     "label": "Text",
+     "param": "text"
+    },
+    {
+     "id": "value",
+     "type": "any",
+     "label": "Value",
+     "optional": true
+    }
+   ],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "said",
+     "type": "bool",
+     "label": "Said"
+    }
+   ],
+   "params": [
+    {
+     "id": "text",
+     "label": "Text",
+     "kind": "text",
+     "default": "good luck",
+     "max": 100
+    },
+    {
+     "id": "chat",
+     "label": "Chat",
+     "kind": "choice",
+     "default": "all",
+     "choices": [
+      [
+       "all",
+       "Everyone"
+      ],
+      [
+       "team",
+       "Its team"
+      ]
+     ]
+    }
+   ],
+   "keywords": "chat talk speak message type text line team"
+  },
+  {
    "type": "bot.release",
    "title": "Bot Free",
    "category": "Bots",
@@ -32293,6 +32362,225 @@
    "event": true
   },
   {
+   "type": "wpn.on_bought",
+   "title": "On Custom Weapon Bought",
+   "category": "Weapons",
+   "help": "Runs when a player or bot buys a custom weapon or item (Weapon Studio): from the weapons menu, the console or a bot's own buying. Not its ammo, and not one they're given or find. Leave the weapon name empty for any.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player"
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Weapon"
+    },
+    {
+     "id": "price",
+     "type": "number",
+     "label": "Price"
+    }
+   ],
+   "params": [
+    {
+     "id": "name",
+     "label": "Weapon name",
+     "kind": "name",
+     "default": ""
+    }
+   ],
+   "keywords": "weapon buy bought purchase shop money custom item",
+   "event": true
+  },
+  {
+   "type": "wpn.held",
+   "title": "Get Held Custom Weapon",
+   "category": "Weapons",
+   "help": "The custom weapon (Weapon Studio) in a player's hands: its name, like plasma_rifle. Empty text for one of the game's own weapons or a dead player.",
+   "inputs": [
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player",
+     "required": true
+    }
+   ],
+   "outputs": [
+    {
+     "id": "out",
+     "type": "text",
+     "label": "Weapon"
+    }
+   ],
+   "params": [],
+   "pure": true,
+   "keywords": "weapon held holding hands current active custom which"
+  },
+  {
+   "type": "wpn.is_holding",
+   "title": "Is Holding Custom Weapon",
+   "category": "Weapons",
+   "help": "Is this custom weapon (Weapon Studio) in the player's hands? Leave the weapon empty for any custom weapon.",
+   "inputs": [
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player",
+     "required": true
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Weapon",
+     "param": "weapon"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "out",
+     "type": "bool",
+     "label": "Holding"
+    }
+   ],
+   "params": [
+    {
+     "id": "weapon",
+     "label": "Weapon",
+     "kind": "text",
+     "default": "",
+     "max": 28
+    }
+   ],
+   "pure": true,
+   "keywords": "weapon held holding hands current active custom check"
+  },
+  {
+   "type": "wpn.has",
+   "title": "Has Custom Weapon",
+   "category": "Weapons",
+   "help": "Does the player carry this custom weapon (in their hands or not), or have this item in their pocket? No for a dead player.",
+   "inputs": [
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player",
+     "required": true
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Weapon",
+     "param": "weapon"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "out",
+     "type": "bool",
+     "label": "Has it"
+    }
+   ],
+   "params": [
+    {
+     "id": "weapon",
+     "label": "Weapon",
+     "kind": "text",
+     "default": "",
+     "max": 28
+    }
+   ],
+   "pure": true,
+   "keywords": "weapon has carries owns inventory custom item check"
+  },
+  {
+   "type": "wpn.take",
+   "title": "Take Custom Weapon",
+   "category": "Weapons",
+   "help": "Takes a custom weapon away from a player (or all they have of an item); their other weapons stay. Taken is no when they didn't have it, they're dead, or custom weapons aren't running.",
+   "inputs": [
+    {
+     "id": "exec",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player",
+     "required": true
+    },
+    {
+     "id": "weapon",
+     "type": "text",
+     "label": "Weapon",
+     "param": "weapon"
+    }
+   ],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "done",
+     "type": "bool",
+     "label": "Taken"
+    }
+   ],
+   "params": [
+    {
+     "id": "weapon",
+     "label": "Weapon",
+     "kind": "text",
+     "default": "",
+     "max": 28
+    }
+   ],
+   "keywords": "weapon take remove strip away lose custom item"
+  },
+  {
+   "type": "wpn.menu",
+   "title": "Open Weapons Menu",
+   "category": "Weapons",
+   "help": "Opens the custom weapons menu for a player, as saying /weapons does: the ones this mode offers their team. Buying still follows the mode's rules (buy zone, buy time, money). Opened is no for bots, or where the mode offers none.",
+   "inputs": [
+    {
+     "id": "exec",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player",
+     "required": true
+    }
+   ],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "opened",
+     "type": "bool",
+     "label": "Opened"
+    }
+   ],
+   "params": [],
+   "keywords": "weapon menu buy shop open custom guns"
+  },
+  {
    "type": "cls.on_chosen",
    "title": "On Class Chosen",
    "category": "Classes",
@@ -32684,6 +32972,39 @@
     }
    ],
    "keywords": "class ability cooldown reset refresh ready"
+  },
+  {
+   "type": "cls.menu",
+   "title": "Open Class Menu",
+   "category": "Classes",
+   "help": "Opens the class menu for a player, as saying /class does: the mode's classes, picked by its rules. Opened is no for bots, or where players don't pick (no classes, or the mode hands them out).",
+   "inputs": [
+    {
+     "id": "exec",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player",
+     "required": true
+    }
+   ],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "opened",
+     "type": "bool",
+     "label": "Opened"
+    }
+   ],
+   "params": [],
+   "keywords": "class menu pick choose open role hero"
   }
  ]
 }

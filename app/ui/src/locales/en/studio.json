@@ -1240,7 +1240,11 @@
     "nodes_other": "{{count}} nodes",
     "countAll_one": "{{count}} mode",
     "countAll_other": "{{count}} modes",
-    "countShown": "{{shown}} of {{count}}"
+    "countShown": "{{shown}} of {{count}}",
+    "weaponLogic": "Weapon logic",
+    "weaponLogicNote": "These belong to weapons made in Weapon Studio. They aren't game modes: each one runs whenever its weapon is used.",
+    "forWeapon": "Weapon: {{name}}",
+    "openWeapon": "Open in Weapon Studio"
   },
   "count": {
     "warnings_one": "{{count}} warning",

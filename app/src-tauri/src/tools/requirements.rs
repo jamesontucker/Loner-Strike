@@ -237,7 +237,8 @@ pub fn mode_needs(g: &Graph) -> Value {
     if has(&|k| ["creature.state", "creature.target", "creature.set_speed", "creature.set_tier"].contains(&k)) {
         used.push("creature_control_2");
     }
-    if has(&|k| k.starts_with("bot.")) {
+    // (Bot Say is the chat plugin's, not an order to the brain)
+    if has(&|k| k.starts_with("bot.") && k != "bot.say") {
         used.push("bot_orders");
     }
     if has(&|k| k.starts_with("bots.")) {

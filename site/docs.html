@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Docs · Loner-Strike: Human-like bots, map &amp; mode tools, and servers for CS 1.6 + CZ</title>
-<meta name="description" content="How to use Loner-Strike 1.0: setup, the bots, Last Stand and Battle Royale, the map editor, Game Mode Studio, Plugin Studio and every tool, servers, Community, connecting AI agents, and fixes for common problems.">
+<meta name="description" content="How to use Loner-Strike: setup, the bots, the game modes, Weapon Studio, Class Studio, the map editor, Game Mode Studio and every tool, servers, Community, connecting AI agents, and fixes for common problems.">
 <link rel="canonical" href="https://lonerstrike.com/docs">
 <meta name="author" content="nanoshrine">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -190,6 +190,8 @@ details.prov p { margin: 0; padding: 0 14px 12px; }
   .table td:first-child { margin-bottom: 2px; }
   .table thead { display: none; }
 }
+/* a screenshot still to be taken (see the SCREENSHOT comment over it) */
+.shot-todo { margin: 16px 0 20px; padding: 44px 20px; text-align: center; color: var(--faint); border: 2px dashed var(--panel-2); border-radius: 3px; }
 figure.shot { margin: 16px 0 20px; }
 figure.shot img { display: block; width: 100%; height: auto; border-radius: 3px; background: #23271c; box-shadow: var(--raised), 0 14px 40px rgba(0,0,0,.3); }
 figure.shot figcaption { margin-top: 8px; color: var(--faint); font-size: 15px; }
@@ -275,7 +277,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
 <section class="topic" id="getting-started" data-group="Basics">
   <p class="crumb">Basics</p>
   <h1>Getting started</h1>
-  <p class="lead">Install in a few minutes, then <a href="#playing">play with bots</a>, <a href="#friends">play with friends</a>, <a href="#servers">run a server</a> or <a href="#tools">make something</a>. Coming from an earlier version? See <a href="#whats-new">what's new</a>. Something not working? See <a href="#something-wrong">Something's wrong?</a></p>
+  <p class="lead">Install in a few minutes, then <a href="#playing">play with bots</a>, <a href="#friends">play with friends</a>, <a href="#servers">run a server</a> <a href="#first-weapon">make a weapon</a> or <a href="#tools">build something bigger</a>. Coming from an earlier version? See <a href="#whats-new">what's new</a>. Something not working? See <a href="#something-wrong">Something's wrong?</a></p>
   <h2 id="requirements">What you need</h2>
   <ul>
     <li><b>Your own copy of Counter-Strike 1.6 or Condition Zero</b> (bring your own game: Loner-Strike never includes or downloads it). Copies from before Valve's 2013 update can't run the mods (<a href="#old-copy">why</a>).</li>
@@ -329,6 +331,45 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
 </section>
 
 <section class="topic" id="whats-new" data-group="Basics">
+  <p class="crumb">Basics</p>
+  <h1>What's new in 1.2</h1>
+  <p class="lead">Make your own weapons and classes, play six new modes, talk with your bots, and do it all in 45 languages.</p>
+  <h2 id="new-12-make">Make weapons and classes (beta)</h2>
+  <ul>
+    <li><a href="#weapon-studio">Weapon Studio</a>: your own guns, launchers, gadgets and power-ups, tried on a 3D range. <a href="#first-weapon">Make your first one in 5 minutes</a>.</li>
+    <li><a href="#class-studio">Class Studio</a>: kinds of player with their own look, stats, weapons and up to 16 abilities. <a href="#first-class">Make your first class</a>.</li>
+    <li>Both work in the game's modes and in yours, with bots, and nobody who joins has to install anything.</li>
+  </ul>
+  <h2 id="new-12-modes">New modes</h2>
+  <p><a href="#jailbreak">Jailbreak</a>, <a href="#racing">Racing</a>, <a href="#zombie-escape">Zombie Escape</a>, <a href="#fun-mode">Fun</a>, <a href="#grenade-war">Grenade War</a> and <a href="#gungame-solo">Gun Game (Solo)</a>. <a href="#base-builder">Base Builder</a> is in English now, and its bots build.</p>
+  <h2 id="new-12-talk">Talk with your bots</h2>
+  <ul>
+    <li><a href="#orders">Orders</a> with a time on them, teamwork, and games like hide and seek, races and knife fights.</li>
+    <li><a href="#ai-conversation">AI Conversation</a> (experimental): bots talk back like real players.</li>
+    <li><a href="#voice-play">Your microphone in Play</a>: say it instead of typing it.</li>
+  </ul>
+  <h2 id="new-12-languages">45 languages</h2>
+  <p>The app and the game's menus follow <a href="#language">the language you pick</a>. Bots chat and take orders in 38 of them.</p>
+  <h2 id="new-12-maps">Maps and tools</h2>
+  <ul>
+    <li><a href="#map-hints">Map hints</a> show bots where to camp, snipe, jump and build, and <a href="#import-waypoints">old waypoints</a> can be brought in.</li>
+    <li><a href="#mode-balance">Mode balance</a> tests which side a mode or a custom weapon favors. <a href="#demo-clip">Clip for Discord</a> makes a video from a demo.</li>
+    <li><a href="#own-plugins">Plugin packs</a>: add a plugin with its models and sounds in one go.</li>
+    <li>The map editor, Game Mode Studio, Creature Studio and Plugin Studio are out of beta, and so are Linux and the Steam Deck.</li>
+  </ul>
+  <h2 id="new-12-safer">Safer updates and saves</h2>
+  <ul>
+    <li><a href="#server-updates">Updates</a> to servers on your computer go in whole or not at all.</li>
+    <li>The app asks before it closes on <a href="#unsaved-work">unsaved work</a>, and <a href="#backups">backups</a> take what you make in the studios along.</li>
+  </ul>
+  <h2 id="new-12-fixes">Fixes</h2>
+  <ul>
+    <li>Base Builder no longer writes account and admin passwords to its logs. If you ran Base Builder before 1.2.0, delete the server's addons/amxmodx/bbLogs folder and change your admin passwords.</li>
+  </ul>
+  <p>Every change is in the <a href="https://github.com/jamesontucker/Loner-Strike/blob/main/CHANGELOG.md">changelog</a>.</p>
+</section>
+
+<section class="topic" id="whats-new-1-1" data-group="Basics">
   <p class="crumb">Basics</p>
   <h1>What's new in 1.1</h1>
   <p class="lead">Loner-Strike on Linux and the Steam Deck, smarter bots, and a new Hackers lobby where everyone cheats.</p>
@@ -420,8 +461,22 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   </div>
   <h2 id="live-pages">Before and during a game</h2>
   <p>Bots, Rules, Effects and Add-ons can be set before a game; kicking bots or restarting the round need one running. The top bar says what you're changing: <b>Your game</b>, or <b>Server:</b> and its name, with <b>Back to my game</b>.</p>
-  <h2 id="language" data-keywords="language translation russian german spanish polish turkish ukrainian chinese latvian portuguese">Language</h2>
-  <p>Loner-Strike speaks English, German, Spanish, Latvian, Polish, Brazilian Portuguese, Russian, Turkish, Ukrainian and Simplified Chinese. Pick one on setup's first screen or in <b>Settings</b>, <b>App</b>; <b>Automatic</b> follows your computer. The game's menus and messages follow it: Play starts the game in the app's language. A dedicated server has a <b>Server language</b> (Rules, Players) for players whose game doesn't say which language it uses. Bot chat stays in English for now.</p>
+  <h2 id="language" data-keywords="language translation languages russian german spanish polish turkish ukrainian chinese latvian portuguese french italian arabic hebrew japanese korean hindi">Language</h2>
+  <p>Loner-Strike comes in 45 languages. Pick yours on setup's first screen or in <b>Settings › App</b>; <b>Automatic</b> follows your computer. The game's menus and messages follow it too.</p>
+  <div class="table"><table>
+    <thead><tr><th>What</th><th>Languages</th></tr></thead>
+    <tbody>
+      <tr><td>The app</td><td>45</td></tr>
+      <tr><td>Bots' chat and <a href="#orders">orders</a></td><td>38</td></tr>
+      <tr><td><a href="#voice">Voice commands</a></td><td>10: English, German, Spanish, Latvian, Polish, Portuguese, Russian, Turkish, Ukrainian, Chinese</td></tr>
+      <tr><td><a href="#ai-conversation-needs">AI Conversation</a></td><td>English with Light, 8 with Full</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>Bots' language</b> and <b>Bots from elsewhere</b>, on the Bots page, set what bots speak. Bots from elsewhere makes some of them foreigners, like on a real pub server.</li>
+    <li>A dedicated server has a <b>Server language</b> (Rules, Players), for players whose game doesn't say theirs.</li>
+  </ul>
+  <p>The translations are new. See something odd? Tell us on <a href="/discord">Discord</a>.</p>
   <h2 id="shortcuts">Shortcuts</h2>
   <p><span class="kbd">Ctrl</span> <span class="kbd">1</span> to <span class="kbd">9</span> jumps to the first nine pages; <span class="kbd">Ctrl</span> <span class="kbd">,</span> opens Settings (<span class="kbd">Cmd</span> on a Mac).</p>
   <h2 id="phone">On your phone</h2>
@@ -455,15 +510,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <p>The app's quick-action bar: <b>Pause</b>, <b>Round</b> (with <b>Start a mode vote</b>), <b>Map</b>, bots (<b>Difficulty</b>, <b>Bot style</b>), <b>You</b>, <b>Announce</b> and <b>Record demo</b>.</p>
   <h2 id="modes">Game modes</h2>
   <p><a href="#last-stand">Last Stand</a> and <a href="#battle-royale">Battle Royale</a> come with their own maps. Zombie Plague, Warcraft 3, SuperHero, Gun Game, Deathrun, Surf, Paintball and the rest install from <b>Mods</b>; each is patched for bots, with a note on how well they play it. Switch modes from Play or <span class="kbd">F3</span> (the map reloads). Mode chat commands are under <a href="#commands-modes">In-game commands</a>.</p>
-  <p id="new-modes" data-keywords="jailbreak racing race kart zombie escape ze fun grenade war gun game solo">Built in, and picked by the map's name:</p>
-  <ul>
-    <li><b>Jailbreak</b> (<code>jail_</code>, <code>jb_</code> maps): prisoners and guards on Loner-Strike's own rules. The warden gives orders and runs games, rebels are kill on sight after a warning, and the last prisoner gets a last request duel. Bots play every role. Its settings are on the Rules and Bots pages.</li>
-    <li><b>Racing</b> (kart and race maps): to the finish or laps of a circuit, with the finish order on the HUD.</li>
-    <li><b>Fun</b> (<code>fun_</code> maps): the map as it's built, with its own buttons, teleports, arenas and guns.</li>
-    <li><b>Grenade War</b> (<code>he_</code> maps): HE grenades only, a new one after every throw.</li>
-    <li><b>Gun Game (Solo)</b>: two teams, every player levels up alone.</li>
-    <li><b>Zombie Escape</b> (<code>ze_</code> maps, installed with Zombie Plague Advanced): humans run for the map's escape while zombies hunt them. Bots can't finish most escapes yet.</li>
-  </ul>
+  <p><a href="#new-modes">Jailbreak, Racing, Fun, Grenade War, Gun Game (Solo) and Zombie Escape</a> are new in 1.2. <a href="#base-builder">Base Builder</a> has a page of its own.</p>
   <p id="map-fit" data-keywords="too many models map skipped refused crash mapfit">The game can load only so many models at once. A map with more models than a mode leaves room for is skipped by that mode's map list, rotation and votes, and refused with a message if you pick it; if it loads anyway, the server switches to a mode that fits instead of crashing. To see the numbers, type <code>gm_mapfit &lt;mode&gt; &lt;map&gt;</code> in the server console (for example <code>gm_mapfit basebuilder bb_aztec</code>).</p>
   <p id="mode-settings">A <a href="#game-mode-studio">Game Mode Studio</a> mode can have <b>settings</b> its maker lets hosts change (points to win, round time and the like). They show under the mode on Play and on a server's <b>Modes</b> tab; each server keeps its own, and they apply from the next map or round. A value outside the maker's range is kept, with a warning.</p>
   <figure class="shot">
@@ -502,9 +549,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <li><b>Do it ahead of time.</b> <b>Teach bots maps</b> on the Maps page learns several at once, and can <b>Re-learn maps bots already know</b> if they play one badly.</li>
   </ul>
   <p>What bots know about your maps is shared with your servers.</p>
-  <h3 id="map-hints" data-keywords="hints lsh camp sniper spot button jump duck avoid base builder">Map hints</h3>
-  <p>Hints show the bots what a map's nav can't: camp, sniper and hold spots, buttons to press, jump and duck spots, and areas to avoid. Place them in the <a href="#nav-fixer">Nav fixer</a>'s Hints layer (<span class="kbd">H</span>) or with the map editor's Hint tool (<span class="kbd">Y</span>). They're saved next to the map (<code>maps/&lt;map&gt;.lsh</code>), and <b>Send to my servers</b> takes them along.</p>
-  <p>A <b>Base spot</b> is for Base Builder: bots build their base there. In a room or a tunnel, they wall up the ways in. On open ground, give it a <b>Width</b> and <b>Length</b> and they build a box of walls with one door (<b>Door faces</b> picks the side). With more than one spot, rounds vary between them. A spot that can't work is skipped, and the server log (<code>addons/amxmodx/logs</code>) says why.</p>
+  <p>To show bots where to camp, snipe, jump or build, see <a href="#map-hints">Map hints and callouts</a>.</p>
   <h2 id="map-downloads">When a download fails</h2>
   <ul>
     <li><b>GameBanana is busy</b>: try again in a minute.</li>
@@ -519,7 +564,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <p class="crumb">Basics</p>
   <h1>Mods, sounds and more</h1>
   <h2 id="mods-page">Mods</h2>
-  <p>A game mode changes how the whole game plays; you switch between them. An add-on works on top of any mode and is switched on in <b>Add-ons</b>, like the grappling hook (bind it: <code>bind v +hook</code>).</p>
+  <p>A game mode changes how the whole game plays; you switch between them. An add-on works on top of any mode and is switched on in <b>Add-ons</b>, like the grappling hook (bind it: <code>bind v +hook</code>) or the parachute (hold jump while falling).</p>
   <ul>
     <li><b>Install</b> and <b>Remove</b> each one. Removing puts back what it replaced.</li>
     <li><b>Reinstall</b> puts a mod's files in fresh. <b>Didn't build</b> needs <b>Try again</b>.</li>
@@ -632,7 +677,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   </ol>
   <h2 id="br-rounds">How a game goes</h2>
   <ul>
-    <li><b>Drop in</b>: fall slowly through a thick haze (a short view, so nobody spots everyone from the sky) and steer with <span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span>; landing doesn't hurt.</li>
+    <li><b>Drop in</b>: watch yourself, in third person, fall slowly through a thick haze (a short view, so nobody spots everyone from the sky) and steer with <span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span>; landing doesn't hurt.</li>
     <li><b>Loot-up time</b>: the start kit, and a few seconds when nothing can hurt anyone.</li>
     <li><b>No buying</b>: everything comes from crates, floor weapons and supply drops.</li>
     <li><b>The zone</b> closes in stages; the round clock counts down to each, and a horn sounds when it starts closing. Its edge is a storm wall, a purple storm fog hangs outside it, and it hurts more each stage.</li>
@@ -648,7 +693,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <h2 id="br-loot" data-keywords="heal bandage medkit armor level rarity crate ammo hud">Loot and healing</h2>
   <ul>
     <li><b>Loot boxes</b>: you can walk through them, so they never block a door. Hold <span class="kbd">E</span> on one to open it. A box always gives you something you can carry, and says what you found.</li>
-    <li><b>Healing</b>: bandages, medkits and energy drinks. Press <span class="kbd">F</span> (or <code>say /heal</code>) to use one.</li>
+    <li><b>Healing</b>: bandages, medkits and energy drinks. They're in slot <span class="kbd">5</span> (again for the next kind), or press <span class="kbd">F</span> (or <code>say /heal</code>) to use one.</li>
     <li><b>Armor</b> comes in levels 1 to 3, for vests and helmets.</li>
     <li><b>Loot glows</b> by how good it is: white (Common), green (Uncommon), blue (Rare), purple (Epic), gold (Legendary).</li>
     <li><b>The gear panel</b> on the right lists your guns with their rarity tag (<b>[C]</b>, <b>[U]</b>, <b>[R]</b>, <b>[E]</b>, <b>[L]</b>) and ammo, your armor and your heals. It's on by default: <code>say /gear</code> hides or shows it, <code>say /gearlist</code> opens the full list.</li>
@@ -678,6 +723,66 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <p>Times scale with the player count, so small games are quick.</p>
   <h2 id="br-bots">Bots in Battle Royale</h2>
   <p>Bots play by their <a href="#skill-style-personality">playstyle</a>: rushers and knifers hunt, roamers loot, campers, AWPers and lurkers wait. During loot-up they loot instead of fighting.</p>
+</section>
+
+<section class="topic" id="new-modes" data-group="Game modes" data-keywords="jailbreak racing race kart zombie escape ze fun grenade war gun game solo">
+  <p class="crumb">Game modes</p>
+  <h1>Jailbreak, Racing and more</h1>
+  <p class="lead">Pick one on <b>Play</b>, or just start a map made for it. In the game, <code>/help</code> explains the mode you're in.</p>
+  <h2 id="jailbreak" data-keywords="jail jb warden guard prisoner rebel last request simon says">Jailbreak</h2>
+  <p>Maps starting with <code>jail_</code> or <code>jb_</code>. Terrorists are prisoners, Counter-Terrorists are guards.</p>
+  <ul>
+    <li><b>The warden</b>, a guard, gives orders and runs games like Simon Says, red light green light, and hide and seek. Say <code>/w</code> to be the warden, <code>/uw</code> to stop, <code>/menu</code> for the orders.</li>
+    <li><b>Rebels</b> are warned, then fair game. Prisoners can find guns and vents.</li>
+    <li><b>The last prisoner</b> gets a last request, like a duel: <code>/lr</code>.</li>
+    <li><code>/jb</code> shows the rules. Bots play every role; the settings are on the Rules and Bots pages.</li>
+  </ul>
+  <h2 id="racing" data-keywords="race kart cars laps">Racing</h2>
+  <p>Kart and race maps: to the finish, or laps. The order is on your screen, and <code>/race</code> shows the standings. Bots drive too. Laps and fighting are on the Rules page.</p>
+  <h2 id="zombie-escape" data-keywords="ze escape zombie">Zombie Escape</h2>
+  <p><code>ze_</code> maps: humans run for the map's escape while zombies hunt them. It installs with Zombie Plague Advanced, from <b>Mods</b>. Bots can't finish most escapes yet, so it's best with people.</p>
+  <h2 id="fun-mode">Fun</h2>
+  <p><code>fun_</code> maps, played the way they were built: their own buttons, teleports, arenas and guns. Bots join in.</p>
+  <h2 id="grenade-war">Grenade War</h2>
+  <p>HE grenades only, and a new one after every throw. <code>he_</code> maps pick it by themselves.</p>
+  <h2 id="gungame-solo">Gun Game (Solo)</h2>
+  <p>Two teams, but everyone climbs the weapons alone.</p>
+</section>
+
+<section class="topic" id="base-builder" data-group="Game modes" data-keywords="base builder bb_ build blocks zombies polish english commands">
+  <p class="crumb">Game modes</p>
+  <h1>Base Builder</h1>
+  <p class="lead">Builders make a base out of the map's blocks, then the zombies come. Install it from <b>Mods</b>. Its menus and commands are in English now.</p>
+  <h2 id="bb-build">Build</h2>
+  <div class="table"><table>
+    <thead><tr><th>Key</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Hold <span class="kbd">E</span> on a block</td><td>Grab and move it</td></tr>
+      <tr><td>Mouse buttons, holding it</td><td>Closer or further</td></tr>
+      <tr><td><span class="kbd">Q</span>, holding it</td><td>Turn it</td></tr>
+      <tr><td><span class="kbd">F</span> on a block</td><td>Copy it</td></tr>
+      <tr><td><span class="kbd">M</span></td><td>The main menu</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="bb-commands">Commands</h2>
+  <div class="table"><table>
+    <thead><tr><th>Type</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>/guns</code>, <code>/shop</code></td><td>Guns, and the shop</td></tr>
+      <tr><td><code>/bbclass</code>, <code>/builder</code>, <code>/zombi</code></td><td>Your class, the builders' and the zombies'</td></tr>
+      <tr><td><code>/team</code></td><td>Build with someone</td></tr>
+      <tr><td><code>/colors</code></td><td>Color your blocks</td></tr>
+      <tr><td><code>/stuck</code>, <code>/respawn</code></td><td>Get unstuck, or respawn</td></tr>
+      <tr><td><code>/missions</code>, <code>/reward</code>, <code>/mine</code></td><td>Earn things</td></tr>
+      <tr><td><code>/commands</code>, <code>/bind</code>, <code>/bbrules</code></td><td>All the commands, the keys, the rules</td></tr>
+    </tbody>
+  </table></div>
+  <p>The old Polish commands still work.</p>
+  <h2 id="bb-bots">Bots in Base Builder</h2>
+  <ul>
+    <li>Builder bots wall up a spot and hold the door. Choose where with <a href="#base-spots">Base spots</a>.</li>
+    <li>Zombie bots crawl into tunnels people build.</li>
+  </ul>
 </section>
 
 <section class="topic" id="bot-styles" data-group="The bots">
@@ -841,29 +946,40 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
 <section class="topic" id="talking-to-bots" data-group="The bots">
   <p class="crumb">The bots</p>
   <h1>Talking to the bots</h1>
-  <p class="lead">Type in team chat and they answer, or do what you ask.</p>
+  <p class="lead">Type in team chat and they answer, or do what you ask. You can also <a href="#voice">say it</a>, and <a href="#ai-conversation">AI Conversation</a> makes them better company.</p>
+  <h2 id="first-order" data-short="Try it">Try it</h2>
+  <ol>
+    <li>In a game with bots on your team, open team chat (usually <span class="kbd">U</span>).</li>
+    <li>Type <code>follow me</code>. Somebody does.</li>
+    <li>Start with a bot's name to ask just that one: <code>derek hold b for 2 minutes</code>.</li>
+    <li>Type <code>nvm</code> to let them go.</li>
+  </ol>
   <h2 id="how-they-listen">How they listen</h2>
   <ul>
-    <li>Wording close to the examples works. Start with a bot's name or nickname to ask just that one.</li>
-    <li>Each decides by personality: a lurker may ignore "rush b". A bot only says yes when it does it.</li>
-    <li>They also react to praise, trash talk and "gg".</li>
+    <li>Wording close to the examples works, in any of the <a href="#language">bots' 38 languages</a>.</li>
+    <li>Each decides by personality: a lurker may ignore "rush b". Want them to do as they're told? On the <b>Bots</b> page, set <b>Bots follow orders</b> to <b>Always</b>.</li>
+    <li>A busy bot does it after the fight or passes it on. One that can't says why.</li>
+    <li>They remember. Be rude and one may hold a grudge, until you say sorry.</li>
   </ul>
   <h2 id="commands">What you can say</h2>
   <div class="table">
-  <table>
+  <table id="orders">
     <thead><tr><th>For</th><th>Say</th></tr></thead>
     <tbody>
-      <tr><td><b>Moving</b></td><td>go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm</td></tr>
+      <tr><td><b>Moving</b></td><td>go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, come here, wait here, nvm</td></tr>
+      <tr><td><b>For how long</b></td><td>hold b <i>for 2 minutes</i>, <i>till the plant</i>, <i>rest of the round</i>, <i>till i say stop</i></td></tr>
+      <tr><td><b>Teamwork</b></td><td>trade me, boost me, cover me while i plant, don't peek wait for me, you two stick together</td></tr>
       <tr><td><b>Buying</b></td><td>eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb</td></tr>
       <tr><td><b>Grenades</b></td><td>flash for me, flash long, smoke mid, nade them</td></tr>
       <tr><td><b>Callouts</b></td><td>two long, awp mid, they're all b, bomb b, one short he's low</td></tr>
       <tr><td><b>The bomb</b></td><td>plant b, plant here, go defuse, where's the bomb</td></tr>
       <tr><td><b>Questions</b></td><td>money?, hp?, what gun?, how many left?, where'd they go, where are you?, who killed me, who has awp?, are they eco?</td></tr>
-      <tr><td><b>Just for fun</b></td><td>jump, crouch spam, spray that wall</td></tr>
+      <tr><td><b>Games</b></td><td>knife fight me, race me to b, hide and seek, pistols only next round, teach me a spot</td></tr>
+      <tr><td><b>Just for fun</b></td><td>do something crazy, conga line, dance, line up, jump, spray that wall, roast me</td></tr>
     </tbody>
   </table>
   </div>
-  <p>The Bots page lists all of this under <b>What you can tell the bots</b>.</p>
+  <p>The Bots page lists the main ones under <b>What you can tell the bots</b>. During a map vote, ask for a map and bots lean that way.</p>
   <h2 id="not-answering">When they don't answer</h2>
   <ul>
     <li>Check <b>Bots answer your chat</b> is on, and type orders in <b>team</b> chat.</li>
@@ -877,21 +993,31 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
 <section class="topic" id="ai-conversation" data-group="The bots">
   <p class="crumb">The bots</p>
   <h1>AI Conversation</h1>
-  <p class="lead">Experimental: bots write their own chat replies with a small model, so they talk back like real players and understand what you ask them. Kills, round wins and other game events still use the written lines, and a bot uses one whenever the model is slow or writes something odd.</p>
+  <p class="lead">Experimental: bots write their own replies, so they talk back like real players. Kills, round wins and other game events still use written lines, and so does a bot whose model is slow or writes something odd.</p>
   <h2 id="ai-conversation-setup">Turn it on</h2>
-  <ul>
-    <li><b>Your own game</b>: on the <b>Bots</b> page, turn on <b>Use AI Conversation</b>. The first time, it offers to download the model (Loner-Strike Conversation, 550 MB) right there and turns on when that's done. <b>Try it</b> shows three bots' answers without a game running.</li>
-    <li><b>A server on this computer</b>: the same switch on the server's <b>AI &amp; voice</b> tab. The model is downloaded once for this computer and shared by your game and local servers, so it can be downloaded, tried or removed from either page.</li>
-    <li><b>A Linux server</b>: the switch on its <b>AI &amp; voice</b> tab downloads the model onto the server's machine and sets it up as a service (about 570 MB, a few minutes), with its progress on the tab. Nothing downloads to this computer. It runs only while the server does.</li>
-  </ul>
-  <h2 id="ai-conversation-needs">What it needs</h2>
-  <p>About 1 GB of free memory and some CPU while bots reply. On a slow computer that can cost a few frames; on a small VPS it can slow the game for everyone. On this computer nothing leaves it; on a Linux server it all stays on that machine. Bot chat is in English for now.</p>
+  <ol>
+    <li>On the <b>Bots</b> page, find <b>AI Conversation</b> and pick a model. <b>Recommended for this PC</b> marks the one that fits.</li>
+    <li>Turn on <b>Use AI Conversation</b>. The first time it downloads the model, and turns on when that's done.</li>
+    <li><b>Try it</b>: three bots answer you right there, without a game.</li>
+  </ol>
+  <p><b>On a server</b>, the switch is on its <b>AI &amp; voice</b> tab. A server on this computer shares your model; a Linux server downloads its own.</p>
+  <h2 id="ai-conversation-needs">Light or Full</h2>
+  <div class="table"><table>
+    <thead><tr><th>Model</th><th>Download</th><th>Needs, while bots reply</th><th>Languages</th></tr></thead>
+    <tbody>
+      <tr><td><b>Light</b></td><td>550 MB</td><td>About 1 GB of free memory. Fine on most PCs</td><td>English</td></tr>
+      <tr><td><b>Full</b></td><td>1.3 GB</td><td>About 3 GB and several CPU cores. Better stories and conversation</td><td>English, German, Spanish, Brazilian Portuguese, Polish, Russian, Ukrainian, Simplified Chinese</td></tr>
+    </tbody>
+  </table></div>
+  <p>In other languages, bots use their written lines. On a small VPS it can slow the game for everyone.</p>
+  <h2 id="ai-privacy">Privacy</h2>
+  <p>It runs on your computer, or on your Linux server's machine. Nothing you say leaves it.</p>
 </section>
 
 <section class="topic" id="voice" data-group="The bots">
   <p class="crumb">The bots</p>
   <h1>Voice commands</h1>
-  <p class="lead">Bots understand voice like team chat: say "rush b" or "Derek, flash for me". On <a href="#servers">dedicated servers</a> they hear everyone's team voice; in your own game they hear your microphone.</p>
+  <p class="lead">Say it instead of typing it: "rush b" or "Derek, flash for me". On <a href="#servers">dedicated servers</a> they hear everyone's team voice; in your own game they hear your microphone.</p>
   <h2 id="voice-setup">Set it up</h2>
   <ol>
     <li>Open the server's <b>AI &amp; voice</b> tab. On this computer, click <b>Install</b> first (about 500 MB, once for every server here), or just turn the switch on and it offers to install. On a Linux server the models download onto the server when you turn it on.</li>
@@ -899,14 +1025,25 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <li>Join and talk on your team's voice chat.</li>
   </ol>
   <h2 id="voice-play" data-keywords="microphone push to talk own game play listen server">In your own game</h2>
-  <p>The game's own server has no voice feed, so the app listens to your microphone instead. On the <b>Bots</b> page, under AI Conversation, set <b>Bot voice commands</b> to <b>Always on</b> (it hears when you talk) or <b>Push to talk</b>. It uses the same models as servers' voice and offers to install them the first time.</p>
+  <ol>
+    <li>On the <b>Bots</b> page, under <b>AI Conversation</b>, find <b>Bot voice commands</b>.</li>
+    <li>Pick <b>Push to talk</b> or <b>Always on</b>. The first time, it downloads the speech models.</li>
+    <li>Pick your microphone, press <b>Test</b> and talk: the bar should move.</li>
+    <li>Start a game from <b>Play</b>, and talk.</li>
+  </ol>
   <ul>
+    <li>Windows and Mac only. On Linux, use a dedicated server.</li>
     <li>It listens only while you host a game from Play, and only your own voice is understood. For everyone's voice, use a dedicated server.</li>
     <li>Push to talk uses your voice key in the game (or another you pick) and still talks to other players. Loner-Strike puts the key in your <code>userconfig.cfg</code> and takes it out again when you turn this off.</li>
-    <li>Pick the microphone and check its level with <b>Test</b>. On a Mac, allow Loner-Strike under System Settings, Privacy &amp; Security, Microphone.</li>
+    <li>On a Mac, allow Loner-Strike under System Settings, Privacy &amp; Security, Microphone.</li>
+  </ul>
+  <h2 id="voice-choice" data-short="Language and model" data-keywords="language speech model base small accuracy">Language and speech model</h2>
+  <ul>
+    <li><b>Language you speak</b>: one of <a href="#language">ten</a>. <b>Automatic</b> follows the app's.</li>
+    <li><b>Speech model</b>: <b>Base</b> is fast and right for most. <b>Small</b> hears better over game noise but is about three times slower.</li>
   </ul>
   <h2 id="voice-privacy">Privacy</h2>
-  <p>Speech becomes text on the server's machine; no audio is kept or sent. Heard lines are logged under <b>What it heard</b>. Only teammates reach the bots; muted players and filtered words are left out.</p>
+  <p>Speech becomes text on the machine running the game or server; no audio is kept or sent. Heard lines are logged under <b>What it heard</b>. Only teammates reach the bots; muted players and filtered words are left out.</p>
   <h2 id="voice-remove">Remove it</h2>
   <p>On this computer, <b>Remove</b> in the same tab turns voice off on every server here and deletes the models. On Linux, turn the switch off.</p>
   <h2 id="voice-not-working" data-keywords="voice not working broken mic microphone">When it doesn't work</h2>
@@ -919,6 +1056,66 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <li>Heard wrong? Speak a little slower and start with the order: "rush b", "flash long".</li>
   </ul>
 
+</section>
+
+<section class="topic" id="map-hints" data-group="The bots" data-keywords="hints lsh camp sniper spot button jump duck avoid base builder waypoints waypoint callouts pwf graph ewp">
+  <p class="crumb">The bots</p>
+  <h1>Map hints and callouts</h1>
+  <p class="lead">Two ways to tell bots about a map. <b>Hints</b> say what to do somewhere. <b>Callouts</b> say what a place is called.</p>
+  <div class="table"><table>
+    <thead><tr><th>You want</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td>Bots to camp, snipe, press or jump here</td><td><a href="#place-hints">A map hint</a></td></tr>
+      <tr><td>Base Builder bots to build here</td><td><a href="#base-spots">A Base spot</a> (a kind of hint)</td></tr>
+      <tr><td>"Go catwalk" to work</td><td><a href="#callouts">A callout</a></td></tr>
+      <tr><td>To use waypoints made for other bots</td><td><a href="#import-waypoints">Import waypoints</a></td></tr>
+      <tr><td>Bots to walk where they don't</td><td>The <a href="#nav-fixer">Nav fixer</a></td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="place-hints" data-short="Place a hint">Place a hint</h2>
+  <ol>
+    <li>Open <b>Tools › Nav fixer</b> and pick the map. (The bots need to <a href="#teach-bots">know the map</a> first.)</li>
+    <li>Press <span class="kbd">H</span> for <b>Hints</b>.</li>
+    <li>Pick a kind, then click the floor.</li>
+    <li>For a camp or sniper spot, press <b>Face a spot</b> and click what the bot should watch.</li>
+    <li><b>Save hints</b>.</li>
+  </ol>
+  <p>Making the map yourself? The map editor has the same thing: the Hint tool (<span class="kbd">Y</span>).</p>
+  <!-- SCREENSHOT: map-hints (Nav fixer, Hints layer, a camp spot picked with its facing; 1440 x 900) -->
+  <div class="shot-todo">Screenshot to come: the Nav fixer's Hints layer, with a camp spot picked</div>
+  <h2 id="hint-kinds" data-short="The kinds">The kinds</h2>
+  <div class="table"><table>
+    <thead><tr><th>Hint</th><th>What bots do</th></tr></thead>
+    <tbody>
+      <tr><td><b>Camp spot</b></td><td>Hold it in cover, more often than other spots</td></tr>
+      <tr><td><b>Sniper spot</b></td><td>The same, with a scoped rifle</td></tr>
+      <tr><td><b>Hold point</b></td><td>Defend it in modes about holding a place, like Last Stand</td></tr>
+      <tr><td><b>Button</b></td><td>Press it as they pass</td></tr>
+      <tr><td><b>Jump</b>, <b>Duck</b></td><td>Jump or crouch there, where the nav doesn't already say so</td></tr>
+      <tr><td><b>Avoid zone</b></td><td>Go around, if there's another way</td></tr>
+      <tr><td><b>Preferred route</b></td><td>Like going this way. Click its points, then <b>Finish route</b></td></tr>
+      <tr><td><b>Base spot</b></td><td>Build their base here, in Base Builder</td></tr>
+    </tbody>
+  </table></div>
+  <p>Hints don't add places to walk: the nav does that.</p>
+  <h2 id="base-spots" data-keywords="base builder base spot where bots build box width length door tunnel">Base spots, for Base Builder</h2>
+  <ol>
+    <li>Place a <b>Base spot</b> where the bots should build.</li>
+    <li>In a room or tunnel, that's all: they wall up the ways in.</li>
+    <li>On open ground, fill in <b>Width</b> and <b>Length</b> (128 to 512): they build a box of walls with a door. <b>Door faces</b> picks its side.</li>
+    <li><b>Save hints</b>.</li>
+  </ol>
+  <p>With several spots, rounds vary between them. One that can't work is skipped, and the log in <code>addons/amxmodx/logs</code> says why.</p>
+  <h2 id="import-waypoints" data-keywords="yapb podbot sypb e-bot waypoint import pwf ewp graph">Import waypoints</h2>
+  <p>Waypoints from YaPB (<code>.graph</code>), PODBot or SyPB (<code>.pwf</code>) and E-Bot (<code>.ewp</code>) can become hints:</p>
+  <ol>
+    <li>Open the map's hints and press <b>Import waypoints…</b>. Pick the file.</li>
+    <li>See what's in it, and add them.</li>
+    <li>Look them over on the map, then <b>Save hints</b>.</li>
+  </ol>
+  <p>Camp, sniper, button, jump and crouch marks come over. The paths don't: Loner-Strike's bots find their own way with the nav.</p>
+  <h2 id="hints-servers" data-short="On your servers">On your servers</h2>
+  <p>Hints are saved beside the map (<code>maps/&lt;map&gt;.lsh</code>). <b>Send to my servers</b> takes them along, and so does a map you <a href="#publishing">publish</a>.</p>
 </section>
 
 <!-- ============ Multiplayer ============ -->
@@ -938,7 +1135,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <thead><tr><th>Group</th><th>Tools</th></tr></thead>
     <tbody>
       <tr><td><b>Studios</b></td><td><a href="#map-editor">Map editor</a>, <a href="#game-mode-studio">Game Mode Studio</a>, <a href="#weapon-studio">Weapon Studio</a>, <a href="#class-studio">Class Studio</a>, <a href="#creature-studio">Creature Studio</a>, <a href="#plugin-studio">Plugin Studio</a></td></tr>
-      <tr><td><b>Test &amp; fix</b></td><td><a href="#map-simulator">Map simulator</a>, Mode balance, <a href="#map-doctor">Map doctor</a>, <a href="#nav-fixer">Nav fixer</a></td></tr>
+      <tr><td><b>Test &amp; fix</b></td><td><a href="#map-simulator">Map simulator</a>, <a href="#mode-balance">Mode balance</a>, <a href="#map-doctor">Map doctor</a>, <a href="#nav-fixer">Nav fixer</a></td></tr>
       <tr><td><b>Map extras</b></td><td><a href="#callouts">Callouts</a>, <a href="#radar-maker">Radar maker</a>, <a href="#map-viewer">Map viewer</a>, <a href="#textures-models">Textures &amp; models</a></td></tr>
       <tr><td><b>Watch</b></td><td><a href="#replay">Replay</a>, <a href="#demos">Demos</a></td></tr>
       <tr><td><b>Customize</b></td><td><a href="#crosshair-config">Crosshair &amp; config</a>, <a href="#bot-people">Bot people</a>, <a href="#spray-maker">Spray maker</a></td></tr>
@@ -952,6 +1149,8 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <li><b>Focus</b> (<span class="kbd">Ctrl</span> <span class="kbd">Shift</span> <span class="kbd">Enter</span>, <span class="kbd">Cmd</span> on a Mac) hides everything but the tool.</li>
     <li>A tool opens on the map you last used it on.</li>
   </ul>
+  <h2 id="unsaved-work" data-keywords="unsaved changes lost crash recover recovery copy quit">Unsaved work</h2>
+  <p>Quitting, closing the window or updating with unsaved work asks first. If the app stops unexpectedly, the studios keep a recovery copy and offer it the next time you open them.</p>
   <h2 id="tools-safe">Your files are backed up</h2>
   <p>Tools back up game files before changing them; most have <b>Put back the previous file</b> in <b>More</b>. Keep your own copy of work you care about, and tell us on <a href="/discord">Discord</a> when something's off.</p>
 </section>
@@ -1490,61 +1689,174 @@ public on_spawn(id)
   </ul>
 </section>
 
-<section class="topic" id="weapon-studio" data-group="Studios" data-keywords="weapon gun custom rifle shotgun sniper pistol projectile plasma rocket buy menu weapons.ini">
+<section class="topic" id="weapon-studio" data-group="Studios" data-keywords="weapon gun custom rifle shotgun sniper pistol projectile plasma rocket buy menu weapons.ini first tutorial beginner how to">
   <p class="crumb">Studios</p>
   <h1>Weapon Studio</h1>
-  <p class="lead">Make your own guns from a stock one: its own models and sounds, damage, clip and spare ammo, fire rate, reload, recoil, spread, fire mode, projectiles and price. Players don't install anything: they download the files the way they get a map's.</p>
-  <p>Weapon Studio is in beta: keep your own copy of weapons you care about, and tell us on <a href="/discord">Discord</a> when something's off.</p>
-  <h2 id="weapon-make">Making a weapon</h2>
+  <p class="lead">Make your own guns, launchers, gadgets and power-ups. Start from a ready-made one, change what you like, and play with it. People who join download it like a map.</p>
+  <p>Weapon Studio is in <b>beta</b>: keep a copy of weapons you care about, and tell us on <a href="/discord">Discord</a> when something's off.</p>
+  <!-- SCREENSHOT: weapon-studio (the whole page, a weapon on the Range tab, only "Name and kind" open; 1440 x 900) -->
+  <div class="shot-todo">Screenshot to come: Weapon Studio, with a weapon on the test range</div>
+  <h2 id="first-weapon" data-short="Your first weapon" data-keywords="first weapon tutorial beginner start five minutes">Your first weapon in 5 minutes</h2>
+  <p>A stronger AK-47, from nothing to firing it in the game. You can ignore every setting this doesn't mention.</p>
+  <ol>
+    <li><b>Make it.</b> Open <b>Tools › Weapon Studio</b> and press <b>New weapon…</b>. Beside <b>Copy one of the game's guns</b>, pick the AK-47. Type a name and press <b>Make</b>.</li>
+    <li><b>Change one thing.</b> On the right, open <b>Damage</b> and move the <b>Damage</b> slider up.</li>
+    <li><b>Try it on the range.</b> In the middle, press <b>Fire</b>. The numbers are the damage it did. Nothing here touches your game.</li>
+    <li><b>Add it to a mode.</b> Press <b>Add to a mode…</b>, check <b>Classic</b>, then <b>Done</b>. A weapon is <b>off everywhere until you do this</b>.</li>
+    <li><b>Save</b>, at the bottom right.</li>
+    <li><b>Play.</b> Press <b>Start a game</b>, pick Classic and any map. Already playing? Change the map: new weapons load with a map.</li>
+    <li><b>Buy it.</b> In a buy zone, say <code>/weapons</code> in chat and pick it from the menu. It isn't in the game's own buy menu.</li>
+  </ol>
+  <p>That's all of it. From here on, change a setting, <b>Fire</b>, and <b>Save</b>.</p>
+  <h2 id="weapon-not-there" data-short="It isn't in the game" data-keywords="missing not showing doesn't show no custom weapons in this mode can't buy">It isn't in the game?</h2>
+  <div class="table"><table>
+    <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>"No custom weapons in this mode."</td><td><b>Add to a mode…</b>, the mode you're playing, then <b>Save</b> and change the map</td></tr>
+      <tr><td>The menu opens without it</td><td>Change the map. Still missing? Check <b>Who can buy it</b> isn't the other team</td></tr>
+      <tr><td>"You're not in a buy zone."</td><td>Buy at your spawn, during the buy time, as with any gun</td></tr>
+      <tr><td>It replaced my other gun</td><td>You carry <a href="#weapon-slots">one primary and one pistol</a></td></tr>
+      <tr><td>It's not on my server</td><td><a href="#weapon-share">Send to servers…</a></td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="weapon-slots" data-short="What you can carry" data-keywords="two weapons same base ak replace slot carry both primary pistol">You carry one primary and one pistol</h2>
+  <p>Every custom weapon is built on one of the game's guns. Pistols are your <b>pistol</b>; every other gun is your <b>primary</b>. Buying a second primary drops the first, as in the game, even if they're built on different guns. So a custom rifle and a custom shotgun can't be carried together, but a custom rifle and a custom pistol can.</p>
+  <p>To carry a gadget beside your rifle, give it a pistol under <b>Models, sounds, icon › Works like</b>.</p>
+  <h2 id="weapon-range" data-short="The test range">The test range</h2>
   <ul>
-    <li><b>New weapon…</b> copies one of the game's guns, or starts from a ready-made gun, launcher, gadget or item. The line over the preview says which modes it's on in, with what to do next. The weapon is on show on the left: on a 3D <b>test range</b>. <b>Fire</b> shoots a player at 5, 15 or 30 meters, in first person or from the side, with the weapon's spread, recoil, projectile, effects, damage and behaviors; alt fire and its other triggers have buttons, and so do an item's pickup and use. <b>Slow motion</b> and <b>Replay</b> show it again. What the range can't show it says in words. Its settings show there as you change them. Charts are in the tabs beside it.</li>
-    <li><b>Stands on</b>: every custom weapon is a stock weapon the server dresses up. <b>Automatic</b> picks the one closest to its kind, fire mode and pace. It decides the slot (a rifle base is a primary, a pistol base a pistol) and the animations a model without its own play.</li>
-    <li><b>Spread</b>: <b>Laser</b> (exact), <b>Cone</b> (anywhere in a cone, with pellets for a shotgun), or <b>Pattern</b> (the same points every shot). Moving makes it 1.6 times wider, the air 3 times, ducking 0.8, like the stock guns.</li>
-    <li><b>Fire mode</b>: semi, auto, burst, pump or bolt. <b>Projectile</b>: bullets hit at once; a bolt, rocket, grenade or plasma flies at its speed, and can drop. <b>Effect</b>: tracers, an explosion, fire or freeze where it lands.</li>
-    <li><b>Try it in the game</b>: <b>Put it in my hands</b> gives it to you on your running map (save first; new weapons load with the next map).</li>
+    <li><b>Fire</b> shoots (hold it to keep firing). More buttons show up when the weapon has more to do, like <b>Alt fire</b>.</li>
+    <li><b>Slow motion</b> and <b>Replay</b> show the last shot again. <b>First person</b> and <b>Side view</b> change where you look from, and the speaker mutes it.</li>
+    <li><b>Distance</b>, <b>Aim</b>, <b>Stance</b> and <b>Target</b> set up the shot: a far target, a moving one, shooting from a jump.</li>
+    <li><b>View</b> turns on extra measurements, like reach or the spread circle, and says which of them the game shows too.</li>
+    <li>The other tabs compare it with a stock gun: <b>Damage</b> (shots to kill), <b>Timing</b>, <b>Recoil</b> and <b>Money</b>.</li>
   </ul>
-  <h2 id="weapon-modes">Modes, buying and bots</h2>
+  <h2 id="weapon-make" data-short="Where to go next">Where to go next</h2>
   <ul>
-    <li>A custom weapon is <b>off in every mode until you add it</b>: <b>Add to a mode…</b> over the preview picks its modes, the game's and yours. The <b>Modes</b> tab shows what each mode has, at what price, for which side, and whether it's bought or given at every spawn.</li>
-    <li>Players buy them from the weapons menu: <b>say /weapons</b> (or bind a key to <code>buyweapons</code>), in a buy zone during the buy time, like the stock guns. Battle Royale loot, supply drops, shops and Game Mode Studio's give nodes can hand them out too, by name.</li>
-    <li>Bots buy custom weapons when they're worth the money to them, and use them for what they are: a shotgun up close, a sniper far, short taps with a slow semi, leading a slow projectile.</li>
-    <li><b>Send to servers…</b> puts your weapons (with their models, sounds and HUD pictures) on servers of yours; a server's own weapons are never changed. <b>Share</b> publishes one on the community browser.</li>
-  </ul>
-  <h2 id="weapons-how">How custom weapons work</h2>
-  <ul>
-    <li><b>What it edits.</b> <code>weapons.ini</code>, each mode's <code>&lt;mode&gt;.weapons.ini</code>, and a HUD entry per weapon (<code>sprites/weapon_lsw_&lt;name&gt;.txt</code>) in the game picked at the top.</li>
-    <li><b>What players see.</b> While a custom weapon is in hand, the game's own weapon prediction is off, so the server plays its animations and sounds. Online that means a shot shows a ping later than with a stock gun; for the host of a Play game there's no wait.</li>
-    <li><b>The buy menu.</b> The game's buy menu can't get new entries from a server, so custom weapons have their own menu.</li>
-    <li><b>Icons.</b> The weapon list on the HUD shows the weapon's own picture when it has one (Make sprite… in the HUD section; 170 × 45 works best). The kill feed shows the base's icon: the game can't get new kill icons from a server. The one killed sees the weapon's name, and the server log names it.</li>
-    <li><b>Limits.</b> Up to 32 custom weapons a game. Two custom weapons on the same base can't be carried at once. A shotgun loads shell by shell up to its base's tube. Bullets don't go through walls.</li>
+    <li><b>Something stranger</b>: <b>New weapon…</b> has a Plasma launcher, a Disc launcher, a grappling hook, a medkit and more. Make one, fire it, and see which sections say how many settings are <b>set</b>.</li>
+    <li><b>What a setting does</b>: <a href="#weapon-sections">Weapon Studio, section by section</a>.</li>
+    <li><b>Is it fair?</b> <a href="#mode-balance">Mode balance</a> has bots fight with it against stock guns.</li>
+    <li><b>Give it to a class</b>: <a href="#class-studio">Class Studio</a>.</li>
   </ul>
 </section>
 
-<section class="topic" id="class-studio" data-group="Studios" data-keywords="class classes player model abilities dash double jump jetpack aura scream classes.ini perks">
+<section class="topic" id="weapon-sections" data-group="Studios" data-keywords="weapon settings reference damage ammo firing accuracy projectile effects powers logic graph behaviors item power-up">
+  <p class="crumb">Studios</p>
+  <h1>Weapon Studio: every section</h1>
+  <p class="lead">What each section on the right is for. New here? Start with <a href="#first-weapon">your first weapon</a>. Most weapons only need the first group.</p>
+  <h2 id="weapon-basics" data-short="The basics">The basics</h2>
+  <div class="table"><table>
+    <thead><tr><th>Section</th><th>What it's for</th></tr></thead>
+    <tbody>
+      <tr><td><b>Name and kind</b></td><td>What players see, and whether it's a pistol, SMG, shotgun, rifle, sniper or machine gun. Bots go by the kind</td></tr>
+      <tr><td><b>What it shoots</b></td><td><b>Bullets</b> hit at once. A <b>Bolt</b>, <b>Rocket</b>, <b>Grenade</b> or <b>Plasma</b> flies there, and <b>Drop</b> makes it fall. <b>When it hits</b>: just damage, a streak, an explosion, fire or freeze</td></tr>
+      <tr><td><b>Damage</b></td><td>On the chest, up close; headshots; and how much is left far away</td></tr>
+      <tr><td><b>Ammo</b></td><td>Clip, spare ammo and reload time</td></tr>
+      <tr><td><b>Firing</b></td><td><b>Fire mode</b> (semi, auto, burst, pump, bolt), time between shots, recoil and zoom</td></tr>
+      <tr><td><b>Accuracy</b></td><td><b>Laser</b> is exact, <b>Cone</b> is random (with <b>Pellets</b> for a shotgun), <b>Pattern</b> lands the same every time. Moving and jumping make it worse</td></tr>
+      <tr><td><b>Models, sounds, icon</b></td><td><b>Works like</b> is the game's gun it's built on: its <a href="#weapon-slots">slot</a> and animations (<b>Automatic</b> follows the kind). Then its looks in your hands, in others' and on the ground, its sounds, and its picture on the HUD</td></tr>
+      <tr><td><b>Price and who can buy it</b></td><td>Price, ammo price, team, and how fast you walk with it</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="weapon-extras" data-short="The fun part">The fun part (optional)</h2>
+  <div class="table"><table>
+    <thead><tr><th>Section</th><th>What it's for</th></tr></thead>
+    <tbody>
+      <tr><td><b>Weapon or item, special rules</b></td><td>Make it an <b>Item</b> instead of a weapon, or change its <b>Role</b> so bots don't fight with a gadget</td></tr>
+      <tr><td><b>Item and power-up</b></td><td>Only for items. <b>On touch</b> works when it's picked up. <b>Carried, then used</b> goes in your pocket: double tap <span class="kbd">E</span> or say <code>/use</code></td></tr>
+      <tr><td><b>Lights, sparks and smoke</b></td><td>What it looks like when it fires, hits, flies or kills</td></tr>
+      <tr><td><b>How the shot flies</b></td><td>For things that fly: bounce, stick, home in, come back, split, wait as a mine</td></tr>
+      <tr><td><b>Bullet tricks</b></td><td>For bullets: ricochet, go through walls, jump to the next enemy, a flame cone, healing shots</td></tr>
+      <tr><td><b>Special powers</b></td><td>Pick <b>when</b> (fire, alt fire, on a hit, on a kill…), then <b>Add a power</b>: freeze, teleport, heal, pull, launch, and many more</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Try a power:</b> in <b>Special powers</b>, pick <b>On a hit</b>, press <b>Add a power</b>, choose <b>Slow</b>, and press <b>Fire</b> on the range. In the game a slowed player glows pale blue.</p>
+  <h2 id="weapon-logic" data-keywords="logic graph game mode studio on weapon fire headshot heal rules blocks">Logic, for anything else</h2>
+  <p>When no setting does what you want ("on a headshot, heal"), use the <b>Logic graph</b> at the bottom. Save the weapon, press <b>Edit in Game Mode Studio</b>, and connect blocks such as <b>On Weapon Hit</b>. It runs in every mode that has the weapon, and goes along when you share or send it. The <b>shock rifle</b> under <b>New weapon…</b> comes with one to learn from. New to blocks? See <a href="#studio-first-mode">Make your first mode</a>.</p>
+  <h2 id="weapon-modes" data-short="Modes and prices">Modes, prices and bots</h2>
+  <ul>
+    <li>The <b>Modes</b> tab, at the top, shows each mode's weapons. For each one: <b>To buy</b> or given <b>Every spawn</b>, its price there, and which team gets it.</li>
+    <li><b>Deathmatch and Free for all</b>: they're also in <code>/guns</code>, free. <b>Zombie Plague</b>: they're in its extra items.</li>
+    <li>Bots buy custom weapons and use them for what they are: a shotgun up close, a sniper from far. "Buy me a" or "drop me a" and the weapon's name works in <a href="#orders">chat</a>.</li>
+    <li>Maps can hand them out with a weapon spawner, and modes with Game Mode Studio's give nodes.</li>
+  </ul>
+  <h2 id="weapon-share" data-short="Servers and sharing">Servers and sharing</h2>
+  <ul>
+    <li><b>Send to servers…</b> puts your weapons and their files on your servers. Leave <b>Also add them to the same modes there</b> on, or they'll be off there. A server's own weapons are never changed.</li>
+    <li><b>More › Share</b> publishes one in <a href="#community">Community</a>.</li>
+    <li>Weapons from Community are read only: <b>Remix…</b> makes a copy you can change, with credit.</li>
+  </ul>
+  <h2 id="weapons-how" data-short="Good to know">How custom weapons work</h2>
+  <ul>
+    <li><b>Nothing to install.</b> The server turns one of the game's guns into yours. Players get the files as they join.</li>
+    <li><b>Online, shots show a moment late</b>: by your ping, because the server plays them. In your own game there's no wait.</li>
+    <li><b>The kill feed</b> shows the base gun's icon. The one killed is told the weapon's name.</li>
+    <li><b>Limits</b>: 32 custom weapons in a game, Community's included. A shotgun loads shell by shell, up to its base's tube.</li>
+    <li><b>Files</b>: <code>weapons.ini</code> and each mode's <code>&lt;mode&gt;.weapons.ini</code>, in <code>addons/amxmodx/configs/gamemodes</code>.</li>
+  </ul>
+</section>
+
+<section class="topic" id="class-studio" data-group="Studios" data-keywords="class classes player model abilities dash double jump jetpack aura scream classes.ini perks hold e ability menu first tutorial">
   <p class="crumb">Studios</p>
   <h1>Class Studio</h1>
-  <p class="lead">Make player classes: a player model, health, armor, speed, gravity, jump and knockback, the weapons they start with, may use or never use (stock and Weapon Studio's), and up to three abilities with cooldowns, plus passive triggers. Players don't install anything: they download the files the way they get a map's.</p>
-  <p>Class Studio is in beta: keep your own copy of classes you care about, and tell us on <a href="/discord">Discord</a> when something's off.</p>
-  <h2 id="class-make">Making a class</h2>
+  <p class="lead">Make kinds of player, like a fast Scout or a tough Tank: a look, stats, weapons and abilities. Nobody who joins has to install anything.</p>
+  <p>Class Studio is in <b>beta</b>: keep a copy of classes you care about, and tell us on <a href="/discord">Discord</a> when something's off.</p>
+  <!-- SCREENSHOT: class-studio (a class in 3D, the Abilities tab with two or three abilities; 1440 x 900) -->
+  <div class="shot-todo">Screenshot to come: Class Studio, with a class and its abilities</div>
+  <h2 id="first-class" data-keywords="first class tutorial beginner start five minutes">Your first class in 5 minutes</h2>
+  <ol>
+    <li><b>Make it.</b> Open <b>Tools › Class Studio</b>, press <b>+ New class</b> and pick <b>Scout</b>.</li>
+    <li><b>Look.</b> Type a name, and pick who they look like.</li>
+    <li><b>Stats.</b> Move <b>Speed</b>, then press <b>Race a normal player</b> to see the difference.</li>
+    <li><b>Abilities.</b> Press <b>+ Add an ability</b> and pick one, like <b>Freeze</b>. The ▶ beside it shows it in 3D.</li>
+    <li><b>Where it's used.</b> Press <b>Add to a mode…</b> and check a mode. A class is <b>off everywhere until you do this</b>.</li>
+    <li><b>Play it</b>, at the top right, saves the class and starts the game.</li>
+    <li><b>Pick it.</b> In the game, choose it from the menu. <code>/class</code> in chat opens the menu again.</li>
+  </ol>
+  <h2 id="class-abilities" data-short="Abilities and keys" data-keywords="ability key hold e menu /abilities flashlight nightvision spray cooldown 16">Abilities and their keys</h2>
+  <p>A class can have <b>up to 16 abilities</b>. Each goes on one of these:</p>
+  <div class="table"><table>
+    <thead><tr><th>Key</th><th>In the game</th></tr></thead>
+    <tbody>
+      <tr><td><span class="kbd">F</span>, <span class="kbd">N</span>, <span class="kbd">T</span></td><td>The flashlight, nightvision and spray keys</td></tr>
+      <tr><td>Hold <span class="kbd">E</span></td><td>The use key, held for a moment with nothing to use in front of you</td></tr>
+      <tr><td>Jump in the air</td><td>For a double jump and the like</td></tr>
+      <tr><td>Always on</td><td>No key</td></tr>
+      <tr><td><b>Ability menu</b></td><td>For all the others: <b>hold <span class="kbd">E</span></b>, then a number. <code>/abilities</code> in chat opens it too</td></tr>
+    </tbody>
+  </table></div>
   <ul>
-    <li><b>New class</b> starts from a scout, a tank, a medic, a jumper or a blank class. The class stays on show in 3D while five tabs go through making it: <b>Look</b> (its name and who it looks like), <b>Stats</b> (health, armor, speed and jump against a normal player; <b>Race a normal player</b> and <b>Jump</b> show it), <b>Weapons</b>, <b>Abilities</b> and <b>Where it's used</b>. What few people need is under <b>More</b> in each: a look per team, gravity, charts against your other classes, weapons it can't use, player limits.</li>
-    <li><b>Abilities</b>: as many as you like (the game takes 16), picked from a gallery (dash, double jump, jetpack, heal, shield, freeze…), each on one of the game's keys with its own cooldown. The play button shows it in 3D. <b>More</b> has its sound, effects, when bots use it, and its exact numbers (Weapon Studio's powers). <b>Happens by itself</b> runs powers when players spawn, kill, get hurt, hurt someone, run low on health or die, or every few seconds.</li>
-    <li>A player model without the player's hitboxes is an error, since headshots wouldn't work; missing animations are a note.</li>
-    <li><b>Play it</b> saves the class and starts the game with it, in the mode you pick. In a game that's already running with it, you become that class on the spot (new classes load with the next map).</li>
+    <li>A key holds one ability; a second one on the same key goes to the menu. <b>The ability menu opens with</b> can be another key.</li>
+    <li>Players can bind their own keys: <code>bind x "ls_ability 1"</code>, up to 16.</li>
+    <li>Open an ability to change its power, key and how long until it's <b>Ready again</b>. <b>Build your own</b>, in the gallery, mixes up to four powers.</li>
+    <li><b>Happens by itself</b> needs no key: heal when they kill, explode when they die.</li>
   </ul>
-  <h2 id="class-modes">Modes, bots and sharing</h2>
+  <h2 id="class-make" data-short="The five tabs">The five tabs</h2>
+  <div class="table"><table>
+    <thead><tr><th>Tab</th><th>What it's for</th></tr></thead>
+    <tbody>
+      <tr><td><b>Look</b></td><td>Name, a line for the menu, and the player model. <b>More</b>: a look per team</td></tr>
+      <tr><td><b>Stats</b></td><td>Health, armor, speed and jump. <b>Quick pick</b> sets them for you</td></tr>
+      <tr><td><b>Weapons</b></td><td>What they start with, <a href="#weapon-studio">your own weapons</a> included. <b>Only these</b> takes the mode's weapons away. <b>More</b>: what they can't use</td></tr>
+      <tr><td><b>Abilities</b></td><td><a href="#class-abilities">Powers on keys</a></td></tr>
+      <tr><td><b>Where it's used</b></td><td>Its modes. <b>More</b>: how many players at once, which bots pick it, zombies or humans, guards or prisoners</td></tr>
+    </tbody>
+  </table></div>
+  <h2 id="class-modes" data-short="Modes and sharing">Modes, bots and sharing</h2>
   <ul>
-    <li>Classes are opt-in per mode, yours from Game Mode Studio included: <b>Where it's used</b> adds a class to modes and says who can pick it. <b>Change</b> beside a mode has its whole class list and how players get one: a pick menu (<b>say /class</b>), by team, at random or by the mode itself; each spawn or once a round; a new pick at once or from the next spawn. <b>Someone can't pick it?</b> lists what's in the way.</li>
-    <li>Bots pick classes that fit how they play and use abilities when it helps them.</li>
-    <li><b>Send to servers…</b> puts your classes (with their models, sounds and the custom weapons they use) on servers of yours. <b>Share</b> publishes one on the community browser.</li>
+    <li>The <b>Modes</b> part, at the top, shows each mode's classes and <b>How players get one</b>: a pick menu, by team, at random, or by the mode itself (for Game Mode Studio's <b>Set Class</b>).</li>
+    <li>Bots pick classes that fit how they play, and use their abilities.</li>
+    <li>The <b>…</b> menu has <b>Send to servers…</b> (with the models, sounds and custom weapons they use) and <b>Share…</b> for <a href="#community">Community</a>.</li>
   </ul>
-  <h2 id="classes-how">How classes work</h2>
+  <h2 id="class-not-there" data-short="Can't pick it?" data-keywords="missing not showing can't pick no classes in this mode">Someone can't pick it?</h2>
+  <p>On <b>Where it's used</b>, open <b>Someone can't pick it?</b> It checks everything in the way, with a button for most fixes. Usually it's not in that mode, isn't saved, or the map hasn't changed since. On a server, the class has to be sent there too.</p>
+  <h2 id="classes-how" data-short="Good to know">How classes work</h2>
   <ul>
-    <li><b>What it edits.</b> <code>classes.ini</code> and each mode's <code>&lt;mode&gt;.classes.ini</code> in the game picked at the top.</li>
-    <li><b>Keys.</b> A server only sees the game's own keys, so an ability goes on the flashlight (F), nightvision (N), spray (T), holding use (E) or a jump in the air, or is always on. Players who bind their own keys can use <code>ls_ability 1</code>, <code>2</code> or <code>3</code>.</li>
-    <li><b>No client prediction.</b> Speed, gravity and jumps are the server's: online a dash or a double jump shows a moment late.</li>
-    <li><b>Our own menu.</b> The game's team and class menu can't change, so classes are picked from our own menu.</li>
-    <li><b>Limits.</b> Up to 32 classes a game, 3 abilities and 8 passive triggers a class, 4 behaviors a list, 8 starting weapons.</li>
+    <li><b>The server does it all.</b> Online, a dash or double jump shows a moment late.</li>
+    <li><b>The game's own team menu can't change</b>, so classes have their own.</li>
+    <li><b>Abilities wait for the round to start</b>: they don't work in freeze time.</li>
+    <li><b>Player models</b> need the player's hitboxes, or headshots wouldn't work. The studio says when one doesn't have them.</li>
+    <li><b>Limits</b>: 32 classes in a game, 16 abilities a class, 4 powers an ability, 8 starting weapons.</li>
+    <li><b>Files</b>: <code>classes.ini</code> and each mode's <code>&lt;mode&gt;.classes.ini</code>, in <code>addons/amxmodx/configs/gamemodes</code>.</li>
   </ul>
 </section>
 
@@ -1592,7 +1904,21 @@ public on_spawn(id)
     <li><b>Rounds and sides</b> and <b>Where fights happen</b> show balance and choke points.</li>
     <li><b>Watch in Replay</b> to see it. Earlier runs stay listed.</li>
   </ol>
+  <p><b>Performance</b>, in the report, says how smoothly the server ran and what slowed it down.</p>
   <p>A good run earns the <b>Checked with bots</b> badge in <a href="#community">Community</a>.</p>
+</section>
+
+<section class="topic" id="mode-balance" data-group="Test &amp; fix" data-keywords="balance fair t-sided ct-sided weapon test custom weapon strong">
+  <p class="crumb">Test &amp; fix</p>
+  <h1>Mode balance</h1>
+  <p class="lead">Is a mode fair, or a custom weapon too strong? Bots play it several times, and you see who wins more.</p>
+  <ol>
+    <li>Close the game and your servers.</li>
+    <li>Pick the mode, the map, the <b>Bot skill</b> and how many <b>Runs</b>. More runs give a surer answer.</li>
+    <li>To test one of <a href="#weapon-studio">your weapons</a>, pick it under <b>Weapon test</b>, with up to 4 stock ones to fight. This runs on Classic or Match.</li>
+    <li><b>Run the test</b>. You can leave the page.</li>
+    <li>Read the result: <b>T-sided</b>, <b>CT-sided</b> or <b>Even</b>; for a weapon, stronger, weaker or about even. <b>Not sure</b> means more runs.</li>
+  </ol>
 </section>
 
 <section class="topic" id="map-doctor" data-group="Test &amp; fix">
@@ -1626,6 +1952,7 @@ public on_spawn(id)
     <li><b>Undo</b>, in the bar or the pop-up note, takes back any change.</li>
     <li><b>Save the nav</b>, then <b>Rebuild bot knowledge</b>.</li>
   </ol>
+  <p><b>Hints</b> (<span class="kbd">H</span>) marks camp spots, buttons, jumps and more: <a href="#map-hints">Map hints and callouts</a>.</p>
 </section>
 
 <!-- ============ Map extras ============ -->
@@ -1633,7 +1960,7 @@ public on_spawn(id)
 <section class="topic" id="callouts" data-group="Map extras">
   <p class="crumb">Map extras</p>
   <h1>Callouts</h1>
-  <p class="lead">Name places on a map, so bots say where they are and understand where you mean.</p>
+  <p class="lead">Name places on a map, so bots say where they are and understand where you mean. (To tell them what to <i>do</i> somewhere, use <a href="#map-hints">map hints</a>.)</p>
   <figure class="shot">
     <picture><source srcset="img/1.0/callouts.webp" type="image/webp"><img src="img/1.0/callouts.png" alt="Callouts on de_dust2: the map from above, painted in colors by place, with the list of places on the right" width="1440" height="900" loading="lazy"></picture>
   </figure>
@@ -1720,6 +2047,13 @@ public on_spawn(id)
     <li><b>Watch</b> it (a server's demo: <b>Copy to my game and watch</b>; with the game open you get the console command). <b>Show my path in Replay</b> draws where you went.</li>
     <li><b>Rename</b>, show in folder (Explorer), or <b>Delete</b>. The game only plays demos with plain names.</li>
   </ol>
+  <h2 id="demo-clip" data-keywords="clip video mp4 gif discord share highlight">Clip for Discord</h2>
+  <ol>
+    <li>Close the game and pick a demo.</li>
+    <li>Under <b>Clip for Discord</b>, choose <b>Last 30 s</b>, or <b>Pick a part</b> and type its times. Pick a <b>Format</b>: MP4 or GIF.</li>
+    <li><b>Make clip</b>. The game plays the demo in a small window, then closes by itself.</li>
+  </ol>
+  <p>The first clip may download ffmpeg (about 30 MB).</p>
   <p>Record with the app's <b>Record demo</b> button, or turn on <a href="#hltv">HLTV</a> on a server.</p>
 </section>
 
@@ -1853,6 +2187,8 @@ public on_spawn(id)
       <tr><td><code>/rank</code>, <code>/top15</code>, <code>/statsme</code>, <code>/hp</code></td><td>Stats, and who hurt you</td></tr>
       <tr><td><code>/welcome</code>, <code>/rules</code></td><td>The server's welcome page and rules</td></tr>
       <tr><td><code>votekick</code>, <code>voteban</code></td><td>Vote against a player, if allowed</td></tr>
+      <tr><td><code>/weapons</code></td><td>Buy a <a href="#weapon-studio">custom weapon</a>, if the mode has any. <code>/use</code> uses an item you carry</td></tr>
+      <tr><td><code>/class</code>, <code>/abilities</code></td><td>Pick a <a href="#class-studio">class</a>, or open its ability menu</td></tr>
       <tr><td><code>/vips</code>, <code>/donate</code></td><td>Who's VIP, and how to support the server</td></tr>
     </tbody>
   </table>
@@ -1881,6 +2217,7 @@ public on_spawn(id)
     <li>Zombie Plague and Zombie Escape: <code>zpmenu</code>.</li>
     <li>Jailbreak: <code>/jb</code> for the rules, <code>/w</code> to be the warden (<code>/uw</code> to step down), <code>/menu</code> for the warden's orders and games, <code>/lr</code> for a last request.</li>
     <li>Racing: <code>/race</code> for the standings.</li>
+    <li>Base Builder: <code>/guns</code>, <code>/shop</code>, <code>/commands</code> (<a href="#bb-commands">the rest</a>).</li>
     <li>Warcraft 3: <code>/war3menu</code>, <code>/changerace</code>, <code>/shopmenu</code>.</li>
     <li>SuperHero: <code>/herolist</code>, <code>/myheroes</code>, <code>/drop &lt;hero&gt;</code>.</li>
   </ul>
@@ -2068,6 +2405,7 @@ lsctl logs        the last 100 console lines</code></pre>
   <h1>Updates, security and backups</h1>
   <h2 id="server-updates">Updates</h2>
   <p>After an app update, each server updates its plugins and bot brain once nobody's playing (bots don't count). <b>Update now</b> (Servers or the Health tab) does it at once; turn off <b>Update by itself when nobody's playing</b> to update only by hand.</p>
+  <p>On this computer, an update is prepared in a copy and then swapped in, so it goes in whole or not at all. If the app closes or the power goes halfway, the old files are put back.</p>
   <p>On Linux, security updates install themselves; for the rest, <code>sudo apt update &amp;&amp; sudo apt upgrade</code>. Valve's files: <a href="#maintenance">Health and repairs</a>. Mod, map and sound changes load on the next map.</p>
   <h2 id="security">Security and health</h2>
   <p>Each Linux server's Health tab checks logins, RCON, updates, fail2ban, pending restarts, the sandbox, disk, memory and CPU, and fixes what it can. The app already sandboxes the game, keeps RCON local and installs fail2ban. Only you can:</p>
@@ -2081,7 +2419,7 @@ lsctl logs        the last 100 console lines</code></pre>
   <h2 id="backups">Backups</h2>
   <ul>
     <li>Linux servers are backed up daily while Loner-Strike is open (bans, admins, settings; last 7 kept on your computer). Turn it off in Settings › <b>Backup &amp; restore</b>.</li>
-    <li><b>Back up to a file</b> in Settings saves everything (<b>Back up everything</b>) or <b>Just your game</b>. Passwords are only included if you lock the backup with your own password.</li>
+    <li><b>Back up to a file</b> in Settings saves everything (<b>Back up everything</b>) or <b>Just your game</b>, with your weapons, classes, creatures, modes and map hints. Passwords are only included if you lock the backup with your own password.</li>
     <li><b>Restore a backup</b> in Settings restores all or part (close the game first). The same button in Servers restores one server; each Health tab has <b>Back up this server</b>.</li>
   </ul>
 </section>
@@ -2299,17 +2637,18 @@ args = ["--mcp-stdio"]</code></pre>
   <ul>
     <li>Read and check maps, build, compile and playtest in the map editor, fix navs, name places, make overviews.</li>
     <li>See what you've picked in the map editor, so "make this taller" works, and pick things for you to look at.</li>
-    <li>Work in Game Mode Studio and Plugin Studio, read replays and demos.</li>
+    <li>Make weapons and classes, and work in Game Mode Studio and Plugin Studio.</li>
+    <li>Place map hints, test a mode's balance, change bot and game settings, read replays and demos, and make clips.</li>
     <li>Run your servers and read their consoles, logs, crashes and bots' thinking.</li>
   </ul>
   <p>More than 170 tools in all; <code>/mcp</code> in Claude Code (or your agent's tool list) shows them.</p>
-  <p>Try: "make a small aim arena, check it for bots and playtest it".</p>
+  <p>Try: "make a small aim arena, check it for bots and playtest it", or "make a slow shotgun that freezes people, and add it to Deathmatch".</p>
   <h2 id="mcp-safety">What keeps you in charge</h2>
   <ul>
     <li>Off until you turn it on, and only reachable from your own computer. Web pages can't use it.</li>
     <li>Look-only until <b>Allow changes</b> is on.</li>
     <li>The app asks you (<b>An AI agent is asking</b>) before deleting, kicking or banning, stopping a server people are on, starting the game, compiling into the game, or anything public or online.</li>
-    <li>Off limits: these settings, updates and removing the app, phone access, shared control and secrets. Passwords, tokens, keys, webhooks and Steam IDs are never shown.</li>
+    <li>Off limits: these settings, updates and removing the app, phone access, shared control, turning on your microphone, and secrets. Passwords, tokens, keys, webhooks and Steam IDs are never shown.</li>
     <li><b>What agents did</b> lists every call: done, not allowed, or didn't work.</li>
   </ul>
 </section>
@@ -2320,7 +2659,7 @@ args = ["--mcp-stdio"]</code></pre>
   <h1>Reference</h1>
   <p class="lead">Made from the app's own catalogs, so it always matches the app. The docs search finds every entry.</p>
   <ul>
-    <li><a href="reference/nodes.html"><b>Game Mode Studio nodes</b></a>: all 676, by category (48), each with its pins, settings and limits.</li>
+    <li><a href="reference/nodes.html"><b>Game Mode Studio nodes</b></a>: all 684, by category (48), each with its pins, settings and limits.</li>
     <li><a href="reference/nodes/types.html"><b>Pin types</b></a>: what each type is, what it plugs into, and the casts.</li>
     <li><a href="reference/entities.html"><b>Map editor entities</b></a>: all 160, with their keys and flags.</li>
     <li><a href="reference/editor.html"><b>Map editor</b></a>: every tool and command, where to find it and its keys.</li>
@@ -2467,6 +2806,7 @@ args = ["--mcp-stdio"]</code></pre>
   <ul>
     <li><b>No bots, or they don't move</b>: <a href="#no-bots">No bots</a>; in a playtest, <a href="#playtest-stuck">bots stand still</a>.</li>
     <li><b>Bots don't know a map</b>: <a href="#teach-bots">Bots on new maps</a>.</li>
+    <li><b>Bots ignore me</b>: <a href="#not-answering">When they don't answer</a>; by voice, <a href="#voice-not-working">when it doesn't work</a>.</li>
   </ul>
   <h2 id="wrong-servers" data-keywords="server list friends join crash freeze hang mode map fit">Servers and friends</h2>
   <ul>
@@ -2476,8 +2816,10 @@ args = ["--mcp-stdio"]</code></pre>
     <li><b>A mode won't load on a map</b>: <a href="#map-fit">too many models for the mode</a>.</li>
     <li><b>Voice commands don't work</b>: <a href="#voice-not-working">When it doesn't work</a>.</li>
   </ul>
-  <h2 id="wrong-making" data-keywords="leak compile mac sdhlt">Making maps</h2>
+  <h2 id="wrong-making" data-keywords="leak compile mac sdhlt custom weapon class missing">Making things</h2>
   <ul>
+    <li><b>My custom weapon isn't in the game</b>: <a href="#weapon-not-there">It isn't in the game?</a></li>
+    <li><b>Nobody can pick my class</b>: <a href="#class-not-there">Someone can't pick it?</a></li>
     <li><b>The map leaks or won't compile</b>: <a href="#compile-leak">"The map leaks"</a> and <a href="#compile-problems">when the compiler finds a problem</a>.</li>
     <li><b>Compiling doesn't start on a Mac</b>: <a href="#compile-mac">Compiling doesn't start on a Mac</a>.</li>
   </ul>
@@ -2958,7 +3300,7 @@ args = ["--mcp-stdio"]</code></pre>
 })();
 </script>
 <script src="viewer.js"></script>
-<script src="reference/index.js?v=7fb9803b" defer></script>
+<script src="reference/index.js?v=699fe285" defer></script>
 <script>
   // Every picture opens the big viewer (viewer.js, the same as the home page's): a click, or Enter or
   // Space on it; Esc closes it and focus comes back here. The arrows step through the page's pictures.

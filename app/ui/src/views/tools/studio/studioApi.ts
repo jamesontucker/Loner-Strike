@@ -6,7 +6,7 @@ import { sizeError, type Graph } from "./schema";
 const S = "/api/tools/studio";
 
 export type Problem = { level: "error" | "warning"; node?: string; pin?: string; edge?: string; message: string };
-export type GraphInfo = { id: string; name: string; description?: string; nodes?: number; modified: number; installed: boolean; damaged?: boolean };
+export type GraphInfo = { id: string; name: string; description?: string; nodes?: number; modified: number; installed: boolean; damaged?: boolean; /** a weapon's logic, not a mode: the weapon's name */ weapon?: string };
 export type CompileResult = { ok?: boolean; problems?: Problem[]; output?: string; plugin?: string; installedAs?: string; error?: string; cached?: boolean; secs?: number };
 
 export const studioStatus = () => tryGet<{ game?: boolean; compiler?: boolean; graphsDir?: string }>(`${S}/status`);

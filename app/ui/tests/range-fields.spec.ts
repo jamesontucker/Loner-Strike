@@ -4,7 +4,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { fakeModels } from "./range-models";
-import { cls, fakeStudios, slot, weapon } from "./studio-fakes";
+import { cls, fakeStudios, slot, weapon, openSections } from "./studio-fakes";
 import schema from "./weapons-layer.schema.json" with { type: "json" };
 
 type W = ReturnType<typeof weapon>;
@@ -220,6 +220,7 @@ test("Kind picks the gun it's built on as the app does (weapons.rs pick_base)", 
 });
 
 test("in the studio: an edit plays by itself, the stance is seen, the camera stays", async ({ page }) => {
+  await openSections(page);
   await fakeStudios(page);
   await fakeModels(page);
   await page.goto("/tools-dev.html?open=weapons");

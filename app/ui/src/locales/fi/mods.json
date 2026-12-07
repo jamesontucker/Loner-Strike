@@ -153,7 +153,7 @@
     "addon-hook": "Koukku – sido näppäin komentoon +hook ja heilu ympäri karttaa",
     "addon-parachute": "Laskuvarjo – pidä hyppynäppäintä pohjassa pudotessa (tai komentoon +parachute sidottua näppäintä) leijuaksesi alas; botit avaavat omansa pitkissä pudotuksissa",
     "addon-roundmusic": "Klassista pubityylistä musiikkia voittajajoukkueelle kierroksen lopussa (laita omat mp3:si kansioon sound/roundsound)",
-    "mode-basebuilder": "Ihmiset rakentavat tukikohdan palikoista, sitten zombit päästetään irti (valikot ovat puolaksi)",
+    "mode-basebuilder": "Ihmiset rakentavat tukikohdan palikoista, sitten zombit päästetään irti",
     "mode-deathrun": "Yksi pelaaja laukaisee ansat, kaikki muut juoksevat radan (botitkin painavat ansoja)",
     "mode-gungame": "Gun Game – etene aseesta toiseen tappoja tekemällä; ensimmäisenä puukkotasolle päässyt voittaa (kaikki vastaan kaikki, joukkueet jakavat tason, tai kaksi joukkuetta, joissa jokainen nousee yksin)",
     "mode-hns": "Piilosta: terroristit piiloutuvat kranaattien kanssa, CT:t jahtaavat heitä puukoilla; joukkueet vaihtavat, kun etsijät voittavat",

@@ -85,11 +85,11 @@ new const pricesMenu[TOTAL_BUY_SMSSHOP_PRICES][5][]={
 #define TOTAL_BUY_SMSSHOP 5
 new const itemsShop[TOTAL_BUY_SMSSHOP][3][]={
 	// NAZWA							| CENA		| OPIS
-	  {"Luzacki Vip [30 Dni]", 					"18",		"Otrzymujesz Luzackiego Vipa ( Wiecej pod /vip )"}
-	 ,{"Super Luzacki Vip [30 Dni]", 					"27",		"Otrzymujesz Super Luzackiego Vipa ( Wiecej pod /vip )"}
-	,{"Zwoj Doswiadczenia (2x Exp) [6 Godziny]", 			"12",		"Otrzymujesz dwa razy wiecej EXP'a za strzelanie"}
-	,{"Zwoj Szczescia (2x Brylki) [6 Godziny]", 			"12",		"Otrzymujesz dwa razy wiecej Brylek za zabicie"}
-	,{"Boost - Kopalnia (2x Szybciej) [55 Minut]",			"7",		"Gobliny kopia 2 razy szybciej!"}
+	  {"VIP [30 days]", 					"18",		"You get VIP ( more at /vip )"}
+	 ,{"Super VIP [30 days]", 					"27",		"You get Super VIP ( more at /vip )"}
+	,{"XP scroll (2x XP) [6 hours]", 			"12",		"Twice the XP for shooting"}
+	,{"Luck scroll (2x nuggets) [6 hours]", 			"12",		"Twice the nuggets for kills"}
+	,{"Boost - mine (2x as fast) [55 minutes]",			"7",		"The goblins dig twice as fast!"}
 };
 
 	/*-*\
@@ -241,11 +241,11 @@ new userMineNugget[33];
 enum { mine_STONE = 0, mine_COAL, mine_IRON, mine_GOLD, mine_DIAMOND, mine_TOTAL };
 new const mineOre[mine_TOTAL][2][] = {
 	// NAZWA	| TWARDOSC
-	  { "Kamien" ,	"100"}
-	,{ "Wegiel",	"150"}
-	,{ "Zelazo",	"200"}
-	,{ "Zloto",	"80"}
-	,{ "Diament",	"250"}
+	  { "Stone" ,	"100"}
+	,{ "Coal",	"150"}
+	,{ "Iron",	"200"}
+	,{ "Gold",	"80"}
+	,{ "Diamond",	"250"}
 	
 };
 new userDigging[33][mine_TOTAL];
@@ -254,13 +254,13 @@ new userTypeMine[33];
 enum { up_PICKAXE, up_STAMINA, up_LUCK, up_GOBLIN,up_POWER, up_SEARCH,up_TRUCK, up_TOTAL };
 new const upgradeMine[up_TOTAL][4][] = {
 	// NAZWA		| OPIS								| POZIOM	| CENA
-	  { "Kilof" ,		"Umozliwia wykopanie wiekszej ilosci Mineralow ( Bonus )",	"10",		"2500"}
-	,{ "Wyczerpanie",	"Gobliny moga dluzej kopac w kopalni",				"5",		"2750"}
-	,{ "Szczescie",		"Szansa na poczworne wykopki ( Wykopane brylki x4 z Mineralow)","5",		"2000"}
-	,{ "Gobliny",		"Im wiecej posiadasz goblinow tym szybciej kopiesz Mineraly!",	"4",		"3000"}
-	,{ "Koncowka Kilofa" ,	"Zwieksza Moc kopania",						"5",		"2250"}
-	,{ "Szukanie" ,		"Pozwala Ci znajdywac wiecej rodzajow Mineralow",		"4",		"1750"}
-	,{ "Wozek" ,		"Posiadasz wiekszy wozek ( Wiekszy magazyn Mineralow )",	"2",		"1500"}
+	  { "Pickaxe" ,		"Lets you dig up more minerals ( bonus )",	"10",		"2500"}
+	,{ "Stamina",	"The goblins can dig for longer",				"5",		"2750"}
+	,{ "Luck",		"A chance to dig up four times as much ( x4 nuggets from minerals )","5",		"2000"}
+	,{ "Goblins",		"The more goblins you have, the faster you dig!",	"4",		"3000"}
+	,{ "Pickaxe tip" ,	"More digging power",						"5",		"2250"}
+	,{ "Searching" ,		"Lets you find more kinds of minerals",		"4",		"1750"}
+	,{ "Cart" ,		"A bigger cart ( room for more minerals )",	"2",		"1500"}
 };
 
 new costMiner		=	15000;		// CENA KUPNA KOPALNI
@@ -538,18 +538,18 @@ new userPassword[33][12];
 enum{class_CLASSIC, class_SPEED, class_FAT, class_TANK, class_DRACULA, class_SNOWMAN,  class_DEVIL, class_HEALTH, class_POISON, class_DEATH, class_TERMINATOR, class_DEMON, class_TOTAL};
 new const classesZombies[class_TOTAL][8][] = {
 	// NAZWA		| HP		| SPEED		| LVL		| GODZ / sek	| MODEL			| RECE						| OPIS					
-	{"Classic",     		"2500",         	"250",         	"0",        	"0",        	"bb_classic",    		"models/basebuildervt/v_hands.mdl",		"Klasyczne Zombi | Balans"}
-	,{"Fast",     		"1600",         	"350",         	"3",        	"1800",    	"bb_nbh",    		"models/basebuildervt/v_knive_zombie.mdl",	"Bardzo szybkie"}
-	,{"Fat",     		"3500",         	"230",         	"7",        	"7200",    	"bb_ntank",    		"models/basebuildervt/v_cso_tank2.mdl",		"Posiada duzo HP, otrzymuje mniej dmg"}
-	,{"Tank",     		"5500",         	"225",         	"10",       	"7800",     	"bb_ntanko",    		"models/basebuildervt/v_cso_tank2.mdl",		"Posiada Bardzo duzo HP ale jest powolne"}
-	,{"Dracula",     		"3000",         	"275",        	"20",        	"21500",     	"bb_nwitch",    		"models/basebuildervt/v_zombie_guerilla.mdl",	"Gdy ma zginac zaczyna sie leczyc szansa 25%!"}
-	,{"Snowman",     		"4000",         	"250",         	"25",        	"28000",     	"bb_snowman",    		"models/basebuildervt/v_snowman.mdl",		"Odporny na grananty zamrazajace!"}
-	,{"Flame",    		"4000",		"250",         	"27",        	"30500",     	"bb_devil",    		"models/basebuildervt/v_devil.mdl",		"Odporny na grananty podpalajace!"}
-	,{"Nurse", 	"3500",		"250",		"35",		"40500",	"bb_nnurse",		"models/basebuildervt/v_nurse.mdl",		"Po smierci ulecza dookola siebie zombie 250HP z szansa 15%" }
-	,{"Poisoner",		"2750",		"250",		"39",		"50000",	"bb_npoisoner",		"models/basebuildervt/v_poison.mdl",		"Zatruwa CT na 5sek 2dmg/s - Nie zabija zostaje min-hp | Leczy go Fiolka" }
-	,{"Death",		"3000",		"275",		"44",		"60000",	"bb_ndeath",		"models/basebuildervt/v_death.mdl",		"Posiada 5% na zabicie Budowniczego 1/1" }
-	,{"Terminator",		"4000",		"300",		"50",		"70000",	"bb_nterminator",	"models/basebuildervt/v_terminator.mdl",	"Posiada szybsze rece zadaje po 10dmg" }
-	,{"Demon",		"5000",		"220",		"59",		"120000",	"bb_ndemon",		"models/basebuildervt/v_demon.mdl",		"Dostaje 15% mniej obrazenia"}
+	{"Classic",     		"2500",         	"250",         	"0",        	"0",        	"bb_classic",    		"models/basebuildervt/v_hands.mdl",		"Classic zombie | balanced"}
+	,{"Fast",     		"1600",         	"350",         	"3",        	"1800",    	"bb_nbh",    		"models/basebuildervt/v_knive_zombie.mdl",	"Very fast"}
+	,{"Fat",     		"3500",         	"230",         	"7",        	"7200",    	"bb_ntank",    		"models/basebuildervt/v_cso_tank2.mdl",		"Lots of HP, takes less damage"}
+	,{"Tank",     		"5500",         	"225",         	"10",       	"7800",     	"bb_ntanko",    		"models/basebuildervt/v_cso_tank2.mdl",		"A great deal of HP, but slow"}
+	,{"Dracula",     		"3000",         	"275",        	"20",        	"21500",     	"bb_nwitch",    		"models/basebuildervt/v_zombie_guerilla.mdl",	"About to die, it has a 25% chance to start healing!"}
+	,{"Snowman",     		"4000",         	"250",         	"25",        	"28000",     	"bb_snowman",    		"models/basebuildervt/v_snowman.mdl",		"Freeze grenades don't work on it!"}
+	,{"Flame",    		"4000",		"250",         	"27",        	"30500",     	"bb_devil",    		"models/basebuildervt/v_devil.mdl",		"Fire grenades don't work on it!"}
+	,{"Nurse", 	"3500",		"250",		"35",		"40500",	"bb_nnurse",		"models/basebuildervt/v_nurse.mdl",		"When it dies, a 15% chance to heal zombies around it by 250 HP" }
+	,{"Poisoner",		"2750",		"250",		"39",		"50000",	"bb_npoisoner",		"models/basebuildervt/v_poison.mdl",		"Poisons builders: 2 damage a second for 5 s, never kills | a vial cures it" }
+	,{"Death",		"3000",		"275",		"44",		"60000",	"bb_ndeath",		"models/basebuildervt/v_death.mdl",		"A 5% chance to kill a builder at one blow" }
+	,{"Terminator",		"4000",		"300",		"50",		"70000",	"bb_nterminator",	"models/basebuildervt/v_terminator.mdl",	"Faster hands, 10 damage a hit" }
+	,{"Demon",		"5000",		"220",		"59",		"120000",	"bb_ndemon",		"models/basebuildervt/v_demon.mdl",		"Takes 15% less damage"}
 
 };
 new userNewClass[33];
@@ -569,20 +569,20 @@ enum{ human_FREE, human_HEALER, human_ELEKTRYK, human_LAB, human_HUNTER,  human_
 new const defaultCostClass = 7500;
 new const classesHuman[human_TOTAL][5][] = {	
 	// NAZWA		| OPIS												| CENA 		| ULEPSZENIE CENA	| ID MOCY
-	  {"Builder",		"Posiada szanse na dodatokwe Brylki podczas strzelania",					"0",		"1",			"-1"}
-	,{"Medic", 		"Posiada wiecej HP + wiekszy DMG! Mozliwosc uleczenia sojusznikow", 				"0",		"1",			"3"}
-	,{"Electrician", 		"Posiada szanse, ze strzelisz piorunem oraz Posiada Stojak Elektryczny", 			"0",		"1",			"2"}
-	,{"Scientist", 		"Posiada butelke z trucinza! Oraz szanse na odnowienie", 					"0",		"1",			"0"}
-	,{"Hunter", 		"Posiada pulapke z kolcami na zombi! Oraz szanse na spowolnienie", 				"0",		"1",			"1"}
-	,{"Shooter",		"Posiada szanse na dodatkowa amunicje! Posiada stacyjke z amunicja!",				"0",		"1",			"4"}
-	,{"Bulldozer",		"Posiada szanse na odepchniecie Zombi! Posiada pierscien odpychajacy!",				"0",		"1",			"5"}
-	,{"Fire mage",		"Posiada kule ognia i moze nia strzelic! Posiada szasne na podpalenie Zombi!",			"0",		"1",			"6"}
-	,{"Ice mage",		"Posiada kule lodowa i moze nia strzelic! Posiada szasne na zamrozenie Zombi!",			"0",		"1",			"7"}
-	,{"Aimer",		"Posiada 100% na HSA oraz kilka % na trafienie w glowe strzelajac gdzies indziej!",		"0",		"1",			"8"}
-	,{"BomberMan",		"Posiada Bombe ktora wybucha! Oraz na pojawienie sie pulapki po zabiciu Zombi",			"0",		"1",			"9"}
-	,{"Deadman",		"Moze wlaczyc DMG x2! Wbudowany rykoszet + krytyk",						"0",		"1",			"10"}
-	,{"Seeker",	"Posiada wieksza szanse na dropniecie skrzyni! Oraz rakiete ktora moze sterowac",		"0",		"1",			"11"}
-	,{"Miner",		"Ma szanse na wypadniecie brylek podczas strzelania! Oraz szybkostrzelnosc",			"0",		"1",			"12"}
+	  {"Builder",		"A chance of extra nuggets while shooting",					"0",		"1",			"-1"}
+	,{"Medic", 		"More HP and more damage! Can heal teammates", 				"0",		"1",			"3"}
+	,{"Electrician", 		"A chance to strike with lightning, and an electric stand", 			"0",		"1",			"2"}
+	,{"Scientist", 		"A vial of poison! And a chance to refill it", 					"0",		"1",			"0"}
+	,{"Hunter", 		"A spike trap for zombies! And a chance to slow them", 				"0",		"1",			"1"}
+	,{"Shooter",		"A chance of extra ammo! And an ammo station!",				"0",		"1",			"4"}
+	,{"Bulldozer",		"A chance to push zombies back! And a push ring!",				"0",		"1",			"5"}
+	,{"Fire mage",		"Throws a fireball! And a chance to set zombies on fire!",			"0",		"1",			"6"}
+	,{"Ice mage",		"Throws an ice ball! And a chance to freeze zombies!",			"0",		"1",			"7"}
+	,{"Aimer",		"A 100% headshot power, and a few % to hit the head wherever you shoot!",		"0",		"1",			"8"}
+	,{"BomberMan",		"A bomb that blows up! And a chance of a trap after killing a zombie",			"0",		"1",			"9"}
+	,{"Deadman",		"Can turn on double damage! With ricochets and crits",						"0",		"1",			"10"}
+	,{"Seeker",	"A better chance of crates! And a rocket you can steer",		"0",		"1",			"11"}
+	,{"Miner",		"A chance of nuggets while shooting! And rapid fire",			"0",		"1",			"12"}
 	
 };
 new const classHumanKnifeModel[human_TOTAL][2][] = {
@@ -684,14 +684,14 @@ new nextColorsHappy;
 new const happyHourChange 	=	15;
 enum { happy_EXP, happy_NUGGETS, happy_BONES, happy_2XDMG, happy_DMG_PISTOL, happy_DMG_WEAPON,  happy_ALL_EXP_NUGGET,happy_CASE, happy_TOTAL };
 new const happyHourDesc[happy_TOTAL][2][] = {
-	  { "Dwa razy wiecej EXP'a" ,							"2x EXP"}
-	,{ "Dwa razy wiecej Brylek" ,							"2x Brylki"}
-	,{ "Dwa razy wiecej Kosci" ,							"2x Kosci"}
-	,{ "Zadajesz 10%% wiecej obrazen ze wszystkich broni" ,				"10% ALL WEAPON DMG"}
-	,{ "Zadajesz 30%% wiecej obrazen z pistoletow" ,					"30% PISTOL DMG"}
-	,{ "Zadajesz 20%% wiecej obrazen z karabinow" ,					"20% RIFLE DMG"}
-	,{ "Zadajesz 15%% wiecej obrazen ze wszystkich broni + x2 EXP/BRYLEK/KOSCI",	"2x EXP/BRYLKI/KOSCI 15% ALL WEAPON DMG" }
-	,{ "Szansa na zdobycie skrzynki jest dwa razy wieksza",				"2x DROP CASE" }
+	  { "Twice the XP" ,							"2x XP"}
+	,{ "Twice the nuggets" ,							"2x nuggets"}
+	,{ "Twice the bones" ,							"2x bones"}
+	,{ "10%% more damage with every gun" ,				"10% ALL WEAPON DMG"}
+	,{ "30%% more damage with pistols" ,					"30% PISTOL DMG"}
+	,{ "20%% more damage with rifles" ,					"20% RIFLE DMG"}
+	,{ "15%% more damage with every gun + x2 XP/NUGGETS/BONES",	"2x XP/NUGGETS/BONES 15% ALL WEAPON DMG" }
+	,{ "Twice the chance of a crate",				"2x DROP CASE" }
 		
 };
 	/*-*\
@@ -699,19 +699,19 @@ new const happyHourDesc[happy_TOTAL][2][] = {
 	\*-*/
 
 new typeExpParty[5][2][] = {
-	  { "Nie oddawaj", "nie oddaje^4 EXP'a" }
-	,{ "25%",	 "oddaje^4 25%% EXP'a" }
-	,{ "50%",	 "oddaje^4 50%% EXP'a" }
-	,{ "75%",	 "oddaje^4 75%% EXP'a" }
-	,{ "Caly",	 "oddaje caly swoj^4 EXP" }
+	  { "Give nothing", "gives you none of their^4 XP" }
+	,{ "25%",	 "gives you^4 25%% of their XP" }
+	,{ "50%",	 "gives you^4 50%% of their XP" }
+	,{ "75%",	 "gives you^4 75%% of their XP" }
+	,{ "All",	 "gives you all of their^4 XP" }
 	
 };
 new typeNuggetParty[5][2][] = {
-	  { "Nie oddawaj", "nie oddaje^4 Brylek'a" }
-	,{ "25%",	 "oddaje^4 25%% Brylek" }
-	,{ "50%",	 "oddaje^4 50%% Brylek" }
-	,{ "75%",	 "oddaje^4 75%% Brylek" }
-	,{ "Wszystko",	 "oddaje wszystkie swoje^4 Brylki" }
+	  { "Give nothing", "gives you none of their^4 nuggets" }
+	,{ "25%",	 "gives you^4 25%% of their nuggets" }
+	,{ "50%",	 "gives you^4 50%% of their nuggets" }
+	,{ "75%",	 "gives you^4 75%% of their nuggets" }
+	,{ "All",	 "gives you all of their^4 nuggets" }
 	
 };
 new bool:userHelp[33];
@@ -724,21 +724,21 @@ enum { shopB_HP, shopB_AMMO, shopB_DMG, shopB_RECOIL, shopB_NADE, shopB_FROST, s
 new const shopDescBuilder[shopB_TOTAL][4][] = {
 	// NAZWA				| ILOSC/MOC	| MAX	| CENA
 	  { "\w+50 HP", 				"50", 		"2", 	"100" }
-	,{ "\wBezlik\y - 15sek", 		"15", 		"2", 	"500" }
-	,{ "\w+25 DMG\y [Runda]", 		"25", 		"1", 	"220" }
-	,{ "\wNo Recoil\y [Runda]", 		"0", 		"1", 	"150" }
-	,{ "\wGranat Podpalajacy",		"1",		"3",	"340" }
-	,{ "\wGranat Zamrazajacy",		"1",		"3",	"340" }
-	,{ "\wGranat Odpychajacy",		"1",		"3",	"340" }
-	,{ "\wLosowa AutoKampa\y - 20sek",	"20",		"2",	"750" }
-	,{ "\wKrowa\y - 15 sek",			"15",		"1",	"800" }
+	,{ "\wUnlimited ammo\y - 15 s", 		"15", 		"2", 	"500" }
+	,{ "\w+25 DMG\y [Round]", 		"25", 		"1", 	"220" }
+	,{ "\wNo recoil\y [Round]", 		"0", 		"1", 	"150" }
+	,{ "\wFire grenade",		"1",		"3",	"340" }
+	,{ "\wFreeze grenade",		"1",		"3",	"340" }
+	,{ "\wPush grenade",		"1",		"3",	"340" }
+	,{ "\wRandom auto sniper\y - 20 s",	"20",		"2",	"750" }
+	,{ "\wM249\y - 15 s",			"15",		"1",	"800" }
 };
 enum { shopZ_HPROUND, shopZ_HP, shopZ_REGENERACJA, shopZ_TOTAL };
 new const shopDescZombie[shopZ_TOTAL][4][] = {
 	// NAZWA				| ILOSC - MOC	| MAX	| CENA
-	  { "\w+1000\y HP\y [Runda]", 		"1000", 		"5", 	"270" }
+	  { "\w+1000\y HP\y [Round]", 		"1000", 		"5", 	"270" }
 	,{ "\w+2500\y HP", 			"2500", 		"1", 	"370" }
-	,{ "\wRegeneracja\y (25hp/s)\y [Runda]", "25",		"1",	"400" }
+	,{ "\wRegeneration\y (25hp/s)\y [Round]", "25",		"1",	"400" }
 };
 new bool:userSpeedAttack[33];
 new bool:userExtraDmg[33];
@@ -759,27 +759,27 @@ new userDeathNum[33];
 	\*-*/
 enum{ NUGGET = 0, EXP, VIP, LUZACZKI, TOTAL_ITEMS};
 new const nameItems[TOTAL_ITEMS][1][] = {
-	   {"Brylki" }
-	, {"Exp" }
-	, {"VIP (Godz.)" }
-	, {"Luzaczki" }
+	   {"Nuggets" }
+	, {"XP" }
+	, {"VIP (hours)" }
+	, {"Coins" }
 };
 enum{  	 mission_CONNECT = 0,mission_HUMANDEATH, mission_SURVIVOR, mission_BUYHEALTH, mission_MAGIC,mission_BUILD,
 	 mission_CLONE, mission_TOCIX, mission_NEW, mission_SOLD, mission_BEST, mission_TOTAL        
 };
 new const missionDesc[mission_TOTAL][4][] = {
 	
-	  {"Staly Gracz",		"Polacz sie z serwerem: %d razy",		"100",		""}		// 1
-	,{"Truposz",			"Zgin: %d razy jako Budowniczy",		"250",		""}		// 2
-	,{"Survivor",			"Przetrwaj: %d rund jako Budowniczy",		"50",		""}		// 3
-	,{"Chirurg",			"Kup: %d razy Apteczke",			"20",		""}		// 4
-	,{"Magik",			"Uzyj dowolnej mocy: %d razy",			"70",		""}		// 5
-	,{"Budowniczy",			"Przenies: %d blokow",				"10000",	""}		// 6
-	,{"Szybkie Raczki",		"Skopiuj: %d blokow",				"5000",		""}		// 7
-	,{"Toksyczny Budowniczy",	"Zabij: %d Budowniczych",			"120",		""}		// 8
-	,{"Nowy Rozdzial",		"Zresetuj poziom: %d razy",			"2",		""}		// 9
-	,{"Przecena",			"Wybierz: %d razy bron",			"250",		""}		// 10
-	,{"Najlepszy",			"Zdobadz: %d razy najwiecej Brylek",		"10",		""}		// 11
+	  {"Regular",		"Connect to the server: %d times",		"100",		""}		// 1
+	,{"Dead Man",			"Die: %d times as a builder",		"250",		""}		// 2
+	,{"Survivor",			"Survive: %d rounds as a builder",		"50",		""}		// 3
+	,{"Surgeon",			"Buy: %d first aid kits",			"20",		""}		// 4
+	,{"Magician",			"Use any power: %d times",			"70",		""}		// 5
+	,{"Builder",			"Move: %d blocks",				"10000",	""}		// 6
+	,{"Quick Hands",		"Copy: %d blocks",				"5000",		""}		// 7
+	,{"Toxic Builder",	"Kill: %d builders",			"120",		""}		// 8
+	,{"New Chapter",		"Reset your level: %d times",			"2",		""}		// 9
+	,{"Window Shopper",			"Choose a gun: %d times",			"250",		""}		// 10
+	,{"The Best",			"Get the most nuggets: %d times",		"10",		""}		// 11
 	
 };
 new const missionAward[mission_TOTAL][] = {
@@ -802,16 +802,16 @@ enum{  	mission_secret_NEWBEGINNING = 0,  mission_secret_OPENER, mission_secret_
 };
 new const missionDescSecret[mission_secret_TOTAL][4][] = {
 
-	  {"Nowy Poczatek",	"Zrob reset trzymajac glocka.",							"1",		""}	// 1
-	,{"Otwieracz",	 	"Otworz %d skrzynek",								"20",		""}	// 2			
-	,{"Bogacz",	 	"Zdobadz %d brylek podnoszac zolte brylki",					"3000",		""}	// 3			
-	,{"Oszust",	 	"Napisz %d wiadomosci posiadajac mniej niz  30 FPS",				"10",		""}	// 4			
-	,{"Szczesciarz",	"Podnies %d czarnych brylek",							"300",		""}	// 5			
-	,{"Luzak",	 	"Zdobadz %d Luzakow z nagrody",							"15",		""}	// 6			
-	,{"Niebiesiutki",	"Podnies niebieska brylke majac 0 brylek",					"1",		""}	// 7			
-	,{"Grenadier",	 	"Zakup podczas rundy granat (Zamrazajacy/Podpalajacy/Odpychajacy) %d/1 razy",	"5",		""}	// 8			
-	,{"Kolorowo",	 	"Ustaw kolor HUDA na ( Czerwony - 1, Zielony - 1, Niebieski - 1 )",		"1",		""}	// 9			
-	,{"Mistrzunio",	 	"Wbij maksymalny poziom na Glocku",						"1",		""}	// 10			
+	  {"Fresh Start",	"Reset your level while holding a Glock.",							"1",		""}	// 1
+	,{"Opener",	 	"Open %d crates",								"20",		""}	// 2			
+	,{"Rich Kid",	 	"Get %d nuggets by picking up yellow nuggets",					"3000",		""}	// 3			
+	,{"Cheater",	 	"Write %d messages with less than 30 FPS",				"10",		""}	// 4			
+	,{"Lucky One",	"Pick up %d black nuggets",							"300",		""}	// 5			
+	,{"Easygoing",	 	"Get %d coins as rewards",							"15",		""}	// 6			
+	,{"Feeling Blue",	"Pick up a blue nugget with 0 nuggets",					"1",		""}	// 7			
+	,{"Grenadier",	 	"Buy a grenade (freeze/fire/push) during the round %d/1 times",	"5",		""}	// 8			
+	,{"True Colors",	 	"Set the HUD color to ( red - 1, green - 1, blue - 1 )",		"1",		""}	// 9			
+	,{"Champ",	 	"Reach the top level with the Glock",						"1",		""}	// 10			
 };	
 //  addSecretMission(id, mission_secret_MASTER, 1)
 
@@ -843,30 +843,30 @@ enum{	pro_DAMAGEFIELD = 0, pro_TIMEEFIELD,pro_BETON, pro_HIN, pro_DRACULA, pro_B
 };
 
 new const proDesc[TOTAL_PRO][5][] = {
-	   {"Pastuch Elektryczny", 		"Zadaj 10.000 obrazen stojakiem Elektrycznym", 				"1", 	"Dodatkowe 40 obrazen do stojaka",		"10000"}
-	 ,{"Elektrowstrzas", 			"Zabij 100 zombie z stojaka Elektrycznego", 				"1", 	"+2 Sek czasu trwania",				"100"}
-	 ,{"Betonowa Skora", 			"Zakup 20 razy Apteczke", 						"1", 	"+10 hp na start jako Lekarz",			"20"}
-	 ,{"Hin Han Health", 			"Ulecz 4000 zycia sojusznikom", 						"1", 	"+25 hp do leczenia",				"4000"}
-	 ,{"Wscieklizna", 			"Odpal 100 razy dracule", 						"1", 	"+2 Sek czasu trwania",				"100"}
-	 ,{"Niedzwiadek", 			"Postaw pulapke 100 razy", 						"1", 	"+2 Sek spowolnienia",				"100"}
-	 ,{"Galaretowy", 			"Spowolnij 50 Zombi", 							"1",	"+1% spowolnienia klasa Mysliwy",		"50"}
-	 ,{"Large Ammo", 			"Doladuj 400 amunicji", 							"1", 	"Zamiast 1 ammo dodaje Ci po 2",		"400"}
-	 ,{"Eco Box", 				"Postaw stacyjke 75 razy", 						"1", 	"+5 Sek stania stacyjki",			"75"}
-	 ,{"CAT", 				"Odepchnij 600 Zombi", 							"1", 	"+50 do dystansu odpychania",			"600"}
-	 ,{"Cel Pal", 				"Odpal 100% HS 30 razy", 						"1", 	"+3 Sek trwania 100% HS",			"30"}
-	 ,{"Lodowy Odlamek", 			"Zabij 200 Zombi za pomoco Kuli Lodu", 					"1", 	"+50 obrazen z niej + sekunda zamrozenia",	"200"}
-	 ,{"Lodowa Zamiec", 			"Zadaj 30.000 obrazen z Kuli Lodu", 					"1", 	"Dodatkowa Kula wylatuje po Sekundzie",		"30000"}
-	 ,{"Magic Fire", 			"Zabij 200 Zombi za pomoco FireBall'a", 					"1", 	"+100 obrazen  z kuli ognia",			"200"}
-	 ,{"Pali SIE!", 				"Zadaj 30.000 obrazen z FireBall'a", 					"1", 	"Dodatkowa Kula wylatuje po Sekundzie",		"30000"}
-	 ,{"Radio", 				"Zadaj 10.000 obrazen z Fiolki Radioaktywnej", 				"1", 	"+100 obrazen z Fiolki",			"10000"}
-	 ,{"Trutka", 				"Zatruj 25 razy Budowniczych", 						"1", 	"+2 obrazen do zatrucia",			"25"}
-	 ,{"Paker", 				"Zredukuj 25.000 obrazen jako Demon", 					"1", 	"+10% redukcji obrazen",			"25000"}
-	 ,{"Blisko smierci", 			"Zabij 15 budowniczych jako smierc umiejetnoscia", 			"1", 	"+3% do natychmiastowego zabicia",		"15"}
-	 ,{"Lapczywiec", 			"Zdobyj 5.000 brylek z Zombie klasa Budowniczy", 			"1", 	"+ losowo (5-10) Brylek za zabicie Budowniczym","5000"}
-	 ,{"Ouuuuu", 				"Zabij 300 zombie z odpalana moca Truposza", 				"1", 	"+1 Sek do czasu trwania",			"300"}
-	 ,{"Detonate", 				"Wysadz 50 razy rakiete",			 			"1", 	"+100 obrazen z rakiety",			"50"}
-	 ,{"Mam, Mam", 				"Podnies 25 skrzynek klasa Poszukiwacz", 				"1", 	"+0.5% szansy na dropniecie skrzyni ta klasa",	"25"}
-	 ,{"Kopu Kopu", 				"Zdobadz 500 dodatkowych brylek majac odpalone szybko strzelnosc", 	"1", 	"10% szybko strzelnosci",			"500"}
+	   {"Electric Fence", 		"Do 10,000 damage with the electric stand", 				"1", 	"The stand does 40 more damage",		"10000"}
+	 ,{"Electroshock", 			"Kill 100 zombies with the electric stand", 				"1", 	"Lasts 2 s longer",				"100"}
+	 ,{"Concrete Skin", 			"Buy 20 first aid kits", 						"1", 	"+10 HP at the start as a Medic",			"20"}
+	 ,{"Hin Han Health", 			"Heal teammates by 4000 HP", 						"1", 	"+25 HP of healing",				"4000"}
+	 ,{"Rabies", 			"Set off Dracula 100 times", 						"1", 	"Lasts 2 s longer",				"100"}
+	 ,{"Bear Trap", 			"Set a trap 100 times", 						"1", 	"Slows 2 s longer",				"100"}
+	 ,{"Jelly", 			"Slow 50 zombies", 							"1",	"+1% slowing chance as a Hunter",		"50"}
+	 ,{"Large Ammo", 			"Hand out 400 rounds of ammo", 							"1", 	"Gives you 2 rounds, not 1",		"400"}
+	 ,{"Eco Box", 				"Set up the station 75 times", 						"1", 	"The station stands 5 s longer",			"75"}
+	 ,{"CAT", 				"Push back 600 zombies", 							"1", 	"Pushes 50 further",			"600"}
+	 ,{"Aim, Fire", 				"Use 100% HS 30 times", 						"1", 	"100% HS lasts 3 s longer",			"30"}
+	 ,{"Ice Shard", 			"Kill 200 zombies with the ice ball", 					"1", 	"+50 damage and a second more frozen",	"200"}
+	 ,{"Blizzard", 			"Do 30,000 damage with the ice ball", 					"1", 	"A second ball follows a second later",		"30000"}
+	 ,{"Magic Fire", 			"Kill 200 zombies with the fireball", 					"1", 	"The fireball does 100 more damage",			"200"}
+	 ,{"It's ON FIRE!", 				"Do 30,000 damage with the fireball", 					"1", 	"A second ball follows a second later",		"30000"}
+	 ,{"Radio", 				"Do 10,000 damage with the poison vial", 				"1", 	"The vial does 100 more damage",			"10000"}
+	 ,{"Rat Poison", 				"Poison builders 25 times", 						"1", 	"The poison does 2 more damage",			"25"}
+	 ,{"Muscles", 				"Block 25,000 damage as the Demon", 					"1", 	"Takes 10% less damage",			"25000"}
+	 ,{"Close to Death", 			"Kill 15 builders with Death's power", 			"1", 	"+3% chance to kill at once",		"15"}
+	 ,{"Greedy", 			"Get 5,000 nuggets from zombies as a Builder", 			"1", 	"+ 5 to 10 nuggets for a kill as a Builder","5000"}
+	 ,{"Ouuuuu", 				"Kill 300 zombies with the Deadman's power on", 				"1", 	"Lasts 1 s longer",			"300"}
+	 ,{"Detonate", 				"Blow up 50 rockets",			 			"1", 	"The rocket does 100 more damage",			"50"}
+	 ,{"Mine, Mine", 				"Pick up 25 crates as a Seeker", 				"1", 	"+0.5% chance of a crate with this class",	"25"}
+	 ,{"Dig Dig", 				"Get 500 extra nuggets with rapid fire on", 	"1", 	"10% faster rapid fire",			"500"}
 };
 
 new userPro[33][TOTAL_PRO];
@@ -874,7 +874,7 @@ new userProSelected[33];
 new const teamNames[4][2][]={
 	{"...",			"..."},
 	{"\yZombie\r",		"Zombie"},
-	{"\wBudowniczy\r",	"Budowniczych"},
+	{"\wBuilders\r",	"Builders"},
 	{"Spect",		"Spect"}
 };
 
@@ -921,18 +921,18 @@ new const Float:colorAmount[MAXCOLORS][4] = {
 
 };
 new const colorName[MAXCOLORS][] = {
-	"Jasny Czerwony",
-	"Czerwony",
-	"Jasny Zielony",
-	"Zielony",
-	"Jasny Niebieski",
-	"Niebieski",
-	"Zolty",
-	"Rozowy",
-	"Jasny Fioletowy",
-	"Fioletowy",
-	"Czarny",
-	"Bialy"
+	"Light red",
+	"Red",
+	"Light green",
+	"Green",
+	"Light blue",
+	"Blue",
+	"Yellow",
+	"Pink",
+	"Light purple",
+	"Purple",
+	"Black",
+	"White"
 	
 };
 
@@ -948,7 +948,7 @@ new userAcceptRestore[33];
 enum _:clanInfo { CLAN_ID, CLAN_LEVEL, CLAN_POINTS, CLAN_NUGGET,CLAN_KILLS, CLAN_MEMBERS, Trie:CLAN_STATUS, CLAN_NAME[64] , CLAN_HEALTH, CLAN_DAMAGECLASS, CLAN_DAMAGEPLAYER, CLAN_CRITIC,CLAN_COOLDOWN,CLAN_EXPDROP, CLAN_NUGGETDROP, CLAN_INFO[64], CLAN_MOTD[20], CLAN_UPGRADETIME};
 enum _:statusInfo { STATUS_NONE, STATUS_MEMBER, STATUS_DEPUTY, STATUS_LEADER };
 
-new chosenName[33][64], clan[33], chosenId[33], Array:bbClans;
+new chosenName[33][64], clan[33], chosenId[33], chosenFlag[33], Array:bbClans;
 new bool:pageClan[33];
 new userClanSend[33];
 
@@ -1106,37 +1106,37 @@ new userHat[33][4];
 		new countDeath;
 
 		new const christmasMission[CHRISTMAS_TOTAL_MISSION][2][] = {
-			  { "Zabij 100 zombie", 				"100" }	// 1
-			,{ "Podnies 500 brylek", 			"500" }	// 2
-			,{ "Zgin jako pierwszy 20 razy", 		"20" }	// 3
-			,{ "Zabij 30 budowniczych",			"30" }	// 4
-			,{ "Podnies 2 skrzynki",				"2" }	// 5
-			,{ "Zdobadz 700 punktow ( TOP/RANK ) ", 		"700" } 	// 6		// AUREOLA
-			,{ "Odbierz bron 20 razy",			"20" }	// 7
-			,{ "Zabij 160 zombie", 				"160" }	// 8
-			,{ "Zgin 70 razy", 				"70" }	// 9
-			,{ "Zabij 150 zombie", 				"150" }	// 10
-			,{ "Zabij 100 osob z glocka", 			"100" }	// 11		
-			,{ "Uzyj mocy 20 razy", 				"20" }	// 12
-			,{ "Zabij 40 szybkich zombie", 			"40" }	// 13
-			,{ "Podnies 10 czarnych brylek",			"10" }	// 14
-			,{ "Zakup 20 apteczek", 				"20" }	// 15		// NIEDZWIEDZ
-			,{ "Zgin jako druga osoba 10 razy",		"10"}	// 16
-			,{ "Zakup klase obojetnie jaka",			"1"}	// 17
-			,{ "Ustrzel 100 zielonych grzybkow", 		"100" }	// 18
-			,{ "Zdobadz 50 punktow na grzybkach 5 razy",	"5" }	// 19
-			,{ "Kup 20 razy granat ( Obojetnie )", 		"20" }	// 20
-			,{ "Ustrzel 30 zlotych grzybkow",		"30" }	// 21		// SKARPETA
-			,{ "Zgin 100 razy jako klasyczne zombie",	"100" }	// 22
-			,{ "Wydrop 5 skrzynek",		 		"5" }	// 23
-			,{ "Zdobacz 400 zlotych brylek",		 	"400" }	// 24
-			,{ "Tylko nie liczni znaja ta misje",		 "1" }	// 25
-			,{ "Otruj 20 budowniczych",			 "20" }	// 26
-			,{ "Rozegraj 15 rund",				 "15" }	// 27
-			,{ "Zadaj 50.000 obrazen",			 "50000" }// 28
-			,{ "Zabij 200 zombie", 				"200" }	// 29
-			,{ "Zgin jako trzecia osoba 10 razy",		"10"}	// 30
-			,{ "Odbierz bron 30 razy",			"30" }	// 31		// PINGWIN NA PLECACH
+			  { "Kill 100 zombies", 				"100" }	// 1
+			,{ "Pick up 500 nuggets", 			"500" }	// 2
+			,{ "Be the first to die 20 times", 		"20" }	// 3
+			,{ "Kill 30 builders",			"30" }	// 4
+			,{ "Pick up 2 crates",				"2" }	// 5
+			,{ "Get 700 points ( TOP/RANK ) ", 		"700" } 	// 6		// AUREOLA
+			,{ "Take a gun 20 times",			"20" }	// 7
+			,{ "Kill 160 zombies", 				"160" }	// 8
+			,{ "Die 70 times", 				"70" }	// 9
+			,{ "Kill 150 zombies", 				"150" }	// 10
+			,{ "Kill 100 players with the Glock", 			"100" }	// 11		
+			,{ "Use your power 20 times", 				"20" }	// 12
+			,{ "Kill 40 fast zombies", 			"40" }	// 13
+			,{ "Pick up 10 black nuggets",			"10" }	// 14
+			,{ "Buy 20 first aid kits", 				"20" }	// 15		// NIEDZWIEDZ
+			,{ "Be the second to die 10 times",		"10"}	// 16
+			,{ "Buy any class",			"1"}	// 17
+			,{ "Shoot 100 green mushrooms", 		"100" }	// 18
+			,{ "Score 50 at the mushrooms 5 times",	"5" }	// 19
+			,{ "Buy a grenade 20 times ( any )", 		"20" }	// 20
+			,{ "Shoot 30 golden mushrooms",		"30" }	// 21		// SKARPETA
+			,{ "Die 100 times as a classic zombie",	"100" }	// 22
+			,{ "Find 5 crates",		 		"5" }	// 23
+			,{ "Get 400 golden nuggets",		 	"400" }	// 24
+			,{ "Only a few know this one",		 "1" }	// 25
+			,{ "Poison 20 builders",			 "20" }	// 26
+			,{ "Play 15 rounds",				 "15" }	// 27
+			,{ "Do 50,000 damage",			 "50000" }// 28
+			,{ "Kill 200 zombies", 				"200" }	// 29
+			,{ "Be the third to die 10 times",		"10"}	// 30
+			,{ "Take a gun 30 times",			"30" }	// 31		// PINGWIN NA PLECACH
 			
 		};
 	#endif
@@ -1248,104 +1248,104 @@ new userHat[33][4];
 		
 	new const costumesNames[MAXHAT][2][] = {
 	
-		  { "Aureola", 			"Szczescie | +1,5x drozsza brylka" }
-		,{"Uszy kota",			"" }
-		,{"Rogi Diabla",		"" }
-		,{"Niedzwiedz",			"Obrazenia | +5% DMG" }
+		  { "Halo", 			"Luck | nuggets worth 1.5x as much" }
+		,{"Cat ears",			"" }
+		,{"Devil horns",		"" }
+		,{"Bear",			"Damage | +5% DMG" }
 		,{"Alice",			"" }
-		,{"Chinski Kapelusz",		"" }
-		,{"Egipska Czaszka",		"" }
-		,{"Dynia",			"" }
-		,{"Balwan",			"Granat | 3% na zdobycie granatu zamrazajacego po zabiciu Zombi" }
-		,{"Ciasto",			"" }
-		,{"Uszy Swini",			"" }
-		,{"Uszy Pandy",			"" }
+		,{"Chinese hat",		"" }
+		,{"Egyptian skull",		"" }
+		,{"Pumpkin",			"" }
+		,{"Snowman",			"Grenade | 3% chance of a freeze grenade after killing a zombie" }
+		,{"Cake",			"" }
+		,{"Pig ears",			"" }
+		,{"Panda ears",			"" }
 		,{"Bazzi",			"" }
 		,{"Dao",			"" }
-		,{"Wiewiorka",			"" }
+		,{"Squirrel",			"" }
 		,{"Indian",			"" }
-		,{"Buzia Indiana",		"" }
+		,{"Indian face",		"" }
 		,{"Dino",			"" }
-		,{"Roslinka",			"" }
-		,{"Mroczny Helm",		"" }
-		,{"Uroczy Helm",		"" }
-		,{"Skrzydla Diabla",		"" }
-		,{"Masywny Helm",		"" }
-		,{"Zloty Helm",			"" }
+		,{"Plant",			"" }
+		,{"Dark helmet",		"" }
+		,{"Cute helmet",		"" }
+		,{"Devil wings",		"" }
+		,{"Massive helmet",		"" }
+		,{"Golden helmet",			"" }
 		,{"Afro",			"" }
-		,{"Wlosy kobiece",		"" }
-		,{"Przebite Jablko",		"" }
-		,{"Was",			"" }
-		,{"Okulary <3",			"" }
+		,{"Long hair",		"" }
+		,{"Apple with an arrow",		"" }
+		,{"Mustache",			"" }
+		,{"Glasses <3",			"" }
 		,{"Boxer",			"" }
 		,{"SuperHero",			"" }
 		,{"Zombie",			"" }
 		,{"JackMask",			"" }
-		,{"Bomby",			"" }
-		,{"Masywne Rogi",		"" }
-		,{"Uszy Krolika",		"" }
-		,{"Motyl",			"" }
-		,{"Kura",			"" }
-		,{"Szeryf",			"" }
-		,{"Bandyta",			"" }
-		,{"Maska do nurkowania",	"" }
-		,{"Rekin",			"" }
-		,{"Kapelusz",			"" }
-		,{"Wianek kwiatow",		"" }
-		,{"Osmiornica",			"" }
-		,{"Google Narciarskie",		"" }
-		,{"Mloty Tohra",		"" }
-		,{"Cylinder",			"" }
-		,{"Wianek z Kwiatami",		"" }
-		,{"Jasne Skrzydla",		"" }
-		,{"Ryba na Plecach",		"" }
-		,{"Skrzydla Mrocznego",		"" }
-		,{"Pingwin na Plecach",		"Zamrozenie | +2% na zamrozenie" }
-		,{"Mumia na Plecach",		"" }
-		,{"Duch na Plecach",		"" }
-		,{"Swiateczna Skarpeta",	"Zamrozenie | +1% na zamrozenie" }
-		,{"Widelec",			"" }
-		,{"Panda na Plecach",		"" }
-		,{"Zoladz",			"" }
-		,{"Klucz",			"" }
-		,{"Chinskie Flagi",		"" }
-		,{"Tarcza Indiaska",		"" }
-		,{"Dino na Plecach",		"" }
-		,{"Czarne Skrzydla",		"" }
-		,{"Mandarynka",			"" }
-		,{"Feniksowe Skrzydla",		"" }
-		,{"Okragla Tarcza",		"" }
-		,{"Anielskie Skrzydla",		"" }
-		,{"Smocze Skrzydla",		"" }
-		,{"Zlota Tarcza",		"" }
-		,{"Tarcza z punktem",		"" }
-		,{"Laska",			"" }
-		,{"Mikrofon",			"" }
-		,{"Plecak SuperHero",		"" }
-		,{"Skorupa z Mackami",		"" }
-		,{"Skorupa z Kolcami",		"" }
-		,{"Skrzydla Mechaniczne",	"" }
-		,{"Skrzydla Cmy",		"" }
-		,{"Zamarznieta Maczuga",	"" }
-		,{"Plecak Rakietowy",		"" }
-		,{"Tytan",			"" }
-		,{"Skrzydla Angry",		"" }
-		,{"Plecak Wojskowy",		"" }
-		,{"Skrzydla Motyla",		"" }
+		,{"Bombs",			"" }
+		,{"Massive horns",		"" }
+		,{"Rabbit ears",		"" }
+		,{"Butterfly",			"" }
+		,{"Chicken",			"" }
+		,{"Sheriff",			"" }
+		,{"Bandit",			"" }
+		,{"Diving mask",	"" }
+		,{"Shark",			"" }
+		,{"Hat",			"" }
+		,{"Flower crown",		"" }
+		,{"Octopus",			"" }
+		,{"Ski goggles",		"" }
+		,{"Thor's hammers",		"" }
+		,{"Top hat",			"" }
+		,{"Flower wreath",		"" }
+		,{"Bright wings",		"" }
+		,{"Fish backpack",		"" }
+		,{"Dark wings",		"" }
+		,{"Penguin backpack",		"Freezing | +2% chance to freeze" }
+		,{"Mummy backpack",		"" }
+		,{"Ghost backpack",		"" }
+		,{"Christmas stocking",	"Freezing | +1% chance to freeze" }
+		,{"Fork",			"" }
+		,{"Panda backpack",		"" }
+		,{"Acorn",			"" }
+		,{"Key",			"" }
+		,{"Chinese flags",		"" }
+		,{"Indian shield",		"" }
+		,{"Dino backpack",		"" }
+		,{"Black wings",		"" }
+		,{"Tangerine",			"" }
+		,{"Phoenix wings",		"" }
+		,{"Round shield",		"" }
+		,{"Angel wings",		"" }
+		,{"Dragon wings",		"" }
+		,{"Golden shield",		"" }
+		,{"Shield with a dot",		"" }
+		,{"Cane",			"" }
+		,{"Microphone",			"" }
+		,{"SuperHero backpack",		"" }
+		,{"Shell with tentacles",		"" }
+		,{"Shell with spikes",		"" }
+		,{"Mechanical wings",	"" }
+		,{"Moth wings",		"" }
+		,{"Frozen club",	"" }
+		,{"Rocket backpack",		"" }
+		,{"Titan",			"" }
+		,{"Angry wings",		"" }
+		,{"Army backpack",		"" }
+		,{"Butterfly wings",		"" }
 		,{"Tomahawk",			"" }
-		,{"Kaczka ratunkowa",		"" }
-		,{"Poduszka",			"" }
-		,{"Latajacy Kotek",		"" }
-		,{"Latajacy Pokemon",		"" }
-		,{"Latajacy Duszek",		"" }
-		,{"Plecak Odrzutowy",		"" }
-		,{"Siekiera na Plecy",		"" }
-		,{"Tygrsiya Tarcza",		"" }
-		,{"Indianski Plecak",		"" }
-		,{"Deska Latajaca",		"" }
-		,{"Skrzydla Robota",		"" }
-		,{"Latajaca Kostka",		"" }
-		,{"Latajacy Robocik",		"" }
+		,{"Rubber duck",		"" }
+		,{"Pillow",			"" }
+		,{"Flying kitten",		"" }
+		,{"Flying Pokemon",		"" }
+		,{"Flying ghost",		"" }
+		,{"Jetpack",		"" }
+		,{"Axe backpack",		"" }
+		,{"Tiger shield",		"" }
+		,{"Indian backpack",		"" }
+		,{"Hoverboard",		"" }
+		,{"Robot wings",		"" }
+		,{"Flying cube",		"" }
+		,{"Flying robot",		"" }
 	
 	};
 	new selectHat[33][MAXHAT];

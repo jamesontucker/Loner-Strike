@@ -14,7 +14,7 @@ public advertisementLoad(){
 
 	if (!file_exists(filePath)) {
 		new error[128];
-		format(error, sizeof(error) - 1, "=== Nie znaleziono pliku: %s ===", filePath);
+		format(error, sizeof(error) - 1, "=== File not found: %s ===", filePath);
 		set_fail_state(error);
 	}
 
@@ -36,7 +36,7 @@ public advertisementLoad(){
 	}
 	fclose(file);
 	
-	log_amx("=== Zaladowano reklamy (%d) ===", ArraySize(advertisements));
+	log_amx("=== Loaded the ads (%d) ===", ArraySize(advertisements));
 
 }
 

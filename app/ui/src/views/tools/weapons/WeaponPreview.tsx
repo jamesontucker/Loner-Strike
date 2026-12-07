@@ -13,6 +13,7 @@ import "../creatures/creatures.css";
 import "./weapons.css";
 import { ArcChart, DamageChart, Economy, PathChart, SprayChart, Timeline } from "./WeaponCharts";
 import { STOCK, stockOf } from "./stock";
+import { isMuted } from "../range/sounds";
 import { WeaponRange } from "../range/WeaponRange";
 import { AREAS, areaAt, DISTANCES, shotAngles, shotsAPull, STANCE, type Stance } from "./shots";
 import { damageAt, HIT_MULT, isItem, pelletsFired, type Weapon } from "./weaponsApi";
@@ -214,7 +215,7 @@ function FlatFire({ w, baseName, all }: { w: Weapon; baseName: string; all?: Wea
         window.setTimeout(() => {
           setShots((s) => s + 1);
           const snd = sounds.length ? sounds[Math.floor(Math.random() * sounds.length)] : null;
-          if (snd) {
+          if (snd && !isMuted()) {
             const a = new Audio(soundUrl(snd));
             a.volume = 0.6;
             void a.play().catch(() => undefined);

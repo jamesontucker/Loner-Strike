@@ -1,7 +1,7 @@
 // The range's trigger, distances and target: what they do in the simulation and on the page.
 import { fakeModels } from "./range-models";
 import { expect, test, type Page } from "@playwright/test";
-import { classStatus, fakeStudios, weapon, weaponStatus } from "./studio-fakes";
+import { classStatus, fakeStudios, weapon, weaponStatus, openSections } from "./studio-fakes";
 
 type Step = [act: string, secs: number];
 /** plays acts in the range's simulation, sampling where the target is */
@@ -126,6 +126,7 @@ test("point blank and 60 m: nobody overlaps, a blast hurts you too, far shots la
 });
 
 test("on the page: an edit says what it changed; the pickers are remembered", async ({ page }) => {
+  await openSections(page);
   await open(page, [gun()]);
   const n = page.getByRole("spinbutton", { name: "Damage (number)" });
   await n.fill("25");

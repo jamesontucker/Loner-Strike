@@ -9,7 +9,7 @@
   "czero",
   "cstrike"
  ],
- "description": "Humans build a base from blocks, then zombies are released (menus are in Polish)",
+ "description": "Humans build a base from blocks, then zombies are released",
  "installable": true,
  "vendor": "mods/basebuilder",
  "compile": [
@@ -201,13 +201,7 @@
     "sprites/basebuildervt/lgtning.spr": "44c18837cf85a810f31222665ba00267fb6c8822637c0e7ed57203aa853b58be",
     "sprites/basebuildervt/flameburn.spr": "07e2a34be06e96bc566e122dc7ab8a44dffbb0542d6cda882fb4044a0bb741ff",
     "sprites/basebuildervt/barrierwall.spr": "dab2f45e010a6338dc57622bcea66ea5a76a0918f9804316e0d095ae9b275806",
-    "sprites/basebuildervt/christmas/treespot.spr": "6027702bf0b74b58c298894863d0ac2e5763faf495611dc291d4de8bdd040076",
-    "motd/reg_admin.txt": "2644a485d74a53b986f9ce2b1c8acedc16118d230fb612d0707d42705840c722",
-    "motd/reg_zombie.txt": "023466e0f369a72be9bf16b5f3bad36ebcac4406e9b60abde2c03f6ab4d94f19",
-    "motd/reg_human.txt": "d3dc2d918df1a75727d11f1b1d6889142116948af6884c8643650c3f72bf95e8",
-    "motd/reg_global.txt": "e756fb63947c22d2bdff66639873292fecd611a030f26527dea041ccbcd3d8f9",
-    "motd/commands.txt": "013e4853e167ec7519505f0e99dab85f98c594891c52ec7c6dde24b2f02ae881",
-    "motd/binds.txt": "ba7265df9954a9cac55680456263e69a339fe37057020d669aef32cbbd92423f"
+    "sprites/basebuildervt/christmas/treespot.spr": "6027702bf0b74b58c298894863d0ac2e5763faf495611dc291d4de8bdd040076"
    }
   },
   {
@@ -259,5 +253,5 @@
  "dirs": [
   "addons/amxmodx/data/sqlite3"
  ],
- "credits": "BaseBuilder TURBO by KoRrNiK (Albertd, R3X for the barrier plugin), https://github.com/KoRrNiK/BaseBuilder-TURBO (commit 9927f7ad8da126ef70155cff00737045a1ca31d1). Loner-Strike: SQLite instead of MySQL, optional accounts, CZ bot support (spawn hooks, bot zombie classes and guns), open barrier while bots learn a map. Frost grenade sounds (warcraft3/*.wav, from War3FT) fetched from https://github.com/ecks3/zp508-similar-to-zod."
+ "credits": "BaseBuilder TURBO by KoRrNiK (Albertd, R3X for the barrier plugin), https://github.com/KoRrNiK/BaseBuilder-TURBO (commit 9927f7ad8da126ef70155cff00737045a1ca31d1). Loner-Strike: SQLite instead of MySQL, optional accounts, CZ bot support (spawn hooks, bot zombie classes and guns), open barrier while bots learn a map, its Polish text in English. Frost grenade sounds (warcraft3/*.wav, from War3FT) fetched from https://github.com/ecks3/zp508-similar-to-zod."
 }

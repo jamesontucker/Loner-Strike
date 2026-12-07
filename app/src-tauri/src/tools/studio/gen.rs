@@ -32,6 +32,7 @@ use std::collections::BTreeSet;
 mod collide;
 pub(crate) mod p5; // P5: input, cooldowns, pickups, weapon tuning, saving (gen/p5.rs)
 pub(crate) mod cls; // Class Studio: player classes through gm_classes (gen/cls.rs)
+pub(crate) mod ours; // custom weapons and bot chat through our own plugins (gen/ours.rs)
 
 // HUD & View: the engine nodes (Y), their own file
 pub(crate) mod engine;
@@ -373,6 +374,7 @@ const EVENTS: &[EventKind] = &[
     EventKind { kind: "wpn.on_equip", sig: "public lsw_ev_equip(const name[], w, owner, target, ent, const Float:pos[3], const Float:normal[3], Float:dmg)", register: &[], prelude: "", guard: "\t#pragma unused name\n\t#pragma unused w\n\t#pragma unused owner\n\t#pragma unused target\n\t#pragma unused ent\n\t#pragma unused pos\n\t#pragma unused normal\n\t#pragma unused dmg", values: &[("player", "owner"), ("weapon", "@str:name")], tail: "", named: Some("@weapon") },
     EventKind { kind: "wpn.on_kill", sig: "public lsw_ev_kill(const name[], w, owner, target, ent, const Float:pos[3], const Float:normal[3], Float:dmg)", register: &[], prelude: "", guard: "\t#pragma unused name\n\t#pragma unused w\n\t#pragma unused owner\n\t#pragma unused target\n\t#pragma unused ent\n\t#pragma unused pos\n\t#pragma unused normal\n\t#pragma unused dmg", values: &[("player", "owner"), ("weapon", "@str:name"), ("victim", "target"), ("pos", "lsg_vfrom(pos)")], tail: "", named: Some("@weapon") },
     EventKind { kind: "wpn.on_item", sig: "public lsw_ev_item(const name[], w, owner, target, ent, const Float:pos[3], const Float:normal[3], Float:dmg)", register: &[], prelude: "", guard: "\t#pragma unused name\n\t#pragma unused w\n\t#pragma unused owner\n\t#pragma unused target\n\t#pragma unused ent\n\t#pragma unused pos\n\t#pragma unused normal\n\t#pragma unused dmg", values: &[("player", "owner"), ("weapon", "@str:name"), ("used", "target")], tail: "", named: Some("@weapon") },
+    EventKind { kind: "wpn.on_bought", sig: "public lsw_ev_bought(const name[], w, owner, target, ent, const Float:pos[3], const Float:normal[3], Float:dmg)", register: &[], prelude: "", guard: "\t#pragma unused name\n\t#pragma unused w\n\t#pragma unused owner\n\t#pragma unused target\n\t#pragma unused ent\n\t#pragma unused pos\n\t#pragma unused normal\n\t#pragma unused dmg", values: &[("player", "owner"), ("weapon", "@str:name"), ("price", "_:dmg")], tail: "", named: Some("@weapon") },
     // Class Studio: gm_classes' forwards (lsc_on_chosen(id, c), lsc_on_ability(id, c, slot)); the class by its name
     EventKind { kind: "cls.on_chosen", sig: "public lsc_on_chosen(id, c)", register: &[], prelude: "", guard: "\tnew cname[32]\n\tcopy(cname, charsmax(cname), lsg_lsc_name(c))", values: &[("player", "id"), ("class", "@str:cname")], tail: "", named: Some("@class") },
     EventKind { kind: "cls.on_ability", sig: "public lsc_on_ability(id, c, slot)", register: &[], prelude: "", guard: "\tnew cname[32]\n\tcopy(cname, charsmax(cname), lsg_lsc_name(c))", values: &[("player", "id"), ("class", "@str:cname"), ("slot", "_:float(slot)")], tail: "", named: Some("@class") },
@@ -789,6 +791,9 @@ impl<'a> Gen<'a> {
         }
         if let Some(e) = cls::pure_value(self, node, n, def) {
             return Val { expr: e, ty }; // Class Studio
+        }
+        if let Some(e) = ours::pure_value(self, node, n, def) {
+            return Val { expr: e, ty }; // custom weapons
         }
         if let Some(e) = engine::pure_value(self, node, n, def, pin) {
             return Val { expr: e, ty };
@@ -1556,6 +1561,7 @@ pub fn generate(checked: &Graph, debug: bool) -> Generated {
     assets::blocks(g, &mut o); // X-fx
     p5::helpers(g, &mut o); // P5 (after the saved values it builds on)
     cls::helpers(g, &mut o); // Class Studio
+    ours::helpers(g, &mut o); // custom weapons, Bot Say
     coverage::blocks(g, &mut o); // EC
     if uses_clock {
         o.line(CLOCK);
@@ -4058,6 +4064,10 @@ fn node_code(gen: &Gen, id: &str, o: &mut Out) {
         }
         k if cls::is_action(k) => {
             cls::action(gen, id, n, def, &mut b, &inp, &exit, &err);
+            then_line(&mut b, "then");
+        }
+        k if ours::is_action(k) => {
+            ours::action(gen, id, n, def, &mut b, &inp, &exit, &err);
             then_line(&mut b, "then");
         }
         k if fx::is_action(k) => {
@@ -9052,7 +9062,7 @@ mod tests {
     fn every_weapon_event_generates() {
         use serde_json::json;
         let kinds: Vec<&str> = registry().nodes.iter().map(|d| d.kind.as_str()).filter(|k| k.starts_with("wpn.on_")).collect();
-        assert_eq!(kinds.len(), 10, "{kinds:?}");
+        assert_eq!(kinds.len(), 11, "{kinds:?}");
         let (mut nodes, mut edges) = (Vec::new(), Vec::new());
         for (i, k) in kinds.iter().enumerate() {
             nodes.push(json!({"id": format!("w{i}"), "type": k, "pos": {"x": 0, "y": i * 200}, "params": {"name": if i % 2 == 0 { "plasma" } else { "" }}}));
@@ -9071,7 +9081,7 @@ mod tests {
             for n in &g.nodes {
                 assert!(r.spans.iter().any(|s| s.node == n.id), "{} isn't in the plugin", n.id);
             }
-            assert_eq!(r.source.matches("public lsw_ev_").count(), 10, "{}", r.source);
+            assert_eq!(r.source.matches("public lsw_ev_").count(), 11, "{}", r.source);
             assert!(r.source.contains("\"plasma\""));
         }
     }
@@ -9114,6 +9124,10 @@ mod tests {
         }
         // Class Studio: the class nodes are in gen/cls.rs's own test graph
         for k in cls::kinds() {
+            used.insert(k);
+        }
+        // the custom weapon nodes and Bot Say are in gen/ours.rs's own test graph
+        for k in ours::kinds() {
             used.insert(k);
         }
         // Weapon Studio: the weapon events are in every_weapon_event_generates

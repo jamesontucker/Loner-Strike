@@ -153,7 +153,7 @@
     "addon-hook": "Grappling hook - bind tombol ke +hook dan berayun keliling map",
     "addon-parachute": "Parasut - tahan lompat saat jatuh (atau tombol yang di-bind ke +parachute) untuk turun pelan; bot juga membuka parasutnya saat jatuh dari tinggi",
     "addon-roundmusic": "Musik khas server publik untuk tim pemenang di akhir round (taruh mp3 kamu sendiri di sound/roundsound)",
-    "mode-basebuilder": "Manusia membangun markas dari balok, lalu zombie dilepas (menunya berbahasa Polandia)",
+    "mode-basebuilder": "Manusia membangun markas dari balok, lalu zombie dilepas",
     "mode-deathrun": "Satu pemain memicu jebakan, yang lain berlari menyelesaikan rintangan (bot juga menekan jebakan)",
     "mode-gungame": "Gun Game - naik level melewati semua senjata dengan dapat kill; yang pertama sampai level pisau menang (semua lawan semua, tim berbagi level, atau dua tim dengan level masing-masing)",
     "mode-hns": "Petak umpet: Teroris sembunyi dengan granat, CT memburu dengan pisau; tim bertukar saat pencari menang",

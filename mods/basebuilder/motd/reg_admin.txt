@@ -1,0 +1,4 @@
+<html><head><style>body{background:#111;color:#ddd;font:14px Verdana,sans-serif;margin:14px}h3{color:#ff003c}b{color:#fff}</style></head><body>
+<h3>Rules for admins</h3>
+Use your powers to help, not to win.<br>Leave a player's base alone unless it breaks the rules.<br>Say why before you mute, warn or kick someone.
+</body></html>

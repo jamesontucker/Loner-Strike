@@ -2629,6 +2629,7 @@ fn advanced_problems(g: &Graph, v: &View, p: &mut Vec<Problem>) {
     super::gen::assets::problems(g, v, p); // assets (X-fx)
     super::gen::p5::problems(g, v, p); // P5
     super::gen::cls::problems(g, v, p); // Class Studio
+    super::gen::ours::problems(g, v, p); // custom weapons
     super::gen::coverage::problems(g, v, p); // EC
     for n in &g.nodes {
         let Some(def) = v.defs.get(n.id.as_str()) else { continue };

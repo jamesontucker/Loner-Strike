@@ -4,7 +4,8 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { useDirty, useNav, useSaveOnQuit } from "../../../store";
+import { useDirty, useDirtyStore, useNav, useSaveOnQuit } from "../../../store";
+import { useToolArg } from "../../../stores/tools";
 import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts"; // 1.2
 import { remixCreature } from "../community/communityApi"; // CP-kind
 import { DOCS_URL } from "../../DocsLink";
@@ -13,7 +14,8 @@ import { Empty, Loading } from "../common";
 import { ActionBar } from "../common/ActionBar";
 import { errorText, useBusy } from "../common/api";
 import { matches, searchWords } from "../common/search";
-import { useToolCrumbs } from "../common/shell";
+import { useReportAddress } from "../common/address";
+import { useToolCrumbs, useToolSteps } from "../common/shell";
 import { applyLive, checkTypes, creatureStatus, LOOKS, liveStatus, lookModel, saveTypes, spawnOne, usedBy, type TypeUser, type Checked, type Creature, type Placed, type Problem, type Status, type TypeRow } from "./creaturesApi";
 import { SendToServers } from "./SendToServers";
 import { TypeForm } from "./TypeForm";
@@ -27,6 +29,8 @@ const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 const CreaturePreview = lazy(() => import("./CreaturePreview"));
 
 type Tab = "types" | "waves";
+/** the Waves tab's address */
+const WAVES = "/waves";
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 /** Number fields left empty or not a number (they'd be sent as null): "Type a number." under each. */
 export function numberProblems(list: Creature[]): Problem[] {
@@ -49,7 +53,7 @@ export default function Creatures() {
   const { working, run } = useBusy();
   const status = useQuery({ queryKey: ["tools", "creatures"], queryFn: ({ signal }) => creatureStatus(signal) });
   const live = useQuery({ queryKey: ["tools", "creatures", "live"], queryFn: ({ signal }) => liveStatus(signal), refetchOnWindowFocus: true, staleTime: 5_000 });
-  const [tab, setTab] = useState<Tab>("types");
+  const [tab, setTab] = useState<Tab>(useToolArg() === WAVES ? "waves" : "types");
   const [types, setTypes] = useState<Creature[] | null>(null);
   const [saved, setSaved] = useState<Creature[] | null>(null);
   const [sel, setSel] = useState(0);
@@ -128,6 +132,9 @@ export default function Creatures() {
     () => void discardDraft("creatures"),
   );
   useDraft("creatures", dirty, () => (types ? { name: tx("draftName"), data: { game: typesGame.current, types } } : null));
+  // (Waves is a step of its own for Back and the crumbs; waves not saved yet would be lost, so those ask)
+  useReportAddress("creatures", tab === "waves" ? `creatures:${WAVES}` : null);
+  useToolSteps("creatures", (to) => (to === "" || to === WAVES) && !useDirtyStore.getState().dirty["creatures-waves"] && (setTab(to ? "waves" : "types"), true));
   useToolCrumbs("creatures", tab === "waves" ? [{ label: tx("waves") }] : inst ? [{ label: inst.label ?? inst.name }] : placed ? [{ label: placed.title }] : t ? [{ label: t.display || t.name }] : null);
 
   const filtered = useMemo(() => {

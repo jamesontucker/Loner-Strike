@@ -27,7 +27,7 @@ People who still play CS 1.6 or Condition Zero, mostly against bots, and want th
 - Bots get tilted, panic, make radio calls, spray their logo, and learn new maps by themselves; the included maps and almost every stock map come with ready-made navigation and map knowledge.
 - Bot styles: Newbie lobby, Pub server (the default), Mixed lobby, LAN party, Matchmaking, Old-timers, Veterans, Locked In, Gods and Hackers (a hacking server where every bot cheats). Or Original, the game's stock bots, unchanged (robotic and predictable).
 - Bot settings: difficulty, style, personality strength, lobby mood, how much they chat (Normal to start with), whether they answer people, and players coming and going. Reset bot and fun settings puts them back to the defaults.
-- Talk to them in team chat, or by voice on a dedicated server: "rush b", "flash for me", "money?". The Bots page lists what they understand under What you can tell the bots.
+- Talk to them in team chat, or by voice: "rush b", "flash for me", "money?". The Bots page lists what they understand under What you can tell the bots.
 
 ## Modes and content
 
@@ -36,7 +36,7 @@ People who still play CS 1.6 or Condition Zero, mostly against bots, and want th
 - Thousands of maps from GameBanana with screenshots, favorites and search; weapon skins, player models, sprays, effects and HUD; round-end music, Quake sounds (off on a new setup) and classic sound packs. Every Get button opens the GameBanana browser (Get more) on that kind.
 - Maps for the game you play: Counter-Strike 1.6 leaves Condition Zero only maps out of its lists, rotations and votes; Condition Zero shows everything.
 - Mode voting: players type rtv, vote for the next mode, then for a map that suits it. The host picks which modes are in the vote.
-- Add your own maps, sounds and AMX Mod X plugins from a file.
+- Add your own maps, sounds and AMX Mod X plugins from a file, or a whole plugin download with its models and sounds.
 - Mods are downloaded from their original sources and checked against pinned checksums.
 
 ## New in 1.0: game modes
@@ -45,7 +45,7 @@ People who still play CS 1.6 or Condition Zero, mostly against bots, and want th
 - Battle Royale (map br_valley): drop in from high over a river valley with only a knife, loot crates and floor weapons, and be the last one or last squad standing while a six-stage zone closes. Solo, duos or squads of 4. Bots land, loot, hunt or camp by playstyle. Also set up on de_aztec, cs_italy, de_dust2, de_inferno and de_train.
 - Bots run deathrun courses (and a bot activator springs the traps) and surf.
 
-## New in 1.0: Tools (Beta)
+## New in 1.0: Tools
 
 A Tools section in the app for making things:
 - Map editor: brushes, entities and textures in one 3D view (or four, like Hammer), with Unreal, Blender or Hammer camera controls, live checks, prefabs, Hammer .rmf / J.A.C.K. .jmf / .map import (TrenchBroom's too, with its groups and layers) and .map export. Compiles with SDHLT (downloaded on first use; through CrossOver on a Mac) and playtests with bots in one click.
@@ -61,6 +61,17 @@ A Tools section in the app for making things:
 
 - Community browser (Tools, Share): maps, Game Mode Studio modes, prefabs, sprays and textures made with Loner-Strike, hosted on GameBanana (on GameBanana's Technical tab, under Tags, a Custom Tag with the value "LonerStrike"; the title can stay empty; press + and save) and moderated. Try one in a click. Only content and Studio modes can be shared; nothing that runs code is downloaded. Publishing is done from the app, which checks and packages a map with its nav, knowledge and overview, fills in the GameBanana credits and asks whether AI helped make it. Remix a creation with credit to the original; a shared map can carry its editable source. Docs: https://lonerstrike.com/docs#community
 - AI agents (Settings): an MCP connector so coding agents such as Claude Code, Codex, OpenCode, Cursor, Claude Desktop and VS Code can use the tools. Off by default, local only, read-only until "Allow changes", and it asks before anything destructive. Setup: https://lonerstrike.com/docs#mcp
+
+## New in 1.2
+
+- Weapon Studio (beta): custom guns, launchers, gadgets, items and power-ups built on a stock gun. Make one, try it on the 3D range, Add to a mode, Save, change the map, then say /weapons in a buy zone. A weapon is off in every mode until it's added. A player carries one primary and one pistol, as in the game. How-to: https://lonerstrike.com/docs#first-weapon
+- Class Studio (beta): player classes with a look, stats, weapons and up to 16 abilities (on the game's keys; hold E opens a menu with the rest). Off in every mode until added; players say /class. How-to: https://lonerstrike.com/docs#first-class
+- Modes: Jailbreak, Racing, Zombie Escape (bots can't finish most maps yet), Fun, Grenade War, Gun Game (Solo). Base Builder is in English, and its bots build.
+- Talking to bots: timed orders, teamwork and games in team chat; a microphone in Play (Windows and Mac) or voice on a dedicated server; AI Conversation (experimental; Light or Full model, run locally).
+- Languages: the app in 45, bots' chat and orders in 38, voice commands in 10, AI Conversation in English (Light) or 8 (Full).
+- Map hints show bots where to camp, snipe, press, jump or build (Base spots); YaPB, PODBot, SyPB and E-Bot waypoints import as hints. Callouts name places.
+- Plugin packs, Mode balance, Clip for Discord, safer updates for servers on your computer, recovery copies in the studios.
+- The map editor, Game Mode Studio, Creature Studio, Plugin Studio, Linux and the Steam Deck are out of beta.
 
 ## Playing with friends
 
@@ -473,6 +484,7 @@ One line each: Title (type, category): what it does. In: inputs. Out: outputs.
 - Bot Follow (bot.follow, Bots): Makes a bot follow a player for some seconds. Personality influence: 0 they obey exactly; 50 as usual; 100 each bot's personality and skill decide (a careful one may turn a risky job down, a slow one starts later). In: Bot Player, Follow Player, Personality influence Number.
 - Bot Nature (bot.skill, Bots): A bot's nature, as the bot brain plays it: Skill, Aggression, Teamwork and Greed (0-100) and its playstyle (rusher, lurker, careful, camper...). People read 0 and empty. In: Bot Player. Out: Skill Number, Aggression Number, Teamwork Number, Greed Number, Playstyle Text.
 - Bot Trait (bot.trait, Bots): Is the bot bold, cautious, a team player, a loner, greedy, skilled or a novice (as the bot brain sees it)? False for people. In: Bot Player. Out: Has it Yes/No.
+- Bot Say (bot.say, Bots): Makes a bot say a line in chat, to everyone or only its team. Wire Text from Format Text or a variable to build it; a Value wired in goes after the text. Nothing for a person. Said is no when it didn't (bot chat off, or too many lines at once). In: Bot Player, Text Text, Value Anything. Out: Said Yes/No.
 - Bot Free (bot.release, Bots): Lets a bot do as it likes again. In: Bot Player.
 - Load Map Pack (comp.load_pack, Components): Loads another mode's map pack for this map (configs/gamemodes/components/<map>.<pack>.ini): br, laststand...
 - Start Component (comp.start, Components): Starts a component that waits to be started (a zone shrinker with start_delay -1). In: Component Entity.
@@ -814,13 +826,20 @@ One line each: Title (type, category): what it does. In: inputs. Out: outputs.
 - On Weapon Equip (wpn.on_equip, Weapons): Runs when a player takes a custom weapon out. Out: Player Player, Weapon Text.
 - On Weapon Kill (wpn.on_kill, Weapons): Runs when a custom weapon kills: the killer, the victim and where they fell. Out: Killer Player, Weapon Text, Victim Player, Position Vector.
 - On Item Used (wpn.on_item, Weapons): Runs when a Weapon Studio item is picked up (touch items) or used from the pocket (carried items). Out: Player Player, Item Text, Used from the pocket Yes/No.
+- On Custom Weapon Bought (wpn.on_bought, Weapons): Runs when a player or bot buys a custom weapon or item (Weapon Studio): from the weapons menu, the console or a bot's own buying. Not its ammo, and not one they're given or find. Leave the weapon name empty for any. Out: Player Player, Weapon Text, Price Number.
+- Get Held Custom Weapon (wpn.held, Weapons): The custom weapon (Weapon Studio) in a player's hands: its name, like plasma_rifle. Empty text for one of the game's own weapons or a dead player. In: Player Player. Out: Weapon Text.
+- Is Holding Custom Weapon (wpn.is_holding, Weapons): Is this custom weapon (Weapon Studio) in the player's hands? Leave the weapon empty for any custom weapon. In: Player Player, Weapon Text. Out: Holding Yes/No.
+- Has Custom Weapon (wpn.has, Weapons): Does the player carry this custom weapon (in their hands or not), or have this item in their pocket? No for a dead player. In: Player Player, Weapon Text. Out: Has it Yes/No.
+- Take Custom Weapon (wpn.take, Weapons): Takes a custom weapon away from a player (or all they have of an item); their other weapons stay. Taken is no when they didn't have it, they're dead, or custom weapons aren't running. In: Player Player, Weapon Text. Out: Taken Yes/No.
+- Open Weapons Menu (wpn.menu, Weapons): Opens the custom weapons menu for a player, as saying /weapons does: the ones this mode offers their team. Buying still follows the mode's rules (buy zone, buy time, money). Opened is no for bots, or where the mode offers none. In: Player Player. Out: Opened Yes/No.
 - On Class Chosen (cls.on_chosen, Classes): Runs when a player gets a class (Class Studio): picked from the menu, handed out by the mode, or set by Set Class. It runs as the class is applied at spawn. Leave the class name empty for any. Out: Player Player, Class Text.
-- On Ability Used (cls.on_ability, Classes): Runs after a player uses one of their class's abilities (slot 1, 2 or 3), by its key, a bot, or Use Ability. Leave the class name empty for any. Out: Player Player, Class Text, Slot Number.
+- On Ability Used (cls.on_ability, Classes): Runs after a player uses one of their class's abilities (slot 1 to 16), by its key, a bot, or Use Ability. Leave the class name empty for any. Out: Player Player, Class Text, Slot Number.
 - Set Class (cls.set, Classes): Makes a player that class now (Class Studio's name, like medic): its health, speed, model, weapons and abilities. An empty class takes their class away. Done is no when gm_classes isn't running or there's no such class. In: Player Player, Class Text. Out: Done Yes/No.
 - Get Class (cls.get, Classes): The class a player has now (its name, like medic), or empty text for none. In: Player Player. Out: Class Text.
 - Class Is (cls.is, Classes): Is the player's class this one? Several names with spaces between: any of them. In: Player Player, Class Text. Out: Is it Yes/No.
 - Use Ability (cls.use_ability, Classes): Uses one of the player's class abilities as if they pressed its key (its cooldown and uses count). Ran is no when it's cooling down, out of uses, or they have no such ability. In: Player Player. Out: Ran Yes/No.
-- Reset Ability Cooldown (cls.reset_cooldown, Classes): Ends the cooldown of a player's class ability now (or all three): it's ready again. In: Player Player.
+- Reset Ability Cooldown (cls.reset_cooldown, Classes): Ends the cooldown of a player's class ability now (or all of them): it's ready again. In: Player Player.
+- Open Class Menu (cls.menu, Classes): Opens the class menu for a player, as saying /class does: the mode's classes, picked by its rules. Opened is no for bots, or where players don't pick (no classes, or the mode hands them out). In: Player Player. Out: Opened Yes/No.
 
 ## Game Mode Studio pin types (compact)
 
