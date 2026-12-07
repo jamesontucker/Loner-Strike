@@ -1,8 +1,9 @@
 //! Talking to the game server without RCON (RCON's password would land in the server's console
 //! log, which the console page and crash reports show): a folder next to the server's data,
 //! `addons/amxmodx/data/gamemodes/lsvoice/`. ls-voice writes one file per request, `<n>.cmd`:
-//! "feed <port>" (where the engine sends players' voice) or "ask <userid> <words>" (a line the
-//! bots answer); gm_extras.amxx reads and removes them (only those two), and every 10 s writes
+//! "feed <port>" (where the engine sends players' voice), "ask <userid> <words>" (a line the bots
+//! answer), "heard <userid> <words>" / "miss <userid>" (what was heard, or that nothing was, shown
+//! to that player alone) or "state <starting|ready>"; gm_extras.amxx reads and removes them, and every 10 s writes
 //! `status.txt` (the map, then the bots' names), which also says the server is up.
 
 use std::path::{Path, PathBuf};

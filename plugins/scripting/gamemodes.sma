@@ -128,6 +128,7 @@ new const SETTINGS[][SettingData] =
 	{ "gm_botlang_other",   "Their language",   "", "", CAT_BOT, SC_GLOBAL, "" },
 	{ "gm_botchat_deadchat", "Dead bots' chat", "1 0",                      "Everyone sees it|Only the dead",      CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_botchat_stop",    "Bots stop to type", "1 0",                     "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
+	{ "gm_voice_heard",     "Show what voice heard", "1 0",                 "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_hb_reaction",     "Human reaction times", "1 0",                  "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_hb_aim",          "Human aim & bursts", "1 0",                    "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_hb_mistakes",     "Bot mistakes",     "1 0",                      "On Off",                              CAT_BOT,    SC_GLOBAL, "" },

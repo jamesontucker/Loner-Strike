@@ -314,6 +314,7 @@ pub fn run(v: &[String]) {
     println!("@mic {name}");
     println!("ls-voice: listening to {name} ({} Hz), {}", rate, if a.mode == Mode::Always { "always on" } else { "push to talk" });
 
+    console.send("state starting");
     let (tx, rx) = mpsc::channel::<Clip>();
     let how = crate::Hearing::new(&a.model, a.threads, &a.language, &a.intent, &a.intent_model);
     let worker = std::thread::spawn(move || crate::hear(rx, how, game::Game::in_dir(&data), true));
@@ -354,7 +355,7 @@ pub fn run(v: &[String]) {
                     console.sweep();
                     continue;
                 }
-                if tx.send(Clip { who: "host".into(), sound: Sound::Pcm16k(audio) }).is_err() {
+                if tx.send(Clip { who: "host".into(), sound: Sound::Pcm16k(audio), key: a.mode == Mode::PushToTalk }).is_err() {
                     eprintln!("ls-voice: the hearing stopped");
                     let _ = worker.join();
                     std::process::exit(1);
@@ -362,6 +363,10 @@ pub fn run(v: &[String]) {
             }
             if let Some(secs) = seg.take_dropped() {
                 println!("ls-voice: the key was held ({secs:.1}s), but nothing was heard in it");
+                // (that long, less the third of a second kept before and after: not just a tap)
+                if secs >= 1.2 && console.status().is_some() {
+                    console.send("miss host");
+                }
             }
             if seg.talking() != talking {
                 talking = seg.talking();
