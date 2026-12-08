@@ -296,7 +296,16 @@ new g_AskBot[33], g_AskIntent[33], Float:g_AskAt[33]  // per person: the bot the
 // what a bot was asked to do: the request, by whom, tries left after "1 sec", where to
 new Float:g_ReqSetAt[33]             // when it took the order it has
 new Float:g_ReqHoldEnd[33]           // when a person's "wait" it took runs out
+new g_CrazyFor[33], Float:g_CrazyUntil[33]   // who a stunt is for, and how long it can go on
+// seeing an order through (task_order_watch): watching, tried again already, the closest it's been and
+// when, where it last got to and when
+new g_PlantNoFor[33], Float:g_PlantNoAt[33]   // a CT said "bombs down" to them
+new g_HopLeft[33], bool:g_HopSeen[33]
+new bool:g_ReqShort[33]                  // a few seconds' order, not one to keep up (rotating on a callout)
+new bool:g_FtThere[33], Float:g_FtNudge[33]
+new bool:g_FtOn[33], bool:g_FtAgain[33], Float:g_FtBest[33], Float:g_FtBestAt[33], Float:g_FtPos[33][3], Float:g_FtMovedAt[33], Float:g_FtSaid
 new g_ReqAct[33], g_ReqFor[33], g_ReqForUser[33], g_ReqArg[33], g_ReqTries[33], g_ReqPlace[33][32], bool:g_ReqTeam[33]
+#define TASK_HOP 9630                      // jumps (+ bot)
 #define TASK_ORDERWATCH 9590               // seeing orders through (one for everyone)
 #define TASK_REQCHECK 8620                 // did it take? (+ bot)
 #define TASK_REQLIVE  8660                 // asked in freeze time: once the round starts (+ bot)
@@ -8306,6 +8315,7 @@ Float:info_heard(id, spot, const place[], bool:team, Float:extra, count)
 				spread_spot(at, g_ReqTo[b])
 				copy(g_CtxSite, charsmax(g_CtxSite), label)
 				req_set(b, id, I_GOTO, spot, place, team, false, false, 1)
+				g_ReqShort[b] = true
 				g_CtxSite[0] = 0
 				req_attempt(b)
 				rotated++
@@ -9345,7 +9355,7 @@ clause_intent(id, const c[], &arg, place[], plen)
 		return g_AskIntent[id]
 	// "plant", "plant it", "plant at a", "plant near me"
 	static const PLANTS[][] = { "go plant", "plant it", "plant the bomb", "plant bomb", "plant c4", "can you plant", "please plant",
-		"plant at", "plant near", "plant here", "plant now", "plant already" }
+		"better plant", "you plant", "need to plant", "you to plant", "have to plant", "gotta plant", "plant at", "plant near", "plant here", "plant now", "plant already" }
 	if (lead_word(c, "plant") || any_in(c, PLANTS, sizeof PLANTS))
 	{
 		arg = site_named(c, "b") ? SPOT_B : site_named(c, "a") ? SPOT_A : (word_in(c, "near me") || word_in(c, "here")
@@ -10878,10 +10888,6 @@ bool:answer_soon(bot, const what[], human, bool:team, Float:extra)
 // How many times in a row this person has asked this bot for the same thing (within 25 s)
 new bool:g_FollowTold[33]                // its last order had it follow someone
 new g_RepFor[33], g_RepIt[33], g_RepN[33], Float:g_RepAt[33]
-new g_CrazyFor[33], Float:g_CrazyUntil[33]   // who a stunt is for, and how long it can go on
-// seeing an order through (task_order_watch): watching, tried again already, the closest it's been and
-// when, where it last got to and when
-new bool:g_FtOn[33], bool:g_FtAgain[33], Float:g_FtBest[33], Float:g_FtBestAt[33], Float:g_FtPos[33][3], Float:g_FtMovedAt[33], Float:g_FtSaid
 
 asked_count(bot, human, it)
 {
@@ -10909,11 +10915,41 @@ bool:carrier_follows(it)
 	return (it == I_FOLLOW || it == I_COME) && !g_Freeze && brain_cvar("bot_ls_carrier_follow")
 }
 
-// " for <secs>" on a timed order the brain keeps that long itself (bot_ls_long_orders); "" else
+// With the bomb down the brain drops every order; a newer one (bot_ls_planted_orders) lets a T keep
+// a person's: their bomb's ticking, the rest is up to them
+bool:planted_ok(bot)
+{
+	return get_user_team(bot) == 1 && brain_cvar("bot_ls_planted_orders")
+}
+
+// How long an order with no time on it lasts: on Always till the round's over (or the bot, or the one
+// it follows, is dead, or it's told something else), on Mostly a minute or so; 0: a few seconds
+order_len(bot)
+{
+	new it = g_ReqAct[bot], ob = get_pcvar_num(g_pObey)
+	if (g_ReqShort[bot] || ob < 2 || (it != I_FOLLOW && it != I_HOLD && it != I_GOTO) || (it == I_GOTO && (g_ReqArg[bot] == SPOT_BOMB || g_ReqArg[bot] == SPOT_HOST)))
+		return 0
+	return ob >= 3 ? 300 : it == I_FOLLOW ? 90 : 45
+}
+
+// Still inside that time
+bool:order_lasts(bot)
+{
+	new len = order_len(bot)
+	return len > 0 && g_ReqUntil[bot] <= 0.0 && get_gametime() - g_ReqSetAt[bot] < float(len)
+}
+
+// " for <secs>" on an order the brain keeps that long itself (bot_ls_long_orders); "" else
 long_arg(bot)
 {
 	new out[16]
-	if (g_ReqUntil[bot] > 0.0 && brain_cvar("bot_ls_long_orders"))
+	if (g_ReqUntil[bot] <= 0.0)
+	{
+		if (order_len(bot) && brain_cvar("bot_ls_long_orders"))
+			formatex(out, charsmax(out), " for %d", max(10, order_len(bot) - floatround(get_gametime() - g_ReqSetAt[bot])))
+		return out
+	}
+	if (brain_cvar("bot_ls_long_orders"))
 		formatex(out, charsmax(out), " for %d", clamp(floatround(g_ReqUntil[bot] - get_gametime()), 1, 300))
 	return out
 }
@@ -10965,6 +11001,52 @@ public task_answer_soon(tid)
 	copy(g_CtxCarrier, charsmax(g_CtxCarrier), g_SoonCarrier[bot])
 	answer(bot, g_SoonSec[bot], human, g_SoonTeam[bot], 0.0)
 	g_CtxSite[0] = g_CtxCarrier[0] = 0
+}
+
+// Done where it stands in a moment (a look, a jump, a stunt, a grenade): on Always the bomb, down or
+// carried, is no reason not to; a CT with it down is asked twice
+bool:on_the_spot(bot, human, it)
+{
+	if (it == I_UTIL)
+		return true
+	if (!obey_always() || (it != I_JUMP && it != I_LOOK && it != I_SAYHI && it != I_DANCE && it != I_CRAZY && it != I_SHOOT))
+		return false
+	if (!g_BombPlanted || get_user_team(bot) == 1)
+		return true
+	if (g_PlantNoFor[bot] == human && get_gametime() - g_PlantNoAt[bot] < 30.0)
+		return true
+	g_PlantNoFor[bot] = human
+	g_PlantNoAt[bot] = get_gametime()
+	return false
+}
+
+// Jumps, whatever the brain thinks of it (it won't with the bomb on its mind)
+hops(bot, n)
+{
+	g_HopLeft[bot] = n
+	g_HopSeen[bot] = false
+	remove_task(TASK_HOP + bot)
+	set_task(0.25, "task_hop", TASK_HOP + bot, _, _, "b")
+}
+
+public task_hop(tid)
+{
+	new bot = tid - TASK_HOP
+	if (!is_user_alive(bot) || g_HopLeft[bot] <= 0 || g_Freeze)
+	{
+		remove_task(tid)
+		return
+	}
+	if (!(pev(bot, pev_flags) & FL_ONGROUND))
+	{
+		g_HopSeen[bot] = true
+		return
+	}
+	g_HopLeft[bot]--
+	new Float:v[3]
+	pev(bot, pev_velocity, v)
+	v[2] = 268.0
+	set_pev(bot, pev_velocity, v)
 }
 
 // Yes or no, and the section for what it says (YES: "" for the action's own). Whether the
@@ -11022,12 +11104,12 @@ req_decide(bot, human, it, bool:named, section[], len)
 	// nothing with the bomb down (but going to defuse it), or in its hands (a hold in freeze
 	// time too: it'd stand there with the bomb once the round starts)
 	// (a rule for next round isn't about now)
-	if (g_BombPlanted && it != I_SPRAY && it != I_RULE && !(it == I_GOTO && g_ReqBomb && get_user_team(bot) == 2))
+	if (g_BombPlanted && !planted_ok(bot) && it != I_SPRAY && it != I_RULE && !on_the_spot(bot, human, it) && !(it == I_GOTO && g_ReqBomb && get_user_team(bot) == 2))
 	{
 		copy(section, len, "r_req_planted")
 		return REQ_NOPE
 	}
-	if (user_has_weapon(bot, CSW_C4) && it != I_SPRAY && (!g_Freeze || it == I_HOLD || it == I_GOTO || it == I_FOLLOW || it == I_COME)
+	if (user_has_weapon(bot, CSW_C4) && it != I_SPRAY && !on_the_spot(bot, human, it) && (!g_Freeze || it == I_HOLD || it == I_GOTO || it == I_FOLLOW || it == I_COME)
 		&& !carrier_follows(it))
 	{
 		// "follow me" again after "cant, i have the bomb" (or by name, with gm_botchat_obey 3):
@@ -11109,9 +11191,9 @@ req_section(it, out[], len)
 // or crouch also wants it calm (no enemy just seen, no danger around)
 bool:req_ready(bot, it)
 {
-	if (!is_user_alive(bot) || (!g_ReqForce[bot] && (bot_target(bot) || in_combat(bot))) || (g_BombPlanted && !(it == I_GOTO && g_ReqArg[bot] == SPOT_BOMB)))
+	if (!is_user_alive(bot) || (!g_ReqForce[bot] && (bot_target(bot) || in_combat(bot))) || (g_BombPlanted && !planted_ok(bot) && !on_the_spot(bot, g_ReqFor[bot], it) && !(it == I_GOTO && g_ReqArg[bot] == SPOT_BOMB)))
 		return false
-	if (user_has_weapon(bot, CSW_C4) && !g_Freeze && it != I_PLANT && it != I_GIVEBOMB && !carrier_follows(it))
+	if (user_has_weapon(bot, CSW_C4) && !g_Freeze && !on_the_spot(bot, g_ReqFor[bot], it) && it != I_PLANT && it != I_GIVEBOMB && !carrier_follows(it))
 		return false
 	if ((it == I_PLANT || it == I_GIVEBOMB) && !user_has_weapon(bot, CSW_C4))
 		return false
@@ -11150,6 +11232,7 @@ req_set(bot, human, it, arg, const place[], bool:team, bool:sayyes, bool:sayfail
 	g_ReqWaitLive[bot] = false
 	g_ReqSayDelay[bot] = 0.0
 	g_ReqForce[bot] = false
+	g_ReqShort[bot] = false
 	g_ReqRound[bot] = g_Round
 	// (a time on it: the clock starts, and it's kept up till then)
 	g_ReqUntil[bot] = order_until(g_LineSecs, get_gametime())
@@ -11176,6 +11259,9 @@ bool:req_live(bot)
 		req_clear(bot)
 		return false
 	}
+	// (being seen through: task_order_watch puts it back on it)
+	if (g_FtOn[bot] && order_lasts(bot))
+		return true
 	if (g_Fork && (g_ReqAct[bot] == I_GOTO || g_ReqAct[bot] == I_FOLLOW || g_ReqAct[bot] == I_COME) && !g_ReqWaitLive[bot])
 	{
 		new Float:took, Float:v[3]
@@ -11287,7 +11373,7 @@ req_do(bot, human, it, arg)
 			if (g_ReqUntil[bot] > 0.0)
 				secs = clamp(floatround(g_ReqUntil[bot] - get_gametime()), 1, 30)
 			server_cmd("ls_bot %d hold %d bc%s", bot, secs, long_arg(bot))
-			g_ReqHoldEnd[bot] = g_ReqUntil[bot] > 0.0 ? g_ReqUntil[bot] + 1.0 : get_gametime() + float(secs) + 1.0
+			g_ReqHoldEnd[bot] = g_ReqUntil[bot] > 0.0 ? g_ReqUntil[bot] + 1.0 : get_gametime() + float(max(secs, order_len(bot))) + 1.0
 		}
 		// "go b": it holds the spot a while once there (longer in a match); "come here" just comes
 		// (bc: a person's order, which the game's bot keeps through a fight; an unreachable spot it
@@ -11297,8 +11383,8 @@ req_do(bot, human, it, arg)
 		case I_GOTO: if (g_ReqPush[bot]) server_cmd("ls_bot %d push %.0f %.0f %.0f %d bc", bot, g_ReqTo[bot][0], g_ReqTo[bot][1], g_ReqTo[bot][2],
 			g_ReqPush[bot] == 2 ? 1 : 0); else server_cmd("ls_bot %d goto %.0f %.0f %.0f %d %d bc%s%s", bot, g_ReqTo[bot][0], g_ReqTo[bot][1], g_ReqTo[bot][2],
 			g_ReqWalk[bot] ? 1 : 0, g_ReqArg[bot] == SPOT_BOMB ? 0 : g_ReqUntil[bot] > 0.0 ? 30 : match_like() ? random_num(20, 30) : random_num(8, 15), force_arg(bot), long_arg(bot))
-		case I_COME: server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 0 bc%s%s", bot, g_ReqTo[bot][0], g_ReqTo[bot][1], g_ReqTo[bot][2], force_arg(bot), long_arg(bot))
-		case I_JUMP: server_cmd("ls_bot %d jump %d %.2f", bot, max(1, floatround(float(arg) * fun_effort(bot))), random_float(0.65, 0.95))
+		case I_COME: server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 %d bc%s%s", bot, g_ReqTo[bot][0], g_ReqTo[bot][1], g_ReqTo[bot][2], obey_always() ? 20 : 0, force_arg(bot), long_arg(bot))
+		case I_JUMP: if (obey_always() && (g_BombPlanted || user_has_weapon(bot, CSW_C4))) hops(bot, max(3, arg)); else server_cmd("ls_bot %d jump %d %.2f", bot, max(1, floatround(float(arg) * fun_effort(bot))), random_float(0.65, 0.95))
 		case I_CROUCH:
 		{
 			if (arg)
@@ -11363,7 +11449,7 @@ public task_act(tid)
 	new bot = tid - TASK_ACT, it = g_ReqAct[bot], human = g_ReqFor[bot]
 	if (g_ActLeft[bot] <= 0 && g_ReqUntil[bot] > get_gametime())
 		g_ActLeft[bot] = 8
-	if (!is_user_alive(bot) || (it != I_DANCE && it != I_LOOK) || fighting(bot) || g_BombPlanted || --g_ActLeft[bot] < 0
+	if (!is_user_alive(bot) || (it != I_DANCE && it != I_LOOK) || fighting(bot) || (g_BombPlanted && !on_the_spot(bot, human, it)) || --g_ActLeft[bot] < 0
 		|| (fun_tryhard(bot) && get_gametime() - g_BotSawAt[bot] < 3.0) || human < 1 || human > MaxClients || !is_user_connected(human))
 	{
 		remove_task(tid)
@@ -11379,14 +11465,18 @@ public task_act(tid)
 	if (it == I_LOOK)
 	{
 		if (eye_of(human, at))
+		{
 			server_cmd("ls_bot %d %s %.0f %.0f %.0f 0.9", bot, trait(bot, "humor", "goofy") && random_num(0, 2) == 0 ? "nod" : "look", at[0], at[1], at[2])
+			if (g_BombPlanted || user_has_weapon(bot, CSW_C4))
+				server_cmd("ls_bot %d lookent %d 0.9", bot, human)
+		}
 		return
 	}
 	new Float:me[3]
 	pev(bot, pev_origin, me)
 	switch (random_num(0, 5))
 	{
-		case 0, 1: server_cmd("ls_bot %d jump 1 0.4", bot)
+		case 0, 1: if (g_BombPlanted || user_has_weapon(bot, CSW_C4)) hops(bot, 1); else server_cmd("ls_bot %d jump 1 0.4", bot)
 		case 2: server_cmd("ls_bot %d crouch 0.6 0.15", bot)
 		case 3:
 		{
@@ -13751,9 +13841,61 @@ watch_start(bot)
 	g_FtOn[bot] = (it == I_GOTO || it == I_COME || it == I_FOLLOW || it == I_HOLD) && !g_ReqPush[bot] && !g_ReqFakeTo[bot]
 	if (!g_FtOn[bot])
 		return
+	g_FtThere[bot] = false
 	g_FtBest[bot] = req_dist(bot)
 	g_FtBestAt[bot] = g_FtMovedAt[bot] = get_gametime()
 	pev(bot, pev_origin, g_FtPos[bot])
+}
+
+// Kept up: a follower that stopped or got left behind, a hold or a held spot it drifted off. True:
+// nothing more to look at (not there yet on a go: the usual stuck check)
+bool:watch_keep(b, it, human, const Float:o[3], Float:now, bool:over)
+{
+	new bool:calm = !in_combat(b)
+	if (it == I_FOLLOW)
+	{
+		if (human < 1 || human > MaxClients || !is_user_alive(human))
+		{
+			req_clear(b)
+			return true
+		}
+		new Float:d = req_dist(b)
+		if (get_distance_f(o, g_FtPos[b]) > 80.0)
+		{
+			g_FtPos[b] = o
+			g_FtMovedAt[b] = now
+		}
+		if (now >= g_FtNudge[b] && (over || d > 1300.0 || (d > 500.0 && now - g_FtMovedAt[b] >= 3.0)))
+		{
+			g_FtNudge[b] = now + 4.0
+			req_do(b, human, it, g_ReqArg[b])
+		}
+		return true
+	}
+	if (it == I_HOLD)
+	{
+		new Float:d = get_distance_f(o, g_FtPos[b]), Float:vel[3]
+		pev(b, pev_velocity, vel)
+		if (!calm || now < g_FtNudge[b] || (d < 450.0 && vel[0] * vel[0] + vel[1] * vel[1] < 900.0))
+			return true
+		g_FtNudge[b] = now + 5.0
+		if (d >= 450.0)
+			server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 30 bc%s", b, g_FtPos[b][0], g_FtPos[b][1], g_FtPos[b][2], long_arg(b))
+		else if (d < 150.0)
+			server_cmd("ls_bot %d hold 30 bc%s", b, long_arg(b))
+		return true
+	}
+	new Float:d = req_dist(b)
+	if (d <= 350.0)
+		g_FtThere[b] = true
+	if (!g_FtThere[b])
+		return false
+	if (d > 700.0 && now >= g_FtNudge[b])
+	{
+		g_FtNudge[b] = now + 6.0
+		req_do(b, human, it, g_ReqArg[b])
+	}
+	return true
 }
 
 public task_order_watch()
@@ -13765,15 +13907,16 @@ public task_order_watch()
 			continue
 		new it = g_ReqAct[b], human = g_ReqFor[b]
 		// (over some other way: it died, the round or the bomb moved on, another order)
-		if (!it || !is_user_alive(b) || g_RoundOver || g_ReqRound[b] != g_Round || (g_BombPlanted && g_ReqArg[b] != SPOT_BOMB)
-			|| (user_has_weapon(b, CSW_C4) && !carrier_follows(it)))
+		if (!it || !is_user_alive(b) || g_RoundOver || g_ReqRound[b] != g_Round || (g_BombPlanted && g_ReqArg[b] != SPOT_BOMB && !planted_ok(b))
+			|| (user_has_weapon(b, CSW_C4) && !carrier_follows(it)) || (human < 1 || human > MaxClients || !is_user_connected(human) || get_user_userid(human) != g_ReqForUser[b]))
 		{
 			g_FtOn[b] = false
 			continue
 		}
 		new Float:o[3]
 		pev(b, pev_origin, o)
-		if (fighting(b) || g_Freeze || pev(b, pev_movetype) == MOVETYPE_FLY)
+		new bool:fight = order_lasts(b) ? (bot_target(b) != 0 || now - g_FightAt[b] < 2.0) : fighting(b)
+		if (fight || g_Freeze || pev(b, pev_movetype) == MOVETYPE_FLY)
 		{
 			g_FtBestAt[b] = g_FtMovedAt[b] = now
 			if (it != I_HOLD)
@@ -13785,6 +13928,12 @@ public task_order_watch()
 		pev(b, pev_vuser1, v)
 		new bool:over = took > 0.0 && now - took > 2.0 && v[0] <= now
 		new verdict
+		// an order that lasts (on Always the whole round): put back on it whenever it has let go
+		if (order_lasts(b) && it != I_COME)
+		{
+			if (watch_keep(b, it, human, o, now, over))
+				continue
+		}
 		if (it == I_HOLD)
 		{
 			if (g_ReqHoldEnd[b] > 0.0 && now > g_ReqHoldEnd[b])
@@ -14238,7 +14387,7 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 	else if (push && res != REQ_YES && user_has_weapon(bot, CSW_C4))
 		server_cmd("ls_bot %d push %.0f %.0f %.0f 3 bc", bot, g_ReqTo[bot][0], g_ReqTo[bot][1], g_ReqTo[bot][2])
 	g_ReqLead = false
-	new bool:wide = !to && !count && obey_always() && (it == I_GOTO || ((it == I_HOLD || it == I_FOLLOW || it == I_COME) && team_asked(g_HeardMsg)))
+	new bool:wide = !to && !count && obey_always() && (it == I_GOTO || (it == I_FOLLOW || it == I_COME || (it == I_HOLD && team_asked(g_HeardMsg))))
 	new bool:say = random_float(0.0, 1.0) < say_yes_odds(to ? 0.9 : 0.65 * (0.6 + 0.4 * personality()), to != 0)
 	// still typing something: it does it, but doesn't queue another line (at Chatty it says it
 	// once it's done typing)
@@ -14355,11 +14504,18 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 		// ("can you guys follow me", "everyone come here": the whole team, not one or two)
 		if ((it == I_FOLLOW || it == I_COME) && team_asked(g_HeardMsg))
 			more = 31
+		// (on Always "follow me" with no name is for everyone near, three at least)
+		new bool:nearby = (it == I_FOLLOW || it == I_COME) && obey_always() && more < 31
+		if (nearby)
+			more = 31
 		// ("you two follow me", "both of you hold here": the two nearest; "anyone come here": one or two)
 		new low[192]
 		copy(low, charsmax(low), g_HeardMsg)
 		if (two_said(low) && !count)
 			more = 1
+		else if ((it == I_FOLLOW || it == I_COME) && !count && order_count(low))
+			more = order_count(low) - 1
+		new took = res == REQ_YES ? 1 : 0
 		// ("one of you go long": that many, the closest; the one asked first counts)
 		if (count)
 			more = count - (res == REQ_YES ? 1 : 0)
@@ -14369,7 +14525,7 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 		new bool:near = (it == I_HOLD && !team_asked(g_HeardMsg)) || (it == I_GOTO && arg == SPOT_BACK)
 		// (who says so: one; at Chatty two or three, each a moment after the one before)
 		new acks = res == REQ_YES && say ? 1 : 0
-		new most = get_pcvar_num(g_pLevel) >= 3 ? random_num(2, 3) : 1
+		new most = obey_always() ? 1 : get_pcvar_num(g_pLevel) >= 3 ? random_num(2, 3) : 1
 		new nos = res != REQ_YES ? 1 : 0, maxnos = get_pcvar_num(g_pLevel) >= 3 ? 2 : get_pcvar_num(g_pLevel) == 2 ? 1 : 0
 		new Float:ho[3], bool:halive = bool:is_user_alive(id)
 		if (halive)
@@ -14381,6 +14537,13 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 			if (!other)
 				break
 			done[nd++] = other
+			if (nearby && halive && took >= 3)
+			{
+				new Float:oo[3]
+				pev(other, pev_origin, oo)
+				if (get_distance_f(ho, oo) > 1500.0)
+					break
+			}
 			if (near && halive)
 			{
 				new Float:oo[3]
@@ -14433,6 +14596,7 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 					more++
 				continue
 			}
+			took++
 			new bool:sayit = acks < most && (!g_WasBusy[other] || most > 1) && random_float(0.0, 1.0) < (acks ? 0.8 : 0.6)
 			req_set(other, id, it, arg, place, team, sayit, false, 1)
 			if (it == I_LINEUP || it == I_CIRCLE || it == I_GUARD)
@@ -17563,7 +17727,7 @@ model_check_init()
 	g_RxAccept = regex_compile("^^(ok+|okay|k+|kk|sure|ya+|yea+h?|yes+|yep|np|omw|on it|got it|will do|roger|fine|alright|aight|copy|coming)\b|\b(holding|following|on my way|omw|im coming|i'?m coming|coming|ill (hold|follow|cover|come|go|drop|plant|wait|watch|stay|defuse|jump|spray|crouch)|i (hold|follow|cover|wait|watch|stay|come) |waiting|on (ur|your) six|right behind|behind (u|you|ya|them)|got (ur|your) back|dropping|planting|defusing|going (to )?[ab]\b|i go (to )?[ab]\b|on the way|here i come|be right there|sticking with|with (u|you|ya)\b|on (u|you)\b|watching (ur|your|the) (back|flank|six))", ret, err, charsmax(err), "i")
 	g_RxSayNo = regex_compile("^^((ha)+h?|lol|lmao|eh+|um+|hm+|ok|dude|bro|man)?[ ,.]*(no+(?! (problem|prob|worries|money|idea|one|ammo|bullets))|nah+|nope|never|no way|not (now|today|doing|gonna|happening)|i wont|i won't|wont|won't|im not|i'm not|i refuse|do it (ur|your)self|go alone|go (ur|your)self)\b|\bjust play\b|\bplay the game\b", ret, err, charsmax(err), "i")
 	g_RxSayYes = regex_compile("^^(lol|haha|lmao)?[ ,.]*(ok+|okay|k+|kk|sure|ya+|yea+h?|yes+|yep|yup|np|no prob(lem)?|omw|on it|got it|gotcha|will do|doing it|roger|fine|alright|aight|copy|coming|bet|say less|watch (this|me)|here (i|we) go)\b", ret, err, charsmax(err), "i")
-	g_RxTalk = regex_compile("\b(say|sing|tell|talk|act|pretend|rap|joke|guess|explain|spell|count|be (nice|quiet|honest|serious|cool|careful|real|good|my|a)|stop (crying|talking|lying|spamming|being|whining|bitching|camping|it|hacking|cheating)|shut|calm|chill|relax|get (good|gud|rekt|a life|lost|better)|go (to (bed|sleep|hell|school|work)|home|outside|eat|cry)|lets go|let's go|go go|try (harder|again)|give up|keep (it up|going|trying)|take it easy|play better|do (you|u|they|we))\b", ret, err, charsmax(err), "i")
+	g_RxTalk = regex_compile("\b(hear|understand|see me|say|sing|tell|talk|act|pretend|rap|joke|guess|explain|spell|count|be (nice|quiet|honest|serious|cool|careful|real|good|my|a)|stop (crying|talking|lying|spamming|being|whining|bitching|camping|it|hacking|cheating)|shut|calm|chill|relax|get (good|gud|rekt|a life|lost|better)|go (to (bed|sleep|hell|school|work)|home|outside|eat|cry)|lets go|let's go|go go|try (harder|again)|give up|keep (it up|going|trying)|take it easy|play better|do (you|u|they|we))\b", ret, err, charsmax(err), "i")
 	g_RxOrder = regex_compile("^^(hey|yo|ok|please|pls|everyone|everybody|guys|you guys|someone|somebody|all of you|team)?[ ,]*(((can|could|will|would) (you|u|someone|somebody|everyone|yall|we all)(?! (hear|see|understand|believe|tell))|i (want|need) (you|u|everyone)|you (should|go|guys|all|have to|need to)|lets|let's|please|pls)\b|(do|go|come|run|get|give|take|make|try|start|stop|keep|jump|crouch|dance|shoot|kill|throw|drop|stand|sit|hide|hold|wait|camp|push|rush|follow|cover|help|show|lead|form|circle|climb|knife|be|buy|plant|defuse|turn|look|spin|walk|swim|fight|race|stay|stack|move)\b(?! (you|u|they|we|i|he) (have|know|like|think|play|want)))", ret, err, charsmax(err), "i")
 	if (g_RxSayNo < REGEX_OK || g_RxSayYes < REGEX_OK || g_RxTalk < REGEX_OK || g_RxOrder < REGEX_OK)
 		log_amx("gm_botchat: the order checks don't compile (%s)", err)
