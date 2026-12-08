@@ -996,3 +996,22 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   35-43%. The humans fight zombies there more than they shoot the wall.
 - Regression arms: glacial_dp 3/11 (v150), 1/10 then 2/11 (v152) vs 2/12 (v150); glacial_1 4/11 (v151).
 - Merged ls-ze3 into ls24 (origin/ls-24 `d394a9f`).
+
+## 2026-12-07: ze_jurassicpark4 played through (brain ls-120pt, branch pt-bots)
+
+Its nav is mended by `scripts/nav/ze_jurassicpark4.py` (the script says what and why). Untouched rounds on the final
+build, 16 bots: 3 escapes in 5 (zombies infected everyone in the other 2), at a bench load of 6-9. Car called at
+104-182 s, the heli at 267 s in the one timed. glacial_dp on an earlier build of the day: 5 escapes in 10.
+
+What it took, besides the nav: beams walked down the middle (areas marked precise, `bot_ls_ze_beam`), steps climbed one
+by one, step links never cut as "a clip", zombies taking turns at a ladder, other rides taken on the way to the escape's,
+a heli that only crawls by its pad called from there and boarded by its doors, humans in the escape's ride passing
+through each other (the engine stops a train whose riders touch), 9-minute rounds.
+
+Left:
+- The lake by the heli pad: bots that fall in get stuck near (-3190 -2690 -930). The only way out is the pier, 32 over
+  the water; the nav has ways up at its sides, they don't always take them.
+- The car's hill (3250 3650): bots bunch at its ladder and by the car ("can't get on", "hunt" at the top).
+- The canyon at (1300..1400 -400..900): a side way from the pool's island through breakables; humans drift into it when
+  their goal is out of reach.
+- The pool's only way out is the ladder at (3216 -890), back to the side they came from: the map's own.
