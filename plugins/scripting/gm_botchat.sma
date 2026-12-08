@@ -150,7 +150,7 @@ native hb_bot_hacker(id)
 #define VERSION "1.0"
 #define AUTHOR  "gamemodes"
 
-#define MAX_SECTIONS 400
+#define MAX_SECTIONS 1024
 #define TASK_SAY     8100
 #define TASK_STOP    8200                 // standing still to type (+ slot)
 #define TASK_RAGEQUIT 2100000             // a rage quit (+ userid)
@@ -303,6 +303,7 @@ new g_CongaPos[33], Float:g_CongaNudge[33], g_CongaAhead[33]
 // (small talk with the model, gm_botchat_banter.inc)
 #define BANTER_TALK 1           // small talk: the short prompt, and the check
 #define BANTER_CHECK 2          // talk that may be about the game: the usual prompt, and the check
+new Float:g_MateDiedAt[33]      // when anyone last died (what "is pickle alive" says)
 new g_AiBanter[33]              // what the bot's ask out now is (BANTER_*, 0 the game)
 enum { CR_NONE, CR_COMING, CR_STARTED, CR_SEEN }
 new g_CrazyState[33], Float:g_CrazyAt[33], g_CrazyTry[33], g_CrazyArg[33], bool:g_CrazyTurned[33], Float:g_CrazyYaw[33], g_CrazyNades[33], Float:g_CrazyFrom[33][3]
@@ -2127,6 +2128,7 @@ load_lines_from(const path[], Trie:into, bool:eng)
 				{
 					if (g_ListCount >= MAX_SECTIONS)
 					{
+						log_amx("gm_botchat: more than %d sections, [%s] and later ones in %s not read", MAX_SECTIONS, name, path)
 						cur = Invalid_Array
 						continue
 					}
@@ -5082,6 +5084,7 @@ public ev_death()
 		g_VictimOf[killer] = victim
 		g_VictimOfAt[killer] = now
 	}
+	g_MateDiedAt[victim] = now
 	if (!is_user_bot(victim))
 	{
 		g_KillerOf[victim] = killer
@@ -20695,7 +20698,21 @@ public cmd_selftest()
 		ok ? pass++ : fail++
 		server_print("[selftest] %s classify ^"%s^" -> %s (want %s)", ok ? "PASS" : "FAIL", C[i], sec[0] ? sec : "-", CE[i])
 	}
-	// asked about a teammate (the name in the line is that teammate's, not the one asked)
+	// asked about a teammate (the name in the line is that teammate's, not the one asked): the
+	// question read, and each answer's lines there and sayable with and without a place
+	{
+		static const MS[][] = { "r_mate_still", "r_mate_move", "r_mate_fight", "r_mate_clutch", "r_mate_bomb", "r_mate_dead", "r_mate_wait", "r_mate_spawn" }
+		for (new i = 0; i < sizeof MS; i++)
+		{
+			new n1 = mate_lines(MS[i], true), n0 = mate_lines(MS[i], false)
+			new bool:ok = n1 > 0 && n0 > 0
+			ok ? pass++ : fail++
+			server_print("[selftest] %s [%s]: %d lines with a place, %d without", ok ? "PASS" : "FAIL", MS[i], n1, n0)
+		}
+		new bool:ok = g_ListCount < MAX_SECTIONS
+		ok ? pass++ : fail++
+		server_print("[selftest] %s %d of %d sections read", ok ? "PASS" : "FAIL", g_ListCount, MAX_SECTIONS)
+	}
 	{
 		static const MQ[][] = { "lol what is pickle doing", "wtf is pickle doing", "wheres pickle", "is pickle alive?", "pickle alive?", "what is pickle even doing",
 			"pickle what are you doing", "hows your night pickle", "pickle go b", "i love pickles", "pickle ok go b" }

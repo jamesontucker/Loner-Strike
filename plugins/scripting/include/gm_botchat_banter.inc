@@ -83,7 +83,7 @@ bool:banter_section(const msg[], section[], len, bool:early)
 		"best friend", "miss you", "proud of you", "you are awesome", "youre awesome", "appreciate you", "favorite person", "my friends" }
 	static const FAV[][] = { "favorite", "favourite", "would you rather", "do you like", "believe in", "would you do", "million dollars", "best band", "your dream", "you dream", "rate your",
 		"superpower", "if you could", "aliens", "ghosts", "summer or winter", "you prefer", "ever been to", "worst thing about", "best thing about", "best thing that" }
-	static const TALK[][] = { "tell me something", "tell us something", "tell me about", "your deal", "lets talk", "lets chat", "chill and talk", "say something", "have a chat",
+	static const TALK[][] = { "tell me something", "tell us something", "tell me about", "your deal", "lets talk", "lets chat", "chill and talk", "have a chat",
 		"hobby", "hobbies", "you lift", "workout", "the gym", "sports", "football", "soccer", "basketball", "your town", "your city", "your brother", "your dad", "what pc",
 		"your pc", "my pc", "my computer", "your computer", "you having fun", "make me laugh", "my mom", "my dad", "my brother", "my boss", "my neighbor", "my car", "your car", "your job" }
 	copy(section, len, any_in(c, HOW, sizeof HOW) ? "r_howru" : any_in(c, PLANS, sizeof PLANS) ? "r_irl_plans" : any_in(c, NEWS, sizeof NEWS) ? "r_irl_news"
@@ -333,7 +333,8 @@ mate_section(m, out[], len)
 	copy(g_CtxCarrier, charsmax(g_CtxCarrier), mn)
 	if (!is_user_alive(m))
 	{
-		copy(out, len, "r_mate_dead")
+		// (dead since before this round: not in yet, or waiting to spawn)
+		copy(out, len, g_MateDiedAt[m] > g_RoundLiveAt - 20.0 && !g_Freeze ? "r_mate_dead" : "r_mate_spawn")
 		return
 	}
 	copy(g_CtxPlace, charsmax(g_CtxPlace), g_Place[m])
@@ -364,7 +365,9 @@ bool:mate_heard(id, const msg[], bool:team)
 	new m = mate_asked(id, msg)
 	if (!m)
 		return false
-	trace_add(g_TrSection, charsmax(g_TrSection), "r_mate")
+	new mn[32]
+	get_user_name(m, mn, charsmax(mn))
+	trace_add(g_TrSection, charsmax(g_TrSection), fmt("r_mate:%s %s", mn, is_user_alive(m) ? "alive" : "dead"))
 	// another teammate bot that can see it (dead ones first: they're watching), else the one asked about
 	new best, bs, t = get_user_team(id)
 	for (new i = 1; i <= MaxClients; i++)
@@ -403,4 +406,25 @@ bool:mate_heard(id, const msg[], bool:team)
 	trace_add(g_TrDecision, charsmax(g_TrDecision), answer(best, section, id, team, random_float(0.3, 1.0)) ? "reply" : "no line")
 	g_CtxCarrier[0] = g_CtxPlace[0] = g_CtxLeft[0] = 0
 	return true
+}
+
+// (selftest) lines of a [r_mate_*] section sayable with a teammate's name and enemies left, with or without a place
+mate_lines(const section[], bool:place)
+{
+	new Array:list
+	if (!TrieGetCell(g_Sections, section, list))
+		return 0
+	copy(g_CtxCarrier, charsmax(g_CtxCarrier), "tank")
+	copy(g_CtxLeft, charsmax(g_CtxLeft), "2")
+	copy(g_CtxPlace, charsmax(g_CtxPlace), place ? "long a" : "")
+	new raw[LANG_LINE], n
+	for (new i = 0; i < ArraySize(list); i++)
+	{
+		ArrayGetString(list, i, raw, charsmax(raw))
+		new bar = contain(raw, "|")
+		if (bar > 0 && ctx_ok(raw[bar + 1]))
+			n++
+	}
+	g_CtxCarrier[0] = g_CtxLeft[0] = g_CtxPlace[0] = 0
+	return n
 }
