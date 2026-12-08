@@ -237,7 +237,7 @@
     "checkFailed": "Couldn't check on it just now. Showing what it last reported.",
     "heard": "What it heard (its log)",
     "removeOnComputer": "To remove it, use the computer running Loner-Strike.",
-    "models": "Speech and understanding models",
+    "models": "Speech model",
     "limits": "Only teammates' voice reaches the bots.",
     "installSize": "Install ({{size}})",
     "installingPct": "Installing… {{pct}}% of {{size}}",

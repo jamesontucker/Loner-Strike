@@ -3,7 +3,7 @@
 //!
 //!   ls-voice --mic --data <game's data/gamemodes folder> --model <ggml model> [--listen always|ptt]
 //!            [--device <microphone name>] [--threads <n>] [--language <code>]
-//!            [--intent <ls-intent> --intent-model <gguf>] [--wav <file>]
+//!            [--wav <file>]
 //!   ls-voice --mic-test [--device <name>]     the level only, for the settings' meter
 //!   ls-voice --list-mics                      the microphones, one per line ("*" before the default)
 //!
@@ -36,15 +36,13 @@ pub struct Args {
     pub mode: Mode,
     pub device: String,
     pub threads: i32,
-    pub intent: String,
-    pub intent_model: String,
     pub wav: String,
     /// what the host talks in (lang.rs); English when left out
     pub language: String,
 }
 
 pub fn parse(v: &[String]) -> Result<Args, String> {
-    let mut a = Args { data: String::new(), model: String::new(), mode: Mode::Always, device: String::new(), threads: 2, intent: String::new(), intent_model: String::new(), wav: String::new(), language: String::new() };
+    let mut a = Args { data: String::new(), model: String::new(), mode: Mode::Always, device: String::new(), threads: 2, wav: String::new(), language: String::new() };
     let mut i = 0;
     while i < v.len() {
         let val = v.get(i + 1).cloned().ok_or_else(|| format!("{} needs a value", v[i]))?;
@@ -60,8 +58,6 @@ pub fn parse(v: &[String]) -> Result<Args, String> {
             }
             "--device" => a.device = val,
             "--threads" => a.threads = val.parse().unwrap_or(2),
-            "--intent" => a.intent = val,
-            "--intent-model" => a.intent_model = val,
             "--wav" => a.wav = val,
             "--language" => a.language = val,
             other => return Err(format!("unknown option {other}")),
@@ -316,7 +312,7 @@ pub fn run(v: &[String]) {
 
     console.send("state starting");
     let (tx, rx) = mpsc::channel::<Clip>();
-    let how = crate::Hearing::new(&a.model, a.threads, &a.language, &a.intent, &a.intent_model);
+    let how = crate::Hearing::new(&a.model, a.threads, &a.language);
     let worker = std::thread::spawn(move || crate::hear(rx, how, game::Game::in_dir(&data), true));
 
     let mut seg = Segmenter::new(a.mode);

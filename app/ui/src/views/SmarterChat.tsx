@@ -10,6 +10,7 @@ import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import { queryClient } from "../queries";
 import { BusyButton, Info, OptionsInfo, SectionHead, Sheet, Switch, useConfirm, useToast } from "../ui";
 import { serverText, tr, fmtFixed } from "../i18n";
+import { OrderModel } from "./OrderModel";
 import { PlayVoice } from "./PlayVoice";
 
 export type Model = { id: string; name: string; size: number; speed: string; good_at: string; credit: string; page: string; mode: string; downloaded: boolean; tier?: string; local?: boolean };
@@ -256,6 +257,7 @@ export function SmarterChat({ embedded = false }: { embedded?: boolean }) {
   return (
     <>
       <SmarterChatBlock embedded={embedded} />
+      <OrderModel />
       <PlayVoice />
     </>
   );

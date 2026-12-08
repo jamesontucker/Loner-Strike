@@ -261,6 +261,11 @@ fn hosting(st: &Shared, s: &crate::app_api::Settings) -> Vec<(String, std::sync:
     out
 }
 
+/// Every game on this computer hosting a map (the order model's: orders.rs).
+pub(crate) fn hosted(st: &Shared) -> Vec<(String, std::sync::Arc<crate::game::Game>)> {
+    hosting(st, &load_settings()).into_iter().map(|(id, g, _, _)| (id, g)).collect()
+}
+
 /// "127.0.0.1:<port>": where the plugin reaches this app.
 fn app_addr(st: &Shared) -> Option<String> {
     st.hosts.read().unwrap().iter().find(|h| h.starts_with("127.0.0.1:")).cloned()
@@ -392,7 +397,7 @@ fn wanted_cvars(st: &Shared, m: Option<&'static Model>) -> (String, ModelCvars) 
 }
 
 /// A cvar's value from rcon ("name" is "value"), None when the plugin doesn't have it.
-fn read_cvar(g: &crate::game::Game, name: &str) -> Option<String> {
+pub(crate) fn read_cvar(g: &crate::game::Game, name: &str) -> Option<String> {
     let reply = g.rcon.send(name).ok()?;
     reply.split_once(&format!("\"{name}\" is \"")).and_then(|(_, r)| r.split('"').next()).map(String::from)
 }
