@@ -3662,6 +3662,7 @@ show_help(id, const page[])
 	}
 	fclose(f)
 	html[len] = 0
+	ls_chat_words(html, sizeof html - tail)
 	add(html, charsmax(html), HELP_TAIL)
 	ls_show_motd(id, html, fmt("%L", id, "GM_HELP_TITLE"))
 }

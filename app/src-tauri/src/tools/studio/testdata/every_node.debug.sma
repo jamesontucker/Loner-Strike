@@ -4891,6 +4891,7 @@ public plugin_init()
 	g_lsgLeft[218] = 1
 	register_clcmd("say", "lsg_chat92")
 	register_clcmd("say_team", "lsg_chat92")
+	register_clcmd("ls_chatword /shop", "lsg_chat92")
 }
 
 // a new round: timers stop, round variables start again
