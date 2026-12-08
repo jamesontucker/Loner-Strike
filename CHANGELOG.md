@@ -61,6 +61,7 @@ The full list:
 - On Always, bots don't ignore or turn down a teammate's order. <!-- confirm after bench -->
 - A new order ends the one before it, so a bot that was following you goes where you send it. <!-- confirm after bench -->
 - Bots tell where enemies are in team chat only, and only in modes where places matter. <!-- confirm after bench -->
+- Bots understand what you ask however you word it, typed or spoken, with bot voice commands or AI Conversation on. <!-- confirm after bench; the model has to be on the mirror -->
 - Bots glance at whoever talks to them.
 
 ### AI Conversation (experimental)

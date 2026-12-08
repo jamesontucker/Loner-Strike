@@ -406,10 +406,6 @@ fn plan(g: &crate::game::Game, p: &Prefs) -> Option<(PathBuf, Vec<String>, Strin
     if !p.mic.is_empty() {
         args.extend(["--device".into(), p.mic.clone()]);
     }
-    // (the understanding model: English only)
-    if let Some(i) = crate::voice::program("ls-intent", "intent-agent").filter(|_| crate::voice::intent_model().is_file() && crate::voice::prefs().lang() == "en") {
-        args.extend(["--intent".into(), s(&i), "--intent-model".into(), s(&crate::voice::intent_model())]);
-    }
     // (a build from source: a recording in place of the microphone, for testing without one)
     #[cfg(debug_assertions)]
     if let Ok(w) = std::env::var("LS_PLAYVOICE_WAV") {

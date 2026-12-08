@@ -21,6 +21,14 @@ politeness and articles, then by verb and object; wording, plurals and word orde
 - **Told, not asked**: no order is taken from a clause about somebody else, the past, the speaker's own plans, a question ("should we go b?") or sarcasm. A lone "wait", "hold", "come", "flash" or "hold on" counts only with a name or within 8 seconds of another order (loose: also when talking to a bot, or with no other person on the team).
 - Not orders: "ill go b", "i got flashed", "nice flash", "who threw that", "dont ...".
 
+**The order model** (`orders.rs`; comes with voice commands or AI Conversation, no switch of its own): a line the matcher reads nothing in, or only
+part of, is asked of `ls-intent` (`app/intent-agent`; the cvar `gm_orders_model` says where, `gm_orders_wait` how long).
+It answers in the matcher's own words, or nothing; below its gate (`orders.rs` GATE), or when its answer leaves out an
+order the matcher did read, the line goes on as said. "kys" and Jailbreak's "X is a rebel" / "kill the rebel" are never
+its to give. A new order here: add it to `app/intent-agent/src/orders.rs` too, and to the training data
+(`~/loner-strike-sim/intent2`: `ls2.py`, `gen.py`), else the model can't pick it. `LONER_STRIKE_ORDERS_MODEL` names a
+local model file for testing.
+
 To see how a line is read: `gm_botchat_parse "<line>"` in the server console.
 
 | Order | What happens | Examples |

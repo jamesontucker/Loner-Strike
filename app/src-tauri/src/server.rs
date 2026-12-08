@@ -388,6 +388,7 @@ fn owner_routes(routes: Router<Shared>) -> Router<Shared> {
         .merge(crate::servers::owner_routes())
         .merge(crate::navs::owner_routes())
         .merge(crate::smartchat::owner_routes())
+            .merge(crate::orders::routes())
 }
 
 pub async fn serve(state: Shared, listener: std::net::TcpListener) {
@@ -626,6 +627,7 @@ mod tests {
             .merge(crate::lists::routes())
             .merge(crate::navs::owner_routes())
             .merge(crate::smartchat::owner_routes())
+            .merge(crate::orders::routes())
             .layer(axum::Extension(crate::control::Helper(m)))
             .with_state(st)
     }

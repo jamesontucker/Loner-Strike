@@ -414,6 +414,7 @@ new g_HackerKills[33], bool:g_HackerVoted[33]   // the occasional hacker: kills 
 #define AI_TIMEOUT 4.5
 #define HIST       12
 new g_pAiUrl, bool:g_Sockets
+new g_pOrders, g_pOrdersWait, g_pOrdersVeto
 new g_AiSock[33], g_AiState[33]     // state: 0 none, 1 connecting, 2 waiting for the answer
 new Float:g_AiStart[33], g_AiUser[33], g_AiHuman[33], g_AiHumanUser[33], bool:g_AiTeam[33], Float:g_AiExtra[33], g_AiRound[33]
 new g_AiFallback[33][128], g_AiSection[33][32], g_AiReq[33][4096], g_AiSent[33], g_AiResp[33][4096], g_AiGot[33]
@@ -828,6 +829,11 @@ public plugin_init()
 	// model's answers and waits their p90 + 0.5 s, up to gm_ai_model_wait_max; a max at or below
 	// gm_ai_model_wait waits that exactly); 1 logs every exchange (botchat_ai.log)
 	g_pAiModel = register_cvar("gm_ai_model", "")
+	// the order model (ls-intent): where it is ("127.0.0.1:port", set by the app; "" is off), and how
+	// long a line waits for it
+	g_pOrders = register_cvar("gm_orders_model", "")
+	g_pOrdersWait = register_cvar("gm_orders_wait", "1.0")
+	g_pOrdersVeto = register_cvar("gm_orders_veto", "0.95")
 	g_pAiModelWait = register_cvar("gm_ai_model_wait", "3.5")
 	g_pAiModelWaitMax = register_cvar("gm_ai_model_wait_max", "6.0")
 	g_pAiModelLog = register_cvar("gm_ai_model_log", "0")
@@ -1151,11 +1157,16 @@ public plugin_cfg()
 	ai_init()
 	// (a Linux server with the trained model: the app writes where its llama-server is and how many
 	// slots it has to data/gamemodes/chatty.cfg; gm_ai_model "" there when it's turned off)
-	new ccfg[128]
+	new ccfg[128], ocfg[128]
 	get_datadir(ccfg, charsmax(ccfg))
+	copy(ocfg, charsmax(ocfg), ccfg)
 	add(ccfg, charsmax(ccfg), "/gamemodes/chatty.cfg")
 	if (file_exists(ccfg))
 		server_cmd("exec ^"%s^"", ccfg)
+	// (the order model's, the same way)
+	add(ocfg, charsmax(ocfg), "/gamemodes/orders-model.cfg")
+	if (file_exists(ocfg))
+		server_cmd("exec ^"%s^"", ocfg)
 	for (new i = 0; i < sizeof g_ThemeAt; i++)
 		g_ThemeAt[i] = -10000.0
 	g_Vault = nvault_open("gm_botmemory")
@@ -2605,6 +2616,7 @@ remember_all(human)
 
 public client_disconnected(id)
 {
+	orders_close(id)
 	// (a custom weapon on its way: stops, either end)
 	remove_task(TASK_BRING + id)
 	g_BringTo[id] = 0
@@ -7440,6 +7452,7 @@ enum
 #define DO_RELOAD 8
 #define CRAZY_KNIFE 1                     // "do something crazy", as "rush in with your knife"
 new g_ParseMsg[160]                       // the whole line being read (parse_intents)
+new g_ParseLeft                           // the parts of it that read as nothing (three words or more)
 new g_LineTogether[16]                    // "come with me, lets rush a": where to, if they don't go themselves
 new bool:g_LineThrow, g_LineThrowArg, g_LineThrowPlace[32]   // bought, and thrown straight away
 #define RULE_PISTOL 1
@@ -11372,6 +11385,7 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 		g_ExplUsed = 0
 	}
 	g_LineThrow = false
+	g_ParseLeft = 0
 	g_LineTogether[0] = 0
 	// "split up, 2 a 2 b", "split up": some here, the rest there
 	if (word_in(rest, "split") && !g_LineLang && !word_in(rest, "dont") && !word_in(rest, "they") && !only_talk(rest) && g_SiteCount > 1)
@@ -11456,6 +11470,8 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 			// just names: they're who the next part is for
 			for (new k = 0; k < nn && npending < 4; k++)
 				pending[npending++] = names[k]
+			if (count_words(body) >= 3)
+				g_ParseLeft++
 			continue
 		}
 		new bool:dup
@@ -17625,6 +17641,7 @@ heard_text(id, const said[], bool:team, bool:typed)
 	if (!typed && !g_Replaying && LibraryExists("gm_pubserver", LibType_Library))
 		pb_heard(id, said)
 	heard_line(id, said, team, typed)
+	g_OrdersStrict = false
 	if (g_Tracing)
 		server_print("[bc] ^"%s^" -> intents=%s target=%s section=%s decision=%s reply=^"%s^"", said,
 			g_TrIntents[0] ? g_TrIntents : "none", g_TrTarget[0] ? g_TrTarget : "none", g_TrSection[0] ? g_TrSection : "none",
@@ -17825,6 +17842,363 @@ voice_name(id, msg[])
 	add(msg, 127, rest)
 }
 
+// ---- the order model (ls-intent, gm_orders_model) ------------------------------------------
+// A line the phrase matching reads nothing in, or that says more than its orders explain ("flash the
+// site when we get there and bring a friend"), is asked of a small model next to the game: it answers
+// with the orders in words the matching reads, or nothing. Only then does the line go on: as those
+// orders, or as it was said. A plain order (every word of it explained) is done at once. The bots and
+// the places the matching was sure of are never lost to the model: an answer without one of them, or
+// with fewer orders, isn't used. No answer in gm_orders_wait: as it was said.
+// Sure that it's no order at all (gm_orders_veto), it stops what the matching half read in it ("what a
+// hero, dropping the bomb in mid"): just talk. Not when it starts with a bot's name and an order's
+// verb, nor when they've just said the same: they mean it.
+
+#define TASK_ORDERS 9710                    // a line's wait (+ person)
+#define ORDERS_REQ 900
+new g_OrdSock[33], g_OrdSent[33], Float:g_OrdAt[33], g_OrdUser[33]
+new g_OrdReq[33][ORDERS_REQ], g_OrdGot[33][320]
+new g_OrdSaid[33][128], g_OrdMsg[33][192]   // as said, and as the matching read it
+new bool:g_OrdPart[33], bool:g_OrdTeam[33], bool:g_OrdTyped[33], bool:g_OrdTest[33]
+new bool:g_OrdDone                          // (a line that has been asked about, going on)
+new bool:g_OrdTalk                          // (... as talk: the model's sure it's no order)
+new bool:g_OrdMore                          // (there's more to the line than the matching explains)
+new bool:g_OrdAnswered                      // (... and it did answer)
+new g_OrdFails, Float:g_OrdOffUntil         // it didn't, twice in a row: not asked for a while
+new g_VetoIt[33][3], Float:g_VetoAt[33]     // what it last stopped, and when
+
+orders_close(id)
+{
+	if (g_OrdSock[id] > 0)
+		socket_close(g_OrdSock[id])
+	g_OrdSock[id] = 0
+	remove_task(TASK_ORDERS + id)
+}
+
+// What's being asked, with no tabs or line ends in it
+orders_add(id, const what[])
+{
+	new n = strlen(g_OrdReq[id])
+	for (new i = 0; what[i] && n < ORDERS_REQ - 2; i++)
+		g_OrdReq[id][n++] = (what[i] & 0xFF) < 32 ? ' ' : what[i]
+	g_OrdReq[id][n] = 0
+}
+
+// The map's places, or the words for them, up to `most` of them
+orders_places(id, Trie:from, k, most)
+{
+	new TrieIter:it = TrieIterCreate(from), place[32], full[32], size
+	for (; k < most && !TrieIterEnded(it); TrieIterNext(it))
+	{
+		TrieIterGetKey(it, place, charsmax(place))
+		if (strlen(place) < 3 || equal(place, "mid") || equal(place, "middle"))
+			continue
+		// (a word two places share is neither)
+		if (from == g_PlaceWord && (!TrieIterGetString(it, full, charsmax(full), size) || !full[0]))
+			continue
+		if (k++)
+			orders_add(id, "|")
+		orders_add(id, place)
+	}
+	TrieIterDestroy(it)
+	return k
+}
+
+// The model's there for this person's line. The matching is strict then, and leaves the model what
+// it isn't sure of; with no model (or one that doesn't answer) it's looser, and does more by itself
+bool:orders_there(id)
+{
+	// (English only: the model isn't good enough in the others yet)
+	if (!g_Sockets || g_SaidLang[id] || get_gametime() < g_OrdOffUntil)
+		return false
+	new addr[48]
+	get_pcvar_string(g_pOrders, addr, charsmax(addr))
+	return contain(addr, ":") > 0
+}
+
+// True when the line waits for the model
+bool:orders_ask(id, const msg[], bool:team, bool:typed)
+{
+	if (g_OrdDone || !orders_there(id) || count_words(msg) < 2)
+		return false
+	if (!orders_send(id, msg, team, typed))
+	{
+		// (nothing more to ask about it: read. It couldn't be asked: read loosely)
+		if (g_OrdMore)
+			g_OrdersStrict = false
+		return false
+	}
+	return true
+}
+
+bool:orders_send(id, const msg[], bool:team, bool:typed)
+{
+	new addr[48], list[3], args[3], places[3][32], targets[3][4], nt[3]
+	get_pcvar_string(g_pOrders, addr, charsmax(addr))
+	new colon = contain(addr, ":")
+	g_OrdMore = false
+	new n = parse_intents(id, msg, list, args, places, targets, nt)
+	if (n && !g_ParseLeft && g_ExplUsed >= g_ExplAll)
+		return false
+	g_OrdMore = true
+	// (still on the last thing they said)
+	if (g_OrdSock[id] > 0)
+		return false
+	// its side, the bots it could be about, the places known, the line
+	new t = get_user_team(id), k
+	g_OrdReq[id][0] = 0
+	new side[16]
+	copy(side, charsmax(side), t == 2 ? "ct" : "t")
+#if defined _ls_jail_included
+	if (g_JailMode && jail_state(JS_LIVE))
+		copy(side, charsmax(side), id == jail_state(JS_WARDEN) ? "jail warden" : t == 2 ? "jail guard" : "jail prisoner")
+#endif
+	orders_add(id, side)
+	add(g_OrdReq[id], charsmax(g_OrdReq[]), "^t")
+	for (new b = 1; b <= MaxClients && k < 12; b++)
+	{
+		if (b == id || !is_user_connected(b) || !is_user_bot(b) || (!teams_off() && get_user_team(b) != t && side[0] != 'j'))
+			continue
+		new name[32]
+		get_user_name(b, name, charsmax(name))
+		replace_string(name, charsmax(name), "|", " ")
+		if (k++)
+			orders_add(id, "|")
+		orders_add(id, name)
+	}
+	if (!k)
+		return false
+	add(g_OrdReq[id], charsmax(g_OrdReq[]), "^t")
+	// (as people say them too: "long" for "long a", "short" for "cat")
+	if (side[0] != 'j')
+	{
+		k = orders_places(id, g_PlaceWord, 0, 16)
+		orders_places(id, g_PlaceAt, k, 24)
+	}
+	add(g_OrdReq[id], charsmax(g_OrdReq[]), "^t")
+	orders_add(id, g_HumanMsg)
+	add(g_OrdReq[id], charsmax(g_OrdReq[]), "^n")
+	new port = str_to_num(addr[colon + 1]), err
+	addr[colon] = 0
+	new sock = socket_open(addr, port, SOCKET_TCP, err, SOCK_NON_BLOCKING)
+	if (sock <= 0)
+		return false
+	g_OrdSock[id] = sock
+	g_OrdSent[id] = 0
+	g_OrdGot[id][0] = 0
+	g_OrdAt[id] = get_gametime()
+	g_OrdUser[id] = get_user_userid(id)
+	copy(g_OrdSaid[id], charsmax(g_OrdSaid[]), g_HumanMsg)
+	copy(g_OrdMsg[id], charsmax(g_OrdMsg[]), msg)
+	g_OrdPart[id] = n > 0
+	g_OrdTeam[id] = team
+	g_OrdTyped[id] = typed
+	g_OrdTest[id] = test_asker(id)
+	set_task(0.05, "task_orders", TASK_ORDERS + id, _, _, "b")
+	// (it's on this machine: mostly connected already, and asked right now)
+	if (socket_is_writable(sock, 0))
+		g_OrdSent[id] = max(socket_send(sock, g_OrdReq[id], strlen(g_OrdReq[id])), 0)
+	trace_add(g_TrDecision, charsmax(g_TrDecision), "order model")
+	return true
+}
+
+public task_orders(task)
+{
+	new id = task - TASK_ORDERS, sock = g_OrdSock[id]
+	if (sock <= 0 || !is_user_connected(id) || get_user_userid(id) != g_OrdUser[id])
+	{
+		orders_close(id)
+		return
+	}
+	g_OrdAnswered = false
+	if (get_gametime() - g_OrdAt[id] > get_pcvar_float(g_pOrdersWait))
+	{
+		orders_heard(id, "")
+		return
+	}
+	new total = strlen(g_OrdReq[id])
+	if (g_OrdSent[id] < total)
+	{
+		if (!socket_is_writable(sock, 0))
+			return
+		new sent = socket_send(sock, g_OrdReq[id][g_OrdSent[id]], total - g_OrdSent[id])
+		if (sent < 0)
+		{
+			orders_heard(id, "")
+			return
+		}
+		g_OrdSent[id] += sent
+		return
+	}
+	new chunk[128]
+	while (socket_is_readable(sock, 0))
+	{
+		new got = socket_recv(sock, chunk, charsmax(chunk))
+		if (got > 0)
+		{
+			chunk[min(got, charsmax(chunk))] = 0
+			add(g_OrdGot[id], charsmax(g_OrdGot[]), chunk)
+		}
+		new end = contain(g_OrdGot[id], "^n")
+		if (end >= 0 || got <= 0)
+		{
+			// (the orders, how sure it is, its own words: a tab between)
+			new line[160], bool:no
+			g_OrdAnswered = end >= 0
+			if (end >= 0)
+			{
+				g_OrdGot[id][end] = 0
+				new k = copyc(line, charsmax(line), g_OrdGot[id], '^t')
+				new Float:sure = g_OrdGot[id][k] ? str_to_float(g_OrdGot[id][k + 1]) : 0.0
+				no = !line[0] && contain(g_OrdGot[id][k], "^tnone") > 0 && sure >= get_pcvar_float(g_pOrdersVeto)
+			}
+			orders_heard(id, line, no)
+			return
+		}
+	}
+}
+
+// The model's answer to a line ("" none): the line goes on
+orders_heard(id, const line[], bool:no = false)
+{
+	orders_close(id)
+	if (g_OrdAnswered)
+		g_OrdFails = 0
+	else if (++g_OrdFails >= 2)
+	{
+		g_OrdFails = 0
+		g_OrdOffUntil = get_gametime() + 30.0
+	}
+	g_TestAsker = g_OrdTest[id] ? id : 0
+	if (get_pcvar_num(g_pAskTest) >= 2)
+		server_print("[bc] order model %d ms ^"%s^" -> ^"%s^"", floatround((get_gametime() - g_OrdAt[id]) * 1000.0), g_OrdSaid[id], line)
+	g_Tracing = get_pcvar_num(g_pAskTest) >= 2
+	g_TrIntents[0] = 0
+	new bool:took = line[0] && orders_take(id, line)
+	if (g_Tracing && took)
+		server_print("[bc] orders took %s", g_TrIntents[0] ? g_TrIntents : equal(line, "?") ? "unknown" : "later")
+	g_Tracing = false
+	if (!took)
+	{
+		g_Replaying = true
+		g_OrdDone = true
+		g_OrdTalk = no && g_OrdPart[id] && orders_veto(id)
+		if (g_OrdTalk && get_pcvar_num(g_pAskTest) >= 2)
+			server_print("[bc] orders stopped")
+		heard_text(id, g_OrdSaid[id], g_OrdTeam[id], g_OrdTyped[id])
+		g_OrdDone = g_OrdTalk = false
+		g_Replaying = false
+	}
+	g_TestAsker = 0
+}
+
+// Whether the model may stop what the matching read in a line
+bool:orders_veto(id)
+{
+	static const VERB[][] = { "follow", "come", "go", "rush", "push", "flash", "smoke", "nade", "buy", "drop", "throw", "jump", "crouch", "hold", "wait", "stay", "stop", "plant", "defuse", "cover",
+		"watch", "guard", "get", "give", "grab", "look", "shoot", "kill", "run", "dance", "spin", "do", "take", "pick", "move", "fall", "help", "copy", "lead", "knife", "reload" }
+	// "leek, jump ...": told to do it
+	new body[128], first[16], names[4]
+	copyc(first, charsmax(first), g_OrdMsg[id], ' ')
+	replace_string(first, charsmax(first), ",", "")
+	if (named_bots(first, names, 4, id))
+	{
+		strip_names(id, g_OrdMsg[id], body, charsmax(body))
+		while (body[0] && !isalnum(body[0]))
+			copy(body, charsmax(body), body[1])
+		copyc(first, charsmax(first), body, ' ')
+		replace_string(first, charsmax(first), ",", "")
+		for (new i = 0; i < sizeof VERB; i++)
+			if (equal(first, VERB[i]))
+				return false
+	}
+	// said again: they mean it
+	new list[3], args[3], places[3][32], targets[3][4], nt[3], Float:now = get_gametime(), bool:again = now - g_VetoAt[id] < 20.0
+	g_OrdersStrict = true
+	new n = parse_intents(id, g_OrdMsg[id], list, args, places, targets, nt)
+	g_OrdersStrict = false
+	for (new k = 0; k < 3; k++)
+	{
+		if (k >= n)
+			list[k] = I_NONE
+		if (list[k] != g_VetoIt[id][k])
+			again = false
+		g_VetoIt[id][k] = list[k]
+	}
+	g_VetoAt[id] = again ? 0.0 : now
+	return !again
+}
+
+// The place an order names: a site, mid, one on the radar (0: none)
+order_spot(it, arg)
+{
+	new spot = it == I_GOTO ? (arg & 0xFF) : it == I_UTIL ? (arg & 15) : (it == I_PLANT || it == I_FAKE || it == I_RACE) ? arg : 0
+	return (spot >= SPOT_A && spot <= SPOT_MID) || spot == SPOT_PLACE ? spot : 0
+}
+
+bool:orders_take(id, const line[])
+{
+	new bool:team = g_OrdTeam[id]
+	// something bots can't do: one says so
+	if (equal(line, "?"))
+	{
+		new b = addressed(g_OrdMsg[id])
+		if (!b || get_user_team(b) != get_user_team(id))
+			b = talker_mate(id)
+		return !g_OrdPart[id] && b && can_answer(b, id) && answer_soon(b, "r_req_unknown", id, team, 0.3)
+	}
+#if defined _ls_jail_included
+	if (g_JailMode && jail_line(id, line, team, g_OrdTyped[id]))
+		return true
+#endif
+	g_LineLang = 0
+	new msg[192], list[3], args[3], places[3][32], targets[3][4], nt[3]
+	new wlist[3], wargs[3], wplaces[3][32], wtargets[3][4], wnt[3], had
+	copy(msg, charsmax(msg), line)
+	normalize(msg)
+	g_OrdersStrict = true
+	if (g_OrdPart[id])
+		had = parse_intents(id, g_OrdMsg[id], wlist, wargs, wplaces, wtargets, wnt)
+	g_OrdersStrict = false
+	new n = parse_intents(id, msg, list, args, places, targets, nt)
+	// "who's following me", "stop talking"
+	if (!n)
+		return !had && talk_orders(id, msg, addressed(msg), team)
+	if (n < had)
+		return false
+	for (new i = 0; i < had; i++)
+	{
+		for (new t = 0; t < wnt[i]; t++)
+		{
+			new bool:kept
+			for (new j = 0; j < n; j++)
+				for (new k = 0; k < nt[j]; k++)
+					if (targets[j][k] == wtargets[i][t])
+						kept = true
+			if (!kept)
+				return false
+		}
+		new spot = order_spot(wlist[i], wargs[i]), bool:same = !spot
+		for (new j = 0; j < n && !same; j++)
+			same = order_spot(list[j], args[j]) == spot && equal(places[j], wplaces[i])
+		if (!same)
+			return false
+	}
+	copy(g_HumanMsg, charsmax(g_HumanMsg), g_OrdSaid[id])
+	g_LineTeam = team
+	g_LineTyped = g_OrdTyped[id]
+	if (later_take(id, msg, charsmax(msg), team))
+		return true
+	copy(g_HeardMsg, charsmax(g_HeardMsg), msg)
+	new to = addressed(msg)
+	if (to && ((team && get_user_team(to) != get_user_team(id)) || to == id))
+		to = 0
+	if (!heard_intents(id, msg, to, team, g_OrdTyped[id]))
+		return false
+	copy(g_LastOrder[id], charsmax(g_LastOrder[]), msg)
+	g_LastOrderAt[id] = get_gametime()
+	return true
+}
+
 heard_line(id, const said[], bool:team, bool:typed)
 {
 	new bool:off = !get_pcvar_num(g_pHumans) || g_Career || !get_pcvar_num(g_pLevel)
@@ -17856,6 +18230,7 @@ heard_line(id, const said[], bool:team, bool:typed)
 	g_SaidLang[id] = said_lang
 	g_SaidLangAt[id] = get_gametime()
 	normalize(msg)
+	g_OrdersStrict = g_OrdDone ? g_OrdAnswered : orders_there(id)
 	if (!typed && !said_lang)
 	{
 		voice_words(msg)
@@ -17930,8 +18305,11 @@ heard_line(id, const said[], bool:team, bool:typed)
 		if (parse_intents(id, msg, list, args, places, targets, nt) && list[0] >= I_DROP)
 			social[0] = 0
 	}
-	if (!social[0] || equal(social, "r_howru") || equal(social, "r_here") || equal(social, "r_fun"))
+	if (!g_OrdTalk && (!social[0] || equal(social, "r_howru") || equal(social, "r_here") || equal(social, "r_fun")))
 	{
+		// (not all of it understood: the order model reads it, and the line goes on when it has)
+		if (orders_ask(id, msg, team, typed))
+			return
 		new now_[192]
 		copy(now_, charsmax(now_), msg)
 		if (later_take(id, now_, charsmax(now_), team))

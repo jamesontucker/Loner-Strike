@@ -3,8 +3,7 @@
 //! said three times. The bot chat (gm_botchat) does the understanding.
 //!
 //! In every language (lang.rs): fillers, the same call said again, bot names put right (written
-//! in Cyrillic too: "Дерек" is Derek). English only: the site letters and the understanding
-//! model's commands (with_intent), which are English; other languages go to the bots as said.
+//! in Cyrillic too: "Дерек" is Derek). English only: the site letters.
 
 use regex::Regex;
 use std::sync::OnceLock;
@@ -244,168 +243,6 @@ pub fn clean(text: &str, name_parts: &[String], lang: &str) -> String {
     out
 }
 
-// ---- the understanding model's answers ---------------------------------------------------------
-
-fn command_re() -> &'static Regex {
-    static R: OnceLock<Regex> = OnceLock::new();
-    R.get_or_init(|| {
-        let place = r"[a-z0-9][a-z0-9 ]{0,24}";
-        let one = [
-            format!(r"go {place}( slow)?"),
-            r"fake (a|b)".into(),
-            r"fall back|watch flank|follow me|come here|wait here|release|eco|force|full buy|go defuse|give me the bomb".into(),
-            r"buy me [a-z0-9]{2,8}|drop me ([a-z0-9]{2,8}|your gun)".into(),
-            format!(r"plant( (a|b|here))?|flash for me|flash {place}|smoke {place}|nade (them|{place})"),
-            format!(r"[1-5] {place}|they are {place}|awp {place}"),
-            r"money\?|what gun\?|hp\?|how many left\?|where are they\?|where are you\?|wheres the bomb\?|what do they have\?|who has [a-z0-9]{2,8}\?".into(),
-            r"jump|crouch|spray that wall".into(),
-        ]
-        .join("|");
-        let part = format!(r"([a-z0-9]{{2,24}}, )*({one})");
-        Regex::new(&format!(r"^{part}( and {part})*$")).unwrap()
-    })
-}
-
-/// What goes to the bots for a line, given the understanding model's answer: its command
-/// when it's one the bot chat knows (names put right, "release" said as "nvm"); otherwise,
-/// and for "nothing" (chatter, trash talk), the words as heard, so the bots still react.
-/// Only for English: the model and the checks below know English words, so in any other
-/// language the words go as heard (the bot chat understands them there).
-pub fn with_intent(heard: &str, answer: Option<&str>, name_parts: &[String], lang: &str) -> String {
-    if lang != "en" {
-        return heard.to_string();
-    }
-    let Some(a) = answer.map(|a| a.trim().to_lowercase()) else { return heard.to_string() };
-    if a == "nothing" || a.is_empty() || !command_re().is_match(&a) {
-        return heard.to_string();
-    }
-    // (the small model can make an order out of small talk: "don't be shy, lamb, tell me" as
-    // "lamb, drop me your gun", "what time is it where you guys are" as "where are you?"; each
-    // part of its answer has to be something the line itself says)
-    if !grounded(heard, &a) {
-        return heard.to_string();
-    }
-    let a = Regex::new(r"\brelease\b").unwrap().replace_all(&a, "nvm").into_owned();
-    // ("gil, go mid": the bot's name as the server has it)
-    let fixed = said_to(heard, &fix_names(&a, name_parts), name_parts);
-    fixed.replace('"', "'").replace(';', ",")
-}
-
-/// The model's command with who it was said to, when the model left that out: "Reaper, you go
-/// B." answered "go b" is Reaper's order, not the whole team's ("reaper, go b"); "You guys,
-/// follow me" answered "follow me" is everyone's, not the nearest one's. A question or a command
-/// that already names someone stays as it is.
-fn said_to(heard: &str, a: &str, name_parts: &[String]) -> String {
-    let words = |s: &str| -> Vec<String> { s.split(|c: char| !c.is_alphanumeric() && c != '\'').filter(|w| !w.is_empty()).map(str::to_lowercase).collect() };
-    let name = |w: &String| name_parts.iter().find(|p| p.eq_ignore_ascii_case(w));
-    let said = words(heard);
-    if a.contains('?') || words(a).iter().any(|w| name(w).is_some()) {
-        return a.to_string();
-    }
-    // (called by name: first, after a "hey" or "can" at most, or last)
-    const LEAD: &[&str] = &["hey", "yo", "ok", "okay", "and", "so", "no", "now", "can", "could", "please"];
-    let first = said.iter().find(|w| !LEAD.contains(&w.as_str()));
-    if let Some(n) = first.and_then(name).or_else(|| said.last().and_then(name)) {
-        return format!("{n}, {a}");
-    }
-    const ALL: &[&str] = &["guys", "everyone", "everybody", "y'all", "yall", "team", "boys"];
-    if said.iter().any(|w| ALL.contains(&w.as_str())) && Regex::new(r"^(follow me|come here|wait here)$").unwrap().is_match(a) {
-        return format!("everyone, {a}");
-    }
-    a.to_string()
-}
-
-/// Whether every part of the model's command `a` is backed by a word in what was `heard`.
-fn grounded(heard: &str, a: &str) -> bool {
-    let h = heard.to_lowercase();
-    let h = Regex::new(r"[^a-z0-9?']+").unwrap().replace_all(&h, " ").trim().to_string();
-    // (a question back as an order: "who threw that flash?" isn't "flash for me", but a polite
-    // "can someone flash for me?" is)
-    let question = h.ends_with('?') || Regex::new(r"^(?:what|who|why|how|when|where|which|whose|is|are|did|does|do|was)\b").unwrap().is_match(&h);
-    let polite = Regex::new(r"^(?:[a-z0-9]+ )?(?:can|could|will|would|can't|someone|somebody|anyone|anybody|pls|please)\b").unwrap().is_match(&h);
-    if question && !polite && !a.split(" and ").all(|p| p.trim_end().ends_with('?')) {
-        return false;
-    }
-    let has = |re: &str| Regex::new(&format!(r"\b(?:{re})")).unwrap().is_match(&h);
-    // (a question has to be asked as one: "where are you?" from a line that starts with where)
-    let asks = |w: &str| {
-        Regex::new(&format!(r"^\s*(?:[a-z0-9]+ )?(?:hey |yo |so |ok |okay |guys |um |uh )*{w}\b")).unwrap().is_match(&h)
-    };
-    let name = Regex::new(r"^([a-z0-9]{2,24}, )+").unwrap();
-    a.split(" and ").all(|part| {
-        let p = name.replace(part.trim(), "").into_owned();
-        let place_said = |rest: &str| rest.split_whitespace().any(|w| w.len() >= 1 && has(&regex::escape(w)));
-        if let Some(rest) = p.strip_prefix("go defuse") {
-            let _ = rest;
-            return has("defus");
-        }
-        if let Some(rest) = p.strip_prefix("go ") {
-            let rest = rest.trim_end_matches(" slow");
-            return has("go|get|head|move|run|rush|push|rotate|over|to|walk|hold|watch|cover|stay|check|play") && place_said(rest);
-        }
-        if p.starts_with("fake") {
-            return has("fake");
-        }
-        if let Some(rest) = p.strip_prefix("they are ") {
-            return place_said(rest);
-        }
-        if let Some(rest) = p.strip_prefix("awp ") {
-            return has("awp|sniper") && place_said(rest);
-        }
-        if p.chars().next().is_some_and(|c| c.is_ascii_digit()) {
-            let rest = p.splitn(2, ' ').nth(1).unwrap_or("");
-            return has("[1-5]|one|two|three|four|five|won|to|too|for") && place_said(rest);
-        }
-        let cue = match p.as_str() {
-            "follow me" => "follow|with me|behind me|come",
-            "come here" => "come|here|over|to me",
-            "wait here" => "wait|stay|hold|stop|don't move",
-            "fall back" => "back|retreat",
-            "watch flank" => "flank|behind|watch",
-            "release" | "nvm" => "never ?mind|nvm|cancel|forget|release|own thing",
-            "eco" => "eco|save",
-            "force" => "force",
-            "full buy" => "buy",
-            "give me the bomb" | "wheres the bomb?" => "bomb|c4",
-            "money?" => "money|cash|broke|dollars",
-            "what gun?" => "gun|weapon",
-            "hp?" => "hp|health|hurt|lit|life",
-            "how many left?" => "how many|left|alive",
-            "where are they?" => return asks("where") && has("they|them|enem"),
-            "where are you?" => return asks("where") && has("you|u"),
-            "what do they have?" => "have|got",
-            "jump" => "jump",
-            "crouch" => "crouch|duck",
-            "spray that wall" => "spray",
-            _ if p.starts_with("buy me") => "buy",
-            _ if p.starts_with("drop me") => "drop|give|pass|toss|throw",
-            _ if p.starts_with("who has") => return asks("who"),
-            _ if p.starts_with("plant") => "plant",
-            _ if p.starts_with("flash") => "flash",
-            _ if p.starts_with("smoke") => "smoke",
-            _ if p.starts_with("nade") => "nade|grenade",
-            _ => return true,
-        };
-        has(cue)
-    })
-}
-
-/// The places to tell the model about, for the maps people play most (the map's callouts);
-/// anything else gets the usual few.
-pub fn places(map: &str) -> &'static str {
-    match map {
-        "de_dust2" => "long, short, mid, catwalk, tunnels, upper tunnels, lower tunnels, ct spawn, t spawn, pit, car, goose, doors, outside long",
-        "de_inferno" => "banana, apartments, mid, pit, library, arch, graveyard, boiler, second mid, ct spawn, t spawn, construction",
-        "de_nuke" => "outside, ramp, hut, lobby, heaven, hell, secret, vents, squeaky, silo",
-        "de_aztec" => "bridge, water, ramp, double doors, cave, palace, ct spawn, t spawn, jungle",
-        "de_train" => "ivy, pop dog, z connector, ladder room, upper, lower, brown halls, sandwich",
-        "cs_office" => "front door, back hall, kitchen, snowy, conference, garage, fire exit, long hall",
-        "de_cbble" => "long a, drop, fountain, hut, connector, rock, b long, sewers",
-        "cs_italy" => "market, wine cellar, long hall, apartments, ct spawn, t spawn",
-        _ => "long, short, mid, ct spawn, t spawn, a site, b site",
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -432,32 +269,9 @@ mod tests {
     }
 
     #[test]
-    fn uses_the_models_command_only_when_it_is_one() {
-        let n = names();
-        assert_eq!(with_intent("Can somebody get over to B real quick", Some("go b"), &n, "en"), "go b");
-        assert_eq!(with_intent("Yo Gil hold mid for me", Some("gil, go mid"), &n, "en"), "Gill, go mid");
-        assert_eq!(with_intent("Never mind", Some("release"), &n, "en"), "nvm");
-        // who it was said to isn't lost (a playtest: "Reaper, you go B." sent the whole team)
-        assert_eq!(with_intent("Gill, you go B.", Some("go b"), &n, "en"), "Gill, go b");
-        assert_eq!(with_intent("Go B, Gill.", Some("go b"), &n, "en"), "Gill, go b");
-        assert_eq!(with_intent("You guys, follow me, let's go long A.", Some("follow me"), &n, "en"), "everyone, follow me");
-        assert_eq!(with_intent("You're trash", Some("nothing"), &n, "en"), "You're trash");
-        assert_eq!(with_intent("Anyone play Warcraft 3", Some("fake warcraft"), &n, "en"), "Anyone play Warcraft 3");
-        assert_eq!(with_intent("Money and HP?", Some("money? and hp?"), &n, "en"), "money? and hp?");
-        assert_eq!(with_intent("Two long", Some("2 long"), &n, "en"), "2 long");
-        assert_eq!(with_intent("Rush B", None, &n, "en"), "Rush B");
+    fn keeps_who_its_for() {
         // ("guys" says it's for everyone: kept, so more than one answers)
-        assert_eq!(clean("Yo, what's up guys?", &n, "en"), "What's up guys?");
-        // (small talk the model took for an order stays as it was said)
-        assert_eq!(with_intent("Don't be shy, Kale, tell me.", Some("kale, drop me your gun"), &n, "en"), "Don't be shy, Kale, tell me.");
-        assert_eq!(with_intent("What time is it where you guys are", Some("where are you?"), &n, "en"), "What time is it where you guys are");
-        assert_eq!(with_intent("Kale, where are you at", Some("kale, where are you?"), &n, "en"), "kale, where are you?");
-        assert_eq!(with_intent("Someone throw me a rifle", Some("drop me your gun"), &n, "en"), "drop me your gun");
-        assert_eq!(with_intent("Tell me a bedtime story", Some("come here"), &n, "en"), "Tell me a bedtime story");
-        assert_eq!(with_intent("The fuck through that flash?", Some("flash for me"), &n, "en"), "The fuck through that flash?");
-        assert_eq!(with_intent("Use good maxing.", Some("go defuse"), &n, "en"), "Use good maxing.");
-        assert_eq!(with_intent("Do a little dance, jump up and down and be silly.", Some("go a slow and jump and the bomb"), &n, "en"), "Do a little dance, jump up and down and be silly.");
-        assert_eq!(with_intent("Can someone flash for me?", Some("flash for me"), &n, "en"), "flash for me");
+        assert_eq!(clean("Yo, what's up guys?", &names(), "en"), "What's up guys?");
     }
 
     #[test]
@@ -492,27 +306,6 @@ mod tests {
         let long = "Все за мной на точку Б, быстро, ".repeat(10);
         let c = clean(&long, &n, "ru");
         assert!(c.len() <= 190 && c.chars().count() <= 120, "{c}");
-    }
-
-    #[test]
-    fn no_model_orders_outside_english() {
-        let n = names();
-        // (whatever the understanding model answers, a line in another language goes as said)
-        for (lang, heard) in [
-            ("de", "Erzähl mir eine Geschichte"),
-            ("es", "Cuéntame una historia"),
-            ("lv", "Pastāsti man stāstu"),
-            ("pl", "Opowiedz mi historię"),
-            ("pt", "Me conta uma história"),
-            ("ru", "Расскажи мне историю"),
-            ("tr", "Bana bir hikaye anlat"),
-            ("uk", "Розкажи мені історію"),
-            ("zh", "给我讲个故事"),
-        ] {
-            for answer in [Some("come here"), Some("follow me"), Some("kale, drop me your gun"), Some("go b"), Some("nothing"), None] {
-                assert_eq!(with_intent(heard, answer, &n, lang), heard, "{lang}: {answer:?}");
-            }
-        }
     }
 
     #[test]

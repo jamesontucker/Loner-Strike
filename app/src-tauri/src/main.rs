@@ -37,6 +37,7 @@ mod mcp;
 mod mapcopy;
 mod modevote;
 mod notify;
+mod orders; // the order model: comes with voice commands and AI Conversation
 mod panel_api;
 mod playvoice; // voice commands to bots from the host's microphone in Play
 mod pluginpack;
@@ -182,6 +183,7 @@ fn main() {
             tools::clip::tidy_at_start();
             // AI Conversation's llama-server: only while it's on and a game is hosted here
             smartchat::watch(state.clone());
+            orders::watch(state.clone());
             // Play voice: the host's microphone, only while it's on and the game hosts a map
             playvoice::watch(state.clone());
             // AI agents (MCP), if turned on in Settings
@@ -281,6 +283,7 @@ fn main() {
             // stop dedicated servers and close the router port when the app quits
             if let tauri::RunEvent::Exit = event {
                 smartchat::shutdown(&state_at_exit);
+                orders::shutdown(&state_at_exit);
                 playvoice::stop_all();
                 // except the ones set to keep running (each server's own setting)
                 servers::stop_on_exit();
