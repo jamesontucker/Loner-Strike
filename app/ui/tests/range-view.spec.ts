@@ -60,3 +60,16 @@ test("only what applies is listed, and it fits a small window", async ({ page })
   expect(b.x + b.width).toBeLessThanOrEqual(390);
   expect(b.y + b.height).toBeLessThanOrEqual(640);
 });
+
+test("the wait between shots is a ring around the aim: first person only", async ({ page }, info) => {
+  await open(page, [weapon("slow", { display: "Slow", fire_mode: "bolt", rate: 4, more: { fx_trail: "beam color=120,170,255 size=30 life=2" } })]);
+  const ring = page.locator(".rg-ring"), fire = page.getByRole("button", { name: "Fire", exact: true });
+  await fire.click();
+  await expect(ring).toBeVisible();
+  await page.getByRole("button", { name: "Side view", exact: true }).click();
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: info.outputPath("ring-side.png") });
+  await expect(ring).toBeHidden();
+  await menu(page).click();
+  await expect(page.getByRole("dialog", { name: "View" }).locator('[data-layer="wait"]')).toHaveCount(0);
+});

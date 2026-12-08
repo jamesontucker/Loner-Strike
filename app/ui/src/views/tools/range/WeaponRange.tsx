@@ -95,6 +95,7 @@ export function WeaponRange({ w, baseName, all, onFail }: { w: Weapon; baseName:
       ];
   const result = item || !seen?.shots ? "" : [seen.bullets ? tx("result", { hits: seen.landed, of: Math.max(seen.bullets, seen.landed), dmg: seen.dealt }) : seen.dealt ? tx("dealt", { dmg: seen.dealt }) : seen.busy ? "…" : tx("noDamage"), seen.killedIn != null ? tx(seen.killedIn < 0.01 ? "killedOne" : "killed", { secs: seen.killedIn.toFixed(2) }) : ""].filter(Boolean).join(" ");
   const does = autoDoes(setup);
+  const overlays = layersFor(setup);
   return (
     <div className="rg" data-testid="range">
       <div className={`rg-frame${cue ? " rg-edited" : ""}`}>
@@ -103,7 +104,7 @@ export function WeaponRange({ w, baseName, all, onFail }: { w: Weapon; baseName:
           {!item && (
             <Segmented label={tx("view")} values="fp side" labels={[tx("viewFp"), tx("viewSide")].join("|")} current={view} onPick={(v) => setView(v as View)} />
           )}
-          <ViewMenu place="weapon" {...layersFor(setup)} />
+          <ViewMenu place="weapon" layers={overlays.layers.filter((l) => l !== "wait" || view === "fp")} measures={overlays.measures} />
           <MuteButton />
         </div>
         <p className="rg-caption" role="status">
