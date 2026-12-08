@@ -37,6 +37,7 @@
 */
 
 #include <amxmodx>
+#include <ls_cmd>
 #include <ls_lang>
 #include <amxmisc>
 #include <cstrike>
@@ -200,11 +201,10 @@ load_settings()
 {
 	new path[160]
 	formatex(path, charsmax(path), "%s/scrim.cfg", g_DataDir)
+	// (its cvars set now, for what reads them right after: never exec + server_exec, which could
+	// run a map change waiting in the queue inside this call - ls_cmd.inc)
 	if (file_exists(path))
-	{
-		server_cmd("exec ^"%s^"", path)
-		server_exec()
-	}
+		ls_apply_cfg(path)
 }
 
 public srv_reload()

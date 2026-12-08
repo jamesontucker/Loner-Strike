@@ -138,8 +138,15 @@ lsbot_mark_entity(boss, LSB_AVOID, -1.0, 150.0)
 | `lsbot_get_forced_enemy(bot)` | The enemy a plugin set (0 none). |
 | `lsbot_persona(bot, out[], len)` | Who it is: its gm_people archetype ("polite swede") when there is one, else the name it really is (its shown name may be a variant). |
 
-These ask the brain right away (`ls_bot <bot> query`, then `server_exec()`), so call them when
-you need the answer, not every frame for every bot.
+These ask the brain right away (`ls_bot <bot> query`, through the brain's `ls_cmd` channel:
+that one command, not the whole command queue), so call them when you need the answer, not
+every frame for every bot. They answer nothing (0, "") with a brain from before `ls_cmd` or
+while the map is changing.
+
+Never call `server_exec()` in your own plugin: it runs the whole command queue, and a map
+change waiting there would happen inside your plugin's call and crash the server when the call
+returns. To ask the brain something, use `ls_brain_now()` from `ls_cmd.inc`; to apply a .cfg
+now, `ls_apply_cfg()`.
 
 ## Forwards
 

@@ -10,6 +10,7 @@
 */
 
 #include <amxmodx>
+#include <ls_cmd> // Loner-Strike: ls_apply_cfg - a .cfg applied without server_exec (the map change crash)
 #include <amxmisc>
 #include <fakemeta>
 #include <fakemeta_util>
@@ -2865,8 +2866,9 @@ public taskExecuteConfig()
 	
 	if( file_exists(sConfig) )
 	{
-		server_cmd("exec %s", sConfig);
-		server_exec();
+		// Loner-Strike: was exec + server_exec(). Running the whole command queue here can run a map change
+		// waiting in it inside this call and crash the server when it returns; the cfg's cvars are set now instead
+		ls_apply_cfg(sConfig);
 		
 		set_task(1.0, "TaskCheckOldVersion");
 	}

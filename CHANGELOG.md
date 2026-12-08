@@ -131,6 +131,7 @@ The full list:
 - A new server's first start no longer stops at "Unable to initialize Steam" (Windows and Mac).
 - Busy servers keep their frame rate better.
 - Discord's "people are on" message names the server.
+- Servers no longer crash right after a map change (Zombie Escape, Jailbreak and others): plugins no longer run the server's command queue themselves, and ask the bots' brain directly instead.
 
 ## 1.1.0
 

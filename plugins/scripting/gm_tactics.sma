@@ -19,6 +19,7 @@
 
 #include <amxmodx>
 #include <amxmisc>
+#include <ls_cmd>
 #include <ls_lang>
 
 #define PLUGIN  "GM Tactics"
@@ -84,8 +85,10 @@ bool:ask(const cmd[], result[], rlen, text[], tlen)
 	result[0] = text[0] = 0
 	if (!g_pEv)
 		return false
-	server_cmd("%s", cmd)
-	server_exec()
+	// (the one command, through ls_cmd: running the command queue here could run a map change inside
+	// this say handler - ls_cmd.inc. No answer from a brain without ls_cmd, or while the map changes)
+	if (!ls_brain_now("%s", cmd))
+		return false
 	new ev[192], part[48]
 	get_pcvar_string(g_pEv, ev, charsmax(ev))
 	new at = argparse(ev, 0, part, charsmax(part))

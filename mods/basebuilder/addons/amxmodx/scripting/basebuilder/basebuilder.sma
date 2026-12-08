@@ -1,6 +1,7 @@
 #define maxPlayers 33
 
 #include <	amxmodx		>
+#include <ls_cmd> // Loner-Strike: ls_apply_cfg - a .cfg applied without server_exec (the map change crash)
 #include <	amxmisc		>
 #include <	cstrike		>
 #include <	fun		>
@@ -687,8 +688,9 @@ public plugin_cfg(){
 	
 	new configPath[64];
 	get_localinfo("amxx_configsdir", configPath, sizeof(configPath) - 1);
-	server_cmd("exec %s/basebuilder.cfg", configPath);
-	server_exec();
+	// Loner-Strike: was exec + server_exec(). Running the whole command queue here can run a map change
+	// waiting in it inside this call and crash the server when it returns; the cfg's cvars are set now instead
+	ls_apply_cfg(fmt("%s/basebuilder.cfg", configPath));
 	
 	// CZ panel: hourly vault backups disabled (they pile up files and the copy leaks a file handle)
 	// backUP_fVault();

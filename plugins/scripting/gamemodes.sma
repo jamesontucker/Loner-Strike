@@ -32,6 +32,7 @@
 #include <hamsandwich>
 #include <ls_lang>
 #include <ls_motd>
+#include <ls_cmd>
 
 // (menus and messages build long texts on the stack: longer still in some languages)
 #pragma dynamic 16384
@@ -477,6 +478,8 @@ new g_CfgDir[128], g_DataDir[128]
 // (the app writes the code just before the game starts joining: a slow start still fits)
 #define CLAIM_SECS 120
 new bool:g_Claimed[MAX_PLAYERS + 1]
+new bool:g_ClaimWait[MAX_PLAYERS + 1]    // an Owner claim waiting for Reunion's answer (gm_claim_hw)
+new bool:g_ClaimListed[MAX_PLAYERS + 1]  // ...and whether the claim file listed this ID
 new g_ClaimNote[MAX_PLAYERS + 1][16]
 new g_pWeapons, g_pBotWeapons, g_pInfAmmo, g_pHsOnly, g_pLoadout
 new g_pGGOrder, g_pZPSpecials, g_pNoBomb, g_pImpacts, g_pNadeTrail
@@ -622,6 +625,7 @@ public plugin_init()
 	// Control panel API (sent over RCON by the companion web app)
 	register_srvcmd("gm_status", "srv_status")
 	register_srvcmd("gm_mode", "srv_mode")
+	register_srvcmd("gm_claim_hw", "srv_claim_hw")
 	register_srvcmd("gm_modes_reload", "srv_modes_reload")
 	register_srvcmd("gm_map", "srv_map")
 	register_srvcmd("gm_set", "srv_set")
@@ -726,8 +730,7 @@ public plugin_cfg()
 	// server name, password and when bots join, from the start of the map (again at 4s)
 	new path[192]
 	formatex(path, charsmax(path), "%s/friends.cfg", g_DataDir)
-	exec_if_exists(path)
-	server_exec()
+	apply_cfg_now(path)
 	set_pcvar_num(g_pBotPlay, botplay_for(g_Cur, map))
 	apply_ls_cvars()
 	set_task(1.0, "task_apply")
@@ -883,15 +886,14 @@ public task_reapply_saved()
 		return
 	new path[192]
 	formatex(path, charsmax(path), "%s/gamemodes/%s.cfg", g_CfgDir, g_ModeId[g_Cur])
-	exec_if_exists(path)
+	apply_cfg_now(path)
 	formatex(path, charsmax(path), "%s/global.cfg", g_DataDir)
-	exec_if_exists(path)
+	apply_cfg_now(path)
 	formatex(path, charsmax(path), "%s/mode_%s.cfg", g_DataDir, g_ModeId[g_Cur])
-	exec_if_exists(path)
+	apply_cfg_now(path)
 	// server name and password from the panel's Friends tab
 	formatex(path, charsmax(path), "%s/friends.cfg", g_DataDir)
-	exec_if_exists(path)
-	server_exec()
+	apply_cfg_now(path)
 	keep_learn_guard()
 	apply_panel_rcon()
 	apply_gg_order(false)
@@ -1259,10 +1261,13 @@ write_mode_plugins(mode)
 		write_data_line("safemode.txt", "")
 }
 
-exec_if_exists(const path[])
+// A .cfg's settings in effect now, for the code right after: its cvars set at once, anything
+// else in it queued (ls_cmd.inc). Never exec + server_exec: running the command queue here
+// could run a map change waiting in it, inside this plugin's call - the 1.2 map change crash
+apply_cfg_now(const path[])
 {
 	if (file_exists(path))
-		server_cmd("exec ^"%s^"", path)
+		ls_apply_cfg(path)
 }
 
 // base.cfg -> <mode>.cfg -> saved global settings -> saved mode settings -> add-on settings
@@ -1270,23 +1275,22 @@ apply_all(bool:restart)
 {
 	new path[192]
 	formatex(path, charsmax(path), "%s/gamemodes/base.cfg", g_CfgDir)
-	exec_if_exists(path)
+	apply_cfg_now(path)
 	formatex(path, charsmax(path), "%s/gamemodes/%s.cfg", g_CfgDir, g_ModeId[g_Cur])
-	exec_if_exists(path)
+	apply_cfg_now(path)
 	formatex(path, charsmax(path), "%s/global.cfg", g_DataDir)
-	exec_if_exists(path)
+	apply_cfg_now(path)
 	formatex(path, charsmax(path), "%s/mode_%s.cfg", g_DataDir, g_ModeId[g_Cur])
-	exec_if_exists(path)
+	apply_cfg_now(path)
 	for (new a = 0; a < g_AddonCount; a++)
 	{
 		if (!g_AddonLoaded[a])
 			continue
 		formatex(path, charsmax(path), "%s/gamemodes/addons/%s.cfg", g_CfgDir, g_AddonId[a])
-		exec_if_exists(path)
+		apply_cfg_now(path)
 		formatex(path, charsmax(path), "%s/addon_%s.cfg", g_DataDir, g_AddonId[a])
-		exec_if_exists(path)
+		apply_cfg_now(path)
 	}
-	server_exec()
 	keep_learn_guard()
 
 	apply_weapons()
@@ -2896,19 +2900,51 @@ public client_putinserver(id)
 // ---------------------------------------------------------------------------
 
 // Reunion's word on where the player's ID came from: their own hardware key (from their
-// client's ticket), not their address, Steam or HLTV
-bool:id_from_hardware(id)
+// client's ticket), not their address, Steam or HLTV. Asked through the command queue and
+// read back by gm_claim_hw right behind it in the same queue run (dp_r_id_provider holds the
+// last asked player's): never server_exec here, which could run a map change inside this call
+bool:hardware_id_asked(id)
+{
+	if (!get_cvar_pointer("dp_r_id_provider"))
+		return false
+	server_cmd("dp_clientinfo %d;gm_claim_hw %d %d", id, id, get_user_userid(id))
+	return true
+}
+
+bool:provider_is_hardware()
 {
 	new p = get_cvar_pointer("dp_r_id_provider")
 	if (!p)
 		return false
-	server_cmd("dp_clientinfo %d", id)
-	server_exec()
 	switch (get_pcvar_num(p))
 	{
 		case 3, 4, 5, 7, 8, 10: return true
 	}
 	return false
+}
+
+// gm_claim_hw <id> <userid>: the rest of an Owner claim, once Reunion has said where the ID came from
+public srv_claim_hw()
+{
+	new a[8], b[16]
+	read_argv(1, a, charsmax(a))
+	read_argv(2, b, charsmax(b))
+	new id = str_to_num(a)
+	if (id < 1 || id > MaxClients || !is_user_connected(id) || get_user_userid(id) != str_to_num(b) || !g_ClaimWait[id])
+		return PLUGIN_HANDLED
+	g_ClaimWait[id] = false
+	if (!provider_is_hardware())
+	{
+		claim_refused(id, "no own id")
+		return PLUGIN_HANDLED
+	}
+	if (!g_ClaimListed[id])
+	{
+		claim_refused(id, "other id")
+		return PLUGIN_HANDLED
+	}
+	claim_granted(id)
+	return PLUGIN_HANDLED
 }
 
 // A player's ID that's really theirs: a SteamID or a VALVE_ one from Reunion, never
@@ -2923,6 +2959,7 @@ stock bool:valid_playerid(const auth[])
 claim_owner(id)
 {
 	g_Claimed[id] = false
+	g_ClaimWait[id] = false
 	g_ClaimNote[id][0] = 0
 	new code[40]
 	get_user_info(id, "_lsclaim", code, charsmax(code))
@@ -2951,16 +2988,25 @@ claim_owner(id)
 		claim_refused(id, "too late")
 		return
 	}
-	if (!equal(auth, "VALVE_", 6) || !valid_playerid(auth) || !id_from_hardware(id))
+	if (!equal(auth, "VALVE_", 6) || !valid_playerid(auth))
 	{
 		claim_refused(id, equal(auth, "STEAM_", 6) ? "steam" : "no own id")
 		return
 	}
-	if (!listed)
+	// (Reunion's answer comes in the queue's next run: gm_claim_hw finishes it)
+	g_ClaimListed[id] = listed
+	g_ClaimWait[id] = true
+	if (!hardware_id_asked(id))
 	{
-		claim_refused(id, "other id")
-		return
+		g_ClaimWait[id] = false
+		claim_refused(id, "no own id")
 	}
+}
+
+claim_granted(id)
+{
+	new auth[40]
+	get_user_authid(id, auth, charsmax(auth))
 	new name[32]
 	get_user_name(id, name, charsmax(name))
 	replace_all(name, charsmax(name), "^t", " ")

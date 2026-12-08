@@ -130,6 +130,7 @@ new bool:g_StageHere         // P5: the map stage's first option is the map bein
 new Float:g_BotSince[33]     // when each bot joined
 new g_LeaverFor[33]          // a person who just connected: the bot that leaves for them (userid)
 new bool:g_Leaving[33]       // this bot is the one going for someone
+new bool:g_Rejoin[33]        // gm_pub_join putting a held-back team choice in again (not held back twice)
 new bool:g_IsRegular[33]     // this bot is a returning regular (a quota kick takes a newcomer first)
 new bool:g_NoLeft            // gm_botchat has no botchat_left (an older one)
 new bool:g_NoAlias           // gm_people has no people_alias (an older one)
@@ -171,6 +172,7 @@ public plugin_init()
 	register_event("TeamScore", "ev_teamscore", "a")
 	// a person picking a team (VGUI and the old menu): a bot makes room first, our choice
 	register_clcmd("jointeam", "cmd_jointeam")
+	register_srvcmd("gm_pub_join", "srv_pub_join")
 	register_menucmd(register_menuid("Team_Select", 1), 1023, "menu_team")
 
 	get_datadir(g_DataDir, charsmax(g_DataDir))
@@ -2486,10 +2488,10 @@ release_leaver(id)
 // Just before the person's team choice is handled: the bot picked for them says bye and goes
 // now, so the bot count is right already and the game doesn't kick one of its own choosing.
 // One from the team they're joining, so the teams stay even and the game takes the join
-make_room(id, team)
+bool:make_room(id, team)
 {
 	if (is_user_bot(id) || (get_user_team(id) == 1 || get_user_team(id) == 2) || !room_needed(id))
-		return
+		return false
 	new bot = g_LeaverFor[id] ? find_player("k", g_LeaverFor[id]) : 0
 	if (bot && (team == 1 || team == 2) && get_user_team(bot) != team)
 	{
@@ -2516,7 +2518,7 @@ make_room(id, team)
 	}
 	g_LeaverFor[id] = 0
 	if (!bot)
-		return
+		return false
 	// (said now, straight to the game: the kick comes right after it; not by one that never
 	// talks, nor with personality off; gm_botchat notes it left, for a "wb" if it comes back)
 	new bool:quiet = get_cvar_num("gm_personality") == 0
@@ -2540,18 +2542,24 @@ make_room(id, team)
 		copy(name, charsmax(name), g_RealName[bot])
 	ArrayPushString(g_LeftNames, name)
 	ArrayPushCell(g_LeftAt, floatround(get_gametime()))
-	server_cmd("kick #%d", get_user_userid(bot))
-	server_exec()
+	// The kick is queued, and the person's team choice waits for it: gm_pub_join puts it in again
+	// right behind the kick, in the same run of the command queue, so the game takes it with the
+	// bot already gone. Never server_exec here: running the queue inside this client command could
+	// run a map change waiting in it, and crash the server when the call returns (ls_cmd.inc)
+	server_cmd("kick #%d;gm_pub_join %d %d %d", get_user_userid(bot), id, get_user_userid(id), team)
+	return true
 }
 
 // jointeam <1 T, 2 CT, 5 auto, 6 spectator>
 public cmd_jointeam(id)
 {
+	if (g_Rejoin[id])
+		return PLUGIN_CONTINUE
 	new arg[4]
 	read_argv(1, arg, charsmax(arg))
 	new t = str_to_num(arg)
-	if (t == 1 || t == 2 || t == 5)
-		make_room(id, t)
+	if ((t == 1 || t == 2 || t == 5) && make_room(id, t))
+		return PLUGIN_HANDLED	// (put in again by gm_pub_join once the bot is gone)
 	else if (t == 6)
 		release_leaver(id)
 	return PLUGIN_CONTINUE
@@ -2560,11 +2568,32 @@ public cmd_jointeam(id)
 // the old team menu: 1 T, 2 CT, 5 auto, 6 spectator (keys from 0)
 public menu_team(id, key)
 {
-	if (key == 0 || key == 1 || key == 4)
-		make_room(id, key == 4 ? 5 : key + 1)
+	if (g_Rejoin[id])
+		return PLUGIN_CONTINUE
+	if ((key == 0 || key == 1 || key == 4) && make_room(id, key == 4 ? 5 : key + 1))
+		return PLUGIN_HANDLED
 	else if (key == 5)
 		release_leaver(id)
 	return PLUGIN_CONTINUE
+}
+
+// gm_pub_join <id> <userid> <team>: a team choice held back while a bot left for the person
+// (make_room), put in again now that the kick before it in the queue has run
+public srv_pub_join()
+{
+	new a[8], b[16], c[4]
+	read_argv(1, a, charsmax(a))
+	read_argv(2, b, charsmax(b))
+	read_argv(3, c, charsmax(c))
+	new id = str_to_num(a)
+	if (id < 1 || id > MaxClients || !is_user_connected(id) || get_user_userid(id) != str_to_num(b))
+		return PLUGIN_HANDLED
+	if (get_user_team(id) == 1 || get_user_team(id) == 2)
+		return PLUGIN_HANDLED
+	g_Rejoin[id] = true
+	engclient_cmd(id, "jointeam", c)
+	g_Rejoin[id] = false
+	return PLUGIN_HANDLED
 }
 
 // ---------------------------------------------------------------------------

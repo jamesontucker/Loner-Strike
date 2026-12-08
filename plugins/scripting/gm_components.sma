@@ -29,6 +29,7 @@
 #include <ls_lang>
 #include <amxmisc>
 #include <fakemeta>
+#include <ls_cmd> /* ls_brain_now: the brain asked without running the command queue */
 #include <hamsandwich>
 #include <cstrike>
 #include <fun>
@@ -13666,9 +13667,15 @@ stock turret_spawn(owner, const Float:o[3], Float:yaw)
 	new extra[48];
 	if (g_turHealth > 0)
 		formatex(extra, charsmax(extra), " health=%d", g_turHealth);
+	if (!ls_brain_direct())
+	{
+		log_amx("Turret: needs a brain with ls_cmd (1.2.x map change fix) - not spawned");
+		return 0;
+	}
 	set_cvar_num("ls_creature_last", 0);
-	server_cmd("ls_creature spawn %s %.0f %.0f %.0f %.0f friendly=1 owner=%d%s", g_turType, o[0], o[1], o[2], yaw, owner, extra);
-	server_exec();
+	/* through ls_cmd: running the command queue here could run a map change inside this call (ls_cmd.inc) */
+	if (!ls_brain_now("ls_creature spawn %s %.0f %.0f %.0f %.0f friendly=1 owner=%d%s", g_turType, o[0], o[1], o[2], yaw, owner, extra))
+		return 0;
 	new e = get_cvar_num("ls_creature_last");
 	if (e <= 0 || !pev_valid(e))
 	{

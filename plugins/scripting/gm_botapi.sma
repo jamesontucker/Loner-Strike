@@ -28,6 +28,7 @@
 */
 
 #include <amxmodx>
+#include <ls_cmd>
 #include <fakemeta>
 #include <cstrike>
 
@@ -203,14 +204,17 @@ Float:secs_arg(Float:secs)
 	return secs < 0.0 ? -1.0 : secs
 }
 
-// The bot's state from the brain: true and its fields (ls_bot query, read back at once)
+// The bot's state from the brain: true and its fields (ls_bot query, read back at once). Asked
+// through ls_cmd, never the command queue (ls_cmd.inc: running the queue here could run a map
+// change inside this native). No answer from a brain without ls_cmd, or while the map changes.
 bool:query(bot, out[], len)
 {
 	out[0] = EOS
 	if (!ours(bot) || !g_pQuery)
 		return false
-	server_cmd("ls_bot %d query", bot)
-	server_exec()
+	set_pcvar_string(g_pQuery, "")
+	if (!ls_brain_now("ls_bot %d query", bot))
+		return false
 	get_pcvar_string(g_pQuery, out, len)
 	return out[0] != EOS
 }

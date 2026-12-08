@@ -331,7 +331,8 @@ public plugin_init()
         
 	if( file_exists( kreedz_cfg ) )
 	{
-		server_exec()
+		// Loner-Strike: no server_exec() before the exec (running the whole queue here can run a map change
+		// waiting in it inside this call); the exec is queued as before
 		server_cmd("exec %s",kreedz_cfg)
 	}
 	

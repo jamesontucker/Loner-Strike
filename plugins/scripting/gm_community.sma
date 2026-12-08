@@ -33,6 +33,7 @@
 */
 
 #include <amxmodx>
+#include <ls_cmd>
 #include <ls_lang>
 #include <amxmisc>
 #include <cstrike>
@@ -194,11 +195,12 @@ load_settings(bool:now = true)
 	formatex(path, charsmax(path), "%s/community.cfg", g_DataDir)
 	if (file_exists(path))
 	{
-	// at map start the exec just goes in the queue: running the queue then could also
-	// run a map change someone queued, in the middle of this map starting
-		server_cmd("exec ^"%s^"", path)
+	// at map start the exec just goes in the queue; on a reload the cvars are set now (ls_apply_cfg).
+	// Never server_exec: running the queue could run a map change waiting in it inside this call
 		if (now)
-			server_exec()
+			ls_apply_cfg(path)
+		else
+			server_cmd("exec ^"%s^"", path)
 	}
 	load_words()
 }

@@ -39,6 +39,7 @@
 #pragma dynamic 8192 // just a little bit extra, not too much
 
 #include <amxmodx>
+#include <ls_cmd> // Loner-Strike: ls_apply_cfg - a .cfg applied without server_exec (the map change crash)
 #include <amxmisc>
 #include <fakemeta>
 #include <fakemeta_util>
@@ -9026,8 +9027,9 @@ stock exec_gg_config_file(teamplay=0,allowToggling=0)
 	get_gg_config_file(teamplay,cfgFile,63);
 	if(cfgFile[0] && file_exists(cfgFile))
 	{
-		server_cmd("exec ^"%s^"",cfgFile);
-		server_exec();
+		// Loner-Strike: was exec + server_exec(). Running the whole command queue here can run a map change
+		// waiting in it inside this call and crash the server when it returns; the cfg's cvars are set now instead
+		ls_apply_cfg(cfgFile);
 	}
 	
 	// remember old values of gg_enabled and gg_teamplay if toggling is not allowed.

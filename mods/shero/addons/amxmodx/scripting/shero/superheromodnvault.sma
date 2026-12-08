@@ -377,6 +377,7 @@
 #define SHCORE
 
 #include <amxmodx>
+#include <ls_cmd> // Loner-Strike: ls_apply_cfg - a .cfg applied without server_exec (the map change crash)
 #include <amxmisc>
 #include <superheromod>
 #include <sh_botsupport>	// CZ patch: bot helpers (sh_get_held_weapon)
@@ -917,10 +918,9 @@ loadConfig()
 		++count
 		log_amx("Exec: (%d) Loading shconfig.cfg (message should be seen twice)", count)
 
-		server_cmd("exec %s", gSHConfig)
-
-		//Force the server to flush the exec buffer
-		server_exec()
+		// Loner-Strike: was exec + server_exec(). Running the whole command queue here can run a map change
+		// waiting in it inside this call and crash the server when it returns; the cfg's cvars are set now instead
+		ls_apply_cfg(gSHConfig)
 
 		//Note: I do not believe this is an issue anymore disabling until known otherwise - vittu
 		//Exec the config again due to issues with it not loading all the time
