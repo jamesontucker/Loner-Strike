@@ -17589,7 +17589,7 @@ orders_heard(id, const line[])
 	g_TrIntents[0] = 0
 	new bool:took = line[0] && orders_take(id, line)
 	if (g_Tracing && took)
-		server_print("[bc] orders took %s", g_TrIntents[0] ? g_TrIntents : "later")
+		server_print("[bc] orders took %s", g_TrIntents[0] ? g_TrIntents : equal(line, "?") ? "unknown" : "later")
 	g_Tracing = false
 	if (!took)
 	{
