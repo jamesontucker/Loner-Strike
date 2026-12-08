@@ -91,7 +91,8 @@ test("Class Studio: everything can be read, on every tab", async ({ page }) => {
   const tank = page.getByRole("option", { name: /Tank/ });
   if (!(await tank.isVisible())) await page.locator(".cl-switch").click();
   await tank.click();
-  await page.getByRole("button", { name: "Change how Deathmatch gives out classes" }).click();
+  await sheet("its modes", () => page.getByRole("button", { name: "Add to modes…" }).first().click());
+  await page.locator(".tl-head").getByRole("button", { name: "Modes", exact: true }).click();
   await expect(page.getByTestId("studio-modes")).toBeVisible();
   await look(page, "Modes");
   await sheet("add to a mode", () => page.getByRole("button", { name: "Add classes…" }).click());

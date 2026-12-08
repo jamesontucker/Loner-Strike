@@ -10,5 +10,8 @@
 .ps-row small { color: var(--bone-faint); font-size: 13px; }
 .ps-tune { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; }
 .ps-tune :is(select, input) { font-size: 13px; padding-block: 3px; }
-.ps-tune input { width: 76px; }
+.ps-tune input, .ps-sheet .ps-tune .search { flex: none; width: 76px; }
 .ps-sheet .row { margin: 0; }
+/* Add to modes…: a checked mode's settings under it */
+.ps-modes .ps-row > .ps-tune { flex: 1 0 100%; padding: 0 0 8px 28px; }
+.ps-modes .ps-row > .ps-tune .cs-warning { color: var(--warn); }

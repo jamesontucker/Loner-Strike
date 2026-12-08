@@ -8,7 +8,7 @@
 .content:has(.cl-box) { padding-bottom: 0; }
 .cl-grid { display: grid; grid-template-columns: clamp(188px, 18cqw, 212px) minmax(0, 1fr) clamp(344px, 35cqw, 400px); grid-template-rows: auto 1fr; gap: 12px 14px; align-items: start; }
 .cl-side { grid-row: 1 / 3; position: sticky; top: 8px; max-height: max(340px, var(--cl-room, 80vh)); overflow: auto; padding: 10px; display: grid; gap: 10px; min-width: 0; }
-.cl-head { grid-column: 2 / 4; display: flex; align-items: center; gap: 6px 14px; min-width: 0; }
+.cl-head { grid-column: 2 / 4; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; min-width: 0; }
 .cl-grid > .cl-first { grid-column: 2 / 4; }
 .cl-stage { grid-column: 2; position: sticky; top: 8px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .cl-edit { grid-column: 3; min-width: 0; }
@@ -33,6 +33,8 @@
 /* ---- the line over it: which class, where it's on, play it ---- */
 .cl-head h3 { margin: 0; min-width: 0; font-size: 22px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cl-state { flex: 0 1 auto; min-width: 0; cursor: pointer; overflow: hidden; text-overflow: ellipsis; }
+.cl-head > .sk-item { flex: 1 0 100%; max-width: 100%; order: 9; }
+.cl-addto { white-space: nowrap; }
 .cl-acts { flex: none; display: flex; gap: 8px; margin-inline-start: auto; }
 .cl-playit { display: inline-flex; align-items: center; gap: 7px; min-width: 104px; justify-content: center; white-space: nowrap; }
 .cl-playit svg { vertical-align: -2px; margin-inline-end: 3px; }
@@ -42,7 +44,7 @@
 .cl-switch .cl-face { width: 32px; flex: none; }
 
 /* ---- the class itself ---- */
-.cl-view { position: relative; min-width: 0; height: clamp(280px, calc(var(--cl-room, 80vh) - 48px), 760px); border-radius: 3px; overflow: hidden; background: var(--cl-stage); box-shadow: var(--sunken); display: grid; grid-template-columns: minmax(0, 1fr); }
+.cl-view { position: relative; min-width: 0; height: clamp(280px, calc(var(--cl-room, 80vh) - 84px), 760px); border-radius: 3px; overflow: hidden; background: var(--cl-stage); box-shadow: var(--sunken); display: grid; grid-template-columns: minmax(0, 1fr); }
 .cl-view .cl-range, .cl-view .rg-view { position: absolute; inset: 0; width: auto; height: auto; min-height: 0; max-height: none; aspect-ratio: auto; border-radius: 0; }
 .cl-view > .cs-preview { align-content: start; overflow: auto; }
 .cl-view .cs-preview-view { height: auto; min-height: 260px; }
@@ -137,9 +139,6 @@
 .cl-loadout { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .cl-loadout li { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 6px 6px 12px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; min-width: 0; }
 .cl-loadout li > :first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.cl-on li > span { display: grid; }
-.cl-on small { font-size: 13px; line-height: 1.3; color: var(--bone-faint); }
-.cl-on small.cs-warning { color: var(--warn); }
 .cl-x { flex: none; width: 30px; height: 30px; border: 0; border-radius: 2px; background: none; color: var(--bone-dim); font: inherit; font-size: 19px; line-height: 1; cursor: pointer; }
 .cl-x:hover { color: var(--danger); background: var(--panel-2); }
 .cl-x:focus-visible { outline: 2px solid var(--signal); }
@@ -223,7 +222,6 @@
   .cl-side, .cl-stage { position: static; max-height: none; }
   .cl-head { flex-wrap: wrap; }
   .cl-switch { flex: 1 1 90px; }
-  .cl-more-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .cl-new-too { order: 4; margin-inline-start: auto; }
 
   .cl-switch > span[aria-hidden]:not(.cl-face) { margin-inline-start: auto; }
