@@ -1040,3 +1040,10 @@ the way behind the humans - a floor only a trigger breaks (a bridge), a door sta
 only once every living human is past it by the walk left and none is on it (`bot_ls_ze_shut`), never as an opener ahead.
 With humans strung out it seldom fires: the bridge was blown once with all over it. A door drawn hidden and flagged
 "starts open" (the nuke room) starts shut: told apart by where it stands.
+
+Follow-up (brain d5bf8feb): the nav remade with `RAMPS=0 DROP="-400,2105,320,-80,2160,420"` (no "beam" strips: on this
+map they were wall slopes and kerbs that steered the spawn's humans into dead ends; the corner pocket left out); humans
+top up their clip whenever no zombie is close, spread out at a ladder's top and hold its foot for the others; the
+switch that shuts the way behind is waited at for close stragglers (25 s), train doors (the barracks) count. 6 escapes
+in 7 untouched rounds, as the build before them. A crash on a map load (freed nav areas read by the ride index before
+its re-read, ze_jurassicpark4 on Windows) fixed: rides, map I/O and deathrun answer only for the nav they read.
