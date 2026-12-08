@@ -14,7 +14,7 @@ enum
 	PL_MOVE, PL_ATTEND, PL_TURN, PL_POINT, PL_WATCH, PL_PICKUP, PL_GETBOMB, PL_GUARDBOMB,
 	// fun
 	PL_FUN, PL_COPY, PL_STATUE, PL_VIP, PL_SURROUND, PL_CHASE, PL_RUNAWAY, PL_MARCH, PL_MOONWALK, PL_TOWER, PL_LIGHT_ON, PL_LIGHT_OFF, PL_DISCO, PL_TBAG,
-	PL_NADEPARTY, PL_REDGAME, PL_RED, PL_GREEN, PL_SAY, PL_RATE,
+	PL_NADEPARTY, PL_REDGAME, PL_RED, PL_GREEN, PL_SAY, PL_STRAT, PL_WALL, PL_STATUES, PL_COPYBOT, PL_RATE,
 	// (PL_BUYGUN + the weapon's number)
 	PL_BUYGUN = 150
 }
@@ -29,3 +29,5 @@ new g_PlFor[33], bool:g_PlGo[33], Float:g_PlAttend[33], g_LastHurt[33], Float:g_
 // what a bot asked back ("where?", "who?"), and the line it was about
 enum { ASK_NONE, ASK_WHERE, ASK_WHO }
 new g_AskWait[33], g_AskLine[33][128], Float:g_AskWaitAt[33]
+// a crouch or a hop kept up whatever else it does (a silly strat), the round's strat
+new Float:g_DuckUntil[33], Float:g_HopUntil[33], g_Strat = -1, g_StratBy, g_StratRound, g_StratTeam, bool:g_StratDance, bool:g_StratKnife, bool:g_RedLook

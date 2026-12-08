@@ -13,14 +13,14 @@
 // the whole of it ("=move"). On what's said and on what order_plain leaves of it
 new const CASUAL[][] =
 {
-	"be quiet,quiet down,walk quietly,move quietly,stay quiet,no footsteps,stop running,shift walk,slow walk,dont run,=walk,=walk now,=sneak,=quiet,=shh,=no running,=everyone walk,=walk everyone,=shift",
-	"=run,=hurry,=hurry up,=faster,=move faster,=go faster,=sprint,=run now,=speed up,=quick,=stop walking,move your ass,pick up the pace",
-	"give me space,give me some space,give me room,give me some room,spread out,dont stack,stop stacking,dont bunch up,stop bunching,not so close,too close to me,split up a bit",
-	"hold fire,hold your fire,cease fire,dont shoot,dont fire,stop shooting,stop firing,weapons hold",
+	"stop making noise,making noise,less noise,too loud,too much noise,be quiet,quiet down,walk quietly,move quietly,stay quiet,no footsteps,stop running,shift walk,slow walk,dont run,=walk,=walk now,=sneak,=quiet,=shh,=no running,=everyone walk,=walk everyone,=shift",
+	"=run,=hurry,=hurry up,=faster,=move faster,=go faster,=sprint,=run now,=speed up,=quick,=come on faster,=stop walking,move your,move your ass,pick up the pace",
+	"give me space,give me some space,give me room,give me some room,spread out,dont stack,stop stacking,dont bunch up,stop bunching,not so close,crowding me,in my face,on top of me,back off me,too close to me,split up a bit",
+	"hold fire,hold your fire,cease fire,dont shoot,nobody shoot,no one shoot,dont fire,stop shooting,stop firing,weapons hold",
 	"open fire,weapons free,fire at will,you can shoot,free to shoot,start shooting",
-	"stay alive,save your gun,save that gun,keep that gun,keep your gun,save the awp,save your awp,hide and save,dont die,everybody hide,everyone hide,go hide,play it safe,hide somewhere,save your life,=hide,=save it",
+	"hide and survive,survive,stay alive,save your gun,save that gun,keep that gun,keep your gun,save the awp,save your awp,hide and save,dont die,everybody hide,everyone hide,go hide,play it safe,hide somewhere,save your life,=hide,=save it",
 	"kill him,get him,shoot him,focus him,take him out,kill that guy,get that guy,kill that one,focus that guy,=kill,=focus,=get,=kill them,=attack him",
-	"leave him,he is mine,hes mine,that ones mine,dont kill him,let me have him,let me get him,leave him to me,leave them to me,dont shoot him",
+	"leave him,he is mine,hes mine,that ones mine,dont kill him,let me have him,let me get him,leave him to me,leave them to me,dont shoot him,all mine,ill handle him,i got him,ill get him",
 	"let me clutch,let me do it,let me solo,let me try,stay back let me",
 	"knife him,knife them,knife that guy,stab him,stab them",
 	"=protect,=guard,=defend,=escort,=bodyguard",
@@ -29,7 +29,7 @@ new const CASUAL[][] =
 	"buy armor,buy armour,buy kevlar,buy vest,buy a vest,get armor,get kevlar,buy a helmet,buy helmet",
 	"buy a kit,buy kit,buy kits,get a kit,buy a defuse kit,buy a defuser,buy defuser,get a defuser,buy the kit",
 	"dont buy an awp,dont buy awp,dont awp,no awps,no awp,stop awping,dont buy the awp,no more awps",
-	"switch to your pistol,switch to pistol,use your pistol,pull out your pistol,take out your pistol,get your pistol out,pistols out,use pistols,use your deagle,switch to your deagle,use your sidearm",
+	"your pistol out,go pistol,go pistols,switch to your pistol,switch to pistol,use your pistol,pull out your pistol,take out your pistol,get your pistol out,pistols out,use pistols,use your deagle,switch to your deagle,use your sidearm",
 	"switch to your rifle,use your rifle,use your ak,use your m4,take out your rifle,pull out your rifle",
 	"switch to your awp,use your awp,take out your awp,pull out your awp,use your sniper,switch to your sniper,use your scout,switch to awp",
 	"use your shotgun,switch to your shotgun,take out your shotgun,pull out your shotgun",
@@ -39,15 +39,15 @@ new const CASUAL[][] =
 	"stay behind me,hide behind me,get behind me,keep behind me,stand behind me",
 	"leave the bomb,forget the bomb,dont pick up the bomb,leave the bomb there,dont touch the bomb",
 	"dont plant,dont plant yet,wait to plant,not yet dont plant,hold off planting",
-	"out of my way,out of the way,blocking me,block me,youre in my way,you are in my way,in my way,let me through,let me past,let me by,move over,step aside,scoot over,stop blocking,=move,=move it,=move move,=scoot",
-	"go first,take point,lead the way,you lead,on point,walk ahead,go ahead of me,walk in front,go in front,after you,lead us,show the way",
-	"watch that,watch there,watch the door,watch left,watch right,watch the left,watch the right,hold that angle,hold this angle,cover that,cover the door,aim at that,eye on that,eyes on that,watch over there,watch my left,watch my right,watch the window,watch the corner,watch the stairs,hold that door",
-	"pick up that,pick that up,grab that gun,grab that awp,take that gun,pick up the gun,pick up this,grab the gun,grab that,get that gun,pick up the awp,pick up the ak,pick up the m4,grab the awp,pick it up,take this gun,pick up a gun,pick up your gun",
+	"out of my way,out of the way,blocking me,get past you,get past,get by you,get through you,block me,youre in my way,you are in my way,in my way,let me through,let me past,let me by,move over,step aside,scoot over,stop blocking,=move,=move it,=move move,=scoot",
+	"go first,take point,lead the way,you lead,on point,walk ahead,go ahead of me,walk in front,go in front,after you,ladies first,lead us,show the way",
+	"eyes on that,eyes on the door,aim at that,cover that door,that door covered,that covered,keep watching that,watch that,watch there,watch the door,watch left,watch right,watch the left,watch the right,hold that angle,hold this angle,cover that,cover the door,aim at that,eye on that,eyes on that,watch over there,watch my left,watch my right,watch the window,watch the corner,watch the stairs,hold that door",
+	"that gun off,gun off the floor,gun off the ground,pick up that,pick that up,grab that gun,grab that awp,take that gun,pick up the gun,pick up this,grab the gun,grab that,get that gun,pick up the awp,pick up the ak,pick up the m4,grab the awp,pick it up,take this gun,pick up a gun,pick up your gun",
 	"pick up the bomb,pick up bomb,get the bomb,grab the bomb,take the bomb,pick up the c4,get the c4,grab the c4,someone get bomb",
 	"guard the bomb,watch the bomb,defend the bomb,cover the bomb,stay with the bomb,protect the bomb,stay on the bomb,sit on the bomb",
-	"copy me,copy what i do,do what i do,do as i do,mimic me,mirror me,imitate me,be my shadow,do everything i do,follow my moves",
+	"copy me,copy what i do,mimic my,copy my,mirror my,imitate my,do my moves,do what i do,do as i do,mimic me,mirror me,imitate me,be my shadow,do everything i do,follow my moves",
 	"like a statue,like statues,be a statue,be statues,play dead,mannequin challenge,pretend youre a statue",
-	"like a vip,like the president,be my bodyguard,be my bodyguards,form a ring around me,circle of protection,protect me like,guard me like,bodyguards around me,surround me",
+	"like a vip,like the president,form up around me,form up on me,get around me,all around me,be my bodyguard,be my bodyguards,form a ring around me,circle of protection,protect me like,guard me like,bodyguards around me,surround me",
 	"surround him,surround them,surround that,box him in,circle him",
 	"chase me,catch me,come get me,run after me,try to catch me",
 	"run from me,run away from me,run away,get away from me,flee",
@@ -67,12 +67,45 @@ new const CASUAL[][] =
 	"he is defusing,hes defusing,they are defusing,stop the defuse,hes on the bomb,he is on the bomb,he is planting,they are planting,hes planting,stop the plant",
 	"behind you,turn around,look behind you,on your six,on your back,watch your back",
 	"=attention,attention everyone,listen up,eyes on me",
+	"strat roulette,dumb strat,stupid strat,silly strat,random strat,crazy strat,give us a strat,give me a strat,pick a strat",
+	"human wall,make a wall,form a wall,build a wall,wall of bots,block that door,block the door,block that,block it off,block the way",
+	"freeze when i look,statues game,play statues,weeping angel,weeping angels,dont move when i look,stop when i look",
+	"=copy,=mimic,=imitate",
 	"rate my shot,rate that,rate my aim,how was that shot,rate that shot,rate my play"
 }
 new const CASUAL_PL[] = { PL_WALK, PL_RUN, PL_SPACE, PL_HOLDFIRE, PL_FREEFIRE, PL_SAVE, PL_KILL, PL_LEAVEHIM, PL_CLUTCH, PL_KNIFEHIM, PL_PROTECT, PL_SIL_ON, PL_SIL_OFF,
 	PL_ARMOR, PL_KIT, PL_NOAWP, PL_PISTOL, PL_RIFLE, PL_SNIPER, PL_SHOTGUN, PL_SMG, PL_PRIMARY, PL_WAITFLASH, PL_BEHIND, PL_LEAVEBOMB, PL_NOPLANT, PL_MOVE, PL_POINT, PL_WATCH,
 	PL_PICKUP, PL_GETBOMB, PL_GUARDBOMB, PL_COPY, PL_STATUE, PL_VIP, PL_SURROUND, PL_CHASE, PL_RUNAWAY, PL_MARCH, PL_MOONWALK, PL_TOWER, PL_LIGHT_ON, PL_LIGHT_OFF,
-	PL_DISCO, PL_TBAG, PL_NADEPARTY, PL_REDGAME, PL_RED, PL_GREEN, PL_WAITGO, PL_HURT, PL_STOPDEF, PL_TURN, PL_ATTEND, PL_RATE }
+	PL_DISCO, PL_TBAG, PL_NADEPARTY, PL_REDGAME, PL_RED, PL_GREEN, PL_WAITGO, PL_HURT, PL_STOPDEF, PL_TURN, PL_ATTEND, PL_STRAT, PL_WALL, PL_STATUES, PL_COPYBOT, PL_RATE }
+
+// Team talk and what it comes to: "phrases>order", "=" for the whole clause
+new const SYNONYM[][] =
+{
+	"anchor,hold it down,hold it there,lock it down,stay and hold>hold here",
+	"=lurk,go lurk,you lurk,lurk around>flank",
+	"bait for me,draw them out,be the bait,go bait,bait them>lead the way",
+	"crossfire with me,set up a crossfire,play off me,crossfire>watch that",
+	"=execute,execute now,hit it now,hit the site,=hit it,hit site now>rush the bomb site",
+	"=retake,retake it,lets retake,retake the site>go to the bomb site",
+	"group up first,=regroup,regroup on me,group up>come here",
+	"=default,play default,play it slow,play slow,play for picks,play picks,lets default>walk quietly",
+	"play contact,=contact,contact play,go quiet until,quiet until they see>walk quietly",
+	"push up,take map control,get map control,take control,move up,keep pushing>push with me",
+	"dry peek,jiggle that,jiggle it,shoulder that,shoulder peek,shoulder it,jiggle peek>peek that",
+	"popflash over,pop flash over,flash over this,flash over that,popflash this>flash for me",
+	"prefire it,prefire that,wallbang that,spam that,shoot through that>shoot that",
+	"off angle,off angles,play off angles>spread out",
+	"exit frags,go for exits,exit frag,just save,play for exits>save your gun",
+	"play the bomb,play for time,play time,play off the bomb,stall them>guard the bomb",
+	"you cover that side,cover your side,watch your side>hold here",
+	"entry for me,you entry,be entry,entry frag>lead the way",
+	"stick with the bomb,go with the bomb>guard the bomb",
+	"spray war,spray wars,tag the wall,tag this wall>spray here",
+	"jump scare,jumpscare,scare them,scare whoever>hide somewhere",
+	"be a decoy,=decoy,distract them,be the distraction>lead the way",
+	"sneak up and knife,follow him and knife,sneak up on him>knife him",
+	"do the wave,mexican wave>crouch spam"
+}
 
 // One of a comma list is in a clause ("=" in front: is the clause)
 bool:casual_in(const c[], const list[])
@@ -102,18 +135,79 @@ bool:casual_in(const c[], const list[])
 	return false
 }
 
+// The tables' phrases, split up once: each, the row it's from, the whole clause or anywhere in it
+new Array:g_CasText, Array:g_CasRow, Array:g_SynText, Array:g_SynRow
+
+casual_split(const list[], row, Array:text, Array:rows)
+{
+	new item[40], i, k
+	for (;;)
+	{
+		k = 0
+		while (list[i] && list[i] != ',' && list[i] != '>')
+		{
+			if (k < charsmax(item))
+				item[k++] = list[i]
+			i++
+		}
+		item[k] = 0
+		if (k)
+		{
+			ArrayPushString(text, item)
+			ArrayPushCell(rows, row)
+		}
+		if (list[i] != ',')
+			return
+		i++
+	}
+}
+
+casual_load()
+{
+	if (g_CasText)
+		return
+	g_CasText = ArrayCreate(40, 512)
+	g_CasRow = ArrayCreate(1, 512)
+	g_SynText = ArrayCreate(40, 128)
+	g_SynRow = ArrayCreate(1, 128)
+	for (new i = 0; i < sizeof CASUAL; i++)
+		casual_split(CASUAL[i], i, g_CasText, g_CasRow)
+	for (new i = 0; i < sizeof SYNONYM; i++)
+		casual_split(SYNONYM[i], i, g_SynText, g_SynRow)
+}
+
+// The next row (after `from` phrases) one of whose phrases is in either text; -1 none
+casual_find(const c[], const plain[], Array:text, Array:rows, &from)
+{
+	new item[40], n = ArraySize(text)
+	for (; from < n; from++)
+	{
+		ArrayGetString(text, from, item, charsmax(item))
+		new bool:hit
+		if (item[0] == '=')
+			hit = phrase_is(c, item[1]) || phrase_is(plain, item[1])
+		else
+			hit = (contain(c, item) != -1 && word_in(c, item)) || (contain(plain, item) != -1 && word_in(plain, item))
+		if (hit)
+			return ArrayGetCell(rows, from++)
+	}
+	return -1
+}
+
 // Told about, not told to: "i have to walk", "he was in my way", "they are running away", "why do you ..."
 bool:casual_not(const c[])
 {
 	// (a callout to act on: "he is low", "theyre defusing")
 	static const ACT[][] = { "defusing", "planting", "he is low", "they are low", "he is lit", "he is one", "one shot", "he is hurt", "he is weak", "almost dead", "finish him", "on the bomb" }
+	if (word_in(c, "hold off") || word_in(c, "dont plant"))
+		return false
 	if (any_in(c, ACT, sizeof ACT) && !word_in(c, "im") && !word_in(c, "i am") && !word_in(c, "i was"))
 		return false
-	if (about_past(c) && !word_in(c, "he is mine") && !word_in(c, "what i do") && !word_in(c, "how was that") && !word_in(c, "they"))
+	if (about_past(c) && !word_in(c, "when i look") && !word_in(c, "he is all") && !word_in(c, "ill handle") && !word_in(c, "he is mine") && !word_in(c, "what i do") && !word_in(c, "how was that") && !word_in(c, "they"))
 		return true
 	static const NOT[][] = { "i have to", "i had", "i need to", "im going", "i am", "i will", "i want to", "i cant", "im gonna", "nice", "if i", "if you", "when i", "because", "you look", "look like", "i got", "i love", "i hate", "i like", "used to" }
 	// ("after i flash" is one; "i need you to" isn't about themself)
-	return any_in(c, NOT, sizeof NOT) && !word_in(c, "flash")
+	return any_in(c, NOT, sizeof NOT) && !word_in(c, "flash") && !word_in(c, "when i look")
 }
 
 casual_intent(id, const c[], const plain[], &arg)
@@ -124,7 +218,7 @@ casual_intent(id, const c[], const plain[], &arg)
 	new bool:q = contain(c, "?") != -1
 	new bool:conga = contain(g_ParseMsg, "conga") != -1
 	// "say ... in all chat"
-	if (lead_word(plain, "say") && w >= 2 && (word_in(c, "chat") || word_in(c, "to them") || word_in(c, "to everyone") || word_in(c, "to the other team")) && !word_in(c, "something"))
+	if (lead_word(plain, "say") && w >= 2 && (word_in(c, "chat") || word_in(c, "to them") || word_in(c, "to everyone") || word_in(c, "to the other team")) && !word_in(c, "something") && !(word_in(c, "to everyone") && (word_in(c, "say hi") || word_in(c, "say hello"))))
 	{
 		arg = PL_SAY
 		return I_PLAY
@@ -160,11 +254,11 @@ casual_intent(id, const c[], const plain[], &arg)
 			return I_GOTO
 		}
 	}
-	for (new i = 0; i < sizeof CASUAL; i++)
+	casual_load()
+	new from, row
+	while ((row = casual_find(c, plain, g_CasText, g_CasRow, from)) >= 0)
 	{
-		new pl = CASUAL_PL[i]
-		if (!casual_in(c, CASUAL[i]) && !casual_in(plain, CASUAL[i]))
-			continue
+		new pl = CASUAL_PL[row]
 		// (asked about, not told: "watch that?"; the rating is a question)
 		if (q && pl != PL_RATE && !word_in(c, "can you") && !word_in(c, "could you") && !word_in(c, "can someone") && !word_in(c, "could someone") && !word_in(c, "can you guys") && !word_in(c, "will you"))
 			continue
@@ -176,11 +270,11 @@ casual_intent(id, const c[], const plain[], &arg)
 		// ("kill", "get": only someone named, or him)
 		if (pl == PL_KILL && w <= 1 && !casual_foe(id))
 			continue
-		if (pl == PL_PROTECT && !casual_friend(id))
+		if ((pl == PL_PROTECT || pl == PL_COPYBOT) && !casual_friend(id))
 			continue
-		if ((pl == PL_RED || pl == PL_GREEN) && g_RedBy != id)
+		if ((pl == PL_RED || pl == PL_GREEN) && (!g_RedBy || g_RedBy != id))
 			continue
-		if (pl == PL_RUN && w <= 2 && g_RedBy == id)
+		if (pl == PL_RUN && w <= 2 && g_RedBy && g_RedBy == id)
 			continue
 		arg = pl
 		return I_PLAY
@@ -198,7 +292,7 @@ casual_intent(id, const c[], const plain[], &arg)
 		}
 	}
 	// "save" said well into the round: hide, keep the gun (in freeze time it's the buying)
-	if (phrase_is(plain, "save") && !g_Freeze && get_gametime() - g_RoundLiveAt > 25.0)
+	if (phrase_is(plain, "save") && is_user_alive(id) && !g_Freeze && get_gametime() - g_RoundLiveAt > 25.0)
 	{
 		arg = PL_SAVE
 		return I_PLAY
@@ -281,6 +375,7 @@ bool:play_ok(b, id, bool:dead = false)
 Float:play_heard(id, to, what, bool:team, Float:extra)
 {
 	new t = get_user_team(id)
+	g_NoShare = false
 	if (teams_off() || (t != 1 && t != 2) || g_SteeredMode || !puppets_ok())
 		return -1.0
 	if (what == PL_SAY)
@@ -292,8 +387,10 @@ Float:play_heard(id, to, what, bool:team, Float:extra)
 			answer_soon(b, "r_rate", id, team, extra)
 		return 1.5
 	}
-	if (what == PL_RED || what == PL_GREEN || what == PL_REDGAME)
+	if (what == PL_RED || what == PL_GREEN || what == PL_REDGAME || what == PL_STATUES)
 		return red_heard(id, what, extra)
+	if (what == PL_STRAT)
+		return strat_heard(id, extra)
 	if (what == PL_MARCH)
 	{
 		new Float:r = conga_heard(id, to, team, extra)
@@ -315,7 +412,7 @@ Float:play_heard(id, to, what, bool:team, Float:extra)
 			return 1.5
 		}
 	}
-	new vip = what == PL_PROTECT ? casual_friend(id) : what == PL_SURROUND ? foe : id
+	new vip = (what == PL_PROTECT || what == PL_COPYBOT) ? casual_friend(id) : what == PL_SURROUND ? foe : id
 	if (to == vip)
 		to = 0
 	new bool:buy = what >= PL_BUYGUN || what == PL_ARMOR || what == PL_KIT || what == PL_NOAWP
@@ -337,10 +434,10 @@ Float:play_heard(id, to, what, bool:team, Float:extra)
 		new done[33], nd, low[192]
 		copy(low, charsmax(low), g_HeardMsg)
 		new most = (what > PL_TEAM_END && what < PL_FUN) ? (what == PL_GUARDBOMB ? 2 : 1) : 31
-		if (what == PL_COPY || what == PL_VIP || what == PL_CHASE || what == PL_RUNAWAY || what == PL_STATUE || what == PL_DISCO)
+		if (what == PL_COPY || what == PL_COPYBOT || what == PL_VIP || what == PL_CHASE || what == PL_RUNAWAY || what == PL_STATUE || what == PL_DISCO)
 			most = 31
 		else if (what > PL_FUN && what < PL_BUYGUN && !team_asked(g_HeardMsg))
-			most = what == PL_TOWER ? 3 : what == PL_MOONWALK || what == PL_TBAG ? 1 : 31
+			most = what == PL_TOWER ? 3 : what == PL_WALL ? 5 : what == PL_MOONWALK || what == PL_TBAG ? 1 : 31
 		if (order_count(low))
 			most = order_count(low)
 		else if (two_said(low))
@@ -431,7 +528,7 @@ play_section(what, sec[], len)
 		case PL_POINT, PL_PICKUP, PL_GETBOMB, PL_GUARDBOMB, PL_KILL, PL_KNIFEHIM: copy(sec, len, "r_play_go")
 		case PL_MOVE, PL_SPACE: copy(sec, len, "r_play_move")
 		case PL_SAVE: copy(sec, len, "r_play_save")
-		case PL_COPY, PL_TOWER, PL_DISCO, PL_MOONWALK, PL_NADEPARTY, PL_SURROUND, PL_RUNAWAY: copy(sec, len, "r_play_fun")
+		case PL_COPY, PL_COPYBOT, PL_WALL, PL_TOWER, PL_DISCO, PL_MOONWALK, PL_NADEPARTY, PL_SURROUND, PL_RUNAWAY: copy(sec, len, "r_play_fun")
 		case PL_ARMOR, PL_KIT, PL_NOAWP: copy(sec, len, "r_nade_buy")
 		default: copy(sec, len, what >= PL_BUYGUN ? "r_nade_buy" : "r_req_ok")
 	}
@@ -649,6 +746,23 @@ play_do(b, id, what, who, nth)
 			watch_start(b)
 		}
 		case PL_COPY: copy_start(b, id)
+		case PL_COPYBOT: copy_start(b, who)
+		// side by side across where they're looking
+		case PL_WALL:
+		{
+			new Float:at[3], Float:n[3], label[16]
+			if (!req_target(id, SPOT_THERE, "", at, label, charsmax(label)) && !aim_point(id, at, n))
+				return
+			new Float:k = float((nth / 2) * ((nth & 1) ? 1 : -1)) * 46.0
+			p[0] = at[0] - fwd[1] * k
+			p[1] = at[1] + fwd[0] * k
+			p[2] = at[2] + 8.0
+			if (!walkable_near(p, at, g_ReqTo[b]))
+				g_ReqTo[b] = at
+			req_set(b, id, I_GOTO, SPOT_PLACE, "", true, false, false, 1)
+			req_do(b, id, I_GOTO, SPOT_PLACE)
+			watch_start(b)
+		}
 		case PL_STATUE:
 		{
 			g_StatueUntil[b] = play_until(15.0)
@@ -945,7 +1059,7 @@ casual_end(b)
 // "stop", "nvm", its death: everything off
 bool:casual_release(b)
 {
-	new bool:any = g_PlWalk[b] > 0.0 || g_PlCease[b] > 0.0 || g_CopyOf[b] || g_PlVip[b] || g_PlChase[b] || g_DiscoUntil[b] > 0.0 || g_StatueUntil[b] > get_gametime() || g_RedIn[b] || g_PlNoPlant[b] > get_gametime() || g_PlAttend[b] > get_gametime()
+	new bool:any = g_PlWalk[b] > 0.0 || g_PlCease[b] > 0.0 || g_CopyOf[b] || g_PlVip[b] || g_PlChase[b] || g_DiscoUntil[b] > 0.0 || g_StatueUntil[b] > get_gametime() || g_RedIn[b] || g_PlNoPlant[b] > get_gametime() || g_PlAttend[b] > get_gametime() || g_DuckUntil[b] > get_gametime() || g_HopUntil[b] > get_gametime()
 	walk_end(b)
 	cease_end(b)
 	copy_end(b)
@@ -957,7 +1071,7 @@ bool:casual_release(b)
 		server_cmd("ls_bot %d lookat 0 0 0 0", b)
 	}
 	g_PlAttend[b] = 0.0
-	g_PlNoPlant[b] = g_DiscoUntil[b] = 0.0
+	g_PlNoPlant[b] = g_DiscoUntil[b] = g_DuckUntil[b] = g_HopUntil[b] = 0.0
 	if (g_StatueUntil[b] > get_gametime() && is_user_alive(b))
 	{
 		server_cmd("ls_bot %d freeze 0", b)
@@ -1000,6 +1114,159 @@ public task_flash_go(tid)
 	}
 }
 
+// ---- strat roulette -------------------------------------------------------------------------
+// "strat roulette", "give us a dumb strat": a silly plan for the round, said by one of them and really
+// played. The line | what it has them do, a letter each:
+//   k knives till the first kill   p pistols   d deagles   h shotguns   s scouts   m spray guns
+//   c crouched   j hopping   w walking   q not a word   l flashlights   g every grenade
+//   b rush the nearest site   v round whoever asked   o all in one spot   t statues to start with
+//   n a conga line   x whoever's hit dances   u moonwalk out of spawn   y spread out
+new const STRATS[][] =
+{
+	"knives out till someone dies|kb", "everyone crouch walks, no exceptions|c", "you can only move if ur hopping|j", "buddy system, follow the guy in front|n",
+	"{asker} is the king, protect the king|v", "we all sit in one corner|o", "pistols only, like men|pb", "shotguns and a dream|hb", "smoke party then we go|gb",
+	"flashlights on, ghost hunters|lw", "silent round. not a word|qw", "whoever gets hit has to dance|xb", "deagles only, its high noon|dy", "scouts and bhops|sj",
+	"spray and pray, cheap guns|mb", "statues. first to move is a coward|t", "moonwalk out of spawn, fear us|u", "sneaky boys, crouch and whisper|cq", "the bunny army|jb",
+	"bodyguard mode, pistols only, very presidential|vp", "conga straight to site|nl", "knife crouch. maximum shame|kc", "hide and wait, boring is good|oq", "everyone spread out and make friends|yl"
+}
+
+strat_text(out[], len)
+{
+	new bar = contain(STRATS[g_Strat], "|"), name[32]
+	copy(out, min(bar, len), STRATS[g_Strat])
+	if (is_user_connected(g_StratBy))
+		short_name(g_StratBy, name, charsmax(name))
+	replace_string(out, len, "{asker}", name[0] ? name : "u")
+}
+
+Float:strat_heard(id, Float:extra)
+{
+	new pick, last = g_Strat
+	for (new tries = 0; tries < 20; tries++)
+	{
+		pick = random(sizeof STRATS)
+		new fx[8]
+		copy(fx, charsmax(fx), STRATS[pick][contain(STRATS[pick], "|") + 1])
+		// (guns to buy: only where they can be)
+		if (pick == last || (!g_BuyMode && (contain(fx, "d") != -1 || contain(fx, "h") != -1 || contain(fx, "s") != -1 || contain(fx, "m") != -1 || contain(fx, "g") != -1)))
+			continue
+		if (contain(fx, "b") != -1 && !g_SiteCount)
+			continue
+		break
+	}
+	g_Strat = pick
+	g_StratBy = id
+	g_StratTeam = get_user_team(id)
+	// (well into a round: the next one)
+	new bool:next = !g_Freeze && get_gametime() - g_RoundLiveAt > 20.0
+	g_StratRound = next ? g_Round + 1 : g_Round
+	new b = talker_mate(id), text[96]
+	if (b)
+	{
+		strat_text(text, charsmax(text))
+		if (next)
+			format(text, charsmax(text), "next round: %s", text)
+		queue(b, id, text, 1, true, extra + typing_time(text, 0.6, 1.2), "r_play_strat", true, true)
+		trace_add(g_TrReply, charsmax(g_TrReply), text)
+	}
+	if (!next)
+		set_task(1.0, "task_strat")
+	return 2.0
+}
+
+// (each round: the one picked for it, and last round's over)
+strat_round()
+{
+	if (g_Strat < 0)
+		return
+	if (g_Round > g_StratRound)
+	{
+		strat_end()
+		return
+	}
+	if (g_Round == g_StratRound)
+		set_task(1.5, "task_strat")
+}
+
+strat_end()
+{
+	g_Strat = -1
+	g_StratDance = g_StratKnife = false
+	for (new b = 1; b <= MaxClients; b++)
+		if (is_user_connected(b) && is_user_bot(b))
+		{
+			g_DuckUntil[b] = g_HopUntil[b] = 0.0
+			server_cmd("ls_bot %d weaponlock off", b)
+		}
+}
+
+public task_strat()
+{
+	new id = g_StratBy
+	if (g_Strat < 0 || g_Round != g_StratRound || !is_user_connected(id) || g_RoundOver)
+		return
+	new fx[8], Float:now = get_gametime(), Float:end = now + 100.0, n
+	copy(fx, charsmax(fx), STRATS[g_Strat][contain(STRATS[g_Strat], "|") + 1])
+	copy_hook()
+	new Float:spot[3], bool:have
+	for (new b = 1; b <= MaxClients; b++)
+	{
+		if (!play_ok(b, id) || get_user_team(b) != g_StratTeam)
+			continue
+		g_PlFor[b] = id
+		n++
+		for (new i = 0; fx[i]; i++)
+			switch (fx[i])
+			{
+				case 'k': { g_StratKnife = true; server_cmd("ls_bot %d knifeonly 60", b); }
+				case 'p': play_do(b, id, PL_PISTOL, 0, n)
+				case 'd': { play_wish(b, "deagle"); server_cmd("ls_bot %d weaponlock pistol 100", b); }
+				case 'h': { play_wish(b, "m3"); server_cmd("ls_bot %d weaponlock shotgun 100", b); }
+				case 's': { play_wish(b, "scout"); server_cmd("ls_bot %d weaponlock sniper 100", b); }
+				case 'm': { play_wish(b, g_StratTeam == 1 ? "mac10" : "tmp"); server_cmd("ls_bot %d weaponlock smg 100", b); }
+				case 'c': g_DuckUntil[b] = end
+				case 'j': g_HopUntil[b] = end
+				case 'w': g_PlWalk[b] = end
+				case 'q': g_ShutUntil[b] = end
+				case 'l': set_pev(b, pev_effects, pev(b, pev_effects) | EF_DIMLIGHT)
+				case 'g': play_do(b, id, PL_NADEPARTY, 0, n)
+				case 'v': play_do(b, id, PL_VIP, id, n)
+				case 't': play_do(b, id, PL_STATUE, id, n)
+				case 'u': play_do(b, id, PL_MOONWALK, id, n)
+				case 'y': play_do(b, id, PL_SPACE, id, n)
+				case 'x': g_StratDance = true
+				case 'o':
+				{
+					if (!have)
+						have = bool:spot_off(b, 500.0, spot)
+					if (have)
+					{
+						spread_spot(spot, g_ReqTo[b])
+						req_set(b, id, I_GOTO, SPOT_PLACE, "", true, false, false, 1)
+						req_do(b, id, I_GOTO, SPOT_PLACE)
+					}
+				}
+			}
+	}
+	if (contain(fx, "b") != -1)
+		radio_order(id, "everyone rush the bomb site")
+	if (contain(fx, "n") != -1)
+		conga_heard(id, 0, true, 0.0)
+	if (get_pcvar_num(g_pAskTest) >= 2)
+		server_print("[bc] strat %d ^"%s^" %d bots", g_Strat, STRATS[g_Strat], n)
+}
+
+// (the strat: knives till the first kill)
+casual_death()
+{
+	if (!g_StratKnife || g_Round != g_StratRound)
+		return
+	g_StratKnife = false
+	for (new b = 1; b <= MaxClients; b++)
+		if (is_user_connected(b) && is_user_bot(b) && get_user_team(b) == g_StratTeam)
+			server_cmd("ls_bot %d knifeonly 0", b)
+}
+
 // Hit while holding fire: that's over; and who they last hit ("he's low")
 casual_hurt(b)
 {
@@ -1011,6 +1278,13 @@ casual_hurt(b)
 	}
 	if (b >= 1 && b <= MaxClients && g_PlCease[b] > 0.0)
 		cease_end(b)
+	// (the strat: whoever's hit dances)
+	if (g_StratDance && b >= 1 && b <= MaxClients && g_Round == g_StratRound && is_user_bot(b) && is_user_alive(b) && get_user_team(b) == g_StratTeam)
+	{
+		hops(b, 4)
+		g_CrazyKind[b] = 31
+		crazy_steps(b)
+	}
 }
 
 // ---- copy me ----------------------------------------------------------------------------------
@@ -1057,7 +1331,8 @@ public fw_copy_cmd(id, uc, seed)
 	if (id < 1 || id > MaxClients)
 		return FMRES_IGNORED
 	new Float:now = get_gametime()
-	if (!is_user_bot(id) || test_copied(id))
+	new bool:copied = !is_user_bot(id) || test_copied(id)
+	if (copied)
 	{
 		// what they do, remembered
 		if (!is_user_alive(id))
@@ -1069,6 +1344,18 @@ public fw_copy_cmd(id, uc, seed)
 		get_uc(uc, UC_ViewAngles, g_CopyAng[id][k])
 		g_CopyAt[id][k] = now
 		return FMRES_IGNORED
+	}
+	// a silly strat: crouched, or hopping along (not in a fight)
+	if ((g_DuckUntil[id] > now || g_HopUntil[id] > now) && is_user_alive(id) && !bot_target(id))
+	{
+		new btn = get_uc(uc, UC_Buttons), Float:v[3]
+		pev(id, pev_velocity, v)
+		if (g_DuckUntil[id] > now)
+			btn |= IN_DUCK
+		else if (v[0] * v[0] + v[1] * v[1] > 8000.0 && !(pev(id, pev_oldbuttons) & IN_JUMP) && (pev(id, pev_flags) & FL_ONGROUND))
+			btn |= IN_JUMP
+		set_uc(uc, UC_Buttons, btn)
+		return FMRES_HANDLED
 	}
 	if (g_DuckLeft[id] > 0 && is_user_alive(id))
 	{
@@ -1135,13 +1422,11 @@ public fw_copy_cmd(id, uc, seed)
 	return FMRES_HANDLED
 }
 
-// (the simulation: the bot standing in for a person is copied)
+// A bot someone's copying ("everyone copy leek")
 bool:test_copied(id)
 {
-	if (get_pcvar_num(g_pAskTest) < 2)
-		return false
 	for (new b = 1; b <= MaxClients; b++)
-		if (g_CopyOf[b] == id)
+		if (g_CopyOf[b] == id && b != id)
 			return true
 	return false
 }
@@ -1200,8 +1485,10 @@ public task_disco()
 Float:red_heard(id, what, Float:extra)
 {
 	new Float:now = get_gametime()
-	if (what == PL_REDGAME)
+	if (what == PL_REDGAME || what == PL_STATUES)
 	{
+		g_RedLook = what == PL_STATUES
+		g_RedAt = g_RedLook ? now : 0.0
 		g_RedBy = id
 		g_RedOn = false
 		g_RedUntil = now + 180.0
@@ -1213,7 +1500,8 @@ Float:red_heard(id, what, Float:extra)
 				continue
 			n++
 			req_set(b, id, I_PLAY, PL_REDGAME, "", true, false, false, 1)
-			server_cmd("ls_bot %d freeze 8", b)
+			g_RedLate[b] = now
+			server_cmd("ls_bot %d freeze %d", b, g_RedLook ? 1 : 8)
 			if (n == 1)
 				answer_soon(b, "r_play_fun", id, true, extra)
 		}
@@ -1259,7 +1547,8 @@ public task_red()
 			}
 			if (now < g_RedLate[b])
 				continue
-			if (g_RedOn)
+			new bool:green = g_RedLook ? !(facing(id, b) && can_see(id, b)) : g_RedOn
+			if (green)
 			{
 				server_cmd("ls_bot %d freeze 0", b)
 				if (floatround(now * 5.0) % 8 == 0 || now - g_RedLate[b] < 0.25)
@@ -1268,7 +1557,7 @@ public task_red()
 			else
 			{
 				// still moving well after "red": caught
-				if (g_RedAt > 0.0 && g_RedLate[b] - g_RedAt > 0.8)
+				if (!g_RedLook && g_RedAt > 0.0 && g_RedLate[b] - g_RedAt > 0.8)
 				{
 					g_RedIn[b] = false
 					answer_soon(b, "r_play_out", id, true, 0.0)
@@ -1298,6 +1587,7 @@ public task_red()
 	}
 	g_RedBy = 0
 	g_RedAt = 0.0
+	g_RedLook = false
 }
 
 // ---- "say hello in all chat" --------------------------------------------------------------------
@@ -1391,44 +1681,16 @@ bool:asked_back(id, const msg[], bool:team)
 	return order_again(id, text, team)
 }
 
-// Team talk and what it comes to: "phrases>order", "=" for the whole clause
-new const SYNONYM[][] =
-{
-	"anchor,hold it down,hold it there,lock it down,stay and hold>hold here",
-	"=lurk,go lurk,you lurk,lurk around>flank",
-	"bait for me,draw them out,be the bait,go bait,bait them>lead the way",
-	"crossfire with me,set up a crossfire,play off me,crossfire>watch that",
-	"=execute,execute now,hit it now,hit the site,=hit it,hit site now>rush the bomb site",
-	"=retake,retake it,lets retake,retake the site>go to the bomb site",
-	"group up first,=regroup,regroup on me,group up>come here",
-	"=default,play default,play it slow,play slow,play for picks,play picks,lets default>walk quietly",
-	"play contact,=contact,contact play,go quiet until,quiet until they see>walk quietly",
-	"push up,take map control,get map control,take control,move up,=up,keep pushing>push with me",
-	"dry peek,jiggle that,jiggle it,shoulder that,shoulder peek,shoulder it,jiggle peek>peek that",
-	"popflash over,pop flash over,flash over this,flash over that,popflash this>flash for me",
-	"prefire it,prefire that,wallbang that,spam that,shoot through that>shoot that",
-	"off angle,off angles,play off angles>spread out",
-	"exit frags,go for exits,exit frag,just save,play for exits>save your gun",
-	"play the bomb,play for time,play time,play off the bomb,stall them>guard the bomb",
-	"you cover that side,cover your side,watch your side>hold here",
-	"entry for me,you entry,be entry,entry frag>lead the way",
-	"stick with the bomb,go with the bomb>guard the bomb"
-}
-
 bool:casual_synonym(const c[], const plain[], out[], len)
 {
 	if (casual_not(c) || count_words(c) > 8)
 		return false
-	new list[128]
-	for (new i = 0; i < sizeof SYNONYM; i++)
+	casual_load()
+	new from, row = casual_find(c, plain, g_SynText, g_SynRow, from)
+	if (row >= 0)
 	{
-		new at = contain(SYNONYM[i], ">")
-		copy(list, min(at, charsmax(list)), SYNONYM[i])
-		if (casual_in(c, list) || casual_in(plain, list))
-		{
-			copy(out, len, SYNONYM[i][at + 1])
-			return true
-		}
+		copy(out, len, SYNONYM[row][contain(SYNONYM[row], ">") + 1])
+		return true
 	}
 	return false
 }
@@ -1580,6 +1842,23 @@ bool:talk_orders(id, const msg[], to, bool:team)
 			g_FFAskAt[id] = 0.0
 			return true
 		}
+	}
+	static const STRATQ[] = "whats the strat,what is the strat,whats the plan again,what was the strat,strat again"
+	if (g_Strat >= 0 && casual_in(plain, STRATQ))
+	{
+		new b = talker_mate(id), text[96]
+		strat_text(text, charsmax(text))
+		if (b)
+			queue(b, id, text, 1, true, random_float(0.8, 1.6), "r_play_strat", true, true)
+		return true
+	}
+	if (g_Strat >= 0 && g_StratBy == id && (word_in(plain, "stop the strat") || word_in(plain, "no more strat") || word_in(plain, "forget the strat")))
+	{
+		strat_end()
+		for (new b = 1; b <= MaxClients; b++)
+			if (is_user_connected(b) && is_user_bot(b))
+				casual_release(b)
+		return true
 	}
 	static const WHOF[] = "whos following me,who is following me,whos with me,who is with me,anyone following me,is anyone following me"
 	if (casual_in(plain, WHOF))
