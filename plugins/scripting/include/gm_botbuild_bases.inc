@@ -145,6 +145,8 @@ sb_init()
 	register_srvcmd("gm_bases_test", "cmd_bases_test")
 	register_forward(FM_CmdStart, "sb_cmdstart")
 	register_forward(FM_PlayerPreThink, "sb_prethink")
+	register_forward(FM_PlayerPostThink, "sb_postthink", 1)
+	register_forward(FM_StartFrame, "sb_startframe")
 }
 
 // (the natives an older Base Builder build doesn't have: bases are then built without copies)
@@ -2666,7 +2668,7 @@ bool:sb_enter(id)
 	if (g_RpBase[id] >= 0)
 		return true
 	if (sb_turn(id, g_S))
-		return sb_try(id, g_S, 92 + bot_skill(id) * 2)
+		return sb_try(id, g_S, 100)
 	return false
 }
 
@@ -2684,10 +2686,78 @@ bool:sb_zombie(id, s, Float:now)
 }
 
 // Frames: the one being shown how, the bots doing it, and the builders kept in
+// Builder bots don't get in each other's way while they get back into their bases (the last ones in were
+// stuck behind the first, who had nowhere to go): for the time one of them moves, the rest aren't solid
+// to it. People are, always
+new g_Semi, Float:g_Overlap[33]
+
+semi_on(id)
+{
+	for (new o = 1; o <= MaxClients; o++)
+		if (o != id && human_bot(o) && pev(o, pev_solid) == SOLID_SLIDEBOX)
+		{
+			set_pev(o, pev_solid, SOLID_NOT)
+			g_Semi |= 1 << (o - 1)
+		}
+}
+
+semi_off()
+{
+	for (new o = 1; o <= MaxClients && g_Semi; o++)
+		if (g_Semi & (1 << (o - 1)))
+		{
+			if (is_user_alive(o) && pev(o, pev_solid) == SOLID_NOT)
+				set_pev(o, pev_solid, SOLID_SLIDEBOX)
+			g_Semi &= ~(1 << (o - 1))
+		}
+}
+
+public sb_postthink(id)
+{
+	if (g_Semi)
+		semi_off()
+	return FMRES_IGNORED
+}
+
+public sb_startframe()
+{
+	if (g_Semi)
+		semi_off()
+	return FMRES_IGNORED
+}
+
+// Standing in another builder bot still (the fight's started): apart first
+bool:overlaps(id)
+{
+	static Float:next[33]
+	new Float:now = get_gametime()
+	if (now >= next[id])
+	{
+		next[id] = now + 0.1
+		new Float:lo[3], Float:hi[3], Float:a[3], Float:b[3]
+		pev(id, pev_absmin, lo)
+		pev(id, pev_absmax, hi)
+		for (new o = 1; o <= MaxClients; o++)
+		{
+			if (o == id || !human_bot(o))
+				continue
+			pev(o, pev_absmin, a)
+			pev(o, pev_absmax, b)
+			if (a[0] < hi[0] - 2.0 && b[0] > lo[0] + 2.0 && a[1] < hi[1] - 2.0 && b[1] > lo[1] + 2.0 && a[2] < hi[2] - 2.0 && b[2] > lo[2] + 2.0)
+				g_Overlap[id] = now + 0.2
+		}
+	}
+	return now < g_Overlap[id]
+}
+
 public sb_prethink(id)
 {
 	if (id < 1 || id > 32)
 		return FMRES_IGNORED
+	if (g_Semi)
+		semi_off()
+	if (g_ActN && human_bot(id) && (bb_prep() || (bb_game() && overlaps(id))))
+		semi_on(id)
 	if (g_RecWho == id)
 		sb_record(id)
 	if (!g_ActN || !is_user_alive(id) || !is_user_bot(id))
@@ -2947,7 +3017,7 @@ clear_landing(id)
 // showed, so do the zombie bots - one at a time, seldom
 
 #define SILL 56.0
-#define SLOT 42.0
+#define SLOT 45.0
 new bool:g_HdTried[MAX_ACT], bool:g_HdLid[MAX_ACT], Float:g_HdTop[MAX_ACT], Float:g_HdCeil[MAX_ACT]
 
 hd_reset(s)
@@ -3216,14 +3286,16 @@ bool:hd_way(s)
 		dbg("hard door, slot %d: too high, %.0f over the floor before it", s, top - z)
 		return false
 	}
+	// (through the middle of the slot, as much room over it as under)
+	new Float:cross = top + 18.0 + floatclamp((floatmin(g_HdCeil[s] - top, SLOT) - 36.0) * 0.5, 0.6, 4.5)
 	for (; at < over; at += 11.0)
 		hd_add(s, at, z + 36.5, 6)
 	static const Float:UP[] = { 12.0, 22.5, 31.0, 37.5, 42.0, 43.5 }
 	for (new u = 0; u < sizeof UP; u++)
-		hd_add(s, over, floatmin(z + 36.5 + UP[u], floatmax(top + SLOT - 19.0, top + 18.6)), u < 2 ? 0 : 1)
+		hd_add(s, over, floatmin(z + 36.5 + UP[u], cross), u < 2 ? 0 : 1)
 	for (at = over + 10.0; at < 22.0; at += 11.0)
 		// (under what's over it: the lid's bottom, a low doorway)
-		hd_add(s, at, floatmin(floatmax(top + 19.5, z + 36.5 + 40.0 - (at - over) * 0.3), floatmin(g_HdCeil[s] - 19.0, floatmax(top + SLOT - 19.0, top + 18.6))), 1)
+		hd_add(s, at, cross, 1)
 	new Float:zz = g_SbP[i][g_SbPN[i] - 1][2]
 	for (new u = 1; u <= 6; u++)
 		hd_add(s, 22.0 + u * 6.0, floatmax(in[2] + 19.0, zz - u * u * 2.2), 1)

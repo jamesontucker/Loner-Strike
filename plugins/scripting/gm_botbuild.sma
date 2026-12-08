@@ -1971,7 +1971,7 @@ start_build()
 		for (new i = 0; i < usable && g_ActN < 2; i++)
 		{
 			new k = order[i]
-			if (k != g_Act[0] && (g_Marked || get_distance_f(g_Center[k], g_Center[g_Act[0]]) > 350.0))
+			if (k != g_Act[0] && (g_Marked || (get_distance_f(g_Center[k], g_Center[g_Act[0]]) > 350.0 && gets_past(g_Act[0], k) && gets_past(k, g_Act[0]))))
 				g_Act[g_ActN++] = k
 		}
 	}
@@ -2080,6 +2080,43 @@ start_build()
 	remove_task(TASK_CHECK)
 	set_task(2.0, "task_check", TASK_CHECK, _, _, "b")
 	dbg("build: %d base(s) (%d, %d), %d builders, %d blocks, sealers %d %d", g_ActN, g_Act[0], g_Act[1], nb, g_BN, g_Sealer[0], g_Sealer[1])
+}
+
+// Whether the builders get to base k with base w walled up (a base that fills a passage cuts off all
+// that's behind it)
+bool:gets_past(w, k)
+{
+	static queue[MAX_AREAS]
+	new head, tail, start = botnav_area_at(g_HSpawn), Float:c[3]
+	if (start < 0 || start >= g_AN)
+		return true
+	g_Stamp++
+	// (the walls stand out from its floor a bit)
+	for (new a = 0; a < g_AN; a++)
+	{
+		c[0] = (g_X0[a] + g_X1[a]) * 0.5
+		c[1] = (g_Y0[a] + g_Y1[a]) * 0.5
+		c[2] = g_Z[a] + 36.0
+		if ((g_InBase[a] & (1 << w)) || on_floor(w, c, 48.0) || (g_Trig[a] && !g_Lift[a]))
+			g_Mark[a] = g_Stamp
+	}
+	g_Mark[start] = g_Stamp
+	queue[tail++] = start
+	while (head < tail)
+	{
+		new a = queue[head++]
+		if (g_InBase[a] & (1 << k))
+			return true
+		for (new i = g_AdjFirst[a]; i < g_AdjFirst[a + 1]; i++)
+		{
+			new b = g_Adj[i]
+			if (g_Mark[b] == g_Stamp)
+				continue
+			g_Mark[b] = g_Stamp
+			queue[tail++] = b
+		}
+	}
+	return false
 }
 
 // What kind of builder a bot is this round: what it means to put in (the lazy stop there, the others
@@ -2231,6 +2268,10 @@ public bb_start_prep()
 	for (new s = 0; s < g_ActN; s++)
 		for (new i = 0; i < g_RegN[g_Act[s]]; i++)
 			botnav_wall(g_Reg[g_Act[s]][i], 1)
+	// (nor over the tops of blocks that aren't there any more)
+	for (new a = 0; a < g_AN; a++)
+		if (g_Trig[a] && !g_Lift[a])
+			botnav_wall(a, 1)
 	arrayset(g_RpWho, 0, MAX_ACT)
 	arrayset(g_RpFails, 0, 33)
 	arrayset(g_PutIn, false, 33)
@@ -2534,7 +2575,10 @@ public task_tick()
 		if (g_ActN && bb_prep() && human_bot(id))
 		{
 			g_S = g_BotBase[id] < g_ActN ? g_BotBase[id] : 0
-			if (!in_base(id))
+			// (one that's in, on top of a wall of it say, is in)
+			new Float:at[3]
+			pev(id, pev_origin, at)
+			if (!in_base(id) && !(g_Kept[id] && on_floor(g_Act[g_S], at, 40.0)))
 				last_resort(id)
 		}
 		if (g_WalkIn[id])
