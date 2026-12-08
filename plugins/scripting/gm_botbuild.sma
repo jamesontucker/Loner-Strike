@@ -3378,7 +3378,7 @@ bool:in_lane(b, const Float:at[3])
 	new al = g_OpAxis[k][o] == 0 ? 0 : 1
 	new Float:d = (at[1 - al] - g_OpLine[k][o]) * g_OpIn[k][o], Float:h = g_BSize[b][1 - al] * 0.5
 	return floatabs(at[al] - door_mid()) < g_BSize[b][al] * 0.5 + 18.0 && d + h > -100.0 && d - h < 90.0
-		&& at[2] - g_BSize[b][2] * 0.5 < g_OpZ[k][o] + 72.0 && at[2] + g_BSize[b][2] * 0.5 > g_OpZ[k][o] + 4.0
+		&& at[2] - g_BSize[b][2] * 0.5 < g_OpZ[k][o] + 108.0 && at[2] + g_BSize[b][2] * 0.5 > g_OpZ[k][o] + 4.0
 }
 
 // A block right in the door's gap, low enough to stop a player
@@ -3599,7 +3599,8 @@ place_tick(id, Float:now)
 	}
 	if (box_taken(lo, hi) || sb_traps(id))
 	{
-		// (someone in the way: wait for them to move, then let go of it where it is)
+		// (someone in the way: wait for them to move, then let go of it where it is. Bots get out of it)
+		step_aside(lo, hi)
 		if (now - g_TAt[id] < 6.0)
 			return
 		g_Stat[ST_BLOCKED]++
@@ -3621,6 +3622,26 @@ place_tick(id, Float:now)
 	g_Task[id] = T_NONE
 	g_NextJob[id] = now + random_float(0.3, 1.2)
 	dbg("%d: placed block %d", id, g_BEnt[b])
+}
+
+// The bots standing where a block's about to go, off it
+step_aside(const Float:lo[3], const Float:hi[3])
+{
+	new Float:p[3], Float:v[3]
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!human_bot(id) || g_RpBase[id] >= 0)
+			continue
+		pev(id, pev_origin, p)
+		if (p[0] < lo[0] - 17.0 || p[0] > hi[0] + 17.0 || p[1] < lo[1] - 17.0 || p[1] > hi[1] + 17.0 || p[2] < lo[2] - 40.0 || p[2] > hi[2] + 40.0)
+			continue
+		// (the shorter way out of it)
+		new ac = hi[0] - lo[0] < hi[1] - lo[1] ? 0 : 1
+		pev(id, pev_velocity, v)
+		v[ac] = p[ac] > (lo[ac] + hi[ac]) * 0.5 ? 220.0 : -220.0
+		v[1 - ac] = 0.0
+		set_pev(id, pev_velocity, v)
+	}
 }
 
 // The block it's putting in, put in now (false: someone's in the way)

@@ -2948,7 +2948,7 @@ clear_landing(id)
 
 #define SILL 56.0
 #define SLOT 42.0
-new bool:g_HdTried[MAX_ACT], bool:g_HdLid[MAX_ACT], Float:g_HdTop[MAX_ACT]
+new bool:g_HdTried[MAX_ACT], bool:g_HdLid[MAX_ACT], Float:g_HdTop[MAX_ACT], Float:g_HdCeil[MAX_ACT]
 
 hd_reset(s)
 {
@@ -2990,22 +2990,27 @@ hd_plan(s)
 		dbg("hard door, slot %d: the floor isn't level at it (%.0f outside, %.0f in)", s, out[2], in[2])
 		return
 	}
-	new Float:top = out[2] + SILL
-	op_point(o, door_mid(), -8.0, p)
-	p[2] = out[2] + 20.0
-	vec_copy(p, q)
-	q[2] += 140.0
-	engfunc(EngFunc_TraceLine, p, q, IGNORE_MONSTERS, 0, 0)
-	get_tr2(0, TR_flFraction, f)
-	new Float:room = p[2] + 140.0 * f - top
-	if (room < SLOT - 2.0)
+	// (the lowest there is over the way through, a doorway's arch)
+	new Float:ceil = out[2] + 160.0
+	for (new Float:ac = -40.0; ac <= 40.0; ac += 16.0)
 	{
-		dbg("hard door, slot %d: the ceiling's too low (%.0f over it)", s, room)
+		op_point(o, door_mid(), ac, p)
+		p[2] = out[2] + 38.0
+		vec_copy(p, q)
+		q[2] += 120.0
+		if (sf_hull(p, q, f))
+			ceil = floatmin(ceil, p[2] + 120.0 * f + 18.0)
+	}
+	new Float:top = floatmin(out[2] + SILL, ceil - 38.5), Float:room = ceil - top
+	if (top < out[2] + 40.0)
+	{
+		dbg("hard door, slot %d: the ceiling's too low (%.0f)", s, ceil - out[2])
 		return
 	}
 	vec_copy(in, g_SbIn[i])
 	vec_copy(out, g_SbWay[i][0])
 	g_HdTop[s] = top
+	g_HdCeil[s] = ceil
 	if (hd_choose(s, 0))
 	{
 		g_SbBN[i] = 1
@@ -3083,7 +3088,7 @@ hd_reserve()
 bool:hd_due(Float:now)
 {
 	new s = g_S, k = g_Act[s], i = SB_MAX + s, Float:left = g_BuildEnd - now
-	if (!get_pcvar_num(g_pHard) || k < 0 || sb_is(k) || g_Plot[k] || g_DoorOp[s] < 0 || left < 9.0 || left > 45.0)
+	if (!get_pcvar_num(g_pHard) || k < 0 || sb_is(k) || g_Plot[k] || g_DoorOp[s] < 0 || left < 9.0 || left > 52.0)
 		return false
 	if (!g_HdTried[s])
 		return true
@@ -3208,9 +3213,10 @@ bool:hd_way(s)
 		hd_add(s, at, z + 36.5, 6)
 	static const Float:UP[] = { 12.0, 22.5, 31.0, 37.5, 42.0, 43.5 }
 	for (new u = 0; u < sizeof UP; u++)
-		hd_add(s, over, z + 36.5 + UP[u], u < 2 ? 0 : 1)
+		hd_add(s, over, floatmin(z + 36.5 + UP[u], floatmax(top + SLOT - 19.0, top + 18.6)), u < 2 ? 0 : 1)
 	for (at = over + 10.0; at < 22.0; at += 11.0)
-		hd_add(s, at, floatmax(top + 19.5, z + 36.5 + 40.0 - (at - over) * 0.3), 1)
+		// (under what's over it: the lid's bottom, a low doorway)
+		hd_add(s, at, floatmin(floatmax(top + 19.5, z + 36.5 + 40.0 - (at - over) * 0.3), floatmin(g_HdCeil[s] - 19.0, floatmax(top + SLOT - 19.0, top + 18.6))), 1)
 	new Float:zz = g_SbP[i][g_SbPN[i] - 1][2]
 	for (new u = 1; u <= 6; u++)
 		hd_add(s, 22.0 + u * 6.0, floatmax(in[2] + 19.0, zz - u * u * 2.2), 1)
@@ -3222,6 +3228,13 @@ bool:hd_way(s)
 			continue
 		if (!sf_hull(g_SbP[i][w - 1], g_SbP[i][w], f) || f < 1.0)
 		{
+			new hit = get_tr2(0, TR_pHit), Float:hc[3], Float:hs[3]
+			if (hit > 0)
+			{
+				pev(hit, pev_absmin, hc)
+				pev(hit, pev_absmax, hs)
+			}
+			dbg("hard door, slot %d: by %d (%.0f %.0f %.0f - %.0f %.0f %.0f)", s, hit, hc[0], hc[1], hc[2], hs[0], hs[1], hs[2])
 			dbg("hard door, slot %d: stopped at step %d of %d, %.0f %.0f %.0f", s, w, g_SbPN[i], g_SbP[i][w][0], g_SbP[i][w][1], g_SbP[i][w][2])
 			g_SbPN[i] = 0
 			return false
