@@ -3766,7 +3766,32 @@ public cmd_bases_test()
 		new Float:at[3]
 		if (!g_ActN || g_SfKind != SF_IDLE)
 			return PLUGIN_HANDLED
-		vec_copy(g_Center[g_Act[g_ActN - 1]], at)
+		// (a spot on its floor with room to stand)
+		new k = g_Act[g_ActN - 1], bool:ok, Float:f, Float:q[3]
+		for (new t = 0; t < 40 && !ok; t++)
+		{
+			if (g_Plot[k])
+			{
+				at[0] = random_float(g_PlotLo[k][0] + 24.0, g_PlotHi[k][0] - 24.0)
+				at[1] = random_float(g_PlotLo[k][1] + 24.0, g_PlotHi[k][1] - 24.0)
+				at[2] = g_Center[k][2]
+			}
+			else if (g_RegN[k])
+			{
+				new a = g_Reg[k][random(g_RegN[k])]
+				at[0] = random_float(g_X0[a] + 8.0, g_X1[a] - 8.0)
+				at[1] = random_float(g_Y0[a] + 8.0, g_Y1[a] - 8.0)
+				at[2] = g_Z[a]
+			}
+			vec_copy(at, q)
+			q[2] += 37.0
+			ok = sf_hull(q, q, f, HULL_HUMAN)
+		}
+		if (!ok)
+		{
+			server_print("[botbuild] gm_bases_test help: no room to stand in that base")
+			return PLUGIN_HANDLED
+		}
 		server_print("[botbuild] gm_bases_test help: %d", help_at(0, at))
 		return PLUGIN_HANDLED
 	}
