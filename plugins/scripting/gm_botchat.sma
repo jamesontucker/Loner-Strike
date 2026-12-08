@@ -17641,6 +17641,7 @@ heard_text(id, const said[], bool:team, bool:typed)
 	if (!typed && !g_Replaying && LibraryExists("gm_pubserver", LibType_Library))
 		pb_heard(id, said)
 	heard_line(id, said, team, typed)
+	g_OrdersStrict = false
 	if (g_Tracing)
 		server_print("[bc] ^"%s^" -> intents=%s target=%s section=%s decision=%s reply=^"%s^"", said,
 			g_TrIntents[0] ? g_TrIntents : "none", g_TrTarget[0] ? g_TrTarget : "none", g_TrSection[0] ? g_TrSection : "none",
@@ -17860,6 +17861,9 @@ new g_OrdSaid[33][128], g_OrdMsg[33][192]   // as said, and as the matching read
 new bool:g_OrdPart[33], bool:g_OrdTeam[33], bool:g_OrdTyped[33], bool:g_OrdTest[33]
 new bool:g_OrdDone                          // (a line that has been asked about, going on)
 new bool:g_OrdTalk                          // (... as talk: the model's sure it's no order)
+new bool:g_OrdMore                          // (there's more to the line than the matching explains)
+new bool:g_OrdAnswered                      // (... and it did answer)
+new g_OrdFails, Float:g_OrdOffUntil         // it didn't, twice in a row: not asked for a while
 new g_VetoIt[33][3], Float:g_VetoAt[33]     // what it last stopped, and when
 
 orders_close(id)
@@ -17899,19 +17903,45 @@ orders_places(id, Trie:from, k, most)
 	return k
 }
 
+// The model's there for this person's line. The matching is strict then, and leaves the model what
+// it isn't sure of; with no model (or one that doesn't answer) it's looser, and does more by itself
+bool:orders_there(id)
+{
+	// (English only: the model isn't good enough in the others yet)
+	if (!g_Sockets || g_SaidLang[id] || get_gametime() < g_OrdOffUntil)
+		return false
+	new addr[48]
+	get_pcvar_string(g_pOrders, addr, charsmax(addr))
+	return contain(addr, ":") > 0
+}
+
 // True when the line waits for the model
 bool:orders_ask(id, const msg[], bool:team, bool:typed)
 {
-	// (English only: the model isn't good enough in the others yet)
-	if (g_OrdDone || !g_Sockets || g_OrdSock[id] > 0 || g_SaidLang[id] || count_words(msg) < 2)
+	if (g_OrdDone || !orders_there(id) || count_words(msg) < 2)
 		return false
+	if (!orders_send(id, msg, team, typed))
+	{
+		// (nothing more to ask about it: read. It couldn't be asked: read loosely)
+		if (g_OrdMore)
+			g_OrdersStrict = false
+		return false
+	}
+	return true
+}
+
+bool:orders_send(id, const msg[], bool:team, bool:typed)
+{
 	new addr[48], list[3], args[3], places[3][32], targets[3][4], nt[3]
 	get_pcvar_string(g_pOrders, addr, charsmax(addr))
 	new colon = contain(addr, ":")
-	if (colon <= 0)
-		return false
+	g_OrdMore = false
 	new n = parse_intents(id, msg, list, args, places, targets, nt)
 	if (n && !g_ParseLeft && g_ExplUsed >= g_ExplAll)
+		return false
+	g_OrdMore = true
+	// (still on the last thing they said)
+	if (g_OrdSock[id] > 0)
 		return false
 	// its side, the bots it could be about, the places known, the line
 	new t = get_user_team(id), k
@@ -17979,6 +18009,7 @@ public task_orders(task)
 		orders_close(id)
 		return
 	}
+	g_OrdAnswered = false
 	if (get_gametime() - g_OrdAt[id] > get_pcvar_float(g_pOrdersWait))
 	{
 		orders_heard(id, "")
@@ -18012,6 +18043,7 @@ public task_orders(task)
 		{
 			// (the orders, how sure it is, its own words: a tab between)
 			new line[160], bool:no
+			g_OrdAnswered = end >= 0
 			if (end >= 0)
 			{
 				g_OrdGot[id][end] = 0
@@ -18029,6 +18061,13 @@ public task_orders(task)
 orders_heard(id, const line[], bool:no = false)
 {
 	orders_close(id)
+	if (g_OrdAnswered)
+		g_OrdFails = 0
+	else if (++g_OrdFails >= 2)
+	{
+		g_OrdFails = 0
+		g_OrdOffUntil = get_gametime() + 30.0
+	}
 	g_TestAsker = g_OrdTest[id] ? id : 0
 	if (get_pcvar_num(g_pAskTest) >= 2)
 		server_print("[bc] order model %d ms ^"%s^" -> ^"%s^"", floatround((get_gametime() - g_OrdAt[id]) * 1000.0), g_OrdSaid[id], line)
@@ -18074,7 +18113,9 @@ bool:orders_veto(id)
 	}
 	// said again: they mean it
 	new list[3], args[3], places[3][32], targets[3][4], nt[3], Float:now = get_gametime(), bool:again = now - g_VetoAt[id] < 20.0
+	g_OrdersStrict = true
 	new n = parse_intents(id, g_OrdMsg[id], list, args, places, targets, nt)
+	g_OrdersStrict = false
 	for (new k = 0; k < 3; k++)
 	{
 		if (k >= n)
@@ -18114,8 +18155,10 @@ bool:orders_take(id, const line[])
 	new wlist[3], wargs[3], wplaces[3][32], wtargets[3][4], wnt[3], had
 	copy(msg, charsmax(msg), line)
 	normalize(msg)
+	g_OrdersStrict = true
 	if (g_OrdPart[id])
 		had = parse_intents(id, g_OrdMsg[id], wlist, wargs, wplaces, wtargets, wnt)
+	g_OrdersStrict = false
 	new n = parse_intents(id, msg, list, args, places, targets, nt)
 	// "who's following me", "stop talking"
 	if (!n)
@@ -18187,6 +18230,7 @@ heard_line(id, const said[], bool:team, bool:typed)
 	g_SaidLang[id] = said_lang
 	g_SaidLangAt[id] = get_gametime()
 	normalize(msg)
+	g_OrdersStrict = g_OrdDone ? g_OrdAnswered : orders_there(id)
 	if (!typed && !said_lang)
 	{
 		voice_words(msg)
