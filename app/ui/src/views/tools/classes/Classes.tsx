@@ -557,6 +557,7 @@ export default function Classes() {
       {sheet === "modes" && shown && modeList && modes.data && <ClassModes c={shown} own={!installed} modes={modeList} picks={modes.data.picks} start={inIds} onSave={setModes} onClose={() => setSheet("")} />}
 
       <ActionBar
+        saveKey
         dirty={dirty}
         errors={errors.length}
         working={working}

@@ -615,6 +615,7 @@ export default function Weapons() {
       )}
       {sending && <SendWeapons own={savedNames} start={w?.name} onClose={() => setSending(false)} />}
       <ActionBar
+        saveKey
         dirty={dirty}
         errors={errors.length}
         working={working}
