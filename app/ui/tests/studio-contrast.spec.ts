@@ -43,6 +43,7 @@ test("Weapon Studio: everything can be read, on every tab", async ({ page }) => 
   test.setTimeout(240_000);
   found.clear();
   await open(page, "weapons", { weapons: weaponStatus({ problems: [{ at: "rifle", field: "damage", text: "Too strong.", error: true }, { at: "rifle", field: "clip", text: "A big clip.", error: false }] }) });
+  if (page.viewportSize()!.width < 1240) await page.setViewportSize({ width: 1240, height: 760 });
   const options = page.locator("button.cs-item");
   await expect(options.first()).toBeVisible({ timeout: 30_000 });
   for (let i = 0; i < (await options.count()); i++) {

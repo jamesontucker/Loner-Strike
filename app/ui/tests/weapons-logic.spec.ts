@@ -15,6 +15,7 @@ async function open(page: Page, answer: (r: Route) => Promise<unknown>) {
   await page.route("**/api/tools/studio/graphs", (r) => r.fulfill({ json: { graphs: [] } }));
   await page.route("**/api/tools/studio/graph/lsw_rifle", (r) => (r.request().method() === "POST" ? (saved.push(r.request().postDataJSON()), r.fulfill({ json: { ok: true } })) : saved.length ? r.fulfill({ json: { graph: (saved[0] as { graph: unknown }).graph } }) : answer(r)));
   await page.goto("/tools-dev.html?open=weapons");
+  await page.getByRole("button", { name: "Advanced", exact: true }).click();
   await page.locator('[data-section="logic"] summary').click();
   await page.getByRole("button", { name: "Edit in Game Mode Studio" }).click();
   return saved;

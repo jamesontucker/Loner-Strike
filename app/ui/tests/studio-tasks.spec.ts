@@ -9,7 +9,7 @@ async function open(page: Page, studio: string, o: Parameters<typeof fakeStudios
   const sent = await fakeStudios(page, o);
   await fakeModels(page);
   await page.goto(`/tools-dev.html?open=${studio}`);
-  await expect(page.locator(studio === "classes" ? ".cl-first, .cl-tabs" : ".cs-new").first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator(studio === "classes" ? ".cl-first, .cl-tabs" : ".ws-grid").first()).toBeVisible({ timeout: 30_000 });
   return sent;
 }
 const tab = (page: Page, name: string) => page.getByRole("tab", { name }).click();
@@ -119,10 +119,11 @@ test("someone can't pick it: the reasons, in a line and one by one", async ({ pa
 });
 
 test("a first gun from one of the game's", async ({ page }) => {
+  // (the weapons' list is on the page in a window this wide)
+  if (page.viewportSize()!.width < 1240) await page.setViewportSize({ width: 1240, height: 760 });
   const sent = await open(page, "weapons", { weapons: weaponStatus({ weapons: [], installed: [] }) });
   await expect(page.getByText("Make your first weapon")).toBeVisible();
   await page.getByRole("combobox", { name: /Copy one of the game's guns/ }).selectOption("awp");
-  await page.getByRole("alertdialog").getByRole("button", { name: "Make" }).click();
   await expect(page.getByRole("option", { name: /My AWP/ })).toBeVisible();
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect.poll(() => sent.weapons.length).toBe(1);
@@ -152,16 +153,18 @@ test("chain lightning: every link's beam is drawn, whatever the hit effects", as
 });
 
 test("a weapon is off until it's added to a mode: several at once, fine-tuned, and the Modes tab shows what's on", async ({ page }) => {
+  // (the weapons' list is on the page in a window this wide)
+  if (page.viewportSize()!.width < 1240) await page.setViewportSize({ width: 1240, height: 760 });
   const sent = await open(page, "weapons", { live: { running: false } });
   // a mode of your own comes first
   await page.route("**/api/tools/studio/graphs", (r) => r.fulfill({ json: { graphs: [{ id: "mymode", name: "My mode", modified: 0, installed: true }] } }));
   let graph: { graph: { weapons: unknown } } | null = null;
   await page.route("**/api/tools/studio/graph/mymode", (r) => (r.request().method() === "POST" ? ((graph = r.request().postDataJSON()), r.fulfill({ json: { ok: true } })) : r.fulfill({ json: { graph: { schema: "loner-strike/graph", version: 4, mode: { id: "mymode", name: "My mode", description: "" }, variables: [], comments: [], nodes: [], edges: [] } } })));
+  // (the page reads your modes as it opens)
+  await page.reload();
   await page.locator("button.cs-item").nth(1).click();
   const head = page.locator(".sk-head");
   await expect(page.locator(".sk-how")).toContainText("Not in any mode yet");
-  // nowhere yet: no way into a game to look for it
-  await expect(head.getByRole("button", { name: "Start a game" })).toHaveCount(0);
   await head.getByRole("button", { name: "Add to modes…" }).first().click();
   const sheet = page.getByRole("dialog");
   await expect(sheet.getByRole("checkbox").first()).not.toBeChecked();
@@ -176,7 +179,7 @@ test("a weapon is off until it's added to a mode: several at once, fine-tuned, a
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(head).not.toContainText("once you save");
   await expect(head).toContainText("On in 2 modes");
-  await expect(head.getByRole("button", { name: "Start a game" })).toBeVisible();
+  await expect(head.getByRole("button", { name: "Play it" })).toBeVisible();
   expect(sent.weaponModes).toEqual(expect.arrayContaining([expect.objectContaining({ mode: "classic", offers: [{ weapon: "pump", price: 1200, team: null, give: "buy" }] }), expect.objectContaining({ mode: "mymode", offers: [{ weapon: "pump", price: null, team: null, give: "buy" }] })]));
   expect(graph!.graph.weapons).toEqual([{ weapon: "pump", price: null, team: null, give: "buy" }]);
   // its modes open the same thing; taking it out of one
@@ -199,4 +202,36 @@ test("a weapon is off until it's added to a mode: several at once, fine-tuned, a
   await expect(page.getByRole("button", { name: "Save and send to servers…" })).toBeVisible();
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect.poll(() => sent.weaponModes[sent.weaponModes.length - 1]).toMatchObject({ mode: "mymode", offers: [{ weapon: "medkit", give: "buy" }] });
+});
+
+test("a weapon's Play it is the class's: saves, turns it on in the mode picked and starts the game", async ({ page }) => {
+  // (the weapons' list is on the page in a window this wide)
+  if (page.viewportSize()!.width < 1240) await page.setViewportSize({ width: 1240, height: 760 });
+  const sent = await open(page, "weapons", { weapons: weaponStatus({ installed: [] }), live: { running: false } });
+  await page.locator("button.cs-item").nth(1).click();
+  await page.locator('[data-section="look"]').getByRole("textbox").fill("Boom");
+  const launched: unknown[] = [];
+  await page.route("**/api/app/launch", (r) => (launched.push(r.request().postDataJSON()), r.fulfill({ json: { ok: true } })));
+  await page.getByRole("button", { name: "Save and play" }).click();
+  const sheet = page.getByRole("dialog", { name: "Play Boom" });
+  await expect(sheet).toContainText("This also turns it on in Classic");
+  await expect(sheet).toContainText("say /weapons to buy it");
+  await sheet.getByRole("button", { name: "Start the game" }).click();
+  await expect.poll(() => launched).toEqual([{ mode: "classic", lang: "en" }]);
+  expect(sent.weapons).toHaveLength(1);
+  expect(sent.weaponModes[0]).toMatchObject({ mode: "classic", offers: [{ weapon: "pump", give: "buy" }] });
+});
+
+test("a weapon's Play it: in your hands at once, or a restart once it's been changed", async ({ page }) => {
+  await open(page, "weapons", { live: { running: true, plugin: true, weapons: ["rifle"] } });
+  const given: unknown[] = [];
+  await page.route("**/api/tools/weapons/give", (r) => (given.push(r.request().postDataJSON()), r.fulfill({ json: { ok: true } })));
+  await page.getByRole("button", { name: "Play it" }).click();
+  await expect(page.getByText("It's in your hands in the game.")).toBeVisible();
+  expect(given).toEqual([{ name: "rifle" }]);
+  await page.locator('[data-section="look"]').getByRole("textbox").fill("Other");
+  await page.getByRole("button", { name: "Save and play" }).click();
+  await expect(page.getByRole("button", { name: "Restart the game" })).toBeVisible();
+  await page.getByRole("button", { name: "Get it without restarting" }).click();
+  await expect.poll(() => given.length).toBe(2);
 });

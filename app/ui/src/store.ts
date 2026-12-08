@@ -200,11 +200,18 @@ export const forgetUnsavedEdits = () => {
   // (1.2: the tools' recovery copies of those edits go too: tools/common/drafts.tsx)
   window.dispatchEvent(new CustomEvent("ls-edits-forgotten"));
 };
+type LeaveOpts = { ok: string; danger?: boolean; save?: { label: string; busy: string; failed: string; run: () => Promise<boolean> } };
+/** "Leave"'s buttons: with "Save and leave" when every page with unsaved edits can be saved from here. */
+export const leaveOpts = (ok = tr("common:shared.leave")): LeaveOpts => {
+  const keys = unsavedKeys();
+  const can = keys.length > 0 && keys.every((k) => saveHandlers.has(k));
+  return { ok, danger: true, save: can ? { label: tr("common:shared.saveLeave"), busy: tr("common:actions.saving"), failed: tr("common:shared.saveLeaveFailed"), run: saveEverything } : undefined };
+};
 /** Asks before leaving unsaved edits; true when it's fine to go (then, once the question's sheet
  *  has taken its history step back, nothing will ask again). */
-export async function confirmLeave(ask: (q: string, o: { ok: string; danger?: boolean }) => Promise<boolean>, q = tr("common:shared.leaveAsk")): Promise<boolean> {
+export async function confirmLeave(ask: (q: string, o: LeaveOpts) => Promise<boolean>, q = tr("common:shared.leaveAsk")): Promise<boolean> {
   if (!hasUnsavedEdits()) return true;
-  if (!(await ask(q, { ok: tr("common:shared.leave"), danger: true }))) return false;
+  if (!(await ask(q, leaveOpts()))) return false;
   forgetUnsavedEdits();
   await new Promise((r) => setTimeout(r, 50));
   return true;
@@ -231,3 +238,19 @@ export function useSaveOnQuit(key: string, save: () => Promise<boolean>, discard
 /** The keys with unsaved edits right now. */
 export const unsavedKeys = () => Object.entries(useDirtyStore.getState().dirty).filter(([, v]) => v).map(([k]) => k);
 export const saveHandlerFor = (key: string) => saveHandlers.get(key);
+/** Saves every page's unsaved edits: true once nothing is unsaved any more. */
+export async function saveEverything(): Promise<boolean> {
+  let ok = true;
+  for (const k of unsavedKeys()) {
+    const h = saveHandlers.get(k);
+    try {
+      if (!h || !(await h.save())) ok = false;
+    } catch {
+      ok = false;
+    }
+  }
+  // (a page says it's clean once it has drawn what was saved)
+  for (let i = 0; ok && unsavedKeys().length && i < 20; i++) await new Promise((r) => setTimeout(r, 50));
+  // (a page can still have edits after saving: a map saved under no name, Save As cancelled)
+  return ok && unsavedKeys().length === 0;
+}

@@ -784,7 +784,7 @@ test.describe("leaving with unsaved edits", () => {
     await noQuestion(page);
     await stillEdited(page);
     await crumb.click();
-    await leaveAsked(page).getByRole("button", { name: "Leave" }).click();
+    await leaveAsked(page).getByRole("button", { name: "Leave", exact: true }).click();
     await noQuestion(page);
     await atStudioList(page);
   });
@@ -792,7 +792,7 @@ test.describe("leaving with unsaved edits", () => {
   test("the Tools crumb", async ({ page }) => {
     await dirty(page);
     await page.locator(".tools-crumb").filter({ hasText: /^Tools$/ }).click();
-    await leaveAsked(page).getByRole("button", { name: "Leave" }).click();
+    await leaveAsked(page).getByRole("button", { name: "Leave", exact: true }).click();
     await noQuestion(page);
     await expect(page).toHaveURL(/open=overview/);
   });
@@ -820,7 +820,7 @@ test.describe("leaving with unsaved edits", () => {
       await expect(page.locator(".st-name")).toHaveText("V3 check •");
       await back(page);
       await expect(leaveAsked(page)).toBeVisible();
-      await leaveAsked(page).getByRole("button", { name: "Leave" }).click();
+      await leaveAsked(page).getByRole("button", { name: "Leave", exact: true }).click();
       await noQuestion(page);
       await atStudioList(page);
     });

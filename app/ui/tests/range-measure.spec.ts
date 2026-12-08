@@ -1,7 +1,7 @@
 // The range's measurements: every number drawn is what the simulation then does.
 import { fakeModels } from "./range-models";
 import { expect, test, type Page } from "@playwright/test";
-import { classStatus, cls, fakeStudios, slot, weapon, weaponStatus, openSections } from "./studio-fakes";
+import { advanced, classStatus, cls, fakeStudios, slot, weapon, weaponStatus, openSections } from "./studio-fakes";
 
 const gun = (o: Record<string, unknown> = {}) => weapon("gun", { spread: "laser", damage: 40, clip: 30, reserve: 90, rate: 0.1, fire_mode: "semi", range_mod: 0.7, range: 8192, headshot: 4, recoil: 0, ...o });
 /** what's said for a setup with everything on, and what really happens when it fires */
@@ -80,6 +80,7 @@ test("pushes: how far and how high", async ({ page }) => {
 
 test("on the page: switched on they're drawn and follow an edit, switched off they're gone; a setting in hand shows its own", async ({ page }) => {
   await openSections(page);
+  await advanced(page);
   await fakeStudios(page, { weapons: weaponStatus({ weapons: [gun({ spread: "cone", spread_deg: 2 })] }), classes: classStatus({ classes: [cls("scout", { abilities: [slot("use")] })] }) });
   await fakeModels(page);
   await page.goto("/tools-dev.html?open=weapons");

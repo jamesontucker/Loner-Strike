@@ -63,6 +63,8 @@ const viz = (name: string) => ({
   },
 });
 
+/** Weapon Studio's Advanced settings, as if left on them. */
+export const advanced = (page: Page) => page.addInitScript(() => localStorage.getItem("ls.range.weaponDetail") ?? localStorage.setItem("ls.range.weaponDetail", '"advanced"'));
 /** Weapon Studio's sections all open, as if left that way (a new weapon's still start closed). */
 export const openSections = (page: Page) =>
   page.addInitScript(() => localStorage.setItem("ls.studio.sections", JSON.stringify(Object.fromEntries(["look", "itemname", "projectile", "damage", "ammo", "firing", "spread", "files", "buying", "kind", "item", "effects", "physics", "hitscan", "behaviors"].map((k) => [k, true])))));
