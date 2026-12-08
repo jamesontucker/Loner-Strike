@@ -4818,6 +4818,19 @@ hnsseek_next(plr)
 
 			new Float:fScore = fDist - fBonus * 0.5 + random_float(0.0, 150.0);
 
+			// (where hiders go: far from where the seekers start, and somewhere they could walk to in the hide
+			// time - what anyone who's played it knows; nothing about who's where)
+			new Float:fFromSeekers = botnav_flood_dist(0, area);
+			new Float:fFromHiders = botnav_flood_dist(1, area);
+			if( fFromSeekers >= 0.0 )
+			{
+				fScore -= floatmin(fFromSeekers, 3000.0) * 0.3;
+			}
+			if( fFromHiders >= 0.0 && fFromHiders > 250.0 * float(get_pcvar_num(hns_hidetime)) + 400.0 )
+			{
+				fScore += 1500.0;
+			}
+
 			for( new o = 0; o < n; o++ )
 			{
 				if( get_distance_f(fPos, fTheirs[o]) < 500.0 )

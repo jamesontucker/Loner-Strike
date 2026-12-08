@@ -15,6 +15,9 @@
  *   hns_bot_stealth_dark   40    how dark (the engine's light level, 0-255) a spot must be
  *                                to hide someone standing; crouching hides in a bit more light
  *   hns_bot_stealth_near   150   a seeker this close (units) finds you anyway
+ *   hns_bot_stealth_look   400   a seeker looking straight at you (within 20 degrees, nothing in
+ *                                the way) this close finds you too: a dark corner looked into
+ *                                from up close isn't empty (crouched in the dark: three quarters)
  */
 
 #include <amxmodx>
@@ -25,7 +28,7 @@
 #define CROUCH_BONUS  20
 #define STILL_SPEED   60.0    // creeping is fine, walking isn't
 
-new g_pOn, g_pDark, g_pNear;
+new g_pOn, g_pDark, g_pNear, g_pLook;
 new bool:g_bSet[ 33 ];            // we set FL_NOTARGET on this player (never touch it otherwise)
 new Float:g_fShownUntil[ 33 ];
 new g_iMaxPlayers;
@@ -36,6 +39,7 @@ public plugin_init( ) {
 	g_pOn   = register_cvar( "hns_bot_stealth", "1" );
 	g_pDark = register_cvar( "hns_bot_stealth_dark", "40" );
 	g_pNear = register_cvar( "hns_bot_stealth_near", "150" );
+	g_pLook = register_cvar( "hns_bot_stealth_look", "400" );
 	g_iMaxPlayers = get_maxplayers( );
 
 	register_forward( FM_CmdStart, "FwdCmdStart", 0 );
@@ -111,6 +115,7 @@ public TaskThink( ) {
 
 	new Float:fNow = get_gametime( );
 	new Float:fNear = get_pcvar_float( g_pNear );
+	new Float:fLook = get_pcvar_float( g_pLook );
 	new iDark = get_pcvar_num( g_pDark );
 
 	for( new id = 1; id <= g_iMaxPlayers; id++ ) {
@@ -136,7 +141,10 @@ public TaskThink( ) {
 		pev( id, pev_origin, fMe );
 		for( new s = 0; s < iNum && !bBumped; s++ ) {
 			pev( iSeekers[ s ], pev_origin, fThem );
-			if( get_distance_f( fMe, fThem ) < fNear )
+			new Float:fDist = get_distance_f( fMe, fThem );
+			if( fDist < fNear )
+				bBumped = true;
+			else if( fDist < fLook * ( bCrouched ? 0.75 : 1.0 ) && LookedAt( iSeekers[ s ], fMe, bCrouched ) )
 				bBumped = true;
 		}
 
@@ -145,4 +153,23 @@ public TaskThink( ) {
 		else if( g_bSet[ id ] )
 			Reveal( id );
 	}
+}
+
+// The seeker's eyes on this spot: within 20 degrees of where it looks, nothing in the way
+bool:LookedAt( seeker, const Float:fAt[ 3 ], bool:bCrouched ) {
+	new Float:fEye[ 3 ], Float:fOfs[ 3 ], Float:fAng[ 3 ], Float:fTo[ 3 ];
+	pev( seeker, pev_origin, fEye );
+	pev( seeker, pev_view_ofs, fOfs );
+	fEye[ 0 ] += fOfs[ 0 ]; fEye[ 1 ] += fOfs[ 1 ]; fEye[ 2 ] += fOfs[ 2 ];
+	fTo[ 0 ] = fAt[ 0 ]; fTo[ 1 ] = fAt[ 1 ]; fTo[ 2 ] = fAt[ 2 ] + ( bCrouched ? 4.0 : 17.0 );
+	pev( seeker, pev_v_angle, fAng );
+	new Float:fYaw = floatatan2( fTo[ 1 ] - fEye[ 1 ], fTo[ 0 ] - fEye[ 0 ], degrees ) - fAng[ 1 ];
+	while( fYaw > 180.0 ) fYaw -= 360.0;
+	while( fYaw < -180.0 ) fYaw += 360.0;
+	if( floatabs( fYaw ) > 20.0 )
+		return false;
+	engfunc( EngFunc_TraceLine, fEye, fTo, IGNORE_MONSTERS, seeker, 0 );
+	new Float:fFrac;
+	get_tr2( 0, TR_flFraction, fFrac );
+	return fFrac >= 1.0;
 }
