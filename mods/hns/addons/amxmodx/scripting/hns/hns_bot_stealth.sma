@@ -15,13 +15,18 @@
  *   hns_bot_stealth_dark   40    how dark (the engine's light level, 0-255) a spot must be
  *                                to hide someone standing; crouching hides in a bit more light
  *   hns_bot_stealth_near   150   a seeker this close (units) finds you anyway
- *   hns_bot_stealth_look   400   a seeker looking straight at you (within 20 degrees, nothing in
- *                                the way) this close finds you too: a dark corner looked into
- *                                from up close isn't empty (crouched in the dark: three quarters)
+ *   hns_bot_stealth_look   600   a seeker looking your way (within 35 degrees, nothing in the way)
+ *                                may make you out in the dark: likelier the nearer and the more
+ *                                straight at you it looks and the better a player it is (gm_people
+ *                                skill), up to this far (crouched: three quarters). Not a wall at 150:
+ *                                people do see a shape in a dark corner they're looking into
  */
 
 #include <amxmodx>
 #include <fakemeta>
+native people_get(id, const key[]);
+public plugin_natives() { set_native_filter("NativeFilter"); }
+public NativeFilter(const name[], index, trap) { return trap ? PLUGIN_CONTINUE : PLUGIN_HANDLED; }
 
 #define TICK          0.1
 #define REVEAL_HOLD   1.5     // seconds a hider stays visible after being given away
@@ -39,7 +44,7 @@ public plugin_init( ) {
 	g_pOn   = register_cvar( "hns_bot_stealth", "1" );
 	g_pDark = register_cvar( "hns_bot_stealth_dark", "40" );
 	g_pNear = register_cvar( "hns_bot_stealth_near", "150" );
-	g_pLook = register_cvar( "hns_bot_stealth_look", "400" );
+	g_pLook = register_cvar( "hns_bot_stealth_look", "600" );
 	g_iMaxPlayers = get_maxplayers( );
 
 	register_forward( FM_CmdStart, "FwdCmdStart", 0 );
@@ -144,7 +149,7 @@ public TaskThink( ) {
 			new Float:fDist = get_distance_f( fMe, fThem );
 			if( fDist < fNear )
 				bBumped = true;
-			else if( fDist < fLook * ( bCrouched ? 0.75 : 1.0 ) && LookedAt( iSeekers[ s ], fMe, bCrouched ) )
+			else if( fDist < fLook * ( bCrouched ? 0.75 : 1.0 ) && Notices( iSeekers[ s ], fMe, bCrouched, fDist / ( fLook * ( bCrouched ? 0.75 : 1.0 ) ) ) )
 				bBumped = true;
 		}
 
@@ -155,8 +160,21 @@ public TaskThink( ) {
 	}
 }
 
-// The seeker's eyes on this spot: within 20 degrees of where it looks, nothing in the way
-bool:LookedAt( seeker, const Float:fAt[ 3 ], bool:bCrouched ) {
+// A seeker looking this way makes out the shape: per tenth of a second, likelier the nearer (fFar: 0 right
+// there, 1 at the limit), the straighter it looks and the better it is
+bool:Notices( seeker, const Float:fAt[ 3 ], bool:bCrouched, Float:fFar ) {
+	new Float:fOff = LookOff( seeker, fAt, bCrouched );
+	if( fOff > 35.0 )
+		return false;
+	new skill = LibraryExists( "gm_people", LibType_Library ) ? people_get( seeker, "skill" ) : -1;
+	new Float:fSkill = skill < 0 ? 0.5 : float( clamp( skill, 0, 3 ) ) / 3.0;
+	new Float:fNear = 1.0 - fFar;
+	new Float:fChance = fNear * fNear * ( 1.0 - fOff / 35.0 ) * ( 0.08 + 0.17 * fSkill );
+	return random_float( 0.0, 1.0 ) < fChance;
+}
+
+// How far off where the seeker looks this spot is (degrees; 999 when something's in the way)
+Float:LookOff( seeker, const Float:fAt[ 3 ], bool:bCrouched ) {
 	new Float:fEye[ 3 ], Float:fOfs[ 3 ], Float:fAng[ 3 ], Float:fTo[ 3 ];
 	pev( seeker, pev_origin, fEye );
 	pev( seeker, pev_view_ofs, fOfs );
@@ -166,10 +184,10 @@ bool:LookedAt( seeker, const Float:fAt[ 3 ], bool:bCrouched ) {
 	new Float:fYaw = floatatan2( fTo[ 1 ] - fEye[ 1 ], fTo[ 0 ] - fEye[ 0 ], degrees ) - fAng[ 1 ];
 	while( fYaw > 180.0 ) fYaw -= 360.0;
 	while( fYaw < -180.0 ) fYaw += 360.0;
-	if( floatabs( fYaw ) > 20.0 )
-		return false;
+	if( floatabs( fYaw ) > 35.0 )
+		return 999.0;
 	engfunc( EngFunc_TraceLine, fEye, fTo, IGNORE_MONSTERS, seeker, 0 );
 	new Float:fFrac;
 	get_tr2( 0, TR_flFraction, fFrac );
-	return fFrac >= 1.0;
+	return fFrac >= 1.0 ? floatabs( fYaw ) : 999.0;
 }
