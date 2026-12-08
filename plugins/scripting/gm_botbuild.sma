@@ -191,7 +191,7 @@ native botnav_wall(area, on)
 #define BN_ARRIVED 3
 #define BN_FAILED  4
 
-new g_pOn, g_pDebug, g_pBuildTime, g_pSplit, g_pCrawl, g_pAdapt
+new g_pOn, g_pDebug, g_pBuildTime, g_pSplit, g_pCrawl, g_pAdapt, g_pCorners
 new bool:g_Brain, bool:g_Walls, bool:g_Shop
 
 // ---- the mesh, as this plugin uses it --------------------------------------------------------
@@ -331,6 +331,8 @@ public plugin_init()
 	g_pDebug = register_cvar("gm_botbuild_debug", "0")
 	// (1: the bots' fight evens itself out over a map's rounds, with bb_bot_damage)
 	g_pAdapt = register_cvar("gm_botbuild_adapt", "1")
+	// (1: bases in a room's corner too - off: on the maps tried they leaked at the ground and lost more)
+	g_pCorners = register_cvar("gm_botbuild_corners", "0")
 	// (this many human bots or more build two bases)
 	g_pSplit = register_cvar("gm_botbuild_split", "6")
 	// (1: only people's bases - a bots' base is made for the mesh, and they'd hold few of them)
@@ -805,7 +807,7 @@ plan_tick()
 	}
 	// (a big open room's corners: two walls of the map's own, two to build - what people do on open maps)
 	arrayset(g_CornerWhy, 0, sizeof g_CornerWhy)
-	for (new a = 0; a < g_AN; a++)
+	for (new a = 0; a < g_AN && get_pcvar_num(g_pCorners); a++)
 		corner_plots(a)
 	dbg("room corners: %d areas big enough, %d corners with no wall, %d not level, %d at the spawn, %d kept", g_CornerWhy[0], g_CornerWhy[1], g_CornerWhy[2], g_CornerWhy[3], g_CornerWhy[4])
 	g_Plan = g_CandN > 0 ? 2 : -1
