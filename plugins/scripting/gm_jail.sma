@@ -164,8 +164,13 @@ new const ORDER_ID[O_KINDS][] = { "none", "cells", "freeday", "stay", "follow", 
 	"simon", "redlight", "react", "hide", "lineup" }
 
 // what a rebel bot goes for (accept: a game's loser who takes it)
-enum { P_NONE = 0, P_GUN, P_VENT, P_STAB, P_RUN, P_SECRET, P_ACCEPT }
-new const PLAN_ID[][] = { "none", "gun", "vent", "stab", "run", "secret", "accept" }
+enum { P_NONE = 0, P_GUN, P_VENT, P_STAB, P_RUN, P_SECRET, P_ACCEPT, P_TACTIC }
+new const PLAN_ID[][] = { "none", "gun", "vent", "stab", "run", "secret", "accept", "tactic" }
+// a breakout from the map's plans (the app's Tactics page, side "prisoners"): the bot brain picks it and says
+// who has which part (ls_plan route); a part is its stops in order - go, wait for the group, hold there
+#define TAC_STOPS 12
+new g_RoundSerialJb, g_TacTried[33]
+new g_TacN[33], g_TacAt[33], g_TacGroup[33], g_TacDo[33][TAC_STOPS], Float:g_Tac[33][TAC_STOPS][3], Float:g_TacSecs[33][TAC_STOPS], Float:g_TacHere[33]
 
 // moves in the games: crouch, stand up, jump
 enum { A_CROUCH = 0, A_STAND, A_JUMP, A_FREEZE, A_GO, A_HIDE, A_HOP, A_SPIN, A_DANCE, A_AWAY, A_LOOK, A_UP, A_DOWN, A_LOWER }
@@ -1273,6 +1278,7 @@ bool:nearest_area_out(const Float:at[3], Float:out[3])
 
 public ev_new_round()
 {
+	g_RoundSerialJb++
 	// (the teams evened out here: the new round's respawn comes after this, as the game's own
 	// team balance does)
 	if (get_pcvar_num(g_pOn))
@@ -4919,6 +4925,9 @@ roll_plan(id)
 	g_PlanEnt[id] = 0
 	g_PlanSince[id] = 0.0
 	g_React[id] = random_float(0.25, 0.9)
+	g_TacTried[id] = 0
+	if (tac_take(id))
+		return
 	new Float:p = 0.12 * float(get_pcvar_num(g_pRebels)) / 100.0
 	if (!g_NoPeople)
 	{
@@ -4969,6 +4978,12 @@ roll_plan(id)
 
 prisoner_bot(id, Float:now)
 {
+	// (the brain gives out the plan's parts a moment after the round starts: asked again then)
+	if (g_Plan[id] != P_TACTIC && g_TacTried[id] != g_RoundSerialJb && !g_Rebel[id] && now - g_RoundStart > 1.0)
+	{
+		g_TacTried[id] = g_RoundSerialJb
+		tac_take(id)
+	}
 	if (g_Rebel[id])
 	{
 		rebel_bot(id, now)
@@ -5541,7 +5556,7 @@ rebel_bot(id, Float:now)
 	// guards alone unless they shoot at it
 	new bits
 	if (g_Plan[id] == P_ACCEPT || (!has_gun(id) && get_gametime() - g_HurtAt[id] > 3.0
-		&& (g_Plan[id] == P_GUN || g_Plan[id] == P_VENT || g_Plan[id] == P_RUN || g_Plan[id] == P_SECRET)))
+		&& (g_Plan[id] == P_GUN || g_Plan[id] == P_VENT || g_Plan[id] == P_RUN || g_Plan[id] == P_SECRET || g_Plan[id] == P_TACTIC)))
 	{
 		for (new g = 1; g <= g_MaxPlayers; g++)
 			if (is_user_alive(g) && get_user_team(g) == CT_TEAM)
@@ -5652,6 +5667,8 @@ rebel_bot(id, Float:now)
 		{
 			lsbot_go_to(id, g_PlanPos[id], 95, 5.0, 150.0)
 		}
+		case P_TACTIC:
+			tac_step(id, o, now)
 		case P_ACCEPT:
 		{
 			// (takes it where it stands)
@@ -7519,3 +7536,127 @@ public cmd_person()
 	g_WardenBot = false
 	return PLUGIN_HANDLED
 }
+
+/* ---- a breakout from the map's plans ------------------------------------------------------ */
+
+
+// A part of the prisoners' plan: that's its breakout this round, in place of one of its own (true: taken)
+bool:tac_take(id)
+{
+	if (!tac_fetch(id))
+		return false
+	// (the whole group goes at one moment: the same for each of it this round)
+	g_Plan[id] = P_TACTIC
+	g_PlanEnt[id] = 0
+	g_PlanSince[id] = 0.0
+	g_PlanAt[id] = 12.0 + float((g_TacGroup[id] * 7 + g_RoundSerialJb * 13) % 40)
+	return true
+}
+
+// Its part of the prisoners' plan this round (0: none - gm_jail's own ways, as before)
+tac_fetch(id)
+{
+	g_TacN[id] = 0
+	g_TacAt[id] = 0
+	g_TacHere[id] = 0.0
+	new p = get_cvar_pointer("ls_plan_route")
+	if (!p || !is_user_bot(id))
+		return 0
+	server_cmd("ls_plan route %d", id)
+	server_exec()
+	new r[1024], w[16]
+	get_pcvar_string(p, r, charsmax(r))
+	new at = argparse(r, 0, w, charsmax(w))
+	at = at >= 0 ? argparse(r, at, w, charsmax(w)) : -1
+	if (at < 0 || equal(w, "none"))
+		return 0
+	g_TacGroup[id] = str_to_num(w)
+	at = argparse(r, at, w, charsmax(w))
+	at = at >= 0 ? argparse(r, at, w, charsmax(w)) : -1
+	new n
+	while (at >= 0 && n < TAC_STOPS)
+	{
+		new Float:v[3], bool:ok = true
+		for (new k = 0; k < 3 && ok; k++)
+		{
+			at = argparse(r, at, w, charsmax(w))
+			ok = at >= 0
+			v[k] = str_to_float(w)
+		}
+		if (!ok)
+			break
+		at = argparse(r, at, w, charsmax(w))
+		if (at < 0)
+			break
+		g_TacDo[id][n] = w[0]
+		at = argparse(r, at, w, charsmax(w))
+		g_TacSecs[id][n] = str_to_float(w)
+		g_Tac[id][n] = v
+		n++
+		if (at < 0)
+			break
+	}
+	// (the first stop is where the group sets off from: the cells)
+	g_TacN[id] = n
+	g_TacAt[id] = n > 1 ? 1 : 0
+	if (n)
+		jlog("tactic %d group %d stops %d", id, g_TacGroup[id], n)
+	return n
+}
+
+// Others of its group still on the way to the stop it's at
+bool:tac_others_coming(id)
+{
+	new Float:o[3]
+	for (new i = 1; i <= g_MaxPlayers; i++)
+	{
+		if (i == id || !is_user_alive(i) || !is_user_bot(i) || get_user_team(i) != T_TEAM || g_Plan[i] != P_TACTIC || g_TacGroup[i] != g_TacGroup[id])
+			continue
+		pev(i, pev_origin, o)
+		if (g_TacAt[i] < g_TacAt[id] || (g_TacAt[i] == g_TacAt[id] && get_distance_f(o, g_Tac[id][g_TacAt[id]]) > 300.0))
+			return true
+	}
+	return false
+}
+
+// On along its part: to the stop, then wait for the group, hold there, or on to the next
+tac_step(id, const Float:o[3], Float:now)
+{
+	if (g_TacAt[id] >= g_TacN[id])
+	{
+		// (the part's done: a rebel like any other from here - the guards are fair game)
+		g_Plan[id] = P_STAB
+		return
+	}
+	new k = g_TacAt[id]
+	if (g_TacHere[id] <= 0.0)
+	{
+		if (get_distance_f(o, g_Tac[id][k]) < 130.0)
+		{
+			g_TacHere[id] = now
+			jlog("tactic_at %d stop %d", id, k)
+		}
+		else
+		{
+			lsbot_go_to(id, g_Tac[id][k], 98, 5.0, 60.0)
+			return
+		}
+	}
+	new bool:done, Float:secs = g_TacSecs[id][k]
+	switch (g_TacDo[id][k])
+	{
+		case 'w': done = secs > 0.0 ? now - g_TacHere[id] > secs : (!tac_others_coming(id) || now - g_TacHere[id] > 20.0)
+		case 'h': done = secs > 0.0 && now - g_TacHere[id] > secs
+		default: done = true
+	}
+	if (!done)
+	{
+		lsbot_go_to(id, g_Tac[id][k], 98, 3.0, 150.0)
+		return
+	}
+	g_TacAt[id]++
+	g_TacHere[id] = 0.0
+	if (g_TacAt[id] < g_TacN[id])
+		lsbot_go_to(id, g_Tac[id][g_TacAt[id]], 98, 5.0, 60.0)
+}
+
