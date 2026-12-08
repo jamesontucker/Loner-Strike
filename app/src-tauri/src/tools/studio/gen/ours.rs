@@ -558,7 +558,7 @@ mod tests {
             // the text is an argument, never the format
             assert!(s.contains(if debug { "lsg_bot_say(lsi0, 1, \"%s %s\", lsi1, lsi2)" } else { ", 1, \"%s %s\", \"nice 100%s\", lsg_cw_held(" }), "{s}");
             assert!(s.contains(if debug { "lsg_bot_say(lsi0, 0, \"%s\", lsi1)" } else { ", 0, \"%s\", fmt(\"I paid %s\"" }), "{s}");
-            assert!(s.contains("\"burn\", 4.0, 8.0, ctx[") && s.contains("lsg_power_end(ctx[") && s.contains("lsg_power_has(ctx["), "{s}");
+            assert!(s.contains(if debug { "lsg_power(lsi0, \"burn\", lsi1, lsi2, lsi3)" } else { "\"burn\", 4.0, 8.0, ctx[" }) && s.contains(if debug { "lsg_power_end(lsi0" } else { "lsg_power_end(ctx[" }) && s.contains("lsg_power_has(ctx["), "{s}");
             assert!(s.contains("lsg_hint_pos(lsg_hint_near(1, 2, lsg_hint_pos(lsg_hint_rand(4, 0))))"), "{s}");
             assert!(s.contains("lsg_hint_all(0, 0)"), "{s}");
             assert!(!s.contains("native lsw_") && !s.contains("native botchat_"));
