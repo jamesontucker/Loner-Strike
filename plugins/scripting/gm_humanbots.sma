@@ -2204,7 +2204,7 @@ public fw_postthink(id)
 		// (read before the shot: the AWP and the scout drop out of the scope as they fire)
 		static Float:fov
 		pev(id, pev_fov, fov)
-		g_Scope[id] = (fov > 5.0 && fov <= 40.0) ? floatmax(0.21, 0.75 * fov / 90.0) : 1.0
+		g_Scope[id] = (fov > 5.0 && fov <= 40.0) ? floatmax(0.25, 0.75 * fov / 90.0) : 1.0
 	}
 }
 
