@@ -98,6 +98,7 @@ function BotsPage({ data, refresh, saved, talkExtra, own = false }: { data: Onli
   const bots = (what: string, label: string) => act(key(what), () => run("gm_bots", [what]), label);
   const st = data.state;
   const personality = data.settings.find((s) => s.cvar === "gm_personality");
+  const women = data.settings.find((s) => s.cvar === "gm_women");
   // the bot count asked for (not the bots playing, which can lag behind or wait for people)
   const target = botTarget(st);
   const note = botsNote(st);
@@ -239,6 +240,7 @@ function BotsPage({ data, refresh, saved, talkExtra, own = false }: { data: Onli
         )}
       </div>
       {personality?.visible ? <PersonalitySlider setting={personality} refresh={refresh} nextGame={saved} /> : null}
+      {women?.visible ? <WomenSlider setting={women} refresh={refresh} nextGame={saved} /> : null}
     </SettingsPage>
     {!own && <BotCommands />}
     {/* resetting goes last, as on Rules and Mods */}
@@ -332,6 +334,86 @@ function PersonalitySlider({ setting, refresh, nextGame }: { setting: Setting; r
           </>
         ) : (
           strength(value)
+        )}
+      </span>
+    </div>
+  );
+}
+
+/** Men and women among the bots (gm_women, the percent who are women; gm_people). Each bot is
+ *  one or the other by its name, the same every game: moving it toward Women only makes more of
+ *  them women, it never swaps who is who. Its voice and how it talks follow. */
+function WomenSlider({ setting, refresh, nextGame }: { setting: Setting; refresh: () => void; nextGame?: Saved }) {
+  const run = useCommand(refresh);
+  const { run: act, busy } = useActions();
+  const pending = usePending();
+  const key = `settings:${targetKey()}:${nextGame ? "saved:" : ""}gm_women`;
+  const saved = Math.min(100, Math.max(0, Math.round(Number(pending.value(setting.cvar, setting.value)) || 0)));
+  const [draft, setDraft] = useState<number | null>(null);
+  const value = draft ?? saved;
+  const settle = useRef(0);
+  useEffect(() => () => clearTimeout(settle.current), []);
+  // the newest value to send, for the save that's going (it sends again if this changed)
+  const next = useRef<number | null>(null);
+  const save = (n: number) => {
+    clearTimeout(settle.current);
+    setDraft(null);
+    if (n === (next.current ?? saved)) return;
+    next.current = n;
+    pending.set(setting.cvar, String(n));
+    act(key, async () => {
+      let sent: number | null = null;
+      try {
+        while (next.current !== null && next.current !== sent) {
+          sent = next.current;
+          if (!(await (nextGame ? nextGame.save(setting.cvar, String(sent)) : run("gm_set", [setting.cvar, String(sent)], true)))) {
+            pending.clear(setting.cvar);
+            return;
+          }
+        }
+      } finally {
+        next.current = null;
+      }
+    }, tr("bots:women.saving"));
+  };
+  const saving = busy(key);
+  const mix = tr("bots:women.mix", { men: 100 - value, women: value });
+  return (
+    <div className="slider-row no-out">
+      <label htmlFor="botWomen">
+        {tr("bots:women.label")}
+        <Info text={tr("bots:women.info")} />
+      </label>
+      <div className="slider-step">
+        <span className="muted" aria-hidden="true">{tr("bots:women.men")}</span>
+        <input
+          id="botWomen"
+          type="range"
+          min={0}
+          max={100}
+          step={5}
+          value={value}
+          aria-busy={saving || undefined}
+          aria-valuetext={mix}
+          onChange={(e) => {
+            const n = +e.target.value;
+            setDraft(n);
+            clearTimeout(settle.current);
+            settle.current = window.setTimeout(() => save(n), 700);
+          }}
+          onPointerUp={() => save(value)}
+          onKeyUp={(e) => SLIDER_KEYS.includes(e.key) && save(value)}
+        />
+        <span className="muted" aria-hidden="true">{tr("bots:women.women")}</span>
+      </div>
+      <span className="muted" aria-live="polite">
+        {saving ? (
+          <>
+            <span className="spinner" aria-hidden="true" />
+            {tr("bots:saving")}
+          </>
+        ) : (
+          mix
         )}
       </span>
     </div>

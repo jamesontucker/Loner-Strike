@@ -35,6 +35,13 @@ Ten axes, small integers, from a stable seed (the bot's name; a regular keeps th
 | role | 0 regular, 1 drifter, 2 admin-wannabe, 3 clan member, 4 afk-er |
 | hobby | two of: wc3, wow, halo, school, work, cars, music, lan, cz, source, awp, sleep, food, girlfriend, footy, metal |
 
+Plus a man or a woman: not rolled with the rest but from the name's own number against the
+Bots page's Men / Women slider (`gm_women`, the percent who are women, 10 by default), so a bot is
+the same every game and moving the slider only ever makes more of them women. A name that says
+who someone is (people.ini `[names]`: Dave, Queen) keeps that; someone into "girlfriend" is a
+man. Lines only one of them would say carry `sex=man` or `sex=woman`. Her voice follows, and
+AI Conversation is told.
+
 Plus a playstyle (rusher, roamer, lurker, careful, camper, awper, knifer, nader, ninja,
 objective, weirdgun) that gm_humanbots and the bot profiles act on.
 
@@ -65,6 +72,7 @@ conditions are space-separated:
 - `*` anyone; old personality letters (`ts`) still work: "has one of these"
 - `axis=value`, `axis>=n`, `axis<=n` (`ego=2`, `temper>=1`, `age=kid`, `region=br`)
 - `arch=awper`, `style=rusher`, `hobby=wow`
+- `sex=man`, `sex=woman` (lines only one of them would say: "wife's asleep")
 - facts about now: `kd>=1.5`, `deaths>=3` (in a row), `kills>=3`, `phase=dead|freeze|live|end`,
   `alive<=1`, `human` (the other one is a person), `latenight`
 - the relationship with the other one: `rel>=2`, `rel<=-2`, `fam>=3` (sessions together),

@@ -86,6 +86,7 @@ new const TRAIT_VALUES[T_COUNT][] = {
 }
 new const HOBBIES[] = "wc3 wow halo school work cars music lan cz source awp sleep food girlfriend footy metal"
 #define HOBBY_COUNT 16
+#define HOBBY_GIRLFRIEND 13      // (its place in HOBBIES)
 #define MAX_VALUES  48
 
 #define MAX_ARCH      200
@@ -129,7 +130,11 @@ new g_TogDay[33][33], g_TogSecs[33][33], Float:g_CountedTo[33][33]
 // each player's person, worked out for the name it has (again when that changes)
 new g_For[33][32]
 new g_ForMood[33]                    // the lobby mood the person was worked out for
-new g_pMood
+new g_pMood, g_pWomen
+// names that say who someone is (people.ini [names]: "man|dave mike" / "woman|queen mom"): the
+// first word of a name, or any word of it, matched whole and without case
+#define MAX_HINTS 512
+new g_Hint[MAX_HINTS][12], g_HintWoman[MAX_HINTS], g_HintCount
 new g_MapMood = -1                   // the lobby mood people are worked out in this map
 new g_Alias[33][32]                  // who they really are while called something else ("Player")
 new g_Arch[33], g_Trait[33][T_COUNT], g_Hobby[33][2]
@@ -175,6 +180,8 @@ public plugin_init()
 	g_Gone = TrieCreate()
 	// the lobby mood (the app's Lobby mood): 0 friendly, 1 normal, 2 toxic
 	g_pMood = register_cvar("gm_mood", "1")
+	// men and women: the share of bots who are women, in percent (the app's Bots page slider)
+	g_pWomen = register_cvar("gm_women", "10")
 	register_event("DeathMsg", "ev_death", "a")
 	// each life: the bot brain told who this bot is (how it plays: see send_persona)
 	RegisterHamPlayer(Ham_Spawn, "fw_spawn_post", 1)
@@ -384,7 +391,7 @@ public cmd_reload()
 
 load_people()
 {
-	g_ArchCount = g_ArchTotal = g_ConfCount = g_FixCount = 0
+	g_ArchCount = g_ArchTotal = g_ConfCount = g_FixCount = g_HintCount = 0
 	for (new t = 0; t < T_COUNT; t++)
 		g_WeightCount[t] = 0
 	new path[160]
@@ -436,6 +443,8 @@ bool:read_people_file(const path[], bool:peopleOnly)
 			read_conflict(line)
 		else if (equal(section, "weights"))
 			read_weights(line)
+		else if (equal(section, "names"))
+			read_hints(line)
 	}
 	fclose(f)
 	return true
@@ -538,6 +547,63 @@ arch_index(const name[])
 		if (equali(g_ArchName[a], name))
 			return a
 	return -1
+}
+
+// [names] "man|word word ..." or "woman|word word ...": names with one of these words are that
+read_hints(const line[])
+{
+	new kind[8], rest[248], left[248], w[12]
+	strtok(line, kind, charsmax(kind), rest, charsmax(rest), '|')
+	new woman = equali(kind, "woman") ? 1 : 0
+	if (!woman && !equali(kind, "man"))
+		return
+	while (rest[0] && g_HintCount < MAX_HINTS)
+	{
+		copy(left, charsmax(left), rest)
+		strtok(left, w, charsmax(w), rest, charsmax(rest), ' ')
+		trim(w)
+		if (!w[0])
+			continue
+		strtolower(w)
+		copy(g_Hint[g_HintCount], charsmax(g_Hint[]), w)
+		g_HintWoman[g_HintCount++] = woman
+	}
+}
+
+// Whether this bot is a woman: a name that says so (people.ini [names]) decides; someone into
+// "girlfriend" is a man; else her name's own number against the share of women (gm_women). The
+// number comes from the name alone, so a bot is the same every game, and moving the slider up
+// only ever makes more of them women (never swaps who is who)
+bool:is_woman(id)
+{
+	new pct = clamp(get_pcvar_num(g_pWomen), 0, 100)
+	new bare[32]
+	bare_name(g_For[id], bare, charsmax(bare))
+	strtolower(bare)
+	new w[32], i, n
+	for (i = 0; ; i++)
+	{
+		new c = bare[i]
+		if (c >= 'a' && c <= 'z')
+		{
+			if (n < charsmax(w))
+				w[n++] = c
+			continue
+		}
+		if (n)
+		{
+			w[n] = 0
+			for (new h = 0; h < g_HintCount; h++)
+				if (equal(w, g_Hint[h]))
+					return g_HintWoman[h] != 0 && pct > 0
+			n = 0
+		}
+		if (!c)
+			break
+	}
+	if (g_Hobby[id][0] == HOBBY_GIRLFRIEND || g_Hobby[id][1] == HOBBY_GIRLFRIEND)
+		return false
+	return ((name_seed(bare) ^ 0x6A09E667) % 100) < pct
 }
 
 read_archetype(const line[])
@@ -1299,6 +1365,9 @@ public n_get(plugin, params)
 		return g_FixOf[id] >= 0 ? g_FixAim[g_FixOf[id]] : -1
 	if (equal(key, "reflexes"))
 		return g_FixOf[id] >= 0 ? g_FixReflex[g_FixOf[id]] : -1
+	// "woman": 1 for a woman, 0 for a man (her voice, how she's talked about, AI Conversation)
+	if (equal(key, "woman"))
+		return is_woman(id) ? 1 : 0
 	new t = trait_index(key)
 	return t < 0 ? -1 : g_Trait[id][t]
 }

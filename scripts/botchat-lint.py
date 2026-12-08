@@ -38,6 +38,8 @@ TRAITS = {
 }
 HOBBIES = "wc3 wow halo school work cars music lan cz source awp sleep food girlfriend footy metal".split()
 WORDS = {"mkind": "clutch trade knife tk knifed rude", "phase": "dead freeze live end", "other": "human bot none", "team": "t ct spec",
+         # a man or a woman (the Bots page's Men / Women slider): lines only one of them would say
+         "sex": "man woman",
          "time": "night morning day evening",
          # the round, for this bot (gm_botchat): its money at the start, or the map's last one
          "round": "pistol eco force full last"}

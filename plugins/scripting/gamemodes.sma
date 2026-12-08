@@ -156,6 +156,7 @@ new const SETTINGS[][SettingData] =
 	{ "gm_hack_backtrack",  "Backtrack",        "1 0",                      "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_hack_occasional", "Occasional hacker", "0 1",                     "Off On",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_personality",     "Personality",      "0 50 100 150 200",         "Plain|Mild|Normal|Strong|Exaggerated", CAT_BOT,   SC_GLOBAL, "" },
+	{ "gm_women",           "Men and women",    "0 10 25 50 100",         "All men|Mostly men|Some women|Half and half|All women", CAT_BOT, SC_GLOBAL, "" },
 	{ "gm_hb_hold",         "Bots hold angles", "1 0",                      "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "bot_profile_db",     "Bot roster",       "BotProfile.db BotProfileEnhanced.db", "Classic|Enhanced (next map)", CAT_BOT, SC_GLOBAL, "" },
 	{ "bot_stop",           "Freeze bots",      "0 1",                      "No Yes",                              CAT_BOT,    SC_NONE,   "" },
