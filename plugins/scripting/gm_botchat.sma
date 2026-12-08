@@ -17915,18 +17915,6 @@ bool:orders_there(id)
 	return contain(addr, ":") > 0
 }
 
-// "how r u", "you from around here?": a greeting or a question about the bot, and nothing in it an order's
-bool:small_talk(id, const msg[], const social[])
-{
-	if (!equal(social, "r_howru") && !equal(social, "r_here"))
-		return false
-	new list[3], args[3], places[3][32], targets[3][4], nt[3]
-	g_OrdersStrict = false
-	new n = parse_intents(id, msg, list, args, places, targets, nt)
-	g_OrdersStrict = orders_there(id)
-	return !n && !g_ExplUsed
-}
-
 // True when the line waits for the model
 bool:orders_ask(id, const msg[], bool:team, bool:typed)
 {
@@ -18319,9 +18307,8 @@ heard_line(id, const said[], bool:team, bool:typed)
 	}
 	if (!g_OrdTalk && (!social[0] || equal(social, "r_howru") || equal(social, "r_here") || equal(social, "r_fun")))
 	{
-		// (not all of it understood: the order model reads it, and the line goes on when it has. Small
-		// talk with no order's word in it - "how's your night", "u good?" - isn't asked about: answered now)
-		if (!small_talk(id, msg, social) && orders_ask(id, msg, team, typed))
+		// (not all of it understood: the order model reads it, and the line goes on when it has)
+		if (orders_ask(id, msg, team, typed))
 			return
 		new now_[192]
 		copy(now_, charsmax(now_), msg)
