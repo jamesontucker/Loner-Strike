@@ -48,7 +48,7 @@ pub const SMALL: Size = Size {
     key: "small",
     file: "loner-orders-small-1-Q4_K_M.gguf",
     url: "https://dl.lonerstrike.com/models/loner-orders-small-1-Q4_K_M.gguf",
-    sha: "0000000000000000000000000000000000000000000000000000000000000000",
+    sha: "3f94348453d0ad8f26a540ac7a19a56e6cd729b2fbe41aaa39f1598022823268",
     bytes: 396_704_608,
     gate: "0.8",
     veto: "0.95",
