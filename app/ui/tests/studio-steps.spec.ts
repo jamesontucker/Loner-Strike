@@ -64,7 +64,7 @@ for (const [tool, label, tab] of [["weapons", "Weapon Studio", "Weapons & items"
       await expect(bar(page)).toContainText("Unsaved changes");
     }
     await crumb.click();
-    await page.locator(".sheet").getByRole("button", { name: "Leave" }).click();
+    await page.locator(".sheet").getByRole("button", { name: "Leave", exact: true }).click();
     await overview(page);
   });
 }
@@ -448,4 +448,46 @@ test("Basics and Advanced: remembered, and what's set in Advanced is a line in B
   await page.screenshot({ path: info.outputPath("advanced.png") });
   await page.reload();
   await expect(page.locator('[data-section="spread"]')).toBeVisible({ timeout: 20_000 });
+});
+
+for (const tool of ["weapons", "classes"] as const)
+  test(`${tool}: Cmd/Ctrl+S saves, and leaving can save first`, async ({ page }, info) => {
+    const sent = await open(page, tool);
+    const box = tool === "weapons" ? page.locator('[data-section="look"]').getByRole("textbox") : page.getByRole("textbox", { name: "Name", exact: true });
+    await box.fill("One");
+    await box.press("ControlOrMeta+s");
+    await expect.poll(() => sent[tool].length).toBe(1);
+    await expect(bar(page)).toContainText("Saved");
+    // nothing to save: nothing sent
+    await box.press("ControlOrMeta+s");
+    await page.waitForTimeout(300);
+    expect(sent[tool]).toHaveLength(1);
+    await box.fill("Two");
+    await back(page).click();
+    const ask = page.getByRole("alertdialog");
+    await expect(ask.getByRole("button")).toHaveText(["Cancel", "Leave", "Save and leave"]);
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: info.outputPath(`leave-${tool}.png`) });
+    // it couldn't be saved: still here
+    await page.route(`**/api/tools/${tool}/save`, (r) => r.fulfill({ json: { error: "The disk is full." } }));
+    await ask.getByRole("button", { name: "Save and leave" }).click();
+    await expect(ask).toContainText("Your changes are still here.");
+    await page.unroute(`**/api/tools/${tool}/save`);
+    await page.route(`**/api/tools/${tool}/save`, (r) => (sent[tool].push(r.request().postDataJSON()), r.fulfill({ json: { ok: true, status: { ...(tool === "weapons" ? weaponStatus() : classStatus()), [tool]: r.request().postDataJSON()[tool] } } })));
+    await ask.getByRole("button", { name: "Save and leave" }).click();
+    await overview(page);
+    expect((sent[tool][1][tool] as { display: string }[])[0].display).toBe("Two");
+  });
+
+test("a weapon's way to its logic graph asks about what's unsaved", async ({ page }) => {
+  await open(page, "weapons");
+  await page.route("**/api/tools/studio/graph/lsw_rifle", (r) => (r.request().method() === "POST" ? r.fulfill({ json: { ok: true } }) : r.fulfill({ status: 404, json: {} })));
+  await page.locator('[data-section="look"]').getByRole("textbox").fill("Changed");
+  await page.getByRole("button", { name: "Advanced", exact: true }).click();
+  await page.locator('[data-section="logic"] summary').click();
+  await page.getByRole("button", { name: "Edit in Game Mode Studio" }).click();
+  const ask = page.getByRole("alertdialog");
+  await expect(ask).toContainText(/without saving/i);
+  await ask.getByRole("button", { name: "Cancel" }).click();
+  await expect(bar(page)).toContainText("Unsaved changes");
 });

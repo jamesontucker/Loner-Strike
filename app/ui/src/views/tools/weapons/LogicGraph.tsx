@@ -3,10 +3,10 @@
 // Studio's own canvas; compiled, it always loads with the weapons. Most weapons never need one.
 
 import { useState } from "react";
-import { useNav } from "../../../store";
 import { BusyButton, useToast } from "../../../ui";
 import { serverText, tr, type Vars } from "../../../i18n";
 import { errorText, fetchOk, ToolsError } from "../common/api";
+import { useLeaveFor } from "../common/shell";
 import { emptyGraph, parseGraph, type Graph } from "../studio/schema";
 import { saveGraph } from "../studio/studioApi";
 import { Section, useOpen } from "./WeaponForm";
@@ -37,6 +37,7 @@ export async function findLogic(name: string): Promise<"none" | "here"> {
 export function LogicGraph({ name, display, saved }: { name: string; display: string; saved: boolean }) {
   const [busy, setBusy] = useState(false);
   const toast = useToast();
+  const leaveFor = useLeaveFor();
   const { isOpen, toggle } = useOpen();
   const open = async () => {
     setBusy(true);
@@ -49,7 +50,7 @@ export function LogicGraph({ name, display, saved }: { name: string; display: st
         const r = await saveGraph(g);
         if ((r as { error?: string }).error) throw new Error((r as { error?: string }).error);
       }
-      useNav.getState().go("tools", `studio:${id}`);
+      await leaveFor(`studio:${id}`);
     } catch (e) {
       toast(errorText(e), true);
     } finally {

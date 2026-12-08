@@ -15,7 +15,7 @@ import { ActionBar } from "../common/ActionBar";
 import { errorText, useBusy } from "../common/api";
 import { matches, searchWords } from "../common/search";
 import { useReportAddress } from "../common/address";
-import { useToolCrumbs, useToolSteps } from "../common/shell";
+import { useLeaveFor, useToolCrumbs, useToolSteps } from "../common/shell";
 import { applyLive, checkTypes, creatureStatus, LOOKS, liveStatus, lookModel, saveTypes, spawnOne, usedBy, type TypeUser, type Checked, type Creature, type Placed, type Problem, type Status, type TypeRow } from "./creaturesApi";
 import { SendToServers } from "./SendToServers";
 import { TypeForm } from "./TypeForm";
@@ -53,6 +53,7 @@ export default function Creatures() {
   const { working, run } = useBusy();
   const status = useQuery({ queryKey: ["tools", "creatures"], queryFn: ({ signal }) => creatureStatus(signal) });
   const live = useQuery({ queryKey: ["tools", "creatures", "live"], queryFn: ({ signal }) => liveStatus(signal), refetchOnWindowFocus: true, staleTime: 5_000 });
+  const leaveFor = useLeaveFor();
   const [tab, setTab] = useState<Tab>(useToolArg() === WAVES ? "waves" : "types");
   const [types, setTypes] = useState<Creature[] | null>(null);
   const [saved, setSaved] = useState<Creature[] | null>(null);
@@ -316,8 +317,8 @@ export default function Creatures() {
           t={tx}
           k="npcHint"
           components={{
-            editor: <button type="button" className="link inline" onClick={() => useNav.getState().go("tools", "editor")} />,
-            studio: <button type="button" className="link inline" onClick={() => useNav.getState().go("tools", "studio")} />,
+            editor: <button type="button" className="link inline" onClick={() => void leaveFor("editor")} />,
+            studio: <button type="button" className="link inline" onClick={() => void leaveFor("studio")} />,
           }}
         />
       </p>
@@ -507,6 +508,7 @@ export default function Creatures() {
 
       {tab === "types" && (
         <ActionBar
+        saveKey
           dirty={dirty}
           errors={errors.length}
           working={working}

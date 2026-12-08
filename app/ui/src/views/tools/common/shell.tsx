@@ -15,7 +15,7 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { create } from "zustand";
-import { confirmLeave, forgetUnsavedEdits, hasUnsavedEdits, isPageEntry, useNav } from "../../../store";
+import { confirmLeave, forgetUnsavedEdits, hasUnsavedEdits, isPageEntry, leaveOpts, useNav } from "../../../store";
 import { useToolPage } from "../../../stores/toolPage";
 import { useTools } from "../../../stores/tools";
 import { useConfirm } from "../../../ui";
@@ -160,6 +160,14 @@ async function leaveTo(address: string, ask: ReturnType<typeof useConfirm>) {
   openAddress(address, true);
 }
 
+/** A tool's own link to another tool: asks first about unsaved edits. */
+export function useLeaveFor() {
+  const ask = useConfirm();
+  return async (address: string) => {
+    if (await confirmLeave(ask)) useNav.getState().go("tools", address);
+  };
+}
+
 /** Back: the step before in Tools, or up one crumb when Tools was opened here. */
 function goBack(up: string | null, ask: ReturnType<typeof useConfirm>) {
   if ((toolsEntry()?.depth ?? 0) > 0) history.back();
@@ -241,7 +249,7 @@ export function useToolsShell(startFrom: (address: string | null) => void) {
       if (to.tools === now || stepTo(to.tools)) return;
       if (hasUnsavedEdits() && !sameEdits(to.tools, now)) {
         asking = true;
-        const leave = await ask(tx("leaveWithoutSavingChanges"), { ok: tx("leave"), danger: true });
+        const leave = await ask(tx("leaveWithoutSavingChanges"), leaveOpts(tx("leave")));
         await new Promise((r) => setTimeout(r, 50));
         asking = false;
         if (!leave) {

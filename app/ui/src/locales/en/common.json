@@ -105,7 +105,9 @@
     "lostPhone": "Can't reach your computer. Check it's on and on the same Wi-Fi as this phone.",
     "leaveAsk": "Leave without saving your changes?",
     "leave": "Leave",
-    "sending": "Sending…"
+    "sending": "Sending…",
+    "saveLeave": "Save and leave",
+    "saveLeaveFailed": "Not everything could be saved. Your changes are still here."
   },
   "showAllMaps": "Show all maps",
   "size": "Size",
