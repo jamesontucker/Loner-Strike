@@ -50,10 +50,12 @@ pub fn hint_as(lang: &str, names: &[String], how: &str) -> String {
             return format!("反恐精英团队语音。玩家：{n}。地点：A点、B点、中路、长廊、短廊、CT出生点、T出生点。{guns}。{o}");
         }
         _ => {
+            // (the names last: Whisper keeps the end of a long prompt, and leans on what's nearest. No orders
+            // to one by name in it: on noise Whisper can write its prompt back)
             return format!(
-                "Counter-Strike team voice. Players: {n}. Places: A site, B site, long, short, mid, catwalk, tunnels, ct spawn, t spawn, \
-                 ramp, connector, banana, apartments, pit, heaven, vents, hostages. AWP, AK, M4, deagle, rotate, plant, defuse, rush, \
-                 eco, force, save, flash, smoke."
+                "Counter-Strike team voice. Places: A site, B site, bomb site, long, short, mid, catwalk, tunnels, ct spawn, t spawn, \
+                 ramp, banana, apartments, pit, heaven, vents. AWP, AK, M4, deagle, C4, rotate, plant, defuse, rush, eco, force, save, \
+                 flash, smoke, nade. Conga line, single file. Players: {n}."
             )
         }
     };

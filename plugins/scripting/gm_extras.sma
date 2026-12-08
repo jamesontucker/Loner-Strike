@@ -166,8 +166,8 @@ public plugin_init()
 	g_pEmpty         = register_cvar("gm_empty", "0")
 	g_pEmptyMap      = register_cvar("gm_empty_map", "")
 	g_pEmptyMode     = register_cvar("gm_empty_mode", "")
-	// voice to the bots: what was heard (or that nothing was) shown to the one who said it
-	g_pVoiceHeard    = register_cvar("gm_voice_heard", "1")
+	// voice to the bots: what was heard (or that nothing was) shown to the one who said it (off)
+	g_pVoiceHeard    = register_cvar("gm_voice_heard", "0")
 	g_pChattime    = get_cvar_pointer("mp_chattime")
 
 	register_srvcmd("gm_extrasreload", "srv_reload")
@@ -945,7 +945,7 @@ voice_plain(s[])
 // not running: says so, once each
 public voice_talked(id)
 {
-	if (id < 1 || id > MaxClients || !is_user_connected(id) || is_user_bot(id) || !get_pcvar_num(g_pVoiceHeard) || g_VoiceNoted[id] == get_user_userid(id))
+	if (id < 1 || id > MaxClients || !is_user_connected(id) || is_user_bot(id) || g_VoiceNoted[id] == get_user_userid(id))
 		return
 	new Float:now = get_gametime()
 	new bool:starting = equal(g_VoiceState, "starting") && now - g_VoiceStateAt < 90.0

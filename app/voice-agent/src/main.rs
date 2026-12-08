@@ -276,7 +276,11 @@ impl Hearing {
             model: model.to_string(),
             threads,
             lang,
-            intent: (lang == "en" && !intent.is_empty() && !intent_model.is_empty()).then(|| (intent.to_string(), intent_model.to_string())),
+            // (off: the bot chat reads loosely worded lines itself now, and knows many more orders than the
+            // small model, which changed what was said - dropped the second order, guessed a place or a gun.
+            // LS_VOICE_INTENT set: on, to measure one)
+            intent: (lang == "en" && std::env::var_os("LS_VOICE_INTENT").is_some() && !intent.is_empty() && !intent_model.is_empty())
+                .then(|| (intent.to_string(), intent_model.to_string())),
         }
     }
 }

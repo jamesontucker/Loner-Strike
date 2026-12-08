@@ -386,8 +386,8 @@
   "gm_voice_heard": {
     "name": "Show what voice heard",
     "options": {
-      "0": "On",
-      "1": "Off"
+      "0": "Off",
+      "1": "On"
     }
   },
   "gm_botchat_obey": {

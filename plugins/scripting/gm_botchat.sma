@@ -296,7 +296,11 @@ new g_AskBot[33], g_AskIntent[33], Float:g_AskAt[33]  // per person: the bot the
 // what a bot was asked to do: the request, by whom, tries left after "1 sec", where to
 new Float:g_ReqSetAt[33]             // when it took the order it has
 new Float:g_ReqHoldEnd[33]           // when a person's "wait" it took runs out
-new g_CrazyKind[33], g_CrazyStep[33], g_CrazyEnt[33], Float:g_CrazyPt[33][3]
+new g_CrazyKind[33], g_CrazyStep[33], g_CrazyEnt[33]
+new g_CongaLead, g_CongaBy, g_CongaRound, Float:g_CongaUntil, g_CongaGoal, Float:g_CongaGoalAt, Float:g_CongaTo[3], Float:g_CongaWas[3], Float:g_CongaMoved
+new g_CongaPos[33], Float:g_CongaNudge[33], g_CongaAhead[33]
+enum { CR_NONE, CR_COMING, CR_STARTED, CR_SEEN }
+new g_CrazyState[33], Float:g_CrazyAt[33], g_CrazyTry[33], g_CrazyArg[33], bool:g_CrazyTurned[33], Float:g_CrazyYaw[33], g_CrazyNades[33], Float:g_CrazyFrom[33][3]
 new g_CrazyFor[33], Float:g_CrazyUntil[33]   // who a stunt is for, and how long it can go on
 // seeing an order through (task_order_watch): watching, tried again already, the closest it's been and
 // when, where it last got to and when
@@ -306,6 +310,7 @@ new bool:g_ReqShort[33]                  // a few seconds' order, not one to kee
 new bool:g_FtThere[33], Float:g_FtNudge[33]
 new bool:g_FtOn[33], bool:g_FtAgain[33], Float:g_FtBest[33], Float:g_FtBestAt[33], Float:g_FtPos[33][3], Float:g_FtMovedAt[33], Float:g_FtSaid
 new g_ReqAct[33], g_ReqFor[33], g_ReqForUser[33], g_ReqArg[33], g_ReqTries[33], g_ReqPlace[33][32], bool:g_ReqTeam[33]
+#define TASK_CONGA 9670                    // the conga line (one)
 #define TASK_HOP 9630                      // jumps (+ bot)
 #define TASK_ORDERWATCH 9590               // seeing orders through (one for everyone)
 #define TASK_REQCHECK 8620                 // did it take? (+ bot)
@@ -785,6 +790,7 @@ public plugin_init()
 	register_srvcmd("gm_botchat_ask", "cmd_ask")
 	register_srvcmd("gm_botchat_filter", "cmd_filter")
 	register_srvcmd("gm_botchat_selftest", "cmd_selftest")
+	register_srvcmd("gm_botchat_parse", "cmd_parse")
 	register_srvcmd("gm_botchat_names", "cmd_names")
 	register_srvcmd("gm_botchat_langs", "cmd_langs")
 	// (testing only, the bot simulation: with 1, a bot can stand in for the person asking)
@@ -9425,7 +9431,7 @@ Float:nades_heard(id, to, Float:extra)
 }
 
 // The small ones, done on the spot
-do_it(bot, human, what)
+do_it(bot, what)
 {
 	new Float:me[3], Float:p[3]
 	pev(bot, pev_origin, me)
@@ -9662,7 +9668,7 @@ new const LOOSE[][][] =
 	{ "spin,twirl,pirouette", "", "" },
 	{ "turn", "around", "" },
 	{ "rush,run,charge,go,attack,push,sprint,storm", "knife,knive,knifes", "me" },
-	{ "take,pull,get,use,switch,bring,hold,equip,knife", "knife,out,knive", "bomb" },
+	{ "take,pull,get,use,switch,bring,hold,equip,knife,whip", "knife,knive", "fight" },
 	{ "stop,cease,quit,hold", "shoot,fire,firing,spraying", "" },
 	{ "reload", "", "" },
 	{ "follow,trail,tail,shadow,accompany,escort", "me,us,behind", "" },
@@ -9674,7 +9680,7 @@ new const LOOSE[][][] =
 	{ "form,make,start,do,get", "conga,single", "" },
 	{ "form,make,get,stand,line,queue", "line,up,row", "down" },
 	{ "circle,orbit,surround", "me,around,us", "" },
-	{ "dance,boogie,twerk,groove,party", "", "" },
+	{ "dance,boogie,twerk,groove", "", "" },
 	{ "jump,hop,leap,bounce", "", "down" },
 	{ "crouch,duck,squat,teabag", "", "" },
 	{ "bow,kneel,worship,salute", "", "" },
@@ -9710,6 +9716,9 @@ loose_intent(const plain[], &arg, bool:early)
 			continue
 		// ("knife out" needs its knife, "hold here" isn't it)
 		if (LOOSE_IT[r] == I_DOIT && LOOSE_ARG[r] == DO_KNIFE && !word_in(plain, "knife") && !word_in(plain, "knives"))
+			continue
+		// ("drop your gun" while people buy: to them)
+		if (LOOSE_IT[r] == I_DOIT && LOOSE_ARG[r] == DO_TOSS && word_in(plain, "drop") && !word_in(plain, "air") && (g_Freeze || get_gametime() - g_RoundLiveAt < 20.0))
 			continue
 		// ("drop your guns on the floor": the pile)
 		if (LOOSE_IT[r] == I_DOIT && LOOSE_ARG[r] == DO_TOSS && (word_in(plain, "floor") || word_in(plain, "ground") || word_in(plain, "pile") || word_in(plain, "bomb")))
@@ -9907,6 +9916,12 @@ phrase_intent(id, const c[], &arg, place[], plen)
 	if (any_in(c, BUYME, sizeof BUYME) && (arg = gun_asked(c)) != 0 && arg != ITEM_KIT
 		&& arg != CSW_FLASHBANG && arg != CSW_SMOKEGRENADE && arg != CSW_HEGRENADE)
 		return I_BUYFOR
+	// ("someone buy me a gun": a rifle)
+	if (any_in(c, BUYME, sizeof BUYME) && word_in(c, "me") && (word_in(c, "gun") || word_in(c, "weapon") || word_in(c, "rifle") || word_in(c, "something") || word_in(c, "again")))
+	{
+		arg = get_user_team(id) == 2 ? CSW_M4A1 : CSW_AK47
+		return I_BUYFOR
+	}
 	arg = 0
 	// a buy call ("eco", "lets force", "full buy"); asked ("eco?") it's about the money
 	if (!q)
@@ -9935,7 +9950,7 @@ phrase_intent(id, const c[], &arg, place[], plen)
 	static const GUN[][] = { "what gun", "which gun", "what weapon", "which weapon", "what you got", "what do you have",
 		"whatcha got", "what are you using", "what you using", "your gun", "your weapon", "what you have", "what did you buy",
 		"what you buy", "what did you get", "what you rocking" }
-	if (any_in(c, GUN, sizeof GUN) || ((phrase_is(c, "weapon") || phrase_is(c, "gun") || phrase_is(c, "guns")) && q))
+	if ((any_in(c, GUN, sizeof GUN) && !word_in(c, "save") && !word_in(c, "keep") && !word_in(c, "throw") && !word_in(c, "drop")) || ((phrase_is(c, "weapon") || phrase_is(c, "gun") || phrase_is(c, "guns")) && q))
 		return I_GUN
 	// health
 	if ((word_in(c, "hp") || word_in(c, "health") || word_in(c, "hurt") || word_in(c, "you low") || word_in(c, "how low")
@@ -9951,7 +9966,7 @@ phrase_intent(id, const c[], &arg, place[], plen)
 		&& (q || word_in(c, "you") || word_in(c, "your")))
 		return I_ARMOR
 	// enemies left
-	static const LEFT[][] = { "how many left", "how many alive", "how many are left", "how many enemies", "how many of them",
+	static const LEFT[][] = { "whos alive", "who is alive", "whos still alive", "how many left", "how many alive", "how many are left", "how many enemies", "how many of them",
 		"how many remain", "whos left", "who is left", "anyone left", "how many t", "how many ct", "how many ts", "how many cts",
 		"how many terrorists", "how many still", "how many more" }
 	if (any_in(c, LEFT, sizeof LEFT) || (q && (phrase_is(c, "how many") || phrase_is(c, "left"))))
@@ -10030,7 +10045,7 @@ phrase_intent(id, const c[], &arg, place[], plen)
 	if (any_in(c, EACH, sizeof EACH))
 		return I_SHOOTEACH
 	static const CRAZY[][] = { "something crazy", "something stupid", "something cool", "something funny", "something dumb", "go crazy",
-		"show off", "something insane", "something wild" }
+		"show off", "something insane", "something wild", "craziness", "some crazy" }
 	if ((any_in(c, CRAZY, sizeof CRAZY) && !about_past(c)) || crazy_asked(c))
 		return I_CRAZY
 	static const CONGA[][] = { "conga", "line behind me", "single file", "follow the leader", "in a line behind", "line up behind",
@@ -10152,8 +10167,8 @@ phrase_intent(id, const c[], &arg, place[], plen)
 		return I_INFO
 	arg = 0
 	place[0] = 0
-	// go somewhere (slowly, said so: walking)
-	if (goto_target(c, arg, place, plen))
+	// go somewhere (slowly, said so: walking); not "ill go b", about themself
+	if (!lead_word(c, "ill") && !word_in(c, "im going") && !word_in(c, "i will go") && !word_in(c, "i go") && goto_target(c, arg, place, plen))
 	{
 		static const SLOW[][] = { "slow", "slowly", "walk", "walking", "quiet", "quietly", "sneak", "shift", "silent" }
 		if (any_in(c, SLOW, sizeof SLOW))
@@ -10170,7 +10185,7 @@ phrase_intent(id, const c[], &arg, place[], plen)
 	}
 	arg = 0
 	// ("push", "rush" with no place: in with whoever said it)
-	static const CHARGE[][] = { "push", "rush", "push now", "rush now", "push push", "rush rush", "lets push", "lets rush", "charge", "attack", "push them", "rush them", "push it" }
+	static const CHARGE[][] = { "go rush", "go push", "rush in", "go in", "push", "rush", "push now", "rush now", "push push", "rush rush", "lets push", "lets rush", "charge", "attack", "push them", "rush them", "push it" }
 	for (new i = 0; i < sizeof CHARGE; i++)
 		if (phrase_is(c, CHARGE[i]))
 			return I_FOLLOW
@@ -10351,7 +10366,13 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 		for (new k = 0; k < n; k++)
 			// (two go orders to different places in one line - "2 go a, rest b" - are both kept)
 			if (list[k] == it && (it != I_GOTO || args[k] == arg))
+			{
 				dup = true
+				// ("conga time, celery takes the lead": said twice, the name's who it's for)
+				if (!ntargets[k])
+					for (new j = 0; j < nn; j++)
+						targets[k][ntargets[k]++] = names[j]
+			}
 		if (dup)
 			continue
 		static const OTHERS[][] = { "rest", "else", "others", "someone", "somebody", "anyone", "anybody" }
@@ -11748,7 +11769,7 @@ bool:brain_cvar(const name[])
 // under 35 s left it turns it down, and "cant rn" says so)
 bool:carrier_follows(it)
 {
-	return (it == I_FOLLOW || it == I_COME) && !g_Freeze && brain_cvar("bot_ls_carrier_follow")
+	return (it == I_FOLLOW || it == I_COME || (it == I_GOTO && obey_always())) && !g_Freeze && brain_cvar("bot_ls_carrier_follow")
 }
 
 // With the bomb down the brain drops every order; a newer one (bot_ls_planted_orders) lets a T keep
@@ -11845,7 +11866,7 @@ bool:on_the_spot(bot, human, it)
 {
 	if (it == I_UTIL)
 		return true
-	if (!obey_always() || (it != I_JUMP && it != I_LOOK && it != I_SAYHI && it != I_DANCE && it != I_CRAZY && it != I_SHOOT && it != I_DOIT))
+	if (!obey_always() || (it != I_HOLD && it != I_JUMP && it != I_LOOK && it != I_SAYHI && it != I_DANCE && it != I_CRAZY && it != I_SHOOT && it != I_DOIT))
 		return false
 	if (!g_BombPlanted || get_user_team(bot) == 1)
 		return true
@@ -12138,6 +12159,8 @@ order_end_fun(bot)
 {
 	new bool:crazy = g_CrazyFor[bot] && get_gametime() < g_CrazyUntil[bot]
 	g_CrazyFor[bot] = 0
+	g_CrazyState[bot] = 0
+	remove_task(TASK_HOP + bot)
 	new it = g_ReqAct[bot]
 	if (!g_Fork || !is_user_connected(bot) || !is_user_alive(bot))
 		return
@@ -12208,7 +12231,12 @@ req_do(bot, human, it, arg)
 			new secs = match_like() ? 15 : random_num(7, 13)
 			if (g_ReqUntil[bot] > 0.0)
 				secs = clamp(floatround(g_ReqUntil[bot] - get_gametime()), 1, 30)
-			server_cmd("ls_bot %d hold %d bc%s", bot, secs, long_arg(bot))
+			// (the bomb in its hands, or down: the brain won't hold it, so it stays put this way - it still
+			// turns and shoots - for as long as that's sane)
+			if (user_has_weapon(bot, CSW_C4) || g_BombPlanted)
+				server_cmd("ls_bot %d freeze 12", bot)
+			else
+				server_cmd("ls_bot %d hold %d bc%s", bot, secs, long_arg(bot))
 			g_ReqHoldEnd[bot] = g_ReqUntil[bot] > 0.0 ? g_ReqUntil[bot] + 1.0 : get_gametime() + float(max(secs, order_len(bot))) + 1.0
 		}
 		// "go b": it holds the spot a while once there (longer in a match); "come here" just comes
@@ -12240,8 +12268,8 @@ req_do(bot, human, it, arg)
 		case I_LINEUP: lineup_go(bot, human, arg)
 		case I_SHOOT: shoot_fire(bot, g_ShootAtEnt[bot], g_ShootAtPt[bot], 0.6, false)
 		case I_CRAZY: crazy_do(bot, human)
-		case I_DOIT: do_it(bot, human, arg)
-		case I_CONGA, I_PAIR: follow_on(bot)
+		case I_DOIT: do_it(bot, arg)
+		case I_PAIR: follow_on(bot)
 		case I_TRADE: trade_go(bot, human)
 		case I_BOOST: boost_go(bot, human)
 		case I_GUARD: guard_go(bot, human, arg)
@@ -12677,8 +12705,24 @@ Float:conga_heard(id, to, bool:team, Float:extra)
 	new leader = to && is_user_alive(to) && get_user_team(to) == t ? to : id
 	if (leader == id && !alive_asker(id))
 		return 0.0
-	new list[32]
-	new n = team_poll(id, 0, I_CONGA, list, 8, team, extra, true, leader)
+	// (on Always everyone alive; else the ones who will)
+	new list[32], n
+	if (obey_always())
+	{
+		new acks
+		for (new b = 1; b <= MaxClients && n < 31; b++)
+			if (b != id && b != leader && is_user_alive(b) && is_user_bot(b) && get_user_team(b) == t && (!user_has_weapon(b, CSW_C4) || brain_cvar("bot_ls_carrier_follow")))
+			{
+				list[n++] = b
+				trace_bot(b)
+			}
+		for (new i = 0; i < n && acks < 2; i++)
+			if (!g_WasBusy[list[i]] && !g_AiState[list[i]] && random_num(0, 1) && answer_soon(list[i], "r_req_conga", id, team, extra + float(acks) * 1.5))
+				acks++
+		trace_add(g_TrDecision, charsmax(g_TrDecision), fmt("%d took", n))
+	}
+	else
+		n = team_poll(id, 0, I_CONGA, list, 12, team, extra, true, leader)
 	if (!n)
 		return 1.5
 	// (nearest the leader first)
@@ -12697,20 +12741,145 @@ Float:conga_heard(id, to, bool:team, Float:extra)
 				list[j] = x
 			}
 		}
-	if (leader != id && is_user_bot(leader))
-	{
+	if (leader != id)
 		req_set(leader, id, I_CONGA, 0, "", team, false, false, 1)
-		req_attempt(leader)
-	}
 	for (new i = 0; i < n; i++)
 	{
-		req_set(list[i], id, I_CONGA, i ? list[i - 1] : leader, "", team, false, false, 1)
-		if (g_Freeze)
-			g_ReqWaitLive[list[i]] = true
-		else
-			req_attempt(list[i])
+		req_set(list[i], id, I_CONGA, 0, "", team, false, false, 1)
+		g_CongaPos[list[i]] = i + 1
+		g_CongaNudge[list[i]] = 0.0
+		g_CongaAhead[list[i]] = 0
 	}
+	g_CongaLead = leader
+	g_CongaBy = id
+	g_CongaRound = g_Round
+	g_CongaUntil = order_until(g_LineSecs == 0.0 ? ORDER_ROUND : g_LineSecs, get_gametime())
+	g_CongaGoal = -1
+	remove_task(TASK_CONGA)
+	set_task(1.0, "task_conga", TASK_CONGA, _, _, "b")
 	return 2.0
+}
+
+// The line kept together: each follows the one ahead of it that's still in it and not fighting; a gap is
+// closed, whoever was in a fight rejoins. A bot leading walks from place to place and waits for the
+// tail. Till "stop", the time asked, the round's end
+
+bool:in_conga(b)
+{
+	return is_user_connected(b) && is_user_alive(b) && is_user_bot(b) && g_ReqAct[b] == I_CONGA && g_ReqFor[b] == g_CongaBy
+}
+
+// Who's next ahead of this place in the line (0: the leader)
+conga_ahead(pos)
+{
+	new best, at
+	for (new b = 1; b <= MaxClients; b++)
+		if (b != g_CongaLead && in_conga(b) && g_CongaPos[b] < pos && g_CongaPos[b] > at && !bot_target(b))
+		{
+			at = g_CongaPos[b]
+			best = b
+		}
+	return best
+}
+
+public task_conga()
+{
+	new Float:now = get_gametime(), n, first
+	for (new b = 1; b <= MaxClients; b++)
+		if (b != g_CongaLead && in_conga(b))
+		{
+			n++
+			if (!first || g_CongaPos[b] < g_CongaPos[first])
+				first = b
+		}
+	// (a bot that led is dead or told something else: the next one leads; a person dead: over)
+	if (g_CongaLead != g_CongaBy && !in_conga(g_CongaLead) && n > 1)
+	{
+		g_CongaLead = first
+		g_CongaGoal = -1
+		n--
+	}
+	new lead = g_CongaLead
+	if (!n || g_CongaRound != g_Round || g_RoundOver || now > g_CongaUntil || !is_user_connected(g_CongaBy) || !is_user_alive(lead))
+	{
+		remove_task(TASK_CONGA)
+		for (new b = 1; b <= MaxClients; b++)
+			if (in_conga(b))
+			{
+				if (g_Fork)
+					server_cmd("ls_bot %d release bc", b)
+				req_clear(b)
+			}
+		g_CongaBy = g_CongaLead = 0
+		return
+	}
+	if (g_Freeze)
+		return
+	new Float:far = 0.0
+	for (new b = 1; b <= MaxClients; b++)
+	{
+		if (b == lead || !in_conga(b) || bot_target(b))
+			continue
+		new ahead_ = conga_ahead(g_CongaPos[b])
+		if (!ahead_)
+			ahead_ = lead
+		new Float:d = entity_dist(b, ahead_)
+		far = floatmax(far, entity_dist(b, lead))
+		// (someone new ahead, or it's fallen behind or let go)
+		new Float:v[3]
+		pev(b, pev_vuser1, v)
+		if (now >= g_CongaNudge[b] && (ahead_ != g_CongaAhead[b] || d > 300.0 || v[0] <= now))
+		{
+			g_CongaAhead[b] = ahead_
+			g_CongaNudge[b] = now + 5.0
+			new secs = clamp(floatround(g_CongaUntil - now), 5, 300)
+			if (brain_cvar("bot_ls_conga"))
+				server_cmd("ls_bot %d follow %d 60 gap 70 for %d", b, ahead_, secs)
+			else
+				server_cmd("ls_bot %d follow %d 30", b, ahead_)
+		}
+	}
+	if (lead == g_CongaBy || !is_user_bot(lead) || bot_target(lead))
+		return
+	// the bot in front: waits for a tail that's a long way back, else on to the next place
+	if (far > 900.0 && n < 12)
+	{
+		server_cmd("ls_bot %d freeze 1.5", lead)
+		g_CongaMoved = now
+		return
+	}
+	new Float:o[3]
+	pev(lead, pev_origin, o)
+	if (get_distance_f(o, g_CongaWas) > 60.0)
+	{
+		g_CongaWas = o
+		g_CongaMoved = now
+	}
+	if (g_CongaGoal < 0 || get_distance_f(o, g_CongaTo) < 200.0 || now - g_CongaMoved > 5.0)
+	{
+		// (the sites, mid-way, the two spawns: real places it can walk to)
+		new Float:places[5][3], k
+		for (new s = 0; s < g_SiteCount && k < 3; s++)
+			places[k++] = g_Sites[s]
+		if (g_HaveT)
+			places[k++] = g_SpawnT
+		if (g_HaveCT)
+			places[k++] = g_SpawnCT
+		if (!k)
+			return
+		new pick = random(k)
+		if (pick == g_CongaGoal)
+			pick = (pick + 1) % k
+		g_CongaGoal = pick
+		g_CongaTo = places[pick]
+		g_CongaMoved = now
+		g_CongaGoalAt = 0.0
+	}
+	if (now >= g_CongaGoalAt)
+	{
+		g_CongaGoalAt = now + 8.0
+		server_cmd("ls_bot %d goto %.0f %.0f %.0f 1 0 bc for 60", lead, g_CongaTo[0], g_CongaTo[1], g_CongaTo[2])
+	}
 }
 
 // "raj and lamb stick together", "you two stick together": the second follows the first (and
@@ -12864,44 +13033,50 @@ public task_follow_on(tid)
 new const CRAZY_TAG[CRAZY_COUNT] = { 1, 4, 3, 3, 1, 1, 1, 3, 4, 1, 2, 1, 2, 2, 2, 2, 1, 1, 1, 2, 4, 2, 3, 4, 4, 1, 2, 2, 4, 5, 1, 2 }
 new g_CrazyLast[8], g_CrazyLastN
 
+// The ones someone can see, that last, and that the brain can't quietly drop: the knife run, the bunny
+// hops, every grenade at once, spinning and shooting the sky, laps round whoever asked, moonwalking,
+// standing on a head, flashing itself, the floor is lava, slashing about, circling, the knife spin.
+// The rest (its logo, a noscope, dropping its gun, a lone rush, a hiding spot, a far corner, "deagle
+// only"...) were over in a second, out of sight or never happened (a crouch under a go order)
+bool:crazy_seen_kind(k)
+{
+	static const SEEN[] = { 0, 3, 7, 9, 10, 12, 14, 17, 20, 25, 26, 31 }
+	for (new i = 0; i < sizeof SEEN; i++)
+		if (SEEN[i] == k)
+			return true
+	return false
+}
+
 crazy_weight(bot, k)
 {
-	new tag = CRAZY_TAG[k]
-	new bool:wild = trait(bot, "humor", "goofy") || trait(bot, "humor", "troll") || trait(bot, "age", "kid") || has_persona(bot, "jmk")
-	new bool:hard = fun_tryhard(bot)
-	new w = tag == 4 ? 2 : 1
-	if (wild && (tag == 1 || tag == 2))
-		w += 3
-	if (hard)
-		w = tag == 3 ? 5 : tag == 4 ? 2 : 0
-	if (tag == 5 && trait(bot, "warmth", "warm"))
-		w += 3
+	if (!crazy_seen_kind(k))
+		return 0
 	for (new i = 0; i < g_CrazyLastN; i++)
 		if (g_CrazyLast[i] == k)
 			return 0
-	// (the ones that need a gun it doesn't have: not offered)
-	if ((k == 2 || k == 23) && !user_has_weapon(bot, CSW_AWP) && !(k == 2 && user_has_weapon(bot, CSW_SCOUT)))
-		return 0
-	if (k == 19 && !user_has_weapon(bot, CSW_M3) && !user_has_weapon(bot, CSW_XM1014))
-		return 0
-	if (k == 24 && !user_has_weapon(bot, CSW_DEAGLE))
+	// (the bomb down or in its hands: where it stands)
+	if ((g_BombPlanted || user_has_weapon(bot, CSW_C4)) && k != 3 && k != 9 && k != 20 && k != 25 && k != 31)
 		return 0
 	if (k == 7 && !user_has_weapon(bot, CSW_HEGRENADE) && !user_has_weapon(bot, CSW_FLASHBANG) && !user_has_weapon(bot, CSW_SMOKEGRENADE))
 		return 0
 	if (k == 17 && !user_has_weapon(bot, CSW_FLASHBANG))
 		return 0
-	if ((k == 4 || k == 18 || k == 30) && !primary_csw(bot))
+	if (k == 9 && !primary_csw(bot))
 		return 0
-	// (and the ones with nowhere to go or nobody to do it with)
-	if ((k == 6 || k == 10) && !g_SiteCount)
+	if ((k == 14 || k == 26 || k == 10) && !nearest_teammate(bot))
 		return 0
-	if ((k == 14 || k == 26 || k == 29) && !nearest_teammate(bot))
+	if ((k == 12 || k == 14) && !brain_cvar("bot_ls_stunts"))
 		return 0
 	new Float:there[3]
-	if ((k == 5 || k == 12 || k == 13 || k == 19) && !enemy_spawn(bot, there))
+	if ((k == 0 || k == 12) && !enemy_spawn(bot, there))
 		return 0
-	if (k == 29 && (g_Freeze ? false : get_gametime() - g_RoundLiveAt > get_cvar_float("mp_buytime") * 60.0))
-		return 0
+	// (its own taste: a wild one the wild ones, a try-hard the flashy ones; nothing's ruled out)
+	new tag = CRAZY_TAG[k]
+	new w = 2
+	if ((tag == 1 || tag == 2) && (trait(bot, "humor", "goofy") || trait(bot, "humor", "troll") || trait(bot, "age", "kid")))
+		w += 2
+	if (tag == 3 && fun_tryhard(bot))
+		w += 2
 	return w
 }
 
@@ -12944,7 +13119,119 @@ ahead(bot, Float:dist, Float:up, Float:out[3])
 	out[2] += up
 }
 
+// Over to whoever asked first, when they're alive and it's too far off to see; then the stunt
 crazy_do(bot, human)
+{
+	g_CrazyTry[bot] = 0
+	g_CrazyArg[bot] = g_ReqArg[bot]
+	g_CrazyFor[bot] = human
+	g_CrazyUntil[bot] = get_gametime() + 40.0
+	g_CrazyState[bot] = 0
+	if (g_CrazyArg[bot] != CRAZY_KNIFE && human >= 1 && human <= MaxClients && is_user_alive(human) && !g_BombPlanted && !user_has_weapon(bot, CSW_C4))
+	{
+		new Float:d = entity_dist(bot, human), Float:o[3]
+		if (d > 500.0 && d < 2500.0)
+		{
+			pev(human, pev_origin, o)
+			server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 0 bc", bot, o[0], o[1], o[2])
+			g_CrazyState[bot] = CR_COMING
+			g_CrazyAt[bot] = get_gametime() + 9.0
+		}
+	}
+	g_ReqAct[bot] = 0
+	g_ReqFor[bot] = 0
+	if (!g_CrazyState[bot])
+		crazy_start(bot, human)
+}
+
+// Once a second: there yet, really doing it (else another one, twice at most), the line once it is
+crazy_tick(bot, Float:now)
+{
+	new human = g_CrazyFor[bot]
+	if (!human || !is_user_alive(bot) || g_RoundOver || now > g_CrazyUntil[bot])
+	{
+		g_CrazyState[bot] = 0
+		return
+	}
+	// (a fight comes first; after it, from the start)
+	if (bot_target(bot) || now - g_FightAt[bot] < 1.5)
+	{
+		if (g_CrazyState[bot] == CR_STARTED)
+		{
+			g_CrazyState[bot] = CR_COMING
+			g_CrazyAt[bot] = now + 1.0
+		}
+		return
+	}
+	switch (g_CrazyState[bot])
+	{
+		case CR_COMING:
+			if (now >= g_CrazyAt[bot] || (human <= MaxClients && is_user_alive(human) && entity_dist(bot, human) < 350.0))
+				crazy_start(bot, human)
+		case CR_STARTED:
+		{
+			new Float:o[3]
+			pev(bot, pev_origin, o)
+			new k = g_CrazyKind[bot]
+			new bool:going
+			switch (k)
+			{
+				case 3, 20: going = g_HopSeen[bot]
+				case 9, 25, 31: going = g_CrazyTurned[bot]
+				case 7, 17: going = crazy_nades(bot) < g_CrazyNades[bot]
+				default: going = get_distance_f(o, g_CrazyFrom[bot]) > 80.0
+			}
+			if (going)
+			{
+				g_CrazyState[bot] = CR_SEEN
+				g_CrazyAt[bot] = now + 3.0
+				g_CrazyFrom[bot] = o
+				g_CrazyTurned[bot] = g_HopSeen[bot] = false
+				return_crazy_line(bot, human, k)
+				// and now and then how it went ("worth it", "ok that was dumb")
+				if (random_num(0, 2) == 0)
+				{
+					new data[2]
+					data[0] = get_user_userid(bot)
+					data[1] = human
+					set_task(random_float(9.0, 13.0), "task_crazy_after", 0, data, 2)
+				}
+				if (get_pcvar_num(g_pAskTest) >= 2)
+					server_print("[bc] crazy bot=%d kind=%d started", bot, k)
+			}
+			else if (now >= g_CrazyAt[bot])
+			{
+				if (get_pcvar_num(g_pAskTest) >= 2)
+					server_print("[bc] crazy bot=%d kind=%d nothing", bot, k)
+				if (++g_CrazyTry[bot] > 2)
+					g_CrazyState[bot] = 0
+				else
+				{
+					g_CrazyArg[bot] = 0
+					crazy_start(bot, human)
+				}
+			}
+		}
+		case CR_SEEN:
+			if (now >= g_CrazyAt[bot])
+			{
+				g_CrazyState[bot] = 0
+				if (get_pcvar_num(g_pAskTest) >= 2)
+				{
+					new Float:o[3]
+					pev(bot, pev_origin, o)
+					server_print("[bc] crazy bot=%d kind=%d at5 %s", bot, g_CrazyKind[bot], g_HopSeen[bot] || g_CrazyTurned[bot] || get_distance_f(o, g_CrazyFrom[bot]) > 80.0 ? "on" : "off")
+				}
+			}
+	}
+}
+
+crazy_nades(bot)
+{
+	return cs_get_user_bpammo(bot, CSW_FLASHBANG) + cs_get_user_bpammo(bot, CSW_HEGRENADE) + cs_get_user_bpammo(bot, CSW_SMOKEGRENADE)
+}
+
+crazy_start(bot, human)
 {
 	new w[CRAZY_COUNT], total
 	for (new k = 0; k < CRAZY_COUNT; k++)
@@ -12961,6 +13248,17 @@ crazy_do(bot, human)
 	new r = random(max(total, 1)), k
 	for (k = 0; k < CRAZY_COUNT - 1 && r >= w[k]; k++)
 		r -= w[k]
+	if (!total)
+		k = 20
+	// ("rush in there with your knife")
+	if (g_CrazyArg[bot] == CRAZY_KNIFE)
+		k = 0
+	g_CrazyState[bot] = CR_STARTED
+	g_CrazyAt[bot] = get_gametime() + (k == 7 || k == 17 ? 5.0 : 2.0)
+	g_CrazyTurned[bot] = false
+	g_CrazyNades[bot] = crazy_nades(bot)
+	pev(bot, pev_origin, g_CrazyFrom[bot])
+	new who = human >= 1 && human <= MaxClients && is_user_alive(human) && get_user_team(human) == get_user_team(bot) ? human : nearest_teammate(bot)
 	if (g_CrazyLastN < sizeof g_CrazyLast)
 		g_CrazyLast[g_CrazyLastN++] = k
 	else
@@ -12971,7 +13269,6 @@ crazy_do(bot, human)
 	}
 	g_CrazyKind[bot] = k
 	g_CrazyFor[bot] = human
-	g_CrazyUntil[bot] = get_gametime() + ((k == 11) ? 120.0 : 30.0)
 	g_CrazyStep[bot] = 0
 	g_CrazyEnt[bot] = 0
 	new Float:p[3], Float:me[3]
@@ -12980,13 +13277,13 @@ crazy_do(bot, human)
 	switch (k)
 	{
 		// knife run at their spawn
-		case 0: { server_cmd("ls_bot %d knifeonly 20", bot); if (enemy_spawn(bot, p)) server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 0 bc", bot, p[0], p[1], p[2]); }
+		case 0: { server_cmd("ls_bot %d knifeonly 30", bot); if (crazy_there(bot, human, p) || enemy_spawn(bot, p)) server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 0 bc", bot, p[0], p[1], p[2]); }
 		// its logo on the nearest wall
 		case 1: spray_go(bot, SPOT_NONE)
 		// a noscope
 		case 2: { ahead(bot, 800.0, 40.0, p); server_cmd("ls_bot %d lookat %.0f %.0f %.0f 1", bot, p[0], p[1], p[2]); crazy_later(bot, 0.6); }
 		// a bunny-hop chain
-		case 3: server_cmd("ls_bot %d jump 10 0.45", bot)
+		case 3: { hops(bot, 14); if (enemy_spawn(bot, p) && !g_BombPlanted && !user_has_weapon(bot, CSW_C4) && spot_off(bot, 500.0, p)) server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 0 bc", bot, p[0], p[1], p[2]); }
 		// drops its gun: pistol only
 		case 4: engclient_cmd(bot, "drop")
 		// rushes alone, yelling
@@ -12998,14 +13295,14 @@ crazy_do(bot, human)
 		{
 			if (brain_cvar("bot_ls_stunts"))
 				server_cmd("ls_bot %d buy allnades", bot)
-			crazy_later(bot, brain_cvar("bot_ls_stunts") ? 1.2 : 0.1)
+			crazy_steps(bot)
 		}
 		// hides in a weird spot
 		case 8: { if (spot_off(bot, 500.0, p)) server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 15 bc", bot, p[0], p[1], p[2]); crazy_later(bot, 6.0); }
 		// spins, spraying at the sky
-		case 9: { server_cmd("ls_bot %d fire 3", bot); crazy_steps(bot); }
+		case 9: { server_cmd("ls_bot %d fire 6", bot); crazy_steps(bot); }
 		// laps round a site
-		case 10: { if (g_SiteCount) { g_CrazyPt[bot] = g_Sites[random(g_SiteCount)]; crazy_steps(bot); } }
+		case 10, 26: { g_CrazyEnt[bot] = who; crazy_steps(bot); }
 		// knife only for the rest of the round
 		case 11: server_cmd("ls_bot %d knifeonly %d", bot, left)
 		// walks "backwards": over to their side, looking back at its own spawn
@@ -13025,7 +13322,7 @@ crazy_do(bot, human)
 		// tries to stand on a teammate's head
 		case 14:
 		{
-			new m = nearest_teammate(bot)
+			new m = who
 			if (m && brain_cvar("bot_ls_stunts"))
 				server_cmd("ls_bot %d headstand %d 12", bot, m)
 			else if (m)
@@ -13048,13 +13345,13 @@ crazy_do(bot, human)
 		// throws its gun as far as it can
 		case 16: { ahead(bot, 300.0, 400.0, p); server_cmd("ls_bot %d lookat %.0f %.0f %.0f 1", bot, p[0], p[1], p[2]); crazy_later(bot, 0.5); }
 		// a flash at its own feet
-		case 17: server_cmd("ls_bot %d throw flash %.0f %.0f %.0f", bot, me[0], me[1], me[2] - 30.0)
+		case 17: server_cmd("ls_bot %d throw flash %.0f %.0f %.0f 1", bot, me[0], me[1], me[2] - 30.0)
 		// throws the bomb (or its gun) far
 		case 18: { ahead(bot, 300.0, 400.0, p); server_cmd("ls_bot %d lookat %.0f %.0f %.0f 1", bot, p[0], p[1], p[2]); crazy_later(bot, 0.5); }
 		// shotgun only, rushing
 		case 19: { engclient_cmd(bot, user_has_weapon(bot, CSW_M3) ? "weapon_m3" : "weapon_xm1014"); if (enemy_spawn(bot, p)) server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 0 bc", bot, p[0], p[1], p[2]); }
 		// the floor is lava
-		case 20: server_cmd("ls_bot %d jump 14 0.9", bot)
+		case 20: hops(bot, 14)
 		// shoots the windows and lights (the breakables near it)
 		case 21: { new e = breakable_near(bot); if (e) { new Float:none[3]; shoot_fire(bot, e, none, 1.0, false); } else { ahead(bot, 400.0, 200.0, p); shoot_fire(bot, 0, p, 0.8, false); } }
 		// plays dead in a corner and pops up
@@ -13064,9 +13361,8 @@ crazy_do(bot, human)
 		// deagle only
 		case 24: engclient_cmd(bot, "weapon_deagle")
 		// knife emote: slashing left and right
-		case 25: { server_cmd("ls_bot %d knifeonly 8", bot); server_cmd("ls_bot %d fire 3", bot); crazy_steps(bot); }
+		case 25: { server_cmd("ls_bot %d knifeonly 11", bot); server_cmd("ls_bot %d fire 10", bot); crazy_steps(bot); }
 		// circles a teammate
-		case 26: { g_CrazyEnt[bot] = nearest_teammate(bot); crazy_steps(bot); }
 		// runs to the far corner and guards it
 		case 27: { far_spot(bot, p); server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 30 bc", bot, p[0], p[1], p[2]); }
 		// climbs the highest spot it knows and won't come down
@@ -13085,19 +13381,15 @@ crazy_do(bot, human)
 		// rushes mid alone with a pistol
 		case 30: { engclient_cmd(bot, "drop"); if (enemy_spawn(bot, p)) server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 0 bc", bot, p[0], p[1], p[2]); }
 		// a knife spin
-		case 31: { server_cmd("ls_bot %d knifeonly 6", bot); crazy_steps(bot); }
+		case 31: { server_cmd("ls_bot %d knifeonly 11", bot); crazy_steps(bot); }
 	}
-	return_crazy_line(bot, human, k)
-	// and now and then how it went ("worth it", "ok that was dumb")
-	if (random_num(0, 1))
-	{
-		new data[2]
-		data[0] = get_user_userid(bot)
-		data[1] = human
-		set_task(random_float(10.0, 15.0), "task_crazy_after", 0, data, 2)
-	}
-	g_ReqAct[bot] = 0
-	g_ReqFor[bot] = 0
+}
+
+// "in there": where they're aiming
+bool:crazy_there(bot, human, Float:p[3])
+{
+	new label[16]
+	return g_CrazyArg[bot] == CRAZY_KNIFE && human >= 1 && human <= MaxClients && is_user_alive(human) && req_target(human, SPOT_THERE, "", p, label, charsmax(label))
 }
 
 // Its own start line (the crazy ones' sections: r_crazy_0 ... r_crazy_31; else "watch this"),
@@ -13125,6 +13417,9 @@ crazy_later(bot, Float:secs)
 crazy_steps(bot)
 {
 	g_CrazyStep[bot] = 0
+	new Float:view[3]
+	pev(bot, pev_v_angle, view)
+	g_CrazyYaw[bot] = view[1]
 	remove_task(TASK_CRAZY + bot)
 	set_task(0.5, "task_crazy", TASK_CRAZY + bot, _, _, "b")
 }
@@ -13134,25 +13429,22 @@ crazy_steps(bot)
 public task_crazy(tid)
 {
 	new bot = tid - TASK_CRAZY, k = g_CrazyKind[bot]
-	if (!is_user_alive(bot) || fighting(bot) || g_RoundOver)
+	if (!is_user_alive(bot) || bot_target(bot) || g_RoundOver)
 	{
 		remove_task(tid)
 		return
 	}
-	new Float:me[3], Float:p[3], Float:out[3]
+	new Float:me[3], Float:p[3], Float:out[3], Float:view[3]
 	pev(bot, pev_origin, me)
+	pev(bot, pev_v_angle, view)
+	if (floatabs(view[1] - g_CrazyYaw[bot]) > 25.0)
+		g_CrazyTurned[bot] = true
+	g_CrazyYaw[bot] = view[1]
 	if (g_CrazyStep[bot] < 0)
 	{
 		switch (k)
 		{
 			case 2: server_cmd("ls_bot %d fire 0.15", bot)
-			case 7:
-			{
-				ahead(bot, 500.0, 60.0, p)
-				static const KIND[][] = { "he", "flash", "smoke" }
-				for (new i = 0; i < 3; i++)
-					server_cmd("ls_bot %d throw %s %.0f %.0f %.0f", bot, KIND[i], p[0], p[1], p[2])
-			}
 			case 6: { g_ReqAct[bot] = I_DANCE; act_start(bot, I_DANCE); }
 			case 8: server_cmd("ls_bot %d crouch 8", bot)
 			case 14: server_cmd("ls_bot %d jump 4 0.6", bot)
@@ -13167,7 +13459,7 @@ public task_crazy(tid)
 		}
 		return
 	}
-	if (++g_CrazyStep[bot] > 16)
+	if (++g_CrazyStep[bot] > 20)
 	{
 		remove_task(tid)
 		return
@@ -13175,12 +13467,23 @@ public task_crazy(tid)
 	new Float:a = float(g_CrazyStep[bot]) * 1.1
 	switch (k)
 	{
+		// every grenade it has, one after another
+		case 7:
+		{
+			if (g_CrazyStep[bot] == 2)
+				g_CrazyNades[bot] = crazy_nades(bot)
+			if (g_CrazyStep[bot] % 5 == 3)
+			{
+				ahead(bot, 500.0, 60.0, p)
+				server_cmd("ls_bot %d throw %s %.0f %.0f %.0f 1", bot, user_has_weapon(bot, CSW_HEGRENADE) ? "he" : user_has_weapon(bot, CSW_FLASHBANG) ? "flash" : "smoke", p[0], p[1], p[2])
+			}
+		}
 		case 9, 31: { p[0] = me[0] + floatcos(a, radian) * 200.0; p[1] = me[1] + floatsin(a, radian) * 200.0; p[2] = me[2] + (k == 9 ? 300.0 : 20.0); server_cmd("ls_bot %d lookat %.0f %.0f %.0f 0.5", bot, p[0], p[1], p[2]); }
 		case 25: { a = (g_CrazyStep[bot] % 2) ? 0.6 : -0.6; ahead(bot, 100.0, 20.0, p); server_cmd("ls_bot %d lookat %.0f %.0f %.0f 0.5", bot, p[0] + floatcos(a, radian) * 60.0, p[1] + floatsin(a, radian) * 60.0, p[2]); }
 		case 10, 26:
 		{
 			new Float:c[3]
-			if (k == 26)
+			if (k == 26 || k == 10)
 			{
 				if (!g_CrazyEnt[bot] || !is_user_alive(g_CrazyEnt[bot]))
 				{
@@ -13189,9 +13492,7 @@ public task_crazy(tid)
 				}
 				pev(g_CrazyEnt[bot], pev_origin, c)
 			}
-			else
-				c = g_CrazyPt[bot]
-			new Float:rad = k == 10 ? 320.0 : 120.0
+			new Float:rad = k == 10 ? 240.0 : 120.0
 			p[0] = c[0] + floatcos(a * 0.55, radian) * rad
 			p[1] = c[1] + floatsin(a * 0.55, radian) * rad
 			p[2] = c[2] + 16.0
@@ -14540,7 +14841,7 @@ public task_req_check(tid)
 		{
 			new Float:took
 			pev(bot, pev_fuser4, took)
-			seen = took >= g_CheckStart[bot] - 0.05
+			seen = took >= g_CheckStart[bot] - 0.05 || (it == I_HOLD && (user_has_weapon(bot, CSW_C4) || g_BombPlanted))
 		}
 		default: seen = true
 	}
@@ -14756,6 +15057,8 @@ public task_order_watch()
 				g_NadeWant[b] = g_NadeFor[b] = 0
 		}
 		later_tick(b, now)
+		if (g_CrazyState[b])
+			crazy_tick(b, now)
 		if (!g_FtOn[b])
 			continue
 		new it = g_ReqAct[b], human = g_ReqFor[b]
@@ -15052,6 +15355,17 @@ Float:bomb_request(id, to, it, arg, bool:team, Float:extra)
 	trace_add(g_TrDecision, charsmax(g_TrDecision), "yes")
 	new bool:say = random_float(0.0, 1.0) < say_yes_odds(to ? 0.9 : 0.75, to != 0)
 	req_set(bot, id, it, spot, "", team, say, true, 1)
+	// (in freeze time, by them: just dropped in front of them)
+	if (g_Freeze && it == I_GIVEBOMB && obey_always() && apart < 500.0 && alive_asker(id))
+	{
+		server_cmd("ls_bot %d lookent %d 1.5", bot, id)
+		server_cmd("ls_bot %d nopickup 15", bot)
+		engclient_cmd(bot, "drop", "weapon_c4")
+		answer_soon(bot, "r_givebomb_ok", id, tt, extra)
+		req_clear(bot)
+		g_CtxSite[0] = 0
+		return 2.0
+	}
 	if (g_Freeze)
 	{
 		g_ReqWaitLive[bot] = true
@@ -15437,7 +15751,7 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 			new r2 = req_decide(other, id, it, false, sec2, charsmax(sec2))
 			// (in a fight: on Always, or when it's on an order of theirs already, this one's next - it
 			// doesn't carry on with the old one)
-			if (r2 == REQ_BUSY && !count && !g_Freeze && !fun && (wide || (g_ReqFor[other] == id && req_live(other))))
+			if (r2 == REQ_BUSY && !count && !g_Freeze && (!fun || (it == I_CRAZY && obey_always())) && (wide || (it == I_CRAZY && obey_always()) || (g_ReqFor[other] == id && req_live(other))))
 			{
 				req_after_fight(other, id, it, arg, place, team, false, false, extra)
 				g_ReqSayFail[other] = false
@@ -15844,19 +16158,8 @@ public cmd_ask()
 	new id = find_player("k", str_to_num(arg[arg[0] == '#' ? 1 : 0]))
 	read_argv(2, text, charsmax(text))
 	read_argv(3, arg, charsmax(arg))
-	new how[8], alt[128]
+	new how[8]
 	read_argv(4, how, charsmax(how))
-	// (by voice: what ls-voice's little model makes of it, used only when the words themselves mean nothing here)
-	read_argv(5, alt, charsmax(alt))
-	if (alt[0] && id && is_user_connected(id))
-	{
-		new m[192], list[3], args[3], places[3][32], targets[3][4], nt[3]
-		copy(m, charsmax(m), text)
-		normalize(m)
-		voice_words(m)
-		if (!parse_intents(id, m, list, args, places, targets, nt))
-			copy(text, charsmax(text), alt)
-	}
 	if (id && (!is_user_bot(id) || get_pcvar_num(g_pAskTest)))
 	{
 		g_TestAsker = is_user_bot(id) ? id : 0
@@ -16012,30 +16315,34 @@ heard_text(id, const said[], bool:team, bool:typed)
 // What a speech model writes for what players say: put right in one place, for voice only
 voice_words(msg[])
 {
-	static const W[][2][] = {
-		{"former conga", "form a conga"}, {"kongaline", "conga line"}, {"congaline", "conga line"}, {"kongoline", "conga line"}, {"congoline", "conga line"},
-		{"konga line", "conga line"}, {"kongo line", "conga line"}, {"congo line", "conga line"}, {"conger line", "conga line"}, {"kanga line", "conga line"},
-		{"conga-line", "conga line"}, {"kongatime", "conga time"}, {"congatime", "conga time"}, {"konga", "conga"}, {"kongo", "conga"}, {"congas", "conga"},
-		{"single-file", "single file"}, {"signal file", "single file"},
-		{"an op", "an awp"}, {"a op", "an awp"}, {"the op", "the awp"}, {"a w p", "awp"}, {"a.w.p", "awp"}, {"awb", "awp"}, {"awps", "awp"}, {"awping", "awp"},
-		{"a k 47", "ak"}, {"a k", "ak"}, {"aks", "ak"}, {"ak-47", "ak"}, {"m 4", "m4"}, {"m four", "m4"}, {"em four", "m4"}, {"m-4", "m4"},
-		{"desert eagle", "deagle"}, {"dessert eagle", "deagle"}, {"d eagle", "deagle"}, {"deegle", "deagle"}, {"digle", "deagle"}, {"diggle", "deagle"}, {"the eagle", "deagle"},
-		{"echo round", "eco"}, {"lets echo", "lets eco"}, {"eco-round", "eco"}, {"echo this round", "eco this round"},
-		{"flash bang", "flash"}, {"flash bangs", "flashes"}, {"flash-bang", "flash"}, {"flesh bang", "flash"}, {"flesh b", "flash b"}, {"flesh a", "flash a"}, {"flash it out", "flash it"},
-		{"hand grenade", "grenade"}, {"hand grenades", "grenades"}, {"naid", "nade"}, {"naids", "nades"}, {"nayd", "nade"}, {"nate them", "nade them"},
-		{"c 4", "c4"}, {"c-4", "c4"}, {"see four", "c4"}, {"sea four", "c4"}, {"c four", "c4"},
-		{"bomb sight", "bomb site"}, {"bomb side", "bomb site"}, {"bombside", "bomb site"}, {"bombsight", "bomb site"}, {"bomb cite", "bomb site"}, {"bom site", "bomb site"},
-		{"b sight", "b site"}, {"b side", "b site"}, {"be site", "b site"}, {"bee site", "b site"}, {"beside b", "b site"}, {"a sight", "a site"}, {"a side", "a site"}, {"eh site", "a site"}, {"hey site", "a site"},
-		{"go be", "go b"}, {"go bee", "go b"}, {"go to bee", "go b"}, {"go to be", "go b"}, {"rush be", "rush b"}, {"rush bee", "rush b"}, {"russia b", "rush b"}, {"push bee", "push b"}, {"push be", "push b"},
-		{"flash be", "flash b"}, {"flash bee", "flash b"}, {"smoke bee", "smoke b"}, {"smoke be", "smoke b"}, {"plant bee", "plant b"}, {"hold bee", "hold b"}, {"to bee", "to b"},
-		{"go eh", "go a"}, {"go hey", "go a"}, {"rush eh", "rush a"}, {"rush hey", "rush a"}, {"push eh", "push a"}, {"flash eh", "flash a"},
-		{"cat walk", "catwalk"}, {"tea spawn", "t spawn"}, {"tee spawn", "t spawn"}, {"t-spawn", "t spawn"}, {"city spawn", "ct spawn"}, {"c t spawn", "ct spawn"}, {"c.t. spawn", "ct spawn"}, {"ct-spawn", "ct spawn"},
-		{"fallow me", "follow me"}, {"swallow me", "follow me"}, {"follow-me", "follow me"}, {"hollow me", "follow me"}, {"cover knee", "cover me"},
-		{"de-fuse", "defuse"}, {"diffuse", "defuse"}, {"the fuse it", "defuse it"}, {"plan the bomb", "plant the bomb"}, {"planet bomb", "plant the bomb"}, {"plant a bomb", "plant the bomb"},
-		{"knive", "knife"}, {"t-bag", "teabag"}, {"tea bag", "teabag"}, {"tea-bag", "teabag"}, {"retake", "retake"} }
+	static const W[][] = {
+		"a ok=ak", "come to be=come to b", "rushay=rush a", "former conga=form a conga", "kongaline=conga line", "congaline=conga line", "kongoline=conga line", "congoline=conga line", "konga line=conga line",
+		"kongo line=conga line", "congo line=conga line", "conger line=conga line", "kanga line=conga line", "conga-line=conga line", "kongatime=conga time",
+		"congatime=conga time", "konga=conga", "kongo=conga", "congas=conga", "single-file=single file", "signal file=single file", "an op=an awp",
+		"a op=an awp", "the op=the awp", "a w p=awp", "a.w.p=awp", "awb=awp", "awps=awp", "awping=awp", "a k 47=ak", "a k=ak", "aks=ak", "ak-47=ak", "m 4=m4",
+		"m four=m4", "em four=m4", "m-4=m4", "desert eagle=deagle", "dessert eagle=deagle", "d eagle=deagle", "deegle=deagle", "digle=deagle", "diggle=deagle",
+		"the eagle=deagle", "echo round=eco", "lets echo=lets eco", "eco-round=eco", "echo this round=eco this round", "flash bang=flash", "flash bangs=flashes",
+		"flash-bang=flash", "flesh bang=flash", "flesh b=flash b", "flesh a=flash a", "flash it out=flash it", "hand grenade=grenade", "hand grenades=grenades",
+		"naid=nade", "naids=nades", "nayd=nade", "nate them=nade them", "c 4=c4", "c-4=c4", "see four=c4", "sea four=c4", "c four=c4", "bomb sight=bomb site",
+		"bomb side=bomb site", "bombside=bomb site", "bombsight=bomb site", "bomb cite=bomb site", "bom site=bomb site", "b sight=b site", "b side=b site",
+		"be site=b site", "bee site=b site", "beside b=b site", "a sight=a site", "a side=a site", "eh site=a site", "hey site=a site", "go be=go b",
+		"go bee=go b", "go to bee=go b", "go to be=go b", "rush be=rush b", "rush bee=rush b", "russia b=rush b", "push bee=push b", "push be=push b",
+		"flash be=flash b", "flash bee=flash b", "smoke bee=smoke b", "smoke be=smoke b", "plant bee=plant b", "hold bee=hold b", "to bee=to b", "go eh=go a",
+		"go hey=go a", "rush eh=rush a", "rush hey=rush a", "push eh=push a", "flash eh=flash a", "cat walk=catwalk", "tea spawn=t spawn", "tee spawn=t spawn",
+		"t-spawn=t spawn", "city spawn=ct spawn", "c t spawn=ct spawn", "c.t. spawn=ct spawn", "ct-spawn=ct spawn", "fallow me=follow me",
+		"swallow me=follow me", "follow-me=follow me", "hollow me=follow me", "cover knee=cover me", "de-fuse=defuse", "diffuse=defuse", "the fuse it=defuse it",
+		"plan the bomb=plant the bomb", "planet bomb=plant the bomb", "plant a bomb=plant the bomb", "knive=knife", "t-bag=teabag", "tea bag=teabag",
+		"tea-bag=teabag" }
+	new from[24], to[24]
 	for (new i = 0; i < sizeof W; i++)
-		if (contain(msg, W[i][0]) != -1)
-			replace_word(msg, 127, W[i][0], W[i][1])
+	{
+		new eq = contain(W[i], "=")
+		copy(from, min(eq, charsmax(from)), W[i])
+		if (contain(msg, from) == -1)
+			continue
+		copy(to, charsmax(to), W[i][eq + 1])
+		replace_word(msg, 127, from, to)
+	}
 }
 
 // Letters to change, add or take away to make one word the other
@@ -16071,8 +16378,6 @@ bool:name_near(const heard[], const name[])
 // teammate's is near it
 voice_name(id, msg[])
 {
-	if (addressed(msg))
-		return
 	new at = 0, word[24], k, guard
 	static const LEAD[][] = { "alright", "ok", "hey", "yeah", "yo", "and", "so", "now", "yes", "well", "hi" }
 	do
@@ -16095,7 +16400,7 @@ voice_name(id, msg[])
 		at += k
 	}
 	while (msg[at] && ++guard < 4)
-	if (k < 3 || msg[at + k] != ',' || common_word(word))
+	if (k < 3 || msg[at + k] != ',' || common_word(word) || addressed(word))
 		return
 	new list[3], args[3], places[3][32], targets[3][4], nt[3]
 	if (parse_intents(id, word, list, args, places, targets, nt) || !parse_intents(id, msg[at + k + 1], list, args, places, targets, nt))
@@ -19646,6 +19951,34 @@ public cmd_filter()
 //  - the filter: trash talk ("kys", "ill end you") only with harsh (rude on), the hard limits always
 //  - distress: "i want to die" is someone down, "kys noob" isn't; nothing unkind at them
 //  - how lines to the lobby, bait and personal questions are read
+// gm_botchat_parse "<line>": how a line said by voice is read (the orders' numbers, what and who for)
+public cmd_parse()
+{
+	new m[192], piece[128], where[48], list[3], args[3], places[3][32], targets[3][4], nt[3], out[192], name[32]
+	read_argv(1, m, charsmax(m))
+	normalize(m)
+	voice_words(m)
+	voice_name(1, m)
+	new kind = later_split(m, charsmax(m), piece, charsmax(piece), where, charsmax(where))
+	for (new pass = 0; pass < (kind ? 2 : 1); pass++)
+	{
+		new n = parse_intents(1, pass ? piece : m, list, args, places, targets, nt)
+		for (new k = 0; k < n; k++)
+		{
+			add(out, charsmax(out), fmt(" %d/%d/%s", list[k], args[k], places[k]))
+			for (new j = 0; j < nt[k]; j++)
+			{
+				get_user_name(targets[k][j], name, charsmax(name))
+				add(out, charsmax(out), fmt("@%s", name))
+			}
+			if (pass)
+				add(out, charsmax(out), fmt("(when %d %s)", kind, where))
+		}
+	}
+	server_print("[bc] parse ^"%s^"%s", m, out[0] ? out : " none")
+	return PLUGIN_HANDLED
+}
+
 public cmd_selftest()
 {
 	new pass, fail, cat[12]
@@ -20224,6 +20557,62 @@ public cmd_selftest()
 		ok = u - now <= 300.01 && u2 - now >= 4.99 && order_until(0.0, now) == 0.0
 		ok ? pass++ : fail++
 		server_print("[selftest] %s duration clamped (5 s to 5 min, the round's end)", ok ? "PASS" : "FAIL")
+	}
+	// two real sessions, line by line: what each is taken as (-1 in the rest: anything)
+	{
+		static const SL[][] = { "Can you guys hear me or not? Hello?","Tank, you better plant or you're gonna die.","Can somebody buy me again?","Look at me!","Leek, jump, up and down.","Shoot the wall, go crazy.","Tank, look at me.","Tank, I need you to do something crazy.","Do some crazy, go nuts, storm or something.","You're guarding the corner. Come on, go rush.","Yes, give me the bomb.","Who's got the bomb? Give me the bomb.","Derek, could someone flash B?","Can someone give me the bomb?","Come with me, let's rush A.","And we'll get a flash.","Yeah, squishy, can you do something crazy for me?","I don't care that you're guarding the bomb, do something insane.","Alright guys, it's former conga line, Celery, you take the lead.","Let's go, KongaTime, Celery takes the lead.","Alright, let's do a conga line. Leek, you take the lead.","Alright guys, let's do a conga line, everybody follow me.","Single file, everybody.","Let's do a Kongaline.","Let's do the Kongaline.","Everybody line up behind me.","Alright, everybody do something crazy.","I wanna see some craziness.","I need you guys to do something crazy.","Leek, I need you to rush in there with your knife.","Leek, don't be afraid, run in there with your knife.","Everybody buy a grenade and I want you to throw it immediately.","Anybody got a flash? It can flash B.","Alright, I need a nap, you can follow me.","Nap, come here.","Alright, nap, follow me.","Regoing, come back.","Alright, let's go, let's go B.","Alright, let's go B.","Anybody got a flash, the flash, the B site?","Alright, Ethan, follow me. Get a flash.","come with me and flash the bomb site","Nuk, where are you? Ethan, flash, what are you doing?","Yeah, the C4, give me the C4.","Follow me.","buy flash this round","Guys come with me.","Can you guys flash the bomb site?","Flash to bomb site.","Come on guys, flash the bomb site.","buy flash next time please","we need to flash next time, stick with me","Hi guys, buy flashes, follow me.","Guys, I'm at bomb site B, I need you to flash it for me.","Everybody circle around me.","Okay, now everybody shoot at the sky.","Squishy, get back here.","Squishy, do you have any grenades?","Throw your gun in the air.","throw your gun","alright guys i need you to toss your weapons","look up","can you spin around please","pull out your knife","stop shooting","everybody reload","everyone form a line","can you please stay right here","flash the B site","throw a grenade now","okay guys please follow behind me","what are you guys up to?","Hell yeah, they get it.","What are you guys doing?","The fuck was that?","nice flash","who threw that flash","i got flashed","my gun is bad","look at the score" }
+		static const SI[][2] = { {0, 0}, {I_PLANT, 0}, {I_BUYFOR, 0}, {I_LOOK, 0}, {I_JUMP, 0}, {I_SHOOT, I_CRAZY}, {I_LOOK, 0}, {I_CRAZY, 0}, {I_CRAZY, 0}, {I_FOLLOW, 0}, {I_GIVEBOMB, 0}, {I_BOMB, I_GIVEBOMB}, {I_UTIL, 0}, {I_GIVEBOMB, 0}, {I_FOLLOW, 0}, {I_BUYNADE, 0}, {I_CRAZY, 0}, {I_CRAZY, 0}, {I_CONGA, 0}, {I_CONGA, 0}, {I_CONGA, 0}, {I_CONGA, 0}, {I_CONGA, 0}, {I_CONGA, 0}, {I_CONGA, 0}, {I_CONGA, 0}, {I_CRAZY, 0}, {I_CRAZY, 0}, {I_CRAZY, 0}, {I_CRAZY, 0}, {I_CRAZY, 0}, {I_BUYNADE, 0}, {I_UTIL, 0}, {I_FOLLOW, 0}, {I_COME, 0}, {I_FOLLOW, 0}, {I_COME, 0}, {I_GOTO, 0}, {I_GOTO, 0}, {I_UTIL, 0}, {I_FOLLOW, I_BUYNADE}, {I_FOLLOW, I_UTIL}, {I_WHEREYOU, I_UTIL}, {I_GIVEBOMB, 0}, {I_FOLLOW, 0}, {I_BUYNADE, 0}, {I_FOLLOW, 0}, {I_UTIL, 0}, {I_UTIL, 0}, {I_UTIL, 0}, {I_BUYNADE, 0}, {I_BUYNADE, I_FOLLOW}, {I_BUYNADE, I_FOLLOW}, {I_UTIL, 0}, {I_CIRCLE, 0}, {I_DOIT, 0}, {I_COME, 0}, {I_NADES, 0}, {I_DOIT, 0}, {I_DOIT, 0}, {I_DOIT, 0}, {I_DOIT, 0}, {I_DOIT, 0}, {I_DOIT, 0}, {I_DOIT, 0}, {I_DOIT, 0}, {I_LINEUP, 0}, {I_HOLD, 0}, {I_UTIL, 0}, {I_UTIL, 0}, {I_FOLLOW, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0} }
+		for (new i = 0; i < sizeof SL; i++)
+		{
+			new m[192], list[3], args[3], places[3][32], targets[3][4], nt[3]
+			copy(m, charsmax(m), SL[i])
+			normalize(m)
+			voice_words(m)
+			new n = parse_intents(0, m, list, args, places, targets, nt)
+			new bool:ok = (n > 0 ? list[0] : 0) == SI[i][0] && (n > 1 ? list[1] : 0) == SI[i][1]
+			ok ? pass++ : fail++
+			server_print("[selftest] %s session ^"%s^" -> %d %d (want %d %d)", ok ? "PASS" : "FAIL", SL[i], n > 0 ? list[0] : 0, n > 1 ? list[1] : 0, SI[i][0], SI[i][1])
+		}
+		// where the flash goes, and what goes with what
+		new m[192], list[3], args[3], places[3][32], targets[3][4], nt[3], bool:ok
+		copy(m, charsmax(m), "guys, im at bomb site b, i need you to flash it for me")
+		ok = parse_intents(0, m, list, args, places, targets, nt) == 1 && args[0] == (SPOT_B | (1 << 4))
+		copy(m, charsmax(m), "can you guys flash the bomb site?")
+		ok = ok && parse_intents(0, m, list, args, places, targets, nt) == 1 && args[0] == (SPOT_SITE | (1 << 4))
+		copy(m, charsmax(m), "everybody buy a grenade and i want you to throw it immediately")
+		ok = ok && parse_intents(0, m, list, args, places, targets, nt) == 1 && args[0] == 4 && g_LineThrow
+		ok ? pass++ : fail++
+		server_print("[selftest] %s grenades: the place named anywhere, the nearest site, bought then thrown", ok ? "PASS" : "FAIL")
+		// for later
+		new piece[128], where[48]
+		copy(m, charsmax(m), "alright, come with me and flash the bomb site when we get to the tunnel.")
+		ok = later_split(m, charsmax(m), piece, charsmax(piece), where, charsmax(where)) == LATER_PLACE && equal(piece, "flash the bomb site") && equal(where, "the tunnel") && equal(m, "alright, come with me")
+		server_print("[selftest] later ^"%s^" | ^"%s^" | ^"%s^"", m, piece, where)
+		copy(m, charsmax(m), "rush b when i say")
+		ok = ok && later_split(m, charsmax(m), piece, charsmax(piece), where, charsmax(where)) == LATER_WORD && equal(piece, "rush b") && !m[0]
+		copy(m, charsmax(m), "when we get to mid, smoke it and follow me")
+		ok = ok && later_split(m, charsmax(m), piece, charsmax(piece), where, charsmax(where)) == LATER_PLACE && equal(piece, "smoke it") && equal(where, "mid")
+		ok ? pass++ : fail++
+		server_print("[selftest] %s orders for later", ok ? "PASS" : "FAIL")
+		ok = name_near("nuk", "nap") && name_near("derrick", "derek") == (edit_distance("derrick", "derek") <= 2 && abs(7 - 5) <= 1) && !name_near("bomb", "nap") && !name_near("now", "ethan")
+		ok ? pass++ : fail++
+		server_print("[selftest] %s names heard a little wrong", ok ? "PASS" : "FAIL")
+		// how long an order lasts
+		new ob = get_pcvar_num(g_pObey), act = g_ReqAct[32], bool:sh = g_ReqShort[32]
+		g_ReqAct[32] = I_FOLLOW
+		g_ReqShort[32] = false
+		set_pcvar_num(g_pObey, 3)
+		ok = order_len(32) == 300
+		set_pcvar_num(g_pObey, 2)
+		ok = ok && order_len(32) == 90
+		set_pcvar_num(g_pObey, 1)
+		ok = ok && order_len(32) == 0
+		g_ReqAct[32] = act
+		g_ReqShort[32] = sh
+		set_pcvar_num(g_pObey, ob)
+		ok = ok && util_in_range(400.0, false, 30.0) && util_in_range(1000.0, true, 30.0) && !util_in_range(1000.0, false, 30.0) && !util_in_range(1500.0, true, 5.0)
+		ok ? pass++ : fail++
+		server_print("[selftest] %s a follow lasts the round on Always; a grenade's range", ok ? "PASS" : "FAIL")
 	}
 	// what bots say matches what they do: the order read, the words checked, where a line goes
 	{
