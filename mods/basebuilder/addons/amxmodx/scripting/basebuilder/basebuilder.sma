@@ -67,7 +67,7 @@
 
 
 // CZ panel bot cvars
-new gCvarBotZombieClasses, gCvarBotWeaponMin, gCvarBotWeaponMax;
+new gCvarBotZombieClasses, gCvarBotWeaponMin, gCvarBotWeaponMax, gCvarBotDamage;
 #define TASK_BOTWEAPON 77300
 
 public plugin_precache(){
@@ -205,6 +205,9 @@ public plugin_init(){
 	gCvarBotZombieClasses	= create_cvar("bb_bot_zombie_classes",	"3");
 	gCvarBotWeaponMin	= create_cvar("bb_bot_weapon_min",	"6");
 	gCvarBotWeaponMax	= create_cvar("bb_bot_weapon_max",	"14");
+	// Loner-Strike: how much harder a bot builder hits a bot zombie (the classes' thousands of HP are for
+	// people, who shoot heads and upgrade their guns; people on either side get the mod's own damage)
+	gCvarBotDamage		= create_cvar("bb_bot_damage",		"1.0");
 	// bots never get CurWeapon, where humans' reserve ammo is topped up: refill bots on a timer
 	set_task(1.5, "botRefillAmmo", TASK_BOTWEAPON + 99, _, _, "b");
 	
@@ -1653,6 +1656,7 @@ public ham_TakeDamage(victim, inflictor, attacker, Float:damage, damagebits){
 		}
 	}
 	
+	if(is_user_bot(attacker) && is_user_bot(victim) && get_user_team(attacker) == USER_HUMAN) damage *= get_pcvar_float(gCvarBotDamage);
 	if(userCritical[attacker]) damage *= 2.0;
 	if( userDracula[victim] > get_gametime()) damage *= -1.0;
 	

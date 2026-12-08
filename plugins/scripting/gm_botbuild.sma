@@ -2050,7 +2050,7 @@ start_slot()
 bool:outer_done()
 {
 	new k = g_Act[g_S]
-	if (sb_is(k) && sb_left(g_S))
+	if ((sb_is(k) && sb_left(g_S)) || hd_due(get_gametime()))
 		return false
 	for (new o = 0; o < g_OpN[k]; o++)
 		if (!g_OpInner[k][o] && op_need(o))
@@ -3143,6 +3143,19 @@ bool:blocks_door(b)
 		&& across + hd > -120.0 && across - hd < 140.0
 }
 
+// A block whose middle's put there would stand in the way in: the door's gap, and a player's way
+// either side of it
+bool:in_lane(b, const Float:at[3])
+{
+	new o = g_DoorOp[g_S], k = g_Act[g_S]
+	if (o < 0)
+		return false
+	new al = g_OpAxis[k][o] == 0 ? 0 : 1
+	new Float:d = (at[1 - al] - g_OpLine[k][o]) * g_OpIn[k][o], Float:h = g_BSize[b][1 - al] * 0.5
+	return floatabs(at[al] - door_mid()) < g_BSize[b][al] * 0.5 + 18.0 && d + h > -100.0 && d - h < 90.0
+		&& at[2] - g_BSize[b][2] * 0.5 < g_OpZ[k][o] + 72.0 && at[2] + g_BSize[b][2] * 0.5 > g_OpZ[k][o] + 4.0
+}
+
 // A block right in the door's gap, low enough to stop a player
 bool:in_doorway(b)
 {
@@ -3264,6 +3277,17 @@ start_place(id, bool:afar = false)
 	new Float:to[3]
 	op_point(o, g_OpA0[k][o] + s + along * 0.5, across, to)
 	to[2] = z
+	// (across the door's way in, as one for the wall round the corner comes out: that stretch is left)
+	if (in_lane(b, to))
+	{
+		for (new c = 0; c < cells; c++)
+			if (c * CELL >= s - 1.0 && (c + 1) * CELL <= s + along + 1.0 && g_H[g_S][o][c] >= 0.0)
+				g_H[g_S][o][c] = floatmax(g_H[g_S][o][c], g_OpTop[k][o])
+		g_Stat[ST_FULL]++
+		drop_stray(id)
+		give_up(id, false)
+		return
+	}
 	// the wall as it'll be: the cells it covers rise to its top (if it sits on what's there)
 	for (new c = 0; c < cells; c++)
 	{
@@ -4676,9 +4700,9 @@ keep_crossing(Float:gap, const Float:a[3], const Float:b[3])
 // A zombie on its own side, cut off from the builders': to the nearest place across, and over
 bool:cross_over(id, Float:me[3], Float:now)
 {
-	// (for the people: let out straight at them, zombies are at a bots' base three times as fast
+	// (not let out straight at a base with a plain gap for a door: they're there three times as fast
 	// and it never holds)
-	if (g_XState != 2 || !g_XN || !any_prey() || !cut_off(botnav_area_at(me)))
+	if (g_XState != 2 || !g_XN || (!any_prey() && !sb_hard()) || !cut_off(botnav_area_at(me)))
 	{
 		if (g_XWalk[id] >= 0)
 		{
@@ -4863,7 +4887,13 @@ crawl_think()
 		}
 	}
 	if (!bb_game() || !any_prey())
+	{
+		// (across from their side, with nobody to crawl to: the brain's again)
+		for (new id = 1; id <= MaxClients; id++)
+			if (g_COn[id] && now > g_CUntil[id])
+				crawl_off(id)
 		return
+	}
 	// each zombie ten times a second
 	for (new id = 1 + turn % 2; id <= MaxClients; id += 2)
 		if (is_user_alive(id) && is_user_bot(id) && get_user_team(id) == USER_ZOMBIE)

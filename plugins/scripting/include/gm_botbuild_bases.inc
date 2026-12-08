@@ -88,6 +88,7 @@ new g_SbPN[SB_ALL], Float:g_SbP[SB_ALL][SB_PATH][3], g_SbPF[SB_ALL][SB_PATH]
 new g_RecWho, g_RecName[SB_NAME], g_RecN, Float:g_RecNext, Float:g_RecIn, bool:g_RecOut, Float:g_RecP[SB_REC][3], g_RecF[SB_REC]
 // bots doing it
 new g_RpBase[33] = { -1, ... }, g_RpSlot[33], Float:g_RpAt[33], g_RpMiss[33], Float:g_RpNext[33], Float:g_RpGrav[33]
+new Float:g_RpTurn[MAX_ACT]                             // the next zombie's turn
 new g_RpDone[MAX_ACT][2], g_RpTries[MAX_ACT][2]        // (the log) tries and successes: zombies, builders
 new g_SbBad, bool:g_SbFull                             // lines left out of the player's own file; it had more than fit
 new g_SbDir_[128], g_SbMap[64]
@@ -119,6 +120,7 @@ new bool:g_SfMark, Float:g_SfMarkAt[3]
 // the base being saved
 new g_SvBN, g_SvM[SB_BLK], g_SvS[SB_BLK], Float:g_SvAt[SB_BLK][3], Float:g_SvSz[SB_BLK][3], bool:g_SvMore, g_SvName[SB_NAME]
 new g_SvWayN, Float:g_SvWay[SB_WAY][3], bool:g_SvDuck[SB_WAY]
+new bool:g_Kept[33]                                  // (a builder bot that's in its base)
 new bool:g_DoorMark[33], Float:g_DoorAt[33][3]
 new g_MenuBase[33], g_MenuName[33][SB_NAME]
 
@@ -132,8 +134,8 @@ sb_init()
 	g_pSaved = register_cvar("gm_botbuild_saved", "1")
 	// (the bots' own bases: a door to crouch-jump through, 0: a plain gap)
 	g_pHard = register_cvar("gm_botbuild_harddoor", "1")
-	// (how often of 100 a zombie bot makes a way in like that, the least skilled; 6 more a step of skill)
-	g_pZTry = register_cvar("gm_botbuild_zombie_try", "8")
+	// (how often of 100 a zombie bot makes a way in like that, the least skilled; 3 more a step of skill)
+	g_pZTry = register_cvar("gm_botbuild_zombie_try", "4")
 	register_clcmd("ls_bases", "cmd_bases")
 	register_clcmd("ls_basename", "cmd_basename")
 	register_srvcmd("gm_bases", "cmd_bases_info")
@@ -1436,7 +1438,7 @@ sb_newround()
 	for (new id = 1; id <= 32; id++)
 	{
 		g_SbItem[id] = -1
-		g_DoorMark[id] = false
+		g_DoorMark[id] = g_Kept[id] = false
 	}
 	g_RecWho = 0
 	g_SbBase[0] = g_SbBase[1] = -1
@@ -2019,6 +2021,7 @@ bool:sb_start_place(id)
 		return false
 	new s = g_BotBase[id], i = sb_idx(s), t = g_SbItem[id], b = g_TBlk[id], ent = g_BEnt[b]
 	botnav_stop(id)
+	dbg("%d: puts block %d in its place", id, ent)
 	if (sb_persons(i, t))
 	{
 		g_SbState[s][t] = I_SKIP
@@ -2217,7 +2220,11 @@ public sb_cmdstart(id, uc, seed)
 		}
 		return FMRES_IGNORED
 	}
-	if (id < 1 || id > 32 || !g_ActN || !sb_is(g_Act[0]) || !human_bot(id) || !sb_bot(id))
+	if (id < 1 || id > 32 || !g_ActN || !human_bot(id))
+		return FMRES_IGNORED
+	if (bb_game())
+		spray(id, uc)
+	if (!sb_is(g_Act[0]) || !sb_bot(id))
 		return FMRES_IGNORED
 	new i = sb_of(g_Act[g_BotBase[id]]), Float:p[3]
 	pev(id, pev_origin, p)
@@ -2228,6 +2235,50 @@ public sb_cmdstart(id, uc, seed)
 			break
 		}
 	return FMRES_IGNORED
+}
+
+// A zombie close in its sights: a builder holds the trigger down, as anyone does with two or three
+// thousand health coming at them (the brain fires the short bursts it would at a player)
+spray(id, uc)
+{
+	static Float:next[33], bool:on[33]
+	new Float:now = get_gametime()
+	if (now >= next[id])
+	{
+		next[id] = now + 0.1
+		on[id] = false
+		new Float:eye[3], Float:ofs[3], Float:ang[3], Float:p[3], Float:f, clip, ammo
+		new w = get_user_weapon(id, clip, ammo)
+		if (clip <= 0 || w == CSW_KNIFE || w == CSW_SCOUT || w == CSW_AWP || w == CSW_M3)
+			return
+		pev(id, pev_origin, eye)
+		pev(id, pev_view_ofs, ofs)
+		pev(id, pev_v_angle, ang)
+		eye[2] += ofs[2]
+		for (new z = 1; z <= MaxClients && !on[id]; z++)
+		{
+			if (!is_user_alive(z) || get_user_team(z) != USER_ZOMBIE)
+				continue
+			pev(z, pev_origin, p)
+			new Float:d = get_distance_f(eye, p)
+			if (d > 450.0)
+				continue
+			new Float:yaw = floatatan2(p[1] - eye[1], p[0] - eye[0], degrees) - ang[1]
+			while (yaw > 180.0)
+				yaw -= 360.0
+			while (yaw < -180.0)
+				yaw += 360.0
+			// (in its sights: a body's width, and a bit)
+			if (floatabs(yaw) > floatatan2(26.0, d, degrees))
+				continue
+			p[2] += 8.0
+			engfunc(EngFunc_TraceLine, eye, p, IGNORE_MONSTERS, id, 0)
+			get_tr2(0, TR_flFraction, f)
+			on[id] = f >= 0.99
+		}
+	}
+	if (on[id])
+		set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) | IN_ATTACK)
 }
 
 // task_defend's part: a spot of its own inside, with room to stand
@@ -2274,6 +2325,15 @@ bool:sb_shown(k)
 		if (g_Act[s] == k)
 			return g_SbPN[sb_idx(s)] > 0
 	return false
+}
+
+// Every base this round has one
+bool:sb_hard()
+{
+	for (new s = 0; s < g_ActN; s++)
+		if (!sb_shown(g_Act[s]))
+			return false
+	return g_ActN > 0
 }
 
 sb_start_spot(i, Float:out[3])
@@ -2442,12 +2502,12 @@ sb_replay(id, s, chance)
 	g_RpMiss[id] = -1
 	if (random_num(1, 100) > chance)
 	{
-		// (a miss: somewhere in the air, or anywhere past the first third)
+		// (a miss: early in the jump - one that falls off the top falls in as often as out)
 		new air[SB_PATH], n
-		for (new w = g_SbPN[i] / 4; w < g_SbPN[i] - 8; w++)
+		for (new w = 1; w < g_SbPN[i] - 8; w++)
 			if (!(g_SbPF[i][w] & 2))
 				air[n++] = w
-		g_RpMiss[id] = n ? air[random(n)] : g_SbPN[i] / 2
+		g_RpMiss[id] = n ? air[random(n / 4 + 1)] : g_SbPN[i] / 2
 	}
 	pev(id, pev_gravity, g_RpGrav[id])
 	g_RpTries[s][zm]++
@@ -2458,6 +2518,7 @@ sb_replay_off(id)
 	if (g_RpBase[id] < 0)
 		return
 	g_RpBase[id] = -1
+	g_RpTurn[g_RpSlot[id]] = get_gametime() + random_float(1.0, 3.0)
 	if (is_user_connected(id))
 		set_pev(id, pev_gravity, g_RpGrav[id] > 0.1 ? g_RpGrav[id] : 1.0)
 	g_RpNext[id] = get_gametime() + (get_user_team(id) == USER_ZOMBIE ? random_float(2.0, 5.0) : 0.8)
@@ -2466,6 +2527,8 @@ sb_replay_off(id)
 // Somebody's on the way in already
 bool:sb_taken(s)
 {
+	if (bb_game() && get_gametime() < g_RpTurn[s])
+		return true
 	for (new p = 1; p <= MaxClients; p++)
 		if (g_RpBase[p] >= 0 && g_RpSlot[p] == s)
 			return true
@@ -2533,8 +2596,14 @@ public sb_prethink(id)
 		if (bb_game() && now >= next[id])
 		{
 			next[id] = now + 0.2
+			new Float:at[3]
+			pev(id, pev_origin, at)
+			// (not over it by the brain's own jumping about: its turn, its chance)
 			for (new s = 0; s < g_ActN; s++)
-				if (sb_shown(g_Act[s]) && sb_try(id, s, get_pcvar_num(g_pZTry) + bot_skill(id) * 6))
+				if (sb_shown(g_Act[s]) && dist2d(at, g_SbP[sb_idx(s)][g_SbPN[sb_idx(s)] / 2]) < 170.0)
+					g_NoHop[id] = now + 0.5
+			for (new s = 0; s < g_ActN; s++)
+				if (sb_shown(g_Act[s]) && sb_try(id, s, get_pcvar_num(g_pZTry) + bot_skill(id) * 3))
 					break
 		}
 		return FMRES_IGNORED
@@ -2569,29 +2638,53 @@ public sb_prethink(id)
 	return FMRES_IGNORED
 }
 
-// A builder of a base the bots made up themselves stays in it too: not out by its openings
+// A builder of a base the bots made up themselves stays in it too (the brain runs out after the
+// zombies, or away from them, and nobody out there lives long): once it's in, a step over the edge of
+// the base's floor is a step back
 keep_in(id)
 {
+	static Float:last[33][3]
 	if (g_BotBase[id] >= g_ActN)
 		return
 	new k = g_Act[g_BotBase[id]], Float:p[3], Float:v[3]
 	if (k < 0)
 		return
 	pev(id, pev_origin, p)
-	pev(id, pev_velocity, v)
-	for (new o = 0; o < g_OpN0[k]; o++)
+	if (on_floor(k, p, 0.0))
 	{
-		new al = g_OpAxis[k][o] == 0 ? 0 : 1, ac = 1 - al
-		new Float:d = (p[ac] - g_OpLine[k][o]) * g_OpIn[k][o]
-		if (p[al] < g_OpA0[k][o] - 16.0 || p[al] > g_OpA1[k][o] + 16.0 || d < -16.0 || d > 34.0 || floatabs(p[2] - 36.0 - g_OpZ[k][o]) > 64.0)
-			continue
-		// (in the doorway itself on its way in: not held there)
-		if (v[ac] * g_OpIn[k][o] < 0.0)
-		{
-			v[ac] = d < 8.0 ? g_OpIn[k][o] * 120.0 : 0.0
-			set_pev(id, pev_velocity, v)
-		}
+		g_Kept[id] = true
+		vec_copy(p, last[id])
+		return
 	}
+	if (!g_Kept[id])
+		return
+	// (put back at the spawn, or thrown well clear)
+	if (dist2d(p, last[id]) > 80.0)
+	{
+		g_Kept[id] = false
+		return
+	}
+	if (on_floor(k, p, 12.0))
+		return
+	pev(id, pev_velocity, v)
+	new Float:d = floatmax(1.0, dist2d(p, last[id]))
+	for (new i = 0; i < 2; i++)
+		v[i] = (last[id][i] - p[i]) / d * 180.0
+	set_pev(id, pev_velocity, v)
+}
+
+// Over the floor of candidate base k, or that near it
+bool:on_floor(k, const Float:p[3], Float:more)
+{
+	if (g_Plot[k])
+		return in_plot(k, p, more)
+	for (new r = 0; r < g_RegN[k]; r++)
+	{
+		new a = g_Reg[k][r]
+		if (p[0] > g_X0[a] - more && p[0] < g_X1[a] + more && p[1] > g_Y0[a] - more && p[1] < g_Y1[a] + more && p[2] > g_Z[a] - 24.0 && p[2] < g_Z[a] + 150.0)
+			return true
+	}
+	return false
 }
 
 sb_replay_frame(id)
@@ -2609,7 +2702,8 @@ sb_replay_frame(id)
 			// (hit its head, slipped off: back the way it came)
 			pev(id, pev_velocity, v)
 			for (new j = 0; j < 2; j++)
-				v[j] *= -0.5
+				v[j] = (g_SbP[i][0][j] - me[j]) * 3.0
+			v[2] = -60.0
 			set_pev(id, pev_velocity, v)
 		}
 		sb_replay_off(id)
@@ -2660,7 +2754,7 @@ sb_replay_frame(id)
 
 #define SILL 56.0
 #define SLOT 42.0
-new bool:g_HdTried[MAX_ACT], bool:g_HdLid[MAX_ACT]
+new bool:g_HdTried[MAX_ACT], bool:g_HdLid[MAX_ACT], Float:g_HdTop[MAX_ACT]
 
 hd_reset(s)
 {
@@ -2693,7 +2787,7 @@ bool:hd_floor(Float:across, Float:out[3])
 // The two blocks, and where they go
 hd_plan(s)
 {
-	new k = g_Act[s], o = g_DoorOp[s], i = SB_MAX + s
+	new o = g_DoorOp[s], i = SB_MAX + s
 	new Float:out[3], Float:in[3], Float:p[3], Float:q[3], Float:f
 	g_HdTried[s] = true
 	if (!hd_floor(-56.0, out) || !hd_floor(48.0, in) || floatabs(in[2] - out[2]) > 24.0)
@@ -2714,64 +2808,92 @@ hd_plan(s)
 		dbg("hard door, slot %d: the ceiling's too low (%.0f over it)", s, room)
 		return
 	}
-	new gap
+	vec_copy(in, g_SbIn[i])
+	vec_copy(out, g_SbWay[i][0])
+	g_HdTop[s] = top
+	if (hd_choose(s, 0))
+	{
+		g_SbBN[i] = 1
+		// (a low ceiling is the second one)
+		if (room >= 60.0 && hd_choose(s, 1))
+			g_SbBN[i] = 2
+	}
+}
+
+// The sill (t 0) or the lid (1): the handiest block for it, and where that goes (false none)
+bool:hd_choose(s, t)
+{
+	new k = g_Act[s], o = g_DoorOp[s], i = SB_MAX + s, gap, use = -1
 	for (new c = 0; c < g_Cells[s][o]; c++)
 		if (g_H[s][o][c] < 0.0)
 			gap++
-	new al = g_OpAxis[k][o] == 0 ? 0 : 1, ac = 1 - al, use[2] = { -1, -1 }
-	for (new t = 0; t < 2; t++)
+	new al = g_OpAxis[k][o] == 0 ? 0 : 1, ac = 1 - al, Float:best = 99999.0
+	for (new b = 0; b < g_BN; b++)
 	{
-		// (a low ceiling is the second one)
-		if (t == 1 && room < 60.0)
-			break
-		new Float:best = 99999.0
-		for (new b = 0; b < g_BN; b++)
+		if (b == g_SbB[s][1 - t] || !sb_free(b, 0) || g_BSize[b][al] < gap * CELL + 8.0 || g_BSize[b][al] > 240.0 || g_BSize[b][ac] > 72.0
+			|| (t == 0 && g_BSize[b][2] < 40.0))
+			continue
+		new Float:c[3]
+		block_center(b, c)
+		new Float:v = get_distance_f(c, g_Center[k]) + floatabs(c[2] - g_Center[k][2]) * 2.0 + floatabs(g_BSize[b][al] - 110.0) + g_BSize[b][ac] * 2.0
+		if (v < best)
 		{
-			if (b == use[0] || !sb_free(b, 0) || g_BSize[b][al] < gap * CELL + 8.0 || g_BSize[b][al] > 240.0 || g_BSize[b][ac] > 72.0
-				|| (t == 0 && g_BSize[b][2] < 40.0))
-				continue
-			new Float:c[3]
-			block_center(b, c)
-			new Float:v = dist2d(c, g_Center[k]) + floatabs(g_BSize[b][al] - 110.0) + g_BSize[b][ac] * 2.0
-			if (v < best)
-			{
-				best = v
-				use[t] = b
-			}
+			best = v
+			use = b
 		}
-		if (use[t] < 0)
-		{
-			dbg("hard door, slot %d: no block for its %s", s, t ? "lid" : "sill")
-			break
-		}
-		new b = use[t], Float:at[3]
-		new Float:face = g_BSize[use[0]][ac]
-		op_point(o, door_mid(), t == 0 ? -face * 0.5 : -(face + 12.0) + g_BSize[b][ac] * 0.5, at)
-		at[2] = t == 0 ? top - g_BSize[b][2] * 0.5 : top + SLOT + g_BSize[b][2] * 0.5
-		vec_copy(at, g_SbAt[i][t])
-		vec_copy(g_BSize[b], g_SbSz[i][t])
-		g_SbM[i][t] = sb_model(g_BEnt[b])
-		g_SbS[i][t] = sb_shape(g_BEnt[b])
-		g_SbB[s][t] = b
-		g_SbBN[i] = t + 1
 	}
-	vec_copy(in, g_SbIn[i])
-	vec_copy(out, g_SbWay[i][0])
+	if (use < 0)
+	{
+		dbg("hard door, slot %d: no block for its %s", s, t ? "lid" : "sill")
+		return false
+	}
+	new was = g_S, Float:at[3], Float:face = t ? g_SbSz[i][0][ac] : g_BSize[use][ac]
+	g_S = s
+	// (the sill stands out from the line, the lid a little further still)
+	op_point(o, door_mid(), t ? -(face + 12.0) + g_BSize[use][ac] * 0.5 : -face * 0.5, at)
+	g_S = was
+	at[2] = t ? g_HdTop[s] + SLOT + g_BSize[use][2] * 0.5 : g_HdTop[s] - g_BSize[use][2] * 0.5
+	vec_copy(at, g_SbAt[i][t])
+	vec_copy(g_BSize[use], g_SbSz[i][t])
+	g_SbM[i][t] = sb_model(g_BEnt[use])
+	g_SbS[i][t] = sb_shape(g_BEnt[use])
+	g_SbB[s][t] = use
+	return true
+}
+
+// Whether it's time for slot g_S's hard door, with something left of it to do
+bool:hd_due(Float:now)
+{
+	new s = g_S, k = g_Act[s], i = SB_MAX + s, Float:left = g_BuildEnd - now
+	if (!get_pcvar_num(g_pHard) || k < 0 || sb_is(k) || g_Plot[k] || g_DoorOp[s] < 0 || left < 9.0 || left > 45.0)
+		return false
+	if (!g_HdTried[s])
+		return true
+	for (new t = 0; t < g_SbBN[i]; t++)
+		if (!sb_placed(s, t) && !sb_who(s, t) && g_SbTries[s][t] < 4)
+			return true
+	return false
 }
 
 // pick_job's part: one of the two blocks of its base's hard door (false: the walls)
 bool:hd_pick(id, Float:now)
 {
-	new s = g_S, k = g_Act[s], i = SB_MAX + s, Float:left = g_BuildEnd - now
-	if (!get_pcvar_num(g_pHard) || g_Plot[k] || g_DoorOp[s] < 0 || left < 10.0 || left > (outer_done() ? 38.0 : 30.0))
+	new s = g_S, i = SB_MAX + s
+	if (!hd_due(now))
 		return false
 	if (!g_HdTried[s])
 		hd_plan(s)
 	for (new t = 0; t < g_SbBN[i]; t++)
 	{
-		new b = g_SbB[s][t]
-		if (sb_placed(s, t) || sb_who(s, t) || g_SbTries[s][t] >= 2 || !sb_free(b, id))
+		if (sb_placed(s, t) || sb_who(s, t) || g_SbTries[s][t] >= 4)
 			continue
+		// (somebody's, or out of reach: another. The lid's place goes by the sill's)
+		if (!sb_free(g_SbB[s][t], id) && !hd_choose(s, t))
+		{
+			g_SbTries[s][t] = 9
+			continue
+		}
+		new b = g_SbB[s][t]
 		new Float:me[3]
 		pev(id, pev_origin, me)
 		g_SbTries[s][t]++
@@ -2786,6 +2908,7 @@ bool:hd_pick(id, Float:now)
 		g_Retry[id] = 0
 		g_Stat[ST_TRIP]++
 		go_to(id, g_BFetch[b])
+		dbg("%d: hard door, slot %d: fetch block %d for its %s, %.0f s left", id, s, g_BEnt[b], t ? "lid" : "sill", g_BuildEnd - now)
 		return true
 	}
 	return false
