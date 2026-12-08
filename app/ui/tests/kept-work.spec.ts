@@ -47,8 +47,7 @@ async function openWeapons(page: Page, copies: Copy[]) {
 async function makeOne(page: Page, name: string) {
   await page.getByRole("button", { name: /^New weapon…/ }).click();
   await page.locator('[data-starter="rocket_launcher"]').click();
-  await page.getByRole("alertdialog").getByRole("textbox").fill(name);
-  await page.getByRole("alertdialog").getByRole("button", { name: "Make" }).click();
+  await page.locator('[data-section="look"]').getByRole("textbox").fill(name);
   await expect(page.getByRole("option", { name: new RegExp(name) })).toBeVisible();
 }
 

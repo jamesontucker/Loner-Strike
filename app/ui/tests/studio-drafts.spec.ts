@@ -33,8 +33,7 @@ const recover = (page: Page) => page.locator(".tools-draft").getByRole("button",
     const { sent, kept } = await open(page, s.studio);
     await page.getByRole("button", { name: /^New (class|weapon)…/ }).click();
     await page.locator(`[data-starter="${s.starter}"]`).click();
-    await page.getByRole("alertdialog").getByRole("textbox").fill("Keep me");
-    await page.getByRole("alertdialog").getByRole("button", { name: "Make" }).click();
+    await page.locator('[data-section="look"]').getByRole("textbox").fill("Keep me");
     await expect(page.getByRole("option", { name: /Keep me/ })).toBeVisible();
     await expect.poll(() => kept[s.studio]?.data.list, { timeout: 25_000 }).toContainEqual(expect.objectContaining({ name: "keep_me" }));
     // (closed without saving)

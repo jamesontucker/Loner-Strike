@@ -5,11 +5,12 @@
 .sk-sheet-head h2 { margin: 0; }
 .sk-groups { display: grid; gap: 14px; }
 .sk-groups h4 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--bone-faint); }
-.sk-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
-.sk-card { display: grid; gap: 1px; align-content: start; min-width: 0; padding: 8px 12px; border: 0; border-radius: 2px; background: var(--panel-2); box-shadow: var(--raised); color: var(--bone); font: inherit; text-align: start; cursor: pointer; }
+.sk-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.sk-card:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; }
+.sk-card { display: grid; gap: 1px; align-content: start; min-width: 0; padding: 12px; border: 0; border-radius: 2px; background: var(--panel-2); box-shadow: var(--raised); color: var(--bone); font: inherit; text-align: start; cursor: pointer; }
 .sk-card:hover { background: var(--bg); }
 .sk-card.wide { grid-column: 1 / -1; }
-.sk-card strong { font-size: 15px; font-weight: 600; }
+.sk-card strong { font-size: 16px; font-weight: 600; }
 .sk-card span { font-size: 13px; line-height: 1.35; color: var(--bone-faint); }
 .sk-start { display: grid; gap: 16px; max-width: 720px; }
 .sk-start h3, .sk-start p { margin: 0; }

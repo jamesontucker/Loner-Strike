@@ -8,11 +8,12 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState, type KeyboardEven
 import { useDirty, useNav, useSaveOnQuit } from "../../../store";
 import { useToolArg } from "../../../stores/tools";
 import { DOCS_URL } from "../../DocsLink";
-import { BusyButton, Info, LoadError, Segmented, useAskText, useConfirm, useToast } from "../../../ui";
+import { BusyButton, Info, LoadError, Segmented, useConfirm, useToast } from "../../../ui";
 import { Loading } from "../common";
 import { ActionBar } from "../common/ActionBar";
 import { AddToModes, ItemRow, ModesChip, ModesLine, NewSheet, PlayIt, PreviewBoundary, Starters, StudioHead, type StarterGroup } from "../common/StudioKit";
 import { modeName } from "../../../gameText";
+import { parseBehaviors } from "../range/rules";
 import { STOCK } from "./stock";
 import { pickBase } from "./pickBase";
 import { safeWeapon } from "./safeWeapon";
@@ -56,7 +57,6 @@ function numberProblems(list: Weapon[]): Problem[] {
 export default function Weapons() {
   const toast = useToast();
   const ask = useConfirm();
-  const askText = useAskText();
   const qc = useQueryClient();
   const { working, run } = useBusy();
   const status = useQuery({ queryKey: ["tools", "weapons"], queryFn: ({ signal }) => weaponStatus(signal) });
@@ -76,6 +76,10 @@ export default function Weapons() {
   const [sending, setSending] = useState(false);
   const [making, setMaking] = useState(false);
   const [choosing, setChoosing] = useState(false);
+  /** one just made here (its name): the name is ready to be typed */
+  const [fresh, setFresh] = useState("");
+  /** made here with a logic graph, which goes by their names */
+  const hasLogic = useRef(new Set<string>());
   const [playing, setPlaying] = useState(false);
   /** saved since the running game read its weapons: it has them as they were */
   const stale = useRef(false);
@@ -186,30 +190,28 @@ export default function Weapons() {
   const pickedOf = (name: string) => checked?.weapons.find((x) => x.name === name)?.picked ?? st.weapons.find((x) => x.name === name)?.picked;
   const taken = (n: string) => list.some((x) => x.name === n) || st.installed.some((x) => x.name === n) || st.bases.some((b) => b.name === n);
 
-  const cleanName = (typed: string, fallback: string) =>
-    (typed.trim() || fallback)
-      .toLowerCase()
-      .replace(/[^a-z0-9_]+/g, "_")
-      .replace(/_+/g, "_")
-      .replace(/^_+|_+$/g, "")
-      .slice(0, st.limits.maxName);
-  /** `copy`: of one of your own, as it is (a new one's "Works like" is Automatic, so it follows its kind) */
-  const addFrom = async (from: Weapon, copy = false) => {
-    let n = 2;
-    const stem = `my_${from.name}`.replace(/_\d+$/, "").slice(0, st.limits.maxName - 3);
-    let suggested = stem;
-    while (taken(suggested)) suggested = `${stem}_${n++}`;
-    const typed = await askText(
-      tx("nameNew", { from: from.display || from.name }),
-      { label: tx("weaponName"), placeholder: tx("mySuggested", { name: from.display || from.name }), max: Math.min(31, st.limits.maxDisplay) },
-      { ok: tx("make"), check: (v) => (/[";%[\]=|]/.test(v) ? tx("nameChars") : null) },
-    );
-    if (typed === null) return;
-    const display = (typed.trim() || tx("mySuggested", { name: from.display || from.name })).slice(0, st.limits.maxDisplay);
-    // (the name files and commands use: its letters and digits, with a number if it's taken)
-    const want = typed.trim() ? cleanName(typed, "") || suggested : suggested;
+  /** The name files and commands use, from the one players see: its letters and digits, with a number if
+   *  it's taken. */
+  const idFor = (display: string, fallback: string, but?: string) => {
+    const want =
+      display
+        .toLowerCase()
+        .replace(/[^a-z0-9_]+/g, "_")
+        .replace(/_+/g, "_")
+        .replace(/^_+|_+$/g, "")
+        .slice(0, st.limits.maxName) || fallback;
     let name = want;
-    for (let k = 2; taken(name); k++) name = `${want.slice(0, st.limits.maxName - 3)}_${k}`;
+    for (let k = 2; name !== but && taken(name); k++) name = `${want.slice(0, st.limits.maxName - 3)}_${k}`;
+    return name;
+  };
+  /** Made at once, its name ready to be typed. `copy`: of one of your own, as it is (a new one's "Works like"
+   *  is Automatic, so it follows its kind) */
+  const addFrom = async (from: Weapon, copy = false) => {
+    const base = from.display || from.name, mine = tx("mySuggested", { name: "" }).trim();
+    const stem = base === tx("blankName") ? base : tx("mySuggested", { name: base.startsWith(`${mine} `) ? base.slice(mine.length + 1) : base });
+    let display = stem.slice(0, st.limits.maxDisplay);
+    for (let k = 2; list.some((x) => x.display === display); k++) display = `${stem.slice(0, st.limits.maxDisplay - 3)} ${k}`;
+    const name = idFor(from.name.startsWith("my_") ? from.name : `my_${from.name}`, "my_weapon");
     setMaking(false);
     const nw: Weapon = { ...clone(plain(from)), name, display };
     // (a template's own gun, or a stock one, stays where Automatic would pick another)
@@ -230,9 +232,11 @@ export default function Weapons() {
     setInst(null);
     setQ("");
     setSel(list.length);
+    setFresh(name);
     // the example with a logic graph: its graph, for this weapon, in your Game Mode Studio folder
     const logic = (from as WeaponRow & { logic?: Graph }).logic;
     if (logic) {
+      hasLogic.current.add(name);
       const g: Graph = clone(logic);
       g.mode = { ...g.mode, id: logicId(name), weapon: name, uid: newUid() };
       g.nodes = g.nodes.map((n) => (n.type.startsWith("wpn.on_") ? { ...n, params: { ...n.params, name } } : n));
@@ -241,6 +245,15 @@ export default function Weapons() {
       if ((r as { error?: string }).error) toast((r as { error?: string }).error ?? "", true);
       else toast(tx("logic.madeWith", { name }));
     }
+  };
+  const edit = (c: Weapon) => {
+    const was = list[sel];
+    // (until it's first saved, the name in files follows the one typed; not once something goes by it: an
+    // example's logic graph, another weapon)
+    const follows = !savedNames.includes(was.name) && c.display !== was.display && !hasLogic.current.has(was.name) && !list.some((x) => x !== was && Object.entries(x.more ?? {}).some(([k, v]) => (k === "proj_split" ? v === was.name : k.startsWith("on_") && parseBehaviors(v).some((b) => ["spawn", "mode"].includes(b.kind) && b.word === was.name))));
+    const name = follows ? idFor(c.display, was.name, was.name) : c.name;
+    setList(list.map((x, j) => (j === sel ? { ...c, name } : x)));
+    if (name !== was.name) for (const m of modeList) if (m.offers.some((o) => o.weapon === was.name)) editMode(m.id, m.offers.map((o) => (o.weapon === was.name ? { ...o, weapon: name } : o)));
   };
   const remove = async () => {
     if (!w) return;
@@ -282,6 +295,9 @@ export default function Weapons() {
   const shown = installed ?? w;
   const loaded = !!shown && !!live.data?.weapons?.includes(shown.name);
 
+  // (a form of its own for each; one that isn't saved is the same one while its name changes)
+  const formKey = installed ? `i:${installed.name}` : `w:${sel}:${w && savedNames.includes(w.name) ? w.name : "new"}`;
+
   const listKeys = (e: KeyboardEvent<HTMLUListElement>) => {
     const at = filtered.findIndex(({ i }) => i === sel);
     const to = e.key === "ArrowDown" ? at + 1 : e.key === "ArrowUp" ? at - 1 : e.key === "Home" ? 0 : e.key === "End" ? filtered.length - 1 : null;
@@ -300,11 +316,12 @@ export default function Weapons() {
   // ready-made ones to copy, by what they are
   const kindOf = (x: Weapon) => (x.more?.kind === "item" ? "items" : x.more?.role === "movement" || x.more?.role === "utility" ? "gadgets" : x.projectile !== "none" ? "launchers" : "guns");
   const starters: StarterGroup[] = [{
-    cards: ["guns", "launchers", "gadgets", "items"].flatMap((g) => st.templates.filter((x) => x.more?.part !== "1" && kindOf(x) === g)).map((x) => ({ id: x.name, title: x.display || x.name, text: hasText(`starter.${x.name}`, "weapons") ? tx(`starter.${x.name}`) : "" })),
+    cards: ["guns", "launchers", "gadgets", "items"].flatMap((g) => st.templates.filter((x) => x.more?.part !== "1" && kindOf(x) === g)).map((x) => ({ id: x.name, title: x.display || x.name, text: hasText(`starter.${x.name}`, "weapons") ? tx(`starter.${x.name}`) : "" })).concat(st.templates.length ? [{ id: "_blank", title: tx("blank"), text: tx("blankNote") }] : []),
   }];
   const pickStarter = (id: string) => {
     const t = st.templates.find((x) => x.name === id);
     if (t) void addFrom(t);
+    else if (id === "_blank") void addFrom({ ...fromStock("ak47", st.templates[0]), name: "my_weapon", display: tx("blankName") });
   };
   const copyStock = st.templates[0] && (
     <label className="sk-copy">
@@ -496,27 +513,28 @@ export default function Weapons() {
                   </div>
                 )}
                 <WeaponForm
-                  key={(installed ? "i:" : "w:") + shown.name + sel}
+                  key={formKey}
+                  fresh={!!w && fresh === w.name && !savedNames.includes(w.name)}
                   w={shown}
                   limits={st.limits}
                   bases={st.bases}
                   picked={shownPicked}
                   problems={problems.filter((p) => p.at === shown.name)}
                   readOnly={!!installed}
-                  onChange={(c) => setList(list.map((x, j) => (j === sel ? c : x)))}
+                  onChange={edit}
                 />
                 {st.limits.layer && (
                   <LayerForm
-                    key={"l:" + (installed ? "i:" : "w:") + shown.name + sel}
+                    key={"l:" + formKey}
                     w={shown}
                     schema={st.limits.layer}
                     weapons={(installed ? st.installed : list).map((x) => x.name)}
                     problems={problems.filter((p) => p.at === shown.name)}
                     readOnly={!!installed}
-                    onChange={(c) => setList(list.map((x, j) => (j === sel ? c : x)))}
+                    onChange={edit}
                   />
                 )}
-                {!installed && <LogicGraph key={"g:" + shown.name + sel} name={shown.name} display={shown.display || shown.name} saved={!!st.weapons.some((x) => x.name === shown.name)} />}
+                {!installed && <LogicGraph key={"g:" + formKey} name={shown.name} display={shown.display || shown.name} saved={!!st.weapons.some((x) => x.name === shown.name)} />}
               </section>
             </>
           ) : (

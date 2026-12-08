@@ -106,12 +106,10 @@ test("examples: a cluster grenade brings its bomblet, the shock rifle its logic 
   await page.goto("/tools-dev.html?open=weapons");
   await page.getByRole("button", { name: "New weapon…" }).click();
   await page.locator('[data-starter="cluster_grenade"]').click();
-  await page.getByRole("alertdialog").getByRole("button", { name: "Make" }).click();
   await expect(page.getByRole("option", { name: /My Cluster grenade launcher/ })).toBeVisible();
   await expect(page.getByRole("option", { name: /Cluster bomblet.*Part/ })).toBeVisible();
   await page.getByRole("button", { name: "New weapon…" }).click();
   await page.locator('[data-starter="shock_rifle"]').click();
-  await page.getByRole("alertdialog").getByRole("button", { name: "Make" }).click();
   await expect.poll(() => saved.length).toBe(1);
   const g = (saved[0] as { graph: { mode: { id: string; weapon: string }; nodes: { params: { name: string } }[] } }).graph;
   expect(g.mode).toMatchObject({ id: "lsw_my_shock_rifle", weapon: "my_shock_rifle" });

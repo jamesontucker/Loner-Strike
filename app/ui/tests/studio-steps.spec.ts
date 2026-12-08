@@ -99,8 +99,7 @@ test("a new weapon from a template that names its gun keeps it, till its kind ch
   const sent = await open(page, "weapons", { weapons: weaponStatus({ weapons: [], templates: [weapon("translocator", { display: "Translocator", base: "deagle", class: "pistol", fire_mode: "semi", rate: 0.6, more: { on_secondary: "teleport telefrag=1" } })] }) });
   await page.getByRole("button", { name: /New weapon/ }).first().click();
   await page.locator(".sheet").last().locator('[data-starter="translocator"]').click();
-  await page.locator(".sheet").last().getByRole("textbox").fill("Mine");
-  await page.locator(".sheet").last().getByRole("button", { name: "Make" }).click();
+  await page.locator('[data-section="look"]').getByRole("textbox").fill("Mine");
   await expect(page.locator(".sk-head h3")).toHaveText("Mine");
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect.poll(() => (sent.weapons[0]?.weapons as { name: string; base: string }[] | undefined)?.map((w) => w.base)).toEqual(["deagle"]);
@@ -118,8 +117,7 @@ test("a new weapon: only its name and kind are open, and Works like is Automatic
   expect(await opened()).toEqual(["look", "damage"]);
   await page.getByRole("button", { name: /New weapon/ }).click();
   await page.locator('[data-starter="hook"]').click();
-  await page.locator(".sheet").last().getByRole("textbox").fill("Mine");
-  await page.locator(".sheet").last().getByRole("button", { name: "Make" }).click();
+  await page.locator('[data-section="look"]').getByRole("textbox").fill("Mine");
   await expect(page.locator(".sk-head h3")).toHaveText("Mine");
   await page.waitForTimeout(500);
   expect(await opened()).toEqual(["look"]);
@@ -295,7 +293,6 @@ test("both studios have the same save bar, and Duplicate and Remove beside the n
     await expect(bar(page)).toContainText("No unsaved changes");
     // a copy that was never saved can't come back: it says so
     await page.locator(".sk-own").getByRole("button", { name: /^Duplicate / }).click();
-    if (tool === "weapons") await ask.getByRole("button", { name: "Make" }).click();
     await page.locator(".sk-own").getByRole("button", { name: /^Remove / }).click();
     await expect(ask).toContainText("never saved");
     await ask.getByRole("button", { name: "Remove" }).click();
@@ -362,7 +359,6 @@ test("adding to a mode is the same in both studios: four clicks, or from the toa
     await expect.poll(() => sent[key][1]).toMatchObject(tool === "weapons" ? { mode: "classic", offers: [{ weapon: "solo", team: "ct" }] } : { mode: "classic", pick: "team", when: "spawn", classes: [{ class: "solo", team: "ct" }] });
     // a new one saved in no mode: the toast has the way there
     await page.locator(".sk-own").getByRole("button", { name: /^Duplicate / }).click();
-    if (tool === "weapons") await page.locator(".sheet").getByRole("button", { name: "Make" }).click();
     await page.getByRole("button", { name: "Save", exact: true }).click();
     const toast = page.locator(".toast", { hasText: "not in any mode yet" });
     await expect(toast).toBeVisible();
@@ -373,4 +369,32 @@ test("adding to a mode is the same in both studios: four clicks, or from the toa
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
   }
+});
+
+test("a new weapon is made at once, like a class: a card or a blank one, named in the form", async ({ page }, info) => {
+  const sent = await open(page, "weapons");
+  await page.getByRole("button", { name: /New weapon/ }).click();
+  const sheet = page.getByRole("dialog");
+  await expect(sheet.locator(".sk-card").last()).toContainText("A blank gun");
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: info.outputPath("new-weapon-cards.png") });
+  await sheet.locator('[data-starter="_blank"]').click();
+  await expect(page.locator(".sheet")).toHaveCount(0);
+  await expect(page.locator(".sk-head h3")).toHaveText("My weapon");
+  // typed straight away, without a pause in it
+  await page.keyboard.type("Big Boomer");
+  await expect(page.locator(".sk-head h3")).toHaveText("Big Boomer");
+  await page.getByRole("button", { name: "Add to modes…" }).click();
+  await page.getByRole("dialog").getByRole("checkbox", { name: "Classic" }).check();
+  await page.getByRole("dialog").getByRole("button", { name: "Done" }).click();
+  // (renamed before it's saved: the mode has it by its new name)
+  await page.locator('[data-section="look"]').getByRole("textbox").fill("Little Boomer");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect.poll(() => sent.weaponModes.length).toBe(1);
+  expect((sent.weapons[0].weapons as { name: string; display: string; base: string }[]).at(-1)).toMatchObject({ name: "little_boomer", display: "Little Boomer" });
+  expect(sent.weaponModes[0]).toMatchObject({ mode: "classic", offers: [{ weapon: "little_boomer" }] });
+  // saved: its name in files stays
+  await page.locator('[data-section="look"]').getByRole("textbox").fill("Other");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect.poll(() => (sent.weapons[1]?.weapons as { name: string }[] | undefined)?.at(-1)?.name).toBe("little_boomer");
 });
