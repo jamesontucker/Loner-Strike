@@ -124,7 +124,7 @@
 #define MAX_ADJ    65536
 #define MAX_BLK    400
 #define MAX_CAND   10                                  // (Base spots: up to SBK, 8; the last two: saved bases)
-#define MAX_AUTO   3                                   // (the bots' own picks)
+#define MAX_AUTO   5                                   // (the bots' own picks)
 #define MAX_SPOT   16
 #define SPOT_TRIES 4
 #define POCKET_GOOD 12.0
@@ -1933,7 +1933,7 @@ start_build()
 		for (new i = 0; i < usable && g_ActN < 2; i++)
 		{
 			new k = order[i]
-			if (k != g_Act[0] && (g_Marked || get_distance_f(g_Center[k], g_Center[g_Act[0]]) > 500.0))
+			if (k != g_Act[0] && (g_Marked || get_distance_f(g_Center[k], g_Center[g_Act[0]]) > 350.0))
 				g_Act[g_ActN++] = k
 		}
 	}
@@ -2478,7 +2478,7 @@ public task_tick()
 			g_S = g_BotBase[id] < g_ActN ? g_BotBase[id] : 0
 			if (g_ActN && walk_in_time(id) && human_bot(id) && !in_base(id))
 			{
-				if (!sb_enter(id) && go_status(id) == BN_FAILED)
+				if (!sb_enter(id) && !detour(id, now) && go_status(id) == BN_FAILED)
 					go_to(id, g_Goal[id])
 			}
 			else if (g_ActN && human_bot(id) && in_base(id) && now < g_Aside[id] && botnav_status(id) != BN_FAILED && botnav_status(id) != BN_ARRIVED)
@@ -4146,6 +4146,69 @@ public task_defend(id)
 	else
 		server_cmd("ls_mode goal %d defend %.0f %.0f %.0f 0 %d 0 %.0f", id, spot[0], spot[1], spot[2], prio, radius)
 	g_Told[id] = true
+}
+
+// A builder on its way in that's got nowhere for a moment (run into blocks: the mesh doesn't know of
+// them): off to a side that's clear, then on (true: it's doing that)
+bool:detour(id, Float:now)
+{
+	static Float:at[33][3], Float:since[33], Float:until[33], Float:last[33]
+	new Float:me[3]
+	pev(id, pev_origin, me)
+	if (now - last[id] > 1.0)
+	{
+		vec_copy(me, at[id])
+		since[id] = now
+		until[id] = 0.0
+	}
+	last[id] = now
+	if (now < until[id])
+		return true
+	if (until[id] > 0.0)
+	{
+		until[id] = 0.0
+		go_to(id, g_Goal[id])
+		vec_copy(me, at[id])
+		since[id] = now
+		return true
+	}
+	if (dist2d(me, at[id]) > 40.0 || dist2d(me, g_Step[id]) < 48.0)
+	{
+		vec_copy(me, at[id])
+		since[id] = now
+		return false
+	}
+	if (now - since[id] < 1.0)
+		return false
+	// the clear way that's most the way it wants to go (a bit of luck in it: the same one again
+	// didn't help the last time)
+	new Float:q[3], Float:best[3], Float:bestV = -9.0, Float:f
+	new Float:yaw = floatatan2(g_Step[id][1] - me[1], g_Step[id][0] - me[0], radian)
+	for (new d = 0; d < 12; d++)
+	{
+		new Float:a = yaw + d * 0.5236
+		q[0] = me[0] + floatcos(a) * 130.0
+		q[1] = me[1] + floatsin(a) * 130.0
+		q[2] = me[2] + 10.0
+		engfunc(EngFunc_TraceHull, me, q, IGNORE_MONSTERS, HULL_HUMAN, id, 0)
+		get_tr2(0, TR_flFraction, f)
+		if (get_tr2(0, TR_StartSolid) || f < 0.5)
+			continue
+		new Float:v = floatcos(d * 0.5236) + f * 0.8 + random_float(0.0, 1.2)
+		if (v > bestV)
+		{
+			bestV = v
+			best[0] = me[0] + floatcos(a) * 130.0 * f
+			best[1] = me[1] + floatsin(a) * 130.0 * f
+			best[2] = me[2] - 28.0
+		}
+	}
+	since[id] = now
+	if (bestV < -8.0)
+		return false
+	botnav_path_to(id, best)
+	until[id] = now + 0.8
+	return true
 }
 
 // Walked in by this plugin (the brain finds no way through its own walls often enough): in the prep,

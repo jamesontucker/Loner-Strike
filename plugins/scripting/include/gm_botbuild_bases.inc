@@ -2586,13 +2586,21 @@ bool:sb_try(id, s, chance)
 // Whether it's this builder's turn at the way in: one at a time, the rest wait out of its way
 bool:sb_turn(id, s)
 {
-	new w = g_RpWho[s]
+	new w = g_RpWho[s], Float:p[3], i = sb_idx(s)
 	if (w != id && w && human_bot(w) && g_BotBase[w] == s && g_WalkIn[w] && g_RpFails[w] < 2)
-		return false
+	{
+		// (unless that one's still on its way and this one's here)
+		pev(w, pev_origin, p)
+		if (g_RpBase[w] >= 0 || dist2d(p, g_SbP[i][0]) < 130.0)
+			return false
+		pev(id, pev_origin, p)
+		if (dist2d(p, g_SbP[i][0]) > 150.0)
+			return false
+	}
 	if (w == id && g_RpFails[id] < 2)
 		return true
 	// the nearest of those still out (not one who's just missed it twice, if there's another)
-	new Float:p[3], Float:best = 99999.0, i = sb_idx(s)
+	new Float:best = 99999.0
 	w = 0
 	for (new o = 1; o <= MaxClients; o++)
 	{
