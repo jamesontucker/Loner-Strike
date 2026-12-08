@@ -372,11 +372,11 @@ else
 {off}fi
 "#,
         dir = REMOTE_DIR,
-        file = crate::orders::FILE,
-        sha = crate::orders::SHA,
-        url = crate::orders::URL,
-        bytes = crate::orders::BYTES,
-        gate = crate::orders::GATE,
+        file = crate::orders::SMALL.file,
+        sha = crate::orders::SMALL.sha,
+        url = crate::orders::SMALL.url,
+        bytes = crate::orders::SMALL.bytes,
+        gate = crate::orders::SMALL.gate,
         id = e.id,
         bin = INTENT_BIN,
         port = e.port.saturating_add(ORDERS_OFFSET),
@@ -558,7 +558,7 @@ fn set_step(id: &str, step: &str) {
 /// One file's percent as the percent of both downloads (the speech model comes first, then the
 /// order model when it's switched on).
 fn overall_percent(step: &str, pct: u64, p: &Prefs, orders: bool) -> u8 {
-    let (m, i) = (p.speech().bytes as f64, if orders { crate::orders::BYTES as f64 } else { 0.0 });
+    let (m, i) = (p.speech().bytes as f64, if orders { crate::orders::SMALL.bytes as f64 } else { 0.0 });
     let f = pct.min(100) as f64 / 100.0;
     let v = if step == "intent" { (m + f * i) / (m + i) } else { f * m / (m + i) };
     (v * 100.0).round().min(100.0) as u8
@@ -888,7 +888,7 @@ fn status(e: &Entry) -> Value {
         "remote": e.remote.is_some(),
         "installing": INSTALLING.lock().unwrap().is_some(),
         "progress": *PROGRESS.lock().unwrap(),
-        "model_bytes": if e.remote.is_some() { prefs().speech().bytes + if crate::orders::offered() { crate::orders::BYTES } else { 0 } } else { model_bytes() },
+        "model_bytes": if e.remote.is_some() { prefs().speech().bytes + if crate::orders::offered() { crate::orders::SMALL.bytes } else { 0 } } else { model_bytes() },
         "enabled": e.voice.enabled,
         // (a Linux server set up with another language or model than the one picked now)
         "outdated": e.remote.is_some() && e.voice.enabled && e.voice.applied != applied_key(),
@@ -1269,12 +1269,12 @@ mod tests {
         let on = remote_sh(&e, true, &en, true);
         assert!(on.contains("lonerstrike-a-voice.service") && on.contains("PartOf=lonerstrike-a.service"));
         assert!(on.contains("--feed 27617 --rcon-port 27017") && on.contains("IPAddressAllow=localhost") && on.contains("IPAddressDeny=any"));
-        assert!(on.contains(base_en.sha) && on.contains(crate::orders::SHA) && on.contains("# loner-strike voice unit 5") && on.contains("ReadWritePaths=$HOME/loner-strike/servers/") && on.contains("/lsvoice"));
+        assert!(on.contains(base_en.sha) && on.contains(crate::orders::SMALL.sha) && on.contains("# loner-strike voice unit 5") && on.contains("ReadWritePaths=$HOME/loner-strike/servers/") && on.contains("/lsvoice"));
         assert!(on.contains("--language en\n") && on.contains("lonerstrike-a-orders.service") && on.contains("/ls-intent --model $I --port 27817 "), "{on}");
         assert!(on.contains("gm_orders_model \"127.0.0.1:27817\"") && on.contains("data/gamemodes/orders-model.cfg"));
         assert!(on.contains("loner-strike/voice/ggml-base.en.bin"));
         // both downloads say how far they got, for the AI & voice tab
-        assert!(on.contains(&format!("* 100 / {} ))", base_en.bytes)) && on.contains(&format!("* 100 / {} ))", crate::orders::BYTES)), "{on}");
+        assert!(on.contains(&format!("* 100 / {} ))", base_en.bytes)) && on.contains(&format!("* 100 / {} ))", crate::orders::SMALL.bytes)), "{on}");
         assert_eq!(overall_percent("model", 0, &en, true), 0);
         assert_eq!(overall_percent("intent", 100, &en, true), 100);
         assert!(overall_percent("intent", 0, &en, true) > 20 && overall_percent("intent", 0, &en, true) < 35);
@@ -1285,7 +1285,7 @@ mod tests {
         let de = Prefs { lang: "de".into(), ..Default::default() };
         let on = remote_sh(&e, true, &de, false);
         assert!(on.contains("loner-strike/voice/ggml-base.bin") && on.contains(speech_for("de", "base").sha));
-        assert!(on.contains("--threads 2 --language de\n") && !on.contains(crate::orders::SHA) && !on.contains("ls-intent"), "{on}");
+        assert!(on.contains("--threads 2 --language de\n") && !on.contains(crate::orders::SMALL.sha) && !on.contains("ls-intent"), "{on}");
         assert_eq!(overall_percent("model", 100, &de, false), 100);
         let small = Prefs { lang: "pt-BR".into(), size: "small".into(), ..Default::default() };
         assert!(remote_sh(&e, true, &small, false).contains("ggml-small-q5_1.bin") && remote_sh(&e, true, &small, false).contains("--language pt"));

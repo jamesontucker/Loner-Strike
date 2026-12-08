@@ -8,6 +8,10 @@
 //! map; gm_orders_model tells the game where ("127.0.0.1:<port>"). A server on a Linux machine gets
 //! its own with its voice commands (voice.rs).
 //!
+//! There are two sizes: the small one is quick on any computer, the big one understands more and is
+//! about three times slower. The one for this computer is picked by itself (the big one only where
+//! a line would wait under WAIT_MS for it), and can be changed in the folded model section.
+//!
 //! Testing: LONER_STRIKE_ORDERS_MODEL names a local .gguf, so one can be tried before it's uploaded.
 
 use crate::app_api::{edit_settings, load_settings};
@@ -24,19 +28,65 @@ use std::process::{Child, Stdio};
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
-/// Loner-Strike's fine-tune of Qwen3 0.6B (Apache 2.0), on its mirror
-pub const FILE: &str = "loner-orders-1-Q4_K_M.gguf";
-pub const URL: &str = "https://dl.lonerstrike.com/models/loner-orders-1-Q4_K_M.gguf";
-pub const SHA: &str = "0000000000000000000000000000000000000000000000000000000000000000";
-pub const BYTES: u64 = 400_000_000;
-/// How sure it has to be of an order
-pub const GATE: &str = "0.8";
+/// One of Loner-Strike's fine-tunes of Qwen3 (Apache 2.0), on its mirror.
+pub struct Size {
+    pub key: &'static str,
+    pub file: &'static str,
+    pub url: &'static str,
+    /// all zeros: not trained or uploaded yet, so not offered
+    pub sha: &'static str,
+    pub bytes: u64,
+    /// how sure it has to be of an order, and that a line is none
+    pub gate: &'static str,
+    pub veto: &'static str,
+}
+
+/// Qwen3 0.6B: quick on any computer. The one Linux servers get.
+pub const SMALL: Size = Size {
+    key: "small",
+    file: "loner-orders-small-1-Q4_K_M.gguf",
+    url: "https://dl.lonerstrike.com/models/loner-orders-small-1-Q4_K_M.gguf",
+    sha: "0000000000000000000000000000000000000000000000000000000000000000",
+    bytes: 396_704_608,
+    gate: "0.8",
+    veto: "0.98",
+};
+/// Qwen3 1.7B: understands more, about three times slower.
+pub const BIG: Size = Size {
+    key: "big",
+    file: "loner-orders-big-1-Q4_K_M.gguf",
+    url: "https://dl.lonerstrike.com/models/loner-orders-big-1-Q4_K_M.gguf",
+    sha: "0000000000000000000000000000000000000000000000000000000000000000",
+    bytes: 1_282_439_104,
+    gate: "0.8",
+    veto: "0.98",
+};
+static SIZES: [&Size; 2] = [&SMALL, &BIG];
+/// The longest a line should wait for an answer, and how much slower the big one is (51 and 15 words
+/// a second on the same processor)
+const WAIT_MS: u32 = 700;
+const BIG_TIMES: u32 = 34;
+
+impl Size {
+    /// It's on the mirror (its checksum is known).
+    pub fn offered(&self) -> bool {
+        !self.sha.starts_with("00000000")
+    }
+    fn path(&self) -> PathBuf {
+        crate::localdata::dir("order-model").join(self.file)
+    }
+    fn here(&self) -> bool {
+        std::fs::metadata(self.path()).is_ok_and(|m| m.len() == self.bytes)
+    }
+}
+
 /// The one before it (1.0 to 1.1): deleted
 const OLD_FILE: &str = "gemma3-270m-ls-intent-1-Q4_K_M.gguf";
 
 struct Running {
     child: Child,
     port: u16,
+    file: PathBuf,
     ready: bool,
     started: Instant,
 }
@@ -48,8 +98,8 @@ struct Runner {
     failed: bool,
     /// games told where it is, and when that was last checked
     told: HashMap<String, (String, Instant)>,
-    /// a download of its own going (bytes so far)
-    download: Option<u64>,
+    /// a download of its own going: which, and the bytes so far
+    download: Option<(&'static str, u64)>,
 }
 
 static RUN: Mutex<Option<Runner>> = Mutex::new(None);
@@ -58,21 +108,55 @@ fn with_run<T>(f: impl FnOnce(&mut Runner) -> T) -> T {
     f(RUN.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(Runner::default))
 }
 
-fn download_path() -> PathBuf {
-    crate::localdata::dir("order-model").join(FILE)
-}
-
 fn local_file() -> Option<PathBuf> {
     std::env::var_os("LONER_STRIKE_ORDERS_MODEL").map(PathBuf::from).filter(|p| p.is_file())
 }
 
-fn model() -> Option<PathBuf> {
-    local_file().or_else(|| Some(download_path()).filter(|p| std::fs::metadata(p).is_ok_and(|m| m.len() == BYTES)))
+/// What a line would wait for the big one here: from how long the small one took (measured the
+/// first time it ran), None before that.
+fn big_ms(small_ms: Option<u32>) -> Option<u32> {
+    small_ms.map(|ms| ms * BIG_TIMES / 10)
 }
 
-/// It's on the mirror (its checksum is known).
+/// Whether the big one is for this computer: quick enough as measured; before that, only where
+/// it's known to run on a good graphics chip (Apple's), with memory to spare.
+fn big_fits(small_ms: Option<u32>, apple: bool, ram: u64) -> bool {
+    match big_ms(small_ms) {
+        Some(ms) => ms <= WAIT_MS,
+        None => apple && ram >= 15 * 1024 * 1024 * 1024,
+    }
+}
+
+fn recommended() -> &'static Size {
+    let m = crate::smartchat::machine();
+    let fits = big_fits(load_settings().orders_ms, cfg!(all(target_os = "macos", target_arch = "aarch64")), m.ram);
+    if BIG.offered() && fits { &BIG } else { &SMALL }
+}
+
+/// The size picked, or the one for this computer (a size that's here already is kept to: a faster
+/// measurement later doesn't download another by itself).
+fn picked() -> &'static Size {
+    let want = load_settings().orders_size;
+    let of = |k: &str| SIZES.iter().copied().find(|s| s.key == k && s.offered());
+    want.as_deref().and_then(of).unwrap_or_else(|| {
+        let r = recommended();
+        if r.here() { r } else { SIZES.iter().copied().find(|s| s.here()).unwrap_or(r) }
+    })
+}
+
+/// The one to run: the size picked, or the other while that isn't here.
+fn in_use() -> Option<&'static Size> {
+    let p = picked();
+    if p.here() { Some(p) } else { SIZES.iter().copied().find(|s| s.here()) }
+}
+
+fn model() -> Option<PathBuf> {
+    local_file().or_else(|| in_use().map(|s| s.path()))
+}
+
+/// The small one is on the mirror (what Linux servers get).
 pub fn offered() -> bool {
-    !SHA.starts_with("00000000")
+    SMALL.offered()
 }
 
 pub fn here() -> bool {
@@ -81,16 +165,20 @@ pub fn here() -> bool {
 
 /// What it adds to a download of voice commands or AI Conversation: its size, nothing once it's here.
 pub fn extra_bytes() -> u64 {
-    if offered() && !here() { BYTES } else { 0 }
+    let p = picked();
+    if p.offered() && !here() { p.bytes } else { 0 }
+}
+
+fn fetch(s: &Size, progress: &dyn Fn(u64)) {
+    if let Err(e) = crate::smartchat::runtime::download(s.url, s.sha, &s.path(), "the order model", progress) {
+        eprintln!("order model: {e}");
+    }
 }
 
 /// Downloads it with voice commands or AI Conversation. Those work without it: a failure is only logged.
 pub fn fetch_along(progress: &dyn Fn(u64)) {
-    if extra_bytes() == 0 {
-        return;
-    }
-    if let Err(e) = crate::smartchat::runtime::download(URL, SHA, &download_path(), "the order model", progress) {
-        eprintln!("order model: {e}");
+    if extra_bytes() > 0 {
+        fetch(picked(), progress);
     }
 }
 
@@ -106,7 +194,9 @@ fn remove() {
     if let Some(x) = with_run(|r| r.run.take()) {
         crate::sys::stop_child(x.child, Duration::from_secs(2));
     }
-    let _ = std::fs::remove_file(download_path());
+    for s in SIZES {
+        let _ = std::fs::remove_file(s.path());
+    }
 }
 
 /// Games hosting here that have voice commands or AI Conversation on.
@@ -128,11 +218,40 @@ fn start(model: &std::path::Path) -> Option<Running> {
     let exe = crate::voice::program("ls-intent", "intent-agent")?;
     let port = std::net::TcpListener::bind(("127.0.0.1", 0)).ok()?.local_addr().ok()?.port();
     let mut cmd = crate::sys::command(&exe);
-    cmd.arg("--model").arg(model).args(["--port", &port.to_string(), "--threads", "2", "--gate", GATE]);
+    cmd.arg("--model").arg(model).args(["--port", &port.to_string(), "--threads", "2", "--gate", in_use().map_or(SMALL.gate, |s| s.gate)]);
     cmd.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
     let child = cmd.spawn().ok()?;
     crate::sys::tie_to_app(&child);
-    Some(Running { child, port, ready: false, started: Instant::now() })
+    Some(Running { child, port, file: model.to_path_buf(), ready: false, started: Instant::now() })
+}
+
+/// How long a line waits for it here, once (with the game running): a few different lines, the
+/// middle one's time. Kept as the small one's, whichever ran.
+fn measure(port: u16, small: bool) {
+    use std::io::{Read, Write};
+    if load_settings().orders_ms.is_some() {
+        return;
+    }
+    let lines = ["somebody come over here and help me out", "derek could you throw a flash over long for me", "that was such a lucky shot man", "everyone get some grenades and then let's head to b", "gill where did you run off to"];
+    let mut took: Vec<u32> = Vec::new();
+    for l in lines {
+        let at = Instant::now();
+        let ok = std::net::TcpStream::connect(("127.0.0.1", port)).and_then(|mut c| {
+            c.set_read_timeout(Some(Duration::from_secs(10)))?;
+            c.write_all(format!("t\tDerek|Gill|Kale\tlong|short|pit\t{l}\n").as_bytes())?;
+            let mut s = String::new();
+            c.read_to_string(&mut s)
+        });
+        if ok.is_ok() {
+            took.push(at.elapsed().as_millis() as u32);
+        }
+    }
+    took.sort_unstable();
+    if took.len() == lines.len() {
+        let ms = took[took.len() / 2];
+        let ms = if small { ms } else { ms * 10 / BIG_TIMES };
+        edit_settings(|s| s.orders_ms = Some(ms.max(1)));
+    }
 }
 
 /// Starts, checks or stops it to match what's wanted now, and tells the games.
@@ -150,6 +269,12 @@ fn tick(st: &Shared) {
             }
             return String::new();
         };
+        // (the other size was picked)
+        if r.run.as_ref().is_some_and(|x| x.file != file) {
+            if let Some(x) = r.run.take() {
+                crate::sys::stop_child(x.child, Duration::from_secs(1));
+            }
+        }
         if let Some(x) = r.run.as_mut() {
             if !matches!(x.child.try_wait(), Ok(None)) {
                 r.run = None;
@@ -157,6 +282,10 @@ fn tick(st: &Shared) {
             } else if !x.ready {
                 // (it listens once the model's loaded)
                 x.ready = std::net::TcpStream::connect_timeout(&([127, 0, 0, 1], x.port).into(), Duration::from_millis(200)).is_ok();
+                if x.ready {
+                    let (port, small) = (x.port, x.file == SMALL.path());
+                    std::thread::spawn(move || measure(port, small));
+                }
                 if !x.ready && x.started.elapsed() > Duration::from_secs(90) {
                     if let Some(x) = r.run.take() {
                         crate::sys::stop_child(x.child, Duration::from_secs(1));
@@ -184,6 +313,9 @@ fn tick(st: &Shared) {
         }
         // (an older plugin without it is left alone)
         if crate::smartchat::read_cvar(g, "gm_orders_model").is_some_and(|now| now != addr) {
+            if let Some(s) = in_use().filter(|_| !addr.is_empty()) {
+                let _ = g.rcon.send(&format!("gm_orders_veto {}", s.veto));
+            }
             let _ = g.rcon.send(&format!("gm_orders_model \"{addr}\""));
         }
         with_run(|r| {
@@ -227,37 +359,68 @@ pub fn shutdown(st: &Shared) {
 /// One line in the folded model section, and the one question for someone who had voice commands
 /// or AI Conversation before it came with them.
 fn status() -> Value {
-    let (offered, here) = (offered(), here());
-    let percent = with_run(|r| r.download).map(|n| (n * 100 / BYTES).min(100));
+    let (p, here) = (picked(), here());
+    let shown = in_use().unwrap_or(p);
+    let going = with_run(|r| r.download);
+    let ms = load_settings().orders_ms;
+    let rec = recommended().key;
+    let sizes: Vec<Value> = SIZES
+        .iter()
+        .filter(|s| s.offered())
+        .map(|s| json!({"size": s.key, "bytes": s.bytes, "downloaded": s.here(), "recommended": s.key == rec, "slow": s.key == "big" && big_ms(ms).is_some_and(|m| m > WAIT_MS)}))
+        .collect();
     json!({
-        "shown": here || (offered && wanted()),
+        "shown": here || (p.offered() && wanted()),
         "downloaded": here,
         "local": local_file().is_some(),
-        "size": BYTES,
-        "percent": percent,
+        // (all that's here, or what would be downloaded)
+        "size": if here { SIZES.iter().filter(|s| s.here()).map(|s| s.bytes).sum::<u64>() } else { p.bytes },
+        "current": going.map_or(if here { shown.key } else { p.key }, |(k, _)| k),
+        // (a choice only with both)
+        "sizes": if sizes.len() > 1 { sizes } else { Vec::new() },
+        "percent": going.map(|(k, n)| SIZES.iter().find(|s| s.key == k).map_or(0, |s| (n * 100 / s.bytes).min(100))),
         // (in the voice section when that's installed, else AI Conversation's)
         "place": if crate::voice::installed() { "voice" } else { "ai" },
-        "ask": offered && !here && percent.is_none() && wanted() && (crate::voice::installed() || crate::smartchat::any_model()) && !load_settings().orders_asked,
+        "ask": p.offered() && !here && going.is_none() && wanted() && (crate::voice::installed() || crate::smartchat::any_model()) && !load_settings().orders_asked,
     })
 }
 
-/// Downloads it on its own, in the background.
-fn download() {
+/// Downloads one on its own, in the background.
+fn download(s: &'static Size) {
     let going = with_run(|r| {
         let going = r.download.is_some();
-        r.download.get_or_insert(0);
+        r.download.get_or_insert((s.key, 0));
         going
     });
     if going {
         return;
     }
-    std::thread::spawn(|| {
-        fetch_along(&|n| with_run(|r| r.download = Some(n)));
+    std::thread::spawn(move || {
+        fetch(s, &|n| with_run(|r| r.download = Some((s.key, n))));
         with_run(|r| {
             r.download = None;
             r.failed = false;
         });
     });
+}
+
+#[derive(Deserialize)]
+struct SizeReq {
+    size: String,
+}
+
+/// The other size: downloaded when it isn't here, and used from then on.
+async fn api_size(headers: HeaderMap, on: Computer, phone: Phone, Json(req): Json<SizeReq>) -> Answer {
+    if let Some(no) = refused(&headers, &on, &phone) {
+        return no;
+    }
+    if let Some(s) = SIZES.iter().copied().find(|s| s.key == req.size && s.offered()) {
+        edit_settings(|x| x.orders_size = Some(s.key.to_string()));
+        if !s.here() {
+            download(s);
+        }
+    }
+    (StatusCode::OK, Json(status()))
 }
 
 #[derive(Deserialize)]
@@ -284,7 +447,7 @@ async fn api_get(headers: HeaderMap, on: Computer, phone: Phone, Json(req): Json
     }
     edit_settings(|s| s.orders_asked = true);
     if req.yes && extra_bytes() > 0 {
-        download();
+        download(picked());
     }
     (StatusCode::OK, Json(status()))
 }
@@ -299,5 +462,30 @@ async fn api_remove(headers: HeaderMap, on: Computer, phone: Phone) -> Answer {
 }
 
 pub fn routes() -> Router<Shared> {
-    Router::new().route("/api/orders", get(api_status)).route("/api/orders/get", post(api_get)).route("/api/orders/remove", post(api_remove))
+    Router::new().route("/api/orders", get(api_status)).route("/api/orders/get", post(api_get)).route("/api/orders/size", post(api_size)).route("/api/orders/remove", post(api_remove))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_big_one_only_where_its_quick() {
+        let gb = 1024 * 1024 * 1024u64;
+        // not measured yet: only Apple's chips, with memory to spare
+        assert!(!big_fits(None, false, 64 * gb));
+        assert!(big_fits(None, true, 16 * gb) && !big_fits(None, true, 8 * gb));
+        // measured: 0.2 s for the small one is 0.68 s for the big one
+        assert!(big_fits(Some(200), false, 8 * gb) && !big_fits(Some(220), false, 64 * gb));
+        assert!(!big_fits(Some(400), true, 64 * gb), "slow as measured, whatever it is");
+    }
+
+    #[test]
+    fn sizes_are_pinned_or_not_offered() {
+        for s in SIZES {
+            assert!(s.sha.len() == 64 && s.sha.chars().all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase()), "{}", s.key);
+            assert!(s.url.starts_with("https://dl.lonerstrike.com/models/") && s.url.ends_with(s.file), "{}", s.key);
+            assert!(s.gate.parse::<f32>().is_ok_and(|g| (0.5..1.0).contains(&g)) && s.veto.parse::<f32>().is_ok_and(|g| (0.9..=1.0).contains(&g)), "{}", s.key);
+        }
+    }
 }

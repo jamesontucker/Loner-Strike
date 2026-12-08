@@ -1,16 +1,17 @@
 // The order model's files (orders.rs). It has no switch and no name: it comes with bot voice
-// commands or AI Conversation. One line in the folded model section (its size, Remove), and one
-// question for someone who had either before it came with them.
+// commands or AI Conversation, in the size for this computer. One line in the folded model section
+// (its size, Remove; small or big, once there are both), and one question for someone who had either before it came with them.
 
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import { queryClient } from "../queries";
-import { BusyButton, useConfirm, useToast } from "../ui";
+import { BusyButton, OptionsInfo, useConfirm, useToast } from "../ui";
 import { serverText, tr } from "../i18n";
 import { size } from "./SmarterChat";
 
-type Status = { shown: boolean; downloaded: boolean; local: boolean; size: number; percent: number | null; place: "voice" | "ai"; ask: boolean; error?: string };
+type Size = { size: string; bytes: number; downloaded: boolean; recommended: boolean; slow: boolean };
+type Status = { current: string; sizes: Size[]; shown: boolean; downloaded: boolean; local: boolean; size: number; percent: number | null; place: "voice" | "ai"; ask: boolean; error?: string };
 
 const KEY = ["orders"];
 const useOrders = () =>
@@ -42,17 +43,49 @@ export function OrderFiles({ at }: { at: "voice" | "ai" }) {
   const remove = async () => {
     if (await ask(tr("bots:orderFiles.removeAsk", { size: size(d.size) }), { ok: tr("bots:smartChat.remove"), danger: true })) post("/api/orders/remove", {}, tr("bots:smartChat.removingShort"));
   };
+  const name = (k: string) => (k === "big" ? tr("bots:orderFiles.big") : tr("bots:orderFiles.small"));
+  const label = tr("bots:orderFiles.choice");
+  const cur = d.sizes.find((s) => s.size === d.current);
+  const pick = async (s: Size) => {
+    if (!s.downloaded && !(await ask(tr("bots:orderFiles.sizeAsk", { name: name(s.size), size: size(s.bytes) }), { ok: tr("bots:smartChat.downloadSize", { size: size(s.bytes) }) }))) return;
+    post("/api/orders/size", { size: s.size }, tr("bots:smartChat.switching"));
+  };
   return (
-    <div className="row between setting-line">
-      <p className="muted small-note">
-        {tr("bots:orderFiles.line", { size: size(d.size) })} {d.percent != null && tr("bots:smartChat.downloadingOf", { pct: d.percent, size: size(d.size) })}
-      </p>
-      {d.local || d.percent != null ? null : d.downloaded ? (
-        <BusyButton className="btn danger small" busy={busy} label={tr("bots:smartChat.remove")} busyLabel={tr("bots:smartChat.removingShort")} onClick={remove} />
-      ) : (
-        <BusyButton className="btn small" busy={busy} label={tr("bots:smartChat.downloadSize", { size: size(d.size) })} busyLabel={tr("bots:smartChat.starting")} onClick={() => post("/api/orders/get", { yes: true }, tr("bots:smartChat.starting"))} />
+    <>
+      <div className="row between setting-line">
+        <p className="muted small-note">
+          {tr("bots:orderFiles.line", { size: size(d.size) })} {d.percent != null && tr("bots:orderFiles.downloading", { pct: d.percent })}
+        </p>
+        {d.local || d.percent != null ? null : d.downloaded ? (
+          <BusyButton className="btn danger small" busy={busy} label={tr("bots:smartChat.remove")} busyLabel={tr("bots:smartChat.removingShort")} onClick={remove} />
+        ) : (
+          <BusyButton className="btn small" busy={busy} label={tr("bots:smartChat.downloadSize", { size: size(d.size) })} busyLabel={tr("bots:smartChat.starting")} onClick={() => post("/api/orders/get", { yes: true }, tr("bots:smartChat.starting"))} />
+        )}
+      </div>
+      {d.sizes.length > 1 && !d.local && (
+        <div className="sc-choice">
+          <div className="sc-choice-head">
+            <b id="order-size">{label}</b>
+            <OptionsInfo name={label} current={d.current} options={d.sizes.map((s) => ({ value: s.size, label: name(s.size), note: s.size === "big" ? tr("bots:orderFiles.bigInfo") : tr("bots:orderFiles.smallInfo") }))} />
+          </div>
+          <div className="sc-choice-list" role="radiogroup" aria-labelledby="order-size">
+            {d.sizes.map((s) => (
+              <label key={s.size} className={`sc-choice-opt${s.size === d.current ? " on" : ""}`}>
+                <input type="radio" name="order-size" value={s.size} checked={s.size === d.current} disabled={busy || d.percent != null} onChange={() => pick(s)} />
+                <span className="sc-choice-body">
+                  <span className="sc-choice-title">
+                    <b>{name(s.size)}</b> <span className="muted">{size(s.bytes)}</span>
+                  </span>
+                  {s.recommended && <span className="tag ok">{tr("bots:smartChat.recommended")}</span>}
+                  <small className="muted">{s.downloaded ? tr("bots:smartChat.downloadedTag") : tr("bots:smartChat.notDownloaded")}</small>
+                </span>
+              </label>
+            ))}
+          </div>
+          {cur?.slow && <p className="sc-status warn">{tr("bots:orderFiles.slow")}</p>}
+        </div>
       )}
-    </div>
+    </>
   );
 }
 
