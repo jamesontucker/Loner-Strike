@@ -13,7 +13,10 @@
    areas of the same kind, crouched.
 3. The rock steps up to the bridge (-576, -528, -480, -448, then -400, -352), each a jump: where they really
    are, linked one to the next.
-4. Links up anything higher than a crouch-jump taken out (not out of the river, where a player swims up): bots
+4. Areas no player's body fits on (under fences, on walls' tops behind player clips, inside rock: the learner
+   sees by lines, which go through clips), 367 of them: nothing leads to them any more. Bots walked along the
+   electric fence's kerb, stood at it, and the only walk west was taken out of everyone's paths for it.
+5. Links up anything higher than a crouch-jump taken out (not out of the river, where a player swims up): bots
    ran at those walls, and boosted each other up them, for minutes. The ones through the bridge's wall too.
 
 Places measured from the BSP with a player's hull. The map knowledge (.lsv) is made anew after this.
@@ -21,6 +24,27 @@ Places measured from the BSP with a player's hull. The map knowledge (.lsv) is m
 import struct, sys
 
 PRECISE, NO_JUMP = 4, 8
+
+# areas no crouched player's hull is free anywhere on, 20 to 44 over the floor (world and func_walls)
+DEAD = {int(i) for i in '''
+19 24 27 31 41 46 87 147 149 152 159 198 221 408 409 410 554 576 599 636 672 727 728 729 773 777 814 815 816
+858 861 973 1176 1177 1178 1179 1180 1181 1805 1806 1807 1808 1809 1810 1811 1812 1813 1814 1815 2576 2596
+3326 3329 3330 3331 3332 3333 3338 3341 3359 3365 3438 3439 3440 3441 3448 3449 3454 3455 3460 3461 3462 3463
+3466 3467 3468 3469 3498 3499 3500 3501 3504 3505 3506 3507 3522 3523 3524 3525 3528 3529 3530 3531 3536 3537
+3538 3539 3542 3543 3544 3545 3550 3551 3552 3553 3556 3557 3558 3559 3584 3585 3586 3587 3590 3591 3592 3593
+3598 3599 3600 3601 3604 3605 3606 3607 3614 3615 3616 3617 3620 3621 3622 3623 3628 3629 3630 3631 3634 3635
+3636 3637 3676 3677 3678 3679 3682 3683 3684 3685 3690 3691 3692 3693 3696 3697 3698 3699 3706 3707 3708 3709
+3712 3713 3714 3715 3720 3721 3722 3723 3726 3727 3728 3729 3732 3734 3735 3738 3739 3740 3741 3744 3745 3765
+3766 3767 3769 3770 3771 3775 3776 3777 3779 3780 3781 3804 3805 3824 3825 3826 3827 3830 3831 3832 3833 3838
+3839 3840 3841 3844 3845 3846 3847 3882 3883 3884 3885 3888 3889 3890 3891 3896 3897 3898 3899 3902 3903 3904
+3905 3912 3913 3914 3915 3918 3919 3920 3921 3926 3927 3928 3929 3932 3933 3934 3935 3996 3997 4068 4069 4070
+4071 4074 4075 4076 4077 4082 4083 4084 4085 4088 4089 4090 4091 4098 4099 4100 4101 4104 4105 4106 4107 4112
+4113 4114 4115 4118 4119 4120 4121 4128 4129 4130 4131 4134 4135 4136 4137 4142 4143 4144 4145 4148 4149 4150
+4151 4386 4388 4389 4396 4397 4398 4399 4402 4403 4404 4406 4407 4412 4413 4414 4415 4418 4419 4420 4422 4423
+4572 4573 4622 4623 4624 4625 4748 4749 4750 4751 4926 4927 5070 5071 5294 5296 5297 5298 5300 5301 5304 5306
+5307 5308 5310 5311 5316 5318 5319 5320 5322 5323 5326 5328 5329 5332 5333 5334 5335 5350 5352 5353 5354 5356
+5357 5360 5362 5363 5366 5367 5368 5369
+'''.split()}
 N, EAST, S, W = range(4)
 
 
@@ -178,6 +202,18 @@ def main():
                     link(w, d, p)
                     ways += 1
     print(ways, 'ways up onto the pier')
+
+    # nothing leads where nobody fits (nor straight across the map: the car's ride, learned as a link)
+    cut(805, 799)
+    # (nor along the kerb round the fenced paddock: open floor right beside it all the way)
+    for r in recs:
+        x0, y0, z0, x1, y1, z1 = r['box'][:6]
+        kerb = (x0 >= -2450 and x1 <= -2399 and -26 <= y0 and y1 <= 2501) or (y0 >= -26 and y1 <= 51 and -2451 <= x0 and x1 <= 1000) \
+            or (y0 >= 2440 and y1 <= 2501 and -2451 <= x0 and x1 <= 900)
+        if kerb and max(z0, z1) > -509 and min(z0, z1) > -515:
+            DEAD.add(r['id'])
+    for r in recs:
+        r['dirs'] = [[], [], [], []] if r['id'] in DEAD else [[j for j in d if j not in DEAD] for d in r['dirs']]
 
     # links up what nobody climbs
     def z_at(r, x, y):
