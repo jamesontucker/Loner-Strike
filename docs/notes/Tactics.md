@@ -66,9 +66,20 @@ fights, revives and errands come first.
 | `laststand` | `defenders` | go, wait, hold | works: posts reached, as many waves held as without (two runs) |
 | `jailbreak` | `guards` | go, wait, hold (the warden's orders come first) | guards reach their posts, a minute or two in; whether it hurts the mode isn't known yet |
 | `hns` | `seekers`, `hiders` | seekers: `go` sweeps the hiding spots within 700 of the stop, `hold` blocks there (`for`, or `until` = seconds after the seekers are let out), `wait` waits for its group (pairs). Hiders: hide round their part's last stop, and run along their part's stops when found | works (a plan layer: the brain picks and assigns, ls_plan route; hidenseek.sma moves the bots) |
-| others | | | no plans: ZE, Zombie Plague, Deathrun, SoccerJam, Surf, Kreedz, Race, deathmatch, Gun Game, Knife, Grenade War, Fun, Paintball, Base Builder, BR |
+| `br_squads`, `br_duo`, `br` | `squads` | each group is a drop: the first stop is where its squad lands, the rest its loot route and rotations (`hold` for= seconds, 20 if not said; a `go` stop: 4 s there). gm_battleroyale reads it, not the brain | each squad with bots takes a different group (better players pick first; hunters the drop nearest the middle or `for=entry`, campers the edge or `for=anchor`/`lurk`, looters `for=support`/`any`); a stop outside the zone's next circle is swapped for the nearest of the plan's stops inside. "let's do <group>" (or /drop <group>) picks a person's squad's drop, "let's do <plan>" the next game's plan. bot_ls_plans 0 never, 1 six games in ten, 2 every game. Up to 16 groups (the brain's 4 is for its own sides) |
+| others | | | no plans: ZE, Deathrun, SoccerJam, Surf, Kreedz, Race, deathmatch, Gun Game, Knife, Grenade War, Fun, Paintball |
 
 Throws, finishes, ifs and deadlines are for normal rounds.
+
+### Hide and Seek bots (hidenseek.sma, hns_bot_stealth, gm_botnav; plan or not)
+Seekers: a hider in sight within 780 is the brain's fight (no re-route off him); one running off is chased at a run,
+a little ahead of him, never backed away from (knife against knife or a runner: no retreat). A seeker that sees a
+runner calls him: the nearest two others not on a hider cut him off ahead of where he runs. Where it lost him it looks
+round first (those spots count as unlooked-at again). It picks spots where hiders go (far from the seekers' start,
+within a hide time's walk of the hiders'), walks the last 250 and looks at the spot; spots in front of it and in sight
+within 300 count as looked at, and it glances at the nearest unlooked one it can see (botnav_look). Hiders hear a
+seeker round a corner (under 200) only when it runs. Stealth: a seeker looking straight at a hider (20 degrees)
+within hns_bot_stealth_look (400; crouched three quarters) finds him. `HNS_SEEK looked at N of M hiding spots` each round.
 
 ## The brain (cs_bot_ls_plans.cpp)
 - **Pick** at round start, per side: forced (simulator) > a person's call > playbook > weights. Weight =
@@ -84,6 +95,16 @@ Throws, finishes, ifs and deadlines are for normal rounds.
   moves one that's fighting, hurt, trading, blind or under an order; 3 s after, it's back on the plan. The
   k-th `wait` of every group is one meeting; timeout by how far the last one is. A T's last leg into a site is
   handed to the existing execute (entry, trade, hold the site). Throws use LsPlanThrow / LsNadeStart.
+- **Trades** (plan bots): a teammate on the plan dies; the ones within 1100 that are free put their crosshair where
+  the killer has to come into their sight (along his way to them; on him if they see the spot). The bold peek him from
+  a spot a short run away (450; the careful 180) that sees where he is, not along the line he shot along; the ones
+  peeking the same man leave together (the nearer waits up to 1 s). The rest hold the corner. A crossfire partner in a
+  hold looks at the corner the one its partner is fighting comes round, and a moment later (0.35-1.25 s by skill),
+  still out of its sight, peeks him too. Log: `LS_PLAN trade ... peek|hold|sees`, `LS_PLAN swing`.
+- **Reading a hit** (CT plans): per site over the last 4 s, Ts seen (the carrier 2), heard running near a CT (half
+  each, 2 at most), their flash/smoke/HE going off there (0.75). Two seen or 2.5 in all: everyone not told to stay goes
+  but one per other site; the hit site's own, two or more down on numbers, fall back out of its sight toward their
+  spawn to take it back with the help. Log: `LS_PLAN hit team=CT site= seen= score= ts=`, out `falling back`.
 - **Dropped**: under half alive, bomb planted, bomb lost (T), under 35 s (T), "forget the plan". One bot leaves it
   when ordered, rotating, or following someone.
 - **Saved throws**: the brain notes every throw (place, view, speed, where it went off). A bot walks to the
