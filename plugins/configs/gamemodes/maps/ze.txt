@@ -1,0 +1,5 @@
+; Zombie Escape's rotation: the maps bots can play to the end. Every other ze_ map can still be picked.
+ze_jurassicpark4
+ze_glacial_facility_dp
+ze_glacial_facility_1_dp
+ze_moon_palace_b3
