@@ -3,9 +3,10 @@
 // away, drag a box to pick every area whose middle is inside (Shift adds, Alt takes away).
 // Drag with the right mouse button (or hold Space) to move, scroll to zoom. Double-click
 // picks every area of that place. With a brush (tool "paint" or "erase"), dragging names every
-// area the pointer passes over in one step.
+// area the pointer passes over in one step. Tactics draws its plans over the same map (`overlay`):
+// there it's a floor plan (`plain`), and a left-drag moves the view (tool "look").
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Area } from "./calloutsApi";
 import { tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "callouts");
@@ -13,8 +14,11 @@ const tx = (k: string, v?: Vars) => tr(k, v, "callouts");
 type View = { cx: number; cy: number; scale: number };
 type Drag = { kind: "box" | "pan" | "paint"; x0: number; y0: number; x1: number; y1: number; view: View; mode: "set" | "add" | "remove"; moved: boolean };
 export type Tool = "pick" | "paint" | "erase";
+/** where the map is on the screen: screen = (world - c) * scale + size / 2, with y up */
+export type Shown = { cx: number; cy: number; scale: number; w: number; h: number };
+const NO_FLAT = { placeName: (p: string) => p };
 
-export function TopDown({ areas, colours, selected, onSelect, zRange, fitKey, tool = "pick", brush, onPaint, flash, onHoverArea }: {
+export function TopDown({ areas, colours, selected, onSelect, zRange, fitKey, tool = "pick", brush, onPaint, flash, onHoverArea, plain, overlay, onMap }: {
   areas: Area[];
   colours: Map<string, string>;
   selected: Set<number>;
@@ -25,7 +29,7 @@ export function TopDown({ areas, colours, selected, onSelect, zRange, fitKey, to
   /** changes when the view should fit the map again */
   fitKey: string;
   /** what a left-drag does: pick areas, or paint the brush's name on them (erase: no name) */
-  tool?: Tool;
+  tool?: Tool | "look";
   /** the brush's colour (tool "paint") */
   brush?: string | null;
   /** a finished stroke: the areas painted (indexes into areas) */
@@ -33,7 +37,14 @@ export function TopDown({ areas, colours, selected, onSelect, zRange, fitKey, to
   /** areas to point out (a problem being shown) */
   flash?: Set<number>;
   onHoverArea?: (a: Area | null) => void;
+  /** a floor plan: every area by its height, the names as `placeName` says them */
+  plain?: { placeName: (p: string) => string };
+  /** drawn over the map */
+  overlay?: (v: Shown) => ReactNode;
+  /** a click on the map with the tool "look" (world units) */
+  onMap?: (x: number, y: number) => void;
 }) {
+  const { placeName } = plain ?? NO_FLAT;
   const stroke = useRef<Set<number>>(new Set());
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -96,6 +107,8 @@ export function TopDown({ areas, colours, selected, onSelect, zRange, fitKey, to
   const pickable = (a: Area) => a.z >= zRange[0] - 0.5 && a.z <= zRange[1] + 0.5;
 
   // draw order: low floors first, so the higher ones are on top
+  const low = plain ? areas.reduce((m, a) => Math.min(m, a.z), Infinity) : 0;
+  const high = plain ? areas.reduce((m, a) => Math.max(m, a.z), -Infinity) : 0;
   const order = useMemo(() => areas.map((_, i) => i).sort((a, b) => areas[a].z - areas[b].z), [areas]);
 
   /** the top pickable area under a screen point */
@@ -129,6 +142,12 @@ export function TopDown({ areas, colours, selected, onSelect, zRange, fitKey, to
       const w = Math.max(1, (a.x1 - a.x0) * v.scale);
       const h = Math.max(1, (a.y1 - a.y0) * v.scale);
       const painting = drag?.kind === "paint" && stroke.current.has(i);
+      if (plain) {
+        const k = (a.z - low) / Math.max(120, high - low);
+        g.fillStyle = `hsl(80 ${9 + k * 4}% ${31 + k * 17}%)`;
+        g.fillRect(x, y, w + 0.5, h + 0.5);
+        continue;
+      }
       const col = painting ? (tool === "erase" ? null : brush ?? null) : a.place ? colours.get(a.place) ?? "#999" : null;
       g.globalAlpha = on ? 1 : 0.12;
       g.fillStyle = col ?? "#5b6152";
@@ -166,7 +185,9 @@ export function TopDown({ areas, colours, selected, onSelect, zRange, fitKey, to
     g.font = "600 13px 'Barlow Semi Condensed', 'Arial Narrow', sans-serif";
     g.textAlign = "center";
     g.textBaseline = "middle";
-    for (const [name, list] of groups) {
+    // (a floor plan's names never lie over each other: the bigger places' go first)
+    const taken: [number, number, number][] = [];
+    for (const [name, list] of plain ? [...groups].sort((a, b) => b[1].length - a[1].length) : groups) {
       let [mx, my, wsum] = [0, 0, 0];
       for (const i of list) {
         const a = areas[i];
@@ -190,6 +211,18 @@ export function TopDown({ areas, colours, selected, onSelect, zRange, fitKey, to
       const a = areas[best];
       const px = sx((a.x0 + a.x1) / 2);
       const py = sy((a.y0 + a.y1) / 2);
+      if (plain) {
+        const half = g.measureText(placeName(name)).width / 2;
+        if (taken.some(([x, y, w]) => Math.abs(x - px) < w + half + 4 && Math.abs(y - py) < 17)) continue;
+        taken.push([px, py, half]);
+        g.lineJoin = "round";
+        g.lineWidth = 3.5;
+        g.strokeStyle = "rgba(30, 34, 25, .9)";
+        g.strokeText(placeName(name), px, py);
+        g.fillStyle = "#eef2e8";
+        g.fillText(placeName(name), px, py);
+        continue;
+      }
       const tw = g.measureText(name).width;
       g.fillStyle = "rgba(20, 22, 16, .78)";
       g.fillRect(px - tw / 2 - 4, py - 9, tw + 8, 18);
@@ -204,7 +237,7 @@ export function TopDown({ areas, colours, selected, onSelect, zRange, fitKey, to
       g.setLineDash([]);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [areas, colours, selected, view, size, drag, zRange, order, flash, brush, tool]);
+  }, [areas, colours, selected, view, size, drag, zRange, order, flash, brush, tool, plain]);
 
   // ---- the mouse
   const point = (e: React.MouseEvent | MouseEvent) => {
@@ -215,7 +248,7 @@ export function TopDown({ areas, colours, selected, onSelect, zRange, fitKey, to
   const onDown = (e: React.MouseEvent) => {
     if (!view) return;
     const p = point(e);
-    const pan = e.button === 2 || e.button === 1 || space.current;
+    const pan = tool === "look" || e.button === 2 || e.button === 1 || space.current;
     const mode = e.altKey ? "remove" : e.shiftKey || e.metaKey || e.ctrlKey ? "add" : "set";
     const paint = !pan && tool !== "pick";
     if (paint) {
@@ -251,6 +284,7 @@ export function TopDown({ areas, colours, selected, onSelect, zRange, fitKey, to
         stroke.current = new Set();
         if (list.length) onPaint?.(list);
       }
+      if (drag.kind === "pan" && tool === "look" && !drag.moved && e.button === 0) onMap?.(wx(p.x), wy(p.y));
       if (drag.kind === "box") {
         const next = drag.mode === "set" ? new Set<number>() : new Set(selected);
         if (drag.moved) {
@@ -283,11 +317,11 @@ export function TopDown({ areas, colours, selected, onSelect, zRange, fitKey, to
       window.removeEventListener("mouseup", up);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [drag, selected, areas, zRange]);
+  }, [drag, selected, areas, zRange, onMap]);
 
   // wheel zoom at the cursor (a native listener: React's is passive)
   useEffect(() => {
-    const c = canvas.current;
+    const c = wrap.current;
     if (!c) return;
     const wheel = (e: WheelEvent) => {
       e.preventDefault();
@@ -321,7 +355,7 @@ export function TopDown({ areas, colours, selected, onSelect, zRange, fitKey, to
   };
 
   const onHover = (e: React.MouseEvent) => {
-    if (drag) return;
+    if (drag || tool === "look") return;
     const p = point(e);
     const i = areaAt(p.x, p.y);
     setHover(i >= 0 ? { i, x: p.x, y: p.y } : null);
@@ -335,7 +369,7 @@ export function TopDown({ areas, colours, selected, onSelect, zRange, fitKey, to
     <div className="co-canvas" ref={wrap}>
       <canvas
         ref={canvas}
-        style={{ width: size.w, height: size.h, cursor: drag?.kind === "pan" ? "grabbing" : tool === "pick" ? "default" : "crosshair" }}
+        style={{ width: size.w, height: size.h, cursor: drag?.kind === "pan" && drag.moved ? "grabbing" : tool === "pick" || tool === "look" ? "default" : "crosshair" }}
         role="img"
         aria-label={tx("botNavSeenAbove")}
         onMouseDown={onDown}
@@ -344,6 +378,7 @@ export function TopDown({ areas, colours, selected, onSelect, zRange, fitKey, to
         onDoubleClick={onDouble}
         onContextMenu={(e) => e.preventDefault()}
       />
+      {view && overlay?.({ ...view, w: size.w, h: size.h })}
       {h && hover && (
         <div className="co-tip" style={{ left: Math.min(hover.x + 14, size.w - 180), top: hover.y + 14 }}>
           {h.place || <span className="muted">{tx("noNameAlt")}</span>}

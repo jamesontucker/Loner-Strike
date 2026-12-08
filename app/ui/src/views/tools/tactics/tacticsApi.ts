@@ -1,0 +1,76 @@
+// Tactics' server side (tools/tactics.rs; the file is docs/notes/Tactics.md) and its settings as
+// the page edits them: `opts` holds every setting as text, ones this app doesn't know too.
+
+import { get, post } from "../common/api";
+import type { Vec3 } from "../viewer/coords";
+
+export type Opts = Record<string, string>;
+export type Stop = { at: Vec3; opts: Opts };
+export type Group = { name: string; count: number; opts: Opts; who: string; stops: Stop[]; post: Stop[]; lines: string[] };
+export type Plan = { name: string; side: string; opts: Opts; groups: Group[]; finish: string[]; otherwise: string; lines: string[] };
+export type Slot = "pistol" | "won" | "lost" | "gun" | "slump" | "last";
+export type Book = { side: string; order: boolean; lines: { slot: Slot; plan: string }[] };
+export type Throw = { name: string; opts: Opts };
+export type Side = "t" | "ct";
+
+type Spot = string | ({ to: string } & Record<string, string>);
+export type Template = {
+  id: string;
+  side: Side;
+  name: string;
+  opts: Opts;
+  finish?: string[];
+  groups: { name: string; count: number; opts: Opts; stops: Spot[]; post?: Spot[] }[];
+};
+
+export type TacticsFile = {
+  file: string;
+  exists: boolean;
+  plans: Plan[];
+  books: Book[];
+  throws: Throw[];
+  skipped: string[];
+  limits: { plans: number; groups: number; stops: number; finish: number; name: number };
+  templates: Template[];
+};
+/** A zone or spawn of the map (tools/overview.rs find_marks). */
+export type Mark = { kind: string; lo: Vec3; hi: Vec3; label: string | null };
+
+/** What the page edits; nothing is kept until Save. */
+export type Doc = { plans: Plan[]; books: Book[]; /** ids of saved throws to remove */ gone: string[] };
+
+const base = (map: string) => `/api/tools/tactics/${encodeURIComponent(map)}`;
+export const loadTactics = (map: string) => get<TacticsFile>(base(map));
+export const saveTactics = (map: string, d: Doc) => post<TacticsFile & { saved?: boolean }>(`${base(map)}/save`, { plans: d.plans, books: d.books, delete_throws: d.gone });
+/** The map's bomb sites and spawns ([] when they can't be read: the page works without). */
+export const loadMarks = (map: string) => get<{ marks: Mark[] }>(`${base(map)}/marks`).then((r) => r.marks ?? []).catch(() => [] as Mark[]);
+
+/** How names are compared (the brain's Plain): letters and digits, lowercase, single spaces. */
+export const plainName = (s: string) =>
+  s
+    .replace(/'/g, "")
+    .replace(/[\x00-\x7f]/g, (c) => (/[a-z0-9]/i.test(c) ? c.toLowerCase() : " "))
+    .replace(/ +/g, " ")
+    .trim();
+
+/** A name the file takes: no quotes and the like, `max` bytes at most. */
+export function cleanName(s: string, max: number): string {
+  let out = s.replace(/["\;%\x00-\x1f\x7f]/g, "");
+  while (new TextEncoder().encode(out).length > max) out = [...out].slice(0, -1).join("");
+  return out;
+}
+
+/** `opts` with one setting changed ("" or undefined: without it). */
+export function withOpt(o: Opts, key: string, v: string | undefined): Opts {
+  const next = { ...o };
+  if (v) next[key] = v;
+  else delete next[key];
+  return next;
+}
+
+export const throwsOf = (s: Stop) => (s.opts.throw ?? "").split(",").filter(Boolean);
+/** A wait for everyone (the group's n-th is one meeting with every group's n-th). */
+export const isMeeting = (s: Stop) => s.opts.do === "wait" && !(Number(s.opts.for) > 0) && !(Number(s.opts.until) > 0) && !s.opts.group;
+
+export const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
+export const headCount = (p: Plan) => p.groups.reduce((n, g) => n + g.count, 0);

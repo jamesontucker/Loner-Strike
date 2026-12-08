@@ -1,4 +1,4 @@
-// 1.2: unsaved work in Game Mode Studio, Plugin Studio and Creature Studio is kept every few
+// 1.2: unsaved work in the studios and Tactics is kept every few
 // seconds in a recovery copy (app: tools/drafts.rs), like the Map editor's autosave. When the
 // tool opens and a copy is there (the app crashed or was closed without saving), a line at
 // the top offers Recover / Discard, and the copy stays until one is picked. A failed write says so once (not every few seconds).
@@ -11,7 +11,7 @@ import { post, tryGet } from "./api";
 
 const tx = (k: string, v?: Vars) => tr(`drafts.${k}`, v, "toolsCommon");
 
-export type DraftTool = "studio" | "plugins" | "creatures" | "waves" | "weapons" | "weapon-modes" | "classes" | "class-modes";
+export type DraftTool = "studio" | "plugins" | "creatures" | "waves" | "weapons" | "weapon-modes" | "classes" | "class-modes" | "tactics";
 /** The words of this part, for the pages' own drafts. */
 export const draftText = tx;
 export type Draft<T> = { found: boolean; id?: string; name?: string; time?: number; data?: T };
