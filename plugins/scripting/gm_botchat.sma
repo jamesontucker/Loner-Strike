@@ -16492,11 +16492,17 @@ bool:orders_ask(id, const msg[], bool:team, bool:typed)
 	// its side, the bots it could be about, the places known, the line
 	new t = get_user_team(id), k
 	g_OrdReq[id][0] = 0
-	orders_add(id, t == 2 ? "ct" : "t")
+	new side[16]
+	copy(side, charsmax(side), t == 2 ? "ct" : "t")
+#if defined _ls_jail_included
+	if (g_JailMode && jail_state(JS_LIVE))
+		copy(side, charsmax(side), id == jail_state(JS_WARDEN) ? "jail warden" : t == 2 ? "jail guard" : "jail prisoner")
+#endif
+	orders_add(id, side)
 	add(g_OrdReq[id], charsmax(g_OrdReq[]), "^t")
 	for (new b = 1; b <= MaxClients && k < 12; b++)
 	{
-		if (b == id || !is_user_connected(b) || !is_user_bot(b) || (!teams_off() && get_user_team(b) != t))
+		if (b == id || !is_user_connected(b) || !is_user_bot(b) || (!teams_off() && get_user_team(b) != t && side[0] != 'j'))
 			continue
 		new name[32]
 		get_user_name(b, name, charsmax(name))
@@ -16509,7 +16515,7 @@ bool:orders_ask(id, const msg[], bool:team, bool:typed)
 		return false
 	add(g_OrdReq[id], charsmax(g_OrdReq[]), "^t")
 	new TrieIter:it = TrieIterCreate(g_PlaceAt), place[32]
-	for (k = 0; k < 14 && !TrieIterEnded(it); TrieIterNext(it))
+	for (k = 0; k < 14 && side[0] != 'j' && !TrieIterEnded(it); TrieIterNext(it))
 	{
 		TrieIterGetKey(it, place, charsmax(place))
 		if (strlen(place) < 3 || equal(place, "mid"))
@@ -16624,6 +16630,10 @@ bool:orders_take(id, const line[])
 			b = talker_mate(id)
 		return !g_OrdPart[id] && b && can_answer(b, id) && answer_soon(b, "r_req_unknown", id, team, 0.3)
 	}
+#if defined _ls_jail_included
+	if (g_JailMode && jail_line(id, line, team, g_OrdTyped[id]))
+		return true
+#endif
 	new msg[192], was[3], list[3], args[3], places[3][32], targets[3][4], nt[3], had
 	copy(msg, charsmax(msg), line)
 	normalize(msg)
