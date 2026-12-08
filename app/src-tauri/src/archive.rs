@@ -914,12 +914,18 @@ pub fn plan(root: &Path) -> (Vec<(PathBuf, String)>, Vec<String>) {
     picked.retain(|(i, d)| {
         let ok = !d.to_ascii_lowercase().ends_with(".lsp")
             || (std::fs::metadata(&files[*i]).is_ok_and(|m| m.len() <= crate::tools::tactics::format::MAX_FILE as u64)
-                && std::fs::read(&files[*i]).is_ok_and(|b| crate::tools::tactics::format::is_tactics(&b)));
+                && std::fs::read(&files[*i]).is_ok_and(|b| crate::tools::tacticsmap::shareable(&b).is_some()));
         if !ok {
             skipped.push(format!("{} (not a tactics file)", rels[*i].join("/")));
         }
         ok
     });
+    // (someone else's plans wait for the person to add them, in Tactics)
+    for (_, d) in picked.iter_mut() {
+        *d = crate::tools::tacticsmap::shared_name(d);
+    }
+    let mut once = std::collections::HashSet::new();
+    picked.retain(|(_, d)| once.insert(d.to_ascii_lowercase()));
     // what the unpack left out for safety comes first, so it shows within the 40
     let mut dropped = take_dropped();
     dropped.append(&mut skipped);
@@ -1116,6 +1122,8 @@ mod tests {
         put(&r, "other/maps/de_test.bsp", b"dupe");
         put(&r, "MyPack/cstrike/maps/de_test.lsh", b"lsh 1\ncamp 1 2 3\n");
         put(&r, "MyPack/cstrike/maps/de_junk.lsh", b"\x00\x01 not hints");
+        put(&r, "MyPack/cstrike/maps/de_test.lsp", b"lsp 1\nplan t name=A\ngroup 1\nstop 1 2 3\n");
+        put(&r, "MyPack/cstrike/maps/de_junk.lsp", b"lsp 1\nplan t name=A\n");
         let (plan, skipped) = plan(&r);
         let dests: Vec<&str> = plan.iter().map(|(_, d)| d.as_str()).collect();
         for want in [
@@ -1129,6 +1137,7 @@ mod tests {
             "gfx/env/coolskyft.bmp",
             "sprites/glow.spr",
             "maps/de_test.lsh",
+            "maps/de_test.shared.lsp",
         ] {
             assert!(dests.contains(&want), "missing {want} in {dests:?}");
         }
@@ -1137,6 +1146,7 @@ mod tests {
         assert!(skipped.iter().any(|s| s == "loose/evil.dll"));
         assert!(skipped.iter().any(|s| s == "MyPack/cstrike/maps/de_junk.lsh (not a map hints file)"), "{skipped:?}");
         assert!(!dests.contains(&"maps/de_junk.lsh"));
+        assert!(!dests.iter().any(|d| d.contains("junk") || *d == "maps/de_test.lsp"), "{dests:?}");
         assert!(skipped.iter().any(|s| s == "loose/server.cfg"));
         assert!(skipped.iter().any(|s| s.starts_with("loose/bad name.bsp (name has")));
         assert!(!skipped.iter().any(|s| s.contains("inner.zip")));

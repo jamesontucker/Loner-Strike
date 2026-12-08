@@ -396,6 +396,8 @@ function PublishMap({ map, onBack, onDone }: { map: string; onBack: () => void; 
   // P5: the map's editor project (its editable source when asked, and a remix's credit)
   const [project, setProject] = useState<string | null>(null);
   const [withSource, setWithSource] = useState(false);
+  // your plans for its bots (Tactics): only when asked
+  const [withTactics, setWithTactics] = useState(false);
   // a map that may be someone else's (downloaded, added by hand, or its text names a maker)
   const [mine, setMine] = useState<"yes" | "no" | null>(null);
   const [allowed, setAllowed] = useState(false);
@@ -441,7 +443,7 @@ function PublishMap({ map, onBack, onDone }: { map: string; onBack: () => void; 
   const build = () =>
     run(tx("packing"), async () => {
       remember();
-      const res = await publish(map, { title, summary, author, modes: picked, screenshots: shots, project: project ?? "", source: withSource && !!project, member: r.member || memberFrom(memberText) });
+      const res = await publish(map, { title, summary, author, modes: picked, screenshots: shots, project: project ?? "", source: withSource && !!project, tactics: withTactics && !!r.tactics, member: r.member || memberFrom(memberText) });
       if (res.error) return toast(serverText(res), true);
       setDone({ pkg: res.package, form: res.form });
     });
@@ -466,6 +468,11 @@ function PublishMap({ map, onBack, onDone }: { map: string; onBack: () => void; 
       <Step n={2} title={tx("details")}>
         <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about={tx("aboutMap")} />
         {((r.creatures?.length ?? 0) > 0 || (r.weapons?.length ?? 0) > 0) && <MemberField known={r.member ?? 0} value={memberText} setValue={setMemberText} />}
+        {!!r.tactics && r.map.nav && (
+          <label className="cm-wide-check">
+            <input type="checkbox" checked={withTactics} onChange={(e) => setWithTactics(e.target.checked)} /> {tx("includeTactics", { count: r.tactics })}
+          </label>
+        )}
       </Step>
       <Step n={3} title={tx("gameModesMade")} note={tx("pickedMapsOwnMade")}>
         {choices.length ? <Chips choices={choices} picked={picked} onToggle={toggle} label={tx("gameModes")} /> : <p className="muted small-note">{tx("noModesFoundGame")}</p>}

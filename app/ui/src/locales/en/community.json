@@ -176,6 +176,8 @@
   "modesAlt": "In your modes.",
   "modesNote": "In your modes",
   "modesLabel": "In your modes as \"{{mode}}\"",
+  "includeTactics_one": "Include my plan for the bots. Players choose whether to add it.",
+  "includeTactics_other": "Include my {{count}} plans for the bots. Players choose whether to add them.",
   "includeEditableSourceOthers": "Include the editable source (others can remix it)",
   "includes": "Includes",
   "includesCreature_one": "Includes {{count}} creature",
