@@ -201,7 +201,7 @@ test("the range is muted in both studios, and stays muted", async ({ page }, inf
 
 test("a weapon added to a mode says how to get it in the game", async ({ page }, info) => {
   await open(page, "weapons", { weapons: weaponStatus({ weapons: [weapon("pump", { display: "Pump" })] }) });
-  await page.getByRole("button", { name: "Add to a mode…" }).click();
+  await page.getByRole("button", { name: "Add to modes…" }).click();
   await page.getByRole("dialog").getByRole("checkbox", { name: "Classic" }).check();
   await page.getByRole("dialog").getByRole("button", { name: "Done" }).click();
   await expect(page.locator(".sk-how")).toHaveText("In the game, say /weapons to buy it.");
@@ -258,4 +258,119 @@ test("Game Mode Studio keeps weapons' logic apart from the modes", async ({ page
   await page.getByRole("button", { name: "A game mode", exact: true }).click();
   await expect(page.locator(".tl-map", { hasText: "Arena" })).toBeVisible();
   await expect(page.getByText("Field rifle logic")).toHaveCount(0);
+});
+
+test("both studios have the same save bar, and Duplicate and Remove beside the name: Remove asks, and waits for Save", async ({ page }, info) => {
+  const sent = await open(page, "weapons");
+  for (const [tool, key, name] of [["weapons", "weapons", "Field rifle"], ["classes", "classes", "Scout"]] as const) {
+    if (tool === "classes") await page.goto("/tools-dev.html?open=classes");
+    const button = (n: string) => bar(page).getByRole("button", { name: n, exact: true });
+    const here = crumbs(page).locator(".here");
+    await expect(here).toHaveText(name, { timeout: 20_000 });
+    await expect(bar(page).getByRole("button")).toHaveText(["Send to servers…", /More/, "Save"]);
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: info.outputPath(`same-${tool}.png`) });
+    await bar(page).getByRole("button", { name: "More" }).click();
+    await expect(page.getByRole("menuitem").first()).toContainText("Share");
+    await page.screenshot({ path: info.outputPath(`same-${tool}-more.png`) });
+    await page.keyboard.press("Escape");
+    // asked first, and Undo changes brings it back
+    const ask = page.locator(".sheet");
+    await page.locator(".sk-own").getByRole("button", { name: /^Remove / }).click();
+    await expect(ask).toContainText(`Remove ${name}?`);
+    await expect(ask).toContainText("once you press Save");
+    await page.screenshot({ path: info.outputPath(`same-${tool}-ask.png`) });
+    await ask.getByRole("button", { name: "Cancel" }).click();
+    await expect(here).toHaveText(name);
+    const del = async () => {
+      await page.locator(".sk-own").getByRole("button", { name: /^Remove / }).click();
+      await ask.getByRole("button", { name: "Remove" }).click();
+      await expect(here).not.toHaveText(name);
+    };
+    await del();
+    await page.screenshot({ path: info.outputPath(`same-${tool}-unsaved.png`) });
+    expect(sent[key]).toEqual([]);
+    await button("Undo changes").click();
+    await expect(here).toHaveText(name);
+    await expect(bar(page)).toContainText("No unsaved changes");
+    // a copy that was never saved can't come back: it says so
+    await page.locator(".sk-own").getByRole("button", { name: /^Duplicate / }).click();
+    if (tool === "weapons") await ask.getByRole("button", { name: "Make" }).click();
+    await page.locator(".sk-own").getByRole("button", { name: /^Remove / }).click();
+    await expect(ask).toContainText("never saved");
+    await ask.getByRole("button", { name: "Remove" }).click();
+    await expect(bar(page)).toContainText("No unsaved changes");
+    // the Modes tab: the bar, with nothing to delete
+    await part(page, "Modes").click();
+    await expect(button("Save")).toBeVisible();
+    await expect(page.locator(".sk-own").getByRole("button", { name: /^Remove / })).toHaveCount(0);
+    await part(page, tool === "weapons" ? "Weapons & items" : "Classes").click();
+    if (tool === "weapons") await page.getByRole("option", { name }).click();
+    else {
+      const card = page.getByRole("option", { name }).first();
+      if (!(await card.isVisible())) await page.locator(".cl-switch").click();
+      await card.click();
+    }
+    await del();
+    await button("Save").click();
+    await expect.poll(() => (sent[key][0]?.[key] as { display: string }[] | undefined)?.some((x) => x.display === name)).toBe(false);
+  }
+});
+
+test("Class Studio has its save bar before there's a class too", async ({ page }) => {
+  await open(page, "classes", { classes: classStatus({ classes: [], installed: [] }) });
+  await expect(bar(page).getByRole("button", { name: "Save", exact: true })).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator(".sk-own").getByRole("button", { name: /^Remove / })).toHaveCount(0);
+});
+
+test("adding to a mode is the same in both studios: four clicks, or from the toast of one just saved", async ({ page }, info) => {
+  for (const [tool, name, how] of [["weapons", "Solo", "In the game, say /weapons to buy it."], ["classes", "Solo", "In the game, say /class to pick it."]] as const) {
+    const sent = await open(page, tool, { weapons: weaponStatus({ weapons: [weapon("solo", { display: name })], installed: [] }), classes: classStatus({ classes: [cls("solo", { display: name })], installed: [] }) });
+    const head = page.locator(tool === "weapons" ? ".sk-head" : ".cl-head"), line = page.locator(".sk-how"), sheet = page.getByRole("dialog", { name: "Which modes have Solo?" });
+    const key = tool === "weapons" ? "weaponModes" : "classModes";
+    const chip = head.locator(".sk-state"), done = sheet.getByRole("button", { name: "Done" });
+    await expect(line).toHaveText("Not in any mode yet. Players can't use it until you add it.", { timeout: 20_000 });
+    await expect(chip).toHaveText("Off");
+    await page.waitForTimeout(1200);
+    await page.screenshot({ path: info.outputPath(`add-${tool}-1.png`) });
+    // 1
+    await head.getByRole("button", { name: "Add to modes…" }).click();
+    await expect(sheet.getByRole("combobox")).toHaveCount(0);
+    // 2 (its settings come under it)
+    await sheet.getByRole("checkbox", { name: "Classic" }).check();
+    await expect(sheet.getByRole("combobox")).toHaveCount(2);
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: info.outputPath(`add-${tool}-2.png`) });
+    // 3
+    await done.click();
+    await expect(chip).toHaveText("On in Classic (once you save)");
+    await expect(line).toHaveText(how);
+    expect(sent[key]).toEqual([]);
+    // 4
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await expect.poll(() => sent[key].length).toBe(1);
+    await expect(chip).toHaveText("On in Classic");
+    await expect(page.locator(".toast", { hasText: "Solo is in." })).toBeVisible();
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: info.outputPath(`add-${tool}-3.png`) });
+    // the chip opens the same thing; its settings there
+    await chip.click();
+    await sheet.getByRole("combobox").last().selectOption("ct");
+    if (tool === "classes") await sheet.getByRole("combobox", { name: "How players get a class in Classic" }).selectOption("team");
+    await done.click();
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await expect.poll(() => sent[key][1]).toMatchObject(tool === "weapons" ? { mode: "classic", offers: [{ weapon: "solo", team: "ct" }] } : { mode: "classic", pick: "team", when: "spawn", classes: [{ class: "solo", team: "ct" }] });
+    // a new one saved in no mode: the toast has the way there
+    await page.locator(".sk-own").getByRole("button", { name: /^Duplicate / }).click();
+    if (tool === "weapons") await page.locator(".sheet").getByRole("button", { name: "Make" }).click();
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+    const toast = page.locator(".toast", { hasText: "not in any mode yet" });
+    await expect(toast).toBeVisible();
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: info.outputPath(`add-${tool}-4.png`) });
+    await toast.getByRole("button", { name: "Add to modes…" }).click();
+    await expect(page.getByRole("dialog", { name: /Which modes have My Solo/ })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  }
 });

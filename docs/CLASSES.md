@@ -144,7 +144,7 @@ tank           ct
 No file: a mode that takes classes offers none (classes are opt-in per mode, unlike weapons:
 they change the game's balance more). Game Mode Studio modes keep the list in the graph
 (`Graph.classes`, like `Graph.weapons`) and `register_mode` writes the file; built-in modes get
-theirs from a class's "Where it's used" in Class Studio.
+theirs from a class's "Add to modes…" in Class Studio.
 
 ## 3. Plugin runtime: gm_classes.amxx
 
@@ -205,7 +205,7 @@ A new plugin, `gm_classes.sma`, natives and forwards in `include/ls_classes.inc`
 | Area | Classes | Phase |
 |---|---|---|
 | Game Mode Studio | the mode panel's Classes list (`Graph.classes` -> `<mode>.classes.ini`); events On Class Chosen, On Ability Used; nodes Set Class, Get Class, Class Is, Use Ability, Reset Cooldown | P1 |
-| Classic, Match, Deathmatch, Battle Royale | a class's "Where it's used" writes `<mode>.classes.ini` (opt-in) | P1 |
+| Classic, Match, Deathmatch, Battle Royale | a class's "Add to modes…" writes `<mode>.classes.ini` (opt-in) | P1 |
 | Zombie Plague 4.x / ZP Advanced / ZE (5.0) | `gm_lsczp.sma`: `side=zombie` classes as ZP zombie classes, `side=human` ones as human classes (ZP 5.0) or applied at humanize (4.x) | P1 |
 | Jailbreak (gm_jail) | `role=guard/prisoner` classes offered to that side in the pick menu | P1 |
 | Map editor | `ls_weapon_spawner`, `ls_pickup` key `classes=` (only those may take it); `ls_class_changer` point (use it to open the menu) | P1 |

@@ -80,6 +80,8 @@ test("every field is still there, and saved as before", async ({ page }) => {
   await tab("abilities");
   const s = (i: number) => page.locator(`[data-slot="${i}"]`);
   await s(2).locator(".cl-slot-btn").click();
+  // (its end is right at the save bar's edge)
+  await s(2).getByRole("button", { name: "Remove" }).evaluate((b) => b.scrollIntoView({ block: "center" }));
   await s(2).getByRole("button", { name: "Remove" }).click();
   await s(2).click();
   await page.locator('[data-preset="freeze"]').click();

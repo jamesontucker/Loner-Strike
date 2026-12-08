@@ -2,7 +2,7 @@
 // ("CTs can pick it in Classic"). A mode's whole class list and its settings are one click away.
 
 import { Segmented } from "../../../ui";
-import { ModesField } from "../common/StudioKit";
+import { AddToModes, ModesField } from "../common/StudioKit";
 import type { ModeClasses } from "./classesApi";
 import { Block, More, Problems, Slide } from "./parts";
 import type { TabProps } from "./Editor";
@@ -12,7 +12,7 @@ const tx = (k: string, v?: Vars) => tr(k, v, "classes");
 export type ModeRow = ModeClasses & { name: string };
 const words = (v: string) => v.split(/[\s,]+/).filter(Boolean);
 
-export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, loadsNext, pending, onServers, onSave, onAdd, onRemove, onEveryone, onMode }: TabProps & {
+export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, loadsNext, pending, onServers, onSave, onAdd, onEveryone, onMode }: TabProps & {
   /** this game's modes; none yet: still read */
   modes: ModeRow[] | null;
   /** a mode's list is being saved */
@@ -26,7 +26,6 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
   onSave: () => void;
   /** picks the modes it's in */
   onAdd: () => void;
-  onRemove: (id: string) => void;
   /** both teams may have it, in every mode it's in */
   onEveryone: () => void;
   /** a mode's whole list and settings (none: pick one there) */
@@ -41,14 +40,6 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
   const teamIn = (m: ModeRow) => {
     const team = inIt(m)?.team ?? "any";
     return team === "any" ? c.team : c.team === "any" || c.team === team ? team : "none";
-  };
-  /** what a mode's own list says about it */
-  const how = (m: ModeRow) => {
-    const team = inIt(m)?.team ?? "any";
-    const out = only.length > 0 && !only.includes(m.id);
-    // (the mode narrows it further than the class does)
-    const narrow = team !== "any" && team !== c.team;
-    return { text: [out ? tx("where.keptOut") : "", narrow ? tx(`where.only.${team}`) : "", tx(`where.how.${m.pick}`)].filter(Boolean).join(" "), bad: out || narrow, narrow };
   };
   // who can, where: one sentence for each group of modes that's alike
   const groups = new Map<string, string[]>();
@@ -85,36 +76,7 @@ export function WhereTab({ c, set, p, limits, readOnly, modes, busy, unsaved, lo
             <p className={`cl-line${works.length ? " on" : ""}`} role="status">
               {line} {pending && <em className="cl-soon">{tx("where.onceSaved")}</em>}
             </p>
-            {works.some((m) => m.pick === "menu") && <p className="cl-note">{tx("check.menu")}</p>}
-            {on.length > 0 && (
-              <ul className="cl-loadout cl-on">
-                {on.map((m) => {
-                  const h = how(m);
-                  return (
-                    <li key={m.id}>
-                      <span>
-                        <strong>{m.name}</strong>
-                        <small className={h.bad ? "cs-warning" : undefined}>{h.text}</small>
-                      </span>
-                      {h.narrow && (
-                        <button type="button" className="btn small" disabled={busy} onClick={onEveryone}>
-                          {tx("check.fix.everyone")}
-                        </button>
-                      )}
-                      <button type="button" className="btn small" disabled={busy} aria-label={tx("where.settingsOf", { mode: m.name })} onClick={() => onMode(m.id)}>
-                        {tx("where.change")}
-                      </button>
-                      <button type="button" className="cl-x" disabled={busy} aria-label={tx("where.takeOut", { mode: m.name })} title={tx("where.takeOut", { mode: m.name })} onClick={() => onRemove(m.id)}>
-                        ×
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-            <button type="button" className={`btn cl-add${works.length ? "" : " next"}`} disabled={busy || !modes.length} onClick={onAdd}>
-              {tx("plusMode")}
-            </button>
+            <AddToModes on={works.length > 0} busy={busy || !modes.length} className="btn cl-add" onClick={onAdd} />
           </>
         )}
       </Block>

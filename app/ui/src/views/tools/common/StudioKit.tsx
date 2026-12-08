@@ -90,32 +90,57 @@ export function WaitButton({ label, why, className = "btn" }: { label: string; w
   );
 }
 
-/** The name of what's on show, where it's on, and the one thing to do next. */
-export function StudioHead({ name, state, action }: { name: string; /** none: nothing to say yet */ state?: { text: string; on: boolean; onClick?: () => void } | null; action?: ReactNode }) {
-  const body = state && (
-    <>
+/** The modes something is on in, as a chip that opens them (both studios). */
+export function ModesChip({ modes, onIn, pending, className = "", onClick }: { modes: { id: string }[]; onIn: { name: string }[]; /** not saved yet */ pending?: boolean; className?: string; onClick: () => void }) {
+  return (
+    <button type="button" className={`sk-state ${onIn.length ? "on" : ""} ${className}`} title={tx("kit.seeModes")} aria-haspopup="dialog" onClick={onClick}>
       <i className="sk-dot" aria-hidden="true" />
-      {state.text}
-    </>
+      {!onIn.length ? tx("kit.off") : onIn.length === modes.length ? tx("kit.onAll") : onIn.length === 1 ? tx("kit.onOne", { mode: onIn[0].name }) : tx("kit.onSome", { count: onIn.length })}
+      {pending && ` ${tr("classes:where.onceSaved")}`}
+    </button>
   );
+}
+/** The button beside it; the one thing to do while it's in none. */
+export const AddToModes = ({ on, busy, className = "btn", onClick }: { on: boolean; busy: boolean; className?: string; onClick: () => void }) => (
+  <button type="button" className={`${className}${on ? "" : " primary"}`} aria-haspopup="dialog" disabled={busy} onClick={onClick}>
+    {tx("kit.turnOn")}
+  </button>
+);
+/** Under them: that nobody can use it yet, or how players get it. */
+export const ModesLine = ({ on, how }: { on: boolean; how: string }) => <p className={`sk-how${on ? "" : " off"}`}>{on ? how : tx("kit.offLine")}</p>;
+
+/** The title's second row: what to know, and what's done to the open one itself (the save bar is for all of them). */
+export function ItemRow({ name, full, busy, onDuplicate, onRemove, children }: { name: string; /** there can't be more of them */ full?: boolean; busy: boolean; /** none: not yours to change */ onDuplicate?: () => void; onRemove?: () => void; children?: ReactNode }) {
+  return (
+    <div className="sk-item">
+      {children}
+      {onDuplicate && onRemove && (
+        <span className="sk-own">
+          <button type="button" className="btn small" aria-label={tr("classes:duplicateOne", { name })} title={tr("classes:duplicateOne", { name })} disabled={busy || full} onClick={onDuplicate}>
+            {tr("weapons:duplicate")}
+          </button>
+          <button type="button" className="btn small danger" title={tr("classes:removeOne", { name })} disabled={busy} onClick={onRemove}>
+            {tr("classes:removeOne", { name })}
+          </button>
+        </span>
+      )}
+    </div>
+  );
+}
+
+/** The name of what's on show, where it's on, and the one thing to do next. */
+export function StudioHead({ name, state, action }: { name: string; state?: ReactNode; action?: ReactNode }) {
   return (
     <header className="sk-head">
       <h3 title={name}>{name}</h3>
-      {state &&
-        (state.onClick ? (
-          <button type="button" className={`sk-state${state.on ? " on" : ""}`} title={tx("kit.seeModes")} onClick={state.onClick}>
-            {body}
-          </button>
-        ) : (
-          <span className={`sk-state${state.on ? " on" : ""}`}>{body}</span>
-        ))}
+      {state}
       {action && <div className="sk-act">{action}</div>}
     </header>
   );
 }
 
-/** What a studio's head says and offers (both work alike): the modes it's on in, then Try it, Add to
- *  a mode or Start a game, whichever comes next. */
+/** What Weapon Studio's head says and offers: the modes it's on in, Add to modes…, then Try it or Start a
+ *  game, whichever comes next. */
 export function useHead({ modes, onIn, part, pending, saved, live, loaded, busy, trying, server, texts, onModes, onTry }: {
   /** this game's modes (none yet: not read) */
   modes: { id: string; name: string }[] | null;
@@ -136,21 +161,19 @@ export function useHead({ modes, onIn, part, pending, saved, live, loaded, busy,
   onModes: () => void;
   onTry: () => void;
 }) {
-  const state = part
-    ? { text: tx("kit.partOnly"), on: true }
-    : !modes
-      ? null
-      : { on: onIn.length > 0, onClick: onModes, text: !onIn.length ? tx("kit.offAll") : onIn.length === modes.length ? tx("kit.onAll") : onIn.length === 1 ? tx("kit.onOne", { mode: onIn[0].name }) : tx("kit.onSome", { count: onIn.length }) };
-  if (state && pending) state.text += ` ${tr("classes:where.onceSaved")}`;
+  const state = part ? (
+    <span className="sk-state on">
+      <i className="sk-dot" aria-hidden="true" />
+      {tx("kit.partOnly")}
+    </span>
+  ) : (
+    modes && <ModesChip modes={modes} onIn={onIn} pending={pending} onClick={onModes} />
+  );
   const small = "btn small";
-  const action =
+  const next =
     live?.running && live.plugin && loaded && saved ? (
       <BusyButton className={small} busy={trying} disabled={busy} label={tx("kit.try")} busyLabel={texts.trying} onClick={onTry} />
-    ) : modes && !part && !onIn.length ? (
-      <button type="button" className={`${small} primary`} disabled={busy} onClick={onModes}>
-        {tx("kit.turnOn")}
-      </button>
-    ) : !saved ? (
+    ) : modes && !part && !onIn.length ? null : !saved ? (
       <WaitButton className={small} label={tx("kit.try")} why={texts.saveFirst} />
     ) : live && !live.running && !server ? (
       <button type="button" className={small} title={texts.notRunning} onClick={() => useNav.getState().go("play")}>
@@ -159,6 +182,12 @@ export function useHead({ modes, onIn, part, pending, saved, live, loaded, busy,
     ) : (
       <WaitButton className={small} label={tx("kit.try")} why={!live ? "…" : !live.running ? texts.notRunning : !live.plugin ? texts.noPlugin : texts.changeMap} />
     );
+  const action = (
+    <>
+      {modes && !part && <AddToModes className={small} on={onIn.length > 0} busy={busy} onClick={onModes} />}
+      {next}
+    </>
+  );
   return { state, action };
 }
 

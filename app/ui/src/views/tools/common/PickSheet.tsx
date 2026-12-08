@@ -10,7 +10,8 @@ const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 export type Pickable = { id: string; name: string; /** beside the name */ note?: string; /** a heading to be under (the first ones come first) */ group?: string };
 
-export function PickSheet({ title, intro, items, start, row, busyLabel, saveLabel, empty, onSave, onClose }: {
+export function PickSheet({ className = "", title, intro, items, start, row, busyLabel, saveLabel, empty, onSave, onClose }: {
+  className?: string;
   title: string;
   intro?: ReactNode;
   items: Pickable[];
@@ -43,7 +44,7 @@ export function PickSheet({ title, intro, items, start, row, busyLabel, saveLabe
     }
   };
   return (
-    <Sheet label={title} className="sheet ps-sheet" onClose={busy ? undefined : onClose}>
+    <Sheet label={title} className={`sheet ps-sheet ${className}`} onClose={busy ? undefined : onClose}>
       <div className="sheet-body">
         <h2>{title}</h2>
         {intro && <p className="muted">{intro}</p>}

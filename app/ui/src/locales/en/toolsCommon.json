@@ -633,7 +633,7 @@
     "onOne": "On in {{mode}}",
     "onSome_one": "On in {{count}} mode",
     "onSome_other": "On in {{count}} modes",
-    "turnOn": "Add to a mode…",
+    "turnOn": "Add to modes…",
     "try": "Try it in game",
     "play": "Start a game",
     "previewFailed": "The preview can't show this right now. Your changes are safe.",
@@ -644,7 +644,10 @@
     "find": "Find",
     "noneFound": "None by that name.",
     "yourModes": "Your modes",
-    "gameModes": "Modes in the game"
+    "gameModes": "Modes in the game",
+    "off": "Off",
+    "offLine": "Not in any mode yet. Players can't use it until you add it.",
+    "savedOff": "{{name}} is saved, but it's not in any mode yet."
   },
   "drafts": {
     "kept": "Unsaved changes to {{name}} were kept when Loner-Strike closed.",
