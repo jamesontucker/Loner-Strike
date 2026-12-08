@@ -21,6 +21,7 @@
 
 pub mod balance;
 pub mod perf;
+pub mod plans; // Tactics: how a map's plans do
 
 use super::replay::{self, Recording};
 use crate::goldsrc::nav::Nav;
@@ -230,6 +231,8 @@ pub struct Report {
     /// frame times and the bot brain's costliest parts (its ls_perf lines); None from a brain
     /// without them, and in reports made before 1.1.1
     pub perf: Option<perf::Perf>,
+    /// the plans tested (Tactics), round by round; None when none were
+    pub plans: Option<plans::PlanReport>,
 }
 
 /// What a run was asked for.
@@ -1091,6 +1094,10 @@ struct Plan {
     when: u64,
     /// the weapon balance test: a custom weapon against stock ones (balance::Duel), or None
     duel: Option<balance::Duel>,
+    /// the map's plans for the bots (tactics.rs)
+    lsp: Option<PathBuf>,
+    /// those to test, or None: a plain simulation
+    test: Option<plans::Test>,
 }
 
 /// Leaves out what the copy doesn't need or mustn't share: Valve's download records, maps
@@ -1325,6 +1332,9 @@ fn copy_map(p: &Plan, gdir: &Path) -> Result<(), String> {
     if let Some(l) = &p.lsv {
         let _ = std::fs::copy(l, maps.join(format!("{name}.lsv")));
     }
+    if let Some(l) = &p.lsp {
+        let _ = std::fs::copy(l, maps.join(format!("{name}.lsp")));
+    }
     let Some(text) = crate::navs::entity_text(&p.map.bsp) else { return Ok(()) };
     let hl = &p.client.hl;
     let root = gdir.parent().unwrap_or(gdir);
@@ -1394,7 +1404,9 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
     let mut child = spawn(&p.client, &p.hidden, &server_args(&game, port, &password, &p.asked.map), out)?;
     crate::sys::tie_to_app(&child);
     let rcon = crate::rcon::Rcon::at(password.clone(), "127.0.0.1", port);
-    let total = Duration::from_secs(p.asked.minutes as u64 * 60);
+    let total = Duration::from_secs(p.test.as_ref().map_or(p.asked.minutes as u64 * 60, plans::Test::longest));
+    // (testing plans: how far it is, when it was last looked at and asked for, how often)
+    let (mut tested, mut test_look, mut test_sent, mut test_tries) = (plans::Seen::No, Instant::now(), None::<Instant>, 0u32);
     let started = Instant::now();
     let mut playing: Option<Instant> = None;
     let (mut nudges, mut last_nudge, mut last_check) = (0, started, started);
@@ -1457,6 +1469,7 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
                     restart(&mut child, format!("The hidden server got stuck changing the map: starting it again on {}", p.asked.map))?;
                     playing = None;
                     nudges = 0;
+                    (tested, test_sent) = (plans::Seen::No, None);
                     started = Instant::now();
                     last_nudge = started;
                     update(|r| {
@@ -1483,6 +1496,25 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
                 }
             }
         }
+        // the plans to test, once the bots are on: the brain plays so many rounds and says when it's done
+        if let (Some(test), true) = (&p.test, playing.is_some() && nudges >= 3 && test_look.elapsed() >= Duration::from_secs(2)) {
+            test_look = Instant::now();
+            tested = logs.iter().map(|l| plans::seen(after_restart(&tail(l, 1 << 20)))).max().unwrap_or(plans::Seen::No).max(tested);
+            match tested {
+                plans::Seen::Done => break Ended::Done,
+                plans::Seen::No if test_sent.map_or(true, |t| t.elapsed() > Duration::from_secs(15)) => {
+                    if test_tries >= 4 {
+                        break Ended::Busy("The bots didn't start on the plans. Try again, or run the simulation without plans.".into());
+                    }
+                    test_tries += 1;
+                    test_sent = Some(Instant::now());
+                    if rcon.send(&test.command()).is_ok_and(|out| out.contains("Unknown command")) {
+                        break Ended::Busy("The server this copies has an older version of Loner-Strike's bots, which can't play plans. Update it on its page, then try again.".into());
+                    }
+                }
+                _ => {}
+            }
+        }
         match playing {
             None if retry_reason(&tail(&logs[2], 1 << 16), false, started.elapsed(), retries, hang_retries).is_some() => {
                 if retry_reason(&tail(&logs[2], 1 << 16), false, started.elapsed(), retries, hang_retries) == Some("steam") {
@@ -1497,6 +1529,11 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
             None if started.elapsed() > Duration::from_secs(240) => break Ended::NoStart,
             None => {}
             Some(t) if t.elapsed() >= total => break Ended::Done,
+            Some(_) if p.test.is_some() => {
+                let rounds = p.test.as_ref().map_or(0, |t| t.rounds);
+                let now = if let plans::Seen::Going(n) = tested { (n + 1).min(rounds) } else { 1 };
+                update(|r| r.detail = format!("Round {now} of {rounds}"));
+            }
             Some(t) => {
                 let left = total.saturating_sub(t.elapsed()).as_secs();
                 update(|r| r.detail = format!("{} bots playing {} \u{00b7} {} left", p.asked.bots, p.asked.map, duration(left as f32)));
@@ -1681,6 +1718,7 @@ fn run(p: Plan) -> Result<Option<String>, String> {
     rep.mode_name = p.mode_name.clone();
     rep.map = p.map.name.clone();
     rep.ended_early = early;
+    rep.plans = p.test.as_ref().map(|t| plans::read(&console, t, nav.as_ref()));
     let dir = reports_dir();
     rep.compared = compare(&rep, &load_reports(&dir));
     rep.findings = findings(&rep);
@@ -1862,6 +1900,13 @@ struct StartReq {
     weapon: Option<String>,
     #[serde(default)]
     against: Vec<String>,
+    /// the map's plans to test: one's name, "book" or "none" a side, for so many rounds
+    #[serde(default)]
+    plan_t: Option<String>,
+    #[serde(default)]
+    plan_ct: Option<String>,
+    #[serde(default)]
+    rounds: Option<u32>,
 }
 
 /// Checks a start and makes its plan.
@@ -1904,6 +1949,12 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
         }
         None => None,
     };
+    let lsp = Some(super::tactics::read_path(&game, &map.name)).filter(|f| f.is_file());
+    let test = {
+        let text = lsp.as_ref().and_then(|f| std::fs::read(f).ok()).unwrap_or_default();
+        let file = super::tactics::format::parse(&String::from_utf8_lossy(&text)).map(|x| x.0).unwrap_or_default();
+        plans::Test::asked(req.plan_t.as_deref(), req.plan_ct.as_deref(), req.rounds, &file)?
+    };
     let modes = modes_from(&src, &game.hl);
     let mode = if req.mode.is_empty() { "classic".to_string() } else { req.mode.clone() };
     // a weapon test needs rounds, two teams and buying: other modes run it as Classic
@@ -1916,7 +1967,7 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
             map: map.name.clone(),
             mode,
             bots: req.bots.unwrap_or(12).clamp(BOTS.0, BOTS.1),
-            minutes: req.minutes.unwrap_or(5).clamp(MINUTES.0, MINUTES.1),
+            minutes: test.as_ref().map_or(req.minutes.unwrap_or(5).clamp(MINUTES.0, MINUTES.1), plans::Test::minutes),
             skill: None,
         },
         mode_name,
@@ -1930,11 +1981,18 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
         id: format!("{}", now_ms()),
         when,
         duel,
+        lsp,
+        test,
     })
 }
 
 fn start(st: &Shared, req: StartReq, balance: bool) -> Result<Value, String> {
     let (skills, runs) = (balance::skills_asked(&req.skills), req.runs.unwrap_or(3).clamp(balance::RUNS.0, balance::RUNS.1));
+    let mut req = req;
+    if balance {
+        // (plans are the simulator's to test)
+        (req.plan_t, req.plan_ct) = (None, None);
+    }
     let p = plan(st, req)?;
     {
         let mut cur = RUN.lock().unwrap_or_else(|e| e.into_inner());
@@ -2688,6 +2746,8 @@ Host_Error: PF_precache_model_I: Model 'models/barrel.mdl' failed to precache\n"
                 let c = w.next()?;
                 balance::Duel::asked(&c, &w.collect::<Vec<_>>()).ok()
             }),
+            lsp: None,
+            test: None,
         };
         let balance = var("LS_SIM_BALANCE").and_then(|v| v.parse::<u32>().ok());
         *RUN.lock().unwrap() = Some(Run { kind: if balance.is_some() { "balance" } else { "sim" }, phase: "preparing", step: 1, steps: balance.unwrap_or(1), ..Default::default() });

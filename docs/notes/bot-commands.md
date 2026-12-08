@@ -26,6 +26,7 @@ To see how a line is read: `gm_botchat_parse "<line>"` in the server console.
 | goto back | falls back to spawn | fall back / retreat / back off guys |
 | goto flank | watches behind | watch flank / cover our back / someone flank |
 | fake | makes noise at one site, then the other | fake b / fake a then go b / lets fake a |
+| plan | runs a plan made in Tactics (gm_tactics) | lets do long split / run tunnel rush / forget the plan |
 | defuse | to the bomb (CT, bomb down) | go defuse / tap it / stick it |
 | release | ends their order | nvm / do your thing / stop |
 | plant | the carrier plants | plant b / you better plant / plant near me |

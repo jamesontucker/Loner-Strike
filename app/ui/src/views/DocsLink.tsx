@@ -17,6 +17,7 @@ export const TOOL_DOCS: Record<string, string> = {
   balance: "mode-balance",
   navfix: "nav-fixer",
   callouts: "callouts",
+  tactics: "tactics",
   radar: "radar-maker",
   playercfg: "crosshair-config",
   people: "bot-people",

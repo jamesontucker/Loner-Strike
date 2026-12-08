@@ -28,6 +28,9 @@ import {
   type Spot,
 } from "./healthApi";
 import { SimMap } from "./SimMap";
+import { PlanResult } from "./PlanResult";
+import { planTest } from "./planTest";
+import { loadTactics } from "../tactics/tacticsApi";
 import { PerfPanel } from "./PerfPanel";
 import "./health.css";
 import { fmtDate, fmtNumber, serverText, tr, Trans, type Vars } from "../../../i18n";
@@ -38,6 +41,7 @@ const MINUTES = ["2", "5", "10", "15"];
 /** the server name a run made from the game's own files has (health.rs Source) */
 const FROM_GAME_NAME = "your game";
 const BOTS = ["6", "12", "20"];
+const ROUNDS = ["10", "20", "40"];
 
 /** "4 min", "1 min 20 s", "45 s" */
 function duration(secs: number) {
@@ -154,6 +158,14 @@ function Setup({ maps, onStarted }: { maps: MapInfo[]; onStarted: () => void }) 
   const [bots, setBots] = useState(picks.bots);
   const [server, setServer] = useState<string | null>(picks.server);
   const [starting, setStarting] = useState(false);
+  // the map's plans to test (Tactics): off, or one for each side
+  const [test, setTest] = useState<{ map: string; t: string; ct: string } | null>(() => (planTest.ask?.map === map ? planTest.ask : null));
+  useEffect(() => void (planTest.ask = null), []);
+  const [rounds, setRounds] = useState(ROUNDS[0]);
+  const tactics = useQuery({ queryKey: ["tools", "tactics", map], queryFn: () => loadTactics(map), enabled: !!map, retry: false });
+  const plansOf = (side: string) => (tactics.data?.plans ?? []).filter((p) => p.side === side).map((p) => p.name);
+  const hasPlans = plansOf("t").length + plansOf("ct").length > 0;
+  const testing = hasPlans && test?.map === map ? test : null;
   useEffect(() => {
     Object.assign(picks, { map, mode, minutes, bots, server });
   }, [map, mode, minutes, bots, server]);
@@ -182,7 +194,7 @@ function Setup({ maps, onStarted }: { maps: MapInfo[]; onStarted: () => void }) 
   const go = async () => {
     if (!o) return;
     setStarting(true);
-    const r = await startHealth({ map: o.map, mode: pickedMode, minutes: Number(minutes), bots: Number(bots), server: pickedServer ?? o.server });
+    const r = await startHealth({ map: o.map, mode: pickedMode, minutes: Number(minutes), bots: Number(bots), server: pickedServer ?? o.server, ...(testing ? { plan_t: testing.t, plan_ct: testing.ct, rounds: Number(rounds) } : {}) });
     setStarting(false);
     if (r.error || !r.ok) return toast(serverText(r) || tx("couldntStartSimulation"), true);
     onStarted();
@@ -224,9 +236,29 @@ function Setup({ maps, onStarted }: { maps: MapInfo[]; onStarted: () => void }) 
                 </select>
               </Row>
             )}
+            {hasPlans && (
+              <Row name={tx("plans.test")} note={tx("plans.testNote")}>
+                <Segmented label={tx("plans.test")} values="off on" labels={[tx("plans.off"), tx("plans.on")].join("|")} current={testing ? "on" : "off"} onPick={(v) => setTest(v === "on" ? { map, t: plansOf("t")[0] ?? "none", ct: plansOf("t").length ? "none" : plansOf("ct")[0] } : null)} />
+              </Row>
+            )}
+            {testing && (["t", "ct"] as const).map((side) => (
+              <Row key={side} name={tx(`plans.side.${side}`)}>
+                <select value={testing[side]} aria-label={tx(`plans.side.${side}`)} onChange={(e) => setTest({ ...testing, [side]: e.target.value })}>
+                  <option value="none">{tx("plans.none")}</option>
+                  <option value="book">{tx("plans.book")}</option>
+                  {plansOf(side).map((p) => <option key={p} value={p}>{p}</option>)}
+                </select>
+              </Row>
+            ))}
+            {testing ? (
+            <Row name={tx("plans.rounds")} note={tx("plans.roundsNote")}>
+              <Segmented label={tx("plans.rounds")} values={ROUNDS.join(" ")} labels={ROUNDS.join("|")} current={rounds} onPick={setRounds} />
+            </Row>
+            ) : (
             <Row name={tx("long")} note={tx("longerRunsFindRarer")}>
               <Segmented label={tx("long")} values={MINUTES.join(" ")} labels={MINUTES.map((m) => tx("minAlt", { m })).join("|")} current={minutes} onPick={setMinutes} />
             </Row>
+            )}
             <Row name={tx("bots")}>
               <Segmented label={tx("bots")} values={BOTS.join(" ")} labels={BOTS.join("|")} current={bots} onPick={setBots} />
             </Row>
@@ -249,7 +281,7 @@ function Setup({ maps, onStarted }: { maps: MapInfo[]; onStarted: () => void }) 
         <BusyButton className="btn primary" busy={starting} disabled={!o || !!blocked} label={tx("runSimulation")} busyLabel={tx("starting")} onClick={go} />
         {o && !blocked && (
           <span className="muted">
-            <Trans t={tx} k="about" vars={{ duration: duration(Number(minutes) * 60 + 60), plusSetup: o.fromGame ? tx("plusFewMinutesSet") : "", server: o.fromGame ?? (o.servers.length === 1 ? tx("usesHiddenCopyServer", { name: o.servers[0].name }) : "") }} />
+            <Trans t={tx} k="about" vars={{ duration: duration(testing ? Number(rounds) * 90 + 120 : Number(minutes) * 60 + 60), plusSetup: o.fromGame ? tx("plusFewMinutesSet") : "", server: o.fromGame ?? (o.servers.length === 1 ? tx("usesHiddenCopyServer", { name: o.servers[0].name }) : "") }} />
           </span>
         )}
         {!map && <span className="muted">{tx("chooseMapFirst")}</span>}
@@ -447,6 +479,8 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
           )}
         </ul>
       </div>
+
+      {r.plans && <PlanResult map={r.map} r={r.plans} />}
 
       <div className="panel">
         <h3>{tx("mapAlt")}</h3>

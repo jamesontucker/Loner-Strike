@@ -1,0 +1,96 @@
+# Tactics: plans bots carry out (1.2.0)
+
+A person makes plans per map; bots carry them out. No plans on a map (or `bot_ls_plans 0`): nothing changes.
+
+## The file: maps/<map>.lsp (game folder, next to the nav and hints)
+One line a thing; `name=` takes the rest of the line. Unknown kinds and settings are skipped, bad lines
+skipped and logged. Both the app (plans, books) and the game (`/savethrow`: throw lines) write it, each
+re-reading it first and keeping the other's lines.
+
+    lsp 1
+    throw id=1 kind=flash|smoke|he at=x,y,z view=pitch,yaw vel=x,y,z pv=x,y,z land=x,y,z how=stand|duck|jump|run name=Mid doors
+    plan <side> [settings] name=Long split
+    group <1-16> [settings] name=Long
+    who name=Nap                           a bot by name for the group before it
+    stop x y z [settings]                  the first is where the group sets off from
+    post x y z [yaw=]                      the group's spots once the bomb's down (Ts hold them; CTs meet there, then go)
+    finish name=A split                    0-6: the plan is an early part, the caller then picks one
+    else name=B rush                       the plan for past its deadline
+    book <side> order|mix                  the playbook: how its gun rounds go
+    book <side> pistol|won|lost|gun|slump|last [name=Long split]      (no name: a round of normal play)
+
+Everything in brackets is optional; a plan from the mockup needs only `when`, `often`, `do` and `throw`.
+
+| Line | Setting | Values (default first) |
+|---|---|---|
+| plan | side | `t`, `ct`; any other word is another mode's side: left alone by the brain, kept by the app |
+| | when, often | `any` `pistol` `broke`; `normal` `rarely` `often` `never` (only called, a finish, or in the book) |
+| | modes | mode ids, commas (none: any normal mode) |
+| | min | fewest on the team, people too, to pick it (2; 1 for a one-man plan) |
+| | size | what it's drawn for (the app's; the brain adds up the groups) |
+| | extras | more bots than jobs: `big` (T), `even` (CT), `free`, or a group `1`-`4` |
+| | buy | none, `save`, `force` |
+| | deadline | seconds into the round; not on its way in by then: `else`, or a `finish`, or it's dropped |
+| | limit | times a half |
+| group | for | `any` `awp` `entry` `support` `lurk` `bomb` `caller` `anchor` `rotator` (the best there is) |
+| | pri, need | 1-9 (5; 1 goes first when short); `need=1`: never left empty, passed on if its bot dies |
+| | gun | `any` `awp` `rifle` `smg` `cheap` `save` |
+| | move, knife | `walk`; `knife=1` (till they meet someone) |
+| | job | `entry` `trade` `flank` `bait` `alive` (sets who leaves first) |
+| | rotate | `never` |
+| stop | do | `go`, `wait`, `hold` (a word it doesn't know: go) |
+| | for, until, group | a wait or hold: seconds; seconds into the round; a wait for one group (1-4). A plain wait: everyone |
+| | or | ends a wait early: `contact`, `kill`, `smoke`, commas. A person's "go" always does |
+| | throw | up to three: `flash` `smoke` `he` `#<saved throw id>`, commas |
+| | on | `contact`: the throw is kept for the first sign of them (at a hold) |
+| | yaw | which way to look holding it (worked out when left out) |
+
+Timing the preview should match: a throw goes on arrival (1-2 s, standing), except a flash or HE at a plain
+`wait`, which goes when everyone's ready; a hold that isn't the last stop is 15 s unless `for` says; a meeting gives
+up after the furthest one's walk plus 5 s (6-30 s); no wait on the last stop.
+
+Limits: 64 plans, 4 groups, 12 stops, 64 throws, 32 book lines a side, names 40 bytes, 256 KB. An unknown
+plan name in a book or finish is ignored. Unknown settings and lines are skipped here and kept by the app.
+
+## The brain (cs_bot_ls_plans.cpp)
+- **Pick** at round start, per side: forced (simulator) > a person's call > playbook > weights. Weight =
+  often 1/2/3, x2 when the round is the plan's own kind, x1.4 won last, x0.8 lost, x0.35 lost twice. Never: none;
+  Sometimes: six rounds in ten (a match with a playbook: every round); Always: every round one fits. Only
+  bomb and hostage maps, with buying, no scripted mode.
+- **The site**: a T plan's site becomes LsTSite for the round, so the carrier, the execute, and site memory
+  (`bot_ls_site_memory`) all have one idea. Results are kept per plan, not per site: no second site memory.
+- **Groups** at the end of freeze time: AWPers to the longest view, lurkers to the one-man group, the carrier to
+  a group that ends at a site; fewer bots: the biggest first; more: spread evenly. People aren't sent
+  anywhere; they count in the group they walk with.
+- **Carrying out**: a tick beside LsOrderTick sends each bot stop to stop with the normal MoveTo. It never
+  moves one that's fighting, hurt, trading, blind or under an order; 3 s after, it's back on the plan. The
+  k-th `wait` of every group is one meeting; timeout by how far the last one is. A T's last leg into a site is
+  handed to the existing execute (entry, trade, hold the site). Throws use LsPlanThrow / LsNadeStart.
+- **Dropped**: under half alive, bomb planted, bomb lost (T), under 35 s (T), "forget the plan". One bot leaves it
+  when ordered, rotating, or following someone.
+- **Saved throws**: the brain notes every throw (place, view, speed, where it went off). A bot walks to the
+  place, aims, jumps / ducks / runs as recorded; the launch speed is the recorded one with its skill's error.
+- **Finish**: at the end of the early part the caller (best mix of skill and teamwork) weighs each finish by
+  what the team has seen: enemies seen and deaths by its site count against it.
+
+## Controls
+`ls_plan` (server command): `list`, `force <t|ct> <plan|none|book|off> [rounds]`, `call <t|ct> <odds> <words>`, `go <t|ct>`, `forget <t|ct>`,
+`sim <rounds> <t> <ct>`, `simstop`, `savethrow <player> [name]`, `throws`, `delthrow <name>`, `reload`.
+Answers in the cvar `ls_plan_ev`; log lines start `LS_PLAN`. gm_tactics is chat and voice.
+
+## For the app
+- GET `/api/tools/tactics/<map>`: `{file, exists, version, plans, books, throws, skipped, limits, templates}`.
+  plan `{name, side, opts{}, groups[], finish[], otherwise, lines[]}`, group `{name, count, opts{}, who, stops[], post[], lines[]}`,
+  stop `{at:[x,y,z], opts{}}`, book `{side, order, lines:[{slot, plan}]}`, throw `{name, opts{id,kind,...}}`. `opts` holds the
+  settings above as text; send back ones you don't know, and `lines`, as they came.
+- POST `.../save` `{plans, books, delete_throws:["3"], rename_throws:{"1":"New name"}}`: the throws on disk are kept but for those
+  (plans use a throw by its id, so a renamed one stays in them; an id that's gone is passed over).
+- templates (tactics/templates.json): stops name a place for the editor to fill in: `spawn`, `site`, `othersite`, `near` (a way
+  into the site), `near2` (another), `othernear`, `mid`. A finish names another template's id.
+- The simulator: `ls_plan sim <rounds> "<T plan|none|book>" "<CT ...>"` on the hidden server restarts the round and runs them.
+  On its console and in its log: `LS_PLANSIM_START {..}`, then one line a round, then `LS_PLANSIM_END {"rounds","t","ct"}`:
+  `LS_PLANSIM {"round","map","winner":"t|ct","secs","planted":site or -1,"t":{..}|null,"ct":{..}|null}`, a side being
+  `{"plan","finish"?,"why","sync":[secs],"throws","missed","deaths","first_death":[x,y,z]?,"first_death_at"?,"drop"?,"drop_at"?,"drop_spot"?}`.
+  Outside a sim the same line is `LS_PLANROUND` (log only): what a plan's record can be read from.
+- `drop` reasons: half down, planted, bomb dropped, time short, deadline, told to, another was called, turned off,
+  after the plant: on to it.

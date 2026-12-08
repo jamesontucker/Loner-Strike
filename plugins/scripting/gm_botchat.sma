@@ -17471,6 +17471,17 @@ heard_line(id, const said[], bool:team, bool:typed)
 		if (g_JailTo)
 			team = false
 	}
+	// a plan for the map ("lets do long split", "forget the plan"): gm_tactics
+	if (!g_Replaying && callfunc_begin("tactics_said", "gm_tactics.amxx") == 1)
+	{
+		callfunc_push_int(id)
+		callfunc_push_str(msg, false)
+		if (callfunc_end())
+		{
+			trace_add(g_TrDecision, charsmax(g_TrDecision), "plan")
+			return
+		}
+	}
 	// "timeleft", "nextmap": the server answers those itself
 	new first[16]
 	copyc(first, charsmax(first), msg, ' ')
