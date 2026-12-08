@@ -17500,7 +17500,8 @@ heard_line(id, const said[], bool:team, bool:typed)
 	if (!g_Replaying && callfunc_begin("tactics_said", "gm_tactics.amxx") == 1)
 	{
 		callfunc_push_int(id)
-		callfunc_push_str(msg, false)
+		// (as it was said: a plan's name is a person's own words, not put right)
+		callfunc_push_str(said, false)
 		if (callfunc_end())
 		{
 			trace_add(g_TrDecision, charsmax(g_TrDecision), "plan")

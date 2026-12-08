@@ -16,6 +16,7 @@ re-reading it first and keeping the other's lines.
     post x y z [yaw=]                      the group's spots once the bomb's down (Ts hold them; CTs meet there, then go)
     finish name=A split                    0-6: the plan is an early part, the caller then picks one
     else name=B rush                       the plan for past its deadline
+    if awp|died=2|kills=1|contact|quiet=50 [at=x,y,z] name=B rush      found out (within 900 units of there): the rest of the round by that plan
     book <side> order|mix                  the playbook: how its gun rounds go
     book <side> pistol|won|lost|gun|slump|last [name=Long split]      (no name: a round of normal play)
 
@@ -32,6 +33,7 @@ Everything in brackets is optional; a plan from the mockup needs only `when`, `o
 | | buy | none, `save`, `force` |
 | | deadline | seconds into the round; not on its way in by then: `else`, or a `finish`, or it's dropped |
 | | limit | times a half |
+| | hit, hits | a site (`x,y,z`, the nearest is meant) the last three rounds were about; in how many (2): only picked then, and three times as likely |
 | group | for | `any` `awp` `entry` `support` `lurk` `bomb` `caller` `anchor` `rotator` (the best there is) |
 | | pri, need | 1-9 (5; 1 goes first when short); `need=1`: never left empty, passed on if its bot dies |
 | | gun | `any` `awp` `rifle` `smg` `cheap` `save` |
@@ -49,8 +51,22 @@ Timing the preview should match: a throw goes on arrival (1-2 s, standing), exce
 `wait`, which goes when everyone's ready; a hold that isn't the last stop is 15 s unless `for` says; a meeting gives
 up after the furthest one's walk plus 5 s (6-30 s); no wait on the last stop.
 
-Limits: 64 plans, 4 groups, 12 stops, 64 throws, 32 book lines a side, names 40 bytes, 256 KB. An unknown
+Limits: 64 plans, 4 groups, 12 stops, 8 ifs, 64 throws, 32 book lines a side, names 40 bytes, 256 KB. An unknown
 plan name in a book or finish is ignored. Unknown settings and lines are skipped here and kept by the app.
+
+### Modes
+A plan with no `modes` is for normal rounds (Classic, Match, War3, SuperHero, Pistols, Deagle, AWP, Scoutz, and
+Studio modes) with a bomb or hostages to play for. A mode that plays its own way uses only plans that name it, as posts: the mode's own
+fights, revives and errands come first.
+
+| `modes=` | side (its own word or `ct`) | stops that mean something | state |
+|---|---|---|---|
+| `laststand` | `defenders` | go, wait, hold | in the brain, not tested yet |
+| `jailbreak` | `guards` | go, wait, hold (the warden's orders come first) | in the brain, not tested yet |
+| `hns` | `seekers` | go, wait, hold | in the brain, not tested yet |
+| others | | | no plans: ZE, Zombie Plague, Deathrun, SoccerJam, Surf, Kreedz, Race, deathmatch, Gun Game, Knife, Grenade War, Fun, Paintball, Base Builder, BR |
+
+Throws, finishes, ifs and deadlines are for normal rounds.
 
 ## The brain (cs_bot_ls_plans.cpp)
 - **Pick** at round start, per side: forced (simulator) > a person's call > playbook > weights. Weight =
@@ -79,6 +95,8 @@ plan name in a book or finish is ignored. Unknown settings and lines are skipped
 Answers in the cvar `ls_plan_ev`; log lines start `LS_PLAN`. gm_tactics is chat and voice.
 
 ## For the app
+- Ifs: in a plan's `lines` as whole lines (`if died=2 at=1110,2540,96 name=Tunnel rush`); the brain reads up to 8 a plan.
+- A plan's record: `addons/amxmodx/data/gamemodes/plans/<map>.txt`, a line a plan, `<t|ct> <runs> <won> <name>`, the latest first.
 - GET `/api/tools/tactics/<map>`: `{file, exists, version, plans, books, throws, skipped, limits, templates}`.
   plan `{name, side, opts{}, groups[], finish[], otherwise, lines[]}`, group `{name, count, opts{}, who, stops[], post[], lines[]}`,
   stop `{at:[x,y,z], opts{}}`, book `{side, order, lines:[{slot, plan}]}`, throw `{name, opts{id,kind,...}}`. `opts` holds the

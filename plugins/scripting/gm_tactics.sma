@@ -11,6 +11,9 @@
 	Saving and deleting: the host of the game and the server's admins (cfg access). A bot on a
 	person's team says the plan's name in team chat as they start it.
 
+	How each plan does is kept for the app: data/gamemodes/plans/<map>.txt, a line a plan,
+	"<t|ct> <runs> <won> <name>" (the plan a side began the round with; not in a simulation).
+
 	gm_botchat passes on what people type and say by voice (tactics_said); without it, what they type.
 */
 
@@ -22,7 +25,10 @@
 #define VERSION "1.0"
 #define AUTHOR  "Loner-Strike"
 
-new g_pEv, g_pNowT, g_pNowCT, g_pPlans
+#define MAX_RECORDS 128
+
+new g_pEv, g_pNowT, g_pNowCT, g_pPlans, g_pDone[3]
+new g_Done[3]                // the last result of each side's it has written down
 new g_Last[3][48]
 
 public plugin_init()
@@ -40,6 +46,16 @@ public plugin_cfg()
 	g_pNowT = get_cvar_pointer("ls_plan_t")
 	g_pNowCT = get_cvar_pointer("ls_plan_ct")
 	g_pPlans = get_cvar_pointer("bot_ls_plans")
+	g_pDone[1] = get_cvar_pointer("ls_plan_done_t")
+	g_pDone[2] = get_cvar_pointer("ls_plan_done_ct")
+	// (what's there from before this map has been written down already)
+	for (new t = 1; t <= 2; t++)
+	{
+		new v[96]
+		if (g_pDone[t])
+			get_pcvar_string(g_pDone[t], v, charsmax(v))
+		g_Done[t] = str_to_num(v)
+	}
 	// (the mode's id: a plan can be for some modes only)
 	new p = get_cvar_pointer("ls_plan_mode")
 	if (!p)
@@ -253,6 +269,18 @@ public task_now()
 		return
 	for (new t = 1; t <= 2; t++)
 	{
+		new v[96]
+		if (g_pDone[t])
+			get_pcvar_string(g_pDone[t], v, charsmax(v))
+		// "<serial> <won> <name>"
+		new at = contain(v, " ")
+		if (at > 0 && str_to_num(v) != g_Done[t])
+		{
+			g_Done[t] = str_to_num(v)
+			new bool:won = v[at + 1] == '1'
+			if (v[at + 2] == ' ')
+				record(t, won, v[at + 3])
+		}
 		new now[48]
 		get_pcvar_string(t == 1 ? g_pNowT : g_pNowCT, now, charsmax(now))
 		if (equal(now, g_Last[t]))
@@ -278,4 +306,68 @@ public task_now()
 		strtolower(line)
 		engclient_cmd(bots[random(nb)], "say_team", line)
 	}
+}
+
+// One more round of a plan, in the map's file (a new file put in its place, so it's never half written)
+record(team, bool:won, const plan[])
+{
+	new map[64], name[48], path[160], tmp[168]
+	get_mapname(map, charsmax(map))
+	for (new i = 0; map[i]; i++)
+		if (!isalnum(map[i]) && map[i] != '_' && map[i] != '-' && map[i] != '.')
+			map[i] = '_'
+	clean(name, charsmax(name), plan)
+	if (!name[0] || map[0] == '.')
+		return
+	get_datadir(path, charsmax(path))
+	add(path, charsmax(path), "/gamemodes/plans")
+	if (!dir_exists(path))
+		mkdir(path)
+	format(path, charsmax(path), "%s/%s.txt", path, map)
+	formatex(tmp, charsmax(tmp), "%s.part", path)
+
+	new const SIDE[][] = { "", "t", "ct" }
+	new Array:lines = ArrayCreate(96)
+	new runs, wins, line[96]
+	new f = fopen(path, "rt")
+	if (f)
+	{
+		while (ArraySize(lines) < MAX_RECORDS && fgets(f, line, charsmax(line)))
+		{
+			trim(line)
+			new side[4], a[12], b[12]
+			new at = argparse(line, 0, side, charsmax(side))
+			at = at >= 0 ? argparse(line, at, a, charsmax(a)) : -1
+			at = at >= 0 ? argparse(line, at, b, charsmax(b)) : -1
+			if (at < 0 || !line[at])
+				continue
+			while (line[at] == ' ')
+				at++
+			if (equal(side, SIDE[team]) && equal(line[at], name))
+			{
+				runs = max(0, str_to_num(a))
+				wins = clamp(str_to_num(b), 0, runs)
+				continue
+			}
+			if (line[at] && (equal(side, "t") || equal(side, "ct")))
+				ArrayPushString(lines, line)
+		}
+		fclose(f)
+	}
+	// (the latest first: with too many, the one not used for longest goes)
+	f = fopen(tmp, "wt")
+	if (f)
+	{
+		fprintf(f, "%s %d %d %s^n", SIDE[team], runs + 1, wins + (won ? 1 : 0), name)
+		for (new i = 0; i < min(ArraySize(lines), MAX_RECORDS - 1); i++)
+		{
+			ArrayGetString(lines, i, line, charsmax(line))
+			fprintf(f, "%s^n", line)
+		}
+		fclose(f)
+		if (file_exists(path))
+			delete_file(path)
+		rename_file(tmp, path, 1)
+	}
+	ArrayDestroy(lines)
 }
