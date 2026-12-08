@@ -138,7 +138,7 @@ sb_init()
 	// (the bots' own bases: a door to crouch-jump through, 0: a plain gap)
 	g_pHard = register_cvar("gm_botbuild_harddoor", "1")
 	// (how often of 100 a zombie bot makes a way in like that, the least skilled; 4 more a step of skill)
-	g_pZTry = register_cvar("gm_botbuild_zombie_try", "8")
+	g_pZTry = register_cvar("gm_botbuild_zombie_try", "5")
 	register_clcmd("ls_bases", "cmd_bases")
 	register_clcmd("ls_basename", "cmd_basename")
 	register_srvcmd("gm_bases", "cmd_bases_info")
@@ -2985,7 +2985,7 @@ hd_plan(s)
 	new o = g_DoorOp[s], i = SB_MAX + s
 	new Float:out[3], Float:in[3], Float:p[3], Float:q[3], Float:f
 	g_HdTried[s] = true
-	if (!hd_floor(-56.0, out) || !hd_floor(48.0, in) || floatabs(in[2] - out[2]) > 24.0)
+	if (!hd_floor(-76.0, out) || !hd_floor(48.0, in) || floatabs(in[2] - out[2]) > 24.0)
 	{
 		dbg("hard door, slot %d: the floor isn't level at it (%.0f outside, %.0f in)", s, out[2], in[2])
 		return
@@ -3204,11 +3204,18 @@ bool:hd_way(s)
 	new Float:out[3], Float:in[3], Float:f
 	g_SbPN[i] = 0
 	new Float:face = g_SbSz[i][0][al] + (g_HdLid[s] ? 12.0 : 0.0)
-	if (!hd_floor(-(face + 56.0), out) || !hd_floor(64.0, in))
+	// (the floor it's jumped from)
+	if (!hd_floor(-(face + 24.0), out) || !hd_floor(64.0, in))
+	{
+		dbg("hard door, slot %d: no floor at it", s)
 		return false
+	}
 	new Float:z = out[2], Float:at = -(face + 70.0), Float:over = -(face + 18.0), Float:top = g_SbAt[i][0][2] + g_SbSz[i][0][2] * 0.5
-	if (top - z > 60.0)
+	if (top - z > 61.0)
+	{
+		dbg("hard door, slot %d: too high, %.0f over the floor before it", s, top - z)
 		return false
+	}
 	for (; at < over; at += 11.0)
 		hd_add(s, at, z + 36.5, 6)
 	static const Float:UP[] = { 12.0, 22.5, 31.0, 37.5, 42.0, 43.5 }
