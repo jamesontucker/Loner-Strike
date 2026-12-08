@@ -1,4 +1,4 @@
-//! lsv-encode <in.wav> <out.lsv> <voice id> [revoice]: a clip (24 kHz, mono, 16-bit WAV) to the
+//! lsv-encode <in.wav> <out.lsv> <voice id> [revoice] [--kbps N] [--decoded out.wav]: a clip (24 kHz, mono, 16-bit WAV) to the
 //! voice packets the game takes, in the layout ls-voice's steam.rs reads; then read back with
 //! steam.rs itself, and compared with the clip.
 //!
@@ -21,7 +21,11 @@ fn crc32(data: &[u8]) -> u32 {
     for &b in data {
         crc ^= b as u32;
         for _ in 0..8 {
-            crc = if crc & 1 != 0 { (crc >> 1) ^ 0xEDB8_8320 } else { crc >> 1 };
+            crc = if crc & 1 != 0 {
+                (crc >> 1) ^ 0xEDB8_8320
+            } else {
+                crc >> 1
+            };
         }
     }
     !crc
@@ -29,7 +33,10 @@ fn crc32(data: &[u8]) -> u32 {
 
 fn wav(path: &str) -> Vec<i16> {
     let b = std::fs::read(path).expect("the clip");
-    assert!(b.len() > 44 && &b[0..4] == b"RIFF" && &b[8..12] == b"WAVE", "not a WAV");
+    assert!(
+        b.len() > 44 && &b[0..4] == b"RIFF" && &b[8..12] == b"WAVE",
+        "not a WAV"
+    );
     let (mut i, mut ok) = (12, false);
     while i + 8 <= b.len() {
         let len = u32::from_le_bytes(b[i + 4..i + 8].try_into().unwrap()) as usize;
@@ -38,12 +45,18 @@ fn wav(path: &str) -> Vec<i16> {
             b"fmt " => {
                 let u = |o: usize| u16::from_le_bytes([body[o], body[o + 1]]);
                 let rate = u32::from_le_bytes(body[4..8].try_into().unwrap());
-                assert!(u(0) == 1 && u(2) == 1 && rate as usize == RATE && u(14) == 16, "wants 24 kHz mono 16-bit");
+                assert!(
+                    u(0) == 1 && u(2) == 1 && rate as usize == RATE && u(14) == 16,
+                    "wants 24 kHz mono 16-bit"
+                );
                 ok = true;
             }
             b"data" => {
                 assert!(ok, "no format before the sound");
-                return body.chunks_exact(2).map(|c| i16::from_le_bytes([c[0], c[1]])).collect();
+                return body
+                    .chunks_exact(2)
+                    .map(|c| i16::from_le_bytes([c[0], c[1]]))
+                    .collect();
             }
             _ => {}
         }
@@ -69,18 +82,62 @@ fn alike(a: &[i16], b: &[i16]) -> (f64, usize) {
 }
 
 fn main() {
-    let a: Vec<String> = std::env::args().collect();
-    assert!(a.len() >= 4, "lsv-encode <in.wav> <out.lsv> <voice id> [revoice]");
+    let mut a: Vec<String> = std::env::args().collect();
+    // options: --kbps (Opus bitrate, 32 by default) and --decoded (also write what steam.rs reads
+    // back: what the game will play)
+    let mut opt = |name: &str| {
+        a.iter().position(|x| x == name).map(|i| {
+            let v = a[i + 1].clone();
+            a.drain(i..i + 2);
+            v
+        })
+    };
+    let kbps: i32 = opt("--kbps")
+        .map(|v| v.parse().expect("--kbps N"))
+        .unwrap_or(32);
+    let decoded = opt("--decoded");
+    // lsv-encode <clip.lsv> --decoded out.wav: what the game plays from a clip already made
+    if a.len() == 2 && a[1].ends_with(".lsv") {
+        let b = std::fs::read(&a[1]).unwrap();
+        let (mut packets, mut i) = (Vec::new(), 8);
+        while i + 2 <= b.len() {
+            let n = u16::from_le_bytes([b[i], b[i + 1]]) as usize;
+            packets.push(b[i + 2..i + 2 + n].to_vec());
+            i += 2 + n;
+        }
+        write_wav(
+            &decoded.expect("--decoded out.wav"),
+            &steam::decode(&packets),
+        );
+        return;
+    }
+    assert!(
+        a.len() >= 4,
+        "lsv-encode <in.wav> <out.lsv> <voice id> [revoice]"
+    );
     let id: u32 = a[3].parse().expect("a voice id, 1 to 200");
     assert!((1..=200).contains(&id));
-    let account: u32 = if a.get(4).is_some_and(|x| x == "revoice") { 0x11 } else { 0xF000_0000 + id };
+    let account: u32 = if a.get(4).is_some_and(|x| x == "revoice") {
+        0x11
+    } else {
+        0xF000_0000 + id
+    };
     let steamid: u64 = (0x0110_0001u64 << 32) | account as u64;
 
     let pcm = wav(&a[1]);
     let mut padded = pcm.clone();
     padded.resize(pcm.len().div_ceil(FRAME * FRAMES) * FRAME * FRAMES, 0);
-    let mut enc = opus::Encoder::new(RATE as u32, opus::Channels::Mono, opus::Application::Voip).unwrap();
-    enc.set_bitrate(opus::Bitrate::Bits(24000)).unwrap();
+    let mut enc =
+        opus::Encoder::new(RATE as u32, opus::Channels::Mono, opus::Application::Voip).unwrap();
+    assert!(
+        (12..=40).contains(&kbps),
+        "--kbps 12 to 40 (a packet must stay under {MAX_PACKET} bytes)"
+    );
+    enc.set_bitrate(opus::Bitrate::Bits(kbps * 1000)).unwrap();
+    enc.set_signal(opus::Signal::Voice).unwrap();
+    enc.set_complexity(10).unwrap();
+    enc.set_max_bandwidth(opus::Bandwidth::Superwideband)
+        .unwrap();
     let (mut seq, mut packets) = (0u16, Vec::new());
     let total = padded.len() / (FRAME * FRAMES);
     for (n, block) in padded.chunks_exact(FRAME * FRAMES).enumerate() {
@@ -115,7 +172,11 @@ fn main() {
     // and it notices a damaged packet (so the check above means something)
     let mut bad = packets.clone();
     bad[0][20] ^= 1;
-    assert_eq!(steam::decode(&bad).len(), padded.len() - FRAME * FRAMES, "a damaged packet got through");
+    assert_eq!(
+        steam::decode(&bad).len(),
+        padded.len() - FRAME * FRAMES,
+        "a damaged packet got through"
+    );
 
     let mut out = b"LSV1".to_vec();
     out.extend((packets.len() as u16).to_le_bytes());
@@ -125,7 +186,32 @@ fn main() {
         out.extend(p);
     }
     std::fs::write(&a[2], &out).unwrap();
+    if let Some(p) = decoded {
+        write_wav(&p, &back);
+    }
     let max = packets.iter().map(Vec::len).max().unwrap();
     println!("{}: {:.2} s, {} packets, largest {max} bytes, {:.1} KB/s; read back by steam.rs: {like:.3} alike, {delay} samples late",
         a[2], padded.len() as f32 / RATE as f32, packets.len(), packets.iter().map(Vec::len).sum::<usize>() as f32 / (padded.len() as f32 / RATE as f32) / 1000.0);
+}
+
+fn write_wav(p: &str, back: &[i16]) {
+    let n = (back.len() * 2) as u32;
+    let mut w = b"RIFF".to_vec();
+    w.extend((36 + n).to_le_bytes());
+    w.extend(b"WAVEfmt ");
+    for v in [
+        16u32,
+        0x0001_0001,
+        RATE as u32,
+        RATE as u32 * 2,
+        0x0010_0002,
+    ] {
+        w.extend(v.to_le_bytes());
+    }
+    w.extend(b"data");
+    w.extend(n.to_le_bytes());
+    for s in back {
+        w.extend(s.to_le_bytes());
+    }
+    std::fs::write(p, w).unwrap();
 }

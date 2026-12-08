@@ -1,0 +1,30 @@
+BOTS TALKING ON VOICE CHAT, ROUND 2: clearer sound and better voices (5 minutes)
+
+What changed: the first test's clips had a fake "old voice chat" filter baked in before the game's
+own voice codec squeezed them again, so they sounded like a phone. Now the clean voice goes
+straight into the game's codec, like a real player's mic. Listen in the "compare" folder first:
+  1-BEFORE-what-you-heard.wav    the dad clip as the game played it last time
+  2-AFTER-same-clip-fixed.wav    the same clip, the new way, as the game will play it
+  3-original-clean.wav           before any voice chat at all
+  4, 5                           two new voices, as the game will play them
+
+1. INSTALL (close the game first). Mac, Counter-Strike 1.6, one line in Terminal:
+
+ditto ~/Desktop/loner-voices/in-game-test-2/files "$HOME/Library/Application Support/CrossOver/Bottles/Steam/drive_c/Program Files (x86)/Steam/steamapps/common/Half-Life/cstrike"
+
+2. PLAY a map with bots from Play, join a team, stay alive. In the console:
+
+ls_say_voice any woman_bro
+
+   Then any of these (the same two lines in each voice, plus a few callouts):
+   dad_bro dad_nope dad_laugh      guy_bro guy_nope        raspy_bro raspy_nope raspy_omw raspy_mybad
+   low_bro low_nope                woman_bro woman_nope woman_oneleft      woman2_bro woman2_nope
+   olddad_fixed  (last test's dad line, fixed: compare it with dad1 from last time)
+   Lines: "bro, what. I was literally right there." / "yeah, no, I'm not going back in there."
+
+3. TELL US: does it sound like a person on a mic now? Which voices (dad, guy, raspy, low, woman,
+   woman2) are keepers? Too loud or too quiet next to real players?
+
+TAKE IT OUT (Mac, 1.6), one line:
+
+cd "$HOME/Library/Application Support/CrossOver/Bottles/Steam/drive_c/Program Files (x86)/Steam/steamapps/common/Half-Life/cstrike/addons/amxmodx" && rm -r configs/plugins-voicetest.ini plugins/ls_voicetest.amxx data/ls_voicetest
