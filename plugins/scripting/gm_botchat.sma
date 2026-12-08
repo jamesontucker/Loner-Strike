@@ -399,6 +399,7 @@ new g_EvKName[EVENTS][32], g_EvVName[EVENTS][32], g_EvGun[EVENTS][12], bool:g_Ev
 new g_ThreadBot[33], g_ThreadTopic[33][24], g_ThreadTurns[33], Float:g_ThreadAt[33], g_ThreadLine[33][128]
 
 // lines waiting to be "typed"
+new g_PendSeq[MAX_PENDING], g_PendNext    // (each line queued, numbered: one person's chat replies can be taken back)
 new g_PendBot[MAX_PENDING], g_PendUser[MAX_PENDING], g_PendOther[MAX_PENDING], g_PendChain[MAX_PENDING], bool:g_PendTeam[MAX_PENDING]
 new g_PendText[MAX_PENDING][LANG_LINE], g_PendLang[MAX_PENDING], g_PendSec[MAX_PENDING][24], bool:g_PendQuiet[MAX_PENDING]   // quiet: starts no thread
 new bool:g_PendRaw[MAX_PENDING]     // the model's text: said as it is
@@ -4360,6 +4361,7 @@ queue(id, other, const text[], chain, bool:team, Float:delay, const section[] = 
 		return
 	g_PendBot[slot] = id
 	g_PendUser[slot] = get_user_userid(id)
+	g_PendSeq[slot] = ++g_PendNext
 	bot_line(id, get_gametime())
 	g_PendOther[slot] = other
 	g_PendChain[slot] = chain
@@ -17861,6 +17863,9 @@ new g_OrdSaid[33][128], g_OrdMsg[33][192]   // as said, and as the matching read
 new bool:g_OrdPart[33], bool:g_OrdTeam[33], bool:g_OrdTyped[33], bool:g_OrdTest[33]
 new bool:g_OrdDone                          // (a line that has been asked about, going on)
 new bool:g_OrdTalk                          // (... as talk: the model's sure it's no order)
+new bool:g_OrdersOnly                       // (... its orders only: the chat answer went at once)
+new bool:g_OrdersTook                       // (... and the matching did take one)
+new g_OrdSeq[33], Float:g_CutFrom[33], Float:g_CutAt[33]   // the line's first reply's number; a cut: from when, done when
 new bool:g_OrdMore                          // (there's more to the line than the matching explains)
 new bool:g_OrdAnswered                      // (... and it did answer)
 new g_OrdFails, Float:g_OrdOffUntil         // it didn't, twice in a row: not asked for a while
@@ -17920,6 +17925,9 @@ bool:orders_ask(id, const msg[], bool:team, bool:typed)
 {
 	if (g_OrdDone || !orders_there(id) || count_words(msg) < 2)
 		return false
+	// (the line came back after waiting for a busy bot, and the model's still reading it: chat only)
+	if (g_Replaying && g_OrdSock[id] > 0)
+		return true
 	if (!orders_send(id, msg, team, typed))
 	{
 		// (nothing more to ask about it: read. It couldn't be asked: read loosely)
@@ -18073,7 +18081,10 @@ orders_heard(id, const line[], bool:no = false)
 		server_print("[bc] order model %d ms ^"%s^" -> ^"%s^"", floatround((get_gametime() - g_OrdAt[id]) * 1000.0), g_OrdSaid[id], line)
 	g_Tracing = get_pcvar_num(g_pAskTest) >= 2
 	g_TrIntents[0] = 0
+	new seq = g_PendNext + 1
 	new bool:took = line[0] && orders_take(id, line)
+	if (took)
+		chat_cut(id, g_OrdSeq[id], seq)
 	if (g_Tracing && took)
 		server_print("[bc] orders took %s", g_TrIntents[0] ? g_TrIntents : equal(line, "?") ? "unknown" : "later")
 	g_Tracing = false
@@ -18084,8 +18095,16 @@ orders_heard(id, const line[], bool:no = false)
 		g_OrdTalk = no && g_OrdPart[id] && orders_veto(id)
 		if (g_OrdTalk && get_pcvar_num(g_pAskTest) >= 2)
 			server_print("[bc] orders stopped")
-		heard_text(id, g_OrdSaid[id], g_OrdTeam[id], g_OrdTyped[id])
-		g_OrdDone = g_OrdTalk = false
+		// (the chat answer went at once: what the matching read is done now, unless the model's sure there's none)
+		if (!g_OrdTalk)
+		{
+			g_OrdersOnly = true
+			g_OrdersTook = false
+			heard_text(id, g_OrdSaid[id], g_OrdTeam[id], g_OrdTyped[id])
+			if (g_OrdersTook)
+				chat_cut(id, g_OrdSeq[id], seq)
+		}
+		g_OrdDone = g_OrdTalk = g_OrdersOnly = false
 		g_Replaying = false
 	}
 	g_TestAsker = 0
@@ -18133,6 +18152,25 @@ order_spot(it, arg)
 {
 	new spot = it == I_GOTO ? (arg & 0xFF) : it == I_UTIL ? (arg & 15) : (it == I_PLANT || it == I_FAKE || it == I_RACE) ? arg : 0
 	return (spot >= SPOT_A && spot <= SPOT_MID) || spot == SPOT_PLACE ? spot : 0
+}
+
+// The chat replies to `id`'s line taken back, the ones not typed out yet (numbered from `from` to
+// before `until`): it was an order, and the bots do it instead. A reply the chat model's still
+// writing for it is dropped too (ai_finish)
+chat_cut(id, from, until)
+{
+	for (new i = 0; i < MAX_PENDING; i++)
+		if (g_PendBot[i] && g_PendOther[i] == id && g_PendSeq[i] >= from && g_PendSeq[i] < until)
+		{
+			remove_task(TASK_SAY + i)
+			remove_task(TASK_STOP + i)
+			g_PendBot[i] = 0
+		}
+	for (new o = 0; o < g_OfferCount; o++)
+		if (g_OfferOther[o] == id)
+			g_OfferBid[o] = 0.0
+	g_CutFrom[id] = g_OrdAt[id] - 0.05
+	g_CutAt[id] = get_gametime()
 }
 
 bool:orders_take(id, const line[])
@@ -18296,7 +18334,7 @@ heard_line(id, const said[], bool:team, bool:typed)
 		social_section(msg, social, charsmax(social))
 	// ("do a dance", "circle around me", "say hi": a fun ask that is also an order is done; r_fun
 	// only answers the ones that aren't)
-	if (asked_back(id, msg, team) || again_said(id, msg, team) || talk_orders(id, msg, to, team))
+	if (!g_OrdersOnly && (asked_back(id, msg, team) || again_said(id, msg, team) || talk_orders(id, msg, to, team)))
 		return
 	// ("single file, everybody" isn't about anyone being single)
 	if (social[0] && (contain(msg, "?") == -1 || banter_new(social)) && (equal(social, "r_irl", 5) || equal(social, "r_vibe") || equal(social, "r_weather") || equal(social, "r_job")))
@@ -18307,13 +18345,20 @@ heard_line(id, const said[], bool:team, bool:typed)
 	}
 	if (!g_OrdTalk && (!social[0] || equal(social, "r_howru") || equal(social, "r_here") || equal(social, "r_fun")))
 	{
-		// (not all of it understood: the order model reads it, and the line goes on when it has)
-		if (orders_ask(id, msg, team, typed))
-			return
+		// (not all of it understood: the order model reads it meanwhile. The chat answers now as if it
+		// weren't an order, and that's taken back if it turns out one; the orders wait for the model)
+		new bool:asked = !g_OrdersOnly && orders_ask(id, msg, team, typed)
+		if (asked)
+			g_OrdSeq[id] = g_PendNext + 1
+		else
+		{
 		new now_[192]
 		copy(now_, charsmax(now_), msg)
 		if (later_take(id, now_, charsmax(now_), team))
+		{
+			g_OrdersTook = true
 			return
+		}
 		copy(g_HeardMsg, charsmax(g_HeardMsg), now_)
 		new bool:took = heard_intents(id, now_, to, team, typed)
 		if (took)
@@ -18330,10 +18375,14 @@ heard_line(id, const said[], bool:team, bool:typed)
 			}
 			copy(g_LastOrder[id], charsmax(g_LastOrder[]), now_)
 			g_LastOrderAt[id] = get_gametime()
+			g_OrdersTook = true
 			return
 		}
 		copy(g_HeardMsg, charsmax(g_HeardMsg), msg)
+		}
 	}
+	if (g_OrdersOnly)
+		return
 	new section[24]
 	// (what it's about, without the name: "[eZ] Zeus! b is open" isn't an "ez")
 	if (to)
@@ -18963,6 +19012,14 @@ ai_finish(bot, const said[])
 {
 	new bool:stale = ai_stale(bot)
 	ai_close(bot)
+	// (its line was an order after all: the bots do it, this reply's taken back)
+	new h = g_AiHuman[bot]
+	if (h >= 1 && h <= MaxClients && g_CutAt[h] > 0.0 && g_AiStart[bot] >= g_CutFrom[h] && g_AiStart[bot] <= g_CutAt[h])
+	{
+		g_AiAction[bot][0] = 0
+		g_AiNParts[bot] = 0
+		return
+	}
 	if (stale)
 		return
 	new text[LANG_LINE], bool:raw = said[0] != 0
