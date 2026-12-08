@@ -2,6 +2,7 @@
 // Conversation are on, each a link to where they're changed (the Bots page's AI & voice tab).
 
 import { useQuery } from "@tanstack/react-query";
+import type { ReactNode } from "react";
 import { create } from "zustand";
 import { getJsonAt, ON_THIS_COMPUTER, targetKey } from "../api";
 import { tr } from "../i18n";
@@ -66,23 +67,28 @@ export function aiTalk(d: ScInfo): TalkStatus | null {
 
 /** "Voice: on, hold C" and "AI Conversation: Full", for your own game. Null: still loading, or
  *  it can't be used here. */
-export function useBotTalk(): { voice: TalkStatus | null; ai: TalkStatus | null } {
-  const voice = usePlayVoice().data;
-  const ai = useSmartChat().data;
-  return { voice: voice ? voiceTalk(voice) : null, ai: ai ? aiTalk(ai) : null };
+export function useBotTalk(): { voice: TalkStatus | null; ai: TalkStatus | null; loading: boolean } {
+  const v = usePlayVoice();
+  const a = useSmartChat();
+  // (a first try that failed is enough: what's there shows, and a later answer joins it)
+  const wait = (q: { isLoading: boolean; failureCount: number }) => q.isLoading && q.failureCount === 0;
+  return { voice: v.data ? voiceTalk(v.data) : null, ai: a.data ? aiTalk(a.data) : null, loading: wait(v) || wait(a) };
 }
 
-/** Both on one line, each opening the AI & voice tab. Keeps its line's height while loading. */
-export function BotTalkStatus({ lead = false }: { lead?: boolean }) {
-  const { voice, ai } = useBotTalk();
+/** Both on one line, each opening the AI & voice tab, and anything else after them (`children`).
+ *  The line keeps its height, unseen, until both are known, so nothing in it moves. `lead`: starts
+ *  with the tab's name. `quiet`: muted, dots between. */
+export function BotTalkStatus({ lead = false, quiet = false, children }: { lead?: boolean; quiet?: boolean; children?: ReactNode }) {
+  const { voice, ai, loading } = useBotTalk();
   const list: TalkStatus[] = [...(lead ? [{ text: tr("servers:tabs.aiVoice"), tone: "" as const }] : []), ...[voice, ai].filter((s) => s !== null)];
   return (
-    <p className="bot-talk small-note">
+    <div className={`bot-talk small-note${quiet ? " quiet" : ""}${loading ? " loading" : ""}`}>
       {list.map((s, i) => (
         <button key={i} type="button" className={`link inline ${s.tone}`} onClick={() => openBots("ai")}>
           {s.text}
         </button>
       ))}
-    </p>
+      {children}
+    </div>
   );
 }
