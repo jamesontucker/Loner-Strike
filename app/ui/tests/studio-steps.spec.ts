@@ -95,6 +95,20 @@ test("Creature Studio and a Game Mode Studio mode: the breadcrumb goes back too"
   await expect(page.getByTestId("studio-examples")).toBeVisible();
 });
 
+test("a new weapon from a template that names its gun keeps it, till its kind changes", async ({ page }) => {
+  const sent = await open(page, "weapons", { weapons: weaponStatus({ weapons: [], templates: [weapon("translocator", { display: "Translocator", base: "deagle", class: "pistol", fire_mode: "semi", rate: 0.6, more: { on_secondary: "teleport telefrag=1" } })] }) });
+  await page.getByRole("button", { name: /New weapon/ }).first().click();
+  await page.locator(".sheet").last().locator('[data-starter="translocator"]').click();
+  await page.locator(".sheet").last().getByRole("textbox").fill("Mine");
+  await page.locator(".sheet").last().getByRole("button", { name: "Make" }).click();
+  await expect(page.locator(".sk-head h3")).toHaveText("Mine");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect.poll(() => (sent.weapons[0]?.weapons as { name: string; base: string }[] | undefined)?.map((w) => w.base)).toEqual(["deagle"]);
+  await page.getByRole("group", { name: "Kind" }).getByRole("button", { name: /Shotgun/ }).click();
+  await page.locator('[data-section="files"] summary').click();
+  await expect(page.getByRole("combobox", { name: "Works like" })).toHaveValue("auto");
+});
+
 test("a new weapon: only its name and kind are open, and Works like is Automatic", async ({ page }, info) => {
   const sent = await open(page, "weapons", { weapons: weaponStatus({ weapons: [weapon("old", { display: "Old one", base: "deagle", class: "pistol" })], templates: [weapon("hook", { display: "Hook", base: "deagle", class: "pistol", projectile: "bolt", more: { on_stick: "grapple speed=900 time=4", fx_fire: "smoke count=2" } })] }) });
   const opened = () => page.locator(".ws-traits details[open]").evaluateAll((d) => d.map((x) => x.getAttribute("data-section")));

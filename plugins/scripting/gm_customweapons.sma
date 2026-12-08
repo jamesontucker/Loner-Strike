@@ -195,7 +195,7 @@ new bool:g_hasHud[MAX_W];
 
 /* ---- this mode's offer ---- */
 new bool:g_offer[MAX_W], g_price[MAX_W], g_offerTeam[MAX_W], g_give[MAX_W];
-new bool:g_hinted[33];
+new bool:g_hinted[33], bool:g_dry[33];
 new g_modeId[32];
 
 /* ---- per player ---- */
@@ -357,6 +357,7 @@ stock hook_game()
 		RegisterHam(Ham_Weapon_Reload, cls, "ham_reload");
 		RegisterHam(Ham_Weapon_Reload, cls, "ham_reload_post", 1);
 		RegisterHam(Ham_Item_PostFrame, cls, "ham_postframe");
+		RegisterHam(Ham_Item_PostFrame, cls, "ham_postframe_post", 1);
 		RegisterHam(Ham_Item_Deploy, cls, "ham_deploy_post", 1);
 		RegisterHam(Ham_Item_AttachToPlayer, cls, "ham_attach_post", 1);
 		RegisterHam(Ham_CS_Item_GetMaxSpeed, cls, "ham_maxspeed_post", 1);
@@ -899,9 +900,6 @@ stock load_weapons()
 		g_base[w] = pick_base(w);
 		if (g_speed[w] <= 0.0)
 			g_speed[w] = BASES[g_base[w]][B_SPEED];
-		/* a pump base reloads shell by shell up to its own tube */
-		if (BASES[g_base[w]][B_CLASS] == CL_SHOTGUN)
-			g_clip[w] = min(g_clip[w], BASES[g_base[w]][B_CLIP]);
 		if (g_spread[w] == SP_PATTERN)
 			g_pellets[w] = max(g_nPat[w], 1);
 	}
@@ -1415,8 +1413,24 @@ public fm_playback(flags, invoker, eventid)
 /* the base's idle animations would show the base's own model's sequences: ours stay calm */
 public ham_idle(ent)
 {
-	if (custom_of(ent) < 0)
+	new w = custom_of(ent);
+	if (w < 0)
 		return HAM_IGNORED;
+	/* (a shotgun being loaded goes on from here, then pumps) */
+	new b = g_base[w];
+	if (BASES[b][B_CLASS] == CL_SHOTGUN && get_pdata_int(ent, m_fInSpecialReload, XW))
+	{
+		new id = get_pdata_cbase(ent, m_pPlayer, XW);
+		if (!is_user_alive(id) || get_pdata_float(ent, m_flTimeWeaponIdle, XW) > 0.0)
+			return HAM_SUPERCEDE;
+		if (get_pdata_int(ent, m_iClip, XW) < g_clip[w] && cs_get_user_bpammo(id, BASES[b][B_ID]) > 0)
+		{
+			load_shells(id, ent, w);
+			return HAM_SUPERCEDE;
+		}
+		set_pdata_int(ent, m_fInSpecialReload, 0, XW);
+		send_anim(id, 4);
+	}
 	set_pdata_float(ent, m_flTimeWeaponIdle, 20.0, XW);
 	return HAM_SUPERCEDE;
 }
@@ -2141,8 +2155,17 @@ stock run_behavior(w, t, const ab[LsAb], const ctx[LsAbCtx])
 				/* to=proj (the default): the projectile of this trigger, or the owner's newest */
 				e = proj_ok(ent) ? ent : newest_proj(owner, w);
 				if (!e)
+				{
+					if (!is_user_bot(owner))
+						client_print(owner, print_center, "%L", owner, "LSW_NOTHING_OUT");
 					return 0;
-				pev(e, pev_origin, to);
+				}
+				/* (in flight it may be in a wall till its next look: where it was last seen clear) */
+				new Float:was[3], Float:at[3];
+				pev(e, pev_vuser1, was);
+				pev(e, pev_origin, at);
+				engfunc(EngFunc_TraceLine, was, at, IGNORE_MONSTERS, e, 0);
+				get_tr2(0, TR_vecEndPos, to);
 			}
 			new Float:from[3];
 			pev(owner, pev_origin, from);
@@ -3218,7 +3241,10 @@ public ham_reload(ent)
 		return HAM_SUPERCEDE;
 	}
 	if (BASES[b][B_CLASS] == CL_SHOTGUN)
-		return HAM_IGNORED;
+	{
+		load_shells(id, ent, w);
+		return HAM_SUPERCEDE;
+	}
 	if (get_pdata_int(ent, m_fInReload, XW))
 		return HAM_SUPERCEDE;
 	/* the base won't reload a clip it thinks is full: our own then */
@@ -3242,6 +3268,47 @@ public ham_reload(ent)
 	return HAM_SUPERCEDE;
 }
 
+/* a shotgun base, shell by shell: up (1), a shell going in (2), till our own clip is full (the base
+   stops at its own size, and goes on only from the idle we keep from it) */
+stock load_shells(id, ent, w)
+{
+	if (get_pdata_float(ent, m_flNextPrimaryAttack, XW) > 0.0)
+		return;
+	new b = g_base[w], stage = get_pdata_int(ent, m_fInSpecialReload, XW);
+	if (!stage)
+	{
+		send_anim(id, 5);
+		set_pdata_int(ent, m_fInSpecialReload, 1, XW);
+		set_pdata_float(id, m_flNextAttack, 0.55, XP);
+		set_pdata_float(ent, m_flTimeWeaponIdle, 0.55, XW);
+		set_pdata_float(ent, m_flNextPrimaryAttack, 0.55, XW);
+		set_pdata_float(ent, m_flNextSecondaryAttack, 0.55, XW);
+		if (g_fwEv[TRG_RELOAD] > 0)
+		{
+			new r, Float:o[3], Float:none[3];
+			pev(id, pev_origin, o);
+			ExecuteForward(g_fwEv[TRG_RELOAD], r, g_name[w], w, id, 0, 0, PrepareArray(_:o, 3), PrepareArray(_:none, 3), 0.0);
+		}
+		if (g_sndReload[w][0])
+			emit_sound(id, CHAN_ITEM, g_sndReload[w], VOL_NORM, ATTN_NORM, 0, PITCH_NORM);
+		return;
+	}
+	if (get_pdata_float(ent, m_flTimeWeaponIdle, XW) > 0.0)
+		return;
+	if (stage == 1)
+	{
+		set_pdata_int(ent, m_fInSpecialReload, 2, XW);
+		send_anim(id, base_anim(ent, b, B_RELOAD));
+		if (!g_sndReload[w][0])
+			emit_sound(id, CHAN_ITEM, "weapons/reload1.wav", VOL_NORM, ATTN_NORM, 0, 85 + random(31));
+		set_pdata_float(ent, m_flTimeWeaponIdle, BASES[b][B_ID] == CSW_M3 ? 0.45 : 0.3, XW);
+		return;
+	}
+	set_pdata_int(ent, m_iClip, get_pdata_int(ent, m_iClip, XW) + 1, XW);
+	cs_set_user_bpammo(id, BASES[b][B_ID], cs_get_user_bpammo(id, BASES[b][B_ID]) - 1);
+	set_pdata_int(ent, m_fInSpecialReload, 1, XW);
+}
+
 public ham_reload_post(ent)
 {
 	return HAM_IGNORED;
@@ -3256,6 +3323,16 @@ public ham_postframe(ent)
 	if (!is_user_alive(id))
 		return HAM_IGNORED;
 	new b = g_base[w];
+	own_secondary(ent, w, id);
+	/* (these four bases don't fire under water: a custom weapon's the same on every base) */
+	if (pev(id, pev_waterlevel) == 3 && (BASES[b][B_CLASS] == CL_SHOTGUN || BASES[b][B_ID] == CSW_FAMAS || BASES[b][B_ID] == CSW_GALIL))
+	{
+		set_pev(id, pev_waterlevel, 2);
+		g_dry[id] = true;
+	}
+	/* (a shield going up stops a reload: the game takes the wait away, which isn't the end of it) */
+	if (get_pdata_int(ent, m_fInReload, XW) && (pev(id, pev_button) & IN_ATTACK2) && cs_get_user_shield(id))
+		return HAM_IGNORED;
 	if (BASES[b][B_CLASS] == CL_SHOTGUN)
 		return HAM_IGNORED;
 	if (get_pdata_int(ent, m_fInReload, XW) && get_pdata_float(id, m_flNextAttack, XP) <= 0.0)
@@ -3273,6 +3350,35 @@ public ham_postframe(ent)
 			log_amx("[weapons] reloaded %s by %d clip %d", g_name[w], id, clip + take);
 	}
 	return HAM_IGNORED;
+}
+
+public ham_postframe_post(ent)
+{
+	new id = custom_of(ent) < 0 ? 0 : get_pdata_cbase(ent, m_pPlayer, XW);
+	if (1 <= id <= MaxClients && g_dry[id])
+	{
+		g_dry[id] = false;
+		set_pev(id, pev_waterlevel, 3);
+	}
+	return HAM_IGNORED;
+}
+
+/* ReGameDLL drops the right button of every gun that has none of its own (the Deagle, the SMGs, the
+   AK...), so SecondaryAttack never comes for a weapon built on one: from here, for every base. The
+   button's taken as the game takes it, so a base that has one doesn't do it twice */
+stock own_secondary(ent, w, id)
+{
+	if (!(pev(id, pev_button) & IN_ATTACK2) || is_user_bot(id))
+		return;
+	new b = g_base[w];
+	if (!g_bhn[BHI(w, TRG_SECONDARY)] && !g_pRemote[w]
+		&& (!g_zoom[w] || BASES[b][B_CLASS] == CL_SNIPER || BASES[b][B_ID] == CSW_AUG || BASES[b][B_ID] == CSW_SG552))
+		return;
+	if (get_pdata_int(ent, m_fInReload, XW) || get_pdata_float(id, m_flNextAttack, XP) > 0.0 || get_pdata_float(ent, m_flNextSecondaryAttack, XW) > 0.0
+		|| get_ent_data(id, "CBasePlayer", "m_bIsDefusing"))
+		return;
+	ham_secondary(ent);
+	set_pev(id, pev_button, pev(id, pev_button) & ~IN_ATTACK2);
 }
 
 /* ---- the right button: the weapon's alt-fire behaviors, a remote charge's detonation, or zoom ---- */
@@ -3313,8 +3419,9 @@ public ham_secondary(ent)
 	/* the bases with a scope keep it; a weapon with zoom 0 on them has none */
 	if (BASES[b][B_CLASS] == CL_SNIPER || BASES[b][B_ID] == CSW_AUG || BASES[b][B_ID] == CSW_SG552)
 		return g_zoom[w] ? HAM_IGNORED : HAM_SUPERCEDE;
+	/* (a pistol with no right button of its own raises the shield) */
 	if (!g_zoom[w])
-		return HAM_SUPERCEDE;
+		return cs_get_user_shield(id) ? HAM_IGNORED : HAM_SUPERCEDE;
 	new z = cs_get_user_zoom(id);
 	if (z == CS_SET_NO_ZOOM)
 		cs_set_user_zoom(id, g_zoom[w] == 2 ? CS_SET_FIRST_ZOOM : CS_SET_AUGSG552_ZOOM, 1);
