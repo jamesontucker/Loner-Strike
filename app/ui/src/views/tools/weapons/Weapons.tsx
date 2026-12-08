@@ -11,7 +11,7 @@ import { DOCS_URL } from "../../DocsLink";
 import { BusyButton, Info, LoadError, Segmented, useAskText, useConfirm, useToast } from "../../../ui";
 import { Loading } from "../common";
 import { ActionBar } from "../common/ActionBar";
-import { ModesLine, NewSheet, PreviewBoundary, Starters, StudioHead, useHead, type StarterGroup } from "../common/StudioKit";
+import { ItemRow, ModesLine, NewSheet, PreviewBoundary, Starters, StudioHead, useHead, type StarterGroup } from "../common/StudioKit";
 import { modeName } from "../../../gameText";
 import { STOCK } from "./stock";
 import { pickBase } from "./pickBase";
@@ -241,11 +241,11 @@ export default function Weapons() {
     if (!w) return;
     // (like every change it waits for Save: Undo changes brings back what was saved, and only that)
     const kept = savedNames.includes(w.name), name = w.display || w.name;
-    if (!(await ask(tr(kept ? "classes:deleteAsk" : "classes:deleteNewAsk", { name }), { ok: tr("classes:delete"), danger: true }))) return;
+    if (!(await ask(tr(kept ? "classes:removeSavedAsk" : "classes:removeNewAsk", { name }), { ok: tx("remove"), danger: true }))) return;
     setList(list.filter((x) => x.name !== w.name));
     for (const m of modeList) if (m.offers.some((o) => o.weapon === w.name)) editMode(m.id, m.offers.filter((o) => o.weapon !== w.name));
     setSel(Math.max(0, sel - 1));
-    if (kept) toast(tr("classes:deletedNote", { name }));
+    if (kept) toast(tr("classes:removedNote", { name }));
   };
   const save = () => run(tx("busy.saving"), () => put(list).catch((e) => toast(errorText(e), true)));
   /** Saved first if need be, then on. */
@@ -438,7 +438,9 @@ export default function Weapons() {
             <>
               <section className="panel ws-show" aria-label={tx("preview")}>
                 <StudioHead name={shown.display || shown.name} state={head.state} action={head.action} />
-                {!part && modes.data?.modes && <ModesLine on={onIn.length > 0} how={tx(onIn.some((m) => m.offers.some((o) => o.weapon === shown.name && o.give === "buy")) ? "howBuy" : "howSpawn")} />}
+                <ItemRow name={shown.display || shown.name} busy={!!working} onDuplicate={installed ? undefined : () => w && void addFrom(w, true)} onRemove={installed ? undefined : () => void remove()}>
+                  {!part && modes.data?.modes && <ModesLine on={onIn.length > 0} how={tx(onIn.some((m) => m.offers.some((o) => o.weapon === shown.name && o.give === "buy")) ? "howBuy" : "howSpawn")} />}
+                </ItemRow>
                 <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /> {tx("loading3d")}</p>}>
                   <PreviewBoundary reset={JSON.stringify(shown)}>
                     <WeaponPreview w={drawn!} baseName={shownPicked?.base ?? "ak47"} all={drawnAll} />
@@ -500,11 +502,9 @@ export default function Weapons() {
         save={{ onClick: save, busyLabel: tx("busy.saving") }}
         undo={() => (reset(st), setEdits({}))}
         actions={[
-          { label: tr("classes:delete"), hidden: !w || tab === "modes", danger: true, title: w ? tr("classes:deleteOne", { name: w.display || w.name }) : undefined, onClick: remove },
           { label: dirty ? tr("classes:saveSend") : tx("sendServers"), hidden: st.server, onClick: () => onceSaved(() => setSending(true)), disabled: !list.length, title: !list.length ? tx("makeOneFirst") : tx("sendNote") },
         ]}
         more={[
-          { label: tx("duplicate"), hidden: !w || tab === "modes", onClick: () => w && void addFrom(w, true) },
           { label: dirty ? tr("classes:saveShare") : tx("share"), hidden: !w || st.server || tab === "modes", note: tx("shareNote"), onClick: () => w && onceSaved(() => setTimeout(() => useNav.getState().go("tools", `community:publish:weapon:${w.name}`))) },
         ]}
         reset={{ tool: "weapons", match: ["addons/amxmodx/configs/gamemodes/weapons.ini"] }}

@@ -15,7 +15,7 @@ import { keepInGraph } from "../common/modeGraph";
 import { modeName } from "../../../gameText";
 import { errorText, post, useBusy } from "../common/api";
 import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts";
-import { AddToModes, ModesChip, ModesLine } from "../common/StudioKit";
+import { AddToModes, ItemRow, ModesChip, ModesLine } from "../common/StudioKit";
 import { useReportAddress } from "../common/address";
 import { useToolCrumbs, useToolSteps } from "../common/shell";
 import { checkClasses, classStatus, liveStatus, listsOf, modesStatus, plain, remixClass, saveClasses, saveModeClasses, tryInGame, type Checked, type Class, type ModeLists, type Problem, type Status } from "./classesApi";
@@ -306,11 +306,11 @@ export default function Classes() {
     if (!c) return;
     // (like every change it waits for Save: Undo changes brings back what was saved, and only that)
     const kept = savedNames.includes(c.name);
-    if (!(await ask(tx(kept ? "deleteAsk" : "deleteNewAsk", { name: nameOf(c) }), { ok: tx("delete"), danger: true }))) return;
+    if (!(await ask(tx(kept ? "removeSavedAsk" : "removeNewAsk", { name: nameOf(c) }), { ok: tx("remove"), danger: true }))) return;
     setList(list.filter((x) => x.name !== c.name));
     for (const m of modeList ?? []) if (m.classes.some((x) => x.class === c.name)) editMode(m.id, (l) => ({ ...l, classes: l.classes.filter((x) => x.class !== c.name) }));
     setSel(Math.max(0, sel - 1));
-    if (kept) toast(tx("deletedNote", { name: nameOf(c) }));
+    if (kept) toast(tx("removedNote", { name: nameOf(c) }));
   };
   const edit = (n: Class) => {
     if (!c) return;
@@ -496,7 +496,9 @@ export default function Classes() {
                     {modeList && <AddToModes className="btn cl-addto" on={onIn.length > 0} busy={!!working} onClick={() => setSheet("modes")} />}
                     <BusyButton className={`btn cl-playit${dirty || !onIn.length ? "" : " primary"}`} busy={!!working && sheet !== "play"} disabled={!!working} title={tx(dirty ? "play.savesFirst" : "play.hint")} label={<><PlayIcon /> {tx(dirty ? "play.saveButton" : "play.button")}</>} busyLabel={working ?? ""} onClick={play} />
                   </div>
-                  {modeList && <ModesLine on={onIn.length > 0} how={tx(onIn.some((m) => m.pick === "menu") ? "howPick" : "howGiven")} />}
+                  <ItemRow name={nameOf(shown)} busy={!!working} full={all.length >= st.limits.maxClasses} onDuplicate={c ? () => add(c) : undefined} onRemove={c ? () => void remove() : undefined}>
+                    {modeList && <ModesLine on={onIn.length > 0} how={tx(onIn.some((m) => m.pick === "menu") ? "howPick" : "howGiven")} />}
+                  </ItemRow>
                 </header>
                 <ClassStage ref={stage} c={shown} tab={tab} caption={spawnsWith} menu={menuOf(onIn.find((m) => m.id === menuMode) ?? onIn[0])} onFlat={() => setFlat(true)} />
                 <Editor
@@ -570,11 +572,9 @@ export default function Classes() {
         save={{ onClick: save, busyLabel: tx("busy.saving") }}
         undo={() => (reset(st), setEdits({}))}
         actions={[
-          { label: tx("delete"), hidden: !c || part === "modes", danger: true, title: c ? tx("deleteOne", { name: nameOf(c) }) : undefined, onClick: remove },
           { label: tx(dirty ? "saveSend" : "sendServers"), hidden: st.server, disabled: !list.length, title: list.length ? tx("sendNote") : tx("makeOneFirst"), onClick: () => onceSaved(() => setSheet("send")) },
         ]}
         more={[
-          { label: tx("duplicate"), hidden: !c || part === "modes", disabled: all.length >= st.limits.maxClasses, onClick: () => c && add(c) },
           { label: dirty ? tx("saveShare") : tr("weapons:share"), hidden: !c || st.server || part === "modes", note: tr("weapons:shareNote"), onClick: () => c && onceSaved(() => setTimeout(() => useNav.getState().go("tools", `community:publish:class:${c.name}`))) },
         ]}
         reset={{ tool: "classes", match: ["addons/amxmodx/configs/gamemodes/classes.ini"] }}

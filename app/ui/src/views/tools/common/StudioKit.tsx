@@ -109,6 +109,25 @@ export const AddToModes = ({ on, busy, className = "btn", onClick }: { on: boole
 /** Under them: that nobody can use it yet, or how players get it. */
 export const ModesLine = ({ on, how }: { on: boolean; how: string }) => <p className={`sk-how${on ? "" : " off"}`}>{on ? how : tx("kit.offLine")}</p>;
 
+/** The title's second row: what to know, and what's done to the open one itself (the save bar is for all of them). */
+export function ItemRow({ name, full, busy, onDuplicate, onRemove, children }: { name: string; /** there can't be more of them */ full?: boolean; busy: boolean; /** none: not yours to change */ onDuplicate?: () => void; onRemove?: () => void; children?: ReactNode }) {
+  return (
+    <div className="sk-item">
+      {children}
+      {onDuplicate && onRemove && (
+        <span className="sk-own">
+          <button type="button" className="btn small" aria-label={tr("classes:duplicateOne", { name })} title={tr("classes:duplicateOne", { name })} disabled={busy || full} onClick={onDuplicate}>
+            {tr("weapons:duplicate")}
+          </button>
+          <button type="button" className="btn small danger" title={tr("classes:removeOne", { name })} disabled={busy} onClick={onRemove}>
+            {tr("classes:removeOne", { name })}
+          </button>
+        </span>
+      )}
+    </div>
+  );
+}
+
 /** The name of what's on show, where it's on, and the one thing to do next. */
 export function StudioHead({ name, state, action }: { name: string; state?: ReactNode; action?: ReactNode }) {
   return (

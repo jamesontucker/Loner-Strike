@@ -618,11 +618,6 @@
     "modes": "Modes"
   },
   "whatIsIt": "A class is off until you add it to a mode, yours or the game's.",
-  "delete": "Delete",
-  "deleteOne": "Delete {{name}}",
-  "deleteAsk": "Delete {{name}}? It's gone, from every mode too, once you press Save. Until then, Undo changes brings it back.",
-  "deleteNewAsk": "Delete {{name}}? It was never saved, so it can't be brought back.",
-  "deletedNote": "{{name}} is deleted once you save.",
   "fileFor": "classes.ini for {{game}}",
   "sendNote": "Put your classes on your servers, with their models and sounds.",
   "makeOneFirst": "Make a class first.",
@@ -637,5 +632,9 @@
     "pick_other": "{{name}} are in. They load with the next map: players say /class to pick them.",
     "given_one": "{{name}} is in. It loads with the next map, and players are given it.",
     "given_other": "{{name}} are in. They load with the next map, and players are given them."
-  }
+  },
+  "removeSavedAsk": "Remove {{name}}? It's gone, from every mode too, once you press Save. Until then, Undo changes brings it back.",
+  "removeNewAsk": "Remove {{name}}? It was never saved, so it can't be brought back.",
+  "removeOne": "Remove {{name}}",
+  "duplicateOne": "Duplicate {{name}}"
 }

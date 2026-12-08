@@ -33,7 +33,7 @@
 /* ---- the line over it: which class, where it's on, play it ---- */
 .cl-head h3 { margin: 0; min-width: 0; font-size: 22px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cl-state { flex: 0 1 auto; min-width: 0; cursor: pointer; overflow: hidden; text-overflow: ellipsis; }
-.cl-head > .sk-how { flex: 1 0 100%; order: 9; }
+.cl-head > .sk-item { flex: 1 0 100%; max-width: 100%; order: 9; }
 .cl-addto { white-space: nowrap; }
 .cl-acts { flex: none; display: flex; gap: 8px; margin-inline-start: auto; }
 .cl-playit { display: inline-flex; align-items: center; gap: 7px; min-width: 104px; justify-content: center; white-space: nowrap; }
@@ -44,7 +44,7 @@
 .cl-switch .cl-face { width: 32px; flex: none; }
 
 /* ---- the class itself ---- */
-.cl-view { position: relative; min-width: 0; height: clamp(280px, calc(var(--cl-room, 80vh) - 76px), 760px); border-radius: 3px; overflow: hidden; background: var(--cl-stage); box-shadow: var(--sunken); display: grid; grid-template-columns: minmax(0, 1fr); }
+.cl-view { position: relative; min-width: 0; height: clamp(280px, calc(var(--cl-room, 80vh) - 84px), 760px); border-radius: 3px; overflow: hidden; background: var(--cl-stage); box-shadow: var(--sunken); display: grid; grid-template-columns: minmax(0, 1fr); }
 .cl-view .cl-range, .cl-view .rg-view { position: absolute; inset: 0; width: auto; height: auto; min-height: 0; max-height: none; aspect-ratio: auto; border-radius: 0; }
 .cl-view > .cs-preview { align-content: start; overflow: auto; }
 .cl-view .cs-preview-view { height: auto; min-height: 260px; }
