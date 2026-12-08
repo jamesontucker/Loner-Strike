@@ -4587,6 +4587,40 @@ hnsseek_calls(Float:fNow)
 	}
 }
 
+// A hiding spot it has as good as looked at: right by it, or close, in view and in front of it (not one
+// behind it or round a corner it passed)
+bool:hnsseek_seen_spot(plr, const Float:fPos[3], Float:fDist)
+{
+	if( fDist < 120.0 )
+	{
+		return true;
+	}
+	if( fDist > 300.0 )
+	{
+		return false;
+	}
+	new Float:fEye[3], Float:fOfs[3], Float:fAng[3], Float:fTo[3];
+	pev(plr, pev_origin, fEye);
+	pev(plr, pev_view_ofs, fOfs);
+	fEye[0] += fOfs[0];
+	fEye[1] += fOfs[1];
+	fEye[2] += fOfs[2];
+	fTo[0] = fPos[0];
+	fTo[1] = fPos[1];
+	fTo[2] = fPos[2] + 30.0;
+	pev(plr, pev_v_angle, fAng);
+	new Float:fYaw = floatatan2(fTo[1] - fEye[1], fTo[0] - fEye[0], degrees) - fAng[1];
+	while( fYaw > 180.0 )
+	{
+		fYaw -= 360.0;
+	}
+	while( fYaw < -180.0 )
+	{
+		fYaw += 360.0;
+	}
+	return floatabs(fYaw) < 30.0 && hnsbot_seeker_sees(plr, fTo);
+}
+
 // A hider it can see (one the darkness doesn't hide) within gm_botnav's fight range: its brain has it
 bool:hnsseek_fighting(plr)
 {
@@ -4810,7 +4844,7 @@ hnsseek_next(plr)
 			new Float:fDist = get_distance_f(fMe, fPos);
 
 			// right here: as good as looked at
-			if( fDist < 250.0 )
+			if( hnsseek_seen_spot(plr, fPos, fDist) )
 			{
 				g_bHsChecked[i] = true;
 				continue;
@@ -5051,7 +5085,7 @@ bool:hnsseek_near(plr, const Float:fAround[3], Float:fRange)
 			continue;
 		}
 		new Float:fDist = get_distance_f(fMe, fPos);
-		if( fDist < 250.0 )
+		if( hnsseek_seen_spot(plr, fPos, fDist) )
 		{
 			g_bHsChecked[i] = true;
 			continue;
