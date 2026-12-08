@@ -840,6 +840,35 @@ One line each: Title (type, category): what it does. In: inputs. Out: outputs.
 - Use Ability (cls.use_ability, Classes): Uses one of the player's class abilities as if they pressed its key (its cooldown and uses count). Ran is no when it's cooling down, out of uses, or they have no such ability. In: Player Player. Out: Ran Yes/No.
 - Reset Ability Cooldown (cls.reset_cooldown, Classes): Ends the cooldown of a player's class ability now (or all of them): it's ready again. In: Player Player.
 - Open Class Menu (cls.menu, Classes): Opens the class menu for a player, as saying /class does: the mode's classes, picked by its rules. Opened is no for bots, or where players don't pick (no classes, or the mode hands them out). In: Player Player. Out: Opened Yes/No.
+- Apply Power (power.apply, Players): Puts one of Class Studio's powers on a living player for some seconds: slow, freeze, burn, shield, speed, invisible and more. Strength 0 is the usual. By gets the kill for burn and poison, and is who a knockback pushes away from. It ends on death and at the next spawn. In: Player Player, Seconds Number, Strength Number, By Player. Out: Applied Yes/No.
+- Clear Powers (power.clear, Players): Ends one power on a player, or all of them: from Apply Power, a class's ability or a custom weapon. A class's power that lasts till death stays. In: Player Player.
+- Has Power (power.has, Players): Is this power on the player now? From Apply Power, a class's ability or a custom weapon. In: Player Player. Out: Has it Yes/No.
+- Nearest Hint Spot (hint.nearest, Map markers): The map hint of this kind closest to a position, and the way it faces. The spots are the map's hints (Map editor or Nav fixer, Hints); a map with none finds nothing. In: Position Vector. Out: Spot Vector, Facing Number, Found Yes/No.
+- Random Hint Spot (hint.random, Map markers): One of the map's hints of this kind, a different one each time it's read. The spots are the map's hints (Map editor or Nav fixer, Hints); a map with none finds nothing. Out: Spot Vector, Found Yes/No.
+- All Hint Spots (hint.all, Map markers): Every map hint of this kind, as an array of positions (empty when there are none). The spots are the map's hints (Map editor or Nav fixer, Hints); a map with none finds nothing. Out: Spots Array of Vector.
+- On Became Warden (jail.on_warden, Jailbreak): Runs when a guard becomes the warden: picked, claimed or taking over. Out: Warden Player.
+- On Order Given (jail.on_order, Jailbreak): Runs when the prisoners get an order. Warden is nobody when the prison gave it. Out: Warden Player, Order Text.
+- On Rebel (jail.on_rebel, Jailbreak): Runs when a prisoner becomes kill on sight: for rebelling, or out of one of the warden's games. Out: Prisoner Player, Why Text, Lost a game Yes/No.
+- On Freekill (jail.on_freekill, Jailbreak): Runs when a guard kills a prisoner who wasn't kill on sight. Out: Guard Player, Prisoner Player.
+- On Last Request Start (jail.on_lr_start, Jailbreak): Runs when the last prisoner's duel begins. Out: Prisoner Player, Guard Player, Duel Text.
+- On Last Request End (jail.on_lr_end, Jailbreak): Runs when a last request's duel is over. Winner is nobody when neither won. Out: Winner Player, Loser Player, Duel Text.
+- On Cells Open (jail.on_cells, Jailbreak): Runs when the cells open. Player is whoever opened them, or nobody. Out: Player Player, How Text.
+- Get Warden (jail.warden, Jailbreak): The living warden, or nobody. Out: Warden Player.
+- Is Rebel (jail.is_rebel, Jailbreak): Is this prisoner kill on sight? No for guards and the dead. In: Player Player. Out: Rebel Yes/No.
+- Give Order (jail.order, Jailbreak): Gives the prisoners an order as the warden's, opening the cells first when it needs them open. Position is where for Go to, Race and Red light (unwired: where the warden looks). Given is no with no round going, during a last request, or with no warden (Open the cells and Freeday work without one). In: Position Vector. Out: Given Yes/No.
+- On Race Start (race.on_start, Racing): Runs when the race starts. Out: Laps Number, Checkpoints Number.
+- On Checkpoint Passed (race.on_checkpoint, Racing): Runs when a racer goes through their next checkpoint. Out: Player Player, Checkpoint Number.
+- On Lap Done (race.on_lap, Racing): Runs when a racer finishes a lap (the last one too). Out: Player Player, Lap Number.
+- On Race Finish (race.on_finish, Racing): Runs when a racer crosses the finish line. Out: Player Player, Place Number, Seconds Number.
+- On Race Over (race.on_end, Racing): Runs when the race is over. Winner is nobody when no one finished. Out: Winner Player.
+- Get Race Place (race.place, Racing): A racer's place, the lap they're on and the checkpoints they've passed on it. 0 when they aren't racing. In: Player Player. Out: Place Number, Lap Number, Checkpoints Number.
+- On First Zombie (ze.on_first, Zombie Escape): Runs for each first zombie as the infection starts. Out: Zombie Player.
+- On Infected (ze.on_infected, Zombie Escape): Runs when a zombie infects a human. Not for the first zombies or ones coming back. Out: Player Player, Infected by Player.
+- On Human Pressed Button (ze.on_button, Zombie Escape): Runs when a human presses one of the map's buttons: calling the ride, opening a door. Out: Player Player, Button Entity.
+- On Escape Opened (ze.on_escape, Zombie Escape): Runs when the map's end goes off and nobody comes back any more. Player is whoever set it off, or nobody. Out: Player Player.
+- On Escaped (ze.on_escaped, Zombie Escape): Runs for each human who got away when the round is won by the escape. Out: Player Player.
+- On Escape Round Over (ze.on_end, Zombie Escape): Runs when a Zombie Escape round ends: who won, and why. Out: Humans won Yes/No, Why Text.
+- Is Zombie (ze.is_zombie, Zombie Escape): Is this player a living zombie? In: Player Player. Out: Zombie Yes/No.
 
 ## Game Mode Studio pin types (compact)
 
