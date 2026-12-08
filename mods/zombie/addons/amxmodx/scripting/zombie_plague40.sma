@@ -3587,7 +3587,7 @@ public show_menu_buy1(taskid)
 	// Bots pick their weapons randomly / Random weapons setting enabled
 	if (get_pcvar_num(cvar_randweapons) || g_isbot[id])
 	{
-		buy_primary_weapon(id, random_num(0, ArraySize(g_primary_items) - 1))
+		buy_primary_weapon(id, g_isbot[id] ? bot_primary_pick() : random_num(0, ArraySize(g_primary_items) - 1))	// Loner-Strike: bots pick as players do
 		menu_buy2(id, random_num(0, ArraySize(g_secondary_items) - 1))
 		return;
 	}
@@ -4158,6 +4158,31 @@ public menu_buy1(id, key)
 }
 
 // Buy Primary Weapon
+// Loner-Strike: a bot's gun, the way people pick for a holdout - mostly a rifle, the auto shotgun or
+// the P90 (what holds a door against something with thousands of health), now and then whatever: the
+// random pick handed bots a TMP or a Scout as often as an M4
+bot_primary_pick()
+{
+	static const good[][] = { "weapon_m4a1", "weapon_ak47", "weapon_sg552", "weapon_aug", "weapon_famas", "weapon_galil", "weapon_xm1014", "weapon_p90" }
+	new n = ArraySize(g_primary_items)
+	if (n <= 0)
+		return 0
+	if (random_num(1, 100) > 80)
+		return random_num(0, n - 1)
+	new picks[32], np, wname[32]
+	for (new i = 0; i < n && np < sizeof picks; i++)
+	{
+		ArrayGetString(g_primary_items, i, wname, charsmax(wname))
+		for (new g = 0; g < sizeof good; g++)
+			if (equal(wname, good[g]))
+			{
+				picks[np++] = i
+				break
+			}
+	}
+	return np ? picks[random_num(0, np - 1)] : random_num(0, n - 1)
+}
+
 buy_primary_weapon(id, selection)
 {
 	// Drop previous weapons
