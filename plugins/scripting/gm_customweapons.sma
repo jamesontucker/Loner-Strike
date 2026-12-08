@@ -3328,6 +3328,7 @@ public ham_postframe(ent)
 	if (pev(id, pev_waterlevel) == 3 && (BASES[b][B_CLASS] == CL_SHOTGUN || BASES[b][B_ID] == CSW_FAMAS || BASES[b][B_ID] == CSW_GALIL))
 	{
 		set_pev(id, pev_waterlevel, 2);
+		set_ent_data(id, "CBasePlayer", "m_bCanShoot", true);
 		g_dry[id] = true;
 	}
 	/* (a shield going up stops a reload: the game takes the wait away, which isn't the end of it) */
