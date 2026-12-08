@@ -27,7 +27,7 @@ People who still play CS 1.6 or Condition Zero, mostly against bots, and want th
 - Bots get tilted, panic, make radio calls, spray their logo, and learn new maps by themselves; the included maps and almost every stock map come with ready-made navigation and map knowledge.
 - Bot styles: Newbie lobby, Pub server (the default), Mixed lobby, LAN party, Matchmaking, Old-timers, Veterans, Locked In, Gods and Hackers (a hacking server where every bot cheats). Or Original, the game's stock bots, unchanged (robotic and predictable).
 - Bot settings: difficulty, style, personality strength, lobby mood, how much they chat (Normal to start with), whether they answer people, and players coming and going. Reset bot and fun settings puts them back to the defaults.
-- Talk to them in team chat, or by voice: "rush b", "flash for me", "money?". The Bots page lists what they understand under What you can tell the bots.
+- Talk to them in team chat, or by voice: "rush b", "flash for me", "money?". The Bots page's AI & voice tab lists what they understand under What you can tell the bots.
 
 ## Modes and content
 

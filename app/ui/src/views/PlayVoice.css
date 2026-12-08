@@ -1,10 +1,8 @@
 /* Bot voice commands in your own game (PlayVoice.tsx) */
-.play-voice { margin-top: 12px; }
 .pv-row { gap: 12px; align-items: center; }
 /* (a basis of 0, not a width: stacked on a narrow window the row is a column, and a width
    would become its height) */
 .pv-row > :first-child { flex: 1 1 0; min-width: 0; }
-.pv-head .sc-status { flex-wrap: wrap; }
 @media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
   .pv-head .seg { grid-template-columns: repeat(3, 1fr); }
   .pv-row { align-items: stretch; }
@@ -24,13 +22,18 @@
 
 .pv-mic { display: flex; flex-direction: column; gap: 4px; }
 .pv-mic select { max-width: 100%; }
-.pv-level-box { gap: 8px; align-items: center; }
+.pv-level-box { gap: 8px; align-items: center; align-self: flex-end; min-height: 36px; }
 
 /* the input level */
 .pv-meter { width: 140px; height: 10px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; overflow: hidden; }
 .pv-meter > span { display: block; height: 100%; background: var(--ok); transition: width .12s linear; }
 .pv-meter.idle { opacity: .5; }
 
-.pv-heard { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 15px; }
-.pv-heard ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 12px; }
-.pv-heard li:first-child { color: var(--ok); }
+.pv-hold { visibility: hidden; }
+
+.pv-heard { margin: 0; font-size: 15px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pv-said { margin-inline-end: 8px; }
+.pv-said:first-of-type, .pv-heard .muted + .pv-said { color: var(--ok); }
+/* room for two lines, so a longer status or note moves nothing */
+.pv-head .sc-status, .pv-note { line-height: 1.4; }
+@media (max-width: 1300px) { .pv-head .sc-status { min-height: 2.8em; align-items: flex-start; } .pv-head .sc-status > span { margin-top: 5px; } .pv-note { min-height: 2.8em; } }

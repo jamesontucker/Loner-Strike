@@ -295,7 +295,8 @@
     "askFirst": "Turn on bot voice commands? While you host a game from Play, Loner-Strike listens to your microphone and turns what you say into text on this computer. No sound is kept or sent anywhere, and only your own voice is understood.",
     "askFirstPtt": "Push to talk puts a key bind in your userconfig.cfg.",
     "askInstall": "It needs the speech models first ({{size}}), installed once for this computer and shared with your servers' voice.",
-    "turnOn": "Turn on"
+    "turnOn": "Turn on",
+    "languageAndModel": "Language and speech model"
   },
   "voiceChoice": {
     "language": "Language you speak",
