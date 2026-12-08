@@ -54,6 +54,8 @@
 	                   fight ends it and the gun comes back
 	gm_hb_reaction   1 human reaction times
 	gm_hb_aim        1 flicks, wobble and bursts
+	gm_hb_scope      1 looking down a scope, the wobble is smaller (as much as the zoom makes
+	                   it on Hard and Expert, less on Normal and Easy); 0 the same as without one
 	gm_hb_mistakes   1 occasional mistakes
 	gm_hb_bhop       1 Locked In and Hackers bunnyhop between fights
 	gm_hack_wall gm_hack_aim gm_hack_trigger gm_hack_spin gm_hack_recoil gm_hack_noflash
@@ -160,6 +162,7 @@ new g_Kit[33][12], g_KitLevel[33], g_KitSent[33][16]
 new bool:g_Occ[33]                              // the occasional hacker in another style's lobby
 new bool:g_OccRolled, g_OccWant                 // this map's roll, and how many it wants
 new g_pRoundInf                                 // mp_round_infinite (ReGameDLL; 0 when it isn't there)
+new g_pScope, g_pDifficulty
 new g_pStyle, g_pReaction, g_pAim, g_pMistakes, g_pBhop, g_pFreeForAll, g_pTilt, g_pShowoff
 new g_Mix[33]                                   // Mixed lobby: this bot's own style
 new Float:g_TiltDecayAt[33]                     // deathmatch: tilt last eased then
@@ -250,6 +253,8 @@ public plugin_init()
 	g_pReaction  = register_cvar("gm_hb_reaction", "1")
 	g_pAttention = register_cvar("gm_hb_attention", "0")
 	g_pAim       = register_cvar("gm_hb_aim", "1")
+	g_pScope = register_cvar("gm_hb_scope", "1")
+	g_pDifficulty = get_cvar_pointer("bot_difficulty")
 	g_pMistakes  = register_cvar("gm_hb_mistakes", "1")
 	g_pBhop      = register_cvar("gm_hb_bhop", "1")
 	g_pTilt      = register_cvar("gm_hb_tilt", "1")
@@ -2204,7 +2209,17 @@ public fw_postthink(id)
 		// (read before the shot: the AWP and the scout drop out of the scope as they fire)
 		static Float:fov
 		pev(id, pev_fov, fov)
-		g_Scope[id] = (fov > 5.0 && fov <= 40.0) ? floatmax(0.25, 0.75 * fov / 90.0) : 1.0
+		g_Scope[id] = 1.0
+		if (fov > 5.0 && fov <= 40.0)
+		{
+			// (Easy and Normal, and a newbie lobby: a scope helps them much less - nobody new to
+			// the game should be picked off from across the map)
+			static const Float:HELP[] = { 0.3, 0.6, 1.0, 1.0 }
+			new Float:help = HELP[clamp(g_pDifficulty ? get_pcvar_num(g_pDifficulty) : 2, 0, 3)] * floatclamp(get_pcvar_float(g_pScope), 0.0, 1.0)
+			if (bot_style(id) == STYLE_NEWBIE)
+				help = floatmin(help, 0.4)
+			g_Scope[id] = 1.0 - help * (1.0 - floatmax(0.25, 0.75 * fov / 90.0))
+		}
 	}
 }
 
