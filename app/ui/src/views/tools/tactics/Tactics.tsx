@@ -191,8 +191,7 @@ function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string
     editPlan({ ...plan, name }, "name");
   };
   /** The names that say the plan just renamed (books, finishes, "else") follow it. */
-  const settled = (d: Doc): Doc => {
-    const w = was.current;
+  const settled = (d: Doc, w = was.current): Doc => {
     const p = w && d.plans[w.i];
     const trimmed = d.plans.some((x) => x.name !== x.name.trim()) ? { ...d, plans: d.plans.map((x) => (x.name !== x.name.trim() ? { ...x, name: x.name.trim() } : x)) } : d;
     if (!w || !p || !plainName(p.name) || plainName(p.name) === plainName(w.name)) return trimmed;
@@ -204,8 +203,10 @@ function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string
     };
   };
   const nameDone = () => {
-    edit(settled, `${index}.name`);
+    // (kept now: the edit may run after it's cleared)
+    const w = was.current;
     was.current = null;
+    edit((d) => settled(d, w), `${index}.name`);
   };
   const editList = (p: Pick, f: (l: Group["stops"]) => Group["stops"], key?: string) => plan && editPlan({ ...plan, groups: plan.groups.map((g, j) => (j === p.group ? { ...g, [p.kind]: f(g[p.kind]) } : g)) }, key);
   const move = (p: Pick, to: Vec3) => editList(p, (l) => l.map((s, j) => (j === p.i ? { ...s, at: to } : s)), `move.${p.group}.${p.kind}.${p.i}`);
