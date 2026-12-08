@@ -183,16 +183,14 @@ fn install_is_crossover(ctx: &Ctx) -> bool {
     ctx.install.kind == "crossover"
 }
 
-/// Our plugin sources, compiled. Ok(the plugins that didn't compile), each with a note giving
-/// the compiler's reason.
-pub fn plugins(rec: &mut Record, ctx: &Ctx) -> Result<Vec<String>, String> {
+/// Our own includes (loner.inc, ls_lang.inc, ls_cmd.inc, ...) into scripting/include. Every .inc in
+/// plugins/scripting/include goes, so a new one can't be left out (bot-lang's ls_botlang.inc was, and
+/// gm_botchat then didn't compile on servers: the old one stayed). Setup puts them in before ANY
+/// plugin compiles - the modes' sources (Base Builder, Gun Game, Hide and Seek, SuperHero...)
+/// #include them too, and a mode compiled before a new include was in failed and kept its old
+/// build (1.2's ls_cmd.inc: the old builds still ran the command queue, the map change crash).
+pub fn includes(rec: &mut Record, ctx: &Ctx) -> Result<(), String> {
     let src = ctx.res.join("plugins").join("scripting");
-    for name in OUR_PLUGINS {
-        rec.copy(&src.join(format!("{name}.sma")), &format!("addons/amxmodx/scripting/{name}.sma"))?;
-    }
-    // our own includes (loner.inc, ls_lang.inc, ls_botlang.inc, ...): the modes' sources #include
-    // them. Every .inc in plugins/scripting/include goes, so a new one can't be left out (bot-lang's
-    // ls_botlang.inc was, and gm_botchat then didn't compile on servers: the old one stayed)
     let mut incs: Vec<String> = std::fs::read_dir(src.join("include"))
         .map_err(|e| format!("Couldn't read Loner-Strike's plugin includes ({e})."))?
         .flatten()
@@ -203,6 +201,17 @@ pub fn plugins(rec: &mut Record, ctx: &Ctx) -> Result<Vec<String>, String> {
     for inc in incs {
         rec.copy(&src.join("include").join(&inc), &format!("addons/amxmodx/scripting/include/{inc}"))?;
     }
+    Ok(())
+}
+
+/// Our plugin sources, compiled. Ok(the plugins that didn't compile), each with a note giving
+/// the compiler's reason.
+pub fn plugins(rec: &mut Record, ctx: &Ctx) -> Result<Vec<String>, String> {
+    let src = ctx.res.join("plugins").join("scripting");
+    for name in OUR_PLUGINS {
+        rec.copy(&src.join(format!("{name}.sma")), &format!("addons/amxmodx/scripting/{name}.sma"))?;
+    }
+    includes(rec, ctx)?;
     // files the plugins use in the game itself (the bots' spray), at the same place there
     for (full, rel) in tree(&ctx.res.join("plugins").join("game")) {
         // the hand-written mode map kits are the app's (the map editor and the Studio read them)

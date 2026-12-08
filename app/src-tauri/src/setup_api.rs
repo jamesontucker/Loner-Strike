@@ -756,7 +756,8 @@ fn wait_job(job: &str) -> Result<(), String> {
 /// Prepares a server's updates in a copy of it (updateswap.rs): its parts again (setup's own
 /// install, repair), and with a new bot brain the engine files (a Linux server's are its machine's:
 /// machine_part). The server isn't touched, so it can be running.
-fn prepare(res: &Path, e: &crate::servers::Entry, outdated: &[String]) -> Result<Vec<crate::updateswap::Change>, String> {
+/// Ok: the changes, and the plugins that didn't build in it (each keeps its last build: reported, never quiet)
+fn prepare(res: &Path, e: &crate::servers::Entry, outdated: &[String]) -> Result<(Vec<crate::updateswap::Change>, Vec<String>), String> {
     let mut install = find_install(&e.dir.to_string_lossy())?;
     set_phase("preparing", None);
     let before = crate::updateswap::stage(&e.dir, &e.game)?;
@@ -768,12 +769,28 @@ fn prepare(res: &Path, e: &crate::servers::Entry, outdated: &[String]) -> Result
     let job = setup::start_install(plan, res.to_path_buf(), None)?;
     set_phase("installing", Some(&job));
     wait_job(&job)?;
+    let unbuilt = unbuilt_after(&job);
     if e.remote.is_none() && outdated.iter().any(|c| c == "foundation") {
         let job = crate::servers::engine_job(e.clone(), stage)?;
         set_phase("engine", Some(&job));
         wait_job(&job)?;
     }
-    crate::updateswap::changes(&e.dir, &before)
+    Ok((crate::updateswap::changes(&e.dir, &before)?, unbuilt))
+}
+
+/// The plugins a finished setup job couldn't build (its view still being the current one)
+fn unbuilt_after(job: &str) -> Vec<String> {
+    let now = setup::current();
+    if now.id == job { now.failed_compiles } else { vec![] }
+}
+
+/// What an update that went in says when some of its plugins didn't build: an update error, shown
+/// with the server, until an update builds them (they stay outdated, so the next one tries again)
+pub fn unbuilt_error(unbuilt: &[String]) -> Option<String> {
+    if unbuilt.is_empty() {
+        return None;
+    }
+    Some(format!("The update went in, but these didn't build and kept their old version: {}. Update again to retry; if it keeps failing, Copy diagnostics in Settings has the compiler's reason.", unbuilt.join(", ")))
 }
 
 /// A prepared update goes in, the server stopped. An Err: it's as it was.
@@ -906,7 +923,7 @@ fn run_update(res: PathBuf, id: String, force: bool, asked: bool) -> bool {
                 }
             }
             let _clean = Clean(e.dir.clone());
-            let mut changes = prepare(&res, &e, &outdated)?;
+            let (mut changes, mut unbuilt) = prepare(&res, &e, &outdated)?;
             // it's empty before it's stopped (looked at for ten minutes, then later again)
             let empty = || force || !is_up(&e) || people_on(&e) == Some(0);
             let until = std::time::Instant::now() + std::time::Duration::from_secs(600);
@@ -920,7 +937,7 @@ fn run_update(res: PathBuf, id: String, force: bool, asked: bool) -> bool {
             }
             // (something it changes was changed meanwhile: prepared again from that, once)
             if crate::updateswap::edited(&e.dir, &changes).is_some() {
-                changes = prepare(&res, &e, &outdated)?;
+                (changes, unbuilt) = prepare(&res, &e, &outdated)?;
                 if let Some(f) = crate::updateswap::edited(&e.dir, &changes) {
                     return Err(edited(&f));
                 }
@@ -1007,6 +1024,10 @@ fn run_update(res: PathBuf, id: String, force: bool, asked: bool) -> bool {
             }
             went?;
             after_update(&res, &e, &outdated);
+            // (a plugin that didn't build kept its old version: said as this update's error, never quietly)
+            if let Some(why) = unbuilt_error(&unbuilt) {
+                return Err(why);
+            }
             // (still the same versions after a run that said it worked: counted as failed, so
             // it isn't tried every few minutes)
             if server_outdated(&res, &e) == outdated {
