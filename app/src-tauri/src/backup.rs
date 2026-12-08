@@ -844,8 +844,8 @@ pub fn pick(p: &Pick) -> Picked {
             }
             (crate::creations::KIND, crate::creations::PART)
         } else if servers::content_filter(r) && (!p.own_game || maps_or_wad || p.known.contains(&low)) {
-            if low.ends_with(".lsh") {
-                // map hints are people's own work, on Valve's maps and downloaded ones too
+            if low.ends_with(".lsh") || low.ends_with(".lsp") {
+                // map hints and tactics are people's own work, on Valve's maps and downloaded ones too
             } else if p.known.contains(&low) {
                 // a download: listed and downloaded again, unless everything is included
                 if !p.full {
@@ -2136,6 +2136,10 @@ impl Restore {
             // map hints: only a file the bots' brain would read as ones
             if low.ends_with(".lsh") && !reader.bytes(&name).is_some_and(|b| crate::tools::hints::is_hints(&b)) {
                 failed.push(format!("{} (it isn't a map hints file)", it.path));
+                continue;
+            }
+            if low.ends_with(".lsp") && !reader.bytes(&name).is_some_and(|b| crate::tools::tactics::format::is_tactics(&b)) {
+                failed.push(format!("{} (it isn't a tactics file)", it.path));
                 continue;
             }
             let settings_file = (is_users_ini(&it.path) || it.path.to_ascii_lowercase().ends_with(".cfg")) && it.size <= MAX_CONFIG;

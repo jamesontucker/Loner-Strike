@@ -1474,11 +1474,60 @@ node("cls.menu", "Open Class Menu", _ccat, "Opens the class menu for a player, a
 if _ccat not in data["categories"]:
     data["categories"].insert(data["categories"].index("Weapons") + 1, _ccat)
 # ==== end Class Studio ====
+# ==== powers, map hints, Jailbreak, Racing and Zombie Escape (gen/ours.rs) ====
+POWERS = [["slow","Slow"],["freeze","Freeze"],["burn","Burn"],["poison","Poison"],["mark","Mark (red glow)"],["knockback","Knockback"],["heal","Heal"],["speed","Speed"],["shield","Shield"],["power","Damage boost"],["invisible","Invisible"],["gravity","Gravity"],["double_jump","Double jump"],["wall_climb","Wall climb"],["jetpack","Jetpack"]]
+_pw = P("player","player","Player",required=True)
+node("power.apply", "Apply Power", "Players", "Puts one of Class Studio's powers on a living player for some seconds: slow, freeze, burn, shield, speed, invisible and more. Strength 0 is the usual. By gets the kill for burn and poison, and is who a knockback pushes away from. It ends on death and at the next spawn.",
+     inputs=[X, _pw, P("secs","number","Seconds",param="secs"), P("strength","number","Strength",param="strength"), P("by","player","By",optional=True)], outputs=[E(), P("done","bool","Applied")],
+     params=[prm("power","Power","choice","slow",choices=POWERS), prm("secs","Seconds","number",3,min=0.1,max=600), prm("strength","Strength","number",0,min=0,max=3000)], keywords="effect ability status buff debuff slow freeze burn poison shield mark invisible speed gravity knockback power-up")
+node("power.clear", "Clear Powers", "Players", "Ends one power on a player, or all of them: from Apply Power, a class's ability or a custom weapon. A class's power that lasts till death stays.", inputs=[X, _pw], outputs=[E()], params=[prm("power","Power","choice","all",choices=[["all","All of them"]] + [p for p in POWERS if p[0] != "knockback"])], keywords="effect ability status cure remove end clean unfreeze power")
+node("power.has", "Has Power", "Players", "Is this power on the player now? From Apply Power, a class's ability or a custom weapon.", inputs=[_pw], outputs=[P("out","bool","Has it")], params=[prm("power","Power","choice","slow",choices=[p for p in POWERS if p[0] != "knockback"])], pure=True, keywords="effect ability status check is slowed frozen burning power")
+_hkind = prm("kind","Kind","choice","camp",choices=[["camp","Camp spot"],["sniper","Sniper spot"],["hold","Hold point"],["use","Button"],["base","Base spot"],["jump","Jump"],["duck","Duck"],["avoid","Avoid zone"]])
+_hteam = prm("team","Team","choice","any",choices=[["any","Any team"],["t","Terrorists"],["ct","Counter-Terrorists"]])
+_hh = " The spots are the map's hints (Map editor or Nav fixer, Hints); a map with none finds nothing."
+node("hint.nearest", "Nearest Hint Spot", "Map markers", "The map hint of this kind closest to a position, and the way it faces." + _hh, inputs=[P("pos","vector","Position",required=True)], outputs=[P("out","vector","Spot"), P("yaw","number","Facing"), P("found","bool","Found")], params=[_hkind, _hteam], pure=True, keywords="hint camp sniper hold base spot nearest closest waypoint lsh")
+node("hint.random", "Random Hint Spot", "Map markers", "One of the map's hints of this kind, a different one each time it's read." + _hh, outputs=[P("out","vector","Spot"), P("found","bool","Found")], params=[_hkind, _hteam], pure=True, keywords="hint camp sniper hold base spot random pick waypoint lsh")
+node("hint.all", "All Hint Spots", "Map markers", "Every map hint of this kind, as an array of positions (empty when there are none)." + _hh, outputs=[P("out","array<vector>","Spots")], params=[_hkind, _hteam], pure=True, keywords="hint camp sniper hold base spots list array all waypoint lsh")
+_jc, _rc, _zc = "Jailbreak", "Racing", "Zombie Escape"
+_pl = P("player","player","Player")
+node("jail.on_warden", "On Became Warden", _jc, "Runs when a guard becomes the warden: picked, claimed or taking over.", outputs=[E(), P("player","player","Warden")], keywords="jail jailbreak warden guard", **ev)
+node("jail.on_order", "On Order Given", _jc, "Runs when the prisoners get an order. Warden is nobody when the prison gave it.", outputs=[E(), P("player","player","Warden"), P("order","text","Order")], keywords="jail jailbreak order warden command", **ev)
+node("jail.on_rebel", "On Rebel", _jc, "Runs when a prisoner becomes kill on sight: for rebelling, or out of one of the warden's games.", outputs=[E(), P("player","player","Prisoner"), P("why","text","Why"), P("game","bool","Lost a game")], keywords="jail jailbreak rebel kos kill on sight prisoner", **ev)
+node("jail.on_freekill", "On Freekill", _jc, "Runs when a guard kills a prisoner who wasn't kill on sight.", outputs=[E(), P("guard","player","Guard"), P("victim","player","Prisoner")], keywords="jail jailbreak freekill guard", **ev)
+node("jail.on_lr_start", "On Last Request Start", _jc, "Runs when the last prisoner's duel begins.", outputs=[E(), P("prisoner","player","Prisoner"), P("guard","player","Guard"), P("kind","text","Duel")], keywords="jail jailbreak last request lr duel", **ev)
+node("jail.on_lr_end", "On Last Request End", _jc, "Runs when a last request's duel is over. Winner is nobody when neither won.", outputs=[E(), P("winner","player","Winner"), P("loser","player","Loser"), P("kind","text","Duel")], keywords="jail jailbreak last request lr duel win", **ev)
+node("jail.on_cells", "On Cells Open", _jc, "Runs when the cells open. Player is whoever opened them, or nobody.", outputs=[E(), _pl, P("how","text","How")], keywords="jail jailbreak cells doors open", **ev)
+node("jail.warden", "Get Warden", _jc, "The living warden, or nobody.", outputs=[P("out","player","Warden")], pure=True, keywords="jail jailbreak warden who")
+node("jail.is_rebel", "Is Rebel", _jc, "Is this prisoner kill on sight? No for guards and the dead.", inputs=[_pw], outputs=[P("out","bool","Rebel")], pure=True, keywords="jail jailbreak rebel kos kill on sight")
+node("jail.order", "Give Order", _jc, "Gives the prisoners an order as the warden's, opening the cells first when it needs them open. Position is where for Go to, Race and Red light (unwired: where the warden looks). Given is no with no round going, during a last request, or with no warden (Open the cells and Freeday work without one).",
+     inputs=[X, P("pos","vector","Position",optional=True)], outputs=[E(), P("done","bool","Given")], params=[prm("order","Order","choice","freeday",choices=[["open","Open the cells"],["freeday","Freeday"],["stay","Stay"],["follow","Follow the warden"],["goto","Go to"],["race","Race"],["box","Boxing"],["simon","Simon Says"],["redlight","Red light, green light"],["react","Last to react"],["hide","Hide and seek"],["none","Cancel the order"]])], keywords="jail jailbreak order warden command open cells freeday game")
+node("race.on_start", "On Race Start", _rc, "Runs when the race starts.", outputs=[E(), P("laps","number","Laps"), P("checkpoints","number","Checkpoints")], keywords="race racing kart start go", **ev)
+node("race.on_checkpoint", "On Checkpoint Passed", _rc, "Runs when a racer goes through their next checkpoint.", outputs=[E(), _pl, P("number","number","Checkpoint")], keywords="race racing kart checkpoint", **ev)
+node("race.on_lap", "On Lap Done", _rc, "Runs when a racer finishes a lap (the last one too).", outputs=[E(), _pl, P("lap","number","Lap")], keywords="race racing kart lap", **ev)
+node("race.on_finish", "On Race Finish", _rc, "Runs when a racer crosses the finish line.", outputs=[E(), _pl, P("place","number","Place"), P("secs","number","Seconds")], keywords="race racing kart finish place win time", **ev)
+node("race.on_end", "On Race Over", _rc, "Runs when the race is over. Winner is nobody when no one finished.", outputs=[E(), P("player","player","Winner")], keywords="race racing kart end over winner", **ev)
+node("race.place", "Get Race Place", _rc, "A racer's place, the lap they're on and the checkpoints they've passed on it. 0 when they aren't racing.", inputs=[_pw], outputs=[P("out","number","Place"), P("lap","number","Lap"), P("checkpoint","number","Checkpoints")], pure=True, keywords="race racing kart place position lap checkpoint standing")
+node("ze.on_first", "On First Zombie", _zc, "Runs for each first zombie as the infection starts.", outputs=[E(), P("player","player","Zombie")], keywords="zombie escape ze first infection start", **ev)
+node("ze.on_infected", "On Infected", _zc, "Runs when a zombie infects a human. Not for the first zombies or ones coming back.", outputs=[E(), _pl, P("attacker","player","Infected by")], keywords="zombie escape ze infect bite", **ev)
+node("ze.on_button", "On Human Pressed Button", _zc, "Runs when a human presses one of the map's buttons: calling the ride, opening a door.", outputs=[E(), _pl, P("button","entity","Button")], keywords="zombie escape ze ride called lift button door", **ev)
+node("ze.on_escape", "On Escape Opened", _zc, "Runs when the map's end goes off and nobody comes back any more. Player is whoever set it off, or nobody.", outputs=[E(), _pl], keywords="zombie escape ze end nuke ride", **ev)
+node("ze.on_escaped", "On Escaped", _zc, "Runs for each human who got away when the round is won by the escape.", outputs=[E(), _pl], keywords="zombie escape ze escaped win survivor", **ev)
+node("ze.on_end", "On Escape Round Over", _zc, "Runs when a Zombie Escape round ends: who won, and why.", outputs=[E(), P("humans","bool","Humans won"), P("why","text","Why")], keywords="zombie escape ze round result win end", **ev)
+node("ze.is_zombie", "Is Zombie", _zc, "Is this player a living zombie?", inputs=[_pw], outputs=[P("out","bool","Zombie")], pure=True, keywords="zombie escape ze infected human")
+RULES_HELP = {
+    "jail.": "A mode with a Jailbreak node plays by Jailbreak's rules, with its settings, on jail_ and jb_ maps; your nodes add to them.",
+    "race.": "A mode with a Racing node plays by Racing's rules, with its settings, on kart and race maps; your nodes add to them.",
+    "ze.": "A mode with a Zombie Escape node plays by Zombie Escape's rules, with its settings, on ze_ maps (Zombie Plague from the Mods page has to be installed); your nodes add to them."}
+for _c in (_jc, _rc, _zc):
+    if _c not in data["categories"]:
+        data["categories"].append(_c)
+# ==== end powers, map hints, Jailbreak, Racing and Zombie Escape ====
 json.dump(data, open(sys.argv[1], "w"), indent=1, ensure_ascii=False)
 print(len(nodes), "nodes")
 # the node help (X2's node_help.py), remade with the registry
 try:
     import node_help
+    node_help.RULES_HELP.update(RULES_HELP)
     node_help.write(data, sys.argv[1].replace("nodes.json", "nodehelp.json"))
 except ImportError:
     pass

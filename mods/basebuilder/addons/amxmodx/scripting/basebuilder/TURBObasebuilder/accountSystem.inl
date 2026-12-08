@@ -9,10 +9,6 @@ public mainMenuAccount(id){
 	
 	new gText[256];
 	
-	new hidePass[12]; copy(hidePass, sizeof(userPassword[])-1, userPassword[id]);
-	for(new i = 0;  i < strlen(hidePass); i ++){
-		if (i % 3 || i < 2) hidePass[i] = '*';
-	}
 	new hideIp[32]; copy(hideIp, sizeof(userIp[])-1, userIp[id]);
 	for(new i = 0;  i < strlen(hideIp); i ++){
 		if (i % 3 || i < 2) hideIp[i] = '*';
@@ -25,7 +21,7 @@ public mainMenuAccount(id){
 		} else {
 			format(gText, sizeof(gText), "\r[BaseBuilder]\y Account:^n^n\
 						  \dHello\y [\r%s\y]\d, your account's settings are here!^n^n\
-						  \y%s^t^t\dYour SID:\r %s^n\y%s^t^t\dYour IP:\r %s^n\y%s^t^t\dYour password:\r %s", userName[id], symbolsCustom[SYMBOL_DR_ARROW], userSid[id],symbolsCustom[SYMBOL_DR_ARROW], hideIp, symbolsCustom[SYMBOL_DR_ARROW],  hidePass);
+						  \y%s^t^t\dYour SID:\r %s^n\y%s^t^t\dYour IP:\r %s", userName[id], symbolsCustom[SYMBOL_DR_ARROW], userSid[id],symbolsCustom[SYMBOL_DR_ARROW], hideIp);
 		}
 	}
 	new menu = menu_create(gText, "mainMenuAccount_2");
@@ -104,6 +100,18 @@ public mainMenuAccount_2(id, menu, item){
 }
 public readPassword(id){		
 	
+	if(!userLoaded[id]){
+		chatPrint(id, PREFIX_NORMAL, "Your account isn't loaded yet, try again" );
+		return PLUGIN_HANDLED;
+	}
+	// (a try a second)
+	static Float:lastTry[33];
+	if(0.0 <= get_gametime() - lastTry[id] < 1.0){
+		chatPrint(id, PREFIX_NORMAL, "Wait a second and try again" );
+		return PLUGIN_HANDLED;
+	}
+	lastTry[id] = get_gametime();
+	
 	new szArg[32];
 
 	read_argv(1, szArg, sizeof(szArg) - 1);
@@ -121,7 +129,7 @@ public readPassword(id){
 		return PLUGIN_HANDLED;
 	}
 	if (!userLogged[id] && strlen(userPassword[id]) > 1){
-		if( equal(szArg, userPassword[id]) ){
+		if( pwCheck(szArg, userPassword[id]) ){
 			userLogged[id]=true;			
 			
 			logBB(id, LOG_ACCOUNT, "succes", "logged in");
@@ -135,12 +143,19 @@ public readPassword(id){
 			chatPrint(id, PREFIX_NORMAL, "Wrong password!" );
 		}
 	} else {
+		new hash[PW_SIZE];
+		if(!pwMake(szArg, hash, charsmax(hash))){
+			chatPrint(id, PREFIX_NORMAL, "Your password couldn't be set, try again" );
+			return PLUGIN_HANDLED;
+		}
 		userLogged[id]=true;	
 		chatPrint(id, PREFIX_NORMAL, "Your password is set" );		
 
 		logBB(id, LOG_ACCOUNT, "change", "set a password");
 		
-		copy(userPassword[id], sizeof(userPassword[]) - 1, szArg);
+		copy(userPassword[id], sizeof(userPassword[]) - 1, hash);
+		userPasswordSave[id] = true;
+		saveStatsSql(id, 1);
 		mainMenuAccount(id);
 	}
 	

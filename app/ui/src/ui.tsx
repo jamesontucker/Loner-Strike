@@ -241,10 +241,10 @@ export class PageBoundary extends Component<{ children: ReactNode }, { failed: b
 /** `check` (with a text box): runs on OK with what was typed; a sentence back keeps the dialog
  *  open with that error under the field and the text kept (`busy` is the button's label meanwhile,
  *  e.g. "Renaming…"). */
-type AskOpts = { ok?: string; danger?: boolean; check?: (answer: string) => Promise<string | null | undefined> | string | null | undefined; busy?: string };
+type AskOpts = { /** a third way: done first, then a yes (false: it couldn't, and the question stays) */ save?: { label: string; busy: string; failed: string; run: () => Promise<boolean> }; ok?: string; danger?: boolean; check?: (answer: string) => Promise<string | null | undefined> | string | null | undefined; busy?: string };
 /** A text box under the question (optional unless `required`). */
 type AskInput = { label: string; placeholder?: string; max?: number; value?: string };
-type Ask = { text: string; ok: string; danger: boolean; input?: AskInput; check?: AskOpts["check"]; busy?: string; done: (answer: string | null) => void };
+type Ask = { save?: AskOpts["save"]; text: string; ok: string; danger: boolean; input?: AskInput; check?: AskOpts["check"]; busy?: string; done: (answer: string | null) => void };
 type AskFns = {
   ask: (text: string, opts?: AskOpts) => Promise<boolean>;
   askText: (text: string, input: AskInput, opts?: AskOpts) => Promise<string | null>;
@@ -261,15 +261,17 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
   const [typed, setTyped] = useState("");
   const [askError, setAskError] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
+  const [saving, setSaving] = useState(false);
   const open = useCallback(
     (text: string, opts: AskOpts | undefined, input?: AskInput) =>
       new Promise<string | null>((resolve) => {
         setTyped(input?.value ?? "");
         setAskError(null);
         setChecking(false);
+        setSaving(false);
         setQ((old) => {
           old?.done(null);
-          return { text, ok: opts?.ok ?? tr("common:actions.ok"), danger: !!opts?.danger, input, check: opts?.check, busy: opts?.busy, done: resolve };
+          return { text, ok: opts?.ok ?? tr("common:actions.ok"), danger: !!opts?.danger, input, check: opts?.check, busy: opts?.busy, save: opts?.save, done: resolve };
         });
       }),
     [],
@@ -300,7 +302,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
     <AskCtx.Provider value={fns}>
       {children}
       {q && (
-        <Sheet className="sheet ask" role="alertdialog" label={q.ok} describedBy="ask-text" onClose={() => close(false)}>
+        <Sheet className="sheet ask" role="alertdialog" label={q.ok} describedBy="ask-text" onClose={saving ? undefined : () => close(false)}>
           <form
             onSubmit={async (e) => {
               e.preventDefault();
@@ -343,9 +345,14 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
                 )}
               </label>
             )}
+            {q.save && askError && (
+              <p className="ask-error" role="alert">
+                {askError}
+              </p>
+            )}
             <div className="row ask-buttons">
-              <button type="button" className="btn" autoFocus={q.danger && !q.input} onClick={() => close(false)}>{tr("common:actions.cancel")}</button>
-              <button type="submit" className={`btn ${q.danger ? "danger strong" : "primary"}`} autoFocus={!q.danger && !q.input} disabled={checking} aria-busy={checking || undefined}>
+              <button type="button" className="btn" disabled={saving} autoFocus={q.danger && !q.input && !q.save} onClick={() => close(false)}>{tr("common:actions.cancel")}</button>
+              <button type="submit" className={`btn ${q.danger ? (q.save ? "danger" : "danger strong") : "primary"}`} autoFocus={!q.danger && !q.input && !q.save} disabled={checking || saving} aria-busy={checking || undefined}>
                 {checking ? (
                   <>
                     <span className="spinner" aria-hidden="true" /> {q.busy ?? tr("common:working")}
@@ -354,6 +361,31 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
                   q.ok
                 )}
               </button>
+              {q.save && (
+                <button
+                  type="button"
+                  className="btn primary"
+                  autoFocus
+                  disabled={saving}
+                  aria-busy={saving || undefined}
+                  onClick={async () => {
+                    setSaving(true);
+                    setAskError(null);
+                    const ok = await q.save!.run().catch(() => false);
+                    setSaving(false);
+                    if (ok) close(true);
+                    else setAskError(q.save!.failed);
+                  }}
+                >
+                  {saving ? (
+                    <>
+                      <span className="spinner" aria-hidden="true" /> {q.save.busy}
+                    </>
+                  ) : (
+                    q.save.label
+                  )}
+                </button>
+              )}
             </div>
           </form>
         </Sheet>

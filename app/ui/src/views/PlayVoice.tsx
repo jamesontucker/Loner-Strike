@@ -1,21 +1,23 @@
 // Bot voice commands in your own game (playvoice.rs): the app hears the host's microphone while
-// the game hosts a map from Play (the game's own server has no voice feed). Under AI Conversation
-// on the Bots page, and on its own before a game runs. Off, Always on or Push to talk; the key for
+// the game hosts a map from Play (the game's own server has no voice feed). First on the Bots
+// page's AI & voice tab. Off, Always on or Push to talk; the key for
 // push to talk (the game's own voice key unless another is picked); the microphone with its level;
 // what it heard. The computer only: the microphone is this computer's.
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { getJsonAt, ON_COMPUTER_ONLY, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import { Info, Segmented, useConfirm, useToast } from "../ui";
 import { serverText, tr, type Vars } from "../i18n";
-import { ModelLine, Progress, size, type Line } from "./SmarterChat";
+import { queryClient } from "../queries";
+import { usePlayVoice, VOICE_KEY } from "./BotTalk";
+import { size, type Line } from "./SmarterChat";
 import { DocsLink } from "./DocsLink";
 import { VoiceChoice, type VoiceChoiceInfo } from "./VoiceChoice";
 import { keyFromCode, keyLabel, MOUSE } from "./tools/playercfg/catalog";
 import "./PlayVoice.css";
 
 type Mode = "off" | "always" | "ptt";
-type Status = {
+export type Status = {
   mode: Mode;
   /** the push-to-talk key in use, the one picked ("" for the voice key), and the game's voice key */
   key: string;
@@ -57,8 +59,8 @@ const replyError = (r: Reply) => (typeof r.error === "string" ? r.error : "");
 
 function statusLine(st: Status, saving: boolean): Line {
   if (saving) return { text: tr("misc:voice.saving"), tone: "", spin: true };
+  if (st.installing) return { text: tr("misc:voice.installingPct", { pct: Math.round(st.progress * 100), size: size(st.model_bytes) }), tone: "", spin: true };
   if (st.mode === "off") return { text: tr("misc:voice.off"), tone: "" };
-  if (st.installing) return { text: tr("misc:voice.turnsOnAfter"), tone: "", spin: true };
   if (!st.installed) return { text: st.install_error ? serverText({ error: st.install_error }) : tx("needsModels"), tone: "err" };
   if (st.silent) return { text: st.mac ? tx("silentMac") : tx("silentWindows"), tone: "err" };
   if (st.error) return { text: tx("notWorking", { reason: serverText(st.error) }), tone: "err" };
@@ -106,35 +108,50 @@ function KeyPick({ value, onPick }: { value: string; onPick: (k: string) => void
   );
 }
 
-function PlayVoiceBlock() {
+function Frame({ children }: { children: ReactNode }) {
+  return (
+    <section className="settings-group talk-block play-voice" aria-label={tx("use")}>
+      <h3>
+        {tx("use")} <DocsLink to="voice-play" what={tx("use")} />
+      </h3>
+      <p className="muted small-note">
+        {tx("note")} <Info text={tx("privacy")} />
+      </p>
+      {children}
+    </section>
+  );
+}
+
+/** Voice for your own game: its controls at the computer (the microphone is its), else where it works. */
+export function PlayVoice() {
+  const { data: st, isError } = usePlayVoice(2000);
+  return (
+    <Frame>
+      {!ON_THIS_COMPUTER ? (
+        <p className="muted">{ON_COMPUTER_ONLY}</p>
+      ) : !st ? (
+        isError ? <p className="muted">{tr("misc:voice.unreachable")}</p> : <div className="panel talk-loading"><p className="muted">{tr("bots:smartChat.loading")}</p></div>
+      ) : !st.supported || !st.program ? (
+        <p className="muted">{st.supported ? tx("noProgram") : tx("unsupported")}</p>
+      ) : (
+        <Controls st={st} />
+      )}
+    </Frame>
+  );
+}
+
+function Controls({ st }: { st: Status }) {
   const toast = useToast();
   const ask = useConfirm();
   const { run, busy } = useActions();
-  const [st, setSt] = useState<Status | null>(null);
   const [mics, setMics] = useState<Mic[]>([]);
   const [testing, setTesting] = useState(false);
+  // the language and speech model: folded once set up (not while you watch it finish)
+  const [unfold] = useState(!st.installed);
   const saving = busy("playvoice:save");
-
-  const load = useCallback(async () => {
-    const r = await getJsonAt<Status>("/api/playvoice", null).catch(() => null);
-    if (r && r.mode) setSt(r);
-  }, []);
   // faster while there's a level to show
-  const fast = useRef(false);
-  fast.current = !!st && (st.running || st.metering || testing || st.installing);
-  useEffect(() => {
-    let t = 0;
-    let live = true;
-    const tick = async () => {
-      if (!document.hidden) await load();
-      if (live) t = window.setTimeout(tick, fast.current ? 250 : 2000);
-    };
-    tick();
-    return () => {
-      live = false;
-      window.clearTimeout(t);
-    };
-  }, [load]);
+  usePlayVoice(testing || st.running || st.metering || st.installing ? 250 : 2000);
+  const load = useCallback(() => void queryClient.invalidateQueries({ queryKey: VOICE_KEY }), []);
   const loadMics = useCallback(() => {
     getJsonAt<{ mics: Mic[] }>("/api/playvoice/mics", null)
       .then((r) => setMics(r.mics ?? []))
@@ -151,39 +168,22 @@ function PlayVoiceBlock() {
       clearInterval(t);
       post("/api/playvoice/meter", { stop: true });
     };
-  }, [testing, st?.mic]);
+  }, [testing, st.mic]);
   // (voice starting takes the microphone over from the test)
   useEffect(() => {
-    if (st?.running) setTesting(false);
-  }, [st?.running]);
+    if (st.running) setTesting(false);
+  }, [st.running]);
 
   const save = (body: Partial<Pick<Status, "mode" | "mic" | "asked">> & { key?: string }) =>
     run("playvoice:save", async () => {
       const r = await post("/api/playvoice", body);
       if (replyError(r)) toast(serverText(r), true);
-      else if (r.mode) setSt(r as Status);
+      else if (r.mode) {
+        // (an answer already on its way is from before the change)
+        await queryClient.cancelQueries({ queryKey: VOICE_KEY });
+        queryClient.setQueryData(VOICE_KEY, r);
+      }
     }, tr("misc:voice.saving"));
-
-  if (!st) return null;
-
-  const head = (
-    <div className="sc-sub-head">
-      <h4>
-        {tr("misc:voice.title")} <DocsLink to="voice-play" what={tr("misc:voice.title")} />
-      </h4>
-      <p className="muted small-note">
-        {tx("note")} <Info text={tx("privacy")} />
-      </p>
-    </div>
-  );
-  if (!st.supported || !st.program) {
-    return (
-      <section className="sc-embedded play-voice">
-        {head}
-        <p className="muted">{st.supported ? tx("noProgram") : tx("unsupported")}</p>
-      </section>
-    );
-  }
 
   const pickMode = async (m: string) => {
     const mode = m as Mode;
@@ -207,111 +207,91 @@ function PlayVoiceBlock() {
   const showLevel = st.running || testing;
   const defaultMic = mics.find((m) => m.default)?.name;
 
+  const note = testing && !st.running ? (st.silent ? (st.mac ? tx("silentMac") : tx("silentWindows")) : tx("testNote")) : `${tx("hostOnly")} ${tx("stays")}`;
+
   return (
-    <section className="sc-embedded play-voice">
-      {head}
-      <div className="panel stack-tight ai-conv">
-        <div className="row between setting-line pv-row pv-head">
-          <div>
-            <b>{tx("use")}</b>
-            <p className={`sc-status ${status.tone}`} aria-live="polite">
-              {status.spin && <span className="spinner" aria-hidden="true" />}
-              {listening && status.tone !== "err" && <span className={`pv-light${st.talking ? " talk" : ""}`} aria-hidden="true" />}
-              {status.text}
-            </p>
-          </div>
-          <Segmented
-            label={tx("use")}
-            current={st.mode}
-            disabled={saving}
-            onPick={pickMode}
-            options={[
-              ["off", tx("off")],
-              ["always", tx("always")],
-              ["ptt", tx("ptt")],
-            ] as const}
-          />
+    <div className="panel stack-tight ai-conv">
+      <div className="row between setting-line pv-row pv-head talk-head">
+        <div>
+          <b>{tr("misc:voice.title")}</b>
+          <p className={`sc-status ${status.tone}`} aria-live="polite">
+            {status.spin && <span className="spinner" aria-hidden="true" />}
+            {listening && status.tone !== "err" && <span className={`pv-light${st.talking ? " talk" : ""}`} aria-hidden="true" />}
+            {status.text}
+          </p>
         </div>
+        <Segmented
+          label={tx("use")}
+          current={st.mode}
+          disabled={saving}
+          onPick={pickMode}
+          options={[
+            ["off", tx("off")],
+            ["always", tx("always")],
+            ["ptt", tx("ptt")],
+          ] as const}
+        />
+        {st.installing && <progress className="talk-bar" max={100} value={Math.round(st.progress * 100)} aria-label={status.text} />}
+      </div>
 
-        {(!st.installed || st.installing) && (
-          <ModelLine name={tr("misc:voice.models")} bytes={st.model_bytes}>
-            {st.installing && <Progress percent={Math.round(st.progress * 100)} text={tr("misc:voice.installingPct", { pct: Math.round(st.progress * 100), size: size(st.model_bytes) })} />}
-            <p className="muted small-note">{tr("misc:voice.sharedNote")}</p>
-          </ModelLine>
-        )}
+      <div className="row between setting-line pv-row">
+        <div>
+          <b>{tx("key")}</b>
+          <p className="muted small-note">
+            {st.key === st.voice_key ? tx("keyIsVoice") : tx("keyOther", { key: keyLabel(st.voice_key) })} {tx("keyWhere")}
+          </p>
+        </div>
+        <div className="row">
+          <KeyPick value={st.key} onPick={(k) => save({ key: k })} />
+          {st.picked_key && st.picked_key !== st.voice_key && (
+            <button type="button" className="btn small ghost" onClick={() => save({ key: "" })}>
+              {tx("useVoiceKey", { key: keyLabel(st.voice_key) })}
+            </button>
+          )}
+        </div>
+      </div>
 
+      <div className="row between setting-line pv-row">
+        <label className="pv-mic">
+          <b>{tx("mic")}</b>
+          <select value={st.mic} disabled={saving} onFocus={loadMics} onChange={(e) => save({ mic: e.target.value })}>
+            <option value="">{defaultMic ? tx("micDefaultNamed", { name: defaultMic }) : tx("micDefault")}</option>
+            {mics.map((m) => (
+              <option key={m.name} value={m.name}>
+                {m.name}
+              </option>
+            ))}
+            {st.mic && !mics.some((m) => m.name === st.mic) && <option value={st.mic}>{tx("micGone", { name: st.mic })}</option>}
+          </select>
+        </label>
+        <div className="row pv-level-box">
+          <div className={`pv-meter${showLevel ? "" : " idle"}`} role="meter" aria-label={tx("level")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={showLevel ? level : 0}>
+            <span style={{ width: `${showLevel ? level : 0}%` }} />
+          </div>
+          {/* (while voice runs the level is live: the button keeps its place) */}
+          <button type="button" className={`btn small${st.running ? " pv-hold" : ""}`} aria-pressed={testing} onClick={() => setTesting((t) => !t)}>
+            {testing ? tx("stopTest") : tx("test")}
+          </button>
+        </div>
+      </div>
+
+      {/* (one line, there before anything is heard, so nothing under it moves) */}
+      <p className="pv-heard" aria-live="polite">
+        <span className="muted">{tx("heard")}</span> {on && st.heard.length > 0 ? [...st.heard].reverse().map((h, i) => <span key={`${i}-${h}`} className="pv-said">“{h}”</span>) : <span className="muted">{tr("agents:nothingYet")}</span>}
+      </p>
+
+      <details className="advanced" open={unfold}>
+        <summary>{tx("languageAndModel")}</summary>
         <VoiceChoice choice={st.choice} onChange={load} disabled={saving} />
-
-        {st.mode === "ptt" && (
-          <div className="row between setting-line pv-row">
-            <div>
-              <b>{tx("key")}</b>
-              <p className="muted small-note">
-                {st.key === st.voice_key ? tx("keyIsVoice") : tx("keyOther", { key: keyLabel(st.voice_key) })} {tx("keyWhere")}
-              </p>
-            </div>
-            <div className="row">
-              <KeyPick value={st.key} onPick={(k) => save({ key: k })} />
-              {st.picked_key && st.picked_key !== st.voice_key && (
-                <button type="button" className="btn small ghost" onClick={() => save({ key: "" })}>
-                  {tx("useVoiceKey", { key: keyLabel(st.voice_key) })}
-                </button>
-              )}
-            </div>
-          </div>
-        )}
-
-        <div className="row between setting-line pv-row">
-          <label className="pv-mic">
-            <b>{tx("mic")}</b>
-            <select value={st.mic} disabled={saving} onFocus={loadMics} onChange={(e) => save({ mic: e.target.value })}>
-              <option value="">{defaultMic ? tx("micDefaultNamed", { name: defaultMic }) : tx("micDefault")}</option>
-              {mics.map((m) => (
-                <option key={m.name} value={m.name}>
-                  {m.name}
-                </option>
-              ))}
-              {st.mic && !mics.some((m) => m.name === st.mic) && <option value={st.mic}>{tx("micGone", { name: st.mic })}</option>}
-            </select>
-          </label>
-          <div className="row pv-level-box">
-            <div className={`pv-meter${showLevel ? "" : " idle"}`} role="meter" aria-label={tx("level")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={showLevel ? level : 0}>
-              <span style={{ width: `${showLevel ? level : 0}%` }} />
-            </div>
-            {!st.running && (
-              <button type="button" className="btn small" aria-pressed={testing} onClick={() => setTesting((t) => !t)}>
-                {testing ? tx("stopTest") : tx("test")}
-              </button>
-            )}
-          </div>
-        </div>
-        {testing && !st.running && <p className="muted small-note">{st.silent ? (st.mac ? tx("silentMac") : tx("silentWindows")) : tx("testNote")}</p>}
-
-        {on && st.heard.length > 0 && (
-          <div className="pv-heard" aria-live="polite">
-            <span className="muted">{tx("heard")}</span>
-            <ul>
-              {[...st.heard].reverse().map((h, i) => (
-                <li key={`${i}-${h}`}>“{h}”</li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <p className="muted small-note">{tr("misc:voice.sharedNote")}</p>
         {on && st.log.length > 0 && (
           <details className="advanced">
             <summary>{tr("misc:voice.heard")}</summary>
             <pre className="console small">{st.log.join("\n")}</pre>
           </details>
         )}
-        <p className="muted small-note">
-          {tx("hostOnly")} {tx("stays")}
-        </p>
-      </div>
-    </section>
+      </details>
+      <p className="muted small-note pv-note">{note}</p>
+    </div>
   );
-}
-
-/** Bot voice commands for your own game: on the computer only (the microphone is its). */
-export function PlayVoice() {
-  return ON_THIS_COMPUTER ? <PlayVoiceBlock /> : null;
 }

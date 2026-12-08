@@ -3,7 +3,7 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNav, useDirty, useSaveOnQuit } from "../../../store";
+import { useDirty, useSaveOnQuit } from "../../../store";
 import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts"; // 1.2
 import { Banner, Info, LoadError, useConfirm, useToast } from "../../../ui";
 import { Loading, Row, Rows } from "../common";
@@ -12,6 +12,7 @@ import { errorText, useBusy } from "../common/api";
 import { resetWaves, saveWaves, wavesStatus, type WaveRow, type WaveSet } from "./creaturesApi";
 import { serverText, tr, Trans, type Vars } from "../../../i18n";
 import { modeName as shownMode } from "../../../gameText";
+import { useLeaveFor } from "../common/shell";
 const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 
 const COLOURS = ["#c9b458", "#8c9a6a", "#d9774b", "#7aa6c2", "#b07cc6", "#6fbf8e", "#e0a85a", "#a0a0a0", "#c46a6a", "#5f8fd6", "#9fbf4a", "#d68fb8", "#4fb3b3", "#b89a6a", "#8a7ad6", "#d6c24f"];
@@ -42,9 +43,9 @@ export function WavesTab({ game }: { game: string }) {
   const toast = useToast();
   const ask = useConfirm();
   const qc = useQueryClient();
-  const go = useNav((s) => s.go);
   const { working, run } = useBusy();
   const st = useQuery({ queryKey: ["tools", "creatures", "waves"], queryFn: ({ signal }) => wavesStatus(signal) });
+  const leaveFor = useLeaveFor();
   const [mode, setMode] = useState("laststand");
   const [other, setOther] = useState("");
   const [w, setW] = useState<WaveSet | null>(null);
@@ -333,12 +334,13 @@ export function WavesTab({ game }: { game: string }) {
       <div className="panel">
         <h4 className="cs-sub">{tx("come")}</h4>
         <p className="muted cs-hint">{tx("wavesComeWaveSpawners")}</p>
-        <button type="button" className="btn" onClick={() => go("tools", "editor:components")}>
+        <button type="button" className="btn" onClick={() => void leaveFor("editor:components")}>
           {tx("placeMap")}
         </button>
       </div>
 
       <ActionBar
+        saveKey
         dirty={dirty || (!saved && !!w.mode)}
         errors={problems.length}
         working={working}

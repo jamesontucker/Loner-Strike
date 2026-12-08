@@ -529,7 +529,9 @@ new stuck[33];
 
 new bool:userLogged[33];
 new bool:userLoaded[33];
-new userPassword[33][12];
+new userPassword[33][PW_SIZE];
+new bool:userPasswordSave[33];	// set or cleared since it was loaded
+new bool:passwordConvert;		// the backup is there: plain passwords can be converted
 
 	/*-*\
 --| ZOMBIE | CT		 |

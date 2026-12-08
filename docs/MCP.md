@@ -219,7 +219,7 @@ With changes on, any single console line goes and is logged, but `quit`, `exit`,
   check change); `compile/install` (asks), `compile/logs` (read), `compile/logs/open` (asks),
   `compile/playtest-log` (change).
 
-## Tools (205)
+## Tools (207)
 R = read (works with changes off). C = needs Allow changes (edits to the open map or draft are undoable).
 A = needs Allow changes and may ask the person.
 
@@ -231,6 +231,7 @@ A = needs Allow changes and may ask the person.
 | Map simulator (was "health check") | `health_options`, `health_progress`, `health_reports`, `health_report` (R: with `perf`, the brain's frame times and costliest sections); `health_cancel` (C); `health_start` (A: a hidden server for about 6 minutes, heavy on the CPU) |
 | Mode balance tester | `balance_reports` (R); `balance_start` (A: several runs at each skill); progress and stop: `health_progress`, `health_cancel` |
 | Map hints | `hints_read` (R); `hints_save`, `hints_import` (A) |
+| Tactics (plans for a map's bots) | `tactics_read` (R); `tactics_save` (A) |
 | Game settings | `settings_list` (R); `settings_set` (C: saved or live) |
 | Weapon Studio (weapons, items, power-ups) | `weapon_list`, `weapon_read`, `weapon_schema` (every key, effect kind, behavior, trigger and cap), `weapon_visualize` (spread points, timeline, damage and shots to kill, projectile path), `weapon_check_file`, `weapon_servers`, `weapon_share_check`, `weapon_balance_result` (kills, K/D, time to kill, win share per weapon) (R); `weapon_save` (one weapon, the others kept), `weapon_test_fire` (C); `weapon_delete`, `weapon_send`, `weapon_balance` (a custom weapon against stock ones with bots, on a hidden server) (A). A weapon's logic graph is a Studio graph: the `studio_*` tools |
 | Class Studio (player classes) | `class_list` (with the schema: ranges, choices, ability keys, triggers, behaviors), `class_read`, `class_check` (with the player-model check), `class_viz` (speed, effective health, jump, knockback against stock and the other classes; the 60 s ability timeline), `class_modes`, `class_servers` (R); `class_create`, `class_update` (one class, the others kept), `class_try`, `class_set_modes` (C); `class_delete`, `class_send` (A). Publishing is done in the app |
@@ -311,6 +312,12 @@ every category, the new ones included: Colors and Files.
 `lsw:<name>` (that's how sharing a mode knows to bring the weapon); `player.give_weapon` gives one. They do nothing
 (and their yes/no output says no) where the plugin isn't running, and `bot.say` is limited to a line per bot every
 1.5 s and about one a second overall.
+
+**Powers, map hints and built-in rules in a graph.** `power.apply` / `power.clear` / `power.has` put Class Studio's
+timed effects on a player (they need no classes). `hint.nearest` / `hint.random` / `hint.all` read the map's hints
+(`hints_read`) as positions. A graph with a `jail.`, `race.` or `ze.` node plays by Jailbreak's, Racing's or Zombie
+Escape's rules: compiling it loads that mode's plugins and settings with the graph's own. One of the three at a time.
+For a menu behind the mode's own chat word, wire `event.chat_command` into `wpn.menu` or `cls.menu`.
 
 Bot people, the crosshair and config builder, the community browser, the project panel, GetMore / GameBanana, add-ons, sounds, voice, AI Conversation, admins, lists, extras, scrims, the
 server browser, backups, map copy and nav learning are all reachable through `app_call`. Use
@@ -515,7 +522,7 @@ Any other client: `http://127.0.0.1:<port>/mcp` (Streamable HTTP), with the head
    - Turn the setting off: it should fail to connect.
    - With the HTTP setup and a wrong token you should get 401, "Wrong or missing token…".
    - Restart Loner-Strike: the stdio setup should still connect, with no change to the config.
-2. **List tools.** In Claude Code, run `/mcp` and pick loner-strike. You should see 205 tools, 10 resources
+2. **List tools.** In Claude Code, run `/mcp` and pick loner-strike. You should see 207 tools, 10 resources
    and 5 prompts.
 3. **Read a map.** Ask: "Use loner-strike to tell me about de_dust2: its spawns, nav and whether bots know
    it". The agent should call `map_info`, `map_nav_summary` and `map_knowledge`. Settings > AI agents >

@@ -272,6 +272,11 @@ pub fn needed_files(f: &Finder, hl: &Path, m: &LocalMap) -> (Vec<(String, PathBu
     if let Some(p) = f.find(&maps_dir, &rel).or_else(|| f.find(&hl.join(&m.game).join("maps"), &rel)) {
         have.push((format!("maps/{}.lsh", m.name), p));
     }
+    // and the plans made for it (tools/tactics.rs): the game's own maps folder first, as there
+    let rel = format!("{}.lsp", m.name);
+    if let Some(p) = f.find(&hl.join(&m.game).join("maps"), &rel).or_else(|| f.find(&maps_dir, &rel)) {
+        have.push((format!("maps/{}.lsp", m.name), p));
+    }
     // the game's folder and what it downloaded (a downloaded map's files are there)
     let mut dirs: Vec<PathBuf> = vec![hl.join(&m.game), hl.join(format!("{}_downloads", m.game))];
     if m.game != "cstrike" {

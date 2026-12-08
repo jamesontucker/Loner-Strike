@@ -111,6 +111,7 @@
 #include <sockets>
 // regex (optional, for gm_ai_model's banned-word filter): without it the trained model stays off
 #include <regex>
+#include <ls_jail>
 
 // gm_community: true for chat that never shows (muted player, filtered out)
 native gm_chat_blocked(id, const text[])
@@ -187,6 +188,10 @@ new Float:g_GlanceAt[33]                    // a bot last glanced at someone tal
 #define TASK_EVENTS 9540                    // reading the brain's events                    // a glance a moment after the line starts (+ bot)
 new bool:g_BotFun                   // gm_botfun is running (bf_danger)
 new bool:g_Fork                     // Loner-Strike's game DLL (ls_bot)
+// Jailbreak (the end of this file): a line's orders, and the bot it's said to (g_JailTo: that one answers)
+#define JAIL_MAX 4
+new g_JO[JAIL_MAX], g_JPlace[JAIL_MAX], g_JFlags[JAIL_MAX], g_JWho[JAIL_MAX], g_JNot[JAIL_MAX], g_JSecs
+new bool:g_JailMode, g_JailTo
 new bool:g_MatchMode, bool:g_ClassicMode, bool:g_SteeredMode   // from the mode's id
 new g_pPersonality                  // gm_personality (gm_humanbots), 0 if it isn't there
 new g_CfgDir[128]
@@ -448,6 +453,13 @@ new g_WarmedFor[33][400], g_WarmNext
 #define MODEL_SLOTS clamp(get_pcvar_num(g_pAiSlots), 1, 32)
 #define TASK_WARM 2100000
 new g_HumanMsg[128]                 // what the person typed, as they typed it
+new g_LineLang                      // the language the line was said in (understand): 0 English
+new g_LastOrder[33][128], Float:g_LastOrderAt[33]
+// Whether a line is read strictly: the order model is there for what's said oddly, so anything doubtful is
+// left to it. Loose (the default) is for when nobody else will: a line the model isn't asked about, or that
+// it gave no answer to. gm_orders_strict 0 or 1 keeps it one way, for tests
+new bool:g_OrdersStrict, g_pStrict
+new g_ParseId                           // whose line is being read
 new g_HeardMsg[192]                 // the same as the rest reads it: lowercase, in English (understand, normalize)
 // (round 3) a line to a bot that was still answering someone: it waits for that bot (one per person)
 #define TASK_DEFER 8830
@@ -802,10 +814,12 @@ public plugin_init()
 	register_srvcmd("gm_botchat_filter", "cmd_filter")
 	register_srvcmd("gm_botchat_selftest", "cmd_selftest")
 	register_srvcmd("gm_botchat_parse", "cmd_parse")
+	register_srvcmd("gm_botchat_jail", "cmd_jail")
 	register_srvcmd("gm_botchat_names", "cmd_names")
 	register_srvcmd("gm_botchat_langs", "cmd_langs")
 	// (testing only, the bot simulation: with 1, a bot can stand in for the person asking)
 	g_pAskTest = register_cvar("gm_botchat_test", "0")
+	g_pStrict = register_cvar("gm_orders_strict", "-1")
 	// the app sets it to "127.0.0.1:port" while its model is ready, "" when not
 	g_pAiUrl = get_cvar_pointer("gm_ai_url")
 	if (!g_pAiUrl)
@@ -893,6 +907,9 @@ public plugin_init()
 	g_Flags = TrieCreate()
 	g_PlaceAt = TrieCreate()
 	g_PlaceWord = TrieCreate()
+	places_load()
+	set_task(3.0, "task_places_sites")
+	register_srvcmd("gm_botchat_places", "cmd_places")
 	load_lines()
 }
 
@@ -1178,6 +1195,7 @@ public plugin_cfg()
 	for (new i = 0; i < sizeof STEERED; i++)
 		if (equal(mode, STEERED[i]))
 			g_SteeredMode = true
+	g_JailMode = bool:equal(mode, "jailbreak")
 	// Tour of Duty missions keep their designed bots
 	new pass[64], team[8]
 	get_cvar_string("sv_password", pass, charsmax(pass))
@@ -1724,11 +1742,18 @@ detect_lang(id, const low[], const folded[])
 // in another language; the language it was in
 understand(id, msg[], len)
 {
+	g_LineLang = understand_read(id, msg, len)
+	return g_LineLang
+}
+
+understand_read(id, msg[], len)
+{
 	utf8_lower(msg, len)
 	new folded[192]
 	copy(folded, charsmax(folded), msg)
 	utf8_fold(folded, charsmax(folded))
-	new l = detect_lang(id, msg, folded)
+	// ("simon" is Spanish for yes)
+	new l = contain(folded, "simon say") != -1 ? 0 : detect_lang(id, msg, folded)
 	if (lang_latin(l))
 		copy(msg, len, folded)
 	// (Greek asks with ";" - and the Greek question mark, U+037E)
@@ -3241,6 +3266,9 @@ chat_gate(const section[], const text[], bool:own, bool:team)
 {
 	// (Game Mode Studio's Bot Say: the mode's author picked all or team chat)
 	if (equal(section, "mode_say"))
+		return team ? GATE_TEAM : GATE_ALL
+	// (Jailbreak: the sides talk to each other, and where anyone is is no secret)
+	if (g_JailMode && !equal(section, "callout", 7) && !equal(section, "ghost"))
 		return team ? GATE_TEAM : GATE_ALL
 	return gate_rule(equal(section, "callout", 7) || equal(section, "ghost"), bool:equal(section, "r_where"),
 		tells_place(text) || tells_spot(text), own, team, !teams_off(), callouts_ok())
@@ -4962,7 +4990,11 @@ public ev_newround()
 	}
 	g_RoundNo++
 	for (new i = 1; i <= MaxClients; i++)
+	{
 		req_clear(i)
+		casual_release(i)
+	}
+	strat_round()
 	set_task(0.5, "task_start_money")
 	// a match: half-time (everyone's on the other side now) or overtime (everyone has $10000)
 	if (match_like() && !teams_off())
@@ -5028,6 +5060,7 @@ public task_more_small()
 
 public ev_death()
 {
+	casual_death()
 	new killer = read_data(1), victim = read_data(2), hs = read_data(3)
 	new weapon[24]
 	read_data(4, weapon, charsmax(weapon))
@@ -5337,8 +5370,12 @@ public ev_location()
 		{
 			new Float:o[3]
 			pev(id, pev_origin, o)
-			TrieSetArray(g_PlaceAt, g_Place[id], o, 3)
-			place_words(g_Place[id])
+			// (the nav's own middle of it is better than its edge)
+			if (!TrieKeyExists(g_PlaceAt, g_Place[id]))
+			{
+				TrieSetArray(g_PlaceAt, g_Place[id], o, 3)
+				place_words(g_Place[id])
+			}
 			place_learned(g_Place[id], o)
 		}
 	}
@@ -7692,7 +7729,7 @@ bool:factual(const section[])
 	static const FACTS[][] = { "r_money", "r_gun", "r_hp", "r_kills", "r_armor", "r_left", "r_whereme", "r_mate_", "r_whohas", "r_req_", "r_kys", "r_dead", "r_sure", "r_where_unknown", "drop_", "r_whokilled",
 		// (what came of an order: the bot's doing it, so the model mustn't say it isn't - "no crazy. just play")
 		"r_crazy_", "r_fake_go", "r_util_", "r_buy", "r_info_", "r_trade_go", "r_teach_", "r_pile_", "r_race_", "r_seek_", "r_duel_", "r_favor_", "r_play_", "r_doing_", "r_fol_", "r_rate", "r_nade_",
-		"r_plant", "r_givebomb", "r_bomb_come", "r_bomb_almost", "r_bomb_notme", "r_bomb_none" }
+		"r_plant", "r_givebomb", "r_bomb_come", "r_bomb_almost", "r_bomb_notme", "r_bomb_none", "jbw_", "jb_" }
 	for (new i = 0; i < sizeof FACTS; i++)
 		if (equal(section, FACTS[i], strlen(FACTS[i])))
 			return true
@@ -8143,7 +8180,7 @@ bool:site_named(const c[], const letter[])
 // Where "go ..." is about, if anywhere
 bool:goto_target(const c[], &arg, place[], plen)
 {
-	static const VERBS[][] = { "go", "rush", "push", "come", "hit", "take", "head", "move", "run", "all", "everyone",
+	static const VERBS[][] = { "attack", "try", "switch", "get", "hold", "watch", "storm", "hop", "swing", "crash", "flood", "swarm", "go", "rush", "push", "come", "hit", "take", "head", "move", "run", "all", "everyone",
 		"everybody", "to", "cover", "check", "lets", "stack", "retake", "defend", "split", "execute", "exec", "walk", "sneak", "rest", "others" }
 	// ("b b b", "bbb" said alone is a call too)
 	new bool:alone = phrase_is(c, "b b") || phrase_is(c, "b b b") || phrase_is(c, "a a a")
@@ -8159,7 +8196,7 @@ bool:goto_target(const c[], &arg, place[], plen)
 		arg = SPOT_MID
 	else if (word_in(c, "bombsite") || word_in(c, "bomb site") || word_in(c, "the site") || word_in(c, "bomb spot"))
 		arg = SPOT_SITE
-	else if (word_in(c, "there") || word_in(c, "that way"))
+	else if (word_in(c, "there") || word_in(c, "that way") || word_in(c, "where im looking") || word_in(c, "where im aiming") || word_in(c, "where i look") || word_in(c, "where i aim"))
 		arg = SPOT_THERE
 	else if (word_in(c, "hostages") || word_in(c, "hostage") || word_in(c, "hosties") || word_in(c, "hostys"))
 		arg = SPOT_HOST
@@ -8182,13 +8219,20 @@ bool:goto_target(const c[], &arg, place[], plen)
 		if (!k)
 			break
 		formatex(two, charsmax(two), "%s %s", prev, word)
+		// ("the back", not "go back")
+		new bool:plain = plain_word(word) && !equal(prev, "the") && !equal(prev, "to")
+		if ((prev[0] && place_alias(g_ParseId, two, place, plen)) || (k >= 3 && !plain && !(k == 5 && equal(word, "short") && word_in(c, "short on")) && place_alias(g_ParseId, word, place, plen)))
+		{
+			arg = SPOT_PLACE
+			return true
+		}
 		if (prev[0] && TrieKeyExists(g_PlaceAt, two))
 		{
 			copy(place, plen, two)
 			arg = SPOT_PLACE
 			return true
 		}
-		if (k >= 3 && TrieKeyExists(g_PlaceAt, word))
+		if (k >= 3 && !plain && TrieKeyExists(g_PlaceAt, word))
 		{
 			copy(place, plen, word)
 			arg = SPOT_PLACE
@@ -8196,7 +8240,7 @@ bool:goto_target(const c[], &arg, place[], plen)
 		}
 		// (a word only one place has: "long" for "long a", "tunnels" for "upper tunnels")
 		new full[32]
-		if (k >= 3 && TrieGetString(g_PlaceWord, word, full, charsmax(full)) && full[0])
+		if (k >= 3 && !plain && TrieGetString(g_PlaceWord, word, full, charsmax(full)) && full[0])
 		{
 			copy(place, plen, full)
 			arg = SPOT_PLACE
@@ -8219,6 +8263,8 @@ bool:info_said(id, const c[], &arg, place[], plen)
 	// (in freeze time nobody's seen anyone: "two a, three b" is who goes where)
 	if (contain(c, "?") != -1 || g_Freeze)
 		return false
+	if (count_words(c) > 8 || word_in(c, "short one") || word_in(c, "not"))
+		return false
 	static const ASKS[][] = { "where", "wheres", "how", "who", "whos", "what", "whats", "is it", "are they", "did" }
 	if (any_in(c, ASKS, sizeof ASKS))
 		return false
@@ -8231,6 +8277,9 @@ bool:info_said(id, const c[], &arg, place[], plen)
 	// (hurt: about them, "one b he is low"; not "im low at b", about themself)
 	static const HURT[][] = { "low", "lit", "tagged", "hurt", "one shot" }
 	new bool:self = word_in(c, "im") || word_in(c, "i am")
+	// ("im at bomb site b": where they are)
+	if (self && !any_in(c, NUM, sizeof NUM) && !word_in(c, "they"))
+		return false
 	new bool:themw = any_in(c, THEM, sizeof THEM) || (!self && any_in(c, HURT, sizeof HURT))
 	// how many: the first number said, and whether a place or an enemy word comes right after
 	// it ("two long", "one b", "2 awpers")
@@ -8274,7 +8323,7 @@ bool:info_said(id, const c[], &arg, place[], plen)
 	if (!them && g_BombPlanted && (word_in(c, "bomb") || word_in(c, "planted") || word_in(c, "its") || word_in(c, "c4")))
 		them = true
 	// (a CT's "rush b": the Ts are rushing it; not "lets rush", "we rush")
-	if (!them && get_user_team(id) == 2 && word_in(c, "rush") && !word_in(c, "lets") && !word_in(c, "we") && !word_in(c, "go"))
+	if (!them && get_user_team(id) == 2 && word_in(c, "rush") && !word_in(c, "lets") && !word_in(c, "we") && !word_in(c, "go") && !crowd_words(c) && !word_in(c, "you"))
 		them = true
 	if (!them)
 		return false
@@ -8474,10 +8523,13 @@ buy_call(const c[])
 	// ("save me", "save him": a player asking for help, not a save round)
 	if (word_in(c, "me") || word_in(c, "us") || word_in(c, "him") || word_in(c, "her") || word_in(c, "them"))
 		return -1
+	static const NOBUY[][] = { "no buy", "dont buy", "dont buy anything", "nobody buy", "no one buy", "were broke", "full save" }
+	if (any_in(c, NOBUY, sizeof NOBUY) && count_words(c) <= 5)
+		return 1
 	static const SAVE[][] = { "eco", "lets eco", "full eco", "eco round", "we eco", "save", "lets save", "save round", "we save",
 		"save this round", "full save", "everyone save", "eco this round" }
 	static const FORCE[][] = { "force", "force buy", "lets force", "forcebuy", "we force", "everyone force", "force this round" }
-	static const BUY[][] = { "full buy", "buy up", "everyone buy", "buy guns", "buy rifles", "lets buy", "we buy", "buy everything",
+	static const BUY[][] = { "full buy", "buy up", "everyone buy", "buy guns", "buy rifles", "lets buy", "we buy", "buy everything", "buy all", "lets buy up", "buy it all",
 		"buy this round", "full buy this round" }
 	for (new i = 0; i < sizeof FORCE; i++)
 		if (phrase_is(c, FORCE[i]) || lead_word(c, "force"))
@@ -8486,7 +8538,7 @@ buy_call(const c[])
 		if (phrase_is(c, BUY[i]) || (word_in(c, BUY[i]) && i < 3))
 			return 0
 	for (new i = 0; i < sizeof SAVE; i++)
-		if (phrase_is(c, SAVE[i]) || (word_in(c, SAVE[i]) && (lead_word(c, "eco") || lead_word(c, "save") || lead_word(c, "lets"))))
+		if (phrase_is(c, SAVE[i]) || (count_words(c) <= 4 && !word_in(c, "champion") && word_in(c, SAVE[i]) && (lead_word(c, "eco") || lead_word(c, "save") || lead_word(c, "lets"))))
 			return 1
 	return -1
 }
@@ -9259,7 +9311,9 @@ Float:util_heard(id, to, packed, const place[], Float:extra)
 		pev(id, pev_origin, ho)
 	else
 		ho = at
-	if (to && is_user_alive(to) && get_user_team(to) == t && user_has_weapon(to, csw))
+	// (one already throwing something else has its hands full: another's)
+	new Float:now = get_gametime()
+	if (to && is_user_alive(to) && get_user_team(to) == t && user_has_weapon(to, csw) && (g_UtUntil[to] <= now || g_UtKind[to] == kind))
 		bot = to
 	else
 		bot = util_thrower(id, kind, ho)
@@ -9274,6 +9328,8 @@ Float:util_heard(id, to, packed, const place[], Float:extra)
 				break
 			done[nd++] = b
 			nade_want(b, 1 << (kind - 1))
+			if ((g_UtUntil[b] > now && g_UtKind[b] != kind) || (g_NadeFor[b] && g_NadeKind[b] != kind))
+				continue
 			// nobody has one, and this one can buy it now: it does, and throws it
 			// (too late to shop, on Always and not in a match: paid for all the same, and in its hands)
 			if (!bot && found && !nade_can_buy(b) && !match_like() && !g_Freeze && cs_get_user_money(b) >= 300)
@@ -9837,13 +9893,51 @@ bool:crazy_asked(const c[])
 	return any_in(c, WHAT, sizeof WHAT)
 }
 
+bool:has_digit(const c[])
+{
+	for (new i = 0; c[i]; i++)
+		if (isdigit(c[i]))
+			return true
+	return false
+}
+
 // Which grenade a clause is about: 1 flash, 2 smoke, 3 HE (0 none)
 nade_word(const c[])
 {
-	static const F[][] = { "flash", "flashes", "flashbang", "flashbangs", "flash bang", "flash bangs", "flashing" }
+	static const F[][] = { "blind", "flash", "flashes", "flashbang", "flashbangs", "flash bang", "flash bangs", "flashing" }
 	static const SM[][] = { "smoke", "smokes", "smoke grenade", "smoke grenades" }
 	static const H[][] = { "nade", "nades", "grenade", "grenades", "frag", "he nade", "hegrenade" }
 	return any_in(c, F, sizeof F) ? 1 : any_in(c, SM, sizeof SM) ? 2 : any_in(c, H, sizeof H) ? 3 : 0
+}
+
+// Talk, not an order: their own plans ("im heading to b", "id rather not"), a thing or a story ("that
+// spray made me...", "what a hero", "rushing b worked so well"), something that isn't so ("they are not all b")
+bool:only_talk(const c[])
+{
+	static const MINE[][] = { "im heading", "im going", "im rotating", "im gonna", "im coming", "im pushing", "im a", "im an", "im the", "im just", "im not", "ill plant", "ill take that", "ill do", "ill be", "ill hold", "ill go", "id rather", "i would rather", "id love", "i almost",
+		"i just", "i was", "i used", "i had", "i once", "i think i", "i might", "i love", "i hate", "i like", "i guess", "i always", "i never", "i dont", "ive been", "i saw", "my spray", "my flash was", "my smoke was", "made me" }
+	if (any_in(c, MINE, sizeof MINE) && !word_in(c, "i dont care") && !word_in(c, "go alone") && !word_in(c, "with me") && !word_in(c, "i just need") && !word_in(c, "i just want"))
+		return true
+	static const STORY[][] = { "there we go", "here we go", "doesnt help", "want to talk", "no hit", "because", "worked", "been", "hilarious", "dirty", "was clean", "without me", "irl", "in real life", "what a", "used to", "would have", "should have been", "could have", "last time", "reminds me", "so funny", "conclusions",
+		"on the call", "illegal", "lmao remember", "back in", "champion", "guy irl", "rather not", "not all", "are not", "is not", "your spray on", "the spray on", "this spray", "that spray", "nice one", "that plant", "nice plant", "nice spray" }
+	if (any_in(c, STORY, sizeof STORY))
+		return true
+	// ("was that your smoke", "did you guys do a conga")
+	// about somebody else, or what somebody said: told, not ordered ("he told me to go b", "my brother keeps
+	// saying come home", "why did you follow me"). What's about an enemy here is a callout or who to go for
+	static const SAID[][] = { "told me", "told you", "told him", "told her", "told them", "tells me", "telling me", "asked me", "said to", "he said", "she said", "they said", "says to", "i said to", "keeps saying", "tried to", "wanted to", "had to", "going to be", "kept" }
+	if (any_in(c, SAID, sizeof SAID) && !word_in(c, "simon says"))
+		return true
+	static const WHOSE[][] = { "my brother", "my sister", "my mom", "my dad", "my wife", "my girlfriend", "my boyfriend", "my friend", "my buddy", "my boss", "my dog", "my cat", "my kid", "my son", "my daughter", "my roommate", "she", "shes" }
+	if (any_in(c, WHOSE, sizeof WHOSE) || (lead_word(c, "why") && !word_in(c, "why dont")))
+		return true
+	static const ASKED[][] = { "was", "were", "did", "does", "had", "has", "isnt", "wasnt", "didnt" }
+	new first[16]
+	copyc(first, charsmax(first), c, ' ')
+	for (new i = 0; i < sizeof ASKED; i++)
+		if (equal(first, ASKED[i]))
+			return !word_in(c, "they") && !word_in(c, "bomb")
+	return false
 }
 
 // Fillers and politeness off the front and back, articles out: "alright guys i need you to throw your
@@ -9854,8 +9948,12 @@ order_plain(const c[], out[], len)
 		"guys", "you guys", "everybody", "everyone", "all of you", "you all", "team", "boys", "someone", "somebody", "anyone", "anybody", "one of you",
 		"come on", "cmon", "common", "please", "can", "could", "will", "would", "can you", "could you", "i need", "i want", "i need you", "i want you", "i need you to",
 		"we need to", "we need", "we should", "we have to", "lets", "let us", "you", "you need to", "you have to", "you should", "you got to", "you gotta", "you better", "you can",
-		"to", "go ahead", "try", "try to", "just", "maybe", "how about", "dude", "bro", "man", "immediately", "quickly", "quick", "hurry" }
-	static const TAIL[][] = { "please", "now", "right now", "immediately", "already", "for me", "guys", "man", "bro", "dude", "ok", "everybody", "everyone", "quick", "quickly", "then", "will you", "would you", "or something" }
+		"to", "go ahead", "try", "try to", "just", "maybe", "how about", "dude", "bro", "man", "immediately", "quickly", "quick", "hurry",
+		"somebody better", "someone better", "you probably", "probably", "can we", "could we", "why dont we", "why dont you", "how about we", "how about you", "i think we should", "i think you should",
+		"want to", "do you want to", "would you", "would you mind", "mind", "id like you to", "i would like you to", "go ahead and", "make sure you", "make sure to", "make sure", "remember to", "dont forget to",
+		"try and", "lets see you", "lets see some", "i want to see you", "i want to see some", "i want to see", "let me see you", "let me see", "start", "keep", "give me a", "give us a", "show me a", "show us a",
+		"do a", "do some", "should", "nah", "no", "actually", "instead", "whoever is closest", "hello", "anyone want to", "real quick" }
+	static const TAIL[][] = { "please", "now", "right now", "immediately", "already", "for me", "guys", "man", "bro", "dude", "ok", "everybody", "everyone", "quick", "quickly", "then", "will you", "would you", "or something", "real quick", "a bit", "a little", "for a sec", "for a second", "again", "instead", "this time", "this round", "people", "boys", "you guys", "will ya", "or what", "right here", "already man" }
 	static const MID[][] = { "the", "an", "some", "your", "that", "this", "these", "those", "my", "our", "really", "just", "any" }
 	copy(out, len, c)
 	for (new i = 0; out[i]; i++)
@@ -9943,17 +10041,18 @@ new const LOOSE[][][] =
 	{ "take,pull,get,use,switch,bring,hold,equip,knife,whip", "knife,knive", "fight" },
 	{ "stop,cease,quit,hold", "shoot,fire,firing,spraying", "" },
 	{ "reload", "", "" },
-	{ "follow,trail,tail,shadow,accompany,escort", "me,us,behind", "" },
+	{ "knive,knife", "out", "" },
+	{ "follow,trail,tail,shadow,accompany,escort,join", "me,us,behind,", "" },
 	{ "cover,guard,protect,support", "me,us,back", "while" },
-	{ "stay,stick,come,walk,move,roll,run", "with,behind", "" },
-	{ "come,get,run,walk,move,return,back", "here,me,closer", "away" },
-	{ "stay,wait,stand,hold,stop,freeze,remain", "here,there,still,put,position,spot,place", "" },
+	{ "stay,stick,come,walk,move,roll,run,hang,go,tag", "with,behind,along,close", "" },
+	{ "come,get,run,walk,move,return,back,bring,meet,rally,gather,hurry", "here,me,closer", "away" },
+	{ "stay,wait,stand,hold,stop,freeze,remain,hang,chill,camp,post,sit,park,keep,lock", "here,there,still,put,position,spot,place,down", "with" },
 	{ "freeze,halt", "", "" },
 	{ "form,make,start,do,get", "conga,single", "" },
 	{ "form,make,get,stand,line,queue", "line,up,row", "down" },
 	{ "circle,orbit,surround", "me,around,us", "" },
 	{ "dance,boogie,twerk,groove", "", "" },
-	{ "jump,hop,leap,bounce", "", "down" },
+	{ "jump,hop,leap,bounce", "", "out" },
 	{ "crouch,duck,squat,teabag", "", "" },
 	{ "bow,kneel,worship,salute", "", "" },
 	{ "look,face,stare,watch", "me", "" },
@@ -9966,12 +10065,20 @@ new const LOOSE[][][] =
 	{ "spray,paint,draw", "logo,wall,here,there,tag", "down" },
 	{ "hide", "seek", "" }
 }
-new const LOOSE_IT[] = { I_DOIT, I_DOIT, I_DOIT, I_DOIT, I_DOIT, I_DOIT, I_CRAZY, I_DOIT, I_DOIT, I_DOIT, I_FOLLOW, I_FOLLOW, I_FOLLOW, I_COME, I_HOLD, I_HOLD,
+new const LOOSE_IT[] = { I_DOIT, I_DOIT, I_DOIT, I_DOIT, I_DOIT, I_DOIT, I_CRAZY, I_DOIT, I_DOIT, I_DOIT, I_DOIT, I_FOLLOW, I_FOLLOW, I_FOLLOW, I_COME, I_HOLD, I_HOLD,
 	I_CONGA, I_LINEUP, I_CIRCLE, I_DANCE, I_JUMP, I_CROUCH, I_BOW, I_LOOK, I_SAYHI, I_BOOST, I_DUEL, I_RACE, I_GIVEBOMB, I_PLANT, I_SPRAY, I_HIDESEEK }
-new const LOOSE_ARG[] = { DO_SKY, DO_UP, DO_DOWN, DO_TOSS, DO_SPIN, DO_SPIN, CRAZY_KNIFE, DO_KNIFE, DO_CEASE, DO_RELOAD, 0, 0, 0, 0, 0, 0,
+new const LOOSE_ARG[] = { DO_SKY, DO_UP, DO_DOWN, DO_TOSS, DO_SPIN, DO_SPIN, CRAZY_KNIFE, DO_KNIFE, DO_CEASE, DO_RELOAD, DO_KNIFE, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
 // (the first ten: read before the phrases, which would take "shoot at the sky" for where they aim)
-#define LOOSE_FIRST 10
+#define LOOSE_FIRST 11
+
+bool:ing_first(const c[])
+{
+	new l
+	while (isalpha(c[l]))
+		l++
+	return l > 5 && equal(c[l - 3], "ing", 3)
+}
 
 loose_intent(const plain[], &arg, bool:early)
 {
@@ -9979,6 +10086,9 @@ loose_intent(const plain[], &arg, bool:early)
 		return I_NONE
 	for (new r = early ? 0 : LOOSE_FIRST; r < (early ? LOOSE_FIRST : sizeof LOOSE); r++)
 	{
+		// ("dropping the bomb in mid" is what someone did)
+		if (LOOSE[r][1][0] && ing_first(plain))
+			continue
 		if (!list_in(plain, LOOSE[r][0], 1) || (LOOSE[r][1][0] && !list_in(plain, LOOSE[r][1], 0)))
 			continue
 		if (LOOSE[r][2][0] && word_in(plain, LOOSE[r][2]))
@@ -10001,12 +10111,508 @@ loose_intent(const plain[], &arg, bool:early)
 	return I_NONE
 }
 
-// A clause as an order or a question
+// ---- how much of a line an order explains ------------------------------------------------------
+// The words orders are made of, and the ones that say nothing either way. A clause read as an order when
+// most of what it says isn't in the order ("hold the remote", "nobody's gonna believe i hit that") isn't one
+
+new const LEX_ORDER[][] = {
+	"1 2 3 4 5 after again ahead aim air ak alive all alone along anchor angle armor around attack attention awp awps b back backup backwards bail bait barrel before behind bhop blind",
+	"blocking bodyguard bodyguards bomb bombsite boogie boost bot bots bow box bring broke buy buying by c4 call camp camping carry carrying cash cat catwalk celebrate chat check chill",
+	"chuck circle circles clear climb close clutch come coming conga contact control cool copy corner count cover covering craziness crazy crossfire crouch crouching dance dancing",
+	"deagle default defuse defusing die dies disco do dont door doors down draw drop duck duel dumb eco enemies enemy enough entertain equip escort everybody everyone execute exit extra",
+	"eye eyes face fake fall far fast faster fight file fire first five flank flanks flash flashbang flashes flashlight flashlights flip floor follow following force forget fork four",
+	"frag frags free freeze front full funny gather get gimme give go goes going grab green grenade grenades ground group guard gun guns guys half hand hang head health hello helmet",
+	"help here hi hide him hit hold holding hook hop hostage hostages hp hurry hurt imitate insane join jump jumping keep kevlar kill kills kit knife knives ladies last lead leader",
+	"leave left lend let lift light lights line listen lit lob lock logo long look looking loud low lower lurk m4 many march mark meet mid middle mimic mind mine minute minutes mirror",
+	"money moonwalk move moves moving mp5 mvp nade nades near need never next nobody noise now nuts nvm once one other out over pace paint park party pass past peek pick picks pile",
+	"pistol pistols pit plan plant planted planting plants play playing point pop position post president protect pull push pushing put pyramid quick quickly quiet quietly race rally",
+	"ramp rate ready red refrag regroup relax reload rest retake retreat rich rifle right ring roast room rotate roulette round row run running rush rushing safe salute save saving say",
+	"scout seconds see seek seen shoot shooting short shot shotgun shut side signal silencer silent silly simon single sit site sites six sky slow slowly smg smoke smokes sneak solo",
+	"something space spare spawn spin split spot spotted spray spread sprint squat stack stairs stand statue statues stay stick stop storm strat stunt stupid support surprise survive",
+	"swap swarm swing switch tag take talk talking tbag teabag teach that them then there this three through throw throwing till time together toss tower trade trick try tunnel tunnels",
+	"turn twerk two until up upper use vest vip wait waiting walk walking wall walls want watch watching wave way weapon weird what when where while wild window with word yet",
+	"each other done spam human form spin circle orbit takes kongatime konga congaline armour defuser kits teammate base house market halt freeze cease" }
+new const LEX_FILL[][] = {
+	"a about alley already alright alrighty also am an and any anybody anyone apartments apps aps arch are as ass asses asshole assholes at back bad badly balcony banana barrels bastard",
+	"bastards be better bit bitch bitches boss both boxes boys bridge bro buddy butt can car cave cmon coming common conn connector could courtyard cross crowding ct cunt dammit damn",
+	"dawg die dies does dude dumbass else em even fam fellas for forget from fuck fucked fucking garage gift gonna goose got graveyard had haha hall hallway has have he heaven hell her",
+	"hey hideandseek his homie how hut i idiot idiots if ill im in into is it its just kinda kitchen ladder lads lets library like little lobby location lol loser losers made make makes",
+	"man market mate maybe me might more moron morons much my needs nevermind noob noobs of off oh ok okay on only onto or our own pal palace people pillar plat platform please pls plz",
+	"poor position probably quad quickly quit radio real really retard retards right roll roof sec second secret sewers she shit shop should silo sir skin skins so some somebody someone",
+	"soon sort spot squeaky stairwell still street sweetheart t team than thank thanks the their theres these they thing things think those to today too truck u uh um updown wheres whats whos guy us van",
+	"vents very wanna wants was we well were which who why will would xbox y ya yall yard yeah yes yo you your youre yours yourself",
+	"away along across against somewhere anywhere everywhere everything anything whatever whenever wherever anymore enough us straight round make sure show each beside under inside outside",
+	"top bottom big whole entire actually basically instead almost ever myself possible immediately asap super job favor chance mind able good fine gotta lemme em till gonna wont yourselves",
+	"ourselves themselves same another extra best most least many few lot lots bunch every once twice last first second third start starting begin keep keeps try trying remember noise scoot" }
+
+new Trie:g_Lex
+new bool:g_ExplThing                      // ... and whether it's to do with something that isn't an order's ("drop the act")
+new g_ExplUsed, g_ExplAll                 // the last line read: meaningful words its orders explain, and all of them
+
+lex_load()
+{
+	if (g_Lex)
+		return
+	g_Lex = TrieCreate()
+	new word[24], rest[200]
+	for (new i = 0; i < sizeof LEX_FILL; i++)
+	{
+		copy(rest, charsmax(rest), LEX_FILL[i])
+		while (rest[0])
+		{
+			strtok2(rest, word, charsmax(word), rest, charsmax(rest), ' ', TRIM_FULL)
+			TrieSetCell(g_Lex, word, 2)
+		}
+	}
+	for (new i = 0; i < sizeof LEX_ORDER; i++)
+	{
+		copy(rest, charsmax(rest), LEX_ORDER[i])
+		while (rest[0])
+		{
+			strtok2(rest, word, charsmax(word), rest, charsmax(rest), ' ', TRIM_FULL)
+			TrieSetCell(g_Lex, word, 1)
+		}
+	}
+}
+
+// The meaningful words in a clause, and how many are an order's: its verbs and things, places, names
+words_explained(const c[], &used, &total)
+{
+	lex_load()
+	used = total = 0
+	g_ExplThing = false
+	new last[24], prev[24]
+	new word[24], kind, parts[4][24], full[4]
+	for (new i = 0; c[i]; )
+	{
+		while (c[i] && !isalnum(c[i]) && (c[i] & 0xFF) < 0x80)
+			i++
+		new k
+		while (c[i] && (isalnum(c[i]) || c[i] == 39 || (c[i] & 0xFF) >= 0x80))
+		{
+			if (k < 23 && c[i] != 39)
+				word[k++] = c[i]
+			i++
+		}
+		word[k] = 0
+		if (!k)
+			break
+		copy(prev, charsmax(prev), last)
+		copy(last, charsmax(last), word)
+		if (!TrieGetCell(g_Lex, word, kind))
+			kind = 0
+		// (shoots, jumped)
+		if (!kind && k > 4 && word[k - 1] == 's')
+		{
+			word[k - 1] = 0
+			if (!TrieGetCell(g_Lex, word, kind))
+				kind = 0
+			word[k - 1] = 's'
+		}
+		if (kind == 2)
+			continue
+		total++
+		if (kind == 1 || isdigit(word[0]) || TrieKeyExists(g_PlaceAt, word) || TrieGetString(g_PlaceWord, word, full, charsmax(full)))
+		{
+			used++
+			continue
+		}
+		new had = used
+		for (new b = 1; b <= MaxClients; b++)
+		{
+			if (!is_user_connected(b))
+				continue
+			new n = name_parts(b, parts, 4), p
+			for (p = 0; p < n; p++)
+				if (strlen(parts[p]) >= 3 && (equal(parts[p], word) || (k >= 4 && one_off(word, parts[p]))))
+					break
+			if (p < n)
+			{
+				used++
+				break
+			}
+		}
+		static const OF[][] = { "the", "a", "an", "your", "my", "his", "some" }
+		for (new o = 0; o < sizeof OF && had == used; o++)
+			if (equal(prev, OF[o]))
+				g_ExplThing = true
+	}
+}
+
+// Said to do it to something no order's about
+bool:strange_thing(const c[])
+{
+	new used, total
+	words_explained(c, used, total)
+	return g_ExplThing
+}
+
+// Every word of it
+bool:all_order(const c[])
+{
+	new used, total
+	words_explained(c, used, total)
+	return used == total
+}
+
+// All of it, but one word in five or more
+bool:all_but(const c[])
+{
+	new used, total
+	words_explained(c, used, total)
+	return total - used <= total / 5
+}
+
+// Enough of it: two thirds (half of a very short one)
+bool:mostly_order(const c[], loose = 2)
+{
+	new used, total
+	words_explained(c, used, total)
+	if (!read_strict())
+		return total < 2 || used * loose >= total
+	return total < 2 || (total == 2 ? used >= 1 : used * 3 >= total * 2)
+}
+
+// For the order model (and anyone else): of the last line read, how many meaningful words its orders
+// explain, of how many. All of them: nothing left to ask about
+public api_explained(&used, &total)
+{
+	used = g_ExplUsed
+	total = g_ExplAll
+}
+
+// Whether a clause is told rather than asked for, from how it starts (past the fillers): about somebody
+// ("he rushes", "that guy holds"), about themself ("ill flash", "i was holding"), about what was or would
+// be, a question that isn't asking for it ("should we go b?"), sarcasm. An order starts with its verb, who
+// it's for, or what they need
+bool:told_not_asked(const c[])
+{
+	if (phrase_is(c, "as you were") || word_in(c, "in trouble") || word_in(c, "past you") || word_in(c, "would be nice") || word_in(c, "would be great") || word_in(c, "would be good") || word_in(c, "ill take the bomb") || word_in(c, "ill carry the bomb") || word_in(c, "let me carry") || word_in(c, "can i have your"))
+		return false
+	// anywhere in it
+	static const ANY[][] = { "should have been", "should have gone", "should have come", "should have held", "should have done", "could have", "would have", "shouldve", "couldve", "wouldve", "should of", "could of", "would of", "used to", "supposed to", "would be", "always", "usually", "every round",
+		"every time", "he goes", "she goes", "they say", "says", "yelled", "types", "typed", "im like", "was like", "keeps", "refuse", "wont", "not going", "not gonna", "no way", "cant even", "want me to", "kidding", "the gun much", "that by", "on point", "come again", "rather", "i were", "twitter", "youtube",
+		"genius", "some more", "one by one", "good girl", "good boy", "the phone", "brb", "dinner", "lol jk", "just kidding", "remember when", "last round", "last game", "last time", "yesterday" }
+	if (any_in(c, ANY, sizeof ANY))
+		return true
+	// in the line it's part of
+	static const LINE[][] = { "no way", "wait for it", "good girl", "good boy", "good dog", "genius", "brb", "dinner", "the phone", "he said", "she said", "they said", "yelled", "he goes", "he says", "she says", "like they say", "my mom", "my dad", "my wife", "my girlfriend", "my kid", "my kids" }
+	if (any_in(g_ParseMsg, LINE, sizeof LINE))
+		return true
+	new lead[16]
+	copyc(lead, charsmax(lead), g_ParseMsg, ' ')
+	replace(lead, charsmax(lead), ",", "")
+	if ((equal(lead, "sure") || equal(lead, "yeah") || equal(lead, "yep") || equal(lead, "wow") || equal(lead, "great") || equal(lead, "brilliant") || equal(lead, "oh")) && (word_in(g_ParseMsg, "again") || word_in(g_ParseMsg, "oh sure") || word_in(g_ParseMsg, "oh great") || word_in(g_ParseMsg, "oh yeah") || word_in(g_ParseMsg, "oh wow")))
+		return true
+	// "was", "were" and the like: how something is or was
+	static const IS[][] = { "was", "were", "wasnt", "werent", "is so", "is the", "is a", "are so", "are the", "is always", "makes", "helps", "would" }
+	new w[8][16], n, i
+	while (c[i] && n < 8)
+	{
+		while (c[i] && !isalnum(c[i]))
+			i++
+		new k
+		while (c[i] && (isalnum(c[i]) || c[i] == 39))
+		{
+			if (k < 15 && c[i] != 39)
+				w[n][k++] = c[i]
+			i++
+		}
+		w[n][k] = 0
+		if (k)
+			n++
+	}
+	static const SKIP[][] = { "ok", "okay", "oh", "so", "well", "alright", "yeah", "yes", "yo", "hey", "man", "dude", "bro", "like", "and", "then", "but", "now", "wait", "lol", "haha", "guys", "honestly", "seriously", "literally", "god", "damn", "um", "uh", "no", "nah", "because", "cause", "cuz" }
+	new s
+	for (new bool:go = true; go && s < n - 1; )
+	{
+		go = false
+		for (new k = 0; k < sizeof SKIP; k++)
+			if (equal(w[s], SKIP[k]))
+			{
+				go = true
+				s++
+				break
+			}
+	}
+	if (s >= n)
+		return false
+	new second[16], third[16]
+	if (s + 1 < n)
+		copy(second, charsmax(second), w[s + 1])
+	if (s + 2 < n)
+		copy(third, charsmax(third), w[s + 2])
+	// sarcasm ("oh great, ...", "yeah just rush mid again", "sure lets all die mid again")
+	new bool:again = word_in(c, "again")
+	if (equal(w[0], "oh") && (equal(w[1], "great") || equal(w[1], "sure") || equal(w[1], "nice") || equal(w[1], "wow") || equal(w[1], "good") || equal(w[1], "wonderful")))
+		return true
+	if (again && (equal(w[0], "yeah") || equal(w[0], "sure") || equal(w[0], "wow") || equal(w[0], "great")))
+		return true
+	// what somebody else does or is
+	static const THEM[][] = { "he", "hes", "hed", "she", "they", "theyre", "theyll", "it", "its", "thats", "that", "this", "theres", "there", "his", "her", "their", "my", "some", "which", "whoever", "people", "every", "in", "at", "back", "when", "if", "since", "first", "im", "id", "ive", "ill", "youre", "youve", "youd",
+		"should", "did", "didnt", "does", "doesnt", "do", "are", "arent", "is", "isnt", "was", "were", "has", "had", "am", "who", "whos", "what", "whats", "where", "wheres", "why", "how", "hows", "which", "love", "thanks", "thank", "gonna", "going", "trying", "lost", "whose", "let", "nobody", "noone", "none", "such", "an", "good", "bad", "insane", "sick", "great", "awesome", "terrible", "nice", "holds", "rushes", "goes", "comes", "sits", "waits", "camps", "jumps", "pushes", "best", "worst", "cool", "another", "amazing", "pretty", "clean", "sounds" }
+	new bool:them
+	for (new k = 0; k < sizeof THEM && !them; k++)
+		them = bool:equal(w[s], THEM[k])
+	if (them)
+	{
+		// (what asks for it all the same: "do you want to come", "how about b", "first go b", "do a dance", "at b hold", "good, go b")
+		if (equal(w[s], "do") && !equal(second, "you") && !equal(second, "they") && !equal(second, "we") && !equal(second, "i"))
+			return false
+		if (equal(w[s], "do") && equal(second, "you") && (equal(third, "want") || equal(third, "wanna") || equal(third, "mind")))
+			return false
+		if ((equal(w[s], "how") || equal(w[s], "what")) && (equal(second, "about") || equal(second, "if")) && !equal(third, "they") && !equal(third, "he"))
+			return false
+		if (equal(w[s], "why") && equal(second, "dont"))
+			return false
+		if ((equal(w[s], "when") || equal(w[s], "if") || equal(w[s], "first") || equal(w[s], "back") || equal(w[s], "at") || equal(w[s], "in") || equal(w[s], "there")) && !word_in(c, "i would"))
+			return any_in(c, IS, sizeof IS) || word_in(c, "he") || word_in(c, "goes") || (equal(w[s], "there") && equal(second, "is"))
+		if (equal(w[s], "it") && equal(second, "can"))
+			return false
+		if (equal(w[s], "let") && (equal(third, "get") || equal(third, "have") || equal(third, "see") || equal(third, "borrow")))
+			return false
+		if (equal(w[s], "nobody") && (equal(second, "move") || equal(second, "shoot") || equal(second, "push") || equal(second, "peek") || equal(second, "plant")))
+			return false
+		if (equal(w[s], "youre") && (word_in(c, "with me") || word_in(c, "on me") || word_in(c, "way") || word_in(c, "blocking") || word_in(c, "free to go")))
+			return false
+		if (equal(w[s], "let") && equal(second, "us"))
+			return false
+		// ("im planting cover me", "ill go in, you flash": theirs, then an order; "im stuck come help")
+		static const ASKS[][] = { "somebody", "someone", "cover me", "follow me", "come with me", "help me", "come help", "back me up", "you flash", "you smoke", "flash for me", "you go", "you hold", "need you", "you plant", "come here" }
+		if ((equal(w[s], "im") || equal(w[s], "ill") || equal(w[s], "theyre") || equal(w[s], "theres") || equal(w[s], "hes")) && any_in(c, ASKS, sizeof ASKS) && !word_in(c, "to"))
+			return false
+		return true
+	}
+	if (word_in(c, "never") && !word_in(c, "never mind"))
+		return true
+	// what's being done ("throwing a flash", "anyone holding b")
+	for (new v = s; v < n && v <= s + 1; v++)
+	{
+		new l = strlen(w[v])
+		if (v > s && !equal(w[s], "anyone") && !equal(w[s], "anybody") && !equal(w[s], "someone") && !equal(w[s], "somebody") && !equal(w[s], "everyone") && !equal(w[s], "you") && !equal(w[s], "we") && !equal(w[s], "guys") && !equal(w[s], "still") && !equal(w[s], "just"))
+			break
+		if (l > 5 && equal(w[v][l - 3], "ing") && !equal(w[v], "nothing") && !equal(w[v], "something") && !equal(w[v], "anything") && !equal(w[v], "everything") && !equal(w[v], "spring") && !equal(w[v], "string"))
+			return true
+	}
+	// themself: "i need", "i want you to", "i could use" ask; the rest tell
+	if (equal(w[s], "i"))
+		return !((equal(second, "think") && (equal(third, "we") || equal(third, "you"))) || equal(second, "say") || equal(second, "need") || (equal(second, "want") && (!equal(third, "to") || word_in(c, "want to see"))) || equal(second, "could") && equal(third, "use") || equal(second, "said") || equal(second, "wanna") && equal(third, "see"))
+			|| (equal(second, "need") && equal(third, "to"))
+	if (equal(w[s], "will") && (equal(second, "it") || equal(second, "he") || equal(second, "they") || equal(second, "i")))
+		return true
+	if (equal(w[s], "can") && ((equal(second, "i") && !equal(third, "get") && !equal(third, "have") && !equal(third, "borrow")) || equal(second, "he") || equal(second, "they")))
+		return true
+	if (equal(w[s], "would") && !equal(second, "you") && !equal(second, "someone") && !equal(second, "somebody") && !equal(second, "anyone"))
+		return true
+	// you, we, everyone and what they did
+	static const ONES[][] = { "you", "u", "we", "everyone", "everybody", "someone", "somebody", "that", "the", "a", "one", "guy" }
+	new bool:ones
+	for (new k = 0; k < sizeof ONES && !ones; k++)
+		ones = bool:equal(w[s], ONES[k])
+	if (ones)
+	{
+		if (any_in(c, IS, sizeof IS))
+			return true
+		static const DID[][] = { "did", "didnt", "went", "came", "held", "had", "never", "cant", "couldnt", "got", "left", "ran", "threw", "lost", "won", "are", "arent", "were", "have", "missed", "always", "just", "shot", "died", "took", "gave", "saw", "knew" }
+		for (new v = s + 1; v < n && v <= s + 2; v++)
+		{
+			new l = strlen(w[v])
+			if (l > 4 && equal(w[v][l - 2], "ed") && !equal(w[v], "need") && !equal(w[v], "speed"))
+				return true
+			for (new k = 0; k < sizeof DID; k++)
+				// ("you just hold here", "you have to go b" ask)
+				if (equal(w[v], DID[k]) && !equal(w[v], "just") && !(equal(w[v], "have") && (equal(w[v - 1], "better") || equal(w[v - 1], "should") || (v + 1 < n && equal(w[v + 1], "to")))) && !(equal(w[v], "left") && v > s + 1) && !(equal(w[v], "got") && v + 1 < n && equal(w[v + 1], "to")))
+					return true
+		}
+		// "a flash drive", "the awp is loud"
+		if ((equal(w[s], "the") && !equal(second, "rest") && !equal(second, "other") && !equal(second, "others") && !equal(second, "bomb") && !equal(second, "bombs")) && (word_in(c, "is") || word_in(c, "are")))
+			return true
+	}
+	// "mid is so dark", "jumping makes you", "bomb was right there"
+	return any_in(c, IS, sizeof IS) && !equal(w[s], "can") && !equal(w[s], "could") && !equal(w[s], "would") && !equal(w[s], "will")
+}
+
+// An order to do something, which something told could be taken for (not a callout, a question, or what's
+// about an enemy or the bomb)
+bool:could_be_told(it, arg, const c[])
+{
+	if (it == I_ROAST || it == I_PRAISE || it == I_NADES)
+		return lead_word(c, "im") || lead_word(c, "ill") || lead_word(c, "i") || lead_word(c, "whose")
+	if (it < I_DROP || it == I_KYS || it == I_WHOHAS || it == I_INFO)
+		return false
+	if (it != I_PLAY)
+		return true
+	switch (arg)
+	{
+		case PL_KILL, PL_KNIFEHIM, PL_GETBOMB, PL_GUARDBOMB, PL_LEAVEBOMB: return lead_word(c, "im") || lead_word(c, "ill") || lead_word(c, "i")
+		case PL_LEAVEHIM, PL_HURT, PL_STOPDEF, PL_CLUTCH, PL_TURN, PL_RATE, PL_SAY, PL_WAITFLASH, PL_WAITGO, PL_STRAT, PL_HOLDFIRE: return false
+	}
+	return true
+}
+
+// The words most often in talk: all of the clause has to be the order
+bool:needs_all(it)
+{
+	return it == I_UTIL || it == I_COME || it == I_HOLD || it == I_DROP || it == I_FOLLOW || it == I_JUMP || it == I_SPRAY || it == I_RELEASE || it == I_SHOOT || it == I_PLAY || it == I_GOTO || it == I_DOIT || it == I_GIVEBOMB || it == I_PLANT
+}
+
+// Whether a word on its own is for the bots: nobody else is on their team, or they were just talking to one
+bool:talking_to_bots(id)
+{
+	new Float:now = get_gametime()
+	if ((g_ThreadBot[id] && now - g_ThreadAt[id] < 20.0) || (g_AskBot[id] && now - g_AskAt[id] < 20.0))
+		return true
+	for (new i = 1; i <= MaxClients; i++)
+		if (i != id && is_user_connected(i) && !is_user_bot(i) && !is_user_hltv(i) && get_user_team(i) == get_user_team(id))
+			return false
+	return true
+}
+
+bool:read_strict()
+{
+	new f = get_pcvar_num(g_pStrict)
+	return f >= 0 ? f > 0 : g_OrdersStrict
+}
+
+// Where the order starts in "im low cover me", "i got the bomb follow me", "theyre b go a": the verb, not
+// one that's part of what they say ("im about to push"), and all of it from there an order (0: none)
+order_after(const c[])
+{
+	static const LEADS[][] = { "i", "im", "ill", "ive", "theyre", "theres", "hes", "were", "its" }
+	static const VERB[][] = { "follow", "come", "go", "rush", "flash", "smoke", "buy", "drop", "throw", "hold", "wait", "plant", "cover", "watch", "stay", "push", "help", "give", "stop", "get" }
+	static const NOT[][] = { "to", "i", "ill", "im", "he", "she", "they", "we", "and", "gonna", "going", "have", "a", "the", "my", "your", "dont", "not", "cant", "will", "would", "could", "should", "always", "never", "just", "like", "goes", "said", "says", "first", "go", "was", "be", "that", "this", "his", "their", "no", "some", "of", "with", "wanna", "will", "did", "didnt", "lets", "let", "then", "ever", "gotta" }
+	new lead[16], bool:ok
+	copyc(lead, charsmax(lead), c, ' ')
+	replace(lead, charsmax(lead), "'", "")
+	for (new i = 0; i < sizeof LEADS; i++)
+		if (equal(lead, LEADS[i]))
+			ok = true
+	if (!ok)
+		return 0
+	for (new i = 3; c[i]; i++)
+	{
+		if (c[i - 1] != ' ')
+			continue
+		new v
+		for (v = 0; v < sizeof VERB; v++)
+			if (equal(c[i], VERB[v], strlen(VERB[v])) && c[i + strlen(VERB[v])] == ' ')
+				break
+		if (v == sizeof VERB)
+			continue
+		new prev[24], s = i - 1
+		while (s > 0 && c[s - 1] != ' ')
+			s--
+		copy(prev, min(i - 1 - s, charsmax(prev)), c[s])
+		replace(prev, charsmax(prev), "'", "")
+		for (new k = 0; k < sizeof NOT; k++)
+			if (equal(prev, NOT[k]))
+				return 0
+		return all_order(c[i]) && count_words(c[i]) >= 2 ? i : 0
+	}
+	return 0
+}
+
+// A plan or a split, as the order it is
+bool:plan_said(const c[], out[], len)
+{
+	static const WE[][] = { "we're ", "we re ", "we are " , "were " }
+	static const GO[][] = { "going ", "hitting ", "taking ", "rushing ", "pushing ", "doing ", "heading to ", "attacking " }
+	if (contain(c, "?") == -1 && !word_in(c, "not") && !word_in(c, "when") && !word_in(c, "to"))
+		for (new i = 0; i < sizeof WE; i++)
+			if (equal(c, WE[i], strlen(WE[i])))
+				for (new k = 0; k < sizeof GO; k++)
+					if (equal(c[strlen(WE[i])], GO[k], strlen(GO[k])))
+					{
+						formatex(out, len, "lets go %s", c[strlen(WE[i]) + strlen(GO[k])])
+						return true
+					}
+	// ("take them b", "all five b", "you two take mid", "can we get one guy b", "gimme two on a")
+	static const LEAD[][] = { "all five ", "all 5 ", "all four ", "take em ", "take them ", "you two take ", "you 2 take ", "can we get one guy on ", "can we get one guy ", "can we get one ", "can we get two on ", "can we get two ", "gimme two on ", "gimme one on ", "give me two on ", "give me one on ", "i need two on ", "i need one on ", "lets get two on " }
+	static const AS[][] = { "everyone go ", "everyone go ", "everyone go ", "lets go ", "lets go ", "two of you go ", "two of you go ", "one of you go ", "one of you go ", "one of you go ", "two of you go ", "two of you go ", "two of you go ", "one of you go ", "two of you go ", "one of you go ", "two of you go ", "one of you go ", "two of you go " }
+	for (new i = 0; i < sizeof LEAD; i++)
+		if (equal(c, LEAD[i], strlen(LEAD[i])) && (equal(c[strlen(LEAD[i])], "a", 1) || equal(c[strlen(LEAD[i])], "b", 1) || equal(c[strlen(LEAD[i])], "mid", 3) || equal(c[strlen(LEAD[i])], "long", 4) || equal(c[strlen(LEAD[i])], "short", 5)) && count_words(c[strlen(LEAD[i])]) <= 2)
+		{
+			formatex(out, len, "%s%s", AS[i], c[strlen(LEAD[i])])
+			return true
+		}
+	static const NUM[][] = { "one", "two", "three", "four", "1", "2", "3", "4" }
+	new from = equal(c, "send ", 5) ? 5 : 0, to = contain(c, " to ")
+	if (to < 0 || word_in(c, "they") || word_in(c, "down to"))
+		return false
+	for (new i = 0; i < sizeof NUM; i++)
+	{
+		new l = strlen(NUM[i])
+		if (!equal(c[from], NUM[i], l) || c[from + l] != ' ')
+			continue
+		new mid[32]
+		copy(mid, min(max(to - from - l, 0), charsmax(mid)), c[from + l])
+		trim(mid)
+		if (mid[0] && !equal(mid, "guys") && !equal(mid, "men") && !equal(mid, "man") && !equal(mid, "of you") && !equal(mid, "people") && !equal(mid, "bots"))
+			return false
+		formatex(out, len, "%s of you go %s", NUM[i], c[to + 4])
+		return true
+	}
+	return false
+}
+
+// A clause as an order or a question, when it's mostly that. What's said in another language is put in
+// English only where it's known, so it isn't measured
 clause_intent(id, const c[], &arg, place[], plen)
+{
+	// ("why dont you follow me", "why dont we rush b")
+	static const WHY[][] = { "why dont you ", "why dont we ", "why dont u ", "why don't you ", "why don't we " }
+	if (!g_LineLang)
+		for (new i = 0; i < sizeof WHY; i++)
+			if (equal(c, WHY[i], strlen(WHY[i])))
+			{
+				new asked[128]
+				formatex(asked, charsmax(asked), "%s%s", contain(WHY[i], " we ") != -1 ? "lets " : "", c[strlen(WHY[i])])
+				return clause_intent(id, asked, arg, place, plen)
+			}
+	// ("were going b", "we are hitting a": all of them; "send two to a", "two guys to b": so many)
+	new again[128]
+	if (!g_LineLang && plan_said(c, again, charsmax(again)))
+		return clause_intent(id, again, arg, place, plen)
+	new it = clause_read(id, c, arg, place, plen)
+	if (it && !g_LineLang && could_be_told(it, arg, c) && !read_strict() && told_not_asked(c))
+	{
+		new tail = order_after(c)
+		if (tail > 0)
+			return clause_intent(id, c[tail], arg, place, plen)
+	}
+	if (it && !g_LineLang && could_be_told(it, arg, c) && (told_not_asked(c) || (read_strict() ? needs_all(it) && !all_but(c) : strange_thing(c))))
+	{
+		arg = 0
+		place[0] = 0
+		return I_NONE
+	}
+	if (!it && !g_LineLang)
+	{
+		// a place, and nothing else that isn't an order's: there ("somebody needs to be mid")
+		new probe[160], used, total
+		formatex(probe, charsmax(probe), "go %s", c)
+		words_explained(c, used, total)
+		if (total && used == total && count_words(c) >= 3 && contain(c, "?") == -1 && !only_talk(c) && !told_not_asked(c) && !word_in(c, "they") && !word_in(c, "he") && !word_in(c, "dont") && !word_in(c, "not") && !word_in(c, "im")
+			&& !word_in(c, "i") && !word_in(c, "me") && !word_in(c, "enemy") && !has_digit(c) && goto_target(probe, arg, place, plen) && arg != SPOT_THERE && (arg != SPOT_A || word_in(c, "site")))
+			return I_GOTO
+		arg = 0
+		place[0] = 0
+		return I_NONE
+	}
+	if (!it || g_LineLang || it == I_ROAST || it == I_PRAISE || it == I_KYS || (it == I_PLAY && arg == PL_SAY) || (it == I_HOLD && word_in(c, "hold the") ? all_order(c) : mostly_order(c, needs_all(it) ? 2 : 3)))
+		return it
+	arg = 0
+	place[0] = 0
+	return I_NONE
+}
+
+clause_read(id, const c[], &arg, place[], plen)
 {
 	new plain[128], it, q = contain(c, "?") != -1
 	arg = 0
 	place[0] = 0
+	if (only_talk(c))
+		return I_NONE
 	order_plain(c, plain, charsmax(plain))
 	new bool:no = word_in(c, "dont") || word_in(c, "never")
 	it = casual_intent(id, c, plain, arg)
@@ -10054,7 +10660,111 @@ clause_intent(id, const c[], &arg, place[], plen)
 	}
 	arg = 0
 	place[0] = 0
+	new said2[96]
+	if (indirect(c, plain, said2, charsmax(said2)))
+	{
+		it = phrase_intent(id, said2, arg, place, plen)
+		if (!it)
+			it = casual_intent(id, said2, said2, arg)
+		if (it)
+			return it
+		arg = 0
+		place[0] = 0
+	}
 	return loose_intent(plain, arg, false)
+}
+
+// Asked sideways: "i need somebody on b", "could use some backup", "b it is", "can i get a gun", "get that
+// bomb down". What it comes to, in `out`
+bool:indirect(const c[], const plain[], out[], len)
+{
+	new w = count_words(c)
+	if (w > 11)
+		return false
+	static const NEED[][] = { "need", "needs", "want", "could use", "can use", "give me", "get", "got", "wish we had", "send", "put", "lets have", "gonna need", "take" }
+	static const WHO[][] = { "somebody", "someone", "people", "guys", "you", "more", "anyone", "anybody", "bodies", "one", "two", "three", "2", "3", "a guy", "players", "everyone", "everybody", "help" }
+	static const HELP[][] = { "backup", "back up", "support", "assistance", "swarmed", "trouble", "overrun", "outnumbered", "surrounded", "help" }
+	static const GUNS[][] = { "gun", "rifle", "weapon", "ak", "awp", "m4", "deagle", "something", "mp5" }
+	static const ASKG[][] = { "can i get", "can i have", "let me get", "let me have", "give me", "i need", "need", "spare", "extra", "hook me up", "throw me", "toss me", "pass me", "lend me", "im poor", "im broke", "someone got", "got a", "awp me", "bless me" }
+	new spot, place[32], probe[160]
+	formatex(probe, charsmax(probe), "go %s", plain)
+	new bool:placed = goto_target(probe, spot, place, charsmax(place)) && spot != SPOT_THERE
+	new bool:bomb = word_in(c, "bomb") || word_in(c, "c4")
+	if (bomb)
+	{
+		if ((lead_word(plain, "put") || lead_word(plain, "get") || lead_word(plain, "set")) && word_in(c, "down"))
+			return copy(out, len, "plant the bomb") > 0
+		if (word_in(c, "ground") || word_in(c, "floor") || word_in(c, "loose") || (word_in(c, "pick") && word_in(c, "up")))
+			return copy(out, len, "pick up the bomb") > 0
+		if (lead_word(plain, "stay") || lead_word(plain, "sit") || lead_word(plain, "stick") || lead_word(plain, "camp") || lead_word(plain, "protect"))
+			return copy(out, len, "guard the bomb") > 0
+		if (lead_word(c, "is") && w <= 5)
+			return copy(out, len, "wheres the bomb?") > 0
+		return false
+	}
+	// (a gun for them)
+	if (any_in(c, GUNS, sizeof GUNS) && any_in(c, ASKG, sizeof ASKG) && !word_in(c, "buy") && !word_in(c, "they") && !word_in(c, "nice") && !word_in(c, "got an awp") && !word_in(c, "i got") && !word_in(c, "pick up"))
+	{
+		new g = gun_named(c), name[24]
+		if (g)
+			get_weaponname(g, name, charsmax(name))
+		formatex(out, len, "drop me %s", !g ? "a gun" : g == CSW_AWP ? "an awp" : g == CSW_M4A1 ? "an m4" : g == CSW_AK47 ? "an ak" : g == CSW_DEAGLE ? "a deagle" : "a gun")
+		return true
+	}
+	if (placed)
+	{
+		// "need more people on b", "i need you on a"
+		if (any_in(c, NEED, sizeof NEED) && any_in(c, WHO, sizeof WHO) && (word_in(c, "on") || word_in(c, "at") || word_in(c, "in") || word_in(c, "to") || word_in(c, "over")) && !word_in(c, "they"))
+		{
+			formatex(out, len, "go %s", plain)
+			return true
+		}
+		// the place and hardly anything else: "b it is", "change of plans a", "b now"
+		static const ONLY[][] = { "it", "is", "now", "then", "time", "of", "plans", "change", "new", "plan", "fast", "quick", "all", "five", "everyone", "everybody", "us", "we", "do", "try", "for", "site", "the", "a", "b", "mid", "long", "short" }
+		new rest[96], word[24], bool:more
+		copy(rest, charsmax(rest), plain)
+		while (rest[0] && !more)
+		{
+			strtok2(rest, word, charsmax(word), rest, charsmax(rest), ' ', TRIM_FULL)
+			new bool:ok = !word[0] || bool:equal(word, place)
+			for (new i = 0; i < sizeof ONLY && !ok; i++)
+				ok = bool:equal(word, ONLY[i])
+			more = !ok
+		}
+		if (!more && w <= 5 && !any_in(c, NEED, sizeof NEED) && (spot != SPOT_A || word_in(c, "site") || word_in(c, "it is") || word_in(c, "plans") || word_in(c, "lets") || (contain(g_ParseMsg, ",") != -1 && w <= 2)) && (w >= 2 || contain(g_ParseMsg, ",") != -1))
+		{
+			formatex(out, len, "go %s", plain)
+			return true
+		}
+		return false
+	}
+	// "i could use some backup", "guys im in trouble"
+	if (any_in(c, HELP, sizeof HELP) && !word_in(c, "they") && !word_in(c, "he") && !word_in(c, "you need"))
+		return copy(out, len, "help me") > 0
+	if (any_in(c, NEED, sizeof NEED) && any_in(c, WHO, sizeof WHO) && w <= 7)
+	{
+		if (word_in(c, "with me") || word_in(c, "my back") || word_in(c, "behind me"))
+			return copy(out, len, "follow me") > 0
+		if (word_in(c, "here") || word_in(c, "over here"))
+			return copy(out, len, "come here") > 0
+	}
+	// "throw something in there"
+	if ((lead_word(plain, "throw") || lead_word(plain, "toss") || lead_word(plain, "chuck")) && word_in(c, "something"))
+		return copy(out, len, "throw a nade there") > 0
+	// the kit, the armor
+	if (lead_word(plain, "buy") || lead_word(plain, "get") || lead_word(plain, "grab"))
+	{
+		if (word_in(c, "kit") || word_in(c, "defuser") || word_in(c, "kits"))
+			return copy(out, len, "buy a kit") > 0
+		if (word_in(c, "armor") || word_in(c, "kevlar") || word_in(c, "vest") || word_in(c, "helmet"))
+			return copy(out, len, "buy armor") > 0
+	}
+	if (word_in(c, "planting") || word_in(c, "plant"))
+	{
+		if (word_in(c, "hold off") || word_in(c, "wait") || word_in(c, "not yet") || word_in(c, "later"))
+			return copy(out, len, "dont plant") > 0
+	}
+	return false
 }
 
 // Grenades, however they're asked for: bought ("buy flashes", "get a nade", "we need to flash next time"),
@@ -10064,7 +10774,7 @@ nade_intent(const c[], &arg, place[], plen)
 	new kind = nade_word(c), line = nade_word(g_ParseMsg)
 	if (!kind && !(line && word_in(c, "throw")))
 		return I_NONE
-	static const NOT[][] = { "drop", "give me", "fake", "teach", "show me", "nice", "where", "spot", "lineup", "fire in the hole", "my flash", "flashed", "that flash", "who",
+	static const NOT[][] = { "drop", "give me", "fake", "teach", "show me", "nice flash", "nice nade", "nice smoke", "nice grenade", "where", "spot", "lineup", "fire in the hole", "my flash", "flashed", "that flash", "who",
 		"was", "were", "i have", "i got", "ive got", "ill", "i will", "im gonna", "im going to", "buy me", "get me", "only" }
 	if (any_in(c, NOT, sizeof NOT))
 		return I_NONE
@@ -10075,7 +10785,10 @@ nade_intent(const c[], &arg, place[], plen)
 	if (any_in(c, ANY, sizeof ANY))
 		return I_NONE
 	static const BUY[][] = { "buy", "get", "grab", "bring", "pick up", "purchase", "stock up" }
-	if (kind && (any_in(c, BUY, sizeof BUY) || word_in(c, "next round") || word_in(c, "next time")))
+	new psp, ppl[32], pprobe[160]
+	formatex(pprobe, charsmax(pprobe), "go %s", c)
+	new bool:atplace = !word_in(c, "buy") && !word_in(c, "next") && goto_target(pprobe, psp, ppl, charsmax(ppl))
+	if (kind && !atplace && (any_in(c, BUY, sizeof BUY) || word_in(c, "next round") || word_in(c, "next time") || word_in(c, "should have") || word_in(c, "should carry")))
 	{
 		arg = (word_in(c, "nades") || word_in(c, "grenades")) ? 7 : 1 << (kind - 1)
 		return I_BUYNADE
@@ -10087,7 +10800,7 @@ nade_intent(const c[], &arg, place[], plen)
 	new bool:placed = goto_target(probe, spot, place, plen) && spot != SPOT_THERE && spot != SPOT_HOST
 	if (kind && !placed && !util_kind(c))
 	{
-		static const ASK[][] = { "can", "could", "please", "need", "want", "come on", "go", "lets", "throw", "pop", "toss", "lob", "use", "you", "guys", "someone", "somebody", "for me", "for us", "it", "them", "now" }
+		static const ASK[][] = { "can", "could", "please", "need", "want", "come on", "go", "lets", "throw", "pop", "toss", "lob", "use", "you", "guys", "someone", "somebody", "for me", "for us", "it", "them", "now", "would", "chance", "please", "em", "lay", "give", "chuck", "into", "there", "room", "corner", "out", "off", "up", "down", "hit", "quick" }
 		if (!any_in(c, ASK, sizeof ASK))
 			return I_NONE
 	}
@@ -10127,22 +10840,22 @@ phrase_intent(id, const c[], &arg, place[], plen)
 	}
 	// letting it go again
 	static const FREE[][] = { "stop following", "dont follow", "go ahead", "you can go", "carry on", "nvm", "never mind",
-		"nevermind", "forget it", "dont wait", "stop waiting", "no need to wait", "do your thing", "go do your thing",
+		"nevermind", "forget it", "dont wait", "stop waiting", "no need to wait", "do your thing", "do your own thing", "go do your thing",
 		"do your own thing", "your own thing", "do whatever you want", "do what you want", "play your own game", "you are free", "your free",
-		"ok done", "were done", "thats enough", "enough", "stop the conga", "break it up" }
+		"ok done", "were done", "thats enough", "ok enough", "good enough", "do whatever", "what i said", "thats good enough", "youre free", "go do you", "as you were", "stop now", "you can stop", "leave me alone", "dont need to follow", "dont have to follow", "quit following", "free to go", "stop the conga", "break it up" }
 	if (any_in(c, FREE, sizeof FREE))
 		return I_RELEASE
 	// "stop" while bots are doing something silly or in a conga for them: that's over
 	if ((phrase_is(c, "stop") || phrase_is(c, "ok stop") || phrase_is(c, "stop it")) && fun_active(id))
 		return I_RELEASE
-	static const STAYPUT[][] = { "dont move", "dont push", "dont go", "dont peek", "stop moving", "stand still", "everybody stop", "everyone stop" }
+	static const STAYPUT[][] = { "nobody move", "no one move", "dont go anywhere", "dont leave this", "dont move", "dont push", "dont go", "dont peek", "stop moving", "stand still", "everybody stop", "everyone stop" }
 	if (any_in(c, STAYPUT, sizeof STAYPUT))
 		return I_HOLD
 	if (word_in(c, "dont") || word_in(c, "do not") || word_in(c, "no need") || word_in(c, "never") || word_in(c, "stop following"))
 		return I_NONE
 	new bool:bomb = word_in(c, "bomb") || word_in(c, "c4")
 	// "give me the bomb", "drop c4", "pass the bomb"
-	static const GIVE[][] = { "give me", "drop", "pass", "toss", "throw me", "can i have", "i want", "i need", "let me have", "i take" }
+	static const GIVE[][] = { "hand over", "hand me", "hand it", "let me hold", "let me carry", "ill take", "ill carry", "pass me", "fork over", "give it up", "give me", "drop", "pass", "toss", "throw me", "can i have", "i want", "i need", "let me have", "i take" }
 	if (bomb && any_in(c, GIVE, sizeof GIVE) && !word_in(c, "who") && !word_in(c, "dropped"))
 		return I_GIVEBOMB
 	// "give it to me", "drop it" right after asking for the bomb or a gun: the same again
@@ -10152,7 +10865,7 @@ phrase_intent(id, const c[], &arg, place[], plen)
 		return g_AskIntent[id]
 	// "plant", "plant it", "plant at a", "plant near me"
 	static const PLANTS[][] = { "go plant", "plant it", "plant the bomb", "plant bomb", "plant c4", "can you plant", "please plant",
-		"better plant", "you plant", "need to plant", "you to plant", "have to plant", "gotta plant", "plant at", "plant near", "plant here", "plant now", "plant already" }
+		"gonna plant", "going to plant", "get it planted", "plant while", "plant for", "plant already", "plant somewhere", "just plant", "better plant", "you plant", "need to plant", "you to plant", "have to plant", "gotta plant", "plant at", "plant near", "plant here", "plant now", "plant already" }
 	if (lead_word(c, "plant") || any_in(c, PLANTS, sizeof PLANTS))
 	{
 		arg = site_named(c, "b") ? SPOT_B : site_named(c, "a") ? SPOT_A : (word_in(c, "near me") || word_in(c, "here")
@@ -10172,9 +10885,9 @@ phrase_intent(id, const c[], &arg, place[], plen)
 		return I_BUYFOR
 	}
 	// "drop pls", "drop me an ak", "can u drop" (not "did they drop the awp?")
-	static const DROPS[][] = { "drop me", "can you drop", "could you drop", "someone drop", "anyone drop", "pls drop", "please drop",
+	static const DROPS[][] = { "drop me", "somebody drop", "can you drop", "could you drop", "someone drop", "anyone drop", "pls drop", "please drop",
 		"drop please", "drop pls", "need a drop", "drop plz" }
-	if (word_in(c, "drop") && !bomb && !word_in(c, "dropped") && !word_in(c, "drop down") && !word_in(c, "drop to")
+	if (word_in(c, "drop") && !phrase_is(c, "drop it") && !bomb && !word_in(c, "dropped") && !word_in(c, "drop down") && !word_in(c, "drop to")
 		&& !word_in(c, "drop off") && (lead_word(c, "drop") || any_in(c, DROPS, sizeof DROPS)))
 	{
 		// (a custom weapon by its name first: "drop me a plasma shotgun" isn't the shotgun)
@@ -10240,14 +10953,14 @@ phrase_intent(id, const c[], &arg, place[], plen)
 		return I_WHOHAS
 	arg = 0
 	// what gun
-	static const GUN[][] = { "what gun", "which gun", "what weapon", "which weapon", "what you got", "what do you have",
+	static const GUN[][] = { "what are you holding", "whatre you holding", "what you holding", "what you carrying", "what are you carrying", "what gun", "which gun", "what weapon", "which weapon", "what you got", "what do you have",
 		"whatcha got", "what are you using", "what you using", "your gun", "your weapon", "what you have", "what did you buy",
 		"what you buy", "what did you get", "what you rocking" }
 	if ((any_in(c, GUN, sizeof GUN) && !word_in(c, "save") && !word_in(c, "keep") && !word_in(c, "throw") && !word_in(c, "drop")) || ((phrase_is(c, "weapon") || phrase_is(c, "gun") || phrase_is(c, "guns")) && q))
 		return I_GUN
 	// health
 	if ((word_in(c, "hp") || word_in(c, "health") || word_in(c, "hurt") || word_in(c, "you low") || word_in(c, "how low")
-		|| phrase_is(c, "you ok")) && !word_in(c, "im") && !word_in(c, "i am") && !word_in(c, "i have")
+		|| phrase_is(c, "you ok")) && !has_digit(c) && !word_in(c, "im") && !word_in(c, "i am") && !word_in(c, "i have")
 		&& (q || word_in(c, "how") || word_in(c, "your") || word_in(c, "you") || words <= 2))
 		return I_HP
 	// kills ("how many kills u got", "whats ur k/d"), armor ("do u have armor", "u got a vest?")
@@ -10259,7 +10972,7 @@ phrase_intent(id, const c[], &arg, place[], plen)
 		&& (q || word_in(c, "you") || word_in(c, "your")))
 		return I_ARMOR
 	// enemies left
-	static const LEFT[][] = { "whos alive", "who is alive", "whos still alive", "how many left", "how many alive", "how many are left", "how many enemies", "how many of them",
+	static const LEFT[][] = { "guys alive", "are still alive", "how many guys", "whos alive", "who is alive", "whos still alive", "how many left", "how many alive", "how many are left", "how many enemies", "how many of them",
 		"how many remain", "whos left", "who is left", "anyone left", "how many t", "how many ct", "how many ts", "how many cts",
 		"how many terrorists", "how many still", "how many more" }
 	if (any_in(c, LEFT, sizeof LEFT) || (q && (phrase_is(c, "how many") || phrase_is(c, "left"))))
@@ -10271,7 +10984,7 @@ phrase_intent(id, const c[], &arg, place[], plen)
 	if (any_in(c, THEIRS, sizeof THEIRS))
 		return I_THEIRS
 	// where
-	if (word_in(c, "where") || word_in(c, "wheres"))
+	if ((word_in(c, "where") || word_in(c, "wheres")) && !word_in(c, "where im") && !word_in(c, "where i am") && !word_in(c, "where i look") && !word_in(c, "where i aim"))
 	{
 		// ("whered you put it": the bomb)
 		if (word_in(c, "put it") || word_in(c, "drop it") || word_in(c, "leave it") || word_in(c, "put the") || word_in(c, "dropped it"))
@@ -10279,26 +10992,31 @@ phrase_intent(id, const c[], &arg, place[], plen)
 		static const THEM[][] = { "he", "him", "they", "them", "enemy", "enemies", "awper", "camper", "guy", "last one",
 			"the t", "the ct", "ts", "cts", "see", "saw", "come from", "he is", "they are", "rest", "everyone", "anyone" }
 		new bool:them = any_in(c, THEM, sizeof THEM)
-		if (!them && (word_in(c, "you") || word_in(c, "your")))
+		if (!them && (word_in(c, "you") || word_in(c, "your")) && !word_in(c, "live") && !word_in(c, "from") && words <= 7)
 			return I_WHEREYOU
 		if (them || phrase_is(c, "where"))
 			return I_SEEN
 		return I_NONE
 	}
-	if (phrase_is(c, "your position") || phrase_is(c, "your pos") || phrase_is(c, "position"))
+	static const SEES[][] = { "see anyone", "see anybody", "see anything", "see them", "seen anyone", "seen them", "seen anybody", "idea where they", "spot anyone", "any sign of them" }
+	if (any_in(c, SEES, sizeof SEES) && !word_in(c, "i see") && !word_in(c, "i cant") && !word_in(c, "i dont") && words <= 6)
+		return I_SEEN
+	if (phrase_is(c, "you rich") || phrase_is(c, "you broke") || phrase_is(c, "are you rich") || phrase_is(c, "are you broke") || word_in(c, "afford"))
+		return I_MONEY
+	if (word_in(c, "whats your position") || phrase_is(c, "your position") || phrase_is(c, "your pos") || phrase_is(c, "position"))
 		return I_WHEREYOU
 	// teamwork and the rest of the social ones
 	static const TRADES[][] = { "trade me", "trade frag me", "trade for me", "refrag me", "trade kill me", "trade my death" }
 	if (any_in(c, TRADES, sizeof TRADES))
 		return I_TRADE
-	static const BOOSTS[][] = { "boost me", "give me a boost", "can you boost", "need a boost", "be my boost", "boost me up" }
+	static const BOOSTS[][] = { "need a lift", "give me a lift", "lift me up", "a leg up", "boost me", "give me a boost", "can you boost", "need a boost", "be my boost", "boost me up" }
 	if (any_in(c, BOOSTS, sizeof BOOSTS))
 		return I_BOOST
 	static const GUARDS[][] = { "cover me while", "cover me i plant", "cover me im planting", "cover me im defusing", "cover the plant",
 		"cover the defuse", "guard me while", "watch me plant", "cover me i defuse", "protect me while", "cover me when i" }
 	if (any_in(c, GUARDS, sizeof GUARDS))
 		return I_GUARD
-	static const DUELS[][] = { "knife fight", "knife me", "knife duel", "knife 1v1", "duel me", "1v1 me knife", "1v1 knife" }
+	static const DUELS[][] = { "1v1 me knives", "1v1 me with knives", "fight me with", "fight me knives", "knife fight", "knife me", "knife duel", "knife 1v1", "duel me", "1v1 me knife", "1v1 knife" }
 	if (any_in(c, DUELS, sizeof DUELS))
 		return I_DUEL
 	static const RULES[][] = { "pistols only", "pistol only", "awp only", "on the awp", "deagle only", "deags only", "knives only",
@@ -10353,7 +11071,7 @@ phrase_intent(id, const c[], &arg, place[], plen)
 	if (any_in(c, LEADS, sizeof LEADS) && (contain(g_ParseMsg, "conga") != -1 || conga_on(id)))
 		return I_CONGA
 	static const SHOOTS[][] = { "shoot that", "shoot the", "shoot this", "shoot there", "shoot it", "shoot at that", "shoot at the",
-		"shoot here", "shoot where", "blow up the", "break the" }
+		"shoot here", "shoot where", "blow up the", "blow up that", "break the", "break that", "shoot up that", "light up that" }
 	// (languages that put the verb last: "lamb'i vur" reads "lambi shoot")
 	new cl = strlen(c)
 	if (any_in(c, SHOOTS, sizeof SHOOTS) || phrase_is(c, "shoot") || (cl > 6 && equal(c[cl - 6], " shoot")))
@@ -10365,17 +11083,17 @@ phrase_intent(id, const c[], &arg, place[], plen)
 	static const DANCES[][] = { "dance", "do a dance", "celebrate", "show me your moves", "show your moves", "bust a move", "party time", "twerk", "boogie" }
 	if (any_in(c, DANCES, sizeof DANCES) && !word_in(c, "nice") && !word_in(c, "dancing"))
 		return I_DANCE
-	static const LOOKS[][] = { "look at me", "look here", "face me", "look this way", "look my way", "look over here", "eyes on me" }
+	static const LOOKS[][] = { "eyes over here", "over here look", "look at me", "look here", "face me", "look this way", "look my way", "look over here", "eyes on me" }
 	if (any_in(c, LOOKS, sizeof LOOKS))
 		return I_LOOK
-	static const LINES[][] = { "line up", "get in line", "form a line", "make a line", "lineup", "get in a line" }
+	static const LINES[][] = { "straight line", "against the wall", "in a row", "line up", "get in line", "form a line", "make a line", "lineup", "get in a line" }
 	if (any_in(c, LINES, sizeof LINES))
 		return I_LINEUP
 	static const HIS[][] = { "say hi", "say hello", "say hey", "wave at", "wave to", "greet" }
 	if (any_in(c, HIS, sizeof HIS))
 		return I_SAYHI
 	// come here
-	static const COME[][] = { "back here", "come here", "come to me", "get over here", "back to me" }
+	static const COME[][] = { "bring it in", "meet me", "come to my", "where i am", "my position", "my location", "on my position", "gather round", "gather around", "rally on me", "back here", "come here", "come to me", "get over here", "back to me" }
 	// ("help", "need backup": over to them)
 	static const HELP[][] = { "help me", "come help", "need help", "need some help", "need backup", "need back up", "send help", "help over here", "help here" }
 	if (!q && (phrase_is(c, "help") || phrase_is(c, "backup") || phrase_is(c, "help please") || any_in(c, HELP, sizeof HELP))
@@ -10401,13 +11119,13 @@ phrase_intent(id, const c[], &arg, place[], plen)
 		return I_CIRCLE
 	// jump
 	static const JUMPS[][] = { "can you jump", "please jump", "go jump", "you jump", "jump for", "jump if", "jump around", "jump updown", "jump jump" }
-	if ((lead_word(c, "jump") || lead_word(c, "hop") || lead_word(c, "bhop") || any_in(c, JUMPS, sizeof JUMPS)) && !word_in(c, "nice"))
+	if (!word_in(c, "jump to") && !word_in(c, "jump out") && !word_in(c, "jump on the") && !word_in(c, "jump in") && (lead_word(c, "jump") || lead_word(c, "hop") || lead_word(c, "bhop") || any_in(c, JUMPS, sizeof JUMPS)) && !word_in(c, "nice"))
 	{
 		arg = (word_in(c, "updown") || word_in(c, "around") || word_in(c, "jump jump")) ? random_num(6, 10) : random_num(2, 5)
 		return I_JUMP
 	}
 	// crouch
-	static const DUCKS[][] = { "can you crouch", "please crouch", "get down", "crouch spam", "spam crouch", "you crouch", "can you duck" }
+	static const DUCKS[][] = { "get low", "duck down", "crouch down", "start crouching", "can you crouch", "please crouch", "get down", "crouch spam", "spam crouch", "you crouch", "can you duck" }
 	if (lead_word(c, "crouch") || lead_word(c, "duck") || lead_word(c, "teabag") || lead_word(c, "tbag") || any_in(c, DUCKS, sizeof DUCKS))
 	{
 		arg = (word_in(c, "spam") || word_in(c, "teabag") || word_in(c, "tbag") || word_in(c, "updown")) ? 1 : 0
@@ -10445,13 +11163,13 @@ phrase_intent(id, const c[], &arg, place[], plen)
 	if (g_BombPlanted && get_user_team(id) == 2 && !q && any_in(c, DEFUSES, sizeof DEFUSES) && !word_in(c, "kit") && !word_in(c, "defuser"))
 		return I_DEFUSE
 	// "fall back", "watch flank"
-	static const BACK[][] = { "fall back", "back up", "pull back", "retreat", "go back", "get back", "back off", "everyone back" }
+	static const BACK[][] = { "pull out", "run back", "get out of here", "get out of there", "everybody out", "everyone out", "bail out", "abort", "fall back", "back up", "pull back", "retreat", "go back", "get back", "back off", "everyone back" }
 	if (any_in(c, BACK, sizeof BACK) && !word_in(c, "back me") && !word_in(c, "my back"))
 	{
 		arg = SPOT_BACK
 		return I_GOTO
 	}
-	static const FLANK[][] = { "watch flank", "cover flank", "watch the flank", "watch our back", "watch behind", "watch our flank",
+	static const FLANK[][] = { "eye on our back", "watch behind us", "check our flank", "check our back", "cover our back", "cover our flank", "eyes behind", "watch our rear", "watch flank", "cover flank", "watch the flank", "watch our back", "watch behind", "watch our flank",
 		"hold flank", "someone flank", "check flank", "watch our six", "watch the back" }
 	if (any_in(c, FLANK, sizeof FLANK) || phrase_is(c, "flank"))
 	{
@@ -10486,7 +11204,8 @@ phrase_intent(id, const c[], &arg, place[], plen)
 		if (phrase_is(c, CHARGE[i]))
 			return I_FOLLOW
 	// tag along
-	static const FOLLOW[][] = { "follow me", "cover me", "come with me", "stick with me", "go with me", "back me up",
+	static const FOLLOW[][] = { "youre with me", "you are with me", "with me now", "cover my ass", "right behind me", "go in with me", "come along", "you and me", "by my side", "at my side", "have my back", "got my back", "watch my six", "cover my six", "my six", "hang with me", "close to me", "keep up with me", "walk with me", "roll with me", "dont leave me", "go alone", "be alone",
+		"follow me", "cover me", "come with me", "stick with me", "go with me", "back me up",
 		"escort me", "stay with me", "guard me", "watch my back", "cover my back", "stick together", "bodyguard me", "tag along",
 		"trade me", "trade frag me", "peek with me", "push with me", "entry with me", "swing with me", "on me", "group up", "with me" }
 	// ("follow", "cover", "with me" on their own; not "thanks for the cover")
@@ -10497,7 +11216,7 @@ phrase_intent(id, const c[], &arg, place[], plen)
 	static const NOTHOLD[][] = { "wait what", "wait why", "wait how", "wait wtf", "wait lol", "stay alive", "hold fire", "hold your fire", "wait who" }
 	if (any_in(c, NOTHOLD, sizeof NOTHOLD))
 		return I_NONE
-	static const HOLD[][] = { "wait for me", "wait here", "hold here", "stay here", "hang back", "sit tight", "camp here",
+	static const HOLD[][] = { "hang tight", "hold up", "wait up", "where you are", "right there", "lock it down", "locked down", "dont push yet", "wait for me", "wait here", "hold here", "stay here", "hang back", "sit tight", "camp here",
 		"stay back", "slow down", "hold this", "hold that", "guard this" }
 	if (any_in(c, HOLD, sizeof HOLD) || (words <= 3 && (lead_word(c, "wait") || lead_word(c, "hold") || lead_word(c, "stay")))
 		|| phrase_is(c, "stop") || phrase_is(c, "stop there") || phrase_is(c, "stop moving") || phrase_is(c, "stop please") || phrase_is(c, "stop here"))
@@ -10602,13 +11321,76 @@ bool:name_word(const word[], const bots[], nb)
 
 // The things one line asks for, in order, three at most ("money? and cover me"), and who each
 // is for: the bots named in that part, or named just before it ("mike and dave follow me")
+// Where a second order starts in a clause (0: it's one)
+run_on(id, const c[])
+{
+	if (count_words(c) < 4 || g_LineLang)
+		return 0
+	static const VERB[][] = { "follow", "come", "go", "rush", "flash", "smoke", "buy", "drop", "throw", "jump", "hold", "wait", "plant", "cover", "watch", "get", "stay", "push", "look", "shoot", "give", "grab", "run", "kill", "defuse" }
+	new arg, place[32], left[128], a, b, probe[128]
+	copy(probe, charsmax(probe), c)
+	for (new i = 4; c[i]; i++)
+	{
+		if (c[i - 1] != ' ')
+			continue
+		for (new v = 0; v < sizeof VERB; v++)
+		{
+			new l = strlen(VERB[v])
+			if (!equal(c[i], VERB[v], l) || isalnum(c[i + l]))
+				continue
+			copy(left, min(i - 1, charsmax(left)), c)
+			// (not "you go", "and go", "to get": the same order going on)
+			static const ON[][] = { "you", "to", "can", "please", "guys", "everyone", "someone", "lets", "we", "should", "dont", "i", "will", "just", "go", "come", "then", "and", "the", "a", "them", "somebody", "all", "now", "my", "your", "our", "his", "for", "that", "this", "of", "until", "till", "before", "after", "when", "while", "one", "not", "never" }
+			new w[24], e = strlen(left), s = e
+			while (s > 0 && left[s - 1] != ' ')
+				s--
+			copy(w, charsmax(w), left[s])
+			new bool:same
+			for (new k = 0; k < sizeof ON; k++)
+				if (equal(w, ON[k]))
+					same = true
+			if (same)
+				break
+			a = clause_intent(id, left, arg, place, charsmax(place))
+			if (a < I_DROP)
+				break
+			b = clause_intent(id, c[i], arg, place, charsmax(place))
+			if (b >= I_DROP && b != a)
+				return i
+			break
+		}
+	}
+	return 0
+}
+
 parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], ntargets[3])
 {
-	new rest[160], clause[128], n, pending[4], npending, bool:crowd[3], words[3]
+	new rest[160], clause[128], n, pending[4], npending, bool:crowd[3], words[3], clauses, bool:inter
 	copy(rest, charsmax(rest), msg)
+	g_ParseId = id
 	copy(g_ParseMsg, charsmax(g_ParseMsg), msg)
+	{
+		new u
+		words_explained(msg, u, g_ExplAll)
+		g_ExplUsed = 0
+	}
 	g_LineThrow = false
 	g_LineTogether[0] = 0
+	// "split up, 2 a 2 b", "split up": some here, the rest there
+	if (word_in(rest, "split") && !g_LineLang && !word_in(rest, "dont") && !word_in(rest, "they") && !only_talk(rest) && g_SiteCount > 1)
+	{
+		new n2
+		for (new i = 0; rest[i]; i++)
+			if ('1' <= rest[i] <= '4' && equal(rest[i + 1], " a", 2) && !isalnum(rest[i + 3]))
+			{
+				n2 = rest[i] - '0'
+				break
+			}
+		if (n2)
+			formatex(rest, charsmax(rest), "%d of you go a, rest go b", n2)
+		else if (phrase_is(rest, "split up") || phrase_is(rest, "split") || phrase_is(rest, "lets split") || phrase_is(rest, "lets split up") || phrase_is(rest, "everyone split up") || phrase_is(rest, "guys split up"))
+			copy(rest, charsmax(rest), "half go a, rest go b")
+	}
 	strip_duration(rest, charsmax(rest))
 	replace_string(rest, charsmax(rest), " up and down", " updown")
 	replace_string(rest, charsmax(rest), "hide and seek", "hideandseek")
@@ -10629,6 +11411,10 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 	replace_string(rest, charsmax(rest), "something, ", "something ")
 	replace_string(rest, charsmax(rest), " and ", ",")
 	replace_string(rest, charsmax(rest), " then ", ",")
+	replace_string(rest, charsmax(rest), " but ", ",")
+	replace_string(rest, charsmax(rest), " also ", ",")
+	replace_string(rest, charsmax(rest), " plus ", ",")
+	replace_string(rest, charsmax(rest), " after that ", ",")
 	replace_string(rest, charsmax(rest), "&", ",")
 	replace_string(rest, charsmax(rest), "+", ",")
 	replace_string(rest, charsmax(rest), ". ", ",")
@@ -10644,6 +11430,17 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 		strtok2(rest, clause, charsmax(clause), rest, charsmax(rest), ',', TRIM_FULL)
 		if (!clause[0])
 			continue
+		// (two orders run together: cut where the second one's verb is, when both sides are one)
+		{
+			new cut = run_on(id, clause)
+			if (cut > 0)
+			{
+				format(rest, charsmax(rest), "%s%s%s", clause[cut], rest[0] ? "," : "", rest)
+				clause[cut] = 0
+				trim(clause)
+			}
+		}
+		clauses++
 		new names[4], nn = named_bots(clause, names, 4, id)
 		new arg, place[32], body[128]
 		// (read without the names it starts or ends with: "chen_se crouch" is "crouch", "Mikko flank" is "flank")
@@ -10654,6 +11451,11 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 		new it = clause_intent(id, body, arg, place, charsmax(place))
 		if (it == I_NONE)
 		{
+			// (a part that's only names or fillers leaves nothing unexplained)
+			new u0, t0
+			words_explained(clause, u0, t0)
+			if (nn && u0 == t0)
+				g_ExplUsed += u0
 			// just names: they're who the next part is for
 			for (new k = 0; k < nn && npending < 4; k++)
 				pending[npending++] = names[k]
@@ -10662,9 +11464,11 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 		new bool:dup
 		for (new k = 0; k < n; k++)
 			// (two go orders to different places in one line - "2 go a, rest b" - are both kept)
-			if (list[k] == it && (it != I_GOTO || args[k] == arg))
+			// (and a flash and a smoke: "someone flash and someone smoke mid")
+			if (list[k] == it && (it != I_GOTO || args[k] == arg) && (it != I_UTIL || (args[k] >> 4) == (arg >> 4)))
 			{
 				dup = true
+				inter = false
 				// ("conga time, celery takes the lead": said twice, the name's who it's for)
 				if (!ntargets[k])
 					for (new j = 0; j < nn; j++)
@@ -10673,7 +11477,16 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 		if (dup)
 			continue
 		static const OTHERS[][] = { "rest", "else", "others", "someone", "somebody", "anyone", "anybody" }
+		{
+			new u1, t1
+			words_explained(clause, u1, t1)
+			g_ExplUsed += u1
+		}
 		words[n] = count_words(body)
+		if (!n)
+		{
+			inter = equal(body, "hold on", 7) || equal(body, "hang on", 7) || phrase_is(body, "wait") || phrase_is(body, "hold up") || phrase_is(body, "hold on") || phrase_is(body, "hang on") || phrase_is(body, "wait wait") || phrase_is(body, "stop") || phrase_is(body, "hold") || phrase_is(body, "shoot")
+		}
 		crowd[n] = crowd_words(clause) || any_in(clause, OTHERS, sizeof OTHERS)
 		list[n] = it
 		args[n] = arg
@@ -10703,6 +11516,17 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 			for (new j = 0; j < ntargets[k - 1]; j++)
 				targets[k][ntargets[k]++] = targets[k - 1][j]
 	// what goes together is one order
+	// ("wait, what?", "hold up, thats illegal": not told to wait)
+	// (and on its own "hold up", "flash!", "come" is only an order to a bot they're talking to)
+	if (n == 1 && clauses == 1 && !ntargets[0] && !crowd[0] && !g_LineLang && (g_LastOrderAt[id] <= 0.0 || get_gametime() - g_LastOrderAt[id] > 8.0) && (read_strict() || !talking_to_bots(id)))
+	{
+		static const WEAK[][] = { "hold on", "hold up", "hang on", "wait a minute", "wait a sec", "wait a second", "hold up a minute", "hold on a minute", "hold on a second", "hold on a sec", "wait", "wait wait", "hold", "come", "flash", "smoke", "nade" }
+		for (new k = 0; k < sizeof WEAK; k++)
+			if (phrase_is(g_ParseMsg, WEAK[k]))
+				return 0
+	}
+	if (n == 1 && (list[0] == I_HOLD || list[0] == I_SHOOT) && inter && !ntargets[0] && clauses > 1)
+		n = 0
 	// ("leek stop, look at me", "hold up, go b": the stop is only what comes first; stopping to look at
 	// someone is standing there till the next thing)
 	for (new k = 0; k + 1 < n; k++)
@@ -10730,6 +11554,8 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 		n--
 		k--
 	}
+	for (new again = 0; again < 2; again++)
+	{
 	new conga = -1, follow = -1, util = -1, buy = -1, who = -1, go = -1
 	for (new k = 0; k < n; k++)
 		switch (list[k])
@@ -10759,7 +11585,9 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 		if (spot == SPOT_A || spot == SPOT_B || spot == SPOT_MID)
 			formatex(g_LineTogether, charsmax(g_LineTogether), "%s %s", (args[go] & SPOT_RUSH) ? "rush" : "go", spot == SPOT_A ? "a" : spot == SPOT_B ? "b" : "mid")
 	}
-	// ("anyone got a flash? flash b": the flash)
+	// ("anyone got a flash? flash b": the flash; "flash it, the b site": there)
+	else if (util >= 0 && go >= 0 && (args[util] & 15) == (args[go] & 15))
+		drop = go
 	else if (who >= 0 && util >= 0)
 		drop = who
 	// ("buy a grenade and throw it")
@@ -10770,7 +11598,8 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 		copy(g_LineThrowPlace, charsmax(g_LineThrowPlace), places[util])
 		drop = util
 	}
-	if (drop >= 0)
+	if (drop < 0)
+		break
 	{
 		for (new k = drop; k < n - 1; k++)
 		{
@@ -10782,6 +11611,7 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 				targets[k][j] = targets[k + 1][j]
 		}
 		n--
+	}
 	}
 	return n
 }
@@ -10832,7 +11662,7 @@ strip_duration(msg[], len)
 // ---- orders for later: "... when we get to the tunnel", "... when i say", "... next round" -----
 enum { LATER_NONE, LATER_PLACE, LATER_WORD, LATER_ROUND, LATER_STILL }
 new g_Later[33], g_LaterText[33][128], bool:g_LaterTeam[33], Float:g_LaterAt[33][3], g_LaterRound[33], g_LaterUser[33], Float:g_LaterSet[33]
-new g_LastOrder[33][128], Float:g_LastOrderAt[33]
+// (g_LastOrder: by g_HeardMsg)
 
 // Where the part of a line around `at` starts and ends (commas, stops, " and ", " then ")
 clause_bounds(const msg[], at, &from, &to)
@@ -11140,9 +11970,9 @@ bool:heard_intents(id, const msg[], to, bool:team, bool:typed)
 			continue
 		}
 		// ("kill napoleon", "protect nap": who it's about, not who's told)
-		if (it == I_PLAY && (args[k] == PL_KILL || args[k] == PL_KNIFEHIM || args[k] == PL_LEAVEHIM || args[k] == PL_SURROUND || args[k] == PL_PROTECT))
+		if (it == I_PLAY && (args[k] == PL_KILL || args[k] == PL_KNIFEHIM || args[k] == PL_LEAVEHIM || args[k] == PL_SURROUND || args[k] == PL_PROTECT || args[k] == PL_COPYBOT))
 		{
-			new mate = args[k] == PL_PROTECT ? casual_friend(id) : 0, keep
+			new mate = (args[k] == PL_PROTECT || args[k] == PL_COPYBOT) ? casual_friend(id) : 0, keep
 			for (new t = 0; t < ntargets[k]; t++)
 				if (get_user_team(targets[k][t]) == get_user_team(id) && targets[k][t] != mate)
 					targets[k][keep++] = targets[k][t]
@@ -11416,6 +12246,8 @@ bool:puppets_ok()
 
 // The nearest living teammate bot to someone (any one if they're dead), not one of `skip`;
 // one that can see what they typed
+new bool:g_NoShare                       // the order being given doesn't take another person's bots
+
 // Whose order this bot is on, when it's another person's on the team (0: free, or `human`'s own)
 order_owner(bot, human)
 {
@@ -11447,7 +12279,16 @@ order_may(bot, human)
 	// (said to everyone: all of them, but one that's only just heard someone else out)
 	if (team_asked(g_HeardMsg))
 		return get_gametime() - g_ReqSetAt[bot] < 5.0 ? 0 : 2
-	return order_mine(o) - order_mine(human) >= 2 ? 1 : 0
+	// ("stop", "wait" are for their own)
+	if (g_NoShare)
+		return 0
+	return order_share(order_mine(o), order_mine(human))
+}
+
+// One more from someone with that many, to someone with this many
+order_share(theirs, mine)
+{
+	return theirs - mine >= 2 ? 1 : 0
 }
 
 nearest_mate(human, const skip[], nskip)
@@ -12447,7 +13288,7 @@ bool:req_ready(bot, it)
 		return false
 	if (pev(bot, pev_movetype) == MOVETYPE_FLY)
 		return false
-	if ((it == I_JUMP || it == I_CROUCH || it == I_CIRCLE || it == I_DANCE || it == I_LOOK || it == I_SAYHI)
+	if (((it == I_JUMP && !obey_always()) || it == I_CROUCH || it == I_CIRCLE || it == I_DANCE || it == I_LOOK || it == I_SAYHI)
 		&& (bot_danger(bot) || get_gametime() - g_BotSawAt[bot] < 4.0))
 		return false
 	return true
@@ -12639,7 +13480,7 @@ req_do(bot, human, it, arg)
 			g_ReqPush[bot] == 2 ? 1 : 0); else server_cmd("ls_bot %d goto %.0f %.0f %.0f %d %d bc%s%s", bot, g_ReqTo[bot][0], g_ReqTo[bot][1], g_ReqTo[bot][2],
 			g_ReqWalk[bot] ? 1 : 0, g_ReqArg[bot] == SPOT_BOMB ? 0 : g_ReqUntil[bot] > 0.0 ? 30 : match_like() ? random_num(20, 30) : random_num(8, 15), force_arg(bot), long_arg(bot))
 		case I_COME: server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 %d bc%s%s", bot, g_ReqTo[bot][0], g_ReqTo[bot][1], g_ReqTo[bot][2], obey_always() ? 20 : 0, force_arg(bot), long_arg(bot))
-		case I_JUMP: if (obey_always() && (g_BombPlanted || user_has_weapon(bot, CSW_C4))) hops(bot, max(3, arg)); else server_cmd("ls_bot %d jump %d %.2f", bot, max(1, floatround(float(arg) * fun_effort(bot))), random_float(0.65, 0.95))
+		case I_JUMP: if (obey_always()) hops(bot, max(3, arg)); else server_cmd("ls_bot %d jump %d %.2f", bot, max(1, floatround(float(arg) * fun_effort(bot))), random_float(0.65, 0.95))
 		case I_CROUCH:
 		{
 			if (arg)
@@ -15915,7 +16756,7 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 	// there in the game DLL (roles, gathering or not), not five lone runs; a headcount ("two go
 	// a") is a few breaking off: plain orders, the push stays the main body's
 	new push = 0
-	if (it == I_GOTO && !to && !count && !fakeTo && !walk && g_Fork && g_SiteCount > 0 && !g_BombPlanted && !teams_off()
+	if (it == I_GOTO && !to && !count && !fakeTo && !walk && !word_in(g_HeardMsg, "rotate") && !word_in(g_HeardMsg, "other site") && g_Fork && g_SiteCount > 0 && !g_BombPlanted && !teams_off()
 		&& t == 1 && (arg == SPOT_A || arg == SPOT_B))
 		push = rush ? 2 : 1
 	new bool:fun = fun_request(it)
@@ -15926,6 +16767,7 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 			answer(to, "r_req_mode", id, false, extra)
 		return to ? 1.5 : 0.0
 	}
+	g_NoShare = it == I_HOLD
 	new bot = to, done[33], nd
 	// one who can't see it (alive, and they're dead with alltalk off) never heard it
 	if (bot && !can_answer(bot, id))
@@ -16988,7 +17830,9 @@ voice_name(id, msg[])
 
 heard_line(id, const said[], bool:team, bool:typed)
 {
-	if (!is_user_connected(id) || (is_user_bot(id) && id != g_TestAsker) || !get_pcvar_num(g_pHumans) || g_Career || !get_pcvar_num(g_pLevel))
+	new bool:off = !get_pcvar_num(g_pHumans) || g_Career || !get_pcvar_num(g_pLevel)
+	// (Jailbreak's spoken orders work with the bots' chat off too)
+	if (!is_user_connected(id) || (is_user_bot(id) && id != g_TestAsker) || (off && !g_JailMode))
 	{
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "off")
 		return
@@ -17005,6 +17849,9 @@ heard_line(id, const said[], bool:team, bool:typed)
 	g_LineTeam = team
 	g_LineTyped = typed
 	// (a line that waited for a busy bot is in the chat already)
+	// (Jailbreak: what's said out loud, both sides hear)
+	if (g_JailMode && !typed)
+		team = false
 	if (!g_Replaying)
 		hist_add(id, msg, team ? get_user_team(id) : 0, -1, !typed)
 	// other languages: lowercase (UTF-8) and the phrases the order files know, in English
@@ -17018,6 +17865,28 @@ heard_line(id, const said[], bool:team, bool:typed)
 		voice_name(id, msg)
 	}
 	copy(g_HeardMsg, charsmax(g_HeardMsg), msg)
+	if (g_JailMode)
+	{
+		g_JailTo = 0
+		if (!distress_line(msg) && jail_line(id, msg, team, typed))
+			return
+		if (off)
+			return
+		if (g_JailTo)
+			team = false
+	}
+	// a plan for the map ("lets do long split", "forget the plan"): gm_tactics
+	if (!g_Replaying && callfunc_begin("tactics_said", "gm_tactics.amxx") == 1)
+	{
+		callfunc_push_int(id)
+		// (as it was said: a plan's name is a person's own words, not put right)
+		callfunc_push_str(said, false)
+		if (callfunc_end())
+		{
+			trace_add(g_TrDecision, charsmax(g_TrDecision), "plan")
+			return
+		}
+	}
 	// "timeleft", "nextmap": the server answers those itself
 	new first[16]
 	copyc(first, charsmax(first), msg, ' ')
@@ -17036,7 +17905,7 @@ heard_line(id, const said[], bool:team, bool:typed)
 		distress_heard(id, team)
 		return
 	}
-	new to = addressed(msg)
+	new to = g_JailMode && g_JailTo ? g_JailTo : addressed(msg)
 	// said to another person ("bob follow me"): theirs, not the bots'
 	if (!to && said_to_person(id, msg))
 	{
@@ -17140,7 +18009,7 @@ heard_line(id, const said[], bool:team, bool:typed)
 	new lv = get_pcvar_num(g_pLevel)
 	// (gm_botchat 3: the bots' own chat doesn't crowd out answers to people; spamming() still holds)
 	new bool:must = for_bots(id, msg, to, typed, team)
-	if (!must && ((lv < 3 && rate_capped(now)) || (!to && now < g_NextHeard)))
+	if (!must && ((lv < 3 && rate_capped(now) && !(g_JailMode && g_JailTo)) || (!to && now < g_NextHeard)))
 	{
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "rate")
 		return
@@ -17218,8 +18087,10 @@ heard_line(id, const said[], bool:team, bool:typed)
 	// a line to everyone gets answers)
 	if ((to || group) && lv >= 3)
 		chance = floatmax(chance, 0.97)
+	// (said to the warden: he answers)
+	new bool:sure = g_JailMode && g_JailTo && to == g_JailTo
 	trace_add(g_TrSection, charsmax(g_TrSection), section)
-	if (!must && random_float(0.0, 1.0) > floatmin(chance, lv >= 3 ? 0.97 : 0.95))
+	if (!must && !sure && random_float(0.0, 1.0) > floatmin(chance, lv >= 3 ? 0.97 : 0.95))
 	{
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "chance")
 		return
@@ -17642,6 +18513,13 @@ bool:ai_ask(bot, human, const written[], const section[], bool:team, Float:extra
 	// the mode, the round, how many are left each side, and the bot's own health, gun, money
 	if (g_ModeId[0])
 		json_field(body, charsmax(body), "mode", g_ModeId)
+	if (g_JailMode)
+	{
+		new role[96]
+		jail_role(bot, role, charsmax(role))
+		if (role[0])
+			json_field(body, charsmax(body), "role", role)
+	}
 	json_field(body, charsmax(body), "phase", !is_user_alive(bot) ? "dead" : g_RoundOver ? "round over" : g_Freeze ? "freeze time" : "live")
 	if (!teams_off() && (bt == 1 || bt == 2))
 	{
@@ -18303,9 +19181,15 @@ model_you_line(bot, out[], len)
 	if (alive && !g_Freeze && !g_RoundOver && g_Place[bot][0])
 		add(out, len, fmt(", at %s", g_Place[bot]))
 	// (run 7: the order it took and is still on)
-	new doing[48]
+	new doing[96]
 	if (model_fmt() >= 7 && alive && model_doing(bot, doing, charsmax(doing)))
 		add(out, len, fmt(" ^xC2;^xB7; doing: %s", doing))
+	else if (g_JailMode && alive)
+	{
+		jail_role(bot, doing, charsmax(doing))
+		if (doing[0])
+			add(out, len, fmt(" ^xC2;^xB7; doing: %s", doing))
+	}
 }
 
 // The prompt layout (gm_ai_model_fmt)
@@ -20549,6 +21433,7 @@ public cmd_filter()
 //  - distress: "i want to die" is someone down, "kys noob" isn't; nothing unkind at them
 //  - how lines to the lobby, bait and personal questions are read
 #include <gm_botchat_casual>
+#include <gm_botchat_places>
 #include <gm_botchat_banter>
 
 // gm_botchat_parse "<line>": how a line said by voice is read (the orders' numbers, what and who for)
@@ -20575,6 +21460,8 @@ public cmd_parse()
 				add(out, charsmax(out), fmt("(when %d %s)", kind, where))
 		}
 	}
+	if (read_argc() > 1 && get_pcvar_num(g_pAskTest) >= 2)
+		server_print("[bc] read %s", read_strict() ? "strict" : "loose")
 	server_print("[bc] parse ^"%s^"%s", m, out[0] ? out : " none")
 	return PLUGIN_HANDLED
 }
@@ -21187,10 +22074,51 @@ public cmd_selftest()
 		ok ? pass++ : fail++
 		server_print("[selftest] %s duration clamped (5 s to 5 min, the round's end)", ok ? "PASS" : "FAIL")
 	}
+	// the everyday orders (gm_botchat_casual.inc), and lines that only sound like one
+	{
+		static const CP[][] = { "everyone walk", "hurry up", "get out of my way", "spread out", "stay behind me", "you go first", "watch that door", "wait for my flash", "wait for my go", "pick up that gun", "somebody get the bomb", "guard the bomb", "switch to your pistol", "take your silencer off", "hold your fire", "buy armor", "buy a kit", "dont buy an awp", "buy an awp", "stay alive", "dont plant yet", "he's mine", "let me clutch", "he's low", "he's defusing", "behind you", "copy me", "do what i do", "be my bodyguards", "lets play red light green light", "make a tower", "flashlights on", "strat roulette", "give us a dumb strat", "human wall", "freeze when i look at you", "say hello in all chat", "rate my shot", "play it slow", "can you guys please spread out", "alright everybody copy me" }
+		static const CE[] = { PL_WALK, PL_RUN, PL_MOVE, PL_SPACE, PL_BEHIND, PL_POINT, PL_WATCH, PL_WAITFLASH, PL_WAITGO, PL_PICKUP, PL_GETBOMB, PL_GUARDBOMB, PL_PISTOL, PL_SIL_OFF, PL_HOLDFIRE, PL_ARMOR, PL_KIT, PL_NOAWP, PL_BUYGUN + CSW_AWP, PL_SAVE, PL_NOPLANT, PL_LEAVEHIM, PL_CLUTCH, PL_HURT, PL_STOPDEF, PL_TURN, PL_COPY, PL_COPY, PL_VIP, PL_REDGAME, PL_TOWER, PL_LIGHT_ON, PL_STRAT, PL_STRAT, PL_WALL, PL_STATUES, PL_SAY, PL_RATE, PL_WALK, PL_SPACE, PL_COPY }
+		static const CN[][] = { "i have to walk my dog", "they are running away", "he was in my way", "move on", "run it back", "what a move", "i need to buy an awp", "that was a nice rotate", "you look like a statue lol", "my flashlight is broken", "go get some sleep", "nice save", "i was blocked", "why did you move", "he has a silencer", "i hate this map" }
+		new m[192], list[3], args[3], places[3][32], targets[3][4], nt[3]
+		for (new i = 0; i < sizeof CP; i++)
+		{
+			copy(m, charsmax(m), CP[i])
+			normalize(m)
+			new n = parse_intents(0, m, list, args, places, targets, nt)
+			new bool:ok = n == 1 && list[0] == I_PLAY && args[0] == CE[i]
+			ok ? pass++ : fail++
+			server_print("[selftest] %s casual ^"%s^" -> %d %d (want %d)", ok ? "PASS" : "FAIL", CP[i], n ? list[0] : 0, n ? args[0] : 0, CE[i])
+		}
+		for (new i = 0; i < sizeof CN; i++)
+		{
+			copy(m, charsmax(m), CN[i])
+			normalize(m)
+			new bool:ok = !parse_intents(0, m, list, args, places, targets, nt)
+			ok ? pass++ : fail++
+			server_print("[selftest] %s not an order ^"%s^" -> %d", ok ? "PASS" : "FAIL", CN[i], ok ? 0 : list[0])
+		}
+		copy(m, charsmax(m), "stop, look at me")
+		new bool:ok = parse_intents(0, m, list, args, places, targets, nt) == 1 && list[0] == I_PLAY && args[0] == PL_ATTEND
+		copy(m, charsmax(m), "hold up, go b")
+		ok = ok && parse_intents(0, m, list, args, places, targets, nt) == 1 && list[0] == I_GOTO
+		ok = ok && name_sounds("leak", "leek") && name_sounds("derrick", "derek") && !name_sounds("bomb", "leek")
+		ok ? pass++ : fail++
+		server_print("[selftest] %s stop, then something else; names by sound", ok ? "PASS" : "FAIL")
+		new sw[32]
+		copy(sw, charsmax(sw), "go a")
+		site_swap(sw, 'a', 'b')
+		ok = bool:equal(sw, "go b")
+		ok ? pass++ : fail++
+		server_print("[selftest] %s the other site", ok ? "PASS" : "FAIL")
+		// several people: whose a bot is, shared out evenly
+		ok = order_share(0, 0) == 0 && order_share(3, 1) == 1 && order_share(2, 1) == 0 && order_share(5, 0) == 1
+		ok ? pass++ : fail++
+		server_print("[selftest] %s several people share the bots", ok ? "PASS" : "FAIL")
+	}
 	// two real sessions, line by line: what each is taken as (-1 in the rest: anything)
 	{
 		static const SL[][] = { "Can you guys hear me or not? Hello?","Tank, you better plant or you're gonna die.","Can somebody buy me again?","Look at me!","Leek, jump, up and down.","Shoot the wall, go crazy.","Tank, look at me.","Tank, I need you to do something crazy.","Do some crazy, go nuts, storm or something.","You're guarding the corner. Come on, go rush.","Yes, give me the bomb.","Who's got the bomb? Give me the bomb.","Derek, could someone flash B?","Can someone give me the bomb?","Come with me, let's rush A.","And we'll get a flash.","Yeah, squishy, can you do something crazy for me?","I don't care that you're guarding the bomb, do something insane.","Alright guys, it's former conga line, Celery, you take the lead.","Let's go, KongaTime, Celery takes the lead.","Alright, let's do a conga line. Leek, you take the lead.","Alright guys, let's do a conga line, everybody follow me.","Single file, everybody.","Let's do a Kongaline.","Let's do the Kongaline.","Everybody line up behind me.","Alright, everybody do something crazy.","I wanna see some craziness.","I need you guys to do something crazy.","Leek, I need you to rush in there with your knife.","Leek, don't be afraid, run in there with your knife.","Everybody buy a grenade and I want you to throw it immediately.","Anybody got a flash? It can flash B.","Alright, I need a nap, you can follow me.","Nap, come here.","Alright, nap, follow me.","Regoing, come back.","Alright, let's go, let's go B.","Alright, let's go B.","Anybody got a flash, the flash, the B site?","Alright, Ethan, follow me. Get a flash.","come with me and flash the bomb site","Nuk, where are you? Ethan, flash, what are you doing?","Yeah, the C4, give me the C4.","Follow me.","buy flash this round","Guys come with me.","Can you guys flash the bomb site?","Flash to bomb site.","Come on guys, flash the bomb site.","buy flash next time please","we need to flash next time, stick with me","Hi guys, buy flashes, follow me.","Guys, I'm at bomb site B, I need you to flash it for me.","Everybody circle around me.","Okay, now everybody shoot at the sky.","Squishy, get back here.","Squishy, do you have any grenades?","Throw your gun in the air.","throw your gun","alright guys i need you to toss your weapons","look up","can you spin around please","pull out your knife","stop shooting","everybody reload","everyone form a line","can you please stay right here","flash the B site","throw a grenade now","okay guys please follow behind me","what are you guys up to?","Hell yeah, they get it.","What are you guys doing?","The fuck was that?","nice flash","who threw that flash","i got flashed","my gun is bad","look at the score" }
-		static const SI[][2] = { {0, 0}, {I_PLANT, 0}, {I_BUYFOR, 0}, {I_LOOK, 0}, {I_JUMP, 0}, {I_SHOOT, I_CRAZY}, {I_LOOK, 0}, {I_CRAZY, 0}, {I_CRAZY, 0}, {I_FOLLOW, 0}, {I_GIVEBOMB, 0}, {I_BOMB, I_GIVEBOMB}, {I_UTIL, 0}, {I_GIVEBOMB, 0}, {I_FOLLOW, 0}, {I_BUYNADE, 0}, {I_CRAZY, 0}, {I_CRAZY, 0}, {I_CONGA, 0}, {I_CONGA, 0}, {I_CONGA, 0}, {I_CONGA, 0}, {I_CONGA, 0}, {I_CONGA, 0}, {I_CONGA, 0}, {I_CONGA, 0}, {I_CRAZY, 0}, {I_CRAZY, 0}, {I_CRAZY, 0}, {I_CRAZY, 0}, {I_CRAZY, 0}, {I_BUYNADE, 0}, {I_UTIL, 0}, {I_FOLLOW, 0}, {I_COME, 0}, {I_FOLLOW, 0}, {I_COME, 0}, {I_GOTO, 0}, {I_GOTO, 0}, {I_UTIL, 0}, {I_FOLLOW, I_BUYNADE}, {I_FOLLOW, I_UTIL}, {I_WHEREYOU, I_UTIL}, {I_GIVEBOMB, 0}, {I_FOLLOW, 0}, {I_BUYNADE, 0}, {I_FOLLOW, 0}, {I_UTIL, 0}, {I_UTIL, 0}, {I_UTIL, 0}, {I_BUYNADE, 0}, {I_BUYNADE, I_FOLLOW}, {I_BUYNADE, I_FOLLOW}, {I_UTIL, 0}, {I_CIRCLE, 0}, {I_DOIT, 0}, {I_COME, 0}, {I_NADES, 0}, {I_DOIT, 0}, {I_DOIT, 0}, {I_DOIT, 0}, {I_DOIT, 0}, {I_DOIT, 0}, {I_DOIT, 0}, {I_DOIT, 0}, {I_DOIT, 0}, {I_LINEUP, 0}, {I_HOLD, 0}, {I_UTIL, 0}, {I_UTIL, 0}, {I_FOLLOW, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0} }
+		static const SI[][2] = { {0, 0}, {I_PLANT, 0}, {I_BUYFOR, 0}, {I_LOOK, 0}, {I_JUMP, 0}, {I_SHOOT, I_CRAZY}, {I_LOOK, 0}, {I_CRAZY, 0}, {I_CRAZY, 0}, {I_FOLLOW, 0}, {I_GIVEBOMB, 0}, {I_BOMB, I_GIVEBOMB}, {I_UTIL, 0}, {I_GIVEBOMB, 0}, {I_FOLLOW, 0}, {I_BUYNADE, 0}, {I_CRAZY, 0}, {I_CRAZY, 0}, {I_CONGA, 0}, {I_CONGA, 0}, {I_CONGA, 0}, {I_CONGA, 0}, {I_CONGA, 0}, {I_CONGA, 0}, {I_CONGA, 0}, {I_CONGA, 0}, {I_CRAZY, 0}, {I_CRAZY, 0}, {I_CRAZY, 0}, {I_CRAZY, 0}, {I_CRAZY, 0}, {I_BUYNADE, 0}, {I_UTIL, 0}, {I_FOLLOW, 0}, {I_COME, 0}, {I_FOLLOW, 0}, {I_COME, 0}, {I_GOTO, 0}, {I_GOTO, 0}, {I_UTIL, 0}, {I_FOLLOW, I_BUYNADE}, {I_FOLLOW, I_UTIL}, {I_WHEREYOU, I_UTIL}, {I_GIVEBOMB, 0}, {I_FOLLOW, 0}, {I_BUYNADE, 0}, {I_FOLLOW, 0}, {I_UTIL, 0}, {I_UTIL, 0}, {I_UTIL, 0}, {I_BUYNADE, 0}, {I_BUYNADE, I_FOLLOW}, {I_BUYNADE, I_FOLLOW}, {I_UTIL, 0}, {I_CIRCLE, 0}, {I_DOIT, 0}, {I_COME, 0}, {I_NADES, 0}, {I_DOIT, 0}, {I_DOIT, 0}, {I_DOIT, 0}, {I_DOIT, 0}, {I_DOIT, 0}, {I_DOIT, 0}, {I_PLAY, 0}, {I_DOIT, 0}, {I_LINEUP, 0}, {I_HOLD, 0}, {I_UTIL, 0}, {I_UTIL, 0}, {I_FOLLOW, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0} }
 		for (new i = 0; i < sizeof SL; i++)
 		{
 			new m[192], list[3], args[3], places[3][32], targets[3][4], nt[3]
@@ -21353,6 +22281,98 @@ public cmd_selftest()
 	{
 		c[i] ? pass++ : fail++
 		server_print("[selftest] %s orders rule: %s", c[i] ? "PASS" : "FAIL", CN[i])
+	}
+	// Jailbreak: the warden's lines (what the first order is; talk is none), a prisoner's to the warden
+	{
+		static const L[][] = { "open the cells", "open the cells please", "alright, open up the cells", "open the cell doors", "open the sells", "let them out",
+			"unlock the cells", "everyone out", "everybody get out", "get out of your cells", "come out of your cells now", "ok prisoners step out",
+			"line up", "everyone line up", "line up against the wall", "form a line", "i want you all to line up in front of me", "stand in a line",
+			"everybody get in line", "can you all line up?", "get up against that wall", "come to me", "everyone come here", "get over here",
+			"all of you come over here right now", "gather around me", "come closer guys", "follow me", "everybody follow me please", "okay prisoners, follow me",
+			"come with me", "stay behind me", "fallow me", "stay", "freeze", "everybody freeze!",
+			"freeze or I'll shoot", "don't move", "nobody move", "stop moving", "hold it right there", "stay where you are",
+			"stop right there", "wait here", "everyone wait", "go to the yard", "everyone go to the pool", "go over there",
+			"move over there", "get to the pool", "walk to where I'm looking", "everyone go stand in that corner", "run to the soccer field", "go back to your cells",
+			"get back in your cells", "stay in your cells", "crouch", "everyone crouch", "get down", "get down on the ground",
+			"on your knees", "everybody get on the floor", "duck down", "stand up", "get up", "jump",
+			"everyone jump", "jump up and down", "start jumping", "look at the wall", "face the wall", "face away",
+			"turn around", "everybody turn around", "look the other way", "look at me", "everyone face me", "hands up",
+			"put your hands up", "look at the floor", "drop your weapons", "drop your guns", "knives away", "put your knife away",
+			"spin around", "everybody dance", "do a dance", "it's a freeday", "freeday", "free day for everyone",
+			"everybody gets a freeday", "do whatever you want", "let's race", "race to the pool", "last one there dies", "last one to me is out",
+			"first one to the yard wins", "let's box", "everyone box", "fight each other", "boxing", "you two box",
+			"simon says", "let's play Simon says", "lets play a game of simon says", "simon says crouch", "Simon says, jump!", "simon says everybody get down",
+			"simon says stand up", "red light, green light", "let's play red light green light", "red light", "green light!", "let's play hide and seek",
+			"everybody hide", "last one to jump is out", "last one to crouch dies", "first one to jump gets a freeday", "cancel", "never mind",
+			"stop", "stop fighting", "game over", "go", "1, 2, 3, go!", "three two one go",
+			"on three, race to the pool", "when i say go, everybody jump", "in five seconds everybody crouch", "hold your fire", "don't shoot", "guards, cover the cells",
+			"cover the cells", "guards follow me", "watch that door", "kill the rebel", "guards, hold your position", "im the warden, everyone line up",
+			"why are you moving? everybody freeze!", "you need to line up", "go to the yard and line up", "open the cells and follow me", "open the cells?", "should i open the cells",
+			"should I open the cells?", "who opened the cells", "the cells are open", "i'm going to open the cells", "i'll open the cells in a second", "don't open the cells",
+			"he said open the cells", "he said, open the cells", "how do i open the cells", "when i open the cells, line up", "if anyone moves, freeze", "if you follow me you die",
+			"why did you jump", "nice jump", "wait what", "wait, what?", "hold on", "come on",
+			"come on guys", "lol", "what's up guys", "where is everyone", "do you guys want a freeday", "who wants to race?",
+			"do you want to play simon says?", "no freeday today", "i want a freeday", "they should line up", "i got shot in the back", "slow down",
+			"calm down", "stop talking", "you guys are slow", "that was a good race", "last round was fun", "go to hell",
+			"get out of here lol", "follow me on twitch", "i think we should wait", "are you following me", "did he drop his knife", "i can't jump",
+			"here we go", "ready?", "good job everyone", "hey guys" }
+		static const E[] = { JO_OPEN, JO_OPEN, JO_OPEN, JO_OPEN, JO_OPEN, JO_OPEN, JO_OPEN, JO_OUT,
+			JO_OUT, JO_OUT, JO_OUT, JO_OUT, JO_LINEUP, JO_LINEUP, JO_LINEUP, JO_LINEUP,
+			JO_LINEUP, JO_LINEUP, JO_LINEUP, JO_LINEUP, JO_LINEUP, JO_COME, JO_COME, JO_COME,
+			JO_COME, JO_COME, JO_COME, JO_FOLLOW, JO_FOLLOW, JO_FOLLOW, JO_FOLLOW, JO_FOLLOW,
+			JO_FOLLOW, JO_STAY, JO_STAY, JO_STAY, JO_STAY, JO_STAY, JO_STAY, JO_STAY,
+			JO_STAY, JO_STAY, JO_STAY, JO_STAY, JO_STAY, JO_GOTO, JO_GOTO, JO_GOTO,
+			JO_GOTO, JO_GOTO, JO_GOTO, JO_GOTO, JO_GOTO, JO_CELLS, JO_CELLS, JO_CELLS,
+			JO_CROUCH, JO_CROUCH, JO_CROUCH, JO_CROUCH, JO_CROUCH, JO_CROUCH, JO_CROUCH, JO_STAND,
+			JO_STAND, JO_JUMP, JO_JUMP, JO_JUMP, JO_JUMP, JO_AWAY, JO_AWAY, JO_AWAY,
+			JO_AWAY, JO_AWAY, JO_AWAY, JO_LOOK, JO_LOOK, JO_UP, JO_UP, JO_DOWN,
+			JO_DROP, JO_DROP, JO_DROP, JO_DROP, JO_SPIN, JO_DANCE, JO_DANCE, JO_FREEDAY,
+			JO_FREEDAY, JO_FREEDAY, JO_FREEDAY, JO_FREEDAY, JO_RACE, JO_RACE, JO_RACE, JO_RACE,
+			JO_RACE, JO_BOX, JO_BOX, JO_BOX, JO_BOX, JO_BOX, JO_SIMON, JO_SIMON,
+			JO_SIMON, JO_CROUCH, JO_JUMP, JO_CROUCH, JO_STAND, JO_REDLIGHT, JO_REDLIGHT, JO_RED,
+			JO_GREEN, JO_HIDE, JO_HIDE, JO_REACT, JO_REACT, JO_REACT, JO_CANCEL, JO_CANCEL,
+			JO_STOP, JO_STOP, JO_STOP, JO_GO, JO_GO, JO_GO, JO_RACE, JO_JUMP,
+			JO_CROUCH, JG_HOLDFIRE, JG_HOLDFIRE, JG_COVER, JG_COVER, JG_FOLLOW, JG_COVER, JG_KILL,
+			JG_STAY, JO_LINEUP, JO_STAY, JO_LINEUP, JO_GOTO, JO_OPEN, JO_NONE, JO_NONE,
+			JO_NONE, JO_NONE, JO_NONE, JO_NONE, JO_NONE, JO_NONE, JO_NONE, JO_NONE,
+			JO_NONE, JO_NONE, JO_NONE, JO_NONE, JO_NONE, JO_NONE, JO_NONE, JO_NONE,
+			JO_NONE, JO_NONE, JO_NONE, JO_NONE, JO_NONE, JO_NONE, JO_NONE, JO_NONE,
+			JO_NONE, JO_NONE, JO_NONE, JO_NONE, JO_NONE, JO_NONE, JO_NONE, JO_NONE,
+			JO_NONE, JO_NONE, JO_NONE, JO_NONE, JO_NONE, JO_NONE, JO_NONE, JO_NONE,
+			JO_NONE, JO_NONE, JO_NONE, JO_NONE, JO_NONE, JO_NONE }
+		for (new i = 0; i < sizeof L; i++)
+		{
+			new m[192]
+			copy(m, charsmax(m), L[i])
+			normalize(m)
+			voice_words(m)
+			new n = jail_parse(0, m, true, false), got = n ? g_JO[0] : JO_NONE
+			got == E[i] ? pass++ : fail++
+			if (got != E[i])
+				server_print("[selftest] FAIL jail ^"%s^" -> %d, not %d", L[i], got, E[i])
+		}
+		static const W[][] = { "warden, what do we do?", "warden what are we doing", "warren, what do we do?", "Gordon, where do we go", "what's the order warden?", "hey warden, repeat",
+			"warden, repeat that", "boss what did you say", "can we have a freeday warden?", "warden can we get a free day", "warden, can i have last request?", "warden how many rebels?",
+			"warden, how many of us are left", "warden, open the cells", "warden, let us out", "warden let's play simon says", "warden, can we race", "warden can we play hide and seek",
+			"warden, give me a gun", "warden don't shoot", "warden, follow me", "warden, crouch", "warden, how are you", "warden you suck",
+			"warden", "hello warden", "the warden is camping", "kill the warden", "who is the warden", "open the cells" }
+		static const WE[] = { JW_ORDER, JW_ORDER, JW_ORDER, JW_ORDER, JW_ORDER, JW_REPEAT, JW_REPEAT, JW_REPEAT,
+			JW_FREEDAY, JW_FREEDAY, JW_LR, JW_REBELS, JW_LEFT, JW_OPEN, JW_OPEN, JW_GAME,
+			JW_GAME, JW_GAME, JW_GUN, JW_MERCY, JW_COMMAND, JW_COMMAND, JW_NONE, JW_NONE,
+			JW_NONE, JW_NONE, -1, -1, -1, -1 }
+		for (new i = 0; i < sizeof W; i++)
+		{
+			new m[192], body[128], game, got = -1
+			copy(m, charsmax(m), W[i])
+			normalize(m)
+			jail_words(m, 127, false)
+			new called = jail_warden_called(m, body, charsmax(body))
+			if (called == 2)
+				got = body[0] ? jail_asked(0, body, game) : 0
+			got == WE[i] ? pass++ : fail++
+			if (got != WE[i])
+				server_print("[selftest] FAIL warden ^"%s^" -> %d (called %d, ^"%s^"), not %d", W[i], got, called, body, WE[i])
+		}
 	}
 	server_print("[selftest] %d passed, %d failed", pass, fail)
 	return PLUGIN_HANDLED
@@ -21689,4 +22709,1046 @@ public api_say(id, const line[], team)
 	g_ModeSayAt[id] = now
 	queue(id, 0, text, MAX_CHAIN, team != 0, 0.3, "mode_say", true, true)
 	return 1
+}
+
+// ---- Jailbreak: the warden's orders in plain words, and talking to "warden" -----------------
+// A person who's the warden says or types an order (either chat, voice too) and gm_jail has the
+// prisoners do it (jb_spoken); any person who's a guard can tell the guard bots. Only clear orders:
+// questions, quotes, "if"s and talk about what happened aren't, and nothing a prisoner says is one.
+// "Warden, ..." from anyone is said to the bot who's the warden, as if by name (jb_ask decides what it
+// grants). docs/notes/bot-commands.md lists the wordings.
+
+jail_state(what)
+{
+	if (!g_JailMode || callfunc_begin("jb_state", "gm_jail.amxx") != 1)
+		return 0
+	callfunc_push_int(what)
+	return callfunc_end()
+}
+
+// The word is one of a ",a,b,c," list
+bool:jl(const word[], const list[])
+{
+	new k[28]
+	formatex(k, charsmax(k), ",%s,", word)
+	return word[0] && contain(list, k) != -1
+}
+
+// One of the line's words is
+bool:jw(const c[], const list[])
+{
+	new w[24], k
+	for (new i = 0; ; i++)
+	{
+		if (c[i] && (isalnum(c[i]) || c[i] == 39))
+		{
+			if (k < charsmax(w))
+				w[k++] = c[i]
+			continue
+		}
+		w[k] = 0
+		if (k && jl(w, list))
+			return true
+		k = 0
+		if (!c[i])
+			return false
+	}
+	return false
+}
+
+// It starts with these words
+bool:js(const c[], const what[])
+{
+	new l = strlen(what)
+	return equal(c, what, l) && !isalnum(c[l])
+}
+
+// What's said many ways (and what voice writes for it), as one word or the usual ones
+jail_words(msg[], len, bool:typed)
+{
+	static const W[][] = { "free day=freeday", "three day=freeday", "free-day=freeday", "hide and seek=hideseek", "hide n seek=hideseek", "hide & seek=hideseek", "hide-and-seek=hideseek", "hide and go seek=hideseek",
+		"red light, green light=rlgl", "red light green light=rlgl", "red light and green light=rlgl", "redlight greenlight=rlgl", "redlight=red light", "greenlight=green light",
+		"up and down=updown", "simons says=simon says", "simon say=simon says", "simon said=simon says", "simon sez=simon says", "salmon says=simon says", "simon says,=simon says", "simon says:=simon says",
+		"line-up=line up", "lineup=line up", "sells=cells", "cell doors=cells", "cell door=cells", "jail doors=cells", "jail cells=cells", "prison cells=cells", "jails=cells", "cages=cells", "every one=everyone",
+		"every body=everybody", "no body=nobody", "war day=warday", "k o s=kos", "kill on sight=kos", "hold your fire=holdfire", "hold fire=holdfire", "cease fire=holdfire", "ceasefire=holdfire",
+		"do not=dont", "dont anybody=dont", "dont anyone=dont", "dont any of you=dont", "dont you dare=dont", "dont even=dont", "dont you=dont", "don t=dont", "right where you are=there", "where you are=there", "where you stand=there",
+		"where im looking=there", "where i am looking=there", "where i look=there", "where im pointing=there", "where i point=there", "where im aiming=there", "where i aim=there",
+		"terrorists=prisoners", "prisoner's=prisoners", "ladies and gentlemen=prisoners", "ready, set, go=ready set go", "and then=then", "each and every one=everyone" }
+	static const V[][] = { "war den=warden", "ward in=warden", "ward and=warden", "warned in=warden", "warren=warden", "warrens=warden", "gordon=warden", "wharton=warden", "warton=warden", "worden=warden",
+		"wardon=warden", "wardan=warden", "wardin=warden", "warding=warden", "walden=warden", "open the sales=open the cells", "open the sails=open the cells", "open the self=open the cells", "open the cell=open the cells",
+		"opened the cells=open the cells", "lying up=line up", "lined up=line up", "free the day=freeday" }
+	new from[28], to[20]
+	for (new i = 0; i < sizeof W + (typed ? 0 : sizeof V); i++)
+	{
+		new one[48]
+		if (i < sizeof W)
+			copy(one, charsmax(one), W[i])
+		else
+			copy(one, charsmax(one), V[i - sizeof W])
+		new eq = contain(one, "=")
+		copy(to, charsmax(to), one[eq + 1])
+		one[eq] = 0
+		copy(from, charsmax(from), one)
+		if (contain(msg, from) == -1)
+			continue
+		// (someone's own name, or "who opened the cells": left as it is)
+		if (i >= sizeof W && (addressed(from) || (equal(from, "opened", 6) && !equal(msg, from, strlen(from)))))
+			continue
+		replace_word(msg, len, from, to)
+	}
+}
+
+// The line starts (or ends) with the warden's title: 2, and `body` is the rest. Only about him: 1
+jail_warden_called(const msg[], body[], len)
+{
+	static const WHO[] = ",warden,wardens,warden's,boss,chief,"
+	static const LEAD[] = ",hey,yo,ok,okay,hi,hello,please,um,uh,so,but,and,mr,mister,sir,dear,the,oh,well,excuse,me,our,ey,ay,hay,"
+	new c[128], w[24], at, guard
+	copy(c, charsmax(c), msg)
+	for (new i = 0; c[i]; i++)
+		if (c[i] == ',' || c[i] == '.' || c[i] == '!' || c[i] == ':' || c[i] == '-')
+			c[i] = ' '
+	while (replace_string(c, charsmax(c), "  ", " ")) {}
+	trim(c)
+	body[0] = 0
+	while (c[at] && guard++ < 5)
+	{
+		copyc(w, charsmax(w), c[at], ' ')
+		new l = strlen(w)
+		new q = l
+		while (q > 0 && w[q - 1] == '?')
+			w[--q] = 0
+		if (jl(w, WHO))
+		{
+			while (c[at + l] == ' ')
+				l++
+			copy(body, len, c[at + l])
+			// ("the warden is camping": about him)
+			new nx[16]
+			copyc(nx, charsmax(nx), body, ' ')
+			if (jl(nx, ",is,was,has,died,dies,sucks,just,needs,should,said,says,got,killed,shot,"))
+				return 1
+			return 2
+		}
+		if (!jl(w, LEAD))
+			break
+		at += l
+		while (c[at] == ' ')
+			at++
+	}
+	new l = strlen(c), bool:q
+	while (l && c[l - 1] == '?')
+	{
+		c[--l] = 0
+		q = true
+	}
+	trim(c)
+	l = strlen(c)
+	new sp = l
+	while (sp > 0 && c[sp - 1] != ' ')
+		sp--
+	if (sp > 1 && jl(c[sp], WHO) && !jl_before(c, sp))
+	{
+		c[sp - 1] = 0
+		copy(body, len, c)
+		if (q)
+			add(body, len, "?")
+		return 2
+	}
+	return jw(c, ",warden,wardens,") ? 1 : 0
+}
+
+// ("kill the warden", "who is warden": not called)
+bool:jl_before(const c[], sp)
+{
+	new p = sp - 1, w[16], k
+	new s = p
+	while (s > 0 && c[s - 1] != ' ')
+		s--
+	while (s < p && k < charsmax(w))
+		w[k++] = c[s++]
+	w[k] = 0
+	return jl(w, ",the,a,is,be,my,our,your,are,new,got,as,")
+}
+
+// "... or die", "... until i say"
+jail_cut(out[])
+{
+	static const CUT[][] = { " or die", " or else", " or you", " or i", " or ill", " or get", " or be", " until ", " till ", " for a sec", " for a min", " for now", " so i can", " so that", " because " }
+	for (new i = 0; i < sizeof CUT; i++)
+	{
+		new at = contain(out, CUT[i])
+		if (at > 1)
+			out[at] = 0
+	}
+}
+
+// What an order is wrapped in, off: "ok prisoners i want you all to", "everyone needs to"
+jail_plain(const c[], out[], len)
+{
+	static const LEAD[][] = { "prisoners", "prisoner", "inmates", "inmate", "convicts", "criminals", "listen up", "listen", "attention", "all prisoners", "every prisoner", "everyone else", "the rest of you", "the rest", "rest of you",
+		"i said", "i want all of you", "i want you all", "i want everyone", "i want everybody", "i want to see everyone", "i want to see you", "i need everyone", "i need you all", "i need everybody", "i order you", "i order you all",
+		"needs to", "need to", "has to", "have to", "must", "gotta", "got to", "time to", "time for", "its time to", "its time for", "its", "it is", "today is", "this is", "warden says", "the warden says", "order", "orders", "new order", "next order", "my order is",
+		"the order is", "next", "finally", "play", "start", "have", "do", "lets have", "game of", "round of", "gentlemen", "ladies", "you guys", "you lot", "yall", "all of yall", "um", "uh", "alright then", "back", "all", "each of you", "every one of you",
+		"you will", "you all will", "you are going to", "you are now", "everybody is", "everyone is", "gets", "get to", "give", "gave", "hurry up", "hurry", "start to", "begin to", "folks", "people", "lads", "boys" }
+	static const TAIL[][] = { "prisoners", "inmates", "people", "folks", "boys", "lads", "ladies", "gentlemen", "all of you", "you all", "all", "again", "quickly", "lol", "haha", "ok", "okay", "sir", "this instant", "at once", "right away", "real quick", "fast" }
+	copy(out, len, c)
+	jail_cut(out)
+	new was[128]
+	for (new guard = 0; guard < 8; guard++)
+	{
+		copy(was, charsmax(was), out)
+		new tmp[128]
+		copy(tmp, charsmax(tmp), out)
+		order_plain(tmp, out, len)
+		new l = strlen(out)
+		for (new i = 0; i < sizeof LEAD; i++)
+		{
+			new k = strlen(LEAD[i])
+			if (k < l && equal(out, LEAD[i], k) && out[k] == ' ')
+			{
+				// ("get to the pool", "back to your cells", "do a dance": the words after tell)
+				copy(tmp, charsmax(tmp), out[k + 1])
+				copy(out, len, tmp)
+				l = strlen(out)
+			}
+		}
+		for (new i = 0; i < sizeof TAIL; i++)
+		{
+			new k = strlen(TAIL[i])
+			if (k + 1 < l && out[l - k - 1] == ' ' && equal(out[l - k], TAIL[i]))
+			{
+				out[l - k - 1] = 0
+				l = strlen(out)
+			}
+		}
+		trim(out)
+		if (equal(was, out))
+			return
+	}
+}
+
+// Talk, not an order: 1; what comes after it isn't one either: 2 ("if anyone moves, ...", "he said, ...")
+jail_chatter(const raw[])
+{
+	new c[128]
+	copy(c, charsmax(c), raw)
+	trim(c)
+	// (a request put as a question is one: "can you all line up?")
+	static const ASK[][] = { "can you", "could you", "will you", "would you", "can everyone", "could everyone", "can everybody", "could everybody", "can all", "could all", "can yall", "can the prisoners", "can prisoners", "would everyone", "would everybody", "can we all" }
+	new bool:ask
+	for (new i = 0; i < sizeof ASK && !ask; i++)
+		ask = contain(c, ASK[i]) >= 0 && contain(c, ASK[i]) < 24
+	if (contain(c, "?") != -1 && !ask)
+		return 1
+	if (contain(c, "^"") != -1)
+		return 2
+	if (jw(c, ",if,unless,when,whenever,") || js(c, "once"))
+		return 2
+	if ((word_in(c, "said") || word_in(c, "told") || word_in(c, "say") || word_in(c, "says")) && !word_in(c, "i said") && !word_in(c, "simon says") && !word_in(c, "warden says") && !word_in(c, "say hi"))
+		return 2
+	if (jw(c, ",what,whats,why,whys,who,whos,whose,how,hows,where,wheres,which,was,were,did,didnt,does,doesnt,had,been,would,wouldnt,should,shouldnt,could,couldnt,think,thought,guess,know,knows,remember,wish,wanted,asked,asking,saw,heard,hear,he,hes,she,shes,they,theyre,them,him,yesterday,imagine,because,cant,wont,isnt,arent,wasnt,havent,ive,im,ill,id,youre,almost,nice,sick,wow,about,")
+		&& !ask && !word_in(c, "let them out") && !word_in(c, "release them") && !word_in(c, "let em out") && !js(c, "you should") && !js(c, "everyone should") && !js(c, "im the warden") && !word_in(c, "drop them")
+		&& !word_in(c, "watch them") && !word_in(c, "kill him") && !word_in(c, "shoot him") && !word_in(c, "get him") && !word_in(c, "kill them") && !word_in(c, "youre free") && !word_in(c, "can see them"))
+		return 1
+	if (word_in(c, "i") && !word_in(c, "i said") && !word_in(c, "i want") && !word_in(c, "i need") && !word_in(c, "i order") && !word_in(c, "i can see"))
+		return 1
+	if (js(c, "is") || js(c, "are") || js(c, "am") || js(c, "do you") || js(c, "do we") || js(c, "have you") || js(c, "has anyone") || js(c, "may") || js(c, "can we have") || js(c, "can we get") || js(c, "shall"))
+		return 1
+	if (word_in(c, "last round") || word_in(c, "next round") || word_in(c, "last time") || word_in(c, "next time") || word_in(c, "supposed to"))
+		return 1
+	if (word_in(c, "never") && !word_in(c, "never mind"))
+		return 1
+	if (word_in(c, "dont") && !word_in(c, "dont move") && !word_in(c, "dont leave") && !word_in(c, "dont shoot") && !word_in(c, "dont fire") && !word_in(c, "dont kill") && !word_in(c, "dont freekill")
+		&& !word_in(c, "dont look at me") && !word_in(c, "dont stop"))
+		return 1
+	return 0
+}
+
+// A place by its name on any map; else where he's looking
+jail_place(const c[])
+{
+	if (jw(c, ",cells,cell,"))
+		return JP_CELLS
+	if (jw(c, ",pool,water,pools,"))
+		return JP_POOL
+	if (jw(c, ",yard,courtyard,outside,"))
+		return JP_YARD
+	if (jw(c, ",armory,armoury,armor,"))
+		return JP_ARMORY
+	if (jw(c, ",wall,walls,"))
+		return JP_WALL
+	if (jw(c, ",me,here,"))
+		return JP_ME
+	return JP_AIM
+}
+
+// A clause (its wrapping off) as an order to the prisoners. `crowd`: said to all of them
+jail_order(const c[], const raw[], bool:crowd, bool:whole, &place, &flags)
+{
+	new n = count_words(c), w1[24], w2[24], rest[128]
+	place = JP_AIM
+	if (!n || n > 9)
+		return JO_NONE
+	copy(rest, charsmax(rest), c)
+	strtok2(rest, w1, charsmax(w1), rest, charsmax(rest), ' ', TRIM_FULL)
+	copyc(w2, charsmax(w2), rest, ' ')
+	// -- games
+	if (word_in(c, "rlgl"))
+		return JO_REDLIGHT
+	if (n <= 3 && js(c, "red light"))
+		return JO_RED
+	if (n <= 3 && js(c, "green light"))
+		return JO_GREEN
+	if (word_in(c, "hideseek"))
+		return jl(w1, ",stop,end,no,cancel,") ? JO_STOP : (word_in(c, "day") ? JO_HNSDAY : JO_HIDE)
+	if (equal(w1, "hide") && n <= 4)
+		return JO_HIDE
+	if (jl(w1, ",warday,") && n <= 3)
+		return JO_WARDAY
+	if (equal(c, "simon") || equal(c, "simon says") || (word_in(c, "simon says") && n <= 4 && jl(w1, ",game,some,quick,")))
+		return JO_SIMON
+	if (jw(c, ",last,first,") && jw(c, ",one,person,guy,prisoner,man,inmate,to,") && !js(c, "first of") && !word_in(c, "request"))
+	{
+		if (word_in(c, "first"))
+			flags |= JF_FIRST
+		place = 1
+		if (jw(c, ",jump,jumps,jumping,hop,hops,"))
+			return JO_REACT
+		if (jw(c, ",crouch,crouches,crouching,duck,ducks,down,squat,squats,kneel,knees,"))
+		{
+			flags |= JF_CROUCH
+			return JO_REACT
+		}
+		place = JP_AIM
+		if (jw(c, ",react,reacts,"))
+			return JO_REACT
+		if (jw(c, ",to,reach,reaches,get,gets,make,makes,touch,there,here,"))
+		{
+			place = jail_place(c)
+			if (place == JP_WALL || place == JP_CELLS)
+				place = place == JP_CELLS ? JP_CELLS : JP_AIM
+			return JO_RACE
+		}
+		flags &= ~JF_FIRST
+		return JO_NONE
+	}
+	if (jl(w1, ",race,run,quick,") && word_in(c, "race") || js(c, "race") || (word_in(c, "race") && n <= 2))
+	{
+		place = jail_place(c)
+		if (place == JP_WALL)
+			place = JP_AIM
+		return jl(w1, ",stop,end,no,cancel,") ? JO_STOP : JO_RACE
+	}
+	if (jw(c, ",box,boxing,fight,fighting,brawl,deathmatch,"))
+	{
+		if (jl(w1, ",stop,no,quit,end,"))
+			return JO_STOP
+		if (jl(w1, ",box,boxing,fight,brawl,knife,deathmatch,") && n <= 5 || n <= 2)
+			return JO_BOX
+	}
+	if ((js(c, "knife each other") || js(c, "kill each other")) && n <= 4)
+		return JO_BOX
+	if (jl(w1, ",react,reaction,reactions,") && n <= 3)
+		return JO_REACT
+	// -- freeday
+	if (word_in(c, "freeday") && n <= 7 && !jw(raw, ",no,not,never,want,wants,love,hate,like,maybe,another,please,pls,hope,after,"))
+		return JO_FREEDAY
+	if (n <= 6 && (js(c, "whatever you want") || js(c, "what you want") || js(c, "do whatever") || js(c, "youre free") || js(c, "you are free") || js(c, "are free") || js(c, "free to go")) && !js(raw, "what"))
+		return JO_FREEDAY
+	// -- the cells
+	if (jl(w1, ",open,unlock,") && n <= 6 && jw(c, ",cells,cell,door,doors,gate,gates,up,"))
+		return JO_OPEN
+	if (jl(w1, ",let,release,free,") && n <= 4 && jw(c, ",them,em,everyone,everybody,prisoners,inmates,out,") && (!equal(w1, "let") || word_in(c, "out")))
+		return JO_OPEN
+	if (jw(c, ",cells,cell,"))
+	{
+		if (jl(w1, ",leave,exit,out,come,step,") || word_in(c, "out of"))
+			return word_in(raw, "dont leave") ? JO_CELLS : JO_OUT
+		if (jl(w1, ",go,get,return,stay,inside,into,in,move,run,walk,head,remain,wait,back,to,dont,") && n <= 7 && !jw(c, ",open,are,"))
+			return JO_CELLS
+	}
+	if (js(c, "lock up") || js(c, "lockdown"))
+		return JO_CELLS
+	// -- stop, never mind
+	static const CANCEL[][] = { "cancel", "cancel order", "cancel orders", "cancel game", "nevermind", "never mind", "nvm", "scratch", "forget it", "as you were", "at ease", "no orders", "no more orders", "dismissed", "order cancelled", "cancel everything" }
+	for (new i = 0; i < sizeof CANCEL; i++)
+		if (equal(c, CANCEL[i]))
+			return JO_CANCEL
+	static const STOP[][] = { "stop game", "end game", "game over", "games over", "game is over", "stop playing", "stop it", "stop simon says", "stop race", "enough", "thats enough", "break it up", "end simon says", "stop games", "game is done" }
+	for (new i = 0; i < sizeof STOP; i++)
+		if (equal(c, STOP[i]))
+			return JO_STOP
+	if (equal(c, "stop") && (whole || crowd))
+		return JO_STOP
+	if (jl(w1, ",stop,quit,") && jl(w2, ",jumping,spinning,dancing,crouching,ducking,squatting,hopping,"))
+		return JO_STAND
+	// -- face, look, hands
+	if (jl(w1, ",face,look,stare,turn,eyes,watch,backs,keep,") && n <= 7)
+	{
+		if (word_in(c, "wall") || word_in(c, "walls") || word_in(c, "away") || js(c, "turn around") || js(c, "turn backs") || js(c, "turn back") || word_in(c, "other way") || js(c, "backs to me") || word_in(raw, "dont look at me"))
+			return JO_AWAY
+		if (jw(c, ",down,floor,ground,feet,") && !equal(w1, "turn"))
+			return JO_DOWN
+		if (jw(c, ",up,sky,ceiling,"))
+			return JO_UP
+		if (jl(w1, ",face,look,eyes,stare,turn,watch,") && jw(c, ",me,here,warden,"))
+			return JO_LOOK
+	}
+	if (word_in(raw, "dont look at me"))
+		return JO_AWAY
+	if ((jl(w1, ",hands,hand,arms,surrender,") || js(c, "put hands") || js(c, "get hands")) && n <= 8 && (equal(w1, "surrender") || jw(c, ",up,air,head,heads,see,")))
+		return JO_UP
+	if (js(c, "heads down") || js(c, "head down"))
+		return JO_DOWN
+	// -- lines
+	if (n <= 8 && (word_in(c, "line up") || word_in(c, "in line") || word_in(c, "in single file") || js(c, "single file") || word_in(c, "in row") || js(c, "shoulder to shoulder") || js(c, "side by side")
+		|| js(c, "form line") || js(c, "form up") || js(c, "make line") || js(c, "queue up") || js(c, "stand in line") || js(c, "form row") || js(c, "form single") || equal(c, "line")
+		|| word_in(c, "against wall") || word_in(c, "against walls") || js(c, "on wall") || js(c, "wall") || word_in(c, "to wall") || word_in(c, "on wall") || word_in(c, "up wall") || js(c, "in lines")))
+	{
+		if (!jl(w1, ",stop,no,nice,"))
+		{
+			place = jail_place(c) == JP_WALL ? JP_WALL : JP_AIM
+			return JO_LINEUP
+		}
+	}
+	// -- down, up, jump, spin
+	if (jl(w1, ",drop,lower,holster,put,throw,ditch,toss,lose,lay,") && jw(c, ",gun,guns,weapon,weapons,knife,knives,knifes,") || js(c, "disarm") || (jl(w1, ",weapons,weapon,guns,knives,knife,knifes,") && jw(c, ",down,away,ground,floor,")) || equal(c, "drop it") || equal(c, "drop them"))
+		return JO_DROP
+	if (n <= 6 && !jw(c, ",there,here,ladder,stairs,off,from,pool,water,calm,slow,"))
+	{
+		if (jl(w1, ",crouch,duck,squat,kneel,") || js(c, "stay crouched") || js(c, "keep crouching"))
+			return JO_CROUCH
+		if (jl(w1, ",get,sit,lie,lay,stay,down,everybody,drop,hit,on,to,go,be,fall,") && jw(c, ",down,knees,ground,floor,deck,low,sit,dirt,"))
+		{
+			if (!equal(c, "down") || crowd || whole)
+				return JO_CROUCH
+		}
+		if (equal(c, "sit"))
+			return JO_CROUCH
+		if (js(c, "stand up") || js(c, "get up") || equal(c, "stand") || js(c, "on feet") || js(c, "get on feet") || js(c, "to feet") || js(c, "rise") || js(c, "uncrouch") || (equal(c, "up") && crowd))
+			return JO_STAND
+		if (jl(w1, ",jump,hop,leap,bounce,jumping,") && n <= 4 || (jl(w1, ",keep,start,") && jl(w2, ",jumping,hopping,bouncing,")))
+		{
+			if (word_in(c, "updown") || jw(c, ",keep,start,jumping,nonstop,"))
+				flags |= JF_LONG
+			return JO_JUMP
+		}
+		if (jl(w1, ",spin,twirl,spinning,360,pirouette,") || (equal(w1, "keep") && equal(w2, "spinning")))
+			return JO_SPIN
+		if (jl(w1, ",dance,boogie,twerk,breakdance,dancing,groove,") || js(c, "show me moves") || js(c, "bust move") || js(c, "shake it"))
+			return JO_DANCE
+	}
+	// -- after the warden
+	if (jw(c, ",twitch,youtube,instagram,twitter,discord,insta,"))
+		return JO_NONE
+	if (n <= 7)
+	{
+		if (equal(w1, "follow") && (n == 1 || jw(c, ",me,us,warden,leader,behind,")))
+			return JO_FOLLOW
+		if (jl(w1, ",come,stay,stick,keep,walk,move,run,get,fall,with,behind,on,be,close,right,") && (word_in(c, "with me") || word_in(c, "behind me") || word_in(c, "close to me") || word_in(c, "with us") || word_in(c, "next to me") || word_in(c, "near me") || equal(c, "on me")))
+			return JO_FOLLOW
+		if (equal(c, "fall in") || equal(c, "keep up") || equal(c, "come along") || (word_in(raw, "this way") && jl(w1, ",come,way,walk,go,move,")))
+			return JO_FOLLOW
+	}
+	// -- stay
+	static const STAY[][] = { "freeze", "halt", "stay", "stay there", "stay here", "stay put", "stay still", "stay where you are", "stay right there", "stay right here", "stay in place", "stay in position", "stand still", "stand there", "stand right there",
+		"stand here", "stand where you are", "hold still", "hold it", "hold it right there", "hold it there", "hold position", "hold positions", "hold there", "hold here", "hold right there", "wait here", "wait there", "wait right there", "wait right here", "wait for me",
+		"wait where you are", "remain where you are", "remain still", "remain there", "stop right there", "stop there", "stop moving", "stop walking", "stop running", "stop where you are", "quit moving", "dont move", "dont move muscle", "dont move inch",
+		"nobody move", "nobody moves", "no one move", "no one moves", "no moving", "not one step", "not another step", "freeze right there", "freeze there", "freeze where you are", "stop and stay", "keep still", "stay in spot", "nobody move muscle", "stop here", "stop right here", "stay right where you are" }
+	for (new i = 0; i < sizeof STAY; i++)
+		if (equal(c, STAY[i]))
+			return JO_STAY
+	if (jl(w1, ",freeze,halt,") && n <= 3)
+		return JO_STAY
+	if (crowd && (equal(c, "wait") || equal(c, "hold up") || equal(c, "hold on") || equal(c, "hold")))
+		return JO_STAY
+	// -- out, here, there
+	static const OUT[][] = { "get out", "come out", "come on out", "step out", "step outside", "move out", "out you go", "get out here", "head out", "go out", "come outside", "get outside" }
+	for (new i = 0; i < sizeof OUT; i++)
+		if (equal(c, OUT[i]))
+			return JO_OUT
+	if (equal(c, "out") && (crowd || whole))
+		return JO_OUT
+	if (n <= 7 && !word_in(c, "out of here") && !word_in(c, "get me"))
+	{
+		if (jl(w1, ",come,get,walk,run,move,step,gather,rally,crawl,meet,bring,over,assemble,group,regroup,return,sprint,stand,up,")
+			&& (word_in(c, "here") || word_in(c, "to me") || word_in(c, "around me") || word_in(c, "on me") || word_in(c, "closer") || word_in(c, "in front of me") || word_in(c, "front of me")))
+		{
+			if (word_in(c, "front of me"))
+				return JO_LINEUP
+			place = JP_ME
+			return JO_COME
+		}
+		if (jl(w1, ",gather,assemble,regroup,") && n <= 4 || equal(c, "group up") || equal(c, "come over") || equal(c, "come back") || (crowd && (equal(c, "come") || equal(c, "here"))) || (n <= 2 && js(raw, "to me")))
+		{
+			place = JP_ME
+			return JO_COME
+		}
+	}
+	if (n <= 8)
+	{
+		static const PLACES[] = ",there,spot,yard,courtyard,pool,water,field,court,gym,roof,tower,marker,mark,ring,corner,middle,center,centre,side,stairs,stage,kitchen,cafeteria,canteen,showers,shower,disco,library,soccer,football,basketball,track,door,doors,wall,platform,grass,sand,area,room,hall,hallway,corridor,tunnel,arena,tree,ladder,outside,bridge,box,circle,square,cage,bus,truck,car,building,house,"
+		if (!jw(c, ",hell,sleep,bed,home,fuck,work,school,ahead,away,crazy,wrong,") && !js(c, "go for") && !js(c, "go on"))
+		{
+			if (jl(w1, ",go,move,walk,run,head,march,proceed,swim,sprint,crawl,climb,jump,step,get,stand,wait,stay,sit,hurry,travel,") && jw(c, PLACES))
+			{
+				place = jail_place(c)
+				if (place == JP_WALL || place == JP_ME)
+					place = JP_AIM
+				return JO_GOTO
+			}
+			if (jl(w1, ",go,move,walk,run,head,march,proceed,swim,") && jw(c, ",to,into,onto,towards,toward,over,inside,through,in,up,down,") && n >= 3 && (n <= 6 || crowd))
+				return JO_GOTO
+			if (js(c, "over there") && n <= 3 || (equal(c, "there") && crowd) || (jl(w1, ",yard,pool,outside,") && n <= 2))
+			{
+				place = jail_place(c)
+				return JO_GOTO
+			}
+		}
+	}
+	return JO_NONE
+}
+
+// A clause as an order to the guard bots; `plain`: it wasn't said to them by name (the warden's: only what
+// can't be for the prisoners)
+jail_guard(const c[], const raw[], bool:crowd, bool:whole, bool:plain, bool:named, &place, &flags)
+{
+	new n = count_words(c), w1[24]
+	copyc(w1, charsmax(w1), c, ' ')
+	place = JP_AIM
+	if (!n || n > 9)
+		return JO_NONE
+	if (word_in(c, "holdfire") || ((js(c, "dont") || js(c, "stop") || js(c, "no")) && jw(c, ",shoot,fire,kill,shooting,firing,killing,freekill,freekills,freekilling,")))
+		return JG_HOLDFIRE
+	if (js(c, "open fire") || js(c, "fire at will") || js(c, "weapons free") || js(c, "shoot to kill"))
+		return JG_KILL
+	if (jl(w1, ",kill,shoot,get,take,hunt,find,chase,waste,stop,") && (jw(c, ",rebel,rebels,rebelling,rebeller,") || (named && jl(w1, ",kill,shoot,hunt,chase,"))))
+		return JG_KILL
+	if (jl(w1, ",kill,shoot,get,") && (js(c, "kill him") || js(c, "shoot him") || js(c, "get him") || word_in(c, "guy")))
+	{
+		flags |= JF_ONE
+		return JG_KILL
+	}
+	if (jl(w1, ",cover,watch,guard,protect,secure,defend,block,man,") && n >= 2 && !js(c, "watch out"))
+	{
+		place = jail_place(c)
+		if (jw(c, ",me,us,back,") && !plain)
+			return JG_FOLLOW
+		if (jw(c, ",cells,cell,door,doors,armory,armoury,gate,gates,exit,entrance,corridor,hallway,yard,ladder,vent,vents,stairs,"))
+		{
+			if (place == JP_WALL || place == JP_POOL || place == JP_ME)
+				place = JP_AIM
+			return JG_COVER
+		}
+		if (plain)
+			return JO_NONE
+		if (jw(c, ",prisoners,them,inmates,everyone,"))
+			return JG_FREE
+		return JG_COVER
+	}
+	if (plain)
+		return JO_NONE
+	if (equal(c, "as you were") || equal(c, "at ease") || equal(c, "your thing") || js(c, "thing") || equal(c, "nvm") || equal(c, "never mind") || equal(c, "dismissed") || equal(c, "carry on") || equal(c, "spread out") || word_in(c, "posts"))
+		return JG_FREE
+	switch (jail_order(c, raw, crowd, whole, place, flags))
+	{
+		case JO_FOLLOW: return JG_FOLLOW
+		case JO_COME, JO_OUT: return JG_COME
+		case JO_STAY, JO_STOP: return JG_STAY
+		case JO_GOTO, JO_CELLS: return JG_COVER
+		case JO_CANCEL: return JG_FREE
+	}
+	return JO_NONE
+}
+
+// Who's named in it (bits): bots by any of their name they go by, people by a word of it. The names come out
+jail_names(c[], len, speaker)
+{
+	new bits, parts[4][24]
+	for (new i = 1; i <= MaxClients; i++)
+	{
+		if (i == speaker || !is_user_connected(i))
+			continue
+		new n = name_parts(i, parts, 4), bool:hit = is_user_bot(i) && name_score(c, i) >= 3
+		for (new p = 0; p < n; p++)
+		{
+			if (strlen(parts[p]) < 3 || common_word(parts[p]) || !word_in(c, parts[p]) || (is_user_bot(i) && !hit))
+				continue
+			// (a name that's a word of the orders: "Box", "Freeze", "Yard")
+			if (jl(parts[p], ",box,freeze,yard,pool,race,line,wall,follow,crouch,duck,hop,spin,dance,guard,guards,warden,prisoner,prisoners,everyone,everybody,simon,cell,cells,open,light,red,green,fight,hide,kill,rebel,"))
+				continue
+			hit = true
+			replace_word(c, len, parts[p], "")
+		}
+		if (hit)
+			bits |= 1 << (i & 31)
+	}
+	while (replace_string(c, len, "  ", " ")) {}
+	trim(c)
+	return bits
+}
+
+// What a guard said, as orders (g_JO and the rest): how many. `warden`: it's the warden
+jail_parse(id, const said[], bool:warden, bool:typed)
+{
+	new line[192], flags0, not, n, pending
+	g_JSecs = 0
+	copy(line, charsmax(line), said)
+	jail_words(line, 127, typed)
+	// "go!": what's waiting for it
+	new g[64]
+	copy(g, charsmax(g), line)
+	for (new i = 0; g[i]; i++)
+		if (g[i] == ',' || g[i] == '.' || g[i] == '!' || g[i] == '-')
+			g[i] = ' '
+	while (replace_string(g, charsmax(g), "  ", " ")) {}
+	trim(g)
+	if (js(g, "ok") || js(g, "and"))
+		copy(g, charsmax(g), g[g[0] == 'o' ? 2 : 3])
+	trim(g)
+	static const GO[][] = { "go", "go go", "go go go", "now", "go now", "begin", "three", "3", "1 2 3", "1 2 3 go", "one two three", "one two three go", "3 2 1", "3 2 1 go", "three two one", "three two one go", "ready set go", "mark", "1 2 3 now", "two three", "2 3", "ready go" }
+	if (warden)
+		for (new i = 0; i < sizeof GO; i++)
+			if (equal(g, GO[i]))
+			{
+				g_JO[0] = JO_GO
+				g_JPlace[0] = g_JFlags[0] = g_JWho[0] = g_JNot[0] = 0
+				return 1
+			}
+	// "on three", "when i say go", "in five seconds"
+	static const ARM[][] = { "on the count of three", "on the count of 3", "on three", "on 3", "on my mark", "on my go", "on go", "on my command", "on my signal", "on my call", "when i say so", "when i say go", "when i say now", "when i say",
+		"when i count to three", "when i count to 3", "after i count to three" }
+	new bool:arm
+	for (new i = 0; i < sizeof ARM; i++)
+		if (word_in(line, ARM[i]))
+		{
+			replace_word(line, 127, ARM[i], "")
+			arm = true
+		}
+	static const NUM[][] = { "", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten" }
+	for (new i = 1; i <= 10; i++)
+	{
+		new a[24], b[24]
+		formatex(a, charsmax(a), "in %s second", NUM[i])
+		formatex(b, charsmax(b), "in %d second", i)
+		for (new k = 0; k < 4; k++)
+		{
+			new t[28]
+			formatex(t, charsmax(t), "%s%s", k & 1 ? b : a, k & 2 ? "" : "s")
+			if (word_in(line, t))
+			{
+				g_JSecs = i
+				replace_word(line, 127, t, "")
+			}
+		}
+	}
+	trim(line)
+	while (line[0] == ',' || line[0] == ' ')
+		copy(line, charsmax(line), line[1])
+	// "everybody except Bob and Jim"
+	static const EX[][] = { " except for ", " except ", " besides ", " apart from ", " other than ", " but not ", " but " }
+	for (new i = 0; i < sizeof EX && !not; i++)
+	{
+		new at = contain(line, EX[i])
+		if (at < 0)
+			continue
+		new tail[128], keep[128]
+		copy(tail, charsmax(tail), line[at + strlen(EX[i])])
+		copy(keep, charsmax(keep), tail)
+		new bits = jail_names(tail, charsmax(tail), id)
+		if (!bits)
+			continue
+		not = bits
+		// (what follows the names is still the order: "everybody except bob line up")
+		replace_word(tail, charsmax(tail), "and", "")
+		line[at] = 0
+		if (tail[0])
+		{
+			add(line, charsmax(line), " ")
+			add(line, charsmax(line), tail)
+		}
+	}
+	// who: "you two", "you there"
+	static const TWO[][] = { "you two", "you 2", "both of you", "you both", "the two of you" }
+	for (new i = 0; i < sizeof TWO; i++)
+		if (word_in(line, TWO[i]))
+		{
+			replace_word(line, 127, TWO[i], "")
+			flags0 |= JF_TWO
+		}
+	if (word_in(line, "you three"))
+	{
+		replace_word(line, 127, "you three", "")
+		flags0 |= JF_THREE
+	}
+	static const ONE[][] = { "hey you", "you there", "you over there", "you right there", "yes you" }
+	trim(line)
+	for (new i = 0; i < sizeof ONE; i++)
+		if (js(line, ONE[i]))
+		{
+			replace_word(line, 127, ONE[i], "")
+			flags0 |= JF_ONE
+		}
+	// the guards called
+	new bool:guards
+	trim(line)
+	static const GUARDS[][] = { "guards", "officers", "cops", "cts", "deputies", "fellow guards", "my guards", "all guards", "ok guards", "hey guards" }
+	for (new i = 0; i < sizeof GUARDS; i++)
+	{
+		new l = strlen(line), k = strlen(GUARDS[i])
+		if (js(line, GUARDS[i]) || (l > k && (equal(line[l - k], GUARDS[i]) || (line[l - 1] == '.' && l > k + 1 && equal(line[l - k - 1], GUARDS[i], k))) && line[l - k - 1] == ' '))
+		{
+			guards = true
+			replace_word(line, 127, GUARDS[i], "")
+			break
+		}
+	}
+	replace_string(line, charsmax(line), " then ", ",")
+	replace_string(line, charsmax(line), " and ", ",")
+	replace_string(line, charsmax(line), ". ", ",")
+	replace_string(line, charsmax(line), "? ", "?,")
+	replace_string(line, charsmax(line), "! ", ",")
+	replace_string(line, charsmax(line), ";", ",")
+	new clause[128], plain[128], bool:skip, nc
+	for (new i = 0; line[i]; i++)
+		if (line[i] == ',')
+			nc++
+	for (new guard = 0; line[0] && n < JAIL_MAX && guard < 10; guard++)
+	{
+		strtok2(line, clause, charsmax(clause), line, charsmax(line), ',', TRIM_FULL)
+		if (!clause[0])
+			continue
+		new bool:crowd = crowd_words(clause) || jw(clause, ",prisoners,inmates,prisoner,nobody,convicts,")
+		new bits = jail_names(clause, charsmax(clause), id)
+		if (!clause[0])
+		{
+			pending |= bits
+			continue
+		}
+		jail_cut(clause)
+		// ("Bob is a rebel", "mark Bob")
+		new bool:kos = warden && bits && jail_side(bits) == 1 && contain(clause, "?") < 0 && (js(clause, "is a rebel") || js(clause, "is rebel") || js(clause, "is kos") || js(clause, "kos")
+			|| js(clause, "is rebelling") || js(clause, "mark") || js(clause, "rebel")) && count_words(clause) <= 4
+		new ch = kos ? 0 : jail_chatter(clause)
+		if (skip || ch)
+		{
+			skip = ch == 2
+			continue
+		}
+		new flags = flags0, place, kind
+		jail_plain(clause, plain, charsmax(plain))
+		if (js(plain, "simon says") && count_words(plain) > 2)
+		{
+			new t[128]
+			copy(t, charsmax(t), plain[10])
+			trim(t)
+			jail_plain(t, plain, charsmax(plain))
+			flags |= JF_SIMON
+		}
+		// the ones named: prisoners, or guards
+		new who = bits | pending, mates, others
+		for (new i = 1; i <= MaxClients; i++)
+			if (who & (1 << (i & 31)))
+				get_user_team(i) == 2 ? (mates |= 1 << (i & 31)) : (others |= 1 << (i & 31))
+		new bool:whole = !nc
+		new bool:toguards = guards || (mates && !others)
+		if (kos)
+			kind = JO_KOS
+		if (!kind && (toguards || !warden))
+			kind = others && !jw(plain, ",kill,shoot,hunt,chase,get,") && !toguards ? JO_NONE : jail_guard(plain, clause, crowd, whole, false, others != 0, place, flags)
+		if (!kind && warden && !toguards)
+		{
+			kind = jail_guard(plain, clause, crowd, whole, true, others != 0, place, flags)
+			if (!kind)
+				kind = jail_order(plain, clause, crowd, whole, place, flags)
+		}
+		// (a prisoners' word from a guard who isn't the warden: not his to give)
+		if (!warden && jw(clause, ",prisoners,inmates,"))
+			kind = jw(plain, ",watch,guard,cover,") ? kind : JO_NONE
+		if (!kind)
+		{
+			pending |= bits
+			continue
+		}
+		pending = 0
+		if ((flags & JF_SIMON) && (kind < JO_CROUCH || kind > JO_DROP))
+			flags &= ~JF_SIMON
+		// (a call for a part of them in a game's for all)
+		g_JO[n] = kind
+		g_JPlace[n] = place
+		g_JFlags[n] = flags | (arm ? JF_ARM : 0) | (n ? JF_WITH : 0)
+		g_JWho[n] = kind >= JG_COVER ? who : others
+		g_JNot[n] = not
+		n++
+	}
+	// ("line up, you two", "come here, bob": who it was for)
+	if (pending && n && !g_JWho[n - 1])
+		g_JWho[n - 1] = pending
+	// (names once for the line: "bob, come here and crouch")
+	for (new k = 1; k < n; k++)
+		if (!g_JWho[k] && g_JWho[k - 1] && !not)
+			g_JWho[k] = g_JWho[k - 1]
+	if (arm && n > 1)
+		n = 1
+	return n
+}
+
+// The side all of these are on (bits), 0 both
+jail_side(bits)
+{
+	new t
+	for (new i = 1; i <= MaxClients; i++)
+		if (bits & (1 << (i & 31)))
+		{
+			if (t && get_user_team(i) != t)
+				return 0
+			t = get_user_team(i)
+		}
+	return t
+}
+
+// What someone asks the warden (JW_), and which game
+jail_asked(id, const said[], &game)
+{
+	new c[128]
+	copy(c, charsmax(c), said)
+	for (new i = 0; c[i]; i++)
+		if (c[i] == ',' || c[i] == '.' || c[i] == '!' || c[i] == '?')
+			c[i] = ' '
+	while (replace_string(c, charsmax(c), "  ", " ")) {}
+	trim(c)
+	game = 0
+	static const AGAIN[][] = { "repeat", "repeat that", "again", "say again", "say that again", "say it again", "what", "huh", "come again", "what did you say", "what was that", "pardon", "repeat please", "please repeat", "can you repeat", "can you repeat that",
+		"repeat the order", "repeat order", "repeat the orders", "what did you just say", "could you repeat that", "can you say that again", "i didnt hear you", "didnt hear you", "i didnt hear" }
+	for (new i = 0; i < sizeof AGAIN; i++)
+		if (equal(c, AGAIN[i]))
+			return JW_REPEAT
+	static const ORDER[][] = { "what do we do", "what do i do", "what should we do", "what should i do", "what are we doing", "whats the order", "what is the order", "what are the orders", "whats our order", "what order", "orders", "any orders", "what now", "what next",
+		"whats next", "now what", "where do we go", "where are we going", "where to", "where do i go", "where should we go", "what do you want", "what are we supposed", "whats the plan", "what game", "what to do", "what are we playing", "whats going on", "whats happening",
+		"give us an order", "give us orders", "do we have orders" }
+	for (new i = 0; i < sizeof ORDER; i++)
+		if (word_in(c, ORDER[i]))
+			return JW_ORDER
+	if (jw(c, ",rebel,rebels,kos,rebelling,") && (jw(c, ",how,any,who,whos,many,") || count_words(c) <= 2))
+		return JW_REBELS
+	if (word_in(c, "how many") && (jw(c, ",left,prisoners,alive,inmates,remaining,") || word_in(c, "of us")))
+		return JW_LEFT
+	if (word_in(c, "last request") || word_in(c, "lr"))
+		return JW_LR
+	new bool:about = js(c, "what") || js(c, "whats") || js(c, "why") || js(c, "how") || js(c, "who") || js(c, "do you like") || js(c, "i ")
+	if (word_in(c, "freeday") && !js(c, "why") && !js(c, "what"))
+		return JW_FREEDAY
+	if (jw(c, ",open,unlock,") && jw(c, ",cells,cell,door,doors,up,gate,gates,it,") || word_in(c, "let us out") || word_in(c, "let me out") || word_in(c, "let them out"))
+		return JW_OPEN
+	if (!about && jw(c, ",stop,end,cancel,") && (count_words(c) <= 2 || jw(c, ",game,this,fight,fighting,")))
+		return JW_STOP
+	if (!about)
+	{
+		// (gm_jail's numbers for the games)
+		if (word_in(c, "simon says") || word_in(c, "simon"))
+			game = 8
+		else if (word_in(c, "race"))
+			game = 6
+		else if (jw(c, ",box,boxing,") || word_in(c, "let us fight") || word_in(c, "fight each other"))
+			game = 7
+		else if (word_in(c, "hideseek"))
+			game = 11
+		else if (word_in(c, "rlgl"))
+			game = 9
+		else if (jw(c, ",react,reaction,"))
+			game = 10
+		if (game)
+			return JW_GAME
+	}
+	if (jw(c, ",gun,guns,weapon,weapons,deagle,ak,m4,awp,") && jw(c, ",give,have,get,gimme,drop,want,need,"))
+		return JW_GUN
+	if (word_in(c, "dont shoot") || word_in(c, "dont kill") || jw(c, ",surrender,mercy,pardon,spare,innocent,") || word_in(c, "not a rebel") || word_in(c, "not rebelling"))
+		return JW_MERCY
+	// an order to him: theirs isn't to give
+	new place, flags, plain[128], list[3], args[3], places[3][32], targets[3][4], nt[3]
+	if (!jail_chatter(c))
+	{
+		jail_plain(c, plain, charsmax(plain))
+		if (jail_order(plain, c, false, true, place, flags))
+			return JW_COMMAND
+		if (parse_intents(id, c, list, args, places, targets, nt) && list[0] >= I_DROP && list[0] != I_ROAST && list[0] != I_PRAISE)
+			return JW_COMMAND
+	}
+	return JW_NONE
+}
+
+// The bot warden's answer
+jail_answer(w, id, what, game)
+{
+	static const OID[][] = { "none", "cells", "freeday", "stay", "follow", "goto", "race", "box", "simon", "redlight", "react", "hide", "lineup" }
+	new sec[24], got
+	if (callfunc_begin("jb_ask", "gm_jail.amxx") == 1)
+	{
+		callfunc_push_int(id)
+		callfunc_push_int(what)
+		callfunc_push_int(game)
+		got = callfunc_end()
+	}
+	static const GOT[][] = { "no", "yes", "is", "later" }
+	new bool:guard = get_user_team(id) == 2
+	switch (what)
+	{
+		case JW_ORDER, JW_REPEAT: formatex(sec, charsmax(sec), "jbw_o_%s", jail_state(JS_DUEL) ? "duel" : OID[clamp(jail_state(JS_ORDER), 0, sizeof OID - 1)])
+		case JW_REBELS, JW_LEFT:
+		{
+			new n = jail_state(what == JW_REBELS ? JS_REBELS : JS_LEFT)
+			formatex(g_CtxSite, charsmax(g_CtxSite), "%d", n)
+			copy(sec, charsmax(sec), what == JW_LEFT ? "jbw_left" : (n ? "jbw_rebels" : "jbw_norebels"))
+		}
+		case JW_LR: formatex(sec, charsmax(sec), "jbw_lr_%s", got ? "yes" : "no")
+		case JW_FREEDAY: formatex(sec, charsmax(sec), "jbw_fd_%s", GOT[got])
+		case JW_OPEN: formatex(sec, charsmax(sec), "jbw_open_%s", GOT[got])
+		case JW_GAME: formatex(sec, charsmax(sec), "jbw_game_%s", GOT[got])
+		case JW_STOP: formatex(sec, charsmax(sec), "jbw_stop_%s", got ? "yes" : "no")
+		case JW_GUN: copy(sec, charsmax(sec), guard ? "jbw_guardask" : "jbw_gun")
+		case JW_MERCY: copy(sec, charsmax(sec), "jbw_mercy")
+		case JW_COMMAND: copy(sec, charsmax(sec), guard ? "jbw_guardask" : "jbw_command")
+	}
+	trace_bot(w)
+	trace_add(g_TrSection, charsmax(g_TrSection), sec)
+	answer_soon(w, sec, id, false, 0.0)
+	g_CtxSite[0] = 0
+	g_AskBot[id] = w
+	g_AskAt[id] = get_gametime()
+	glance(id, w, false)
+}
+
+// A line in Jailbreak: true when it was an order, or something the warden's answered. g_JailTo: whose it is to answer
+bool:jail_line(id, const said[], bool:team, bool:typed)
+{
+	g_JailTo = 0
+	if (!g_JailMode || !jail_state(JS_LIVE))
+		return false
+	new w = jail_state(JS_WARDEN), t = get_user_team(id), msg[192], body[128]
+	copy(msg, charsmax(msg), said)
+	jail_words(msg, 127, typed)
+	new called = id == w ? 0 : jail_warden_called(msg, body, charsmax(body))
+	if (t == 2 && alive_asker(id) && called != 2)
+	{
+		new n = jail_parse(id, said, id == w, typed), took
+		for (new k = 0; k < n; k++)
+		{
+			if (callfunc_begin("jb_spoken", "gm_jail.amxx") != 1)
+				break
+			callfunc_push_int(id)
+			callfunc_push_int(g_JO[k])
+			callfunc_push_int(g_JPlace[k])
+			callfunc_push_int(g_JFlags[k] & ~(took ? 0 : JF_WITH))
+			callfunc_push_int(g_JWho[k])
+			callfunc_push_int(g_JNot[k])
+			callfunc_push_int(g_JSecs)
+			if (callfunc_end())
+			{
+				took++
+				trace_add(g_TrIntents, charsmax(g_TrIntents), fmt("jail%d", g_JO[k]))
+			}
+		}
+		if (took)
+		{
+			trace_add(g_TrDecision, charsmax(g_TrDecision), "jail order")
+			return true
+		}
+	}
+	if (id == w || (t != 1 && t != 2))
+		return false
+	// (a prisoner's team chat about the warden isn't to him; to him by title or name is)
+	new to = addressed(msg)
+	if (!called && to && to == w && (!team || !typed))
+	{
+		strip_names(id, msg, body, charsmax(body))
+		called = 2
+	}
+	if (!called)
+	{
+		// the others by what they are: "guards, ...", "prisoners, ..."
+		if (!to && (js(msg, "guards") || js(msg, "hey guards") || js(msg, "prisoners") || js(msg, "hey prisoners")) && !(team && typed && contain(msg, t == 2 ? "guards" : "prisoners") < 0))
+			g_JailTo = jail_one(id, contain(msg, "guards") >= 0 ? 2 : 1)
+		return false
+	}
+	if (!w)
+	{
+		if (called == 2 && callfunc_begin("jb_none", "gm_jail.amxx") == 1)
+		{
+			callfunc_push_int(id)
+			callfunc_end()
+			trace_add(g_TrDecision, charsmax(g_TrDecision), "no warden")
+			return true
+		}
+		return false
+	}
+	if (!is_user_bot(w) || !jail_state(JS_WARDENBOT) || !can_answer(w, id))
+		return false
+	// (only about him: as a bot named in passing)
+	if (called == 1)
+	{
+		if (!team || !typed)
+			g_JailTo = w
+		return false
+	}
+	// (called, and what's said is nothing or small talk: him, in his own words)
+	new game, what = body[0] ? jail_asked(id, body, game) : 0
+	if (what)
+	{
+		// (he's typing something already: in a moment)
+		jail_answer(w, id, what, game)
+		return true
+	}
+	g_JailTo = w
+	return false
+}
+
+// One of a side to answer: a bot near by, alive
+jail_one(id, side)
+{
+	new best, Float:bd = 99999.0, Float:o[3], Float:p[3]
+	pev(id, pev_origin, o)
+	for (new b = 1; b <= MaxClients; b++)
+		if (b != id && is_user_alive(b) && is_user_bot(b) && get_user_team(b) == side && can_answer(b, id))
+		{
+			pev(b, pev_origin, p)
+			new Float:d = get_distance_f(o, p) + random_float(0.0, 200.0)
+			if (d < bd)
+			{
+				bd = d
+				best = b
+			}
+		}
+	return best
+}
+
+// Who it is here, for the model: "the warden (orders: line up)", "a prisoner, warden ryan"
+jail_role(bot, out[], len)
+{
+	static const OID[][] = { "none yet", "stay in the cells", "freeday", "stay put", "follow the warden", "go to the ring", "race", "boxing", "simon says", "red light green light", "last to react", "hide and seek", "line up" }
+	out[0] = 0
+	if (!g_JailMode || !jail_state(JS_LIVE))
+		return
+	new w = jail_state(JS_WARDEN), wn[32]
+	if (w)
+		model_name(w, wn, charsmax(wn))
+	new o = clamp(jail_state(JS_ORDER), 0, sizeof OID - 1)
+	if (w == bot)
+		formatex(out, len, "the jail warden, order: %s", OID[o])
+	else
+		formatex(out, len, "jail %s, warden %s, order: %s", get_user_team(bot) == 2 ? "guard" : "prisoner", w ? wn : "none", OID[o])
+}
+
+// gm_botchat_jail "<line>" [guard]: how a warden's (a guard's) line is read
+public cmd_jail()
+{
+	new m[192], a[8], out[160]
+	read_argv(1, m, charsmax(m))
+	read_argv(2, a, charsmax(a))
+	normalize(m)
+	new n = jail_parse(0, m, !a[0], false)
+	for (new k = 0; k < n; k++)
+		add(out, charsmax(out), fmt(" %d/%d/%d/%d/%d", g_JO[k], g_JPlace[k], g_JFlags[k], g_JWho[k], g_JNot[k]))
+	server_print("[bc] jail ^"%s^"%s secs %d", m, out[0] ? out : " none", g_JSecs)
+	return PLUGIN_HANDLED
 }

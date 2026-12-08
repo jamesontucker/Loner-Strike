@@ -20406,7 +20406,7 @@
       "title": "Open Weapons Menu",
       "help": "Opens the custom weapons menu for a player, as saying /weapons does: the ones this mode offers their team. Buying still follows the mode's rules (buy zone, buy time, money). Opened is no for bots, or where the mode offers none.",
       "more": "Which weapons are in it is the mode's Weapons list (the mode's panel, or Weapon Studio's Modes tab).",
-      "example": "When a player spawns, Open Weapons Menu runs and its result is printed.",
+      "example": "Saying /guns or !guns opens the custom weapons menu: your mode's own word for it, in Chat Command's setting.",
       "in": {
         "exec": {
           "help": "Runs this node."
@@ -20650,7 +20650,7 @@
       "title": "Open Class Menu",
       "help": "Opens the class menu for a player, as saying /class does: the mode's classes, picked by its rules. Opened is no for bots, or where players don't pick (no classes, or the mode hands them out).",
       "more": "Which classes are in it, and whether a pick counts now or at the next spawn, is the mode's Classes list. Its How players get one must be the menu.",
-      "example": "When a player spawns, Open Class Menu runs and its result is printed.",
+      "example": "Saying /hero or !hero opens the class menu: your mode's own word for it, in Chat Command's setting.",
       "in": {
         "exec": {
           "help": "Runs this node."
@@ -20667,6 +20667,715 @@
         "opened": {
           "label": "Opened",
           "help": "Yes when the menu opened."
+        }
+      }
+    },
+    "power~apply": {
+      "title": "Apply Power",
+      "help": "Puts one of Class Studio's powers on a living player for some seconds: slow, freeze, burn, shield, speed, invisible and more. Strength 0 is the usual. By gets the kill for burn and poison, and is who a knockback pushes away from. It ends on death and at the next spawn.",
+      "more": "What Strength means: Slow, Speed and Gravity are times the normal (0.5 is half); Burn, Poison and Heal are health a second; Shield is the part of a hit from the front it stops (0 to 1); Damage boost is times the damage; Invisible is 1 (unseen) to 255 (seen); Double jump is extra jumps; Knockback, Wall climb and Jetpack are how hard. Knockback happens at once, whatever Seconds says. In a mode with classes a player's class comes 0.2 seconds after they spawn and clears powers: start from On Class Chosen there, not Player Spawned.",
+      "example": "When a player spawns, Apply Power runs and its result is printed.",
+      "in": {
+        "exec": {
+          "help": "Runs this node."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player. Needs a wire."
+        },
+        "secs": {
+          "label": "Seconds",
+          "help": "Seconds: a number. Leave it empty to use the setting."
+        },
+        "strength": {
+          "label": "Strength",
+          "help": "Strength: a number. Leave it empty to use the setting."
+        },
+        "by": {
+          "label": "By",
+          "help": "By: a player. Optional."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "done": {
+          "label": "Applied",
+          "help": "Applied: yes or no."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Power",
+          "help": "Pick one: Slow, Freeze, Burn, Poison, Mark (red glow), Knockback, Heal, Speed, Shield, Damage boost, Invisible, Gravity, and 3 more.",
+          "choices": {
+            "slow": "Slow",
+            "freeze": "Freeze",
+            "burn": "Burn",
+            "poison": "Poison",
+            "mark": "Mark (red glow)",
+            "knockback": "Knockback",
+            "heal": "Heal",
+            "speed": "Speed",
+            "shield": "Shield",
+            "power": "Damage boost",
+            "invisible": "Invisible",
+            "gravity": "Gravity",
+            "double_jump": "Double jump",
+            "wall_climb": "Wall climb",
+            "jetpack": "Jetpack"
+          }
+        },
+        "secs": {
+          "label": "Seconds",
+          "help": "A number from 0.1 to 600. A wire into the pin of the same name is used instead."
+        },
+        "strength": {
+          "label": "Strength",
+          "help": "A number from 0 to 3000. A wire into the pin of the same name is used instead."
+        }
+      }
+    },
+    "power~clear": {
+      "title": "Clear Powers",
+      "help": "Ends one power on a player, or all of them: from Apply Power, a class's ability or a custom weapon. A class's power that lasts till death stays.",
+      "example": "When a player spawns, Clear Powers runs.",
+      "in": {
+        "exec": {
+          "help": "Runs this node."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player. Needs a wire."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Power",
+          "help": "Pick one: All of them, Slow, Freeze, Burn, Poison, Mark (red glow), Heal, Speed, Shield, Damage boost, Invisible, Gravity, and 3 more.",
+          "choices": {
+            "all": "All of them",
+            "slow": "Slow",
+            "freeze": "Freeze",
+            "burn": "Burn",
+            "poison": "Poison",
+            "mark": "Mark (red glow)",
+            "heal": "Heal",
+            "speed": "Speed",
+            "shield": "Shield",
+            "power": "Damage boost",
+            "invisible": "Invisible",
+            "gravity": "Gravity",
+            "double_jump": "Double jump",
+            "wall_climb": "Wall climb",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "power~has": {
+      "title": "Has Power",
+      "help": "Is this power on the player now? From Apply Power, a class's ability or a custom weapon.",
+      "example": "When a player spawns, Has Power is read and printed to the server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "The player. Needs a wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Has it",
+          "help": "Has it: yes or no."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Power",
+          "help": "Pick one: Slow, Freeze, Burn, Poison, Mark (red glow), Heal, Speed, Shield, Damage boost, Invisible, Gravity, Double jump, and 2 more.",
+          "choices": {
+            "slow": "Slow",
+            "freeze": "Freeze",
+            "burn": "Burn",
+            "poison": "Poison",
+            "mark": "Mark (red glow)",
+            "heal": "Heal",
+            "speed": "Speed",
+            "shield": "Shield",
+            "power": "Damage boost",
+            "invisible": "Invisible",
+            "gravity": "Gravity",
+            "double_jump": "Double jump",
+            "wall_climb": "Wall climb",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "hint~nearest": {
+      "title": "Nearest Hint Spot",
+      "help": "The map hint of this kind closest to a position, and the way it faces. The spots are the map's hints (Map editor or Nav fixer, Hints); a map with none finds nothing.",
+      "more": "A spot is at floor height: add 36 to Z to put a player there. A hint for one team only counts for that team; one with no team counts for both.",
+      "example": "When a round starts, Nearest Hint Spot is read and printed to the server console.",
+      "in": {
+        "pos": {
+          "label": "Position",
+          "help": "The position. Needs a wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Spot",
+          "help": "Spot: a position or direction (X, Y, Z)."
+        },
+        "yaw": {
+          "label": "Facing",
+          "help": "The way it faces, in degrees (0 when the hint doesn't say)."
+        },
+        "found": {
+          "label": "Found",
+          "help": "Found: yes or no."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Kind",
+          "help": "Pick one: Camp spot, Sniper spot, Hold point, Button, Base spot, Jump, Duck, Avoid zone.",
+          "choices": {
+            "camp": "Camp spot",
+            "sniper": "Sniper spot",
+            "hold": "Hold point",
+            "use": "Button",
+            "base": "Base spot",
+            "jump": "Jump",
+            "duck": "Duck",
+            "avoid": "Avoid zone"
+          }
+        },
+        "team": {
+          "label": "Team",
+          "help": "Pick one: Any team, Terrorists, Counter-Terrorists.",
+          "choices": {
+            "any": "Any team",
+            "t": "Terrorists",
+            "ct": "Counter-Terrorists"
+          }
+        }
+      }
+    },
+    "hint~random": {
+      "title": "Random Hint Spot",
+      "help": "One of the map's hints of this kind, a different one each time it's read. The spots are the map's hints (Map editor or Nav fixer, Hints); a map with none finds nothing.",
+      "more": "Keep the spot in a variable when you need the same one twice. A spot is at floor height: add 36 to Z to put a player there.",
+      "example": "When a round starts, Random Hint Spot is read and printed to the server console.",
+      "out": {
+        "out": {
+          "label": "Spot",
+          "help": "Spot: a position or direction (X, Y, Z)."
+        },
+        "found": {
+          "label": "Found",
+          "help": "Found: yes or no."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Kind",
+          "help": "Pick one: Camp spot, Sniper spot, Hold point, Button, Base spot, Jump, Duck, Avoid zone.",
+          "choices": {
+            "camp": "Camp spot",
+            "sniper": "Sniper spot",
+            "hold": "Hold point",
+            "use": "Button",
+            "base": "Base spot",
+            "jump": "Jump",
+            "duck": "Duck",
+            "avoid": "Avoid zone"
+          }
+        },
+        "team": {
+          "label": "Team",
+          "help": "Pick one: Any team, Terrorists, Counter-Terrorists.",
+          "choices": {
+            "any": "Any team",
+            "t": "Terrorists",
+            "ct": "Counter-Terrorists"
+          }
+        }
+      }
+    },
+    "hint~all": {
+      "title": "All Hint Spots",
+      "help": "Every map hint of this kind, as an array of positions (empty when there are none). The spots are the map's hints (Map editor or Nav fixer, Hints); a map with none finds nothing.",
+      "out": {
+        "out": {
+          "label": "Spots",
+          "help": "Spots: a list of positions or directions (X, Y, Z)."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Kind",
+          "help": "Pick one: Camp spot, Sniper spot, Hold point, Button, Base spot, Jump, Duck, Avoid zone.",
+          "choices": {
+            "camp": "Camp spot",
+            "sniper": "Sniper spot",
+            "hold": "Hold point",
+            "use": "Button",
+            "base": "Base spot",
+            "jump": "Jump",
+            "duck": "Duck",
+            "avoid": "Avoid zone"
+          }
+        },
+        "team": {
+          "label": "Team",
+          "help": "Pick one: Any team, Terrorists, Counter-Terrorists.",
+          "choices": {
+            "any": "Any team",
+            "t": "Terrorists",
+            "ct": "Counter-Terrorists"
+          }
+        }
+      }
+    },
+    "jail~on_warden": {
+      "title": "On Became Warden",
+      "help": "Runs when a guard becomes the warden: picked, claimed or taking over.",
+      "example": "On Became Warden prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Warden",
+          "help": "Warden: a player."
+        }
+      }
+    },
+    "jail~on_order": {
+      "title": "On Order Given",
+      "help": "Runs when the prisoners get an order. Warden is nobody when the prison gave it.",
+      "example": "On Order Given prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Warden",
+          "help": "Warden: a player."
+        },
+        "order": {
+          "label": "Order",
+          "help": "freeday, stay, follow, goto, race, box, simon, redlight, react, hide or none."
+        }
+      }
+    },
+    "jail~on_rebel": {
+      "title": "On Rebel",
+      "help": "Runs when a prisoner becomes kill on sight: for rebelling, or out of one of the warden's games.",
+      "example": "On Rebel prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Prisoner",
+          "help": "Prisoner: a player."
+        },
+        "why": {
+          "label": "Why",
+          "help": "Why: text."
+        },
+        "game": {
+          "label": "Lost a game",
+          "help": "Lost a game: yes or no."
+        }
+      }
+    },
+    "jail~on_freekill": {
+      "title": "On Freekill",
+      "help": "Runs when a guard kills a prisoner who wasn't kill on sight.",
+      "example": "On Freekill prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "guard": {
+          "label": "Guard",
+          "help": "Guard: a player."
+        },
+        "victim": {
+          "label": "Prisoner",
+          "help": "Prisoner: a player."
+        }
+      }
+    },
+    "jail~on_lr_start": {
+      "title": "On Last Request Start",
+      "help": "Runs when the last prisoner's duel begins.",
+      "example": "On Last Request Start prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "prisoner": {
+          "label": "Prisoner",
+          "help": "Prisoner: a player."
+        },
+        "guard": {
+          "label": "Guard",
+          "help": "Guard: a player."
+        },
+        "kind": {
+          "label": "Duel",
+          "help": "knife, deagle, scout, shotgun, s4s, guntoss, noscope, he, roulette or race."
+        }
+      }
+    },
+    "jail~on_lr_end": {
+      "title": "On Last Request End",
+      "help": "Runs when a last request's duel is over. Winner is nobody when neither won.",
+      "example": "On Last Request End prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "winner": {
+          "label": "Winner",
+          "help": "Winner: a player."
+        },
+        "loser": {
+          "label": "Loser",
+          "help": "Loser: a player."
+        },
+        "kind": {
+          "label": "Duel",
+          "help": "Duel: text."
+        }
+      }
+    },
+    "jail~on_cells": {
+      "title": "On Cells Open",
+      "help": "Runs when the cells open. Player is whoever opened them, or nobody.",
+      "example": "On Cells Open prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player."
+        },
+        "how": {
+          "label": "How",
+          "help": "bot_press, human_press, menu, auto or freeday."
+        }
+      }
+    },
+    "jail~warden": {
+      "title": "Get Warden",
+      "help": "The living warden, or nobody.",
+      "example": "When a round starts, Get Warden is read and printed to the server console.",
+      "out": {
+        "out": {
+          "label": "Warden",
+          "help": "Warden: a player."
+        }
+      }
+    },
+    "jail~is_rebel": {
+      "title": "Is Rebel",
+      "help": "Is this prisoner kill on sight? No for guards and the dead.",
+      "example": "When a player spawns, Is Rebel is read and printed to the server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "The player. Needs a wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Rebel",
+          "help": "Rebel: yes or no."
+        }
+      }
+    },
+    "jail~order": {
+      "title": "Give Order",
+      "help": "Gives the prisoners an order as the warden's, opening the cells first when it needs them open. Position is where for Go to, Race and Red light (unwired: where the warden looks). Given is no with no round going, during a last request, or with no warden (Open the cells and Freeday work without one).",
+      "cost": "One order a second at most.",
+      "example": "When a round starts, Give Order runs and its result is printed.",
+      "in": {
+        "exec": {
+          "help": "Runs this node."
+        },
+        "pos": {
+          "label": "Position",
+          "help": "The position. Optional."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "done": {
+          "label": "Given",
+          "help": "Given: yes or no."
+        }
+      },
+      "params": {
+        "order": {
+          "label": "Order",
+          "help": "Pick one: Open the cells, Freeday, Stay, Follow the warden, Go to, Race, Boxing, Simon Says, Red light, green light, Last to react, Hide and seek, Cancel the order.",
+          "choices": {
+            "open": "Open the cells",
+            "freeday": "Freeday",
+            "stay": "Stay",
+            "follow": "Follow the warden",
+            "goto": "Go to",
+            "race": "Race",
+            "box": "Boxing",
+            "simon": "Simon Says",
+            "redlight": "Red light, green light",
+            "react": "Last to react",
+            "hide": "Hide and seek",
+            "none": "Cancel the order"
+          }
+        }
+      }
+    },
+    "race~on_start": {
+      "title": "On Race Start",
+      "help": "Runs when the race starts.",
+      "example": "On Race Start prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "laps": {
+          "label": "Laps",
+          "help": "Laps: a number."
+        },
+        "checkpoints": {
+          "label": "Checkpoints",
+          "help": "Checkpoints: a number."
+        }
+      }
+    },
+    "race~on_checkpoint": {
+      "title": "On Checkpoint Passed",
+      "help": "Runs when a racer goes through their next checkpoint.",
+      "example": "On Checkpoint Passed prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player."
+        },
+        "number": {
+          "label": "Checkpoint",
+          "help": "Checkpoint: a number."
+        }
+      }
+    },
+    "race~on_lap": {
+      "title": "On Lap Done",
+      "help": "Runs when a racer finishes a lap (the last one too).",
+      "example": "On Lap Done prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player."
+        },
+        "lap": {
+          "label": "Lap",
+          "help": "Lap: a number."
+        }
+      }
+    },
+    "race~on_finish": {
+      "title": "On Race Finish",
+      "help": "Runs when a racer crosses the finish line.",
+      "example": "On Race Finish prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player."
+        },
+        "place": {
+          "label": "Place",
+          "help": "Place: a number."
+        },
+        "secs": {
+          "label": "Seconds",
+          "help": "Seconds: a number."
+        }
+      }
+    },
+    "race~on_end": {
+      "title": "On Race Over",
+      "help": "Runs when the race is over. Winner is nobody when no one finished.",
+      "example": "On Race Over prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Winner",
+          "help": "Winner: a player."
+        }
+      }
+    },
+    "race~place": {
+      "title": "Get Race Place",
+      "help": "A racer's place, the lap they're on and the checkpoints they've passed on it. 0 when they aren't racing.",
+      "example": "When a player spawns, Get Race Place is read and printed to the server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "The player. Needs a wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Place",
+          "help": "Place: a number."
+        },
+        "lap": {
+          "label": "Lap",
+          "help": "Lap: a number."
+        },
+        "checkpoint": {
+          "label": "Checkpoints",
+          "help": "Checkpoints: a number."
+        }
+      }
+    },
+    "ze~on_first": {
+      "title": "On First Zombie",
+      "help": "Runs for each first zombie as the infection starts.",
+      "example": "On First Zombie prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Zombie",
+          "help": "Zombie: a player."
+        }
+      }
+    },
+    "ze~on_infected": {
+      "title": "On Infected",
+      "help": "Runs when a zombie infects a human. Not for the first zombies or ones coming back.",
+      "example": "On Infected prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player."
+        },
+        "attacker": {
+          "label": "Infected by",
+          "help": "Infected by: a player."
+        }
+      }
+    },
+    "ze~on_button": {
+      "title": "On Human Pressed Button",
+      "help": "Runs when a human presses one of the map's buttons: calling the ride, opening a door.",
+      "example": "On Human Pressed Button prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player."
+        },
+        "button": {
+          "label": "Button",
+          "help": "Button: an entity (a thing in the map)."
+        }
+      }
+    },
+    "ze~on_escape": {
+      "title": "On Escape Opened",
+      "help": "Runs when the map's end goes off and nobody comes back any more. Player is whoever set it off, or nobody.",
+      "example": "On Escape Opened prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player."
+        }
+      }
+    },
+    "ze~on_escaped": {
+      "title": "On Escaped",
+      "help": "Runs for each human who got away when the round is won by the escape.",
+      "example": "On Escaped prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "player": {
+          "label": "Player",
+          "help": "The player."
+        }
+      }
+    },
+    "ze~on_end": {
+      "title": "On Escape Round Over",
+      "help": "Runs when a Zombie Escape round ends: who won, and why.",
+      "example": "On Escape Round Over prints what it gives to the server console.",
+      "out": {
+        "then": {
+          "help": "Goes on when it's done."
+        },
+        "humans": {
+          "label": "Humans won",
+          "help": "Humans won: yes or no."
+        },
+        "why": {
+          "label": "Why",
+          "help": "Why: text."
+        }
+      }
+    },
+    "ze~is_zombie": {
+      "title": "Is Zombie",
+      "help": "Is this player a living zombie?",
+      "example": "When a player spawns, Is Zombie is read and printed to the server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "The player. Needs a wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Zombie",
+          "help": "Zombie: yes or no."
         }
       }
     }

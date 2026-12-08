@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from "react";
 import { postJson } from "./api";
 import { fmtList, tr, useT } from "./i18n";
-import { saveHandlerFor, unsavedKeys } from "./store";
+import { saveEverything, saveHandlerFor, unsavedKeys } from "./store";
 import { Sheet } from "./ui";
 
 type Why = "quit" | "close" | "update" | "restart";
@@ -93,19 +93,7 @@ export function QuitGuard() {
   const saveAll = async () => {
     setSaving(true);
     setFailed(false);
-    let ok = true;
-    for (const k of unsavedKeys()) {
-      const h = saveHandlerFor(k);
-      try {
-        if (!h || !(await h.save())) ok = false;
-      } catch {
-        ok = false;
-      }
-    }
-    // (a page says it's clean once it has drawn what was saved)
-    for (let i = 0; ok && unsavedKeys().length && i < 20; i++) await new Promise((r) => setTimeout(r, 50));
-    // (a page can still have edits after saving: a map saved under no name, Save As cancelled)
-    ok = ok && unsavedKeys().length === 0;
+    const ok = await saveEverything();
     setSaving(false);
     if (!qRef.current) return;
     if (ok) finish(true);
