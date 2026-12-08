@@ -1794,12 +1794,30 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
 .sc-status { margin: 0; display: flex; align-items: center; gap: 8px; color: var(--bone-dim); }
 .sc-status.ok { color: var(--ok); }
 .sc-status.err { color: var(--weak); }
-/* the Bots page's Talking group: a heading over its settings, AI Conversation under them */
+/* the Bots page's sections: a heading over each one's settings */
 .settings-group { margin-top: 18px; }
 .settings-group > h3 { margin: 0 0 2px; }
 .settings-group > .small-note { margin: 0 0 8px; }
 .settings + .settings-group, .settings-group + .settings { margin-top: 18px; }
-.sc-embedded { margin-top: 14px; }
+/* the Bots page's tabs, and its AI & voice tab */
+.bots-tabs { margin: 0 0 14px; }
+.page-note { margin: 0 0 14px; font-size: 15px; max-width: 78ch; }
+.talk-block { margin-top: 22px; }
+.bots-tabs + div > .talk-block:first-child { margin-top: 0; }
+.talk-block > h3 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.talk-block > h3 + .small-note { margin: 2px 0 8px; }
+.talk-loading { min-height: 330px; }
+.talk-loading.ai { min-height: 230px; }
+/* a download's bar along the bottom of the row (no room of its own) */
+.talk-head { position: relative; }
+.talk-bar { position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: 4px; accent-color: var(--signal); }
+details.talk-fold { margin-top: 22px; }
+details.talk-fold > summary { font-size: 17px; font-weight: 700; color: var(--bone); }
+/* "Voice: on, hold C" and "AI Conversation: Full" (BotTalk.tsx) */
+.settings-group > .bot-talk { margin: 10px 0 0; }
+.bot-talk { display: flex; flex-wrap: wrap; gap: 2px 16px; min-height: 1.4em; margin: 10px 0 0; }
+.bot-talk .ok { color: var(--ok); }
+.bot-talk .err { color: var(--weak); }
 .sc-status.warn { color: var(--warn); }
 /* Light or Full: two cards side by side (stacked on a phone), the picked one raised and lit */
 .sc-choice { border-top: 1px solid var(--bevel-lo); padding-top: 10px; display: grid; gap: 8px; }
@@ -1815,8 +1833,6 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
 .sc-choice-title { overflow-wrap: anywhere; }
 .sc-choice-body .tag { white-space: normal; }
 .sc-choice-body .tag.ok { color: var(--ok); }
-.sc-sub-head h4 { margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.sc-sub-head p { margin: 2px 0 8px; }
 .sc-model-block { border-top: 1px solid var(--bevel-lo); padding-top: 10px; }
 .sc-model { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .sc-model-info { display: grid; gap: 2px; min-width: 0; }

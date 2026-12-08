@@ -1,6 +1,6 @@
 // AI Conversation (experimental): a small model on this computer writes bots' replies.
-// One block, the same everywhere it's switched on: your own game (the Bots page, here) and each
-// server's Bots tab (ServerChatty.tsx). The block holds the switch, the Light/Full choice (with
+// One block, the same everywhere it's switched on: your own game (the Bots page's AI & voice
+// tab, here) and each server's (ServerChatty.tsx). The block holds the switch, the Light/Full choice (with
 // the one recommended for this PC), the model (with its download and progress right there), the
 // status, and Try it. Nothing sends you to another page.
 
@@ -8,10 +8,9 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import { queryClient } from "../queries";
-import { BusyButton, Info, OptionsInfo, SectionHead, Sheet, Switch, useConfirm, useToast } from "../ui";
+import { BusyButton, Info, OptionsInfo, Sheet, Switch, useConfirm, useToast } from "../ui";
 import { serverText, tr, fmtFixed } from "../i18n";
-import { OrderModel } from "./OrderModel";
-import { PlayVoice } from "./PlayVoice";
+import { DocsLink } from "./DocsLink";
 
 export type Model = { id: string; name: string; size: number; speed: string; good_at: string; credit: string; page: string; mode: string; downloaded: boolean; tier?: string; local?: boolean };
 export type Download = { id: string; percent: number; got?: number; total?: number; done: boolean; error: string | null; turn_on?: string[]; choose?: string[] } | null;
@@ -44,7 +43,7 @@ export const size = (b: number) => (b >= 1e9 ? tr("common:units.gb", { n: fmtFix
 /** The model your game uses, or the one with this id (a server's pick). */
 export const modelInUse = (d: ScInfo, id?: string | null) => d.models.find((m) => m.id === (id ?? d.model)) ?? d.models.find((m) => m.id === d.model) ?? d.models[0];
 
-const tierName = (t: string) => (t === "full" ? tr("bots:smartChat.tierFull") : tr("bots:smartChat.tierLight"));
+export const tierName = (t: string) => (t === "full" ? tr("bots:smartChat.tierFull") : tr("bots:smartChat.tierLight"));
 const tierNote = (t: string) => (t === "full" ? tr("bots:smartChat.tierFullInfo") : tr("bots:smartChat.tierLightInfo"));
 
 /** Light or Full for one place (`target`: "play" or a server's id), the one recommended for this
@@ -102,11 +101,12 @@ function statusLine(s: Status, enabled: boolean): Line {
   return { text: tr("bots:smartChat.off"), tone: "" };
 }
 
-/** The block's frame: the switch with its status, the model, and what goes under it. */
-export function AiConvPanel(p: { label: string; on: boolean; switchDisabled: boolean; onSwitch: (v: boolean) => void; status: Line; model: ReactNode; footer?: ReactNode }) {
+/** The block's frame: the switch with its status, the model, and what goes under it. `percent`:
+ *  a download's bar along the switch's row (it takes no room of its own). */
+export function AiConvPanel(p: { label: string; on: boolean; switchDisabled: boolean; onSwitch: (v: boolean) => void; status: Line; percent?: number; model: ReactNode; footer?: ReactNode }) {
   return (
     <div className="panel stack-tight ai-conv">
-      <div className="row between setting-line toggle">
+      <div className="row between setting-line toggle talk-head">
         <div>
           <b>{p.label}</b>
           <p className={`sc-status ${p.status.tone}`} aria-live="polite">
@@ -115,6 +115,7 @@ export function AiConvPanel(p: { label: string; on: boolean; switchDisabled: boo
           </p>
         </div>
         <Switch on={p.on} label={p.label} disabled={p.switchDisabled} onChange={p.onSwitch} />
+        {p.percent != null && <progress className="talk-bar" max={100} value={p.percent} aria-label={p.status.text} />}
       </div>
       {p.model}
       {p.footer}
@@ -250,20 +251,9 @@ export function useDownloadThenOn() {
   };
 }
 
-/** Your own game's AI Conversation, and bot voice commands from your microphone under it
- *  (PlayVoice.tsx). `embedded`: inside the Bots page's Talking group, with a smaller heading (on
- *  its own, before a game runs, it has the section's). */
-export function SmarterChat({ embedded = false }: { embedded?: boolean }) {
-  return (
-    <>
-      <SmarterChatBlock embedded={embedded} />
-      <OrderModel />
-      <PlayVoice />
-    </>
-  );
-}
-
-function SmarterChatBlock({ embedded }: { embedded: boolean }) {
+/** Your own game's AI Conversation, on the Bots page's AI & voice tab: the switch with its
+ *  status, the model in use and Try it; picking and downloading a model is folded. */
+export function SmarterChat() {
   const toast = useToast();
   const { run: act, busy } = useActions();
   const [trying, setTrying] = useState(false);
@@ -272,47 +262,29 @@ function SmarterChatBlock({ embedded }: { embedded: boolean }) {
   useDownloadDone(d);
   const downloadThenOn = useDownloadThenOn();
 
-  const head = embedded ? (
-    <div className="sc-sub-head">
-      <h4>
-        {tr("bots:smartChat.title")} <span className="tag">{tr("bots:smartChat.experimental")}</span>
-      </h4>
+  const frame = (body: ReactNode) => (
+    <section className="settings-group talk-block" aria-label={tr("bots:smartChat.title")}>
+      <h3>
+        {tr("bots:smartChat.title")} <span className="tag">{tr("bots:smartChat.experimental")}</span> <DocsLink to="ai-conversation" what={tr("bots:smartChat.title")} />
+      </h3>
       <p className="muted small-note">
         {tr("bots:smartChat.note")} <Info text={tr("bots:smartChat.info")} />
       </p>
-    </div>
-  ) : (
-    <SectionHead
-      docs="ai-conversation"
-      title={tr("bots:smartChat.title")}
-      note={
-        <>
-          <span className="tag">{tr("bots:smartChat.experimental")}</span> {tr("bots:smartChat.note")}
-          <Info text={tr("bots:smartChat.info")} />
-        </>
-      }
-    />
+      {body}
+    </section>
   );
-  if (!d) {
-    return (
-      <section className={embedded ? "sc-embedded" : undefined}>
-        {head}
-        <p className="muted">{q.isError ? tr("bots:smartChat.loadFailed") : tr("bots:smartChat.loading")}</p>
-      </section>
-    );
-  }
-  if (!d.supported) {
-    return (
-      <section className={embedded ? "sc-embedded" : undefined}>
-        {head}
-        <p className="muted">{tr("bots:smartChat.unsupported")}</p>
-      </section>
-    );
-  }
+  if (!d) return frame(q.isError ? <p className="muted">{tr("bots:smartChat.loadFailed")}</p> : <div className="panel talk-loading ai"><p className="muted">{tr("bots:smartChat.loading")}</p></div>);
+  if (!d.supported) return frame(<p className="muted">{tr("bots:smartChat.unsupported")}</p>);
 
   const m = modelInUse(d);
   const pending = waitsForDownload(d, "play");
-  const status: Line = pending ? { text: tr("bots:smartChat.turnsOnAfter"), tone: "", spin: true } : statusLine(d.status, d.enabled);
+  const dl = d.download && d.download.id === m.id ? d.download : null;
+  const status: Line = pending
+    ? { text: tr("bots:smartChat.turnsOnAfter"), tone: "", spin: true }
+    : dl?.done && dl.error && !m.downloaded
+      ? { text: tr("bots:smartChat.downloadFailed", { reason: serverText(dl) }), tone: "err" }
+      : statusLine(d.status, d.enabled);
+  const tier = d.choice?.tiers.find((t) => t.tier === d.choice!.current);
 
   const pick = (tier: string) =>
     act("smartchat:pick", async () => {
@@ -331,29 +303,40 @@ function SmarterChatBlock({ embedded }: { embedded: boolean }) {
     }, v ? tr("bots:smartChat.turningOn") : tr("bots:smartChat.turningOff"));
   };
 
-  return (
-    <section className={embedded ? "sc-embedded" : undefined}>
-      {head}
+  return frame(
+    <>
       <AiConvPanel
         label={tr("bots:smartChat.use")}
         on={d.enabled || pending}
         switchDisabled={pending || busy("smartchat:on") || busy("smartchat:dl:play")}
         onSwitch={toggle}
         status={status}
-        model={<LocalModel d={d} choice={<ModelChoice choice={d.choice} target="play" download={d.download} busy={busy("smartchat:pick")} onPick={pick} />} />}
-        footer={
+        percent={pending ? d.download?.percent : undefined}
+        model={
           <div className="row between setting-line">
-            <p className="muted small-note">
-              {tr("bots:smartChat.playNote")} {tr("bots:smartChat.voiceNote")}
-            </p>
+            <div>
+              <b>{tr("bots:smartChat.model")}</b>
+              <p className="muted">
+                {tier ? tierName(tier.tier) : m.name} ({size((tier ?? m).size)}) · {(tier ?? m).downloaded ? tr("bots:smartChat.downloadedTag") : tr("bots:smartChat.notDownloaded")}
+              </p>
+            </div>
             <button className="btn" disabled={!m.downloaded} onClick={() => setTrying(true)}>
               {tr("bots:smartChat.tryIt")}
             </button>
           </div>
         }
+        footer={
+          <>
+            <details className="advanced">
+              <summary>{tr("bots:smartChat.modelAndDownload")}</summary>
+              <LocalModel d={d} choice={<ModelChoice choice={d.choice} target="play" download={d.download} busy={busy("smartchat:pick")} onPick={pick} />} />
+            </details>
+            <p className="muted small-note">{tr("bots:smartChat.playNote")}</p>
+          </>
+        }
       />
       {trying && <TryIt info={d} onClose={() => setTrying(false)} />}
-    </section>
+    </>,
   );
 }
 

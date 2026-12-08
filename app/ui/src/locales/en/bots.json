@@ -47,6 +47,22 @@
       "exaggerated": "{{value}} percent, exaggerated"
     }
   },
+  "respond": {
+    "title": "How bots respond"
+  },
+  "talkStatus": {
+    "voiceOff": "Voice: off",
+    "voiceOn": "Voice: on",
+    "voiceKey": "Voice: on, hold {{key}}",
+    "voiceDownloading": "Voice: downloading, {{pct}}%",
+    "voiceNoSound": "Voice: no sound",
+    "voiceProblem": "Voice: not working",
+    "aiOff": "AI Conversation: off",
+    "aiOn": "AI Conversation: on",
+    "aiModel": "AI Conversation: {{model}}",
+    "aiDownloading": "AI Conversation: downloading, {{pct}}%",
+    "aiProblem": "AI Conversation: not working"
+  },
   "smartChat": {
     "notWorking": "Not working. {{reason}} Bots use their written lines.",
     "readyTrial": "Ready for trying it out.",
@@ -112,7 +128,8 @@
     "fullSlow": "Replies may be slow on this PC.",
     "fullSlowServer": "Replies may be slow on this server.",
     "needsFull": "Needs about 3 GB of free memory and several CPU cores while bots reply.",
-    "localFile": "Local test file"
+    "localFile": "Local test file",
+    "modelAndDownload": "Model and download"
   },
   "orders": {
     "title": "Order understanding",
@@ -126,7 +143,8 @@
     "askDownload": "Order understanding needs its model first ({{size}}). It's downloaded once for this computer, and turns on when it's done.",
     "removeAsk": "Remove the order model from this computer? It frees {{size}}. Bots still follow the orders they know.",
     "model": "Order model",
-    "needs": "Needs about 600 MB of free memory while you play."
+    "needs": "Needs about 600 MB of free memory while you play.",
+    "linuxNote": "This server gets its own copy the next time its voice commands are set up, so turn those on too. The switch is for all your servers and your own game."
   },
   "learningStep": "Bots are learning {{map}}: {{step}}, {{pct}}%. It's once per map, and a big one can take a while; the game may pause, then the map restarts.",
   "working": "working",

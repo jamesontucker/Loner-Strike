@@ -1,13 +1,14 @@
 // The order model (orders.rs): bots follow what you ask however you word it, typed or said. An
-// optional download, under AI Conversation on the Bots page, and not part of it: it works with
-// that off, and for servers on this computer too.
+// optional download, on the Bots page's AI & voice tab and each server's; it works with AI
+// Conversation and voice off. One switch for this computer: your game and the servers here. A
+// Linux server gets its own copy when its voice is set up (voice.rs).
 
 import { useQuery } from "@tanstack/react-query";
 import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import { queryClient } from "../queries";
 import { BusyButton, Info, useConfirm, useToast } from "../ui";
 import { serverText, tr } from "../i18n";
-import { AiConvPanel, ModelLine, Progress, size, type Line } from "./SmarterChat";
+import { AiConvPanel, ModelLine, size, type Line } from "./SmarterChat";
 
 type Status = { enabled: boolean; downloaded: boolean; local: boolean; size: number; percent: number | null; download_error: string | null; state: "off" | "waiting" | "starting" | "ready" | "failed"; reason: string | null; error?: string };
 
@@ -21,7 +22,7 @@ function line(d: Status): Line {
   return { text: d.state === "waiting" ? tr("bots:smartChat.waiting") : tr("bots:smartChat.off"), tone: "" };
 }
 
-export function OrderModel() {
+export function OrderModel({ linux = false }: { linux?: boolean }) {
   const toast = useToast();
   const ask = useConfirm();
   const { run: act, busy } = useActions();
@@ -62,27 +63,26 @@ export function OrderModel() {
     <BusyButton className="btn primary small" busy={busy("orders:on")} label={tr("bots:smartChat.downloadSize", { size: size(d.size) })} busyLabel={tr("bots:smartChat.starting")} onClick={() => set(true)} />
   );
   return (
-    <section className="sc-embedded">
-      <div className="sc-sub-head">
-        <h4>
-          {tr("bots:orders.title")} <span className="tag">{tr("bots:smartChat.experimental")}</span>
-        </h4>
-        <p className="muted small-note">
-          {tr("bots:orders.note")} <Info text={tr("bots:orders.info")} />
-        </p>
-      </div>
+    <section className="settings-group talk-block" aria-label={tr("bots:orders.title")}>
+      <h3>
+        {tr("bots:orders.title")} <span className="tag">{tr("bots:smartChat.experimental")}</span>
+      </h3>
+      <p className="muted small-note">
+        {tr("bots:orders.note")} <Info text={tr("bots:orders.info")} />
+      </p>
       <AiConvPanel
         label={tr("bots:orders.use")}
         on={d.enabled || going}
         switchDisabled={going || busy("orders:on") || busy("orders:rm")}
         onSwitch={toggle}
         status={line(d)}
+        percent={d.percent ?? undefined}
         model={
           <ModelLine name={tr("bots:orders.model")} bytes={d.size} needs={tr("bots:orders.needs")} side={side}>
-            {going && <Progress percent={d.percent} text={tr("bots:smartChat.downloadingOf", { pct: d.percent ?? 0, size: size(d.size) })} />}
             {!going && d.download_error && <p className="sc-status err">{tr("bots:smartChat.downloadFailed", { reason: d.download_error })}</p>}
           </ModelLine>
         }
+        footer={<p className="muted small-note">{linux ? tr("bots:orders.linuxNote") : tr("bots:smartChat.sharedNote")}</p>}
       />
     </section>
   );

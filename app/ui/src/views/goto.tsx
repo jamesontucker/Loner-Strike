@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useNav, type Section } from "../store";
+import { openBots } from "./BotTalk";
 
 /** For your own game, the sidebar page that matches a server tab (Servers.tsx TABS ids). */
 const OWN_PAGE: Partial<Record<string, Section>> = {
@@ -20,6 +21,8 @@ export function openTab(tab: string, sub?: string) {
   const nav = useNav.getState();
   pendingSub = sub ? { sub, at: Date.now() } : null;
   if (nav.server) return nav.openServerTab(tab as Section);
+  // (your own game's AI & voice is a tab of its Bots page)
+  if (["ai", "voice", "chatty", "aiConversation"].includes(tab)) return openBots("ai");
   const page = OWN_PAGE[tab];
   if (page) nav.go(page);
 }

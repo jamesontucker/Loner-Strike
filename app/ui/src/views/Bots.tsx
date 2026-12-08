@@ -5,13 +5,16 @@ import { botsNote, botTarget, type Online, type Setting } from "../types";
 
 /** Keys that move a range input: only these send the new bot count. */
 const SLIDER_KEYS = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"];
-import { Banner, BusyButton, Info, useCommand, useConfirm } from "../ui";
+import { Banner, BusyButton, Info, SectionHead, useCommand, useConfirm } from "../ui";
 import { BotCommands } from "./BotCommands";
-import { SettingsPage, usePending, WithSaved, type Saved, type SettingsGroup } from "./Settings";
+import { BotTalkStatus, setBotsTab, useBotsTab, type BotsTab } from "./BotTalk";
+import { OrderModel } from "./OrderModel";
+import { PlayVoice } from "./PlayVoice";
+import { SAVED_NOTE, SettingsList, SettingsPage, usePending, WithSaved, type Saved, type SettingsGroup } from "./Settings";
 import { SmarterChat } from "./SmarterChat";
 
 /** The bot settings' sections, in this order, each setting in the order listed. Talking (how
- *  bots talk: spoken voice and radio callouts, then typed chat; AI Conversation goes under it)
+ *  bots talk: spoken voice and radio callouts, then typed chat)
  *  stays near the top. A setting no section names goes to the mode's own section when it's saved
  *  per mode (Jailbreak's guards, War3's items...), else to Advanced. */
 const BOT_SECTIONS: { id: string; cvars: string[]; rest?: "mode" | "other" }[] = [
@@ -34,14 +37,58 @@ const BOT_SECTIONS: { id: string; cvars: string[]; rest?: "mode" | "other" }[] =
   { id: "advanced", cvars: ["bot_walk", "bot_stop", "bot_zombie"], rest: "other" },
 ];
 
-/** The Bots page: the game's bots live, or with no game the next game's bot settings.
- *  `talkExtra`: what goes under Talking (a server's pointer to its AI & voice tab). */
-export function Bots({ data, refresh, talkExtra }: { data: Online | null; refresh: () => void; talkExtra?: ReactNode }) {
+/** Your own game's settings for how bots respond, on its AI & voice tab (a server has them in the
+ *  sections above, with the rest). */
+const RESPOND = ["gm_botchat_obey", "gm_botchat", "gm_botchat_humans", "gm_voice_heard"];
+
+/** The Bots page: the game's bots live, or with no game the next game's bot settings. Your own
+ *  game's has an AI & voice tab beside them (a server's page has its own).
+ *  `talkExtra`: what goes under Talking (a server's pointer to its AI & voice tab).
+ *  `waiting`: no game and none set up yet, what to show instead of the settings. */
+export function Bots({ data, refresh, talkExtra, waiting }: { data: Online | null; refresh: () => void; talkExtra?: ReactNode; waiting?: ReactNode }) {
+  if (targetKey() === "local") return <OwnBots data={data} refresh={refresh} waiting={waiting} />;
   if (data) return <BotsPage data={data} refresh={refresh} talkExtra={talkExtra} />;
   return <WithSaved title={tr("bots:title")}>{(d, saved) => <BotsPage data={d} refresh={refresh} saved={saved} talkExtra={talkExtra} />}</WithSaved>;
 }
 
-function BotsPage({ data, refresh, saved, talkExtra }: { data: Online; refresh: () => void; saved?: Saved; talkExtra?: ReactNode }) {
+function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () => void; waiting?: ReactNode }) {
+  const tab = useBotsTab();
+  const tabs: [BotsTab, string][] = [["bots", tr("servers:tabs.bots")], ["ai", tr("servers:tabs.aiVoice")]];
+  return (
+    <div>
+      <SectionHead docs={tab === "ai" ? "talking-to-bots" : "bot-settings"} title={tr("bots:title")} />
+      <div className="chips bots-tabs" role="tablist" aria-label={tr("bots:title")}>
+        {tabs.map(([id, label]) => (
+          <button key={id} type="button" role="tab" className="chip" aria-selected={tab === id} onClick={() => setBotsTab(id)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      {tab === "ai" ? (
+        <div>
+          <PlayVoice />
+          <OrderModel />
+          <SmarterChat />
+          {data ? <Respond data={data} refresh={refresh} /> : !waiting && <WithSaved>{(d, saved) => <Respond data={d} refresh={refresh} saved={saved} />}</WithSaved>}
+          <BotCommands folded />
+        </div>
+      ) : data ? (
+        <BotsPage data={data} refresh={refresh} own />
+      ) : (
+        waiting ?? <WithSaved>{(d, saved) => <BotsPage data={d} refresh={refresh} saved={saved} own />}</WithSaved>
+      )}
+    </div>
+  );
+}
+
+/** How bots respond to what you say, spoken or typed. */
+function Respond({ data, refresh, saved }: { data: Online; refresh: () => void; saved?: Saved }) {
+  const only = { ...data, settings: data.settings.filter((s) => RESPOND.includes(s.cvar)) };
+  return <SettingsList data={only} cat={1} refresh={refresh} saved={saved} groups={[{ id: "respond", title: tr("bots:respond.title"), note: saved ? SAVED_NOTE : undefined, cvars: RESPOND }]} />;
+}
+
+/** `own`: your own game's, under its tabs. */
+function BotsPage({ data, refresh, saved, talkExtra, own = false }: { data: Online; refresh: () => void; saved?: Saved; talkExtra?: ReactNode; own?: boolean }) {
   const ask = useConfirm();
   const run = useCommand(refresh);
   const { run: act, busy } = useActions();
@@ -115,16 +162,20 @@ function BotsPage({ data, refresh, saved, talkExtra }: { data: Online; refresh: 
 
   const sections: SettingsGroup[] = BOT_SECTIONS.map((g) => ({
     ...g,
+    cvars: own ? g.cvars.filter((c) => !RESPOND.includes(c)) : g.cvars,
     // (the mode's own section is headed by the mode's name)
     title: g.id === "mode" ? undefined : g.id === "talking" ? tr("bots:talking.title") : tr(`bots:sections.${g.id}`),
     note: g.id === "talking" ? tr("bots:talking.note") : undefined,
-    // your own game's AI Conversation (a server's is on its AI & voice tab)
-    extra: g.id === "talking" ? (targetKey() === "local" ? <SmarterChat embedded /> : talkExtra) : undefined,
+    // where AI Conversation and voice are, and how they're set
+    extra: g.id === "talking" ? (own ? <BotTalkStatus lead /> : talkExtra) : undefined,
+    words: own && g.id === "talking" ? [tr("servers:tabs.aiVoice"), tr("bots:smartChat.title"), tr("misc:voice.title"), tr("misc:playVoice.use"), tr("misc:playVoice.ptt"), tr("misc:playVoice.mic"), tr("misc:voiceChoice.model")].join(" ") : undefined,
   }));
+  // (on the AI & voice tab; the filter here still finds them)
+  if (own) sections.push({ id: "respond", title: tr("servers:tabs.aiVoice"), cvars: RESPOND, searchOnly: true });
 
   return (
     <div className="stack">
-    <SettingsPage docs="bot-settings" title={tr("bots:title")} note={saved ? "" : tr("bots:note")} data={data} cat={1} refresh={refresh} pickMode saved={saved} groups={sections}>
+    <SettingsPage docs="bot-settings" title={tr("bots:title")} note={saved ? "" : tr("bots:note")} data={data} cat={1} refresh={refresh} pickMode saved={saved} groups={sections} headed={own}>
       {!saved && !st.nav && !learning && !learnSent && (
         <Banner action={<BusyButton className="btn primary" busy={busy(key("learn"))} label={tr("bots:learn")} busyLabel={tr("bots:starting")} onClick={learn} />}>
           {tr("bots:unknownMap", { map: st.map })}
@@ -187,7 +238,7 @@ function BotsPage({ data, refresh, saved, talkExtra }: { data: Online; refresh: 
       </div>
       {personality?.visible ? <PersonalitySlider setting={personality} refresh={refresh} nextGame={saved} /> : null}
     </SettingsPage>
-    <BotCommands />
+    {!own && <BotCommands />}
     {/* resetting goes last, as on Rules and Mods */}
     <div className="panel row between">
       <div>

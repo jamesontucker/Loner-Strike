@@ -44,6 +44,7 @@ const securityWhy = (i: { id: string; why: string }) => {
 // only servers that use it open this tab
 const Hltv = lazyPage(() => import("./Hltv").then((m) => ({ default: m.Hltv })));
 const Voice = lazyPage(() => import("./Voice").then((m) => ({ default: m.Voice })));
+const OrderModel = lazyPage(() => import("./OrderModel").then((m) => ({ default: m.OrderModel })));
 const ServerChatty = lazyPage(() => import("./ServerChatty").then((m) => ({ default: m.ServerChatty })));
 const Addons = lazyPage(() => import("./Addons").then((m) => ({ default: m.Addons })));
 const WebStatus = lazyPage(() => import("./WebStatus").then((m) => ({ default: m.WebStatus })));
@@ -936,6 +937,7 @@ export function ServerPage(props: {
                 <div className="stack">
                   <ServerChatty server={s} />
                   <Voice server={s} />
+                  {!s.shared && <OrderModel linux={!!s.host} />}
                 </div>
               </Suspense>
             </PageBoundary>
