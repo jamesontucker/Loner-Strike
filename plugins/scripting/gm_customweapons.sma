@@ -4896,3 +4896,10 @@ public ham_creature_killed(victim, killer, gib)
 	return HAM_IGNORED;
 }
 
+
+/* Game Mode Studio's Clear Powers and Has Power (kind "": all of them): the effects this plugin runs */
+public api_power_end(id, const kind[])
+	return kind[0] && lsab_kind(kind) == LSAB_NONE ? 0 : lsab_end(id, lsab_kind(kind));
+
+public api_power_has(id, const kind[])
+	return kind[0] && lsab_on(id, lsab_kind(kind)) ? 1 : 0;

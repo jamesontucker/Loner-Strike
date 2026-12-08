@@ -377,6 +377,7 @@ send_back(id)
 		log_amx("[ze] a first zombie (%d) has no spawn noted: not sent back", id)
 		return
 	}
+	ls_happened("ze_on_first", id)
 	g_sentBack++
 	if (is_user_bot(id))
 		g_sentBots++
@@ -391,6 +392,7 @@ send_back(id)
 // a zombie's health: ZE's, not the class's (the first zombie's multiplier comes after, from ZP)
 public zp_fw_core_infect_post(id, attacker)
 {
+	ze_infected(id, attacker)
 	if (get_pcvar_num(g_pOn) && is_user_alive(id))
 		set_pev(id, pev_health, float(get_pcvar_num(g_pHealth)))
 }
@@ -453,6 +455,7 @@ public fw_hurt_use_post(ent, caller, activator, use_type, Float:value)
 		}
 	}
 	dbg("ze: the escape went off (%s, %.0f damage)%s %d", name, dmg, g_rescue ? ", humans rescued by it:" : "", saved)
+	ls_happened("ze_on_escape", is_user_connected(activator) ? activator : 0)
 	brain("ze end")
 }
 
@@ -489,6 +492,7 @@ public fw_button_use_post(ent, caller, activator, use_type, Float:value)
 		return
 	if (is_user_alive(activator) && !zp_core_is_zombie(activator))
 	{
+		ls_happened("ze_on_button", activator, ent)
 		pev(activator, pev_origin, g_pressAt)
 		g_pressTime = get_gametime()
 	}
@@ -548,6 +552,7 @@ end_round(const side[], const why[])
 	if (g_ended)
 		return
 	g_ended = true
+	ze_over(side, why)
 	dbg("ze: round over, %s win (%s)", side[0] == 'T' ? "zombies" : "humans", why)
 	server_cmd("endround %s", side)
 }
@@ -564,4 +569,27 @@ public task_clock()
 		if (is_user_alive(id) && !zp_core_is_zombie(id))
 			user_silentkill(id)
 	end_round("T", "time ran out")
+}
+
+/* ---- Game Mode Studio's Zombie Escape nodes (callfunc, no native needed; events: ls_happened.inc) ---- */
+#include <ls_happened>
+
+public api_zombie(id)
+	return id >= 1 && id <= MaxClients && is_user_alive(id) && zp_core_is_zombie(id) ? 1 : 0
+
+// (bitten by a zombie: not the first ones, nor one that died and came back)
+ze_infected(id, attacker)
+{
+	if (g_started && attacker != id && attacker >= 1 && attacker <= MaxClients && is_user_connected(attacker))
+		ls_happened("ze_on_infected", id, attacker)
+}
+
+ze_over(const side[], const why[])
+{
+	new bool:humans = side[0] == 'C'
+	ls_happened("ze_on_end", humans ? 1 : 0, 0, why)
+	if (humans && g_escape)
+		for (new id = 1; id <= MaxClients; id++)
+			if (is_user_alive(id) && !zp_core_is_zombie(id))
+				ls_happened("ze_on_escaped", id)
 }
