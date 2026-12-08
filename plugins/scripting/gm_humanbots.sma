@@ -56,6 +56,8 @@
 	gm_hb_aim        1 flicks, wobble and bursts
 	gm_hb_mistakes   1 occasional mistakes
 	gm_hb_bhop       1 Locked In, Gods and Hackers bunnyhop between fights (hackers by cheating)
+	gm_hb_bhop_real  0 1: Locked In and Gods hop for real, with the keys and view (the bot brain's ls_air hop),
+	                  instead of by velocity
 	gm_hack_wall gm_hack_aim gm_hack_trigger gm_hack_spin gm_hack_recoil gm_hack_noflash
 	gm_hack_wallbang gm_hack_bhop gm_hack_spread gm_hack_backtrack  1  the cheats a hacker may
 	                   use (each bot's kit is some of them, from who it is): wallhack and ESP,
@@ -160,7 +162,7 @@ new g_Kit[33][12], g_KitLevel[33], g_KitSent[33][16]
 new bool:g_Occ[33]                              // the occasional hacker in another style's lobby
 new bool:g_OccRolled, g_OccWant                 // this map's roll, and how many it wants
 new g_pRoundInf                                 // mp_round_infinite (ReGameDLL; 0 when it isn't there)
-new g_pStyle, g_pReaction, g_pAim, g_pMistakes, g_pBhop, g_pFreeForAll, g_pTilt, g_pShowoff
+new g_pStyle, g_pReaction, g_pAim, g_pMistakes, g_pBhop, g_pBhopReal, g_pFreeForAll, g_pTilt, g_pShowoff
 new g_Mix[33]                                   // Mixed lobby: this bot's own style
 new Float:g_TiltDecayAt[33]                     // deathmatch: tilt last eased then
 new Float:g_DmSprayAt[33]                       // deathmatch: last respawn spray (one a minute at most)
@@ -251,6 +253,7 @@ public plugin_init()
 	g_pAim       = register_cvar("gm_hb_aim", "1")
 	g_pMistakes  = register_cvar("gm_hb_mistakes", "1")
 	g_pBhop      = register_cvar("gm_hb_bhop", "1")
+	g_pBhopReal  = register_cvar("gm_hb_bhop_real", "0")
 	g_pTilt      = register_cvar("gm_hb_tilt", "1")
 	g_pShowoff   = register_cvar("gm_hb_showoff", "1")
 	g_pHabits    = register_cvar("gm_hb_habits", "1")
@@ -2046,8 +2049,8 @@ update_wobble(id, s, Float:dt, Float:now)
 
 // ---------------------------------------------------------------------------
 // Bunnyhopping: when running in a straight line with no fight going on, chain a few hops.
-// Locked In and Gods hop for real: the bot brain does it with the keys and the view (ls_air
-// hop), and runs where a hop would be slower. Hackers cheat: jumps set by velocity, as
+// With gm_hb_bhop_real, Locked In and Gods hop for real: the bot brain does it with the keys
+// and the view (ls_air hop), and runs where a hop would be slower. Otherwise, and hackers always: jumps set by velocity, as
 // gamemodes' Auto bunnyhop does.
 // ---------------------------------------------------------------------------
 
@@ -2103,7 +2106,7 @@ public fw_prethink(id)
 		g_HopsLeft[id] = 0
 		return
 	}
-	if (g_HopsLeft[id] && !g_FailHops[id] && s != STYLE_HACKER)
+	if (g_HopsLeft[id] && !g_FailHops[id] && s != STYLE_HACKER && get_pcvar_num(g_pBhopReal))
 		g_HopsLeft[id] = 0
 	if (g_HopsLeft[id] && !g_FailHops[id])
 		set_pev(id, pev_fuser2, 0.0)     // no slowdown after landing (a failed hop keeps it)
@@ -2118,9 +2121,9 @@ public fw_prethink(id)
 		g_NextHopTry[id] = now + 0.5
 		if (random_float(0.0, 1.0) >= chance || !hop_clear(id) || (fail && danger(id)))
 			return
-		if (s != STYLE_HACKER && !fail)
+		if (s != STYLE_HACKER && !fail && get_pcvar_num(g_pBhopReal))
 		{
-			if (g_Brain)
+			if (g_Brain && cvar_exists("bot_ls_airmove"))
 			{
 				server_cmd("ls_air hop %d %d", id, random_num(hopsLo, hopsHi))
 				say_line(id, "bunnyhop", 0, 0.04)
