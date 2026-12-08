@@ -692,15 +692,14 @@ export class RangeStage {
     const n = this.ammo.firstChild as Text;
     if (n.data !== t) n.data = t;
   }
-  /** the wait for the next shot: a thin ring that fills around the aim */
+  /** the wait for the next shot: a thin ring that fills around the aim (from the side there's no aim to be
+   *  around: it hung in the air) */
   private ring = document.createElement("i");
   private ringNow() {
-    const s = this.sim, k = this.on("wait") ? s.waitNow : null;
+    const s = this.sim, k = this.view === "fp" && this.on("wait") ? s.waitNow : null;
     if (this.ring.hidden !== (k == null)) this.ring.hidden = k == null;
     if (k == null) return;
-    const at = this.view === "fp" ? { x: this.w / 2, y: this.h / 2 } : this.project(add(s.me.pos, [0, 0, 98]));
-    if (this.view !== "fp") at.y = Math.max(62, at.y - 8);
-    this.ring.style.transform = `translate(${at.x.toFixed(1)}px, ${at.y.toFixed(1)}px) translate(-50%, -50%)`;
+    this.ring.style.transform = `translate(${(this.w / 2).toFixed(1)}px, ${(this.h / 2).toFixed(1)}px) translate(-50%, -50%)`;
     this.ring.style.setProperty("--k", `${(k * 360).toFixed(0)}deg`);
   }
   private strideT = 0;
