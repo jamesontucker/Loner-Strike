@@ -109,7 +109,9 @@ new g_HsTries[33];
 // where a seeker last lost the hider it chased (it looks round there before anything else), and the
 // hiders' last seen place and way (a seeker's call: the others cut him off)
 new Float:g_fHsLost[33][3], Float:g_fHsLostAt[33], Float:g_fHsScanAt[33];
-new Float:g_fHsCutUntil[33];     // a seeker sent round to cut a runner off: its own sight of him doesn't pull it back behind him yet
+new Float:g_fHsCutUntil[33];
+new g_HsRegion[HS_MAX_CAND];       // which part of the map each hiding spot is in (split between the seekers)
+new g_HsRegions, g_HsRegionsRound = -1, g_HsMyRegion[33];     // a seeker sent round to cut a runner off: its own sight of him doesn't pull it back behind him yet
 new Float:g_fHsSeen[33][3], Float:g_fHsSeenVel[33][3], Float:g_fHsSeenAt[33];
 
 /* save memory */
@@ -4429,6 +4431,92 @@ hnsbot_memo(Float:fList[][3], &n, const Float:fPos[3])
 	fList[i][2] = fPos[2];
 }
 
+// The seekers split the map between them, as people do ("I'll take the houses, you go long"): the hiding
+// spots in as many parts as there are bot seekers (k-means on where they are), one part each; a seeker looks
+// through its own part first, the rest after (once a round, the first time one picks a spot)
+hnsseek_regions()
+{
+	if( g_HsRegionsRound == g_PlRoundNo )
+	{
+		return;
+	}
+	g_HsRegionsRound = g_PlRoundNo;
+	new seekers[32], k;
+	for( new i = 1; i <= g_MaxPlayers; i++ )
+	{
+		g_HsMyRegion[i] = -1;
+		if( g_bHsOn[i] && g_bAlive[i] && k < 8 )
+		{
+			seekers[k++] = i;
+		}
+	}
+	g_HsRegions = k;
+	new bool:bSpots;
+	new count = min(hnsbot_candidate_count(bSpots), HS_MAX_CAND);
+	if( k < 2 || count < k * 3 )
+	{
+		g_HsRegions = 0;
+		return;
+	}
+	new Float:fCent[8][3], Float:fSum[8][3], num[8], Float:fPos[3], area;
+	for( new c = 0; c < k; c++ )
+	{
+		hnsbot_candidate((c * count) / k + random(count / k), bSpots, fCent[c], area);
+	}
+	for( new it = 0; it < 8; it++ )
+	{
+		for( new c = 0; c < k; c++ )
+		{
+			fSum[c][0] = fSum[c][1] = fSum[c][2] = 0.0;
+			num[c] = 0;
+		}
+		for( new i = 0; i < count; i++ )
+		{
+			hnsbot_candidate(i, bSpots, fPos, area);
+			new best, Float:fBest = 999999.0;
+			for( new c = 0; c < k; c++ )
+			{
+				new Float:d = get_distance_f(fPos, fCent[c]);
+				if( d < fBest )
+				{
+					fBest = d;
+					best = c;
+				}
+			}
+			g_HsRegion[i] = best;
+			fSum[best][0] += fPos[0];
+			fSum[best][1] += fPos[1];
+			fSum[best][2] += fPos[2];
+			num[best]++;
+		}
+		for( new c = 0; c < k; c++ )
+		{
+			if( num[c] )
+			{
+				fCent[c][0] = fSum[c][0] / float(num[c]);
+				fCent[c][1] = fSum[c][1] / float(num[c]);
+				fCent[c][2] = fSum[c][2] / float(num[c]);
+			}
+		}
+	}
+	// (each seeker its own part; which is luck)
+	new order[8];
+	for( new c = 0; c < k; c++ )
+	{
+		order[c] = c;
+	}
+	for( new c = k - 1; c > 0; c-- )
+	{
+		new j = random(c + 1), t = order[c];
+		order[c] = order[j];
+		order[j] = t;
+	}
+	for( new c = 0; c < k; c++ )
+	{
+		g_HsMyRegion[seekers[c]] = order[c];
+	}
+}
+
 hnsseek_round_reset()
 {
 	g_PlRoundNo++;
@@ -4966,6 +5054,20 @@ hnsseek_next(plr)
 
 	new best = -1, Float:fBest = 999999.0, Float:fTo[3];
 
+	// (its own part of the map first, while there's anything left in it)
+	hnsseek_regions();
+	new mine = g_HsRegions ? g_HsMyRegion[plr] : -1, mineLeft;
+	if( mine >= 0 )
+	{
+		for( new i = 0; i < count; i++ )
+		{
+			if( !g_bHsChecked[i] && g_HsRegion[i] == mine )
+			{
+				mineLeft++;
+			}
+		}
+	}
+
 	for( new pass = 0; pass < 2 && best == -1; pass++ )
 	{
 		if( pass == 1 )
@@ -5016,6 +5118,10 @@ hnsseek_next(plr)
 				{
 					fScore += 1000.0;
 				}
+			}
+			if( mineLeft > 0 && g_HsRegion[i] != mine )
+			{
+				fScore += 2500.0;
 			}
 
 			if( fScore < fBest )

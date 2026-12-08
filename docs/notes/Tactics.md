@@ -77,9 +77,20 @@ a little ahead of him, never backed away from (knife against knife or a runner: 
 runner calls him: the nearest two others not on a hider cut him off ahead of where he runs. Where it lost him it looks
 round first (those spots count as unlooked-at again). It picks spots where hiders go (far from the seekers' start,
 within a hide time's walk of the hiders'), walks the last 250 and looks at the spot; spots in front of it and in sight
-within 300 count as looked at, and it glances at the nearest unlooked one it can see (botnav_look). Hiders hear a
-seeker round a corner (under 200) only when it runs. Stealth: a seeker looking straight at a hider (20 degrees)
-within hns_bot_stealth_look (400; crouched three quarters) finds him. `HNS_SEEK looked at N of M hiding spots` each round.
+within 300 count as looked at (a dark one only once a seeker looking at it would have made out someone crouched
+there: hns_stealth_look, the stealth plugin's own rule), and it glances at the nearest unlooked one it can see
+(botnav_look). Without a plan the seekers split the hiding spots between them (k-means, a part each) and look
+through their own part first. Two or more after one runner: the nearest stays on him, the others go round to
+where he's running. Hiders hear a seeker round a corner (under 200) only when it runs. Stealth: a seeker looking
+a hider's way (35 degrees) within hns_bot_stealth_look (600; crouched three quarters) may make him out, likelier
+the nearer and straighter. `HNS_SEEK looked at N of M hiding spots` each round.
+The chase itself is the brain's even though HNS runs with bot_ls_fight 0 (LsKnifeChase: a seeker after a runner
+at a run and a little ahead, never backing off a hider, out of sight to where he was last seen - no wall-hack -
+then done there, gm_botnav looks round); it stabs once a stab reaches (46) and crouches to one crouched by it.
+Light: the engine gives a bot light level 0 (only a client reports its own), so every still bot hider was "in
+the dark" in a lit yard. The brain now sets each bot's light level from the map's lightmaps after each move
+(cs_bot_ls_light.cpp; style 0 at the letter zp_lighting / hns_lights set), and `ls_light x y z` answers for a spot
+(the cvar ls_light) - the stealth plugin uses that for hiding spots.
 
 ## The brain (cs_bot_ls_plans.cpp)
 - **Pick** at round start, per side: forced (simulator) > a person's call > playbook > weights. Weight =
