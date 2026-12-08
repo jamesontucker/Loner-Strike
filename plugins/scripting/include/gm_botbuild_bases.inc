@@ -134,8 +134,8 @@ sb_init()
 	g_pSaved = register_cvar("gm_botbuild_saved", "1")
 	// (the bots' own bases: a door to crouch-jump through, 0: a plain gap)
 	g_pHard = register_cvar("gm_botbuild_harddoor", "1")
-	// (how often of 100 a zombie bot makes a way in like that, the least skilled; 3 more a step of skill)
-	g_pZTry = register_cvar("gm_botbuild_zombie_try", "4")
+	// (how often of 100 a zombie bot makes a way in like that, the least skilled; 4 more a step of skill)
+	g_pZTry = register_cvar("gm_botbuild_zombie_try", "8")
 	register_clcmd("ls_bases", "cmd_bases")
 	register_clcmd("ls_basename", "cmd_basename")
 	register_srvcmd("gm_bases", "cmd_bases_info")
@@ -1016,7 +1016,7 @@ sb_saved(bool:closed)
 {
 	new id = g_SfWho
 	new bool:who = id && is_user_connected(id)
-	if (g_SfOpN && g_SvWayN < 2 && dist2d(g_SfFrom, g_SfOp[0]) < g_SfSeal[0] + 8.0)
+	if (g_SfOpN && g_SvWayN < 2 && dist2d(g_SfFrom, g_SfOp[0]) < 40.0)
 	{
 		if (who)
 			sb_say(id, "BBS_INSIDE")
@@ -1028,6 +1028,7 @@ sb_saved(bool:closed)
 		g_SvWayN = g_SfOpN = 0
 	if (g_SbN >= SB_MAX)
 		return
+	dbg("felt out: %s, %d opening(s), %d points, way of %d", closed ? "shut" : "open", g_SfOpN, g_SfN, g_SvWayN)
 	new i = g_SbN
 	// (the player's own come first in the list, ours after: added at the end all the same)
 	copy(g_SbName[i], SB_NAME - 1, g_SvName)
@@ -1332,8 +1333,8 @@ sf_result(bool:shut)
 		if (get_distance_f(g_SfOp[i], g_SfOp[o]) >= 100.0)
 			continue
 		same = true
-		g_SfSeal[i] += 32.0
-		if (g_SfSeal[i] > 180.0)
+		g_SfSeal[i] += 24.0
+		if (g_SfSeal[i] > 180.0 || g_SfSeal[i] > dist2d(g_SfFrom, g_SfOp[i]) + 16.0)
 		{
 			sf_done(false)
 			return
@@ -1346,7 +1347,10 @@ sf_result(bool:shut)
 			sf_done(false)
 			return
 		}
-		if (dist2d(g_SfFrom, g_SfOp[o]) < g_SfSeal[o] + 8.0 && floatabs(g_SfFrom[2] - g_SfOp[o][2]) < 72.0)
+		// (a wide one close by: no more of it shut off than leaves room round the start)
+		new Float:off = dist2d(g_SfFrom, g_SfOp[o])
+		g_SfSeal[o] = floatmin(g_SfSeal[o], floatmax(off - 24.0, 24.0))
+		if (off < 40.0 && floatabs(g_SfFrom[2] - g_SfOp[o][2]) < 72.0)
 		{
 			// (standing in it)
 			if (g_SfKind == SF_SAVE && o == 0)
@@ -2007,7 +2011,7 @@ sb_sees(id, const Float:me[3])
 	vec_copy(g_SbAt[i][t], to)
 	sb_box(i, t, lo, hi)
 	// (not while it stands in the way itself)
-	if (get_distance_f(me, to) > 400.0 || sb_box_dist(me, lo, hi) < 40.0)
+	if (get_distance_f(me, to) > 600.0 || sb_box_dist(me, lo, hi) < 40.0)
 		return 0
 	vec_copy(me, eye)
 	eye[2] += 17.0
@@ -2603,7 +2607,7 @@ public sb_prethink(id)
 				if (sb_shown(g_Act[s]) && dist2d(at, g_SbP[sb_idx(s)][g_SbPN[sb_idx(s)] / 2]) < 170.0)
 					g_NoHop[id] = now + 0.5
 			for (new s = 0; s < g_ActN; s++)
-				if (sb_shown(g_Act[s]) && sb_try(id, s, get_pcvar_num(g_pZTry) + bot_skill(id) * 3))
+				if (sb_shown(g_Act[s]) && sb_try(id, s, get_pcvar_num(g_pZTry) + bot_skill(id) * 4))
 					break
 		}
 		return FMRES_IGNORED

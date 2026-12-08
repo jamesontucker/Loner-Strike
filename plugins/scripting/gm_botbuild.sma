@@ -2845,7 +2845,8 @@ fetch_tick(id, Float:now)
 	new st = go_status(id)
 	// (taken from where it's seen, as a player aims at any face of it: its middle, its top, the
 	// side facing it; or right by it)
-	if ((d < 450.0 && sees_block(id, b, c)) || (st == BN_ARRIVED && (d < 240.0 || dist2d(me, c) < 160.0)))
+	// (Base Builder's grab reaches as far as anyone sees: from right across the yard when there's no way there)
+	if ((d < ((st == BN_FAILED || now > g_TUntil[id]) ? 2000.0 : 800.0) && sees_block(id, b, c)) || (st == BN_ARRIVED && (d < 240.0 || dist2d(me, c) < 160.0)))
 	{
 		grab(id, b)
 		return
@@ -3180,7 +3181,7 @@ bool:sees_place(id, const Float:me[3])
 	op_point(o, g_OpA0[k][o] + g_PlanS[id] + g_PlanA[id] * 0.5, 0.0, p)
 	p[2] = g_OpZ[k][o] + 40.0
 	d = get_distance_f(me, p)
-	if (d > 400.0)
+	if (d > 550.0)
 		return false
 	// (not while it stands in the way itself)
 	if (d < 72.0 + g_PlanA[id] * 0.5)
@@ -3848,7 +3849,7 @@ report_build(const when[])
 				shut++
 		}
 		log_amx("[botbuild] %s: base %d: %d of %d walled openings shut (%d cells open besides the door), %d held openings, door %s, inner layers up %d of %d, %d builders%s",
-			when, k, shut, walls, gaps, held, g_DoorOp[g_S] < 0 ? "none" : door_open() ? "open" : "SHUT",
+			when, k, shut, walls, gaps, held, g_DoorOp[g_S] < 0 ? "none" : sb_shown(k) ? "hard" : door_open() ? "open" : "SHUT",
 			up, layers, builders, shut == walls && !held ? ", enclosed" : "")
 	}
 }
