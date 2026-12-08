@@ -264,6 +264,8 @@ fn words(c: &Cmd, names: &[String], places: &[String], side: &str) -> Option<Str
     }
     Some(match c.who.as_str() {
         "you" => s,
+        // ("everyone, go b when i say": the order's kept for later, and an "everyone" left over isn't talk)
+        "all" if c.when == "go" || c.when.starts_with("arrive") => format!("everyone {s}"),
         "all" => format!("everyone, {s}"),
         "any" => format!("someone {s}"),
         "rest" => format!("everyone else {s}"),
@@ -330,6 +332,7 @@ mod tests {
         assert_eq!(l("all: p_quiet"), "everyone, be quiet");
         assert_eq!(l("tank: p_copy leek"), "tank, copy leek");
         assert_eq!(l("tank: p_copy"), "tank, copy me");
+        assert_eq!(l("all: goto b @go"), "everyone go b when i say");
         assert_eq!(l("you: unknown"), "?");
         assert_eq!(l("you: unknown ; you: jump"), "jump");
         // not here: a name, a place, an order, jail orders from someone who isn't the warden
