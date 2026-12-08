@@ -3,7 +3,7 @@ import sys as _s; _s.path.insert(0,'F:/ls-tts'); import guard as _g
 if _g.why(True): print('halted:',_g.why(True)); _s.exit(0)
 # Made-ahead clips ("clip") and lines made at the time ("live", here made the same way, best of 3).
 import os,sys,json,subprocess,re,numpy as np,soundfile as sf,librosa; os.environ['CUDA_VISIBLE_DEVICES']='-1'
-sys.path.insert(0,'F:/ls-tts'); import goofy,guard; from game import game; from score import hear,wer
+sys.path.insert(0,'F:/ls-tts'); import goofy,guard; from game import game,real; from score import hear,wer
 R='F:/ls-tts'; C=R+'/out/cast'; V=json.load(open(C+'/voices.json'))
 WHO={'Ozzy':('08','headset'),'Dad':('01','ok'),'Kai':('33','cheap'),'Mel':('14','ok')}
 # (seconds, who, kind, clip id or words)  freeze time, the push, a death, a clutch (quiet), the end
@@ -27,7 +27,7 @@ for n,(t,who,kind,what) in enumerate(T):
     vid,mic=WHO[who]; f=live(vid,what,n) if kind=='live' else f'{C}/best/{vid}/{what}.wav'
     a,sr=sf.read(f,dtype='float32'); a=a if sr==24000 else librosa.resample(a,orig_sr=sr,target_sr=24000)
     a,_=librosa.effects.trim(a,top_db=38); a=a/max(1e-4,np.sqrt((a**2).mean()))*.08
-    b,s=game(np.concatenate([np.zeros(1200,np.float32),a,np.zeros(1200,np.float32)]),24000,mic); b=b/max(1e-4,np.sqrt((b**2).mean()))*.07
+    b,s=real(a,24000)
     i=int(t*24000); out[i:i+len(b)]+=b[:len(out)-i]; log.append(f'{t:5.1f}s  {who:5} ({kind}) {what if kind=="live" else open(R+"/lines.py").read().split(chr(39)+what+chr(39))[1].split(chr(39))[1]}')
 out=out[:int(24000*57)]; out=np.clip(out/max(.2,np.abs(out).max()/0.9),-1,1)
 sf.write(R+'/out/fake/fake-round.wav',out,24000); open(R+'/out/fake/fake-round.txt','w').write('\n'.join(log)); print('\n'.join(log)); print('FAKE DONE')

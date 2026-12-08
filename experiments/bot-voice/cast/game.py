@@ -17,3 +17,15 @@ def game(a,sr,mic):
     os.rmdir(d); return b,s
 if __name__=='__main__':
     a,sr=sf.read(sys.argv[1],dtype='float32'); b,s=game(a,sr,sys.argv[3] if len(sys.argv)>3 else 'headset'); sf.write(sys.argv[2],b,s)
+
+# the real path (2026-12-08): what the game plays from a clean clip (prep.py's level, then the game's
+# own Opus at 24 kHz, 32 kbps, 20 ms frames; HL25 voice is Opus, wideband). game() above is the old
+# pre-Steam 1.6 sound and narrows everything to 3.5 kHz: not what players hear any more.
+def real(a,sr):
+    import prep as _p
+    a,sr=_p.prep(a,sr); d=tempfile.mkdtemp(dir='F:/ls-tts/tmp'); w=d+'/a.wav'; sf.write(w,a,sr)
+    r=lambda *x:subprocess.run([FF,'-v','error','-y',*x],check=True)
+    r('-i',w,'-c:a','libopus','-b:a','32k','-application','voip','-frame_duration','20','-ar','24000',d+'/c.opus'); r('-i',d+'/c.opus','-ar','24000','-ac','1',d+'/d.wav')
+    b,s=sf.read(d+'/d.wav',dtype='float32')
+    for f in os.listdir(d): os.remove(d+'/'+f)
+    os.rmdir(d); return b,s
