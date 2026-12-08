@@ -39,6 +39,8 @@ pub struct Size {
     /// how sure it has to be of an order, and that a line is none
     pub gate: &'static str,
     pub veto: &'static str,
+    /// how long the game waits for its answer before a line goes on as it was said (seconds)
+    pub wait: &'static str,
 }
 
 /// Qwen3 0.6B: quick on any computer. The one Linux servers get.
@@ -50,6 +52,7 @@ pub const SMALL: Size = Size {
     bytes: 396_704_608,
     gate: "0.8",
     veto: "0.98",
+    wait: "1.0",
 };
 /// Qwen3 1.7B: understands more, about three times slower.
 pub const BIG: Size = Size {
@@ -60,11 +63,12 @@ pub const BIG: Size = Size {
     bytes: 1_282_439_104,
     gate: "0.8",
     veto: "0.98",
+    wait: "1.5",
 };
 static SIZES: [&Size; 2] = [&SMALL, &BIG];
-/// The longest a line should wait for an answer, and how much slower the big one is (51 and 15 words
+/// The longest a line should usually wait for an answer (a moment's delay is normal), and how much slower the big one is (51 and 15 words
 /// a second on the same processor)
-const WAIT_MS: u32 = 700;
+const WAIT_MS: u32 = 1000;
 const BIG_TIMES: u32 = 34;
 
 impl Size {
@@ -315,6 +319,7 @@ fn tick(st: &Shared) {
         if crate::smartchat::read_cvar(g, "gm_orders_model").is_some_and(|now| now != addr) {
             if let Some(s) = in_use().filter(|_| !addr.is_empty()) {
                 let _ = g.rcon.send(&format!("gm_orders_veto {}", s.veto));
+                let _ = g.rcon.send(&format!("gm_orders_wait {}", s.wait));
             }
             let _ = g.rcon.send(&format!("gm_orders_model \"{addr}\""));
         }
@@ -475,8 +480,8 @@ mod tests {
         // not measured yet: only Apple's chips, with memory to spare
         assert!(!big_fits(None, false, 64 * gb));
         assert!(big_fits(None, true, 16 * gb) && !big_fits(None, true, 8 * gb));
-        // measured: 0.2 s for the small one is 0.68 s for the big one
-        assert!(big_fits(Some(200), false, 8 * gb) && !big_fits(Some(220), false, 64 * gb));
+        // measured: 0.29 s for the small one is just under a second for the big one
+        assert!(big_fits(Some(294), false, 8 * gb) && !big_fits(Some(300), false, 64 * gb));
         assert!(!big_fits(Some(400), true, 64 * gb), "slow as measured, whatever it is");
     }
 
