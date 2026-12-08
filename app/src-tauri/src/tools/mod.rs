@@ -13,6 +13,7 @@ pub mod spray;
 pub mod replay;
 pub mod navfix;
 pub mod hints; // map hints for the bot brain (maps/<map>.lsh), Nav fixer + Map editor
+pub mod tactics; // plans people make for the bots (maps/<map>.lsp)
 pub mod waypoints; // SyPB / YaPB / E-Bot / PODBot waypoint files turned into hints
 pub mod health;
 pub mod editor;
@@ -332,6 +333,7 @@ pub fn local_routes() -> Router<Shared> {
         .merge(spray::routes())
         .merge(navfix::routes())
         .merge(hints::routes())
+        .merge(tactics::routes())
         .merge(health::routes())
         .merge(editor::routes())
         .merge(doctor::routes())

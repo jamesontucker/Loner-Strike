@@ -1236,6 +1236,7 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
         ("/api/tools/health/start", "run a map simulation: bots play the map on a hidden server for about 6 minutes (heavy on the CPU)"),
         ("/api/tools/balance/start", "run the mode balance tester (or a weapon balance test): bots play the map on a hidden server several times at each skill (heavy on the CPU, often 20 minutes or more)"),
         ("/api/tools/hints/:name/save", "save the map's hints for the bots (replaces maps/<map>.lsh; no hints removes it)"),
+        ("/api/tools/tactics/:name/save", "save the map's plans and playbooks for the bots (replaces those in maps/<map>.lsp; saved throws are kept)"),
         ("/api/tools/hints/:name/import", "read a waypoint file (SyPB, YaPB, E-Bot, PODBot) into hints for the map (nothing is saved until the hints are)"),
         ("/api/tools/creatures/waves/reset", "put a mode's creature waves back to the mode's own"),
         ("/api/tools/assets/import", "add a model, sprite or sound to your game's custom folders"),
@@ -1677,6 +1678,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/servers/:id/chatty", "AI Conversation on one of your servers: on or off, Light or Full (changes ask)"),
     ("/api/fastdl", "fast downloads from Loner-Strike's own mirror: a server's files players may need, prepared and checked (the mirror's owner only)"),
     ("/api/tools/hints", "map hints for the bot brain (maps/<map>.lsh): read, save, import waypoint files (SyPB, YaPB, E-Bot, PODBot)"),
+    ("/api/tools/tactics", "plans people make for the bots on a map (maps/<map>.lsp): read, save"),
     ("/api/tools/balance", "the mode balance tester: bots play a mode several times at each skill; reports say which side wins too often"),
     ("/api/tools/demos/clip", "demo to clip: a stretch of a demo as an MP4 or GIF small enough for Discord"),
 ];

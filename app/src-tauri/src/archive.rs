@@ -46,8 +46,8 @@ fn packed_len(archive: &Path) -> u64 {
 /// Where each kind of file belongs inside cstrike/, and which extensions are allowed there.
 fn content_exts(dir: &str) -> Option<&'static [&'static str]> {
     Some(match dir {
-        // (.lsh: map hints for the bot brain, plain text; tools/hints.rs)
-        "maps" => &[".bsp", ".nav", ".txt", ".res", ".lsh"],
+        // (.lsp: tactics, tools/tactics.rs; .lsh: map hints for the bot brain, plain text; tools/hints.rs)
+        "maps" => &[".bsp", ".nav", ".txt", ".res", ".lsh", ".lsp"],
         "gfx" => &[".tga", ".bmp"],
         "models" => &[".mdl"],
         "sound" => &[".wav", ".mp3"],
@@ -907,6 +907,16 @@ pub fn plan(root: &Path) -> (Vec<(PathBuf, String)>, Vec<String>) {
         let ok = !d.to_ascii_lowercase().ends_with(".lsh") || crate::tools::hints::installable(&files[*i]);
         if !ok {
             skipped.push(format!("{} (not a map hints file)", rels[*i].join("/")));
+        }
+        ok
+    });
+    // and tactics
+    picked.retain(|(i, d)| {
+        let ok = !d.to_ascii_lowercase().ends_with(".lsp")
+            || (std::fs::metadata(&files[*i]).is_ok_and(|m| m.len() <= crate::tools::tactics::format::MAX_FILE as u64)
+                && std::fs::read(&files[*i]).is_ok_and(|b| crate::tools::tactics::format::is_tactics(&b)));
+        if !ok {
+            skipped.push(format!("{} (not a tactics file)", rels[*i].join("/")));
         }
         ok
     });
