@@ -245,6 +245,7 @@ new Float:g_H[MAX_ACT][MAX_OPEN][CELLS]                // built height over the 
 new g_Cells[MAX_ACT][MAX_OPEN]
 new g_DoorOp[MAX_ACT] = { -1, -1 }
 new g_Workers[MAX_ACT][MAX_OPEN]
+new Float:g_OutD[MAX_ACT][MAX_OPEN]                    // how far out from its line an opening's wall stands
 new g_DoorBots[MAX_ACT]                                // builders told to hold the door this round
 new g_Sealer[MAX_ACT]                                  // the builder who stays at the walls and places (the others fetch)
 new g_InnerOf[MAX_ACT][MAX_OPEN]                       // an opening's inner layer (-1 none)
@@ -1006,7 +1007,7 @@ Float:room_needed()
 			n++
 	if (n >= get_pcvar_num(g_pSplit))
 		n = (n + 1) / 2
-	return floatclamp(float(max(n, 3)) * 5000.0, 16000.0, 60000.0)
+	return floatclamp(float(max(n, 3)) * 2800.0, 9000.0, 40000.0)
 }
 
 // (not the spawn itself: a base there walls the spawn's way out, which servers don't allow)
@@ -1020,7 +1021,9 @@ try_seed(s)
 	if (!seed_ok(s) || g_DH[s] > 3500.0)
 		return
 	new Float:need = room_needed()
-	if (area_size(s) > need)
+	// (no one area of it bigger than this, however few share it)
+	new Float:most = floatmax(need, 20000.0)
+	if (area_size(s) > most)
 		return
 	// grow: each time the next area that leaves the fewest ways out
 	g_Stamp++
@@ -1037,7 +1040,7 @@ try_seed(s)
 			for (new i = g_AdjFirst[a]; i < g_AdjFirst[a + 1]; i++)
 			{
 				new b = g_Adj[i]
-				if (g_Mark[b] == g_Stamp || !seed_ok(b) || floatabs(g_Z[b] - g_Z[s]) > 72.0 || area_size(b) > need * 0.8)
+				if (g_Mark[b] == g_Stamp || !seed_ok(b) || floatabs(g_Z[b] - g_Z[s]) > 72.0 || area_size(b) > most * 0.8)
 					continue
 				new into, out
 				for (new j = g_AdjFirst[b]; j < g_AdjFirst[b + 1]; j++)
@@ -1154,6 +1157,23 @@ bool:pocket_openings()
 			g_OZ[q] = g_OZ[g_ON]; g_OWall[q] = g_OWall[g_ON]; g_OOut[q] = g_OOut[g_ON]
 			q = o
 		}
+	// (where two walls meet at an outside corner, one goes on past it: the walls stand outside their
+	// lines, and the corner between them was a way in)
+	for (new o = 0; o < g_ON; o++)
+		for (new q = 0; q < g_ON; q++)
+		{
+			if (g_OAxis[o] == g_OAxis[q] || !g_OWall[o] || !g_OWall[q] || g_OAxis[o] != 0)
+				continue
+			// o along x at y = line, q along y at x = line: q's line at an end of o, o's line at an end of q
+			new bool:endA = floatabs(g_OA0[o] - g_OLine[q]) < 24.0 && g_OIn[q] > 0, bool:endB = floatabs(g_OA1[o] - g_OLine[q]) < 24.0 && g_OIn[q] < 0
+			new bool:at = (floatabs(g_OA0[q] - g_OLine[o]) < 24.0 && g_OIn[o] > 0) || (floatabs(g_OA1[q] - g_OLine[o]) < 24.0 && g_OIn[o] < 0)
+			if (!at)
+				continue
+			if (endA)
+				g_OA0[o] = g_OLine[q] - 36.0
+			else if (endB)
+				g_OA1[o] = g_OLine[q] + 36.0
+		}
 	for (new o = 0; o < g_ON; o++)
 		if (g_OA1[o] - g_OA0[o] > 512.0)
 			g_OWall[o] = false
@@ -1245,7 +1265,7 @@ bool:side_openings()
 score_pocket(s, Float:size, Float:need)
 {
 	// (a strip along a ramp isn't a room)
-	if (size < 7000.0 || !pocket_wide() || !pocket_openings())
+	if (size < 6000.0 || !pocket_wide() || !pocket_openings())
 		return
 	new Float:score = pocket_score(size, need)
 	score += g_DH[s] / 1000.0
@@ -1313,8 +1333,8 @@ Float:pocket_score(Float:size, Float:need)
 		}
 	}
 	// (more wall than a box of about a dozen blocks closes: the walls come out thin or short)
-	if (wall > 480.0)
-		score += (wall - 480.0) / 48.0
+	if (wall > 400.0)
+		score += (wall - 400.0) / 40.0
 	if (held > 1)
 		score += 4.0
 	if (size < need * 0.6)
@@ -2105,6 +2125,7 @@ start_slot()
 {
 	new k = g_Act[g_S]
 	hd_reset(g_S)
+	arrayset(_:g_OutD[g_S], 0, MAX_OPEN)
 	if (sb_slot())
 		return
 	g_OpN[k] = g_OpN0[k]
@@ -3448,9 +3469,18 @@ start_place(id, bool:afar = false)
 	// (the outer wall on the line, outside it; the inner layer right behind it; a block stopping
 	// a short gap a block's depth further out - or in, for the inner layer)
 	new bool:front = g_SlotFront
+	// (a block on top of others stands out as far as the thickest of them, never in from it: that's a
+	// step zombies climb)
 	new Float:across = (g_OpInner[k][o] ? depth * 0.5 + 1.0 : -depth * 0.5) + random_float(-j, j) * 0.5
+	if (!g_OpInner[k][o])
+	{
+		if (bestBase > 8.0)
+			across -= floatmax(0.0, g_OutD[g_S][o] - depth)
+		else
+			g_OutD[g_S][o] = floatmax(g_OutD[g_S][o], floatmin(depth, 96.0))
+	}
 	if (front)
-		across += g_OpInner[k][o] ? depth : -depth
+		across += depth
 	new Float:z = g_OpZ[k][o] + bestBase + random_float(0.0, j * 0.5) + tall * 0.5
 	new Float:to[3]
 	op_point(o, g_OpA0[k][o] + s + along * 0.5, across, to)

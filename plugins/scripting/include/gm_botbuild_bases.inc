@@ -109,7 +109,7 @@ new bool:g_SbChecked[MAX_ACT], bool:g_SbFinal[MAX_ACT]
 #define SF_MAX   3000
 #define SF_HASH  4096
 #define SF_STEP  16.0
-#define SF_TICK  50
+#define SF_TICK  80
 #define SF_PATH  512
 enum { SF_IDLE, SF_SAVE, SF_CHECK, SF_FINAL }
 new g_SfKind, g_SfSlot, g_SfWho, g_SfPass
@@ -1246,8 +1246,8 @@ feel_tick()
 			if (shut || !sf_step(g_SfP[n], q) || sf_had(ix, iy, q[2]))
 				continue
 			sf_add(ix, iy, q, n)
-			// (out: at the builders' spawn, or further than any base is big)
-			if (g_SfN >= SF_MAX - 4 || (g_AN > 0 && dist2d(q, g_HSpawn) < 120.0 && floatabs(q[2] - g_HSpawn[2]) < 90.0))
+			// (out: at the builders' spawn, well clear of every block of it, or further than any base is big)
+			if (g_SfN >= SF_MAX - 4 || sf_clear(q) || (g_AN > 0 && dist2d(q, g_HSpawn) < 120.0 && floatabs(q[2] - g_HSpawn[2]) < 90.0))
 			{
 				g_SfEnd = g_SfN - 1
 				sf_result(false)
@@ -1255,6 +1255,18 @@ feel_tick()
 			}
 		}
 	}
+}
+
+// Well clear of the base: a way off from the start and from all its blocks (on open ground every look
+// ran to its limit, and saving a base took half a minute)
+bool:sf_clear(const Float:p[3])
+{
+	if (dist2d(p, g_SfFrom) < 400.0)
+		return false
+	for (new b = 0; b < g_SfBoxN; b++)
+		if (sb_box_dist(p, g_SfBLo[b], g_SfBHi[b]) < 220.0)
+			return false
+	return true
 }
 
 // The way from inside to point g_SfEnd (as much of it as fits, from the inside)
