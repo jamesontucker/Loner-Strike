@@ -3881,7 +3881,7 @@ bool:find_slot(id, b, o, &Float:bestS, &Float:bestBase)
 		for (new c = 0; c < cells; c++)
 		{
 			new Float:c0 = c * CELL
-			if (c0 < st - 2.0 || c0 + CELL > st + along + 2.0)
+			if (c0 + CELL * 0.5 < st || c0 + CELL * 0.5 > st + along)
 				continue
 			covered++
 			base = floatmax(base, h[c])
@@ -4114,7 +4114,7 @@ start_place(id, bool:afar = false)
 		for (new c = 0; c < cells; c++)
 		{
 			new Float:c0 = c * CELL
-			if (c0 >= s - 1.0 && c0 + CELL <= s + along + 1.0)
+			if (c0 + CELL * 0.5 >= s && c0 + CELL * 0.5 <= s + along)
 				under = floatmax(under, g_OutC[g_S][o][c])
 		}
 		if (bestBase > 8.0)
@@ -4122,7 +4122,7 @@ start_place(id, bool:afar = false)
 		for (new c = 0; c < cells; c++)
 		{
 			new Float:c0 = c * CELL
-			if (c0 >= s - 1.0 && c0 + CELL <= s + along + 1.0)
+			if (c0 + CELL * 0.5 >= s && c0 + CELL * 0.5 <= s + along)
 				g_OutC[g_S][o][c] = floatmax(g_OutC[g_S][o][c], floatmin(floatmax(depth, under), 96.0))
 		}
 		g_OutD[g_S][o] = floatmax(g_OutD[g_S][o], floatmin(depth, 96.0))
@@ -4148,7 +4148,7 @@ start_place(id, bool:afar = false)
 	for (new c = 0; c < cells; c++)
 	{
 		new Float:c0 = c * CELL
-		if (c0 < s - 1.0 || c0 + CELL > s + along + 1.0 || g_H[g_S][o][c] < 0.0)
+		if (c0 + CELL * 0.5 < s || c0 + CELL * 0.5 > s + along || g_H[g_S][o][c] < 0.0)
 			continue
 		if (front || z - tall * 0.5 - g_OpZ[k][o] <= g_H[g_S][o][c] + 4.0)
 			g_H[g_S][o][c] = floatmax(g_H[g_S][o][c], z + tall * 0.5 - g_OpZ[k][o])
@@ -4318,7 +4318,7 @@ undo_cells(id)
 	for (new c = 0; c < g_Cells[g_S][o]; c++)
 	{
 		new Float:c0 = c * CELL
-		if (c0 < mid - along * 0.5 - 1.0 || c0 + CELL > mid + along * 0.5 + 1.0 || g_H[g_S][o][c] < 0.0)
+		if (c0 + CELL * 0.5 < mid - along * 0.5 || c0 + CELL * 0.5 > mid + along * 0.5 || g_H[g_S][o][c] < 0.0)
 			continue
 		g_H[g_S][o][c] = floatmin(g_H[g_S][o][c], floatmax(0.0, bottom))
 	}
@@ -4774,13 +4774,34 @@ report_build(const when[])
 			}
 			walls++
 			new gp = check_opening(o)
-			if (get_pcvar_num(g_pDebug) && equal(when, "prep"))
+			if (get_pcvar_num(g_pDebug))
 			{
 				new h[64], n
 				for (new c = 0; c < g_Cells[g_S][o] && n < charsmax(h); c++)
 					h[n++] = g_H[g_S][o][c] < 0.0 ? 'D' : g_H[g_S][o][c] >= g_OpTop[k][o] ? '#' : '0' + clamp(floatround(g_H[g_S][o][c] / 16.0, floatround_floor), 0, 9)
 				h[n] = 0
-				log_amx("[botbuild]   opening %d along %s at %.0f, %.0f to %.0f: %s", o, g_OpAxis[k][o] ? "y" : "x", g_OpLine[k][o], g_OpA0[k][o], g_OpA1[k][o], h)
+				log_amx("[botbuild]   %s: opening %d along %s at %.0f, %.0f to %.0f: %s", when, o, g_OpAxis[k][o] ? "y" : "x", g_OpLine[k][o], g_OpA0[k][o], g_OpA1[k][o], h)
+				// (and what stands along it: along, across, bottom-top)
+				new bl[400], m, Float:bc[3], al = g_OpAxis[k][o] == 0 ? 0 : 1
+				for (new b = 0; b < g_BN && m < charsmax(bl) - 30; b++)
+				{
+					if (!pev_valid(g_BEnt[b]) || !pev(g_BEnt[b], pev_iuser1) || pev(g_BEnt[b], pev_iuser3))
+						continue
+					block_center(b, bc)
+					new Float:ac = (bc[1 - al] - g_OpLine[k][o]) * g_OpIn[k][o]
+					if (ac < -110.0 || ac > 40.0 || bc[al] < g_OpA0[k][o] - 40.0 || bc[al] > g_OpA1[k][o] + 40.0 || floatabs(bc[2] - g_OpZ[k][o]) > 200.0)
+						continue
+					new Float:t0[3], Float:t1[3], Float:tf
+					vec_copy(bc, t0)
+					vec_copy(bc, t1)
+					t0[1 - al] -= 80.0
+					t1[1 - al] += 80.0
+					engfunc(EngFunc_TraceLine, t0, t1, IGNORE_MONSTERS, 0, 0)
+					get_tr2(0, TR_flFraction, tf)
+					m += formatex(bl[m], charsmax(bl) - m, " %.0f/%.0f/%.0f-%.0f%s", bc[al] - g_OpA0[k][o], ac, bc[2] - g_BSize[b][2] * 0.5 - g_OpZ[k][o], bc[2] + g_BSize[b][2] * 0.5 - g_OpZ[k][o],
+						get_tr2(0, TR_pHit) == g_BEnt[b] ? "" : pev(g_BEnt[b], pev_solid) == SOLID_BSP ? "(missed)" : "(NOT SOLID)")
+				}
+				log_amx("[botbuild]     blocks:%s", bl)
 			}
 			// (the inner layer behind it counts: a way through both is a way in)
 			if (gp && g_InnerOf[g_S][o] >= 0 && !check_opening(g_InnerOf[g_S][o]))
