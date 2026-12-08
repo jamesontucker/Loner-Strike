@@ -1,0 +1,82 @@
+// The app's own page with every request faked, for bots-tabs.spec.ts and play-page.spec.ts.
+import { expect, type Page } from "@playwright/test";
+
+const set = (cvar: string, name: string, values: string, labels: string, value: string) => ({ cvar, name, cat: 1, scope: 1, value, values, labels, visible: 1 });
+const SETTINGS = [
+  set("bot_difficulty", "Difficulty", "0 1 2 3", "Easy|Normal|Hard|Expert", "2"),
+  set("bot_chatter", "Voice callouts", "normal minimal radio off", "Normal|Minimal|Radio only|Off", "normal"),
+  set("gm_botchat", "Typed chat", "0 1 2 3", "Off|Now and then|Normal|Chatty", "2"),
+  set("gm_botchat_humans", "Bots answer your chat", "1 0", "On Off", "1"),
+  set("gm_botchat_obey", "Bots follow orders", "0 1 2 3", "Rarely|Their own way|Mostly|Always", "2"),
+  set("bot_defer_to_human", "Bots let you lead", "0 1", "Off On", "0"),
+  set("gm_voice_heard", "Show what voice heard", "0 1", "Off On", "0"),
+  set("gm_clans", "Clans", "0 1", "Off On", "0"),
+];
+export const MODES = ["classic Classic", "csdm Deathmatch", "gungame Gun Game", "hns Hide and Seek", "jailbreak Jailbreak", "surf Surf", "zombie Zombie Plague"].map((m) => ({ id: m.split(" ")[0], name: m.slice(m.indexOf(" ") + 1), desc: "Bomb and hostage maps, the way it's always been.", flags: "", own: false }));
+export const MAPS = ["de_dust2", "de_inferno", "de_nuke", "cs_office", "de_aztec"].map((name, i) => ({ name, cat: name.split("_")[0], nav: true, thumb: null, by: "", source: "stock", fav: i < 2, hidden: false, recent: i }));
+const STATE = { mode: "classic", map: "de_dust2", nav: 1, career: 0, navbatch: 0, navleft: 0, bots: 9, quota: 9, humans: 1, maxplayers: 16, timeleft: 600, presets: 0, addons_pending: 0, version: "1.2.0", crashmap: "", preset: "", peaceful: 0, paused: 0, recording: 0, timelimit: 20 };
+const LIVE = { online: true, state: STATE, modes: MODES, settings: SETTINGS, addons: [], addonsets: [], players: [], presets: [], events: [], me: {} };
+export const ai = (have: boolean, o: object = {}) => ({
+  enabled: false, model: "full", supported: true, download: null, status: { state: "off", reason: null, running: null, trial: false },
+  models: ["light", "full"].map((id) => ({ id, name: id === "full" ? "Qwen 4B" : "Qwen 1.5B", size: id === "full" ? 2.6e9 : 1.1e9, speed: "", good_at: "", credit: "Alibaba", page: "", mode: "", downloaded: have, tier: id })),
+  choice: { current: "full", tiers: ["light", "full"].map((tier) => ({ tier, model: tier, name: tier, size: tier === "full" ? 2.6e9 : 1.1e9, downloaded: have, recommended: tier === "full", slow: false })) },
+  ...o,
+});
+export const voice = (have: boolean, o: object = {}) => ({
+  mode: "off", key: "c", picked_key: "c", voice_key: "c", mic: "", asked: have, supported: true, program: true, mac: true, installed: have, installing: false, progress: 0, install_error: null, model_bytes: 148e6, game: false, hosting: false,
+  running: false, ready: false, talking: false, ptt: false, level: 0, metering: false, mic_name: "", heard: [], log: [], silent: false, error: null,
+  choice: { lang: "auto", app_lang: "en", effective: "en", size: "base", cores: 10, sizes: [{ size: "base", bytes: 148e6, downloaded: have, recommended: true, slow: false }, { size: "small", bytes: 488e6, downloaded: false, recommended: false, slow: false }] },
+  ...o,
+});
+export const ON = { mode: "ptt" };
+export const PLAYING = { ...ON, game: true, hosting: true, running: true, ready: true };
+export const AI_ON = (state: string) => ({ enabled: true, model: "full", status: { state, reason: null, running: state === "ready" ? "full" : null, trial: false } });
+
+export type Fake = { section?: string; game_open?: boolean; noGame?: boolean; failModes?: boolean; slow?: Record<string, number>; maps?: object[]; posts?: [string, Record<string, unknown>][]; live?: boolean; noCore?: boolean; voice?: object; ai?: object; phone?: boolean };
+/** Opens the app on a page (Bots unless said); the returned object changes what's answered. */
+export async function open(page: Page, fake: Fake = {}) {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const installed = fake.noCore ? [] : ["core", "foundation"];
+  await page.route("**/thumb/**", (r) => r.fulfill({ status: 404 }));
+  await page.route((u) => u.pathname.startsWith("/api/"), async (r) => {
+    const path = new URL(r.request().url()).pathname;
+    const post = r.request().method() === "POST";
+    if (post) fake.posts?.push([path, r.request().postDataJSON()]);
+    if (fake.slow?.[path]) await new Promise((done) => setTimeout(done, fake.slow![path]));
+    if (fake.failModes && path === "/api/app/start-options") return r.fulfill({ status: 500, body: "no" });
+    const answer: Record<string, unknown> = {
+      "/api/app": { version: "1.2.0", update: null, game: fake.noGame ? null : { id: "cstrike", dir: "/fake/cstrike", hl: "/fake", installed }, bots: 9, lastmap: "de_dust2" },
+      "/api/state": fake.live ? LIVE : { online: false, reason: "The game isn't running.", reason_key: "game.offline", game_open: !!fake.game_open },
+      "/api/setup/scan": { installs: [{ hl: "/fake", kind: "steam", games: [{ id: "cstrike", name: "Counter-Strike 1.6", installed: true, components: ["core"], foreign: false }] }], catalog: [], native_mac: false },
+      "/api/app/start-options": { mode: "classic", modes: MODES.map((m) => ({ ...m, settings: {} })) },
+      "/api/maps": fake.maps ?? [],
+      "/api/app/launch": { ok: true },
+      "/api/modes/csdm/maps": ["de_nuke"],
+      "/api/app/saved-settings": post ? { ok: true } : { mode: "classic", map: "de_dust2", bots: 9, modes: MODES, settings: SETTINGS, addons: [], addonsets: [], foundation: true },
+      "/api/smartchat": fake.ai ?? ai(false),
+      "/api/playvoice": fake.voice ?? voice(false),
+      "/api/playvoice/mics": { mics: [{ name: "USB Headset", default: true }] },
+      "/api/tools/community/library": { maps: {}, modes: {}, prefabs: {}, creatures: {} },
+      "/api/tools/community/origins": { maps: {}, modes: {}, prefabs: {}, creatures: {} },
+      "/api/servers": { servers: [] },
+    };
+    return r.fulfill({ json: answer[path] ?? {} });
+  });
+  await page.addInitScript((section) => {
+    localStorage.setItem("ls.section", section);
+    localStorage.setItem("ls-seen-version", "1.2.0");
+  }, fake.section ?? "bots");
+  await page.goto("/");
+  if (!fake.section) await expect(page.getByRole("heading", { name: "Bots", exact: true, level: 2 })).toBeVisible();
+  return { errors, fake };
+}
+export async function shot(page: Page, name: string) {
+  if (!process.env.LS_SHOTS) return;
+  const w = page.viewportSize()!;
+  // (the page scrolls inside the window: a tall one shows it all)
+  await page.setViewportSize({ width: w.width, height: 1650 });
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: `${process.env.LS_SHOTS}/${name}-${w.width}.png` });
+  await page.setViewportSize(w);
+}

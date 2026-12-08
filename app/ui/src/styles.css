@@ -1539,7 +1539,6 @@ button.cm-stat[aria-expanded="true"] { background: var(--panel); }
 .setup-by { margin-top: 18px; }
 
 /* ---- start a game: map picker you can type into ----------------------------------- */
-.start-settings { margin-top: -6px; }
 .map-picker { position: relative; }
 .map-picker-button { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 240px; font: 16px var(--text); padding: 8px 10px; color: var(--bone); background: var(--bg); box-shadow: var(--sunken); border: 0; border-radius: 2px; cursor: pointer; text-align: start; }
 .map-picker-pop { position: absolute; top: calc(100% + 4px); inset-inline-start: 0; z-index: 40; width: min(340px, calc(100vw - 32px)); display: flex; flex-direction: column; gap: 6px; padding: 6px; background: var(--panel); box-shadow: var(--raised), 0 10px 28px rgba(0,0,0,.45); border-radius: 2px; }
@@ -1603,7 +1602,6 @@ select option, select optgroup { background: var(--panel); color: var(--bone); }
 .options-info-list dd { margin: 2px 0 0; color: var(--bone-dim); }
 .info-pop { position: fixed; left: 0; top: 0; visibility: hidden; z-index: 1000; width: max-content; max-width: min(320px, calc(100vw - 32px)); overflow-wrap: anywhere; padding: 8px 10px; background: var(--bg); color: var(--bone); box-shadow: var(--raised), 0 8px 24px rgba(0,0,0,.45); border-radius: 2px; font: 400 13px/1.4 var(--text); text-transform: none; letter-spacing: 0; white-space: normal; text-align: start; pointer-events: none; }
 .field-note { font-size: 12.5px; color: var(--bone-dim); max-width: 260px; margin-top: 2px; }
-.start-settings { align-items: flex-start; }
 /* every label line the same height (its "?" is taller than the text), so the controls line up */
 .start-box .field > span:first-child { min-height: 22px; display: flex; align-items: center; }
 .probe code { display: block; padding: 6px 8px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; font-size: 12.5px; word-break: break-all; }
@@ -1736,7 +1734,6 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
 /* the More sheet: a section that still needs a game says so (titles don't show on touch) */
 .nav-sub { margin-inline-start: auto; font-size: 12px; font-weight: 600; color: var(--bone-faint); }
 /* Play: grey fields while the modes load */
-.start-skeleton { flex: 1 1 100%; max-width: 520px; }
 /* Bots: one fewer / one more beside the slider */
 .slider-step { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .slider-step input[type="range"] { flex: 1; min-width: 0; }
@@ -1794,12 +1791,36 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
 .sc-status { margin: 0; display: flex; align-items: center; gap: 8px; color: var(--bone-dim); }
 .sc-status.ok { color: var(--ok); }
 .sc-status.err { color: var(--weak); }
-/* the Bots page's Talking group: a heading over its settings, AI Conversation under them */
+/* the Bots page's sections: a heading over each one's settings */
 .settings-group { margin-top: 18px; }
 .settings-group > h3 { margin: 0 0 2px; }
 .settings-group > .small-note { margin: 0 0 8px; }
 .settings + .settings-group, .settings-group + .settings { margin-top: 18px; }
-.sc-embedded { margin-top: 14px; }
+/* the Bots page's tabs, and its AI & voice tab */
+.bots-tabs { margin: 0 0 14px; }
+.page-note { margin: 0 0 14px; font-size: 15px; max-width: 78ch; }
+.talk-block { margin-top: 22px; }
+.bots-tabs + div > .talk-block:first-child { margin-top: 0; }
+.talk-block > h3 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.talk-block > h3 + .small-note { margin: 2px 0 8px; }
+.talk-loading { min-height: 330px; }
+.talk-loading.ai { min-height: 230px; }
+/* a download's bar along the bottom of the row (no room of its own) */
+.talk-head { position: relative; }
+.talk-bar { position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: 4px; accent-color: var(--signal); }
+details.talk-fold { margin-top: 22px; }
+details.talk-fold > summary { font-size: 17px; font-weight: 700; color: var(--bone); }
+/* "Voice: on, hold C" and "AI Conversation: Full" (BotTalk.tsx) */
+.settings-group > .bot-talk { margin: 10px 0 0; }
+.bot-talk { display: flex; flex-wrap: wrap; gap: 2px 16px; min-height: 1.4em; margin: 10px 0 0; }
+.bot-talk.loading { visibility: hidden; }
+.bot-talk.quiet { font-size: 14px; color: var(--bone-faint); gap: 2px 0; margin: 0; align-items: baseline; font-variant-numeric: tabular-nums; }
+.bot-talk.quiet > * + *::before { content: "·"; display: inline-block; width: 1.4em; text-align: center; text-decoration: none; color: var(--bone-faint); }
+.bot-talk.quiet .link { color: var(--bone-dim); text-decoration-color: var(--bone-faint); text-underline-offset: 3px; font-weight: 500; }
+.bot-talk.quiet .link:hover { color: var(--signal); }
+.bot-talk.quiet .link.err { color: var(--weak); }
+.bot-talk:not(.quiet) .ok { color: var(--ok); }
+.bot-talk .err { color: var(--weak); }
 .sc-status.warn { color: var(--warn); }
 /* Light or Full: two cards side by side (stacked on a phone), the picked one raised and lit */
 .sc-choice { border-top: 1px solid var(--bevel-lo); padding-top: 10px; display: grid; gap: 8px; }
@@ -1815,8 +1836,6 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
 .sc-choice-title { overflow-wrap: anywhere; }
 .sc-choice-body .tag { white-space: normal; }
 .sc-choice-body .tag.ok { color: var(--ok); }
-.sc-sub-head h4 { margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.sc-sub-head p { margin: 2px 0 8px; }
 .sc-model-block { border-top: 1px solid var(--bevel-lo); padding-top: 10px; }
 .sc-model { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .sc-model-info { display: grid; gap: 2px; min-width: 0; }
@@ -2156,11 +2175,6 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
 .where-to-host > summary a.btn.docs-link { margin-inline-start: auto; align-self: center; }
 .server-top .row a.btn.docs-link { margin-inline-start: 0; }
 /* Play with no game: a quiet Docs link in the banner's corner */
-.idle-hero { position: relative; }
-.idle-docs { position: absolute; top: 0; inset-inline-end: 0; }
-.idle-docs a.btn.docs-link { margin: 0; opacity: .75; }
-.idle-docs a.btn.docs-link:hover, .idle-docs a.btn.docs-link:focus-visible { opacity: 1; }
-@media (max-width: 640px) { .idle-docs { position: static; display: flex; justify-content: flex-end; margin-bottom: 6px; } .idle-docs a.btn.docs-link { min-height: 32px; padding: 4px 10px; } }
 /* where a mode or mod came from: a quiet tag on its card, and the filter above a long list */
 .mode-src { display: block; }
 .src-badge.src-builtin { opacity: .75; }
@@ -2190,3 +2204,32 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
 [dir="rtl"] :is(input:not([type]), input[type="text"], input[type="search"], textarea) { unicode-bidi: plaintext; }
 /* things that point the way the page reads: a folded group's caret */
 [dir="rtl"] .fold-caret { transform: scaleX(-1); }
+
+/* ---- Play: Start a game ------------------------------------------------------- */
+.start { padding-bottom: 20px; }
+.start h1 { margin: 0; font: 400 34px/1 var(--stencil); letter-spacing: .01em; }
+.start > .section-title { margin-bottom: 14px; }
+.start .launch { margin-bottom: 12px; }
+/* one grid, two columns */
+.start-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 22px; align-items: end; max-width: 760px; margin-bottom: 16px; }
+.start-grid :is(select, .map-picker-button, .mode-load-error) { width: 100%; min-width: 0; }
+.start-grid .seg { display: flex; flex-wrap: nowrap; min-height: 40px; box-sizing: border-box; }
+.start-grid .seg button { flex: 1 1 auto; padding-inline: 6px; }
+.start-grid .seg button:disabled, .start-grid select:disabled { opacity: .5; }
+.start-grid > .mode-settings, .start-rules-fields { grid-column: 1 / -1; }
+.start-grid .mode-load-error.loading { border-inline-start-color: transparent; }
+.start-rules { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0; border: 0; background: none; color: var(--bone-dim); font: 500 15px var(--text); text-align: start; cursor: pointer; }
+.start-rules:hover, .start-rules.changed { color: var(--signal); }
+.start-rules-mark { transition: transform .12s; }
+[dir="rtl"] .start-rules-mark { transform: scaleX(-1); }
+.start-rules[aria-expanded="true"] .start-rules-mark { transform: rotate(90deg); }
+.start-rules-fields { display: grid; grid-template-columns: subgrid; gap: inherit; align-items: end; }
+.idle section.jump { padding-top: 16px; }
+.idle section.jump > .section-title { margin-bottom: 12px; }
+.idle section.jump h2 { margin: 0; }
+/* in a game: the mode being played */
+.now-mode-what { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.now-mode-what .mode-icon { margin: 0; }
+.now-mode-what p { margin: 2px 0 0; font-size: 14px; }
+section > .bot-talk.quiet + .section-head { margin-top: 16px; }
+@media (max-width: 640px) { .start-grid, .start-rules-fields { grid-template-columns: minmax(0, 1fr); } .start h1 { font-size: 28px; } }
