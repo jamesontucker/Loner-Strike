@@ -907,7 +907,9 @@ plan_tick()
 		new Float:best = 99999.0
 		for (new k = 0; k < g_CandN; k++)
 			best = floatmin(best, g_CandScore[k])
-		if (best <= 15.0 || (!get_pcvar_num(g_pCorners) && !get_pcvar_num(g_pWalls)))
+		// (nor when the map's Base spots are used: the places marked are the bases - plots of the bots'
+		// own pushed them out of the list)
+		if (best <= 15.0 || g_Marked || (!get_pcvar_num(g_pCorners) && !get_pcvar_num(g_pWalls)))
 			g_WallAt = g_AN
 		else
 			dbg("no good pocket (the best %.1f): looking along the map's walls", best)
@@ -3009,7 +3011,15 @@ start_slot()
 	{
 		g_Cells[g_S][o] = g_OpWall[k][o] ? min(CELLS, floatround((g_OpA1[k][o] - g_OpA0[k][o]) / CELL, floatround_ceil)) : 0
 		for (new c = 0; c < g_Cells[g_S][o]; c++)
-			g_H[g_S][o][c] = 0.0
+		{
+			// (inside the map's own wall - a wall's end runs into it - there's nothing to build: a block
+			// put there all went into the wall)
+			new Float:p[3]
+			op_point(o, g_OpA0[k][o] + (c + 0.5) * CELL, -8.0, p)
+			p[2] = g_OpZ[k][o] + 24.0
+			engfunc(EngFunc_TraceLine, p, p, IGNORE_MONSTERS, 0, 0)
+			g_H[g_S][o][c] = get_tr2(0, TR_StartSolid) && get_tr2(0, TR_pHit) <= 0 ? g_OpTop[k][o] : 0.0
+		}
 	}
 	g_DoorBots[g_S] = 0
 	if (g_DoorOp[g_S] >= 0)
@@ -4696,7 +4706,13 @@ bool:support_under(id, b, const Float:at[3], &Float:rest, &inside = 0)
 		get_tr2(0, TR_flFraction, f)
 		if (get_tr2(0, TR_StartSolid))
 		{
-			inside++
+			// (in another block: its place is taken. In the map's own wall it's meant to be - a wall's
+			// end runs into it - and nothing's said)
+			new hit = get_tr2(0, TR_pHit), cls[12]
+			if (hit > MaxClients && hit != ent && pev_valid(hit))
+				pev(hit, pev_classname, cls, charsmax(cls))
+			if (equal(cls, "func_wall") && is_block(hit))
+				inside++
 			continue
 		}
 		if (f < 1.0)
