@@ -252,6 +252,7 @@ new Float:g_H[MAX_ACT][MAX_OPEN][CELLS]                // built height over the 
 new g_Cells[MAX_ACT][MAX_OPEN]
 new g_DoorOp[MAX_ACT] = { -1, -1 }
 new g_Workers[MAX_ACT][MAX_OPEN]
+new Float:g_OutC[MAX_ACT][MAX_OPEN][CELLS]             // (each cell's)
 new Float:g_OutD[MAX_ACT][MAX_OPEN]                    // how far out from its line an opening's wall stands
 new g_DoorBots[MAX_ACT]                                // builders told to hold the door this round
 new g_Sealer[MAX_ACT]                                  // the builder who stays at the walls and places (the others fetch)
@@ -2713,6 +2714,8 @@ start_slot()
 	new k = g_Act[g_S]
 	hd_reset(g_S)
 	arrayset(_:g_OutD[g_S], 0, MAX_OPEN)
+	for (new o = 0; o < MAX_OPEN; o++)
+		arrayset(_:g_OutC[g_S][o], 0, CELLS)
 	if (sb_slot())
 		return
 	g_OpN[k] = g_OpN0[k]
@@ -4105,10 +4108,24 @@ start_place(id, bool:afar = false)
 	new Float:across = (g_OpInner[k][o] ? depth * 0.5 + 1.0 : -depth * 0.5) + random_float(-j, j) * 0.5
 	if (!g_OpInner[k][o])
 	{
+		// (flush with the outer face of what's under it, not past it: a block out further than the one
+		// below is a step up, one further than that a foothold in the air)
+		new Float:under
+		for (new c = 0; c < cells; c++)
+		{
+			new Float:c0 = c * CELL
+			if (c0 >= s - 1.0 && c0 + CELL <= s + along + 1.0)
+				under = floatmax(under, g_OutC[g_S][o][c])
+		}
 		if (bestBase > 8.0)
-			across -= floatmax(0.0, g_OutD[g_S][o] - depth)
-		else
-			g_OutD[g_S][o] = floatmax(g_OutD[g_S][o], floatmin(depth, 96.0))
+			across -= floatmax(0.0, floatmin(under, 96.0) - depth)
+		for (new c = 0; c < cells; c++)
+		{
+			new Float:c0 = c * CELL
+			if (c0 >= s - 1.0 && c0 + CELL <= s + along + 1.0)
+				g_OutC[g_S][o][c] = floatmax(g_OutC[g_S][o][c], floatmin(floatmax(depth, under), 96.0))
+		}
+		g_OutD[g_S][o] = floatmax(g_OutD[g_S][o], floatmin(depth, 96.0))
 	}
 	if (front)
 		across += depth
@@ -4622,9 +4639,20 @@ bool:through(o, Float:along, Float:level, bool:inner, tr)
 		if (get_tr2(tr, TR_StartSolid) || get_tr2(tr, TR_AllSolid))
 			continue
 		get_tr2(tr, TR_vecEndPos, e)
-		return (e[ac] - g_OpLine[k][o]) * g_OpIn[k][o] >= -1.0
+		if ((e[ac] - g_OpLine[k][o]) * g_OpIn[k][o] >= -1.0)
+			return true
+		break
 	}
-	return false
+	// (and from inside out: something lying in front of the wall - a heap of blocks - stops the way
+	// in, not the gap)
+	op_point(o, along, 20.0, p)
+	op_point(o, along, -(g_OutD[g_S][o] + 110.0), q)
+	p[2] = q[2] = g_OpZ[k][o] + level + 19.0
+	engfunc(EngFunc_TraceHull, p, q, IGNORE_MONSTERS, HULL_HEAD, 0, tr)
+	if (get_tr2(tr, TR_StartSolid) || get_tr2(tr, TR_AllSolid))
+		return false
+	get_tr2(tr, TR_vecEndPos, e)
+	return (e[ac] - g_OpLine[k][o]) * g_OpIn[k][o] < -(g_OutD[g_S][o] + 8.0)
 }
 
 // Whether a player still gets in by the door (a block knocked into it shuts the builders out):
@@ -4746,6 +4774,14 @@ report_build(const when[])
 			}
 			walls++
 			new gp = check_opening(o)
+			if (get_pcvar_num(g_pDebug) && equal(when, "prep"))
+			{
+				new h[64], n
+				for (new c = 0; c < g_Cells[g_S][o] && n < charsmax(h); c++)
+					h[n++] = g_H[g_S][o][c] < 0.0 ? 'D' : g_H[g_S][o][c] >= g_OpTop[k][o] ? '#' : '0' + clamp(floatround(g_H[g_S][o][c] / 16.0, floatround_floor), 0, 9)
+				h[n] = 0
+				log_amx("[botbuild]   opening %d along %s at %.0f, %.0f to %.0f: %s", o, g_OpAxis[k][o] ? "y" : "x", g_OpLine[k][o], g_OpA0[k][o], g_OpA1[k][o], h)
+			}
 			// (the inner layer behind it counts: a way through both is a way in)
 			if (gp && g_InnerOf[g_S][o] >= 0 && !check_opening(g_InnerOf[g_S][o]))
 				gp = 0
