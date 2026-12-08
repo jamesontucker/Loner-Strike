@@ -61,10 +61,9 @@ fights, revives and errands come first.
 
 | `modes=` | side (its own word or `ct`) | stops that mean something | state |
 |---|---|---|---|
-| `laststand` | `defenders` | go, wait, hold | in the brain, not tested yet |
-| `jailbreak` | `guards` | go, wait, hold (the warden's orders come first) | in the brain, not tested yet |
-| `hns` | `seekers` | go, wait, hold | in the brain, not tested yet |
-| others | | | no plans: ZE, Zombie Plague, Deathrun, SoccerJam, Surf, Kreedz, Race, deathmatch, Gun Game, Knife, Grenade War, Fun, Paintball, Base Builder, BR |
+| `laststand` | `defenders` | go, wait, hold | works: posts reached, as many waves held as without (two runs) |
+| `jailbreak` | `guards` | go, wait, hold (the warden's orders come first) | guards reach their posts, a minute or two in; whether it hurts the mode isn't known yet |
+| others | | | no plans: ZE, Zombie Plague, Hide and Seek (its bots play with the fight brain off), Deathrun, SoccerJam, Surf, Kreedz, Race, deathmatch, Gun Game, Knife, Grenade War, Fun, Paintball, Base Builder, BR |
 
 Throws, finishes, ifs and deadlines are for normal rounds.
 
