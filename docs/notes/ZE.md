@@ -1015,3 +1015,10 @@ Left:
 - The canyon at (1300..1400 -400..900): a side way from the pool's island through breakables; humans drift into it when
   their goal is out of reach.
 - The pool's only way out is the ladder at (3216 -890), back to the side they came from: the map's own.
+
+## 2026-12-07: ze_dustwood_lb (a community map, for testing only: not shipped)
+
+Nav made from the BSP: `scripts/nav/flood.py` (where a player's body gets) then `mknav.py`. All spawns are CT ones: gm_ze
+puts the other team at them. Put past the platforms, bots call the heli, ride it and press the NUKE: escaped once. Untouched:
+no escape in 5 rounds over three builds (3 on the last). Caught at the first ramp (player clip, one player wide), at the two
+platforms over the pit (they cross a few at a time) or short of the heli.
