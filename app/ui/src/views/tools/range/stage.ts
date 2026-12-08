@@ -472,26 +472,33 @@ export class RangeStage {
           else this.flash(f.rgb, f.size / 255, f.life);
           // seen in the side view too: the words say it
           if (mine && this.view === "side") this.hooks.onNote({ t: "note", key: `your.${f.kind}` });
-        } else this.fx.play(f, e.at, e.to, e.normal);
-      } else if (e.t === "tracer") this.fx.tracer(e.at, e.to);
+        } else this.fx.play(f, e.gun ? this.muzzle(e.to) : e.at, e.to, e.normal);
+      } else if (e.t === "tracer") this.fx.tracer(e.gun ? this.muzzle(e.to) : e.at, e.to);
       else if (e.t === "decal") this.on("hits") && this.fx.decal(e.at, e.normal, !!e.scorch);
       else if (e.t === "boom") this.fx.explosion(e.at, 2, 15);
       else if (e.t === "blast") this.blast(e.at, e.r);
       else if (e.t === "hit") this.number(e.at, String(Math.max(1, Math.round(e.n))), e.kill ? "kill" : e.part === "head" ? "head" : "hit");
       else if (e.t === "heal") this.number(e.at, `+${Math.max(1, Math.round(e.n))}`, "heal");
-      else if (e.t === "rope") this.fx.beam(add(s.me.pos, [0, 0, 40]), e.at, [0.8, 0.8, 0.8], 1, 0.25, { alpha: 0.65 });
+      else if (e.t === "rope") this.fx.beam(s.setup.w ? this.muzzle(e.at) : add(s.me.pos, [0, 0, 40]), e.at, [0.8, 0.8, 0.8], 1, 0.25, { alpha: 0.65 });
       else if (e.t === "view") {
         const seq = this.handSeq(e.move);
         if (seq != null) this.handMove = { seq, at: s.t };
       } else if (e.t === "muzzle") {
         if (this.kits.view && !s.item) {
-          const eye = s.eye(), d = s.aimDir();
-          this.fx.puff("sprites/muzzleflash1.spr", add(add(eye, d, this.view === "fp" ? 44 : 34), [0, -7, -6]), { size: this.view === "fp" ? 20 : 18, life: 0.05, rgb: [1, 0.85, 0.5] });
+          this.fx.puff("sprites/muzzleflash1.spr", this.muzzle(), { size: this.view === "fp" ? 20 : 18, life: 0.05, rgb: [1, 0.85, 0.5] });
         }
       } else if (e.t === "said") this.number(e.at, this.hooks.words(e.key, e.n), "said");
       else if (e.t === "sound") this.hooks.onSound(e.file);
       else if (e.t === "note") this.hooks.onNote(e);
     }
+  }
+
+  /** the end of the gun, where a shot is seen to start (what it hits is worked out from the eye); nearer
+   *  the eye when what it goes to is close, as the game's */
+  private muzzle(to?: V3): V3 {
+    const s = this.sim, eye = s.eye(), d = s.aimDir();
+    const k = to ? Math.min(1, len(sub(to, eye)) / 80) : 1;
+    return this.view === "fp" ? add(add(eye, d, 44 * k), [0, -12.5, -5], k) : add(add(eye, d, 34 * k), [0, -7, -6], k);
   }
 
   private flash(rgb: [number, number, number], alpha: number, life: number) {
