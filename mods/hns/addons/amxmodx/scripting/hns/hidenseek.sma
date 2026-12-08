@@ -31,6 +31,8 @@
    gm_botnav isn't loaded the native filter lets this plugin load anyway and
    bot hiders behave as before. */
 native botnav_has_mesh();
+/* hns_bot_stealth: how likely a seeker looking at a hiding spot makes out someone crouched there */
+native Float:hns_stealth_look(seeker, const Float:spot[3], Float:secs);
 native botnav_path_to(id, const Float:target[3], flags = 0);
 native botnav_stop(id);
 native botnav_hold(id, duck = 1);
@@ -90,6 +92,8 @@ new hns_bot_seek;
 new bool:g_bHsOn[33];
 new g_HsTarget[33];
 new bool:g_bHsChecked[HS_MAX_CAND];
+new Float:g_fHsMiss[HS_MAX_CAND];       // a dark spot looked at: the chance someone crouched there would still be missed
+new bool:g_bHsStealth;
 new Float:g_fHsClue[33][3];
 new Float:g_fHsClueAt[33];
 new Float:g_fHsGoing[33][3];
@@ -105,6 +109,7 @@ new g_HsTries[33];
 // where a seeker last lost the hider it chased (it looks round there before anything else), and the
 // hiders' last seen place and way (a seeker's call: the others cut him off)
 new Float:g_fHsLost[33][3], Float:g_fHsLostAt[33], Float:g_fHsScanAt[33];
+new Float:g_fHsCutUntil[33];     // a seeker sent round to cut a runner off: its own sight of him doesn't pull it back behind him yet
 new Float:g_fHsSeen[33][3], Float:g_fHsSeenVel[33][3], Float:g_fHsSeenAt[33];
 
 /* save memory */
@@ -594,6 +599,11 @@ public plugin_init()
 	// CZ bot patch: bot seekers search the hiding spots and follow footsteps (gm_botnav)
 	hns_bot_seek = register_cvar("hns_bot_seek", "1", 0, 0.0);
 	g_bHbBotNav = bool:LibraryExists("gm_botnav", LibType_Library);
+	g_bHsStealth = bool:LibraryExists("hns_bot_stealth", LibType_Library);
+	for( new i = 0; i < HS_MAX_CAND; i++ )
+	{
+		g_fHsMiss[i] = 1.0;
+	}
 	set_task(0.25, "taskHnsBots", TASK_ID_HNSBOTS, g_sBlank, 0, g_sB, 0);
 
 	return PLUGIN_CONTINUE;
@@ -3713,7 +3723,7 @@ __get_ammo_offset(weapon)
 
 public hnsbot_native_filter(const sNative[], index, trap)
 {
-	if( !trap && equal(sNative, "botnav_", 7) )
+	if( !trap && (equal(sNative, "botnav_", 7) || equal(sNative, "hns_stealth_", 12)) )
 	{
 		return PLUGIN_HANDLED;
 	}
@@ -4425,6 +4435,7 @@ hnsseek_round_reset()
 	for( new i = 0; i < HS_MAX_CAND; i++ )
 	{
 		g_bHsChecked[i] = false;
+		g_fHsMiss[i] = 1.0;
 	}
 
 	for( new plr = 1; plr <= g_MaxPlayers; plr++ )
@@ -4445,6 +4456,7 @@ hnsseek_unlook(const Float:fAround[3], Float:fRange)
 		if( get_distance_f(fPos, fAround) < fRange )
 		{
 			g_bHsChecked[i] = false;
+			g_fHsMiss[i] = 1.0;
 		}
 	}
 }
@@ -4489,9 +4501,12 @@ hnsseek_clues(Float:fNow)
 			
 			if( get_distance_f(fPos, fThem) < 1500.0 && hnsbot_seeker_sees(s, fPos) )
 			{
-				g_fHsClue[s][0] = fPos[0];
-				g_fHsClue[s][1] = fPos[1];
-				g_fHsClue[s][2] = fPos[2];
+				if( fNow >= g_fHsCutUntil[s] )
+				{
+					g_fHsClue[s][0] = fPos[0];
+					g_fHsClue[s][1] = fPos[1];
+					g_fHsClue[s][2] = fPos[2];
+				}
 				g_fHsClueAt[s] = fNow;
 				g_fHsSeen[h] = fPos;
 				pev(h, pev_velocity, g_fHsSeenVel[h]);
@@ -4528,7 +4543,7 @@ hnsseek_clues(Float:fNow)
 
 			pev(s, pev_origin, fThem);
 
-			if( get_distance_f(fPos, fThem) < 1000.0 )
+			if( get_distance_f(fPos, fThem) < 1000.0 && fNow >= g_fHsCutUntil[s] )
 			{
 				g_fHsClue[s][0] = fPos[0];
 				g_fHsClue[s][1] = fPos[1];
@@ -4599,6 +4614,52 @@ hnsseek_calls(Float:fNow)
 			// (a call, not its own sight: a moment old already)
 			g_fHsClueAt[s] = fNow - 1.5;
 		}
+		// Two or more after the same runner: the nearest stays on his heels, the others don't tail him in a
+		// line - each goes round to where he's running, so he runs into one of them (herded) rather than
+		// being followed at the same speed for the rest of the round
+		if( fSpeed > 140.0 )
+		{
+			new chasers[32], Float:fChaserDist[32], nc, nearest = 0, Float:fNearest = 99999.0;
+			for( new s = 1; s <= g_MaxPlayers; s++ )
+			{
+				if( !g_bHsOn[s] || !g_bAlive[s] || fNow - g_fHsClueAt[s] > 0.3 || fNow < g_fHsCutUntil[s] )
+				{
+					continue;
+				}
+				if( get_distance_f(g_fHsClue[s], g_fHsSeen[h]) > 120.0 )
+				{
+					continue;
+				}
+				pev(s, pev_origin, fThem);
+				fChaserDist[nc] = get_distance_f(fThem, g_fHsSeen[h]);
+				chasers[nc] = s;
+				if( fChaserDist[nc] < fNearest )
+				{
+					fNearest = fChaserDist[nc];
+					nearest = s;
+				}
+				nc++;
+			}
+			for( new c = 0; c < nc; c++ )
+			{
+				new s = chasers[c];
+				if( s == nearest || fChaserDist[c] < fNearest + 250.0 )
+				{
+					continue;
+				}
+				new Float:fAhead = floatmin(1000.0, 300.0 + fChaserDist[c] * 0.6);
+				new Float:fTry[3];
+				fTry[0] = g_fHsSeen[h][0] + g_fHsSeenVel[h][0] / fSpeed * fAhead;
+				fTry[1] = g_fHsSeen[h][1] + g_fHsSeenVel[h][1] / fSpeed * fAhead;
+				fTry[2] = g_fHsSeen[h][2];
+				if( botnav_area_at(fTry) >= 0 )
+				{
+					g_fHsClue[s] = fTry;
+					g_fHsClueAt[s] = fNow;
+					g_fHsCutUntil[s] = fNow + 1.5;
+				}
+			}
+		}
 	}
 }
 
@@ -4621,7 +4682,7 @@ hnsseek_scan(plr)
 		{
 			continue;
 		}
-		if( hnsseek_seen_spot(plr, fPos, fDist) )
+		if( hnsseek_looked(plr, i, fPos, fDist) )
 		{
 			g_bHsChecked[i] = true;
 			continue;
@@ -4643,6 +4704,23 @@ hnsseek_scan(plr)
 	{
 		botnav_look(plr, fGlancePos, 0.6);
 	}
+}
+
+// A hiding spot it has looked at by now: in view (below), and a dark one looked at long enough that anyone
+// crouched still there would have been made out (hns_bot_stealth's rule, the one that hides him from it) -
+// not ticked off at a glance from 300 units it couldn't have seen him from
+bool:hnsseek_looked(plr, i, const Float:fPos[3], Float:fDist)
+{
+	if( !hnsseek_seen_spot(plr, fPos, fDist) )
+	{
+		return false;
+	}
+	if( !g_bHsStealth )
+	{
+		return true;
+	}
+	g_fHsMiss[i] *= (1.0 - hns_stealth_look(plr, fPos, 0.4));
+	return g_fHsMiss[i] < 0.2;
 }
 
 // A hiding spot it has as good as looked at: right by it, or close, in view and in front of it (not one
@@ -4896,6 +4974,7 @@ hnsseek_next(plr)
 			for( new i = 0; i < count; i++ )
 			{
 				g_bHsChecked[i] = false;
+				g_fHsMiss[i] = 1.0;
 			}
 		}
 
@@ -4910,7 +4989,7 @@ hnsseek_next(plr)
 			new Float:fDist = get_distance_f(fMe, fPos);
 
 			// right here: as good as looked at
-			if( hnsseek_seen_spot(plr, fPos, fDist) )
+			if( hnsseek_looked(plr, i, fPos, fDist) )
 			{
 				g_bHsChecked[i] = true;
 				continue;
@@ -5151,7 +5230,7 @@ bool:hnsseek_near(plr, const Float:fAround[3], Float:fRange)
 			continue;
 		}
 		new Float:fDist = get_distance_f(fMe, fPos);
-		if( hnsseek_seen_spot(plr, fPos, fDist) )
+		if( hnsseek_looked(plr, i, fPos, fDist) )
 		{
 			g_bHsChecked[i] = true;
 			continue;
