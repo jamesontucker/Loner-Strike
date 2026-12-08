@@ -103,7 +103,7 @@ new g_SbOrd[MAX_ACT][SB_BLK], g_SbState[MAX_ACT][SB_BLK], g_SbTries[MAX_ACT][SB_
 new bool:g_SbCopy[MAX_ACT][SB_BLK]
 new g_SbItem[33]
 new Float:g_SbDoneAt[MAX_ACT], g_SbDone[MAX_ACT], g_SbTrap[MAX_ACT], g_SbWaits[MAX_ACT]
-new bool:g_SbChecked[MAX_ACT], bool:g_SbFinal[MAX_ACT]
+new bool:g_SbChecked[MAX_ACT], bool:g_SbFinal[MAX_ACT], g_SbLooks[MAX_ACT]
 
 // ---- feeling out a base (one at a time)
 #define SF_MAX   3000
@@ -1405,7 +1405,14 @@ sf_done(bool:closed)
 		case SF_CHECK: dbg("saved base, slot %d: felt out, %d opening(s) more, %s", s, g_SfOpN - g_SfOp0, closed ? "shut" : "still open")
 		case SF_FINAL:
 		{
-			if (s < g_ActN && sb_of(g_Act[s]) >= 0)
+			if (s < g_ActN && sb_of(g_Act[s]) < 0)
+			{
+				new at[96], n
+				for (new o = g_SfOp0; o < g_SfOpN; o++)
+					n += formatex(at[n], charsmax(at) - n, " (%.0f %.0f)", g_SfOp[o][0], g_SfOp[o][1])
+				log_amx("[botbuild] base %d: %d opening(s) left besides its door%s%s", g_Act[s], g_SfOpN - g_SfOp0, at, closed ? "" : ", and not shut with those")
+			}
+			else if (s < g_ActN)
 				log_amx("[botbuild] saved base ^"%s^": %d opening(s) left besides its own%s", g_SbName[sb_of(g_Act[s])], g_SfOpN - g_SfOp0,
 					closed ? "" : ", and not shut with those")
 			sb_next_final()
@@ -1618,7 +1625,9 @@ bool:sb_slot()
 sb_opening(k, const Float:at[3], axis, dir, Float:half, bool:wall)
 {
 	new o = g_OpN[k]++
-	g_OpN0[k] = g_OpN[k]
+	// (a round's leak isn't one of the place's own openings)
+	if (sb_is(k))
+		g_OpN0[k] = g_OpN[k]
 	new al = axis == 0 ? 0 : 1
 	g_OpAxis[k][o] = axis
 	g_OpIn[k][o] = dir
@@ -2946,6 +2955,7 @@ hd_reset(s)
 	new i = SB_MAX + s
 	g_SbPN[i] = g_SbBN[i] = g_SbWayN[i] = 0
 	g_HdTried[s] = false
+	g_SbLooks[s] = 0
 	for (new t = 0; t < 2; t++)
 	{
 		g_SbState[s][t] = I_TODO
@@ -3243,7 +3253,15 @@ sb_check()
 	{
 		new i = sb_of(g_Act[s])
 		if (i < 0)
+		{
+			// (the bots' own: felt out from inside too, twice - the walls can be up and a corner open)
+			if (g_SfKind == SF_IDLE && !g_Plot[g_Act[s]] && g_BuildEnd - now < (g_SbLooks[s] ? 22.0 : 46.0) && g_SbLooks[s] < 2)
+			{
+				g_SbLooks[s]++
+				own_feel(s, SF_CHECK)
+			}
 			continue
+		}
 		new shut
 		for (new h = 1; h <= MaxClients; h++)
 			if (is_user_alive(h) && get_user_team(h) == USER_HUMAN && (pev(h, pev_flags) & FL_ONGROUND) && sb_shut_in(h))
@@ -3259,6 +3277,53 @@ sb_check()
 			sb_feel(s, SF_CHECK)
 		}
 	}
+}
+
+// The bots' own base in slot s felt out: its door and what can't be shut are its openings
+bool:own_feel(s, kind)
+{
+	new k = g_Act[s], was = g_S, Float:c[3], Float:from[3]
+	g_S = s
+	g_SfBoxN = g_SfOpN = 0
+	for (new b = 0; b < g_BN && g_SfBoxN < SB_BLK; b++)
+	{
+		if (g_BState[b] != B_PLACED || !pev_valid(g_BEnt[b]))
+			continue
+		block_center(b, c)
+		if (dist2d(c, g_Center[k]) > 450.0)
+			continue
+		for (new j = 0; j < 3; j++)
+		{
+			g_SfBLo[g_SfBoxN][j] = c[j] - g_BSize[b][j] * 0.5
+			g_SfBHi[g_SfBoxN][j] = c[j] + g_BSize[b][j] * 0.5
+		}
+		g_SfBoxN++
+	}
+	for (new o = 0; o < g_OpN[k] && g_SfOpN < SB_OPEN + 2; o++)
+	{
+		new bool:door = o == g_DoorOp[s]
+		if (g_OpInner[k][o] || (!door && g_OpWall[k][o]))
+			continue
+		new Float:half = door ? 34.0 : (g_OpA1[k][o] - g_OpA0[k][o]) * 0.5
+		op_point(o, door ? door_mid() : op_mid(o), -12.0, g_SfOp[g_SfOpN])
+		g_SfOp[g_SfOpN][2] = g_OpZ[k][o]
+		g_SfAx[g_SfOpN] = g_OpAxis[k][o]
+		g_SfDir[g_SfOpN] = g_OpIn[k][o]
+		g_SfHalf[g_SfOpN] = half
+		g_SfSeal[g_SfOpN++] = half + 14.0
+	}
+	g_S = was
+	g_SfOp0 = g_SfOpN
+	if (!g_SfBoxN)
+		return false
+	vec_copy(g_Center[k], from)
+	g_SfSlot = s
+	g_SfWho = 0
+	g_SfKind = kind
+	if (sf_start(from))
+		return true
+	g_SfKind = SF_IDLE
+	return false
 }
 
 bool:sb_feel(s, kind)
@@ -3292,7 +3357,7 @@ bool:sb_feel(s, kind)
 sb_leak(o)
 {
 	new s = g_SfSlot, was = g_S
-	if (!g_Building || s >= g_ActN || !sb_is(g_Act[s]) || g_OpN[g_Act[s]] >= MAX_OPEN)
+	if (!g_Building || s >= g_ActN || g_OpN[g_Act[s]] >= MAX_OPEN)
 		return
 	g_S = s
 	new k = g_Act[s]
@@ -3302,7 +3367,7 @@ sb_leak(o)
 		g_Cells[s][n] = min(CELLS, floatround((g_OpA1[k][n] - g_OpA0[k][n]) / CELL, floatround_ceil))
 	else
 		g_Cells[s][n] = 0
-	dbg("saved base, slot %d: a way out at %.0f %.0f %.0f", s, g_SfOp[o][0], g_SfOp[o][1], g_SfOp[o][2])
+	dbg("base in slot %d: a way out at %.0f %.0f %.0f", s, g_SfOp[o][0], g_SfOp[o][1], g_SfOp[o][2])
 	g_S = was
 }
 
@@ -3314,7 +3379,11 @@ sb_report(const when[])
 	{
 		new i = sb_of(g_Act[s])
 		if (i < 0)
+		{
+			g_SbFinal[s] = equal(when, "prep") && !g_Plot[g_Act[s]]
+			any = any || g_SbFinal[s]
 			continue
+		}
 		new done, skipped
 		for (new t = 0; t < g_SbBN[i]; t++)
 		{
@@ -3339,10 +3408,10 @@ sb_next_final()
 {
 	for (new s = 0; s < g_ActN; s++)
 	{
-		if (!g_SbFinal[s] || !sb_is(g_Act[s]))
+		if (!g_SbFinal[s])
 			continue
 		g_SbFinal[s] = false
-		if (sb_feel(s, SF_FINAL))
+		if (sb_is(g_Act[s]) ? sb_feel(s, SF_FINAL) : own_feel(s, SF_FINAL))
 			return
 	}
 }

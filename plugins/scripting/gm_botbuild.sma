@@ -1268,7 +1268,8 @@ score_pocket(s, Float:size, Float:need)
 	if (size < 6000.0 || !pocket_wide() || !pocket_openings())
 		return
 	new Float:score = pocket_score(size, need)
-	score += g_DH[s] / 1000.0
+	// (further than they run back to in the prep, with the door still to get through, isn't much use)
+	score += g_DH[s] / 1000.0 + floatmax(0.0, g_DH[s] - 1200.0) / 120.0
 	if (g_DZ[s] >= 0.0)
 		score += floatmax(0.0, 1500.0 - g_DZ[s]) / 500.0
 
@@ -2367,7 +2368,7 @@ adapt(Float:held, bool:won)
 		to = d * (g_Left >= 5 ? 0.65 : g_Left >= 3 ? 0.8 : 1.0)
 	else
 		to = d * (held < 90.0 ? 1.4 : held < 180.0 ? 1.15 : 1.0)
-	to = floatclamp(to, 1.0, 4.0)
+	to = floatclamp(to, 1.0, 6.0)
 	if (to == d)
 		return
 	set_pcvar_float(pDmg, to)
@@ -2668,6 +2669,16 @@ build_tick(id, Float:now)
 	}
 }
 
+// How much of an opening's wall a player still gets over
+op_low(o)
+{
+	new n
+	for (new c = 0; c < g_Cells[g_S][o]; c++)
+		if (g_H[g_S][o][c] >= 0.0 && g_H[g_S][o][c] < floatmin(63.0, g_OpTop[g_Act[g_S]][o]))
+			n++
+	return n
+}
+
 // Whether anything is left to build at an opening (and how much)
 op_need(o)
 {
@@ -2719,6 +2730,16 @@ pick_job(id, Float:now)
 			}
 		}
 	}
+	// (every wall higher than anyone jumps first, whoever helps whom; then higher still)
+	new low[MAX_OPEN], bool:anyLow
+	for (new o = 0; o < g_OpN[k]; o++)
+	{
+		low[o] = g_OpInner[k][o] ? 0 : op_low(o)
+		if (low[o])
+			anyLow = true
+	}
+	if (best >= 0 && anyLow && !low[best])
+		best = -1
 	// (each opening's worth now: a worker the one needing most, near the end a gap first)
 	new Float:val[MAX_OPEN]
 	for (new o = 0; o < g_OpN[k]; o++)
@@ -2733,7 +2754,12 @@ pick_job(id, Float:now)
 			val[o] = 0.01 * float(need)
 			continue
 		}
-		val[o] = float(need) / float(1 + g_Workers[g_S][o]) + random_float(0.0, 2.0)
+		val[o] = float(anyLow ? low[o] * 2 : need) / float(1 + g_Workers[g_S][o]) + random_float(0.0, 2.0)
+		if (anyLow && !low[o])
+		{
+			val[o] = 0.02 * float(need)
+			continue
+		}
 		if (late && op_gap(o, 0) >= 0)
 			val[o] += 6.0
 		if (g_DoorOp[g_S] >= 0 && o == g_InnerOf[g_S][g_DoorOp[g_S]])
