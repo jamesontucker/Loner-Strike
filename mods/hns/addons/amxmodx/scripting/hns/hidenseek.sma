@@ -4736,6 +4736,7 @@ hnsplan_fetch(plr)
 	// (the first stop is where the group sets off from: not one to sweep)
 	g_PlN[plr] = n;
 	g_PlAt[plr] = (n > 1) ? 1 : 0;
+	log_message("HNS_PLAN part bot=%d group=%d stops=%d", plr, g_PlGroup[plr], n);
 	return n;
 }
 
@@ -4777,6 +4778,7 @@ bool:hnsplan_seek(plr, Float:fNow, status)
 	{
 		if( fDist < 140.0 )
 		{
+			log_message("HNS_PLAN at bot=%d stop=%d", plr, at);
 			g_fPlHere[plr] = fNow;
 			if( g_PlDo[plr][at] != 'g' )
 			{
@@ -4822,6 +4824,7 @@ bool:hnsplan_seek(plr, Float:fNow, status)
 	}
 	if( bDone )
 	{
+		log_message("HNS_PLAN stop bot=%d stop=%d do=%c after=%.0f", plr, at, g_PlDo[plr][at], fNow - g_fPlHere[plr]);
 		g_PlAt[plr]++;
 		g_fPlHere[plr] = 0.0;
 		g_HsTarget[plr] = -1;
