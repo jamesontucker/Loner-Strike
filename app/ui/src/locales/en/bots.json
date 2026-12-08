@@ -133,6 +133,7 @@
   },
   "orderFiles": {
     "line": "Understanding what you ask: {{size}}.",
+    "lineLocal": "Understanding what you ask: {{size}} (local test file).",
     "downloading": "Downloading… {{pct}}%",
     "choice": "Understanding what you ask",
     "small": "Small",

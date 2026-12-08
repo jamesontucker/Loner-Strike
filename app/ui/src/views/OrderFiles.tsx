@@ -54,7 +54,7 @@ export function OrderFiles({ at }: { at: "voice" | "ai" }) {
     <>
       <div className="row between setting-line">
         <p className="muted small-note">
-          {tr("bots:orderFiles.line", { size: size(d.size) })} {d.percent != null && tr("bots:orderFiles.downloading", { pct: d.percent })}
+          {tr(d.local ? "bots:orderFiles.lineLocal" : "bots:orderFiles.line", { size: size(d.size) })} {d.percent != null && tr("bots:orderFiles.downloading", { pct: d.percent })}
         </p>
         {d.local || d.percent != null ? null : d.downloaded ? (
           <BusyButton className="btn danger small" busy={busy} label={tr("bots:smartChat.remove")} busyLabel={tr("bots:smartChat.removingShort")} onClick={remove} />

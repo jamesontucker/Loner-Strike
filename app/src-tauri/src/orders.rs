@@ -379,7 +379,7 @@ fn status() -> Value {
         "downloaded": here,
         "local": local_file().is_some(),
         // (all that's here, or what would be downloaded)
-        "size": if here { SIZES.iter().filter(|s| s.here()).map(|s| s.bytes).sum::<u64>() } else { p.bytes },
+        "size": shown_bytes(p),
         "current": going.map_or(if here { shown.key } else { p.key }, |(k, _)| k),
         // (a choice only with both)
         "sizes": if sizes.len() > 1 { sizes } else { Vec::new() },
@@ -388,6 +388,14 @@ fn status() -> Value {
         "place": if crate::voice::installed() { "voice" } else { "ai" },
         "ask": p.offered() && !here && going.is_none() && wanted() && (crate::voice::installed() || crate::smartchat::any_model()) && !load_settings().orders_asked,
     })
+}
+
+/// The size the page shows: the test file's (LONER_STRIKE_ORDERS_MODEL), what's downloaded, or what
+/// a download would be. Never 0: a file that can't be read shows the picked size's.
+fn shown_bytes(p: &Size) -> u64 {
+    let local = local_file().and_then(|f| std::fs::metadata(f).ok()).map(|m| m.len()).filter(|n| *n > 0);
+    let here: u64 = SIZES.iter().filter(|s| s.here()).map(|s| s.bytes).sum();
+    local.unwrap_or(if here > 0 { here } else { p.bytes })
 }
 
 /// Downloads one on its own, in the background.
@@ -483,6 +491,13 @@ mod tests {
         // measured: 0.29 s for the small one is just under a second for the big one
         assert!(big_fits(Some(294), false, 8 * gb) && !big_fits(Some(300), false, 64 * gb));
         assert!(!big_fits(Some(400), true, 64 * gb), "slow as measured, whatever it is");
+    }
+
+    #[test]
+    fn the_size_shown_is_never_zero() {
+        // (nothing downloaded in a test build: what a download would be)
+        assert_eq!(shown_bytes(&SMALL), SMALL.bytes);
+        assert_eq!(shown_bytes(&BIG), BIG.bytes);
     }
 
     #[test]
