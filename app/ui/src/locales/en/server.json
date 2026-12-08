@@ -192,6 +192,15 @@
       "statusPage": "status page"
     }
   },
+  "chatwords": {
+    "couldntSave": "Couldn't save the chat commands ({{reason}}).",
+    "lettersOnly": "\"{{word}}\" can only have letters and digits the game can show.",
+    "taken": "/{{word}} is already a command.",
+    "tooLong": "\"{{word}}\" is too long.",
+    "tooMany": "A command can have up to {{max}} words.",
+    "twice": "/{{word}} is there twice.",
+    "unknownCommand": "There's no chat command like that."
+  },
   "community": {
     "aMuteCanLastA": "A mute can last a year at most. Pick \"until removed\" for longer.",
     "couldntDeleteTheStatsFile": "Couldn't delete the stats file ({{reason}}).",

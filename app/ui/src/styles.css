@@ -1292,6 +1292,20 @@ a.btn.primary { color: var(--signal-ink); }
 .panel > .extras-warn { margin: 0 0 12px; }
 .rot-scope select { max-width: 460px; width: 100%; font: inherit; font-size: 15px; }
 .rot-empty { margin: 0; }
+.chat-words { display: grid; grid-template-columns: max-content minmax(0, 1fr) minmax(0, 1fr); gap: 4px 16px; align-items: start; }
+.chat-words > .cw-head { font-size: 14px; color: var(--bone-faint); }
+.chat-words > .cw-cmd, .chat-words > .cw-what { padding-block: 6px; overflow-wrap: anywhere; }
+.cw-yours { display: grid; gap: 4px; min-width: 0; }
+.cw-yours .search { width: 100%; min-width: 0; margin: 0; }
+/* a long list: Save stays in view (-60px: past .content's bottom padding, where sticky would stop) */
+.cw-save { position: sticky; bottom: -60px; z-index: 1; padding-block: 10px; background: inherit; box-shadow: 0 -1px 0 var(--line, rgb(0 0 0 / .25)); }
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) { .cw-save { position: static; box-shadow: none; } }
+@media (max-width: 640px) {
+  .chat-words { grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; }
+  .chat-words > .cw-head { display: none; }
+  .chat-words > .cw-cmd, .chat-words > .cw-what { padding-block: 4px 0; }
+  .cw-yours { grid-column: 1 / -1; margin-bottom: 10px; }
+}
 .rot-list, .ad-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .rot-item { display: flex; align-items: center; gap: 10px; min-height: 40px; padding-block: 2px; padding-inline: 10px 4px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; cursor: grab; }
 .rot-item.drop { outline: 1px solid var(--signal); }
