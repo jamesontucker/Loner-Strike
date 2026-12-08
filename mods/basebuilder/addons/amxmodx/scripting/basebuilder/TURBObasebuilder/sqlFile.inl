@@ -170,7 +170,11 @@ public plugin_init_sql(){
 	sqlConnected = true;
 	
 	passwordConvert = passwordsReady(db);
+	if(passwordConvert) set_task(10.0, "convertNext");
 }
+
+// The rows whose password is still plain (as pwRead sees it)
+new const PW_PLAIN[] = "LENGTH(REPLACE(`pass`, ' ', '')) > 1 AND NOT (LENGTH(`pass`) > 11 AND SUBSTR(`pass`, 1, 1) = '$')";
 
 // One statement on the open connection. With number, the first number it answers.
 stock bool:sqlRun(const text[], &number = 0, bool:read = false){
@@ -189,17 +193,29 @@ stock bool:sqlRun(const text[], &number = 0, bool:read = false){
 // Until then they keep working as they are.
 stock bool:passwordsReady(const db[]){
 	
-	new number;
+	// 0: nothing done, 1: backed up, 2: backed up, all converted and cleaned up
+	new version, number, text[256];
 	
-	if(!sqlRun("PRAGMA user_version", number, true)) return false;
-	if(number > 0) return true;
+	if(!sqlRun("PRAGMA user_version", version, true)) return false;
+	if(version > 1) return true;
 	
-	if(!sqlRun("SELECT COUNT(*) FROM `players` WHERE LENGTH(`pass`) > 1 AND NOT (LENGTH(`pass`) = 84 AND SUBSTR(`pass`, 1, 3) = '$1$')", number, true)) return false;
-	if(!number) return true;
+	formatex(text, charsmax(text), "SELECT COUNT(*) FROM `players` WHERE %s", PW_PLAIN);
+	if(!sqlRun(text, number, true)) return false;
+	if(!number && !version) return true;
+	if(number && version) return true;
 	
 	new folder[96], from[192], copied[192], temp[192];
 	get_localinfo("amxx_datadir", folder, charsmax(folder));
 	formatex(from, charsmax(from), "%s/sqlite3/%s.sq3", folder, db);
+	
+	// the last one is converted: the old ones that are left in the file's unused space go too
+	// (here, at the map's start, where nobody waits for it; not on a file big enough to take a while)
+	if(version){
+		if(file_size(from) > 16 * 1024 * 1024) log_amx("All passwords are hashed, but %s is too big to clean up by itself: run VACUUM on it once", from);
+		else if(!sqlRun("VACUUM")) return true;
+		sqlRun("PRAGMA user_version = 2");
+		return true;
+	}
 	// (two dots in the name: the engine doesn't send such a file to players)
 	formatex(copied, charsmax(copied), "%s.before-hashing.bak", from);
 	formatex(temp, charsmax(temp), "%s.tmp", copied);
@@ -272,14 +288,47 @@ stock convertPassword(id, const saved[]){
 	new hash[PW_SIZE];
 	if(!pwMake(userPassword[id], hash, charsmax(hash))) return;
 	
+	saveConverted(userSqlId[id], saved, hash);
+	copy(userPassword[id], charsmax(userPassword[]), hash);
+}
+stock saveConverted(sqlId, const saved[], const hash[]){
+	
 	new queryData[640], safeSaved[257];
 	sqlQuote(saved, safeSaved, charsmax(safeSaved));
 	
 	// (secure_delete: the old one isn't left in the file's unused space)
-	formatex(queryData, charsmax(queryData), "PRAGMA secure_delete = ON; UPDATE `players` SET `pass`='%s' WHERE `idplayer`='%d' AND `pass`='%s'", hash, userSqlId[id], safeSaved);
+	formatex(queryData, charsmax(queryData), "PRAGMA secure_delete = ON; UPDATE `players` SET `pass`='%s' WHERE `idplayer`='%d' AND `pass`='%s'", hash, sqlId, safeSaved);
 	SQL_ThreadQuery(sql, "saveStatsHandlerSql", queryData);
+}
+// The accounts nobody loads: one every 2 seconds, once through the table a map. What's left waits for the next.
+new convertLast;
+
+public convertNext(){
 	
-	copy(userPassword[id], charsmax(userPassword[]), hash);
+	if(!sqlConnected) return;
+	
+	new queryData[320];
+	formatex(queryData, charsmax(queryData), "SELECT `idplayer`, `name`, `pass` FROM `players` WHERE `idplayer` > %d AND %s ORDER BY `idplayer` LIMIT 1", convertLast, PW_PLAIN);
+	SQL_ThreadQuery(sql, "convertNext_2", queryData);
+}
+public convertNext_2(failState, Handle:query, error[], errorNum, data[], dataSize){
+	
+	if(failState || !sqlConnected || !SQL_NumResults(query)) return;
+	
+	new saved[128], name[64], password[PW_SIZE], hash[PW_SIZE];
+	
+	convertLast = SQL_ReadResult(query, 0);
+	SQL_ReadResult(query, 1, name, charsmax(name));
+	SQL_ReadResult(query, 2, saved, charsmax(saved));
+	
+	set_task(2.0, "convertNext");
+	
+	// (someone here: their own load sees to it)
+	for(new i = 1; i < maxPlayers; i++)
+		if((is_user_connected(i) || is_user_connecting(i)) && equal(userName[i], name)) return;
+	
+	if(pwRead(saved, password, charsmax(password)) && pwMake(password, hash, charsmax(hash)))
+		saveConverted(convertLast, saved, hash);
 }
 public loadStatsSql(id, typeLoad){
 	
