@@ -10,6 +10,7 @@ mod caps; // [Caps]
 mod backup;
 mod creations; // what people make in the studios, in a backup
 mod browser;
+mod chatwords; // the host's own words for chat commands
 mod community;
 mod consolehints;
 mod control;

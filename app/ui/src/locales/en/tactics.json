@@ -60,6 +60,16 @@
   "toServersNote": "On the Maps page: pick the map, then Copy to servers",
   "record_one": "Won {{won}} of {{count}} round so far.",
   "record_other": "Won {{won}} of {{count}} rounds so far.",
+  "shared": {
+    "found_one": "This map came with {{count}} plan: {{names}}. Bots use it only if you add it.",
+    "found_other": "This map came with {{count}} plans: {{names}}. Bots use them only if you add them.",
+    "add": "Add to my plans",
+    "addMenu_one": "Add the plan that came with the map",
+    "addMenu_other": "Add the {{count}} plans that came with the map",
+    "adding": "Adding…",
+    "added_one": "Added. Bots use it from the next round.",
+    "added_other": "Added. Bots use them from the next round."
+  },
   "planSettings": "Plan settings",
   "planName": "Plan name",
   "sayIt": "Say the name in a game and your team runs it.",

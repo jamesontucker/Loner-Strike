@@ -1,7 +1,7 @@
 // Weapons: what players of the class start with, and (More) what they may use.
 
 import { useState } from "react";
-import { useNav } from "../../../store";
+import { useLeaveFor } from "../common/shell";
 import { Segmented } from "../../../ui";
 import { matches, searchWords } from "../common/search";
 import { customName, customValue, useCustomWeapons } from "../common/WeaponPicker";
@@ -24,6 +24,7 @@ const words = (v: string) => v.split(/\s+/).filter(Boolean);
 
 /** Every weapon there is, as buttons: yours first, then the game's by kind. */
 function WeaponGallery({ has, onPick, onClose }: { /** what it starts with already */ has: string[]; onPick: (v: string) => void; onClose: () => void }) {
+  const leaveFor = useLeaveFor();
   const custom = useCustomWeapons();
   const [q, setQ] = useState("");
   const w = searchWords(q);
@@ -55,7 +56,7 @@ function WeaponGallery({ has, onPick, onClose }: { /** what it starts with alrea
                 <p className="cl-note">{tx("noneOfYours")}</p>
               )}
               {i === 0 && !q && (
-                <button type="button" className="link inline" onClick={() => (onClose(), useNav.getState().go("tools", "weapons"))}>
+                <button type="button" className="link inline" onClick={() => (onClose(), void leaveFor("weapons"))}>
                   {tx("openWeapons")}
                 </button>
               )}

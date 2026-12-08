@@ -757,7 +757,10 @@
       "starterLibrary": "Starter library",
       "myLibrary": "My library",
       "values": "Values",
-      "actions": "Actions"
+      "actions": "Actions",
+      "jailbreak": "Jailbreak",
+      "racing": "Racing",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "A {{name}}'s fields.",
     "favorites": "Favorites"

@@ -157,6 +157,8 @@ export type Readiness = {
   weapons?: string[];
   /** shared custom weapons it uses (fetched from Community on install) */
   needsWeapons?: string[];
+  /** how many plans you made for its bots (Tactics) */
+  tactics?: number;
   /** the publisher's GameBanana member id this computer knows (0: ask for the profile link) */
   member?: number;
   /** the warnings about the map's own files and textures (also in warnings) */
@@ -204,7 +206,7 @@ export const readiness = (map: string, signal?: AbortSignal) =>
 export type SourceProject = { path: string; name: string; match: boolean; remixOf?: { gb: number; name: string; author: string } | null };
 
 export type Shot = { name: string; data: string };
-export const publish = (map: string, body: { title: string; summary: string; author: string; modes: string[]; screenshots: Shot[]; project?: string; source?: boolean; member?: number }) =>
+export const publish = (map: string, body: { title: string; summary: string; author: string; modes: string[]; screenshots: Shot[]; project?: string; source?: boolean; tactics?: boolean; member?: number }) =>
   post<{ package: Package; form: Form }>(`${base}/publish/${encodeURIComponent(map)}`, body);
 
 /** P5: "Remix this map": the map's editable source as a new project, opened in the editor. */

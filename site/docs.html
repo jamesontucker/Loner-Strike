@@ -609,7 +609,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   </figure>
   <h2 id="ls-start">Start it</h2>
   <ol>
-    <li>On <b>Play</b>, under <b>Game mode</b>, pick <b>Last Stand</b>.</li>
+    <li>On <b>Play</b>, set <b>Mode</b> to <b>Last Stand</b>.</li>
     <li>Pick a map from <b>Maps for Last Stand</b>: ls_outpost, de_dust2, de_inferno, de_nuke, de_aztec or cs_office.</li>
     <li>Press <b>Play Last Stand on</b> the map. Maps starting with <code>ls_</code> pick the mode by themselves.</li>
   </ol>
@@ -671,7 +671,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   </figure>
   <h2 id="br-start">Start it</h2>
   <ol>
-    <li>On <b>Play</b>, under <b>Game mode</b>, pick <b>Battle Royale</b>.</li>
+    <li>On <b>Play</b>, set <b>Mode</b> to <b>Battle Royale</b>.</li>
     <li>Pick br_valley, de_aztec, cs_italy, de_dust2, de_inferno or de_train. Maps starting with <code>br_</code> pick the mode by themselves.</li>
     <li>Bots fill the server. A game only starts once a person has joined.</li>
   </ol>
@@ -979,7 +979,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     </tbody>
   </table>
   </div>
-  <p>The Bots page lists the main ones under <b>What you can tell the bots</b>. During a map vote, ask for a map and bots lean that way.</p>
+  <p>The Bots page's <b>AI &amp; voice</b> tab lists the main ones under <b>What you can tell the bots</b>. During a map vote, ask for a map and bots lean that way.</p>
   <h2 id="not-answering">When they don't answer</h2>
   <ul>
     <li>Check <b>Bots answer your chat</b> is on, and type orders in <b>team</b> chat.</li>
@@ -996,7 +996,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <p class="lead">Experimental: bots write their own replies, so they talk back like real players. Kills, round wins and other game events still use written lines, and so does a bot whose model is slow or writes something odd.</p>
   <h2 id="ai-conversation-setup">Turn it on</h2>
   <ol>
-    <li>On the <b>Bots</b> page, find <b>AI Conversation</b> and pick a model. <b>Recommended for this PC</b> marks the one that fits.</li>
+    <li>Open the <b>Bots</b> page's <b>AI &amp; voice</b> tab. Under <b>AI Conversation</b>, open <b>Model and download</b> and pick a model. <b>Recommended for this PC</b> marks the one that fits.</li>
     <li>Turn on <b>Use AI Conversation</b>. The first time it downloads the model, and turns on when that's done.</li>
     <li><b>Try it</b>: three bots answer you right there, without a game.</li>
   </ol>
@@ -1026,7 +1026,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   </ol>
   <h2 id="voice-play" data-keywords="microphone push to talk own game play listen server">In your own game</h2>
   <ol>
-    <li>On the <b>Bots</b> page, under <b>AI Conversation</b>, find <b>Bot voice commands</b>.</li>
+    <li>Open the <b>Bots</b> page's <b>AI &amp; voice</b> tab and find <b>Talk to the bots</b>.</li>
     <li>Pick <b>Push to talk</b> or <b>Always on</b>. The first time, it downloads the speech models.</li>
     <li>Pick your microphone, press <b>Test</b> and talk: the bar should move.</li>
     <li>Start a game from <b>Play</b>, and talk.</li>
@@ -1699,12 +1699,12 @@ public on_spawn(id)
   <h2 id="first-weapon" data-short="Your first weapon" data-keywords="first weapon tutorial beginner start five minutes">Your first weapon in 5 minutes</h2>
   <p>A stronger AK-47, from nothing to firing it in the game. You can ignore every setting this doesn't mention.</p>
   <ol>
-    <li><b>Make it.</b> Open <b>Tools › Weapon Studio</b> and press <b>New weapon…</b>. Beside <b>Copy one of the game's guns</b>, pick the AK-47. Type a name and press <b>Make</b>.</li>
+    <li><b>Make it.</b> Open <b>Tools › Weapon Studio</b> and press <b>New weapon…</b>. Beside <b>Copy one of the game's guns</b>, pick the AK-47. Then type its name.</li>
     <li><b>Change one thing.</b> On the right, open <b>Damage</b> and move the <b>Damage</b> slider up.</li>
     <li><b>Try it on the range.</b> In the middle, press <b>Fire</b>. The numbers are the damage it did. Nothing here touches your game.</li>
     <li><b>Add it to a mode.</b> Press <b>Add to modes…</b> beside its name, check <b>Classic</b>, then <b>Done</b>. A weapon is <b>off everywhere until you do this</b>.</li>
     <li><b>Save</b>, at the bottom right.</li>
-    <li><b>Play.</b> Press <b>Start a game</b>, pick Classic and any map. Already playing? Change the map: new weapons load with a map.</li>
+    <li><b>Play.</b> Press <b>Play it</b>, pick Classic and start the game. Already playing? Change the map: new weapons load with a map.</li>
     <li><b>Buy it.</b> In a buy zone, say <code>/weapons</code> in chat and pick it from the menu. It isn't in the game's own buy menu.</li>
   </ol>
   <p>That's all of it. From here on, change a setting, <b>Fire</b>, and <b>Save</b>.</p>
@@ -1987,7 +1987,7 @@ public on_spawn(id)
     <li><b>Saved throws</b>: throw a grenade in a game, then say <code>/savethrow mid smoke</code>. Every plan on that map can use it.</li>
     <li><b>Test</b>: the <a href="#map-simulator">Map simulator</a> plays a plan for 10 to 40 rounds and shows how often it wins and where it falls apart.</li>
   </ul>
-  <p>Plans are kept with the map, so they're in backups and go along when you copy the map to a server.</p>
+  <p>Plans are kept with the map, so they're in backups and go along when you copy the map to a server. When you publish a map, you can include your plans; plans that came with someone else's map wait until you add them.</p>
   <p>Tactics is in <b>beta</b>: tell us on <a href="/discord">Discord</a> when something's off.</p>
 </section>
 
@@ -2384,6 +2384,8 @@ lsctl logs        the last 100 console lines</code></pre>
   <p>What players see on joining: pick a style or write your own HTML. <code>/welcome</code> shows it again.</p>
   <h2 id="rotation">Rotation and extras</h2>
   <p>Map rotation, adverts, AFK and high-ping kicks, join and leave messages, vote kick and vote ban, and what happens when it empties. The daily restart is on the Health tab; players are warned 5 minutes and 1 minute before.</p>
+  <h2 id="chat-commands" data-keywords="chat command alias word rename /weapons /guns /shop /class say">Chat commands</h2>
+  <p>In <b>Rotation &amp; extras</b> › <b>Chat commands</b>, pick your own words for what players type in chat, like <code>/guns</code> for <code>/weapons</code>. They work with <code>/</code> or <code>!</code>, in chat and team chat, and the original word keeps working. Where a mode has that word as its own command (Deathmatch's <code>/guns</code>, or a Game Mode Studio mode's <b>Chat Command</b>), the mode's runs.</p>
   <h2 id="fast-downloads" data-keywords="fastdl sv_downloadurl sv_allowdownload download maps slow joining http">Fast downloads</h2>
   <p>A player who doesn't have one of your server's custom maps, models or sounds downloads it when they join. From the game server itself that's slow (often minutes for one map). With <b>fast downloads</b> (FastDL) the game fetches the same files from a web address instead, in seconds. Turn it on under <b>Rotation &amp; extras</b>, <b>Fast downloads</b>:</p>
   <ul>
@@ -2678,7 +2680,7 @@ args = ["--mcp-stdio"]</code></pre>
   <h1>Reference</h1>
   <p class="lead">Made from the app's own catalogs, so it always matches the app. The docs search finds every entry.</p>
   <ul>
-    <li><a href="reference/nodes.html"><b>Game Mode Studio nodes</b></a>: all 684, by category (48), each with its pins, settings and limits.</li>
+    <li><a href="reference/nodes.html"><b>Game Mode Studio nodes</b></a>: all 713, by category (51), each with its pins, settings and limits.</li>
     <li><a href="reference/nodes/types.html"><b>Pin types</b></a>: what each type is, what it plugs into, and the casts.</li>
     <li><a href="reference/entities.html"><b>Map editor entities</b></a>: all 160, with their keys and flags.</li>
     <li><a href="reference/editor.html"><b>Map editor</b></a>: every tool and command, where to find it and its keys.</li>
@@ -3319,7 +3321,7 @@ args = ["--mcp-stdio"]</code></pre>
 })();
 </script>
 <script src="viewer.js"></script>
-<script src="reference/index.js?v=699fe285" defer></script>
+<script src="reference/index.js?v=1f0d2e7a" defer></script>
 <script>
   // Every picture opens the big viewer (viewer.js, the same as the home page's): a click, or Enter or
   // Space on it; Esc closes it and focus comes back here. The arrows step through the page's pictures.

@@ -247,6 +247,7 @@ test("in the studio: an edit plays by itself, the stance is seen, the camera sta
   await page.waitForTimeout(900);
   await expect(page.locator(".rg-frame")).not.toHaveClass(/rg-edited/);
   // nothing to change where every shot goes straight
+  await page.getByRole("button", { name: "Advanced", exact: true }).click();
   await page.getByRole("button", { name: "Laser", exact: true }).click();
   await expect(stance).toHaveCount(0);
 });

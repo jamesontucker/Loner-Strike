@@ -110,7 +110,7 @@
   },
   "botCommands": {
     "title": "What you can tell the bots",
-    "note": "Any wording close to these works, in team chat, with Bots answer your chat on. Start with a bot's name to ask just that one. Each bot decides by its personality: a lurker may ignore a call, a rich one may buy you that AWP, and most of the time somebody answers.",
+    "note": "Any wording close to these works, in team chat, with Bots answer your chat on. Start with a bot's name to ask just that one. With several people, a named bot listens to whoever asked last, and the rest are shared out evenly. Each bot decides by its personality: a lurker may ignore a call, a rich one may buy you that AWP, and most of the time somebody answers.",
     "group": {
       "moving": "Moving",
       "time": "For how long",
@@ -124,16 +124,16 @@
       "fun": "Just for fun"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, come here, wait here, nvm",
+      "moving": "follow me, go b, rush a, rotate, go b slow, fake b, fall back, watch flank, come here, wait here, wait for my go, be quiet, spread out, you go first, get out of my way, nvm",
       "time": "hold b for 2 minutes, till the plant, rest of the round, till i say stop",
-      "teamwork": "trade me, boost me, cover me while i plant, don't peek wait for me, you two stick together",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
+      "teamwork": "trade me, boost me, cover me while i plant, don't peek wait for me, watch that door, hold your fire, he's low, protect Nap, let me clutch",
+      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, buy armor, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flash for me, can you guys flash the bomb site, smoke mid, buy flashes, flash b when we get to the tunnel",
       "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
+      "bomb": "plant b, don't plant yet, give me the bomb, guard the bomb, go defuse, where's the bomb",
       "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "games": "knife fight me, race me to b, hide and seek, pistols only next round, teach me a spot",
-      "fun": "do something crazy, conga line, dance, line up, roast me, jump, crouch spam, spray that wall"
+      "games": "strat roulette, red light green light, simon says jump, knife fight me, race me to b, hide and seek, pistols only next round",
+      "fun": "copy me, do something crazy, conga line, be my bodyguards, shoot at the sky, throw your gun, disco, dance, roast me, spray that wall"
     }
   },
   "docs": {
@@ -295,7 +295,8 @@
     "askFirst": "Turn on bot voice commands? While you host a game from Play, Loner-Strike listens to your microphone and turns what you say into text on this computer. No sound is kept or sent anywhere, and only your own voice is understood.",
     "askFirstPtt": "Push to talk puts a key bind in your userconfig.cfg.",
     "askInstall": "It needs the speech models first ({{size}}), installed once for this computer and shared with your servers' voice.",
-    "turnOn": "Turn on"
+    "turnOn": "Turn on",
+    "languageAndModel": "Language and speech model"
   },
   "voiceChoice": {
     "language": "Language you speak",

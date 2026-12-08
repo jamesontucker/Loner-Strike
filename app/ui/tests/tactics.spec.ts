@@ -227,3 +227,26 @@ test("Test: the open plan goes to the simulator, and its report says how it did 
   await box.scrollIntoViewIfNeeded();
   await shot(page, "sim-report");
 });
+
+test("plans that came with the map wait to be added", async ({ page }) => {
+  await open(page, { plans: [], shared: [{ side: "t", name: "B rush" }] });
+  const banner = page.locator(".banner", { hasText: "This map came with 1 plan: B rush" });
+  await shot(page, "shared");
+  await expect(page.locator(".tc-plan")).toHaveCount(0);
+  await banner.getByRole("button", { name: "Add to my plans" }).click();
+  await expect(page.locator(".tc-plan")).toHaveCount(1);
+  await expect(banner).toHaveCount(0);
+  await expect(page.locator(".tl-actionbar")).not.toContainText("Unsaved changes");
+});
+
+test("publishing a map takes your plans along only when asked", async ({ page }) => {
+  const { published } = await fakeTactics(page);
+  await page.goto(`/tools-dev.html?open=${encodeURIComponent(`community:publish:${MAP}`)}`);
+  await page.getByRole("textbox", { name: "Made by" }).fill("qa");
+  const make = page.getByRole("button", { name: "Make the package" });
+  await make.click();
+  await expect.poll(() => published[0]).toMatchObject({ tactics: false });
+  await page.getByLabel("Include my 3 plans for the bots").check();
+  await make.click();
+  await expect.poll(() => published[1]).toMatchObject({ tactics: true });
+});

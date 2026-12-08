@@ -4,7 +4,7 @@ import { clock, getJsonAt, isSignedOut, ON_THIS_COMPUTER, postJson, postJsonAt, 
 import { gameShort, gameTitle } from "./games";
 import { Icon } from "./icons";
 import { forgetLive, queryClient, reloadAppInfo, useOpenReports, reloadMaps, reloadScan, reloadServers, useAppInfo, useGameState, useMaps, useScan, useServers } from "./queries";
-import { confirmLeave, forgetUnsavedEdits, hasUnsavedEdits, isPageEntry, useNav, type Section } from "./store";
+import { confirmLeave, forgetUnsavedEdits, hasUnsavedEdits, isPageEntry, leaveOpts, useNav, type Section } from "./store";
 import { usePlayDrafts } from "./stores/playDraft";
 import { useToolPage } from "./stores/toolPage";
 import { waitsForRestart, type AppInfo, type GameState, type Online, type ServerInfo } from "./types";
@@ -13,7 +13,6 @@ import { FilesUpdate } from "./views/FilesUpdate";
 import { Addons } from "./views/Addons";
 import { AppSettings, noteUpdateChecked } from "./views/AppSettings";
 import { Bots } from "./views/Bots";
-import { SmarterChat } from "./views/SmarterChat";
 import { useVoiceAppLang } from "./views/VoiceChoice";
 import { Radio, RadioButton } from "./views/Radio";
 import { Friends } from "./views/Friends";
@@ -256,7 +255,7 @@ function Shell() {
       if (to.section === now.section && to.server === now.server) return;
       if (hasUnsavedEdits()) {
         asking = true;
-        const leave = await ask(tr("nav:leave.unsaved"), { ok: tr("nav:leave.ok"), danger: true });
+        const leave = await ask(tr("nav:leave.unsaved"), leaveOpts(tr("nav:leave.ok")));
         // let the question's sheet finish taking its entry off before deciding
         await new Promise((r) => setTimeout(r, 50));
         asking = false;
@@ -503,13 +502,11 @@ function Shell() {
           {state === null ? (
             <Skeleton rows={4} />
           ) : needsGame && !lost ? (
-            <>
-              <Waiting label={t(`section.${section}`)} game={gameName} gameOpen={gameOpen} reason={state.online || state.reason_key === "game.offline" ? "" : serverText(state, "reason")} onPlay={() => go("play")} setUp={!app?.game || !!app.game.installed?.includes("core")} openSetup={openSetup} />
-              {/* set up and try AI Conversation before a game is running */}
-              {section === "bots" && !openServer && (
-                <SmarterChat />
-              )}
-            </>
+            (() => {
+              const waiting = <Waiting label={section === "bots" ? undefined : t(`section.${section}`)} game={gameName} gameOpen={gameOpen} reason={state.online || state.reason_key === "game.offline" ? "" : serverText(state, "reason")} onPlay={() => go("play")} setUp={!app?.game || !!app.game.installed?.includes("core")} openSetup={openSetup} />;
+              // (voice and AI Conversation can be set up before a game is)
+              return section === "bots" ? <Bots data={null} refresh={refresh} waiting={waiting} /> : waiting;
+            })()
           ) : (
             <PageBoundary key={`${section}:${openServer ?? localApp?.game?.id ?? ""}`}>
             <Suspense fallback={<Skeleton rows={4} />}>
@@ -1070,11 +1067,11 @@ function Where({ server, game, listing, onBack }: { server: ServerInfo | null; g
   );
 }
 
-function Waiting({ label, game, gameOpen, reason, onPlay, setUp, openSetup }: { label: string; game: string; gameOpen: boolean; reason: string; onPlay: () => void; setUp: boolean; openSetup: () => void }) {
+function Waiting({ label, game, gameOpen, reason, onPlay, setUp, openSetup }: { /** left out: the page has its heading already */ label?: string; game: string; gameOpen: boolean; reason: string; onPlay: () => void; setUp: boolean; openSetup: () => void }) {
   const { t } = useT("nav");
   return (
     <div className="waiting">
-      <h2>{label}</h2>
+      {label && <h2>{label}</h2>}
       {setUp ? (
         <>
           <p className="muted">

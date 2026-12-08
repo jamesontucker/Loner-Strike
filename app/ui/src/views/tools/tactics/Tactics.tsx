@@ -6,7 +6,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { confirmLeave, useDirty, useNav, useSaveOnQuit } from "../../../store";
 import { useToolArg } from "../../../stores/tools";
-import { Banner, LoadError, Segmented, useAskText, useConfirm, useToast } from "../../../ui";
+import { Banner, BusyButton, LoadError, Segmented, useAskText, useConfirm, useToast } from "../../../ui";
 import { Empty, Loading } from "../common";
 import { ActionBar } from "../common/ActionBar";
 import { errorText, useBusy } from "../common/api";
@@ -29,7 +29,7 @@ import { blankPlan, freeName, fromTemplate, placesOf, problemsOf, stop } from ".
 import { preview } from "./preview";
 import { NavGraph } from "./route";
 import { Throws } from "./Throws";
-import { cleanName, clone, headCount, loadMarks, loadResults, loadTactics, plainName, saveTactics, throwsOf, withOpt, type Book, type Doc, type Group, type Mark, type Plan, type Result, type Side, type TacticsFile, type Template, type Throw } from "./tacticsApi";
+import { addShared, cleanName, clone, headCount, loadMarks, loadResults, loadShared, loadTactics, plainName, saveTactics, throwsOf, withOpt, type Book, type Doc, type Group, type Mark, type Plan, type Result, type SharedPlans, type Side, type TacticsFile, type Template, type Throw } from "./tacticsApi";
 import "../callouts/callouts.css";
 import "./tactics.css";
 import { hasText, serverText, tr, type Vars } from "../../../i18n";
@@ -56,6 +56,7 @@ function Open({ map, onMap }: { map: string; onMap: (m: string | null) => void }
   const file = useQuery({ queryKey: ["tools", "tactics", map], queryFn: () => loadTactics(map), retry: false, refetchOnWindowFocus: true });
   const nav = useNavData(map, true);
   const results = useQuery({ queryKey: ["tools", "tactics", map, "results"], queryFn: () => loadResults(map), retry: false, staleTime: 30_000 });
+  const shared = useQuery({ queryKey: ["tools", "tactics", map, "shared"], queryFn: () => loadShared(map), retry: false, staleTime: 30_000 });
   const marks = useQuery({ queryKey: ["tools", "tactics", map, "marks"], queryFn: () => loadMarks(map), retry: false, staleTime: Infinity });
   const bad = file.isError ? file : nav.isError ? nav : null;
   if (bad)
@@ -67,7 +68,7 @@ function Open({ map, onMap }: { map: string; onMap: (m: string | null) => void }
     );
   if (!file.data || !nav.data || !marks.data) return <div className="tools-page"><div className="tools-stage co-empty"><Loading text={tx("reading", { map })} /></div></div>;
   if (!nav.data.areas.length) return <div className="tools-page"><Empty title={tx("noNav")} text={tx("noNavMaps")} /></div>;
-  return <Editor map={map} file={file.data} nav={nav.data} marks={marks.data} results={results.data ?? []} onMap={onMap} />;
+  return <Editor map={map} file={file.data} nav={nav.data} marks={marks.data} results={results.data ?? []} shared={shared.data?.plans ?? []} onMap={onMap} />;
 }
 
 const docOf = (f: TacticsFile): Doc => clone({ plans: f.plans, books: f.books, gone: [], names: {} });
@@ -102,7 +103,7 @@ function useDoc(start: Doc) {
   return { doc: h.now, canUndo: h.past.length > 0, canRedo: h.next.length > 0, edit, undo, redo, reset };
 }
 
-function Editor({ map, file, nav, marks, results, onMap }: { map: string; file: TacticsFile; nav: Nav; marks: Mark[]; results: Result[]; onMap: (m: string | null) => void }) {
+function Editor({ map, file, nav, marks, results, shared, onMap }: { map: string; file: TacticsFile; nav: Nav; marks: Mark[]; results: Result[]; shared: SharedPlans["plans"]; onMap: (m: string | null) => void }) {
   const toast = useToast();
   const ask = useConfirm();
   const askText = useAskText();
@@ -190,8 +191,7 @@ function Editor({ map, file, nav, marks, results, onMap }: { map: string; file: 
     editPlan({ ...plan, name }, "name");
   };
   /** The names that say the plan just renamed (books, finishes, "else") follow it. */
-  const settled = (d: Doc): Doc => {
-    const w = was.current;
+  const settled = (d: Doc, w = was.current): Doc => {
     const p = w && d.plans[w.i];
     const trimmed = d.plans.some((x) => x.name !== x.name.trim()) ? { ...d, plans: d.plans.map((x) => (x.name !== x.name.trim() ? { ...x, name: x.name.trim() } : x)) } : d;
     if (!w || !p || !plainName(p.name) || plainName(p.name) === plainName(w.name)) return trimmed;
@@ -203,8 +203,10 @@ function Editor({ map, file, nav, marks, results, onMap }: { map: string; file: 
     };
   };
   const nameDone = () => {
-    edit(settled, `${index}.name`);
+    // (kept now: the edit may run after it's cleared)
+    const w = was.current;
     was.current = null;
+    edit((d) => settled(d, w), `${index}.name`);
   };
   const editList = (p: Pick, f: (l: Group["stops"]) => Group["stops"], key?: string) => plan && editPlan({ ...plan, groups: plan.groups.map((g, j) => (j === p.group ? { ...g, [p.kind]: f(g[p.kind]) } : g)) }, key);
   const move = (p: Pick, to: Vec3) => editList(p, (l) => l.map((s, j) => (j === p.i ? { ...s, at: to } : s)), `move.${p.group}.${p.kind}.${p.i}`);
@@ -308,6 +310,21 @@ function Editor({ map, file, nav, marks, results, onMap }: { map: string; file: 
     return true;
   };
   const save = () => run(tx("saving"), async () => (await put()) && toast(tx("saved")));
+  // the plans that came with the map: the person's to add (what's unsaved here is saved first)
+  const addThem = () =>
+    run(tx("shared.adding"), async () => {
+      if (dirty && !(await put())) return;
+      const r = await addShared(map);
+      if (r.error) return toast(serverText(r), true);
+      const now = await loadTactics(map).catch(() => null);
+      if (now) {
+        setSaved(docOf(now));
+        reset(docOf(now));
+        qc.setQueryData(["tools", "tactics", map], now);
+      }
+      await qc.invalidateQueries({ queryKey: ["tools", "tactics", map, "shared"] });
+      toast(tx("shared.added", { count: shared.length }));
+    });
   const showProblem = (i: number) => {
     const s = doc.plans[i]?.side;
     if (s && isSide(s)) open(i, s);
@@ -383,6 +400,11 @@ function Editor({ map, file, nav, marks, results, onMap }: { map: string; file: 
         <button type="button" className="btn" onClick={undo} disabled={!canUndo} title={shortcut("Mod+Z")}>{tx("undo")}</button>
         <button type="button" className="btn" onClick={redo} disabled={!canRedo} title={shortcut("Mod+Shift+Z")}>{tx("redo")}</button>
       </div>
+      {shared.length > 0 && !doc.plans.some((p) => isSide(p.side)) && (
+        <Banner action={<BusyButton className="btn small primary" busy={working === tx("shared.adding")} disabled={!!working} label={tx("shared.add")} busyLabel={tx("shared.adding")} onClick={addThem} />}>
+          {tx("shared.found", { count: shared.length, names: shared.map((p) => p.name).join(", ") })}
+        </Banner>
+      )}
       {file.skipped.length > 0 && <Banner>{tx("skipped", { count: file.skipped.length })}</Banner>}
 
       {tab === "throws" ? (
@@ -442,6 +464,7 @@ function Editor({ map, file, nav, marks, results, onMap }: { map: string; file: 
         undo={() => reset(saved)}
         actions={[{ label: tx("test"), title: tx(dirty ? "testSaves" : "testNote"), disabled: !doc.plans.some((p) => isSide(p.side)), onClick: () => run(tx("saving"), async () => (!dirty || (await put())) && (planTest.ask = { map, t: plan?.side === "t" ? plan.name : "none", ct: plan?.side === "ct" ? plan.name : "none" }, setTimeout(() => useNav.getState().go("tools", `health:${map}`)))) }]}
         more={[
+          { label: tx("shared.addMenu", { count: shared.length }), note: shared.map((p) => p.name).join(", "), hidden: !shared.length, onClick: addThem },
           { label: tx("setting"), note: tx("settingNote"), onClick: () => go("bots") },
           { label: tx("toServers"), note: tx("toServersNote"), onClick: () => go("maps") },
         ]}

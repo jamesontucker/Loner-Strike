@@ -153,6 +153,8 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/mcp/log/clear"),
     ("POST", "/api/mcp/token"),
     ("GET", "/api/modes/:id/maps"),
+    ("GET", "/api/chatwords"),
+    ("POST", "/api/chatwords"),
     ("GET", "/api/modevote"),
     ("POST", "/api/modevote"),
     ("GET", "/api/mods/plugins"),
@@ -392,6 +394,8 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/tools/tactics/:name/marks"),
     ("GET", "/api/tools/tactics/:name/results"),
     ("POST", "/api/tools/tactics/:name/save"),
+    ("GET", "/api/tools/tactics/:name/shared"),
+    ("POST", "/api/tools/tactics/:name/shared/add"),
     ("GET", "/api/tools/map/:name/entities"),
     ("GET", "/api/tools/map/:name/info"),
     ("GET", "/api/tools/map/:name/know"),
@@ -700,12 +704,12 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/tools/classes/save", &["classes"]),
     ("/api/tools/classes/send", &["classes", "remove", "modes"]),
     ("/api/tools/community/go-back", &["key"]),
-    ("/api/tools/community/publish/:map", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source"]),
-    ("/api/tools/community/publish-class/:name", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source"]),
-    ("/api/tools/community/publish-creature/:name", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source"]),
-    ("/api/tools/community/publish-mode/:id", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source"]),
-    ("/api/tools/community/publish-prefab/:id", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source"]),
-    ("/api/tools/community/publish-weapon/:name", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source"]),
+    ("/api/tools/community/publish/:map", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source", "tactics"]),
+    ("/api/tools/community/publish-class/:name", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source", "tactics"]),
+    ("/api/tools/community/publish-creature/:name", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source", "tactics"]),
+    ("/api/tools/community/publish-mode/:id", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source", "tactics"]),
+    ("/api/tools/community/publish-prefab/:id", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source", "tactics"]),
+    ("/api/tools/community/publish-weapon/:name", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source", "tactics"]),
     ("/api/tools/community/register", &["url", "file"]),
     ("/api/tools/community/remix-map", &["model", "id"]),
     ("/api/tools/community/report", &["model", "id", "reason", "note"]),
@@ -936,7 +940,7 @@ pub fn servers_in(path: &str) -> &'static [&'static str] {
 
 /// Routes about the game being played, or the server a request is aimed at.
 pub fn about_the_game(path: &str) -> bool {
-    ["/api/admins", "/api/cmd", "/api/extras", "/api/community", "/api/modevote", "/api/scrim", "/api/servercontent", "/api/welcome", "/api/mapflag", "/api/sounds", "/api/mods", "/api/gb", "/api/app/mode-settings"].iter().any(|p| path == *p || path.strip_prefix(p).is_some_and(|r| r.starts_with('/')))
+    ["/api/admins", "/api/cmd", "/api/extras", "/api/community", "/api/modevote", "/api/chatwords", "/api/scrim", "/api/servercontent", "/api/welcome", "/api/mapflag", "/api/sounds", "/api/mods", "/api/gb", "/api/app/mode-settings"].iter().any(|p| path == *p || path.strip_prefix(p).is_some_and(|r| r.starts_with('/')))
 }
 
 /// One question that names everything a request would do (None: nothing to ask about).
@@ -1243,6 +1247,7 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
         ("/api/tools/balance/start", "run the mode balance tester (or a weapon balance test): bots play the map on a hidden server several times at each skill (heavy on the CPU, often 20 minutes or more)"),
         ("/api/tools/hints/:name/save", "save the map's hints for the bots (replaces maps/<map>.lsh; no hints removes it)"),
         ("/api/tools/tactics/:name/save", "save the map's plans and playbooks for the bots (replaces those in maps/<map>.lsp; saved throws are kept)"),
+        ("/api/tools/tactics/:name/shared/add", "add the plans that came with the map to the person's own (bots start using them)"),
         ("/api/tools/hints/:name/import", "read a waypoint file (SyPB, YaPB, E-Bot, PODBot) into hints for the map (nothing is saved until the hints are)"),
         ("/api/tools/creatures/waves/reset", "put a mode's creature waves back to the mode's own"),
         ("/api/tools/assets/import", "add a model, sprite or sound to your game's custom folders"),
@@ -1456,6 +1461,7 @@ pub const CHANGES: &[&str] = &[
     "/api/backup/estimate",
     "/api/backup/export",
     "/api/botchat/reply",
+    "/api/chatwords",
     "/api/community/gag",
     "/api/community/reports",
     "/api/community/settings",
@@ -1655,6 +1661,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/crashes", "crash counts of the player's servers (for badges)"),
     ("/api/extras", "server extras: map rotation, daily restart schedule, settings"),
     ("/api/modevote", "the mode vote"),
+    ("/api/chatwords", "the host's own words for chat commands: POST {words: {weapons: [\"guns\"]}}, every command's at once, or {reset: true}"),
     ("/api/scrim", "match mode (scrims)"),
     ("/api/community", "chat filter, gags, player reports, stats"),
     ("/api/servercontent", "what a server sends players (downloads)"),

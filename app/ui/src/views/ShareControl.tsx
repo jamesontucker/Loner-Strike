@@ -148,6 +148,7 @@ function describe(a: Activity) {
   if (p === "/api/control/redeem") return tr("sharing:describe.acceptedAnInvite");
   if (p === "/api/control/invite") return tr("sharing:describe.madeAnInviteForA");
   if (/^\/api\/servers\/[^/]+\/console\/send$/.test(p)) return tr("sharing:describe.typedInTheConsole", { command: String(b.command ?? "").slice(0, 80) });
+  if (p === "/api/chatwords") return tr("sharing:describe.changedTheChatCommands");
   if (p === "/api/modevote") return tr("sharing:describe.changedTheModesInThe");
   if (p.startsWith("/api/scrim")) return tr("sharing:describe.changedA5v5Match");
   return p;

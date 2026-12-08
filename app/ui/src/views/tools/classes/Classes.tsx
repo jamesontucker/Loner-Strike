@@ -15,7 +15,7 @@ import { keepInGraph } from "../common/modeGraph";
 import { modeName } from "../../../gameText";
 import { errorText, post, useBusy } from "../common/api";
 import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts";
-import { AddToModes, ItemRow, ModesChip, ModesLine } from "../common/StudioKit";
+import { AddToModes, ItemRow, ModesChip, ModesLine, PlayIt } from "../common/StudioKit";
 import { useReportAddress } from "../common/address";
 import { useToolCrumbs, useToolSteps } from "../common/shell";
 import { checkClasses, classStatus, liveStatus, listsOf, modesStatus, plain, remixClass, saveClasses, saveModeClasses, tryInGame, type Checked, type Class, type ModeLists, type Problem, type Status } from "./classesApi";
@@ -25,7 +25,7 @@ import { Editor } from "./Editor";
 import { ClassModes, type Tuned } from "./ClassModes";
 import { ModesTab } from "./ModesTab";
 import { Gallery } from "./parts";
-import { PlaySheet } from "./PlaySheet";
+import { PlaySheet } from "../common/PlaySheet";
 import { SendClasses } from "./SendClasses";
 import { StartCards } from "./StartCards";
 import { tabOf, type TabId } from "./tabs";
@@ -494,7 +494,7 @@ export default function Classes() {
                   {modeList && <ModesChip className="cl-state" modes={modeList} onIn={onIn} pending={onIn.length > 0 && pending} onClick={() => setSheet("modes")} />}
                   <div className="cl-acts">
                     {modeList && <AddToModes className="btn cl-addto" on={onIn.length > 0} busy={!!working} onClick={() => setSheet("modes")} />}
-                    <BusyButton className={`btn cl-playit${dirty || !onIn.length ? "" : " primary"}`} busy={!!working && sheet !== "play"} disabled={!!working} title={tx(dirty ? "play.savesFirst" : "play.hint")} label={<><PlayIcon /> {tx(dirty ? "play.saveButton" : "play.button")}</>} busyLabel={working ?? ""} onClick={play} />
+                    <PlayIt className="btn" dirty={dirty} quiet={dirty || !onIn.length} busy={!!working && sheet !== "play"} working={working} onClick={play} />
                   </div>
                   <ItemRow name={nameOf(shown)} busy={!!working} full={all.length >= st.limits.maxClasses} onDuplicate={c ? () => add(c) : undefined} onRemove={c ? () => void remove() : undefined}>
                     {modeList && <ModesLine on={onIn.length > 0} how={tx(onIn.some((m) => m.pick === "menu") ? "howPick" : "howGiven")} />}
@@ -553,10 +553,11 @@ export default function Classes() {
         </Sheet>
       )}
       {sheet === "send" && <SendClasses own={savedNames} start={c?.name} onClose={() => setSheet("")} />}
-      {sheet === "play" && shown && modeList && <PlaySheet name={nameOf(shown)} modes={modeList} on={onIn.map((m) => m.id)} running={!!live.data?.running} loaded={loaded} working={working} onStart={start} onSwitch={become} onClose={() => setSheet("")} />}
+      {sheet === "play" && shown && modeList && <PlaySheet name={nameOf(shown)} how={tx("play.how")} switchLabel={tx("play.switch")} modes={modeList} on={onIn.map((m) => m.id)} running={!!live.data?.running} loaded={loaded} working={working} onStart={start} onSwitch={become} onClose={() => setSheet("")} />}
       {sheet === "modes" && shown && modeList && modes.data && <ClassModes c={shown} own={!installed} modes={modeList} picks={modes.data.picks} start={inIds} onSave={setModes} onClose={() => setSheet("")} />}
 
       <ActionBar
+        saveKey
         dirty={dirty}
         errors={errors.length}
         working={working}
@@ -582,9 +583,3 @@ export default function Classes() {
     </div>
   );
 }
-
-const PlayIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M5 3v18l16-9z" />
-  </svg>
-);

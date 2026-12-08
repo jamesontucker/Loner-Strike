@@ -1205,3 +1205,121 @@ stock lsab_think()
 				lsab_glow(id);
 	}
 }
+
+/* ---- powers: one timed effect on a player by its kind (Game Mode Studio's Apply Power, Clear Powers
+   and Has Power, through gm_classes' and gm_customweapons' api_power_*) ---- */
+
+/* strength 0: the kind's usual. slow, speed, gravity: times; burn, poison, heal: a second; shield: the
+   part it stops (0-1); power: damage times; invisible: 1 unseen to 255 seen; jetpack, knockback: how
+   hard; double_jump: extra jumps; wall_climb: speed. 1 when it took */
+stock lsab_give(id, by, kind, Float:time, Float:str)
+{
+	if (!(1 <= id <= MaxClients) || !is_user_alive(id))
+		return 0;
+	time = floatclamp(time, 0.1, 600.0);
+	new bool:usual = !(str > 0.0);
+	switch (kind)
+	{
+		case LSAB_FREEZE: return lsab_freeze(id, time);
+		case LSAB_SLOW: return lsab_slow(id, time, usual ? 0.5 : str);
+		case LSAB_BURN: return lsab_dot(id, by, 0, usual ? 6.0 : str, time);
+		case LSAB_POISON: return lsab_dot(id, by, 1, usual ? 6.0 : str, time);
+		case LSAB_HEAL: return lsab_dot(id, by, 2, usual ? 10.0 : str, time);
+		case LSAB_MARK: return lsab_mark(id, time, (255 << 16) | (60 << 8) | 60);
+		case LSAB_SPEED: return lsab_speedup(id, usual ? 1.4 : str, time);
+		case LSAB_GRAVITY: return lsab_gravity(id, usual ? 0.4 : str, time);
+		case LSAB_SHIELD: return lsab_shield(id, time, usual ? 0.6 : str, 0);
+		case LSAB_POWER: return lsab_power(id, usual ? 2.0 : str, time);
+		case LSAB_INVISIBLE: return lsab_invisible(id, time, usual ? 20 : floatround(floatmin(str, 255.0)));
+		case LSAB_DOUBLEJUMP: return lsab_double_jump(id, usual ? 1 : floatround(floatmin(str, 5.0)), 268.0, time);
+		case LSAB_WALLCLIMB: return lsab_wall_climb(id, usual ? 200.0 : str, time);
+		case LSAB_JETPACK: return lsab_jetpack(id, usual ? 380.0 : str, time);
+		case LSAB_KNOCKBACK:
+		{
+			/* (away from whoever did it; nobody: straight up) */
+			new Float:from[3], Float:force = usual ? 400.0 : floatmin(str, 3000.0);
+			pev(id, pev_origin, from);
+			if (by != id && 1 <= by <= MaxClients && is_user_connected(by))
+				pev(by, pev_origin, from);
+			else
+				from[2] -= 32.0;
+			return lsab_push(id, from, force, force * 0.4);
+		}
+	}
+	return 0;
+}
+
+/* is one running? (the kind's end time against now) */
+stock bool:lsab_on(id, kind)
+{
+	if (!(1 <= id <= MaxClients) || !is_user_alive(id))
+		return false;
+	new Float:end;
+	switch (kind)
+	{
+		case LSAB_FREEZE: end = g_lsabFreeze[id];
+		case LSAB_SLOW: end = g_lsabSlow[id];
+		case LSAB_BURN: end = g_lsabDotEnd[id][0];
+		case LSAB_POISON: end = g_lsabDotEnd[id][1];
+		case LSAB_HEAL: end = g_lsabDotEnd[id][2];
+		case LSAB_MARK: end = g_lsabMarkEnd[id];
+		case LSAB_DOUBLEJUMP: end = g_lsabDjEnd[id];
+		case LSAB_WALLCLIMB: end = g_lsabWallEnd[id];
+		case LSAB_JETPACK: end = g_lsabJetEnd[id];
+		default: return lsab_left(id, kind) > 0.0;
+	}
+	return end > get_gametime();
+}
+
+/* ends one kind (LSAB_NONE: all of them). One that lasts till death, a class's own, stays */
+stock lsab_end(id, kind)
+{
+	if (!(1 <= id <= MaxClients) || !is_user_alive(id))
+		return 0;
+	new bool:all = kind == LSAB_NONE, n = 0;
+	for (new k = 1; k < LSAB_KINDS; k++)
+	{
+		if ((!all && k != kind) || !lsab_on(id, k))
+			continue;
+		n++;
+		switch (k)
+		{
+			case LSAB_FREEZE: g_lsabFreeze[id] = 0.0;
+			case LSAB_SLOW: g_lsabSlow[id] = 0.0;
+			case LSAB_BURN: g_lsabDotEnd[id][0] = 0.0;
+			case LSAB_POISON: g_lsabDotEnd[id][1] = 0.0;
+			case LSAB_HEAL: g_lsabDotEnd[id][2] = 0.0;
+			case LSAB_MARK: g_lsabMarkEnd[id] = 0.0;
+			case LSAB_SPEED: g_lsabFastEnd[id] = 0.0;
+			case LSAB_SHIELD: g_lsabShieldEnd[id] = 0.0;
+			case LSAB_POWER: g_lsabPowerEnd[id] = 0.0;
+			case LSAB_INVISIBLE: g_lsabInvisEnd[id] = 0.0;
+			case LSAB_JETPACK: g_lsabJetEnd[id] = 0.0;
+			case LSAB_GRAVITY:
+			{
+				g_lsabGravEnd[id] = 0.0;
+				set_pev(id, pev_gravity, g_lsabGravWas[id] > 0.0 ? g_lsabGravWas[id] : 1.0);
+			}
+			case LSAB_DOUBLEJUMP:
+			{
+				if (g_lsabDjEnd[id] == LSAB_TILL_RESET)
+					n--;
+				else
+					g_lsabDjEnd[id] = 0.0;
+			}
+			case LSAB_WALLCLIMB:
+			{
+				if (g_lsabWallEnd[id] == LSAB_TILL_RESET)
+					n--;
+				else
+					g_lsabWallEnd[id] = 0.0;
+			}
+		}
+	}
+	if (n)
+	{
+		lsab_relook(id);
+		ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
+	}
+	return n;
+}

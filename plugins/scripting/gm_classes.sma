@@ -118,7 +118,7 @@ new g_menuOnly[33][160], bool:g_menuStation[33];
 new bool:g_giving[33];
 /* the class the brain knows for creature hates = class:<name> (ls_creature class; brain ls_creature_ver 4+) */
 new g_pub[33] = { -1, ... }, bool:g_brainClass;
-new g_trDepth, g_abDepth, g_curSlot = -1;
+new g_trDepth, g_abDepth, g_curSlot = -1, bool:g_powers;
 /* bots with more than three abilities: the pause after one, and when each way of use (LSC_BOT_*) last was */
 new Float:g_botGap[33], Float:g_botKind[33][LSC_BOTS];
 /* the ability menu: its menu id, and each player's page, when it closes, redraws, and whose it is */
@@ -2404,7 +2404,7 @@ stock show_hud(id, Float:now)
 
 public server_frame()
 {
-	if (!g_n)
+	if (!g_n && !g_powers)
 		return;
 	/* (a run time error inside a trigger leaves it high) */
 	g_trDepth = 0;
@@ -3034,3 +3034,39 @@ public api_equip(id)
 /* 1 while gm_classes is handing a player the class's weapons (Jailbreak: not a prisoner's pickup) */
 public api_giving(id)
 	return (1 <= id <= MaxClients) && g_giving[id];
+
+/* Game Mode Studio's Clear Powers and Has Power (kind "": all of them): the effects this plugin runs */
+public api_power_end(id, const kind[])
+	return kind[0] && lsab_kind(kind) == LSAB_NONE ? 0 : lsab_end(id, lsab_kind(kind));
+
+public api_power_has(id, const kind[])
+	return kind[0] && lsab_on(id, lsab_kind(kind)) ? 1 : 0;
+
+/* Game Mode Studio's Apply Power: a timed effect (slow, burn, shield...) on a player; by: who did it
+   (0 nobody). 1 when it took. With no classes on the server the hooks it needs come on here */
+public api_power(id, const kind[], Float:time, Float:strength, by)
+{
+	power_hooks();
+	new r = lsab_give(id, by, lsab_kind(kind), time, strength);
+	if (debug_on())
+		log_amx("[classes] power %s on %d by %d for %.1f strength %.2f: %d", kind, id, by, time, strength, r);
+	return r;
+}
+
+stock power_hooks()
+{
+	if (g_n || g_powers)
+		return;
+	g_powers = true;
+	RegisterHamPlayer(Ham_Spawn, "power_over", 1);
+	RegisterHamPlayer(Ham_Killed, "power_over", 1);
+	RegisterHamPlayer(Ham_TakeDamage, "ham_takedamage");
+	RegisterHamPlayer(Ham_CS_Player_ResetMaxSpeed, "ham_resetspeed_post", 1);
+	register_forward(FM_CmdStart, "fm_cmdstart");
+}
+
+public power_over(id)
+{
+	lsab_reset(id);
+	return HAM_IGNORED;
+}

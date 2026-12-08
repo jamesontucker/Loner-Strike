@@ -508,6 +508,7 @@ public clearPasswordMenu_2(id, menu, item){
 	copy(userPassword[target], sizeof(userPassword[]) - 1, "_");
 	copy(userIp[target], sizeof(userIp[]) - 1, "_");
 	copy(userSid[target], sizeof(userSid[]) - 1, "_");
+	userPasswordSave[target] = true;
 	userLogged[target] = false;
 	saveStatsSql(target, 1);
 	

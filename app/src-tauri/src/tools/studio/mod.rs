@@ -541,6 +541,21 @@ pub fn register_mode(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> 
     let comps = if gen::needs(g).components { format!("gm_components.amxx{nl}") } else { String::new() };
     // (NPC Move To / Follow Path walk the bot navigation mesh's routes: gm_botnav finds them)
     let comps = if gen::coverage::needs_botnav(g) { format!("{comps}gm_botnav.amxx{nl}") } else { comps };
+    // (Jailbreak, Racing or Zombie Escape nodes: that mode's plugins, as its own list has them, before ours)
+    let rules = gen::ours::rules(g);
+    let comps = match rules {
+        Some(mode) => {
+            let list = crate::sys::read_latin1(&gm.join(format!("{mode}.plugins.ini"))).unwrap_or_default();
+            let mut out = comps;
+            for l in list.lines().map(|l| l.split(';').next().unwrap_or("").trim()).filter(|l| !l.is_empty()) {
+                if !out.lines().any(|o| o.trim() == l) {
+                    out.push_str(&format!("{l}{nl}"));
+                }
+            }
+            out
+        }
+        None => comps,
+    };
     let uid = if g.mode.uid.is_empty() { String::new() } else { format!(" (uid {})", g.mode.uid) };
     write(gm.join(format!("{id}.plugins.ini")), &format!("; Made with the Game Mode Studio{uid}: compile the graph again instead of editing this.{nl}{comps}{plugin}.amxx{nl}"))?;
     // the mode settings hosts can change: what they are (the app reads it for the Play and server
@@ -554,6 +569,10 @@ pub fn register_mode(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> 
     }
     // the mode's settings (the graph's own; written every compile, after base.cfg each map)
     let mut cfg_text = format!("// {} (Game Mode Studio): its settings, written from the graph each compile. Runs after base.cfg.{nl}", gen::comment_text(&g.mode.name));
+    // (...and its settings first; the graph's own win)
+    if let Some(mode) = rules {
+        cfg_text.push_str(&format!("exec addons/amxmodx/configs/gamemodes/{mode}.cfg{nl}"));
+    }
     let allowed = graph::allowed_settings();
     for st in g.mode.settings.iter().filter(|s| allowed.contains(&s.cvar.as_str()) && s.value.is_finite()) {
         let v = st.value.clamp(0.0, graph::NUMBER_LIMIT);

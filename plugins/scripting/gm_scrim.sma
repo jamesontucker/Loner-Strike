@@ -1502,11 +1502,11 @@ public task_hud()
 			if (!is_human(p))
 				continue
 			if (!n)
-				ShowSyncHudMsg(p, g_Hud, "%L", p, "SC_HUD_WARMUP", ready_count(), needed())
+				ShowSyncHudMsg(p, g_Hud, "%s", ls_cmd_text(p, "SC_HUD_WARMUP", ready_count(), needed()))
 			else if (n > 5)
-				ShowSyncHudMsg(p, g_Hud, "%L", p, "SC_HUD_WARMUP_WAIT_MORE", ready_count(), needed(), notready, n - 5)
+				ShowSyncHudMsg(p, g_Hud, "%s", ls_cmd_text(p, "SC_HUD_WARMUP_WAIT_MORE", ready_count(), needed(), notready, n - 5))
 			else
-				ShowSyncHudMsg(p, g_Hud, "%L", p, "SC_HUD_WARMUP_WAIT", ready_count(), needed(), notready)
+				ShowSyncHudMsg(p, g_Hud, "%s", ls_cmd_text(p, "SC_HUD_WARMUP_WAIT", ready_count(), needed(), notready))
 		}
 	}
 	else if (g_Phase == PH_VOTE)

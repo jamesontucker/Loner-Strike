@@ -5,6 +5,11 @@ import { expect, test } from "@playwright/test";
 import { fakeModels } from "./range-models";
 import { fakeStudios } from "./studio-fakes";
 
+test.beforeEach(async ({ page }) => {
+  // (the weapons' list is on the page in a window this wide)
+  if (page.viewportSize()!.width < 1240) await page.setViewportSize({ width: 1240, height: 760 });
+});
+
 test("a half-typed number never breaks the page", async ({ page }) => {
   test.setTimeout(240_000);
   const errors: string[] = [];

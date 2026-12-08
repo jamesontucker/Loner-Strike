@@ -43,7 +43,11 @@ export type Result = { side: Side; plan: string; runs: number; won: number };
 const base = (map: string) => `/api/tools/tactics/${encodeURIComponent(map)}`;
 export const loadTactics = (map: string) => get<TacticsFile>(base(map));
 export const saveTactics = (map: string, d: Doc) => post<TacticsFile & { saved?: boolean }>(`${base(map)}/save`, { plans: d.plans, books: d.books, delete_throws: d.gone, rename_throws: d.names });
-/** How the map's plans did in games (from the logs; [] when there are none). */
+/** What came with the map and isn't among your own yet (none when it can't be read). */
+export type SharedPlans = { plans: { side: Side; name: string }[]; throws: number };
+export const loadShared = (map: string) => get<SharedPlans>(`${base(map)}/shared`).then((r) => (Array.isArray(r.plans) ? r : { plans: [], throws: 0 })).catch((): SharedPlans => ({ plans: [], throws: 0 }));
+export const addShared = (map: string) => post<{ ok?: boolean }>(`${base(map)}/shared/add`);
+/** How the map's plans did in games ([] when there are none yet). */
 export const loadResults = (map: string) => get<{ results: Result[] }>(`${base(map)}/results`).then((r) => r.results ?? []).catch(() => [] as Result[]);
 /** The map's bomb sites and spawns ([] when they can't be read: the page works without). */
 export const loadMarks = (map: string) => get<{ marks: Mark[] }>(`${base(map)}/marks`).then((r) => r.marks ?? []).catch(() => [] as Mark[]);

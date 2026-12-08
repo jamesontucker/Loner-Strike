@@ -822,5 +822,19 @@
     "savedMany": "{{name}} are in. They load with the next map: players type /weapons to buy them."
   },
   "howBuy": "In the game, say /weapons to buy it.",
-  "howSpawn": "In the game, players get it every time they spawn."
+  "howSpawn": "In the game, players get it every time they spawn.",
+  "starting": "Starting the game. Say /weapons to buy it.",
+  "startingSpawn": "Starting the game. You get it when you spawn.",
+  "giveNow": "Get it without restarting",
+  "blank": "A blank gun",
+  "blankNote": "A plain rifle. Change what you want.",
+  "blankName": "My weapon",
+  "otherWeapons": "Pick another weapon",
+  "detail": {
+    "label": "Settings shown",
+    "basics": "Basics",
+    "advanced": "Advanced",
+    "also": "Also set, in Advanced",
+    "changed": "set"
+  }
 }

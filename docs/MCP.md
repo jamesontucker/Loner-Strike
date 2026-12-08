@@ -313,6 +313,12 @@ every category, the new ones included: Colors and Files.
 (and their yes/no output says no) where the plugin isn't running, and `bot.say` is limited to a line per bot every
 1.5 s and about one a second overall.
 
+**Powers, map hints and built-in rules in a graph.** `power.apply` / `power.clear` / `power.has` put Class Studio's
+timed effects on a player (they need no classes). `hint.nearest` / `hint.random` / `hint.all` read the map's hints
+(`hints_read`) as positions. A graph with a `jail.`, `race.` or `ze.` node plays by Jailbreak's, Racing's or Zombie
+Escape's rules: compiling it loads that mode's plugins and settings with the graph's own. One of the three at a time.
+For a menu behind the mode's own chat word, wire `event.chat_command` into `wpn.menu` or `cls.menu`.
+
 Bot people, the crosshair and config builder, the community browser, the project panel, GetMore / GameBanana, add-ons, sounds, voice, AI Conversation, admins, lists, extras, scrims, the
 server browser, backups, map copy and nav learning are all reachable through `app_call`. Use
 `app_routes` with a search word to find the route.
