@@ -274,6 +274,7 @@ new bool:g_Building
 new g_BN
 new g_BEnt[MAX_BLK], g_BState[MAX_BLK], g_BBy[MAX_BLK]
 new Float:g_BSize[MAX_BLK][3], Float:g_BOff[MAX_BLK][3], Float:g_BHome[MAX_BLK][3], Float:g_BFetch[MAX_BLK][3]
+new Float:g_BAt[MAX_BLK][3], bool:g_BMoved[MAX_BLK]          // (debug log: where a block was put, and whether it's been said it moved)
 new Float:g_BFar[MAX_ACT][MAX_BLK]                      // Base spots: the walk from each base to it (-1.0: none)
 new g_BTurns[MAX_BLK], Float:g_BTurn[MAX_BLK][4][3]   // its shapes, turned 0-3 times
 
@@ -391,6 +392,7 @@ public plugin_cfg()
 	set_task(1.5, "task_plan", TASK_PLAN)
 	set_task(TICK, "task_tick", TASK_TICK, _, _, "b")
 	set_task(CRAWL_TICK, "task_crawl", TASK_CRAWL, _, _, "b")
+	set_task(1.0, "task_moved", 0, _, _, "b")
 }
 
 public plugin_end()
@@ -3918,7 +3920,9 @@ loiter(id, why = L_OTHER)
 	if (g_Building && why >= 0 && why < L_COUNT)
 		g_Loiter[why]++
 	g_Task[id] = T_LOITER
-	g_NextJob[id] = get_gametime() + random_float(8.0, 14.0)
+	// (every place along the walls taken by teammates bringing blocks: a look again in a few seconds -
+	// one of them may not get there - not a quarter of the build time later)
+	g_NextJob[id] = get_gametime() + (why == L_NOPLACE ? random_float(2.5, 4.5) : random_float(8.0, 14.0))
 	botnav_stop(id)
 	if (g_Brain && g_Act[g_S] >= 0)
 	{
@@ -4146,6 +4150,11 @@ bool:find_slot(id, b, o, &Float:bestS, &Float:bestBase)
 		// (one putting its block in right now counts all the same: it's as good as there)
 		if (p == id || g_TOp[p] != o || g_BotBase[p] != g_S || (g_Task[p] != T_PLACE && (g_Here || (g_Task[p] != T_FETCH && g_Task[p] != T_CARRY))))
 			continue
+		// (nor one long on its way and still far off - out of its way, stuck, or the far side of the
+		// map: the gap waited for it the whole build and was still open at the end. Near the end only
+		// one about there counts)
+		if (g_Task[p] != T_PLACE && !coming_soon(p, o))
+			continue
 		for (new c = 0; c < cells; c++)
 		{
 			new Float:c0 = c * CELL
@@ -4242,6 +4251,20 @@ bool:find_slot(id, b, o, &Float:bestS, &Float:bestBase)
 	}
 	g_SlotFront = found
 	return found
+}
+
+// A teammate bringing a block to opening o that'll be there soon: not long on its way, or close by
+bool:coming_soon(p, o)
+{
+	new Float:now = get_gametime(), Float:at[3], Float:me[3]
+	op_point(o, op_mid(o), 0.0, at)
+	pev(p, pev_origin, me)
+	new Float:d = get_distance_f(me, at)
+	if (d < 350.0)
+		return true
+	if (g_BuildEnd - now < 20.0)
+		return false
+	return now - g_TAt[p] < 10.0
 }
 
 // How long a block lies along an opening, turned the way it'd go in
@@ -4609,6 +4632,7 @@ place_tick(id, Float:now)
 	place_audit(id, b)
 	raise_cells(id, b)
 	g_BState[b] = B_PLACED
+	put_at(b)
 	g_Quota[id]--
 	g_Placed[id]++
 	g_Stat[ST_PLACED]++
@@ -4660,6 +4684,7 @@ bool:finish_place(id)
 	place_audit(id, b)
 	raise_cells(id, b)
 	g_BState[b] = B_PLACED
+	put_at(b)
 	g_Placed[id]++
 	g_Stat[ST_PLACED]++
 	return true
@@ -4773,6 +4798,7 @@ drop_block(id, bool:here)
 	{
 		settle(b, id)
 		g_BState[b] = B_PLACED
+		put_at(b)
 	}
 	else
 	{
@@ -7140,5 +7166,31 @@ place_audit(id, b)
 		dbg("%d: block %d at opening %d %s: bottom %.0f over the opening's floor, what's under it %.0f; put on %.0f%s; size %.0f %.0f %.0f at %.0f %.0f, the engine's box from %.0f; cells %s%s",
 			id, g_BEnt[b], o, !any ? "OVER NOTHING" : bottom - rest > 6.0 ? "FLOATS" : rest - bottom > 6.0 ? "SUNK" : "BOX OFF", bottom - g_OpZ[k][o],
 			any ? rest - g_OpZ[k][o] : -999.0, g_PBase[id], g_PFront[id] ? " (in front)" : "", g_BSize[b][0], g_BSize[b][1], g_BSize[b][2], c[0], c[1], lo[2] - g_OpZ[k][o], h, what)
+	}
+}
+
+// (debug log) where a block was put, to see if anything moves it later
+put_at(b)
+{
+	pev(g_BEnt[b], pev_origin, g_BAt[b])
+	g_BMoved[b] = false
+}
+
+public task_moved()
+{
+	if (!get_pcvar_num(g_pDebug))
+		return
+	new Float:o[3]
+	for (new b = 0; b < g_BN; b++)
+	{
+		if (g_BState[b] != B_PLACED || g_BMoved[b] || !pev_valid(g_BEnt[b]))
+			continue
+		pev(g_BEnt[b], pev_origin, o)
+		if (get_distance_f(o, g_BAt[b]) < 4.0)
+			continue
+		g_BMoved[b] = true
+		dbg("block %d MOVED from %.0f %.0f %.0f to %.0f %.0f %.0f (%s; its owner %d, being moved by %d, last moved by %d, solid %d)", g_BEnt[b], g_BAt[b][0], g_BAt[b][1], g_BAt[b][2],
+			o[0], o[1], o[2], bb_game() ? "the fight" : bb_prep() ? "the prep" : g_Building ? "the build" : "between rounds", pev(g_BEnt[b], pev_iuser1), pev(g_BEnt[b], pev_iuser3),
+			pev(g_BEnt[b], pev_iuser2), pev(g_BEnt[b], pev_solid))
 	}
 }

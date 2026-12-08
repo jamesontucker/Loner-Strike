@@ -3859,7 +3859,7 @@ public cmd_bases_test()
 			set_pev(who, pev_origin, at)
 			set_pev(who, pev_velocity, Float:{ 0.0, 0.0, 0.0 })
 			log_amx("[botbuild] gm_bases_test person: %n says /helpbase from %.0f %.0f %.0f", who, at[0], at[1], at[2] - 37.0)
-			engclient_cmd(who, "say", "/helpbase")
+			amxclient_cmd(who, "say", "/helpbase")
 			return PLUGIN_HANDLED
 		}
 		server_print("[botbuild] gm_bases_test help: %d", help_at(0, at))
