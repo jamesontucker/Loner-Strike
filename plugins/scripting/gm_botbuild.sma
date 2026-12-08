@@ -191,7 +191,7 @@ native botnav_wall(area, on)
 #define BN_ARRIVED 3
 #define BN_FAILED  4
 
-new g_pOn, g_pDebug, g_pBuildTime, g_pSplit, g_pCrawl, g_pAdapt, g_pCorners
+new g_pOn, g_pDebug, g_pBuildTime, g_pSplit, g_pCrawl, g_pAdapt, g_pCorners, g_pWalls
 new bool:g_Brain, bool:g_Walls, bool:g_Shop
 
 // ---- the mesh, as this plugin uses it --------------------------------------------------------
@@ -201,6 +201,8 @@ new g_AdjFirst[MAX_AREAS + 1], g_Adj[MAX_ADJ], g_Deg[MAX_AREAS]
 new Float:g_DH[MAX_AREAS], Float:g_DZ[MAX_AREAS]     // walking distance from the builders' / zombies' spawn
 new bool:g_ZSide[MAX_AREAS]
 new Float:g_LastBlocks, Float:g_CandBlocks[MAX_CAND]           // the blocks a base needs, about
+new g_WallWhy[4], g_WallAt
+new Float:g_CsX[512], Float:g_CsY[512], Float:g_CsZ[512], g_CsN   // (room corners tried)
 new g_CornerWhy[5]                                     // (the debug log: room corners looked at, and why not)
 new bool:g_Trig[MAX_AREAS], bool:g_Lift[MAX_AREAS]                            // in a teleport or a push (a lift, a minigame's way in): no place for a base
 new g_Mark[MAX_AREAS], g_Stamp
@@ -333,6 +335,8 @@ public plugin_init()
 	g_pAdapt = register_cvar("gm_botbuild_adapt", "1")
 	// (1: bases in a room's corner too - off: on the maps tried they leaked at the ground and lost more)
 	g_pCorners = register_cvar("gm_botbuild_corners", "0")
+	// (1: bases with their back to one of the map's walls too)
+	g_pWalls = register_cvar("gm_botbuild_walls", "1")
 	// (this many human bots or more build two bases)
 	g_pSplit = register_cvar("gm_botbuild_split", "6")
 	// (1: only people's bases - a bots' base is made for the mesh, and they'd hold few of them)
@@ -765,6 +769,7 @@ plan_tick()
 			return
 		}
 		g_Plan = 1
+		g_WallAt = 0
 		g_SeedAt = 0
 		g_SeedStep = max(1, g_AN / SEED_MAX)
 		g_CandN = 0
@@ -805,10 +810,34 @@ plan_tick()
 		set_task(0.05, "task_plan", TASK_PLAN)
 		return
 	}
-	// (a big open room's corners: two walls of the map's own, two to build - what people do on open maps)
-	arrayset(g_CornerWhy, 0, sizeof g_CornerWhy)
-	for (new a = 0; a < g_AN && get_pcvar_num(g_pCorners); a++)
-		corner_plots(a)
+	// on a map with no good pockets (an open one: the only walls are the map's own), plots with their
+	// back to those, a few areas a tick
+	if (g_WallAt == 0)
+	{
+		arrayset(g_CornerWhy, 0, sizeof g_CornerWhy)
+		arrayset(g_WallWhy, 0, sizeof g_WallWhy)
+		g_CsN = 0
+		new Float:best = 99999.0
+		for (new k = 0; k < g_CandN; k++)
+			best = floatmin(best, g_CandScore[k])
+		if (best <= 15.0 || (!get_pcvar_num(g_pCorners) && !get_pcvar_num(g_pWalls)))
+			g_WallAt = g_AN
+		else
+			dbg("no good pocket (the best %.1f): looking along the map's walls", best)
+	}
+	if (g_WallAt < g_AN)
+	{
+		for (new n = 0; n < 4 && g_WallAt < g_AN; n++, g_WallAt++)
+		{
+			if (get_pcvar_num(g_pCorners))
+				corner_plots(g_WallAt)
+			if (get_pcvar_num(g_pWalls))
+				wall_plots(g_WallAt)
+		}
+		set_task(0.05, "task_plan", TASK_PLAN)
+		return
+	}
+	dbg("map walls not there: %d low, %d high, %d something else, %d walkable beyond", g_WallWhy[0], g_WallWhy[1], g_WallWhy[2], g_WallWhy[3])
 	dbg("room corners: %d areas big enough, %d corners with no wall, %d not level, %d at the spawn, %d kept", g_CornerWhy[0], g_CornerWhy[1], g_CornerWhy[2], g_CornerWhy[3], g_CornerWhy[4])
 	g_Plan = g_CandN > 0 ? 2 : -1
 	for (new k = 0; k < g_CandN; k++)
@@ -816,7 +845,7 @@ plan_tick()
 		for (new r = 0; r < g_RegN[k]; r++)
 			g_InBase[g_Reg[k][r]] |= 1 << k
 		if (g_Plot[k] && !g_CandSpot[k])
-			log_amx("[botbuild] base %d at %.0f %.0f %.0f: a room's corner, %.0f by %.0f, score %.1f", k, g_Center[k][0], g_Center[k][1], g_Center[k][2],
+			log_amx("[botbuild] base %d at %.0f %.0f %.0f: against the map's walls, %.0f by %.0f, score %.1f", k, g_Center[k][0], g_Center[k][1], g_Center[k][2],
 				g_PlotHi[k][0] - g_PlotLo[k][0], g_PlotHi[k][1] - g_PlotLo[k][1], g_CandScore[k])
 		else if (g_Plot[k])
 			log_amx("[botbuild] base %d at %.0f %.0f %.0f, Base spot %d: a plot, %.0f by %.0f", k, g_Center[k][0], g_Center[k][1], g_Center[k][2],
@@ -1216,8 +1245,20 @@ bool:map_wall(const Float:at[3], d, Float:far)
 		q[d >> 1] += (d & 1) ? far : -far
 		engfunc(EngFunc_TraceLine, p, q, IGNORE_MONSTERS, 0, 0)
 		get_tr2(0, TR_flFraction, f)
-		if (f >= 1.0 || block_hit(0) || get_tr2(0, TR_pHit) > 0)
+		if (f >= 1.0)
+		{
+			if (g_WallWhy[h] < 6 && g_CsN > 20)
+				dbg("no wall: %.0f %.0f %.0f way %d (from the plan's corner list: %d tried)", p[0], p[1], p[2], d, g_CsN)
+			g_WallWhy[h]++
 			return false
+		}
+		// (the world, or a wall of the map's that nobody moves - Base Builder's "ignore" ones)
+		new hit = get_tr2(0, TR_pHit)
+		if (hit > 0 && (block_hit(0) || !static_wall(hit)))
+		{
+			g_WallWhy[2]++
+			return false
+		}
 	}
 	// (and nowhere to walk beyond it)
 	vec_copy(at, q)
@@ -1225,22 +1266,245 @@ bool:map_wall(const Float:at[3], d, Float:far)
 	q[2] -= 32.0
 	new a = botnav_area_at(q)
 	if (a >= 0 && a < g_AN && q[0] > g_X0[a] - 8.0 && q[0] < g_X1[a] + 8.0 && q[1] > g_Y0[a] - 8.0 && q[1] < g_Y1[a] + 8.0 && floatabs(g_Z[a] - q[2]) < 60.0)
+	{
+		g_WallWhy[3]++
 		return false
+	}
 	return true
+}
+
+// A map entity that stands for good: a func_wall nobody can move, a door that doesn't open, the like
+bool:static_wall(ent)
+{
+	new cls[24], tn[32]
+	pev(ent, pev_classname, cls, charsmax(cls))
+	pev(ent, pev_targetname, tn, charsmax(tn))
+	return equal(cls, "func_wall") && !is_block(ent) && !equal(tn, "barrier")
 }
 
 // Area a's corners that are a room's corners (the map's walls on both sides): plots in them, two walls
 // to build
+// A plot against the map's own walls: box lo-hi on area a's floor, the sides in mask (bit d: 0 -x, 1 +x,
+// 2 -y, 3 +y) the map's wall, the rest to build (true: kept as a candidate)
+bool:edge_plot(a, const Float:lo[2], const Float:hi[2], mask)
+{
+	new Float:p[3], Float:q[3], Float:f
+	// (the map's wall all along those sides)
+	for (new d = 0; d < 4; d++)
+	{
+		if (!(mask & (1 << d)))
+			continue
+		new ax = d >> 1, al = 1 - ax
+		for (new t = 0; t < 5; t++)
+		{
+			p[ax] = (d & 1) ? hi[ax] - 16.0 : lo[ax] + 16.0
+			p[al] = lo[al] + 16.0 + t * (hi[al] - lo[al] - 32.0) * 0.25
+			p[2] = g_Z[a] + 40.0
+			if (!map_wall(p, d, 56.0))
+			{
+				g_CornerWhy[1]++
+				return false
+			}
+		}
+	}
+	// (level, nothing of the map's in it, the builders' own ground)
+	for (new t = 0; t < 9; t++)
+	{
+		p[0] = lo[0] + (hi[0] - lo[0]) * (0.2 + 0.3 * (t % 3))
+		p[1] = lo[1] + (hi[1] - lo[1]) * (0.2 + 0.3 * (t / 3))
+		p[2] = g_Z[a] + 37.0
+		vec_copy(p, q)
+		q[2] -= 80.0
+		engfunc(EngFunc_TraceHull, p, q, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
+		get_tr2(0, TR_flFraction, f)
+		q[2] = g_Z[a] + 8.0
+		new b = spot_area(q)
+		if (get_tr2(0, TR_StartSolid) || floatabs(p[2] - 80.0 * f - g_Z[a] - 36.0) > 20.0 || b < 0 || !seed_ok(b) || floatabs(g_Z[b] - g_Z[a]) > 20.0)
+		{
+			g_CornerWhy[2]++
+			return false
+		}
+	}
+	new Float:c[3]
+	c[0] = (lo[0] + hi[0]) * 0.5
+	c[1] = (lo[1] + hi[1]) * 0.5
+	c[2] = g_Z[a]
+	// (not the spawn, nor by the barrier)
+	new bar = engfunc(EngFunc_FindEntityByString, -1, "targetname", "barrier"), Float:bl[3], Float:bh[3]
+	if (bar > 0)
+	{
+		pev(bar, pev_absmin, bl)
+		pev(bar, pev_absmax, bh)
+	}
+	new sp = -1, bool:bad = bar > 0 && sb_box_dist(c, bl, bh) < 450.0
+	while (!bad && (sp = engfunc(EngFunc_FindEntityByString, sp, "classname", "info_player_start")) > 0)
+	{
+		pev(sp, pev_origin, q)
+		new Float:blo[3], Float:bhi[3]
+		blo[0] = lo[0]; blo[1] = lo[1]; bhi[0] = hi[0]; bhi[1] = hi[1]
+		bad = sb_box_dist(q, blo, bhi) < 96.0 && floatabs(c[2] - q[2] + 36.0) < 120.0
+	}
+	if (bad)
+	{
+		g_CornerWhy[3]++
+		return false
+	}
+	// the sides to build
+	g_ON = 0
+	new Float:wall
+	for (new d = 0; d < 4; d++)
+	{
+		if (mask & (1 << d))
+			continue
+		new ax = d >> 1, al = 1 - ax, o = g_ON++
+		g_OAxis[o] = ax == 0 ? 1 : 0
+		g_OLine[o] = (d & 1) ? hi[ax] : lo[ax]
+		g_OIn[o] = (d & 1) ? -1 : 1
+		g_OA0[o] = lo[al]
+		g_OA1[o] = hi[al]
+		g_OZ[o] = g_Z[a]
+		g_OWall[o] = true
+		p[ax] = g_OLine[o]
+		p[al] = c[al]
+		p[2] = g_Z[a]
+		g_OOut[o] = dist2d(p, g_HSpawn)
+		wall += hi[al] - lo[al]
+	}
+	new Float:blocks = wall * WALL_TOP / block_face()
+	new Float:score = float(g_ON) + floatmax(0.0, blocks - 12.0) / 1.5 + trip_cost(c, blocks) + g_DH[a] / 1000.0 + floatmax(0.0, g_DH[a] - 1200.0) / 120.0
+	if (g_DZ[a] >= 0.0)
+		score += floatmax(0.0, 1500.0 - g_DZ[a]) / 500.0
+	new slot = cand_slot(c, score)
+	if (slot < 0)
+		return false
+	g_CornerWhy[4]++
+	g_TmpN = 1
+	g_Tmp[0] = a
+	keep_pocket(slot, score)
+	g_CandBlocks[slot] = blocks
+	g_RegN[slot] = 0
+	g_Plot[slot] = true
+	vec_copy(c, g_Center[slot])
+	for (new j = 0; j < 2; j++)
+	{
+		g_PlotLo[slot][j] = lo[j]
+		g_PlotHi[slot][j] = hi[j]
+	}
+	for (new o = 0; o < g_ON; o++)
+		g_OpTop[slot][o] = PLOT_TOP
+	g_CandSpot[slot] = 0
+	dbg("against the map's wall at %.0f %.0f: a plot, %d sides to build, score %.1f", c[0], c[1], g_ON, score)
+	return true
+}
+
+// Plots against one of the map's walls, seen from points across area a: a box with that wall for its back
+wall_plots(a)
+{
+	new Float:side = floatclamp(floatsqroot(room_needed()), 112.0, 176.0)
+	if (!seed_ok(a) || g_DH[a] > 3500.0)
+		return
+	new Float:g[3], Float:gq[3], Float:f, Float:lo[2], Float:hi[2]
+	for (new Float:gx = g_X0[a] + 24.0; gx < g_X1[a]; gx += 96.0)
+		for (new Float:gy = g_Y0[a] + 24.0; gy < g_Y1[a]; gy += 96.0)
+		{
+			g[0] = gx
+			g[1] = gy
+			g[2] = g_Z[a] + 40.0
+			for (new d = 0; d < 4; d++)
+			{
+				vec_copy(g, gq)
+				gq[d >> 1] += (d & 1) ? 120.0 : -120.0
+				engfunc(EngFunc_TraceLine, g, gq, IGNORE_MONSTERS, 0, 0)
+				get_tr2(0, TR_flFraction, f)
+				if (get_tr2(0, TR_StartSolid) || f >= 1.0)
+					continue
+				// (the box's back against the wall, its middle across from here)
+				new ax = d >> 1, al = 1 - ax, Float:w = g[ax] + ((d & 1) ? 120.0 : -120.0) * f
+				new Float:back = (d & 1) ? w - 16.0 : w + 16.0
+				lo[ax] = (d & 1) ? back - side : back
+				hi[ax] = (d & 1) ? back : back + side
+				lo[al] = g[al] - side * 0.5
+				hi[al] = g[al] + side * 0.5
+				if (corner_seen((lo[0] + hi[0]) * 0.5, (lo[1] + hi[1]) * 0.5, g_Z[a] + 100.0))
+					continue
+				edge_plot(a, lo, hi, 1 << d)
+			}
+		}
+}
+
+// Whether a corner's been tried already this plan (each tried once)
+bool:corner_seen(Float:x, Float:y, Float:z)
+{
+	for (new i = 0; i < g_CsN; i++)
+		if (floatabs(g_CsX[i] - x) < 24.0 && floatabs(g_CsY[i] - y) < 24.0 && floatabs(g_CsZ[i] - z) < 40.0)
+			return true
+	if (g_CsN < sizeof g_CsX)
+	{
+		g_CsX[g_CsN] = x
+		g_CsY[g_CsN] = y
+		g_CsZ[g_CsN++] = z
+	}
+	return false
+}
+
 corner_plots(a)
 {
 	new Float:side = floatclamp(floatsqroot(room_needed()), 112.0, 176.0)
 	if (!seed_ok(a) || g_DH[a] > 3500.0 || g_X1[a] - g_X0[a] < 24.0 || g_Y1[a] - g_Y0[a] < 24.0)
 		return
 	g_CornerWhy[0]++
-	for (new cn = 0; cn < 4; cn++)
+	// the corners to try: the area's own, and the map's walls' seen from points across it (a room's
+	// walls aren't always where the mesh's areas end)
+	new Float:ccx[24], Float:ccy[24], csx[24], csy[24], cn = 0
+	for (new k = 0; k < 4; k++)
 	{
-		new sx = (cn & 1) ? 1 : -1, sy = (cn & 2) ? 1 : -1
-		new Float:cx = sx > 0 ? g_X1[a] : g_X0[a], Float:cy = sy > 0 ? g_Y1[a] : g_Y0[a]
+		csx[cn] = (k & 1) ? 1 : -1
+		csy[cn] = (k & 2) ? 1 : -1
+		ccx[cn] = csx[cn] > 0 ? g_X1[a] : g_X0[a]
+		ccy[cn] = csy[cn] > 0 ? g_Y1[a] : g_Y0[a]
+		cn++
+	}
+	new Float:g[3], Float:gq[3], Float:f, Float:dist[4]
+	for (new Float:gx = g_X0[a] + 24.0; gx < g_X1[a] && cn < sizeof ccx - 4; gx += 64.0)
+		for (new Float:gy = g_Y0[a] + 24.0; gy < g_Y1[a] && cn < sizeof ccx - 4; gy += 64.0)
+		{
+			g[0] = gx
+			g[1] = gy
+			g[2] = g_Z[a] + 40.0
+			for (new d = 0; d < 4; d++)
+			{
+				vec_copy(g, gq)
+				gq[d >> 1] += (d & 1) ? 216.0 : -216.0
+				engfunc(EngFunc_TraceLine, g, gq, IGNORE_MONSTERS, 0, 0)
+				get_tr2(0, TR_flFraction, f)
+				// (to a player's half-width off it)
+				dist[d] = get_tr2(0, TR_StartSolid) || f >= 1.0 ? -1.0 : 216.0 * f - 16.0
+				g_CornerWhy[2] += dist[d] >= 0.0 ? 1 : 0
+			}
+			for (new k = 0; k < 4 && cn < sizeof ccx; k++)
+			{
+				new sx = (k & 1) ? 1 : -1, sy = (k & 2) ? 1 : -1
+				new Float:dx = dist[sx > 0 ? 1 : 0], Float:dy = dist[sy > 0 ? 3 : 2]
+				if (dx < 0.0 || dy < 0.0)
+					continue
+				// (the box's corner a player's half-width off both walls)
+				new Float:x = gx + sx * dx, Float:y = gy + sy * dy, bool:had
+				for (new j = 0; j < cn && !had; j++)
+					had = csx[j] == sx && csy[j] == sy && floatabs(ccx[j] - x) < 24.0 && floatabs(ccy[j] - y) < 24.0
+				if (had || corner_seen(x, y, g_Z[a]))
+					continue
+				g_CornerWhy[3]++
+				csx[cn] = sx
+				csy[cn] = sy
+				ccx[cn] = x
+				ccy[cn] = y
+				cn++
+			}
+		}
+	for (new c = 0; c < cn; c++)
+	{
+		new sx = csx[c], sy = csy[c]
+		new Float:cx = ccx[c], Float:cy = ccy[c]
 		new Float:p[3], bool:ok = true
 		// (the map's wall all along both sides, a step beyond the mesh's edge)
 		for (new t = 0; t < 5 && ok; t++)
@@ -1333,7 +1597,7 @@ corner_plots(a)
 			p[2] = g_Z[a]
 			g_OOut[o] = dist2d(p, g_HSpawn)
 		}
-		new Float:score = 2.0 + floatmax(0.0, side * 2.0 * WALL_TOP / block_face() - 12.0) / 1.5 + g_DH[a] / 1000.0 + floatmax(0.0, g_DH[a] - 1200.0) / 120.0
+		new Float:score = 2.0 + floatmax(0.0, side * 2.0 * WALL_TOP / block_face() - 12.0) / 1.5 + trip_cost(c, side * 2.0 * WALL_TOP / block_face()) + g_DH[a] / 1000.0 + floatmax(0.0, g_DH[a] - 1200.0) / 120.0
 		if (g_DZ[a] >= 0.0)
 			score += floatmax(0.0, 1500.0 - g_DZ[a]) / 500.0
 		new slot = cand_slot(c, score)
@@ -1463,6 +1727,7 @@ score_pocket(s, Float:size, Float:need)
 			}
 	new Float:c[3]
 	pocket_center(c)
+	score += trip_cost(c, g_LastBlocks)
 	new slot = cand_slot(c, score)
 	if (slot < 0)
 		return
@@ -1505,6 +1770,43 @@ cand_slot(const Float:c[3], Float:score)
 }
 
 // How good the pocket in g_Tmp is to wall up (less is better): its openings, how much wall
+// How far the builders go for the blocks a base at c needs (as many of the nearest as it takes): a
+// long way for each, few get put in (a point a 300-unit trip, as long as that is the round trip)
+Float:trip_cost(const Float:c[3], Float:need)
+{
+	static Float:d[512]
+	new n, Float:o[3], Float:lo[3], Float:hi[3]
+	if (!g_BlkN)
+		return 0.0
+	for (new i = 0; i < g_BlkN; i++)
+	{
+		new e = g_Blk[i]
+		if (!pev_valid(e))
+			continue
+		pev(e, pev_origin, o)
+		pev(e, pev_mins, lo)
+		pev(e, pev_maxs, hi)
+		for (new j = 0; j < 3; j++)
+			o[j] += (lo[j] + hi[j]) * 0.5
+		if (floatabs(o[2] - c[2]) > 300.0)
+			continue
+		d[n++] = dist2d(o, c)
+	}
+	new want = clamp(floatround(need), 4, n)
+	if (n < 4)
+		return 10.0
+	// (the want-th nearest)
+	for (new i = 0; i < want; i++)
+		for (new j = i + 1; j < n; j++)
+			if (d[j] < d[i])
+			{
+				new Float:t = d[i]
+				d[i] = d[j]
+				d[j] = t
+			}
+	return d[want - 1] / 300.0
+}
+
 // How much wall the map's middling block makes (its longest side across, by its height)
 Float:block_face()
 {
@@ -2085,7 +2387,7 @@ public ev_newround()
 	if (g_Replan)
 	{
 		g_Replan = g_Marked = false
-		g_CandN = g_SpotN = g_SpotAt = g_SeedAt = 0
+		g_CandN = g_SpotN = g_SpotAt = g_SeedAt = g_WallAt = 0
 		arrayset(g_Plot, false, MAX_CAND)
 		arrayset(g_InBase, 0, MAX_AREAS)
 		g_Plan = 1
