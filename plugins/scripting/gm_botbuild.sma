@@ -3556,7 +3556,7 @@ start_place(id, bool:afar = false)
 	op_point(o, g_OpA0[k][o] + s + along * 0.5, across, to)
 	to[2] = z
 	// (across the door's way in, as one for the wall round the corner comes out: that stretch is left)
-	if (in_lane(b, to))
+	if (o != g_DoorOp[g_S] && in_lane(b, to))
 	{
 		for (new c = 0; c < cells; c++)
 			if (c * CELL >= s - 1.0 && (c + 1) * CELL <= s + along + 1.0 && g_H[g_S][o][c] >= 0.0)
@@ -4664,6 +4664,57 @@ breach_trail(k)
 			n += formatex(t[n], charsmax(t) - n, " %.0f,%.0f,%.0f", g_Trail[z][w][0], g_Trail[z][w][1], g_Trail[z][w][2])
 		}
 		log_amx("[botbuild] zombie %d into base %d:%s", z, k, t)
+		// (where it crossed: the last point outside, and the door, and the blocks about it)
+		new Float:o[3], Float:d[3], Float:c[3], n2
+		for (new i = 9; i >= 0; i--)
+		{
+			new w = (g_TrailAt[z] + i) % 10
+			vec_copy(g_Trail[z][w], o)
+			if (!base_has(k, o))
+				break
+		}
+		new sl
+		for (new q = 0; q < g_ActN; q++)
+			if (g_Act[q] == k)
+				sl = q
+		new was = g_S
+		g_S = sl
+		if (g_DoorOp[sl] >= 0)
+			op_point(g_DoorOp[sl], door_mid(), 0.0, d)
+		g_S = was
+		new bl[160]
+		for (new b = 0; b < g_BN && n2 < 150; b++)
+		{
+			if (g_BState[b] != B_PLACED)
+				continue
+			block_center(b, c)
+			if (dist2d(c, o) < 90.0)
+				n2 += formatex(bl[n2], charsmax(bl) - n2, " [%.0f %.0f %.0f %.0fx%.0fx%.0f]", c[0], c[1], c[2], g_BSize[b][0], g_BSize[b][1], g_BSize[b][2])
+		}
+		log_amx("[botbuild]   crossed at %.0f %.0f %.0f, %.0f from the door (%.0f %.0f), crouched %d, blocks:%s", o[0], o[1], o[2], dist2d(o, d), d[0], d[1],
+			(pev(z, pev_flags) & FL_DUCKING) != 0, bl)
+	}
+}
+
+// (the debug log: right as a zombie gets into a base, not half a second on)
+breach_quick()
+{
+	static bool:was[33]
+	new Float:p[3]
+	for (new z = 1; z <= MaxClients; z++)
+	{
+		new bool:in
+		if (is_user_alive(z) && get_user_team(z) == USER_ZOMBIE)
+		{
+			pev(z, pev_origin, p)
+			for (new s = 0; s < g_ActN && !in; s++)
+				in = base_has(g_Act[s], p)
+			if (in && !was[z])
+				for (new s = 0; s < g_ActN; s++)
+					if (base_has(g_Act[s], p))
+						breach_trail(g_Act[s])
+		}
+		was[z] = in
 	}
 }
 
@@ -4672,7 +4723,8 @@ breach_tick(Float:now)
 	static Float:trail
 	if (now >= trail && get_pcvar_num(g_pDebug))
 	{
-		trail = now + 0.4
+		trail = now + 0.15
+		breach_quick()
 		for (new z = 1; z <= MaxClients; z++)
 			if (is_user_alive(z))
 			{
@@ -4705,8 +4757,6 @@ breach_tick(Float:now)
 				atDoor++
 		}
 		new bool:was = now < g_BreachUntil[g_S]
-		if (inside && now >= g_BreachUntil[g_S] && get_pcvar_num(g_pDebug))
-			breach_trail(k)
 		if (inside)
 		{
 			vec_copy(hole, g_BreachAt[g_S])
