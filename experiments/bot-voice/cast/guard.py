@@ -9,3 +9,7 @@ def why(start=False):
     if f<(9.5 if start else 7.5): return f'commit free {f:.1f} GB'
     if os.path.exists('F:/ls-tts/STOP'): return 'STOP'
     if game(): return 'game'
+
+import sys as _sys
+try: _sys.stdout.reconfigure(encoding="utf-8",errors="replace"); _sys.stderr.reconfigure(encoding="utf-8",errors="replace")
+except Exception: pass

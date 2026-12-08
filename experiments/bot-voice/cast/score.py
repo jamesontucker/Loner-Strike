@@ -1,14 +1,19 @@
 # how ordinary a take sounds: words right, pace, pitch movement, pauses
 import re,numpy as np,librosa,torch
-_w=None
-def hear(a,sr):
-    global _w
-    if _w is None:
+_w={}
+LANG={'German':'de','Russian':'ru','Portuguese':'pt','French':'fr','Spanish':'es','Italian':'it'}
+def hear(a,sr,lang='English'):
+    """what Whisper hears: small.en for English, multilingual small (told the language) for the rest"""
+    m='en' if lang in (None,'English') else LANG[lang]
+    if m not in _w:
         from transformers import WhisperProcessor,WhisperForConditionalGeneration as W
-        p='F:/ls-tts/models/whisper'; _w=(WhisperProcessor.from_pretrained(p),W.from_pretrained(p,torch_dtype=torch.float32))
-    pr,m=_w; x=pr(librosa.resample(np.asarray(a,dtype=np.float32),orig_sr=sr,target_sr=16000),sampling_rate=16000,return_tensors='pt').input_features
-    return pr.batch_decode(m.generate(x,max_new_tokens=60),skip_special_tokens=True)[0]
-N=lambda t:[w for w in re.sub(r"[^a-z0-9' ]",' ',t.lower().replace('’',"'").replace('okay','ok').replace('gonna','going to')).split() if w not in('uh','um','ah','oh')]
+        p='F:/ls-tts/models/whisper' if m=='en' else 'F:/ls-tts/models/whisper-m'
+        _w[m]=(WhisperProcessor.from_pretrained(p),W.from_pretrained(p,torch_dtype=torch.float32))
+    pr,mo=_w[m]; x=pr(librosa.resample(np.asarray(a,dtype=np.float32),orig_sr=sr,target_sr=16000),sampling_rate=16000,return_tensors='pt').input_features
+    kw={} if m=='en' else dict(language=m,task='transcribe')
+    return pr.batch_decode(mo.generate(x,max_new_tokens=80,**kw),skip_special_tokens=True)[0]
+FILL={'uh','um','ah','oh','äh','ähm','э','ээ','э-э','euh','eh','ehm','é','hm'}
+N=lambda t:[w for w in re.sub(r"[^\w' ]",' ',t.lower().replace('’',"'").replace('okay','ok').replace('gonna','going to').replace('ё','е')).split() if w not in FILL]
 def wer(a,b):
     a,b=N(a),N(b); d=list(range(len(b)+1))
     for i,x in enumerate(a,1):

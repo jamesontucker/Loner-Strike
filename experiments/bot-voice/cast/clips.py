@@ -1,10 +1,13 @@
-# clips.py <takes> <voice ids|all>: every made-ahead line in each voice, several takes (qwentts.cpp, CPU)
+# clips.py <takes> <voice ids|all> [B]: (B: the loose reference, loose sampling, lower-case lines, out/cast/clipsB)
+# every made-ahead line in each voice, several takes (qwentts.cpp, CPU)
 import os,sys,time,json,glob,subprocess,threading,re; os.environ['CUDA_VISIBLE_DEVICES']='-1'
 sys.path.insert(0,'F:/ls-tts'); import cast,cast2,guard,lines
-R='F:/ls-tts'; C=R+'/out/cast'; os.makedirs(C+'/clips',exist_ok=True)
+R='F:/ls-tts'; C=R+'/out/cast'; os.makedirs(C+'/clips',exist_ok=True); os.makedirs(C+'/clipsB',exist_ok=True)
 TALK=R+'/gguf/qt-1.7B-Base-Q8.gguf'; CODEC=R+'/gguf/qt-codec.gguf'
 V=json.load(open(C+'/voices.json'))          # id -> {ref, text, sex, lang}
 ids=sorted(V) if sys.argv[2]=='all' else sys.argv[2].split(',')
+BM=len(sys.argv)>3 and sys.argv[3]=='B'; CD='clipsB' if BM else 'clips'
+LOOSEARGS=['--temp','1.0','--top-p','0.95','--sub-temp','0.95'] if BM else []
 def enc(v,i):
     base=f'{C}/refs/{i}'; os.makedirs(C+'/refs',exist_ok=True)
     if not os.path.exists(base+'.spk'):
@@ -13,7 +16,7 @@ def enc(v,i):
     return base
 def run(base,lang,texts,seed,out,ids_):
     if all(os.path.exists(f'{out}/{x}.wav') for x in ids_): return []
-    p=subprocess.Popen([R+'/qt/b/qwen-tts.exe','--model',TALK,'--codec',CODEC,'--device','CPU','--lang',lang,'--ref-spk',base+'.spk','--ref-rvq',base+'.rvq','--ref-text',base+'.txt','--seed',str(seed),'--max-new','60','--stream-by-line','-o','-'],
+    p=subprocess.Popen([R+'/qt/b/qwen-tts.exe','--model',TALK,'--codec',CODEC,'--device','CPU','--lang',lang,'--ref-spk',base+'.spk','--ref-rvq',base+'.rvq','--ref-text',base+'.txt','--seed',str(seed),'--max-new','60',*LOOSEARGS,'--stream-by-line','-o','-'],
         stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=0x40)
     err=[]; threading.Thread(target=lambda:err.extend(p.stderr.read().decode('utf-8','replace').splitlines()),daemon=True).start()
     halt=[]
@@ -38,8 +41,12 @@ for k in range(int(sys.argv[1])):
     for i in ids:
         v=V[i]; w=guard.why(True)
         if w: print('halted:',w); sys.exit(0)
-        base=enc(v,i); out=f'{C}/clips/{i}/{k}'; os.makedirs(out,exist_ok=True); t=time.time()
-        e=run(base,'English',[t for _,t,_ in lines.ALL],300+k*7+int(i),out,[x for x,_,_ in lines.ALL])
+        base=enc(v,i)
+        if BM:
+            if not os.path.exists(base+'L.spk'): print(i,'no loose reference yet: skipped'); continue
+            base=base+'L'
+        out=f'{C}/{CD}/{i}/{k}'; os.makedirs(out,exist_ok=True); t=time.time()
+        e=run(base,'English',[(t.lower() if BM else t) for _,t,_ in lines.ALL],300+k*7+int(i),out,[x for x,_,_ in lines.ALL])
         if v['lang']!='English': e+=run(base,v['lang'],[t for _,t in lines.NATIVE[v['lang']]],300+k*7+int(i),out,[x for x,_ in lines.NATIVE[v['lang']]])
         tt=[float(m.group(1)) for l in e for m in [re.search(r'TTFA ([\d.]+) ms',l)] if m]; tot=[(float(m.group(1)),float(m.group(2))) for l in e for m in [re.search(r'Total ([\d.]+) ms.*audio ([\d.]+) s',l)] if m]
         if tot: perf.append((i,k,tt,tot)); print(i,k,'lines',len(tot),'in',round(time.time()-t),'s; per line median',round(sorted(x for x,_ in tot)[len(tot)//2]/1000,2),'s, first sound',round(sorted(tt)[len(tt)//2]/1000,2) if tt else '-','s, free %.1f'%guard.free(),flush=True)
