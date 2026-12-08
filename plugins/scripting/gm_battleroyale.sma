@@ -78,6 +78,21 @@ new g_usedDrops[16];
 new g_nusedDrops;
 
 new g_phase;
+
+/* squads plans (see "Squads plans" below) */
+#define SQ_PLANS 16
+#define SQ_GROUPS 16
+#define SQ_STOPS 12
+new g_sqPlanName[SQ_PLANS][41], g_sqPlanOften[SQ_PLANS], g_sqPlanGroups[SQ_PLANS][2], g_sqPlans;
+new g_sqGroupName[SQ_PLANS * SQ_GROUPS][41], g_sqGroupFor[SQ_PLANS * SQ_GROUPS][12], g_sqGroupStops[SQ_PLANS * SQ_GROUPS][2], g_sqGroups;
+new Float:g_sqStop[SQ_PLANS * SQ_GROUPS * SQ_STOPS][3], g_sqStopDo[SQ_PLANS * SQ_GROUPS * SQ_STOPS], Float:g_sqStopSecs[SQ_PLANS * SQ_GROUPS * SQ_STOPS], g_sqStops;
+new g_sqPlan = -1;				/* this game's plan (-1 none) */
+new g_sqWant[41];				/* a person's call for the next game */
+new g_sqOf[33];					/* the squad's group (by squad number; -1 none) */
+new g_sqPick[33];				/* a person's pick for their squad (group index + 1; 0 none) */
+new g_sqAt[33], Float:g_sqHere[33], Float:g_sqSent[33], Float:g_sqLeft[33], bool:g_sqOn[33];
+new Float:g_sqGo[33][3];
+
 new Float:g_phaseEnd;
 new Float:g_playAt;
 new bool:g_zoneStarted;
@@ -143,6 +158,8 @@ public plugin_init()
 
 	register_clcmd("say /br", "cmd_help");
 	register_clcmd("say /squads", "cmd_squads");
+	register_clcmd("say", "cmd_say_sq");
+	register_clcmd("say_team", "cmd_say_sq");
 	register_srvcmd("br_goals", "cmd_goals");
 	/* no shopping in Battle Royale: what you find is what you get */
 	new const buycmds[][] = { "buy", "buyequip", "autobuy", "rebuy", "client_buy_open", "cl_autobuy", "cl_rebuy", "cl_setautobuy", "cl_setrebuy", "buyammo1", "buyammo2" };
@@ -394,6 +411,8 @@ stock start_drop()
 	g_secsBelow = 0;
 	arrayset(g_wentBelow, false, sizeof g_wentBelow);
 	arrayset(g_gunTaken, false, sizeof g_gunTaken);
+	sq_start();
+	arrayset(g_sqAt, 0, sizeof g_sqAt);
 	if (get_pcvar_num(g_cDropIn))
 		for (new p = 1; p <= MaxClients; p++)
 			if (is_user_alive(p))
@@ -1197,6 +1216,9 @@ stock landing_spot(id, Float:out[3])
 	new Float:c[3], Float:r, closing;
 	ls_zone_next(0, c, r, closing);
 	g_lootTarget[id] = 0;
+	/* (a squad on the map's plan: its drop) */
+	if (is_user_bot(id) && sq_landing(id, out))
+		return 1;
 	/* bots: a crate on their own layer that few others are headed to (crowding), landing on it
 	   if it's open to the sky, else at the nearest open landing spot to walk from */
 	if (is_user_bot(id) && g_trait[id] != TR_CAMPER && g_layer[id] >= 0)
@@ -1568,9 +1590,10 @@ stock bot_goals()
 	new bool:newStage = stage != g_lastStage;
 	g_lastStage = stage;
 	new line[128];
+	sq_tick();
 	for (new p = 1; p <= MaxClients; p++)
 	{
-		if (!is_user_alive(p) || !is_user_bot(p))
+		if (!is_user_alive(p) || !is_user_bot(p) || g_sqOn[p])
 			continue;
 		if (g_trait[p] == TR_CAMPER && newStage && r > 0.0 && stage > 0)
 		{
@@ -1615,6 +1638,472 @@ stock bot_goals()
 		formatex(line, charsmax(line), "goal %d loot %.0f %.0f %.0f %d 40 60 80", p, o[0], o[1], o[2], best);
 		ls_comp_bots_hint(line);
 	}
+}
+
+
+/* =========================================================================
+ * Squads plans (the map's Tactics plans, side "squads": maps/<map>.lsp)
+ *
+ * A plan's groups are drops: where a squad lands (the first stop), its loot route and its
+ * rotations (the stops after). Each squad with bots takes a different group, picked by who its
+ * bots are: hunters the drop nearest the middle (a hot drop, or a group for=entry), campers the
+ * edge (for=anchor or lurk), looters the rest (for=support or any); the squad with the better
+ * players picks first. A squad a person is in picks with "let's do <group>" (or /drop <group>);
+ * "let's do <plan>" picks the plan for the next game. Once the fight's on its bots go stop to stop
+ * (a hold: that long, for=, 20 s if not said), and a stop outside the zone's next circle is
+ * skipped for the nearest one of the plan's that's inside. bot_ls_plans 0: never; 1: six games in
+ * ten; 2: every game. No plan for the map: as before.
+ * ========================================================================= */
+stock sq_value(const line[], const key[], out[], len)
+{
+	new pat[24];
+	formatex(pat, charsmax(pat), " %s=", key);
+	new at = containi(line, pat);
+	out[0] = 0;
+	if (at < 0)
+		return 0;
+	at += strlen(pat);
+	if (equal(key, "name"))
+	{
+		copy(out, len, line[at]);
+		trim(out);
+		return 1;
+	}
+	new i = 0;
+	while (line[at + i] && line[at + i] != ' ' && line[at + i] != 9 && i < len)
+	{
+		out[i] = line[at + i];
+		i++;
+	}
+	out[i] = 0;
+	return 1;
+}
+
+/* the map's squads plans, read fresh each game (the app may have changed them) */
+stock sq_load()
+{
+	g_sqPlans = 0;
+	g_sqGroups = 0;
+	g_sqStops = 0;
+	new path[96];
+	formatex(path, charsmax(path), "maps/%s.lsp", g_mapname);
+	new f = fopen(path, "rt");
+	if (!f)
+		return;
+	new line[256], word[16], val[48], bool:in = false;
+	while (!feof(f))
+	{
+		fgets(f, line, charsmax(line));
+		replace_all(line, charsmax(line), "^n", "");
+		replace_all(line, charsmax(line), "^r", "");
+		trim(line);
+		if (!line[0] || line[0] == '/' || line[0] == '#')
+			continue;
+		new rest[256];
+		strtok2(line, word, charsmax(word), rest, charsmax(rest), ' ', 1);
+		if (equali(word, "plan"))
+		{
+			in = false;
+			new side[16], tail[256];
+			strtok2(rest, side, charsmax(side), tail, charsmax(tail), ' ', 1);
+			copy(rest, charsmax(rest), tail);
+			if (!equali(side, "squads") || g_sqPlans >= SQ_PLANS)
+				continue;
+			/* (for a Battle Royale mode, or no modes said) */
+			new padded[260];
+			formatex(padded, charsmax(padded), " %s", rest);
+			if (sq_value(padded, "modes", val, charsmax(val)) && val[0] && containi(val, "br") < 0)
+				continue;
+			in = true;
+			sq_value(padded, "name", g_sqPlanName[g_sqPlans], 40);
+			sq_value(padded, "often", val, charsmax(val));
+			g_sqPlanOften[g_sqPlans] = equali(val, "never") ? 0 : equali(val, "rarely") ? 1 : equali(val, "often") ? 3 : 2;
+			g_sqPlanGroups[g_sqPlans][0] = g_sqGroups;
+			g_sqPlanGroups[g_sqPlans][1] = 0;
+			g_sqPlans++;
+		}
+		else if (!in)
+			continue;
+		else if (equali(word, "group") && g_sqPlanGroups[g_sqPlans - 1][1] < SQ_GROUPS && g_sqGroups < sizeof g_sqGroupName)
+		{
+			new padded[260];
+			formatex(padded, charsmax(padded), " %s", rest);
+			sq_value(padded, "name", g_sqGroupName[g_sqGroups], 40);
+			sq_value(padded, "for", g_sqGroupFor[g_sqGroups], 11);
+			g_sqGroupStops[g_sqGroups][0] = g_sqStops;
+			g_sqGroupStops[g_sqGroups][1] = 0;
+			g_sqPlanGroups[g_sqPlans - 1][1]++;
+			g_sqGroups++;
+		}
+		else if (equali(word, "stop") && g_sqPlanGroups[g_sqPlans - 1][1] > 0 && g_sqGroupStops[g_sqGroups - 1][1] < SQ_STOPS && g_sqStops < sizeof g_sqStop)
+		{
+			new x[16], y[16], z[16], t1[256], t2[256];
+			strtok2(rest, x, charsmax(x), t1, charsmax(t1), ' ', 1);
+			strtok2(t1, y, charsmax(y), t2, charsmax(t2), ' ', 1);
+			strtok2(t2, z, charsmax(z), rest, charsmax(rest), ' ', 1);
+			g_sqStop[g_sqStops][0] = str_to_float(x);
+			g_sqStop[g_sqStops][1] = str_to_float(y);
+			g_sqStop[g_sqStops][2] = str_to_float(z);
+			new padded[260];
+			formatex(padded, charsmax(padded), " %s", rest);
+			sq_value(padded, "do", val, charsmax(val));
+			g_sqStopDo[g_sqStops] = equali(val, "hold") ? 'h' : equali(val, "wait") ? 'w' : 'g';
+			sq_value(padded, "for", val, charsmax(val));
+			g_sqStopSecs[g_sqStops] = str_to_float(val);
+			g_sqGroupStops[g_sqGroups - 1][1]++;
+			g_sqStops++;
+		}
+	}
+	fclose(f);
+}
+
+stock sq_find_plan(const name[])
+{
+	for (new i = 0; i < g_sqPlans; i++)
+		if (equali(g_sqPlanName[i], name))
+			return i;
+	return -1;
+}
+
+/* the game's plan, and each squad with bots its own group */
+stock sq_start()
+{
+	g_sqPlan = -1;
+	arrayset(g_sqOf, -1, sizeof g_sqOf);
+	arrayset(g_sqOn, false, sizeof g_sqOn);
+	sq_load();
+	new mode = cvar_exists("bot_ls_plans") ? get_cvar_num("bot_ls_plans") : 1;
+	if (!g_sqPlans)
+		return;
+	if (g_sqWant[0])
+		g_sqPlan = sq_find_plan(g_sqWant);
+	g_sqWant[0] = 0;
+	if (g_sqPlan < 0)
+	{
+		if (mode <= 0 || (mode == 1 && random_num(1, 10) > 6))
+			return;
+		new total = 0;
+		for (new i = 0; i < g_sqPlans; i++)
+			total += g_sqPlanOften[i];
+		if (total <= 0)
+			return;
+		new r = random_num(1, total);
+		for (new i = 0; i < g_sqPlans && g_sqPlan < 0; i++)
+			if ((r -= g_sqPlanOften[i]) <= 0)
+				g_sqPlan = i;
+	}
+	new g0 = g_sqPlanGroups[g_sqPlan][0], gn = g_sqPlanGroups[g_sqPlan][1];
+	if (gn <= 0)
+	{
+		g_sqPlan = -1;
+		return;
+	}
+	new bool:taken[SQ_GROUPS];
+	/* (a person's pick first) */
+	for (new sq = 1; sq <= 32; sq++)
+		if (g_sqPick[sq] > 0 && g_sqPick[sq] <= gn && !taken[g_sqPick[sq] - 1] && ls_squad_count(sq) > 0)
+		{
+			g_sqOf[sq] = g_sqPick[sq] - 1;
+			taken[g_sqOf[sq]] = true;
+		}
+	/* the squads with bots, the better players first */
+	new order[33], Float:skill[33], n = 0, kind[33][3];
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || !is_user_bot(p))
+			continue;
+		new sq = ls_squad_get(p);
+		if (sq < 1 || sq > 32 || g_sqOf[sq] >= 0)
+			continue;
+		new bool:listed = false;
+		for (new k = 0; k < n; k++)
+			if (order[k] == sq)
+				listed = true;
+		if (!listed)
+		{
+			order[n] = sq;
+			skill[sq] = 0.0;
+			kind[sq][0] = kind[sq][1] = kind[sq][2] = 0;
+			n++;
+		}
+		new v = LibraryExists("gm_people", LibType_Library) ? people_get(p, "skill") : -1;
+		skill[sq] += float(v >= 0 ? v : 1) + random_float(0.0, 0.5);
+		kind[sq][g_trait[p]]++;
+	}
+	for (new a = 0; a < n; a++)
+		for (new b = a + 1; b < n; b++)
+			if (skill[order[b]] > skill[order[a]])
+			{
+				new t = order[a];
+				order[a] = order[b];
+				order[b] = t;
+			}
+	/* how near the middle each drop is (hunters go hot, campers to the edge) */
+	new Float:c[3], Float:r, closing;
+	ls_zone_next(0, c, r, closing);
+	for (new k = 0; k < n; k++)
+	{
+		new sq = order[k];
+		new trait = TR_LOOTER;
+		if (kind[sq][TR_HUNTER] > kind[sq][trait])
+			trait = TR_HUNTER;
+		if (kind[sq][TR_CAMPER] > kind[sq][trait])
+			trait = TR_CAMPER;
+		new best = -1, Float:bestScore = -999999.0;
+		for (new g = 0; g < gn; g++)
+		{
+			if (taken[g])
+				continue;
+			new gi = g0 + g;
+			new Float:score = random_float(0.0, 300.0);
+			new for_[12];
+			copy(for_, charsmax(for_), g_sqGroupFor[gi]);
+			if (g_sqGroupStops[gi][1] > 0)
+			{
+				new st = g_sqGroupStops[gi][0];
+				new Float:mid = floatsqroot((g_sqStop[st][0] - c[0]) * (g_sqStop[st][0] - c[0]) + (g_sqStop[st][1] - c[1]) * (g_sqStop[st][1] - c[1]));
+				score += (trait == TR_HUNTER ? -0.3 : trait == TR_CAMPER ? 0.3 : 0.0) * mid;
+			}
+			if ((trait == TR_HUNTER && equali(for_, "entry")) || (trait == TR_CAMPER && (equali(for_, "anchor") || equali(for_, "lurk")))
+				|| (trait == TR_LOOTER && (equali(for_, "support") || !for_[0] || equali(for_, "any"))))
+				score += 1500.0;
+			if (score > bestScore)
+			{
+				bestScore = score;
+				best = g;
+			}
+		}
+		if (best < 0)
+			break;
+		taken[best] = true;
+		g_sqOf[sq] = best;
+	}
+	new line[160];
+	formatex(line, charsmax(line), "Battle Royale squads plan ^"%s^":", g_sqPlanName[g_sqPlan]);
+	for (new sq = 1; sq <= 32; sq++)
+		if (g_sqOf[sq] >= 0)
+			format(line, charsmax(line), "%s %d=%s", line, sq, g_sqGroupName[g0 + g_sqOf[sq]]);
+	arrayset(g_sqPick, 0, sizeof g_sqPick);
+	log_amx("%s", line);
+	log_message("LS_PLAN squads plan=^"%s^" groups=%d squads=%d", g_sqPlanName[g_sqPlan], gn, n);
+}
+
+/* a stop of this game's plan for a squad (-1 none) */
+stock sq_stop(sq, k)
+{
+	if (g_sqPlan < 0 || sq < 1 || sq > 32 || g_sqOf[sq] < 0)
+		return -1;
+	new gi = g_sqPlanGroups[g_sqPlan][0] + g_sqOf[sq];
+	return (k < g_sqGroupStops[gi][1]) ? g_sqGroupStops[gi][0] + k : -1;
+}
+
+/* a bot's landing: its squad's drop, spread round it */
+stock sq_landing(id, Float:out[3])
+{
+	new st = sq_stop(ls_squad_get(id), 0);
+	if (st < 0)
+		return 0;
+	out[0] = g_sqStop[st][0] + random_float(-150.0, 150.0);
+	out[1] = g_sqStop[st][1] + random_float(-150.0, 150.0);
+	out[2] = g_sqStop[st][2];
+	return 1;
+}
+
+stock bool:sq_inside(const Float:o[3], const Float:c[3], Float:r)
+{
+	if (r <= 0.0)
+		return true;
+	return floatsqroot((o[0] - c[0]) * (o[0] - c[0]) + (o[1] - c[1]) * (o[1] - c[1])) < r - 150.0;
+}
+
+/* the bot's next stop from k on: the first inside the next circle; one outside is swapped for the
+   nearest of the plan's stops that's inside (-1: none left, it plays on as before) */
+stock sq_next(p, k, Float:to[3])
+{
+	new sq = ls_squad_get(p);
+	new Float:c[3], Float:r, closing;
+	ls_zone_next(0, c, r, closing);
+	while (k < SQ_STOPS)
+	{
+		new st = sq_stop(sq, k);
+		if (st < 0)
+			return -1;
+		if (sq_inside(g_sqStop[st], c, r))
+		{
+			to = g_sqStop[st];
+			return k;
+		}
+		new Float:me[3], best = -1, Float:bd = 999999.0;
+		pev(p, pev_origin, me);
+		new first = g_sqGroupStops[g_sqPlanGroups[g_sqPlan][0]][0];
+		new last = first;
+		for (new g = 0; g < g_sqPlanGroups[g_sqPlan][1]; g++)
+		{
+			new gi = g_sqPlanGroups[g_sqPlan][0] + g;
+			last = max(last, g_sqGroupStops[gi][0] + g_sqGroupStops[gi][1]);
+		}
+		for (new i = first; i < last; i++)
+		{
+			if (!sq_inside(g_sqStop[i], c, r))
+				continue;
+			new Float:d = get_distance_f(me, g_sqStop[i]);
+			if (d < bd)
+			{
+				bd = d;
+				best = i;
+			}
+		}
+		if (best >= 0)
+		{
+			to = g_sqStop[best];
+			log_message("LS_PLAN squads swap bot=%d stop=%d (outside the circle)", p, k);
+			return k;
+		}
+		k++;
+	}
+	return -1;
+}
+
+stock sq_send(p, const Float:to[3], secs)
+{
+	new line[128];
+	g_sqGo[p] = to;
+	g_sqSent[p] = get_gametime();
+	formatex(line, charsmax(line), "goal %d go_hold %.0f %.0f %.0f 0 45 %d 180", p, to[0] + random_float(-100.0, 100.0), to[1] + random_float(-100.0, 100.0), to[2], secs);
+	ls_comp_bots_hint(line);
+}
+
+/* each second in the fight: bots on a route go stop to stop */
+stock sq_tick()
+{
+	if (g_sqPlan < 0 || g_phase != PH_PLAY)
+		return;
+	new Float:now = get_gametime();
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_alive(p) || !is_user_bot(p))
+		{
+			g_sqOn[p] = false;
+			continue;
+		}
+		new sq = ls_squad_get(p);
+		if (sq < 1 || sq > 32 || g_sqOf[sq] < 0)
+			continue;
+		if (!g_sqOn[p])
+		{
+			/* (the fight's begun: from the stop after the drop) */
+			if (g_sqAt[p] < 0)
+				continue;
+			new Float:to[3];
+			g_sqAt[p] = sq_next(p, 1, to);
+			if (g_sqAt[p] < 0)
+				continue;
+			g_sqOn[p] = true;
+			g_sqHere[p] = 0.0;
+			g_sqLeft[p] = now;
+			sq_send(p, to, 60);
+			continue;
+		}
+		new Float:me[3];
+		pev(p, pev_origin, me);
+		new st = sq_stop(sq, g_sqAt[p]);
+		new Float:to[3];
+		/* (the circle moved on past where it's going: the next that's inside) */
+		new Float:c[3], Float:r, closing;
+		ls_zone_next(0, c, r, closing);
+		if (!sq_inside(g_sqGo[p], c, r))
+		{
+			g_sqAt[p] = sq_next(p, g_sqAt[p], to);
+			if (g_sqAt[p] < 0)
+			{
+				g_sqOn[p] = false;
+				continue;
+			}
+			g_sqHere[p] = 0.0;
+			sq_send(p, to, 60);
+			continue;
+		}
+		if (g_sqHere[p] <= 0.0)
+		{
+			if (get_distance_f(me, g_sqGo[p]) < 220.0)
+				g_sqHere[p] = now;
+			/* (a minute and not there: on to the next) */
+			else if (now - g_sqLeft[p] > 60.0)
+				g_sqHere[p] = now - 100.0;
+			else
+			{
+				if (now - g_sqSent[p] > 20.0)
+					sq_send(p, g_sqGo[p], 60);
+				continue;
+			}
+		}
+		new Float:stay = (st >= 0 && g_sqStopDo[st] != 'g') ? (g_sqStopSecs[st] > 0.0 ? g_sqStopSecs[st] : 20.0) : 4.0;
+		if (now - g_sqHere[p] < stay)
+			continue;
+		g_sqAt[p] = sq_next(p, g_sqAt[p] + 1, to);
+		if (g_sqAt[p] < 0)
+		{
+			g_sqOn[p] = false;
+			continue;
+		}
+		g_sqHere[p] = 0.0;
+		g_sqLeft[p] = now;
+		new hold = (sq_stop(sq, g_sqAt[p]) >= 0 && g_sqStopDo[sq_stop(sq, g_sqAt[p])] != 'g') ? 90 : 60;
+		sq_send(p, to, hold);
+	}
+}
+
+/* "let's do <group or plan>" or /drop <name>: a person's squad picks its drop, or the next game's plan */
+public cmd_say_sq(id)
+{
+	new msg[96];
+	read_args(msg, charsmax(msg));
+	remove_quotes(msg);
+	trim(msg);
+	new name[64];
+	if (equali(msg, "let's do ", 9) || equali(msg, "lets do ", 8))
+		copy(name, charsmax(name), msg[equali(msg, "let's do ", 9) ? 9 : 8]);
+	else if (equali(msg, "/drop ", 6))
+		copy(name, charsmax(name), msg[6]);
+	else
+		return PLUGIN_CONTINUE;
+	trim(name);
+	if (!name[0])
+		return PLUGIN_CONTINUE;
+	if (!g_sqPlans)
+		sq_load();
+	new sq = ls_squad_get(id);
+	/* a group of this game's plan (or the first plan's, before the game) */
+	new plan = g_sqPlan >= 0 ? g_sqPlan : (g_sqPlans ? 0 : -1);
+	if (plan >= 0 && sq >= 1 && sq <= 32)
+		for (new g = 0; g < g_sqPlanGroups[plan][1]; g++)
+			if (equali(g_sqGroupName[g_sqPlanGroups[plan][0] + g], name))
+			{
+				g_sqPick[sq] = g + 1;
+				/* (mid-game: the squad's bots take that route from here) */
+				if (g_sqPlan >= 0)
+				{
+					for (new o = 0; o <= 32; o++)
+						if (o != sq && g_sqOf[o] == g)
+							g_sqOf[o] = -1;
+					g_sqOf[sq] = g;
+					for (new p = 1; p <= MaxClients; p++)
+						if (is_user_alive(p) && is_user_bot(p) && ls_squad_get(p) == sq)
+						{
+							g_sqOn[p] = false;
+							g_sqAt[p] = 0;
+						}
+				}
+				ls_tell(id, print_team_default, "LS_TAG", "BR_SQUAD_DROP_PICKED", g_sqGroupName[g_sqPlanGroups[plan][0] + g]);
+				return PLUGIN_CONTINUE;
+			}
+	new pl = sq_find_plan(name);
+	if (pl >= 0)
+	{
+		copy(g_sqWant, charsmax(g_sqWant), g_sqPlanName[pl]);
+		ls_tell(id, print_team_default, "LS_TAG", "BR_SQUAD_PLAN_PICKED", g_sqPlanName[pl]);
+	}
+	return PLUGIN_CONTINUE;
 }
 
 /* =========================================================================
