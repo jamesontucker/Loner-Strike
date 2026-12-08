@@ -1022,3 +1022,21 @@ Nav made from the BSP: `scripts/nav/flood.py` (where a player's body gets) then 
 puts the other team at them. Put past the platforms, bots call the heli, ride it and press the NUKE: escaped once. Untouched:
 no escape in 5 rounds over three builds (3 on the last). Caught at the first ramp (player clip, one player wide), at the two
 platforms over the pit (they cross a few at a time) or short of the heli.
+
+Later the same night (brain 29f55d02): 3 escapes in 6 untouched rounds. What it took: humans walk through each other
+(`bot_ls_ze_pass`), a ferry boarded from its edge and left at the end further on, the escape's heli called by where it
+stands, steps and invisible walls on a path.
+
+## 2026-12-08: ze_armyescape_b10_v2 (GameBanana 98011, by Virtu-Z-; for testing, not shipped; never install its decals.wad)
+
+Nav from the BSP: `SOLID="*6 *53" OX=12 python3 scripts/nav/flood.py scripts/nav map.bsp` then `mknav.py` (the bridge's
+two breakables are floor; the grid shifted 12 so the barracks' crawl hole is on it; ladders and the swim through the
+pump room's water followed). Route: spawn, round the yard, up to the deck, down the ladder, the tunnels, the pump room's
+water, the barracks, the first hold (its button opens the way in 31 s and shuts the way behind in 15), the walkway, the
+bridge, the last bastion: its button shuts the bastion's door in 21 s and opens the nuke room in 65, whose button ends it.
+
+Brain: the end's switch behind a shut door has that door's opener pressed first (at the end's time); a switch that shuts
+the way behind the humans - a floor only a trigger breaks (a bridge), a door standing open (the start gate) - is pressed
+only once every living human is past it by the walk left and none is on it (`bot_ls_ze_shut`), never as an opener ahead.
+With humans strung out it seldom fires: the bridge was blown once with all over it. A door drawn hidden and flagged
+"starts open" (the nuke room) starts shut: told apart by where it stands.
