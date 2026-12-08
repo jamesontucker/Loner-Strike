@@ -13,7 +13,7 @@ def grow(q):
             if m[1] not in seen: seen.add(m[1]); q.append(m[1])
 M=[tuple(m) for m in M]; hard={a:[tuple(m) for m in v] for a,v in hard.items()}; easy={a:[tuple(m) for m in v] for a,v in easy.items()}
 kept=set(); seen|={i for i,c in enumerate(C) if i<8}
-E=[i for i,c in enumerate(C) if (c[0],c[1]) in ((700,1850),(2700,1900))]; seen|=set(E)
+E=[] if 'dw' not in sys.argv[2] else [i for i,c in enumerate(C) if (c[0],c[1]) in ((700,1850),(2700,1900))]; seen|=set(E)
 grow(list(seen))
 while True:
     new=[m for a in list(seen) for m in hard.get(a,()) if m[1] not in seen]
@@ -50,17 +50,17 @@ for i in order:
 # ramps: 1-cell-wide strips keep their own height (a link of 18 or less is walked)
 for a,b,k in M:
     p,q=area[a],area[b]
-    if p==q: continue
+    if p==q or k=='l': continue   # (ladders: the game links them itself)
     dx,dy=C[b][0]-C[a][0],C[b][1]-C[a][1]
     d=0 if dy<0 else 2 if dy>0 else 1 if dx>0 else 3
     A[p]['dirs'][d].add(q)
 # narrow ramps: walked down their middle (the brain's beam steering), nobody stopping on them
 for n,r in enumerate(A):
     x0,y0,x1,y1=r['box']
-    r['ramp']=min(x1-x0,y1-y0)<=25 and max(x1-x0,y1-y0)<=130 and sum(1 for d in r['dirs'] for q in d if 6<=abs(A[q]['z']-r['z'])<=20)>=2
+    r['ramp']=min(x1-x0,y1-y0)<=25 and max(x1-x0,y1-y0)<=25 and sum(1 for d in r['dirs'] for q in d if 6<=abs(A[q]['z']-r['z'])<=20)>=2
 print('ramp strips',[(tuple(round(v) for v in r['box']),round(r['z'])) for r in A if r['ramp']][:4],sum(r['ramp'] for r in A))
 # (out to the walls: a body's middle gets up to a cell further than the last spot)
-def none(x,y,z): return not any(abs(C[i][2]-z)<=40 for i in at.get((x,y),()))
+def none(x,y,z): return not any(C[i][2]-z<=40 for i in at.get((x,y),()))
 for r in A:
     x0,y0,x1,y1=r['box']; z=r['z']
     xs=[int(x0+12.5)+G*k for k in range(int((x1-x0)/G))]; ys=[int(y0+12.5)+G*k for k in range(int((y1-y0)/G))]
