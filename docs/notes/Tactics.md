@@ -47,7 +47,12 @@ Everything in brackets is optional; a plan from the mockup needs only `when`, `o
 | | on | `contact`: the throw is kept for the first sign of them (at a hold) |
 | | yaw | which way to look holding it (worked out when left out) |
 
-Groups set off so they reach their first plain `wait` together: the one with the shorter walk leaves later (up to 20 s). A group holding a stop takes a crossfire: each its own spot within 450 of the stop that sees the way in, 200+ apart and from different angles (the stop itself for the first when the stop has a `yaw`).
+Groups set off so they reach their first plain `wait` together: the one with the shorter walk leaves later (up to 20 s). A group holding a stop takes a crossfire: spots within 450 of the stop that see the way in, partners 200-400 apart,
+onto it from angles 30+ degrees apart and in each other's sight; the first there picks its spot together with one
+for its partner and keeps that for the next of its group; a holder for another group counts as a partner when the
+spot sees where he looks (the stop itself for the first when the stop has a `yaw`). Log: `LS_PLAN crossfire`.
+A stop a bot gets no nearer to in 15 s is given up by that bot that round (`skip ... (gave up on it)`); only one the
+nav has no way to, from where it stands or from its side's spawn, is passed over for the rest of the map.
 
 Timing the preview should match: a throw goes on arrival (1-2 s, standing), except a flash or HE at a plain
 `wait`, which goes when everyone's ready; a hold that isn't the last stop is 15 s unless `for` says; a meeting gives
