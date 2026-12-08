@@ -200,6 +200,7 @@ new Float:g_X0[MAX_AREAS], Float:g_Y0[MAX_AREAS], Float:g_X1[MAX_AREAS], Float:g
 new g_AdjFirst[MAX_AREAS + 1], g_Adj[MAX_ADJ], g_Deg[MAX_AREAS]
 new Float:g_DH[MAX_AREAS], Float:g_DZ[MAX_AREAS]     // walking distance from the builders' / zombies' spawn
 new bool:g_ZSide[MAX_AREAS]
+new Float:g_LastBlocks, Float:g_CandBlocks[MAX_CAND]           // the blocks a base needs, about
 new g_CornerWhy[5]                                     // (the debug log: room corners looked at, and why not)
 new bool:g_Trig[MAX_AREAS], bool:g_Lift[MAX_AREAS]                            // in a teleport or a push (a lift, a minigame's way in): no place for a base
 new g_Mark[MAX_AREAS], g_Stamp
@@ -602,6 +603,15 @@ way_step(const Float:from[3], const Float:to[3], Float:out[3])
 	new bool:fromIn = in_plot(k, from, 0.0), bool:toIn = in_plot(k, to, 0.0)
 	if (o < 0 || (fromIn && toIn))
 		return
+	// (a hard door: to where the way over it starts, round the plot - sb_enter does the rest)
+	if (toIn && sb_shown(k))
+	{
+		new Float:st[3]
+		sb_way_spot(g_S, st)
+		if (dist2d(from, st) > 40.0)
+			way_round(k, from, st, out)
+		return
+	}
 	new Float:mid = door_mid(), Float:doorIn[3], Float:doorOut[3]
 	op_point(o, mid, 36.0, doorIn)
 	op_point(o, mid, -88.0, doorOut)
@@ -1194,12 +1204,27 @@ bool:pocket_openings()
 // Whether the map's own wall stands right beyond a spot (the way out, d: 0 -x, 1 +x, 2 -y, 3 +y)
 bool:map_wall(const Float:at[3], d, Float:far)
 {
-	new Float:q[3], Float:f
+	new Float:q[3], Float:f, Float:p[3]
+	// (low and high: a wall all the way up, not a ledge or a beam)
+	for (new h = 0; h < 2; h++)
+	{
+		vec_copy(at, p)
+		p[2] += h ? 40.0 : -20.0
+		vec_copy(p, q)
+		q[d >> 1] += (d & 1) ? far : -far
+		engfunc(EngFunc_TraceLine, p, q, IGNORE_MONSTERS, 0, 0)
+		get_tr2(0, TR_flFraction, f)
+		if (f >= 1.0 || block_hit(0) || get_tr2(0, TR_pHit) > 0)
+			return false
+	}
+	// (and nowhere to walk beyond it)
 	vec_copy(at, q)
-	q[d >> 1] += (d & 1) ? far : -far
-	engfunc(EngFunc_TraceLine, at, q, IGNORE_MONSTERS, 0, 0)
-	get_tr2(0, TR_flFraction, f)
-	return f < 1.0 && !block_hit(0)
+	q[d >> 1] += (d & 1) ? far + 24.0 : -(far + 24.0)
+	q[2] -= 32.0
+	new a = botnav_area_at(q)
+	if (a >= 0 && a < g_AN && q[0] > g_X0[a] - 8.0 && q[0] < g_X1[a] + 8.0 && q[1] > g_Y0[a] - 8.0 && q[1] < g_Y1[a] + 8.0 && floatabs(g_Z[a] - q[2]) < 60.0)
+		return false
+	return true
 }
 
 // Area a's corners that are a room's corners (the map's walls on both sides): plots in them, two walls
@@ -1216,9 +1241,9 @@ corner_plots(a)
 		new Float:cx = sx > 0 ? g_X1[a] : g_X0[a], Float:cy = sy > 0 ? g_Y1[a] : g_Y0[a]
 		new Float:p[3], bool:ok = true
 		// (the map's wall all along both sides, a step beyond the mesh's edge)
-		for (new t = 0; t < 3 && ok; t++)
+		for (new t = 0; t < 5 && ok; t++)
 		{
-			new Float:along = 24.0 + t * (side - 48.0) * 0.5
+			new Float:along = 16.0 + t * (side - 32.0) * 0.25
 			p[0] = cx - sx * 16.0
 			p[1] = cy - sy * along
 			p[2] = g_Z[a] + 40.0
@@ -1316,6 +1341,7 @@ corner_plots(a)
 		g_TmpN = 1
 		g_Tmp[0] = a
 		keep_pocket(slot, score)
+		g_CandBlocks[slot] = side * 2.0 * WALL_TOP / block_face()
 		g_RegN[slot] = 0
 		g_Plot[slot] = true
 		vec_copy(c, g_Center[slot])
@@ -1440,6 +1466,7 @@ score_pocket(s, Float:size, Float:need)
 		return
 	g_Plot[slot] = false
 	keep_pocket(slot, score)
+	g_CandBlocks[slot] = g_LastBlocks
 }
 
 // The candidate slot for a base at c this good (-1: not good enough): the best few, each its own place
@@ -1528,6 +1555,7 @@ Float:pocket_score(Float:size, Float:need)
 	}
 	// (more blocks than the builders put in in a build time, from what this map's blocks are like)
 	new Float:blocks = wall * WALL_TOP / block_face()
+	g_LastBlocks = blocks
 	if (blocks > 12.0)
 		score += (blocks - 12.0) / 1.5
 	// (more wall than a box of about a dozen blocks closes: the walls come out thin or short)
@@ -2173,6 +2201,9 @@ start_build()
 				continue
 			// (a much worse place than the first: all of them build the one, as people crowd into the good base)
 			if (!g_Marked && g_CandScore[k] > floatmax(20.0, g_CandScore[g_Act[0]] + 6.0))
+				continue
+			// (nor when either needs more blocks than half the team puts in)
+			if (!g_Marked && (g_CandBlocks[k] > 4.0 * nb / 2 || g_CandBlocks[g_Act[0]] > 4.0 * nb / 2))
 				continue
 			if (g_Marked || (get_distance_f(g_Center[k], g_Center[g_Act[0]]) > 350.0 && gets_past(g_Act[0], k) && gets_past(k, g_Act[0])))
 				g_Act[g_ActN++] = k

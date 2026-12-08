@@ -3141,7 +3141,7 @@ hd_reserve()
 	blocks_off()
 	for (g_S = 0; g_S < g_ActN; g_S++)
 	{
-		if (sb_is(g_Act[g_S]) || g_Plot[g_Act[g_S]] || g_DoorOp[g_S] < 0)
+		if (sb_is(g_Act[g_S]) || g_DoorOp[g_S] < 0)
 			continue
 		hd_plan(g_S)
 		for (new t = 0; t < g_SbBN[SB_MAX + g_S]; t++)
@@ -3158,7 +3158,7 @@ hd_reserve()
 bool:hd_due(Float:now)
 {
 	new s = g_S, k = g_Act[s], i = SB_MAX + s, Float:left = g_BuildEnd - now
-	if (!get_pcvar_num(g_pHard) || k < 0 || sb_is(k) || g_Plot[k] || g_DoorOp[s] < 0 || left < 9.0 || left > 52.0)
+	if (!get_pcvar_num(g_pHard) || k < 0 || sb_is(k) || g_DoorOp[s] < 0 || left < 9.0 || left > 52.0)
 		return false
 	if (!g_HdTried[s])
 		return true
@@ -3347,7 +3347,7 @@ sb_check()
 		if (i < 0)
 		{
 			// (the bots' own: felt out from inside too, twice - the walls can be up and a corner open)
-			if (g_SfKind == SF_IDLE && !g_Plot[g_Act[s]] && g_BuildEnd - now < (g_SbLooks[s] ? 22.0 : 46.0) && g_SbLooks[s] < 2)
+			if (g_SfKind == SF_IDLE && g_BuildEnd - now < (g_SbLooks[s] ? 22.0 : 46.0) && g_SbLooks[s] < 2)
 			{
 				g_SbLooks[s]++
 				own_feel(s, SF_CHECK)
@@ -3472,7 +3472,7 @@ sb_report(const when[])
 		new i = sb_of(g_Act[s])
 		if (i < 0)
 		{
-			g_SbFinal[s] = equal(when, "prep") && !g_Plot[g_Act[s]]
+			g_SbFinal[s] = equal(when, "prep") != 0
 			any = any || g_SbFinal[s]
 			continue
 		}
