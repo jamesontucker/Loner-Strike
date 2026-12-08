@@ -86,6 +86,16 @@ new const CASUAL_PL[] = { PL_WALK, PL_RUN, PL_SPACE, PL_HOLDFIRE, PL_FREEFIRE, P
 // Team talk and what it comes to: "phrases>order", "=" for the whole clause
 new const SYNONYM[][] =
 {
+	"in trouble over here,in trouble here,get back over here,get back here>come here",
+	"cant get past you,let me past>get out of my way",
+	"camp right here,camp right there,camp this spot,park it,stay where you are,=dont go anywhere>hold here",
+	"move out together,stay together with me,lets move out>follow me",
+	"set the bomb,get the bomb planted,get it planted>plant the bomb",
+	"let me carry the bomb,let me carry it,ill take the bomb,ill carry the bomb>give me the bomb",
+	"stop holding,free to go,forget about that,=forget that,=as you were,dismissed>do your thing",
+	"youre in my way,you are in my way,youre blocking me>get out of my way",
+	"go on ahead,go ahead of me,walk in front of me>you go first",
+	"spot me a rifle,spot me a gun,can i have your gun,let me have your gun>drop me a gun",
 	"anchor,hold it down,hold it there,lock it down,stay and hold>hold here",
 	"=lurk,go lurk,you lurk,lurk around>flank",
 	"bait for me,draw them out,be the bait,go bait,bait them>lead the way",

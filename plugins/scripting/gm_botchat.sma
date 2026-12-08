@@ -454,6 +454,11 @@ new g_WarmedFor[33][400], g_WarmNext
 new g_HumanMsg[128]                 // what the person typed, as they typed it
 new g_LineLang                      // the language the line was said in (understand): 0 English
 new g_LastOrder[33][128], Float:g_LastOrderAt[33]
+// Whether a line is read strictly: the order model is there for what's said oddly, so anything doubtful is
+// left to it. Loose (the default) is for when nobody else will: a line the model isn't asked about, or that
+// it gave no answer to. gm_orders_strict 0 or 1 keeps it one way, for tests
+new bool:g_OrdersStrict, g_pStrict
+new g_ParseId                           // whose line is being read
 new g_HeardMsg[192]                 // the same as the rest reads it: lowercase, in English (understand, normalize)
 // (round 3) a line to a bot that was still answering someone: it waits for that bot (one per person)
 #define TASK_DEFER 8830
@@ -813,6 +818,7 @@ public plugin_init()
 	register_srvcmd("gm_botchat_langs", "cmd_langs")
 	// (testing only, the bot simulation: with 1, a bot can stand in for the person asking)
 	g_pAskTest = register_cvar("gm_botchat_test", "0")
+	g_pStrict = register_cvar("gm_orders_strict", "-1")
 	// the app sets it to "127.0.0.1:port" while its model is ready, "" when not
 	g_pAiUrl = get_cvar_pointer("gm_ai_url")
 	if (!g_pAiUrl)
@@ -900,6 +906,9 @@ public plugin_init()
 	g_Flags = TrieCreate()
 	g_PlaceAt = TrieCreate()
 	g_PlaceWord = TrieCreate()
+	places_load()
+	set_task(3.0, "task_places_sites")
+	register_srvcmd("gm_botchat_places", "cmd_places")
 	load_lines()
 }
 
@@ -5358,8 +5367,12 @@ public ev_location()
 		{
 			new Float:o[3]
 			pev(id, pev_origin, o)
-			TrieSetArray(g_PlaceAt, g_Place[id], o, 3)
-			place_words(g_Place[id])
+			// (the nav's own middle of it is better than its edge)
+			if (!TrieKeyExists(g_PlaceAt, g_Place[id]))
+			{
+				TrieSetArray(g_PlaceAt, g_Place[id], o, 3)
+				place_words(g_Place[id])
+			}
 			place_learned(g_Place[id], o)
 		}
 	}
@@ -8203,13 +8216,20 @@ bool:goto_target(const c[], &arg, place[], plen)
 		if (!k)
 			break
 		formatex(two, charsmax(two), "%s %s", prev, word)
+		// ("the back", not "go back")
+		new bool:plain = plain_word(word) && !equal(prev, "the") && !equal(prev, "to")
+		if ((prev[0] && place_alias(g_ParseId, two, place, plen)) || (k >= 3 && !plain && !(k == 5 && equal(word, "short") && word_in(c, "short on")) && place_alias(g_ParseId, word, place, plen)))
+		{
+			arg = SPOT_PLACE
+			return true
+		}
 		if (prev[0] && TrieKeyExists(g_PlaceAt, two))
 		{
 			copy(place, plen, two)
 			arg = SPOT_PLACE
 			return true
 		}
-		if (k >= 3 && TrieKeyExists(g_PlaceAt, word))
+		if (k >= 3 && !plain && TrieKeyExists(g_PlaceAt, word))
 		{
 			copy(place, plen, word)
 			arg = SPOT_PLACE
@@ -8217,7 +8237,7 @@ bool:goto_target(const c[], &arg, place[], plen)
 		}
 		// (a word only one place has: "long" for "long a", "tunnels" for "upper tunnels")
 		new full[32]
-		if (k >= 3 && TrieGetString(g_PlaceWord, word, full, charsmax(full)) && full[0])
+		if (k >= 3 && !plain && TrieGetString(g_PlaceWord, word, full, charsmax(full)) && full[0])
 		{
 			copy(place, plen, full)
 			arg = SPOT_PLACE
@@ -10116,13 +10136,14 @@ new const LEX_FILL[][] = {
 	"hey hideandseek his homie how hut i idiot idiots if ill im in into is it its just kinda kitchen ladder lads lets library like little lobby location lol loser losers made make makes",
 	"man market mate maybe me might more moron morons much my needs nevermind noob noobs of off oh ok okay on only onto or our own pal palace people pillar plat platform please pls plz",
 	"poor position probably quad quickly quit radio real really retard retards right roll roof sec second secret sewers she shit shop should silo sir skin skins so some somebody someone",
-	"soon sort spot squeaky stairwell still street sweetheart t team than thank thanks the their theres these they thing things think those to today too truck u uh um updown us van",
+	"soon sort spot squeaky stairwell still street sweetheart t team than thank thanks the their theres these they thing things think those to today too truck u uh um updown wheres whats whos guy us van",
 	"vents very wanna wants was we well were which who why will would xbox y ya yall yard yeah yes yo you your youre yours yourself",
 	"away along across against somewhere anywhere everywhere everything anything whatever whenever wherever anymore enough us straight round make sure show each beside under inside outside",
 	"top bottom big whole entire actually basically instead almost ever myself possible immediately asap super job favor chance mind able good fine gotta lemme em till gonna wont yourselves",
 	"ourselves themselves same another extra best most least many few lot lots bunch every once twice last first second third start starting begin keep keeps try trying remember noise scoot" }
 
 new Trie:g_Lex
+new bool:g_ExplThing                      // ... and whether it's to do with something that isn't an order's ("drop the act")
 new g_ExplUsed, g_ExplAll                 // the last line read: meaningful words its orders explain, and all of them
 
 lex_load()
@@ -10156,6 +10177,8 @@ words_explained(const c[], &used, &total)
 {
 	lex_load()
 	used = total = 0
+	g_ExplThing = false
+	new last[24], prev[24]
 	new word[24], kind, parts[4][24], full[4]
 	for (new i = 0; c[i]; )
 	{
@@ -10171,6 +10194,8 @@ words_explained(const c[], &used, &total)
 		word[k] = 0
 		if (!k)
 			break
+		copy(prev, charsmax(prev), last)
+		copy(last, charsmax(last), word)
 		if (!TrieGetCell(g_Lex, word, kind))
 			kind = 0
 		// (shoots, jumped)
@@ -10189,6 +10214,7 @@ words_explained(const c[], &used, &total)
 			used++
 			continue
 		}
+		new had = used
 		for (new b = 1; b <= MaxClients; b++)
 		{
 			if (!is_user_connected(b))
@@ -10203,7 +10229,19 @@ words_explained(const c[], &used, &total)
 				break
 			}
 		}
+		static const OF[][] = { "the", "a", "an", "your", "my", "his", "some" }
+		for (new o = 0; o < sizeof OF && had == used; o++)
+			if (equal(prev, OF[o]))
+				g_ExplThing = true
 	}
+}
+
+// Said to do it to something no order's about
+bool:strange_thing(const c[])
+{
+	new used, total
+	words_explained(c, used, total)
+	return g_ExplThing
 }
 
 // Every word of it
@@ -10223,10 +10261,12 @@ bool:all_but(const c[])
 }
 
 // Enough of it: two thirds (half of a very short one)
-bool:mostly_order(const c[])
+bool:mostly_order(const c[], loose = 2)
 {
 	new used, total
 	words_explained(c, used, total)
+	if (!read_strict())
+		return total < 2 || used * loose >= total
 	return total < 2 || (total == 2 ? used >= 1 : used * 3 >= total * 2)
 }
 
@@ -10244,6 +10284,8 @@ public api_explained(&used, &total)
 // it's for, or what they need
 bool:told_not_asked(const c[])
 {
+	if (phrase_is(c, "as you were") || word_in(c, "in trouble") || word_in(c, "past you") || word_in(c, "would be nice") || word_in(c, "would be great") || word_in(c, "would be good") || word_in(c, "ill take the bomb") || word_in(c, "ill carry the bomb") || word_in(c, "let me carry") || word_in(c, "can i have your"))
+		return false
 	// anywhere in it
 	static const ANY[][] = { "should have been", "should have gone", "should have come", "should have held", "should have done", "could have", "would have", "shouldve", "couldve", "wouldve", "should of", "could of", "would of", "used to", "supposed to", "would be", "always", "usually", "every round",
 		"every time", "he goes", "she goes", "they say", "says", "yelled", "types", "typed", "im like", "was like", "keeps", "refuse", "wont", "not going", "not gonna", "no way", "cant even", "want me to", "kidding", "the gun much", "that by", "on point", "come again", "rather", "i were", "twitter", "youtube",
@@ -10251,7 +10293,7 @@ bool:told_not_asked(const c[])
 	if (any_in(c, ANY, sizeof ANY))
 		return true
 	// in the line it's part of
-	static const LINE[][] = { "no way", "good girl", "good boy", "good dog", "genius", "brb", "dinner", "the phone", "he said", "she said", "they said", "yelled", "he goes", "he says", "she says", "like they say", "my mom", "my dad", "my wife", "my girlfriend", "my kid", "my kids" }
+	static const LINE[][] = { "no way", "wait for it", "good girl", "good boy", "good dog", "genius", "brb", "dinner", "the phone", "he said", "she said", "they said", "yelled", "he goes", "he says", "she says", "like they say", "my mom", "my dad", "my wife", "my girlfriend", "my kid", "my kids" }
 	if (any_in(g_ParseMsg, LINE, sizeof LINE))
 		return true
 	new lead[16]
@@ -10259,8 +10301,6 @@ bool:told_not_asked(const c[])
 	replace(lead, charsmax(lead), ",", "")
 	if ((equal(lead, "sure") || equal(lead, "yeah") || equal(lead, "yep") || equal(lead, "wow") || equal(lead, "great") || equal(lead, "brilliant") || equal(lead, "oh")) && (word_in(g_ParseMsg, "again") || word_in(g_ParseMsg, "oh sure") || word_in(g_ParseMsg, "oh great") || word_in(g_ParseMsg, "oh yeah") || word_in(g_ParseMsg, "oh wow")))
 		return true
-	if (phrase_is(c, "as you were"))
-		return false
 	// "was", "were" and the like: how something is or was
 	static const IS[][] = { "was", "were", "wasnt", "werent", "is so", "is the", "is a", "are so", "are the", "is always", "makes", "helps", "would" }
 	new w[8][16], n, i
@@ -10307,7 +10347,7 @@ bool:told_not_asked(const c[])
 		return true
 	// what somebody else does or is
 	static const THEM[][] = { "he", "hes", "hed", "she", "they", "theyre", "theyll", "it", "its", "thats", "that", "this", "theres", "there", "his", "her", "their", "my", "some", "which", "whoever", "people", "every", "in", "at", "back", "when", "if", "since", "first", "im", "id", "ive", "ill", "youre", "youve", "youd",
-		"should", "did", "didnt", "does", "doesnt", "do", "are", "arent", "is", "isnt", "was", "were", "has", "had", "am", "who", "whos", "what", "whats", "where", "wheres", "why", "how", "hows", "which", "love", "thanks", "thank", "gonna", "going", "trying", "lost", "whose", "let", "nobody", "noone", "none", "such", "an", "good", "bad", "insane", "sick", "great", "awesome", "terrible", "nice", "best", "worst", "cool", "another", "amazing", "pretty", "clean", "sounds" }
+		"should", "did", "didnt", "does", "doesnt", "do", "are", "arent", "is", "isnt", "was", "were", "has", "had", "am", "who", "whos", "what", "whats", "where", "wheres", "why", "how", "hows", "which", "love", "thanks", "thank", "gonna", "going", "trying", "lost", "whose", "let", "nobody", "noone", "none", "such", "an", "good", "bad", "insane", "sick", "great", "awesome", "terrible", "nice", "holds", "rushes", "goes", "comes", "sits", "waits", "camps", "jumps", "pushes", "best", "worst", "cool", "another", "amazing", "pretty", "clean", "sounds" }
 	new bool:them
 	for (new k = 0; k < sizeof THEM && !them; k++)
 		them = bool:equal(w[s], THEM[k])
@@ -10330,7 +10370,7 @@ bool:told_not_asked(const c[])
 			return false
 		if (equal(w[s], "nobody") && (equal(second, "move") || equal(second, "shoot") || equal(second, "push") || equal(second, "peek") || equal(second, "plant")))
 			return false
-		if (equal(w[s], "youre") && (word_in(c, "with me") || word_in(c, "on me")))
+		if (equal(w[s], "youre") && (word_in(c, "with me") || word_in(c, "on me") || word_in(c, "way") || word_in(c, "blocking") || word_in(c, "free to go")))
 			return false
 		if (equal(w[s], "let") && equal(second, "us"))
 			return false
@@ -10413,6 +10453,105 @@ bool:needs_all(it)
 	return it == I_UTIL || it == I_COME || it == I_HOLD || it == I_DROP || it == I_FOLLOW || it == I_JUMP || it == I_SPRAY || it == I_RELEASE || it == I_SHOOT || it == I_PLAY || it == I_GOTO || it == I_DOIT || it == I_GIVEBOMB || it == I_PLANT
 }
 
+// Whether a word on its own is for the bots: nobody else is on their team, or they were just talking to one
+bool:talking_to_bots(id)
+{
+	new Float:now = get_gametime()
+	if ((g_ThreadBot[id] && now - g_ThreadAt[id] < 20.0) || (g_AskBot[id] && now - g_AskAt[id] < 20.0))
+		return true
+	for (new i = 1; i <= MaxClients; i++)
+		if (i != id && is_user_connected(i) && !is_user_bot(i) && !is_user_hltv(i) && get_user_team(i) == get_user_team(id))
+			return false
+	return true
+}
+
+bool:read_strict()
+{
+	new f = get_pcvar_num(g_pStrict)
+	return f >= 0 ? f > 0 : g_OrdersStrict
+}
+
+// Where the order starts in "im low cover me", "i got the bomb follow me", "theyre b go a": the verb, not
+// one that's part of what they say ("im about to push"), and all of it from there an order (0: none)
+order_after(const c[])
+{
+	static const LEADS[][] = { "i", "im", "ill", "ive", "theyre", "theres", "hes", "were", "its" }
+	static const VERB[][] = { "follow", "come", "go", "rush", "flash", "smoke", "buy", "drop", "throw", "hold", "wait", "plant", "cover", "watch", "stay", "push", "help", "give", "stop", "get" }
+	static const NOT[][] = { "to", "i", "ill", "im", "he", "she", "they", "we", "and", "gonna", "going", "have", "a", "the", "my", "your", "dont", "not", "cant", "will", "would", "could", "should", "always", "never", "just", "like", "goes", "said", "says", "first", "go", "was", "be", "that", "this", "his", "their", "no", "some", "of", "with", "wanna", "will", "did", "didnt", "lets", "let", "then", "ever", "gotta" }
+	new lead[16], bool:ok
+	copyc(lead, charsmax(lead), c, ' ')
+	replace(lead, charsmax(lead), "'", "")
+	for (new i = 0; i < sizeof LEADS; i++)
+		if (equal(lead, LEADS[i]))
+			ok = true
+	if (!ok)
+		return 0
+	for (new i = 3; c[i]; i++)
+	{
+		if (c[i - 1] != ' ')
+			continue
+		new v
+		for (v = 0; v < sizeof VERB; v++)
+			if (equal(c[i], VERB[v], strlen(VERB[v])) && c[i + strlen(VERB[v])] == ' ')
+				break
+		if (v == sizeof VERB)
+			continue
+		new prev[24], s = i - 1
+		while (s > 0 && c[s - 1] != ' ')
+			s--
+		copy(prev, min(i - 1 - s, charsmax(prev)), c[s])
+		replace(prev, charsmax(prev), "'", "")
+		for (new k = 0; k < sizeof NOT; k++)
+			if (equal(prev, NOT[k]))
+				return 0
+		return all_order(c[i]) && count_words(c[i]) >= 2 ? i : 0
+	}
+	return 0
+}
+
+// A plan or a split, as the order it is
+bool:plan_said(const c[], out[], len)
+{
+	static const WE[][] = { "we're ", "we re ", "we are " , "were " }
+	static const GO[][] = { "going ", "hitting ", "taking ", "rushing ", "pushing ", "doing ", "heading to ", "attacking " }
+	if (contain(c, "?") == -1 && !word_in(c, "not") && !word_in(c, "when") && !word_in(c, "to"))
+		for (new i = 0; i < sizeof WE; i++)
+			if (equal(c, WE[i], strlen(WE[i])))
+				for (new k = 0; k < sizeof GO; k++)
+					if (equal(c[strlen(WE[i])], GO[k], strlen(GO[k])))
+					{
+						formatex(out, len, "lets go %s", c[strlen(WE[i]) + strlen(GO[k])])
+						return true
+					}
+	// ("take them b", "all five b", "you two take mid", "can we get one guy b", "gimme two on a")
+	static const LEAD[][] = { "all five ", "all 5 ", "all four ", "take em ", "take them ", "you two take ", "you 2 take ", "can we get one guy on ", "can we get one guy ", "can we get one ", "can we get two on ", "can we get two ", "gimme two on ", "gimme one on ", "give me two on ", "give me one on ", "i need two on ", "i need one on ", "lets get two on " }
+	static const AS[][] = { "everyone go ", "everyone go ", "everyone go ", "lets go ", "lets go ", "two of you go ", "two of you go ", "one of you go ", "one of you go ", "one of you go ", "two of you go ", "two of you go ", "two of you go ", "one of you go ", "two of you go ", "one of you go ", "two of you go ", "one of you go ", "two of you go " }
+	for (new i = 0; i < sizeof LEAD; i++)
+		if (equal(c, LEAD[i], strlen(LEAD[i])) && (equal(c[strlen(LEAD[i])], "a", 1) || equal(c[strlen(LEAD[i])], "b", 1) || equal(c[strlen(LEAD[i])], "mid", 3) || equal(c[strlen(LEAD[i])], "long", 4) || equal(c[strlen(LEAD[i])], "short", 5)) && count_words(c[strlen(LEAD[i])]) <= 2)
+		{
+			formatex(out, len, "%s%s", AS[i], c[strlen(LEAD[i])])
+			return true
+		}
+	static const NUM[][] = { "one", "two", "three", "four", "1", "2", "3", "4" }
+	new from = equal(c, "send ", 5) ? 5 : 0, to = contain(c, " to ")
+	if (to < 0 || word_in(c, "they") || word_in(c, "down to"))
+		return false
+	for (new i = 0; i < sizeof NUM; i++)
+	{
+		new l = strlen(NUM[i])
+		if (!equal(c[from], NUM[i], l) || c[from + l] != ' ')
+			continue
+		new mid[32]
+		copy(mid, min(max(to - from - l, 0), charsmax(mid)), c[from + l])
+		trim(mid)
+		if (mid[0] && !equal(mid, "guys") && !equal(mid, "men") && !equal(mid, "man") && !equal(mid, "of you") && !equal(mid, "people") && !equal(mid, "bots"))
+			return false
+		formatex(out, len, "%s of you go %s", NUM[i], c[to + 4])
+		return true
+	}
+	return false
+}
+
 // A clause as an order or a question, when it's mostly that. What's said in another language is put in
 // English only where it's known, so it isn't measured
 clause_intent(id, const c[], &arg, place[], plen)
@@ -10422,9 +10561,23 @@ clause_intent(id, const c[], &arg, place[], plen)
 	if (!g_LineLang)
 		for (new i = 0; i < sizeof WHY; i++)
 			if (equal(c, WHY[i], strlen(WHY[i])))
-				return clause_intent(id, c[strlen(WHY[i])], arg, place, plen)
+			{
+				new asked[128]
+				formatex(asked, charsmax(asked), "%s%s", contain(WHY[i], " we ") != -1 ? "lets " : "", c[strlen(WHY[i])])
+				return clause_intent(id, asked, arg, place, plen)
+			}
+	// ("were going b", "we are hitting a": all of them; "send two to a", "two guys to b": so many)
+	new again[128]
+	if (!g_LineLang && plan_said(c, again, charsmax(again)))
+		return clause_intent(id, again, arg, place, plen)
 	new it = clause_read(id, c, arg, place, plen)
-	if (it && !g_LineLang && could_be_told(it, arg, c) && (told_not_asked(c) || (needs_all(it) && !all_but(c))))
+	if (it && !g_LineLang && could_be_told(it, arg, c) && !read_strict() && told_not_asked(c))
+	{
+		new tail = order_after(c)
+		if (tail > 0)
+			return clause_intent(id, c[tail], arg, place, plen)
+	}
+	if (it && !g_LineLang && could_be_told(it, arg, c) && (told_not_asked(c) || (read_strict() ? needs_all(it) && !all_but(c) : strange_thing(c))))
 	{
 		arg = 0
 		place[0] = 0
@@ -10443,7 +10596,7 @@ clause_intent(id, const c[], &arg, place[], plen)
 		place[0] = 0
 		return I_NONE
 	}
-	if (!it || g_LineLang || it == I_ROAST || it == I_PRAISE || it == I_KYS || (it == I_PLAY && arg == PL_SAY) || (it == I_HOLD && word_in(c, "hold the") ? all_order(c) : mostly_order(c)))
+	if (!it || g_LineLang || it == I_ROAST || it == I_PRAISE || it == I_KYS || (it == I_PLAY && arg == PL_SAY) || (it == I_HOLD && word_in(c, "hold the") ? all_order(c) : mostly_order(c, needs_all(it) ? 2 : 3)))
 		return it
 	arg = 0
 	place[0] = 0
@@ -11211,6 +11364,7 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 {
 	new rest[160], clause[128], n, pending[4], npending, bool:crowd[3], words[3], clauses, bool:inter
 	copy(rest, charsmax(rest), msg)
+	g_ParseId = id
 	copy(g_ParseMsg, charsmax(g_ParseMsg), msg)
 	{
 		new u
@@ -11361,7 +11515,7 @@ parse_intents(id, const msg[], list[3], args[3], places[3][32], targets[3][4], n
 	// what goes together is one order
 	// ("wait, what?", "hold up, thats illegal": not told to wait)
 	// (and on its own "hold up", "flash!", "come" is only an order to a bot they're talking to)
-	if (n == 1 && clauses == 1 && !ntargets[0] && !crowd[0] && !g_LineLang && (g_LastOrderAt[id] <= 0.0 || get_gametime() - g_LastOrderAt[id] > 8.0))
+	if (n == 1 && clauses == 1 && !ntargets[0] && !crowd[0] && !g_LineLang && (g_LastOrderAt[id] <= 0.0 || get_gametime() - g_LastOrderAt[id] > 8.0) && (read_strict() || !talking_to_bots(id)))
 	{
 		static const WEAK[][] = { "hold on", "hold up", "hang on", "wait a minute", "wait a sec", "wait a second", "hold up a minute", "hold on a minute", "hold on a second", "hold on a sec", "wait", "wait wait", "hold", "come", "flash", "smoke", "nade" }
 		for (new k = 0; k < sizeof WEAK; k++)
@@ -21273,6 +21427,7 @@ public cmd_filter()
 //  - distress: "i want to die" is someone down, "kys noob" isn't; nothing unkind at them
 //  - how lines to the lobby, bait and personal questions are read
 #include <gm_botchat_casual>
+#include <gm_botchat_places>
 #include <gm_botchat_banter>
 
 // gm_botchat_parse "<line>": how a line said by voice is read (the orders' numbers, what and who for)
@@ -21299,6 +21454,8 @@ public cmd_parse()
 				add(out, charsmax(out), fmt("(when %d %s)", kind, where))
 		}
 	}
+	if (read_argc() > 1 && get_pcvar_num(g_pAskTest) >= 2)
+		server_print("[bc] read %s", read_strict() ? "strict" : "loose")
 	server_print("[bc] parse ^"%s^"%s", m, out[0] ? out : " none")
 	return PLUGIN_HANDLED
 }

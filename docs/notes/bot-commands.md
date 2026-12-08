@@ -14,9 +14,11 @@ politeness and articles, then by verb and object; wording, plurals and word orde
 - **The radio menu** is read as the same orders (cover me, hold this position, wait for my go, go go go...).
 - **Again**: "come on", "again" within 20 seconds repeats the last order.
 - **Split**: "split up", "split up, 2 a 2 b" sends some to each site ("2 a 2 b" alone is a callout).
+- **Strict or loose**: `g_OrdersStrict` (false by default). Loose is for lines no order model is asked about or answers; strict leaves anything doubtful to it. `gm_orders_strict` 0 or 1 forces one for tests, -1 follows the global; `gm_botchat_parse` with `gm_botchat_test 2` prints which.
+- **Places**: the bot nav's place names, from the start of the map (so the Callouts tool's too), and what people call them (`gm_botchat_places.inc`): "tunnels" is the nearer of the upper and lower. `gm_botchat_places` lists them.
 - **Mostly an order**: a clause counts only if two thirds of its meaningful words are an order's, a place or a name. `api_explained(&used, &total)` says how much of the last line its orders explained: ask the model about the rest when used < total.
 - **Two grenades**: "someone flash and someone smoke mid" is two bots.
-- **Told, not asked**: no order is taken from a clause about somebody else, the past, the speaker's own plans, a question ("should we go b?") or sarcasm. A lone "wait", "hold", "come", "flash" or "hold on" counts only with a name or within 8 seconds of another order.
+- **Told, not asked**: no order is taken from a clause about somebody else, the past, the speaker's own plans, a question ("should we go b?") or sarcasm. A lone "wait", "hold", "come", "flash" or "hold on" counts only with a name or within 8 seconds of another order (loose: also when talking to a bot, or with no other person on the team).
 - Not orders: "ill go b", "i got flashed", "nice flash", "who threw that", "dont ...".
 
 To see how a line is read: `gm_botchat_parse "<line>"` in the server console.
