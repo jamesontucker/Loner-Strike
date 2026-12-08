@@ -24,6 +24,7 @@
 //#define CHRISTMAS_ADDON
 #define SCHROOM_ADDON
 
+#include "TURBObasebuilder/passwords.inl"
 #include "TURBObasebuilder/vars.inl"
 #include "TURBObasebuilder/stocks.inl"
 #include "TURBObasebuilder/tutor.inl"
@@ -1114,6 +1115,7 @@ public client_connect(id){
 	addToReconnect(id, 0);
 	
 	copy(userPassword[id], sizeof(userPassword[]) - 1, "_");
+	userPasswordSave[id] = false;
 	
 	userLoadVault[id]		= 	false;
 	userNugget[id] 			= 	0;

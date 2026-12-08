@@ -168,7 +168,167 @@ public plugin_init_sql(){
 	SQL_FreeHandle(query);
 	
 	sqlConnected = true;
+	
+	passwordConvert = passwordsReady(db);
+	if(passwordConvert) set_task(10.0, "convertNext");
+}
 
+// The rows whose password is still plain (as pwRead sees it)
+new const PW_PLAIN[] = "LENGTH(REPLACE(`pass`, ' ', '')) > 1 AND NOT (LENGTH(`pass`) > 11 AND SUBSTR(`pass`, 1, 1) = '$')";
+
+// One statement on the open connection. With number, the first number it answers.
+stock bool:sqlRun(const text[], &number = 0, bool:read = false){
+	
+	new Handle:query = SQL_PrepareQuery(connection, "%s", text);
+	new bool:ok = bool:SQL_Execute(query);
+	
+	if(ok && read){
+		if(SQL_NumResults(query)) number = SQL_ReadResult(query, 0);
+		else ok = false;
+	}
+	SQL_FreeHandle(query);
+	return ok;
+}
+// Plain passwords are only converted once the database from before has been copied (once: the owner can delete it).
+// Until then they keep working as they are.
+stock bool:passwordsReady(const db[]){
+	
+	// 0: nothing done, 1: backed up, 2: backed up, all converted and cleaned up
+	new version, number, text[256];
+	
+	if(!sqlRun("PRAGMA user_version", version, true)) return false;
+	if(version > 1) return true;
+	
+	formatex(text, charsmax(text), "SELECT COUNT(*) FROM `players` WHERE %s", PW_PLAIN);
+	if(!sqlRun(text, number, true)) return false;
+	if(!number && !version) return true;
+	if(number && version) return true;
+	
+	new folder[96], from[192], copied[192], temp[192];
+	get_localinfo("amxx_datadir", folder, charsmax(folder));
+	formatex(from, charsmax(from), "%s/sqlite3/%s.sq3", folder, db);
+	
+	// the last one is converted: the old ones that are left in the file's unused space go too
+	// (here, at the map's start, where nobody waits for it; not on a file big enough to take a while)
+	if(version){
+		if(file_size(from) > 16 * 1024 * 1024) log_amx("All passwords are hashed, but %s is too big to clean up by itself: run VACUUM on it once", from);
+		else if(!sqlRun("VACUUM")) return true;
+		sqlRun("PRAGMA user_version = 2");
+		return true;
+	}
+	// (two dots in the name: the engine doesn't send such a file to players)
+	formatex(copied, charsmax(copied), "%s.before-hashing.bak", from);
+	formatex(temp, charsmax(temp), "%s.tmp", copied);
+	
+	if(!file_exists(copied)){
+		
+		// nothing writes to the database while it's copied
+		if(!sqlRun("BEGIN IMMEDIATE")) return false;
+		new bool:ok = copyChecked(from, temp);
+		sqlRun("COMMIT");
+		
+		if(ok) rename_file(temp, copied, 1);
+		if(!ok || !file_exists(copied)){
+			if(file_exists(temp)) delete_file(temp);
+			log_amx("The database couldn't be backed up (%s): saved passwords stay as they are for now", copied);
+			return false;
+		}
+		log_amx("Account passwords are stored hashed from now on. The database from before is kept in %s: it still has the old passwords, so delete it once players can log in", copied);
+	}
+	sqlRun("PRAGMA user_version = 1");
+	return true;
+}
+// Copies a file, and reads both back to see they're the same
+stock bool:copyChecked(const from[], const to[]){
+	
+	static data[1024], other[1024];
+	new amount, bool:ok = true, total;
+	
+	new fileFrom = fopen(from, "rb");
+	if(!fileFrom) return false;
+	
+	new fileTo = fopen(to, "wb");
+	if(!fileTo){
+		fclose(fileFrom);
+		return false;
+	}
+	SetFilePermissions(to, FPERM_U_READ | FPERM_U_WRITE);
+	
+	while((amount = fread_blocks(fileFrom, data, sizeof(data), BLOCK_CHAR)) > 0)
+		fwrite_blocks(fileTo, data, amount, BLOCK_CHAR);
+	
+	fclose(fileFrom);
+	fclose(fileTo);
+	
+	fileFrom = fopen(from, "rb");
+	fileTo = fopen(to, "rb");
+	
+	if(!fileFrom || !fileTo) ok = false;
+	
+	while(ok){
+		amount = fread_blocks(fileFrom, data, sizeof(data), BLOCK_CHAR);
+		if(fread_blocks(fileTo, other, sizeof(other), BLOCK_CHAR) != amount) ok = false;
+		if(amount <= 0) break;
+		
+		for(new i = 0; i < amount && ok; i++)
+			if(data[i] != other[i]) ok = false;
+		total += amount;
+	}
+	if(fileFrom) fclose(fileFrom);
+	if(fileTo) fclose(fileTo);
+	
+	return ok && total > 0;
+}
+// A plain password from before becomes a hash, if the saved one is still that. If it doesn't work out
+// the plain one still works, and it's tried again the next time the account loads.
+stock convertPassword(id, const saved[]){
+	
+	if(!passwordConvert) return;
+	
+	new hash[PW_SIZE];
+	if(!pwMake(userPassword[id], hash, charsmax(hash))) return;
+	
+	saveConverted(userSqlId[id], saved, hash);
+	copy(userPassword[id], charsmax(userPassword[]), hash);
+}
+stock saveConverted(sqlId, const saved[], const hash[]){
+	
+	new queryData[640], safeSaved[257];
+	sqlQuote(saved, safeSaved, charsmax(safeSaved));
+	
+	// (secure_delete: the old one isn't left in the file's unused space)
+	formatex(queryData, charsmax(queryData), "PRAGMA secure_delete = ON; UPDATE `players` SET `pass`='%s' WHERE `idplayer`='%d' AND `pass`='%s'", hash, sqlId, safeSaved);
+	SQL_ThreadQuery(sql, "saveStatsHandlerSql", queryData);
+}
+// The accounts nobody loads: one every 2 seconds, once through the table a map. What's left waits for the next.
+new convertLast;
+
+public convertNext(){
+	
+	if(!sqlConnected) return;
+	
+	new queryData[320];
+	formatex(queryData, charsmax(queryData), "SELECT `idplayer`, `name`, `pass` FROM `players` WHERE `idplayer` > %d AND %s ORDER BY `idplayer` LIMIT 1", convertLast, PW_PLAIN);
+	SQL_ThreadQuery(sql, "convertNext_2", queryData);
+}
+public convertNext_2(failState, Handle:query, error[], errorNum, data[], dataSize){
+	
+	if(failState || !sqlConnected || !SQL_NumResults(query)) return;
+	
+	new saved[128], name[64], password[PW_SIZE], hash[PW_SIZE];
+	
+	convertLast = SQL_ReadResult(query, 0);
+	SQL_ReadResult(query, 1, name, charsmax(name));
+	SQL_ReadResult(query, 2, saved, charsmax(saved));
+	
+	set_task(2.0, "convertNext");
+	
+	// (someone here: their own load sees to it)
+	for(new i = 1; i < maxPlayers; i++)
+		if((is_user_connected(i) || is_user_connecting(i)) && equal(userName[i], name)) return;
+	
+	if(pwRead(saved, password, charsmax(password)) && pwMake(password, hash, charsmax(hash)))
+		saveConverted(convertLast, saved, hash);
 }
 public loadStatsSql(id, typeLoad){
 	
@@ -337,13 +497,14 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 	
 				userTime[id] = playedTime(id);
 				
-				new szPassword[12];
+				new szPassword[128], bool:plain;
 				new szDate[33];
 				
 				userSqlId[id]	=	SQL_ReadResult(query, 0);
 				
 				SQL_ReadResult(query, 2, szPassword, sizeof(szPassword)-1);
-				replace_all(szPassword, sizeof(szPassword), " ", "");
+				plain = pwRead(szPassword, userPassword[id], charsmax(userPassword[]));
+				userPasswordSave[id] = false;
 				
 				
 				new szIp[MAXBITIP], szSid[MAXBITAUTHID];
@@ -352,8 +513,8 @@ public loadStatsHandlerSql(failState, Handle:query, error[], errorNum, tempId[],
 				userIp[id] 	= 	szIp;
 				userSid[id] 	= 	szSid;
 				
-				if( strlen(szPassword) > 1 ){		
-					copy( userPassword[id], sizeof(userPassword[])-1, szPassword);
+				if( strlen(userPassword[id]) > 1 ){		
+					if(plain) convertPassword(id, szPassword);
 						
 				
 					new szSavedIP[MAXBITIP], szSavedSID[MAXBITAUTHID];
@@ -1025,7 +1186,7 @@ public saveStatsSql(id, typeSave){
 	if(!sqlConnected) return PLUGIN_CONTINUE;
 	if(!userLoaded[id]) return PLUGIN_CONTINUE;
 	
-	new queryData[512], safeName[67], tempId[2];
+	new queryData[768], safeName[67], tempId[2];
 	
 	tempId[0] = id;
 	sqlQuote(userName[id], safeName, sizeof(safeName) - 1);
@@ -1038,15 +1199,20 @@ public saveStatsSql(id, typeSave){
 				WHERE `name` ='%s'", userKills[id], userDeaths[id], userPoints[id], userMaxDmg[id], safeName);
 		}
 		case 1:{
-			new safePassword[25], safeIp[MAXBITIP * 2 + 1], safeSid[MAXBITAUTHID * 2 + 1];
-			sqlQuote(userPassword[id], safePassword, sizeof(safePassword) - 1);
+			new safePassword[PW_SIZE * 2 + 16], safeIp[MAXBITIP * 2 + 1], safeSid[MAXBITAUTHID * 2 + 1];
+			// the password only if it was set or cleared here
+			if(userPasswordSave[id]){
+				new safe[PW_SIZE * 2 + 1];
+				sqlQuote(userPassword[id], safe, charsmax(safe));
+				formatex(safePassword, charsmax(safePassword), "`pass`='%s', ", strlen(safe) > 1 ? safe : "_");
+			}
 			sqlQuote(userIp[id], safeIp, sizeof(safeIp) - 1);
 			sqlQuote(userSid[id], safeSid, sizeof(safeSid) - 1);
 			
 			format(queryData, sizeof(queryData), "\
 			UPDATE `players`\
-				SET `pass`='%s', `ipLogin`='%s', `sidLogin`='%s'\
-				WHERE `name` ='%s'", strlen(safePassword)>1?safePassword:"_", strlen(safeIp)>1?safeIp:"_", strlen(safeSid)>1?safeSid:"_", safeName);
+				SET %s`ipLogin`='%s', `sidLogin`='%s'\
+				WHERE `name` ='%s'", safePassword, strlen(safeIp)>1?safeIp:"_", strlen(safeSid)>1?safeSid:"_", safeName);
 		}
 		case 2:{
 			format(queryData, sizeof(queryData), "\
