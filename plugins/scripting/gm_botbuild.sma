@@ -176,6 +176,7 @@ native bb_bot_unlock(id, class)
 // gm_people (optional): who the bot is - how good, and a regular or a drifter
 native people_get(id, const key[])
 native bb_bot_buy(id, item)
+native bb_bot_team(id, mate)                            // (Loner-Strike's Base Builder: two bots team up; 0 leaves)
 
 native botnav_has_mesh()
 native botnav_path_to(id, Float:target[3], flags = 0)
@@ -214,6 +215,7 @@ new g_InBase[MAX_AREAS]                                // bit k: in candidate ba
 // ---- the base candidates (once a map) --------------------------------------------------------
 new g_Plan                                             // 0 not yet, 1 working, 2 done, -1 no mesh / nothing found
 new g_SeedAt, g_SeedStep
+new g_Mate[33], bool:g_NoTeam                           // (each bot builder's Base Builder teammate)
 new Float:g_WallTop = 112.0, g_pTop, g_pInstant          // (gm_botbuild_wall_top; gm_botbuild_test_instant: bench only)
 new bool:g_MeshPre, g_MeshStep, g_MeshAt, g_MeshOn, g_WallG, bool:g_WallOn                 // (the search's steps: the mesh's, the map walls' grid point)
 new Float:g_TripP[512][3], g_TripN, bool:g_TripOk       // (the blocks' middles, read once a search)
@@ -368,6 +370,11 @@ public plugin_natives()
 
 public native_filter(const name[], index, trap)
 {
+	if (!trap && equal(name, "bb_bot_team"))
+	{
+		g_NoTeam = true
+		return PLUGIN_HANDLED
+	}
 	return (!trap && (equal(name, "people_", 7) || sb_native(name))) ? PLUGIN_HANDLED : PLUGIN_CONTINUE
 }
 
@@ -412,6 +419,10 @@ public client_disconnected(id)
 {
 	drop_block(id, false)
 	reset_bot(id)
+	new mate = g_Mate[id]
+	if (mate >= 1 && mate <= 32 && g_Mate[mate] == id)
+		g_Mate[mate] = 0
+	g_Mate[id] = 0
 }
 
 reset_bot(id)
@@ -2879,6 +2890,7 @@ start_build()
 			g_Jit[g_Sealer[sl]] = 0.5
 		}
 	}
+	team_up(bots, nb)
 	arrayset(g_Stat, 0, ST_COUNT)
 	arrayset(g_Loiter, 0, L_COUNT)
 	remove_task(TASK_CHECK)
@@ -7194,3 +7206,56 @@ public task_moved()
 			pev(g_BEnt[b], pev_iuser2), pev(g_BEnt[b], pev_solid))
 	}
 }
+
+// The builders of each camp teamed up in twos, as people do in Base Builder (its /team): a builder
+// who dies hands their blocks to the living teammate - without one, its part of the wall goes with it
+// (Base Builder's rule), and a base the camp shared fell apart bot by bot in the fight
+team_up(const bots[], nb)
+{
+	if (g_NoTeam)
+		return
+	new line[160], n
+	for (new sl = 0; sl < g_ActN; sl++)
+	{
+		new list[32], m
+		// (the sealer first: most of the wall is its own - it takes what the others bring)
+		if (g_Sealer[sl] && human_bot(g_Sealer[sl]))
+			list[m++] = g_Sealer[sl]
+		for (new i = 0; i < nb; i++)
+			if (g_BotBase[bots[i]] == sl && bots[i] != g_Sealer[sl])
+				list[m++] = bots[i]
+		// (a teammate in the other camp or gone: not any more)
+		for (new i = 0; i < m; i++)
+		{
+			new id = list[i], mate = g_Mate[id]
+			if (mate && (!human_bot(mate) || g_BotBase[mate] != sl))
+			{
+				bb_bot_team(id, 0)
+				g_Mate[id] = 0
+				if (mate >= 1 && mate <= 32 && g_Mate[mate] == id)
+					g_Mate[mate] = 0
+			}
+		}
+		new last
+		for (new i = 0; i < m; i++)
+		{
+			new id = list[i]
+			if (g_Mate[id])
+				continue
+			if (!last)
+			{
+				last = id
+				continue
+			}
+			if (bb_bot_team(last, id))
+			{
+				g_Mate[last] = id
+				g_Mate[id] = last
+				n += formatex(line[n], charsmax(line) - n, " %d+%d", last, id)
+			}
+			last = 0
+		}
+	}
+	dbg("builders teamed up:%s", n ? line : " none new")
+}
+
