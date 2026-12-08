@@ -200,8 +200,8 @@ export default function Weapons() {
     for (let k = 2; taken(name); k++) name = `${want.slice(0, st.limits.maxName - 3)}_${k}`;
     setMaking(false);
     const nw: Weapon = { ...clone(plain(from)), name, display };
-    // (a copy of a stock gun stays that gun where Automatic would pick another)
-    if (!copy && (!STOCK.some((s) => s.id === from.name) || pickBase({ ...nw, base: "auto" }, st.bases)?.base === nw.base)) nw.base = "auto";
+    // (a template's own gun, or a stock one, stays where Automatic would pick another)
+    if (!copy && pickBase({ ...nw, base: "auto" }, st.bases)?.base === nw.base) nw.base = "auto";
     // a new one starts simple: only its name and kind open
     forgetOpen();
     // an example's split child comes along (a cluster grenade's bomblet), under a free name

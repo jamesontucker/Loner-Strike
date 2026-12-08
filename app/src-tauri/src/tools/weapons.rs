@@ -835,9 +835,6 @@ pub fn check_with(list: &[Weapon], others: &[String]) -> Vec<Problem> {
             }
         }
         let (b, _) = pick_base(w);
-        if w.class == "shotgun" && b.class == "shotgun" && w.clip > b.clip as f32 {
-            out.push(problem(at, "clip", format!("A shotgun loads shell by shell up to its base's tube: {} holds {}.", b.name, b.clip), false));
-        }
         if w.spread == "pattern" && w.pattern_points().is_empty() {
             out.push(problem(at, "pattern", "A pattern needs at least one point (\"yaw pitch\", in degrees).", true));
         }

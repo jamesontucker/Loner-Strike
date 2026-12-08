@@ -533,62 +533,94 @@ stock lsab_parse(const text[], out[][LsAb], max)
 
 /* ---- movement ---- */
 
-/* a safe spot for a player's hull at or near to (up, then around): true and the spot in out */
-stock bool:lsab_safe_spot(id, const Float:to[3], Float:out[3], &blocker)
+/* room for a hull there (hit: who's in the way) */
+stock bool:lsab_room(id, const Float:p[3], hull, monsters, &hit)
 {
-	new hull = (pev(id, pev_flags) & FL_DUCKING) ? HULL_HEAD : HULL_HUMAN;
-	static const Float:TRY[][3] = { {0.0, 0.0, 0.0}, {0.0, 0.0, 18.0}, {0.0, 0.0, 36.0}, {24.0, 0.0, 8.0}, {-24.0, 0.0, 8.0},
-		{0.0, 24.0, 8.0}, {0.0, -24.0, 8.0}, {32.0, 32.0, 16.0}, {-32.0, -32.0, 16.0}, {32.0, -32.0, 16.0}, {-32.0, 32.0, 16.0}, {0.0, 0.0, -18.0} };
+	engfunc(EngFunc_TraceHull, p, p, monsters, hull, id, 0);
+	hit = get_tr2(0, TR_pHit);
+	return !get_tr2(0, TR_StartSolid) && !get_tr2(0, TR_AllSolid);
+}
+
+/* where a player fits near a spot: standing or (duck) ducked, close by first, always in sight of the
+   spot (never through a wall). telefrag: a spot an enemy stands on will do, blocker is who. */
+stock bool:lsab_safe_spot(id, const Float:to[3], Float:out[3], &blocker, &bool:duck, bool:telefrag)
+{
+	static const Float:R[] = { 0.0, 17.0, 24.0, 34.0, 48.0 };
+	static const Float:H[] = { 0.0, 18.0, 37.0, -18.0, -37.0, 54.0 };
+	static const Float:D[][2] = { {1.0, 0.0}, {-1.0, 0.0}, {0.0, 1.0}, {0.0, -1.0}, {1.0, 1.0}, {-1.0, -1.0}, {1.0, -1.0}, {-1.0, 1.0} };
+	static const Float:OFF[][3] = { {0.0, 0.0, 0.0}, {0.0, 0.0, 2.0}, {0.0, 0.0, -2.0}, {2.0, 0.0, 0.0}, {-2.0, 0.0, 0.0}, {0.0, 2.0, 0.0}, {0.0, -2.0, 0.0} };
 	blocker = 0;
-	for (new i = 0; i < sizeof TRY; i++)
+	/* (a spot right on a surface: a step off it) */
+	new Float:from[3], n;
+	for (n = 0; n < sizeof OFF; n++)
 	{
-		new Float:p[3];
 		for (new k = 0; k < 3; k++)
-			p[k] = to[k] + TRY[i][k];
-		engfunc(EngFunc_TraceHull, p, p, DONT_IGNORE_MONSTERS, hull, id, 0);
-		new Float:f;
-		get_tr2(0, TR_flFraction, f);
-		if (!get_tr2(0, TR_StartSolid) && !get_tr2(0, TR_AllSolid) && get_tr2(0, TR_InOpen))
-		{
-			out = p;
-			return true;
-		}
-		new hit = get_tr2(0, TR_pHit);
-		/* a player in the way at the spot itself: a telefrag may take it */
-		if (i == 0 && 1 <= hit <= MaxClients && hit != id && is_user_alive(hit))
-		{
-			/* (the world alone must have room there) */
-			engfunc(EngFunc_TraceHull, p, p, IGNORE_MONSTERS, hull, id, 0);
-			if (!get_tr2(0, TR_StartSolid) && !get_tr2(0, TR_AllSolid))
-			{
-				blocker = hit;
-				out = p;
-				return false;
-			}
-		}
+			from[k] = to[k] + OFF[n][k];
+		if (engfunc(EngFunc_PointContents, from) != CONTENTS_SOLID)
+			break;
+	}
+	if (n >= sizeof OFF)
+		return false;
+	/* near standing, near ducked, further standing, further ducked */
+	for (new pass = 0; pass < 4; pass++)
+	{
+		new hull = (pass & 1) ? HULL_HEAD : HULL_HUMAN;
+		for (new r = (pass < 2) ? 0 : 3; r < ((pass < 2) ? 3 : sizeof R); r++)
+			for (new h = 0; h < sizeof H; h++)
+				for (new d = 0; d < (r ? sizeof D : 1); d++)
+				{
+					new Float:p[3], hit;
+					p[0] = from[0] + R[r] * D[d][0];
+					p[1] = from[1] + R[r] * D[d][1];
+					p[2] = from[2] + H[h];
+					new bool:free = lsab_room(id, p, hull, DONT_IGNORE_MONSTERS, hit);
+					if (!free)
+					{
+						new who, dummy;
+						who = hit;
+						if (!telefrag || pass > 1 || !(1 <= who <= MaxClients) || who == id || !is_user_alive(who) || !lsab_may_hurt(who, id)
+							|| !lsab_room(id, p, hull, IGNORE_MONSTERS, dummy))
+							continue;
+						hit = who;
+					}
+					engfunc(EngFunc_TraceLine, from, p, IGNORE_MONSTERS, id, 0);
+					new Float:f;
+					get_tr2(0, TR_flFraction, f);
+					if (f < 1.0 || get_tr2(0, TR_StartSolid))
+						continue;
+					out = p;
+					duck = (pass & 1) != 0;
+					blocker = free ? 0 : hit;
+					return true;
+				}
 	}
 	return false;
 }
 
-/* moves a player to a spot (a hull check finds room; telefrag kills whoever stands right there,
-   else a blocked spot refuses). Returns 1 moved, 0 refused. */
+/* moves a player to a spot or right by it (telefrag kills an enemy standing there). Returns 1
+   moved, 0 no room. */
 stock lsab_teleport(id, const Float:to[3], telefrag)
 {
 	if (!is_user_alive(id))
 		return 0;
-	new Float:spot[3], blocker;
-	if (!lsab_safe_spot(id, to, spot, blocker))
+	new Float:spot[3], blocker, bool:duck;
+	if (!lsab_safe_spot(id, to, spot, blocker, duck, telefrag != 0))
+		return 0;
+	if (blocker)
 	{
-		if (!blocker || !telefrag)
-			return 0;
-		/* telefrag: the one standing there dies, by the one arriving */
+		/* telefrag: the one standing there dies, by the one arriving; one who can't: beside them */
 		lsab_deal(blocker, id, 10000.0, DMG_CRUSH | DMG_ALWAYSGIB, 3);
-		if (is_user_alive(blocker))
+		if (!is_user_alive(id) || (is_user_alive(blocker) && !lsab_safe_spot(id, to, spot, blocker, duck, false)))
 			return 0;
+	}
+	if (duck)
+	{
+		set_pev(id, pev_flags, pev(id, pev_flags) | FL_DUCKING);
+		engfunc(EngFunc_SetSize, id, Float:{ -16.0, -16.0, -18.0 }, Float:{ 16.0, 16.0, 18.0 });
+		set_pev(id, pev_view_ofs, Float:{ 0.0, 0.0, 12.0 });
 	}
 	engfunc(EngFunc_SetOrigin, id, spot);
 	set_pev(id, pev_velocity, Float:{ 0.0, 0.0, 0.0 });
-	set_pev(id, pev_flags, pev(id, pev_flags) | FL_DUCKING);
 	return 1;
 }
 

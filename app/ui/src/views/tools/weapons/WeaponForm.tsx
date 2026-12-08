@@ -203,7 +203,7 @@ export function WeaponForm({ w, limits, bases, picked, problems, onChange, readO
           <input className="search" value={w.display} maxLength={limits.maxDisplay} aria-label={tx("key.display")} onChange={(e) => set("display", e.target.value)} />
         </Field>
         <Field name={tx("key.class")} note={tx("note.class")} problems={p("class")}>
-          <Segmented label={tx("key.class")} values={limits.classes.join(" ")} labels={words("class", limits.classes)} current={w.class} onPick={(v) => set("class", v)} />
+          <Segmented label={tx("key.class")} values={limits.classes.join(" ")} labels={words("class", limits.classes)} current={w.class} onPick={(v) => onChange({ ...w, class: v, base: base && base.class !== v ? "auto" : w.base })} />
         </Field>
       </Section>
 
