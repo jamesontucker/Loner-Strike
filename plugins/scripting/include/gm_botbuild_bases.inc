@@ -1121,7 +1121,10 @@ bool:sf_start(const Float:feet[3])
 {
 	vec_copy(feet, g_SfFrom)
 	g_SfPass = 0
-	if (!sf_again())
+	blocks_off()
+	new bool:ok = sf_again()
+	blocks_on()
+	if (!ok)
 		return false
 	remove_task(SB_TASK)
 	set_task(0.05, "task_feel", SB_TASK, _, _, "b")
@@ -1203,6 +1206,14 @@ bool:sf_step(const Float:p[3], Float:to[3])
 }
 
 public task_feel()
+{
+	// (blocks nobody's moved don't shut anything: they're taken away when the prep starts)
+	blocks_off()
+	feel_tick()
+	blocks_on()
+}
+
+feel_tick()
 {
 	if (g_SfKind == SF_IDLE)
 	{
@@ -2819,7 +2830,7 @@ sb_replay_frame(id)
 		return
 	}
 	// (stopped by somebody, or something that isn't as it was)
-	if (t > 4.0 && (dist2d(me, to) > 48.0 || (same && floatabs(me[2] - to[2]) > 40.0)))
+	if (t > 4.0 && g_RpLag[id] >= 1.5 && (dist2d(me, to) > 48.0 || (same && floatabs(me[2] - to[2]) > 40.0)))
 	{
 		if (get_user_team(id) == USER_HUMAN)
 		{
@@ -3045,7 +3056,11 @@ bool:hd_pick(id, Float:now)
 	if (!hd_due(now))
 		return false
 	if (!g_HdTried[s])
+	{
+		blocks_off()
 		hd_plan(s)
+		blocks_on()
+	}
 	for (new t = 0; t < g_SbBN[i]; t++)
 	{
 		if (sb_placed(s, t) || sb_who(s, t) || g_SbTries[s][t] >= 4)

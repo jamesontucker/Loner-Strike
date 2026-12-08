@@ -132,14 +132,14 @@
 #define PLOT_TOP   112.0                               // (its walls: higher than anyone jumps)
 #define MAX_REG    28
 #define MAX_OPEN   10                                  // a pocket's openings (6 at most) and inner layers
-#define POCKET_OPEN 6
+#define POCKET_OPEN 8
 #define MAX_LAYERS 4                                   // a base's inner layers (second walls behind the first)
 #define CELLS      40
 #define CELL       16.0
 #define DOOR_W     52.0
 #define MAX_ACT    2
 #define SEED_MAX   320
-#define SEEDS_PER_TICK 24
+#define SEEDS_PER_TICK 8
 
 #define TICK       0.2
 #define TASK_TICK  48720
@@ -183,6 +183,7 @@ native botnav_flood(slot, Float:origin[3])
 native Float:botnav_flood_dist(slot, area)
 native botnav_area_box(index, Float:lo[3], Float:hi[3])
 native botnav_area_link(index, n)
+native botnav_wall(area, on)
 
 #define BN_MOVING  2
 #define BN_ARRIVED 3
@@ -694,7 +695,48 @@ bool:sees(id, const Float:at[3], ent)
 // The mesh and the base candidates (once a map, spread over a few ticks)
 // ===========================================================================
 
+// The map's blocks nobody's moved, out of the way of what's traced next: Base Builder takes them all
+// away when the prep starts, so what they shut isn't shut
+new g_Blk[512], g_BlkN, bool:g_BlkOff[512]
+
+blocks_off()
+{
+	if (!g_BlkN)
+	{
+		new e = -1
+		while ((e = engfunc(EngFunc_FindEntityByString, e, "classname", "func_wall")) > 0 && g_BlkN < sizeof g_Blk)
+			if (is_block(e))
+				g_Blk[g_BlkN++] = e
+	}
+	for (new i = 0; i < g_BlkN; i++)
+	{
+		new e = g_Blk[i]
+		if (g_BlkOff[i] || !pev_valid(e) || pev(e, pev_iuser1) || pev(e, pev_iuser3) || pev(e, pev_solid) != SOLID_BSP)
+			continue
+		g_BlkOff[i] = true
+		set_pev(e, pev_solid, SOLID_NOT)
+	}
+}
+
+// (always in the same breath as blocks_off)
+blocks_on()
+{
+	for (new i = 0; i < g_BlkN; i++)
+	{
+		if (g_BlkOff[i] && pev_valid(g_Blk[i]))
+			set_pev(g_Blk[i], pev_solid, SOLID_BSP)
+		g_BlkOff[i] = false
+	}
+}
+
 public task_plan()
+{
+	blocks_off()
+	plan_tick()
+	blocks_on()
+}
+
+plan_tick()
 {
 	if (g_Plan == 0)
 	{
@@ -831,6 +873,7 @@ bool:load_mesh()
 	mark_triggers("trigger_push")
 	mark_triggers("trigger_teleport")
 	// (nor on top of the blocks: that ground's carried off)
+	blocks_on()
 	new Float:up[3], Float:down[3], tr = create_tr2(), on
 	for (new a = 0; a < g_AN; a++)
 	{
@@ -846,6 +889,7 @@ bool:load_mesh()
 		}
 	}
 	free_tr2(tr)
+	blocks_off()
 	log_amx("[botbuild] %d of %d areas are on top of blocks", on, g_AN)
 	// walking distances from the builders' spawn and from the zombies'
 	new Float:hs[3], Float:zs[3]
@@ -1091,6 +1135,8 @@ bool:pocket_openings()
 			g_ON++
 		}
 	}
+	if (!side_openings())
+		return false
 	for (new o = 0; o < g_ON; o++)
 		if (g_OA1[o] - g_OA0[o] > 512.0)
 			g_OWall[o] = false
@@ -1104,6 +1150,79 @@ bool:pocket_wide()
 		if (g_X1[g_Tmp[r]] - g_X0[g_Tmp[r]] >= 64.0 && g_Y1[g_Tmp[r]] - g_Y0[g_Tmp[r]] >= 64.0)
 			return true
 	return false
+}
+
+// The pocket's sides where the mesh ends but the ground doesn't (the mesh was learned round the blocks
+// lying there, and they're gone once the prep starts): openings as well. False: too many
+bool:side_openings()
+{
+	new Float:p[3], Float:q[3], n0 = g_ON
+	for (new r = 0; r < g_TmpN; r++)
+	{
+		new a = g_Tmp[r]
+		for (new d = 0; d < 4; d++)
+		{
+			// (d 0/1: out across x, the wall along y)
+			new ac = d < 2 ? 0 : 1, al = 1 - ac, Float:out = (d & 1) ? 1.0 : -1.0
+			new Float:edge = ac == 0 ? ((d & 1) ? g_X1[a] : g_X0[a]) : ((d & 1) ? g_Y1[a] : g_Y0[a])
+			new Float:lo = al == 0 ? g_X0[a] : g_Y0[a], Float:hi = al == 0 ? g_X1[a] : g_Y1[a]
+			new Float:deep = ac == 0 ? g_X1[a] - g_X0[a] : g_Y1[a] - g_Y0[a]
+			for (new Float:t = lo + floatmin(12.0, (hi - lo) * 0.5); t < hi; t += 24.0)
+			{
+				q[ac] = edge + out * 10.0
+				q[al] = t
+				q[2] = g_Z[a] + 36.0
+				// (more of the pocket there)
+				new bool:known
+				for (new o = 0; o < g_TmpN && !known; o++)
+					known = q[0] > g_X0[g_Tmp[o]] && q[0] < g_X1[g_Tmp[o]] && q[1] > g_Y0[g_Tmp[o]] && q[1] < g_Y1[g_Tmp[o]]
+				new axis = ac == 0 ? 1 : 0, inw = (d & 1) ? -1 : 1
+				for (new o = 0; o < n0 && !known; o++)
+					known = g_OAxis[o] == axis && floatabs(g_OLine[o] - edge) <= 26.0 && t > g_OA0[o] - 14.0 && t < g_OA1[o] + 14.0
+				if (known)
+					continue
+				p[ac] = edge - out * floatmin(18.0, deep * 0.5)
+				p[al] = t
+				p[2] = g_Z[a] + 20.0
+				new Float:f
+				if (!sf_hull(p, p, f))
+					continue
+				new bool:way = true
+				for (new s = 1; s <= 3 && way; s++)
+				{
+					q[ac] = p[ac] + out * 18.0
+					q[al] = t
+					way = sf_step(p, q)
+					p = q
+				}
+				if (!way)
+					continue
+				// one more stretch of an opening, or a new one
+				new at = -1
+				for (new o = n0; o < g_ON; o++)
+					if (g_OAxis[o] == axis && g_OIn[o] == inw && floatabs(g_OLine[o] - edge) <= 4.0 && t > g_OA0[o] - 26.0 && t < g_OA1[o] + 26.0)
+						at = o
+				if (at >= 0)
+				{
+					g_OA0[at] = floatmin(g_OA0[at], t - 16.0)
+					g_OA1[at] = floatmax(g_OA1[at], t + 16.0)
+					continue
+				}
+				if (g_ON >= sizeof g_OAxis)
+					return false
+				g_OAxis[g_ON] = axis
+				g_OIn[g_ON] = inw
+				g_OLine[g_ON] = edge
+				g_OA0[g_ON] = t - 16.0
+				g_OA1[g_ON] = t + 16.0
+				g_OWall[g_ON] = true
+				g_OZ[g_ON] = g_Z[a]
+				g_OOut[g_ON] = g_DH[a] + 200.0
+				g_ON++
+			}
+		}
+	}
+	return true
 }
 
 score_pocket(s, Float:size, Float:need)
@@ -1696,6 +1815,7 @@ public ev_newround()
 	g_ActN = 0
 	g_Act[0] = g_Act[1] = -1
 	g_Building = false
+	botnav_wall(-1, 0)
 	sb_newround()
 	if (g_Replan)
 	{
@@ -1819,6 +1939,7 @@ start_build()
 	}
 	// (a saved base for this map comes before the Base spots and the bots' own places)
 	sb_take(nb, order, usable)
+	blocks_off()
 	for (g_S = 0; g_S < g_ActN; g_S++)
 	{
 		start_slot()
@@ -1846,6 +1967,7 @@ start_build()
 			log_amx("[botbuild] building base %d, at Base spot %d", g_Act[g_S], g_CandSpot[g_Act[g_S]])
 	}
 
+	blocks_on()
 	if (!g_ActN)
 		return
 	collect_blocks()
@@ -2065,6 +2187,10 @@ public bb_start_prep()
 	end_build()
 	if (!g_ActN)
 		return
+	// (round the bases on the way to their own: through one, they ran into its walls)
+	for (new s = 0; s < g_ActN; s++)
+		for (new i = 0; i < g_RegN[g_Act[s]]; i++)
+			botnav_wall(g_Reg[g_Act[s]][i], 1)
 	arrayset(g_RpWho, 0, MAX_ACT)
 	arrayset(g_RpFails, 0, 33)
 	arrayset(g_PutIn, false, 33)
@@ -3658,8 +3784,10 @@ public task_check()
 	static n
 	if (left > 45.0 && (++n % 3))
 		return
+	blocks_off()
 	for (g_S = 0; g_S < g_ActN; g_S++)
 		check_base()
+	blocks_on()
 }
 
 // Each opening of base slot g_S checked; how many still have a way through (the door aside)
@@ -3827,6 +3955,7 @@ report_build(const when[])
 		when, g_Stat[ST_TRIP], g_Stat[ST_TAKEN], g_Stat[ST_PLACED], g_Stat[ST_HANDED], g_Stat[ST_REACH], g_Stat[ST_WAY], g_Stat[ST_FULL],
 		g_Stat[ST_BLOCKED], g_Stat[ST_STOLEN], g_Stat[ST_LATE])
 	sb_report(when)
+	blocks_off()
 	for (g_S = 0; g_S < g_ActN; g_S++)
 	{
 		new k = g_Act[g_S], walls, shut, held, gaps, layers, up, builders
@@ -3861,6 +3990,7 @@ report_build(const when[])
 			when, k, shut, walls, gaps, held, g_DoorOp[g_S] < 0 ? "none" : sb_shown(k) ? "hard" : door_open() ? "open" : "SHUT",
 			up, layers, builders, shut == walls && !held ? ", enclosed" : "")
 	}
+	blocks_on()
 }
 
 // ===========================================================================

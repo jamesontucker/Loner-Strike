@@ -39,6 +39,8 @@
 	                                             ladders 1: up and down the map's ladders too (the
 	                                             brain climbs them; the .nav has no links for them)
 	  Float:botnav_flood_dist(slot, area)        -1.0 when unreachable
+	  botnav_wall(area, on)                      routes go round this area while there's another way (walled
+	                                             up by players: a Base Builder base); area -1: all of them
 	  botnav_farthest(slot, Float:out[3])        area farthest from the flood origin
 	  botnav_route(Float:from[3], Float:to[3], Float:out[], maxpts)
 	                                             a walking route for anything (NPCs): up to maxpts
@@ -104,6 +106,7 @@ new g_Conn[MAX_CONNS]
 // links bots got stuck on, this map: two failures and the planner goes round them
 new g_ConnFail[MAX_CONNS]
 new bool:g_Deadly[MAX_AREAS], g_DeadlyN
+new bool:g_Walled[MAX_AREAS]                  // botnav_wall
 new g_IdMap[MAX_IDMAP]
 new Float:g_SX[MAX_SPOTS], Float:g_SY[MAX_SPOTS], Float:g_SZ[MAX_SPOTS], g_SFlags[MAX_SPOTS], g_SArea[MAX_SPOTS]
 
@@ -183,6 +186,7 @@ public plugin_natives()
 	register_native("botnav_farthest", "n_farthest")
 	register_native("botnav_route", "n_route")
 	register_native("botnav_set_speed", "n_set_speed")
+	register_native("botnav_wall", "n_wall")
 }
 
 // A mesh made by the bots learning the map only exists after they finished
@@ -633,6 +637,8 @@ Float:edge_cost(a, b)
 		c += DEADLY_COST
 	if (g_Deadly[b])
 		c += DEADLY_COST
+	if (g_Walled[b])
+		c += BROKEN_COST
 	return c
 }
 
@@ -1565,6 +1571,16 @@ public n_area_at(plugin, params)
 	new Float:pos[3]
 	get_array_f(1, pos, 3)
 	return area_at(pos)
+}
+
+public n_wall(plugin, params)
+{
+	new a = get_param(1), bool:on = get_param(2) != 0
+	if (a < 0)
+		arrayset(g_Walled, on, MAX_AREAS)
+	else if (a < g_Areas)
+		g_Walled[a] = on
+	return 1
 }
 
 public n_area_box(plugin, params)
