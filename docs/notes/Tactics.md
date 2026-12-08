@@ -47,6 +47,8 @@ Everything in brackets is optional; a plan from the mockup needs only `when`, `o
 | | on | `contact`: the throw is kept for the first sign of them (at a hold) |
 | | yaw | which way to look holding it (worked out when left out) |
 
+Groups set off so they reach their first plain `wait` together: the one with the shorter walk leaves later (up to 20 s). A group holding a stop takes a crossfire: each its own spot within 450 of the stop that sees the way in, 200+ apart and from different angles (the stop itself for the first when the stop has a `yaw`).
+
 Timing the preview should match: a throw goes on arrival (1-2 s, standing), except a flash or HE at a plain
 `wait`, which goes when everyone's ready; a hold that isn't the last stop is 15 s unless `for` says; a meeting gives
 up after the furthest one's walk plus 5 s (6-30 s); no wait on the last stop.
