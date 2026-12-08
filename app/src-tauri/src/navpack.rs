@@ -190,7 +190,10 @@ pub fn run_with(hl: &Path, list: &PackList, fetch: &dyn Fn(&str) -> Result<Vec<u
 /// The published list, then every map this computer's game has (in the background: at setup,
 /// at start, and after maps or mods come in).
 pub fn run(hl: &Path) -> Result<Outcome, String> {
-    let list: PackList = serde_json::from_slice(&get(LIST_URL)?).map_err(|e| format!("the nav list couldn't be read ({e})"))?;
+    let mut list: PackList = serde_json::from_slice(&get(LIST_URL)?).map_err(|e| format!("the nav list couldn't be read ({e})"))?;
+    // (LONER_STRIKE_NAVPACK_SKIP=ze_x,de_y: those maps' own navs stay, to try one before it's published)
+    let skip = std::env::var("LONER_STRIKE_NAVPACK_SKIP").unwrap_or_default().to_lowercase();
+    list.maps.retain(|m| !skip.split(',').any(|s| s.trim() == m.map));
     Ok(run_with(hl, &list, &get))
 }
 
