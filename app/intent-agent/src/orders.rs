@@ -41,6 +41,21 @@ const PLAIN: &[(&str, &str)] = &[
     ("q_money", "how much money?"), ("q_gun", "what gun?"), ("q_hp", "hp?"), ("q_left", "how many left?"), ("q_seen", "where are they?"),
     ("q_where", "where are you?"), ("q_bomb", "wheres the bomb?"), ("q_kills", "how many kills you got?"), ("q_armor", "you got armor?"),
     ("q_theirs", "what do they have?"), ("q_sure", "you sure?"), ("q_nades", "got any grenades?"),
+    // the everyday and the fun ones (gm_botchat_casual.inc)
+    ("p_quiet", "be quiet"), ("p_hurry", "hurry up"), ("p_space", "spread out"), ("p_holdfire", "hold your fire"), ("p_openfire", "weapons free"),
+    ("p_survive", "save your gun"), ("p_killhim", "kill him"), ("p_leavehim", "leave him to me"), ("p_clutch", "let me clutch"),
+    ("p_knifehim", "knife him"), ("p_silencer", "silencer on"), ("p_nosilencer", "silencer off"), ("p_buyarmor", "buy armor"),
+    ("p_buykit", "buy a kit"), ("p_noawp", "no awps"), ("p_pistol", "switch to your pistol"), ("p_rifle", "switch to your rifle"),
+    ("p_sniper", "use your awp"), ("p_primary", "take out your gun"), ("p_waitflash", "wait for my flash"), ("p_behind", "stay behind me"),
+    ("p_leavebomb", "leave the bomb"), ("p_noplant", "dont plant yet"), ("p_move", "get out of my way"), ("p_lead", "you go first"),
+    ("p_watch", "watch that"), ("p_pickup", "pick up that gun"), ("p_getbomb", "pick up the bomb"), ("p_guardbomb", "guard the bomb"),
+    ("p_copy", "copy me"), ("p_statue", "be a statue"), ("p_vip", "be my bodyguards"), ("p_surround", "surround him"), ("p_chase", "chase me"),
+    ("p_runaway", "run away from me"), ("p_march", "march with me"), ("p_moonwalk", "moonwalk"), ("p_tower", "make a tower"),
+    ("p_lights", "flashlights on"), ("p_nolights", "flashlights off"), ("p_disco", "disco"), ("p_tbag", "teabag him"), ("p_nadeparty", "nade party"),
+    ("p_redgame", "lets play red light green light"), ("p_statues", "play statues"), ("p_strat", "give us a dumb strat"), ("p_wall", "make a wall"),
+    ("p_waitgo", "wait for my go"), ("p_hurt", "he is low"), ("p_stopdef", "he is defusing"), ("p_turn", "behind you"), ("p_attend", "listen up"),
+    ("p_rate", "rate my shot"), ("p_hostages", "get the hostages"), ("p_rotate", "rotate"), ("p_whofollows", "whos following me"),
+    ("p_shut", "stop talking"), ("p_talk", "you can talk again"),
 ];
 
 /// A bot's short name: its longest run of letters ("~*Leek*~" leek, "Wei99" wei).
@@ -183,11 +198,13 @@ fn words(c: &Cmd, names: &[String], places: &[String], side: &str) -> Option<Str
             "toss" => "throw your gun in the air",
             "spin" => "spin around",
             "knife" => "take your knife out",
-            "cease" => "stop shooting",
             "reload" => "reload",
             _ => return None,
         }
         .into(),
+        "buygun" if one_of(arg, GUNS) => format!("buy {}", if matches!(arg, "gun" | "this") { "a gun" } else { arg }),
+        "p_protect" if is_name(arg) => format!("protect {arg}"),
+        "p_copy" if is_name(arg) => format!("copy {arg}"),
         "conga" if arg.is_empty() || arg == "me" || is_name(arg) => "conga line".into(),
         "shoot" if one_of(arg, &["", "there", "wall"]) => "shoot that".into(),
         "shoot" if is_name(arg) => format!("shoot {arg}"),
@@ -309,6 +326,9 @@ mod tests {
         assert_eq!(l("you: flash tunnel @arrive tunnel"), "flash tunnels when we get to tunnels");
         assert_eq!(l("tank+wei: goto b @30s"), "tank, wei, go b for 30 seconds");
         assert_eq!(l("all: conga leek"), "leek, conga line");
+        assert_eq!(l("all: p_quiet"), "everyone, be quiet");
+        assert_eq!(l("tank: p_copy leek"), "tank, copy leek");
+        assert_eq!(l("tank: p_copy"), "tank, copy me");
         assert_eq!(l("you: unknown"), "?");
         assert_eq!(l("you: unknown ; you: jump"), "jump");
         // not here: a name, a place, an order, jail orders from someone who isn't the warden
