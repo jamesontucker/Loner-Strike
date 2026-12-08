@@ -67,7 +67,7 @@
 
 
 // CZ panel bot cvars
-new gCvarBotZombieClasses, gCvarBotWeaponMin, gCvarBotWeaponMax;
+new gCvarBotZombieClasses, gCvarBotWeaponMin, gCvarBotWeaponMax, gCvarBotDamage;
 #define TASK_BOTWEAPON 77300
 
 public plugin_precache(){
@@ -205,6 +205,9 @@ public plugin_init(){
 	gCvarBotZombieClasses	= create_cvar("bb_bot_zombie_classes",	"3");
 	gCvarBotWeaponMin	= create_cvar("bb_bot_weapon_min",	"6");
 	gCvarBotWeaponMax	= create_cvar("bb_bot_weapon_max",	"14");
+	// Loner-Strike: how much harder a bot builder hits a bot zombie (the classes' thousands of HP are for
+	// people, who shoot heads and upgrade their guns; people on either side get the mod's own damage)
+	gCvarBotDamage		= create_cvar("bb_bot_damage",		"1.0");
 	// bots never get CurWeapon, where humans' reserve ammo is topped up: refill bots on a timer
 	set_task(1.5, "botRefillAmmo", TASK_BOTWEAPON + 99, _, _, "b");
 	
@@ -471,6 +474,7 @@ public plugin_natives(){
 	register_native("bb_bot_class", 		"return_botClass",1);
 	register_native("bb_bot_buy", 		"return_botBuy",1);
 	register_native("bb_bot_unlock", 	"return_botUnlock",1);
+	register_native("bb_bot_clone", 	"return_botClone",1);
 }
 // Loner-Strike: a bot builder's class, as the class menu sets it (now in build and prep time,
 // at the next spawn after that); its level raised to "level" (what the bot's persona has
@@ -493,6 +497,18 @@ public return_botUnlock(id, class){
 	if(!is_user_connected(id) || !is_user_bot(id) || class < 0 || class >= human_TOTAL) return 0;
 	addClassHuman(id, class);
 	return 1;
+}
+// Loner-Strike: a copy of a block for a bot that rebuilds a saved base (a player's F; the same
+// limits on how many there are)
+public return_botClone(ent){
+	if(!pev_valid(ent)) return 0;
+	return createClone(ent);
+}
+// Loner-Strike: saved bases (gm_botbuild_bases.inc): who may save them, and their menu
+stock bool:lsBases(id, const func[]){
+	if(callfunc_begin(func, "gm_botbuild.amxx") != 1) return false;
+	callfunc_push_int(id);
+	return callfunc_end() > 0;
 }
 // Loner-Strike: a bot buys from its team's shop as the shop menu would (same price, limits
 // and checks); 1 when it bought it
@@ -1640,6 +1656,7 @@ public ham_TakeDamage(victim, inflictor, attacker, Float:damage, damagebits){
 		}
 	}
 	
+	if(is_user_bot(attacker) && is_user_bot(victim) && get_user_team(attacker) == USER_HUMAN) damage *= get_pcvar_float(gCvarBotDamage);
 	if(userCritical[attacker]) damage *= 2.0;
 	if( userDracula[victim] > get_gametime()) damage *= -1.0;
 	
@@ -2364,6 +2381,7 @@ public cmdSay(id){
 			mainMenuAccount(id);
 			return PLUGIN_HANDLED;
 		} else {
+			if((equal(szMessage, "/bases") || equal(szMessage, "/savebase")) && lsBases(id, "sb_menu_cf")) return PLUGIN_HANDLED;
 			if(isAdmin(id)){
 				if( adminCommands(id, szMessage) == PLUGIN_HANDLED )
 					return PLUGIN_HANDLED;
@@ -2996,7 +3014,9 @@ public globalMenu(id){
 	else iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r4.\w Builder class:\r none^n");
 	
 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r5.\w Unstuck & respawn");
-	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r6.\r Help!\d [%d/%d]", userMaxHelp[id],bbCvar[cvarHelpMaxCount] );
+	// (those who can save bases have nobody to ask for help)
+	if(lsBases(id, "sb_can_cf")) iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r6.\w %L", id, "BBS_TITLE");
+	else iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r6.\r Help!\d [%d/%d]", userMaxHelp[id],bbCvar[cvarHelpMaxCount] );
 	
 	if (userTeam[id])
 		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\r7.\y Teamed up with:\r %s", userName[userTeam[id]]);
@@ -3045,7 +3065,7 @@ public globalMenu_2(id, item){
 				else respawnPlayerAdmin(id);
 			} else chatPrint(id, PREFIX_NORMAL, "You can't respawn now");
 		}
-		case 5: adminHelp(id);
+		case 5: if(!lsBases(id, "sb_can_cf") || !lsBases(id, "sb_menu_cf")) adminHelp(id);
 		case 6: teamOption(id);
 		case 7:{
 			userGiveClassExp[id] 	= (userGiveClassExp[id]+1) 	% sizeof(typeExpClass);
