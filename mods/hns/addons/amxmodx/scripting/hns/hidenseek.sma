@@ -45,6 +45,8 @@ native botnav_flood(slot, const Float:origin[3]);
 native Float:botnav_flood_dist(slot, area);
 native botnav_route(const Float:from[3], const Float:to[3], Float:out[], maxpts);
 native botnav_set_speed(id, Float:speed);
+native botnav_area_at(Float:pos[3]);
+native botnav_look(id, Float:pos[3], Float:secs);
 
 // a walk: no footsteps for seekers (people or bots) to hear
 #define HB_WALK 125.0
@@ -100,6 +102,10 @@ new g_PlN[33], g_PlAt[33], g_PlGroup[33], g_PlRound[33];
 new Float:g_fPl[33][PL_STOPS][3], g_PlDo[33][PL_STOPS], Float:g_fPlSecs[33][PL_STOPS], Float:g_fPlHere[33];
 new g_PlRoundNo, Float:g_fPlOutAt;
 new g_HsTries[33];
+// where a seeker last lost the hider it chased (it looks round there before anything else), and the
+// hiders' last seen place and way (a seeker's call: the others cut him off)
+new Float:g_fHsLost[33][3], Float:g_fHsLostAt[33];
+new Float:g_fHsSeen[33][3], Float:g_fHsSeenVel[33][3], Float:g_fHsSeenAt[33];
 
 /* save memory */
 new const g_sBlank[] = "";
@@ -4086,6 +4092,11 @@ hnsbot_threat(plr)
 			continue;
 		}
 		
+		// (round a corner, under 200: heard - if it's running; a seeker walking up is heard by nobody)
+		if( fDist < 200.0 && !hnsbot_audible(i) && !hnsbot_seeker_sees(i, fMe) )
+		{
+			continue;
+		}
 		if( fDist >= 200.0 )
 		{
 			if( (bDark && fDist >= 250.0) || !hnsbot_seeker_sees(i, fMe) )
@@ -4120,6 +4131,14 @@ hnsbot_threat(plr)
 	}
 	
 	return closest;
+}
+
+// Running on the ground: footsteps
+bool:hnsbot_audible(plr)
+{
+	new Float:fVel[3];
+	pev(plr, pev_velocity, fVel);
+	return (pev(plr, pev_flags) & FL_ONGROUND) && !(pev(plr, pev_flags) & FL_DUCKING) && fVel[0] * fVel[0] + fVel[1] * fVel[1] >= 140.0 * 140.0;
 }
 
 #define HB_FLEE_PICKS 10
@@ -4399,6 +4418,22 @@ hnsseek_round_reset()
 	}
 }
 
+// The hiding spots round a place: to be looked at again
+hnsseek_unlook(const Float:fAround[3], Float:fRange)
+{
+	new bool:bSpots;
+	new count = min(hnsbot_candidate_count(bSpots), HS_MAX_CAND);
+	new Float:fPos[3], area;
+	for( new i = 0; i < count; i++ )
+	{
+		hnsbot_candidate(i, bSpots, fPos, area);
+		if( get_distance_f(fPos, fAround) < fRange )
+		{
+			g_bHsChecked[i] = false;
+		}
+	}
+}
+
 hnsseek_release(plr)
 {
 	if( g_bHsOn[plr] && g_bHbBotNav )
@@ -4409,6 +4444,7 @@ hnsseek_release(plr)
 	g_bHsOn[plr] = false;
 	g_HsTarget[plr] = -1;
 	g_fHsClueAt[plr] = 0.0;
+	g_fHsLostAt[plr] = 0.0;
 }
 
 // Footsteps: a hider running on the ground is heard by bot seekers within 1000 units. And sight:
@@ -4442,9 +4478,14 @@ hnsseek_clues(Float:fNow)
 				g_fHsClue[s][1] = fPos[1];
 				g_fHsClue[s][2] = fPos[2];
 				g_fHsClueAt[s] = fNow;
+				g_fHsSeen[h] = fPos;
+				pev(h, pev_velocity, g_fHsSeenVel[h]);
+				g_fHsSeenAt[h] = fNow;
 			}
 		}
 	}
+
+	hnsseek_calls(fNow);
 
 	for( new h = 1; h <= g_MaxPlayers; h++ )
 	{
@@ -4481,6 +4522,93 @@ hnsseek_clues(Float:fNow)
 			}
 		}
 	}
+}
+
+// A seeker that sees a hider calls it; the nearest two others not on a hider of their own (up to 2500
+// away) cut him off: where he's running to, half a second's run ahead of him for every 250 units they
+// are away, or where he is when he isn't running - from their own side, so he runs into one of them
+hnsseek_calls(Float:fNow)
+{
+	new Float:fThem[3], Float:fTo[3];
+	for( new h = 1; h <= g_MaxPlayers; h++ )
+	{
+		if( !g_bConnected[h] || !g_bAlive[h] || cs_get_user_team(h) != HNS_TEAM_HIDER || fNow - g_fHsSeenAt[h] > 0.6 )
+		{
+			continue;
+		}
+		new cut[2] = { 0, 0 }, Float:fCut[2] = { 2500.0, 2500.0 };
+		for( new s = 1; s <= g_MaxPlayers; s++ )
+		{
+			// (its own eyes on someone: that first)
+			if( !g_bHsOn[s] || !g_bAlive[s] || fNow - g_fHsClueAt[s] < 1.0 )
+			{
+				continue;
+			}
+			pev(s, pev_origin, fThem);
+			new Float:fDist = get_distance_f(fThem, g_fHsSeen[h]);
+			if( fDist < fCut[0] )
+			{
+				cut[1] = cut[0];
+				fCut[1] = fCut[0];
+				cut[0] = s;
+				fCut[0] = fDist;
+			}
+			else if( fDist < fCut[1] )
+			{
+				cut[1] = s;
+				fCut[1] = fDist;
+			}
+		}
+		new Float:fSpeed = floatsqroot(g_fHsSeenVel[h][0] * g_fHsSeenVel[h][0] + g_fHsSeenVel[h][1] * g_fHsSeenVel[h][1]);
+		for( new k = 0; k < 2; k++ )
+		{
+			new s = cut[k];
+			if( !s )
+			{
+				continue;
+			}
+			fTo = g_fHsSeen[h];
+			if( fSpeed > 140.0 )
+			{
+				new Float:fAhead = floatmin(900.0, 250.0 + fCut[k] * 0.5);
+				new Float:fTry[3];
+				fTry[0] = fTo[0] + g_fHsSeenVel[h][0] / fSpeed * fAhead;
+				fTry[1] = fTo[1] + g_fHsSeenVel[h][1] / fSpeed * fAhead;
+				fTry[2] = fTo[2];
+				if( botnav_area_at(fTry) >= 0 )
+				{
+					fTo = fTry;
+				}
+			}
+			g_fHsClue[s] = fTo;
+			// (a call, not its own sight: a moment old already)
+			g_fHsClueAt[s] = fNow - 1.5;
+		}
+	}
+}
+
+// A hider it can see (one the darkness doesn't hide) within gm_botnav's fight range: its brain has it
+bool:hnsseek_fighting(plr)
+{
+	new Float:fMe[3], Float:fThem[3];
+	pev(plr, pev_origin, fMe);
+	for( new h = 1; h <= g_MaxPlayers; h++ )
+	{
+		if( !g_bConnected[h] || !g_bAlive[h] || cs_get_user_team(h) != HNS_TEAM_HIDER || (pev(h, pev_flags) & FL_NOTARGET) )
+		{
+			continue;
+		}
+		pev(h, pev_origin, fThem);
+		if( get_distance_f(fMe, fThem) < 780.0 )
+		{
+			fThem[2] += 17.0;
+			if( hnsbot_seeker_sees(plr, fThem) )
+			{
+				return true;
+			}
+		}
+	}
+	return false;
 }
 
 // A living hider within 300 units: the bot is busy with it, not stuck
@@ -4536,14 +4664,40 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 		return true;
 	}
 
+	// a hider in its sight close enough to fight: gm_botnav has handed it to its brain, which runs him
+	// down - a new route now would take it back off him (that was every hider seen running: each
+	// re-route cancelled the fight, and it ran to where he'd been)
+	if( hnsseek_fighting(plr) )
+	{
+		g_fHbMovedAt[plr] = fNow;
+		return true;
+	}
+
 	// footsteps nearby, or a hider seen: go and look there first (again when it's moved on)
 	if( g_fHsClueAt[plr] > 0.0 && fNow - g_fHsClueAt[plr] < 3.0 && (g_HsTarget[plr] != -2 || get_distance_f(g_fHsClue[plr], g_fHsGoing[plr]) > 200.0) )
 	{
 		g_HsTarget[plr] = -2;
 		g_fHsGoing[plr] = g_fHsClue[plr];
+		botnav_set_speed(plr, 0.0);
 		botnav_path_to(plr, g_fHsClue[plr], 0);
 		hnsbot_moving(plr);
 		return true;
+	}
+
+	// (the last few steps to a hiding spot it's checking: a walk, so nobody there hears it coming)
+	if( g_HsTarget[plr] >= 0 )
+	{
+		new Float:fMe[3], Float:fSpot[3], area, bool:bSpots;
+		hnsbot_candidate_count(bSpots);
+		pev(plr, pev_origin, fMe);
+		hnsbot_candidate(g_HsTarget[plr], bSpots, fSpot, area);
+		botnav_set_speed(plr, get_distance_f(fMe, fSpot) < 400.0 ? HB_WALK : 0.0);
+		// (and eyes on it: anyone crouched there is seen, not walked past)
+		if( get_distance_f(fMe, fSpot) < 500.0 )
+		{
+			fSpot[2] += 20.0;
+			botnav_look(plr, fSpot, 0.5);
+		}
 	}
 
 	if( hnsseek_busy(plr) )
@@ -4553,12 +4707,33 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 
 	new status = botnav_status(plr);
 
-	// (back from a chase: on with the plan where it left off)
+	// (back from a chase: it looks round where it lost him first - the spots there count as unlooked-at
+	// again - then on with the plan where it left off)
 	if( g_HsTarget[plr] == -2 && (status == BN_ARRIVED || status == BN_FAILED || status == BN_IDLE) )
 	{
+		g_fHsLost[plr] = g_fHsClue[plr];
+		g_fHsLostAt[plr] = fNow;
+		hnsseek_unlook(g_fHsLost[plr], 600.0);
 		g_fHsClueAt[plr] = 0.0;
 		g_HsTarget[plr] = -1;
 		g_fPlHere[plr] = 0.0;
+	}
+	if( g_fHsLostAt[plr] > 0.0 && fNow - g_fHsLostAt[plr] < 15.0 )
+	{
+		if( g_HsTarget[plr] >= 0 && !(status == BN_ARRIVED || status == BN_FAILED || status == BN_IDLE || hnsbot_stuck(plr, fNow)) )
+		{
+			return true;
+		}
+		if( g_HsTarget[plr] >= 0 )
+		{
+			g_bHsChecked[g_HsTarget[plr]] = true;
+		}
+		if( hnsseek_near(plr, g_fHsLost[plr], 600.0) )
+		{
+			return true;
+		}
+		g_fHsLostAt[plr] = 0.0;
+		g_HsTarget[plr] = -1;
 	}
 	if( g_HsTarget[plr] != -2 && hnsplan_seek(plr, fNow, status) )
 	{

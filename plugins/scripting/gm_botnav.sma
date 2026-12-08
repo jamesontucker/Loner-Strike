@@ -22,6 +22,7 @@
 	  botnav_hold(id, duck)                      keep the bot still (crouched)
 	  botnav_status(id)                          0 idle 1 routing 2 moving 3 arrived 4 failed 5 holding
 	  botnav_set_fight(id, Float:radius)         let it fight enemies seen within radius (0 = never)
+	  botnav_look(id, Float:pos[3], Float:secs)  look at a place while moving, for a while
 	  botnav_set_speed(id, Float:speed)          move no faster than this (0 = full speed; 130 or
 	                                             less is a walk: no footsteps anyone hears)
 	  botnav_hiding_spot_count()
@@ -140,6 +141,7 @@ new Float:g_JumpUntil[33], Float:g_NextJump[33], Float:g_WaitUntil[33]
 new Float:g_FightRadius[33], bool:g_Released[33], Float:g_ReleaseUntil[33]
 new bool:g_HoldDuck[33]
 new Float:g_SpeedCap[33]                      // botnav_set_speed (0: full speed)
+new Float:g_LookAt[33][3], Float:g_LookUntil[33]   // botnav_look: eyes on a place while it moves
 new g_OffTicks[33]
 new Float:g_Aim[33][3], g_AimW[33]             // look-ahead: a later waypoint in straight reach
 
@@ -195,6 +197,7 @@ public plugin_natives()
 	register_native("botnav_route", "n_route")
 	register_native("botnav_set_speed", "n_set_speed")
 	register_native("botnav_wall", "n_wall")
+	register_native("botnav_look", "n_look")
 }
 
 // A mesh made by the bots learning the map only exists after they finished
@@ -1303,13 +1306,22 @@ public fw_postthink(id)
 	}
 	set_pev(id, pev_velocity, vel)
 
-	// turn the view toward where we run, a few degrees per frame
+	// turn the view toward where we run, a few degrees per frame (or toward the place it was told to
+	// look at, a little quicker: checking a corner as it goes)
 	new Float:va[3]
 	pev(id, pev_v_angle, va)
-	new Float:diff = floatatan2(dy, dx, degrees) - va[1]
+	new Float:wantYaw = floatatan2(dy, dx, degrees), Float:turn = 6.0
+	if (get_gametime() < g_LookUntil[id])
+	{
+		new Float:eye[3]
+		pev(id, pev_origin, eye)
+		wantYaw = floatatan2(g_LookAt[id][1] - eye[1], g_LookAt[id][0] - eye[0], degrees)
+		turn = 9.0
+	}
+	new Float:diff = wantYaw - va[1]
 	while (diff > 180.0) diff -= 360.0
 	while (diff < -180.0) diff += 360.0
-	va[1] += floatclamp(diff, -6.0, 6.0)
+	va[1] += floatclamp(diff, -turn, turn)
 	set_pev(id, pev_v_angle, va)
 	return FMRES_IGNORED
 }
@@ -1652,6 +1664,18 @@ public n_status(plugin, params)
 {
 	new id = get_param(1)
 	return (1 <= id <= 32) ? g_State[id] : BN_IDLE
+}
+
+// botnav_look(id, Float:pos[3], Float:secs): its eyes on a place for a while as it moves (0 s: on its way again)
+public n_look(plugin, params)
+{
+	new id = get_param(1)
+	if (1 <= id <= 32)
+	{
+		get_array_f(2, g_LookAt[id], 3)
+		g_LookUntil[id] = get_gametime() + get_param_f(3)
+	}
+	return 1
 }
 
 public n_set_speed(plugin, params)
