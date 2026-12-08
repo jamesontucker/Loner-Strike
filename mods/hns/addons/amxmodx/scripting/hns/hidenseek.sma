@@ -91,6 +91,15 @@ new bool:g_bHsChecked[HS_MAX_CAND];
 new Float:g_fHsClue[33][3];
 new Float:g_fHsClueAt[33];
 new Float:g_fHsGoing[33][3];
+// a plan for the map (the app's Tactics page; the bot brain picks it and says who has which part: ls_plan
+// route). Seekers sweep their part's stops in order (the hiding spots round each), hold one (an exit to
+// block) or wait there for the rest of their group; hiders hide round their part's last stop and run along
+// their part's stops when found. No plan: as before
+#define PL_STOPS 12
+new g_PlN[33], g_PlAt[33], g_PlGroup[33], g_PlRound[33];
+new Float:g_fPl[33][PL_STOPS][3], g_PlDo[33][PL_STOPS], Float:g_fPlSecs[33][PL_STOPS], Float:g_fPlHere[33];
+new g_PlRoundNo, Float:g_fPlOutAt;
+new g_HsTries[33];
 
 /* save memory */
 new const g_sBlank[] = "";
@@ -3974,6 +3983,7 @@ bool:hnsbot_pick_hide(plr, Float:fOut[3])
 			}
 			
 			fScore += ((fFromSeekers >= 0.0) ? floatmin(fFromSeekers, 3000.0) * 0.4 : 1200.0) + fNear * 0.6 + random_float(0.0, 250.0);
+			fScore += hnsplan_hide_bonus(plr, fPos);
 			
 			if( hnsbot_memo_near(g_fHbDark, g_HbDarkN, fPos) )
 			{
@@ -4190,7 +4200,7 @@ hnsbot_flee(plr, seeker)
 			continue;
 		}
 		
-		fScore += fThemDist - fMeDist * 0.6 + random_float(0.0, 200.0);
+		fScore += fThemDist - fMeDist * 0.6 + random_float(0.0, 200.0) + hnsplan_flee_bonus(plr, fPos);
 		
 		// keep it among the best HB_FLEE_PICKS (replacing the worst)
 		new slot = -1;
@@ -4377,6 +4387,7 @@ hnsbot_memo(Float:fList[][3], &n, const Float:fPos[3])
 
 hnsseek_round_reset()
 {
+	g_PlRoundNo++;
 	for( new i = 0; i < HS_MAX_CAND; i++ )
 	{
 		g_bHsChecked[i] = false;
@@ -4512,8 +4523,16 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 	if( !g_bHsOn[plr] )
 	{
 		g_bHsOn[plr] = true;
+		g_HsTries[plr] = 0;
+		if( g_fPlOutAt < g_fHbSpawnTime[plr] )
+		{
+			g_fPlOutAt = fNow;
+		}
 		botnav_set_fight(plr, 800.0);
-		hnsseek_next(plr);
+		if( !hnsplan_seek(plr, fNow, BN_IDLE) )
+		{
+			hnsseek_next(plr);
+		}
 		return true;
 	}
 
@@ -4533,6 +4552,18 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 	}
 
 	new status = botnav_status(plr);
+
+	// (back from a chase: on with the plan where it left off)
+	if( g_HsTarget[plr] == -2 && (status == BN_ARRIVED || status == BN_FAILED || status == BN_IDLE) )
+	{
+		g_fHsClueAt[plr] = 0.0;
+		g_HsTarget[plr] = -1;
+		g_fPlHere[plr] = 0.0;
+	}
+	if( g_HsTarget[plr] != -2 && hnsplan_seek(plr, fNow, status) )
+	{
+		return true;
+	}
 
 	if( status == BN_ARRIVED || status == BN_FAILED || status == BN_IDLE || hnsbot_stuck(plr, fNow) )
 	{
@@ -4640,6 +4671,251 @@ hnsseek_next(plr)
 	g_HsTarget[plr] = best;
 	botnav_path_to(plr, fTo, 0);
 	hnsbot_moving(plr);
+}
+
+
+// The part of the side's plan this bot has (asked once a round; none: g_PlN 0)
+hnsplan_fetch(plr)
+{
+	if( g_PlRound[plr] == g_PlRoundNo )
+	{
+		return g_PlN[plr];
+	}
+	g_PlRound[plr] = g_PlRoundNo;
+	g_PlN[plr] = 0;
+	g_PlAt[plr] = 0;
+	g_fPlHere[plr] = 0.0;
+	new p = get_cvar_pointer("ls_plan_route");
+	if( !p )
+	{
+		return 0;
+	}
+	server_cmd("ls_plan route %d", plr);
+	server_exec();
+	new sRoute[1024], sWord[16];
+	get_pcvar_string(p, sRoute, charsmax(sRoute));
+	// "<serial> <group> <in it> <slot> x y z do secs ..."
+	new at = argparse(sRoute, 0, sWord, charsmax(sWord));
+	at = (at >= 0) ? argparse(sRoute, at, sWord, charsmax(sWord)) : -1;
+	if( at < 0 || equal(sWord, "none") )
+	{
+		return 0;
+	}
+	g_PlGroup[plr] = str_to_num(sWord);
+	at = argparse(sRoute, at, sWord, charsmax(sWord));
+	at = (at >= 0) ? argparse(sRoute, at, sWord, charsmax(sWord)) : -1;
+	new n;
+	while( at >= 0 && n < PL_STOPS )
+	{
+		new Float:v[3], bool:ok = true;
+		for( new k = 0; k < 3 && ok; k++ )
+		{
+			at = argparse(sRoute, at, sWord, charsmax(sWord));
+			ok = at >= 0;
+			v[k] = str_to_float(sWord);
+		}
+		if( !ok )
+		{
+			break;
+		}
+		at = argparse(sRoute, at, sWord, charsmax(sWord));
+		if( at < 0 )
+		{
+			break;
+		}
+		g_PlDo[plr][n] = sWord[0];
+		at = argparse(sRoute, at, sWord, charsmax(sWord));
+		g_fPlSecs[plr][n] = str_to_float(sWord);
+		g_fPl[plr][n] = v;
+		n++;
+		if( at < 0 )
+		{
+			break;
+		}
+	}
+	// (the first stop is where the group sets off from: not one to sweep)
+	g_PlN[plr] = n;
+	g_PlAt[plr] = (n > 1) ? 1 : 0;
+	return n;
+}
+
+// Its group's others still on the way to this stop (or behind it)
+bool:hnsplan_others_coming(plr)
+{
+	new Float:fThem[3];
+	for( new i = 1; i <= g_MaxPlayers; i++ )
+	{
+		if( i == plr || !g_bConnected[i] || !g_bAlive[i] || !is_user_bot(i) || cs_get_user_team(i) != cs_get_user_team(plr)
+			|| g_PlRound[i] != g_PlRoundNo || !g_PlN[i] || g_PlGroup[i] != g_PlGroup[plr] )
+		{
+			continue;
+		}
+		pev(i, pev_origin, fThem);
+		if( g_PlAt[i] < g_PlAt[plr] || (g_PlAt[i] == g_PlAt[plr] && get_distance_f(fThem, g_fPl[plr][g_PlAt[plr]]) > 350.0) )
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// A seeker on its plan: true while the plan has it doing something (the clue chase still comes first)
+bool:hnsplan_seek(plr, Float:fNow, status)
+{
+	if( !hnsplan_fetch(plr) || g_PlAt[plr] >= g_PlN[plr] )
+	{
+		return false;
+	}
+	new at = g_PlAt[plr];
+	new Float:fMe[3];
+	pev(plr, pev_origin, fMe);
+	new Float:fTo[3];
+	fTo = g_fPl[plr][at];
+	new Float:fDist = get_distance_f(fMe, fTo);
+	// on the way to the stop
+	if( g_fPlHere[plr] <= 0.0 )
+	{
+		if( fDist < 140.0 )
+		{
+			g_fPlHere[plr] = fNow;
+			if( g_PlDo[plr][at] != 'g' )
+			{
+				botnav_hold(plr, 0);
+			}
+			return true;
+		}
+		if( g_HsTarget[plr] != -3 || status == BN_ARRIVED || status == BN_FAILED || status == BN_IDLE || hnsbot_stuck(plr, fNow) )
+		{
+			if( g_HsTarget[plr] == -3 && (status == BN_FAILED || hnsbot_stuck(plr, fNow)) && ++g_HsTries[plr] > 3 )
+			{
+				// (no way there: the next one)
+				g_HsTries[plr] = 0;
+				g_PlAt[plr]++;
+				return g_PlAt[plr] < g_PlN[plr];
+			}
+			g_HsTarget[plr] = -3;
+			botnav_path_to(plr, fTo, 0);
+			hnsbot_moving(plr);
+		}
+		return true;
+	}
+	new Float:fSecs = g_fPlSecs[plr][at];
+	new bool:bDone;
+	switch( g_PlDo[plr][at] )
+	{
+		// hold: an exit to block, that long (until= is seconds since the seekers came out), else the round
+		case 'h': bDone = (fSecs > 0.0 && fNow - g_fPlHere[plr] > fSecs) || (fSecs < 0.0 && hnsplan_round_secs() > -fSecs);
+		// wait: for the group, or that long, 20 s at most
+		case 'w': bDone = (fSecs > 0.0) ? (fNow - g_fPlHere[plr] > fSecs) : (!hnsplan_others_coming(plr) || fNow - g_fPlHere[plr] > 20.0);
+		// go: the hiding spots round it, nearest first
+		default:
+		{
+			if( g_HsTarget[plr] == -3 || status == BN_ARRIVED || status == BN_FAILED || status == BN_IDLE || hnsbot_stuck(plr, fNow) )
+			{
+				if( g_HsTarget[plr] >= 0 )
+				{
+					g_bHsChecked[g_HsTarget[plr]] = true;
+				}
+				bDone = !hnsseek_near(plr, fTo, 700.0);
+			}
+		}
+	}
+	if( bDone )
+	{
+		g_PlAt[plr]++;
+		g_fPlHere[plr] = 0.0;
+		g_HsTarget[plr] = -1;
+		return g_PlAt[plr] < g_PlN[plr];
+	}
+	if( g_PlDo[plr][at] != 'g' )
+	{
+		// holding: still, watching the way in
+		botnav_hold(plr, 0);
+	}
+	return true;
+}
+
+// seconds since the seekers were let out
+Float:hnsplan_round_secs()
+{
+	return get_gametime() - g_fPlOutAt;
+}
+
+// Off to the nearest unchecked hiding spot within range of a place (false: none left there)
+bool:hnsseek_near(plr, const Float:fAround[3], Float:fRange)
+{
+	new bool:bSpots;
+	new count = min(hnsbot_candidate_count(bSpots), HS_MAX_CAND);
+	new Float:fMe[3], Float:fPos[3], area, best = -1, Float:fBest = 999999.0, Float:fTo[3];
+	pev(plr, pev_origin, fMe);
+	for( new i = 0; i < count; i++ )
+	{
+		if( g_bHsChecked[i] )
+		{
+			continue;
+		}
+		hnsbot_candidate(i, bSpots, fPos, area);
+		if( get_distance_f(fPos, fAround) > fRange )
+		{
+			continue;
+		}
+		new Float:fDist = get_distance_f(fMe, fPos);
+		if( fDist < 250.0 )
+		{
+			g_bHsChecked[i] = true;
+			continue;
+		}
+		// (not one another seeker's headed for)
+		new bool:bTaken;
+		for( new o = 1; o <= g_MaxPlayers && !bTaken; o++ )
+		{
+			bTaken = o != plr && g_bHsOn[o] && g_HsTarget[o] == i;
+		}
+		if( !bTaken && fDist < fBest )
+		{
+			fBest = fDist;
+			best = i;
+			fTo = fPos;
+		}
+	}
+	if( best < 0 )
+	{
+		return false;
+	}
+	g_HsTarget[plr] = best;
+	botnav_path_to(plr, fTo, 0);
+	hnsbot_moving(plr);
+	return true;
+}
+
+// A hider's plan: how near a place is to its part's hiding place (its last stop); 0 no plan
+Float:hnsplan_hide_bonus(plr, const Float:fPos[3])
+{
+	if( !hnsplan_fetch(plr) )
+	{
+		return 0.0;
+	}
+	new Float:fDist = get_distance_f(fPos, g_fPl[plr][g_PlN[plr] - 1]);
+	return (fDist < 700.0) ? 2500.0 - fDist : 0.0;
+}
+
+// ...and its way out when found: near any of its part's stops
+Float:hnsplan_flee_bonus(plr, const Float:fPos[3])
+{
+	if( !hnsplan_fetch(plr) )
+	{
+		return 0.0;
+	}
+	new Float:fBest = 0.0;
+	for( new k = 0; k < g_PlN[plr]; k++ )
+	{
+		new Float:fDist = get_distance_f(fPos, g_fPl[plr][k]);
+		if( fDist < 500.0 )
+		{
+			fBest = floatmax(fBest, 500.0 - fDist);
+		}
+	}
+	return fBest;
 }
 
 /* AMXX-Studio Notes - DO NOT MODIFY BELOW HERE
