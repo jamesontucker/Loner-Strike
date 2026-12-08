@@ -54,6 +54,20 @@ up after the furthest one's walk plus 5 s (6-30 s); no wait on the last stop.
 Limits: 64 plans, 4 groups, 12 stops, 8 ifs, 64 throws, 32 book lines a side, names 40 bytes, 256 KB. An unknown
 plan name in a book or finish is ignored. Unknown settings and lines are skipped here and kept by the app.
 
+### Modes
+A plan with no `modes` is for normal rounds (Classic, Match, War3, SuperHero, Pistols, Deagle, AWP, Scoutz, and
+Studio modes) with a bomb or hostages to play for. A mode that plays its own way uses only plans that name it, as posts: the mode's own
+fights, revives and errands come first.
+
+| `modes=` | side (its own word or `ct`) | stops that mean something | state |
+|---|---|---|---|
+| `laststand` | `defenders` | go, wait, hold | in the brain, not tested yet |
+| `jailbreak` | `guards` | go, wait, hold (the warden's orders come first) | in the brain, not tested yet |
+| `hns` | `seekers` | go, wait, hold | in the brain, not tested yet |
+| others | | | no plans: ZE, Zombie Plague, Deathrun, SoccerJam, Surf, Kreedz, Race, deathmatch, Gun Game, Knife, Grenade War, Fun, Paintball, Base Builder, BR |
+
+Throws, finishes, ifs and deadlines are for normal rounds.
+
 ## The brain (cs_bot_ls_plans.cpp)
 - **Pick** at round start, per side: forced (simulator) > a person's call > playbook > weights. Weight =
   often 1/2/3, x2 when the round is the plan's own kind, x1.4 won last, x0.8 lost, x0.35 lost twice. Never: none;
