@@ -378,6 +378,25 @@ const EVENTS: &[EventKind] = &[
     // Class Studio: gm_classes' forwards (lsc_on_chosen(id, c), lsc_on_ability(id, c, slot)); the class by its name
     EventKind { kind: "cls.on_chosen", sig: "public lsc_on_chosen(id, c)", register: &[], prelude: "", guard: "\tnew cname[32]\n\tcopy(cname, charsmax(cname), lsg_lsc_name(c))", values: &[("player", "id"), ("class", "@str:cname")], tail: "", named: Some("@class") },
     EventKind { kind: "cls.on_ability", sig: "public lsc_on_ability(id, c, slot)", register: &[], prelude: "", guard: "\tnew cname[32]\n\tcopy(cname, charsmax(cname), lsg_lsc_name(c))", values: &[("player", "id"), ("class", "@str:cname"), ("slot", "_:float(slot)")], tail: "", named: Some("@class") },
+    // Jailbreak, Racing and Zombie Escape (plugins/scripting/include/ls_happened.inc: every one is (a, b, const s[]))
+    EventKind { kind: "jail.on_warden", sig: "public jb_on_warden(a, b, const s[])", register: &[], prelude: "", guard: "\t#pragma unused a\n\t#pragma unused b\n\t#pragma unused s\n\tif (!lsg_ok(a))\n\t\treturn", values: &[("player", "a")], tail: "", named: None },
+    EventKind { kind: "jail.on_order", sig: "public jb_on_order(a, b, const s[])", register: &[], prelude: "", guard: "\t#pragma unused a\n\t#pragma unused b\n\t#pragma unused s", values: &[("player", "a"), ("order", "@str:s")], tail: "", named: None },
+    EventKind { kind: "jail.on_rebel", sig: "public jb_on_rebel(a, b, const s[])", register: &[], prelude: "", guard: "\t#pragma unused a\n\t#pragma unused b\n\t#pragma unused s\n\tif (!lsg_ok(a))\n\t\treturn", values: &[("player", "a"), ("why", "@str:s"), ("game", "b ? 1 : 0")], tail: "", named: None },
+    EventKind { kind: "jail.on_freekill", sig: "public jb_on_freekill(a, b, const s[])", register: &[], prelude: "", guard: "\t#pragma unused a\n\t#pragma unused b\n\t#pragma unused s", values: &[("guard", "a"), ("victim", "b")], tail: "", named: None },
+    EventKind { kind: "jail.on_lr_start", sig: "public jb_on_lr_start(a, b, const s[])", register: &[], prelude: "", guard: "\t#pragma unused a\n\t#pragma unused b\n\t#pragma unused s", values: &[("prisoner", "a"), ("guard", "b"), ("kind", "@str:s")], tail: "", named: None },
+    EventKind { kind: "jail.on_lr_end", sig: "public jb_on_lr_end(a, b, const s[])", register: &[], prelude: "", guard: "\t#pragma unused a\n\t#pragma unused b\n\t#pragma unused s", values: &[("winner", "a"), ("loser", "b"), ("kind", "@str:s")], tail: "", named: None },
+    EventKind { kind: "jail.on_cells", sig: "public jb_on_cells(a, b, const s[])", register: &[], prelude: "", guard: "\t#pragma unused a\n\t#pragma unused b\n\t#pragma unused s", values: &[("player", "a"), ("how", "@str:s")], tail: "", named: None },
+    EventKind { kind: "race.on_start", sig: "public race_on_start(a, b, const s[])", register: &[], prelude: "", guard: "\t#pragma unused a\n\t#pragma unused b\n\t#pragma unused s", values: &[("laps", "_:float(a)"), ("checkpoints", "_:float(b)")], tail: "", named: None },
+    EventKind { kind: "race.on_checkpoint", sig: "public race_on_checkpoint(a, b, const s[])", register: &[], prelude: "", guard: "\t#pragma unused a\n\t#pragma unused b\n\t#pragma unused s\n\tif (!lsg_ok(a))\n\t\treturn", values: &[("player", "a"), ("number", "_:float(b)")], tail: "", named: None },
+    EventKind { kind: "race.on_lap", sig: "public race_on_lap(a, b, const s[])", register: &[], prelude: "", guard: "\t#pragma unused a\n\t#pragma unused b\n\t#pragma unused s\n\tif (!lsg_ok(a))\n\t\treturn", values: &[("player", "a"), ("lap", "_:float(b)")], tail: "", named: None },
+    EventKind { kind: "race.on_finish", sig: "public race_on_finish(a, b, const s[])", register: &[], prelude: "", guard: "\t#pragma unused a\n\t#pragma unused b\n\t#pragma unused s\n\tif (!lsg_ok(a))\n\t\treturn", values: &[("player", "a"), ("place", "_:float(b)"), ("secs", "_:str_to_float(s)")], tail: "", named: None },
+    EventKind { kind: "race.on_end", sig: "public race_on_end(a, b, const s[])", register: &[], prelude: "", guard: "\t#pragma unused a\n\t#pragma unused b\n\t#pragma unused s", values: &[("player", "a")], tail: "", named: None },
+    EventKind { kind: "ze.on_first", sig: "public ze_on_first(a, b, const s[])", register: &[], prelude: "", guard: "\t#pragma unused a\n\t#pragma unused b\n\t#pragma unused s\n\tif (!lsg_ok(a))\n\t\treturn", values: &[("player", "a")], tail: "", named: None },
+    EventKind { kind: "ze.on_infected", sig: "public ze_on_infected(a, b, const s[])", register: &[], prelude: "", guard: "\t#pragma unused a\n\t#pragma unused b\n\t#pragma unused s\n\tif (!lsg_ok(a))\n\t\treturn", values: &[("player", "a"), ("attacker", "b")], tail: "", named: None },
+    EventKind { kind: "ze.on_button", sig: "public ze_on_button(a, b, const s[])", register: &[], prelude: "", guard: "\t#pragma unused a\n\t#pragma unused b\n\t#pragma unused s\n\tif (!lsg_ok(a))\n\t\treturn", values: &[("player", "a"), ("button", "b")], tail: "", named: None },
+    EventKind { kind: "ze.on_escape", sig: "public ze_on_escape(a, b, const s[])", register: &[], prelude: "", guard: "\t#pragma unused a\n\t#pragma unused b\n\t#pragma unused s", values: &[("player", "a")], tail: "", named: None },
+    EventKind { kind: "ze.on_escaped", sig: "public ze_on_escaped(a, b, const s[])", register: &[], prelude: "", guard: "\t#pragma unused a\n\t#pragma unused b\n\t#pragma unused s\n\tif (!lsg_ok(a))\n\t\treturn", values: &[("player", "a")], tail: "", named: None },
+    EventKind { kind: "ze.on_end", sig: "public ze_on_end(a, b, const s[])", register: &[], prelude: "", guard: "\t#pragma unused a\n\t#pragma unused b\n\t#pragma unused s", values: &[("humans", "a ? 1 : 0"), ("why", "@str:s")], tail: "", named: None },
     EventKind { kind: "br.on_landed", sig: "public ls_on_landed(id)", register: &[], prelude: "", guard: "", values: &[("player", "id")], tail: "", named: None },
     EventKind { kind: "br.on_lobby_end", sig: "public ls_on_lobby_end(squads)", register: &[], prelude: "", guard: "", values: &[("squads", "_:float(squads)")], tail: "", named: None },
     EventKind { kind: "turret.on_placed", sig: "public ls_on_turret(ent, owner)", register: &[], prelude: "", guard: "", values: &[("turret", "ent"), ("owner", "owner >= 1 && owner <= MaxClients ? owner : 0")], tail: "", named: None },
@@ -792,7 +811,7 @@ impl<'a> Gen<'a> {
         if let Some(e) = cls::pure_value(self, node, n, def) {
             return Val { expr: e, ty }; // Class Studio
         }
-        if let Some(e) = ours::pure_value(self, node, n, def) {
+        if let Some(e) = ours::pure_value(self, node, n, def, pin) {
             return Val { expr: e, ty }; // custom weapons
         }
         if let Some(e) = engine::pure_value(self, node, n, def, pin) {
@@ -4525,6 +4544,7 @@ const V3_KINDS: &[&str] = &[
     "marker.",
     "proj.", // T1fix
     "wpn.on_", // Weapon Studio events (positions are vectors)
+    "hint.", "jail.order", // map hints and an order's spot are vectors
     "fn.", "macro.", "struct.", "enum.", "array.", "map.", "vec.", "flow.sequence", "flow.do_", "flow.gate", "flow.flipflop", "flow.for_loop", "flow.while", "flow.for_each_array", "flow.switch_", "flow.if_valid", "timer.retrigger", "timer.by_function",
     "timer.clear", "timer.is_active", "debug.print", "logic.equal", "logic.select", "cond.is_valid", "player.is_player", "creature.is", "math.fn", "math.clamp", "math.lerp", "math.in_range", "math.number", "text.literal", "text.append", "text.format", "text.contains", "text.length", "text.to_number", "text.from",
 ];

@@ -167,7 +167,10 @@
   "Data tables",
   "Projectiles",
   "HUD & View",
-  "Collision"
+  "Collision",
+  "Jailbreak",
+  "Racing",
+  "Zombie Escape"
  ],
  "nodes": [
   {
@@ -33005,6 +33008,1254 @@
    ],
    "params": [],
    "keywords": "class menu pick choose open role hero"
+  },
+  {
+   "type": "power.apply",
+   "title": "Apply Power",
+   "category": "Players",
+   "help": "Puts one of Class Studio's powers on a living player for some seconds: slow, freeze, burn, shield, speed, invisible and more. Strength 0 is the usual. By gets the kill for burn and poison, and is who a knockback pushes away from. It ends on death and at the next spawn.",
+   "inputs": [
+    {
+     "id": "exec",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player",
+     "required": true
+    },
+    {
+     "id": "secs",
+     "type": "number",
+     "label": "Seconds",
+     "param": "secs"
+    },
+    {
+     "id": "strength",
+     "type": "number",
+     "label": "Strength",
+     "param": "strength"
+    },
+    {
+     "id": "by",
+     "type": "player",
+     "label": "By",
+     "optional": true
+    }
+   ],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "done",
+     "type": "bool",
+     "label": "Applied"
+    }
+   ],
+   "params": [
+    {
+     "id": "power",
+     "label": "Power",
+     "kind": "choice",
+     "default": "slow",
+     "choices": [
+      [
+       "slow",
+       "Slow"
+      ],
+      [
+       "freeze",
+       "Freeze"
+      ],
+      [
+       "burn",
+       "Burn"
+      ],
+      [
+       "poison",
+       "Poison"
+      ],
+      [
+       "mark",
+       "Mark (red glow)"
+      ],
+      [
+       "knockback",
+       "Knockback"
+      ],
+      [
+       "heal",
+       "Heal"
+      ],
+      [
+       "speed",
+       "Speed"
+      ],
+      [
+       "shield",
+       "Shield"
+      ],
+      [
+       "power",
+       "Damage boost"
+      ],
+      [
+       "invisible",
+       "Invisible"
+      ],
+      [
+       "gravity",
+       "Gravity"
+      ],
+      [
+       "double_jump",
+       "Double jump"
+      ],
+      [
+       "wall_climb",
+       "Wall climb"
+      ],
+      [
+       "jetpack",
+       "Jetpack"
+      ]
+     ]
+    },
+    {
+     "id": "secs",
+     "label": "Seconds",
+     "kind": "number",
+     "default": 3,
+     "min": 0.1,
+     "max": 600
+    },
+    {
+     "id": "strength",
+     "label": "Strength",
+     "kind": "number",
+     "default": 0,
+     "min": 0,
+     "max": 3000
+    }
+   ],
+   "keywords": "effect ability status buff debuff slow freeze burn poison shield mark invisible speed gravity knockback power-up"
+  },
+  {
+   "type": "power.clear",
+   "title": "Clear Powers",
+   "category": "Players",
+   "help": "Ends one power on a player, or all of them: from Apply Power, a class's ability or a custom weapon. A class's power that lasts till death stays.",
+   "inputs": [
+    {
+     "id": "exec",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player",
+     "required": true
+    }
+   ],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    }
+   ],
+   "params": [
+    {
+     "id": "power",
+     "label": "Power",
+     "kind": "choice",
+     "default": "all",
+     "choices": [
+      [
+       "all",
+       "All of them"
+      ],
+      [
+       "slow",
+       "Slow"
+      ],
+      [
+       "freeze",
+       "Freeze"
+      ],
+      [
+       "burn",
+       "Burn"
+      ],
+      [
+       "poison",
+       "Poison"
+      ],
+      [
+       "mark",
+       "Mark (red glow)"
+      ],
+      [
+       "heal",
+       "Heal"
+      ],
+      [
+       "speed",
+       "Speed"
+      ],
+      [
+       "shield",
+       "Shield"
+      ],
+      [
+       "power",
+       "Damage boost"
+      ],
+      [
+       "invisible",
+       "Invisible"
+      ],
+      [
+       "gravity",
+       "Gravity"
+      ],
+      [
+       "double_jump",
+       "Double jump"
+      ],
+      [
+       "wall_climb",
+       "Wall climb"
+      ],
+      [
+       "jetpack",
+       "Jetpack"
+      ]
+     ]
+    }
+   ],
+   "keywords": "effect ability status cure remove end clean unfreeze power"
+  },
+  {
+   "type": "power.has",
+   "title": "Has Power",
+   "category": "Players",
+   "help": "Is this power on the player now? From Apply Power, a class's ability or a custom weapon.",
+   "inputs": [
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player",
+     "required": true
+    }
+   ],
+   "outputs": [
+    {
+     "id": "out",
+     "type": "bool",
+     "label": "Has it"
+    }
+   ],
+   "params": [
+    {
+     "id": "power",
+     "label": "Power",
+     "kind": "choice",
+     "default": "slow",
+     "choices": [
+      [
+       "slow",
+       "Slow"
+      ],
+      [
+       "freeze",
+       "Freeze"
+      ],
+      [
+       "burn",
+       "Burn"
+      ],
+      [
+       "poison",
+       "Poison"
+      ],
+      [
+       "mark",
+       "Mark (red glow)"
+      ],
+      [
+       "heal",
+       "Heal"
+      ],
+      [
+       "speed",
+       "Speed"
+      ],
+      [
+       "shield",
+       "Shield"
+      ],
+      [
+       "power",
+       "Damage boost"
+      ],
+      [
+       "invisible",
+       "Invisible"
+      ],
+      [
+       "gravity",
+       "Gravity"
+      ],
+      [
+       "double_jump",
+       "Double jump"
+      ],
+      [
+       "wall_climb",
+       "Wall climb"
+      ],
+      [
+       "jetpack",
+       "Jetpack"
+      ]
+     ]
+    }
+   ],
+   "pure": true,
+   "keywords": "effect ability status check is slowed frozen burning power"
+  },
+  {
+   "type": "hint.nearest",
+   "title": "Nearest Hint Spot",
+   "category": "Map markers",
+   "help": "The map hint of this kind closest to a position, and the way it faces. The spots are the map's hints (Map editor or Nav fixer, Hints); a map with none finds nothing.",
+   "inputs": [
+    {
+     "id": "pos",
+     "type": "vector",
+     "label": "Position",
+     "required": true
+    }
+   ],
+   "outputs": [
+    {
+     "id": "out",
+     "type": "vector",
+     "label": "Spot"
+    },
+    {
+     "id": "yaw",
+     "type": "number",
+     "label": "Facing"
+    },
+    {
+     "id": "found",
+     "type": "bool",
+     "label": "Found"
+    }
+   ],
+   "params": [
+    {
+     "id": "kind",
+     "label": "Kind",
+     "kind": "choice",
+     "default": "camp",
+     "choices": [
+      [
+       "camp",
+       "Camp spot"
+      ],
+      [
+       "sniper",
+       "Sniper spot"
+      ],
+      [
+       "hold",
+       "Hold point"
+      ],
+      [
+       "use",
+       "Button"
+      ],
+      [
+       "base",
+       "Base spot"
+      ],
+      [
+       "jump",
+       "Jump"
+      ],
+      [
+       "duck",
+       "Duck"
+      ],
+      [
+       "avoid",
+       "Avoid zone"
+      ]
+     ]
+    },
+    {
+     "id": "team",
+     "label": "Team",
+     "kind": "choice",
+     "default": "any",
+     "choices": [
+      [
+       "any",
+       "Any team"
+      ],
+      [
+       "t",
+       "Terrorists"
+      ],
+      [
+       "ct",
+       "Counter-Terrorists"
+      ]
+     ]
+    }
+   ],
+   "pure": true,
+   "keywords": "hint camp sniper hold base spot nearest closest waypoint lsh"
+  },
+  {
+   "type": "hint.random",
+   "title": "Random Hint Spot",
+   "category": "Map markers",
+   "help": "One of the map's hints of this kind, a different one each time it's read. The spots are the map's hints (Map editor or Nav fixer, Hints); a map with none finds nothing.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "out",
+     "type": "vector",
+     "label": "Spot"
+    },
+    {
+     "id": "found",
+     "type": "bool",
+     "label": "Found"
+    }
+   ],
+   "params": [
+    {
+     "id": "kind",
+     "label": "Kind",
+     "kind": "choice",
+     "default": "camp",
+     "choices": [
+      [
+       "camp",
+       "Camp spot"
+      ],
+      [
+       "sniper",
+       "Sniper spot"
+      ],
+      [
+       "hold",
+       "Hold point"
+      ],
+      [
+       "use",
+       "Button"
+      ],
+      [
+       "base",
+       "Base spot"
+      ],
+      [
+       "jump",
+       "Jump"
+      ],
+      [
+       "duck",
+       "Duck"
+      ],
+      [
+       "avoid",
+       "Avoid zone"
+      ]
+     ]
+    },
+    {
+     "id": "team",
+     "label": "Team",
+     "kind": "choice",
+     "default": "any",
+     "choices": [
+      [
+       "any",
+       "Any team"
+      ],
+      [
+       "t",
+       "Terrorists"
+      ],
+      [
+       "ct",
+       "Counter-Terrorists"
+      ]
+     ]
+    }
+   ],
+   "pure": true,
+   "keywords": "hint camp sniper hold base spot random pick waypoint lsh"
+  },
+  {
+   "type": "hint.all",
+   "title": "All Hint Spots",
+   "category": "Map markers",
+   "help": "Every map hint of this kind, as an array of positions (empty when there are none). The spots are the map's hints (Map editor or Nav fixer, Hints); a map with none finds nothing.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "out",
+     "type": "array<vector>",
+     "label": "Spots"
+    }
+   ],
+   "params": [
+    {
+     "id": "kind",
+     "label": "Kind",
+     "kind": "choice",
+     "default": "camp",
+     "choices": [
+      [
+       "camp",
+       "Camp spot"
+      ],
+      [
+       "sniper",
+       "Sniper spot"
+      ],
+      [
+       "hold",
+       "Hold point"
+      ],
+      [
+       "use",
+       "Button"
+      ],
+      [
+       "base",
+       "Base spot"
+      ],
+      [
+       "jump",
+       "Jump"
+      ],
+      [
+       "duck",
+       "Duck"
+      ],
+      [
+       "avoid",
+       "Avoid zone"
+      ]
+     ]
+    },
+    {
+     "id": "team",
+     "label": "Team",
+     "kind": "choice",
+     "default": "any",
+     "choices": [
+      [
+       "any",
+       "Any team"
+      ],
+      [
+       "t",
+       "Terrorists"
+      ],
+      [
+       "ct",
+       "Counter-Terrorists"
+      ]
+     ]
+    }
+   ],
+   "pure": true,
+   "keywords": "hint camp sniper hold base spots list array all waypoint lsh"
+  },
+  {
+   "type": "jail.on_warden",
+   "title": "On Became Warden",
+   "category": "Jailbreak",
+   "help": "Runs when a guard becomes the warden: picked, claimed or taking over.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Warden"
+    }
+   ],
+   "params": [],
+   "keywords": "jail jailbreak warden guard",
+   "event": true
+  },
+  {
+   "type": "jail.on_order",
+   "title": "On Order Given",
+   "category": "Jailbreak",
+   "help": "Runs when the prisoners get an order. Warden is nobody when the prison gave it.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Warden"
+    },
+    {
+     "id": "order",
+     "type": "text",
+     "label": "Order"
+    }
+   ],
+   "params": [],
+   "keywords": "jail jailbreak order warden command",
+   "event": true
+  },
+  {
+   "type": "jail.on_rebel",
+   "title": "On Rebel",
+   "category": "Jailbreak",
+   "help": "Runs when a prisoner becomes kill on sight: for rebelling, or out of one of the warden's games.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Prisoner"
+    },
+    {
+     "id": "why",
+     "type": "text",
+     "label": "Why"
+    },
+    {
+     "id": "game",
+     "type": "bool",
+     "label": "Lost a game"
+    }
+   ],
+   "params": [],
+   "keywords": "jail jailbreak rebel kos kill on sight prisoner",
+   "event": true
+  },
+  {
+   "type": "jail.on_freekill",
+   "title": "On Freekill",
+   "category": "Jailbreak",
+   "help": "Runs when a guard kills a prisoner who wasn't kill on sight.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "guard",
+     "type": "player",
+     "label": "Guard"
+    },
+    {
+     "id": "victim",
+     "type": "player",
+     "label": "Prisoner"
+    }
+   ],
+   "params": [],
+   "keywords": "jail jailbreak freekill guard",
+   "event": true
+  },
+  {
+   "type": "jail.on_lr_start",
+   "title": "On Last Request Start",
+   "category": "Jailbreak",
+   "help": "Runs when the last prisoner's duel begins.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "prisoner",
+     "type": "player",
+     "label": "Prisoner"
+    },
+    {
+     "id": "guard",
+     "type": "player",
+     "label": "Guard"
+    },
+    {
+     "id": "kind",
+     "type": "text",
+     "label": "Duel"
+    }
+   ],
+   "params": [],
+   "keywords": "jail jailbreak last request lr duel",
+   "event": true
+  },
+  {
+   "type": "jail.on_lr_end",
+   "title": "On Last Request End",
+   "category": "Jailbreak",
+   "help": "Runs when a last request's duel is over. Winner is nobody when neither won.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "winner",
+     "type": "player",
+     "label": "Winner"
+    },
+    {
+     "id": "loser",
+     "type": "player",
+     "label": "Loser"
+    },
+    {
+     "id": "kind",
+     "type": "text",
+     "label": "Duel"
+    }
+   ],
+   "params": [],
+   "keywords": "jail jailbreak last request lr duel win",
+   "event": true
+  },
+  {
+   "type": "jail.on_cells",
+   "title": "On Cells Open",
+   "category": "Jailbreak",
+   "help": "Runs when the cells open. Player is whoever opened them, or nobody.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player"
+    },
+    {
+     "id": "how",
+     "type": "text",
+     "label": "How"
+    }
+   ],
+   "params": [],
+   "keywords": "jail jailbreak cells doors open",
+   "event": true
+  },
+  {
+   "type": "jail.warden",
+   "title": "Get Warden",
+   "category": "Jailbreak",
+   "help": "The living warden, or nobody.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "out",
+     "type": "player",
+     "label": "Warden"
+    }
+   ],
+   "params": [],
+   "pure": true,
+   "keywords": "jail jailbreak warden who"
+  },
+  {
+   "type": "jail.is_rebel",
+   "title": "Is Rebel",
+   "category": "Jailbreak",
+   "help": "Is this prisoner kill on sight? No for guards and the dead.",
+   "inputs": [
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player",
+     "required": true
+    }
+   ],
+   "outputs": [
+    {
+     "id": "out",
+     "type": "bool",
+     "label": "Rebel"
+    }
+   ],
+   "params": [],
+   "pure": true,
+   "keywords": "jail jailbreak rebel kos kill on sight"
+  },
+  {
+   "type": "jail.order",
+   "title": "Give Order",
+   "category": "Jailbreak",
+   "help": "Gives the prisoners an order as the warden's, opening the cells first when it needs them open. Position is where for Go to, Race and Red light (unwired: where the warden looks). Given is no with no round going, during a last request, or with no warden (Open the cells and Freeday work without one).",
+   "inputs": [
+    {
+     "id": "exec",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "pos",
+     "type": "vector",
+     "label": "Position",
+     "optional": true
+    }
+   ],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "done",
+     "type": "bool",
+     "label": "Given"
+    }
+   ],
+   "params": [
+    {
+     "id": "order",
+     "label": "Order",
+     "kind": "choice",
+     "default": "freeday",
+     "choices": [
+      [
+       "open",
+       "Open the cells"
+      ],
+      [
+       "freeday",
+       "Freeday"
+      ],
+      [
+       "stay",
+       "Stay"
+      ],
+      [
+       "follow",
+       "Follow the warden"
+      ],
+      [
+       "goto",
+       "Go to"
+      ],
+      [
+       "race",
+       "Race"
+      ],
+      [
+       "box",
+       "Boxing"
+      ],
+      [
+       "simon",
+       "Simon Says"
+      ],
+      [
+       "redlight",
+       "Red light, green light"
+      ],
+      [
+       "react",
+       "Last to react"
+      ],
+      [
+       "hide",
+       "Hide and seek"
+      ],
+      [
+       "none",
+       "Cancel the order"
+      ]
+     ]
+    }
+   ],
+   "keywords": "jail jailbreak order warden command open cells freeday game"
+  },
+  {
+   "type": "race.on_start",
+   "title": "On Race Start",
+   "category": "Racing",
+   "help": "Runs when the race starts.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "laps",
+     "type": "number",
+     "label": "Laps"
+    },
+    {
+     "id": "checkpoints",
+     "type": "number",
+     "label": "Checkpoints"
+    }
+   ],
+   "params": [],
+   "keywords": "race racing kart start go",
+   "event": true
+  },
+  {
+   "type": "race.on_checkpoint",
+   "title": "On Checkpoint Passed",
+   "category": "Racing",
+   "help": "Runs when a racer goes through their next checkpoint.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player"
+    },
+    {
+     "id": "number",
+     "type": "number",
+     "label": "Checkpoint"
+    }
+   ],
+   "params": [],
+   "keywords": "race racing kart checkpoint",
+   "event": true
+  },
+  {
+   "type": "race.on_lap",
+   "title": "On Lap Done",
+   "category": "Racing",
+   "help": "Runs when a racer finishes a lap (the last one too).",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player"
+    },
+    {
+     "id": "lap",
+     "type": "number",
+     "label": "Lap"
+    }
+   ],
+   "params": [],
+   "keywords": "race racing kart lap",
+   "event": true
+  },
+  {
+   "type": "race.on_finish",
+   "title": "On Race Finish",
+   "category": "Racing",
+   "help": "Runs when a racer crosses the finish line.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player"
+    },
+    {
+     "id": "place",
+     "type": "number",
+     "label": "Place"
+    },
+    {
+     "id": "secs",
+     "type": "number",
+     "label": "Seconds"
+    }
+   ],
+   "params": [],
+   "keywords": "race racing kart finish place win time",
+   "event": true
+  },
+  {
+   "type": "race.on_end",
+   "title": "On Race Over",
+   "category": "Racing",
+   "help": "Runs when the race is over. Winner is nobody when no one finished.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Winner"
+    }
+   ],
+   "params": [],
+   "keywords": "race racing kart end over winner",
+   "event": true
+  },
+  {
+   "type": "race.place",
+   "title": "Get Race Place",
+   "category": "Racing",
+   "help": "A racer's place, the lap they're on and the checkpoints they've passed on it. 0 when they aren't racing.",
+   "inputs": [
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player",
+     "required": true
+    }
+   ],
+   "outputs": [
+    {
+     "id": "out",
+     "type": "number",
+     "label": "Place"
+    },
+    {
+     "id": "lap",
+     "type": "number",
+     "label": "Lap"
+    },
+    {
+     "id": "checkpoint",
+     "type": "number",
+     "label": "Checkpoints"
+    }
+   ],
+   "params": [],
+   "pure": true,
+   "keywords": "race racing kart place position lap checkpoint standing"
+  },
+  {
+   "type": "ze.on_first",
+   "title": "On First Zombie",
+   "category": "Zombie Escape",
+   "help": "Runs for each first zombie as the infection starts.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Zombie"
+    }
+   ],
+   "params": [],
+   "keywords": "zombie escape ze first infection start",
+   "event": true
+  },
+  {
+   "type": "ze.on_infected",
+   "title": "On Infected",
+   "category": "Zombie Escape",
+   "help": "Runs when a zombie infects a human. Not for the first zombies or ones coming back.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player"
+    },
+    {
+     "id": "attacker",
+     "type": "player",
+     "label": "Infected by"
+    }
+   ],
+   "params": [],
+   "keywords": "zombie escape ze infect bite",
+   "event": true
+  },
+  {
+   "type": "ze.on_button",
+   "title": "On Human Pressed Button",
+   "category": "Zombie Escape",
+   "help": "Runs when a human presses one of the map's buttons: calling the ride, opening a door.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player"
+    },
+    {
+     "id": "button",
+     "type": "entity",
+     "label": "Button"
+    }
+   ],
+   "params": [],
+   "keywords": "zombie escape ze ride called lift button door",
+   "event": true
+  },
+  {
+   "type": "ze.on_escape",
+   "title": "On Escape Opened",
+   "category": "Zombie Escape",
+   "help": "Runs when the map's end goes off and nobody comes back any more. Player is whoever set it off, or nobody.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player"
+    }
+   ],
+   "params": [],
+   "keywords": "zombie escape ze end nuke ride",
+   "event": true
+  },
+  {
+   "type": "ze.on_escaped",
+   "title": "On Escaped",
+   "category": "Zombie Escape",
+   "help": "Runs for each human who got away when the round is won by the escape.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player"
+    }
+   ],
+   "params": [],
+   "keywords": "zombie escape ze escaped win survivor",
+   "event": true
+  },
+  {
+   "type": "ze.on_end",
+   "title": "On Escape Round Over",
+   "category": "Zombie Escape",
+   "help": "Runs when a Zombie Escape round ends: who won, and why.",
+   "inputs": [],
+   "outputs": [
+    {
+     "id": "then",
+     "type": "exec",
+     "label": ""
+    },
+    {
+     "id": "humans",
+     "type": "bool",
+     "label": "Humans won"
+    },
+    {
+     "id": "why",
+     "type": "text",
+     "label": "Why"
+    }
+   ],
+   "params": [],
+   "keywords": "zombie escape ze round result win end",
+   "event": true
+  },
+  {
+   "type": "ze.is_zombie",
+   "title": "Is Zombie",
+   "category": "Zombie Escape",
+   "help": "Is this player a living zombie?",
+   "inputs": [
+    {
+     "id": "player",
+     "type": "player",
+     "label": "Player",
+     "required": true
+    }
+   ],
+   "outputs": [
+    {
+     "id": "out",
+     "type": "bool",
+     "label": "Zombie"
+    }
+   ],
+   "params": [],
+   "pure": true,
+   "keywords": "zombie escape ze infected human"
   }
  ]
 }

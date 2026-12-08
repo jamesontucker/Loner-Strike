@@ -1569,6 +1569,7 @@ make_warden(id, const how[])
 	if (old && old != id && is_user_bot(old))
 		guard_reset(old)
 	say_all("JB_WARDEN_IS", id, why_key(how))
+	ls_happened("jb_on_warden", id)
 	jlog("warden %d bot %d how %s t %.1f", id, g_WardenBot, how, get_gametime() - g_RoundStart)
 	if (!g_WardenBot)
 	{
@@ -1714,6 +1715,7 @@ set_order(order, by, const Float:pos[3])
 	say_all("JB_ORDER_BY", who, fmt("#%s#", ORDER_KEY[order]))
 	set_hudmessage(255, 200, 60, -1.0, 0.25, 0, 0.0, 4.0, 0.2, 0.5, -1)
 	ShowSyncHudMsg(0, g_HudBig, "%L", LANG_PLAYER, ORDER_KEY[order])
+	ls_happened("jb_on_order", by, 0, ORDER_ID[order])
 	jlog("order %s by %d bot %d t %.1f", ORDER_ID[order], by, g_OrderByBot, get_gametime() - g_RoundStart)
 	if (is_game(order))
 		game_begin(order)
@@ -1770,6 +1772,7 @@ cells_opened(how, by)
 	g_OpenHow = how
 	g_OpenAt = get_gametime()
 	jlog("cells_open how %s by %d t %.1f", OPEN_ID[how], by, g_OpenAt - g_RoundStart)
+	ls_happened("jb_on_cells", by, 0, OPEN_ID[how])
 	say_all("JB_CELLS_OPEN")
 	// (every cell door, a moment later: jb_temple's upper cells have a button of their own, and a
 	// warden's press opened only the lower ones - their prisoners shut in, "not following")
@@ -1797,6 +1800,58 @@ public api_fights(a, b)
 	if (g_DuelOn && ((a == g_Duel[0] && b == g_Duel[1]) || (a == g_Duel[1] && b == g_Duel[0])))
 		return 1
 	return g_Rebel[a] || g_Rebel[b]
+}
+
+/* ---- Game Mode Studio's Jailbreak nodes (callfunc, no native needed; events: ls_happened.inc) ---- */
+#include <ls_happened>
+
+// the warden (0 none), and is this prisoner kill on sight?
+public api_warden()
+	return g_Warden && is_user_alive(g_Warden) ? g_Warden : 0
+
+public api_rebel(id)
+	return id >= 1 && id <= g_MaxPlayers && is_user_alive(id) && g_Rebel[id] ? 1 : 0
+
+// an order, as the warden's (the prison's own, with no warden: only the cells and a freeday). `what` is
+// ORDER_ID's word, or "open"; at: where (goto, race, redlight), has 0: where the warden looks. One a
+// second at most. 1 when given
+new Float:g_StudioOrderAt
+
+public api_order(const what[], const Float:at[3], has)
+{
+	new w = api_warden(), order = -1
+	for (new k = 0; k < O_KINDS; k++)
+		if (k != O_CELLS && equal(what, ORDER_ID[k]))
+			order = k
+	new bool:opens = equal(what, "open") != 0
+	if (!g_Live || g_DuelOn || (order < 0 && !opens) || (!w && !opens && order != O_FREEDAY) || get_gametime() - g_StudioOrderAt < 1.0)
+		return 0
+	g_StudioOrderAt = get_gametime()
+	if (!g_CellsOpen && order != O_STAY && order != O_NONE)
+		open_cells(w, OPEN_MENU)
+	else if (opens)
+		return 0
+	if (!opens)
+	{
+		new Float:pos[3], ia[3]
+		if (has)
+		{
+			for (new k = 0; k < 3; k++)
+				pos[k] = at[k]
+		}
+		else if (order == O_FOLLOW)
+			pev(w, pev_origin, pos)
+		else if (w)
+		{
+			get_user_origin(w, ia, 3)
+			IVecFVec(ia, pos)
+			pos[2] += 16.0
+		}
+		set_order(order, w, pos)
+	}
+	// (a bot warden leaves it a while before its own next one)
+	g_NextOrderAt = floatmax(g_NextOrderAt, get_gametime() + 20.0)
+	return 1
 }
 
 public task_doors()
@@ -1841,6 +1896,7 @@ make_rebel(id, const why[], bool:game = false, bool:quiet = false)
 	g_RebelGame[id] = game
 	g_RebelAt[id] = get_gametime()
 	copy(g_RebelWhy[id], charsmax(g_RebelWhy[]), why)
+	ls_happened("jb_on_rebel", id, game, why)
 	if (!quiet)
 		say_all(game ? "JB_OUT" : "JB_KOS", id, why_key(why))
 	new Float:at[3]
@@ -1981,6 +2037,7 @@ public fw_killed_post(victim, killer, gib)
 		else if (g_Live)
 		{
 			g_Freekills[killer]++
+			ls_happened("jb_on_freekill", killer, victim)
 			new lim = get_pcvar_num(g_pFkLimit)
 			say_all("JB_FREEKILLED", killer, victim, g_Freekills[killer], lim)
 			set_hudmessage(255, 40, 40, -1.0, 0.32, 0, 0.0, 5.0, 0.1, 0.5, -1)
@@ -2288,6 +2345,7 @@ start_duel(p, g, kind)
 	lsc_suspend(p, 1)
 	lsc_suspend(g, 1)
 	say_all("JB_LR_START", p, g, fmt("#%s#", DUEL_KEY[kind]))
+	ls_happened("jb_on_lr_start", p, g, DUEL_ID[kind])
 	jlog("lr_start %d bot %d vs %d bot %d kind %s", p, is_user_bot(p) != 0, g, is_user_bot(g) != 0, DUEL_ID[kind])
 	switch (kind)
 	{
@@ -2727,6 +2785,7 @@ end_duel(winner, const how[])
 		return
 	g_DuelOn = false
 	new p = g_Duel[0], g = g_Duel[1]
+	ls_happened("jb_on_lr_end", winner, winner == p ? g : (winner == g ? p : 0), DUEL_ID[g_DuelKind])
 	jlog("lr_end kind %s winner %s how %s secs %.1f", DUEL_ID[g_DuelKind], winner == p ? "prisoner" : (winner == g ? "guard" : "none"),
 		how, get_gametime() - g_DuelStart)
 	if (winner)

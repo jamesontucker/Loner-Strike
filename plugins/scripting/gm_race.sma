@@ -167,6 +167,7 @@ public ev_round_start()
 	set_cvar_num("mp_ls_vehicles", get_pcvar_num(g_pPvp) ? 1 : 0)
 	if (g_racing && g_cps)
 	{
+		ls_happened("race_on_start", g_laps, g_cps)
 		set_hudmessage(80, 255, 80, -1.0, 0.3, 0, 0.0, 2.0, 0.1, 0.5, -1)
 		ShowSyncHudMsg(0, g_hud, "GO!")
 	}
@@ -208,10 +209,12 @@ public task_tick()
 		while (!g_place[id] && through(id, g_next[id]))
 		{
 			g_next[id]++
+			ls_happened("race_on_checkpoint", id, g_next[id])
 			if (g_next[id] >= g_cps)
 			{
 				g_next[id] = 0
 				g_lap[id]++
+				ls_happened("race_on_lap", id, g_lap[id])
 				if (g_lap[id] >= g_laps)
 					finish(id)
 				else
@@ -243,6 +246,7 @@ finish(id)
 	}
 	new frags = g_place[id] == 1 ? 3 : g_place[id] == 2 ? 2 : 1
 	set_pev(id, pev_frags, float(pev(id, pev_frags) + frags))
+	ls_happened("race_on_finish", id, g_place[id], fmt("%.2f", g_time[id]))
 	dbg("race: %s finished %d (%s)", name, g_place[id], t)
 	if (g_place[id] == 1)
 	{
@@ -267,6 +271,7 @@ end_race(const why[])
 	for (new id = 1; id <= 32; id++)
 		if (g_place[id] == 1)
 			first = id
+	ls_happened("race_on_end", first)
 	dbg("race: over (%s)", why)
 	if (first)
 	{
@@ -392,4 +397,19 @@ place_str(id, n, out[], len)
 	else
 		copy(s, charsmax(s), "th")
 	formatex(out, len, "%d%s", n, s)
+}
+
+/* ---- Game Mode Studio's Racing nodes (callfunc, no native needed; events: ls_happened.inc) ---- */
+#include <ls_happened>
+
+// a player's race: 0 their place, 1 the lap they're on (from 1), 2 checkpoints through this lap. 0: not racing
+public api_race(id, what)
+{
+	if (id < 1 || id > MaxClients || !is_user_connected(id) || !g_cps || (!g_racing && !g_place[id]))
+		return 0
+	if (what == 1)
+		return min(g_lap[id] + 1, g_laps)
+	if (what == 2)
+		return g_place[id] ? g_cps : g_next[id]
+	return g_place[id] ? g_place[id] : is_user_alive(id) ? place_of(id) : 0
 }
