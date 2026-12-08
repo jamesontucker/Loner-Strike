@@ -1545,6 +1545,7 @@ public plugin_init()
 	ls_register_mode(LSG_MODE, "Compat", "1.0", "Game Mode Studio")
 	register_clcmd("say", "lsg_chat0")
 	register_clcmd("say_team", "lsg_chat0")
+	register_clcmd("ls_chatword /shop", "lsg_chat0")
 }
 
 public lsg_chat0(id)

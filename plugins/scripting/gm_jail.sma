@@ -1572,7 +1572,7 @@ make_warden(id, const how[])
 	jlog("warden %d bot %d how %s t %.1f", id, g_WardenBot, how, get_gametime() - g_RoundStart)
 	if (!g_WardenBot)
 	{
-		client_print(id, print_center, "%L", id, "JB_YOU_ARE_WARDEN")
+		client_print(id, print_center, "%s", ls_cmd_text(id, "JB_YOU_ARE_WARDEN"))
 		set_task(0.3, "task_menu", id)
 	}
 	else

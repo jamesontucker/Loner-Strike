@@ -1896,6 +1896,8 @@ pub fn generate(checked: &Graph, debug: bool) -> Generated {
             for say in ["say", "say_team"] {
                 o.line(format!("\tregister_clcmd(\"{say}\", \"lsg_chat{i}\")"));
             }
+            // (says the word is this mode's: a host's own word for another command gives way, gm_extras)
+            o.line(format!("\tregister_clcmd({}, \"lsg_chat{i}\")", pawn_str(&format!("ls_chatword /{cmd}"))));
         }
     }
     o.line("}");
@@ -9398,6 +9400,7 @@ mod tests {
         let src = generate(&g, false).source;
         assert!(!src.contains("say /give") && !src.contains("say !give"), "no bare-word registrations");
         assert!(src.contains("register_clcmd(\"say\", \"lsg_chat") && src.contains("register_clcmd(\"say_team\", \"lsg_chat"));
+        assert!(src.contains("register_clcmd(\"ls_chatword /give\", \"lsg_chat"), "the word is marked as the mode's");
         let h = &src[src.find("public lsg_chat").unwrap()..];
         let h = &h[..h.find("\n}").unwrap()];
         assert!(h.contains("!equali(w[1], \"give\")") && h.contains("return PLUGIN_CONTINUE\n\tctx[0] = id"), "{h}");
