@@ -160,6 +160,8 @@ test("a weapon is off until it's added to a mode: several at once, fine-tuned, a
   await page.route("**/api/tools/studio/graphs", (r) => r.fulfill({ json: { graphs: [{ id: "mymode", name: "My mode", modified: 0, installed: true }] } }));
   let graph: { graph: { weapons: unknown } } | null = null;
   await page.route("**/api/tools/studio/graph/mymode", (r) => (r.request().method() === "POST" ? ((graph = r.request().postDataJSON()), r.fulfill({ json: { ok: true } })) : r.fulfill({ json: { graph: { schema: "loner-strike/graph", version: 4, mode: { id: "mymode", name: "My mode", description: "" }, variables: [], comments: [], nodes: [], edges: [] } } })));
+  // (the page reads your modes as it opens)
+  await page.reload();
   await page.locator("button.cs-item").nth(1).click();
   const head = page.locator(".sk-head");
   await expect(page.locator(".sk-how")).toContainText("Not in any mode yet");
