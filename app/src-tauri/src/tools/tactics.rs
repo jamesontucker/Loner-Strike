@@ -23,7 +23,7 @@ fn tactics_path(game: &crate::game::Game, name: &str) -> PathBuf {
 }
 
 /// The file to read: that one, else one that came with the map (next to its .bsp).
-fn read_path(game: &crate::game::Game, name: &str) -> PathBuf {
+pub(crate) fn read_path(game: &crate::game::Game, name: &str) -> PathBuf {
     let own = tactics_path(game, name);
     if own.is_file() {
         return own;
