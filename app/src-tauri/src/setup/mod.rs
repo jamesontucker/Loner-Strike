@@ -616,6 +616,32 @@ fn install_game(job: &Job, plan: &InstallPlan, ctx: &Ctx, g: &str) -> Result<boo
     r
 }
 
+/// Core's plugin includes, then the planned components (mods, modes, add-ons). The includes go in
+/// first: the modes' sources #include them, and one compiled against the last version's includes
+/// didn't build and kept its old plugin (core.rs includes). A component that didn't build is a
+/// failed compile on the job (shown, and an update error for a server: setup_api) and noted
+/// unbuilt in the record; it stays outdated, so the next update tries again.
+fn install_components(job: &Job, plan: &InstallPlan, ctx: &Ctx, g: &str, rec: &mut Record) -> Result<(), String> {
+    let has = |id: &str| plan.steps.iter().any(|s| s.id == format!("{g}/{id}"));
+    rec.begin("core");
+    core::includes(rec, ctx)?;
+    for c in &plan.components {
+        let id = c["id"].as_str().unwrap_or_default();
+        if !has(id) {
+            continue;
+        }
+        let ok = run_step(job, &format!("{g}/{id}"), || components::install_component(rec, ctx, c))?;
+        if !ok {
+            job.failed_compile(c["name"].as_str().unwrap_or(id));
+            // remembered, so the Mods page can say so and offer to try again
+            if let Some(Value::Object(m)) = rec.data.components.get_mut(id) {
+                m.insert("unbuilt".into(), Value::Bool(true));
+            }
+        }
+    }
+    Ok(())
+}
+
 fn install_game_with(job: &Job, plan: &InstallPlan, ctx: &Ctx, g: &str, rec: &mut Record) -> Result<bool, String> {
     let has = |id: &str| plan.steps.iter().any(|s| s.id == format!("{g}/{id}"));
     if has("metamod") {
@@ -632,20 +658,7 @@ fn install_game_with(job: &Job, plan: &InstallPlan, ctx: &Ctx, g: &str, rec: &mu
         run_step(job, &format!("{g}/liblist"), || foundation::liblist(rec))?;
         rec.done("foundation", json!(foundation_version()))?;
     }
-    for c in &plan.components {
-        let id = c["id"].as_str().unwrap_or_default();
-        if !has(id) {
-            continue;
-        }
-        let ok = run_step(job, &format!("{g}/{id}"), || components::install_component(rec, ctx, c))?;
-        if !ok {
-            job.failed_compile(c["name"].as_str().unwrap_or(id));
-            // remembered, so the Mods page can say so and offer to try again
-            if let Some(Value::Object(m)) = rec.data.components.get_mut(id) {
-                m.insert("unbuilt".into(), Value::Bool(true));
-            }
-        }
-    }
+    install_components(job, plan, ctx, g, rec)?;
     let (mut modes, addons) = menu_contents(rec, &plan.catalog);
     rec.begin("core");
     let failed = run_step(job, &format!("{g}/core-plugins"), || core::plugins(rec, ctx))?;

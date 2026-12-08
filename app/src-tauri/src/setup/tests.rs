@@ -589,3 +589,92 @@ fn funmaps_pick_maps_out_of_a_pack() {
     assert!(plan.iter().any(|(_, d)| d == "maps/gg_junk.bsp") && plan.iter().any(|(_, d)| d == "maps/gg_loose.bsp"));
     let _ = std::fs::remove_dir_all(root);
 }
+
+/// Core's plugin includes are in before any mode compiles: a mode whose source #includes a core
+/// .inc that's new in this version (1.2's ls_cmd.inc: Base Builder, Gun Game, Hide and Seek,
+/// SuperHero) built against the last version's includes, failed, and quietly kept its old plugin.
+/// With LS_TEST_AMXXPC_DIR (a game's addons/amxmodx/scripting) the real compiler runs; without it
+/// a stand-in that fails exactly as amxxpc does when the include isn't there yet (not on Windows).
+#[test]
+fn core_includes_go_in_before_modes_compile() {
+    let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "incorder-").unwrap();
+    let hl = root.join("Half-Life");
+    fake_game(&hl, "cstrike");
+    let g = "cstrike";
+    let sc = hl.join(g).join("addons/amxmodx/scripting");
+    std::fs::create_dir_all(sc.join("fakemode")).unwrap();
+    std::fs::create_dir_all(sc.join("include")).unwrap();
+    // (the mod's own files, as its vendor copy leaves them)
+    std::fs::write(sc.join("fakemode/fake.sma"), "#include <amxmodx>\n#include <ls_cmd>\npublic plugin_init() {}\n").unwrap();
+    let ours: Vec<String> = std::fs::read_dir(repo_root().join("plugins/scripting/include")).unwrap().flatten().map(|e| e.file_name().to_string_lossy().to_string()).collect();
+    if let Some(real) = std::env::var_os("LS_TEST_AMXXPC_DIR").map(PathBuf::from) {
+        // the compiler and AMX Mod X's own includes; ours come from setup
+        for e in std::fs::read_dir(&real).unwrap().flatten() {
+            let n = e.file_name().to_string_lossy().to_string();
+            if n.starts_with("amxxpc") {
+                std::fs::copy(e.path(), sc.join(&n)).unwrap();
+            }
+        }
+        for e in std::fs::read_dir(real.join("include")).unwrap().flatten() {
+            let n = e.file_name().to_string_lossy().to_string();
+            if n.ends_with(".inc") && !ours.contains(&n) {
+                std::fs::copy(e.path(), sc.join("include").join(&n)).unwrap();
+            }
+        }
+    } else {
+        #[cfg(not(unix))]
+        {
+            eprintln!("core_includes_go_in_before_modes_compile: set LS_TEST_AMXXPC_DIR to run it here");
+            let _ = std::fs::remove_dir_all(root);
+            return;
+        }
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let cc = sc.join(crate::gamebin::AMXXPC);
+            std::fs::write(
+                &cc,
+                "#!/bin/sh\nout=\"\"\nfor a in \"$@\"; do case \"$a\" in -o*) out=\"${a#-o}\";; esac; done\nhere=$(cd \"$(dirname \"$0\")\" && pwd)\n\
+                 if grep -q BROKEN \"$1\"; then echo \"$1(3) : error 017: undefined symbol\"; echo '1 Error.'; exit 1; fi\n\
+                 if grep -q '<ls_cmd>' \"$1\" && [ ! -f \"$here/include/ls_cmd.inc\" ]; then echo \"$1(2) : fatal error 100: cannot read from file: \\\"ls_cmd\\\"\"; echo '1 Error.'; exit 1; fi\n\
+                 mkdir -p \"$(dirname \"$out\")\"; printf amxx > \"$out\"; echo 'Done.'\n",
+            )
+            .unwrap();
+            std::fs::set_permissions(&cc, std::fs::Permissions::from_mode(0o755)).unwrap();
+        }
+    }
+    // (runs the compiler directly: neither CrossOver nor Linux's 32-bit wrapper)
+    let install = Install { hl: hl.clone(), kind: "test".into(), bottle: None, games: vec![g.into()], dedicated: false };
+    let res = repo_root();
+    let ctx = Ctx { install: &install, res: &res, progress: &Quiet, store: None };
+    let comp = json!({"id": "mode-fake", "name": "Fake Mode", "compile": [{"src": "fakemode/fake.sma", "out": "fake"}]});
+    let plan = InstallPlan { install: install.clone(), games: vec![g.into()], components: vec![comp], catalog: vec![], steps: vec![step(g, "mode-fake", "Fake Mode", 1.0)] };
+    let mut rec = Record::open(&hl.join(g));
+    let built = hl.join(g).join("addons/amxmodx/plugins/fake.amxx");
+    // (the compiler really fails without core's include: the mode compiled on its own, before it)
+    assert!(!components::install_component(&mut rec, &ctx, &plan.components[0]).unwrap());
+    assert!(!built.exists());
+    // setup's order: core's includes, then the components
+    let job = job_for_test("install", plan.steps());
+    install_components(&job, &plan, &ctx, g, &mut rec).unwrap();
+    let v = job.view();
+    assert!(v.failed_compiles.is_empty(), "{:?} {:?}", v.failed_compiles, v.notes);
+    assert!(built.is_file());
+    assert!(sc.join("include/ls_cmd.inc").is_file());
+    assert!(rec.installed("mode-fake"));
+    // and one that doesn't build is a failed compile on the job and noted unbuilt, not quietly skipped
+    std::fs::write(sc.join("fakemode/fake.sma"), "#include <amxmodx>\n#include <ls_cmd>\nBROKEN\n").unwrap();
+    let job2 = job_for_test("install", plan.steps());
+    install_components(&job2, &plan, &ctx, g, &mut rec).unwrap();
+    assert_eq!(job2.view().failed_compiles, vec!["Fake Mode".to_string()]);
+    assert_eq!(rec.data.components["mode-fake"]["unbuilt"], json!(true));
+    let _ = std::fs::remove_dir_all(root);
+}
+
+/// A server update whose plugins didn't all build says so (an update error), never quietly
+#[test]
+fn unbuilt_plugins_are_an_update_error() {
+    assert_eq!(crate::setup_api::unbuilt_error(&[]), None);
+    let why = crate::setup_api::unbuilt_error(&["Base Builder".into(), "gm_tactics.amxx".into()]).unwrap();
+    assert!(why.contains("Base Builder, gm_tactics.amxx") && why.contains("didn't build"));
+}
