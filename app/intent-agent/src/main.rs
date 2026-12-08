@@ -144,7 +144,7 @@ fn main() {
         eprintln!("ls-intent: can't load the model {}: {e}", a.model);
         std::process::exit(1);
     });
-    let params = LlamaContextParams::default().with_n_ctx(NonZeroU32::new(CTX)).with_n_batch(CTX).with_n_threads(a.threads).with_n_threads_batch(a.threads);
+    let params = LlamaContextParams::default().with_n_ctx(NonZeroU32::new(CTX)).with_n_batch(CTX).with_n_ubatch(128).with_n_threads(a.threads).with_n_threads_batch(a.threads);
     let ctx = model.new_context(&backend, params).unwrap_or_else(|e| {
         eprintln!("ls-intent: can't start the model: {e}");
         std::process::exit(1);
