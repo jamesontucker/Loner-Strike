@@ -414,7 +414,7 @@ new g_HackerKills[33], bool:g_HackerVoted[33]   // the occasional hacker: kills 
 #define AI_TIMEOUT 4.5
 #define HIST       12
 new g_pAiUrl, bool:g_Sockets
-new g_pOrders, g_pOrdersWait
+new g_pOrders, g_pOrdersWait, g_pOrdersVeto
 new g_AiSock[33], g_AiState[33]     // state: 0 none, 1 connecting, 2 waiting for the answer
 new Float:g_AiStart[33], g_AiUser[33], g_AiHuman[33], g_AiHumanUser[33], bool:g_AiTeam[33], Float:g_AiExtra[33], g_AiRound[33]
 new g_AiFallback[33][128], g_AiSection[33][32], g_AiReq[33][4096], g_AiSent[33], g_AiResp[33][4096], g_AiGot[33]
@@ -826,6 +826,7 @@ public plugin_init()
 	// long a line waits for it
 	g_pOrders = register_cvar("gm_orders_model", "")
 	g_pOrdersWait = register_cvar("gm_orders_wait", "1.0")
+	g_pOrdersVeto = register_cvar("gm_orders_veto", "0.98")
 	g_pAiModelWait = register_cvar("gm_ai_model_wait", "3.5")
 	g_pAiModelWaitMax = register_cvar("gm_ai_model_wait_max", "6.0")
 	g_pAiModelLog = register_cvar("gm_ai_model_log", "0")
@@ -17471,6 +17472,9 @@ voice_name(id, msg[])
 // orders, or as it was said. A plain order (every word of it explained) is done at once. The bots and
 // the places the matching was sure of are never lost to the model: an answer without one of them, or
 // with fewer orders, isn't used. No answer in gm_orders_wait: as it was said.
+// Sure that it's no order at all (gm_orders_veto), it stops what the matching half read in it ("what a
+// hero, dropping the bomb in mid"): just talk. Not when it starts with a bot's name and an order's
+// verb, nor when they've just said the same: they mean it.
 
 #define TASK_ORDERS 9710                    // a line's wait (+ person)
 #define ORDERS_REQ 900
@@ -17479,6 +17483,8 @@ new g_OrdReq[33][ORDERS_REQ], g_OrdGot[33][320]
 new g_OrdSaid[33][128], g_OrdMsg[33][192]   // as said, and as the matching read it
 new bool:g_OrdPart[33], bool:g_OrdTeam[33], bool:g_OrdTyped[33], bool:g_OrdTest[33]
 new bool:g_OrdDone                          // (a line that has been asked about, going on)
+new bool:g_OrdTalk                          // (... as talk: the model's sure it's no order)
+new g_VetoIt[33][3], Float:g_VetoAt[33]     // what it last stopped, and when
 
 orders_close(id)
 {
@@ -17613,18 +17619,23 @@ public task_orders(task)
 		new end = contain(g_OrdGot[id], "^n")
 		if (end >= 0 || got <= 0)
 		{
-			// (the orders, up to the first tab)
-			new line[160]
+			// (the orders, how sure it is, its own words: a tab between)
+			new line[160], bool:no
 			if (end >= 0)
-				copyc(line, charsmax(line), g_OrdGot[id], '^t')
-			orders_heard(id, line)
+			{
+				g_OrdGot[id][end] = 0
+				new k = copyc(line, charsmax(line), g_OrdGot[id], '^t')
+				new Float:sure = g_OrdGot[id][k] ? str_to_float(g_OrdGot[id][k + 1]) : 0.0
+				no = !line[0] && contain(g_OrdGot[id][k], "^tnone") > 0 && sure >= get_pcvar_float(g_pOrdersVeto)
+			}
+			orders_heard(id, line, no)
 			return
 		}
 	}
 }
 
 // The model's answer to a line ("" none): the line goes on
-orders_heard(id, const line[])
+orders_heard(id, const line[], bool:no = false)
 {
 	orders_close(id)
 	g_TestAsker = g_OrdTest[id] ? id : 0
@@ -17640,11 +17651,49 @@ orders_heard(id, const line[])
 	{
 		g_Replaying = true
 		g_OrdDone = true
+		g_OrdTalk = no && g_OrdPart[id] && orders_veto(id)
+		if (g_OrdTalk && get_pcvar_num(g_pAskTest) >= 2)
+			server_print("[bc] orders stopped")
 		heard_text(id, g_OrdSaid[id], g_OrdTeam[id], g_OrdTyped[id])
-		g_OrdDone = false
+		g_OrdDone = g_OrdTalk = false
 		g_Replaying = false
 	}
 	g_TestAsker = 0
+}
+
+// Whether the model may stop what the matching read in a line
+bool:orders_veto(id)
+{
+	static const VERB[][] = { "follow", "come", "go", "rush", "push", "flash", "smoke", "nade", "buy", "drop", "throw", "jump", "crouch", "hold", "wait", "stay", "stop", "plant", "defuse", "cover",
+		"watch", "guard", "get", "give", "grab", "look", "shoot", "kill", "run", "dance", "spin", "do", "take", "pick", "move", "fall", "help", "copy", "lead", "knife", "reload" }
+	// "leek, jump ...": told to do it
+	new body[128], first[16], names[4]
+	copyc(first, charsmax(first), g_OrdMsg[id], ' ')
+	replace_string(first, charsmax(first), ",", "")
+	if (named_bots(first, names, 4, id))
+	{
+		strip_names(id, g_OrdMsg[id], body, charsmax(body))
+		while (body[0] && !isalnum(body[0]))
+			copy(body, charsmax(body), body[1])
+		copyc(first, charsmax(first), body, ' ')
+		replace_string(first, charsmax(first), ",", "")
+		for (new i = 0; i < sizeof VERB; i++)
+			if (equal(first, VERB[i]))
+				return false
+	}
+	// said again: they mean it
+	new list[3], args[3], places[3][32], targets[3][4], nt[3], Float:now = get_gametime(), bool:again = now - g_VetoAt[id] < 20.0
+	new n = parse_intents(id, g_OrdMsg[id], list, args, places, targets, nt)
+	for (new k = 0; k < 3; k++)
+	{
+		if (k >= n)
+			list[k] = I_NONE
+		if (list[k] != g_VetoIt[id][k])
+			again = false
+		g_VetoIt[id][k] = list[k]
+	}
+	g_VetoAt[id] = again ? 0.0 : now
+	return !again
 }
 
 // The place an order names: a site, mid, one on the radar (0: none)
@@ -17809,7 +17858,7 @@ heard_line(id, const said[], bool:team, bool:typed)
 		if (parse_intents(id, msg, list, args, places, targets, nt) && list[0] >= I_DROP)
 			social[0] = 0
 	}
-	if (!social[0] || equal(social, "r_howru") || equal(social, "r_here") || equal(social, "r_fun"))
+	if (!g_OrdTalk && (!social[0] || equal(social, "r_howru") || equal(social, "r_here") || equal(social, "r_fun")))
 	{
 		// (not all of it understood: the order model reads it, and the line goes on when it has)
 		if (orders_ask(id, msg, team, typed))
