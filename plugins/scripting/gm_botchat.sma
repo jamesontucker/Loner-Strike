@@ -11769,7 +11769,7 @@ bool:brain_cvar(const name[])
 // under 35 s left it turns it down, and "cant rn" says so)
 bool:carrier_follows(it)
 {
-	return (it == I_FOLLOW || it == I_COME || (it == I_GOTO && obey_always())) && !g_Freeze && brain_cvar("bot_ls_carrier_follow")
+	return (it == I_FOLLOW || it == I_COME || (it == I_GOTO && obey_always())) && (!g_Freeze || obey_always()) && brain_cvar("bot_ls_carrier_follow")
 }
 
 // With the bomb down the brain drops every order; a newer one (bot_ls_planted_orders) lets a T keep
